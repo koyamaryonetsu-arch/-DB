@@ -265,7 +265,7 @@ const a3Host = hostScript(Q3, {
           ...N(`${pro.name}は、雲のわたをまぜて、ふわふわのパンケーキをやいた。`, '星の木の実をにつめたジャムを、たっぷりのせて…', '光る水で、温かいお茶もいれた！'),
           ...S(Q3.who, 'ふわっふわ！あまーい！\nこれが、地上のお弁当なんだね！'),
           ...N('島の星の子たちが、次々に集まってきた！'),
-          ...S(Q3.who, 'ありがとう、料理人さん！\nこれ、星の子の宝物。みんなで分けてね！'),
+          ...S(Q3.who, 'ありがとう、料理人さん！\nこれ、星の子の畑でとれた、不思議な種。みんなで分けてね！'),
           ...rewardSteps(Q3),
         ],
         S(Q3.who, 'か、からい〜！\n星の子は、からいのはにがてだよ〜。', 'もう一度、作ってくれる？'),
@@ -285,9 +285,9 @@ const a3Item = ([k, , text, name]) => (x) => {
 const Q4 = A.a4;
 const MC = '大会の司会ナガシマ';
 const PAILS = [
-  [1, 'qv_a4_pail1', '水路のそばの、水の入ったおけだ。'],
-  [2, 'qv_a4_pail2', '宿屋の前の、水の入ったおけだ。'],
-  [4, 'qv_a4_pail3', '店の前の、水の入ったおけだ。'],
+  [1, 'qv_a4_pail1', '水おけを運ぶ船頭', '水路の水は、重くてなあ…。'],
+  [2, 'qv_a4_pail2', '水おけを運ぶメイド', 'お城の水がめまで、まだ遠いのです…。'],
+  [4, 'qv_a4_pail3', '水おけを運ぶ農家の人', '畑の水を、広場まで運ぶんだ。よいしょ…。'],
 ];
 const a4Host = hostScript(Q4, {
   thanks: ['大会、すっごくかっこよかった！', 'わたしも大きくなったら、家族で出たいな！'],
@@ -302,11 +302,11 @@ const a4Mc = (x) => {
       ['choice', 'あなたの家族の、自慢は？', ['みんな、なかよし', 'みんな、元気いっぱい', 'みんな、たよりになる'], [0, 1, 2].map(() => [
         ...S(MC, '素晴らしい！\n会場から、大きな拍手です！'),
       ])],
-      ...S(MC, '次の出し物は、「水運び」！', '都のあちこちに、水の入ったおけが3つあります。\n家族で力を合わせて、広場の水がめに運んでください！'),
+      ...S(MC, '次の出し物は、「水運び」！', '都のあちこちで、重い水おけを運んでいる人が3人います。\n家族で力を合わせて、広場の水がめまで運んであげてください！'),
       stepTo(Q4, 3), dirty, ['sync'],
     ];
   }
-  if (p === 3 && bitCount(b) < 3) return S(MC, `おけは、あと${3 - bitCount(b)}つ！\n水路のそば・宿屋の前・店の前ですよ！`);
+  if (p === 3 && bitCount(b) < 3) return S(MC, `水おけを運ぶ人が、あと${3 - bitCount(b)}人！\n水路のそば・宿屋の前・広場の北ですよ！`);
   if (p === 3) {
     return [...S(MC, '水運び、見事でした！\n水がめが、いっぱいです！', 'いよいよ、最後の出し物です！'), stepTo(Q4, 4), dirty, ...a4Final()];
   }
@@ -329,12 +329,12 @@ function a4Final() {
     ]],
   ];
 }
-const a4Pail = ([k, , text]) => (x) => {
+const a4Pail = ([k, , who, text]) => (x) => {
   const p = x.quest(qvKey(Q4.id)) || 0;
-  if (!x.flag(qvFlag.on(Q4.id)) || p !== 3) return N(text);
+  if (!x.flag(qvFlag.on(Q4.id)) || p !== 3) return S(who, text);
   const b = x.quest(qvKey(Q4.id, 'b')) || 0;
-  if (b & k) return N('このおけの水は、もう運んだ。');
-  return [...N(text), ...N('家族で力を合わせて、広場の水がめに運んだ！'), bitOn(Q4, k), dirty, ['sfx', 'item'], ...N(`水を運んだ！（${bitCount(b | k)}/3）`)];
+  if (b & k) return S(who, 'さっきは、ありがとう！\n大会、がんばってね！');
+  return [...S(who, text), ...N('重い水おけを、家族で力を合わせて、広場の水がめに運んだ！'), bitOn(Q4, k), dirty, ['sfx', 'item'], ...N(`水を運んだ！（${bitCount(b | k)}/3）`)];
 };
 
 // ───────────── B. 手配書の 板（ルミナの町・しおさいの港）─────────────
@@ -349,12 +349,13 @@ const wantedPaper = (w, x) => {
   }
   return [...head, ['choice', 'この手配を、受ける？', ['受ける', 'やめておく'], [[['flag', qvFlag.on(w.id)], dirty, ['sync'], ...N(`手配書を受けた！\n（地図に、最後に見た所のしるしが出る）`)], []]]];
 };
-const qvBoard = (x) => {
+const qvBoard = (x, intro = null) => {
   const flags = new Proxy({}, { get: (t, k) => x.flag(k) });
   const list = QV_WANTED.filter((w) => wantedOpen(flags, w));
-  if (!list.length) return N('手配書の板だ。\n今は、何もはられていない。（お話が進むと、手配書がはられる）');
+  if (!list.length) return [...(intro || []), ...N('手配書の板だ。\n今は、何もはられていない。（お話が進むと、手配書がはられる）')];
   const label = (w) => `${w.name}${x.flag(qvFlag.on(w.id)) ? '（受けている）' : x.flag(qvFlag.done(w.id)) ? '（たおした）' : ''}`;
   return [
+    ...(intro || []),
     ...N(`手配書の板だ。\n強い魔物の手配書が、${list.length}まいはられている。`),
     ['choice', 'どの手配書を読む？', [...list.map(label), 'やめる'], [...list.map((w) => wantedPaper(w, x)), []]],
   ];
@@ -395,9 +396,11 @@ export const QV_SCRIPTS = {
   qv_a2_host: a2Host, ...Object.fromEntries(SNOW.map((s) => [s[1], a2Snow(s)])),
   qv_a3_host: a3Host, ...Object.fromEntries(STAR_ITEMS.map((s) => [s[1], a3Item(s)])),
   qv_a4_host: a4Host, qv_a4_mc: a4Mc, ...Object.fromEntries(PAILS.map((s) => [s[1], a4Pail(s)])),
-  qv_board: qvBoard,
+  qv_board: (x) => qvBoard(x),
+  // しおさいの港の 手配書の 係（大陸の 町は 人の 絵だけ）
+  qv_board2: (x) => qvBoard(x, S('手配書の係ハリガミ', 'ここには、海の向こうの手配書も、こっちの大陸の手配書も集まるんだ。', 'どれ、見ていくかい？')),
   ...Object.fromEntries(QV_WANTED.map((w) => [`qv_fight_${w.id}`, wantedFight(w)])),
 };
-// パーティーの みんなで 見る（戦いが ある・家族の 出し物）
-export const QV_STORY_SCRIPTS = ['qv_a1_gen', 'qv_a4_mc', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
+// パーティーの みんなで 見る（戦いが ある・家族の 出し物・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
+export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
 export const QV_SPOTS = { snow: SNOW.map((s) => s[1]), star: STAR_ITEMS.map((s) => s[1]), pail: PAILS.map((s) => s[1]) };

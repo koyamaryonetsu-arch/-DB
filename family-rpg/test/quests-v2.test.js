@@ -18,6 +18,7 @@ import { MONSTER_FRIENDS } from '../public/js/shared/data/companions.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { VEHICLES } from '../public/js/shared/data/vehicles.js';
 import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
+import { MAT_DROPS } from '../public/js/shared/data/loot.js';
 import { colorMon } from '../public/js/shared/data/variants.js';
 import {
   QV_MEET, QV_WANTED, QV_PREP, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvScreen, qvTitles, qvSubQuests, meetCondOk, prepsFor, prepReady, prepUse, applyPrep,
@@ -174,6 +175,13 @@ test('ごほうび: ここでしか もらえない 物（卵・乗り物・し�
     if (r.vehicle) { assert.ok(VEHICLES[r.vehicle]?.gift && !VEHICLES[r.vehicle].jobs.length && VEHICLE_ART[r.vehicle], r.vehicle); kinds.add('vehicle'); }
     if (r.egg) kinds.add('egg');
     assert.ok(rewardText(q).includes(r.title), q.id);
+    // 手配の 魔物は めずらしい 素材を かならず 落とす（たおす たびに）
+    if (q.drop) {
+      assert.equal(MAT_DROPS[q.mon]?.[0], q.drop, `${q.id}: たおすと 落とす`);
+      assert.ok(r.items.some(([id]) => id === q.drop), `${q.id}: はじめは ごほうびで`);
+      assert.ok(ITEMS[q.drop]?.type === 'mat' && FX_BY_MAT[q.drop]?.n === 1, `${q.drop}: 鍛冶屋の 効果の わく`);
+      kinds.add('mat');
+    }
   }
   assert.deepEqual([...kinds].sort(), ['egg', 'mat', 'seed', 'vehicle']);
   assert.equal(ITEMS.qv_job_seed.effect.type, 'jobBook');
@@ -354,8 +362,7 @@ test('A2 雪の竜（竜の 仲間）・A3 お弁当（料理人）・A4 自ま�
     assert.ok(!c.flags.qa3d);
     await talkTo(bot, 'qv_a3_host', [0]);
     assert.ok(c.flags.qa3d);
-    assert.equal(itemCount(c, 'qv_job_seed'), 2);
-    assert.equal(itemCount(c, 'qv_star_powder'), 1);
+    assert.equal(itemCount(c, 'qv_job_seed'), 3);
   }
   // A4
   {
@@ -443,7 +450,8 @@ test('手配: 手配書で 受ける → 光る 名前つきの 魔物が 1体 �
   bot.send({ t: 'touch', id: s3.id });
   await play(bot);
   world.rng.chance = chance0;
-  assert.equal(itemCount(c, 'qv_gold_antler'), 1, 'ごほうびは 1回だけ');
+  assert.equal(itemCount(c, 'qv_gold_antler'), 2, '素材は たおす たびに・ほかの ごほうびは 1回だけ');
+  assert.equal(itemCount(c, 'qv_job_seed'), 1, 'ごほうびは 1回だけ');
   const friend = (c.companions || []).find((e) => e.species === w.base);
   assert.ok(friend && friend.char.color === w.color, '仲間に なった（めずらしい 色）');
   assert.ok(c.flags.qw1f);
@@ -500,6 +508,13 @@ test('家族で 遊ぶ 時: リーダーが 入った 時だけ・リーダー�
   assert.ok(kids[0].msgs.slice(k0).some((m) => m.t === 'script' && m.spectator), '家族も 見る');
   assert.ok(c.flags.qa4s, 'リーダーの フラグ');
   for (const k of kids) assert.ok(!world.data.characters[k.char.id].flags.qa4m, '手伝う 人の フラグは かえない');
+  // 大会を 最後まで（家族も 見る・品は いっしょに いる みんなに・称号は リーダー）
+  await talkTo(papa, 'qv_a4_mc', [0]);
+  for (const id of QV_SPOTS.pail) await talkTo(papa, id);
+  await talkTo(papa, 'qv_a4_mc', [0]);
+  assert.ok(c.flags.qa4d && c.vehicles.includes('qv_family_bike'));
+  for (const k of kids) assert.ok(world.data.characters[k.char.id].vehicles?.includes('qv_family_bike'), `${k.name} も 乗り物`);
+  assert.ok(qvTitles(c).includes(QA.a4.reward.title));
   // 手伝う 人が 町に 入っても 始まらない
   const kc = world.data.characters[kids[1].char.id];
   kc.flags.c12_act3 = true;

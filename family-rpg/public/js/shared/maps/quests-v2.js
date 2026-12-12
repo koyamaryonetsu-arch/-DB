@@ -3,7 +3,7 @@
 // ・今の 町に 人と 物を 足す だけ（物語の マップ・台本は かえない）。だいほんは data/quests-v2-scripts.js
 // ・出会いの 人は、出会った あと（q<id>m）から 町に 立つ。「あとで」の 間は 頭の 上に「！」（bang。client/field.js）
 // ・しらべる 所は 受けて いる 間（q<id>s）だけ 出る（やめると 消える）
-// ・手配書の 板: ルミナの町（お仕事いらい板の となり）と しおさいの港（大陸）
+// ・手配書の 板: ルミナの町（お仕事いらい板の となり）・しおさいの港（大陸。手配書の 係の 人）
 import { npc } from './npc.js';
 import { openSpot } from './labyrinth.js';
 import { QV_MEET, qvFlag } from '../data/quests-v2.js';
@@ -26,14 +26,14 @@ export const QV_NPCS = [
   ['c11a_perch', 'qv_a3_item1', '星の木の実', 'mon:c9ad_glint', 'qv_a3_item1', 3, 13, { show: on('a3'), solid: false }],
   ['c11a_perch', 'qv_a3_item2', '雲のわた', 'mon:c9ad_glint', 'qv_a3_item2', 22, 9, { show: on('a3'), solid: false }],
   ['c11a_perch', 'qv_a3_item3', '光る水', 'mon:c9ad_glint', 'qv_a3_item3', 14, 15, { show: on('a3'), solid: false }],
-  // A4. 水の都アクアリア: 大会の 司会・水の 入った おけ 3つ
+  // A4. 水の都アクアリア: 大会の 司会・水おけを 運ぶ 人 3人（第4部の 町は 人の 絵だけ … test/c12c-a.test.js の きまり）
   ['c12c_capital', 'qv_a4_mc', '大会の司会ナガシマ', 'merchant', 'qv_a4_mc', 16, 18, { show: met('a4') }],
-  ['c12c_capital', 'qv_a4_pail1', '水の入ったおけ', 'mon:c9cd_bucket', 'qv_a4_pail1', 6, 26, { show: on('a4'), solid: false }],
-  ['c12c_capital', 'qv_a4_pail2', '水の入ったおけ', 'mon:c9cd_bucket', 'qv_a4_pail2', 33, 26, { show: on('a4'), solid: false }],
-  ['c12c_capital', 'qv_a4_pail3', '水の入ったおけ', 'mon:c9cd_bucket', 'qv_a4_pail3', 20, 12, { show: on('a4'), solid: false }],
+  ['c12c_capital', 'qv_a4_pail1', '水おけを運ぶ船頭', 'sailor', 'qv_a4_pail1', 6, 26, { show: on('a4') }],
+  ['c12c_capital', 'qv_a4_pail2', '水おけを運ぶメイド', 'maid', 'qv_a4_pail2', 33, 26, { show: on('a4') }],
+  ['c12c_capital', 'qv_a4_pail3', '水おけを運ぶ農家の人', 'farmer', 'qv_a4_pail3', 20, 12, { show: on('a4') }],
   // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
   ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
-  ['c12b_town', 'qv_board2', '手配書の板', 'mon:qv_board', 'qv_board', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],
+  ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],
 ];
 
 // maps/index.js の buildMaps から（ほかの マップが そろった あと・finishMap の 前）

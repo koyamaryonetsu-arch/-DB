@@ -2,7 +2,7 @@
 // ほかの データを import しない（じゅんかんを さける）
 //
 // ・職業の種 … 使うと 今の 職業の 修行が 10回分 すすむ（その 職業の ボーナスが 少し。world/prizes-r50.js の jobBook と 同じ しくみ）
-// ・めずらしい 素材 5つ … 鍛冶屋の 効果の わくに 1こで 入れられる（値 +1。data/forge-fx.js の addFxMaterials）
+// ・めずらしい 素材 4つ … 手配の 魔物が かならず 落とす（qv-monsters.js の drops.bonus）。鍛冶屋の 効果の わくに 1こで 入れられる（値 +1。data/forge-fx.js の addFxMaterials）
 // ・乗り物 2つ … 出会いクエストの ごほうび（乗り物屋では 売らない。gift: true。絵は client/render/qv-art.js）
 // ・装備は 入れない（第117回の きまり）
 
@@ -12,7 +12,6 @@ export const QV_ITEM = {
   plume: 'qv_blue_plume',
   rainOrb: 'qv_rain_orb',
   shell: 'qv_rainbow_shell',
-  starPowder: 'qv_star_powder',
 };
 
 const mat = (name, desc) => ({ name, type: 'mat', price: 0, sell: 400, desc: `${desc}鍛冶屋で、鍛えた装備のわくに入れられる。` });
@@ -23,7 +22,6 @@ export const ITEMS_QV = {
   [QV_ITEM.plume]: mat('青い火の羽', '青い火の鳥の羽。夜になると、青くほんのり光る。'),
   [QV_ITEM.rainOrb]: mat('雨よびの玉', '雨よびの大ガエルが大事にしていた、透き通った玉。'),
   [QV_ITEM.shell]: mat('七色のこうら', '七色こうらの大ガニのこうらのかけら。見る向きで、色が変わる。'),
-  [QV_ITEM.starPowder]: mat('星の子のきらきら粉', '止まり木の島の星の子がくれた、きらきら光る粉。'),
 };
 
 // 読みがな（あいうえお順の ならびかえ）
@@ -33,7 +31,6 @@ export const QV_ITEM_KANA = {
   [QV_ITEM.plume]: 'あおいひのはね',
   [QV_ITEM.rainOrb]: 'あめよびのたま',
   [QV_ITEM.shell]: 'なないろのこうら',
-  [QV_ITEM.starPowder]: 'ほしのこのきらきらこ',
 };
 
 // 鍛冶屋の 効果（めずらしい ので 1こ で 入れられて 値が 1 上がる）
@@ -42,7 +39,6 @@ export const QV_FX_MATS = {
   [QV_ITEM.plume]: { weapon: 'el_fire', armor: 'res_fire', plus: 1, n: 1 },
   [QV_ITEM.rainOrb]: { weapon: 'el_bolt', armor: 'regen', plus: 1, n: 1 },
   [QV_ITEM.shell]: { weapon: 'el_light', armor: 'evade', plus: 1, n: 1 },
-  [QV_ITEM.starPowder]: { weapon: 'mana', armor: 'mpregen', plus: 1, n: 1 },
 };
 
 // 乗り物（data/vehicles.js で まぜる。乗り物屋では 売らない … jobs: []・gift: true）

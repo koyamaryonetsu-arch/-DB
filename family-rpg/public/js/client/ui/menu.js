@@ -546,13 +546,11 @@ export class FieldMenu {
         this.close();
         return openWorldMap(g);
       // 第50回 N4: 困っている人を 1人ずつ（地図に しるし）。いない ときは 右の 見本の まま
-      case 'quest': {
-        const ask = availableSubQuests(g.me).length ? () => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }) : null;
-        // より道 2.0: 受けている クエストを やめる（困っている人は その 下から）
-        if (qvHasList(g.me)) this.openView(() => qvView(this, ask ? () => this.pushView(ask) : null) || el('div', { class: 'muted', text: '今は、寄り道のクエストはない。' }));
-        else if (ask) this.openView(ask);
+      case 'quest':
+        if (availableSubQuests(g.me).length) this.openView(() => qvView(this, () => this.pushView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }))) || askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }));
+        // より道 2.0: 受けている クエストを やめる（ui/quests-v2.js。困っている人が いる 時は その 下から 見られる）
+        else if (qvHasList(g.me)) this.openView(() => qvView(this) || el('div', { class: 'muted', text: '今は、寄り道のクエストはない。' }));
         return undefined;
-      }
       case 'quit':
         this.menu.blur();
         return confirmBox(g.input, 'セーブしてタイトルにもどりますか？', 'はい', 'いいえ', this.sfx).then((ok) => {

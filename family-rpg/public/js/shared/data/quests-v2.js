@@ -67,7 +67,7 @@ export const QV_MEET = [
     need: 'c11_act1', night: false, roots: ['cook'], job: '料理人', item: 'star_shard',
     who: '星の子どものキラ', npc: 'qv_a3_host', sprite: 'c11a_folk1', spot: [10, 10],
     cond: '料理人の系統の人がパーティーにいて、星のかけらを持って、昼に止まり木の島に入る（第3部第3章第1幕のあと）',
-    reward: { items: [[QV_ITEM.jobSeed, 2], [QV_ITEM.starPowder, 1]], gold: 2000, title: '星の子のコックさん' },
+    reward: { items: [[QV_ITEM.jobSeed, 3]], gold: 2000, title: '星の子のコックさん' },
   },
   {
     id: 'a4', part: 4, name: '水の都の、家族自慢大会', place: 'c12c_capital', map: 'c12c_capital', town: '水の都アクアリア',
@@ -82,30 +82,35 @@ export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, 
 
 // ───────────── B 追うクエスト（手配の 魔物。大陸に 2・前の 世界に 2）─────────────
 //   area … 出る 所（その マップの その わくの 中の zone の マス）/ mark … クエストの 画面と 地図の しるし（さいごに 見た 所）/
-//   night … 夜だけ 出る / glow … 光の 色 / base・color … 仲間に なる 時の もとの 魔物と めずらしい 色（data/variants.js）
+//   night … 夜だけ 出る / glow … 光の 色 / base・color … 仲間に なる 時の もとの 魔物と めずらしい 色（data/variants.js）/
+//   drop … めずらしい 素材（はじめは ごほうびで 1つ。そのあとも たおす たびに 2回に 1回 落とす。qv-monsters.js の QV_MAT_DROPS）
 export const QV_WANTED = [
   {
     id: 'w1', name: '黄金の角の大ジカ', mon: QV_MON.deer, enc: 'qv_w1', land: 'old', map: 'north', zone: 'n_forest', area: [18, 78, 22, 18],
     mark: { map: 'north', x: 28, y: 86 }, need: 'c5_clear', night: false, glow: '#ffd84a',
     where: 'シロガネ地方の西の、静か雪の森', base: 'moss_deer', color: 'gold',
+    drop: QV_ITEM.antler,
     reward: { items: [[QV_ITEM.antler, 1], [QV_ITEM.jobSeed, 1]], gold: 5000, title: '黄金の角を見た人' },
   },
   {
     id: 'w2', name: '青い火の鳥', mon: QV_MON.bird, enc: 'qv_w2', land: 'old', map: 'south', zone: 's_dune', area: [64, 24, 24, 20],
     mark: { map: 'south', x: 76, y: 34 }, need: 'c7_clear', night: true, glow: '#58b4ff',
     where: 'コガネ地方の真ん中の、コガネ砂丘（夜だけ）', base: 'ember_bird', color: 'shadow',
+    drop: QV_ITEM.plume,
     reward: { egg: { theme: 'lava' }, items: [[QV_ITEM.plume, 1]], gold: 6000, title: '夜空の見張り番' },
   },
   {
     id: 'w3', name: '雨よびの大ガエル', mon: QV_MON.frog, enc: 'qv_w3', land: 'new', map: 'c12c_field', zone: 't12c_field', area: [34, 26, 22, 10],
     mark: { map: 'c12c_field', x: 44, y: 31 }, need: 'c12_act3', night: false, glow: '#5ae08a',
     where: '大陸の、かれ川の道の南の岩場', base: 'c12c_frog', color: 'gold',
+    drop: QV_ITEM.rainOrb,
     reward: { items: [[QV_ITEM.rainOrb, 1], [QV_ITEM.jobSeed, 2]], gold: 10000, title: '雨をよぶ人' },
   },
   {
     id: 'w4', name: '七色こうらの大ガニ', mon: QV_MON.crab, enc: 'qv_w4', land: 'new', map: 'c12d_lake', zone: 't12d_lake', area: [2, 14, 28, 7],
     mark: { map: 'c12d_lake', x: 16, y: 16 }, need: 'c12_act4', night: false, glow: '#ff7ad0',
     where: '大陸の、みなもと湖の南の岸', base: 'c12d_crab', color: 'red',
+    drop: QV_ITEM.shell,
     reward: { egg: { theme: 'water' }, items: [[QV_ITEM.shell, 1]], gold: 10000, title: '七色の岸の主' },
   },
 ];
@@ -189,7 +194,7 @@ export function meetText(q, c) {
     case 'a1': return p <= 2 ? '灯台島の発電機を調べよう' : p === 3 ? '発電機を直そう（設備屋の出番）' : p === 4 ? '灯台島の配電盤を調べよう' : 'カモメ港のミナトに知らせよう';
     case 'a2': return p <= 2 ? `里の雪を集めよう ${bitCount(b)}/3` : 'ユキマルと、雪の竜を作ろう';
     case 'a3': return p <= 2 ? `島の材料を集めよう ${bitCount(b)}/3` : 'キラにお弁当を作ろう（料理人の出番）';
-    case 'a4': return p <= 2 ? '広場の司会の人に話そう' : p === 3 ? `水の入ったおけを運ぼう ${bitCount(b)}/3` : '司会の人に話そう（最後の出し物）';
+    case 'a4': return p <= 2 ? '広場の司会の人に話そう' : p === 3 ? `水おけを運ぶ人を手伝おう ${bitCount(b)}/3` : '司会の人に話そう（最後の出し物）';
     default: return '';
   }
 }
