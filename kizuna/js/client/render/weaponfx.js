@@ -2,8 +2,8 @@
 // ・ぶきの しゅるい（剣・オノ・やり…）で うごきが かわる
 // ・おなじ しゅるいでも ぶきごとに いろや しかけが かわる（そざい・ぞくせい）
 // ・ランクが 高いほど（★は もっと）はでに なる
-import { ITEMS, lookBaseId } from '../../shared/data/items.js?v=a6da5a1da926';
-import { MONSTERS } from '../../shared/data/monsters.js?v=a6da5a1da926';
+import { ITEMS, lookBaseId } from '../../shared/data/items.js?v=fe13f94bb44c';
+import { MONSTERS } from '../../shared/data/monsters.js?v=fe13f94bb44c';
 
 // ───────────── いろ ─────────────
 // edge: やいばの いろ / glow: まわりの ひかり / core: まんなかの ひかり / spark: ひばな / chip: かけら

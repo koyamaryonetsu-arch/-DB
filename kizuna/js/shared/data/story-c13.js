@@ -14,13 +14,13 @@
 //   → 水の 都の 東の 門が 開く（maps/c13a.js）
 // ★ 明かりの国・風の国の 幕を 足す 時: maps/c13-flags.js の C13_KINGDOMS に 1行・下の KINGDOM_TABLES に 1行・applyCh13 に 1行
 // story-c12.js から 読まれないので、story.js・story-c12*.js を import しない こと
-import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=a6da5a1da926';
-import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=a6da5a1da926';
-import { C13_WAIT_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText } from './c13-kingdoms.js?v=a6da5a1da926';
-import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=a6da5a1da926';
+import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=fe13f94bb44c';
+import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=fe13f94bb44c';
+import { C13_WAIT_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText } from './c13-kingdoms.js?v=fe13f94bb44c';
+import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=fe13f94bb44c';
 // 第125回 A班: 第2幕「明かりの国」
-import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=a6da5a1da926';
-import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=a6da5a1da926';
+import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=fe13f94bb44c';
+import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=fe13f94bb44c';
 
 // ───── 第2章の 一本の 線（STORY_STEPS の c12_act4 の うしろ）。すきな じゅんの 国は 入れない ─────
 export const CH13_STEPS = [];

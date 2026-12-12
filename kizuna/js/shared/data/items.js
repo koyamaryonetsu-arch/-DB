@@ -8,80 +8,80 @@
 // unique: 1人 1つの 品（ボスが 落とす 物）。データを 合わせる ときに ふえすぎない
 // rarity: レア度 0〜5（★の 数。items-rare.js の assignRarity が つける。店の 品は 0）
 
-import { ITEMS_CH2 } from './items-ch2.js?v=a6da5a1da926';
-import { ITEMS_TM } from './items-tm.js?v=a6da5a1da926';
-import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js?v=a6da5a1da926';
-import { SKY_ITEMS, SKY_ITEM_KANA } from './sky.js?v=a6da5a1da926';
-import { ITEMS_FORGE, FORGE_KANA, addUpgradeItems } from './items-forge.js?v=a6da5a1da926';
-import { ITEMS_CASINO, CASINO_KANA } from './items-casino.js?v=a6da5a1da926';
-import { RARE_ITEMS, RARE_ITEM_KANA } from './monsters-rare.js?v=a6da5a1da926';
-import { ESCAPE_ITEMS, ESCAPE_KANA } from './escape.js?v=a6da5a1da926';
-import { ITEMS_CH3, CH3_ITEM_KANA } from './items-ch3.js?v=a6da5a1da926';
-import { ITEMS_CH4, CH4_ITEM_KANA } from './items-ch4.js?v=a6da5a1da926';
-import { ITEMS_TEMPLE, TEMPLE_ITEM_KANA } from './items-temple.js?v=a6da5a1da926';
-import { ITEMS_LAB, LAB_ITEM_KANA } from './items-lab.js?v=a6da5a1da926';
-import { ITEMS_TOWER, TOWER_ITEM_KANA } from './items-tower.js?v=a6da5a1da926';
-import { ITEMS_KUMOI, KUMOI_ITEM_KANA } from './items-kumoi.js?v=a6da5a1da926';
-import { ITEMS_HOSHIYOMI, HOSHIYOMI_ITEM_KANA } from './items-hoshiyomi.js?v=a6da5a1da926';
-import { ITEMS_EARTH, EARTH_ITEM_KANA } from './items-earth.js?v=a6da5a1da926';
-import { ITEMS_FINAL, FINAL_ITEM_KANA } from './items-final.js?v=a6da5a1da926';
-import { ITEMS_PAST, PAST_ITEM_KANA } from './items-past.js?v=a6da5a1da926';
-import { ITEMS_ROAD, ROAD_ITEM_KANA } from './items-road.js?v=a6da5a1da926';
-import { ITEMS_TOKEI, TOKEI_ITEM_KANA } from './items-tokei.js?v=a6da5a1da926';
-import { ITEMS_TOKEI6, TOKEI6_ITEM_KANA } from './items-tokei6.js?v=a6da5a1da926';
-import { ITEMS_C7, C7_ITEM_KANA } from './items-c7.js?v=a6da5a1da926';
-import { ITEMS_C7S, C7S_ITEM_KANA } from './items-c7s.js?v=a6da5a1da926';
-import { ITEMS_C7I, C7I_ITEM_KANA } from './items-c7i.js?v=a6da5a1da926';
-import { ITEMS_C8A, C8A_ITEM_KANA } from './items-c8a.js?v=a6da5a1da926';
-import { ITEMS_C8B, C8B_ITEM_KANA } from './items-c8b.js?v=a6da5a1da926';
-import { ITEMS_C8C, C8C_ITEM_KANA } from './items-c8c.js?v=a6da5a1da926';
-import { ITEMS_C8R, C8R_ITEM_KANA } from './items-c8r.js?v=a6da5a1da926';
-import { ITEMS_C9A, C9A_ITEM_KANA } from './items-c9a.js?v=a6da5a1da926';
-import { ITEMS_C9B, C9B_ITEM_KANA } from './items-c9b.js?v=a6da5a1da926';
-import { ITEMS_C9C, C9C_ITEM_KANA } from './items-c9c.js?v=a6da5a1da926';
-import { ITEMS_C9D, C9D_ITEM_KANA } from './items-c9d.js?v=a6da5a1da926';
-import { ITEMS_C10A, C10A_ITEM_KANA } from './items-c10a.js?v=a6da5a1da926';
+import { ITEMS_CH2 } from './items-ch2.js?v=fe13f94bb44c';
+import { ITEMS_TM } from './items-tm.js?v=fe13f94bb44c';
+import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js?v=fe13f94bb44c';
+import { SKY_ITEMS, SKY_ITEM_KANA } from './sky.js?v=fe13f94bb44c';
+import { ITEMS_FORGE, FORGE_KANA, addUpgradeItems } from './items-forge.js?v=fe13f94bb44c';
+import { ITEMS_CASINO, CASINO_KANA } from './items-casino.js?v=fe13f94bb44c';
+import { RARE_ITEMS, RARE_ITEM_KANA } from './monsters-rare.js?v=fe13f94bb44c';
+import { ESCAPE_ITEMS, ESCAPE_KANA } from './escape.js?v=fe13f94bb44c';
+import { ITEMS_CH3, CH3_ITEM_KANA } from './items-ch3.js?v=fe13f94bb44c';
+import { ITEMS_CH4, CH4_ITEM_KANA } from './items-ch4.js?v=fe13f94bb44c';
+import { ITEMS_TEMPLE, TEMPLE_ITEM_KANA } from './items-temple.js?v=fe13f94bb44c';
+import { ITEMS_LAB, LAB_ITEM_KANA } from './items-lab.js?v=fe13f94bb44c';
+import { ITEMS_TOWER, TOWER_ITEM_KANA } from './items-tower.js?v=fe13f94bb44c';
+import { ITEMS_KUMOI, KUMOI_ITEM_KANA } from './items-kumoi.js?v=fe13f94bb44c';
+import { ITEMS_HOSHIYOMI, HOSHIYOMI_ITEM_KANA } from './items-hoshiyomi.js?v=fe13f94bb44c';
+import { ITEMS_EARTH, EARTH_ITEM_KANA } from './items-earth.js?v=fe13f94bb44c';
+import { ITEMS_FINAL, FINAL_ITEM_KANA } from './items-final.js?v=fe13f94bb44c';
+import { ITEMS_PAST, PAST_ITEM_KANA } from './items-past.js?v=fe13f94bb44c';
+import { ITEMS_ROAD, ROAD_ITEM_KANA } from './items-road.js?v=fe13f94bb44c';
+import { ITEMS_TOKEI, TOKEI_ITEM_KANA } from './items-tokei.js?v=fe13f94bb44c';
+import { ITEMS_TOKEI6, TOKEI6_ITEM_KANA } from './items-tokei6.js?v=fe13f94bb44c';
+import { ITEMS_C7, C7_ITEM_KANA } from './items-c7.js?v=fe13f94bb44c';
+import { ITEMS_C7S, C7S_ITEM_KANA } from './items-c7s.js?v=fe13f94bb44c';
+import { ITEMS_C7I, C7I_ITEM_KANA } from './items-c7i.js?v=fe13f94bb44c';
+import { ITEMS_C8A, C8A_ITEM_KANA } from './items-c8a.js?v=fe13f94bb44c';
+import { ITEMS_C8B, C8B_ITEM_KANA } from './items-c8b.js?v=fe13f94bb44c';
+import { ITEMS_C8C, C8C_ITEM_KANA } from './items-c8c.js?v=fe13f94bb44c';
+import { ITEMS_C8R, C8R_ITEM_KANA } from './items-c8r.js?v=fe13f94bb44c';
+import { ITEMS_C9A, C9A_ITEM_KANA } from './items-c9a.js?v=fe13f94bb44c';
+import { ITEMS_C9B, C9B_ITEM_KANA } from './items-c9b.js?v=fe13f94bb44c';
+import { ITEMS_C9C, C9C_ITEM_KANA } from './items-c9c.js?v=fe13f94bb44c';
+import { ITEMS_C9D, C9D_ITEM_KANA } from './items-c9d.js?v=fe13f94bb44c';
+import { ITEMS_C10A, C10A_ITEM_KANA } from './items-c10a.js?v=fe13f94bb44c';
 // 第95回 B班: 第3部 第2章 第2幕（items-c10b.js）
-import { ITEMS_C10B, C10B_ITEM_KANA } from './items-c10b.js?v=a6da5a1da926';
+import { ITEMS_C10B, C10B_ITEM_KANA } from './items-c10b.js?v=fe13f94bb44c';
 // 第97回 B班: 第3部 第2章 第3幕（items-c10c.js）
-import { ITEMS_C10C, C10C_ITEM_KANA } from './items-c10c.js?v=a6da5a1da926';
+import { ITEMS_C10C, C10C_ITEM_KANA } from './items-c10c.js?v=fe13f94bb44c';
 // 第99回 B班: 第3部 第2章 第4幕（items-c10d.js）
-import { ITEMS_C10D, C10D_ITEM_KANA } from './items-c10d.js?v=a6da5a1da926';
+import { ITEMS_C10D, C10D_ITEM_KANA } from './items-c10d.js?v=fe13f94bb44c';
 // 第101回 B班: 第3部 第3章 第1幕（items-c11a.js）
-import { ITEMS_C11A, C11A_ITEM_KANA } from './items-c11a.js?v=a6da5a1da926';
+import { ITEMS_C11A, C11A_ITEM_KANA } from './items-c11a.js?v=fe13f94bb44c';
 // 第102回 B班: 第3部 第3章 第2幕（items-c11b.js）
-import { ITEMS_C11B, C11B_ITEM_KANA } from './items-c11b.js?v=a6da5a1da926';
+import { ITEMS_C11B, C11B_ITEM_KANA } from './items-c11b.js?v=fe13f94bb44c';
 // 第103回 B班: 第3部 第3章 第3幕（items-c11c.js）
-import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js?v=a6da5a1da926';
+import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js?v=fe13f94bb44c';
 // 第104回 B班: 第3部 第3章 第4幕（items-c11d.js）
-import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js?v=a6da5a1da926';
+import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js?v=fe13f94bb44c';
 // 第4部 第1章 第1幕（B班。items-c12a.js）
-import { ITEMS_C12A, C12A_ITEM_KANA } from './items-c12a.js?v=a6da5a1da926';
+import { ITEMS_C12A, C12A_ITEM_KANA } from './items-c12a.js?v=fe13f94bb44c';
 // 第4部 第1章 第2幕（B班。items-c12b.js）
-import { ITEMS_C12B, C12B_ITEM_KANA } from './items-c12b.js?v=a6da5a1da926';
+import { ITEMS_C12B, C12B_ITEM_KANA } from './items-c12b.js?v=fe13f94bb44c';
 // 第4部 第1章 第3幕（B班。items-c12c.js）
-import { ITEMS_C12C, C12C_ITEM_KANA } from './items-c12c.js?v=a6da5a1da926';
+import { ITEMS_C12C, C12C_ITEM_KANA } from './items-c12c.js?v=fe13f94bb44c';
 // 第4部 第1章 第4幕（B班。items-c12d.js … 第1章の 大事な 装備 みなもとの首飾り・素材）
-import { ITEMS_C12D, C12D_ITEM_KANA } from './items-c12d.js?v=a6da5a1da926';
+import { ITEMS_C12D, C12D_ITEM_KANA } from './items-c12d.js?v=fe13f94bb44c';
 // 第4部 第1章 第2幕（A班。だいじな 物 あわの首かざり。items-c12b-key.js）
-import { ITEMS_C12B_KEY, C12B_KEY_KANA } from './items-c12b-key.js?v=a6da5a1da926';
+import { ITEMS_C12B_KEY, C12B_KEY_KANA } from './items-c12b-key.js?v=fe13f94bb44c';
 // 第4部 第1章 第4幕（A班。だいじな 物 約束のしるし（水）。items-c12d-key.js）
-import { ITEMS_C12D_KEY, C12D_KEY_KANA } from './items-c12d-key.js?v=a6da5a1da926';
+import { ITEMS_C12D_KEY, C12D_KEY_KANA } from './items-c12d-key.js?v=fe13f94bb44c';
 // 第4部 第2章 第1幕（B班。items-c13a.js … ボスの 素材 グリンチョのごちそう袋。店は ランク 17 の まま）
-import { ITEMS_C13A, C13A_ITEM_KANA } from './items-c13a.js?v=a6da5a1da926';
+import { ITEMS_C13A, C13A_ITEM_KANA } from './items-c13a.js?v=fe13f94bb44c';
 // 第4部 第2章 第1幕（A班。だいじな 物 約束のしるし（実り）。items-c13a-key.js）
-import { ITEMS_C13A_KEY, C13A_KEY_KANA } from './items-c13a-key.js?v=a6da5a1da926';
+import { ITEMS_C13A_KEY, C13A_KEY_KANA } from './items-c13a-key.js?v=fe13f94bb44c';
 // 第4部 第2章 第2幕（A班。だいじな 物 約束のしるし（明かり）・朝日のかけら。items-c13b-key.js）
-import { ITEMS_C13B_KEY, C13B_KEY_KANA } from './items-c13b-key.js?v=a6da5a1da926';
+import { ITEMS_C13B_KEY, C13B_KEY_KANA } from './items-c13b-key.js?v=fe13f94bb44c';
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
-import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js?v=a6da5a1da926';
-import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js?v=a6da5a1da926';
+import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js?v=fe13f94bb44c';
+import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js?v=fe13f94bb44c';
 // 第37回 A: サファラ闘技場の ごほうび
-import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js?v=a6da5a1da926';
-import { POWDER_ITEMS, POWDER_KANA } from './friend-powder.js?v=a6da5a1da926';
-import { FIELD27_ITEMS, FIELD27_KANA } from './abilities-field27.js?v=a6da5a1da926';
-import { RARE_GEAR, RARE_GEAR_KANA, assignRarity } from './items-rare.js?v=a6da5a1da926';
-import { applyGearLooks } from './gear-looks.js?v=a6da5a1da926';
+import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js?v=fe13f94bb44c';
+import { POWDER_ITEMS, POWDER_KANA } from './friend-powder.js?v=fe13f94bb44c';
+import { FIELD27_ITEMS, FIELD27_KANA } from './abilities-field27.js?v=fe13f94bb44c';
+import { RARE_GEAR, RARE_GEAR_KANA, assignRarity } from './items-rare.js?v=fe13f94bb44c';
+import { applyGearLooks } from './gear-looks.js?v=fe13f94bb44c';
 
 export const ITEMS = {
   // ───── つかう どうぐ ─────
@@ -278,7 +278,7 @@ Object.assign(ITEMS, ITEMS_CH2, ITEMS_TM);
 // 夜の 品物（night.js）・空の 旅（sky.js）
 Object.assign(ITEMS, NIGHT_ITEMS, SKY_ITEMS);
 // 第6章 Step 1・2（A）の 大事な物: 時の砂時計・星の木のなえ・星のしずく（items-ch6-key.js）
-import { CH6_KEY_ITEMS, CH6_KEY_KANA } from './items-ch6-key.js?v=a6da5a1da926'; Object.assign(ITEMS, CH6_KEY_ITEMS);
+import { CH6_KEY_ITEMS, CH6_KEY_KANA } from './items-ch6-key.js?v=fe13f94bb44c'; Object.assign(ITEMS, CH6_KEY_ITEMS);
 // ふしぎなかじの 素材と 作れる 装備（items-forge.js）
 Object.assign(ITEMS, ITEMS_FORGE);
 // カジノの 景品・メダル王の ごほうび（items-casino.js）
@@ -383,36 +383,36 @@ Object.assign(ITEMS, POWDER_ITEMS);
 // 魔物よせの笛（abilities-field27.js）
 Object.assign(ITEMS, FIELD27_ITEMS);
 // 第31回: しあわせのぼうし・こうふくのくつ（items-r31.js）
-import { ITEMS_R31, R31_ITEM_KANA } from './items-r31.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_R31);
+import { ITEMS_R31, R31_ITEM_KANA } from './items-r31.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_R31);
 // 第32回: ひみつのダンジョンの お店だけの 回復薬（items-secret.js）
-import { SD_POTIONS, SD_POTION_KANA } from './items-secret.js?v=a6da5a1da926'; Object.assign(ITEMS, SD_POTIONS);
+import { SD_POTIONS, SD_POTION_KANA } from './items-secret.js?v=fe13f94bb44c'; Object.assign(ITEMS, SD_POTIONS);
 // 第31回: レア装備（items-rare.js）と、すべての 装備の レア度（★1〜★5。店の 品は 0）
 Object.assign(ITEMS, RARE_GEAR);
 // 第32回: れん金がまの 品・生まれ変わりの 武器（items-alchemy.js）
-import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js?v=a6da5a1da926'; Object.assign(ITEMS, ALCHEMY_ITEMS);
+import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js?v=fe13f94bb44c'; Object.assign(ITEMS, ALCHEMY_ITEMS);
 // 第33回: 11の 職業の 装備（items-r33.js。店の 品と レア装備）
-import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_R33);
+import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_R33);
 // 第39回 C・第41回: お仕事いらい板の たのまれごとの ★5の アクセサリーと 大事な物（items-family.js）
-import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js?v=a6da5a1da926'; Object.assign(ITEMS, FAMILY_ITEMS);
+import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js?v=fe13f94bb44c'; Object.assign(ITEMS, FAMILY_ITEMS);
 // 第44回（ポケモン P1）: 進化の 石・かわらずのいし・ふしぎないでんし（items-pokemon.js）
-import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js?v=a6da5a1da926'; Object.assign(ITEMS, POKEMON_ITEMS);
+import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js?v=fe13f94bb44c'; Object.assign(ITEMS, POKEMON_ITEMS);
 // 第45回（ドラクエふう D1）: 四季のこよみ・竜王のしるし（素材配合の 大事な物。items-dqm.js）
-import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js?v=a6da5a1da926'; Object.assign(ITEMS, DQM_ITEMS);
+import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js?v=fe13f94bb44c'; Object.assign(ITEMS, DQM_ITEMS);
 // 第53回 D: 色の石（配合で 色ちがいの 子。breed-mix.js）
-import { MIX_ITEMS, MIX_ITEM_KANA } from './breed-mix.js?v=a6da5a1da926'; Object.assign(ITEMS, MIX_ITEMS);
+import { MIX_ITEMS, MIX_ITEM_KANA } from './breed-mix.js?v=fe13f94bb44c'; Object.assign(ITEMS, MIX_ITEMS);
 // 第50回 D3: 景品の 品（カジノ・小さなメダル・星のかけら。items-prize-r50.js）
-import { ITEMS_PRIZE_R50, PRIZE_R50_KANA } from './items-prize-r50.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_PRIZE_R50);
+import { ITEMS_PRIZE_R50, PRIZE_R50_KANA } from './items-prize-r50.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_PRIZE_R50);
 // 第65回 D1: かじ屋の ランク6〜10の 装備・れん金の 第6章・第7章の 品（items-craft-r65.js）
-import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_CRAFT_R65);
+import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_CRAFT_R65);
 // 第81回: 全滅で へる お金が 少なく なる アクセサリー（items-r81.js）
-import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_R81);
+import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_R81);
 // 第117回 T班: 宝の地図 2.0 の テーマの 素材（items-tm2.js）
-import { TM_MATS, TM_MAT_KANA } from './items-tm2.js?v=a6da5a1da926'; Object.assign(ITEMS, TM_MATS);
+import { TM_MATS, TM_MAT_KANA } from './items-tm2.js?v=fe13f94bb44c'; Object.assign(ITEMS, TM_MATS);
 // 第88回: 作品を 思い出す 装備（items-r88.js）。伝説の 数字は その 種類の いちばん 強い 品に 合わせる（fitR88Legends。新しい 品は この 行より 上に）
-import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
+import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
 // 第117回 G2班: 職業ごとの ★5 の 武器（210本。宝の地図の 主の ごほうび。items-r117-job5.js）。
 //   作品の 伝説の 数字（fitR88Legends）を 合わせた あとに 足す（この 武器で 作品の 伝説が 強く ならない）
-import { ITEMS_R117_JOB5, R117_JOB5_KANA } from './items-r117-job5.js?v=a6da5a1da926'; Object.assign(ITEMS, ITEMS_R117_JOB5);
+import { ITEMS_R117_JOB5, R117_JOB5_KANA } from './items-r117-job5.js?v=fe13f94bb44c'; Object.assign(ITEMS, ITEMS_R117_JOB5);
 assignRarity(ITEMS);
 // 第38回 D: 見た目の 武器と 盾の 形（look。gear-looks.js）
 applyGearLooks(ITEMS);

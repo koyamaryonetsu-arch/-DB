@@ -11,10 +11,10 @@
 // 59. よいやみ村の、消えたランプ（設備屋の 流れ）… 火を 消して さわる・すすを ふく・しんを そろえる。とけると 村の 小さな ランプが ともる
 // 60. よいやみ村の、こわがりな子どもたち（アイドルの 流れ）… 目の 高さで 話す・手拍子の 歌・手を つなぐ
 // 61. ランプールの、影絵しばい（旅芸人の 流れ。酒場の 仲間の 旅芸人でも できる）… 周りを 少し 暗く・手を 明かりに 近づける・お話に 合わせる
-import { S, N, proOf, need } from './fq-common.js?v=a6da5a1da926';
-import { rewardSteps } from './sidequests-work2.js?v=a6da5a1da926';
-import { quiz } from './sidequests-work9.js?v=a6da5a1da926';
-import { WQ16, WQ16_OPEN } from '../maps/work-quests16.js?v=a6da5a1da926';
+import { S, N, proOf, need } from './fq-common.js?v=fe13f94bb44c';
+import { rewardSteps } from './sidequests-work2.js?v=fe13f94bb44c';
+import { quiz } from './sidequests-work9.js?v=fe13f94bb44c';
+import { WQ16, WQ16_OPEN } from '../maps/work-quests16.js?v=fe13f94bb44c';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

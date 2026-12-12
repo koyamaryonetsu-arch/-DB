@@ -4,9 +4,9 @@
 //
 // ★ 明かりの国・風の国の 幕を 足す 時は、下の C13_KINGDOMS に 1行 足すだけ
 //   （目標「四つの王国をめぐろう（残り：…）」・しおりの 第2章・行き先 は この 表を 見る。data/story-c13.js・world/shiori.js）
-import { PART4_C13A_OPEN, C13A_ACT0, C13A, C13A_KINGDOM, C13A_ACT_TITLE, C13_CHAPTER_TITLE } from './c13a-flags.js?v=a6da5a1da926';
+import { PART4_C13A_OPEN, C13A_ACT0, C13A, C13A_KINGDOM, C13A_ACT_TITLE, C13_CHAPTER_TITLE } from './c13a-flags.js?v=fe13f94bb44c';
 // 第125回 A班: 第2幕 明かりの国（maps/c13b-flags.js）
-import { PART4_C13B_OPEN, C13B, C13B_KINGDOM, C13B_ACT_TITLE } from './c13b-flags.js?v=a6da5a1da926';
+import { PART4_C13B_OPEN, C13B, C13B_KINGDOM, C13B_ACT_TITLE } from './c13b-flags.js?v=fe13f94bb44c';
 
 // ───── 章の 名前（10-0）─────
 export const C13_CHAPTER = 13; // 中の 番号（しおりの 表示は「第4部 第2章」）

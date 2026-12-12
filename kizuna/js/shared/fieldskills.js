@@ -5,12 +5,12 @@
 //   ・ルーラは 洞窟や 塔の 中では 出さない（天井に 頭を ぶつける だけ）。リレミトは フィールドでは 出さない
 //   ・MPが 足りない 技・唱える 人が 死んでいる ときは 出すが えらべない（why: 'mp' / 'dead'）
 //   ・呪文が ふうじられた 場所（noSpells。王家のピラミッド 2階）では 呪文を 出すが えらべない（why: 'seal'）
-import { ABILITIES } from './data/abilities.js?v=a6da5a1da926';
-import { ITEMS } from './data/items.js?v=a6da5a1da926';
-import { learnedAbilities, mpCost, comboAllowed, weaponOk } from './stats.js?v=a6da5a1da926';
-import { spellSealed } from './battle.js?v=a6da5a1da926';
-import { effectTab } from './skill-tabs.js?v=a6da5a1da926';
-import { sortByStdPower } from './skill-sort.js?v=a6da5a1da926';
+import { ABILITIES } from './data/abilities.js?v=fe13f94bb44c';
+import { ITEMS } from './data/items.js?v=fe13f94bb44c';
+import { learnedAbilities, mpCost, comboAllowed, weaponOk } from './stats.js?v=fe13f94bb44c';
+import { spellSealed } from './battle.js?v=fe13f94bb44c';
+import { effectTab } from './skill-tabs.js?v=fe13f94bb44c';
+import { sortByStdPower } from './skill-sort.js?v=fe13f94bb44c';
 
 // mapKind: 今いる マップの しゅるい（'field' なら そと）
 // へんじ: [{ id, cost, ok, why }]（覚えた じゅん）

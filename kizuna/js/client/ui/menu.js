@@ -1,121 +1,121 @@
 // フィールドの メニュー
-import { HAND_NAMES, handPref, nextHand } from './hand.js?v=a6da5a1da926';
-import { layoutEditor, loadLayout, saveLayout } from './layout.js?v=a6da5a1da926';
-import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=a6da5a1da926';
+import { HAND_NAMES, handPref, nextHand } from './hand.js?v=fe13f94bb44c';
+import { layoutEditor, loadLayout, saveLayout } from './layout.js?v=fe13f94bb44c';
+import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=fe13f94bb44c';
 // 第88回: 作品の 品の しるし（雷+5・使う。shared/gear-r88-view.js）
-import { r88Short } from '../../shared/gear-r88-view.js?v=a6da5a1da926';
+import { r88Short } from '../../shared/gear-r88-view.js?v=fe13f94bb44c';
 // 第88回 G2班: 形を かえる 武器（鋼金暗器。shared/gear-r88.js）
-import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js?v=a6da5a1da926';
-import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js?v=a6da5a1da926';
-import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=a6da5a1da926';
+import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js?v=fe13f94bb44c';
+import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js?v=fe13f94bb44c';
+import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=fe13f94bb44c';
 // 第106回: コントローラーの 操作を そろえた 時の CSS（道具の 場所の タブ など）
-import './r106-css.js?v=a6da5a1da926';
+import './r106-css.js?v=fe13f94bb44c';
 // 第107回: 覚えた技の 見方の タブ・ひらめき技の 色分け（docs/plan-r107-grid.md）
-import './r107-css.js?v=a6da5a1da926';
+import './r107-css.js?v=fe13f94bb44c';
 // 第114回 A1班: お気に入りの 数（.fav-count）
-import './r114-css.js?v=a6da5a1da926';
-import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js?v=a6da5a1da926';
-import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js?v=a6da5a1da926';
+import './r114-css.js?v=fe13f94bb44c';
+import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js?v=fe13f94bb44c';
+import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js?v=fe13f94bb44c';
 // 第33回: 技の 名前は 見ている キャラ むけ（男の子の 美少女戦士・セーラームーンは タキシード仮面ふう）
-import { abilityFor, dualForView } from '../../shared/ability-label.js?v=a6da5a1da926';
+import { abilityFor, dualForView } from '../../shared/ability-label.js?v=fe13f94bb44c';
 // 職業の 名前は その 人 むけ（男の子の 美少女戦士は「仮面のしんし」、セーラームーンは「タキシード仮面」。第33回）
-import { jobLabel } from '../../shared/job-label.js?v=a6da5a1da926';
+import { jobLabel } from '../../shared/job-label.js?v=fe13f94bb44c';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
-import { nowBonusBox } from './job-bonus-view.js?v=a6da5a1da926';
-import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds, waitOn } from '../../shared/battle.js?v=a6da5a1da926';
-import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js?v=a6da5a1da926';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=a6da5a1da926';
-import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js?v=a6da5a1da926';
-import { HIRAMEKI } from '../../shared/data/hirameki.js?v=a6da5a1da926';
-import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualMateNames, dualMateText } from '../../shared/data/dual.js?v=a6da5a1da926';
-import { addDualCss } from '../render/dualfx.js?v=a6da5a1da926';
-import { MONSTERS } from '../../shared/data/monsters.js?v=a6da5a1da926';
+import { nowBonusBox } from './job-bonus-view.js?v=fe13f94bb44c';
+import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds, waitOn } from '../../shared/battle.js?v=fe13f94bb44c';
+import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js?v=fe13f94bb44c';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=fe13f94bb44c';
+import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js?v=fe13f94bb44c';
+import { HIRAMEKI } from '../../shared/data/hirameki.js?v=fe13f94bb44c';
+import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualMateNames, dualMateText } from '../../shared/data/dual.js?v=fe13f94bb44c';
+import { addDualCss } from '../render/dualfx.js?v=fe13f94bb44c';
+import { MONSTERS } from '../../shared/data/monsters.js?v=fe13f94bb44c';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=a6da5a1da926';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=a6da5a1da926';
-import { monsterDrops } from '../../shared/data/loot.js?v=a6da5a1da926';
-import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js?v=a6da5a1da926';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=fe13f94bb44c';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=fe13f94bb44c';
+import { monsterDrops } from '../../shared/data/loot.js?v=fe13f94bb44c';
+import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js?v=fe13f94bb44c';
 // 第44回（ポケモン P1）: 進化の ヒント
-import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js?v=a6da5a1da926';
-import { TACTICS, tacticsItemHtml } from '../../shared/ai.js?v=a6da5a1da926';
-import { PLACES } from '../../shared/maps/overworld.js?v=a6da5a1da926';
-import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js?v=a6da5a1da926';
-import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js?v=a6da5a1da926';
-import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js?v=a6da5a1da926';
-import { T, TILE_INFO } from '../../shared/tiles.js?v=a6da5a1da926';
-import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js?v=a6da5a1da926';
+import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js?v=fe13f94bb44c';
+import { TACTICS, tacticsItemHtml } from '../../shared/ai.js?v=fe13f94bb44c';
+import { PLACES } from '../../shared/maps/overworld.js?v=fe13f94bb44c';
+import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js?v=fe13f94bb44c';
+import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js?v=fe13f94bb44c';
+import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js?v=fe13f94bb44c';
+import { T, TILE_INFO } from '../../shared/tiles.js?v=fe13f94bb44c';
+import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js?v=fe13f94bb44c';
 // 第71回: 命令の 一覧に 出さない 技（cmdOff）と オートで 使わない 技（autoOff）を 分けた
 // 第118回 R2（M4）: 1つの「使わない 技」に まとめた（オートでも 自分で 選ぶ 時も 出ない。shared/cmd-off.js の offList）
-import { cmdOffList, offList } from '../../shared/cmd-off.js?v=a6da5a1da926';
-import { FAV_MAX, FAV_GROUPS, favApply, favFull, favFullText, favGroup, favCount, favAutoOrder, favIsAuto } from '../../shared/favorites.js?v=a6da5a1da926';
+import { cmdOffList, offList } from '../../shared/cmd-off.js?v=fe13f94bb44c';
+import { FAV_MAX, FAV_GROUPS, favApply, favFull, favFullText, favGroup, favCount, favAutoOrder, favIsAuto } from '../../shared/favorites.js?v=fe13f94bb44c';
 // 第120回 R10: お気に入りの「お任せの並びにもどす」（r120-css.js）
-import { FAV_AUTO_LABEL, FAV_AUTO_INFO } from './r120-css.js?v=a6da5a1da926';
-import '../battle-buffs.js?v=a6da5a1da926';
-import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js?v=a6da5a1da926';
-import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js?v=a6da5a1da926';
-import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js?v=a6da5a1da926';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=a6da5a1da926';
-import { previewCache } from '../render/hero.js?v=a6da5a1da926';
-import { monsterCanvas } from '../render/monsters.js?v=a6da5a1da926';
-import { mapIconCanvas, boardIconURL } from '../render/boards.js?v=a6da5a1da926';
-import { medalItemRow, walletView } from './casino.js?v=a6da5a1da926';
-import { compareTeam, whoItems } from './counter.js?v=a6da5a1da926';
-import { faceURL } from '../field.js?v=a6da5a1da926';
-import { partyRows } from './hud.js?v=a6da5a1da926';
-import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js?v=a6da5a1da926';
-import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js?v=a6da5a1da926';
-import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js?v=a6da5a1da926';
-import { memberTalk, talkFor } from '../../shared/data/party-talk.js?v=a6da5a1da926';
-import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js?v=a6da5a1da926';
+import { FAV_AUTO_LABEL, FAV_AUTO_INFO } from './r120-css.js?v=fe13f94bb44c';
+import '../battle-buffs.js?v=fe13f94bb44c';
+import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js?v=fe13f94bb44c';
+import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js?v=fe13f94bb44c';
+import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js?v=fe13f94bb44c';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=fe13f94bb44c';
+import { previewCache } from '../render/hero.js?v=fe13f94bb44c';
+import { monsterCanvas } from '../render/monsters.js?v=fe13f94bb44c';
+import { mapIconCanvas, boardIconURL } from '../render/boards.js?v=fe13f94bb44c';
+import { medalItemRow, walletView } from './casino.js?v=fe13f94bb44c';
+import { compareTeam, whoItems } from './counter.js?v=fe13f94bb44c';
+import { faceURL } from '../field.js?v=fe13f94bb44c';
+import { partyRows } from './hud.js?v=fe13f94bb44c';
+import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js?v=fe13f94bb44c';
+import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js?v=fe13f94bb44c';
+import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js?v=fe13f94bb44c';
+import { memberTalk, talkFor } from '../../shared/data/party-talk.js?v=fe13f94bb44c';
+import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js?v=fe13f94bb44c';
 // 第117回 T班: 魔物の 卵（ui/eggs.js）
-import { eggRows, eggDetail, openEgg } from './eggs.js?v=a6da5a1da926';
-import { rareNameHtml } from './rarity.js?v=a6da5a1da926';
+import { eggRows, eggDetail, openEgg } from './eggs.js?v=fe13f94bb44c';
+import { rareNameHtml } from './rarity.js?v=fe13f94bb44c';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
-import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js?v=a6da5a1da926';
-import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js?v=a6da5a1da926';
-import { themeHex } from '../render/themes.js?v=a6da5a1da926';
-import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js?v=a6da5a1da926';
-import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js?v=a6da5a1da926';
-import { readErrLog, errLogText, clearErrLog } from '../errlog.js?v=a6da5a1da926';
-import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldskills.js?v=a6da5a1da926';
+import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js?v=fe13f94bb44c';
+import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js?v=fe13f94bb44c';
+import { themeHex } from '../render/themes.js?v=fe13f94bb44c';
+import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js?v=fe13f94bb44c';
+import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js?v=fe13f94bb44c';
+import { readErrLog, errLogText, clearErrLog } from '../errlog.js?v=fe13f94bb44c';
+import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldskills.js?v=fe13f94bb44c';
 // 第69回: 技の ならび（弱い じゅん）・お気に入りの ならびかえ
-import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js?v=a6da5a1da926';
+import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js?v=fe13f94bb44c';
 // 第71回 E: 覚えた技の 2つの 見方（種類で見る・職業で見る）
-import { LEARN_SECS, learnedKindTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js?v=a6da5a1da926';
-import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js?v=a6da5a1da926';
-import './r69-css.js?v=a6da5a1da926';
+import { LEARN_SECS, learnedKindTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js?v=fe13f94bb44c';
+import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js?v=fe13f94bb44c';
+import './r69-css.js?v=fe13f94bb44c';
 // 第111回 A班: 作戦の 技の 画面の タブ・全部使う／全部使わない の CSS
-import './r111-css.js?v=a6da5a1da926';
-import { bindForgeViewer } from './forge.js?v=a6da5a1da926';
-import './r35-css.js?v=a6da5a1da926';
-import { newsView } from './news.js?v=a6da5a1da926';
+import './r111-css.js?v=fe13f94bb44c';
+import { bindForgeViewer } from './forge.js?v=fe13f94bb44c';
+import './r35-css.js?v=fe13f94bb44c';
+import { newsView } from './news.js?v=fe13f94bb44c';
 // 第77回 D: 音楽を聞く（ui/soundtest.js）
-import { openSoundTest } from './soundtest.js?v=a6da5a1da926';
+import { openSoundTest } from './soundtest.js?v=fe13f94bb44c';
 // 第50回 N4: 困っている人（ui/subquest-hints.js）
-import { askSection, askView } from './subquest-hints.js?v=a6da5a1da926';
+import { askSection, askView } from './subquest-hints.js?v=fe13f94bb44c';
 // より道 2.0: 出会い・手配書の クエストの 画面（受けている・見つけた・おわった・やめる。ui/quests-v2.js）
-import { qvSection, qvView } from './quests-v2.js?v=a6da5a1da926';
-import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js?v=a6da5a1da926';
-import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js?v=a6da5a1da926';
-import { hasUnreadNews } from '../../shared/data/news.js?v=a6da5a1da926';
-import { vehicleMenuView } from './vehicles.js?v=a6da5a1da926';
+import { qvSection, qvView } from './quests-v2.js?v=fe13f94bb44c';
+import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js?v=fe13f94bb44c';
+import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js?v=fe13f94bb44c';
+import { hasUnreadNews } from '../../shared/data/news.js?v=fe13f94bb44c';
+import { vehicleMenuView } from './vehicles.js?v=fe13f94bb44c';
 // 第38回 B: 職業の試練（職業レベルの 上限・しょうごう・修行の とちゅう）
-import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js?v=a6da5a1da926';
+import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js?v=fe13f94bb44c';
 // 第50回 N6: 家族に 道具を あげる（ui/gift.js）
-import { canGift, giftFlow } from './gift.js?v=a6da5a1da926';
+import { canGift, giftFlow } from './gift.js?v=fe13f94bb44c';
 // 第50回 N3: 大事な物の すぐ使う ボタン（data/quick-item.js）
-import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js?v=a6da5a1da926';
-import { openStampEditor } from './stamps.js?v=a6da5a1da926';
+import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js?v=fe13f94bb44c';
+import { openStampEditor } from './stamps.js?v=fe13f94bb44c';
 // 第51回 B: 家族のけいじ板（ui/family-board.js）
-import { familyBoardView, hasBoardUnread } from './family-board.js?v=a6da5a1da926';
+import { familyBoardView, hasBoardUnread } from './family-board.js?v=fe13f94bb44c';
 // 第51回 F: 幻の書（ui/phantom-book.js）
-import { phantomBookView } from './phantom-book.js?v=a6da5a1da926';
+import { phantomBookView } from './phantom-book.js?v=fe13f94bb44c';
 // 第78回: 冒険のしおり（ui/shiori.js。入口は MAIN・preview・select の 3か所だけ）
-import { shioriPreview, openShiori } from './shiori.js?v=a6da5a1da926';
+import { shioriPreview, openShiori } from './shiori.js?v=fe13f94bb44c';
 // 第78回 3-10: 家族ミッション（ui/missions.js。入口は MAIN・open・preview・select の 4か所だけ）
-import { missionsPreview, openMissions, prefetchMissions } from './missions.js?v=a6da5a1da926';
+import { missionsPreview, openMissions, prefetchMissions } from './missions.js?v=fe13f94bb44c';
 // 第103回 A班: ミニマップに アルゴルが 今 いる 台（client/c11c-view.js）
-import { drawC11cMini } from '../c11c-view.js?v=a6da5a1da926';
+import { drawC11cMini } from '../c11c-view.js?v=fe13f94bb44c';
 
 // 見た目装備の せつめい
 const LOOK_HELP = '見た目だけを、持っている装備に変える（強さは変わらない）\n職業で装備できない物も選べる。「装備なし」も選べる';

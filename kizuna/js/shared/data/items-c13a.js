@@ -11,7 +11,7 @@
 //   新しい 素材 1つ: グリンチョのごちそう袋（c13a_feast_sack。鍛冶屋の 効果の わく … 武器 悪魔に強い ／ 防具 HPアップ。1こ で 入れられる・値 +1）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c13a_（素材）
-import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from './items-c12c.js?v=a6da5a1da926';
+import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from './items-c12c.js?v=fe13f94bb44c';
 
 // ───── 実りの国 ハーベスタの 店（ランク 17 の まま。水の都と 同じ ならび）─────
 export const C13A_TOWN_ARMS = [...C12C_CAPITAL_ARMS];

@@ -2,14 +2,14 @@
 // ・時計: サーバーの 時こく（game.timeOffset）＋ パーティーの 時計の ずれ（party.clockShift）。宿屋の だいほんの とちゅうは
 //   えんしゅつ（['clock', ずれ]）まで 前の 空の まま
 // ・大鳥フウラ: サーバー（shared/world/travel.js）が きめた flying を うけて、とぶ・おりる えんしゅつと え を かく
-import { el, toast, ListMenu } from './ui/dom.js?v=a6da5a1da926';
-import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=a6da5a1da926';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=a6da5a1da926';
-import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=a6da5a1da926';
-import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=a6da5a1da926';
-import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=a6da5a1da926';
-import { playerSprite } from './field.js?v=a6da5a1da926';
-import { equipKey } from './render/chars.js?v=a6da5a1da926';
+import { el, toast, ListMenu } from './ui/dom.js?v=fe13f94bb44c';
+import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=fe13f94bb44c';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=fe13f94bb44c';
+import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=fe13f94bb44c';
+import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=fe13f94bb44c';
+import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=fe13f94bb44c';
+import { playerSprite } from './field.js?v=fe13f94bb44c';
+import { equipKey } from './render/chars.js?v=fe13f94bb44c';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）

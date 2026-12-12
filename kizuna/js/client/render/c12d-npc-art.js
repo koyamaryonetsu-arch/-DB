@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 9）
 // 人は 今 ある 絵（王・手紙の 子・博士 … render/c12c-npc-art.js。ポケット団 … render/c12a-npc-art.js）
 // とくべつな え: 湖の 竜（起きて いる・ねむって いる）・ポケット団が 乗った 古い ロボ（山の 3階の 中ボスの すがた）
-import { Painter } from './pixel.js?v=a6da5a1da926';
+import { Painter } from './pixel.js?v=fe13f94bb44c';
 
 export const C12D_NPC_LOOKS = {};
 

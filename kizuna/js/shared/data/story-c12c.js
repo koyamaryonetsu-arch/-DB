@@ -10,15 +10,15 @@
 // ※ 守る こと（8-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C12C, C12C_ACT0, C12C_TRACKS, C12C_BATTLE, C12C_ACT_TITLE, C12C_SHOP } from '../maps/c12c-flags.js?v=a6da5a1da926';
+import { C12C, C12C_ACT0, C12C_TRACKS, C12C_BATTLE, C12C_ACT_TITLE, C12C_SHOP } from '../maps/c12c-flags.js?v=fe13f94bb44c';
 import {
   C12C_MAP, C12C_MARK, C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_BUBBLE_NAME, C12C_GRANNY, C12C_BOSS_MON, C12C_PORT,
-} from '../maps/c12c-names.js?v=a6da5a1da926';
-import { FIELD_POS12C, VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C, SPILL12C } from '../maps/c12c-rows.js?v=a6da5a1da926';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=a6da5a1da926';
-import { MONSTERS } from './monsters.js?v=a6da5a1da926';
-import { mergeBossHints } from './boss-hints.js?v=a6da5a1da926';
-import { innSteps } from './inn.js?v=a6da5a1da926';
+} from '../maps/c12c-names.js?v=fe13f94bb44c';
+import { FIELD_POS12C, VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C, SPILL12C } from '../maps/c12c-rows.js?v=fe13f94bb44c';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=fe13f94bb44c';
+import { MONSTERS } from './monsters.js?v=fe13f94bb44c';
+import { mergeBossHints } from './boss-hints.js?v=fe13f94bb44c';
+import { innSteps } from './inn.js?v=fe13f94bb44c';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

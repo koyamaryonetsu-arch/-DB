@@ -1,6 +1,6 @@
 // 第4部 第2章 第1幕「食べ物の国」の だいじな 物（第124回 A班。台本で わたす。data/story-c13a.js）
 // ※ ネタバレ注意（docs/plan-part4.md の 11）。第2章の 大事な 装備は 第4幕に 1つ（10-0）
-import { C13A_PROMISE_ITEM } from '../maps/c13a-names.js?v=a6da5a1da926';
+import { C13A_PROMISE_ITEM } from '../maps/c13a-names.js?v=fe13f94bb44c';
 
 export const ITEMS_C13A_KEY = {
   [C13A_PROMISE_ITEM]: {

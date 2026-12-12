@@ -8,9 +8,9 @@
 //   ルーラを 唱えられる 所: フィールド（kind 'field'）・町の 地図（kind 'town'）の 町の わくの 中・cast の ある 場所の わくの 中
 //   （前は フィールド だけで、とまり木の島・月の都・ヒカリゴケの里の 中では「天井に頭をぶつけた」に なって いた）
 // world・client の どちらからも 読む（world の ファイルを import しない）
-import { MAPS } from '../maps/index.js?v=a6da5a1da926';
-import { PLACES } from '../maps/overworld.js?v=a6da5a1da926';
-import { SEA_PLACES } from '../maps/ch2.js?v=a6da5a1da926';
+import { MAPS } from '../maps/index.js?v=fe13f94bb44c';
+import { PLACES } from '../maps/overworld.js?v=fe13f94bb44c';
+import { SEA_PLACES } from '../maps/ch2.js?v=fe13f94bb44c';
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
 

@@ -14,16 +14,16 @@
 // バランス: 作った 物・きたえた 物を 売っても、かかった ゴールドと 素材より 高くは ならない（テストで たしかめる）
 // 第117回 G1班: 限界突破（★1〜★3）は 新しくは できない（今 ある ★の 品は その まま の 強さ）。
 //            +3 と +5 まで 鍛えると 効果の わくが 1つずつ 開く（data/forge-fx.js）。錬金がまの レシピは「作る」へ（data/alchemy-move.js）
-import { ITEMS, sellPrice } from './items.js?v=a6da5a1da926';
-import { UPGRADE_TYPES, upgradeId, upgradeLimit, addUpgradeItems, CAP_UP_MAX, LB_MAX, lbId } from './items-forge.js?v=a6da5a1da926';
-import { isShopGear } from './items-rare.js?v=a6da5a1da926';
-import { CH3_RECIPES } from './items-ch3.js?v=a6da5a1da926';
-import { REBIRTH } from './items-alchemy.js?v=a6da5a1da926';
-import { capUp } from './alchemy.js?v=a6da5a1da926';
+import { ITEMS, sellPrice } from './items.js?v=fe13f94bb44c';
+import { UPGRADE_TYPES, upgradeId, upgradeLimit, addUpgradeItems, CAP_UP_MAX, LB_MAX, lbId } from './items-forge.js?v=fe13f94bb44c';
+import { isShopGear } from './items-rare.js?v=fe13f94bb44c';
+import { CH3_RECIPES } from './items-ch3.js?v=fe13f94bb44c';
+import { REBIRTH } from './items-alchemy.js?v=fe13f94bb44c';
+import { capUp } from './alchemy.js?v=fe13f94bb44c';
 // 第65回 D1: ランク6〜10の レシピ（items-craft-r65.js）
-import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js?v=a6da5a1da926';
+import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js?v=fe13f94bb44c';
 // 第117回 G1班: 錬金がまの レシピを 鍛冶屋の「作る」へ（data/alchemy-move.js）
-import { movedForgeRecipes } from './alchemy-move.js?v=a6da5a1da926';
+import { movedForgeRecipes } from './alchemy-move.js?v=fe13f94bb44c';
 
 // ほかの ファイルで あとから 足された 装備にも +1〜 を 作る（なんど よんでも おなじ）
 addUpgradeItems(ITEMS);

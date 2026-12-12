@@ -4,12 +4,12 @@
 //   （世界地図の 森は かえない。第1章を 遊んで いる 子の 森は 今の まま）。光る かけら（拾える）の ならびが おちた 所への 道しるべ
 //   南の はし … 世界地図の 森の 入口へ / 北の 広場（トレントの いた 所）の 北 … ながれ星のくぼ地へ
 // ・ながれ星のくぼ地 … まん中に ながれ星の 石と 星の子。幕の あとは 職人の テント 3つ
-import { T, TILE_INFO } from '../tiles.js?v=a6da5a1da926';
-import { npc } from './npc.js?v=a6da5a1da926';
-import { parseRows16 } from './past.js?v=a6da5a1da926';
-import { CRATER, CRATER_POS } from './c9a-rows.js?v=a6da5a1da926';
-import { C9A, C9A_MAP, C9A_SHARD_N, c9aShard, C9A_FOREST_IN, C9A_FORK_RING, C9A_TABLE, C9A_CHEST_IDS, C9A_TRACKS } from './c9a-flags.js?v=a6da5a1da926';
-import { chestItem9a } from './c9a-cave.js?v=a6da5a1da926';
+import { T, TILE_INFO } from '../tiles.js?v=fe13f94bb44c';
+import { npc } from './npc.js?v=fe13f94bb44c';
+import { parseRows16 } from './past.js?v=fe13f94bb44c';
+import { CRATER, CRATER_POS } from './c9a-rows.js?v=fe13f94bb44c';
+import { C9A, C9A_MAP, C9A_SHARD_N, c9aShard, C9A_FOREST_IN, C9A_FORK_RING, C9A_TABLE, C9A_CHEST_IDS, C9A_TRACKS } from './c9a-flags.js?v=fe13f94bb44c';
+import { chestItem9a } from './c9a-cave.js?v=fe13f94bb44c';
 
 // 世界地図の どこを うつすか（左上と 大きさ）
 export const FOREST9A = { x: 88, y: 6, w: 36, h: 44 };

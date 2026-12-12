@@ -25,13 +25,13 @@
 //     止まった ド まで 行き、8ふしめで やさしく おわる）
 //
 // メロディは 手で 書く。ベース・きざみ・和音・アルペジオは audio-c9a.js と 同じ 小さな 道具（C9A_TOOLS）で 作る
-import { C9A_TOOLS } from './audio-c9a.js?v=a6da5a1da926';
-import { C9C_TOOLS } from './audio-c9c.js?v=a6da5a1da926';
-import { C9D_SONG } from './audio-c9d.js?v=a6da5a1da926';
-import { MIRROR_LINES, EIGHTH_NOTE, BRIDGE_LAST } from './audio-c10d.js?v=a6da5a1da926';
-import { C11A_LINES } from './audio-c11a.js?v=a6da5a1da926';
-import { C11B_LINES, C11B_TRACKS, MIRROR_SUM } from './audio-c11b.js?v=a6da5a1da926';
-import { TOP_TRACKS } from './audio-top.js?v=a6da5a1da926';
+import { C9A_TOOLS } from './audio-c9a.js?v=fe13f94bb44c';
+import { C9C_TOOLS } from './audio-c9c.js?v=fe13f94bb44c';
+import { C9D_SONG } from './audio-c9d.js?v=fe13f94bb44c';
+import { MIRROR_LINES, EIGHTH_NOTE, BRIDGE_LAST } from './audio-c10d.js?v=fe13f94bb44c';
+import { C11A_LINES } from './audio-c11a.js?v=fe13f94bb44c';
+import { C11B_LINES, C11B_TRACKS, MIRROR_SUM } from './audio-c11b.js?v=fe13f94bb44c';
+import { TOP_TRACKS } from './audio-top.js?v=fe13f94bb44c';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const { shift } = C9C_TOOLS;

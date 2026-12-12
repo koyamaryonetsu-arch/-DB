@@ -19,7 +19,7 @@
 //     はじく 音の 波〈0 1 2 3 2 1〉・弦・ベル。C は 水平線〈しずかに 広く〉）
 //
 // メロディは 手で 書く。ベース・きざみ・和音・アルペジオは audio-c9a.js と 同じ 小さな 道具（C9A_TOOLS）で 作る
-import { C9A_TOOLS } from './audio-c9a.js?v=a6da5a1da926';
+import { C9A_TOOLS } from './audio-c9a.js?v=fe13f94bb44c';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

@@ -1,19 +1,19 @@
 // 色の かえかた（宝の洞窟の しゅるい・第3章の 氷と 火の 洞窟・第4章の 砂の 洞窟と 地下水路・洞窟の 主の 色ちがい）
 // もとの ドット絵は そのままに、明るさを たもって 色だけ かえる
-import { T } from '../../shared/tiles.js?v=a6da5a1da926';
-import { makeCanvas, ctxOf } from './pixel.js?v=a6da5a1da926';
-import { CANAL_CTX, CANAL_CTX_TILES } from './tiles-canal.js?v=a6da5a1da926';
-import { TEMPLE_TILES } from './tiles-temple.js?v=a6da5a1da926';
-import { LAB_TILES } from './tiles-lab.js?v=a6da5a1da926';
-import { TOWER_TILES, TOWER_THEMES } from './tiles-tower.js?v=a6da5a1da926';
-import { KUMOI_TILES, KUMOI_THEMES } from './tiles-kumoi.js?v=a6da5a1da926';
-import { MEMORY_KEEP_COLOR, MEMORY_THEMES } from './tiles-memory.js?v=a6da5a1da926';
-import { EARTH_KEEP_COLOR, EARTH_THEMES } from './tiles-earth.js?v=a6da5a1da926';
-import { CASTLE_KEEP_COLOR, CASTLE_THEMES, THEME_PARTS } from './tiles-castle.js?v=a6da5a1da926';
-import { TOP_KEEP_COLOR, TOP_THEMES } from './tiles-top.js?v=a6da5a1da926';
-import { CH6_KEEP_COLOR, CH6_THEMES } from './tiles-ch6.js?v=a6da5a1da926';
+import { T } from '../../shared/tiles.js?v=fe13f94bb44c';
+import { makeCanvas, ctxOf } from './pixel.js?v=fe13f94bb44c';
+import { CANAL_CTX, CANAL_CTX_TILES } from './tiles-canal.js?v=fe13f94bb44c';
+import { TEMPLE_TILES } from './tiles-temple.js?v=fe13f94bb44c';
+import { LAB_TILES } from './tiles-lab.js?v=fe13f94bb44c';
+import { TOWER_TILES, TOWER_THEMES } from './tiles-tower.js?v=fe13f94bb44c';
+import { KUMOI_TILES, KUMOI_THEMES } from './tiles-kumoi.js?v=fe13f94bb44c';
+import { MEMORY_KEEP_COLOR, MEMORY_THEMES } from './tiles-memory.js?v=fe13f94bb44c';
+import { EARTH_KEEP_COLOR, EARTH_THEMES } from './tiles-earth.js?v=fe13f94bb44c';
+import { CASTLE_KEEP_COLOR, CASTLE_THEMES, THEME_PARTS } from './tiles-castle.js?v=fe13f94bb44c';
+import { TOP_KEEP_COLOR, TOP_THEMES } from './tiles-top.js?v=fe13f94bb44c';
+import { CH6_KEEP_COLOR, CH6_THEMES } from './tiles-ch6.js?v=fe13f94bb44c';
 // 第6章 Step 5: 時計塔の レバー・ドッスン・かねの たてた ものは もとの 色の まま（render/tiles-tokei.js）
-import { TK_PROPS_KEEP } from './tiles-tokei.js?v=a6da5a1da926';
+import { TK_PROPS_KEEP } from './tiles-tokei.js?v=fe13f94bb44c';
 
 // どの 部分か（ゆか・かべ・水）
 const PART_OF_TILE = {

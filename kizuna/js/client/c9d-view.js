@@ -6,14 +6,14 @@
 // ・画面の 状態: apartStage（0 いっしょ・1 はなれて いる。F班の 曲）・songStage（くぼ地の 台に 置いた 星の音の 数。スピカの歌）
 // ・HUD の「スピカをよぶ」ボタン（スピカが 石に のこって いる 間だけ。サーバーの menu c9dCall）
 // 2D も 2.5D も 同じ 計算（shared/maps/c9d-lane.js）
-import { lightCenters } from '../shared/maps/c9a-light.js?v=a6da5a1da926';
-import { songStage9 } from '../shared/maps/c9d-flags.js?v=a6da5a1da926';
+import { lightCenters } from '../shared/maps/c9a-light.js?v=fe13f94bb44c';
+import { songStage9 } from '../shared/maps/c9d-flags.js?v=fe13f94bb44c';
 import {
   stoneById9d, stoneFront9d, laneCenters9d, apartStage9d, LIGHT_SPICA9D,
-} from '../shared/maps/c9d-lane.js?v=a6da5a1da926';
-import { TS } from './render/tiles.js?v=a6da5a1da926';
-import { ctxOf } from './render/pixel.js?v=a6da5a1da926';
-import { el } from './ui/dom.js?v=a6da5a1da926';
+} from '../shared/maps/c9d-lane.js?v=fe13f94bb44c';
+import { TS } from './render/tiles.js?v=fe13f94bb44c';
+import { ctxOf } from './render/pixel.js?v=fe13f94bb44c';
+import { el } from './ui/dom.js?v=fe13f94bb44c';
 
 const DARK = 'rgba(2, 2, 8, 0.97)';
 

@@ -4,10 +4,10 @@
 //   t13a_store … 町の 地下の 大食料庫（たる・つぼ・パンの 山。Lv138）
 //   t13a_cave  … 町の 外の 森の 洞窟（グリンチョの すみか。Lv139）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C13A_PACK, C13A_MOG, C13A_PERO, C13A_GRINCHO } from './monsters-c13a.js?v=a6da5a1da926';
-import { C13A_BATTLE_B as C13A_BATTLE, C13A_TABLE_B as C13A_TABLE, C13A_TRACKS_B as C13A_TRACKS, C13A_BG_B as C13A_BG } from '../maps/c13a-flags.js?v=a6da5a1da926';
+import { C13A_PACK, C13A_MOG, C13A_PERO, C13A_GRINCHO } from './monsters-c13a.js?v=fe13f94bb44c';
+import { C13A_BATTLE_B as C13A_BATTLE, C13A_TABLE_B as C13A_TABLE, C13A_TRACKS_B as C13A_TRACKS, C13A_BG_B as C13A_BG } from '../maps/c13a-flags.js?v=fe13f94bb44c';
 // 負けた 時の ヒントの 文（boss-hints-c13a.js が mergeBossHints を よぶ）
-import './boss-hints-c13a.js?v=a6da5a1da926';
+import './boss-hints-c13a.js?v=fe13f94bb44c';
 
 export const ENCOUNTERS_C13A = {
   [C13A_TABLE.road]: [

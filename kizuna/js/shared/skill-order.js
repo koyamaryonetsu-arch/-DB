@@ -4,10 +4,10 @@
 //   2. 看板技どうし（職業Lv10 の 技。下の 段の 職業の 看板技 ＜ 上の 段の 職業の 看板技）
 //   を 物さしの 人（その 職業の 超級職・伝説・幻・きずなの 人。tools/sim-r114.mjs order）で くらべる。
 //   道具（tools/sim-r114.mjs order）と テスト（test/skills-r117.test.js）で 使う。ゲームでは 使わない
-import { JOBS, jobAncestry } from './data/jobs.js?v=a6da5a1da926';
-import { ABILITIES } from './data/abilities.js?v=a6da5a1da926';
-import { MASTER_R114 } from './data/master-r114.js?v=a6da5a1da926';
-import { SKILLS_R117 } from './data/skills-r117.js?v=a6da5a1da926';
+import { JOBS, jobAncestry } from './data/jobs.js?v=fe13f94bb44c';
+import { ABILITIES } from './data/abilities.js?v=fe13f94bb44c';
+import { MASTER_R114 } from './data/master-r114.js?v=fe13f94bb44c';
+import { SKILLS_R117 } from './data/skills-r117.js?v=fe13f94bb44c';
 
 // 名前の 同じ 技の 系れつ（下 → 上）
 export const NAME_PAIRS = [

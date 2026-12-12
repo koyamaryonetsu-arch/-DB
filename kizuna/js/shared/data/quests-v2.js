@@ -10,12 +10,12 @@
 //   quests: q<id> … すすみ（2 … 受けた・3〜 … 段）/ q<id>z … 「あとで」の あと、その 町に あと 何回 入ると また 来るか /
 //           q<id>b … 集めた 物の しるし（1・2・4 の 足し算）
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ。world/scripts.js の owner）
-import { jobLine, jobLineNames } from './fq-common.js?v=a6da5a1da926';
-import { MONSTERS } from './monsters.js?v=a6da5a1da926';
-import { QV_ITEM } from './qv-items.js?v=a6da5a1da926';
-import { QV_MON } from './qv-monsters.js?v=a6da5a1da926';
+import { jobLine, jobLineNames } from './fq-common.js?v=fe13f94bb44c';
+import { MONSTERS } from './monsters.js?v=fe13f94bb44c';
+import { QV_ITEM } from './qv-items.js?v=fe13f94bb44c';
+import { QV_MON } from './qv-monsters.js?v=fe13f94bb44c';
 // 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
-import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=a6da5a1da926';
+import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=fe13f94bb44c';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;
@@ -260,4 +260,27 @@ export function applyPrep(b, fight, has, list = QV_PREP) {
   b.prep = { ...(b.prep || {}) };
   for (const p of ps) b.prep[p.id] = 1;
   return ps;
+}
+
+// ───────────── 手配の 魔物の 強さを 戦いの 人数で 合わせる ─────────────
+//   魔物の 表の people … { hp: [1人, 2人, 3人, 4人, 5人], atk: [...], spd: [...] }（倍率。4人・5人は 1 … 前の まま）
+//   人数 … 戦いに いる 味方（家族・家族の 仲間・酒場の 仲間・ゲスト。魔物の 仲間は 半人ぶん）を 四捨五入して 1〜5
+//   world/battles.js の startFixedBattle が 戦いを 作る 時に よぶ（はじめの 画面より 前）。tools/sim-quests-v2.mjs も 同じ 物を 使う
+export function peopleCount(allies) {
+  const n = (allies || []).reduce((s, a) => s + (a.kind === 'monster' || a.mon ? 0.5 : 1), 0);
+  return Math.max(1, Math.min(5, Math.round(n)));
+}
+export function scaleByPeople(b, monsters = MONSTERS) {
+  if (!b?.enemies?.length) return 0;
+  const n = peopleCount(b.allies);
+  for (const e of b.enemies) {
+    const t = monsters[e.species]?.people;
+    if (!t) continue;
+    const k = (key) => Number(t[key]?.[n - 1]) || 1;
+    e.maxHp = e.hp = Math.max(1, Math.round(e.maxHp * k('hp')));
+    e.atk = Math.round(e.atk * k('atk'));
+    e.mag = Math.round(e.mag * k('atk'));
+    e.speed = (e.speed || 1) * k('spd');
+  }
+  return n;
 }

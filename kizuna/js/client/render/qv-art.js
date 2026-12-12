@@ -4,7 +4,7 @@
 // ・wantedCanvas(c, color) … 手配の 魔物（フィールド）: まわりが 光り、ふつうの 魔物より 少し 大きい（2D・2.5D どちらも。client/field.js）
 // ・bangCanvas(c) … 「あとで」で 待って いる 人の 頭の 上の「！」（client/field.js）
 // かきかたは family-art.js と おなじ（g … w・h の わりあいで かく。f … 0 か 1 の コマ）
-import { spark } from './ch3-draw.js?v=a6da5a1da926';
+import { spark } from './ch3-draw.js?v=fe13f94bb44c';
 
 // ───────────── 手配書の 板（赤い やね・赤い わくの 手配書）─────────────
 const WB = { W: '#8a5a2a', WD: '#5a3a1a', WL: '#c89050', R: '#a82a2a', RD: '#6a1a1a', P: '#f4e4c0', PD: '#c8b088', K: '#3a2a1a', X: '#c83a3a', G: '#f2c14e' };

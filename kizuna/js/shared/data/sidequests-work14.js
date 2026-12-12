@@ -11,10 +11,10 @@
 // 53. 都の子どもと、水のめぐり（先生の 流れ）… 水が 温められると・空で ひえると・山に ふった 雨
 // 54. かれ川の村の、水を分ける畑（カッパの 流れ）… 水やりの 時刻・土の 上に しく 物・畑どうしの 分け方
 // 55. かれ川の村の、重たい水がめ（戦士の 流れ。酒場の 仲間の 戦士でも できる）… 持ち上げ方・坂道・こぼさない 入れ方
-import { S, N, proOf, need } from './fq-common.js?v=a6da5a1da926';
-import { rewardSteps } from './sidequests-work2.js?v=a6da5a1da926';
-import { quiz } from './sidequests-work9.js?v=a6da5a1da926';
-import { WQ14, WQ14_OPEN } from '../maps/work-quests14.js?v=a6da5a1da926';
+import { S, N, proOf, need } from './fq-common.js?v=fe13f94bb44c';
+import { rewardSteps } from './sidequests-work2.js?v=fe13f94bb44c';
+import { quiz } from './sidequests-work9.js?v=fe13f94bb44c';
+import { WQ14, WQ14_OPEN } from '../maps/work-quests14.js?v=fe13f94bb44c';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

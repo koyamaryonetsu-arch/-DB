@@ -6,27 +6,27 @@
 // ・大うずの 帯: うずの マス（船でも 通れない）。手前の マスを ふむと おし もどされる（台本）。人魚の 声が もどると（c12b_voice）深い 海に なる（gates）
 // ・館の しかけは「あわの 出る 穴を ふさぐ 岩を おす」だけ（しらべて おすと フラグで 動く 門 … gates。新しい しくみでは ない）
 // ・今の マップに 足す 物は ない（カモメ港の さん橋の 船の 台本と、場面 0 の マスだけ。どれも c12_act1 から）
-import { T } from '../tiles.js?v=a6da5a1da926';
-import { npc } from './npc.js?v=a6da5a1da926';
-import { parseRows16 } from './past.js?v=a6da5a1da926';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a6da5a1da926';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=a6da5a1da926';
-import { swapMedalId } from '../data/chest-swap.js?v=a6da5a1da926';
-import { SEA_PLACES } from './ch2.js?v=a6da5a1da926';
-import { SHOPS } from '../data/shops.js?v=a6da5a1da926';
-import { C12B_PORT_ARMS, C12B_PORT_TOOLS } from '../data/items-c12b.js?v=a6da5a1da926';
-import { attachWorkQuests12 } from './work-quests12.js?v=a6da5a1da926';
-import { WQ12 } from './work-quests12.js?v=a6da5a1da926';
-import { C12B, C12B_ACT0, C12B_TRACKS, C12B_TABLE, C12B_SHOP } from './c12b-flags.js?v=a6da5a1da926';
+import { T } from '../tiles.js?v=fe13f94bb44c';
+import { npc } from './npc.js?v=fe13f94bb44c';
+import { parseRows16 } from './past.js?v=fe13f94bb44c';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=fe13f94bb44c';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=fe13f94bb44c';
+import { swapMedalId } from '../data/chest-swap.js?v=fe13f94bb44c';
+import { SEA_PLACES } from './ch2.js?v=fe13f94bb44c';
+import { SHOPS } from '../data/shops.js?v=fe13f94bb44c';
+import { C12B_PORT_ARMS, C12B_PORT_TOOLS } from '../data/items-c12b.js?v=fe13f94bb44c';
+import { attachWorkQuests12 } from './work-quests12.js?v=fe13f94bb44c';
+import { WQ12 } from './work-quests12.js?v=fe13f94bb44c';
+import { C12B, C12B_ACT0, C12B_TRACKS, C12B_TABLE, C12B_SHOP } from './c12b-flags.js?v=fe13f94bb44c';
 import {
   C12B_MAP, C12B_MAP_IDS, C12B_MARK, C12B_PORT, C12B_KEEPER, C12B_MERMAID_CHIEF, C12B_TOWN_NAME, C12B_SHELL_NAME, C12B_SEA_NAME, C12B_BAND_NAME,
   C12B_PIRATE_CHEST, FAMILY_SHIP_SPRITE,
-} from './c12b-names.js?v=a6da5a1da926';
+} from './c12b-names.js?v=fe13f94bb44c';
 import {
   SEA_ROWS12B, ISLES12B, BAND12B, PUSH12B, SEA_POS12B, LIGHT_ROWS12B, LIGHT_POS12B, REEF_ROWS12B, REEF_POS12B, SHELL_ROWS12B, SHELL_POS12B,
   TOWN_ROWS12B, TOWN_POS12B,
-} from './c12b-rows.js?v=a6da5a1da926';
-import { SEA_POS12A } from './c12a-rows.js?v=a6da5a1da926';
+} from './c12b-rows.js?v=fe13f94bb44c';
+import { SEA_POS12A } from './c12a-rows.js?v=fe13f94bb44c';
 
 export const CH12B_MAPS = [...C12B_MAP_IDS];
 

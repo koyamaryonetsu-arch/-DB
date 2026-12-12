@@ -4,30 +4,30 @@
 //   数は のこりの 行動の 回数（かかった 人が 行動するたびに 1 へる）。ずっと つづく ものは 数なし
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（r35-css.js と おなじ やりかた）
 //   .tag.slv … 小さな みどりの 札（作戦・形・玉の「今」など。第118回 R1: 技の Lv の 札は なくした）
-import { el } from './ui/dom.js?v=a6da5a1da926';
-import { buffMarks, regenMark, statusNames } from './ui/info.js?v=a6da5a1da926';
+import { el } from './ui/dom.js?v=fe13f94bb44c';
+import { buffMarks, regenMark, statusNames } from './ui/info.js?v=fe13f94bb44c';
 // 第82回 A: ようかい化・大よう化・おすわり・ばくりゅうはの かまえの 札（battle-r82a.js）
-import { r82aMarks } from './battle-r82a.js?v=a6da5a1da926';
+import { r82aMarks } from './battle-r82a.js?v=fe13f94bb44c';
 // 第82回 B班: 今の 玉・きょだい化・雷神の守りの 札（battle-r82b.js）
-import { r82bMarks } from './battle-r82b.js?v=a6da5a1da926';
+import { r82bMarks } from './battle-r82b.js?v=fe13f94bb44c';
 // 第83回 B班: おにの手・かくせい・体をはって守る の 札（battle-r83b.js）
-import { r83bMarks } from './battle-r83b.js?v=a6da5a1da926';
+import { r83bMarks } from './battle-r83b.js?v=fe13f94bb44c';
 // 第83回 A班: 作戦・先読み・守りの旗・強化ふうじの 札（battle-r83a.js）
-import { r83aMarks, paintPlanMarks } from './battle-r83a.js?v=a6da5a1da926';
+import { r83aMarks, paintPlanMarks } from './battle-r83a.js?v=fe13f94bb44c';
 // 第84回 B班: 水と お湯の すがた・心の水・よけ・かまえ・いかりの 札（battle-r84b.js）
-import { r84bMarks, paintFormMarks } from './battle-r84b.js?v=a6da5a1da926';
+import { r84bMarks, paintFormMarks } from './battle-r84b.js?v=fe13f94bb44c';
 // 第84回 A班: のこりの れい丸・仲間のために・立ち上がった あとの 力の 札（battle-r84a.js）
-import { r84aMarks } from './battle-r84a.js?v=a6da5a1da926';
+import { r84aMarks } from './battle-r84a.js?v=fe13f94bb44c';
 // 第85回 B班: まどかの けっかい・るいの まぼろしの 札（battle-r85b.js）
-import { r85bMarks } from './battle-r85b.js?v=a6da5a1da926';
+import { r85bMarks } from './battle-r85b.js?v=fe13f94bb44c';
 // 第85回 A班: となえて いる 札（battle-r85a.js）
-import { r85aMarks } from './battle-r85a.js?v=a6da5a1da926';
+import { r85aMarks } from './battle-r85a.js?v=fe13f94bb44c';
 // 第86回 A班: ためた力・きずなの力・人とようかいのきずなの 札（battle-r86a.js）
-import { r86aMarks } from './battle-r86a.js?v=a6da5a1da926';
+import { r86aMarks } from './battle-r86a.js?v=fe13f94bb44c';
 // 第88回 M1班: 天地魔闘の構えの 札（battle-r88m.js）
-import { r88mMarks } from './battle-r88m.js?v=a6da5a1da926';
+import { r88mMarks } from './battle-r88m.js?v=fe13f94bb44c';
 // 第119回 R8: ためた 気「気●●○」・力ため「ため2倍」の 札（battle-ki.js）
-import { kiMarks } from './battle-ki.js?v=a6da5a1da926';
+import { kiMarks } from './battle-ki.js?v=fe13f94bb44c';
 
 const CSS = `
 .b-mem .sts .bm { display: inline-block; font-size: 0.92em; line-height: 1.15; padding: 0 0.25em; margin: 0 0.2em 0.1em 0; border-radius: 4px; white-space: nowrap; border: 1px solid currentColor; }

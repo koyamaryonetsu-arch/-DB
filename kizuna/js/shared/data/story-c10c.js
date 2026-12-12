@@ -12,22 +12,22 @@
 import {
   C10C, C10C_ACT2, C10C_LEVER, C10C_PED, C10C_MAP, C10C_BATTLE, C10C_BOSS_MON, C10C_COLONEL_NAME, C10C_COLONEL_SHORT,
   C10C_TRACKS, C10C_BRIDGE_NOTES, C10C_BRIDGE_COLOR_NAMES, NOTE_SI,
-} from '../maps/c10c-flags.js?v=a6da5a1da926';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=a6da5a1da926';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=a6da5a1da926';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=a6da5a1da926';
+} from '../maps/c10c-flags.js?v=fe13f94bb44c';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=fe13f94bb44c';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=fe13f94bb44c';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=fe13f94bb44c';
 import {
   ISLES1_POS, ISLES1_SPANS, ISLES2_POS, ISLES2_SPANS, ISLES3_POS, FORT1_POS, FORT2_POS, FORT3_POS,
   KUMOI_VORTEX10C, KUMOI_BACK10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
-} from '../maps/c10c-rows.js?v=a6da5a1da926';
-import { PEDESTALS9C } from '../maps/c9c.js?v=a6da5a1da926';
-import { spanStones10c, stoneScript10c } from '../maps/c10c.js?v=a6da5a1da926';
-import { TRIO9A } from './story-c9a.js?v=a6da5a1da926';
-import { MONSTERS } from './monsters.js?v=a6da5a1da926';
-import { mergeBossHints } from './boss-hints.js?v=a6da5a1da926';
-import { SHOPS } from './shops.js?v=a6da5a1da926';
-import { C10C_SHOP_ADD } from './items-c10c.js?v=a6da5a1da926';
-import { SHOP10B_CRATER } from './story-c10b.js?v=a6da5a1da926';
+} from '../maps/c10c-rows.js?v=fe13f94bb44c';
+import { PEDESTALS9C } from '../maps/c9c.js?v=fe13f94bb44c';
+import { spanStones10c, stoneScript10c } from '../maps/c10c.js?v=fe13f94bb44c';
+import { TRIO9A } from './story-c9a.js?v=fe13f94bb44c';
+import { MONSTERS } from './monsters.js?v=fe13f94bb44c';
+import { mergeBossHints } from './boss-hints.js?v=fe13f94bb44c';
+import { SHOPS } from './shops.js?v=fe13f94bb44c';
+import { C10C_SHOP_ADD } from './items-c10c.js?v=fe13f94bb44c';
+import { SHOP10B_CRATER } from './story-c10b.js?v=fe13f94bb44c';
 // 音の 橋の しくみは world.c10c（world/c10c-steps.js の C10C_API。data から world を 読まない）
 const setBridge10c = (world, s, i, c) => world.c10c.setBridge(world, s, i, c);
 const bridgesOf10c = (world, s) => world.c10c.bridgesOf(world, s);
