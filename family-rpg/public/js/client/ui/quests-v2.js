@@ -75,7 +75,7 @@ export function qvView(menu, more = null) {
       if (it.value === 'ask') { more?.(); return; }
       if (!it.value.startsWith('a:')) return;
       menu.sub?.blur();
-      confirmBox(g.input, `「${it.q.name}」をやめますか？\n（後で、続きからできる）`, 'やめる', 'つづける', menu.sfx).then(async (ok) => {
+      confirmBox(g.input, `「${it.q.name}」をやめますか？\n（後で、続きからできる）`, 'やめる', '続ける', menu.sfx).then(async (ok) => {
         if (ok && menu.root) {
           const r = await menu.menuCall({ t: 'menu', action: 'qv', op: 'quit', id: it.value.slice(2) });
           if (r?.text) toast(r.text);
