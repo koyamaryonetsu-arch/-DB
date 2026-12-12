@@ -11,17 +11,17 @@
 // ※ 守る こと（12-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C13B, C13B_ACT0, C13B_TRACKS, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=2240546546aa';
-import { C13A } from '../maps/c13a-flags.js?v=2240546546aa';
+import { C13B, C13B_ACT0, C13B_TRACKS, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=b33df0c5ef05';
+import { C13A } from '../maps/c13a-flags.js?v=b33df0c5ef05';
 import {
   C13B_MAP, C13B_MARK, C13B_QUEEN, C13B_BOSS_SHORT, C13B_GATEKEEPER_SHORT, C13B_GRANNY, C13B_BOSS_MON, C13B_CAPITAL, C13B_PROMISE_ITEM, C13B_DAWN_NAME,
-} from '../maps/c13b-names.js?v=2240546546aa';
-import { CAPITAL_NORTH13B, FIELD_POS13B, TOWN_POS13B, VILLAGE_POS13B, CLIFF_POS13B, CASTLE_POS13B, TOWER_POS13B } from '../maps/c13b-rows.js?v=2240546546aa';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=2240546546aa';
-import { kingdomsObjective } from './c13-kingdoms.js?v=2240546546aa';
-import { MONSTERS } from './monsters.js?v=2240546546aa';
-import { mergeBossHints } from './boss-hints.js?v=2240546546aa';
-import { innSteps } from './inn.js?v=2240546546aa';
+} from '../maps/c13b-names.js?v=b33df0c5ef05';
+import { CAPITAL_NORTH13B, FIELD_POS13B, TOWN_POS13B, VILLAGE_POS13B, CLIFF_POS13B, CASTLE_POS13B, TOWER_POS13B } from '../maps/c13b-rows.js?v=b33df0c5ef05';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=b33df0c5ef05';
+import { kingdomsObjective } from './c13-kingdoms.js?v=b33df0c5ef05';
+import { MONSTERS } from './monsters.js?v=b33df0c5ef05';
+import { mergeBossHints } from './boss-hints.js?v=b33df0c5ef05';
+import { innSteps } from './inn.js?v=b33df0c5ef05';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -224,13 +224,11 @@ function frankenScene(first) {
     ['battle', C13B_BATTLE.franken],
     ['showMon', null],
     ['bgm', null],
-    ...S(FB, '…う、うう…。\n力が…ぬけた…。'),
-    ...N('門番は、とびらの前に、座りこんだ。'),
+    ...N('門番は、座りこんだまま、\nぽつりと、つぶやいた。'),
     ...S(FB, '伯爵さま…優しい、人。\nでも、ずっと、一人で、空を、見てる。'),
     ...S(SP, '…伯爵が、空を？'),
     ...S(FB, '上へ…行け。\n伯爵さまに、会ってやって、くれ。'),
-    ['sfx', 'door'],
-    ...N('ギギギ…\n大きな、とびらが、開いた。'),
+    ...N('開いた、とびらの奥に、\n上へ続く、階段が、見える。'),
     ['flag', C13B.franken], ['sync'],
     objStep(),
     ['look'],
@@ -261,8 +259,8 @@ function draculScene(first, act2Obj, x) {
     ['battle', C13B_BATTLE.dracul],
     ['showMon', null],
     ['bgm', null],
-    ...N('伯爵は、マントで、顔を、隠した。'),
-    ...S(DR, '…まぶしい…。\nもう、やめてくれ…。'),
+    ...showMon(C13B_BOSS_MON.hide),
+    ...N('伯爵は、マントで、顔を、隠したまま…\n小さく、ふるえている。'),
     ...S(SP, '…伯爵さん。\n本当は、どうして、明かりを、消したの？'),
     ...S(DR, '…わたしの目は、光に、弱いのだ。\n明るいと、目が、いたくて、たまらない。'),
     ...S(DR, '暗い夜にしか、見えない物が、ある。\n…星だ。わたしは、星が、好きなのだ。'),
@@ -271,6 +269,7 @@ function draculScene(first, act2Obj, x) {
     ...S(NO, '…星を、見たかった、だけなのか。'),
     ...S(SP, 'じゃあ、女王様に、話してみようよ！\nきっと、いい方法が、あるよ！'),
     ...S(DR, '…………。\n…うむ。'),
+    ['showMon', null],
     ['flag', C13B.dracul], ['sync'],
     ['look'],
     ['fade', 'out'], ['teleport', TOWN, TOWN_POS13B.queenSpot.x + 0.5, TOWN_POS13B.queenSpot.y + 0.5, 'up'], ['fade', 'in'],
@@ -286,7 +285,7 @@ function shareSteps(act2Obj, x) {
   const V = VILLAGE_POS13B.stars;
   const signs = 2 + (x?.flag?.(C13A.act1) ? 1 : 0); // 水の国（第1章）・食べ物の国（クリアして いれば）・明かりの国
   return [
-    ['bgm', C13B_TRACKS.stars],
+    ['bgm', C13B_TRACKS.town],
     ...N('灯りの都、女王の間。'),
     ['actor', 'dr_q', { sprite: 'c13b_dracul', x: Q.x + 2 + 0.5, y: Q.y + 0.5, dir: 'up' }],
     ['actor', 'qu_q', { sprite: 'c13b_queen', x: Q.x + 1 + 0.5, y: Q.y - 3 + 0.5, dir: 'down' }],
@@ -318,6 +317,7 @@ function shareSteps(act2Obj, x) {
     ['look', V.x, V.y - 1],
     ...S(VKID, 'わあ…！\n明るい…！'),
     ...S(GN, 'ほっほ…何十年ぶりかのう。\n村に、明かりが、もどった。'),
+    ['bgm', C13B_TRACKS.stars],
     ...N('そして、夜中。\n都も、村も、明かりが、そっと、消された。'),
     ...N('…空いっぱいに、星が、またたいた。'),
     ...S(DR, '…ああ。\nなんと、美しい…。'),

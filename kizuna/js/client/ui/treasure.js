@@ -1,12 +1,12 @@
 // 宝の地図（メニューの「道具」に ならぶ・地図の 絵・ほる・見つけた 穴）
-import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=2240546546aa';
-import { MAPS, tileAt } from '../../shared/maps/index.js?v=2240546546aa';
-import { T } from '../../shared/tiles.js?v=2240546546aa';
-import { hash2 } from '../../shared/rng.js?v=2240546546aa';
-import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js?v=2240546546aa';
-import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=2240546546aa';
-import { MONSTERS } from '../../shared/data/monsters.js?v=2240546546aa';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=2240546546aa';
+import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=b33df0c5ef05';
+import { MAPS, tileAt } from '../../shared/maps/index.js?v=b33df0c5ef05';
+import { T } from '../../shared/tiles.js?v=b33df0c5ef05';
+import { hash2 } from '../../shared/rng.js?v=b33df0c5ef05';
+import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js?v=b33df0c5ef05';
+import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=b33df0c5ef05';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b33df0c5ef05';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=b33df0c5ef05';
 
 // 第117回 T班: 金の 地図（金色）・謎の 地図（「？」）・テーマの しるし（地図の 一覧）
 //   （第75回・第89回の 地図が いっぱいの ときに どれを 捨てるか えらぶ まど〈askTreasureFull〉は なくした。持てる 地図は 99まい）

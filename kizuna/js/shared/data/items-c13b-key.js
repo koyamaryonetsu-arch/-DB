@@ -2,8 +2,8 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 12）。第2章の 大事な 装備は 第4幕に 1つ（10-0）
 // ・約束のしるし（明かり）… 場面 6 で 女王から
 // ・朝日のかけら … 先回りクエスト（東の 崖の 上）。持って いると ボス戦で 1回 使える（しかけは B班。id は maps/c13b-flags.js の C13B_DAWN_ITEM）
-import { C13B_PROMISE_ITEM } from '../maps/c13b-names.js?v=2240546546aa';
-import { C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=2240546546aa';
+import { C13B_PROMISE_ITEM } from '../maps/c13b-names.js?v=b33df0c5ef05';
+import { C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=b33df0c5ef05';
 
 export const ITEMS_C13B_KEY = {
   [C13B_PROMISE_ITEM]: {
@@ -12,7 +12,7 @@ export const ITEMS_C13B_KEY = {
   },
   [C13B_DAWN_ITEM]: {
     name: '朝日のかけら', type: 'key',
-    desc: '東の崖の上で見つけた、暖かい光のかけら。\n夜明けの光が、ぎゅっと、つまっている。',
+    desc: '東の崖の上で見つけた、暖かい光のかけら。夜明けの光が、ぎゅっと、つまっている。\n夜の伯爵のまくをはらう。（伯爵が、こうもりのむれになった時に、戦いで1回使える）',
   },
 };
 // 読みがな（あいうえお順の ならびかえ）

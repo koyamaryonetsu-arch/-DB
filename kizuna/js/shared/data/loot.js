@@ -16,62 +16,62 @@
 //   ・図鑑に 落とす 物が のる（手に入れるまでは ？？？）
 //   ・第31回: ボスは ちなんだ レア装備も（kind 'brare'。第32回から かならず: BOSS_RARE_N = 1）。ふつうの 魔物は その地方の レア装備を まれに
 //     （REGION_RARE_N 体に 1体。図鑑には のらない）。ひみつのダンジョンの 中では、ここだけの ★4〜★5（data/rare-loot.js）
-import { ITEMS } from './items.js?v=2240546546aa';
-import { MONSTERS } from './monsters.js?v=2240546546aa';
-import { RARE_MAT_DROPS } from './monsters-rare.js?v=2240546546aa';
-import { CH3_MAT_DROPS } from './monsters-ch3.js?v=2240546546aa';
-import { CH4_MAT_DROPS } from './monsters-ch4.js?v=2240546546aa';
-import { R23_MAT_DROPS } from './monsters-r23.js?v=2240546546aa';
-import { TEMPLE_MAT_DROPS } from './monsters-temple.js?v=2240546546aa';
-import { CH5_MAT_DROPS } from './monsters-ch5.js?v=2240546546aa';
-import { KUMOI_MAT_DROPS } from './monsters-kumoi.js?v=2240546546aa';
-import { HOSHIYOMI_MAT_DROPS } from './monsters-hoshiyomi.js?v=2240546546aa';
-import { EARTH_MAT_DROPS } from './monsters-earth.js?v=2240546546aa';
-import { PHANTOM_MAT_DROPS } from './monsters-phantom.js?v=2240546546aa';
-import { PAST_MAT_DROPS } from './monsters-past.js?v=2240546546aa';
-import { ROAD_MAT_DROPS } from './monsters-road.js?v=2240546546aa';
-import { TOKEI_MAT_DROPS } from './monsters-tokei.js?v=2240546546aa';
-import { TOKEI6_MAT_DROPS } from './monsters-tokei6.js?v=2240546546aa';
-import { C7_MAT_DROPS } from './monsters-c7.js?v=2240546546aa';
-import { C7S_MAT_DROPS } from './monsters-c7s.js?v=2240546546aa';
-import { C7I_MAT_DROPS } from './monsters-c7i.js?v=2240546546aa';
-import { C8A_MAT_DROPS } from './monsters-c8a.js?v=2240546546aa';
-import { C8B_MAT_DROPS } from './monsters-c8b.js?v=2240546546aa';
-import { C8C_MAT_DROPS } from './monsters-c8c.js?v=2240546546aa';
-import { C8R_MAT_DROPS } from './monsters-c8r.js?v=2240546546aa';
-import { C9A_MAT_DROPS } from './monsters-c9a.js?v=2240546546aa';
-import { C9B_MAT_DROPS } from './monsters-c9b.js?v=2240546546aa';
-import { C9C_MAT_DROPS } from './monsters-c9c.js?v=2240546546aa';
-import { C9D_MAT_DROPS } from './monsters-c9d.js?v=2240546546aa';
-import { C10A_MAT_DROPS } from './monsters-c10a.js?v=2240546546aa';
+import { ITEMS } from './items.js?v=b33df0c5ef05';
+import { MONSTERS } from './monsters.js?v=b33df0c5ef05';
+import { RARE_MAT_DROPS } from './monsters-rare.js?v=b33df0c5ef05';
+import { CH3_MAT_DROPS } from './monsters-ch3.js?v=b33df0c5ef05';
+import { CH4_MAT_DROPS } from './monsters-ch4.js?v=b33df0c5ef05';
+import { R23_MAT_DROPS } from './monsters-r23.js?v=b33df0c5ef05';
+import { TEMPLE_MAT_DROPS } from './monsters-temple.js?v=b33df0c5ef05';
+import { CH5_MAT_DROPS } from './monsters-ch5.js?v=b33df0c5ef05';
+import { KUMOI_MAT_DROPS } from './monsters-kumoi.js?v=b33df0c5ef05';
+import { HOSHIYOMI_MAT_DROPS } from './monsters-hoshiyomi.js?v=b33df0c5ef05';
+import { EARTH_MAT_DROPS } from './monsters-earth.js?v=b33df0c5ef05';
+import { PHANTOM_MAT_DROPS } from './monsters-phantom.js?v=b33df0c5ef05';
+import { PAST_MAT_DROPS } from './monsters-past.js?v=b33df0c5ef05';
+import { ROAD_MAT_DROPS } from './monsters-road.js?v=b33df0c5ef05';
+import { TOKEI_MAT_DROPS } from './monsters-tokei.js?v=b33df0c5ef05';
+import { TOKEI6_MAT_DROPS } from './monsters-tokei6.js?v=b33df0c5ef05';
+import { C7_MAT_DROPS } from './monsters-c7.js?v=b33df0c5ef05';
+import { C7S_MAT_DROPS } from './monsters-c7s.js?v=b33df0c5ef05';
+import { C7I_MAT_DROPS } from './monsters-c7i.js?v=b33df0c5ef05';
+import { C8A_MAT_DROPS } from './monsters-c8a.js?v=b33df0c5ef05';
+import { C8B_MAT_DROPS } from './monsters-c8b.js?v=b33df0c5ef05';
+import { C8C_MAT_DROPS } from './monsters-c8c.js?v=b33df0c5ef05';
+import { C8R_MAT_DROPS } from './monsters-c8r.js?v=b33df0c5ef05';
+import { C9A_MAT_DROPS } from './monsters-c9a.js?v=b33df0c5ef05';
+import { C9B_MAT_DROPS } from './monsters-c9b.js?v=b33df0c5ef05';
+import { C9C_MAT_DROPS } from './monsters-c9c.js?v=b33df0c5ef05';
+import { C9D_MAT_DROPS } from './monsters-c9d.js?v=b33df0c5ef05';
+import { C10A_MAT_DROPS } from './monsters-c10a.js?v=b33df0c5ef05';
 // 第95回 B班: 第3部 第2章 第2幕（monsters-c10b.js）
-import { C10B_MAT_DROPS } from './monsters-c10b.js?v=2240546546aa';
+import { C10B_MAT_DROPS } from './monsters-c10b.js?v=b33df0c5ef05';
 // 第97回 B班: 第3部 第2章 第3幕（monsters-c10c.js）
-import { C10C_MAT_DROPS } from './monsters-c10c.js?v=2240546546aa';
+import { C10C_MAT_DROPS } from './monsters-c10c.js?v=b33df0c5ef05';
 // 第101回 B班: 第3部 第3章 第1幕（monsters-c11a.js）
-import { C11A_MAT_DROPS } from './monsters-c11a.js?v=2240546546aa';
+import { C11A_MAT_DROPS } from './monsters-c11a.js?v=b33df0c5ef05';
 // 第102回 B班: 第3部 第3章 第2幕（monsters-c11b.js）
-import { C11B_MAT_DROPS } from './monsters-c11b.js?v=2240546546aa';
+import { C11B_MAT_DROPS } from './monsters-c11b.js?v=b33df0c5ef05';
 // 第103回 B班: 第3部 第3章 第3幕（monsters-c11c.js）
-import { C11C_MAT_DROPS } from './monsters-c11c.js?v=2240546546aa';
+import { C11C_MAT_DROPS } from './monsters-c11c.js?v=b33df0c5ef05';
 // 第104回 B班: 第3部 第3章 第4幕（monsters-c11d.js）
-import { C11D_MAT_DROPS } from './monsters-c11d.js?v=2240546546aa';
+import { C11D_MAT_DROPS } from './monsters-c11d.js?v=b33df0c5ef05';
 // 第4部 第1章 第1幕（B班。monsters-c12a.js）
-import { C12A_MAT_DROPS } from './monsters-c12a.js?v=2240546546aa';
+import { C12A_MAT_DROPS } from './monsters-c12a.js?v=b33df0c5ef05';
 // 第4部 第1章 第2幕（B班。monsters-c12b.js）
-import { C12B_MAT_DROPS } from './monsters-c12b.js?v=2240546546aa';
+import { C12B_MAT_DROPS } from './monsters-c12b.js?v=b33df0c5ef05';
 // 第4部 第1章 第3幕（B班。monsters-c12c.js）
-import { C12C_MAT_DROPS } from './monsters-c12c.js?v=2240546546aa';
+import { C12C_MAT_DROPS } from './monsters-c12c.js?v=b33df0c5ef05';
 // 第4部 第1章 第4幕（B班。monsters-c12d.js）
-import { C12D_MAT_DROPS } from './monsters-c12d.js?v=2240546546aa';
+import { C12D_MAT_DROPS } from './monsters-c12d.js?v=b33df0c5ef05';
 // 第4部 第2章 第1幕（B班。monsters-c13a.js）
-import { C13A_MAT_DROPS } from './monsters-c13a.js?v=2240546546aa';
+import { C13A_MAT_DROPS } from './monsters-c13a.js?v=b33df0c5ef05';
 // 第4部 第2章 第2幕（B班。monsters-c13b.js）
-import { C13B_MAT_DROPS } from './monsters-c13b.js?v=2240546546aa';
+import { C13B_MAT_DROPS } from './monsters-c13b.js?v=b33df0c5ef05';
 // より道 2.0: 手配の 魔物の めずらしい 素材（qv-monsters.js）
-import { QV_MAT_DROPS } from './qv-monsters.js?v=2240546546aa';
-import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js?v=2240546546aa';
-import { sdFloorOf } from './secret.js?v=2240546546aa';
+import { QV_MAT_DROPS } from './qv-monsters.js?v=b33df0c5ef05';
+import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js?v=b33df0c5ef05';
+import { sdFloorOf } from './secret.js?v=b33df0c5ef05';
 
 export const DROP_N = { common: 8, rare: 64, mat: 8 };
 

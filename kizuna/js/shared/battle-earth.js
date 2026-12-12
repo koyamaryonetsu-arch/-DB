@@ -18,15 +18,15 @@
 // ・オートの 仲間（ふつう）: だれかが 地われ・のみこまれて いたら、回復の あとで「手をのばす」（reachPlan。かんたんで あぶなくない ので）。
 //   ほかは かわらない。シミュレーター（tools/sim-nocto1.mjs）の 知っている 人（b.knowsNocto1）は、影を 先に たおす・
 //   前ぶれで 間に 合わない ときは 身を 守る（earthPlan）
-import { MONSTERS } from './data/monsters.js?v=2240546546aa';
-import { ABILITIES } from './data/abilities.js?v=2240546546aa';
-import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=2240546546aa';
+import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
+import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
+import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=b33df0c5ef05';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=2240546546aa';
-import { BUFF_ACTS } from './buff-acts.js?v=2240546546aa';
-import { canUse } from './ai.js?v=2240546546aa';
+import { atbRate, pub } from './battle.js?v=b33df0c5ef05';
+import { BUFF_ACTS } from './buff-acts.js?v=b33df0c5ef05';
+import { canUse } from './ai.js?v=b33df0c5ef05';
 // 合体技の よやくの 組（ノクトの影と おなじ。battle-nocto.js）
-import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=2240546546aa';
+import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=b33df0c5ef05';
 
 export { NOCTO1, NOCTO_CLONE };
 export const REACH = 'reach';

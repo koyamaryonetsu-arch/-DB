@@ -10,17 +10,17 @@
 // ※ 守る こと（11-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C13A, C13A_ACT0, C13A_TRACKS, C13A_BATTLE } from '../maps/c13a-flags.js?v=2240546546aa';
+import { C13A, C13A_ACT0, C13A_TRACKS, C13A_BATTLE } from '../maps/c13a-flags.js?v=b33df0c5ef05';
 import {
   C13A_MAP, C13A_MARK, C13A_KING, C13A_BOSS_SHORT, C13A_SNACK_NAMES, C13A_HOST, C13A_CHIEF, C13A_BOSS_MON, C13A_CAPITAL, C13A_PROMISE_ITEM,
-} from '../maps/c13a-names.js?v=2240546546aa';
-import { CAPITAL_EAST13A, ROAD_POS13A, TOWN_POS13A, STORE_POS13A, CAVE_POS13A } from '../maps/c13a-rows.js?v=2240546546aa';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=2240546546aa';
-import { kingdomsObjective } from './c13-kingdoms.js?v=2240546546aa';
-import { MONSTERS } from './monsters.js?v=2240546546aa';
-import { mergeBossHints } from './boss-hints.js?v=2240546546aa';
-import { innSteps } from './inn.js?v=2240546546aa';
-import { lineMember } from './fq-common.js?v=2240546546aa';
+} from '../maps/c13a-names.js?v=b33df0c5ef05';
+import { CAPITAL_EAST13A, ROAD_POS13A, TOWN_POS13A, STORE_POS13A, CAVE_POS13A } from '../maps/c13a-rows.js?v=b33df0c5ef05';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=b33df0c5ef05';
+import { kingdomsObjective } from './c13-kingdoms.js?v=b33df0c5ef05';
+import { MONSTERS } from './monsters.js?v=b33df0c5ef05';
+import { mergeBossHints } from './boss-hints.js?v=b33df0c5ef05';
+import { innSteps } from './inn.js?v=b33df0c5ef05';
+import { lineMember } from './fq-common.js?v=b33df0c5ef05';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

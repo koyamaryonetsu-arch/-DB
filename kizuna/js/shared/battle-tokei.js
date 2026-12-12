@@ -10,12 +10,12 @@
 //   ふつうの オートは、かねが 自分の 次の 番より 先に 鳴る とき、HPが へっていれば よく 身を 守る（battle-ch6.js の AUTO_GUARD。ほかの ボスと おなじ）
 // ・シミュレーター（tools/sim-ch6.mjs）の 知っている 人（b.knowsCh6）は tokeiKnow
 //   （b.c6NoGuard … しるし 1つで 守らない・b.c6NoBuff … 鳴った あとに 強くしない。しかけを 1つずつ はずして くらべる とき）
-import { MONSTERS } from './data/monsters.js?v=2240546546aa';
-import { ABILITIES } from './data/abilities.js?v=2240546546aa';
-import { CARILLON } from './data/monsters-tokei.js?v=2240546546aa';
+import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
+import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
+import { CARILLON } from './data/monsters-tokei.js?v=b33df0c5ef05';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=2240546546aa';
-import { canUse } from './ai.js?v=2240546546aa';
+import { atbRate } from './battle.js?v=b33df0c5ef05';
+import { canUse } from './ai.js?v=b33df0c5ef05';
 
 export { CARILLON };
 export const BELL = 'm6t_cr_bell';

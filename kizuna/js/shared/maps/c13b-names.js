@@ -19,7 +19,7 @@ export const C13B_MAP = {
   castle2: 'c13b_castle_2', // 2階（肖像画の 長い ろうか。中ボス）
   castle3: 'c13b_castle_3', // 3階（古い 書庫）
   castle4: 'c13b_castle_4', // 4階（塔への 階段）
-  tower: 'c13b_tower', // 城の 塔の 上（ボス）
+  tower: 'c13b_castle_top', // 城の 塔の 上（ボス。F班の 深さの しくみで いちばん 上の 階の 次）
 };
 export const C13B_MAP_IDS = Object.values(C13B_MAP);
 export const C13B_CASTLE_MAPS = [C13B_MAP.castle1, C13B_MAP.castle2, C13B_MAP.castle3, C13B_MAP.castle4];
@@ -54,7 +54,7 @@ export const C13B_GRANNY = 'ともしびばあさん';
 export const C13B_DAWN_NAME = '朝日のかけら';
 
 // 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す）
-export const C13B_BOSS_MON = { franken: 'c13b_franken', dracul: 'c13b_dracul' };
+export const C13B_BOSS_MON = { franken: 'c13b_franken', dracul: 'c13b_dracul', hide: 'c13b_dracul_hide' };
 
 // ───── だいじな 物（場面 6。data/items-c13b-key.js）─────
 export const C13B_PROMISE_ITEM = 'promise_light';

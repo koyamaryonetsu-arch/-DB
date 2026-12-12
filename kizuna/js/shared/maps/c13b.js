@@ -2,28 +2,28 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 12）
 // ・新しい マップ: 北の 暗い 道 c13b_field（水の 都の 北。ずっと 夕方〜夜の 色）・灯りの都 ランプール c13b_town（かべの 中だけ 明るい）・
 //   よいやみ村 c13b_village（まっくら。場面 6 で 明かりが ともる）・東の 崖 c13b_cliff（朝日のかけら）・
-//   伯爵の 城 c13b_castle_1〜4（燭台に 火を つけると とびらが 開く）・城の 塔の 上 c13b_tower
+//   伯爵の 城 c13b_castle_1〜4（燭台に 火を つけると とびらが 開く）・城の 塔の 上 c13b_castle_top
 // ・新しい なぞの しくみは 入れない（宝箱・階段・フラグで 開く 門。燭台は「しらべると フラグ」だけ … gates）
 // ・今の マップに 足す 物: 水の 都の 北の 門と 番兵（幕が 開いて いる 時、c12_act4 から）
-import { T } from '../tiles.js?v=2240546546aa';
-import { npc } from './npc.js?v=2240546546aa';
-import { parseRows16 } from './past.js?v=2240546546aa';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=2240546546aa';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=2240546546aa';
-import { swapMedalId } from '../data/chest-swap.js?v=2240546546aa';
-import { SEA_PLACES } from './ch2.js?v=2240546546aa';
-import { SHOPS } from '../data/shops.js?v=2240546546aa';
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js?v=2240546546aa';
-import { attachWorkQuests16, WQ16 } from './work-quests16.js?v=2240546546aa';
-import { PART4_C13B_OPEN, C13B, C13B_ACT0, C13B_TRACKS, C13B_TABLE, C13B_BOSS_ART } from './c13b-flags.js?v=2240546546aa';
+import { T } from '../tiles.js?v=b33df0c5ef05';
+import { npc } from './npc.js?v=b33df0c5ef05';
+import { parseRows16 } from './past.js?v=b33df0c5ef05';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=b33df0c5ef05';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=b33df0c5ef05';
+import { swapMedalId } from '../data/chest-swap.js?v=b33df0c5ef05';
+import { SEA_PLACES } from './ch2.js?v=b33df0c5ef05';
+import { SHOPS } from '../data/shops.js?v=b33df0c5ef05';
+import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from '../data/items-c13b.js?v=b33df0c5ef05';
+import { attachWorkQuests16, WQ16 } from './work-quests16.js?v=b33df0c5ef05';
+import { PART4_C13B_OPEN, C13B, C13B_ACT0, C13B_TRACKS, C13B_TABLE, C13B_BOSS_ART } from './c13b-flags.js?v=b33df0c5ef05';
 import {
   C13B_MAP, C13B_MAP_IDS, C13B_CASTLE_MAPS, C13B_MARK, C13B_CAPITAL, C13B_QUEEN, C13B_BOSS, C13B_GATEKEEPER, C13B_GRANNY,
   C13B_TOWN_NAME, C13B_FIELD_NAME, C13B_VILLAGE_NAME, C13B_CLIFF_NAME, C13B_FOREST_NAME, C13B_CASTLE_NAME, C13B_TOWER_NAME, C13B_DAWN_NAME,
-} from './c13b-names.js?v=2240546546aa';
+} from './c13b-names.js?v=b33df0c5ef05';
 import {
   CAPITAL_NORTH13B, CAPITAL_BACK13B, CAPITAL_GUARD13B, FIELD_ROWS13B, FIELD_POS13B, TOWN_BLOCK13B, VILLAGE_BLOCK13B, FOREST_BLOCK13B, CLIFF_BLOCK13B,
   TOWN_ROWS13B, TOWN_POS13B, VILLAGE_ROWS13B, VILLAGE_POS13B, CLIFF_ROWS13B, CLIFF_POS13B, CASTLE_ROWS13B, CASTLE_POS13B, TOWER_ROWS13B, TOWER_POS13B,
-} from './c13b-rows.js?v=2240546546aa';
+} from './c13b-rows.js?v=b33df0c5ef05';
 
 export const CH13B_MAPS = [...C13B_MAP_IDS];
 // 水の 都の 北の 門が 開く フラグ（幕が 閉じて いる 間は だれも 持たない c13b_start … 開かない）
@@ -90,7 +90,7 @@ const BEFORE = { not: [C13B.act2] };
 // ───── 色（夕方〜夜。client/field.js の drawDusk … then は「until の フラグが たった あとの 色」）─────
 export const C13B_DUSK = {
   field: { color: 'rgba(36, 24, 88, 0.34)' }, // 北の 暗い 道（ずっと 夕方〜夜）
-  village: { color: 'rgba(14, 12, 48, 0.46)', until: C13B.act2, then: 'rgba(90, 60, 20, 0.12)' }, // よいやみ村（場面 6 で 明かりが ともる）
+  village: { color: 'rgba(14, 12, 48, 0.46)', until: C13B.act2, then: 'rgba(22, 18, 64, 0.24)' }, // よいやみ村（場面 6 で 明かりが ともる … 夜の まま 少し 明るく）
   cliff: { color: 'rgba(120, 60, 90, 0.18)' }, // 東の 崖（夜明け前の 色）
   castle: { color: 'rgba(40, 10, 60, 0.26)' }, // 伯爵の 城
   tower: { color: 'rgba(16, 14, 60, 0.30)' }, // 塔の 上（夜空）
@@ -150,13 +150,13 @@ function buildField() {
 
 // ───── 灯りの都 ランプール ─────
 const TOWN_LEGEND = { Z: T.C13B_THRONE, p: T.PILLAR, k: T.BOOKSHELF, L: T.C13B_BEACON, l: T.C13B_STREETLAMP, S: T.C13B_SCREEN, F: T.FOUNTAIN };
-// 店（品ぞろえは B班。ランク 17 の まま … 水の 都と 同じ 品。B班の 品が 入ったら かえて よい）
+// 店（品ぞろえは B班の data/items-c13b.js。ランク 17 の まま … 水の 都・ハーベスタと 同じ 品）
 export const C13B_SHOP = { arms: 'c13b_town_arms', tools: 'c13b_town_tools' };
 if (!SHOPS[C13B_SHOP.arms]) {
-  SHOPS[C13B_SHOP.arms] = { name: 'ランプールの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n夜道の、おともに、どうぞ。', items: [...C13A_TOWN_ARMS] };
+  SHOPS[C13B_SHOP.arms] = { name: 'ランプールの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n夜道の、おともに、どうぞ。', items: [...C13B_TOWN_ARMS] };
 }
 if (!SHOPS[C13B_SHOP.tools]) {
-  SHOPS[C13B_SHOP.tools] = { name: 'ランプールの道具屋', kind: 'item', keeper: '道具屋のおばさん', hello: 'いらっしゃい。\n明るい町の、道具屋だよ。', items: [...C13A_TOWN_TOOLS] };
+  SHOPS[C13B_SHOP.tools] = { name: 'ランプールの道具屋', kind: 'item', keeper: '道具屋のおばさん', hello: 'いらっしゃい。\n明るい町の、道具屋だよ。', items: [...C13B_TOWN_TOOLS] };
 }
 // 町の 人（[id, 名前, 絵]。だいほんは data/story-c13b.js の TFOLK と 同じ じゅん）
 export const TOWN_FOLK13B = [['c13b_tfolk1', 'ランプのおじさん', 'oldman'], ['c13b_tfolk2', '町の子ども', 'boy'], ['c13b_tfolk3', '町のむすめ', 'girl'],

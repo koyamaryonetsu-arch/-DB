@@ -6,8 +6,8 @@
 // ・よいやみ村: 小さな ランプ（901 消えて いる・902 ともった。2コマ）/ 大きな 灯ろう（903・904。2コマ）
 // ・北の 暗い 道: 森の 門（905）/ 東の 崖の 上（911）/ 塔の 上: 胸かべ（908）・屋上（909）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=2240546546aa';
-import { prand } from './pixel.js?v=2240546546aa';
+import { T } from '../../shared/tiles.js?v=b33df0c5ef05';
+import { prand } from './pixel.js?v=b33df0c5ef05';
 
 const ST = { d: '#2a2030', b: '#4a3a4a', l: '#6a5a6a', ln: '#3a2e3e' };
 function castleFloor(p, v) {
@@ -66,10 +66,11 @@ function streetLamp(p, v, f) {
   p.rect(5, 1, 6, 5, '#2a2a30'); p.rect(6, 2, 4, 3, f ? '#ffe070' : '#ffd050');
   p.set(4, 0, '#fff0a0'); p.set(11, 0, '#fff0a0');
 }
+// 村の 草（今の 草の タイルと 同じ 色。ランプの うしろ）
 function villageGround(p, v) {
-  p.rect(0, 0, 16, 16, '#3a5a3a');
+  p.rect(0, 0, 16, 16, '#5bab4b');
   const r = prand(v * 5 + 2);
-  for (let i = 0; i < 4; i++) p.set(Math.floor(r() * 16), Math.floor(r() * 16), '#4a6a4a');
+  for (let i = 0; i < 5; i++) { const x = Math.floor(r() * 15), y = Math.floor(r() * 14) + 1; p.set(x, y, '#3e8436'); p.set(x, y - 1, '#79c663'); }
 }
 function lamp(p, v, f, lit) {
   villageGround(p, v);

@@ -1,19 +1,19 @@
 // フィールドの がめんの かざり（HP・ばしょ・もくひょう・ちず・チャット）
-import { el, bar, askText, ListMenu } from './dom.js?v=2240546546aa';
-import { computeStats } from '../../shared/stats.js?v=2240546546aa';
-import { JOBS } from '../../shared/data/jobs.js?v=2240546546aa';
-import { jobShort } from '../../shared/job-label.js?v=2240546546aa';
-import { hasUnreadNews } from '../../shared/data/news.js?v=2240546546aa';
-import { renderMiniMap, openWorldMap } from './menu.js?v=2240546546aa';
-import { makeCanvas } from '../render/pixel.js?v=2240546546aa';
-import { ClockBadge } from './clock.js?v=2240546546aa';
+import { el, bar, askText, ListMenu } from './dom.js?v=b33df0c5ef05';
+import { computeStats } from '../../shared/stats.js?v=b33df0c5ef05';
+import { JOBS } from '../../shared/data/jobs.js?v=b33df0c5ef05';
+import { jobShort } from '../../shared/job-label.js?v=b33df0c5ef05';
+import { hasUnreadNews } from '../../shared/data/news.js?v=b33df0c5ef05';
+import { renderMiniMap, openWorldMap } from './menu.js?v=b33df0c5ef05';
+import { makeCanvas } from '../render/pixel.js?v=b33df0c5ef05';
+import { ClockBadge } from './clock.js?v=b33df0c5ef05';
 // 第50回 N4: 困っている人の 知らせ・●（ui/subquest-hints.js）
-import { AskWatcher } from './subquest-hints.js?v=2240546546aa';
-import { hasNewAsk } from '../../shared/data/subquest-hints.js?v=2240546546aa';
-import { powderLabel } from '../../shared/data/friend-powder.js?v=2240546546aa';
-import { auraLabel } from '../../shared/data/abilities-field27.js?v=2240546546aa';
-import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js?v=2240546546aa';
-import { openStampEditor } from './stamps.js?v=2240546546aa';
+import { AskWatcher } from './subquest-hints.js?v=b33df0c5ef05';
+import { hasNewAsk } from '../../shared/data/subquest-hints.js?v=b33df0c5ef05';
+import { powderLabel } from '../../shared/data/friend-powder.js?v=b33df0c5ef05';
+import { auraLabel } from '../../shared/data/abilities-field27.js?v=b33df0c5ef05';
+import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js?v=b33df0c5ef05';
+import { openStampEditor } from './stamps.js?v=b33df0c5ef05';
 
 // 第50回 N7: スタンプは キャラごとに 変えられる（shared/data/stamps.js。STAMPS は はじめの スタンプ）
 export const STAMPS = DEFAULT_STAMPS;
