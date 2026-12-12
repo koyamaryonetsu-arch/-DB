@@ -24,7 +24,7 @@ export const WQ18 = {
 // [マップ, id, 名前, 絵, だいほん, x, y, opts, 出る フラグ]（fixed … その いちに 置く。ほかは 近くの あいた ゆかを さがす）
 const WORK18_NPCS = [
   // 65. 話し合いの 島: 島の 世話係（島の 西）・水の 都の 先生（ヒント）
-  [C13D_MAP.lake, 'fq_dseat_host', '島の世話係トモエ', 'woman', 'fq_dseat_host', 23, 26, { dir: 'right', fixed: true }, WQ18_OPEN.dseat],
+  [C13D_MAP.lake, 'fq_dseat_host', '島の世話係トモエ', 'woman', 'fq_dseat_host', 22, 26, { dir: 'right', fixed: true }, WQ18_OPEN.dseat],
   [C13D_CAPITAL, 'fq_dseat_v1', '都の先生カナデ', 'sage', 'fq_dseat_v1', 13, 13, { dir: 'down' }, WQ18_OPEN.dseat],
   // 66. 水の 都: 王の 書記官（たのむ 人）・ハーベスタ・ランプール・ウィンデルの 人（ヒント 1つずつ）
   [C13D_CAPITAL, 'fq_dprep_host', '王の書記官フミ', 'maid', 'fq_dprep_host', 27, 13, { dir: 'down' }, WQ18_OPEN.dprep],
