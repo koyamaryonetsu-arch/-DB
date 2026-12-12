@@ -11,29 +11,29 @@
 // ・仲間 … 両方の 仲間を のこす（べつべつに 仲間に なった まものは 両方とも。家族の パーティーで 酒場に 来た まものも おなじ）
 // ・預かり所 … お金も 品物も、両方で 預けた・引き出した ぶんを たす
 // ・いる場所・HP・作戦 など … 両方で かわって いたら、あとで 遊んだ ほう
-import { expForLevel, MAX_LEVEL, computeStats } from '../stats.js?v=a0bfb042960f';
-import { JOBS, jobBattlesForLevel } from '../data/jobs.js?v=a0bfb042960f';
+import { expForLevel, MAX_LEVEL, computeStats } from '../stats.js?v=9dd8a46ba8ff';
+import { JOBS, jobBattlesForLevel } from '../data/jobs.js?v=9dd8a46ba8ff';
 // 第38回 B: 職業の試練（クリアした 数は 多い ほう・受けている 試練の 修行は 多い ほう）。上限は クリアした 数から
-import { mergeTrialInfo, jobCapOf } from '../data/job-trials.js?v=a0bfb042960f';
-import { ITEMS, SLOTS } from '../data/items.js?v=a0bfb042960f';
-import { STORY_STEPS } from '../data/story.js?v=a0bfb042960f';
-import { COMPANION_SLOTS } from '../data/companions.js?v=a0bfb042960f';
-import { STORAGE_MAX } from './party.js?v=a0bfb042960f';
-import { WAGON_SLOTS } from '../data/wagon.js?v=a0bfb042960f';
-import { repairChar } from './save.js?v=a0bfb042960f';
+import { mergeTrialInfo, jobCapOf } from '../data/job-trials.js?v=9dd8a46ba8ff';
+import { ITEMS, SLOTS } from '../data/items.js?v=9dd8a46ba8ff';
+import { STORY_STEPS } from '../data/story.js?v=9dd8a46ba8ff';
+import { COMPANION_SLOTS } from '../data/companions.js?v=9dd8a46ba8ff';
+import { STORAGE_MAX } from './party.js?v=9dd8a46ba8ff';
+import { WAGON_SLOTS } from '../data/wagon.js?v=9dd8a46ba8ff';
+import { repairChar } from './save.js?v=9dd8a46ba8ff';
 // 第114回 A2班: 弱点の しるしの きろく（両方の しるしを 合わせる）
-import { mergeWk } from '../skill-identity.js?v=a0bfb042960f';
-import { mergeTreasureMaps } from '../data/treasure.js?v=a0bfb042960f';
+import { mergeWk } from '../skill-identity.js?v=9dd8a46ba8ff';
+import { mergeTreasureMaps } from '../data/treasure.js?v=9dd8a46ba8ff';
 // 第117回 T班: 魔物の 卵（data/eggs.js）
-import { mergeEggs } from '../data/eggs.js?v=a0bfb042960f';
-import { mergeSecret } from '../data/secret.js?v=a0bfb042960f';
-import { mergeAlchemy } from './alchemy.js?v=a0bfb042960f';
-import { mergeArena } from '../data/arena.js?v=a0bfb042960f';
+import { mergeEggs } from '../data/eggs.js?v=9dd8a46ba8ff';
+import { mergeSecret } from '../data/secret.js?v=9dd8a46ba8ff';
+import { mergeAlchemy } from './alchemy.js?v=9dd8a46ba8ff';
+import { mergeArena } from '../data/arena.js?v=9dd8a46ba8ff';
 // 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
-import { mergeRivals } from '../data/rivals-r88.js?v=a0bfb042960f';
-import { COIN_MAX } from '../data/casino.js?v=a0bfb042960f';
+import { mergeRivals } from '../data/rivals-r88.js?v=9dd8a46ba8ff';
+import { COIN_MAX } from '../data/casino.js?v=9dd8a46ba8ff';
 // 第51回 F: 幻の職業の 記録（両方で ふえた ぶんを たす・どちらの 数より 下に しない）
-import { mergeFeats } from './phantom.js?v=a0bfb042960f';
+import { mergeFeats } from './phantom.js?v=9dd8a46ba8ff';
 
 const GOLD_MAX = 9999999;
 const clone = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));

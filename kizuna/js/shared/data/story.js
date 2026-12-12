@@ -12,53 +12,53 @@
 //   ['teleport', 'map', x, y, 'dir']  ['spawn', 'map', x, y]  ['chapter', 'だい1しょう', 'サブタイトル']
 //
 // x（じょうほう）: x.name x.flag('f') x.has('item') x.count('item') x.kills('monster') x.quest('key')
-import { POS } from '../maps/index.js?v=a0bfb042960f';
-import { PLACES } from '../maps/overworld.js?v=a0bfb042960f';
-import { abilityLabel } from '../ability-label.js?v=a0bfb042960f';
-import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=a0bfb042960f';
-import { HIRAMEKI, hiraRatio } from './hirameki.js?v=a0bfb042960f';
-import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=a0bfb042960f';
-import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=a0bfb042960f';
-import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=a0bfb042960f';
-import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=a0bfb042960f';
+import { POS } from '../maps/index.js?v=9dd8a46ba8ff';
+import { PLACES } from '../maps/overworld.js?v=9dd8a46ba8ff';
+import { abilityLabel } from '../ability-label.js?v=9dd8a46ba8ff';
+import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=9dd8a46ba8ff';
+import { HIRAMEKI, hiraRatio } from './hirameki.js?v=9dd8a46ba8ff';
+import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=9dd8a46ba8ff';
+import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=9dd8a46ba8ff';
+import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=9dd8a46ba8ff';
+import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=9dd8a46ba8ff';
 // 第2部 第6章「時の砂時計」Step 1・2（story-ch6.js）
-import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=a0bfb042960f';
+import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=9dd8a46ba8ff';
 // 第2部 第7章 第1幕「緑の王国」Step 1・2（story-c7.js）
-import { CH7_STEPS, applyCh7 } from './story-c7.js?v=a0bfb042960f';
+import { CH7_STEPS, applyCh7 } from './story-c7.js?v=9dd8a46ba8ff';
 // 第2部 第8章 第1幕「月の王宮のうらぎり」Step 1・2（story-c8.js）
-import { CH8_STEPS, applyCh8 } from './story-c8.js?v=a0bfb042960f';
+import { CH8_STEPS, applyCh8 } from './story-c8.js?v=9dd8a46ba8ff';
 // 第3部 第1章「おちてきた星の子」（story-c9.js。第90回 Z班の 下じき。今は 何も つながない）
-import { CH9_STEPS, applyCh9 } from './story-c9.js?v=a0bfb042960f';
-import { wrapC9cdGrave } from './sidequests-c9cd.js?v=a0bfb042960f';
+import { CH9_STEPS, applyCh9 } from './story-c9.js?v=9dd8a46ba8ff';
+import { wrapC9cdGrave } from './sidequests-c9cd.js?v=9dd8a46ba8ff';
 // 第94回 A班: 第3部 第2章「七つの星の音」（story-c10.js）
-import { CH10_STEPS, applyCh10 } from './story-c10.js?v=a0bfb042960f';
+import { CH10_STEPS, applyCh10 } from './story-c10.js?v=9dd8a46ba8ff';
 // 第100回 A班: 第3部 第3章「星の海」（story-c11.js）
-import { CH11_STEPS, applyCh11 } from './story-c11.js?v=a0bfb042960f';
+import { CH11_STEPS, applyCh11 } from './story-c11.js?v=9dd8a46ba8ff';
 // 第120回 Z班: 第4部 第1章「海の向こうへ」（story-c12.js。下じき。maps/c12a-flags.js の PART4_C12A_OPEN が false の 間は 何も かわらない）
-import { CH12_STEPS, applyCh12 } from './story-c12.js?v=a0bfb042960f';
+import { CH12_STEPS, applyCh12 } from './story-c12.js?v=9dd8a46ba8ff';
 // 第124回 A班: 第4部 第2章「四つの王国」（story-c13.js。maps/c13a-flags.js の PART4_C13A_OPEN が false の 間は 何も かわらない）
-import { CH13_STEPS, applyCh13 } from './story-c13.js?v=a0bfb042960f';
-import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=a0bfb042960f';
-import { SD_SCRIPTS } from './story-secret.js?v=a0bfb042960f';
-import { CASINO_SCRIPTS } from './story-casino.js?v=a0bfb042960f';
-import { innSteps } from './inn.js?v=a0bfb042960f';
-import { NIGHT_SCRIPTS } from './night.js?v=a0bfb042960f';
-import { skyScripts } from './sky.js?v=a0bfb042960f';
-import { FACILITY_SCRIPTS } from './facilities.js?v=a0bfb042960f';
-import { wagonEventSteps } from './wagon.js?v=a0bfb042960f';
-import { JOB_GREET } from './job-talk.js?v=a0bfb042960f';
-import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=a0bfb042960f';
-import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=a0bfb042960f';
+import { CH13_STEPS, applyCh13 } from './story-c13.js?v=9dd8a46ba8ff';
+import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=9dd8a46ba8ff';
+import { SD_SCRIPTS } from './story-secret.js?v=9dd8a46ba8ff';
+import { CASINO_SCRIPTS } from './story-casino.js?v=9dd8a46ba8ff';
+import { innSteps } from './inn.js?v=9dd8a46ba8ff';
+import { NIGHT_SCRIPTS } from './night.js?v=9dd8a46ba8ff';
+import { skyScripts } from './sky.js?v=9dd8a46ba8ff';
+import { FACILITY_SCRIPTS } from './facilities.js?v=9dd8a46ba8ff';
+import { wagonEventSteps } from './wagon.js?v=9dd8a46ba8ff';
+import { JOB_GREET } from './job-talk.js?v=9dd8a46ba8ff';
+import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=9dd8a46ba8ff';
+import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=9dd8a46ba8ff';
 // 第37回 A: サファラ闘技場（しょりは world/arena.js）
-import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=a0bfb042960f';
+import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=9dd8a46ba8ff';
 // 第67回 A班: モンスター闘技場の 人（story-monarena-a.js）
-import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=a0bfb042960f';
-import { TRIAL_SCRIPTS } from './story-trials.js?v=a0bfb042960f';
+import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=9dd8a46ba8ff';
+import { TRIAL_SCRIPTS } from './story-trials.js?v=9dd8a46ba8ff';
 // 第88回 G4班: 作品の ガチャガチャ・竜神の ほこら
-import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=a0bfb042960f';
+import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=9dd8a46ba8ff';
 // 第88回 G3班: まぼろしの回廊の とびら（story-rivals-r88.js）
-import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=a0bfb042960f';
-import { applyTownHints } from './secret-hints.js?v=a0bfb042960f';
+import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=9dd8a46ba8ff';
+import { applyTownHints } from './secret-hints.js?v=9dd8a46ba8ff';
 
 const V = (x, y) => [PLACES.village.x + x + 0.5, PLACES.village.y + y + 0.5];
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);

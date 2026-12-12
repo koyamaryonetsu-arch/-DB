@@ -2,11 +2,11 @@
 // ・dragonCanvas … 竜だけ（よぶ・かえる ときの えんしゅつ・イベントの 役者 'sky_dragon'）
 // ・dragonRideCanvas … 人を のせた 竜（のる 人は うしろの え と まえの え の あいだに かく）
 // かきかたは monsters.js の え と おなじ（g … w・h の わりあいで かく。f … 0 つばさを あげる / 1 さげる）
-import { makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=a0bfb042960f';
-import { paintVector } from './monsters.js?v=a0bfb042960f';
-import { SD } from './ch3-boss-art.js?v=a0bfb042960f';
-import { fit, spark, bez, taper, flipX } from './ch3-draw.js?v=a0bfb042960f';
-import { CW } from './chars.js?v=a0bfb042960f';
+import { makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=9dd8a46ba8ff';
+import { paintVector } from './monsters.js?v=9dd8a46ba8ff';
+import { SD } from './ch3-boss-art.js?v=9dd8a46ba8ff';
+import { fit, spark, bez, taper, flipX } from './ch3-draw.js?v=9dd8a46ba8ff';
+import { CW } from './chars.js?v=9dd8a46ba8ff';
 
 export const DRAGON_W = 60;
 export const DRAGON_H = 40;

@@ -4,20 +4,20 @@
 //   ・装備は「▲12」… 自分か 仲間が 装備すると いちばん 強くなる ぶん（くわしくは みぎの まどの くらべ）
 //   ・こうかんの えんしゅつ（きらきら ＋ ファンファーレ）。乱数・コインの 計算は サーバー（shared/world/casino.js）
 //   カジノの まどの 部品（CasinoCounter など）は ui/casino.js から（この ファイルは ui/casino.js が あとから 読む）
-import { el, esc } from './dom.js?v=a0bfb042960f';
-import { itemInfo, compareTeam } from './counter.js?v=a0bfb042960f';
-import { request } from './shop.js?v=a0bfb042960f';
-import { boardIconURL } from '../render/boards.js?v=a0bfb042960f';
-import { prizeIconURL } from '../render/prize-icons.js?v=a0bfb042960f';
-import { monsterCanvas } from '../render/monsters.js?v=a0bfb042960f';
-import { ITEMS } from '../../shared/data/items.js?v=a0bfb042960f';
-import { MONSTERS } from '../../shared/data/monsters.js?v=a0bfb042960f';
-import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=a0bfb042960f';
-import { VEHICLES } from '../../shared/data/vehicles.js?v=a0bfb042960f';
-import { itemCount } from '../../shared/stats.js?v=a0bfb042960f';
-import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=a0bfb042960f';
-import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=a0bfb042960f';
-import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=a0bfb042960f';
+import { el, esc } from './dom.js?v=9dd8a46ba8ff';
+import { itemInfo, compareTeam } from './counter.js?v=9dd8a46ba8ff';
+import { request } from './shop.js?v=9dd8a46ba8ff';
+import { boardIconURL } from '../render/boards.js?v=9dd8a46ba8ff';
+import { prizeIconURL } from '../render/prize-icons.js?v=9dd8a46ba8ff';
+import { monsterCanvas } from '../render/monsters.js?v=9dd8a46ba8ff';
+import { ITEMS } from '../../shared/data/items.js?v=9dd8a46ba8ff';
+import { MONSTERS } from '../../shared/data/monsters.js?v=9dd8a46ba8ff';
+import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=9dd8a46ba8ff';
+import { VEHICLES } from '../../shared/data/vehicles.js?v=9dd8a46ba8ff';
+import { itemCount } from '../../shared/stats.js?v=9dd8a46ba8ff';
+import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=9dd8a46ba8ff';
+import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=9dd8a46ba8ff';
+import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=9dd8a46ba8ff';
 
 const itemsText = (items) => items.map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`).join('と');
 const CAT_ORDER = ['gear', 'look', 'tool', 'monster'];

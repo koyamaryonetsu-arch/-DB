@@ -4,38 +4,40 @@
 //   かけら買いの スズ・村の 子ども ラン
 // とくべつな え（paintC9aSpecial）: 星の子 スピカ（小さな 光る 子。フィールドの 連れと くぼ地の 子。コマで 光が またたく）・
 //   石の ふくろう ホシモリ（ためしの 場面。24×24）・光る 道しるべ（ささやきの森の 入口）
-import { Painter } from './pixel.js?v=a0bfb042960f';
+import { Painter } from './pixel.js?v=9dd8a46ba8ff';
 // 第91回 A班: 第3部 第1章 第2幕の 人の え（render/c9b-npc-art.js。ここで まぜる）
-import { C9B_NPC_LOOKS, paintC9bSpecial, C9B_SPECIALS } from './c9b-npc-art.js?v=a0bfb042960f';
+import { C9B_NPC_LOOKS, paintC9bSpecial, C9B_SPECIALS } from './c9b-npc-art.js?v=9dd8a46ba8ff';
 // 第92回 A班: 第3部 第1章 第3幕の とくべつな え（render/c9c-npc-art.js。ここで まぜる）
-import { paintC9cSpecial, C9C_SPECIALS } from './c9c-npc-art.js?v=a0bfb042960f';
+import { paintC9cSpecial, C9C_SPECIALS } from './c9c-npc-art.js?v=9dd8a46ba8ff';
 // 第93回 A班: 第3部 第1章 第4幕の とくべつな え（render/c9d-npc-art.js）
-import { paintC9dSpecial, C9D_SPECIALS } from './c9d-npc-art.js?v=a0bfb042960f';
+import { paintC9dSpecial, C9D_SPECIALS } from './c9d-npc-art.js?v=9dd8a46ba8ff';
 // 第94回 A班: 第3部 第2章 第1幕の とくべつな え（render/c10a-npc-art.js）
-import { paintC10aSpecial, C10A_SPECIALS } from './c10a-npc-art.js?v=a0bfb042960f';
+import { paintC10aSpecial, C10A_SPECIALS } from './c10a-npc-art.js?v=9dd8a46ba8ff';
 // 第95回 A班: 第3部 第2章 第2幕の とくべつな え（render/c10b-npc-art.js）
-import { paintC10bSpecial, C10B_SPECIALS } from './c10b-npc-art.js?v=a0bfb042960f';
-import { paintC10cSpecial, C10C_SPECIALS } from './c10c-npc-art.js?v=a0bfb042960f';
+import { paintC10bSpecial, C10B_SPECIALS } from './c10b-npc-art.js?v=9dd8a46ba8ff';
+import { paintC10cSpecial, C10C_SPECIALS } from './c10c-npc-art.js?v=9dd8a46ba8ff';
 // 第99回 A班: 第3部 第2章 第4幕（render/c10d-npc-art.js）
-import { paintC10dSpecial, C10D_SPECIALS } from './c10d-npc-art.js?v=a0bfb042960f';
+import { paintC10dSpecial, C10D_SPECIALS } from './c10d-npc-art.js?v=9dd8a46ba8ff';
 // 第100回 A班: 第3部 第3章 第1幕（render/c11a-npc-art.js）
-import { paintC11aSpecial, C11A_SPECIALS, C11A_NPC_LOOKS } from './c11a-npc-art.js?v=a0bfb042960f';
+import { paintC11aSpecial, C11A_SPECIALS, C11A_NPC_LOOKS } from './c11a-npc-art.js?v=9dd8a46ba8ff';
 // 第102回 A班: 第3部 第3章 第2幕（render/c11b-npc-art.js）
-import { paintC11bSpecial, C11B_SPECIALS, C11B_NPC_LOOKS } from './c11b-npc-art.js?v=a0bfb042960f';
+import { paintC11bSpecial, C11B_SPECIALS, C11B_NPC_LOOKS } from './c11b-npc-art.js?v=9dd8a46ba8ff';
 // 第103回 A班: 第3部 第3章 第3幕（render/c11c-npc-art.js）
-import { paintC11cSpecial, C11C_SPECIALS } from './c11c-npc-art.js?v=a0bfb042960f';
+import { paintC11cSpecial, C11C_SPECIALS } from './c11c-npc-art.js?v=9dd8a46ba8ff';
 // 第104回 A班: 第3部 第3章 第4幕（render/c11d-npc-art.js）
-import { paintC11dSpecial, C11D_SPECIALS } from './c11d-npc-art.js?v=a0bfb042960f';
+import { paintC11dSpecial, C11D_SPECIALS } from './c11d-npc-art.js?v=9dd8a46ba8ff';
 // 第120回 A班: 第4部 第1章 第1幕（render/c12a-npc-art.js）
-import { paintC12aSpecial, C12A_SPECIALS, C12A_NPC_LOOKS } from './c12a-npc-art.js?v=a0bfb042960f';
+import { paintC12aSpecial, C12A_SPECIALS, C12A_NPC_LOOKS } from './c12a-npc-art.js?v=9dd8a46ba8ff';
 // 第121回 A班: 第4部 第1章 第2幕（render/c12b-npc-art.js）
-import { paintC12bSpecial, C12B_SPECIALS, C12B_NPC_LOOKS } from './c12b-npc-art.js?v=a0bfb042960f';
+import { paintC12bSpecial, C12B_SPECIALS, C12B_NPC_LOOKS } from './c12b-npc-art.js?v=9dd8a46ba8ff';
 // 第122回 A班: 第4部 第1章 第3幕（render/c12c-npc-art.js）
-import { paintC12cSpecial, C12C_SPECIALS, C12C_NPC_LOOKS } from './c12c-npc-art.js?v=a0bfb042960f';
+import { paintC12cSpecial, C12C_SPECIALS, C12C_NPC_LOOKS } from './c12c-npc-art.js?v=9dd8a46ba8ff';
 // 第123回 A班: 第4部 第1章 第4幕（render/c12d-npc-art.js）
-import { paintC12dSpecial, C12D_SPECIALS, C12D_NPC_LOOKS } from './c12d-npc-art.js?v=a0bfb042960f';
+import { paintC12dSpecial, C12D_SPECIALS, C12D_NPC_LOOKS } from './c12d-npc-art.js?v=9dd8a46ba8ff';
 // 第124回 A班: 第4部 第2章 第1幕（render/c13a-npc-art.js）
-import { paintC13aSpecial, C13A_SPECIALS, C13A_NPC_LOOKS } from './c13a-npc-art.js?v=a0bfb042960f';
+import { paintC13aSpecial, C13A_SPECIALS, C13A_NPC_LOOKS } from './c13a-npc-art.js?v=9dd8a46ba8ff';
+// 第125回 A班: 第4部 第2章 第2幕（render/c13b-npc-art.js）
+import { paintC13bSpecial, C13B_SPECIALS, C13B_NPC_LOOKS } from './c13b-npc-art.js?v=9dd8a46ba8ff';
 
 export const C9A_NPC_LOOKS = {
   c9a_gard: { hair: 3, hairStyle: 'short', skin: 1, outfit: 'armor', cloth: '#7a5a3a' },
@@ -56,6 +58,7 @@ export const C9A_NPC_LOOKS = {
   ...C12C_NPC_LOOKS,
   ...C12D_NPC_LOOKS,
   ...C13A_NPC_LOOKS,
+  ...C13B_NPC_LOOKS,
 };
 
 // 星の子 スピカ（16×21。白い ワンピース・金の 星の かみかざり・体の まわりに 光の つぶ）
@@ -135,7 +138,7 @@ export function paintC9aSpecial(kind, dir, f) {
     case 'c9a_spica': return paintSpica(dir, f);
     case 'c9a_owl': return paintOwl(f);
     case 'c9a_signpost': return paintSignpost(f);
-    default: return paintC9bSpecial(kind, dir, f) || paintC9cSpecial(kind, dir, f) || paintC9dSpecial(kind, dir, f) || paintC10aSpecial(kind, dir, f) || paintC10bSpecial(kind, dir, f) || paintC10cSpecial(kind, dir, f) || paintC10dSpecial(kind, dir, f) || paintC11aSpecial(kind, dir, f) || paintC11bSpecial(kind, dir, f) || paintC11cSpecial(kind, dir, f) || paintC11dSpecial(kind, dir, f) || paintC12aSpecial(kind, dir, f) || paintC12bSpecial(kind, dir, f) || paintC12cSpecial(kind, dir, f) || paintC12dSpecial(kind, dir, f) || paintC13aSpecial(kind, dir, f);
+    default: return paintC9bSpecial(kind, dir, f) || paintC9cSpecial(kind, dir, f) || paintC9dSpecial(kind, dir, f) || paintC10aSpecial(kind, dir, f) || paintC10bSpecial(kind, dir, f) || paintC10cSpecial(kind, dir, f) || paintC10dSpecial(kind, dir, f) || paintC11aSpecial(kind, dir, f) || paintC11bSpecial(kind, dir, f) || paintC11cSpecial(kind, dir, f) || paintC11dSpecial(kind, dir, f) || paintC12aSpecial(kind, dir, f) || paintC12bSpecial(kind, dir, f) || paintC12cSpecial(kind, dir, f) || paintC12dSpecial(kind, dir, f) || paintC13aSpecial(kind, dir, f) || paintC13bSpecial(kind, dir, f);
   }
 }
-export const C9A_SPECIALS = ['c9a_spica', 'c9a_owl', 'c9a_signpost', ...C9B_SPECIALS, ...C9C_SPECIALS, ...C9D_SPECIALS, ...C10A_SPECIALS, ...C10B_SPECIALS, ...C10C_SPECIALS, ...C10D_SPECIALS, ...C11A_SPECIALS, ...C11B_SPECIALS, ...C11C_SPECIALS, ...C11D_SPECIALS, ...C12A_SPECIALS, ...C12B_SPECIALS, ...C12C_SPECIALS, ...C12D_SPECIALS, ...C13A_SPECIALS];
+export const C9A_SPECIALS = ['c9a_spica', 'c9a_owl', 'c9a_signpost', ...C9B_SPECIALS, ...C9C_SPECIALS, ...C9D_SPECIALS, ...C10A_SPECIALS, ...C10B_SPECIALS, ...C10C_SPECIALS, ...C10D_SPECIALS, ...C11A_SPECIALS, ...C11B_SPECIALS, ...C11C_SPECIALS, ...C11D_SPECIALS, ...C12A_SPECIALS, ...C12B_SPECIALS, ...C12C_SPECIALS, ...C12D_SPECIALS, ...C13A_SPECIALS, ...C13B_SPECIALS];

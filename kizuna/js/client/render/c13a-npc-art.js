@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 11）
 // 人: ハーベスタ王（実りの 色の ローブ・王冠）・まつりの 司会（赤い ベスト・ぼうし）… C13A_NPC_LOOKS（今の 人の 絵の しくみ）
 // とくべつな え: みどりの ボス（森の 洞窟の ごちそうの 山の 上・クリアの あとの 広場）・つまみ食いの 小鬼 3びき（大食料庫の 中ボスの すがた）
-import { Painter } from './pixel.js?v=a0bfb042960f';
+import { Painter } from './pixel.js?v=9dd8a46ba8ff';
 
 export const C13A_NPC_LOOKS = {
   c13a_king: { hair: 5, hairStyle: 'short', skin: 1, outfit: 'robe', robeMain: '#d8782a', robeTrim: '#f2c14e', beard: true, hat: 'crown' },

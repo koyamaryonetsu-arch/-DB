@@ -2,8 +2,8 @@
 // ・え: ごちそうを 抱えあげた グリンチョ（コマ 2・3）・すわりこんだ グリンチョ（c13a_grincho_sit。消えない）
 // ・しるし（え の 下）: パンに 手を のばした 子「パンを食べるぞ！ねらえ！」／ グリンチョ「ごちそうが来る！身を守れ！」
 // ・大きな 知らせ: 手を のばした・食べた・止めた・にげた・抱えあげた・投げた（守った 人の 数）・勝った（にげた・すわりこんだ）
-import { C13A_GRINCHO, C13A_GRINCHO_SIT, GRINCHO_NAME, SNACK_NAME } from '../shared/data/monsters-c13a.js?v=a0bfb042960f';
-import { monsterCanvas } from './render/monsters.js?v=a0bfb042960f';
+import { C13A_GRINCHO, C13A_GRINCHO_SIT, GRINCHO_NAME, SNACK_NAME } from '../shared/data/monsters-c13a.js?v=9dd8a46ba8ff';
+import { monsterCanvas } from './render/monsters.js?v=9dd8a46ba8ff';
 
 export const SIT_ART = C13A_GRINCHO_SIT;
 // 全体の 技は がめんの まん中に 大きく（client/battle-ch4.js の SCREEN_ANIMS）

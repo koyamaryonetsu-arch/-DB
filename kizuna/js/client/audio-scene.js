@@ -335,6 +335,21 @@ addFormKey('waidamForm');
 //   曲 c12_gabryu は 水を 飲む たびに 1だん 強く なる（docs/plan-part4.md の「実装メモ（第4幕 F班 … 曲）」）。0 から 数える しるし
 addFormKey0('drinkStage');
 
+// 第4部 第2章 第2幕 F班: 夜の 伯爵が こうもりの むれに なって いる 間（B班の 戦いの pub `batForm`。true・1 など）は、
+//   送る だんを HP の だん ＋ 4（だん 4〜7 ＝ 曲 c13_dracul の こうもりの 形）に する。本体に もどる（batForm が ない・false・0）と HP の だんに もどる。
+//   HP の だん（battlePhase）は 今までと 同じく 下がらない。こうもりの 間だけ 上に ずらす ので、もどった 時は 曲が ワルツの はじめから 鳴る。
+//   batForm は 形態の しるし（FORM_KEYS）では ない（HP の だんを 上げない）。くわしくは docs/plan-part4.md の「実装メモ（第2章 第2幕 F班 … 曲）」
+export const SWARM_KEYS = ['batForm'];
+export const SWARM_PHASE = 4;
+const swarmFlag = (v) => v === true || (typeof v === 'number' && v >= 1) || (typeof v === 'string' && v !== '' && v !== '0' && v !== 'false');
+export function swarmOn(enemies = []) {
+  return (enemies || []).some((e) => e && e.side !== 'ally' && SWARM_KEYS.some((k) => swarmFlag(e[k])));
+}
+export function swarmPhase(phase, on) {
+  const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
+  return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
+}
+
 // 形態の しるしが ない 魔物は null
 function formStage(c) {
   let n = null;
@@ -560,7 +575,8 @@ export class SceneAudio {
     const hot = clockPinch(list) || forgetPinch(list);
     this.phase = battlePhase({ boss, enemies: list.filter((c) => c.side === 'enemy'), monsters: this.monsters, prev: this.phase });
     this.send('pinch', this.pinch || hot, (v) => this.audio.setPinch(v));
-    if (boss) this.send('phase', this.phase, (v) => this.audio.setPhase(v));
+    // 第4部 第2章 第2幕 F班: こうもりの むれの 間は だん ＋ 4（swarmPhase）
+    if (boss) this.send('phase', swarmPhase(this.phase, swarmOn(list.filter((c) => c.side === 'enemy'))), (v) => this.audio.setPhase(v));
   }
 
   battleEnd() {

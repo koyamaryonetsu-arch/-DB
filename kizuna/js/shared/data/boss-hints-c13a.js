@@ -2,8 +2,8 @@
 // C13A_BOSS_HINTS[戦いの id] = [1回目（ぼんやり）, 2回目（もう 少し）, 3回目（はっきり）]。言う 人は ノクト
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（「〜しないと 勝てない」は 言わない）
 //   ここで mergeBossHints を よぶ（encounters-c13a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=a0bfb042960f';
-import { C13A_BATTLE_B as C13A_BATTLE } from '../maps/c13a-flags.js?v=a0bfb042960f';
+import { mergeBossHints } from './boss-hints.js?v=9dd8a46ba8ff';
+import { C13A_BATTLE_B as C13A_BATTLE } from '../maps/c13a-flags.js?v=9dd8a46ba8ff';
 
 export const C13A_HINT_WHO = 'ノクト';
 export const C13A_BOSS_HINTS = {

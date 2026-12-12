@@ -18,8 +18,8 @@
 // ・c12_bubble … ぷくぷくあわロボ（イ短調 152。中ボスの 短い 曲。あわが はじける オルゴール・B で はかせの ふし）
 //
 // メロディは 手で 書く。ベース・きざみ・和音・アルペジオは audio-c9a.js と 同じ 小さな 道具（C9A_TOOLS）で 作る
-import { C9A_TOOLS } from './audio-c9a.js?v=a0bfb042960f';
-import { SEA_MOTIF } from './audio-c12a.js?v=a0bfb042960f';
+import { C9A_TOOLS } from './audio-c9a.js?v=9dd8a46ba8ff';
+import { SEA_MOTIF } from './audio-c12a.js?v=9dd8a46ba8ff';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

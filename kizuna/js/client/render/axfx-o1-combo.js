@@ -4,8 +4,8 @@
 import {
   COL, ELEM, elemOf, src, above, prop, spot, tri, shatter, reticle, arrows, zzz, strike, swing, figure, dust, text, pick,
   hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, g3prop,
-} from './axfx-o1-kit.js?v=a0bfb042960f';
-import { sun as g3sun, tornado as g3tornado } from './axfx-g3-kit.js?v=a0bfb042960f';
+} from './axfx-o1-kit.js?v=9dd8a46ba8ff';
+import { sun as g3sun, tornado as g3tornado } from './axfx-g3-kit.js?v=9dd8a46ba8ff';
 
 const TAU = Math.PI * 2;
 
