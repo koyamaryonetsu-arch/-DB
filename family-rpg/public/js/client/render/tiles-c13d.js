@@ -3,7 +3,7 @@
 // ・まんなかの 湖: さん橋（951）/ 小さな 船（952。水の 上）/ 外から 見た 四つ角の 塔（953）/ からっぽの 谷の きり（954。2コマ）・何も ない 地面（955）
 // ・四つ角の 塔: ゆか（956）/ かべ（957）/ しるしの 台（958。から）・しるしを のせた 台（959〜962。水・実り・明かり・風）/
 //   閉じた 階段の 石（963）/ 4つの 国の 思い出（964〜967。ふん水・麦の かご・ランプ・小さな 風車）/ 閉じた とびら（968）
-// ・塔の 上の 円い 部屋: ゆか（969）/ かべ（970）/ 話し合いの 机（971）/ 窓（972）/ 四つの 色の じゅうたん（973）
+// ・塔の 上の 円い 部屋: ゆか（969）/ かべ（970）/ 話し合いの 机（971・974〜976。2×2 で 1つの 円）/ 窓（972）/ 四つの 色の じゅうたん（973）
 // どれも テーマで 色を かえない
 import { T } from '../../shared/tiles.js';
 import { prand } from './pixel.js';
@@ -115,10 +115,14 @@ function roundWall(p, v) {
   for (const [x, y, w] of [[0, 4, 8], [9, 4, 7], [4, 10, 9]]) { p.hline(x, x + w - 1, y, '#8a8498'); p.hline(x, x + w - 1, y + 2, '#5a5468'); }
   if (v % 4 === 0) p.rect(6, 13, 4, 3, [KC.water, KC.food, KC.light, KC.wind][(v >> 2) % 4]); // 四つの 国の 色の かざり
 }
-function table(p, v) {
+// 円い 机（2×2 で 1つの 円。qx・qy … 左上から 何マスめか）
+function table(p, v, qx, qy) {
   roundFloor(p, v);
-  p.ellipse(8, 9, 7.5, 6, '#5a3a22'); p.ellipse(8, 8, 7, 5.5, '#8a5a3a'); p.ellipse(8, 8, 5, 3.5, '#a87048');
-  p.set(4 + (v % 4) * 2, 7, ['#4a9ae0', '#e0a83a', '#f8e070', '#6ad8b8'][v % 4]);
+  const ox = -16 * qx, oy = -16 * qy;
+  p.ellipse(16 + ox, 17 + oy, 15, 13.5, '#5a3a22'); p.ellipse(16 + ox, 16 + oy, 14.5, 13, '#8a5a3a'); p.ellipse(16 + ox, 16 + oy, 11, 9.5, '#a87048');
+  // 四つの 国の 約束の 紙（それぞれの 席の 前）
+  const c = [KC.water, KC.food, KC.light, KC.wind][qy * 2 + qx];
+  p.rect(qx ? 3 : 9, qy ? 3 : 9, 4, 3, '#f4ecd8'); p.set(qx ? 4 : 10, qy ? 4 : 10, c);
 }
 function windowWall(p, v) {
   roundWall(p, v);
@@ -153,7 +157,10 @@ export const C13D_PAINTERS = {
   [T.C13D_DOOR_SHUT]: (p) => doorShut(p),
   [T.C13D_ROUND_FLOOR]: (p, v) => roundFloor(p, v),
   [T.C13D_ROUND_WALL]: (p, v) => roundWall(p, v),
-  [T.C13D_TABLE]: (p, v) => table(p, v),
+  [T.C13D_TABLE]: (p, v) => table(p, v, 0, 0),
+  [T.C13D_TABLE_NE]: (p, v) => table(p, v, 1, 0),
+  [T.C13D_TABLE_SW]: (p, v) => table(p, v, 0, 1),
+  [T.C13D_TABLE_SE]: (p, v) => table(p, v, 1, 1),
   [T.C13D_WINDOW]: (p, v) => windowWall(p, v),
   [T.C13D_RUG]: (p, v) => rug(p, v),
 };
@@ -173,7 +180,7 @@ export function c13dBlockSpec(id, v) {
     case T.C13D_STAIR_SHUT: return { h: 0.2, top: t(), side: t() };
     case T.C13D_MIST: return { h: 1.2, top: t(), side: t() };
     case T.C13D_PEDESTAL: case T.C13D_PED_WATER: case T.C13D_PED_FOOD: case T.C13D_PED_LIGHT: case T.C13D_PED_WIND: return { h: 0.6, top: t(), side: t() };
-    case T.C13D_TABLE: return { h: 0.55, top: t(), side: t() };
+    case T.C13D_TABLE: case T.C13D_TABLE_NE: case T.C13D_TABLE_SW: case T.C13D_TABLE_SE: return { h: 0.55, top: t(), side: t() };
     case T.C13D_DECO_FOOD: return { h: 0.5, top: t(), side: t() };
     default: return null;
   }

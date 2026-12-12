@@ -20,7 +20,7 @@ import {
 } from './c13d-names.js';
 import {
   CAPITAL_SOUTH13D, CAPITAL_BACK13D, CAPITAL_GUARD13D, LAKE_ROWS13D, LAKE_POS13D, ISLAND_OVAL13D, VALLEY_BLOCK13D, LAKE_OVAL13D,
-  TOWER_ROWS13D, TOWER_POS13D, TOP_ROWS13D, TOP_POS13D,
+  TOWER_ROWS13D, TOWER_POS13D, TOP_ROWS13D, TOP_POS13D, TOP_TABLE13D,
 } from './c13d-rows.js';
 
 export const CH13D_MAPS = [...C13D_MAP_IDS];
@@ -194,7 +194,10 @@ function buildTower(n) {
 }
 
 // ───── 塔の 上の 円い 部屋（話し合い・ボス）─────
-const TOP_LEGEND = { O: T.C13D_ROUND_WALL, '.': T.C13D_ROUND_FLOOR, c: T.C13D_ROUND_FLOOR, r: T.C13D_RUG, Y: T.C13D_TABLE, x: T.C13D_WINDOW, '>': T.STAIRS_DOWN };
+const TOP_LEGEND = {
+  O: T.C13D_ROUND_WALL, '.': T.C13D_ROUND_FLOOR, c: T.C13D_ROUND_FLOOR, r: T.C13D_RUG, x: T.C13D_WINDOW, '>': T.STAIRS_DOWN,
+  Y: T.C13D_TABLE, y: T.C13D_TABLE_NE, Z: T.C13D_TABLE_SW, z: T.C13D_TABLE_SE,
+};
 function buildTop() {
   const rows = TOP_ROWS13D;
   const t = parseRows16(rows, TOP_LEGEND);
@@ -207,7 +210,7 @@ function buildTop() {
     const [name, sprite] = C13D_KINGS[k];
     m.npcs.push(npc(`c13d_tking_${k}`, name, [P.kings[i].x + 0.5, P.kings[i].y + 0.5], sprite, `c13d_king_${k}`, { dir: i < 2 ? 'down' : 'up', show: { all: [C13D.shadow] } }));
   });
-  for (const q of cells13d(rows, 'Y')) m.actions.push({ x: q.x, y: q.y, script: 'c13d_table' });
+  for (const q of TOP_TABLE13D) m.actions.push({ x: q.x, y: q.y, script: 'c13d_table' });
   for (const q of cells13d(rows, 'x')) m.actions.push({ x: q.x, y: q.y, script: 'c13d_window' });
   // 場面 3〜4（話し合い → ほしがりの 影）。部屋の はば ぜんぶ
   trig(m, 'c13d_council_event', P.scene, { all: [C13D.pocket], not: [C13D.shadow] });
