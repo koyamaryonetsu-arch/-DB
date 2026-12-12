@@ -553,7 +553,7 @@ test('スピカの ごほうび: この 幕の クリア（c11_act3）で 技「
   // 1回だけ
   a0.hp = 1; a1.hp = 1;
   for (let i = 0; i < 3; i++) for (const a of twin.aliveAllies()) assert.ok(!act(twin, a, { type: 'defend' })?.c11cTwin, '2回めは ない');
-  assert.equal(GUEST_MAX_LEVEL, 129); // 第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
+  assert.equal(GUEST_MAX_LEVEL, 139); // 第124回 A班: 第4部 第2章で 129 → 139・第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
 });
 
 // ───────────── 品 ─────────────

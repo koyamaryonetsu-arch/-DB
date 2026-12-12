@@ -71,7 +71,7 @@ async function rewarded(c, qd, talk, again) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（まだ いらいの ない 新しい 流れ）・大地の下だけ（船着き場の 周りには 置かない）・c9_act2 の あとだけ・フラグは 1つに 2こ', () => {
   assert.equal(WORK9_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 55); // 第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 58); // 第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(38, 41), WORK9_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(35, 38), WORK8_QUESTS);
   assert.deepEqual(WORK9_QUESTS.map((x) => x.roots), [['hanyo_boy'], ['tabi_madoshi'], ['furyo']]);

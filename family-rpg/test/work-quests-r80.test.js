@@ -72,7 +72,7 @@ async function rewarded(c, qd, talk) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（伝説の 職業に つながる 系統・1〜32 の どれとも 重ならない）・今の 時代の まだ いらいの ない 場所・c8_hall の あとだけ', () => {
   assert.equal(WORK7_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 55); // 第90回: 36〜38・第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 58); // 第90回: 36〜38・第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(32, 35), WORK7_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(29, 32), WORK6_QUESTS);
   assert.deepEqual(WORK7_QUESTS.map((x) => x.roots), [['shogun'], ['himura'], ['plumber']]);

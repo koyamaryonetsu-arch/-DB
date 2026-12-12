@@ -119,8 +119,10 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   // 第122回 A班: 第4部 第1章 第3幕の タイル 801〜830（C12C_）が その うしろに
   assert.ok(used.filter((v) => v > 800 && v <= 830).every((v) => v >= 801 && Object.keys(T).find((k) => T[k] === v).startsWith('C12C_')), '第4部 第1章 第3幕の タイルは 801〜830（第122回 A班）');
   // 第123回 A班: 第4部 第1章 第4幕の タイル 831〜860（C12D_）が その うしろに
-  assert.ok(used.filter((v) => v > 830).every((v) => v >= 831 && v <= 860 && Object.keys(T).find((k) => T[k] === v).startsWith('C12D_')), '第4部 第1章 第4幕の タイルは 831〜860（第123回 A班）');
-  assert.ok(Math.max(...used) <= 860, '今の 最後の タイルは 第4部 第1章 第4幕の わくの 中（第123回 A班が 831〜860 を とった）');
+  assert.ok(used.filter((v) => v > 830 && v <= 860).every((v) => v >= 831 && Object.keys(T).find((k) => T[k] === v).startsWith('C12D_')), '第4部 第1章 第4幕の タイルは 831〜860（第123回 A班）');
+  // 第124回 A班: 第4部 第2章 第1幕の タイル 861〜890（C13A_）が その うしろに
+  assert.ok(used.filter((v) => v > 860).every((v) => v >= 861 && v <= 890 && Object.keys(T).find((k) => T[k] === v).startsWith('C13A_')), '第4部 第2章 第1幕の タイルは 861〜890（第124回 A班）');
+  assert.ok(Math.max(...used) <= 890, '今の 最後の タイルは 第4部 第2章 第1幕の わくの 中（第124回 A班が 861〜890 を とった）');
   for (let n = 447; n <= 470; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9C_'), `タイル ${n}`);
   for (let n = 471; n <= 490; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9D_'), `タイル ${n}`);
   for (let n = 491; n <= 520; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C10A_'), `タイル ${n}`);
@@ -133,7 +135,8 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   for (let n = 741; n <= 780; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C11D_'), `タイル ${n}`);
   for (let n = 781; n <= 800; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12B_'), `タイル ${n}`);
   for (let n = 801; n <= 830; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12C_'), `タイル ${n}`);
-  for (let n = 831; n <= Math.max(...used); n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12D_'), `タイル ${n}`);
+  for (let n = 831; n <= 860; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12D_'), `タイル ${n}`);
+  for (let n = 861; n <= Math.max(...used); n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13A_'), `タイル ${n}`);
   for (let n = C9A_TILE_FIRST; n <= C9A_TILE_LAST; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9A_'), `タイル ${n}`);
   // 第3部の マップは A班が 作った（maps/c9a.js）。ほかの 第3部の マップは まだ ない。ボスの 魔物は B班が 作った（data/monsters-c9a.js）
   for (const id of C9A_MAP_IDS) assert.ok(id in MAPS, `${id} は A班が 作った`);
@@ -223,7 +226,7 @@ test('しおり: 第1・2部の 表示は 変わらない（章の はじめ・�
 
 // ───────────── ゲスト ─────────────
 test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 120）: 今 いる ゲストの 強さは 変わらない', () => {
-  assert.equal(GUEST_MAX_LEVEL, 129); // 第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
+  assert.equal(GUEST_MAX_LEVEL, 139); // 第124回 A班: 第4部 第2章で 129 → 139・第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
   const old = (def) => Math.max(def.minLevel || 1, Math.min(99, def.maxLevel || (def.minLevel || 1) + GUEST_LV_SPAN));
   for (const [id, def] of Object.entries(GUESTS)) {
     assert.equal(guestLevelCap(def), old(def), `${id} の 上限`);
@@ -239,7 +242,7 @@ test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 1
   // 上限を 上げた ぶんは maxLevel が 99 より 上の ゲスト（第3部で 作る）だけに きく
   // 第101回 B班: 第3部 第3章 第1幕で 120 に（Lv118〜120）
   assert.equal(guestLevelCap({ minLevel: 100, maxLevel: 120 }), 120);
-  assert.equal(guestLevelCap({ minLevel: 100, maxLevel: 130 }), 129); // 第102回 B班: 第3部 第3章 第2幕で 122・第103回 B班: 第3幕で 124・第104回 B班: 第4幕で 126・第120回 Z班: 第4部で 129
+  assert.equal(guestLevelCap({ minLevel: 100, maxLevel: 130 }), 130); // 第124回 A班: 上限 139 で maxLevel の 130・ 第102回 B班: 第3部 第3章 第2幕で 122・第103回 B班: 第3幕で 124・第104回 B班: 第4幕で 126・第120回 Z班: 第4部で 129
   assert.equal(guestLevelCap({ minLevel: 96 }), 104);
 });
 
