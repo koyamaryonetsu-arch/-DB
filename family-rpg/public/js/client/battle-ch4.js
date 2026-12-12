@@ -77,14 +77,16 @@ import { C12D_SCREEN_ANIMS, C12D_ALLY_FX } from './battle-c12d.js';
 import { C13A_SCREEN_ANIMS, C13A_ALLY_FX } from './battle-c13a.js';
 // 第4部 第2章 第2幕 の 魔物・フランケボルト・ドラキュロン・朝日のかけら（battle-c13b.js）
 import { C13B_SCREEN_ANIMS, C13B_ALLY_FX, c13bItemEntries, c13bItemPick, DAWN_ID, DAWN_INFO } from './battle-c13b.js';
+// 第4部 第2章 第3幕 の 魔物・猿の兵たち・ウエスティア・金のくつ（battle-c13c.js）
+import { C13C_SCREEN_ANIMS, C13C_ALLY_FX, c13cItemEntries, c13cItemPick, BOOTS_ID, BOOTS_INFO } from './battle-c13c.js';
 
 export const MIRROR_ID = 'moon_mirror';
 const MIRROR_INFO = '月の光で、まぼろしの分身を全て消す。本物は、まぶしくて1回動けなくなる。\n使うと、光がもどるまで少し時間がかかる。';
 
 // 敵が 使うと、がめんの まん中に 大きく 出す 技
-const SCREEN_ANIMS = new Set(['sandstorm', 'sand_vortex', 'sand_spray', 'whale_jump', ...TEMPLE_SCREEN_ANIMS, ...TOWER_SCREEN_ANIMS, ...GAIA_SCREEN_ANIMS, ...NOCTO_SCREEN_ANIMS, ...EARTH_SCREEN_ANIMS, ...FINAL_SCREEN_ANIMS, ...PHANTOM_SCREEN_ANIMS, ...CH6_SCREEN_ANIMS, ...ROAD_SCREEN_ANIMS, ...TOKEI_SCREEN_ANIMS, ...TOKEI6_SCREEN_ANIMS, ...C7_SCREEN_ANIMS, ...C7S_SCREEN_ANIMS, ...C7I_SCREEN_ANIMS, ...C8A_SCREEN_ANIMS, ...C8B_SCREEN_ANIMS, ...C8C_SCREEN_ANIMS, ...C8R_SCREEN_ANIMS, ...C9A_SCREEN_ANIMS, ...C9B_SCREEN_ANIMS, ...C9C_SCREEN_ANIMS, ...C9D_SCREEN_ANIMS, ...C10A_SCREEN_ANIMS, ...C10B_SCREEN_ANIMS, ...C10C_SCREEN_ANIMS, ...C10D_SCREEN_ANIMS, ...C11A_SCREEN_ANIMS, ...C11B_SCREEN_ANIMS, ...C11C_SCREEN_ANIMS, ...C11D_SCREEN_ANIMS, ...C12A_SCREEN_ANIMS, ...C12B_SCREEN_ANIMS, ...C12C_SCREEN_ANIMS, ...C12D_SCREEN_ANIMS, ...C13A_SCREEN_ANIMS, ...C13B_SCREEN_ANIMS]);
+const SCREEN_ANIMS = new Set(['sandstorm', 'sand_vortex', 'sand_spray', 'whale_jump', ...TEMPLE_SCREEN_ANIMS, ...TOWER_SCREEN_ANIMS, ...GAIA_SCREEN_ANIMS, ...NOCTO_SCREEN_ANIMS, ...EARTH_SCREEN_ANIMS, ...FINAL_SCREEN_ANIMS, ...PHANTOM_SCREEN_ANIMS, ...CH6_SCREEN_ANIMS, ...ROAD_SCREEN_ANIMS, ...TOKEI_SCREEN_ANIMS, ...TOKEI6_SCREEN_ANIMS, ...C7_SCREEN_ANIMS, ...C7S_SCREEN_ANIMS, ...C7I_SCREEN_ANIMS, ...C8A_SCREEN_ANIMS, ...C8B_SCREEN_ANIMS, ...C8C_SCREEN_ANIMS, ...C8R_SCREEN_ANIMS, ...C9A_SCREEN_ANIMS, ...C9B_SCREEN_ANIMS, ...C9C_SCREEN_ANIMS, ...C9D_SCREEN_ANIMS, ...C10A_SCREEN_ANIMS, ...C10B_SCREEN_ANIMS, ...C10C_SCREEN_ANIMS, ...C10D_SCREEN_ANIMS, ...C11A_SCREEN_ANIMS, ...C11B_SCREEN_ANIMS, ...C11C_SCREEN_ANIMS, ...C11D_SCREEN_ANIMS, ...C12A_SCREEN_ANIMS, ...C12B_SCREEN_ANIMS, ...C12C_SCREEN_ANIMS, ...C12D_SCREEN_ANIMS, ...C13A_SCREEN_ANIMS, ...C13B_SCREEN_ANIMS, ...C13C_SCREEN_ANIMS]);
 // 味方の まどに 出す えんしゅつ（client/battle.js の allyFxKind）
-export const CH4_ALLY_FX = { sandstorm: 'wind', sand_vortex: 'quake', sand_spray: 'wind', whale_jump: 'quake', ...TEMPLE_ALLY_FX, ...TOWER_ALLY_FX, ...GAIA_ALLY_FX, ...NOCTO_ALLY_FX, ...EARTH_ALLY_FX, ...FINAL_ALLY_FX, ...PHANTOM_ALLY_FX, ...CH6_ALLY_FX, ...ROAD_ALLY_FX, ...TOKEI_ALLY_FX, ...TOKEI6_ALLY_FX, ...C7_ALLY_FX, ...C7S_ALLY_FX, ...C7I_ALLY_FX, ...C8A_ALLY_FX, ...C8B_ALLY_FX, ...C8C_ALLY_FX, ...C8R_ALLY_FX, ...C9A_ALLY_FX, ...C9B_ALLY_FX, ...C9C_ALLY_FX, ...C9D_ALLY_FX, ...C10A_ALLY_FX, ...C10B_ALLY_FX, ...C10C_ALLY_FX, ...C10D_ALLY_FX, ...C11A_ALLY_FX, ...C11B_ALLY_FX, ...C11C_ALLY_FX, ...C11D_ALLY_FX, ...C12A_ALLY_FX, ...C12B_ALLY_FX, ...C12C_ALLY_FX, ...C12D_ALLY_FX, ...C13A_ALLY_FX, ...C13B_ALLY_FX };
+export const CH4_ALLY_FX = { sandstorm: 'wind', sand_vortex: 'quake', sand_spray: 'wind', whale_jump: 'quake', ...TEMPLE_ALLY_FX, ...TOWER_ALLY_FX, ...GAIA_ALLY_FX, ...NOCTO_ALLY_FX, ...EARTH_ALLY_FX, ...FINAL_ALLY_FX, ...PHANTOM_ALLY_FX, ...CH6_ALLY_FX, ...ROAD_ALLY_FX, ...TOKEI_ALLY_FX, ...TOKEI6_ALLY_FX, ...C7_ALLY_FX, ...C7S_ALLY_FX, ...C7I_ALLY_FX, ...C8A_ALLY_FX, ...C8B_ALLY_FX, ...C8C_ALLY_FX, ...C8R_ALLY_FX, ...C9A_ALLY_FX, ...C9B_ALLY_FX, ...C9C_ALLY_FX, ...C9D_ALLY_FX, ...C10A_ALLY_FX, ...C10B_ALLY_FX, ...C10C_ALLY_FX, ...C10D_ALLY_FX, ...C11A_ALLY_FX, ...C11B_ALLY_FX, ...C11C_ALLY_FX, ...C11D_ALLY_FX, ...C12A_ALLY_FX, ...C12B_ALLY_FX, ...C12C_ALLY_FX, ...C12D_ALLY_FX, ...C13A_ALLY_FX, ...C13B_ALLY_FX, ...C13C_ALLY_FX };
 
 // 第88回: 作品の 品の「使う」の せつめい（ch4ItemEntries が 入れて、ch4ItemInfo が 出す）
 const USE_INFO = new Map();
@@ -96,6 +98,8 @@ export function ch4ItemEntries(scene, a) {
   if (m) out.push({ label: ITEMS[MIRROR_ID].name, right: m.cd > 0 ? `あと${m.cd}` : '', value: MIRROR_ID, disabled: m.cd > 0 });
   // 第4部 第2章 第2幕: 朝日のかけら（こうもりの 間だけ 光る。battle-c13b.js）
   out.push(...c13bItemEntries(scene, a));
+  // 第4部 第2章 第3幕: 金のくつ（ほうきを 回して いる 間だけ 光る。battle-c13c.js）
+  out.push(...c13cItemEntries(scene, a));
   const acc = a?.acc && ITEMS[a.acc]?.equipUse ? a.acc : null;
   if (acc) out.push({ label: ITEMS[acc].name, right: a.accUsed ? '使った' : '装備中', value: acc, disabled: !!a.accUsed });
   // 第64回 ⑥c: れん金で「使う」効果を つけた 装備（何回でも。MP は いらない）
@@ -124,6 +128,7 @@ function weatherUseInfo(u) {
 // えらんだ 道具が 第4章の とくべつな 道具なら、そのまま 使う（true）。だれも ねらわない
 export function ch4ItemPick(scene, id) {
   if (c13bItemPick(scene, id)) return true;
+  if (c13cItemPick(scene, id)) return true;
   if (id !== MIRROR_ID && !ITEMS[id]?.equipUse && !String(id).startsWith('gear:')) return false;
   scene.send({ type: 'item', id });
   return true;
@@ -134,6 +139,7 @@ export function ch4ItemInfo(id) {
   if (String(id).startsWith('gear:use_')) return USE_INFO.get(id) || '装備の作品の力を使う。1つの戦いで1回だけ。MPはいらない。'; // 第88回
   if (String(id).startsWith('gear:')) return '装備にこめた力を使う。何回でも使える。MPはいらない。\n（使うと、1回の行動になる）';
   if (id === DAWN_ID) return DAWN_INFO;
+  if (id === BOOTS_ID) return BOOTS_INFO;
   return id === MIRROR_ID ? MIRROR_INFO : ITEMS[id]?.desc || '';
 }
 

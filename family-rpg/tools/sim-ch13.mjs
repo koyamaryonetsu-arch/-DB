@@ -5,6 +5,7 @@
 //   つかいかた:
 //     node tools/sim-ch13.mjs win [回数] [snack,grincho] [やり方,…]   … 勝ちやすさの 表（PAR=4 … 同時に 回す 数）
 //       第2幕 B班: franken,dracul（DAWN=1 … 知って いる 人が 朝日のかけらを 持って いて、こうもりの 時に 使う）
+//       第3幕 B班: monkeys,witch（BOOTS=1 … 知って いる 人が 金のくつを 持って いて、ほうきを 回して いる 時に 使う）
 //       やり方 … p4:know・p4:plain・p4:easy・p4:auto・k1fam:know・k1npc:know・k2npc:know・p2:know・p3:know・p5:know・solo:know（ない 時は RUNS13）
 //     node tools/sim-ch13.mjs dmg [回数] [snack,grincho]   … ボスの 技ごとの ダメージ（物さしの 4人・知って いる 人）
 //     LOG=1 BOSS=grincho MODE=know SEED=1 PARTY=p4 node tools/sim-ch13.mjs … 1回だけ ようすを 出す
@@ -24,15 +25,20 @@ const { c13aState, knowTarget: knowTarget13a, reacherOf, snacksOf, grinchoOf, gu
 // 第4部 第2章 第2幕 B班: 城の門番 フランケボルト・夜の伯爵 ドラキュロン（名前は maps/c13b-flags.js）
 const { C13B_BATTLE_B: C13B_BATTLE } = await import('../public/js/shared/maps/c13b-flags.js');
 const { c13bState, knowTarget: knowTarget13b, chargeWarn, swarmOn, dawnReady, bodyOf: bodyOf13b, DAWN, DAWN_PREP } = await import('../public/js/shared/battle-c13b.js');
+// 第4部 第2章 第3幕 B班: 空とぶ猿の兵たち・西の魔女 ウエスティア（名前は data/c13c-names-b.js。A班が flags に うつしたら import の 行だけ かえる）
+const { C13C_BATTLE_B: C13C_BATTLE } = await import('../public/js/shared/data/c13c-names-b.js');
+const { c13cState, knowTarget: knowTarget13c, grabWarn, spinWarn, bootsReady, monkeysOf, witchOf, BOOTS, BOOTS_PREP } = await import('../public/js/shared/battle-c13c.js');
 
 // 決まった 戦いの id
 //   第1幕 B班: snack … 中ボス「つまみぐい 3きょうだい」（大食料庫の とちゅう。Lv138）・grincho … ボス「みどりの グリンチョ」（森の 洞窟。Lv139）
 //   第2幕 B班: franken … 中ボス「城の門番 フランケボルト」（古い 城の とちゅう。Lv140）・dracul … ボス「夜の伯爵 ドラキュロン」（城の 塔の 上。Lv141）
-export const CH13_IDS = { snack: C13A_BATTLE.snack, grincho: C13A_BATTLE.grincho, franken: C13B_BATTLE.franken, dracul: C13B_BATTLE.dracul };
+//   第3幕 B班: monkeys … 中ボス「空とぶ猿の兵たち」（たつまきの 塔の とちゅう。Lv142。3びき）・witch … ボス「西の魔女 ウエスティア」（塔の 上。Lv143）
+export const CH13_IDS = { snack: C13A_BATTLE.snack, grincho: C13A_BATTLE.grincho, franken: C13B_BATTLE.franken, dracul: C13B_BATTLE.dracul, monkeys: C13C_BATTLE.monkeys, witch: C13C_BATTLE.witch };
 export const CH13A_LV = { snack: 138, grincho: 139 };
 export const CH13B_LV = { franken: 140, dracul: 141 };
-export const CH13_LV = { ...CH13A_LV, ...CH13B_LV };
-const ACT13 = (k) => (CH13B_LV[k] ? 'c13b' : 'c13a');
+export const CH13C_LV = { monkeys: 142, witch: 143 };
+export const CH13_LV = { ...CH13A_LV, ...CH13B_LV, ...CH13C_LV };
+const ACT13 = (k) => (CH13C_LV[k] ? 'c13c' : CH13B_LV[k] ? 'c13b' : 'c13a');
 // その ころの ★装備（KIT=star の 時だけ）… 第1章と 同じ（第1章も 物語の 宝箱・ボスに 装備は ない。大事な 首飾りは アクセ）
 export const CH13_KIT = {};
 for (const k of Object.keys(CH13_IDS)) CH13_KIT[k] = Object.fromEntries(Object.entries(CH12_KIT.pocket).map(([job, kit]) => [job, [...kit]]));
@@ -50,24 +56,40 @@ export function registerCh13() {
   }
 }
 registerCh13();
-Object.assign(ORDER_FLAGS, { c13a: Object.fromEntries(Object.keys(CH13_IDS).map((k) => [k, [...CH13_FLAGS]])), c13b: Object.fromEntries(Object.keys(CH13_IDS).map((k) => [k, [...CH13_FLAGS]])) });
+Object.assign(ORDER_FLAGS, { c13a: Object.fromEntries(Object.keys(CH13_IDS).map((k) => [k, [...CH13_FLAGS]])), c13b: Object.fromEntries(Object.keys(CH13_IDS).map((k) => [k, [...CH13_FLAGS]])), c13c: Object.fromEntries(Object.keys(CH13_IDS).map((k) => [k, [...CH13_FLAGS]])) });
 ORDER_LABEL.c13a = '四つの王国';
 ORDER_LABEL.c13b = '四つの王国';
+ORDER_LABEL.c13c = '四つの王国';
 for (const k of Object.keys(CH13_IDS)) ORDERS_OF[k] = [ACT13(k)];
 
 const KIT13 = process.env.KIT === 'star' ? true : 'shop';
 // 1回 戦う（ch9Run に 第4部の フラグを わたす。kit は 物さし〈'shop'〉）
 // 第2幕 B班: opts.dawn … リーダーが 朝日のかけらを 持って いる（DAWN=1 でも。より道 2.0 の 先回りの わく b.prep を 入れる … 本物は world/battles.js の applyPrep）
+// 第3幕 B班: opts.boots … リーダーが 金のくつを 持って いる（BOOTS=1 でも。b.prep … 本物は world/battles.js の applyPrep）
 export function ch13Run(boss, lv, mode, seed, opts = {}) {
   registerCh13();
-  const { dawn = process.env.DAWN === '1', ...rest } = opts;
-  const onTick = dawn ? (b, evs) => { b.simDawn = true; b.prep ||= { [DAWN_PREP]: 1 }; rest.onTick?.(b, evs); } : rest.onTick;
+  const { dawn = process.env.DAWN === '1', boots = process.env.BOOTS === '1', ...rest } = opts;
+  const tick0 = dawn ? (b, evs) => { b.simDawn = true; b.prep ||= { [DAWN_PREP]: 1 }; rest.onTick?.(b, evs); } : rest.onTick;
+  const onTick = boots ? (b, evs) => { if (!b.simBoots) { b.simBoots = true; b.prep = { ...(b.prep || {}), [BOOTS_PREP]: 1 }; } tick0?.(b, evs); } : tick0;
   return ch9Run(boss, lv ?? CH13_LV[boss], mode, seed, { flags: CH13_FLAGS, kit: KIT13, react: 2000, ...rest, onTick });
 }
 
 // 知って いる 人の 合体技: この 幕の ねらい（3きょうだい … 手を のばした 子・いなければ HP の 少ない 子 ／ グリンチョ … 本体）
 const knowAct13 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  // 第3幕 B班: 猿の兵 … つかんで いる さる・いなければ HP の 少ない さる ／ ウエスティア … 本体（ほうきを 回して いる 間に 金のくつが あれば 使う）
+  const s13c = c13cState(b);
+  if (s13c && !s13c.won) {
+    if (b.simBoots && bootsReady(b) && !b.queue.some((q) => q.cmd?.type === 'item')) {
+      const r = b.command(a.id, { type: 'item', id: BOOTS }, a.controller);
+      if (r.ok) return true;
+    }
+    if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
+    // 猿の兵（3びき）は 合体技を しない（全体の 技の ほうが よく 効く … ふつうの えらび方に まかせる）
+    if (s13c.kind === 'monkeys' && process.env.MDUAL !== '1') return false;
+    const t = knowTarget13c(b);
+    return t ? dualPlan(b, a, t, null) : false;
+  }
   // 第2幕 B班: フランケボルト … 本体 ／ ドラキュロン … ふだんは 本体（こうもりの 間は しくみの 用 … 全体攻撃。朝日のかけらが あれば 使う）
   const s13b = c13bState(b);
   if (s13b && !s13b.won) {
@@ -102,6 +124,24 @@ NEED9_HOOKS.push((b) => {
   if (st.kind === 'dracul') return swarmOn(b);
   return chargeWarn(b);
 });
+// 第3幕 B班: 猿が つかんで いる 間は みんな その さるを ねらう ／ 魔女が ほうきを 回して いる 間（まだ 弱めて いない）は 風の 技（合体技は しない）
+NEED9_HOOKS.push((b) => {
+  const st = c13cState(b);
+  if (!st || st.won) return false;
+  if (st.kind === 'monkeys') return grabWarn(b);
+  return spinWarn(b) && !st.weak;
+});
+// 猿の兵（前ぶれ・運んだ・止めた・もどった・オートで ねらいを かえた）／ ウエスティア（前ぶれ・たつまき・風で 弱めた・休んだ 人・金のくつ・オートで 風）
+STATS9_HOOKS.push((b) => {
+  const st = c13cState(b);
+  if (!st) return {};
+  if (st.kind === 'monkeys') {
+    const ms = monkeysOf(b);
+    return { mGrab: st.grabs, mCarry: st.carries, mStop: st.stops, mBack: st.returns, mAuto: st.autoAim, mHp: ms.length ? ms.reduce((t, e) => t + Math.max(0, e.hp), 0) / ms.reduce((t, e) => t + e.maxHp, 0) : 0 };
+  }
+  const body = witchOf(b);
+  return { wSpin: st.spins, wTorn: st.tornados, wWeak: st.weaks, wRest: st.rests, wBoots: st.boots, wAuto: st.autoWind, wHp: body ? Math.max(0, body.hp) / body.maxHp : 0 };
+});
 // フランケボルト（前ぶれ・しびれた・大きな 一撃・オートで 雷）／ ドラキュロン（前ぶれ・こうもり・まとめて たおした・集まった・朝日のかけら・すった 血）
 STATS9_HOOKS.push((b) => {
   const st = c13bState(b);
@@ -124,6 +164,8 @@ STATS9_HOOKS.push((b) => {
 export function c13aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
   if (res.some((r) => r.sReach !== undefined)) return `  前ぶれ${avg('sReach').toFixed(1)} 食べた${avg('sEat').toFixed(1)} 止めた${avg('sStop').toFixed(1)} 回復${(avg('sHeal') * 100).toFixed(0)}% にげた${avg('sOut').toFixed(1)} ねらいを かえた${avg('sAim').toFixed(0)} のこり${(avg('sHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.mGrab !== undefined)) return `  前ぶれ${avg('mGrab').toFixed(1)} 運んだ${avg('mCarry').toFixed(1)} 止めた${avg('mStop').toFixed(1)} もどった${avg('mBack').toFixed(1)} ねらいを かえた${avg('mAuto').toFixed(0)} のこり${(avg('mHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.wSpin !== undefined)) return `  前ぶれ${avg('wSpin').toFixed(1)} たつまき${avg('wTorn').toFixed(1)} 弱めた${avg('wWeak').toFixed(1)} 休んだ${avg('wRest').toFixed(1)} くつ${avg('wBoots').toFixed(1)} オートで風${avg('wAuto').toFixed(0)} のこり${(avg('wHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.fCharge !== undefined)) return `  前ぶれ${avg('fCharge').toFixed(1)} しびれた${avg('fStun').toFixed(1)} 一撃${avg('fSmash').toFixed(1)} オートで雷${avg('fAuto').toFixed(0)} のこり${(avg('fHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.dCloak !== undefined)) return `  前ぶれ${avg('dCloak').toFixed(1)} こうもり${avg('dSwarm').toFixed(1)} まとめて${avg('dWide').toFixed(1)} 集まった${avg('dGather').toFixed(1)} かけら${avg('dDawn').toFixed(1)} すった${(avg('dDrain') * 100).toFixed(0)}% オートで全体${avg('dAuto').toFixed(0)} のこり${(avg('dHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.gLift !== undefined)) return `  前ぶれ${avg('gLift').toFixed(1)} 投げた${avg('gThrow').toFixed(1)} 守った人${(avg('gKept') * 100).toFixed(0)}% 守りの技${avg('gSkill').toFixed(1)} オートで守る${avg('gAuto').toFixed(0)} のこり${(avg('gHp') * 100).toFixed(0)}%`;

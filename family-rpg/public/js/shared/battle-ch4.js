@@ -23,6 +23,8 @@ import { DUAL_TECHS } from './data/dual.js';
 import { atbRate } from './battle.js';
 // 第4部 第2章 第2幕: 朝日のかけら（夜の伯爵の こうもりの 間だけ 使える 道具。battle-c13b.js）
 import { c13bItemCheck, c13bUseItem } from './battle-c13b.js';
+// 第4部 第2章 第3幕: 金のくつ（西の魔女が ほうきを 回して いる 間だけ 使える 道具。battle-c13c.js）
+import { c13cItemCheck, c13cUseItem } from './battle-c13c.js';
 
 export const MIRROR_ID = 'moon_mirror';
 const LETTERS = 'ABCDEFGH';
@@ -293,6 +295,8 @@ export function ch4ItemCheck(b, c, id) {
   if (id === MIRROR_ID) return mirrorCheck(b);
   const dawn = c13bItemCheck(b, c, id);
   if (dawn) return dawn;
+  const boots = c13cItemCheck(b, c, id);
+  if (boots) return boots;
   if (ITEMS[id]?.equipUse) return equipUseCheck(c, id);
   return null;
 }
@@ -300,6 +304,7 @@ export function ch4ItemCheck(b, c, id) {
 // 第4章の とくべつな 道具を 使った（ふつうの 道具なら false）
 export function ch4UseItem(b, c, cmd, ev) {
   if (c13bUseItem(b, c, cmd, ev)) return true;
+  if (c13cUseItem(b, c, cmd, ev)) return true;
   if (cmd.id === MIRROR_ID) {
     useMirror(b, c, ev);
     return true;
@@ -321,8 +326,9 @@ export function mirrorSnap(b) {
 export const BURROW_WARN = 60;
 
 // c から t を ねらえない（砂に もぐった 敵）。battle.js の sideOf・こんらんの 相手
+// 第4部 第2章 第3幕: 猿の兵に 運ばれて 戦いの 外に いる 味方（status.rift の away。battle-c13c.js）も 敵から ねらえない
 export function hiddenFrom(c, t) {
-  return !!t?.burrow && !!c && t.side !== c.side;
+  return (!!t?.burrow || !!t?.status?.rift?.away) && !!c && t.side !== c.side;
 }
 
 // 技の 効果 { type: 'burrow', next, warnAt }（battle.js の applyAbility）

@@ -59,6 +59,8 @@ import { ENCOUNTERS_C12D, FIXED_C12D, ZONE_BG_C12D } from './encounters-c12d.js'
 import { ENCOUNTERS_C13A, FIXED_C13A, ZONE_BG_C13A } from './encounters-c13a.js';
 // 第4部 第2章 第2幕（B班。encounters-c13b.js）
 import { ENCOUNTERS_C13B, FIXED_C13B, ZONE_BG_C13B } from './encounters-c13b.js';
+// 第4部 第2章 第3幕（B班。encounters-c13c.js）
+import { ENCOUNTERS_C13C, FIXED_C13C, ZONE_BG_C13C } from './encounters-c13c.js';
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -306,6 +308,10 @@ Object.assign(ZONE_BG, ZONE_BG_C13A);
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C13B);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C13B);
 Object.assign(ZONE_BG, ZONE_BG_C13B);
+// 第4部 第2章 第3幕「風の国」の 魔物・空とぶ猿の兵たち・ウエスティア（encounters-c13c.js）
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C13C);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C13C);
+Object.assign(ZONE_BG, ZONE_BG_C13C);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

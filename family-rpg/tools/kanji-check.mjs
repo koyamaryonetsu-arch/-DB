@@ -877,6 +877,10 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c13b.js', 'public/js/shared/data/abilities-c13b.js',
     'public/js/shared/data/encounters-c13b.js', 'public/js/shared/data/companions-c13b.js', 'public/js/shared/data/items-c13b.js', 'public/js/shared/data/boss-hints-c13b.js',
     'public/js/shared/battle-c13b.js', 'public/js/client/battle-c13b.js', 'public/js/client/render/c13b-art.js', 'public/js/client/render/c13b-bg.js', 'public/js/client/render/battlefx-c13b.js',
+    // 第4部 第2章 第3幕 B班（魔物・空とぶ猿の兵たち・西の魔女 ウエスティア・金のくつ・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c13c-names-b.js は A班が flags に うつしたら 消す）
+    'public/js/shared/data/c13c-names-b.js', 'public/js/shared/data/monsters-c13c.js', 'public/js/shared/data/abilities-c13c.js',
+    'public/js/shared/data/encounters-c13c.js', 'public/js/shared/data/companions-c13c.js', 'public/js/shared/data/items-c13c.js', 'public/js/shared/data/boss-hints-c13c.js',
+    'public/js/shared/battle-c13c.js', 'public/js/client/battle-c13c.js', 'public/js/client/render/c13c-art.js', 'public/js/client/render/c13c-bg.js', 'public/js/client/render/battlefx-c13c.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした
     // 第120回 Z班: 第4部の 下じき（名前の 約束・章の まとめ・店の ランク）
     'public/js/shared/maps/c12a-flags.js', 'public/js/shared/data/story-c12.js', 'public/js/shared/data/shop-rank.js',
