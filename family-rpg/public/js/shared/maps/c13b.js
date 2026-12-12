@@ -90,7 +90,7 @@ const BEFORE = { not: [C13B.act2] };
 // ───── 色（夕方〜夜。client/field.js の drawDusk … then は「until の フラグが たった あとの 色」）─────
 export const C13B_DUSK = {
   field: { color: 'rgba(36, 24, 88, 0.34)' }, // 北の 暗い 道（ずっと 夕方〜夜）
-  village: { color: 'rgba(14, 12, 48, 0.46)', until: C13B.act2, then: 'rgba(90, 60, 20, 0.12)' }, // よいやみ村（場面 6 で 明かりが ともる）
+  village: { color: 'rgba(14, 12, 48, 0.46)', until: C13B.act2, then: 'rgba(22, 18, 64, 0.24)' }, // よいやみ村（場面 6 で 明かりが ともる … 夜の まま 少し 明るく）
   cliff: { color: 'rgba(120, 60, 90, 0.18)' }, // 東の 崖（夜明け前の 色）
   castle: { color: 'rgba(40, 10, 60, 0.26)' }, // 伯爵の 城
   tower: { color: 'rgba(16, 14, 60, 0.30)' }, // 塔の 上（夜空）
