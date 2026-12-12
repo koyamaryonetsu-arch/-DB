@@ -12,14 +12,14 @@
 //   もとの 昔話の 言葉（かぐや姫・竹・おじいさん おばあさん）は 使わない。ボスの 名前は maps/c11b-flags.js を 読む
 import {
   C11B, C11B_ACT0, C11B_MAP, C11B_BATTLE, C11B_BOSS_MON, C11B_TRACKS, C11B_OBORO_NAME, C11B_OBORO_SHORT, C11B_KEEPER_NAME, NAME_LAMP,
-} from '../maps/c11b-flags.js?v=9d84e321cc0a';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9d84e321cc0a';
-import { SEA_GATE11A } from '../maps/c11a-rows.js?v=9d84e321cc0a';
-import { CITY_POS11B, TOWER_POS11B, SEA_MOON_PIER11B } from '../maps/c11b-rows.js?v=9d84e321cc0a';
-import { MONSTERS } from './monsters.js?v=9d84e321cc0a';
-import { mergeBossHints } from './boss-hints.js?v=9d84e321cc0a';
-import { innSteps } from './inn.js?v=9d84e321cc0a';
-import { SHOP11B } from '../maps/c11b.js?v=9d84e321cc0a';
+} from '../maps/c11b-flags.js?v=a0bfb042960f';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=a0bfb042960f';
+import { SEA_GATE11A } from '../maps/c11a-rows.js?v=a0bfb042960f';
+import { CITY_POS11B, TOWER_POS11B, SEA_MOON_PIER11B } from '../maps/c11b-rows.js?v=a0bfb042960f';
+import { MONSTERS } from './monsters.js?v=a0bfb042960f';
+import { mergeBossHints } from './boss-hints.js?v=a0bfb042960f';
+import { innSteps } from './inn.js?v=a0bfb042960f';
+import { SHOP11B } from '../maps/c11b.js?v=a0bfb042960f';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

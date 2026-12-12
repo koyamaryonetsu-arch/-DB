@@ -1,6 +1,6 @@
 // 第4部 第1章 第2幕「大うずの帯」の だいじな 物（第121回 A班。台本で わたす。data/story-c12b.js）
 // ※ ネタバレ注意（docs/plan-part4.md の 7）。品・店の 品ぞろえは B班（items-c12b.js）
-import { C12B_NECKLACE_ITEM } from '../maps/c12b-names.js?v=9d84e321cc0a';
+import { C12B_NECKLACE_ITEM } from '../maps/c12b-names.js?v=a0bfb042960f';
 
 export const ITEMS_C12B_KEY = {
   [C12B_NECKLACE_ITEM]: {

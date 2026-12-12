@@ -10,17 +10,17 @@
 // ※ 守る こと（11-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C13A, C13A_ACT0, C13A_TRACKS, C13A_BATTLE } from '../maps/c13a-flags.js?v=9d84e321cc0a';
+import { C13A, C13A_ACT0, C13A_TRACKS, C13A_BATTLE } from '../maps/c13a-flags.js?v=a0bfb042960f';
 import {
   C13A_MAP, C13A_MARK, C13A_KING, C13A_BOSS_SHORT, C13A_SNACK_NAMES, C13A_HOST, C13A_CHIEF, C13A_BOSS_MON, C13A_CAPITAL, C13A_PROMISE_ITEM,
-} from '../maps/c13a-names.js?v=9d84e321cc0a';
-import { CAPITAL_EAST13A, ROAD_POS13A, TOWN_POS13A, STORE_POS13A, CAVE_POS13A } from '../maps/c13a-rows.js?v=9d84e321cc0a';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9d84e321cc0a';
-import { kingdomsObjective } from './c13-kingdoms.js?v=9d84e321cc0a';
-import { MONSTERS } from './monsters.js?v=9d84e321cc0a';
-import { mergeBossHints } from './boss-hints.js?v=9d84e321cc0a';
-import { innSteps } from './inn.js?v=9d84e321cc0a';
-import { lineMember } from './fq-common.js?v=9d84e321cc0a';
+} from '../maps/c13a-names.js?v=a0bfb042960f';
+import { CAPITAL_EAST13A, ROAD_POS13A, TOWN_POS13A, STORE_POS13A, CAVE_POS13A } from '../maps/c13a-rows.js?v=a0bfb042960f';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=a0bfb042960f';
+import { kingdomsObjective } from './c13-kingdoms.js?v=a0bfb042960f';
+import { MONSTERS } from './monsters.js?v=a0bfb042960f';
+import { mergeBossHints } from './boss-hints.js?v=a0bfb042960f';
+import { innSteps } from './inn.js?v=a0bfb042960f';
+import { lineMember } from './fq-common.js?v=a0bfb042960f';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -241,7 +241,7 @@ function snackScene(first) {
     ...S(PE, 'ひえー！\nおなかが、いっぱいで、動けない…！'),
     ...S(PA, 'おやぶーん！\n助けてー！'),
     ['sfx', 'run'],
-    ...N('3びきは、転がるように、\n奥の、ぬけ穴から、にげていった。'),
+    ...N('3びきは、おなかを、かかえて…\n奥の、ぬけ穴から、森の方へ、にげていった。'),
     ['flag', C13A.snack], ['sync'],
     ...S(NO, '森の方へ、にげたな。\n…どんぐりの森の、洞窟か。'),
     ...S(SP, '茨で、ふさがってた、\nあの洞窟？'),
@@ -274,9 +274,9 @@ function grinchoScene(first, act1Obj) {
     ['battle', C13A_BATTLE.grincho],
     ['showMon', null],
     ['bgm', null],
-    ...N('グリンチョは、ぺたんと、\nすわりこんでしまった。'),
+    ...showMon(C13A_BOSS_MON.sit),
+    ...N('グリンチョは、すわりこんだまま…\nしくしくと、ないている。'),
     ...S(GR, '…うっ…うう…。'),
-    ...N('…ないている。'),
     ...S(SP, '…どうして、ないてるの？'),
     ...S(GR, '…まつりの、音が、聞こえるんだ。\nわいわい、楽しそうな、音が。'),
     ...S(GR, 'でも、おれは、一度も、\nまつりに、呼ばれたこと、ない。'),
@@ -288,6 +288,7 @@ function grinchoScene(first, act1Obj) {
     ...S(SP, 'ごちそうは、みんなで食べると、\nもっと、おいしいんだよ！'),
     ...S(MO, 'おやぶん…\n行きましょうよう。'),
     ...S(GR, '…………うん。'),
+    ['showMon', null],
     ['flag', C13A.grincho], ['sync'],
     ['look'],
     ['fade', 'out'], ['teleport', TOWN, TOWN_POS13A.plazaSpot.x + 0.5, TOWN_POS13A.plazaSpot.y + 0.5, 'up'], ['fade', 'in'],

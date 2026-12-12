@@ -19,7 +19,7 @@
 //   3. HP が 1 に なると 満足して ねむる（たおさない。勝ち）。しくみは これ 1つ
 // ・ボスの え は 2倍の こまかさ（size は 2倍・artScale: 0.5）
 // ・ボスの 数（dmgK・hp・speed・人数の 表）は 第110回の 物さし（docs/plan-r110-power.md の 3）で tools/sim-ch12.mjs を 使って 合わせた
-import { MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME } from './monsters-c12a.js?v=9d84e321cc0a';
+import { MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME } from './monsters-c12a.js?v=a0bfb042960f';
 
 export { MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME };
 

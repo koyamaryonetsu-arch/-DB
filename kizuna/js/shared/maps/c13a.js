@@ -5,25 +5,25 @@
 // ・新しい なぞの しくみは 入れない（宝箱・階段・フラグで 開く 門 … gates）
 // ・場面 5 の あと（c13_act1）: 町の 南の 大門が 開き、村の 人と ボスが まつりに 来る（広場の 人）
 // ・今の マップに 足す 物: 水の 都の 東の 門と 番兵（幕が 開いて いる 時、c12_act4 から）
-import { T } from '../tiles.js?v=9d84e321cc0a';
-import { npc } from './npc.js?v=9d84e321cc0a';
-import { parseRows16 } from './past.js?v=9d84e321cc0a';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=9d84e321cc0a';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=9d84e321cc0a';
-import { swapMedalId } from '../data/chest-swap.js?v=9d84e321cc0a';
-import { SEA_PLACES } from './ch2.js?v=9d84e321cc0a';
-import { SHOPS } from '../data/shops.js?v=9d84e321cc0a';
-import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from '../data/items-c12c.js?v=9d84e321cc0a';
-import { attachWorkQuests15, WQ15 } from './work-quests15.js?v=9d84e321cc0a';
-import { PART4_C13A_OPEN, C13A, C13A_ACT0, C13A_TRACKS, C13A_TABLE, C13A_BOSS_ART } from './c13a-flags.js?v=9d84e321cc0a';
+import { T } from '../tiles.js?v=a0bfb042960f';
+import { npc } from './npc.js?v=a0bfb042960f';
+import { parseRows16 } from './past.js?v=a0bfb042960f';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a0bfb042960f';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=a0bfb042960f';
+import { swapMedalId } from '../data/chest-swap.js?v=a0bfb042960f';
+import { SEA_PLACES } from './ch2.js?v=a0bfb042960f';
+import { SHOPS } from '../data/shops.js?v=a0bfb042960f';
+import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js?v=a0bfb042960f';
+import { attachWorkQuests15, WQ15 } from './work-quests15.js?v=a0bfb042960f';
+import { PART4_C13A_OPEN, C13A, C13A_ACT0, C13A_TRACKS, C13A_TABLE, C13A_BOSS_ART } from './c13a-flags.js?v=a0bfb042960f';
 import {
   C13A_MAP, C13A_MAP_IDS, C13A_STORE_MAPS, C13A_MARK, C13A_CAPITAL, C13A_KING, C13A_BOSS, C13A_SNACK_NAME, C13A_HOST, C13A_CHIEF,
   C13A_TOWN_NAME, C13A_ROAD_NAME, C13A_VILLAGE_NAME, C13A_STORE_NAME, C13A_FOREST_NAME, C13A_CAVE_NAME,
-} from './c13a-names.js?v=9d84e321cc0a';
+} from './c13a-names.js?v=a0bfb042960f';
 import {
   CAPITAL_EAST13A, CAPITAL_BACK13A, CAPITAL_GUARD13A, ROAD_ROWS13A, ROAD_POS13A, TOWN_BLOCK13A, VILLAGE_BLOCK13A, TOWN_ROWS13A, TOWN_POS13A,
   VILLAGE_ROWS13A, VILLAGE_POS13A, STORE_ROWS13A, STORE_POS13A, CAVE_ROWS13A, CAVE_POS13A,
-} from './c13a-rows.js?v=9d84e321cc0a';
+} from './c13a-rows.js?v=a0bfb042960f';
 
 export const CH13A_MAPS = [...C13A_MAP_IDS];
 // 水の 都の 東の 門が 開く フラグ（幕が 閉じて いる 間は だれも 持たない c13a_start … 開かない）
@@ -136,13 +136,13 @@ function buildRoad() {
 
 // ───── 実りの国 ハーベスタ ─────
 const TOWN_LEGEND = { Z: T.C13A_THRONE, p: T.PILLAR, k: T.BOOKSHELF, w: T.C13A_WHEAT, S: T.C13A_STAGE, A: T.C13A_STALL, G: T.C13A_GATE_SHUT, F: T.FOUNTAIN };
-// 店（品ぞろえは ランク 17 の まま … 水の 都と 同じ 品。新しい 品が いれば B班が かえる）
+// 店（品ぞろえは B班の data/items-c13a.js。ランク 17 の まま … 水の 都と 同じ 品）
 export const C13A_SHOP = { arms: 'c13a_town_arms', tools: 'c13a_town_tools' };
 if (!SHOPS[C13A_SHOP.arms]) {
-  SHOPS[C13A_SHOP.arms] = { name: 'ハーベスタの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n収穫まつりの、特売だよ！', items: [...C12C_CAPITAL_ARMS] };
+  SHOPS[C13A_SHOP.arms] = { name: 'ハーベスタの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n収穫まつりの、特売だよ！', items: [...C13A_TOWN_ARMS] };
 }
 if (!SHOPS[C13A_SHOP.tools]) {
-  SHOPS[C13A_SHOP.tools] = { name: 'ハーベスタの道具屋', kind: 'item', keeper: '道具屋のおばさん', hello: 'いらっしゃい。\n旅の、お弁当も、あるよ。', items: [...C12C_CAPITAL_TOOLS] };
+  SHOPS[C13A_SHOP.tools] = { name: 'ハーベスタの道具屋', kind: 'item', keeper: '道具屋のおばさん', hello: 'いらっしゃい。\n旅の、お弁当も、あるよ。', items: [...C13A_TOWN_TOOLS] };
 }
 // 町の 人（[id, 名前, 絵]。だいほんは data/story-c13a.js の TFOLK と 同じ じゅん）
 export const TOWN_FOLK13A = [['c13a_tfolk1', '麦畑のおじさん', 'farmer'], ['c13a_tfolk2', '町の子ども', 'boy'], ['c13a_tfolk3', 'くだもの売り', 'woman'],

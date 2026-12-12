@@ -1,6 +1,6 @@
 // 第4部 第1章 第4幕「みなもとの約束」の だいじな 物（第123回 A班。台本で わたす。data/story-c12d.js）
 // ※ ネタバレ注意（docs/plan-part4.md の 9）。第1章の 大事な 装備「みなもとの首飾り」は B班（品）
-import { C12D_PROMISE_ITEM } from '../maps/c12d-names.js?v=9d84e321cc0a';
+import { C12D_PROMISE_ITEM } from '../maps/c12d-names.js?v=a0bfb042960f';
 
 export const ITEMS_C12D_KEY = {
   [C12D_PROMISE_ITEM]: {

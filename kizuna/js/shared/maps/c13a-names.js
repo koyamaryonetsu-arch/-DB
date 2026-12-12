@@ -44,8 +44,8 @@ export const C13A_SNACK_NAMES = ['パック', 'モグ', 'ペロ'];
 export const C13A_HOST = 'まつりの司会ポポロ';
 export const C13A_CHIEF = 'ワラビ村の村長';
 
-// 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す）
-export const C13A_BOSS_MON = { snack: 'c13a_snack', grincho: 'c13a_grincho' };
+// 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す。3兄弟は 1まいだけ 出せる ので いちばん上の パック・すわりこんだ ボス）
+export const C13A_BOSS_MON = { snack: 'c13a_pack', grincho: 'c13a_grincho', sit: 'c13a_grincho_sit' };
 
 // ───── だいじな 物（場面 5。data/items-c13a-key.js）─────
 export const C13A_PROMISE_ITEM = 'promise_food';

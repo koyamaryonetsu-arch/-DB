@@ -11,10 +11,10 @@
 // 56. ワラビ村の、よみがえる畑（気象予報士の 流れ。畑の 職業は ないので、空と 畑の 天気に くわしい 人）… たねまき・霜・ひでり
 // 57. 大食料庫の、合わない帳面（会社員の 流れ）… たるの 数・へった 数・まつりで 使った 数
 // 58. 収穫まつりの、大かまど（魔法使いの 流れ。酒場の 仲間の 魔法使いでも できる）… 火の 強さ・まき・パンの 焼き方
-import { S, N, proOf, need } from './fq-common.js?v=9d84e321cc0a';
-import { rewardSteps } from './sidequests-work2.js?v=9d84e321cc0a';
-import { quiz } from './sidequests-work9.js?v=9d84e321cc0a';
-import { WQ15, WQ15_OPEN } from '../maps/work-quests15.js?v=9d84e321cc0a';
+import { S, N, proOf, need } from './fq-common.js?v=a0bfb042960f';
+import { rewardSteps } from './sidequests-work2.js?v=a0bfb042960f';
+import { quiz } from './sidequests-work9.js?v=a0bfb042960f';
+import { WQ15, WQ15_OPEN } from '../maps/work-quests15.js?v=a0bfb042960f';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

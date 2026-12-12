@@ -9,9 +9,9 @@
 //   ここに ある 数は 技の 表（abilities-*.js）に かさねる（abilities.js の さいご）。もとの 数は 表に のこす。setMasterR114(false) で もどせる
 export const MASTER_K = 1.2;
 // 第117回 S班: 伝説・幻・きずなの 技（data/skills-r117.js）も 同じ しくみで かさねる（setSkillsR117 で 別に もどせる）
-import { SKILLS_R117 } from './skills-r117.js?v=9d84e321cc0a';
+import { SKILLS_R117 } from './skills-r117.js?v=a0bfb042960f';
 // 第119回 R8: ためた 気で 強く なる ドラゴンボールの 技は、さいごの 1行の 前に 気の 1文（data/ki-r119.js）
-import { kiNote } from './ki-r119.js?v=9d84e321cc0a';
+import { kiNote } from './ki-r119.js?v=a0bfb042960f';
 
 // 説明の「何で 強く なるか」
 export const TYPE_WORDS = {

@@ -5,8 +5,8 @@
 // ・実りの道・ワラビ村: 麦畑（869。2コマ）/ かれた 畑（870）/ 実った 畑（871）/ 森の 洞窟を ふさぐ いばら（873）
 // ・森の 洞窟: ごちそうの 山（872）/ ゆか（874）/ かべ（875）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=9d84e321cc0a';
-import { prand } from './pixel.js?v=9d84e321cc0a';
+import { T } from '../../shared/tiles.js?v=a0bfb042960f';
+import { prand } from './pixel.js?v=a0bfb042960f';
 
 const WOOD = { d: '#5a3a1e', b: '#a8865a', l: '#c8a678', straw: '#e8d088' };
 function storeFloor(p, v) {
@@ -84,12 +84,15 @@ function fieldRipe(p, v) {
   }
 }
 function feast(p, v) {
-  // ごちそうの 山（パン・くだもの・お肉・ケーキ）
-  p.rect(0, 0, 16, 16, '#6a5a42');
+  // ごちそうの 山（パン・くだもの・お肉。大きめの かたまりを 少し）
+  p.rect(0, 0, 16, 16, '#b8864a');
   const r = prand(v * 13 + 5);
-  const cols = ['#e8b860', '#e84a3a', '#f0c040', '#8ad04a', '#c8783a', '#f4e8e0', '#a84ad8'];
-  for (let i = 0; i < 9; i++) p.ellipse(2 + Math.floor(r() * 12), 2 + Math.floor(r() * 12), 2.4, 1.8, cols[Math.floor(r() * cols.length)]);
-  p.set(4, 4, '#ffffff'); p.set(11, 9, '#ffffff');
+  const cols = [['#e8b860', '#f4e0a8'], ['#e84a3a', '#ff8a7a'], ['#8ad04a', '#c8f08a'], ['#c8783a', '#e8a86a'], ['#a84ad8', '#d08af0']];
+  for (let i = 0; i < 4; i++) {
+    const [c, l] = cols[Math.floor(r() * cols.length)];
+    const x = 3 + Math.floor(r() * 10), y = 3 + Math.floor(r() * 10);
+    p.ellipse(x, y, 3, 2.4, c); p.set(x - 1, y - 1, l);
+  }
 }
 function thorn(p, v) {
   p.rect(0, 0, 16, 16, '#2a3a1a');

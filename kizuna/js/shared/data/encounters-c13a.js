@@ -1,13 +1,13 @@
 // 第4部 第2章 第1幕「食べ物の国」の てきの くみあわせ（B: 戦い。encounters.js で まぜる）
-// 出現表の 名前は A（マップ）との 約束（docs/plan-part4.md の 11-1・11-3。data/c13a-names-b.js）
+// 出現表の 名前は A（マップ）との 約束（docs/plan-part4.md の 11-1・11-3。maps/c13a-flags.js）
 //   t13a_road  … 水の都から 実りの国 ハーベスタへの 道（麦畑。Lv137）
 //   t13a_store … 町の 地下の 大食料庫（たる・つぼ・パンの 山。Lv138）
 //   t13a_cave  … 町の 外の 森の 洞窟（グリンチョの すみか。Lv139）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C13A_PACK, C13A_MOG, C13A_PERO, C13A_GRINCHO } from './monsters-c13a.js?v=9d84e321cc0a';
-import { C13A_BATTLE_B as C13A_BATTLE, C13A_TABLE_B as C13A_TABLE, C13A_TRACKS_B as C13A_TRACKS, C13A_BG_B as C13A_BG } from './c13a-names-b.js?v=9d84e321cc0a';
+import { C13A_PACK, C13A_MOG, C13A_PERO, C13A_GRINCHO } from './monsters-c13a.js?v=a0bfb042960f';
+import { C13A_BATTLE_B as C13A_BATTLE, C13A_TABLE_B as C13A_TABLE, C13A_TRACKS_B as C13A_TRACKS, C13A_BG_B as C13A_BG } from '../maps/c13a-flags.js?v=a0bfb042960f';
 // 負けた 時の ヒントの 文（boss-hints-c13a.js が mergeBossHints を よぶ）
-import './boss-hints-c13a.js?v=9d84e321cc0a';
+import './boss-hints-c13a.js?v=a0bfb042960f';
 
 export const ENCOUNTERS_C13A = {
   [C13A_TABLE.road]: [

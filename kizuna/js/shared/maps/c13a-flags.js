@@ -9,7 +9,7 @@
 //   false … 今の まま（第1章 クリアの 目標は「四つの王国をめぐろう（続きはアップデートで！）」。水の 都の 東の 門も 閉じた まま）
 //   true  … 第1章 クリア（c12_act4）の 目標が「四つの王国をめぐろう（残り：食べ物の国）」に かわる（data/story-c13.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C13A_OPEN = false;
+export const PART4_C13A_OPEN = true;
 
 // ───── 始まる 条件（10-0）: 第1章 クリア だけ（明かりの国・風の国も 同じ）─────
 export const C13A_ACT0 = 'c12_act4';
@@ -47,18 +47,29 @@ export const C13A_LV = { road: 137, store: 138, snack: 138, cave: 139, grincho: 
 // ───── 店の ランク（11-0。ランク 17 の まま。新しい 品が いれば B班）─────
 export const C13A_SHOP_RANK = 17;
 
-// ───── 曲の id（F班の id に そろえる。client/audio-c13a.js）─────
+// ───── 曲の id（第124回 A班が F班の id に そろえた。client/audio-c13a.js。東の 道・森の 洞窟は 今 ある 曲）─────
 //   第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE。c13 も 第4部の マップ）
 //   第2章の 題（第4部の 顔の ふし）は 第2章 みんなで 使う … maps/c13-flags.js の C13_TRACKS.title
 export const C13A_TRACKS = {
-  open: 'c13_title', // 題の 画面（第2章　四つの王国）
-  road: 'c13_harvest', // 東の 道（実りの国への 道。町と 同じ 曲）
-  town: 'c13_harvest', // 実りの国 ハーベスタ（収穫まつり）・外の 村
-  contest: 'c13_harvest', // 料理くらべ
-  store: 'c13_store', // 大食料庫（c13a_store_b1〜b3 で 深さ）
-  cave: 'c13_store', // 森の 洞窟
-  snack: 'c12_boss', // 中ボス（第4部の ボスの 曲）
+  open: 'c13_title', // 題の 画面（第2章　四つの王国。くり返さない）
+  road: 'c12_dryriver', // 実りの道（今 ある かれ川の道の 曲。大陸の 旅の 曲）
+  town: 'c13_harvest', // 実りの国 ハーベスタ（収穫まつり）・ワラビ村
+  contest: 'c13_harvest', // 料理比べ（まつりの 曲の まま）
+  store: 'c13_store', // 大食料庫（c13a_store_b1〜b3 で 深さ。b1 が 入り口）
+  cave: 'forest', // 森の 洞窟（今 ある ささやきの森の 曲）
+  snack: 'c13_nibble', // 中ボス（つまみ食い3兄弟）
   grincho: 'c13_grincho', // ボス
-  share: 'c13_harvest', // わけあう ごちそう（場面 5）
+  share: 'c13_feast', // わけあう ごちそう（場面 5。くり返さない）
 };
 export const C13A_TRACK_IDS = [...new Set(Object.values(C13A_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c13a-names-b.js。第124回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C13A_BATTLE_B = { snack: C13A_BATTLE.snack, grincho: C13A_BATTLE.grincho };
+export const C13A_TABLE_B = { road: C13A_TABLE.road, store: C13A_TABLE.store, cave: C13A_TABLE.cave };
+// 戦いの 曲（F班の client/audio-c13a.js。中ボスは 短い 曲・ボスは HP 半分で だん 1 … ふつうの しくみ）
+export const C13A_TRACKS_B = { snack: C13A_TRACKS.snack, grincho: C13A_TRACKS.grincho };
+// 戦いの 背景（client/render/c13a-bg.js）… 実りの道（麦畑）・大食料庫（たる・つぼ・パンの 山）・森の 洞窟（ぬすんだ ごちそうの 山）
+export const C13A_BG_B = { road: 'c13a_road', store: 'c13a_store', cave: 'c13a_cave' };
+export const C13A_LV_B = { ...C13A_LV };
+// 台本の showMon で 出す 魔物の 絵 … ボス・すわりこんだ ボス・3兄弟（c13a_snack は 戦いの id で 絵は ない）
+export const C13A_SHOWMON_B = { grincho: 'c13a_grincho', sit: 'c13a_grincho_sit', snack: ['c13a_pack', 'c13a_mog', 'c13a_pero'] };
