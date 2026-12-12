@@ -31,6 +31,10 @@ export const QV_NPCS = [
   ['c12c_capital', 'qv_a4_pail1', '水おけを運ぶ船頭', 'sailor', 'qv_a4_pail1', 6, 26, { show: on('a4') }],
   ['c12c_capital', 'qv_a4_pail2', '水おけを運ぶメイド', 'maid', 'qv_a4_pail2', 33, 26, { show: on('a4') }],
   ['c12c_capital', 'qv_a4_pail3', '水おけを運ぶ農家の人', 'farmer', 'qv_a4_pail3', 20, 12, { show: on('a4') }],
+  // A5. ハーベスタ: 子ども会議に 集める 子ども 3人（第127回 A班。第4部の 町は 人の 絵だけ）
+  ['c13a_town', 'qv_a5_kid1', 'かくれんぼの子', 'boy', 'qv_a5_kid1', 6, 14, { show: on('a5') }],
+  ['c13a_town', 'qv_a5_kid2', 'おままごとの子', 'girl', 'qv_a5_kid2', 32, 16, { show: on('a5') }],
+  ['c13a_town', 'qv_a5_kid3', '虫とりの子', 'boy', 'qv_a5_kid3', 14, 27, { show: on('a5') }],
   // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
   ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
   ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],

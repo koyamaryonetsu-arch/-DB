@@ -45,6 +45,8 @@ import { C12C, C12C_ACT_TITLE } from '../maps/c12c-flags.js';
 import { C12D, C12D_ACT_TITLE } from '../maps/c12d-flags.js';
 // 第124回 A班: 第4部 第2章（すきな じゅんの 国。maps/c13-flags.js の 国の 表）
 import { C13_CHAPTER, C13_TITLE_TEXT, C13_KINGDOMS, C13_STARTS } from '../maps/c13-flags.js';
+// 第127回 A班: 第4部 第2章 第4幕（3つの 国の あと。maps/c13d-flags.js）
+import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -145,7 +147,11 @@ export const CHAPTERS = [
     //   第1〜3幕は すきな じゅんの 国（anyOrder）: どの 国の 題の 画面を 見ても 章が 始まる（start が 国の はじまりの ならび）。
     //   幕は「はじめて いて まだ クリアして いない 国」（なければ さいごに 始めた 国）。国の 表（maps/c13-flags.js）に 足すと ここにも 出る
     n: C13_CHAPTER, part: 4, start: C13_STARTS, clear: null, title: C13_TITLE_TEXT, anyOrder: true,
-    acts: C13_KINGDOMS.map((k) => ({ n: k.n, start: k.start, title: k.title, seen: k.start, clear: k.clear })),
+    acts: [
+      ...C13_KINGDOMS.map((k) => ({ n: k.n, start: k.start, title: k.title, seen: k.start, clear: k.clear })),
+      // 第127回 A班: 第4幕（水の 都の 王の 間で 使いの 話を 聞いて 題の 画面を 見た あと）。第2章の さいごの 幕（クリアで「第4部 第2章」の クリア）
+      { n: 4, start: C13D.start, title: C13D_ACT_TITLE, seen: C13D.start, clear: C13D.act4, chapterClear: true },
+    ],
   },
 ];
 const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部' };
