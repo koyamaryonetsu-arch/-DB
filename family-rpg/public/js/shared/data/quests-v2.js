@@ -261,3 +261,26 @@ export function applyPrep(b, fight, has, list = QV_PREP) {
   for (const p of ps) b.prep[p.id] = 1;
   return ps;
 }
+
+// ───────────── 手配の 魔物の 強さを 戦いの 人数で 合わせる ─────────────
+//   魔物の 表の people … { hp: [1人, 2人, 3人, 4人, 5人], atk: [...], spd: [...] }（倍率。4人・5人は 1 … 前の まま）
+//   人数 … 戦いに いる 味方（家族・家族の 仲間・酒場の 仲間・ゲスト。魔物の 仲間は 半人ぶん）を 四捨五入して 1〜5
+//   world/battles.js の startFixedBattle が 戦いを 作る 時に よぶ（はじめの 画面より 前）。tools/sim-quests-v2.mjs も 同じ 物を 使う
+export function peopleCount(allies) {
+  const n = (allies || []).reduce((s, a) => s + (a.kind === 'monster' || a.mon ? 0.5 : 1), 0);
+  return Math.max(1, Math.min(5, Math.round(n)));
+}
+export function scaleByPeople(b, monsters = MONSTERS) {
+  if (!b?.enemies?.length) return 0;
+  const n = peopleCount(b.allies);
+  for (const e of b.enemies) {
+    const t = monsters[e.species]?.people;
+    if (!t) continue;
+    const k = (key) => Number(t[key]?.[n - 1]) || 1;
+    e.maxHp = e.hp = Math.max(1, Math.round(e.maxHp * k('hp')));
+    e.atk = Math.round(e.atk * k('atk'));
+    e.mag = Math.round(e.mag * k('atk'));
+    e.speed = (e.speed || 1) * k('spd');
+  }
+  return n;
+}
