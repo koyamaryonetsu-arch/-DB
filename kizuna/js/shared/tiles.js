@@ -178,6 +178,10 @@ export const T = {
   C13C_MILL_STOP: 921, C13C_MILL_TURN: 922, C13C_BIG_MILL: 923, C13C_FENCE: 924, C13C_WILDS: 925, C13C_TOWER_OUTER: 926, C13C_THRONE: 927,
   C13C_FLOUR: 928, C13C_MILLSTONE: 929, C13C_SHRINE: 930, C13C_TOWER_FLOOR: 931, C13C_TOWER_WALL: 932, C13C_TOWER_RUG: 933, C13C_WINDOW: 934,
   C13C_SKY: 935, C13C_GUST: 936, C13C_BRIDGE: 937, C13C_LEVER: 938, C13C_LEVER_ON: 939, C13C_DOOR_SHUT: 940, C13C_PARAPET: 941, C13C_ROOF: 942,
+  // 第4部 第2章 第4幕「四つの王の約束」（第127回 A班。951〜980。maps/c13d*.js・render/tiles-c13d.js）
+  C13D_PIER: 951, C13D_BOAT: 952, C13D_TOWER_OUTER: 953, C13D_MIST: 954, C13D_VALLEY: 955, C13D_FLOOR: 956, C13D_WALL: 957, C13D_PEDESTAL: 958,
+  C13D_PED_WATER: 959, C13D_PED_FOOD: 960, C13D_PED_LIGHT: 961, C13D_PED_WIND: 962, C13D_STAIR_SHUT: 963, C13D_DECO_WATER: 964, C13D_DECO_FOOD: 965,
+  C13D_DECO_LIGHT: 966, C13D_DECO_WIND: 967, C13D_DOOR_SHUT: 968, C13D_ROUND_FLOOR: 969, C13D_ROUND_WALL: 970, C13D_TABLE: 971, C13D_WINDOW: 972, C13D_RUG: 973,
 };
 
 export const TILE_INFO = {};
@@ -1032,6 +1036,30 @@ def(T.C13C_LEVER_ON, 'c13c_lever_on', { solid: true, mapColor: '#4ab85a' }); // 
 def(T.C13C_DOOR_SHUT, 'c13c_door_shut', { solid: true, mapColor: '#4a5a6a' }); // 閉じた 塔の とびら（中ボスの あと 開く）
 def(T.C13C_PARAPET, 'c13c_parapet', { solid: true, mapColor: '#6a7a8a' }); // 塔の 上の 胸かべ
 def(T.C13C_ROOF, 'c13c_roof', { mapColor: '#a8b4bc' }); // 塔の 上の 屋上の 石
+// 第4部 第2章 第4幕「四つの王の約束」（第127回 A班。maps/c13d*.js・render/tiles-c13d.js）
+def(T.C13D_PIER, 'c13d_pier', { mapColor: '#b8905a' }); // 湖の さん橋（木の 板。歩ける）
+def(T.C13D_BOAT, 'c13d_boat', { mapColor: '#8a5a2a' }); // 小さな 船（のると 向こう岸へ。ワープ）
+def(T.C13D_TOWER_OUTER, 'c13d_tower_outer', { solid: true, mapColor: '#c8c0b0' }); // 外から 見た 四つ角の 塔
+def(T.C13D_MIST, 'c13d_mist', { solid: true, anim: true, mapColor: '#e8e8f0' }); // からっぽの 谷の 白い きり（まだ 入れない）
+def(T.C13D_VALLEY, 'c13d_valley', { mapColor: '#9a9488' }); // からっぽの 谷の 何も ない 地面（見える だけ）
+def(T.C13D_FLOOR, 'c13d_floor', { mapColor: '#c8c0b0' }); // 四つ角の 塔の ゆか
+def(T.C13D_WALL, 'c13d_wall', { solid: true, mapColor: '#6a6a7a' }); // 塔の かべ
+def(T.C13D_PEDESTAL, 'c13d_pedestal', { solid: true, talkThrough: true, mapColor: '#a8a8b8' }); // しるしの 台（から）
+def(T.C13D_PED_WATER, 'c13d_ped_water', { solid: true, talkThrough: true, mapColor: '#5aa8e8' }); // 水の しるしを のせた 台
+def(T.C13D_PED_FOOD, 'c13d_ped_food', { solid: true, talkThrough: true, mapColor: '#e8b84a' }); // 実りの しるしを のせた 台
+def(T.C13D_PED_LIGHT, 'c13d_ped_light', { solid: true, talkThrough: true, mapColor: '#f8e888' }); // 明かりの しるしを のせた 台
+def(T.C13D_PED_WIND, 'c13d_ped_wind', { solid: true, talkThrough: true, mapColor: '#8ae0c8' }); // 風の しるしを のせた 台
+def(T.C13D_STAIR_SHUT, 'c13d_stair_shut', { solid: true, mapColor: '#8a8a9a' }); // 閉じた 階段の 石（しるしを のせると 階段が 出る）
+def(T.C13D_DECO_WATER, 'c13d_deco_water', { solid: true, anim: true, mapColor: '#6ab8f0' }); // 水の 思い出（小さな ふん水）
+def(T.C13D_DECO_FOOD, 'c13d_deco_food', { solid: true, mapColor: '#d8a040' }); // 実りの 思い出（麦の たば・くだものの かご）
+def(T.C13D_DECO_LIGHT, 'c13d_deco_light', { solid: true, anim: true, mapColor: '#f8d870' }); // 明かりの 思い出（ランプ）
+def(T.C13D_DECO_WIND, 'c13d_deco_wind', { solid: true, anim: true, mapColor: '#a8d8e8' }); // 風の 思い出（小さな 風車）
+def(T.C13D_DOOR_SHUT, 'c13d_door_shut', { solid: true, mapColor: '#5a5a6a' }); // 閉じた とびら（明かりの しるしで 開く）
+def(T.C13D_ROUND_FLOOR, 'c13d_round_floor', { mapColor: '#d8d0c0' }); // 円い 部屋の ゆか
+def(T.C13D_ROUND_WALL, 'c13d_round_wall', { solid: true, mapColor: '#7a7488' }); // 円い 部屋の かべ
+def(T.C13D_TABLE, 'c13d_table', { solid: true, talkThrough: true, mapColor: '#8a5a3a' }); // 円い 話し合いの 机
+def(T.C13D_WINDOW, 'c13d_window', { solid: true, talkThrough: true, mapColor: '#9ad0f0' }); // 円い 部屋の 窓（湖が 見える）
+def(T.C13D_RUG, 'c13d_rug', { mapColor: '#a85a8a' }); // 四つの 色の じゅうたん
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

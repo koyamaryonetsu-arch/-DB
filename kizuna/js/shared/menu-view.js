@@ -6,8 +6,8 @@
 //
 // 保存: かんたん の 時だけ c.menuView = 'simple'。くわしい（ふだん）は 項目を 消す。
 //   → 引っこしコード（shared/world/transfer.js）は キャラを そのまま 入れるので、ふだんの 値は コードに 入らない（長く ならない）
-import { skillStdPower, skillStdMp } from './skill-sort.js?v=acfaed37b046';
-import { ABILITIES } from './data/abilities.js?v=acfaed37b046';
+import { skillStdPower, skillStdMp } from './skill-sort.js?v=5d184df73fa2';
+import { ABILITIES } from './data/abilities.js?v=5d184df73fa2';
 
 export const MENU_VIEWS = { full: '詳しい', simple: '簡単' };
 // 技の 画面の すみに 出す ひとこと

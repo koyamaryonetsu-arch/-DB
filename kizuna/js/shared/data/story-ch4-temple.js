@@ -11,11 +11,11 @@
 import {
   TEMPLE_LEVERS, WATER_FLAGS, waterLevel, waterFlagsFor, MIRROR_FLAG, KNIGHTS_FLAG, UTSUSHIMI_FLAG, SPRING_FLAG, GUARDS_FLAG,
   MORGANA_FLAG, STAR_FLAG, CLEAR4_FLAG, TEMPLE_FLAG, DOME_POS, B1_POS, B2_POS, B3_POS, HALL_POS,
-} from '../maps/temple.js?v=acfaed37b046';
-import { SANDSEA_POS, DUNA_POS, SARA2_FLAG } from '../maps/duna.js?v=acfaed37b046';
-import { SOUTH_PLACES, SAFARA_POS } from '../maps/south.js?v=acfaed37b046';
-import { NPC_SUPPORTS } from './shops.js?v=acfaed37b046';
-import { CH4_GUESTS } from './items-ch4.js?v=acfaed37b046';
+} from '../maps/temple.js?v=5d184df73fa2';
+import { SANDSEA_POS, DUNA_POS, SARA2_FLAG } from '../maps/duna.js?v=5d184df73fa2';
+import { SOUTH_PLACES, SAFARA_POS } from '../maps/south.js?v=5d184df73fa2';
+import { NPC_SUPPORTS } from './shops.js?v=5d184df73fa2';
+import { CH4_GUESTS } from './items-ch4.js?v=5d184df73fa2';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

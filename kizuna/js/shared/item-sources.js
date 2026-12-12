@@ -3,16 +3,16 @@
 //     ダンジョンでしか 出ない ときは ダンジョンの 名前。図鑑で 見た 魔物は 名前、まだの 魔物は ？？？（場所は 出す）
 //   ・店で 売っている（data/shops.js）・宝箱（マップの chests）は そのまま 場所
 //   データから 自動で 作る（魔物や マップが ふえても 書きたさなくて よい）
-import { ITEMS } from './data/items.js?v=acfaed37b046';
-import { MONSTERS } from './data/monsters.js?v=acfaed37b046';
-import { MAT_DROPS, DROP_N } from './data/loot.js?v=acfaed37b046';
-import { ENCOUNTER_TABLES } from './data/encounters.js?v=acfaed37b046';
-import { NIGHT_ZONES } from './data/night.js?v=acfaed37b046';
-import { SHOPS } from './data/shops.js?v=acfaed37b046';
-import { MAPS } from './maps/index.js?v=acfaed37b046';
+import { ITEMS } from './data/items.js?v=5d184df73fa2';
+import { MONSTERS } from './data/monsters.js?v=5d184df73fa2';
+import { MAT_DROPS, DROP_N } from './data/loot.js?v=5d184df73fa2';
+import { ENCOUNTER_TABLES } from './data/encounters.js?v=5d184df73fa2';
+import { NIGHT_ZONES } from './data/night.js?v=5d184df73fa2';
+import { SHOPS } from './data/shops.js?v=5d184df73fa2';
+import { MAPS } from './maps/index.js?v=5d184df73fa2';
 // 第117回 G2班: 職業ごとの ★5 の 武器は 宝の地図の 主から（data/items-r117-job5.js・job5-loot.js）
-import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=acfaed37b046';
-import { JOB5_TIER_LV } from './job5-loot.js?v=acfaed37b046';
+import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=5d184df73fa2';
+import { JOB5_TIER_LV } from './job5-loot.js?v=5d184df73fa2';
 
 let cache = null;
 

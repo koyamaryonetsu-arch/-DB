@@ -20,9 +20,9 @@
 // battle.js から よぶ: r83bTurnStart（行動の はじめ）・r83bCover（resolveTarget）・r83bEffect（applyAbility）・r83bPhysMult（calcPhys）・
 //   r83bMagicMult（calcMagic）・r83bDamage（damage の はじめ）・r83bPub（pub）
 // ai.js から よぶ: r83bPlan（オートの 動き）
-import { JOBS } from './data/jobs.js?v=acfaed37b046';
+import { JOBS } from './data/jobs.js?v=5d184df73fa2';
 // 受ける ダメージを へらしすぎない 下限（軍師の 系統と おなじ 数。第83回 A班）
-import { CUT_FLOOR } from './battle-r83a.js?v=acfaed37b046';
+import { CUT_FLOOR } from './battle-r83a.js?v=5d184df73fa2';
 
 export const ONI_STEP = 0.15;
 export const ONI_DRAIN = 0.06;
