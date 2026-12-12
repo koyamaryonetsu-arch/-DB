@@ -13,7 +13,7 @@
 //   新しい 素材 1つ: みなもとのしずく（c12d_spring_drop。鍛冶屋の 効果の わく … 武器 HP吸収 ／ 防具 いやし。1こ で 入れられる・値 +1）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c12d_
-import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from './items-c12c.js?v=41d75ba4891a';
+import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from './items-c12c.js?v=9d84e321cc0a';
 
 // ───── 水の都の 店（ランク 17 の まま。第3幕と 同じ）─────
 export const C12D_CAPITAL_ARMS = [...C12C_CAPITAL_ARMS];

@@ -2,8 +2,8 @@
 // C10A_BOSS_HINTS[戦いの id] = [1回目（ぼんやり）, 2回目（もう 少し）, 3回目（はっきり）]。言う 人は ノクト
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（「ぼうぎょ」は 漢字の きまりで「防御」と 書く）
 //   ここで mergeBossHints を よぶ（encounters-c10a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=41d75ba4891a';
-import { C10A_BATTLE } from '../maps/c10a-flags.js?v=41d75ba4891a';
+import { mergeBossHints } from './boss-hints.js?v=9d84e321cc0a';
+import { C10A_BATTLE } from '../maps/c10a-flags.js?v=9d84e321cc0a';
 
 export const C10A_HINT_WHO = 'ノクト';
 // 第110回 M班: しくみを へらした 形に 合わせた（「〜しないと 勝てない」を 言わない。docs/plan-r110-power.md の 4）

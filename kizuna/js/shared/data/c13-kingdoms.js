@@ -5,7 +5,7 @@
 //   開いた 国を ぜんぶ クリアして、まだ 作って いない 国が ある 間は「…（ほかの国は、続きはアップデートで！）」
 // 国の 表は maps/c13-flags.js の C13_KINGDOMS（明かりの国・風の国は そこに 1行 足すだけ）
 // maps の フラグだけを 読む（story-c12.js・story-c13.js・story-c13a.js の どこからでも 読める）
-import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=41d75ba4891a';
+import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=9d84e321cc0a';
 
 export const C13_GO_HEAD = '四つの王国をめぐろう';
 // 開いた 国を ぜんぶ クリアした（ほかの 国は まだ 作って いない）時の 文

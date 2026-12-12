@@ -13,23 +13,23 @@
 //   ・テーマ 10（data/tm-themes.js）。名前 ＝ 中み（マップの 形と 色・魔物・主・ごほうび）
 //   ・金の 地図（1わり）… 階が 1つ 深い・主が 強い（金の 地図だけの 主）・ごほうびが いちばん よい。謎の 地図（1わり）… 入るまで テーマが 分からない
 //   ・拾う 率を 下げた（mapDropRate）。主を たおすと 5わりで 次の 地図（金の 地図の 主は いつも）。持てる 数 99まい（捨てる まど・あずかりは なし）
-import { MONSTERS } from './monsters.js?v=41d75ba4891a';
-import { ITEMS, SLOTS } from './items.js?v=41d75ba4891a';
-import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=41d75ba4891a';
-import { makeRng } from '../rng.js?v=41d75ba4891a';
-import { REWARD_GOLD_RATE } from './difficulty.js?v=41d75ba4891a';
-import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=41d75ba4891a';
-import { curveK } from './tm-curve.js?v=41d75ba4891a';
+import { MONSTERS } from './monsters.js?v=9d84e321cc0a';
+import { ITEMS, SLOTS } from './items.js?v=9d84e321cc0a';
+import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=9d84e321cc0a';
+import { makeRng } from '../rng.js?v=9d84e321cc0a';
+import { REWARD_GOLD_RATE } from './difficulty.js?v=9d84e321cc0a';
+import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=9d84e321cc0a';
+import { curveK } from './tm-curve.js?v=9d84e321cc0a';
 // 第88回 G4班: 作品の 名品が まれに（data/gacha-r88.js）
-import { r88TmLoot } from './gacha-r88.js?v=41d75ba4891a';
+import { r88TmLoot } from './gacha-r88.js?v=9d84e321cc0a';
 // 第117回 T班: テーマ（data/tm-themes.js）・めずらしい 魔物（色ちがいの ゴールド。data/variants.js）
-import { TM_THEME_DEFS } from './tm-themes.js?v=41d75ba4891a';
-import { registerVariant } from './variants.js?v=41d75ba4891a';
-import { C7I_MINIONS } from './monsters-c7i.js?v=41d75ba4891a';
-import { C8A_MINIONS } from './monsters-c8a.js?v=41d75ba4891a';
-import { C8B_MINIONS } from './monsters-c8b.js?v=41d75ba4891a';
-import { C8C_MINIONS } from './monsters-c8c.js?v=41d75ba4891a';
-import { C8R_MINIONS } from './monsters-c8r.js?v=41d75ba4891a';
+import { TM_THEME_DEFS } from './tm-themes.js?v=9d84e321cc0a';
+import { registerVariant } from './variants.js?v=9d84e321cc0a';
+import { C7I_MINIONS } from './monsters-c7i.js?v=9d84e321cc0a';
+import { C8A_MINIONS } from './monsters-c8a.js?v=9d84e321cc0a';
+import { C8B_MINIONS } from './monsters-c8b.js?v=9d84e321cc0a';
+import { C8C_MINIONS } from './monsters-c8c.js?v=9d84e321cc0a';
+import { C8R_MINIONS } from './monsters-c8r.js?v=9d84e321cc0a';
 
 // 持てる 地図の 数（第117回: 20 → 99。いっぱいの 時は もう 持てない。捨てる まどは 出さない）
 export const TM_MAX = 99;

@@ -11,10 +11,10 @@
 // 50. ダムの、ポンプ室の見回り（設備屋の 流れ）… どの ポンプが 止まって いるか・まず 何を 見るか・つまった 物
 // 51. 少ない水の、村の料理（料理人の 流れ）… お米の たき方・あらった 水・のどが かわかない 味つけ
 // 52. かれ川の村の、具合の悪い人（人を 助ける 流れ。回復の 呪文の 僧侶 から）… 休ませる 所・水の 飲ませ方・水に まぜる 物
-import { S, N, proOf, need } from './fq-common.js?v=41d75ba4891a';
-import { rewardSteps } from './sidequests-work2.js?v=41d75ba4891a';
-import { quiz } from './sidequests-work9.js?v=41d75ba4891a';
-import { WQ13, WQ13_OPEN } from '../maps/work-quests13.js?v=41d75ba4891a';
+import { S, N, proOf, need } from './fq-common.js?v=9d84e321cc0a';
+import { rewardSteps } from './sidequests-work2.js?v=9d84e321cc0a';
+import { quiz } from './sidequests-work9.js?v=9d84e321cc0a';
+import { WQ13, WQ13_OPEN } from '../maps/work-quests13.js?v=9d84e321cc0a';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

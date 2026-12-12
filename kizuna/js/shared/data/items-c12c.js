@@ -10,7 +10,7 @@
 // ・ボスの ごほうび（monsters-c12c.js の drops）: お金（魔物の gold）・素材（bonus）・小さな メダル（drops.medal。1人 1まい）
 //   新しい 素材 1つ: ワイダムの歯車（c12c_waidam_gear。鍛冶屋の 効果の わく … 武器 追撃 ／ 防具 守備力アップ。1こ で 入れられる・値 +1）
 // id の 先頭: c12c_（素材）
-import { C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS } from './items-c12a.js?v=41d75ba4891a';
+import { C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS } from './items-c12a.js?v=9d84e321cc0a';
 
 // ───── 水の都の 店（ランク 17 の まま）─────
 export const C12C_CAPITAL_ARMS = [...C12A_SHOP_WEAPONS, ...C12A_SHOP_ARMOR];

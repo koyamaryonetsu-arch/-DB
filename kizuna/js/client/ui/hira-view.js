@@ -6,9 +6,9 @@
 //            たりた（ok）… みどり・あと少し（half。半分 いじょう）… 金色・まだ（low。半分 より 少ない）… うすい 白。
 //            たりない 物は「あと○回」も 出す
 //   画面に よらない（node の テストでも 読める）。CSS は 下の HIRA_CSS（menu.js が 入れる）
-import { HIRAMEKI } from '../../shared/data/hirameki.js?v=41d75ba4891a';
-import { hiraProgress } from '../../shared/stats.js?v=41d75ba4891a';
-import { abilityFor } from '../../shared/ability-label.js?v=41d75ba4891a';
+import { HIRAMEKI } from '../../shared/data/hirameki.js?v=9d84e321cc0a';
+import { hiraProgress } from '../../shared/stats.js?v=9d84e321cc0a';
+import { abilityFor } from '../../shared/ability-label.js?v=9d84e321cc0a';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 

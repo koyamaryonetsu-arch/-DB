@@ -5,10 +5,10 @@
 // ・うけとる とき: 両方が おぼえている いちばん 新しい 版を「わかれる まえ」に して merge.js で まとめる
 //   → 家族サーバーで 遊んだ ぶんも、スマホで ひとりで 遊んだ ぶんも なくならない
 // ・「わかれる まえ」が わからない とき（はじめて 合わせる キャラ など）は、両方の 多い ほうを とる
-import { SAVE_VERSION, upgradeSave } from './save.js?v=41d75ba4891a';
-import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js?v=41d75ba4891a';
-import { mergeChars, canon, charTime } from './merge.js?v=41d75ba4891a';
-import { dropGoneFamily } from '../data/wagon.js?v=41d75ba4891a';
+import { SAVE_VERSION, upgradeSave } from './save.js?v=9d84e321cc0a';
+import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js?v=9d84e321cc0a';
+import { mergeChars, canon, charTime } from './merge.js?v=9d84e321cc0a';
+import { dropGoneFamily } from '../data/wagon.js?v=9d84e321cc0a';
 
 const PREFIX = 'KIZUNA-S1-';
 export const SYNC_MAX = 1500000;

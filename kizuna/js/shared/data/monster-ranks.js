@@ -310,4 +310,11 @@ export const MONSTER_RANKS = {
   c12d_slime: 'F', // 出0＋仲1
   c12d_crab: 'C', // 出1＋仲3
   c12d_fish: 'E', // 出1＋仲1
+  // 第4部 第2章（F2 E1 D2 C1 B0 A0 S0）
+  c13a_bird: 'F', // 出0＋仲0
+  c13a_potato: 'E', // 出1＋仲1
+  c13a_rat: 'F', // 出0＋仲0
+  c13a_jam: 'D', // 出2＋仲1
+  c13a_mush: 'D', // 出0＋仲3
+  c13a_box: 'C', // 出1＋仲3
 };

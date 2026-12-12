@@ -1,47 +1,47 @@
 // おんがくと こうかおん（Web Audio で その場で つくる。きょくは すべて オリジナル）
-import { SFX_R26 } from './sfx-r26.js?v=41d75ba4891a';
-import { SFX_R27 } from './sfx-r27.js?v=41d75ba4891a';
-import { SFX_R29 } from './sfx-r29.js?v=41d75ba4891a';
-import { SFX_R33 } from './sfx-r33.js?v=41d75ba4891a';
-import { SFX_PK } from './sfx-pokemon.js?v=41d75ba4891a';
-import { SFX_DQ } from './sfx-dqm.js?v=41d75ba4891a';
+import { SFX_R26 } from './sfx-r26.js?v=9d84e321cc0a';
+import { SFX_R27 } from './sfx-r27.js?v=9d84e321cc0a';
+import { SFX_R29 } from './sfx-r29.js?v=9d84e321cc0a';
+import { SFX_R33 } from './sfx-r33.js?v=9d84e321cc0a';
+import { SFX_PK } from './sfx-pokemon.js?v=9d84e321cc0a';
+import { SFX_DQ } from './sfx-dqm.js?v=9d84e321cc0a';
 // 第48回の 大技の ためる 音・はなつ 音（sfx-ax.js）
-import { SFX_AX } from './sfx-ax.js?v=41d75ba4891a';
-import { KUMOI_TRACKS } from './audio-kumoi.js?v=41d75ba4891a';
-import { HOSHIYOMI_TRACKS } from './audio-hoshiyomi.js?v=41d75ba4891a';
-import { EARTH_TRACKS } from './audio-earth.js?v=41d75ba4891a';
-import { CASTLE_TRACKS } from './audio-castle.js?v=41d75ba4891a';
-import { TOP_TRACKS } from './audio-top.js?v=41d75ba4891a';
-import { CH6_TRACKS } from './audio-ch6.js?v=41d75ba4891a';
+import { SFX_AX } from './sfx-ax.js?v=9d84e321cc0a';
+import { KUMOI_TRACKS } from './audio-kumoi.js?v=9d84e321cc0a';
+import { HOSHIYOMI_TRACKS } from './audio-hoshiyomi.js?v=9d84e321cc0a';
+import { EARTH_TRACKS } from './audio-earth.js?v=9d84e321cc0a';
+import { CASTLE_TRACKS } from './audio-castle.js?v=9d84e321cc0a';
+import { TOP_TRACKS } from './audio-top.js?v=9d84e321cc0a';
+import { CH6_TRACKS } from './audio-ch6.js?v=9d84e321cc0a';
 // 第2部 第8章 第2幕: ペイニックと パニクル・よみの王ハデロスの 曲（audio-c8b.js）
-import { C8B_TRACKS } from './audio-c8b.js?v=41d75ba4891a';
+import { C8B_TRACKS } from './audio-c8b.js?v=9d84e321cc0a';
 // 第2部 第8章 第3幕: マジカメック・初代大魔王クッパードの 曲（audio-c8c.js）
-import { C8C_TRACKS } from './audio-c8c.js?v=41d75ba4891a';
+import { C8C_TRACKS } from './audio-c8c.js?v=9d84e321cc0a';
 // 第77回 B: 作りなおした 曲（下で 前の 曲の 上に かぶせる）
-import { R77A_TRACKS } from './audio-r77a.js?v=41d75ba4891a';
-import { R77B_TRACKS } from './audio-r77b.js?v=41d75ba4891a';
-import { C8R_TRACKS } from './audio-c8r.js?v=41d75ba4891a';
-import { C9A_TRACKS } from './audio-c9a.js?v=41d75ba4891a';
-import { C9B_TRACKS } from './audio-c9b.js?v=41d75ba4891a';
-import { C9C_TRACKS } from './audio-c9c.js?v=41d75ba4891a';
-import { C9D_TRACKS } from './audio-c9d.js?v=41d75ba4891a';
-import { C10A_TRACKS } from './audio-c10a.js?v=41d75ba4891a';
-import { C10B_TRACKS } from './audio-c10b.js?v=41d75ba4891a';
-import { C10C_TRACKS } from './audio-c10c.js?v=41d75ba4891a';
-import { C10D_TRACKS } from './audio-c10d.js?v=41d75ba4891a';
-import { C11A_TRACKS } from './audio-c11a.js?v=41d75ba4891a';
-import { C11B_TRACKS } from './audio-c11b.js?v=41d75ba4891a';
-import { C11C_TRACKS } from './audio-c11c.js?v=41d75ba4891a';
-import { C11D_TRACKS } from './audio-c11d.js?v=41d75ba4891a';
-import { C12A_TRACKS } from './audio-c12a.js?v=41d75ba4891a';
-import { C12B_TRACKS } from './audio-c12b.js?v=41d75ba4891a';
-import { C12C_TRACKS } from './audio-c12c.js?v=41d75ba4891a';
-import { C12D_TRACKS } from './audio-c12d.js?v=41d75ba4891a';
-import { C13A_TRACKS } from './audio-c13a.js?v=41d75ba4891a';
+import { R77A_TRACKS } from './audio-r77a.js?v=9d84e321cc0a';
+import { R77B_TRACKS } from './audio-r77b.js?v=9d84e321cc0a';
+import { C8R_TRACKS } from './audio-c8r.js?v=9d84e321cc0a';
+import { C9A_TRACKS } from './audio-c9a.js?v=9d84e321cc0a';
+import { C9B_TRACKS } from './audio-c9b.js?v=9d84e321cc0a';
+import { C9C_TRACKS } from './audio-c9c.js?v=9d84e321cc0a';
+import { C9D_TRACKS } from './audio-c9d.js?v=9d84e321cc0a';
+import { C10A_TRACKS } from './audio-c10a.js?v=9d84e321cc0a';
+import { C10B_TRACKS } from './audio-c10b.js?v=9d84e321cc0a';
+import { C10C_TRACKS } from './audio-c10c.js?v=9d84e321cc0a';
+import { C10D_TRACKS } from './audio-c10d.js?v=9d84e321cc0a';
+import { C11A_TRACKS } from './audio-c11a.js?v=9d84e321cc0a';
+import { C11B_TRACKS } from './audio-c11b.js?v=9d84e321cc0a';
+import { C11C_TRACKS } from './audio-c11c.js?v=9d84e321cc0a';
+import { C11D_TRACKS } from './audio-c11d.js?v=9d84e321cc0a';
+import { C12A_TRACKS } from './audio-c12a.js?v=9d84e321cc0a';
+import { C12B_TRACKS } from './audio-c12b.js?v=9d84e321cc0a';
+import { C12C_TRACKS } from './audio-c12c.js?v=9d84e321cc0a';
+import { C12D_TRACKS } from './audio-c12d.js?v=9d84e321cc0a';
+import { C13A_TRACKS } from './audio-c13a.js?v=9d84e321cc0a';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
-import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js?v=41d75ba4891a';
-import { TRACK_TRIM } from './audio-trim.js?v=41d75ba4891a';
+import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js?v=9d84e321cc0a';
+import { TRACK_TRIM } from './audio-trim.js?v=9d84e321cc0a';
 
 // 'C5:4 D5:2 r:2' → [{f, len}]（第76回までの 読み方。テストが つかう）
 const parse = legacyParse;
