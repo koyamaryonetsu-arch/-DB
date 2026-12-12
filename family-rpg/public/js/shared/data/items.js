@@ -71,6 +71,8 @@ import { ITEMS_C12D_KEY, C12D_KEY_KANA } from './items-c12d-key.js';
 import { ITEMS_C13A, C13A_ITEM_KANA } from './items-c13a.js';
 // 第4部 第2章 第1幕（A班。だいじな 物 約束のしるし（実り）。items-c13a-key.js）
 import { ITEMS_C13A_KEY, C13A_KEY_KANA } from './items-c13a-key.js';
+// 第4部 第2章 第2幕（A班。だいじな 物 約束のしるし（明かり）・朝日のかけら。items-c13b-key.js）
+import { ITEMS_C13B_KEY, C13B_KEY_KANA } from './items-c13b-key.js';
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
@@ -367,6 +369,8 @@ Object.assign(ITEMS, ITEMS_C12D_KEY);
 Object.assign(ITEMS, ITEMS_C13A);
 // 第4部 第2章 第1幕: だいじな 物 約束のしるし（実り）（items-c13a-key.js）
 Object.assign(ITEMS, ITEMS_C13A_KEY);
+// 第4部 第2章 第2幕: だいじな 物 約束のしるし（明かり）・朝日のかけら（items-c13b-key.js）
+Object.assign(ITEMS, ITEMS_C13B_KEY);
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 Object.assign(ITEMS, ITEMS_QV);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
@@ -537,6 +541,7 @@ Object.assign(ITEM_KANA, C13A_ITEM_KANA);
 Object.assign(ITEM_KANA, C12B_KEY_KANA);
 Object.assign(ITEM_KANA, C12D_KEY_KANA);
 Object.assign(ITEM_KANA, C13A_KEY_KANA);
+Object.assign(ITEM_KANA, C13B_KEY_KANA);
 Object.assign(ITEM_KANA, QV_ITEM_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);
 Object.assign(ITEM_KANA, FIELD27_KANA);

@@ -14,6 +14,8 @@ import { jobLine, jobLineNames } from './fq-common.js';
 import { MONSTERS } from './monsters.js';
 import { QV_ITEM } from './qv-items.js';
 import { QV_MON } from './qv-monsters.js';
+// 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
+import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;
@@ -120,13 +122,17 @@ export const wantedSymId = (w) => `q${w.id}`;
 export const QV_WANTED_BY_SYM = Object.fromEntries(QV_WANTED.map((w) => [wantedSymId(w), w]));
 
 // ───────────── C 先回りクエスト（わく）─────────────
-//   物語の 次の ボスを 1回 弱く する 品。なくても 勝てる。中みは 第4部 第2章の 明かりの国・風の国の 幕で 足す（今は open: false）
-//   fight … ボスの 決まった 戦いの id / item … 持って いると 効く 大事な 物（リーダーの もの）/ weak … 弱まる 事（戦いの 文に 出す）
+//   物語の 次の ボスを 1回 弱く する 品。なくても 勝てる。中みは 第4部 第2章の 明かりの国・風の国の 幕で 足す
+//   fight … ボスの 決まった 戦いの id / item … 持って いると 効く 大事な 物（リーダーの もの）/ weak … 弱まる 事（戦いの 文に 出す）/
+//   name … クエストの 名前（その 幕の より道の 名前と 同じ）/ found … うわさを 聞いた フラグ / end … これより あとは「受けている」に 出さない
 //   ボスの 戦いの がわ（shared/battle-<幕>.js）は prepReady(b, id) で 見て、使う 時に prepUse(b, id) を よぶ（1回 だけ）
+//   c1 … 明かりの国（第2幕 A班の「朝日のかけら」。うわさ・見つける 所・地図の しるしは story-c13b.js の まま。ボスの がわは B班）
+//   c2 … 風の国（まだ。幕を 作る 時に 足す）
 export const QV_PREP = [
-  { id: 'c1', kingdom: '明かりの国', open: false, fight: null, item: null, weak: '' },
+  { id: 'c1', kingdom: '明かりの国', open: true, fight: C13B_BATTLE.dracul, item: C13B_DAWN_ITEM, weak: 'こうもりのむれ', name: '朝日のかけら', found: C13B.village, end: C13B.act2 },
   { id: 'c2', kingdom: '風の国', open: false, fight: null, item: null, weak: '' },
 ];
+export const QV_PREP_NAMES = new Set(QV_PREP.map((p) => p.name).filter(Boolean));
 export const QV_PREP_BY_ID = Object.fromEntries(QV_PREP.map((p) => [p.id, p]));
 // その 戦いに 効く 先回りの 品（持って いる 物だけ）。has … リーダーが その 大事な 物を 持って いるか
 export function prepsFor(fight, has, list = QV_PREP) {
@@ -207,6 +213,12 @@ export function qvScreen(c) {
     if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title });
     else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true });
     else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、つづきができる）' : ''}` });
+  }
+  // 先回り（うわさを 聞いた あと。品を 持って いれば おわった）
+  for (const p of QV_PREP) {
+    if (!p.open || !p.name) continue;
+    if ((c?.keyItems || []).includes(p.item)) done.push({ id: p.id, name: `先回り「${p.name}」`, title: `${p.kingdom}のボスが1回弱まる` });
+    else if (f(p.found) && !f(p.end)) active.push({ id: p.id, name: `先回り「${p.name}」`, text: `${p.kingdom}のボスが楽になる品。行かなくても、先へ進める` });
   }
   for (const w of QV_WANTED) {
     if (f(qvFlag.on(w.id))) active.push({ id: w.id, name: `手配書「${w.name}」`, text: `最後に見たのは、${w.where}`, quit: true });

@@ -53,7 +53,7 @@ export function qvView(menu, more = null) {
   const box = el('div', { class: 'items-view qv-view' });
   const detail = el('div', { class: 'detail item-detail' });
   const rows = [
-    ...sc.active.map((q) => ({ label: `受けている：${q.name}`, value: `a:${q.id}`, q })),
+    ...sc.active.map((q) => ({ label: `受けている：${q.name}`, value: `${q.quit ? 'a' : 'n'}:${q.id}`, q })),
     ...sc.found.map((q) => ({ label: `見つけた：${q.name}`, value: `f:${q.id}`, q })),
     ...sc.done.map((q) => ({ label: `終わった：${q.name}`, value: `d:${q.id}`, q })),
     ...(more ? [{ label: '困っている人を見る（地図のしるし）', value: 'ask' }] : []),
@@ -65,7 +65,7 @@ export function qvView(menu, more = null) {
     if (it.value === 'ask') { detail.textContent = 'まだ受けていない、たのまれごとの人を見る。'; return; }
     const q = it.q;
     if (it.value.startsWith('a:')) detail.textContent = `${q.text}\n（選ぶと、このクエストをやめられる。やめても、後で続きからできる）`;
-    else if (it.value.startsWith('f:')) detail.textContent = q.text;
+    else if (it.value.startsWith('f:') || it.value.startsWith('n:')) detail.textContent = q.text;
     else detail.textContent = `もらった称号：「${q.title}」${titles.length > 1 ? `\n（称号は、全部で${titles.length}つ）` : ''}`;
   };
   const m = menu.mkSub({

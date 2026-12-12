@@ -95,7 +95,7 @@ import { openSoundTest } from './soundtest.js';
 import { askSection, askView } from './subquest-hints.js';
 // より道 2.0: 出会い・手配書の クエストの 画面（受けている・見つけた・おわった・やめる。ui/quests-v2.js）
 import { qvSection, qvView } from './quests-v2.js';
-import { qvHasList } from '../../shared/data/quests-v2.js';
+import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js';
 import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js';
 import { hasUnreadNews } from '../../shared/data/news.js';
 import { vehicleMenuView } from './vehicles.js';
@@ -2491,8 +2491,8 @@ export class FieldMenu {
     if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図のピンクのしるし）` }));
     // たのまれごと（報告する 人は 地図に 水色・報告できる ときは みどり）
     const f = (k) => !!c.flags[k];
-    // より道 2.0 の 物（qv）は 下の べつの まとまり（ui/quests-v2.js）
-    const active = subQuests(c).filter((q) => !q.qv);
+    // より道 2.0 の 物（qv・先回りの 品）は 下の べつの まとまり（ui/quests-v2.js）
+    const active = subQuests(c).filter((q) => !q.qv && !QV_PREP_NAMES.has(q.name));
     const done = [['q_mike_done', '迷子のねこミケ'], ['q_jelly_done', 'コックの特製ゼリー'], ['q_wolf_done', 'ウルフ退治'], ['q_bottle_done', 'びんの手紙']].filter(([k]) => f(k));
     done.push(...labDoneQuests(c).map((n) => [null, n]));
     box.append(el('h3', { style: { marginTop: '0.6em' }, text: 'たのまれごと' }));

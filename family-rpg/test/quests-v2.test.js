@@ -124,8 +124,11 @@ test('表: 出会い 4つ（第1部〜第4部の 町に 1つずつ）・手配 4
     assert.ok(MONSTER_FRIENDS[w.base] && MONSTERS[colorMon(w.base, w.color)]?.variant, `${w.id}: 仲間に なる めずらしい 色`);
   }
   assert.equal(QW.w2.night, true, '夜だけ 出る 鳥');
+  // 先回り: 明かりの国の「朝日のかけら」（第2幕 A班の 品と フラグ）に つないだ・風の国は まだ
   assert.equal(QV_PREP.length, 2);
-  assert.ok(QV_PREP.every((p) => !p.open), '先回りの 中みは 第2章の 幕で 足す');
+  const [c1, c2] = QV_PREP;
+  assert.ok(c1.open && c1.fight === 'c13b_dracul' && ITEMS[c1.item]?.type === 'key' && c1.found === 'c13b_village', '明かりの国');
+  assert.ok(!c2.open, '風の国は 幕を 作る 時に');
 });
 
 test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会う 前は 町に いない', () => {
@@ -524,7 +527,14 @@ test('家族で 遊ぶ 時: リーダーが 入った 時だけ・リーダー�
 // ───────────── 6. 先回り（C）の わく ─────────────
 test('先回り（わく）: 品を 持って いると ボスが 1回 弱まる（ボスの 戦いの がわで 見る）・今は 中みなし', async () => {
   const list = [{ id: 'cx', kingdom: 'ためし', open: true, fight: 'qv_a1_bug', item: 'tablet_copy', weak: 'ためしの大技' }];
-  assert.deepEqual(prepsFor('qv_a1_bug', () => true), [], '今の 表は まだ 開いて いない');
+  assert.deepEqual(prepsFor('qv_a1_bug', () => true), [], 'ほかの 戦いには 効かない');
+  assert.equal(prepsFor('c13b_dracul', (id) => id === 'c13b_dawn').length, 1, '明かりの国の ボス');
+  assert.deepEqual(prepsFor('c13b_dracul', () => false), [], '持って いない 時は 効かない');
+  // クエストの 画面: うわさを 聞いたら 受けている・見つけたら おわった（やめる は ない … 行かなくても 先へ 進める）
+  const ch = { flags: { c13b_village: true }, keyItems: [] };
+  assert.ok(qvScreen(ch).active.some((x) => x.id === 'c1' && !x.quit));
+  ch.keyItems.push('c13b_dawn');
+  assert.ok(qvScreen(ch).done.some((x) => x.id === 'c1'));
   assert.deepEqual(prepsFor('qv_a1_bug', () => false, list), []);
   const b = {};
   assert.equal(applyPrep(b, 'qv_a1_bug', (id) => id === 'tablet_copy', list).length, 1);

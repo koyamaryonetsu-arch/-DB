@@ -810,6 +810,10 @@ export function gameFiles() {
     'public/js/shared/maps/c13a.js', 'public/js/shared/data/story-c13a.js', 'public/js/shared/data/story-c13.js', 'public/js/shared/data/c13-kingdoms.js',
     'public/js/client/render/c13a-npc-art.js', 'public/js/client/render/tiles-c13a.js', 'public/js/shared/data/items-c13a-key.js',
     'public/js/shared/data/sidequests-work15.js', 'public/js/shared/maps/work-quests15.js',
+    // 第125回 A班: 第4部 第2章 第2幕「明かりの国」（世界と 物語）・先回りクエスト「朝日のかけら」・お仕事いらい 59〜61（かりの 戦い c13b-stub.js は テストと 道具だけ）
+    'public/js/shared/maps/c13b-flags.js', 'public/js/shared/maps/c13b-names.js', 'public/js/shared/maps/c13b-rows.js', 'public/js/shared/maps/c13b.js',
+    'public/js/shared/data/story-c13b.js', 'public/js/client/render/c13b-npc-art.js', 'public/js/client/render/tiles-c13b.js', 'public/js/shared/data/items-c13b-key.js',
+    'public/js/shared/data/c13b-stub.js', 'public/js/shared/data/sidequests-work16.js', 'public/js/shared/maps/work-quests16.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
     'public/js/shared/data/qv-encounters.js', 'public/js/shared/maps/quests-v2.js', 'public/js/shared/world/quests-v2.js', 'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
@@ -831,6 +835,8 @@ export function gameFiles() {
     'public/js/client/audio-c12d.js',
     // 第4部 F班: 第4部 第2章 第1幕の 曲
     'public/js/client/audio-c13a.js',
+    // 第4部 F班: 第4部 第2章 第2幕の 曲
+    'public/js/client/audio-c13b.js',
     // 第101回 B班: 第3部 第3章 第1幕（魔物・星座のけもの・いかり船長・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c11a-names-b.js は A班が 消した）
     'public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js',
     'public/js/shared/data/encounters-c11a.js', 'public/js/shared/data/companions-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',

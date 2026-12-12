@@ -170,6 +170,10 @@ export const T = {
   C13A_STORE_FLOOR: 861, C13A_STORE_WALL: 862, C13A_BARREL: 863, C13A_JAR: 864, C13A_BREAD: 865, C13A_STALL: 866, C13A_STAGE: 867,
   C13A_GATE_SHUT: 868, C13A_WHEAT: 869, C13A_FIELD_DRY: 870, C13A_FIELD_RIPE: 871, C13A_FEAST: 872, C13A_THORN: 873,
   C13A_CAVE_FLOOR: 874, C13A_CAVE_WALL: 875, C13A_THRONE: 876,
+  // 第4部 第2章 第2幕「明かりの国」（第125回 A班。891〜920。maps/c13b*.js・render/tiles-c13b.js）
+  C13B_CASTLE_FLOOR: 891, C13B_CASTLE_WALL: 892, C13B_CARPET: 893, C13B_PORTRAIT: 894, C13B_CANDLE: 895, C13B_CANDLE_OFF: 896, C13B_CANDLE_ON: 897,
+  C13B_DOOR_SHUT: 898, C13B_BEACON: 899, C13B_STREETLAMP: 900, C13B_LAMP_OFF: 901, C13B_LAMP_ON: 902, C13B_LANTERN_OFF: 903, C13B_LANTERN_ON: 904,
+  C13B_FOREST_GATE: 905, C13B_THRONE: 906, C13B_SCREEN: 907, C13B_PARAPET: 908, C13B_ROOF: 909, C13B_CASTLE_OUTER: 910, C13B_CLIFF_TOP: 911,
 };
 
 export const TILE_INFO = {};
@@ -979,6 +983,28 @@ def(T.C13A_THORN, 'c13a_thorn', { solid: true, mapColor: '#3a5a2a' }); // 森の
 def(T.C13A_CAVE_FLOOR, 'c13a_cave_floor', { mapColor: '#6a5a42' }); // 森の 洞窟の ゆか（土と こけ）
 def(T.C13A_CAVE_WALL, 'c13a_cave_wall', { solid: true, mapColor: '#3a3226' }); // 森の 洞窟の かべ（根っこ）
 def(T.C13A_THRONE, 'c13a_throne', { solid: true, talkThrough: true, mapColor: '#d8a83a' }); // 実りの 玉座（麦の 穂と 果物の かざり）
+// 第4部 第2章 第2幕（第125回 A班）: 伯爵の 城・灯りの都 ランプール・よいやみ村・北の 暗い 道・東の 崖・塔の 上
+def(T.C13B_CASTLE_FLOOR, 'c13b_castle_floor', { mapColor: '#4a3a4a' }); // 伯爵の 城の ゆか（古い 石）
+def(T.C13B_CASTLE_WALL, 'c13b_castle_wall', { solid: true, mapColor: '#2a2030' }); // 城の かべ（こけの ついた 石）
+def(T.C13B_CARPET, 'c13b_carpet', { mapColor: '#7a2a3a' }); // 城の 赤い じゅうたん
+def(T.C13B_PORTRAIT, 'c13b_portrait', { solid: true, talkThrough: true, mapColor: '#6a4a2a' }); // 肖像画の かかった かべ（しらべられる）
+def(T.C13B_CANDLE, 'c13b_candle', { solid: true, anim: true, light: true, mapColor: '#f0c060' }); // ともった 燭台（かざり）
+def(T.C13B_CANDLE_OFF, 'c13b_candle_off', { solid: true, mapColor: '#8a7a6a' }); // 火の ない 燭台（しらべると 火が つく）
+def(T.C13B_CANDLE_ON, 'c13b_candle_on', { solid: true, anim: true, light: true, mapColor: '#f0c060' }); // 火を つけた 燭台
+def(T.C13B_DOOR_SHUT, 'c13b_door_shut', { solid: true, mapColor: '#4a2a1a' }); // 閉じた 城の とびら（燭台・中ボスの あと 開く）
+def(T.C13B_BEACON, 'c13b_beacon', { solid: true, anim: true, light: true, mapColor: '#ffe080' }); // 都の 大灯台（大きな 炎）
+def(T.C13B_STREETLAMP, 'c13b_streetlamp', { solid: true, anim: true, light: true, mapColor: '#ffd060' }); // 都の 灯り（ともって いる）
+def(T.C13B_LAMP_OFF, 'c13b_lamp_off', { solid: true, mapColor: '#5a5a6a' }); // 村の 小さな ランプ（消えて いる）
+def(T.C13B_LAMP_ON, 'c13b_lamp_on', { solid: true, anim: true, light: true, mapColor: '#ffd060' }); // 村の 小さな ランプ（ともった）
+def(T.C13B_LANTERN_OFF, 'c13b_lantern_off', { solid: true, mapColor: '#4a4a5a' }); // 村の 大きな 灯ろう（消えて いる）
+def(T.C13B_LANTERN_ON, 'c13b_lantern_on', { solid: true, anim: true, light: true, mapColor: '#ffe080' }); // 村の 大きな 灯ろう（場面 6 の あと）
+def(T.C13B_FOREST_GATE, 'c13b_forest_gate', { solid: true, mapColor: '#3a2a1a' }); // くらやみの森の 門（場面 3 の あと 開く）
+def(T.C13B_THRONE, 'c13b_throne', { solid: true, talkThrough: true, mapColor: '#e8d070' }); // 灯りの 玉座（ランプの かざり）
+def(T.C13B_SCREEN, 'c13b_screen', { solid: true, talkThrough: true, mapColor: '#f0e8d0' }); // 影絵の 幕
+def(T.C13B_PARAPET, 'c13b_parapet', { solid: true, mapColor: '#3a3040' }); // 塔の 上の 胸かべ
+def(T.C13B_ROOF, 'c13b_roof', { mapColor: '#5a5060' }); // 塔の 上の 屋上の 石
+def(T.C13B_CASTLE_OUTER, 'c13b_castle_outer', { solid: true, mapColor: '#2a2438' }); // 外から 見た 伯爵の 城
+def(T.C13B_CLIFF_TOP, 'c13b_cliff_top', { mapColor: '#a88a7a' }); // 東の 崖の 上の 岩場（朝日の 色）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

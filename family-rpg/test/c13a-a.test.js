@@ -47,7 +47,8 @@ const hasOf = (list) => (f) => list.includes(f);
 // 第1章 クリア ＋ 幕の 中の 線（すきな じゅんの 国なので STORY_STEPS には ない）
 const UP13 = (f) => [...UPTO(C13A_ACT0), ...C13A_LINE.slice(0, C13A_LINE.indexOf(f) + 1)];
 // 開いた 形の 国の 表（ためす 時）
-const OPEN_LIST = C13_KINGDOMS.map((k) => ({ ...k, open: true }));
+// 第125回 A班: 国の 表に 明かりの国が 入った ので、食べ物の国 だけの 開いた 形で ためす（明かりの国は test/c13b-a.test.js）
+const OPEN_LIST = C13_KINGDOMS.filter((k) => k.key === 'c13a').map((k) => ({ ...k, open: true }));
 const FILES = ['public/js/shared/maps/c13a-flags.js', 'public/js/shared/maps/c13-flags.js', 'public/js/shared/maps/c13a-names.js', 'public/js/shared/maps/c13a-rows.js',
   'public/js/shared/maps/c13a.js', 'public/js/shared/data/story-c13a.js', 'public/js/shared/data/story-c13.js', 'public/js/shared/data/c13-kingdoms.js',
   'public/js/client/render/c13a-npc-art.js', 'public/js/client/render/tiles-c13a.js', 'public/js/shared/data/items-c13a-key.js',
