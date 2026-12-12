@@ -15,14 +15,16 @@
 // ・砂に もぐる（Step 6 の 砂クジラ）: 技の 効果 { type: 'burrow', next: '<とび出す 技>' }。
 //   「砂の中に もぐった！」→ つぎの 自分の 番まで ねらえない（味方の 攻撃・呪文・特技の 的に ならない。全体の 呪文も 当たらない）。
 //   ゲージが たまってくると「砂が もり上がった…！」（前ぶれ。身を 守る じかん）→ つぎの 番に 出てきて とび出す 技（ai.js の telegraph）
-import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
-import { ITEMS } from './data/items.js?v=b33df0c5ef05';
-import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
-import { DUAL_TECHS } from './data/dual.js?v=b33df0c5ef05';
+import { MONSTERS } from './data/monsters.js?v=cafde037309e';
+import { ITEMS } from './data/items.js?v=cafde037309e';
+import { ABILITIES } from './data/abilities.js?v=cafde037309e';
+import { DUAL_TECHS } from './data/dual.js?v=cafde037309e';
 // こうどうゲージの はやさ（battle.js。たがいに よびあうが、つかうのは たたかいの 中だけ）
-import { atbRate } from './battle.js?v=b33df0c5ef05';
+import { atbRate } from './battle.js?v=cafde037309e';
 // 第4部 第2章 第2幕: 朝日のかけら（夜の伯爵の こうもりの 間だけ 使える 道具。battle-c13b.js）
-import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=b33df0c5ef05';
+import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=cafde037309e';
+// 第4部 第2章 第3幕: 金のくつ（西の魔女が ほうきを 回して いる 間だけ 使える 道具。battle-c13c.js）
+import { c13cItemCheck, c13cUseItem } from './battle-c13c.js?v=cafde037309e';
 
 export const MIRROR_ID = 'moon_mirror';
 const LETTERS = 'ABCDEFGH';
@@ -293,6 +295,8 @@ export function ch4ItemCheck(b, c, id) {
   if (id === MIRROR_ID) return mirrorCheck(b);
   const dawn = c13bItemCheck(b, c, id);
   if (dawn) return dawn;
+  const boots = c13cItemCheck(b, c, id);
+  if (boots) return boots;
   if (ITEMS[id]?.equipUse) return equipUseCheck(c, id);
   return null;
 }
@@ -300,6 +304,7 @@ export function ch4ItemCheck(b, c, id) {
 // 第4章の とくべつな 道具を 使った（ふつうの 道具なら false）
 export function ch4UseItem(b, c, cmd, ev) {
   if (c13bUseItem(b, c, cmd, ev)) return true;
+  if (c13cUseItem(b, c, cmd, ev)) return true;
   if (cmd.id === MIRROR_ID) {
     useMirror(b, c, ev);
     return true;
@@ -321,8 +326,9 @@ export function mirrorSnap(b) {
 export const BURROW_WARN = 60;
 
 // c から t を ねらえない（砂に もぐった 敵）。battle.js の sideOf・こんらんの 相手
+// 第4部 第2章 第3幕: 猿の兵に 運ばれて 戦いの 外に いる 味方（status.rift の away。battle-c13c.js）も 敵から ねらえない
 export function hiddenFrom(c, t) {
-  return !!t?.burrow && !!c && t.side !== c.side;
+  return (!!t?.burrow || !!t?.status?.rift?.away) && !!c && t.side !== c.side;
 }
 
 // 技の 効果 { type: 'burrow', next, warnAt }（battle.js の applyAbility）

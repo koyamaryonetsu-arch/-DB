@@ -13,14 +13,18 @@
 //   → 前の 文「四つの王国をめぐろう（続きはアップデートで！）」は story-c12.js が 表から ぬく（progress.js の repairObjective が なおす）
 //   → 水の 都の 東の 門が 開く（maps/c13a.js）
 // ★ 明かりの国・風の国の 幕を 足す 時: maps/c13-flags.js の C13_KINGDOMS に 1行・下の KINGDOM_TABLES に 1行・applyCh13 に 1行
+//   （第126回 A班: 風の国で 3つ そろった。3つ とも クリアの 目標は data/c13-kingdoms.js の C13_ALL_OBJ）
 // story-c12.js から 読まれないので、story.js・story-c12*.js を import しない こと
-import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=b33df0c5ef05';
-import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=b33df0c5ef05';
-import { C13_WAIT_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText } from './c13-kingdoms.js?v=b33df0c5ef05';
-import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=b33df0c5ef05';
+import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=cafde037309e';
+import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=cafde037309e';
+import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=cafde037309e';
+import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=cafde037309e';
 // 第125回 A班: 第2幕「明かりの国」
-import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=b33df0c5ef05';
-import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=b33df0c5ef05';
+import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=cafde037309e';
+import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=cafde037309e';
+// 第126回 A班: 第3幕「風の国」
+import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=cafde037309e';
+import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=cafde037309e';
 
 // ───── 第2章の 一本の 線（STORY_STEPS の c12_act4 の うしろ）。すきな じゅんの 国は 入れない ─────
 export const CH13_STEPS = [];
@@ -29,10 +33,17 @@ export const CH13_STEPS = [];
 const KINGDOM_TABLES = {
   c13a: { progress: CH13A_PROGRESS, targets: CH13A_OBJECTIVE_TARGETS, talk: CH13A_OBJECTIVE_TALK, go: CH13A_GO_TARGETS },
   c13b: { progress: CH13B_PROGRESS, targets: CH13B_OBJECTIVE_TARGETS, talk: CH13B_OBJECTIVE_TALK, go: CH13B_GO_TARGETS },
+  c13c: { progress: CH13C_PROGRESS, targets: CH13C_OBJECTIVE_TARGETS, talk: CH13C_OBJECTIVE_TALK, go: CH13C_GO_TARGETS },
 };
 
-// 国の 目標の 文の ひとこと（どれも 9字 いじょう）
-const goTalk = (left) => (left.length ? {
+// 国の 目標の 文の ひとこと（どれも 9字 いじょう）。all … 3つの 国を ぜんぶ めぐった（第126回 A班）
+const ALL_TALK = {
+  self: '三つの約束のしるしが、そろった。次の旅は、もうすぐだ。',
+  bold: 'しるしが、三つも、そろったぜ！',
+  kind: 'どの国の人も、分け合うことを、覚えましたね。',
+  kid: 'しるし、みっつ、そろったよ！',
+};
+const goTalk = (left, all = false) => (!left.length && all ? ALL_TALK : left.length ? {
   self: `残りの王国は、${left.join('と')}。好きな順で、いいんだ。`,
   bold: `次は、${left[0]}だ！　行こうぜ！`,
   kind: '四つの王国を、めぐる旅。どこから行っても、いいそうですよ。',
@@ -54,9 +65,9 @@ export function ch13Tables(list = C13_KINGDOMS) {
   const talk = {};
   for (const done of kingdomSubsets(list)) {
     const left = ks.filter((k) => !done.includes(k));
-    const text = kingdomsLeftText(left.map((k) => k.name));
+    const text = kingdomsLeftText(left.map((k) => k.name), allKingdomsOpen(list));
     targets[text] = left.flatMap((k) => KINGDOM_TABLES[k.key]?.go || []);
-    talk[text] = goTalk(left.map((k) => k.name));
+    talk[text] = goTalk(left.map((k) => k.name), allKingdomsOpen(list));
   }
   // 国の 幕の 中の 文（その 国を クリアする までだけ）
   for (const k of ks) {
@@ -79,6 +90,8 @@ export function applyCh13(SCRIPTS, STORY_SCRIPTS) {
   applyCh13a(SCRIPTS, STORY_SCRIPTS, { title: c13aTitleSteps, open: PART4_C13A_OPEN, act1Obj: (has) => kingdomsObjective(has) });
   // 第125回 A班: 第2幕「明かりの国」（PART4_C13B_OPEN が false の 間は、ランプールに 着いても 始まらない）
   applyCh13b(SCRIPTS, STORY_SCRIPTS, { title: c13bTitleSteps, open: PART4_C13B_OPEN, act2Obj: (has) => kingdomsObjective(has) });
+  // 第126回 A班: 第3幕「風の国」（PART4_C13C_OPEN が false の 間は、ウィンデルに 着いても 始まらない）
+  applyCh13c(SCRIPTS, STORY_SCRIPTS, { title: c13cTitleSteps, open: PART4_C13C_OPEN, act3Obj: (has) => kingdomsObjective(has) });
 }
 
-export { C13_WAIT_OBJ, C13_ACT0, C13A };
+export { C13_WAIT_OBJ, C13_ALL_OBJ, C13_ACT0, C13A };

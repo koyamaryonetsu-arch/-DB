@@ -4,11 +4,11 @@
 // ・水の衣（青く ゆらめく 水の まく）・水を まとい始めた（しずくが あつまる）・体が 光った（呪文を はね返す。白く 光る ◇）・
 //   大波の 前ぶれ（足もとの 水の うず）
 // ・バナー（はね返された・鏡写し・水の衣が はじけた・大波・水のろう）と、水の守りの歌の しるし
-import { heroCanvas } from './render/hero.js?v=b33df0c5ef05';
-import { monsterCanvas } from './render/monsters.js?v=b33df0c5ef05';
-import { equipKey } from './render/chars.js?v=b33df0c5ef05';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=b33df0c5ef05';
-import { el } from './ui/dom.js?v=b33df0c5ef05';
+import { heroCanvas } from './render/hero.js?v=cafde037309e';
+import { monsterCanvas } from './render/monsters.js?v=cafde037309e';
+import { equipKey } from './render/chars.js?v=cafde037309e';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=cafde037309e';
+import { el } from './ui/dom.js?v=cafde037309e';
 
 // 敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音（client/battle-ch4.js・client/battle.js で まぜる）
 export const TEMPLE_SCREEN_ANIMS = ['whirlpool', 'water_breath', 'big_wave', 'water_rain', 'siren_song'];

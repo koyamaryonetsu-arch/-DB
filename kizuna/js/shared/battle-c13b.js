@@ -27,19 +27,19 @@
 //   ドラキュロン … こうもりの 間は だれでも（完全オートの 人・自動の 仲間も）全体攻撃を えらぶ（回復・生き返りは そのまま。
 //     全体の 技が なければ こうもりを たたく）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
-import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
-import { DUAL_TECHS } from './data/dual.js?v=b33df0c5ef05';
-import { FRANKEN_NAME, DRACUL_NAME, C13B_SWARM } from './data/monsters-c13b.js?v=b33df0c5ef05';
-import { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK } from './data/abilities-c13b.js?v=b33df0c5ef05';
-import { DAWN } from './data/items-c13b.js?v=b33df0c5ef05';
+import { MONSTERS } from './data/monsters.js?v=cafde037309e';
+import { ABILITIES } from './data/abilities.js?v=cafde037309e';
+import { DUAL_TECHS } from './data/dual.js?v=cafde037309e';
+import { FRANKEN_NAME, DRACUL_NAME, C13B_SWARM } from './data/monsters-c13b.js?v=cafde037309e';
+import { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK } from './data/abilities-c13b.js?v=cafde037309e';
+import { DAWN } from './data/items-c13b.js?v=cafde037309e';
 // より道 2.0 の 先回りの わく（リーダーが 朝日のかけらを 持って いると 戦いに b.prep。data/quests-v2.js の QV_PREP の 明かりの国）
-import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=b33df0c5ef05';
-import { canUse } from './ai.js?v=b33df0c5ef05';
-import { pickPeople } from './battle-c9a.js?v=b33df0c5ef05';
-import { peopleOf10 } from './battle-c10a.js?v=b33df0c5ef05';
+import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=cafde037309e';
+import { canUse } from './ai.js?v=cafde037309e';
+import { pickPeople } from './battle-c9a.js?v=cafde037309e';
+import { peopleOf10 } from './battle-c10a.js?v=cafde037309e';
 // たがいに よびあうが、つかうのは たたかいの 中だけ（battle-c12d.js と おなじ）
-import { pub, attackReach } from './battle.js?v=b33df0c5ef05';
+import { pub, attackReach } from './battle.js?v=cafde037309e';
 
 export { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK, DAWN };
 

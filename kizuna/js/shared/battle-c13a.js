@@ -23,13 +23,13 @@
 //   グリンチョ … 前ぶれの 間は だれでも（完全オートの 人・自動の 仲間も）まだ 守って いなければ 身を 守る（回復・生き返りは そのまま）。
 //     知って いる 人は、みんなの 守りを 上げる 技が あれば 先に それ（1回で みんな 守れる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1章と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
-import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
-import { PACK_NAME, MOG_NAME, PERO_NAME, SNACK_NAME, GRINCHO_NAME } from './data/monsters-c13a.js?v=b33df0c5ef05';
-import { REACH, EAT, LIFT, THROW } from './data/abilities-c13a.js?v=b33df0c5ef05';
-import { canUse } from './ai.js?v=b33df0c5ef05';
-import { pickPeople } from './battle-c9a.js?v=b33df0c5ef05';
-import { peopleOf10 } from './battle-c10a.js?v=b33df0c5ef05';
+import { MONSTERS } from './data/monsters.js?v=cafde037309e';
+import { ABILITIES } from './data/abilities.js?v=cafde037309e';
+import { PACK_NAME, MOG_NAME, PERO_NAME, SNACK_NAME, GRINCHO_NAME } from './data/monsters-c13a.js?v=cafde037309e';
+import { REACH, EAT, LIFT, THROW } from './data/abilities-c13a.js?v=cafde037309e';
+import { canUse } from './ai.js?v=cafde037309e';
+import { pickPeople } from './battle-c9a.js?v=cafde037309e';
+import { peopleOf10 } from './battle-c10a.js?v=cafde037309e';
 
 export { REACH, EAT, LIFT, THROW };
 

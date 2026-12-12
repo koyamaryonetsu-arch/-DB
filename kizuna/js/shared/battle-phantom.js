@@ -14,15 +14,15 @@
 //                             （2だん。battle-temple.js の 大波と おなじ。身を 守ると 半分）。前ぶれで 水かさは 0 に もどる。
 //                             水の衣を 雷で はじくと 水かさが tide.down 下がる
 // ・オートの 仲間（ふつう）は 何も かわらない。シミュレーター（tools/sim-phantom.mjs）の 知っている 人（b.knowsPhantom）は phantomPlan
-import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
-import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
-import { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME } from './data/monsters-phantom.js?v=b33df0c5ef05';
+import { MONSTERS } from './data/monsters.js?v=cafde037309e';
+import { ABILITIES } from './data/abilities.js?v=cafde037309e';
+import { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME } from './data/monsters-phantom.js?v=cafde037309e';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=b33df0c5ef05';
-import { templeEffect } from './battle-temple.js?v=b33df0c5ef05';
-import { mirrorPlan } from './battle-ch4.js?v=b33df0c5ef05';
-import { bestHit } from './battle-earth.js?v=b33df0c5ef05';
-import { actKind, dodgeCmd } from './battle-ch5.js?v=b33df0c5ef05';
+import { atbRate, pub } from './battle.js?v=cafde037309e';
+import { templeEffect } from './battle-temple.js?v=cafde037309e';
+import { mirrorPlan } from './battle-ch4.js?v=cafde037309e';
+import { bestHit } from './battle-earth.js?v=cafde037309e';
+import { actKind, dodgeCmd } from './battle-ch5.js?v=cafde037309e';
 
 export { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME };
 export const WALL = 'm_ps_wall';

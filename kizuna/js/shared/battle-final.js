@@ -20,15 +20,15 @@
 // ・オートの 仲間（ふつう）: 回復の あとで「よびかける」（reachPlan）・きずな技の ゲージが たまったら 使う（finalPlan）。ほかは かわらない
 // ・シミュレーター（tools/sim-final.mjs）の 知っている 人（b.knowsFinal）: よびかけるを 先に・前ぶれで 身を 守る（finalPlan）。
 //   ノクト（本気）は ノクトの影・1回目の 知っている 人と おなじ（b.knowsNocto・b.knowsNocto1）
-import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
-import { NOCTO2, SOLITUS } from './data/monsters-final.js?v=b33df0c5ef05';
-import { NOCTO_COMPANION, NOCTO_GUEST } from './data/companions-castle.js?v=b33df0c5ef05';
-import { JOBS, jobBattlesForLevel } from './data/jobs.js?v=b33df0c5ef05';
-import { newCharacter, expForLevel, fullHeal } from './stats.js?v=b33df0c5ef05';
+import { MONSTERS } from './data/monsters.js?v=cafde037309e';
+import { NOCTO2, SOLITUS } from './data/monsters-final.js?v=cafde037309e';
+import { NOCTO_COMPANION, NOCTO_GUEST } from './data/companions-castle.js?v=cafde037309e';
+import { JOBS, jobBattlesForLevel } from './data/jobs.js?v=cafde037309e';
+import { newCharacter, expForLevel, fullHeal } from './stats.js?v=cafde037309e';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub, effAtk, effMag } from './battle.js?v=b33df0c5ef05';
-import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=b33df0c5ef05';
-import { trap, trappedAllies } from './battle-earth.js?v=b33df0c5ef05';
+import { atbRate, pub, effAtk, effMag } from './battle.js?v=cafde037309e';
+import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=cafde037309e';
+import { trap, trappedAllies } from './battle-earth.js?v=cafde037309e';
 
 export { NOCTO2, SOLITUS };
 export const CALL = 'call';

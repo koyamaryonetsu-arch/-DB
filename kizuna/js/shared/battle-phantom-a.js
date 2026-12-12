@@ -12,12 +12,12 @@
 //   autoBoost { acts }      … 天才しせつ管理者AIの 自動最適化を 強くする（c.autoBoost。自分の 行動 acts 回）
 // 行動の はじめ（battle-ch5.js の towerTurnStart から よぶ）
 //   天才しせつ管理者AI（jobs の passive.autoOpt）… 自分の 番の たびに、仲間全員の 力を 1つ じゅんばんに 上げる（自動最適化）
-import { JOBS } from './data/jobs.js?v=b33df0c5ef05';
-import { stackBuff } from './battle.js?v=b33df0c5ef05';
-import { BUFF_ACTS } from './buff-acts.js?v=b33df0c5ef05';
+import { JOBS } from './data/jobs.js?v=cafde037309e';
+import { stackBuff } from './battle.js?v=cafde037309e';
+import { BUFF_ACTS } from './buff-acts.js?v=cafde037309e';
 
 // 第119回 R8: 気の 上限は data/ki-r119.js（ドラゴンボールの 技 ぜんぶに 効く。shared/battle-ki.js）
-import { KI_MAX } from './data/ki-r119.js?v=b33df0c5ef05';
+import { KI_MAX } from './data/ki-r119.js?v=cafde037309e';
 export { KI_MAX };
 export const CLONE_MAX = 6;
 // 自動最適化で 上げる じゅん

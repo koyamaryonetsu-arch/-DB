@@ -15,10 +15,10 @@
 //     地図の レベルより ずっと 強い 魔物・物語で まだ 会わない 魔物は 出さない（ネタバレを ふせぐ。tmMonFrom）
 //   ・まれに 色ちがい（EGG_SHINY ＝ 1/64。data/variants.js の 色。仲間の color）
 //   ・どこを 歩いても 数える（world.js の onMove → world/eggs.js の eggSteps）
-import { MONSTERS } from './monsters.js?v=b33df0c5ef05';
-import { MONSTER_FRIENDS, rankIdx } from './companions.js?v=b33df0c5ef05';
-import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js?v=b33df0c5ef05';
-import { variantFits } from './variants.js?v=b33df0c5ef05';
+import { MONSTERS } from './monsters.js?v=cafde037309e';
+import { MONSTER_FRIENDS, rankIdx } from './companions.js?v=cafde037309e';
+import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js?v=cafde037309e';
+import { variantFits } from './variants.js?v=cafde037309e';
 
 export const EGG_RARITIES = {
   n: { label: 'ノーマル', steps: 500 },

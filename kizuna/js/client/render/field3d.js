@@ -3,32 +3,32 @@
 // ・ひと・まもの・もの は ドット絵を カメラに むけて たてる（ビルボード）
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
-import * as THREE from '../../../vendor/three.min.js?v=b33df0c5ef05';
-import { T } from '../../shared/tiles.js?v=b33df0c5ef05';
-import { effectiveTile } from '../../shared/maps/index.js?v=b33df0c5ef05';
-import { pyramidLevel } from '../../shared/maps/south.js?v=b33df0c5ef05';
-import { hash2, valueNoise } from '../../shared/rng.js?v=b33df0c5ef05';
+import * as THREE from '../../../vendor/three.min.js?v=cafde037309e';
+import { T } from '../../shared/tiles.js?v=cafde037309e';
+import { effectiveTile } from '../../shared/maps/index.js?v=cafde037309e';
+import { pyramidLevel } from '../../shared/maps/south.js?v=cafde037309e';
+import { hash2, valueNoise } from '../../shared/rng.js?v=cafde037309e';
 import {
   Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
-} from './tex3d.js?v=b33df0c5ef05';
-import { tileCanvas } from './tiles.js?v=b33df0c5ef05';
-import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js?v=b33df0c5ef05';
+} from './tex3d.js?v=cafde037309e';
+import { tileCanvas } from './tiles.js?v=cafde037309e';
+import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js?v=cafde037309e';
 // 第4章 Step 6: 砂クジラの ねどこの 砂の うず（ねどこ ぜんたいで 1まいの え）
-import { whirlCanvas } from './tiles-duna.js?v=b33df0c5ef05';
+import { whirlCanvas } from './tiles-duna.js?v=cafde037309e';
 // 第4章 Step 7: 砂の底の神殿（水の 高さで かわる 水面と 底・かべの 鏡と かべ画・ドームの かべ・水鏡）
-import { TEMPLE_LIQUIDS, TEMPLE_FLOOR_H, templeBlockSpec, waterMirrorCanvas, MIRROR_W, MIRROR_H, WATER_MIRROR_FRAMES } from './tiles-temple.js?v=b33df0c5ef05';
-import { labBlockSpec } from './tiles-lab.js?v=b33df0c5ef05';
-import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js?v=b33df0c5ef05';
-import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js?v=b33df0c5ef05';
-import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js?v=b33df0c5ef05';
-import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js?v=b33df0c5ef05';
-import { CASTLE_FLOOR_H } from './tiles-castle.js?v=b33df0c5ef05';
-import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js?v=b33df0c5ef05';
-import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js?v=b33df0c5ef05';
-import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js?v=b33df0c5ef05';
-import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js?v=b33df0c5ef05';
+import { TEMPLE_LIQUIDS, TEMPLE_FLOOR_H, templeBlockSpec, waterMirrorCanvas, MIRROR_W, MIRROR_H, WATER_MIRROR_FRAMES } from './tiles-temple.js?v=cafde037309e';
+import { labBlockSpec } from './tiles-lab.js?v=cafde037309e';
+import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js?v=cafde037309e';
+import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js?v=cafde037309e';
+import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js?v=cafde037309e';
+import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js?v=cafde037309e';
+import { CASTLE_FLOOR_H } from './tiles-castle.js?v=cafde037309e';
+import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js?v=cafde037309e';
+import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js?v=cafde037309e';
+import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js?v=cafde037309e';
+import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js?v=cafde037309e';
 // 第78回: 階段・くさりの 立体・手前の かべを ひくく（render/mark3d.js。▲▼ の 目じるしは 第82回で やめた）
-import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js?v=b33df0c5ef05';
+import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js?v=cafde037309e';
 
 const PITCH = 55 * Math.PI / 180;
 const SIN = Math.sin(PITCH), COS = Math.cos(PITCH);

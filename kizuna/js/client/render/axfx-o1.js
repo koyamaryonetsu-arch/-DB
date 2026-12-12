@@ -9,12 +9,12 @@
 //   axfx-o1-wa.js     … 和の 仕事（忍者・サムライ・将軍）
 //   axfx-o1-kage.js   … かげの 仕事（スパイ・殺し屋）
 //   axfx-o1-combo.js  … 掛け合わせ技 ＋ 合体技
-import { O1_FINE, capLife } from './axfx-o1-kit.js?v=b33df0c5ef05';
-import { AX_O1_KEN } from './axfx-o1-ken.js?v=b33df0c5ef05';
-import { AX_O1_KEN2 } from './axfx-o1-ken2.js?v=b33df0c5ef05';
-import { AX_O1_WA } from './axfx-o1-wa.js?v=b33df0c5ef05';
-import { AX_O1_KAGE } from './axfx-o1-kage.js?v=b33df0c5ef05';
-import { AX_O1_COMBO } from './axfx-o1-combo.js?v=b33df0c5ef05';
+import { O1_FINE, capLife } from './axfx-o1-kit.js?v=cafde037309e';
+import { AX_O1_KEN } from './axfx-o1-ken.js?v=cafde037309e';
+import { AX_O1_KEN2 } from './axfx-o1-ken2.js?v=cafde037309e';
+import { AX_O1_WA } from './axfx-o1-wa.js?v=cafde037309e';
+import { AX_O1_KAGE } from './axfx-o1-kage.js?v=cafde037309e';
+import { AX_O1_COMBO } from './axfx-o1-combo.js?v=cafde037309e';
 
 // どの え も「はなって から len ＋ 敵全体の ずらし ＋ 200ms」までに つぶが きえる（つぎの 行動に かぶらない）
 const guard = (defs) => Object.fromEntries(Object.entries(defs).map(([anim, d]) => [anim, {

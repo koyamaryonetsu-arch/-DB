@@ -10,17 +10,17 @@
 //
 // サーバーの 窓口は B班の svc kind:'monarena'（action: status / setTeam / register / rank / family）。A班は 戦いの しょりを 書かない。
 // 戦いを はじめる 'rank' / 'family' は、この 画面を とじて だいほんが おわってから 送る（受付の だいほんの 間に 戦いが はじまらない ように）
-import { el, esc, toast } from './dom.js?v=b33df0c5ef05';
-import { Counter } from './counter.js?v=b33df0c5ef05';
-import { request } from './shop.js?v=b33df0c5ef05';
-import { faceURL } from '../field.js?v=b33df0c5ef05';
-import { boardIconURL } from '../render/boards.js?v=b33df0c5ef05';
-import { monsterCanvas } from '../render/monsters.js?v=b33df0c5ef05';
-import { MONSTERS } from '../../shared/data/monsters.js?v=b33df0c5ef05';
+import { el, esc, toast } from './dom.js?v=cafde037309e';
+import { Counter } from './counter.js?v=cafde037309e';
+import { request } from './shop.js?v=cafde037309e';
+import { faceURL } from '../field.js?v=cafde037309e';
+import { boardIconURL } from '../render/boards.js?v=cafde037309e';
+import { monsterCanvas } from '../render/monsters.js?v=cafde037309e';
+import { MONSTERS } from '../../shared/data/monsters.js?v=cafde037309e';
 import {
   TEAM_MAX, whereLabel, normTeam, sortStrong, presetTeam, initialTeam, placeInSlot, removeAt, moveUp,
   rankState, rankName, familyRows, teamStats, avgLevel,
-} from './monarena-team.js?v=b33df0c5ef05';
+} from './monarena-team.js?v=cafde037309e';
 
 // C班（その場の 対戦）など、受付の はじめの えらびしを 足す ところ。
 //   { value, label, hint, show?: (ctx) => bool, run: async (ctx) => 'started' | void }

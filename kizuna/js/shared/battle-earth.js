@@ -18,15 +18,15 @@
 // ・オートの 仲間（ふつう）: だれかが 地われ・のみこまれて いたら、回復の あとで「手をのばす」（reachPlan。かんたんで あぶなくない ので）。
 //   ほかは かわらない。シミュレーター（tools/sim-nocto1.mjs）の 知っている 人（b.knowsNocto1）は、影を 先に たおす・
 //   前ぶれで 間に 合わない ときは 身を 守る（earthPlan）
-import { MONSTERS } from './data/monsters.js?v=b33df0c5ef05';
-import { ABILITIES } from './data/abilities.js?v=b33df0c5ef05';
-import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=b33df0c5ef05';
+import { MONSTERS } from './data/monsters.js?v=cafde037309e';
+import { ABILITIES } from './data/abilities.js?v=cafde037309e';
+import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=cafde037309e';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate, pub } from './battle.js?v=b33df0c5ef05';
-import { BUFF_ACTS } from './buff-acts.js?v=b33df0c5ef05';
-import { canUse } from './ai.js?v=b33df0c5ef05';
+import { atbRate, pub } from './battle.js?v=cafde037309e';
+import { BUFF_ACTS } from './buff-acts.js?v=cafde037309e';
+import { canUse } from './ai.js?v=cafde037309e';
 // 合体技の よやくの 組（ノクトの影と おなじ。battle-nocto.js）
-import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=b33df0c5ef05';
+import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=cafde037309e';
 
 export { NOCTO1, NOCTO_CLONE };
 export const REACH = 'reach';
@@ -51,7 +51,9 @@ const TRAP_NAME = { rift: '地割れ', swallow: 'のみこまれ', alone: 'ひ�
 // 第2部 第7章 第2幕: ほかの たたかいの「動けない」しかけ（ホック船長の 板わたり など）。kind → { name, turn(b, c, ev), reach(t, c, by, ev), free(x) }
 //   battle-c7s.js が たたかいの はじめに 足す（ここは 名前と 文だけ 見る。「手をのばす」・回復が とどかない などは 地われと おなじ）
 export const TRAP_KINDS = {};
-const reachable = (x) => x.status?.rift && x.status.rift.kind !== 'alone';
+// 「手をのばす」で もどせない 種類（alone … 「よびかける」で もどす。第4部 第2章 第3幕の 猿の兵に 運ばれた 人 … battle-c13c.js が 足す）
+export const NO_REACH = new Set(['alone']);
+const reachable = (x) => x.status?.rift && !NO_REACH.has(x.status.rift.kind);
 
 // ───────────── はじめ（battle.js の constructor）─────────────
 // eva … ゆらめいて 物理が 当たりにくい 魔物（ノクトの分身）。はじめから いる 時も
@@ -219,7 +221,7 @@ export function reach(b, c, cmd, ev) {
 export function reachPlan(b, c) {
   // b.n1NoReach … シミュレーターで「手を のばさない（よびかけない）」人と くらべる とき
   if (c.side !== 'ally' || c.status?.rift || b.n1NoReach) return null;
-  const t = trappedAllies(b).filter((x) => x !== c).sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp)[0];
+  const t = trappedAllies(b).filter((x) => x !== c && (reachable(x) || x.status.rift.kind === 'alone')).sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp)[0];
   if (!t) return null;
   return { type: t.status.rift.kind === 'alone' ? 'call' : REACH, target: t.id };
 }

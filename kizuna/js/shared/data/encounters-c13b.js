@@ -4,10 +4,10 @@
 //   t13b_village … かべの 外の よいやみ村の まわり（まっくらな 野原。Lv140）
 //   t13b_castle  … 森の おくの 伯爵の 古い 城（ろうそく・肖像画・長い ろうか。Lv141）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C13B_FRANKEN, C13B_DRACUL } from './monsters-c13b.js?v=b33df0c5ef05';
-import { C13B_BATTLE_B as C13B_BATTLE, C13B_TABLE_B as C13B_TABLE, C13B_TRACKS_B as C13B_TRACKS, C13B_BG_B as C13B_BG } from '../maps/c13b-flags.js?v=b33df0c5ef05';
+import { C13B_FRANKEN, C13B_DRACUL } from './monsters-c13b.js?v=cafde037309e';
+import { C13B_BATTLE_B as C13B_BATTLE, C13B_TABLE_B as C13B_TABLE, C13B_TRACKS_B as C13B_TRACKS, C13B_BG_B as C13B_BG } from '../maps/c13b-flags.js?v=cafde037309e';
 // 負けた 時の ヒントの 文（boss-hints-c13b.js が mergeBossHints を よぶ）
-import './boss-hints-c13b.js?v=b33df0c5ef05';
+import './boss-hints-c13b.js?v=cafde037309e';
 
 export const ENCOUNTERS_C13B = {
   [C13B_TABLE.road]: [

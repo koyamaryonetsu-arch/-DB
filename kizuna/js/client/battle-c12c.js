@@ -3,12 +3,12 @@
 //   にげた あとの カプセル（c12c_capsule）
 // ・しるし（え の 下）: バブルボーイ「あわが来る！」／ あわ「○○」「こわして助けよう！」／ ワイダムマシン「赤：水に弱そう」など（色の 文と 同じ 中み）
 // ・大きな 知らせ: あわの 前ぶれ・つつんだ・こわした・ボディの 色が かわった・勝った（カプセルで にげた）
-import { C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, BUBBLE_NAME, WAIDAM_NAME, WAIDAM_COLORS } from '../shared/data/monsters-c12c.js?v=b33df0c5ef05';
-import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=b33df0c5ef05';
-import { monsterCanvas } from './render/monsters.js?v=b33df0c5ef05';
-import { heroCanvas } from './render/hero.js?v=b33df0c5ef05';
-import { equipKey } from './render/chars.js?v=b33df0c5ef05';
-import { makeCanvas, ctxOf } from './render/pixel.js?v=b33df0c5ef05';
+import { C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, BUBBLE_NAME, WAIDAM_NAME, WAIDAM_COLORS } from '../shared/data/monsters-c12c.js?v=cafde037309e';
+import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=cafde037309e';
+import { monsterCanvas } from './render/monsters.js?v=cafde037309e';
+import { heroCanvas } from './render/hero.js?v=cafde037309e';
+import { equipKey } from './render/chars.js?v=cafde037309e';
+import { makeCanvas, ctxOf } from './render/pixel.js?v=cafde037309e';
 
 // 色が かわった マシン・にげる カプセル の え（render/c12c-art.js。2倍の こまかさ）
 export const WAIDAM_ART = ['c12c_waidam', 'c12c_waidam_blue', 'c12c_waidam_yellow'];
