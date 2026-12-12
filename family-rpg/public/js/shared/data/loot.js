@@ -70,6 +70,8 @@ import { C13A_MAT_DROPS } from './monsters-c13a.js';
 import { C13B_MAT_DROPS } from './monsters-c13b.js';
 // 第4部 第2章 第3幕（B班。monsters-c13c.js）
 import { C13C_MAT_DROPS } from './monsters-c13c.js';
+// 第4部 第2章 第4幕（B班。monsters-c13d.js）
+import { C13D_MAT_DROPS } from './monsters-c13d.js';
 // より道 2.0: 手配の 魔物の めずらしい 素材（qv-monsters.js）
 import { QV_MAT_DROPS } from './qv-monsters.js';
 import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js';
@@ -200,6 +202,8 @@ export const MAT_DROPS = {
   ...C13B_MAT_DROPS,
   // 第4部 第2章 第3幕（monsters-c13c.js）
   ...C13C_MAT_DROPS,
+  // 第4部 第2章 第4幕（monsters-c13d.js）
+  ...C13D_MAT_DROPS,
   ...QV_MAT_DROPS,
 };
 // ぬすむ ときは レアが 出やすい（この 倍。でも 半分まで）

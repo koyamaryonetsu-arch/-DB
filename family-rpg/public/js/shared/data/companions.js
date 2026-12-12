@@ -62,6 +62,8 @@ import { FRIENDS_C13A } from './companions-c13a.js';
 import { FRIENDS_C13B } from './companions-c13b.js';
 // 第4部 第2章 第3幕（B班。companions-c13c.js）
 import { FRIENDS_C13C } from './companions-c13c.js';
+// 第4部 第2章 第4幕（B班。companions-c13d.js）
+import { FRIENDS_C13D } from './companions-c13d.js';
 import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js';
 // 第43回 A: やせいの 魔物の ランク（めずらしさ）の 表（tools/gen-monster-ranks.mjs が 作る）
 import { MONSTER_RANKS } from './monster-ranks.js';
@@ -394,6 +396,8 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C13A);
 Object.assign(MONSTER_FRIENDS, FRIENDS_C13B);
 // 第4部 第2章 第3幕 の 魔物（companions-c13c.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C13C);
+// 第4部 第2章 第4幕 の 魔物（companions-c13d.js）
+Object.assign(MONSTER_FRIENDS, FRIENDS_C13D);
 // ボス級（ランク SS）の 仲間。配合でしか 生まれない（monsters-boss.js。第35回）
 Object.assign(MONSTER_FRIENDS, FRIENDS_BOSS);
 // 第44回（ポケモン P1）: ポケモンの 魔物。配合と 進化でしか 会えない（companions-pokemon.js）

@@ -27,6 +27,8 @@ import { C13A_FX_MATS } from './items-c13a.js';
 import { C13B_FX_MATS } from './items-c13b.js';
 // 第4部 第2章 第3幕 B班: ボスの 素材「魔女のほうきの柄」（items-c13c.js。1こ で 入れられて 値 +1）
 import { C13C_FX_MATS } from './items-c13c.js';
+// 第4部 第2章 第4幕 B班: ボスの 素材「ほしがりの影のかけら」（items-c13d.js。1こ で 入れられて 値 +1）
+import { C13D_FX_MATS } from './items-c13d.js';
 // より道 2.0: めずらしい 素材 5つ（qv-items.js。1こ で 入れられて 値 +1）
 import { QV_FX_MATS } from './qv-items.js';
 
@@ -106,6 +108,7 @@ addFxMaterials(C13A_FX_MATS);
 addFxMaterials(C13B_FX_MATS);
 // 第4部 第2章 第3幕 B班: 魔女のほうきの柄（武器 風の力 ／ 防具 すばやさ）
 addFxMaterials(C13C_FX_MATS);
+addFxMaterials(C13D_FX_MATS);
 // より道 2.0: 黄金の角・青い火の羽・雨よびの玉・七色のこうら・星の子のきらきら粉
 addFxMaterials(QV_FX_MATS);
 

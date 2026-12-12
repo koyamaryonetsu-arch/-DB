@@ -79,6 +79,8 @@ import { ITEMS_C13B_KEY, C13B_KEY_KANA } from './items-c13b-key.js';
 import { ITEMS_C13C, C13C_ITEM_KANA } from './items-c13c.js';
 // 第4部 第2章 第3幕（A班。だいじな 物 約束のしるし（風）・金のくつ。items-c13c-key.js）
 import { ITEMS_C13C_KEY, C13C_KEY_KANA } from './items-c13c-key.js';
+// 第4部 第2章 第4幕（B班。items-c13d.js … 第2章の 大事な 装備 四つの約束の腕輪・ほしがりの影のかけら。新しい 店は なし）
+import { ITEMS_C13D, C13D_ITEM_KANA } from './items-c13d.js';
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
@@ -383,12 +385,14 @@ Object.assign(ITEMS, ITEMS_C13B_KEY);
 Object.assign(ITEMS, ITEMS_C13C);
 // 第4部 第2章 第3幕: だいじな 物 約束のしるし（風）・金のくつ（items-c13c-key.js）
 Object.assign(ITEMS, ITEMS_C13C_KEY);
+// 第4部 第2章 第4幕: 四つの約束の腕輪（第2章の 大事な 装備。4人の 王が わたす）・ほしがりの影のかけら（items-c13d.js）
+Object.assign(ITEMS, ITEMS_C13D);
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 Object.assign(ITEMS, ITEMS_QV);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
 //   職業の はかりの もとに まぜない ため（tools/sim-jobs.mjs・test/craft-trial-r65・test/ch5-castle-battle）。幕を 足す ときは ここに 足す
 //   第4部の 品（items-c12a.js 〜）も ここに 入れる（名前は 前の まま）
-export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C)]);
+export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D)]);
 Object.assign(ITEMS, ITEMS_ARENA);
 // なかまの粉（friend-powder.js）
 Object.assign(ITEMS, POWDER_ITEMS);
@@ -557,6 +561,7 @@ Object.assign(ITEM_KANA, C13B_ITEM_KANA);
 Object.assign(ITEM_KANA, C13C_ITEM_KANA);
 Object.assign(ITEM_KANA, C13B_KEY_KANA);
 Object.assign(ITEM_KANA, C13C_KEY_KANA);
+Object.assign(ITEM_KANA, C13D_ITEM_KANA);
 Object.assign(ITEM_KANA, QV_ITEM_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);
 Object.assign(ITEM_KANA, FIELD27_KANA);
