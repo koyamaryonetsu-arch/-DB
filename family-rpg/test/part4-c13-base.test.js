@@ -1,11 +1,13 @@
 // 第124回 A班: 第4部 第2章「四つの王国」の 下じき（docs/plan-part4.md の 10。第1章の Z班と 同じ 形）
 // 表示「第4部 第2章」・しおりの 第2章（すきな じゅんの 国）・目標「四つの王国をめぐろう（残り：…）」の しくみ（国の 表に 足すだけ）・
-// 第1章の さいごの 文は 前の 文として のこし repairObjective で なおす・ゲストの 上限 139・第2章の 曲の わく
+// 第1章の さいごの 文は 前の 文として のこし repairObjective で なおす・ゲストの 上限 139（第126回 A班: 風の国で 143）・第2章の 曲の わく
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { C13_KINGDOMS, C13_STARTS, C13_CHAPTER, C13_TITLE_TEXT, C13_ACT0, C13_TRACKS, C13_GUEST_MAX } from '../public/js/shared/maps/c13-flags.js';
 import { PART4_C13A_OPEN, C13A, C13A_LINE, C13A_TRACK_IDS, C13_CHAPTER_TITLE, C13A_ACT_TITLE } from '../public/js/shared/maps/c13a-flags.js';
 import { PART4_C13B_OPEN, C13B } from '../public/js/shared/maps/c13b-flags.js';
+// 第126回 A班: 第3幕 風の国
+import { PART4_C13C_OPEN, C13C } from '../public/js/shared/maps/c13c-flags.js';
 import { C12D } from '../public/js/shared/maps/c12d-flags.js';
 import { C13_WAIT_OBJ, kingdomsObjective, kingdomsProgress, kingdomsTexts, openKingdoms, anyKingdomOpen } from '../public/js/shared/data/c13-kingdoms.js';
 import { CH13_STEPS, ch13Tables, CH13_PROGRESS } from '../public/js/shared/data/story-c13.js';
@@ -39,11 +41,13 @@ test('名前の 約束: 第2章 ＝ c13・始まりは 第1章 クリア・国�
   assert.equal(C13_ACT0, C12D.act4);
   assert.equal(C13_ACT0, 'c12_act4');
   assert.deepEqual(C13_KINGDOMS.map(({ n, key, name, start, clear }) => ({ n, key, name, start, clear })),
-    [{ n: 1, key: 'c13a', name: '食べ物の国', start: 'c13a_start', clear: 'c13_act1' }, { n: 2, key: 'c13b', name: '明かりの国', start: 'c13b_start', clear: 'c13_act2' }],
-    '明かりの国（第125回 A班）は 足した・風の国は 幕が できたら 足す');
+    [{ n: 1, key: 'c13a', name: '食べ物の国', start: 'c13a_start', clear: 'c13_act1' }, { n: 2, key: 'c13b', name: '明かりの国', start: 'c13b_start', clear: 'c13_act2' },
+      { n: 3, key: 'c13c', name: '風の国', start: 'c13c_start', clear: 'c13_act3' }],
+    '明かりの国（第125回 A班）・風の国（第126回 A班）を 足した');
   assert.equal(C13_KINGDOMS[0].open, PART4_C13A_OPEN);
   assert.equal(C13_KINGDOMS[1].open, PART4_C13B_OPEN);
-  assert.deepEqual(C13_STARTS, [C13A.start, C13B.start]);
+  assert.equal(C13_KINGDOMS[2].open, PART4_C13C_OPEN);
+  assert.deepEqual(C13_STARTS, [C13A.start, C13B.start, C13C.start]);
   assert.deepEqual(CH13_STEPS, [], 'すきな じゅんの 国は 一本の 線に 入れない');
   assert.equal(STORY_STEPS.at(-1), 'c12_act4');
   for (const f of C13A_LINE) assert.ok(!STORY_STEPS.includes(f), f);
@@ -113,7 +117,8 @@ test('しおり: 第2章は「第4部 第2章」（中の 番号 13）。すき�
   const ch13 = CHAPTERS.find((C) => C.n === 13);
   assert.ok(ch13 && ch13.part === 4 && ch13.anyOrder && ch13.title === '四つの王国');
   assert.deepEqual(ch13.start, C13_STARTS);
-  assert.deepEqual(ch13.acts, [{ n: 1, start: 'c13a_start', title: '食べ物の国', seen: 'c13a_start', clear: 'c13_act1' }, { n: 2, start: 'c13b_start', title: '明かりの国', seen: 'c13b_start', clear: 'c13_act2' }]);
+  assert.deepEqual(ch13.acts, [{ n: 1, start: 'c13a_start', title: '食べ物の国', seen: 'c13a_start', clear: 'c13_act1' }, { n: 2, start: 'c13b_start', title: '明かりの国', seen: 'c13b_start', clear: 'c13_act2' },
+    { n: 3, start: 'c13c_start', title: '風の国', seen: 'c13c_start', clear: 'c13_act3' }]);
   // 第1章 クリア（まだ 国に 行って いない）
   const c0 = storyPlace({ flags: flagsOf(...UPTO('c12_act4')) });
   assert.ok(c0.label === '第4部 第1章' && c0.chapterClear, c0.label);
@@ -127,10 +132,10 @@ test('しおり: 第2章は「第4部 第2章」（中の 番号 13）。すき�
   assert.equal(storyNext({ objective: LEFT }).end, false);
 });
 
-test('ゲストの 上限 139・第2章の 曲の わく（第4部の マップ・battle4）', () => {
-  assert.equal(GUEST_MAX_LEVEL, 139);
+test('ゲストの 上限 143（第126回 A班: 風の国で 139 → 143）・第2章の 曲の わく（第4部の マップ・battle4）', () => {
+  assert.equal(GUEST_MAX_LEVEL, 143);
   assert.equal(C13_GUEST_MAX, GUEST_MAX_LEVEL);
-  assert.equal(guestLevelCap({ minLevel: 131, maxLevel: 150 }), 139);
+  assert.equal(guestLevelCap({ minLevel: 131, maxLevel: 150 }), 143);
   assert.equal(guestLevelCap({ minLevel: 118, maxLevel: 126 }), 126, '今 いる ゲストは かわらない');
   assert.equal(C13_TRACKS.title, 'c13_title');
   // F班の 曲（c13_ で 始まる 第4部の 曲）か、今 ある 曲（東の 道 c12_dryriver・森の 洞窟 forest）

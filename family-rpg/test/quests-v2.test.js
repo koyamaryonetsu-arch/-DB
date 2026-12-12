@@ -124,11 +124,11 @@ test('表: 出会い 4つ（第1部〜第4部の 町に 1つずつ）・手配 4
     assert.ok(MONSTER_FRIENDS[w.base] && MONSTERS[colorMon(w.base, w.color)]?.variant, `${w.id}: 仲間に なる めずらしい 色`);
   }
   assert.equal(QW.w2.night, true, '夜だけ 出る 鳥');
-  // 先回り: 明かりの国の「朝日のかけら」（第2幕 A班の 品と フラグ）に つないだ・風の国は まだ
+  // 先回り: 明かりの国の「朝日のかけら」（第2幕 A班の 品と フラグ）に つないだ・風の国の「金のくつ」（第126回 A班）も
   assert.equal(QV_PREP.length, 2);
   const [c1, c2] = QV_PREP;
   assert.ok(c1.open && c1.fight === 'c13b_dracul' && ITEMS[c1.item]?.type === 'key' && c1.found === 'c13b_village', '明かりの国');
-  assert.ok(!c2.open, '風の国は 幕を 作る 時に');
+  assert.ok(c2.open && c2.fight === 'c13c_witch' && ITEMS[c2.item]?.type === 'key' && c2.found === 'c13c_village', '風の国（第126回 A班。幕が 閉じて いる 間は うわさの フラグが ない ので 出ない）');
 });
 
 test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会う 前は 町に いない', () => {

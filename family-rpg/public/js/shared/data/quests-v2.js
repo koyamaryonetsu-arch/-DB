@@ -16,6 +16,8 @@ import { QV_ITEM } from './qv-items.js';
 import { QV_MON } from './qv-monsters.js';
 // 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
 import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js';
+// 第4部 第2章 第3幕「風の国」の 先回りクエスト「金のくつ」（第126回 A班。うわさ・見つける 所・地図の しるしは story-c13c.js）
+import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flags.js';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;
@@ -127,10 +129,11 @@ export const QV_WANTED_BY_SYM = Object.fromEntries(QV_WANTED.map((w) => [wantedS
 //   name … クエストの 名前（その 幕の より道の 名前と 同じ）/ found … うわさを 聞いた フラグ / end … これより あとは「受けている」に 出さない
 //   ボスの 戦いの がわ（shared/battle-<幕>.js）は prepReady(b, id) で 見て、使う 時に prepUse(b, id) を よぶ（1回 だけ）
 //   c1 … 明かりの国（第2幕 A班の「朝日のかけら」。うわさ・見つける 所・地図の しるしは story-c13b.js の まま。ボスの がわは B班）
-//   c2 … 風の国（まだ。幕を 作る 時に 足す）
+//   c2 … 風の国（第126回 A班の「金のくつ」。うわさは 粉ひき村〈場面 3〉・見つける 所は 山の 上の ほこら〈story-c13c.js〉。
+//        ボスの がわ〈西の 魔女の たつまきを 1回 消す〉は 第3幕 B班。幕が 閉じて いる 間は うわさの フラグが たたないので 出ない）
 export const QV_PREP = [
   { id: 'c1', kingdom: '明かりの国', open: true, fight: C13B_BATTLE.dracul, item: C13B_DAWN_ITEM, weak: 'こうもりのむれ', name: '朝日のかけら', found: C13B.village, end: C13B.act2 },
-  { id: 'c2', kingdom: '風の国', open: false, fight: null, item: null, weak: '' },
+  { id: C13C_PREP, kingdom: '風の国', open: true, fight: C13C_BATTLE.witch, item: C13C_BOOTS_ITEM, weak: 'たつまき', name: '金のくつ', found: C13C.village, end: C13C.act3 },
 ];
 export const QV_PREP_NAMES = new Set(QV_PREP.map((p) => p.name).filter(Boolean));
 export const QV_PREP_BY_ID = Object.fromEntries(QV_PREP.map((p) => [p.id, p]));
