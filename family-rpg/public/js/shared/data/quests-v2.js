@@ -18,6 +18,8 @@ import { QV_MON } from './qv-monsters.js';
 import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js';
 // 第4部 第2章 第3幕「風の国」の 先回りクエスト「金のくつ」（第126回 A班。うわさ・見つける 所・地図の しるしは story-c13c.js）
 import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flags.js';
+// 第4部 第2章 第4幕「四つの王の約束」の 出会いクエスト（第127回 A班。幕が 開いて 場面 0 を 見た あと … c13d_start）
+import { C13D } from '../maps/c13d-flags.js';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;
@@ -79,6 +81,14 @@ export const QV_MEET = [
     who: '都の子どものシズク', npc: 'qv_a4_host', sprite: 'girl', spot: [14, 16],
     cond: '家族が3人そろって、水の都アクアリアに入る（第4部第1章第3幕のあと）',
     reward: { vehicle: 'qv_family_bike', items: [[QV_ITEM.jobSeed, 1]], gold: 3000, title: '自慢の家族' },
+  },
+  // 第127回 A班: 第4部 第2章 第4幕（食べ物の国の 町 ハーベスタ。王たちの 話し合いを まねする 子どもたち）
+  {
+    id: 'a5', part: 4, name: 'ハーベスタの、子ども会議', place: 'c13a_town', map: 'c13a_town', town: 'ハーベスタ',
+    need: C13D.start, night: false, roots: ['schoolkid'], job: '小学生',
+    who: '町の子どもモモ', npc: 'qv_a5_host', sprite: 'girl', spot: [20, 20],
+    cond: '小学生の系統の人がパーティーにいて、昼にハーベスタに入る（第4部第2章第4幕が始まったあと）',
+    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 3000, title: '子ども会議の議長' },
   },
 ];
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
@@ -204,6 +214,7 @@ export function meetText(q, c) {
     case 'a2': return p <= 2 ? `里の雪を集めよう ${bitCount(b)}/3` : 'ユキマルと、雪の竜を作ろう';
     case 'a3': return p <= 2 ? `島の材料を集めよう ${bitCount(b)}/3` : 'キラにお弁当を作ろう（料理人の出番）';
     case 'a4': return p <= 2 ? '広場の司会の人に話そう' : p === 3 ? `水おけを運ぶ人を手伝おう ${bitCount(b)}/3` : '司会の人に話そう（最後の出し物）';
+    case 'a5': return p <= 2 && bitCount(b) < 3 ? `町の子どもを集めよう ${bitCount(b)}/3` : 'モモと、子ども会議を開こう（小学生の出番）';
     default: return '';
   }
 }
@@ -246,6 +257,7 @@ export function qvSubQuests(c) {
     if (q.id === 'a1') out.push(p >= 5 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: p >= 4 ? 'qv_a1_panel' : 'qv_a1_gen', ready: false });
     if (q.id === 'a2') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a2_snow${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a3') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a3_item${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
+    if (q.id === 'a5') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a5_kid${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a4') out.push(p === 3 && bitCount(b) < 3 ? { ...base, who: 'qv_a4_mc', find: `qv_a4_pail${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false } : { ...base, who: 'qv_a4_mc', ready: true });
   }
   for (const w of QV_WANTED) {

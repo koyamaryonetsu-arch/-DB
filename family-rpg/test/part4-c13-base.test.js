@@ -118,7 +118,9 @@ test('しおり: 第2章は「第4部 第2章」（中の 番号 13）。すき�
   assert.ok(ch13 && ch13.part === 4 && ch13.anyOrder && ch13.title === '四つの王国');
   assert.deepEqual(ch13.start, C13_STARTS);
   assert.deepEqual(ch13.acts, [{ n: 1, start: 'c13a_start', title: '食べ物の国', seen: 'c13a_start', clear: 'c13_act1' }, { n: 2, start: 'c13b_start', title: '明かりの国', seen: 'c13b_start', clear: 'c13_act2' },
-    { n: 3, start: 'c13c_start', title: '風の国', seen: 'c13c_start', clear: 'c13_act3' }]);
+    { n: 3, start: 'c13c_start', title: '風の国', seen: 'c13c_start', clear: 'c13_act3' },
+    // 第127回 A班: 第4幕（3つの 国の あと。第2章の さいごの 幕）
+    { n: 4, start: 'c13d_start', title: '四つの王の約束', seen: 'c13d_start', clear: 'c13_act4', chapterClear: true }]);
   // 第1章 クリア（まだ 国に 行って いない）
   const c0 = storyPlace({ flags: flagsOf(...UPTO('c12_act4')) });
   assert.ok(c0.label === '第4部 第1章' && c0.chapterClear, c0.label);
