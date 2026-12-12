@@ -21,7 +21,7 @@ import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
 import { MAT_DROPS } from '../public/js/shared/data/loot.js';
 import { colorMon } from '../public/js/shared/data/variants.js';
 import {
-  QV_MEET, QV_WANTED, QV_PREP, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvScreen, qvTitles, qvSubQuests, meetCondOk, prepsFor, prepReady, prepUse, applyPrep,
+  QV_MEET, QV_WANTED, QV_PREP, peopleCount, scaleByPeople, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvScreen, qvTitles, qvSubQuests, meetCondOk, prepsFor, prepReady, prepUse, applyPrep,
 } from '../public/js/shared/data/quests-v2.js';
 import { QV_SCRIPTS, QV_STORY_SCRIPTS, QV_SPOTS, rewardText } from '../public/js/shared/data/quests-v2-scripts.js';
 import { QV_NPC_IDS } from '../public/js/shared/maps/quests-v2.js';
@@ -481,6 +481,51 @@ test('手配: 夜だけ 出る 鳥・にげたら また うごく・お話の �
   // 大陸の 手配は 大陸の 話の あとから
   const mid = SCRIPTS.qv_board({ flag: (f) => ['c5_clear', 'c7_clear'].includes(f), quest: () => 0 });
   assert.ok(JSON.stringify(mid).includes('青い火の鳥') && !JSON.stringify(mid).includes('大ガニ'));
+});
+
+// ───────────── 4b. 手配の 魔物の 強さは 戦いの 人数で 合わせる ─────────────
+test('手配: 戦いの 人数（家族・仲間・ゲスト。魔物の 仲間は 半人ぶん）で HP・攻撃・速さを 合わせる・4人と 5人は 前の まま', async () => {
+  const P = (k) => ({ kind: k });
+  assert.equal(peopleCount([P('player')]), 1);
+  assert.equal(peopleCount([P('player'), P('support')]), 2);
+  assert.equal(peopleCount([P('player'), P('monster'), P('monster'), P('monster')]), 3, '魔物の 仲間は 半人ぶん');
+  assert.equal(peopleCount([P('player'), P('support'), P('support'), P('guest')]), 4, 'ゲストも 数える');
+  assert.equal(peopleCount([P('player'), P('support'), P('support'), P('support'), P('support'), P('guest')]), 5);
+  for (const w of QV_WANTED) {
+    const t = MONSTERS[w.mon].people;
+    assert.ok(t, w.id);
+    for (const k of ['hp', 'atk', 'spd']) {
+      assert.deepEqual(t[k].slice(3), [1, 1], `${w.id}: 4人・5人は 前の まま`);
+      assert.ok(t[k].every((v, i) => v > 0 && v <= 1 && (i === 0 || v >= t[k][i - 1])), `${w.id}: 人が 少ない ほど 弱い`);
+    }
+    const m = MONSTERS[w.mon];
+    const mk = (n) => ({ allies: Array(n).fill(P('player')), enemies: [{ species: w.mon, maxHp: m.hp, hp: m.hp, atk: m.str, mag: m.mag, speed: m.speed }] });
+    const one = mk(1), four = mk(4);
+    scaleByPeople(one); scaleByPeople(four);
+    assert.equal(four.enemies[0].maxHp, m.hp);
+    assert.ok(one.enemies[0].maxHp < m.hp * 0.5 && one.enemies[0].atk < m.str && one.enemies[0].speed < m.speed, w.id);
+  }
+  // ふつうの 魔物・ボスは かわらない
+  const b = { allies: [P('player')], enemies: [{ species: 'gear_beetle', maxHp: 100, hp: 100, atk: 10, mag: 10, speed: 1 }] };
+  scaleByPeople(b);
+  assert.equal(b.enemies[0].maxHp, 100);
+  // 本当の 戦い: ひとりで ふれると 弱く なって いる
+  const { world, bot, c } = await setup(217, { job: 'warrior' });
+  day(world, bot);
+  c.flags.qw1s = true;
+  await place(bot, 'north', QW.w1.mark.x, QW.w1.mark.y);
+  await tickN(world, 25);
+  const sym = await nearSym(bot, QW.w1);
+  bot.send({ t: 'touch', id: sym.id });
+  for (let i = 0; i < 50 && !world.battles.size; i++) { bot.flushQueue(); await tickN(world, 1); }
+  const ctx = [...world.battles.values()][0];
+  assert.ok(ctx, '戦い');
+  const e = ctx.battle.enemies[0];
+  assert.equal(e.species, QW.w1.mon);
+  assert.ok(e.maxHp <= Math.round(MONSTERS[QW.w1.mon].hp * MONSTERS[QW.w1.mon].people.hp[0]), `ひとりの HP ${e.maxHp}`);
+  const st = bot.msgs.find((m) => m.t === 'battleStart');
+  assert.equal(st.snap.enemies?.[0]?.maxHp ?? st.snap.combatants?.find((x) => x.side === 'enemy')?.maxHp ?? e.maxHp, e.maxHp, 'はじめの 画面も 合わせた 数');
+  await play(bot);
 });
 
 // ───────────── 5. 家族で 遊ぶ 時 ─────────────
