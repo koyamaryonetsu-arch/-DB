@@ -29,7 +29,8 @@ import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 
-const LEFT = '四つの王国をめぐろう（残り：食べ物の国）';
+// 第125回 A班: 第2幕 明かりの国も 開いた
+const LEFT = '四つの王国をめぐろう（残り：食べ物の国・明かりの国）';
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 function gear(chars, boss) {
   const kit = ch9Party(boss, CH13_LV[boss], 'shop');
@@ -202,7 +203,7 @@ function ending(bot) {
   assert.ok(c.flags[C13A.grincho] && said(bot, 'ひとりぼっち'), '場面 4');
   assert.ok(c.flags[C13A.act1] && said(bot, '南の、大門を、開けよ') && said(bot, '分けるほど'), '場面 5');
   assert.equal(bot.s.map, C13A_MAP.town);
-  assert.equal(c.objective, C13_WAIT_OBJ, '開いた 国は ぜんぶ クリア（ほかの 国は アップデートで）');
+  assert.equal(c.objective, '四つの王国をめぐろう（残り：明かりの国）', '残りの 国は 明かりの国（第125回）');
   const st = storyPlace(c);
   assert.ok(st.cleared && st.label === '第4部 第2章 第1幕', st.label);
   assert.ok(c.keyItems.includes(C13A_PROMISE_ITEM), '約束のしるし（実り）');

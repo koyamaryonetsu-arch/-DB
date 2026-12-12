@@ -214,7 +214,8 @@ function ending(bot, fam = []) {
   assert.equal(bot.s.map, C12D_CAPITAL);
   // 第124回 A班: 第2章 第1幕が 開いた ので、第1章の さいごの 目標は「四つの王国をめぐろう（残り：食べ物の国）」（c12dAct4Objective）
   assert.equal(c.objective, c12dAct4Objective());
-  assert.equal(c.objective, '四つの王国をめぐろう（残り：食べ物の国）');
+  // 第125回 A班: 第2幕 明かりの国も 開いた
+  assert.equal(c.objective, '四つの王国をめぐろう（残り：食べ物の国・明かりの国）');
   const st = storyPlace(c);
   assert.ok(st.cleared && st.chapterClear && st.label === '第4部 第1章', st.label);
   assert.ok(c.keyItems.includes(C12D_PROMISE_ITEM), '約束のしるし（水）');

@@ -39,15 +39,13 @@ import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C13B_PAINTERS, C13B_PROPS } from '../public/js/client/render/tiles-c13b.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
-import { installC13bStub } from '../public/js/shared/data/c13b-stub.js';
 import { C13B_TRACKS as AUDIO_C13B } from '../public/js/client/audio-c13b.js';
 import { C9B_TRACKS as AUDIO_C9B } from '../public/js/client/audio-c9b.js';
 import { C13A_TRACKS as AUDIO_C13A } from '../public/js/client/audio-c13a.js';
 import { isPart4Map, battleBgm } from '../public/js/client/audio-scene.js';
 import { UPTO, flagsOf, said, addPlayer, play, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
 
-// B班の 本物の 戦いが 入る までは かりの 戦い（data/c13b-stub.js。本物が ある 時は 何も しない）
-installC13bStub();
+// 第2幕 B班: かりの 戦い（data/c13b-stub.js）は B班が 本物を 入れた 時に 消した（本物の 戦いで 通る）
 const ctx = (flags, extra = {}) => ({ c: { name: 'ソラ' }, name: 'ソラ', night: false, flag: (f) => !!flags[f], has: () => false, count: () => 0, partyChars: () => [], ...extra });
 const hasOf = (list) => (f) => list.includes(f);
 // 第1章 クリア ＋ 幕の 中の 線（すきな じゅんの 国なので STORY_STEPS には ない）
@@ -98,7 +96,7 @@ const nextTo = (r, m, p) => D4.some(([dx, dy]) => r.seen.has((p.y + dy) * m.w + 
 
 // ───── 1 ─────
 test('名前の 約束: 幕の 線（STORY_STEPS に 入れない）・マップ 9まい・宝箱は お金・素材・メダル だけ・だいじな 物・やり直しの 行き先（ノクト）・タイル・字の きまり', () => {
-  assert.equal(PART4_C13B_OPEN, false, '1だんめ: 幕は 閉じた まま');
+  assert.equal(PART4_C13B_OPEN, true, '幕は 開いた（第125回 A班 2だんめ）');
   assert.deepEqual(C13B_LINE, ['c13b_start', 'c13b_queen', 'c13b_village', 'c13b_franken', 'c13b_dracul', 'c13_act2']);
   for (const f of [...C13B_LINE, ...Object.values(C13B_MARK)]) assert.ok(!STORY_STEPS.includes(f), `${f} は 線に 入れない（すきな じゅんの 国）`);
   assert.equal(STORY_STEPS.at(-1), 'c12_act4', '線の さいごは 第1章 クリアの まま');

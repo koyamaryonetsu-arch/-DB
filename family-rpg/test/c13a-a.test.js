@@ -236,7 +236,7 @@ test('目標: 「四つの王国をめぐろう（残り：…）」・開いた
   assert.equal(kingdomsObjective(() => false, three), '四つの王国をめぐろう（残り：食べ物の国・明かりの国）');
   assert.equal(kingdomsObjective(hasOf([C13A.act1]), three), '四つの王国をめぐろう（残り：明かりの国）');
   // 第1章の さいごの 文（開くと 新しい 文。前の 文は 表から ぬける）
-  assert.equal(c12dAct4Objective(true), LEFT);
+  assert.equal(c12dAct4Objective(true), '四つの王国をめぐろう（残り：食べ物の国・明かりの国）', '第125回: 明かりの国も 開いた');
   assert.equal(c12dAct4Objective(false), C12D_OBJ.act4);
   const T12 = ch12Tables(true, true, true, true, true);
   assert.ok(!T12.progress.some(([, t]) => t === C12D_OBJ.act4) && !T12.targets[C12D_OBJ.act4] && !T12.talk[C12D_OBJ.act4], '前の 文は ぬく');
@@ -244,7 +244,8 @@ test('目標: 「四つの王国をめぐろう（残り：…）」・開いた
   const T13 = ch13Tables(OPEN_LIST);
   const prog = (flags) => { const c = { flags: flagsOf(...flags) }; for (let i = T13.progress.length - 1; i >= 0; i--) { const [k, t] = T13.progress[i]; if (typeof k === 'function' ? k(c) : c.flags[k]) return t; } return null; };
   assert.equal(prog(UPTO(C13A_ACT0)), LEFT);
-  for (const f of C13A_LINE) assert.equal(prog(UP13(f)), objective13a(hasOf(UP13(f))), f);
+  // 第125回: クリアの あとの 文は 国の 表しだい（本体は 明かりの国も 開いた）… 幕の 中の 文だけ くらべる
+  for (const f of C13A_LINE.slice(0, -1)) assert.equal(prog(UP13(f)), objective13a(hasOf(UP13(f))), f);
   assert.equal(prog(UP13(C13A.act1)), C13_WAIT_OBJ);
   assert.equal(objective13a(hasOf(UP13(C13A.king))), C13A_OBJ.king);
   // 行き先・ひとこと

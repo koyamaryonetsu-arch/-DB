@@ -25,6 +25,8 @@ const UPTO = (f) => STORY_STEPS.slice(0, STORY_STEPS.indexOf(f) + 1);
 const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
 const OLD = '四つの王国をめぐろう（続きはアップデートで！）';
 const LEFT = '四つの王国をめぐろう（残り：食べ物の国）';
+// 第125回 A班: 第2幕 明かりの国も 開いた（本体の 目標）
+const BOTH = '四つの王国をめぐろう（残り：食べ物の国・明かりの国）';
 // 第125回 A班: 国の 表に 明かりの国が 入った ので、食べ物の国 だけの 開いた 形で ためす（明かりの国は test/c13b-a.test.js）
 const OPEN_LIST = C13_KINGDOMS.filter((k) => k.key === 'c13a').map((k) => ({ ...k, open: true }));
 const lastOf = (progress, c) => { for (let i = progress.length - 1; i >= 0; i--) { const [k, t] = progress[i]; if (typeof k === 'function' ? k(c) : c.flags?.[k]) return t; } return null; };
@@ -83,14 +85,14 @@ test('第1章の さいごの 文: 閉じて いる 間は 今の まま・開�
     const c = { flags, objective: OLD };
     assert.equal(repairObjective(c), false, '今の 文は さわらない');
   } else {
-    assert.equal(objectiveFromFlags({ flags }), LEFT);
+    assert.equal(objectiveFromFlags({ flags }), BOTH);
     assert.ok(!KNOWN_OBJECTIVES.has(OLD));
     const c = { flags, objective: OLD };
     assert.equal(repairObjective(c), true);
-    assert.equal(c.objective, LEFT);
+    assert.equal(c.objective, BOTH);
   }
   // 開いた 形（ためし）: 第1章の 表から 前の 文を ぬき、第2章の 表が 新しい 文を 出す
-  assert.equal(c12dAct4Objective(true), LEFT);
+  assert.equal(c12dAct4Objective(true), BOTH);
   const T12 = ch12Tables(true, true, true, true, true);
   const T13 = ch13Tables(OPEN_LIST);
   const progress = [...T12.progress, ...T13.progress];

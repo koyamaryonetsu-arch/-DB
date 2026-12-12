@@ -13,7 +13,7 @@ import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js';
+import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from '../data/items-c13b.js';
 import { attachWorkQuests16, WQ16 } from './work-quests16.js';
 import { PART4_C13B_OPEN, C13B, C13B_ACT0, C13B_TRACKS, C13B_TABLE, C13B_BOSS_ART } from './c13b-flags.js';
 import {
@@ -150,13 +150,13 @@ function buildField() {
 
 // ───── 灯りの都 ランプール ─────
 const TOWN_LEGEND = { Z: T.C13B_THRONE, p: T.PILLAR, k: T.BOOKSHELF, L: T.C13B_BEACON, l: T.C13B_STREETLAMP, S: T.C13B_SCREEN, F: T.FOUNTAIN };
-// 店（品ぞろえは B班。ランク 17 の まま … 水の 都と 同じ 品。B班の 品が 入ったら かえて よい）
+// 店（品ぞろえは B班の data/items-c13b.js。ランク 17 の まま … 水の 都・ハーベスタと 同じ 品）
 export const C13B_SHOP = { arms: 'c13b_town_arms', tools: 'c13b_town_tools' };
 if (!SHOPS[C13B_SHOP.arms]) {
-  SHOPS[C13B_SHOP.arms] = { name: 'ランプールの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n夜道の、おともに、どうぞ。', items: [...C13A_TOWN_ARMS] };
+  SHOPS[C13B_SHOP.arms] = { name: 'ランプールの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n夜道の、おともに、どうぞ。', items: [...C13B_TOWN_ARMS] };
 }
 if (!SHOPS[C13B_SHOP.tools]) {
-  SHOPS[C13B_SHOP.tools] = { name: 'ランプールの道具屋', kind: 'item', keeper: '道具屋のおばさん', hello: 'いらっしゃい。\n明るい町の、道具屋だよ。', items: [...C13A_TOWN_TOOLS] };
+  SHOPS[C13B_SHOP.tools] = { name: 'ランプールの道具屋', kind: 'item', keeper: '道具屋のおばさん', hello: 'いらっしゃい。\n明るい町の、道具屋だよ。', items: [...C13B_TOWN_TOOLS] };
 }
 // 町の 人（[id, 名前, 絵]。だいほんは data/story-c13b.js の TFOLK と 同じ じゅん）
 export const TOWN_FOLK13B = [['c13b_tfolk1', 'ランプのおじさん', 'oldman'], ['c13b_tfolk2', '町の子ども', 'boy'], ['c13b_tfolk3', '町のむすめ', 'girl'],

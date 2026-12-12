@@ -8,7 +8,7 @@
 // ★ A班が さいごに（B・F を 取りこんで つなぐ 時に）true に する。
 //   false … 今の まま（目標の「残り：」に 明かりの国は 出ない。水の 都の 北の 門も 閉じた まま）
 //   true  … 第1章 クリア（c12_act4）の 目標の「残り：」に 明かりの国が ならぶ（data/c13-kingdoms.js）。水の 都の 北の 門が 開く
-export const PART4_C13B_OPEN = false;
+export const PART4_C13B_OPEN = true;
 
 // ───── 始まる 条件（10-0）: 第1章 クリア だけ（食べ物の国・風の国と すきな じゅん）─────
 export const C13B_ACT0 = 'c12_act4';
@@ -66,3 +66,16 @@ export const C13B_TRACKS = {
   stars: 'c13_stars', // 星見の 時間（場面 6。くり返さない）
 };
 export const C13B_TRACK_IDS = [...new Set(Object.values(C13B_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c13b-names-b.js。第125回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C13B_BATTLE_B = { franken: C13B_BATTLE.franken, dracul: C13B_BATTLE.dracul };
+export const C13B_TABLE_B = { road: C13B_TABLE.road, village: C13B_TABLE.village, castle: C13B_TABLE.castle };
+// 戦いの 曲（F班の client/audio-c13b.js。ボスの 曲は こうもりの 間 こうもりの 形 … 戦いの pub の batForm）
+export const C13B_TRACKS_B = { franken: C13B_TRACKS.franken, dracul: C13B_TRACKS.dracul };
+// 戦いの 背景（client/render/c13b-bg.js）… 暗い 道（村の まわりも）・古い 城・塔の 上
+export const C13B_BG_B = { road: 'c13b_road', castle: 'c13b_castle', tower: 'c13b_tower' };
+export const C13B_LV_B = { ...C13B_LV };
+// 台本の showMon で 出す 魔物の 絵 … 門番・伯爵・マントで 顔を かくした 伯爵
+export const C13B_SHOWMON_B = { franken: 'c13b_franken', dracul: 'c13b_dracul', hide: 'c13b_dracul_hide' };
+// 先回りの 品 朝日のかけら（だいじな 物 … data/items-c13b-key.js。消えない。ボス戦で 1回 使える）
+export const C13B_DAWN_B = C13B_DAWN_ITEM;

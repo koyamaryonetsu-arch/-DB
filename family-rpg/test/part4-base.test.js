@@ -11,6 +11,8 @@ import { MONSTERS_C12C, C12C_MINIONS } from '../public/js/shared/data/monsters-c
 import { MONSTERS_C12D, C12D_MINIONS } from '../public/js/shared/data/monsters-c12d.js';
 // 第4部 第2章 第1幕 B班（ふつうの 魔物 6・つまみぐい 3きょうだい・みどりの グリンチョ）
 import { MONSTERS_C13A, C13A_MINIONS } from '../public/js/shared/data/monsters-c13a.js';
+// 第4部 第2章 第2幕 B班（ふつうの 魔物 6・城の門番 フランケボルト・夜の伯爵 ドラキュロン）
+import { MONSTERS_C13B, C13B_MINIONS } from '../public/js/shared/data/monsters-c13b.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -123,8 +125,10 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     'c13b_castle_1', 'c13b_castle_2', 'c13b_castle_3', 'c13b_castle_4', 'c13b_castle_top', 'c13b_cliff', 'c13b_field', 'c13b_town', 'c13b_village'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
     // 第4部 第2章 第1幕 B班
-    'c13a_snack', 'c13a_grincho']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A)]);
+    'c13a_snack', 'c13a_grincho',
+    // 第4部 第2章 第2幕 B班
+    'c13b_franken', 'c13b_dracul']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B)]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -287,7 +291,7 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
     delete MONSTERS[sp];
   }
   // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');

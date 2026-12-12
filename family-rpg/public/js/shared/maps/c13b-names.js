@@ -54,7 +54,7 @@ export const C13B_GRANNY = 'ともしびばあさん';
 export const C13B_DAWN_NAME = '朝日のかけら';
 
 // 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す）
-export const C13B_BOSS_MON = { franken: 'c13b_franken', dracul: 'c13b_dracul' };
+export const C13B_BOSS_MON = { franken: 'c13b_franken', dracul: 'c13b_dracul', hide: 'c13b_dracul_hide' };
 
 // ───── だいじな 物（場面 6。data/items-c13b-key.js）─────
 export const C13B_PROMISE_ITEM = 'promise_light';

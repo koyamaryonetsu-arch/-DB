@@ -172,6 +172,8 @@ import { C12C_SFX } from './battle-c12c.js';
 import { C12D_SFX } from './battle-c12d.js';
 // 第4部 第2章 第1幕: 魔物・3きょうだい・グリンチョの 音（battle-c13a.js）
 import { C13A_SFX } from './battle-c13a.js';
+// 第4部 第2章 第2幕: 魔物・フランケボルト・ドラキュロンの 音・こうもりの むれに なった 本体の え（battle-c13b.js）
+import { C13B_SFX, c13bBurrowArt } from './battle-c13b.js';
 // 第5章 Step 8 の 影の城の 魔物と 3人の まぼろし（音。battle-phantom.js）
 import { PHANTOM_SFX } from './battle-phantom.js';
 // 第2部 第6章 Step 1・2 の 魔物と サンドクロック・ギアドン（音・前ぶれの バナーは 自分で。battle-ch6.js）
@@ -375,6 +377,7 @@ const ANIM_SFX = {
   ...C12C_SFX,
   ...C12D_SFX,
   ...C13A_SFX,
+  ...C13B_SFX,
 };
 // 第66回 C班の 技の 音（render/battlefx-r66c.js）
 Object.assign(ANIM_SFX, R66C_SFX);
@@ -1335,10 +1338,10 @@ export class BattleScene {
   }
 
   itemMenu() {
-    const bag = this.game.me.items.filter((e) => ITEMS[e.id]?.battle);
     const a = this.myActor;
-    // 月の鏡・そうびしている 魔神のランプ（battle-ch4.js）
+    // 月の鏡・そうびしている 魔神のランプ・朝日のかけら（battle-ch4.js）
     const special = ch4ItemEntries(this, a);
+    const bag = this.game.me.items.filter((e) => ITEMS[e.id]?.battle && !special.some((x) => x.value === e.id));
     if (!bag.length && !special.length) {
       toast('戦いで使える道具がない');
       return this.openCommand();
@@ -2322,7 +2325,7 @@ export class BattleScene {
       // まぼろしの 分身が いる 戦いの 本物: 足もとに 小さな 影（battle-ch4.js）
       if (c.shade && c.alive) drawShade(x, m, base);
       // 砂に もぐっている（ねらえない）: すがたの かわりに 砂の 山（砂が もり上がると 大きく ゆれる。battle-ch4.js）
-      if (c.burrow && c.alive) {
+      if (c.burrow && c.alive && !c13bBurrowArt(c)) {
         drawBurrow(x, m, this.time, c.burrow === 2, base);
         x.globalAlpha = 1;
         continue;

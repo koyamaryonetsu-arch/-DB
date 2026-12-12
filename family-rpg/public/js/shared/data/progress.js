@@ -16,6 +16,8 @@ import { CH10_PROGRESS } from './story-c10.js';
 import { CH11_PROGRESS } from './story-c11.js';
 import { CH12_PROGRESS } from './story-c12.js';
 import { CH13_PROGRESS } from './story-c13.js';
+// 第125回 A班: 国が ふえた 時の 前の 国の 目標の 文（data/c13-kingdoms.js）
+import { kingdomsStaleObjective } from './c13-kingdoms.js';
 
 // ストーリーの じゅんばん。うしろから 見て、さいしょに 当てはまった ものが 今の 目標
 const PROGRESS = [
@@ -76,7 +78,8 @@ export function objectiveFromFlags(c) {
 // 目標が ない・今の 版に ない 文 なら、すすみぐあいから なおす（なおしたら true）
 export function repairObjective(c) {
   // 第6章: 前の 版の Step 2 の さいごの 文は、今の Step 4 の さいごの 文と おなじ（すすみぐあいで なおす。story-ch6b.js）
-  if (c.objective && KNOWN_OBJECTIVES.has(c.objective) && !ch6StaleObjective(c)) return false;
+  // 第125回 A班: 第4部 第2章の「四つの王国をめぐろう（…）」が 今の 国の 表と ちがう 時も なおす
+  if (c.objective && KNOWN_OBJECTIVES.has(c.objective) && !ch6StaleObjective(c) && !kingdomsStaleObjective(c)) return false;
   c.objective = objectiveFromFlags(c);
   return true;
 }

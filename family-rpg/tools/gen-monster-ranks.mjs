@@ -60,11 +60,13 @@ import { ENCOUNTERS_C12C } from '../public/js/shared/data/encounters-c12c.js';
 import { ENCOUNTERS_C12D } from '../public/js/shared/data/encounters-c12d.js';
 // 第4部 第2章 第1幕 B班（ハーベスタへの 道・大食料庫・森の 洞窟）
 import { ENCOUNTERS_C13A } from '../public/js/shared/data/encounters-c13a.js';
+// 第4部 第2章 第2幕 B班（暗い 道・よいやみ村の まわり・古い 城）
+import { ENCOUNTERS_C13B } from '../public/js/shared/data/encounters-c13b.js';
 import { MONSTER_FRIENDS, JOIN_TIERS, joinTier, RANKS } from '../public/js/shared/data/companions.js';
 // 第120回 Z班: 第4部 第1章の 出現表（第4部 第1章 第1幕 B班が ENCOUNTERS_C12A を 足した）
 export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12C, ENCOUNTERS_C12D];
 // 第4部 第2章 第1幕 B班: 第4部 第2章の 出現表（四つの王国。幕を 足す ときは ここに 足す）
-export const PART4_C2_TABLES = [ENCOUNTERS_C13A];
+export const PART4_C2_TABLES = [ENCOUNTERS_C13A, ENCOUNTERS_C13B];
 
 // 章の まとまり（どの 章の 出現表か。テストの「どの 章にも F〜C」にも 使う）
 const CHAPTER_SRC = [

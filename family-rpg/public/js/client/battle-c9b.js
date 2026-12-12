@@ -39,6 +39,8 @@ import { c12cSprite, c12cDraw, c12cPresent } from './battle-c12c.js';
 import { c12dSprite, c12dDraw, c12dPresent } from './battle-c12d.js';
 // 第4部 第2章 第1幕: 3きょうだい・グリンチョ（battle-c13a.js。C13A_SCREEN_ANIMS・C13A_ALLY_FX・C13A_SFX は client/battle-ch4・battle.js）
 import { c13aSprite, c13aDraw, c13aPresent } from './battle-c13a.js';
+// 第4部 第2章 第2幕: フランケボルト・ドラキュロン・こうもり（battle-c13b.js。C13B_SCREEN_ANIMS・C13B_ALLY_FX・C13B_SFX は client/battle-ch4・battle.js）
+import { c13bSprite, c13bDraw, c13bPresent, c13bNoteDawn } from './battle-c13b.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -143,6 +145,9 @@ export function c9bSprite(c, frame) {
   // 第4部 第1章 第3幕: あわの 中の 人・止まった バブルボーイ・ワイダムマシンの 色・カプセル（battle-c12c.js）
   // 第4部 第1章 第4幕: 湖に 口を 近づけた・ねむった ガブリュウ（battle-c12d.js）
   // 第4部 第2章 第1幕: ごちそうを 抱えあげた・すわりこんだ グリンチョ（battle-c13a.js）
+  // 第4部 第2章 第2幕: かみなりを ためた・しびれた・すわりこんだ フランケボルト／マントを 広げた・こうもりの むれ・ふらふら・顔を かくした ドラキュロン（battle-c13b.js）
+  const d13b = c13bSprite(c, frame);
+  if (d13b) return d13b;
   const d13a = c13aSprite(c, frame);
   if (d13a) return d13a;
   const d12d = c12dSprite(c, frame);
@@ -224,6 +229,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c12dDraw(scene, x, m, c, px, py, w, h, base);
   // 第4部 第2章 第1幕: パンに 手を のばした 子・ごちそうを 抱えあげた グリンチョの しるし（battle-c13a.js）
   c13aDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第2章 第2幕: かみなりを ためた フランケボルト・こうもり・ふらふらの ドラキュロンの しるし（battle-c13b.js）
+  c13bDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -331,6 +338,9 @@ export function c9bPresent(scene, ev) {
   c12dPresent(scene, ev);
   // 第4部 第2章 第1幕（battle-c13a.js）
   c13aPresent(scene, ev);
+  // 第4部 第2章 第2幕（battle-c13b.js）
+  c13bNoteDawn(scene, ev);
+  c13bPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────

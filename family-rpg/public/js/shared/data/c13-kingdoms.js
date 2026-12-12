@@ -36,3 +36,11 @@ export function kingdomsProgress(list = C13_KINGDOMS) {
 }
 // 出る かもしれない 目標の 文 ぜんぶ
 export const kingdomsTexts = (list = C13_KINGDOMS) => [...new Set(kingdomsProgress(list).map((p) => p[1]))];
+
+// 第125回 A班: 前の 版の 国の 目標の 文（国が ふえた・クリアした のに 前の「残り：…」や「続きは…」の まま）を なおす しるし
+//   目標が「四つの王国をめぐろう（…）」の 形で、今の フラグの 文と ちがう 時（progress.js の repairObjective が なおす）
+export function kingdomsStaleObjective(c, list = C13_KINGDOMS) {
+  const o = c?.objective;
+  if (!o || !o.startsWith(C13_GO_HEAD) || !c.flags?.[C13_ACT0] || !anyKingdomOpen(list)) return false;
+  return o !== kingdomsObjective((f) => !!c.flags?.[f], list);
+}
