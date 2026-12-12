@@ -173,7 +173,7 @@ function buildTown() {
   // 場面 6 の あと: 魔女が 城に 来て いる（空の 見回りの 相談）
   m.npcs.push(npc('c13c_witch_town', C13C_BOSS, [P.king.x + 2.5, P.king.y + 3], C13C_BOSS_ART.witch, 'c13c_witch_town', { dir: 'left', show: AFTER }));
   m.roofs = P.roofs.map(([x, y, w, h, color]) => ({ x, y, w, h, color }));
-  m.actions.push({ x: P.mill.x, y: P.mill.y + 1, script: 'c13c_bigmill' }, { x: P.mill.x + 1, y: P.mill.y + 1, script: 'c13c_bigmill' });
+  m.actions.push({ x: P.mill.x, y: P.mill.y, script: 'c13c_bigmill' });
   for (const q of cells13c(rows, 'm')) m.actions.push({ x: q.x, y: q.y, script: 'c13c_mill_town' });
   // 場面 0〜1（南の 門から 入って すぐ）・場面 2（王の 前）・場面 6（塔の あと 切れた 時の つづき）
   trig(m, 'c13c_start_event', P.scene, { all: [C13C_ACT0], not: [C13C.start] });
