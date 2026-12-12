@@ -30,6 +30,8 @@ import { playC12bFx } from './battlefx-c12b.js';
 import { playC12cFx } from './battlefx-c12c.js';
 // 第4部 第1章 第4幕（battlefx-c12d.js）
 import { playC12dFx } from './battlefx-c12d.js';
+// 第4部 第2章 第1幕（battlefx-c13a.js）
+import { playC13aFx } from './battlefx-c13a.js';
 
 const CRYSTAL = ['#c8f4ff', '#7ad8f0', '#ffffff'];
 const MOSS = ['#8aff9a', '#c8ffb0', '#4a9a4a'];
@@ -148,6 +150,6 @@ export function playC9bFx(fx, anim, targets, element, opts = {}, W = 256, H = 14
     default:
       void CRYSTAL;
       // 第3部 第1章 第3幕（battlefx-c9c.js）
-      return playC9cFx(fx, anim, targets, element, opts, W, H) || playC9dFx(fx, anim, targets, element, opts, W, H) || playC10aFx(fx, anim, targets, element, opts, W, H) || playC10bFx(fx, anim, targets, element, opts, W, H) || playC10cFx(fx, anim, targets, element, opts, W, H) || playC10dFx(fx, anim, targets, element, opts, W, H) || playC11aFx(fx, anim, targets, element, opts, W, H) || playC11bFx(fx, anim, targets, element, opts, W, H) || playC11cFx(fx, anim, targets, element, opts, W, H) || playC11dFx(fx, anim, targets, element, opts, W, H) || playC12aFx(fx, anim, targets, element, opts, W, H) || playC12bFx(fx, anim, targets, element, opts, W, H) || playC12cFx(fx, anim, targets, element, opts, W, H) || playC12dFx(fx, anim, targets, element, opts, W, H);
+      return playC9cFx(fx, anim, targets, element, opts, W, H) || playC9dFx(fx, anim, targets, element, opts, W, H) || playC10aFx(fx, anim, targets, element, opts, W, H) || playC10bFx(fx, anim, targets, element, opts, W, H) || playC10cFx(fx, anim, targets, element, opts, W, H) || playC10dFx(fx, anim, targets, element, opts, W, H) || playC11aFx(fx, anim, targets, element, opts, W, H) || playC11bFx(fx, anim, targets, element, opts, W, H) || playC11cFx(fx, anim, targets, element, opts, W, H) || playC11dFx(fx, anim, targets, element, opts, W, H) || playC12aFx(fx, anim, targets, element, opts, W, H) || playC12bFx(fx, anim, targets, element, opts, W, H) || playC12cFx(fx, anim, targets, element, opts, W, H) || playC12dFx(fx, anim, targets, element, opts, W, H) || playC13aFx(fx, anim, targets, element, opts, W, H);
   }
 }

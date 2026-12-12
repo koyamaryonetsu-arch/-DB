@@ -30,7 +30,8 @@ export const ERA_FIELD = [
 
 // 第3部（第3部 第1章〜第3章）の 魔物（id が c9a_・c10r_・c11d_ … で はじまる）
 //   第4部 第1章 第1幕 B班: 第4部の ボス（c12a_ …）も 同じく 新しい 物さしで 1体ずつ 合わせた ので 入れる（ボス戦は 倍率を かけない）
-export const isPart3 = (sp) => /^c(9|1[012])[a-z]/.test(sp || '');
+//   第4部 第2章 第1幕 B班: 第4部 第2章の ボス（c13a_ …）も 同じ
+export const isPart3 = (sp) => /^c(9|1[0123])[a-z]/.test(sp || '');
 
 function lerp(table, lv) {
   if (lv <= table[0][0]) return { atk: table[0][1], hp: table[0][2] };
