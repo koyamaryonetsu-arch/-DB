@@ -1,6 +1,6 @@
 // 第107回: 呪文・技の 上の タブと ひらめき技の 色分けの CSS（第119回 R6: 覚えた技の 見方 2つの タブは なくした）
 //   （css/style.css は ほかの 人も かえるので、ここで 入れる。よみこんだ ときに 1回だけ。docs/plan-r107-grid.md）
-import { HIRA_CSS } from './hira-view.js?v=0be2d07988a7';
+import { HIRA_CSS } from './hira-view.js?v=41d75ba4891a';
 
 const CSS = `
 .skills-view .sk-head > .tabs .btn { white-space: nowrap; }

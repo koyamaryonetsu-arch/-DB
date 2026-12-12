@@ -13,19 +13,22 @@
 //   → 前の 文「第3部　クリア！　おめでとう！…」は story-c11.js が 表から ぬく（progress.js の repairObjective が すすみぐあいから なおす）
 //   → 仲間の ひとこと（C12_START_TALK）・行き先（C12_START_TARGETS … 港長ガモン）も 新しい 文の 物に なる
 // story-c11.js から 読まれるので、story.js・story-c9*.js・story-c10*.js・story-c11.js を import しない こと（maps の フラグと story-c11d.js の 文だけ）
-import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=0be2d07988a7';
-import { C11D_OBJ } from './story-c11d.js?v=0be2d07988a7';
+import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=41d75ba4891a';
+import { C11D_OBJ } from './story-c11d.js?v=41d75ba4891a';
 // 第120回 A班: 第1幕「流れついた手紙」（story-c12a.js）
-import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=0be2d07988a7';
+import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=41d75ba4891a';
 // 第121回 A班: 第2幕「大うずの帯」（story-c12b.js。maps/c12b-flags.js の PART4_C12B_OPEN が false の 間は 何も かわらない）
-import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=0be2d07988a7';
-import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=0be2d07988a7';
+import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=41d75ba4891a';
+import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=41d75ba4891a';
 // 第122回 A班: 第3幕「水をためる国」（story-c12c.js。maps/c12c-flags.js の PART4_C12C_OPEN が false の 間は 何も かわらない）
-import { PART4_C12C_OPEN, C12C_LINE } from '../maps/c12c-flags.js?v=0be2d07988a7';
-import { applyCh12c, c12cTitleSteps, CH12C_PROGRESS, CH12C_OBJECTIVE_TARGETS, CH12C_OBJECTIVE_TALK, C12C_OBJ } from './story-c12c.js?v=0be2d07988a7';
+import { PART4_C12C_OPEN, C12C_LINE } from '../maps/c12c-flags.js?v=41d75ba4891a';
+import { applyCh12c, c12cTitleSteps, CH12C_PROGRESS, CH12C_OBJECTIVE_TARGETS, CH12C_OBJECTIVE_TALK, C12C_OBJ } from './story-c12c.js?v=41d75ba4891a';
 // 第123回 A班: 第4幕「みなもとの約束」（story-c12d.js。maps/c12d-flags.js の PART4_C12D_OPEN が false の 間は 何も かわらない）
-import { PART4_C12D_OPEN, C12D_LINE } from '../maps/c12d-flags.js?v=0be2d07988a7';
-import { applyCh12d, c12dTitleSteps, CH12D_PROGRESS, CH12D_OBJECTIVE_TARGETS, CH12D_OBJECTIVE_TALK, C12D_OBJ } from './story-c12d.js?v=0be2d07988a7';
+import { PART4_C12D_OPEN, C12D_LINE } from '../maps/c12d-flags.js?v=41d75ba4891a';
+import { applyCh12d, c12dTitleSteps, CH12D_PROGRESS, CH12D_OBJECTIVE_TARGETS, CH12D_OBJECTIVE_TALK, C12D_OBJ } from './story-c12d.js?v=41d75ba4891a';
+// 第124回 A班: 第2章「四つの王国」の 国の 幕（data/c13-kingdoms.js。maps/c13-flags.js の 国の 表で どれかが 開いて いると、第1章 クリアの 文が かわる）
+import { anyKingdomOpen, kingdomsObjective } from './c13-kingdoms.js?v=41d75ba4891a';
+import { C13_KINGDOMS } from '../maps/c13-flags.js?v=41d75ba4891a';
 
 // ───── 第4部 第1章の 一本の 線（STORY_STEPS の c11_act4 の うしろ）─────
 // 材料 3つ（すきな じゅん）と 中ボスは 線に 入れない。第2幕からは うしろに 足す（CH12_STEPS.push(...)）
@@ -75,17 +78,23 @@ export const c12bAct2Objective = (open12c = PART4_C12C_OPEN) => (open12c ? C12C_
 // open12d … 第4幕が 開いて いるか（maps/c12d-flags.js の PART4_C12D_OPEN）。開くと 第3幕の さいごの 文
 //   「水の国の王に会いに行こう（続きはアップデートで！）」を 表から ぬき（repairObjective が なおす）、第4幕の 文を 足す
 export const c12cAct3Objective = (open12d = PART4_C12D_OPEN) => (open12d ? C12D_OBJ.go : C12C_OBJ.act3);
-export function ch12Tables(open = PART4_C12A_OPEN, open12b = PART4_C12B_OPEN, open12c = PART4_C12C_OPEN, open12d = PART4_C12D_OPEN) {
+// open13 … 第2章の 国の 幕が どれか 開いて いるか（第124回 A班。maps/c13-flags.js の C13_KINGDOMS）。開くと 第4幕の さいごの 文
+//   「四つの王国をめぐろう（続きはアップデートで！）」を 表から ぬき（repairObjective が なおす）、第2章の 文（data/story-c13.js）に まかせる
+//   （ためしに open13 を true に した 時は、まだ 閉じて いる 国も 開いた 形で 見る）
+export const c12dAct4Objective = (open13 = anyKingdomOpen()) => (open13
+  ? kingdomsObjective(() => false, anyKingdomOpen() ? C13_KINGDOMS : C13_KINGDOMS.map((k) => ({ ...k, open: true })))
+  : C12D_OBJ.act4);
+export function ch12Tables(open = PART4_C12A_OPEN, open12b = PART4_C12B_OPEN, open12c = PART4_C12C_OPEN, open12d = PART4_C12D_OPEN, open13 = anyKingdomOpen()) {
   if (!open) return { progress: [], targets: {}, talk: {} };
   const c = open12b && open12c;
   const d = c && open12d;
-  const olds = [open12b ? C12A_OBJ.act1 : null, c ? C12B_OBJ.act2 : null, d ? C12C_OBJ.act3 : null].filter(Boolean);
+  const olds = [open12b ? C12A_OBJ.act1 : null, c ? C12B_OBJ.act2 : null, d ? C12C_OBJ.act3 : null, d && open13 ? C12D_OBJ.act4 : null].filter(Boolean);
   const drop = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !olds.includes(k)));
   const keep = (list) => list.filter((p) => !olds.includes(p[1]));
   return {
-    progress: [[C12A_ACT0, C12_OBJ.start], ...keep(CH12A_PROGRESS), ...(open12b ? keep(CH12B_PROGRESS) : []), ...(c ? keep(CH12C_PROGRESS) : []), ...(d ? CH12D_PROGRESS : [])],
-    targets: { [C12_OBJ.start]: C12_START_TARGETS, ...drop(CH12A_OBJECTIVE_TARGETS), ...(open12b ? drop(CH12B_OBJECTIVE_TARGETS) : {}), ...(c ? drop(CH12C_OBJECTIVE_TARGETS) : {}), ...(d ? CH12D_OBJECTIVE_TARGETS : {}) },
-    talk: { [C12_OBJ.start]: C12_START_TALK, ...drop(CH12A_OBJECTIVE_TALK), ...(open12b ? drop(CH12B_OBJECTIVE_TALK) : {}), ...(c ? drop(CH12C_OBJECTIVE_TALK) : {}), ...(d ? CH12D_OBJECTIVE_TALK : {}) },
+    progress: [[C12A_ACT0, C12_OBJ.start], ...keep(CH12A_PROGRESS), ...(open12b ? keep(CH12B_PROGRESS) : []), ...(c ? keep(CH12C_PROGRESS) : []), ...(d ? keep(CH12D_PROGRESS) : [])],
+    targets: { [C12_OBJ.start]: C12_START_TARGETS, ...drop(CH12A_OBJECTIVE_TARGETS), ...(open12b ? drop(CH12B_OBJECTIVE_TARGETS) : {}), ...(c ? drop(CH12C_OBJECTIVE_TARGETS) : {}), ...(d ? drop(CH12D_OBJECTIVE_TARGETS) : {}) },
+    talk: { [C12_OBJ.start]: C12_START_TALK, ...drop(CH12A_OBJECTIVE_TALK), ...(open12b ? drop(CH12B_OBJECTIVE_TALK) : {}), ...(c ? drop(CH12C_OBJECTIVE_TALK) : {}), ...(d ? drop(CH12D_OBJECTIVE_TALK) : {}) },
   };
 }
 const TABLES = ch12Tables();
@@ -104,5 +113,5 @@ export function applyCh12(SCRIPTS, STORY_SCRIPTS) {
   // 第122回 A班: 第3幕（PART4_C12C_OPEN が false の 間は、港の 東の さくも 今の まま）
   applyCh12c(SCRIPTS, STORY_SCRIPTS, { title: c12cTitleSteps, open: PART4_C12C_OPEN, act3Obj: c12cAct3Objective() });
   // 第123回 A班: 第4幕（PART4_C12D_OPEN が false の 間は、都の 王も 今の まま）
-  applyCh12d(SCRIPTS, STORY_SCRIPTS, { title: c12dTitleSteps, open: PART4_C12D_OPEN });
+  applyCh12d(SCRIPTS, STORY_SCRIPTS, { title: c12dTitleSteps, open: PART4_C12D_OPEN, act4Obj: c12dAct4Objective() });
 }

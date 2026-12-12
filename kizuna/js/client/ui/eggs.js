@@ -3,10 +3,10 @@
 //   ・卵の 絵は 歩くと ひびが 入る（eggStage。0〜4）。ようすは ことばで（あと 何歩 かは 数で 出さない）
 //   ・あたためる 卵は 3こ まで。ほかは 卵の 預かり所（ここで あたためる・預ける を えらぶ）
 //   サーバーの しくみは shared/world/eggs.js、きまりは shared/data/eggs.js
-import { el, ListMenu, esc } from './dom.js?v=0be2d07988a7';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=0be2d07988a7';
-import { hash2 } from '../../shared/rng.js?v=0be2d07988a7';
-import { eggName, eggRarLabel, eggWords, eggStage, EGG_WARM_MAX } from '../../shared/data/eggs.js?v=0be2d07988a7';
+import { el, ListMenu, esc } from './dom.js?v=41d75ba4891a';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=41d75ba4891a';
+import { hash2 } from '../../shared/rng.js?v=41d75ba4891a';
+import { eggName, eggRarLabel, eggWords, eggStage, EGG_WARM_MAX } from '../../shared/data/eggs.js?v=41d75ba4891a';
 
 const CSS = `
 .egg-view { width: min(92vw, 400px); z-index: 5; background: var(--win-solid); align-items: center; gap: 0.4em; }

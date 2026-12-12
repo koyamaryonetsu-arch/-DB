@@ -3,10 +3,10 @@
 //   t12c_field … かれ川の 道（大陸の 西の かれた 谷。Lv131〜132）
 //   t12c_dam   … 大ダム（ダムの 中の 機械の 通路。Lv132〜133）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C12C_BUBBLEBOY, C12C_WAIDAM } from './monsters-c12c.js?v=0be2d07988a7';
-import { C12C_BATTLE_B as C12C_BATTLE, C12C_TABLE_B as C12C_TABLE, C12C_TRACKS_B as C12C_TRACKS, C12C_BG_B as C12C_BG } from '../maps/c12c-flags.js?v=0be2d07988a7';
+import { C12C_BUBBLEBOY, C12C_WAIDAM } from './monsters-c12c.js?v=41d75ba4891a';
+import { C12C_BATTLE_B as C12C_BATTLE, C12C_TABLE_B as C12C_TABLE, C12C_TRACKS_B as C12C_TRACKS, C12C_BG_B as C12C_BG } from '../maps/c12c-flags.js?v=41d75ba4891a';
 // 負けた 時の ヒントの 文（boss-hints-c12c.js が mergeBossHints を よぶ）
-import './boss-hints-c12c.js?v=0be2d07988a7';
+import './boss-hints-c12c.js?v=41d75ba4891a';
 
 export const ENCOUNTERS_C12C = {
   [C12C_TABLE.field]: [

@@ -10,19 +10,19 @@
 // ※ 守る こと（9-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C12D, C12D_ACT0, C12D_TRACKS, C12D_BATTLE, C12D_ACT_TITLE, C12_END_TITLE, C12D_NECKLACE } from '../maps/c12d-flags.js?v=0be2d07988a7';
+import { C12D, C12D_ACT0, C12D_TRACKS, C12D_BATTLE, C12D_ACT_TITLE, C12_END_TITLE, C12D_NECKLACE } from '../maps/c12d-flags.js?v=41d75ba4891a';
 import {
   C12D_MAP, C12D_MARK, C12D_DRAGON_SHORT, C12D_BOSS_MON, C12D_CAPITAL, C12D_FIELD, C12D_PROMISE_ITEM, C12D_MESSENGER,
-} from '../maps/c12d-names.js?v=0be2d07988a7';
-import { OLDROOM_POS12D, CASTLE_STAIRS12D, PLAZA12D, PLAZA_SPOT12D, PROMISE_STONE12D, FIELD_CAVE12D, MT_POS12D, LAKE_POS12D } from '../maps/c12d-rows.js?v=0be2d07988a7';
-import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=0be2d07988a7';
-import { C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_GRANNY } from '../maps/c12c-names.js?v=0be2d07988a7';
-import { C12A_GANG, C12A_GANG_NAMES } from '../maps/c12a-names.js?v=0be2d07988a7';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=0be2d07988a7';
-import { MONSTERS } from './monsters.js?v=0be2d07988a7';
-import { ITEMS } from './items.js?v=0be2d07988a7';
-import { addItem, ownsItem } from '../stats.js?v=0be2d07988a7';
-import { mergeBossHints } from './boss-hints.js?v=0be2d07988a7';
+} from '../maps/c12d-names.js?v=41d75ba4891a';
+import { OLDROOM_POS12D, CASTLE_STAIRS12D, PLAZA12D, PLAZA_SPOT12D, PROMISE_STONE12D, FIELD_CAVE12D, MT_POS12D, LAKE_POS12D } from '../maps/c12d-rows.js?v=41d75ba4891a';
+import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=41d75ba4891a';
+import { C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_GRANNY } from '../maps/c12c-names.js?v=41d75ba4891a';
+import { C12A_GANG, C12A_GANG_NAMES } from '../maps/c12a-names.js?v=41d75ba4891a';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=41d75ba4891a';
+import { MONSTERS } from './monsters.js?v=41d75ba4891a';
+import { ITEMS } from './items.js?v=41d75ba4891a';
+import { addItem, ownsItem } from '../stats.js?v=41d75ba4891a';
+import { mergeBossHints } from './boss-hints.js?v=41d75ba4891a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -322,10 +322,12 @@ function promiseSteps() {
     ['bgm', C12D_TRACKS.end],
     ['chapter', C12D_TITLE.end, 'おめでとう！'],
     ...N('大陸には、まだ、三つの王国が、ある。\n旅は、続く…。'),
-    ['objective', C12D_OBJ.act4],
+    ['objective', act4Now],
     ['bgm', 'resume'],
   ];
 }
+// 第1章の さいごの 目標の 文（第2章の 国の 幕が 開くと「四つの王国をめぐろう（残り：…）」。data/story-c12.js の c12dAct4Objective）
+let act4Now = C12D_OBJ.act4;
 
 // ───── 人・しらべる 物 ─────
 const muralTalk = () => N('古い、かべ絵だ。\n青い湖から、大きな竜が、顔を出している。');
@@ -349,7 +351,9 @@ function kingTalk(open, old, title) {
 
 // ───── だいほん ─────
 //   open … 幕が 開いて いるか（maps/c12d-flags.js の PART4_C12D_OPEN）。false の 間は 都の 王も 今の まま
-export function c12dScripts(title, open, SCRIPTS0 = {}) {
+//   act4Obj … 第1章の さいごの 目標の 文（第124回 A班: 第2章の 国の 幕が 開くと かわる。data/story-c12.js）
+export function c12dScripts(title, open, SCRIPTS0 = {}, act4Obj = C12D_OBJ.act4) {
+  act4Now = act4Obj;
   const going = (x) => open && x.flag(C12D_ACT0);
   const out = {
     // 水の 都の 王（第3幕の 台本を つつむ）
@@ -425,10 +429,10 @@ export const CH12D_PROGRESS = [[C12D_ACT0, C12D_OBJ.go], ...['start', 'secret', 
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C12D_OPEN）
 const WRAPPED = ['c12c_king'];
 const OLD = new WeakMap();
-export function applyCh12d(SCRIPTS, STORY_SCRIPTS, { title = c12dTitleSteps, open = false } = {}) {
+export function applyCh12d(SCRIPTS, STORY_SCRIPTS, { title = c12dTitleSteps, open = false, act4Obj = C12D_OBJ.act4 } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
-  Object.assign(SCRIPTS, c12dScripts(title, open, OLD.get(SCRIPTS)));
+  Object.assign(SCRIPTS, c12dScripts(title, open, OLD.get(SCRIPTS), act4Obj));
   for (const id of CH12D_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 

@@ -20,8 +20,8 @@
 //   5. 床: その ゲストの minLevel・きまった 装備・倍率 1 の 力は 下回らない（床は てんじょうより 先。ゲストは いつも 助けに なる）
 //   ・装備は いつも minLevel で 作った ときの もの（def.gear と、ない 所は その レベルの ふつうの 装備）。職業・技・見た目は かえない
 //   ・同じ 入力なら 同じ 結果（乱数を 使わない）。サーバーと ひとりモードは どちらも world/battles.js の makeBattle を 通る
-import { computeStats, baseStats } from './stats.js?v=0be2d07988a7';
-import { makeNpcSupportChar } from './world/party.js?v=0be2d07988a7';
+import { computeStats, baseStats } from './stats.js?v=41d75ba4891a';
+import { makeNpcSupportChar } from './world/party.js?v=41d75ba4891a';
 
 export const GUEST_RATIO = 0.94;
 export const GUEST_BAND = [0.90, 0.97];
@@ -35,7 +35,9 @@ export const GUEST_LV_SPAN = 8;
 // 第104回 B班: 第3部 第3章 第4幕の 強さ（Lv124〜126）に 合わせて 124 → 126（docs/plan-part3-c11d.md の 20-5。今 いる ゲストは かわらない）
 // 第120回 Z班: 第4部 第1章 第1幕の 強さ（Lv127〜129。ボス Lv129）に 合わせて 126 → 129（docs/plan-part4.md の 6-0。のちの 幕で 上げる。
 //   スピカは ゲストの まま〈戦いの わくを 使わない 星の子〉。今 いる ゲストは どれも 上限が 120 より 下なので かわらない）
-export const GUEST_MAX_LEVEL = 129;
+// 第124回 A班: 第4部 第2章（すきな じゅんの 国。食べ物の国 Lv137〜139）に 合わせて 129 → 139（docs/plan-part4.md の 10・11。
+//   明かりの国・風の国の 幕で また 上げる。今 いる ゲストは どれも 上限が 120 より 下なので かわらない）
+export const GUEST_MAX_LEVEL = 139;
 
 // そのままの 戦う 力（computeStats の 形か、戦いの 中の 人〈atk・dfn・mag・healPow・agi・maxHp〉）
 export function fightPower(st) {

@@ -205,6 +205,13 @@ export const TRACK_NAMES = {
   c12_gabryu: '湖のぬしの目覚め',
   c12_promise: '分け合う水',
   c12_ch1_end: '旅は続く',
+  // 第4部 F班: 第4部 第2章 第1幕（audio-c13a.js。ボス・中ボスの 名前・この あとの 話は 出さない）
+  c13_title: '王国めぐりの朝',
+  c13_harvest: '実りのまつり',
+  c13_store: 'たるとつぼの地下ぐら',
+  c13_nibble: 'ぱくぱくもぐもぐ',
+  c13_grincho: 'ごちそうどろぼう',
+  c13_feast: 'みんなのごちそう',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
