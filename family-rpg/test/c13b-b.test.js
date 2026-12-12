@@ -348,14 +348,14 @@ test('ドラキュロン: 間に あわないと こうもりが 集まって �
   assert.match(lines(ev2), /ひとつに集まっていく|一つに集まっていく/);
 });
 
-test('朝日のかけら: こうもりの 間だけ 使える・すぐ 本体に もどして ふらつかせる・光の ダメージ・しばらく 化けない・1つの 戦いで 1回・使うと なくなる', () => {
-  const bag = new Map();
-  const hooks = { hasItem: (c, id) => (bag.get(c.id)?.[id] || 0) > 0, consumeItem: (c, id) => { const m = bag.get(c.id); if (!m?.[id]) return false; m[id]--; return true; } };
+test('朝日のかけら（だいじな 物）: こうもりの 間だけ 使える・すぐ 本体に もどして ふらつかせる・光の ダメージ・しばらく 化けない・1つの 戦いで 1回・使っても 消えない', () => {
+  const keys = new Map();
+  const hooks = { hasKey: (c, id) => !!keys.get(c.id)?.includes(id) };
   const b = battle({ seed: 13, hooks });
   const st = b.c13b;
   const d = draculOf(b);
   const [a0, a1] = b.allies;
-  bag.set(a0.id, { [DAWN]: 1 });
+  keys.set(a0.id, [DAWN]);
   assert.equal(c13bItemCheck(b, a0, 'herb'), null, 'ほかの 道具は ふつう');
   assert.equal(c13bItemCheck(b, a0, DAWN).ok, false, 'こうもりで ない 時は 使えない');
   assert.equal(b.validate(a0, { type: 'item', id: DAWN }).ok, false);
@@ -365,7 +365,7 @@ test('朝日のかけら: こうもりの 間だけ 使える・すぐ 本体に
   assert.equal(b.validate(a0, { type: 'item', id: DAWN }).ok, true);
   const hp0 = d.hp;
   const ev = act(b, a0, { type: 'item', id: DAWN }, (e) => assert.equal(c13bUseItem(b, a0, { type: 'item', id: DAWN }, e), true));
-  assert.equal(bag.get(a0.id)[DAWN], 0, '使うと なくなる');
+  assert.deepEqual(keys.get(a0.id), [DAWN], '使っても 消えない');
   assert.ok(st.dawnUsed && st.dawns === 1 && ev.c13bDawn && ev.c13bBack?.how === 'dawn');
   assert.ok(!swarmOn(b) && !d.burrow && st.daze && batsUp(b).length === 0);
   assert.equal(hp0 - d.hp, Math.round(d.maxHp * c13bConf(C13B_DRACUL, b).swarm.dawnHit), '朝日の 光の ダメージ');
@@ -374,11 +374,14 @@ test('朝日のかけら: こうもりの 間だけ 使える・すぐ 本体に
   assert.ok(st.acts < 0, 'つぎの マントまで 長い');
   assert.ok(!b.killed.includes(C13B_SWARM));
   // 1つの 戦いで 1回
-  bag.get(a0.id)[DAWN] = 1;
   st.acts = 99;
   toBats(b);
   assert.equal(c13bItemCheck(b, a0, DAWN).ok, false, 'もう 使った');
-  assert.ok(ITEMS[DAWN].c13bDawn);
+  // つぎの 戦いでは また 使える
+  const b2 = battle({ seed: 14, hooks });
+  keys.set(b2.allies[0].id, [DAWN]);
+  toBats(b2);
+  assert.equal(c13bItemCheck(b2, b2.allies[0], DAWN).ok, true);
 });
 
 test('ドラキュロン: HP 1 に なると「まぶしい…」と マントで 顔を かくす（たおさない・勝ち）・顔を かくした え', () => {
@@ -536,17 +539,15 @@ test('1回の 攻撃は 上限の 中（物さしの 4人の いちばん 少な
 });
 
 // ───────────── 品 ─────────────
-test('ランプールの 店: ランク 17 の まま（ハーベスタと 同じ ならび。新しい 装備は 作らない）・朝日のかけら（使うと なくなる 道具・戦いだけ・売れない）・伯爵の黒いマント地（鍛冶屋の 効果の わく）', () => {
+test('ランプールの 店: ランク 17 の まま（ハーベスタと 同じ ならび。新しい 装備は 作らない）・朝日のかけら（A班の だいじな 物）・伯爵の黒いマント地（鍛冶屋の 効果の わく）', () => {
   assert.deepEqual(C13B_TOWN_ARMS, C13A_TOWN_ARMS);
   assert.deepEqual(C13B_TOWN_TOOLS, C13A_TOWN_TOOLS);
   assert.equal(C13B_SHOP_RANK, 17);
-  for (const it of Object.values(ITEMS_C13B)) assert.ok(['mat', 'use'].includes(it.type), '装備は 作らない');
+  for (const it of Object.values(ITEMS_C13B)) assert.equal(it.type, 'mat', '装備は 作らない');
   const dw = ITEMS[DAWN];
-  assert.ok(dw && dw === ITEMS_C13B[DAWN] && dw.type === 'use' && dw.battle && !dw.field && dw.type !== 'key', '使うと なくなる 道具');
+  assert.ok(dw && dw.type === 'key' && !ITEMS_C13B[DAWN], 'だいじな 物（A班の items-c13b-key.js）');
   assert.equal(dw.name, '朝日のかけら');
-  assert.ok(!dw.sell && !dw.price, '売れない・買えない');
-  assert.match(dw.desc, /夜の伯爵のまくをはらう/);
-  assert.ok(ITEM_KANA[DAWN] && PART3_LATE_ITEMS.has(DAWN));
+  assert.ok(ITEM_KANA[DAWN]);
   const cp = ITEMS[CAPE_CLOTH];
   assert.ok(cp && cp.type === 'mat' && cp.sell > 0 && ITEM_KANA[CAPE_CLOTH] && PART3_LATE_ITEMS.has(CAPE_CLOTH));
   assert.equal(cp.name, '伯爵の黒いマント地');
@@ -626,18 +627,18 @@ test('絵: フランケボルト（2倍の こまかさ・8コマ）・ドラキ
 });
 
 test('道具の 一覧: 朝日のかけらは 持って いる 人だけ・こうもりの 間は 光る（今だ！）・ほかの 時は うすい・使った あとは うすい', () => {
-  const scene = (items, enemies, used = false) => ({ game: { me: { items } }, enemies: () => enemies, dawnUsed13b: used });
+  const scene = (keyItems, enemies, used = false) => ({ game: { me: { keyItems, items: [] } }, enemies: () => enemies, dawnUsed13b: used });
   const batsE = [{ species: C13B_DRACUL, alive: true, bats13b: 1, c13bKind: 'dracul' }, { species: C13B_SWARM, alive: true, c13bKind: 'bat' }];
   const plain = [{ species: C13B_DRACUL, alive: true, c13bKind: 'dracul' }];
   assert.deepEqual(c13bItemEntries(scene([], batsE), {}), [], '持って いない');
-  const on = c13bItemEntries(scene([{ id: DAWN, n: 1 }], batsE), {});
+  const on = c13bItemEntries(scene([DAWN], batsE), {});
   assert.equal(on.length, 1);
   assert.ok(on[0].value === DAWN && !on[0].disabled && on[0].cls === 'k-dual' && /今だ/.test(on[0].html), '光る');
-  const off = c13bItemEntries(scene([{ id: DAWN, n: 1 }], plain), {});
+  const off = c13bItemEntries(scene([DAWN], plain), {});
   assert.ok(off[0].disabled, 'こうもりで ない 時は うすい');
-  assert.ok(c13bItemEntries(scene([{ id: DAWN, n: 1 }], batsE, true), {})[0].disabled, '使った あと');
+  assert.ok(c13bItemEntries(scene([DAWN], batsE, true), {})[0].disabled, '使った あと');
   // client/battle-ch4.js の 道具の はじめに 入る
-  const sc = { ...scene([{ id: DAWN, n: 1 }], batsE), mirror: null };
+  const sc = { ...scene([DAWN], batsE), mirror: null };
   assert.ok(ch4ItemEntries(sc, {}).some((x) => x.value === DAWN));
 });
 

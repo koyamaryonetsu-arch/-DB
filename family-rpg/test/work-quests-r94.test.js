@@ -72,7 +72,7 @@ async function rewarded(c, qd, talk, again) {
 // ───── しくみ ─────
 test('しくみ: 2つの 新しい たのまれごと（最後の 2系統）・地下の川の 岸だけ（墓場には 置かない）・42 は c9_act3・43 は c9_act4 の あとだけ・フラグは 1つに 2こ', () => {
   assert.equal(WORK10_QUESTS.length, 2);
-  assert.equal(FAMILY_QUESTS.length, 58); // 第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 61); // 第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58・第125回: 59〜61 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(41, 43), WORK10_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(38, 41), WORK9_QUESTS);
   assert.deepEqual(WORK10_QUESTS.map((x) => x.roots), [['samurai_kid'], ['musabetsu_student']]);
@@ -288,7 +288,7 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
 test('お仕事いらい板: c9_act3 の 前は 41まい（7ページ）・あとは 42まい（7ページ）・c9_act4 の あとは 43まい（8ページ。8ページ目は 43 の 1まい）。張り紙を 読んで 受けると 地図に しるし', async () => {
   const at = (L) => ({ flag: (k) => L.includes(k) });
   assert.deepEqual([BEFORE3, OPEN3, BEFORE4, OPEN4].map((L) => [boardList(at(L)).length, boardPages(at(L))]), [[41, 7], [42, 7], [42, 7], [43, 8]]);
-  assert.equal(boardPages(), 10); // 第121回: 49まいで 9ページ・第123回: 55まいで 10ページ
+  assert.equal(boardPages(), 11); // 第121回: 49まいで 9ページ・第123回: 55まいで 10ページ・第125回: 61まいで 11ページ
   assert.deepEqual(boardList(at(OPEN3)).slice(36).map((x) => x.id), [...FAMILY_QUESTS.slice(36, 41).map((x) => x.id), 'namazu']);
   const { bot, c } = await setup(945, { flags: OPEN4 });
   const qd = W.gong;

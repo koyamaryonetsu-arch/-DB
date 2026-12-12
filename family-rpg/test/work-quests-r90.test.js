@@ -63,7 +63,7 @@ async function rewarded(c, qd, talk) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（新しい 流れの 職業）・今の 時代の 場所（A班の c9a_* には 置かない）・c9_starfall の あとだけ', () => {
   assert.equal(WORK8_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 58); // 第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 61); // 第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58・第125回: 59〜61 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(35, 38), WORK8_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(32, 35), WORK7_QUESTS);
   assert.deepEqual(WORK8_QUESTS.map((x) => x.roots), [['elem_teacher'], ['enjutsushi'], ['fishing_doshi']]);
@@ -291,7 +291,7 @@ test('お仕事いらい板: c9_starfall の 前は 35まい（6ページ）・�
   assert.equal(boardPages(before), 6);
   assert.equal(boardList(after).length, 38);
   assert.equal(boardPages(after), 7);
-  assert.equal(boardPages(), 10); // 第92回: 41まいでも 7ページ・第94回: 43まいで 8ページ・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ・第123回: 55まいで 10ページ
+  assert.equal(boardPages(), 11); // 第92回: 41まいでも 7ページ・第94回: 43まいで 8ページ・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ・第123回: 55まいで 10ページ・第125回: 61まいで 11ページ
   const { bot, c } = await setup(904, { flags: OPEN });
   const qd = W.road;
   const map = npcAnywhere(qd.npc).map;

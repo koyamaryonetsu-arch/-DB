@@ -263,6 +263,11 @@ function makeBattle(world, sessions, party, enemies, opts) {
         const m = actor.controller && world.sessions.get(actor.controller);
         return m ? itemCount(m.char, id) > 0 : false;
       },
+      // 第4部 第2章 第2幕 B班: だいじな 物を 持って いるか（朝日のかけら。battle-c13b.js）
+      hasKey: (actor, id) => {
+        const m = actor.controller && world.sessions.get(actor.controller);
+        return !!m?.char?.keyItems?.includes(id);
+      },
       consumeItem: (actor, id) => {
         const m = actor.controller && world.sessions.get(actor.controller);
         if (!m) return false;

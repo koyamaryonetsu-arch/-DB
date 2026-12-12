@@ -126,7 +126,7 @@ export const MONSTERS_C13B = {
   // ── 古い 城（伯爵の 城。Lv141）──
   // さびたよろい: 古城のよろいの 色がえ（古い さびた 茶色）
   c13b_armor: {
-    name: 'さびたよろい', lv: 141, hp: 5100, mp: 120, str: 790, def: 600, agi: 210, mag: 300, exp: 12560, gold: 4240,
+    name: 'さびたよろい', lv: 140, hp: 5100, mp: 120, str: 790, def: 600, agi: 210, mag: 300, exp: 12560, gold: 4240,
     race: 'material', size: 'm', hit: 'slash', region: 7,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.3 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm13b_ar_slash' }, { w: 1, id: 'm13b_ar_guard', cond: 'notRecent:m13b_ar_guard' }, { w: 2, id: 'attack' }],

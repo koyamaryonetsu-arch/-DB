@@ -124,7 +124,8 @@ export function c13bPresent(scene, ev) {
 }
 
 // ───────────── 道具の 一覧（client/battle-ch4.js の ch4ItemEntries から）─────────────
-// 朝日のかけらを 持って いる 人: こうもりの 間は 光る（「今だ！」）・ほかの 時は うすく（えらべない）。持って いなければ 出さない
+// 朝日のかけら（だいじな 物 … game.me.keyItems）を 持って いる 人: こうもりの 間は 光る（「今だ！」）・ほかの 時は うすく（えらべない）。
+//   持って いなければ 出さない。使っても 消えない（1つの 戦いで 1回）
 export const DAWN_ID = DAWN;
 export function dawnNow(scene) {
   const en = scene?.enemies?.() || [];
@@ -132,7 +133,7 @@ export function dawnNow(scene) {
 }
 export function c13bItemEntries(scene, a) {
   void a;
-  const have = (scene?.game?.me?.items || []).find((e) => e.id === DAWN && e.n > 0);
+  const have = (scene?.game?.me?.keyItems || []).includes(DAWN);
   if (!have || !ITEMS[DAWN]) return [];
   const nm = ITEMS[DAWN].name;
   if (scene.dawnUsed13b) return [{ label: nm, right: '使った', value: DAWN, disabled: true }];
@@ -145,7 +146,7 @@ export function c13bItemPick(scene, id) {
   scene.send({ type: 'item', id });
   return true;
 }
-export const DAWN_INFO = '朝日の光を閉じ込めたかけら。夜の伯爵が、こうもりの群れに化けた時に使うと、すぐ元の体にもどして、ふらつかせる。\n1つの戦いで1回だけ。使うとなくなる。';
+export const DAWN_INFO = '朝日の光を閉じ込めたかけら。夜の伯爵のまくをはらう。\n伯爵がこうもりの群れに化けた時に使うと、すぐ元の体にもどして、ふらつかせる。1つの戦いで1回だけ（使ってもなくならない）。';
 // 使った ことを おぼえる（client/battle-c9b.js の c9bPresent から。1つの 戦いで 1回）
 export function c13bNoteDawn(scene, ev) {
   if (ev?.c13bDawn) scene.dawnUsed13b = true;

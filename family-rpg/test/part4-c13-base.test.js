@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { C13_KINGDOMS, C13_STARTS, C13_CHAPTER, C13_TITLE_TEXT, C13_ACT0, C13_TRACKS, C13_GUEST_MAX } from '../public/js/shared/maps/c13-flags.js';
 import { PART4_C13A_OPEN, C13A, C13A_LINE, C13A_TRACK_IDS, C13_CHAPTER_TITLE, C13A_ACT_TITLE } from '../public/js/shared/maps/c13a-flags.js';
+import { PART4_C13B_OPEN, C13B } from '../public/js/shared/maps/c13b-flags.js';
 import { C12D } from '../public/js/shared/maps/c12d-flags.js';
 import { C13_WAIT_OBJ, kingdomsObjective, kingdomsProgress, kingdomsTexts, openKingdoms, anyKingdomOpen } from '../public/js/shared/data/c13-kingdoms.js';
 import { CH13_STEPS, ch13Tables, CH13_PROGRESS } from '../public/js/shared/data/story-c13.js';
@@ -24,7 +25,8 @@ const UPTO = (f) => STORY_STEPS.slice(0, STORY_STEPS.indexOf(f) + 1);
 const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
 const OLD = '四つの王国をめぐろう（続きはアップデートで！）';
 const LEFT = '四つの王国をめぐろう（残り：食べ物の国）';
-const OPEN_LIST = C13_KINGDOMS.map((k) => ({ ...k, open: true }));
+// 第125回 A班: 国の 表に 明かりの国が 入った ので、食べ物の国 だけの 開いた 形で ためす（明かりの国は test/c13b-a.test.js）
+const OPEN_LIST = C13_KINGDOMS.filter((k) => k.key === 'c13a').map((k) => ({ ...k, open: true }));
 const lastOf = (progress, c) => { for (let i = progress.length - 1; i >= 0; i--) { const [k, t] = progress[i]; if (typeof k === 'function' ? k(c) : c.flags?.[k]) return t; } return null; };
 
 test('名前の 約束: 第2章 ＝ c13・始まりは 第1章 クリア・国の 表（すきな じゅん）・一本の 線には 入れない', () => {
@@ -35,9 +37,11 @@ test('名前の 約束: 第2章 ＝ c13・始まりは 第1章 クリア・国�
   assert.equal(C13_ACT0, C12D.act4);
   assert.equal(C13_ACT0, 'c12_act4');
   assert.deepEqual(C13_KINGDOMS.map(({ n, key, name, start, clear }) => ({ n, key, name, start, clear })),
-    [{ n: 1, key: 'c13a', name: '食べ物の国', start: 'c13a_start', clear: 'c13_act1' }], '明かりの国・風の国は 幕が できたら 足す');
+    [{ n: 1, key: 'c13a', name: '食べ物の国', start: 'c13a_start', clear: 'c13_act1' }, { n: 2, key: 'c13b', name: '明かりの国', start: 'c13b_start', clear: 'c13_act2' }],
+    '明かりの国（第125回 A班）は 足した・風の国は 幕が できたら 足す');
   assert.equal(C13_KINGDOMS[0].open, PART4_C13A_OPEN);
-  assert.deepEqual(C13_STARTS, [C13A.start]);
+  assert.equal(C13_KINGDOMS[1].open, PART4_C13B_OPEN);
+  assert.deepEqual(C13_STARTS, [C13A.start, C13B.start]);
   assert.deepEqual(CH13_STEPS, [], 'すきな じゅんの 国は 一本の 線に 入れない');
   assert.equal(STORY_STEPS.at(-1), 'c12_act4');
   for (const f of C13A_LINE) assert.ok(!STORY_STEPS.includes(f), f);
@@ -107,7 +111,7 @@ test('しおり: 第2章は「第4部 第2章」（中の 番号 13）。すき�
   const ch13 = CHAPTERS.find((C) => C.n === 13);
   assert.ok(ch13 && ch13.part === 4 && ch13.anyOrder && ch13.title === '四つの王国');
   assert.deepEqual(ch13.start, C13_STARTS);
-  assert.deepEqual(ch13.acts, [{ n: 1, start: 'c13a_start', title: '食べ物の国', seen: 'c13a_start', clear: 'c13_act1' }]);
+  assert.deepEqual(ch13.acts, [{ n: 1, start: 'c13a_start', title: '食べ物の国', seen: 'c13a_start', clear: 'c13_act1' }, { n: 2, start: 'c13b_start', title: '明かりの国', seen: 'c13b_start', clear: 'c13_act2' }]);
   // 第1章 クリア（まだ 国に 行って いない）
   const c0 = storyPlace({ flags: flagsOf(...UPTO('c12_act4')) });
   assert.ok(c0.label === '第4部 第1章' && c0.chapterClear, c0.label);

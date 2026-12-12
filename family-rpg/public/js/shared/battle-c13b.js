@@ -429,11 +429,13 @@ function suck(b, c, eff, ev) {
 }
 
 // ───────────── 道具（battle-ch4.js の ch4ItemCheck・ch4UseItem から）─────────────
-// 朝日のかけら: こうもりの 間だけ 使える（1つの 戦いで 1回）。ほかの 道具なら null / false
+// 朝日のかけら（だいじな 物。A班の 先回りクエスト）: こうもりの 間だけ 使える（1つの 戦いで 1回。使っても 消えない）。ほかの 道具なら null / false
+//   持って いるか … b.hooks.hasKey（world/battles.js。その 人の だいじな 物）。hooks が ない 戦い（はかる 道具）は 持って いる ことに する
+export const hasDawn = (b, c) => (b.hooks?.hasKey ? !!b.hooks.hasKey(c, DAWN) : true);
 export function c13bItemCheck(b, c, id) {
   if (id !== DAWN) return null;
   if (!dawnReady(b)) return { ok: false, reason: b.c13b?.dawnUsed ? 'この戦いでは、もう使った' : '今は使えない' };
-  if (b.hooks?.hasItem && !b.hooks.hasItem(c, id)) return { ok: false, reason: '持っていない' };
+  if (!hasDawn(b, c)) return { ok: false, reason: '持っていない' };
   return { ok: true };
 }
 export function c13bUseItem(b, c, cmd, ev) {
@@ -445,7 +447,7 @@ export function c13bUseItem(b, c, cmd, ev) {
     ev.lines.push('しかし、何も起こらなかった！');
     return true;
   }
-  if (b.hooks?.consumeItem && !b.hooks.consumeItem(c, DAWN)) {
+  if (!hasDawn(b, c)) {
     ev.lines.push('しかし道具が見つからなかった！');
     return true;
   }

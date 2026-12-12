@@ -18,6 +18,9 @@ import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js';
 import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js';
 import { C13_WAIT_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText } from './c13-kingdoms.js';
 import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js';
+// 第125回 A班: 第2幕「明かりの国」
+import { PART4_C13B_OPEN } from '../maps/c13b-flags.js';
+import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js';
 
 // ───── 第2章の 一本の 線（STORY_STEPS の c12_act4 の うしろ）。すきな じゅんの 国は 入れない ─────
 export const CH13_STEPS = [];
@@ -25,6 +28,7 @@ export const CH13_STEPS = [];
 // ───── 国ごとの 表（C13_KINGDOMS と 同じ key）─────
 const KINGDOM_TABLES = {
   c13a: { progress: CH13A_PROGRESS, targets: CH13A_OBJECTIVE_TARGETS, talk: CH13A_OBJECTIVE_TALK, go: CH13A_GO_TARGETS },
+  c13b: { progress: CH13B_PROGRESS, targets: CH13B_OBJECTIVE_TARGETS, talk: CH13B_OBJECTIVE_TALK, go: CH13B_GO_TARGETS },
 };
 
 // 国の 目標の 文の ひとこと（どれも 9字 いじょう）
@@ -73,6 +77,8 @@ export const CH13_OBJECTIVE_TALK = TABLES.talk;
 export function applyCh13(SCRIPTS, STORY_SCRIPTS) {
   // 第124回 A班: 第1幕「食べ物の国」（PART4_C13A_OPEN が false の 間は、ハーベスタに 着いても 始まらない）
   applyCh13a(SCRIPTS, STORY_SCRIPTS, { title: c13aTitleSteps, open: PART4_C13A_OPEN, act1Obj: (has) => kingdomsObjective(has) });
+  // 第125回 A班: 第2幕「明かりの国」（PART4_C13B_OPEN が false の 間は、ランプールに 着いても 始まらない）
+  applyCh13b(SCRIPTS, STORY_SCRIPTS, { title: c13bTitleSteps, open: PART4_C13B_OPEN, act2Obj: (has) => kingdomsObjective(has) });
 }
 
 export { C13_WAIT_OBJ, C13_ACT0, C13A };

@@ -6,9 +6,9 @@
 //   C13B_TOWN_ARMS  … 武具屋の ならび
 //   C13B_TOWN_TOOLS … 道具屋の ならび
 //   店の 足し方は 第1幕と おなじ: 新しい 町の 店なら はじめから items: [...C13B_TOWN_ARMS]（A班。町の データ）
-// ・先回りの 品 朝日のかけら（c13b_dawn）… A班の 先回りクエストで わたす。だいじな 物では ない（使うと なくなる 道具。売れない）。
-//   夜の伯爵の 戦いで こうもりの むれに なった 時だけ 使える（すぐ 本体に もどして、ふらつかせる。1つの 戦いで 1回）。
-//   戦いの 道具の 一覧では、使える 時に 光る（client/battle-c13b.js）。フィールドでは 使えない
+// ・先回りの 品 朝日のかけら（c13b_dawn）… A班の 先回りクエストで わたす だいじな 物（data/items-c13b-key.js。A班の 形に 合わせた）。
+//   夜の伯爵の 戦いで こうもりの むれに なった 時だけ「道具」から 使える（すぐ 本体に もどして、ふらつかせる）。
+//   使っても 消えない。1つの 戦いで 1回（つぎの 戦いでも また 1回）。戦いの 道具の 一覧では、使える 時に 光る（client/battle-c13b.js）
 // ・この 幕の 宝箱（A班）: お金・素材・メダル だけ（装備は 入れない）
 // ・ボスの ごほうび（monsters-c13b.js の drops）: お金（魔物の gold）・素材（bonus）・小さな メダル（drops.medal。1人 1まい）
 //   新しい 素材 1つ: 伯爵の黒いマント地（c13b_cape。鍛冶屋の 効果の わく … 武器 HPを すいとる ／ 防具 闇に強い。1こ で 入れられる・値 +1）
@@ -23,15 +23,8 @@ export const C13B_TOWN_TOOLS = [...C13A_TOWN_TOOLS];
 // 店の ランク（A班の しるし。第1幕と 同じ）
 export const C13B_SHOP_RANK = 17;
 
-// ───── 先回りの 品（使うと なくなる 道具）─────
+// ───── 先回りの 品（だいじな 物。品の 中みは A班の items-c13b-key.js）─────
 export const DAWN = C13B_DAWN_B;
-const USE = {
-  [DAWN]: {
-    name: '朝日のかけら', type: 'use', battle: true, target: 'self', price: 0, sell: 0, c13bDawn: true,
-    effect: { type: 'c13bDawn' },
-    desc: '東の崖の上で拾った、朝日の光を閉じ込めたかけら。夜の伯爵のまくをはらう。\n（夜の伯爵との戦いで、こうもりの群れに化けた時に使える。使うとなくなる）',
-  },
-};
 
 // ───── 素材（ボスの ごほうび。forge-fx.js の 効果の わくに つなぐ … addFxMaterials）─────
 export const CAPE_CLOTH = 'c13b_cape';
@@ -41,10 +34,9 @@ const MATS = {
 // 鍛冶屋の 効果（武器 … HPを すいとる・防具 … 闇に強い）。めずらしい ので 1こ で 入れられて 値が 1 上がる
 export const C13B_FX_MATS = { [CAPE_CLOTH]: { weapon: 'drain', armor: 'res_dark', plus: 1, n: 1 } };
 
-export const ITEMS_C13B = { ...USE, ...MATS };
+export const ITEMS_C13B = { ...MATS };
 
 // 読みがな（あいうえお順の ならびかえ）
 export const C13B_ITEM_KANA = {
-  [DAWN]: 'あさひのかけら',
   [CAPE_CLOTH]: 'はくしゃくのくろいまんとじ',
 };
