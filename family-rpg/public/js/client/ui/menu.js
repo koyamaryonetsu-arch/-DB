@@ -93,6 +93,9 @@ import { newsView } from './news.js';
 import { openSoundTest } from './soundtest.js';
 // 第50回 N4: 困っている人（ui/subquest-hints.js）
 import { askSection, askView } from './subquest-hints.js';
+// より道 2.0: 出会い・手配書の クエストの 画面（受けている・見つけた・おわった・やめる。ui/quests-v2.js）
+import { qvSection, qvView } from './quests-v2.js';
+import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js';
 import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js';
 import { hasUnreadNews } from '../../shared/data/news.js';
 import { vehicleMenuView } from './vehicles.js';
@@ -544,7 +547,9 @@ export class FieldMenu {
         return openWorldMap(g);
       // 第50回 N4: 困っている人を 1人ずつ（地図に しるし）。いない ときは 右の 見本の まま
       case 'quest':
-        if (availableSubQuests(g.me).length) this.openView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }));
+        if (availableSubQuests(g.me).length) this.openView(() => qvView(this, () => this.pushView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }))) || askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }));
+        // より道 2.0: 受けている クエストを やめる（ui/quests-v2.js。困っている人が いる 時は その 下から 見られる）
+        else if (qvHasList(g.me)) this.openView(() => qvView(this) || el('div', { class: 'muted', text: '今は、寄り道のクエストはない。' }));
         return undefined;
       case 'quit':
         this.menu.blur();
@@ -2486,7 +2491,8 @@ export class FieldMenu {
     if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図のピンクのしるし）` }));
     // たのまれごと（報告する 人は 地図に 水色・報告できる ときは みどり）
     const f = (k) => !!c.flags[k];
-    const active = subQuests(c);
+    // より道 2.0 の 物（qv・先回りの 品）は 下の べつの まとまり（ui/quests-v2.js）
+    const active = subQuests(c).filter((q) => !q.qv && !QV_PREP_NAMES.has(q.name));
     const done = [['q_mike_done', '迷子のねこミケ'], ['q_jelly_done', 'コックの特製ゼリー'], ['q_wolf_done', 'ウルフ退治'], ['q_bottle_done', 'びんの手紙']].filter(([k]) => f(k));
     done.push(...labDoneQuests(c).map((n) => [null, n]));
     box.append(el('h3', { style: { marginTop: '0.6em' }, text: 'たのまれごと' }));
@@ -2495,6 +2501,9 @@ export class FieldMenu {
       box.append(el('div', { class: 'kv' }, el('span', {}, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name), el('span', { class: q.ready ? 'good' : 'muted', text: q.text })));
     }
     for (const [, n] of done) box.append(el('div', { class: 'kv' }, el('span', { class: 'muted', text: n }), el('span', { class: 'good', text: 'クリア！' })));
+    // より道 2.0: 受けている・見つけた（あとで）・おわった（ui/quests-v2.js）
+    const qv = qvSection(this.game);
+    if (qv) box.append(qv);
     // 第50回 N4: 困っている人（まだ 受けていない たのまれごと）
     box.append(askSection(this.game));
     // 第38回 B: 職業の試練（client/ui/job-trials.js）

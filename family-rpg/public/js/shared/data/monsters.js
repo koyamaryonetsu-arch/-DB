@@ -72,6 +72,8 @@ import { MONSTERS_C12C, addC12cHidden } from './monsters-c12c.js';
 import { MONSTERS_C12D, addC12dHidden } from './monsters-c12d.js';
 // 第4部 第2章 第1幕「食べ物の国」（B班。monsters-c13a.js）
 import { MONSTERS_C13A, addC13aHidden } from './monsters-c13a.js';
+// より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
+import { addQvHidden } from './qv-monsters.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -380,6 +382,8 @@ addC12dHidden(MONSTERS);
 // 第4部 第2章 第1幕「食べ物の国」の 魔物・つまみぐい 3きょうだい・みどりの グリンチョ（monsters-c13a.js）
 Object.assign(MONSTERS, MONSTERS_C13A);
 addC13aHidden(MONSTERS);
+// より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
+addQvHidden(MONSTERS);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

@@ -75,6 +75,8 @@ import { gachaAction } from './gacha-r88.js';
 import { c9dCallMenu } from './c9d-steps.js';
 // 第94回 A班: 溶岩から にげて いる 間は ルーラも 使えない（world/c10a-steps.js）
 import { runningHere10a } from './c10a-steps.js';
+// より道 2.0: クエストの 画面の「やめる」（world/quests-v2.js）
+import { qvMenu } from './quests-v2.js';
 
 export function openService(world, s, kind, arg) {
   switch (kind) {
@@ -763,6 +765,9 @@ export function menuAction(world, s, msg) {
       }
       return;
     }
+    // より道 2.0: クエストの 画面で「やめる」（world/quests-v2.js）
+    case 'qv':
+      return qvMenu(world, s, msg, reply);
     // 第50回 N4: 困っている人を 知らせた（told）・クエストの 画面で 見た（seen）。返事の 知らせ・音は なし
     case 'subAsk': {
       if (markAsks(c, msg.kind, msg.ids)) {

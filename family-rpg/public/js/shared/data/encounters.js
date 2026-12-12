@@ -9,6 +9,8 @@ import { ENCOUNTERS_CH4, FIXED_CH4, ZONE_BG_CH4, NIGHT_ZONES_CH4 } from './encou
 import { ENCOUNTERS_TEMPLE, FIXED_TEMPLE, ZONE_BG_TEMPLE } from './encounters-temple.js';
 import { ENCOUNTERS_LAB, FIXED_LAB, ZONE_BG_LAB } from './encounters-lab.js';
 import { FIXED_FAMILY } from './encounters-family.js';
+// より道 2.0: 手配の 魔物・出会いクエストの 戦い（qv-encounters.js）
+import { FIXED_QV } from './qv-encounters.js';
 import { ENCOUNTERS_CH5, FIXED_CH5, ZONE_BG_CH5 } from './encounters-ch5.js';
 import { ENCOUNTERS_KUMOI, FIXED_KUMOI, ZONE_BG_KUMOI } from './encounters-kumoi.js';
 import { ENCOUNTERS_HOSHIYOMI, FIXED_HOSHIYOMI, ZONE_BG_HOSHIYOMI } from './encounters-hoshiyomi.js';
@@ -159,6 +161,8 @@ Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_LAB);
 Object.assign(FIXED_ENCOUNTERS, FIXED_LAB);
 // 第39回 C・第41回: お仕事いらい板の たのまれごとの 軽い 戦い（encounters-family.js）
 Object.assign(FIXED_ENCOUNTERS, FIXED_FAMILY);
+// より道 2.0（qv-encounters.js）
+Object.assign(FIXED_ENCOUNTERS, FIXED_QV);
 Object.assign(ZONE_BG, ZONE_BG_LAB);
 // 第5章 Step 2「星の塔」（encounters-ch5.js）
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_CH5);

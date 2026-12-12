@@ -9,6 +9,8 @@ import { addRareArt } from './rare-art.js';
 import { addCh3Art } from './ch3-art.js';
 import { addCh4Art } from './ch4-art.js';
 import { addFamilyArt } from './family-art.js';
+// より道 2.0: 手配書の 板・雪の やま（qv-art.js）
+import { addQvArt } from './qv-art.js';
 import { addR23Art } from './r23-art.js';
 import { addCh5Art } from './ch5-tower-art.js';
 import { addKumoiArt } from './ch5-kumoi-mon-art.js';
@@ -859,6 +861,8 @@ addFinalArt(MONSTER_ART);
 addPhantomArt(MONSTER_ART);
 // 第39回 C・第41回: お仕事いらい板の たのまれごとの 物（劇場の 設備・かねの 台・カラス・ステージ など。family-art.js・work-art.js）
 addFamilyArt(MONSTER_ART);
+// より道 2.0（攻めの クエスト）の 物（qv-art.js）
+addQvArt(MONSTER_ART);
 addPastArt(MONSTER_ART);
 addRoadArt(MONSTER_ART);
 addTokeiArt(MONSTER_ART);
