@@ -16,16 +16,16 @@
 //   （battle-ch6.js の AUTO_GUARD。ほかの ボスと おなじ。b.c6Naive … しない 人）
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: 大うずしお・大合唱の 前に 身を 守る（b.c6NoGuard … しない）／
 //   ウツボは HP の 多い ほうを ねらって 2ひきを いっしょに へらす（b.c7NoSplit … しない）／声が 貝に 入ったら 貝を こわす（b.c7NoShell … しない）
-import { MONSTERS } from './data/monsters.js?v=cafde037309e';
-import { ABILITIES } from './data/abilities.js?v=cafde037309e';
-import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './data/monsters-c7.js?v=cafde037309e';
-import { BUFF_ACTS } from './buff-acts.js?v=cafde037309e';
+import { MONSTERS } from './data/monsters.js?v=acfaed37b046';
+import { ABILITIES } from './data/abilities.js?v=acfaed37b046';
+import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './data/monsters-c7.js?v=acfaed37b046';
+import { BUFF_ACTS } from './buff-acts.js?v=acfaed37b046';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=cafde037309e';
-import { canUse } from './ai.js?v=cafde037309e';
-import { AUTO_GUARD } from './battle-ch6.js?v=cafde037309e';
+import { atbRate } from './battle.js?v=acfaed37b046';
+import { canUse } from './ai.js?v=acfaed37b046';
+import { AUTO_GUARD } from './battle-ch6.js?v=acfaed37b046';
 // 第2部 第7章 第2幕: ジョリーホック号（しおの満ち引き）・ホック船長（板わたり）。battle-c7s.js
-import { setupC7s, c7sTurnStart, c7sEffect, c7sPlan, c7sPub, c7sDamage, c7sKill } from './battle-c7s.js?v=cafde037309e';
+import { setupC7s, c7sTurnStart, c7sEffect, c7sPlan, c7sPub, c7sDamage, c7sKill } from './battle-c7s.js?v=acfaed37b046';
 
 export { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL };
 export const SWIRL = 'm7g_swirl';

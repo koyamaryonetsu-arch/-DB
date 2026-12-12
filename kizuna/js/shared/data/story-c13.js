@@ -15,16 +15,16 @@
 // ★ 明かりの国・風の国の 幕を 足す 時: maps/c13-flags.js の C13_KINGDOMS に 1行・下の KINGDOM_TABLES に 1行・applyCh13 に 1行
 //   （第126回 A班: 風の国で 3つ そろった。3つ とも クリアの 目標は data/c13-kingdoms.js の C13_ALL_OBJ）
 // story-c12.js から 読まれないので、story.js・story-c12*.js を import しない こと
-import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=cafde037309e';
-import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=cafde037309e';
-import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=cafde037309e';
-import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=cafde037309e';
+import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=acfaed37b046';
+import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=acfaed37b046';
+import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=acfaed37b046';
+import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=acfaed37b046';
 // 第125回 A班: 第2幕「明かりの国」
-import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=cafde037309e';
-import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=cafde037309e';
+import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=acfaed37b046';
+import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=acfaed37b046';
 // 第126回 A班: 第3幕「風の国」
-import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=cafde037309e';
-import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=cafde037309e';
+import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=acfaed37b046';
+import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=acfaed37b046';
 
 // ───── 第2章の 一本の 線（STORY_STEPS の c12_act4 の うしろ）。すきな じゅんの 国は 入れない ─────
 export const CH13_STEPS = [];

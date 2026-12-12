@@ -7,9 +7,9 @@
 //   58. 収穫まつりの、大かまど（魔法使いの 流れ。酒場の 仲間〈魔法使い〉でも できる）… 場面 0 の あと から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=cafde037309e';
-import { C13A } from './c13a-flags.js?v=cafde037309e';
-import { C13A_MAP } from './c13a-names.js?v=cafde037309e';
+import { npc } from './npc.js?v=acfaed37b046';
+import { C13A } from './c13a-flags.js?v=acfaed37b046';
+import { C13A_MAP } from './c13a-names.js?v=acfaed37b046';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ15_OPEN = { wfield: C13A.start, tally: C13A.king, oven: C13A.start };

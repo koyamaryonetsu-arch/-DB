@@ -1,35 +1,35 @@
 // キャラクターの つよさ計算・レベルアップ・転職
-import { gearFxStats } from './data/gear-fx.js?v=cafde037309e';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=cafde037309e';
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=cafde037309e';
-import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=cafde037309e';
-import { MONSTERS } from './data/monsters.js?v=cafde037309e';
-import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=cafde037309e';
-import { ougiLearn } from './data/abilities-ougi.js?v=cafde037309e';
+import { gearFxStats } from './data/gear-fx.js?v=acfaed37b046';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=acfaed37b046';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=acfaed37b046';
+import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=acfaed37b046';
+import { MONSTERS } from './data/monsters.js?v=acfaed37b046';
+import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=acfaed37b046';
+import { ougiLearn } from './data/abilities-ougi.js?v=acfaed37b046';
 // 第43回 A: 魔物の 育ち・ランクの 強さ（data/companions.js の rankIdx）
-import { rankIdx } from './data/companions.js?v=cafde037309e';
+import { rankIdx } from './data/companions.js?v=acfaed37b046';
 // 第44回（ポケモン P1）: レベルで 進化
-import { levelEvolveTo } from './data/companions.js?v=cafde037309e';
+import { levelEvolveTo } from './data/companions.js?v=acfaed37b046';
 // 第53回 D: 色ちがいの 仲間（char.color。data/variants.js・data/breed-mix.js）
-import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=cafde037309e';
-import { COLOR_STAT_RATE } from './data/breed-mix.js?v=cafde037309e';
-import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=cafde037309e';
-import { cleanLook } from './data/looks.js?v=cafde037309e';
-import { SKILL_UPS } from './data/skill-ups.js?v=cafde037309e';
-import { jobLabel } from './job-label.js?v=cafde037309e';
+import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=acfaed37b046';
+import { COLOR_STAT_RATE } from './data/breed-mix.js?v=acfaed37b046';
+import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=acfaed37b046';
+import { cleanLook } from './data/looks.js?v=acfaed37b046';
+import { SKILL_UPS } from './data/skill-ups.js?v=acfaed37b046';
+import { jobLabel } from './job-label.js?v=acfaed37b046';
 // 第50回 N3: 大事な物の すぐ使う ボタン（はじめて 手に 入れた ときに 自動で えらぶ）
-import { autoQuick } from './data/quick-item.js?v=cafde037309e';
+import { autoQuick } from './data/quick-item.js?v=acfaed37b046';
 // 第50回 D4: 上の 職業の 技ほど 消費MPが へる（skill-tier.js）
-import { tierMp } from './skill-tier.js?v=cafde037309e';
+import { tierMp } from './skill-tier.js?v=acfaed37b046';
 // 第38回 B: 超級職からの 職業レベルの 上限（職業の試練）と Lv11〜 の 強さ
-import { jobLevelCap } from './data/job-trials.js?v=cafde037309e';
+import { jobLevelCap } from './data/job-trials.js?v=acfaed37b046';
 // 第110回 P班: 職業レベルの ボーナス（技を 覚えない レベルアップで のびる 物に +1%。第112回: マスター前は その 職業の 時だけ・マスター後は いつでも。job-bonus.js）
-import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js?v=cafde037309e';
+import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js?v=acfaed37b046';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
-import { phantomCondsMet } from './data/phantom.js?v=cafde037309e';
+import { phantomCondsMet } from './data/phantom.js?v=acfaed37b046';
 // 第114回 A1班: お気に入りの 職業ごとの セット（転職で 切りかえ・上の 技で 入れかえ）
-import { favSwitchJob, favLearned, favRecommend, favStatMod } from './favorites.js?v=cafde037309e';
-import { skillStdPower } from './skill-sort.js?v=cafde037309e';
+import { favSwitchJob, favLearned, favRecommend, favStatMod } from './favorites.js?v=acfaed37b046';
+import { skillStdPower } from './skill-sort.js?v=acfaed37b046';
 
 // 長い 物語に なるので レベルは 180まで（第40回で 99 → 150・第111回 L班で 150 → 180。レベルで ふえる つよさは ひかえめ）
 //   魔物の 仲間の 上限（data/companions.js の monsterLevelCap の max）も この 数に 合わせる

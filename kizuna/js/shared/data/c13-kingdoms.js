@@ -7,7 +7,7 @@
 //   ★ 第4幕（話し合いの 場）を 足す 時は、C13_ALL_OBJ の かわりに 第4幕の はじまりの 目標を かえす ように なおす（kingdomsLeftText の 1か所）
 // 国の 表は maps/c13-flags.js の C13_KINGDOMS（明かりの国・風の国は そこに 1行 足すだけ）
 // maps の フラグだけを 読む（story-c12.js・story-c13.js・story-c13a.js の どこからでも 読める）
-import { C13_KINGDOMS, C13_ACT0, C13_KINGDOM_COUNT } from '../maps/c13-flags.js?v=cafde037309e';
+import { C13_KINGDOMS, C13_ACT0, C13_KINGDOM_COUNT } from '../maps/c13-flags.js?v=acfaed37b046';
 
 export const C13_GO_HEAD = '四つの王国をめぐろう';
 // 開いた 国を ぜんぶ クリアした（ほかの 国は まだ 作って いない）時の 文

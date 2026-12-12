@@ -1,13 +1,13 @@
 // 第4部 第2章 第3幕「風の国」の てきの くみあわせ（B: 戦い。encounters.js で まぜる）
-// 出現表の 名前は A（マップ）との 約束（docs/plan-part4.md の 13-1・13-3。B の かりの 置き場 data/c13c-names-b.js）
+// 出現表の 名前は A（マップ）との 約束（docs/plan-part4.md の 13-1・13-3。名前は A班の maps/c13c-flags.js。B の かりの 置き場は 第126回 A班が flags に うつして 消した）
 //   t13c_road    … 水の都から 風車の都 ウィンデルへの 西の 山道（風の ない 高原。Lv141）
 //   t13c_village … 都の 外の 粉ひき村の まわり（風の 止まった 畑。Lv142）
 //   t13c_tower   … 西の 荒れ野の たつまきの 塔（風の 吹きぬける 塔。Lv142〜143）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C13C_MONKEY, C13C_WITCH, C13C_MONKEY_N } from './monsters-c13c.js?v=cafde037309e';
-import { C13C_BATTLE_B as C13C_BATTLE, C13C_TABLE_B as C13C_TABLE, C13C_TRACKS_B as C13C_TRACKS, C13C_BG_B as C13C_BG } from './c13c-names-b.js?v=cafde037309e';
+import { C13C_MONKEY, C13C_WITCH, C13C_MONKEY_N } from './monsters-c13c.js?v=acfaed37b046';
+import { C13C_BATTLE_B as C13C_BATTLE, C13C_TABLE_B as C13C_TABLE, C13C_TRACKS_B as C13C_TRACKS, C13C_BG_B as C13C_BG } from '../maps/c13c-flags.js?v=acfaed37b046';
 // 負けた 時の ヒントの 文（boss-hints-c13c.js が mergeBossHints を よぶ）
-import './boss-hints-c13c.js?v=cafde037309e';
+import './boss-hints-c13c.js?v=acfaed37b046';
 
 export const ENCOUNTERS_C13C = {
   [C13C_TABLE.road]: [

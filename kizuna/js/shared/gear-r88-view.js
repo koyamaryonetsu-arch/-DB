@@ -1,15 +1,15 @@
 // 第88回: 作品を 思い出す 装備の せつめいの 文（装備の まど・くらべる まど・道具の せつめい。client/ui/info.js・equip-compare.js・menu.js）
 //   「作品の力：風の力+5（…）」「使う：…（1つの戦いで1回）」「そろい：七つの玉 3/7」
-import { ITEMS, baseItemId } from './data/items.js?v=cafde037309e';
-import { ABILITIES } from './data/abilities.js?v=cafde037309e';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=cafde037309e';
-import { WORKS } from './data/works.js?v=cafde037309e';
-import { GRADES } from './data/items-r88-kit.js?v=cafde037309e';
-import { REBIRTH } from './data/items-alchemy.js?v=cafde037309e';
-import { fxText, fxShort } from './data/gear-fx.js?v=cafde037309e';
-import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=cafde037309e';
+import { ITEMS, baseItemId } from './data/items.js?v=acfaed37b046';
+import { ABILITIES } from './data/abilities.js?v=acfaed37b046';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=acfaed37b046';
+import { WORKS } from './data/works.js?v=acfaed37b046';
+import { GRADES } from './data/items-r88-kit.js?v=acfaed37b046';
+import { REBIRTH } from './data/items-alchemy.js?v=acfaed37b046';
+import { fxText, fxShort } from './data/gear-fx.js?v=acfaed37b046';
+import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=acfaed37b046';
 // 第117回 G2班: 職業ごとの ★5 の 武器（作品の 品で ない 時。shared/job5-view.js）
-import { job5Short, job5Parts, job5DetailLines } from './job5-view.js?v=cafde037309e';
+import { job5Short, job5Parts, job5DetailLines } from './job5-view.js?v=acfaed37b046';
 
 const EL = { fire: '炎', ice: '氷', bolt: '雷', wind: '風', light: '光', dark: '闇' };
 const workIt = (id) => {

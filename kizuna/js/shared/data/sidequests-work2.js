@@ -14,11 +14,11 @@
 // 15. カモメ港の魔物サーカス（魔物使いの 系統）
 // 16. ハネノの町のお笑い大会（お笑い芸人の 系統）
 // 17. ドゥナのからくりゲーム（ゲーマーの 系統。ゲーム機の バグで いたずらゴブリンと 軽い 戦い）
-import { medalSteps } from './story-lab.js?v=cafde037309e';
-import { S, N, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=cafde037309e';
+import { medalSteps } from './story-lab.js?v=acfaed37b046';
+import { S, N, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=acfaed37b046';
 import {
   WQ2, WQ2_OPEN, WX_SIGNS, STUDY_KIDS, STUDY_LOOKS, STUDY_PLANS, ROCK_VOICES, CIRCUS_LOOKS, CIRCUS_CARE, OWARAI_VOICES, OWARAI_BOKE, GAME_VOICES, GAME_FIX,
-} from '../maps/work-quests2.js?v=cafde037309e';
+} from '../maps/work-quests2.js?v=acfaed37b046';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;

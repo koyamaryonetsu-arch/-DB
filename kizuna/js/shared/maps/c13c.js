@@ -5,25 +5,25 @@
 //   たつまきの 塔 c13c_tower_1〜4（レバーを 引くと 足場の 風が 止まる）・塔の 上 c13c_tower_top
 // ・新しい なぞの しくみは 入れない（宝箱・階段・フラグで 開く 門。レバーは「しらべると フラグ」だけ … gates）
 // ・今の マップに 足す 物: 水の 都の 南西の 門と 番兵（幕が 開いて いる 時、c12_act4 から）
-import { T } from '../tiles.js?v=cafde037309e';
-import { npc } from './npc.js?v=cafde037309e';
-import { parseRows16 } from './past.js?v=cafde037309e';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=cafde037309e';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=cafde037309e';
-import { swapMedalId } from '../data/chest-swap.js?v=cafde037309e';
-import { SEA_PLACES } from './ch2.js?v=cafde037309e';
-import { SHOPS } from '../data/shops.js?v=cafde037309e';
-import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from '../data/items-c13b.js?v=cafde037309e';
-import { attachWorkQuests17, WQ17 } from './work-quests17.js?v=cafde037309e';
-import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js?v=cafde037309e';
+import { T } from '../tiles.js?v=acfaed37b046';
+import { npc } from './npc.js?v=acfaed37b046';
+import { parseRows16 } from './past.js?v=acfaed37b046';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=acfaed37b046';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=acfaed37b046';
+import { swapMedalId } from '../data/chest-swap.js?v=acfaed37b046';
+import { SEA_PLACES } from './ch2.js?v=acfaed37b046';
+import { SHOPS } from '../data/shops.js?v=acfaed37b046';
+import { C13C_TOWN_ARMS, C13C_TOWN_TOOLS } from '../data/items-c13c.js?v=acfaed37b046';
+import { attachWorkQuests17, WQ17 } from './work-quests17.js?v=acfaed37b046';
+import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js?v=acfaed37b046';
 import {
   C13C_MAP, C13C_MAP_IDS, C13C_TOWER_MAPS, C13C_MARK, C13C_CAPITAL, C13C_KING, C13C_BOSS, C13C_MONKEYS, C13C_ELDER,
   C13C_TOWN_NAME, C13C_FIELD_NAME, C13C_VILLAGE_NAME, C13C_PEAK_NAME, C13C_WILDS_NAME, C13C_TOWER_NAME, C13C_TOP_NAME, C13C_BOOTS_NAME,
-} from './c13c-names.js?v=cafde037309e';
+} from './c13c-names.js?v=acfaed37b046';
 import {
   CAPITAL_WEST13C, CAPITAL_BACK13C, CAPITAL_GUARD13C, FIELD_ROWS13C, FIELD_POS13C, TOWN_BLOCK13C, VILLAGE_BLOCK13C, WILDS_BLOCK13C, PEAK_BLOCK13C,
   TOWN_ROWS13C, TOWN_POS13C, VILLAGE_ROWS13C, VILLAGE_POS13C, PEAK_ROWS13C, PEAK_POS13C, TOWER_ROWS13C, TOWER_POS13C, TOP_ROWS13C, TOP_POS13C,
-} from './c13c-rows.js?v=cafde037309e';
+} from './c13c-rows.js?v=acfaed37b046';
 
 export const CH13C_MAPS = [...C13C_MAP_IDS];
 // 水の 都の 南西の 門が 開く フラグ（幕が 閉じて いる 間は だれも 持たない c13c_start … 開かない）
@@ -145,13 +145,13 @@ function buildField() {
 
 // ───── 風車の都 ウィンデル ─────
 const TOWN_LEGEND = { Z: T.C13C_THRONE, p: T.PILLAR, k: T.BOOKSHELF, G: T.C13C_BIG_MILL, m: T.C13C_MILL_TURN, u: T.C13C_FLOUR, s: T.C13C_MILLSTONE };
-// 店（品ぞろえは B班。ランク 17 の まま … 今は 明かりの国の 店と 同じ 品。B班が items-c13c.js に ならびを 作ったら かえる）
+// 店（品ぞろえは B班の data/items-c13c.js。ランク 17 の まま … 明かりの国・水の 都と 同じ 品）
 export const C13C_SHOP = { arms: 'c13c_town_arms', tools: 'c13c_town_tools' };
 if (!SHOPS[C13C_SHOP.arms]) {
-  SHOPS[C13C_SHOP.arms] = { name: 'ウィンデルの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n風の都の、品ぞろえだよ。', items: [...C13B_TOWN_ARMS] };
+  SHOPS[C13C_SHOP.arms] = { name: 'ウィンデルの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n風の都の、品ぞろえだよ。', items: [...C13C_TOWN_ARMS] };
 }
 if (!SHOPS[C13C_SHOP.tools]) {
-  SHOPS[C13C_SHOP.tools] = { name: 'ウィンデルの道具屋', kind: 'item', keeper: '道具屋のおじさん', hello: 'いらっしゃい。\n旅の、備えは、ばっちりかい？', items: [...C13B_TOWN_TOOLS] };
+  SHOPS[C13C_SHOP.tools] = { name: 'ウィンデルの道具屋', kind: 'item', keeper: '道具屋のおじさん', hello: 'いらっしゃい。\n旅の、備えは、ばっちりかい？', items: [...C13C_TOWN_TOOLS] };
 }
 // 町の 人（[id, 名前, 絵]。だいほんは data/story-c13c.js の TFOLK と 同じ じゅん）
 export const TOWN_FOLK13C = [['c13c_tfolk1', '風車番のおじさん', 'oldman'], ['c13c_tfolk2', '町の子ども', 'boy'], ['c13c_tfolk3', '町のむすめ', 'girl'],
@@ -173,7 +173,7 @@ function buildTown() {
   // 場面 6 の あと: 魔女が 城に 来て いる（空の 見回りの 相談）
   m.npcs.push(npc('c13c_witch_town', C13C_BOSS, [P.king.x + 2.5, P.king.y + 3], C13C_BOSS_ART.witch, 'c13c_witch_town', { dir: 'left', show: AFTER }));
   m.roofs = P.roofs.map(([x, y, w, h, color]) => ({ x, y, w, h, color }));
-  m.actions.push({ x: P.mill.x, y: P.mill.y + 1, script: 'c13c_bigmill' }, { x: P.mill.x + 1, y: P.mill.y + 1, script: 'c13c_bigmill' });
+  m.actions.push({ x: P.mill.x, y: P.mill.y, script: 'c13c_bigmill' });
   for (const q of cells13c(rows, 'm')) m.actions.push({ x: q.x, y: q.y, script: 'c13c_mill_town' });
   // 場面 0〜1（南の 門から 入って すぐ）・場面 2（王の 前）・場面 6（塔の あと 切れた 時の つづき）
   trig(m, 'c13c_start_event', P.scene, { all: [C13C_ACT0], not: [C13C.start] });

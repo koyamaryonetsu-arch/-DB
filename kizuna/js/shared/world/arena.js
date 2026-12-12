@@ -7,23 +7,23 @@
 //   とちゅうで かけつけた 家族（battles.js の joinBattle）も、次の 戦いから 3連戦の なかまに 入る（adopt）
 // ・かけ試合（かけ試合の 係。ひとりずつ）: 4ひきの 魔物の トーナメント。本物の 戦いの しくみで 戦わせる（betDuel）。
 //   オッズは 強さ（data/arena.js の winChances）から。けっかは 短い 戦いの ようす（client/ui/arena.js の arenaBoutUI）で 見せる
-import { Battle } from '../battle.js?v=cafde037309e';
-import { decideMonster } from '../ai.js?v=cafde037309e';
-import { enemyFixedScale } from '../battle.js?v=cafde037309e';
-import { MONSTERS } from '../data/monsters.js?v=cafde037309e';
-import { ITEMS } from '../data/items.js?v=cafde037309e';
-import { addItem } from '../stats.js?v=cafde037309e';
-import { scaleEnemy } from '../data/treasure.js?v=cafde037309e';
-import { startFixedBattle } from './battles.js?v=cafde037309e';
-import { partyOf } from './party.js?v=cafde037309e';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=cafde037309e';
-import { ARENA_HOOKS } from '../data/story-arena.js?v=cafde037309e';
+import { Battle } from '../battle.js?v=acfaed37b046';
+import { decideMonster } from '../ai.js?v=acfaed37b046';
+import { enemyFixedScale } from '../battle.js?v=acfaed37b046';
+import { MONSTERS } from '../data/monsters.js?v=acfaed37b046';
+import { ITEMS } from '../data/items.js?v=acfaed37b046';
+import { addItem } from '../stats.js?v=acfaed37b046';
+import { scaleEnemy } from '../data/treasure.js?v=acfaed37b046';
+import { startFixedBattle } from './battles.js?v=acfaed37b046';
+import { partyOf } from './party.js?v=acfaed37b046';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=acfaed37b046';
+import { ARENA_HOOKS } from '../data/story-arena.js?v=acfaed37b046';
 import {
   ARENA_RANKS, ARENA_LEGEND_RANK, ARENA_POS, ARENA_MAP, rankInfo, rankLabel, rankOpen, rankCleared, visibleRanks, noteClear, nextRepeatMedal, firstMedalId,
   wallRows, arenaRecord, BET_LV, BET_POOL, BET_AMOUNTS, BET_PAIRS, ODDS_TRIES, duelRate, winChances, oddsOf, payout,
-} from '../data/arena.js?v=cafde037309e';
+} from '../data/arena.js?v=acfaed37b046';
 // 第45回: 竜王のしるしを もらえるか（data/companions-dqm.js）
-import { dqKeyDue } from '../data/companions-dqm.js?v=cafde037309e';
+import { dqKeyDue } from '../data/companions-dqm.js?v=acfaed37b046';
 
 const say = (who, text) => ['say', who, text];
 const CLERK = '闘技場の受付';

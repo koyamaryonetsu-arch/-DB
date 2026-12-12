@@ -1,9 +1,9 @@
 // フィールド（ミドリナ地方）を つくる
 // 毎回 おなじ形になるように、シード付きの ノイズで じめんを つくってから、
 // 村・町・ほこら を はめこむ。
-import { T, parseRows } from '../tiles.js?v=cafde037309e';
-import { fbm, hash2, makeRng } from '../rng.js?v=cafde037309e';
-import { VILLAGE_ROWS, TOWN_ROWS, SHRINE_ROWS } from './stamps.js?v=cafde037309e';
+import { T, parseRows } from '../tiles.js?v=acfaed37b046';
+import { fbm, hash2, makeRng } from '../rng.js?v=acfaed37b046';
+import { VILLAGE_ROWS, TOWN_ROWS, SHRINE_ROWS } from './stamps.js?v=acfaed37b046';
 
 export const OW_W = 168;
 export const OW_H = 128;

@@ -1012,7 +1012,7 @@ def(T.C13B_CLIFF_TOP, 'c13b_cliff_top', { mapColor: '#a88a7a' }); // 東の 崖�
 // 第4部 第2章 第3幕（第126回 A班）: 西の 山道・風車の都 ウィンデル・粉ひき村・山の 上の ほこら・たつまきの 塔・塔の 上
 def(T.C13C_MILL_STOP, 'c13c_mill_stop', { solid: true, mapColor: '#b89a6a' }); // 止まった 風車（風の ない 高原・村）
 def(T.C13C_MILL_TURN, 'c13c_mill_turn', { solid: true, anim: true, mapColor: '#d8c08a' }); // 回る 風車（都の 中・場面 6 の あとの 村）
-def(T.C13C_BIG_MILL, 'c13c_big_mill', { solid: true, anim: true, mapColor: '#e8d8a8' }); // 都の 大風車（2×2）
+def(T.C13C_BIG_MILL, 'c13c_big_mill', { solid: true, anim: true, mapColor: '#e8d8a8' }); // 都の 大風車（1マス。2.5D では 大きく たてる）
 def(T.C13C_FENCE, 'c13c_fence', { solid: true, mapColor: '#7a5a3a' }); // 荒れ野の さく（場面 3 の あと 開く）
 def(T.C13C_WILDS, 'c13c_wilds', { mapColor: '#b8a070' }); // 荒れ野の かわいた 地面（歩ける）
 def(T.C13C_TOWER_OUTER, 'c13c_tower_outer', { solid: true, mapColor: '#6a7a8a' }); // 外から 見た たつまきの 塔

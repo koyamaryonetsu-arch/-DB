@@ -54,7 +54,7 @@ export const C13C_ELDER = '風見じいさん';
 export const C13C_BOOTS_NAME = '金のくつ';
 
 // 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す。B班と 合わせる）
-export const C13C_BOSS_MON = { monkeys: 'c13c_monkey', witch: 'c13c_witch' };
+export const C13C_BOSS_MON = { monkeys: 'c13c_monkey', witch: 'c13c_witch', fall: 'c13c_witch_fall' };
 
 // ───── だいじな 物（場面 6。data/items-c13c-key.js）─────
 export const C13C_PROMISE_ITEM = 'promise_wind';

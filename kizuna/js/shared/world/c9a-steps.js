@@ -8,14 +8,14 @@
 // ・くらやみ虫（B班の 魔物。MONSTERS[種].darkOnly）は 光って いる マスに 入らない（map.symBlock。world/monsters.js から）
 // ・こけ玉（B班の 魔物。MONSTERS[種].mossGlow）に 勝つと、たおした 所の まわりの こけが 光る（world/battles.js から）
 // ・星の子の フィールドの 連れ（戦いの わくには 入らない）: c9_child の あと、リーダーの うしろを 歩く（world.js の followerLooks）
-import { MAPS } from '../maps/index.js?v=cafde037309e';
-import { MONSTERS } from '../data/monsters.js?v=cafde037309e';
-import { newLight, stepLight, glowMoss, doorOpen, packLit, litCells } from '../maps/c9a-light.js?v=cafde037309e';
-import { C9A, SPICA, SPICA_NAME } from '../maps/c9a-flags.js?v=cafde037309e';
-import { C9A_CAVE_IDS } from '../maps/c9a-cave.js?v=cafde037309e';
-import { partyOf } from './party.js?v=cafde037309e';
-import { setStoryFlag } from './scripts.js?v=cafde037309e';
-import { C9A_OBJ } from '../data/story-c9a.js?v=cafde037309e';
+import { MAPS } from '../maps/index.js?v=acfaed37b046';
+import { MONSTERS } from '../data/monsters.js?v=acfaed37b046';
+import { newLight, stepLight, glowMoss, doorOpen, packLit, litCells } from '../maps/c9a-light.js?v=acfaed37b046';
+import { C9A, SPICA, SPICA_NAME } from '../maps/c9a-flags.js?v=acfaed37b046';
+import { C9A_CAVE_IDS } from '../maps/c9a-cave.js?v=acfaed37b046';
+import { partyOf } from './party.js?v=acfaed37b046';
+import { setStoryFlag } from './scripts.js?v=acfaed37b046';
+import { C9A_OBJ } from '../data/story-c9a.js?v=acfaed37b046';
 
 const lights = (world) => world.c9aLight || (world.c9aLight = new Map());
 const partyKey = (world, s) => partyOf(world, s)?.id ?? `s:${s.id}`;

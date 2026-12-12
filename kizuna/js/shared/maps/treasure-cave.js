@@ -14,13 +14,13 @@
 //   1)〜3) の かわりに 形の 作り方（SHAPES）で へやと 道を ほる。4) から あとは どの 形も おなじ
 //   かくし部屋（ときどき。1つの 地図に 1つ）: かべの 中の 小べやに 宝箱。入り口は がれき（data/treasure.js の caveInfo の hiddenFloor）
 //   ひみつのダンジョン（maps/secret-floors.js）は earth の 洞窟の 形を 使う（前と まったく おなじ 形）
-import { T } from '../tiles.js?v=cafde037309e';
-import { makeRng, hash2 } from '../rng.js?v=cafde037309e';
-import { npc } from './npc.js?v=cafde037309e';
-import { MONSTERS } from '../data/monsters.js?v=cafde037309e';
+import { T } from '../tiles.js?v=acfaed37b046';
+import { makeRng, hash2 } from '../rng.js?v=acfaed37b046';
+import { npc } from './npc.js?v=acfaed37b046';
+import { MONSTERS } from '../data/monsters.js?v=acfaed37b046';
 import {
   parseFloorId, caveInfo, floorMapId, enemyLvOf, clearedFlag, chestPrefix, chestLoot, ensureEncounterTable, TM_THEMES, tmCavePow,
-} from '../data/treasure.js?v=cafde037309e';
+} from '../data/treasure.js?v=acfaed37b046';
 
 // 歩ける マス（第117回: 工場の レールも）
 const WALK = new Set([T.CAVE_FLOOR, T.RUBBLE, T.BOSS_FLOOR, T.STAIRS_UP, T.STAIRS_DOWN, T.RAIL]);

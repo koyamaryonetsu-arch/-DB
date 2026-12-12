@@ -11,18 +11,18 @@
 // ※ 守る こと（13-0・テストで 見る）:
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品・人物の 名前を 使わない。新しい なぞの しくみは 入れない。せりふは 1行 32字・2行 まで
-import { C13C, C13C_ACT0, C13C_TRACKS, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_BOSS_ART } from '../maps/c13c-flags.js?v=cafde037309e';
-import { C13A } from '../maps/c13a-flags.js?v=cafde037309e';
-import { C13B } from '../maps/c13b-flags.js?v=cafde037309e';
+import { C13C, C13C_ACT0, C13C_TRACKS, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_BOSS_ART } from '../maps/c13c-flags.js?v=acfaed37b046';
+import { C13A } from '../maps/c13a-flags.js?v=acfaed37b046';
+import { C13B } from '../maps/c13b-flags.js?v=acfaed37b046';
 import {
   C13C_MAP, C13C_MARK, C13C_KING, C13C_BOSS_SHORT, C13C_MONKEYS_SHORT, C13C_ELDER, C13C_BOSS_MON, C13C_CAPITAL, C13C_PROMISE_ITEM, C13C_BOOTS_NAME,
-} from '../maps/c13c-names.js?v=cafde037309e';
-import { CAPITAL_WEST13C, FIELD_POS13C, TOWN_POS13C, VILLAGE_POS13C, PEAK_POS13C, TOWER_POS13C, TOP_POS13C } from '../maps/c13c-rows.js?v=cafde037309e';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=cafde037309e';
-import { kingdomsObjective } from './c13-kingdoms.js?v=cafde037309e';
-import { MONSTERS } from './monsters.js?v=cafde037309e';
-import { mergeBossHints } from './boss-hints.js?v=cafde037309e';
-import { innSteps } from './inn.js?v=cafde037309e';
+} from '../maps/c13c-names.js?v=acfaed37b046';
+import { CAPITAL_WEST13C, FIELD_POS13C, TOWN_POS13C, VILLAGE_POS13C, PEAK_POS13C, TOWER_POS13C, TOP_POS13C } from '../maps/c13c-rows.js?v=acfaed37b046';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=acfaed37b046';
+import { kingdomsObjective } from './c13-kingdoms.js?v=acfaed37b046';
+import { MONSTERS } from './monsters.js?v=acfaed37b046';
+import { mergeBossHints } from './boss-hints.js?v=acfaed37b046';
+import { innSteps } from './inn.js?v=acfaed37b046';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -230,12 +230,12 @@ function monkeysScene(first) {
     ['battle', C13C_BATTLE.monkeys],
     ['showMon', null],
     ['bgm', null],
-    ...N('猿たちは、目を、回して、\nへなへなと、座りこんだ。'),
+    ...N('一ぴきだけ、目を回した猿が、\nとびらの前に、転がっている。'),
     ...S(MK, 'キキ…魔女さまは、ほうきで、\n空を、飛ぶのが、大好きなんだ。'),
     ...S(MK, 'でも、もう、ずっと、飛んでない。\n…塔の上で、空を、見てるだけ。'),
     ...S(SP, '…魔女さん、飛べないの？'),
     ['sfx', 'door'],
-    ...N('猿たちは、とびらを開けて、\nぱたぱたと、窓から、飛んでいった。'),
+    ...N('猿は、とびらを開けて、\nぱたぱたと、仲間を、追いかけていった。'),
     ['flag', C13C.monkeys], ['sync'],
     objStep(),
     ['look'],
@@ -266,8 +266,8 @@ function witchScene(first, act3Obj, x) {
     ['battle', C13C_BATTLE.witch],
     ['showMon', null],
     ['bgm', null],
-    ...N('ぽきり。\n魔女の、ほうきが、まっぷたつに、おれた。'),
-    ...N('魔女は、ひゅるるる…と、\n屋上に、落ちてきた。'),
+    ...showMon(C13C_BOSS_MON.fall),
+    ...N('魔女は、しりもちを、ついたまま…\nおれた、ほうきを、見つめている。'),
     ...S(WI, 'いたた…。\nわたしの、ほうきが…。'),
     ...S(SP, '…魔女さん。\n本当は、どうして、風を、ぬすんだの？'),
     ...S(WI, '…わたしはね、ほうきで、\n空を、飛ぶのが、大好きなんだ。'),
@@ -278,6 +278,7 @@ function witchScene(first, act3Obj, x) {
     ...S(NO, '…空を、飛びたかった、だけなのか。'),
     ...S(SP, 'じゃあ、王様に、話してみようよ！\nきっと、いい方法が、あるよ！'),
     ...S(WI, '…………。\n…ふん。いいよ。'),
+    ['showMon', null],
     ['flag', C13C.witch], ['sync'],
     ['look'],
     ['fade', 'out'], ['teleport', TOWN, TOWN_POS13C.kingSpot.x + 0.5, TOWN_POS13C.kingSpot.y + 0.5, 'up'], ['fade', 'in'],

@@ -7,11 +7,11 @@
 //     置いた 並びは サーバーに おくって 記録（menu の favorite・op: 'order'。メニューの お気に入りと 同じ）
 //   ・並び替えの 間も 技を 選ぶ 間（コマンドの まどが 出た まま）。ウェイトの 止まり方は 今の まま（家族の 戦いは 止まらない）
 //   ・L2・R2・O キー（使わない の 切りかえ）・L・R（タブ）は 並び替えの 間は 何も しない（ぶつからない）
-import { el } from './ui/dom.js?v=cafde037309e';
-import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=cafde037309e';
-import { SKILL_TABS } from '../shared/skill-tabs.js?v=cafde037309e';
-import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=cafde037309e';
-import { FAV_SORT_LABEL } from './ui/r120-css.js?v=cafde037309e';
+import { el } from './ui/dom.js?v=acfaed37b046';
+import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=acfaed37b046';
+import { SKILL_TABS } from '../shared/skill-tabs.js?v=acfaed37b046';
+import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=acfaed37b046';
+import { FAV_SORT_LABEL } from './ui/r120-css.js?v=acfaed37b046';
 
 const same = (x, y) => x.length === y.length && x.every((id) => y.includes(id));
 
