@@ -18,6 +18,7 @@ import { CH9_OBJECTIVE_TARGETS } from './story-c9.js';
 import { CH10_OBJECTIVE_TARGETS } from './story-c10.js';
 import { CH11_OBJECTIVE_TARGETS } from './story-c11.js';
 import { CH12_OBJECTIVE_TARGETS } from './story-c12.js';
+import { CH13_OBJECTIVE_TARGETS } from './story-c13.js';
 import { labSubQuests } from './sidequests.js';
 // 第50回 N4: 困っている人（クエストの 画面で えらんだ 人に しるし）
 import { askPinQuest } from './subquest-hints.js';
@@ -68,6 +69,8 @@ Object.assign(OBJECTIVE_TARGETS, CH10_OBJECTIVE_TARGETS);
 Object.assign(OBJECTIVE_TARGETS, CH11_OBJECTIVE_TARGETS);
 // 第4部 第1章（story-c12.js。幕が 開いて いる 時だけ。第120回 Z班）
 Object.assign(OBJECTIVE_TARGETS, CH12_OBJECTIVE_TARGETS);
+// 第4部 第2章（story-c13.js。国の 幕が 開いて いる 時だけ。第124回 A班）
+Object.assign(OBJECTIVE_TARGETS, CH13_OBJECTIVE_TARGETS);
 
 // たのまれごと（name … クエストの 名前、who … 報告する 人、ready … もう 報告できる）
 export function subQuests(c) {

@@ -166,6 +166,10 @@ export const T = {
   // 第4部 第1章 第4幕「みなもとの約束」（第123回 A班。831〜860。maps/c12d*.js・render/tiles-c12d.js）
   C12D_ROCK_FLOOR: 831, C12D_ROCK_WALL: 832, C12D_FALL: 833, C12D_FALL_BACK: 834, C12D_HANDLE: 835, C12D_HANDLE_ON: 836, C12D_STEP_STONE: 837,
   C12D_CAVE_MOUTH: 838, C12D_LAKE_LOW: 839, C12D_MURAL: 840, C12D_PROMISE: 841,
+  // 第4部 第2章 第1幕「食べ物の国」（第124回 A班。861〜890。maps/c13a*.js・render/tiles-c13a.js）
+  C13A_STORE_FLOOR: 861, C13A_STORE_WALL: 862, C13A_BARREL: 863, C13A_JAR: 864, C13A_BREAD: 865, C13A_STALL: 866, C13A_STAGE: 867,
+  C13A_GATE_SHUT: 868, C13A_WHEAT: 869, C13A_FIELD_DRY: 870, C13A_FIELD_RIPE: 871, C13A_FEAST: 872, C13A_THORN: 873,
+  C13A_CAVE_FLOOR: 874, C13A_CAVE_WALL: 875, C13A_THRONE: 876,
 };
 
 export const TILE_INFO = {};
@@ -958,6 +962,23 @@ def(T.C12D_CAVE_MOUTH, 'c12d_cave_mouth', { mapColor: '#2a2420' }); // みなも
 def(T.C12D_LAKE_LOW, 'c12d_lake_low', { mapColor: '#9a8a6a' }); // 水が へって 出た 湖の そこ（歩ける。水が もどると 湖）
 def(T.C12D_MURAL, 'c12d_mural', { solid: true, talkThrough: true, mapColor: '#5a7aa8' }); // 古い かべ絵（湖と 竜）
 def(T.C12D_PROMISE, 'c12d_promise', { solid: true, talkThrough: true, light: true, mapColor: '#6ac8e8' }); // 約束の 石（水の しずくの 石。場面 5 の あと）
+// 第4部 第2章 第1幕（第124回 A班）: 大食料庫・実りの国 ハーベスタの まつり・ワラビ村の 畑・実りの道・森の 洞窟
+def(T.C13A_STORE_FLOOR, 'c13a_store_floor', { mapColor: '#a8865a' }); // 大食料庫の ゆか（板と わら）
+def(T.C13A_STORE_WALL, 'c13a_store_wall', { solid: true, mapColor: '#5a4a3a' }); // 大食料庫の かべ（石と 太い はり）
+def(T.C13A_BARREL, 'c13a_barrel', { solid: true, mapColor: '#8a5a2a' }); // 食料庫の たるの 山（しらべても 何も 出ない）
+def(T.C13A_JAR, 'c13a_jar', { solid: true, mapColor: '#b87a4a' }); // 食料庫の つぼ
+def(T.C13A_BREAD, 'c13a_bread', { solid: true, mapColor: '#e8b860' }); // パンの 山
+def(T.C13A_STALL, 'c13a_stall', { solid: true, talkThrough: true, mapColor: '#d84a3a' }); // まつりの 屋台（むこうの 人と 話せる）
+def(T.C13A_STAGE, 'c13a_stage', { mapColor: '#c89a5a' }); // 料理くらべの 舞台（歩ける）
+def(T.C13A_GATE_SHUT, 'c13a_gate_shut', { solid: true, mapColor: '#6a4a2a' }); // 閉じた 南の 大門（場面 5 の あと 開く）
+def(T.C13A_WHEAT, 'c13a_wheat', { anim: true, mapColor: '#e8c860' }); // 麦畑（歩ける）
+def(T.C13A_FIELD_DRY, 'c13a_field_dry', { mapColor: '#9a7a5a' }); // かれた 畑（歩ける。お仕事いらいの あと 実る）
+def(T.C13A_FIELD_RIPE, 'c13a_field_ripe', { mapColor: '#6aa84a' }); // 実った 畑（歩ける）
+def(T.C13A_FEAST, 'c13a_feast', { solid: true, mapColor: '#e89a4a' }); // ぬすんだ ごちそうの 山（森の 洞窟）
+def(T.C13A_THORN, 'c13a_thorn', { solid: true, mapColor: '#3a5a2a' }); // 森の 洞窟の 入口を ふさぐ いばら（中ボスの あと 開く）
+def(T.C13A_CAVE_FLOOR, 'c13a_cave_floor', { mapColor: '#6a5a42' }); // 森の 洞窟の ゆか（土と こけ）
+def(T.C13A_CAVE_WALL, 'c13a_cave_wall', { solid: true, mapColor: '#3a3226' }); // 森の 洞窟の かべ（根っこ）
+def(T.C13A_THRONE, 'c13a_throne', { solid: true, talkThrough: true, mapColor: '#d8a83a' }); // 実りの 玉座（麦の 穂と 果物の かざり）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

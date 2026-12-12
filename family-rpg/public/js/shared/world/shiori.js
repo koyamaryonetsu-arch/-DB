@@ -43,6 +43,8 @@ import { C12B, C12B_ACT_TITLE } from '../maps/c12b-flags.js';
 import { C12C, C12C_ACT_TITLE } from '../maps/c12c-flags.js';
 // 第123回 A班: 第4部 第1章 第4幕（maps/c12d-flags.js）
 import { C12D, C12D_ACT_TITLE } from '../maps/c12d-flags.js';
+// 第124回 A班: 第4部 第2章（すきな じゅんの 国。maps/c13-flags.js の 国の 表）
+import { C13_CHAPTER, C13_TITLE_TEXT, C13_KINGDOMS, C13_STARTS } from '../maps/c13-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -138,6 +140,13 @@ export const CHAPTERS = [
       { n: 4, start: C12D.start, title: C12D_ACT_TITLE, seen: C12D.start, clear: C12D.act4, chapterClear: true },
     ],
   },
+  {
+    // 第124回 A班: 第4部 第2章「四つの王国」（中の 番号は 13。表示は chapterLabel で「第2章」）。
+    //   第1〜3幕は すきな じゅんの 国（anyOrder）: どの 国の 題の 画面を 見ても 章が 始まる（start が 国の はじまりの ならび）。
+    //   幕は「はじめて いて まだ クリアして いない 国」（なければ さいごに 始めた 国）。国の 表（maps/c13-flags.js）に 足すと ここにも 出る
+    n: C13_CHAPTER, part: 4, start: C13_STARTS, clear: null, title: C13_TITLE_TEXT, anyOrder: true,
+    acts: C13_KINGDOMS.map((k) => ({ n: k.n, start: k.start, title: k.title, seen: k.start, clear: k.clear })),
+  },
 ];
 const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部' };
 // 部の はじめの 章の 中の 番号（第3部から 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
@@ -161,9 +170,13 @@ export function chapterLabel(n) {
 export function storyPlace(c) {
   const f = flagFn(c);
   let ch = CHAPTERS[0];
-  for (const C of CHAPTERS) if (C.start && f(C.start)) ch = C;
+  // 第124回 A班: start が ならびの 章（すきな じゅんの 国）は、どれか 1つで 始まる
+  const begun = (C) => (Array.isArray(C.start) ? C.start.some(f) : !!C.start && f(C.start));
+  for (const C of CHAPTERS) if (begun(C)) ch = C;
   let act = null;
   for (const A of ch.acts || []) if (f(A.start)) act = A;
+  // すきな じゅんの 幕は、始めて いて まだ クリアして いない 幕（さいしょの 1つ）を 今の 幕に する
+  if (ch.anyOrder) act = (ch.acts || []).find((A) => f(A.start) && !(A.clear && f(A.clear))) || act;
   const cleared = act?.clear ? f(act.clear) : !!(ch.clear && f(ch.clear) && ch.n > 0);
   const chName = chapterLabel(ch.n);
   const title = !ch.titleSeen || f(ch.titleSeen) ? ch.title : '';

@@ -322,10 +322,12 @@ function promiseSteps() {
     ['bgm', C12D_TRACKS.end],
     ['chapter', C12D_TITLE.end, 'おめでとう！'],
     ...N('大陸には、まだ、三つの王国が、ある。\n旅は、続く…。'),
-    ['objective', C12D_OBJ.act4],
+    ['objective', act4Now],
     ['bgm', 'resume'],
   ];
 }
+// 第1章の さいごの 目標の 文（第2章の 国の 幕が 開くと「四つの王国をめぐろう（残り：…）」。data/story-c12.js の c12dAct4Objective）
+let act4Now = C12D_OBJ.act4;
 
 // ───── 人・しらべる 物 ─────
 const muralTalk = () => N('古い、かべ絵だ。\n青い湖から、大きな竜が、顔を出している。');
@@ -349,7 +351,9 @@ function kingTalk(open, old, title) {
 
 // ───── だいほん ─────
 //   open … 幕が 開いて いるか（maps/c12d-flags.js の PART4_C12D_OPEN）。false の 間は 都の 王も 今の まま
-export function c12dScripts(title, open, SCRIPTS0 = {}) {
+//   act4Obj … 第1章の さいごの 目標の 文（第124回 A班: 第2章の 国の 幕が 開くと かわる。data/story-c12.js）
+export function c12dScripts(title, open, SCRIPTS0 = {}, act4Obj = C12D_OBJ.act4) {
+  act4Now = act4Obj;
   const going = (x) => open && x.flag(C12D_ACT0);
   const out = {
     // 水の 都の 王（第3幕の 台本を つつむ）
@@ -425,10 +429,10 @@ export const CH12D_PROGRESS = [[C12D_ACT0, C12D_OBJ.go], ...['start', 'secret', 
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C12D_OPEN）
 const WRAPPED = ['c12c_king'];
 const OLD = new WeakMap();
-export function applyCh12d(SCRIPTS, STORY_SCRIPTS, { title = c12dTitleSteps, open = false } = {}) {
+export function applyCh12d(SCRIPTS, STORY_SCRIPTS, { title = c12dTitleSteps, open = false, act4Obj = C12D_OBJ.act4 } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
-  Object.assign(SCRIPTS, c12dScripts(title, open, OLD.get(SCRIPTS)));
+  Object.assign(SCRIPTS, c12dScripts(title, open, OLD.get(SCRIPTS), act4Obj));
   for (const id of CH12D_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 
