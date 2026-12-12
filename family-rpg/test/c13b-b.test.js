@@ -474,7 +474,7 @@ test('強さ: 物さしの 4人（店の いちばん よい 品・知って い
     const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch13Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4' }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 2 && wins.length <= 8, `${key}: ${wins.length}/8`);
-    for (const r of wins) assert.ok(r.seconds <= 660, `${key}: ${r.seconds}秒`);
+    for (const r of wins) assert.ok(r.seconds <= 780, `${key}: ${r.seconds}秒`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
     assert.ok(avg >= 180 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
   }

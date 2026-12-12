@@ -37,7 +37,7 @@ export const FRIENDS_C13B = {
     note: '暗闇ネコ。仲間になると、夜の見張りを、金色の目で、ずっとしてくれる。',
   },
   c13b_armor: {
-    rate: 1 / 22, mix: ['demon'], names: ['サビゾウ', 'ギシギ', 'ヨロイン', 'カブトン'],
+    rate: 1 / 20, mix: ['demon'], names: ['サビゾウ', 'ギシギ', 'ヨロイン', 'カブトン'],
     growth: { hp: 1.25, mp: 0.45, str: 1.3, def: 1.4, agi: 0.6, mag: 0.45, heal: 0.45 },
     learn: [[1, 'm_tackle'], [4, 'm13b_ar_slash'], [9, 'sukara'], [14, 'baikiruto'], [20, 'm13b_ar_guard']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
