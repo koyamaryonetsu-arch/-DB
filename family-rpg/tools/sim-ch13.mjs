@@ -17,8 +17,8 @@ const { dualPlan } = await import('./sim-ch6.mjs');
 const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { C12D } = await import('../public/js/shared/maps/c12d-flags.js');
-// 第4部 第2章 第1幕 B班: つまみぐい 3きょうだい・みどりの グリンチョ（名前は data/c13a-names-b.js。A班が flags に うつしたら そちらを 読む）
-const { C13A_BATTLE_B: C13A_BATTLE } = await import('../public/js/shared/data/c13a-names-b.js');
+// 第4部 第2章 第1幕 B班: つまみぐい 3きょうだい・みどりの グリンチョ（名前は maps/c13a-flags.js）
+const { C13A_BATTLE_B: C13A_BATTLE } = await import('../public/js/shared/maps/c13a-flags.js');
 const { c13aState, knowTarget: knowTarget13a, reacherOf, snacksOf, grinchoOf, guardedNow } = await import('../public/js/shared/battle-c13a.js');
 
 // 決まった 戦いの id

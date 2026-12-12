@@ -93,7 +93,7 @@ const nextTo = (r, m, p) => D4.some(([dx, dy]) => r.seen.has((p.y + dy) * m.w + 
 
 // ───── 1 ─────
 test('名前の 約束: 幕の 線（STORY_STEPS に 入れない）・マップ 7まい・宝箱は お金・素材・メダル だけ・やり直しの 行き先（ノクト）・タイル・字の きまり', () => {
-  assert.equal(PART4_C13A_OPEN, false, '1だんめは 閉じた まま');
+  assert.equal(PART4_C13A_OPEN, true, '幕は 開いた（第124回 A班 2だんめ）');
   assert.deepEqual(C13A_LINE, ['c13a_start', 'c13a_festa', 'c13a_king', 'c13a_snack', 'c13a_grincho', 'c13_act1']);
   for (const f of [...C13A_LINE, ...Object.values(C13A_MARK)]) assert.ok(!STORY_STEPS.includes(f), `${f} は 線に 入れない（すきな じゅんの 国）`);
   assert.equal(STORY_STEPS.at(-1), 'c12_act4', '線の さいごは 第1章 クリアの まま');

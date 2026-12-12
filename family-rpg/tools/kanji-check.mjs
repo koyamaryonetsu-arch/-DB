@@ -860,8 +860,8 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c12d.js', 'public/js/shared/data/abilities-c12d.js',
     'public/js/shared/data/encounters-c12d.js', 'public/js/shared/data/companions-c12d.js', 'public/js/shared/data/items-c12d.js', 'public/js/shared/data/boss-hints-c12d.js',
     'public/js/shared/battle-c12d.js', 'public/js/client/battle-c12d.js', 'public/js/client/render/c12d-art.js', 'public/js/client/render/c12d-bg.js', 'public/js/client/render/battlefx-c12d.js',
-    // 第4部 第2章 第1幕 B班（魔物・つまみぐい 3きょうだい・みどりの グリンチョ・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c13a-names-b.js は A班が flags に うつしたら 消す）
-    'public/js/shared/data/c13a-names-b.js', 'public/js/shared/data/monsters-c13a.js', 'public/js/shared/data/abilities-c13a.js',
+    // 第4部 第2章 第1幕 B班（魔物・つまみぐい 3きょうだい・みどりの グリンチョ・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c13a-names-b.js は 第124回 A班が flags に うつして 消した）
+    'public/js/shared/data/monsters-c13a.js', 'public/js/shared/data/abilities-c13a.js',
     'public/js/shared/data/encounters-c13a.js', 'public/js/shared/data/companions-c13a.js', 'public/js/shared/data/items-c13a.js', 'public/js/shared/data/boss-hints-c13a.js',
     'public/js/shared/battle-c13a.js', 'public/js/client/battle-c13a.js', 'public/js/client/render/c13a-art.js', 'public/js/client/render/c13a-bg.js', 'public/js/client/render/battlefx-c13a.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした

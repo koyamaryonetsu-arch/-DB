@@ -13,6 +13,7 @@ import { CAPITAL_POS12C } from '../public/js/shared/maps/c12c-rows.js';
 import { SHIP_NAME_KEY } from '../public/js/shared/maps/c12a-names.js';
 import { C12C_OBJ } from '../public/js/shared/data/story-c12c.js';
 import { C12D_OBJ } from '../public/js/shared/data/story-c12d.js';
+import { c12dAct4Objective } from '../public/js/shared/data/story-c12.js';
 import { BOSS_HINTS } from '../public/js/shared/data/boss-hints.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { companionJoin } from '../public/js/shared/world/party.js';
@@ -211,7 +212,9 @@ function ending(bot, fam = []) {
   assert.ok(c.flags[C12D.share] && said(bot, 'わしは、まちがって、おった'), '場面 4');
   assert.ok(c.flags[C12D.act4] && said(bot, C12_END_TITLE) && said(bot, 'わしが、水門を、見る'), '場面 5・第1章 完');
   assert.equal(bot.s.map, C12D_CAPITAL);
-  assert.equal(c.objective, C12D_OBJ.act4);
+  // 第124回 A班: 第2章 第1幕が 開いた ので、第1章の さいごの 目標は「四つの王国をめぐろう（残り：食べ物の国）」（c12dAct4Objective）
+  assert.equal(c.objective, c12dAct4Objective());
+  assert.equal(c.objective, '四つの王国をめぐろう（残り：食べ物の国）');
   const st = storyPlace(c);
   assert.ok(st.cleared && st.chapterClear && st.label === '第4部 第1章', st.label);
   assert.ok(c.keyItems.includes(C12D_PROMISE_ITEM), '約束のしるし（水）');

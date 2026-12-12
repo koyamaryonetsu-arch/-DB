@@ -3,7 +3,7 @@
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（「〜しないと 勝てない」は 言わない）
 //   ここで mergeBossHints を よぶ（encounters-c13a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
 import { mergeBossHints } from './boss-hints.js';
-import { C13A_BATTLE_B as C13A_BATTLE } from './c13a-names-b.js';
+import { C13A_BATTLE_B as C13A_BATTLE } from '../maps/c13a-flags.js';
 
 export const C13A_HINT_WHO = 'ノクト';
 export const C13A_BOSS_HINTS = {

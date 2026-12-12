@@ -227,7 +227,8 @@ test('目標: すすみぐあいから なおせる・前の 文（続きはア�
   assert.ok(C12C_OBJ.act3.startsWith(C12D_OBJ.go) && C12C_OBJ.act3 !== C12D_OBJ.go);
   assert.equal(C12D_OBJ.act4, '四つの王国をめぐろう（続きはアップデートで！）');
   for (const f of C12D_LINE) assert.equal(o(...UPTO(f)), C12D_OBJ[Object.keys(C12D).find((k) => C12D[k] === f)], f);
-  const T0 = ch12Tables(true, true, true, true);
+  // 第124回 A班: 第2章の 国の 幕が 開くと 第4幕の さいごの 文は 第2章の 表（story-c13.js）に うつる ので、ここは 第2章が 閉じた 形で 見る（開いた 形は test/part4-c13-base.test.js）
+  const T0 = ch12Tables(true, true, true, true, false);
   const prog = (flags) => { const c = { flags: flagsOf(...flags) }; for (let i = T0.progress.length - 1; i >= 0; i--) { const [k, t] = T0.progress[i]; if (typeof k === 'function' ? k(c) : c.flags[k]) return t; } return null; };
   for (const f of [C12D_ACT0, ...C12D_LINE]) assert.equal(prog(UPTO(f)), objective12d(hasOf(UPTO(f))), f);
   for (const tb of ['progress', 'targets', 'talk']) {

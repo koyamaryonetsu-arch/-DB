@@ -9,7 +9,7 @@
 //   false … 今の まま（第1章 クリアの 目標は「四つの王国をめぐろう（続きはアップデートで！）」。水の 都の 東の 門も 閉じた まま）
 //   true  … 第1章 クリア（c12_act4）の 目標が「四つの王国をめぐろう（残り：食べ物の国）」に かわる（data/story-c13.js）。
 //           前の 文は 表から ぬく ので、ログインの 時に progress.js の repairObjective が なおす
-export const PART4_C13A_OPEN = false;
+export const PART4_C13A_OPEN = true;
 
 // ───── 始まる 条件（10-0）: 第1章 クリア だけ（明かりの国・風の国も 同じ）─────
 export const C13A_ACT0 = 'c12_act4';
@@ -62,3 +62,14 @@ export const C13A_TRACKS = {
   share: 'c13_feast', // わけあう ごちそう（場面 5。くり返さない）
 };
 export const C13A_TRACK_IDS = [...new Set(Object.values(C13A_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c13a-names-b.js。第124回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C13A_BATTLE_B = { snack: C13A_BATTLE.snack, grincho: C13A_BATTLE.grincho };
+export const C13A_TABLE_B = { road: C13A_TABLE.road, store: C13A_TABLE.store, cave: C13A_TABLE.cave };
+// 戦いの 曲（F班の client/audio-c13a.js。中ボスは 短い 曲・ボスは HP 半分で だん 1 … ふつうの しくみ）
+export const C13A_TRACKS_B = { snack: C13A_TRACKS.snack, grincho: C13A_TRACKS.grincho };
+// 戦いの 背景（client/render/c13a-bg.js）… 実りの道（麦畑）・大食料庫（たる・つぼ・パンの 山）・森の 洞窟（ぬすんだ ごちそうの 山）
+export const C13A_BG_B = { road: 'c13a_road', store: 'c13a_store', cave: 'c13a_cave' };
+export const C13A_LV_B = { ...C13A_LV };
+// 台本の showMon で 出す 魔物の 絵 … ボス・すわりこんだ ボス・3兄弟（c13a_snack は 戦いの id で 絵は ない）
+export const C13A_SHOWMON_B = { grincho: 'c13a_grincho', sit: 'c13a_grincho_sit', snack: ['c13a_pack', 'c13a_mog', 'c13a_pero'] };

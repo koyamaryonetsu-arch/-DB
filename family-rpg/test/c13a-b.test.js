@@ -19,7 +19,7 @@ import { FX_BY_MAT } from '../public/js/shared/data/forge-fx.js';
 import { isPart3 } from '../public/js/shared/data/era-r110.js';
 import { REGION_NAMES } from '../public/js/shared/data/rare-loot.js';
 import { mechBoss } from '../public/js/shared/ai.js';
-import { C13A_BATTLE_B, C13A_TABLE_B, C13A_BG_B, C13A_TRACKS_B, C13A_LV_B, C13A_SHOWMON_B } from '../public/js/shared/data/c13a-names-b.js';
+import { C13A_BATTLE_B, C13A_TABLE_B, C13A_BG_B, C13A_TRACKS_B, C13A_LV_B, C13A_SHOWMON_B } from '../public/js/shared/maps/c13a-flags.js';
 import {
   C13A_MINIONS, C13A_RECOLOR_BASE, C13A_RECOLOR_SCALE, C13A_SNACKS, C13A_SNACK_BASE, C13A_SNACK_SCALE, C13A_PACK, C13A_GRINCHO, C13A_GRINCHO_SIT,
   C13A_MEDAL, C13A_MAT_DROPS, MONSTERS_C13A,
@@ -562,7 +562,7 @@ test('pub: 3きょうだい・グリンチョの しるし（がめんへ）', (
 
 // ───────────── 文字 ─────────────
 test('文字: この 幕の B班の ファイルは まぜ書き・むずかしすぎる 漢字・スペース・ひらがなのまま が 0', () => {
-  const files = ['public/js/shared/data/c13a-names-b.js', 'public/js/shared/data/monsters-c13a.js', 'public/js/shared/data/abilities-c13a.js', 'public/js/shared/data/encounters-c13a.js', 'public/js/shared/data/companions-c13a.js', 'public/js/shared/data/items-c13a.js', 'public/js/shared/data/boss-hints-c13a.js', 'public/js/shared/battle-c13a.js', 'public/js/client/battle-c13a.js'];
+  const files = ['public/js/shared/data/monsters-c13a.js', 'public/js/shared/data/abilities-c13a.js', 'public/js/shared/data/encounters-c13a.js', 'public/js/shared/data/companions-c13a.js', 'public/js/shared/data/items-c13a.js', 'public/js/shared/data/boss-hints-c13a.js', 'public/js/shared/battle-c13a.js', 'public/js/client/battle-c13a.js'];
   for (const f of files) {
     const res = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`);
