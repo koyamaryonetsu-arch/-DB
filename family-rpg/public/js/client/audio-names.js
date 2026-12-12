@@ -219,6 +219,13 @@ export const TRACK_NAMES = {
   c13_franken: 'ビリビリのっしのっし',
   c13_dracul: '真夜中の舞踏会',
   c13_stars: '夜空を見上げて',
+  // 第4部 F班: 第4部 第2章 第3幕（audio-c13c.js。ボス・中ボス・王・都・村の 名前・もとの お話・この あとの 話は 出さない）
+  c13_highland: '風のやんだ高原',
+  c13_windel: '回る風車の都',
+  c13_tower: '風の吹きぬける塔',
+  c13_monkeys: 'ばたばたきーきー',
+  c13_witch: 'つむじ風のいたずら',
+  c13_wind_back: 'そよ風の歌',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

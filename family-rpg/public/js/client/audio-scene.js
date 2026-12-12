@@ -345,6 +345,14 @@ const swarmFlag = (v) => v === true || (typeof v === 'number' && v >= 1) || (typ
 export function swarmOn(enemies = []) {
   return (enemies || []).some((e) => e && e.side !== 'ally' && SWARM_KEYS.some((k) => swarmFlag(e[k])));
 }
+// 第4部 第2章 第3幕 F班: 西の 魔女の たつまきの 前ぶれ「ほうきを、くるくる回し始めた…」の 間（B班の 戦いの pub `whirl`。true・1 など）も、
+//   こうもりと 同じ ように 送る だんを HP の だん ＋ 4（だん 4〜7 ＝ 曲 c13_witch の うずまきの 形）に する。
+//   たつまきが おわる（whirl が ない・false・0）と HP の だんに もどり、曲は はじめ（ほうきに 乗りなおす）から 鳴る。
+//   whirl も 形態の しるし（FORM_KEYS）では ない。くわしくは docs/plan-part4.md の「実装メモ（第2章 第3幕 F班 … 曲）」
+export const WHIRL_KEYS = ['whirl'];
+export function whirlOn(enemies = []) {
+  return (enemies || []).some((e) => e && e.side !== 'ally' && WHIRL_KEYS.some((k) => swarmFlag(e[k])));
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -575,8 +583,9 @@ export class SceneAudio {
     const hot = clockPinch(list) || forgetPinch(list);
     this.phase = battlePhase({ boss, enemies: list.filter((c) => c.side === 'enemy'), monsters: this.monsters, prev: this.phase });
     this.send('pinch', this.pinch || hot, (v) => this.audio.setPinch(v));
-    // 第4部 第2章 第2幕 F班: こうもりの むれの 間は だん ＋ 4（swarmPhase）
-    if (boss) this.send('phase', swarmPhase(this.phase, swarmOn(list.filter((c) => c.side === 'enemy'))), (v) => this.audio.setPhase(v));
+    // 第4部 第2章 第2幕 F班: こうもりの むれの 間は だん ＋ 4（swarmPhase）。第3幕 F班: たつまきの 前ぶれ（whirl）の 間も
+    const foes = list.filter((c) => c.side === 'enemy');
+    if (boss) this.send('phase', swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes)), (v) => this.audio.setPhase(v));
   }
 
   battleEnd() {
