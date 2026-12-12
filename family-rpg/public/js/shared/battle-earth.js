@@ -51,7 +51,9 @@ const TRAP_NAME = { rift: '地割れ', swallow: 'のみこまれ', alone: 'ひ�
 // 第2部 第7章 第2幕: ほかの たたかいの「動けない」しかけ（ホック船長の 板わたり など）。kind → { name, turn(b, c, ev), reach(t, c, by, ev), free(x) }
 //   battle-c7s.js が たたかいの はじめに 足す（ここは 名前と 文だけ 見る。「手をのばす」・回復が とどかない などは 地われと おなじ）
 export const TRAP_KINDS = {};
-const reachable = (x) => x.status?.rift && x.status.rift.kind !== 'alone';
+// 「手をのばす」で もどせない 種類（alone … 「よびかける」で もどす。第4部 第2章 第3幕の 猿の兵に 運ばれた 人 … battle-c13c.js が 足す）
+export const NO_REACH = new Set(['alone']);
+const reachable = (x) => x.status?.rift && !NO_REACH.has(x.status.rift.kind);
 
 // ───────────── はじめ（battle.js の constructor）─────────────
 // eva … ゆらめいて 物理が 当たりにくい 魔物（ノクトの分身）。はじめから いる 時も
@@ -219,7 +221,7 @@ export function reach(b, c, cmd, ev) {
 export function reachPlan(b, c) {
   // b.n1NoReach … シミュレーターで「手を のばさない（よびかけない）」人と くらべる とき
   if (c.side !== 'ally' || c.status?.rift || b.n1NoReach) return null;
-  const t = trappedAllies(b).filter((x) => x !== c).sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp)[0];
+  const t = trappedAllies(b).filter((x) => x !== c && (reachable(x) || x.status.rift.kind === 'alone')).sort((x, y) => x.hp / x.maxHp - y.hp / y.maxHp)[0];
   if (!t) return null;
   return { type: t.status.rift.kind === 'alone' ? 'call' : REACH, target: t.id };
 }

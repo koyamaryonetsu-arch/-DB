@@ -21,6 +21,8 @@ export const EARTH_SFX = {
 };
 // alone … 第5章 Step 9 の ソリトゥスの「ひとりにする」（もどすのは「よびかける」。client/battle-final.js）
 export const TRAP_LABEL = { rift: '地割れの中', swallow: '飲み込まれた', alone: 'ひとりぼっち' };
+// 「手をのばす」を 出さない しるし（alone … 「よびかける」。第4部 第2章 第3幕の 運ばれた 人 … client/battle-c13c.js が 足す）
+export const NO_REACH_TRAPS = new Set(['alone']);
 
 // ───────────── 地われ・のみこまれ の しるし ─────────────
 const CSS = `
@@ -62,7 +64,7 @@ export function earthMarks(scene) {
 // ───────────── コマンド「手をのばす」（client/battle.js の openCommand）─────────────
 // だれかが 地われ・のみこまれ の とき だけ 出す（自分は のぞく）
 export function trappedOthers(scene, a) {
-  return scene.allies().filter((x) => x.alive && x.trap && x.trap !== 'alone' && x.id !== a?.id);
+  return scene.allies().filter((x) => x.alive && x.trap && !NO_REACH_TRAPS.has(x.trap) && x.id !== a?.id);
 }
 export function earthReachItem(scene, a) {
   const list = trappedOthers(scene, a);

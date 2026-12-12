@@ -44,11 +44,9 @@ import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-
 import { C13C_PAINTERS, C13C_PROPS } from '../public/js/client/render/tiles-c13c.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { isPart4Map, battleBgm } from '../public/js/client/audio-scene.js';
-import { installC13cStub } from '../public/js/shared/data/c13c-stub.js';
 import { UPTO, flagsOf, said, addPlayer, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
 
-// B班の 本物の 戦いが 入る までは かりの 戦い（data/c13c-stub.js。本物が ある 時は 何も しない）
-installC13cStub();
+// 戦いは B班の 本物（data/encounters-c13c.js。かりの 戦い data/c13c-stub.js は 第3幕 B班が 消した）
 // F班の 曲（client/audio-c13c.js。まだ ない 間は 名前だけ くらべる）
 const AUDIO_C13C_FILE = new URL('../public/js/client/audio-c13c.js', import.meta.url);
 const AUDIO_C13C = existsSync(AUDIO_C13C_FILE) ? (await import(AUDIO_C13C_FILE.href)).C13C_TRACKS : null;
