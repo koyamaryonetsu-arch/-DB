@@ -120,7 +120,7 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第124回 A班: 第2章 第1幕の マップ
     'c13a_cave', 'c13a_road', 'c13a_store_b1', 'c13a_store_b2', 'c13a_store_b3', 'c13a_town', 'c13a_village',
     // 第125回 A班: 第2章 第2幕の マップ
-    'c13b_castle_1', 'c13b_castle_2', 'c13b_castle_3', 'c13b_castle_4', 'c13b_cliff', 'c13b_field', 'c13b_tower', 'c13b_town', 'c13b_village'].sort());
+    'c13b_castle_1', 'c13b_castle_2', 'c13b_castle_3', 'c13b_castle_4', 'c13b_castle_top', 'c13b_cliff', 'c13b_field', 'c13b_town', 'c13b_village'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
     // 第4部 第2章 第1幕 B班
     'c13a_snack', 'c13a_grincho']);

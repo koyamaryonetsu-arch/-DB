@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import {
-  PART4_C13B_OPEN, C13B, C13B_LINE, C13B_ACT0, C13B_BATTLE, C13B_TABLE, C13B_TRACKS, C13B_BOSS_ART, C13B_LV, C13B_DAWN_ITEM,
+  PART4_C13B_OPEN, C13B, C13B_LINE, C13B_ACT0, C13B_BATTLE, C13B_TABLE, C13B_TRACKS, C13B_TRACK_IDS, C13B_BOSS_ART, C13B_LV, C13B_DAWN_ITEM,
 } from '../public/js/shared/maps/c13b-flags.js';
 import { C13A } from '../public/js/shared/maps/c13a-flags.js';
 import { C13_KINGDOMS } from '../public/js/shared/maps/c13-flags.js';
@@ -40,6 +40,10 @@ import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-
 import { C13B_PAINTERS, C13B_PROPS } from '../public/js/client/render/tiles-c13b.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { installC13bStub } from '../public/js/shared/data/c13b-stub.js';
+import { C13B_TRACKS as AUDIO_C13B } from '../public/js/client/audio-c13b.js';
+import { C9B_TRACKS as AUDIO_C9B } from '../public/js/client/audio-c9b.js';
+import { C13A_TRACKS as AUDIO_C13A } from '../public/js/client/audio-c13a.js';
+import { isPart4Map, battleBgm } from '../public/js/client/audio-scene.js';
 import { UPTO, flagsOf, said, addPlayer, play, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
 
 // B班の 本物の 戦いが 入る までは かりの 戦い（data/c13b-stub.js。本物が ある 時は 何も しない）
@@ -110,6 +114,12 @@ test('名前の 約束: 幕の 線（STORY_STEPS に 入れない）・マップ
   for (const id of C13B_MAP_IDS) assert.ok(MAPS[id]?.noExplore, `${id}: ある・行った 所は 取らない（セーブを 小さく）`);
   for (const [k, id] of C13B_CASTLE_MAPS.entries()) assert.ok(MAPS[id].kind === 'dungeon' && id === `c13b_castle_${k + 1}` && MAPS[id].bgm === C13B_TRACKS.castle, id);
   assert.equal(MAPS[C13B_MAP.field].kind, 'field');
+  // 曲（F班の id。城と 塔の 上は 深さの しくみ … c13b_castle_1〜4・c13b_castle_top）
+  for (const id of C13B_TRACK_IDS) assert.ok(AUDIO_C13B[id] || AUDIO_C13A[id] || AUDIO_C9B[id], `曲が ある: ${id}`);
+  assert.deepEqual([C13B_TRACKS.road, C13B_TRACKS.town, C13B_TRACKS.castle, C13B_TRACKS.franken, C13B_TRACKS.dracul, C13B_TRACKS.stars, C13B_TRACKS.village],
+    ['c13_dusk', 'c13_lamp', 'c13_castle', 'c13_franken', 'c13_dracul', 'c13_stars', 'c9b_village']);
+  assert.ok(C13B_MAP.tower === 'c13b_castle_top' && MAPS[C13B_MAP.tower].kind === 'dungeon' && MAPS[C13B_MAP.tower].bgm === C13B_TRACKS.castle);
+  for (const id of C13B_MAP_IDS) assert.ok(isPart4Map(id, MAPS[id]) && battleBgm({ snapBgm: 'battle', mapId: id, has: () => true }) === 'battle4', id);
   assert.ok(MAPS[C13B_MAP.field].dusk?.color && !MAPS[C13B_MAP.field].dusk.flag, '北の 暗い 道は ずっと 夕方〜夜の 色');
   assert.ok(!MAPS[C13B_MAP.town].dusk, 'ランプールの かべの 中は 明るい');
   assert.equal(MAPS[C13B_MAP.village].dusk, C13B_DUSK.village);

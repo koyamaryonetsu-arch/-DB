@@ -286,7 +286,7 @@ function shareSteps(act2Obj, x) {
   const V = VILLAGE_POS13B.stars;
   const signs = 2 + (x?.flag?.(C13A.act1) ? 1 : 0); // 水の国（第1章）・食べ物の国（クリアして いれば）・明かりの国
   return [
-    ['bgm', C13B_TRACKS.stars],
+    ['bgm', C13B_TRACKS.town],
     ...N('灯りの都、女王の間。'),
     ['actor', 'dr_q', { sprite: 'c13b_dracul', x: Q.x + 2 + 0.5, y: Q.y + 0.5, dir: 'up' }],
     ['actor', 'qu_q', { sprite: 'c13b_queen', x: Q.x + 1 + 0.5, y: Q.y - 3 + 0.5, dir: 'down' }],
@@ -318,6 +318,7 @@ function shareSteps(act2Obj, x) {
     ['look', V.x, V.y - 1],
     ...S(VKID, 'わあ…！\n明るい…！'),
     ...S(GN, 'ほっほ…何十年ぶりかのう。\n村に、明かりが、もどった。'),
+    ['bgm', C13B_TRACKS.stars],
     ...N('そして、夜中。\n都も、村も、明かりが、そっと、消された。'),
     ...N('…空いっぱいに、星が、またたいた。'),
     ...S(DR, '…ああ。\nなんと、美しい…。'),

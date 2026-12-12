@@ -51,18 +51,18 @@ export const C13B_LV = { road: 139, village: 140, castle: 140, franken: 140, tow
 // ───── 店の ランク（12-0。ランク 17 の まま。新しい 品が いれば B班）─────
 export const C13B_SHOP_RANK = 17;
 
-// ───── 曲の id（かり。F班の client/audio-c13b.js が 入ったら その id に そろえる）─────
+// ───── 曲の id（第125回 A班が F班の id に そろえた。client/audio-c13b.js。よいやみ村・東の 崖は 今 ある 曲）─────
 //   第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js。c13 も 第4部の マップ）
 //   第2章の 題（第4部の 顔の ふし）は 第2章 みんなで 使う … maps/c13-flags.js の C13_TRACKS.title
 export const C13B_TRACKS = {
   open: 'c13_title', // 題の 画面（第2章　四つの王国。くり返さない）
-  road: 'c12_dryriver', // 北の 暗い 道（かり）
-  town: 'c13_harvest', // 灯りの都 ランプール（かり）
-  village: 'c13_harvest', // よいやみ村（かり）
-  cliff: 'c12_dryriver', // 東の 崖（かり）
-  castle: 'c13_store', // 伯爵の 城（かり。c13b_castle_1〜4 で 深さ）
-  franken: 'c13_nibble', // 中ボス（かり）
-  dracul: 'c13_grincho', // ボス（かり）
-  stars: 'c13_feast', // 夜を わけあう・星見の 時間（場面 6。かり）
+  road: 'c13_dusk', // 北の 暗い 道
+  town: 'c13_lamp', // 灯りの都 ランプール（城の 中も）
+  village: 'c9b_village', // よいやみ村（今 ある ヒカリゴケの里の 曲）
+  cliff: 'c13_dusk', // 東の 崖（北の 道と 同じ）
+  castle: 'c13_castle', // 伯爵の 城（c13b_castle_1〜4・塔の 上 c13b_castle_top で 深さ）
+  franken: 'c13_franken', // 中ボス（城の門番）
+  dracul: 'c13_dracul', // ボス（真夜中の 舞踏会）
+  stars: 'c13_stars', // 星見の 時間（場面 6。くり返さない）
 };
 export const C13B_TRACK_IDS = [...new Set(Object.values(C13B_TRACKS))];
