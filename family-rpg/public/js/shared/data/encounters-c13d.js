@@ -11,16 +11,16 @@ import './boss-hints-c13d.js';
 
 export const ENCOUNTERS_C13D = {
   [C13D_TABLE.lake]: [
-    { w: 6, group: [['c13d_gull', 1, 2]] },
+    { w: 5, group: [['c13d_gull', 1, 2]] },
     { w: 3, group: [['c13d_jelly', 1, 2]] },
-    { w: 1, group: [['c13d_serpent', 1, 1]] },
-    { w: 2, group: [['c13d_gull', 1, 1], ['c13d_jelly', 1, 1]] },
+    { w: 2, group: [['c13d_serpent', 1, 1]] },
+    { w: 2, group: [['c13d_jelly', 1, 1], ['c13d_serpent', 1, 1]] },
   ],
   [C13D_TABLE.tower]: [
     { w: 5, group: [['c13d_wisp', 1, 2]] },
     { w: 3, group: [['c13d_gargoyle', 1, 2]] },
-    { w: 1, group: [['c13d_knight', 1, 1]] },
-    { w: 2, group: [['c13d_wisp', 1, 1], ['c13d_gargoyle', 1, 1]] },
+    { w: 2, group: [['c13d_knight', 1, 1]] },
+    { w: 2, group: [['c13d_gargoyle', 1, 1], ['c13d_knight', 1, 1]] },
   ],
 };
 export const C13D_ZONES = Object.keys(ENCOUNTERS_C13D);

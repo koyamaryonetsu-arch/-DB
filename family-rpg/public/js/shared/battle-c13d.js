@@ -48,13 +48,13 @@ export const TOOLS = {
   bread: { name: '大きなパン', kingdom: '食べ物の国', show: '大きなパンを出した', aim: 'パンで、回復するつもりだ', use: '大きなパンを、むしゃむしゃ食べた' },
   lamp: { name: 'ランプ', kingdom: '明かりの国', show: 'ランプを掲げた', aim: 'まぶしい光で、目くらましをするつもりだ', use: 'ランプを、ぴかーっと光らせた' },
   mill: { name: '風車の羽', kingdom: '風の国', show: '風車の羽を回した', aim: '風の力で、素早くなるつもりだ', use: '風車の羽を、びゅんびゅん回した' },
-  flask: { name: '水筒', kingdom: '水の国', show: '水筒を振った', aim: '水のまくで、守りをかためるつもりだ', use: '水筒の水を、ぱしゃっとまいた' },
+  flask: { name: '水筒', kingdom: '水の国', show: '水筒を振った', aim: '水のまくで、守りを固めるつもりだ', use: '水筒の水を、ぱしゃっとまいた' },
 };
 // 約束の しるし（ほしがりの影）… 名前と 力
 export const SEALS = {
   water: { name: '水', power: '回復', line: '水のしるしの力で、影の体が、少しずつもどっていく！' },
   harvest: { name: '実り', power: '攻撃', line: '実りのしるしの力で、影の攻撃が、強くなった！' },
-  light: { name: '明かり', power: '目くらまし', line: '明かりのしるしの力で、影が、まぶしい光をはなつようになった！' },
+  light: { name: '明かり', power: '目くらまし', line: '明かりのしるしの力で、影が、まぶしい光を放つようになった！' },
   wind: { name: '風', power: '素早さ', line: '風のしるしの力で、影が、素早くなった！' },
 };
 
@@ -152,8 +152,8 @@ function setupShadow(b, body, lines) {
   };
   lines.push(
     `${SHADOW_NAME}「ほしい…その、きらきらした、しるし…」`,
-    `${SHADOW_NAME}「わけあう、なんて…いやだ…ぜんぶ、ほしい…！」`,
-    '（影がしるしに手をのばしたら、みんなで攻撃を集めよう！）',
+    `${SHADOW_NAME}「分け合う、なんて…いやだ…全部、ほしい…！」`,
+    '（影がしるしに手を伸ばしたら、みんなで攻撃を集めよう！）',
   );
 }
 
@@ -273,9 +273,9 @@ function shadowDown(b, body, ev) {
   b.killed.push(body.species);
   if (ev) {
     post(ev).push(
-      `${SHADOW_NAME}「う、うう…しるしが…手から、すべり落ちる…！」`,
+      `${SHADOW_NAME}「う、うう…しるしが…手から、滑り落ちる…！」`,
       'うばわれていたしるしが、ころころと、ゆかに転がった！',
-      `${SHADOW_NAME}は、すうっと細くなって、まどの外の湖へ、にげていった…！`,
+      `${SHADOW_NAME}は、すうっと細くなって、窓の外の湖へ、にげていった…！`,
     );
     ev.c13dDown = { kind: 'shadow', id: body.id };
     ev.upd.push(body);
@@ -344,7 +344,7 @@ function showTool(b, c, ev) {
   ev.lines.length = 0;
   ev.fx = { type: 'ability', anim: 'c13p_tool', actor: c.id, targets: [c.id], side: 'enemy' };
   if (st?.kind !== 'pocket' || st.won || !c.c13dp || st.tool) {
-    ev.lines.push(`${c.name}は、ふくろの中を、ごそごそさがしている。`);
+    ev.lines.push(`${c.name}は、袋の中を、ごそごそさがしている。`);
     return;
   }
   // 前と ちがう 道具（4つの 国の 道具から）
@@ -357,7 +357,8 @@ function showTool(b, c, ev) {
   st.dealt = 0;
   st.tools++;
   ev.name = `${T.kingdom}の${T.name}`;
-  ev.fx.item = item;
+  // えんしゅつは 道具ごと（client/render/battlefx-c13d.js の c13p_tool_〜）
+  ev.fx.anim = `c13p_tool_${item}`;
   ev.lines.push(`${c.name}が、${T.kingdom}の、${T.show}！`, `（${T.aim}！${c.name}をねらえ！たくさんへらせば、道具を落とすかも！）`);
   ev.c13dTool = { id: c.id, item };
   ev.warn = true;
@@ -370,7 +371,7 @@ function useTool(b, c, ev) {
   ev.lines.length = 0;
   ev.fx = { type: 'ability', anim: 'c13p_use', actor: c.id, targets: [c.id], side: 'enemy' };
   if (st?.kind !== 'pocket' || st.tool !== c.id || !st.item) {
-    ev.lines.push(`${c.name}は、からっぽの手を、ぶんぶんふった。`);
+    ev.lines.push(`${c.name}は、空っぽの手を、ぶんぶんふった。`);
     return;
   }
   const cf = c13dConf(c.species, b);
@@ -382,7 +383,7 @@ function useTool(b, c, ev) {
   st.uses++;
   st.used[item] = (st.used[item] || 0) + 1;
   ev.name = T.name;
-  ev.fx.item = item;
+  ev.fx.anim = `c13p_use_${item}`;
   ev.lines.push(`${c.name}は、${T.use}！`);
   const up = trioUp(b);
   if (item === 'bread') {
@@ -395,7 +396,7 @@ function useTool(b, c, ev) {
     ev.fx.targets = up.map((e) => e.id);
   } else if (item === 'lamp') {
     const ts = freeAllies(b);
-    ev.fx = { type: 'ability', anim: 'c13p_use', actor: c.id, targets: ts.map((t) => t.id), side: 'enemy', item };
+    ev.fx = { type: 'ability', anim: `c13p_use_${item}`, actor: c.id, targets: ts.map((t) => t.id), side: 'enemy' };
     for (const t of ts) b.tryStatus(c, t, { status: 'blind', chance: cf.tool.blind, turns: [2, 3] }, ev);
   } else if (item === 'mill') {
     for (const e of up) e.buffs.agi = { mult: cf.tool.agi, left: cf.tool.acts };
@@ -424,8 +425,8 @@ function reach(b, c, ev) {
   st.target = C13D_SEALS.find((k) => !st.seals.includes(k)) || null;
   st.reaches++;
   ev.lines.push(
-    `${SHADOW_NAME}が、約束のしるしに、手をのばした…！`,
-    st.target ? `（${SEALS[st.target].name}のしるしを、ねらっている！その前に、みんなで攻撃を集めよう！）` : '（うばったしるしの力を、すいこもうとしている！みんなで攻撃を集めよう！）',
+    `${SHADOW_NAME}が、約束のしるしに、手を伸ばした…！`,
+    st.target ? `（${SEALS[st.target].name}のしるしを、ねらっている！その前に、みんなで攻撃を集めよう！）` : '（うばったしるしの力を、吸い込もうとしている！みんなで攻撃を集めよう！）',
   );
   ev.c13dReach = { id: c.id, seal: st.target };
   ev.warn = true;
@@ -452,7 +453,7 @@ function steal(b, c, ev) {
     st.steals++;
     st.maxSeals = Math.max(st.maxSeals, st.seals.length);
     applySeals(b, c);
-    ev.fx.seal = seal;
+    ev.fx.anim = `c13h_steal_${seal}`;
     ev.lines.push(`${SHADOW_NAME}は、${SEALS[seal].name}のしるしを、うばってしまった！`, SEALS[seal].line);
     ev.c13dSteal = { id: c.id, seal, n: st.seals.length };
   } else {
@@ -532,7 +533,7 @@ function retake(b, t, ev) {
   }
   if (!ev) return;
   post(ev).push(`${SHADOW_NAME}の手を、はらいのけた！（しるしは、うばわれなかった！）`);
-  if (back) post(ev).push(`うばわれていた${SEALS[back].name}のしるしも、取りもどした！（${SEALS[back].power}の力が、消えた！）`);
+  if (back) post(ev).push(`うばわれていた${SEALS[back].name}のしるしも、取り戻した！（${SEALS[back].power}の力が、消えた！）`);
   ev.c13dRetake = { id: t.id, back, n: st.seals.length };
   ev.warn = true;
   ev.upd.push(t);

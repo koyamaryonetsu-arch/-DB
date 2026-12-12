@@ -16,8 +16,8 @@ export const C13D_ABILITIES = {
   // ── みずうみカモメ ──
   m13q_gl_dive: {
     name: 'みずうみダイブ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、空から、{t}めがけて飛びこんだ！', anim: 'c13q_dive',
-    desc: '空から飛びこんで、1人に大きなダメージ。',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、空から、{t}めがけて飛び込んだ！', anim: 'c13q_dive',
+    desc: '空から飛び込んで、1人に大きなダメージ。',
   },
   m13q_gl_call: {
     name: 'カモメのさけび', kind: 'monster', mp: 4, target: 'enemies',
@@ -64,20 +64,20 @@ export const C13D_ABILITIES = {
     desc: '石のつめでひっかいて、1人に大きなダメージ。',
   },
   m13q_gg_stone: {
-    name: '石のすがた', kind: 'monster', mp: 3, target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、じっと動かずに、石のすがたになった！', anim: 'c13q_stone',
-    desc: '石のすがたになって、自分の守りを上げる。',
+    name: '石の姿', kind: 'monster', mp: 3, target: 'self',
+    effect: { type: 'buff', stat: 'def', mult: 1.3 }, cast: '{a}は、じっと動かずに、石の姿になった！', anim: 'c13q_stone',
+    desc: '石の姿になって、自分の守りを上げる。',
   },
-  // ── 塔の見はり騎士 ──
+  // ── 塔の見張り騎士 ──
   m13q_kn_slash: {
-    name: '見はりの剣', kind: 'monster', mp: 2, target: 'enemy',
+    name: '見張りの剣', kind: 'monster', mp: 2, target: 'enemy',
     effect: { type: 'phys', mult: 1.4 }, cast: '{a}が、ぎぎっと、{t}に剣をふり下ろした！', anim: 'c13q_slash',
     desc: '剣をふり下ろして、1人に大きなダメージ。',
   },
   m13q_kn_rally: {
-    name: '見はりのかけ声', kind: 'monster', mp: 4, target: 'enemies',
+    name: '見張りの掛け声', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'magic', base: [120, 134], thr: 99, element: 'bolt' }, { type: 'debuff', stat: 'agi', mult: 0.85, chance: 0.25 }] }, cast: '{a}が、「ここから先は、通さぬ！」と、大きな声を上げた！', anim: 'c13q_rally',
-    desc: '大きなかけ声で、敵みんなに雷のダメージ。素早さを下げることがある。',
+    desc: '大きな掛け声で、敵みんなに雷のダメージ。素早さを下げることがある。',
   },
 
   // ── 中ボス: ポケット団（とくべつ。ふだんの 技は 第1章の 物）──
@@ -89,23 +89,23 @@ export const C13D_ABILITIES = {
   [USE]: {
     name: '道具を使う', kind: 'monster', target: 'self',
     effect: { type: 'c13dUse' }, cast: '', anim: 'c13p_use',
-    desc: '取り出した道具を使う（パン … 回復・ランプ … 目くらまし・風車の羽 … すばやさ・水筒 … 守り）。',
+    desc: '取り出した道具を使う（パンは回復・ランプは目くらまし・風車の羽は素早さ・水筒は守り）。',
   },
 
   // ── 幕の ボス: ほしがりの影 ──
   m13h_claw: {
-    name: 'かげの爪', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.36 }, cast: '{a}が、黒い爪で、{t}をひっかいた！', anim: 'c13h_claw',
+    name: '影の爪', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 0.34 }, cast: '{a}が、黒い爪で、{t}をひっかいた！', anim: 'c13h_claw',
     desc: '黒い爪でひっかいて、1人にダメージ。',
   },
   m13h_hand: {
-    name: 'のびる手', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.36 }, cast: '{a}の手が、にゅうっとのびて、{t}をつかんだ！', anim: 'c13h_hand',
+    name: '伸びる手', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 0.34 }, cast: '{a}の手が、にゅうっと伸びて、{t}をつかんだ！', anim: 'c13h_hand',
     desc: '長くのびる手でつかんで、1人にダメージ。',
   },
   m13h_swirl: {
     name: '黒いうず', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [270, 294], thr: 99, element: 'dark' }, cast: '{a}のまわりに、黒いうずが、ぐるぐると広がった！', anim: 'c13h_swirl',
+    effect: { type: 'magic', base: [270, 294], thr: 99, element: 'dark' }, cast: '{a}の周りに、黒いうずが、ぐるぐると広がった！', anim: 'c13h_swirl',
     desc: '黒いうずを広げて、敵みんなに闇のダメージ。',
   },
   m13h_voice: {
@@ -115,18 +115,18 @@ export const C13D_ABILITIES = {
   },
   // ── とくべつ ──
   [REACH]: {
-    name: 'しるしに手をのばす', kind: 'monster', target: 'self',
+    name: 'しるしに手を伸ばす', kind: 'monster', target: 'self',
     effect: { type: 'c13dReach' }, cast: '', anim: 'c13h_reach',
-    desc: '約束のしるしに、手をのばす。つぎの番に、しるしを1つうばう。その前に攻撃を集めると、取りもどせる。',
+    desc: '約束のしるしに、手を伸ばす。つぎの番に、しるしを1つうばう。その前に攻撃を集めると、取り戻せる。',
   },
   [STEAL]: {
     name: 'しるしをうばう', kind: 'monster', target: 'self',
     effect: { type: 'c13dSteal' }, cast: '', anim: 'c13h_steal',
-    desc: '約束のしるしを1つうばって、その国の力を使う（水 … 回復・実り … 攻撃・明かり … 目くらまし・風 … すばやさ）。',
+    desc: '約束のしるしを1つうばって、その国の力を使う（水は回復・実りは攻撃・明かりは目くらまし・風は素早さ）。',
   },
   [FLINCH]: {
     name: 'ひるむ', kind: 'monster', target: 'self',
     effect: { type: 'c13dFlinch' }, cast: '', anim: 'c13h_flinch',
-    desc: 'しるしを取りもどされて、ひるんでいる。',
+    desc: 'しるしを取り戻されて、ひるんでいる。',
   },
 };

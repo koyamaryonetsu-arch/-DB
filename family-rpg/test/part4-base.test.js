@@ -15,6 +15,8 @@ import { MONSTERS_C13A, C13A_MINIONS } from '../public/js/shared/data/monsters-c
 import { MONSTERS_C13B, C13B_MINIONS } from '../public/js/shared/data/monsters-c13b.js';
 // 第4部 第2章 第3幕 B班（ふつうの 魔物 6・空飛ぶ猿の兵たち・西の魔女 ウエスティア）
 import { MONSTERS_C13C, C13C_MINIONS } from '../public/js/shared/data/monsters-c13c.js';
+// 第4部 第2章 第4幕 B班（ふつうの 魔物 6・ポケット団 さいごの 挑戦・ほしがりの影）
+import { MONSTERS_C13D, C13D_MINIONS } from '../public/js/shared/data/monsters-c13d.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -133,8 +135,10 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第4部 第2章 第2幕 B班
     'c13b_franken', 'c13b_dracul',
     // 第4部 第2章 第3幕 B班
-    'c13c_monkeys', 'c13c_witch']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C)]);
+    'c13c_monkeys', 'c13c_witch',
+    // 第4部 第2章 第4幕 B班
+    'c13d_pocket', 'c13d_shadow']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D)]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -297,7 +301,7 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
     delete MONSTERS[sp];
   }
   // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');

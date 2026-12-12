@@ -5,7 +5,7 @@
 // 出現表（encounters-c13d.js）: t13d_lake（まんなかの湖。Lv144〜145）・t13d_tower（四つ角の塔。Lv145〜146）
 // ふつうの 魔物 6しゅ（どれも 仲間に なる。region: 7。今 ある 絵の 色・大きさを かえた もの）
 //   湖 … みずうみカモメ（あばれカモメ）・しずくぷるりん（夜光ぷるりん）・ぬしヘビ（海蛇）
-//   塔 … 約束ランプ（ひとだまランプ）・四つ角ガーゴイル（石のガーゴイル）・塔の見はり騎士（からくり騎士）
+//   塔 … 約束ランプ（ひとだまランプ）・四つ角ガーゴイル（石のガーゴイル）・塔の見張り騎士（からくり騎士）
 //
 // ・中ボス「ポケット団」さいごの 挑戦（塔の とちゅう。Lv145。ムーサ・コージ・ニャンジ。え は 第1章の ポケット団）
 //   1. 3人が tool.first（その あと tool.every）回 動くと、つぎに 動く 1人が 前ぶれ（4つの 国の 道具を 1つ 出す。攻撃 しない）
@@ -105,7 +105,7 @@ export const MONSTERS_C13D = {
     race: 'beast', size: 'm', hit: 'claw', region: 7,
     resist: { fire: 1.0, ice: 1.0, wind: 0.7, bolt: 1.25, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.3, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm13q_gl_dive' }, { w: 2, id: 'm13q_gl_call', cond: 'notRecent:m13q_gl_call' }, { w: 1, id: 'attack' }],
-    desc: 'まんなかの湖の上を、くるくる飛んでいるカモメ。島の塔のまわりで、ずっと何かを見はっている。雷がよく効く。',
+    desc: 'まんなかの湖の上を、くるくる飛んでいるカモメ。島の塔の周りで、ずっと何かを見張っている。雷がよく効く。',
   },
   // しずくぷるりん: 夜光ぷるりんの 色がえ（すんだ 水色）
   c13d_jelly: {
@@ -113,7 +113,7 @@ export const MONSTERS_C13D = {
     race: 'slime', size: 'm', hit: 'smash', region: 7,
     resist: { fire: 0.8, ice: 1.0, wind: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0.4, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm13q_jl_sting' }, { w: 2, id: 'm13q_jl_glow', cond: 'notRecent:m13q_jl_glow' }, { w: 1, id: 'attack' }],
-    desc: '湖のしずくが集まって生まれた、すきとおったぷるりん。月の夜には、湖いっぱいに光る。雷がよく効く。',
+    desc: '湖のしずくが集まって生まれた、透き通ったぷるりん。月の夜には、湖いっぱいに光る。雷がよく効く。',
   },
   // ぬしヘビ: 海蛇の 色がえ（深い みどり）
   c13d_serpent: {
@@ -141,13 +141,13 @@ export const MONSTERS_C13D = {
     actions: [{ w: 3, id: 'm13q_gg_claw' }, { w: 1, id: 'm13q_gg_stone', cond: 'notRecent:m13q_gg_stone' }, { w: 2, id: 'attack' }],
     desc: '塔の四つ角に、一ぴきずつ座っている石の番人。王たちの話し合いを、じっと守ってきた。爆発がよく効く。',
   },
-  // 塔の見はり騎士: からくり騎士の 色がえ（4つの 国の 色の よろい）
+  // 塔の見張り騎士: からくり騎士の 色がえ（4つの 国の 色の よろい）
   c13d_knight: {
-    name: '塔の見はり騎士', lv: 146, hp: 5240, mp: 240, str: 810, def: 580, agi: 280, mag: 500, exp: 13460, gold: 4570,
+    name: '塔の見張り騎士', lv: 146, hp: 5240, mp: 240, str: 810, def: 580, agi: 280, mag: 500, exp: 13460, gold: 4570,
     race: 'material', size: 'm', hit: 'slash', region: 7,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0, sleep: 0.2, confuse: 0.4 }, drops: { common: ['moonherb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm13q_kn_slash' }, { w: 2, id: 'm13q_kn_rally', cond: 'notRecent:m13q_kn_rally' }, { w: 1, id: 'attack' }],
-    desc: '話し合いの島の塔を、昔から見はっている、からくりの騎士。4つの国の色のよろいを着ている。雷がよく効く。',
+    desc: '話し合いの島の塔を、昔から見張っている、からくりの騎士。4つの国の色のよろいを着ている。雷がよく効く。',
   },
 
   // ── 中ボス: ポケット団 さいごの 挑戦（四つ角の 塔の とちゅう。Lv145。3人）──
@@ -160,7 +160,7 @@ export const MONSTERS_C13D = {
     drops: { bonus: ['star_iron'], medal: C13D_MEDAL[C13D_MUSA] }, resist: TRIO_RES,
     c13d: POCKET({ role: 'musa' }),
     actions: [{ w: 3, id: 'm12m_whip' }, { w: 1, id: 'm12m_kiss', cond: 'notRecent:m12m_kiss' }, { w: 2, id: 'attack' }],
-    desc: 'ポケット団の、気の強いリーダー。4つの国で集めた道具を持って、さいごの勝負をいどんでくる。',
+    desc: 'ポケット団の、気の強いリーダー。4つの国で集めた道具を持って、最後の勝負をいどんでくる。',
   },
   [C13D_KOJI]: {
     name: KOJI_NAME, short: KOJI_NAME, lv: 145, hp: 9200, mp: 9999, str: 2080, def: 440, agi: 280, mag: 1150, exp: 34400, gold: 12800,
@@ -178,7 +178,7 @@ export const MONSTERS_C13D = {
     drops: { bonus: ['magic_powder'] }, resist: TRIO_RES,
     c13d: POCKET({ role: 'nyanji' }),
     actions: [{ w: 2, id: 'm12n_bomb', cond: 'notRecent:m12n_bomb' }, { w: 2, id: 'm12n_net', cond: 'notRecent:m12n_net' }, { w: 2, id: 'm12n_peel', cond: 'notRecent:m12n_peel' }, { w: 2, id: 'm12n_scratch' }],
-    desc: 'ポケット団の、しゃべるねこ。袋の中は、4つの国のおみやげで、ぱんぱんだ。',
+    desc: 'ポケット団の、しゃべるねこ。袋の中は、4つの国のお土産で、ぱんぱんだ。',
   },
 
   // ── 幕の ボス: ほしがりの影（塔の 上の 円い 部屋。Lv146）──
@@ -191,7 +191,7 @@ export const MONSTERS_C13D = {
     drops: { bonus: ['c13d_shadow_shard', 'star_iron'], medal: C13D_MEDAL[C13D_SHADOW] }, resist: SHADOW_RES,
     c13d: SHADOW({ role: 'shadow' }),
     actions: [{ w: 3, id: 'm13h_claw' }, { w: 2, id: 'm13h_hand', cond: 'notRecent:m13h_hand' }, { w: 2, id: 'm13h_swirl', cond: 'notRecent:m13h_swirl' }, { w: 1, id: 'm13h_voice', cond: 'notRecent:m13h_voice' }],
-    desc: '湖の底から、のぼってきた黒い影。人の大事な物を見ると、ほしくて、ほしくて、たまらなくなる。',
+    desc: '湖の底から、上ってきた黒い影。人の大事な物を見ると、ほしくて、ほしくて、たまらなくなる。',
   },
 };
 
