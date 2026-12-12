@@ -2,8 +2,8 @@
 // ・え: ムーサと コージは 名乗りの 前ぶれ・名乗りの 間 ポーズの え（コマ 2・3）。大ダコは 勝った あと 目を 回す え（コマ 2・3）
 // ・しるし（え の 下）: 名乗りの 前ぶれ「名乗りが始まる！」・名乗りの 間「名乗り中 守り↑」・大ダコの 本体「足 のこり3本」
 // ・大きな 知らせ: 名乗りの 前ぶれ・名乗りの おわり・下がった・足を たおした・にげていった
-import { C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from '../shared/data/monsters-c12a.js?v=8ca426d403f1';
-import { monsterCanvas } from './render/monsters.js?v=8ca426d403f1';
+import { C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from '../shared/data/monsters-c12a.js?v=0be2d07988a7';
+import { monsterCanvas } from './render/monsters.js?v=0be2d07988a7';
 
 // 全体の 技は がめんの まん中に 大きく（client/battle-ch4.js の SCREEN_ANIMS）
 export const C12A_SCREEN_ANIMS = ['c12e_stomp', 'c12a_echo', 'c12a_sand', 'c12a_fluff', 'c12a_moon', 'c12p_petal', 'c12n_bomb', 'c12o_ink', 'c12o_wave'];

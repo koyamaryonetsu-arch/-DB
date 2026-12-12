@@ -10,17 +10,17 @@
 //   ・前の 限界突破の 品（★1〜）は 前と 同じく 2わく
 //   ・あとから 素材を 足す 口: addFxMaterials（{ 素材の id: { weapon: 効果, armor: 効果, plus?: 値に 足す, n?: いる 数 } }）
 //   ・宝の地図 2.0（T班）の テーマの 素材 10しゅ（data/items-tm2.js。主の 宝箱・主が 落とす）: 1こ で 入れられて、効果の 値が +2（TM_MAT_PLUS）
-import { ITEMS } from './items.js?v=8ca426d403f1';
-import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js?v=8ca426d403f1';
-import { UPGRADE_TYPES } from './items-forge.js?v=8ca426d403f1';
+import { ITEMS } from './items.js?v=0be2d07988a7';
+import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js?v=0be2d07988a7';
+import { UPGRADE_TYPES } from './items-forge.js?v=0be2d07988a7';
 // 第4部 第1章 第1幕 B班: ボスの 素材「大ダコのすみ」（items-c12a.js。1こ で 入れられて 値 +1）
-import { C12A_FX_MATS } from './items-c12a.js?v=8ca426d403f1';
+import { C12A_FX_MATS } from './items-c12a.js?v=0be2d07988a7';
 // 第4部 第1章 第2幕 B班: ボスの 素材「ウズーラの貝がら」（items-c12b.js。1こ で 入れられて 値 +1）
-import { C12B_FX_MATS } from './items-c12b.js?v=8ca426d403f1';
+import { C12B_FX_MATS } from './items-c12b.js?v=0be2d07988a7';
 // 第4部 第1章 第3幕 B班: ボスの 素材「ワイダムの歯車」（items-c12c.js。1こ で 入れられて 値 +1）
-import { C12C_FX_MATS } from './items-c12c.js?v=8ca426d403f1';
+import { C12C_FX_MATS } from './items-c12c.js?v=0be2d07988a7';
 // 第4部 第1章 第4幕 B班: ボスの 素材「みなもとのしずく」（items-c12d.js。1こ で 入れられて 値 +1）
-import { C12D_FX_MATS } from './items-c12d.js?v=8ca426d403f1';
+import { C12D_FX_MATS } from './items-c12d.js?v=0be2d07988a7';
 
 // わくが 開く 鍛えた 回数（+3 で 1つめ・+5 で 2つめ）
 export const FX_SLOT_PLUS = [3, 5];

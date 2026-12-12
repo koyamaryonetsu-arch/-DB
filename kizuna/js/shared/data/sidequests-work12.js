@@ -11,10 +11,10 @@
 // 47. 人魚の子どもと、新しい歌（歌の 流れ）… 声が もどった 人魚の 子どもたちと、新しい 歌の 練習（えらぶ だけの 短い 話）
 // 48. しずんだ海賊船の、宝の地図（海賊の 流れ）… ぬれた 宝の 地図の しるしを 読む → 宝箱の 島に 宝が 出る
 // 49. 港の荷物の、帳面（会社員の 流れ）… 帳面の 数を 合わせ、荷物が 来ない わけを 調べる（かれた 川）
-import { S, N, proOf, need } from './fq-common.js?v=8ca426d403f1';
-import { rewardSteps } from './sidequests-work2.js?v=8ca426d403f1';
-import { quiz } from './sidequests-work9.js?v=8ca426d403f1';
-import { WQ12, WQ12_OPEN } from '../maps/work-quests12.js?v=8ca426d403f1';
+import { S, N, proOf, need } from './fq-common.js?v=0be2d07988a7';
+import { rewardSteps } from './sidequests-work2.js?v=0be2d07988a7';
+import { quiz } from './sidequests-work9.js?v=0be2d07988a7';
+import { WQ12, WQ12_OPEN } from '../maps/work-quests12.js?v=0be2d07988a7';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 const voiceOf = (start, done) => (who, lines, before, after) => (x) => {

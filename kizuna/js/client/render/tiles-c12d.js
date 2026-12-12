@@ -7,8 +7,8 @@
 // ・城の 古い 部屋: かべ絵（840）/ 都の 広場: 約束の 石（841。2コマ）
 // 水の 流れは 今 ある 洞窟の 水（CAVE_WATER）、湖は 今 ある 水（WATER）を 使う
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=8ca426d403f1';
-import { prand } from './pixel.js?v=8ca426d403f1';
+import { T } from '../../shared/tiles.js?v=0be2d07988a7';
+import { prand } from './pixel.js?v=0be2d07988a7';
 
 const ROCK = { d: '#3a4652', b: '#5a6a78', l: '#7a8a98', hl: '#a8b8c4', moss: '#4a7a6a' };
 function rockFloor(p, v) {
