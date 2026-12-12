@@ -10,19 +10,21 @@
 //   ・前の 限界突破の 品（★1〜）は 前と 同じく 2わく
 //   ・あとから 素材を 足す 口: addFxMaterials（{ 素材の id: { weapon: 効果, armor: 効果, plus?: 値に 足す, n?: いる 数 } }）
 //   ・宝の地図 2.0（T班）の テーマの 素材 10しゅ（data/items-tm2.js。主の 宝箱・主が 落とす）: 1こ で 入れられて、効果の 値が +2（TM_MAT_PLUS）
-import { ITEMS } from './items.js?v=9dd8a46ba8ff';
-import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js?v=9dd8a46ba8ff';
-import { UPGRADE_TYPES } from './items-forge.js?v=9dd8a46ba8ff';
+import { ITEMS } from './items.js?v=a6da5a1da926';
+import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js?v=a6da5a1da926';
+import { UPGRADE_TYPES } from './items-forge.js?v=a6da5a1da926';
 // 第4部 第1章 第1幕 B班: ボスの 素材「大ダコのすみ」（items-c12a.js。1こ で 入れられて 値 +1）
-import { C12A_FX_MATS } from './items-c12a.js?v=9dd8a46ba8ff';
+import { C12A_FX_MATS } from './items-c12a.js?v=a6da5a1da926';
 // 第4部 第1章 第2幕 B班: ボスの 素材「ウズーラの貝がら」（items-c12b.js。1こ で 入れられて 値 +1）
-import { C12B_FX_MATS } from './items-c12b.js?v=9dd8a46ba8ff';
+import { C12B_FX_MATS } from './items-c12b.js?v=a6da5a1da926';
 // 第4部 第1章 第3幕 B班: ボスの 素材「ワイダムの歯車」（items-c12c.js。1こ で 入れられて 値 +1）
-import { C12C_FX_MATS } from './items-c12c.js?v=9dd8a46ba8ff';
+import { C12C_FX_MATS } from './items-c12c.js?v=a6da5a1da926';
 // 第4部 第1章 第4幕 B班: ボスの 素材「みなもとのしずく」（items-c12d.js。1こ で 入れられて 値 +1）
-import { C12D_FX_MATS } from './items-c12d.js?v=9dd8a46ba8ff';
+import { C12D_FX_MATS } from './items-c12d.js?v=a6da5a1da926';
 // 第4部 第2章 第1幕 B班: ボスの 素材「グリンチョのごちそう袋」（items-c13a.js。1こ で 入れられて 値 +1）
-import { C13A_FX_MATS } from './items-c13a.js?v=9dd8a46ba8ff';
+import { C13A_FX_MATS } from './items-c13a.js?v=a6da5a1da926';
+// より道 2.0: めずらしい 素材 5つ（qv-items.js。1こ で 入れられて 値 +1）
+import { QV_FX_MATS } from './qv-items.js?v=a6da5a1da926';
 
 // わくが 開く 鍛えた 回数（+3 で 1つめ・+5 で 2つめ）
 export const FX_SLOT_PLUS = [3, 5];
@@ -97,6 +99,8 @@ addFxMaterials(C12C_FX_MATS);
 addFxMaterials(C12D_FX_MATS);
 // 第4部 第2章 第1幕 B班: グリンチョのごちそう袋（武器 悪魔に強い ／ 防具 HPアップ）
 addFxMaterials(C13A_FX_MATS);
+// より道 2.0: 黄金の角・青い火の羽・雨よびの玉・七色のこうら・星の子のきらきら粉
+addFxMaterials(QV_FX_MATS);
 
 // 部位 → 'weapon' | 'armor'（わくが ない 部位は null）
 export const fxPart = (id) => {

@@ -14,11 +14,11 @@
 import {
   C11C, C11C_ACT0, C11C_MAP, C11C_BATTLE, C11C_BOSS_MON, C11C_TRACKS, C11C_MECHA_NAME, C11C_ACE_NAME, C11C_ACE_SHORT,
   C11C_ALGOL_NAME, C11C_ALGOL_SPRITE, C11C_TRIO, C11C_TRIO_SPRITES, C11C_BACK, C11C_FRONT,
-} from '../maps/c11c-flags.js?v=9dd8a46ba8ff';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9dd8a46ba8ff';
-import { HALL_POS11C, REST_POS11C, DOOR_POS11C, CITY_POS11C } from '../maps/c11c-rows.js?v=9dd8a46ba8ff';
-import { MONSTERS } from './monsters.js?v=9dd8a46ba8ff';
-import { mergeBossHints } from './boss-hints.js?v=9dd8a46ba8ff';
+} from '../maps/c11c-flags.js?v=a6da5a1da926';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=a6da5a1da926';
+import { HALL_POS11C, REST_POS11C, DOOR_POS11C, CITY_POS11C } from '../maps/c11c-rows.js?v=a6da5a1da926';
+import { MONSTERS } from './monsters.js?v=a6da5a1da926';
+import { mergeBossHints } from './boss-hints.js?v=a6da5a1da926';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

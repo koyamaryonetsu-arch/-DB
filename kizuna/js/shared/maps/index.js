@@ -1,75 +1,77 @@
 // マップの ぜんたい（フィールド・どうくつ）と、そこに いる 人や たからばこ
-import { T, parseRows, TILE_INFO } from '../tiles.js?v=9dd8a46ba8ff';
-import { makeRng, hash2 } from '../rng.js?v=9dd8a46ba8ff';
-import { buildOverworld, PLACES, zoneAt, areaName, OW_W, OW_H, CAVE_ENTRANCE, FOREST_CLEARING, LAKE, SWAMP } from './overworld.js?v=9dd8a46ba8ff';
-import { CAVE_B1_ROWS, CAVE_B2_ROWS } from './cave-rows.js?v=9dd8a46ba8ff';
-import { npc } from './npc.js?v=9dd8a46ba8ff';
-import { buildCh2Maps, SEA_PLACES } from './ch2.js?v=9dd8a46ba8ff';
-import { buildTreasureFloor } from './treasure-cave.js?v=9dd8a46ba8ff';
-import { buildSecretFloor, buildSecretMaps, SD_DOOR_NPCS, SD_DOOR_TRIGGERS, SD_DOOR_SIGNS } from './secret-dungeon.js?v=9dd8a46ba8ff';
-import { addNightNpcs } from './night-npcs.js?v=9dd8a46ba8ff';
+import { T, parseRows, TILE_INFO } from '../tiles.js?v=a6da5a1da926';
+import { makeRng, hash2 } from '../rng.js?v=a6da5a1da926';
+import { buildOverworld, PLACES, zoneAt, areaName, OW_W, OW_H, CAVE_ENTRANCE, FOREST_CLEARING, LAKE, SWAMP } from './overworld.js?v=a6da5a1da926';
+import { CAVE_B1_ROWS, CAVE_B2_ROWS } from './cave-rows.js?v=a6da5a1da926';
+import { npc } from './npc.js?v=a6da5a1da926';
+import { buildCh2Maps, SEA_PLACES } from './ch2.js?v=a6da5a1da926';
+import { buildTreasureFloor } from './treasure-cave.js?v=a6da5a1da926';
+import { buildSecretFloor, buildSecretMaps, SD_DOOR_NPCS, SD_DOOR_TRIGGERS, SD_DOOR_SIGNS } from './secret-dungeon.js?v=a6da5a1da926';
+import { addNightNpcs } from './night-npcs.js?v=a6da5a1da926';
 // 第92回 D班: 第3部 第1章 第2幕の あとの より道と お仕事いらい 39〜41（大地の下に 人を 足す。maps/c9bd-side.js・maps/work-quests9.js）
-import { attachC9bdSide } from './c9bd-side.js?v=9dd8a46ba8ff';
+import { attachC9bdSide } from './c9bd-side.js?v=a6da5a1da926';
 // 第94回 D班: 第3部 第1章 第3幕・第4幕の あとの より道と お仕事いらい 42・43（大地の下・地下の川・くぼ地に 人を 足す。maps/c9cd-side.js・maps/work-quests10.js）
-import { attachC9cdSide } from './c9cd-side.js?v=9dd8a46ba8ff';
-import { attachCasino } from './casino.js?v=9dd8a46ba8ff';
-import { buildCh3Maps, ch3SearchMats, NORTH_SPARKLE_LOOT } from './ch3.js?v=9dd8a46ba8ff';
-import { buildCh4Maps, ch4SearchMats, SOUTH_SPARKLE_LOOT } from './ch4.js?v=9dd8a46ba8ff';
-import { attachLab } from './labyrinth.js?v=9dd8a46ba8ff';
-import { attachTower } from './tower.js?v=9dd8a46ba8ff';
-import { attachKumoi } from './kumoi.js?v=9dd8a46ba8ff';
-import { attachHoshiyomi } from './hoshiyomi.js?v=9dd8a46ba8ff';
-import { attachEarth } from './earth.js?v=9dd8a46ba8ff';
-import { attachCastle } from './castle.js?v=9dd8a46ba8ff';
-import { attachCastleTop } from './castle-top.js?v=9dd8a46ba8ff';
-import { attachFamilyQuests } from './family-quests.js?v=9dd8a46ba8ff';
+import { attachC9cdSide } from './c9cd-side.js?v=a6da5a1da926';
+import { attachCasino } from './casino.js?v=a6da5a1da926';
+import { buildCh3Maps, ch3SearchMats, NORTH_SPARKLE_LOOT } from './ch3.js?v=a6da5a1da926';
+import { buildCh4Maps, ch4SearchMats, SOUTH_SPARKLE_LOOT } from './ch4.js?v=a6da5a1da926';
+import { attachLab } from './labyrinth.js?v=a6da5a1da926';
+import { attachTower } from './tower.js?v=a6da5a1da926';
+import { attachKumoi } from './kumoi.js?v=a6da5a1da926';
+import { attachHoshiyomi } from './hoshiyomi.js?v=a6da5a1da926';
+import { attachEarth } from './earth.js?v=a6da5a1da926';
+import { attachCastle } from './castle.js?v=a6da5a1da926';
+import { attachCastleTop } from './castle-top.js?v=a6da5a1da926';
+import { attachFamilyQuests } from './family-quests.js?v=a6da5a1da926';
+// より道 2.0（攻めの クエスト）: 出会いの 人・しらべる 所・手配書の 板（maps/quests-v2.js）
+import { attachQuestsV2 } from './quests-v2.js?v=a6da5a1da926';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
-import { attachCh6 } from './ch6.js?v=9dd8a46ba8ff';
+import { attachCh6 } from './ch6.js?v=a6da5a1da926';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
-import { attachMonArena } from './monarena-a.js?v=9dd8a46ba8ff';
+import { attachMonArena } from './monarena-a.js?v=a6da5a1da926';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
-import { attachGachaR88 } from './gacha-r88.js?v=9dd8a46ba8ff';
+import { attachGachaR88 } from './gacha-r88.js?v=a6da5a1da926';
 // 第117回 G1班: メインストーリーの 宝箱の 装備を お金・素材・たね・小さな メダル に（data/chest-swap.js）
-import { swapStoryChests } from '../data/chest-swap.js?v=9dd8a46ba8ff';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=9dd8a46ba8ff';
+import { swapStoryChests } from '../data/chest-swap.js?v=a6da5a1da926';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=a6da5a1da926';
 // 第88回 G3班: まぼろしの回廊（ルミナの町の 星の神殿の 下。maps/rivals-r88.js）
-import { attachRivalHall } from './rivals-r88.js?v=9dd8a46ba8ff';
+import { attachRivalHall } from './rivals-r88.js?v=a6da5a1da926';
 // 第90回 A班: 第3部 第1章 第1幕「星ふるえの夜」（maps/c9a.js）
-import { attachC9a } from './c9a.js?v=9dd8a46ba8ff';
+import { attachC9a } from './c9a.js?v=a6da5a1da926';
 // 第91回 A班: 第3部 第1章 第2幕「鉱山の底の先」（maps/c9b.js）
-import { attachC9b } from './c9b.js?v=9dd8a46ba8ff';
+import { attachC9b } from './c9b.js?v=a6da5a1da926';
 // 第92回 A班: 第3部 第1章 第3幕「さかさのピラミッド」（maps/c9c.js）
-import { attachC9c } from './c9c.js?v=9dd8a46ba8ff';
+import { attachC9c } from './c9c.js?v=a6da5a1da926';
 // 第93回 A班: 第3部 第1章 第4幕「星のはかば」（maps/c9d.js）
-import { attachC9d } from './c9d.js?v=9dd8a46ba8ff';
+import { attachC9d } from './c9d.js?v=a6da5a1da926';
 // 第94回 A班: 第3部 第2章 第1幕「赤と緑」（maps/c10a.js）
-import { attachC10a } from './c10a.js?v=9dd8a46ba8ff';
+import { attachC10a } from './c10a.js?v=a6da5a1da926';
 // 第95回 A班: 第3部 第2章 第2幕「青と白」（maps/c10b.js）
-import { attachC10b } from './c10b.js?v=9dd8a46ba8ff';
+import { attachC10b } from './c10b.js?v=a6da5a1da926';
 // 第97回 A班: 第3部 第2章 第3幕「紫と、うばわれた音」（maps/c10c.js）
-import { attachC10c } from './c10c.js?v=9dd8a46ba8ff';
+import { attachC10c } from './c10c.js?v=a6da5a1da926';
 // 第99回 A班: 第3部 第2章 第4幕「金の音と、星の橋」（maps/c10d.js）
-import { attachC10d } from './c10d.js?v=9dd8a46ba8ff';
+import { attachC10d } from './c10d.js?v=a6da5a1da926';
 // 第100回 A班: 第3部 第3章 第1幕「星の船と、星座の島」（maps/c11a.js）
-import { attachC11a } from './c11a.js?v=9dd8a46ba8ff';
+import { attachC11a } from './c11a.js?v=a6da5a1da926';
 // 第102回 A班: 第3部 第3章 第2幕「月の都と、名前のランプ」（maps/c11b.js）
-import { attachC11b } from './c11b.js?v=9dd8a46ba8ff';
+import { attachC11b } from './c11b.js?v=a6da5a1da926';
 // 第103回 A班: 第3部 第3章 第3幕「はかりの回ろうと、ふたつの光」（maps/c11c.js）
-import { attachC11c } from './c11c.js?v=9dd8a46ba8ff';
+import { attachC11c } from './c11c.js?v=a6da5a1da926';
 // 第104回 A班: 第3部 第3章 第4幕「かがやきの女王と、八つめの音」（maps/c11d.js）
-import { attachC11d } from './c11d.js?v=9dd8a46ba8ff';
+import { attachC11d } from './c11d.js?v=a6da5a1da926';
 // 第120回 A班: 第4部 第1章 第1幕「流れついた手紙」（maps/c12a.js）
-import { attachC12a } from './c12a.js?v=9dd8a46ba8ff';
+import { attachC12a } from './c12a.js?v=a6da5a1da926';
 // 第121回 A班: 第4部 第1章 第2幕「大うずの帯」（maps/c12b.js）
-import { attachC12b } from './c12b.js?v=9dd8a46ba8ff';
+import { attachC12b } from './c12b.js?v=a6da5a1da926';
 // 第122回 A班: 第4部 第1章 第3幕「水をためる国」（maps/c12c.js）
-import { attachC12c } from './c12c.js?v=9dd8a46ba8ff';
+import { attachC12c } from './c12c.js?v=a6da5a1da926';
 // 第123回 A班: 第4部 第1章 第4幕「みなもとの約束」（maps/c12d.js）
-import { attachC12d } from './c12d.js?v=9dd8a46ba8ff';
+import { attachC12d } from './c12d.js?v=a6da5a1da926';
 // 第124回 A班: 第4部 第2章 第1幕「食べ物の国」（maps/c13a.js）
-import { attachC13a } from './c13a.js?v=9dd8a46ba8ff';
+import { attachC13a } from './c13a.js?v=a6da5a1da926';
 // 第125回 A班: 第4部 第2章 第2幕「明かりの国」（maps/c13b.js）
-import { attachC13b } from './c13b.js?v=9dd8a46ba8ff';
+import { attachC13b } from './c13b.js?v=a6da5a1da926';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -420,6 +422,8 @@ function buildMaps() {
   attachC9bdSide(maps);
   // 第94回 D班: 第3幕・第4幕の あとの より道と お仕事いらい 42・43（地下の川・くぼ地が できた あと。maps/c9cd-side.js）
   attachC9cdSide(maps);
+  // より道 2.0: 出会いの 人・しらべる 所・手配書の 板（maps/quests-v2.js。町が ぜんぶ できた あと）
+  attachQuestsV2(maps);
   // 第117回 G1班: 物語の 宝箱から 装備を 出さない（宝の地図の 洞窟・ひみつのダンジョンは ここを 通らない）
   swapStoryChests(maps, MEDAL_SPOT_BY_ID);
   for (const m of Object.values(maps)) finishMap(m);

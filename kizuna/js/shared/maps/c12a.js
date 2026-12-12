@@ -7,20 +7,20 @@
 //   ささやきの森の 北の はし … 森の おくへの 道（c12a_orca）/ コガネ地方の 砂ばく … うもれた 船の へさき・下への 口（c12a_orca）/
 //   月の都（おもて）… 機織りの 2人（c12a_orca）・西の かべの そばの 小舟（c12a_weave。かべは こわさない）
 // ・新しい なぞの しくみは 入れない（宝箱・はしご・おもい たるを おす くらい。たるは フラグで 動く 門 … gates）
-import { T } from '../tiles.js?v=9dd8a46ba8ff';
-import { npc } from './npc.js?v=9dd8a46ba8ff';
-import { parseRows16 } from './past.js?v=9dd8a46ba8ff';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=9dd8a46ba8ff';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=9dd8a46ba8ff';
-import { swapMedalId } from '../data/chest-swap.js?v=9dd8a46ba8ff';
-import { attachWorkQuests11 } from './work-quests11.js?v=9dd8a46ba8ff';
-import { PORT } from './sea.js?v=9dd8a46ba8ff';
-import { C12A, C12A_PARTS, C12A_ACT0, C12A_TRACKS } from './c12a-flags.js?v=9dd8a46ba8ff';
-import { C12A_MAP, C12A_MAP_IDS, C12A_MARK, C12A_TABLE, C12A_SEA, C12A_HILL, C12A_DESERT, C12A_CITY, C12A_ORCA_NAME, C12A_ELDER_NAME } from './c12a-names.js?v=9dd8a46ba8ff';
+import { T } from '../tiles.js?v=a6da5a1da926';
+import { npc } from './npc.js?v=a6da5a1da926';
+import { parseRows16 } from './past.js?v=a6da5a1da926';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a6da5a1da926';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=a6da5a1da926';
+import { swapMedalId } from '../data/chest-swap.js?v=a6da5a1da926';
+import { attachWorkQuests11 } from './work-quests11.js?v=a6da5a1da926';
+import { PORT } from './sea.js?v=a6da5a1da926';
+import { C12A, C12A_PARTS, C12A_ACT0, C12A_TRACKS } from './c12a-flags.js?v=a6da5a1da926';
+import { C12A_MAP, C12A_MAP_IDS, C12A_MARK, C12A_TABLE, C12A_SEA, C12A_HILL, C12A_DESERT, C12A_CITY, C12A_ORCA_NAME, C12A_ELDER_NAME } from './c12a-names.js?v=a6da5a1da926';
 import {
   HOUSE_ROWS, HOUSE_POS, PIER12A, SEA_POS12A, FOREST_ROWS, FOREST_POS, WRECK_ROWS, WRECK_POS, DESERT_POS12A, ISLE_ROWS, ISLE_POS,
   CITY_POS12A, HILL_POS12A, WOODS_POS12A,
-} from './c12a-rows.js?v=9dd8a46ba8ff';
+} from './c12a-rows.js?v=a6da5a1da926';
 
 export const CH12A_MAPS = [...C12A_MAP_IDS];
 const { wood: WOOD, anchor: ANCHOR, sail: SAIL } = C12A_PARTS;

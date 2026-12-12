@@ -13,22 +13,22 @@
 //   → 前の 文「第3部　クリア！　おめでとう！…」は story-c11.js が 表から ぬく（progress.js の repairObjective が すすみぐあいから なおす）
 //   → 仲間の ひとこと（C12_START_TALK）・行き先（C12_START_TARGETS … 港長ガモン）も 新しい 文の 物に なる
 // story-c11.js から 読まれるので、story.js・story-c9*.js・story-c10*.js・story-c11.js を import しない こと（maps の フラグと story-c11d.js の 文だけ）
-import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=9dd8a46ba8ff';
-import { C11D_OBJ } from './story-c11d.js?v=9dd8a46ba8ff';
+import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=a6da5a1da926';
+import { C11D_OBJ } from './story-c11d.js?v=a6da5a1da926';
 // 第120回 A班: 第1幕「流れついた手紙」（story-c12a.js）
-import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=9dd8a46ba8ff';
+import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=a6da5a1da926';
 // 第121回 A班: 第2幕「大うずの帯」（story-c12b.js。maps/c12b-flags.js の PART4_C12B_OPEN が false の 間は 何も かわらない）
-import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=9dd8a46ba8ff';
-import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=9dd8a46ba8ff';
+import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=a6da5a1da926';
+import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=a6da5a1da926';
 // 第122回 A班: 第3幕「水をためる国」（story-c12c.js。maps/c12c-flags.js の PART4_C12C_OPEN が false の 間は 何も かわらない）
-import { PART4_C12C_OPEN, C12C_LINE } from '../maps/c12c-flags.js?v=9dd8a46ba8ff';
-import { applyCh12c, c12cTitleSteps, CH12C_PROGRESS, CH12C_OBJECTIVE_TARGETS, CH12C_OBJECTIVE_TALK, C12C_OBJ } from './story-c12c.js?v=9dd8a46ba8ff';
+import { PART4_C12C_OPEN, C12C_LINE } from '../maps/c12c-flags.js?v=a6da5a1da926';
+import { applyCh12c, c12cTitleSteps, CH12C_PROGRESS, CH12C_OBJECTIVE_TARGETS, CH12C_OBJECTIVE_TALK, C12C_OBJ } from './story-c12c.js?v=a6da5a1da926';
 // 第123回 A班: 第4幕「みなもとの約束」（story-c12d.js。maps/c12d-flags.js の PART4_C12D_OPEN が false の 間は 何も かわらない）
-import { PART4_C12D_OPEN, C12D_LINE } from '../maps/c12d-flags.js?v=9dd8a46ba8ff';
-import { applyCh12d, c12dTitleSteps, CH12D_PROGRESS, CH12D_OBJECTIVE_TARGETS, CH12D_OBJECTIVE_TALK, C12D_OBJ } from './story-c12d.js?v=9dd8a46ba8ff';
+import { PART4_C12D_OPEN, C12D_LINE } from '../maps/c12d-flags.js?v=a6da5a1da926';
+import { applyCh12d, c12dTitleSteps, CH12D_PROGRESS, CH12D_OBJECTIVE_TARGETS, CH12D_OBJECTIVE_TALK, C12D_OBJ } from './story-c12d.js?v=a6da5a1da926';
 // 第124回 A班: 第2章「四つの王国」の 国の 幕（data/c13-kingdoms.js。maps/c13-flags.js の 国の 表で どれかが 開いて いると、第1章 クリアの 文が かわる）
-import { anyKingdomOpen, kingdomsObjective } from './c13-kingdoms.js?v=9dd8a46ba8ff';
-import { C13_KINGDOMS } from '../maps/c13-flags.js?v=9dd8a46ba8ff';
+import { anyKingdomOpen, kingdomsObjective } from './c13-kingdoms.js?v=a6da5a1da926';
+import { C13_KINGDOMS } from '../maps/c13-flags.js?v=a6da5a1da926';
 
 // ───── 第4部 第1章の 一本の 線（STORY_STEPS の c11_act4 の うしろ）─────
 // 材料 3つ（すきな じゅん）と 中ボスは 線に 入れない。第2幕からは うしろに 足す（CH12_STEPS.push(...)）

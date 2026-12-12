@@ -7,10 +7,10 @@
 //   52. かれ川の村の、具合の悪い人（人を 助ける 流れ。この ゲームに 医者・看護師は ない ので、回復の 呪文の 僧侶 → 賢者・パラディン など）… 村に 着いた あと から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=9dd8a46ba8ff';
-import { C12C } from './c12c-flags.js?v=9dd8a46ba8ff';
-import { C12C_MAP } from './c12c-names.js?v=9dd8a46ba8ff';
-import { VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C } from './c12c-rows.js?v=9dd8a46ba8ff';
+import { npc } from './npc.js?v=a6da5a1da926';
+import { C12C } from './c12c-flags.js?v=a6da5a1da926';
+import { C12C_MAP } from './c12c-names.js?v=a6da5a1da926';
+import { VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C } from './c12c-rows.js?v=a6da5a1da926';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ13_OPEN = { patrol: C12C.king, drycook: C12C.village, nurse: C12C.village };

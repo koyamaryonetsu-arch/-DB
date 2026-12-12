@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 12）
 // 人: ルミエラ女王（明かりの 色の ドレス・ティアラ）… C13B_NPC_LOOKS（今の 人の 絵の しくみ）
 // とくべつな え: 城の 門番（2階の とびらの 前。大きな 体・頭の ボルト）・夜の 伯爵（塔の 上・クリアの あとの 女王の 間。マント）
-import { Painter } from './pixel.js?v=9dd8a46ba8ff';
+import { Painter } from './pixel.js?v=a6da5a1da926';
 
 export const C13B_NPC_LOOKS = {
   c13b_queen: { hair: '#f0d070', hairStyle: 'long', skin: 0, outfit: 'dress', cloth: '#f4e6a8', female: true, hat: 'tiara', hatGem: '#ffd040' },

@@ -3,8 +3,8 @@
 //   ロボが こわれると ロボは ふつうに 消えて、第1幕の え の 3人（c12d_musa など）が 出て くる
 // ・しるし（え の 下）: ロボ「中に3人！」／ ガブリュウ「水を飲むぞ！」と 止める までの ゲージ・せきこむ 番は「ゲホゲホ」
 // ・大きな 知らせ: 水を 飲む 前ぶれ・止めた・飲んだ・ロボが こわれた・3人が 下がった・勝った（にげた・ねむった）
-import { C12D_ROBO, C12D_GABRYU, C12D_GABRYU_SLEEP, GABRYU_NAME, POCKET_NAME } from '../shared/data/monsters-c12d.js?v=9dd8a46ba8ff';
-import { monsterCanvas } from './render/monsters.js?v=9dd8a46ba8ff';
+import { C12D_ROBO, C12D_GABRYU, C12D_GABRYU_SLEEP, GABRYU_NAME, POCKET_NAME } from '../shared/data/monsters-c12d.js?v=a6da5a1da926';
+import { monsterCanvas } from './render/monsters.js?v=a6da5a1da926';
 
 export const SLEEP_ART = C12D_GABRYU_SLEEP;
 // 全体の 技は がめんの まん中に 大きく（client/battle-ch4.js の SCREEN_ANIMS）

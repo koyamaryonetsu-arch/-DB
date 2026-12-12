@@ -6,8 +6,8 @@
 // ・よいやみ村: 小さな ランプ（901 消えて いる・902 ともった。2コマ）/ 大きな 灯ろう（903・904。2コマ）
 // ・北の 暗い 道: 森の 門（905）/ 東の 崖の 上（911）/ 塔の 上: 胸かべ（908）・屋上（909）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=9dd8a46ba8ff';
-import { prand } from './pixel.js?v=9dd8a46ba8ff';
+import { T } from '../../shared/tiles.js?v=a6da5a1da926';
+import { prand } from './pixel.js?v=a6da5a1da926';
 
 const ST = { d: '#2a2030', b: '#4a3a4a', l: '#6a5a6a', ln: '#3a2e3e' };
 function castleFloor(p, v) {

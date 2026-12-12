@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 8）
 // 人（C12C_NPC_LOOKS）: 手紙の 子 ミオ・水の 国の ミズハ王・ダムを 作った 博士
 // とくべつな え: あわの ロボ（ダムの 3階の 中ボスの すがた）・博士の 大きな マシン（制御室の ボスの すがた）・空とぶ カプセル
-import { Painter } from './pixel.js?v=9dd8a46ba8ff';
+import { Painter } from './pixel.js?v=a6da5a1da926';
 
 export const C12C_NPC_LOOKS = {
   c12c_mio: { hair: '#3a6ac8', hairStyle: 'twin', skin: 0, outfit: 'dress', cloth: '#5ab8e8', female: true, small: true },

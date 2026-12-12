@@ -9,38 +9,40 @@
 //    rider(view, f) … { x, y（人の 絵の ひだりうえ。du）, crop（上から 何ドット 見せるか）, frame（人の コマ） }
 //  ・じめんは 絵の いちばん 下から 2ドット 上（人の 絵と おなじ。2D の かげ・2.5D の 足もとが そろう）
 // テスト（test/vehicles.test.js）は paintVehicle で、すべての 乗り物・むき・コマに 絵が あるかを 見る
-import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js?v=9dd8a46ba8ff';
-import { addFamilyVehicleArt } from './family-art.js?v=9dd8a46ba8ff';
+import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js?v=a6da5a1da926';
+import { addFamilyVehicleArt } from './family-art.js?v=a6da5a1da926';
+// より道 2.0: 出会いクエストの 乗り物（qv-art.js）
+import { addQvVehicleArt } from './qv-art.js?v=a6da5a1da926';
 // 第50回 D3: 景品の 乗り物（色がえで 使い回す）
-import { addPrizeVehicleArt } from './prize-vehicle-art.js?v=9dd8a46ba8ff';
+import { addPrizeVehicleArt } from './prize-vehicle-art.js?v=a6da5a1da926';
 // 第2部 第6章 Step 6: ぜんまい馬（千年前でも 乗れる。vehicle-tokei.js）
-import { addTokeiVehicleArt } from './vehicle-tokei.js?v=9dd8a46ba8ff';
+import { addTokeiVehicleArt } from './vehicle-tokei.js?v=a6da5a1da926';
 // 第43回: ヨッシー（マリオ・ピーチ）
-import { addR43jVehicleArt } from './vehicle-r43j.js?v=9dd8a46ba8ff';
+import { addR43jVehicleArt } from './vehicle-r43j.js?v=a6da5a1da926';
 // 第79回: 幻の職業の 乗り物（vehicle-phantom.js）
-import { addPhantomVehicleArt } from './vehicle-phantom.js?v=9dd8a46ba8ff';
+import { addPhantomVehicleArt } from './vehicle-phantom.js?v=a6da5a1da926';
 // 第82回 A: 二またの大ねこ（犬夜叉の 系統。vehicle-r82a.js）
-import { addR82aVehicleArt } from './vehicle-r82a.js?v=9dd8a46ba8ff';
+import { addR82aVehicleArt } from './vehicle-r82a.js?v=a6da5a1da926';
 // 第82回 B班: 大きなトラ（YAIBA の 系統。vehicle-r82b.js）
-import { addR82bVehicleArt } from './vehicle-r82b.js?v=9dd8a46ba8ff';
+import { addR82bVehicleArt } from './vehicle-r82b.js?v=a6da5a1da926';
 // 第83回 B班: がたがたの先生の自転車（ぬ〜べ〜の 系統。vehicle-r83b.js）
-import { addR83bVehicleArt } from './vehicle-r83b.js?v=9dd8a46ba8ff';
+import { addR83bVehicleArt } from './vehicle-r83b.js?v=a6da5a1da926';
 // 第83回 A班: 空飛ぶカバ（封神演義の 系統。vehicle-r83a.js）
-import { addR83aVehicleArt } from './vehicle-r83a.js?v=9dd8a46ba8ff';
+import { addR83aVehicleArt } from './vehicle-r83a.js?v=a6da5a1da926';
 // 第84回 B班: パンダ（らんま1/2 の 系統。vehicle-r84b.js）
-import { addR84bVehicleArt } from './vehicle-r84b.js?v=9dd8a46ba8ff';
+import { addR84bVehicleArt } from './vehicle-r84b.js?v=a6da5a1da926';
 // 第84回 A班: 青いれい界の鳥（幽☆遊☆白書の 系統。vehicle-r84a.js）
-import { addR84aVehicleArt } from './vehicle-r84a.js?v=9dd8a46ba8ff';
+import { addR84aVehicleArt } from './vehicle-r84a.js?v=a6da5a1da926';
 // 第85回 B班: 火竜（烈火の炎の 系統。長い 体が うねる 竜。vehicle-r85b.js）
-import { addR85bVehicleArt } from './vehicle-r85b.js?v=9dd8a46ba8ff';
+import { addR85bVehicleArt } from './vehicle-r85b.js?v=a6da5a1da926';
 // 第85回 A班: ごちそうの荷車（スレイヤーズの 系統。vehicle-r85a.js）
-import { addR85aVehicleArt } from './vehicle-r85a.js?v=9dd8a46ba8ff';
+import { addR85aVehicleArt } from './vehicle-r85a.js?v=a6da5a1da926';
 // 第86回 B班: 幻の職業の 乗り物（武術会のリング・空飛ぶカバの軍師台。vehicle-r86b.js）
-import { addR86bVehicleArt } from './vehicle-r86b.js?v=9dd8a46ba8ff';
+import { addR86bVehicleArt } from './vehicle-r86b.js?v=a6da5a1da926';
 // 第86回 A班: 大きな白い犬・雷と炎の二ひきの竜（幻の職業 2つ。vehicle-r86a.js）
-import { addR86aVehicleArt } from './vehicle-r86a.js?v=9dd8a46ba8ff';
+import { addR86aVehicleArt } from './vehicle-r86a.js?v=a6da5a1da926';
 // 第98回: きずなの職業の 幻の 乗り物（kizuna-art.js。職業ごとの 絵の ファイルの vehicle）
-import { addKizunaVehicleArt } from './kizuna-art.js?v=9dd8a46ba8ff';
+import { addKizunaVehicleArt } from './kizuna-art.js?v=a6da5a1da926';
 
 const OUT = '#1b1330';
 export const RIDER_W = 32;
@@ -1617,6 +1619,8 @@ ART.dark_throne = deckArt({
 
 // 第39回 C: たのまれごとで もらう 乗り物（render/family-art.js）
 addFamilyVehicleArt(ART, { carArt, deckArt, box, seg, wheel, poly, rgba, shade, twinkle });
+// より道 2.0: 灯台の ランプカー・家族の 三人乗り自転車（render/qv-art.js）
+addQvVehicleArt(ART, { carArt, bikeArt, box, rgba });
 // 第43回: ヨッシー（render/vehicle-r43j.js）
 addR43jVehicleArt(ART, { box, seg, poly, shade, seat });
 // 第82回 B班: 大きなトラ（render/vehicle-r82b.js）

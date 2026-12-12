@@ -1,62 +1,64 @@
 // フィールド（あるく・はなす・みる）
-import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=9dd8a46ba8ff';
-import { T, TILE_INFO } from '../shared/tiles.js?v=9dd8a46ba8ff';
-import { PLACES } from '../shared/maps/overworld.js?v=9dd8a46ba8ff';
-import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=9dd8a46ba8ff';
-import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=9dd8a46ba8ff';
-import { heroCanvas, heroLookKey } from './render/hero.js?v=9dd8a46ba8ff';
-import { shownEquip } from '../shared/look-equip.js?v=9dd8a46ba8ff';
-import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=9dd8a46ba8ff';
-import { MONSTERS } from '../shared/data/monsters.js?v=9dd8a46ba8ff';
+import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=a6da5a1da926';
+import { T, TILE_INFO } from '../shared/tiles.js?v=a6da5a1da926';
+import { PLACES } from '../shared/maps/overworld.js?v=a6da5a1da926';
+import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=a6da5a1da926';
+import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=a6da5a1da926';
+import { heroCanvas, heroLookKey } from './render/hero.js?v=a6da5a1da926';
+import { shownEquip } from '../shared/look-equip.js?v=a6da5a1da926';
+import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=a6da5a1da926';
+// より道 2.0: 手配の 魔物の 光・待って いる 人の「！」（render/qv-art.js）
+import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=a6da5a1da926';
+import { MONSTERS } from '../shared/data/monsters.js?v=a6da5a1da926';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../shared/data/variants.js?v=9dd8a46ba8ff';
-import { makeCanvas, ctxOf, shade, flipCanvas } from './render/pixel.js?v=9dd8a46ba8ff';
-import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=9dd8a46ba8ff';
-import { chestVanishes } from '../shared/data/fieldchests.js?v=9dd8a46ba8ff';
-import { boardCanvas } from './render/boards.js?v=9dd8a46ba8ff';
-import { el } from './ui/dom.js?v=9dd8a46ba8ff';
-import { syncTreasureGates } from './ui/treasure.js?v=9dd8a46ba8ff';
-import { skyNpcSprite } from './render/sky-art.js?v=9dd8a46ba8ff';
-import { wagonDraws } from './render/wagon.js?v=9dd8a46ba8ff';
-import { drawTreasureGlow } from './render/treasure-glow.js?v=9dd8a46ba8ff';
-import { Weather } from './render/weather.js?v=9dd8a46ba8ff';
-import { flySpeed } from '../shared/data/sky.js?v=9dd8a46ba8ff';
-import { timeFlag } from '../shared/world/clock.js?v=9dd8a46ba8ff';
-import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=9dd8a46ba8ff';
-import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=9dd8a46ba8ff';
-import { huntMatch } from './ui/sources.js?v=9dd8a46ba8ff';
+import { colorMon } from '../shared/data/variants.js?v=a6da5a1da926';
+import { makeCanvas, ctxOf, shade, flipCanvas } from './render/pixel.js?v=a6da5a1da926';
+import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=a6da5a1da926';
+import { chestVanishes } from '../shared/data/fieldchests.js?v=a6da5a1da926';
+import { boardCanvas } from './render/boards.js?v=a6da5a1da926';
+import { el } from './ui/dom.js?v=a6da5a1da926';
+import { syncTreasureGates } from './ui/treasure.js?v=a6da5a1da926';
+import { skyNpcSprite } from './render/sky-art.js?v=a6da5a1da926';
+import { wagonDraws } from './render/wagon.js?v=a6da5a1da926';
+import { drawTreasureGlow } from './render/treasure-glow.js?v=a6da5a1da926';
+import { Weather } from './render/weather.js?v=a6da5a1da926';
+import { flySpeed } from '../shared/data/sky.js?v=a6da5a1da926';
+import { timeFlag } from '../shared/world/clock.js?v=a6da5a1da926';
+import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=a6da5a1da926';
+import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=a6da5a1da926';
+import { huntMatch } from './ui/sources.js?v=a6da5a1da926';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
-import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=9dd8a46ba8ff';
+import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=a6da5a1da926';
 // 第90回 A班: 第3部 第1章 第1幕の 光の輪の 絵・星の子の 連れ（client/c9a-light.js）
-import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=9dd8a46ba8ff';
-import { C9A } from '../shared/maps/c9a-flags.js?v=9dd8a46ba8ff';
+import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=a6da5a1da926';
+import { C9A } from '../shared/maps/c9a-flags.js?v=a6da5a1da926';
 // 第91回 A班: 第3部 第1章 第2幕の 明かりを 広げる 探検・天じょうの かざり（client/c9b-light.js）
-import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=9dd8a46ba8ff';
+import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=a6da5a1da926';
 // 第92回 A班: 第3部 第1章 第3幕の 地下の川（くらやみ・いかだ）・さかさのピラミッド（向きの 見え方）（client/c9c-view.js）
-import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=9dd8a46ba8ff';
+import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=a6da5a1da926';
 // 第93回 A班: 第3部 第1章 第4幕の スピカと ふた手に（くらやみ・歌って いる スピカ・ひびきの石）（client/c9d-view.js）
-import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=9dd8a46ba8ff';
+import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=a6da5a1da926';
 // 第94回 A班: 第3部 第2章 第1幕の 溶岩に 追われる・見はらし台（client/c10a-view.js）
-import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=9dd8a46ba8ff';
+import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=a6da5a1da926';
 // 第95回 A班: 第3部 第2章 第2幕の 水の 高さ・こっそり（client/c10b-view.js）
-import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=9dd8a46ba8ff';
+import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=a6da5a1da926';
 // 第97回 A班: 第3部 第2章 第3幕の 音の 橋・空の 小島（client/c10c-view.js）
-import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=9dd8a46ba8ff';
+import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=a6da5a1da926';
 // 第99回 A班: 第3部 第2章 第4幕の 星の 階段（雲の すき間の 小さな 世界・曲の gateStage。client/c10d-view.js）
-import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=9dd8a46ba8ff';
+import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=a6da5a1da926';
 // 第100回 A班: 第3部 第3章 第1幕の ひとふで書きの 星座・星の海（client/c11a-view.js）・星の船の 絵
-import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=9dd8a46ba8ff';
-import { paintStarShip } from './render/c11a-npc-art.js?v=9dd8a46ba8ff';
+import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=a6da5a1da926';
+import { paintStarShip } from './render/c11a-npc-art.js?v=a6da5a1da926';
 // 第121回 A班: 大うずの 海で 乗る 家族の 船（第4部 第1章 第2幕）
-import { paintFamilyShip } from './render/c12b-npc-art.js?v=9dd8a46ba8ff';
+import { paintFamilyShip } from './render/c12b-npc-art.js?v=a6da5a1da926';
 // 第102回 A班: 第3部 第3章 第2幕の おもてと うら（しるし・色と 明かり・ホタルの 助け・曲の sideStage。client/c11b-view.js）
-import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=9dd8a46ba8ff';
+import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=a6da5a1da926';
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
-import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=9dd8a46ba8ff';
+import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=a6da5a1da926';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
-import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=9dd8a46ba8ff';
+import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=a6da5a1da926';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
-import { walkStep, nudgeStep } from './walk.js?v=9dd8a46ba8ff';
+import { walkStep, nudgeStep } from './walk.js?v=a6da5a1da926';
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
 const huntTints = new WeakMap();
 
@@ -267,7 +269,7 @@ export class Field {
     if (mode === '3d' && Field.webgl2() && cv) {
       if (!this.r3d) {
         try {
-          const { Field3D } = await import('./render/field3d.js?v=9dd8a46ba8ff');
+          const { Field3D } = await import('./render/field3d.js?v=a6da5a1da926');
           this.r3d = new Field3D(this, cv);
         } catch (e) {
           console.warn('2.5Dにできませんでした', e);
@@ -888,7 +890,7 @@ export class Field {
         o = { id: s.id, x: s.x, y: s.y };
         this.syms.set(s.id, o);
       }
-      Object.assign(o, { sp: s.sp, tx: s.x, ty: s.y, dir: s.dir, st: s.st, gs: s.gs || null });
+      Object.assign(o, { sp: s.sp, tx: s.x, ty: s.y, dir: s.dir, st: s.st, gs: s.gs || null, w: s.w || null });
     }
     for (const id of [...this.syms.keys()]) if (!seenS.has(id)) this.syms.delete(id);
   }
@@ -1407,10 +1409,11 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: npcSprite('sand_ship', s.dir, this.shipFrame()), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
-      out.push({ key: 'n:' + n.id, canvas: npcSprite(n.sprite, s.dir, frame), x: s.x, y: s.y, shadow: !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined });
+      out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined });
     }
     for (const s of this.syms.values()) {
-      const c = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+      const c0 = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+      const c = s.w ? wantedCanvas(c0, s.w) : c0;
       const fly = isFlying(s.sp);
       out.push({ key: 's:' + s.id, canvas: c, x: s.x, y: s.y, flip: s.dir === 'right', anchor: 2, lift: fly ? 0.35 + Math.sin(this.time / 200) * 0.12 : 0 });
     }
@@ -1632,7 +1635,12 @@ export class Field {
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
-    this.drawAt(npcSprite(n.sprite, s.dir, frame), s.x, s.y, camX, camY);
+    this.drawAt(this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), s.x, s.y, camX, camY);
+  }
+
+  // より道 2.0: 「あとで」で 待って いる 人の 頭の 上に「！」（n.bang … 出す 条件。maps/quests-v2.js）
+  bangOf(n, c) {
+    return n.bang && condOk(n.bang, (f) => this.hasFlag(f)) ? bangCanvas(c) : c;
   }
 
   // 第64回 ⑥a: さがしている 魔物（素材の 入手先で えらんだ。ui/sources.js）は 赤く 点めつ
@@ -1654,7 +1662,9 @@ export class Field {
   }
 
   drawSym(s, camX, camY) {
-    const c = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+    const c0 = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+    // より道 2.0: 手配の 魔物は 光って 少し 大きい（s.w … 光の 色。render/qv-art.js）
+    const c = s.w ? wantedCanvas(c0, s.w) : c0;
     const bob = isFlying(s.sp) ? Math.round(Math.sin(this.time / 200) * 2) - 4 : 0;
     const r = c.res || 1;
     const w = c.width / r, h = c.height / r;

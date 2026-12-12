@@ -8,7 +8,7 @@
 //   コマ 0・1 … ふつう ／ 2・3 … ごちそうの 山（大皿に ケーキ・パン・とり肉・くだもの）を 頭の 上に 抱えあげた（前ぶれ）
 // ・すわりこんだ グリンチョ（c13a_grincho_sit。224×176）… ぺたんと すわって、目を こすって ないて いる（なみだ・からの ふくろ）
 //   もとの お話の 名前・え は 使わない（毛の 色が みどり いがいは べつの すがた）
-import { fit, bez } from './ch3-draw.js?v=9dd8a46ba8ff';
+import { fit, bez } from './ch3-draw.js?v=a6da5a1da926';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

@@ -10,9 +10,9 @@
 //   ・物語の 店に 出す 時は shop.more に { show: { all: [C12A_SHOP_OPEN] }, items: [...] }（maps/c12a-flags.js）
 //   ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる（第4部の 品も この 1つの 入れ物）
 //   ・鍛冶屋の レシピを 作る 時は open: C12A_SHOP_OPEN（ランクで 開く 表 RECIPE_OPEN は 10 まで）
-import { RANK_MAX } from './items.js?v=9dd8a46ba8ff';
-import { RECIPE_OPEN } from './forge.js?v=9dd8a46ba8ff';
-import { C12A_SHOP_OPEN, C12A_SHOP_RANK } from '../maps/c12a-flags.js?v=9dd8a46ba8ff';
+import { RANK_MAX } from './items.js?v=a6da5a1da926';
+import { RECIPE_OPEN } from './forge.js?v=a6da5a1da926';
+import { C12A_SHOP_OPEN, C12A_SHOP_RANK } from '../maps/c12a-flags.js?v=a6da5a1da926';
 
 // いちばん 上の 店の ランク
 export const SHOP_RANK_TOP = C12A_SHOP_RANK;

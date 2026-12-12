@@ -10,18 +10,18 @@
 //   ・カイは 出さない。第1部・第2部の ひみつに ふれない・その 名前を 出さない
 //   ・もとの 作品の 名前（ロケット団・ムサシ・コジロウ・ニャース など）を 使わない。名のりは もじり（同じ 文を 写さない）
 //   ・新しい なぞの しくみは 入れない（船は 第2幕から）。せりふは 1行 32字・2行 まで
-import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS, C12A_SHOP_OPEN } from '../maps/c12a-flags.js?v=9dd8a46ba8ff';
+import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS, C12A_SHOP_OPEN } from '../maps/c12a-flags.js?v=a6da5a1da926';
 import {
   C12A_MAP, C12A_MARK, C12A_COTTON, C12A_BATTLE, C12A_BOSS_MON, C12A_GANG, C12A_GANG_NAMES, C12A_ORCA_NAME, C12A_GAMON_NAME, C12A_ELDER_NAME,
   C12A_SEA, C12A_HILL, C12A_CITY, SHIP_NAME_DEFAULT, SHIP_NAME_MAX, SHIP_NAME_KEY,
-} from '../maps/c12a-names.js?v=9dd8a46ba8ff';
-import { HOUSE_POS, SEA_POS12A, FOREST_POS, WRECK_POS, ISLE_POS, CITY_POS12A, HILL_POS12A, WOODS_POS12A, DESERT_POS12A } from '../maps/c12a-rows.js?v=9dd8a46ba8ff';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9dd8a46ba8ff';
-import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js?v=9dd8a46ba8ff';
-import { MONSTERS } from './monsters.js?v=9dd8a46ba8ff';
-import { mergeBossHints } from './boss-hints.js?v=9dd8a46ba8ff';
-import { SHOPS } from './shops.js?v=9dd8a46ba8ff';
-import { C12A_KAMOME_ADD, C12A_CRATER_ADD } from './items-c12a.js?v=9dd8a46ba8ff';
+} from '../maps/c12a-names.js?v=a6da5a1da926';
+import { HOUSE_POS, SEA_POS12A, FOREST_POS, WRECK_POS, ISLE_POS, CITY_POS12A, HILL_POS12A, WOODS_POS12A, DESERT_POS12A } from '../maps/c12a-rows.js?v=a6da5a1da926';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=a6da5a1da926';
+import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js?v=a6da5a1da926';
+import { MONSTERS } from './monsters.js?v=a6da5a1da926';
+import { mergeBossHints } from './boss-hints.js?v=a6da5a1da926';
+import { SHOPS } from './shops.js?v=a6da5a1da926';
+import { C12A_KAMOME_ADD, C12A_CRATER_ADD } from './items-c12a.js?v=a6da5a1da926';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
