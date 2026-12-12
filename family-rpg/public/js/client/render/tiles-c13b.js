@@ -66,10 +66,11 @@ function streetLamp(p, v, f) {
   p.rect(5, 1, 6, 5, '#2a2a30'); p.rect(6, 2, 4, 3, f ? '#ffe070' : '#ffd050');
   p.set(4, 0, '#fff0a0'); p.set(11, 0, '#fff0a0');
 }
+// 村の 草（今の 草の タイルと 同じ 色。ランプの うしろ）
 function villageGround(p, v) {
-  p.rect(0, 0, 16, 16, '#3a5a3a');
+  p.rect(0, 0, 16, 16, '#5bab4b');
   const r = prand(v * 5 + 2);
-  for (let i = 0; i < 4; i++) p.set(Math.floor(r() * 16), Math.floor(r() * 16), '#4a6a4a');
+  for (let i = 0; i < 5; i++) { const x = Math.floor(r() * 15), y = Math.floor(r() * 14) + 1; p.set(x, y, '#3e8436'); p.set(x, y - 1, '#79c663'); }
 }
 function lamp(p, v, f, lit) {
   villageGround(p, v);
