@@ -23,6 +23,8 @@ import { C12C_FX_MATS } from './items-c12c.js';
 import { C12D_FX_MATS } from './items-c12d.js';
 // 第4部 第2章 第1幕 B班: ボスの 素材「グリンチョのごちそう袋」（items-c13a.js。1こ で 入れられて 値 +1）
 import { C13A_FX_MATS } from './items-c13a.js';
+// 第4部 第2章 第2幕 B班: ボスの 素材「伯爵の黒いマント地」（items-c13b.js。1こ で 入れられて 値 +1）
+import { C13B_FX_MATS } from './items-c13b.js';
 
 // わくが 開く 鍛えた 回数（+3 で 1つめ・+5 で 2つめ）
 export const FX_SLOT_PLUS = [3, 5];
@@ -97,6 +99,7 @@ addFxMaterials(C12C_FX_MATS);
 addFxMaterials(C12D_FX_MATS);
 // 第4部 第2章 第1幕 B班: グリンチョのごちそう袋（武器 悪魔に強い ／ 防具 HPアップ）
 addFxMaterials(C13A_FX_MATS);
+addFxMaterials(C13B_FX_MATS);
 
 // 部位 → 'weapon' | 'armor'（わくが ない 部位は null）
 export const fxPart = (id) => {
