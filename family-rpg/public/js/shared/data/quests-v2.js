@@ -212,7 +212,7 @@ export function qvScreen(c) {
   for (const q of QV_MEET) {
     if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title });
     else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true });
-    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、つづきができる）' : ''}` });
+    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、続きができる）' : ''}` });
   }
   // 先回り（うわさを 聞いた あと。品を 持って いれば おわった）
   for (const p of QV_PREP) {
