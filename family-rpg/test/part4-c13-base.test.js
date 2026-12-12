@@ -17,6 +17,8 @@ import { GUEST_MAX_LEVEL, guestLevelCap } from '../public/js/shared/guest-rule.j
 import { isPart4Map, isPart4Track, battleBgm } from '../public/js/client/audio-scene.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
+import { C13A_TRACKS as AUDIO_C13A } from '../public/js/client/audio-c13a.js';
+import { C12C_TRACKS as AUDIO_C12C } from '../public/js/client/audio-c12c.js';
 
 const UPTO = (f) => STORY_STEPS.slice(0, STORY_STEPS.indexOf(f) + 1);
 const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
@@ -125,7 +127,10 @@ test('ゲストの 上限 139・第2章の 曲の わく（第4部の マップ�
   assert.equal(guestLevelCap({ minLevel: 131, maxLevel: 150 }), 139);
   assert.equal(guestLevelCap({ minLevel: 118, maxLevel: 126 }), 126, '今 いる ゲストは かわらない');
   assert.equal(C13_TRACKS.title, 'c13_title');
-  for (const id of C13A_TRACK_IDS) assert.ok(isPart4Track(id), `第4部の 曲: ${id}`);
+  // F班の 曲（c13_ で 始まる 第4部の 曲）か、今 ある 曲（東の 道 c12_dryriver・森の 洞窟 forest）
+  for (const id of C13A_TRACK_IDS) assert.ok((isPart4Track(id) && id.startsWith('c13_')) || ['c12_dryriver', 'forest'].includes(id), `曲: ${id}`);
+  for (const id of C13A_TRACK_IDS) assert.ok(AUDIO_C13A[id] || AUDIO_C12C[id] || id === 'forest', `曲が ある: ${id}`);
+  assert.ok(AUDIO_C13A[C13_TRACKS.title]);
   for (const id of Object.keys(MAPS).filter((k) => k.startsWith('c13'))) {
     assert.ok(isPart4Map(id, MAPS[id]), id);
     assert.equal(battleBgm({ snapBgm: 'battle', mapId: id, has: () => true }), 'battle4', id);

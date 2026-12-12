@@ -47,18 +47,18 @@ export const C13A_LV = { road: 137, store: 138, snack: 138, cave: 139, grincho: 
 // ───── 店の ランク（11-0。ランク 17 の まま。新しい 品が いれば B班）─────
 export const C13A_SHOP_RANK = 17;
 
-// ───── 曲の id（F班の id に そろえる。client/audio-c13a.js）─────
+// ───── 曲の id（第124回 A班が F班の id に そろえた。client/audio-c13a.js。東の 道・森の 洞窟は 今 ある 曲）─────
 //   第4部の ふつうの 戦いの 曲は battle4（client/audio-scene.js の PART4_BATTLE。c13 も 第4部の マップ）
 //   第2章の 題（第4部の 顔の ふし）は 第2章 みんなで 使う … maps/c13-flags.js の C13_TRACKS.title
 export const C13A_TRACKS = {
-  open: 'c13_title', // 題の 画面（第2章　四つの王国）
-  road: 'c13_harvest', // 東の 道（実りの国への 道。町と 同じ 曲）
-  town: 'c13_harvest', // 実りの国 ハーベスタ（収穫まつり）・外の 村
-  contest: 'c13_harvest', // 料理くらべ
-  store: 'c13_store', // 大食料庫（c13a_store_b1〜b3 で 深さ）
-  cave: 'c13_store', // 森の 洞窟
-  snack: 'c12_boss', // 中ボス（第4部の ボスの 曲）
+  open: 'c13_title', // 題の 画面（第2章　四つの王国。くり返さない）
+  road: 'c12_dryriver', // 実りの道（今 ある かれ川の道の 曲。大陸の 旅の 曲）
+  town: 'c13_harvest', // 実りの国 ハーベスタ（収穫まつり）・ワラビ村
+  contest: 'c13_harvest', // 料理比べ（まつりの 曲の まま）
+  store: 'c13_store', // 大食料庫（c13a_store_b1〜b3 で 深さ。b1 が 入り口）
+  cave: 'forest', // 森の 洞窟（今 ある ささやきの森の 曲）
+  snack: 'c13_nibble', // 中ボス（つまみ食い3兄弟）
   grincho: 'c13_grincho', // ボス
-  share: 'c13_harvest', // わけあう ごちそう（場面 5）
+  share: 'c13_feast', // わけあう ごちそう（場面 5。くり返さない）
 };
 export const C13A_TRACK_IDS = [...new Set(Object.values(C13A_TRACKS))];
