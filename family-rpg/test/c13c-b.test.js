@@ -323,6 +323,7 @@ test('ウエスティア: 1体・前ぶれ（ほうきを 回す・攻撃 しな
   assert.ok(ev.atbAfter <= -cf.spin.wait);
   assert.equal(c13cTell(b), 'spin');
   assert.equal(c13cPub(w).spin13c, 1);
+  assert.equal(c13cPub(w).whirl, true, 'F班の 曲: たつまきの 形');
   assert.deepEqual(c13cArtOf({ species: C13C_WITCH, alive: true, spin13c: 1 }, 0), { sp: C13C_WITCH, frame: 2 });
   turn(b, w);
   assert.equal(w.telegraph, TORNADO);
@@ -332,6 +333,7 @@ test('ウエスティア: 1体・前ぶれ（ほうきを 回す・攻撃 しな
   assert.ok(b.allies.every((a, i) => a.hp < hp0[i]), 'みんなに 当たる');
   assert.ok(!st.warn && st.tornados === 1 && ev2.c13cTornado?.n === 4 && !ev2.c13cTornado.weak);
   assert.equal(ev2.c13cTornado.rest.length, cf.spin.rest);
+  assert.equal(c13cPub(w).whirl, false, 'たつまきの 番が すんだ');
   const r = b.get(ev2.c13cTornado.rest[0]);
   assert.ok(r.atb <= -50 && !r.ready && !r.queued, '1回 休み（ゲージが 1回ぶん もどる）');
   assert.match(lines(ev2), /目を回した/);
@@ -390,6 +392,7 @@ test('金のくつ（だいじな 物・より道 2.0 の 先回りの わく）
   assert.match(lines(ev), /先回りの品の力で、たつまきが1回弱まった/);
   assert.equal(c13cPub(w).boots13c, 1);
   assert.equal(c13cPub(w).stop13c, 1);
+  assert.equal(c13cPub(w).whirl, false, '金のくつで 消えた');
   turn(b, w);
   assert.equal(w.telegraph, STOP, 'つぎの 番は ほうきが 止まって 何も しない');
   const hp0 = b.allies.map((x) => x.hp);
@@ -653,7 +656,7 @@ test('pub: 猿の兵・ウエスティアの しるし（がめんへ）', () =>
   const m = monkeysOf(mbattle())[0];
   assert.deepEqual(c13cPub(m), { c13cKind: 'monkey', grab13c: 0, grabWho13c: '' });
   const w = witchOf(battle());
-  assert.deepEqual(c13cPub(w), { c13cKind: 'witch', spin13c: 0, weak13c: 0, stop13c: 0, fall13c: 0, boots13c: 0 });
+  assert.deepEqual(c13cPub(w), { c13cKind: 'witch', spin13c: 0, weak13c: 0, stop13c: 0, fall13c: 0, whirl: false, boots13c: 0 });
 });
 
 // ───────────── 文字 ─────────────

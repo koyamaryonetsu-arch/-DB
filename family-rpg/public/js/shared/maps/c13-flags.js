@@ -7,6 +7,8 @@
 import { PART4_C13A_OPEN, C13A_ACT0, C13A, C13A_KINGDOM, C13A_ACT_TITLE, C13_CHAPTER_TITLE } from './c13a-flags.js';
 // 第125回 A班: 第2幕 明かりの国（maps/c13b-flags.js）
 import { PART4_C13B_OPEN, C13B, C13B_KINGDOM, C13B_ACT_TITLE } from './c13b-flags.js';
+// 第126回 A班: 第3幕 風の国（maps/c13c-flags.js）
+import { PART4_C13C_OPEN, C13C, C13C_KINGDOM, C13C_ACT_TITLE } from './c13c-flags.js';
 
 // ───── 章の 名前（10-0）─────
 export const C13_CHAPTER = 13; // 中の 番号（しおりの 表示は「第4部 第2章」）
@@ -21,12 +23,15 @@ export const C13_KINGDOMS = [
   { n: 1, key: 'c13a', name: C13A_KINGDOM, title: C13A_ACT_TITLE, open: PART4_C13A_OPEN, start: C13A.start, clear: C13A.act1 },
   // 第125回 A班: 第2幕 明かりの国（c13b）
   { n: 2, key: 'c13b', name: C13B_KINGDOM, title: C13B_ACT_TITLE, open: PART4_C13B_OPEN, start: C13B.start, clear: C13B.act2 },
-  // 第3幕 風の国（c13c）は ここに 足す
+  // 第126回 A班: 第3幕 風の国（c13c）
+  { n: 3, key: 'c13c', name: C13C_KINGDOM, title: C13C_ACT_TITLE, open: PART4_C13C_OPEN, start: C13C.start, clear: C13C.act3 },
 ];
+// 第2章の 国の 数（食べ物・明かり・風）。この 数の 国が ぜんぶ 開いて ぜんぶ クリアすると「四つの王国を、めぐった！」（data/c13-kingdoms.js の C13_ALL_OBJ）
+export const C13_KINGDOM_COUNT = 3;
 export const C13_STARTS = C13_KINGDOMS.map((k) => k.start);
 
 // ───── 曲の わく（第2章 みんなで 使う。F班の id に そろえる）─────
 export const C13_TRACKS = { title: 'c13_title' };
 
-// ───── ゲストの 上限（10-0・11-0。第1幕で 139。明かりの国・風の国の 幕で 上げる。guest-rule.js の GUEST_MAX_LEVEL）─────
-export const C13_GUEST_MAX = 139;
+// ───── ゲストの 上限（10-0・11-0・13-0。第1幕で 139。明かりの国は 139 の まま。風の国の 幕で 143 … guest-rule.js の GUEST_MAX_LEVEL）─────
+export const C13_GUEST_MAX = 143;

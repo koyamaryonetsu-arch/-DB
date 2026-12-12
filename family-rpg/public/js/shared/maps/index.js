@@ -72,6 +72,8 @@ import { attachC12d } from './c12d.js';
 import { attachC13a } from './c13a.js';
 // 第125回 A班: 第4部 第2章 第2幕「明かりの国」（maps/c13b.js）
 import { attachC13b } from './c13b.js';
+// 第126回 A班: 第4部 第2章 第3幕「風の国」（maps/c13c.js）
+import { attachC13c } from './c13c.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -416,6 +418,8 @@ function buildMaps() {
   attachC13a(maps);
   // 第4部 第2章 第2幕: 北の 暗い 道・ランプール・よいやみ村・東の 崖・伯爵の 城・塔の 上・水の 都の 北の 門（maps/c13b.js。第1章の あと）
   attachC13b(maps);
+  // 第4部 第2章 第3幕: 西の 山道・ウィンデル・粉ひき村・山の 上の ほこら・たつまきの 塔・塔の 上・水の 都の 南西の 門（maps/c13c.js）
+  attachC13c(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）

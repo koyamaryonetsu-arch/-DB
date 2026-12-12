@@ -124,7 +124,9 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第124回 A班: 第2章 第1幕の マップ
     'c13a_cave', 'c13a_road', 'c13a_store_b1', 'c13a_store_b2', 'c13a_store_b3', 'c13a_town', 'c13a_village',
     // 第125回 A班: 第2章 第2幕の マップ
-    'c13b_castle_1', 'c13b_castle_2', 'c13b_castle_3', 'c13b_castle_4', 'c13b_castle_top', 'c13b_cliff', 'c13b_field', 'c13b_town', 'c13b_village'].sort());
+    'c13b_castle_1', 'c13b_castle_2', 'c13b_castle_3', 'c13b_castle_4', 'c13b_castle_top', 'c13b_cliff', 'c13b_field', 'c13b_town', 'c13b_village',
+    // 第126回 A班: 第2章 第3幕の マップ
+    'c13c_field', 'c13c_peak', 'c13c_tower_1', 'c13c_tower_2', 'c13c_tower_3', 'c13c_tower_4', 'c13c_tower_top', 'c13c_town', 'c13c_village'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
     // 第4部 第2章 第1幕 B班
     'c13a_snack', 'c13a_grincho',
@@ -252,11 +254,11 @@ test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10
 });
 
 // ───────────── ゲスト ─────────────
-test('ゲストの レベルの 上限 126 → 129（第4部 第1章 第1幕）→ 139（第2章。第124回 A班）: 今 いる ゲストの 強さは 変わらない', () => {
-  assert.equal(GUEST_MAX_LEVEL, 139);
+test('ゲストの レベルの 上限 126 → 129（第4部 第1章 第1幕）→ 139（第2章。第124回 A班）→ 143（第2章 第3幕。第126回 A班）: 今 いる ゲストの 強さは 変わらない', () => {
+  assert.equal(GUEST_MAX_LEVEL, 143);
   const at126 = (def) => Math.max(def.minLevel || 1, Math.min(126, def.maxLevel || (def.minLevel || 1) + 8));
   for (const [id, def] of Object.entries(GUESTS)) assert.equal(guestLevelCap(def), at126(def), id);
-  assert.equal(guestLevelCap({ minLevel: 127, maxLevel: 140 }), 139);
+  assert.equal(guestLevelCap({ minLevel: 127, maxLevel: 150 }), 143);
   assert.equal(guestLevelCap({ minLevel: 125 }), 133);
   assert.equal(guestLevelCap({ minLevel: 118, maxLevel: 126 }), 126);
 });

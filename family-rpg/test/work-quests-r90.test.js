@@ -63,7 +63,7 @@ async function rewarded(c, qd, talk) {
 // ───── しくみ ─────
 test('しくみ: 3つの 新しい たのまれごと（新しい 流れの 職業）・今の 時代の 場所（A班の c9a_* には 置かない）・c9_starfall の あとだけ', () => {
   assert.equal(WORK8_QUESTS.length, 3);
-  assert.equal(FAMILY_QUESTS.length, 61); // 第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58・第125回: 59〜61 が うしろに ふえた
+  assert.equal(FAMILY_QUESTS.length, 64); // 第92回: 39〜41・第94回: 42・43・第120回: 44〜46・第121回: 47〜49・第122回: 50〜52・第123回: 53〜55・第124回: 56〜58・第125回: 59〜61・第126回: 62〜64 が うしろに ふえた
   assert.deepEqual(FAMILY_QUESTS.slice(35, 38), WORK8_QUESTS);
   assert.deepEqual(FAMILY_QUESTS.slice(32, 35), WORK7_QUESTS);
   assert.deepEqual(WORK8_QUESTS.map((x) => x.roots), [['elem_teacher'], ['enjutsushi'], ['fishing_doshi']]);

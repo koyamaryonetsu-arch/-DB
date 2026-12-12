@@ -622,7 +622,8 @@ export function c13cBusy(b) {
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
 // 猿の兵: c13cKind 'monkey'・grab13c（仲間を つかんで いる）・grabWho13c（つかまれた 人の 名前）
 // ウエスティア（boots13c … 金のくつ 2 使える・1 使った・0 ない）: c13cKind 'witch'・spin13c（ほうきを 回して いる）・
-//   weak13c（風で 弱まった）・stop13c（ほうきが 止まった）・fall13c（ほうきが おれて 落ちた）
+//   weak13c（風で 弱まった）・stop13c（ほうきが 止まった）・fall13c（ほうきが おれて 落ちた）・
+//   whirl（ほうきを 回し 始めてから たつまきの 番が すむまで true … F班の 曲が たつまきの 形に かわる。金のくつで 消えた 時も false）
 //   （曲の だんは F班の ふつうの しくみ … HP 半分で だん 1。しるしは 出さない）
 export function c13cPub(c, b = c?._b13c) {
   const o = {};
@@ -642,6 +643,7 @@ export function c13cPub(c, b = c?._b13c) {
   o.weak13c = st.warn && st.weak && !st.won ? 1 : 0;
   o.stop13c = (st.stop > 0 || c.telegraph === STOP) && !st.won ? 1 : 0;
   o.fall13c = st.won ? 1 : 0;
+  o.whirl = !!(st.warn && !st.won);
   // 金のくつ（2 … この 戦いで 使える・1 … 使った・0 … ない）。道具の 一覧で 光らせる（client/battle-c13c.js）
   o.boots13c = st.bootsUsed ? 1 : prepReady(b, BOOTS_PREP) ? 2 : 0;
   return o;

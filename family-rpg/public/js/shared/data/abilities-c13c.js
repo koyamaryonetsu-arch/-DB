@@ -109,12 +109,12 @@ export const C13C_ABILITIES = {
   // ── 幕の ボス: 西の魔女 ウエスティア ──
   m13w_broom: {
     name: 'ほうきでバシッ', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.38 }, cast: '{a}が、ほうきで、{t}をバシッとたたいた！', anim: 'c13w_broom',
+    effect: { type: 'phys', mult: 0.36 }, cast: '{a}が、ほうきで、{t}をバシッとたたいた！', anim: 'c13w_broom',
     desc: 'ほうきでたたいて、1人にダメージ。',
   },
   m13w_kick: {
     name: 'とんがりぐつキック', kind: 'monster', mp: 0, target: 'enemy',
-    effect: { type: 'phys', mult: 0.38 }, cast: '{a}が、とんがったくつで、{t}をけとばした！', anim: 'c13w_kick',
+    effect: { type: 'phys', mult: 0.36 }, cast: '{a}が、とんがったくつで、{t}をけとばした！', anim: 'c13w_kick',
     desc: 'とんがったくつでけって、1人にダメージ。',
   },
   m13w_gust: {

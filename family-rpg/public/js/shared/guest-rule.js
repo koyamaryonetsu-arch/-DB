@@ -37,7 +37,9 @@ export const GUEST_LV_SPAN = 8;
 //   スピカは ゲストの まま〈戦いの わくを 使わない 星の子〉。今 いる ゲストは どれも 上限が 120 より 下なので かわらない）
 // 第124回 A班: 第4部 第2章（すきな じゅんの 国。食べ物の国 Lv137〜139）に 合わせて 129 → 139（docs/plan-part4.md の 10・11。
 //   明かりの国・風の国の 幕で また 上げる。今 いる ゲストは どれも 上限が 120 より 下なので かわらない）
-export const GUEST_MAX_LEVEL = 139;
+// 第126回 A班: 第4部 第2章 第3幕 風の国（Lv141〜143。ボス Lv143）に 合わせて 139 → 143（docs/plan-part4.md の 13-0。
+//   明かりの国では 139 の まま に した。風の国の B班が 強さを はかる 時の 上限。今 いる ゲストは どれも 上限が 120 より 下なので かわらない）
+export const GUEST_MAX_LEVEL = 143;
 
 // そのままの 戦う 力（computeStats の 形か、戦いの 中の 人〈atk・dfn・mag・healPow・agi・maxHp〉）
 export function fightPower(st) {
