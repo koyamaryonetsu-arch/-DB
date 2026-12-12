@@ -34,8 +34,9 @@ import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../public/js/shared/data/items-
 import { C13B_BOSS_HINTS, C13B_HINT_WHO } from '../public/js/shared/data/boss-hints-c13b.js';
 import {
   c13bConf, c13bTurnStart, c13bAfter, c13bEffect, c13bPub, c13bTell, c13bPlan, c13bItemCheck, c13bUseItem,
-  frankenOf, draculOf, batsOf, batsUp, chargeWarn, swarmOn, dawnReady, knowTarget, isWideCmd,
+  frankenOf, draculOf, batsOf, batsUp, chargeWarn, swarmOn, dawnReady, knowTarget, isWideCmd, DAWN_PREP,
 } from '../public/js/shared/battle-c13b.js';
+import { QV_PREP, applyPrep, prepReady } from '../public/js/shared/data/quests-v2.js';
 import { ch9Party, LV9 } from '../tools/sim-ch9.mjs';
 import { CH13_IDS, CH13B_LV, ch13Ready, ch13Run } from '../tools/sim-ch13.mjs';
 import { ORDER_FLAGS } from '../tools/sim-ch10.mjs';
@@ -348,38 +349,53 @@ test('ドラキュロン: 間に あわないと こうもりが 集まって �
   assert.match(lines(ev2), /ひとつに集まっていく|一つに集まっていく/);
 });
 
-test('朝日のかけら（だいじな 物）: こうもりの 間だけ 使える・すぐ 本体に もどして ふらつかせる・光の ダメージ・しばらく 化けない・1つの 戦いで 1回・使っても 消えない', () => {
-  const keys = new Map();
-  const hooks = { hasKey: (c, id) => !!keys.get(c.id)?.includes(id) };
-  const b = battle({ seed: 13, hooks });
+test('朝日のかけら（だいじな 物・より道 2.0 の 先回りの わく）: リーダーが 持って いると 戦いに b.prep・こうもりの 間だけ パーティーの だれでも 使える・すぐ 本体に もどして ふらつかせる・光の ダメージ・しばらく 化けない・1つの 戦いで 1回・品は 消えない', () => {
+  // わくの 表（Q1）に 明かりの国の 朝日のかけらが ある
+  const p = QV_PREP.find((x) => x.item === DAWN);
+  assert.ok(p && p.open && p.fight === C13B_BATTLE_B.dracul && p.id === DAWN_PREP);
+  // 持って いない 戦い
+  const b0 = battle({ seed: 12 });
+  toBats(b0);
+  assert.equal(c13bItemCheck(b0, b0.allies[0], DAWN).ok, false, '持って いない');
+  assert.equal(c13bPub(draculOf(b0)).dawn13b, 0);
+  // 持って いる 戦い（world/battles.js の applyPrep と 同じ 入れ方）
+  const b = battle({ seed: 13 });
+  const keys = [DAWN];
+  assert.deepEqual(applyPrep(b, C13B_BATTLE_B.dracul, (id) => keys.includes(id)).map((x) => x.id), [DAWN_PREP]);
+  assert.ok(prepReady(b, DAWN_PREP));
   const st = b.c13b;
   const d = draculOf(b);
   const [a0, a1] = b.allies;
-  keys.set(a0.id, [DAWN]);
+  assert.equal(c13bPub(d).dawn13b, 2);
   assert.equal(c13bItemCheck(b, a0, 'herb'), null, 'ほかの 道具は ふつう');
   assert.equal(c13bItemCheck(b, a0, DAWN).ok, false, 'こうもりで ない 時は 使えない');
   assert.equal(b.validate(a0, { type: 'item', id: DAWN }).ok, false);
   toBats(b);
   assert.ok(dawnReady(b));
-  assert.equal(c13bItemCheck(b, a1, DAWN).ok, false, '持って いない 人は 使えない');
+  assert.equal(c13bItemCheck(b, a1, DAWN).ok, true, 'パーティーの だれでも');
   assert.equal(b.validate(a0, { type: 'item', id: DAWN }).ok, true);
   const hp0 = d.hp;
   const ev = act(b, a0, { type: 'item', id: DAWN }, (e) => assert.equal(c13bUseItem(b, a0, { type: 'item', id: DAWN }, e), true));
-  assert.deepEqual(keys.get(a0.id), [DAWN], '使っても 消えない');
+  assert.deepEqual(keys, [DAWN], '品は 消えない');
+  assert.ok(!prepReady(b, DAWN_PREP), 'わくの 1回を 使った');
   assert.ok(st.dawnUsed && st.dawns === 1 && ev.c13bDawn && ev.c13bBack?.how === 'dawn');
   assert.ok(!swarmOn(b) && !d.burrow && st.daze && batsUp(b).length === 0);
   assert.equal(hp0 - d.hp, Math.round(d.maxHp * c13bConf(C13B_DRACUL, b).swarm.dawnHit), '朝日の 光の ダメージ');
   assert.match(lines(ev), /朝日のかけらを、高くかかげた/);
+  assert.match(lines(ev), /先回りの品の力で/);
   assert.match(lines(ev), /しばらく、こうもりに化けられない/);
   assert.ok(st.acts < 0, 'つぎの マントまで 長い');
   assert.ok(!b.killed.includes(C13B_SWARM));
+  assert.equal(c13bPub(d).dawn13b, 1);
   // 1つの 戦いで 1回
   st.acts = 99;
   toBats(b);
-  assert.equal(c13bItemCheck(b, a0, DAWN).ok, false, 'もう 使った');
+  const r = c13bItemCheck(b, a0, DAWN);
+  assert.equal(r.ok, false, 'もう 使った');
+  assert.match(r.reason, /もう使った/);
   // つぎの 戦いでは また 使える
-  const b2 = battle({ seed: 14, hooks });
-  keys.set(b2.allies[0].id, [DAWN]);
+  const b2 = battle({ seed: 14 });
+  applyPrep(b2, C13B_BATTLE_B.dracul, (id) => keys.includes(id));
   toBats(b2);
   assert.equal(c13bItemCheck(b2, b2.allies[0], DAWN).ok, true);
 });
@@ -626,19 +642,19 @@ test('絵: フランケボルト（2倍の こまかさ・8コマ）・ドラキ
   for (const [a, k] of Object.entries(C13B_ALLY_FX)) assert.equal(CH4_ALLY_FX[a], k, a);
 });
 
-test('道具の 一覧: 朝日のかけらは 持って いる 人だけ・こうもりの 間は 光る（今だ！）・ほかの 時は うすい・使った あとは うすい', () => {
-  const scene = (keyItems, enemies, used = false) => ({ game: { me: { keyItems, items: [] } }, enemies: () => enemies, dawnUsed13b: used });
-  const batsE = [{ species: C13B_DRACUL, alive: true, bats13b: 1, c13bKind: 'dracul' }, { species: C13B_SWARM, alive: true, c13bKind: 'bat' }];
-  const plain = [{ species: C13B_DRACUL, alive: true, c13bKind: 'dracul' }];
-  assert.deepEqual(c13bItemEntries(scene([], batsE), {}), [], '持って いない');
-  const on = c13bItemEntries(scene([DAWN], batsE), {});
+test('道具の 一覧: 朝日のかけらは 持って いる 戦いだけ（伯爵の pub の dawn13b）・こうもりの 間は 光る（今だ！）・ほかの 時は うすい・使った あとは うすい', () => {
+  const scene = (dawn, bats, used = false) => ({ game: { me: { keyItems: [], items: [] } }, enemies: () => (bats ? [{ species: C13B_DRACUL, alive: true, bats13b: 1, c13bKind: 'dracul', dawn13b: dawn }, { species: C13B_SWARM, alive: true, c13bKind: 'bat' }] : [{ species: C13B_DRACUL, alive: true, c13bKind: 'dracul', dawn13b: dawn }]), dawnUsed13b: used });
+  const batsE = true;
+  const plain = false;
+  assert.deepEqual(c13bItemEntries(scene(0, batsE), {}), [], '持って いない');
+  const on = c13bItemEntries(scene(2, batsE), {});
   assert.equal(on.length, 1);
   assert.ok(on[0].value === DAWN && !on[0].disabled && on[0].cls === 'k-dual' && /今だ/.test(on[0].html), '光る');
-  const off = c13bItemEntries(scene([DAWN], plain), {});
+  const off = c13bItemEntries(scene(2, plain), {});
   assert.ok(off[0].disabled, 'こうもりで ない 時は うすい');
-  assert.ok(c13bItemEntries(scene([DAWN], batsE, true), {})[0].disabled, '使った あと');
+  assert.ok(c13bItemEntries(scene(1, batsE), {})[0].disabled, '使った あと');
   // client/battle-ch4.js の 道具の はじめに 入る
-  const sc = { ...scene([DAWN], batsE), mirror: null };
+  const sc = { ...scene(2, batsE), mirror: null };
   assert.ok(ch4ItemEntries(sc, {}).some((x) => x.value === DAWN));
 });
 
@@ -646,7 +662,7 @@ test('pub: フランケボルト・ドラキュロンの しるし（がめん�
   const f = frankenOf(fbattle());
   assert.deepEqual(c13bPub(f), { c13bKind: 'franken', charge13b: 0, stun13b: 0, sit13b: 0 });
   const d = draculOf(battle());
-  assert.deepEqual(c13bPub(d), { c13bKind: 'dracul', cloak13b: 0, bats13b: 0, batForm: false, daze13b: 0, hide13b: 0 });
+  assert.deepEqual(c13bPub(d), { c13bKind: 'dracul', cloak13b: 0, bats13b: 0, batForm: false, dawn13b: 0, daze13b: 0, hide13b: 0 });
 });
 
 // ───────────── 文字 ─────────────

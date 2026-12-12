@@ -32,6 +32,8 @@ import { DUAL_TECHS } from './data/dual.js';
 import { FRANKEN_NAME, DRACUL_NAME, C13B_SWARM } from './data/monsters-c13b.js';
 import { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK } from './data/abilities-c13b.js';
 import { DAWN } from './data/items-c13b.js';
+// より道 2.0 の 先回りの わく（リーダーが 朝日のかけらを 持って いると 戦いに b.prep。data/quests-v2.js の QV_PREP の 明かりの国）
+import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js';
 import { canUse } from './ai.js';
 import { pickPeople } from './battle-c9a.js';
 import { peopleOf10 } from './battle-c10a.js';
@@ -71,7 +73,7 @@ export const chargeWarn = (b) => !!(b?.c13b?.kind === 'franken' && !b.c13b.won &
 // こうもりの むれに なって いる 間か
 export const swarmOn = (b) => !!(b?.c13b?.kind === 'dracul' && !b.c13b.won && b.c13b.swarm && batsUp(b).length);
 // 朝日のかけらを 今 使えるか（1つの 戦いで 1回）
-export const dawnReady = (b) => swarmOn(b) && !b.c13b.dawnUsed;
+export const dawnReady = (b) => swarmOn(b) && !b.c13b.dawnUsed && prepReady(b, DAWN_PREP);
 
 function scale(e, cf) {
   if (cf.hp !== 1) e.maxHp = e.hp = Math.max(1, Math.round(e.maxHp * cf.hp));
@@ -429,13 +431,15 @@ function suck(b, c, eff, ev) {
 }
 
 // ───────────── 道具（battle-ch4.js の ch4ItemCheck・ch4UseItem から）─────────────
-// 朝日のかけら（だいじな 物。A班の 先回りクエスト）: こうもりの 間だけ 使える（1つの 戦いで 1回。使っても 消えない）。ほかの 道具なら null / false
-//   持って いるか … b.hooks.hasKey（world/battles.js。その 人の だいじな 物）。hooks が ない 戦い（はかる 道具）は 持って いる ことに する
-export const hasDawn = (b, c) => (b.hooks?.hasKey ? !!b.hooks.hasKey(c, DAWN) : true);
+// 朝日のかけら（だいじな 物。A班の 先回りクエスト）: より道 2.0 の 先回りの わく（Q1）で つなぐ。
+//   リーダーが 持って いると、戦いの はじめに b.prep（world/battles.js の applyPrep）… この 戦いで 1回 使える しるし。
+//   こうもりの 間だけ、パーティーの だれでも「道具」から 使える（prepUse で 1回 へる。品は 消えない ＝ つぎの 戦いでも また 1回）
+export const DAWN_PREP = QV_PREP.find((p) => p.item === DAWN)?.id || 'c1';
+export const hasDawn = (b) => prepReady(b, DAWN_PREP);
 export function c13bItemCheck(b, c, id) {
   if (id !== DAWN) return null;
+  if (!b.c13b?.dawnUsed && !hasDawn(b)) return { ok: false, reason: '持っていない' };
   if (!dawnReady(b)) return { ok: false, reason: b.c13b?.dawnUsed ? 'この戦いでは、もう使った' : '今は使えない' };
-  if (!hasDawn(b, c)) return { ok: false, reason: '持っていない' };
   return { ok: true };
 }
 export function c13bUseItem(b, c, cmd, ev) {
@@ -447,14 +451,16 @@ export function c13bUseItem(b, c, cmd, ev) {
     ev.lines.push('しかし、何も起こらなかった！');
     return true;
   }
-  if (!hasDawn(b, c)) {
+  if (!hasDawn(b)) {
     ev.lines.push('しかし道具が見つからなかった！');
     return true;
   }
   const st = b.c13b;
   st.dawnUsed = true;
   st.dawns++;
+  const note = prepUse(b, DAWN_PREP);
   ev.lines.push('かけらから、まぶしい朝日の光が、あふれだした！');
+  if (note) ev.lines.push(note);
   ev.c13bDawn = { id: c.id };
   backToBody(b, ev, 'dawn');
   // 伯爵は 朝日が にがて: 光の ダメージ（さいだいHP の swarm.dawnHit。HP 1 より 下には ならない）
@@ -640,7 +646,7 @@ export function c13bBusy(b) {
 
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
 // フランケボルト: c13bKind 'franken'・charge13b（かみなりを ためて いる）・stun13b（しびれた）・sit13b（すわりこんだ）
-// ドラキュロン: c13bKind 'dracul'・cloak13b（マントを 広げた）・bats13b（こうもりの むれ … 本体は ねらえない）・daze13b（ふらふら）・hide13b（顔を かくした）・
+// ドラキュロン（dawn13b … 朝日のかけら 2 使える・1 使った・0 ない）: c13bKind 'dracul'・cloak13b（マントを 広げた）・bats13b（こうもりの むれ … 本体は ねらえない）・daze13b（ふらふら）・hide13b（顔を かくした）・
 //   batForm（こうもりの 間 true・本体に もどると false。F班の 曲が こうもりの 形に かわる）
 // こうもり: c13bKind 'bat'
 //   （曲の だんは F班の ふつうの しくみ … HP 半分で だん 1。しるしは 出さない）
@@ -664,6 +670,8 @@ export function c13bPub(c, b = c?._b13b) {
   o.cloak13b = st.warn && !st.won ? 1 : 0;
   o.bats13b = st.swarm && !st.won ? 1 : 0;
   o.batForm = !!(st.swarm && !st.won);
+  // 朝日のかけら（2 … この 戦いで 使える・1 … 使った・0 … ない）。道具の 一覧で 光らせる（client/battle-c13b.js）
+  o.dawn13b = st.dawnUsed ? 1 : prepReady(b, DAWN_PREP) ? 2 : 0;
   o.daze13b = (st.daze || c.telegraph === DAZE) && !st.won ? 1 : 0;
   o.hide13b = st.won ? 1 : 0;
   return o;

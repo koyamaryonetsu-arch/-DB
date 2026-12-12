@@ -74,6 +74,8 @@ import { MONSTERS_C12D, addC12dHidden } from './monsters-c12d.js';
 import { MONSTERS_C13A, addC13aHidden } from './monsters-c13a.js';
 // 第4部 第2章 第2幕「明かりの国」（B班。monsters-c13b.js）
 import { MONSTERS_C13B, addC13bHidden } from './monsters-c13b.js';
+// より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
+import { addQvHidden } from './qv-monsters.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -385,6 +387,8 @@ addC13aHidden(MONSTERS);
 // 第4部 第2章 第2幕「明かりの国」の 魔物・城の門番 フランケボルト・夜の伯爵 ドラキュロン（monsters-c13b.js。こうもり・顔を かくした えは 数えない 形）
 Object.assign(MONSTERS, MONSTERS_C13B);
 addC13bHidden(MONSTERS);
+// より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
+addQvHidden(MONSTERS);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

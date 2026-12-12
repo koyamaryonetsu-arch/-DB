@@ -814,6 +814,9 @@ export function gameFiles() {
     'public/js/shared/maps/c13b-flags.js', 'public/js/shared/maps/c13b-names.js', 'public/js/shared/maps/c13b-rows.js', 'public/js/shared/maps/c13b.js',
     'public/js/shared/data/story-c13b.js', 'public/js/client/render/c13b-npc-art.js', 'public/js/client/render/tiles-c13b.js', 'public/js/shared/data/items-c13b-key.js',
     'public/js/shared/data/sidequests-work16.js', 'public/js/shared/maps/work-quests16.js',
+    // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
+    'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
+    'public/js/shared/data/qv-encounters.js', 'public/js/shared/maps/quests-v2.js', 'public/js/shared/world/quests-v2.js', 'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲

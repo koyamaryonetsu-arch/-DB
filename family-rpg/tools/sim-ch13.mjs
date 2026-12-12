@@ -23,7 +23,7 @@ const { C13A_BATTLE_B: C13A_BATTLE } = await import('../public/js/shared/maps/c1
 const { c13aState, knowTarget: knowTarget13a, reacherOf, snacksOf, grinchoOf, guardedNow } = await import('../public/js/shared/battle-c13a.js');
 // 第4部 第2章 第2幕 B班: 城の門番 フランケボルト・夜の伯爵 ドラキュロン（名前は data/c13b-names-b.js。A班が maps/c13b-flags.js に うつす）
 const { C13B_BATTLE_B: C13B_BATTLE } = await import('../public/js/shared/data/c13b-names-b.js');
-const { c13bState, knowTarget: knowTarget13b, chargeWarn, swarmOn, dawnReady, bodyOf: bodyOf13b, DAWN } = await import('../public/js/shared/battle-c13b.js');
+const { c13bState, knowTarget: knowTarget13b, chargeWarn, swarmOn, dawnReady, bodyOf: bodyOf13b, DAWN, DAWN_PREP } = await import('../public/js/shared/battle-c13b.js');
 
 // 決まった 戦いの id
 //   第1幕 B班: snack … 中ボス「つまみぐい 3きょうだい」（大食料庫の とちゅう。Lv138）・grincho … ボス「みどりの グリンチョ」（森の 洞窟。Lv139）
@@ -57,11 +57,11 @@ for (const k of Object.keys(CH13_IDS)) ORDERS_OF[k] = [ACT13(k)];
 
 const KIT13 = process.env.KIT === 'star' ? true : 'shop';
 // 1回 戦う（ch9Run に 第4部の フラグを わたす。kit は 物さし〈'shop'〉）
-// 第2幕 B班: opts.dawn … 知って いる 人が 朝日のかけらを 持って いる（DAWN=1 でも）
+// 第2幕 B班: opts.dawn … リーダーが 朝日のかけらを 持って いる（DAWN=1 でも。より道 2.0 の 先回りの わく b.prep を 入れる … 本物は world/battles.js の applyPrep）
 export function ch13Run(boss, lv, mode, seed, opts = {}) {
   registerCh13();
   const { dawn = process.env.DAWN === '1', ...rest } = opts;
-  const onTick = dawn ? (b, evs) => { b.simDawn = true; rest.onTick?.(b, evs); } : rest.onTick;
+  const onTick = dawn ? (b, evs) => { b.simDawn = true; b.prep ||= { [DAWN_PREP]: 1 }; rest.onTick?.(b, evs); } : rest.onTick;
   return ch9Run(boss, lv ?? CH13_LV[boss], mode, seed, { flags: CH13_FLAGS, kit: KIT13, react: 2000, ...rest, onTick });
 }
 

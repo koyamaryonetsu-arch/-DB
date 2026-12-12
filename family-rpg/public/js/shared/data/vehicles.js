@@ -80,6 +80,8 @@ export const VEHICLES = {
 
 // 第39回 C: たのまれごとで しか もらえない 乗り物（data/vehicles-family.js）
 import { FAMILY_VEHICLES } from './vehicles-family.js'; Object.assign(VEHICLES, FAMILY_VEHICLES);
+// より道 2.0: 出会いクエストの 乗り物 2つ（qv-items.js）
+import { QV_VEHICLES } from './qv-items.js'; Object.assign(VEHICLES, QV_VEHICLES);
 // 第50回 D3: 景品の 乗り物券で しか もらえない 乗り物（data/vehicles-prize.js）
 import { PRIZE_VEHICLES } from './vehicles-prize.js'; Object.assign(VEHICLES, PRIZE_VEHICLES);
 // 第2部 第6章 Step 6: 千年前でも 乗れる ぜんまい馬（data/vehicles-tokei.js。past: true）

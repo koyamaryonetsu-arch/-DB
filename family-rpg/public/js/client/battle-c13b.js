@@ -124,8 +124,9 @@ export function c13bPresent(scene, ev) {
 }
 
 // ───────────── 道具の 一覧（client/battle-ch4.js の ch4ItemEntries から）─────────────
-// 朝日のかけら（だいじな 物 … game.me.keyItems）を 持って いる 人: こうもりの 間は 光る（「今だ！」）・ほかの 時は うすく（えらべない）。
-//   持って いなければ 出さない。使っても 消えない（1つの 戦いで 1回）
+// 朝日のかけら（だいじな 物。より道 2.0 の 先回りの わく … リーダーが 持って いると、この 戦いで パーティーの だれでも 1回 使える）:
+//   伯爵の pub の dawn13b（2 使える・1 使った・0 ない）を 見る。こうもりの 間は 光る（「今だ！」）・ほかの 時は うすく（えらべない）。
+//   ない 戦いでは 出さない。品は 消えない（つぎの 戦いでも また 1回）
 export const DAWN_ID = DAWN;
 export function dawnNow(scene) {
   const en = scene?.enemies?.() || [];
@@ -133,10 +134,11 @@ export function dawnNow(scene) {
 }
 export function c13bItemEntries(scene, a) {
   void a;
-  const have = (scene?.game?.me?.keyItems || []).includes(DAWN);
+  const d = (scene?.enemies?.() || []).find((e) => isDr(e));
+  const have = d?.dawn13b || 0;
   if (!have || !ITEMS[DAWN]) return [];
   const nm = ITEMS[DAWN].name;
-  if (scene.dawnUsed13b) return [{ label: nm, right: '使った', value: DAWN, disabled: true }];
+  if (have === 1 || scene.dawnUsed13b) return [{ label: nm, right: '使った', value: DAWN, disabled: true }];
   if (!dawnNow(scene)) return [{ label: nm, right: 'こうもりの時', value: DAWN, disabled: true }];
   return [{ html: `<span class="dual-cmd">${nm}</span><span class="tag">今だ！</span>`, label: nm, value: DAWN, cls: 'k-dual' }];
 }
