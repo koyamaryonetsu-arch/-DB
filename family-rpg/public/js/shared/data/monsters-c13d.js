@@ -37,6 +37,8 @@ export const C13D_MUSA = 'c13d_musa';
 export const C13D_KOJI = 'c13d_koji';
 export const C13D_NYANJI = 'c13d_nyanji';
 export const C13D_TRIO = [C13D_MUSA, C13D_KOJI, C13D_NYANJI];
+// 3人 そろった え（数えない 形。台本の showMon）
+export const C13D_POCKET_ART = 'c13d_pocket';
 export const POCKET_NAME = 'ポケット団';
 export const MUSA_NAME = 'ムーサ';
 export const KOJI_NAME = 'コージ';
@@ -197,7 +199,9 @@ export const MONSTERS_C13D = {
 
 // 数えない 形の 魔物（図鑑・魔物の 数・配合に 出ない … Object.keys に 出ない。monsters.js が addC13dHidden を よぶ）
 //   c13d_shadow_flee … 湖へ にげて いく 影の え（台本の showMon でも 使える）
+//   c13d_pocket … ポケット団 3人 そろった え（台本の showMon。A班の maps/c13d-names.js の C13D_BOSS_MON.pocket）
 export const C13D_HIDDEN = {
+  [C13D_POCKET_ART]: { name: POCKET_NAME, lv: 145, artScale: 0.5, noBefriend: true, hidden: true },
   [C13D_SHADOW_FLEE]: { name: SHADOW_NAME, lv: 146, artScale: 0.5, noBefriend: true, hidden: true },
 };
 export function addC13dHidden(table) {

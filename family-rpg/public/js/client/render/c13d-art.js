@@ -9,6 +9,7 @@
 //   コマ 2×n ＋ 0・1（n … うばった しるしの 数 0〜4）… まわりを しるしの 玉が 回る（水 … 青い しずく・実り … 金色の 麦・
 //     明かり … 黄色い 星・風 … みどりの うず）。数が ふえるほど 体が 大きく、目が あやしく 光る
 //   コマ 10・11 … しるしに 手を のばした すがた（前ぶれ。右うでが 前へ のびる）
+// ・ポケット団 3人 そろった え（c13d_pocket。台本の showMon）… 第1章の 3人の え を 1まいに ならべる
 // ・湖へ にげる ほしがりの影（c13d_shadow_flee。224×208）… 細く なって 右下の 湖へ すいこまれて いく・しるしの 玉が 4つ 落ちる
 import { fit, bez, taper, spark } from './ch3-draw.js';
 
@@ -146,6 +147,30 @@ function shadowFlee(g0, f) {
   for (const [x, y] of [[0.66, 0.82], [0.82, 0.8], [0.74, 0.76]]) R(x, y - (f % 2 ? 0.02 : 0), 0.015, C.WL);
 }
 
+// ───── ポケット団 3人 そろった え（c13d_pocket。台本の showMon。224×160）─────
+// 第1章の 3人の え（c12a-art.js）を 1まいに ならべる（左 ムーサ・右 コージ・まん中の 前に ニャンジ）。
+//   sub … g の 中の 小さな まど（ox・oy … 左上・sx・sy … 大きさの わりあい）に かく g
+function sub(g, ox, oy, sx, sy) {
+  const P = (pts) => pts.map(([x, y]) => [ox + x * sx, oy + y * sy]);
+  return {
+    w: g.w * sx, h: g.h * sy,
+    ell: (cx, cy, rx, ry, c, rot) => g.ell(ox + cx * sx, oy + cy * sy, rx * sx, ry * sy, c, rot),
+    poly: (pts, c) => g.poly(P(pts), c),
+    rect: (x, y, w, h, c) => g.rect(ox + x * sx, oy + y * sy, w * sx, h * sy, c),
+    line: (pts, c, lw) => g.line(P(pts), c, lw),
+    eye: (...a) => g.eye?.(...a),
+    dot: (x, y, c) => g.dot?.(ox + x * sx, oy + y * sy, c),
+  };
+}
+function pocketGroup(ART) {
+  return (g, f) => {
+    const fr = f % 2;
+    ART.c12a_musa?.draw(sub(g, 0, 0.08, 0.5, 0.9), fr);
+    ART.c12a_koji?.draw(sub(g, 0.5, 0.08, 0.5, 0.9), fr);
+    ART.c12a_nyanji?.draw(sub(g, 0.34, 0.44, 0.327, 0.55), fr);
+  };
+}
+
 export function addC13dArt(ART) {
   // 色がえ（今の 絵。新しい 絵では ない）。大きさを かえる 物は size だけ かえる（かき方は わりあい なので そのまま）
   const re = (base, tint, kk = 1) => (ART[base] ? { ...ART[base], ...(kk !== 1 ? { size: ART[base].size.map((v) => Math.round(v * kk)) } : {}), tint } : null);
@@ -158,6 +183,8 @@ export function addC13dArt(ART) {
   set('c13d_knight', re('clockwork_knight', { hueTo: 260, sat: 0.35, light: 1.0 }, 1.15));
   // ポケット団（第1章の え を そのまま）
   for (const [id, from] of [['c13d_musa', 'c12a_musa'], ['c13d_koji', 'c12a_koji'], ['c13d_nyanji', 'c12a_nyanji']]) if (ART[from]) ART[id] = ART[from];
+  // 3人 そろった え（台本の showMon … maps/c13d-names.js の C13D_BOSS_MON.pocket）
+  if (ART.c12a_musa && ART.c12a_nyanji) ART.c13d_pocket = { size: [224, 160], npc: 0.6, pal: [...new Set([...ART.c12a_musa.pal, ...ART.c12a_nyanji.pal])], draw: pocketGroup(ART) };
   // ボス（2倍の こまかさ。monsters-c13d.js の artScale 0.5）
   ART.c13d_shadow = { size: [224, 224], npc: 0.6, pal: pal(SH), draw: shadow };
   ART.c13d_shadow_flee = { size: [224, 208], npc: 0.6, pal: pal({ ...SH, X: '#2a4a7a' }), draw: shadowFlee };
