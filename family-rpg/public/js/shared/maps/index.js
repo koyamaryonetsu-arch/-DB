@@ -23,6 +23,8 @@ import { attachEarth } from './earth.js';
 import { attachCastle } from './castle.js';
 import { attachCastleTop } from './castle-top.js';
 import { attachFamilyQuests } from './family-quests.js';
+// より道 2.0（攻めの クエスト）: 出会いの 人・しらべる 所・手配書の 板（maps/quests-v2.js）
+import { attachQuestsV2 } from './quests-v2.js';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
 import { attachCh6 } from './ch6.js';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
@@ -416,6 +418,8 @@ function buildMaps() {
   attachC9bdSide(maps);
   // 第94回 D班: 第3幕・第4幕の あとの より道と お仕事いらい 42・43（地下の川・くぼ地が できた あと。maps/c9cd-side.js）
   attachC9cdSide(maps);
+  // より道 2.0: 出会いの 人・しらべる 所・手配書の 板（maps/quests-v2.js。町が ぜんぶ できた あと）
+  attachQuestsV2(maps);
   // 第117回 G1班: 物語の 宝箱から 装備を 出さない（宝の地図の 洞窟・ひみつのダンジョンは ここを 通らない）
   swapStoryChests(maps, MEDAL_SPOT_BY_ID);
   for (const m of Object.values(maps)) finishMap(m);

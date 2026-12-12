@@ -14,6 +14,8 @@ import { ITEMS } from '../data/items.js';
 import { JOBS } from '../data/jobs.js';
 import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js';
 import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js';
+// より道 2.0（攻めの クエスト）: 町に 入ると 出会い・手配の 魔物（world/quests-v2.js）
+import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
@@ -690,6 +692,8 @@ export class GameWorld {
     // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
     if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     if (tx !== oldTx || ty !== oldTy) this.onEnterTile(s, tx, ty);
+    // より道 2.0: 町に 入ると 向こうから 人が 来る（world/quests-v2.js）
+    if (tx !== oldTx || ty !== oldTy) qvMove(this, s);
   }
 
   // 世界の フラグ（橋・とびら・人・イベントの 場所）。さそわれて 手伝っている ときは リーダーの ものがたりの 世界
@@ -913,6 +917,8 @@ export class GameWorld {
     if (Math.hypot(sym.x - s.x, sym.y - s.y) > 2.5) return;
     const zone = MAPS[s.map].zoneAt(Math.floor(s.x), Math.floor(s.y));
     if (zone.startsWith('safe')) return;
+    // より道 2.0: 手配の 魔物（パーティーの みんなで 戦う。world/quests-v2.js）
+    if (sym.qv) { qvTouch(this, s, sym); return; }
     startFieldBattle(this, s, sym);
   }
 
@@ -1295,6 +1301,8 @@ export class GameWorld {
       moveSymbols(this, ms, dt, players.filter((p) => !p.away));
       // フィールドの ランダムな 宝箱（fieldchests.js）
       tickFieldChests(this, ms, dt, players);
+      // より道 2.0: 手配の 魔物（受けて いる 人が いる 間だけ 1体。world/quests-v2.js）
+      qvTick(this, ms, players, dt);
     }
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
@@ -1330,7 +1338,7 @@ export class GameWorld {
           const c11b = c11bSnap(this, p); // 第102回 A班: おもてと うらの 助け（ホタルが 光らせる 所）
           const c11c = c11cSnap(this, p); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
           const c11d = c11dSnap(this, p); // 第104回 A班: 音の 間（鳴らした 数・次の 台・じゅんが 光る）
-          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: p.night ? syms.night : syms.day, ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}) });
+          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: qvSyms(this, p, p.night ? syms.night : syms.day), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}) });
         }
       }
     }

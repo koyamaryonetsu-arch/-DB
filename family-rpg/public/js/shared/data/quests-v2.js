@@ -1,0 +1,246 @@
+// より道 2.0「攻めの クエスト」（docs/plan-quests-v2.md）の 表と きまり（サーバー・画面 どちらからも 読む）
+//
+//   A 出会いクエスト（QV_MEET）… 条件を みたして 町に 入ると、向こうから 人が 来て 短い 場面 →「はい／あとで」
+//   B 追うクエスト（QV_WANTED）… 町の 手配書から 受ける。フィールドに 名前つきの 強い 魔物が 1体 出る（見える・光る・少し 大きい）
+//   C 先回りクエスト（QV_PREP）… 物語の 次の ボスが 1回 弱まる 品を 取って くる わく（中みは 第2章の 明かりの国・風の国の 幕で 足す）
+//
+// セーブ（小さく。キャラの flags と quests に 短い id と 数字だけ）
+//   flags: q<id>m … 出会った（町に その 人が 立つ）/ q<id>s … 受けている（やめると 消える）/ q<id>d … おわった /
+//          q<id>f … 手配の 魔物が 仲間に なった（もう なりたがらない）
+//   quests: q<id> … すすみ（2 … 受けた・3〜 … 段）/ q<id>z … 「あとで」の あと、その 町に あと 何回 入ると また 来るか /
+//           q<id>b … 集めた 物の しるし（1・2・4 の 足し算）
+//   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ。world/scripts.js の owner）
+import { jobLine, jobLineNames } from './fq-common.js';
+import { MONSTERS } from './monsters.js';
+import { QV_ITEM } from './qv-items.js';
+import { QV_MON } from './qv-monsters.js';
+
+// 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
+export const QV_SNOOZE = 3;
+// 手配の 魔物を たおした あと 仲間に なりたがる かくりつ（低め。たおした あとも 手配書で また さがせる）
+export const QV_BEFRIEND = 0.2;
+// 受けた すすみの はじまり（これより 小さい 時は まだ 受けて いない）
+export const QV_TAKEN = 2;
+
+// ───────────── フラグと すすみ ─────────────
+export const qvFlag = {
+  met: (id) => `q${id}m`,
+  on: (id) => `q${id}s`,
+  done: (id) => `q${id}d`,
+  friend: (id) => `q${id}f`,
+};
+export const qvKey = (id, sub = '') => `q${id}${sub}`;
+// すすみ（c.quests の 数。ない 時は 0）
+export const qvStep = (c, id) => Number(c?.quests?.[qvKey(id)]) || 0;
+export const qvBits = (c, id) => Number(c?.quests?.[qvKey(id, 'b')]) || 0;
+export const qvSnooze = (c, id) => Number(c?.quests?.[qvKey(id, 'z')]) || 0;
+export function setQv(c, key, v) {
+  c.quests = c.quests && typeof c.quests === 'object' ? c.quests : {};
+  if (!v) delete c.quests[key];
+  else c.quests[key] = v;
+}
+export const bitCount = (b) => [1, 2, 4].filter((k) => b & k).length;
+
+// ───────────── A 出会いクエスト（第1部〜第4部の 町に 1つずつ）─────────────
+//   place … 入ると 始まる 町（maps の PLACES・SEA_PLACES・千年前の PAST_PLACES の id）
+//   need … 物語の すすみ / night … true 夜だけ・false 昼だけ / roots … 職業の 系統（パーティーの だれか）/
+//   race … 連れて いる 魔物の 種族（パーティーの 魔物の 仲間）/ fam … 家族の 人数（いじょう）/ lv … リーダーの レベル（いじょう）/
+//   item … 持って いる 物
+//   npc … 待って いる 人（maps/quests-v2.js）/ spot … その 人の 場所 / sprite … 人の 絵
+export const QV_MEET = [
+  {
+    id: 'a1', part: 1, name: '灯台の明かりをともせ', place: 'port', map: 'sea', town: 'カモメ港',
+    need: 'c5_clear', night: true, roots: ['setsubiya'], job: '設備屋',
+    who: '灯台守の孫ミナト', npc: 'qv_a1_host', sprite: 'fq_fisher_boy', spot: [14, 36],
+    cond: '設備屋の系統の人がパーティーにいて、夜にカモメ港に入る（第1部クリアのあと）',
+    reward: { vehicle: 'qv_lamp_car', items: [[QV_ITEM.jobSeed, 1]], gold: 3000, title: '灯台の明かり番' },
+  },
+  {
+    id: 'a2', part: 2, name: '白雪の里の、雪の竜まつり', place: 'p_shirayuki', map: 'c7i_snow', town: '白雪の里',
+    need: 'c7_clear', race: 'dragon', lv: 75,
+    who: '里の子どもユキマル', npc: 'qv_a2_host', sprite: 'snow_kid', spot: [56, 54],
+    cond: '竜の種族の魔物の仲間をパーティーに連れて、白雪の里に入る（第7章クリアのあと・レベル75から）',
+    reward: { egg: { theme: 'ice' }, gold: 2000, title: '雪の竜づくりの名人' },
+  },
+  {
+    id: 'a3', part: 3, name: '星の子のお弁当', place: 'c11a_perch', map: 'c11a_perch', town: '止まり木の島',
+    need: 'c11_act1', night: false, roots: ['cook'], job: '料理人', item: 'star_shard',
+    who: '星の子どものキラ', npc: 'qv_a3_host', sprite: 'c11a_folk1', spot: [10, 10],
+    cond: '料理人の系統の人がパーティーにいて、星のかけらを持って、昼に止まり木の島に入る（第3部第3章第1幕のあと）',
+    reward: { items: [[QV_ITEM.jobSeed, 2], [QV_ITEM.starPowder, 1]], gold: 2000, title: '星の子のコックさん' },
+  },
+  {
+    id: 'a4', part: 4, name: '水の都の、家族自慢大会', place: 'c12c_capital', map: 'c12c_capital', town: '水の都アクアリア',
+    need: 'c12_act3', fam: 3,
+    who: '都の子どものシズク', npc: 'qv_a4_host', sprite: 'girl', spot: [14, 16],
+    cond: '家族が3人そろって、水の都アクアリアに入る（第4部第1章第3幕のあと）',
+    reward: { vehicle: 'qv_family_bike', items: [[QV_ITEM.jobSeed, 1]], gold: 3000, title: '自慢の家族' },
+  },
+];
+export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
+export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, q]));
+
+// ───────────── B 追うクエスト（手配の 魔物。大陸に 2・前の 世界に 2）─────────────
+//   area … 出る 所（その マップの その わくの 中の zone の マス）/ mark … クエストの 画面と 地図の しるし（さいごに 見た 所）/
+//   night … 夜だけ 出る / glow … 光の 色 / base・color … 仲間に なる 時の もとの 魔物と めずらしい 色（data/variants.js）
+export const QV_WANTED = [
+  {
+    id: 'w1', name: '黄金の角の大ジカ', mon: QV_MON.deer, enc: 'qv_w1', land: 'old', map: 'north', zone: 'n_forest', area: [18, 78, 22, 18],
+    mark: { map: 'north', x: 28, y: 86 }, need: 'c5_clear', night: false, glow: '#ffd84a',
+    where: 'シロガネ地方の西の、静か雪の森', base: 'moss_deer', color: 'gold',
+    reward: { items: [[QV_ITEM.antler, 1], [QV_ITEM.jobSeed, 1]], gold: 5000, title: '黄金の角を見た人' },
+  },
+  {
+    id: 'w2', name: '青い火の鳥', mon: QV_MON.bird, enc: 'qv_w2', land: 'old', map: 'south', zone: 's_dune', area: [64, 24, 24, 20],
+    mark: { map: 'south', x: 76, y: 34 }, need: 'c7_clear', night: true, glow: '#58b4ff',
+    where: 'コガネ地方の真ん中の、コガネ砂丘（夜だけ）', base: 'ember_bird', color: 'shadow',
+    reward: { egg: { theme: 'lava' }, items: [[QV_ITEM.plume, 1]], gold: 6000, title: '夜空の見張り番' },
+  },
+  {
+    id: 'w3', name: '雨よびの大ガエル', mon: QV_MON.frog, enc: 'qv_w3', land: 'new', map: 'c12c_field', zone: 't12c_field', area: [34, 26, 22, 10],
+    mark: { map: 'c12c_field', x: 44, y: 31 }, need: 'c12_act3', night: false, glow: '#5ae08a',
+    where: '大陸の、かれ川の道の南の岩場', base: 'c12c_frog', color: 'gold',
+    reward: { items: [[QV_ITEM.rainOrb, 1], [QV_ITEM.jobSeed, 2]], gold: 10000, title: '雨をよぶ人' },
+  },
+  {
+    id: 'w4', name: '七色こうらの大ガニ', mon: QV_MON.crab, enc: 'qv_w4', land: 'new', map: 'c12d_lake', zone: 't12d_lake', area: [2, 14, 28, 7],
+    mark: { map: 'c12d_lake', x: 16, y: 16 }, need: 'c12_act4', night: false, glow: '#ff7ad0',
+    where: '大陸の、みなもと湖の南の岸', base: 'c12d_crab', color: 'red',
+    reward: { egg: { theme: 'water' }, items: [[QV_ITEM.shell, 1]], gold: 10000, title: '七色の岸の主' },
+  },
+];
+export const QV_WANTED_BY_ID = Object.fromEntries(QV_WANTED.map((w) => [w.id, w]));
+// フィールドの 魔物の id（mapState の symbols の key。'qw1' など）
+export const wantedSymId = (w) => `q${w.id}`;
+export const QV_WANTED_BY_SYM = Object.fromEntries(QV_WANTED.map((w) => [wantedSymId(w), w]));
+
+// ───────────── C 先回りクエスト（わく）─────────────
+//   物語の 次の ボスを 1回 弱く する 品。なくても 勝てる。中みは 第4部 第2章の 明かりの国・風の国の 幕で 足す（今は open: false）
+//   fight … ボスの 決まった 戦いの id / item … 持って いると 効く 大事な 物（リーダーの もの）/ weak … 弱まる 事（戦いの 文に 出す）
+//   ボスの 戦いの がわ（shared/battle-<幕>.js）は prepReady(b, id) で 見て、使う 時に prepUse(b, id) を よぶ（1回 だけ）
+export const QV_PREP = [
+  { id: 'c1', kingdom: '明かりの国', open: false, fight: null, item: null, weak: '' },
+  { id: 'c2', kingdom: '風の国', open: false, fight: null, item: null, weak: '' },
+];
+export const QV_PREP_BY_ID = Object.fromEntries(QV_PREP.map((p) => [p.id, p]));
+// その 戦いに 効く 先回りの 品（持って いる 物だけ）。has … リーダーが その 大事な 物を 持って いるか
+export function prepsFor(fight, has, list = QV_PREP) {
+  return list.filter((p) => p.open && p.fight === fight && p.item && has(p.item));
+}
+// 戦いの がわで 見る（b.prep … world/battles.js の makeBattle で 入れる { id: のこり 回数 }）
+export const prepReady = (b, id) => (b?.prep?.[id] || 0) > 0;
+// 使う（1回 だけ）。使えた 時は 文（「〇〇を 持って いたので、△△が 1回 弱まった！」）を かえす
+export function prepUse(b, id, list = QV_PREP) {
+  if (!prepReady(b, id)) return null;
+  b.prep[id] -= 1;
+  const p = list.find((x) => x.id === id);
+  return p ? `先回りの品の力で、${p.weak}が1回弱まった！` : null;
+}
+// ボスの 戦いを 始める 時の 文（「この 品を 持って いると、○○が 1回 弱まる」）
+export const prepNote = (p, itemName) => `${itemName}を持っている！\n${p.weak}が1回弱まる。`;
+
+// ───────────── 条件（A の 始まり）─────────────
+//   env … { flag(f), night, chars（いっしょに 戦う 人の キャラ）, famN（家族の 人数）, level, races（パーティーの 魔物の 種族）, has(id) }
+export function meetCondOk(q, env) {
+  if (q.need && !env.flag(q.need)) return false;
+  if (q.night === true && !env.night) return false;
+  if (q.night === false && env.night) return false;
+  if (q.roots && !(env.chars || []).some((c) => c && !c.species && jobLine(q.roots).has(c.job))) return false;
+  if (q.race && !env.races?.has(q.race)) return false;
+  if (q.fam && !((env.famN || 0) >= q.fam)) return false;
+  if (q.lv && !((env.level || 0) >= q.lv)) return false;
+  if (q.item && !env.has?.(q.item)) return false;
+  return true;
+}
+// 今 町に 入った 時に 向こうから 来るか（条件 ＋ まだ 受けて いない・おわって いない・「あとで」の しばらくが すんだ）
+export function meetReady(q, c, env) {
+  const f = (k) => !!c?.flags?.[k];
+  if (f(qvFlag.done(q.id)) || f(qvFlag.on(q.id))) return false;
+  // 一度 受けて やめた 物は 自分からは 来ない（「！」の 人に 話すと つづき）
+  if (qvStep(c, q.id) >= QV_TAKEN) return false;
+  if (f(qvFlag.met(q.id)) && qvSnooze(c, q.id) > 0) return false;
+  return meetCondOk(q, env);
+}
+// パーティーの 魔物の 種族（MONSTERS の race）
+export function racesOf(chars) {
+  return new Set((chars || []).filter((c) => c?.species).map((c) => MONSTERS[c.species]?.race).filter(Boolean));
+}
+export const needJobText = (q) => {
+  const names = jobLineNames(q.roots);
+  return `${q.job}の人が、パーティーにいてくれたら…。\n（${names.slice(0, 4).join('・')}${names.length > 4 ? ' など' : ''}の人と、一緒に来よう）`;
+};
+
+// ───────────── 手配の 魔物の じょうたい ─────────────
+// その 人（の 世界の フラグ）で 魔物が フィールドに 出るか
+export const wantedLive = (flags, w) => !!flags?.[qvFlag.on(w.id)] && (!!flags?.[w.need] || !w.need);
+// 手配書に 出るか（物語の すすみ）
+export const wantedOpen = (flags, w) => !w.need || !!flags?.[w.need];
+
+// ───────────── クエストの 画面 ─────────────
+// しょうごう（おわった クエストの もの。強さには 関係 ない）
+export function qvTitles(c) {
+  const f = (k) => !!c?.flags?.[k];
+  return [...QV_MEET, ...QV_WANTED].filter((q) => f(qvFlag.done(q.id))).map((q) => q.reward.title);
+}
+// 受けている（A の すすみの 文・B の 手がかり）
+export function meetText(q, c) {
+  const p = qvStep(c, q.id), b = qvBits(c, q.id);
+  switch (q.id) {
+    case 'a1': return p <= 2 ? '灯台島の発電機を調べよう' : p === 3 ? '発電機を直そう（設備屋の出番）' : p === 4 ? '灯台島の配電盤を調べよう' : 'カモメ港のミナトに知らせよう';
+    case 'a2': return p <= 2 ? `里の雪を集めよう ${bitCount(b)}/3` : 'ユキマルと、雪の竜を作ろう';
+    case 'a3': return p <= 2 ? `島の材料を集めよう ${bitCount(b)}/3` : 'キラにお弁当を作ろう（料理人の出番）';
+    case 'a4': return p <= 2 ? '広場の司会の人に話そう' : p === 3 ? `水の入ったおけを運ぼう ${bitCount(b)}/3` : '司会の人に話そう（最後の出し物）';
+    default: return '';
+  }
+}
+// クエストの 画面の 3つの まとまり（受けている・見つけた〈あとで〉・おわった）
+//   id・name・text（受けている）/ where（見つけた）/ title（おわった）
+export function qvScreen(c) {
+  const f = (k) => !!c?.flags?.[k];
+  const active = [], found = [], done = [];
+  for (const q of QV_MEET) {
+    if (f(qvFlag.done(q.id))) done.push({ id: q.id, name: q.name, title: q.reward.title });
+    else if (f(qvFlag.on(q.id))) active.push({ id: q.id, name: q.name, text: meetText(q, c), quit: true });
+    else if (f(qvFlag.met(q.id))) found.push({ id: q.id, name: q.name, text: `${q.town}の${q.who}が「！」で待っている${qvStep(c, q.id) >= QV_TAKEN ? '（やめたところから、つづきができる）' : ''}` });
+  }
+  for (const w of QV_WANTED) {
+    if (f(qvFlag.on(w.id))) active.push({ id: w.id, name: `手配書「${w.name}」`, text: `最後に見たのは、${w.where}`, quit: true });
+    if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」`, title: w.reward.title });
+  }
+  return { active, found, done };
+}
+export const qvHasList = (c) => {
+  const s = qvScreen(c);
+  return s.active.length + s.found.length + s.done.length > 0;
+};
+
+// ───────────── 地図の しるし・「はなす」の ヒント（data/quest-targets.js の subQuests に たす）─────────────
+//   qv … この しくみの 物（クエストの 画面の「たのまれごと」には 出さない）/ at … 地図の 場所（手配の 魔物の さいごに 見た 所）
+export function qvSubQuests(c) {
+  const f = (k) => !!c?.flags?.[k];
+  const out = [];
+  for (const q of QV_MEET) {
+    if (!f(qvFlag.on(q.id)) || f(qvFlag.done(q.id))) continue;
+    const p = qvStep(c, q.id), b = qvBits(c, q.id);
+    const base = { qv: true, name: q.name, text: meetText(q, c), hint: meetText(q, c) };
+    if (q.id === 'a1') out.push(p >= 5 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: p >= 4 ? 'qv_a1_panel' : 'qv_a1_gen', ready: false });
+    if (q.id === 'a2') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a2_snow${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
+    if (q.id === 'a3') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a3_item${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
+    if (q.id === 'a4') out.push(p === 3 && bitCount(b) < 3 ? { ...base, who: 'qv_a4_mc', find: `qv_a4_pail${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false } : { ...base, who: 'qv_a4_mc', ready: true });
+  }
+  for (const w of QV_WANTED) {
+    if (!f(qvFlag.on(w.id))) continue;
+    out.push({ qv: true, name: `手配書「${w.name}」`, at: w.mark, ready: false, text: `最後に見たのは、${w.where}`, hint: `${w.name}を、最後に見たのは、${w.where}。光っている大きな魔物を探そう。` });
+  }
+  return out;
+}
+
+// 決まった 戦いを 始める 時（world/battles.js の startFixedBattle）: 持って いる 先回りの 品を 戦いに 入れる（b.prep … { id: 1 }）
+//   has … リーダーが その 大事な 物を 持って いるか。入れた 物の 一らんを かえす
+export function applyPrep(b, fight, has, list = QV_PREP) {
+  const ps = prepsFor(fight, has, list);
+  if (!ps.length || !b) return [];
+  b.prep = { ...(b.prep || {}) };
+  for (const p of ps) b.prep[p.id] = 1;
+  return ps;
+}

@@ -276,6 +276,8 @@ export function questMarks(c, mapId, objective = c?.objective) {
   for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs), 'main', label);
   for (const q of subQuests(c || {})) {
     if (q.find) add([{ npc: q.find }], 'sub', q.name);
+    // より道 2.0: 手配の 魔物の さいごに 見た 所（{ map, x, y }。data/quests-v2.js）
+    if (q.at) add([q.at], 'sub', q.name);
     add([{ npc: q.who }], q.ready ? 'subReady' : 'sub', q.name);
   }
   // 第50回 N4: 困っている人（黄色。クエストの 画面で えらんだ 1人）

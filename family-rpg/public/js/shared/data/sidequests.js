@@ -16,6 +16,9 @@ import { medalSteps } from './story-lab.js';
 import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js';
 // 第6章 Step 3・4（A）: 時のタイムカプセル・千年前のレシピ・ちびアステルのたからもの（sidequests-ch6.js）
 import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js';
+// より道 2.0（攻めの クエスト）: 出会い・手配・先回り（data/quests-v2.js・quests-v2-scripts.js）
+import { QV_SCRIPTS, QV_STORY_SCRIPTS } from './quests-v2-scripts.js';
+import { qvSubQuests } from './quests-v2.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -93,6 +96,8 @@ export function labSubQuests(c, f, has) {
   }
   // 第39回 C・第41回: お仕事いらい板の たのまれごと（sidequests-family.js・sidequests-work.js）
   out.push(...familySubQuests(c, f, has));
+  // より道 2.0（qv … クエストの 画面では べつの まとまり。地図の しるし・「はなす」の ヒントは ここから）
+  out.push(...qvSubQuests(c));
   return out;
 }
 function countOf(c, id) {
@@ -457,6 +462,9 @@ export const QUEST_SCRIPTS = {
 // 第39回 C・第41回: お仕事いらい板の たのまれごとの だいほん（sidequests-family.js・sidequests-work.js）
 Object.assign(QUEST_SCRIPTS, FAMILY_SCRIPTS);
 QUEST_STORY_SCRIPTS.push(...FAMILY_STORY_SCRIPTS);
+// より道 2.0（quests-v2-scripts.js）
+Object.assign(QUEST_SCRIPTS, QV_SCRIPTS);
+QUEST_STORY_SCRIPTS.push(...QV_STORY_SCRIPTS);
 
 // 前から いる 人の ことばの 前に、たのまれごとの ことばを はさむ（null の ときは もとの まま）
 //   prepend … もとの だいほんの 前に たす（テツジイは そのあと「ふしぎなかじ屋」が 開く）

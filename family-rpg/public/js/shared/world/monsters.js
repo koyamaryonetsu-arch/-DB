@@ -169,7 +169,7 @@ function rebalance(world, ms, zc, near) {
     const loads = cellLoad(ms, zone, cells, tod).sort((a, b) => a.load - b.load);
     const low = loads[0], high = loads[loads.length - 1];
     if (high.n < 2 || high.load < low.load * 2 + 0.01 || high.n - low.n < 2) continue;
-    const mover = [...ms.symbols.values()].find((s) => s.zone === zone && (s.tod || null) === tod && !s.busy && s.state === 'wander' && cellKeyOf(s.hx, s.hy) === high.c.key && !near(s.x, s.y, 16));
+    const mover = [...ms.symbols.values()].find((s) => s.zone === zone && (s.tod || null) === tod && !s.busy && !s.qv && s.state === 'wander' && cellKeyOf(s.hx, s.hy) === high.c.key && !near(s.x, s.y, 16));
     if (!mover) continue;
     for (let tries = 0; tries < 6; tries++) {
       const [x, y] = world.rng.pick(low.c.tiles);
@@ -292,7 +292,8 @@ export function symbolSnapshot(ms, night = false) {
     if (s.busy || !symbolVisible(s, night)) continue;
     // 第64回 ⑥a: いっしょに いる 群れの 魔物（すがたと ちがう 魔物が いる ときだけ。フィールドで さがす 魔物を 赤く 光らせる）
     const gs = Array.isArray(s.group) ? [...new Set(s.group.map((g) => (Array.isArray(g) ? g[0] : g)).filter((g) => g && g !== s.sp))] : [];
-    out.push({ id: s.id, sp: s.sp, x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, dir: s.dir, st: s.state === 'chase' ? 1 : 0, ...(gs.length ? { gs } : {}) });
+    // より道 2.0: 手配の 魔物（w … 光の 色。画面が 少し 大きく 光らせる。world/quests-v2.js）
+    out.push({ id: s.id, sp: s.sp, x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, dir: s.dir, st: s.state === 'chase' ? 1 : 0, ...(gs.length ? { gs } : {}), ...(s.qvc ? { w: s.qvc } : {}) });
   }
   return out;
 }
