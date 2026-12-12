@@ -18,6 +18,8 @@ import { C13B_TRACKS } from '../public/js/client/audio-c13b.js';
 import { C13C_TRACKS } from '../public/js/client/audio-c13c.js';
 import { C12A_TRACKS } from '../public/js/client/audio-c12a.js';
 import { C12D_TRACKS } from '../public/js/client/audio-c12d.js';
+import { C13D_TRACK_IDS } from '../public/js/shared/maps/c13d-flags.js';
+import { attachC13d } from '../public/js/shared/maps/c13d.js';
 import { compileTrack, legacyChannels, midiOf, MusicEngine, parseNotes, formOfPhase, phaseOf, MAX_PHASE } from '../public/js/client/music-engine.js';
 import { INSTRUMENTS } from '../public/js/client/music-inst.js';
 import { TRACK_NAMES } from '../public/js/client/audio-names.js';
@@ -306,6 +308,17 @@ test('第4部 F 第2章 第4幕: 四つ角の塔は 上の 階ほど 楽器が �
       assert.ok(sets[2].has('musicbox') && sets[2].has('drums'), '3階の 時: 3階で ともしびと たいこ');
     }
   }
+  // A班の 本物の 塔（1〜3階 ＋ 塔の 上）: 1階 水 → 2階 実り → 3階 ともしび → 塔の 上 たいこ
+  const real = {};
+  attachC13d(real);
+  const towers = Object.values(real).filter((m) => m.bgm === 'c13_crossroad');
+  assert.deepEqual(towers.map((m) => m.id), ['c13d_tower_1', 'c13d_tower_2', 'c13d_tower_3', 'c13d_tower_top']);
+  const ridx = buildFloorIndex(Object.values(real));
+  const rl = towers.map((m) => { const fl = ridx.get(m.id); return depthIntensity(fl.floor, fl.floors); });
+  assert.deepEqual(rl, [0.4, 0.6, 0.8, 1]);
+  const adds = rl.map((v, i) => [...onAt(v)].filter((x) => i === 0 || !onAt(rl[i - 1]).has(x)).sort());
+  assert.deepEqual(adds, [['bass', 'flute', 'pluck'], ['marimba'], ['musicbox'], ['drums']], '本物の 塔');
+  assert.equal(real.c13d_lake.bgm, 'c13_lake', '湖の マップ');
   let prevSet = new Set();
   for (const layer of CROSSROAD_LAYERS) {
     const on = onAt(layer.intensity);
@@ -492,5 +505,8 @@ test('第4部 F 第2章 第4幕: 前の音 用の ch・今まで の 曲は 変�
     assert.ok(!(id in C13D_TRACKS), id);
     assert.ok(_TRACKS[id], id);
   }
+  // A班の マップ・台本が 使う 曲の id（maps/c13d-flags.js の C13D_TRACKS）は どれも ある
+  for (const id of C13D_TRACK_IDS) assert.ok(_TRACKS[id], `A班の 曲 ${id}`);
+  for (const id of IDS) assert.ok(C13D_TRACK_IDS.includes(id), `A班が 使う ${id}`);
   for (const id of LOOP) assert.equal(formOfPhase(compileTrack(_TRACKS[id]), 2) === compileTrack(_TRACKS[id]), id !== 'c13_shadow', id);
 });

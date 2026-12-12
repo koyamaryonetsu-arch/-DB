@@ -14,7 +14,7 @@
 //
 // ・c13_lake … まんなかの湖（ヘ長調 80。大陸の まんなかの しずかで ひろい 湖。さざなみ・遠くの 島の かね。B は 水の ふし）
 // ・c13_crossroad … 四つ角の塔（ハ長調 108。4つの 国の 思い出の 間。A は 4つの ふしを 1つずつ 思い出す。上の 階ほど 重なる:
-//     1階〈0.4〉笛・ベース・はじく 音〈水の さざなみ〉／ 2階 ＋ マリンバ〈はずむ 実り〉／ 3階 ＋ たいこ・オルゴール〈ともしび〉）
+//     1階〈0.4〉笛・ベース・はじく 音〈水の さざなみ〉／ 2階 ＋ マリンバ〈はずむ 実り〉／ 3階 ＋ オルゴール〈ともしび〉／ 塔の 上 ＋ たいこ）
 // ・c13_council … 王たちの 話し合い（ニ長調 72。くり返さない。おごそかで あたたかい。A は 4人の 王が 1人ずつ 話す〈こたえる ふし〉→
 //     B は ひとつの 約束の ふし。さいごは ニ長調の 和音）
 // ・c13_shadow … ほしがりの影の ボス戦（ロ短調 144。ぶきみで 空っぽ。影が しるしを うばう たびに 1だんずつ 強く なる:
@@ -169,12 +169,13 @@ export const HOP = 'r:8 0:2? 1:1? 2:1? 3:2? 2:2?';
 // ともしび（オルゴール。ぽっ・ぽっ・ぽっ・ぱっ ＝ ともしびの ふしの 形: 下 → 5度 → 3度 → 上）
 export const TWINKLE = 'r:4 0:2? 2:2? 1:2? 3:6?';
 // 上の 階ほど 鳴る 物が 重なる。1階（入り口）が 0.4・いちばん 上が 1（ぜんぶ）
-//   3階の 時 0.4・0.7・1（1階 水 ／ 2階 ＋ 実り ／ 3階 ＋ たいこ・ともしび）、4階の 時 0.4・0.6・0.8・1（1つずつ 足される）
+//   A班の 塔は 1〜3階 ＋ 塔の 上（top）で 0.4・0.6・0.8・1（1階 水 ／ 2階 ＋ 実り ／ 3階 ＋ ともしび ／ 塔の 上 ＋ たいこ）。
+//   3階だけの 時は 0.4・0.7・1（3階で ともしびと たいこ）
 export const CROSSROAD_LAYERS = [
   { floor: 1, intensity: 0.4, add: ['flute', 'bass', 'pluck'] },
   { floor: 2, intensity: 0.6, add: ['marimba'] },
-  { floor: 3, intensity: 0.8, add: ['drums'] },
-  { floor: 4, intensity: 1, add: ['musicbox'] },
+  { floor: 3, intensity: 0.8, add: ['musicbox'] },
+  { floor: 4, intensity: 1, add: ['drums'] },
 ];
 const CR_DR = 'k:4? r:2 sh:2? R:4? sh:2? sh:2?';
 
@@ -188,9 +189,9 @@ const c13Crossroad = {
     { i: 'pluck', v: 0.04, role: 'harmony', minIntensity: 0, pan: -0.25 },
     // はずむ 実り（2階から）
     { i: 'marimba', v: 0.045, role: 'harmony', minIntensity: 0.55, pan: 0.25 },
-    // ともしび（いちばん 上）
-    { i: 'musicbox', v: 0.026, role: 'harmony', minIntensity: 0.95, pan: 0 },
-    { drums: true, v: 0.22, minIntensity: 0.75 },
+    // ともしび（3階から）
+    { i: 'musicbox', v: 0.026, role: 'harmony', minIntensity: 0.75, pan: 0 },
+    { drums: true, v: 0.22, minIntensity: 0.95 },
   ],
   sections: {
     intro: [
