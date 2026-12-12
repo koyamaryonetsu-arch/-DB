@@ -39,6 +39,7 @@ import { C12C_TRACKS } from './audio-c12c.js';
 import { C12D_TRACKS } from './audio-c12d.js';
 import { C13A_TRACKS } from './audio-c13a.js';
 import { C13B_TRACKS } from './audio-c13b.js';
+import { C13C_TRACKS } from './audio-c13c.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -934,6 +935,8 @@ overlayTracks(TRACKS, C12D_TRACKS);
 overlayTracks(TRACKS, C13A_TRACKS);
 // 第4部 F班: 第4部 第2章 第2幕「明かりの国」の 曲（audio-c13b.js。新しい id だけ）
 overlayTracks(TRACKS, C13B_TRACKS);
+// 第4部 F班: 第4部 第2章 第3幕「風の国」の 曲（audio-c13c.js。新しい id だけ）
+overlayTracks(TRACKS, C13C_TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
