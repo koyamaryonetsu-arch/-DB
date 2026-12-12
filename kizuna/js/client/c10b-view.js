@@ -6,12 +6,12 @@
 //   見はりの フクロウ（氷の 柱の 上。向きと 目）と 見て いる マス（うすく 光る）・画面の 上に「もの音 ●●○」。
 //   曲へ field.alertStage（0 … 見はりが 遠い・1 … 近い・2 … 見つかった）
 // ・'@&a&b' … a と b の 両方（夜だけの 光の 階段）
-import { TILE_INFO, T } from '../shared/tiles.js?v=fe13f94bb44c';
-import { effectiveTile } from '../shared/maps/index.js?v=fe13f94bb44c';
-import { C10B_WATER_NAMES, C10B_WATER_START, C10B_NOISE_MAX, C10B_ALERT_NEAR } from '../shared/maps/c10b-flags.js?v=fe13f94bb44c';
-import { watchedCells10b, activeOwls10b, owlDir10b } from '../shared/maps/c10b-sneak.js?v=fe13f94bb44c';
-import { TS } from './render/tiles.js?v=fe13f94bb44c';
-import { el } from './ui/dom.js?v=fe13f94bb44c';
+import { TILE_INFO, T } from '../shared/tiles.js?v=2240546546aa';
+import { effectiveTile } from '../shared/maps/index.js?v=2240546546aa';
+import { C10B_WATER_NAMES, C10B_WATER_START, C10B_NOISE_MAX, C10B_ALERT_NEAR } from '../shared/maps/c10b-flags.js?v=2240546546aa';
+import { watchedCells10b, activeOwls10b, owlDir10b } from '../shared/maps/c10b-sneak.js?v=2240546546aa';
+import { TS } from './render/tiles.js?v=2240546546aa';
+import { el } from './ui/dom.js?v=2240546546aa';
 
 // ───── サーバーの snap ─────
 export function noteC10bSnap(field, d) {

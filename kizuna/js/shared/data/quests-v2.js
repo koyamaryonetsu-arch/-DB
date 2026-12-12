@@ -10,12 +10,12 @@
 //   quests: q<id> … すすみ（2 … 受けた・3〜 … 段）/ q<id>z … 「あとで」の あと、その 町に あと 何回 入ると また 来るか /
 //           q<id>b … 集めた 物の しるし（1・2・4 の 足し算）
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ。world/scripts.js の owner）
-import { jobLine, jobLineNames } from './fq-common.js?v=fe13f94bb44c';
-import { MONSTERS } from './monsters.js?v=fe13f94bb44c';
-import { QV_ITEM } from './qv-items.js?v=fe13f94bb44c';
-import { QV_MON } from './qv-monsters.js?v=fe13f94bb44c';
+import { jobLine, jobLineNames } from './fq-common.js?v=2240546546aa';
+import { MONSTERS } from './monsters.js?v=2240546546aa';
+import { QV_ITEM } from './qv-items.js?v=2240546546aa';
+import { QV_MON } from './qv-monsters.js?v=2240546546aa';
 // 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
-import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=fe13f94bb44c';
+import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=2240546546aa';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;

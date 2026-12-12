@@ -8,10 +8,10 @@
 //   { type: 'crowd', add, spend }                        … 観客（夢のスタジアム鉄道）: 使った 人の 観客を ふやす（5まで）・spend で 使いきる
 //        技に crowd: 0.1 … 観客 1つに つき ダメージ ＋10%（phantomCDamage）
 //   天気（weather・weatherStrike）は battle-weather.js
-import { mirageHit } from './battle-ch4.js?v=fe13f94bb44c';
-import { ABILITIES } from './data/abilities.js?v=fe13f94bb44c';
-import { weatherEffect, weatherDamage } from './battle-weather.js?v=fe13f94bb44c';
-import { stackBuff } from './battle.js?v=fe13f94bb44c';
+import { mirageHit } from './battle-ch4.js?v=2240546546aa';
+import { ABILITIES } from './data/abilities.js?v=2240546546aa';
+import { weatherEffect, weatherDamage } from './battle-weather.js?v=2240546546aa';
+import { stackBuff } from './battle.js?v=2240546546aa';
 
 export const CROWD_MAX = 5;
 // 作りかえる 装備（え らぶのは 運しだい）

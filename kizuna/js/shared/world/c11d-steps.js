@@ -7,11 +7,11 @@
 // ・まちがえたら はじめから（ばつ なし）。まちがえた 回数が C11D_PAD_HELP に なると、じゅんが 光る（スピカが 口ずさむ。snap の c11d.h）
 // ・パーティーの だれも 音の 間に いなく なると わすれる（入り直すと はじめから。まちがえた 回数も）
 // ■ 回線が 切れて もどった 時: 何も しない（音の 間は どこに 立っても よい）
-import { MAPS } from '../maps/index.js?v=fe13f94bb44c';
-import { padAt11d } from '../maps/c11d.js?v=fe13f94bb44c';
-import { C11D, C11D_PADS, C11D_SONG_ORDER, C11D_PAD_HELP } from '../maps/c11d-flags.js?v=fe13f94bb44c';
-import { SCRIPTS } from '../data/story.js?v=fe13f94bb44c';
-import { ScriptRun, scriptCtx } from './scripts.js?v=fe13f94bb44c';
+import { MAPS } from '../maps/index.js?v=2240546546aa';
+import { padAt11d } from '../maps/c11d.js?v=2240546546aa';
+import { C11D, C11D_PADS, C11D_SONG_ORDER, C11D_PAD_HELP } from '../maps/c11d-flags.js?v=2240546546aa';
+import { SCRIPTS } from '../data/story.js?v=2240546546aa';
+import { ScriptRun, scriptCtx } from './scripts.js?v=2240546546aa';
 
 const SP = 'スピカ';
 const partyKey = (s) => s?.partyId || s?.id;

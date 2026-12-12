@@ -8,9 +8,9 @@
 //
 // ルミナの 落とし物あずかり所 → 3人の 落とし物（ふえ・かみかざり・すず）を さがして 返す → 返す たびに「1年前の 星祭りの 思い出」→
 // さいごに ホシフル村の 北の 木に ひっかかった たこ（家族で 行くと かたぐるま。ひとりでも はしごで とれる）
-import { npc } from './npc.js?v=fe13f94bb44c';
-import { openSpot } from './labyrinth.js?v=fe13f94bb44c';
-import { C9A } from './c9a-flags.js?v=fe13f94bb44c';
+import { npc } from './npc.js?v=2240546546aa';
+import { openSpot } from './labyrinth.js?v=2240546546aa';
+import { C9A } from './c9a-flags.js?v=2240546546aa';
 
 // ───────────── フラグ（セーブに のこるので かえない。引っこしコードの ため 短く）─────────────
 export const C9AD_OPEN = C9A.starfall;

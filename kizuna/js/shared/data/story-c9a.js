@@ -12,18 +12,18 @@
 import {
   C9A, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_PREP_ASK, C9A_SHARD_N, c9aShard, C9A_FOREST_IN, c9aSeen, C9A_ROPE, C9A_FORK_RING,
   C9A_MAP, C9A_BATTLE, C9A_BOSS_MON, SPICA_NAME, STAR_FORK, C9A_TRACKS, C9A_SECRETS, C9A_SECRET_ROOTS, c9aCaveId,
-} from '../maps/c9a-flags.js?v=fe13f94bb44c';
-import { CRATER_POS } from '../maps/c9a-rows.js?v=fe13f94bb44c';
-import { FOREST_POS9A } from '../maps/c9a-forest.js?v=fe13f94bb44c';
-import { cavePos, caveEntry, STAIRS9A } from '../maps/c9a-cave.js?v=fe13f94bb44c';
-import { LAMPS9A, KIDS9A } from '../maps/c9a-field.js?v=fe13f94bb44c';
-import { PLACES } from '../maps/overworld.js?v=fe13f94bb44c';
-import { SUITORU_NAME, HOSHIMORI_NAME } from './monsters-c9a.js?v=fe13f94bb44c';
-import { SHOPS } from './shops.js?v=fe13f94bb44c';
-import { C7_SHOP_TOOLS } from './items-c7.js?v=fe13f94bb44c';
-import { innSteps } from './inn.js?v=fe13f94bb44c';
-import { lineMember, jobLineNames } from './fq-common.js?v=fe13f94bb44c';
-import { mergeBossHints } from './boss-hints.js?v=fe13f94bb44c';
+} from '../maps/c9a-flags.js?v=2240546546aa';
+import { CRATER_POS } from '../maps/c9a-rows.js?v=2240546546aa';
+import { FOREST_POS9A } from '../maps/c9a-forest.js?v=2240546546aa';
+import { cavePos, caveEntry, STAIRS9A } from '../maps/c9a-cave.js?v=2240546546aa';
+import { LAMPS9A, KIDS9A } from '../maps/c9a-field.js?v=2240546546aa';
+import { PLACES } from '../maps/overworld.js?v=2240546546aa';
+import { SUITORU_NAME, HOSHIMORI_NAME } from './monsters-c9a.js?v=2240546546aa';
+import { SHOPS } from './shops.js?v=2240546546aa';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=2240546546aa';
+import { innSteps } from './inn.js?v=2240546546aa';
+import { lineMember, jobLineNames } from './fq-common.js?v=2240546546aa';
+import { mergeBossHints } from './boss-hints.js?v=2240546546aa';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

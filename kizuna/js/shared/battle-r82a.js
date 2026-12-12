@@ -19,9 +19,9 @@
 // battle.js から よぶ: r82aTurnStart（executeNext の 行動の はじめ）・
 //   r82aEffect（applyAbility の こうか）・r82aPhysMult（calcPhys）・r82aDamage（damage）・r82aResolve（行動の あと）・r82aPub（pub）
 // ai.js から よぶ: r82aPlan（オートの 動き）
-import { JOBS } from './data/jobs.js?v=fe13f94bb44c';
-import { ABILITIES } from './data/abilities.js?v=fe13f94bb44c';
-import { mpCost } from './stats.js?v=fe13f94bb44c';
+import { JOBS } from './data/jobs.js?v=2240546546aa';
+import { ABILITIES } from './data/abilities.js?v=2240546546aa';
+import { mpCost } from './stats.js?v=2240546546aa';
 
 export const YOUKAI_AT = 0.3;
 export const YOUKAI_OFF = 0.5;

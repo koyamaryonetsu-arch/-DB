@@ -15,12 +15,14 @@
 // ・砂に もぐる（Step 6 の 砂クジラ）: 技の 効果 { type: 'burrow', next: '<とび出す 技>' }。
 //   「砂の中に もぐった！」→ つぎの 自分の 番まで ねらえない（味方の 攻撃・呪文・特技の 的に ならない。全体の 呪文も 当たらない）。
 //   ゲージが たまってくると「砂が もり上がった…！」（前ぶれ。身を 守る じかん）→ つぎの 番に 出てきて とび出す 技（ai.js の telegraph）
-import { MONSTERS } from './data/monsters.js?v=fe13f94bb44c';
-import { ITEMS } from './data/items.js?v=fe13f94bb44c';
-import { ABILITIES } from './data/abilities.js?v=fe13f94bb44c';
-import { DUAL_TECHS } from './data/dual.js?v=fe13f94bb44c';
+import { MONSTERS } from './data/monsters.js?v=2240546546aa';
+import { ITEMS } from './data/items.js?v=2240546546aa';
+import { ABILITIES } from './data/abilities.js?v=2240546546aa';
+import { DUAL_TECHS } from './data/dual.js?v=2240546546aa';
 // こうどうゲージの はやさ（battle.js。たがいに よびあうが、つかうのは たたかいの 中だけ）
-import { atbRate } from './battle.js?v=fe13f94bb44c';
+import { atbRate } from './battle.js?v=2240546546aa';
+// 第4部 第2章 第2幕: 朝日のかけら（夜の伯爵の こうもりの 間だけ 使える 道具。battle-c13b.js）
+import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=2240546546aa';
 
 export const MIRROR_ID = 'moon_mirror';
 const LETTERS = 'ABCDEFGH';
@@ -289,12 +291,15 @@ function useEquip(b, c, cmd, ev) {
 // 第4章の とくべつな 道具なら { ok, reason }（ほかは null で、ふつうの 道具の きまり）
 export function ch4ItemCheck(b, c, id) {
   if (id === MIRROR_ID) return mirrorCheck(b);
+  const dawn = c13bItemCheck(b, c, id);
+  if (dawn) return dawn;
   if (ITEMS[id]?.equipUse) return equipUseCheck(c, id);
   return null;
 }
 
 // 第4章の とくべつな 道具を 使った（ふつうの 道具なら false）
 export function ch4UseItem(b, c, cmd, ev) {
+  if (c13bUseItem(b, c, cmd, ev)) return true;
   if (cmd.id === MIRROR_ID) {
     useMirror(b, c, ev);
     return true;
