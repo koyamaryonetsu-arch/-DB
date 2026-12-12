@@ -108,9 +108,9 @@ test('名前の 約束: 戦いの id（c13a_snack・c13a_grincho）・出現表�
   assert.ok(['snack', 'grincho'].every(ch13Ready));
   assert.ok([...C13A_SNACKS, C13A_GRINCHO].every(isPart3), '第4部の ボス戦は 時代の 倍率を かけない');
   // フィールドの 絵（A班の showMon）・すわりこんだ すがたは 数えない 形（図鑑・魔物の 数に 出ない）
-  assert.deepEqual(C13A_SHOWMON_B, { grincho: C13A_GRINCHO, sit: C13A_GRINCHO_SIT });
+  assert.deepEqual(C13A_SHOWMON_B, { grincho: C13A_GRINCHO, sit: C13A_GRINCHO_SIT, snack: C13A_SNACKS });
   assert.ok(MONSTERS[C13A_GRINCHO_SIT] && !Object.keys(MONSTERS).includes(C13A_GRINCHO_SIT) && !MONSTERS_C13A[C13A_GRINCHO_SIT]);
-  for (const sp of Object.values(C13A_SHOWMON_B)) assert.ok(MONSTER_ART[sp], `${sp}: フィールドの 絵`);
+  for (const sp of Object.values(C13A_SHOWMON_B).flat()) assert.ok(MONSTER_ART[sp], `${sp}: フィールドの 絵`);
 });
 
 // ───────────── ふつうの 魔物 ─────────────

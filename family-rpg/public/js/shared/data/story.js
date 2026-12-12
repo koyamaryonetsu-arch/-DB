@@ -36,6 +36,8 @@ import { CH10_STEPS, applyCh10 } from './story-c10.js';
 import { CH11_STEPS, applyCh11 } from './story-c11.js';
 // 第120回 Z班: 第4部 第1章「海の向こうへ」（story-c12.js。下じき。maps/c12a-flags.js の PART4_C12A_OPEN が false の 間は 何も かわらない）
 import { CH12_STEPS, applyCh12 } from './story-c12.js';
+// 第124回 A班: 第4部 第2章「四つの王国」（story-c13.js。maps/c13a-flags.js の PART4_C13A_OPEN が false の 間は 何も かわらない）
+import { CH13_STEPS, applyCh13 } from './story-c13.js';
 import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js';
 import { SD_SCRIPTS } from './story-secret.js';
 import { CASINO_SCRIPTS } from './story-casino.js';
@@ -77,6 +79,7 @@ export const STORY_STEPS = [
   ...CH10_STEPS,
   ...CH11_STEPS,
   ...CH12_STEPS,
+  ...CH13_STEPS,
 ];
 
 // パーティー全員で みる ストーリーイベント
@@ -682,6 +685,8 @@ applyCh10(SCRIPTS, STORY_SCRIPTS);
 applyCh11(SCRIPTS, STORY_SCRIPTS);
 // 第4部 第1章（story-c12.js）: 今は から（A班が 第1幕の だいほんを つなぐ）
 applyCh12(SCRIPTS, STORY_SCRIPTS);
+// 第4部 第2章（story-c13.js）: 第1幕「食べ物の国」（PART4_C13A_OPEN が false の 間は 始まらない）
+applyCh13(SCRIPTS, STORY_SCRIPTS);
 
 // 第35回: かくし要素の ヒント（町の 人の さいごに 1行。secret-hints.js）
 applyTownHints(SCRIPTS);

@@ -66,6 +66,8 @@ import { attachC12b } from './c12b.js';
 import { attachC12c } from './c12c.js';
 // 第123回 A班: 第4部 第1章 第4幕「みなもとの約束」（maps/c12d.js）
 import { attachC12d } from './c12d.js';
+// 第124回 A班: 第4部 第2章 第1幕「食べ物の国」（maps/c13a.js）
+import { attachC13a } from './c13a.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -406,6 +408,8 @@ function buildMaps() {
   attachC12c(maps);
   // 第4部 第1章 第4幕: 城の 古い 部屋・みなもとの 山・みなもと湖・都の 階段と 約束の 石・かれ川の 道の 山の 入口（maps/c12d.js。第3幕の あと）
   attachC12d(maps);
+  // 第4部 第2章 第1幕: 実りの道・ハーベスタ・ワラビ村・大食料庫・森の 洞窟・水の 都の 東の 門（maps/c13a.js。第1章の あと）
+  attachC13a(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）

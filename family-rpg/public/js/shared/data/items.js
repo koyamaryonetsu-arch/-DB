@@ -69,6 +69,8 @@ import { ITEMS_C12B_KEY, C12B_KEY_KANA } from './items-c12b-key.js';
 import { ITEMS_C12D_KEY, C12D_KEY_KANA } from './items-c12d-key.js';
 // 第4部 第2章 第1幕（B班。items-c13a.js … ボスの 素材 グリンチョのごちそう袋。店は ランク 17 の まま）
 import { ITEMS_C13A, C13A_ITEM_KANA } from './items-c13a.js';
+// 第4部 第2章 第1幕（A班。だいじな 物 約束のしるし（実り）。items-c13a-key.js）
+import { ITEMS_C13A_KEY, C13A_KEY_KANA } from './items-c13a-key.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
 // 第37回 A: サファラ闘技場の ごほうび
 import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js';
@@ -361,6 +363,8 @@ Object.assign(ITEMS, ITEMS_C12B_KEY);
 Object.assign(ITEMS, ITEMS_C12D_KEY);
 // 第4部 第2章 第1幕: グリンチョのごちそう袋（items-c13a.js。店は ランク 17 の まま）
 Object.assign(ITEMS, ITEMS_C13A);
+// 第4部 第2章 第1幕: だいじな 物 約束のしるし（実り）（items-c13a-key.js）
+Object.assign(ITEMS, ITEMS_C13A_KEY);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
 //   職業の はかりの もとに まぜない ため（tools/sim-jobs.mjs・test/craft-trial-r65・test/ch5-castle-battle）。幕を 足す ときは ここに 足す
 //   第4部の 品（items-c12a.js 〜）も ここに 入れる（名前は 前の まま）
@@ -528,6 +532,7 @@ Object.assign(ITEM_KANA, C12D_ITEM_KANA);
 Object.assign(ITEM_KANA, C13A_ITEM_KANA);
 Object.assign(ITEM_KANA, C12B_KEY_KANA);
 Object.assign(ITEM_KANA, C12D_KEY_KANA);
+Object.assign(ITEM_KANA, C13A_KEY_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);
 Object.assign(ITEM_KANA, FIELD27_KANA);
 Object.assign(ITEM_KANA, R31_ITEM_KANA);
