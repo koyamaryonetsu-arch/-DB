@@ -8,7 +8,7 @@
 // ★ A班が さいごに（B・F を 取りこんで つなぐ 時に）true に する。
 //   false … 今の まま（目標の「残り：」に 風の国は 出ない。水の 都の 南西の 門も 閉じた まま）
 //   true  … 第1章 クリア（c12_act4）の 目標の「残り：」に 風の国が ならぶ（data/c13-kingdoms.js）。水の 都の 南西の 門が 開く
-export const PART4_C13C_OPEN = false;
+export const PART4_C13C_OPEN = true;
 
 // ───── 始まる 条件（10-0）: 第1章 クリア だけ（食べ物の国・明かりの国と すきな じゅん）─────
 export const C13C_ACT0 = 'c12_act4';
@@ -68,3 +68,16 @@ export const C13C_TRACKS = {
   back: 'c13_wind_back', // 風が もどる 場面（場面 6。くり返さない）
 };
 export const C13C_TRACK_IDS = [...new Set(Object.values(C13C_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c13c-names-b.js。第126回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C13C_BATTLE_B = { monkeys: C13C_BATTLE.monkeys, witch: C13C_BATTLE.witch };
+export const C13C_TABLE_B = { road: C13C_TABLE.road, village: C13C_TABLE.village, tower: C13C_TABLE.tower };
+// 戦いの 曲（F班の client/audio-c13c.js。ボスの 曲は たつまきの 前ぶれの 間 うずまきの 形 … 戦いの pub の whirl）
+export const C13C_TRACKS_B = { monkeys: C13C_TRACKS.monkeys, witch: C13C_TRACKS.witch };
+// 戦いの 背景（client/render/c13c-bg.js）… 高原（村の まわりも）・塔の 中・塔の 上
+export const C13C_BG_B = { road: 'c13c_road', tower: 'c13c_tower', top: 'c13c_top' };
+export const C13C_LV_B = { ...C13C_LV };
+// 台本の showMon で 出す 魔物の 絵 … 猿の兵・魔女・ほうきが おれて 落ちた 魔女
+export const C13C_SHOWMON_B = { monkey: 'c13c_monkey', witch: 'c13c_witch', fall: 'c13c_witch_fall' };
+// 先回りの 品 金のくつ（だいじな 物 … data/items-c13c-key.js。消えない。ボス戦で 1回 使える）
+export const C13C_BOOTS_B = C13C_BOOTS_ITEM;

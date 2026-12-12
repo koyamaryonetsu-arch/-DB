@@ -10,13 +10,13 @@ export const C13C_NPC_LOOKS = {
 
 // 猿 1ぴき（x, y … 頭の まん中。k … はばたき）
 function monkey(p, x, y, k, cap) {
-  const F = { d: '#5a3a22', b: '#8a5a32', face: '#e8c8a0' };
+  const F = { d: '#2a4a8a', b: '#4a6ac0', face: '#e8c8a0' }; // 青い 毛（B班の 戦いの え と 同じ）
   // つばさ（白っぽい 羽）
   const wy = k ? -2 : 1;
   p.ellipse(x - 6, y + 4 + wy, 4, 2.2, '#e8e8f0'); p.ellipse(x + 6, y + 4 + wy, 4, 2.2, '#e8e8f0');
   p.hline(x - 9, x - 4, y + 4 + wy, '#b8b8c8'); p.hline(x + 4, x + 9, y + 4 + wy, '#b8b8c8');
   // 体（小さな 兵の 上着）
-  p.ellipse(x, y + 7, 3.5, 4, F.b); p.rect(x - 2, y + 5, 4, 4, '#c83a3a'); p.hline(x - 2, x + 1, y + 7, '#f2c14e');
+  p.ellipse(x, y + 7, 3.5, 4, F.b); p.rect(x - 2, y + 5, 4, 4, '#c83a3a'); p.hline(x - 2, x + 1, y + 7, '#f2c14e'); // 赤い チョッキ
   p.rect(x - 3, y + 10, 2, 3, F.d); p.rect(x + 1, y + 10, 2, 3, F.d);
   // しっぽ
   p.set(x + 4, y + 9, F.d); p.set(x + 5, y + 8, F.d); p.set(x + 6, y + 7, F.d);
@@ -37,11 +37,11 @@ function paintMonkeys(f) {
   monkey(p, 18, 8 + k, k, true);
   return { p, oc: '#0a0a10' };
 }
-// 西の 魔女（36×44。むらさきの ローブ・とんがり ぼうし・ほうき・風の うず）
+// 西の 魔女（36×44。黒い 服・みどりの はだ・むらさきの リボン・とんがり ぼうし・ほうき・風の うず … B班の 戦いの え と 同じ 色）
 function paintWitch(dir, f) {
   const p = new Painter(36, 44);
   const k = f % 2;
-  const SK = '#f0d8c0';
+  const SK = '#8ac878';
   p.ellipse(18, 42, 12, 1.6, '#08060a');
   // ほうき（ななめ）
   for (let i = 0; i < 22; i++) p.set(5 + i, 34 - Math.round(i * 0.45), '#8a5a2a');
@@ -49,11 +49,11 @@ function paintWitch(dir, f) {
   // 風の うず（足もと）
   if (k) { p.hline(4, 9, 39, '#e8f4ff'); p.hline(26, 31, 38, '#e8f4ff'); } else { p.hline(6, 11, 38, '#e8f4ff'); p.hline(24, 29, 39, '#e8f4ff'); }
   // ローブ（すそが 風で ゆれる）
-  p.rect(10, 18, 16, 21, '#4a2a6a'); p.rect(12, 18, 12, 21, '#5a3a7a');
-  p.set(9 - k, 38, '#4a2a6a'); p.set(26 + k, 38, '#4a2a6a'); p.rect(8 - k, 34, 2, 4, '#4a2a6a'); p.rect(26 + k, 34, 2, 4, '#4a2a6a');
+  p.rect(10, 18, 16, 21, '#1a1a24'); p.rect(12, 18, 12, 21, '#2a2a36');
+  p.set(9 - k, 38, '#1a1a24'); p.set(26 + k, 38, '#1a1a24'); p.rect(8 - k, 34, 2, 4, '#1a1a24'); p.rect(26 + k, 34, 2, 4, '#1a1a24');
   p.rect(12, 26, 12, 2, '#2a1a3a'); p.ellipse(18, 27, 1.4, 1.4, '#8ac0e8'); // ベルトと 空色の 石
   // うで
-  p.rect(7, 20, 4, 10, '#4a2a6a'); p.rect(25, 20, 4, 10, '#4a2a6a'); p.rect(7, 29, 4, 3, SK); p.rect(25, 29, 4, 3, SK);
+  p.rect(7, 20, 4, 10, '#1a1a24'); p.rect(25, 20, 4, 10, '#1a1a24'); p.rect(7, 29, 4, 3, SK); p.rect(25, 29, 4, 3, SK);
   // 頭（とんがり ぼうし・かみ・顔）
   p.ellipse(18, 13, 5.5, 5.5, SK);
   p.rect(12, 11, 2, 9, '#2a1a3a'); p.rect(22, 11, 2, 9, '#2a1a3a'); // かみ
@@ -63,8 +63,8 @@ function paintWitch(dir, f) {
   if (dir === 'up') {
     p.rect(13, 11, 10, 7, '#2a1a3a');
   } else {
-    p.set(16, 13, '#1a1a1a'); p.set(20, 13, '#1a1a1a'); p.set(15, 12, '#2a1a3a'); p.set(21, 12, '#2a1a3a'); // つりあがった まゆ
-    p.hline(16, 20, 16, '#a84a5a'); p.set(18, 15, '#e0b8a0'); // 口・とがった 鼻
+    p.set(16, 13, '#e8d040'); p.set(20, 13, '#e8d040'); // 黄色い 目 p.set(15, 12, '#2a1a3a'); p.set(21, 12, '#2a1a3a'); // つりあがった まゆ
+    p.hline(16, 20, 16, '#a84a5a'); p.set(18, 15, '#6aa858'); // 口・とがった 鼻
   }
   return { p, oc: '#06040a' };
 }

@@ -250,8 +250,8 @@ test('幕が 開いた: 第1章を クリアした 人の 目標に 明かりの
     await b.settle();
     return { bot: b, c: w2.data.characters[P.c.id] };
   };
-  assert.equal((await enter(done)).c.objective, '四つの王国をめぐろう（残り：食べ物の国・明かりの国）', '古い 文は なおる');
-  assert.equal((await enter(food)).c.objective, '四つの王国をめぐろう（残り：明かりの国）', '食べ物の国を クリアした 人は 明かりの国へ');
+  assert.equal((await enter(done)).c.objective, '四つの王国をめぐろう（残り：食べ物の国・明かりの国・風の国）', '古い 文は なおる（第126回: 風の国も）');
+  assert.equal((await enter(food)).c.objective, '四つの王国をめぐろう（残り：明かりの国・風の国）', '食べ物の国を クリアした 人は 明かりの国・風の国へ');
   for (const [P, want] of keep) assert.equal((await enter(P)).c.objective, want, `${P.c.name} は 変わらない`);
   const cap = MAPS[C13B_CAPITAL];
   const p = CAPITAL_NORTH13B[0];

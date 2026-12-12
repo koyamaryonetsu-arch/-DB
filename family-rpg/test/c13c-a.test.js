@@ -102,7 +102,7 @@ const nextTo = (r, m, p) => D4.some(([dx, dy]) => r.seen.has((p.y + dy) * m.w + 
 
 // ───── 1 ─────
 test('名前の 約束: 幕の 線（STORY_STEPS に 入れない）・マップ 9まい・宝箱は お金・素材・メダル だけ・だいじな 物・やり直しの 行き先（ノクト）・タイル・字の きまり', () => {
-  assert.equal(PART4_C13C_OPEN, false, '1だんめ: 幕は 閉じた まま');
+  assert.equal(PART4_C13C_OPEN, true, '幕は 開いた（第126回 A班 2だんめ）');
   assert.deepEqual(C13C_LINE, ['c13c_start', 'c13c_king', 'c13c_village', 'c13c_monkeys', 'c13c_witch', 'c13_act3']);
   for (const f of [...C13C_LINE, ...Object.values(C13C_MARK)]) assert.ok(!STORY_STEPS.includes(f), `${f} は 線に 入れない（すきな じゅんの 国）`);
   assert.equal(STORY_STEPS.at(-1), 'c12_act4', '線の さいごは 第1章 クリアの まま');
@@ -211,7 +211,7 @@ test('台本の きまり: カイ・第1部と 第2部の ひみつを 書かな
   // 13-1 の 中み（題・止まった 風車・都の 中だけ 風・王・西の 魔女・粉ひき村・金のくつ・レバー・中ボス・ボス・空の 見回り・約束）
   const all = JSON.stringify(out);
   for (const w of ['第2章　四つの王国', '第3幕　風の国', '風車の都ウィンデル', '止まったまま', '都の中だけ、風がふく', 'ゼフィル', '西の魔女', '粉ひき村', '金のくつ',
-    '山の上の', 'レバーを、ぐっと、引いた', '足場の風が、ぴたりと、やんだ', '空飛ぶ、猿の、兵たち', 'ウエスティア', '風は、全部、わたしのもの', 'ほうきが、まっぷたつに',
+    '山の上の', 'レバーを、ぐっと、引いた', '足場の風が、ぴたりと、やんだ', '空飛ぶ、猿の、兵たち', 'ウエスティア', '風は、全部、わたしのもの', 'おれた、ほうき',
     '空の見回り', '村の風車が、回り出した', '風を、分け合う', C13C_PROMISE_ITEM, C13C_BOOTS_ITEM]) {
     assert.ok(all.includes(w), `台本に「${w}」`);
   }

@@ -4,7 +4,7 @@
 //   ボスの 3回目は 金のくつの うわさに ふれる（先回りクエスト。なくても 勝てる）
 //   ここで mergeBossHints を よぶ（encounters-c13c.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
 import { mergeBossHints } from './boss-hints.js';
-import { C13C_BATTLE_B as C13C_BATTLE } from './c13c-names-b.js';
+import { C13C_BATTLE_B as C13C_BATTLE } from '../maps/c13c-flags.js';
 
 export const C13C_HINT_WHO = 'ノクト';
 export const C13C_BOSS_HINTS = {

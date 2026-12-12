@@ -236,7 +236,7 @@ test('目標: 「四つの王国をめぐろう（残り：…）」・開いた
   assert.equal(kingdomsObjective(() => false, three), '四つの王国をめぐろう（残り：食べ物の国・明かりの国）');
   assert.equal(kingdomsObjective(hasOf([C13A.act1]), three), '四つの王国をめぐろう（残り：明かりの国）');
   // 第1章の さいごの 文（開くと 新しい 文。前の 文は 表から ぬける）
-  assert.equal(c12dAct4Objective(true), '四つの王国をめぐろう（残り：食べ物の国・明かりの国）', '第125回: 明かりの国も 開いた');
+  assert.equal(c12dAct4Objective(true), '四つの王国をめぐろう（残り：食べ物の国・明かりの国・風の国）', '第125回: 明かりの国・第126回: 風の国も 開いた');
   assert.equal(c12dAct4Objective(false), C12D_OBJ.act4);
   const T12 = ch12Tables(true, true, true, true, true);
   assert.ok(!T12.progress.some(([, t]) => t === C12D_OBJ.act4) && !T12.targets[C12D_OBJ.act4] && !T12.talk[C12D_OBJ.act4], '前の 文は ぬく');

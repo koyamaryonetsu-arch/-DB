@@ -27,8 +27,8 @@ const UPTO = (f) => STORY_STEPS.slice(0, STORY_STEPS.indexOf(f) + 1);
 const flagsOf = (...l) => Object.fromEntries(l.map((k) => [k, true]));
 const OLD = '四つの王国をめぐろう（続きはアップデートで！）';
 const LEFT = '四つの王国をめぐろう（残り：食べ物の国）';
-// 第125回 A班: 第2幕 明かりの国も 開いた（本体の 目標）
-const BOTH = '四つの王国をめぐろう（残り：食べ物の国・明かりの国）';
+// 第125回 A班: 第2幕 明かりの国・第126回 A班: 第3幕 風の国も 開いた（本体の 目標）
+const BOTH = '四つの王国をめぐろう（残り：食べ物の国・明かりの国・風の国）';
 // 第125回 A班: 国の 表に 明かりの国が 入った ので、食べ物の国 だけの 開いた 形で ためす（明かりの国は test/c13b-a.test.js）
 const OPEN_LIST = C13_KINGDOMS.filter((k) => k.key === 'c13a').map((k) => ({ ...k, open: true }));
 const lastOf = (progress, c) => { for (let i = progress.length - 1; i >= 0; i--) { const [k, t] = progress[i]; if (typeof k === 'function' ? k(c) : c.flags?.[k]) return t; } return null; };

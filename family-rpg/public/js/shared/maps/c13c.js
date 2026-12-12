@@ -13,7 +13,7 @@ import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
-import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from '../data/items-c13b.js';
+import { C13C_TOWN_ARMS, C13C_TOWN_TOOLS } from '../data/items-c13c.js';
 import { attachWorkQuests17, WQ17 } from './work-quests17.js';
 import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js';
 import {
@@ -145,13 +145,13 @@ function buildField() {
 
 // ───── 風車の都 ウィンデル ─────
 const TOWN_LEGEND = { Z: T.C13C_THRONE, p: T.PILLAR, k: T.BOOKSHELF, G: T.C13C_BIG_MILL, m: T.C13C_MILL_TURN, u: T.C13C_FLOUR, s: T.C13C_MILLSTONE };
-// 店（品ぞろえは B班。ランク 17 の まま … 今は 明かりの国の 店と 同じ 品。B班が items-c13c.js に ならびを 作ったら かえる）
+// 店（品ぞろえは B班の data/items-c13c.js。ランク 17 の まま … 明かりの国・水の 都と 同じ 品）
 export const C13C_SHOP = { arms: 'c13c_town_arms', tools: 'c13c_town_tools' };
 if (!SHOPS[C13C_SHOP.arms]) {
-  SHOPS[C13C_SHOP.arms] = { name: 'ウィンデルの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n風の都の、品ぞろえだよ。', items: [...C13B_TOWN_ARMS] };
+  SHOPS[C13C_SHOP.arms] = { name: 'ウィンデルの武器と防具の店', kind: 'arms', keeper: '店のあるじ', hello: 'いらっしゃい！\n風の都の、品ぞろえだよ。', items: [...C13C_TOWN_ARMS] };
 }
 if (!SHOPS[C13C_SHOP.tools]) {
-  SHOPS[C13C_SHOP.tools] = { name: 'ウィンデルの道具屋', kind: 'item', keeper: '道具屋のおじさん', hello: 'いらっしゃい。\n旅の、備えは、ばっちりかい？', items: [...C13B_TOWN_TOOLS] };
+  SHOPS[C13C_SHOP.tools] = { name: 'ウィンデルの道具屋', kind: 'item', keeper: '道具屋のおじさん', hello: 'いらっしゃい。\n旅の、備えは、ばっちりかい？', items: [...C13C_TOWN_TOOLS] };
 }
 // 町の 人（[id, 名前, 絵]。だいほんは data/story-c13c.js の TFOLK と 同じ じゅん）
 export const TOWN_FOLK13C = [['c13c_tfolk1', '風車番のおじさん', 'oldman'], ['c13c_tfolk2', '町の子ども', 'boy'], ['c13c_tfolk3', '町のむすめ', 'girl'],

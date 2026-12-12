@@ -25,8 +25,8 @@ const { c13aState, knowTarget: knowTarget13a, reacherOf, snacksOf, grinchoOf, gu
 // 第4部 第2章 第2幕 B班: 城の門番 フランケボルト・夜の伯爵 ドラキュロン（名前は maps/c13b-flags.js）
 const { C13B_BATTLE_B: C13B_BATTLE } = await import('../public/js/shared/maps/c13b-flags.js');
 const { c13bState, knowTarget: knowTarget13b, chargeWarn, swarmOn, dawnReady, bodyOf: bodyOf13b, DAWN, DAWN_PREP } = await import('../public/js/shared/battle-c13b.js');
-// 第4部 第2章 第3幕 B班: 空とぶ猿の兵たち・西の魔女 ウエスティア（名前は data/c13c-names-b.js。A班が flags に うつしたら import の 行だけ かえる）
-const { C13C_BATTLE_B: C13C_BATTLE } = await import('../public/js/shared/data/c13c-names-b.js');
+// 第4部 第2章 第3幕 B班: 空とぶ猿の兵たち・西の魔女 ウエスティア（名前は maps/c13c-flags.js。第126回 A班が flags に うつした。import の 行だけ かえる）
+const { C13C_BATTLE_B: C13C_BATTLE } = await import('../public/js/shared/maps/c13c-flags.js');
 const { c13cState, knowTarget: knowTarget13c, grabWarn, spinWarn, bootsReady, monkeysOf, witchOf, BOOTS, BOOTS_PREP } = await import('../public/js/shared/battle-c13c.js');
 
 // 決まった 戦いの id

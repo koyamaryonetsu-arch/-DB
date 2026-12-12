@@ -15,7 +15,7 @@
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c13c_
 import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from './items-c13b.js';
-import { C13C_BOOTS_B } from './c13c-names-b.js';
+import { C13C_BOOTS_B } from '../maps/c13c-flags.js';
 
 // ───── 風車の都 ウィンデルの 店（ランク 17 の まま。ランプールと 同じ ならび）─────
 export const C13C_TOWN_ARMS = [...C13B_TOWN_ARMS];
