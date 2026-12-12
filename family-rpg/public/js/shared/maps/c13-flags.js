@@ -5,6 +5,8 @@
 // ★ 明かりの国・風の国の 幕を 足す 時は、下の C13_KINGDOMS に 1行 足すだけ
 //   （目標「四つの王国をめぐろう（残り：…）」・しおりの 第2章・行き先 は この 表を 見る。data/story-c13.js・world/shiori.js）
 import { PART4_C13A_OPEN, C13A_ACT0, C13A, C13A_KINGDOM, C13A_ACT_TITLE, C13_CHAPTER_TITLE } from './c13a-flags.js';
+// 第125回 A班: 第2幕 明かりの国（maps/c13b-flags.js）
+import { PART4_C13B_OPEN, C13B, C13B_KINGDOM, C13B_ACT_TITLE } from './c13b-flags.js';
 
 // ───── 章の 名前（10-0）─────
 export const C13_CHAPTER = 13; // 中の 番号（しおりの 表示は「第4部 第2章」）
@@ -17,7 +19,9 @@ export const C13_ACT0 = C13A_ACT0;
 // start … 幕の はじまり（題の 画面を 見た）/ clear … 国の クリア / line … 幕の 中の すすみぐあい（STORY_STEPS には 入れない）
 export const C13_KINGDOMS = [
   { n: 1, key: 'c13a', name: C13A_KINGDOM, title: C13A_ACT_TITLE, open: PART4_C13A_OPEN, start: C13A.start, clear: C13A.act1 },
-  // 第2幕 明かりの国（c13b）・第3幕 風の国（c13c）は ここに 足す
+  // 第125回 A班: 第2幕 明かりの国（c13b）
+  { n: 2, key: 'c13b', name: C13B_KINGDOM, title: C13B_ACT_TITLE, open: PART4_C13B_OPEN, start: C13B.start, clear: C13B.act2 },
+  // 第3幕 風の国（c13c）は ここに 足す
 ];
 export const C13_STARTS = C13_KINGDOMS.map((k) => k.start);
 

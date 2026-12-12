@@ -810,6 +810,10 @@ export function gameFiles() {
     'public/js/shared/maps/c13a.js', 'public/js/shared/data/story-c13a.js', 'public/js/shared/data/story-c13.js', 'public/js/shared/data/c13-kingdoms.js',
     'public/js/client/render/c13a-npc-art.js', 'public/js/client/render/tiles-c13a.js', 'public/js/shared/data/items-c13a-key.js',
     'public/js/shared/data/sidequests-work15.js', 'public/js/shared/maps/work-quests15.js',
+    // 第125回 A班: 第4部 第2章 第2幕「明かりの国」（世界と 物語）・先回りクエスト「朝日のかけら」・お仕事いらい 59〜61（かりの 戦い c13b-stub.js は テストと 道具だけ）
+    'public/js/shared/maps/c13b-flags.js', 'public/js/shared/maps/c13b-names.js', 'public/js/shared/maps/c13b-rows.js', 'public/js/shared/maps/c13b.js',
+    'public/js/shared/data/story-c13b.js', 'public/js/client/render/c13b-npc-art.js', 'public/js/client/render/tiles-c13b.js', 'public/js/shared/data/items-c13b-key.js',
+    'public/js/shared/data/c13b-stub.js', 'public/js/shared/data/sidequests-work16.js', 'public/js/shared/maps/work-quests16.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲
