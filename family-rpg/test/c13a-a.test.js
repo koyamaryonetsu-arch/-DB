@@ -35,14 +35,13 @@ import { MEDAL_SPOT_BY_ID } from '../public/js/shared/maps/casino.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { ruraPlaceIds, ruraCastOk } from '../public/js/shared/data/rura-places.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
-import { installC13aStub } from '../public/js/shared/data/c13a-stub.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C13A_PAINTERS } from '../public/js/client/render/tiles-c13a.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { tickN } from './helpers.js';
 import { UPTO, flagsOf, said, addPlayer, play, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
 
-installC13aStub();
+// 第2章 第1幕 B班: かりの 戦い（data/c13a-stub.js）は 消した（本物の 戦い encounters-c13a.js が 入る）
 const ctx = (flags, extra = {}) => ({ c: { name: 'ソラ' }, name: 'ソラ', night: false, flag: (f) => !!flags[f], has: () => true, count: () => 0, partyChars: () => [], ...extra });
 const hasOf = (list) => (f) => list.includes(f);
 // 第1章 クリア ＋ 幕の 中の 線（すきな じゅんの 国なので STORY_STEPS には ない）

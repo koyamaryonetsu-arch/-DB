@@ -37,7 +37,7 @@ export const FRIENDS_C13A = {
     note: 'ジャムぷるりん。仲間になると、かたいパンに、あまいジャムをぬってくれる。',
   },
   c13a_mush: {
-    rate: 1 / 22, mix: ['spirit'], names: ['モリタケ', 'キノッピ', 'カサオ', 'シイコ'],
+    rate: 1 / 20, mix: ['spirit'], names: ['モリタケ', 'キノッピ', 'カサオ', 'シイコ'],
     growth: { hp: 1.05, mp: 1.15, str: 0.85, def: 1.0, agi: 0.85, mag: 1.3, heal: 0.8 },
     learn: [[1, 'm_tackle'], [4, 'm13a_ms_bonk'], [9, 'hoimi'], [14, 'behoimi'], [20, 'm13a_ms_spore']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },

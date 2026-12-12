@@ -77,13 +77,13 @@ const SNACK_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.2, wind: 1.0, blast: 1.0, 
 //     wait … 抱えあげて いる 間 つぎの 番まで のびる ゲージ・mult … 投げる 力〈物理。みんな〉・guardCut … 前ぶれの 間に 守った 人の ダメージの 倍）
 const GRINCHO = (o) => ({
   kind: 'grincho', feast: { first: 2, every: 4, wait: 450, mult: 1.35, guardCut: 0.35 },
-  few: { hp: [0.8, 0.8, 0.9, 1, 1.15], atk: [1, 0.9, 0.95, 1, 1] },
-  bare: { hp: [0.5, 0.72], atk: [1, 1] },
+  few: { hp: [0.8, 0.8, 0.9, 1, 1.3], atk: [1, 0.9, 0.95, 1, 1] },
+  bare: { hp: [0.6, 0.8], atk: [1, 1] },
   solo: { hp: 0.42, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
 });
-const GRINCHO_DMGK = { k: 0.64, few: [0.95, 1, 1, 1, 1], bare: [0.55, 0.75], solo: 0.75 };
+const GRINCHO_DMGK = { k: 0.65, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.8], solo: 0.75 };
 const GRINCHO_SPDK = { solo: 0.5 };
 const GRINCHO_RES = { ...BOSS_STATUS, fire: 1.2, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.2, dark: 0.8 };
 
