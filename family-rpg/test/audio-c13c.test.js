@@ -11,6 +11,7 @@ import {
   FLUTTER, WHIRL_FORM, WITCH_WHIRL_PHASE, SWIRL, TURN_SLOW, TURN,
 } from '../public/js/client/audio-c13c.js';
 import { C13A_TRACKS } from '../public/js/client/audio-c13a.js';
+import { C13C_TRACK_IDS } from '../public/js/shared/maps/c13c-flags.js';
 import { C13B_TRACKS } from '../public/js/client/audio-c13b.js';
 import { C12A_TRACKS } from '../public/js/client/audio-c12a.js';
 import { C12D_TRACKS } from '../public/js/client/audio-c12d.js';
@@ -484,5 +485,7 @@ test('第4部 F 第2章 第3幕: 前の音 用の ch・今まで の 曲は 変�
     assert.ok(!(id in C13C_TRACKS), id);
     assert.ok(_TRACKS[id], id);
   }
+  // A班の マップ・台本が 使う 曲の id（maps/c13c-flags.js の C13C_TRACKS）は どれも ある
+  for (const id of C13C_TRACK_IDS) assert.ok(_TRACKS[id], `A班の 曲 ${id}`);
   for (const id of ['c13_highland', 'c13_windel']) assert.equal(formOfPhase(compileTrack(_TRACKS[id]), 2), compileTrack(_TRACKS[id]), id);
 });

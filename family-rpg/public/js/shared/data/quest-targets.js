@@ -21,6 +21,8 @@ import { CH12_OBJECTIVE_TARGETS } from './story-c12.js';
 import { CH13_OBJECTIVE_TARGETS } from './story-c13.js';
 // 第125回 A班: 先回りクエスト「朝日のかけら」（第4部 第2章 第2幕。story-c13b.js）
 import { c13bSubQuests } from './story-c13b.js';
+// 第126回 A班: 先回りクエスト「金のくつ」（第4部 第2章 第3幕。story-c13c.js）
+import { c13cSubQuests } from './story-c13c.js';
 import { labSubQuests } from './sidequests.js';
 // 第50回 N4: 困っている人（クエストの 画面で えらんだ 人に しるし）
 import { askPinQuest } from './subquest-hints.js';
@@ -104,6 +106,8 @@ export function subQuests(c) {
   out.push(...labSubQuests(c, f, has));
   // 第4部 第2章 第2幕の 先回りクエスト（朝日のかけら）
   out.push(...c13bSubQuests(c, f, has));
+  // 第4部 第2章 第3幕の 先回りクエスト（金のくつ）
+  out.push(...c13cSubQuests(c, f, has));
   return out;
 }
 

@@ -51,7 +51,8 @@ const hasOf = (list) => (f) => list.includes(f);
 // 第1章 クリア ＋ 幕の 中の 線（すきな じゅんの 国なので STORY_STEPS には ない）
 const UP13 = (f) => [...UPTO(C13B_ACT0), ...C13B_LINE.slice(0, C13B_LINE.indexOf(f) + 1)];
 // 開いた 形の 国の 表（ためす 時）
-const OPEN_LIST = C13_KINGDOMS.map((k) => ({ ...k, open: true }));
+// 第126回 A班: 国の 表に 風の国が 入った ので、食べ物の国・明かりの国 だけの 開いた 形で ためす（風の国は test/c13c-a.test.js）
+const OPEN_LIST = C13_KINGDOMS.filter((k) => ['c13a', 'c13b'].includes(k.key)).map((k) => ({ ...k, open: true }));
 const FILES = ['public/js/shared/maps/c13b-flags.js', 'public/js/shared/maps/c13b-names.js', 'public/js/shared/maps/c13b-rows.js', 'public/js/shared/maps/c13b.js',
   'public/js/shared/data/story-c13b.js', 'public/js/client/render/c13b-npc-art.js', 'public/js/client/render/tiles-c13b.js', 'public/js/shared/data/items-c13b-key.js',
   'public/js/shared/data/sidequests-work16.js', 'public/js/shared/maps/work-quests16.js', 'public/js/shared/maps/c13-flags.js', 'public/js/shared/data/story-c13.js'];
@@ -249,7 +250,7 @@ test('閉じた 幕（PART4_C13B_OPEN）: 第1章 クリアの あとも 何も 
 test('目標: 「四つの王国をめぐろう（残り：…）」に 明かりの国（開いた 国だけ）・すすみぐあいから なおせる・行き先と ひとこと', () => {
   const BOTH = '四つの王国をめぐろう（残り：食べ物の国・明かりの国）';
   const LIGHT = '四つの王国をめぐろう（残り：明かりの国）';
-  assert.deepEqual(C13_KINGDOMS.map((k) => [k.n, k.key, k.name, k.start, k.clear]), [[1, 'c13a', '食べ物の国', 'c13a_start', 'c13_act1'], [2, 'c13b', '明かりの国', 'c13b_start', 'c13_act2']]);
+  assert.deepEqual(C13_KINGDOMS.slice(0, 2).map((k) => [k.n, k.key, k.name, k.start, k.clear]), [[1, 'c13a', '食べ物の国', 'c13a_start', 'c13_act1'], [2, 'c13b', '明かりの国', 'c13b_start', 'c13_act2']]);
   assert.equal(kingdomsObjective(() => false, OPEN_LIST), BOTH);
   assert.equal(kingdomsObjective(hasOf([C13A.act1]), OPEN_LIST), LIGHT);
   assert.equal(kingdomsObjective(hasOf([C13B.act2]), OPEN_LIST), '四つの王国をめぐろう（残り：食べ物の国）');

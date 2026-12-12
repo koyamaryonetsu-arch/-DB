@@ -814,6 +814,10 @@ export function gameFiles() {
     'public/js/shared/maps/c13b-flags.js', 'public/js/shared/maps/c13b-names.js', 'public/js/shared/maps/c13b-rows.js', 'public/js/shared/maps/c13b.js',
     'public/js/shared/data/story-c13b.js', 'public/js/client/render/c13b-npc-art.js', 'public/js/client/render/tiles-c13b.js', 'public/js/shared/data/items-c13b-key.js',
     'public/js/shared/data/sidequests-work16.js', 'public/js/shared/maps/work-quests16.js',
+    // 第126回 A班: 第4部 第2章 第3幕「風の国」（世界と 物語）・先回りクエスト「金のくつ」・お仕事いらい 62〜64（かりの 戦い c13c-stub.js は 2だんめで 消す）
+    'public/js/shared/maps/c13c-flags.js', 'public/js/shared/maps/c13c-names.js', 'public/js/shared/maps/c13c-rows.js', 'public/js/shared/maps/c13c.js',
+    'public/js/shared/data/story-c13c.js', 'public/js/client/render/c13c-npc-art.js', 'public/js/client/render/tiles-c13c.js', 'public/js/shared/data/items-c13c-key.js',
+    'public/js/shared/data/sidequests-work17.js', 'public/js/shared/maps/work-quests17.js', 'public/js/shared/data/c13c-stub.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
     'public/js/shared/data/qv-encounters.js', 'public/js/shared/maps/quests-v2.js', 'public/js/shared/world/quests-v2.js', 'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',

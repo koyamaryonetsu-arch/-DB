@@ -123,8 +123,10 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   // 第124回 A班: 第4部 第2章 第1幕の タイル 861〜890（C13A_）が その うしろに
   assert.ok(used.filter((v) => v > 860 && v <= 890).every((v) => v >= 861 && Object.keys(T).find((k) => T[k] === v).startsWith('C13A_')), '第4部 第2章 第1幕の タイルは 861〜890（第124回 A班）');
   // 第125回 A班: 第4部 第2章 第2幕の タイル 891〜920（C13B_）が その うしろに
-  assert.ok(used.filter((v) => v > 890).every((v) => v >= 891 && v <= 920 && Object.keys(T).find((k) => T[k] === v).startsWith('C13B_')), '第4部 第2章 第2幕の タイルは 891〜920（第125回 A班）');
-  assert.ok(Math.max(...used) <= 920, '今の 最後の タイルは 第4部 第2章 第2幕の わくの 中（第125回 A班が 891〜920 を とった）');
+  assert.ok(used.filter((v) => v > 890 && v <= 920).every((v) => v >= 891 && Object.keys(T).find((k) => T[k] === v).startsWith('C13B_')), '第4部 第2章 第2幕の タイルは 891〜920（第125回 A班）');
+  // 第126回 A班: 第4部 第2章 第3幕の タイル 921〜950（C13C_）が その うしろに
+  assert.ok(used.filter((v) => v > 920).every((v) => v >= 921 && v <= 950 && Object.keys(T).find((k) => T[k] === v).startsWith('C13C_')), '第4部 第2章 第3幕の タイルは 921〜950（第126回 A班）');
+  assert.ok(Math.max(...used) <= 950, '今の 最後の タイルは 第4部 第2章 第3幕の わくの 中（第126回 A班が 921〜950 を とった）');
   for (let n = 447; n <= 470; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9C_'), `タイル ${n}`);
   for (let n = 471; n <= 490; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9D_'), `タイル ${n}`);
   for (let n = 491; n <= 520; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C10A_'), `タイル ${n}`);
@@ -139,7 +141,8 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   for (let n = 801; n <= 830; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12C_'), `タイル ${n}`);
   for (let n = 831; n <= 860; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C12D_'), `タイル ${n}`);
   for (let n = 861; n <= 890; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13A_'), `タイル ${n}`);
-  for (let n = 891; n <= Math.max(...used); n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13B_'), `タイル ${n}`);
+  for (let n = 891; n <= 920; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13B_'), `タイル ${n}`);
+  for (let n = 921; n <= Math.max(...used); n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13C_'), `タイル ${n}`);
   for (let n = C9A_TILE_FIRST; n <= C9A_TILE_LAST; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9A_'), `タイル ${n}`);
   // 第3部の マップは A班が 作った（maps/c9a.js）。ほかの 第3部の マップは まだ ない。ボスの 魔物は B班が 作った（data/monsters-c9a.js）
   for (const id of C9A_MAP_IDS) assert.ok(id in MAPS, `${id} は A班が 作った`);
@@ -229,7 +232,7 @@ test('しおり: 第1・2部の 表示は 変わらない（章の はじめ・�
 
 // ───────────── ゲスト ─────────────
 test('ゲストの レベルの 上限 99 → 110（第3部 第3章 第1幕で 120）: 今 いる ゲストの 強さは 変わらない', () => {
-  assert.equal(GUEST_MAX_LEVEL, 139); // 第124回 A班: 第4部 第2章で 129 → 139・第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
+  assert.equal(GUEST_MAX_LEVEL, 143); // 第126回 A班: 第4部 第2章 第3幕で 139 → 143・第124回 A班: 第4部 第2章で 129 → 139・第102回 B班: 第3部 第3章 第2幕で 120 → 122・第103回 B班: 第3幕で 122 → 124・第104回 B班: 第4幕で 124 → 126・第120回 Z班: 第4部で 126 → 129
   const old = (def) => Math.max(def.minLevel || 1, Math.min(99, def.maxLevel || (def.minLevel || 1) + GUEST_LV_SPAN));
   for (const [id, def] of Object.entries(GUESTS)) {
     assert.equal(guestLevelCap(def), old(def), `${id} の 上限`);

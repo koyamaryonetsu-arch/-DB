@@ -174,6 +174,10 @@ export const T = {
   C13B_CASTLE_FLOOR: 891, C13B_CASTLE_WALL: 892, C13B_CARPET: 893, C13B_PORTRAIT: 894, C13B_CANDLE: 895, C13B_CANDLE_OFF: 896, C13B_CANDLE_ON: 897,
   C13B_DOOR_SHUT: 898, C13B_BEACON: 899, C13B_STREETLAMP: 900, C13B_LAMP_OFF: 901, C13B_LAMP_ON: 902, C13B_LANTERN_OFF: 903, C13B_LANTERN_ON: 904,
   C13B_FOREST_GATE: 905, C13B_THRONE: 906, C13B_SCREEN: 907, C13B_PARAPET: 908, C13B_ROOF: 909, C13B_CASTLE_OUTER: 910, C13B_CLIFF_TOP: 911,
+  // 第4部 第2章 第3幕「風の国」（第126回 A班。921〜950。maps/c13c*.js・render/tiles-c13c.js）
+  C13C_MILL_STOP: 921, C13C_MILL_TURN: 922, C13C_BIG_MILL: 923, C13C_FENCE: 924, C13C_WILDS: 925, C13C_TOWER_OUTER: 926, C13C_THRONE: 927,
+  C13C_FLOUR: 928, C13C_MILLSTONE: 929, C13C_SHRINE: 930, C13C_TOWER_FLOOR: 931, C13C_TOWER_WALL: 932, C13C_TOWER_RUG: 933, C13C_WINDOW: 934,
+  C13C_SKY: 935, C13C_GUST: 936, C13C_BRIDGE: 937, C13C_LEVER: 938, C13C_LEVER_ON: 939, C13C_DOOR_SHUT: 940, C13C_PARAPET: 941, C13C_ROOF: 942,
 };
 
 export const TILE_INFO = {};
@@ -1005,6 +1009,29 @@ def(T.C13B_PARAPET, 'c13b_parapet', { solid: true, mapColor: '#3a3040' }); // �
 def(T.C13B_ROOF, 'c13b_roof', { mapColor: '#5a5060' }); // 塔の 上の 屋上の 石
 def(T.C13B_CASTLE_OUTER, 'c13b_castle_outer', { solid: true, mapColor: '#2a2438' }); // 外から 見た 伯爵の 城
 def(T.C13B_CLIFF_TOP, 'c13b_cliff_top', { mapColor: '#a88a7a' }); // 東の 崖の 上の 岩場（朝日の 色）
+// 第4部 第2章 第3幕（第126回 A班）: 西の 山道・風車の都 ウィンデル・粉ひき村・山の 上の ほこら・たつまきの 塔・塔の 上
+def(T.C13C_MILL_STOP, 'c13c_mill_stop', { solid: true, mapColor: '#b89a6a' }); // 止まった 風車（風の ない 高原・村）
+def(T.C13C_MILL_TURN, 'c13c_mill_turn', { solid: true, anim: true, mapColor: '#d8c08a' }); // 回る 風車（都の 中・場面 6 の あとの 村）
+def(T.C13C_BIG_MILL, 'c13c_big_mill', { solid: true, anim: true, mapColor: '#e8d8a8' }); // 都の 大風車（2×2）
+def(T.C13C_FENCE, 'c13c_fence', { solid: true, mapColor: '#7a5a3a' }); // 荒れ野の さく（場面 3 の あと 開く）
+def(T.C13C_WILDS, 'c13c_wilds', { mapColor: '#b8a070' }); // 荒れ野の かわいた 地面（歩ける）
+def(T.C13C_TOWER_OUTER, 'c13c_tower_outer', { solid: true, mapColor: '#6a7a8a' }); // 外から 見た たつまきの 塔
+def(T.C13C_THRONE, 'c13c_throne', { solid: true, talkThrough: true, mapColor: '#8ac0e0' }); // 風の 玉座（風車の 羽の かざり）
+def(T.C13C_FLOUR, 'c13c_flour', { solid: true, mapColor: '#f0e8d0' }); // 粉の ふくろ
+def(T.C13C_MILLSTONE, 'c13c_millstone', { solid: true, talkThrough: true, mapColor: '#8a8a8a' }); // 石うす（しらべられる）
+def(T.C13C_SHRINE, 'c13c_shrine', { solid: true, talkThrough: true, mapColor: '#c8a050' }); // 山の 上の 古い ほこら
+def(T.C13C_TOWER_FLOOR, 'c13c_tower_floor', { mapColor: '#9aa8b0' }); // たつまきの 塔の ゆか（白っぽい 石）
+def(T.C13C_TOWER_WALL, 'c13c_tower_wall', { solid: true, mapColor: '#5a6a7a' }); // 塔の かべ
+def(T.C13C_TOWER_RUG, 'c13c_tower_rug', { mapColor: '#5a8ab8' }); // 塔の 風の もようの ゆか
+def(T.C13C_WINDOW, 'c13c_window', { solid: true, talkThrough: true, mapColor: '#8ac8f0' }); // 風の 窓（かべ。しらべられる）
+def(T.C13C_SKY, 'c13c_sky', { solid: true, mapColor: '#bfe0f8' }); // 塔の ふきぬけ（空。入れない）
+def(T.C13C_GUST, 'c13c_gust', { solid: true, anim: true, mapColor: '#d8eef8' }); // 風の ふく 足場（レバーを 引くと わたれる）
+def(T.C13C_BRIDGE, 'c13c_bridge', { mapColor: '#b8905a' }); // 風の やんだ 足場（歩ける）
+def(T.C13C_LEVER, 'c13c_lever', { solid: true, mapColor: '#c84a3a' }); // 風車の 羽を 止める レバー
+def(T.C13C_LEVER_ON, 'c13c_lever_on', { solid: true, mapColor: '#4ab85a' }); // 引いた レバー
+def(T.C13C_DOOR_SHUT, 'c13c_door_shut', { solid: true, mapColor: '#4a5a6a' }); // 閉じた 塔の とびら（中ボスの あと 開く）
+def(T.C13C_PARAPET, 'c13c_parapet', { solid: true, mapColor: '#6a7a8a' }); // 塔の 上の 胸かべ
+def(T.C13C_ROOF, 'c13c_roof', { mapColor: '#a8b4bc' }); // 塔の 上の 屋上の 石
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;
