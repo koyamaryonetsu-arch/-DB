@@ -70,6 +70,8 @@ import { MONSTERS_C12B, addC12bHidden } from './monsters-c12b.js';
 import { MONSTERS_C12C, addC12cHidden } from './monsters-c12c.js';
 // 第4部 第1章 第4幕「みなもとの約束」（B班。monsters-c12d.js）
 import { MONSTERS_C12D, addC12dHidden } from './monsters-c12d.js';
+// 第4部 第2章 第1幕「食べ物の国」（B班。monsters-c13a.js）
+import { MONSTERS_C13A, addC13aHidden } from './monsters-c13a.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -375,6 +377,9 @@ addC12cHidden(MONSTERS);
 // 第4部 第1章 第4幕「みなもとの約束」の 魔物・ポケットロボ（と 出て くる 3人）・水のみ竜 ガブリュウ（monsters-c12d.js）
 Object.assign(MONSTERS, MONSTERS_C12D);
 addC12dHidden(MONSTERS);
+// 第4部 第2章 第1幕「食べ物の国」の 魔物・つまみぐい 3きょうだい・みどりの グリンチョ（monsters-c13a.js）
+Object.assign(MONSTERS, MONSTERS_C13A);
+addC13aHidden(MONSTERS);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

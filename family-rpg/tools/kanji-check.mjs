@@ -805,11 +805,11 @@ export function gameFiles() {
     'public/js/shared/maps/c12d-flags.js', 'public/js/shared/maps/c12d-names.js', 'public/js/shared/data/story-c12d.js', 'public/js/shared/maps/c12d.js',
     'public/js/shared/maps/c12d-rows.js', 'public/js/client/render/c12d-npc-art.js', 'public/js/client/render/tiles-c12d.js', 'public/js/shared/data/items-c12d-key.js',
     'public/js/shared/data/sidequests-work14.js', 'public/js/shared/maps/work-quests14.js',
-    // 第124回 A班: 第4部 第2章 第1幕「食べ物の国」（世界と 物語）・第2章の 下じき・お仕事いらい 56〜58（かりの 戦い c13a-stub.js は テストと 道具だけ）
+    // 第124回 A班: 第4部 第2章 第1幕「食べ物の国」（世界と 物語）・第2章の 下じき・お仕事いらい 56〜58（かりの 戦い c13a-stub.js は B班が 本物を 入れた 時に 消した）
     'public/js/shared/maps/c13a-flags.js', 'public/js/shared/maps/c13-flags.js', 'public/js/shared/maps/c13a-names.js', 'public/js/shared/maps/c13a-rows.js',
     'public/js/shared/maps/c13a.js', 'public/js/shared/data/story-c13a.js', 'public/js/shared/data/story-c13.js', 'public/js/shared/data/c13-kingdoms.js',
     'public/js/client/render/c13a-npc-art.js', 'public/js/client/render/tiles-c13a.js', 'public/js/shared/data/items-c13a-key.js',
-    'public/js/shared/data/c13a-stub.js', 'public/js/shared/data/sidequests-work15.js', 'public/js/shared/maps/work-quests15.js',
+    'public/js/shared/data/sidequests-work15.js', 'public/js/shared/maps/work-quests15.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲
@@ -860,6 +860,10 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c12d.js', 'public/js/shared/data/abilities-c12d.js',
     'public/js/shared/data/encounters-c12d.js', 'public/js/shared/data/companions-c12d.js', 'public/js/shared/data/items-c12d.js', 'public/js/shared/data/boss-hints-c12d.js',
     'public/js/shared/battle-c12d.js', 'public/js/client/battle-c12d.js', 'public/js/client/render/c12d-art.js', 'public/js/client/render/c12d-bg.js', 'public/js/client/render/battlefx-c12d.js',
+    // 第4部 第2章 第1幕 B班（魔物・つまみぐい 3きょうだい・みどりの グリンチョ・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c13a-names-b.js は A班が flags に うつしたら 消す）
+    'public/js/shared/data/c13a-names-b.js', 'public/js/shared/data/monsters-c13a.js', 'public/js/shared/data/abilities-c13a.js',
+    'public/js/shared/data/encounters-c13a.js', 'public/js/shared/data/companions-c13a.js', 'public/js/shared/data/items-c13a.js', 'public/js/shared/data/boss-hints-c13a.js',
+    'public/js/shared/battle-c13a.js', 'public/js/client/battle-c13a.js', 'public/js/client/render/c13a-art.js', 'public/js/client/render/c13a-bg.js', 'public/js/client/render/battlefx-c13a.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした
     // 第120回 Z班: 第4部の 下じき（名前の 約束・章の まとめ・店の ランク）
     'public/js/shared/maps/c12a-flags.js', 'public/js/shared/data/story-c12.js', 'public/js/shared/data/shop-rank.js',

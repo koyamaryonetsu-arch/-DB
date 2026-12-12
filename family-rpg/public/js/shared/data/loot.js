@@ -64,6 +64,8 @@ import { C12B_MAT_DROPS } from './monsters-c12b.js';
 import { C12C_MAT_DROPS } from './monsters-c12c.js';
 // 第4部 第1章 第4幕（B班。monsters-c12d.js）
 import { C12D_MAT_DROPS } from './monsters-c12d.js';
+// 第4部 第2章 第1幕（B班。monsters-c13a.js）
+import { C13A_MAT_DROPS } from './monsters-c13a.js';
 import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js';
 import { sdFloorOf } from './secret.js';
 
@@ -186,6 +188,8 @@ export const MAT_DROPS = {
   ...C12C_MAT_DROPS,
   // 第4部 第1章 第4幕（monsters-c12d.js）
   ...C12D_MAT_DROPS,
+  // 第4部 第2章 第1幕（monsters-c13a.js）
+  ...C13A_MAT_DROPS,
 };
 // ぬすむ ときは レアが 出やすい（この 倍。でも 半分まで）
 export const STEAL_RARE_MULT = 8;

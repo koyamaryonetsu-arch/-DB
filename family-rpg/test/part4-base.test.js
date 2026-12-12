@@ -9,6 +9,8 @@ import { MONSTERS_C12B, C12B_MINIONS } from '../public/js/shared/data/monsters-c
 import { MONSTERS_C12C, C12C_MINIONS } from '../public/js/shared/data/monsters-c12c.js';
 // 第4部 第1章 第4幕 B班（ふつうの 魔物 6・ポケットロボ・ガブリュウ）
 import { MONSTERS_C12D, C12D_MINIONS } from '../public/js/shared/data/monsters-c12d.js';
+// 第4部 第2章 第1幕 B班（ふつうの 魔物 6・つまみぐい 3きょうだい・みどりの グリンチョ）
+import { MONSTERS_C13A, C13A_MINIONS } from '../public/js/shared/data/monsters-c13a.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -42,7 +44,7 @@ import { isPart2Map, isPart3Map, isPart4Map, isPart4Track, battleBgm, PART4_PREF
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { regionOf, regionRareList, REGION_NAMES } from '../public/js/shared/data/rare-loot.js';
-import { BANDS, ALL_BANDS, PART4_C1_TABLES } from '../tools/gen-monster-ranks.mjs';
+import { BANDS, ALL_BANDS, PART4_C1_TABLES, PART4_C2_TABLES } from '../tools/gen-monster-ranks.mjs';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { canEquip } from '../public/js/shared/stats.js';
 
@@ -117,8 +119,10 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     'c12d_lake', 'c12d_mt_1', 'c12d_mt_2', 'c12d_mt_3', 'c12d_mt_4', 'c12d_oldroom',
     // 第124回 A班: 第2章 第1幕の マップ
     'c13a_cave', 'c13a_road', 'c13a_store_b1', 'c13a_store_b2', 'c13a_store_b3', 'c13a_town', 'c13a_village'].sort());
-  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D)]);
+  assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
+    // 第4部 第2章 第1幕 B班
+    'c13a_snack', 'c13a_grincho']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A)]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -281,11 +285,13 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
     delete MONSTERS[sp];
   }
   // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
-  assert.equal(BANDS.at(-1), PART4_C1_TABLES.length ? '第4部 第1章' : '第3部 第3章');
+  // 第4部 第2章 第1幕 B班: 第2章の 出現表（PART4_C2_TABLES）が できたので、さいごの 章わけは 第2章
+  assert.equal(BANDS.at(-1), PART4_C2_TABLES.length ? '第4部 第2章' : PART4_C1_TABLES.length ? '第4部 第1章' : '第3部 第3章');
+  assert.ok(ALL_BANDS.includes('第4部 第2章'));
 });
 
 // ───────────── 強さを はかる 道具 ─────────────
