@@ -74,7 +74,7 @@ const FRANKEN_RES = { ...BOSS_STATUS, fire: 1.2, ice: 1.0, wind: 1.0, blast: 1.0
 //     dawnRest … 朝日のかけらの あと、こうもりに 化けない 間〈cloak.every の 何回ぶん〉）
 const DRACUL = (o) => ({
   kind: 'dracul', cloak: { first: 2, every: 4, wait: 40 },
-  swarm: { n: 3, hp: 0.06, wait: 360, drain: 1, dazeDef: 0.6, dazeLeft: 2, dawnHit: 0.2, dawnRest: 1 },
+  swarm: { n: 3, hp: 0.06, wait: 360, drain: 1, dazeDef: 0.6, dazeLeft: 2, dawnHit: 0.3, dawnRest: 0 },
   few: { hp: [0.8, 0.8, 0.9, 1, 1.3], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.6, 0.8], atk: [1, 1] },
   solo: { hp: 0.42, atk: 1 },
@@ -159,7 +159,7 @@ export const MONSTERS_C13B = {
   // とくべつ … マントを 広げる（前ぶれ）→ こうもりの むれに なる（本体は ねらえない）→ まとめて たおすと もどる（ふらつく）
   [C13B_DRACUL]: {
     name: DRACUL_NAME, short: DRACUL_NAME, lv: 141, hp: 12000, mp: 9999, str: 2420, def: 480, agi: 280, mag: 1400, exp: 180000, gold: 54000,
-    race: 'demon', size: 'xl', boss: true, turns: 1, speed: 3.5, hit: 'bite', artScale: 0.5,
+    race: 'demon', size: 'xl', boss: true, turns: 1, speed: 3.7, hit: 'bite', artScale: 0.5,
     dmgK: DRACUL_DMGK, spdK: DRACUL_SPDK,
     drops: { bonus: ['c13b_cape', 'star_iron'], medal: C13B_MEDAL[C13B_DRACUL] }, resist: DRACUL_RES,
     c13b: DRACUL({ role: 'body' }),

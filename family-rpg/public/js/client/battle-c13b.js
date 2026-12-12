@@ -88,7 +88,8 @@ export function c13bDraw(scene, x, m, c, px, py, w, h, base) {
   if (!c?.alive) return;
   const ty = portrait() ? py + h * 0.62 : py + h + 4;
   if (isFr(c) && !c.sit13b && c.charge13b) tag(x, px + w / 2, ty, CHARGE_TAG, base, '#2a2a08', '#ffe860', 88);
-  else if (isDr(c) && !c.hide13b && c.daze13b && !c.bats13b) tag(x, px + w / 2, ty, DAZE_TAG, base, '#3a0a1a', '#ffd0e0', 64);
+  // ふらふらは 守りダウンの しるし（え の すぐ 下）と かさならない ように 少し 上
+  else if (isDr(c) && !c.hide13b && c.daze13b && !c.bats13b) tag(x, px + w / 2, portrait() ? ty : ty - 14, DAZE_TAG, base, '#3a0a1a', '#ffd0e0', 64);
   else if (isBat(c)) {
     // こうもりの しるしは まん中の 1ぴきだけ（3つ ならぶと うるさい）
     const bats = (scene?.enemies?.() || []).filter((e) => isBat(e) && e.alive);
@@ -130,7 +131,8 @@ export function c13bPresent(scene, ev) {
 export const DAWN_ID = DAWN;
 export function dawnNow(scene) {
   const en = scene?.enemies?.() || [];
-  return en.some((e) => isBat(e) && e.alive) && en.some((e) => isDr(e) && e.bats13b);
+  // こうもりが 見えて いれば（伯爵の しるしが まだ とどいて いない 時も）
+  return en.some((e) => isBat(e) && e.alive) || en.some((e) => isDr(e) && e.alive && e.bats13b);
 }
 export function c13bItemEntries(scene, a) {
   void a;

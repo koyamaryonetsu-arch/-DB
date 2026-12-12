@@ -349,7 +349,7 @@ test('ドラキュロン: 間に あわないと こうもりが 集まって �
   assert.match(lines(ev2), /ひとつに集まっていく|一つに集まっていく/);
 });
 
-test('朝日のかけら（だいじな 物・より道 2.0 の 先回りの わく）: リーダーが 持って いると 戦いに b.prep・こうもりの 間だけ パーティーの だれでも 使える・すぐ 本体に もどして ふらつかせる・光の ダメージ・しばらく 化けない・1つの 戦いで 1回・品は 消えない', () => {
+test('朝日のかけら（だいじな 物・より道 2.0 の 先回りの わく）: リーダーが 持って いると 戦いに b.prep・こうもりの 間だけ パーティーの だれでも 使える・すぐ 本体に もどして ふらつかせる・光の ダメージ・1つの 戦いで 1回・品は 消えない', () => {
   // わくの 表（Q1）に 明かりの国の 朝日のかけらが ある
   const p = QV_PREP.find((x) => x.item === DAWN);
   assert.ok(p && p.open && p.fight === C13B_BATTLE_B.dracul && p.id === DAWN_PREP);
@@ -383,8 +383,7 @@ test('朝日のかけら（だいじな 物・より道 2.0 の 先回りの わ
   assert.equal(hp0 - d.hp, Math.round(d.maxHp * c13bConf(C13B_DRACUL, b).swarm.dawnHit), '朝日の 光の ダメージ');
   assert.match(lines(ev), /朝日のかけらを、高くかかげた/);
   assert.match(lines(ev), /先回りの品の力で/);
-  assert.match(lines(ev), /しばらく、こうもりに化けられない/);
-  assert.ok(st.acts < 0, 'つぎの マントまで 長い');
+  assert.ok(st.acts >= 0, 'しばらく 化けない は なし（dawnRest 0）');
   assert.ok(!b.killed.includes(C13B_SWARM));
   assert.equal(c13bPub(d).dawn13b, 1);
   // 1つの 戦いで 1回

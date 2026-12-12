@@ -16,7 +16,8 @@
 //      まとめて たおすと 本体に もどって ふらつく（つぎの 本体の 番は 休み・その あいだ 守りが swarm.dazeDef ばいに 下がる）
 //   4. 本体の つぎの 番（swarm.wait だけ 長い）まで に たおせないと、こうもりが 集まって もどる（ふらつかない）
 //   5. 朝日のかけら（先回りの 品）を 使うと、すぐ 本体に もどる（ふらつく）・朝日の 光で ダメージ（さいだいHP の swarm.dawnHit）。
-//      その あと しばらく（swarm.dawnRest 回 ぶん）こうもりに 化けない。1つの 戦いで 1回（道具の 一覧で 光る … client/battle-c13b.js）
+//      （swarm.dawnRest が 1 いじょうなら、その あと しばらく こうもりに 化けない。今は 0 … 化けない 間は 本体が 攻撃する ので かえって あぶない）。
+//      1つの 戦いで 1回（道具の 一覧で 光る … client/battle-c13b.js）
 //   6. HP が 1 に なると「まぶしい…」と マントで 顔を かくす（たおさない。勝ち）
 // ・スピカは かならず 出る（てらす・星のうた・第3部の ごほうび〈ながれ星 など〉も そのまま きく）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
@@ -58,7 +59,7 @@ export function c13bConf(species, b = null) {
     hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons),
     bolt: { first: 2, every: 3, wait: 450, mult: 0.9, ...(c.bolt || {}) },
     cloak: { first: 2, every: 4, wait: 40, ...(c.cloak || {}) },
-    swarm: { n: 3, hp: 0.06, wait: 360, drain: 1, dazeDef: 0.6, dazeLeft: 2, dawnHit: 0.2, dawnRest: 1, ...(c.swarm || {}) },
+    swarm: { n: 3, hp: 0.06, wait: 360, drain: 1, dazeDef: 0.6, dazeLeft: 2, dawnHit: 0.3, dawnRest: 0, ...(c.swarm || {}) },
   };
 }
 export const c13bState = (b) => b?.c13b || null;
@@ -472,8 +473,10 @@ export function c13bUseItem(b, c, cmd, ev) {
     post(ev).push(`朝日の光が、${DRACUL_NAME}を照らした！${DRACUL_NAME}に${d}のダメージ！`);
     // 朝日の 光が のこって、しばらく こうもりに 化けられない（つぎの マントを 広げるまで swarm.dawnRest 回 ぶん 長い）
     const cf = c13bConf(body.species, b);
-    st.acts = -cf.cloak.every * cf.swarm.dawnRest;
-    post(ev).push('（朝日の光が、まだのこっている…。しばらく、こうもりに化けられない！）');
+    if (cf.swarm.dawnRest > 0) {
+      st.acts = -cf.cloak.every * cf.swarm.dawnRest;
+      post(ev).push('（朝日の光が、まだのこっている…。しばらく、こうもりに化けられない！）');
+    }
     ev.results = ev.results || [];
     ev.results.push({ id: body.id, dmg: d });
   }
