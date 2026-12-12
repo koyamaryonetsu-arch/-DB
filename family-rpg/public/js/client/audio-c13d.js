@@ -391,14 +391,14 @@ const c13Shadow = {
   parts: [
     // 空っぽの オルガン
     { i: 'organ', v: 0.05, role: 'lead' },
-    { i: 'bass', v: 0.17, role: 'bass' },
+    { i: 'bass', v: 0.15, role: 'bass' },
     // うすい のばし
     { i: 'pad', v: 0.03, role: 'harmony', minIntensity: 0, pan: 0.2 },
     // うばった 力の きざみ（だん 1 から）
     { i: 'pluck', v: 0.034, role: 'harmony', minIntensity: 0, pan: -0.25 },
     // ひたひた・うず
     { i: 'musicbox', v: 0.024, role: 'harmony', minIntensity: 0, pan: 0.05 },
-    { drums: true, v: 0.26, minIntensity: 0 },
+    { drums: true, v: 0.22, minIntensity: 0 },
   ],
   sections: {
     // 湖の 底から のぼって くる
