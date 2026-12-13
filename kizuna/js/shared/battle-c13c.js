@@ -29,19 +29,19 @@
 //   ウエスティア … 前ぶれの 間は だれでも（完全オートの 人・自動の 仲間も）風の 技が あれば それで 魔女を ねらう
 //     （HP の へった 仲間が いる 時の 回復・生き返りは そのまま。だれかが 弱めたら ふつう）。知って いる 人は もう 2人が 風を えらんで いれば ふつう
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕・第2幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=d93f4cd22876';
-import { ABILITIES } from './data/abilities.js?v=d93f4cd22876';
-import { MONKEY_NAME, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND } from './data/monsters-c13c.js?v=d93f4cd22876';
-import { GRAB, CARRY, SPIN, TORNADO, STOP } from './data/abilities-c13c.js?v=d93f4cd22876';
-import { BOOTS, BOOTS_NAME } from './data/items-c13c.js?v=d93f4cd22876';
-import { ITEMS } from './data/items.js?v=d93f4cd22876';
+import { MONSTERS } from './data/monsters.js?v=78fe3160515b';
+import { ABILITIES } from './data/abilities.js?v=78fe3160515b';
+import { MONKEY_NAME, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND } from './data/monsters-c13c.js?v=78fe3160515b';
+import { GRAB, CARRY, SPIN, TORNADO, STOP } from './data/abilities-c13c.js?v=78fe3160515b';
+import { BOOTS, BOOTS_NAME } from './data/items-c13c.js?v=78fe3160515b';
+import { ITEMS } from './data/items.js?v=78fe3160515b';
 // より道 2.0 の 先回りの わく（リーダーが 金のくつを 持って いると 戦いに b.prep。data/quests-v2.js の QV_PREP の 風の国）
-import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=d93f4cd22876';
-import { canUse } from './ai.js?v=d93f4cd22876';
-import { pickPeople } from './battle-c9a.js?v=d93f4cd22876';
-import { peopleOf10 } from './battle-c10a.js?v=d93f4cd22876';
+import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=78fe3160515b';
+import { canUse } from './ai.js?v=78fe3160515b';
+import { pickPeople } from './battle-c9a.js?v=78fe3160515b';
+import { peopleOf10 } from './battle-c10a.js?v=78fe3160515b';
 // 運ばれた 人（地われと おなじ status.rift。kind だけ ちがう）
-import { TRAP_KINDS, NO_REACH } from './battle-earth.js?v=d93f4cd22876';
+import { TRAP_KINDS, NO_REACH } from './battle-earth.js?v=78fe3160515b';
 
 export { GRAB, CARRY, SPIN, TORNADO, STOP, BOOTS };
 export const CARRY_KIND = C13C_CARRY_KIND;

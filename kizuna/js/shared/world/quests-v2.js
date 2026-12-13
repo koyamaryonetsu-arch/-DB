@@ -12,23 +12,23 @@
 //   ・ふつうの 魔物の しくみ（mapState の symbols）に 入れる。id は 'qw1' など。光と 大きさは 画面の しるし（w … 光の 色）
 //   ・ふれると パーティーの みんなで 戦う（にげられる）。勝つと ごほうび・まれに 仲間（めずらしい 色）
 // C 先回り（data/quests-v2.js の applyPrep … world/battles.js の startFixedBattle から）
-import { MAPS, isBlocked, PLACES, SEA_PLACES } from '../maps/index.js?v=d93f4cd22876';
-import { PAST_PLACES } from '../data/past-places.js?v=d93f4cd22876';
-import { MONSTERS } from '../data/monsters.js?v=d93f4cd22876';
-import { MONSTER_FRIENDS } from '../data/companions.js?v=d93f4cd22876';
-import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js?v=d93f4cd22876';
-import { hasKeyItem, itemCount, computeStats } from '../stats.js?v=d93f4cd22876';
+import { MAPS, isBlocked, PLACES, SEA_PLACES } from '../maps/index.js?v=78fe3160515b';
+import { PAST_PLACES } from '../data/past-places.js?v=78fe3160515b';
+import { MONSTERS } from '../data/monsters.js?v=78fe3160515b';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=78fe3160515b';
+import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js?v=78fe3160515b';
+import { hasKeyItem, itemCount, computeStats } from '../stats.js?v=78fe3160515b';
 import {
   QV_MEET, QV_WANTED, QV_MEET_BY_ID, QV_WANTED_BY_ID, QV_WANTED_BY_SYM, QV_BEFRIEND, meetReady, racesOf, qvFlag, qvKey, qvSnooze, setQv,
   wantedLive, wantedSymId,
-} from '../data/quests-v2.js?v=d93f4cd22876';
-import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js?v=d93f4cd22876';
-import { ScriptRun, runScript } from './scripts.js?v=d93f4cd22876';
-import { partyOf, companionOf, ensureStorage } from './party.js?v=d93f4cd22876';
-import { isNightFor } from './clock.js?v=d93f4cd22876';
-import { mapState } from './monsters.js?v=d93f4cd22876';
-import { grantEgg } from './eggs.js?v=d93f4cd22876';
-import { grantPrizeMonster } from './prizes-r50.js?v=d93f4cd22876';
+} from '../data/quests-v2.js?v=78fe3160515b';
+import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js?v=78fe3160515b';
+import { ScriptRun, runScript } from './scripts.js?v=78fe3160515b';
+import { partyOf, companionOf, ensureStorage } from './party.js?v=78fe3160515b';
+import { isNightFor } from './clock.js?v=78fe3160515b';
+import { mapState } from './monsters.js?v=78fe3160515b';
+import { grantEgg } from './eggs.js?v=78fe3160515b';
+import { grantPrizeMonster } from './prizes-r50.js?v=78fe3160515b';
 
 // ───────────── 町の わく ─────────────
 const inRect = (x, y, [rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
