@@ -60,6 +60,8 @@ import { c13aAfter } from './battle-c13a.js';
 import { c13bAfter } from './battle-c13b.js';
 // 第4部 第2章 第3幕: つかんだ さるが たおれた・運ばれた 人が もどる・猿の兵が みんな たおれた（battle-c13c.js）
 import { c13cAfter } from './battle-c13c.js';
+// 第4部 第2章 第4幕: ポケット団が 座りこむ・降参・ほしがりの影の しるしの 力（battle-c13d.js）
+import { c13dAfter } from './battle-c13d.js';
 
 export { SHARE };
 export const AIM = 'm9t_aim';
@@ -248,7 +250,7 @@ export function c9Life(b) {
   return L;
 }
 export function c9aAfter(b, c, ev) {
-  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c) c9Life(b);
+  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c || b.c13d) c9Life(b);
   // 第92回 第3便: 前ぶれの しるし（battle-tell.js。敵・味方の どの 行動の あとも 入れ直す）
   // 第3部 第2章 第1幕: あつさ・メカの あつさ・カビが 消える（battle-c10a.js。b.tell より 先）
   if (b.c10) c10aAfter(b, c, ev);
@@ -273,7 +275,9 @@ export function c9aAfter(b, c, ev) {
   if (b.c13b) c13bAfter(b, c, ev);
   // 第4部 第2章 第3幕: 猿の兵（battle-c13c.js）
   if (b.c13c) c13cAfter(b, c, ev);
-  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c) b.tell = c9Tell(b);
+  // 第4部 第2章 第4幕: ポケット団・ほしがりの影（battle-c13d.js）
+  if (b.c13d) c13dAfter(b, c, ev);
+  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c || b.c13d) b.tell = c9Tell(b);
   const s = b.c9sp;
   if (!s || b.pendingEnd || b.over || c?.side !== 'ally') return;
   for (const id of [c.id, ...(ev?.dual?.m || [])]) if (!s.acted.includes(id)) s.acted.push(id);

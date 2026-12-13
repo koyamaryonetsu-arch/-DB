@@ -76,6 +76,8 @@ import { MONSTERS_C13A, addC13aHidden } from './monsters-c13a.js';
 import { MONSTERS_C13B, addC13bHidden } from './monsters-c13b.js';
 // 第4部 第2章 第3幕「風の国」（B班。monsters-c13c.js）
 import { MONSTERS_C13C, addC13cHidden } from './monsters-c13c.js';
+// 第4部 第2章 第4幕「四つの王の約束」（B班。monsters-c13d.js）
+import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js';
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
@@ -392,6 +394,9 @@ addC13bHidden(MONSTERS);
 // 第4部 第2章 第3幕「風の国」の 魔物・空とぶ猿の兵たち・西の魔女 ウエスティア（monsters-c13c.js。ほうきが おれた えは 数えない 形）
 Object.assign(MONSTERS, MONSTERS_C13C);
 addC13cHidden(MONSTERS);
+// 第4部 第2章 第4幕「四つの王の約束」の 魔物・ポケット団・ほしがりの影（monsters-c13d.js。湖へ にげる えは 数えない 形）
+Object.assign(MONSTERS, MONSTERS_C13D);
+addC13dHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
 addQvHidden(MONSTERS);
 addC8aHidden(MONSTERS);

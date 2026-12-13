@@ -820,7 +820,7 @@ export function gameFiles() {
     'public/js/shared/data/sidequests-work17.js', 'public/js/shared/maps/work-quests17.js',
     // 第127回 A班: 第4部 第2章 第4幕「四つの王の約束」（世界と 物語）・出会いクエスト「ハーベスタの、子ども会議」（quests-v2）・お仕事いらい 65〜67（かりの 戦い c13d-stub.js は B班が 入ったら 消す）
     'public/js/shared/maps/c13d-flags.js', 'public/js/shared/maps/c13d-names.js', 'public/js/shared/maps/c13d-rows.js', 'public/js/shared/maps/c13d.js',
-    'public/js/shared/data/story-c13d.js', 'public/js/client/render/c13d-npc-art.js', 'public/js/client/render/tiles-c13d.js', 'public/js/shared/data/c13d-stub.js',
+    'public/js/shared/data/story-c13d.js', 'public/js/client/render/c13d-npc-art.js', 'public/js/client/render/tiles-c13d.js',
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
@@ -893,6 +893,10 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c13c.js', 'public/js/shared/data/abilities-c13c.js',
     'public/js/shared/data/encounters-c13c.js', 'public/js/shared/data/companions-c13c.js', 'public/js/shared/data/items-c13c.js', 'public/js/shared/data/boss-hints-c13c.js',
     'public/js/shared/battle-c13c.js', 'public/js/client/battle-c13c.js', 'public/js/client/render/c13c-art.js', 'public/js/client/render/c13c-bg.js', 'public/js/client/render/battlefx-c13c.js',
+    // 第4部 第2章 第4幕 B班（魔物・ポケット団 さいごの 挑戦・ほしがりの影・四つの約束の腕輪・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c13d-names-b.js は A班が flags に うつしたら 消す）
+    'public/js/shared/data/c13d-names-b.js', 'public/js/shared/data/monsters-c13d.js', 'public/js/shared/data/abilities-c13d.js',
+    'public/js/shared/data/encounters-c13d.js', 'public/js/shared/data/companions-c13d.js', 'public/js/shared/data/items-c13d.js', 'public/js/shared/data/boss-hints-c13d.js',
+    'public/js/shared/battle-c13d.js', 'public/js/client/battle-c13d.js', 'public/js/client/render/c13d-art.js', 'public/js/client/render/c13d-bg.js', 'public/js/client/render/battlefx-c13d.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした
     // 第120回 Z班: 第4部の 下じき（名前の 約束・章の まとめ・店の ランク）
     'public/js/shared/maps/c12a-flags.js', 'public/js/shared/data/story-c12.js', 'public/js/shared/data/shop-rank.js',

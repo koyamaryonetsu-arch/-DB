@@ -53,6 +53,8 @@ export const WATER_SEA = [
   'tm_deep_dragon', 'tm_crab_king', 'tm_sea_queen',
   // 第4部 第1章 第4幕 B班（monsters-c12d.js）: みなもと湖の まわりの 魔物（ぷるりん・カニ・魚）
   'c12d_slime', 'c12d_crab', 'c12d_fish',
+  // 第4部 第2章 第4幕 B班（monsters-c13d.js）: まんなかの湖の 魔物（しずくぷるりん・ぬしヘビ）
+  'c13d_jelly', 'c13d_serpent',
 ];
 
 // 3. 炎の 魔物。きまり: 炎が 0.5いか で 氷が 1.2いじょう（この ゲームの 炎の 魔物は みんな 氷に 弱い）。
@@ -77,6 +79,8 @@ export const WATER_ROCK = [
   'dosshiin',
   // 第4部 第1章 第4幕 B班（monsters-c12d.js）: こけの 生えた 石の 人形
   'c12d_golem',
+  // 第4部 第2章 第4幕 B班（monsters-c13d.js）: 塔の 四つ角の 石の 番人
+  'c13d_gargoyle',
 ];
 
 // 6. からくり・機械・鉄の 体（さびる。いちばんの 弱点は 今までの 雷）→ 1.25
