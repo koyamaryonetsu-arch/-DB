@@ -21,7 +21,10 @@ export function skillListShown(scene, view = null, start = -1) {
     m.root.scrollTop = Math.max(0, m.root.scrollTop + li.getBoundingClientRect().top - br.top - view.off);
   }
   const r = li.getBoundingClientRect();
-  if (r.top >= br.top - 1 && r.bottom <= br.bottom + 1) return;
+  if (r.top >= br.top - 1 && r.bottom <= br.bottom + 1) {
+    alignRows(m, li);
+    return;
+  }
   // 見えて いない 時: カーソルの 行を 上の ほうに（すぐ 上が 見出し〈呪文・技〉なら 見出しから）。下の 技も 見える
   const prev = li.previousElementSibling;
   const head = prev && String(prev.className || '').split(/\s+/).includes('hdr') ? prev : li;
@@ -31,6 +34,31 @@ export function skillListShown(scene, view = null, start = -1) {
   // 行が まどより 高い など で まだ 見えない 時は ふつうの スクロール
   const r2 = li.getBoundingClientRect();
   if (r2.top < br.top - 1 || r2.bottom > br.bottom + 1) m.scrollToSel();
+  else alignRows(m, li);
+}
+
+// 一覧の 上の はしを 行（か 見出し）の 上に そろえる（半分 切れた 行を 上に 出さない。せまい 画面でも 4行 ＝ 8こ 見える）。
+//   カーソルの 技が 見えた まま で、今の 場所に いちばん 近い そろえ方。そろえられない 時は 何も しない
+function alignRows(m, li) {
+  const box = m.root;
+  const br = box.getBoundingClientRect();
+  const r = li.getBoundingClientRect();
+  const max = box.scrollHeight - box.clientHeight;
+  if (!(max > 0)) return;
+  let best = null;
+  for (const k of box.children) {
+    const cls = String(k.className || '');
+    if (!/(^|\s)(item|hdr)(\s|$)/.test(cls)) continue;
+    const d = k.getBoundingClientRect().top - br.top;
+    const to = box.scrollTop + d;
+    if (to < 0 || to > max + 1) continue;
+    // そろえた 後も カーソルの 技が まどの 中
+    if (r.top - d < br.top - 1 || r.bottom - d > br.bottom + 1) continue;
+    if (!best || Math.abs(d) < Math.abs(best)) best = d;
+  }
+  if (best === null || Math.abs(best) < 1) return;
+  markProgScroll();
+  box.scrollTop += best;
 }
 
 // 一覧の 高さが あとから かわった（上の つよさの まどに「毒」の 行が 出た など）時も、カーソルの 技が 見える ように
