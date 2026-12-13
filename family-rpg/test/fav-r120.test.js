@@ -295,7 +295,9 @@ test('R10 戦いの ★お気に入り: 「呪文」「技」の 2つの まと�
   assert.deepEqual(heads, ['呪文', '技'], '見出し');
   assert.deepEqual(rows(s), FAVS, '呪文 → 技');
   assert.equal(s.menu.current.value, 'kabau', '特技から 開くと 技の まとまりの 先頭');
-  assert.ok(texts(tabBar(s)).includes(FAV_SORT_LABEL), '並び替えの 札');
+  // 第131回 R131U: 札は R10 より 前と 同じ（［★お気に入り］［ほかの技 ▶］。「並び替え」の 札は 出さない）
+  assert.ok(!texts(tabBar(s)).includes(FAV_SORT_LABEL), '並び替えの 札は ない');
+  assert.ok(texts(tabBar(s)).includes('★お気に入り') && texts(tabBar(s)).includes('ほかの技 ▶'));
   // 呪文から 開くと 呪文の 先頭
   s.openCommand();
   moveTo(s, (it) => it?.value === 'spell');
@@ -319,20 +321,22 @@ test('R10 戦いの 中の 並び替え: Y → 並び替え → 十字キー →
   moveTo(s, (it) => it?.value === 'spell');
   await A(s);
   moveTo(s, (it) => it?.value === 'mera');
-  // Y（長おしと 同じ）→ まど: いちばん 上が「並び替え」
+  // Y（長おしと 同じ）→ まど: いちばん 上は 前と 同じ「お気に入りからはずす」・2ばんめが「並び替え」（第131回 R131U）
   s.game.input.emit('y');
   assert.ok(s.favPop, '小さな まど');
+  s.game.input.emit('down');
   s.game.input.emit('a');
   await new Promise((r) => setTimeout(r, 20));
   assert.ok(s.favGrab, '並び替えに 入った');
   assert.equal(s.favGrab.sec, 'spell');
   assert.match(s.menu.items.find((x) => x.value === 'mera').cls, /fav-grab/);
   assert.match(s.menu.items.find((x) => x.value === 'kabau').cls, /fav-dim/, '技の まとまりは うすい');
-  assert.ok(texts(tabBar(s)).includes('置く') && texts(tabBar(s)).includes('やめる'), '札の 所が 並び替えの ボタン');
-  // L2・R2（使わない の 切りかえ）・L・R は 何も しない
+  // 第131回 R131U: 並び替えの ボタンは 説明の まどの 中（札は かわらない）
+  assert.ok(texts(s.infoEl).includes('置く') && texts(s.infoEl).includes('やめる'), '説明の まどに 並び替えの ボタン');
+  assert.ok(!texts(tabBar(s)).includes('置く') && texts(tabBar(s)).includes('ほかの技 ▶'), '札は そのまま');
+  // L2・R2（使わない の 切りかえ）・O キーは 何も しない
   const before = s.sent.length;
   s.game.input.emit('r2');
-  s.game.input.emit('l');
   s.game.input.emit('toggle');
   assert.equal(s.sent.length, before, 'ぶつからない');
   assert.ok(s.favGrab);
@@ -352,6 +356,7 @@ test('R10 戦いの 中の 並び替え: Y → 並び替え → 十字キー →
   assert.equal(s.sent.length, before);
   // もう 1回: 下へ 1つ → 決定で 置く → サーバーへ（呪文の 中だけ かわる）
   s.game.input.emit('y');
+  s.game.input.emit('down');
   s.game.input.emit('a');
   await new Promise((r) => setTimeout(r, 20));
   s.game.input.emit('down');
@@ -366,6 +371,7 @@ test('R10 戦いの 中の 並び替え: Y → 並び替え → 十字キー →
   // B で やめる: 元に もどる・おくらない
   const n = s.sent.length;
   s.game.input.emit('y');
+  s.game.input.emit('down');
   s.game.input.emit('a');
   await new Promise((r) => setTimeout(r, 20));
   s.game.input.emit('up');
@@ -393,9 +399,11 @@ test('R10 戦いの 中の 並び替え: タッチ（並び替えの 札・タ�
   s.openCommand();
   moveTo(s, (it) => it?.value === 'skill');
   await A(s);
-  // 「並び替え」の 札 → カーソルの 技（かばう）を つかむ
-  const sortBtn = tabBar(s).children.find((k) => k.textContent === FAV_SORT_LABEL);
-  sortBtn.listeners.click?.({ stopPropagation() {} }) ?? sortBtn.onclick?.({ stopPropagation() {} });
+  // 長おしの まどの「並び替え」 → カーソルの 技（かばう）を つかむ（第131回 R131U: 札は ない）
+  s.menu.onLong(s.menu.current);
+  assert.ok(s.favPop, '長おしの まど');
+  s.game.input.emit('down');
+  s.game.input.emit('a');
   assert.ok(s.favGrab, '札で 並び替え');
   assert.equal(s.favGrab.sec, 'skill');
   // 同じ まとまりの 技を タップ → 入れかわる・呪文は 入れかわらない
@@ -415,11 +423,12 @@ test('R10 画面の つなぎ（client/battle.js は 小さく・battle-fav.js�
   const b = src('public/js/client/battle.js');
   assert.match(b, /this\.cmdPools = \{ id: a\.id, spell: spells, skill: skills \};/);
   assert.match(b, /favBattleHooks\(this, \{ a, ids, page, cur \}\);/);
-  assert.match(b, /items: \[\.\.\.\(sort \? \[\{ label: FAV_SORT_LABEL, value: 'sort' \}\] : \[\]\)/);
+  assert.match(b, /value: 'toggle', cls: on \? '' : 'gold' \}, \.\.\.\(sort \? \[\{ label: FAV_SORT_LABEL, value: 'sort' \}\] : \[\]\)/);
   const f = src('public/js/client/battle-fav.js');
   assert.match(f, /m\.onWide = null;/);
   assert.match(f, /m\.onToggle = null;/);
-  assert.match(f, /m\.onLR = null;/);
+  // 第131回 R131U: L・R は 並び替えの 間も となりの タブへ（並び替えは やめる）
+  assert.doesNotMatch(f, /m\.onLR = null;/);
   // ウェイト（choosingPause）は さわって いない（家族の 戦いは 止まらない）
   assert.match(b, /if \(familyFight\(this\.c\.values\(\)\)\) return false;/);
   const doc = src('docs/plan-r114-skills-kanji.md');
