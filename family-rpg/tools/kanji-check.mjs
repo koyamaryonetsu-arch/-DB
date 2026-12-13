@@ -820,7 +820,7 @@ export function gameFiles() {
     'public/js/shared/data/sidequests-work17.js', 'public/js/shared/maps/work-quests17.js',
     // 第127回 A班: 第4部 第2章 第4幕「四つの王の約束」（世界と 物語）・出会いクエスト「ハーベスタの、子ども会議」（quests-v2）・お仕事いらい 65〜67（かりの 戦い c13d-stub.js は B班が 入ったら 消す）
     'public/js/shared/maps/c13d-flags.js', 'public/js/shared/maps/c13d-names.js', 'public/js/shared/maps/c13d-rows.js', 'public/js/shared/maps/c13d.js',
-    'public/js/shared/data/story-c13d.js', 'public/js/client/render/c13d-npc-art.js', 'public/js/client/render/tiles-c13d.js', 'public/js/shared/data/c13d-stub.js',
+    'public/js/shared/data/story-c13d.js', 'public/js/client/render/c13d-npc-art.js', 'public/js/client/render/tiles-c13d.js',
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',

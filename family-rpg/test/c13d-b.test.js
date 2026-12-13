@@ -138,8 +138,11 @@ test('名前の 約束: 戦いの id（c13d_pocket・c13d_shadow）・出現表�
   assert.ok(['pocket', 'shadow'].every(ch13Ready));
   assert.ok([...C13D_TRIO, C13D_SHADOW].every(isPart3), '第4部の ボス戦は 時代の 倍率を かけない');
   // フィールドの 絵（A班の showMon）・湖へ にげる すがたは 数えない 形（図鑑・魔物の 数に 出ない）
-  assert.deepEqual(C13D_SHOWMON_B, { shadow: C13D_SHADOW, flee: C13D_SHADOW_FLEE, musa: 'c13d_musa', koji: 'c13d_koji', nyanji: 'c13d_nyanji' });
-  assert.ok(MONSTERS[C13D_SHADOW_FLEE] && !Object.keys(MONSTERS).includes(C13D_SHADOW_FLEE) && !MONSTERS_C13D[C13D_SHADOW_FLEE]);
+  assert.deepEqual(C13D_SHOWMON_B, { pocket: 'c13d_pocket', shadow: C13D_SHADOW, flee: C13D_SHADOW_FLEE, musa: 'c13d_musa', koji: 'c13d_koji', nyanji: 'c13d_nyanji' });
+  for (const sp of [C13D_SHADOW_FLEE, 'c13d_pocket']) assert.ok(MONSTERS[sp] && !Object.keys(MONSTERS).includes(sp) && !MONSTERS_C13D[sp], `${sp}: 数えない 形`);
+  // 3人 そろった え は 第1章の 3人の え を ならべた もの
+  const g = new Proxy({ w: 100, h: 100 }, { get: (t, k) => (k in t ? t[k] : () => {}) });
+  for (let f = 0; f < 2; f++) MONSTER_ART.c13d_pocket.draw(g, f);
   for (const sp of Object.values(C13D_SHOWMON_B)) assert.ok(MONSTER_ART[sp], `${sp}: フィールドの 絵`);
   assert.equal(C13D_BRACELET_B, 'c13d_bracelet');
   assert.equal(C13D_BRACELET, C13D_BRACELET_B);

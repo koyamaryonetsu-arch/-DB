@@ -50,11 +50,9 @@ import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-
 import { C13D_PAINTERS, C13D_PROPS } from '../public/js/client/render/tiles-c13d.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { isPart4Map, battleBgm } from '../public/js/client/audio-scene.js';
-import { installC13dStub } from '../public/js/shared/data/c13d-stub.js';
 import { UPTO, flagsOf, said, addPlayer, place, stepOn, talkTo, walkTo, touch, fixedWorld } from './c9a-play.js';
 
-// 戦いは かり（B班が 入るまで。data/c13d-stub.js）。B班の 本物が ある 時は そちらを 使う
-installC13dStub();
+// 戦いは B班の 本物（かりの data/c13d-stub.js は B班が 消した）
 // F班の 曲（client/audio-c13d.js。まだ ない 間は 名前だけ くらべる）
 const AUDIO_C13D_FILE = new URL('../public/js/client/audio-c13d.js', import.meta.url);
 const AUDIO_C13D = existsSync(AUDIO_C13D_FILE) ? (await import(AUDIO_C13D_FILE.href)).C13D_TRACKS : null;
@@ -66,7 +64,7 @@ const ALL3 = [...C13_KINGDOMS.map((k) => k.start), ...C13D_NEED];
 const UP13 = (f) => [...UPTO(C13D_ACT0), ...ALL3, ...C13D_LINE.slice(0, C13D_LINE.indexOf(f) + 1)];
 const OPEN_LIST = C13_KINGDOMS.map((k) => ({ ...k, open: true }));
 const FILES = ['public/js/shared/maps/c13d-flags.js', 'public/js/shared/maps/c13d-names.js', 'public/js/shared/maps/c13d-rows.js', 'public/js/shared/maps/c13d.js',
-  'public/js/shared/data/story-c13d.js', 'public/js/client/render/c13d-npc-art.js', 'public/js/client/render/tiles-c13d.js', 'public/js/shared/data/c13d-stub.js',
+  'public/js/shared/data/story-c13d.js', 'public/js/client/render/c13d-npc-art.js', 'public/js/client/render/tiles-c13d.js',
   'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js', 'public/js/shared/data/story-c13.js', 'public/js/shared/data/c13-kingdoms.js',
   'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/maps/quests-v2.js'];
 let opened = false;
