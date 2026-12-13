@@ -18,16 +18,16 @@
 //   いちばん ダメージの 大きい 技に かえる。HP の へった 仲間が いる 時の 回復・生き返りは そのまま）。
 //   ポケット団は、知って いる 人が ロボ → 3人の HP の 少ない 人 から（完全オート・自動の 仲間は ふつうの オート）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕〜第3幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=1d3f4cc24102';
-import { ABILITIES } from './data/abilities.js?v=1d3f4cc24102';
+import { MONSTERS } from './data/monsters.js?v=3a1a369b76ce';
+import { ABILITIES } from './data/abilities.js?v=3a1a369b76ce';
 import {
   C12D_ROBO, C12D_TRIO, C12D_GABRYU, ROBO_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME, GABRYU_NAME,
-} from './data/monsters-c12d.js?v=1d3f4cc24102';
-import { LEAN, DRINK, COUGH } from './data/abilities-c12d.js?v=1d3f4cc24102';
-import { pickPeople } from './battle-c9a.js?v=1d3f4cc24102';
-import { peopleOf10 } from './battle-c10a.js?v=1d3f4cc24102';
+} from './data/monsters-c12d.js?v=3a1a369b76ce';
+import { LEAN, DRINK, COUGH } from './data/abilities-c12d.js?v=3a1a369b76ce';
+import { pickPeople } from './battle-c9a.js?v=3a1a369b76ce';
+import { peopleOf10 } from './battle-c10a.js?v=3a1a369b76ce';
 // たがいに よびあうが、つかうのは たたかいの 中だけ（battle-temple.js と おなじ）
-import { pub } from './battle.js?v=1d3f4cc24102';
+import { pub } from './battle.js?v=3a1a369b76ce';
 
 export { LEAN, DRINK, COUGH };
 

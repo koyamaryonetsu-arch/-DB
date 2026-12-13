@@ -2,8 +2,8 @@
 // ・フィールドでは input.dir（いどう）と A/B を つかう
 // ・メニューでは スタックの いちばん うえの ハンドラーに up/down/left/right/a/b を とどける
 // ・スマホで ウインドウ（えらぶ リスト）が 出ている ときは、十字キーと A/B の パッド（#pad）でも うごかせる
-import { inStickZone as stickZone } from './ui/hand.js?v=1d3f4cc24102';
-import { homeStickLayout, floatStickLayout, stickSideOf } from './ui/layout.js?v=1d3f4cc24102';
+import { inStickZone as stickZone } from './ui/hand.js?v=3a1a369b76ce';
+import { homeStickLayout, floatStickLayout, stickSideOf } from './ui/layout.js?v=3a1a369b76ce';
 
 const KEYMAP = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',

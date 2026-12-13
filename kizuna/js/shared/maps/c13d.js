@@ -4,24 +4,24 @@
 //   四つ角の 塔 c13d_tower_1〜3（4つの 国の 思い出の 間。しるしを 台に のせると 階段）・塔の 上の 円い 部屋 c13d_tower_top
 // ・新しい なぞの しくみは 入れない（宝箱・階段・船の ワープ・フラグで 開く 門。しるしの 台は「しらべると フラグ」だけ … gates）
 // ・今の マップに 足す 物: 水の 都の 南の 門と 番兵（場面 0 の あと）・王の 前の 場面 0 の マス（3つの 国を クリアした あと）
-import { T } from '../tiles.js?v=1d3f4cc24102';
-import { npc } from './npc.js?v=1d3f4cc24102';
-import { parseRows16 } from './past.js?v=1d3f4cc24102';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=1d3f4cc24102';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=1d3f4cc24102';
-import { swapMedalId } from '../data/chest-swap.js?v=1d3f4cc24102';
-import { SEA_PLACES } from './ch2.js?v=1d3f4cc24102';
-import { CAPITAL_POS12C } from './c12c-rows.js?v=1d3f4cc24102';
-import { attachWorkQuests18 } from './work-quests18.js?v=1d3f4cc24102';
-import { C13D, C13D_NEED, C13D_TRACKS, C13D_TABLE } from './c13d-flags.js?v=1d3f4cc24102';
+import { T } from '../tiles.js?v=3a1a369b76ce';
+import { npc } from './npc.js?v=3a1a369b76ce';
+import { parseRows16 } from './past.js?v=3a1a369b76ce';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=3a1a369b76ce';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=3a1a369b76ce';
+import { swapMedalId } from '../data/chest-swap.js?v=3a1a369b76ce';
+import { SEA_PLACES } from './ch2.js?v=3a1a369b76ce';
+import { CAPITAL_POS12C } from './c12c-rows.js?v=3a1a369b76ce';
+import { attachWorkQuests18 } from './work-quests18.js?v=3a1a369b76ce';
+import { C13D, C13D_NEED, C13D_TRACKS, C13D_TABLE } from './c13d-flags.js?v=3a1a369b76ce';
 import {
   C13D_MAP, C13D_MAP_IDS, C13D_TOWER_MAPS, C13D_MARK, C13D_CAPITAL, C13D_KINGS, C13D_GANG_NAMES, C13D_GANG_ART,
   C13D_LAKE_NAME, C13D_ISLAND_NAME, C13D_SHORE_NAME, C13D_TOWER_NAME, C13D_TOP_NAME, C13D_VALLEY_NAME,
-} from './c13d-names.js?v=1d3f4cc24102';
+} from './c13d-names.js?v=3a1a369b76ce';
 import {
   CAPITAL_SOUTH13D, CAPITAL_BACK13D, CAPITAL_GUARD13D, LAKE_ROWS13D, LAKE_POS13D, ISLAND_OVAL13D, VALLEY_BLOCK13D, LAKE_OVAL13D,
-  TOWER_ROWS13D, TOWER_POS13D, TOP_ROWS13D, TOP_POS13D,
-} from './c13d-rows.js?v=1d3f4cc24102';
+  TOWER_ROWS13D, TOWER_POS13D, TOP_ROWS13D, TOP_POS13D, TOP_TABLE13D,
+} from './c13d-rows.js?v=3a1a369b76ce';
 
 export const CH13D_MAPS = [...C13D_MAP_IDS];
 // 水の 都の 南の 門が 開く フラグ（場面 0。幕が 閉じて いる 間は 場面 0 が 始まらないので だれも 持たない）
@@ -129,7 +129,7 @@ function buildLake() {
   // 魔物: 岸の 歩ける 所（入口・さん橋・島・南の 岸の 谷を 見る 所の まわりは 出ない）
   const quiet = [P.arrive, ...P.north, P.pierN, ...P.boatN, P.view, ...P.mist];
   m.zoneAt = (x, y) => {
-    if (!LAKE_WALK.has(at(rows)(x, y)) || onIsland(x, y) || near(quiet, x, y, 3)) return 'safe:c13d';
+    if (!LAKE_WALK.has(at(rows)(x, y)) || onIsland(x, y) || near(quiet, x, y, 3) || near([P.view], x, y, 7)) return 'safe:c13d'; // 南の 岸の 場面 5 の まわりも 出ない
     return tableOr(C13D_TABLE.lake, 'safe:wait');
   };
   if (ENCOUNTER_TABLES[C13D_TABLE.lake]) m.spawnCounts = { [C13D_TABLE.lake]: 10 };
@@ -194,7 +194,10 @@ function buildTower(n) {
 }
 
 // ───── 塔の 上の 円い 部屋（話し合い・ボス）─────
-const TOP_LEGEND = { O: T.C13D_ROUND_WALL, '.': T.C13D_ROUND_FLOOR, c: T.C13D_ROUND_FLOOR, r: T.C13D_RUG, Y: T.C13D_TABLE, x: T.C13D_WINDOW, '>': T.STAIRS_DOWN };
+const TOP_LEGEND = {
+  O: T.C13D_ROUND_WALL, '.': T.C13D_ROUND_FLOOR, c: T.C13D_ROUND_FLOOR, r: T.C13D_RUG, x: T.C13D_WINDOW, '>': T.STAIRS_DOWN,
+  Y: T.C13D_TABLE, y: T.C13D_TABLE_NE, Z: T.C13D_TABLE_SW, z: T.C13D_TABLE_SE,
+};
 function buildTop() {
   const rows = TOP_ROWS13D;
   const t = parseRows16(rows, TOP_LEGEND);
@@ -207,7 +210,7 @@ function buildTop() {
     const [name, sprite] = C13D_KINGS[k];
     m.npcs.push(npc(`c13d_tking_${k}`, name, [P.kings[i].x + 0.5, P.kings[i].y + 0.5], sprite, `c13d_king_${k}`, { dir: i < 2 ? 'down' : 'up', show: { all: [C13D.shadow] } }));
   });
-  for (const q of cells13d(rows, 'Y')) m.actions.push({ x: q.x, y: q.y, script: 'c13d_table' });
+  for (const q of TOP_TABLE13D) m.actions.push({ x: q.x, y: q.y, script: 'c13d_table' });
   for (const q of cells13d(rows, 'x')) m.actions.push({ x: q.x, y: q.y, script: 'c13d_window' });
   // 場面 3〜4（話し合い → ほしがりの 影）。部屋の はば ぜんぶ
   trig(m, 'c13d_council_event', P.scene, { all: [C13D.pocket], not: [C13D.shadow] });

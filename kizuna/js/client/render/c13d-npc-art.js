@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 14）
 // 人: 4人の 王・ポケット団は 前の 幕の 絵の まま（c12c_king・c13a_king・c13b_queen・c13c_king・c12a_musa・c12a_koji・c12a_nyanji）
 // とくべつな え: ほしがりの 影（塔の 上。湖の 底から のぼって 来る 黒い 影。光る 目・のびる 手）
-import { Painter } from './pixel.js?v=1d3f4cc24102';
+import { Painter } from './pixel.js?v=3a1a369b76ce';
 
 export const C13D_NPC_LOOKS = {};
 
@@ -31,7 +31,7 @@ function paintShadow(dir, f) {
     p.ellipse(18, 16, 6, 5, D);
   } else {
     // 光る 目・口
-    p.ellipse(14, 16, 2, 1.4, '#f8e040'); p.ellipse(22, 16, 2, 1.4, '#f8e040');
+    p.ellipse(14, 16, 2, 1.4, '#ffd860'); p.ellipse(22, 16, 2, 1.4, '#ffd860'); // B班の 戦いの え と 同じ 金色の 目
     p.set(14, 16, '#ffffff'); p.set(22, 16, '#ffffff');
     p.hline(15, 21, 22, '#0a0610'); p.set(16, 23, '#0a0610'); p.set(20, 23, '#0a0610');
   }

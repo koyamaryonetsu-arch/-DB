@@ -12,12 +12,12 @@
 import {
   MISSIONS, WEEK_PICK, weekNo, weekStart, daysLeft, missionText, openKinds, pickWeek, weekReward,
   MILESTONES, milestoneOf, nextMilestone, earnedOf, wornTitle, DAY_MS,
-} from '../data/missions.js?v=1d3f4cc24102';
-import { MONSTERS } from '../data/monsters.js?v=1d3f4cc24102';
-import { ITEMS } from '../data/items.js?v=1d3f4cc24102';
-import { MAPS } from '../maps/index.js?v=1d3f4cc24102';
-import { addItem } from '../stats.js?v=1d3f4cc24102';
-import { partyOf } from './party.js?v=1d3f4cc24102';
+} from '../data/missions.js?v=3a1a369b76ce';
+import { MONSTERS } from '../data/monsters.js?v=3a1a369b76ce';
+import { ITEMS } from '../data/items.js?v=3a1a369b76ce';
+import { MAPS } from '../maps/index.js?v=3a1a369b76ce';
+import { addItem } from '../stats.js?v=3a1a369b76ce';
+import { partyOf } from './party.js?v=3a1a369b76ce';
 
 const HIST_MAX = 12;
 const FLOOR_MAX = 300;

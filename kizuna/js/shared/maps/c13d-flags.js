@@ -9,7 +9,7 @@
 //   false … 今の まま（3つの 国を クリアした 人の 目標は「四つの王国を、めぐった！（続きはアップデートで！）」。水の 都の 南の 門も 閉じた まま）
 //   true  … 3つの 国を クリアした 人の 目標が「水の都の、ミズハ王に会いに行こう」に かわる（data/c13-kingdoms.js の 1か所）。
 //            水の 都の 王の 前で 場面 0 → 南の 門が 開く
-export const PART4_C13D_OPEN = false;
+export const PART4_C13D_OPEN = true;
 
 // ───── 始まる 条件（14-0）: 3つの 国の 約束の しるし（実り・明かり・風）が そろう ＝ 3つの 国を クリア ─────
 //   しるしは 国の クリアの 時に わたす（もう 持って いれば わたさない）ので、クリアの フラグで 見る（第1章の 水の しるしは c12_act4）
@@ -69,3 +69,16 @@ export const C13D_TRACKS = {
   end: 'c13_ch2_end', // 第2章 完の 題（くり返さない）
 };
 export const C13D_TRACK_IDS = [...new Set(Object.values(C13D_TRACKS))];
+
+// ───── B班の かりの 置き場（data/c13d-names-b.js。第127回 A班が まとめた 時に 消した）に あった 名前（同じ 物。B の ファイルが as で 読む）─────
+export const C13D_BATTLE_B = { pocket: C13D_BATTLE.pocket, shadow: C13D_BATTLE.shadow };
+export const C13D_TABLE_B = { lake: C13D_TABLE.lake, tower: C13D_TABLE.tower };
+// 戦いの 曲（F班の id）… 中ボスは 第1章の ポケット団の 曲・ボスは 新しい 曲（しるしを うばった 数 … 戦いの pub の stolenSeals 0〜4）
+export const C13D_TRACKS_B = { pocket: C13D_TRACKS.pocket, shadow: C13D_TRACKS.shadow };
+// 戦いの 背景（client/render/c13d-bg.js）… 湖・塔の 中・塔の 上の 円い 部屋
+export const C13D_BG_B = { lake: 'c13d_lake', tower: 'c13d_tower', top: 'c13d_top' };
+export const C13D_LV_B = { ...C13D_LV };
+// 台本の showMon で 出す 魔物の 絵（maps/c13d-names.js の C13D_BOSS_MON と 同じ）… 3人 そろった ポケット団・ほしがりの影・湖へ にげる 影・3人 1人ずつ（第1章の え）
+export const C13D_SHOWMON_B = { pocket: 'c13d_pocket', shadow: 'c13d_shadow', flee: 'c13d_shadow_flee', musa: 'c13d_musa', koji: 'c13d_koji', nyanji: 'c13d_nyanji' };
+// 第2章の 大事な 装備（物語の さいごに 4人の 王が 1人 1つ わたす。data/items-c13d.js）
+export const C13D_BRACELET_B = C13D_BRACELET;

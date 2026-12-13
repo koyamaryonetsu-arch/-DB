@@ -4,28 +4,28 @@
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
-import { MAPS, condOk } from '../maps/index.js?v=1d3f4cc24102';
-import { T } from '../tiles.js?v=1d3f4cc24102';
-import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js?v=1d3f4cc24102';
-import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js?v=1d3f4cc24102';
-import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js?v=1d3f4cc24102';
-import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js?v=1d3f4cc24102';
-import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js?v=1d3f4cc24102';
-import { CH6_OBJECTIVE_TARGETS } from './story-ch6.js?v=1d3f4cc24102';
-import { CH7_OBJECTIVE_TARGETS } from './story-c7.js?v=1d3f4cc24102';
-import { CH8_OBJECTIVE_TARGETS } from './story-c8.js?v=1d3f4cc24102';
-import { CH9_OBJECTIVE_TARGETS } from './story-c9.js?v=1d3f4cc24102';
-import { CH10_OBJECTIVE_TARGETS } from './story-c10.js?v=1d3f4cc24102';
-import { CH11_OBJECTIVE_TARGETS } from './story-c11.js?v=1d3f4cc24102';
-import { CH12_OBJECTIVE_TARGETS } from './story-c12.js?v=1d3f4cc24102';
-import { CH13_OBJECTIVE_TARGETS } from './story-c13.js?v=1d3f4cc24102';
+import { MAPS, condOk } from '../maps/index.js?v=3a1a369b76ce';
+import { T } from '../tiles.js?v=3a1a369b76ce';
+import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js?v=3a1a369b76ce';
+import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js?v=3a1a369b76ce';
+import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js?v=3a1a369b76ce';
+import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js?v=3a1a369b76ce';
+import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js?v=3a1a369b76ce';
+import { CH6_OBJECTIVE_TARGETS } from './story-ch6.js?v=3a1a369b76ce';
+import { CH7_OBJECTIVE_TARGETS } from './story-c7.js?v=3a1a369b76ce';
+import { CH8_OBJECTIVE_TARGETS } from './story-c8.js?v=3a1a369b76ce';
+import { CH9_OBJECTIVE_TARGETS } from './story-c9.js?v=3a1a369b76ce';
+import { CH10_OBJECTIVE_TARGETS } from './story-c10.js?v=3a1a369b76ce';
+import { CH11_OBJECTIVE_TARGETS } from './story-c11.js?v=3a1a369b76ce';
+import { CH12_OBJECTIVE_TARGETS } from './story-c12.js?v=3a1a369b76ce';
+import { CH13_OBJECTIVE_TARGETS } from './story-c13.js?v=3a1a369b76ce';
 // 第125回 A班: 先回りクエスト「朝日のかけら」（第4部 第2章 第2幕。story-c13b.js）
-import { c13bSubQuests } from './story-c13b.js?v=1d3f4cc24102';
+import { c13bSubQuests } from './story-c13b.js?v=3a1a369b76ce';
 // 第126回 A班: 先回りクエスト「金のくつ」（第4部 第2章 第3幕。story-c13c.js）
-import { c13cSubQuests } from './story-c13c.js?v=1d3f4cc24102';
-import { labSubQuests } from './sidequests.js?v=1d3f4cc24102';
+import { c13cSubQuests } from './story-c13c.js?v=3a1a369b76ce';
+import { labSubQuests } from './sidequests.js?v=3a1a369b76ce';
 // 第50回 N4: 困っている人（クエストの 画面で えらんだ 人に しるし）
-import { askPinQuest } from './subquest-hints.js?v=1d3f4cc24102';
+import { askPinQuest } from './subquest-hints.js?v=3a1a369b76ce';
 
 export const OBJECTIVE_TARGETS = {
   'ホシミばあちゃんの家（村の南東）へ行こう': [{ npc: 'elder' }],

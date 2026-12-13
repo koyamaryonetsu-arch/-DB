@@ -71,7 +71,6 @@ export const LAKE_ROWS13D = (() => {
   fill(g, 26, 42, 29, 43, 'F');
   const V = VALLEY_BLOCK13D;
   fill(g, V.x0, V.y0, V.x1, V.y1, 'v');
-  put(g, [[8, 45], [15, 46], [40, 45], [47, 46], [22, 47], [34, 44]], 'R');
   // 木・花・岩（岸の かざり。道は ふさがない）
   put(g, [[4, 4], [9, 3], [14, 5], [40, 4], [46, 3], [51, 6], [3, 18], [52, 20], [3, 33], [52, 34], [6, 40], [49, 40]], 'T');
   put(g, [[20, 4], [34, 6], [8, 8], [47, 9], [12, 40], [43, 39], [22, 39], [33, 40]], ',');
@@ -137,14 +136,14 @@ export const TOWER_POS13D = [
 ];
 
 // ───── 塔の 上の 円い 部屋（18×16。話し合いの 机。ボス）─────
-// O 円い 部屋の かべ / . ゆか / r じゅうたん / Y 話し合いの 机 / x 窓（湖が 見える）/ c 宝箱 / > 下への 階段
+// O 円い 部屋の かべ / . ゆか / r じゅうたん / Y y Z z 話し合いの 机（2×2。左上・右上・左下・右下）/ x 窓（湖が 見える）/ c 宝箱 / > 下への 階段
 export const TOP13D = { w: 18, h: 16 };
 const ROUND = { cx: 8.5, cy: 7.5, rx: 7.6, ry: 7.6 };
 export const TOP_ROWS13D = (() => {
   const { w: W, h: H } = TOP13D;
   const g = grid(W, H, 'O');
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (((x + 0.5 - ROUND.cx) / ROUND.rx) ** 2 + ((y + 0.5 - ROUND.cy) / ROUND.ry) ** 2 <= 1) g[y][x] = '.';
-  fill(g, 8, 6, 9, 7, 'Y');
+  put(g, [[8, 6]], 'Y'); put(g, [[9, 6]], 'y'); put(g, [[8, 7]], 'Z'); put(g, [[9, 7]], 'z');
   fill(g, 8, 8, 9, 13, 'r');
   put(g, [[8, 14], [9, 14]], '>');
   put(g, [[1, 7], [16, 7], [8, 0], [9, 0]], 'x');
@@ -159,5 +158,5 @@ export const TOP_POS13D = {
   table: { x: 8, y: 6 }, // 話し合いの 机
   kings: [{ x: 6, y: 6 }, { x: 11, y: 6 }, { x: 6, y: 8 }, { x: 11, y: 8 }], // クリアの あとの 4人の 王（水・実り・明かり・風）
 };
-export const TOP_TABLE13D = cellsWith(TOP_ROWS13D, 'Y');
+export const TOP_TABLE13D = ['Y', 'y', 'Z', 'z'].flatMap((ch) => cellsWith(TOP_ROWS13D, ch));
 export const LAKE_BOATS13D = cellsOf([[27, 14], [28, 14], [27, 16], [28, 16]]);

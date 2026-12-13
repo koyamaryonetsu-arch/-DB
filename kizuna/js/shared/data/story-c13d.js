@@ -12,17 +12,17 @@
 //   ・スピカは ゲストの まま（何も しない）。ヒントは ノクト
 import {
   C13D, C13D_NEED, C13D_ACT0, C13D_TRACKS, C13D_BATTLE, C13D_BOSS_ART, C13D_ACT_TITLE, C13_END_TITLE, C13D_GO_OBJ, C13D_END_OBJ, C13D_BRACELET,
-} from '../maps/c13d-flags.js?v=1d3f4cc24102';
+} from '../maps/c13d-flags.js?v=3a1a369b76ce';
 import {
   C13D_MAP, C13D_MARK, C13D_KINGS, C13D_GANG, C13D_GANG_NAMES, C13D_GANG_ART, C13D_BOSS_MON, C13D_CAPITAL, C13D_BOSS_SHORT,
-} from '../maps/c13d-names.js?v=1d3f4cc24102';
-import { CAPITAL_SOUTH13D, LAKE_POS13D, TOWER_POS13D, TOP_POS13D } from '../maps/c13d-rows.js?v=1d3f4cc24102';
-import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=1d3f4cc24102';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=1d3f4cc24102';
-import { MONSTERS } from './monsters.js?v=1d3f4cc24102';
-import { ITEMS } from './items.js?v=1d3f4cc24102';
-import { addItem, ownsItem } from '../stats.js?v=1d3f4cc24102';
-import { mergeBossHints } from './boss-hints.js?v=1d3f4cc24102';
+} from '../maps/c13d-names.js?v=3a1a369b76ce';
+import { CAPITAL_SOUTH13D, LAKE_POS13D, TOWER_POS13D, TOP_POS13D } from '../maps/c13d-rows.js?v=3a1a369b76ce';
+import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=3a1a369b76ce';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=3a1a369b76ce';
+import { MONSTERS } from './monsters.js?v=3a1a369b76ce';
+import { ITEMS } from './items.js?v=3a1a369b76ce';
+import { addItem, ownsItem } from '../stats.js?v=3a1a369b76ce';
+import { mergeBossHints } from './boss-hints.js?v=3a1a369b76ce';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -189,7 +189,8 @@ function pocketScene(first) {
     ['battle', C13D_BATTLE.pocket],
     ['showMon', null],
     ['bgm', null],
-    ...N('ポケット団は、その場に、\nへなへなと、座りこんだ。'),
+    ...showMon(C13D_BOSS_MON.pocket),
+    ...N('白いハンカチを、ふったまま…\nポケット団は、ぺたんと、座りこんでいる。'),
     ...S(KO, '道具を、全部、使ったのに…。'),
     ...S(NY, 'しるしって、そんなに、\n大事な物だったのかニャ？'),
     ...S(SP, 'うん。四つの国が、分け合うって、\n約束した、しるしなの。'),
@@ -198,6 +199,7 @@ function pocketScene(first) {
     ...S(MU, '…分け合う、か。\n悪くないわね。'),
     ...S(KO, 'おれたち、島で、\n王様の話し合いを、見ていこうかな。'),
     ...S(NY, 'にげないニャ。\nたまには、見物するニャ。'),
+    ['showMon', null],
     ['flag', C13D.pocket], ['sync'],
     ...S(NO, '実りの台は、この奥だ。\n先を、急ごう。'),
     objStep(),
@@ -256,11 +258,13 @@ function councilScene(first) {
     ['battle', C13D_BATTLE.shadow],
     ['showMon', null],
     ['bgm', null],
-    ...N('影は、ぐらりと、ゆれて…\nしるしから、手を、離した。'),
-    ...S(SH, 'まだ…足りない…。\nもっと…もっと、ほしい…。'),
-    ['sfx', 'wind'],
     ['remove', 'sh'],
-    ...N('影は、窓から、するりと、抜け出し…\n湖の、南へ、飛んでいった！'),
+    ...N('落ちた、しるしを、拾い上げた。\n…四つとも、ぶじだ。'),
+    ...showMon(C13D_BOSS_MON.flee),
+    ['sfx', 'wind'],
+    ...S(SH, 'まだ…足りない…。\nもっと…もっと、ほしい…。'),
+    ...N('窓の外。湖の上を、影が、\n南へ、すべっていく…！'),
+    ['showMon', null],
     ...S(KZ, '南じゃ！\n湖の、南の岸の方へ！'),
     ...S(NO, '追いかけよう！'),
     ...KING_KEYS.map((k) => ['remove', `kt_${k}`]),
