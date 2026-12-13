@@ -11,7 +11,7 @@ import { befriendFullSteps, rosterIsFull } from './farewell.js';
 import { depositMonster, storeText } from './storage.js';
 import { tavernInfo, ensureStorage } from './party.js';
 import { MONSTERS } from '../data/monsters.js';
-import { shareBefriend } from './recruit-share.js';
+import { shareBefriend, dropBefriendWait } from './recruit-share.js';
 import { openService } from './services.js';
 import { isNightFor, advanceClock, fracFor } from './clock.js';
 import { grantWagon, wagonChars, wagonHere } from './wagon.js';
@@ -399,6 +399,8 @@ export class ScriptRun {
           const off = s.befriendOffer;
           if (!off || off.id !== a[0]) break;
           s.befriendOffer = null;
+          // 第131回 M: まっていた 魔物（家族の 冒険で 酒場が いっぱいだった）は、えらび おわったので けす（world/recruit-share.js）
+          if (off.wait) dropBefriendWait(s.char, off.wait);
           if (a[1] === false) break;
           // 仲間が いっぱいの ときは a[2] の 仲間と さよならしてから（world/farewell.js）
           if (a[2]) this.say(sayFarewell(w, s, a[2]));
@@ -421,7 +423,7 @@ export class ScriptRun {
           // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
           const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
           if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
-          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいで、\n${sh.spName}は入れなかった…`);
+          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいなので、\n${sh.spName}をどうするか、後で選んでもらおう。`);
           w.sendSelf(s);
           break;
         }
