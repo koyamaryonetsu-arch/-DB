@@ -1,0 +1,38 @@
+// 第131回 R131U: 戦いの 技の 一覧（呪文・特技）を スマホで 8こ 見えるように（docs/plan-r118-trim.md の「R131U の 実装メモ」）
+//   ・技の 一覧を 開いて いる 間は #battle に b-skl の しるし（CSS は ui/r131-css.js。たてむきの スマホ だけ かわる）
+//   ・一覧の 上の 札・説明の まどが 出た あとで、カーソルの 技が 見えて いなければ 見える 所まで スクロール
+//     （前は 札・説明が 出る 前の 高さで スクロールして いたので、開いた 時に カーソルが 下に かくれる ことが あった）
+import './ui/r131-css.js';
+import { markProgScroll } from './ui/dom.js';
+
+export const SKILL_LIST_CLASS = 'b-skl';
+
+// abilityMenu の さいごに よぶ。view・start … showMenu に わたした 物（前の 見え方に もどす。行の 高さが かわった ので もう一度）
+export function skillListShown(scene, view = null, start = -1) {
+  scene.root?.classList?.add(SKILL_LIST_CLASS);
+  const m = scene.menu;
+  const li = m?.root?.children?.[m.idx];
+  if (!li?.getBoundingClientRect || !m.root.getBoundingClientRect) return;
+  const br = m.root.getBoundingClientRect();
+  // 前の 見え方（えらんだ 行が 上から 何ピクセル）に もどす（battle.js の restoreScroll と 同じ。今の 高さで）
+  if (start >= 0 && view && Number.isFinite(view.off)) {
+    markProgScroll();
+    m.root.scrollTop = Math.max(0, m.root.scrollTop + li.getBoundingClientRect().top - br.top - view.off);
+  }
+  const r = li.getBoundingClientRect();
+  if (r.top >= br.top - 1 && r.bottom <= br.bottom + 1) return;
+  // 見えて いない 時: カーソルの 行を 上の ほうに（すぐ 上が 見出し〈呪文・技〉なら 見出しから）。下の 技も 見える
+  const prev = li.previousElementSibling;
+  const head = prev && String(prev.className || '').split(/\s+/).includes('hdr') ? prev : li;
+  const top = head.getBoundingClientRect().top;
+  markProgScroll();
+  m.root.scrollTop = Math.max(0, m.root.scrollTop + top - br.top - 2);
+  // 行が まどより 高い など で まだ 見えない 時は ふつうの スクロール
+  const r2 = li.getBoundingClientRect();
+  if (r2.top < br.top - 1 || r2.bottom > br.bottom + 1) m.scrollToSel();
+}
+
+// closeMenus で よぶ（ほかの まど・相手を えらぶ 所では しるしを 外す）
+export function skillListHidden(scene) {
+  scene.root?.classList?.remove(SKILL_LIST_CLASS);
+}
