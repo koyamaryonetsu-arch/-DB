@@ -14,8 +14,8 @@
 //   新しい 素材 1つ: 魔女のほうきの柄（c13c_broom。鍛冶屋の 効果の わく … 武器 風の力 ／ 防具 すばやさ。1こ で 入れられる・値 +1）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c13c_
-import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from './items-c13b.js?v=682d3e6fe0bd';
-import { C13C_BOOTS_B } from '../maps/c13c-flags.js?v=682d3e6fe0bd';
+import { C13B_TOWN_ARMS, C13B_TOWN_TOOLS } from './items-c13b.js?v=c8883bda6228';
+import { C13C_BOOTS_B } from '../maps/c13c-flags.js?v=c8883bda6228';
 
 // ───── 風車の都 ウィンデルの 店（ランク 17 の まま。ランプールと 同じ ならび）─────
 export const C13C_TOWN_ARMS = [...C13B_TOWN_ARMS];

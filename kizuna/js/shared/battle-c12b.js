@@ -18,14 +18,14 @@
 // ・オート: 声が うばわれて いる 間は、だれでも（完全オートの 人・自動の 仲間も）1体を ねらう 技を 首かざりに むける（c12bPlan）。
 //   知って いる 人は 前ぶれの 間も 首かざりを ねらう。うつぼは HP の わりあいが 多い 方から（同じ くらいに へらす）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=682d3e6fe0bd';
-import { ABILITIES } from './data/abilities.js?v=682d3e6fe0bd';
+import { MONSTERS } from './data/monsters.js?v=c8883bda6228';
+import { ABILITIES } from './data/abilities.js?v=c8883bda6228';
 import {
   C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK, NURURI_NAME, NYURURI_NAME, UZURA_NAME, NECK_NAME, UZURA_BIG_ACTIONS,
-} from './data/monsters-c12b.js?v=682d3e6fe0bd';
-import { STEAL, GLOW } from './data/abilities-c12b.js?v=682d3e6fe0bd';
-import { pickPeople } from './battle-c9a.js?v=682d3e6fe0bd';
-import { peopleOf10 } from './battle-c10a.js?v=682d3e6fe0bd';
+} from './data/monsters-c12b.js?v=c8883bda6228';
+import { STEAL, GLOW } from './data/abilities-c12b.js?v=c8883bda6228';
+import { pickPeople } from './battle-c9a.js?v=c8883bda6228';
+import { peopleOf10 } from './battle-c10a.js?v=c8883bda6228';
 
 export { STEAL, GLOW };
 

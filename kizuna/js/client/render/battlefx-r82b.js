@@ -18,7 +18,7 @@
 //  r82b_kyodai   金色の 光の 柱と、大きく なる 人かげの わく（金色の玉・きょだい化）
 //  r82b_cloud    くろい 雲が わいて、ゴロゴロ いなずま（かみなり雲よ来い）
 // ・どれも 2.2びょう いないで おわる。あたる じかんは R82B_HIT（battle.js の HIT_DELAY に まぜる）
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=682d3e6fe0bd';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=c8883bda6228';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 

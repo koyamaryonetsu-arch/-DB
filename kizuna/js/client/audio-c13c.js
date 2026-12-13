@@ -18,8 +18,8 @@
 // ・c13_wind_back … 風が もどる 場面（ト長調 84。くり返さない。村の 風車が 回り出す。あたたかい。さいごは 高い ソ）
 //
 // メロディは 手で 書く。ベース・きざみ・和音・アルペジオは audio-c9a.js と 同じ 小さな 道具（C9A_TOOLS）で 作る
-import { C9A_TOOLS } from './audio-c9a.js?v=682d3e6fe0bd';
-import { SEA_MOTIF } from './audio-c12a.js?v=682d3e6fe0bd';
+import { C9A_TOOLS } from './audio-c9a.js?v=c8883bda6228';
+import { SEA_MOTIF } from './audio-c12a.js?v=c8883bda6228';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

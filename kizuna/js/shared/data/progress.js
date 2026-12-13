@@ -1,23 +1,23 @@
 // ストーリーの すすみぐあい（フラグ）から「今の目標」を きめる
 // 古い 版の セーブで 目標の 文が 今と ちがう ときに、正しい 文に なおす ため（world.js の normalizeChar）
-import { CH1_CLEAR_OBJECTIVE } from './story.js?v=682d3e6fe0bd';
-import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=682d3e6fe0bd';
-import { OBJECTIVE_TARGETS } from './quest-targets.js?v=682d3e6fe0bd';
-import { OBJECTIVE_TALK } from './party-talk.js?v=682d3e6fe0bd';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=682d3e6fe0bd';
-import { CH3_PROGRESS } from './story-ch3.js?v=682d3e6fe0bd';
-import { CH4_PROGRESS } from './story-ch4.js?v=682d3e6fe0bd';
-import { CH5_PROGRESS } from './story-ch5.js?v=682d3e6fe0bd';
-import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=682d3e6fe0bd';
-import { CH7_PROGRESS } from './story-c7.js?v=682d3e6fe0bd';
-import { CH8_PROGRESS } from './story-c8.js?v=682d3e6fe0bd';
-import { CH9_PROGRESS } from './story-c9.js?v=682d3e6fe0bd';
-import { CH10_PROGRESS } from './story-c10.js?v=682d3e6fe0bd';
-import { CH11_PROGRESS } from './story-c11.js?v=682d3e6fe0bd';
-import { CH12_PROGRESS } from './story-c12.js?v=682d3e6fe0bd';
-import { CH13_PROGRESS } from './story-c13.js?v=682d3e6fe0bd';
+import { CH1_CLEAR_OBJECTIVE } from './story.js?v=c8883bda6228';
+import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=c8883bda6228';
+import { OBJECTIVE_TARGETS } from './quest-targets.js?v=c8883bda6228';
+import { OBJECTIVE_TALK } from './party-talk.js?v=c8883bda6228';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=c8883bda6228';
+import { CH3_PROGRESS } from './story-ch3.js?v=c8883bda6228';
+import { CH4_PROGRESS } from './story-ch4.js?v=c8883bda6228';
+import { CH5_PROGRESS } from './story-ch5.js?v=c8883bda6228';
+import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=c8883bda6228';
+import { CH7_PROGRESS } from './story-c7.js?v=c8883bda6228';
+import { CH8_PROGRESS } from './story-c8.js?v=c8883bda6228';
+import { CH9_PROGRESS } from './story-c9.js?v=c8883bda6228';
+import { CH10_PROGRESS } from './story-c10.js?v=c8883bda6228';
+import { CH11_PROGRESS } from './story-c11.js?v=c8883bda6228';
+import { CH12_PROGRESS } from './story-c12.js?v=c8883bda6228';
+import { CH13_PROGRESS } from './story-c13.js?v=c8883bda6228';
 // 第125回 A班: 国が ふえた 時の 前の 国の 目標の 文（data/c13-kingdoms.js）
-import { kingdomsStaleObjective } from './c13-kingdoms.js?v=682d3e6fe0bd';
+import { kingdomsStaleObjective } from './c13-kingdoms.js?v=c8883bda6228';
 
 // ストーリーの じゅんばん。うしろから 見て、さいしょに 当てはまった ものが 今の 目標
 const PROGRESS = [

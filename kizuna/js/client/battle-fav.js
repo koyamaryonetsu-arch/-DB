@@ -2,16 +2,17 @@
 //   「…並び替えはできるように。戦闘中にも並び替えできるように。」。docs/plan-r114-skills-kanji.md の「R10の 実装メモ」）
 //   ・★お気に入りの 一覧は「呪文」「技」の 2つの まとまり（見出し つき）。呪文・特技 どちらの コマンドから 開いても 両方 出る
 //     （はじめの カーソルは 開いた ほうの まとまりの 先頭。前に 使った 技が あれば その 技〈battle-cursor.js〉）
-//   ・並び替え: 「並び替え」の 札（タッチ・クリック）か、Y・長おしの まどの「並び替え」で 入る。
+//   ・並び替え: Y・長おしの まどの「並び替え」で 入る（第131回 R131U: 札の ならびの「並び替え」は やめた。札は R10 より 前と 同じ）。
 //     十字キー（▲▼◀▶）で 同じ まとまりの 中を 動かして、A（決定・「置く」）で 置く・B（「やめる」）で 元に もどる。
 //     置いた 並びは サーバーに おくって 記録（menu の favorite・op: 'order'。メニューの お気に入りと 同じ）
 //   ・並び替えの 間も 技を 選ぶ 間（コマンドの まどが 出た まま）。ウェイトの 止まり方は 今の まま（家族の 戦いは 止まらない）
-//   ・L2・R2・O キー（使わない の 切りかえ）・L・R（タブ）は 並び替えの 間は 何も しない（ぶつからない）
-import { el } from './ui/dom.js?v=682d3e6fe0bd';
-import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=682d3e6fe0bd';
-import { SKILL_TABS } from '../shared/skill-tabs.js?v=682d3e6fe0bd';
-import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=682d3e6fe0bd';
-import { FAV_SORT_LABEL } from './ui/r120-css.js?v=682d3e6fe0bd';
+//   ・L2・R2・O キー（使わない の 切りかえ）は 並び替えの 間は 何も しない（ぶつからない）。
+//     L・R（タブ）・札の タップは 今までどおり ほかの技へ（第131回 R131U。並び替えは やめる ＝ 元に もどる）
+import { el } from './ui/dom.js?v=c8883bda6228';
+import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=c8883bda6228';
+import { SKILL_TABS } from '../shared/skill-tabs.js?v=c8883bda6228';
+import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=c8883bda6228';
+import { FAV_SORT_LABEL } from './ui/r120-css.js?v=c8883bda6228';
 
 const same = (x, y) => x.length === y.length && x.every((id) => y.includes(id));
 
@@ -94,19 +95,19 @@ function sendOrder(scene, a, full) {
   scene.game.net.send({ t: 'menu', action: 'favorite', who, op: 'order', ids: full });
 }
 
-// abilityMenu の あとに よぶ（★お気に入りの 時だけ）。並び替えの 札・並び替えの 間の ボタン
+// abilityMenu の あとに よぶ（★お気に入りの 時だけ）。並び替えの 間の ボタン
+// 第131回 R131U（家族の 声 2026-12-13「お気に入りから、他の技に移行するのは、今まで通りにして。わざわざボタン変えるのややこしい」）:
+//   ・札の ならびは R10 より 前と 同じ［←］［★お気に入り］［ほかの技 ▶］（「並び替え」の 札は 出さない。並び替えの 間も 札は かわらない）
+//   ・並び替えに 入るのは 長おし・Y の まどの「並び替え」（2ばんめ。いちばん 上は 前と 同じ「お気に入りに入れる／はずす」）
+//   ・並び替えの ボタン（やめる・▲▼◀▶・置く）は 説明の まどの 中
+//   ・並び替えの 間も L・R（Q・E）・札の タップで 今までどおり ほかの技へ（並び替えは やめる ＝ 元に もどる）
 export function favBattleHooks(scene, { a, ids, page, cur }) {
   const m = scene.menu;
   if (!m || cur.id !== 'fav') return;
-  let bar = scene.cmdEl.querySelector?.('.b-tabs') || [...(scene.cmdEl.children || [])].find((k) => k.classList?.contains('b-tabs'));
-  if (!bar) {
-    bar = el('div', { class: 'b-tabs', role: 'tablist' });
-    scene.cmdEl.insertBefore(bar, m.pageWrap || m.root);
-    scene.cmdEl.classList.add('has-tabs');
-  }
   const grab = scene.favGrab;
+  if (!grab) return;
   const btn = (text, cls, fn, aria = null) => el('button', {
-    class: `btn bt ${cls}`,
+    class: `btn ${cls}`,
     text,
     ...(aria ? { 'aria-label': aria } : {}),
     onclick: (e) => {
@@ -114,11 +115,6 @@ export function favBattleHooks(scene, { a, ids, page, cur }) {
       fn();
     },
   });
-  if (!grab) {
-    // 「並び替え」の 札（タッチ・クリック）。カーソルの 技を つかむ
-    bar.append(btn(FAV_SORT_LABEL, 'bt-sort', () => favSortStart(scene, a, ids, page, m.current?.value)));
-    return;
-  }
   const redo = () => scene.abilityMenu(ids, page, { value: grab.ids[grab.pos], tab: 'fav', off: scene.selOffset() });
   const end = (ok) => {
     scene.favGrab = null;
@@ -141,10 +137,8 @@ export function favBattleHooks(scene, { a, ids, page, cur }) {
     scene.game.audio.sfx('cursor');
     redo();
   };
-  // 札の 所は 並び替えの ボタンに（やめる・▲▼◀▶・置く）
-  bar.innerHTML = '';
-  bar.classList.add('fav-sorting');
-  bar.append(
+  // 説明の まどの 中の 並び替えの ボタン（やめる・▲▼◀▶・置く）。札の ならびは そのまま
+  const bar = () => el('div', { class: 'fav-sortbar' },
     btn('やめる', 'bt-stop', () => end(false)),
     el('span', { class: 'bt-slabel', text: `${FAV_SORT_LABEL}中` }),
     btn('▲', 'bt-up', () => move('up'), '上へ'),
@@ -153,13 +147,18 @@ export function favBattleHooks(scene, { a, ids, page, cur }) {
     btn('▶', 'bt-right', () => move('right'), '右へ'),
     btn('置く', 'bt-put', () => end(true), 'ここに置く'),
   );
-  // ボタン: 十字キーで 動かす・A で 置く・B で やめる（ほかの ボタンは 何も しない）
+  // ボタン: 十字キーで 動かす・A で 置く・B で やめる・L・R は 今までどおり となりの タブへ（並び替えは やめる）。ほかの ボタンは 何も しない
   const nav0 = m.nav.bind(m);
+  const lr0 = m.onLR;
+  m.onLR = lr0 ? (d) => {
+    scene.favGrab = null;
+    lr0(d);
+  } : null;
   m.nav = (act, rep) => {
     if (['up', 'down', 'left', 'right'].includes(act)) return move(act);
     if (act === 'a') return end(true);
     if (act === 'b') return end(false);
-    if (act === 'pup' || act === 'pdown') return nav0(act, rep);
+    if (act === 'pup' || act === 'pdown' || act === 'l' || act === 'r') return nav0(act, rep);
     return undefined;
   };
   // タップ: 同じ まとまりの 技 → そこと 入れかえ・つかんで いる 技 → 置く
@@ -179,15 +178,18 @@ export function favBattleHooks(scene, { a, ids, page, cur }) {
     scene.game.audio.sfx('cursor');
     redo();
   };
-  m.onLR = null;
   m.onWide = null;
   m.onToggle = null;
   m.onLong = null;
   m.onSide = null;
   const touch = scene.touchUi();
-  const hint = () => scene.info(touch
-    ? '▲▼◀▶で動かして「置く」。同じまとまりのほかの技をタップすると、そこと入れ替わる。「やめる」で元にもどる。'
-    : '十字キーで動かして、決定で置く。Bでやめる（元にもどる）。呪文・技は、それぞれのまとまりの中で並び替える。');
+  const hint = () => {
+    scene.info(touch
+      ? '▲▼◀▶で動かして「置く」。同じまとまりのほかの技をタップすると、そこと入れ替わる。「やめる」で元にもどる。'
+      : '十字キーで動かして、決定で置く。Bでやめる（元にもどる）。呪文・技は、それぞれのまとまりの中で並び替える。');
+    scene.infoEl?.prepend(bar());
+    scene.infoEl?.classList?.add('fav-sortinfo');
+  };
   m.onMove = () => hint();
   hint();
 }
