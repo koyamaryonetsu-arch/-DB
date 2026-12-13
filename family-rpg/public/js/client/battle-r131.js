@@ -13,6 +13,7 @@ export function skillListShown(scene, view = null, start = -1) {
   const m = scene.menu;
   const li = m?.root?.children?.[m.idx];
   if (!li?.getBoundingClientRect || !m.root.getBoundingClientRect) return;
+  watchSize(scene, m);
   const br = m.root.getBoundingClientRect();
   // 前の 見え方（えらんだ 行が 上から 何ピクセル）に もどす（battle.js の restoreScroll と 同じ。今の 高さで）
   if (start >= 0 && view && Number.isFinite(view.off)) {
@@ -32,7 +33,29 @@ export function skillListShown(scene, view = null, start = -1) {
   if (r2.top < br.top - 1 || r2.bottom > br.bottom + 1) m.scrollToSel();
 }
 
+// 一覧の 高さが あとから かわった（上の つよさの まどに「毒」の 行が 出た など）時も、カーソルの 技が 見える ように
+function watchSize(scene, m) {
+  scene.sklRo?.disconnect();
+  scene.sklRo = null;
+  if (typeof ResizeObserver !== 'function') return;
+  const ro = new ResizeObserver(() => {
+    if (scene.menu !== m || !m.root.isConnected) {
+      ro.disconnect();
+      return;
+    }
+    const li = m.root.children[m.idx];
+    if (!li) return;
+    const r = li.getBoundingClientRect();
+    const br = m.root.getBoundingClientRect();
+    if (r.top < br.top - 1 || r.bottom > br.bottom + 1) m.scrollToSel();
+  });
+  ro.observe(m.root);
+  scene.sklRo = ro;
+}
+
 // closeMenus で よぶ（ほかの まど・相手を えらぶ 所では しるしを 外す）
 export function skillListHidden(scene) {
   scene.root?.classList?.remove(SKILL_LIST_CLASS);
+  scene.sklRo?.disconnect();
+  scene.sklRo = null;
 }

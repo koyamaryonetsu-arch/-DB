@@ -8,7 +8,7 @@
 //   PC・よこむきの スマホは かわらない（たてむきの メディアの 中だけ）
 
 const CSS = `
-.b-info .fav-sortbar { display: flex; align-items: center; gap: 0.25em; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.15em; }
+.b-info .fav-sortbar { display: flex; align-items: center; gap: 0.25em; flex-wrap: wrap; scrollbar-width: none; margin-bottom: 0.15em; }
 .b-info .fav-sortbar::-webkit-scrollbar { display: none; }
 .b-info .fav-sortbar .btn { flex: none; font-size: 0.95em; padding: 0.08em 0.55em; min-height: 0; min-width: 2.2em; border-width: 1px; line-height: 1.35; }
 .b-info .fav-sortbar .btn.bt-put { color: var(--accent); border-color: var(--accent); font-weight: bold; }
@@ -22,6 +22,7 @@ const CSS = `
   }
   body.touch #battle.b-skl .b-info.hasfav .hsoon-ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.touch #battle.b-skl .b-info.hasfav .hsoon-ln ~ .ln { -webkit-line-clamp: 1; line-clamp: 1; }
+  body.touch #battle.b-skl .b-info.fav-sortinfo .fav-sortbar { flex-wrap: nowrap; overflow-x: auto; }
   body.touch #battle.b-skl .b-info.fav-sortinfo .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.touch #battle.b-skl .b-cmd .menu { row-gap: 0.2em; }
   body.touch #battle.b-skl .b-cmd .menu .item { min-height: calc(var(--bcmd-h) * 0.94); font-size: var(--bcmd-fs); padding-top: 0.05em; padding-bottom: 0.05em; }
