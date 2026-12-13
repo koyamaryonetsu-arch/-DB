@@ -1,11 +1,11 @@
 // 第4部 第2章 第4幕「四つの王の約束」の てきの くみあわせ（B: 戦い。encounters.js で まぜる）
-// 出現表の 名前は A（マップ）との 約束（docs/plan-part4.md の 14-1・14-3。名前は B の かりの 置き場 data/c13d-names-b.js。
-//   A班が maps/c13d-flags.js に うつしたら、import の 行だけ かえる）
+// 出現表の 名前は A（マップ）との 約束（docs/plan-part4.md の 14-1・14-3。名前は A班の maps/c13d-flags.js。
+//   B の かりの 置き場〈data/c13d-names-b.js〉は 第127回 A班が うつして 消した）
 //   t13d_lake  … 大陸の まんなかの 湖（船・岸・島の まわり。Lv144〜145）
 //   t13d_tower … 島の 四つ角の 塔（1〜3階。Lv145〜146）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
 import { C13D_TRIO, C13D_SHADOW } from './monsters-c13d.js';
-import { C13D_BATTLE_B as C13D_BATTLE, C13D_TABLE_B as C13D_TABLE, C13D_TRACKS_B as C13D_TRACKS, C13D_BG_B as C13D_BG } from './c13d-names-b.js';
+import { C13D_BATTLE_B as C13D_BATTLE, C13D_TABLE_B as C13D_TABLE, C13D_TRACKS_B as C13D_TRACKS, C13D_BG_B as C13D_BG } from '../maps/c13d-flags.js';
 // 負けた 時の ヒントの 文（boss-hints-c13d.js が mergeBossHints を よぶ）
 import './boss-hints-c13d.js';
 

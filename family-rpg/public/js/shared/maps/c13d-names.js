@@ -56,7 +56,7 @@ export const C13D_GANG_NAMES = { boss: 'ムーサ', mate: 'コージ', cat: 'ニ
 export const C13D_GANG_ART = { boss: 'c12a_musa', mate: 'c12a_koji', cat: 'c12a_nyanji' };
 
 // 台本の showMon で 出す 魔物の id（B班の 物が ある 時だけ 出す。B班と 合わせる）
-export const C13D_BOSS_MON = { pocket: 'c13d_pocket', shadow: 'c13d_shadow' };
+export const C13D_BOSS_MON = { pocket: 'c13d_pocket', shadow: 'c13d_shadow', flee: 'c13d_shadow_flee' }; // 3人 そろった ポケット団・影・湖へ にげる 影
 
 // ───── 約束の しるし（第1章・第2章 第1〜3幕の だいじな 物。台に のせても なくならない）─────
 export const C13D_SIGN_ITEMS = { water: 'promise_water', food: 'promise_food', light: 'promise_light', wind: 'promise_wind' };

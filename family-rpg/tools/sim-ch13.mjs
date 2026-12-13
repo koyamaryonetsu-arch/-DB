@@ -29,8 +29,8 @@ const { c13bState, knowTarget: knowTarget13b, chargeWarn, swarmOn, dawnReady, bo
 // 第4部 第2章 第3幕 B班: 空とぶ猿の兵たち・西の魔女 ウエスティア（名前は maps/c13c-flags.js。第126回 A班が flags に うつした。import の 行だけ かえる）
 const { C13C_BATTLE_B: C13C_BATTLE } = await import('../public/js/shared/maps/c13c-flags.js');
 const { c13cState, knowTarget: knowTarget13c, grabWarn, spinWarn, bootsReady, monkeysOf, witchOf, BOOTS, BOOTS_PREP } = await import('../public/js/shared/battle-c13c.js');
-// 第4部 第2章 第4幕 B班: ポケット団 さいごの 挑戦・ほしがりの影（名前は B の かりの 置き場 data/c13d-names-b.js。A班が flags に うつしたら import の 行だけ かえる）
-const { C13D_BATTLE_B: C13D_BATTLE } = await import('../public/js/shared/data/c13d-names-b.js');
+// 第4部 第2章 第4幕 B班: ポケット団 さいごの 挑戦・ほしがりの影（名前は A班の maps/c13d-flags.js。B の かりの 置き場は 第127回 A班が うつして 消した）
+const { C13D_BATTLE_B: C13D_BATTLE } = await import('../public/js/shared/maps/c13d-flags.js');
 const { c13dState, knowTarget: knowTarget13d, toolWarn, trioOf: trioOf13d, shadowOf } = await import('../public/js/shared/battle-c13d.js');
 
 // 決まった 戦いの id

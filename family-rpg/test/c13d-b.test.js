@@ -21,7 +21,7 @@ import { REGION_NAMES, isShopItem, rareWhereText, starsOf, traitText } from '../
 import { itemSources, sourceText } from '../public/js/shared/item-sources.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { mechBoss } from '../public/js/shared/ai.js';
-import { C13D_BATTLE_B, C13D_TABLE_B, C13D_BG_B, C13D_TRACKS_B, C13D_LV_B, C13D_SHOWMON_B, C13D_BRACELET_B } from '../public/js/shared/data/c13d-names-b.js';
+import { C13D_BATTLE_B, C13D_TABLE_B, C13D_BG_B, C13D_TRACKS_B, C13D_LV_B, C13D_SHOWMON_B, C13D_BRACELET_B } from '../public/js/shared/maps/c13d-flags.js';
 import {
   MONSTERS_C13D, C13D_MINIONS, C13D_RECOLOR_BASE, C13D_RECOLOR_SCALE, C13D_MAT_DROPS, C13D_TRIO, C13D_MUSA, C13D_NYANJI, C13D_SHADOW, C13D_SHADOW_FLEE,
   C13D_MEDAL, C13D_SEALS, C13D_TOOL_KINDS, SHADOW_NAME, POCKET_NAME,
@@ -575,7 +575,7 @@ test('負けた 時の ヒント: ノクト・3だん・40字 くらいまで（
 
 // ───────────── もとの 作品の 言葉 ─────────────
 test('もとの 作品・人物の 名前は 使わない（もじり）・カイは 出さない', () => {
-  const files = ['shared/data/monsters-c13d.js', 'shared/data/abilities-c13d.js', 'shared/battle-c13d.js', 'shared/data/boss-hints-c13d.js', 'client/battle-c13d.js', 'shared/data/items-c13d.js', 'shared/data/companions-c13d.js', 'shared/data/encounters-c13d.js', 'shared/data/c13d-names-b.js'];
+  const files = ['shared/data/monsters-c13d.js', 'shared/data/abilities-c13d.js', 'shared/battle-c13d.js', 'shared/data/boss-hints-c13d.js', 'client/battle-c13d.js', 'shared/data/items-c13d.js', 'shared/data/companions-c13d.js', 'shared/data/encounters-c13d.js', 'shared/maps/c13d-flags.js'];
   const src = files.map((f) => readFileSync(new URL(`../public/js/${f}`, import.meta.url), 'utf8')).join('\n');
   const strings = [...src.matchAll(/'([^'\n]*)'|`([^`\n]*)`/g)].map((m) => m[1] ?? m[2]).join('\n');
   for (const w of ['ロケット団', 'ムサシ', 'コジロウ', 'ニャース', 'ポケモン', 'グリンチ', 'ドラキュラ', 'オズ', 'カイ「', 'カイは']) assert.ok(!strings.includes(w), w);
@@ -640,7 +640,7 @@ test('pub: ポケット団・ほしがりの影の しるし（がめんへ）�
 
 // ───────────── 文字 ─────────────
 test('文字: この 幕の B班の ファイルは まぜ書き・むずかしすぎる 漢字・スペース・ひらがなのまま が 0', () => {
-  const files = ['public/js/shared/data/c13d-names-b.js', 'public/js/shared/data/monsters-c13d.js', 'public/js/shared/data/abilities-c13d.js', 'public/js/shared/data/encounters-c13d.js', 'public/js/shared/data/companions-c13d.js', 'public/js/shared/data/items-c13d.js', 'public/js/shared/data/boss-hints-c13d.js', 'public/js/shared/battle-c13d.js', 'public/js/client/battle-c13d.js'];
+  const files = ['public/js/shared/maps/c13d-flags.js', 'public/js/shared/data/monsters-c13d.js', 'public/js/shared/data/abilities-c13d.js', 'public/js/shared/data/encounters-c13d.js', 'public/js/shared/data/companions-c13d.js', 'public/js/shared/data/items-c13d.js', 'public/js/shared/data/boss-hints-c13d.js', 'public/js/shared/battle-c13d.js', 'public/js/client/battle-c13d.js'];
   for (const f of files) {
     const res = checkFile(new URL(`../${f}`, import.meta.url).pathname);
     assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`);
