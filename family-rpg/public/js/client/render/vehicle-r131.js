@@ -64,6 +64,7 @@ export function addR131VehicleArt(ART, kit) {
   addR131SmallCarArt(ART, kit, put);
   addR131WorkCarArt(ART, kit, put);
   addR131MoreArt(ART, kit, put);
+  addR131Part3Art(ART, kit, put);
 }
 
 // ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結・台車の 小さな 車輪・線路） ─────────────
@@ -3119,4 +3120,288 @@ export function addR131MoreArt(ART, kit, put) {
     },
     fx(p, view, f) { const w = view === 'side' ? 52 : 40; for (let i = 0; i < 3; i++) twinkle(p, 6 + i * (w / 3) + ((f + i) % 3) * 2, 44 + (i % 2) * 2, rgba('#fff6c0', 0.8)); },
   }));
+}
+
+// ───────────── 第3だん: のこりの 乗り物（空飛ぶ 物・いす・たのまれごとの 小物・きずな） ─────────────
+export function addR131Part3Art(ART, kit, put) {
+  const { seg, poly, box, rgba, shade, twinkle, wheel } = kit;
+  const G = 50;
+  const bobOf = (f) => [0, -1, -0.5][f];
+
+  // 空飛ぶ本: 大きく 開いた 魔法の 本（ページが めくれる・金の かど・しおりの リボン・光る 文字）
+  {
+    const COV = '#6a3a9a', COVD = '#4a2470', PG = '#fbf6e8', PGD = '#e0d6bc', GD = '#f2c14e';
+    const gOf = (f) => 41 + bobOf(f);
+    put('book', art({
+      sw: 52, fw: 44, frames: 3,
+      rider: (view, f) => seatAt(view === 'side' ? 26 : 22, gOf(f) - 1, 33),
+      paint(p, view, f, layer) {
+        const g = gOf(f), flip = [0, 2, 1][f];
+        if (view === 'side') {
+          if (layer === 'back') { poly(p, [[27, g], [46, g - 9], [47, g - 6], [28, g + 2]], PG); for (let i = 0; i < 3; i++) seg(p, 28, g, 44 - i * 2, g - 12 - i * 2 - flip, rgba('#fbf6e8', 0.9), 1); return; }
+          poly(p, [[5, g - 10], [26, g], [26, g + 3], [4, g - 7]], COV);
+          poly(p, [[6, g - 11], [26, g - 1], [26, g + 1], [6, g - 9]], PG);
+          for (let x = 9; x < 24; x += 3) p.set(x, Math.round(g - 9 + (x - 6) * 0.45), PGD);
+          for (const [x, y] of [[4, g - 8], [25, g + 1]]) p.rect(x, y, 2, 2, GD);
+          box(p, 24, g - 1, 5, 4, COVD, { r: 1 }); p.set(26, g, GD);
+          // しおりの リボン
+          seg(p, 27, g + 3, 29 + [0, 1, -1][f], g + 9, '#e04040', 1.2);
+          return;
+        }
+        const cx = 22;
+        if (layer === 'back') {
+          // 立ち上がった ページ（人の うしろ）
+          for (let i = 0; i < 3; i++) poly(p, [[cx, g - 2], [cx + (i - 1) * 8 + flip, g - 16 - i], [cx + (i - 1) * 8 + 3 + flip, g - 15 - i], [cx + 1, g - 2]], i === 1 ? PG : PGD);
+          return;
+        }
+        poly(p, [[cx - 20, g - 3], [cx, g], [cx + 20, g - 3], [cx + 20, g + 2], [cx, g + 5], [cx - 20, g + 2]], COV);
+        poly(p, [[cx - 19, g - 5], [cx, g - 2], [cx + 19, g - 5], [cx + 19, g - 2], [cx, g + 1], [cx - 19, g - 2]], PG);
+        for (let k = 0; k < 2; k++) for (const s of [-1, 1]) p.hline(Math.round(cx + s * 4), Math.round(cx + s * 16), g - 3 + k - Math.abs(s), PGD);
+        p.vline(cx, g - 2, g + 4, COVD);
+        for (const s of [-1, 1]) p.rect(cx + s * 19 - 1, g, 2, 2, GD);
+        seg(p, cx, g + 5, cx + [0, 1, -1][f], g + 10, '#e04040', 1.2);
+      },
+      fx(p, view, f) {
+        const g = gOf(f), w = view === 'side' ? 52 : 44;
+        // うかぶ 光る 文字（ルーン）
+        for (let i = 0; i < 4; i++) { const x = 6 + i * (w / 4) + ((f + i) % 3), y = g - 14 - ((i * 5 + f * 3) % 12); p.hline(x - 1, x + 1, y, rgba('#c8a0ff', 0.85)); p.vline(x, y - 1, y + 1, rgba('#c8a0ff', 0.85)); }
+        for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2 + f * 0.2; p.set(w / 2 + Math.cos(a) * 12, g + 8 + Math.sin(a) * 2.4, rgba('#b48aff', 0.6)); }
+      },
+      shadow: 1.4,
+    }));
+  }
+
+  // 大きなドローン: 4つの 回る プロペラ（わの ガード）・カメラと 赤い 録画ランプ・光る 線・人は 上に 立つ
+  {
+    const BD = '#2a2a34', WH = '#f4f4f8', LED = '#5ae8ff';
+    const gOf = (f) => 36 + bobOf(f);
+    const rotor = (p, x, y, f, flat) => {
+      p.ellipse(x, y, 7, flat ? 1.6 : 2.4, 'rgba(200,220,240,0.55)');
+      const a = f * 1.2;
+      seg(p, x - Math.cos(a) * 6, y - Math.sin(a) * (flat ? 1 : 1.6), x + Math.cos(a) * 6, y + Math.sin(a) * (flat ? 1 : 1.6), '#3a3a46', 1);
+      p.ellipse(x, y, 1.2, 1, '#5a5a66');
+    };
+    put('drone', art({
+      sw: 56, fw: 56, frames: 3,
+      rider: (view, f) => standAt(28, gOf(f) - 1, 1),
+      paint(p, view, f, layer) {
+        const g = gOf(f), cx = 28;
+        if (layer === 'back') { if (view !== 'side') for (const s of [-1, 1]) { seg(p, cx + s * 6, g + 1, cx + s * 17, g - 3, BD, 1.6); seg(p, cx + s * 17, g - 3, cx + s * 17, g - 5, BD, 1.2); rotor(p, cx + s * 17, g - 6, f, true); } return; }
+        // うで と プロペラ
+        for (const s of [-1, 1]) { seg(p, cx + s * 6, g + 2, cx + s * 22, g, BD, 1.8); p.vline(cx + s * 22, g - 3, g, BD); rotor(p, cx + s * 22, g - 4, f, view === 'side'); p.set(cx + s * 18, g + 1, s < 0 ? '#ff5a5a' : '#5aff8a'); }
+        // 体
+        box(p, cx - 9, g - 1, 18, 6, WH, { r: 2 }); p.hline(cx - 8, cx + 7, g + 2, LED);
+        box(p, cx - 4, g + 5, 8, 4, BD, { r: 1 }); p.ellipse(cx - (view === 'side' ? 3 : 0), g + 7, 1.6, 1.6, '#5a8ad8'); p.set(cx + 2, g + 6, f === 1 ? '#ff3a3a' : '#8a1a1a');
+        // 足
+        for (const s of [-1, 1]) { seg(p, cx + s * 5, g + 5, cx + s * 8, g + 11, '#8a8e9a', 1); p.hline(cx + s * 8 - 2, cx + s * 8 + 2, g + 11, '#8a8e9a'); }
+      },
+      fx(p, view, f) {
+        const g = gOf(f);
+        for (let i = 0; i < 6; i++) p.set(10 + i * 7 + (f % 2) * 2, g + 15 + ((i + f) % 2), rgba('#d8eeff', 0.6));
+        if (f === 1) twinkle(p, 36, g + 6, rgba('#ff8a8a', 0.8));
+      },
+      shadow: 1.8,
+    }));
+  }
+
+  // ターボつきスケボー: 絵がらの 板・光る 車輪・うしろの ジェット（ほのお）
+  {
+    const DK = '#e8443a', DKL = '#ffd04a';
+    const gOf = () => 44;
+    put('skateboard', art({
+      sw: 48, fw: 32, frames: 3,
+      rider: (view, f) => standAt(view === 'side' ? 20 : 16, gOf(f), 1),
+      paint(p, view, f, layer) {
+        const g = gOf(f);
+        if (view === 'side') {
+          if (layer === 'back') return;
+          poly(p, [[5, g - 2], [8, g], [32, g], [35, g - 2], [35, g + 1], [5, g + 1]], DK);
+          for (let x = 10; x < 31; x += 4) p.vline(x, g, g, DKL);
+          p.hline(8, 32, g - 1, '#3a3a46');
+          for (const x of [10, 29]) { p.rect(x - 2, g + 2, 4, 1, '#8a8e9a'); p.ellipse(x, g + 4, 2, 2, '#5ae8ff'); p.set(x + Math.cos(f * 2), g + 4 + Math.sin(f * 2), '#ffffff'); }
+          // ジェット
+          box(p, 33, g - 7, 9, 6, '#8a8e9a', { r: 2 }); p.rect(41, g - 6, 2, 4, '#3a3a46'); p.hline(34, 40, g - 5, '#c8ccd8'); p.ellipse(34, g - 4, 1, 1.6, '#e04040');
+          return;
+        }
+        const cx = 16;
+        if (layer === 'back') { if (view === 'front') { box(p, cx - 4, g - 8, 8, 6, '#8a8e9a', { r: 2 }); p.ellipse(cx, g - 5, 2.4, 2, '#3a3a46'); } return; }
+        box(p, cx - 4, g - 1, 8, 3, DK, { r: 1 });
+        for (const s of [-1, 1]) { p.ellipse(cx + s * 4, g + 4, 1.4, 2, '#5ae8ff'); }
+        if (view === 'back') { box(p, cx - 5, g - 9, 10, 7, '#8a8e9a', { r: 2 }); p.ellipse(cx, g - 5.5, 3, 2.6, '#3a3a46'); p.ellipse(cx, g - 5.5, 1.6, 1.4, '#ff9a3a'); }
+      },
+      fx(p, view, f) {
+        const g = gOf(f);
+        const fl = ['#ffffff', '#ffd04a', '#ff6a1c'];
+        if (view === 'side') for (let i = 0; i < 3; i++) p.ellipse(45 + i * 1.6 + f * 0.6, g - 4, 2.2 - i * 0.5 + (f === 1 ? 0.5 : 0), 1.6 - i * 0.3, rgba(fl[i], 0.9));
+        else if (view === 'back') for (let i = 0; i < 3; i++) p.ellipse(16, g - 4 + i * 2 + f, 2 - i * 0.4, 1.6, rgba(fl[i], 0.85));
+        else for (let i = 0; i < 2; i++) p.set(16 + (i ? 9 : -9), g - 10 - f * 2, rgba('#ffd04a', 0.8));
+        if (view === 'side') for (let i = 0; i < 3; i++) p.hline(40 + i * 2, 46 + i * 2, g - 14 - i * 4, rgba('#ffffff', 0.4));
+      },
+      shadow: 1.1,
+    }));
+  }
+
+  // 空飛ぶカード: 大きな 赤い カード（金の ICチップ・うき出した 数字・ホログラム）が かたむいて うかぶ・ポイントの コイン
+  {
+    const RD = '#d8303a', RDD = '#a81e2a', CHIP = '#f2c14e';
+    const gOf = (f) => 40 + bobOf(f);
+    put('flying_card', art({
+      sw: 48, fw: 44, frames: 3,
+      rider: (view, f) => standAt(view === 'side' ? 24 : 22, gOf(f) - 1, 1),
+      paint(p, view, f, layer) {
+        const g = gOf(f);
+        if (view === 'side') {
+          if (layer === 'back') return;
+          poly(p, [[4, g + 1], [42, g - 3], [44, g], [6, g + 4]], RD);
+          p.hline(8, 40, g, shade(RD, 0.2));
+          poly(p, [[8, g + 2], [14, g + 1.4], [14, g + 2.6], [8, g + 3]], CHIP);
+          return;
+        }
+        const cx = 22;
+        if (layer === 'back') {
+          // カードの 面（人の うしろ。上が おく）
+          poly(p, [[cx - 20, g + 2], [cx + 20, g + 2], [cx + 15, g - 12], [cx - 15, g - 12]], RD);
+          poly(p, [[cx - 11, g - 7], [cx - 5, g - 7], [cx - 5.5, g - 3], [cx - 11.5, g - 3]], CHIP);
+          for (let x = cx - 10; x <= cx - 6; x += 2) p.vline(x, g - 6, g - 4, '#c89a2a');
+          for (let i = 0; i < 4; i++) p.hline(cx - 13 + i * 7, cx - 9 + i * 7, g - 1, '#f4f0e0');
+          p.ellipse(cx + 11, g - 8, 3, 2, 'rgba(200,240,255,0.8)');
+          return;
+        }
+        poly(p, [[cx - 21, g + 2], [cx + 21, g + 2], [cx + 21, g + 4], [cx - 21, g + 4]], RDD);
+        p.hline(cx - 20, cx + 20, g + 2, shade(RD, 0.2));
+      },
+      fx(p, view, f) {
+        const g = gOf(f), w = view === 'side' ? 48 : 44;
+        // ポイントの コイン（くるくる）
+        for (let i = 0; i < 3; i++) { const x = 6 + i * (w / 3) + ((f + i) % 3) * 2, y = g + 8 + (i % 2) * 2 - f; const rx = [2, 0.8, 1.6][(f + i) % 3]; p.ellipse(x, y, rx, 2, rgba('#ffd04a', 0.9)); p.set(x, y, rgba('#c8902a', 0.9)); }
+      },
+      shadow: 1.5,
+    }));
+  }
+
+  // 三日月: ねむる 顔の 三日月・ぶらさがる 星・リボン
+  {
+    const M = '#ffe48a', MD = '#e8b84a';
+    const gOf = (f) => 40 + bobOf(f);
+    const moon = (p, cx, cy, r, f) => {
+      p.ellipse(cx, cy, r, r, M);
+      for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++) {
+        const dx = (x + 0.5 - cx) / (r * 0.86), dy = (y + 0.5 - (cy - r * 0.42)) / (r * 0.78);
+        if (dx * dx + dy * dy <= 1 && x >= 0 && y >= 0 && x < p.w && y < p.h) p.px[y * p.w + x] = null;
+      }
+    };
+    put('crescent', art({
+      sw: 48, fw: 44, frames: 3,
+      rider: (view, f) => seatAt(view === 'side' ? 24 : 22, gOf(f) - 2, 33),
+      paint(p, view, f, layer) {
+        const g = gOf(f), cx = view === 'side' ? 24 : 22;
+        if (layer === 'back') return;
+        moon(p, cx, g - 6, 15, f);
+        // ねむる 顔（下の ほう）
+        seg(p, cx - 6, g + 4, cx - 3, g + 5, '#8a5a2a'); seg(p, cx + 3, g + 5, cx + 6, g + 4, '#8a5a2a');
+        p.ellipse(cx - 9, g + 4, 1.6, 1, '#ff9ab8'); p.ellipse(cx + 9, g + 4, 1.6, 1, '#ff9ab8');
+        seg(p, cx - 1, g + 7, cx + 1, g + 7, '#8a5a2a');
+        // 角の リボン
+        heart(p, cx - 13, g - 13, 1.6, '#ff7ab0'); p.set(cx - 13, g - 13, '#ffffff');
+        // ぶらさがる 星
+        for (const [dx, len] of [[-7, 7], [5, 10], [11, 5]]) { const sw = [0, 1, -1][(f + len) % 3]; p.vline(cx + dx, g + 7, g + 7 + len - 3, '#c8ccd8'); poly(p, starPts(cx + dx + sw * 0.6, g + 8 + len, 2.4, sw * 0.2), '#ffe070'); }
+      },
+      fx(p, view, f) {
+        const w = view === 'side' ? 48 : 44;
+        for (let i = 0; i < 4; i++) twinkle(p, 4 + i * (w / 4) + ((f + i) % 3), 6 + ((i * 7 + f * 3) % 14), rgba('#fff6c0', 0.8));
+        p.ellipse(w - 6, 10 - f, 2 + f * 0.3, 1.2, rgba('#c8d8ff', 0.6)); // Zzz
+      },
+      shadow: 1.4,
+    }));
+  }
+
+  // 空飛ぶ玉座: こうもりの つばさと つのの 高い せもたれ・赤い クッション・どくろの かざり・下に むらさきの ほのお
+  {
+    const PU = '#4a2a6a', PUD = '#2a163e', GD = '#c8a050', RED = '#a81e3a';
+    const gOf = (f) => 38 + bobOf(f);
+    const wing = (p, x, y, dir, f) => {
+      const up = [0, -2, 1][f];
+      const pts = [[x, y], [x + dir * 6, y - 10 + up], [x + dir * 14, y - 12 + up], [x + dir * 12, y - 6 + up], [x + dir * 15, y - 3 + up], [x + dir * 10, y], [x + dir * 12, y + 4], [x + dir * 4, y + 3]];
+      poly(p, pts, PUD);
+      for (const k of [2, 4, 6]) seg(p, x, y, pts[k][0], pts[k][1], '#6a3a8a', 0.8);
+    };
+    const skull = (p, x, y) => { p.ellipse(x, y, 2, 1.8, '#f4f0e0'); p.set(x - 1, y, '#2a2630'); p.set(x + 1, y, '#2a2630'); p.hline(x - 1, x + 1, y + 2, '#f4f0e0'); };
+    put('dark_throne', art({
+      sw: 52, fw: 48, frames: 3,
+      rider: (view, f) => seatAt(view === 'side' ? 22 : 24, gOf(f) - 1, 33),
+      paint(p, view, f, layer) {
+        const g = gOf(f);
+        if (view === 'side') {
+          if (layer === 'back') {
+            wing(p, 33, g - 18, 1, f);
+            box(p, 30, g - 28, 6, 29, PU, { r: 2 }); p.vline(32, g - 26, g - 2, GD);
+            poly(p, [[30, g - 28], [28, g - 34], [32, g - 29]], '#e8e0d0'); poly(p, [[36, g - 28], [38, g - 34], [34, g - 29]], '#e8e0d0');
+            return;
+          }
+          box(p, 10, g - 1, 26, 6, PU, { r: 2 }); p.hline(11, 34, g - 1, RED); p.hline(10, 35, g + 4, GD);
+          box(p, 9, g - 6, 4, 7, PU, { r: 1 }); skull(p, 11, g - 7);
+          for (const x of [12, 32]) { seg(p, x, g + 5, x - 1, g + 9, PUD, 1.4); p.ellipse(x - 1, g + 9, 1.4, 1, GD); }
+          return;
+        }
+        const cx = 24;
+        if (layer === 'back') {
+          for (const s of [-1, 1]) wing(p, cx + s * 9, g - 20, s, f);
+          box(p, cx - 10, g - 30, 20, 31, PU, { r: 3 }); p.hline(cx - 9, cx + 8, g - 29, GD);
+          poly(p, [[cx - 4, g - 30], [cx, g - 36], [cx + 4, g - 30]], GD); p.set(cx, g - 32, '#e04040');
+          for (const s of [-1, 1]) poly(p, [[cx + s * 10, g - 28], [cx + s * 13, g - 35], [cx + s * 8, g - 29]], '#e8e0d0');
+          box(p, cx - 7, g - 25, 14, 22, RED, { r: 2 });
+          return;
+        }
+        if (view === 'back') { box(p, cx - 10, g - 30, 20, 31, PU, { r: 3 }); skull(p, cx, g - 20); p.hline(cx - 9, cx + 8, g - 8, GD); }
+        box(p, cx - 12, g - 1, 24, 6, PU, { r: 2 }); p.hline(cx - 11, cx + 10, g + 4, GD);
+        for (const s of [-1, 1]) { box(p, cx + s * 11 - 2, g - 7, 4, 8, PU, { r: 1 }); skull(p, cx + s * 11, g - 8); }
+      },
+      fxUnder: true,
+      fx(p, view, f) {
+        const g = gOf(f), cx = view === 'side' ? 22 : 24;
+        for (let i = 0; i < 6; i++) { const x = cx - 12 + i * 5, h = 3 + ((i + f) % 3) * 2; p.ellipse(x, g + 9, 1.6, h * 0.5, rgba(['#c88aff', '#8a4ad8'][i % 2], 0.6)); }
+        for (let i = 0; i < 2; i++) p.ellipse(cx + (i ? 16 : -16), g - 12 + ((f + i) % 3) * 2, 2, 2, rgba('#6a2a9a', 0.7));
+      },
+      shadow: 1.6,
+    }));
+  }
+
+  // キャスターつきのいす: レース用の ゲームの いす（頭あて・しま・ひじかけ・5本の 足の キャスター）・おかしの ふくろ
+  {
+    const BK = '#2a2630', AC = '#e8443a';
+    put('roll_chair', art({
+      sw: 36, fw: 34, frames: 3,
+      rider: (view) => (view === 'side' ? seatAt(16, 36, 33) : seatAt(17, 36, 33)),
+      paint(p, view, f, layer) {
+        const casters = (cx, w) => { p.vline(cx, 40, 44, '#8a8e9a'); p.rect(cx - 1, 39, 3, 2, '#5a5a66'); for (const dx of [-w, -w / 2, w / 2, w]) { seg(p, cx, 44, cx + dx, 46, '#3a3a46', 1.2); p.ellipse(cx + dx, 47.5, 1.6, 1.6, '#1e1c26'); p.set(cx + dx + (f - 1), 47, '#8a8e9a'); } };
+        if (view === 'side') {
+          if (layer === 'back') { box(p, 22, 10, 7, 28, BK, { r: 2 }); p.vline(24, 12, 34, AC); box(p, 21, 8, 9, 6, BK, { r: 2 }); return; }
+          box(p, 6, 34, 20, 5, BK, { r: 2 }); p.hline(7, 24, 34, AC);
+          box(p, 10, 28, 12, 2, '#3a3a46', { r: 0 }); p.vline(20, 30, 34, '#3a3a46');
+          casters(16, 9);
+          // おかしの ふくろ（ひじかけに）
+          box(p, 4, 25, 5, 6, '#ffd04a', { r: 1 }); p.hline(4, 8, 27, '#e8443a');
+          return;
+        }
+        const cx = 17;
+        if (layer === 'back') {
+          box(p, cx - 9, 6, 18, 32, BK, { r: 3 }); for (const s of [-1, 1]) p.vline(cx + s * 6, 9, 34, AC);
+          box(p, cx - 6, 8, 12, 4, '#3a3a46', { r: 1 });
+          for (const s of [-1, 1]) box(p, cx + s * 10 - 2, 14, 4, 20, BK, { r: 1 });
+          return;
+        }
+        if (view === 'back') { box(p, cx - 9, 6, 18, 32, BK, { r: 3 }); for (const s of [-1, 1]) p.vline(cx + s * 6, 9, 34, AC); p.ellipse(cx, 16, 3, 3, AC); p.ellipse(cx, 16, 1.6, 1.6, BK); }
+        box(p, cx - 10, 34, 20, 5, BK, { r: 2 }); p.hline(cx - 9, cx + 8, 34, AC);
+        for (const s of [-1, 1]) box(p, cx + s * 11 - 1, 27, 3, 8, '#3a3a46', { r: 0 });
+        casters(cx, 10);
+      },
+      fx(p, view, f) {
+        // ころころ 回る 音・ほこり
+        if (view === 'side') for (let i = 0; i < 2; i++) p.ellipse(30 + i * 3 + f, 46 - i, 1.2 + i * 0.4, 0.9, rgba('#d8d4e0', 0.55));
+        else p.ellipse(17 + (f - 1) * 8, 49, 1.4, 0.8, rgba('#d8d4e0', 0.55));
+        if (f === 1) p.set(view === 'side' ? 6 : 4, 22, rgba('#ffe070', 0.9));
+      },
+      shadow: 1.1,
+    }));
+  }
 }
