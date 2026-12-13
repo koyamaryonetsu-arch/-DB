@@ -6,7 +6,7 @@
 //   （コマ 2・3 … 手を 高く 上げた すがた ＝ 道具を 掲げた 時。道具の え は client/battle-c13d.js が 頭の 上に かく）
 // ・ほしがりの影（2倍の こまかさ。224×224・artScale: 0.5）… 黒むらさきの 大きな 影・金色の 2つの 目・長い うで と 細い 指・
 //   すそは けむりの ように ゆらゆら（もとの お話の ない オリジナル）
-//   コマ 2×n ＋ 0・1（n … うばった しるしの 数 0〜4）… まわりを しるしの 玉が 回る（水 … 青い しずく・実り … 金色の 麦・
+//   コマ 2×n ＋ 0・1（n … うばった しるしの 数 0〜4）… まわりに しるしの 玉が うかぶ（水 … 青い しずく・実り … 金色の 麦・
 //     明かり … 黄色い 星・風 … みどりの うず）。数が ふえるほど 体が 大きく、目が あやしく 光る
 //   コマ 10・11 … しるしに 手を のばした すがた（前ぶれ。右うでが 前へ のびる）
 // ・ポケット団 3人 そろった え（c13d_pocket。台本の showMon）… 第1章の 3人の え を 1まいに ならべる
@@ -110,14 +110,13 @@ function shadow(g0, f) {
   const k = g.w / g.h;
   const reach = f >= 10;
   const n = reach ? 0 : Math.max(0, Math.min(4, Math.floor(f / 2)));
-  // しるしの 玉（体の うしろを 回る … 上の 半分）
-  const orbs = SEAL_ORDER.slice(0, n).map((kind, i) => {
-    const t = (f % 2 ? 0.35 : 0) + (i * Math.PI * 2) / Math.max(1, n) - Math.PI / 2;
-    return { kind, x: 0.5 + Math.cos(t) * 0.36, y: 0.5 + Math.sin(t) * 0.18, front: Math.sin(t) > 0 };
-  });
-  for (const o of orbs) if (!o.front) sealOrb(g, C, o.kind, o.x, o.y, 0.045);
+  // しるしの 玉（体の まわりに うかぶ。うばった じゅんに 左上・右上・左下・右下。コマで ふわふわ）
+  const SPOT = [[0.17, 0.5], [0.83, 0.5], [0.12, 0.72], [0.88, 0.72]];
   shadowBody(g, C, k, f, n, reach ? 'reach' : 'normal');
-  for (const o of orbs) if (o.front) sealOrb(g, C, o.kind, o.x, o.y, 0.045);
+  SEAL_ORDER.slice(0, n).forEach((kind, i) => {
+    const [x, y] = SPOT[i];
+    sealOrb(g, C, kind, x, y + (f % 2 ? -0.012 : 0.012) * (i % 2 ? -1 : 1), 0.055);
+  });
   // 手を のばした 先: ねらって いる しるしの かすかな 光
   if (reach) for (let i = 0; i < 3; i++) spark(g, 0.86 + i * 0.03, 0.72 + (i % 2) * 0.04, 0.02, C.EL, C.E);
 }

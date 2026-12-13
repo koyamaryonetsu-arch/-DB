@@ -105,12 +105,12 @@ export const C13D_ABILITIES = {
   },
   m13h_swirl: {
     name: '黒いうず', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'magic', base: [270, 294], thr: 99, element: 'dark' }, cast: '{a}の周りに、黒いうずが、ぐるぐると広がった！', anim: 'c13h_swirl',
+    effect: { type: 'magic', base: [246, 268], thr: 99, element: 'dark' }, cast: '{a}の周りに、黒いうずが、ぐるぐると広がった！', anim: 'c13h_swirl',
     desc: '黒いうずを広げて、敵みんなに闇のダメージ。',
   },
   m13h_voice: {
     name: 'ほしがりの声', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', base: [262, 290], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'atk', mult: 0.85, chance: 0.25 }] }, cast: '{a}が、「ほしい…ほしい…ぜんぶ、ほしい…」と、ささやいた！', anim: 'c13h_voice',
+    effect: { type: 'multi', parts: [{ type: 'magic', base: [240, 264], thr: 99, element: 'dark' }, { type: 'debuff', stat: 'atk', mult: 0.85, chance: 0.25 }] }, cast: '{a}が、「ほしい…ほしい…ぜんぶ、ほしい…」と、ささやいた！', anim: 'c13h_voice',
     desc: 'あやしい声で、敵みんなに闇のダメージ。力を下げることがある。',
   },
   // ── とくべつ ──

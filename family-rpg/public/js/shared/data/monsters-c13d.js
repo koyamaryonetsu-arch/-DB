@@ -88,9 +88,9 @@ const TRIO_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, b
 //     full … 4つ とも うばった あとの 前ぶれが すんだ 時に もどる HP の わりあい）
 //   pow … しるしの 力の 強さ（人数の 表 few・bare・solo。少ない 人数では 水の 回復・明かりの 目くらましが 重く なりすぎない ように 弱める）
 const SHADOW = (o) => ({
-  kind: 'shadow', seal: { first: 2, every: 3, wait: 300, stop: 0.15, heal: 0.035, atk: 1.25, blind: 0.6, spd: 1.25, full: 0.06 },
-  few: { hp: [0.95, 0.8, 0.9, 1, 1.1], atk: [1, 0.9, 0.95, 1, 1.1], pow: [1, 1, 1, 1, 0.72] },
-  bare: { hp: [0.6, 0.8], atk: [1.2, 1.12], pow: [0.4, 0.5] },
+  kind: 'shadow', seal: { first: 2, every: 3, wait: 300, stop: 0.16, heal: 0.035, atk: 1.25, blind: 0.6, spd: 1.25, full: 0.06 },
+  few: { hp: [0.95, 0.8, 0.9, 1, 1.1], atk: [1, 0.9, 0.95, 1, 1.2], pow: [1, 1, 1, 1, 0.72] },
+  bare: { hp: [0.6, 0.8], atk: [1.29, 1.26], pow: [0.4, 0.5] },
   solo: { hp: 0.65, atk: 1, pow: 0.6 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
