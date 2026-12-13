@@ -59,6 +59,7 @@ export function addR131VehicleArt(ART, kit) {
   addR131HorseArt(ART, kit, put);
   addR131PhantomArt(ART, kit, put);
   addR131CarArt(ART, kit, put);
+  addR131TruckArt(ART, kit, put);
 }
 
 // ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結の すき間・台車の 小さな 車輪・線路） ─────────────
@@ -2126,4 +2127,252 @@ function coachArt(kit) {
     },
     shadow: 2.6,
   });
+}
+
+// ───────────── 第2だん: 箱の 車（トラック・バン）。運転席が 前の トラックの 型に、荷台を 1つずつ 描く ─────────────
+// o.cargo(p, view, f, layer, g) … 荷台（g = { L, G, top〈荷台の 床〉 }）。view は 'side' | 'front' | 'back'
+function truckArt(kit, o) {
+  const { seg, poly, box, rgba, shade, wheel } = kit;
+  const L = o.len || 64, G = 50, R = o.wheelR || 5.5, C = o.cab, CD = shade(C, -0.25), CL = shade(C, 0.22);
+  const bed = 41; // 荷台の 床
+  const g = { L, G, top: bed };
+  const side = (p, f, layer) => {
+    if (layer === 'back') { p.rect(7, 22, 13, 11, '#2a2438'); o.cargo(p, 'side', f, 'back', g); return; }
+    p.rect(2, 42, L - 4, 3, '#3a3a46');
+    o.cargo(p, 'side', f, 'front', g);
+    // 運転席（前が まるい キャブオーバー）
+    poly(p, [[2, 27], [4, 21], [8, 19], [21, 19], [21, 44], [2, 44]], C);
+    p.hline(8, 20, 19, CL);
+    clear(p, 8, 22, 11, 11);
+    p.hline(8, 18, 22, rgba('#c8e0ff', 0.5));
+    poly(p, [[3, 27], [5, 22], [7, 22], [6, 28]], '#2a3a5a');
+    p.vline(19, 34, 42, CD); p.hline(8, 18, 36, CD);
+    p.rect(2, 37, 2, 3, '#fff6c0');
+    p.rect(1, 41, 4, 3, '#8a8e9a');
+    if (o.cabStripe) p.hline(2, 20, 39, o.cabStripe);
+    for (const x of o.wheelX || [12, L - 12]) {
+      for (let a = 0; a <= 12; a++) { const ang = Math.PI + (a / 12) * Math.PI; p.set(x + Math.cos(ang) * (R + 1.6), G - R + Math.sin(ang) * (R + 1.6), CD); }
+      p.ellipse(x, G - R, R + 1, R + 1, '#22202a'); wheel(p, x, G - R, R, f, { rim: '#c8ccd8', spokes: false });
+    }
+  };
+  const face = (p, f, layer, back) => {
+    const cx = 20;
+    if (layer === 'back') {
+      if (!back) o.cargo(p, 'front', f, 'back', g);
+      else { box(p, cx - 13, 19, 26, 14, C, { r: 2 }); p.rect(cx - 10, 22, 20, 9, '#2a2438'); }
+      return;
+    }
+    for (const s of [-1, 1]) { p.rect(cx + s * 13 - 2, G - 6, 5, 6, '#22202a'); p.hline(cx + s * 13 - 1, cx + s * 13 + 1, G - 5 + (f % 2) * 2, '#5a5662'); }
+    if (back) { o.cargo(p, 'back', f, 'front', g); return; }
+    box(p, cx - 15, 19, 30, 26, C, { r: 3 });
+    p.hline(cx - 13, cx + 12, 19, CL);
+    clear(p, cx - 12, 22, 24, 11);
+    p.hline(cx - 12, cx + 11, 22, rgba('#c8e0ff', 0.5));
+    for (const s of [-1, 1]) { p.rect(cx + s * 11 - 2, 37, 5, 3, '#fff6c0'); p.rect(cx + s * 16 - (s < 0 ? 1 : 0), 24, 1, 6, '#3a3a46'); }
+    p.rect(cx - 5, 36, 10, 4, CD);
+    for (let x = cx - 4; x < cx + 5; x += 2) p.vline(x, 37, 39, shade(C, -0.45));
+    p.rect(cx - 15, 41, 30, 3, '#8a8e9a');
+    p.rect(cx - 3, 41, 6, 2, '#f4f4e8');
+    if (o.cabStripe) p.hline(cx - 14, cx + 13, 34, o.cabStripe);
+    o.cargo(p, 'front', f, 'front', g);
+  };
+  return art({
+    sw: L, fw: 40, frames: 3,
+    rider: (view, f) => (view === 'side' ? { x: 13 - 16, y: 17, crop: 16, frame: 0 } : { x: 4, y: 17, crop: 16, frame: 0 }),
+    paint(p, view, f, layer) { if (view === 'side') side(p, f, layer); else face(p, f, layer, view === 'back'); },
+    fx(p, view, f) {
+      o.fx?.(p, view, f, g);
+      if (view === 'side' && f !== 1) p.ellipse(L + 1, 44 - f, 1.4 + f * 0.4, 1, rgba('#d8d4e0', 0.5));
+      if (view !== 'side') p.ellipse(view === 'back' ? 30 : 8, 48 - (f % 2), 1.2, 0.9, rgba('#d8d4e0', 0.45));
+    },
+    shadow: L > 66 ? 2.4 : 2,
+  });
+}
+
+export function addR131TruckArt(ART, kit, put) {
+  const { seg, poly, box, rgba, shade, twinkle } = kit;
+  // 軽トラ: 白い 小さな トラック。荷台に はしご・エアコンの 外の 機械（ファンが 回る）・道具箱
+  put('kei_truck', truckArt(kit, {
+    len: 56, cab: '#f4f4f8', cabStripe: '#3a7ad8', wheelR: 5,
+    cargo(p, view, f, layer, g) {
+      const unit = (x, y, w, h) => {
+        box(p, x, y, w, h, '#e8e8e0', { r: 1 });
+        p.ellipse(x + w * 0.4, y + h / 2, h * 0.38, h * 0.38, '#5a5a66');
+        const a = f * 1.05;
+        for (let k = 0; k < 3; k++) { const b = a + (k * Math.PI * 2) / 3; seg(p, x + w * 0.4, y + h / 2, x + w * 0.4 + Math.cos(b) * h * 0.33, y + h / 2 + Math.sin(b) * h * 0.33, '#c8ccd8'); }
+        for (let yy = y + 2; yy < y + h - 1; yy += 2) p.hline(x + w - 4, x + w - 2, yy, '#8a8e9a');
+      };
+      if (view === 'side') {
+        if (layer === 'back') { p.rect(22, 33, 31, 9, '#c8ccd8'); return; }
+        p.rect(22, 33, 2, 9, '#d8dce4'); p.rect(51, 33, 2, 9, '#d8dce4'); p.rect(22, 38, 31, 4, '#e8e8f0'); p.hline(22, 52, 38, '#a8acb8');
+        unit(26, 26, 14, 11);
+        box(p, 42, 32, 8, 6, '#c83a3a', { r: 1 }); p.hline(43, 48, 33, '#e86a6a');
+        // はしご（荷台から 運転席の 上へ）
+        seg(p, 6, 16, 52, 16, '#c8ccd8', 1.2); seg(p, 6, 18, 52, 18, '#c8ccd8', 1.2);
+        for (let x = 8; x < 52; x += 4) p.vline(x, 16, 18, '#c8ccd8');
+        p.vline(51, 18, 33, '#8a8e9a');
+        return;
+      }
+      if (view === 'front') {
+        if (layer === 'back') { unit(12, 12, 16, 8); return; }
+        seg(p, 7, 16, 33, 16, '#c8ccd8', 1.2); for (let x = 9; x < 33; x += 4) p.vline(x, 15, 17, '#c8ccd8');
+        return;
+      }
+      box(p, 4, 30, 32, 15, '#e8e8f0', { r: 1 }); p.hline(5, 34, 36, '#a8acb8');
+      for (const s of [-1, 1]) p.rect(20 + s * 13 - 1, 40, 3, 2, '#e04040');
+      unit(10, 18, 20, 12);
+      seg(p, 6, 16, 34, 16, '#c8ccd8', 1.2);
+    },
+  }));
+
+  // 消防車: 赤い トラック。のびる はしご（台の 上で 少し 上を むく）・回る 赤い ランプ・ホースの まき・銀の 箱
+  put('fire_truck', truckArt(kit, {
+    len: 76, cab: '#d8303a', cabStripe: '#f4f4f8', wheelX: [12, 52, 64],
+    cargo(p, view, f, layer, g) {
+      const red = '#d8303a', redD = '#a81e2a';
+      if (view === 'side') {
+        if (layer === 'back') return;
+        box(p, 22, 25, 52, 17, red, { r: 1 });
+        for (let x = 25; x < 72; x += 8) { p.rect(x, 27, 7, 10, '#c8ccd8'); for (let y = 28; y < 37; y += 2) p.hline(x, x + 6, y, '#a8acb8'); }
+        p.hline(22, 73, 39, '#f4f4f8');
+        // 台と のびる はしご（ななめ上へ）
+        box(p, 46, 20, 10, 5, '#5a5a66', { r: 1 });
+        const up = [0, 1, 0][f];
+        for (const dy of [0, 3]) seg(p, 4, 12 - up + dy, 60, 20 + dy, '#e8ecf4', 1.2);
+        for (let i = 0; i < 14; i++) { const t = i / 13, x = 6 + t * 52, y = 12 - up + t * (8 + up); p.vline(Math.round(x), Math.round(y), Math.round(y + 3), '#e8ecf4'); }
+        // ランプ・ホース
+        p.rect(8, 16, 4, 3, f === 1 ? '#ff5a5a' : '#8a1a1a'); p.rect(14, 16, 4, 3, f === 1 ? '#8a1a1a' : '#ff5a5a');
+        p.ellipse(68, 32, 4, 4, '#f4f0e0'); p.ellipse(68, 32, 2, 2, '#c8b88a'); p.set(68, 32, redD);
+        return;
+      }
+      if (view === 'front') {
+        if (layer === 'back') { for (const s of [-1, 1]) seg(p, 20 + s * 6, 6, 20 + s * 6, 19, '#e8ecf4', 1.2); for (let y = 7; y < 19; y += 3) p.hline(14, 26, y, '#e8ecf4'); return; }
+        p.rect(9, 16, 6, 3, f === 1 ? '#ff5a5a' : '#8a1a1a'); p.rect(25, 16, 6, 3, f === 1 ? '#8a1a1a' : '#ff5a5a');
+        return;
+      }
+      box(p, 3, 24, 34, 21, red, { r: 2 });
+      for (const x of [6, 21]) { p.rect(x, 27, 13, 10, '#c8ccd8'); for (let y = 28; y < 37; y += 2) p.hline(x, x + 12, y, '#a8acb8'); }
+      for (const s of [-1, 1]) p.rect(20 + s * 14 - 1, 39, 3, 3, '#e04040');
+      for (const s of [-1, 1]) seg(p, 20 + s * 6, 8, 20 + s * 6, 24, '#e8ecf4', 1.2);
+      for (let y = 9; y < 24; y += 3) p.hline(14, 26, y, '#e8ecf4');
+    },
+    fx(p, view, f) {
+      // ランプの 光
+      const pts = view === 'side' ? [[10, 15], [16, 15]] : [[12, 15], [28, 15]];
+      pts.forEach(([x, y], k) => { if ((f + k) % 2) for (let i = 1; i < 4; i++) { p.set(x - i, y - i, rgba('#ff6a6a', 0.5 - i * 0.1)); p.set(x + i, y - i, rgba('#ff6a6a', 0.5 - i * 0.1)); } });
+    },
+  }));
+
+  // キッチンカー: 黄色い バン。よこの まどが 大きく 開いて ひさし・カウンター・屋根の 大きな クレープ・ゆげ
+  put('kitchen_car', truckArt(kit, {
+    len: 66, cab: '#f2c632', cabStripe: '#c83a3a',
+    cargo(p, view, f, layer, g) {
+      const Y = '#f2c632', W = '#f4f0e0';
+      if (view === 'side') {
+        if (layer === 'back') { p.rect(26, 24, 30, 11, '#5a3a2a'); return; }
+        box(p, 21, 18, 42, 25, Y, { r: 2 });
+        clear(p, 26, 24, 30, 11);
+        // 開いた ひさし（赤白の しま）
+        for (let x = 24; x < 60; x++) { const y = 18 - Math.round((x - 24) * 0.06) - 3; p.vline(x, y, y + 2, Math.floor((x - 24) / 4) % 2 ? '#c83a3a' : W); }
+        seg(p, 24, 16, 24, 22, '#8a8e9a'); seg(p, 59, 14, 59, 22, '#8a8e9a');
+        box(p, 24, 34, 34, 3, '#a8743a', { r: 0 });
+        // 中の 食べ物（クレープと 飲み物）
+        p.rect(30, 30, 3, 4, '#fff6c0'); p.rect(36, 31, 2, 3, '#e86a8a'); p.rect(48, 30, 3, 4, '#8ad0ff');
+        p.hline(22, 62, 39, '#c83a3a');
+        // 屋根の 大きな クレープ（看板）
+        poly(p, [[38, 15], [46, 15], [42, 4]], '#e8b878');
+        p.ellipse(42, 13, 5, 3, '#ffe8f0'); p.ellipse(40, 12, 1.6, 1.6, '#e8443a'); p.ellipse(44, 12, 1.4, 1.4, '#5ac85a');
+        return;
+      }
+      if (view === 'front') {
+        if (layer === 'back') { poly(p, [[16, 18], [24, 18], [20, 7]], '#e8b878'); p.ellipse(20, 16, 6, 3.4, '#ffe8f0'); p.ellipse(18, 15, 1.6, 1.6, '#e8443a'); return; }
+        return;
+      }
+      box(p, 3, 18, 34, 27, Y, { r: 2 });
+      p.rect(8, 22, 24, 10, '#f4f0e0'); p.hline(9, 30, 24, '#c83a3a'); p.rect(12, 26, 16, 4, '#c83a3a'); p.hline(14, 25, 27, '#fff6c0');
+      for (const s of [-1, 1]) p.rect(20 + s * 14 - 1, 38, 3, 3, '#e04040');
+      poly(p, [[16, 18], [24, 18], [20, 7]], '#e8b878'); p.ellipse(20, 16, 6, 3.4, '#ffe8f0');
+    },
+    fx(p, view, f) {
+      const x = view === 'side' ? 34 : 20, y = view === 'side' ? 22 : 8;
+      for (let i = 0; i < 3; i++) p.ellipse(x + Math.sin(i + f) * 1.5 + i, y - i * 3 - f, 1.2 + i * 0.4, 1 + i * 0.3, rgba('#ffffff', 0.6 - i * 0.15));
+    },
+  }));
+
+  // 放送車: 白い バン。屋根の 上に のびる 柱と 大きな パラボラ（少しずつ 回る）・カメラ・赤い ON AIR の ランプ
+  put('relay_car', truckArt(kit, {
+    len: 64, cab: '#f4f4f8', cabStripe: '#e83a3a',
+    cargo(p, view, f, layer, g) {
+      const dish = (cx, cy, tilt) => {
+        p.ellipse(cx, cy, 6, 6 - Math.abs(tilt), '#e8ecf4');
+        p.ellipse(cx + tilt * 0.4, cy, 4.4, 4.4 - Math.abs(tilt), '#c8ccd8');
+        seg(p, cx, cy, cx - 4 + tilt, cy - 3, '#8a8e9a', 0.8);
+        p.set(cx - 4 + tilt, cy - 3, '#e83a3a');
+      };
+      const tilt = [0, 1, -1][f];
+      if (view === 'side') {
+        if (layer === 'back') return;
+        box(p, 21, 20, 41, 23, '#f4f4f8', { r: 2 });
+        p.hline(22, 61, 39, '#e83a3a'); p.hline(22, 61, 40, '#e83a3a');
+        p.rect(26, 24, 12, 6, '#2a3a5a'); p.rect(44, 25, 14, 3, '#2a2630'); p.hline(45, 56, 26, '#ff5a5a');
+        // 柱と パラボラ
+        box(p, 40, 15, 8, 5, '#c8ccd8', { r: 1 });
+        p.rect(43, 6, 2, 10, '#8a8e9a');
+        dish(44, 6, tilt);
+        // カメラ（屋根の 前）
+        box(p, 24, 15, 8, 5, '#3a3a46', { r: 1 }); p.ellipse(23, 17, 1.6, 1.6, '#8ad0ff');
+        return;
+      }
+      if (view === 'front') {
+        if (layer === 'back') { p.rect(19, 6, 2, 13, '#8a8e9a'); dish(20, 6, tilt); return; }
+        return;
+      }
+      box(p, 3, 20, 34, 25, '#f4f4f8', { r: 2 });
+      p.hline(4, 35, 34, '#e83a3a'); p.rect(10, 24, 20, 6, '#2a3a5a');
+      for (const s of [-1, 1]) p.rect(20 + s * 14 - 1, 38, 3, 3, '#e04040');
+      p.rect(19, 6, 2, 14, '#8a8e9a'); dish(20, 6, tilt);
+    },
+    fx(p, view, f) {
+      // 電波の わ
+      const x = view === 'side' ? 40 : 20, y = 3;
+      for (let k = 0; k < 2; k++) { const r = 3 + ((f + k * 1.5) % 3) * 2; for (let i = -3; i <= 3; i++) p.set(x - 6 + i * 0.4 - r * 0.2, y - r * 0.5 + i, rgba('#8ad0ff', 0.6)); }
+    },
+  }));
+
+  // ライブトラック: ピンクの トラック。荷台の よこが つばさの ように 上へ 開いて ステージ（ライト・スピーカー・マイク）
+  put('live_truck', truckArt(kit, {
+    len: 66, cab: '#ff7ab8', cabStripe: '#ffffff',
+    cargo(p, view, f, layer, g) {
+      const PK = '#ff7ab8', PKD = '#d84a8a';
+      const lights = (x0, x1, y) => { for (let x = x0; x <= x1; x += 4) p.ellipse(x, y, 1.4, 1.4, ['#ffe070', '#8ad0ff', '#ff9ad8'][((x >> 2) + f) % 3]); };
+      if (view === 'side') {
+        if (layer === 'back') { p.rect(22, 20, 40, 22, '#3a2a4a'); return; }
+        // ステージの 床
+        box(p, 21, 36, 42, 7, PK, { r: 1 }); p.hline(22, 62, 37, '#ffffff');
+        // 上へ 開いた つばさ（屋根）
+        poly(p, [[21, 20], [63, 20], [66, 12], [24, 9]], PKD);
+        p.hline(24, 64, 13, '#ffffff');
+        lights(27, 61, 17);
+        // スピーカー・マイク
+        for (const x of [23, 57]) { box(p, x, 27, 5, 9, '#2a2630', { r: 1 }); p.ellipse(x + 2.5, 30, 1.6, 1.6, '#5a5a66'); p.ellipse(x + 2.5, 34, 1, 1, '#5a5a66'); }
+        seg(p, 42, 36, 42, 27, '#8a8e9a', 0.8); p.ellipse(42, 26, 1.2, 1.2, '#2a2630');
+        p.rect(21, 20, 1, 16, '#c8ccd8'); p.rect(62, 20, 1, 16, '#c8ccd8');
+        return;
+      }
+      if (view === 'front') {
+        if (layer === 'back') { poly(p, [[0, 18], [40, 18], [37, 8], [3, 8]], PKD); lights(6, 34, 13); return; }
+        return;
+      }
+      box(p, 3, 24, 34, 21, PK, { r: 2 });
+      poly(p, [[0, 24], [40, 24], [37, 12], [3, 12]], PKD); lights(6, 34, 18);
+      for (const x of [6, 28]) { box(p, x, 28, 6, 9, '#2a2630', { r: 1 }); p.ellipse(x + 3, 31, 1.6, 1.6, '#5a5a66'); }
+      p.ellipse(20, 32, 3, 3, '#ffffff'); heart(p, 20, 32, 2, '#ff5a9a');
+    },
+    fx(p, view, f) {
+      // 音ぷ
+      const w = view === 'side' ? 66 : 40;
+      for (let i = 0; i < 2; i++) { const x = (view === 'side' ? 30 : 8) + i * 16 + f * 2, y = 6 - i - f; p.ellipse(x, y, 1, 0.8, rgba('#ff9ad8', 0.9)); p.vline(x + 1, y - 3, y, rgba('#ff9ad8', 0.9)); }
+      if (w) return;
+    },
+  }));
 }
