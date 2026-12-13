@@ -43,6 +43,8 @@ import { addR86bVehicleArt } from './vehicle-r86b.js';
 import { addR86aVehicleArt } from './vehicle-r86a.js';
 // 第98回: きずなの職業の 幻の 乗り物（kizuna-art.js。職業ごとの 絵の ファイルの vehicle）
 import { addKizunaVehicleArt } from './kizuna-art.js';
+// 第131回 V: 乗り物の 絵の 直し（赤い電車・追加で 乗れる 乗り物。vehicle-r131.js。いちばん さいごに 上書き）
+import { addR131VehicleArt } from './vehicle-r131.js';
 
 const OUT = '#1b1330';
 export const RIDER_W = 32;
@@ -1650,6 +1652,8 @@ addR86bVehicleArt(ART, { box, seg, poly, rgba, shade, twinkle, seat });
 addR86aVehicleArt(ART, { seg, poly, shade, seat, rgba, twinkle });
 // 第98回: きずなの職業の 幻の 乗り物（render/kizuna-*.js）
 addKizunaVehicleArt(ART, { box, seg, poly, shade, seat, rgba, twinkle });
+// 第131回 V: 乗り物の 絵の 直し（render/vehicle-r131.js）
+addR131VehicleArt(ART, { horseArt, bikeArt, carArt, deckArt, carpetPaint, cloudPaint, box, seg, poly, wheel, wheelEdge, rgba, shade, twinkle, seat, stand });
 
 export const VEHICLE_ART = ART;
 
