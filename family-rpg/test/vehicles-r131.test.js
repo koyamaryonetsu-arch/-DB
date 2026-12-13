@@ -37,7 +37,7 @@ test('直した 乗り物の 一らん: 赤い電車・景品の 11こ・より�
   for (const id of STARTERS) assert.ok(!R131_VEHICLES.includes(id), `${id} は さわらない`);
   assert.equal(new Set(R131_VEHICLES).size, R131_VEHICLES.length, 'かさならない');
   for (const id of R131_VEHICLES) assert.ok(VEHICLES[id] && VEHICLE_ART[id], id);
-  assert.ok(R131_VEHICLES.length >= 28, `直した 数 ${R131_VEHICLES.length}`);
+  assert.ok(R131_VEHICLES.length >= 35, `直した 数 ${R131_VEHICLES.length}`);
 });
 
 test('色ちがい だけで ない: 直した 乗り物は、ほかの どの 乗り物とも 形が ちがう', () => {
