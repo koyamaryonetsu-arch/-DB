@@ -2,106 +2,106 @@
 //
 // クライアントとは メッセージ（JSON）で やりとりする。
 // つなぎかたは なんでも よい（WebSocket でも ブラウザ内の ちょくせつ呼び出しでも）。
-import { vehicleSnap } from './vehicles.js?v=3a1a369b76ce';
-import { makeRng } from '../rng.js?v=3a1a369b76ce';
+import { vehicleSnap } from './vehicles.js?v=682d3e6fe0bd';
+import { makeRng } from '../rng.js?v=682d3e6fe0bd';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
-import { colorMon } from '../data/variants.js?v=3a1a369b76ce';
-import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js?v=3a1a369b76ce';
-import { PLACES } from '../maps/overworld.js?v=3a1a369b76ce';
-import { pastPlaceAt } from '../data/past-places.js?v=3a1a369b76ce';
-import { T, TILE_INFO } from '../tiles.js?v=3a1a369b76ce';
-import { ITEMS } from '../data/items.js?v=3a1a369b76ce';
-import { JOBS } from '../data/jobs.js?v=3a1a369b76ce';
-import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js?v=3a1a369b76ce';
-import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js?v=3a1a369b76ce';
+import { colorMon } from '../data/variants.js?v=682d3e6fe0bd';
+import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js?v=682d3e6fe0bd';
+import { PLACES } from '../maps/overworld.js?v=682d3e6fe0bd';
+import { pastPlaceAt } from '../data/past-places.js?v=682d3e6fe0bd';
+import { T, TILE_INFO } from '../tiles.js?v=682d3e6fe0bd';
+import { ITEMS } from '../data/items.js?v=682d3e6fe0bd';
+import { JOBS } from '../data/jobs.js?v=682d3e6fe0bd';
+import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js?v=682d3e6fe0bd';
+import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js?v=682d3e6fe0bd';
 // より道 2.0（攻めの クエスト）: 町に 入ると 出会い・手配の 魔物（world/quests-v2.js）
-import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js?v=3a1a369b76ce';
-import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js?v=3a1a369b76ce';
-import { chestVanishes } from '../data/fieldchests.js?v=3a1a369b76ce';
-import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js?v=3a1a369b76ce';
+import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js?v=682d3e6fe0bd';
+import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js?v=682d3e6fe0bd';
+import { chestVanishes } from '../data/fieldchests.js?v=682d3e6fe0bd';
+import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js?v=682d3e6fe0bd';
 // 第89回: 同じ ことわりの 文を 何回も 出さない 間
-import { JOIN_COOLDOWN_MS } from '../join-rule.js?v=3a1a369b76ce';
-import { runScript, runSteps } from './scripts.js?v=3a1a369b76ce';
+import { JOIN_COOLDOWN_MS } from '../join-rule.js?v=682d3e6fe0bd';
+import { runScript, runSteps } from './scripts.js?v=682d3e6fe0bd';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
-import { checkEvolve } from './scripts.js?v=3a1a369b76ce';
-import { serviceAction, menuAction } from './services.js?v=3a1a369b76ce';
-import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js?v=3a1a369b76ce';
-import { rosterIsFull, befriendFullSteps } from './farewell.js?v=3a1a369b76ce';
-import { hasWagon, dropGoneFamily } from '../data/wagon.js?v=3a1a369b76ce';
-import { takeTavernNews } from './recruit-share.js?v=3a1a369b76ce';
+import { checkEvolve } from './scripts.js?v=682d3e6fe0bd';
+import { serviceAction, menuAction } from './services.js?v=682d3e6fe0bd';
+import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js?v=682d3e6fe0bd';
+import { rosterIsFull, befriendFullSteps } from './farewell.js?v=682d3e6fe0bd';
+import { hasWagon, dropGoneFamily } from '../data/wagon.js?v=682d3e6fe0bd';
+import { takeTavernNews, checkBefriendWait } from './recruit-share.js?v=682d3e6fe0bd';
 // 第51回 B: 家族のけいじ板（world/family-board.js）
-import { boardPost, boardMessage } from './family-board.js?v=3a1a369b76ce';
-import { MONSTERS } from '../data/monsters.js?v=3a1a369b76ce';
-import { jobLabel } from '../job-label.js?v=3a1a369b76ce';
+import { boardPost, boardMessage } from './family-board.js?v=682d3e6fe0bd';
+import { MONSTERS } from '../data/monsters.js?v=682d3e6fe0bd';
+import { jobLabel } from '../job-label.js?v=682d3e6fe0bd';
 // 第117回 G2班: 宝の地図の 主の 宝箱の ★5 は 開けた 人の 職業の ★5 の 武器（shared/job5-loot.js）
-import { job5ChestItem } from '../job5-loot.js?v=3a1a369b76ce';
-import { CH1_CLEAR_OBJECTIVE } from '../data/story.js?v=3a1a369b76ce';
-import { upgradeSave, repairChar } from './save.js?v=3a1a369b76ce';
-import { exportCode, parseCode, importChar } from './transfer.js?v=3a1a369b76ce';
-import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js?v=3a1a369b76ce';
-import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js?v=3a1a369b76ce';
-import { isNightFor, timeFlag, fracFor } from './clock.js?v=3a1a369b76ce';
-import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js?v=3a1a369b76ce';
-import { walkSteps } from './perks.js?v=3a1a369b76ce';
-import { warpLanding, guardStair, stairGuarded } from './stairs.js?v=3a1a369b76ce';
+import { job5ChestItem } from '../job5-loot.js?v=682d3e6fe0bd';
+import { CH1_CLEAR_OBJECTIVE } from '../data/story.js?v=682d3e6fe0bd';
+import { upgradeSave, repairChar } from './save.js?v=682d3e6fe0bd';
+import { exportCode, parseCode, importChar } from './transfer.js?v=682d3e6fe0bd';
+import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js?v=682d3e6fe0bd';
+import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js?v=682d3e6fe0bd';
+import { isNightFor, timeFlag, fracFor } from './clock.js?v=682d3e6fe0bd';
+import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js?v=682d3e6fe0bd';
+import { walkSteps } from './perks.js?v=682d3e6fe0bd';
+import { warpLanding, guardStair, stairGuarded } from './stairs.js?v=682d3e6fe0bd';
 // 第117回 T班: 魔物の 卵（歩いて あたためる・主の 卵の 宝箱・メニュー。world/eggs.js）
-import { eggSteps, eggChestSteps, eggMenu } from './eggs.js?v=3a1a369b76ce';
-import { shelfHint } from '../data/secret-hints.js?v=3a1a369b76ce';
-import { migrateSky } from '../data/sky.js?v=3a1a369b76ce';
-import { migrateCh4 } from '../data/story-ch4.js?v=3a1a369b76ce';
-import { migrateCmdOffAll } from '../cmd-off.js?v=3a1a369b76ce';
+import { eggSteps, eggChestSteps, eggMenu } from './eggs.js?v=682d3e6fe0bd';
+import { shelfHint } from '../data/secret-hints.js?v=682d3e6fe0bd';
+import { migrateSky } from '../data/sky.js?v=682d3e6fe0bd';
+import { migrateCh4 } from '../data/story-ch4.js?v=682d3e6fe0bd';
+import { migrateCmdOffAll } from '../cmd-off.js?v=682d3e6fe0bd';
 // 第118回 R2（K1）: なくした 作戦（じゅもんせつやく）の 読みかえ
-import { migrateTacticsAll } from '../ai.js?v=3a1a369b76ce';
-import { repairObjective } from '../data/progress.js?v=3a1a369b76ce';
-import { wagonLook } from './wagon.js?v=3a1a369b76ce';
-import { medalSearchSteps, medalChestSteps } from './casino.js?v=3a1a369b76ce';
-import { ensureTmClears } from '../data/casino-tier.js?v=3a1a369b76ce';
-import { stepHazard } from './hazards.js?v=3a1a369b76ce';
-import { stepTremor } from './tremor.js?v=3a1a369b76ce';
-import { stepSand } from './time-glass.js?v=3a1a369b76ce';
-import { stepStars } from './star-sight.js?v=3a1a369b76ce';
-import { stepTokei } from './tokei.js?v=3a1a369b76ce';
-import { noteDungeonEntry } from './escape.js?v=3a1a369b76ce';
-import { notePyramidMove } from './pyramid.js?v=3a1a369b76ce';
-import { noteSecretMove, fixSecretPos, secretRespawn, pruneSecretStates } from './secret.js?v=3a1a369b76ce';
+import { migrateTacticsAll } from '../ai.js?v=682d3e6fe0bd';
+import { repairObjective } from '../data/progress.js?v=682d3e6fe0bd';
+import { wagonLook } from './wagon.js?v=682d3e6fe0bd';
+import { medalSearchSteps, medalChestSteps } from './casino.js?v=682d3e6fe0bd';
+import { ensureTmClears } from '../data/casino-tier.js?v=682d3e6fe0bd';
+import { stepHazard } from './hazards.js?v=682d3e6fe0bd';
+import { stepTremor } from './tremor.js?v=682d3e6fe0bd';
+import { stepSand } from './time-glass.js?v=682d3e6fe0bd';
+import { stepStars } from './star-sight.js?v=682d3e6fe0bd';
+import { stepTokei } from './tokei.js?v=682d3e6fe0bd';
+import { noteDungeonEntry } from './escape.js?v=682d3e6fe0bd';
+import { notePyramidMove } from './pyramid.js?v=682d3e6fe0bd';
+import { noteSecretMove, fixSecretPos, secretRespawn, pruneSecretStates } from './secret.js?v=682d3e6fe0bd';
 // 第37回 A: サファラ闘技場（だいほんの しょりを data/story-arena.js の ARENA_HOOKS に 入れる）
-import './arena.js?v=3a1a369b76ce';
+import './arena.js?v=682d3e6fe0bd';
 // 第38回 B: 職業の試練（だいほんの しょりを data/story-trials.js の TRIAL_HOOKS に 入れる）
-import './job-trials.js?v=3a1a369b76ce';
+import './job-trials.js?v=682d3e6fe0bd';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
-import { rivalHallEnter } from './rivals-r88.js?v=3a1a369b76ce';
-import { shownEquipKey } from '../look-equip.js?v=3a1a369b76ce';
+import { rivalHallEnter } from './rivals-r88.js?v=682d3e6fe0bd';
+import { shownEquipKey } from '../look-equip.js?v=682d3e6fe0bd';
 // 第67回 C: モンスター闘技場の その場の 対戦
-import { tickMonLive } from './monarena-live.js?v=3a1a369b76ce';
+import { tickMonLive } from './monarena-live.js?v=682d3e6fe0bd';
 // 第78回 3-10: 家族ミッション（world/missions.js）
-import { missionMessage, missionChest, missionFloor, chatName } from './missions.js?v=3a1a369b76ce';
+import { missionMessage, missionChest, missionFloor, chatName } from './missions.js?v=682d3e6fe0bd';
 // 第8章 第4幕「時のはざま」: 青い 火が 歩くと 消える（world/c8r-steps.js）
-import { stepC8r } from './c8r-steps.js?v=3a1a369b76ce';
+import { stepC8r } from './c8r-steps.js?v=682d3e6fe0bd';
 // 第90回 A班: 第3部 第1章 第1幕の 光の輪・星の子の 連れ（world/c9a-steps.js）
-import { stepC9a, c9aSnap, spicaFollows, spicaLook } from './c9a-steps.js?v=3a1a369b76ce';
+import { stepC9a, c9aSnap, spicaFollows, spicaLook } from './c9a-steps.js?v=682d3e6fe0bd';
 // 第91回 A班: 第3部 第1章 第2幕の 大地の下（柱の 明かりと 魔物。world/c9b-steps.js）
-import './c9b-steps.js?v=3a1a369b76ce';
+import './c9b-steps.js?v=682d3e6fe0bd';
 // 第92回 A班: 第3部 第1章 第3幕の さかさの 台と ふきぬけ（world/c9c-steps.js）
-import { stepC9c, noteC9cMove, c9cOnPlay, c9cChestSteps, c9cFlipSnap } from './c9c-steps.js?v=3a1a369b76ce';
+import { stepC9c, noteC9cMove, c9cOnPlay, c9cChestSteps, c9cFlipSnap } from './c9c-steps.js?v=682d3e6fe0bd';
 // 第93回 A班: 第3部 第1章 第4幕の スピカと ふた手に（ひびきの石・スピカの 明かり。world/c9d-steps.js）
-import { c9dSnap, spicaWalks9d } from './c9d-steps.js?v=3a1a369b76ce';
+import { c9dSnap, spicaWalks9d } from './c9d-steps.js?v=682d3e6fe0bd';
 // 第94回 A班: 第3部 第2章 第1幕の 溶岩に 追われる（world/c10a-steps.js）
-import { tickC10a, noteC10aMove, c10aSnap, c10aHold } from './c10a-steps.js?v=3a1a369b76ce';
+import { tickC10a, noteC10aMove, c10aSnap, c10aHold } from './c10a-steps.js?v=682d3e6fe0bd';
 // 第95回 A班: 第3部 第2章 第2幕の 水の 高さ・こっそり（world/c10b-steps.js）
-import { c10bFlag, stepC10b, noteC10bMove, c10bOnPlay, tickC10b, c10bSnap, C10B_API } from './c10b-steps.js?v=3a1a369b76ce';
+import { c10bFlag, stepC10b, noteC10bMove, c10bOnPlay, tickC10b, c10bSnap, C10B_API } from './c10b-steps.js?v=682d3e6fe0bd';
 // 第97回 A班: 第3部 第2章 第3幕の 音の 橋・おし出される 箱（world/c10c-steps.js）
-import { c10cFlag, stepC10c, c10cOnPlay, tickC10c, c10cSnap, C10C_API } from './c10c-steps.js?v=3a1a369b76ce';
+import { c10cFlag, stepC10c, c10cOnPlay, tickC10c, c10cSnap, C10C_API } from './c10c-steps.js?v=682d3e6fe0bd';
 // 第99回 A班: 第3部 第2章 第4幕の 星の 階段（門・いずみ・おどり場で 目を 覚ます。world/c10d-steps.js）
-import { c10dRespawn, c10dOnPlay, C10D_API } from './c10d-steps.js?v=3a1a369b76ce';
+import { c10dRespawn, c10dOnPlay, C10D_API } from './c10d-steps.js?v=682d3e6fe0bd';
 // 第100回 A班: 第3部 第3章 第1幕の ひとふで書きの 星座（world/c11a-steps.js）
-import { c11aInteract, stepC11a, tickC11a, c11aOnPlay, c11aSnap, C11A_API } from './c11a-steps.js?v=3a1a369b76ce';
+import { c11aInteract, stepC11a, tickC11a, c11aOnPlay, c11aSnap, C11A_API } from './c11a-steps.js?v=682d3e6fe0bd';
 // 第102回 A班: 第3部 第3章 第2幕の おもてと うら（月かげの 戸・光の ゆか・ランプ・助け。world/c11b-steps.js）
-import { c11bInteract, stepC11b, c11bOnPlay, c11bSnap } from './c11b-steps.js?v=3a1a369b76ce';
+import { c11bInteract, stepC11b, c11bOnPlay, c11bSnap } from './c11b-steps.js?v=682d3e6fe0bd';
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（かげの 台・光の さく・光の 橋・見はりの カード・助け。world/c11c-steps.js）
-import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cAlgolFollows } from './c11c-steps.js?v=3a1a369b76ce';
+import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cAlgolFollows } from './c11c-steps.js?v=682d3e6fe0bd';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（7色の 音の 台。1〜3階は 前の 幕の しくみの まま。world/c11d-steps.js）
-import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js?v=3a1a369b76ce';
-import { bossHintCheck } from './boss-hints.js?v=3a1a369b76ce';
+import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js?v=682d3e6fe0bd';
+import { bossHintCheck } from './boss-hints.js?v=682d3e6fe0bd';
 
 export const PROTOCOL_VERSION = 1;
 const SPARKLE_RESPAWN_MS = 20 * 60 * 1000;
@@ -609,14 +609,15 @@ export class GameWorld {
   // たおした まものが なかまに なりたがっている（レベルは いつも 1。party.js の befriendLevel）
   //   パーティーが あいていれば パーティー、いっぱいなら あいている 馬車、どちらも いっぱいの ときだけ だれが 酒場へ もどるか えらぶ
   //   share: いっしょに 戦った 家族の キャラの id（「はい」の とき その 人たちの 酒場にも 入る。world/recruit-share.js）
-  offerBefriend(s, species, level = befriendLevel(), share = null) {
+  //   opts.wait … 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（c.befriendWait の id。world/recruit-share.js）/ opts.from … いっしょに 戦った 人
+  offerBefriend(s, species, level = befriendLevel(), share = null, opts = {}) {
     const m = MONSTERS[species];
     if (!m || s.busy) return;
     const c = s.char;
     ensureCompanions(c);
     dropMissingFam(this, c);
     const id = 'o' + (++this.offerSeq || (this.offerSeq = 1)) + Math.floor(this.rng.next() * 1e6).toString(36);
-    s.befriendOffer = { id, species, level, share: Array.isArray(share) ? share : [] };
+    s.befriendOffer = { id, species, level, share: Array.isArray(share) ? share : [], wait: opts.wait || null };
     const p = partyOf(this, s);
     let yes;
     // 仲間が いっぱい（ROSTER_MAX）: 配合して あける・あずかり所へ 送る・さよなら・やめる（world/farewell.js。第35回・第43回 C）
@@ -644,14 +645,14 @@ export class GameWorld {
     runSteps(this, s, [
       ['showMon', species],
       ['sfx', 'sparkle'],
-      ['say', null, `なんと${m.name}が起き上がり\n仲間になりたそうにこちらを見ている！`],
+      ['say', null, opts.wait ? `${opts.from ? `${opts.from}と一緒に戦った` : ''}${m.name}が\n${c.name}の仲間にもなりたそうに\nこちらを見ている！` : `なんと${m.name}が起き上がり\n仲間になりたそうにこちらを見ている！`],
       ['choice', `${m.name}を仲間にしてあげますか？`, ['はい', 'いいえ'], [
         yes,
         [['say', null, `${m.name}はさびしそうに去っていった…`], ['befriend', id, false]],
       ]],
       ['showMon', null],
     ]);
-    if (p && p.members.length > 1) this.broadcastToParty(p, { t: 'toast', text: `${m.name}が${c.name}の仲間になりたそうにしている！` });
+    if (p && p.members.length > 1 && !opts.wait) this.broadcastToParty(p, { t: 'toast', text: `${m.name}が${c.name}の仲間になりたそうにしている！` });
   }
 
   broadcastPlayers() {
@@ -1275,6 +1276,8 @@ export class GameWorld {
       }
       // 第80回 E班: ボスに 負けた あと（いのりの場所で 目を 覚まして、けっかを 読みおわった あと）に ヒント（world/boss-hints.js）
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
+      // 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
+      if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);
       // さそわれて 来ていた 人が ひとりに なった → 自分の 冒険の 場所へ

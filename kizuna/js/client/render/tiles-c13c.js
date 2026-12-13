@@ -6,8 +6,8 @@
 // ・たつまきの 塔: ゆか（931）/ かべ（932）/ 風の もようの ゆか（933）/ 風の 窓（934）/ ふきぬけの 空（935）/
 //   風の ふく 足場（936。2コマ）/ 風の やんだ 足場（937）/ レバー（938・939）/ 閉じた とびら（940）/ 塔の 上の 胸かべ（941）・屋上（942）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=3a1a369b76ce';
-import { prand } from './pixel.js?v=3a1a369b76ce';
+import { T } from '../../shared/tiles.js?v=682d3e6fe0bd';
+import { prand } from './pixel.js?v=682d3e6fe0bd';
 
 export const MILL_FRAMES13C = 2;
 const WD = { d: '#5a3a22', b: '#8a6038', l: '#b88a58', cloth: '#f4ecd8', clothD: '#d8ccb0' };

@@ -14,18 +14,18 @@
 // ※ 第1部・第2部の ひみつに ふれる せりふは 書かない。カイは 出さない。少年の わけは まだ 書かない。もとの 作品の 名前・せりふは 使わない
 import {
   C9C, C9C_ACT2, C9C_MAP, C9C_BATTLE, C9C_BOSS_MON, C9C_RIDDLE_NAME, C9C_MECHA_NAME, C9C_TRACKS, NOTE_MI, ALGOL_NAME, C9C_SONG_REVERSED,
-} from '../maps/c9c-flags.js?v=3a1a369b76ce';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=3a1a369b76ce';
-import { UNDER_RAFT } from '../maps/c9b-flags.js?v=3a1a369b76ce';
-import { UNDER_POS } from '../maps/c9b-rows.js?v=3a1a369b76ce';
-import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=3a1a369b76ce';
-import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=3a1a369b76ce';
-import { TRIO9A } from './story-c9a.js?v=3a1a369b76ce';
-import { MONSTERS } from './monsters.js?v=3a1a369b76ce';
-import { SHOPS } from './shops.js?v=3a1a369b76ce';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=3a1a369b76ce';
-import { C9C_SHOP_ADD } from './items-c9c.js?v=3a1a369b76ce';
-import { mergeBossHints } from './boss-hints.js?v=3a1a369b76ce';
+} from '../maps/c9c-flags.js?v=682d3e6fe0bd';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=682d3e6fe0bd';
+import { UNDER_RAFT } from '../maps/c9b-flags.js?v=682d3e6fe0bd';
+import { UNDER_POS } from '../maps/c9b-rows.js?v=682d3e6fe0bd';
+import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=682d3e6fe0bd';
+import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=682d3e6fe0bd';
+import { TRIO9A } from './story-c9a.js?v=682d3e6fe0bd';
+import { MONSTERS } from './monsters.js?v=682d3e6fe0bd';
+import { SHOPS } from './shops.js?v=682d3e6fe0bd';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=682d3e6fe0bd';
+import { C9C_SHOP_ADD } from './items-c9c.js?v=682d3e6fe0bd';
+import { mergeBossHints } from './boss-hints.js?v=682d3e6fe0bd';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

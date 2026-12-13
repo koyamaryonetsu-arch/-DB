@@ -1,25 +1,25 @@
 // だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=3a1a369b76ce';
-import { ITEMS } from '../data/items.js?v=3a1a369b76ce';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=3a1a369b76ce';
-import { startFixedBattle } from './battles.js?v=3a1a369b76ce';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=3a1a369b76ce';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=3a1a369b76ce';
-import { sayFarewell } from './farewell.js?v=3a1a369b76ce';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=682d3e6fe0bd';
+import { ITEMS } from '../data/items.js?v=682d3e6fe0bd';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=682d3e6fe0bd';
+import { startFixedBattle } from './battles.js?v=682d3e6fe0bd';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=682d3e6fe0bd';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=682d3e6fe0bd';
+import { sayFarewell } from './farewell.js?v=682d3e6fe0bd';
 // 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=3a1a369b76ce';
-import { depositMonster, storeText } from './storage.js?v=3a1a369b76ce';
-import { tavernInfo, ensureStorage } from './party.js?v=3a1a369b76ce';
-import { MONSTERS } from '../data/monsters.js?v=3a1a369b76ce';
-import { shareBefriend } from './recruit-share.js?v=3a1a369b76ce';
-import { openService } from './services.js?v=3a1a369b76ce';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=3a1a369b76ce';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=3a1a369b76ce';
-import { GUESTS } from '../data/shops.js?v=3a1a369b76ce';
-import { unstickAll } from './hazards.js?v=3a1a369b76ce';
-import { MAPS, isBlocked } from '../maps/index.js?v=3a1a369b76ce';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=682d3e6fe0bd';
+import { depositMonster, storeText } from './storage.js?v=682d3e6fe0bd';
+import { tavernInfo, ensureStorage } from './party.js?v=682d3e6fe0bd';
+import { MONSTERS } from '../data/monsters.js?v=682d3e6fe0bd';
+import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=682d3e6fe0bd';
+import { openService } from './services.js?v=682d3e6fe0bd';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=682d3e6fe0bd';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=682d3e6fe0bd';
+import { GUESTS } from '../data/shops.js?v=682d3e6fe0bd';
+import { unstickAll } from './hazards.js?v=682d3e6fe0bd';
+import { MAPS, isBlocked } from '../maps/index.js?v=682d3e6fe0bd';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=3a1a369b76ce';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=682d3e6fe0bd';
 
 let runSeq = 1;
 
@@ -399,6 +399,8 @@ export class ScriptRun {
           const off = s.befriendOffer;
           if (!off || off.id !== a[0]) break;
           s.befriendOffer = null;
+          // 第131回 M: まっていた 魔物（家族の 冒険で 酒場が いっぱいだった）は、えらび おわったので けす（world/recruit-share.js）
+          if (off.wait) dropBefriendWait(s.char, off.wait);
           if (a[1] === false) break;
           // 仲間が いっぱいの ときは a[2] の 仲間と さよならしてから（world/farewell.js）
           if (a[2]) this.say(sayFarewell(w, s, a[2]));
@@ -421,7 +423,7 @@ export class ScriptRun {
           // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
           const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
           if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
-          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいで、\n${sh.spName}は入れなかった…`);
+          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいなので、\n${sh.spName}をどうするか、後で選んでもらおう。`);
           w.sendSelf(s);
           break;
         }

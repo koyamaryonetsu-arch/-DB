@@ -21,17 +21,17 @@
 //   ワイダムマシンは 1体 なので ねらいは かえない。知って いる 人（色の 文を 読んだ 人）は、攻撃する 時に 弱点の 属性の 技が あれば それを 使う。
 //   完全オート・自動の 仲間は ふつうの オートの まま（弱点の 技は ダメージの みつもりで えらばれる 時だけ）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕・第2幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=3a1a369b76ce';
-import { ABILITIES } from './data/abilities.js?v=3a1a369b76ce';
+import { MONSTERS } from './data/monsters.js?v=682d3e6fe0bd';
+import { ABILITIES } from './data/abilities.js?v=682d3e6fe0bd';
 import {
   C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, BUBBLE_NAME, BALL_NAME, WAIDAM_NAME, MACHINE_NAME, WAIDAM_COLORS, WAIDAM_ACTIONS,
-} from './data/monsters-c12c.js?v=3a1a369b76ce';
-import { TRAP, FLOAT } from './data/abilities-c12c.js?v=3a1a369b76ce';
-import { pickPeople } from './battle-c9a.js?v=3a1a369b76ce';
-import { peopleOf10 } from './battle-c10a.js?v=3a1a369b76ce';
-import { canUse } from './ai.js?v=3a1a369b76ce';
+} from './data/monsters-c12c.js?v=682d3e6fe0bd';
+import { TRAP, FLOAT } from './data/abilities-c12c.js?v=682d3e6fe0bd';
+import { pickPeople } from './battle-c9a.js?v=682d3e6fe0bd';
+import { peopleOf10 } from './battle-c10a.js?v=682d3e6fe0bd';
+import { canUse } from './ai.js?v=682d3e6fe0bd';
 // たがいに よびあうが、つかうのは たたかいの 中だけ（battle-temple.js と おなじ）
-import { pub } from './battle.js?v=3a1a369b76ce';
+import { pub } from './battle.js?v=682d3e6fe0bd';
 
 export { TRAP, FLOAT };
 

@@ -7,15 +7,15 @@
 //   ⑤ 画面の 上に「さかさ」の しるし。主人公の 絵は さかさに しない（見やすさ）
 //   ちがう 向きの 家族は うすく 見える（snap の fp）。天じょうの 宝箱は ふつうの 時は うすく 上に 見える
 // 2D も 2.5D も 同じ 計算
-import { TILE_INFO } from '../shared/tiles.js?v=3a1a369b76ce';
-import { tileAt } from '../shared/maps/index.js?v=3a1a369b76ce';
-import { TS } from './render/tiles.js?v=3a1a369b76ce';
-import { ctxOf } from './render/pixel.js?v=3a1a369b76ce';
-import { paintRaft } from './render/c9c-npc-art.js?v=3a1a369b76ce';
+import { TILE_INFO } from '../shared/tiles.js?v=682d3e6fe0bd';
+import { tileAt } from '../shared/maps/index.js?v=682d3e6fe0bd';
+import { TS } from './render/tiles.js?v=682d3e6fe0bd';
+import { ctxOf } from './render/pixel.js?v=682d3e6fe0bd';
+import { paintRaft } from './render/c9c-npc-art.js?v=682d3e6fe0bd';
 // 第93回 A班: 岸の ひびきの石で 歌って いる スピカの まわりも ふたごの道と 同じ 明かり（client/c9d-view.js）
-import { c9dSingingSpica } from './c9d-view.js?v=3a1a369b76ce';
-import { LIGHT_SPICA9D } from '../shared/maps/c9d-lane.js?v=3a1a369b76ce';
-import { raftAt10b } from './c10b-view.js?v=3a1a369b76ce';
+import { c9dSingingSpica } from './c9d-view.js?v=682d3e6fe0bd';
+import { LIGHT_SPICA9D } from '../shared/maps/c9d-lane.js?v=682d3e6fe0bd';
+import { raftAt10b } from './c10b-view.js?v=682d3e6fe0bd';
 
 // ───── 向き ─────
 export const myFlip9c = (field) => !!field.map?.c9cPyr && !!field.game?.me?.c9cFlip;

@@ -7,13 +7,14 @@
 //   - 戦いに 出ていた 人 … 戦いの おわりの ctx.sids（とちゅうから かけつけた 人・馬車に 乗った 人・
 //     通信が とぎれて オートで 戦っていた 人も）。同じ パーティーでも 戦いに 出ていない 人・オフラインの 人は 入らない
 //   - 家族の キャラの「うつし」（サポートの 仲間）は 入れない（その 人は 遊んでいない。ひとりの 時と 同じに するため）
-//   - 酒場が いっぱい（ROSTER_MAX）なら 入れない（今の しくみと 同じ。その 人に「いっぱいだった」と 知らせる）
+//   - 酒場が いっぱい（ROSTER_MAX）なら、その 人に ふだんと 同じ「どうする？」の まどを 出す（第131回 M。下の befriendWait）
 // ・知らせ: 遊んでいる 人には その 場で（戦いの けっかを とじてから）。今 いない 人は c.tavernNews に のこし、
 //   つぎに 入った ときに 出す（world.js の takeTavernNews）
-import { MONSTERS } from '../data/monsters.js?v=3a1a369b76ce';
-import { addMonsterEntry } from './party.js?v=3a1a369b76ce';
+import { MONSTERS } from '../data/monsters.js?v=682d3e6fe0bd';
+import { addMonsterEntry } from './party.js?v=682d3e6fe0bd';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=682d3e6fe0bd';
 // 第50回 N6: 家族から もらった 道具の 知らせも 同じ 所に のこす（world/gift.js）
-import { giftNewsText } from './gift.js?v=3a1a369b76ce';
+import { giftNewsText } from './gift.js?v=682d3e6fe0bd';
 
 export const TAVERN_NEWS_MAX = 10;
 
@@ -45,6 +46,7 @@ export function tavernNewsText(n) {
 }
 
 // 「はい」で 仲間に なった あと: 家族の 酒場にも 入れる。もどりち: { got: [入った 人], full: [いっぱいだった 人], spName }
+//   第131回 M: いっぱいだった 人には、その 人の 手が あいた 時に ふだんと 同じ えらぶ まどを 出す（queueBefriendWait）
 export function shareBefriend(world, s, species, level, share) {
   const got = [], full = [];
   const spName = MONSTERS[species]?.name || '';
@@ -55,6 +57,11 @@ export function shareBefriend(world, s, species, level, share) {
     if (!c || c === s?.char) continue;
     const r = addMonsterEntry(c, species, level);
     if (!r.ok && !r.full) continue;
+    if (r.full) {
+      // 酒場が いっぱい: その 人の キャラに「まっている 魔物」を のこす（今 いない 人も、つぎに 入った 時に えらべる）
+      if (queueBefriendWait(c, species, level, from)) full.push(c.name);
+      continue;
+    }
     const note = r.ok ? { species, name: r.name, from, who: c.name } : { species, from, who: c.name, full: true };
     (r.ok ? got : full).push(c.name);
     const m = liveSession(world, id);
@@ -76,4 +83,49 @@ export function takeTavernNews(c) {
   const list = Array.isArray(c.tavernNews) ? c.tavernNews : [];
   delete c.tavernNews;
   return list.filter((n) => n && typeof n === 'object').map(tavernNewsText);
+}
+
+// ───────────── 第131回 M: 家族の 冒険に 加わって いる 時、自分の 酒場が いっぱいでも 選ばせる ─────────────
+// 家族の 声（2026-12-13）「誰かの冒険に加わっている時に、酒場がいっぱいだと仲間にならない。普段の時と同じように、どうするか選ばせて」
+// ・c.befriendWait … まっている 魔物の ならび（{ id, species, level, from }。BEFRIEND_WAIT_MAX まで。キャラと いっしょに のこる）
+// ・その 人の 手が あいたら（台本・戦い・けっかの まどが ない 時。world.js の tick → checkBefriendWait）、
+//   world.js の offerBefriend で ふだんと 同じ「はい／いいえ」→ いっぱいなら 4たく（world/farewell.js の befriendFullSteps）
+// ・まどは その 人だけ（runSteps）。家族の ほかの 人は 待たない。えらぶ 前に 冒険が 進んでも 魔物は 待っている
+// ・えらび おわる（仲間に した・いいえ・やめる）まで ならびから けさない（scripts.js の 'befriend' → dropBefriendWait）。
+//   とちゅうで 通信が 切れても、つぎに 入った 時に また たずねる
+export const BEFRIEND_WAIT_MAX = 5;
+
+const waitOk = (w) => w && typeof w === 'object' && typeof w.id === 'string' && !!MONSTERS[w.species] && !!MONSTER_FRIENDS[w.species];
+
+export function befriendWaitList(c) {
+  return Array.isArray(c?.befriendWait) ? c.befriendWait.filter(waitOk) : [];
+}
+
+export function queueBefriendWait(c, species, level, from) {
+  if (!c || !MONSTERS[species] || !MONSTER_FRIENDS[species]) return false;
+  const id = 'w' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+  const lv = Math.max(1, Math.floor(Number(level) || 1));
+  c.befriendWait = [...befriendWaitList(c), { id, species, level: lv, from: String(from || '') }].slice(-BEFRIEND_WAIT_MAX);
+  return true;
+}
+
+export function dropBefriendWait(c, id) {
+  if (!c || c.befriendWait === undefined) return;
+  const list = befriendWaitList(c).filter((w) => w.id !== id);
+  if (list.length) c.befriendWait = list;
+  else delete c.befriendWait;
+}
+
+// 手が あいて いれば、まっている 魔物の まどを 出す（world.js の tick から）
+export function checkBefriendWait(world, s) {
+  if (!s?.char || s.char.befriendWait === undefined) return false;
+  if (!world.sessions.has(s.id) || !s.inWorld || s.busy || s.away || s.battleId || (s.reading && s.invuln > 0)) return false;
+  const list = befriendWaitList(s.char);
+  if (!list.length) {
+    delete s.char.befriendWait;
+    return false;
+  }
+  const w = list[0];
+  world.offerBefriend(s, w.species, w.level, null, { wait: w.id, from: w.from });
+  return !!s.busy;
 }
