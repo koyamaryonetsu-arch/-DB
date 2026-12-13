@@ -200,7 +200,8 @@ test('オフライン: パーティーを ぬけた 人・離れて 戦ってい
   assert.deepEqual(yui3.msgs.find((m) => m.t === 'enter').tavernNews, []);
 });
 
-test('酒場が いっぱいの 人には 入らない（こわれない・知らせ）。ほかの 人には 入る', { timeout: 90000 }, async () => {
+// 第131回 M: いっぱいの 人には ふだんと 同じ えらぶ まどが 出る（ここでは「いいえ」。くわしくは test/recruit-multi-r131.test.js）
+test('酒場が いっぱいの 人は 自分で えらぶ（いいえなら 入らない・こわれない）。ほかの 人には 入る', { timeout: 90000 }, async () => {
   const { world, bots, chars } = await family();
   const [papa, yui, ken] = bots;
   const [pc, yc, kc] = chars;
@@ -210,6 +211,7 @@ test('酒場が いっぱいの 人には 入らない（こわれない・知�
   const before = clone(kc.companions);
   const restore = forceBefriend(world);
   papa.choice = 0;
+  ken.choice = 1;
   fight(world, papa);
   assert.ok(await settleAll(world, bots));
   restore();
@@ -217,8 +219,9 @@ test('酒場が いっぱいの 人には 入らない（こわれない・知�
   assert.equal(monsters(yc).length, 1);
   assert.deepEqual(kc.companions, before, 'ケンの 仲間は そのまま');
   assert.ok(!kc.bestiary?.pururin?.friend, '入らなかった ので 図鑑の「仲間にした」も 増えない');
-  assert.ok(toasts(ken).some((t) => /酒場がいっぱいで入れなかった/.test(t)));
-  assert.ok(said(papa, /ケンの酒場はいっぱいで/));
+  assert.ok(said(ken, /パパと一緒に戦ったぷるりんが\nケンの仲間にも/), 'ケンに えらぶ まどが 出た');
+  assert.equal(kc.befriendWait, undefined, 'えらび おわったら けす');
+  assert.ok(said(papa, /ケンの酒場はいっぱいなので/));
   assert.ok(said(papa, /ユイの酒場にも/));
 });
 
