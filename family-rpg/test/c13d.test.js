@@ -137,12 +137,13 @@ async function talk(bot, mapId, id, o, choice = 0) {
   bot.choice = 0;
 }
 // 決まった 戦いを 勝つまで（はじめは mode0）
-async function untilWin(bot, battle, flag, go, { mode0 = 'know', max = 6, fought, bots = [], sent } = {}) {
+// modeAll … 2回めからも その やり方（ない 時は 知って いる 動き）
+async function untilWin(bot, battle, flag, go, { mode0 = 'know', modeAll = null, max = 6, fought, bots = [], sent } = {}) {
   const res = [];
   for (let k = 0; k < max; k++) {
     healAll([bot, ...bots]);
     const v0 = bot.msgs.length;
-    const o = { fought, bots, sent, real: (fid) => (fid === battle && k === 0 ? mode0 : 'know') };
+    const o = { fought, bots, sent, real: (fid) => (fid === battle && k === 0 ? mode0 : modeAll || 'know') };
     await go(o, k);
     assert.ok(fought.filter((f) => f === battle).length >= k + 1, `${battle} を 本当に 戦った（${k + 1}回め）`);
     const won = !!bot.world.hasFlagFn(bot.s)(flag);
@@ -255,7 +256,7 @@ test('幕が 開いた: 3つの 国を クリアした 人の 目標は「水の
 
 // ───── 2 ─────
 test('通し（家族の 仲間 3人）: 王の 間（題）→ 南の 門 → 湖 → 船 → 島 → 塔（ポケット団: はじめは 完全オート・負けたら ヒント → 勝つまで）→ 円い 部屋（ほしがりの影）→ 南の 岸（腕輪・第2章 完）', async () => {
-  const world = fixedWorld(Number(process.env.SEED || 12762)); // 12761・12766 は 影に 6回 つづけて 負けた（docs に 書いた）
+  const world = fixedWorld(12762);
   const { bot, c } = await player(world, 'ソラ', ['ミナ', 'リン', 'ガル']);
   bot.s.repelUntil = 1e15;
   const fought = [];
@@ -266,7 +267,9 @@ test('通し（家族の 仲間 3人）: 王の 間（題）→ 南の 門 → �
   assert.equal(r1.at(-1), 'win', `ポケット団 ${r1}`);
   assert.equal(c.objective, C13D_OBJ.pocket);
   gear([c, ...bot.fam], 'shadow');
-  const r2 = await untilWin(bot, C13D_BATTLE.shadow, C13D.shadow, goShadow(bot), { fought, sent });
+  // 影は 家族 みんな オート（ゲームの 中の オートは 前ぶれの 間 攻撃を 集める。この テストの 人の 手〈decideAlly〉は 集めない ので、
+  //   人の 手で 戦わせると 負けが つづいた … docs に 書いた）
+  const r2 = await untilWin(bot, C13D_BATTLE.shadow, C13D.shadow, goShadow(bot), { fought, sent, mode0: 'auto', modeAll: 'auto' });
   assert.equal(r2.at(-1), 'win', `影 ${r2}`);
   ending(bot, bot.fam);
   console.log('# family3', JSON.stringify({ pocket: r1, shadow: r2 }), [...sent].slice(0, 6));

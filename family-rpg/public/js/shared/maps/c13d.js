@@ -129,7 +129,7 @@ function buildLake() {
   // 魔物: 岸の 歩ける 所（入口・さん橋・島・南の 岸の 谷を 見る 所の まわりは 出ない）
   const quiet = [P.arrive, ...P.north, P.pierN, ...P.boatN, P.view, ...P.mist];
   m.zoneAt = (x, y) => {
-    if (!LAKE_WALK.has(at(rows)(x, y)) || onIsland(x, y) || near(quiet, x, y, 3)) return 'safe:c13d';
+    if (!LAKE_WALK.has(at(rows)(x, y)) || onIsland(x, y) || near(quiet, x, y, 3) || near([P.view], x, y, 7)) return 'safe:c13d'; // 南の 岸の 場面 5 の まわりも 出ない
     return tableOr(C13D_TABLE.lake, 'safe:wait');
   };
   if (ENCOUNTER_TABLES[C13D_TABLE.lake]) m.spawnCounts = { [C13D_TABLE.lake]: 10 };

@@ -31,7 +31,7 @@ function paintShadow(dir, f) {
     p.ellipse(18, 16, 6, 5, D);
   } else {
     // 光る 目・口
-    p.ellipse(14, 16, 2, 1.4, '#f8e040'); p.ellipse(22, 16, 2, 1.4, '#f8e040');
+    p.ellipse(14, 16, 2, 1.4, '#ffd860'); p.ellipse(22, 16, 2, 1.4, '#ffd860'); // B班の 戦いの え と 同じ 金色の 目
     p.set(14, 16, '#ffffff'); p.set(22, 16, '#ffffff');
     p.hline(15, 21, 22, '#0a0610'); p.set(16, 23, '#0a0610'); p.set(20, 23, '#0a0610');
   }
