@@ -325,3 +325,41 @@
 - `world/services.js`：import・`openService` と `serviceAction` の `storage`・`'recruit'` の `store`・配合の ことば（あずかり所に いる）
 - `world/world.js`：`offerBefriend` の 1行（`befriendFullSteps`）
 - テスト：`test/storage-r43.test.js`（新しい）・`test/breed-r35.test.js` の さよならの テスト（えらぶ文が 1つ ふえた）
+
+## R131M の 実装メモ（2026年12月13日。家族の 冒険に 加わって いる 時も、いっぱいなら 選べる）
+
+家族の 声：「誰かの冒険に加わっている時に、酒場がいっぱいだと仲間にならない。普段の時と同じように、どうするか選ばせて」
+
+### わけ
+
+- マルチで 魔物が 仲間に なりたがると、受け取る 人（戦いに 出ていた リーダー）だけに `offerBefriend` の 台本（はい／いいえ → いっぱいなら 4たく）が 出る
+- 一緒に 戦った 家族は `world/recruit-share.js` の `shareBefriend` で 酒場に 入れる だけ。その 人の 仲間が いっぱい（40）だと `addMonsterEntry` が `full` を かえし、「酒場がいっぱいで入れなかった…」の 知らせだけで おわって いた（まどを 出す 道が なかった）
+
+### 直した 所
+
+- `world/recruit-share.js`
+  - `shareBefriend`：いっぱいの 人は `queueBefriendWait(c, species, level, from)` で キャラに「まっている 魔物」（`c.befriendWait`。`{ id, species, level, from }`・5まで・古い 物から 消える）を のこす。`tavernNews` の「入れなかった」は もう 出さない（古い セーブの 知らせの 文は そのまま 読める）
+  - `checkBefriendWait(world, s)`：その 人の 手が あいたら（台本・戦い・けっかの まど・`away` で ない 時）、`world.offerBefriend(s, …, { wait, from })` で ふだんと 同じ 台本を **その 人だけに** 出す。こわれた 物・知らない 魔物は 無視して 消す
+  - `befriendWaitList`・`dropBefriendWait`・`BEFRIEND_WAIT_MAX = 5`
+- `world/world.js`
+  - `offerBefriend(s, species, level, share, opts)`：`opts.wait` が あれば 最初の ことばを「〇〇と一緒に戦った△△が／ケンの仲間にもなりたそうに／こちらを見ている！」（3行。スマホで はみ出さない）に。家族への「なりたそうにしている」の 知らせは 出さない。`s.befriendOffer.wait` に id
+  - `tick`：`s.char.befriendWait` が ある 人だけ `checkBefriendWait`（1行）
+- `world/scripts.js` の `'befriend'`：`off.wait` が あれば えらび おわった（はい・いいえ・やめる）ので `dropBefriendWait`。リーダーへの ことばは「ケンの酒場はいっぱいなので、／ぷるりんをどうするか、後で選んでもらおう。」
+- 4たく（配合してあける・預かり所へ送る・だれかとさよならする・やめる）・配合の 画面（あける モード）は 今までの 物を そのまま 使う（その 人の 酒場・あずかり所）
+
+### 家族の 進みを 止めない・魔物を 失わない
+
+- まどは その 人の `runSteps` だけ（busy に なるのも その 人だけ）。リーダーたちは 歩く・次の 戦いへ 行ける（えらんで いる 人は 戦いに 引きこまない。物語の 台本も いつもの `!m.busy` で 待たない）
+- えらび おわるまで `c.befriendWait` から 消さない。とちゅうで 通信が 切れても・戦いの とちゅうで とぎれて オートで 戦った 人でも、つぎに 入って けっかを 読みおわった 時に また たずねる。セーブ（`save.js` は 知らない 項目を のこす）・データ合わせ（`merge.js` の ふつうの `pick`）で 消えない
+- ひとりの 時・リーダーの 時は 今と まったく 同じ（`opts` なし）
+
+### 卵・手配の 魔物
+
+- 卵（`world/eggs.js`）は 自分の 卵が かえる しくみで、リーダーかどうかに 関係なく 同じ（いっぱいなら 預かり所 → どちらも いっぱいなら かえらずに 待つ）。マルチだけの 問題は ないので さわらない
+- 手配の 魔物（`world/quests-v2.js` の `QV_HOOKS.befriend`）は リーダー（`run.owner`）だけが もらう しくみで、加わって いる 人には もともと 入らない。同じ 流れでは ないので さわらない
+
+### テスト
+
+- `test/recruit-multi-r131.test.js`（8こ）：加わって いる 人だけに まど → 預かり所へ送る／えらぶ 前に パパたちが 次の 戦いへ 進んでも 待っている・通信が 切れても 出しなおす → さよなら／配合して あける（その 人の 酒場の 配合の 画面）／いいえ・やめる／戦いの とちゅうで とぎれた 人（セーブ・データ合わせ）／ならびの 決まり／`shareBefriend` の かえりち／文字の チェック
+- `test/shared-recruit.test.js` の「酒場が いっぱいの 人」の テストを 新しい 流れに（ケンは「いいえ」を 選ぶ → 仲間は そのまま・まどが 出た・リーダーへの ことば）
+- ブラウザ（Playwright・PC の パパ ＋ スマホの ケン）：ケンだけに「パパと一緒に戦ったぷるりんが…」→ はい → 4たく（パパは 動ける）→ 預かり所へ送る → 「ぷるるが仲間に加わった！」。エラー 0
