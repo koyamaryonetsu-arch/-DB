@@ -73,15 +73,31 @@ test('赤い電車は 電車の 形: 長い 車体・パンタグラフ（屋根
   const [fw, fh] = vehicleSize('red_train', 'front');
   const p = paintVehicle('red_train', 'front', 0, 'front');
   const at = (x, y) => p.px[y * fw + x];
+  // 前から: 自分の 車両の 屋根の 上に パンタグラフ（絵の 下 52ドット が 自分の 車両）
+  const top = fh - 52;
   let topMid = 0;
-  for (let y = 0; y < 8; y++) for (let x = fw / 2 - 6; x < fw / 2 + 6; x++) if (at(x, y)) topMid++;
+  for (let y = top; y < top + 8; y++) for (let x = fw / 2 - 6; x < fw / 2 + 6; x++) if (at(x, y)) topMid++;
   assert.ok(topMid > 6, 'パンタグラフ');
+  // 前・うしろから: 自分の 車両の 向こうへ 後ろの 車両が つづく（上の ほうにも 絵が ある・車両の つなぎ目の くらい 線）
+  for (const view of ['front', 'back']) {
+    const q = paintVehicle('red_train', view, 0, 'back');
+    let far = 0, gaps = 0;
+    for (let y = 0; y < top; y++) { let row = 0; for (let x = 0; x < fw; x++) if (q.px[y * fw + x]) { far++; if (q.px[y * fw + x] === '#2a2a34') row++; } if (row > 8) gaps++; }
+    assert.ok(far > 200 && gaps >= 1, `${view}: 後ろの 車両 ${far} つなぎ目 ${gaps}`);
+  }
   for (let y = fh - 6; y < fh - 2; y++) for (const x of [1, 2, fw - 3, fw - 2]) assert.notEqual(at(x, y), '#2a2630', `タイヤの 色 ${x},${y}`);
   // よこ: 下の 線路（はばいっぱいの 線）
   const q = paintVehicle('red_train', 'side', 0, 'front');
   let rail = 0;
-  for (let x = 0; x < sw; x++) if (q.px[48 * sw + x]) rail++;
+  for (let x = 0; x < sw; x++) if (q.px[47 * sw + x]) rail++;
   assert.ok(rail > sw * 0.9, `線路 ${rail}`);
+  // よこ: 2両（連結の ほろの くらい たて線が まん中あたりに ある）・まどが ならぶ（すきとおった 穴が 5つ 以上）
+  let bellows = 0;
+  for (let x = 30; x < 70; x++) { let n = 0; for (let y = 18; y < 38; y++) if (q.px[y * sw + x] === '#2a2a34' || q.px[y * sw + x] === '#4a4a56') n++; if (n > 12) bellows++; }
+  assert.ok(bellows >= 2, `連結 ${bellows}`);
+  let holes = 0, inHole = false;
+  for (let x = 0; x < sw; x++) { const empty = !q.px[22 * sw + x]; if (empty && !inHole) holes++; inHole = empty; }
+  assert.ok(holes >= 5, `まど ${holes}`);
   assert.ok(overlap(SHAPES.red_train, SHAPES.town_bus) < 0.7, `バスと ちがう ${overlap(SHAPES.red_train, SHAPES.town_bus).toFixed(3)}`);
   assert.ok(overlap(SHAPES.red_train, SHAPES.commuter_train) < 0.9, '満員電車と ちがう');
 });

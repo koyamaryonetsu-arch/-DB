@@ -34,23 +34,23 @@ export function addR131VehicleArt(ART, kit) {
       if (layer !== 'front') return;
       if (view === 'side') {
         // まどから 出る 応えんの 旗（ゆれる）と 野球の ボールの しるし
-        [40, 54, 67].forEach((x, i) => {
+        [37, 66, 78].forEach((x, i) => {
           const wv = [0, 1, -1][(f + i) % 3];
           kit.seg(p, x, 22, x + 2, 9, '#8a8e9a', 0.8);
           kit.poly(p, [[x + 2, 9], [x + 9, 10 + wv], [x + 2, 14]], FLAGS[i]);
         });
-        p.ellipse(48, 37, 2.6, 2.6, '#ffffff'); kit.seg(p, 46.5, 35.5, 47.5, 38.5, '#e04040'); kit.seg(p, 49.5, 35.5, 48.5, 38.5, '#e04040');
+        p.ellipse(44, 37, 2.6, 2.6, '#ffffff'); kit.seg(p, 42.5, 35.5, 43.5, 38.5, '#e04040'); kit.seg(p, 45.5, 35.5, 44.5, 38.5, '#e04040');
         return;
       }
       for (const sx of [-1, 1]) {
-        const x = 20 + sx * 15, wv = [0, 1, -1][f];
-        kit.seg(p, x, 22, x + sx * 2, 9, '#8a8e9a', 0.8);
-        kit.poly(p, [[x + sx * 2, 9], [x + sx * 8, 10 + wv], [x + sx * 2, 14]], FLAGS[sx > 0 ? 1 : 0]);
+        const x = 20 + sx * 15, wv = [0, 1, -1][f], D = DEPTH;
+        kit.seg(p, x, 22 + D, x + sx * 2, 9 + D, '#8a8e9a', 0.8);
+        kit.poly(p, [[x + sx * 2, 9 + D], [x + sx * 8, 10 + wv + D], [x + sx * 2, 14 + D]], FLAGS[sx > 0 ? 1 : 0]);
       }
     },
     fx(p, view, f) {
       const w = view === 'side' ? 96 : 40;
-      for (let i = 0; i < 8; i++) { const x = 3 + ((i * 23 + f * 9) % (w - 6)), y = 2 + ((i * 7 + f * 5) % 14); p.set(x, y, kit.rgba(FLAGS[i % 4], 0.9)); p.set(x + 1, y + 1, kit.rgba(FLAGS[(i + 1) % 4], 0.7)); }
+      for (let i = 0; i < 8; i++) { const x = 3 + ((i * 23 + f * 9) % (w - 6)), y = 2 + ((i * 7 + f * 5) % 14) + (view === 'side' ? 0 : DEPTH); p.set(x, y, kit.rgba(FLAGS[i % 4], 0.9)); p.set(x + 1, y + 1, kit.rgba(FLAGS[(i + 1) % 4], 0.7)); }
     },
   }));
   addR131PrizeArt(ART, kit, put);
@@ -66,8 +66,17 @@ export function addR131VehicleArt(ART, kit) {
   addR131MoreArt(ART, kit, put);
 }
 
-// ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結の すき間・台車の 小さな 車輪・線路） ─────────────
-// o.nose: 'slant'（流線形の 特急）| 'flat'（四角い 通勤電車）
+// ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結・台車の 小さな 車輪・線路） ─────────────
+// o.nose: 'slant'（流線形の 特急）| 'flat'（四角い 通勤電車）| 'bullet'（新幹線の ような 長い 鼻）
+//   よこ: 2両（先頭の 車両 ＋ 連結 ＋ 2両め）が 線路と じゃりの 上に ならぶ
+//   まえ・うしろ: 下に 自分の 車両の 顔、上へ 後ろの 車両が つづく（trainDepth。長さが 分かる）
+// 線路（じゃり・まくらぎ・2本の レール。まくらぎが コマで 流れる）
+function trackSide(p, f, w, G) {
+  for (let x = 0; x < w; x++) { p.set(x, G - 1, '#8a8274'); p.set(x, G, (x * 7) % 5 ? '#7a7264' : '#a89c8a'); p.set(x, G + 1, '#6a6254'); }
+  for (let x = -6 + ((3 - f) % 3) * 2; x < w; x += 6) p.rect(x, G - 2, 4, 2, '#6a4a32');
+  p.hline(0, w - 1, G - 3, '#d8dce4');
+  p.hline(0, w - 1, G - 2, '#7a7e8a');
+}
 function trainArt(kit, o) {
   const { box, seg, poly, rgba, shade } = kit;
   const SW = 96, FW = 40, H = 52, G = 50;
@@ -75,24 +84,18 @@ function trainArt(kit, o) {
   const glass = '#2a3a5a', glassL = '#6a8ab8', inner = '#1e2234';
   const roofT = o.roofT ?? 11, bodyB = 41; // やねの 上・車体の 下
   const winT = 15, winB = 30; // まどの 上下
-  const carEnd = o.next ? 85 : 92; // 車体の うしろの はし（その うしろに 連結の ほろ と 次の 車両）
-  const noseX = o.nose === 'slant' ? 15 : o.nose === 'bullet' ? 25 : 4;
-  const sleek = o.nose !== 'flat'; // 屋根が はじまる x
-  // 線路（まくらぎが コマで 流れる）
-  const rails = (p, f, w) => {
-    for (let x = -6 + ((3 - f) % 3) * 2; x < w; x += 6) p.rect(x, G - 1, 3, 2, '#6a4a32');
-    p.hline(0, w - 1, G - 2, '#8a8e9a');
-  };
+  const c1 = 50, c2 = 54; // 先頭の 車両の うしろ・2両めの 前
+  const noseX = o.nose === 'slant' ? 15 : o.nose === 'bullet' ? 22 : 4;
+  const sleek = o.nose !== 'flat';
   // 台車（2つの 小さな 車輪。スポークの 光が 回る）
   const bogie = (p, x, f) => {
-    p.rect(x - 7, bodyB, 15, 3, '#2a2a34');
-    for (const dx of [-4, 4]) {
-      p.ellipse(x + dx, G - 5, 3.2, 3.2, '#3a3a44');
-      p.ellipse(x + dx, G - 5, 1.8, 1.8, '#8a8e9a');
+    p.rect(x - 6, bodyB, 13, 3, '#2a2a34');
+    for (const dx of [-3.4, 3.4]) {
+      p.ellipse(x + dx, G - 6, 2.8, 2.8, '#3a3a44');
+      p.ellipse(x + dx, G - 6, 1.4, 1.4, '#8a8e9a');
       const a = f * 2.1 + dx;
-      p.set(x + dx + Math.cos(a) * 2.4, G - 5 + Math.sin(a) * 2.4, '#d8dce4');
+      p.set(x + dx + Math.cos(a) * 2, G - 6 + Math.sin(a) * 2, '#d8dce4');
     }
-    p.hline(x - 6, x + 6, G - 5, '#5a5a66');
   };
   const pantograph = (p, cx, top, f) => {
     const up = [0, 1, 0][f];
@@ -105,110 +108,92 @@ function trainArt(kit, o) {
     p.hline(cx - 6, cx + 6, ph, '#5a5a66');
     p.hline(cx - 5, cx + 5, ph + 1, '#3a3a46');
   };
+  const winHole = (p, a, b) => {
+    p.hline(a - 1, b + 1, winT - 1, bodyD);
+    p.hline(a - 1, b + 1, winB, bodyL);
+    for (let y = winT; y < winB; y++) { p.set(a - 1, y, bodyD); p.set(b + 1, y, bodyD); }
+    clear(p, a, winT, b - a + 1, winB - winT);
+    p.hline(a, b, winT, rgba('#c8e0ff', 0.55));
+    for (let y = winT; y < winB; y++) p.set(a, y, rgba('#c8e0ff', 0.4));
+  };
+  const door = (p, x) => {
+    p.rect(x, winT - 2, 6, bodyB - winT + 1, o.door);
+    p.vline(x + 3, winT - 2, bodyB - 1, shade(o.door, -0.3));
+    p.rect(x + 1, winT, 1, 7, glass); p.rect(x + 4, winT, 1, 7, glass);
+    if (o.crowd) { p.set(x + 1, winT + 3, '#f7d4ae'); p.set(x + 4, winT + 2, '#f7d4ae'); }
+  };
+  const bands = (p, a, b) => {
+    const by = winB + 2;
+    p.hline(a, b, by, o.band); p.hline(a, b, by + 1, o.band);
+    if (o.band2) p.hline(a, b, by + 2, o.band2);
+    if (o.steel) for (let x = a + 6; x < b; x += 4) p.vline(x, by + 4, bodyB - 2, shade(body, -0.08));
+    p.hline(a, b, bodyB - 1, bodyD);
+  };
+  const roofLine = (p, a, b) => {
+    p.hline(a + 1, b - 1, roofT, o.roof);
+    p.hline(a + 2, b - 2, roofT - 1, o.roof);
+    p.hline(a + 4, b - 4, roofT - 2, shade(o.roof, 0.15));
+  };
   const side = (p, f, layer) => {
     if (layer === 'back') {
       // まどの 中（くらい）。人は この 上・車体の 前
-      p.rect(noseX - 6, winT, carEnd - noseX + 4, winB - winT, inner);
+      p.rect(noseX - 8, winT, SW - noseX + 8, winB - winT, inner);
       if (o.crowd) {
-        // ぎゅうぎゅうの 人の 頭
         const hc = ['#2d2330', '#6b4226', '#3a3040', '#5a4a3a', '#8a5a3a'];
-        [22, 27, 33, 52, 57, 62, 68, 74, 80].forEach((x, i) => {
+        [18, 23, 40, 45, 60, 66, 72, 84, 90].forEach((x, i) => {
           p.ellipse(x, winB - 5 + (i % 2), 2.6, 3, hc[i % 5]);
           p.rect(x - 3, winB - 2, 6, 2, i % 2 ? '#3a4a6a' : '#5a5a6a');
         });
       }
       return;
     }
-    rails(p, f, SW);
-    bogie(p, 24, f);
-    bogie(p, 70, f);
-    // 車体
+    trackSide(p, f, SW, G);
+    bogie(p, 13, f); bogie(p, 40, f); bogie(p, 64, f); bogie(p, 88, f);
+    // ───── 先頭の 車両 ─────
     if (o.nose === 'bullet') {
-      poly(p, [[noseX, roofT], [carEnd, roofT], [carEnd, bodyB], [2, bodyB], [0, bodyB - 3], [3, winB + 3], [10, winT + 6], [noseX - 6, roofT + 2]], body);
+      poly(p, [[noseX, roofT], [c1, roofT], [c1, bodyB], [2, bodyB], [0, bodyB - 3], [3, winB + 3], [9, winT + 6], [noseX - 6, roofT + 2]], body);
     } else if (o.nose === 'slant') {
-      poly(p, [[noseX, roofT], [carEnd, roofT], [carEnd, bodyB], [3, bodyB], [1, bodyB - 6], [3, winB + 1], [noseX - 8, winT - 1]], body);
-    } else {
-      box(p, 3, roofT, carEnd - 3, bodyB - roofT, body, { r: 1 });
-    }
-    // やね（まるい かど）と 屋根の 上の きかい
-    p.hline(noseX + 1, carEnd - 1, roofT, o.roof);
-    p.hline(noseX + 2, carEnd - 2, roofT - 1, o.roof);
-    p.hline(noseX + 4, carEnd - 4, roofT - 2, shade(o.roof, 0.15));
-    if (o.wideFace) { for (const x of [20, 40, 74]) { box(p, x, roofT - 3, 8, 3, o.roof); p.hline(x + 1, x + 6, roofT - 2, shade(o.roof, -0.2)); } }
-    else { box(p, 36, roofT - 5, 12, 3, o.roof); p.hline(37, 46, roofT - 4, shade(o.roof, -0.2)); }
-    pantograph(p, 62, roofT - 2, f);
-    if (o.dome) {
-      // 展望の ガラスの ドーム（屋根の 上）
-      for (let y = roofT - 8; y < roofT; y++) { const t = (roofT - y) / 8; const hw = 13 * Math.sqrt(1 - t * t); p.hline(Math.round(40 - hw), Math.round(40 + hw), y, y < roofT - 6 ? o.roof : 'rgba(160,210,255,0.85)'); }
-      for (const x of [32, 40, 48]) p.vline(x, roofT - 6, roofT - 1, o.roof);
-    }
-    // まど（人が 見える 所は あける）
-    const holes = [];
-    const win = (x0, x1) => { holes.push([x0, x1]); };
-    if (o.seat === 'cab') {
-      win(noseX + 1, noseX + 9); // 運転席の よこまど
-    }
-    // 客室の まど（ドアの 間）
-    const doors = o.nose === 'bullet' ? [48, 76] : o.nose === 'slant' ? [30, 76] : [16, 38, 60, 78];
-    if (o.nose === 'bullet') { win(37, 45); win(56, 64); win(68, 73); } else if (o.nose === 'slant') { win(36, 46); win(50, 60); win(64, 72); } else { win(22, 34); win(44, 56); win(65, 74); }
-    for (const [a, b] of holes) {
-      // まどわく
-      p.hline(a - 1, b + 1, winT - 1, bodyD);
-      p.hline(a - 1, b + 1, winB, bodyL);
-      for (let y = winT; y < winB; y++) { p.set(a - 1, y, bodyD); p.set(b + 1, y, bodyD); }
-      // ガラスは まんなかを あけて、上だけ 光の すじ（人が 見える）
-      clear(p, a, winT, b - a + 1, winB - winT);
-      p.hline(a, b, winT, rgba('#c8e0ff', 0.55));
-      for (let y = winT; y < winB; y++) p.set(a, y, rgba('#c8e0ff', 0.4));
-    }
-    // 運転台の 前まど（ななめ・大きな ガラス）
+      poly(p, [[noseX, roofT], [c1, roofT], [c1, bodyB], [3, bodyB], [1, bodyB - 6], [3, winB + 1], [noseX - 8, winT - 1]], body);
+    } else box(p, 3, roofT, c1 - 3, bodyB - roofT, body, { r: 1 });
+    roofLine(p, noseX, c1);
+    if (o.wideFace) { for (const x of [16, 34]) { box(p, x, roofT - 3, 8, 3, o.roof); p.hline(x + 1, x + 6, roofT - 2, shade(o.roof, -0.2)); } }
+    else { box(p, 32, roofT - 4, 12, 3, o.roof); p.hline(33, 42, roofT - 3, shade(o.roof, -0.2)); }
+    if (o.nose === 'bullet') { winHole(p, noseX + 1, noseX + 7); door(p, 31); winHole(p, 39, 47); }
+    else if (o.nose === 'slant') { winHole(p, noseX + 1, noseX + 8); door(p, 26); winHole(p, 34, 46); }
+    else { door(p, 12); winHole(p, 20, 30); winHole(p, 33, 41); door(p, 43); }
+    // 運転台の 前まど・ライト・スカート
     if (o.nose === 'bullet') {
       poly(p, [[noseX - 6, roofT + 3], [noseX - 3, roofT + 3], [noseX - 9, winT + 5], [noseX - 13, winT + 6]], glass);
+      p.ellipse(3, bodyB - 5, 1.6, 1.2, o.headlight);
     } else if (o.nose === 'slant') {
-      poly(p, [[noseX - 1, winT - 1 + 0], [noseX + 0.5, winT - 1], [noseX - 6, winB], [noseX - 9, winB], [noseX - 8, winT + 4]], glass);
+      poly(p, [[noseX - 1, winT - 1], [noseX + 0.5, winT - 1], [noseX - 6, winB], [noseX - 9, winB], [noseX - 8, winT + 4]], glass);
       seg(p, noseX - 2, winT, noseX - 7, winB - 2, glassL);
-    } else {
-      p.rect(4, winT, 6, winB - winT, glass);
-      p.vline(5, winT + 1, winB - 2, glassL);
-    }
-    // ドア（ほそい まどつき）
-    for (const x of doors) {
-      p.rect(x, winT - 2, 6, bodyB - winT + 1, o.door);
-      p.vline(x + 3, winT - 2, bodyB - 1, shade(o.door, -0.3));
-      p.rect(x + 1, winT, 1, 7, glass); p.rect(x + 4, winT, 1, 7, glass);
-      if (o.crowd) { p.set(x + 1, winT + 3, '#f7d4ae'); p.set(x + 4, winT + 2, '#f7d4ae'); }
-    }
-    // おびの 線（白い 線・2本め）
-    const by = winB + 2;
-    p.hline(sleek ? 3 : 4, carEnd - 1, by, o.band);
-    p.hline(sleek ? 3 : 4, carEnd - 1, by + 1, o.band);
-    if (o.band2) p.hline(4, carEnd - 1, by + 2, o.band2);
-    // ステンレスの すじ
-    if (o.steel) for (let x = 12; x < carEnd; x += 4) p.vline(x, by + 4, bodyB - 2, shade(body, -0.08));
-    // 下の スカート（前の 下）と ライト
-    p.hline(3, carEnd - 1, bodyB - 1, bodyD);
-    if (o.nose === 'slant') {
-      poly(p, [[1, bodyB - 4], [10, bodyB - 2], [10, bodyB + 4], [3, bodyB + 4]], o.skirt);
+      poly(p, [[1, bodyB - 4], [10, bodyB - 2], [10, bodyB + 3], [3, bodyB + 3]], o.skirt);
       p.ellipse(3, bodyB - 7, 1.6, 1.2, o.headlight);
     } else {
-      p.rect(2, bodyB - 1, 8, 4, o.skirt);
-      p.rect(3, bodyB - 8, 2, 2, o.headlight);
+      p.rect(4, winT, 6, winB - winT, glass); p.vline(5, winT + 1, winB - 2, glassL);
+      p.rect(2, bodyB - 1, 8, 3, o.skirt); p.rect(3, bodyB - 8, 2, 2, o.headlight);
     }
-    // 行き先の 表示（車体の よこ）
-    p.rect(carEnd - 12, winT - 1, 8, 2, o.sign[1]);
-    p.hline(carEnd - 11, carEnd - 6, winT - 1, o.sign[0]);
-    // 連結の すき間（ほろ）と 次の 車両の はし
-    if (o.next) {
-      p.rect(carEnd, winT - 2, 3, bodyB - winT, '#2a2a34');
-      for (let y = winT - 1; y < bodyB - 2; y += 2) p.hline(carEnd, carEnd + 2, y, '#4a4a56');
-      p.rect(carEnd + 1, bodyB - 1, 3, 2, '#5a5a66'); // 連結器
-      box(p, carEnd + 3, roofT, SW - carEnd - 3, bodyB - roofT, body, { r: 0 });
-      p.hline(carEnd + 3, SW - 1, roofT - 1, o.roof);
-      p.rect(carEnd + 5, winT, SW - carEnd - 5, winB - winT, glass);
-      p.hline(carEnd + 3, SW - 1, by, o.band); p.hline(carEnd + 3, SW - 1, by + 1, o.band);
-      if (o.band2) p.hline(carEnd + 3, SW - 1, by + 2, o.band2);
-      p.rect(carEnd + 3, bodyB, SW - carEnd - 3, 3, '#2a2a34');
+    bands(p, sleek ? 3 : 4, c1 - 1);
+    p.rect(c1 - 10, winT - 1, 7, 2, o.sign[1]); p.hline(c1 - 9, c1 - 5, winT - 1, o.sign[0]);
+    // ───── 連結（ほろ・連結器） ─────
+    p.rect(c1, winT - 2, c2 - c1, bodyB - winT, '#2a2a34');
+    for (let y = winT - 1; y < bodyB - 2; y += 2) p.hline(c1, c2 - 1, y, '#4a4a56');
+    p.rect(c1 - 1, bodyB, c2 - c1 + 2, 2, '#8a8e9a');
+    // ───── 2両め ─────
+    box(p, c2, roofT, SW - c2, bodyB - roofT, body, { r: 0 });
+    roofLine(p, c2, SW + 3);
+    pantograph(p, 76, roofT - 2, f);
+    if (o.dome) {
+      // 展望の ガラスの ドーム（2両めの 屋根）
+      for (let y = roofT - 8; y < roofT; y++) { const t = (roofT - y) / 8; const hw = 11 * Math.sqrt(1 - t * t); p.hline(Math.round(66 - hw), Math.round(66 + hw), y, y < roofT - 6 ? o.roof : 'rgba(160,210,255,0.85)'); }
+      for (const x of [60, 66, 72]) p.vline(x, roofT - 6, roofT - 1, o.roof);
     }
+    door(p, c2 + 3);
+    winHole(p, c2 + 12, c2 + 20); winHole(p, c2 + 23, c2 + 31);
+    door(p, c2 + 34);
+    p.rect(SW - 1, winT - 2, 1, bodyB - winT, '#2a2a34');
+    bands(p, c2, SW - 1);
   };
   // まえ・うしろ（車輪は 見えない。スカートと 線路）
   const face = (p, f, layer, back) => {
@@ -217,9 +202,10 @@ function trainArt(kit, o) {
       p.rect(x0 + 2, winT - 1, x1 - x0 - 3, winB - winT + 1, inner);
       return;
     }
-    // 線路（2本。まくらぎが 流れる）
-    for (let k = 0; k < 2; k++) p.hline(x0 - 2, x1 + 2, G - 1 - k * 2 + (f % 2), '#6a4a32');
-    for (const s of [-1, 1]) p.vline(Math.round(cx + s * 9), G - 4, G, '#8a8e9a');
+    // 線路（じゃり・2本の レール・まくらぎが 流れる）
+    poly(p, [[x0 - 5, G + 1], [x1 + 6, G + 1], [x1 + 2, G - 5], [x0 - 1, G - 5]], '#8a8274');
+    for (let k = 0; k < 3; k++) { const y = G - 4 + k * 2 + (f % 2); p.hline(x0 - 3 + (2 - k), x1 + 3 - (2 - k), y, '#6a4a32'); }
+    for (const s of [-1, 1]) { seg(p, cx + s * 8, G - 5, cx + s * 9.5, G + 1, '#d8dce4', 1.2); }
     // 車体の 顔
     if (o.nose === 'bullet') {
       poly(p, [[x0 + 8, roofT - 3], [x1 - 7, roofT - 3], [x1 + 1, roofT + 9], [x1 + 1, bodyB], [x0, bodyB], [x0, roofT + 9]], body);
@@ -227,51 +213,40 @@ function trainArt(kit, o) {
       poly(p, [[x0 + 3, roofT], [x1 - 2, roofT], [x1 + 1, roofT + 4], [x1 + 1, bodyB], [x0, bodyB], [x0, roofT + 4]], body);
     } else box(p, x0, roofT, x1 - x0 + 1, bodyB - roofT, body, { r: 1 });
     p.hline(x0 + 3, x1 - 2, roofT - 1, o.roof);
-    // 大きな 前まど（人の 顔が 見える。ふちだけ かく）
     for (let x = x0 + 1; x <= x1; x++) { p.set(x, winT - 1, bodyD); p.set(x, winB, bodyD); }
     p.vline(x0 + 1, winT - 1, winB, bodyD); p.vline(x1, winT - 1, winB, bodyD);
     clear(p, x0 + 2, winT, x1 - x0 - 2, winB - winT);
     if (back) {
-      // うしろ: まんなかに 貫通の とびら
+      // うしろ: まんなかに 貫通の とびら（ほろの わく）
       p.rect(cx - 4, winB, 8, bodyB - winB - 1, shade(body, -0.12));
       p.vline(cx - 4, winT - 2, bodyB - 2, bodyD); p.vline(cx + 3, winT - 2, bodyB - 2, bodyD);
       p.hline(cx - 4, cx + 3, winT - 2, bodyD);
     } else {
-      // ワイパー（コマで 動く）
       seg(p, x0 + 4, winB - 1, x0 + 4 + [7, 5, 7][f], winB - 1 - [3, 6, 3][f], '#3a3a46');
     }
     p.hline(x0 + 2, x1 - 1, winT, rgba('#c8e0ff', 0.55));
-    // 行き先の 表示
     p.rect(cx - 6, roofT + 1, 12, 3, o.sign[1]);
     p.hline(cx - 4, cx + 3, roofT + 2, o.sign[0]);
-    // おび
     const by = winB + 2;
     p.hline(x0, x1, by, o.band); p.hline(x0, x1, by + 1, o.band);
     if (o.band2) p.hline(x0, x1, by + 2, o.band2);
-    // ライト（まえ: 白く 光る・うしろ: 赤い テールライト）
     for (const s of [-1, 1]) {
       const lx = cx + s * 10;
       if (back) p.rect(Math.round(lx - 1), by + 4, 3, 2, '#e04040');
-      else {
-        p.ellipse(lx, by + 5, 2, 1.6, o.headlight);
-        p.rect(Math.round(lx + s * 3 - 0.5), by + 4, 1, 2, '#e04040');
-      }
+      else { p.ellipse(lx, by + 5, 2, 1.6, o.headlight); p.rect(Math.round(lx + s * 3 - 0.5), by + 4, 1, 2, '#e04040'); }
     }
-    p.rect(cx - 3, by + 4, 6, 2, '#f4f4e8'); // 車両番号
-    // スカート と 連結器
-    poly(p, [[x0, bodyB], [x1 + 1, bodyB], [x1 - 2, G - 3], [x0 + 3, G - 3]], o.skirt);
-    for (let x = x0 + 3; x < x1 - 2; x += 3) p.vline(x, bodyB + 1, G - 4, shade(o.skirt, 0.2));
+    p.rect(cx - 3, by + 4, 6, 2, '#f4f4e8');
+    poly(p, [[x0, bodyB], [x1 + 1, bodyB], [x1 - 2, G - 5], [x0 + 3, G - 5]], o.skirt);
+    for (let x = x0 + 3; x < x1 - 2; x += 3) p.vline(x, bodyB + 1, G - 6, shade(o.skirt, 0.2));
     p.rect(cx - 2, bodyB + 1, 4, 3, '#8a8e9a');
     pantograph(p, cx, roofT - 1, f);
-    if (o.dome) for (const s of [-1, 1]) { for (let y = roofT - 5; y < roofT; y++) p.hline(cx + s * 9 - 3, cx + s * 9 + 3, y, y === roofT - 5 ? o.roof : 'rgba(160,210,255,0.85)'); }
     if (o.wideFace) for (const s of [-1, 1]) box(p, cx + s * 12 - 3, roofT - 3, 6, 3, o.roof);
   };
-  const riderSide = o.seat === 'cab' ? noseX + 5 : 50;
-  return {
+  const riderSide = o.seat === 'cab' ? noseX + 5 : 30;
+  const base = {
     frames: 3,
     size: (view) => (view === 'side' ? [SW, H] : [FW, H]),
     rider: (view, f) => {
-      // 頭が まどの 中・こしは 車体の 中（まどの 下で きる）
       const y = winT - 5;
       const crop = winB - y;
       if (view === 'side') return { x: riderSide - 16, y, crop, frame: 0 };
@@ -282,14 +257,74 @@ function trainArt(kit, o) {
       else face(p, f, layer, view === 'back');
     },
     fx(p, view, f) {
-      // パンタグラフの 火花・走る 風
-      const sx = view === 'side' ? 62 : FW / 2, sy = roofT - 11;
+      const sx = view === 'side' ? 76 : FW / 2, sy = roofT - 11;
       if (f === 1) { p.set(sx - 2, sy, rgba('#a8e8ff', 0.95)); p.set(sx + 2, sy - 1, rgba('#ffffff', 0.9)); p.set(sx, sy - 1, rgba('#a8e8ff', 0.8)); }
       if (view !== 'side') return;
-      for (let i = 0; i < 3; i++) p.hline(SW - 10 + ((f * 4 + i * 5) % 8) - 20, SW - 22 + ((f * 4 + i * 5) % 8), 6 + i * 3, rgba('#ffffff', 0.35));
-      if (o.crowd) for (let i = 0; i < 2; i++) p.ellipse(30 + i * 30 + f * 2, winT - 4 - ((f + i) % 3), 1, 1.4, rgba('#8ad0ff', 0.85));
+      for (let i = 0; i < 3; i++) p.hline(64 + ((f * 4 + i * 5) % 8), 74 + ((f * 4 + i * 5) % 8), 2 + i * 2, rgba('#ffffff', 0.35));
+      if (o.crowd) for (let i = 0; i < 2; i++) p.ellipse(22 + i * 40 + f * 2, winT - 4 - ((f + i) % 3), 1, 1.4, rgba('#8ad0ff', 0.85));
     },
     shadowScale: 2.6,
+  };
+  return trainDepth(kit, base, {
+    roof: o.roof, body, band: o.band, wide: !!o.wideFace, roofY: roofT - 1, panto: true,
+    // 夢の特急: 先が ほそくならない 太い 車体・屋根に 展望ドームが ならぶ
+    ...(o.dome ? { hw: 17, taper: 1, extra(p, cx, yF, f) { for (const y of [yF - 7, yF - 17]) { p.ellipse(cx, y, 6, 2.6, 'rgba(160,210,255,0.9)'); p.hline(cx - 5, cx + 5, y, '#c8ccd8'); } for (const sx of [-1, 1]) { p.vline(cx + sx * 19, yF - 12, yF - 4, '#8a8e9a'); p.rect(cx + sx * 19 + (sx < 0 ? -2 : 1), yF - 12 + [0, 1, 0][f], 2, 3, sx < 0 ? '#e8443a' : '#3a7ad8'); } } } : {}),
+    gapTop: o.nose === 'bullet' ? roofT - 3 : roofT - 1,
+  });
+}
+
+// まえ・うしろの 絵を 上に 20ドット 高く して、自分の 車両の 上（向こう）へ 後ろの 車両 2両と 線路を つづける
+//   （2.5D で 前・うしろから 見ても 長い 列車と 分かる。横から の 絵は そのまま）
+const DEPTH = 20;
+function trainDepth(kit, base, o) {
+  const { box, seg, rgba, shade } = kit;
+  const carsBehind = (p, f) => {
+    // 上から 見た 長い 屋根（遠いほど ほそい）。両がわに 車体と まどの ならび・車両の つなぎ目・2両めの パンタグラフ
+    const cx = 20, yF = o.roofY + DEPTH, yT = 1, HW = o.hw ?? (o.wide ? 17 : 14);
+    for (let y = yT; y <= yF; y++) {
+      const t = (yF - y) / (yF - yT), hw = HW - t * (o.taper ?? 5);
+      const L = Math.round(cx - hw), R = Math.round(cx + hw - 1);
+      for (const sx of [L - 2, R + 2]) p.set(sx, y, (y + f) % 3 ? '#c8ccd4' : '#6a4a32');
+      p.hline(L, R, y, o.roof);
+      p.hline(L, L + 3, y, o.body); p.hline(R - 3, R, y, o.body);
+      p.set(L + 3, y, o.band); p.set(R - 3, y, o.band);
+      if ((yF - y) % 5 < 2) { p.hline(L + 1, L + 2, y, '#2a3a5a'); p.hline(R - 2, R - 1, y, '#2a3a5a'); }
+      p.set(cx, y, shade(o.roof, 0.18));
+      const gap = (yF - y) % 10 === 9;
+      if (gap) p.hline(L + 1, R - 1, y, '#2a2a34');
+      if ((yF - y) % 10 === 4) box(p, cx - 3, y - 1, 6, 2, shade(o.roof, -0.15), { r: 0 });
+    }
+    // 2両めの パンタグラフ
+    const py = yF - 15, up = [0, 1, 0][f];
+    seg(p, cx - 3, py, cx, py - 4 - up, '#3a3a46'); seg(p, cx + 3, py, cx, py - 4 - up, '#3a3a46');
+    p.hline(cx - 4, cx + 4, py - 5 - up, '#5a5a66');
+    if (o.extra) o.extra(p, cx, yF, f);
+  };
+  const shift = (fn, p, view, f, layer) => {
+    const [w, h] = base.size(view);
+    const q = { w, h, px: new Array(w * h).fill(null) };
+    q.set = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= w || y >= h || !c) return; q.px[y * w + x] = c; };
+    q.rect = (x, y, ww, hh, c) => { for (let j = 0; j < hh; j++) for (let i = 0; i < ww; i++) q.set(x + i, y + j, c); };
+    q.hline = (x1, x2, y, c) => { for (let x = x1; x <= x2; x++) q.set(x, y, c); };
+    q.vline = (x, y1, y2, c) => { for (let y = y1; y <= y2; y++) q.set(x, y, c); };
+    q.get = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? null : q.px[y * w + x]);
+    q.ellipse = (cx, cy, rx, ry, c) => { for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) { const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) q.set(x, y, c); } };
+    fn(q, view, f, layer);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const v = q.px[j * w + i]; if (v) p.set(i, j + DEPTH, v); }
+  };
+  return {
+    ...base,
+    size: (view) => { const [w, h] = base.size(view); return view === 'side' ? [w, h] : [w, h + DEPTH]; },
+    rider: (view, f) => { const r = base.rider(view, f); return view === 'side' ? r : { ...r, y: r.y + DEPTH }; },
+    paint(p, view, f, layer) {
+      if (view === 'side') { base.paint(p, view, f, layer); return; }
+      if (layer === 'back') carsBehind(p, f);
+      shift((q, v, ff, l) => base.paint(q, v, ff, l), p, view, f, layer);
+    },
+    fx: base.fx ? (p, view, f, ctx) => {
+      if (view === 'side') { base.fx(p, view, f, ctx); return; }
+      shift((q, v, ff) => base.fx(q, v, ff, ctx || {}), p, view, f);
+    } : null,
   };
 }
 
@@ -2956,8 +2991,8 @@ export function addR131MoreArt(ART, kit, put) {
   const G = 50;
   // 蒸気機関車: 長い ボイラー・えんとつ・大きな 赤い 動輪と 動く ロッド・運転室・うしろの 石炭車・線路（前から タイヤが 見えない）
   const BK = '#2a2630', BKL = '#3a3640', RED = '#c83a3a', BR = '#c8a050';
-  const rails = (p, f, w) => { for (let x = -6 + ((3 - f) % 3) * 2; x < w; x += 6) p.rect(x, G - 1, 3, 2, '#6a4a32'); p.hline(0, w - 1, G - 2, '#8a8e9a'); };
-  put('steam_train', art({
+  const rails = (p, f, w) => { for (let x = 0; x < w; x++) { p.set(x, G, (x * 7) % 5 ? '#7a7264' : '#a89c8a'); p.set(x, G + 1, '#6a6254'); } for (let x = -6 + ((3 - f) % 3) * 2; x < w; x += 6) p.rect(x, G - 1, 4, 1, '#6a4a32'); p.hline(0, w - 1, G - 2, '#d8dce4'); };
+  put('steam_train', trainDepth(kit, art({
     sw: 92, fw: 40, frames: 3,
     rider: (view) => (view === 'side' ? { x: 60 - 16, y: 12, crop: 18, frame: 0 } : { x: 4, y: 7, crop: 18, frame: 0 }),
     paint(p, view, f, layer) {
@@ -3022,7 +3057,7 @@ export function addR131MoreArt(ART, kit, put) {
       if (view === 'side') for (let i = 0; i < 2; i++) p.ellipse(4 - i * 2, G - 6 + i, 1.6 + i, 1.2, rgba('#ffffff', 0.5));
     },
     shadow: 2.6,
-  }));
+  }), { roof: '#3a3640', body: '#2a2630', band: '#c83a3a', roofY: 17, panto: false, extra(p, cx, yF, f) { for (let i = 0; i < 3; i++) p.ellipse(cx + (i - 1) * 3, yF - 24 - i * 2 - f, 2 + i * 0.5, 1.4, i % 2 ? '#c8c4d0' : '#e8e6ec'); } }));
 
   // 子どもの竜: 大きな まくの つばさ（はばたく）・まるい おなか・小さな 火の いき
   const bd = ART.baby_dragon;
@@ -3051,6 +3086,21 @@ export function addR131MoreArt(ART, kit, put) {
     },
   }));
 
+  // トロッコ・金のトロッコ: まえ・うしろから 見た 時も、向こうへ のびる 線路と まくらぎ
+  for (const id of ['trolley', 'gold_trolley']) {
+    const t = ART[id];
+    ART[id] = wrapArt(t, {
+      deco(p, view, f, layer) {
+        if (view === 'side' || layer !== 'under') return;
+        const cx = 20;
+        for (let y = 22; y <= 49; y++) {
+          const t2 = (49 - y) / 27, hw = 11 - t2 * 5;
+          if ((y + f) % 3 === 0) p.hline(Math.round(cx - hw - 2), Math.round(cx + hw + 2), y, '#6a4a32');
+          p.set(cx - hw, y, '#c8ccd4'); p.set(cx + hw, y, '#c8ccd4');
+        }
+      },
+    });
+  }
   // 黄色い雲: 走ると うしろへ くるんと のびる しっぽ（きんの すじ）
   const cl = ART.cloud;
   put('cloud', wrapArt(cl, {
