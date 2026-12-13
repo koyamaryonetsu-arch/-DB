@@ -4,6 +4,8 @@ import { favApply, favFullText } from '../shared/favorites.js';
 // 第120回 R10: ★お気に入りは 呪文・技の 2つの まとまり・戦いの 中の 並び替え（battle-fav.js）
 import { favBattleSecs, favBattleTabs, favBattleItems, favBattleStart, favBattleHooks, favSortStart } from './battle-fav.js';
 import { FAV_SORT_LABEL } from './ui/r120-css.js';
+// 第131回 R131U: スマホの たてむきで 技が 8こ 見える（b-skl の しるし・開いた 時に カーソルを 見える 所へ。battle-r131.js）
+import { skillListShown, skillListHidden } from './battle-r131.js';
 import { ABILITIES, ELEMENT_NAMES, abilityRole } from '../shared/data/abilities.js';
 // 第33回: 技の 名前は 使う 人 むけ（男の子の 美少女戦士・セーラームーンは タキシード仮面ふう）
 import { abilityFor, abilityLabel } from '../shared/ability-label.js';
@@ -705,7 +707,7 @@ export class BattleScene {
   info(text) {
     if (!this.infoEl) return;
     this.infoEl.innerHTML = '';
-    this.infoEl.classList.remove('hasfav');
+    this.infoEl.classList.remove('hasfav', 'fav-sortinfo');
     if (!text) return this.clearInfo();
     this.infoEl.append(el('div', { class: 'ln small', text }));
     this.infoEl.scrollTop = 0;
@@ -743,6 +745,7 @@ export class BattleScene {
 
   closeMenus() {
     this.root?.classList.remove('has-back');
+    skillListHidden(this);
     if (this.ended) this.closeTactics();
     this.closeFavPop();
     this.menu?.blur();
@@ -1105,7 +1108,8 @@ export class BattleScene {
     // まえに えらんだ 技から はじめる（タブごと。リストの 見え方も その ときの まま）
     const key = `${page}/${cur.id}`;
     // 第120回 R10: ★で 前の 技が ない 時は 開いた ほう（呪文・技）の まとまりの 先頭（battle-fav.js）
-    const last = keep ? keep.value : this.lastPick(a, key) ?? (cur.id === 'fav' ? favBattleStart(items, page) : null);
+    // 第131回 R131U: ほかの技から ★お気に入りへ もどった 時も（R10 より 前と 同じ。特技から 開いた 時は 技の 先頭）
+    const last = (keep ? keep.value : this.lastPick(a, key)) ?? (cur.id === 'fav' ? favBattleStart(items, page) : null);
     const view = keep || this.lastScroll(a, key);
     // その 技が 消えた（使わない に した など）時は 前の 番号に 近い 行
     const start = pickStart(items, last, used && used.tab === cur.id ? used.idx : -1);
@@ -1138,7 +1142,7 @@ export class BattleScene {
           this.toggleFav(a, it.value);
           this.abilityMenu(ids, page, { value: it.value, off, tab: cur.id });
         },
-      }), el('div', { class: 'favkey', text: favKeyHint(this.touchUi(), on) }),
+      }), el('div', { class: 'favkey', text: favKeyHint(this.touchUi(), on, cur.id === 'fav') }),
       // 第111回 A班: オートで 使う／使わない（タップ。コントローラーは L2・R2、キーボードは O キー）
       el('button', {
         class: `btn autobtn ${autoOff.has(it.value) ? 'off' : 'on'}`,
@@ -1256,6 +1260,8 @@ export class BattleScene {
     };
     // 第120回 R10: ★お気に入りの「並び替え」の 札・並び替えの 間の ボタン（battle-fav.js）
     favBattleHooks(this, { a, ids, page, cur });
+    // 第131回 R131U: 札・説明が 出た あとの 高さで、カーソルの 技が 見える 所へ（battle-r131.js）
+    skillListShown(this, view, start);
   }
 
   // 第35回: まえに 見た タブ（キャラ・呪文／特技ごと。つぎの 戦いでも おぼえておく）
@@ -1272,13 +1278,14 @@ export class BattleScene {
   }
 
   // 第27回: 技を 長おし（Y）した ときの「お気に入りに入れる／はずす」の まど。toggle: 入れる・はずす を えらんだ とき
-  // 第120回 R10: sort … ★お気に入りの 行では いちばん 上に「並び替え」（えらぶと その 技を つかむ。battle-fav.js）
+  // 第120回 R10: sort … ★お気に入りの 行では「並び替え」（えらぶと その 技を つかむ。battle-fav.js）
+  // 第131回 R131U: いちばん 上は R10 より 前と 同じ「お気に入りに入れる／はずす」（Y → 決定 は 今までどおり）。「並び替え」は 2ばんめ
   favPopup(a, id, toggle, sort = null) {
     this.closeFavPop();
     const on = this.favsOf(a).includes(id);
     const back = el('div', { class: 'b-favpop-back', onclick: (e) => { e.stopPropagation(); cancel(); } });
     const menu = new ListMenu(this.game.input, {
-      items: [...(sort ? [{ label: FAV_SORT_LABEL, value: 'sort' }] : []), { label: on ? '☆お気に入りからはずす' : '★お気に入りに入れる', value: 'toggle', cls: on ? '' : 'gold' }, { label: 'やめる', value: null }],
+      items: [{ label: on ? '☆お気に入りからはずす' : '★お気に入りに入れる', value: 'toggle', cls: on ? '' : 'gold' }, ...(sort ? [{ label: FAV_SORT_LABEL, value: 'sort' }] : []), { label: 'やめる', value: null }],
       sound: (x) => this.game.audio.sfx(x),
       back: null,
       onSelect: (it) => {

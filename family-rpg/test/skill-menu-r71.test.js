@@ -221,7 +221,9 @@ test('戦い: ☆お気に入りの 下に「Y：お気に入り」「長おし�
   assert.equal(favKeyHint(true, false), '長おし：お気に入り');
   assert.equal(favKeyHint(true, true), '長おし：外す');
   const b = src('js/client/battle.js');
-  assert.match(b, /el\('div', \{ class: 'favkey', text: favKeyHint\(this\.touchUi\(\), on\) \}\)/);
+  // 第131回 R131U: ★お気に入りの 一覧では「・並び替え」も
+  assert.match(b, /el\('div', \{ class: 'favkey', text: favKeyHint\(this\.touchUi\(\), on, cur\.id === 'fav'\) \}\)/);
+  assert.equal(favKeyHint(true, true, true), '長おし：外す・並び替え');
   assert.match(b, /tapConfirm/, 'タップ 1回め せつめい・2回め 使う は その まま');
   assert.match(src('js/client/ui/r69-css.js'), /\.b-info \.favwrap \{ float: right;/);
 });

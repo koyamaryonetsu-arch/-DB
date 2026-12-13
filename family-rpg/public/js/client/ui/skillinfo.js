@@ -202,8 +202,9 @@ export function favHint(text, touch = false, pad = false) {
 
 // 第71回: 戦いの 技の せつめいの ☆お気に入り ボタンの 下の ひとこと（どう おせば お気に入りに できるか）
 //   スマホ: 長おし / キーボード・ゲームパッド: Y（on: もう お気に入り → はずす）
-export function favKeyHint(touch = false, on = false) {
-  return `${touch ? '長おし' : 'Y'}：${on ? '外す' : 'お気に入り'}`;
+// 第131回 R131U: sort … ★お気に入りの 一覧（長おし・Y の まどに「並び替え」も ある）
+export function favKeyHint(touch = false, on = false, sort = false) {
+  return `${touch ? '長おし' : 'Y'}：${on ? '外す' : 'お気に入り'}${sort ? '・並び替え' : ''}`;
 }
 
 // 第111回 A班: 戦いの 技の 一覧の「オートで 使わない」の 印・せつめいの ボタンと、ボタンの 下の ひとこと（どう おせば 切りかわるか）
