@@ -66,6 +66,7 @@ export function addR131VehicleArt(ART, kit) {
   addR131MoreArt(ART, kit, put);
   addR131Part3Art(ART, kit, put);
   addR131Part3bArt(ART, kit, put);
+  addR131Part3cArt(ART, kit, put);
 }
 
 // ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結・台車の 小さな 車輪・線路） ─────────────
@@ -3649,6 +3650,51 @@ export function addR131Part3bArt(ART, kit, put) {
     fx(p, view, f) {
       const [w, h] = dw.size(view);
       for (let i = 0; i < 4; i++) { const x = 6 + ((i * 13 + f * 5) % (w - 12)), y = 20 + ((i * 9 + f * 6) % (h - 24)); seg(p, x, y, x + 2, y + 3, rgba('#2a1a3a', 0.85), 1); p.set(x + 1, y + 1, rgba('#8a5ac8', 0.85)); }
+    },
+  }));
+}
+
+export function addR131Part3cArt(ART, kit, put) {
+  const { seg, poly, box, rgba, shade, twinkle } = kit;
+  // 大玉: 玉の 星もよう・まわりを 回る ジャグリングの ボール
+  const bb = ART.big_ball;
+  put('big_ball', wrapArt(bb, {
+    deco(p, view, f, layer) {
+      if (layer !== 'front') return;
+      const cy = 52 - 12;
+      for (let k = 0; k < 3; k++) { const a = k * 2.1 + f * 0.7; poly(p, starPts(18 + Math.cos(a) * 5, cy + Math.sin(a) * 5, 2, a), '#ffe04a'); }
+      p.hline(7, 29, 51, '#c8202c'); p.hline(9, 27, 50, '#f4f0e0');
+    },
+    fx(p, view, f) {
+      for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + f * 0.9; p.ellipse(18 + Math.cos(a) * 13, 6 + Math.sin(a) * 4, 1.6, 1.6, rgba(['#e8443a', '#3a8ad8', '#5ac85a'][k], 0.95)); }
+    },
+  }));
+  // ホッピング: ハンドルの 星・すずの ついた リボン・ぽよんと はねる けむり
+  const pg = ART.pogo;
+  put('pogo', wrapArt(pg, {
+    deco(p, view, f, layer) {
+      if (layer !== 'front' && !(view === 'back' && layer === 'back')) return;
+      const up = [0, 6, 3][f];
+      for (const s of [-1, 1]) { poly(p, starPts(16 + s * 7, 30 - up, 2.2, 0), '#ffe04a'); p.ellipse(16 + s * 7, 33 - up + (f % 2), 1, 1, '#f2c14e'); }
+    },
+    fx(p, view, f) { if (f === 0) for (let i = 0; i < 4; i++) p.ellipse(8 + i * 5, 57 - (i % 2), 1.6, 1, rgba('#e8e0d0', 0.7)); else for (let i = 0; i < 2; i++) twinkle(p, 6 + i * 20, 20 - f * 2, rgba('#ff9ad8', 0.8)); },
+  }));
+  // 竹とんぼプロペラ: 回る はねの すがた（大きな わ）と 風の うず
+  const pr = ART.propeller;
+  put('propeller', wrapArt(pr, {
+    deco(p, view, f, layer) {
+      // 足もとの 小さな つむじ風（風に 乗って 飛ぶ）
+      if (layer !== 'front') return;
+      const [w] = pr.size(view);
+      const R = pr.rider(view, f), cx = R.x + 16, y = Math.min(49, R.y + 41);
+      for (let k = 0; k < 3; k++) p.ellipse(cx + Math.sin(f + k) * 1.5, y + 1 - k * 2, 6 - k * 1.6, 1.2, k % 2 ? '#d8eeff' : '#f4fbff');
+      if (w) return;
+    },
+    fx(p, view, f) {
+      const [w] = pr.size(view);
+      const cx = w / 2;
+      for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; p.set(cx + Math.cos(a) * 9, 4 + Math.sin(a) * 1.6, rgba('#f2c14e', 0.45)); }
+      for (let k = 0; k < 3; k++) { const y = 46 + k * 2 - f; for (let i = 0; i < 8; i++) { const a = i * 0.8 + f + k; p.set(cx + Math.cos(a) * (6 + k * 3), y, rgba('#d8eeff', 0.55)); } }
     },
   }));
 }
