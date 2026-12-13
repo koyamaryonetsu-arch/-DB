@@ -63,6 +63,7 @@ export function addR131VehicleArt(ART, kit) {
   addR131BikeArt(ART, kit, put);
   addR131SmallCarArt(ART, kit, put);
   addR131WorkCarArt(ART, kit, put);
+  addR131MoreArt(ART, kit, put);
 }
 
 // ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結の すき間・台車の 小さな 車輪・線路） ─────────────
@@ -2947,4 +2948,125 @@ export function addR131WorkCarArt(ART, kit, put) {
       if (f === 1) twinkle(p, bx + 9, by - 2, rgba('#fff6c0', 0.85));
     },
   });
+}
+
+// ───────────── 第2だん: 蒸気機関車・子どもの竜・黄色い雲 ─────────────
+export function addR131MoreArt(ART, kit, put) {
+  const { seg, poly, box, rgba, shade, twinkle, wheel } = kit;
+  const G = 50;
+  // 蒸気機関車: 長い ボイラー・えんとつ・大きな 赤い 動輪と 動く ロッド・運転室・うしろの 石炭車・線路（前から タイヤが 見えない）
+  const BK = '#2a2630', BKL = '#3a3640', RED = '#c83a3a', BR = '#c8a050';
+  const rails = (p, f, w) => { for (let x = -6 + ((3 - f) % 3) * 2; x < w; x += 6) p.rect(x, G - 1, 3, 2, '#6a4a32'); p.hline(0, w - 1, G - 2, '#8a8e9a'); };
+  put('steam_train', art({
+    sw: 92, fw: 40, frames: 3,
+    rider: (view) => (view === 'side' ? { x: 60 - 16, y: 12, crop: 18, frame: 0 } : { x: 4, y: 7, crop: 18, frame: 0 }),
+    paint(p, view, f, layer) {
+      if (view === 'side') {
+        if (layer === 'back') { p.rect(54, 16, 13, 14, '#1a1620'); return; }
+        rails(p, f, 92);
+        // 石炭車（うしろ）
+        box(p, 72, 26, 19, 16, BK, { r: 1 }); p.hline(73, 90, 34, RED);
+        for (let x = 73; x < 91; x += 2) p.ellipse(x, 25 - ((x * 3) % 3) * 0.6, 1.6, 1.4, '#1a1a22');
+        for (const x of [77, 86]) { p.ellipse(x, G - 5, 3.4, 3.4, '#1e1c26'); p.ellipse(x, G - 5, 1.6, 1.6, RED); }
+        p.rect(69, 36, 4, 2, '#5a5a66');
+        // 運転室
+        box(p, 52, 12, 18, 30, BK, { r: 1 }); box(p, 50, 10, 22, 3, BKL, { r: 1 });
+        clear(p, 54, 16, 13, 14); p.hline(54, 66, 16, rgba('#c8e0ff', 0.4));
+        p.hline(52, 69, 34, RED);
+        // ボイラー と えんとつ・ドーム
+        box(p, 6, 22, 47, 14, BKL, { r: 4 }); p.hline(8, 50, 23, '#5a5660');
+        for (const x of [16, 28, 40]) p.vline(x, 22, 35, BR);
+        box(p, 10, 12, 6, 10, BK, { r: 1 }); box(p, 8, 10, 10, 3, BKL, { r: 1 });
+        p.ellipse(30, 21, 4, 3, BR); p.ellipse(42, 21, 3, 2.4, BKL);
+        p.ellipse(4, 26, 2, 2, '#fff6c0');
+        // 台わく・動輪・ロッド
+        p.rect(4, 36, 66, 3, BK);
+        const R = 6.2;
+        for (const x of [24, 38, 52]) { p.ellipse(x, G - R, R + 0.6, R + 0.6, '#1e1c26'); wheel(p, x, G - R, R, f, { rim: RED, hub: '#c8ccd8', spokes: true }); }
+        p.ellipse(10, G - 3.5, 3.6, 3.6, '#1e1c26'); p.ellipse(10, G - 3.5, 2, 2, RED);
+        const a = f * (Math.PI * 2 / 3);
+        const ry = G - R + Math.sin(a) * 3, rx = Math.cos(a) * 3;
+        seg(p, 24 + rx, ry, 52 + rx, ry, '#e8ecf4', 1.4);
+        seg(p, 24 + rx, ry, 14, G - 6, '#c8ccd8', 1.2);
+        // カウキャッチャー
+        poly(p, [[0, G - 2], [6, 38], [8, 38], [8, G - 2]], RED);
+        return;
+      }
+      const cx = 20;
+      if (layer === 'back') { if (view === 'front') { box(p, cx - 12, 4, 24, 16, BK, { r: 2 }); p.rect(cx - 9, 7, 18, 11, '#1a1620'); } return; }
+      for (let k = 0; k < 2; k++) p.hline(cx - 17, cx + 17, G - 1 - k * 2 + (f % 2), '#6a4a32');
+      for (const s of [-1, 1]) p.vline(cx + s * 9, G - 4, G, '#8a8e9a');
+      if (view === 'front') {
+        // まるい 煙室の とびら・ナンバー・ライト・えんとつ
+        p.ellipse(cx, 30, 13, 12, BKL); p.ellipse(cx, 30, 10, 9.4, BK);
+        for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; p.set(cx + Math.cos(a) * 11.4, 30 + Math.sin(a) * 10.6, BR); }
+        box(p, cx - 5, 29, 10, 4, '#e8ecf4', { r: 0 }); p.hline(cx - 3, cx + 2, 30, RED);
+        p.ellipse(cx, 21, 2.6, 2.4, '#fff6c0');
+        poly(p, [[cx - 15, G - 2], [cx + 15, G - 2], [cx + 10, 40], [cx - 10, 40]], RED);
+        for (let x = cx - 12; x < cx + 13; x += 3) p.vline(x, 41, G - 3, shade(RED, -0.3));
+        for (const s of [-1, 1]) { p.ellipse(cx + s * 14, 42, 2.4, 6, '#1e1c26'); p.set(cx + s * 14, 40 + (f % 3) * 2, RED); }
+      } else {
+        box(p, cx - 15, 22, 30, 21, BK, { r: 2 }); p.hline(cx - 14, cx + 13, 32, RED);
+        for (let x = cx - 13; x < cx + 14; x += 2) p.ellipse(x, 21 - ((x * 3) % 3) * 0.6, 1.6, 1.4, '#1a1a22');
+        for (const s of [-1, 1]) p.rect(cx + s * 11 - 1, 36, 3, 3, '#e04040');
+        for (const s of [-1, 1]) { p.ellipse(cx + s * 12, 46, 2, 3.4, '#1e1c26'); p.set(cx + s * 12, 44 + (f % 3) * 1.5, RED); }
+      }
+    },
+    fx(p, view, f) {
+      const c = rgba('#f0eef4', 0.75), c2 = rgba('#c8c4d0', 0.65);
+      const sx = view === 'side' ? 13 : 20, sy = view === 'side' ? 8 : 2;
+      for (let i = 0; i < 4; i++) {
+        const x = sx + (view === 'side' ? i * 7 + f * 3 : (i % 2 ? 4 : -4) * (i / 2)), y = sy - i * 1.5 - f * 0.5;
+        p.ellipse(x, Math.max(2, y), 3 + i * 1.2, 2.4 + i * 0.6, i % 2 ? c2 : c);
+      }
+      if (view === 'side') for (let i = 0; i < 2; i++) p.ellipse(4 - i * 2, G - 6 + i, 1.6 + i, 1.2, rgba('#ffffff', 0.5));
+    },
+    shadow: 2.6,
+  }));
+
+  // 子どもの竜: 大きな まくの つばさ（はばたく）・まるい おなか・小さな 火の いき
+  const bd = ART.baby_dragon;
+  put('baby_dragon', wrapArt(bd, {
+    deco(p, view, f, layer) {
+      const by = 31 + (view !== 'side' && f === 1 ? -1 : 0);
+      const flap = [0, -4, 2][f];
+      const wingC = '#7ac88a', wingD = '#4a9a5a';
+      const wing = (x, y, dir, span) => {
+        const pts = [[x, y], [x + dir * span * 0.5, y - 12 + flap], [x + dir * span, y - 8 + flap], [x + dir * span * 0.85, y - 2 + flap * 0.5], [x + dir * span * 0.55, y + 1], [x + dir * span * 0.3, y + 2]];
+        poly(p, pts, wingC);
+        for (let k = 1; k <= 3; k++) seg(p, x, y, pts[k][0], pts[k][1], wingD, 1);
+      };
+      if (view === 'side') {
+        if (layer === 'under') { wing(42, by - 6, 1, 22); return; }
+        if (layer !== 'front') return;
+        wing(38, by - 4, 1, 16);
+        return;
+      }
+      if (layer === 'under') { for (const s of [-1, 1]) wing(32 + s * 6, by - 6, s, 22); return; }
+    },
+    fx(p, view, f) {
+      if (view === 'back') { for (let i = 0; i < 2; i++) p.set(32 + (i ? 9 : -9) + f, 10 + ((i + f) % 3) * 2, rgba('#c8f0c0', 0.8)); return; }
+      if (view !== 'side') { if (view === 'front' && f === 1) for (let i = 0; i < 3; i++) p.ellipse(32 + (i - 1) * 2, 44 + i, 1.4, 1.2, rgba(['#fff0a0', '#ffb040', '#ff6a1c'][i], 0.85)); return; }
+      if (f !== 0) for (let i = 0; i < 4; i++) p.ellipse(5 - i * 1.4, 16 + i * 0.6, 1.6 - i * 0.2, 1.2, rgba(['#fff0a0', '#ffb040', '#ff6a1c', '#ff6a1c'][i], 0.85 - i * 0.15));
+    },
+  }));
+
+  // 黄色い雲: 走ると うしろへ くるんと のびる しっぽ（きんの すじ）
+  const cl = ART.cloud;
+  put('cloud', wrapArt(cl, {
+    deco(p, view, f, layer) {
+      if (layer !== 'under') return;
+      const g = 52 - 2 - 7 + (f === 1 ? -1 : 0) - 1;
+      const C = '#ffe070', CD = '#f2b830';
+      if (view === 'side') {
+        for (let i = 0; i < 14; i++) { const t = i / 13; const x = 44 + t * 8; const y = g + 1 - t * 10 - Math.sin(t * 3 + f) * 1.5; p.ellipse(x, y, 2.6 - t * 1.4, 2.2 - t, i % 2 ? CD : C); }
+        p.ellipse(52, g - 10, 2, 2, C); p.ellipse(50, g - 11, 1.2, 1.2, CD);
+      } else if (view === 'front') {
+        for (let i = 0; i < 10; i++) { const t = i / 9; p.ellipse(28 + t * 4 + Math.sin(t * 4 + f), g - 2 - t * 14, 2.4 - t, 2 - t * 0.8, i % 2 ? CD : C); }
+      } else {
+        for (let i = 0; i < 8; i++) { const t = i / 7; p.ellipse(20 + Math.sin(t * 5 + f) * 3, g + 4 + t * 4, 3 - t * 1.4, 1.6, i % 2 ? CD : C); }
+      }
+    },
+    fx(p, view, f) { const w = view === 'side' ? 52 : 40; for (let i = 0; i < 3; i++) twinkle(p, 6 + i * (w / 3) + ((f + i) % 3) * 2, 44 + (i % 2) * 2, rgba('#fff6c0', 0.8)); },
+  }));
 }

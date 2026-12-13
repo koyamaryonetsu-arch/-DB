@@ -34,10 +34,12 @@ const SHAPES = Object.fromEntries(VEHICLE_ORDER.map((id) => [id, shapeOf(id)]));
 test('直した 乗り物の 一らん: 赤い電車・景品の 11こ・より道の 2つ が 入り、はじめから 乗れる 物は 入らない', () => {
   assert.ok(STARTERS.length === 5 && STARTERS.includes('bicycle') && STARTERS.includes('carpet'), STARTERS.join());
   for (const id of ['red_train', 'qv_lamp_car', 'qv_family_bike', ...Object.keys(PRIZE_VEHICLES)]) assert.ok(R131_VEHICLES.includes(id), id);
+  // 第2だん: 箱の 車・自転車と バイク・雲
+  for (const id of ['kitchen_car', 'relay_car', 'live_truck', 'kei_truck', 'fire_truck', 'mamachari', 'police_bike', 'gold_cloud', 'steam_train']) assert.ok(R131_VEHICLES.includes(id), id);
   for (const id of STARTERS) assert.ok(!R131_VEHICLES.includes(id), `${id} は さわらない`);
   assert.equal(new Set(R131_VEHICLES).size, R131_VEHICLES.length, 'かさならない');
   for (const id of R131_VEHICLES) assert.ok(VEHICLES[id] && VEHICLE_ART[id], id);
-  assert.ok(R131_VEHICLES.length >= 35, `直した 数 ${R131_VEHICLES.length}`);
+  assert.ok(R131_VEHICLES.length >= 58, `直した 数 ${R131_VEHICLES.length}`);
 });
 
 test('色ちがい だけで ない: 直した 乗り物は、ほかの どの 乗り物とも 形が ちがう', () => {
