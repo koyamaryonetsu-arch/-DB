@@ -11,14 +11,14 @@
 //  8. 湯けむりのなぞなぞ（温泉の里ユノハ）… なぞとき
 //  9. はぐれマグマゴーレム（ホシフル村の 見張り）… 強い 魔物の 退治
 // 10. 迷宮の探検家（大迷宮 地下6階の 宝探しのダイゴ）… 大迷宮の 中の さがし物
-import { LAB_FLAGS } from '../maps/labyrinth.js?v=c8883bda6228';
-import { medalSteps } from './story-lab.js?v=c8883bda6228';
-import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js?v=c8883bda6228';
+import { LAB_FLAGS } from '../maps/labyrinth.js?v=d93f4cd22876';
+import { medalSteps } from './story-lab.js?v=d93f4cd22876';
+import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js?v=d93f4cd22876';
 // 第6章 Step 3・4（A）: 時のタイムカプセル・千年前のレシピ・ちびアステルのたからもの（sidequests-ch6.js）
-import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js?v=c8883bda6228';
+import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js?v=d93f4cd22876';
 // より道 2.0（攻めの クエスト）: 出会い・手配・先回り（data/quests-v2.js・quests-v2-scripts.js）
-import { QV_SCRIPTS, QV_STORY_SCRIPTS } from './quests-v2-scripts.js?v=c8883bda6228';
-import { qvSubQuests } from './quests-v2.js?v=c8883bda6228';
+import { QV_SCRIPTS, QV_STORY_SCRIPTS } from './quests-v2-scripts.js?v=d93f4cd22876';
+import { qvSubQuests } from './quests-v2.js?v=d93f4cd22876';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

@@ -2,16 +2,16 @@
 //  ・コマンドの「合体技」の 一覧（第31回: 行は 技の 名前だけ 大きく。だれと・何人で・よやくか・必要な 職業は 説明の まどに）
 //  ・家族から さそわれた ときの「参加する！／ことわる」
 //  ・出す ときの カットインと とどめの えんしゅつ（render/dualfx.js）
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=c8883bda6228';
-import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=c8883bda6228';
-import { comboAllowed, weaponOk } from '../shared/stats.js?v=c8883bda6228';
-import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=c8883bda6228';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=d93f4cd22876';
+import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=d93f4cd22876';
+import { comboAllowed, weaponOk } from '../shared/stats.js?v=d93f4cd22876';
+import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=d93f4cd22876';
 // 第33回: 男の子の 美少女戦士が 入る ときは 名前・説明が かわる（shared/ability-label.js）
-import { dualFor } from '../shared/ability-label.js?v=c8883bda6228';
-import { faceURL } from './field.js?v=c8883bda6228';
-import { targetText } from './ui/info.js?v=c8883bda6228';
-import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=c8883bda6228';
-import { BW, BH } from './render/battlefx.js?v=c8883bda6228';
+import { dualFor } from '../shared/ability-label.js?v=d93f4cd22876';
+import { faceURL } from './field.js?v=d93f4cd22876';
+import { targetText } from './ui/info.js?v=d93f4cd22876';
+import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=d93f4cd22876';
+import { BW, BH } from './render/battlefx.js?v=d93f4cd22876';
 
 const SECRET = '効果は？？？（一度使うと分かる）';
 // その くみあわせ（o.who … 出す 人の id）むけの 合体技

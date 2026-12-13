@@ -5,7 +5,7 @@
 import {
   COL, src, above, prop, bg, arrows, dizzy, strike, swing, figure, dust, poof, text, pick,
   hitBurst, blast, glitter, rich, per, line, g3prop,
-} from './axfx-o1-kit.js?v=c8883bda6228';
+} from './axfx-o1-kit.js?v=d93f4cd22876';
 
 const SAKURA = ['#f7a1c4', '#ffd0e4', '#ffffff'];
 const GOLDS = { color: '#fff0a0', glow: '#ffd23a', core: '#ffffff' };

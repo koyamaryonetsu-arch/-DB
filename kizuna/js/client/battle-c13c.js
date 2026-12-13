@@ -6,11 +6,11 @@
 // ・大きな 知らせ: つかんだ・運ばれた・手を はなした・ほうきを 回した・弱まった・たつまき・金のくつ・勝った
 // ・味方の まど: 運ばれた 人は「運ばれた」（client/battle-earth.js の 地われの しるしと おなじ data-trap）。「手をのばす」は 出さない
 // ・道具の 一覧: 金のくつ（ほうきを 回して いる 間だけ 光る … c13cItemEntries。client/battle-ch4.js の ch4ItemEntries から）
-import { C13C_MONKEY, C13C_WITCH, C13C_WITCH_FALL, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND as CARRY_KIND } from '../shared/data/monsters-c13c.js?v=c8883bda6228';
-import { BOOTS, BOOTS_NAME } from '../shared/data/items-c13c.js?v=c8883bda6228';
-import { ITEMS } from '../shared/data/items.js?v=c8883bda6228';
-import { monsterCanvas } from './render/monsters.js?v=c8883bda6228';
-import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js?v=c8883bda6228';
+import { C13C_MONKEY, C13C_WITCH, C13C_WITCH_FALL, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND as CARRY_KIND } from '../shared/data/monsters-c13c.js?v=d93f4cd22876';
+import { BOOTS, BOOTS_NAME } from '../shared/data/items-c13c.js?v=d93f4cd22876';
+import { ITEMS } from '../shared/data/items.js?v=d93f4cd22876';
+import { monsterCanvas } from './render/monsters.js?v=d93f4cd22876';
+import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js?v=d93f4cd22876';
 
 export const FALL_ART = C13C_WITCH_FALL;
 // 運ばれた 人の 名前の 上の しるし（地われと おなじ data-trap）・「手をのばす」は 出さない

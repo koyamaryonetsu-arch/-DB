@@ -5,20 +5,20 @@
 //     kid  … ポポロ（元気な 子ども）
 //   self … だれも いない ときの 主人公の ひとりごと
 // ・新しい 目標を 作ったら、ここにも 1つ 足す（ない ときは 目標の 文を そのまま 話す）
-import { MONSTERS } from './monsters.js?v=c8883bda6228';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=c8883bda6228';
-import { CH3_OBJECTIVE_TALK } from './story-ch3.js?v=c8883bda6228';
-import { CH4_OBJECTIVE_TALK } from './story-ch4.js?v=c8883bda6228';
-import { CH5_OBJECTIVE_TALK } from './story-ch5.js?v=c8883bda6228';
-import { CH6_OBJECTIVE_TALK } from './story-ch6.js?v=c8883bda6228';
-import { CH7_OBJECTIVE_TALK } from './story-c7.js?v=c8883bda6228';
-import { CH8_OBJECTIVE_TALK } from './story-c8.js?v=c8883bda6228';
-import { CH9_OBJECTIVE_TALK } from './story-c9.js?v=c8883bda6228';
-import { CH10_OBJECTIVE_TALK } from './story-c10.js?v=c8883bda6228';
-import { CH11_OBJECTIVE_TALK } from './story-c11.js?v=c8883bda6228';
-import { CH12_OBJECTIVE_TALK } from './story-c12.js?v=c8883bda6228';
-import { CH13_OBJECTIVE_TALK } from './story-c13.js?v=c8883bda6228';
-import { nextPartyHint } from './secret-hints.js?v=c8883bda6228';
+import { MONSTERS } from './monsters.js?v=d93f4cd22876';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=d93f4cd22876';
+import { CH3_OBJECTIVE_TALK } from './story-ch3.js?v=d93f4cd22876';
+import { CH4_OBJECTIVE_TALK } from './story-ch4.js?v=d93f4cd22876';
+import { CH5_OBJECTIVE_TALK } from './story-ch5.js?v=d93f4cd22876';
+import { CH6_OBJECTIVE_TALK } from './story-ch6.js?v=d93f4cd22876';
+import { CH7_OBJECTIVE_TALK } from './story-c7.js?v=d93f4cd22876';
+import { CH8_OBJECTIVE_TALK } from './story-c8.js?v=d93f4cd22876';
+import { CH9_OBJECTIVE_TALK } from './story-c9.js?v=d93f4cd22876';
+import { CH10_OBJECTIVE_TALK } from './story-c10.js?v=d93f4cd22876';
+import { CH11_OBJECTIVE_TALK } from './story-c11.js?v=d93f4cd22876';
+import { CH12_OBJECTIVE_TALK } from './story-c12.js?v=d93f4cd22876';
+import { CH13_OBJECTIVE_TALK } from './story-c13.js?v=d93f4cd22876';
+import { nextPartyHint } from './secret-hints.js?v=d93f4cd22876';
 
 // 仲間の key（NPC の id）→ 話し方
 export const TALK_STYLE = {

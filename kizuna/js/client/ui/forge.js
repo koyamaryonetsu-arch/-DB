@@ -11,25 +11,25 @@
 //   第117回 G1班: 錬金がまを なくした。限界突破は 新しくは できない。
 //   効果:     +3・+5 まで 鍛えた 装備の「効果の わく」に 素材を 入れる（data/forge-fx.js。素材で 効果が 決まる）
 //             だれの → どの 装備（わくの ようす）→ どの わく → どの 素材（つく 効果・いる 物）→「入れるか？」→ トン、トン…キラリ！
-import { sourcesFlow } from './sources.js?v=c8883bda6228';
-import { salvageOf } from '../../shared/data/salvage.js?v=c8883bda6228';
-import { el, esc } from './dom.js?v=c8883bda6228';
-import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=c8883bda6228';
-import { request } from './shop.js?v=c8883bda6228';
-import { rankText } from './info.js?v=c8883bda6228';
-import { rareNameHtml } from './rarity.js?v=c8883bda6228';
-import { ITEMS } from '../../shared/data/items.js?v=c8883bda6228';
-import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=c8883bda6228';
-import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=c8883bda6228';
+import { sourcesFlow } from './sources.js?v=d93f4cd22876';
+import { salvageOf } from '../../shared/data/salvage.js?v=d93f4cd22876';
+import { el, esc } from './dom.js?v=d93f4cd22876';
+import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=d93f4cd22876';
+import { request } from './shop.js?v=d93f4cd22876';
+import { rankText } from './info.js?v=d93f4cd22876';
+import { rareNameHtml } from './rarity.js?v=d93f4cd22876';
+import { ITEMS } from '../../shared/data/items.js?v=d93f4cd22876';
+import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=d93f4cd22876';
+import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=d93f4cd22876';
 // 第88回: 生まれ変わりの 条件（竜神の玉を 持つ など。shared/gear-r88.js）
-import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=c8883bda6228';
-import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=c8883bda6228';
-import { setForgeViewer } from '../../shared/data/forge.js?v=c8883bda6228';
+import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=d93f4cd22876';
+import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=d93f4cd22876';
+import { setForgeViewer } from '../../shared/data/forge.js?v=d93f4cd22876';
 // 第117回 G1班: 効果の わく（shared/data/forge-fx.js）
-import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=c8883bda6228';
-import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=c8883bda6228';
-import { computeStats, itemCount } from '../../shared/stats.js?v=c8883bda6228';
-import { boardIconURL } from '../render/boards.js?v=c8883bda6228';
+import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=d93f4cd22876';
+import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=d93f4cd22876';
+import { computeStats, itemCount } from '../../shared/stats.js?v=d93f4cd22876';
+import { boardIconURL } from '../render/boards.js?v=d93f4cd22876';
 
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 

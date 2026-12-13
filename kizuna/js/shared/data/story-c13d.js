@@ -12,17 +12,17 @@
 //   ・スピカは ゲストの まま（何も しない）。ヒントは ノクト
 import {
   C13D, C13D_NEED, C13D_ACT0, C13D_TRACKS, C13D_BATTLE, C13D_BOSS_ART, C13D_ACT_TITLE, C13_END_TITLE, C13D_GO_OBJ, C13D_END_OBJ, C13D_BRACELET,
-} from '../maps/c13d-flags.js?v=c8883bda6228';
+} from '../maps/c13d-flags.js?v=d93f4cd22876';
 import {
   C13D_MAP, C13D_MARK, C13D_KINGS, C13D_GANG, C13D_GANG_NAMES, C13D_GANG_ART, C13D_BOSS_MON, C13D_CAPITAL, C13D_BOSS_SHORT,
-} from '../maps/c13d-names.js?v=c8883bda6228';
-import { CAPITAL_SOUTH13D, LAKE_POS13D, TOWER_POS13D, TOP_POS13D } from '../maps/c13d-rows.js?v=c8883bda6228';
-import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=c8883bda6228';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=c8883bda6228';
-import { MONSTERS } from './monsters.js?v=c8883bda6228';
-import { ITEMS } from './items.js?v=c8883bda6228';
-import { addItem, ownsItem } from '../stats.js?v=c8883bda6228';
-import { mergeBossHints } from './boss-hints.js?v=c8883bda6228';
+} from '../maps/c13d-names.js?v=d93f4cd22876';
+import { CAPITAL_SOUTH13D, LAKE_POS13D, TOWER_POS13D, TOP_POS13D } from '../maps/c13d-rows.js?v=d93f4cd22876';
+import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=d93f4cd22876';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d93f4cd22876';
+import { MONSTERS } from './monsters.js?v=d93f4cd22876';
+import { ITEMS } from './items.js?v=d93f4cd22876';
+import { addItem, ownsItem } from '../stats.js?v=d93f4cd22876';
+import { mergeBossHints } from './boss-hints.js?v=d93f4cd22876';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

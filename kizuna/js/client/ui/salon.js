@@ -1,13 +1,13 @@
 // 美容室（ドラクエ風の カウンター）
 //   「どんなご用でしょう？」→ かみがた／かみの色／目もと／はだの色 を えらぶ（みぎに 大きな みほん。くるくる 回る）
 //   → 決める →「〇〇ゴールドになりますが、よろしいですか？」はい／いいえ → サーバーで たしかめて 変わる
-import { el, esc } from './dom.js?v=c8883bda6228';
-import { Counter } from './counter.js?v=c8883bda6228';
-import { request } from './shop.js?v=c8883bda6228';
-import { boardIconURL } from '../render/boards.js?v=c8883bda6228';
-import { previewCache } from '../render/hero.js?v=c8883bda6228';
-import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=c8883bda6228';
-import { shownEquip } from '../../shared/look-equip.js?v=c8883bda6228';
+import { el, esc } from './dom.js?v=d93f4cd22876';
+import { Counter } from './counter.js?v=d93f4cd22876';
+import { request } from './shop.js?v=d93f4cd22876';
+import { boardIconURL } from '../render/boards.js?v=d93f4cd22876';
+import { previewCache } from '../render/hero.js?v=d93f4cd22876';
+import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=d93f4cd22876';
+import { shownEquip } from '../../shared/look-equip.js?v=d93f4cd22876';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [
