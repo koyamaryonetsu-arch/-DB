@@ -62,6 +62,7 @@ export function addR131VehicleArt(ART, kit) {
   addR131TruckArt(ART, kit, put);
   addR131BikeArt(ART, kit, put);
   addR131SmallCarArt(ART, kit, put);
+  addR131WorkCarArt(ART, kit, put);
 }
 
 // ───────────── 電車（パンタグラフ・前の 顔の 大きな まど・連結の すき間・台車の 小さな 車輪・線路） ─────────────
@@ -2859,4 +2860,91 @@ export function addR131SmallCarArt(ART, kit, put) {
     },
     fx(p, view, f) { const x = view === 'side' ? 26 : 20; for (let i = 0; i < 3; i++) p.ellipse(x + Math.sin(i + f) * 1.5, 12 - i * 3 - f, 1.4 + i * 0.4, 1 + i * 0.3, rgba('#ffffff', 0.55 - i * 0.12)); },
   }));
+}
+
+// ───────────── 第2だん: 工事の 車 ─────────────
+export function addR131WorkCarArt(ART, kit, put) {
+  const { seg, poly, box, rgba, shade, twinkle, wheel } = kit;
+  const G = 50, Y = '#f2c632', YD = shade(Y, -0.25);
+  // ロードローラー: 前の 大きな 鉄の ローラー・柱の ある 屋根・うしろの 大きな タイヤ・えんとつの けむり
+  put('road_roller', art({
+    sw: 60, fw: 40, frames: 3,
+    rider: (view) => (view === 'side' ? seatAt(36, 37, 33) : seatAt(20, 37, 33)),
+    paint(p, view, f, layer) {
+      if (view === 'side') {
+        if (layer === 'back') { seg(p, 27, 36, 27, 14, '#3a3a46', 1.2); box(p, 40, 28, 6, 9, '#3a3a46', { r: 1 }); return; }
+        // 前の ローラー（回る すじ）
+        p.ellipse(12, 41, 9.5, 9.5, '#5a5a66'); p.ellipse(12, 41, 8, 8, '#8a8e9a');
+        for (let k = 0; k < 4; k++) { const a = k * (Math.PI / 2) + f * 0.5; seg(p, 12, 41, 12 + Math.cos(a) * 7, 41 + Math.sin(a) * 7, '#6a6a76', 1); }
+        p.ellipse(12, 41, 2.4, 2.4, Y);
+        poly(p, [[6, 30], [20, 30], [22, 36], [4, 36]], Y); p.hline(6, 19, 31, shade(Y, 0.25));
+        // 車体
+        box(p, 20, 34, 34, 9, Y, { r: 2 }); p.hline(21, 52, 38, '#2a2630');
+        box(p, 22, 28, 12, 6, YD, { r: 1 }); for (let x = 24; x < 33; x += 2) p.vline(x, 29, 32, shade(Y, -0.45));
+        // 屋根と 柱
+        box(p, 25, 12, 28, 3, Y, { r: 1 }); p.hline(26, 51, 12, shade(Y, 0.25));
+        seg(p, 51, 34, 51, 15, '#3a3a46', 1.2);
+        // えんとつ
+        p.rect(23, 18, 3, 10, '#3a3a46'); p.rect(22, 17, 5, 2, '#5a5a66');
+        // うしろの 大きな タイヤ
+        p.ellipse(46, 44, 6.6, 6.6, '#1e1c26'); wheel(p, 46, 44, 5.6, f, { rim: Y, spokes: false });
+        p.rect(54, 38, 2, 2, '#e04040');
+        return;
+      }
+      const cx = 20;
+      if (layer === 'back') { for (const s of [-1, 1]) seg(p, cx + s * 13, 36, cx + s * 13, 14, '#3a3a46', 1.2); return; }
+      box(p, cx - 17, 9, 34, 3, Y, { r: 1 });
+      if (view === 'front') {
+        // 横に 長い ローラー
+        box(p, cx - 18, 38, 36, 11, '#8a8e9a', { r: 3 });
+        for (let x = cx - 16 + (f % 3); x < cx + 17; x += 3) p.vline(x, 39, 47, '#6a6a76');
+        p.rect(cx - 15, 32, 30, 6, Y); p.hline(cx - 14, cx + 13, 33, shade(Y, 0.25));
+        for (const s of [-1, 1]) p.ellipse(cx + s * 10, 35, 1.6, 1.4, '#fff6c0');
+      } else {
+        for (const s of [-1, 1]) { p.rect(cx + s * 13 - 3, G - 9, 7, 9, '#1e1c26'); p.hline(cx + s * 13 - 2, cx + s * 13 + 2, G - 7 + (f % 2) * 3, '#3a3a46'); }
+        box(p, cx - 11, 33, 22, 10, Y, { r: 2 }); p.hline(cx - 10, cx + 9, 37, '#2a2630');
+        for (const s of [-1, 1]) p.rect(cx + s * 8 - 1, 39, 3, 2, '#e04040');
+        p.rect(cx - 14, 14, 3, 10, '#3a3a46');
+      }
+    },
+    fx(p, view, f) {
+      const x = view === 'side' ? 24 : 7, y = view === 'side' ? 15 : 12;
+      for (let i = 0; i < 3; i++) p.ellipse(x + i * 1.5 + f, y - i * 3 - f, 1.4 + i * 0.6, 1.1 + i * 0.4, rgba(i ? '#c8c4d0' : '#8a8690', 0.65 - i * 0.12));
+    },
+    shadow: 1.9,
+  }));
+
+  // 高所作業車: 白い トラックから のびる うで（2本の ブーム）と かご。人は かごの 中で 上がったり 下がったり
+  const base = truckArt(kit, { len: 64, cab: '#f4f4f8', cabStripe: '#f2903a', cargo(p, view, f, layer) {
+    if (view === 'side' && layer === 'front') { p.rect(22, 38, 40, 4, '#d8dce4'); box(p, 44, 32, 12, 6, '#f2903a', { r: 1 }); for (const x of [26, 60]) { p.rect(x, 42, 2, 6, '#5a5a66'); p.rect(x - 1, 47, 4, 1, '#3a3a46'); } }
+    if (view === 'back' && layer === 'front') { box(p, 4, 32, 32, 13, '#e8e8f0', { r: 2 }); for (const s of [-1, 1]) p.rect(20 + s * 13 - 1, 38, 3, 2, '#e04040'); p.hline(5, 34, 35, '#f2903a'); }
+  } });
+  const up = [0, -2, -1];
+  const bucketAt = (view, f) => (view === 'side' ? [34, 15 + up[f]] : [20, 15 + up[f]]);
+  put('lift_truck', {
+    ...base,
+    size: (view) => { const [w] = base.size(view); return [w, 52]; },
+    rider: (view, f) => { const [x, y] = bucketAt(view, f); return standAt(x, y + 6, 1, 34); },
+    paint(p, view, f, layer) {
+      base.paint(p, view, f, layer);
+      const [bx, by] = bucketAt(view, f);
+      if (layer === 'back') {
+        // うで（くの字）
+        if (view === 'side') { seg(p, 50, 33, 58, 22 + up[f], '#e8e8f0', 2.4); seg(p, 58, 22 + up[f], bx + 4, by + 7, '#e8e8f0', 2.4); p.ellipse(58, 22 + up[f], 1.8, 1.8, '#f2903a'); }
+        else seg(p, 20, 30, bx, by + 7, '#e8e8f0', 2.6);
+        return;
+      }
+      // かご（人の 前）
+      box(p, bx - 7, by, 14, 7, '#f2903a', { r: 1 });
+      p.hline(bx - 7, bx + 6, by, '#ffd08a');
+      for (let x = bx - 5; x < bx + 6; x += 3) p.vline(x, by + 1, by + 5, '#d8701a');
+      // 黄色と 黒の しま
+      for (let x = bx - 6; x < bx + 6; x += 2) p.set(x, by + 6, (x / 2) % 2 ? '#2a2630' : '#ffd04a');
+    },
+    fx(p, view, f) {
+      base.fx?.(p, view, f);
+      const [bx, by] = bucketAt(view, f);
+      if (f === 1) twinkle(p, bx + 9, by - 2, rgba('#fff6c0', 0.85));
+    },
+  });
 }
