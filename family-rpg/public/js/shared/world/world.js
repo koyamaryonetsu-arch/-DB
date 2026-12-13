@@ -645,7 +645,7 @@ export class GameWorld {
     runSteps(this, s, [
       ['showMon', species],
       ['sfx', 'sparkle'],
-      ['say', null, opts.wait ? `${opts.from ? `${opts.from}と一緒に戦った` : ''}${m.name}が\n${c.name}の仲間にもなりたそうにこちらを見ている！` : `なんと${m.name}が起き上がり\n仲間になりたそうにこちらを見ている！`],
+      ['say', null, opts.wait ? `${opts.from ? `${opts.from}と一緒に戦った` : ''}${m.name}が\n${c.name}の仲間にもなりたそうに\nこちらを見ている！` : `なんと${m.name}が起き上がり\n仲間になりたそうにこちらを見ている！`],
       ['choice', `${m.name}を仲間にしてあげますか？`, ['はい', 'いいえ'], [
         yes,
         [['say', null, `${m.name}はさびしそうに去っていった…`], ['befriend', id, false]],
