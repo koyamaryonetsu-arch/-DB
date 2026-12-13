@@ -15,16 +15,16 @@
 // ・砂に もぐる（Step 6 の 砂クジラ）: 技の 効果 { type: 'burrow', next: '<とび出す 技>' }。
 //   「砂の中に もぐった！」→ つぎの 自分の 番まで ねらえない（味方の 攻撃・呪文・特技の 的に ならない。全体の 呪文も 当たらない）。
 //   ゲージが たまってくると「砂が もり上がった…！」（前ぶれ。身を 守る じかん）→ つぎの 番に 出てきて とび出す 技（ai.js の telegraph）
-import { MONSTERS } from './data/monsters.js?v=5d184df73fa2';
-import { ITEMS } from './data/items.js?v=5d184df73fa2';
-import { ABILITIES } from './data/abilities.js?v=5d184df73fa2';
-import { DUAL_TECHS } from './data/dual.js?v=5d184df73fa2';
+import { MONSTERS } from './data/monsters.js?v=a83bcfedeb14';
+import { ITEMS } from './data/items.js?v=a83bcfedeb14';
+import { ABILITIES } from './data/abilities.js?v=a83bcfedeb14';
+import { DUAL_TECHS } from './data/dual.js?v=a83bcfedeb14';
 // こうどうゲージの はやさ（battle.js。たがいに よびあうが、つかうのは たたかいの 中だけ）
-import { atbRate } from './battle.js?v=5d184df73fa2';
+import { atbRate } from './battle.js?v=a83bcfedeb14';
 // 第4部 第2章 第2幕: 朝日のかけら（夜の伯爵の こうもりの 間だけ 使える 道具。battle-c13b.js）
-import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=5d184df73fa2';
+import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=a83bcfedeb14';
 // 第4部 第2章 第3幕: 金のくつ（西の魔女が ほうきを 回して いる 間だけ 使える 道具。battle-c13c.js）
-import { c13cItemCheck, c13cUseItem } from './battle-c13c.js?v=5d184df73fa2';
+import { c13cItemCheck, c13cUseItem } from './battle-c13c.js?v=a83bcfedeb14';
 
 export const MIRROR_ID = 'moon_mirror';
 const LETTERS = 'ABCDEFGH';

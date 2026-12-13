@@ -5,8 +5,8 @@
 //   閉じた 階段の 石（963）/ 4つの 国の 思い出（964〜967。ふん水・麦の かご・ランプ・小さな 風車）/ 閉じた とびら（968）
 // ・塔の 上の 円い 部屋: ゆか（969）/ かべ（970）/ 話し合いの 机（971）/ 窓（972）/ 四つの 色の じゅうたん（973）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=5d184df73fa2';
-import { prand } from './pixel.js?v=5d184df73fa2';
+import { T } from '../../shared/tiles.js?v=a83bcfedeb14';
+import { prand } from './pixel.js?v=a83bcfedeb14';
 
 export const ANIM_FRAMES13D = 2;
 // 4つの 国の 色（水・実り・明かり・風）

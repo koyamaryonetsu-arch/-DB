@@ -11,10 +11,10 @@
 // 62. 粉ひき村の、丘の小さな風車（気象予報士の 流れ）… けむりで 風の 向き・夕方の 山風・羽を 風の 来る 方へ。とけると 丘の 小さな 風車が 回る
 // 63. 粉ひき村の、焼きたてパン（料理人の 流れ。国の クリアの あと）… よく こねる・ふくらむまで 休ませる・かまどを 温めてから 焼く
 // 64. ウィンデルの、重い石うす（武闘家の 流れ。酒場の 仲間の 武闘家でも できる）… こしを 落として・息に 合わせて・同じ 速さで
-import { S, N, proOf, need } from './fq-common.js?v=5d184df73fa2';
-import { rewardSteps } from './sidequests-work2.js?v=5d184df73fa2';
-import { quiz } from './sidequests-work9.js?v=5d184df73fa2';
-import { WQ17, WQ17_OPEN } from '../maps/work-quests17.js?v=5d184df73fa2';
+import { S, N, proOf, need } from './fq-common.js?v=a83bcfedeb14';
+import { rewardSteps } from './sidequests-work2.js?v=a83bcfedeb14';
+import { quiz } from './sidequests-work9.js?v=a83bcfedeb14';
+import { WQ17, WQ17_OPEN } from '../maps/work-quests17.js?v=a83bcfedeb14';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

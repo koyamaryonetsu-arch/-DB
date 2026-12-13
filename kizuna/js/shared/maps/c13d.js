@@ -4,24 +4,24 @@
 //   四つ角の 塔 c13d_tower_1〜3（4つの 国の 思い出の 間。しるしを 台に のせると 階段）・塔の 上の 円い 部屋 c13d_tower_top
 // ・新しい なぞの しくみは 入れない（宝箱・階段・船の ワープ・フラグで 開く 門。しるしの 台は「しらべると フラグ」だけ … gates）
 // ・今の マップに 足す 物: 水の 都の 南の 門と 番兵（場面 0 の あと）・王の 前の 場面 0 の マス（3つの 国を クリアした あと）
-import { T } from '../tiles.js?v=5d184df73fa2';
-import { npc } from './npc.js?v=5d184df73fa2';
-import { parseRows16 } from './past.js?v=5d184df73fa2';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=5d184df73fa2';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=5d184df73fa2';
-import { swapMedalId } from '../data/chest-swap.js?v=5d184df73fa2';
-import { SEA_PLACES } from './ch2.js?v=5d184df73fa2';
-import { CAPITAL_POS12C } from './c12c-rows.js?v=5d184df73fa2';
-import { attachWorkQuests18 } from './work-quests18.js?v=5d184df73fa2';
-import { C13D, C13D_NEED, C13D_TRACKS, C13D_TABLE } from './c13d-flags.js?v=5d184df73fa2';
+import { T } from '../tiles.js?v=a83bcfedeb14';
+import { npc } from './npc.js?v=a83bcfedeb14';
+import { parseRows16 } from './past.js?v=a83bcfedeb14';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a83bcfedeb14';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=a83bcfedeb14';
+import { swapMedalId } from '../data/chest-swap.js?v=a83bcfedeb14';
+import { SEA_PLACES } from './ch2.js?v=a83bcfedeb14';
+import { CAPITAL_POS12C } from './c12c-rows.js?v=a83bcfedeb14';
+import { attachWorkQuests18 } from './work-quests18.js?v=a83bcfedeb14';
+import { C13D, C13D_NEED, C13D_TRACKS, C13D_TABLE } from './c13d-flags.js?v=a83bcfedeb14';
 import {
   C13D_MAP, C13D_MAP_IDS, C13D_TOWER_MAPS, C13D_MARK, C13D_CAPITAL, C13D_KINGS, C13D_GANG_NAMES, C13D_GANG_ART,
   C13D_LAKE_NAME, C13D_ISLAND_NAME, C13D_SHORE_NAME, C13D_TOWER_NAME, C13D_TOP_NAME, C13D_VALLEY_NAME,
-} from './c13d-names.js?v=5d184df73fa2';
+} from './c13d-names.js?v=a83bcfedeb14';
 import {
   CAPITAL_SOUTH13D, CAPITAL_BACK13D, CAPITAL_GUARD13D, LAKE_ROWS13D, LAKE_POS13D, ISLAND_OVAL13D, VALLEY_BLOCK13D, LAKE_OVAL13D,
   TOWER_ROWS13D, TOWER_POS13D, TOP_ROWS13D, TOP_POS13D,
-} from './c13d-rows.js?v=5d184df73fa2';
+} from './c13d-rows.js?v=a83bcfedeb14';
 
 export const CH13D_MAPS = [...C13D_MAP_IDS];
 // 水の 都の 南の 門が 開く フラグ（場面 0。幕が 閉じて いる 間は 場面 0 が 始まらないので だれも 持たない）

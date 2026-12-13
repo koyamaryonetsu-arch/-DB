@@ -10,7 +10,7 @@
 //   4・5 … ほうきが ぐらついた（風で 弱まった・金のくつで 止まった。目が ぐるぐる）
 // ・ほうきが おれて 落ちた ウエスティア（c13c_witch_fall。224×208）… ゆかに しりもち・ぼうしが ずれて・おれた ほうき 2本
 //   もとの お話の 名前・え は 使わない（べつの すがた）
-import { fit, bez } from './ch3-draw.js?v=5d184df73fa2';
+import { fit, bez } from './ch3-draw.js?v=a83bcfedeb14';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

@@ -226,6 +226,12 @@ export const TRACK_NAMES = {
   c13_monkeys: 'ばたばたきーきー',
   c13_witch: 'つむじ風のいたずら',
   c13_wind_back: 'そよ風の歌',
+  // 第4部 F班: 第4部 第2章 第4幕（audio-c13d.js。ボス・王・湖・塔・谷の 名前・この あとの 話は 出さない）
+  c13_lake: '大陸のまんなかで',
+  c13_crossroad: '思い出の階段',
+  c13_council: '王たちの円卓',
+  c13_shadow: '届かない手',
+  c13_ch2_end: '一つになる歌',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
