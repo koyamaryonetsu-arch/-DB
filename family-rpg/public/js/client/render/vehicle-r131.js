@@ -3226,7 +3226,7 @@ export function addR131Part3Art(ART, kit, put) {
         const cx = 16;
         if (layer === 'back') { if (view === 'front') { box(p, cx - 4, g - 8, 8, 6, '#8a8e9a', { r: 2 }); p.ellipse(cx, g - 5, 2.4, 2, '#3a3a46'); } return; }
         box(p, cx - 4, g - 1, 8, 3, DK, { r: 1 });
-        for (const s of [-1, 1]) { p.ellipse(cx + s * 4, g + 4, 1.4, 2, '#5ae8ff'); }
+        for (const s of [-1, 1]) { p.ellipse(cx + s * 4, g + 4, 1.4, 2, '#5ae8ff'); p.set(cx + s * 4, g + 3 + (f % 3), '#ffffff'); }
         if (view === 'back') { box(p, cx - 5, g - 9, 10, 7, '#8a8e9a', { r: 2 }); p.ellipse(cx, g - 5.5, 3, 2.6, '#3a3a46'); p.ellipse(cx, g - 5.5, 1.6, 1.4, '#ff9a3a'); }
       },
       fx(p, view, f) {
