@@ -357,6 +357,29 @@ export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
 }
+// 第4部 第2章 第4幕 F班: ほしがりの影が うばった 約束の しるしの 数（B班の 戦いの pub `stolenSeals`。0〜4）だけ、
+//   送る だんを HP の だん ＋ うばった 数（7まで）に する（曲 c13_shadow は 1だんずつ 強く なる）。
+//   しるしを 取りもどすと 数が へって、だんも もどる。HP の だん（battlePhase）は 今までと 同じく 下がらない。
+//   stolenSeals も 形態の しるし（FORM_KEYS）では ない（下がる ことが ある ため）。くわしくは docs/plan-part4.md の「実装メモ（第2章 第4幕 F班 … 曲）」
+export const SEAL_KEYS = ['stolenSeals'];
+export const SEAL_MAX = 4;
+// しるしの 数（0〜4）。どの 敵にも 出て いない 時は null
+export function sealsOf(enemies = []) {
+  let n = null;
+  for (const e of enemies || []) {
+    if (!e || e.side === 'ally') continue;
+    for (const k of SEAL_KEYS) {
+      if (e[k] === null || e[k] === undefined || e[k] === '') continue;
+      const v = Number(e[k]);
+      if (Number.isFinite(v)) n = Math.max(n ?? 0, Math.max(0, Math.min(SEAL_MAX, Math.floor(v))));
+    }
+  }
+  return n;
+}
+export function sealPhase(phase, seals) {
+  const n = Math.max(0, Math.floor(Number(phase) || 0));
+  return seals === null || seals === undefined ? n : Math.min(7, Math.min(3, n) + seals);
+}
 
 // 形態の しるしが ない 魔物は null
 function formStage(c) {
@@ -585,7 +608,10 @@ export class SceneAudio {
     this.send('pinch', this.pinch || hot, (v) => this.audio.setPinch(v));
     // 第4部 第2章 第2幕 F班: こうもりの むれの 間は だん ＋ 4（swarmPhase）。第3幕 F班: たつまきの 前ぶれ（whirl）の 間も
     const foes = list.filter((c) => c.side === 'enemy');
-    if (boss) this.send('phase', swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes)), (v) => this.audio.setPhase(v));
+    // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
+    const seals = sealsOf(foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes));
+    if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
   }
 
   battleEnd() {
