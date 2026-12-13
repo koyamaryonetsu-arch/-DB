@@ -280,6 +280,16 @@ test('R131U スマホの たてむき: 技の 一覧の 間は b-skl（説明は
   const m = portrait.match(/\.b-cmd \.menu \.item \{ min-height: calc\(var\(--bcmd-h\) \* ([0-9.]+)\); font-size: var\(--bcmd-fs\);/);
   assert.ok(m && Number(m[1]) < 1.08 && Number(m[1]) >= 0.9, '行は 少し うすい（タップしやすさは なるべく）');
   assert.match(portrait, /\.b-cmd \.menu \{ row-gap: 0\.2em; \}/);
+  // せまい 画面（390×664 で 4人・毒）でも 8こ: 一覧の 間 だけ メッセージは 1行・つよさの まどは 2行（状態は 名前の 行・MP は 数だけ）・行動ゲージは 細い 線
+  assert.match(portrait, /body\.touch #battle\.b-skl\.has-info \.b-msg \{ height: 2\.6em; \}/);
+  assert.match(portrait, /body\.touch #battle\.b-skl \.b-mem \{ display: grid;/);
+  assert.match(portrait, /body\.touch #battle\.b-skl \.b-mem \.sts \{ grid-column: 2; grid-row: 1;/);
+  assert.match(portrait, /body\.touch #battle\.b-skl \.b-mem > \.grow\.mp \{ grid-column: 2; grid-row: 2; \}/);
+  assert.match(portrait, /body\.touch #battle\.b-skl \.b-mem \.atb \{ position: absolute;/);
+  // とじると 元に もどる: どの 規則も b-skl の 間 だけ（たてむきの ふだんの 規則は style.css の まま）
+  for (const line of portrait.split('\n').filter((l) => /^\s+[^/@}\s]/.test(l) && l.includes('{'))) assert.match(line, /#battle\.b-skl/, line);
+  // 一覧の 上の はしを 行の 上に そろえる（半分 切れた 行を 上に 出さない）
+  assert.match(src('public/js/client/battle-r131.js'), /function alignRows\(m, li\)/);
   // つなぎ
   const b = src('public/js/client/battle.js');
   assert.match(b, /skillListShown\(this, view, start\);/);
