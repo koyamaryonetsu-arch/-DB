@@ -7,9 +7,9 @@
 //   第127回 A班: 第4幕（話し合いの 場。maps/c13d-flags.js の PART4_C13D_OPEN）が 開くと、C13_ALL_OBJ の かわりに 第4幕の はじまりの 目標（C13D_GO_OBJ）を かえす（kingdomsAllText の 1か所）
 // 国の 表は maps/c13-flags.js の C13_KINGDOMS（明かりの国・風の国は そこに 1行 足すだけ）
 // maps の フラグだけを 読む（story-c12.js・story-c13.js・story-c13a.js の どこからでも 読める）
-import { C13_KINGDOMS, C13_ACT0, C13_KINGDOM_COUNT } from '../maps/c13-flags.js?v=a83bcfedeb14';
+import { C13_KINGDOMS, C13_ACT0, C13_KINGDOM_COUNT } from '../maps/c13-flags.js?v=1d3f4cc24102';
 // 第127回 A班: 第4幕「四つの王の約束」（3つの 国を ぜんぶ クリアした 時の 目標が 第4幕の はじまりに かわる）
-import { PART4_C13D_OPEN, C13D_GO_OBJ, C13D } from '../maps/c13d-flags.js?v=a83bcfedeb14';
+import { PART4_C13D_OPEN, C13D_GO_OBJ, C13D } from '../maps/c13d-flags.js?v=1d3f4cc24102';
 
 export const C13_GO_HEAD = '四つの王国をめぐろう';
 // 開いた 国を ぜんぶ クリアした（ほかの 国は まだ 作って いない）時の 文

@@ -3,8 +3,8 @@
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（「〜しないと 勝てない」は 言わない）
 //   ボスの 3回目は 金のくつの うわさに ふれる（先回りクエスト。なくても 勝てる）
 //   ここで mergeBossHints を よぶ（encounters-c13c.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=a83bcfedeb14';
-import { C13C_BATTLE_B as C13C_BATTLE } from '../maps/c13c-flags.js?v=a83bcfedeb14';
+import { mergeBossHints } from './boss-hints.js?v=1d3f4cc24102';
+import { C13C_BATTLE_B as C13C_BATTLE } from '../maps/c13c-flags.js?v=1d3f4cc24102';
 
 export const C13C_HINT_WHO = 'ノクト';
 export const C13C_BOSS_HINTS = {

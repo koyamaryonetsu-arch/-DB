@@ -22,12 +22,12 @@
 // 第121回 R11: KIZUNA-6（今 出すのは これだけ）。入れ物・ちぢめる しくみ・下じきは KIZUNA-5 と 同じで、
 //   中みの JSON（slimChar6）が 少し みじかい（図鑑・きらきら・品・使わない 技）。分ける 時は KIZUNA-6-P1/2-…
 //   KIZUNA-5（KIZUNA-5-P… も）は ずっと 読める
-import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=a83bcfedeb14';
-import { dropGoneFamily } from '../data/wagon.js?v=a83bcfedeb14';
-import { packFeats, unpackFeats } from './phantom.js?v=a83bcfedeb14';
-import { MAPS } from '../maps/index.js?v=a83bcfedeb14';
-import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=a83bcfedeb14';
-import { PRIME_5 } from './transfer-prime.js?v=a83bcfedeb14';
+import { repairChar, upgradeSave, SAVE_VERSION } from './save.js?v=1d3f4cc24102';
+import { dropGoneFamily } from '../data/wagon.js?v=1d3f4cc24102';
+import { packFeats, unpackFeats } from './phantom.js?v=1d3f4cc24102';
+import { MAPS } from '../maps/index.js?v=1d3f4cc24102';
+import { cmPack, cmUnpack, toB64u, fromB64u, crc32, packExplored, unpackExplored } from './transfer-pack.js?v=1d3f4cc24102';
+import { PRIME_5 } from './transfer-prime.js?v=1d3f4cc24102';
 
 const PREFIX = 'KIZUNA-2-';
 const PREFIX_V1 = 'KIZUNA-1-';

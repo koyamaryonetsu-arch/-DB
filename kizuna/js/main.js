@@ -1,8 +1,8 @@
 // きずなの紋章 ― はじまり
-import { Net } from './client/net.js?v=a83bcfedeb14';
-import { Game } from './client/game.js?v=a83bcfedeb14';
-import { readLinkHash } from './client/links.js?v=a83bcfedeb14';
-import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=a83bcfedeb14';
+import { Net } from './client/net.js?v=1d3f4cc24102';
+import { Game } from './client/game.js?v=1d3f4cc24102';
+import { readLinkHash } from './client/links.js?v=1d3f4cc24102';
+import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=1d3f4cc24102';
 
 async function boot() {
   // 「連れていく」リンクで 開いた とき（#kizuna=…&server=…）

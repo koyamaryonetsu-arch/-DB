@@ -6,14 +6,14 @@
 // ・卵・仲間・魔物を けす 所は 世界の しくみ（QV_HOOKS。world/quests-v2.js が 入れる）
 // ・答え（作る 人むけ。家族への 報告には 書かない）: a1 配電盤 … 使う 物を 切ってから 1つずつ 上げる /
 //   a2 雪の 竜 … つららの 角と 青い 氷の 目 / a3 お弁当 … ふわふわ 雲の パンケーキ / a4 合い言葉 … 「せーの！」で みんなで / a5 ブランコ … みんなで 順番を 決めて 交代で（第127回 A班）
-import { S, N, proOf } from './fq-common.js?v=a83bcfedeb14';
-import { ITEMS } from './items.js?v=a83bcfedeb14';
-import { MONSTERS } from './monsters.js?v=a83bcfedeb14';
-import { colorMon } from './variants.js?v=a83bcfedeb14';
-import { QV_VEHICLES } from './qv-items.js?v=a83bcfedeb14';
+import { S, N, proOf } from './fq-common.js?v=1d3f4cc24102';
+import { ITEMS } from './items.js?v=1d3f4cc24102';
+import { MONSTERS } from './monsters.js?v=1d3f4cc24102';
+import { colorMon } from './variants.js?v=1d3f4cc24102';
+import { QV_VEHICLES } from './qv-items.js?v=1d3f4cc24102';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
-} from './quests-v2.js?v=a83bcfedeb14';
+} from './quests-v2.js?v=1d3f4cc24102';
 
 // 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w)
 export const QV_HOOKS = {};
