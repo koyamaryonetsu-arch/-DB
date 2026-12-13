@@ -115,7 +115,7 @@ const PEDS = TOWER_POS13D.flatMap((P, n) => P.ped.map(([k, x, y]) => ({ k, x, y,
 
 // ───── 1 ─────
 test('名前の 約束: 幕の 線（STORY_STEPS に 入れない）・始まる 条件・マップ 5まい・宝箱は お金・素材・メダル だけ・やり直し（ノクト）・タイル・字の きまり', () => {
-  assert.equal(PART4_C13D_OPEN, false, '1だんめは 閉じた まま');
+  assert.equal(PART4_C13D_OPEN, true, '幕は 開いた（第127回 A班 2だんめ）');
   assert.deepEqual(C13D_LINE, ['c13d_start', 'c13d_island', 'c13d_pocket', 'c13d_shadow', 'c13_act4']);
   for (const f of [...C13D_LINE, ...Object.values(C13D_MARK)]) assert.ok(!STORY_STEPS.includes(f), `${f} は 線に 入れない`);
   assert.equal(STORY_STEPS.at(-1), 'c12_act4', '線の さいごは 第1章 クリアの まま');
@@ -239,6 +239,16 @@ test('閉じた 幕（PART4_C13D_OPEN）: 3つの 国を クリアしても 何�
     assert.ok(!kingdomsStaleObjective({ objective: C13_ALL_OBJ, flags: a }));
     assert.ok(!Object.keys(ch13Tables().targets).includes(C13D_GO_OBJ) && !ch13Tables().progress.some(([, t]) => C13D_OBJ_ALL.includes(t)), '第4幕の 文は 出ない');
     assert.equal(objectiveFromFlags({ flags: a }), C13_ALL_OBJ);
+  } else {
+    // 幕が 開いた: 3つの 国を クリアした 人は「水の都の、ミズハ王に会いに行こう」。前の「めぐった！」の 人は なおる
+    assert.equal(kingdomsObjective((f) => !!a[f]), C13D_GO_OBJ);
+    assert.equal(objectiveFromFlags({ flags: a }), C13D_GO_OBJ);
+    const old = { objective: C13_ALL_OBJ, flags: { ...a } };
+    assert.ok(repairObjective(old) && old.objective === C13D_GO_OBJ, '古い 目標が なおる');
+    const mid = { objective: C13D_OBJ.pocket, flags: flagsOf(...UP13(C13D.pocket)) };
+    assert.ok(!repairObjective(mid) && mid.objective === C13D_OBJ.pocket, '第4幕の 途中は そのまま');
+    const two = { objective: C13_ALL_OBJ, flags: flagsOf(...UPTO(C13D_ACT0), C13A.act1, C13B.act2) };
+    assert.ok(repairObjective(two) && two.objective === '四つの王国をめぐろう（残り：風の国）');
   }
   assert.equal(C13D_GATE_FLAG, C13D.start, '南の 門は 場面 0 の あと（閉じて いる 間は だれも 持たない）');
   // 水の 都の 南の 門（開く フラグの あとだけ）

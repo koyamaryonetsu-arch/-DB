@@ -22,7 +22,9 @@ import {
 } from '../public/js/shared/maps/c13c-rows.js';
 import { STORY_STEPS, SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { ch13Tables } from '../public/js/shared/data/story-c13.js';
-import { kingdomsObjective, C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsStaleObjective } from '../public/js/shared/data/c13-kingdoms.js';
+import { kingdomsObjective, C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsStaleObjective, kingdomsAllText } from '../public/js/shared/data/c13-kingdoms.js';
+// 第127回 A班: 第4幕が 開いた ので、3つ そろった 時の 文は 第4幕の はじまり（kingdomsAllText。閉じて いれば C13_ALL_OBJ）
+const ALL_DONE = kingdomsAllText();
 import {
   C13C_OBJ, C13C_OBJ_ALL, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS, c13cScripts, applyCh13c, objective13c, c13cTitleSteps, c13cSubQuests,
   C13C_BOOTS_QUEST,
@@ -282,12 +284,13 @@ test('目標: 「四つの王国をめぐろう（残り：…）」に 風の�
   assert.equal(kingdomsObjective(() => false, OPEN_LIST), ALL3);
   assert.equal(kingdomsObjective(hasOf([C13A.act1, C13B.act2]), OPEN_LIST), WIND);
   assert.equal(kingdomsObjective(hasOf([C13C.act3]), OPEN_LIST), '四つの王国をめぐろう（残り：食べ物の国・明かりの国）');
-  assert.equal(kingdomsObjective(hasOf([C13A.act1, C13B.act2, C13C.act3]), OPEN_LIST), C13_ALL_OBJ, '3つ そろった');
+  assert.equal(kingdomsObjective(hasOf([C13A.act1, C13B.act2, C13C.act3]), OPEN_LIST), ALL_DONE, '3つ そろった');
   assert.ok(C13_ALL_OBJ.includes('続きはアップデートで！') && C13_ALL_OBJ !== C13_WAIT_OBJ);
   // 前の 文（「ほかの国は、続きは…」）の 人は なおる。3つ そろった 文の 人は そのまま
   const c0 = { objective: C13_WAIT_OBJ, flags: flagsOf(...UPTO(C13C_ACT0), C13A.act1, C13B.act2) };
   assert.ok(kingdomsStaleObjective(c0, OPEN_LIST));
-  assert.ok(!kingdomsStaleObjective({ objective: C13_ALL_OBJ, flags: flagsOf(...UPTO(C13C_ACT0), C13A.act1, C13B.act2, C13C.act3) }, OPEN_LIST));
+  assert.ok(!kingdomsStaleObjective({ objective: ALL_DONE, flags: flagsOf(...UPTO(C13C_ACT0), C13A.act1, C13B.act2, C13C.act3) }, OPEN_LIST));
+  assert.equal(kingdomsStaleObjective({ objective: C13_ALL_OBJ, flags: flagsOf(...UPTO(C13C_ACT0), C13A.act1, C13B.act2, C13C.act3) }, OPEN_LIST), ALL_DONE !== C13_ALL_OBJ, '第4幕が 開くと「めぐった！」の 人も なおる');
   assert.ok(kingdomsStaleObjective({ objective: C13_ALL_OBJ, flags: flagsOf(...UPTO(C13C_ACT0), C13A.act1) }, OPEN_LIST), '3つ そろって いないのに めぐった！の 時も なおす');
   // すすみぐあいから（第2章の 表。国の 中の 文は クリアまで。ほかの 国と まざっても よい）
   const T13 = ch13Tables(OPEN_LIST);
@@ -295,7 +298,7 @@ test('目標: 「四つの王国をめぐろう（残り：…）」に 風の�
   assert.equal(prog(UPTO(C13C_ACT0)), ALL3);
   for (const f of C13C_LINE.slice(0, -1)) assert.equal(prog(UP13(f)), objective13c(hasOf(UP13(f))), f);
   assert.equal(prog(UP13(C13C.act3)), '四つの王国をめぐろう（残り：食べ物の国・明かりの国）');
-  assert.equal(prog([...UP13(C13C.act3), C13A.act1, C13B.act2]), C13_ALL_OBJ);
+  assert.equal(prog([...UP13(C13C.act3), C13A.act1, C13B.act2]), ALL_DONE);
   assert.equal(objective13c(hasOf(UP13(C13C.village))), C13C_OBJ.village);
   // 行き先・ひとこと
   for (const t of [...C13C_OBJ_ALL, ALL3, WIND]) {
@@ -307,14 +310,14 @@ test('目標: 「四つの王国をめぐろう（残り：…）」に 風の�
       assert.ok(m && (!isBlocked(m, p.x, p.y, () => true) || m.warpAt.has(p.y * m.w + p.x) || m.actionAt.has(p.y * m.w + p.x)), `${t} ${p.map} ${p.x},${p.y}`);
     }
   }
-  for (const t of [...C13C_OBJ_ALL, ALL3, WIND, C13_ALL_OBJ]) {
+  for (const t of [...C13C_OBJ_ALL, ALL3, WIND, ALL_DONE]) {
     const talk = T13.talk[t];
     assert.ok(talk, `ひとこと: ${t}`);
     for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok(talk[k] && [...talk[k]].length >= 9, `${t} ${k} は 9字 いじょう`);
   }
   assert.deepEqual(T13.targets[WIND], CH13C_GO_TARGETS);
   for (const t of C13C_OBJ_ALL) assert.ok(CH13C_OBJECTIVE_TARGETS[t] && CH13C_OBJECTIVE_TALK[t], t);
-  for (const t of [ALL3, WIND, C13_ALL_OBJ, ...C13C_OBJ_ALL]) assert.ok(!/ {1}/.test(t), t);
+  for (const t of [ALL3, WIND, ALL_DONE, ...C13C_OBJ_ALL]) assert.ok(!/ {1}/.test(t), t);
 });
 
 // ───── 5 ─────
