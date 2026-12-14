@@ -29,7 +29,7 @@ import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard, jqOpenCount } from './fq-helpers.js';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 // 第82回 B班: YAIBA の 系統（jobs-r82b.js）
 import { R82B_JOBS } from '../public/js/shared/data/jobs-r82b.js';
@@ -287,8 +287,8 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   }
   const ids = (c) => availableSubQuests(c).filter((h) => h.board).map((h) => h.id);
   const f = { c5_clear: true, c7_karim: true, c8_kingdom: true, c8_abyss: true, c8_spring: true };
-  assert.equal(ids({ flags: f }).length, JOB_QUESTS.length, 'c8_hall の 前は 32（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
-  assert.equal(ids({ flags: { ...f, c8_hall: true } }).length, JOB_QUESTS.length, 'c8_hall の あとは 35（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: f }).length, jqOpenCount({ flags: f }), 'c8_hall の 前は 32（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { ...f, c8_hall: true } }).length, jqOpenCount({ flags: { ...f, c8_hall: true } }), 'c8_hall の あとは 35（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 35まい・6ページ ─────

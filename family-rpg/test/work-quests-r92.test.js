@@ -31,7 +31,7 @@ import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { CH6_SPECIALS } from '../public/js/client/render/ch6-art.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard, jqOpenCount } from './fq-helpers.js';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 // 第2部の さいごまで・第3部 第1章 第1幕・第2幕の いかだまで（第2幕の クリアの 前）
@@ -267,8 +267,8 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   }
   const ids = (c) => availableSubQuests(c).filter((h) => h.board).map((h) => h.id);
   const f = Object.fromEntries(BEFORE.map((k) => [k, true]));
-  assert.equal(ids({ flags: f }).length, JOB_QUESTS.length, 'c9_act2 の 前は 38（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
-  assert.equal(ids({ flags: { ...f, c9_act2: true } }).length, JOB_QUESTS.length, 'c9_act2 の あとは 41（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: f }).length, jqOpenCount({ flags: f }), 'c9_act2 の 前は 38（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { ...f, c9_act2: true } }).length, jqOpenCount({ flags: { ...f, c9_act2: true } }), 'c9_act2 の あとは 41（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 41まい・7ページ ─────

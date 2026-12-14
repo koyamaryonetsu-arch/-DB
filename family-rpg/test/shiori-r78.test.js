@@ -124,7 +124,7 @@ test('第8章まで 進んだ: 第2部 第8章 第3幕・いらい・闘技場�
   // お仕事いらい: 職業クエスト 2.0 の はり紙 ＋ 前の お仕事いらいの うち 受けた・おわった 物
   const board = T(s, 'board');
   const old = FAMILY_QUESTS.filter((q) => (q.open || ['c5_clear']).every((k) => c.flags[k]) && (c.flags[q.done] || c.flags[q.start] || c.flags[`fq_take_${q.id}`]));
-  assert.equal(board.total, JOB_QUESTS.length + old.length);
+  assert.equal(board.total, JOB_QUESTS.filter((q) => q.open.every((k) => c.flags[k])).length + old.length);
   assert.match(board.where, /お仕事いらい板/);
   // サファラ闘技場: 物語で 開いた ランクの 数・勝ちぬいた 3つ・つぎは ランク4
   const ar = T(s, 'arena');

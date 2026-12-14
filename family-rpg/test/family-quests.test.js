@@ -496,12 +496,12 @@ test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中
     assert.ok(src.includes(`['gold', ${qd.reward.gold}]`), `${qd.id} の ゴールド`);
     assert.ok(npcAnywhere({ theater: 'fq_th_manager', shop: 'fq_shop_owner', cook: 'fq_cook_host', bell: 'fq_bell_sister', rail: 'fq_rail_miner' }[qd.id]), `${qd.id} の 会う人`);
   }
-  // 職業クエスト 2.0: 板は 職業クエスト（6まい）＋ 受けて いる とちゅうの お仕事いらいだけ（docs/plan-job-quests-v2.md の J1 実装メモ）
+  // 職業クエスト 2.0: 板は 職業クエスト（第1部 クリアで 7まい … J1 の 6こ ＋ J2 の 王都サファラ）＋ 受けて いる とちゅうの お仕事いらいだけ（docs/plan-job-quests-v2.md の J1・J2 実装メモ）
   const { bot, c } = await setupNew(391);
-  // 1まい目（竜守りの村）を 読んで、「受ける？」に いいえ、一らんに もどって、やめる（6まい＋やめる）
-  const msgs = await talkTo(bot, 'fq_board', [0, 1, 6]);
+  // 1まい目（竜守りの村）を 読んで、「受ける？」に いいえ、一らんに もどって、やめる（6まい＋つぎのページへ＋やめる）
+  const msgs = await talkTo(bot, 'fq_board', [0, 1, 7]);
   assert.ok(said(msgs, /お仕事いらい板/));
-  assert.ok(said(msgs, /張り紙は6まい。まだすんでいないのは6まい/));
+  assert.ok(said(msgs, /張り紙は7まい。まだすんでいないのは7まい/));
   assert.ok(said(msgs, /雪山から、大きな魔物が/));
   const paper = msgs.flatMap((m) => (m.t === 'script' ? m.steps : [])).find((st) => st[0] === 'choice' && st[4])?.[4];
   assert.ok(paper, '張り紙の 中み');
@@ -511,18 +511,18 @@ test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中
   assert.ok(paper.gold === 5000 && paper.medals === 3 && paper.has === true && paper.state === null);
   const choices = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice');
   assert.equal(choices.length, 3, '読んで「受ける？」のあと 一らんに もどる');
-  assert.equal(choices[0].steps.at(-1)[2].length, 7, '6まい＋やめる');
+  assert.equal(choices[0].steps.at(-1)[2].length, 8, '6まい＋つぎのページへ＋やめる');
   assert.match(choices[1].steps.at(-1)[1], /うける/);
   assert.ok(!c.flags.fq_take_jq_war, 'いいえ なら 受けない');
   assert.ok(!bot.s.busy);
   // 前の お仕事いらいは、受けて いる とちゅうの 物だけ（すんだ 物は 出ない）
   c.flags[FQ.acStart] = true;
   c.flags[FQ.railDone] = true;
-  const msgs2 = await talkTo(bot, 'fq_board', [6, 2]);
+  const msgs2 = await talkTo(bot, 'fq_board', [6, 3]);
   const labels = msgs2.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1)[2]);
   assert.equal(labels[0].length, 8, '7まい（2ページ）');
-  assert.deepEqual(labels[1], ['劇場の空調をなおせ（受けている）', '前のページへ', 'やめる']);
-  assert.ok(said(msgs2, /まだすんでいないのは7まい/));
+  assert.deepEqual(labels[1], ['王都サファラの、夜の宝石泥棒', '劇場の空調をなおせ（受けている）', '前のページへ', 'やめる']);
+  assert.ok(said(msgs2, /まだすんでいないのは8まい/));
 });
 test('掲示板: 職業の 系統が 長くても 1行20文字・1ページ2行まで（はみ出さない）', () => {
   for (const qd of FAMILY_QUESTS) {

@@ -27,7 +27,7 @@ import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard, jqOpenCount } from './fq-helpers.js';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 // 第8章 第1幕の さいごまで（c8_kingdom の いらい 24〜26 は 出る）・第2幕の はじめ（c8_sea）
@@ -254,8 +254,8 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
     assert.ok(!questMarks(none, npcAnywhere(qd.npc).map, '').some((m) => m.label === qd.name), `${qd.id}: 受ける 前は しるし なし`);
   }
   const ids = (c) => availableSubQuests(c).filter((h) => h.board).map((h) => h.id);
-  assert.equal(ids({ flags: { c5_clear: true, c7_karim: true, c8_kingdom: true } }).length, JOB_QUESTS.length, 'c8_abyss の 前は 26（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
-  assert.equal(ids({ flags: { c5_clear: true, c7_karim: true, c8_kingdom: true, c8_abyss: true } }).length, JOB_QUESTS.length, 'c8_abyss の あとは 29（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { c5_clear: true, c7_karim: true, c8_kingdom: true } }).length, jqOpenCount({ flags: { c5_clear: true, c7_karim: true, c8_kingdom: true } }), 'c8_abyss の 前は 26（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { c5_clear: true, c7_karim: true, c8_kingdom: true, c8_abyss: true } }).length, jqOpenCount({ flags: { c5_clear: true, c7_karim: true, c8_kingdom: true, c8_abyss: true } }), 'c8_abyss の あとは 29（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 29まい・5ページ ─────

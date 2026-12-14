@@ -80,7 +80,7 @@ test('出る: お話の 進みで 困っている人が 増える', () => {
   assert.deepEqual(c4, SIDE_QUESTS.map((q) => q.id), '第4章クリアで 10こ');
   const c5 = availableSubQuests(ch(on('c5_clear')));
   // 職業クエスト 2.0: 第1部クリアで 職業クエストの 6こ（前の お仕事いらいは 新しくは 受けられない）
-  assert.deepEqual(ids(c5), JOB_QUESTS.map((q) => q.id), '第1部クリアで 職業クエストの 6こ');
+  assert.deepEqual(ids(c5), JOB_QUESTS.filter((q) => q.open.every((k) => k === 'c5_clear')).map((q) => q.id), '第1部クリアで 職業クエストの 7こ（J2 の 6こは その 町に 行ける ころから。王都サファラだけ 第1部）');
   assert.deepEqual(ids(availableSubQuests(ch(on('c6_flow')))), ['tc1', 'tc2', 'tc3', 'recipe', 'chibi']);
   assert.ok(ids(availableSubQuests(ch(on('c6_flow', 'c6_kanata')))).includes('orn'));
   // お話で 始まる もの（氷のお守り・ばあちゃんの ごほうび）は 出さない

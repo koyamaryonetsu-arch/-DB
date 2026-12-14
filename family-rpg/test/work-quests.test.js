@@ -343,11 +343,11 @@ test('お仕事いらい板: 第41回の 張り紙は、受けて いる とち�
   const ids = boardList({ flag: (k) => !!c.flags[k] }).map((x) => x.id);
   assert.ok(ids.includes('inn') && !ids.includes('ball') && !ids.includes('stage'), ids.join(','));
   assert.equal(boardPages({ flag: (k) => !!c.flags[k] }), 2);
-  // つぎのページへ（6）→ 2ページ目の 宿（0）→ 続きは たのむ 人へ（もどる 0）→ 2ページ目に もどる → やめる（2）
-  const msgs = await talkTo(bot, 'fq_board', [6, 0, 0, 2]);
+  // つぎのページへ（6）→ 2ページ目の 宿（1。1まい目は J2 の 王都サファラ）→ 続きは たのむ 人へ（もどる 0）→ 2ページ目に もどる → やめる（3）
+  const msgs = await talkTo(bot, 'fq_board', [6, 1, 0, 3]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
   assert.match(menus[1][1], /2\/2ページ/);
-  assert.deepEqual(menus[1][2], [`${W.inn.name}（受けている）`, '前のページへ', 'やめる']);
+  assert.deepEqual(menus[1][2], ['王都サファラの、夜の宝石泥棒', `${W.inn.name}（受けている）`, '前のページへ', 'やめる']);
   assert.match(menus[2][1], /途中まで進んでいる/, 'とちゅうの 物は「やめる」を 出さない');
   assert.ok(c.flags[WQ.innStart], 'そのまま');
   assert.ok(!bot.s.busy);

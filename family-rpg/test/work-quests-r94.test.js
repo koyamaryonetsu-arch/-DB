@@ -32,7 +32,7 @@ import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { CH6_SPECIALS } from '../public/js/client/render/ch6-art.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard, jqOpenCount } from './fq-helpers.js';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 // 第2部の さいごまで・第3部 第1章 第1幕・第2幕・第3幕（c9_act3 の 前 ／ あと）・第4幕（c9_act4 の 前 ／ あと）
@@ -278,11 +278,11 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   assert.ok(WORK10_QUESTS.some((qd) => sideQuestHint(all).includes(qd.name)), '「はなす」の ヒント');
   assert.ok(!availableSubQuests(all).some((h) => WORK10_QUESTS.some((qd) => h.id === `fq_${qd.id}`)), '受けたら 困っている人から 消える');
   const ids = (flags) => availableSubQuests({ flags: Object.fromEntries(flags.map((k) => [k, true])) }).filter((h) => h.board).map((h) => h.id);
-  assert.equal(ids(BEFORE3).length, JOB_QUESTS.length, 'c9_act3 の 前は 41（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
-  assert.equal(ids(OPEN3).length, JOB_QUESTS.length, 'c9_act3 の あとは 42（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids(BEFORE3).length, jqOpenCount(BEFORE3), 'c9_act3 の 前は 41（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids(OPEN3).length, jqOpenCount(OPEN3), 'c9_act3 の あとは 42（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
   assert.ok(!ids(OPEN3).some((id) => id.startsWith('fq_')), '前の お仕事いらいは 新しく 受けられない');
-  assert.equal(ids(BEFORE4).length, JOB_QUESTS.length, 'c9_act4 の 前は 42（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
-  assert.equal(ids(OPEN4).length, JOB_QUESTS.length, 'c9_act4 の あとは 43（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids(BEFORE4).length, jqOpenCount(BEFORE4), 'c9_act4 の 前は 42（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids(OPEN4).length, jqOpenCount(OPEN4), 'c9_act4 の あとは 43（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 43まい・8ページ ─────
