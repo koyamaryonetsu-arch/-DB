@@ -10,9 +10,9 @@ import { JOBS } from '../data/jobs.js';
 import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js';
 import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal, hasKeyItem } from '../stats.js';
 // より道 2.0: 先回りの 品（data/quests-v2.js の QV_PREP。ボスの 戦いの がわが prepReady・prepUse で 見る）
-import { applyPrep, scaleByPeople } from '../data/quests-v2.js';
+import { applyPrep, scaleByPeople, peopleCount } from '../data/quests-v2.js';
 // 職業クエスト 2.0（J2）: クエストだけの ボスを いっしょに 戦う 人の 平均Lv に 合わせる（data/jq-monsters.js）
-import { jqLvScale, jqPartyLv } from '../data/jq-monsters.js';
+import { jqBattleMod, jqPartyLv } from '../data/jq-monsters.js';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
 import { jobLevelCap } from '../data/job-trials.js';
 import { befriendShare } from './recruit-share.js';
@@ -374,8 +374,11 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
   //   （最低 enc.partyLv）まで ボスを 強く する（data/jq-monsters.js の jqLvScale）。人数で 合わせるのは その あと（setup）
   let lvMod = null;
   if (enc.partyLv) {
-    const L = jqPartyLv([...sessions.map((m) => m.char), ...(enc.solo ? [] : party.supports.map((x) => x.char))], enc.partyLv);
-    lvMod = (m) => jqLvScale(m, L);
+    const sups = enc.solo ? [] : party.supports;
+    const L = jqPartyLv([...sessions.map((m) => m.char), ...sups.map((x) => x.char)], enc.partyLv);
+    // 人数（scaleByPeople と 同じ 数え方。呼ばれて 出てくる 手下を 合わせる）
+    const n = peopleCount([...sessions.map(() => ({ kind: 'player' })), ...sups.map((x) => ({ kind: x.kind === 'monster' ? 'monster' : 'support' })), ...(enc.solo ? [] : party.guests.map(() => ({ kind: 'guest' })))].slice(0, 6));
+    lvMod = jqBattleMod(L, n);
   }
   return new Promise((resolve) => {
     for (const m of sessions) m.busy = null; // だいほんの あいだは busy='script' だが たたかいに きりかえる

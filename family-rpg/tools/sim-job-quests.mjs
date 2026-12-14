@@ -14,12 +14,12 @@ import { tierFor } from './sim-tm.mjs';
 import { monsterChar } from './sim-monster-party.mjs';
 import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { scaleByPeople } from '../public/js/shared/data/quests-v2.js';
+import { scaleByPeople, peopleCount } from '../public/js/shared/data/quests-v2.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { fullHeal } from '../public/js/shared/stats.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
-import { jqLvScale, jqPartyLv, JQ_LV_K } from '../public/js/shared/data/jq-monsters.js';
+import { jqBattleMod, jqPartyLv, JQ_LV_K } from '../public/js/shared/data/jq-monsters.js';
 import { jobChar } from './sim-jobs.mjs';
 
 // ためし用: JQK='[[58,1,1],[100,3,2],…]' … Lv に 合わせる 表を かえて はかる
@@ -75,11 +75,12 @@ export function jqRun(id, key, seed, lv = 58) {
   const party = partyFor(id, key, lv);
   for (const c of party) fullHeal(c);
   const L = jqPartyLv(party, enc.partyLv);
+  const allies = party.map((c) => ({ char: c, kind: c.species ? 'monster' : 'support', auto: true, tactics: c.tactics || 'balanced' }));
   const b = new Battle({
     rng: makeRng(seed),
-    allies: party.map((c) => ({ char: c, kind: c.species ? 'monster' : 'support', auto: true, tactics: c.tactics || 'balanced' })),
+    allies,
     enemies: groupOf(encId), boss: !!enc.boss, canFlee: false,
-    enemyMod: enc.partyLv ? (m) => jqLvScale(m, L) : null,
+    enemyMod: enc.partyLv ? jqBattleMod(L, peopleCount(allies)) : null,
   });
   const n = scaleByPeople(b);
   let t = 0;
