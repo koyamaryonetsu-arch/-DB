@@ -4,9 +4,9 @@
 // ・出会いの 人は、出会った あと（q<id>m）から 町に 立つ。「あとで」の 間は 頭の 上に「！」（bang。client/field.js）
 // ・しらべる 所は 受けて いる 間（q<id>s）だけ 出る（やめると 消える）
 // ・手配書の 板: ルミナの町（お仕事いらい板の となり）・しおさいの港（大陸。手配書の 係の 人）
-import { npc } from './npc.js?v=78fe3160515b';
-import { openSpot } from './labyrinth.js?v=78fe3160515b';
-import { QV_MEET, qvFlag } from '../data/quests-v2.js?v=78fe3160515b';
+import { npc } from './npc.js?v=a378a462d160';
+import { openSpot } from './labyrinth.js?v=a378a462d160';
+import { QV_MEET, qvFlag } from '../data/quests-v2.js?v=a378a462d160';
 
 const met = (id) => ({ all: [qvFlag.met(id)] });
 const on = (id) => ({ all: [qvFlag.on(id)] });
