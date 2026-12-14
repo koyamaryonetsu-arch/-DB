@@ -3084,13 +3084,9 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 #caseForm .form-sec.sec-closed > .form-sec-h { margin-bottom: 0; border-radius: 8px; }
 #caseForm .form-sec.sec-closed > .form-sec-h::before { transform: rotate(-90deg); }
 #caseForm .form-sec.sec-closed > :not(.form-sec-h) { display: none !important; }
-#caseForm .form-sec[data-sec="basic"]   { --sec-bg: #f5f9ff; --sec-h: #1d4ed8; --sec-line: #bfdbfe; }
-#caseForm .form-sec[data-sec="content"] { --sec-bg: #faf7ff; --sec-h: #6d28d9; --sec-line: #ddd6fe; }
-#caseForm .form-sec[data-sec="sched"]   { --sec-bg: #f4fbf6; --sec-h: #15803d; --sec-line: #bbf7d0; }
-#caseForm .form-sec[data-sec="money"]   { --sec-bg: #fffbf2; --sec-h: #b45309; --sec-line: #fde68a; }
-#caseForm .form-sec[data-sec="mail"]    { --sec-bg: #f2fbfd; --sec-h: #0e7490; --sec-line: #a5f3fc; }
-#caseForm .form-sec[data-sec="tasks"]   { --sec-bg: #fdf5fa; --sec-h: #be185d; --sec-line: #fbcfe8; }
-#caseForm .form-sec[data-sec="inner"]   { --sec-bg: #fbf7ee; --sec-h: #92400e; --sec-line: #efe2c2; }
+/* 2026-12-14 小山さん「カラフル過ぎてチカチカ」: 大項目は同じ落ち着いた色。社内だけ（客先に見えない）だけ少しだけ色を変える */
+#caseForm .form-sec[data-sec]           { --sec-bg: #ffffff; --sec-h: #334155; --sec-line: #e2e8f0; }
+#caseForm .form-sec[data-sec="inner"]   { --sec-bg: #fafaf9; --sec-h: #57534e; --sec-line: #e7e5e4; }
 .hint-warn { color: #dc2626; font-weight: 800; font-size: 12.5px; }
 .hint-safe { color: #15803d; font-weight: 700; font-size: 12px; }
 /* ===== 2026-12-02 メニュー・会社の並び替え ===== */
@@ -3177,3 +3173,16 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .di-same { margin-left: 4px; border-color: #86efac; background: #f0fdf4; color: #166534; }
 .tt-sort { font-weight: 400; font-size: 11px; margin-left: 6px; white-space: nowrap; }
 .tt-sort .mini-btn { font-size: 11px; padding: 0 5px; margin-left: 2px; }
+
+/* 大項目の並べ替え（↑↓）・会社と担当者のボタン（ダブルタップで拡大しない）2026-12-14 */
+.sec-move { margin-left: auto; display: inline-flex; gap: 2px; }
+.sec-move button { border: 1px solid #cbd5e1; background: #fff; color: #475569; border-radius: 6px; padding: 0 6px; font-size: 12px; line-height: 18px; cursor: pointer; }
+.sec-move button:hover { background: #f1f5f9; }
+.rperson-btn { touch-action: manipulation; }
+html body #caseForm .form-sec-cust { border-color: var(--sec-line); }
+/* 2026-12-14 チカチカしないように: 欄の背景色はなくし、左の細い線（だれが入れる欄か）だけ残す */
+body.user-privileged #caseForm .form-row[class*="src-row-"] { background: transparent !important; border-left-width: 2px; }
+body.user-privileged .form-row.src-row-ai, body.user-privileged .form-row.src-row-sum { border-left-color: #c4b5fd !important; }
+body.user-privileged .form-row.src-row-mail { border-left-color: #bfdbfe !important; }
+body.user-privileged .form-row.src-row-hand { border-left-color: #e2e8f0 !important; }
+body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !important; }

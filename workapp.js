@@ -891,11 +891,13 @@
     };
   }
 
-  // 案件の調査日・作業開始日が空の時、申請書の画面で入れた日付を案件の日程にも入れる（2026-11-24）
+  // 申請書の画面で入れた日付を、案件の日程に入れる（2026-11-24 空の時だけ → 2026-12-14 違う時も＝申請書と日程を相互に）
   async function fillCaseDates() {
-    const f = S.form; if (S.caseDate || !f.start_date || !DB().updateCase) return;
+    const f = S.form; if (!f.start_date || !DB().updateCase) return;
+    const endChanged = S.purpose !== 'survey' && f.end_date && f.end_date !== (S.c.workEndDate || '');
+    if (f.start_date === S.caseDate && !endChanged) return;
     const patch = S.purpose === 'survey' ? { surveyDate: f.start_date } : { workStartDate: f.start_date };
-    if (S.purpose !== 'survey' && f.end_date && !S.c.workEndDate) patch.workEndDate = f.end_date;
+    if (endChanged) patch.workEndDate = f.end_date;
     if (!DB().updateCase(S.caseId, patch, { quiet: true })) return;
     S.caseDate = f.start_date;
     const nc = DB().caseInfo ? DB().caseInfo(S.caseId) : null; if (nc) S.c = nc;
