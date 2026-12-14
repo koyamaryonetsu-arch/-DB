@@ -236,14 +236,15 @@ test('戦士「竜守りの村の、雪山の暴れ大将」: 柵・雪原のオ
   assert.ok(!c.keyItems.includes('jq_war_blade'), '守り刀は 村に かえす');
 });
 
-test('魔法使い「星読みの里の、とび出した魔導書」: 光る所・雲の道の火こぞう・書庫の地下 → ページを正しい順番に（やり直し）→ ほのおおばけ → 結末', async () => {
+test('魔法使い「星読みの里の、飛び出した魔導書」: 木の上のページ・書庫の地下の火こぞう・封印の台 → ページを正しい順番に（やり直し）→ ほのおおばけ → 結末', async () => {
   const { bot, c } = await setup(912, { job: 'mage' });
   const q = JQ_BY_LINE.mag;
   await accept(bot, c, q);
   await talkTo(bot, 'jq_mag_p1');
-  let msgs = await talkTo(bot, 'jq_mag_imps');
-  assert.ok(msgs.some((m) => m.t === 'battleStart') && c.flags[jqf(q, 'c2')]);
+  assert.ok(c.flags[jqf(q, 'c1')] && c.keyItems.includes('jq_mag_page1'));
   await enterRoom(bot, 'jq_mag_door');
+  let msgs = await talkTo(bot, 'jq_mag_imps');
+  assert.ok(msgs.some((m) => m.t === 'battleStart') && c.flags[jqf(q, 'c2')] && !shown(c, 'jq_mag_imps'));
   msgs = await talkTo(bot, 'jq_mag_seal');
   assert.ok(c.flags[jqf(q, 'c3')] && said(msgs, /小さく見える光から、大きく見える光へ/));
   assert.ok(['jq_mag_page1', 'jq_mag_page2', 'jq_mag_page3'].every((k) => c.keyItems.includes(k)));

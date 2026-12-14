@@ -39,23 +39,26 @@ export const JQ_ROOMS = {
     ],
     chests: [{ id: 'jq_war_chest', x: 18, y: 2, item: 'seed_str', n: 2 }],
   },
-  // 魔法使い: 星読みの里の 書庫の 地下（こわれた 封印の 台）
+  // 魔法使い: 星読みの里の 書庫の 地下（手前の 本だなの 間を 火こぞうが ふさぐ・おくに こわれた 封印の 台）
+  //   （星読みの里・クモイ地方の 人は 人の 絵だけ … test/ch5-step34・ch5-step5 の きまり。魔物の すがたは この 小さな ダンジョンの 中だけ）
   jq_mag_vault: {
     name: '星読みの書庫の地下', bgm: 'shrine', exit: [2, 9], arrive: [2.5, 8.4], indoor: true, roof: 'purple',
     rows: () => {
       const s = grid(16, 11, '#');
       s.rect(1, 1, 14, 9, '+');
+      for (let x = 1; x <= 14; x++) if (x !== 7) s.put(x, 5, 'k');
       for (let x = 4; x <= 12; x += 2) s.put(x, 1, 'k');
-      s.put(1, 1, 'k').put(14, 1, 'k').put(1, 5, 'k').put(14, 5, 'k');
-      s.rect(6, 4, 4, 3, 'r');
+      s.put(1, 1, 'k').put(14, 1, 'k');
+      s.rect(6, 2, 4, 2, 'r');
       s.put(2, 9, '<');
       return s.rows();
     },
     npcs: [
-      ['jq_mag_seal', 'こわれた封印の台', 'mon:fq_star_board', 'jq_mag_seal', 8, 3, { show: OPEN }],
-      ['jq_mag_bossmon', '魔導書の炎おばけ', 'mon:jq_b_candle', 'jq_mag_boss', 8, 6, { show: bossShow('mag') }],
+      ['jq_mag_imps', 'ページを持った火こぞう', 'mon:fire_imp', 'jq_mag_imps', 7, 5, { show: until('mag', 'c2') }],
+      ['jq_mag_seal', 'こわれた封印の台', 'mon:fq_star_board', 'jq_mag_seal', 8, 2, { show: OPEN }],
+      ['jq_mag_bossmon', '魔導書の炎おばけ', 'mon:jq_b_candle', 'jq_mag_boss', 10, 3, { show: bossShow('mag') }],
     ],
-    chests: [{ id: 'jq_mag_chest', x: 13, y: 8, item: 'seed_mag', n: 2 }],
+    chests: [{ id: 'jq_mag_chest', x: 13, y: 2, item: 'seed_mag', n: 2 }],
   },
   // 僧侶: ルミナの町の 西の 古い お墓の 地下墓地（3人の ゆうれい・消えた 燭台・おくに がいこつ王）
   jq_pri_crypt: {
@@ -145,11 +148,10 @@ export const JQ_NPCS = [
   ['north', 'jq_war_kid1', '村の男の子', 'boy', 'jq_war_kid', 62, 60, { show: done('war'), wander: 1 }],
   ['north', 'jq_war_kid2', '村の女の子', 'girl', 'jq_war_kid', 56, 60, { show: done('war'), wander: 1 }],
   ['north', 'jq_war_youth', '見張りの若者', 'guard', 'jq_war_youth', 64, 65, { show: done('war') }],
-  // ── 魔法使い: 星読みの里（hoshiyomi）・里の 南の 雲の 道（kumoi）──
+  // ── 魔法使い: 星読みの里（hoshiyomi。人の 絵だけ）・書庫の 地下 ──
   ['hoshiyomi', 'jq_mag_host', '書庫番のマドカ', 'woman', 'jq_mag_host', 20, 11, { show: OPEN }],
-  ['hoshiyomi', 'jq_mag_p1', '光っている所', 'mon:c9ad_glint', 'jq_mag_p1', 35, 16, { show: until('mag', 'c1'), solid: false }],
-  ['hoshiyomi', 'jq_mag_door', '書庫の地下への戸', 'mon:fq_closet', 'jq_mag_door', 24, 11, { show: on('mag'), entry: 'jq_mag_vault' }],
-  ['kumoi', 'jq_mag_imps', 'ページを持った火こぞう', 'mon:fire_imp', 'jq_mag_imps', 10, 29, { show: until('mag', 'c2') }],
+  ['hoshiyomi', 'jq_mag_p1', '木の下の里の子ども', 'boy', 'jq_mag_p1', 35, 16, { show: notDone('mag') }],
+  ['hoshiyomi', 'jq_mag_door', '書庫の地下の番人', 'elder', 'jq_mag_door', 24, 11, { show: OPEN, entry: 'jq_mag_vault' }],
   ['hoshiyomi', 'jq_mag_kid1', '本を読む子ども', 'boy', 'jq_mag_kid', 18, 13, { show: done('mag') }],
   ['hoshiyomi', 'jq_mag_kid2', '呪文を練習する子ども', 'girl', 'jq_mag_kid2', 23, 13, { show: done('mag') }],
   // ── 僧侶: ルミナの町（overworld）・町の 西の 古い お墓 ──

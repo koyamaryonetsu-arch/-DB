@@ -42,8 +42,8 @@ export const JOB_QUESTS = [
     paper: '古い魔導書の封印がとけて、ページが飛び散りました。\n本の中から、何かが出てきそうです。\n呪文に詳しい方、助けてください。',
     reward: { item: 'jq_mag_bookmark', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: '星読みの里の封印師' },
     clues: [
-      { k: 'c1', at: 'jq_mag_p1', text: '里の東の、光っている所を調べよう（ページ1まいめ）' },
-      { k: 'c2', at: 'jq_mag_imps', text: '里の南の雲の道で、ページを持った魔物を追いかけよう' },
+      { k: 'c1', at: 'jq_mag_p1', text: '里の東の、木の下の子どもに話を聞こう（ページ1まいめ）' },
+      { k: 'c2', at: 'jq_mag_imps', text: '書庫の地下で、ページを持った魔物を追い払おう' },
       { k: 'c3', at: 'jq_mag_seal', text: '書庫の地下の、こわれた封印の台を調べよう' },
     ],
     skill: { at: 'jq_mag_seal', text: '封印の台に、3まいのページを正しい順番でもどそう（魔法使いの出番）' },

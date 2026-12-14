@@ -35,7 +35,7 @@ export const MONSTERS_JQ = {
   // 魔法使いの 系統: 星読みの里の 古い 魔導書から とび出した ろうそくおばけ（青白い すがた）
   //   しかけ … 炎を ためて 炎の竜巻（みんなに）。ろうの 体は 剣が ききにくい（守りが かたい）・氷に とても 弱い
   [JQ_MON.mag]: {
-    name: '魔導書の炎おばけ', short: 'ほのおおばけ', lv: 58, hp: 9750, mp: 400, str: 280, def: 330, agi: 125, mag: 260, exp: 9000, gold: 3000,
+    name: '魔導書の炎おばけ', short: '炎おばけ', lv: 58, hp: 9750, mp: 400, str: 280, def: 330, agi: 125, mag: 260, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
     people: { hp: [0.07, 0.26, 0.75, 1, 1.12], atk: [0.2, 0.51, 0.87, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     tint: { hueTo: 210, sat: 1.3, light: 1.15 },
