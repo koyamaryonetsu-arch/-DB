@@ -8253,16 +8253,21 @@
     try { localStorage.setItem(key, todayStr()); } catch (e) {}
     const ov = document.createElement('div'); ov.className = 'kt-overlay'; ov.id = 'orderAskDlg';
     ov.innerHTML = `<div class="kt-dialog kt-dialog-wide"><div class="kt-dlg-head">📝 受注きた？（見積りを出して ${ORDER_ASK_DAYS}日以上・100万円以下）<button type="button" class="close-btn" data-oax>×</button></div>
-      <div class="kt-dlg-body"><p class="ms-note">受注した案件は「受注した」を選ぶと、受注日（今日）が入り「受注」になります。断られた・様子見などは、そのステータスを選べます。選ばなかった案件は、1週間後にまた聞きます。</p>
+      <div class="kt-dlg-body"><p class="ms-note">受注した案件は「受注した」を選ぶと、受注日（今日）が入り「受注」になります。断られた・様子見などは、そのステータスを選べます。選ばなかった案件・「あとで」を押した時は、その案件ごとに1週間後にまた聞きます。</p>
         <div class="np-wrap"><table class="ms-table oa-table"><thead><tr><th>どうなった？</th><th>会社</th><th>劇場</th><th>案件名</th><th>見積り金額</th><th>提出日</th><th>R担当</th></tr></thead><tbody>
         ${list.map((c) => `<tr><td><select data-oa="${escapeHtml(c.id)}">${ORDER_CHOICES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></td>
           <td>${escapeHtml(companyAbbr(c.company) || c.company || '')}</td><td>${escapeHtml(shortTheaterName(c.theater) || '')}</td><td>${escapeHtml(c.title || c.estimateName || String(c.content || '').slice(0, 30))}</td>
           <td>${hasEstimateAmount(c) ? fmtAmount(c.estimateAmount) : '<span class="q-note">金額なし</span>'}</td><td>${escapeHtml(fmtDateShort(c.quoteDate))}</td><td>${escapeHtml(c.rPerson || '')}</td></tr>`).join('')}
         </tbody></table></div></div>
-      <div class="kt-dlg-foot"><button type="button" data-oax>あとで（明日また聞く）</button><button type="button" class="primary" data-oaok>決める</button></div></div>`;
+      <div class="kt-dlg-foot"><button type="button" data-oax>あとで（どの案件も1週間後にまた聞く）</button><button type="button" class="primary" data-oaok>決める</button></div></div>`;
     document.body.appendChild(ov);
     ov.addEventListener('click', async (e) => {
-      if (e.target.closest('[data-oax]')) { ov.remove(); return; }
+      // あとで・×: どの案件も、1週間後にまた聞く（明日は聞かない。2026-12-14 小山さん）
+      if (e.target.closest('[data-oax]')) {
+        const today = todayStr();
+        list.forEach((c) => { c.orderAskedAt = today; c.updatedAt = new Date().toISOString(); persistCase(c); });
+        ov.remove(); showToastLite(`${list.length} 件は、1週間後にまた聞きます`); return;
+      }
       if (!e.target.closest('[data-oaok]')) return;
       const today = todayStr(); let nOrder = 0, nSt = 0, nLater = 0;
       for (const sel of ov.querySelectorAll('[data-oa]')) {
