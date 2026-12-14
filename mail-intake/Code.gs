@@ -1201,6 +1201,7 @@ function insertCase_(f) {
   if (f.estimate_name) body.estimate_name = f.estimate_name;
   if (f.estimate_amount) body.estimate_amount = normalizeAmount_(f.estimate_amount);
   if (f.quote_date) body.quote_date = f.quote_date;
+  else if (f.estimate_amount) body.quote_date = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');   // 見積書に日付が無い時は、読んだ日（＝メールの日）を見積り提出日に（2026-12-14 調査なしの見積りも提出済にする）
   // メール本文に日付が出ていれば、日程の項目にも正しく記入
   if (f.survey_date) body.survey_date = f.survey_date;
   if (f.work_start_date) body.work_start_date = f.work_start_date;
@@ -1260,6 +1261,7 @@ function updateCase_(matched, prog, summary, quote, tag, opts) {
     }
     if (quote.estimate_name && quote.estimate_name !== matched.estimate_name) patch.estimate_name = quote.estimate_name;
     if (quote.quote_date && quote.quote_date !== matched.quote_date) patch.quote_date = quote.quote_date;
+    else if (!quote.quote_date && !matched.quote_date && newAmt) patch.quote_date = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');   // 日付が読めない時は読んだ日（2026-12-14）
   }
   // 進捗メモは「社内メモ(memo)」へ追記する（客先向けの「内容」へはサーバ側のAI要約が反映）。
   // 「最新の新しい進展だけ」を追記（全履歴の再要約はしない＝prog.noteのみ）。
