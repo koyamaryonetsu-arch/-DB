@@ -984,7 +984,7 @@ function questBoard(x) {
 //   受けた・始めた・おわった 時は もとの だいほん。WORK_SCRIPTS など もとの 表の 中で かえる（story.js の SCRIPTS と 同じ 物に なる）
 function retireGiver(q, base) {
   return Object.assign((x) => {
-    if (boardOpen(x, q) && fqRetired((k) => x.flag(k), q)) return S(q.who, 'こんにちは、旅の人。', '今日も、いい天気ですね。\n（今は、困っていることはないみたいだ）');
+    if (boardOpen(x, q) && fqRetired((k) => x.flag(k), q)) return [...S(q.who, 'やあ、旅の人。ゆっくりしていってね。'), ...N('（今は、困っていることはないみたいだ）')];
     return base(x);
   }, base, { fqRetire: true });
 }
