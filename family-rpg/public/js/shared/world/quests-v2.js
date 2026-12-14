@@ -11,6 +11,7 @@
 //   ・受けて いる 人（の リーダーの フラグ）が その マップに いる 間だけ、その 魔物が 1体 出る（夜だけの 魔物は 夜の 人が いる 時だけ）
 //   ・ふつうの 魔物の しくみ（mapState の symbols）に 入れる。id は 'qw1' など。光と 大きさは 画面の しるし（w … 光の 色）
 //   ・ふれると パーティーの みんなで 戦う（にげられる）。勝つと ごほうび・まれに 仲間（めずらしい 色）
+//   ・強さの 段（H 係）: 受けた 段の 魔物と 戦う（data/quests-v2-scripts.js の wantedFight）。はじめて クリアした 段の ごほうび（tierFriend … 伝説・幻の 仲間）
 // C 先回り（data/quests-v2.js の applyPrep … world/battles.js の startFixedBattle から）
 import { MAPS, isBlocked, PLACES, SEA_PLACES } from '../maps/index.js';
 import { PAST_PLACES } from '../data/past-places.js';
@@ -20,7 +21,7 @@ import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js';
 import { hasKeyItem, itemCount, computeStats } from '../stats.js';
 import {
   QV_MEET, QV_WANTED, QV_MEET_BY_ID, QV_WANTED_BY_ID, QV_WANTED_BY_SYM, QV_BEFRIEND, meetReady, racesOf, qvFlag, qvKey, qvSnooze, setQv,
-  wantedLive, wantedSymId,
+  wantedLive, wantedSymId, tierNow, tierCleared, wantedTierReward, QV_TIERS,
 } from '../data/quests-v2.js';
 import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun, runScript } from './scripts.js';
@@ -29,6 +30,7 @@ import { isNightFor } from './clock.js';
 import { mapState } from './monsters.js';
 import { grantEgg } from './eggs.js';
 import { grantPrizeMonster } from './prizes-r50.js';
+import { colorMon } from '../data/variants.js';
 
 // ───────────── 町の わく ─────────────
 const inRect = (x, y, [rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
@@ -264,13 +266,55 @@ QV_HOOKS.egg = (run, e) => {
   run.world.markDirty();
 };
 // 手配の 魔物に 勝った（フィールドから 消す・ごほうび・まれに 仲間）
+//   強さの 段（H 係）: 受けた 段（リーダーの q<id>k）を はじめて クリアした 時だけ その 段の ごほうび。クリアした 段の 数（q<id>c）を 上げる
 QV_HOOKS.wantedWin = async (run, w) => {
   const world = run.world;
   const c = run.owner.char;
   mapState(world, w.map).symbols.delete(wantedSymId(w));
-  const first = !c.flags?.[qvFlag.done(w.id)];
-  await run.runSteps(wantedRewardSteps(w, first));
-  if (!c.flags?.[qvFlag.friend(w.id)] && MONSTER_FRIENDS[w.base] && world.rng.chance(QV_BEFRIEND)) await run.runSteps(befriendSteps(w));
+  const t = tierNow(c, w);
+  const cleared = tierCleared(c, w);
+  const first = t > 0 ? cleared < t + 1 : !c.flags?.[qvFlag.done(w.id)];
+  await run.runSteps(wantedRewardSteps(w, first, t));
+  // 基本だけ（q<id>c が 1）の 時は 書かない（「おわった」フラグで わかる。セーブを 小さく）
+  if (t > 0 && t + 1 > cleared) setQv(c, qvKey(w.id, 'c'), t + 1);
+  setQv(c, qvKey(w.id, 'k'), 0);
+  // まれに 仲間に なりたがる（伝説・幻は ごほうびで かならず 仲間が 来るので 出さない）
+  const gift = first && wantedTierReward(w, t)?.friend;
+  if (!gift && !c.flags?.[qvFlag.friend(w.id)] && MONSTER_FRIENDS[w.base] && world.rng.chance(QV_BEFRIEND)) await run.runSteps(befriendSteps(w));
+  world.markDirty();
+};
+// 強さの 段の ごほうびの 仲間（伝説 … めずらしい 色・幻 … 金色。かならず。リーダー）。
+//   仲間も 預かり所も いっぱいの 時は q<id>p に 段を のこして、手配書の 板で あとから わたす
+QV_HOOKS.tierFriend = (run, w, t) => {
+  const world = run.world;
+  const s = run.owner;
+  const c = s.char;
+  const f = wantedTierReward(w, t)?.friend;
+  if (!f) return;
+  const r = grantPrizeMonster(world, s, w.base);
+  if (!r.ok) {
+    setQv(c, qvKey(w.id, 'p'), t);
+    run.say(`${MONSTERS[w.base]?.name || '魔物'}が仲間になりたがっている…\nでも、仲間も預かり所もいっぱいだ。\n（空きを作ってから、手配書の板に来ると、仲間にできる）`);
+    world.markDirty();
+    return;
+  }
+  setQv(c, qvKey(w.id, 'p'), 0);
+  const e = companionOf(c, r.key) || ensureStorage(c).storage.find((x) => x.key === r.key);
+  if (e?.char) {
+    e.char.color = f.color;
+    e.char.plus = Math.max(e.char.plus || 0, f.plus || 0);
+    const st = computeStats(e.char);
+    e.char.hp = st.maxHp;
+    e.char.mp = st.maxMp;
+  }
+  c.bestiary = c.bestiary || {};
+  const b = c.bestiary[w.base] || (c.bestiary[w.base] = {});
+  b[`color_${f.color}`] = (b[`color_${f.color}`] || 0) + 1;
+  const where = { party: 'パーティーに加わった！', wagon: '馬車に乗った！', tavern: '酒場で待っている。', storage: '仲間がいっぱいなので、魔物預かり所で待っている。' }[r.where] || '仲間になった！';
+  run.batch.push(['showMon', colorMon(w.base, f.color)], ['sfx', 'join']);
+  run.say(`${QV_TIERS[t]}の強さに勝った証に、\n${f.color === 'gold' ? '金色にかがやく' : 'めずらしい色の'}${MONSTERS[w.base]?.name || '魔物'}の${r.name}（＋${f.plus}）が、仲間になった！\n${r.name}は${where}`);
+  run.batch.push(['showMon', null]);
+  world.sendSelf(s);
   world.markDirty();
 };
 // 仲間に する（リーダー。もとの 魔物を めずらしい 色で。仲間が いっぱいなら 魔物預かり所）
@@ -310,6 +354,7 @@ export function qvMenu(world, s, msg, reply) {
   if (!q || !c.flags?.[qvFlag.on(q.id)]) return reply(false, '');
   delete c.flags[qvFlag.on(q.id)];
   if (QV_WANTED_BY_ID[q.id]) {
+    setQv(c, qvKey(q.id, 'k'), 0);
     const sym = mapState(world, q.map).symbols.get(wantedSymId(q));
     if (sym && !sym.busy) mapState(world, q.map).symbols.delete(sym.id);
   }

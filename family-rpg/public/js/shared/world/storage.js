@@ -1,5 +1,5 @@
 // 魔物あずかり所（第43回 C。ルミナの町。家族の ねがい「仲間が 40 いっぱいでも、魔物を とっておきたい」）
-//   c.storage … あずけた 魔物（world/party.js の ensureStorage。60 まで。仲間の 40 とは 別に 数える）
+//   c.storage … あずけた 魔物（world/party.js の ensureStorage。STORAGE_MAX〈200〉まで。仲間の 40 とは 別に 数える）
 //   ・あずける … 仲間の 魔物だけ（人間の 仲間は あずけられない）。パーティー・馬車に いても あずけられる（そこから はずれる。装備は ふくろへ）
 //   ・ひきとる … 仲間が いっぱい（40）なら できない。ひきとった 魔物は 酒場で 待つ（げんき いっぱい）
 //   ・あずけた 魔物は 戦わない・育たない。酒場の 配合の 親には なれる（world/breed.js。「あずかり中」の しるし）
@@ -72,7 +72,7 @@ export function storageInfo(world, s) {
   });
   return {
     name: '魔物預かり所', keeper: STORAGE_KEEPER,
-    hello: 'ここは魔物預かり所。\n仲間の魔物を、60ぴきまで預かるよ。\nあずけた魔物は戦わないけど、酒場の配合の親に離れるんだ。',
+    hello: `ここは魔物預かり所。\n仲間の魔物を、${STORAGE_MAX}ぴきまで預かるよ。\nあずけた魔物は戦わないけど、酒場の配合の親になれるんだ。`,
     roster: c.companions.filter((e) => e.kind === 'monster').map((e) => row(e, busy.has(e.key) ? '一緒' : '酒場')),
     stored: c.storage.map((e) => row(e, '預かり中')),
     rosterCount: c.companions.length, rosterMax: ROSTER_MAX, storageMax: STORAGE_MAX,

@@ -459,8 +459,9 @@ test('手配: 手配書で 受ける → 光る 名前つきの 魔物が 1体 �
   const friend = (c.companions || []).find((e) => e.species === w.base);
   assert.ok(friend && friend.char.color === w.color, '仲間に なった（めずらしい 色）');
   assert.ok(c.flags.qw1f);
-  // 仲間に なった あとは、もう さがせない
-  assert.ok(said(await talkTo(bot, 'qv_board', [0, 0]), /仲間になってくれた/));
+  // 仲間に なった あとも、強さの 段を えらんで また さがせる（H 係。仲間に なりたがるのは 1回だけ）
+  const again = await talkTo(bot, 'qv_board', [0, 9]);
+  assert.ok(said(again, /仲間になってくれた/) && said(again, /どの強さで/));
   assert.ok(!c.flags.qw1s);
 });
 

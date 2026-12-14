@@ -72,3 +72,12 @@ export function rosterSortPref() {
 export function setRosterSortPref(v) {
   set('kizuna_rsort', ['got', 'kind', 'level'].includes(v) ? v : 'got');
 }
+// 魔物預かり所の 一覧の ならび: got（預けた じゅん）/ race（種族）/ rank（ランク）/ level（レベル）。shared/storage-view.js（H 係）
+const STORAGE_SORT_KEYS = ['got', 'race', 'rank', 'level'];
+export function storageSortPref() {
+  const v = get('kizuna_ssort', 'got');
+  return STORAGE_SORT_KEYS.includes(v) ? v : 'got';
+}
+export function setStorageSortPref(v) {
+  set('kizuna_ssort', STORAGE_SORT_KEYS.includes(v) ? v : 'got');
+}

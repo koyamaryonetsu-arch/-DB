@@ -9,11 +9,16 @@
 //          q<id>f … 手配の 魔物が 仲間に なった（もう なりたがらない）
 //   quests: q<id> … すすみ（2 … 受けた・3〜 … 段）/ q<id>z … 「あとで」の あと、その 町に あと 何回 入ると また 来るか /
 //           q<id>b … 集めた 物の しるし（1・2・4 の 足し算）
+//           手配の 魔物の 強さの 段（H 係）… q<id>k 受けて いる 段・q<id>c クリアした 段の 数・q<id>p まだ わたせて いない 仲間（data/qv-tiers.js）
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ。world/scripts.js の owner）
 import { jobLine, jobLineNames } from './fq-common.js';
 import { MONSTERS } from './monsters.js';
 import { QV_ITEM } from './qv-items.js';
 import { QV_MON } from './qv-monsters.js';
+// 手配の 魔物の 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）
+import { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js';
+
+export { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc };
 // 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
 import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js';
 // 第4部 第2章 第3幕「風の国」の 先回りクエスト「金のくつ」（第126回 A班。うわさ・見つける 所・地図の しるしは story-c13c.js）
@@ -98,6 +103,8 @@ export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, 
 //   area … 出る 所（その マップの その わくの 中の zone の マス）/ mark … クエストの 画面と 地図の しるし（さいごに 見た 所）/
 //   night … 夜だけ 出る / glow … 光の 色 / base・color … 仲間に なる 時の もとの 魔物と めずらしい 色（data/variants.js）/
 //   drop … めずらしい 素材（はじめは ごほうびで 1つ。そのあとも たおす たびに 2回に 1回 落とす。qv-monsters.js の QV_MAT_DROPS）
+//   強さの 段の ごほうび（H 係。下の wantedTierReward）: eggs … 超級・伝説の 卵の テーマ / seed … 超級の 種 /
+//     legend … 伝説の 色ちがいの 仲間の 色 / star5 … 幻の ★5の 素材 / title5 … 幻の しょうごう
 export const QV_WANTED = [
   {
     id: 'w1', name: '黄金の角の大ジカ', mon: QV_MON.deer, enc: 'qv_w1', land: 'old', map: 'north', zone: 'n_forest', area: [18, 78, 22, 18],
@@ -105,6 +112,7 @@ export const QV_WANTED = [
     where: 'シロガネ地方の西の、静か雪の森', base: 'moss_deer', color: 'gold',
     drop: QV_ITEM.antler,
     reward: { items: [[QV_ITEM.antler, 1], [QV_ITEM.jobSeed, 1]], gold: 5000, title: '黄金の角を見た人' },
+    eggs: ['forest', 'light'], seed: 'seed_agi', legend: 'shadow', star5: QV_ITEM.antler5, title5: '金色の森の王者',
   },
   {
     id: 'w2', name: '青い火の鳥', mon: QV_MON.bird, enc: 'qv_w2', land: 'old', map: 'south', zone: 's_dune', area: [64, 24, 24, 20],
@@ -112,6 +120,7 @@ export const QV_WANTED = [
     where: 'コガネ地方の真ん中の、コガネ砂丘（夜だけ）', base: 'ember_bird', color: 'shadow',
     drop: QV_ITEM.plume,
     reward: { egg: { theme: 'lava' }, items: [[QV_ITEM.plume, 1]], gold: 6000, title: '夜空の見張り番' },
+    eggs: ['lava', 'wind'], seed: 'seed_mag', legend: 'shadow', star5: QV_ITEM.plume5, title5: '青い夜空の王者',
   },
   {
     id: 'w3', name: '雨よびの大ガエル', mon: QV_MON.frog, enc: 'qv_w3', land: 'new', map: 'c12c_field', zone: 't12c_field', area: [34, 26, 22, 10],
@@ -119,6 +128,7 @@ export const QV_WANTED = [
     where: '大陸の、かれ川の道の南の岩場', base: 'c12c_frog', color: 'gold',
     drop: QV_ITEM.rainOrb,
     reward: { items: [[QV_ITEM.rainOrb, 1], [QV_ITEM.jobSeed, 2]], gold: 10000, title: '雨をよぶ人' },
+    eggs: ['bolt', 'water'], seed: 'seed_hp', legend: 'dark', star5: QV_ITEM.rainOrb5, title5: '雨雲の王者',
   },
   {
     id: 'w4', name: '七色こうらの大ガニ', mon: QV_MON.crab, enc: 'qv_w4', land: 'new', map: 'c12d_lake', zone: 't12d_lake', area: [2, 14, 28, 7],
@@ -126,12 +136,45 @@ export const QV_WANTED = [
     where: '大陸の、みなもと湖の南の岸', base: 'c12d_crab', color: 'red',
     drop: QV_ITEM.shell,
     reward: { egg: { theme: 'water' }, items: [[QV_ITEM.shell, 1]], gold: 10000, title: '七色の岸の主' },
+    eggs: ['water', 'light'], seed: 'seed_def', legend: 'red', star5: QV_ITEM.shell5, title5: '七色の湖の王者',
   },
 ];
 export const QV_WANTED_BY_ID = Object.fromEntries(QV_WANTED.map((w) => [w.id, w]));
 // フィールドの 魔物の id（mapState の symbols の key。'qw1' など）
 export const wantedSymId = (w) => `q${w.id}`;
 export const QV_WANTED_BY_SYM = Object.fromEntries(QV_WANTED.map((w) => [wantedSymId(w), w]));
+
+// ───────────── B2 手配の 魔物の 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）─────────────
+//   手配書を 受ける 時に 段を えらぶ（基本・上級・超級・伝説・幻）。1つの 段を クリアすると 次の 段が えらべる（魔物ごと）
+//   セーブは リーダーの c.quests の 短い 数（data/qv-tiers.js の きまり）。前の セーブは「おわった」フラグで 基本 クリア あつかい
+// 今 受けて いる 段（基本は 0）
+export const tierNow = (c, w) => clampTier(c?.quests?.[qvKey(w.id, 'k')]);
+// クリアした 段の 数（0 … まだ・1 … 基本・5 … 幻まで）。q … q<id>c の 数・done … おわった フラグ
+export const tierClearedOf = (q, done) => Math.max(Math.min(QV_TIERS.length, Math.floor(Number(q) || 0)), done ? 1 : 0);
+export const tierCleared = (c, w) => tierClearedOf(c?.quests?.[qvKey(w.id, 'c')], !!c?.flags?.[qvFlag.done(w.id)]);
+// その 段を えらべるか（基本は はじめから・クリアした 段の 次まで）
+export const tierOpen = (cleared, t) => t >= 0 && t <= Math.min(QV_TIER_TOP, cleared);
+// おすすめの Lv（その 段の 魔物の レベル）
+export const tierLv = (w, t) => MONSTERS[tierMon(w.mon, t)]?.lv || MONSTERS[w.mon]?.lv || 1;
+// 段の 戦いの id
+export const wantedEnc = (w, t) => tierEnc(w.enc, clampTier(t));
+// 段の ごほうび（その 段を はじめて クリアした 時。基本は 今までの w.reward）
+//   gold・items … いっしょに いる みんな / egg … 超レアの 卵（みんなに 1こ）/ friend … 色ちがいの 仲間（リーダー。かならず）/ title … しょうごう
+const TIER_GOLD = [1, 2, 3, 4, 6];
+export function wantedTierReward(w, t) {
+  if (!(t > 0)) return w.reward;
+  const gold = w.reward.gold * TIER_GOLD[t];
+  switch (t) {
+    // 上級: 素材が 多い
+    case 1: return { gold, items: [[w.drop, 3], ['star_shard', 5], ['silver_shard', 5]] };
+    // 超級: めずらしい 卵・種
+    case 2: return { gold, egg: { theme: w.eggs[0] }, items: [[QV_ITEM.jobSeed, 3], [w.seed, 3]] };
+    // 伝説: めずらしい 卵 ＋ 色ちがいの 仲間（かならず）
+    case 3: return { gold, egg: { theme: w.eggs[1] }, friend: { color: w.legend, plus: 5 }, items: [[w.drop, 2]] };
+    // 幻: しょうごう ＋ 金色の すがたの 仲間 ＋ ★5の 素材
+    default: return { gold, title: w.title5, friend: { color: 'gold', plus: 10 }, items: [[w.star5, 2], [w.drop, 3]] };
+  }
+}
 
 // ───────────── C 先回りクエスト（わく）─────────────
 //   物語の 次の ボスを 1回 弱く する 品。なくても 勝てる。中みは 第4部 第2章の 明かりの国・風の国の 幕で 足す
@@ -204,7 +247,10 @@ export const wantedOpen = (flags, w) => !w.need || !!flags?.[w.need];
 // しょうごう（おわった クエストの もの。強さには 関係 ない）
 export function qvTitles(c) {
   const f = (k) => !!c?.flags?.[k];
-  return [...QV_MEET, ...QV_WANTED].filter((q) => f(qvFlag.done(q.id))).map((q) => q.reward.title);
+  const out = [...QV_MEET, ...QV_WANTED].filter((q) => f(qvFlag.done(q.id))).map((q) => q.reward.title);
+  // 手配の 魔物の「幻」の 段を クリアした（H 係）
+  for (const w of QV_WANTED) if (w.title5 && tierCleared(c, w) > QV_TIER_TOP) out.push(w.title5);
+  return out;
 }
 // 受けている（A の すすみの 文・B の 手がかり）
 export function meetText(q, c) {
@@ -235,8 +281,10 @@ export function qvScreen(c) {
     else if (f(p.found) && !f(p.end)) active.push({ id: p.id, name: `先回り「${p.name}」`, text: `${p.kingdom}のボスが楽になる品。行かなくても、先へ進める` });
   }
   for (const w of QV_WANTED) {
-    if (f(qvFlag.on(w.id))) active.push({ id: w.id, name: `手配書「${w.name}」`, text: `最後に見たのは、${w.where}`, quit: true });
-    if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」`, title: w.reward.title });
+    const t = tierNow(c, w), cl = tierCleared(c, w);
+    if (f(qvFlag.on(w.id))) active.push({ id: w.id, name: `手配書「${w.name}」`, text: `強さ：${tierName(t)}。最後に見たのは、${w.where}`, quit: true });
+    // 強さの 段（H 係）: クリアした いちばん 上の 段を 名前に。幻まで クリアした 時は 幻の しょうごう
+    if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : w.reward.title });
   }
   return { active, found, done };
 }
@@ -262,7 +310,8 @@ export function qvSubQuests(c) {
   }
   for (const w of QV_WANTED) {
     if (!f(qvFlag.on(w.id))) continue;
-    out.push({ qv: true, name: `手配書「${w.name}」`, at: w.mark, ready: false, text: `最後に見たのは、${w.where}`, hint: `${w.name}を、最後に見たのは、${w.where}。光っている大きな魔物を探そう。` });
+    const tn = tierName(tierNow(c, w));
+    out.push({ qv: true, name: `手配書「${w.name}」`, at: w.mark, ready: false, text: `強さ：${tn}。最後に見たのは、${w.where}`, hint: `${w.name}（${tn}）を、最後に見たのは、${w.where}。光っている大きな魔物を探そう。` });
   }
   return out;
 }
@@ -279,6 +328,7 @@ export function applyPrep(b, fight, has, list = QV_PREP) {
 
 // ───────────── 手配の 魔物の 強さを 戦いの 人数で 合わせる ─────────────
 //   魔物の 表の people … { hp: [1人, 2人, 3人, 4人, 5人], atk: [...], spd: [...] }（倍率。4人・5人は 1 … 前の まま）
+//   強さの 段（上級〜幻。H 係）の 魔物も 同じ 表（もとの 魔物の 写し）
 //   人数 … 戦いに いる 味方（家族・家族の 仲間・酒場の 仲間・ゲスト。魔物の 仲間は 半人ぶん）を 四捨五入して 1〜5
 //   world/battles.js の startFixedBattle が 戦いを 作る 時に よぶ（はじめの 画面より 前）。tools/sim-quests-v2.mjs も 同じ 物を 使う
 export function peopleCount(allies) {

@@ -83,6 +83,8 @@ import { C13B_ABILITIES } from './abilities-c13b.js';
 import { C13C_ABILITIES } from './abilities-c13c.js';
 // 第4部 第2章 第4幕（B班。abilities-c13d.js）
 import { C13D_ABILITIES } from './abilities-c13d.js';
+// 手配の 魔物の 上の 段（上級〜幻）が 足す 技（abilities-qv.js。H 係）
+import { QV_TIER_ABILITIES } from './abilities-qv.js';
 import { JOB3_ABILITIES } from './abilities-jobs3.js';
 import { JOB4_ABILITIES } from './abilities-jobs4.js';
 // 2026年10月（第22回）の 新しい 職業の 技（おかん・社ちく・天才しせつ管理者・はかい神 など）
@@ -790,6 +792,8 @@ Object.assign(ABILITIES, C13B_ABILITIES);
 Object.assign(ABILITIES, C13C_ABILITIES);
 // 第4部 第2章 第4幕 の 魔物・ポケット団の 道具・ほしがりの影（abilities-c13d.js）
 Object.assign(ABILITIES, C13D_ABILITIES);
+// 手配の 魔物の 上の 段の 技（abilities-qv.js）
+Object.assign(ABILITIES, QV_TIER_ABILITIES);
 // 料理人・アルバイト・お笑い芸人の 系統、大賢者、ロトの勇者と、攻撃技を 足した 職業（abilities-jobs3.js）
 Object.assign(ABILITIES, JOB3_ABILITIES);
 // ニート・サイヤ人・設備屋・ゴム人間・ユーチューバー・ゲーマーの 系統と 魔王（abilities-jobs4.js）

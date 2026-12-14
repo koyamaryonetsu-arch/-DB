@@ -22,7 +22,7 @@ import { ITEMS } from '../public/js/shared/data/items.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { JOBS } from '../public/js/shared/data/jobs.js';
-import { biggestChar, typicalChar, typicalWorkChar, typicalSaved, walkExplored } from './transfer-big-save.js';
+import { biggestChar, typicalChar, typicalWorkChar, typicalSaved, walkExplored, BIG_CODE_MAX, BIG_PARTS_MAX } from './transfer-big-save.js';
 
 const enc = (s) => new TextEncoder().encode(s);
 const dec = (b) => new TextDecoder().decode(b);
@@ -237,7 +237,8 @@ test('見張り: 普通の セーブは LINE の 1通に よゆうを 持って 
     // 第83回: 職業の 系統を 足すと いちばん 大きな セーブも 大きく なる（1系統で 300〜350文字。封神演義で 27140文字）。
     //   分ける 数は 自動（splitCode）で、何通でも もどせる。「全部の 職業を きわめた」セーブだけの 話 なので、
     //   見はりは「4通まで（4通の 90% 以下）」に する。ふつうの セーブ（1通の 70% 以下）は かえない。docs/plan-r78-transfer.md
-    else assert.ok(splitCode(v5).length <= 4 && v5.length <= LINE_MAX * 4 * 0.9, rows.at(-1));
+    //   H 係: 預かり所 200ぴき（60 → 200）の ぶんを 足した BIG_CODE_MAX（transfer-big-save.js）
+    else assert.ok(splitCode(v5).length <= BIG_PARTS_MAX && v5.length <= BIG_CODE_MAX, rows.at(-1));
     assert.ok(v5.length < zl, `zlib -9 より 短い: ${rows.at(-1)}`);
   }
   console.log(rows.join('\n'));
