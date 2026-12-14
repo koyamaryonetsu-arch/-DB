@@ -865,7 +865,8 @@ export function boardInfo(x, q) {
   const r = q.reward;
   const has = !!(q.jq ? jqPro(x, q) : proOf(x, q));
   return [
-    `必要な職業：${q.job}の系統${q.jq ? '（マスターした人でもよい）' : ''}（${has ? '○いる' : '×いない'}）`,
+    // 職業クエスト（J3 の 見直し）: 受けるのは だれでも できる。その 職業の 人が いるのは 見せ場だけ
+    q.jq ? `見せ場に必要：${q.job}の系統の人か、マスターした人（${has ? '○いる' : '×いない'}）` : `必要な職業：${q.job}の系統（${has ? '○いる' : '×いない'}）`,
     `ごほうび：${rewardNames(r).join('・')}`,
     `${r.gold}ゴールド・小さなメダル${r.medals}まい`,
   ].join('\n');
@@ -904,17 +905,21 @@ export const BOARD_PAGE = 6;
 export const boardOpen = (x, q) => (q.open || [FQ_OPEN]).every((k) => x.flag(k));
 // 職業クエスト 2.0: はり紙は 新しい 職業クエスト（JOB_QUESTS）と、前の お仕事いらいの うち 受けて いる とちゅうの 物だけ
 //   （x が ない 時は 職業クエストだけ）
+//   J3 の 見直し（16こ）: 職業クエストは 町の ころ（めやす Lv）の じゅん。すんだ 物は うしろへ（まだの 物が 1ページめに ならぶ）
 export const boardList = (x) => {
   if (!x) return JOB_QUESTS;
   const f = (k) => x.flag(k);
-  return [...JOB_QUESTS.filter((q) => boardOpen(x, q)), ...FAMILY_QUESTS.filter((q) => boardOpen(x, q) && boardTaken(f, q) && !f(q.done))];
+  const jq = JOB_QUESTS.filter((q) => boardOpen(x, q)).map((q, i) => ({ q, i, d: f(q.done) ? 1 : 0 }));
+  jq.sort((a, b) => a.d - b.d || a.q.lv - b.q.lv || a.i - b.i);
+  return [...jq.map((e) => e.q), ...FAMILY_QUESTS.filter((q) => boardOpen(x, q) && boardTaken(f, q) && !f(q.done))];
 };
 export const boardPages = (x) => Math.ceil(boardList(x).length / BOARD_PAGE);
 function boardMenu(x, page = 0) {
   const pages = boardPages(x);
   const list = boardList(x).slice(page * BOARD_PAGE, (page + 1) * BOARD_PAGE);
   const go = (p) => [['call', (run) => run.runSteps(boardMenu(x, p))]];
-  const opts = list.map((q) => q.name + boardMark(x, q));
+  // 職業クエストは 職業の 名前も（どの 職業の いらいか 一目で 分かる）
+  const opts = list.map((q) => q.name + (q.jq ? `（${q.job}）` : '') + boardMark(x, q));
   // 第76回: はり紙は 大きな まど 1まいで ぜんぶ 見せる（何ページも の メッセージを やめた。boardTake）
   const acts = list.map((q) => boardTake(x, q, go(page)));
   // 第65回 D2: カーソルを 合わせた はり紙の 職業・ごほうび（client/ui/script.js の choice の せつめい）
@@ -951,7 +956,7 @@ function boardTake(x, q, back) {
   ])];
 }
 // 職業クエスト 2.0: はり紙の 職業の 系統の 下の 文（マスターした 人でも よい）
-const p0Note = (q, pro) => (pro ? 'この職業の人が、パーティーにいる。大丈夫！' : `${q.job}の系統の職業を、マスターした人か、今その職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）`);
+const p0Note = (q, pro) => (pro ? 'この職業の人が、パーティーにいる。大丈夫！' : `受けるのは、だれでもできる。見せ場では、${q.job}の系統の職業を、マスターした人か、今その職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）`);
 // 第76回: はり紙の 大きな まどの 中み（たのみごと・会う人と 場所・職業の 系統〈○いる／×いない〉・ごほうび）
 export function boardPaper(x, q) {
   const r = q.reward;
@@ -975,7 +980,7 @@ function questBoard(x) {
   const papers = boardList(x);
   const left = papers.filter((q) => !x.flag(q.done)).length;
   return [
-    ...N('〜 お仕事いらい板 〜\n各地からとどいた、職業クエストの張り紙がはってある。', left ? `（張り紙は${papers.length}まい。まだすんでいないのは${left}まい）\n（その職業をマスターした人が、パーティーにいれば受けられる）` : '（全部のたのまれごとが、すんでいる！）'),
+    ...N('〜 お仕事いらい板 〜\n各地からとどいた、職業クエストの張り紙がはってある。', left ? `（張り紙は${papers.length}まい。まだすんでいないのは${left}まい）\n（だれでも受けられる。見せ場では、その職業の人か、マスターした人が、パーティーに一人いればよい）` : '（全部のたのまれごとが、すんでいる！）'),
     ...boardMenu(x),
   ];
 }

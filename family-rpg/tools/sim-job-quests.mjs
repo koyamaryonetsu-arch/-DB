@@ -28,7 +28,7 @@ if (process.env.PATCH) for (const [id, v] of Object.entries(JSON.parse(process.e
 
 const MAIN = process.argv[1].endsWith('sim-job-quests.mjs');
 const N = Number((MAIN && process.argv[2]) || 40);
-const ALL = ['war', 'mag', 'pri', 'mon', 'per', 'biz', 'pol', 'cook', 'idol', 'rail', 'ball', 'kid'];
+const ALL = ['war', 'mag', 'pri', 'mon', 'per', 'biz', 'pol', 'cook', 'idol', 'rail', 'ball', 'kid', 'jester', 'gamer', 'okan', 'kishou'];
 const ONLY = ((MAIN && process.argv[3]) || ALL.join(',')).split(',');
 const BASIC5 = ['warrior', 'priest', 'mage', 'monk', 'performer'];
 const SUPER5 = ['hero', 'high_priest', 'daikenja', 'god_hand', 'guardian'];
@@ -36,10 +36,13 @@ const SUPER5 = ['hero', 'high_priest', 'daikenja', 'god_hand', 'guardian'];
 export const JQ_SIM_JOB = {
   war: 'warrior', mag: 'mage', pri: 'priest', mon: 'monk', per: 'performer', biz: 'salaryman',
   pol: 'civil_local', cook: 'cook', idol: 'idol', rail: 'railman', ball: 'ballplayer', kid: 'schoolkid',
+  jester: 'jester', gamer: 'gamer', okan: 'okan', kishou: 'kishou',
 };
 export const JQ_SIM_LEAD = {
   war: 'hero', mag: 'daikenja', pri: 'high_priest', mon: 'god_hand', per: 'star_diva', biz: 'shacho',
   pol: 'career', cook: 'star_chef', idol: 'star_diva', rail: 'keikyu_driver', ball: 'nitoryu', kid: 'highschooler',
+  // J3: おかんの 系統には 超級職が ないので 上級職（最強のおかん）
+  jester: 'm1_champion', gamer: 'esports_king', okan: 'saikyo_okan', kishou: 'tenkou_tsukai',
 };
 // 第4部 第1章 までの 店の 品（tools/sim-quests-v2.mjs と 同じ）
 const LATE = ['9a', '9b', '9c', '9d', '10a', '10b', '10c', '10d', '11a', '11b', '11c', '11d', '12a', '12b', '12c', '12d'];

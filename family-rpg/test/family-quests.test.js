@@ -496,12 +496,12 @@ test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中
     assert.ok(src.includes(`['gold', ${qd.reward.gold}]`), `${qd.id} の ゴールド`);
     assert.ok(npcAnywhere({ theater: 'fq_th_manager', shop: 'fq_shop_owner', cook: 'fq_cook_host', bell: 'fq_bell_sister', rail: 'fq_rail_miner' }[qd.id]), `${qd.id} の 会う人`);
   }
-  // 職業クエスト 2.0: 板は 職業クエスト（第1部 クリアで 7まい … J1 の 6こ ＋ J2 の 王都サファラ）＋ 受けて いる とちゅうの お仕事いらいだけ（docs/plan-job-quests-v2.md の J1・J2 実装メモ）
+  // 職業クエスト 2.0: 板は 職業クエスト（第1部 クリアで 9まい … J1 の 6こ ＋ J2 の 王都サファラ ＋ J3 の カモメ港・ユノハ）＋ 受けて いる とちゅうの お仕事いらいだけ（docs/plan-job-quests-v2.md の J1・J2 実装メモ）
   const { bot, c } = await setupNew(391);
   // 1まい目（竜守りの村）を 読んで、「受ける？」に いいえ、一らんに もどって、やめる（6まい＋つぎのページへ＋やめる）
   const msgs = await talkTo(bot, 'fq_board', [0, 1, 7]);
   assert.ok(said(msgs, /お仕事いらい板/));
-  assert.ok(said(msgs, /張り紙は7まい。まだすんでいないのは7まい/));
+  assert.ok(said(msgs, /張り紙は9まい。まだすんでいないのは9まい/));
   assert.ok(said(msgs, /雪山から、大きな魔物が/));
   const paper = msgs.flatMap((m) => (m.t === 'script' ? m.steps : [])).find((st) => st[0] === 'choice' && st[4])?.[4];
   assert.ok(paper, '張り紙の 中み');
@@ -518,11 +518,11 @@ test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中
   // 前の お仕事いらいは、受けて いる とちゅうの 物だけ（すんだ 物は 出ない）
   c.flags[FQ.acStart] = true;
   c.flags[FQ.railDone] = true;
-  const msgs2 = await talkTo(bot, 'fq_board', [6, 3]);
+  const msgs2 = await talkTo(bot, 'fq_board', [6, 5]);
   const labels = msgs2.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1)[2]);
-  assert.equal(labels[0].length, 8, '7まい（2ページ）');
-  assert.deepEqual(labels[1], ['王都サファラの、夜の宝石泥棒', '劇場の空調をなおせ（受けている）', '前のページへ', 'やめる']);
-  assert.ok(said(msgs2, /まだすんでいないのは8まい/));
+  assert.equal(labels[0].length, 8, '10まい（2ページ）');
+  assert.deepEqual(labels[1], ['王都サファラの、夜の宝石泥棒（地方公務員）', 'カモメ港の、ジョーカーのいたずら（遊び人）', 'ユノハの、ゲームコーナーの大魔王（ゲーマー）', '劇場の空調をなおせ（受けている）', '前のページへ', 'やめる']);
+  assert.ok(said(msgs2, /まだすんでいないのは10まい/));
 });
 test('掲示板: 職業の 系統が 長くても 1行20文字・1ページ2行まで（はみ出さない）', () => {
   for (const qd of FAMILY_QUESTS) {

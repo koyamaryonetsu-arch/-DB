@@ -43,4 +43,17 @@ export const FIXED_JQ = {
   // アイドル: 町の 外の 暗い 道で 楽譜を くわえた コウモリ
   jq_idol_road: { group: [['c13b_bat', 3, 3]], bg: 'village_night', bgm: 'battle', canFlee: false, enemyLv: 136, enemyPow: 0.55 },
   jq_idol_boss: { group: [['jq_b_siren', 1, 1]], bg: 'palace_night', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 138 },
+  // ── 3回目の 4こ（J3）──
+  // 遊び人: 港の さん橋の 先で トランプを 持った あばれカモメ。ボスは トランプの兵 2人と いっしょ
+  jq_jester_road: { group: [['wild_gull', 2, 2], ['marine_slime', 1, 1]], bg: 'beach', bgm: 'battle', canFlee: false, enemyLv: 56, enemyPow: 0.55 },
+  jq_jester_boss: { group: [['jq_b_joker', 1, 1], ['jq_m_card', 2, 2]], bg: 'arena', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 58 },
+  // ゲーマー: 里の 南の 雪の 道で ゲームの ボタンを 持った つららコウモリ
+  jq_gamer_road: { group: [['ice_bat', 2, 2], ['snowman', 1, 1]], bg: 'snowfield', bgm: 'battle', canFlee: false, enemyLv: 56, enemyPow: 0.55 },
+  jq_gamer_boss: { group: [['jq_b_pico', 1, 1]], bg: 'snowforest', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 58 },
+  // おかん: 港の さん橋で 大なべを 持った 渦潮魚人・うずまきクラゲ
+  jq_okan_road: { group: [['c12b_merman', 1, 1], ['c12b_jelly', 2, 2]], bg: 'beach', bgm: 'battle', canFlee: false, enemyLv: 128, enemyPow: 0.55 },
+  jq_okan_boss: { group: [['jq_b_squid', 1, 1]], bg: 'beach', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 130 },
+  // 気象予報士: 都の 外の 西の 山道で 雨量計を 持った かざみガラス・つむじこぞう
+  jq_kishou_road: { group: [['c13c_crow', 2, 2], ['c13c_imp', 1, 1]], bg: 'c13c_road', bgm: 'battle', canFlee: false, enemyLv: 139, enemyPow: 0.55 },
+  jq_kishou_boss: { group: [['jq_b_cloud', 1, 1]], bg: 'peak', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 141 },
 };
