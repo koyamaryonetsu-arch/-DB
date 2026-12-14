@@ -236,6 +236,11 @@
         const b = e.target.closest('button'); if (!b) return;
         const t = ADJ_EL; if (!t || !t.isConnected) { hideAdj(); return; }
         hideAdj();
+        if (b.dataset.same) {   // 開始日と同日（2026-12-14）: 作業開始日と同じ日を入れる
+          VALUE.set.call(t, b.dataset.same); t.classList.remove('invalid'); fire(t, 'input'); fire(t, 'change');
+          if (t.classList.contains('inline-edit')) t.blur(); else t.focus();
+          return;
+        }
         if (b.dataset.redo) {   // 再調査・再提出・再作業（2026-12-11）: アプリに知らせる（前の回の日付を残して、新しく入れられるようにする）
           t.dispatchEvent(new CustomEvent('di-redo', { bubbles: true, detail: { label: b.dataset.redo } }));
           return;
@@ -246,11 +251,19 @@
       document.body.appendChild(ADJ_BOX);
     }
     ADJ_BOX.innerHTML = (el.dataset.adj ? '<button type="button" class="di-adj">🕓 調整中</button>' : '') +
-      (el.dataset.redo ? `<button type="button" class="di-adj di-redo" data-redo="${el.dataset.redo}">🔁 ${el.dataset.redo}</button>` : '');
+      (el.dataset.redo ? `<button type="button" class="di-adj di-redo" data-redo="${el.dataset.redo}">🔁 ${el.dataset.redo}</button>` : '') +
+      (sameOf(el) ? `<button type="button" class="di-adj di-same" data-same="${sameOf(el)}">📌 開始日と同日</button>` : '');
     ADJ_EL = el; ADJ_BOX.style.display = 'block';
     placeAdj();
     // 欄が消えた（一覧の中で直し終わって描き直した など）・ほかへ移ったら、すぐ消す（残ると隣の行の欄に重なる）
     if (!ADJ_TIMER) ADJ_TIMER = setInterval(() => { if (!ADJ_EL || !ADJ_EL.isConnected || document.activeElement !== ADJ_EL) hideAdj(); }, 150);
+  }
+  // 「開始日と同日」の日付: 一覧の中は data-sameval、編集画面は data-same の欄（作業開始日）の値。日付でない時は出さない
+  function sameOf(el) {
+    let v = el.dataset.sameval || '';
+    if (!v && el.dataset.same) { const s = document.getElementById(el.dataset.same); v = s ? s.value : ''; }
+    v = String(v || '').trim();
+    return v && parse(v) ? v.replace(/"/g, '') : '';
   }
   function placeAdj() {
     if (!ADJ_BOX || !ADJ_EL) return;
@@ -259,7 +272,7 @@
     ADJ_BOX.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 120)) + 'px';
     ADJ_BOX.style.top = (r.bottom + 2) + 'px';
   }
-  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj], input[data-redo]')) showAdj(t); else hideAdj(); });
+  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj], input[data-redo], input[data-same], input[data-sameval]')) showAdj(t); else hideAdj(); });
   document.addEventListener('focusout', (e) => { if (e.target === ADJ_EL) setTimeout(() => { if (document.activeElement !== ADJ_EL) hideAdj(); }, 0); });
   window.addEventListener('scroll', placeAdj, true);   // 画面が動いたら、欄の下に付いていく
   window.addEventListener('resize', placeAdj);
