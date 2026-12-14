@@ -583,12 +583,12 @@ function parseEmailCases_(emailText, opts) {
     '- title: 案件名＝「どこで・どうなった（何をする）」だけ。20字以内。劇場名・会社名・日付・人の名前・「〜の件」「対応」は入れない（例: シアター7空調機冷えない・SCR3 GHP更新工事・ロビートイレ天井水漏れ）。category: 次のいずれか ' + JSON.stringify(CATEGORY_LIST) + '（' + CATEGORY_RULES_TEXT.replace(/\n/g, ' ') + '）。content: その案件の要点1〜3文（ほかの案件の話は入れない）',
     '- received_date: その案件の依頼の日 YYYY-MM-DD（分からなければ空文字）',
     '- r_person: 菱熱工業の担当（次のリストの苗字と一致する時だけ。無ければ空文字）' + membersText_() + '。tc_person: 客先（劇場・運営会社）の担当の苗字（菱熱工業の人は入れない）。敬称は付けない',
-    '- progress: survey_date=現地調査の日 / quote_date=見積書の提出日 / work_start_date=作業・工事の開始日 / work_end_date=作業・工事の完了日（YYYY-MM-DD。無ければ空文字）。',
+    '- progress: survey_date=現地調査の日 / quote_date=見積書の提出日 / order_date=客先から注文・発注・正式な依頼が来た日（菱熱工業が出した見積りに対して「注文します」「発注します」「この見積りでお願いします」「進めてください」など。最初の修理の相談・見積りの依頼は入れない） / work_start_date=作業・工事の開始日 / work_end_date=作業・工事の完了日（YYYY-MM-DD。無ければ空文字）。',
     '  note=その案件について一番新しいメッセージで分かった新しい進展だけ1〜3文（経緯の繰り返し・日付の列挙はしない。無ければ空文字）',
     '- confidence: 0〜1（その案件が本当に案件だと言える確かさ）',
     '案件が1件も無い時は cases を空にして、not_case_reason に理由を短く。',
     known.length ? '【このやり取りで前に登録した案件】（この劇場の話は、その案件の続き＝intent は progress）\n' + known.join('\n') : '',
-    'スキーマ: {"cases":[{"theater":string,"company":string,"intent":"new"|"progress","title":string,"category":string,"content":string,"received_date":string,"r_person":string,"tc_person":string,"progress":{"survey_date":string,"quote_date":string,"work_start_date":string,"work_end_date":string,"note":string},"confidence":number}],"not_case_reason":string}'
+    'スキーマ: {"cases":[{"theater":string,"company":string,"intent":"new"|"progress","title":string,"category":string,"content":string,"received_date":string,"r_person":string,"tc_person":string,"progress":{"survey_date":string,"quote_date":string,"order_date":string,"work_start_date":string,"work_end_date":string,"note":string},"confidence":number}],"not_case_reason":string}'
   ].filter(function (x) { return x !== ''; }).join('\n');
   var j = safeJson_(anthropicText_(apiKey, sys, emailText, 2500, { model: INTAKE_MODEL_(), effort: 'low' }));
   if (!j) return null;
@@ -709,12 +709,14 @@ function pickQuoteFor_(quotes, p, single) {
 function queryCases_(filter, limit) {
   var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
   if (!key) { Logger.log('SUPABASE_SERVICE_ROLE_KEY未設定'); return []; }
-  var params = filter +
-    '&select=id,company,theater,received_date,category,content,memo,customer_memo,advice_note,status,r_person,tc_person,estimate_name,estimate_amount,survey_date,quote_date,work_start_date,work_end_date' +
-    '&order=received_date.desc&limit=' + (limit || 25);
-  var res = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/cases?' + params, {
-    method: 'get', headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true
-  });
+  var cols = 'id,company,theater,received_date,category,content,memo,customer_memo,advice_note,status,r_person,tc_person,estimate_name,estimate_amount,survey_date,quote_date,work_start_date,work_end_date';
+  var get = function (c) {
+    return UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/cases?' + filter + '&select=' + c + '&order=received_date.desc&limit=' + (limit || 25), {
+      method: 'get', headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true
+    });
+  };
+  var res = get(cols + ',order_date');   // 受注日（2026-12-14）。列がまだ無い時（SETUP_ORDER.sql の前）は前の列で読む
+  if (res.getResponseCode() >= 300) res = get(cols);
   if (res.getResponseCode() >= 300) { Logger.log('候補取得失敗: ' + res.getContentText()); return []; }
   try { return JSON.parse(res.getContentText()) || []; } catch (e) { return []; }
 }
@@ -878,7 +880,7 @@ function isConstructionTalk_(p, emailText) {
 // メールに日程（調査/見積/着工/完了）が含まれるか
 function hasProgressDates_(prog) {
   if (!prog) return false;
-  return !!(prog.survey_date || prog.quote_date || prog.work_start_date || prog.work_end_date);
+  return !!(prog.survey_date || prog.quote_date || prog.order_date || prog.work_start_date || prog.work_end_date);
 }
 // スレッドのやり取り関係者（From/To/Cc のメールアドレス）を集める。同一案件判定の手がかり
 function threadParticipants_(th) {
@@ -1245,6 +1247,8 @@ function updateCase_(matched, prog, summary, quote, tag, opts) {
   if (!conv) {
     if (prog.survey_date && !matched.survey_date) patch.survey_date = prog.survey_date;
     if (prog.quote_date && !matched.quote_date) patch.quote_date = prog.quote_date;
+    // 受注: 見積りを出した案件に、注文・依頼が来た（2026-12-14 小山さん）。受注日の列が無い時（SETUP_ORDER.sql の前）は入れない
+    if (prog.order_date && ('order_date' in matched) && !matched.order_date && (matched.quote_date || patch.quote_date || matched.estimate_amount)) patch.order_date = prog.order_date;
     if (prog.work_start_date && !matched.work_start_date) patch.work_start_date = prog.work_start_date;
     if (prog.work_end_date && !matched.work_end_date) patch.work_end_date = prog.work_end_date;
   }
