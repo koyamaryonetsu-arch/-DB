@@ -12,9 +12,11 @@ import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 export const CLEAR = ['c5_clear', 'c4_clear', 'c3_clear', 'c2_clear', 'c1_clear', 'c3_onsen'];
 // 職業クエスト 2.0: その しるしで いらい板に 出る 職業クエスト（J2 の 6こは その 町に 行ける ころから。c … { flags } か flags か しるしの ならび）
+//   J3: いらい板と 同じ ならび（町の ころ〈めやす Lv〉の じゅん・すんだ 物は うしろ）
 export const jqOpenList = (c) => {
   const f = Array.isArray(c) ? Object.fromEntries(c.map((k) => [k, true])) : c?.flags || c || {};
-  return JOB_QUESTS.filter((q) => q.open.every((k) => f[k]));
+  const list = JOB_QUESTS.filter((q) => q.open.every((k) => f[k])).map((q, i) => ({ q, i, d: f[q.done] ? 1 : 0 }));
+  return list.sort((a, b) => a.d - b.d || a.q.lv - b.q.lv || a.i - b.i).map((e) => e.q);
 };
 export const jqOpenCount = (c) => jqOpenList(c).length;
 

@@ -77,8 +77,8 @@ export const JQ_GIFTS = {
   },
   // ゲーマーの 系統: ユノハの ゲーム名人の コントローラー（連打 … ふつうの 攻撃の あと 時々 もう1回）
   jq_gamer_pad: {
-    ...GIFT, name: '名人の金のコントローラー', bonus: { str: 10, agi: 12, hp: 30 }, fx: [{ k: 'chase', v: 5 }], resist: { paralyze: 0.5, blind: 0.7 },
-    desc: 'ユノハのゲームコーナーで、大魔王を倒した名人の金のコントローラー。だれでも装備でき、力と素早さが上がり、普通の攻撃のあと、時々もう1回攻撃する。マヒに強い。',
+    ...GIFT, name: 'ピコピコ名人の金のパッド', bonus: { str: 10, agi: 12, hp: 30 }, fx: [{ k: 'chase', v: 5 }], resist: { paralyze: 0.5, blind: 0.7 },
+    desc: 'ユノハのゲームコーナーで、大魔王を倒した名人に送られる、金のゲームパッド。だれでも装備でき、力と素早さが上がり、普通の攻撃のあと、時々もう1回攻撃する。マヒに強い。',
   },
   // おかんの 系統: しおさいの港の みんなの エプロン（じわじわ 回復・守りを 下げられにくい）
   jq_okan_apron: {
@@ -154,7 +154,7 @@ export const JQ_ITEM_KANA = {
   jq_cook_recipe: 'ひかるなべのれしぴ', jq_cook_kinoko: 'ひかりだけ', jq_cook_milk: 'あまいきのみるく',
   jq_ball_note: 'かんとくののーと', jq_ball_ball: 'ちーむのぼーる', jq_rail_map: 'せんろのず', jq_rail_grip: 'ればーのとって',
   jq_idol_page: 'ひかりのうたのがくふ', jq_idol_light: 'なないろのぺんらいと',
-  jq_jester_cards: 'どうけしのきんのとらんぷ', jq_gamer_pad: 'めいじんのきんのこんとろーらー', jq_okan_apron: 'みんなのおかんのきんのえぷろん', jq_kishou_vane: 'そらよみのきんのかざみどり',
+  jq_jester_cards: 'どうけしのきんのとらんぷ', jq_gamer_pad: 'ぴこぴこめいじんのきんのぱっど', jq_okan_apron: 'みんなのおかんのきんのえぷろん', jq_kishou_vane: 'そらよみのきんのかざみどり',
   jq_jester_case: 'からっぽのとらんぷのはこ', jq_jester_deck: 'ちらばったとらんぷ', jq_jester_note: 'がくやののーと',
   jq_gamer_guide: 'げーむのこうりゃくぼん', jq_gamer_button: 'あかいぼたん', jq_okan_list: 'みなとのとうばんひょう', jq_okan_pot: 'みなとのおおなべ',
   jq_kishou_chart: 'てんきのはやみひょう', jq_kishou_gauge: 'うりょうけい',
