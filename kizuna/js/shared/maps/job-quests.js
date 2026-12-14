@@ -4,13 +4,14 @@
 // ・小さな ダンジョンは べつの 小さな マップ（fq-kit.js の room）。入り口は 町や フィールドの「入り口の 物」に 話して 入る（teleport）。
 //   出口は 下の 階だん（入り口の 物の となりに もどる）。宝箱は お金（種は 物語の 宝箱で へらした ので 入れない … test/seeds-r50）
 // ・maps/index.js の buildMaps から（ほかの マップが そろった あと）。第1部 クリア（c5_clear）の あとに 出る
-import { npc } from './npc.js?v=ef8d300b704d';
-import { openSpot } from './labyrinth.js?v=ef8d300b704d';
-import { TILE_INFO } from '../tiles.js?v=ef8d300b704d';
-import { room, grid } from './fq-kit.js?v=ef8d300b704d';
-import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js?v=ef8d300b704d';
-// 2回目の 6こ（J2）の 人・物・小さな ダンジョン
-import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js?v=ef8d300b704d';
+import { npc } from './npc.js?v=979fc85421d7';
+import { openSpot } from './labyrinth.js?v=979fc85421d7';
+import { TILE_INFO } from '../tiles.js?v=979fc85421d7';
+import { room, grid } from './fq-kit.js?v=979fc85421d7';
+import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js?v=979fc85421d7';
+// 2回目の 6こ（J2）・3回目の 4こ（J3）の 人・物・小さな ダンジョン
+import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js?v=979fc85421d7';
+import { JQ3_ROOMS, JQ3_NPCS, JQ3_SAME_SPOT } from './job-quests3.js?v=979fc85421d7';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);
@@ -188,10 +189,10 @@ export const JQ_NPCS = [
   ['duna', 'jq_biz_worker2', '荷物を受け取った人', 'woman', 'jq_biz_worker2', 45, 33, { show: done('biz') }],
 ];
 // 同じ いちに かさねて 置く 物（見た目の 入れかえ … もとの 物と 同じ 所）
-const SAME_SPOT = { jq_biz_machine2: 'jq_biz_machine', jq_biz_bossmon: 'jq_biz_machine', ...JQ2_SAME_SPOT };
-// J2: 2回目の 6こを まぜる（maps/job-quests2.js）
-Object.assign(JQ_ROOMS, JQ2_ROOMS);
-JQ_NPCS.push(...JQ2_NPCS);
+const SAME_SPOT = { jq_biz_machine2: 'jq_biz_machine', jq_biz_bossmon: 'jq_biz_machine', ...JQ2_SAME_SPOT, ...JQ3_SAME_SPOT };
+// J2・J3: 2回目の 6こ・3回目の 4こを まぜる（maps/job-quests2.js・maps/job-quests3.js）
+Object.assign(JQ_ROOMS, JQ2_ROOMS, JQ3_ROOMS);
+JQ_NPCS.push(...JQ2_NPCS, ...JQ3_NPCS);
 
 // 入り口の 物の となりの 立てる 所（出口の 階だんから もどる 所）
 function besideOf(m, x, y) {

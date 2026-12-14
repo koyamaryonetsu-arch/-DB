@@ -3,9 +3,9 @@
 //     { name, paper, town, where, who, job, jobs: [系統の 職業の 名前], has, pro, rewards: [{ kind, id, name, n }], gold, medals, state, ask }
 //   下の 大きな ボタン（うける／やめる など）で えらぶ。キーボード・ゲームパッド（左右・上下・決定・もどる）・タッチで うごく。
 //   見ている だけの 人（spectator）は 少しの 間 はり紙を 見せて とじる
-import { el, ListMenu, esc } from './dom.js?v=ef8d300b704d';
-import { rareNameHtml } from './rarity.js?v=ef8d300b704d';
-import { ITEMS } from '../../shared/data/items.js?v=ef8d300b704d';
+import { el, ListMenu, esc } from './dom.js?v=979fc85421d7';
+import { rareNameHtml } from './rarity.js?v=979fc85421d7';
+import { ITEMS } from '../../shared/data/items.js?v=979fc85421d7';
 
 // 職業クエスト 2.0: title … 称号（shared/data/job-quests.js の reward.title）
 const KIND_NAMES = { acc: 'アクセサリー', vehicle: '乗り物', goods: '道具・素材', title: '称号' };
@@ -26,7 +26,9 @@ export function paperBody(p) {
     el('div', { class: 'pp-who', text: p.who || '' }),
     el('div', { class: 'pp-place', text: p.where || '' }));
   const has = el('span', { class: `pp-has ${p.has ? 'yes' : 'no'}`, text: p.has ? `○いる${p.pro ? `（${p.pro}）` : ''}` : '×いない' });
-  const jobs = section('pp-job', '解決できそうな職業',
+  // 職業クエスト: 受けるのは だれでも できる。その 職業の 人が いるのは 見せ場だけ（J3 の 見直し）
+  const jq = p.kind === '職業クエスト';
+  const jobs = section('pp-job', jq ? '見せ場に必要な職業' : '解決できそうな職業',
     el('div', { class: 'pp-jobline' }, el('span', { class: 'pp-jobname', text: `${p.job}の系統` }), has),
     el('div', { class: 'pp-chips' }, ...(p.jobs || []).map((n) => el('span', { class: 'pp-chip', text: n }))),
     el('div', { class: 'pp-note', text: p.note || (p.has ? 'この職業の人が、パーティーにいる。大丈夫！' : 'この職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）') }));
@@ -42,7 +44,7 @@ export function paperBody(p) {
   const reward = section('pp-reward', 'ごほうび', el('ul', { class: 'pp-rws' }, ...rows));
   const body = el('div', { class: 'pp-body' }, section('pp-ask', 'たのみごと', ask), where, jobs, reward);
   // たて画面: 職業の 系統（○いる／×いない）を 題の 下にも（くわしい 一らんは 下の ほう。CSS で たて画面だけ 出す）
-  const need = el('div', { class: 'pp-need' }, el('span', { class: 'pp-jobname', text: `必要な職業：${p.job}の系統` }), el('span', { class: `pp-has ${p.has ? 'yes' : 'no'}`, text: has.textContent }));
+  const need = el('div', { class: 'pp-need' }, el('span', { class: 'pp-jobname', text: `${jq ? '見せ場に必要' : '必要な職業'}：${p.job}の系統` }), el('span', { class: `pp-has ${p.has ? 'yes' : 'no'}`, text: has.textContent }));
   return el('div', { class: 'pp-paperwrap' }, top, title, need, body);
 }
 

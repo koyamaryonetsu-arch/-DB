@@ -6,8 +6,8 @@
 // ・かれ川の 村: からっぽの 井戸（812）/ 水が あふれる 井戸（813。2コマ）
 // ・水の 都の 城: 玉座（814）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=ef8d300b704d';
-import { prand } from './pixel.js?v=ef8d300b704d';
+import { T } from '../../shared/tiles.js?v=979fc85421d7';
+import { prand } from './pixel.js?v=979fc85421d7';
 
 const STEEL = { d: '#4a5058', b: '#7a8088', l: '#9aa0a8', hl: '#c8ccd2' };
 function damFloor(p, v) {

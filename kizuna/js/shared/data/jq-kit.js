@@ -1,9 +1,9 @@
 // 職業クエスト 2.0 の だいほんの どうぐ（J1 の data/job-quests-scripts.js から 分けた。J2 の data/job-quests2-scripts.js も 使う）
 // ・clueGot 手がかり n/3・rewardSteps ごほうび・entry 小さな ダンジョンへ・bossSteps / bossSpot ボス戦（負けても よい）・orderPick じゅんばんの 選たくし
-import { N } from './fq-common.js?v=ef8d300b704d';
-import { medalSteps } from './story-lab.js?v=ef8d300b704d';
-import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=ef8d300b704d';
-import { JQ_ENTRIES } from '../maps/job-quests.js?v=ef8d300b704d';
+import { N } from './fq-common.js?v=979fc85421d7';
+import { medalSteps } from './story-lab.js?v=979fc85421d7';
+import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=979fc85421d7';
+import { JQ_ENTRIES } from '../maps/job-quests.js?v=979fc85421d7';
 
 export const F = jqf;
 export const stageOf = (x, q) => jqStage((k) => x.flag(k), q);

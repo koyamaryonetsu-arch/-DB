@@ -9,15 +9,15 @@
 // ・セーブ: キャラの flags だけ（<id>_on 受けた・<id>_c1〜c3 調べた・<id>_skill 見せ場・<id>_boss ボスに 勝った・<id>_done おわった）。
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ）
 // ・だいほんは data/job-quests-scripts.js・人と 物と 小さな ダンジョンは maps/job-quests.js・ボスは data/jq-monsters.js
-import { jobLineNames, lineMember } from './fq-common.js?v=ef8d300b704d';
-import { QV_ITEM } from './qv-items.js?v=ef8d300b704d';
+import { jobLineNames, lineMember } from './fq-common.js?v=979fc85421d7';
+import { QV_ITEM } from './qv-items.js?v=979fc85421d7';
 
 export const JQ_OPEN = 'c5_clear';
 // その クエストの フラグ
 export const jqf = (q, k) => `${q.id}_${k}`;
 export const JQ_CLUES = ['c1', 'c2', 'c3'];
 
-// ───────────── 1回目の 6こ（16系統の うち、家族が よく 使う 系統から）・2回目の 6こ（J2）─────────────
+// ───────────── 1回目の 6こ（16系統の うち、家族が よく 使う 系統から）・2回目の 6こ（J2）・3回目の 4こ（J3）─────────────
 //   id … フラグの 頭（jq_<系統>）/ line … 系統の みじかい 名前（ボス・戦い・品の id）/ roots・job … 職業の 系統 /
 //   npc … たのむ 人 / lv … その 町の ころの めやす（ボスの 強さ … data/jq-monsters.js）
 //   reward … item（★5 アクセサリー）・goods（職業の種）・gold・medals・title（しょうごう）
@@ -179,6 +179,59 @@ export const JOB_QUESTS = [
     ],
     skill: { at: 'jq_idol_stage', text: 'ランプの色と音を覚えて、光の歌を歌おう（アイドルの出番）' },
     boss: { at: 'jq_idol_bossmon', text: '光をぬすんだ、影の歌い手と戦おう' },
+  },
+  // ───────────── 3回目の 4こ（J3。J1・J2 と かぶらない 町。第1部の 港と 温泉・第4部の 港と 風の国）─────────────
+  {
+    id: 'jq_jester', line: 'jester', name: 'カモメ港の、ジョーカーのいたずら', roots: ['jester'], job: '遊び人', town: 'カモメ港', lv: 58,
+    npc: 'jq_jester_host', who: 'カジノのショー係ルーレ', where: 'カモメ港の、カジノの入り口の前',
+    paper: 'カジノの古いトランプから、ジョーカーが飛び出しました！\n町の人のものまねをして、いたずらばかり。\n遊びの得意な方、ジョーカーと勝負してください！',
+    reward: { item: 'jq_jester_cards', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'カモメ港の人気道化師' },
+    clues: [
+      { k: 'c1', at: 'jq_jester_box', text: 'カジノの中の、空っぽのトランプの箱を調べよう' },
+      { k: 'c2', at: 'jq_jester_gulls', text: '港のさん橋の先で、トランプを持ったカモメの魔物を追い払おう' },
+      { k: 'c3', at: 'jq_jester_mirror', text: 'カジノの地下の楽屋の、割れた大鏡を調べよう' },
+    ],
+    skill: { at: 'jq_jester_stage', text: 'カジノの舞台で、ジョーカーの動きを、鏡のようにまねしよう（遊び人の出番）' },
+    boss: { at: 'jq_jester_bossmon', text: 'カジノの舞台で、いたずらジョーカーと戦おう' },
+  },
+  {
+    id: 'jq_gamer', line: 'gamer', name: 'ユノハの、ゲームコーナーの大魔王', roots: ['gamer'], job: 'ゲーマー', town: '温泉の里ユノハ', lv: 58,
+    npc: 'jq_gamer_host', who: '宿のゲーム係ピコタ', where: '温泉の里ユノハの、温泉宿の前',
+    paper: '温泉宿のゲームコーナーの、からくりゲームがこわれちゃった！\n画面の中から、ゲームの大魔王が出てきそうなんだ。\nゲームの得意な人、クリアしてください！',
+    reward: { item: 'jq_gamer_pad', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ユノハのゲーム名人' },
+    clues: [
+      { k: 'c1', at: 'jq_gamer_book', text: '里の足湯のそばに落ちている、ゲームの攻略本を見つけよう' },
+      { k: 'c2', at: 'jq_gamer_bats', text: '里の南の雪の道で、ゲームのボタンを持ったつららコウモリを追い払おう' },
+      { k: 'c3', at: 'jq_gamer_pipe', text: '源泉の洞窟の、こわれた湯気の管を調べよう' },
+    ],
+    skill: { at: 'jq_gamer_machine', text: 'からくりゲームの「光のパネル」を、少ない手数でクリアしよう（ゲーマーの出番）' },
+    boss: { at: 'jq_gamer_bossmon', text: 'ゲームの中から出てきた、ピコピコ大魔王と戦おう' },
+  },
+  {
+    id: 'jq_okan', line: 'okan', name: 'しおさいの港の、てんてこまいの大漁まつり', roots: ['okan'], job: 'おかん', town: 'しおさいの港', lv: 130, open: ['c12_act2'],
+    npc: 'jq_okan_host', who: '港の食堂のおかみシオネ', where: 'しおさいの港の、真ん中の広場',
+    paper: '明日は、しおさいの港の大漁まつり。\nなのに、大イカのすみで、港じゅうが真っ黒！\nみんな、あわてるばかりで、手が回りません。\n段取り上手な、お母さんの力をかしてください！',
+    reward: { item: 'jq_okan_apron', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'しおさいの港のみんなのおかん' },
+    clues: [
+      { k: 'c1', at: 'jq_okan_laundry', text: '港の物干し場の、すみだらけの洗たく物を調べよう' },
+      { k: 'c2', at: 'jq_okan_merman', text: '港のさん橋で、大なべを持った渦潮魚人を追い払おう' },
+      { k: 'c3', at: 'jq_okan_pen', text: '港の下の洞窟の、こわれたいけすを調べよう' },
+    ],
+    skill: { at: 'jq_okan_chores', text: '港の当番の黒板で、みんなに仕事を配ろう（おかんの出番）' },
+    boss: { at: 'jq_okan_bossmon', text: 'さん橋に上がってきた、すみはきの大イカと戦おう' },
+  },
+  {
+    id: 'jq_kishou', line: 'kishou', name: 'ウィンデルの、風まつりの天気予報', roots: ['kishou'], job: '気象予報士', town: '風車の都ウィンデル', lv: 141, open: ['c13c_start'],
+    npc: 'jq_kishou_host', who: '風まつりの係のソヨカ', where: 'ウィンデルの、広場の東',
+    paper: '明日は、ウィンデルの風まつり。大きな凧を、空いっぱいに上げるおまつりです。\nでも、このごろ天気がめちゃくちゃで、いつ凧を上げればいいか分かりません。\n空を読むのが得意な方、天気を予報してください！',
+    reward: { item: 'jq_kishou_vane', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ウィンデルのお天気名人' },
+    clues: [
+      { k: 'c1', at: 'jq_kishou_chart', text: '都の北西の、風に飛ばされた天気の早見表を見つけよう' },
+      { k: 'c2', at: 'jq_kishou_crows', text: '都の外の西の山道で、雨量計を持ったかざみガラスを追い払おう' },
+      { k: 'c3', at: 'jq_kishou_gear', text: '大風車の中の、止まった歯車を調べよう' },
+    ],
+    skill: { at: 'jq_kishou_hill', text: '観測台で、風車の回る数と雨のしずくを数えて、天気を予報しよう（気象予報士の出番）' },
+    boss: { at: 'jq_kishou_bossmon', text: '空に居座る、嵐雲の大入道と戦おう' },
   },
 ];
 export const JQ_BY_ID = Object.fromEntries(JOB_QUESTS.map((q) => [q.id, q]));

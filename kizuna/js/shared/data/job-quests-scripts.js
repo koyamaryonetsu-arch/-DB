@@ -9,11 +9,12 @@
 //   僧侶 … 白い 花を 持った ゆうれい / 武闘家 … ひびの 真ん中・とがった 岩の 根もと・丸い 岩の 下の すきま /
 //   旅芸人 … やさしい あいさつ → にぎやかな ジャグリング → みんなで 歌って おどる /
 //   会社員 … 山の 棚・砂の 棚・海の 棚 → 歯車 → 伝票 → スイッチ
-import { S, N } from './fq-common.js?v=ef8d300b704d';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=ef8d300b704d';
-import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, orderPick } from './jq-kit.js?v=ef8d300b704d';
-// 2回目の 6こ（J2）
-import { JQ2_SCRIPTS, JQ2_STORY_SCRIPTS } from './job-quests2-scripts.js?v=ef8d300b704d';
+import { S, N } from './fq-common.js?v=979fc85421d7';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=979fc85421d7';
+import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, orderPick } from './jq-kit.js?v=979fc85421d7';
+// 2回目の 6こ（J2）・3回目の 4こ（J3）
+import { JQ2_SCRIPTS, JQ2_STORY_SCRIPTS } from './job-quests2-scripts.js?v=979fc85421d7';
+import { JQ3_SCRIPTS, JQ3_STORY_SCRIPTS } from './job-quests3-scripts.js?v=979fc85421d7';
 
 // ═════════════ 戦士: 竜守りの村の、雪山の暴れ大将 ═════════════
 const QW = JQ_BY_LINE.war;
@@ -798,6 +799,7 @@ export const JQ_SCRIPTS = {
   jq_biz_host: bizHost, jq_biz_machine: bizMachine, jq_biz_gobs: bizGobs, jq_biz_cellar_in: bizCellarIn, jq_biz_slips: bizSlips,
   jq_biz_boss: bizBoss, jq_biz_worker: bizWorker, jq_biz_worker2: bizWorker2,
   ...JQ2_SCRIPTS,
+  ...JQ3_SCRIPTS,
 };
 // パーティーの みんなで 見る（戦い・小さな ダンジョンへ 入る・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
 export const JQ_STORY_SCRIPTS = [
@@ -808,4 +810,5 @@ export const JQ_STORY_SCRIPTS = [
   'jq_per_host', 'jq_per_stage', 'jq_per_crabs', 'jq_per_cave_in', 'jq_per_boss',
   'jq_biz_host', 'jq_biz_machine', 'jq_biz_gobs', 'jq_biz_cellar_in', 'jq_biz_boss',
   ...JQ2_STORY_SCRIPTS,
+  ...JQ3_STORY_SCRIPTS,
 ];

@@ -2,8 +2,8 @@
 //   ・技の 一覧を 開いて いる 間は #battle に b-skl の しるし（CSS は ui/r131-css.js。たてむきの スマホ だけ かわる）
 //   ・一覧の 上の 札・説明の まどが 出た あとで、カーソルの 技が 見えて いなければ 見える 所まで スクロール
 //     （前は 札・説明が 出る 前の 高さで スクロールして いたので、開いた 時に カーソルが 下に かくれる ことが あった）
-import './ui/r131-css.js?v=ef8d300b704d';
-import { markProgScroll } from './ui/dom.js?v=ef8d300b704d';
+import './ui/r131-css.js?v=979fc85421d7';
+import { markProgScroll } from './ui/dom.js?v=979fc85421d7';
 
 export const SKILL_LIST_CLASS = 'b-skl';
 

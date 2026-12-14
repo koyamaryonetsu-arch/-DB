@@ -12,13 +12,13 @@
 //    → いかだで 川を 下りながら、わき道の 小さな 岸 3つの どこに 流れ着いたかを 聞いた 道すじから 当てる（ほかの 岸には ちがう 物）
 // 2. ムウとムウムウの、あそび道具（c9_act4 から）… はかばの 番を して いる 2人に、くぼ地の おもちゃ職人と あそび道具を 作る。
 //    → くぼ地の まわりで 星わたを 2つ → どんな 物を・何色で（なぞ）→ ボール → はかばの 2人に わたす
-import { npc } from './npc.js?v=ef8d300b704d';
-import { openSpot } from './labyrinth.js?v=ef8d300b704d';
-import { C9B_MAP } from './c9b-flags.js?v=ef8d300b704d';
-import { C9C, C9C_MAP } from './c9c-flags.js?v=ef8d300b704d';
-import { C9D } from './c9d-flags.js?v=ef8d300b704d';
-import { C9A_MAP } from './c9a-flags.js?v=ef8d300b704d';
-import { attachWorkQuests10 } from './work-quests10.js?v=ef8d300b704d';
+import { npc } from './npc.js?v=979fc85421d7';
+import { openSpot } from './labyrinth.js?v=979fc85421d7';
+import { C9B_MAP } from './c9b-flags.js?v=979fc85421d7';
+import { C9C, C9C_MAP } from './c9c-flags.js?v=979fc85421d7';
+import { C9D } from './c9d-flags.js?v=979fc85421d7';
+import { C9A_MAP } from './c9a-flags.js?v=979fc85421d7';
+import { attachWorkQuests10 } from './work-quests10.js?v=979fc85421d7';
 
 // ───────────── フラグ（セーブに のこるので かえない。引っこしコードの ため 短く）─────────────
 // 1. おもちゃの いかだ: start … 引き受けた・got … 見つけた・done … 返した

@@ -15,19 +15,19 @@
 // ★ 明かりの国・風の国の 幕を 足す 時: maps/c13-flags.js の C13_KINGDOMS に 1行・下の KINGDOM_TABLES に 1行・applyCh13 に 1行
 //   （第126回 A班: 風の国で 3つ そろった。3つ とも クリアの 目標は data/c13-kingdoms.js の C13_ALL_OBJ）
 // story-c12.js から 読まれないので、story.js・story-c12*.js を import しない こと
-import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=ef8d300b704d';
-import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=ef8d300b704d';
-import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=ef8d300b704d';
-import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=ef8d300b704d';
+import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=979fc85421d7';
+import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=979fc85421d7';
+import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=979fc85421d7';
+import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=979fc85421d7';
 // 第125回 A班: 第2幕「明かりの国」
-import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=ef8d300b704d';
-import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=ef8d300b704d';
+import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=979fc85421d7';
+import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=979fc85421d7';
 // 第126回 A班: 第3幕「風の国」
-import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=ef8d300b704d';
-import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=ef8d300b704d';
+import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=979fc85421d7';
+import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=979fc85421d7';
 // 第127回 A班: 第4幕「四つの王の約束」（3つの 国を ぜんぶ クリアした あと。第2章の さいごの 幕）
-import { PART4_C13D_OPEN } from '../maps/c13d-flags.js?v=ef8d300b704d';
-import { applyCh13d, c13dTitleSteps, CH13D_PROGRESS, CH13D_OBJECTIVE_TARGETS, CH13D_OBJECTIVE_TALK, CH13D_GO_TARGETS, C13D_OBJ } from './story-c13d.js?v=ef8d300b704d';
+import { PART4_C13D_OPEN } from '../maps/c13d-flags.js?v=979fc85421d7';
+import { applyCh13d, c13dTitleSteps, CH13D_PROGRESS, CH13D_OBJECTIVE_TARGETS, CH13D_OBJECTIVE_TALK, CH13D_GO_TARGETS, C13D_OBJ } from './story-c13d.js?v=979fc85421d7';
 
 // ───── 第2章の 一本の 線（STORY_STEPS の c12_act4 の うしろ）。すきな じゅんの 国は 入れない ─────
 //   第127回 A班: 第4幕（c13d）も 入れない（始まる 条件が 3つの 国の クリア ＝ 線に ない フラグ なので、線に 入れると 前の フラグを 足す しくみと 合わない）

@@ -9,12 +9,12 @@
 //     axfx-o9-chaos.js   … はかいと創造の神
 //     axfx-o9-stadium.js … 夢のスタジアム鉄道
 //     axfx-o9-weather.js … 天候の神
-import { finish } from './axfx-o4-kit.js?v=ef8d300b704d';
-import { AX_O9_KIT_FINE } from './axfx-o9-kit.js?v=ef8d300b704d';
-import { AX_O9_OKAN } from './axfx-o9-okan.js?v=ef8d300b704d';
-import { AX_O9_CHAOS } from './axfx-o9-chaos.js?v=ef8d300b704d';
-import { AX_O9_STADIUM } from './axfx-o9-stadium.js?v=ef8d300b704d';
-import { AX_O9_WEATHER } from './axfx-o9-weather.js?v=ef8d300b704d';
+import { finish } from './axfx-o4-kit.js?v=979fc85421d7';
+import { AX_O9_KIT_FINE } from './axfx-o9-kit.js?v=979fc85421d7';
+import { AX_O9_OKAN } from './axfx-o9-okan.js?v=979fc85421d7';
+import { AX_O9_CHAOS } from './axfx-o9-chaos.js?v=979fc85421d7';
+import { AX_O9_STADIUM } from './axfx-o9-stadium.js?v=979fc85421d7';
+import { AX_O9_WEATHER } from './axfx-o9-weather.js?v=979fc85421d7';
 
 export const AX_O9 = Object.fromEntries(Object.entries({
   ...AX_O9_OKAN,

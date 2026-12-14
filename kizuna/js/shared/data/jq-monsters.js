@@ -1,4 +1,4 @@
-// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1）の クエストだけの ボス 6体
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1）の クエストだけの ボス 16体（J1 の 6体・J2 の 6体・J3 の 4体）
 // monsters.js（MONSTERS）が まぜる。ここは ほかの データを import しない（じゅんかんを さける）
 //
 // ・どれも 今 いる 魔物の 絵の 色がえ（art ＋ tint）と 名前。図鑑・魔物の 数・配合には 出さない（数えない 形）。仲間にも ならない
@@ -11,6 +11,9 @@
 const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 // people … 人数で 合わせる（[1人, 2人, 3人, 4人, 5人] の HP・攻撃の 倍率。4人が 1）。tools/sim-job-quests.mjs で どの 人数も 7わり くらいに 合わせた
 //   （5人は 1より 少し 大きい … 5人だと 楽すぎたので。ひとりは その 系統の 人 1人で はかった）
+
+// J3: ジョーカーと トランプの兵の Lv の 合わせ方（兵も いっしょに 強く なる）
+const JOKER_K = [[80, 1.5], [100, 1.5], [120, 1.56], [140, 1.62], [160, 1.58], [180, 1.5]];
 
 export const JQ_MON = {
   war: 'jq_b_yeti',
@@ -25,6 +28,10 @@ export const JQ_MON = {
   ball: 'jq_b_frog',
   rail: 'jq_b_rat',
   idol: 'jq_b_siren',
+  jester: 'jq_b_joker',
+  gamer: 'jq_b_pico',
+  okan: 'jq_b_squid',
+  kishou: 'jq_b_cloud',
 };
 
 export const MONSTERS_JQ = {
@@ -44,11 +51,12 @@ export const MONSTERS_JQ = {
   // 魔法使いの 系統: 星読みの里の 古い 魔導書から とび出した ろうそくおばけ（青白い すがた）
   //   しかけ … 炎を ためて 炎の竜巻（みんなに）。ろうの 体は 剣が ききにくい（守りが かたい）・氷に とても 弱い
   [JQ_MON.mag]: {
-    name: '魔導書の炎おばけ', short: '炎おばけ', lv: 58, hp: 9750, mp: 400, str: 280, def: 330, agi: 125, mag: 260, exp: 9000, gold: 3000,
+    name: '魔導書の炎おばけ', short: '炎おばけ', lv: 58, hp: 8600, mp: 400, str: 280, def: 330, agi: 125, mag: 275, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
-    lvAdj: { hp: 0.75, k: [[80, 1.27], [100, 1.3], [120, 1.38], [140, 1.3], [160, 1.2], [180, 1.15]] },
-    people: { hp: [0.07, 0.26, 0.75, 1, 1.12], atk: [0.2, 0.51, 0.87, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.26], atk: [0.37, 0.65, 0.86, 1, 1.1] },
+    // J3 の 見直し: 戦いが 長かった（Lv が 上がると 5〜6分）ので HP を 下げて 呪文を 強く した（強さは そのまま）
+    lvAdj: { hp: 0.55, k: [[80, 1.25], [100, 1.27], [120, 1.33], [140, 1.3], [150, 1.25], [160, 1.2], [170, 1.18], [180, 1.17]] },
+    people: { hp: [0.07, 0.26, 0.75, 1, 1.3], atk: [0.2, 0.51, 0.87, 1, 1.12], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.4], atk: [0.37, 0.65, 0.86, 1, 1.15] },
     peopleDmg: true,
     tint: { hueTo: 210, sat: 1.3, light: 1.15 },
     resist: { ...BOSS_STATUS, fire: 0.2, ice: 1.6, wind: 1, bolt: 1.2, blast: 1.2, light: 1, dark: 0.8 },
@@ -58,11 +66,12 @@ export const MONSTERS_JQ = {
   // 僧侶の 系統: ルミナの町の 地下の 古い お墓で 目を さました がいこつの 王（むらさきの すがた）
   //   しかけ … 呪いの 前ぶれの あと、毒と マヌーサ（みんなに）。光に とても 弱い・闇は ききにくい
   [JQ_MON.pri]: {
-    name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 11800, mp: 300, str: 360, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
+    name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 390, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'skeleton_king', artScale: 1.4, drops: {},
-    lvAdj: { hp: 0.75, k: [[80, 1.2], [100, 1.45], [130, 1.45], [140, 1.55], [180, 1.45]] },
-    people: { hp: [0.24, 0.44, 0.82, 1, 1.19], atk: [0.49, 0.66, 0.91, 1, 1.09], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.14, 0.52, 0.69, 1, 1.3], atk: [0.38, 0.72, 0.83, 1, 1.14] },
+    // J3 の 見直し: 戦いが 長かった（Lv が 上がると 5〜6分）ので HP を 下げて 攻撃を 上げた（強さは そのまま。Lv80・100・180 の ずれも 直した）
+    lvAdj: { hp: 0.6, k: [[80, 1.3], [100, 1.43], [110, 1.4], [120, 1.49], [130, 1.45], [131, 1.58], [140, 1.62], [160, 1.5], [180, 1.52]] },
+    people: { hp: [0.24, 0.47, 0.76, 1, 1.19], atk: [0.49, 0.69, 0.88, 1, 1.09], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.4, 0.77, 0.87, 1, 1.18] },
     tint: { hueTo: 280, sat: 1.4, light: 1.05 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 1, ice: 1, wind: 1.2, bolt: 1, blast: 1, light: 1.7, dark: 0.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 1, id: 'm_bone_breath' }, { w: 2, id: 'm_anku_curse_charge', cond: 'notRecent:m_anku_curse_charge' }],
@@ -71,11 +80,13 @@ export const MONSTERS_JQ = {
   // 武闘家の 系統: カナトコの 古い 坑道の 岩くい大ゴーレム（灰色の すがた）
   //   しかけ … 体を かたく する（守りが 上がる）・ふりかぶって 大ぶり。とても かたいが、会心の 一撃は 守りを 通る
   [JQ_MON.mon]: {
-    name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 11550, mp: 200, str: 390, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
+    name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 420, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'sand_golem', artScale: 1.3, drops: {},
-    lvAdj: { hp: 0.75, atk: 1.6, k: [[80, 1.4], [100, 1.6], [130, 1.6], [131, 1.9], [160, 1.8], [180, 1.6]] },
+    // J3 の 見直し: 戦いが 長かった（Lv が 上がると 7〜8分）ので HP を 下げて 攻撃を 上げた（強さは そのまま）。
+    //   ダメージの 倍率（k）は かばう 人に 止められて あまり 効かないので、Lv131 から は 攻撃に 足す 数（atk）で 合わせる
+    lvAdj: { hp: 0.5, atk: 1.85, k: [[80, 1.55], [100, 1.8], [130, 1.85], [131, 2.25], [140, 2.2], [150, 2.6], [160, 2.3], [180, 2.25]] },
     people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.36, 0.52, 0.8, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.16, 0.42, 0.59, 1, 1.5], atk: [0.4, 0.65, 0.77, 1, 1.25] },
+    peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.45, 0.6, 0.68, 1, 1.25] },
     tint: { hueTo: 30, sat: 0.35, light: 0.9 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 0.8, wind: 1.4, bolt: 1, blast: 0.8, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
@@ -98,7 +109,8 @@ export const MONSTERS_JQ = {
   [JQ_MON.biz]: {
     name: '暴走仕分けからくり', short: '仕分けからくり', lv: 58, hp: 8460, mp: 200, str: 320, def: 200, agi: 130, mag: 120, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'killer_karakuri', artScale: 1.5, drops: {},
-    lvAdj: { k: [[80, 0.93], [100, 1], [180, 1]] },
+    // J3 の 見直し: Lv70〜80（超級職に なった ころ）が やさしすぎた（Lv80 87%）ので 合わせ直した（Lv120・140 の ずれも）
+    lvAdj: { k: [[70, 1.33], [75, 1.1], [80, 0.96], [90, 1.03], [100, 0.98], [110, 0.98], [120, 1.02], [130, 1], [140, 0.95], [160, 1], [180, 1]] },
     people: { hp: [0.17, 0.39, 0.67, 1, 1.15], atk: [0.41, 0.63, 0.82, 1, 1.07], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.3, 0.51, 0.8, 1, 1.05], atk: [0.54, 0.72, 0.89, 1, 1.02] },
     tint: { hueTo: 45, sat: 1.4, light: 1.15 },
@@ -113,7 +125,8 @@ export const MONSTERS_JQ = {
   [JQ_MON.pol]: {
     name: '夜歩きの大泥棒', short: '大泥棒', lv: 58, hp: 7800, mp: 200, str: 330, def: 170, agi: 140, mag: 150, exp: 9000, gold: 3000,
     race: 'human', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'black_agent', artScale: 1.35, drops: {},
-    lvAdj: { k: [[80, 1.26], [130, 1.3], [131, 2.1], [160, 1.9], [180, 1.7]] },
+    // J3 の 見直し: Lv180 が やさしすぎた（83%）
+    lvAdj: { k: [[80, 1.26], [130, 1.3], [131, 2.1], [160, 1.9], [170, 1.78], [180, 1.8]] },
     people: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.34, 0.66, 0.83, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     tint: { hueTo: 275, sat: 1.3, light: 0.95 },
     resist: { ...BOSS_STATUS, paralyze: 0.35, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.2, dark: 0.6 },
@@ -165,6 +178,8 @@ export const MONSTERS_JQ = {
   [JQ_MON.ball]: {
     name: '魔物チームの大ガエル', short: '大ガエル', lv: 58, hp: 9600, mp: 200, str: 350, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12c_frog', artScale: 1.4, drops: {},
+    // J3 の 見直し: Lv150〜160 が むずかしすぎた（160 57%）
+    lvAdj: { k: [[133, 1.1], [140, 1.03], [145, 1.05], [150, 0.97], [160, 0.9], [170, 0.97], [180, 0.93]] },
     people: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.58, 0.91, 0.94, 1, 1.02], spd: [1, 1, 1, 1, 1] },
     tint: { hueTo: 210, sat: 1.3, light: 1 },
     resist: { ...BOSS_STATUS, fire: 1, ice: 1.2, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
@@ -196,6 +211,71 @@ export const MONSTERS_JQ = {
     resist: { ...BOSS_STATUS, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.6, dark: 0.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_idol_note' }, { w: 1, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
     desc: '大ランプの光と歌をぬすんだ、影の歌い手。マイクを構えたら、なぐると歌い返される。光に、とても弱い。',
+  },
+
+  // ───────────── 3回目の 4体（J3。技は abilities-jq.js）─────────────
+  // 遊び人の 系統: カモメ港の いたずらジョーカー（トランプの兵の すがたを 大きく むらさきに。はじめから トランプの兵 2人と いっしょ）
+  //   しかけ … たおれた トランプの兵が いると、シャッフルの 構え（前ぶれ。次の 番までに 大きな ダメージで 止められる）→ よみがえりの シャッフル（兵が みんな 生き返る）。
+  //   混乱と ねむりが 少し 効く（遊び人の 技）
+  [JQ_MON.jester]: {
+    name: 'いたずらジョーカー', short: 'ジョーカー', lv: 58, hp: 6000, mp: 200, str: 260, def: 160, agi: 140, mag: 150, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'slash', art: 'card_soldier', artScale: 1.5, drops: {},
+    lvAdj: { k: JOKER_K },
+    people: { hp: [0.05, 0.45, 0.67, 1, 1.35], atk: [0.4, 0.66, 0.8, 1, 1.15], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.08, 0.45, 0.95, 1, 1.1], atk: [0.45, 0.66, 0.95, 1, 1.05] },
+    tint: { hueTo: 290, sat: 1.4, light: 1.05 },
+    resist: { ...BOSS_STATUS, confuse: 0.3, sleep: 0.3, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 0.8 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_jest_card' }, { w: 1, id: 'mjq_jest_juggle' }, { w: 4, id: 'mjq_jest_shuffle_charge', cond: ['deadFriend:jq_m_card', 'notRecent:mjq_jest_shuffle_charge'] }],
+    desc: 'カジノの古いトランプから飛び出した、いたずら好きのジョーカー。トランプをシャッフルすると、倒れた兵がよみがえる。その前に大きなダメージを与えれば、止められる。',
+  },
+  // ジョーカーの トランプの兵（はじめから 2人。たおしても シャッフルで よみがえる）
+  jq_m_card: {
+    name: 'トランプの兵', short: 'トランプ兵', lv: 58, hp: 1100, mp: 0, str: 185, def: 130, agi: 115, mag: 60, exp: 300, gold: 100,
+    race: 'material', size: 'm', turns: 1, speed: 1, hit: 'slash', art: 'card_soldier', drops: {},
+    lvAdj: { k: JOKER_K },
+    helperPeople: { hp: [0.05, 0.55, 0.72, 1, 1.3], atk: [0.3, 0.66, 0.8, 1, 1.12] },
+    tint: { hueTo: 350, sat: 1.2, light: 1 },
+    resist: { sleep: 0.8, confuse: 0.8, paralyze: 0.8, fire: 1.2 },
+    actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'mjq_jest_cut' }],
+    desc: 'ジョーカーの家来のトランプ。倒しても、ジョーカーのシャッフルでよみがえる。',
+  },
+  // ゲーマーの 系統: ユノハの からくりゲームの ピコピコ大魔王（ブリキの 大魔王の すがたを みどりに）
+  //   しかけ … ポーズボタン（みんなの 行動の ゲージを へらして、しばらく 動けなく する）。雷に 弱い（からくり）
+  [JQ_MON.gamer]: {
+    name: 'ピコピコ大魔王', short: '大魔王', lv: 58, hp: 8800, mp: 200, str: 345, def: 190, agi: 130, mag: 150, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'buriki_koopa', artScale: 1.3, drops: {},
+    people: { hp: [0.08, 0.38, 0.75, 1, 1.45], atk: [0.32, 0.58, 0.87, 1, 1.25], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.15, 0.7, 0.85, 1, 1.12], atk: [0.45, 0.86, 0.93, 1, 1.06] },
+    tint: { hueTo: 120, sat: 1.3, light: 1.05 },
+    resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 1, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 1 },
+    lvAdj: { hp: 0.85, k: [[80, 1.3], [100, 1.35], [120, 1.45], [140, 1.68], [160, 1.75], [180, 1.45]] },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_game_stomp' }, { w: 1, id: 'mjq_game_fire' }, { w: 2, id: 'mjq_game_pause', cond: 'notRecent:mjq_game_pause' }],
+    desc: 'からくりゲームの中から出てきた、ゲームの大魔王。ポーズボタンをおすと、みんなの動きが止まる。からくりの体は、雷に弱い。',
+  },
+  // おかんの 系統: しおさいの港の すみはきの 大イカ（渦潮イカの すがたを 大きく こい むらさきに）
+  //   しかけ … すみを ためる（前ぶれ）→ すみの大しぶき（みんなに ダメージと 守り下げ）。雷に 弱い
+  [JQ_MON.okan]: {
+    name: 'すみはきの大イカ', short: '大イカ', lv: 58, hp: 9400, mp: 200, str: 340, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12b_squid', artScale: 1.5, drops: {},
+    people: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.33, 0.72, 0.89, 1, 1.08], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 270, sat: 0.6, light: 0.7 },
+    resist: { ...BOSS_STATUS, blind: 0.1, fire: 1, ice: 0.8, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 0.8 },
+    lvAdj: { hp: 0.7, k: [[130, 1.1], [131, 1.3], [136, 1.38], [140, 1.32], [150, 1.2], [180, 1.2]] },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_okan_leg' }, { w: 1, id: 'mjq_okan_wrap' }, { w: 2, id: 'mjq_okan_ink', cond: 'notRecent:mjq_okan_ink' }],
+    desc: '港じゅうをすみだらけにした、大イカ。すみをためこむと、大しぶきで、みんなの守りを下げてくる。雷に弱い。',
+  },
+  // 気象予報士の 系統: ウィンデルの あらし雲の 大入道（かみなりぐもの すがたを 大きく 灰色に）
+  //   しかけ … 大つむじ風（みんなに 風の ダメージ ＋ 強くした 力を 吹き飛ばす）。氷が ききにくく、風に 弱い（風で 雲を 散らす）
+  [JQ_MON.kishou]: {
+    name: '嵐雲の大入道', short: '大入道', lv: 58, hp: 8800, mp: 400, str: 290, def: 180, agi: 130, mag: 240, exp: 9000, gold: 3000,
+    race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'thunder_puff', artScale: 1.6, drops: {},
+    peopleDmg: true,
+    people: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.24, 0.7, 0.91, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 220, sat: 0.4, light: 0.75 },
+    resist: { ...BOSS_STATUS, fire: 1, ice: 0.6, wind: 1.5, bolt: 0.5, blast: 1, light: 1.1, dark: 1 },
+    lvAdj: { hp: 0.7, k: [[141, 0.86], [150, 0.8], [180, 0.8]] },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_kishou_bolt' }, { w: 1, id: 'mjq_kishou_rain' }, { w: 2, id: 'mjq_kishou_gust', cond: 'notRecent:mjq_kishou_gust' }],
+    desc: '都の空に居座って、天気をめちゃくちゃにした、嵐雲の大入道。大つむじ風で、強くした力を吹き飛ばす。風で、雲を散らせる。',
   },
 };
 

@@ -1,8 +1,8 @@
 // 魔物預かり所の 一覧の ならびかえ・さがす・ページ（H 係。docs/plan-job-quests-v2.md の 3。預かりは 200ぴきまで）
 //   画面は client/ui/storage.js。えらんだ ならびは この 機械に のこす（client/prefs.js の storageSortPref）
 //   list … [{ key, name, species, level, … }]（world/storage.js の storageInfo の stored・roster。もとの じゅんが 預けた じゅん）
-import { MONSTERS } from './data/monsters.js?v=ef8d300b704d';
-import { RACE_NAMES, rankIdx } from './data/companions.js?v=ef8d300b704d';
+import { MONSTERS } from './data/monsters.js?v=979fc85421d7';
+import { RACE_NAMES, rankIdx } from './data/companions.js?v=979fc85421d7';
 
 export const STORAGE_PAGE = 20;
 export const STORAGE_SORTS = [

@@ -1,18 +1,18 @@
 // ふしぎなかじ屋（作る・きたえる・効果の わく・分解）の そうさ
 //   第117回 G1班: 錬金がまを なくした（かまを もらう・レシピを 教わる は ない）。限界突破は 新しくは できない。
 //                 +3・+5 まで 鍛えると 効果の わくが 開き、素材で 効果を つける（action 'fx'。data/forge-fx.js）
-import { ITEMS } from '../data/items.js?v=ef8d300b704d';
-import { FORGES } from '../data/facilities.js?v=ef8d300b704d';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=ef8d300b704d';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=ef8d300b704d';
-import { partyOf } from './party.js?v=ef8d300b704d';
-import { BAG_STACK } from './bank.js?v=ef8d300b704d';
+import { ITEMS } from '../data/items.js?v=979fc85421d7';
+import { FORGES } from '../data/facilities.js?v=979fc85421d7';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=979fc85421d7';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=979fc85421d7';
+import { partyOf } from './party.js?v=979fc85421d7';
+import { BAG_STACK } from './bank.js?v=979fc85421d7';
 // 第117回 G1班: 効果の わく（data/forge-fx.js）
-import { GEAR_FX, fxText, baseOf } from '../data/gear-fx.js?v=ef8d300b704d';
-import { fxSlotBlock, fxSlotCost, fxOfMat, fxSlotV, setFxSlot, FX_SLOT_PLUS } from '../data/forge-fx.js?v=ef8d300b704d';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=ef8d300b704d';
+import { GEAR_FX, fxText, baseOf } from '../data/gear-fx.js?v=979fc85421d7';
+import { fxSlotBlock, fxSlotCost, fxOfMat, fxSlotV, setFxSlot, FX_SLOT_PLUS } from '../data/forge-fx.js?v=979fc85421d7';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=979fc85421d7';
 // 第88回: 生まれ変わりの 条件（shared/gear-r88.js）
-import { rebirthNeedLack } from '../gear-r88.js?v=ef8d300b704d';
+import { rebirthNeedLack } from '../gear-r88.js?v=979fc85421d7';
 
 export function forgeInfo(world, s, place) {
   const f = FORGES[place] || FORGES.town;

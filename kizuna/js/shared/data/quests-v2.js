@@ -11,20 +11,20 @@
 //           q<id>b … 集めた 物の しるし（1・2・4 の 足し算）
 //           手配の 魔物の 強さの 段（H 係）… q<id>k 受けて いる 段・q<id>c クリアした 段の 数・q<id>p まだ わたせて いない 仲間（data/qv-tiers.js）
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ。world/scripts.js の owner）
-import { jobLine, jobLineNames } from './fq-common.js?v=ef8d300b704d';
-import { MONSTERS } from './monsters.js?v=ef8d300b704d';
-import { QV_ITEM } from './qv-items.js?v=ef8d300b704d';
-import { QV_MON } from './qv-monsters.js?v=ef8d300b704d';
+import { jobLine, jobLineNames } from './fq-common.js?v=979fc85421d7';
+import { MONSTERS } from './monsters.js?v=979fc85421d7';
+import { QV_ITEM } from './qv-items.js?v=979fc85421d7';
+import { QV_MON } from './qv-monsters.js?v=979fc85421d7';
 // 手配の 魔物の 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）
-import { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js?v=ef8d300b704d';
+import { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js?v=979fc85421d7';
 
 export { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc };
 // 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
-import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=ef8d300b704d';
+import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=979fc85421d7';
 // 第4部 第2章 第3幕「風の国」の 先回りクエスト「金のくつ」（第126回 A班。うわさ・見つける 所・地図の しるしは story-c13c.js）
-import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flags.js?v=ef8d300b704d';
+import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flags.js?v=979fc85421d7';
 // 第4部 第2章 第4幕「四つの王の約束」の 出会いクエスト（第127回 A班。幕が 開いて 場面 0 を 見た あと … c13d_start）
-import { C13D } from '../maps/c13d-flags.js?v=ef8d300b704d';
+import { C13D } from '../maps/c13d-flags.js?v=979fc85421d7';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;

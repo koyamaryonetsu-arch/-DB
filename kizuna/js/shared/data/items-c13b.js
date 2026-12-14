@@ -14,8 +14,8 @@
 //   新しい 素材 1つ: 伯爵の黒いマント地（c13b_cape。鍛冶屋の 効果の わく … 武器 HPを すいとる ／ 防具 闇に強い。1こ で 入れられる・値 +1）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c13b_
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from './items-c13a.js?v=ef8d300b704d';
-import { C13B_DAWN_B } from '../maps/c13b-flags.js?v=ef8d300b704d';
+import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from './items-c13a.js?v=979fc85421d7';
+import { C13B_DAWN_B } from '../maps/c13b-flags.js?v=979fc85421d7';
 
 // ───── 灯りの都 ランプールの 店（ランク 17 の まま。水の都・ハーベスタと 同じ ならび）─────
 export const C13B_TOWN_ARMS = [...C13A_TOWN_ARMS];
