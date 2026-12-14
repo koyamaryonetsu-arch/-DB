@@ -76,13 +76,14 @@
     'survey_adjusting',   // 調査日調整中（客先にも「調整中」と出す）
     'hold_flag', 'case_no',   // 保留の印（社内メモから DB が決める）・通し番号（2026-12-09）
     'date_history',   // 前の回の調査日・見積り・作業日（再調査・再提出・再作業。2026-12-11）
+    'order_date', 'estimate_rough',   // 受注日・概算（2026-12-14）
     'origin', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
     'urgent', 'other_vendor', 'other_amount', 'other_rate'   // 🚩 緊急・他社案件（保守会社名・金額・利率）は TOHO にも見せる（2026-11-19）
   ].join(',');
   const STATUS_FILTER_OPTIONS_RYO  = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済'];
   const STATUS_FILTER_OPTIONS_TOHO = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済']; // values unchanged; labels swap
   // ステータス絞り込みの並び順（列フィルタで status を出す時の順序）
-  const STATUS_FILTER_ORDER = ['受付','調査日調整中','仕様検討中','見積り中','見積り提出済','日程調整中','作業中','対応済み','観察','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
+  const STATUS_FILTER_ORDER = ['受付','調査日調整中','仕様検討中','見積り中','見積り提出済','受注','日程調整中','作業日確定','作業中','対応済み','観察','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
   // ログイン時に既定で非表示にするステータス（ステータス列のチェックボックスから外れた状態にする）。
   // 「全件表示」ボタンで一時的に全部見せられる。
   // トップ画で最初は隠す状態（「表示する状態 ▾」で1つずつ表示/非表示を切り替えられる）
@@ -370,6 +371,7 @@
     estimateName:   { type: 'text' },
     estimateAmount: { type: 'number' },
     quoteDate:      { type: 'date' },
+    orderDate:      { type: 'date' },   // 受注日（2026-12-14）
     workStartDate:  { type: 'date' },
     workEndDate:    { type: 'date' },
     invoiceDate:    { type: 'date' },
@@ -416,7 +418,8 @@
   // cases.schedule_adjusting 列がDBに存在するか（日程調整中フラグ・同上）
   let scheduleAdjustSupported = false;
   let initialReportSupported = false;
-  let dateHistorySupported = false;   // 前の回の日付の列（SETUP_DATE_ROUNDS.sql。2026-12-11）   // 初動報告・期日免除・調査日調整中の列（SETUP_INITIAL_REPORT.sql）
+  let dateHistorySupported = false;
+  let orderSupported = false;   // 受注日・概算の列（SETUP_ORDER.sql。2026-12-14）   // 前の回の日付の列（SETUP_DATE_ROUNDS.sql。2026-12-11）   // 初動報告・期日免除・調査日調整中の列（SETUP_INITIAL_REPORT.sql）
   function scheduleAdjustAvailable() { return store.mode === 'local' || scheduleAdjustSupported; }
   // cases.payment_confirmed 列がDBに存在するか（入金 予定/確認・同上）
   let paymentConfirmedSupported = false;
@@ -463,6 +466,7 @@
     if (statusOverrideSupported) row.status_override = c.statusOverride ? c.statusOverride : null;
     if (tasksSupported) row.tasks = Array.isArray(c.tasks) ? c.tasks : [];
     if (scheduleAdjustSupported) row.schedule_adjusting = !!c.scheduleAdjusting;
+    if (orderSupported) { row.order_date = c.orderDate || null; row.order_asked_at = c.orderAskedAt || null; row.estimate_rough = !!c.estimateRough; }
     if (dateHistorySupported) row.date_history = (c.dateHistory && typeof c.dateHistory === 'object') ? c.dateHistory : {};
     if (initialReportSupported && isPrivileged(currentUser)) {
       // origin は DB が登録の時に決める（ここでは送らない）
@@ -535,6 +539,8 @@
       c.tasks = [];
     }
     c.caseNo = r.case_no || '';   // 通し番号（会社ごと・受付日の順。DB が登録の時に付ける。2026-12-09）
+    if (Object.prototype.hasOwnProperty.call(r, 'order_date')) { orderSupported = true; c.orderDate = r.order_date || ''; c.orderAskedAt = r.order_asked_at || ''; c.estimateRough = !!r.estimate_rough; }
+    else { c.orderDate = c.orderDate || ''; c.orderAskedAt = c.orderAskedAt || ''; c.estimateRough = !!c.estimateRough; }
     if (Object.prototype.hasOwnProperty.call(r, 'date_history')) { dateHistorySupported = true; c.dateHistory = (r.date_history && typeof r.date_history === 'object') ? r.date_history : {}; }
     // 初動報告・期日免除・調査日調整中（SETUP_INITIAL_REPORT.sql）
     if (Object.prototype.hasOwnProperty.call(r, 'initial_report_at')) {
@@ -1765,10 +1771,10 @@
   function isPrivileged(user) { if (meetingActive(user)) return false; return realPrivileged(user); }
   // 打合せモード（菱熱のアカウント）では「内容」も書ける（2026-11-25）。客先のアカウントは今まで通り見るだけ
   // 2026-12-09 小山さん: 打合せモードでも、客先に見える項目は菱熱と同じように直せる（社内用メモ・配分・タスクは出さない・消さない。通知メールは送らない）
-  const MEETING_FIELDS = new Set(['receivedDate', 'tcPerson', 'rPerson', 'category', 'title', 'content', 'customerMemo', 'surveyDate', 'certNumber', 'estimateName', 'estimateAmount', 'quoteDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate']);
-  const MEETING_FORM_IDS = new Set([...MEETING_FIELDS, 'caseTitle', 'surveyTime', 'workStartTime', 'workEndTime', 'statusOverrideSel', 'paymentConfirmed']);
+  const MEETING_FIELDS = new Set(['receivedDate', 'tcPerson', 'rPerson', 'category', 'title', 'content', 'customerMemo', 'surveyDate', 'certNumber', 'estimateName', 'estimateAmount', 'quoteDate', 'orderDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate']);
+  const MEETING_FORM_IDS = new Set([...MEETING_FIELDS, 'estimateRough', 'caseTitle', 'surveyTime', 'workStartTime', 'workEndTime', 'statusOverrideSel', 'paymentConfirmed']);
   const MEETING_COLS = ['received_date', 'tc_person', 'r_person', 'category', 'title', 'content', 'customer_memo', 'survey_date', 'survey_time', 'cert_number', 'estimate_name', 'estimate_amount', 'quote_date',
-    'work_start_date', 'work_start_time', 'work_end_date', 'work_end_time', 'invoice_date', 'payment_date', 'payment_confirmed', 'status_override', 'schedule_adjusting', 'date_history'];
+    'work_start_date', 'work_start_time', 'work_end_date', 'work_end_time', 'invoice_date', 'payment_date', 'payment_confirmed', 'status_override', 'schedule_adjusting', 'date_history', 'order_date', 'estimate_rough'];
   function meetingContentOk(field) { return meetingActive(currentUser) && MEETING_FIELDS.has(field); }
   // 打合せモードでは、選んだ会社の案件だけを残し、社内情報は消しておく（念のため。保存では送らない）
   function meetingScrub(list) {
@@ -1889,13 +1895,18 @@
     if (e.invoiceDate)  return '請求済';
     // 見積り0円（無償対応）で作業開始日・終了日が入っていれば「完了」
     if (isZeroAmount(c) && e.workStartDate && e.workEndDate) return '完了';
-    if (e.workEndDate)  return '対応済み';
+    // 対応済み: 作業完了日を過ぎたら（その日までは作業中・作業日確定。2026-12-14）
+    if (e.workEndDate && today > e.workEndDate) return '対応済み';
     if (e.workStartDate && e.workStartDate <= today) return '作業中';
     // 「保留」と書いてあっても、作業・請求・入金まで進んだら、そちらを出す（2026-12-11 先の工程の日付が入ったら自動の判定に戻る）
     if (hasHoldKeyword(c.memo) || hasHoldKeyword(c.content) || (!isPrivileged(currentUser) && c.holdFlag)) return '保留';
-    if (c.scheduleAdjusting) return '日程調整中'; // 作業開始日に0（自動）
-    // 見積り提出済は、見積り提出日と見積り金額の両方が入ってから（2026-12-09 金額が空で提出済になっていた）
-    if (e.quoteDate && e.quoteDate <= today && hasEstimateAmount(c)) return '見積り提出済';
+    if (c.scheduleAdjusting) return '日程調整中'; // 作業開始日に「調整中」（0）
+    // 作業日確定: 作業開始日（か完了日）が先の日付で決まっている（2026-12-14）
+    if (e.workStartDate || e.workEndDate) return '作業日確定';
+    // 受注: 受注日が入った（ここから作業日を決める期日を数える。2026-12-14）
+    if (e.orderDate) return '受注';
+    // 見積り提出済: 見積り提出日か見積り金額のどちらかが入ったら（足りない方はステータスの下に出す。2026-12-14 小山さん）
+    if ((e.quoteDate && e.quoteDate <= today) || hasEstimateAmount(c)) return '見積り提出済';
     // 仕様検討中（見積りを出す前）: 内容に「仕様検討中」と書いてある時（2026-12-09）。見積りの期日は数えない
     if (/仕様検討中/.test(String(c.content || ''))) return '仕様検討中';
     if (c.surveyDate && c.surveyDate <= today)       return '見積り中';
@@ -1914,7 +1925,7 @@
     const sAt = roundAt(c, 'survey'), wAt = roundAt(c, 'work');
     const after = (d, at) => (d && (!at || d >= at)) ? d : '';
     const wCut = sAt > wAt ? sAt : wAt;
-    return { quoteDate: after(c.quoteDate, sAt), workStartDate: after(c.workStartDate, sAt), workEndDate: after(c.workEndDate, sAt),
+    return { quoteDate: after(c.quoteDate, sAt), orderDate: after(c.orderDate, sAt), workStartDate: after(c.workStartDate, sAt), workEndDate: after(c.workEndDate, sAt),
       invoiceDate: after(c.invoiceDate, wCut), paymentDate: after(c.paymentDate, wCut) };
   }
   function hasEstimateAmount(c) { return c.estimateAmount !== '' && c.estimateAmount != null && !isNaN(Number(c.estimateAmount)); }
@@ -1943,7 +1954,7 @@
   }
   function clearStage(c, stage) {
     if (stage === 'survey') { c.surveyDate = ''; c.surveyTime = ''; if (initialReportSupported) c.surveyAdjusting = true; }
-    else if (stage === 'quote') { c.quoteDate = ''; }   // 金額・見積り名は残す（新しい見積りで書き直す）
+    else if (stage === 'quote') { c.quoteDate = ''; c.estimateAmount = ''; c.estimateRough = false; }   // 前の回の金額は②で見られる。金額だけでも提出済になるので空ける（2026-12-14）
     else { c.workStartDate = ''; c.workStartTime = ''; c.workEndDate = ''; c.workEndTime = ''; if (scheduleAdjustAvailable()) c.scheduleAdjusting = true; }
   }
   const STAGE_NAME = { survey: '調査', quote: '見積り', work: '作業' };
@@ -1962,9 +1973,9 @@
       if (!ent) { K.say('まだ' + STAGE_NAME[stage] + 'の日付が入っていないので、前の回として残すものがありません'); return; }
       modalRoundPending[stage].push(ent);
       // 再調査の時は、出していた見積り（提出日・金額）も前の回として残す（見積りも出し直しになるため）
-      if (stage === 'survey' && v.quoteDate) { modalRoundPending.quote.push(redoEntry(v, 'quote')); $('quoteDate').value = ''; }
+      if (stage === 'survey' && (v.quoteDate || v.estimateAmount)) { modalRoundPending.quote.push(redoEntry(v, 'quote')); $('quoteDate').value = ''; $('estimateAmount').value = ''; }
       if (stage === 'survey') { $('surveyDate').value = '調整中'; $('surveyTime').value = ''; }
-      else if (stage === 'quote') { $('quoteDate').value = ''; }
+      else if (stage === 'quote') { $('quoteDate').value = ''; $('estimateAmount').value = ''; if ($('estimateRough')) $('estimateRough').checked = false; }
       else { $('workStartDate').value = '調整中'; $('workEndDate').value = ''; $('workStartTime').value = ''; $('workEndTime').value = ''; }
       renderRoundHist(c);
       const n = roundOf(c, stage) + modalRoundPending[stage].length;
@@ -1980,7 +1991,7 @@
     const before = Object.assign({}, c);
     c.dateHistory = JSON.parse(JSON.stringify(c.dateHistory || {}));
     c.dateHistory[stage] = roundHist(c, stage).concat([ent]);
-    if (stage === 'survey' && c.quoteDate) { c.dateHistory.quote = roundHist(c, 'quote').concat([redoEntry(c, 'quote')]); clearStage(c, 'quote'); }   // 再調査の時は、出していた見積りも前の回に
+    if (stage === 'survey' && (c.quoteDate || hasEstimateAmount(c))) { c.dateHistory.quote = roundHist(c, 'quote').concat([redoEntry(c, 'quote')]); clearStage(c, 'quote'); }   // 再調査の時は、出していた見積りも前の回に
     clearStage(c, stage);
     autoClearOverride(c, before);
     if (stage === 'quote' && c.statusOverride && c.statusOverride !== '取り下げ' && c.statusOverride !== '失注') c.statusOverride = '';
@@ -2036,11 +2047,24 @@
     return `${html}${html ? ' ' : ''}<span class="rd-n">${circ(h.length + 1)}</span><span class="rd-past">${past}</span>`;
   }
   // ステータスの表示に回数を付ける（2回目から。調査日調整中②・見積り提出済②・日程調整中② など）
-  const ROUND_STAGE = { '調査日調整中': 'survey', '見積り中': 'survey', '見積り提出済': 'quote', '日程調整中': 'work', '作業中': 'work', '対応済み': 'work' };
+  const ROUND_STAGE = { '調査日調整中': 'survey', '見積り中': 'survey', '見積り提出済': 'quote', '日程調整中': 'work', '作業日確定': 'work', '作業中': 'work', '対応済み': 'work' };
   function statusLabelOf(c, st) {
     st = st || statusOf(c);
     const k = ROUND_STAGE[st], n = k ? roundOf(c, k) : 1;
     return statusDisplayLabel(st) + (n >= 2 ? circ(n) : '');
+  }
+  // ステータスの下の注意書き: 見積りで足りない方（金額なし・提出日なし）と概算（2026-12-14）。菱熱の画面だけ
+  const QUOTE_NOTE_STATUSES = new Set(['見積り提出済', '受注', '日程調整中', '作業日確定', '作業中']);
+  function isRough(c) { return !!c.estimateRough || /概算/.test(String(c.estimateName || '')); }
+  function quoteNoteHtml(c, st) {
+    if (!isPrivileged(currentUser)) return '';
+    const out = [];
+    if (QUOTE_NOTE_STATUSES.has(st)) {
+      if (!hasEstimateAmount(c)) out.push('<span class="q-note" title="見積り提出日は入っていますが、見積り金額が空です">金額なし</span>');
+      if (!c.quoteDate) out.push('<span class="q-note" title="見積り金額は入っていますが、見積り提出日が空です">提出日なし</span>');
+    }
+    if (hasEstimateAmount(c) && isRough(c)) out.push('<span class="q-note q-rough" title="見積り金額は概算です">概算</span>');
+    return out.length ? `<span class="q-notes">${out.join('')}</span>` : '';
   }
   function statusDisplayLabel(code) {
     const map = isPrivileged(currentUser) ? ROLE_STATUS.ryo : ROLE_STATUS.toho;
@@ -2174,7 +2198,7 @@
   const DELAY_CATEGORIES = new Set(['不具合', '保守', '点検']);
   const DUE_DAYS = 3;   // 平日3日（土日祝は数えない）
   // 手で選んだステータスは、日付が新しく入ったら自動に戻す（取り下げ・失注は戻さない。DB のしくみ cases_auto_status と同じ決まり）
-  const AUTO_STATUS_DATES = ['surveyDate', 'quoteDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate'];
+  const AUTO_STATUS_DATES = ['surveyDate', 'quoteDate', 'orderDate', 'workStartDate', 'workEndDate', 'invoiceDate', 'paymentDate'];
   // 手で調査日・作業開始日を入れた・変えた時: 保存のあと「作業申請書を作りますか？」（作る／申請不要／あとで）。菱熱だけ
   function waAfterDates(c, prev) {
     if (!realPrivileged(currentUser) || store.mode !== 'supabase' || !caseMailSupported) return;
@@ -2350,10 +2374,12 @@
   // 作業日が未定のまま遅れ（日程調整中になってから平日6日を過ぎても作業開始日が決まっていない。LINE の「今日が期日」と同じ数え方。2026-12-08）
   const WORK_DUE_DAYS = 6;
   function workLateDays(c) {
-    if (!c || !isPrivileged(currentUser) || !c.scheduleAdjustingAt || c.workStartDate) return 0;
+    if (!c || !isPrivileged(currentUser) || c.workStartDate) return 0;
     if (!DELAY_CATEGORIES.has(c.category) || /繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' '))) return 0;
-    if (statusOf(c) !== '日程調整中') return 0;
-    const base = jstDateOfIso(c.scheduleAdjustingAt);
+    const st = statusOf(c);
+    if (st !== '日程調整中' && st !== '受注') return 0;
+    // 受注日から数える（受注日が無い時は、日程調整中になった日から。2026-12-14）
+    const base = effDates(c).orderDate || (c.scheduleAdjustingAt ? jstDateOfIso(c.scheduleAdjustingAt) : '');
     const n = base ? businessDaysBetween(base, todayStr()) : 0;
     return n > WORK_DUE_DAYS ? n : 0;
   }
@@ -2393,7 +2419,7 @@
   // ---------- sort ----------
   // ステータスの工程順（小さいほど早い段階）。保留は最後尾扱い
   const STATUS_SORT_ORDER = {
-    '受付': 1, '調査日調整中': 1.5, '見積り中': 2, '見積り提出済': 3, '日程調整中': 3.2, '客先対応中': 3.5, '他社対応': 3.6, '作業中': 4,
+    '受付': 1, '調査日調整中': 1.5, '仕様検討中': 1.8, '見積り中': 2, '見積り提出済': 3, '受注': 3.1, '日程調整中': 3.2, '作業日確定': 3.3, '客先対応中': 3.5, '他社対応': 3.6, '作業中': 4,
     '対応済み': 5, '観察': 5.5, '完了': 6, '請求済': 7, '入金済': 8, '取り下げ': 9, '失注': 10, '保留': 99
   };
   function getSortValue(c, field) {
@@ -2685,9 +2711,43 @@
   // ===== ⑤ 状態ごとの件数ボタン（押すとその状態だけ・もう一度押すと戻る）＋注意ボタン =====
   // 注意ボタンでの絞り込み: '' = なし / 'row-red' = 見積り遅れ / 'row-yellow' = 初動報告まだ / 'row-orange' = 調査日未定（行の色と同じ意味）
   let attentionFilter = '';
-  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '仕様検討中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '仕様検討中', '見積り中', '見積り提出済', '受注', '日程調整中', '作業日確定', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
   // 色の凡例（トップ・菱熱だけ）: 行の色と、ステータスの色。「たたむ」で小さくできる（ブラウザごとに覚える）
   const LEGEND_KEY = 'colorLegendOpenV1';
+  // 凡例に出す「このステータスになる条件」（2026-12-14。マウスを合わせると出る・スマホはタップ）
+  const STATUS_RULES = {
+    '受付': '案件を登録したところ（まだ調査日などが入っていない）',
+    '調査日調整中': '調査日の欄に「調整中」を入れた時（初動報告で C工事 を選んだ時も）',
+    '仕様検討中': '見積りを出す前で、内容に「仕様検討中」と書いてある時（遅れの色は付けない）',
+    '見積り中': '調査日が来た（今日か過去）。見積り提出日も金額もまだ',
+    '見積り提出済': '見積り提出日か見積り金額のどちらかが入った時（足りない方は下に「金額なし」「提出日なし」と出る）',
+    '受注': '受注日が入った時（メールで注文・依頼が来た時や「受注きた？」で選んだ時も）。ここから作業日を決める期日（平日6日）を数える',
+    '日程調整中': '作業開始日の欄に「調整中」を入れた時',
+    '作業日確定': '作業開始日（か作業完了日）が先の日付で入った時',
+    '客先対応中': '手で選ぶ（初動報告で A・B 工事を選んだ時も）。客先の答え待ち',
+    '他社対応': '手で選ぶ（初動報告で「他社案件」を選んだ時も）',
+    '作業中': '作業開始日が来た（今日か過去）。作業完了日はまだ過ぎていない',
+    '対応済み': '作業完了日を過ぎた時（請求書発行日・入金日がまだ）',
+    '観察': '手で選ぶ（経過観察）。遅れの色は付けない',
+    '請求済': '請求書発行日が入った時',
+    '入金済': '入金日が入って、確認済みの時',
+    '完了': '作業完了日の月の翌月末を過ぎた時（請求・入金に関係なく）。見積り金額が0円で作業開始日・完了日が入った時も',
+    '保留': '社内用メモか内容に「保留」と書いてある時（作業・請求・入金まで進んだら、そちらが出る）。手で選ぶことも',
+    '取り下げ': '手で選ぶ（初動報告の「案件ではない」も）。日付が入っても自動に戻らない',
+    '失注': '手で選ぶ（受注できなかった）。日付が入っても自動に戻らない'
+  };
+  const COLOR_RULES = {
+    'cl-red': '調査日の翌日から平日3日を過ぎても、見積りが出ていない（見積り中のまま）',
+    'cl-yellow': 'TOHO の自動登録の案件で、初動報告がまだ',
+    'cl-orange': '受付・調査日調整中のまま、初動報告（無ければ受付）の翌日から平日3日を過ぎても調査日が決まっていない',
+    'cl-blue': '見積り提出済（発注待ち）'
+  };
+  // スマホ（タップ）: 凡例を押すと条件を出す
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest('.cl-rule'); if (!r || !r.dataset.rule) return;
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) return;   // マウスがある時は title で出る
+    window.KARTE.say(`「${r.dataset.rulename}」になる条件\n${r.dataset.rule}`);
+  });
   function renderColorLegend() {
     const box = $('colorLegend'); if (!box) return;
     if (!isPrivileged(currentUser)) {
@@ -2701,10 +2761,11 @@
     let open = true; try { const v = localStorage.getItem(LEGEND_KEY); open = v == null ? !isMobile() : v !== '0'; } catch (e) {}   // スマホは最初たたむ
     if (!open) { box.innerHTML = '<button type="button" class="cl-toggle" data-cltoggle="1" title="行の色・ステータスの色の意味を出します">🎨 色の凡例 ▸</button>'; return; }
     const rows = [['cl-red', '見積り遅れ'], ['cl-yellow', '初動報告まだ'], ['cl-orange', '調査日未定'], ['cl-blue', '見積り提出済']];
-    const sts = ['受付', '調査日調整中', '見積り中', '見積り提出済', '日程調整中', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
-    box.innerHTML = `<span class="cl-h">行の色</span>${rows.map(([c, t]) => `<span class="cl-item"><span class="swatch ${c}"></span>${t}</span>`).join('')}
+    const sts = ['受付', '調査日調整中', '仕様検討中', '見積り中', '見積り提出済', '受注', '日程調整中', '作業日確定', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+    const tip = (t) => escapeHtml(t || '');
+    box.innerHTML = `<span class="cl-h">行の色</span>${rows.map(([c, t]) => `<span class="cl-item cl-rule" tabindex="0" title="${tip(COLOR_RULES[c])}" data-rule="${tip(COLOR_RULES[c])}" data-rulename="${tip(t)}"><span class="swatch ${c}"></span>${t}</span>`).join('')}
       <span class="cl-item"><span class="cl-blink">内容</span>見積り中（赤く点滅）</span>
-      <span class="cl-sep"></span><span class="cl-h">ステータス</span>${sts.map((st) => `<span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusDisplayLabel(st))}</span>`).join('')}
+      <span class="cl-sep"></span><span class="cl-h">ステータス</span>${sts.map((st) => `<span class="status-badge status-${escapeHtml(st)} cl-rule" tabindex="0" title="${tip(STATUS_RULES[st])}" data-rule="${tip(STATUS_RULES[st])}" data-rulename="${tip(statusDisplayLabel(st))}">${escapeHtml(statusDisplayLabel(st))}</span>`).join('')}
       <button type="button" class="cl-toggle" data-cltoggle="0" title="凡例をたたむ">たたむ ▴</button>`;
   }
   document.addEventListener('click', (e) => {
@@ -4051,7 +4112,7 @@
     }
     if (cls === 'row-yellow') return '<span class="late-days y" title="初動対応・区分判定の報告がまだです">初動報告まだ</span>';
     const wl = workLateDays(c);
-    if (wl) return `<span class="late-days w" title="日程調整中になってから平日${wl}日たっても作業開始日が決まっていません（期日は平日${WORK_DUE_DAYS}日）">日程調整から${wl}日</span>`;
+    if (wl) return `<span class="late-days w" title="${effDates(c).orderDate ? '受注' : '日程調整中になって'}から平日${wl}日たっても作業開始日が決まっていません（期日は平日${WORK_DUE_DAYS}日）">${effDates(c).orderDate ? '受注' : '日程調整'}から${wl}日</span>`;
     if (!cls && !c.surveyDate && DELAY_CATEGORIES.has(c.category) && ['見積り中'].indexOf(st) !== -1 && !/繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' ')))
       return '<span class="late-days ex" title="ステータスは先に進んでいますが、調査日が入っていません。調査日を入れると、見積りの期日（赤）も分かります">調査日が空</span>';
     if (cls === 'row-orange') {
@@ -4065,7 +4126,7 @@
   function buildStatusCell(c) {
     const statusCode = statusOf(c);
     const manualStatus = isStatusManual(c) && isPrivileged(currentUser);   // 白い字（手で選んだ印）は菱熱の画面だけ（2026-12-09）
-    const statusHtml = `<span class="status-badge status-${escapeHtml(statusCode)}${manualStatus ? ' manual' : ''}">${escapeHtml(statusLabelOf(c, statusCode))}</span>` + lateDaysHtml(c);
+    const statusHtml = `<span class="status-badge status-${escapeHtml(statusCode)}${manualStatus ? ' manual' : ''}">${escapeHtml(statusLabelOf(c, statusCode))}</span>` + lateDaysHtml(c) + quoteNoteHtml(c, statusCode);
     return (isPrivileged(currentUser) || meetingActive(currentUser))
       ? `<td class="col-status status-cell" data-colkey="status" data-case-id="${escapeHtml(c.id)}" data-label="ステータス"><span class="status-pick" data-action="status-edit" data-id="${escapeHtml(c.id)}" title="クリックでステータスを変更（先頭の「自動」で自動判定に戻ります）">${statusHtml}</span></td>`
       : `<td class="col-status status-cell" data-colkey="status" data-label="ステータス">${statusHtml}</td>`;
@@ -4197,6 +4258,7 @@
         <td class="col-tax" data-colkey="tax" data-label="見積り金額(税込)">${fmtAmount(taxIncludedAmount(c.estimateAmount))}</td>
         ${otherTds(c)}
         ${editableTd(c, 'quoteDate', roundCell(c, 'quote', fmtDateShort(c.quoteDate)))}
+        ${editableTd(c, 'orderDate', fmtDateShort(c.orderDate || ''))}
         ${editableTd(c, 'workStartDate', roundCell(c, 'work', c.workStartDate ? escapeHtml(fmtDateTime(c.workStartDate, c.workStartTime)) : ((c.surveyAdjusting || c.scheduleAdjusting) ? '<span class="adj">調整中</span>' : ''), 's'))}
         ${workappTd(c)}
         ${editableTd(c, 'workEndDate', roundCell(c, 'work', c.workEndDate ? escapeHtml(fmtDateTime(c.workEndDate, c.workEndTime)) : ((c.surveyAdjusting || c.scheduleAdjusting) ? '<span class="adj">調整中</span>' : ''), 'e'))}
@@ -4235,7 +4297,7 @@
   // ===== 列の並べ替え（個人設定・ドラッグ） =====
   // 標準の並び。顧客メモは「内容」のすぐ右に置く（既に個人で並べ替えている場合は
   // その設定が優先されるため、標準に戻すには「列並びリセット」を押す）
-  const DEFAULT_COLUMN_KEYS = ['edit', 'status', 'company', 'theater', 'receivedDate', 'tcPerson', 'rPerson', 'category', 'title', 'content', 'customerMemo', 'surveyDate', 'certNumber', 'estimateName', 'estimateAmount', 'tax', 'otherVendor', 'otherAmount', 'otherRate', 'otherFee', 'quoteDate', 'workStartDate', 'workapp', 'workEndDate', 'invoiceDate', 'paymentDate', 'memo', 'adviceNote'];
+  const DEFAULT_COLUMN_KEYS = ['edit', 'status', 'company', 'theater', 'receivedDate', 'tcPerson', 'rPerson', 'category', 'title', 'content', 'customerMemo', 'surveyDate', 'certNumber', 'estimateName', 'estimateAmount', 'tax', 'otherVendor', 'otherAmount', 'otherRate', 'otherFee', 'quoteDate', 'orderDate', 'workStartDate', 'workapp', 'workEndDate', 'invoiceDate', 'paymentDate', 'memo', 'adviceNote'];
   // 支払い状況モードの列（左＝案件情報／右＝支払い入力）
   const PURCHASE_COLS = [
     { field: 'company',        label: '会社' },
@@ -4452,6 +4514,7 @@
     }
     el.className = 'inline-edit' + (cfg.type === 'date' ? ' smart-date' : '');
     if (['surveyDate', 'workStartDate', 'workEndDate'].indexOf(field) !== -1) el.dataset.adj = '1';   // 欄の下に「調整中」（2026-12-11）
+    if (field === 'workEndDate' && c.workStartDate) el.dataset.sameval = fmtDateIn(c.workStartDate);   // 欄の下に「開始日と同日」（2026-12-14）
     if (realPrivileged(currentUser)) { const rl = { surveyDate: '再調査', quoteDate: '再提出', workStartDate: '再作業', workEndDate: '再作業' }[field]; if (rl) el.dataset.redo = rl; }   // 欄の下に「再調査」など
     // 日付セルは編集中は「2026/1/9（金）」で表示
     el.value = cfg.type === 'date' ? fmtDateIn(oldVal)
@@ -4711,6 +4774,9 @@
       $('estimateName').value = caseObj.estimateName || '';
       $('estimateAmount').value = formatThousands(caseObj.estimateAmount);
       setDateField('quoteDate', caseObj.quoteDate);
+      if ($('orderDate')) setDateField('orderDate', caseObj.orderDate || '');
+      if ($('estimateRough')) $('estimateRough').checked = isRough(caseObj);
+      document.querySelectorAll('.order-row, .rough-lbl').forEach((x) => x.classList.toggle('hidden', !orderSupported));
       setDateField('workStartDate', caseObj.workStartDate);
       if (!caseObj.workStartDate && caseObj.scheduleAdjusting) $('workStartDate').value = '調整中';
       $('workStartTime').value = caseObj.workStartTime || '';
@@ -6555,8 +6621,10 @@
     renderPersonTaskPanel();
     renderDatalists();
     const thead = $('casesTable').querySelector('thead');
-    thead.innerHTML = '<tr>' + TASK_COLS.map((c) =>
-      `<th class="task-th-${c.field}${c.field === 'tasks' ? ' task-col' : ''}" data-col="${c.field}" data-colkey="${c.field}">${c.label}</th>`).join('') + '</tr>';
+    // 案件の行は見出しで並べ替え（トップの一覧と同じ）。タスクの列は、各案件の中のタスクを あいうえお順・期日順（2026-12-14）
+    thead.innerHTML = '<tr>' + TASK_COLS.map((c) => c.field === 'tasks'
+      ? `<th class="task-th-tasks task-col" data-col="tasks" data-colkey="tasks">タスク <span class="tt-sort">並べ替え: <button type="button" class="mini-btn" data-ctsort="kana" title="どの案件の中のタスクも、あいうえお順（済んだタスクは下）">あいうえお順</button><button type="button" class="mini-btn" data-ctsort="due" title="どの案件の中のタスクも、期日の近い順（期日なしは後ろ・済んだタスクは下）">期日順</button></span></th>`
+      : `<th class="task-th-${c.field} sortable" data-col="${c.field}" data-colkey="${c.field}" data-sort="${c.field}">${c.label}</th>`).join('') + '</tr>';
     addResizers(thead);
     const tbody = $('casesBody');
     tbody.innerHTML = '';
@@ -8147,6 +8215,7 @@
     }
     maybeOpenCaseFromUrl();
     maybeOpenLateFromUrl();
+    setTimeout(maybeAskOrders, 2500);   // 「受注きた？」（2026-12-14）
     refreshPendingBadge(); // 劇場情報 自動更新の未確認件数バッジ（菱熱のみ）
     refreshIntakeBadge();  // 登録確認（新規か更新か）の件数バッジ（菱熱のみ）
     maybeOpenIntakeFromUrl();
@@ -8161,6 +8230,53 @@
       const qs = params.toString();
       window.history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } catch (e) { /* noop */ }
+  }
+  // ===== 「受注きた？」（2026-12-14 小山さん） =====
+  //  見積り提出済のまま受注日が無く、見積り金額が100万円以下（空も）・見積り提出日から7日たった案件を、菱熱の人がアプリを開いた時に一覧で聞く（1日1回）
+  //  選んだ案件: 受注した → 受注日＝今日 ／ 失注・観察・保留・取り下げ → そのステータス。選ばなかった案件は1週間後にまた聞く
+  const ORDER_ASK_MAX = 1000000, ORDER_ASK_DAYS = 7;
+  const ORDER_CHOICES = [['', '（まだ）'], ['order', '受注した'], ['失注', '失注'], ['観察', '経過観察'], ['保留', '保留'], ['取り下げ', '取り下げ']];
+  function orderAskCases() {
+    const today = todayStr();
+    return cases.filter((c) => statusOf(c) === '見積り提出済' && !c.orderDate && c.quoteDate
+      && (!hasEstimateAmount(c) || Number(c.estimateAmount) <= ORDER_ASK_MAX)
+      && (daysBetween(c.quoteDate, today) || 0) >= ORDER_ASK_DAYS
+      && (!c.orderAskedAt || (daysBetween(c.orderAskedAt, today) || 0) >= ORDER_ASK_DAYS))
+      .sort((a, b) => String(a.quoteDate).localeCompare(String(b.quoteDate)));
+  }
+  async function maybeAskOrders(force) {
+    if (!orderSupported || !realPrivileged(currentUser) || meetingActive(currentUser) || store.mode !== 'supabase') return;
+    const key = 'orderAskV1_' + String(currentUser.email || '');
+    if (!force) { try { if (localStorage.getItem(key) === todayStr()) return; } catch (e) {} }
+    if (document.querySelector('.kt-overlay, .kt-ask-ov') || !$('modal').classList.contains('hidden')) { if (!force) setTimeout(maybeAskOrders, 5000); return; }
+    const list = orderAskCases(); if (!list.length) return;
+    try { localStorage.setItem(key, todayStr()); } catch (e) {}
+    const ov = document.createElement('div'); ov.className = 'kt-overlay'; ov.id = 'orderAskDlg';
+    ov.innerHTML = `<div class="kt-dialog kt-dialog-wide"><div class="kt-dlg-head">📝 受注きた？（見積りを出して ${ORDER_ASK_DAYS}日以上・100万円以下）<button type="button" class="close-btn" data-oax>×</button></div>
+      <div class="kt-dlg-body"><p class="ms-note">受注した案件は「受注した」を選ぶと、受注日（今日）が入り「受注」になります。断られた・様子見などは、そのステータスを選べます。選ばなかった案件は、1週間後にまた聞きます。</p>
+        <div class="np-wrap"><table class="ms-table oa-table"><thead><tr><th>どうなった？</th><th>会社</th><th>劇場</th><th>案件名</th><th>見積り金額</th><th>提出日</th><th>R担当</th></tr></thead><tbody>
+        ${list.map((c) => `<tr><td><select data-oa="${escapeHtml(c.id)}">${ORDER_CHOICES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></td>
+          <td>${escapeHtml(companyAbbr(c.company) || c.company || '')}</td><td>${escapeHtml(shortTheaterName(c.theater) || '')}</td><td>${escapeHtml(c.title || c.estimateName || String(c.content || '').slice(0, 30))}</td>
+          <td>${hasEstimateAmount(c) ? fmtAmount(c.estimateAmount) : '<span class="q-note">金額なし</span>'}</td><td>${escapeHtml(fmtDateShort(c.quoteDate))}</td><td>${escapeHtml(c.rPerson || '')}</td></tr>`).join('')}
+        </tbody></table></div></div>
+      <div class="kt-dlg-foot"><button type="button" data-oax>あとで（明日また聞く）</button><button type="button" class="primary" data-oaok>決める</button></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', async (e) => {
+      if (e.target.closest('[data-oax]')) { ov.remove(); return; }
+      if (!e.target.closest('[data-oaok]')) return;
+      const today = todayStr(); let nOrder = 0, nSt = 0, nLater = 0;
+      for (const sel of ov.querySelectorAll('[data-oa]')) {
+        const c = cases.find((x) => String(x.id) === sel.dataset.oa); if (!c) continue;
+        const before = Object.assign({}, c);
+        if (sel.value === 'order') { c.orderDate = today; c.statusOverride = ''; autoClearOverride(c, before); nOrder++; }
+        else if (sel.value) { c.statusOverride = sel.value; nSt++; }
+        else { c.orderAskedAt = today; nLater++; }
+        c.updatedAt = new Date().toISOString();
+        persistCase(c);
+      }
+      ov.remove(); render();
+      showToastLite(`受注 ${nOrder} 件・ステータスを変えた ${nSt} 件・1週間後にまた聞く ${nLater} 件`);
+    });
   }
   // LINE の「もう遅れている案件」の「?late=1」付きURLで開いた時、全社・全担当で「⏰ 遅れ」に絞った一覧を出す（保存している絞り込みは変えない。2026-12-08）
   function maybeOpenLateFromUrl() {
@@ -8936,6 +9052,22 @@
     tasks.splice(Number(d.dataset.taskdel), 1);
     persistTaskModal(); renderTaskModalList();
   });
+  // 案件の中のタスクの並べ替え（タスク管理に出ている案件ぜんぶ。2026-12-14）
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ctsort]'); if (!b || !taskMode) return;
+    e.stopPropagation();
+    const changed = [];
+    getFilteredCases().forEach((c) => {
+      const tasks = caseTasks(c); if (!Array.isArray(tasks) || tasks.length < 2) return;
+      const before = tasks.map((t) => t.text + '|' + (t.due || '') + '|' + !!t.done).join('\n');
+      if (b.dataset.ctsort === 'due') sortTasksByDue(tasks); else sortTasksByText(tasks);
+      TASK_FREEZE.delete(tasks);
+      if (tasks.map((t) => t.text + '|' + (t.due || '') + '|' + !!t.done).join('\n') !== before) { c.updatedAt = new Date().toISOString(); changed.push(c); }
+    });
+    if (changed.length) persistCases(changed);
+    renderTaskTable();
+    showToastLite(`案件のタスクを${b.dataset.ctsort === 'due' ? '期日順' : ' あいうえお順'}にしました（${changed.length} 件の案件）`);
+  }, true);
   // 個人タスクの並べ替え（表示している人ごとに並べ直して保存。そのあと手でつかんで動かすこともできる）
   $('personTaskPanel').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-ptpsort]'); if (!b) return;
@@ -9040,6 +9172,7 @@
       receivedDate: '受付日',
       surveyDate: '調査日',
       quoteDate: '見積り提出日',
+      orderDate: '受注日',
       workStartDate: '作業開始日',
       workEndDate: '作業完了日',
       invoiceDate: '請求書発行日',
@@ -9079,6 +9212,8 @@
       estimateName: $('estimateName').value.trim(),
       estimateAmount: amountRaw === '' ? '' : Number(amountRaw),
       quoteDate: parsedDates.quoteDate,
+      orderDate: parsedDates.orderDate || '',
+      estimateRough: $('estimateRough') ? $('estimateRough').checked : false,
       workStartDate: parsedDates.workStartDate,
       workEndDate: parsedDates.workEndDate,
       invoiceDate: parsedDates.invoiceDate,

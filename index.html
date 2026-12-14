@@ -272,6 +272,7 @@
             <th class="col-other" data-colkey="otherRate" title="他社の金額のうち、菱熱工業に支払われる割合">利率</th>
             <th class="col-other" data-colkey="otherFee" title="他社の金額 × 利率">菱熱への支払額</th>
             <th class="sortable" data-sort="quoteDate" data-colkey="quoteDate"><span class="th-filter" data-filter="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り提出日</span></span></th>
+            <th class="sortable" data-sort="orderDate" data-colkey="orderDate"><span class="th-filter" data-filter="orderDate">受注日</span></th>
             <th class="sortable" data-sort="workStartDate" data-colkey="workStartDate"><span class="th-filter" data-filter="workStartDate">作業開始日</span></th>
             <th class="col-ryo col-workapp" data-colkey="workapp"><span class="th-filter" data-filter="workapp" title="作業申請書: —（まだ）・📝 作成中・✅ 送付済。作業開始日まで7日以内で送っていなければ ⚠">申請書</span></th>
             <th class="sortable" data-sort="workEndDate" data-colkey="workEndDate"><span class="th-filter" data-filter="workEndDate">作業完了日</span></th>
@@ -797,6 +798,10 @@
             <label for="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り提出日</span></label>
             <input type="text" id="quoteDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-redo="再提出">
           </div>
+          <div class="form-row order-row" data-mode="full">
+            <label for="orderDate">受注日<span class="field-hint">入れると「受注」。ここから作業日を決める期日（平日6日）を数えます</span></label>
+            <input type="text" id="orderDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
+          </div>
           <div class="form-row form-row-wide col-ryo urgent-row" data-mode="full">
             <label><input type="checkbox" id="caseUrgent"> 🚩 コードレッド（一覧の左端に赤旗。メールの件名に【緊急】があると自動で付きます）</label>
           </div>
@@ -828,7 +833,7 @@
           <div class="form-row form-row-wide" data-mode="full" data-cal="1">
             <label for="workEndDate">作業完了日時</label>
             <div class="date-time-row">
-              <input type="text" id="workEndDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-adj="1" data-redo="再作業">
+              <input type="text" id="workEndDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-adj="1" data-redo="再作業" data-same="workStartDate">
               <input type="time" id="workEndTime" class="time-input" title="時刻（任意）">
             </div>
           </div>
@@ -844,6 +849,7 @@
           <div class="form-row" data-mode="full">
             <label for="estimateAmount">見積り金額（円）</label>
             <input type="text" id="estimateAmount" inputmode="numeric" autocomplete="off" placeholder="例：500,000">
+            <label class="rough-lbl"><input type="checkbox" id="estimateRough"> 概算</label>
           </div>
           <div class="form-row toho-only-field" data-mode="full">
             <label for="certNumber">決裁番号</label>
