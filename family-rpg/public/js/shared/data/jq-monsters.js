@@ -97,3 +97,57 @@ export function addJqHidden(table) {
     Object.defineProperty(table, id, { value: v, enumerable: false, configurable: true, writable: true });
   }
 }
+
+// ───────────── パーティーの 平均Lv に 合わせる（J2。docs/plan-job-quests-v2.md の J2 実装メモ）─────────────
+// ・ボスの 表の 数は Lv58（第1部 クリアの ころ）の 強さ。戦いの 時、いっしょに 戦う 人（家族・家族の 仲間・酒場の 仲間。魔物の 仲間と ゲストは 数えない）の
+//   平均Lv（最低 58。その クエストの 町の ころの めやす Lv）まで 上げる（world/battles.js の startFixedBattle … 戦いの partyLv）
+// ・JQ_LV_K … [Lv, HP, 守り, 攻撃に 足す 数, 素早さ, ダメージ] の 倍率。あいだの Lv は まっすぐ つなぐ
+//   （その Lv の ころの 人〈tools/sim-job-quests.mjs の 物さし〉の 強さから: 守りと 素早さは 人の 攻撃と 素早さの のび、
+//    攻撃に 足す 数は 人の 守りの のびの 半分〈物理の ダメージの もとが Lv58 と 同じ くらいに なる〉、ダメージは 人の HP の のびの 2倍〈Lv80 から は 超級職。回復も 守りも ずっと 強い〉。
+//    呪文の 強さは 魔力で 頭打ちに なるので、ダメージは 戦いの ダメージの 倍率〈battle.js の dmgK〉で 上げる）
+// ・魔物ごとの lvAdj … { hp, dmg, k }（HP と ダメージの 倍率の 何乗に するか・ダメージに さらに かける 数〈Lv80 までに だんだん〉。なければ 表の まま）。
+//   しかけで 強さの のび方が ちがうので
+//   tools/sim-job-quests.mjs（LVS=58,80,100,120,150,180）で どの Lv も 4人・完全オートで 6〜8わり くらいに 合わせた
+export const JQ_BASE_LV = 58;
+export const JQ_LV_K = [
+  [58, 1, 1, 0, 1, 1],
+  [80, 1.5, 1.29, 39, 1.46, 3.56],
+  [100, 1.8, 1.47, 50, 1.75, 4.66],
+  [120, 2, 1.64, 60, 2.04, 5.2],
+  [150, 3.3, 2.8, 312, 2.48, 8.06],
+  [180, 3.8, 3.05, 328, 2.91, 10.32],
+];
+export function jqLvK(L) {
+  const t = JQ_LV_K;
+  const x = Math.max(t[0][0], Math.min(t[t.length - 1][0], Number(L) || t[0][0]));
+  let i = 1;
+  while (i < t.length - 1 && x > t[i][0]) i++;
+  const [a, b] = [t[i - 1], t[i]];
+  const f = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0])));
+  const at = (k) => a[k] + (b[k] - a[k]) * f;
+  return { hp: at(1), def: at(2), atkAdd: at(3), agi: at(4), dmg: at(5) };
+}
+// 戦いの 中の 魔物（battle.js の enemyFromSpecies の 形）を Lv L に（もとの Lv が 58 で ない 時は その Lv からの 割合）
+//   adj … 魔物の 表の lvAdj（なければ MONSTERS_JQ から 引く）
+export function jqLvScale(m, L, adj = MONSTERS_JQ[m.species]?.lvAdj) {
+  const from = m.lv || JQ_BASE_LV;
+  if (!(L > from)) return m;
+  const a = jqLvK(from), b = jqLvK(L);
+  const hk = Math.pow(b.hp / a.hp, adj?.hp ?? 1);
+  const ramp = (x) => 1 + ((adj?.k ?? 1) - 1) * Math.max(0, Math.min(1, (x - JQ_BASE_LV) / 22));
+  const dk = Math.pow(b.dmg / a.dmg, adj?.dmg ?? 1) * ramp(L) / ramp(from);
+  m.maxHp = m.hp = Math.max(1, Math.round(m.maxHp * hk));
+  m.dfn = Math.round(m.dfn * b.def / a.def);
+  m.atk = Math.round(m.atk + b.atkAdd - a.atkAdd);
+  m.agi = Math.round(m.agi * b.agi / a.agi);
+  m.dmgK = (m.dmgK > 0 ? m.dmgK : 1) * dk;
+  m.lv = Math.round(L);
+  m.rewardK = Math.sqrt(b.def / a.def);
+  return m;
+}
+// いっしょに 戦う 人の 平均Lv（魔物の 仲間〈species〉は 数えない。だれも いない 時は min）
+export function jqPartyLv(chars, min = JQ_BASE_LV) {
+  const lv = (chars || []).filter((c) => c && !c.species && c.level > 0).map((c) => c.level);
+  if (!lv.length) return min;
+  return Math.max(min, Math.round(lv.reduce((s, x) => s + x, 0) / lv.length));
+}
