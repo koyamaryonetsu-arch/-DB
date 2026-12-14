@@ -7,9 +7,9 @@
 //   64. ウィンデルの、重い石うす（武闘家の 流れ。酒場の 仲間でも できる）… 場面 0 の あと から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=66e3657414f7';
-import { C13C } from './c13c-flags.js?v=66e3657414f7';
-import { C13C_MAP } from './c13c-names.js?v=66e3657414f7';
+import { npc } from './npc.js?v=ef8d300b704d';
+import { C13C } from './c13c-flags.js?v=ef8d300b704d';
+import { C13C_MAP } from './c13c-names.js?v=ef8d300b704d';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ17_OPEN = { wvane: C13C.start, wbread: C13C.act3, wstone: C13C.start };

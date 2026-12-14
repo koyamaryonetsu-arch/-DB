@@ -8,11 +8,11 @@
 //   ・並び替えの 間も 技を 選ぶ 間（コマンドの まどが 出た まま）。ウェイトの 止まり方は 今の まま（家族の 戦いは 止まらない）
 //   ・L2・R2・O キー（使わない の 切りかえ）は 並び替えの 間は 何も しない（ぶつからない）。
 //     L・R（タブ）・札の タップは 今までどおり ほかの技へ（第131回 R131U。並び替えは やめる ＝ 元に もどる）
-import { el } from './ui/dom.js?v=66e3657414f7';
-import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=66e3657414f7';
-import { SKILL_TABS } from '../shared/skill-tabs.js?v=66e3657414f7';
-import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=66e3657414f7';
-import { FAV_SORT_LABEL } from './ui/r120-css.js?v=66e3657414f7';
+import { el } from './ui/dom.js?v=ef8d300b704d';
+import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=ef8d300b704d';
+import { SKILL_TABS } from '../shared/skill-tabs.js?v=ef8d300b704d';
+import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=ef8d300b704d';
+import { FAV_SORT_LABEL } from './ui/r120-css.js?v=ef8d300b704d';
 
 const same = (x, y) => x.length === y.length && x.every((id) => y.includes(id));
 

@@ -6,15 +6,15 @@
 // ・卵・仲間・魔物を けす 所は 世界の しくみ（QV_HOOKS。world/quests-v2.js が 入れる）
 // ・答え（作る 人むけ。家族への 報告には 書かない）: a1 配電盤 … 使う 物を 切ってから 1つずつ 上げる /
 //   a2 雪の 竜 … つららの 角と 青い 氷の 目 / a3 お弁当 … ふわふわ 雲の パンケーキ / a4 合い言葉 … 「せーの！」で みんなで / a5 ブランコ … みんなで 順番を 決めて 交代で（第127回 A班）
-import { S, N, proOf } from './fq-common.js?v=66e3657414f7';
-import { ITEMS } from './items.js?v=66e3657414f7';
-import { MONSTERS } from './monsters.js?v=66e3657414f7';
-import { colorMon, VARIANT_KINDS } from './variants.js?v=66e3657414f7';
-import { QV_VEHICLES } from './qv-items.js?v=66e3657414f7';
+import { S, N, proOf } from './fq-common.js?v=ef8d300b704d';
+import { ITEMS } from './items.js?v=ef8d300b704d';
+import { MONSTERS } from './monsters.js?v=ef8d300b704d';
+import { colorMon, VARIANT_KINDS } from './variants.js?v=ef8d300b704d';
+import { QV_VEHICLES } from './qv-items.js?v=ef8d300b704d';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
   QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierLv, wantedEnc, wantedTierReward,
-} from './quests-v2.js?v=66e3657414f7';
+} from './quests-v2.js?v=ef8d300b704d';
 
 // 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w) /
 //   tierFriend(run, w, t) … 強さの 段の ごほうびの 色ちがいの 仲間（H 係）

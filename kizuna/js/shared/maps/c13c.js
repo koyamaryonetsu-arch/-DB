@@ -5,25 +5,25 @@
 //   たつまきの 塔 c13c_tower_1〜4（レバーを 引くと 足場の 風が 止まる）・塔の 上 c13c_tower_top
 // ・新しい なぞの しくみは 入れない（宝箱・階段・フラグで 開く 門。レバーは「しらべると フラグ」だけ … gates）
 // ・今の マップに 足す 物: 水の 都の 南西の 門と 番兵（幕が 開いて いる 時、c12_act4 から）
-import { T } from '../tiles.js?v=66e3657414f7';
-import { npc } from './npc.js?v=66e3657414f7';
-import { parseRows16 } from './past.js?v=66e3657414f7';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=66e3657414f7';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=66e3657414f7';
-import { swapMedalId } from '../data/chest-swap.js?v=66e3657414f7';
-import { SEA_PLACES } from './ch2.js?v=66e3657414f7';
-import { SHOPS } from '../data/shops.js?v=66e3657414f7';
-import { C13C_TOWN_ARMS, C13C_TOWN_TOOLS } from '../data/items-c13c.js?v=66e3657414f7';
-import { attachWorkQuests17, WQ17 } from './work-quests17.js?v=66e3657414f7';
-import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js?v=66e3657414f7';
+import { T } from '../tiles.js?v=ef8d300b704d';
+import { npc } from './npc.js?v=ef8d300b704d';
+import { parseRows16 } from './past.js?v=ef8d300b704d';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=ef8d300b704d';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=ef8d300b704d';
+import { swapMedalId } from '../data/chest-swap.js?v=ef8d300b704d';
+import { SEA_PLACES } from './ch2.js?v=ef8d300b704d';
+import { SHOPS } from '../data/shops.js?v=ef8d300b704d';
+import { C13C_TOWN_ARMS, C13C_TOWN_TOOLS } from '../data/items-c13c.js?v=ef8d300b704d';
+import { attachWorkQuests17, WQ17 } from './work-quests17.js?v=ef8d300b704d';
+import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js?v=ef8d300b704d';
 import {
   C13C_MAP, C13C_MAP_IDS, C13C_TOWER_MAPS, C13C_MARK, C13C_CAPITAL, C13C_KING, C13C_BOSS, C13C_MONKEYS, C13C_ELDER,
   C13C_TOWN_NAME, C13C_FIELD_NAME, C13C_VILLAGE_NAME, C13C_PEAK_NAME, C13C_WILDS_NAME, C13C_TOWER_NAME, C13C_TOP_NAME, C13C_BOOTS_NAME,
-} from './c13c-names.js?v=66e3657414f7';
+} from './c13c-names.js?v=ef8d300b704d';
 import {
   CAPITAL_WEST13C, CAPITAL_BACK13C, CAPITAL_GUARD13C, FIELD_ROWS13C, FIELD_POS13C, TOWN_BLOCK13C, VILLAGE_BLOCK13C, WILDS_BLOCK13C, PEAK_BLOCK13C,
   TOWN_ROWS13C, TOWN_POS13C, VILLAGE_ROWS13C, VILLAGE_POS13C, PEAK_ROWS13C, PEAK_POS13C, TOWER_ROWS13C, TOWER_POS13C, TOP_ROWS13C, TOP_POS13C,
-} from './c13c-rows.js?v=66e3657414f7';
+} from './c13c-rows.js?v=ef8d300b704d';
 
 export const CH13C_MAPS = [...C13C_MAP_IDS];
 // 水の 都の 南西の 門が 開く フラグ（幕が 閉じて いる 間は だれも 持たない c13c_start … 開かない）

@@ -9,15 +9,15 @@
 // ・セーブ: キャラの flags だけ（<id>_on 受けた・<id>_c1〜c3 調べた・<id>_skill 見せ場・<id>_boss ボスに 勝った・<id>_done おわった）。
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ）
 // ・だいほんは data/job-quests-scripts.js・人と 物と 小さな ダンジョンは maps/job-quests.js・ボスは data/jq-monsters.js
-import { jobLineNames, lineMember } from './fq-common.js?v=66e3657414f7';
-import { QV_ITEM } from './qv-items.js?v=66e3657414f7';
+import { jobLineNames, lineMember } from './fq-common.js?v=ef8d300b704d';
+import { QV_ITEM } from './qv-items.js?v=ef8d300b704d';
 
 export const JQ_OPEN = 'c5_clear';
 // その クエストの フラグ
 export const jqf = (q, k) => `${q.id}_${k}`;
 export const JQ_CLUES = ['c1', 'c2', 'c3'];
 
-// ───────────── 1回目の 6こ（16系統の うち、家族が よく 使う 系統から）─────────────
+// ───────────── 1回目の 6こ（16系統の うち、家族が よく 使う 系統から）・2回目の 6こ（J2）─────────────
 //   id … フラグの 頭（jq_<系統>）/ line … 系統の みじかい 名前（ボス・戦い・品の id）/ roots・job … 職業の 系統 /
 //   npc … たのむ 人 / lv … その 町の ころの めやす（ボスの 強さ … data/jq-monsters.js）
 //   reward … item（★5 アクセサリー）・goods（職業の種）・gold・medals・title（しょうごう）
@@ -101,6 +101,85 @@ export const JOB_QUESTS = [
     skill: { at: 'jq_biz_machine', text: '伝票を仕分けて、からくりを正しい手順で動かそう（会社員の出番）' },
     boss: { at: 'jq_biz_bossmon', text: '暴走した仕分けからくりを止めよう' },
   },
+  // ───────────── 2回目の 6こ（J2。ちがう 時代・地方の 町。open … いらい板に 出る しるし・lv … その 町の ころの めやす〈ボスの いちばん 低い Lv〉）─────────────
+  {
+    id: 'jq_pol', line: 'pol', name: '王都サファラの、夜の宝石泥棒', roots: ['civil_local'], job: '地方公務員', town: '王都サファラ', lv: 58,
+    npc: 'jq_pol_host', who: '見回り番のハッサン', where: '王都サファラの、北の門の近く',
+    paper: '王都サファラで、夜な夜な宝物が消えています。\n残っているのは、足跡だけ。\n町を守る仕事の方、足跡をたどってください。',
+    reward: { item: 'jq_pol_badge', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: '王都サファラの見回り名人' },
+    clues: [
+      { k: 'c1', at: 'jq_pol_window', text: '町の西の、宝石屋の割れた窓を調べよう' },
+      { k: 'c2', at: 'jq_pol_birds', text: '町の北の門の外の砂漠で、金貨を持った砂ハゲタカを追い払おう' },
+      { k: 'c3', at: 'jq_pol_den', text: '古い井戸の下の、地下水路を調べよう' },
+    ],
+    skill: { at: 'jq_pol_fp0', text: '宝石屋の前の足跡から、泥棒の足跡をたどろう（地方公務員の出番）' },
+    boss: { at: 'jq_pol_bossmon', text: '足跡の行き止まりで、大泥棒と戦おう' },
+  },
+  {
+    id: 'jq_kid', line: 'kid', name: 'ホシフル村の、なぞなぞかくれんぼ', roots: ['schoolkid'], job: '小学生', town: 'ホシフル村', lv: 96, open: ['c9_starfall'],
+    npc: 'jq_kid_host', who: '村の子どものタケル', where: 'ホシフル村の、守り星の石の近く',
+    paper: 'いたずら大ザルに、村の子どもたちの宝物を、隠されちゃった！\nなぞなぞがとけないと、返してくれないんだ。\n子どもの気持ちが分かる人、助けて！',
+    reward: { item: 'jq_kid_bag', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ホシフル村のなぞとき名人' },
+    clues: [
+      { k: 'c1', at: 'jq_kid_board', text: '村の広場の、いたずら書きの黒板を調べよう' },
+      { k: 'c2', at: 'jq_kid_crows', text: '村の北の野原で、なぞなぞの紙を持ったカラスを追い払おう' },
+      { k: 'c3', at: 'jq_kid_base', text: '村の西の、秘密基地のほら穴の奥を調べよう' },
+    ],
+    skill: { at: 'jq_kid_host', text: '3つのなぞなぞをといて、村に隠された宝物を探そう（小学生の出番）' },
+    boss: { at: 'jq_kid_bossmon', text: '村の広場で、いたずら大ザルと戦おう' },
+  },
+  {
+    id: 'jq_cook', line: 'cook', name: 'ヒカリゴケの里の、光るなべ', roots: ['cook'], job: '料理人', town: 'ヒカリゴケの里', lv: 100, open: ['c9_act2'],
+    npc: 'jq_cook_host', who: '料理番のおばあさんコトコ', where: '大地の下の、ヒカリゴケの里の北',
+    paper: '里のまつりの「光るなべ」が、作れません。\n大事な材料を、何者かに食べられてしまいました。\n料理の得意な方、力をかしてください。',
+    reward: { item: 'jq_cook_ladle', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ヒカリゴケの里の名コック' },
+    clues: [
+      { k: 'c1', at: 'jq_cook_pot', text: '里の広場の、空っぽの大なべを調べよう' },
+      { k: 'c2', at: 'jq_cook_moles', text: '里の東の光るこけの原で、キノコをかかえたモグラを追い払おう' },
+      { k: 'c3', at: 'jq_cook_shelf', text: '里の古い食料庫の、食べあらされた棚を調べよう' },
+    ],
+    skill: { at: 'jq_cook_pot', text: '材料を組み合わせて、光る光るなべを作ろう（料理人の出番）' },
+    boss: { at: 'jq_cook_bossmon', text: 'なべのにおいにつられた、くいしんぼうの大モグラと戦おう' },
+  },
+  {
+    id: 'jq_ball', line: 'ball', name: 'かれ川の村の、川原の野球', roots: ['ballplayer'], job: 'プロ野球選手', town: 'かれ川の村', lv: 133, open: ['c12c_village'],
+    npc: 'jq_ball_host', who: '子ども野球の監督ゴン', where: 'かれ川の村の、南の川原',
+    paper: '村の子ども野球チームが、魔物のチームに勝負をいどまれました。\n負けたら、川原の球場を取られてしまいます。\n野球の得意な方、助っ人をお願いします！',
+    reward: { item: 'jq_ball_band', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'かれ川の村の四番打者' },
+    clues: [
+      { k: 'c1', at: 'jq_ball_note', text: '村の、監督の古いノートを調べよう' },
+      { k: 'c2', at: 'jq_ball_birds', text: '村の外の道で、ボールをうばったハゲタカを追い払おう' },
+      { k: 'c3', at: 'jq_ball_watch', text: '川の下の、魔物チームの秘密の練習場をのぞこう' },
+    ],
+    skill: { at: 'jq_ball_plate', text: '川原の球場で、ピッチャーのくせを見抜いて打とう（プロ野球選手の出番）' },
+    boss: { at: 'jq_ball_bossmon', text: '川原の球場で、魔物チームの大ガエルと戦おう' },
+  },
+  {
+    id: 'jq_rail', line: 'rail', name: 'ハーベスタの、実りのトロッコ', roots: ['railman'], job: '鉄道員', town: '実りの国ハーベスタ', lv: 136, open: ['c13a_start'],
+    npc: 'jq_rail_host', who: 'トロッコ係のポッポじい', where: 'ハーベスタの、大食料庫の近く',
+    paper: '畑から町へ、実りを運ぶトロッコが止まってしまいました。\n線路は穴だらけ、分かれ道の切り替えも、めちゃくちゃ。\n鉄道に詳しい方、助けてください。',
+    reward: { item: 'jq_rail_watch', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ハーベスタの名運転士' },
+    clues: [
+      { k: 'c1', at: 'jq_rail_cart', text: '町の、止まったトロッコを調べよう' },
+      { k: 'c2', at: 'jq_rail_rats', text: '町の外の実りの道で、レバーの取っ手をかじるネズミを追い払おう' },
+      { k: 'c3', at: 'jq_rail_holes', text: 'トロッコ線の古いトンネルの、穴の開いた線路を調べよう' },
+    ],
+    skill: { at: 'jq_rail_lever', text: '分かれ道の切り替えを選んで、トロッコを食料庫まで運ぼう（鉄道員の出番）' },
+    boss: { at: 'jq_rail_bossmon', text: '線路の下から出てきた、大ネズミと戦おう' },
+  },
+  {
+    id: 'jq_idol', line: 'idol', name: 'ランプールの、光の歌', roots: ['idol'], job: 'アイドル', town: '明かりの国ランプール', lv: 138, open: ['c13b_start'],
+    npc: 'jq_idol_host', who: '大ランプの灯り番トモリ', where: 'ランプールの、広場の東',
+    paper: '町の大ランプが、光らなくなりました。\n大ランプは「光の歌」で灯る、不思議なランプ。\n歌とおどりの得意な方、ステージに立ってください！',
+    reward: { item: 'jq_idol_mic', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ランプールの光のスター' },
+    clues: [
+      { k: 'c1', at: 'jq_idol_lamp', text: '広場の、消えた大ランプを調べよう' },
+      { k: 'c2', at: 'jq_idol_bats', text: '町の外の暗い道で、楽譜を持ったコウモリを追い払おう' },
+      { k: 'c3', at: 'jq_idol_trunk', text: '劇場の地下の、衣装部屋の古い箱を調べよう' },
+    ],
+    skill: { at: 'jq_idol_stage', text: 'ランプの色と音を覚えて、光の歌を歌おう（アイドルの出番）' },
+    boss: { at: 'jq_idol_bossmon', text: '光をぬすんだ、影の歌い手と戦おう' },
+  },
 ];
 export const JQ_BY_ID = Object.fromEntries(JOB_QUESTS.map((q) => [q.id, q]));
 export const JQ_BY_LINE = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
@@ -108,7 +187,8 @@ export const JQ_BY_LINE = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]))
 for (const q of JOB_QUESTS) {
   q.start = jqf(q, 'on');
   q.done = jqf(q, 'done');
-  q.open = [JQ_OPEN];
+  // J2: 第1部の あとの 町は その 町に 行ける ころから（open … そのしるし）
+  q.open = q.open || [JQ_OPEN];
   q.jq = true;
 }
 
