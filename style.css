@@ -3162,3 +3162,7 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .rd-btn { border: 1px solid #c4b5fd; background: #f5f3ff; color: #6d28d9; border-radius: 9px; padding: 0 5px; margin-right: 3px; font-size: 12px; cursor: pointer; }
 .rd-hist { font-size: 11px; color: #6d28d9; margin-top: 2px; }
 .di-redo { margin-left: 4px; border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+/* 劇場情報更新確認: 劇場を選び直す（2026-12-14） */
+.tp-move { margin-top: 4px; font-size: 12px; }
+.tp-move-box { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.tp-move-box select { max-width: 14em; }

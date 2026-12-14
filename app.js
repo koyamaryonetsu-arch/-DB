@@ -1141,6 +1141,12 @@
         .update({ status: 'approved', decided_at: new Date().toISOString() }).eq('id', item.id);
       if (e2) throw e2;
     },
+    // 劇場・会社を選び直す（2026-12-14）
+    async reassignPendingTheaterInfo(id, company, theater) {
+      if (this.mode !== 'supabase') return;
+      const { error } = await sb.from('theater_info_pending').update({ company: company || '', theater }).eq('id', id);
+      if (error) throw error;
+    },
     async rejectPendingTheaterInfo(id) {
       if (this.mode !== 'supabase') return;
       const { error } = await sb.from('theater_info_pending')
@@ -2842,7 +2848,7 @@
     ov.innerHTML = `<div class="kt-dialog ms-dlg mst-full"><div class="kt-dlg-head">🗂 マスター編集<button type="button" class="close-btn" data-x>×</button></div>
       <div class="mst-tabs" role="tablist">${MASTER_TABS.map((t) => `<button type="button" role="tab" class="mst-tab" data-msttab="${t.k}">${t.label}</button>`).join('')}</div>
       <div class="kt-dlg-body mst-body"><div class="mst-pane"></div></div>
-      <div class="kt-dlg-foot"><span class="ms-note mst-foot-note">変えた所はすぐ保存されます</span><button type="button" data-x>閉じる</button></div></div>`;
+      <div class="kt-dlg-foot"><span class="ms-note mst-foot-note">変えた所はすぐ保存されます</span><button type="button" class="primary hidden" data-mstsave>保存</button><button type="button" data-x>閉じる</button></div></div>`;
     document.body.appendChild(ov);
     const close = () => ov.remove();
     // 1つのタブの中身（staff・toho は draw で描き直す。accounts・mail はそれぞれの画面をここに埋め込む）
@@ -2850,6 +2856,7 @@
       const pane = ov.querySelector('.mst-pane');
       ov.querySelectorAll('[data-msttab]').forEach((b) => { const on = b.dataset.msttab === masterTab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
       ov.querySelector('.mst-foot-note').textContent = masterTab === 'mail' ? '「保存」を押すと変わります（5分以内に GAS に伝わります）' : '変えた所はすぐ保存されます';
+      ov.querySelector('[data-mstsave]').classList.toggle('hidden', masterTab !== 'mail');   // メール通知のタブは、閉じるの横にも保存（2026-12-14）
       if (masterTab === 'staff') {
         const qualsOn = staffList.some((x) => Object.prototype.hasOwnProperty.call(x, 'quals'));   // 資格の列（SETUP_SAFETY_V2.sql）
         const rows = staffList.slice().sort((a, b) => (a.active === false) - (b.active === false) || (a.sort_order - b.sort_order) || a.name.localeCompare(b.name, 'ja'));
@@ -2949,6 +2956,7 @@
     ov.addEventListener('click', async (e) => {
       if (e.target.closest('[data-x]') || e.target === ov) { close(); return; }
       const tb = e.target.closest('[data-msttab]'); if (tb) { switchTab(tb.dataset.msttab); return; }
+      if (e.target.closest('[data-mstsave]')) { const b = ov.querySelector('.mst-pane [data-mssave]'); if (b) b.click(); return; }
       if (e.target.closest('[data-opentm]')) { close(); openTheaterMasterModal(); return; }
       if (e.target.closest('[data-openpt]')) { close(); if (window.WORKAPP) window.WORKAPP.openPartners(); return; }
       const np = e.target.closest('[data-mstnp]'); if (np) { close(); openNotifyPrefs(np.dataset.mstnp); return; }
@@ -7128,6 +7136,12 @@
     $('tpBadge').classList.toggle('hidden', !n);
     btn.classList.toggle('has-pending', !!n);
   }
+  // 劇場を選び直す: その会社の劇場（正式名）。今の劇場が一覧に無ければ先頭に出す
+  function tpTheaterOptions(company, cur) {
+    const list = theaterMaster.filter((t) => t.name && !t.closed && (!company || t.company === company)).map((t) => t.name).sort((a, b) => a.localeCompare(b, 'ja'));
+    if (cur && list.indexOf(cur) === -1 && (!company || companyOfTheater(cur) === company || !companyOfTheater(cur))) list.unshift(cur);
+    return list.map((n) => `<option value="${escapeHtml(n)}"${n === cur ? ' selected' : ''}>${escapeHtml(shortTheaterName(n) || n)}</option>`).join('') || '<option value="">（この会社の劇場がありません）</option>';
+  }
   function renderPendingList() {
     const box = $('tpBody');
     if (!theaterPending.length) {
@@ -7147,6 +7161,12 @@
           <td class="tp-actions">
             <button type="button" class="tp-approve primary">承認</button>
             <button type="button" class="tp-reject danger">却下</button>
+            <button type="button" class="tp-move" title="この情報の劇場（会社）を選び直す">🎬 劇場を選び直す</button>
+            <div class="tp-move-box hidden">
+              <label>会社 <select class="tp-move-co">${companyNames().map((n) => `<option value="${escapeHtml(n)}"${n === it.company ? ' selected' : ''}>${escapeHtml(n)}</option>`).join('')}${it.company && companyNames().indexOf(it.company) === -1 ? `<option selected>${escapeHtml(it.company)}</option>` : ''}</select></label>
+              <label>劇場 <select class="tp-move-th">${tpTheaterOptions(it.company, it.theater)}</select></label>
+              <button type="button" class="tp-move-ok primary">この劇場にする</button>
+            </div>
           </td>
           <td>${escapeHtml(pendingItemText(it))}
             ${it.evidence ? `<div class="tp-evidence">出典: ${escapeHtml(it.evidence)}</div>` : ''}
@@ -7595,11 +7615,32 @@
       if (!silent) { renderPendingList(); }
     } catch (e) { onPersistError(e); }
   }
+  // 会社を選び直したら、劇場の選ぶ欄をその会社の劇場にする
+  document.addEventListener('change', (e) => {
+    if (!e.target.classList || !e.target.classList.contains('tp-move-co')) return;
+    const tr = e.target.closest('tr'); const sel = tr && tr.querySelector('.tp-move-th'); if (!sel) return;
+    sel.innerHTML = tpTheaterOptions(e.target.value, '');
+  });
   async function handlePendingClick(e) {
     const tr = e.target.closest('tr');
     if (!tr || !tr.dataset.pendingId) return;
     const it = tpFind(tr.dataset.pendingId);
     if (!it) return;
+    if (e.target.classList.contains('tp-move')) {
+      const box = tr.querySelector('.tp-move-box'); if (box) box.classList.toggle('hidden'); return;
+    }
+    if (e.target.classList.contains('tp-move-ok')) {
+      const co = tr.querySelector('.tp-move-co').value, th = tr.querySelector('.tp-move-th').value;
+      if (!th) { window.KARTE.say('劇場を選んでください'); return; }
+      if (th === it.theater && co === (it.company || '')) { tr.querySelector('.tp-move-box').classList.add('hidden'); return; }
+      try {
+        await store.reassignPendingTheaterInfo(it.id, co, th);
+        it.company = co; it.theater = th;
+        renderPendingList();
+        showToastLite(`「${shortTheaterName(th) || th}」の情報にしました（承認すると、この劇場に入ります）`);
+      } catch (err) { onPersistError(err); }
+      return;
+    }
     if (e.target.classList.contains('tp-approve')) {
       await approvePending(it, false);
     } else if (e.target.classList.contains('tp-reject')) {
