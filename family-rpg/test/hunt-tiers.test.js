@@ -80,7 +80,7 @@ test('表: 5つの 段（職業と 同じ 名前）・上の 段ほど Lv・HP�
       // 戦いと 素材
       const enc = FIXED_ENCOUNTERS[wantedEnc(w, t)];
       assert.ok(enc && enc.group[0][0] === id && enc.canFlee && enc.boss, `${id} の 戦い`);
-      assert.deepEqual(MAT_DROPS[id], MAT_DROPS[w.mon], `${id} も 同じ 素材を 落とす`);
+      assert.deepEqual(MAT_DROPS[id], t === 4 ? [w.star5, 4] : MAT_DROPS[w.mon], `${id} も 素材を 落とす（幻は ★5の 素材）`);
       // 図鑑・魔物の 数・配合の 一覧には 出さない
       assert.ok(!Object.keys(MONSTERS).includes(id), id);
       // 絵・弱点は もとの まま
@@ -206,7 +206,7 @@ test('段えらび: 基本だけ えらべる → クリアで 上級 → 受け
     assert.equal(enemyOf(msgs), tierMon(w.mon, 4));
     const gold = c.companions.find((e) => e.species === w.base && e.char.color === 'gold' && e.char.plus === 10);
     assert.ok(gold, '金色の 仲間');
-    assert.equal(itemCount(c, w.star5), 2);
+    assert.ok(itemCount(c, w.star5) >= 2, '★5の 素材');
     assert.equal(tierCleared(c, w), 5);
     assert.ok(qvTitles(c).includes(w.title5) && qvTitles(c).includes(w.reward.title));
     assert.ok(qvScreen(c).done.some((x) => x.id === 'w1' && /幻までクリア/.test(x.name) && x.title === w.title5));
