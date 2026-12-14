@@ -3,12 +3,13 @@
 //     { name, paper, town, where, who, job, jobs: [系統の 職業の 名前], has, pro, rewards: [{ kind, id, name, n }], gold, medals, state, ask }
 //   下の 大きな ボタン（うける／やめる など）で えらぶ。キーボード・ゲームパッド（左右・上下・決定・もどる）・タッチで うごく。
 //   見ている だけの 人（spectator）は 少しの 間 はり紙を 見せて とじる
-import { el, ListMenu, esc } from './dom.js?v=4bc9ad4fac9c';
-import { rareNameHtml } from './rarity.js?v=4bc9ad4fac9c';
-import { ITEMS } from '../../shared/data/items.js?v=4bc9ad4fac9c';
+import { el, ListMenu, esc } from './dom.js?v=66e3657414f7';
+import { rareNameHtml } from './rarity.js?v=66e3657414f7';
+import { ITEMS } from '../../shared/data/items.js?v=66e3657414f7';
 
-const KIND_NAMES = { acc: 'アクセサリー', vehicle: '乗り物', goods: '道具・素材' };
-const KIND_ICONS = { acc: '◆', vehicle: '▶', goods: '●' };
+// 職業クエスト 2.0: title … 称号（shared/data/job-quests.js の reward.title）
+const KIND_NAMES = { acc: 'アクセサリー', vehicle: '乗り物', goods: '道具・素材', title: '称号' };
+const KIND_ICONS = { acc: '◆', vehicle: '▶', goods: '●', title: '☆' };
 
 function section(cls, title, ...kids) {
   return el('section', { class: `pp-sec ${cls}` }, el('h3', { class: 'pp-h', text: title }), ...kids);
@@ -16,7 +17,7 @@ function section(cls, title, ...kids) {
 
 export function paperBody(p) {
   const top = el('div', { class: 'pp-top' },
-    el('span', { class: 'pp-kind', text: 'お仕事いらい' }),
+    el('span', { class: 'pp-kind', text: p.kind || 'お仕事いらい' }),
     p.town ? el('span', { class: 'pp-town', text: p.town }) : null,
     p.state ? el('span', { class: `pp-state ${p.state}`, text: p.state === 'done' ? 'すんだ' : '受けている' }) : null);
   const title = el('h2', { class: 'pp-title', text: `「${p.name}」` });
@@ -28,9 +29,9 @@ export function paperBody(p) {
   const jobs = section('pp-job', '解決できそうな職業',
     el('div', { class: 'pp-jobline' }, el('span', { class: 'pp-jobname', text: `${p.job}の系統` }), has),
     el('div', { class: 'pp-chips' }, ...(p.jobs || []).map((n) => el('span', { class: 'pp-chip', text: n }))),
-    el('div', { class: 'pp-note', text: p.has ? 'この職業の人が、パーティーにいる。大丈夫！' : 'この職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）' }));
+    el('div', { class: 'pp-note', text: p.note || (p.has ? 'この職業の人が、パーティーにいる。大丈夫！' : 'この職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）') }));
   const rows = (p.rewards || []).map((r) => {
-    const name = r.kind === 'vehicle' || !ITEMS[r.id] ? esc(r.name) : rareNameHtml(r.id, r.name);
+    const name = r.kind === 'vehicle' || r.kind === 'title' || !ITEMS[r.id] ? esc(r.name) : rareNameHtml(r.id, r.name);
     return el('li', { class: `pp-rw ${r.kind}` },
       el('span', { class: `pp-ic ${r.kind}`, text: KIND_ICONS[r.kind] || '●' }),
       el('span', { class: 'pp-rn', html: `${name}${r.n > 1 ? `<span class="pp-n">×${r.n}</span>` : ''}` }),

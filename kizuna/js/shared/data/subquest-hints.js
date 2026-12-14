@@ -8,31 +8,33 @@
 // ・知らせた・見た 印は キャラの subAsk（{ told: [...], seen: [...] }）。今 出ている id だけ のこす。
 //   新しい 項目なので 版は 上げない（world/save.js の repairChar で 形を ととのえる）。引っこしの コードには 入れない（引っこし先で もう1回 知らせる）
 // 新しい たのまれごとを 作ったら、ここにも 1行 足す（test/subquest-hints-r50.test.js が 調べる）
-import { C6 } from '../maps/past.js?v=4bc9ad4fac9c';
-import { TC, RC, CT } from '../maps/ch6-side.js?v=4bc9ad4fac9c';
-import { ORN } from '../maps/ch6c-side.js?v=4bc9ad4fac9c';
-import { RS } from './sidequests-ch6d.js?v=4bc9ad4fac9c';
-import { C7, LETTER } from '../maps/c7-flags.js?v=4bc9ad4fac9c';
-import { C7S, LETTER7S } from '../maps/c7s-flags.js?v=4bc9ad4fac9c';
-import { C7I, LETTER7I } from '../maps/c7i-flags.js?v=4bc9ad4fac9c';
+import { C6 } from '../maps/past.js?v=66e3657414f7';
+import { TC, RC, CT } from '../maps/ch6-side.js?v=66e3657414f7';
+import { ORN } from '../maps/ch6c-side.js?v=66e3657414f7';
+import { RS } from './sidequests-ch6d.js?v=66e3657414f7';
+import { C7, LETTER } from '../maps/c7-flags.js?v=66e3657414f7';
+import { C7S, LETTER7S } from '../maps/c7s-flags.js?v=66e3657414f7';
+import { C7I, LETTER7I } from '../maps/c7i-flags.js?v=66e3657414f7';
 // 第73回 D班: 第8章 第1幕の より道（千年前の 緑の王国）
-import { C8D_OPEN, CAMEL8, MARKET8 } from '../maps/c8d-side.js?v=4bc9ad4fac9c';
-import { C8, LETTER8 } from '../maps/c8a-flags.js?v=4bc9ad4fac9c';
+import { C8D_OPEN, CAMEL8, MARKET8 } from '../maps/c8d-side.js?v=66e3657414f7';
+import { C8, LETTER8 } from '../maps/c8a-flags.js?v=66e3657414f7';
 // 第74回 D班: 第8章 第2幕の より道（千年前の クモイの 海）
-import { C8BD_OPEN, TURTLE8, HIDE8 } from '../maps/c8bd-side.js?v=4bc9ad4fac9c';
-import { C8B, LETTER8B } from '../maps/c8b-flags.js?v=4bc9ad4fac9c';
+import { C8BD_OPEN, TURTLE8, HIDE8 } from '../maps/c8bd-side.js?v=66e3657414f7';
+import { C8B, LETTER8B } from '../maps/c8b-flags.js?v=66e3657414f7';
 // 第75回 D班: 第8章 第3幕の より道（千年前の ミドリナ）
-import { C8CD_OPEN, IMO8, BUB8 } from '../maps/c8cd-side.js?v=4bc9ad4fac9c';
-import { C8C, LETTER8C } from '../maps/c8c-flags.js?v=4bc9ad4fac9c';
+import { C8CD_OPEN, IMO8, BUB8 } from '../maps/c8cd-side.js?v=66e3657414f7';
+import { C8C, LETTER8C } from '../maps/c8c-flags.js?v=66e3657414f7';
 // 第80回 D班: 第8章 第4幕の より道（今の ホシフル村）
-import { C8RD_OPEN, LAST9 } from '../maps/c8rd-side.js?v=4bc9ad4fac9c';
+import { C8RD_OPEN, LAST9 } from '../maps/c8rd-side.js?v=66e3657414f7';
 // 第90回 D班: 第3部 第1章 第1幕の より道（今の ルミナ・ホシフル村）
-import { C9AD_OPEN, LOST9 } from '../maps/c9ad-side.js?v=4bc9ad4fac9c';
+import { C9AD_OPEN, LOST9 } from '../maps/c9ad-side.js?v=66e3657414f7';
 // 第92回 D班: 第3部 第1章 第2幕の あとの より道（大地の下・ヒカリゴケの里）
-import { C9BD_OPEN, LAMP9, MOLE9 } from '../maps/c9bd-side.js?v=4bc9ad4fac9c';
-import { TOY9, BALL9 } from '../maps/c9cd-side.js?v=4bc9ad4fac9c';
-import { FAMILY_QUESTS } from './sidequests-family.js?v=4bc9ad4fac9c';
-import { jobLine } from './fq-common.js?v=4bc9ad4fac9c';
+import { C9BD_OPEN, LAMP9, MOLE9 } from '../maps/c9bd-side.js?v=66e3657414f7';
+import { TOY9, BALL9 } from '../maps/c9cd-side.js?v=66e3657414f7';
+import { FAMILY_QUESTS } from './sidequests-family.js?v=66e3657414f7';
+// 職業クエスト 2.0（data/job-quests.js）: お仕事いらい板の 新しい 職業クエスト。前の お仕事いらいは retired（新しくは 受けられない）
+import { JOB_QUESTS } from './job-quests.js?v=66e3657414f7';
+import { jobLine, inLine } from './fq-common.js?v=66e3657414f7';
 
 const has = (c, id) => (c?.keyItems || []).includes(id) || (c?.items || []).some((e) => e.id === id && e.n > 0);
 
@@ -123,9 +125,12 @@ export function subQuestHints() {
   if (LIST) return LIST;
   LIST = build();
   // 第6章の 前に 入れる
-  LIST.splice(LIST.findIndex((q) => q.id === 'tc1'), 0, ...FAMILY_QUESTS.map((q) => ({
+  LIST.splice(LIST.findIndex((q) => q.id === 'tc1'), 0, ...JOB_QUESTS.map((q) => ({
+    id: q.id, name: q.name, open: q.open, start: (c) => !!(c?.flags?.[q.start] || c?.flags?.[`fq_take_${q.id}`]), done: q.done, place: q.town, who: q.who, npc: q.npc,
+    hint: String(q.paper || '').split('\n')[0], roots: q.roots, job: q.job, board: true, jq: true,
+  })), ...FAMILY_QUESTS.map((q) => ({
     id: `fq_${q.id}`, name: q.name, open: q.open || ['c5_clear'], start: (c) => !!(c?.flags?.[q.start] || c?.flags?.[`fq_take_${q.id}`]), done: q.done, place: q.town, who: q.who, npc: q.npc,
-    hint: String(q.paper || '').split('\n')[0], roots: q.roots, job: q.job, board: true,
+    hint: String(q.paper || '').split('\n')[0], roots: q.roots, job: q.job, board: true, retired: true,
   })));
   BY_ID = new Map(LIST.map((q) => [q.id, q]));
   return LIST;
@@ -143,7 +148,7 @@ export function subQuestStarted(c, q) {
 export function availableSubQuests(c) {
   if (!c?.flags) return [];
   const f = flagOf(c);
-  return subQuestHints().filter((q) => !q.auto && q.open.every(f) && !subQuestStarted(c, q));
+  return subQuestHints().filter((q) => !q.auto && !q.retired && q.open.every(f) && !subQuestStarted(c, q));
 }
 
 // 「ルミナの町の、女の子のリリが困っている」
@@ -151,6 +156,7 @@ export const askLine = (q) => `${q.place}の、${q.who}が困っている`;
 // お仕事いらい板: 今の 職業で 解決できるか（できない ときは さがしている 職業）
 export function askJobNote(q, c) {
   if (!q.roots) return '';
+  if (q.jq) return inLine(c, q.roots) ? '（今の職業かマスターした職業で、解決できそう！）' : `（${q.job}をマスターした人を、探している）`;
   return jobLine(q.roots).has(c?.job) ? '（今の職業で、解決できそう！）' : `（${q.job}の職業の人を、探している）`;
 }
 

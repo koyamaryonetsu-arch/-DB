@@ -10,8 +10,8 @@
 //   人数 … 家族・家族の 仲間・酒場の 仲間・ゲスト（魔物の 仲間は 半人ぶん）。tools/sim-quests-v2.mjs で どの 人数も 5わり いじょうに した
 // ・ふつうの 戦いには 出ない（出現表に 入れない）。図鑑の 数にも 入れない（Object.keys に 出さない … 下の さいご）
 
-import { tierMon } from './qv-tiers.js?v=4bc9ad4fac9c';
-import { QV_ITEM } from './qv-items.js?v=4bc9ad4fac9c';
+import { tierMon } from './qv-tiers.js?v=66e3657414f7';
+import { QV_ITEM } from './qv-items.js?v=66e3657414f7';
 
 const BOSS_STATUS = { sleep: 0, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 

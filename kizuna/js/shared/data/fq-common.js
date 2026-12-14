@@ -1,10 +1,10 @@
 // お仕事いらい板の たのまれごとで 使う どうぐ（第39回 C の sidequests-family.js から 分けた。第41回）
 // ・職業の 系統（jobLine）・その 系統の 人（lineMember）・いない 時の ヒント（need）・乗り物を もらう（vehicleSteps）
 // ・sidequests-family.js（はじめの 5つ）と sidequests-work.js（第41回の 6つ）の どちらも ここを 使う
-import { JOBS, jobAncestry } from './jobs.js?v=4bc9ad4fac9c';
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=4bc9ad4fac9c';
+import { JOBS, jobAncestry, JOB_MAX_LEVEL } from './jobs.js?v=66e3657414f7';
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=66e3657414f7';
 // 第6章 Step 6: ぜんまい馬（vehicles-tokei.js）も おなじ 形で わたせる
-import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=4bc9ad4fac9c';
+import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=66e3657414f7';
 
 export const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 export const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -24,10 +24,19 @@ export function jobLine(roots) {
 export function jobLineNames(roots) {
   return [...jobLine(roots)].sort((a, b) => (JOBS[a].tier || 0) - (JOBS[b].tier || 0)).map((id) => JOBS[id].name);
 }
-// chars … いっしょに 戦う 人の キャラ。その 系統の 人（魔物の 仲間は 職業が ないので 数えない）
-export function lineMember(chars, roots) {
+// その 人が その 系統の 人か（職業クエスト 2.0: 今 その 系統の 職業 か、系統の 職業の どれかを マスター 済み）
+export function inLine(c, roots) {
+  if (!c || c.species) return false;
   const line = jobLine(roots);
-  return (chars || []).find((c) => c && !c.species && line.has(c.job)) || null;
+  if (line.has(c.job)) return true;
+  return Object.keys(c.jobs || {}).some((j) => line.has(j) && (c.jobs[j]?.lv || 0) >= JOB_MAX_LEVEL);
+}
+// chars … いっしょに 戦う 人の キャラ。その 系統の 人（魔物の 仲間は 職業が ないので 数えない）
+//   職業クエスト 2.0（docs/plan-job-quests-v2.md の 1-2）: マスター した 人も 数える（今の 職業で なくて よい）。今 その 系統の 人を 先に
+export function lineMember(chars, roots) {
+  const list = (chars || []).filter(Boolean);
+  const line = jobLine(roots);
+  return list.find((c) => !c.species && line.has(c.job)) || list.find((c) => inLine(c, roots)) || null;
 }
 export function partyHasLine(chars, roots) {
   return !!lineMember(chars, roots);
@@ -39,7 +48,7 @@ export const proOf = (x, q) => lineMember(partyOfCtx(x), q.roots);
 export function needText(q) {
   const names = jobLineNames(q.roots);
   const list = names.slice(0, 4).join('・') + (names.length > 4 ? ' など' : '');
-  return [`${q.job}の人が、パーティーにいてくれたら…。`, `（${list}の人と、一緒に来よう。\n酒場の仲間や、家族の仲間でもいいよ）`];
+  return [`${q.job}の人が、パーティーにいてくれたら…。`, `（${list}の人か、マスターした人と、一緒に来よう。\n酒場の仲間や、家族の仲間でもいいよ）`];
 }
 export const need = (q) => N(...needText(q));
 

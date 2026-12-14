@@ -5,25 +5,25 @@
 // ・新しい なぞの しくみは 入れない（宝箱・階段・フラグで 開く 門 … gates）
 // ・場面 5 の あと（c13_act1）: 町の 南の 大門が 開き、村の 人と ボスが まつりに 来る（広場の 人）
 // ・今の マップに 足す 物: 水の 都の 東の 門と 番兵（幕が 開いて いる 時、c12_act4 から）
-import { T } from '../tiles.js?v=4bc9ad4fac9c';
-import { npc } from './npc.js?v=4bc9ad4fac9c';
-import { parseRows16 } from './past.js?v=4bc9ad4fac9c';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=4bc9ad4fac9c';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=4bc9ad4fac9c';
-import { swapMedalId } from '../data/chest-swap.js?v=4bc9ad4fac9c';
-import { SEA_PLACES } from './ch2.js?v=4bc9ad4fac9c';
-import { SHOPS } from '../data/shops.js?v=4bc9ad4fac9c';
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js?v=4bc9ad4fac9c';
-import { attachWorkQuests15, WQ15 } from './work-quests15.js?v=4bc9ad4fac9c';
-import { PART4_C13A_OPEN, C13A, C13A_ACT0, C13A_TRACKS, C13A_TABLE, C13A_BOSS_ART } from './c13a-flags.js?v=4bc9ad4fac9c';
+import { T } from '../tiles.js?v=66e3657414f7';
+import { npc } from './npc.js?v=66e3657414f7';
+import { parseRows16 } from './past.js?v=66e3657414f7';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=66e3657414f7';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=66e3657414f7';
+import { swapMedalId } from '../data/chest-swap.js?v=66e3657414f7';
+import { SEA_PLACES } from './ch2.js?v=66e3657414f7';
+import { SHOPS } from '../data/shops.js?v=66e3657414f7';
+import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js?v=66e3657414f7';
+import { attachWorkQuests15, WQ15 } from './work-quests15.js?v=66e3657414f7';
+import { PART4_C13A_OPEN, C13A, C13A_ACT0, C13A_TRACKS, C13A_TABLE, C13A_BOSS_ART } from './c13a-flags.js?v=66e3657414f7';
 import {
   C13A_MAP, C13A_MAP_IDS, C13A_STORE_MAPS, C13A_MARK, C13A_CAPITAL, C13A_KING, C13A_BOSS, C13A_SNACK_NAME, C13A_HOST, C13A_CHIEF,
   C13A_TOWN_NAME, C13A_ROAD_NAME, C13A_VILLAGE_NAME, C13A_STORE_NAME, C13A_FOREST_NAME, C13A_CAVE_NAME,
-} from './c13a-names.js?v=4bc9ad4fac9c';
+} from './c13a-names.js?v=66e3657414f7';
 import {
   CAPITAL_EAST13A, CAPITAL_BACK13A, CAPITAL_GUARD13A, ROAD_ROWS13A, ROAD_POS13A, TOWN_BLOCK13A, VILLAGE_BLOCK13A, TOWN_ROWS13A, TOWN_POS13A,
   VILLAGE_ROWS13A, VILLAGE_POS13A, STORE_ROWS13A, STORE_POS13A, CAVE_ROWS13A, CAVE_POS13A,
-} from './c13a-rows.js?v=4bc9ad4fac9c';
+} from './c13a-rows.js?v=66e3657414f7';
 
 export const CH13A_MAPS = [...C13A_MAP_IDS];
 // 水の 都の 東の 門が 開く フラグ（幕が 閉じて いる 間は だれも 持たない c13a_start … 開かない）

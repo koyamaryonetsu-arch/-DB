@@ -1,40 +1,42 @@
 // モンスターの え（ベクターで かいて ドットえに へんかん）
 // すべて オリジナルの デザイン
 // 2ばいの こまかさで かいて ドットえに → Scale2x で 4ばい → ひかり・かげ・ふちどり（res 4）
-import { makeCanvas, ctxOf, pixelize, shade, painterFrom, scale2x, outline2, volumeShade } from './pixel.js?v=4bc9ad4fac9c';
-import { MONSTERS } from '../../shared/data/monsters.js?v=4bc9ad4fac9c';
-import { tintCanvas } from './themes.js?v=4bc9ad4fac9c';
-import { addNightArt } from './night-art.js?v=4bc9ad4fac9c';
-import { addRareArt } from './rare-art.js?v=4bc9ad4fac9c';
-import { addCh3Art } from './ch3-art.js?v=4bc9ad4fac9c';
-import { addCh4Art } from './ch4-art.js?v=4bc9ad4fac9c';
-import { addFamilyArt } from './family-art.js?v=4bc9ad4fac9c';
+import { makeCanvas, ctxOf, pixelize, shade, painterFrom, scale2x, outline2, volumeShade } from './pixel.js?v=66e3657414f7';
+import { MONSTERS } from '../../shared/data/monsters.js?v=66e3657414f7';
+import { tintCanvas } from './themes.js?v=66e3657414f7';
+import { addNightArt } from './night-art.js?v=66e3657414f7';
+import { addRareArt } from './rare-art.js?v=66e3657414f7';
+import { addCh3Art } from './ch3-art.js?v=66e3657414f7';
+import { addCh4Art } from './ch4-art.js?v=66e3657414f7';
+import { addFamilyArt } from './family-art.js?v=66e3657414f7';
 // より道 2.0: 手配書の 板・雪の やま（qv-art.js）
-import { addQvArt } from './qv-art.js?v=4bc9ad4fac9c';
-import { addR23Art } from './r23-art.js?v=4bc9ad4fac9c';
-import { addCh5Art } from './ch5-tower-art.js?v=4bc9ad4fac9c';
-import { addKumoiArt } from './ch5-kumoi-mon-art.js?v=4bc9ad4fac9c';
-import { addHoshiyomiArt } from './ch5-hoshiyomi-mon-art.js?v=4bc9ad4fac9c';
-import { addEarthArt } from './ch5-earth-mon-art.js?v=4bc9ad4fac9c';
-import { addPhantomArt } from './ch5-phantom-art.js?v=4bc9ad4fac9c';
+import { addQvArt } from './qv-art.js?v=66e3657414f7';
+// 職業クエスト 2.0: クエストだけの ボス（もとの 魔物の 絵の 色がえ。'mon:<id>' の NPC でも 同じ 色で 見える）
+import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js?v=66e3657414f7';
+import { addR23Art } from './r23-art.js?v=66e3657414f7';
+import { addCh5Art } from './ch5-tower-art.js?v=66e3657414f7';
+import { addKumoiArt } from './ch5-kumoi-mon-art.js?v=66e3657414f7';
+import { addHoshiyomiArt } from './ch5-hoshiyomi-mon-art.js?v=66e3657414f7';
+import { addEarthArt } from './ch5-earth-mon-art.js?v=66e3657414f7';
+import { addPhantomArt } from './ch5-phantom-art.js?v=66e3657414f7';
 // 第37回 A: サファラ闘技場の 王者（arena-art.js）
-import { addArenaArt } from './arena-art.js?v=4bc9ad4fac9c';
+import { addArenaArt } from './arena-art.js?v=66e3657414f7';
 // 第5章 Step 9: ノクト（本気）・魔王ソリトゥス（ch5-final-mon-art.js）
-import { addFinalArt } from './ch5-final-mon-art.js?v=4bc9ad4fac9c';
+import { addFinalArt } from './ch5-final-mon-art.js?v=66e3657414f7';
 // 第2部 第6章 Step 1・2: 千年前・時の祠・時の遺跡の 魔物と サンドクロック・ギアドン（ch6-past-art.js）
-import { addPastArt } from './ch6-past-art.js?v=4bc9ad4fac9c';
+import { addPastArt } from './ch6-past-art.js?v=66e3657414f7';
 // 第2部 第6章 Step 3・4: 星めぐりの古道の 魔物と 星くいのよる鳥・ペンデュラ（ch6-road-art.js）
-import { addRoadArt } from './ch6-road-art.js?v=4bc9ad4fac9c';
+import { addRoadArt } from './ch6-road-art.js?v=66e3657414f7';
 // 第2部 第6章 Step 5: 止まった時計塔の 魔物と カリヨン（ch6-tokei-art.js）
-import { addTokeiArt } from './ch6-tokei-art.js?v=4bc9ad4fac9c';
+import { addTokeiArt } from './ch6-tokei-art.js?v=66e3657414f7';
 // 第2部 第6章 Step 6: 時計塔 6〜10階の 魔物・ゼンマイ・歯車（ch6-tokei6-art.js）
-import { addTokei6Art } from './ch6-tokei6-art.js?v=4bc9ad4fac9c';
+import { addTokei6Art } from './ch6-tokei6-art.js?v=66e3657414f7';
 // 第2部 第7章 第1幕: 手下の 魔物・ウツボきょうだい・オクタリア・声の貝（c7-art.js）
-import { addC7Art } from './c7-art.js?v=4bc9ad4fac9c';
+import { addC7Art } from './c7-art.js?v=66e3657414f7';
 // 第44回: ポケモン（第1だん 19しゅるい。pokemon-art.js）
-import { addPokemonArt } from './pokemon-art.js?v=4bc9ad4fac9c';
+import { addPokemonArt } from './pokemon-art.js?v=66e3657414f7';
 // 第45回: ドラクエふう（配合だけの 第2だん 11しゅるい。dqm-art.js）
-import { addDqmArt } from './dqm-art.js?v=4bc9ad4fac9c';
+import { addDqmArt } from './dqm-art.js?v=66e3657414f7';
 
 export const MRES = 4; // できあがりの こまかさ（せかいの 1ドットを 4×4 で かく）
 const OUT = '#130d24';
@@ -870,6 +872,11 @@ addTokei6Art(MONSTER_ART);
 addC7Art(MONSTER_ART);
 addPokemonArt(MONSTER_ART);
 addDqmArt(MONSTER_ART);
+// 職業クエスト 2.0: ボスの 絵（もとの 絵 ＋ 色がえ ＋ 大きさ。地図の 上の ボスの すがたも この 絵）
+for (const [id, m] of Object.entries(MONSTERS_JQ)) {
+  const base = MONSTER_ART[m.art];
+  if (base && !MONSTER_ART[id]) MONSTER_ART[id] = { ...base, size: base.size.map((v) => Math.round(v * (m.artScale || 1))), tint: m.tint };
+}
 
 const cache = new Map();
 
