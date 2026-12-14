@@ -69,10 +69,10 @@ async function finish(bot, c, q) {
 
 // ───────────── 1. 表 ─────────────
 test('J2 の 表: 6つの 系統・J1 と かぶらない 町・ちがう ボスの しかけ・ちがう ★5・その 町に 行ける ころから', () => {
-  assert.equal(JOB_QUESTS.length, 12);
+  assert.equal(JOB_QUESTS.length, 16, 'J3 で 4こ ふえた（test/job-quests-j3.test.js）');
   const qs = J2.map((l) => JQ_BY_LINE[l]);
   assert.deepEqual(qs.map((q) => q.roots[0]), ['civil_local', 'schoolkid', 'cook', 'ballplayer', 'railman', 'idol']);
-  assert.equal(new Set(JOB_QUESTS.map((q) => q.town)).size, 12, '12の 町は ばらばら');
+  assert.equal(new Set(JOB_QUESTS.map((q) => q.town)).size, 16, '16の 町は ばらばら');
   // 町の マップも J1 と かぶらない
   const mapOf = (q) => npcAnywhere(q.npc).map;
   const j1Maps = new Set(J1.map((l) => mapOf(JQ_BY_LINE[l])));
@@ -88,7 +88,7 @@ test('J2 の 表: 6つの 系統・J1 と かぶらない 町・ちがう ボス
   assert.deepEqual(kinds, ['callHelp', 'mirage', 'drainHp', 'chant', 'burrow', 'stance']);
   // ★5 は どれも ちがう 強さの 組み合わせ
   const sig = JOB_QUESTS.map((q) => JSON.stringify([ITEMS[q.reward.item].bonus, ITEMS[q.reward.item].resist, ITEMS[q.reward.item].crit, ITEMS[q.reward.item].mpRegen]));
-  assert.equal(new Set(sig).size, 12);
+  assert.equal(new Set(sig).size, 16);
   for (const q of qs) {
     const enc = FIXED_ENCOUNTERS[`jq_${q.line}_boss`];
     assert.ok(enc.loseOk && enc.boss && !enc.canFlee && enc.partyLv === q.lv, `${q.id}: ボス戦（いちばん 低い Lv は その 町の ころ）`);

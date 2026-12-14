@@ -4,6 +4,9 @@
 // 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（本当に 戦う 通しは test/c12b.test.js）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { MONSTER_ART as MONSTER_ART_ALL } from '../public/js/client/render/monsters.js';
+import { MONSTERS as MONSTERS_ALL } from '../public/js/shared/data/monsters.js';
+const MONSTER_ART_JQ = (sp) => MONSTER_ART_ALL[sp] || MONSTER_ART_ALL[MONSTERS_ALL[sp]?.art];
 import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/shared/maps/index.js';
 import { T } from '../public/js/shared/tiles.js';
 import { C12B, C12B_LINE, C12B_ACT0, C12B_GANG, C12B_BATTLE, C12B_TABLE, C12B_SHOP, PART4_C12B_OPEN } from '../public/js/shared/maps/c12b-flags.js';
@@ -313,11 +316,13 @@ test('船の 絵（家族が 名前を つけた 船）・人と 物の 絵が �
     assert.ok(p.w === 30 && p.h === 26, '星の船・砂の船と 同じ 大きさ');
   }
   const sprites = new Set();
-  for (const id of C12B_MAP_IDS) for (const n of MAPS[id].npcs) sprites.add(n.sprite);
+  // 職業クエスト 2.0 の 物（道を ふさぐ 魔物・黒板 など。jq_）は 'mon:' の 絵で よい（下で 絵が あるかを 見る）
+  for (const id of C12B_MAP_IDS) for (const n of MAPS[id].npcs) if (!n.id.startsWith('jq_')) sprites.add(n.sprite);
   for (const n of MAPS.sea.npcs.filter((q) => q.id.startsWith('c12b'))) sprites.add(n.sprite);
   for (const s of ['c12b_raft', 'c12b_witch_s']) sprites.add(s);
   const generic = new Set(['lighthouse_lit', 'c12a_ship_done', 'woman', 'merchant', 'banker_m', 'banker', 'onsen_granny', 'fisher', 'boy', 'girl', 'peddler', 'sailor']);
   for (const s of sprites) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
+  for (const id of Object.keys(MAPS)) for (const n of MAPS[id].npcs) if (n.id.startsWith('jq_') && n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART_JQ(n.sprite.slice(4)), `絵: ${n.sprite}`);
 });
 
 // ───── 遊ぶ 手 ─────

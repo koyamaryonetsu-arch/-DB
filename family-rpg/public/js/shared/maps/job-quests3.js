@@ -115,7 +115,7 @@ export const JQ3_NPCS = [
   ['c12b_town', 'jq_okan_cave_in', '南の岸の岩のすき間', 'mon:fq_dig_hole', 'jq_okan_cave_in', 27, 19, { show: on('okan'), entry: 'jq_okan_cave' }],
   ['c12b_town', 'jq_okan_bossmon', 'すみはきの大イカ', 'mon:jq_b_squid', 'jq_okan_boss', 16, 19, { show: bossShow('okan') }],
   ['c12b_town', 'jq_okan_feast1', 'ごちそうを食べる漁師', 'fisher', 'jq_okan_feast', 12, 11, { show: done('okan') }],
-  ['c12b_town', 'jq_okan_kid1', '港のちびっこ', 'girl', 'jq_okan_kids', 19, 13, { show: done('okan'), wander: 1 }],
+  ['c12b_town', 'jq_okan_kid1', '港のちびっこ', 'girl', 'jq_okan_kids', 9, 11, { show: done('okan'), wander: 1 }],
   // ── 気象予報士: 風車の都ウィンデル（c13c_town。広場の 東・北西の しげみと 大風車・北東の 観測台。外の 西の 山道に かざみガラス）──
   ['c13c_town', 'jq_kishou_host', '風まつりの係のソヨカ', 'girl', 'jq_kishou_host', 30, 14, { show: open('kishou') }],
   ['c13c_town', 'jq_kishou_chart', 'しげみにひっかかった紙', 'mon:fq_note', 'jq_kishou_chart', 3, 3, { show: notDone('kishou'), solid: false }],

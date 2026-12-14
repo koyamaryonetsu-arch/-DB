@@ -175,7 +175,7 @@ export const JQ_ABILITIES = {
   mjq_okan_splash: {
     name: 'すみの大しぶき', kind: 'monster', mp: 0, target: 'enemies',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.95 }, { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.9 }] },
-    cast: '{a}の、すみの大しぶき！\n辺りが、真っ黒になった！', anim: 'big_wave',
+    cast: '{a}の、すみの大しぶき！\n辺りが、真っ黒になった！', anim: 'breath',
     desc: 'すみをはいて、敵みんなにダメージ。守りも下がる。',
   },
   // ── 気象予報士: あらし雲の大入道（大つむじ風 … 強くした 力を 吹き飛ばす）──

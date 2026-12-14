@@ -84,10 +84,10 @@ async function playLose(bot, max = 30000) {
 
 // ───────────── 1. 表・人・だいほん ─────────────
 test('表: 1回目の 6こ（戦士・魔法使い・僧侶・武闘家・旅芸人・会社員の 系統）・5つの 段・ボス・ごほうび', () => {
-  // J2 で 6こ ふえた（test/job-quests-j2.test.js）。ここは 12こ とも 同じ 形かを 見る
-  assert.equal(JOB_QUESTS.length, 12);
+  // J2 で 6こ・J3 で 4こ ふえた（test/job-quests-j2.test.js・test/job-quests-j3.test.js）。ここは 16こ とも 同じ 形かを 見る
+  assert.equal(JOB_QUESTS.length, 16);
   assert.deepEqual(JOB_QUESTS.slice(0, 6).map((q) => q.roots[0]), ['warrior', 'mage', 'priest', 'monk', 'performer', 'salaryman']);
-  assert.equal(new Set(JOB_QUESTS.map((q) => q.town)).size, 12, '町は ばらばら');
+  assert.equal(new Set(JOB_QUESTS.map((q) => q.town)).size, 16, '町は ばらばら');
   for (const q of JOB_QUESTS) {
     assert.ok(JOBS[q.roots[0]] && q.job === JOBS[q.roots[0]].name, `${q.id}: 系統`);
     assert.ok(SCRIPTS[q.npc] && npcAnywhere(q.npc), `${q.id}: たのむ 人`);
@@ -135,7 +135,7 @@ test('人と 物: だいほん・場所（歩ける 所）・小さな ダンジ
     assert.ok(Object.values(JQ_ENTRIES).some((e) => e.room === rid), `${rid}: 入り口`);
   }
   for (const id of JQ_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && JQ_SCRIPTS[id], id);
-  assert.equal(JQ_NPCS.filter((r) => r[7].entry).length, 12);
+  assert.equal(JQ_NPCS.filter((r) => r[7].entry).length, 16);
 });
 
 test('漢字・ネタバレ: 文の きまり（まぜ書き・むずかしすぎる 漢字・スペース・ひらがなの まま 0）・本編の ひみつに ふれない', () => {
@@ -379,9 +379,9 @@ test('お仕事いらい板: 職業クエストを はる（前の 67こは と�
   const { bot, c } = await setup(931, { job: 'mage' });
   const x = { flag: F(c), partyChars: () => [c], c };
   assert.equal(FAMILY_QUESTS.length, 67);
-  // 第1部 クリアの ころに 出る 職業クエスト（J2 の 6こは その 町に 行ける ころから。王都サファラだけ 第1部）
+  // 第1部 クリアの ころに 出る 職業クエスト（J2・J3 は その 町に 行ける ころから。王都サファラ・カモメ港・ユノハは 第1部）
   const open = JOB_QUESTS.filter((q) => q.open.every((k) => c.flags[k]));
-  assert.equal(open.length, 7);
+  assert.equal(open.length, 9);
   assert.deepEqual(boardList(x).map((q) => q.id), open.map((q) => q.id), 'はじめは 職業クエストだけ');
   // 前の お仕事いらいの とちゅう（受けた・始めた）
   c.flags[FQ.acStart] = true;

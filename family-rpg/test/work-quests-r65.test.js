@@ -309,8 +309,8 @@ test('お仕事いらい板: カーソルを合わせると 必要な職業（�
   const ch = msgs.find((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').steps.at(-1);
   assert.equal(ch.length, 4);
   assert.equal(ch[3].length, ch[2].length);
-  // 職業クエスト 2.0: 1まい目は 職業クエスト（マスターした 人でも よい・称号も 出る）
-  assert.match(ch[3][0], /^必要な職業：戦士の系統（マスターした人でもよい）（○いる）\nごほうび：守り刀のお守り・職業の種×2・称号「竜守りの村の用心棒」\n5000ゴールド・小さなメダル3まい$/);
+  // 職業クエスト 2.0: 1まい目は 職業クエスト（見せ場に その 系統の 人か マスターした 人。称号も 出る。J3 の 見直しで 文を 分かりやすく）
+  assert.match(ch[3][0], /^見せ場に必要：戦士の系統の人か、マスターした人（○いる）\nごほうび：守り刀のお守り・職業の種×2・称号「竜守りの村の用心棒」\n5000ゴールド・小さなメダル3まい$/);
   assert.equal(ch[3].at(-1), '');
   // 画面: えらぶ 物の せつめいの わく
   const ui = fs.readFileSync(new URL('../public/js/client/ui/script.js', import.meta.url), 'utf8');
@@ -337,7 +337,7 @@ test('お仕事いらい板: 「このいらいを、受ける？」→ はい �
   // 板の 一らんに「（受けている）」
   msgs = await talkTo(bot, 'fq_board', [7]);
   const page1 = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1))[0];
-  assert.equal(page1[2][1], `${qd.name}（受けている）`);
+  assert.equal(page1[2][1], `${qd.name}（${qd.job}）（受けている）`, '職業の 名前つき（J3 の 見直し）');
   // 会って 受けると、ふつうの 続き（板の しるしは のこる）
   await talkTo(bot, qd.npc, [0]);
   assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'jq_mag_p1');
