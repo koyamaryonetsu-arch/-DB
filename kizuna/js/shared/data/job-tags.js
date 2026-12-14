@@ -312,7 +312,7 @@ Object.assign(JOB_TAGS, {
 });
 
 // 第98回: きずなの職業（data/jobs-r98-*.js の tags。一覧は kizuna.js。新しい タグは 作らない）
-import { kizunaMap } from './kizuna.js?v=a378a462d160';
+import { kizunaMap } from './kizuna.js?v=4bc9ad4fac9c';
 Object.assign(JOB_TAGS, kizunaMap('tags'));
 
 // そのタグの 職業（JOB_TAGS の じゅん）

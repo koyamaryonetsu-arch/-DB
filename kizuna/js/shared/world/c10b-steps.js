@@ -17,13 +17,13 @@
 // ・3回 見つかる（か 起こす）と 見はりが 1ぴき へる（その 階ごと。ease の だん）
 // ・おくの レバーで、パーティーの みんなの 見はりが ねむる（world.c10bSleep。セーブしない）
 // ・回線が 切れて もどった 時: その 部屋の 入口
-import { MAPS, effectiveTile, isBlocked, canStand, standSpot } from '../maps/index.js?v=a378a462d160';
-import { T } from '../tiles.js?v=a378a462d160';
-import { C10B_MAP, C10B_SNEAK_MAPS, C10B_WATER_START, C10B_NOISE_MAX, C10B_CAUGHT_EASE, C10B_BATTLE } from '../maps/c10b-flags.js?v=a378a462d160';
-import { owlDir10b, activeOwls10b, owlView10b, watchedCells10b, hidden10b, roomAt10b } from '../maps/c10b-sneak.js?v=a378a462d160';
-import { BLUE1_POS } from '../maps/c10b-rows.js?v=a378a462d160';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=a378a462d160';
-import { runSteps } from './scripts.js?v=a378a462d160';
+import { MAPS, effectiveTile, isBlocked, canStand, standSpot } from '../maps/index.js?v=4bc9ad4fac9c';
+import { T } from '../tiles.js?v=4bc9ad4fac9c';
+import { C10B_MAP, C10B_SNEAK_MAPS, C10B_WATER_START, C10B_NOISE_MAX, C10B_CAUGHT_EASE, C10B_BATTLE } from '../maps/c10b-flags.js?v=4bc9ad4fac9c';
+import { owlDir10b, activeOwls10b, owlView10b, watchedCells10b, hidden10b, roomAt10b } from '../maps/c10b-sneak.js?v=4bc9ad4fac9c';
+import { BLUE1_POS } from '../maps/c10b-rows.js?v=4bc9ad4fac9c';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=4bc9ad4fac9c';
+import { runSteps } from './scripts.js?v=4bc9ad4fac9c';
 
 const BLUE1 = C10B_MAP.blue1;
 const partyKey = (s) => s?.partyId || s?.id;

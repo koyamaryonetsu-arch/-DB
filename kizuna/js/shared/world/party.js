@@ -5,16 +5,16 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
-import { offList } from '../cmd-off.js?v=a378a462d160';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=a378a462d160';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=a378a462d160';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=a378a462d160';
-import { MONSTERS } from '../data/monsters.js?v=a378a462d160';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=a378a462d160';
-import { SLOTS, ITEMS } from '../data/items.js?v=a378a462d160';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=a378a462d160';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=a378a462d160';
-import { difficultyOf } from '../data/difficulty.js?v=a378a462d160';
+import { offList } from '../cmd-off.js?v=4bc9ad4fac9c';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=4bc9ad4fac9c';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=4bc9ad4fac9c';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=4bc9ad4fac9c';
+import { MONSTERS } from '../data/monsters.js?v=4bc9ad4fac9c';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=4bc9ad4fac9c';
+import { SLOTS, ITEMS } from '../data/items.js?v=4bc9ad4fac9c';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=4bc9ad4fac9c';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=4bc9ad4fac9c';
+import { difficultyOf } from '../data/difficulty.js?v=4bc9ad4fac9c';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
@@ -62,10 +62,10 @@ export function companionOf(c, key) {
 }
 
 // 魔物あずかり所（第43回 C。world/storage.js）
-//   c.storage … あずけた 魔物（仲間と 同じ 形 { key, kind: 'monster', species, char }）。60 まで。仲間の 40 とは 別に 数える
+//   c.storage … あずけた 魔物（仲間と 同じ 形 { key, kind: 'monster', species, char }）。200 まで（H 係で 60 → 200）。仲間の 40 とは 別に 数える
 //   あずけた 魔物は 戦わない・育たない。酒場の 配合の 親には なれる（world/breed.js の breedEntry）
 //   古い セーブには ない（空の ならびに する）
-export const STORAGE_MAX = 60;
+export const STORAGE_MAX = 200;
 export function ensureStorage(c) {
   if (!Array.isArray(c.storage)) c.storage = [];
   c.storage = c.storage.filter((e) => e && e.key && e.char && e.kind === 'monster');

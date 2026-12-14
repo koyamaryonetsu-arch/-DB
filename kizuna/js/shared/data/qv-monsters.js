@@ -1,5 +1,5 @@
 // より道 2.0（攻めの クエスト。docs/plan-quests-v2.md）の 手配の 魔物 4体（B 追う クエスト）
-// monsters.js（MONSTERS）が まぜる。ここは ほかの データを import しない（じゅんかんを さける）
+// monsters.js（MONSTERS）が まぜる。ここは ほかの データを import しない（じゅんかんを さける。import の ない qv-tiers.js・qv-items.js だけ 読む）
 //
 // ・どれも 今 いる 魔物の 絵の 色がえ（art ＋ tint）。名前つきの 強い 魔物（boss。手配書で 受けると フィールドに 1体 だけ 出る）
 // ・強さは その ころの 物語の ボスより 少し 下〜同じ くらい（tools/sim-quests-v2.mjs で はかった。完全オートでも 5わり いじょう）
@@ -9,6 +9,9 @@
 // ・戦いの 人数で 強さを 合わせる（people … [1人, 2人, 3人, 4人, 5人] の HP・攻撃・速さの 倍率。4人・5人は 1。data/quests-v2.js の scaleByPeople）
 //   人数 … 家族・家族の 仲間・酒場の 仲間・ゲスト（魔物の 仲間は 半人ぶん）。tools/sim-quests-v2.mjs で どの 人数も 5わり いじょうに した
 // ・ふつうの 戦いには 出ない（出現表に 入れない）。図鑑の 数にも 入れない（Object.keys に 出さない … 下の さいご）
+
+import { tierMon } from './qv-tiers.js?v=4bc9ad4fac9c';
+import { QV_ITEM } from './qv-items.js?v=4bc9ad4fac9c';
 
 const BOSS_STATUS = { sleep: 0, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 
@@ -62,13 +65,95 @@ export const MONSTERS_QV = {
   },
 };
 
-// 素材の ドロップ（loot.js の MAT_DROPS に まぜる。2回に 1回）
+// 素材の ドロップ（loot.js の MAT_DROPS に まぜる。2回に 1回。上の 段の 魔物も 同じ 素材を 落とす … 下の makeTiers）
 export const QV_MAT_DROPS = {
   [QV_MON.deer]: ['qv_gold_antler', 2],
   [QV_MON.bird]: ['qv_blue_plume', 2],
   [QV_MON.frog]: ['qv_rain_orb', 2],
   [QV_MON.crab]: ['qv_rainbow_shell', 2],
 };
+
+// ───────────── 強さの 段（H 係。docs/plan-job-quests-v2.md の 2。段の 名前と id の きまりは qv-tiers.js）─────────────
+//   手配書で 受ける 時に 段を えらぶ。上の 段は もとの 魔物の 写し（絵・色・弱点・人数の 表は 同じ）に 下の 数を 上書きした 魔物（id は もとの id ＋ _1〜_4）
+//   [上級, 超級, 伝説, 幻] の じゅん。
+//     lv … レベル（手配書の「おすすめLv」にも 出す）/ hp・str・def・agi・mag … 数 / dmgK … 味方に 与える ダメージの 倍率（呪文も かかる）/
+//     turns … 1回の 番で 動く 回数（超級から 2回）/ speed … こうどうゲージの 速さ / add … 足す 技（abilities-qv.js）/
+//     phase … HPが へった 時の しかけ（battle.js の checkPhase。hpBelow・turns・buff・addActions）/ k … 経験値・お金の 倍率
+//   めやす（tools/sim-quests-v2.mjs の 段の 物さし。超級職 4人・完全オート・その Lv の 店の いちばん よい 品）:
+//     上級 … 物語の ボス くらい（7〜8わり）/ 超級 … 物語の ボスより 強い（6〜7わり）/ 伝説 … やりこみ（5わり 前後）/
+//     幻 … Lv180 の 4人でも 手ごわい（完全オートで 3〜4わり。作戦と 準備で 勝てる）
+const T = (lv, hp, str, def, agi, mag, dmgK, turns, speed, add, phase, k) => ({ lv, hp, str, def, agi, mag, dmgK, turns, speed, add, phase, k });
+const PH = (hpBelow, msg, o = {}) => ({ hpBelow, msg: [msg], ...o });
+export const QV_TIER_STATS = {
+  [QV_MON.deer]: [
+    T(80, 17000, 462, 250, 170, 420, 2.8, 2, 1.05, ['mqv_sweep'], null, 2),
+    T(105, 25000, 607, 300, 210, 700, 2.24, 2, 1.15, ['mqv_sweep', 'mqv_crush'], null, 3),
+    T(140, 45000, 835, 400, 260, 1100, 1.71, 2, 1.25, ['mqv_sweep', 'mqv_crush', 'mqv_deer_light', 'mqv_dispel'],
+      PH(0.5, '大ジカの角が、金色にもえ上がった！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
+    T(180, 65000, 1133, 480, 300, 1500, 1.42, 2, 1.3, ['mqv_sweep', 'mqv_crush', 'mqv_deer_light', 'mqv_dispel', 'mqv_roar'],
+      PH(0.5, '大ジカの角が、金色にもえ上がった！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
+  ],
+  [QV_MON.bird]: [
+    T(100, 17000, 2520, 260, 280, 1200, 0.63, 1, 2.3, ['m8n_bs_flame', 'mqv_sweep'], null, 2),
+    T(120, 24000, 2640, 300, 300, 1300, 0.6, 2, 1.3, ['mqv_sweep', 'mqv_crush'], null, 3),
+    T(150, 36000, 2760, 400, 320, 1400, 0.77, 2, 1.35, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel'],
+      PH(0.5, '青い火の鳥の火が、白くかがやいた！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
+    T(180, 48000, 2880, 480, 340, 1500, 0.69, 2, 1.4, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel', 'mqv_roar'],
+      PH(0.5, '青い火の鳥の火が、白くかがやいた！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
+  ],
+  [QV_MON.frog]: [
+    T(145, 16000, 2163, 480, 280, 1200, 0.87, 1, 3.0, ['mqv_sweep'], null, 2),
+    T(155, 22000, 2266, 500, 290, 1300, 0.76, 2, 1.65, ['mqv_sweep', 'mqv_crush'], null, 3),
+    T(165, 30000, 2369, 520, 300, 1400, 0.66, 2, 1.75, ['mqv_sweep', 'mqv_crush', 'mqv_frog_rain', 'mqv_dispel'],
+      PH(0.5, '大ガエルが鳴くと、空が真っ暗になった！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
+    T(180, 40000, 2472, 540, 320, 1500, 0.51, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mqv_frog_rain', 'mqv_dispel', 'mqv_roar'],
+      PH(0.5, '大ガエルが鳴くと、空が真っ暗になった！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
+  ],
+  [QV_MON.crab]: [
+    T(148, 17000, 2205, 620, 240, 1100, 0.85, 1, 3.0, ['mqv_sweep'], null, 2),
+    T(158, 25000, 2310, 640, 250, 1200, 0.76, 2, 1.65, ['mqv_sweep', 'mqv_crush'], null, 3),
+    T(168, 32000, 2415, 660, 260, 1300, 0.67, 2, 1.75, ['mqv_sweep', 'mqv_crush', 'mqv_crab_wave', 'mqv_dispel'],
+      PH(0.5, '大ガニのこうらが、七色にまぶしく光った！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
+    T(180, 42000, 2520, 680, 280, 1400, 0.53, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mqv_crab_wave', 'mqv_dispel', 'mqv_roar'],
+      PH(0.5, '大ガニのこうらが、七色にまぶしく光った！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
+  ],
+};
+// 幻の 魔物が 落とす ★5の 素材（qv-items.js）
+const STAR5_MAT = { [QV_MON.deer]: QV_ITEM.antler5, [QV_MON.bird]: QV_ITEM.plume5, [QV_MON.frog]: QV_ITEM.rainOrb5, [QV_MON.crab]: QV_ITEM.shell5 };
+// 足す 技の 重み（もとの 技と まぜる。強い 技は つづけて 出さない）
+const ADD_W = { mqv_sweep: [2, null], mqv_crush: [1, 'notRecent:mqv_crush'], mqv_dispel: [1, 'notRecent:mqv_dispel'], mqv_roar: [1, 'notRecent:mqv_roar'] };
+const addAction = (id) => {
+  const [w, cond] = ADD_W[id] || [2, `notRecent:${id}`];
+  return cond ? { w, id, cond } : { w, id };
+};
+// 人数の 表を 1 に 近づける わりあい（幻の 時。上級は その 1/4・超級は 2/4・伝説は 3/4）。
+//   少ない 人数の 時の やさしさは 魔物ごとに ちがう ので、tools/sim-quests-v2.mjs（solo・p2・p3）で 魔物ごとに 合わせた
+const PEOPLE_PULL = { [QV_MON.deer]: 0.2, [QV_MON.bird]: 0.35, [QV_MON.frog]: 0.08, [QV_MON.crab]: 0.06 };
+// 上の 段の 魔物を 作る（もとの 魔物の 写し ＋ 段の 数）
+function makeTier(id, t, s) {
+  const m = MONSTERS_QV[id];
+  const have = new Set(m.actions.map((a) => a.id));
+  const actions = [...m.actions, ...s.add.filter((a) => !have.has(a)).map(addAction)];
+  const out = {
+    ...m, lv: s.lv, hp: s.hp, str: s.str, def: s.def, agi: s.agi, mag: s.mag, mp: 9999,
+    exp: Math.round(m.exp * s.k), gold: Math.round(m.gold * s.k),
+    turns: s.turns, speed: s.speed, dmgK: s.dmgK, actions,
+    // 人数の 表: もとの 表を 上の 段ほど 1（4人と 同じ）に 近づける（少ない 人数でも 上の 段は 手ごわい）
+    people: Object.fromEntries(Object.entries(m.people).map(([k, a]) => [k, a.map((v) => Math.round((v + (1 - v) * PEOPLE_PULL[id] * (t / 4)) * 100) / 100)])),
+    artScale: Math.round(m.artScale * (1 + 0.02 * t) * 100) / 100, // 上の 段ほど 少し 大きい（幻で 8%）
+    qvTier: t, qvBase: id,
+  };
+  if (s.phase) out.phases = [{ ...s.phase, addActions: (s.phase.addActions || []).map(addAction) }];
+  return out;
+}
+for (const [id, list] of Object.entries(QV_TIER_STATS)) {
+  list.forEach((s, i) => {
+    const t = i + 1;
+    MONSTERS_QV[tierMon(id, t)] = makeTier(id, t, s);
+    // 幻の 魔物は ★5の 素材を 4回に 1回 落とす（はじめての ごほうびの ほかに。もとの 素材は 上の 段も 同じ）
+    QV_MAT_DROPS[tierMon(id, t)] = t === 4 ? [STAR5_MAT[id], 4] : QV_MAT_DROPS[id];
+  });
+}
 
 // 数えない 形で MONSTERS に 入れる（図鑑の ならび・魔物の 数・配合の 一覧には 出ない。MONSTERS[id] は ふつうに 引ける）
 export function addQvHidden(table) {

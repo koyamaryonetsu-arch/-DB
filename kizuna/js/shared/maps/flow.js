@@ -4,8 +4,8 @@
 //  ・流れの 先も 流れる 砂なら、その マスの むきへ（曲がる 流れも ある）
 //  ・流れる 砂では ない ゆかに 着いたら とまる。流れの 先が かべなら、その マスで とまる（そこからは 歩ける）
 //  ・ありじごく（ワープの マス）に 流れこむと、下の 階へ おちる
-import { TILE_INFO } from '../tiles.js?v=a378a462d160';
-import { effectiveTile, isBlocked } from './index.js?v=a378a462d160';
+import { TILE_INFO } from '../tiles.js?v=4bc9ad4fac9c';
+import { effectiveTile, isBlocked } from './index.js?v=4bc9ad4fac9c';
 
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 

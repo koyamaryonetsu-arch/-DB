@@ -3,16 +3,16 @@
 //     ダンジョンでしか 出ない ときは ダンジョンの 名前。図鑑で 見た 魔物は 名前、まだの 魔物は ？？？（場所は 出す）
 //   ・店で 売っている（data/shops.js）・宝箱（マップの chests）は そのまま 場所
 //   データから 自動で 作る（魔物や マップが ふえても 書きたさなくて よい）
-import { ITEMS } from './data/items.js?v=a378a462d160';
-import { MONSTERS } from './data/monsters.js?v=a378a462d160';
-import { MAT_DROPS, DROP_N } from './data/loot.js?v=a378a462d160';
-import { ENCOUNTER_TABLES } from './data/encounters.js?v=a378a462d160';
-import { NIGHT_ZONES } from './data/night.js?v=a378a462d160';
-import { SHOPS } from './data/shops.js?v=a378a462d160';
-import { MAPS } from './maps/index.js?v=a378a462d160';
+import { ITEMS } from './data/items.js?v=4bc9ad4fac9c';
+import { MONSTERS } from './data/monsters.js?v=4bc9ad4fac9c';
+import { MAT_DROPS, DROP_N } from './data/loot.js?v=4bc9ad4fac9c';
+import { ENCOUNTER_TABLES } from './data/encounters.js?v=4bc9ad4fac9c';
+import { NIGHT_ZONES } from './data/night.js?v=4bc9ad4fac9c';
+import { SHOPS } from './data/shops.js?v=4bc9ad4fac9c';
+import { MAPS } from './maps/index.js?v=4bc9ad4fac9c';
 // 第117回 G2班: 職業ごとの ★5 の 武器は 宝の地図の 主から（data/items-r117-job5.js・job5-loot.js）
-import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=a378a462d160';
-import { JOB5_TIER_LV } from './job5-loot.js?v=a378a462d160';
+import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=4bc9ad4fac9c';
+import { JOB5_TIER_LV } from './job5-loot.js?v=4bc9ad4fac9c';
 
 let cache = null;
 
@@ -25,6 +25,11 @@ export const EXTRA_SOURCES = {
   c12d_necklace: ['水の国の王からもらう（第4部第1章の最後）'],
   // 第4部 第2章 第4幕 B班: 第2章の 大事な 装備（物語の さいごに 4つの 国の 王が 1人 1つ わたす。items-c13d.js）
   c13d_bracelet: ['四つの国の王からもらう（第4部第2章の最後）'],
+  // 手配書の「幻」の 段を はじめて クリアした 時の ごほうび（★5の 素材。H 係。data/qv-items.js）
+  qv_gold_antler5: ['手配書「黄金の角の大ジカ」の幻の強さのごほうび', '幻の強さの大ジカがまれに落とす'],
+  qv_blue_plume5: ['手配書「青い火の鳥」の幻の強さのごほうび', '幻の強さの火の鳥がまれに落とす'],
+  qv_rain_orb5: ['手配書「雨よびの大ガエル」の幻の強さのごほうび', '幻の強さの大ガエルがまれに落とす'],
+  qv_rainbow_shell5: ['手配書「七色こうらの大ガニ」の幻の強さのごほうび', '幻の強さの大ガニがまれに落とす'],
 };
 
 // 第117回 G2班: 職業ごとの ★5 の 武器の 入手先（「宝の地図の主（炎の地図・Lv30から。金の地図で出やすい）」）

@@ -6,16 +6,18 @@
 // ・卵・仲間・魔物を けす 所は 世界の しくみ（QV_HOOKS。world/quests-v2.js が 入れる）
 // ・答え（作る 人むけ。家族への 報告には 書かない）: a1 配電盤 … 使う 物を 切ってから 1つずつ 上げる /
 //   a2 雪の 竜 … つららの 角と 青い 氷の 目 / a3 お弁当 … ふわふわ 雲の パンケーキ / a4 合い言葉 … 「せーの！」で みんなで / a5 ブランコ … みんなで 順番を 決めて 交代で（第127回 A班）
-import { S, N, proOf } from './fq-common.js?v=a378a462d160';
-import { ITEMS } from './items.js?v=a378a462d160';
-import { MONSTERS } from './monsters.js?v=a378a462d160';
-import { colorMon } from './variants.js?v=a378a462d160';
-import { QV_VEHICLES } from './qv-items.js?v=a378a462d160';
+import { S, N, proOf } from './fq-common.js?v=4bc9ad4fac9c';
+import { ITEMS } from './items.js?v=4bc9ad4fac9c';
+import { MONSTERS } from './monsters.js?v=4bc9ad4fac9c';
+import { colorMon, VARIANT_KINDS } from './variants.js?v=4bc9ad4fac9c';
+import { QV_VEHICLES } from './qv-items.js?v=4bc9ad4fac9c';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
-} from './quests-v2.js?v=a378a462d160';
+  QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierLv, wantedEnc, wantedTierReward,
+} from './quests-v2.js?v=4bc9ad4fac9c';
 
-// 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w)
+// 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w) /
+//   tierFriend(run, w, t) … 強さの 段の ごほうびの 色ちがいの 仲間（H 係）
 export const QV_HOOKS = {};
 
 const A = QV_MEET_BY_ID;
@@ -382,22 +384,66 @@ const a5Kid = ([k, , who, text]) => (x) => {
 };
 
 // ───────────── B. 手配書の 板（ルミナの町・しおさいの港）─────────────
+// 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）: 受ける 時に 段を えらぶ。まだ えらべない 段は 灰色（choice の 物 { label, right, off }）
+//   えらぶ 物ごとの せつめい（右か 下の まど）に その 段の ごほうび
+const tierLabelOf = (w, t, cleared) => ({
+  label: `${QV_TIERS[t]}${t < cleared ? '（クリア）' : ''}`, right: `おすすめLv${tierLv(w, t)}`, ...(tierOpen(cleared, t) ? {} : { off: true }),
+});
+export const tierRewardText = (w, t) => {
+  if (!(t > 0)) return rewardText(w);
+  const r = wantedTierReward(w, t);
+  const color = r.friend ? VARIANT_KINDS[r.friend.color]?.prefix : '';
+  return [
+    ...(r.items || []).map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`),
+    ...(r.egg ? ['超レアの魔物の卵'] : []),
+    ...(r.friend ? [`${color ? `${color}の` : ''}${MONSTERS[w.base]?.name || '魔物'}（仲間・＋${r.friend.plus}）`] : []),
+    `${r.gold}ゴールド`, ...(r.title ? [`称号「${r.title}」`] : []),
+  ].join('・');
+};
+const tierInfo = (w, t, cleared) => {
+  const lock = tierOpen(cleared, t) ? '' : `\n（「${QV_TIERS[t - 1]}」をクリアすると、選べる）`;
+  const got = t < cleared ? '\n（ごほうびは、もうもらった。素材は、倒すたびに落とすことがある）' : '';
+  return `${QV_TIERS[t]}の強さ（おすすめLv${tierLv(w, t)}）\nごほうび：${tierRewardText(w, t)}${got}${lock}`;
+};
+// 受ける（段を 書く。基本は 書かない）
+const takeTier = (w, t) => [
+  ['flag', qvFlag.on(w.id)],
+  ['call', (run) => setQv(owner(run), qvKey(w.id, 'k'), t)],
+  dirty, ['sync'],
+  ...N(`手配書を受けた！（強さ：${QV_TIERS[t]}）\n（地図に、最後に見た所のしるしが出る）`),
+];
+const tierPick = (w, x, cleared, q) => [
+  ['choice', q, [...QV_TIERS.map((_, t) => tierLabelOf(w, t, cleared)), 'やめておく'],
+    [...QV_TIERS.map((_, t) => (tierOpen(cleared, t) ? takeTier(w, t) : N(`「${QV_TIERS[t]}」は、まだ選べない。\n（1つ前の強さをクリアすると、選べる）`))), []],
+    [...QV_TIERS.map((_, t) => tierInfo(w, t, cleared)), '']],
+];
 const wantedPaper = (w, x) => {
   const on = x.flag(qvFlag.on(w.id)), done = x.flag(qvFlag.done(w.id)), friend = x.flag(qvFlag.friend(w.id));
-  const head = N(`手配書「${w.name}」\n最後に見たのは、${w.where}。${w.night ? '\n夜にだけ、姿を見せるらしい。' : ''}`, `ごほうび：${rewardText(w)}\n（とても強い魔物。しっかり準備してから、探しに行こう）`);
-  if (on) return [...head, ['choice', 'この手配を、やめる？', ['やめる', '続ける'], [[['unflag', qvFlag.on(w.id)], dirty, ['sync'], ...N('手配書を、板にもどした。（また受けると、続きからさがせる）')], []]]];
-  if (done && friend) return [...head, ...N(`${w.name}は、もうたおした。\n（${MONSTERS[w.base]?.name || '魔物'}が、仲間になってくれた）`)];
-  if (done) {
-    return [...head, ...N(`${w.name}は、もうたおした。\n…でも、また見かけたという、うわさがある。`),
-      ['choice', 'もう一度、探しに行く？', ['さがす', 'やめておく'], [[['flag', qvFlag.on(w.id)], dirty, ['sync'], ...N('（もう一度倒すと、仲間になりたがるかもしれない。ごほうびは、もうない）')], []]]];
+  const cleared = tierClearedOf(x.quest(qvKey(w.id, 'c')), done);
+  const head = N(`手配書「${w.name}」\n最後に見たのは、${w.where}。${w.night ? '\n夜にだけ、姿を見せるらしい。' : ''}`, `強さを選んで、受けられる。\n強いほど、ごほうびがよくなる。（強さをクリアすると、次の強さが選べる）`);
+  // まだ わたせて いない 仲間（仲間も 預かり所も いっぱいだった 時）
+  const pend = x.quest(qvKey(w.id, 'p')) || 0;
+  const give = pend > 0 ? [...N('手配書の係から、預かっていた仲間を受け取れる。'), ['call', (run) => QV_HOOKS.tierFriend?.(run, w, pend)], dirty, ['sync']] : [];
+  if (on) {
+    const t = x.quest(qvKey(w.id, 'k')) || 0;
+    return [...give, ...head, ...N(`今は「${tierName(t)}」の強さで受けている。`), ['choice', 'この手配を、やめる？', ['やめる', '続ける'], [[['unflag', qvFlag.on(w.id)], ['call', (run) => setQv(owner(run), qvKey(w.id, 'k'), 0)], dirty, ['sync'], ...N('手配書を、板にもどした。（また受けると、続きからさがせる）')], []]]];
   }
-  return [...head, ['choice', 'この手配を、受ける？', ['受ける', 'やめておく'], [[['flag', qvFlag.on(w.id)], dirty, ['sync'], ...N(`手配書を受けた！\n（地図に、最後に見た所のしるしが出る）`)], []]]];
+  if (done) {
+    const top = cleared > QV_TIER_TOP;
+    return [...give, ...head,
+      ...N(top ? `${w.name}は、幻の強さまで、全部倒した！\nでも、また見かけたという、うわさがある。` : `${w.name}は、もうたおした。\n…でも、もっと強いのを見かけたという、うわさがある。${friend ? `\n（${MONSTERS[w.base]?.name || '魔物'}が、仲間になってくれた）` : ''}`),
+      ...tierPick(w, x, cleared, 'どの強さで、探しに行く？')];
+  }
+  return [...give, ...head, ...tierPick(w, x, cleared, 'どの強さで、受ける？')];
 };
 const qvBoard = (x, intro = null) => {
   const flags = new Proxy({}, { get: (t, k) => x.flag(k) });
   const list = QV_WANTED.filter((w) => wantedOpen(flags, w));
   if (!list.length) return [...(intro || []), ...N('手配書の板だ。\n今は、何もはられていない。（お話が進むと、手配書がはられる）')];
-  const label = (w) => `${w.name}${x.flag(qvFlag.on(w.id)) ? '（受けている）' : x.flag(qvFlag.done(w.id)) ? '（たおした）' : ''}`;
+  const label = (w) => {
+    const cl = tierClearedOf(x.quest(qvKey(w.id, 'c')), x.flag(qvFlag.done(w.id)));
+    return `${w.name}${x.flag(qvFlag.on(w.id)) ? '（受けている）' : cl > 0 ? `（${QV_TIERS[cl - 1]}までクリア）` : ''}`;
+  };
   return [
     ...(intro || []),
     ...N(`手配書の板だ。\n強い魔物の手配書が、${list.length}まいはられている。`),
@@ -405,19 +451,37 @@ const qvBoard = (x, intro = null) => {
   ];
 };
 
-// 手配の 魔物に ふれた（world/quests-v2.js の qvTouch。パーティーの みんなで 戦う）
+// 手配の 魔物に ふれた（world/quests-v2.js の qvTouch。パーティーの みんなで 戦う）。受けた 段の 戦い
 const wantedFight = (w) => (x) => {
   if (!x.flag(qvFlag.on(w.id))) return null;
+  const t = x.quest(qvKey(w.id, 'k')) || 0;
   return [
-    ...N(`${w.name}だ！\nこちらに気づいて、向かってくる！`),
-    ['battle', w.enc],
+    ...N(t > 0 ? `${w.name}だ！\n${QV_TIERS[t]}の強さの、すさまじい気配がする…！` : `${w.name}だ！\nこちらに気づいて、向かってくる！`),
+    ['battle', wantedEnc(w, t)],
     ['call', (run) => QV_HOOKS.wantedWin?.(run, w)],
   ];
 };
-// たおした あとの ごほうび（はじめての 時だけ）
-export function wantedRewardSteps(w, first) {
-  if (!first) return [['unflag', qvFlag.on(w.id)], ...N(`${w.name}を、もう一度倒した！`), ['sync']];
-  return [...N(`${w.name}を、倒した！\n手配書のごほうびをもらった！`), ...rewardSteps(w)];
+// たおした あとの ごほうび（その 段を はじめて クリアした 時だけ。t … 段）
+export function wantedRewardSteps(w, first, t = 0) {
+  const nm = t > 0 ? `${w.name}（${QV_TIERS[t]}）` : w.name;
+  if (!first) return [['unflag', qvFlag.on(w.id)], ...N(`${nm}を、もう一度倒した！`), ['sync']];
+  if (!(t > 0)) return [...N(`${w.name}を、倒した！\n手配書のごほうびをもらった！`), ...rewardSteps(w)];
+  return [...N(`${nm}を、倒した！\n「${QV_TIERS[t]}」のごほうびをもらった！`), ...tierRewardSteps(w, t)];
+}
+// 強さの 段の ごほうび（上級〜幻。品・お金は いっしょに いる みんな・卵は みんなに 1こ・仲間と しょうごうは リーダー）
+export function tierRewardSteps(w, t) {
+  const r = wantedTierReward(w, t);
+  return [
+    ['flag', qvFlag.done(w.id)], ['unflag', qvFlag.on(w.id)],
+    ...(r.gold ? [['gold', r.gold]] : []),
+    ...(r.items || []).map(([id, n]) => ['item', id, n]),
+    ...(r.egg ? [['call', (run) => QV_HOOKS.egg?.(run, r.egg)]] : []),
+    ...(r.friend ? [['call', (run) => QV_HOOKS.tierFriend?.(run, w, t)]] : []),
+    ['sfx', 'sparkle'],
+    ...(r.title ? [['call', (run) => run.say(`★ ${owner(run).name}は、称号「${r.title}」を手に入れた！\n（メニューの「クエスト」で見られる）`)]] : []),
+    ...(t < QV_TIER_TOP ? N(`次は「${QV_TIERS[t + 1]}」の強さに、挑戦できる！`) : []),
+    dirty, ['sync'],
+  ];
 }
 // 仲間に なりたがる（もとの 魔物の めずらしい 色。world/quests-v2.js が かくりつを 引いてから）
 export function befriendSteps(w) {

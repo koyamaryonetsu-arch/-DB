@@ -7,11 +7,11 @@
 // ・とちゅうで 切れた などで のこった フラグは、だれも 星読みを していない とき、古道の 階を 歩くと 消える
 //
 // 星の もや（maps/hoshimichi.js の map.mist）: 本当の 道 いがいの もやを ふむと、もやの 入口へ もどされる（どの 人も 1人ずつ）
-import { MAPS } from '../maps/index.js?v=a378a462d160';
-import { STARSIGHT } from '../maps/hoshimichi.js?v=a378a462d160';
-import { hasKeyItem } from '../stats.js?v=a378a462d160';
-import { ScriptRun } from './scripts.js?v=a378a462d160';
-import { partyOf } from './party.js?v=a378a462d160';
+import { MAPS } from '../maps/index.js?v=4bc9ad4fac9c';
+import { STARSIGHT } from '../maps/hoshimichi.js?v=4bc9ad4fac9c';
+import { hasKeyItem } from '../stats.js?v=4bc9ad4fac9c';
+import { ScriptRun } from './scripts.js?v=4bc9ad4fac9c';
+import { partyOf } from './party.js?v=4bc9ad4fac9c';
 
 export const STAR_ITEM = 'c6s_star_reading';
 export const STAR_STEPS = 40;

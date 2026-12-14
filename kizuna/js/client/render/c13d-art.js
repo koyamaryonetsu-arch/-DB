@@ -11,7 +11,7 @@
 //   コマ 10・11 … しるしに 手を のばした すがた（前ぶれ。右うでが 前へ のびる）
 // ・ポケット団 3人 そろった え（c13d_pocket。台本の showMon）… 第1章の 3人の え を 1まいに ならべる
 // ・湖へ にげる ほしがりの影（c13d_shadow_flee。224×208）… 細く なって 右下の 湖へ すいこまれて いく・しるしの 玉が 4つ 落ちる
-import { fit, bez, taper, spark } from './ch3-draw.js?v=a378a462d160';
+import { fit, bez, taper, spark } from './ch3-draw.js?v=4bc9ad4fac9c';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];
