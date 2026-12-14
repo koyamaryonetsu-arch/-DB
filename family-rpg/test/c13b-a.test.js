@@ -3,6 +3,9 @@
 //   →（より道: 東の 崖の 朝日のかけら）→ 伯爵の 城 1〜4階（燭台・中ボス c13b_franken）→ 塔の 上（ボス c13b_dracul）→ 夜を わけあう（c13_act2）
 // 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（本当に 戦う 通しは test/c13b.test.js）
 import { test } from 'node:test';
+import { MONSTER_ART as MONSTER_ART_ALL } from '../public/js/client/render/monsters.js';
+import { MONSTERS as MONSTERS_ALL } from '../public/js/shared/data/monsters.js';
+const MONSTER_ART_JQ = (sp) => MONSTER_ART_ALL[sp] || MONSTER_ART_ALL[MONSTERS_ALL[sp]?.art];
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
@@ -377,12 +380,14 @@ test('どの マップも とける・1マス はばの 曲がりかどが な�
 
 // ───── 6 ─────
 test('人と 物の 絵が ある', () => {
+  // 職業クエスト 2.0 の 物（ランプ・トロッコ・道を ふさぐ 魔物 など。jq_）は 'mon:' の 絵で よい（下で 絵が あるかを 見る）
   const sprites = new Set();
-  for (const id of [...C13B_MAP_IDS, C13B_CAPITAL]) for (const n of MAPS[id].npcs) sprites.add(n.sprite);
+  for (const id of [...C13B_MAP_IDS, C13B_CAPITAL]) for (const n of MAPS[id].npcs) if (!n.id.startsWith('jq_')) sprites.add(n.sprite);
   for (const s of ['c13b_queen', 'c13b_dracul', 'c13b_franken', 'girl', 'boy', 'palace_guard', 'onsen_granny']) sprites.add(s);
   const generic = new Set(['onsen_granny', 'mayor', 'farmer', 'boy', 'woman', 'girl', 'palace_guard', 'merchant', 'maid', 'sailor', 'guard', 'oldman', 'sage', 'carpenter',
     'miner', 'smith', 'cook', 'priestess', 'peddler', 'night_glint']);
   for (const s of sprites) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
+  for (const id of Object.keys(MAPS)) for (const n of MAPS[id].npcs) if (n.id.startsWith('jq_') && n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART_JQ(n.sprite.slice(4)), `絵: ${n.sprite}`);
 });
 
 // ───── 遊ぶ 手 ─────

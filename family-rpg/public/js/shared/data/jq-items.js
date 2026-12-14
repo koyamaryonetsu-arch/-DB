@@ -104,7 +104,7 @@ export const JQ_KEYS = {
   jq_rail_map: key('線路の図', 'トロッコの線路の図。分かれ道が3つある。'),
   jq_rail_grip: key('レバーの取っ手', '分かれ道を切り替えるレバーの、取っ手。ネズミの歯のあとがある。'),
   jq_idol_page: key('光の歌の楽譜', '大ランプの「光の歌」の楽譜。色の合図で、歌う音が決まる。'),
-  jq_idol_light: key('ペンライト', '劇場の地下にあった、七色に光るペンライト。'),
+  jq_idol_light: key('七色のペンライト', '劇場の地下にあった、七色に光るペンライト。'),
 };
 
 export const JQ_ITEMS = { ...JQ_GIFTS, ...JQ_KEYS };
@@ -120,7 +120,7 @@ export const JQ_ITEM_KANA = {
   jq_ball_band: 'よばんだしゃのきんのりすとばんど', jq_rail_watch: 'めいうんてんしのきんのかいちゅうどけい', jq_idol_mic: 'ひかりのすてーじのきんのまいく',
   jq_pol_glove: 'くろいてぶくろ', jq_pol_bell: 'きんのすず', jq_pol_map: 'どろぼうのちず',
   jq_kid_q1: 'なぞなぞのかみ1', jq_kid_q2: 'なぞなぞのかみ2', jq_kid_q3: 'なぞなぞのかみ3', jq_kid_treasure: 'こどもたちのたからもの',
-  jq_cook_recipe: '光るなべのれしぴ', jq_cook_kinoko: 'ひかりだけ', jq_cook_milk: 'あまいきのみるく',
+  jq_cook_recipe: 'ひかるなべのれしぴ', jq_cook_kinoko: 'ひかりだけ', jq_cook_milk: 'あまいきのみるく',
   jq_ball_note: 'かんとくののーと', jq_ball_ball: 'ちーむのぼーる', jq_rail_map: 'せんろのず', jq_rail_grip: 'ればーのとって',
-  jq_idol_page: 'ひかりのうたのがくふ', jq_idol_light: 'ぺんらいと',
+  jq_idol_page: 'ひかりのうたのがくふ', jq_idol_light: 'なないろのぺんらいと',
 };

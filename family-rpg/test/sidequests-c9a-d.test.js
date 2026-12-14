@@ -20,7 +20,7 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setup, npcAnywhere, talkTo, said, battled, CLEAR } from './fq-helpers.js';
+import { setup, npcAnywhere, talkTo, said, battled, CLEAR, jqOpenCount } from './fq-helpers.js';
 
 // 第2部の さいごまで・第3部 第1章 第1幕の 星祭りの 夜まで（星ふるえの 前）
 const PART2 = [...CLEAR, 'c6_past', 'c6_rion', 'c6_flow', 'c6_kanata', 'c6_clear', 'c7_start', 'c7_kingdom', 'c7_karim', 'c7_clear',
@@ -190,9 +190,9 @@ test('クエストの 画面・地図の しるし・困っている人（c9_sta
   const sBefore = shioriOf({ flags: Object.fromEntries(BEFORE.map((f) => [f, true])), items: [], keyItems: [], level: 96, job: 'warrior', jobs: {} });
   assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ 増える');
   assert.ok(T(sOpen, 'side').items.some((x) => x.name === QD.name) && !T(sBefore, 'side').items.some((x) => x.name === QD.name));
-  // 職業クエスト 2.0: いらいは 職業クエストの 6まい（前の お仕事いらいは 受けた 物だけ）
-  assert.equal(T(sOpen, 'board').total, 6);
-  assert.equal(T(sBefore, 'board').total, 6);
+  // 職業クエスト 2.0: いらいは その ころの 職業クエスト（J2 の 6こは その 町に 行ける ころから。前の お仕事いらいは 受けた 物だけ）
+  assert.equal(T(sOpen, 'board').total, jqOpenCount(OPEN));
+  assert.equal(T(sBefore, 'board').total, jqOpenCount(BEFORE));
   // 漢字
   const files = ['shared/data/sidequests-c9ad.js', 'shared/maps/c9ad-side.js'].map((f) => gameFiles().find((g) => g.endsWith('/public/js/' + f)));
   assert.ok(files.every(Boolean), 'gameFiles() に 入っている');
