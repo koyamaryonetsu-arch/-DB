@@ -716,9 +716,9 @@
         </span>
       </div>
       <div class="sec-tools" id="secTools"><span class="sec-tools-hint">見出しを押すと開く・閉じる（開き方は次も同じ）</span><button type="button" data-secall="open">全部ひらく</button><button type="button" data-secall="close">全部とじる</button></div>
-      <!-- ⑦ 編集パネル: 項目を5つのまとまりに（項目・ID・表示条件は今までと同じ） -->
+      <!-- ⑦ 編集パネル: 大項目（2026-12-14 基本・内容／日程・金額／書類／タスク／社内だけ。並べ替えは見出しの ↑↓。項目・ID は今までと同じ） -->
       <section class="form-sec" data-sec="basic">
-        <h3 class="form-sec-h" tabindex="0" role="button">基本</h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">基本・内容</h3>
         <div class="form-stack">
           <div class="form-row col-ryo status-row hidden" data-mode="full" id="statusRow">
             <label for="statusOverrideSel">ステータス <span class="field-hint">ふつうは日付から自動で決まります。手で選ぶと、その状態にします</span></label>
@@ -764,11 +764,7 @@
               <option value="その他">その他</option>
             </select>
           </div>
-        </div>
-      </section>
-      <section class="form-sec" data-sec="content">
-        <h3 class="form-sec-h" tabindex="0" role="button">内容</h3>
-        <div class="form-stack">
+          <!-- 内容（2026-12-14 基本と一緒に） -->
           <div class="form-row form-row-wide" data-mode="simple">
             <label for="caseTitle">案件名</label>
             <div class="title-row"><input type="text" id="caseTitle" maxlength="40" placeholder="空なら保存の時に AI が内容から付けます（例: シアター7空調機冷えない）"><button type="button" id="caseTitleAiBtn" class="mini-btn ryo-only" title="内容から案件名を AI で作る">🤖 内容から作る</button></div>
@@ -784,7 +780,7 @@
         </div>
       </section>
       <section class="form-sec" data-sec="sched">
-        <h3 class="form-sec-h" tabindex="0" role="button">日程</h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">日程・金額</h3>
         <p class="form-sec-note">日付は 0912・9/12・2026/9/12 のどれでも入力できます</p>
         <div class="form-stack">
           <div class="form-row form-row-wide" data-mode="full" data-cal="1">
@@ -795,12 +791,39 @@
             </div>
           </div>
           <div class="form-row" data-mode="full">
+            <label for="estimateName">見積り名</label>
+            <input type="text" id="estimateName" placeholder="例：スクリーン交換工事">
+          </div>
+          <div class="form-row" data-mode="full">
+            <label for="estimateAmount">見積り金額（円）</label>
+            <input type="text" id="estimateAmount" inputmode="numeric" autocomplete="off" placeholder="例：500,000">
+            <label class="rough-lbl"><input type="checkbox" id="estimateRough"> 概算</label>
+          </div>
+          <div class="form-row toho-only-field" data-mode="full">
+            <label for="certNumber">決裁番号</label>
+            <input type="text" id="certNumber" placeholder="例: 12345-678">
+          </div>
+          <div class="form-row" data-mode="full">
             <label for="quoteDate"><span class="lbl-ryo">見積り提出日</span><span class="lbl-toho">見積り提出日</span></label>
             <input type="text" id="quoteDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-redo="再提出">
           </div>
           <div class="form-row order-row" data-mode="full">
             <label for="orderDate">受注日<span class="field-hint">入れると「受注」。ここから作業日を決める期日（平日6日）を数えます</span></label>
             <input type="text" id="orderDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
+          </div>
+          <div class="form-row form-row-wide" data-mode="full" data-cal="1">
+            <label for="workStartDate">作業開始日時</label>
+            <div class="date-time-row">
+              <input type="text" id="workStartDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-adj="1" data-redo="再作業">
+              <input type="time" id="workStartTime" class="time-input" title="時刻（任意）">
+            </div>
+          </div>
+          <div class="form-row form-row-wide" data-mode="full" data-cal="1">
+            <label for="workEndDate">作業完了日時</label>
+            <div class="date-time-row">
+              <input type="text" id="workEndDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-adj="1" data-redo="再作業" data-same="workStartDate">
+              <input type="time" id="workEndTime" class="time-input" title="時刻（任意）">
+            </div>
           </div>
           <div class="form-row form-row-wide col-ryo urgent-row" data-mode="full">
             <label><input type="checkbox" id="caseUrgent"> 🚩 コードレッド（一覧の左端に赤旗。メールの件名に【緊急】があると自動で付きます）</label>
@@ -823,50 +846,10 @@
             <label>📣 初動対応・区分判定の報告</label>
             <div class="ir-state"><span id="irState"></span> <button type="button" id="irOpenBtn" class="mini-btn">📣 初動報告をする</button></div>
           </div>
-          <div class="form-row form-row-wide" data-mode="full" data-cal="1">
-            <label for="workStartDate">作業開始日時</label>
-            <div class="date-time-row">
-              <input type="text" id="workStartDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-adj="1" data-redo="再作業">
-              <input type="time" id="workStartTime" class="time-input" title="時刻（任意）">
-            </div>
-          </div>
-          <div class="form-row form-row-wide" data-mode="full" data-cal="1">
-            <label for="workEndDate">作業完了日時</label>
-            <div class="date-time-row">
-              <input type="text" id="workEndDate" class="smart-date" inputmode="numeric" placeholder="例 9/12" data-adj="1" data-redo="再作業" data-same="workStartDate">
-              <input type="time" id="workEndTime" class="time-input" title="時刻（任意）">
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="form-sec" data-sec="money">
-        <h3 class="form-sec-h" tabindex="0" role="button">金額・請求</h3>
-        <div class="form-stack">
-          <div class="form-row" data-mode="full">
-            <label for="estimateName">見積り名</label>
-            <input type="text" id="estimateName" placeholder="例：スクリーン交換工事">
-          </div>
-          <div class="form-row" data-mode="full">
-            <label for="estimateAmount">見積り金額（円）</label>
-            <input type="text" id="estimateAmount" inputmode="numeric" autocomplete="off" placeholder="例：500,000">
-            <label class="rough-lbl"><input type="checkbox" id="estimateRough"> 概算</label>
-          </div>
-          <div class="form-row toho-only-field" data-mode="full">
-            <label for="certNumber">決裁番号</label>
-            <input type="text" id="certNumber" placeholder="例: 12345-678">
-          </div>
-          <div class="form-row acct-row" data-mode="full">
-            <label for="invoiceDate"><span class="lbl-ryo">請求書発行日</span><span class="lbl-toho">請求書発行日</span></label>
-            <input type="text" id="invoiceDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
-          </div>
-          <div class="form-row acct-row" data-mode="full">
-            <label for="paymentDate"><span class="lbl-ryo">入金日</span><span class="lbl-toho">入金日</span></label>
-            <input type="text" id="paymentDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
-          </div>
         </div>
       </section>
       <section class="form-sec col-ryo hidden" data-sec="mail" id="caseMailSec">
-        <h3 class="form-sec-h" tabindex="0" role="button">書類・通知メール <span class="lock-tag">🔒 菱熱だけ</span></h3>
+        <h3 class="form-sec-h" tabindex="0" role="button">書類 <span class="lock-tag">🔒 菱熱だけ</span></h3>
         <div class="form-row form-row-wide cm-row">
           <p class="form-sec-note" id="cmTo"></p>
           <div class="cm-files" id="cmFiles"></div>
@@ -894,6 +877,14 @@
       <section class="form-sec form-sec-inner col-ryo" data-sec="inner">
         <h3 class="form-sec-h" tabindex="0" role="button">社内だけ <span class="lock-tag">🔒 顧客には見えません</span></h3>
         <div class="form-stack">
+          <div class="form-row acct-row" data-mode="full">
+            <label for="invoiceDate"><span class="lbl-ryo">請求書発行日</span><span class="lbl-toho">請求書発行日</span></label>
+            <input type="text" id="invoiceDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
+          </div>
+          <div class="form-row acct-row" data-mode="full">
+            <label for="paymentDate"><span class="lbl-ryo">入金日</span><span class="lbl-toho">入金日</span></label>
+            <input type="text" id="paymentDate" class="smart-date" inputmode="numeric" placeholder="例 9/12">
+          </div>
           <div class="form-row form-row-wide col-memo" data-mode="full" data-cal="1">
             <label for="memo">社内メモ <span class="hint-warn">⚠ AI が客先向けに要約して「内容」に入れます（客先に見えます）</span> <span class="field-hint">メールの自動取込もここに追記されます。「保留」と書くとステータスが保留に。</span></label>
             <textarea id="memo" rows="3" class="autogrow" placeholder="社内メモ／メール自動取込・「保留」と書くとステータス自動切替"></textarea>
@@ -911,6 +902,7 @@
         <button type="button" id="modalPhotoBtn" class="col-ryo hidden" title="この案件の工事写真台帳を作ります（劇場名・案件名が入ります）">📷 写真台帳</button>
         <button type="button" id="modalSafetyBtn" class="col-ryo hidden" title="この案件の安全書類（菱熱分・入る会社ごとの業者分）を、書類棚のひな形から作ります">🦺 安全書類</button>
         <button type="button" id="modalBudgetBtn" class="col-ryo hidden" title="この案件の大口工事予算書を、書類棚のひな形から作ります（大口の案件だけ）">💰 予算書</button>
+        <button type="button" id="modalWaBtn" class="col-ryo hidden" title="調査か作業を選んで、劇場の書式で作業申請書を作ります（申請書で入れた日付は案件の日程にも入ります）">📝 申請書作成</button>
         <button type="button" id="modalDuplicateBtn">複製</button>
         <button type="button" id="modalDeleteBtn" class="danger">削除</button>
         <button type="button" id="cancelBtn">キャンセル</button>

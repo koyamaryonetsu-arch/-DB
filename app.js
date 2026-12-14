@@ -3234,7 +3234,7 @@
     document.querySelectorAll('#caseForm .form-sec').forEach((sec) => {
       const k = sec.dataset.sec; const h = sec.querySelector('.form-sec-h');
       if (!h || h.querySelector('.vis-tag, .lock-tag')) return;
-      if (['basic', 'content', 'sched', 'money'].indexOf(k) !== -1) {
+      if (['basic', 'sched'].indexOf(k) !== -1) {
         sec.classList.add('form-sec-cust');
         const t = document.createElement('span'); t.className = 'vis-tag col-ryo'; t.textContent = '👀 客先にも見える'; h.appendChild(t);
       }
@@ -4978,6 +4978,7 @@
     const show = !!(c && c.id && caseMailSupported && isPrivileged(currentUser) && store.mode === 'supabase');
     sec.classList.toggle('hidden', !show);
     cmCaseId = show ? String(c.id) : null;
+    if ($('modalWaBtn')) $('modalWaBtn').classList.toggle('hidden', !(show && c.company === WA_COMPANY));   // 下の「申請書作成」（保存した TOHO の案件。2026-12-14）
     if (!show) return;
     sec.querySelectorAll('[data-wamake]').forEach((b) => b.classList.toggle('hidden', c.company !== WA_COMPANY));
     const id = cmCaseId;
@@ -5084,6 +5085,24 @@
     const purpose = b.dataset.purpose || '';
     if (purpose && waState(c, purpose).state === 'draft') { window.WORKAPP.open(id, purpose); return; }
     window.WORKAPP.decide(id, purpose ? [purpose] : null, { why: 'button' });
+  }, true);
+  // 編集画面の下の「📝 申請書作成」: 調査か作業を選んで、作業申請書を作る（申請書で入れた日付は案件の日程に入る。2026-12-14）
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('#modalWaBtn'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = String($('caseId').value || ''); const c = cases.find((x) => String(x.id) === id);
+    if (!c) { window.KARTE.say('先に案件を保存してください'); return; }
+    if (!window.WORKAPP) { window.KARTE.say('作業申請書の部品を読み込めませんでした。画面を読み込み直してください'); return; }
+    document.querySelectorAll('#waPick').forEach((x) => x.remove());
+    const ov = document.createElement('div'); ov.className = 'kt-ask-ov'; ov.id = 'waPick'; ov.setAttribute('role', 'dialog');
+    const d = (x) => x ? fmtDateShort(x) : '日付未定';
+    ov.innerHTML = `<div class="kt-ask"><div class="kt-ask-msg">どちらの作業申請書を作りますか？\n（申請書で入れた日付は、案件の日程にも入ります）</div>
+      <div class="kt-ask-btns"><button type="button" data-wapick="">やめる</button><button type="button" class="primary" data-wapick="survey">🔍 調査（${escapeHtml(d(c.surveyDate))}）</button><button type="button" class="primary" data-wapick="work">🛠 作業（${escapeHtml(d(c.workStartDate))}）</button></div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener('click', (ev) => {
+      const p = ev.target.closest('[data-wapick]'); if (!p) return;
+      ov.remove(); if (p.dataset.wapick) window.WORKAPP.open(id, p.dataset.wapick);
+    });
   }, true);
   document.addEventListener('click', async (e) => {
     const sec = e.target.closest('#caseMailSec'); if (!sec) return;
@@ -8159,14 +8178,42 @@
   }
   // --- 編集パネルの大項目（折りたたみ・前回の開き方を覚える） ---
   const SEC_DEFAULT_OPEN = { basic: true };
+  // 大項目の並び（人ごと・どの端末でも同じ。2026-12-14）: 見出しの ↑↓ で動かす
+  function applySectionOrder() {
+    const order = Array.isArray(userPrefs.panelOrder) ? userPrefs.panelOrder : [];
+    const secs = Array.from(document.querySelectorAll('#caseForm .form-sec[data-sec]'));
+    if (!secs.length) return;
+    const parent = secs[0].parentNode;
+    const rank = (k) => { const i = order.indexOf(k); return i === -1 ? 100 + secs.findIndex((x) => x.dataset.sec === k) : i; };
+    const sorted = secs.slice().sort((a, b) => rank(a.dataset.sec) - rank(b.dataset.sec));
+    const anchor = secs[secs.length - 1].nextSibling;
+    sorted.forEach((sec) => parent.insertBefore(sec, anchor));
+    secs.forEach((sec) => {
+      const h = sec.querySelector(':scope > .form-sec-h'); if (!h || h.querySelector('.sec-move')) return;
+      const box = document.createElement('span'); box.className = 'sec-move col-ryo';
+      box.innerHTML = '<button type="button" data-secmove="up" title="この大項目を上へ">↑</button><button type="button" data-secmove="down" title="この大項目を下へ">↓</button>';
+      h.appendChild(box);
+    });
+  }
+  function moveSection(sec, dir) {
+    const all = Array.from(document.querySelectorAll('#caseForm .form-sec[data-sec]'));
+    const visible = all.filter((x) => getComputedStyle(x).display !== 'none');
+    const i = visible.indexOf(sec), j = dir === 'up' ? i - 1 : i + 1;
+    if (i < 0 || j < 0 || j >= visible.length) return;
+    const other = visible[j];
+    if (dir === 'up') other.parentNode.insertBefore(sec, other); else other.parentNode.insertBefore(sec, other.nextSibling);
+    const order = Array.from(document.querySelectorAll('#caseForm .form-sec[data-sec]')).map((x) => x.dataset.sec);
+    saveUserPrefs({ panelOrder: order });
+  }
   function applyPanelSections(caseObj, mode) {
+    applySectionOrder();
     const secs = document.querySelectorAll('#caseForm .form-sec[data-sec]');
     const full = mode === 'full';
     const po = userPrefs.panelOpen || {};
     secs.forEach((sec) => {
       const k = sec.dataset.sec;
       let open = !full ? true : (Object.prototype.hasOwnProperty.call(po, k) ? !!po[k] : !!SEC_DEFAULT_OPEN[k]);
-      if (full && !caseObj && (k === 'basic' || k === 'content')) open = true;   // 新しく登録する時は、基本と内容は開いておく
+      if (full && !caseObj && k === 'basic') open = true;   // 新しく登録する時は、基本・内容は開いておく
       sec.classList.toggle('sec-closed', !open);
     });
     const tools = $('secTools'); if (tools) tools.classList.toggle('hidden', !full);
@@ -8177,6 +8224,8 @@
   }
   function openSecOf(el) { const sec = el && el.closest && el.closest('.form-sec.sec-closed'); if (sec) setSecOpen(sec, true, false); }
   document.addEventListener('click', (e) => {
+    const mv = e.target.closest('[data-secmove]');
+    if (mv) { e.preventDefault(); e.stopPropagation(); const sec = mv.closest('.form-sec[data-sec]'); if (sec) moveSection(sec, mv.dataset.secmove); return; }
     const h = e.target.closest('#caseForm .form-sec[data-sec] > .form-sec-h');
     if (h) { const sec = h.parentNode; setSecOpen(sec, sec.classList.contains('sec-closed'), true); return; }
     const all = e.target.closest('[data-secall]');
@@ -9435,11 +9484,20 @@
     const sel = document.querySelector(`#rpReassign select[data-reto="${CSS.escape(b.dataset.reassign)}"]`);
     reassignCases(b.dataset.reassign, sel ? sel.value : '');
   });
+  // 2回続けて押す（ダブルクリック・スマホはダブルタップ）と、その1つだけにする（2026-12-14）
+  const CHIP_DOUBLE_MS = 400;
+  let lastChip = { key: '', at: 0 };
+  function chipDouble(key) {
+    const now = Date.now(), dbl = lastChip.key === key && now - lastChip.at < CHIP_DOUBLE_MS;
+    lastChip = dbl ? { key: '', at: 0 } : { key, at: now };
+    return dbl;
+  }
   $('rPersonBar').addEventListener('click', (e) => {
     const b = e.target.closest('[data-rperson]');
     if (!b) return;
     const name = b.dataset.rperson;
-    if (name === '') rPersonFilter.clear();          // 全員
+    if (name !== '' && chipDouble('rp:' + name)) { rPersonFilter.clear(); rPersonFilter.add(name); }   // ダブル: この人だけ
+    else if (name === '') rPersonFilter.clear();          // 全員
     else if (rPersonFilter.has(name)) rPersonFilter.delete(name); // 解除（トグル）
     else rPersonFilter.add(name);                     // 追加（OR）
     saveUserFilter('rpfV1', rPersonFilter);
@@ -9452,7 +9510,8 @@
     const b = e.target.closest('[data-co]');
     if (!b) return;
     const v = b.dataset.co;
-    if (v === '') companyFilter.clear();
+    if (v !== '' && chipDouble('co:' + v)) { companyFilter.clear(); companyFilter.add(v); }   // ダブル: この会社だけ
+    else if (v === '') companyFilter.clear();
     else if (companyFilter.has(v)) companyFilter.delete(v);
     else companyFilter.add(v);
     saveUserFilter('coFV1', companyFilter);
@@ -9748,7 +9807,12 @@
         const c = cases.find((x) => String(x.id) === String(id));
         if (!c || !isPrivileged(currentUser)) return false;
         const ok = ['estimateName', 'estimateAmount', 'marginRate', 'rPerson', 'surveyDate', 'workStartDate', 'workEndDate'];
+        const before = Object.assign({}, c);
         Object.keys(patch || {}).forEach((k) => { if (ok.indexOf(k) !== -1) c[k] = patch[k] == null ? '' : patch[k]; });
+        // 申請書から日付が入った時: 調整中は終わり・手で選んだステータスは自動に戻す（2026-12-14）
+        if (patch && patch.surveyDate) c.surveyAdjusting = false;
+        if (patch && patch.workStartDate) c.scheduleAdjusting = false;
+        autoClearOverride(c, before);
         // 編集パネルでこの案件を開いている時は、パネルの日付の欄も合わせる（あとで保存しても消えないように）
         if (cmCaseId === String(id) && !$('modal').classList.contains('hidden')) {
           const clean = caseFormSnapshot() === modalSnapshot;
