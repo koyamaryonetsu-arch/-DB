@@ -1,0 +1,98 @@
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1）の クエストだけの ボス 6体
+// monsters.js（MONSTERS）が まぜる。ここは ほかの データを import しない（じゅんかんを さける）
+//
+// ・どれも 今 いる 魔物の 絵の 色がえ（art ＋ tint）と 名前。図鑑・魔物の 数・配合には 出さない（数えない 形）。仲間にも ならない
+// ・強さ: その 町の ころ（第1部 クリアの あと。めやす Lv58）。戦いの 人数で 合わせる（people … data/quests-v2.js の scaleByPeople）
+//   tools/sim-job-quests.mjs で はかった（その ころの 4人・完全オートで 6〜8わり くらい。人数が へっても 同じ くらい）
+// ・しかけは 1つずつ。その 職業の 人が 少し 有利（下の それぞれの 説明）
+// ・負けても 全滅に しない（encounters の loseOk。その場で 立ち上がって、もう一度 いどめる。data/jq-encounters.js）
+
+const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
+// people … 人数で 合わせる（[1人, 2人, 3人, 4人, 5人] の HP・攻撃の 倍率。4人が 1）。tools/sim-job-quests.mjs で どの 人数も 7わり くらいに 合わせた
+//   （5人は 1より 少し 大きい … 5人だと 楽すぎたので。ひとりは その 系統の 人 1人で はかった）
+
+export const JQ_MON = {
+  war: 'jq_b_yeti',
+  mag: 'jq_b_candle',
+  pri: 'jq_b_bone',
+  mon: 'jq_b_golem',
+  per: 'jq_b_doll',
+  biz: 'jq_b_karakuri',
+};
+
+export const MONSTERS_JQ = {
+  // 戦士の 系統: 竜守りの村の 雪山の 暴れ大将（イエティの 赤茶色の すがた）
+  //   しかけ … 大きく 息を 吸いこむと、次に 岩なだれ（みんなに）。呪文が 効きにくい（剣や おのの 力で たおす）
+  [JQ_MON.war]: {
+    name: '雪山の暴れ大将', short: '暴れ大将', lv: 58, hp: 8950, mp: 200, str: 320, def: 180, agi: 120, mag: 140, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'yeti', artScale: 1.3, drops: {},
+    people: { hp: [0.36, 0.54, 0.78, 1, 1.26], atk: [0.6, 0.73, 0.88, 1, 1.12], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 18, sat: 1.5, light: 0.9 },
+    resist: { ...BOSS_STATUS, fire: 0.6, ice: 0.3, wind: 0.6, bolt: 0.6, blast: 0.6, light: 0.7, dark: 0.7 },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_yeti_punch' }, { w: 1, id: 'm_snow_quake' }, { w: 2, id: 'm_inhale', cond: 'notRecent:m_inhale' }],
+    desc: '雪山から下りてきた、大きなイエティの大将。呪文がききにくい。大きく息を吸ったら、岩なだれがくる。',
+  },
+  // 魔法使いの 系統: 星読みの里の 古い 魔導書から とび出した ろうそくおばけ（青白い すがた）
+  //   しかけ … 炎を ためて 炎の竜巻（みんなに）。ろうの 体は 剣が ききにくい（守りが かたい）・氷に とても 弱い
+  [JQ_MON.mag]: {
+    name: '魔導書のほのおおばけ', short: 'ほのおおばけ', lv: 58, hp: 9750, mp: 400, str: 280, def: 330, agi: 125, mag: 260, exp: 9000, gold: 3000,
+    race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
+    people: { hp: [0.07, 0.26, 0.75, 1, 1.12], atk: [0.2, 0.51, 0.87, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 210, sat: 1.3, light: 1.15 },
+    resist: { ...BOSS_STATUS, fire: 0.2, ice: 1.6, wind: 1, bolt: 1.2, blast: 1.2, light: 1, dark: 0.8 },
+    actions: [{ w: 3, id: 'm_cg_flame' }, { w: 2, id: 'attack' }, { w: 1, id: 'm_cg_wax', cond: 'notRecent:m_cg_wax' }, { w: 2, id: 'm_blaze_charge', cond: 'notRecent:m_blaze_charge' }],
+    desc: '古い魔導書のページから出てきた、青白いろうそくのおばけ。ろうの体はかたいが、氷に、とても弱い。',
+  },
+  // 僧侶の 系統: ルミナの町の 地下の 古い お墓で 目を さました がいこつの 王（むらさきの すがた）
+  //   しかけ … 呪いの 前ぶれの あと、毒と マヌーサ（みんなに）。光に とても 弱い・闇は ききにくい
+  [JQ_MON.pri]: {
+    name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 11800, mp: 300, str: 360, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
+    race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'skeleton_king', artScale: 1.4, drops: {},
+    people: { hp: [0.24, 0.44, 0.82, 1, 1.19], atk: [0.49, 0.66, 0.91, 1, 1.09], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 280, sat: 1.4, light: 1.05 },
+    resist: { ...BOSS_STATUS, poison: 0, fire: 1, ice: 1, wind: 1.2, bolt: 1, blast: 1, light: 1.7, dark: 0.2 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 1, id: 'm_bone_breath' }, { w: 2, id: 'm_anku_curse_charge', cond: 'notRecent:m_anku_curse_charge' }],
+    desc: '古いお墓の下で目をさました、がいこつの王。呪いで毒とマヌーサをまく。聖なる光に、とても弱い。',
+  },
+  // 武闘家の 系統: カナトコの 古い 坑道の 岩くい大ゴーレム（灰色の すがた）
+  //   しかけ … 体を かたく する（守りが 上がる）・ふりかぶって 大ぶり。とても かたいが、会心の 一撃は 守りを 通る
+  [JQ_MON.mon]: {
+    name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 11550, mp: 200, str: 390, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'sand_golem', artScale: 1.3, drops: {},
+    people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.36, 0.52, 0.8, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 30, sat: 0.35, light: 0.9 },
+    resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 0.8, wind: 1.4, bolt: 1, blast: 0.8, light: 1, dark: 1 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
+    desc: '坑道の岩を食べて、大きくなったゴーレム。とてもかたいが、会心の一撃と、風には弱い。',
+  },
+  // 旅芸人の 系統: ハミルの キャラバンの 人形を ぬすんだ あやつり人形（あざやかな 赤い すがた）
+  //   しかけ … HPが へると つぎあてで 回復する・ボタンの 目で マヒ。ねむりや 混乱・マヌーサが よく 効き、炎に 弱い
+  [JQ_MON.per]: {
+    name: 'あやつり人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'bash', art: 'lonely_doll', artScale: 1.5, drops: {},
+    people: { hp: [0.08, 0.32, 0.65, 1, 1.12], atk: [0.29, 0.57, 0.81, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 350, sat: 1.5, light: 1.05 },
+    resist: { ...BOSS_STATUS, sleep: 0.7, confuse: 0.7, blind: 0.8, fire: 1.4, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_doll_spin' }, { w: 1, id: 'm_doll_stare', cond: 'notRecent:m_doll_stare' }, { w: 2, id: 'm_doll_mend', cond: 'hpBelow:0.4,notRecent:m_doll_mend' }],
+    desc: 'キャラバンの人形劇の人形たちを、あやつっていた人形。きずを、つぎあてで直す。ねむりや混乱が、よくきく。',
+  },
+  // 会社員の 系統: ドゥナの 運び屋の 倉庫の 仕分けからくり（金色の すがた）
+  //   しかけ … 大歯車を かかげて ギアプレス（みんなに）。説明を 聞くと ねむくなる（ねむりが よく 効く）・守りが 下がりやすい
+  [JQ_MON.biz]: {
+    name: '暴走仕分けからくり', short: '仕分けからくり', lv: 58, hp: 8460, mp: 200, str: 320, def: 200, agi: 130, mag: 120, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'killer_karakuri', artScale: 1.5, drops: {},
+    people: { hp: [0.17, 0.39, 0.67, 1, 1.15], atk: [0.41, 0.63, 0.82, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 45, sat: 1.4, light: 1.15 },
+    resist: { ...BOSS_STATUS, poison: 0, sleep: 0.8, debuff: 1.3, fire: 1, ice: 1, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }, { w: 2, id: 'm6_gd_press_charge', cond: 'notRecent:m6_gd_press_charge' }],
+    desc: '荷物を仕分ける、大きなからくり。止まらなくなって、あばれている。むずかしい説明を聞くと、ねむくなる。',
+  },
+};
+
+// 数えない 形で MONSTERS に 入れる（図鑑の ならび・魔物の 数・配合の 一覧には 出ない。MONSTERS[id] は ふつうに 引ける）
+export function addJqHidden(table) {
+  for (const [id, v] of Object.entries(MONSTERS_JQ)) {
+    if (Object.prototype.hasOwnProperty.call(table, id)) continue;
+    Object.defineProperty(table, id, { value: v, enumerable: false, configurable: true, writable: true });
+  }
+}

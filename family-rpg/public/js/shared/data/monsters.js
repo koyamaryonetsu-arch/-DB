@@ -80,6 +80,8 @@ import { MONSTERS_C13C, addC13cHidden } from './monsters-c13c.js';
 import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js';
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
+// 職業クエスト 2.0: クエストだけの ボス 6体（数えない 形。jq-monsters.js）
+import { addJqHidden } from './jq-monsters.js';
 import { MONSTERS_BOSS } from './monsters-boss.js';
 // 第44回（ポケモン P1）: ポケモンの 魔物（配合と 進化で 生まれる。monsters-pokemon.js）
 import { MONSTERS_POKEMON } from './monsters-pokemon.js';
@@ -399,6 +401,8 @@ Object.assign(MONSTERS, MONSTERS_C13D);
 addC13dHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
 addQvHidden(MONSTERS);
+// 職業クエスト 2.0: クエストだけの ボス（数えない 形。jq-monsters.js）
+addJqHidden(MONSTERS);
 addC8aHidden(MONSTERS);
 addArenaHidden(MONSTERS);
 addTrialHidden(MONSTERS);

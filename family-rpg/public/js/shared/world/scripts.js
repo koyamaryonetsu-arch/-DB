@@ -465,6 +465,8 @@ export class ScriptRun {
           const r = await this.flush();
           if (r.aborted) return this.abort();
           const res = await startFixedBattle(w, this.init, this.everyone, a[0]);
+          // 職業クエスト 2.0: 戦いの けっか（負けても よい 戦いの あとで 勝ち・負けを 見る。data/job-quests-scripts.js）
+          this.lastBattle = res;
           // 負けても よい 戦い（loseOk）は 負けても 物語が つづく
           if (res !== 'win' && !(res === 'lose' && FIXED_ENCOUNTERS[a[0]]?.loseOk)) return this.abort();
           break;

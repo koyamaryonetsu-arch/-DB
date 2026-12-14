@@ -410,6 +410,8 @@ import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js'; Object.assign(
 import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js'; Object.assign(ITEMS, ITEMS_R33);
 // 第39回 C・第41回: お仕事いらい板の たのまれごとの ★5の アクセサリーと 大事な物（items-family.js）
 import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js'; Object.assign(ITEMS, FAMILY_ITEMS);
+// 職業クエスト 2.0: ごほうびの ★5の アクセサリーと 大事な物（jq-items.js）
+import { JQ_ITEMS, JQ_ITEM_KANA } from './jq-items.js'; Object.assign(ITEMS, JQ_ITEMS);
 // 第44回（ポケモン P1）: 進化の 石・かわらずのいし・ふしぎないでんし（items-pokemon.js）
 import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js'; Object.assign(ITEMS, POKEMON_ITEMS);
 // 第45回（ドラクエふう D1）: 四季のこよみ・竜王のしるし（素材配合の 大事な物。items-dqm.js）
@@ -563,6 +565,7 @@ Object.assign(ITEM_KANA, C13B_KEY_KANA);
 Object.assign(ITEM_KANA, C13C_KEY_KANA);
 Object.assign(ITEM_KANA, C13D_ITEM_KANA);
 Object.assign(ITEM_KANA, QV_ITEM_KANA);
+Object.assign(ITEM_KANA, JQ_ITEM_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);
 Object.assign(ITEM_KANA, FIELD27_KANA);
 Object.assign(ITEM_KANA, R31_ITEM_KANA);
