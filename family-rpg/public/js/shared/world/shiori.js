@@ -10,7 +10,7 @@
 import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js';
 import { OBJECTIVE_TALK } from '../data/party-talk.js';
 import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js';
-import { jobLine } from '../data/fq-common.js';
+import { jobLine, inLine } from '../data/fq-common.js';
 import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js';
 import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js';
 import { tmLvCap, tmTitle } from '../data/treasure.js';
@@ -221,11 +221,12 @@ const BOARD_WHERE = () => npcWhere('fq_board') || 'ルミナの町';
 function questRows(c, board) {
   const f = flagFn(c);
   const ready = new Set(subQuests(c).filter((q) => q.ready).map((q) => q.name));
-  return subQuestHints().filter((q) => !!q.board === board && q.open.every(f)).map((q) => {
+  // 職業クエスト 2.0: 前の お仕事いらい（retired）は 受けた・おわった 物だけ
+  return subQuestHints().filter((q) => !!q.board === board && q.open.every(f) && (!q.retired || f(q.done) || subQuestStarted(c, q))).map((q) => {
     const done = f(q.done);
     const started = !done && subQuestStarted(c, q);
     const right = done ? 'すんだ' : ready.has(q.name) ? '報告できる' : started ? '受けている' : '受けられる';
-    const can = board && q.roots && !done && !started ? (jobLine(q.roots).has(c?.job) ? '（今の職業で解決できそう）' : `（${q.job}の職業）`) : '';
+    const can = board && q.roots && !done && !started ? ((q.jq ? inLine(c, q.roots) : jobLine(q.roots).has(c?.job)) ? '（今の職業かマスターした職業で解決できそう）' : `（${q.job}の職業）`) : '';
     return { id: q.id, name: q.name, where: `${q.place}・${q.who}${can}`, state: done ? 'done' : started ? 'now' : 'open', right };
   });
 }
@@ -509,7 +510,7 @@ function sideRecs(c, tracks) {
   const avail = availableSubQuests(c);
   const board = avail.filter((q) => q.board);
   if (board.length) {
-    const mine = board.filter((q) => q.roots && jobLine(q.roots).has(c?.job)).length;
+    const mine = board.filter((q) => q.roots && (q.jq ? inLine(c, q.roots) : jobLine(q.roots).has(c?.job))).length;
     push('board', `受けられるお仕事いらいが${board.length}つあります${mine ? `（今の職業で解決できそうなのが${mine}つ）` : ''}`, T.board?.where || BOARD_WHERE());
   }
   const side = avail.filter((q) => !q.board);

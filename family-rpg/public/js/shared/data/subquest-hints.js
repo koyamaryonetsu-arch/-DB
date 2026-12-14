@@ -32,7 +32,9 @@ import { C9AD_OPEN, LOST9 } from '../maps/c9ad-side.js';
 import { C9BD_OPEN, LAMP9, MOLE9 } from '../maps/c9bd-side.js';
 import { TOY9, BALL9 } from '../maps/c9cd-side.js';
 import { FAMILY_QUESTS } from './sidequests-family.js';
-import { jobLine } from './fq-common.js';
+// 職業クエスト 2.0（data/job-quests.js）: お仕事いらい板の 新しい 職業クエスト。前の お仕事いらいは retired（新しくは 受けられない）
+import { JOB_QUESTS } from './job-quests.js';
+import { jobLine, inLine } from './fq-common.js';
 
 const has = (c, id) => (c?.keyItems || []).includes(id) || (c?.items || []).some((e) => e.id === id && e.n > 0);
 
@@ -123,9 +125,12 @@ export function subQuestHints() {
   if (LIST) return LIST;
   LIST = build();
   // 第6章の 前に 入れる
-  LIST.splice(LIST.findIndex((q) => q.id === 'tc1'), 0, ...FAMILY_QUESTS.map((q) => ({
+  LIST.splice(LIST.findIndex((q) => q.id === 'tc1'), 0, ...JOB_QUESTS.map((q) => ({
+    id: q.id, name: q.name, open: q.open, start: (c) => !!(c?.flags?.[q.start] || c?.flags?.[`fq_take_${q.id}`]), done: q.done, place: q.town, who: q.who, npc: q.npc,
+    hint: String(q.paper || '').split('\n')[0], roots: q.roots, job: q.job, board: true, jq: true,
+  })), ...FAMILY_QUESTS.map((q) => ({
     id: `fq_${q.id}`, name: q.name, open: q.open || ['c5_clear'], start: (c) => !!(c?.flags?.[q.start] || c?.flags?.[`fq_take_${q.id}`]), done: q.done, place: q.town, who: q.who, npc: q.npc,
-    hint: String(q.paper || '').split('\n')[0], roots: q.roots, job: q.job, board: true,
+    hint: String(q.paper || '').split('\n')[0], roots: q.roots, job: q.job, board: true, retired: true,
   })));
   BY_ID = new Map(LIST.map((q) => [q.id, q]));
   return LIST;
@@ -143,7 +148,7 @@ export function subQuestStarted(c, q) {
 export function availableSubQuests(c) {
   if (!c?.flags) return [];
   const f = flagOf(c);
-  return subQuestHints().filter((q) => !q.auto && q.open.every(f) && !subQuestStarted(c, q));
+  return subQuestHints().filter((q) => !q.auto && !q.retired && q.open.every(f) && !subQuestStarted(c, q));
 }
 
 // 「ルミナの町の、女の子のリリが困っている」
@@ -151,6 +156,7 @@ export const askLine = (q) => `${q.place}の、${q.who}が困っている`;
 // お仕事いらい板: 今の 職業で 解決できるか（できない ときは さがしている 職業）
 export function askJobNote(q, c) {
   if (!q.roots) return '';
+  if (q.jq) return inLine(c, q.roots) ? '（今の職業かマスターした職業で、解決できそう！）' : `（${q.job}をマスターした人を、探している）`;
   return jobLine(q.roots).has(c?.job) ? '（今の職業で、解決できそう！）' : `（${q.job}の職業の人を、探している）`;
 }
 
