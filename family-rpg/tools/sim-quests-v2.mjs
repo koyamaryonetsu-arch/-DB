@@ -1,5 +1,5 @@
 // より道 2.0（攻めの クエスト。docs/plan-quests-v2.md）の 手配の 魔物 4体の 強さを 見る
-// つかいかた: node tools/sim-quests-v2.mjs [回数] [w1,w2,w3,w4,bug]
+// つかいかた: node tools/sim-quests-v2.mjs [回数] [w1,w2,w3,w4,bug]（強さの 段は w1:1〜w1:4 … 上級〜幻。H 係）
 //   物さし … その ころの 4人（完全オート・職業Lv10・その ころの 店の いちばん よい 品）
 //     w1（黄金の角の大ジカ・第1部 クリアの ころ Lv58）… せんし・そうりょ・まほう・ぶとう（tools/sim-boss.mjs の shopT）
 //     w2（青い火の鳥・第2部 第7章の あと Lv84）… 勇者・大賢者・ゴッドハンド・大神官（店の ランク 14）
@@ -21,6 +21,7 @@ import { ITEMS } from '../public/js/shared/data/items.js';
 import { fullHeal } from '../public/js/shared/stats.js';
 import { scaleEnemy } from '../public/js/shared/data/treasure.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { QV_TIER_TOP, tierEnc } from '../public/js/shared/data/qv-tiers.js';
 
 // ためし用: PATCH='{"qv_w_deer":{"str":300}}' … 魔物の 数を かえて はかる
 if (process.env.PATCH) for (const [id, v] of Object.entries(JSON.parse(process.env.PATCH))) Object.assign(MONSTERS[id], v);
@@ -46,6 +47,16 @@ export const QV_SIM = {
   w4: { enc: 'qv_w4', lv: 136, people: sup(17, lateShop) },
   bug: { enc: 'qv_a1_bug', lv: 56, people: basic },
 };
+// 強さの 段（H 係。data/qv-tiers.js）: 'w1:3' … w1 の 伝説。物さしの Lv は その 段の 魔物の Lv（おすすめLv）・人は その Lv の ころの 4人
+//   Lv100 まで … 店の ランク 14／Lv130 まで … 16／それより 上 … 17 ＋ 第4部 第1章 までの 店の 品
+const tierPeople = (lv) => (lv < 70 ? basic : lv <= 100 ? sup(14) : lv <= 130 ? sup(16) : sup(17, lateShop));
+for (const id of ['w1', 'w2', 'w3', 'w4']) {
+  for (let t = 1; t <= QV_TIER_TOP; t++) {
+    const enc = tierEnc(QV_SIM[id].enc, t);
+    const lv = MONSTERS[FIXED_ENCOUNTERS[enc].group[0][0]].lv;
+    QV_SIM[`${id}:${t}`] = { enc, lv, people: tierPeople(lv) };
+  }
+}
 // やり方: solo … ひとりだけ / p2〜p5 … 人の 数 / k1mon … 1人＋魔物の 仲間3
 export const QV_PARTIES = { solo: 'ひとりだけ', p2: '人2人', p3: '人3人', p4: '人4人', p5: '人5人', k1mon: '1人＋魔物3' };
 function partyFor(id, key, lv) {

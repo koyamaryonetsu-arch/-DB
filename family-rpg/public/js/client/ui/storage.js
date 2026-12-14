@@ -111,8 +111,8 @@ async function loop(game, ct, info, deposit) {
     if (list.length > 1) {
       rows.push({ html: `並び：<span class="gold">${storageSortName(sort)}</span> <span class="muted small">（選ぶと変わる）</span>`, value: SORT_KEY });
       rows.push(word
-        ? { html: `さがす：<span class="gold">「${esc(word)}」</span> <span class="muted small">${v.total}ひき</span>`, right: '変える', value: FIND_KEY }
-        : { html: 'さがす <span class="muted small">（名前の一部で）</span>', value: FIND_KEY });
+        ? { html: `探す：<span class="gold">「${esc(word)}」</span> <span class="muted small">${v.total}ひき</span>`, right: '変える', value: FIND_KEY }
+        : { html: '探す <span class="muted small">（名前の一部で）</span>', value: FIND_KEY });
     }
     if (!v.total) rows.push({ label: '（見つからなかった）', value: null, disabled: true });
     rows.push(...v.rows.map(row));
