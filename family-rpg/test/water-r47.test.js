@@ -222,6 +222,8 @@ const BOSS_CHANGED = {
   // 第117回 T班: 宝の洞窟の 新しい 主（炎の 主は 弱い・氷と 森の 主は 少し 強い・深海の神殿の 主は 強い）
   tm_lava_genie: 1.25, tm_hellhound: 1.25, tm_sun_bird: 1.25, tm_yeti_king: 0.75, tm_frost_drake: 0.75, tm_ice_queen: 0.75,
   tm_deep_dragon: 0.5, tm_crab_king: 0.5, tm_sea_queen: 0.5, tm_old_treant: 0.75, tm_poison_flower: 0.75, tm_forest_king: 0.75,
+  // 職業クエスト 2.0（J1）: 雪山の暴れ大将（イエティの 色がえ・氷）・魔導書の炎おばけ（ろうそくおばけの 色がえ・炎）
+  jq_b_yeti: 0.75, jq_b_candle: 1.25,
 };
 
 test('ボス: 水の 弱点は 1.25まで・もとからの 一番の 弱点を 越えない・作戦の 属性は 水より 効く', () => {

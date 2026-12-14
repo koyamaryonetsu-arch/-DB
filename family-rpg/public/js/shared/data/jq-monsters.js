@@ -5,6 +5,7 @@
 // ・強さ: その 町の ころ（第1部 クリアの あと。めやす Lv58）。戦いの 人数で 合わせる（people … data/quests-v2.js の scaleByPeople）
 //   tools/sim-job-quests.mjs で はかった（その ころの 4人・完全オートで 6〜8わり くらい。人数が へっても 同じ くらい）
 // ・しかけは 1つずつ。その 職業の 人が 少し 有利（下の それぞれの 説明）
+// ・水の 効きぐあいは data/water.js の きまりの まま（暴れ大将 0.75・炎おばけ 1.25。test/water-r47 の BOSS_CHANGED）
 // ・負けても 全滅に しない（encounters の loseOk。その場で 立ち上がって、もう一度 いどめる。data/jq-encounters.js）
 
 const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };

@@ -2,7 +2,7 @@
 //
 // ・今の 町と フィールドに 人と 物を 足す だけ（物語の マップの マスは かえない）。だいほんは data/job-quests-scripts.js
 // ・小さな ダンジョンは べつの 小さな マップ（fq-kit.js の room）。入り口は 町や フィールドの「入り口の 物」に 話して 入る（teleport）。
-//   出口は 下の 階だん（入り口の 物の となりに もどる）
+//   出口は 下の 階だん（入り口の 物の となりに もどる）。宝箱は お金（種は 物語の 宝箱で へらした ので 入れない … test/seeds-r50）
 // ・maps/index.js の buildMaps から（ほかの マップが そろった あと）。第1部 クリア（c5_clear）の あとに 出る
 import { npc } from './npc.js';
 import { openSpot } from './labyrinth.js';
@@ -37,7 +37,7 @@ export const JQ_ROOMS = {
       ['jq_war_nest', '大きなねどこ', 'mon:qv_snow_pile', 'jq_war_nest', 16, 4, { show: OPEN, solid: false }],
       ['jq_war_bossmon', '雪山の暴れ大将', 'mon:jq_b_yeti', 'jq_war_boss', 15, 7, { show: bossShow('war') }],
     ],
-    chests: [{ id: 'jq_war_chest', x: 18, y: 2, item: 'seed_str', n: 2 }],
+    chests: [{ id: 'jq_war_chest', x: 18, y: 2, gold: 2500 }],
   },
   // 魔法使い: 星読みの里の 書庫の 地下（手前の 本だなの 間を 火こぞうが ふさぐ・おくに こわれた 封印の 台）
   //   （星読みの里・クモイ地方の 人は 人の 絵だけ … test/ch5-step34・ch5-step5 の きまり。魔物の すがたは この 小さな ダンジョンの 中だけ）
@@ -58,7 +58,7 @@ export const JQ_ROOMS = {
       ['jq_mag_seal', 'こわれた封印の台', 'mon:fq_star_board', 'jq_mag_seal', 8, 2, { show: OPEN }],
       ['jq_mag_bossmon', '魔導書の炎おばけ', 'mon:jq_b_candle', 'jq_mag_boss', 10, 3, { show: bossShow('mag') }],
     ],
-    chests: [{ id: 'jq_mag_chest', x: 13, y: 2, item: 'seed_mag', n: 2 }],
+    chests: [{ id: 'jq_mag_chest', x: 13, y: 2, gold: 2500 }],
   },
   // 僧侶: ルミナの町の 西の 古い お墓の 地下墓地（3人の ゆうれい・消えた 燭台・おくに がいこつ王）
   jq_pri_crypt: {
@@ -81,7 +81,7 @@ export const JQ_ROOMS = {
       ['jq_pri_bossmon', 'ねむれぬ墓のがいこつ王', 'mon:jq_b_bone', 'jq_pri_boss', 9, 3, { show: bossShow('pri') }],
       ['jq_pri_rila', 'ゆうれいのリラ', 'mon:lantern_ghost', 'jq_pri_rila', 14, 9, { show: { all: [F('pri', 'skill')], not: [F('pri', 'done')] }, solid: false }],
     ],
-    chests: [{ id: 'jq_pri_chest', x: 16, y: 7, item: 'seed_def', n: 2 }],
+    chests: [{ id: 'jq_pri_chest', x: 16, y: 7, gold: 2500 }],
   },
   // 武闘家: カナトコの 古い 第二坑道（せまい 道を 3つの 大岩が ふさぐ。おくに 鉱夫と 大ゴーレム）
   jq_mon_mine: {
@@ -102,7 +102,7 @@ export const JQ_ROOMS = {
       ['jq_mon_bossmon', '岩くい大ゴーレム', 'mon:jq_b_golem', 'jq_mon_boss', 20, 5, { show: bossShow('mon') }],
       ['jq_mon_miners', '取り残された鉱夫たち', 'oldman', 'jq_mon_miners', 21, 3, { show: { all: [JQ_OPEN], not: [F('mon', 'boss')] } }],
     ],
-    chests: [{ id: 'jq_mon_chest', x: 22, y: 9, item: 'seed_agi', n: 2 }],
+    chests: [{ id: 'jq_mon_chest', x: 22, y: 9, gold: 2500 }],
   },
   // 旅芸人: ハミルの 東の 砂の ほら穴（人形の 山・金の あやつり糸）
   jq_per_cave: {
@@ -117,7 +117,7 @@ export const JQ_ROOMS = {
     npcs: [
       ['jq_per_pile', '人形の山', 'mon:lonely_doll', 'jq_per_pile', 12, 3, { show: { all: [JQ_OPEN], not: [F('per', 'c3')] } }],
     ],
-    chests: [{ id: 'jq_per_chest', x: 14, y: 4, item: 'seed_luck', n: 2 }],
+    chests: [{ id: 'jq_per_chest', x: 14, y: 4, gold: 2500 }],
   },
   // 会社員: ドゥナの すなかぜ便の 倉庫の 地下（散らばった 伝票）
   jq_biz_cellar: {

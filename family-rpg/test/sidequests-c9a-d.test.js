@@ -190,8 +190,9 @@ test('クエストの 画面・地図の しるし・困っている人（c9_sta
   const sBefore = shioriOf({ flags: Object.fromEntries(BEFORE.map((f) => [f, true])), items: [], keyItems: [], level: 96, job: 'warrior', jobs: {} });
   assert.equal(T(sOpen, 'side').total, T(sBefore, 'side').total + 1, '寄り道が 1つ 増える');
   assert.ok(T(sOpen, 'side').items.some((x) => x.name === QD.name) && !T(sBefore, 'side').items.some((x) => x.name === QD.name));
-  assert.equal(T(sOpen, 'board').total, 38);
-  assert.equal(T(sBefore, 'board').total, 35);
+  // 職業クエスト 2.0: いらいは 職業クエストの 6まい（前の お仕事いらいは 受けた 物だけ）
+  assert.equal(T(sOpen, 'board').total, 6);
+  assert.equal(T(sBefore, 'board').total, 6);
   // 漢字
   const files = ['shared/data/sidequests-c9ad.js', 'shared/maps/c9ad-side.js'].map((f) => gameFiles().find((g) => g.endsWith('/public/js/' + f)));
   assert.ok(files.every(Boolean), 'gameFiles() に 入っている');

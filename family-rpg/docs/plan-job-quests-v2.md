@@ -62,6 +62,8 @@
 - はり紙の まど: `client/ui/paper-pop.js`（称号の 行・職業クエストの 文）
 - ボスの 強さ: `tools/sim-job-quests.mjs`（その 系統の 職業を 先頭に、1〜5人・Lv58・完全オート）。今の 勝率は どの 人数も 53〜87%（4人は 67〜80%）。ひとりの 旅芸人・会社員は 長い 戦い（10分 くらい）に なる
 - テスト: `test/job-quests-v2.test.js`（6こを 最後まで・まちがえて やり直し・条件・負けても やり直し・いらい板・前の お仕事いらいの とちゅうの セーブ・ボスの 強さ）
+- 前の お仕事いらいの テスト: `test/fq-helpers.js` の `setupLegacy`（67こ 全部を「いらい板で 受けて いた」セーブで 始める）で 今まで どおり 最後まで 通す。c12〜c13 の テストは 受けた しるし（`fq_take_<id>`）を 足した。いらい板の ページ送りの テストは `checkRetiredBoard`（受けて いる とちゅうの 物だけ 板に のこる）に 書きかえた
+- 前の たのむ 人の だいほんは もとの 表（WORK_SCRIPTS など）の 中で つつむ（`retireGiver`。story.js の SCRIPTS と 同じ 関数の まま）
 
 ### のこり 10こを 作る 人へ
 - `JOB_QUESTS` に 1行（id・line・roots・job・town・npc・who・where・paper・reward・clues 3つ・skill・boss）、`JQ_NPCS`・`JQ_ROOMS` に 人と 物、だいほんは 上の どうぐで。`JQ_STORY_SCRIPTS` に 戦い・入り口・ボス・ごほうびの だいほんを 入れる（家族で いっしょに 見る）
