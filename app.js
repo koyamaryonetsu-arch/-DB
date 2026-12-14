@@ -4734,6 +4734,8 @@
     // 🦺 安全書類（どの案件でも）・💰 大口予算書（大口の案件だけ）（2026-11-20）
     if ($('modalSafetyBtn')) $('modalSafetyBtn').classList.toggle('hidden', !caseObj || isCalEdit || !realPrivileged(currentUser) || !window.DOCGEN);
     if ($('modalBudgetBtn')) $('modalBudgetBtn').classList.toggle('hidden', !caseObj || isCalEdit || !realPrivileged(currentUser) || !window.DOCGEN || !window.DOCGEN.isLarge(caseObj));
+    // 📝 申請書作成（保存した TOHO の案件）。メールの欄の読み込みを待たずに、開いた時にすぐ出す・カレンダーから開いた時も出す（スマホで出なかった。2026-12-14）
+    if ($('modalWaBtn')) $('modalWaBtn').classList.toggle('hidden', !caseObj || !caseObj.id || !isPrivileged(currentUser) || store.mode !== 'supabase' || caseObj.company !== WA_COMPANY);
     renderCaseMailSec(caseObj && !isCalEdit ? caseObj : null);
     if (caseObj && caseObj.tasks) TASK_FREEZE.delete(caseObj.tasks);   // 開いた時に並べ直す
     renderCaseTaskSec(caseObj && !isCalEdit ? caseObj : null);
@@ -4978,7 +4980,6 @@
     const show = !!(c && c.id && caseMailSupported && isPrivileged(currentUser) && store.mode === 'supabase');
     sec.classList.toggle('hidden', !show);
     cmCaseId = show ? String(c.id) : null;
-    if ($('modalWaBtn')) $('modalWaBtn').classList.toggle('hidden', !(show && c.company === WA_COMPANY));   // 下の「申請書作成」（保存した TOHO の案件。2026-12-14）
     if (!show) return;
     sec.querySelectorAll('[data-wamake]').forEach((b) => b.classList.toggle('hidden', c.company !== WA_COMPANY));
     const id = cmCaseId;
