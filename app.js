@@ -4052,7 +4052,7 @@
     if (cls === 'row-yellow') return '<span class="late-days y" title="初動対応・区分判定の報告がまだです">初動報告まだ</span>';
     const wl = workLateDays(c);
     if (wl) return `<span class="late-days w" title="日程調整中になってから平日${wl}日たっても作業開始日が決まっていません（期日は平日${WORK_DUE_DAYS}日）">日程調整から${wl}日</span>`;
-    if (!cls && !c.surveyDate && DELAY_CATEGORIES.has(c.category) && ['見積り中', '見積り提出済', '作業中', '日程調整中'].indexOf(st) !== -1 && !/繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' ')))
+    if (!cls && !c.surveyDate && DELAY_CATEGORIES.has(c.category) && ['見積り中'].indexOf(st) !== -1 && !/繰越/.test([c.theater, c.title, c.content, c.estimateName].join(' ')))
       return '<span class="late-days ex" title="ステータスは先に進んでいますが、調査日が入っていません。調査日を入れると、見積りの期日（赤）も分かります">調査日が空</span>';
     if (cls === 'row-orange') {
       const base = surveyDueBase(c);
@@ -5193,11 +5193,20 @@
   // 編集パネルで見積書を付けた後: 読んで、そのまま入れる（聞かない。2026-12-03 小山さん）
   async function quoteAfterUpload(c, file) {
     const K = window.KARTE;
+    // 見積書を付けた＝見積りを出した。見積り提出日が空なら今日にする（読み取れなくても。調査なしで見積りを出すこともある。2026-12-14）
+    const autoDate = !c.quoteDate;
+    if (autoDate) {
+      const b0 = Object.assign({}, c);
+      c.quoteDate = todayStr(); autoClearOverride(c, b0); c.updatedAt = new Date().toISOString();
+      persistCase(c);
+      if (!$('modal').classList.contains('hidden') && String($('caseId').value) === String(c.id)) setDateField('quoteDate', c.quoteDate);
+    }
     showToastLite('📄 見積書を読んでいます…');
     let d;
     try { d = await readQuoteFile(file); } catch (e) { K.say('見積書は付けましたが、見積り名・金額を読み取れませんでした（' + (e.message || e) + '）。必要なら手で入れてください。'); return; }
     const amt = (d.estimate_amount !== '' && d.estimate_amount != null) ? Number(d.estimate_amount) : null;
     if (!d.estimate_name && amt == null) { K.say('見積書は付けましたが、見積り名・金額を読み取れませんでした。必要なら手で入れてください。'); return; }
+    if (autoDate && d.quote_date) c.quoteDate = '';   // 見積書に日付があれば、今日ではなく見積書の日付にする
     applyQuoteToCase(c, d);
     showToastLite(`見積書から入れました: ${c.estimateName || '（見積り名なし）'}／${amt != null ? amt.toLocaleString() + '円（税抜' + (d.amount_note && d.amount_note !== '税抜' ? '・' + d.amount_note : '') + '）' : '金額は読めず'}`);
   }
