@@ -1,6 +1,7 @@
-// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1。J2 の 6体）の ボスの 技（abilities.js で まぜる）。ほかの データを import しない
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1。J2 の 6体・J3 の 4体）の ボスの 技（abilities.js で まぜる）。ほかの データを import しない
 //
-// ・どの ボスも しかけは 1つ（既存の しくみ … 手下を 呼ぶ・まぼろしの 分身・元気を 吸い取る・前ぶれと 止められる 大技・もぐる・反撃の 構え）。
+// ・どの ボスも しかけは 1つ（既存の しくみ … 手下を 呼ぶ・まぼろしの 分身・元気を 吸い取る・前ぶれと 止められる 大技・もぐる・反撃の 構え。
+//   J3: よみがえりの 呪文〈telegraph の chant ＋ reviveAll〉・ゲージを へらす〈atbSet〉・ためて 守り下げ〈debuff〉・強くした 力を 消す〈dispel〉）。
 //   文と 名前だけ その クエストに 合わせた
 // ・呪文の ダメージは base（thr: 99 で 魔力に よらない）。Lv に 合わせた 強さは 戦いの ダメージの 倍率（data/jq-monsters.js の jqLvScale）
 // ・desc は 1文めで 何を するか わかる ように（スマホの たて持ちは 1文めだけ 出る）
@@ -110,5 +111,88 @@ export const JQ_ABILITIES = {
     name: '歌い返しの構え', kind: 'monster', target: 'self',
     effect: { type: 'stance', stance: 'counter', mult: 1.6, ignoreDef: 0.2 }, cast: '{a}は、マイクを構えて、じっとこちらを見ている…！', anim: 'guard',
     desc: 'マイクを構えて、反撃の構え。次の番まで、物理で攻撃してきた相手に、歌い返す。',
+  },
+  // ═════ 3回目の 4体（J3）═════
+  // ── 遊び人: いたずらジョーカー（よみがえりの シャッフル。前ぶれの 間に 大きな ダメージで 止められる）──
+  mjq_jest_card: {
+    name: 'トランプ手裏剣', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.4 }, cast: '{a}は、トランプを、シュシュッと{t}に投げつけた！', anim: 'slash_multi',
+    desc: 'トランプを投げて、1人に大きなダメージ。',
+  },
+  mjq_jest_juggle: {
+    name: 'ボールのお手玉', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は、たくさんのボールを、ぽんぽんお手玉して、投げつけてきた！', anim: 'hit_all',
+    desc: 'お手玉のボールで、敵みんなにダメージ。',
+  },
+  mjq_jest_shuffle_charge: {
+    name: 'シャッフルの構え', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'mjq_jest_shuffle', chant: 0.1, windup: 45 }, cast: '{a}は、トランプの山を、パラパラとシャッフルし始めた…！', anim: 'charge',
+    desc: 'トランプをシャッフルして、次の番に、倒れた兵をよみがえらせる。それまでに大きなダメージを与えれば、止められる。',
+  },
+  mjq_jest_shuffle: {
+    name: 'よみがえりのシャッフル', kind: 'monster', target: 'self',
+    effect: { type: 'reviveAll', species: 'jq_m_card', hpRatio: 1 }, cast: '{a}のシャッフル！\nトランプの山から、倒れた兵が、ぴょんと飛び出した！', anim: 'revive',
+    desc: '倒れたトランプの兵を、みんな生き返らせる。',
+  },
+  mjq_jest_cut: {
+    name: 'カードの刃', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.2 }, cast: '{a}は、カードのふちで、{t}を切りつけた！', anim: 'slash_fast',
+    desc: 'カードのふちで、1人を切りつける。',
+  },
+  // ── ゲーマー: ピコピコ大魔王（ポーズボタン … みんなの 行動の ゲージを へらす）──
+  mjq_game_stomp: {
+    name: 'ふみつけジャンプ', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.5 }, cast: '{a}は、ピョーンと高くとんで、{t}をふみつけた！', anim: 'whale_jump',
+    desc: '高くとんで、1人をふみつける。',
+  },
+  mjq_game_fire: {
+    name: 'ドットの炎', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'magic', element: 'fire', base: [50, 60], thr: 99 }, cast: '{a}は、四角い炎を、ボッボッと吐き出した！', anim: 'fire_wave',
+    desc: '四角い炎をはいて、敵みんなに炎のダメージ。',
+  },
+  mjq_game_pause: {
+    name: 'ポーズボタン', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'atbSet', sub: 60, chance: 0.75, msg: '{t}は、ぴたっと止まってしまった！', failMsg: '{t}は、止まらなかった！' },
+    cast: '{a}の、ポーズボタン！ポチッ！\n画面が、ぴたっと止まった！', anim: 'void',
+    desc: 'ポーズボタンをおして、敵みんなの動きを、しばらく止める。',
+  },
+  // ── おかん: すみはきの大イカ（すみを ためて → 大しぶきで 守り下げ）──
+  mjq_okan_leg: {
+    name: 'イカの足ビンタ', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'phys', mult: 1.45 }, cast: '{a}は、長い足で、{t}をビターンとたたいた！', anim: 'slash_heavy',
+    desc: '長い足で、1人に大きなダメージ。',
+  },
+  mjq_okan_wrap: {
+    name: '足のうず巻き', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'phys', mult: 0.65 }, cast: '{a}は、10本の足を、ぐるぐる振り回した！', anim: 'hit_all',
+    desc: '10本の足を振り回して、敵みんなにダメージ。',
+  },
+  mjq_okan_ink: {
+    name: 'すみをためる', kind: 'monster', target: 'self',
+    effect: { type: 'telegraph', next: 'mjq_okan_splash' }, cast: '{a}は、体をぷくーっとふくらませて、すみをためこんだ…！', anim: 'charge',
+    desc: 'すみをためこんで、次の番に、すみの大しぶきをはく。',
+  },
+  mjq_okan_splash: {
+    name: 'すみの大しぶき', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.95 }, { type: 'debuff', stat: 'def', mult: 0.7, dur: 40, chance: 0.9 }] },
+    cast: '{a}の、すみの大しぶき！\n辺りが、真っ黒になった！', anim: 'big_wave',
+    desc: 'すみをはいて、敵みんなにダメージ。守りも下がる。',
+  },
+  // ── 気象予報士: あらし雲の大入道（大つむじ風 … 強くした 力を 吹き飛ばす）──
+  mjq_kishou_bolt: {
+    name: 'いなずま', kind: 'monster', mp: 0, target: 'enemy',
+    effect: { type: 'magic', element: 'bolt', base: [100, 116], thr: 99 }, cast: '{a}の体が光って、{t}に、稲妻が落ちた！', anim: 'bolt2',
+    desc: '稲妻を落として、1人に雷のダメージ。',
+  },
+  mjq_kishou_rain: {
+    name: '大つぶのひょう', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'magic', element: 'ice', base: [50, 60], thr: 99 }, cast: '{a}の雲から、大つぶのひょうが、ばらばらとふってきた！', anim: 'ice2',
+    desc: 'ひょうをふらせて、敵みんなに氷のダメージ。',
+  },
+  mjq_kishou_gust: {
+    name: '大つむじ風', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'wind', base: [55, 65], thr: 99 }, { type: 'dispel', quiet: true }] },
+    cast: '{a}は、ほっぺたをふくらませて、ごうっと息をふいた！\n大つむじ風だ！', anim: 'wind2',
+    desc: '大つむじ風で、敵みんなに風のダメージ。強くした力も、吹き飛ばしてしまう。',
   },
 };

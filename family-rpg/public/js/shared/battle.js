@@ -1671,8 +1671,8 @@ export class Battle {
         for (const t of targets) {
           if (!t.alive) continue;
           if (t.side !== c.side) {
-            // まぼろしの 分身なら 消えるだけ
-            if (!mirageHit(this, c, t, ev)) this.dispel(t, ev, true);
+            // まぼろしの 分身なら 消えるだけ。quiet … 消す 力が ない 人には 何も 言わない（職業クエストの 大つむじ風。ダメージと いっしょの 技）
+            if (!mirageHit(this, c, t, ev)) this.dispel(t, ev, !eff.quiet);
           } else if (Object.keys(t.debuffs || {}).length) {
             t.debuffs = {};
             ev.lines.push(`${t.name}の弱くなっていた力が元にもどった！`);

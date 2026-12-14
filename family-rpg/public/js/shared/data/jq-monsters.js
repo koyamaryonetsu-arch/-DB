@@ -1,4 +1,4 @@
-// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1）の クエストだけの ボス 6体
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1）の クエストだけの ボス 16体（J1 の 6体・J2 の 6体・J3 の 4体）
 // monsters.js（MONSTERS）が まぜる。ここは ほかの データを import しない（じゅんかんを さける）
 //
 // ・どれも 今 いる 魔物の 絵の 色がえ（art ＋ tint）と 名前。図鑑・魔物の 数・配合には 出さない（数えない 形）。仲間にも ならない
@@ -11,6 +11,9 @@
 const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 // people … 人数で 合わせる（[1人, 2人, 3人, 4人, 5人] の HP・攻撃の 倍率。4人が 1）。tools/sim-job-quests.mjs で どの 人数も 7わり くらいに 合わせた
 //   （5人は 1より 少し 大きい … 5人だと 楽すぎたので。ひとりは その 系統の 人 1人で はかった）
+
+// J3: ジョーカーと トランプの兵の Lv の 合わせ方（兵も いっしょに 強く なる）
+const JOKER_K = [[80, 1.5], [100, 1.5], [120, 1.56], [140, 1.62], [160, 1.58], [180, 1.5]];
 
 export const JQ_MON = {
   war: 'jq_b_yeti',
@@ -25,6 +28,10 @@ export const JQ_MON = {
   ball: 'jq_b_frog',
   rail: 'jq_b_rat',
   idol: 'jq_b_siren',
+  jester: 'jq_b_joker',
+  gamer: 'jq_b_pico',
+  okan: 'jq_b_squid',
+  kishou: 'jq_b_cloud',
 };
 
 export const MONSTERS_JQ = {
@@ -196,6 +203,69 @@ export const MONSTERS_JQ = {
     resist: { ...BOSS_STATUS, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.6, dark: 0.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_idol_note' }, { w: 1, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
     desc: '大ランプの光と歌をぬすんだ、影の歌い手。マイクを構えたら、なぐると歌い返される。光に、とても弱い。',
+  },
+
+  // ───────────── 3回目の 4体（J3。技は abilities-jq.js）─────────────
+  // 遊び人の 系統: カモメ港の いたずらジョーカー（トランプの兵の すがたを 大きく むらさきに。はじめから トランプの兵 2人と いっしょ）
+  //   しかけ … たおれた トランプの兵が いると、シャッフルの 構え（前ぶれ。次の 番までに 大きな ダメージで 止められる）→ よみがえりの シャッフル（兵が みんな 生き返る）。
+  //   混乱と ねむりが 少し 効く（遊び人の 技）
+  [JQ_MON.jester]: {
+    name: 'いたずらジョーカー', short: 'ジョーカー', lv: 58, hp: 6000, mp: 200, str: 260, def: 160, agi: 140, mag: 150, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'slash', art: 'card_soldier', artScale: 1.5, drops: {},
+    lvAdj: { k: JOKER_K },
+    people: { hp: [0.12, 0.45, 0.72, 1, 1.12], atk: [0.35, 0.66, 0.85, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 290, sat: 1.4, light: 1.05 },
+    resist: { ...BOSS_STATUS, confuse: 0.3, sleep: 0.3, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 0.8 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_jest_card' }, { w: 1, id: 'mjq_jest_juggle' }, { w: 4, id: 'mjq_jest_shuffle_charge', cond: ['deadFriend:jq_m_card', 'notRecent:mjq_jest_shuffle_charge'] }],
+    desc: 'カジノの古いトランプから飛び出した、いたずら好きのジョーカー。トランプをシャッフルすると、倒れた兵がよみがえる。その前に大きなダメージを与えれば、止められる。',
+  },
+  // ジョーカーの トランプの兵（はじめから 2人。たおしても シャッフルで よみがえる）
+  jq_m_card: {
+    name: 'トランプの兵', short: 'トランプ兵', lv: 58, hp: 1100, mp: 0, str: 185, def: 130, agi: 115, mag: 60, exp: 300, gold: 100,
+    race: 'material', size: 'm', turns: 1, speed: 1, hit: 'slash', art: 'card_soldier', drops: {},
+    lvAdj: { k: JOKER_K },
+    helperPeople: { hp: [0.2, 0.55, 0.78, 1, 1.04], atk: [0.35, 0.66, 0.84, 1, 1.02] },
+    tint: { hueTo: 350, sat: 1.2, light: 1 },
+    resist: { sleep: 0.8, confuse: 0.8, paralyze: 0.8, fire: 1.2 },
+    actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'mjq_jest_cut' }],
+    desc: 'ジョーカーの家来のトランプ。倒しても、ジョーカーのシャッフルでよみがえる。',
+  },
+  // ゲーマーの 系統: ユノハの からくりゲームの ピコピコ大魔王（ブリキの 大魔王の すがたを みどりに）
+  //   しかけ … ポーズボタン（みんなの 行動の ゲージを へらして、しばらく 動けなく する）。雷に 弱い（からくり）
+  [JQ_MON.gamer]: {
+    name: 'ピコピコ大魔王', short: '大魔王', lv: 58, hp: 8800, mp: 200, str: 345, def: 190, agi: 130, mag: 150, exp: 9000, gold: 3000,
+    race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'buriki_koopa', artScale: 1.3, drops: {},
+    people: { hp: [0.18, 0.5, 0.75, 1, 1.12], atk: [0.42, 0.7, 0.87, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 120, sat: 1.3, light: 1.05 },
+    resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 1, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 1 },
+    lvAdj: { hp: 0.85, k: [[80, 1.3], [100, 1.35], [120, 1.45], [140, 1.68], [160, 1.75], [180, 1.45]] },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_game_stomp' }, { w: 1, id: 'mjq_game_fire' }, { w: 2, id: 'mjq_game_pause', cond: 'notRecent:mjq_game_pause' }],
+    desc: 'からくりゲームの中から出てきた、ゲームの大魔王。ポーズボタンをおすと、みんなの動きが止まる。からくりの体は、雷に弱い。',
+  },
+  // おかんの 系統: しおさいの港の すみはきの 大イカ（渦潮イカの すがたを 大きく こい むらさきに）
+  //   しかけ … すみを ためる（前ぶれ）→ すみの大しぶき（みんなに ダメージと 守り下げ）。雷に 弱い
+  [JQ_MON.okan]: {
+    name: 'すみはきの大イカ', short: '大イカ', lv: 58, hp: 9400, mp: 200, str: 340, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12b_squid', artScale: 1.5, drops: {},
+    people: { hp: [0.2, 0.55, 0.8, 1, 1.1], atk: [0.45, 0.72, 0.88, 1, 1.05], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 270, sat: 0.6, light: 0.7 },
+    resist: { ...BOSS_STATUS, blind: 0.1, fire: 1, ice: 0.8, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 0.8 },
+    lvAdj: { hp: 0.7, k: [[130, 1.1], [131, 1.3], [136, 1.38], [140, 1.32], [150, 1.2], [180, 1.2]] },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_okan_leg' }, { w: 1, id: 'mjq_okan_wrap' }, { w: 2, id: 'mjq_okan_ink', cond: 'notRecent:mjq_okan_ink' }],
+    desc: '港じゅうをすみだらけにした、大イカ。すみをためこむと、大しぶきで、みんなの守りを下げてくる。雷に弱い。',
+  },
+  // 気象予報士の 系統: ウィンデルの あらし雲の 大入道（かみなりぐもの すがたを 大きく 灰色に）
+  //   しかけ … 大つむじ風（みんなに 風の ダメージ ＋ 強くした 力を 吹き飛ばす）。氷が ききにくく、風に 弱い（風で 雲を 散らす）
+  [JQ_MON.kishou]: {
+    name: '嵐雲の大入道', short: '大入道', lv: 58, hp: 8800, mp: 400, str: 290, def: 180, agi: 130, mag: 240, exp: 9000, gold: 3000,
+    race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'thunder_puff', artScale: 1.6, drops: {},
+    peopleDmg: true,
+    people: { hp: [0.12, 0.45, 0.74, 1, 1.12], atk: [0.33, 0.68, 0.86, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 220, sat: 0.4, light: 0.75 },
+    resist: { ...BOSS_STATUS, fire: 1, ice: 0.6, wind: 1.5, bolt: 0.5, blast: 1, light: 1.1, dark: 1 },
+    lvAdj: { hp: 0.7, k: [[141, 0.86], [150, 0.8], [180, 0.8]] },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_kishou_bolt' }, { w: 1, id: 'mjq_kishou_rain' }, { w: 2, id: 'mjq_kishou_gust', cond: 'notRecent:mjq_kishou_gust' }],
+    desc: '都の空に居座って、天気をめちゃくちゃにした、嵐雲の大入道。大つむじ風で、強くした力を吹き飛ばす。風で、雲を散らせる。',
   },
 };
 
