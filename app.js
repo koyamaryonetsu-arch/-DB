@@ -3273,7 +3273,7 @@
   // 1つの用途の状態: none（まだ）/ draft（作成中）/ final（送付済）/ skip（申請不要で通知）/ manual（提出済み・通知しない）/ stale（作った後に日付が変わった）
   let workappRows = new Map();   // 案件 id → [{ id, status, purpose, for_date, created_at }]（古い順）
   const WA_PURPOSES = [{ key: 'survey', label: '調査', field: 'surveyDate' }, { key: 'work', label: '作業', field: 'workStartDate' }];
-  const WA_COMPANY = 'TOHOシネマズ';   // 作業申請書の自動作成（作りますか？の画面・📝 作る）は、今は TOHO だけ
+  const WA_COMPANY = 'TOHOシネマズ';   // 「作りますか？」と自動で聞くのは、今は TOHO だけ（手で「📝 申請書作成」から作るのは全部の会社。2026-12-14）
   async function loadWorkappStates() {
     if (!caseMailSupported || !realPrivileged(currentUser) || store.mode !== 'supabase') return;
     try {
@@ -4735,7 +4735,7 @@
     if ($('modalSafetyBtn')) $('modalSafetyBtn').classList.toggle('hidden', !caseObj || isCalEdit || !realPrivileged(currentUser) || !window.DOCGEN);
     if ($('modalBudgetBtn')) $('modalBudgetBtn').classList.toggle('hidden', !caseObj || isCalEdit || !realPrivileged(currentUser) || !window.DOCGEN || !window.DOCGEN.isLarge(caseObj));
     // 📝 申請書作成（保存した TOHO の案件）。メールの欄の読み込みを待たずに、開いた時にすぐ出す・カレンダーから開いた時も出す（スマホで出なかった。2026-12-14）
-    if ($('modalWaBtn')) $('modalWaBtn').classList.toggle('hidden', !caseObj || !caseObj.id || !isPrivileged(currentUser) || store.mode !== 'supabase' || caseObj.company !== WA_COMPANY);
+    if ($('modalWaBtn')) $('modalWaBtn').classList.toggle('hidden', !caseObj || !caseObj.id || !isPrivileged(currentUser) || store.mode !== 'supabase');   // 2026-12-14: 全部の会社（書式は書類棚から劇場ごとに探す）
     renderCaseMailSec(caseObj && !isCalEdit ? caseObj : null);
     if (caseObj && caseObj.tasks) TASK_FREEZE.delete(caseObj.tasks);   // 開いた時に並べ直す
     renderCaseTaskSec(caseObj && !isCalEdit ? caseObj : null);
@@ -4981,7 +4981,7 @@
     sec.classList.toggle('hidden', !show);
     cmCaseId = show ? String(c.id) : null;
     if (!show) return;
-    sec.querySelectorAll('[data-wamake]').forEach((b) => b.classList.toggle('hidden', c.company !== WA_COMPANY));
+    sec.querySelectorAll('[data-wamake]').forEach((b) => b.classList.remove('hidden'));   // 手で作るのは全部の会社（2026-12-14）
     const id = cmCaseId;
     $('cmFiles').innerHTML = '<span class="field-hint">読み込み中…</span>'; $('cmLog').innerHTML = ''; $('cmTo').textContent = '';
     try {
