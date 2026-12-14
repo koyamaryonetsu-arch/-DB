@@ -4,6 +4,7 @@
 //   3. 知らせた・見た 印（サーバーの menu → subAsk・セーブの 形）
 //   4. 地図の しるし（クエストの 画面で えらんだ 人）・文字
 import { test } from 'node:test';
+import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
@@ -54,9 +55,10 @@ test('一らん: たのまれごと 全部に 場所・人・一言・地図の 
     if (!q.auto) assert.ok(q.hint && q.hint.length <= 60, `${q.id}: 一言`);
     assert.equal(subQuestHint(q.id), q);
   }
-  // お仕事いらい板は 11まい ぜんぶ（職業の 系統つき）
+  // お仕事いらい板は 前の お仕事いらい ぜんぶ（retired … 新しくは 受けられない）＋ 職業クエスト 2.0（職業の 系統つき）
   const board = all.filter((q) => q.board);
-  assert.equal(board.length, FAMILY_QUESTS.length);
+  assert.equal(board.length, FAMILY_QUESTS.length + JOB_QUESTS.length);
+  assert.equal(board.filter((q) => q.retired).length, FAMILY_QUESTS.length);
   assert.ok(board.every((q) => q.roots?.length && q.job));
 });
 
@@ -77,7 +79,8 @@ test('出る: お話の 進みで 困っている人が 増える', () => {
   const c4 = ids(availableSubQuests(ch(on('c4_scorpion', 'c4_clear'))));
   assert.deepEqual(c4, SIDE_QUESTS.map((q) => q.id), '第4章クリアで 10こ');
   const c5 = availableSubQuests(ch(on('c5_clear')));
-  assert.equal(c5.length, FAMILY_QUESTS.filter((q) => !q.open).length, '第1部クリアで お仕事いらい板の 17こ（第68回の 6こは カリムの あと）');
+  // 職業クエスト 2.0: 第1部クリアで 職業クエストの 6こ（前の お仕事いらいは 新しくは 受けられない）
+  assert.deepEqual(ids(c5), JOB_QUESTS.map((q) => q.id), '第1部クリアで 職業クエストの 6こ');
   assert.deepEqual(ids(availableSubQuests(ch(on('c6_flow')))), ['tc1', 'tc2', 'tc3', 'recipe', 'chibi']);
   assert.ok(ids(availableSubQuests(ch(on('c6_flow', 'c6_kanata')))).includes('orn'));
   // お話で 始まる もの（氷のお守り・ばあちゃんの ごほうび）は 出さない
@@ -98,10 +101,13 @@ test('消える: 受けた・クリアした たのまれごとは 出ない', (
   // 第4章クリアの あと・お仕事いらい板
   assert.ok(!have(ch({ ...base, q_kraken_start: true })).includes('kraken'));
   assert.ok(!have(ch({ ...base, q_star_done2: true })).includes('star'));
-  const th = FAMILY_QUESTS.find((q) => q.id === 'theater');
-  assert.ok(have(ch(base)).includes('fq_theater'));
-  assert.ok(!have(ch({ ...base, [th.start]: true })).includes('fq_theater'));
-  assert.ok(!have(ch({ ...base, [th.done]: true })).includes('fq_theater'));
+  // 職業クエスト 2.0: 前の お仕事いらいは 出ない。職業クエストは 受けた・おわった 物が 消える
+  assert.ok(!have(ch(base)).includes('fq_theater'), '前の お仕事いらいは 新しくは 受けられない');
+  const jw = JOB_QUESTS[0];
+  assert.ok(have(ch(base)).includes(jw.id));
+  assert.ok(!have(ch({ ...base, [jw.start]: true })).includes(jw.id));
+  assert.ok(!have(ch({ ...base, [`fq_take_${jw.id}`]: true })).includes(jw.id));
+  assert.ok(!have(ch({ ...base, [jw.done]: true })).includes(jw.id));
   // 受けた ものは クエストの 画面の「たのまれごと」へ（subQuests）
   assert.ok(subQuests(ch({ ...base, q_mike_start: true })).some((q) => q.name === '迷子のねこミケ'));
 });

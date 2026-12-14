@@ -495,11 +495,14 @@ test('お仕事いらい 50〜52: 設備屋・料理人・僧侶（人を 助け
     // 開く 前は 人が いない
     assert.ok(!condOk(MAPS[P.host[0]].npcById[P.host[1]].show, hasOf(UPTO(C12C.start))), `${q.id}: まだ いない`);
     const X = await act0Player(world, 'ミナ', P.upto, 'mage');
+    // 職業クエスト 2.0: 前の お仕事いらいは いらい板で 受けて いた とちゅうの セーブで 始める（新しくは 受けられない）
+    X.c.flags[`fq_take_${q.id}`] = true;
     await talkTo(X.bot, ...P.host, 0, {});
     assert.ok(X.c.flags[q.start], `${q.id}: 受けた`);
     await talkTo(X.bot, ...P.host, 0, {});
     assert.ok(!X.c.flags[q.done], `${q.id}: その 流れの 人が いないと とけない`);
     const { bot, c } = await act0Player(world, 'ソラ', P.upto);
+    c.flags[`fq_take_${q.id}`] = true;
     c.job = P.job;
     c.jobs[P.job] = { lv: 1, b: 0 };
     await talkTo(bot, ...P.host, 0, {});

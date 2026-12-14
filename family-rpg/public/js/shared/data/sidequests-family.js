@@ -980,6 +980,18 @@ function questBoard(x) {
   ];
 }
 
+// 職業クエスト 2.0: 前の お仕事いらいの たのむ 人は、まだ 受けて いない 時は ふつうの 町の 人（新しくは 受けられない）。
+//   受けた・始めた・おわった 時は もとの だいほん。WORK_SCRIPTS など もとの 表の 中で かえる（story.js の SCRIPTS と 同じ 物に なる）
+function retireGiver(q, base) {
+  return Object.assign((x) => {
+    if (boardOpen(x, q) && fqRetired((k) => x.flag(k), q)) return S(q.who, 'こんにちは、旅の人。', '今日も、いい天気ですね。\n（今は、困っていることはないみたいだ）');
+    return base(x);
+  }, base, { fqRetire: true });
+}
+for (const src of [WORK_SCRIPTS, WORK2_SCRIPTS, WORK3_SCRIPTS, WORK4_SCRIPTS, WORK5_SCRIPTS, WORK6_SCRIPTS, WORK7_SCRIPTS, WORK8_SCRIPTS, WORK9_SCRIPTS, WORK10_SCRIPTS, WORK11_SCRIPTS, WORK12_SCRIPTS, WORK13_SCRIPTS, WORK14_SCRIPTS, WORK15_SCRIPTS, WORK16_SCRIPTS, WORK17_SCRIPTS, WORK18_SCRIPTS]) {
+  for (const q of FAMILY_QUESTS) if (src[q.npc] && !src[q.npc].fqRetire) src[q.npc] = retireGiver(q, src[q.npc]);
+}
+
 // ───────────── だいほんの 一らん（story.js に まぜる）─────────────
 export const FAMILY_SCRIPTS = {
   fq_board: questBoard,
@@ -1016,15 +1028,7 @@ export const FAMILY_SCRIPTS = {
   // 職業クエスト 2.0（data/job-quests-scripts.js）
   ...JQ_SCRIPTS,
 };
-// 職業クエスト 2.0: 前の お仕事いらいの たのむ 人は、まだ 受けて いない 時は ふつうの 町の 人（新しくは 受けられない）
-for (const q of FAMILY_QUESTS) {
-  const base = FAMILY_SCRIPTS[q.npc];
-  if (!base) continue;
-  FAMILY_SCRIPTS[q.npc] = Object.assign((x) => {
-    const f = (k) => x.flag(k);
-    if (boardOpen(x, q) && fqRetired(f, q)) return S(q.who, 'こんにちは、旅の人。', '今日も、いい天気ですね。\n（今は、困っていることはないみたいだ）');
-    return base(x);
-  }, base);
-}
+// 職業クエスト 2.0: はじめの 5つの たのむ 人（ここの だいほん）も 同じ（retireGiver）
+for (const q of FAMILY_QUESTS) if (FAMILY_SCRIPTS[q.npc] && !FAMILY_SCRIPTS[q.npc].fqRetire) FAMILY_SCRIPTS[q.npc] = retireGiver(q, FAMILY_SCRIPTS[q.npc]);
 // パーティー全員で 見る イベント（戦い・トロッコ）
 export const FAMILY_STORY_SCRIPTS = ['fq_th_unit', 'fq_cook_mole', 'fq_rail_cart', 'fq_rail_cart_back', ...WORK_STORY_SCRIPTS, ...WORK2_STORY_SCRIPTS, ...WORK3_STORY_SCRIPTS, ...WORK4_STORY_SCRIPTS, ...WORK5_STORY_SCRIPTS, ...WORK6_STORY_SCRIPTS, ...WORK7_STORY_SCRIPTS, ...WORK8_STORY_SCRIPTS, ...WORK9_STORY_SCRIPTS, ...WORK10_STORY_SCRIPTS, ...WORK11_STORY_SCRIPTS, ...WORK12_STORY_SCRIPTS, ...WORK13_STORY_SCRIPTS, ...WORK14_STORY_SCRIPTS, ...WORK15_STORY_SCRIPTS, ...WORK16_STORY_SCRIPTS, ...WORK17_STORY_SCRIPTS, ...WORK18_STORY_SCRIPTS, ...JQ_STORY_SCRIPTS];

@@ -7,6 +7,8 @@ import { DAY_MS } from '../public/js/shared/world/clock.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { gainExp, expForLevel, computeStats } from '../public/js/shared/stats.js';
 import { Bot, tickN } from './helpers.js';
+import { FAMILY_QUESTS, takeFlag, boardList, boardPage } from '../public/js/shared/data/sidequests-family.js';
+import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 export const CLEAR = ['c5_clear', 'c4_clear', 'c3_clear', 'c2_clear', 'c1_clear', 'c3_onsen'];
 
@@ -26,6 +28,14 @@ export async function setup(seed = 39, { job = 'warrior', flags = CLEAR } = {}) 
   world.sendSelf(bot.s);
   bot.s.repelUntil = 1e15;
   return { world, bot, c };
+}
+// 職業クエスト 2.0: 前の お仕事いらい（67こ）は 新しくは 受けられない。前の テストは「いらい板で 受けて いた セーブ」で 始める
+//   （たのむ 人に 話すと 今まで どおり 始まる。docs/plan-job-quests-v2.md の J1 実装メモ）
+export async function setupLegacy(seed, opts) {
+  const r = await setup(seed, opts);
+  for (const q of FAMILY_QUESTS) r.c.flags[takeFlag(q)] = true;
+  r.world.sendSelf(r.bot.s);
+  return r;
 }
 // 戦いは すぐ 勝つ
 export async function play(bot, max = 30000) {
@@ -97,3 +107,25 @@ export async function talkTo(bot, id, choices = []) {
 export const said = (msgs, re) => msgs.some((m) => m.t === 'script' && m.steps.some((st) => (st[0] === 'say' || st[0] === 'choice') && re.test(String(st[0] === 'say' ? st[2] : st[1]))));
 export const spoke = (msgs, who) => msgs.some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'say' && st[1] === who));
 export const battled = (msgs, id) => msgs.some((m) => m.t === 'battleStart' || (m.t === 'script' && m.steps.some((st) => st[0] === 'battle' && st[1] === id)));
+
+// 職業クエスト 2.0: 前の お仕事いらい（list … その 回の 物）は、いらい板に 受けて いる とちゅうの 物だけ のこる。
+//   張り紙の 中み（boardPage）は 今まで どおり。とちゅうの 物を 板で 読むと「続きは たのむ 人へ」（やめる ボタンは 出ない）
+export async function checkRetiredBoard(list, seed) {
+  const flags = [...new Set([...CLEAR, ...list.flatMap((q) => q.open || [])])];
+  const x = { flag: (k) => flags.includes(k) };
+  assert.deepEqual(boardList(x).map((q) => q.id), JOB_QUESTS.map((q) => q.id), '受けて いない 前の お仕事いらいは 板に ない');
+  for (const qd of list) {
+    const text = boardPage(x, qd).map((st) => st[2]).join('\n');
+    assert.ok(text.includes(qd.paper) && text.includes(qd.who), qd.id);
+  }
+  const qd = list[list.length - 1];
+  const { bot, c } = await setup(seed, { flags });
+  c.flags[qd.start] = true;
+  assert.ok(boardList({ flag: (k) => !!c.flags[k] }).includes(qd), '受けて いる とちゅうの 物は 板に のこる');
+  // つぎのページへ（6）→ 2ページ目の 1まい目（0）→ もどる（0）→ やめる（2）
+  const msgs = await talkTo(bot, 'fq_board', [6, 0, 0, 2]);
+  const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
+  assert.deepEqual(menus[1][2], [`${qd.name}（受けている）`, '前のページへ', 'やめる']);
+  assert.match(menus[2][1], /途中まで進んでいる/);
+  assert.ok(c.flags[qd.start] && !bot.s.busy);
+}

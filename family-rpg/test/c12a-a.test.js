@@ -522,12 +522,15 @@ test('お仕事いらい 44〜46: オルカじいさんの あとから・その
     const world = fixedWorld(12040);
     // その 流れでは ない 人は 解決できない
     const X = await act0Player(world, 'ミナ', C12A.orca, 'mage');
+    // 職業クエスト 2.0: 前の お仕事いらいは いらい板で 受けて いた とちゅうの セーブで 始める（新しくは 受けられない）
+    X.c.flags[`fq_take_${q.id}`] = true;
     await talkTo(X.bot, ...P.host, 0, {});
     assert.ok(X.c.flags[q.start], `${q.id}: 受けた`);
     if (P.spot) await talkTo(X.bot, ...P.spot, 0, {}); else await talkTo(X.bot, ...P.host, 0, {});
     assert.ok(!X.c.flags[q.done], `${q.id}: その 流れの 人が いないと とけない`);
     // その 流れの 人
     const { bot, c } = await act0Player(world, 'ソラ', C12A.orca);
+    c.flags[`fq_take_${q.id}`] = true;
     c.job = P.job;
     c.jobs[P.job] = { lv: 1, b: 0 };
     await talkTo(bot, ...P.host, 0, {});

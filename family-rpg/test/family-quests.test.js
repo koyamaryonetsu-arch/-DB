@@ -32,7 +32,7 @@ import { makeChar, runBattle } from '../tools/sim.js';
 import { VEHICLE_ART, VIEWS, paintVehicle } from '../public/js/client/render/vehicle-art.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { FAMILY_NPC_LOOKS } from '../public/js/client/render/family-art.js';
-import { setup, place, npcAnywhere, talkTo, said, spoke, battled } from './fq-helpers.js';
+import { setupLegacy as setup, setup as setupNew, place, npcAnywhere, talkTo, said, spoke, battled } from './fq-helpers.js';
 
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
 const NEED = /の人が、パーティーにいてくれたら/;
@@ -496,34 +496,33 @@ test('掲示板: ルミナの町の広場に いつも 立つ・張り紙に 中
     assert.ok(src.includes(`['gold', ${qd.reward.gold}]`), `${qd.id} の ゴールド`);
     assert.ok(npcAnywhere({ theater: 'fq_th_manager', shop: 'fq_shop_owner', cook: 'fq_cook_host', bell: 'fq_bell_sister', rail: 'fq_rail_miner' }[qd.id]), `${qd.id} の 会う人`);
   }
-  const { bot, c } = await setup(391);
-  // 1まい目（劇場）を 読んで、「受ける？」に いいえ、一らんに もどって、やめる（1ページ目は 6まい＋つぎのページへ＋やめる）
-  const msgs = await talkTo(bot, 'fq_board', [0, 1, 7]);
+  // 職業クエスト 2.0: 板は 職業クエスト（6まい）＋ 受けて いる とちゅうの お仕事いらいだけ（docs/plan-job-quests-v2.md の J1 実装メモ）
+  const { bot, c } = await setupNew(391);
+  // 1まい目（竜守りの村）を 読んで、「受ける？」に いいえ、一らんに もどって、やめる（6まい＋やめる）
+  const msgs = await talkTo(bot, 'fq_board', [0, 1, 6]);
   assert.ok(said(msgs, /お仕事いらい板/));
-  assert.ok(said(msgs, /張り紙は17まい。まだすんでいないのは17まい/));
-  assert.ok(said(msgs, /劇場が暑くて/));
-  // 第76回: はり紙は 大きな まど 1まい（choice の 5つ目に 中み。sidequests-family.js の boardPaper）
+  assert.ok(said(msgs, /張り紙は6まい。まだすんでいないのは6まい/));
+  assert.ok(said(msgs, /雪山から、大きな魔物が/));
   const paper = msgs.flatMap((m) => (m.t === 'script' ? m.steps : [])).find((st) => st[0] === 'choice' && st[4])?.[4];
   assert.ok(paper, '張り紙の 中み');
-  assert.deepEqual(paper.jobs.slice(0, 3), ['設備屋', 'ryonetsu', '天才しせつ管理者'], '系統の 職業 全部');
-  assert.ok(paper.where.includes('サファラ劇場の中') && paper.who === '支配人ラシード');
-  assert.deepEqual(paper.rewards.map((r) => `${r.name}:${r.kind}`), ['空調名人のバッジ:acc', '高所作業車:vehicle']);
-  assert.ok(paper.gold === 5000 && paper.medals === 3 && paper.has === false && paper.state === null);
+  assert.deepEqual(paper.jobs.slice(0, 2), ['戦士', 'バトルマスター'], '系統の 職業 全部');
+  assert.ok(paper.where.includes('竜守りの村') && paper.who === '村の老戦士ガンロク');
+  assert.deepEqual(paper.rewards.map((r) => `${r.name}:${r.kind}`), ['守り刀のお守り:acc', '称号「竜守りの村の用心棒」:title', '職業の種:goods']);
+  assert.ok(paper.gold === 5000 && paper.medals === 3 && paper.has === true && paper.state === null);
   const choices = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice');
   assert.equal(choices.length, 3, '読んで「受ける？」のあと 一らんに もどる');
-  assert.equal(choices[0].steps.at(-1)[2].length, 8, '6まい＋つぎのページへ＋やめる');
-  assert.match(choices[0].steps.at(-1)[1], /1\/3ページ/);
+  assert.equal(choices[0].steps.at(-1)[2].length, 7, '6まい＋やめる');
   assert.match(choices[1].steps.at(-1)[1], /うける/);
-  assert.ok(!c.flags.fq_take_theater, 'いいえ なら 受けない');
+  assert.ok(!c.flags.fq_take_jq_war, 'いいえ なら 受けない');
   assert.ok(!bot.s.busy);
-  // 受けている・すんだ の しるし
+  // 前の お仕事いらいは、受けて いる とちゅうの 物だけ（すんだ 物は 出ない）
   c.flags[FQ.acStart] = true;
   c.flags[FQ.railDone] = true;
-  const msgs2 = await talkTo(bot, 'fq_board', [7]);
-  const labels = msgs2.find((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').steps.at(-1)[2];
-  assert.equal(labels[0], '劇場の空調をなおせ（受けている）');
-  assert.equal(labels[4], '鉱山トロッコの線路（すんだ）');
-  assert.ok(said(msgs2, /まだすんでいないのは16まい/));
+  const msgs2 = await talkTo(bot, 'fq_board', [6, 2]);
+  const labels = msgs2.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1)[2]);
+  assert.equal(labels[0].length, 8, '7まい（2ページ）');
+  assert.deepEqual(labels[1], ['劇場の空調をなおせ（受けている）', '前のページへ', 'やめる']);
+  assert.ok(said(msgs2, /まだすんでいないのは7まい/));
 });
 test('掲示板: 職業の 系統が 長くても 1行20文字・1ページ2行まで（はみ出さない）', () => {
   for (const qd of FAMILY_QUESTS) {

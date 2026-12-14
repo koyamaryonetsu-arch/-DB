@@ -12,7 +12,7 @@ import { JOBS, jobAncestry } from '../public/js/shared/data/jobs.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { VEHICLES } from '../public/js/shared/data/vehicles.js';
-import { FAMILY_QUESTS, boardPage, BOARD_PAGE, boardPages } from '../public/js/shared/data/sidequests-family.js';
+import { FAMILY_QUESTS, boardPage, BOARD_PAGE, boardPages, boardList } from '../public/js/shared/data/sidequests-family.js';
 import {
   WORK_QUESTS, WORK_SCRIPTS, workSubQuests, STAGE_SONGS, STAGE_SONG_ANSWER, STAGE_ENDS, STAGE_END_ANSWER, BRIDGE_QUIZ, BALL_MENU, BALL_PLAY_ANSWER,
   VIDEO_PARTS, INN_CHORES, INN_MENU_ANSWER, MAGIC_TRICKS, MAGIC_ORDER, MAGIC_SECRET_ANSWER,
@@ -27,7 +27,7 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { medalsFound } from '../public/js/shared/data/casino.js';
 import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
-import { setup, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
+import { setupLegacy as setup, setup as setupNew, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
 
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
 const NEED = /の人が、パーティーにいてくれたら/;
@@ -328,32 +328,28 @@ test('王都のお祭りの手品ショー: シルクハット・トランプ・
 });
 
 // ───── お仕事いらい板（2ページ目）─────
-test('お仕事いらい板: 17まいの 張り紙は 3ページ（ページ送り）・2ページ目に 第41回の 張り紙・読むと その ページに もどる', async () => {
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の J1 実装メモ）: いらい板は 職業クエスト ＋ 受けて いる とちゅうの お仕事いらいだけ
+test('お仕事いらい板: 第41回の 張り紙は、受けて いる とちゅうの 物だけ のこる（すんだ・受けて いない 物は 出ない）・張り紙の 中みは 今まで どおり', async () => {
   assert.equal(BOARD_PAGE, 6);
-  assert.equal(boardPages({ flag: (k) => k === 'c5_clear' }), 3); // 第68回: カリムの 前（23まい ぜんぶは 4ページ）
   for (const qd of WORK_QUESTS) {
     const text = boardPage({ flag: () => false }, qd).map((st) => st[2]).join('\n');
-    // （第65回: 12〜17 が ふえて 3ページ。ここでは 2ページ目の 6〜11 を 見る）
     assert.ok(text.includes(qd.paper) && text.includes(qd.who) && text.includes(ITEMS[qd.reward.item].name) && text.includes(VEHICLES[qd.reward.vehicle].name), qd.id);
     assert.ok(text.includes(`${qd.reward.gold}ゴールド`) && text.includes(`小さなメダル${qd.reward.medals}まい`), qd.id);
     assert.ok(text.includes('【解決できそうな職業】') && text.includes(JOBS[qd.roots[0]].name), qd.id);
   }
-  const { bot, c } = await setup(417);
+  const { bot, c } = await setupNew(417);
   c.flags[WQ.innStart] = true;
   c.flags[WQ.ballDone] = true;
-  // つぎのページへ（6）→ 2ページ目の 4まい目（宿）を 読む →「やめる？」に つづける（1）→ 2ページ目に もどる → 前のページへ（7）→ やめる（7）
-  const msgs = await talkTo(bot, 'fq_board', [6, 3, 1, 7, 7]);
+  const ids = boardList({ flag: (k) => !!c.flags[k] }).map((x) => x.id);
+  assert.ok(ids.includes('inn') && !ids.includes('ball') && !ids.includes('stage'), ids.join(','));
+  assert.equal(boardPages({ flag: (k) => !!c.flags[k] }), 2);
+  // つぎのページへ（6）→ 2ページ目の 宿（0）→ 続きは たのむ 人へ（もどる 0）→ 2ページ目に もどる → やめる（2）
+  const msgs = await talkTo(bot, 'fq_board', [6, 0, 0, 2]);
   const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.equal(menus.length, 5);
-  assert.match(menus[1][1], /2\/3ページ/);
-  assert.deepEqual(menus[1][2], [...FAMILY_QUESTS.slice(6, 12).map((x) => x.name + (x.id === 'inn' ? '（受けている）' : x.id === 'ball' ? '（すんだ）' : '')), 'つぎのページへ', '前のページへ', 'やめる']);
-  assert.ok(said(msgs, /こしをいためて/), '宿の 張り紙を 読んだ');
-  assert.match(menus[2][1], /やめる？/, '受けている 張り紙は「やめる？」');
-  assert.ok(c.flags[WQ.innStart], 'つづける なら そのまま');
-  assert.match(menus[3][1], /2\/3ページ/, '読んだら 2ページ目に もどる');
-  assert.match(menus[4][1], /1\/3ページ/);
-  assert.equal(menus[4][2].at(-2), 'つぎのページへ');
-  assert.equal(menus[0][2][5], '砂の港ドゥナの歌のステージ', '1ページ目の 最後は 新しい 1まい目');
+  assert.match(menus[1][1], /2\/2ページ/);
+  assert.deepEqual(menus[1][2], [`${W.inn.name}（受けている）`, '前のページへ', 'やめる']);
+  assert.match(menus[2][1], /途中まで進んでいる/, 'とちゅうの 物は「やめる」を 出さない');
+  assert.ok(c.flags[WQ.innStart], 'そのまま');
   assert.ok(!bot.s.busy);
 });
 

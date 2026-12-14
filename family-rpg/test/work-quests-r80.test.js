@@ -29,7 +29,8 @@ import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setup, npcAnywhere, talkTo, said, battled, CLEAR } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 // 第82回 B班: YAIBA の 系統（jobs-r82b.js）
 import { R82B_JOBS } from '../public/js/shared/data/jobs-r82b.js';
 // 第83回 A班: 封神演義の 系統（jobs-r83a.js）
@@ -286,48 +287,14 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   }
   const ids = (c) => availableSubQuests(c).filter((h) => h.board).map((h) => h.id);
   const f = { c5_clear: true, c7_karim: true, c8_kingdom: true, c8_abyss: true, c8_spring: true };
-  assert.equal(ids({ flags: f }).length, 32, 'c8_hall の 前は 32');
-  assert.equal(ids({ flags: { ...f, c8_hall: true } }).length, 35, 'c8_hall の あとは 35');
+  assert.equal(ids({ flags: f }).length, JOB_QUESTS.length, 'c8_hall の 前は 32（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { ...f, c8_hall: true } }).length, JOB_QUESTS.length, 'c8_hall の あとは 35（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 35まい・6ページ ─────
-test('お仕事いらい板: c8_hall の 前は 32まい（6ページ）・あとは 35まい（6ページ。6ページ目は 31〜35 の 5まい）。6ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
-  const before = { flag: (k) => BEFORE.includes(k) };
-  const after = { flag: (k) => OPEN.includes(k) };
-  assert.equal(boardList(before).length, 32);
-  assert.equal(boardPages(before), 6);
-  assert.equal(boardList(after).length, 35);
-  assert.equal(boardPages(after), 6);
-  assert.equal(boardPages(), 12); // 第90回: 38まいで 7ページ（c9_starfall の 前は 35まい・6ページの まま）・第94回: 43まいで 8ページ・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ・第123回: 55まいで 10ページ・第125回: 61まいで 11ページ・第127回: 67まいで 12ページ
-  const { bot, c } = await setup(804, { flags: OPEN });
-  const qd = W.pipe;
-  const map = npcAnywhere(qd.npc).map;
-  const marked = () => questMarks(c, map, '').some((m) => m.label === qd.name);
-  assert.ok(!marked() && !q(c, qd.name));
-  // 1→2→3→4→5→6ページ（つぎ 6・6・6・6・6）→ 6ページ目の 5まい目（土管。4）→ 読む →「うける？」はい（0）→ 6ページ目に もどる → やめる（6）
-  const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 4, 0, 6]);
-  const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /張り紙は35まい/));
-  assert.match(menus[4][1], /5\/6ページ/);
-  assert.deepEqual(menus[4][2], [...FAMILY_QUESTS.slice(24, 30).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
-  assert.match(menus[5][1], /6\/6ページ/);
-  assert.deepEqual(menus[5][2], [...FAMILY_QUESTS.slice(30, 35).map((x) => x.name), '前のページへ', 'やめる']);
-  assert.equal(menus[5][2].length, 7, '5まい＋前のページへ＋やめる');
-  assert.equal(menus[5][3].length, menus[5][2].length, 'カーソルの せつめいも 同じ 数');
-  assert.match(menus[5][3][4], /^必要な職業：ももの姫か配管工の系統（×いない）/);
-  assert.ok(said(msgs, /土管が、つまってしまった/) && said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
-  assert.ok(c.flags[takeFlag(qd)] && !c.flags[qd.start]);
-  assert.match(menus[7][1], /6\/6ページ/, '読んだら 6ページ目に もどる');
-  assert.equal(menus[7][2][4], `${qd.name}（受けている）`);
-  // 大きな はり紙（第76回 paper-pop）の 中み
-  const pop = menus[6].find((v) => v && typeof v === 'object' && !Array.isArray(v) && v.paper);
-  assert.ok(pop && pop.name === qd.name && pop.paper === qd.paper && pop.jobs.includes('ロゼッタ') && pop.gold === qd.reward.gold, '大きな 張り紙');
-  const e = q(c, qd.name);
-  assert.ok(e && e.who === qd.npc && /ゴロウに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
-  assert.ok(marked(), '受けたら 地図に しるし');
-  await talkTo(bot, qd.npc, [0]);
-  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'fq_pipe_v1');
-  assert.ok(!bot.s.busy);
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の J1 実装メモ）: いらい板は 職業クエスト ＋ 受けて いる とちゅうの お仕事いらいだけ
+test('お仕事いらい板（職業クエスト 2.0 の あと）: この 回の 張り紙は、受けて いる とちゅうの 物だけ 板に のこる・張り紙の 中みは 今まで どおり', async () => {
+  await checkRetiredBoard(WORK7_QUESTS, 801);
 });
 
 // ───── 戦いの 強さ ─────

@@ -34,7 +34,9 @@ import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { VEHICLE_ART } from '../public/js/client/render/vehicle-art.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setup, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
+import { setupLegacy as setup, setup as setupNew, npcAnywhere, talkTo, said, battled } from './fq-helpers.js';
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の J1 実装メモ）: いらい板で 受けるのは 職業クエスト
+import { JOB_QUESTS, JQ_BY_LINE, jqf } from '../public/js/shared/data/job-quests.js';
 
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
 const W = Object.fromEntries(WORK2_QUESTS.map((x) => [x.id, x]));
@@ -285,7 +287,8 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   }
   assert.ok(WORK2_QUESTS.some((qd) => sideQuestHint(all).includes(qd.name)), '「はなす」の ヒント');
   assert.ok(!availableSubQuests(all).some((h) => WORK2_QUESTS.some((qd) => h.id === `fq_${qd.id}`)), '受けたら 困っている人から 消える');
-  assert.equal(availableSubQuests({ flags: { c5_clear: true } }).filter((h) => h.board).length, FAMILY_QUESTS.filter((x) => !x.open).length);
+  // 職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ（前の お仕事いらいは 受けて いる 物だけ 続く）
+  assert.equal(availableSubQuests({ flags: { c5_clear: true } }).filter((h) => h.board).length, JOB_QUESTS.length);
 });
 
 // ───── お仕事いらい板: せつめい・受ける・やめる ─────
@@ -306,7 +309,8 @@ test('お仕事いらい板: カーソルを合わせると 必要な職業（�
   const ch = msgs.find((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').steps.at(-1);
   assert.equal(ch.length, 4);
   assert.equal(ch[3].length, ch[2].length);
-  assert.match(ch[3][0], /^必要な職業：設備屋の系統（×いない）\nごほうび：空調名人のバッジ・高所作業車\n5000ゴールド・小さなメダル3まい$/);
+  // 職業クエスト 2.0: 1まい目は 職業クエスト（マスターした 人でも よい・称号も 出る）
+  assert.match(ch[3][0], /^必要な職業：戦士の系統（マスターした人でもよい）（○いる）\nごほうび：守り刀のお守り・職業の種×2・称号「竜守りの村の用心棒」\n5000ゴールド・小さなメダル3まい$/);
   assert.equal(ch[3].at(-1), '');
   // 画面: えらぶ 物の せつめいの わく
   const ui = fs.readFileSync(new URL('../public/js/client/ui/script.js', import.meta.url), 'utf8');
@@ -314,43 +318,43 @@ test('お仕事いらい板: カーソルを合わせると 必要な職業（�
   assert.ok(fs.readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8').includes('.choice-info'), 'style.css');
 });
 
-test('お仕事いらい板: 「このいらいを、受ける？」→ はい で 受けた しるし → 受けた ものだけ 地図に しるし → 会うと 続き・やめると しるしが 消える', async () => {
-  const { bot, c } = await setup(658);
-  const qd = W.weather;
+test('お仕事いらい板: 「このいらいを、受ける？」→ はい で 受けた しるし → 受けた ものだけ 地図に しるし → 会うと 続き・やめると しるしが 消える（職業クエスト 2.0 の 張り紙で）', async () => {
+  const { bot, c } = await setupNew(658);
+  const qd = JQ_BY_LINE.mag;
   const map = npcAnywhere(qd.npc).map;
   const marked = () => questMarks(c, map, '').some((m) => m.label === qd.name);
   assert.ok(!marked() && !q(c, qd.name), '受ける 前は しるしが ない');
-  // 2ページ目（6）の 6まい目（星まつり。5）→ 読む →「うける？」はい（0）→ 2ページ目に もどる → やめる（8）
-  let msgs = await talkTo(bot, 'fq_board', [6, 5, 0, 8]);
+  // 2まい目（魔導書。1）→ 読む →「うける？」はい（0）→ 一らんに もどる → やめる（6）
+  let msgs = await talkTo(bot, 'fq_board', [1, 0, 6]);
   assert.ok(said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
   assert.ok(c.flags[takeFlag(qd)] && !c.flags[qd.start], '板で 受けた（まだ 会っていない）');
   assert.ok(boardTaken((k) => !!c.flags[k], qd));
   const e = q(c, qd.name);
-  assert.ok(e && e.who === qd.npc && /アルデに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
+  assert.ok(e && e.who === qd.npc && /マドカに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
   assert.ok(marked(), '受けたら 地図に しるし');
   assert.ok(questMarks(c, 'kumoi', '').some((m) => m.label === qd.name && m.via), 'クモイ地方では 里の 入り口に 道しるべ');
-  assert.ok(!availableSubQuests(c).some((h) => h.id === 'fq_weather'), '困っている人から 消える');
+  assert.ok(!availableSubQuests(c).some((h) => h.id === qd.id), '困っている人から 消える');
   // 板の 一らんに「（受けている）」
-  msgs = await talkTo(bot, 'fq_board', [6, 8]);
-  const page2 = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1))[1];
-  assert.equal(page2[2][5], `${qd.name}（受けている）`);
+  msgs = await talkTo(bot, 'fq_board', [6]);
+  const page1 = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1))[0];
+  assert.equal(page1[2][1], `${qd.name}（受けている）`);
   // 会って 受けると、ふつうの 続き（板の しるしは のこる）
   await talkTo(bot, qd.npc, [0]);
-  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'fq_wx_v1');
+  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'jq_mag_p1');
   // やめる（0）→ しるしが 消える。とちゅうまでの ことは 覚えている
-  c.flags[WX_SIGNS[0]] = true;
-  msgs = await talkTo(bot, 'fq_board', [6, 5, 0, 8]);
+  c.flags[jqf(qd, 'c1')] = true;
+  msgs = await talkTo(bot, 'fq_board', [1, 0, 6]);
   assert.ok(said(msgs, /このいらいを、やめる？/) && said(msgs, /をやめた/));
-  assert.ok(!c.flags[takeFlag(qd)] && !c.flags[qd.start] && c.flags[WX_SIGNS[0]]);
+  assert.ok(!c.flags[takeFlag(qd)] && !c.flags[qd.start] && c.flags[jqf(qd, 'c1')]);
   assert.ok(!q(c, qd.name) && !marked(), 'やめたら しるしが 消える');
-  assert.ok(availableSubQuests(c).some((h) => h.id === 'fq_weather'), 'また 困っている人に');
+  assert.ok(availableSubQuests(c).some((h) => h.id === qd.id), 'また 困っている人に');
   // もう一度 受けて 会うと、続きから
-  await talkTo(bot, 'fq_board', [6, 5, 0, 8]);
+  await talkTo(bot, 'fq_board', [1, 0, 6]);
   await talkTo(bot, qd.npc, [0]);
-  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'fq_wx_v2', '続きから');
+  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'jq_mag_imps', '続きから');
   // いいえ（1）なら 受けない
-  const qd2 = W.study;
-  await talkTo(bot, 'fq_board', [6, 6, 0, 1, 7]);
+  const qd2 = JQ_BY_LINE.pri;
+  await talkTo(bot, 'fq_board', [2, 1, 6]);
   assert.ok(!c.flags[takeFlag(qd2)], 'いいえ');
   assert.ok(!bot.s.busy);
 });

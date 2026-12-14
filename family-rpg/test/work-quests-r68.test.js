@@ -32,7 +32,8 @@ import { makeChar, runBattle } from '../tools/sim.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setup, npcAnywhere, talkTo, said, battled, CLEAR } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 const OPEN = [...CLEAR, WQ3_OPEN];
 const q = (c, name) => subQuests(c).find((x) => x.name === name);
@@ -292,58 +293,14 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   assert.ok(WORK3_QUESTS.some((qd) => sideQuestHint(all).includes(qd.name)), '「はなす」の ヒント');
   assert.ok(!availableSubQuests(all).some((h) => WORK3_QUESTS.some((qd) => h.id === `fq_${qd.id}`)), '受けたら 困っている人から 消える');
   const ids = (c) => availableSubQuests(c).filter((h) => h.board).map((h) => h.id);
-  assert.equal(ids({ flags: { c5_clear: true } }).length, 17, 'カリムの 前は 17');
-  assert.ok(!ids({ flags: { c5_clear: true } }).some((id) => WORK3_QUESTS.some((qd) => id === `fq_${qd.id}`)));
-  assert.equal(ids({ flags: { c5_clear: true, c7_karim: true } }).length, 23, 'カリムの あとは 23');
+  assert.equal(ids({ flags: { c5_clear: true } }).length, JOB_QUESTS.length, 'カリムの 前は 17（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { c5_clear: true, c7_karim: true } }).length, JOB_QUESTS.length, 'カリムの あとは 23（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 23まい・4ページ ─────
-test('お仕事いらい板: カリムの 前は 17まい（3ページ）・あとは 23まい（4ページ）。4ページ目の 張り紙を 読んで 受けると 地図に しるし', async () => {
-  const before = { flag: (k) => CLEAR.includes(k) };
-  const after = { flag: (k) => OPEN.includes(k) };
-  assert.equal(boardList(before).length, 17);
-  assert.equal(boardPages(before), 3);
-  assert.equal(boardList(after).length, 23);
-  assert.equal(boardPages(after), 4);
-  assert.equal(boardPages(), 12); // 第73回: ぜんぶ（26まい）は 5ページ・第74回: 29まいでも 5ページ・第75回: 32まいで 6ページ・第80回: 35まいでも 6ページ・第90回: 38まいで 7ページ・第94回: 43まいで 8ページ・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ・第123回: 55まいで 10ページ・第125回: 61まいで 11ページ・第127回: 67まいで 12ページ
-  // カリムの 前の 板（3ページ・18〜23 は ない）
-  {
-    const { bot } = await setup(687);
-    const msgs = await talkTo(bot, 'fq_board', [6, 6, 8]);
-    const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-    assert.ok(said(msgs, /張り紙は17まい/));
-    assert.match(menus[2][1], /3\/3ページ/);
-    assert.deepEqual(menus[2][2], [...FAMILY_QUESTS.slice(12, 17).map((x) => x.name), '前のページへ', 'やめる']);
-  }
-  const { bot, c } = await setup(688, { flags: OPEN });
-  const qd = W.fire;
-  const map = npcAnywhere(qd.npc).map;
-  const marked = () => questMarks(c, map, '').some((m) => m.label === qd.name);
-  assert.ok(!marked() && !q(c, qd.name));
-  // 1→2→3→4ページ（つぎ 6・6・6）→ 4ページ目の 3まい目（火事。2）→ 読む →「うける？」はい（0）→ 4ページ目に もどる → やめる（6）
-  const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 2, 0, 6]);
-  const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /張り紙は23まい/));
-  assert.match(menus[2][1], /3\/4ページ/);
-  assert.deepEqual(menus[2][2], [...FAMILY_QUESTS.slice(12, 18).map((x) => x.name), 'つぎのページへ', '前のページへ', 'やめる']);
-  assert.match(menus[3][1], /4\/4ページ/);
-  assert.deepEqual(menus[3][2], [...FAMILY_QUESTS.slice(18, 23).map((x) => x.name), '前のページへ', 'やめる']);
-  assert.equal(menus[3][3].length, menus[3][2].length, 'カーソルの せつめいも 同じ 数');
-  assert.match(menus[3][3][2], /^必要な職業：消防士の系統（×いない）/);
-  assert.ok(said(msgs, /子竜がくしゃみをしたら/) && said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
-  assert.ok(c.flags[takeFlag(qd)] && !c.flags[qd.start]);
-  assert.match(menus[5][1], /4\/4ページ/, '読んだら 4ページ目に もどる');
-  assert.equal(menus[5][2][2], `${qd.name}（受けている）`);
-  const e = q(c, qd.name);
-  assert.ok(e && e.who === qd.npc && /タツジに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
-  assert.ok(marked(), '受けたら 地図に しるし');
-  // 会って 受けると ふつうの 続き
-  await talkTo(bot, qd.npc, [0]);
-  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'fq_fire_pile');
-  // やめる
-  const m2 = await talkTo(bot, 'fq_board', [6, 6, 6, 2, 0, 6]);
-  assert.ok(said(m2, /をやめた/) && !c.flags[takeFlag(qd)] && !c.flags[qd.start] && !marked());
-  assert.ok(!bot.s.busy);
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の J1 実装メモ）: いらい板は 職業クエスト ＋ 受けて いる とちゅうの お仕事いらいだけ
+test('お仕事いらい板（職業クエスト 2.0 の あと）: この 回の 張り紙は、受けて いる とちゅうの 物だけ 板に のこる・張り紙の 中みは 今まで どおり', async () => {
+  await checkRetiredBoard(WORK3_QUESTS, 687);
 });
 
 // ───── 戦いの 強さ ─────

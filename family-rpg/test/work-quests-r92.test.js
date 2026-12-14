@@ -31,7 +31,8 @@ import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { CH6_SPECIALS } from '../public/js/client/render/ch6-art.js';
 import { checkFile, gameFiles, checkText } from '../tools/kanji-check.mjs';
-import { setup, npcAnywhere, talkTo, said, battled, CLEAR } from './fq-helpers.js';
+import { setupLegacy as setup, npcAnywhere, talkTo, said, battled, CLEAR, checkRetiredBoard } from './fq-helpers.js';
+import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 
 // 第2部の さいごまで・第3部 第1章 第1幕・第2幕の いかだまで（第2幕の クリアの 前）
 const PART2 = [...CLEAR, 'c6_clear', 'c7_karim', 'c7_kingdom', 'c7_clear', 'c8_start', 'c8_kingdom', 'c8_jafar', 'c8_sea', 'c8_abyss', 'c8_hades', 'c8_sky', 'c8_spring',
@@ -266,41 +267,14 @@ test('受けた たのまれごとは クエストの 画面・地図の しる�
   }
   const ids = (c) => availableSubQuests(c).filter((h) => h.board).map((h) => h.id);
   const f = Object.fromEntries(BEFORE.map((k) => [k, true]));
-  assert.equal(ids({ flags: f }).length, 38, 'c9_act2 の 前は 38');
-  assert.equal(ids({ flags: { ...f, c9_act2: true } }).length, 41, 'c9_act2 の あとは 41');
+  assert.equal(ids({ flags: f }).length, JOB_QUESTS.length, 'c9_act2 の 前は 38（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
+  assert.equal(ids({ flags: { ...f, c9_act2: true } }).length, JOB_QUESTS.length, 'c9_act2 の あとは 41（職業クエスト 2.0: 新しく 受けられるのは 職業クエストだけ）');
 });
 
 // ───── お仕事いらい板: 41まい・7ページ ─────
-test('お仕事いらい板: c9_act2 の 前は 38まい（7ページ）・あとは 41まい（7ページ。7ページ目は 37〜41 の 5まい）。張り紙を 読んで 受けると 地図に しるし', async () => {
-  const before = { flag: (k) => BEFORE.includes(k) };
-  const after = { flag: (k) => OPEN.includes(k) };
-  assert.equal(boardList(before).length, 38);
-  assert.equal(boardPages(before), 7);
-  assert.equal(boardList(after).length, 41);
-  assert.equal(boardPages(after), 7);
-  assert.equal(boardPages(), 12); // 第94回: 43まいで 8ページ（42 は c9_act3・43 は c9_act4 から）・第121回: 49まいで 9ページ・第122回: 52まいでも 9ページ・第123回: 55まいで 10ページ・第125回: 61まいで 11ページ・第127回: 67まいで 12ページ
-  const { bot, c } = await setup(925, { flags: OPEN });
-  const qd = W.ghost;
-  const marked = () => questMarks(c, 'c9b_under', '').some((m) => m.label === qd.name);
-  assert.ok(!marked() && !q(c, qd.name));
-  // 1→…→6ページ（つぎ 6 を 6回）→ 7ページ目の 5まい目（ゆうれい。4）→ 読む →「うける？」はい（0）→ 7ページ目に もどる → やめる（6）
-  const msgs = await talkTo(bot, 'fq_board', [6, 6, 6, 6, 6, 6, 4, 0, 6]);
-  const menus = msgs.filter((m) => m.t === 'script' && m.steps.at(-1)?.[0] === 'choice').map((m) => m.steps.at(-1));
-  assert.ok(said(msgs, /張り紙は41まい/));
-  assert.match(menus[6][1], /7\/7ページ/);
-  assert.deepEqual(menus[6][2], [...FAMILY_QUESTS.slice(36, 41).map((x) => x.name), '前のページへ', 'やめる']); // 第94回の 42・43 は c9_act3・c9_act4 の あとから
-  assert.equal(menus[6][3].length, menus[6][2].length, 'カーソルの せつめいも 同じ 数');
-  assert.match(menus[6][3][4], /^必要な職業：ふりょうの系統（×いない）/);
-  assert.ok(said(msgs, /幽霊の声がします/) && said(msgs, /このいらいを、うける？/) && said(msgs, /を受けた！/));
-  assert.ok(c.flags[takeFlag(qd)] && !c.flags[qd.start]);
-  assert.match(menus[8][1], /7\/7ページ/, '読んだら 7ページ目に もどる');
-  assert.equal(menus[8][2][4], `${qd.name}（受けている）`);
-  const e = q(c, qd.name);
-  assert.ok(e && e.who === qd.npc && /トッポに会おう/.test(e.text) && e.hint.includes(qd.where), 'クエストの 画面');
-  assert.ok(marked(), '受けたら 地図に しるし');
-  await talkTo(bot, qd.npc, [0]);
-  assert.ok(c.flags[qd.start] && q(c, qd.name).find === 'fq_ghost_spot');
-  assert.ok(!bot.s.busy);
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の J1 実装メモ）: いらい板は 職業クエスト ＋ 受けて いる とちゅうの お仕事いらいだけ
+test('お仕事いらい板（職業クエスト 2.0 の あと）: この 回の 張り紙は、受けて いる とちゅうの 物だけ 板に のこる・張り紙の 中みは 今まで どおり', async () => {
+  await checkRetiredBoard(WORK9_QUESTS, 921);
 });
 
 // ───── 戦いの 強さ ─────

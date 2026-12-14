@@ -3,6 +3,7 @@
 //   2. ネタバレ: まだ 開いて いない しくみ・先の 章の 物・ボスの 名前・幕の 名前を 出さない
 //   3. 純粋な 関数（キャラを かえない）・メニューの 入口・文字
 import { test } from 'node:test';
+import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { shioriOf, shioriTracks, shioriRecs, storyPlace, storyNext, trackCount, trackRate, CHAPTERS, TRACK_IDS, REC_MAX } from '../public/js/shared/world/shiori.js';
@@ -120,10 +121,10 @@ test('第8章まで 進んだ: 第2部 第8章 第3幕・いらい・闘技場�
   assert.equal(s.story.actTitle, 'くろがねの空中要塞');
   assert.ok(s.story.where);
   for (const id of ['board', 'side', 'arena', 'monarena', 'tmap', 'sd', 'jobs', 'zukan', 'medal', 'chest']) assert.ok(T(s, id), id);
-  // お仕事いらい: 開いた はり紙 ぜんぶ（第8章 第3幕までで 32まい）
+  // お仕事いらい: 職業クエスト 2.0 の はり紙 ＋ 前の お仕事いらいの うち 受けた・おわった 物
   const board = T(s, 'board');
-  assert.equal(board.total, FAMILY_QUESTS.filter((q) => (q.open || ['c5_clear']).every((k) => c.flags[k])).length);
-  assert.equal(board.total, 32);
+  const old = FAMILY_QUESTS.filter((q) => (q.open || ['c5_clear']).every((k) => c.flags[k]) && (c.flags[q.done] || c.flags[q.start] || c.flags[`fq_take_${q.id}`]));
+  assert.equal(board.total, JOB_QUESTS.length + old.length);
   assert.match(board.where, /お仕事いらい板/);
   // サファラ闘技場: 物語で 開いた ランクの 数・勝ちぬいた 3つ・つぎは ランク4
   const ar = T(s, 'arena');
