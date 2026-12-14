@@ -19,6 +19,12 @@ export const JQ_MON = {
   mon: 'jq_b_golem',
   per: 'jq_b_doll',
   biz: 'jq_b_karakuri',
+  pol: 'jq_b_thief',
+  kid: 'jq_b_monkey',
+  cook: 'jq_b_mole',
+  ball: 'jq_b_frog',
+  rail: 'jq_b_rat',
+  idol: 'jq_b_siren',
 };
 
 export const MONSTERS_JQ = {
@@ -87,6 +93,90 @@ export const MONSTERS_JQ = {
     resist: { ...BOSS_STATUS, poison: 0, sleep: 0.8, debuff: 1.3, fire: 1, ice: 1, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }, { w: 2, id: 'm6_gd_press_charge', cond: 'notRecent:m6_gd_press_charge' }],
     desc: '荷物を仕分ける、大きなからくり。止まらなくなって、暴れている。難しい説明を聞くと、ねむくなる。',
+  },
+
+  // ───────────── 2回目の 6体（J2。技は abilities-jq.js）─────────────
+  // 地方公務員の 系統: 王都サファラの 夜歩きの 大どろぼう（黒い 服の すがたを むらさきに）
+  //   しかけ … 口笛で 子分を 2人 呼ぶ（2回まで）。マヒと 混乱が 少し 効く（通行止め・ゆるキャラ）。子分は まとめて たおせる（広報車アタック）
+  [JQ_MON.pol]: {
+    name: '夜歩きの大泥棒', short: '大泥棒', lv: 58, hp: 8400, mp: 200, str: 330, def: 170, agi: 140, mag: 150, exp: 9000, gold: 3000,
+    race: 'human', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'black_agent', artScale: 1.35, drops: {},
+    people: { hp: [0.2, 0.42, 0.7, 1, 1.15], atk: [0.45, 0.65, 0.84, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 275, sat: 1.3, light: 0.95 },
+    resist: { ...BOSS_STATUS, paralyze: 0.35, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.2, dark: 0.6 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_pol_kick' }, { w: 1, id: 'mjq_pol_sack' }, { w: 3, id: 'mjq_pol_call', cond: ['callHelp', 'notRecent:mjq_pol_call'] }],
+    desc: '夜な夜な、王都の宝物を盗んでいた大泥棒。口笛で、子分を呼ぶ。マヒと混乱が、少しきく。',
+  },
+  // 大どろぼうの 子分（呼ばれて 出てくる。1体は 弱い。まとめて たおす）
+  jq_m_kobun: {
+    name: '泥棒の子分', short: '子分', lv: 58, hp: 1300, mp: 0, str: 270, def: 120, agi: 120, mag: 60, exp: 300, gold: 100,
+    race: 'human', size: 'm', turns: 1, speed: 1, hit: 'slash', art: 'goblin', drops: {},
+    tint: { hueTo: 260, sat: 0.6, light: 0.7 },
+    resist: { sleep: 0.8, confuse: 0.8, paralyze: 0.8 },
+    actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'mjq_pol_kick' }],
+    desc: '大泥棒の子分。口笛で、どこからともなく現れる。',
+  },
+  // 小学生の 系統: ホシフル村の いたずら大ザル（茶色の すがた）
+  //   しかけ … 分身の術（3びきの うち 本物は 1ぴき。足もとに 小さな 影。分身に 当てると 消えて、当てた 人の MP が へる。3回 動くと また 増える）。
+  //   ねむりが 少し 効く（リコーダー）。分身ごと まとめて 当てる 技（大玉転がし）が 強い
+  [JQ_MON.kid]: {
+    name: 'いたずら大ザル', short: '大ザル', lv: 58, hp: 8800, mp: 200, str: 300, def: 160, agi: 150, mag: 120, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.15, hit: 'slash', art: 'c13c_monkey', artScale: 1.3, drops: {},
+    people: { hp: [0.2, 0.42, 0.7, 1, 1.15], atk: [0.45, 0.65, 0.84, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 30, sat: 1.2, light: 1 },
+    resist: { ...BOSS_STATUS, sleep: 0.35, confuse: 0.2, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
+    mirage: {
+      cycle: 3, mirror: 3, laugh: [6, 10], cloneAtk: 0.5, cloneActions: [{ w: 1, id: 'attack' }],
+      remake: 'mjq_kid_mirage', laughBy: '大ザルの笑い声', downMsg: '分身のサルたちも、ぽんっと消えた！',
+      intro: ['いたずら大ザルが、3びきに増えた！', '（どれか1ぴきだけが本物。よく見ると、何かがちがうような…）'],
+    },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'mjq_kid_scratch' }, { w: 2, id: 'mjq_kid_peel', cond: 'notRecent:mjq_kid_peel' }],
+    desc: '村の子どもたちの宝物を隠した、いたずら大ザル。分身の術で3びきに増える。本物の足元にだけ、小さな影がある。',
+  },
+  // 料理人の 系統: ヒカリゴケの里の くいしんぼうの 大モグラ（なべを かぶった モグラの すがた）
+  //   しかけ … つまみ食い（1人の 元気を 食べて 自分の HP を 回復）。炎に とても 弱い（強火・フランベ）
+  [JQ_MON.cook]: {
+    name: 'くいしんぼうの大モグラ', short: '大モグラ', lv: 58, hp: 10200, mp: 200, str: 340, def: 210, agi: 110, mag: 140, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'c9b_mole_pot', artScale: 1.4, drops: {},
+    people: { hp: [0.2, 0.42, 0.7, 1, 1.15], atk: [0.45, 0.65, 0.84, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 20, sat: 1.3, light: 1.05 },
+    resist: { ...BOSS_STATUS, fire: 1.6, ice: 0.8, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_cook_lid' }, { w: 1, id: 'mjq_cook_dig' }, { w: 2, id: 'mjq_cook_eat', cond: 'notRecent:mjq_cook_eat' }],
+    desc: '里の食料庫の材料を、全部食べてしまった大モグラ。人の元気まで、つまみ食いする。炎に、とても弱い。',
+  },
+  // プロ野球選手の 系統: かれ川の村の 魔物チームの 大ガエル（ユニフォームの 色の すがた）
+  //   しかけ … 魔球の かまえ（前ぶれ。次の 番まで に 大きな ダメージを あたえると 止められる … ホームラン・ごう速球）→ 大魔球（みんなに）
+  [JQ_MON.ball]: {
+    name: '魔物チームの大ガエル', short: '大ガエル', lv: 58, hp: 9600, mp: 200, str: 350, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12c_frog', artScale: 1.4, drops: {},
+    people: { hp: [0.2, 0.42, 0.7, 1, 1.15], atk: [0.45, 0.65, 0.84, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 210, sat: 1.3, light: 1 },
+    resist: { ...BOSS_STATUS, fire: 1, ice: 1.2, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_ball_bat' }, { w: 1, id: 'mjq_ball_liner' }, { w: 2, id: 'mjq_ball_windup', cond: 'notRecent:mjq_ball_windup' }],
+    desc: '魔物の野球チームの、四番でエースの大ガエル。大きくふりかぶったら、大魔球が来る。その前に大きなダメージを与えれば、止められる。',
+  },
+  // 鉄道員の 系統: ハーベスタの トロッコ線の 大ネズミ（灰色の すがた）
+  //   しかけ … 線路の 下に もぐる（次の 番まで ねらえない）→ とび出し 体当たり（みんなに）。とても かたい（守りを 通す 新幹線アタック）。
+  //   ゲージを へらす 技（非常ブレーキ）で とび出すのを おくらせられる
+  [JQ_MON.rail]: {
+    name: 'トロッコ線の大ネズミ', short: '大ネズミ', lv: 58, hp: 9000, mp: 200, str: 340, def: 300, agi: 130, mag: 120, exp: 9000, gold: 3000,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c13a_rat', artScale: 1.5, drops: {},
+    people: { hp: [0.2, 0.42, 0.7, 1, 1.15], atk: [0.45, 0.65, 0.84, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 40, sat: 0.4, light: 0.85 },
+    resist: { ...BOSS_STATUS, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 0.8, light: 1, dark: 1 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_rail_bite' }, { w: 1, id: 'mjq_rail_tail' }, { w: 2, id: 'mjq_rail_dig', cond: 'notRecent:mjq_rail_dig' }],
+    desc: '線路の下を穴だらけにした、大ネズミ。地面にもぐると、攻撃が届かない。体がとてもかたい。',
+  },
+  // アイドルの 系統: ランプールの 光を ぬすんだ かげの 歌い手（黒い すがた）
+  //   しかけ … 歌い返しの 構え（次の 番まで、物理で 攻撃した 人に やり返す）。光に とても 弱い（キラキラビーム・ドームライブ）・混乱が 少し 効く（投げキッス）
+  [JQ_MON.idol]: {
+    name: '光をぬすむかげの歌い手', short: '影の歌い手', lv: 58, hp: 9000, mp: 300, str: 300, def: 170, agi: 130, mag: 230, exp: 9000, gold: 3000,
+    race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'foam_siren', artScale: 1.4, drops: {},
+    people: { hp: [0.2, 0.42, 0.7, 1, 1.15], atk: [0.45, 0.65, 0.84, 1, 1.07], spd: [1, 1, 1, 1, 1] },
+    tint: { hueTo: 260, sat: 0.7, light: 0.6 },
+    resist: { ...BOSS_STATUS, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.6, dark: 0.2 },
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_idol_note' }, { w: 1, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
+    desc: '大ランプの光と歌をぬすんだ、影の歌い手。マイクを構えたら、なぐると歌い返される。光に、とても弱い。',
   },
 };
 

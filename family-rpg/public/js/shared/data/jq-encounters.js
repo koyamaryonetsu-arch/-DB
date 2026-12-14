@@ -24,4 +24,23 @@ export const FIXED_JQ = {
   // 会社員: 港の 外の 砂浜で 歯車を くわえた いたずらゴブリン・歯車カブト
   jq_biz_road: { group: [['gear_beetle', 1, 1], ['goblin', 2, 2]], bg: 'desert', bgm: 'battle', canFlee: false, enemyLv: 56, enemyPow: 0.5 },
   jq_biz_boss: { group: [['jq_b_karakuri', 1, 1]], bg: 'tokei', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 58 },
+  // ── 2回目の 6こ（J2。partyLv … いっしょに 戦う 人の 平均Lv に 合わせる 時の いちばん 低い Lv ＝ その 町の ころの めやす）──
+  // 地方公務員: 王都の 北の 門の 外の 砂漠で 金貨を くわえた 砂ハゲタカ
+  jq_pol_road: { group: [['sand_vulture', 3, 3]], bg: 'desert', bgm: 'battle', canFlee: false, enemyLv: 56, enemyPow: 0.55 },
+  jq_pol_boss: { group: [['jq_b_thief', 1, 1]], bg: 'palace_night', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 58 },
+  // 小学生: 村の 北の 野原で なぞなぞの 紙を くわえた カラス
+  jq_kid_road: { group: [['crow', 2, 2], ['gale_crow', 1, 1]], bg: 'grass', bgm: 'battle', canFlee: false, enemyLv: 94, enemyPow: 0.55 },
+  jq_kid_boss: { group: [['jq_b_monkey', 3, 3]], bg: 'grass', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 96 },
+  // 料理人: 光る こけの 原で キノコを かかえた モグラ
+  jq_cook_road: { group: [['c9b_mole_spear', 2, 2], ['c9b_kinoko', 1, 1]], bg: 'c9b_under', bgm: 'battle', canFlee: false, enemyLv: 98, enemyPow: 0.55 },
+  jq_cook_boss: { group: [['jq_b_mole', 1, 1]], bg: 'c9b_feast', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 100 },
+  // プロ野球選手: 村の 外の 道で ボールを うばった ハゲタカ
+  jq_ball_road: { group: [['c12c_vulture', 3, 3]], bg: 'c12c_valley', bgm: 'battle', canFlee: false, enemyLv: 131, enemyPow: 0.55 },
+  jq_ball_boss: { group: [['jq_b_frog', 1, 1]], bg: 'c12c_valley', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 133 },
+  // 鉄道員: 実りの 道で レバーの 取っ手を かじる ネズミ
+  jq_rail_road: { group: [['c13a_rat', 3, 3]], bg: 'grass', bgm: 'battle', canFlee: false, enemyLv: 134, enemyPow: 0.55 },
+  jq_rail_boss: { group: [['jq_b_rat', 1, 1]], bg: 'c13a_store', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 136 },
+  // アイドル: 町の 外の 暗い 道で 楽譜を くわえた コウモリ
+  jq_idol_road: { group: [['c13b_bat', 3, 3]], bg: 'village_night', bgm: 'battle', canFlee: false, enemyLv: 136, enemyPow: 0.55 },
+  jq_idol_boss: { group: [['jq_b_siren', 1, 1]], bg: 'palace_night', bgm: 'boss', canFlee: false, boss: true, loseOk: true, partyLv: 138 },
 };

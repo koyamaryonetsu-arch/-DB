@@ -333,7 +333,8 @@ export function hiddenFrom(c, t) {
 
 // 技の 効果 { type: 'burrow', next, warnAt }（battle.js の applyAbility）
 export function burrowStart(b, c, eff, ev) {
-  c.burrow = { warnAt: eff.warnAt ?? BURROW_WARN, warned: false };
+  // warnLines … 前ぶれの 文（なければ 砂。職業クエスト 2.0 の 大ネズミは 線路の 下の 地面）
+  c.burrow = { warnAt: eff.warnAt ?? BURROW_WARN, warned: false, lines: eff.warnLines || null };
   // つぎの 番は とび出す 技（ai.js の decideMonster の telegraph）
   c.telegraph = eff.next || null;
   c.stance = null;
@@ -353,7 +354,7 @@ export function burrowWarn(b, pub) {
   for (const c of b.combatants) {
     if (!c.burrow || c.burrow.warned || !c.alive || c.fled || c.atb < c.burrow.warnAt) continue;
     c.burrow.warned = true;
-    const lines = ['砂がもり上がった…！', `${c.name}が、今にも飛び出してきそうだ…！`];
+    const lines = [...(c.burrow.lines || ['砂がもり上がった…！']), `${c.name}が、今にも飛び出してきそうだ…！`];
     const dur = b.pace(500, 380, lines.length, 900);
     b.emit({ t: 'msg', id: c.id, lines, upd: [pub(c)], fx: { type: 'burrowRise', actor: c.id }, warn: true, dur });
     b.lock = Math.max(b.lock, dur);

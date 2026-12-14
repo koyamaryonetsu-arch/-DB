@@ -10,75 +10,10 @@
 //   旅芸人 … やさしい あいさつ → にぎやかな ジャグリング → みんなで 歌って おどる /
 //   会社員 … 山の 棚・砂の 棚・海の 棚 → 歯車 → 伝票 → スイッチ
 import { S, N } from './fq-common.js';
-import { medalSteps } from './story-lab.js';
-import { JQ_BY_LINE, jqf, jqStage, jqPro, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js';
-import { JQ_ENTRIES } from '../maps/job-quests.js';
-
-const F = jqf;
-const stageOf = (x, q) => jqStage((k) => x.flag(k), q);
-const need = (q) => N(...jqNeedText(q));
-const dirty = ['call', (run) => run.world.markDirty()];
-
-// 調べた（手がかり n/3）
-function clueGot(x, q, k) {
-  const n = jqCluesDone((f) => x.flag(f), q) + (x.flag(F(q, k)) ? 0 : 1);
-  return [
-    ['flag', F(q, k)], ['sync'], dirty,
-    ['sfx', 'sparkle'],
-    ...N(n >= JQ_CLUES.length ? `（手掛かりが、全部そろった！\n${q.who}に、話してみよう）` : `（手掛かり ${n}/3）`),
-  ];
-}
-// ごほうび（★5 アクセサリー・職業の種・お金・小さなメダル・称号）とおわった しるし
-function rewardSteps(q) {
-  const r = q.reward;
-  return [
-    ['item', r.item, 1],
-    ...(r.goods || []).map(([id, n]) => ['item', id, n]),
-    ['gold', r.gold],
-    ...medalSteps(q.id, r.medals),
-    ['flag', F(q, 'done')], ['sync'], dirty,
-    ['sfx', 'sparkle'],
-    ['call', (run) => run.say(`★ ${run.owner.char.name}は、称号「${r.title}」を手に入れた！\n（メニューの「クエスト」の、終わったたのまれごとで見られる）`)],
-  ];
-}
-// 小さな ダンジョンの 入り口（入り口の 物に 話す → 中へ）
-const entry = (id, look) => (x) => {
-  const e = JQ_ENTRIES[id];
-  if (!e) return N(...look);
-  return [
-    ...N(...look),
-    ['choice', '中に入る？', ['入る', 'やめる'], [
-      [['fade', 'out'], ['sfx', 'door'], ['teleport', e.room, e.x, e.y, 'up'], ['fade', 'in']],
-      [],
-    ]],
-  ];
-};
-// ボスと 戦う（負けても その場で 立ち上がる。もう一度 話すと また 戦える）
-function bossSteps(q, o) {
-  return [
-    ...o.pre,
-    ['bgm', null],
-    ['battle', `jq_${q.line}_boss`],
-    ['call', async (run) => {
-      if (run.lastBattle === 'win') {
-        await run.runSteps([['flag', F(q, 'boss')], ['sync'], dirty, ['bgm', 'resume'], ['sfx', 'sparkle'], ...o.win, ...N(`（${q.who}に、知らせよう）`)]);
-      } else {
-        await run.runSteps([['bgm', 'resume'], ...o.lose, ...N('（負けても、大丈夫。HPとMPは、元にもどった。\n準備をして、もう一度話しかけると、また戦える）')]);
-      }
-    }],
-  ];
-}
-const bossSpot = (q, o) => (x) => {
-  if (x.flag(F(q, 'boss')) || !x.flag(F(q, 'skill'))) return null;
-  return [...N(...o.again), ['choice', `${o.name}と戦う？`, ['戦う', 'まだ'], [bossSteps(q, { ...o, pre: [] }), []]]];
-};
-// 選たくしを じゅんに 選ぶ（list … 全部の 選たくし・answer … 正しい じゅん〈list の 番号〉）。まちがえたら wrong(えらんだ, 正しい) の あと おわり
-function orderPick(ask, list, answer, picked, wrong, ok) {
-  const i = picked.length;
-  if (i >= answer.length) return ok;
-  const left = list.map((_, k) => k).filter((k) => !picked.includes(k));
-  return [['choice', `${ask}（${i + 1}番目）`, left.map((k) => list[k]), left.map((k) => (k === answer[i] ? orderPick(ask, list, answer, [...picked, k], wrong, ok) : wrong(k, answer[i])))]];
-}
+import { JQ_BY_LINE, jqPro } from './job-quests.js';
+import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, orderPick } from './jq-kit.js';
+// 2回目の 6こ（J2）
+import { JQ2_SCRIPTS, JQ2_STORY_SCRIPTS } from './job-quests2-scripts.js';
 
 // ═════════════ 戦士: 竜守りの村の、雪山の暴れ大将 ═════════════
 const QW = JQ_BY_LINE.war;
@@ -862,6 +797,7 @@ export const JQ_SCRIPTS = {
   jq_per_boss: perBoss, jq_per_fan: perFan,
   jq_biz_host: bizHost, jq_biz_machine: bizMachine, jq_biz_gobs: bizGobs, jq_biz_cellar_in: bizCellarIn, jq_biz_slips: bizSlips,
   jq_biz_boss: bizBoss, jq_biz_worker: bizWorker, jq_biz_worker2: bizWorker2,
+  ...JQ2_SCRIPTS,
 };
 // パーティーの みんなで 見る（戦い・小さな ダンジョンへ 入る・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
 export const JQ_STORY_SCRIPTS = [
@@ -871,4 +807,5 @@ export const JQ_STORY_SCRIPTS = [
   'jq_mon_host', 'jq_mon_moles', 'jq_mon_shaft', 'jq_mon_rock3', 'jq_mon_boss',
   'jq_per_host', 'jq_per_stage', 'jq_per_crabs', 'jq_per_cave_in', 'jq_per_boss',
   'jq_biz_host', 'jq_biz_machine', 'jq_biz_gobs', 'jq_biz_cellar_in', 'jq_biz_boss',
+  ...JQ2_STORY_SCRIPTS,
 ];

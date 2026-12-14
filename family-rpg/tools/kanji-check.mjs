@@ -828,6 +828,8 @@ export function gameFiles() {
     // 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1。J1 の 6こ）
     'public/js/shared/data/job-quests.js', 'public/js/shared/data/job-quests-scripts.js', 'public/js/shared/data/jq-items.js', 'public/js/shared/data/jq-monsters.js',
     'public/js/shared/data/jq-encounters.js', 'public/js/shared/maps/job-quests.js',
+    // 職業クエスト 2.0 の 2回目の 6こ（J2）
+    'public/js/shared/data/job-quests2-scripts.js', 'public/js/shared/maps/job-quests2.js', 'public/js/shared/data/abilities-jq.js', 'public/js/shared/data/jq-kit.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲

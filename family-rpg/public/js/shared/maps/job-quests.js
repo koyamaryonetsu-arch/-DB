@@ -9,6 +9,8 @@ import { openSpot } from './labyrinth.js';
 import { TILE_INFO } from '../tiles.js';
 import { room, grid } from './fq-kit.js';
 import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js';
+// 2回目の 6こ（J2）の 人・物・小さな ダンジョン
+import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);
@@ -186,7 +188,10 @@ export const JQ_NPCS = [
   ['duna', 'jq_biz_worker2', '荷物を受け取った人', 'woman', 'jq_biz_worker2', 45, 33, { show: done('biz') }],
 ];
 // 同じ いちに かさねて 置く 物（見た目の 入れかえ … もとの 物と 同じ 所）
-const SAME_SPOT = { jq_biz_machine2: 'jq_biz_machine', jq_biz_bossmon: 'jq_biz_machine' };
+const SAME_SPOT = { jq_biz_machine2: 'jq_biz_machine', jq_biz_bossmon: 'jq_biz_machine', ...JQ2_SAME_SPOT };
+// J2: 2回目の 6こを まぜる（maps/job-quests2.js）
+Object.assign(JQ_ROOMS, JQ2_ROOMS);
+JQ_NPCS.push(...JQ2_NPCS);
 
 // 入り口の 物の となりの 立てる 所（出口の 階だんから もどる 所）
 function besideOf(m, x, y) {
@@ -207,9 +212,10 @@ export function attachJobQuests(maps) {
   for (const [mid, id, name, sprite, script, dx, dy, o] of JQ_NPCS) {
     const m = maps[mid];
     if (!m) continue;
-    const { entry, ...opts } = o;
+    const { entry, fixed, ...opts } = o;
     const same = SAME_SPOT[id] && placed[SAME_SPOT[id]];
-    const [x, y] = same ? [same.x, same.y] : openSpot(m, dx, dy);
+    // fixed … ずらさない（J2 の なぞなぞの かくし場所。目じるしの となり）
+    const [x, y] = same ? [same.x, same.y] : fixed ? [dx, dy] : openSpot(m, dx, dy);
     placed[id] = { map: mid, x, y };
     m.npcs.push(npc(id, name, [x, y], sprite, script, { dir: 'down', ...opts }));
     if (entry) {
