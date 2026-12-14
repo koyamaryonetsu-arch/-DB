@@ -35,7 +35,7 @@ export const MONSTERS_JQ = {
   // 魔法使いの 系統: 星読みの里の 古い 魔導書から とび出した ろうそくおばけ（青白い すがた）
   //   しかけ … 炎を ためて 炎の竜巻（みんなに）。ろうの 体は 剣が ききにくい（守りが かたい）・氷に とても 弱い
   [JQ_MON.mag]: {
-    name: '魔導書のほのおおばけ', short: 'ほのおおばけ', lv: 58, hp: 9750, mp: 400, str: 280, def: 330, agi: 125, mag: 260, exp: 9000, gold: 3000,
+    name: '魔導書の炎おばけ', short: 'ほのおおばけ', lv: 58, hp: 9750, mp: 400, str: 280, def: 330, agi: 125, mag: 260, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
     people: { hp: [0.07, 0.26, 0.75, 1, 1.12], atk: [0.2, 0.51, 0.87, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     tint: { hueTo: 210, sat: 1.3, light: 1.15 },
@@ -68,13 +68,13 @@ export const MONSTERS_JQ = {
   // 旅芸人の 系統: ハミルの キャラバンの 人形を ぬすんだ あやつり人形（あざやかな 赤い すがた）
   //   しかけ … HPが へると つぎあてで 回復する・ボタンの 目で マヒ。ねむりや 混乱・マヌーサが よく 効き、炎に 弱い
   [JQ_MON.per]: {
-    name: 'あやつり人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
+    name: '操り人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'bash', art: 'lonely_doll', artScale: 1.5, drops: {},
     people: { hp: [0.08, 0.32, 0.65, 1, 1.12], atk: [0.29, 0.57, 0.81, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     tint: { hueTo: 350, sat: 1.5, light: 1.05 },
     resist: { ...BOSS_STATUS, sleep: 0.7, confuse: 0.7, blind: 0.8, fire: 1.4, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_doll_spin' }, { w: 1, id: 'm_doll_stare', cond: 'notRecent:m_doll_stare' }, { w: 2, id: 'm_doll_mend', cond: 'hpBelow:0.4,notRecent:m_doll_mend' }],
-    desc: 'キャラバンの人形劇の人形たちを、あやつっていた人形。きずを、つぎあてで直す。ねむりや混乱が、よくきく。',
+    desc: 'キャラバンの人形劇の人形たちを、操っていた人形。傷を、つぎあてで直す。ねむりや混乱が、よくきく。',
   },
   // 会社員の 系統: ドゥナの 運び屋の 倉庫の 仕分けからくり（金色の すがた）
   //   しかけ … 大歯車を かかげて ギアプレス（みんなに）。説明を 聞くと ねむくなる（ねむりが よく 効く）・守りが 下がりやすい
@@ -85,7 +85,7 @@ export const MONSTERS_JQ = {
     tint: { hueTo: 45, sat: 1.4, light: 1.15 },
     resist: { ...BOSS_STATUS, poison: 0, sleep: 0.8, debuff: 1.3, fire: 1, ice: 1, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }, { w: 2, id: 'm6_gd_press_charge', cond: 'notRecent:m6_gd_press_charge' }],
-    desc: '荷物を仕分ける、大きなからくり。止まらなくなって、あばれている。むずかしい説明を聞くと、ねむくなる。',
+    desc: '荷物を仕分ける、大きなからくり。止まらなくなって、暴れている。難しい説明を聞くと、ねむくなる。',
   },
 };
 

@@ -62,6 +62,11 @@ import { WORK17_QUESTS, WORK17_SCRIPTS, WORK17_STORY_SCRIPTS, workSubQuests17 } 
 import { WORK18_QUESTS, WORK18_SCRIPTS, WORK18_STORY_SCRIPTS, workSubQuests18 } from './sidequests-work18.js';
 // はり紙の ごほうびの 素材・道具の 名前（使う 時に 見る。読みこみの じゅんばんに よらない）
 import { ITEMS } from './items.js';
+// 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1。data/job-quests.js・job-quests-scripts.js）:
+//   お仕事いらい板には 新しい 職業クエストを はる。前の 67この お仕事いらい（FAMILY_QUESTS）は 新しくは 受けられない
+//   （受けて いる とちゅうの 物は さいごまで できる。もらった ごほうび・称号は そのまま）
+import { JOB_QUESTS, jqSubQuests, jqDoneQuests, jqPro } from './job-quests.js';
+import { JQ_SCRIPTS, JQ_STORY_SCRIPTS } from './job-quests-scripts.js';
 
 export { jobLine, jobLineNames, lineMember, partyHasLine };
 
@@ -208,8 +213,10 @@ export function familySubQuests(c, f, has) {
   out.push(...workSubQuests17(c, f, has));
   // 65〜67（第127回 A班）
   out.push(...workSubQuests18(c, f, has));
+  // 職業クエスト 2.0（data/job-quests.js）
+  out.push(...jqSubQuests(c, f));
   // 第65回 D2: お仕事いらい板で 受けて、まだ たのみたい 人に 会っていない（地図の しるしは その 人）
-  for (const fq of FAMILY_QUESTS) {
+  for (const fq of [...FAMILY_QUESTS, ...JOB_QUESTS]) {
     if (f(takeFlag(fq)) && !f(fq.start) && !f(fq.done)) out.push({ name: fq.name, who: fq.npc, ready: false, text: `${fq.who}に会おう`, hint: `お仕事いらい板で受けた。${fq.where}にいる、${fq.who}に話しかけよう。` });
   }
   return out;
@@ -220,8 +227,11 @@ export const takeFlag = (q) => `fq_take_${q.id}`;
 export const boardTaken = (f, q) => !!(f(takeFlag(q)) || f(q.start));
 // クリアした たのまれごとの 名前（クエストの 画面）
 export function familyDoneQuests(c) {
-  return FAMILY_QUESTS.filter((q) => c?.flags?.[q.done]).map((q) => q.name);
+  return [...FAMILY_QUESTS.filter((q) => c?.flags?.[q.done]).map((q) => q.name), ...jqDoneQuests(c)];
 }
+// 職業クエスト 2.0: 前の お仕事いらい（FAMILY_QUESTS）は 新しくは 受けられない（いらい板にも はらない）。
+//   受けた・始めた・おわった 物は 今まで どおり（とちゅうの セーブも さいごまで できる）
+export const fqRetired = (f, q) => !f(q.done) && !f(q.start) && !f(takeFlag(q));
 
 // ───────────── 1. 劇場の空調をなおせ ─────────────
 const MGR = '支配人ラシード';
@@ -848,14 +858,14 @@ function boardMark(x, q) {
 // ごほうびの 名前（★5の アクセサリー・乗り物・素材や 道具。第65回の 12〜17 は アクセサリーや 乗り物の ない ものも ある）
 const goodsName = ([id, n]) => `${ITEMS[id]?.name || id}×${n}`;
 export function rewardNames(r) {
-  return [r.item && FAMILY_ITEMS[r.item]?.name, r.vehicle && FAMILY_VEHICLES[r.vehicle]?.name, ...(r.goods || []).map(goodsName)].filter(Boolean);
+  return [r.item && (FAMILY_ITEMS[r.item] || ITEMS[r.item])?.name, r.vehicle && FAMILY_VEHICLES[r.vehicle]?.name, ...(r.goods || []).map(goodsName), r.title && `称号「${r.title}」`].filter(Boolean);
 }
 // 第65回 D2: はり紙の 一らんで カーソルを 合わせた 時の せつめい（スマホの たて画面でも 読めるように 3行）
 export function boardInfo(x, q) {
   const r = q.reward;
-  const has = !!proOf(x, q);
+  const has = !!(q.jq ? jqPro(x, q) : proOf(x, q));
   return [
-    `必要な職業：${q.job}の系統（${has ? '○いる' : '×いない'}）`,
+    `必要な職業：${q.job}の系統${q.jq ? '（マスターした人でもよい）' : ''}（${has ? '○いる' : '×いない'}）`,
     `ごほうび：${rewardNames(r).join('・')}`,
     `${r.gold}ゴールド・小さなメダル${r.medals}まい`,
   ].join('\n');
@@ -883,7 +893,7 @@ export function boardPage(x, q) {
     ...N(`「${q.name}」\n${q.paper}`),
     ...jobPages(q),
     ...N(`【会う人】\n${q.where}にいる、${q.who}に話しかけよう。`),
-    ...N(['【ごほうび】', r.item && `${FAMILY_ITEMS[r.item].name}（アクセサリー）`, r.vehicle && `${FAMILY_VEHICLES[r.vehicle].name}（乗り物）`, r.goods?.length && r.goods.map(goodsName).join('・'), `${r.gold}ゴールド・小さなメダル${r.medals}まい`].filter(Boolean).join('\n')),
+    ...N(['【ごほうび】', r.item && `${(FAMILY_ITEMS[r.item] || ITEMS[r.item]).name}（アクセサリー）`, r.title && `称号「${r.title}」`, r.vehicle && `${FAMILY_VEHICLES[r.vehicle].name}（乗り物）`, r.goods?.length && r.goods.map(goodsName).join('・'), `${r.gold}ゴールド・小さなメダル${r.medals}まい`].filter(Boolean).join('\n')),
     ...(state ? N(`（${state}）`) : []),
   ];
 }
@@ -892,7 +902,13 @@ export function boardPage(x, q) {
 export const BOARD_PAGE = 6;
 // 第68回 D班: はり紙は 出る フラグ（open。ない ものは 第1部クリア）が そろった ものだけ。x が ない 時は ぜんぶ
 export const boardOpen = (x, q) => (q.open || [FQ_OPEN]).every((k) => x.flag(k));
-export const boardList = (x) => (x ? FAMILY_QUESTS.filter((q) => boardOpen(x, q)) : FAMILY_QUESTS);
+// 職業クエスト 2.0: はり紙は 新しい 職業クエスト（JOB_QUESTS）と、前の お仕事いらいの うち 受けて いる とちゅうの 物だけ
+//   （x が ない 時は 職業クエストだけ）
+export const boardList = (x) => {
+  if (!x) return JOB_QUESTS;
+  const f = (k) => x.flag(k);
+  return [...JOB_QUESTS.filter((q) => boardOpen(x, q)), ...FAMILY_QUESTS.filter((q) => boardOpen(x, q) && boardTaken(f, q) && !f(q.done))];
+};
 export const boardPages = (x) => Math.ceil(boardList(x).length / BOARD_PAGE);
 function boardMenu(x, page = 0) {
   const pages = boardPages(x);
@@ -920,6 +936,8 @@ function paperChoice(x, q, ask, opts, acts) {
 }
 function boardTake(x, q, back) {
   if (x.flag(q.done)) return [paperChoice(x, q, 'このたのまれごとは、もうすんでいる。', ['もどる'], [back])];
+  // 前の お仕事いらいの とちゅうの 物（やめると もう 受けられない ので、やめる ボタンは 出さない）
+  if (!q.jq) return [paperChoice(x, q, `このいらいは、途中まで進んでいる。\n${q.where}にいる、${q.who}に会って、続きをしよう。`, ['もどる'], [back])];
   const take = takeFlag(q);
   if (boardTaken((k) => x.flag(k), q)) {
     return [paperChoice(x, q, 'このいらいを、やめる？', ['いらいをやめる', '続ける'], [
@@ -932,12 +950,15 @@ function boardTake(x, q, back) {
     back,
   ])];
 }
+// 職業クエスト 2.0: はり紙の 職業の 系統の 下の 文（マスターした 人でも よい）
+const p0Note = (q, pro) => (pro ? 'この職業の人が、パーティーにいる。大丈夫！' : `${q.job}の系統の職業を、マスターした人か、今その職業の人が、パーティーに一人いればだいじょうぶ（酒場の仲間や、家族の仲間でもいいよ）`);
 // 第76回: はり紙の 大きな まどの 中み（たのみごと・会う人と 場所・職業の 系統〈○いる／×いない〉・ごほうび）
 export function boardPaper(x, q) {
   const r = q.reward;
-  const pro = proOf(x, q);
+  const pro = q.jq ? jqPro(x, q) : proOf(x, q);
   const rewards = [];
   if (r.item) rewards.push({ kind: 'acc', id: r.item, name: FAMILY_ITEMS[r.item]?.name || ITEMS[r.item]?.name || r.item, n: 1 });
+  if (r.title) rewards.push({ kind: 'title', id: '', name: `称号「${r.title}」`, n: 1 });
   if (r.vehicle) rewards.push({ kind: 'vehicle', id: r.vehicle, name: FAMILY_VEHICLES[r.vehicle]?.name || r.vehicle, n: 1 });
   for (const [id, n] of r.goods || []) rewards.push({ kind: 'goods', id, name: ITEMS[id]?.name || id, n });
   return {
@@ -945,6 +966,7 @@ export function boardPaper(x, q) {
     job: q.job, jobs: jobLineNames(q.roots), has: !!pro, pro: pro?.name || null,
     rewards, gold: r.gold, medals: r.medals,
     state: x.flag(q.done) ? 'done' : boardTaken((k) => x.flag(k), q) ? 'taken' : null,
+    ...(q.jq ? { kind: '職業クエスト', note: p0Note(q, pro) } : {}),
   };
 }
 function questBoard(x) {
@@ -953,7 +975,7 @@ function questBoard(x) {
   const papers = boardList(x);
   const left = papers.filter((q) => !x.flag(q.done)).length;
   return [
-    ...N('〜 お仕事いらい板 〜\n各地からとどいた、たのみごとの張り紙がはってある。', left ? `（張り紙は${papers.length}まい。まだすんでいないのは${left}まい）` : '（全部のたのまれごとが、すんでいる！）'),
+    ...N('〜 お仕事いらい板 〜\n各地からとどいた、職業クエストの張り紙がはってある。', left ? `（張り紙は${papers.length}まい。まだすんでいないのは${left}まい）\n（その職業をマスターした人が、パーティーにいれば受けられる）` : '（全部のたのまれごとが、すんでいる！）'),
     ...boardMenu(x),
   ];
 }
@@ -991,6 +1013,18 @@ export const FAMILY_SCRIPTS = {
   ...WORK16_SCRIPTS,
   ...WORK17_SCRIPTS,
   ...WORK18_SCRIPTS,
+  // 職業クエスト 2.0（data/job-quests-scripts.js）
+  ...JQ_SCRIPTS,
 };
+// 職業クエスト 2.0: 前の お仕事いらいの たのむ 人は、まだ 受けて いない 時は ふつうの 町の 人（新しくは 受けられない）
+for (const q of FAMILY_QUESTS) {
+  const base = FAMILY_SCRIPTS[q.npc];
+  if (!base) continue;
+  FAMILY_SCRIPTS[q.npc] = Object.assign((x) => {
+    const f = (k) => x.flag(k);
+    if (boardOpen(x, q) && fqRetired(f, q)) return S(q.who, 'こんにちは、旅の人。', '今日も、いい天気ですね。\n（今は、困っていることはないみたいだ）');
+    return base(x);
+  }, base);
+}
 // パーティー全員で 見る イベント（戦い・トロッコ）
-export const FAMILY_STORY_SCRIPTS = ['fq_th_unit', 'fq_cook_mole', 'fq_rail_cart', 'fq_rail_cart_back', ...WORK_STORY_SCRIPTS, ...WORK2_STORY_SCRIPTS, ...WORK3_STORY_SCRIPTS, ...WORK4_STORY_SCRIPTS, ...WORK5_STORY_SCRIPTS, ...WORK6_STORY_SCRIPTS, ...WORK7_STORY_SCRIPTS, ...WORK8_STORY_SCRIPTS, ...WORK9_STORY_SCRIPTS, ...WORK10_STORY_SCRIPTS, ...WORK11_STORY_SCRIPTS, ...WORK12_STORY_SCRIPTS, ...WORK13_STORY_SCRIPTS, ...WORK14_STORY_SCRIPTS, ...WORK15_STORY_SCRIPTS, ...WORK16_STORY_SCRIPTS, ...WORK17_STORY_SCRIPTS, ...WORK18_STORY_SCRIPTS];
+export const FAMILY_STORY_SCRIPTS = ['fq_th_unit', 'fq_cook_mole', 'fq_rail_cart', 'fq_rail_cart_back', ...WORK_STORY_SCRIPTS, ...WORK2_STORY_SCRIPTS, ...WORK3_STORY_SCRIPTS, ...WORK4_STORY_SCRIPTS, ...WORK5_STORY_SCRIPTS, ...WORK6_STORY_SCRIPTS, ...WORK7_STORY_SCRIPTS, ...WORK8_STORY_SCRIPTS, ...WORK9_STORY_SCRIPTS, ...WORK10_STORY_SCRIPTS, ...WORK11_STORY_SCRIPTS, ...WORK12_STORY_SCRIPTS, ...WORK13_STORY_SCRIPTS, ...WORK14_STORY_SCRIPTS, ...WORK15_STORY_SCRIPTS, ...WORK16_STORY_SCRIPTS, ...WORK17_STORY_SCRIPTS, ...WORK18_STORY_SCRIPTS, ...JQ_STORY_SCRIPTS];

@@ -825,6 +825,9 @@ export function gameFiles() {
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
     'public/js/shared/data/qv-encounters.js', 'public/js/shared/maps/quests-v2.js', 'public/js/shared/world/quests-v2.js', 'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
+    // 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1。J1 の 6こ）
+    'public/js/shared/data/job-quests.js', 'public/js/shared/data/job-quests-scripts.js', 'public/js/shared/data/jq-items.js', 'public/js/shared/data/jq-monsters.js',
+    'public/js/shared/data/jq-encounters.js', 'public/js/shared/maps/job-quests.js',
     // 第101回 F班: 第3部 第3章 第1幕の 曲
     'public/js/client/audio-c11a.js',
     // 第102回 F班: 第3部 第3章 第2幕の 曲
