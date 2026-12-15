@@ -1173,7 +1173,9 @@ td.status-cell { white-space: nowrap; }
 /* 手動上書き中のバッジは文字色を白に（背景色はそのまま）。淡い背景でも読めるよう影付き */
 .status-badge.manual {
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.55);
+  font-weight: 700;
+  /* 淡い背景（受付など）でも白い字が読めるよう、黒いふちどり（スマホで読みにくかった。2026-12-15） */
+  text-shadow: 0 0 1px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.8), 0 1px 2px rgba(0,0,0,0.6);
 }
 
 /* ===== 見出しの絞り込み（タブ）＋並び替え ===== */

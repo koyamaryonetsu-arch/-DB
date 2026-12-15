@@ -5210,7 +5210,7 @@
     const st = statusOf(caseObj);
     const parts = [
       caseObj.caseNo ? `<span class="case-no" title="案件の通し番号（会社ごと・受付日の順）">No. ${escapeHtml(caseNoLabel(caseObj))}</span>` : '',
-      `<span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusLabelOf(caseObj, st))}</span>`,
+      `<span class="status-badge status-${escapeHtml(st)}${isStatusManual(caseObj) && isPrivileged(currentUser) ? ' manual' : ''}"${isStatusManual(caseObj) && isPrivileged(currentUser) ? ' title="手で選んだステータス（白い字）"' : ''}>${escapeHtml(statusLabelOf(caseObj, st))}</span>`,   // 白い字＝手で選んだ（スマホでも。2026-12-15）
       lateDaysHtml(caseObj),
       `<span>${escapeHtml(shortTheaterName(caseObj.theater) || '')}</span>`
     ];
@@ -6754,7 +6754,7 @@
           <div class="m-l3"><span>${nextPlanHtml(c)}</span>${amt}${nTask ? `<span>タスク <b>${nTask}</b></span>` : ''}</div>`;
       }
       return `<div class="m-card ${cls}" role="button" tabindex="0" data-mcase="${escapeHtml(c.id)}">
-        <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}">${escapeHtml(statusLabelOf(c, st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
+        <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}${priv && isStatusManual(c) ? ' manual' : ''}">${escapeHtml(statusLabelOf(c, st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
         ${taskMode ? '' : ''}${body.replace('<div class="m-l3">', `<div class="m-l3">${needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：決裁番号が必要">${escapeHtml(c.category || '要決裁番号')}</span>` : ''}${lateDaysHtml(c)}${dup}`)}
       </div>`;
     }).join('');
