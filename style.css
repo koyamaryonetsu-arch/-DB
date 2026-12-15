@@ -3125,6 +3125,8 @@ html body #caseForm .form-sec.sec-closed { padding-bottom: 0; }
 .mst-sw { display: block; font-weight: 700; margin: 4px 0; }
 .mst-amt { margin: 6px 0; }
 .mst-amount { width: 9em; text-align: right; }
+.mst-hq .mst-min { white-space: nowrap; }
+.mst-hq .mst-min .mst-amount { width: 7.5em; }
 .mst-explain { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 13px; line-height: 1.6; }
 .mst-explain ul { margin: 2px 0 8px 1.2em; padding: 0; }
 .mst-aprs td { vertical-align: middle; }
