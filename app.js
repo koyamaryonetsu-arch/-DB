@@ -4842,6 +4842,7 @@
     markEditingRow(caseObj ? caseObj.id : null);
     document.body.classList.add('drawer-open');
     modalSnapshot = caseFormSnapshot();
+    modalHistPush();
     // 内容・メモは全文が見えるよう、開いた直後に高さを中身に合わせて拡張
     // 社内アドバイスも、社内メモと同じく開いた時に中身に合わせて広げる（2026-11-24 スマホで小さく見づらかった）
     requestAnimationFrame(() => { ['content', 'memo', 'customerMemo', 'adviceNote'].forEach((id) => { if ($(id)) autoGrowTextarea($(id)); }); });
@@ -5177,7 +5178,24 @@
       await loadWorkappStates(); render();
     }
   });
+  // スマホ（指で操作する画面）: 編集画面を開いた時に「戻る」の1つ分を足して、iPhone の左のふちからのスワイプ（戻る）で閉じられるようにする（2026-12-15）
+  //   保存していない変更がある時は「保存せずに閉じますか？」と聞く。×・キャンセル・保存で閉じた時は、足した分を戻しておく
+  let modalHist = false, modalHistSkip = 0;
+  const touchUi = () => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
+  function modalHistPush() {
+    if (modalHist || !touchUi()) return;
+    try { window.history.pushState({ cdbModal: 1 }, ''); modalHist = true; } catch (e) { /* 戻るが使えない時はそのまま */ }
+  }
+  window.addEventListener('popstate', () => {
+    if (modalHistSkip) { modalHistSkip--; return; }
+    if (!modalHist) return;
+    modalHist = false;
+    if ($('modal').classList.contains('hidden')) return;
+    if (caseFormSnapshot() !== modalSnapshot && !confirm('保存していない変更があります。\n保存せずに閉じますか？')) { modalHistPush(); return; }
+    closeModal();
+  });
   function closeModal() {
+    if (modalHist) { modalHist = false; modalHistSkip++; try { window.history.back(); } catch (e) { modalHistSkip--; } }
     const pendId = cmCaseId;
     if (pendId && MAIL_PENDING.has(pendId)) {   // 「ほかの項目も直す」のあと、保存せずに閉じた時も聞く
       const pc = cases.find((x) => String(x.id) === pendId);
