@@ -55,8 +55,12 @@ function cmGet_(path) { return cmReq_('get', path) || []; }
 // 本社の決裁者（notify_prefs の approver。表が無い時は null）
 // 決裁者（何人でも・会社ごと。2026-12-08）。approver_company の列が無い時（SETUP_COMPANY_MAIL.sql の前）は TOHO の決裁者として読む
 function cmApprovers_() {
-  try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids,approver_company'); }
-  catch (e) { try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids'); } catch (e2) { return []; } }
+  // 本社の人ごとの通知（notify_new・notify_quote・quote_min。2026-12-15）。列が無い時（SETUP_HQ_NOTIFY.sql の前）は今までどおり
+  try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids,approver_company,notify_new,notify_quote,quote_min'); }
+  catch (e0) {
+    try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids,approver_company'); }
+    catch (e) { try { return cmGet_('notify_prefs?approver=eq.true&select=email,name,enabled,muted_case_ids'); } catch (e2) { return []; } }
+  }
 }
 // 会社ごとの設定（app_settings の company_mail）: { mail, approver, amount }。設定が無い会社は OFF（TOHO だけ最初から ON・3万円以上）
 var CM_COMPANY_DEFAULT_ = { 'TOHOシネマズ': { mail: true, approver: true, amount: 30000, sender: 'tc-hvac-desk@ryonetsu.com' } };
@@ -170,7 +174,13 @@ function cmPersonMatch_(casePerson, accPerson) {
 }
 // 案件の通知の宛先 → [{ email, why }]
 // 宛先: 劇場のアドレス・案件の担当者（その会社の人）・本社の決裁者（見積り3万円以上の TOHO の案件）。ベルは廃止（2026-11-19）
-var CM_APPROVER_AMOUNT = 30000;   // 2026-12-08〜 会社ごとの設定（cmCompanyCfg_）に。設定が無い時の金額
+var CM_APPROVER_AMOUNT = 30000;
+// 本社の人ごとの通知の設定。列が無い時（SQL の前）は今までどおり（新規も見積りも・会社の金額）
+function cmHqFlags_(ap, cfg) {
+  if (!('notify_new' in ap)) return { isNew: true, quote: true, min: cfg.amount };
+  var m = ap.quote_min;
+  return { isNew: !!ap.notify_new, quote: !!ap.notify_quote, min: (m === null || m === undefined || m === '') ? null : Number(m) };
+}   // 2026-12-08〜 会社ごとの設定（cmCompanyCfg_）に。設定が無い時の金額
 function caseMailRecipients_(c, accounts, approvers, extras, evs) {
   var out = [], seen = {};
   function add(email, why, extra) {
@@ -188,16 +198,21 @@ function caseMailRecipients_(c, accounts, approvers, extras, evs) {
       if (a.person && (!a.company || a.company === c.company) && cmPersonMatch_(p, a.person)) add(a.email, '担当者');
     });
   });
-  // 決裁者: 新しい案件の登録の時と、会社ごとに決めた金額以上（税抜）の見積書を付けた時だけ（2026-12-09 小山さん。内容の直し・作業開始日・初動報告では送らない）
-  //   本人が止めた時・止めた案件は送らない。何人でも（2026-12-08）
+  // 本社の人（一人ずつ。2026-12-15 小山さん）: 「新規登録」ON の人は新しい案件の登録の時、「見積り提出」ON の人は
+  //   見積書を付けた時に 見積り金額（税抜）が その人の金額以上の時だけ（金額が空の人・見積り金額が無い案件には送らない）。
+  //   内容の直し・作業開始日・初動報告では送らない。本人が止めた時・止めた案件は送らない。会社の「本社の人に通知する」が OFF なら送らない
   var cfg = cmCompanyCfg_(c.company);
   var isNew = (evs || []).some(function (e) { return e.kind === 'content' && e.detail === 'new'; });
-  var bigQuote = (evs || []).some(function (e) { return e.kind === 'quote'; }) && Number(c.estimate_amount) >= cfg.amount;
-  if (cfg.approver && (isNew || bigQuote)) {
+  var quoteEv = (evs || []).some(function (e) { return e.kind === 'quote'; });
+  if (cfg.approver && (isNew || quoteEv)) {
     (approvers || []).forEach(function (ap) {
       if (!ap || !ap.email || (ap.approver_company || 'TOHOシネマズ') !== c.company || ap.enabled === false) return;
       var muted = Array.isArray(ap.muted_case_ids) ? ap.muted_case_ids.map(String) : [];
-      if (muted.indexOf(String(c.id)) === -1) add(ap.email, isNew ? '決裁者・新規登録' : '決裁者・見積り' + cfg.amount + '円以上');
+      if (muted.indexOf(String(c.id)) !== -1) return;
+      var f = cmHqFlags_(ap, cfg);
+      if (isNew && f.isNew) { add(ap.email, '本社・新規登録'); return; }
+      var amt = c.estimate_amount;
+      if (quoteEv && f.quote && f.min !== null && amt !== null && amt !== undefined && amt !== '' && Number(amt) >= f.min) add(ap.email, '本社・見積り' + f.min + '円以上');
     });
   }
   // その案件で共有した人（菱熱のアドレスでも送る）
