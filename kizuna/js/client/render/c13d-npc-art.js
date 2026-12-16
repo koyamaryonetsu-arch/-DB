@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 14）
 // 人: 4人の 王・ポケット団は 前の 幕の 絵の まま（c12c_king・c13a_king・c13b_queen・c13c_king・c12a_musa・c12a_koji・c12a_nyanji）
 // とくべつな え: ほしがりの 影（塔の 上。湖の 底から のぼって 来る 黒い 影。光る 目・のびる 手）
-import { Painter } from './pixel.js?v=c9e8253a83bc';
+import { Painter } from './pixel.js?v=3b6d6a8819f2';
 
 export const C13D_NPC_LOOKS = {};
 

@@ -6,16 +6,16 @@
 //   aura … オーラ（hero-aura の AURA に まぜる）/ emblems … むねの しるし（hero-outfit の emblem。{ 名前: (cv, x, y, z, m, { cloth, metal }) }）
 //   vehicle … { id, art(kit) }（vehicle-art の ART。kit は 乗り物の 絵の どうぐ）
 //   fx … { anims, party〈みかたに かける えんしゅつ〉, hit〈当たる 時間〉, sfx〈音〉, play(fx, anim, targets, element, opts, W, H) }
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=c9e8253a83bc';
-import { KUUCHOU_ART } from './kizuna-kuuchou.js?v=c9e8253a83bc';
-import { HOKAGE_ART } from './kizuna-hokage.js?v=c9e8253a83bc';
-import { HYAKKI_ART } from './kizuna-hyakki.js?v=c9e8253a83bc';
-import { KENGOU_ART } from './kizuna-kengou.js?v=c9e8253a83bc';
-import { SAISHOU_ART } from './kizuna-saishou.js?v=c9e8253a83bc';
-import { PTA_ART } from './kizuna-pta.js?v=c9e8253a83bc';
-import { KEIJI_ART } from './kizuna-keiji.js?v=c9e8253a83bc';
-import { OTENKI_ART } from './kizuna-otenki.js?v=c9e8253a83bc';
-import { TOUKA_ART } from './kizuna-touka.js?v=c9e8253a83bc';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=3b6d6a8819f2';
+import { KUUCHOU_ART } from './kizuna-kuuchou.js?v=3b6d6a8819f2';
+import { HOKAGE_ART } from './kizuna-hokage.js?v=3b6d6a8819f2';
+import { HYAKKI_ART } from './kizuna-hyakki.js?v=3b6d6a8819f2';
+import { KENGOU_ART } from './kizuna-kengou.js?v=3b6d6a8819f2';
+import { SAISHOU_ART } from './kizuna-saishou.js?v=3b6d6a8819f2';
+import { PTA_ART } from './kizuna-pta.js?v=3b6d6a8819f2';
+import { KEIJI_ART } from './kizuna-keiji.js?v=3b6d6a8819f2';
+import { OTENKI_ART } from './kizuna-otenki.js?v=3b6d6a8819f2';
+import { TOUKA_ART } from './kizuna-touka.js?v=3b6d6a8819f2';
 
 export const KIZUNA_ART = [
   KUUCHOU_ART, // 熱と風の空調マスター

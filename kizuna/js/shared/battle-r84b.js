@@ -31,9 +31,9 @@
 //   r84bTaunt（敵の 行動が きまった あと）
 // ai.js から よぶ: r84bPlan（オートの 動き）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
-import { JOBS } from './data/jobs.js?v=c9e8253a83bc';
-import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=c9e8253a83bc';
-import { ABILITIES } from './data/abilities.js?v=c9e8253a83bc';
+import { JOBS } from './data/jobs.js?v=3b6d6a8819f2';
+import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=3b6d6a8819f2';
+import { ABILITIES } from './data/abilities.js?v=3b6d6a8819f2';
 
 export const R84B_LINE = ['musabetsu_student', 'ranma', 'hiryu_master'];
 // すがたの 表（ならびは メニューの じゅん）

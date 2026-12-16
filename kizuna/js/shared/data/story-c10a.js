@@ -13,16 +13,16 @@
 import {
   C10A, C10A_ACT4, C10A_RED, C10A_GREEN, C10A_BUDS, C10A_LEVERS, C10A_BONUS, C10A_PED, C10A_MAP, C10A_BATTLE, C10A_BOSS_MON,
   C10A_RED_BOSS_NAME, C10A_RED_MECHA_NAME, C10A_GREEN_BOSS_NAME, C10A_GREEN_SHORT, C10A_GREEN_MECHA_NAME, C10A_TRACKS, NOTE_RE, NOTE_FA,
-} from '../maps/c10a-flags.js?v=c9e8253a83bc';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=c9e8253a83bc';
-import { ALGOL_NAME } from '../maps/c9c-flags.js?v=c9e8253a83bc';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=c9e8253a83bc';
-import { C10A_POS, CRATER_STAIRS10A, UNDER_ROOT10A, STUMP10A, PED_RE10A, PED_FA10A } from '../maps/c10a-rows.js?v=c9e8253a83bc';
-import { PEDESTALS9C } from '../maps/c9c.js?v=c9e8253a83bc';
-import { MONSTERS } from './monsters.js?v=c9e8253a83bc';
-import { mergeBossHints } from './boss-hints.js?v=c9e8253a83bc';
-import { SHOPS } from './shops.js?v=c9e8253a83bc';
-import { C10A_SHOP_ADD } from './items-c10a.js?v=c9e8253a83bc';
+} from '../maps/c10a-flags.js?v=3b6d6a8819f2';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=3b6d6a8819f2';
+import { ALGOL_NAME } from '../maps/c9c-flags.js?v=3b6d6a8819f2';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=3b6d6a8819f2';
+import { C10A_POS, CRATER_STAIRS10A, UNDER_ROOT10A, STUMP10A, PED_RE10A, PED_FA10A } from '../maps/c10a-rows.js?v=3b6d6a8819f2';
+import { PEDESTALS9C } from '../maps/c9c.js?v=3b6d6a8819f2';
+import { MONSTERS } from './monsters.js?v=3b6d6a8819f2';
+import { mergeBossHints } from './boss-hints.js?v=3b6d6a8819f2';
+import { SHOPS } from './shops.js?v=3b6d6a8819f2';
+import { C10A_SHOP_ADD } from './items-c10a.js?v=3b6d6a8819f2';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

@@ -12,7 +12,7 @@
 //   6・7 … ふらふら（目が ぐるぐる・頭の 上に 星）
 // ・マントで 顔を かくした ドラキュロン（c13b_dracul_hide。224×208）… マントを 顔の 前に かかげて、まぶしそうに ふるえて いる
 //   もとの お話の 名前・え は 使わない（べつの すがた）
-import { fit, bez } from './ch3-draw.js?v=c9e8253a83bc';
+import { fit, bez } from './ch3-draw.js?v=3b6d6a8819f2';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

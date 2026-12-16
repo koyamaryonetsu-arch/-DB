@@ -13,21 +13,22 @@
 //   ・家族の 対戦 … 両方 満タン。経験値・お金は なし（記録だけ）
 //   ・負けても お金は へらない・ゲームオーバーに ならない（もとの 仲間の HP は へらない）
 //   ・おわりは battles.js の battleTick が ctx.finish（finishMon）を よぶ
-import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js?v=c9e8253a83bc';
-import { normBattleSettings, waitOn } from '../battle.js?v=c9e8253a83bc';
+import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js?v=3b6d6a8819f2';
+import { normBattleSettings, waitOn } from '../battle.js?v=3b6d6a8819f2';
 import {
   MONARENA_RANKS, MONARENA_TEAM_MAX, MONARENA_OPEN_FLAG, MON_EXP_RATE, monRankInfo, monRankLabel, monRankOpen, monRankCleared, monChampOf, monChampName,
   monArenaRecord, setMonArena, noteMonClear, noteFamResult, monFirstMedalId, monFamMedalId, nextMonRepeatMedal,
-} from '../data/monarena.js?v=c9e8253a83bc';
-import { scaledRewardBonus } from '../data/treasure.js?v=c9e8253a83bc';
-import { MONSTERS } from '../data/monsters.js?v=c9e8253a83bc';
-import { ITEMS } from '../data/items.js?v=c9e8253a83bc';
-import { addItem, itemCount, removeItem } from '../stats.js?v=c9e8253a83bc';
-import { rewardExp, scaleExp, difficultyOf } from '../data/difficulty.js?v=c9e8253a83bc';
-import { ensureCompanions, ensureStorage, growCompanion, noteSeen } from './party.js?v=c9e8253a83bc';
-import { growthSummary } from './growth.js?v=c9e8253a83bc';
-import { mineOf, RESULT_MAX_MS } from './battles.js?v=c9e8253a83bc';
-import { runSteps } from './scripts.js?v=c9e8253a83bc';
+} from '../data/monarena.js?v=3b6d6a8819f2';
+import { scaledRewardBonus } from '../data/treasure.js?v=3b6d6a8819f2';
+import { MONSTERS } from '../data/monsters.js?v=3b6d6a8819f2';
+import { ITEMS } from '../data/items.js?v=3b6d6a8819f2';
+import { addItem, itemCount, removeItem } from '../stats.js?v=3b6d6a8819f2';
+import { rewardExp, scaleExp, difficultyOf } from '../data/difficulty.js?v=3b6d6a8819f2';
+import { expGain, battleCatchLv } from '../data/exp-slow.js?v=3b6d6a8819f2';
+import { ensureCompanions, ensureStorage, growCompanion, noteSeen } from './party.js?v=3b6d6a8819f2';
+import { growthSummary } from './growth.js?v=3b6d6a8819f2';
+import { mineOf, RESULT_MAX_MS } from './battles.js?v=3b6d6a8819f2';
+import { runSteps } from './scripts.js?v=3b6d6a8819f2';
 
 const say = (who, text) => ['say', who, text];
 export const MONARENA_CALLER = '闘技場の司会';
@@ -446,10 +447,14 @@ export function finishMon(world, ctx) {
     exp += scaledRewardBonus(b).exp;
     const gx = scaleExp(c, Math.round(rewardExp(exp) * MON_EXP_RATE));
     lines.push('魔物たちをやっつけた！');
-    if (gx > 0) lines.push(`魔物たちは${gx}ポイントずつ経験値をかくとく！`);
+    // 第133回 G1: Lv100 から 上の 魔物は へる（data/exp-slow.js）。みんな 同じ 数なら まとめて、ちがえば 1体ずつ
+    const catchLv = battleCatchLv(b);
+    const got = spec.fighters.map((f) => expGain(f.real, gx, catchLv));
+    if (gx > 0 && new Set(got).size <= 1) lines.push(`魔物たちは${got[0] ?? gx}ポイントずつ経験値をかくとく！`);
+    else if (gx > 0) spec.fighters.forEach((f, i) => lines.push(`${f.real.name}は${got[i]}ポイントの経験値をかくとく！`));
     const rows = [], notes = [];
     for (const f of spec.fighters) {
-      const { ups } = growCompanion(f.real, gx, 0);
+      const { ups } = growCompanion(f.real, gx, 0, catchLv);
       const g = growthSummary(f.real.name, ups, [], f.real);
       rows.push(...g.lines);
       notes.push(...g.notes);

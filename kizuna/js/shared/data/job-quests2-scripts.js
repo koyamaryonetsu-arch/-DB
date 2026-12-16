@@ -9,10 +9,10 @@
 //   地方公務員 … ぎざぎざの くつで 左だけ 深い 足跡（東の 市場 → 広場の 南 → 西の 路地）/ 小学生 … 井戸・村の 南の 立て札・家の 前の つぼ /
 //   料理人 … ヒカリダケ＋里のわき水（か あまい木のみるく）＋ヒカリゴケの粉（岩キノコなら あまい木のみるく）/
 //   プロ野球選手 … 帽子 → 見送る・首を かしげる → 当てる・しっぽ → 思い切り ふる / 鉄道員 … 左・左・右 / アイドル … IDOL_ROUNDS
-import { S, N } from './fq-common.js?v=c9e8253a83bc';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=c9e8253a83bc';
-import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot } from './jq-kit.js?v=c9e8253a83bc';
-import { POL_TRAIL, KID_FOUND } from '../maps/job-quests2.js?v=c9e8253a83bc';
+import { S, N } from './fq-common.js?v=3b6d6a8819f2';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=3b6d6a8819f2';
+import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot } from './jq-kit.js?v=3b6d6a8819f2';
+import { POL_TRAIL, KID_FOUND } from '../maps/job-quests2.js?v=3b6d6a8819f2';
 
 // まだ 見て いない 所（たのむ 人の ことば）
 const leftOf = (x, q, names) => q.clues.map((c, i) => (!x.flag(F(q, c.k)) ? names[i] : null)).filter(Boolean);

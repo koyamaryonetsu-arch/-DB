@@ -11,10 +11,10 @@
 // 65. 話し合いの島の、王様の席（小学校の先生の 流れ）… 丸く ならべる・1人ずつ じゅんに 話す・さいごまで 聞く
 // 66. 四つの国の、話し合いの下準備（会社員の 流れ。4つの 国を 回る）… 話し合う ことを 先に くばる・時間を 決める・決まった ことを 書き残す
 // 67. まんなかの湖の、渡し守（僧侶の 流れ。酒場の 仲間でも できる）… まず 休ませる・はれた 所を 冷やす・温かい 物を 食べて よく ねむる
-import { S, N, proOf, need } from './fq-common.js?v=c9e8253a83bc';
-import { rewardSteps } from './sidequests-work2.js?v=c9e8253a83bc';
-import { quiz } from './sidequests-work9.js?v=c9e8253a83bc';
-import { WQ18, WQ18_OPEN } from '../maps/work-quests18.js?v=c9e8253a83bc';
+import { S, N, proOf, need } from './fq-common.js?v=3b6d6a8819f2';
+import { rewardSteps } from './sidequests-work2.js?v=3b6d6a8819f2';
+import { quiz } from './sidequests-work9.js?v=3b6d6a8819f2';
+import { WQ18, WQ18_OPEN } from '../maps/work-quests18.js?v=3b6d6a8819f2';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 // 話を 聞く（フラグなし）。受ける 前は ふだんの ことば・受けて いる 間は ヒント・すんだら お礼

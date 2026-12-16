@@ -5,16 +5,17 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
-import { offList } from '../cmd-off.js?v=c9e8253a83bc';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=c9e8253a83bc';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=c9e8253a83bc';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=c9e8253a83bc';
-import { MONSTERS } from '../data/monsters.js?v=c9e8253a83bc';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=c9e8253a83bc';
-import { SLOTS, ITEMS } from '../data/items.js?v=c9e8253a83bc';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=c9e8253a83bc';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=c9e8253a83bc';
-import { difficultyOf } from '../data/difficulty.js?v=c9e8253a83bc';
+import { offList } from '../cmd-off.js?v=3b6d6a8819f2';
+import { expGain } from '../data/exp-slow.js?v=3b6d6a8819f2';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=3b6d6a8819f2';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=3b6d6a8819f2';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=3b6d6a8819f2';
+import { MONSTERS } from '../data/monsters.js?v=3b6d6a8819f2';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=3b6d6a8819f2';
+import { SLOTS, ITEMS } from '../data/items.js?v=3b6d6a8819f2';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=3b6d6a8819f2';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=3b6d6a8819f2';
+import { difficultyOf } from '../data/difficulty.js?v=3b6d6a8819f2';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
@@ -550,19 +551,22 @@ export function guestChar(world, id, heroLevel) {
 // たたかいに でた なかまだけが そだつ（酒場で まっている なかまは そだたない）
 // trainN: 職業の しゅぎょうに なった かず（てきが よわすぎると 0）
 // かえす もの: { ups, jups }（レベルと 職業レベルの 上がった ぶん。まとめの 文は world/growth.js）
-export function growCompanion(ch, exp, trainN = 0) {
-  const ups = gainExp(ch, exp);
+// catchLv … その 戦いの 追いつきの レベル（第133回 G1: Lv100 から 上の 経験値。data/exp-slow.js の battleCatchLv）
+export function growCompanion(ch, exp, trainN = 0, catchLv = 0) {
+  const ups = gainExp(ch, exp, { catchLv });
   const jups = !ch.species && trainN > 0 ? gainJobBattles(ch, trainN) : [];
   return { ups, jups };
 }
 
 // サポートで たたかった 家族キャラへの おれい
-export function creditSupportOwner(world, ownerId, exp, gold, helperName) {
+// catchLv … その 戦いの 追いつきの レベル（第133回 G1。data/exp-slow.js の battleCatchLv。おれいの 記録は 実際に 入った 経験値）
+export function creditSupportOwner(world, ownerId, exp, gold, helperName, catchLv = 0) {
   const c = world.data.characters[ownerId];
   if (!c) return;
-  const e = Math.floor(exp / 2);
+  const half = Math.floor(exp / 2);
+  const e = expGain(c, half, catchLv);
   const g = Math.floor(gold / 4);
-  const ups = gainExp(c, e);
+  const ups = gainExp(c, half, { catchLv });
   c.gold = Math.min(9999999, c.gold + g);
   c.supportLog = c.supportLog || [];
   const last = c.supportLog[c.supportLog.length - 1];

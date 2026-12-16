@@ -1,22 +1,23 @@
 // 馬車（サーバーの きまり）: もらう・乗りかえ・総入れかえ・経験値の おすそわけ・たたかいでの いれかえ
 //   きまりの せつめいは data/wagon.js
-import { MAPS } from '../maps/index.js?v=c9e8253a83bc';
-import { scaleExp } from '../data/difficulty.js?v=c9e8253a83bc';
-import { COMPANION_SLOTS } from '../data/companions.js?v=c9e8253a83bc';
-import { JOBS } from '../data/jobs.js?v=c9e8253a83bc';
-import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=c9e8253a83bc';
-import { computeStats, fullHeal } from '../stats.js?v=c9e8253a83bc';
-import { pub } from '../battle.js?v=c9e8253a83bc';
+import { MAPS } from '../maps/index.js?v=3b6d6a8819f2';
+import { scaleExp } from '../data/difficulty.js?v=3b6d6a8819f2';
+import { expGain, battleCatchLv } from '../data/exp-slow.js?v=3b6d6a8819f2';
+import { COMPANION_SLOTS } from '../data/companions.js?v=3b6d6a8819f2';
+import { JOBS } from '../data/jobs.js?v=3b6d6a8819f2';
+import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=3b6d6a8819f2';
+import { computeStats, fullHeal } from '../stats.js?v=3b6d6a8819f2';
+import { pub } from '../battle.js?v=3b6d6a8819f2';
 import {
   partyOf, companionOf, ensureCompanions, stowGear, afterRosterChange, syncParty, nameOfKey, supportInfo,
   famCopy, humanCharIds, dropMissingFam, creditSupportOwner, PARTY_MAX, BATTLE_FILL,
-} from './party.js?v=c9e8253a83bc';
+} from './party.js?v=3b6d6a8819f2';
 // 第51回 B: 家族のけいじ板（入れかえで ぬけた 人の ひらめき技）
-import { boardHirameki } from './family-board.js?v=c9e8253a83bc';
+import { boardHirameki } from './family-board.js?v=3b6d6a8819f2';
 // 第51回 F: 幻の職業の 記録（馬車に もどる 自分の キャラの ぶん）
-import { addFeats } from './phantom.js?v=c9e8253a83bc';
+import { addFeats } from './phantom.js?v=3b6d6a8819f2';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
-import { favLearned } from '../favorites.js?v=c9e8253a83bc';
+import { favLearned } from '../favorites.js?v=3b6d6a8819f2';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');
@@ -301,12 +302,16 @@ export function wagonShare(world, ctx, { exp, trainN, grow, say, mult = () => 1 
   // 馬車の もちぬし（リーダー）の むずかしさで へらしてから わりあいを かける
   const x = Math.floor(scaleExp(lc, exp) * rate);
   if (!list.length || (x <= 0 && !trainN)) return 0;
-  if (x > 0 && list.some((e) => e.kind !== 'family')) say(here ? `馬車の仲間は${x}ポイントの経験値をかくとく！` : `入り口で待つ馬車の仲間は${x}ポイントの経験値をかくとく！`);
+  // 第133回 G1: Lv100 から 上の 仲間は へる（data/exp-slow.js）。みんな 同じ 数なら 数を 出す
+  const catchLv = battleCatchLv(ctx.battle);
+  const got = [...new Set(list.filter((e) => e.kind !== 'family').map((e) => expGain(e.char, x, catchLv)))];
+  const pt = got.length === 1 ? `${got[0]}ポイントの` : '';
+  if (x > 0 && got.length) say(here ? `馬車の仲間は${pt}経験値をかくとく！` : `入り口で待つ馬車の仲間は${pt}経験値をかくとく！`);
   for (const e of list) {
     const ch = e.char;
     if (e.kind === 'family') {
       const owner = world.data.characters[ch.ownerId];
-      if (owner) creditSupportOwner(world, owner.id, Math.floor(scaleExp(owner, exp) * rate) * mult(ch), 0, lc.name);
+      if (owner) creditSupportOwner(world, owner.id, Math.floor(scaleExp(owner, exp) * rate) * mult(ch), 0, lc.name, catchLv);
       continue;
     }
     let trains = 0;

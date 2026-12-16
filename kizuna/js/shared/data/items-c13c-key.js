@@ -3,8 +3,8 @@
 // ・約束のしるし（風）… 場面 6 で 王から
 // ・金のくつ … 先回りクエスト（山の 上の ほこら）。持って いると ボス戦で 1回 たつまきを 消せる
 //   （しかけは B班。id は maps/c13c-flags.js の C13C_BOOTS_ITEM。より道 2.0 の 先回りの わく … data/quests-v2.js の QV_PREP の c2）
-import { C13C_PROMISE_ITEM } from '../maps/c13c-names.js?v=c9e8253a83bc';
-import { C13C_BOOTS_ITEM } from '../maps/c13c-flags.js?v=c9e8253a83bc';
+import { C13C_PROMISE_ITEM } from '../maps/c13c-names.js?v=3b6d6a8819f2';
+import { C13C_BOOTS_ITEM } from '../maps/c13c-flags.js?v=3b6d6a8819f2';
 
 export const ITEMS_C13C_KEY = {
   [C13C_PROMISE_ITEM]: {

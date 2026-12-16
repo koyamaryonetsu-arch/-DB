@@ -17,12 +17,12 @@
 //   南へ 風の道（w9）が 開く。根の島から 北へ 風の道（w10）で 帰れる（竜でも 行ける）。神殿の 入口は 根が からみついていて、長ソラネの 話（c5_root）で ほどける。
 //   影の城が うかぶと（c5_castle）: 雲の 海の まん中に 影の城（まだ 入れない）・西の 船着き場の 風の道（w1）が とぎれる・しずんでいた 小島が 1つ 出てくる・
 //   空が 夕ぐれの 色に（map.dusk）・曲が kumoi_dusk に。根の島の 魔物は t5_root（B）
-import { T } from '../tiles.js?v=c9e8253a83bc';
-import { hash2, fbm } from '../rng.js?v=c9e8253a83bc';
-import { npc } from './npc.js?v=c9e8253a83bc';
-import { SEA_PLACES } from './ch2.js?v=c9e8253a83bc';
-import { buildRuinMaps, RUIN_OUT } from './sink-ruin.js?v=c9e8253a83bc';
-import { EARTH_OUT, HANONO_GATHER_NPCS, K7 } from './earth.js?v=c9e8253a83bc';
+import { T } from '../tiles.js?v=3b6d6a8819f2';
+import { hash2, fbm } from '../rng.js?v=3b6d6a8819f2';
+import { npc } from './npc.js?v=3b6d6a8819f2';
+import { SEA_PLACES } from './ch2.js?v=3b6d6a8819f2';
+import { buildRuinMaps, RUIN_OUT } from './sink-ruin.js?v=3b6d6a8819f2';
+import { EARTH_OUT, HANONO_GATHER_NPCS, K7 } from './earth.js?v=3b6d6a8819f2';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 // 物語の すすみぐあい（data/story-ch5.js の CH5_STEPS の c5_sky の うしろ。plan-ch5.md の 13 の 名前の 約束）

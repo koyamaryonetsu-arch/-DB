@@ -27,16 +27,16 @@
 //   完全オートは よびかけない（スピカを つれて いかれて 勝てない）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
-import { MONSTERS } from './data/monsters.js?v=c9e8253a83bc';
-import { ABILITIES } from './data/abilities.js?v=c9e8253a83bc';
-import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js?v=c9e8253a83bc';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=c9e8253a83bc';
-import { C11B_B as C11B } from './maps/c11b-flags.js?v=c9e8253a83bc';
-import { SONG } from './data/abilities-c9d.js?v=c9e8253a83bc';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=c9e8253a83bc';
-import { TOKEI_NAGE as TOKEI_ID } from './data/abilities-c11a.js?v=c9e8253a83bc';
-import { canUse } from './ai.js?v=c9e8253a83bc';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=c9e8253a83bc';
+import { MONSTERS } from './data/monsters.js?v=3b6d6a8819f2';
+import { ABILITIES } from './data/abilities.js?v=3b6d6a8819f2';
+import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js?v=3b6d6a8819f2';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=3b6d6a8819f2';
+import { C11B_B as C11B } from './maps/c11b-flags.js?v=3b6d6a8819f2';
+import { SONG } from './data/abilities-c9d.js?v=3b6d6a8819f2';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=3b6d6a8819f2';
+import { TOKEI_NAGE as TOKEI_ID } from './data/abilities-c11a.js?v=3b6d6a8819f2';
+import { canUse } from './ai.js?v=3b6d6a8819f2';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=3b6d6a8819f2';
 
 export { YOBIKAKE };
 export const SWITCH = 'm11k_switch';
