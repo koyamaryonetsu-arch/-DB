@@ -83,7 +83,8 @@ test('第111回 L班: 人は 経験値を たくさん もらっても 180 で �
   const c = newCharacter({ name: 'テスト', job: 'mage' });
   c.level = 149;
   c.exp = expForLevel(149);
-  const ups = gainExp(c, expForLevel(MAX_LEVEL) * 3);
+  // 第133回 G1: Lv100 から 上の 倍率は ここでは 見ない（上限の しくみだけ。倍率は test/exp-slow-r133.test.js）
+  const ups = gainExp(c, expForLevel(MAX_LEVEL) * 3, { raw: true });
   assert.equal(c.level, 180);
   assert.equal(ups.length, 31);
   assert.deepEqual(ups.map((u) => u.level), Array.from({ length: 31 }, (_, i) => 150 + i));
@@ -98,16 +99,16 @@ test('第111回 L班: 魔物の 仲間も 180 まで（ランクと ＋の 上�
   // SS ＋40 は 140 ＋ 40 = 180
   const ss = { ...newMonsterCompanion({ id: 's', species: 'ss_gaia', level: 150 }), plus: 40 };
   assert.equal(monsterLevelCap(ss, MONSTERS, MAX_LEVEL), 180);
-  gainExp(ss, expForLevel(MAX_LEVEL) * 2);
+  gainExp(ss, expForLevel(MAX_LEVEL) * 2, { raw: true });
   assert.equal(ss.level, 180);
   // SS ＋10 は 150 で とまる（ランクの 上限は かわらない）
   const s10 = { ...newMonsterCompanion({ id: 't', species: 'ss_gaia', level: 140 }), plus: 10 };
-  gainExp(s10, expForLevel(MAX_LEVEL) * 2);
+  gainExp(s10, expForLevel(MAX_LEVEL) * 2, { raw: true });
   assert.equal(s10.level, 150);
   // むかしの 仲間（ranked なし）は 180 まで
   const old = newMonsterCompanion({ id: 'o', species: 'pururin', level: 150 });
   delete old.ranked;
-  gainExp(old, expForLevel(MAX_LEVEL) * 2);
+  gainExp(old, expForLevel(MAX_LEVEL) * 2, { raw: true });
   assert.equal(old.level, 180);
   // どの 魔物でも Lv150〜180 の 強さは 有限・下がらない
   for (const sp of Object.keys(MONSTER_FRIENDS)) {
