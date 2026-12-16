@@ -1233,6 +1233,7 @@
   function mailAskKinds(c) {
     if (!mailAskOn()) return null;
     if (!companyMailCfg(c.company).mail) return null;   // 通知メールが OFF の会社は聞かない（2026-12-08）
+    if (isMemoCase(c)) return null;   // 種別がメモ＝社内だけの案件。客先への通知メールは送らない（2026-12-16）
     const id = String(c.id), base = MAIL_BASE.get(id), pend = MAIL_PENDING.get(id);
     const kinds = new Set(pend ? pend.kinds : []);
     if (!base) { if (c.content || c.workStartDate) kinds.add(c.content ? 'content' : 'work_start'); if (c.workStartDate) kinds.add('work_start'); }
@@ -2350,8 +2351,10 @@
     $('irOpenBtn').classList.toggle('hidden', !!c.initialReportAt);
     $('irOpenBtn').onclick = () => { closeModal(); openInitialReport(c); };
   }
+  // 種別が「メモ」（前の名前「タスク」も）＝社内だけの案件: 客先に見せない・通知メールも LINE も送らない（2026-12-16 小山さん）
+  function isMemoCase(c) { return /^(メモ|タスク)$/.test(String((c && c.category) || '').trim()); }
   function needsInitialReport(c) {
-    return !!(initialReportSupported && c && c.company === 'TOHOシネマズ' && c.origin === 'auto' && !c.initialReportAt &&
+    return !!(initialReportSupported && c && c.company === 'TOHOシネマズ' && c.origin === 'auto' && !c.initialReportAt && !isMemoCase(c) &&
       !TERMINAL_LIKE_STATUSES.has(statusOf(c)));
   }
   function rowColorClass(c) {
@@ -4279,7 +4282,7 @@
         ${editableTd(c, 'receivedDate', fmtDateShort(c.receivedDate))}
         ${editableTd(c, 'tcPerson', escapeHtml(stripHonorific(c.tcPerson)))}
         ${editableTd(c, 'rPerson', escapeHtml(c.rPerson))}
-        ${editableTd(c, 'category', needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：TOHO の決裁番号が必要です">${escapeHtml(c.category)}</span>` : c.category === 'メモ' ? '<span class="cat-memo" title="種別が「メモ」の案件は、客先には見えません（社内だけ）">🔒メモ</span>' : escapeHtml(c.category))}
+        ${editableTd(c, 'category', needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：TOHO の決裁番号が必要です">${escapeHtml(c.category)}</span>` : c.category === 'メモ' ? '<span class="cat-memo">メモ<span class="cat-memo-sub">客先に見えない</span></span>' : escapeHtml(c.category))}
         ${editableTd(c, 'title', escapeHtml(c.title || ''), 'col-title' + (isPrivileged(currentUser) && statusOf(c) === '見積り中' ? ' quote-blink' : ''))}
         ${editableTd(c, 'content', dupBadgeHtml(c) + escapeHtml(c.content), 'content-cell')}
         ${editableTd(c, 'customerMemo', escapeHtml(c.customerMemo), 'col-customer-memo')}
@@ -4913,6 +4916,7 @@
     return { on: cfg.mail, list: out, accounts: accs || [] };
   }
   async function caseMailRecipientsText(c) {
+    if (isMemoCase(c)) { cmLastToCount = -1; return '種別が「メモ」（社内だけの案件）なので、通知メールは送りません（LINE の通知もしません）'; }
     const r = await caseMailRecipientList(c);
     if (!r.on) { cmLastToCount = -1; return `${c.company || 'この会社'} は通知メールを送らない設定です（🗂 マスター編集 →「📬 客先毎への通知設定」で ON にできます）`; }
     const out = r.list.map((x) => `${x.email}（${x.why}）`);
@@ -6789,7 +6793,7 @@
       }
       return `<div class="m-card ${cls}" role="button" tabindex="0" data-mcase="${escapeHtml(c.id)}">
         <span class="m-l1">${c.urgent ? '<span class="urgent-flag" title="コードレッド">🚩</span>' : ''}${coTag}<span class="m-th">${escapeHtml(shortTheaterName(c.theater) || '（劇場名なし）')}</span><span class="status-badge status-${escapeHtml(st)}${priv && isStatusManual(c) ? ' manual' : ''}">${escapeHtml(statusLabelOf(c, st))}</span><span class="m-rp">${escapeHtml(c.rPerson || '')}</span></span>
-        ${taskMode ? '' : ''}${body.replace('<div class="m-l3">', `<div class="m-l3">${needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：決裁番号が必要">${escapeHtml(c.category || '要決裁番号')}</span>` : ''}${lateDaysHtml(c)}${dup}`)}
+        ${taskMode ? '' : ''}${body.replace('<div class="m-l3">', `<div class="m-l3">${priv && isMemoCase(c) ? '<span class="cat-memo-tag">メモ・客先に見えない</span>' : ''}${needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：決裁番号が必要">${escapeHtml(c.category || '要決裁番号')}</span>` : ''}${lateDaysHtml(c)}${dup}`)}
       </div>`;
     }).join('');
   }

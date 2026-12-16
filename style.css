@@ -3194,4 +3194,6 @@ body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !import
 
 /* 種別「メモ」＝客先に見えない（2026-12-16） */
 .memo-cat-note { margin-top: 4px; padding: 4px 8px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 12px; }
-.cat-memo { color: #92400e; white-space: nowrap; }
+.cat-memo { color: #92400e; display: inline-flex; flex-direction: column; line-height: 1.25; }
+.cat-memo-sub { font-size: 10px; font-weight: 700; color: #b45309; white-space: nowrap; }
+.cat-memo-tag { font-size: 11px; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 1px 6px; }

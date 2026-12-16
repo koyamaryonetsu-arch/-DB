@@ -21,6 +21,7 @@
 
 const LINE_PUSH_URL = 'https://api.line.me/v2/bot/message/push';
 import { claudeText, claudeJson } from '../lib/claude.mjs';
+import { isMemoCase } from '../lib/line-schedule.mjs';
 const APP_URL = 'https://cinema-cases.vercel.app';
 // 新規の修理案件の「AI初期対応診断」（依頼先・注意点・過去の類似）。最新の Sonnet。使えない時は以前の Sonnet
 const AI_MODEL = 'claude-sonnet-5-5';
@@ -180,6 +181,8 @@ export default async function handler(req, res) {
     return res.status(200).json({ skipped: true });
   }
   const c = payload.record;
+  // 種別が「メモ」の案件は社内だけ → LINE に送らない（新規も更新も。2026-12-16 小山さん）
+  if (isMemoCase(c)) return res.status(200).json({ skipped: 'memo case' });
 
   // ── 新規登録（INSERT）: 修理案件のみAI診断（依頼先パートナー）つきで通知 ──
   // 「内容」がまだ空なら送らない（ほぼ白紙の「新規登録」通知を出さない。2026-11-30）。

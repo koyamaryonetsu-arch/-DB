@@ -11,7 +11,7 @@ import {
   buildUpdateMessage, summarizeCaseOneLine,
   isDuplicateNotification, notifySignature, pushLineMessage, sbDeleteReturning, sbGet
 } from './case-created.mjs';
-import { runScheduledLine, runTestLine } from '../lib/line-schedule.mjs';
+import { runScheduledLine, runTestLine, isMemoCase } from '../lib/line-schedule.mjs';
 
 // 決まった時刻の通知で使う案件の列（社内メモなど長い列は読まない）
 const SCHEDULE_COLS = 'id,company,theater,title,category,content,memo,estimate_name,estimate_amount,r_person,received_date,survey_date,quote_date,work_start_date,work_end_date,invoice_date,payment_date,payment_confirmed,status_override,schedule_adjusting,schedule_adjusting_at,survey_adjusting,due_exempt,origin,initial_report_at,date_history,order_date';
@@ -64,6 +64,7 @@ export default async function handler(req, res) {
     const c = row.record || {};
     const changes = Object.entries(row.changes || {}).map(([label, value]) => ({ label, value }));
     if (!changes.length) continue;
+    if (isMemoCase(c)) continue;   // 種別がメモ＝社内だけの案件は LINE に送らない（2026-12-16）
     try {
       if (await isDuplicateNotification(notifySignature('UPDATE', c, changes))) continue;
       const summary = await summarizeCaseOneLine(c);
