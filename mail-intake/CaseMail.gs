@@ -583,9 +583,10 @@ function sendAccountGuides_(settings) {
 }
 function sendInitialReport_(ev, settings) {
   var d = {}; try { d = JSON.parse(ev.detail || '{}'); } catch (e) { d = {}; }
-  var rows = cmGet_('cases?id=eq.' + cmEnc_(ev.case_id) + '&select=id,company,theater,tc_person,estimate_amount');
+  var rows = cmGet_('cases?id=eq.' + cmEnc_(ev.case_id) + '&select=id,company,theater,tc_person,estimate_amount,category');
   if (!rows.length) { cmMarkEvents_([ev], '案件が見つからない（消された）'); return 'skip'; }
   var c = rows[0];
+  if (cmIsMemoCase_(c)) { cmMarkEvents_([ev], '種別がメモ（社内だけの案件）のため送らない'); return 'skip'; }
   if (settings.mode === 'off') { cmMarkEvents_([ev], '通知メールは止めている'); return 'skip'; }
   if (!cmCompanyCfg_(c.company).mail) { cmMarkEvents_([ev], (c.company || '会社なし') + ' は通知メールを送らない設定'); return 'skip'; }
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
@@ -645,6 +646,8 @@ function cmFailEvents_(evs, err) {
     else cmReq_('patch', 'case_mail_events?id=in.(' + ids + ')', { note: msg }, 'return=minimal');
   } catch (e2) { Logger.log('送れなかった回数を残せない: ' + e2); }
 }
+// 種別が「メモ」（前の名前「タスク」も）の案件は社内だけ → 客先への通知メールは送らない（2026-12-16 小山さん）
+function cmIsMemoCase_(c) { return /^(メモ|タスク)$/.test(String((c && c.category) || '').trim()); }
 function cmMarkEvents_(evs, note) {
   var ids = evs.map(function (e) { return e.id; }).join(',');
   cmReq_('patch', 'case_mail_events?id=in.(' + ids + ')', { sent_at: new Date().toISOString(), note: note || '' }, 'return=minimal');
@@ -656,6 +659,7 @@ function sendOneCaseMail_(caseId, evs, settings) {
   catch (e) { rows = cmGet_('cases?id=eq.' + cmEnc_(caseId) + '&select=id,company,theater,title,category,content,tc_person,work_start_date,work_start_time,estimate_amount'); }   // 通し番号の列がまだ
   if (!rows.length) { cmMarkEvents_(evs, '案件が見つからない（消された）'); return 'skip'; }
   var c = rows[0];
+  if (cmIsMemoCase_(c)) { cmMarkEvents_(evs, '種別がメモ（社内だけの案件）のため送らない'); return 'skip'; }
   if (settings.mode === 'off') { cmMarkEvents_(evs, '通知メールは止めている'); return 'skip'; }
   if (!cmCompanyCfg_(c.company).mail) { cmMarkEvents_(evs, (c.company || '会社なし') + ' は通知メールを送らない設定'); return 'skip'; }
   // テスト中（2026-11-20〜）: 全部の案件を、テストの宛先だけに送る（客先には送らない）
