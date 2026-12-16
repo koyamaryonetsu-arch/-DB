@@ -2,6 +2,7 @@
 //   きまりの せつめいは data/wagon.js
 import { MAPS } from '../maps/index.js';
 import { scaleExp } from '../data/difficulty.js';
+import { expGain, battleCatchLv } from '../data/exp-slow.js';
 import { COMPANION_SLOTS } from '../data/companions.js';
 import { JOBS } from '../data/jobs.js';
 import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js';
@@ -301,12 +302,16 @@ export function wagonShare(world, ctx, { exp, trainN, grow, say, mult = () => 1 
   // 馬車の もちぬし（リーダー）の むずかしさで へらしてから わりあいを かける
   const x = Math.floor(scaleExp(lc, exp) * rate);
   if (!list.length || (x <= 0 && !trainN)) return 0;
-  if (x > 0 && list.some((e) => e.kind !== 'family')) say(here ? `馬車の仲間は${x}ポイントの経験値をかくとく！` : `入り口で待つ馬車の仲間は${x}ポイントの経験値をかくとく！`);
+  // 第133回 G1: Lv100 から 上の 仲間は へる（data/exp-slow.js）。みんな 同じ 数なら 数を 出す
+  const catchLv = battleCatchLv(ctx.battle);
+  const got = [...new Set(list.filter((e) => e.kind !== 'family').map((e) => expGain(e.char, x, catchLv)))];
+  const pt = got.length === 1 ? `${got[0]}ポイントの` : '';
+  if (x > 0 && got.length) say(here ? `馬車の仲間は${pt}経験値をかくとく！` : `入り口で待つ馬車の仲間は${pt}経験値をかくとく！`);
   for (const e of list) {
     const ch = e.char;
     if (e.kind === 'family') {
       const owner = world.data.characters[ch.ownerId];
-      if (owner) creditSupportOwner(world, owner.id, Math.floor(scaleExp(owner, exp) * rate) * mult(ch), 0, lc.name);
+      if (owner) creditSupportOwner(world, owner.id, Math.floor(scaleExp(owner, exp) * rate) * mult(ch), 0, lc.name, catchLv);
       continue;
     }
     let trains = 0;

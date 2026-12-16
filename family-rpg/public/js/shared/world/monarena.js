@@ -24,6 +24,7 @@ import { MONSTERS } from '../data/monsters.js';
 import { ITEMS } from '../data/items.js';
 import { addItem, itemCount, removeItem } from '../stats.js';
 import { rewardExp, scaleExp, difficultyOf } from '../data/difficulty.js';
+import { expGain, battleCatchLv } from '../data/exp-slow.js';
 import { ensureCompanions, ensureStorage, growCompanion, noteSeen } from './party.js';
 import { growthSummary } from './growth.js';
 import { mineOf, RESULT_MAX_MS } from './battles.js';
@@ -446,10 +447,14 @@ export function finishMon(world, ctx) {
     exp += scaledRewardBonus(b).exp;
     const gx = scaleExp(c, Math.round(rewardExp(exp) * MON_EXP_RATE));
     lines.push('魔物たちをやっつけた！');
-    if (gx > 0) lines.push(`魔物たちは${gx}ポイントずつ経験値をかくとく！`);
+    // 第133回 G1: Lv100 から 上の 魔物は へる（data/exp-slow.js）。みんな 同じ 数なら まとめて、ちがえば 1体ずつ
+    const catchLv = battleCatchLv(b);
+    const got = spec.fighters.map((f) => expGain(f.real, gx, catchLv));
+    if (gx > 0 && new Set(got).size <= 1) lines.push(`魔物たちは${got[0] ?? gx}ポイントずつ経験値をかくとく！`);
+    else if (gx > 0) spec.fighters.forEach((f, i) => lines.push(`${f.real.name}は${got[i]}ポイントの経験値をかくとく！`));
     const rows = [], notes = [];
     for (const f of spec.fighters) {
-      const { ups } = growCompanion(f.real, gx, 0);
+      const { ups } = growCompanion(f.real, gx, 0, catchLv);
       const g = growthSummary(f.real.name, ups, [], f.real);
       rows.push(...g.lines);
       notes.push(...g.notes);

@@ -27,6 +27,8 @@ import { jobLevelCap } from './data/job-trials.js';
 import { jobBonus, hiddenBonus, GROW_STATS, trialPower, breakCount } from './job-bonus.js';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
 import { phantomCondsMet } from './data/phantom.js';
+// 第133回 G1: Lv100 から 上は もらう 経験値が へる（gainExp で かける）
+import { expGain } from './data/exp-slow.js';
 // 第114回 A1班: お気に入りの 職業ごとの セット（転職で 切りかえ・上の 技で 入れかえ）
 import { favSwitchJob, favLearned, favRecommend, favStatMod } from './favorites.js';
 import { skillStdPower } from './skill-sort.js';
@@ -589,9 +591,12 @@ export function catchUpExp(char, exp) {
 }
 
 // けいけんちを えて レベルアップ。 もどりち: レベルアップ情報の 配列
-export function gainExp(char, exp) {
+// 第133回 G1: opt.catchLv … その 戦いの 追いつきの レベル（data/exp-slow.js の battleCatchLv。戦い いがいは なし）
+//   Lv100 から 上は 倍率が かかる（expGain。画面の 数も expGain で 出す）。opt.raw … 倍率を かけない（テスト・sim で レベルを そろえる 時だけ）
+export function gainExp(char, exp, opt = {}) {
   const ups = [];
-  if (exp <= 0) return ups;
+  if (!(exp > 0)) return ups;
+  if (!opt.raw) exp = expGain(char, exp, opt.catchLv);
   // 第43回 A: 追いつき（追いついたら catchUp を 消す）
   exp = catchUpExp(char, exp);
   char.exp += exp;

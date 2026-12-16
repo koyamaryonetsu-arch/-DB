@@ -6,6 +6,7 @@
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
 import { offList } from '../cmd-off.js';
+import { expGain } from '../data/exp-slow.js';
 import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js';
 import { jobBattlesForLevel, JOBS } from '../data/jobs.js';
 import { NPC_SUPPORTS, GUESTS } from '../data/shops.js';
@@ -550,19 +551,22 @@ export function guestChar(world, id, heroLevel) {
 // たたかいに でた なかまだけが そだつ（酒場で まっている なかまは そだたない）
 // trainN: 職業の しゅぎょうに なった かず（てきが よわすぎると 0）
 // かえす もの: { ups, jups }（レベルと 職業レベルの 上がった ぶん。まとめの 文は world/growth.js）
-export function growCompanion(ch, exp, trainN = 0) {
-  const ups = gainExp(ch, exp);
+// catchLv … その 戦いの 追いつきの レベル（第133回 G1: Lv100 から 上の 経験値。data/exp-slow.js の battleCatchLv）
+export function growCompanion(ch, exp, trainN = 0, catchLv = 0) {
+  const ups = gainExp(ch, exp, { catchLv });
   const jups = !ch.species && trainN > 0 ? gainJobBattles(ch, trainN) : [];
   return { ups, jups };
 }
 
 // サポートで たたかった 家族キャラへの おれい
-export function creditSupportOwner(world, ownerId, exp, gold, helperName) {
+// catchLv … その 戦いの 追いつきの レベル（第133回 G1。data/exp-slow.js の battleCatchLv。おれいの 記録は 実際に 入った 経験値）
+export function creditSupportOwner(world, ownerId, exp, gold, helperName, catchLv = 0) {
   const c = world.data.characters[ownerId];
   if (!c) return;
-  const e = Math.floor(exp / 2);
+  const half = Math.floor(exp / 2);
+  const e = expGain(c, half, catchLv);
   const g = Math.floor(gold / 4);
-  const ups = gainExp(c, e);
+  const ups = gainExp(c, half, { catchLv });
   c.gold = Math.min(9999999, c.gold + g);
   c.supportLog = c.supportLog || [];
   const last = c.supportLog[c.supportLog.length - 1];

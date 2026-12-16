@@ -13,6 +13,7 @@ import { VEHICLES, cleanVehicles } from '../data/vehicles.js';
 import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js';
 import { STAR_TRADES, starTradesFor } from '../data/shops.js';
 import { prizeCatOf } from '../data/prizes-r50.js';
+import { expGain } from '../data/exp-slow.js';
 import {
   addItem, removeItem, itemCount, gainExp, gainJobBattles, expForLevel, MAX_LEVEL, newMonsterCompanion, catchUpLevel, computeStats,
 } from '../stats.js';
@@ -179,9 +180,11 @@ export function usePrizeItem(world, s, id, target, reply) {
       // 追いつき（3倍）は 本には かけない
       const keep = target.catchUp;
       delete target.catchUp;
+      // 第133回 G1: Lv100 から 上は その 人の レベルで へる（戦い いがい なので 追いつきは なし。data/exp-slow.js）
+      const got = expGain(target, exp);
       const ups = gainExp(target, exp);
       if (keep !== undefined && keep > (target.level || 1)) target.catchUp = keep;
-      const lines = [used, `${target.name}は${exp}ポイントの経験値をかくとく！`];
+      const lines = [used, `${target.name}は${got}ポイントの経験値をかくとく！`];
       if (ups.length) lines.push(`${target.name}はレベル${target.level}になった！`);
       return reply(true, lines.join('\n'));
     }
