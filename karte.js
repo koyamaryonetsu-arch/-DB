@@ -748,7 +748,8 @@
       const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); } else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); done(true); } };
       document.addEventListener('keydown', onKey, true);
       ov.addEventListener('click', (e) => { if (e.target.closest('.kt-ask-yes')) done(true); else if (e.target.closest('.kt-ask-no') || e.target === ov) done(false); });
-      const y = ov.querySelector('.kt-ask-yes'); if (inp) inp.focus(); else if (y) y.focus();
+      if (inp && o.value != null) inp.value = String(o.value);   // 入れておく文字（2026-12-16 劇場の共通パスワード）
+      const y = ov.querySelector('.kt-ask-yes'); if (inp) { inp.focus(); try { inp.select(); } catch (e) {} } else if (y) y.focus();
     });
   }
   function say(msg) { return ask(msg, { alertOnly: true, ok: 'OK' }); }

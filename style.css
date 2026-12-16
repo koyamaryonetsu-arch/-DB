@@ -3197,3 +3197,11 @@ body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !import
 .cat-memo { color: #92400e; display: inline-flex; flex-direction: column; line-height: 1.25; }
 .cat-memo-sub { font-size: 10px; font-weight: 700; color: #b45309; white-space: nowrap; }
 .cat-memo-tag { font-size: 11px; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 1px 6px; }
+/* 招待・ログインの状態・劇場の共通パスワード（2026-12-16） */
+.acct-inv { color: #b45309; font-weight: 700; }
+.acct-cpw { margin: 8px 0; padding: 8px 10px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; }
+.acct-cpw > .ms-note { display: block; margin: 2px 0 6px; }
+.acct-cpw-t td { padding: 4px 8px; }
+.acct-cpw-v code { font-size: 15px; font-weight: 700; letter-spacing: .04em; background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 1px 6px; user-select: all; }
+.setpw-l { display: block; margin: 8px 0; font-size: 13px; }
+.setpw-l input { display: block; width: 100%; margin-top: 4px; }

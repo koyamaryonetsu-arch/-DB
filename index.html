@@ -38,6 +38,22 @@
       <p class="login-switch">
         初めての方は<a href="#" id="toSignupLink">アカウント新規作成</a>（メール確認あり）
       </p>
+      <p class="login-switch"><a href="#" id="toSetpwLink">パスワードを決める・忘れた方はこちら</a></p>
+    </div>
+
+    <!-- パスワードを決める・忘れた方（本社・菱熱のアドレス。2026-12-16） -->
+    <div id="setpwPane" class="hidden">
+      <p class="login-subtitle">パスワードを決める・忘れた方</p>
+      <form id="setpwForm">
+        <label for="setpwEmail">メールアドレス</label>
+        <input type="email" id="setpwEmail" required autocomplete="email" placeholder="例: name@tohocinemas.co.jp">
+        <div id="setpwError" class="login-error hidden"></div>
+        <div id="setpwMsg" class="login-success hidden"></div>
+        <button type="submit" class="primary">パスワードを決めるメールを送る</button>
+        <p class="login-hint">※ 届いたメールのリンクを開いて、パスワードを決めてください（リンクは1時間有効）。</p>
+        <p class="login-hint">※ 劇場のアドレスは共通のパスワードです。菱熱工業にお問い合わせください。</p>
+      </form>
+      <p class="login-switch"><a href="#" id="setpwToLogin">ログイン画面へ</a></p>
     </div>
 
     <!-- 新規作成フォーム（許可ドメイン限定） -->
