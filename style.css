@@ -2665,6 +2665,7 @@ tr.row-blue td.col-edit   { box-shadow: inset 6px 0 0 #2563eb; }
 .late-days.w { color: #6d28d9; }
 .adj { font-size: 11px; font-weight: 700; color: #7c3aed; background: #f3e8ff; border-radius: 4px; padding: 1px 6px; }
 .status-調査日調整中 { background: #f3e8ff; color: #6b21a8; }
+.status-調査日確定 { background: #ecfeff; color: #155e75; }
 /* 見積り中: 内容の文字だけ赤く点滅 */
 td.quote-blink { color: #dc2626; animation: quoteBlink 1.4s ease-in-out infinite; }
 @keyframes quoteBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
