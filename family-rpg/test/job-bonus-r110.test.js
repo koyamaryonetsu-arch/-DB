@@ -102,7 +102,7 @@ test('マスター前の 分は その 職業の 時だけ・マスター後は 
   const h = (cur) => jobBonus(char(cur, 80, { hero: JOB_TOP_LEVEL })).raw;
   for (const [k, v] of Object.entries(h('hero'))) assert.ok(Math.abs(h('warrior')[k] - Math.min(v * masterRate('hero'), tierCapOf(k, 2))) < 1e-9, k);
   // 勇者の 先の 職業（ロトの勇者）の 時は 100%（格ごとの 上限まで）
-  for (const [k, v] of Object.entries(h('hero'))) assert.ok(Math.abs(h('loto_hero')[k] - Math.min(v, tierCapOf(k, 2))) < 1e-9, k);
+  for (const [k, v] of Object.entries(h('hero'))) assert.ok(Math.abs(h('loto_hero')[k] - v) < 1e-9, k);
   assert.ok(sum(h('warrior')) > sum(jobBonus(char('warrior', 80, { hero: JOB_MAX_LEVEL })).raw));
   // ちがう 職業の プレビュー（cur を わたす）は その 職業に ついた 時と 同じ
   const p = char('warrior', 50, { [src]: JOB_MAX_LEVEL - 1, [up]: 5 });

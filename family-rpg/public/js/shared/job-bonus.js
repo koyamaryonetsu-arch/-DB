@@ -72,10 +72,17 @@ export function masterRate(id, tr = 0) {
   return round6(Math.min(1, TIER_RATE[tierOf(id)] + TRIAL_RATE_UP * Math.max(0, tr || 0)));
 }
 // 今の 職業 cur の 時に、マスターした 職業 id が 効く 率
-//   その 職業 … 100% / cur に なる ために 極めた 職業（転職の 条件を さかのぼった 職業。jobs.js の jobAncestry）… 100% /
+//   その 職業 … 100% / cur に なる ために 極めた 職業（転職の 条件を さかのぼった 職業。jobs.js の jobAncestry）… 100%（格の 上限の 外）/
 //   ほかは masterRate（格の 率 ＋ 職業突破）。バランスの ため（G2 実装メモ: 物語の ボスの 物さしが 弱く ならない ように）
+//   道に「ほかの超級職を N つ」が 条件の 職業（reqSuper。ロトの勇者 など）が ある 時は、超級職 ぜんぶを 道の 職業に 数える
+const superWay = new Map();
+function wantsSupers(cur) {
+  if (!superWay.has(cur)) superWay.set(cur, [...jobAncestry(cur)].some((j) => JOBS[j]?.reqSuper));
+  return superWay.get(cur);
+}
 export function rateIn(id, cur, tr = 0) {
   if (id === cur || (JOBS[cur] && jobAncestry(cur).has(id))) return 1;
+  if (JOBS[cur] && tierOf(id) === 2 && wantsSupers(cur)) return 1;
   return masterRate(id, tr);
 }
 // その 職業の 先の 職業（その 職業を 極めて なる 職業）が あるか
@@ -298,7 +305,7 @@ export function bonusActive(src, srcLv, cur) {
 const zero = () => ({});
 // 今 効いて いる ボーナス（char … { job, jobs }。cur … 今の 職業 ＝ ちがう 職業の プレビューにも 使う）
 //   { total: {key: 値（全体の 上限まで）}, raw: {key: 全体の 上限の 前（格ごとの 上限は かけた 後）},
-//     own: {key: 今の 職業の 分（100%）}, tiers: [格ごと { sum: {key: 率を かけた 合計}, cap: {key: 格の 上限}, used: {key: 上限まで}, jobs: [職業] }] }
+//     own: {key: 今の 職業と 道の 職業（そこに なるまでに 極めた 職業）の 分（100%）}, tiers: [格ごと { sum: {key: 率を かけた 合計}, cap: {key: 格の 上限}, used: {key: 上限まで}, jobs: [職業] }] }
 //   第133回 G2: ほかの 職業（マスターした 物）は 率（rateIn）を かけて、格ごとに 上限（tierCapOf）
 const bonusCache = new Map();
 export function jobBonus(char, cur = char?.job) {
@@ -313,7 +320,8 @@ export function jobBonus(char, cur = char?.job) {
   for (const [jid, info] of Object.entries(jobs)) {
     const lv = Math.min(JOB_TOP_LEVEL, Math.floor(info?.lv || 1));
     if (lv < 2 || !bonusActive(jid, lv, cur)) continue;
-    const mine = jid === cur;
+    // 今の 職業と、そこに なるまでに 極めた 職業（道の 職業）は own（100%・格の 上限の 外）
+    const mine = jid === cur || jobAncestry(cur).has(jid);
     const rate = rateIn(jid, cur, breakCount(jid, info));
     const dst = mine ? own : tb[tierOf(jid)].sum;
     if (!mine) tb[tierOf(jid)].jobs.push(jid);

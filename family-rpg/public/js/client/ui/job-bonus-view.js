@@ -59,7 +59,7 @@ function tierRows(box, b, name, c, cur) {
   let n = 0;
   const ownKeys = ORDER.filter((k) => b.own?.[k]);
   if (ownKeys.length) {
-    det.append(el('div', { class: 'jbv-th', text: `${name}の分（100%）` }));
+    det.append(el('div', { class: 'jbv-th', text: `${name}と、${name}になるまでに極めた職業（100%）` }));
     for (const k of ownKeys) det.append(el('div', { class: 'jbv-row' }, el('span', { text: bonusName(k) }), el('span', { class: 'v', text: fmtBonus(k, b.own[k]) })));
     n++;
   }

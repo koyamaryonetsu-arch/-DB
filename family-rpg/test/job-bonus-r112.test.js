@@ -223,7 +223,7 @@ test('画面: メニューの「強さ」は 今の ボーナスの 合計（第
   assert.ok(all.includes(`力+${Math.round(t.str * 1000) / 10}%`), all);
   // 格ごと（「基本職から」「超級職から」と 上限）
   const det = box.kids.at(-1).textContent;
-  assert.ok(det.includes('戦士の分（100%）') && det.includes('基本職から（1つ・30%）') && det.includes('超級職から（1つ・70%）'), det);
+  assert.ok(det.includes('戦士と、戦士になるまでに極めた職業（100%）') && det.includes('基本職から（1つ・30%）') && det.includes('超級職から（1つ・70%）'), det);
   assert.ok(/（上限は?\+\d+(\.\d)?%）/.test(det), det);
   // 上限に とどいた 物は「（上限）」
   const big = char('mage', 120);

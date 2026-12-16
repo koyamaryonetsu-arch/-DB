@@ -70,13 +70,16 @@ test('率: ほかの 職業の 時は 率を かける・その 職業の 時は
   assert.equal(rateNote('hero'), '超級職は70%');
 });
 
-test('率: 今の 職業に なる ために 極めた 職業（転職の 条件を さかのぼった 職業）は 100%（格ごとの 上限は ある）', () => {
+test('率: 今の 職業に なる ために 極めた 職業（転職の 条件を さかのぼった 職業）は 100%・格の 上限の 外', () => {
   // 勇者の 道: 戦士・武闘家・バトルマスター など（jobs.js の jobAncestry）。物語の ボスの 物さし（tools/sim-jobs.mjs の jobChar）と 同じ
   const c = char('hero', 100, { hero: 10, warrior: 10, battlemaster: 10, railman: 10, pirate: 10 });
   const r = jobBonus(c);
-  assert.ok(near(r.tiers[0].sum.str, 0.01), '戦士 100%（鉄道員は 力が ない）');
-  assert.ok(near(r.tiers[0].sum.def, 0.01 + 0.01 * 0.3), '戦士 100%・鉄道員 30%');
-  assert.ok(near(r.tiers[1].sum.str, masterBonus('battlemaster').str + masterBonus('pirate').str * 0.5), 'バトルマスター 100%・海賊 50%');
+  const own = (k) => ['hero', 'warrior', 'battlemaster'].reduce((a, j) => a + (masterBonus(j)[k] || 0), 0);
+  for (const k of ['str', 'hp', 'crit']) assert.ok(near(r.own[k] || 0, own(k)), k);
+  assert.deepEqual(r.tiers[0].jobs, ['railman']);
+  assert.deepEqual(r.tiers[1].jobs, ['pirate']);
+  assert.ok(near(r.tiers[0].sum.def, 0.01 * 0.3), '鉄道員 30%');
+  assert.ok(near(r.tiers[1].sum.str, masterBonus('pirate').str * 0.5), '海賊 50%');
   // 魔法使いの 時は 戦士も バトルマスターも ふつうの 率
   const m = jobBonus(c, 'mage');
   assert.ok(near(m.tiers[1].sum.str, (masterBonus('battlemaster').str + masterBonus('pirate').str) * 0.5));
@@ -84,6 +87,10 @@ test('率: 今の 職業に なる ために 極めた 職業（転職の 条件
   assert.equal(rateIn('warrior', 'mage'), 0.3);
   assert.equal(rateIn('hero', 'loto_hero'), 1);
   assert.equal(rateIn('hero', 'daikenja', 2), 0.9);
+  // 「ほかの超級職を N つ」が 条件の 道（ロトの勇者 など）は 超級職 ぜんぶ 100%（ただし 格の 上限は ある）
+  assert.equal(rateIn('god_hand', 'loto_hero'), 1);
+  const l = jobBonus(char('loto_hero', 150, { god_hand: 25, dragon_knight: 25, sword_master: 25 }));
+  assert.ok(near(l.tiers[2].used.str, Math.min(l.tiers[2].sum.str, tierCapOf('str', 2))) && l.tiers[2].sum.str > tierCapOf('str', 2));
 });
 
 // ───── 2. 格ごとの 上限 ─────
@@ -127,7 +134,9 @@ test('上限: 格ごとに べつべつ・合わせて 全体の 上限（STAT_C
   const h = char('hero', 180, { hero: [JOB_TOP_LEVEL, 3] });
   for (const j of ALL_JOBS.filter((x) => tierOf(x) === 0)) h.jobs[j] = { lv: JOB_MAX_LEVEL, b: 999 };
   const hb = jobBonus(h);
-  assert.ok(near(hb.own.str, masterBonus('hero', JOB_TOP_LEVEL).str));
+  // 勇者に なるまでに 極めた 基本職（戦士・武闘家 など）も own
+  assert.ok(near(hb.own.str, masterBonus('hero', JOB_TOP_LEVEL).str + masterBonus('warrior').str + masterBonus('monk').str));
+  assert.ok(!hb.tiers[0].jobs.includes('warrior') && hb.tiers[0].jobs.includes('railman'));
   assert.ok(near(hb.raw.str, hb.own.str + hb.tiers[0].used.str));
 });
 
@@ -237,9 +246,9 @@ test('画面: 転職の 画面（神殿）に 格ごとの 合計と 上限・�
   const c = char('mage', 120, { warrior: 10, railman: 10, pirate: 10, hero: [20, 2] });
   const t = withDom(() => textOf(bonusBox(c, 'hero')));
   assert.ok(t.includes('格ごとの合計と上限'), t);
-  assert.ok(t.includes('勇者の分（100%）'), t);
-  assert.ok(t.includes('基本職から（2つ・30〜100%）') && t.includes('上級職から（1つ・50%）'), t);
-  assert.ok(/力\+1%（上限は\+6%）/.test(t), t);
+  assert.ok(t.includes('勇者と、勇者になるまでに極めた職業（100%）'), t);
+  assert.ok(t.includes('基本職から（1つ・30%）') && t.includes('上級職から（1つ・50%）'), t);
+  assert.ok(/身の守り\+0\.3%（上限は\+6%）/.test(t), t);
   assert.ok(t.includes('勇者になるために極めた職業は100%'), t);
   assert.ok(t.includes('職業突破　突破2：技の強さ+20%・いつも効く率90%'), t);
   assert.ok(t.includes('三の試練を越えたら　突破3：技の強さ+30%・いつも効く率100%'), t);
