@@ -11,6 +11,7 @@ import {
 } from '../data/job-trials.js';
 import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js';
 import { jobLabel } from '../job-label.js';
+import { breakText, breakCount } from '../job-bonus.js';
 import { startFixedBattle, battleSessions } from './battles.js';
 import { partyOf } from './party.js';
 import { setupTrialPhantom } from '../battle-trial.js';
@@ -41,6 +42,7 @@ export async function keeperTalk(run) {
       say('わしは試練の番人。\n超級職より上の者に、職業の試練をさずけておる。'),
       say(`試練を越えると、職業レベルを${JOB_MAX_LEVEL}より上に上げられる。\n${TRIALS.map((T) => `${T.name}でLv${T.cap}`).join('、')}までじゃ。`),
       say('ただし、新しい技は覚えぬ。\nレベルが上がるたびに、その職業の得意な強さが\n少しずつのびるだけじゃ。'),
+      say('それに、試練を越えるたびに職業突破じゃ。\nその職業の技が強くなり、ほかの職業の時も\nボーナスがよく効くようになるぞ。'),
     );
     c.flags.trial_seen = true;
   }
@@ -54,6 +56,8 @@ export async function keeperTalk(run) {
   if (st.all) {
     const t = titleFor(id, st.lv, c);
     steps.push(say(`${J}の試練は、全てこえたな。\n${t ? `「${t}」の名に、はじぬように。` : 'あとは、レベルを上げるだけじゃ。'}`));
+    // 第133回 G2: 職業突破の 恩恵
+    steps.push(say(`今の職業突破は、\n${breakText(id, breakCount(id, c.jobs?.[id]))}`));
     if (st.lv < st.cap) steps.push(say(`今はLv${st.lv}。Lv${st.cap}まで上げられるぞ。`));
     return run.runSteps(steps);
   }
@@ -77,6 +81,8 @@ export async function keeperTalk(run) {
     say(`${c.name}よ。${trialName(id, T.n, c)}を受けるか？`),
     say(`試練は、${masterName(id, c)}のまぼろしとの戦い。\nまぼろしは、${J}の技を使ってくるぞ。\n勝てば、${J}の職業レベルの上限がLv${T.cap}になる。`),
     say('上限を超えたぶんは技を覚えぬが、\nレベルが上がるたびに、職業レベルのボーナスが増えるぞ。'),
+    // 第133回 G2: 職業突破の 恩恵（今 → 越えたら）
+    say(`それに、越えると職業突破じゃ。\n${breakText(id, T.n)}${T.n > 1 ? `\n（今は${breakText(id, T.n - 1)}）` : ''}`),
     say(`${masterName(id, c)}は、よくこう言っておった。\n「${trialWords(id, c)}」`),
     say(`強さは、Lv${T.lv}くらいの者と同じくらいじゃ。\n負けても、お金はへらぬ。${fam ? '\nそばにいる家族も、一緒に戦えるぞ。' : ''}`),
     ['choice', '師匠のまぼろしと戦う？', ['戦う', 'やめる'], [
@@ -128,6 +134,8 @@ export async function trialBattle(run, id, n) {
     w.markDirty();
     const lines = [['sfx', 'win'], note(`${c.name}は、${trialName(id, n, c)}を越えた！`)];
     if (r) lines.push(note(`${jobLabel(id, c)}の職業レベルの上限が、Lv${r.cap}になった！`));
+    // 第133回 G2: 職業突破の 恩恵（技の 強さ・いつも 効く 率）
+    if (r) lines.push(note(`${jobLabel(id, c)}の職業突破！\n${breakText(id, r.trial.n)}\n（${jobLabel(id, c)}の技は、どの職業で使っても強い）`));
     // 第88回 G4班: 一の試練の ごほうび（works.js の trialGift）
     lines.push(...trialGiftSteps(c, TRIAL_KEEPER));
     lines.push(say(`見事じゃ。${masterName(id, c)}も、\nきっと、喜んでおるじゃろう。`));

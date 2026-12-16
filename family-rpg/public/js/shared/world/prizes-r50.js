@@ -20,6 +20,7 @@ import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afte
 import { jobLabel } from '../job-label.js';
 // 第112回 B班: 職業Lv で ふえた ボーナスの 文（修行の書）
 import { jobUpBonus } from './growth.js';
+import { breakCount } from '../job-bonus.js';
 
 // ───────────── NEW の しるし ─────────────
 const SEEN_MAX = 400;
@@ -161,7 +162,7 @@ export function usePrizeItem(world, s, id, target, reply) {
         const to = ups[ups.length - 1].lv;
         lines.push(`${jn}のレベルが${to}になった！`);
         // 第112回 B班: ふえた ボーナス・マスター
-        const bb = jobUpBonus(target.job, ups[0].lv - 1, to, jn);
+        const bb = jobUpBonus(target.job, ups[0].lv - 1, to, jn, breakCount(target.job, target.jobs?.[target.job]));
         if (bb.line) lines.push(bb.line);
         if (ups.some((u) => u.lv === JOB_MAX_LEVEL)) lines.push(`★ ${target.name}は${jn}をマスターした！${bb.master ? `\n${bb.master}` : ''}`);
       }

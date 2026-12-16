@@ -7,7 +7,7 @@ import { newCharacter, computeStats, mpCost, fullHeal } from '../public/js/share
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobAncestry, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import {
-  growthOf, jobGrants, grantAt, bonusActive, jobBonus, hiddenBonus, nextGrant, HIDDEN, HIDDEN_KEYS, GROW_STATS, STAT_CAP, STAT_STEP, capOf, SPELL_CRIT_MULT,
+  growthOf, jobGrants, grantAt, bonusActive, jobBonus, hiddenBonus, nextGrant, HIDDEN, HIDDEN_KEYS, GROW_STATS, STAT_CAP, STAT_STEP, capOf, SPELL_CRIT_MULT, masterShare, masterRate, tierCapOf,
 } from '../public/js/shared/job-bonus.js';
 import { makeRng } from '../public/js/shared/rng.js';
 
@@ -85,29 +85,30 @@ test('マスター前の 分は その 職業の 時だけ・マスター後は 
   assert.ok(sum(nine(src)) > 0, 'その 職業の 時は 効く');
   for (const cur of [up, other, same, sup]) assert.deepEqual(nine(cur), {}, `${src} Lv9 → ${cur} には 効かない`);
   assert.ok(bonusActive(src, 9, src) && !bonusActive(src, 9, up) && !bonusActive(src, 9, same));
-  // マスター（Lv10）: どの 職業でも 同じ 分が いつも 効く
+  // マスター（Lv10）: どの 職業でも いつも 効く（第133回 G2: ほかの 職業の 時は 格の 率。基本職 30%）
   const ten = (cur) => jobBonus(char(cur, 50, { [src]: JOB_MAX_LEVEL })).raw;
   const all = ten(src);
   assert.ok(sum(all) > sum(nine(src)) - 1e-9);
-  for (const cur of [up, other, same, sup, 'loto_hero']) assert.deepEqual(ten(cur), all, `${src} マスター → ${cur}`);
+  for (const cur of [up, other, same, sup, 'loto_hero']) assert.deepEqual(ten(cur), masterShare(src), `${src} マスター → ${cur}`);
   assert.ok(bonusActive(src, 10, other) && bonusActive(src, 25, sup));
   // マスターした 分は、もらった ぜんぶ（Lv2〜10）
   const want = {};
   for (const g of jobGrants(src)) for (const k of g.keys) want[k] = Math.round(((want[k] || 0) + (HIDDEN[k]?.step ?? STAT_STEP)) * 1e6) / 1e6;
   assert.deepEqual(all, want);
-  // 試練の Lv11〜 の 分も マスターの 後 なので どの 職業でも
+  // 試練の Lv11〜 の 分も マスターの 後 なので どの 職業でも（ほかの 職業の 時は 率と 格ごとの 上限）
   const h = (cur) => jobBonus(char(cur, 80, { hero: JOB_TOP_LEVEL })).raw;
-  assert.deepEqual(h('warrior'), h('hero'));
+  for (const [k, v] of Object.entries(h('hero'))) assert.ok(Math.abs(h('warrior')[k] - Math.min(v * masterRate('hero'), tierCapOf(k, 2))) < 1e-9, k);
   assert.ok(sum(h('warrior')) > sum(jobBonus(char('warrior', 80, { hero: JOB_MAX_LEVEL })).raw));
   // ちがう 職業の プレビュー（cur を わたす）は その 職業に ついた 時と 同じ
   const p = char('warrior', 50, { [src]: JOB_MAX_LEVEL - 1, [up]: 5 });
   assert.deepEqual(jobBonus(p, src), jobBonus({ ...p, job: src }));
   assert.deepEqual(jobBonus(p, up).raw, jobBonus(char(up, 50, { [up]: 5 })).raw);
-  // マスター前の 2つの 職業は まざらない・マスターした 物は たし算
+  // マスター前の 2つの 職業は まざらない・マスターした 物は たし算（ほかの 職業の 分は 率を かける）
   const m2 = char(up, 50, { [src]: JOB_MAX_LEVEL, [up]: 5 });
   const both = jobBonus(m2).raw;
   const mine = jobBonus(char(up, 50, { [up]: 5 })).raw;
-  for (const k of new Set([...Object.keys(all), ...Object.keys(mine)])) assert.ok(Math.abs((both[k] || 0) - (all[k] || 0) - (mine[k] || 0)) < 1e-9, k);
+  const share = masterShare(src);
+  for (const k of new Set([...Object.keys(share), ...Object.keys(mine)])) assert.ok(Math.abs((both[k] || 0) - (share[k] || 0) - (mine[k] || 0)) < 1e-9, k);
 });
 
 test('前の しくみ（JOB_BOOST・perLv・試練の 足し算）は もう 効かない', () => {

@@ -8,10 +8,15 @@
 //   マスターした 職業（職業Lv が JOB_MAX_LEVEL いじょう）… もらった 分 ぜんぶ（試練の Lv11〜 も）が、どの 職業の 時も いつも 効く
 // ・1つの 値ごとの 上限（STAT_CAP・HIDDEN の cap）。
 // ・セーブの 形は かえない（char.jobs の lv から 計算）
+// 第133回 G2: マスターボーナスの 率と 職業突破（docs/plan-r133-growth.md の 2・3）
+//   ・その 職業に ついて いる 時は 100%。ほかの 職業の 時（マスターした 分）は 職業の 格で 率（TIER_RATE）
+//   ・ほかの 職業から 来る 分は 格ごとに 合わせて、1つの 値ごとに「全体の 上限 × 割合（TIER_CAP）」まで
+//   ・職業突破（試練を こえた 数 tr）: 1回 ごとに 率 +10%（100% まで）。技の 強さは stats.js の jobPower（trialPower）
+//   ・セーブの 形は かえない（char.jobs の lv・tr から 計算）
 // ・見えない 値が 戦いで 効く 所: shared/battle.js（allyFromCharacter の jb・calcPhys・magicHit・heal・tryStatus・damage・
 //   speedMult・行動の おわりの MP回復・revive）と stats.js の mpCost（呪文・特技の 消費MP）
-import { JOBS, JOB_TOP_LEVEL, JOB_MAX_LEVEL } from './data/jobs.js';
-import { jobTopCap } from './data/job-trials.js';
+import { JOBS, JOB_TOP_LEVEL, JOB_MAX_LEVEL, TIER_NAMES } from './data/jobs.js';
+import { jobTopCap, trialsCleared } from './data/job-trials.js';
 import { ABILITIES } from './data/abilities.js';
 
 // ふつうの 強さ（1だん ＝ 倍率 +1%）
@@ -42,6 +47,48 @@ export const HIDDEN = {
 export const HIDDEN_KEYS = Object.keys(HIDDEN);
 // 呪文の 会心（魔力の暴走）の ダメージの 倍率
 export const SPELL_CRIT_MULT = 1.5;
+
+// ───── 第133回 G2: 格ごとの 率・上限・職業突破 ─────
+// 格（JOBS[id].tier。0 基本職 / 1 上級職 / 2 超級職 / 3 伝説の職業 / 4 幻の職業）
+// ほかの 職業の 時に マスターした 分が 効く 率
+export const TIER_RATE = [0.3, 0.5, 0.7, 0.85, 1];
+// ほかの 職業から 来る 分の、格ごとの 上限（1つの 値ごと。全体の 上限 capOf × この 割合）
+export const TIER_CAP = [0.2, 0.35, 0.6, 0.8, 1];
+// 職業突破（試練を こえた 数）1回で ふえる 率・技の 強さ
+export const TRIAL_RATE_UP = 0.1;
+export const TRIAL_POWER_UP = 0.1;
+export const TIER_COUNT = TIER_RATE.length;
+
+// 職業の 格（0〜4）
+export function tierOf(id) {
+  return Math.max(0, Math.min(TIER_COUNT - 1, Math.floor(JOBS[id]?.tier || 0)));
+}
+// 職業突破の 数（info … char.jobs[職業]。試練の ない 職業は 0）
+export function breakCount(id, info) {
+  return trialsCleared(id, info);
+}
+// ほかの 職業の 時に 効く 率（tr … 職業突破の 数）
+export function masterRate(id, tr = 0) {
+  return round6(Math.min(1, TIER_RATE[tierOf(id)] + TRIAL_RATE_UP * Math.max(0, tr || 0)));
+}
+// 格ごとの 上限（1つの 値）
+export function tierCapOf(k, tier) {
+  return round6(capOf(k) * TIER_CAP[Math.max(0, Math.min(TIER_COUNT - 1, tier))]);
+}
+// 職業突破の 技の 強さ（倍率。突破1 → 1.1）
+export function trialPower(tr = 0) {
+  return 1 + TRIAL_POWER_UP * Math.max(0, tr || 0);
+}
+const pct = (v) => Math.round(v * 1000) / 10;
+// 職業突破の 文（「突破2：技の強さ+20%・いつも効く率90%」。0 回は ''）
+export function breakText(id, tr) {
+  if (!(tr > 0)) return '';
+  return `突破${tr}：技の強さ+${pct(trialPower(tr) - 1)}%・いつも効く率${pct(masterRate(id, tr))}%`;
+}
+// 率の 文（「基本職は30%」）
+export function rateNote(id, tr = 0) {
+  return `${TIER_NAMES[tierOf(id)]}は${pct(masterRate(id, tr))}%`;
+}
 
 // 値の 名前・1だん・上限
 export function bonusName(k) {
@@ -220,6 +267,12 @@ export function masterBonus(id, lv = JOB_MAX_LEVEL) {
   return grantSum(id, 1, Math.min(JOB_TOP_LEVEL, Math.max(JOB_MAX_LEVEL, Math.floor(lv))));
 }
 
+// 第133回 G2: マスターした 職業が ほかの 職業の 時に くれる 分（masterBonus × 率。格ごとの 上限の 前）
+export function masterShare(id, lv = JOB_MAX_LEVEL, tr = 0) {
+  const r = masterRate(id, tr);
+  return Object.fromEntries(Object.entries(masterBonus(id, lv)).map(([k, v]) => [k, round6(v * r)]));
+}
+
 // ボーナスが 効くか（src … もらった 職業 / srcLv … その 職業の 今の レベル / cur … 今の 職業）
 //   マスター（JOB_MAX_LEVEL いじょう）なら いつも。まだ なら その 職業に ついて いる 時 だけ
 export function bonusActive(src, srcLv, cur) {
@@ -229,30 +282,44 @@ export function bonusActive(src, srcLv, cur) {
 
 const zero = () => ({});
 // 今 効いて いる ボーナス（char … { job, jobs }。cur … 今の 職業 ＝ ちがう 職業の プレビューにも 使う）
-//   { total: {key: 値（上限まで）}, raw: {key: 上限の 前} }
+//   { total: {key: 値（全体の 上限まで）}, raw: {key: 全体の 上限の 前（格ごとの 上限は かけた 後）},
+//     own: {key: 今の 職業の 分（100%）}, tiers: [格ごと { sum: {key: 率を かけた 合計}, cap: {key: 格の 上限}, used: {key: 上限まで}, jobs: [職業] }] }
+//   第133回 G2: ほかの 職業（マスターした 物）は 格の 率（masterRate）を かけて、格ごとに 上限（tierCapOf）
 const bonusCache = new Map();
 export function jobBonus(char, cur = char?.job) {
   const jobs = char?.jobs || {};
-  if (!JOBS[cur]) return { total: zero(), raw: zero() };
+  const tiers = () => Array.from({ length: TIER_COUNT }, () => ({ sum: {}, cap: {}, used: {}, jobs: [] }));
+  if (!JOBS[cur]) return { total: zero(), raw: zero(), own: zero(), tiers: tiers() };
   let sig = cur;
-  for (const [jid, info] of Object.entries(jobs)) if ((info?.lv || 1) > 1) sig += `|${jid}:${info.lv}`;
+  for (const [jid, info] of Object.entries(jobs)) if ((info?.lv || 1) > 1) sig += `|${jid}:${info.lv}:${info.tr || 0}`;
   const hit = bonusCache.get(sig);
   if (hit) return hit;
-  const raw = {};
+  const own = {}, tb = tiers();
   for (const [jid, info] of Object.entries(jobs)) {
     const lv = Math.min(JOB_TOP_LEVEL, Math.floor(info?.lv || 1));
     if (lv < 2 || !bonusActive(jid, lv, cur)) continue;
+    const mine = jid === cur;
+    const rate = mine ? 1 : masterRate(jid, breakCount(jid, info));
+    const dst = mine ? own : tb[tierOf(jid)].sum;
+    if (!mine) tb[tierOf(jid)].jobs.push(jid);
     for (const g of jobGrants(jid)) {
       if (g.lv > lv) break;
-      for (const k of g.keys) raw[k] = (raw[k] || 0) + stepOf(k);
+      for (const k of g.keys) dst[k] = (dst[k] || 0) + stepOf(k) * rate;
     }
   }
+  const raw = {};
+  for (const k of Object.keys(own)) raw[k] = own[k] = round6(own[k]);
+  tb.forEach((t, tier) => {
+    for (const k of Object.keys(t.sum)) {
+      t.sum[k] = round6(t.sum[k]);
+      t.cap[k] = tierCapOf(k, tier);
+      t.used[k] = Math.min(t.sum[k], t.cap[k]);
+      raw[k] = round6((raw[k] || 0) + t.used[k]);
+    }
+  });
   const total = {};
-  for (const k of Object.keys(raw)) {
-    raw[k] = round6(raw[k]);
-    total[k] = Math.min(capOf(k), raw[k]);
-  }
-  const out = { total, raw };
+  for (const k of Object.keys(raw)) total[k] = Math.min(capOf(k), raw[k]);
+  const out = { total, raw, own, tiers: tb };
   if (bonusCache.size > 4000) bonusCache.clear();
   bonusCache.set(sig, out);
   return out;

@@ -24,7 +24,7 @@ import { tierMp } from './skill-tier.js';
 // 第38回 B: 超級職からの 職業レベルの 上限（職業の試練）と Lv11〜 の 強さ
 import { jobLevelCap } from './data/job-trials.js';
 // 第110回 P班: 職業レベルの ボーナス（技を 覚えない レベルアップで のびる 物に +1%。第112回: マスター前は その 職業の 時だけ・マスター後は いつでも。job-bonus.js）
-import { jobBonus, hiddenBonus, GROW_STATS } from './job-bonus.js';
+import { jobBonus, hiddenBonus, GROW_STATS, trialPower, breakCount } from './job-bonus.js';
 // 第51回 F: 幻の職業の やりこみの 条件（data/phantom.js）
 import { phantomCondsMet } from './data/phantom.js';
 // 第114回 A1班: お気に入りの 職業ごとの セット（転職で 切りかえ・上の 技で 入れかえ）
@@ -79,10 +79,12 @@ export const JOB_POWER = 0.04;
 
 // その 技の 職業の レベルで 上がる 威力（マスターで +36%）
 // 上位の 技（data/skill-ups.js。超かめはめ波 など）は、もとの 技の 職業レベルの 威力も うけつぐ（大きい ほう）
+// 第133回 G2: 職業突破（試練を こえた 数）で その 職業の 技の 強さが 突破1 +10%・突破2 +20%・突破3 +30%（かけ算。どの 職業で 使っても）
 export function jobPower(char, abilityId, depth = 0) {
   const a = ABILITIES[abilityId];
-  // 第38回 B: Lv11〜（職業の試練）では 威力は ふえない（Lv10 で 止まる）
-  const own = !a?.job || !JOBS[a.job] || !char?.jobs ? 1 : 1 + JOB_POWER * (Math.min(JOB_MAX_LEVEL, jobLevel(char, a.job)) - 1);
+  // 第38回 B: Lv11〜（職業の試練）では 職業レベルの 威力は ふえない（Lv10 で 止まる）
+  const own = !a?.job || !JOBS[a.job] || !char?.jobs ? 1
+    : (1 + JOB_POWER * (Math.min(JOB_MAX_LEVEL, jobLevel(char, a.job)) - 1)) * trialPower(breakCount(a.job, char.jobs[a.job]));
   const base = SKILL_UPS[abilityId];
   return base && depth < 8 ? Math.max(own, jobPower(char, base, depth + 1)) : own;
 }

@@ -7,7 +7,7 @@
 //     「ボーナス：力+1%・会心の出やすさ+0.5%（戦士の時）」
 //     マスターした 時は ★の 知らせに「これからは、どの職業でも 力+5%・…」
 import { JOB_MAX_LEVEL } from '../data/jobs.js';
-import { grantSum, masterBonus, fmtBonusList } from '../job-bonus.js';
+import { grantSum, masterShare, masterRate, rateNote, breakCount, fmtBonusList } from '../job-bonus.js';
 // 第38回 B: Lv15・Lv20（第65回: Lv25 も）の しょうごう・上限に なった ときの 試練の 知らせ（data/job-trials.js）
 import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js';
 import { ABILITIES } from '../data/abilities.js';
@@ -25,18 +25,22 @@ export function learnName(id, who = null) {
   return a.kind === 'combo' ? `掛け合わせ技「${a.name}」` : a.name;
 }
 
-// 職業Lv from → to で ふえた ボーナスの 文（jn … 職業の 名前）
+// 職業Lv from → to で ふえた ボーナスの 文（jn … 職業の 名前 / tr … 職業突破の 数）
 //   { line: 'ボーナス：…（戦士の時）' か null, master: 'これからは、どの職業でも…' か null }
 //   マスター前の 分は その 職業の 時 だけ・マスター（Lv10）した 時は いつでも 効く 合計・マスターの 後（試練の Lv11〜）は どの 職業でも
-export function jobUpBonus(job, from, to, jn = job) {
+//   第133回 G2: ほかの 職業の 時は 格の 率（基本職 30% …）。マスターの 知らせは 率を かけた 数と「（基本職は30%）」
+//     Lv11〜 の 行は 100% の 数と「（勇者の時。ほかの職業の時は70%）」（率が 100% なら「（どの職業でも）」）
+export function jobUpBonus(job, from, to, jn = job, tr = 0) {
   if (to <= from) return { line: null, master: null };
   if (from < JOB_MAX_LEVEL && to >= JOB_MAX_LEVEL) {
-    const t = fmtBonusList(masterBonus(job, to));
-    return { line: null, master: t ? `これからは、どの職業でも\n${t}` : null };
+    const t = fmtBonusList(masterShare(job, to, tr));
+    return { line: null, master: t ? `これからは、どの職業でも\n${t}（${rateNote(job, tr)}）` : null };
   }
   const t = fmtBonusList(grantSum(job, from, to));
   if (!t) return { line: null, master: null };
-  return { line: `ボーナス：${t}（${to > JOB_MAX_LEVEL ? 'どの職業でも' : `${jn}の時`}）`, master: null };
+  const r = masterRate(job, tr);
+  const where = to <= JOB_MAX_LEVEL ? `${jn}の時` : r >= 1 ? 'どの職業でも' : `${jn}の時。ほかの職業の時は${Math.round(r * 100)}%`;
+  return { line: `ボーナス：${t}（${where}）`, master: null };
 }
 
 // name … 名前、ups … gainExp の 結果（1レベルごと）、jups … gainJobBattles の 結果（1職業レベルごと）、who … その キャラ（技・職業の 名前に 使う。job-label.js）
@@ -66,7 +70,7 @@ export function growthSummary(name, ups = [], jups = [], who = null, opt = {}) {
   // 第112回 B班: ふえた ボーナス（職業ごと）
   const masterText = {};
   for (const [job, r] of byJob) {
-    const bb = jobUpBonus(job, r.from, r.to, jn(job));
+    const bb = jobUpBonus(job, r.from, r.to, jn(job), breakCount(job, who?.jobs?.[job]));
     if (bb.line) lines.push(bb.line);
     if (bb.master) masterText[job] = bb.master;
   }

@@ -23,7 +23,7 @@ import {
 import * as JT from '../public/js/shared/data/job-trials.js';
 import { setupTrialPhantom, phantomSkills } from '../public/js/shared/battle-trial.js';
 // 第110回 P班: 職業レベルの ボーナス
-import { jobGrants } from '../public/js/shared/job-bonus.js';
+import { jobGrants, masterBonus, masterRate, tierCapOf } from '../public/js/shared/job-bonus.js';
 import { mirrorSkillOk } from '../public/js/shared/battle-temple.js';
 import {
   newCharacter, computeStats, gainJobBattles, gainExp, expForLevel, jobProgress, jobMastered, jobUnlocked, learnedAbilities, mpCost,
@@ -208,7 +208,8 @@ test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業
   assert.ok(s20.maxHp > s10.maxHp, 'HP');
   assert.ok(Math.abs(s20.jb.crit - s10.jb.crit - add('crit') * 0.005) < 1e-9, '会心');
   for (const k of ['maxMp', 'def', 'agi', 'mag', 'heal']) assert.equal(s20[k], s10[k], k);
-  assert.equal(jobPower(c, 'hr_gigadein'), p10, '技の 威力は 増えない');
+  // 第133回 G2: 職業レベルの 威力は Lv10 で 止まる。職業突破（tr 2）で 技の 強さ +20%
+  assert.ok(Math.abs(jobPower(c, 'hr_gigadein') - p10 * 1.2) < 1e-9, '技の 強さは 職業突破の 分だけ');
   assert.deepEqual(learnedAbilities(c).sort(), skills10, '新しい 技は ない');
   // 第112回 B班: 勇者は マスターずみ なので、ほかの 職業に かえても Lv11〜20 の ぶんは のこる（どの 職業でも）
   c.jobs.warrior = c.jobs.warrior || { lv: 1, b: 0 };
@@ -218,7 +219,9 @@ test('強さ: Lv11〜 は 技を 覚えない ので、レベルごとに 職業
   delete c.jobs.hero.tr;
   const w10 = computeStats(c);
   assert.ok(w20.str > w10.str && w20.maxHp > w10.maxHp, '勇者 Lv20 の ボーナスは 戦士の 時も つく');
-  assert.ok(Math.abs(w20.jb.crit - w10.jb.crit - add('crit') * 0.005) < 1e-9, '会心も');
+  // 第133回 G2: ほかの 職業の 時は 率（超級職 70%・職業突破 1回で +10%）と 格ごとの 上限
+  const want = (lv, tr) => Math.min(masterBonus('hero', lv).crit * masterRate('hero', tr), tierCapOf('crit', 2));
+  assert.ok(Math.abs(w20.jb.crit - want(20, 2)) < 1e-9 && Math.abs(w10.jb.crit - want(10, 0)) < 1e-9, '会心も');
   for (const k of ['maxMp', 'def', 'agi', 'mag', 'heal']) assert.equal(w20[k], w10[k], k);
 });
 

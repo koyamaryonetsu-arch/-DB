@@ -5,6 +5,8 @@ import { el } from './dom.js';
 import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js';
 import { jobProgress } from '../../shared/stats.js';
 import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js';
+import { breakCount, breakText } from '../../shared/job-bonus.js';
+import { jobLabel } from '../../shared/job-label.js';
 
 // 職業レベルの 右の 字（「Lv7（あと12回）」「Lv10 ★マスター」「Lv12/15（あと40回）」「Lv15 ★上限」「Lv25 ★きわめた」）
 export function jobLevelText(c, j) {
@@ -29,6 +31,16 @@ export function trialRows(c) {
   return [trialRow(c, c.job)].filter(Boolean);
 }
 
+// 職業突破の 行（試練を 越えた 職業 ぜんぶ。今の 職業が 先）: [{ job, name, text }]
+export function breakRowsOf(c) {
+  const out = [];
+  for (const [j, info] of Object.entries(c?.jobs || {})) {
+    const tr = breakCount(j, info);
+    if (tr) out.push({ job: j, name: jobLabel(j, c), text: breakText(j, tr) });
+  }
+  return out.sort((a, b) => (b.job === c.job) - (a.job === c.job));
+}
+
 // メニューの「強さ」: しょうごう（Lv15・20・25）と 受けられる 試練
 // self … 自分の キャラ（仲間は 試練を 受けられない ので しょうごうだけ）
 export function trialStatusBox(c, self = true) {
@@ -36,6 +48,8 @@ export function trialStatusBox(c, self = true) {
   const box = el('div', { class: 'job-trial-box', style: { marginTop: '0.4em' } });
   const t = jobTitle(c);
   if (t) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: '称号' }), el('span', { class: 'gold', text: t })));
+  // 第133回 G2: 職業突破（試練を 越えた 職業。今の 職業が 先）「勇者　突破2：技の強さ+20%・いつも効く率90%」
+  for (const r of breakRowsOf(c)) box.append(el('div', { class: 'small job-break' }, el('span', { class: 'k', text: `${r.name}　` }), el('span', { class: 'good', text: r.text })));
   for (const r of self ? trialRows(c) : []) box.append(el('div', { class: 'kv small' }, el('span', { text: r.name }), el('span', { class: r.ready ? 'good' : 'muted', text: r.text })));
   return box.childNodes.length ? box : null;
 }

@@ -9,6 +9,7 @@ import { newCharacter, computeStats, fullHeal } from '../public/js/shared/stats.
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import {
   jobBonus, jobGrants, masterBonus, grantSum, bonusActive, fmtBonusList, capOf, STAT_CAP, HIDDEN, STAT_STEP,
+  masterShare, tierCapOf, tierOf,
 } from '../public/js/shared/job-bonus.js';
 import * as JB from '../public/js/shared/job-bonus.js';
 import { growthSummary, jobUpBonus } from '../public/js/shared/world/growth.js';
@@ -38,7 +39,8 @@ test('決まり: ランク・系統の 効き方は もう ない（RANK_LV・gr
   assert.equal(JB.grantApplies, undefined);
   for (const j of ALL_JOBS) for (const g of jobGrants(j)) assert.deepEqual(Object.keys(g).sort(), ['keys', 'lv']);
   const b = jobBonus(char('hero', 80, { hero: 10 }));
-  assert.deepEqual(Object.keys(b).sort(), ['raw', 'total']);
+  // 第133回 G2: own（今の 職業の 分）・tiers（格ごと）が ふえた
+  assert.deepEqual(Object.keys(b).sort(), ['own', 'raw', 'tiers', 'total']);
 });
 
 test('決まり: マスター前は その 職業の 時だけ。マスター後は どの 職業でも（全部の 職業で 確かめる）', () => {
@@ -50,8 +52,10 @@ test('決まり: マスター前は その 職業の 時だけ。マスター後
     assert.deepEqual(jobBonus(c9).raw, {}, `${j} Lv9 は ${other} の 時 効かない`);
     assert.deepEqual(jobBonus(c9, j).raw, grantSum(j, 1, JOB_MAX_LEVEL - 1), `${j} Lv9 は ${j} の 時 効く`);
     // マスター（Lv10）
+    // 第133回 G2: ほかの 職業の 時は 格の 率（masterShare）と 格ごとの 上限
     const c10 = char(other, 60, { [j]: JOB_MAX_LEVEL });
-    assert.deepEqual(jobBonus(c10).raw, masterBonus(j), `${j} マスター → ${other}`);
+    const want = Object.fromEntries(Object.entries(masterShare(j)).map(([k, v]) => [k, Math.min(v, tierCapOf(k, tierOf(j)))]));
+    assert.deepEqual(jobBonus(c10).raw, want, `${j} マスター → ${other}`);
     assert.deepEqual(jobBonus(c10, j).raw, masterBonus(j));
   }
   assert.ok(bonusActive('warrior', 9, 'warrior') && !bonusActive('warrior', 9, 'paladin'));
@@ -65,7 +69,7 @@ test('決まり: マスター前の 職業は 1つ だけ（今の 職業）・�
   // マスターした 物は たし算
   const m = char('mage', 60, { warrior: 10, battlemaster: 10, paladin: 10 });
   const want = {};
-  for (const j of ['warrior', 'battlemaster', 'paladin']) for (const [k, v] of Object.entries(masterBonus(j))) want[k] = Math.round(((want[k] || 0) + v) * 1e6) / 1e6;
+  for (const j of ['warrior', 'battlemaster', 'paladin']) for (const [k, v] of Object.entries(masterShare(j))) want[k] = Math.round(((want[k] || 0) + v) * 1e6) / 1e6;
   assert.deepEqual(jobBonus(m).raw, want);
   // たくさん きわめると 上限（ふつうの 強さ +30%・見えない 値は 表の 上限）
   const big = char('mage', 120);
@@ -75,7 +79,7 @@ test('決まり: マスター前の 職業は 1つ だけ（今の 職業）・�
   assert.equal(b.total.crit, HIDDEN.crit.cap);
   for (const [k, v] of Object.entries(b.total)) assert.ok(v <= capOf(k) + 1e-9, k);
   // どの 職業でも 同じ（ぜんぶ マスター）
-  assert.deepEqual(jobBonus(big, 'priest'), jobBonus(big, 'hero'));
+  assert.deepEqual(jobBonus(big, 'priest').total, jobBonus(big, 'hero').total);
 });
 
 test('決まり: 前の セーブ（職業の Lv だけ）から 計算する。セーブの 形は 変わらない', () => {
@@ -83,7 +87,7 @@ test('決まり: 前の セーブ（職業の Lv だけ）から 計算する。
   const before = JSON.stringify(c);
   const s = computeStats(c);
   assert.equal(JSON.stringify(c), before, '計算しても セーブは 変わらない');
-  assert.ok(s.jb.crit >= 0.005, '戦士の マスターの 会心が 僧侶でも つく');
+  assert.ok(s.jb.crit >= 0.005 * 0.3 - 1e-9, '戦士の マスターの 会心が 僧侶でも つく（基本職は 30%）');
 });
 
 // ───── レベルアップの 知らせ ─────
@@ -107,12 +111,16 @@ test('知らせ: 職業の レベルアップで 増えた ボーナス（その
 test('知らせ: マスターした 時は「これからは、どの職業でも」と いつでも 効く 合計', () => {
   const g = growthSummary('ユウ', [], [{ job: 'hero', lv: JOB_MAX_LEVEL, gains: {}, learned: [], unlocked: [], hinted: [] }]);
   const note = g.notes.find((l) => l.startsWith('★ ユウは勇者をマスターした！'));
-  assert.equal(note, `★ ユウは勇者をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterBonus('hero'))}`);
-  assert.ok(/力\+\d+%/.test(note) && /会心の出やすさ\+/.test(note), note);
+  assert.equal(note, `★ ユウは勇者をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('hero'))}（超級職は70%）`);
+  assert.ok(/力\+\d+(\.\d)?%/.test(note) && /会心の出やすさ\+/.test(note), note);
   assert.ok(!g.lines.some((l) => l.startsWith('ボーナス：')), 'マスターの 時は ボーナスの 行は 出さない（★に まとめる）');
   // マスターの 後（試練の Lv11〜）は どの 職業でも
-  const t = growthSummary('ユウ', [], [{ job: 'hero', lv: 11, gains: {}, learned: [] }]).lines[1];
-  assert.equal(t, 'ボーナス：最大HP+1%・力+1%・会心の出やすさ+0.5%・状態異常にかからない率+1%（どの職業でも）');
+  // 第133回 G2: Lv11〜 は「勇者の時。ほかの職業の時は80%」（職業突破 1回）。率が 100% なら「どの職業でも」
+  const who = { jobs: { hero: { lv: 11, tr: 1 } } };
+  const t = growthSummary('ユウ', [], [{ job: 'hero', lv: 11, gains: {}, learned: [] }], who).lines[1];
+  assert.equal(t, 'ボーナス：最大HP+1%・力+1%・会心の出やすさ+0.5%・状態異常にかからない率+1%（勇者の時。ほかの職業の時は80%）');
+  const who3 = { jobs: { hero: { lv: 21, tr: 3 } } };
+  assert.equal(growthSummary('ユウ', [], [{ job: 'hero', lv: 21, gains: {}, learned: [] }], who3).lines[1], 'ボーナス：最大HP+1%・力+1%・会心の出やすさ+0.5%・状態異常にかからない率+1%（どの職業でも）');
   // のびる 物の ない レベルだけの 職業（Lv2〜10 で 毎回 技）は マスターの 文だけ
   const none = ALL_JOBS.find((j) => !jobGrants(j).some((x) => x.lv <= JOB_MAX_LEVEL));
   if (none) assert.deepEqual(jobUpBonus(none, 9, 10), { line: null, master: null });
@@ -155,7 +163,7 @@ for (const offline of [false, true]) {
     await q.bot.settle(8000);
     assert.equal(q.c.jobs.warrior.lv, 10);
     const l2 = q.bot.battles.at(-1).lines;
-    assert.ok(l2.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterBonus('warrior'))}`), l2.join('/'));
+    assert.ok(l2.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('warrior'))}（基本職は30%）`), l2.join('/'));
   });
 }
 
@@ -173,7 +181,7 @@ test('知らせ: 修行の書で 上がった 時も', async () => {
   p.c.jobs.warrior.b = jobBattlesForLevel(10, 0) - 1;
   const t10 = use();
   assert.equal(p.c.jobs.warrior.lv, 10);
-  assert.ok(t10.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterBonus('warrior'))}`), t10);
+  assert.ok(t10.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('warrior'))}（基本職は30%）`), t10);
 });
 
 // ───── 画面（転職の プレビュー・メニューの「強さ」）─────
@@ -200,17 +208,23 @@ function withDom(fn) {
 }
 const rowsOf = (box) => box.kids.map((k) => k.textContent);
 
-test('画面: メニューの「強さ」は 今の ボーナスの 合計だけ（わけの 言葉は 出さない）', async () => {
+test('画面: メニューの「強さ」は 今の ボーナスの 合計（第133回 G2: 格ごとの 合計と 上限は たたんだ 所に）', async () => {
   const { nowBonusBox } = await import('../public/js/client/ui/job-bonus-view.js');
-  const c = char('priest', 60, { warrior: 10, hero: 25, priest: 9, paladin: 7 });
-  const rows = withDom(() => rowsOf(nowBonusBox(c)));
+  const c = char('warrior', 60, { warrior: 9, monk: 10, hero: 25, paladin: 7 });
+  const box = withDom(() => nowBonusBox(c));
+  const rows = rowsOf(box);
   const all = rows.join('\n');
-  for (const w of ['系統', 'ランク', '今の職業', 'だから', '分）', '基本職', '上級職', '超級職']) assert.ok(!all.includes(w), `${w}: ${all}`);
-  // 合計が 1つの 一覧で（今の 職業と マスターした 物 ぜんぶ）
+  for (const w of ['系統', 'ランク', '今の職業', 'だから']) assert.ok(!all.includes(w), `${w}: ${all}`);
+  // 合計が 1つの 一覧で（今の 職業と マスターした 物 ぜんぶ）＋ たたんだ 格ごとの 所
   const t = jobBonus(c).total;
   const n = Object.keys(t).filter((k) => t[k]).length;
-  assert.equal(rows.length, 1 + n, all);
+  assert.equal(rows.length, 1 + n + 1, all);
+  assert.equal(box.kids.at(-1).tag, 'details');
   assert.ok(all.includes(`力+${Math.round(t.str * 1000) / 10}%`), all);
+  // 格ごと（「基本職から」「超級職から」と 上限）
+  const det = box.kids.at(-1).textContent;
+  assert.ok(det.includes('戦士の分（100%）') && det.includes('基本職から（1つ・30%）') && det.includes('超級職から（1つ・70%）'), det);
+  assert.ok(/（上限は?\+\d+(\.\d)?%）/.test(det), det);
   // 上限に とどいた 物は「（上限）」
   const big = char('mage', 120);
   for (const j of ALL_JOBS) big.jobs[j] = { lv: JOB_TOP_LEVEL, b: 999 };
@@ -218,9 +232,6 @@ test('画面: メニューの「強さ」は 今の ボーナスの 合計だけ
   assert.ok(bt.includes('力+30%（上限）'), bt);
   // ない 時
   assert.ok(withDom(() => rowsOf(nowBonusBox(char('warrior', 5)))).join('').includes('まだない'));
-  // ソースにも わけの 言葉が ない
-  const src = fs.readFileSync(new URL('../public/js/client/ui/job-bonus-view.js', import.meta.url), 'utf8');
-  for (const w of ['系統', 'ランクの', 'TIER_NAMES', '今の職業']) assert.ok(!src.replace(/^\s*\/\/.*$/gm, '').includes(w), w);
 });
 
 test('画面: 転職の プレビューは「この 職業に なったら」の 合計（新しい 決まり）', async () => {
