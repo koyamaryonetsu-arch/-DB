@@ -2,8 +2,8 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 12）。第2章の 大事な 装備は 第4幕に 1つ（10-0）
 // ・約束のしるし（明かり）… 場面 6 で 女王から
 // ・朝日のかけら … 先回りクエスト（東の 崖の 上）。持って いると ボス戦で 1回 使える（しかけは B班。id は maps/c13b-flags.js の C13B_DAWN_ITEM）
-import { C13B_PROMISE_ITEM } from '../maps/c13b-names.js?v=979fc85421d7';
-import { C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=979fc85421d7';
+import { C13B_PROMISE_ITEM } from '../maps/c13b-names.js?v=c9e8253a83bc';
+import { C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=c9e8253a83bc';
 
 export const ITEMS_C13B_KEY = {
   [C13B_PROMISE_ITEM]: {

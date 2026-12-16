@@ -29,12 +29,12 @@
 //   ほしがりの影 … 前ぶれの 間は だれでも 攻撃を 集める（守る・強く する 技などを いちばん ダメージの 大きい 技に かえる。
 //     HP の へった 仲間が いる 時の 回復・生き返りは そのまま）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕〜第3幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=979fc85421d7';
-import { ABILITIES } from './data/abilities.js?v=979fc85421d7';
-import { POCKET_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, SHADOW_NAME, C13D_TOOL_KINDS, C13D_SEALS } from './data/monsters-c13d.js?v=979fc85421d7';
-import { TOOL, USE, REACH, STEAL, FLINCH } from './data/abilities-c13d.js?v=979fc85421d7';
-import { pickPeople } from './battle-c9a.js?v=979fc85421d7';
-import { peopleOf10 } from './battle-c10a.js?v=979fc85421d7';
+import { MONSTERS } from './data/monsters.js?v=c9e8253a83bc';
+import { ABILITIES } from './data/abilities.js?v=c9e8253a83bc';
+import { POCKET_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, SHADOW_NAME, C13D_TOOL_KINDS, C13D_SEALS } from './data/monsters-c13d.js?v=c9e8253a83bc';
+import { TOOL, USE, REACH, STEAL, FLINCH } from './data/abilities-c13d.js?v=c9e8253a83bc';
+import { pickPeople } from './battle-c9a.js?v=c9e8253a83bc';
+import { peopleOf10 } from './battle-c10a.js?v=c9e8253a83bc';
 
 export { TOOL, USE, REACH, STEAL, FLINCH };
 

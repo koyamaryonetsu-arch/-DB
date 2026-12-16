@@ -15,7 +15,7 @@
 //   新しい 素材 1つ: ほしがりの影のかけら（c13d_shadow_shard。鍛冶屋の 効果の わく … 武器 闇の力 ／ 防具 闇に 強い。1こ で 入れられる・値 +1）
 // ・前の 章の「店の いちばん よい 品」に まざらない ように、items.js の PART3_LATE_ITEMS に 入れる
 // id の 先頭: c13d_
-import { C13D_BRACELET_B } from '../maps/c13d-flags.js?v=979fc85421d7';
+import { C13D_BRACELET_B } from '../maps/c13d-flags.js?v=c9e8253a83bc';
 
 // ───── 第2章の 大事な 装備（物語で 4人の 王が わたす。1人 1つ）─────
 export const C13D_BRACELET = C13D_BRACELET_B;

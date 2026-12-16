@@ -20,16 +20,16 @@
 // ・知っている 人（シミュレーター tools/sim-ch7.mjs。b.knowsCh6）: のろい・いきの 前に 身を 守る（b.c6NoGuard … しない）／
 //   いばらのかべが ある 間は かべを 先に こわす（炎の 技が あれば 炎。b.c7iNoThorn … しない）／
 //   ねらわれたら、ブーメランの 前に 身を 守って はね返す（b.c7iNoGuardAim … しない）
-import { MONSTERS } from './data/monsters.js?v=979fc85421d7';
-import { ABILITIES } from './data/abilities.js?v=979fc85421d7';
-import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=979fc85421d7';
-import { BUFF_ACTS } from './buff-acts.js?v=979fc85421d7';
+import { MONSTERS } from './data/monsters.js?v=c9e8253a83bc';
+import { ABILITIES } from './data/abilities.js?v=c9e8253a83bc';
+import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=c9e8253a83bc';
+import { BUFF_ACTS } from './buff-acts.js?v=c9e8253a83bc';
 // たがいに よびあうが、つかうのは たたかいの 中だけ
-import { atbRate } from './battle.js?v=979fc85421d7';
-import { canUse } from './ai.js?v=979fc85421d7';
-import { AUTO_GUARD } from './battle-ch6.js?v=979fc85421d7';
+import { atbRate } from './battle.js?v=c9e8253a83bc';
+import { canUse } from './ai.js?v=c9e8253a83bc';
+import { AUTO_GUARD } from './battle-ch6.js?v=c9e8253a83bc';
 // 第2部 第8章 第1幕: オウムのイアゴン（オウムがえし）・大臣ジャハール（さいみんじゅつ → とぐろ → ランプ）。battle-c8a.js
-import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=979fc85421d7';
+import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=c9e8253a83bc';
 
 export { C7_WITCH, C7_THORN, C7_SHADOW };
 export const CURSE = 'm7m_curse';

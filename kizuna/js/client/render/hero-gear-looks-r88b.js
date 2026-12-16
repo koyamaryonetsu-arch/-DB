@@ -5,9 +5,9 @@
 //
 // ざひょう: F（hero-gear.js の frame）… a: 手から ぶきの さきへ、b: よこ。o: からだの そとがわの b の むき
 //   ムチは 手もとの 絵なので A.hand から（hero-gear-looks.js の drawWhipLook と おなじ）
-import { mat, ramp, TH } from './hero-raster.js?v=979fc85421d7';
-import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=979fc85421d7';
-import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=979fc85421d7';
+import { mat, ramp, TH } from './hero-raster.js?v=c9e8253a83bc';
+import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=c9e8253a83bc';
+import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=c9e8253a83bc';
 
 // 品ごとの 色・長さ（形の 名前は 品の データの look と おなじ）
 //   ボール: top … 上の 色、pat … もよう（stripes: 2本線・h: H の 形・master: 丸 2つと M の 字）、patc … もようの 色

@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 13）
 // 人: ゼフィル王（空色の ローブ・王かん・白い ひげ）… C13C_NPC_LOOKS（今の 人の 絵の しくみ）
 // とくべつな え: 空とぶ 猿の 兵たち（2階の とびらの 前。つばさの ある 猿 3びき）・西の 魔女（塔の 上・クリアの あとの 王の 間。とんがり ぼうしと ほうき）
-import { Painter } from './pixel.js?v=979fc85421d7';
+import { Painter } from './pixel.js?v=c9e8253a83bc';
 
 export const C13C_NPC_LOOKS = {
   c13c_king: { hair: '#e8e8f0', hairStyle: 'short', skin: 0, outfit: 'robe', robeMain: '#4a8ac8', robeTrim: '#f4f0e0', beard: true, hat: 'crown' },

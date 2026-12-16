@@ -1,8 +1,8 @@
 // カジノの ドットえ（スロットの 絵がら・トランプ・コイン・小さなメダル）
 // 絵がらは 16×16 で かいて、Scale2x を 2かい（ほかの キャラと おなじ 4ばいの こまかさ）
-import { Painter, scale2x, makeCanvas, ctxOf } from './pixel.js?v=979fc85421d7';
-import { monsterCanvas } from './monsters.js?v=979fc85421d7';
-import { JOKER, cardSuit, cardRank } from '../../shared/data/casino.js?v=979fc85421d7';
+import { Painter, scale2x, makeCanvas, ctxOf } from './pixel.js?v=c9e8253a83bc';
+import { monsterCanvas } from './monsters.js?v=c9e8253a83bc';
+import { JOKER, cardSuit, cardRank } from '../../shared/data/casino.js?v=c9e8253a83bc';
 
 const OUT = '#1b1330';
 

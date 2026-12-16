@@ -4,10 +4,10 @@
 //   t13c_village … 都の 外の 粉ひき村の まわり（風の 止まった 畑。Lv142）
 //   t13c_tower   … 西の 荒れ野の たつまきの 塔（風の 吹きぬける 塔。Lv142〜143）
 // ふつうの 戦いの 長さ: 超級職 4人で 1回 30〜50秒（tools/sim-ch9-field.mjs の SUPER=1）
-import { C13C_MONKEY, C13C_WITCH, C13C_MONKEY_N } from './monsters-c13c.js?v=979fc85421d7';
-import { C13C_BATTLE_B as C13C_BATTLE, C13C_TABLE_B as C13C_TABLE, C13C_TRACKS_B as C13C_TRACKS, C13C_BG_B as C13C_BG } from '../maps/c13c-flags.js?v=979fc85421d7';
+import { C13C_MONKEY, C13C_WITCH, C13C_MONKEY_N } from './monsters-c13c.js?v=c9e8253a83bc';
+import { C13C_BATTLE_B as C13C_BATTLE, C13C_TABLE_B as C13C_TABLE, C13C_TRACKS_B as C13C_TRACKS, C13C_BG_B as C13C_BG } from '../maps/c13c-flags.js?v=c9e8253a83bc';
 // 負けた 時の ヒントの 文（boss-hints-c13c.js が mergeBossHints を よぶ）
-import './boss-hints-c13c.js?v=979fc85421d7';
+import './boss-hints-c13c.js?v=c9e8253a83bc';
 
 export const ENCOUNTERS_C13C = {
   [C13C_TABLE.road]: [

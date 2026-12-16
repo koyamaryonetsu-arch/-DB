@@ -4,7 +4,7 @@
 // ・c10g_mold … カビの だんしゃく（きのこの かさの ぼうし・しめった マント）と 小さな まるい 飛ぶ メカ
 // ・c10a_ped0_on・c10a_ped3_on … 星の音を 置いた 赤・緑の 台（光る）
 // もとの 作品の 絵は 使わない（形・色を かえて ある）
-import { Painter } from './pixel.js?v=979fc85421d7';
+import { Painter } from './pixel.js?v=c9e8253a83bc';
 
 function paintTamagon(dir, f) {
   const p = new Painter(24, 24);

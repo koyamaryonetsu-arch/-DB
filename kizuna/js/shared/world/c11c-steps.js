@@ -14,11 +14,11 @@
 // ■ 助け（3人組の 声）: 同じ 階で アルゴルの 台が かわらない まま C11C_HELP_STEPS 歩 歩くと、次の 台（か よびもどす・出口）を 光らせる（snap の c11c.h）
 // ■ 回線が 切れて もどった 時: 回ろうの 階なら その 階の 入口（アルゴルは その 階に パーティーが のこって いれば そのまま）
 // ■ 道さがし（solve11c）: 階の 入口から 出口まで（テスト・助け・よびもどす 時の たしかめ）。人は 1人と して さがす
-import { MAPS, isBlocked } from '../maps/index.js?v=979fc85421d7';
-import { C11C, C11C_HELP_STEPS, C11C_TRIO, C11C_ALGOL_NAME, C11C_FLOOR_FLAGS } from '../maps/c11c-flags.js?v=979fc85421d7';
-import { c11cMapFlag, pedAt11c, laneAt11c, cardFrozen11c, C11C_COLOR_NAME } from '../maps/c11c.js?v=979fc85421d7';
-import { nearestFree } from './hazards.js?v=979fc85421d7';
-import { runSteps } from './scripts.js?v=979fc85421d7';
+import { MAPS, isBlocked } from '../maps/index.js?v=c9e8253a83bc';
+import { C11C, C11C_HELP_STEPS, C11C_TRIO, C11C_ALGOL_NAME, C11C_FLOOR_FLAGS } from '../maps/c11c-flags.js?v=c9e8253a83bc';
+import { c11cMapFlag, pedAt11c, laneAt11c, cardFrozen11c, C11C_COLOR_NAME } from '../maps/c11c.js?v=c9e8253a83bc';
+import { nearestFree } from './hazards.js?v=c9e8253a83bc';
+import { runSteps } from './scripts.js?v=c9e8253a83bc';
 
 const partyKey = (s) => s?.partyId || s?.id;
 const tileOf = (s) => [Math.floor(s.x), Math.floor(s.y)];
