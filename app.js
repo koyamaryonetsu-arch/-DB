@@ -4596,6 +4596,14 @@
         render();
         return;
       }
+      // 「調整中」の欄を空にした → 白紙（調整中をやめる。2026-12-15）
+      if (newVal === '' && !c[field] && ((field === 'surveyDate' && c.surveyAdjusting) || ((field === 'workStartDate' || field === 'workEndDate') && c.scheduleAdjusting && !c.workStartDate && !c.workEndDate))) {
+        done = true;
+        if (field === 'surveyDate') c.surveyAdjusting = false; else c.scheduleAdjusting = false;
+        c.updatedAt = new Date().toISOString();
+        persistCase(c); render();
+        return;
+      }
 
       if (cfg.type === 'date' && newVal !== '') {
         const parsed = parseSmartDate(newVal);

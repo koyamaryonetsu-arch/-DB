@@ -144,6 +144,13 @@
       before = el.value; selS = el.selectionStart || 0; selE = el.selectionEnd || 0; have = true;
       const data = e.data != null ? e.data : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
       dbg(`beforeinput type=${e.inputType} data=${JSON.stringify(data)} value=${JSON.stringify(el.value)} cancelable=${e.cancelable}`);
+      // 「調整中」が入っている時（2026-12-15）: 消す → 白紙に。数字を打つ → 「調整中」を消してその数字から（1文字ずつは消せなかった）
+      if (/調整中/.test(el.value) && e.cancelable && (/^delete/.test(e.inputType || '') || (data && DATE_OK.test(data)))) {
+        e.preventDefault(); have = false;
+        const v = /^delete/.test(e.inputType || '') ? '' : data;
+        VALUE.set.call(el, v); try { el.setSelectionRange(v.length, v.length); } catch (err) {} el.classList.remove('invalid'); fire(el, 'input');
+        return;
+      }
       if (/^insertFrom(Paste|Drop)/.test(e.inputType || '') || !data || DATE_OK.test(data)) return;
       if (e.cancelable) {
         e.preventDefault();
@@ -155,6 +162,12 @@
       dbg(`input type=${e.inputType || ''} data=${JSON.stringify(e.data)} value=${JSON.stringify(el.value)}`);
       // 止められない時の予備: 打った後に「年」などが入っていたら、打つ前の値＋押したキーに戻す
       if (/^insertFrom(Paste|Drop)/.test(e.inputType || '') || !e.inputType || !have) { lastKey = ''; have = false; return; }
+      // 止められない時の予備: 「調整中」を消そうとした → 白紙に（数字を打った時は その数字から）
+      if (/調整中/.test(before) && el.value !== before) {
+        const v = /^delete/.test(e.inputType || '') ? '' : (lastKey || '');
+        VALUE.set.call(el, v); try { el.setSelectionRange(v.length, v.length); } catch (err) {}
+        lastKey = ''; have = false; return;
+      }
       if (!DATE_OK.test(el.value.replace(/[（(][日月火水木金土][)）]/g, '').replace(/[年月日]/g, (c) => (before.indexOf(c) !== -1 ? '' : c)))) {
         const v = before.slice(0, selS) + (lastKey || '') + before.slice(selE);
         VALUE.set.call(el, v); try { el.setSelectionRange(selS + (lastKey ? 1 : 0), selS + (lastKey ? 1 : 0)); } catch (err) {}
