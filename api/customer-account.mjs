@@ -62,6 +62,11 @@ async function senderOf(company, cfg) {
   return /^[^\s@]+@ryonetsu(-ai)?\.com$/.test(want) ? want : cfg.from;
 }
 export function appUrl(req) { return String(process.env.APP_URL || ('https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'cinema-cases.vercel.app'))).replace(/\/+$/, ''); }
+// 劇場・通知だけのアドレスは、菱熱が作る印（10分だけ有効）が無いとアカウントを作れない（SETUP_ADDRESS_BOOK.sql のしくみ）。招待で作る直前に入れる（2026-12-16）
+async function allowCreate(deps, email) {
+  if (deps.allow) return deps.allow(email);
+  await fetch(`${SUPABASE_URL}/rest/v1/account_create_allow?on_conflict=email`, { method: 'POST', headers: svcHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify({ email, created_at: new Date().toISOString() }) });
+}
 async function genLink(email, exists, redirect) {
   const r = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, { method: 'POST', headers: svcHeaders(), body: JSON.stringify({ type: exists ? 'recovery' : 'invite', email, redirect_to: redirect }) });
   let j = {}; try { j = await r.json(); } catch (e) { j = {}; }
@@ -174,6 +179,7 @@ export default async function handler(req, res, deps) {
         if (!a) { results.push({ email: e, done: 'skipped', why: '客先アカウントにないアドレス' }); continue; }
         if (String(a.theater || '').trim()) { results.push({ email: e, done: 'skipped', why: '劇場のアドレスは共通のパスワード（🔑 で作る）' }); continue; }
         try {
+          if (!users[e]) await allowCreate(deps, e);   // まだアカウントが無い人（通知だけの人など）は、作る印を入れてから
           const link = await genLink(e, !!users[e], app + '/');
           await sendPwMail(deps, 'invite', Object.assign({}, a, { email: e }), link, app);
           await logPwMail(deps, { email: e, company: a.company || '', created_by: String(me.email || ''), kind: 'invite', note: '招待メール（パスワードを決めるリンク）を送った' });
