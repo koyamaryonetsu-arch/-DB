@@ -508,6 +508,8 @@ test('師匠のまぼろし: 負けても お金は へらない・その場で 
   assert.equal(jobLevelCap(c), 15);
   assert.ok(said(bot, '勇者の一の試練を越えた', from));
   assert.ok(said(bot, '上限が、Lv15になった', from));
+  // 第133回 G2: 職業突破の 知らせ（技の 強さ・いつも 効く 率）
+  assert.ok(said(bot, '勇者の職業突破！', from) && said(bot, '突破1：技の強さ+10%・いつも効く率80%', from));
   assert.ok(!bot.s.busy);
   // その あとの 戦いで Lv11 へ
   const ups = gainJobBattles(c, jobBattlesForLevel(11, 2) - c.jobs.hero.b);
