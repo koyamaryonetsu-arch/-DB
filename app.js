@@ -2966,7 +2966,7 @@
           <p class="ms-note">本社の人には、案件の担当者（${escapeHtml(co)}担当者）になっている時と、下の「新規登録」「見積り提出」が ON の時・通知の画面で選んだ時に届きます。劇場の支配人・副支配人・社員は「🏢 劇場アドレス」に入れます。<br>
             ログインしてもらう時は「✉ 招待メール」を送ります。本人がメールのリンクからパスワードを決めて、ログインします（パスワードは菱熱が決めません）。</p>
           <table class="ms-table mst-aprs mst-hq"><thead><tr><th>名前</th><th>メールアドレス</th><th>新規登録</th><th>見積り提出</th><th>金額（税抜）</th><th>ログイン</th><th></th></tr></thead><tbody>
-            ${hqPeople(co).map((h) => `<tr><td><b>${escapeHtml(h.person || '（名前なし）')}</b></td><td>${escapeHtml(h.email)}</td>
+            ${hqPeople(co).map((h) => `<tr><td><input type="text" class="tm-input hq-name" data-hqname="${escapeHtml(h.email)}" value="${escapeHtml(h.person || '')}" placeholder="（名前なし）" title="名前を直せます（打って、欄から出ると保存）"></td><td>${escapeHtml(h.email)}</td>
               ${(() => { const f = hqFlags(h.pref), em = escapeHtml(h.email); return `<td><label class="mst-apr-sw"><input type="checkbox" data-hqnew="${em}"${f.isNew ? ' checked' : ''}> ON</label></td>
               <td><label class="mst-apr-sw"><input type="checkbox" data-hqquote="${em}"${f.quote ? ' checked' : ''}> ON</label></td>
               <td class="mst-min"><input type="text" class="tm-input mst-amount" data-hqmin="${em}" inputmode="numeric" placeholder="空＝届かない" value="${f.min == null ? '' : escapeHtml(formatThousands(f.min))}"${f.quote ? '' : ' disabled'}> 円以上${h.approver && h.pref && h.pref.enabled === false ? '<div class="ms-note">（本人が止めている）</div>' : ''}</td>`; })()}
@@ -3130,6 +3130,21 @@
       }
     });
     ov.addEventListener('change', async (e) => {
+      // 本社の人の名前を直す（英語の表記を日本語に など。2026-12-16）: アドレスの表の担当者名と、通知の設定の名前を両方
+      const hn = e.target.closest('[data-hqname]');
+      if (hn) {
+        const em = hn.dataset.hqname, name = cmPersonKey(hn.value) || hn.value.trim();
+        const h = hqPeople(mstCo).find((x) => x.email === em);
+        if (!name) { K.say('名前を入れてください'); draw(); return; }
+        if (h && name === (h.person || '')) return;
+        try {
+          if (h && h.account) { await store.saveAccounts([Object.assign({}, h.account, { person: name })]); accountsCache = await store.fetchAccounts(); }
+          const pref = notifyPrefs.find((p) => String(p.email).toLowerCase() === em);
+          if (pref) { const { error } = await sb.from('notify_prefs').update({ name }).eq('email', pref.email); if (error) throw new Error(error.message); pref.name = name; }
+          draw(); showToastLite(`名前を「${name}」にしました`);
+        } catch (err) { K.say('保存できませんでした: ' + (err.message || err)); draw(); }
+        return;
+      }
       // 本社の人ごとの通知（新規登録・見積り提出・金額。2026-12-15）
       const hq = e.target.closest('[data-hqnew],[data-hqquote],[data-hqmin]');
       if (hq) {
