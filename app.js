@@ -2964,14 +2964,14 @@
             ${isToho ? '<li>TOHO の決裁番号が必要になる金額（3万円以上）は、TOHO だけの決まりで、ここの金額とは別です（変わりません）。</li>' : ''}</ul></div>
           <h3 class="mst-h">👥 ${escapeHtml(co)} の本社の人（通知の宛先）</h3>
           <p class="ms-note">本社の人には、案件の担当者（${escapeHtml(co)}担当者）になっている時と、下の「新規登録」「見積り提出」が ON の時・通知の画面で選んだ時に届きます。劇場の支配人・副支配人・社員は「🏢 劇場アドレス」に入れます。<br>
-            「通知だけ」の人は、自分ではログインできません（ログインもしてもらう時は、菱熱がアカウントを作ります）。</p>
+            ログインしてもらう時は「✉ 招待メール」を送ります。本人がメールのリンクからパスワードを決めて、ログインします（パスワードは菱熱が決めません）。</p>
           <table class="ms-table mst-aprs mst-hq"><thead><tr><th>名前</th><th>メールアドレス</th><th>新規登録</th><th>見積り提出</th><th>金額（税抜）</th><th>ログイン</th><th></th></tr></thead><tbody>
             ${hqPeople(co).map((h) => `<tr><td><b>${escapeHtml(h.person || '（名前なし）')}</b></td><td>${escapeHtml(h.email)}</td>
               ${(() => { const f = hqFlags(h.pref), em = escapeHtml(h.email); return `<td><label class="mst-apr-sw"><input type="checkbox" data-hqnew="${em}"${f.isNew ? ' checked' : ''}> ON</label></td>
               <td><label class="mst-apr-sw"><input type="checkbox" data-hqquote="${em}"${f.quote ? ' checked' : ''}> ON</label></td>
               <td class="mst-min"><input type="text" class="tm-input mst-amount" data-hqmin="${em}" inputmode="numeric" placeholder="空＝届かない" value="${f.min == null ? '' : escapeHtml(formatThousands(f.min))}"${f.quote ? '' : ' disabled'}> 円以上${h.approver && h.pref && h.pref.enabled === false ? '<div class="ms-note">（本人が止めている）</div>' : ''}</td>`; })()}
-              <td>${h.account ? (h.account.notify_only ? '<span class="ms-note">通知だけ</span>' : 'ログインできる') : '<span class="ms-note">（アドレスの表に無い）</span>'}</td>
-              <td>${h.approver ? `<button type="button" class="mini-btn" data-mstnp="${escapeHtml(h.email)}">🔔 通知設定を見る</button> ` : ''}${h.account ? `<button type="button" class="mini-btn" data-hqpw="${escapeHtml(h.email)}" title="この人のログインのアカウントを作る（パスワードは画面で入れる）">🔑</button><button type="button" class="mini-btn" data-hqguide="${escapeHtml(h.email)}" title="ログインの案内メールを送る（パスワードは書きません）">✉</button><button type="button" class="mini-btn danger" data-hqdel="${escapeHtml(h.email)}" title="本社の人から消す">🗑</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="sub">まだいません</td></tr>'}
+              <td class="hq-login" data-hqlogin="${escapeHtml(h.email)}">${hqLoginHtml(h)}</td>
+              <td>${h.approver ? `<button type="button" class="mini-btn" data-mstnp="${escapeHtml(h.email)}">🔔 通知設定を見る</button> ` : ''}${h.account ? `<button type="button" class="mini-btn" data-hqinvite="${escapeHtml(h.email)}" title="招待メールを送る。届いたメールのリンクから、本人がパスワードを決めてログインします">✉ 招待メール</button><button type="button" class="mini-btn danger" data-hqdel="${escapeHtml(h.email)}" title="本社の人から消す">🗑</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="sub">まだいません</td></tr>'}
           </tbody></table>
           <div class="acct-add mst-approver"><input type="text" id="mstApproverName" class="tm-input" list="mstApproverNames" placeholder="名前（例: 青木）" autocomplete="off">
             <datalist id="mstApproverNames">${cands.map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.email || '')}</option>`).join('')}</datalist>
@@ -2985,6 +2985,7 @@
             ${otherRates.map((t, i) => `<tr><td>${i === otherRates.length - 1 ? `${fmtAmount(otherRates[i - 1] ? otherRates[i - 1].under : 0)} 以上` : `<input type="text" class="tm-input mst-under" data-mstunder="${i}" value="${escapeHtml(formatThousands(t.under))}"> 円 未満`}</td>
               <td><input type="number" class="tm-input mst-rate" data-mstrate="${i}" min="0" max="100" step="0.1" value="${escapeHtml(t.rate)}"> %</td></tr>`).join('')}
           </tbody></table>` : ''}`;
+        loadHqLogins(hqPeople(co).map((h) => h.email), pane);
       } else if (masterTab === 'acct') {
         pane.innerHTML = `<h3 class="mst-h">🧾 請求書発行日・入金日の列を見せない客先の会社</h3>
           <p class="ms-note">印を付けた会社の客先の画面には、請求書発行日・入金日の列と欄を出しません（案件の進み具合だけを見てもらう）。菱熱の画面は、各自が上の「請求・入金」で切り替えます。</p>
@@ -3066,13 +3067,24 @@
         } catch (err) { K.say('保存できませんでした: ' + (err.message || err) + (/role|notify_only/.test(String(err.message || err)) ? '（SETUP_ADDRESS_BOOK.sql をまだ実行していません）' : '')); }
         return;
       }
-      const hqg = e.target.closest('[data-hqguide]');
-      if (hqg) {
-        const em = hqg.dataset.hqguide;
-        if (!(await K.ask(`${em} に、ログインの案内メール（URL とログインのアドレスだけ。パスワードは書きません）を送りますか？`, { ok: '送る' }))) return;
-        const { error } = await sb.from('account_mail_queue').insert([{ email: em, theater: '', company: mstCo, created_by: currentUserName() }]);
-        if (error) { K.say('案内メールの予定を入れられませんでした: ' + error.message); return; }
-        showToastLite('ログインの案内メールを送ります（5分以内）'); return;
+      // ✉ 招待メール（2026-12-16）: 本人が届いたメールのリンクからパスワードを決める（パスワードは菱熱が決めない・メールにも書かない）
+      const hqi = e.target.closest('[data-hqinvite]');
+      if (hqi) {
+        const em = hqi.dataset.hqinvite, h = hqPeople(mstCo).find((x) => x.email === em), u = hqLoginOf[em];
+        const again = u && (u.invited_at || u.pw_set);
+        if (!(await K.ask(`${(h && h.person) || em} さん（${em}）に招待メールを送ります。\n届いたメールのリンクを開くと、本人がパスワードを決めて、そのままログインできます（リンクは1時間有効。切れたらログイン画面から出し直せます）。${again ? '\n※ もう招待・ログインしている人です。送ると、今のパスワードは決め直しになります。' : ''}`, { ok: '招待メールを送る' }))) return;
+        hqi.disabled = true; hqi.textContent = '送っています…';
+        try {
+          const j = await customerAccountApi({ action: 'invite', emails: [em] });
+          const x = (j.results || [])[0] || {};
+          if (x.done !== 'sent') { K.say('送れませんでした: ' + (x.why || '')); }
+          else {
+            const acc = (accountsCache || []).find((a) => String(a.email).toLowerCase() === em);
+            if (acc && acc.notify_only) { try { await store.saveAccounts([Object.assign({}, acc, { notify_only: false })]); accountsCache = await store.fetchAccounts(); } catch (e2) {} }   // ログインできる人にする
+            showToastLite(`${(h && h.person) || em} さんに招待メールを送りました`);
+          }
+        } catch (err) { K.say('送れませんでした: ' + (err.message || err)); }
+        delete hqLoginOf[em]; draw(); return;
       }
       const hqp = e.target.closest('[data-hqpw]');
       if (hqp) {
@@ -3800,6 +3812,30 @@
   }
   // マスター編集の「📧 客先アカウント」タブの中に出す（2026-11-20）。host が無い時はマスター編集をそのタブで開く
   // /api/customer-account（客先のログインのアカウント。2026-12-03）
+  // 本社の人のログインの状態（2026-12-16）: 未招待／招待済み（まだパスワードを決めていない）／ログイン済み（最後のログイン）
+  let hqLoginOf = {};
+  const fmtMdHm = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; const p = (n) => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const fmtMd = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()}`; };
+  function hqLoginHtml(h) {
+    if (!h.account) return '<span class="ms-note">（アドレスの表に無い）</span>';
+    const u = hqLoginOf[h.email];
+    if (!u) return '<span class="ms-note">…</span>';
+    const inv = u.invited_at ? `<div class="ms-note">招待 ${escapeHtml(fmtMd(u.invited_at))}</div>` : '';
+    if (u.pw_set && u.last_sign_in_at) return `<span class="acct-in">ログイン済み</span><div class="ms-note">最後のログイン ${escapeHtml(fmtMdHm(u.last_sign_in_at))}</div>${inv}`;
+    if (u.pw_set) return `<span class="acct-made">パスワードを決めた・まだログインしていない</span>${inv}`;
+    if (u.invited_at) return `<span class="acct-inv">招待済み ${escapeHtml(fmtMd(u.invited_at))}</span><div class="ms-note">まだパスワードを決めていない</div>`;
+    return h.account.notify_only ? '<span class="ms-note">未招待（通知だけ）</span>' : '<span class="acct-nolog">未招待</span>';
+  }
+  async function loadHqLogins(emails, pane) {
+    const need = emails.filter((e) => !hqLoginOf[e]);
+    if (!need.length || store.mode !== 'supabase') return;
+    try {
+      const j = await customerAccountApi({ action: 'status', emails: need });
+      Object.assign(hqLoginOf, j.users || {});
+      const ppl = hqPeople(mstCo);
+      (pane || document).querySelectorAll('[data-hqlogin]').forEach((td) => { const h = ppl.find((x) => x.email === td.dataset.hqlogin); if (h) td.innerHTML = hqLoginHtml(h); });
+    } catch (e) { console.warn('本社の人のログインの状態を読めない', e); }
+  }
   async function customerAccountApi(body) {
     let token = ''; try { const { data } = await sb.auth.getSession(); token = (data && data.session && data.session.access_token) || ''; } catch (e) {}
     const r = await fetch('/api/customer-account', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
@@ -3814,6 +3850,25 @@
     try { rows = await store.fetchAccounts(); } catch (e) { host.innerHTML = '<p class="empty-msg">客先アカウントの表がありません。SETUP_TOHO_REQUESTS.sql を実行してください。（' + escapeHtml(e.message || e) + '）</p>'; return; }
     const ov = host; ov.id = 'acctPane'; ov.classList.add('acct-dlg');
     let loginOf = {};   // ログインのアカウントの有無（/api/customer-account の status）
+    // 劇場の共通パスワード（会社ごと。菱熱の画面だけ・客先は読めない。2026-12-16）
+    let commonPw = {}, commonPwOk = false;
+    async function loadCommonPw() {
+      if (store.mode !== 'supabase') return;
+      try { const { data, error } = await sb.from('company_common_password').select('company,password'); if (error) return; commonPwOk = true; commonPw = {}; (data || []).forEach((r) => { commonPw[r.company] = r.password || ''; }); } catch (e) {}
+    }
+    async function saveCommonPw(co, pw) {
+      if (!commonPwOk || !co) return false;
+      const { error } = await sb.from('company_common_password').upsert({ company: co, password: pw, updated_by: currentUserName(), updated_at: new Date().toISOString() });
+      if (error) { K.say('共通パスワードを保存できませんでした: ' + error.message); return false; }
+      commonPw[co] = pw; return true;
+    }
+    const commonPwBox = () => {
+      if (!commonPwOk) return store.mode === 'supabase' ? '<div class="acct-cpw ms-note">劇場の共通パスワードを見るには、SETUP_LOGIN_INVITE.sql の実行が要ります</div>' : '';
+      const cos = Array.from(new Set(rows.filter((r) => String(r.theater || '').trim()).map((r) => r.company).filter(Boolean))).sort((a, b) => companyNames().indexOf(a) - companyNames().indexOf(b));
+      return `<div class="acct-cpw"><b>🔑 劇場の共通パスワード（会社ごと）</b><span class="ms-note">劇場のアドレスは、会社ごとに同じパスワードです。菱熱の画面だけに出ます（客先には見えません）</span>
+        <table class="ms-table acct-cpw-t"><tbody>${cos.map((co) => `<tr><td>${escapeHtml(co)}</td><td class="acct-cpw-v">${commonPw[co] ? `<code>${escapeHtml(commonPw[co])}</code>` : '<span class="ms-note">まだ決めていない</span>'}</td>
+          <td><button type="button" class="mini-btn" data-cpwset="${escapeHtml(co)}">${commonPw[co] ? '変える' : '決める'}</button></td></tr>`).join('') || '<tr><td class="ms-note">劇場のアドレスがまだありません</td></tr>'}</tbody></table></div>`;
+    };
     const names = theaterMaster.filter((t) => t.name && !t.closed).map((t) => t.name);
     let mail = null;
     try { mail = await store.fetchCaseMailSettings(); } catch (e) { mail = null; }
@@ -3828,7 +3883,7 @@
       const u = loginOf[r.email];
       if (!u) return '<span class="ms-note">…</span>';
       if (!u.exists) return r.notify_only ? '<span class="ms-note" title="通知の宛先だけ。自分ではログインできません（🔑 で作るとログインできます）">通知だけ</span>' : '<span class="acct-nolog">まだ</span>';
-      return u.last_sign_in_at ? `<span class="acct-in">✅ ${escapeHtml(fmtDateShort(String(u.last_sign_in_at).slice(0, 10)))}</span>` : '<span class="acct-made">作成済み（まだ入っていない）</span>';
+      return u.last_sign_in_at ? `<span class="acct-in">ログイン済み</span><div class="ms-note">最後 ${escapeHtml(fmtMdHm(u.last_sign_in_at))}</div>` : '<span class="acct-made">作成済み（まだログインしていない）</span>';
     };
     const bodyHtml = () => {
       const list = shownRows();
@@ -3857,6 +3912,7 @@
             劇場のアドレスでログインした人には、その劇場の案件だけが並びます。客先が直せるのは「自社のメモ」だけです。「通知だけ」のアドレスは、自分ではログインできません（🔑 でアカウントを作るとログインできます）。<br>
             Excel・CSV（メールアドレスと劇場名の列がある表）を読み込むと、まとめて入れます。同じアドレスは上書きします。表の中でそのまま直せます。</p>
           ${mailBox()}
+          <div class="acct-cpw-wrap">${commonPwBox()}</div>
           <div class="acct-login-bar"><button type="button" class="primary" data-accbulk>🔑 劇場のアカウントをまとめて作る（共通のパスワード）</button><span class="ms-note">劇場のアドレスは自分では登録できません（菱熱がここで作ります）。本社の人などは自分で新規登録もできます。パスワードは画面で入れ、どこにも残しません。</span></div>
           <div class="acct-bar"><label class="kt-upload primary-like">⬆ Excel・CSV を読み込む<input type="file" id="acctFile" accept=".xlsx,.csv" hidden></label>
             <span class="acct-add"><input type="email" id="acctEmail" class="tm-input" placeholder="メールアドレス"><input type="text" id="acctTheater" class="tm-input" list="acctTheaterList" placeholder="劇場（短い名前でも可）"><select id="acctRole" class="acct-role">${THEATER_ROLES.map((x) => `<option value="${x}">${escapeHtml(roleLabel(x))}</option>`).join('')}</select><input type="text" id="acctPerson" class="tm-input acct-person-in" placeholder="名前（支配人など）"><datalist id="acctTheaterList">${names.map((n) => `<option value="${escapeHtml(n)}">`).join('')}</datalist><button type="button" data-add>＋ 足す</button></span></div>
@@ -3867,6 +3923,7 @@
           <div class="acct-count ms-note">${countText()}</div>`;
     };
     draw();
+    loadCommonPw().then(() => { const w = ov.querySelector('.acct-cpw-wrap'); if (w) w.innerHTML = commonPwBox(); });
     // ログインのアカウントの有無・最後のログイン（2026-12-03）
     async function acctApi(body) {
       let token = ''; try { const { data } = await sb.auth.getSession(); token = (data && data.session && data.session.access_token) || ''; } catch (e) {}
@@ -3881,9 +3938,14 @@
     }
     loadLogins();
     async function createAccounts(emails, label) {
-      const ok = await K.ask(`${label}\n共通のパスワードを入れてください（6文字以上）。もうある劇場のアカウントは、このパスワードに入れ直します。本社の人など（劇場なし）がもう登録している時は変えません。`, { ok: '作る', input: true, inputType: 'text', placeholder: 'パスワード' });
+      // 劇場の共通パスワード（会社ごと）: 1つの会社のアドレスだけの時は、その会社の共通パスワードを入れておく・作ったら覚える（2026-12-16）
+      const cos = Array.from(new Set(rows.filter((r) => emails.indexOf(r.email) !== -1).map((r) => r.company || '')));
+      const co = cos.length === 1 ? cos[0] : '';
+      if (!co && commonPwOk && cos.length > 1) { K.say('劇場の共通パスワードは会社ごとです。上の会社ボタンで会社を選んでから作ってください。'); return null; }
+      const ok = await K.ask(`${label}\n${co ? co + ' の' : ''}共通のパスワードを入れてください（6文字以上）。${co && commonPw[co] ? '今の共通パスワードを入れてあります。' : ''}もうある劇場のアカウントは、このパスワードに入れ直します。本社の人など（劇場なし）がもう登録している時は変えません。`, { ok: '作る', input: true, inputType: 'text', placeholder: 'パスワード', value: co && commonPw[co] ? commonPw[co] : '' });
       if (ok === false) return null;
       const pw = String(ok || '');
+      if (co && pw.length >= 6 && commonPw[co] !== pw) { if (await saveCommonPw(co, pw)) { const w = ov.querySelector('.acct-cpw-wrap'); if (w) w.innerHTML = commonPwBox(); } }
       if (String(pw).length < 6) { K.say('パスワードは6文字以上にしてください'); return null; }
       showToastLite('🔑 アカウントを作っています…');
       const res = [];
@@ -3923,6 +3985,23 @@
         return;
       }
       if (e.target.closest('[data-openmailset]')) { if (goTab) goTab('mail'); return; }
+      const cps = e.target.closest('[data-cpwset]');
+      if (cps) {
+        const co = cps.dataset.cpwset;
+        const v = await K.ask(`${co} の劇場の共通パスワードを${commonPw[co] ? '変えます' : '決めます'}（6文字以上）。\nここで変えても、もう作った劇場のアカウントのパスワードは変わりません。変えた時は、続けて「🔑 劇場のアカウントをまとめて作る」で入れ直します。`, { ok: '保存', input: true, inputType: 'text', placeholder: '共通パスワード', value: commonPw[co] || '' });
+        if (v === false) return;
+        if (String(v).length < 6) { K.say('パスワードは6文字以上にしてください'); return; }
+        if (await saveCommonPw(co, String(v))) {
+          const w = ov.querySelector('.acct-cpw-wrap'); if (w) w.innerHTML = commonPwBox();
+          showToastLite(`${co} の劇場の共通パスワードを保存しました`);
+          const th = rows.filter((r) => r.company === co && isTheaterRep(r) && !r.notify_only && loginOf[r.email] && loginOf[r.email].exists).map((r) => r.email);
+          if (th.length && await K.ask(`${co} の劇場のアカウント ${th.length} 件のパスワードも、この共通パスワードに入れ直しますか？`, { ok: '入れ直す' })) {
+            const res = []; for (let i = 0; i < th.length; i += 50) res.push(...((await acctApi({ action: 'create', emails: th.slice(i, i + 50), password: String(v) })).results || []));
+            await loadLogins(); K.say(`入れ直した ${res.filter((x) => x.done === 'reset').length} 件・しなかった ${res.filter((x) => x.done === 'skipped').length} 件`);
+          }
+        }
+        return;
+      }
       if (e.target.closest('[data-accbulk]')) {
         // まとめて作るのは、劇場（代表）のアドレスだけ（支配人・副支配人・社員・通知だけのアドレスは、1件ずつ 🔑 で。2026-12-08）
         const th = shownRows().filter((r) => isTheaterRep(r) && !r.notify_only).map((r) => r.email);
@@ -8142,7 +8221,52 @@
     // ログインペインに戻す（前回サインアップ画面のままだったケースの保険）
     if ($('loginPane')) $('loginPane').classList.remove('hidden');
     if ($('signupPane')) $('signupPane').classList.add('hidden');
+    if ($('setpwPane')) $('setpwPane').classList.add('hidden');
     setTimeout(() => $('loginEmail').focus(), 50);
+  }
+  // ===== 招待・「パスワードを決める」のリンクから来た時（2026-12-16）: パスワードを決める画面を出す =====
+  //   リンクは Supabase の招待（invite）か決め直し（recovery）。期限切れ・使用済みの時は、ログイン画面で出し直しを案内する
+  const AUTH_LINK = (() => {
+    try {
+      const h = new URLSearchParams(String(location.hash || '').replace(/^#/, '')), q = new URLSearchParams(location.search);
+      const t = h.get('type') || q.get('type') || '';
+      const err = h.get('error_code') || h.get('error') || q.get('error_code') || q.get('error') || '';
+      return { setpw: /^(invite|recovery)$/.test(t), expired: !!err };
+    } catch (e) { return { setpw: false, expired: false }; }
+  })();
+  function clearAuthHash() { try { if (/access_token|error|type=/.test(location.hash + location.search)) window.history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function openSetPasswordDialog() {
+    document.querySelectorAll('#setpwDlg').forEach((x) => x.remove());
+    const ov = document.createElement('div'); ov.className = 'kt-overlay'; ov.id = 'setpwDlg';
+    ov.innerHTML = `<div class="kt-dialog kt-dialog-mid setpw-dlg"><div class="kt-dlg-head">🔑 パスワードを決めてください</div>
+      <div class="kt-dlg-body"><p class="ms-note">${escapeHtml((currentUser && currentUser.email) || '')} のパスワードを決めます（6文字以上）。次からは、このメールアドレスとパスワードでログインします。</p>
+        <label class="setpw-l">パスワード<input type="password" id="setpwNew1" class="tm-input" autocomplete="new-password" minlength="6"></label>
+        <label class="setpw-l">もう一度（確認）<input type="password" id="setpwNew2" class="tm-input" autocomplete="new-password" minlength="6"></label>
+        <div id="setpwDlgErr" class="login-error hidden"></div></div>
+      <div class="kt-dlg-foot"><button type="button" class="primary" data-setpwgo>このパスワードにする</button></div></div>`;
+    document.body.appendChild(ov);
+    setTimeout(() => { try { $('setpwNew1').focus(); } catch (e) {} }, 50);
+    const err = (m) => { const el = $('setpwDlgErr'); el.textContent = m; el.classList.remove('hidden'); };
+    const go = async () => {
+      const a = $('setpwNew1').value, b2 = $('setpwNew2').value;
+      if (a.length < 6) { err('パスワードは6文字以上にしてください'); return; }
+      if (a !== b2) { err('2つのパスワードが同じではありません'); return; }
+      const btn = ov.querySelector('[data-setpwgo]'); btn.disabled = true; btn.textContent = '決めています…';
+      try {
+        const { error } = await sb.auth.updateUser({ password: a, data: { pw_set_at: new Date().toISOString() } });
+        if (error) throw error;
+        ov.remove(); showToastLite('パスワードを決めました。次からは、このパスワードでログインできます');
+      } catch (e) { btn.disabled = false; btn.textContent = 'このパスワードにする'; err('決められませんでした: ' + translateAuthError(String((e && e.message) || e))); }
+    };
+    ov.addEventListener('click', (e) => { if (e.target.closest('[data-setpwgo]')) go(); });
+    ov.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  }
+  function showSetpwPane(msg) {
+    $('loginPane').classList.add('hidden'); $('signupPane').classList.add('hidden'); $('setpwPane').classList.remove('hidden');
+    $('setpwError').classList.add('hidden'); $('setpwMsg').classList.add('hidden');
+    if (msg) { $('setpwError').textContent = msg; $('setpwError').classList.remove('hidden'); }
+    try { $('setpwEmail').value = $('loginEmail').value || $('setpwEmail').value; } catch (e) {}
+    setTimeout(() => { try { $('setpwEmail').focus(); } catch (e) {} }, 50);
   }
   // ===== 人ごとの設定（2026-12-02）: 上のメニュー・☰ その他・会社ボタンの並び、編集パネルの大項目の開き方 =====
   //  user_prefs の表（SETUP_USER_PREFS.sql）にアカウントごとに残す（どのパソコン・スマホでも同じ）。表が無い時はこのブラウザに残す
@@ -8575,6 +8699,20 @@
     setTimeout(() => { try { $('signupEmail').focus(); } catch (e) {} }, 50);
   }
   $('toSignupLink').addEventListener('click', (e) => { e.preventDefault(); showSignupPane(); });
+  $('toSetpwLink').addEventListener('click', (e) => { e.preventDefault(); showSetpwPane(); });
+  $('setpwToLogin').addEventListener('click', (e) => { e.preventDefault(); $('setpwPane').classList.add('hidden'); showLoginPane(); });
+  $('setpwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('setpwForm').querySelector('button[type="submit"]'); btn.disabled = true;
+    $('setpwError').classList.add('hidden'); $('setpwMsg').classList.add('hidden');
+    try {
+      const r = await fetch('/api/customer-account', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'setpw-link', email: $('setpwEmail').value.trim() }) });
+      let j = null; try { j = await r.json(); } catch (x) { j = null; }
+      if (!r.ok || !j || j.error) throw new Error((j && j.error) || ('送れませんでした（' + r.status + '）'));
+      $('setpwMsg').textContent = j.message || 'メールを送りました'; $('setpwMsg').classList.remove('hidden');
+    } catch (err) { $('setpwError').textContent = String(err.message || err); $('setpwError').classList.remove('hidden'); }
+    finally { btn.disabled = false; }
+  });
   $('toLoginLink').addEventListener('click', (e) => { e.preventDefault(); showLoginPane(); });
 
   $('signupForm').addEventListener('submit', async (e) => {
@@ -9926,13 +10064,16 @@
     populateCompanySelects();
     let sess = null;
     try { sess = await store.getSession(); } catch (e) { sess = null; }
+    clearAuthHash();
     if (sess) {
       currentUser = sess;
       try { cases = await store.fetchCases(); } catch (e) { cases = []; onPersistError(e); }
       store.subscribe(onRemoteChange);
       showApp();
+      if (AUTH_LINK.setpw && store.mode === 'supabase') openSetPasswordDialog();   // 招待・決め直しのリンクから来た
     } else {
       showLogin();
+      if (AUTH_LINK.expired || AUTH_LINK.setpw) showSetpwPane('リンクの期限が切れているか、もう使われています。下からもう一度「パスワードを決めるメール」を送ってください。');
     }
   }
   init();
