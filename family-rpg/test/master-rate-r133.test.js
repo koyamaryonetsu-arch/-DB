@@ -11,7 +11,7 @@ import { TRIALS } from '../public/js/shared/data/job-trials.js';
 import { SKILL_UPS } from '../public/js/shared/data/skill-ups.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import {
-  jobBonus, masterBonus, masterShare, masterRate, tierOf, tierCapOf, capOf, trialPower, breakText, rateNote,
+  jobBonus, masterBonus, masterShare, masterRate, rateIn, tierOf, tierCapOf, capOf, trialPower, breakText, rateNote,
   TIER_RATE, TIER_CAP, STAT_CAP, HIDDEN, HIDDEN_KEYS, GROW_STATS,
 } from '../public/js/shared/job-bonus.js';
 import { jobUpBonus, growthSummary } from '../public/js/shared/world/growth.js';
@@ -68,6 +68,22 @@ test('率: ほかの 職業の 時は 率を かける・その 職業の 時は
   assert.ok(near(r.str, 0.01 * 0.3 + masterBonus('battlemaster').str * 0.5), String(r.str));
   assert.equal(rateNote('warrior'), '基本職は30%');
   assert.equal(rateNote('hero'), '超級職は70%');
+});
+
+test('率: 今の 職業に なる ために 極めた 職業（転職の 条件を さかのぼった 職業）は 100%（格ごとの 上限は ある）', () => {
+  // 勇者の 道: 戦士・武闘家・バトルマスター など（jobs.js の jobAncestry）。物語の ボスの 物さし（tools/sim-jobs.mjs の jobChar）と 同じ
+  const c = char('hero', 100, { hero: 10, warrior: 10, battlemaster: 10, railman: 10, pirate: 10 });
+  const r = jobBonus(c);
+  assert.ok(near(r.tiers[0].sum.str, 0.01), '戦士 100%（鉄道員は 力が ない）');
+  assert.ok(near(r.tiers[0].sum.def, 0.01 + 0.01 * 0.3), '戦士 100%・鉄道員 30%');
+  assert.ok(near(r.tiers[1].sum.str, masterBonus('battlemaster').str + masterBonus('pirate').str * 0.5), 'バトルマスター 100%・海賊 50%');
+  // 魔法使いの 時は 戦士も バトルマスターも ふつうの 率
+  const m = jobBonus(c, 'mage');
+  assert.ok(near(m.tiers[1].sum.str, (masterBonus('battlemaster').str + masterBonus('pirate').str) * 0.5));
+  assert.equal(rateIn('warrior', 'hero'), 1);
+  assert.equal(rateIn('warrior', 'mage'), 0.3);
+  assert.equal(rateIn('hero', 'loto_hero'), 1);
+  assert.equal(rateIn('hero', 'daikenja', 2), 0.9);
 });
 
 // ───── 2. 格ごとの 上限 ─────
@@ -178,9 +194,12 @@ test('文: 突破の 文・マスターの 知らせ・Lv11〜 の 行', () => {
   assert.equal(breakText(leg, 1), '突破1：技の強さ+10%・いつも効く率95%');
   // マスターの 知らせ（率を かけた 数と「（基本職は30%）」）
   const w = jobUpBonus('warrior', 9, 10, '戦士');
-  assert.equal(w.master, 'これからは、どの職業でも\n力+0.3%・身の守り+0.3%・会心の出やすさ+0.2%・受けるダメージへり+0.2%（基本職は30%）');
+  assert.equal(w.master, 'これからは、どの職業でも\n力+0.3%・身の守り+0.3%・会心の出やすさ+0.2%・受けるダメージへり+0.2%（基本職は30%。戦士の先の職業の時は100%）');
   const bm = jobUpBonus('battlemaster', 9, 10, 'バトルマスター');
-  assert.ok(bm.master.endsWith('（上級職は50%）') && bm.master.includes('力+2.5%'), bm.master);
+  assert.ok(bm.master.endsWith('（上級職は50%。バトルマスターの先の職業の時は100%）') && bm.master.includes('力+2.5%'), bm.master);
+  // 先の 職業が ない 職業（幻の職業）は 率だけ
+  const ph = pick(4);
+  assert.ok(jobUpBonus(ph, 9, 10, 'X').master.endsWith('（幻の職業は100%）'));
   // Lv11〜（試練の あと）の 行
   assert.equal(jobUpBonus('hero', 15, 16, '勇者', 2).line, 'ボーナス：最大HP+1%・力+1%・会心の出やすさ+0.5%・状態異常にかからない率+1%（勇者の時。ほかの職業の時は90%）');
   // 戦いの あとの まとめ（who の tr を 見る）
@@ -214,27 +233,29 @@ const textOf = (box) => box.kids.map((k) => k.textContent).join('\n');
 
 test('画面: 転職の 画面（神殿）に 格ごとの 合計と 上限・職業突破・率の せつめい', async () => {
   const { bonusBox } = await import('../public/js/client/ui/job-bonus-view.js');
-  const c = char('mage', 120, { warrior: 10, monk: 10, battlemaster: 10, hero: [20, 2] });
+  // 戦士は 勇者に なる ために 極めた 職業（100%）・鉄道員は ちがう（30%）・海賊も ちがう（50%）
+  const c = char('mage', 120, { warrior: 10, railman: 10, pirate: 10, hero: [20, 2] });
   const t = withDom(() => textOf(bonusBox(c, 'hero')));
   assert.ok(t.includes('格ごとの合計と上限'), t);
   assert.ok(t.includes('勇者の分（100%）'), t);
-  assert.ok(t.includes('基本職から（2つ・30%）') && t.includes('上級職から（1つ・50%）'), t);
-  assert.ok(/力\+0\.6%（上限は\+6%）/.test(t), t);
+  assert.ok(t.includes('基本職から（2つ・30〜100%）') && t.includes('上級職から（1つ・50%）'), t);
+  assert.ok(/力\+1%（上限は\+6%）/.test(t), t);
+  assert.ok(t.includes('勇者になるために極めた職業は100%'), t);
   assert.ok(t.includes('職業突破　突破2：技の強さ+20%・いつも効く率90%'), t);
   assert.ok(t.includes('三の試練を越えたら　突破3：技の強さ+30%・いつも効く率100%'), t);
   assert.ok(t.includes('基本職30%・上級職50%・超級職70%・伝説の職業85%・幻の職業100%。職業突破1回で+10%'), t);
-  assert.ok(t.includes('マスターしたので、どの職業でも：') && t.includes('（超級職は90%）'), t);
+  assert.ok(t.includes('マスターしたので、どの職業でも：') && t.includes('（超級職は90%。勇者の先の職業の時は100%）'), t);
   // まだ 突破して いない 超級職・試練の ない 職業
   const t2 = withDom(() => textOf(bonusBox(char('mage', 80, { daikenja: 10 }), 'daikenja')));
   assert.ok(t2.includes('職業突破　まだない（いつも効く率70%）') && t2.includes('一の試練を越えたら　突破1：技の強さ+10%・いつも効く率80%'), t2);
   const t3 = withDom(() => textOf(bonusBox(char('mage', 80, {}), 'warrior')));
-  assert.ok(!t3.includes('職業突破　') && t3.includes('マスターしたら、どの職業でも：') && t3.includes('（基本職は30%）'), t3);
+  assert.ok(!t3.includes('職業突破　') && t3.includes('マスターしたら、どの職業でも：') && t3.includes('（基本職は30%。戦士の先の職業の時は100%）'), t3);
 });
 
 test('画面: メニュー（強さ）に 格ごとの 合計と 上限・職業突破の 行', async () => {
   const { nowBonusBox } = await import('../public/js/client/ui/job-bonus-view.js');
   const { trialStatusBox, breakRowsOf } = await import('../public/js/client/ui/job-trials.js');
-  const c = char('hero', 120, { warrior: 10, hero: [20, 2], daikenja: [15, 1] });
+  const c = char('hero', 120, { railman: 10, hero: [20, 2], daikenja: [15, 1] });
   const t = withDom(() => textOf(nowBonusBox(c)));
   assert.ok(t.includes('格ごとの合計と上限') && t.includes('基本職から（1つ・30%）') && t.includes('超級職から（1つ・80%）'), t);
   const rows = breakRowsOf(c);

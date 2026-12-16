@@ -79,7 +79,7 @@ test('決まり: マスター前の 職業は 1つ だけ（今の 職業）・�
   assert.equal(b.total.crit, HIDDEN.crit.cap);
   for (const [k, v] of Object.entries(b.total)) assert.ok(v <= capOf(k) + 1e-9, k);
   // どの 職業でも 同じ（ぜんぶ マスター）
-  assert.deepEqual(jobBonus(big, 'priest').total, jobBonus(big, 'hero').total);
+  assert.equal(jobBonus(big, 'priest').total.str, jobBonus(big, 'hero').total.str);
 });
 
 test('決まり: 前の セーブ（職業の Lv だけ）から 計算する。セーブの 形は 変わらない', () => {
@@ -111,7 +111,7 @@ test('知らせ: 職業の レベルアップで 増えた ボーナス（その
 test('知らせ: マスターした 時は「これからは、どの職業でも」と いつでも 効く 合計', () => {
   const g = growthSummary('ユウ', [], [{ job: 'hero', lv: JOB_MAX_LEVEL, gains: {}, learned: [], unlocked: [], hinted: [] }]);
   const note = g.notes.find((l) => l.startsWith('★ ユウは勇者をマスターした！'));
-  assert.equal(note, `★ ユウは勇者をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('hero'))}（超級職は70%）`);
+  assert.equal(note, `★ ユウは勇者をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('hero'))}（超級職は70%。勇者の先の職業の時は100%）`);
   assert.ok(/力\+\d+(\.\d)?%/.test(note) && /会心の出やすさ\+/.test(note), note);
   assert.ok(!g.lines.some((l) => l.startsWith('ボーナス：')), 'マスターの 時は ボーナスの 行は 出さない（★に まとめる）');
   // マスターの 後（試練の Lv11〜）は どの 職業でも
@@ -163,7 +163,7 @@ for (const offline of [false, true]) {
     await q.bot.settle(8000);
     assert.equal(q.c.jobs.warrior.lv, 10);
     const l2 = q.bot.battles.at(-1).lines;
-    assert.ok(l2.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('warrior'))}（基本職は30%）`), l2.join('/'));
+    assert.ok(l2.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('warrior'))}（基本職は30%。戦士の先の職業の時は100%）`), l2.join('/'));
   });
 }
 
@@ -181,7 +181,7 @@ test('知らせ: 修行の書で 上がった 時も', async () => {
   p.c.jobs.warrior.b = jobBattlesForLevel(10, 0) - 1;
   const t10 = use();
   assert.equal(p.c.jobs.warrior.lv, 10);
-  assert.ok(t10.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('warrior'))}（基本職は30%）`), t10);
+  assert.ok(t10.includes(`★ ユウは戦士をマスターした！\nこれからは、どの職業でも\n${fmtBonusList(masterShare('warrior'))}（基本職は30%。戦士の先の職業の時は100%）`), t10);
 });
 
 // ───── 画面（転職の プレビュー・メニューの「強さ」）─────

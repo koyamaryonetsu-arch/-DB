@@ -28,13 +28,13 @@ export function learnName(id, who = null) {
 // 職業Lv from → to で ふえた ボーナスの 文（jn … 職業の 名前 / tr … 職業突破の 数）
 //   { line: 'ボーナス：…（戦士の時）' か null, master: 'これからは、どの職業でも…' か null }
 //   マスター前の 分は その 職業の 時 だけ・マスター（Lv10）した 時は いつでも 効く 合計・マスターの 後（試練の Lv11〜）は どの 職業でも
-//   第133回 G2: ほかの 職業の 時は 格の 率（基本職 30% …）。マスターの 知らせは 率を かけた 数と「（基本職は30%）」
+//   第133回 G2: ほかの 職業の 時は 格の 率（基本職 30% …）。マスターの 知らせは 率を かけた 数と「（基本職は30%。戦士の先の職業の時は100%）」
 //     Lv11〜 の 行は 100% の 数と「（勇者の時。ほかの職業の時は70%）」（率が 100% なら「（どの職業でも）」）
 export function jobUpBonus(job, from, to, jn = job, tr = 0) {
   if (to <= from) return { line: null, master: null };
   if (from < JOB_MAX_LEVEL && to >= JOB_MAX_LEVEL) {
     const t = fmtBonusList(masterShare(job, to, tr));
-    return { line: null, master: t ? `これからは、どの職業でも\n${t}（${rateNote(job, tr)}）` : null };
+    return { line: null, master: t ? `これからは、どの職業でも\n${t}（${rateNote(job, tr, jn)}）` : null };
   }
   const t = fmtBonusList(grantSum(job, from, to));
   if (!t) return { line: null, master: null };

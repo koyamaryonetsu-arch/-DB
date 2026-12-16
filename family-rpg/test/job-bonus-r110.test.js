@@ -71,7 +71,7 @@ test('技を 覚える レベルは 何も 増えない・覚えない レベル
 });
 
 // 第112回 B班: 前の「Lv2〜5 は 同じ ランク・Lv6〜 は 系統」の テストを 新しい きまりに なおした
-test('マスター前の 分は その 職業の 時だけ・マスター後は どの 職業でも いつも 効く（ランク・系統は 見ない）', () => {
+test('マスター前の 分は その 職業の 時だけ・マスター後は どの 職業でも いつも 効く（第133回 G2: ほかの 職業の 時は 格の 率。その 職業に なる ために 極めた 職業は 100%）', () => {
   const sum = (o) => Object.values(o).reduce((x, y) => x + y, 0);
   // Lv9 までに ボーナスの ある 基本職 と、その 先の 上級職（前の 系統）・ほかの 上級職・同じ ランク・上の ランク
   const src = ALL_JOBS.find((j) => tierOf(j) === 0 && jobGrants(j).some((g) => g.lv < JOB_MAX_LEVEL) && ALL_JOBS.some((u) => tierOf(u) === 1 && jobAncestry(u).has(j)));
@@ -89,7 +89,10 @@ test('マスター前の 分は その 職業の 時だけ・マスター後は 
   const ten = (cur) => jobBonus(char(cur, 50, { [src]: JOB_MAX_LEVEL })).raw;
   const all = ten(src);
   assert.ok(sum(all) > sum(nine(src)) - 1e-9);
-  for (const cur of [up, other, same, sup, 'loto_hero']) assert.deepEqual(ten(cur), masterShare(src), `${src} マスター → ${cur}`);
+  //   その 職業に なる ために 極めた 職業（jobAncestry）は 100%
+  for (const cur of [up, other, same, sup, 'loto_hero']) assert.deepEqual(ten(cur), jobAncestry(cur).has(src) ? all : masterShare(src), `${src} マスター → ${cur}`);
+  assert.ok(jobAncestry(up).has(src) && !jobAncestry(other).has(src));
+  assert.notDeepEqual(ten(up), ten(other));
   assert.ok(bonusActive(src, 10, other) && bonusActive(src, 25, sup));
   // マスターした 分は、もらった ぜんぶ（Lv2〜10）
   const want = {};
@@ -98,6 +101,8 @@ test('マスター前の 分は その 職業の 時だけ・マスター後は 
   // 試練の Lv11〜 の 分も マスターの 後 なので どの 職業でも（ほかの 職業の 時は 率と 格ごとの 上限）
   const h = (cur) => jobBonus(char(cur, 80, { hero: JOB_TOP_LEVEL })).raw;
   for (const [k, v] of Object.entries(h('hero'))) assert.ok(Math.abs(h('warrior')[k] - Math.min(v * masterRate('hero'), tierCapOf(k, 2))) < 1e-9, k);
+  // 勇者の 先の 職業（ロトの勇者）の 時は 100%（格ごとの 上限まで）
+  for (const [k, v] of Object.entries(h('hero'))) assert.ok(Math.abs(h('loto_hero')[k] - Math.min(v, tierCapOf(k, 2))) < 1e-9, k);
   assert.ok(sum(h('warrior')) > sum(jobBonus(char('warrior', 80, { hero: JOB_MAX_LEVEL })).raw));
   // ちがう 職業の プレビュー（cur を わたす）は その 職業に ついた 時と 同じ
   const p = char('warrior', 50, { [src]: JOB_MAX_LEVEL - 1, [up]: 5 });
@@ -107,7 +112,7 @@ test('マスター前の 分は その 職業の 時だけ・マスター後は 
   const m2 = char(up, 50, { [src]: JOB_MAX_LEVEL, [up]: 5 });
   const both = jobBonus(m2).raw;
   const mine = jobBonus(char(up, 50, { [up]: 5 })).raw;
-  const share = masterShare(src);
+  const share = all; // src は up に なる ために 極めた 職業（100%）
   for (const k of new Set([...Object.keys(share), ...Object.keys(mine)])) assert.ok(Math.abs((both[k] || 0) - (share[k] || 0) - (mine[k] || 0)) < 1e-9, k);
 });
 

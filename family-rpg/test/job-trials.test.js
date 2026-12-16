@@ -183,7 +183,9 @@ test('マスター: Lv10 より 上でも「マスター」の あつかい（�
   const mp = mpCost({ ...c, job: 'hero' }, 'hr_gigadein');
   c.job = 'warrior';
   c.jobs.warrior = { lv: 1, b: 0 };
-  assert.ok(mpCost(c, 'hr_gigadein') <= mp);
+  // 第133回 G2: 戦士の 時は マスターの ボーナスの 率が ちがう（MPへりが 少し 小さい）ので、ペナルティが ない（ボーナスなしの MP いか）ことを 見る
+  assert.ok(mp <= mpCost({ job: 'warrior', jobs: { warrior: { lv: 1, b: 0 } } }, 'hr_gigadein'));
+  assert.ok(mpCost(c, 'hr_gigadein') <= mpCost({ job: 'warrior', jobs: { warrior: { lv: 1, b: 0 } } }, 'hr_gigadein'));
 });
 
 // ───────────── Lv11〜 の 強さ ─────────────
