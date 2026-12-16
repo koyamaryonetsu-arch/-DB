@@ -85,12 +85,13 @@ export function expGain(char, exp, catchLv = 0) {
   return Math.max(1, Math.round(exp * levelExpMult(lv)));
 }
 
-// 敵 1体の 追いつきの レベル（物語の 魔物は ＋STORY_MARGIN・レベルを かえた 魔物は storyTopLv まで）
+// 敵 1体の 追いつきの レベル（物語の 魔物は ＋STORY_MARGIN・レベルや 強さを かえた 魔物は storyTopLv まで）
 export function enemyCatchLv(c) {
   const lv = Number(c?.lv);
   if (!Number.isFinite(lv) || lv <= 0) return 0;
   const base = MONSTERS[c.species]?.lv;
-  const story = Number.isFinite(base) && Math.abs(lv - base) < 0.01 && !String(c.species).startsWith('tm_');
+  // 強くした（rewardK）・レベルを かえた 魔物は 物語の 魔物と しない（ひみつのダンジョンで 階と 同じ レベルの 魔物も）
+  const story = Number.isFinite(base) && Math.abs(lv - base) < 0.01 && !c.rewardK && !c.rewardExpK && !String(c.species).startsWith('tm_');
   return story ? lv + STORY_MARGIN : Math.min(lv, storyTopLv());
 }
 

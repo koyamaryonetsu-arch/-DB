@@ -278,6 +278,8 @@ test('第133回 G1: 追いつきの レベル … 物語の 魔物は ＋3（ボ
   // レベルを かえた 魔物（ひみつのダンジョン・宝の洞窟・強敵 など）… その レベル。物語の 上限まで
   assert.equal(enemyCatchLv({ side: 'enemy', species: 'wolf', lv: 120 }), 120);
   assert.equal(enemyCatchLv({ side: 'enemy', species: 'wolf', lv: 400 }), top);
+  // レベルは 同じでも 強くした 魔物（ひみつのダンジョンの 深い 階で 階と 同じ レベルの 魔物）… ＋3 なし
+  assert.equal(enemyCatchLv({ side: 'enemy', species: 'wolf', lv: MONSTERS.wolf.lv, rewardK: 1.7 }), MONSTERS.wolf.lv);
   // 戦い 1つ … いちばん 高い 敵（味方は 見ない）
   assert.equal(battleCatchLv(null), 0);
   assert.equal(battleCatchLv({ combatants: [{ side: 'ally', lv: 170 }, wolf, { side: 'enemy', species: 'wolf', lv: 133 }, { side: 'enemy' }] }), 133);
