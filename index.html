@@ -751,7 +751,7 @@
             <datalist id="rPersonList"></datalist>
           </div>
           <div class="form-row" data-mode="simple">
-            <label for="category">種別</label>
+            <label for="category">種別 <span class="field-hint ryo-only">「メモ」にした案件は、客先には見えません（社内だけ）</span></label>
             <select id="category">
               <option value="">選択してください</option>
               <option value="空調更新" title="空調機・室外機・熱源の入れ替え・新設（TOHO のシアター系統はプロジェクト）">空調更新</option>
@@ -763,6 +763,7 @@
               <option value="メモ" title="社内のメモ（客先には見えません）">メモ</option>
               <option value="その他">その他</option>
             </select>
+            <div id="memoCatNote" class="memo-cat-note ryo-only hidden">🔒 種別が「メモ」なので、この案件は客先の画面（一覧・カレンダー）に出ません</div>
           </div>
           <!-- 内容（2026-12-14 基本と一緒に） -->
           <div class="form-row form-row-wide" data-mode="simple">

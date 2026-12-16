@@ -4276,7 +4276,7 @@
         ${editableTd(c, 'receivedDate', fmtDateShort(c.receivedDate))}
         ${editableTd(c, 'tcPerson', escapeHtml(stripHonorific(c.tcPerson)))}
         ${editableTd(c, 'rPerson', escapeHtml(c.rPerson))}
-        ${editableTd(c, 'category', needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：TOHO の決裁番号が必要です">${escapeHtml(c.category)}</span>` : escapeHtml(c.category))}
+        ${editableTd(c, 'category', needsApprovalNo(c) ? `<span class="cat-approval" title="見積り金額（税抜）が3万円以上：TOHO の決裁番号が必要です">${escapeHtml(c.category)}</span>` : c.category === 'メモ' ? '<span class="cat-memo" title="種別が「メモ」の案件は、客先には見えません（社内だけ）">🔒メモ</span>' : escapeHtml(c.category))}
         ${editableTd(c, 'title', escapeHtml(c.title || ''), 'col-title' + (isPrivileged(currentUser) && statusOf(c) === '見積り中' ? ' quote-blink' : ''))}
         ${editableTd(c, 'content', dupBadgeHtml(c) + escapeHtml(c.content), 'content-cell')}
         ${editableTd(c, 'customerMemo', escapeHtml(c.customerMemo), 'col-customer-memo')}
@@ -4805,6 +4805,7 @@
       $('tcPerson').value = caseObj.tcPerson || '';
       $('rPerson').value = caseObj.rPerson || '';
       $('category').value = caseObj.category || '';
+      renderMemoCatNote();
       $('content').value = caseObj.content || '';
       setDateField('surveyDate', caseObj.surveyDate);
       if (!caseObj.surveyDate && caseObj.surveyAdjusting) $('surveyDate').value = '調整中';   // 2026-12-11
@@ -4851,6 +4852,7 @@
     document.body.classList.add('drawer-open');
     modalSnapshot = caseFormSnapshot();
     modalHistPush();
+    renderMemoCatNote();
     // 内容・メモは全文が見えるよう、開いた直後に高さを中身に合わせて拡張
     // 社内アドバイスも、社内メモと同じく開いた時に中身に合わせて広げる（2026-11-24 スマホで小さく見づらかった）
     requestAnimationFrame(() => { ['content', 'memo', 'customerMemo', 'adviceNote'].forEach((id) => { if ($(id)) autoGrowTextarea($(id)); }); });
@@ -5202,6 +5204,9 @@
     if (caseFormSnapshot() !== modalSnapshot && !confirm('保存していない変更があります。\n保存せずに閉じますか？')) { modalHistPush(); return; }
     closeModal();
   });
+  // 種別が「メモ」の時は、客先に見えないことを欄の下に出す（2026-12-16）
+  function renderMemoCatNote() { const n = $('memoCatNote'); if (n) n.classList.toggle('hidden', !($('category') && $('category').value === 'メモ' && isPrivileged(currentUser))); }
+  document.addEventListener('change', (e) => { if (e.target && e.target.id === 'category') renderMemoCatNote(); });
   function closeModal() {
     if (modalHist) { modalHist = false; modalHistSkip++; try { window.history.back(); } catch (e) { modalHistSkip--; } }
     const pendId = cmCaseId;

@@ -3190,3 +3190,7 @@ body.user-privileged .form-row.src-row-ai, body.user-privileged .form-row.src-ro
 body.user-privileged .form-row.src-row-mail { border-left-color: #bfdbfe !important; }
 body.user-privileged .form-row.src-row-hand { border-left-color: #e2e8f0 !important; }
 body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !important; }
+
+/* 種別「メモ」＝客先に見えない（2026-12-16） */
+.memo-cat-note { margin-top: 4px; padding: 4px 8px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 12px; }
+.cat-memo { color: #92400e; white-space: nowrap; }
