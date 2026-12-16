@@ -589,12 +589,12 @@ export function catchUpExp(char, exp) {
 }
 
 // けいけんちを えて レベルアップ。 もどりち: レベルアップ情報の 配列
-// 第133回 G1: opt.enemyLv … その 戦いの 敵の いちばん 高い レベル（data/exp-slow.js の 追いつき。戦い いがいは なし）
+// 第133回 G1: opt.catchLv … その 戦いの 追いつきの レベル（data/exp-slow.js の battleCatchLv。戦い いがいは なし）
 //   Lv100 から 上は 倍率が かかる（expGain。画面の 数も expGain で 出す）。opt.raw … 倍率を かけない（テスト・sim で レベルを そろえる 時だけ）
 export function gainExp(char, exp, opt = {}) {
   const ups = [];
   if (!(exp > 0)) return ups;
-  if (!opt.raw) exp = expGain(char, exp, opt.enemyLv);
+  if (!opt.raw) exp = expGain(char, exp, opt.catchLv);
   // 第43回 A: 追いつき（追いついたら catchUp を 消す）
   exp = catchUpExp(char, exp);
   char.exp += exp;

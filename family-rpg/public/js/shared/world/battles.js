@@ -8,7 +8,7 @@ import { pkExpMult, pkGoldMult, ballBefriendMult } from '../gear-r88-pokemon.js'
 import { abilityLabel } from '../ability-label.js';
 import { JOBS } from '../data/jobs.js';
 import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js';
-import { expGain, battleEnemyLv } from '../data/exp-slow.js';
+import { expGain, battleCatchLv } from '../data/exp-slow.js';
 import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal, hasKeyItem } from '../stats.js';
 // より道 2.0: 先回りの 品（data/quests-v2.js の QV_PREP。ボスの 戦いの がわが prepReady・prepUse で 見る）
 import { applyPrep, scaleByPeople, peopleCount } from '../data/quests-v2.js';
@@ -572,8 +572,8 @@ function finishBattle(world, ctx) {
     // （レベルが 上がる 前に きめる）
     const top = topLevel(battleTeamChars(world, ctx));
     const hat = (ch) => expHatMult(ch, top);
-    // 第133回 G1: 敵の いちばん 高い レベル（Lv100 から 上の 経験値の 倍率の 追いつき。data/exp-slow.js）
-    const enemyLv = battleEnemyLv(b);
+    // 第133回 G1: 追いつきの レベル（敵の いちばん 高い レベル。Lv100 から 上の 経験値の 倍率。data/exp-slow.js）
+    const catchLv = battleCatchLv(b);
     // レベルアップの まとめ（world/growth.js）: 人ごとの 行・★の 知らせ
     const own = {};
     for (const m of sessions) {
@@ -587,7 +587,7 @@ function finishBattle(world, ctx) {
       const lines = [];
       lines.push(res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
       // 実際に 入る 数（Lv100 から 上は へる。gainExp の 前に きめる）
-      const gotExp = expGain(c, myExp, enemyLv);
+      const gotExp = expGain(c, myExp, catchLv);
       if (gotExp > 0) lines.push(`${c.name}は${gotExp}ポイントの経験値をかくとく！${hm > 1 ? '（しあわせのぼうしで2倍）' : ''}${pkX > 1 ? '（がくしゅうそうちでふえた）' : ''}`);
       if (myGold > 0) lines.push(`${myGold}ゴールドを手に入れた！${pkG > 1 ? '（おまもりこばんでふえた）' : ''}`);
       c.gold = Math.min(9999999, c.gold + myGold);
@@ -613,7 +613,7 @@ function finishBattle(world, ctx) {
           }
         }
       }
-      const ups = gainExp(c, myExp, { enemyLv });
+      const ups = gainExp(c, myExp, { catchLv });
       let jups = [];
       if (JOBS[c.job] && (c.jobs[c.job]?.lv || 1) < jobLevelCap(c, c.job)) {
         jups = gainJobBattles(c, trainN);
@@ -625,7 +625,7 @@ function finishBattle(world, ctx) {
     // なかま: たたかいに でた なかまだけ そだつ。家族の キャラには おれいが とどく
     const compRows = [], compNotes = [], expLines = [];
     const grow = (ch, x, trains) => {
-      const { ups, jups } = growCompanion(ch, x * hat(ch), trains, enemyLv);
+      const { ups, jups } = growCompanion(ch, x * hat(ch), trains, catchLv);
       const g = growthSummary(ch.name, ups, jups, ch);
       compRows.push(...g.lines);
       compNotes.push(...g.notes);
@@ -634,7 +634,7 @@ function finishBattle(world, ctx) {
       const who = ctx.actorMap[a.id];
       if (who?.type !== 'support' || !who.char) continue;
       if (who.kind === 'family') {
-        if (who.char.ownerId) creditSupportOwner(world, who.char.ownerId, scaleExp(world.data.characters[who.char.ownerId], exp) * hat(who.char), gold, leaderName, enemyLv);
+        if (who.char.ownerId) creditSupportOwner(world, who.char.ownerId, scaleExp(world.data.characters[who.char.ownerId], exp) * hat(who.char), gold, leaderName, catchLv);
         continue;
       }
       const trains = !who.char.species ? trainN : 0;

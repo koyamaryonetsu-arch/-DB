@@ -5,9 +5,12 @@
 // ・Lv100 から … キャラの レベルで 倍率を かける（GROW_MULT の 表。あいだは なめらかに つなぐ）
 //     めやす（その レベルの 魔物と 戦った 時、1つ 上がるまでの 戦いの 回数。G1 実装メモ）
 //       Lv100：6回 / Lv120：12回 / Lv140：25回 / Lv160：50回 / Lv175〜：100回 くらい
-// ・物語の 追いつき … キャラの レベルが、その 戦いの 敵の いちばん 高い レベルより 低い 間は かけない（今と 同じ 早さ）
-//     ただし 敵の レベルは 物語の 魔物の いちばん 高い レベル（storyTopLv）まで しか 見ない
-//     （ひみつのダンジョンの 深い 階など、敵の レベルが どこまでも 上がる 所で 倍率が なく ならない ように）
+// ・物語の 追いつき … キャラの レベルが、その 戦いの「追いつきの レベル」より 低い 間は かけない（今と 同じ 早さ。battleCatchLv）
+//     追いつきの レベル = 敵の いちばん 高い レベル。ただし
+//       物語の 魔物（強さを かえていない 魔物）… ＋STORY_MARGIN（3）。ボスは その 場所の 魔物より 3つまで 上
+//         （第3部 第10章 … 森の 魔物 Lv110 → フクロウの ボス Lv113 など。物語の ボスの レベルまで 今と 同じ 早さで 届く）
+//       レベルを かえた 魔物（ひみつのダンジョン・宝の洞窟・強敵 など）… 物語の 魔物の いちばん 高い レベル（storyTopLv）まで
+//         （ひみつのダンジョンの 深い 階など、敵の レベルが どこまでも 上がる 所で 倍率が なく ならない ように）
 // ・戦い いがい（経験値の 本 など）は、その キャラの レベル だけで 倍率
 // ・家族・酒場の 仲間・魔物の 仲間 みんな 同じ（魔物の 仲間の 配合の 追いつき〈3倍〉は この あとに かかる。stats.js の gainExp）
 // ・必要経験値の 表（stats.js の expForLevel）は かえない。今の セーブの レベル・経験値も そのまま
@@ -62,26 +65,38 @@ export function storyTopLv() {
   return topCache || 1;
 }
 
-// 追いつきの 間か（キャラの レベルが、戦いの 敵の いちばん 高い レベル〈物語の 上限まで〉より 低い）
-export function expCatchingUp(char, enemyLv) {
+// 物語の 魔物の ボスは、その 場所の 魔物より ここまで 上
+export const STORY_MARGIN = 3;
+
+// 追いつきの 間か（キャラの レベルが 追いつきの レベルより 低い。上限は 物語の 魔物の いちばん 高い レベル ＋ STORY_MARGIN）
+export function expCatchingUp(char, catchLv) {
   const lv = char?.level || 1;
-  const e = Math.min(Number(enemyLv) || 0, storyTopLv());
+  const e = Math.min(Number(catchLv) || 0, storyTopLv() + STORY_MARGIN);
   return e > lv;
 }
 
 // 実際に 入る 経験値（倍率の あと。0 で なければ 1 いじょう）
-//   enemyLv … その 戦いの 敵の いちばん 高い レベル（戦い いがいは 0）。
+//   catchLv … その 戦いの 追いつきの レベル（battleCatchLv。戦い いがいは 0）。
 //   gainExp（stats.js）の 中で かける。画面の 数（「〇ポイントの経験値をかくとく！」）も これで 出す（gainExp の 前に よぶ）
-export function expGain(char, exp, enemyLv = 0) {
+export function expGain(char, exp, catchLv = 0) {
   if (!(exp > 0)) return 0;
   const lv = char?.level || 1;
-  if (lv < GROW_SLOW_FROM || expCatchingUp(char, enemyLv)) return exp;
+  if (lv < GROW_SLOW_FROM || expCatchingUp(char, catchLv)) return exp;
   return Math.max(1, Math.round(exp * levelExpMult(lv)));
 }
 
-// その 戦いの 敵の いちばん 高い レベル（battle.combatants の 敵。強くした 魔物は 強くした あとの レベル）
-export function battleEnemyLv(battle) {
+// 敵 1体の 追いつきの レベル（物語の 魔物は ＋STORY_MARGIN・レベルを かえた 魔物は storyTopLv まで）
+export function enemyCatchLv(c) {
+  const lv = Number(c?.lv);
+  if (!Number.isFinite(lv) || lv <= 0) return 0;
+  const base = MONSTERS[c.species]?.lv;
+  const story = Number.isFinite(base) && Math.abs(lv - base) < 0.01 && !String(c.species).startsWith('tm_');
+  return story ? lv + STORY_MARGIN : Math.min(lv, storyTopLv());
+}
+
+// その 戦いの 追いつきの レベル（battle.combatants の 敵で いちばん 高い もの）
+export function battleCatchLv(battle) {
   let top = 0;
-  for (const c of battle?.combatants || []) if (c?.side === 'enemy' && Number.isFinite(c.lv) && c.lv > top) top = c.lv;
+  for (const c of battle?.combatants || []) if (c?.side === 'enemy') top = Math.max(top, enemyCatchLv(c));
   return top;
 }
