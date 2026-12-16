@@ -9,7 +9,7 @@
 //   まるい 大きな 目・あごの 下の ふくろ）。コマ 0・1 … ふつう ／ 2・3 … 湖に 口を 近づけた（水を 飲もうと して いる）
 // ・ねむった ガブリュウ（c12d_gabryu_sleep。224×160）… まるく なって ねむる・Zzz（台本の showMon でも 使える）
 //   もとの お話の ない オリジナル
-import { fit, spark, bez } from './ch3-draw.js?v=3b6d6a8819f2';
+import { fit, spark, bez } from './ch3-draw.js?v=23d9ec4275c2';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

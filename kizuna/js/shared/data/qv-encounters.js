@@ -4,7 +4,7 @@
 // ・qv_w1〜qv_w4 … 手配の 魔物（フィールドで ふれると 始まる。にげられる。ボスの 曲）。強さは tools/sim-quests-v2.mjs で はかった
 // ・qv_w1_1〜qv_w4_4 … 手配の 魔物の 上の 段（上級〜幻。H 係。魔物は qv-monsters.js の QV_TIER_STATS。下の さいごで 作る）
 // ・qv_a1_bug … 出会いクエスト 1（灯台の 機械の 中の 歯車カブト）。完全オートでも 勝てる 軽い 戦い
-import { QV_TIER_TOP, tierEnc, tierMon } from './qv-tiers.js?v=3b6d6a8819f2';
+import { QV_TIER_TOP, tierEnc, tierMon } from './qv-tiers.js?v=23d9ec4275c2';
 
 export const FIXED_QV = {
   qv_w1: { group: [['qv_w_deer', 1, 1]], bg: 'snowforest', bgm: 'boss', canFlee: true, boss: true },

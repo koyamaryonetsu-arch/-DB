@@ -1,8 +1,8 @@
 // より道 2.0「攻めの クエスト」の クエストの 画面（docs/plan-quests-v2.md。表と きまりは shared/data/quests-v2.js）
 //   ・qvSection(g) … クエストの 画面（右の 見本）に「受けている」「見つけた（あとで）」「おわった」・もらった 称号
 //   ・qvView(menu) … 「クエスト」を えらんだ 時: 受けて いる 物を えらぶと「やめる？」（サーバーの world/quests-v2.js の qvMenu）
-import { el, toast, confirmBox } from './dom.js?v=3b6d6a8819f2';
-import { qvScreen, qvTitles } from '../../shared/data/quests-v2.js?v=3b6d6a8819f2';
+import { el, toast, confirmBox } from './dom.js?v=23d9ec4275c2';
+import { qvScreen, qvTitles } from '../../shared/data/quests-v2.js?v=23d9ec4275c2';
 
 const CSS = `
 .qdot.qv { background: #ff9a3a; }

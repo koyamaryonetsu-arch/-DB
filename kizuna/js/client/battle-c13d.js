@@ -4,8 +4,8 @@
 //       湖へ にげる すがた（c13d_shadow_flee。消えない）
 // ・しるし（え の 下）: ポケット団「道具を持ってる！ねらえ！」／ ほしがりの影「攻撃を集めろ！」と 取りもどす までの ゲージ・ひるんだ 番は「ひるんだ！」
 // ・大きな 知らせ: 道具を 出した・使った・落とした・座りこんだ・手を のばした・うばった・取りもどした・勝った（降参・にげた）
-import { C13D_TRIO, C13D_SHADOW, C13D_SHADOW_FLEE, SHADOW_NAME, POCKET_NAME } from '../shared/data/monsters-c13d.js?v=3b6d6a8819f2';
-import { monsterCanvas } from './render/monsters.js?v=3b6d6a8819f2';
+import { C13D_TRIO, C13D_SHADOW, C13D_SHADOW_FLEE, SHADOW_NAME, POCKET_NAME } from '../shared/data/monsters-c13d.js?v=23d9ec4275c2';
+import { monsterCanvas } from './render/monsters.js?v=23d9ec4275c2';
 
 export const FLEE_ART = C13D_SHADOW_FLEE;
 // 全体の 技は がめんの まん中に 大きく（client/battle-ch4.js の SCREEN_ANIMS）
