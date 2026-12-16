@@ -3205,3 +3205,4 @@ body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !import
 .acct-cpw-v code { font-size: 15px; font-weight: 700; letter-spacing: .04em; background: #fff; border: 1px solid #e5e7eb; border-radius: 4px; padding: 1px 6px; user-select: all; }
 .setpw-l { display: block; margin: 8px 0; font-size: 13px; }
 .setpw-l input { display: block; width: 100%; margin-top: 4px; }
+.mst-hq .hq-name { width: 9em; font-weight: 700; }
