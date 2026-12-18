@@ -80,10 +80,10 @@
     'origin', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
     'urgent', 'other_vendor', 'other_amount', 'other_rate'   // 🚩 緊急・他社案件（保守会社名・金額・利率）は TOHO にも見せる（2026-11-19）
   ].join(',');
-  const STATUS_FILTER_OPTIONS_RYO  = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済'];
-  const STATUS_FILTER_OPTIONS_TOHO = ['', '受付','見積り中','見積り提出済','作業中','完了','請求済','入金済']; // values unchanged; labels swap
+  const STATUS_FILTER_OPTIONS_RYO  = ['', '受付','見積り中','見積り提出済','作業中','完了'];
+  const STATUS_FILTER_OPTIONS_TOHO = ['', '受付','見積り中','見積り提出済','作業中','完了']; // values unchanged; labels swap
   // ステータス絞り込みの並び順（列フィルタで status を出す時の順序）
-  const STATUS_FILTER_ORDER = ['受付','調査日調整中','調査日確定','仕様検討中','見積り中','見積り提出済','受注','日程調整中','作業日確定','作業中','対応済み','観察','客先対応中','他社対応','請求済','入金済','保留','取り下げ','完了','失注'];
+  const STATUS_FILTER_ORDER = ['受付','調査日調整中','調査日確定','仕様検討中','見積り中','見積り提出済','受注','日程調整中','作業日確定','作業中','対応済み','観察','客先対応中','他社対応','保留','取り下げ','完了','失注'];
   // ログイン時に既定で非表示にするステータス（ステータス列のチェックボックスから外れた状態にする）。
   // 「全件表示」ボタンで一時的に全部見せられる。
   // トップ画で最初は隠す状態（「表示する状態 ▾」で1つずつ表示/非表示を切り替えられる）
@@ -92,6 +92,8 @@
   const CLOSED_FOR_TASKS = ['完了', '入金済', '取り下げ', '失注'];
   // 終了した案件（二重登録の判定では比較対象から外す）
   const TERMINAL_LIKE_STATUSES = new Set(['完了', '入金済', '取り下げ', '失注']);
+  // 前のステータス（2026-12-18〜 請求書を発行したら「完了」にまとめた）。手で選ぶ欄には出さない（前に手で選んだ案件はそのまま出す）
+  const LEGACY_STATUSES = new Set(['請求済', '入金済']);
 
   // 客先マスタ: 劇場の正式名称・親会社・住所
   // ※ 住所はベストエフォート（Claude学習データ）。運用前にマスター画面で要確認・修正。
@@ -1890,12 +1892,8 @@
     // 客先の画面には社内メモが無いので、DB が社内メモから決めた印（hold_flag）も見る（2026-12-09 菱熱は保留・客先は受付、とずれていた）
     const today = todayStr();
     const e = effDates(c);
-    // 作業完了日の月の翌月末を過ぎたら「完了」（請求・入金に関係なく。2026-12-11 小山さん）
-    if (e.workEndDate && today > endOfNextMonth(e.workEndDate)) return '完了';
-    if (e.paymentDate && c.paymentConfirmed !== false) return '入金済'; // 確認済のみ入金済（予定は請求済のまま）
-    if (e.invoiceDate)  return '請求済';
-    // 見積り0円（無償対応）で作業開始日・終了日が入っていれば「完了」
-    if (isZeroAmount(c) && e.workStartDate && e.workEndDate) return '完了';
+    // 完了: 請求書を発行した（請求書発行日が入った）時だけ。0円の案件も同じ。入金は「完了」の下に出す（2026-12-18 小山さん）
+    if (e.invoiceDate) return '完了';
     // 対応済み: 作業完了日を過ぎたら（その日までは作業中・作業日確定。2026-12-14）
     if (e.workEndDate && today > e.workEndDate) return '対応済み';
     if (e.workStartDate && e.workStartDate <= today) return '作業中';
@@ -2067,6 +2065,11 @@
       if (!c.quoteDate) out.push('<span class="q-note" title="見積り金額は入っていますが、見積り提出日が空です">提出日なし</span>');
     }
     if (hasEstimateAmount(c) && isRough(c)) out.push('<span class="q-note q-rough" title="見積り金額は概算です">概算</span>');
+    // 完了（請求書を発行した）の下に入金の状態（2026-12-18）
+    if (st === '完了' && c.invoiceDate) {
+      if (c.paymentDate && c.paymentConfirmed !== false) out.push(`<span class="q-note q-paid" title="入金日 ${escapeHtml(fmtDateShort(c.paymentDate))}">入金済</span>`);
+      else out.push(`<span class="q-note q-unpaid" title="請求書発行日 ${escapeHtml(fmtDateShort(c.invoiceDate))}${c.paymentDate ? '・入金予定 ' + escapeHtml(fmtDateShort(c.paymentDate)) : ''}">入金まだ${c.paymentDate ? '（予定 ' + escapeHtml(fmtDateShort(c.paymentDate)) + '）' : ''}</span>`);
+    }
     return out.length ? `<span class="q-notes">${out.join('')}</span>` : '';
   }
   function statusDisplayLabel(code) {
@@ -2319,7 +2322,7 @@
     if (!show) return;
     const sel = $('statusOverrideSel');
     sel.innerHTML = `<option value="">自動（今は「${escapeHtml(statusDisplayLabel(deriveStatus(c)))}」）</option>` +
-      Object.keys(STATUS_SORT_ORDER).map((code) => `<option value="${escapeHtml(code)}"${c.statusOverride === code ? ' selected' : ''}>${escapeHtml(statusDisplayLabel(code))}</option>`).join('');
+      Object.keys(STATUS_SORT_ORDER).filter((code) => !LEGACY_STATUSES.has(code) || c.statusOverride === code).map((code) => `<option value="${escapeHtml(code)}"${c.statusOverride === code ? ' selected' : ''}>${escapeHtml(statusDisplayLabel(code))}</option>`).join('');
   }
   // 編集画面の「🏢 他社案件」（菱熱・TOHO の案件だけ）。支払額はその場で計算
   function renderOtherRow() {
@@ -2716,7 +2719,7 @@
   // ===== ⑤ 状態ごとの件数ボタン（押すとその状態だけ・もう一度押すと戻る）＋注意ボタン =====
   // 注意ボタンでの絞り込み: '' = なし / 'row-red' = 見積り遅れ / 'row-yellow' = 初動報告まだ / 'row-orange' = 調査日未定（行の色と同じ意味）
   let attentionFilter = '';
-  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '調査日確定', '仕様検討中', '見積り中', '見積り提出済', '受注', '日程調整中', '作業日確定', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+  const CHIP_STATUS_ORDER = ['受付', '調査日調整中', '調査日確定', '仕様検討中', '見積り中', '見積り提出済', '受注', '日程調整中', '作業日確定', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '完了', '保留', '取り下げ', '失注'];
   // 色の凡例（トップ・菱熱だけ）: 行の色と、ステータスの色。「たたむ」で小さくできる（ブラウザごとに覚える）
   const LEGEND_KEY = 'colorLegendOpenV1';
   // 凡例に出す「このステータスになる条件」（2026-12-14。マウスを合わせると出る・スマホはタップ）
@@ -2733,11 +2736,9 @@
     '客先対応中': '手で選ぶ（初動報告で A・B 工事を選んだ時も）。客先の答え待ち',
     '他社対応': '手で選ぶ（初動報告で「他社案件」を選んだ時も）',
     '作業中': '作業開始日が来た（今日か過去）。作業完了日はまだ過ぎていない',
-    '対応済み': '作業完了日を過ぎた時（請求書発行日・入金日がまだ）',
+    '対応済み': '作業完了日を過ぎた時（請求書をまだ発行していない）',
     '観察': '手で選ぶ（経過観察）。遅れの色は付けない',
-    '請求済': '請求書発行日が入った時',
-    '入金済': '入金日が入って、確認済みの時',
-    '完了': '作業完了日の月の翌月末を過ぎた時（請求・入金に関係なく）。見積り金額が0円で作業開始日・完了日が入った時も',
+    '完了': '請求書を発行した時（請求書発行日が入った時。0円の案件も同じ）。入金済み・入金まだは下に出る',
     '保留': '社内用メモか内容に「保留」と書いてある時（作業・請求・入金まで進んだら、そちらが出る）。手で選ぶことも',
     '取り下げ': '手で選ぶ（初動報告の「案件ではない」も）。日付が入っても自動に戻らない',
     '失注': '手で選ぶ（受注できなかった）。日付が入っても自動に戻らない'
@@ -2767,7 +2768,7 @@
     let open = true; try { const v = localStorage.getItem(LEGEND_KEY); open = v == null ? !isMobile() : v !== '0'; } catch (e) {}   // スマホは最初たたむ
     if (!open) { box.innerHTML = '<button type="button" class="cl-toggle" data-cltoggle="1" title="行の色・ステータスの色の意味を出します">🎨 色の凡例 ▸</button>'; return; }
     const rows = [['cl-red', '見積り遅れ'], ['cl-yellow', '初動報告まだ'], ['cl-orange', '調査日未定'], ['cl-blue', '見積り提出済']];
-    const sts = ['受付', '調査日調整中', '調査日確定', '仕様検討中', '見積り中', '見積り提出済', '受注', '日程調整中', '作業日確定', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '請求済', '入金済', '完了', '保留', '取り下げ', '失注'];
+    const sts = ['受付', '調査日調整中', '調査日確定', '仕様検討中', '見積り中', '見積り提出済', '受注', '日程調整中', '作業日確定', '客先対応中', '他社対応', '作業中', '対応済み', '観察', '完了', '保留', '取り下げ', '失注'];
     const tip = (t) => escapeHtml(t || '');
     box.innerHTML = `<span class="cl-h">行の色</span>${rows.map(([c, t]) => `<span class="cl-item cl-rule" tabindex="0" title="${tip(COLOR_RULES[c])}" data-rule="${tip(COLOR_RULES[c])}" data-rulename="${tip(t)}"><span class="swatch ${c}"></span>${t}</span>`).join('')}
       <span class="cl-item"><span class="cl-blink">内容</span>見積り中（赤く点滅）</span>
@@ -4791,7 +4792,7 @@
     autoOpt.textContent = '自動（自動判定に戻す）';
     if (!manual) autoOpt.selected = true;
     sel.appendChild(autoOpt);
-    Object.keys(STATUS_SORT_ORDER).forEach((code) => {
+    Object.keys(STATUS_SORT_ORDER).filter((code) => !LEGACY_STATUSES.has(code) || (c && c.statusOverride === code)).forEach((code) => {
       const o = document.createElement('option');
       o.value = code;
       o.textContent = statusDisplayLabel(code);
