@@ -238,7 +238,8 @@ test('画面: しるしの 札を 敵の 絵の すぐ 下に（札は その �
   const draw = b.slice(b.indexOf('  draw() {'), b.indexOf('  // ───────────── おわり'));
   assert.match(draw, /const wkMarks = this\.wkPrevMarks\(\);/);
   assert.match(draw, /drawWkTag\(x, m, wk, BH - 1, this\.wkPrev\?\.blocks\)/);
-  assert.match(draw, /drawEnemyMarks\(x, m, c, BH - 1, wk \? \{ below: WK_TAG_H \+ 1\.5, rows: 1 \} : undefined\)/);
+  // 第134回 B1: 下の はしは 下の 帯（星の子の光）の 上まで（hudMarkBottom。ふだんは BH - 1）
+  assert.match(draw, /drawEnemyMarks\(x, m, c, this\.hudMarkBottom\(\), wk \? \{ below: WK_TAG_H \+ 1\.5, rows: 1 \} : undefined\)/);
   assert.match(src('js/client/battle-buffs.js'), /export function drawEnemyMarks\(x, m, c, bottom, \{ below = 0, rows: maxRows = 2 \} = \{\}\)/);
 });
 

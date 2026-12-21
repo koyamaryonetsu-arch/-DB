@@ -23,6 +23,16 @@ export function hitMark(ev, m) {
   (ev.hitMarks || (ev.hitMarks = [])).push({ ...m, text: ev.lines[m.main] });
 }
 
+// ev.lines の at の 所に n 行 入れた（れんけい！の 行 など。battle.js の afterDamage）。しるしの 行の 番号を ずらす
+export function shiftHits(ev, at, n = 1) {
+  for (const m of ev?.hitMarks || []) {
+    if (m.from >= at) m.from += n;
+    if (m.main >= at) m.main += n;
+    if (m.to > at) m.to += n; // to は その 次の 行（at と 同じ なら 入れた 行は しるしの 外）
+  }
+  if (Number.isInteger(ev?.hitLead) && ev.hitLead >= at) ev.hitLead += n;
+}
+
 // 次に 当たる 1回の 文の はじめ（追撃！ など。physHit が 使って 消す）
 export function hitLead(ev) {
   if (ev && Array.isArray(ev.lines)) ev.hitLead = ev.lines.length;

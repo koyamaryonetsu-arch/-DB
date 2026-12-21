@@ -105,7 +105,7 @@ import { targetTag } from './ui/info.js';
 // 第38回 C: バフ・デバフ・じわじわ回復の しるし（のこりの 行動の 回数）
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
 // 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
-import { hitPops, hitPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
+import { hitPops, hitPopOffset, totalPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
@@ -1869,6 +1869,7 @@ export class BattleScene {
         // まぼろしの 分身に 当たって 消えた（battle-ch4.js）
         if (r.vanish) { vanishFx(this, t); continue; }
         const k = pops.nth.get(r) || 0;
+        const mh = pops.multi.has(r.id) ? ' mh' : '';
         if (k > 0) {
           setTimeout(() => {
             if (this.destroyed) return;
@@ -1876,9 +1877,9 @@ export class BattleScene {
               if (t.side === 'enemy') t.flash = 320;
               else this.hitStatus(t.id, r.dmg / (t.maxHp || 1));
               g.audio.sfx(r.crit ? 'crit' : t.side === 'enemy' ? 'hit' : 'hurt');
-              this.floatNum(t, String(r.dmg), r.crit ? 'crit' : '', k);
+              this.floatNum(t, String(r.dmg), `${r.crit ? 'crit' : ''}${mh}`, k);
             } else if (r.miss || r.dmg === 0) {
-              this.floatNum(t, 'ミス', 'miss', k);
+              this.floatNum(t, 'ミス', `miss${mh}`, k);
               g.audio.sfx('miss');
             }
           }, (k * HIT_POP_GAP) / tempo);
@@ -1902,12 +1903,12 @@ export class BattleScene {
             this.hitStatus(t.id, r.dmg / (t.maxHp || 1));
             g.audio.sfx(r.crit ? 'crit' : 'hurt');
           }
-          this.floatNum(t, String(r.dmg), r.crit ? 'crit' : '');
+          this.floatNum(t, String(r.dmg), `${r.crit ? 'crit' : ''}${mh}`, mh ? 0 : -1);
         } else if (r.heal > 0) {
           this.floatNum(t, `+${r.heal}`, 'heal');
           if (t.side === 'ally') { if (!allyTargets.includes(t)) this.allyFx(t.id, 'heal'); } else this.fx.play('heal1', [this.center(t)].filter(Boolean));
         } else if (r.miss || r.dmg === 0) {
-          this.floatNum(t, 'ミス', 'miss');
+          this.floatNum(t, 'ミス', `miss${mh}`, mh ? 0 : -1);
           g.audio.sfx('miss');
         }
       }
@@ -1915,7 +1916,7 @@ export class BattleScene {
       for (const p of pops.totals) {
         const t = this.c.get(p.id);
         if (!t) continue;
-        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 0); }, (p.n * HIT_POP_GAP + 120) / tempo);
+        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * HIT_POP_GAP + 260) / tempo);
       }
       // 味方が 大きな ダメージを 受けた（HPの 2わりいじょう・つうこん・ボス）: 画面が ゆれて 赤く 光る
       const bigHurt = (ev.results || []).some((r) => r.dmg > 0 && this.c.get(r.id)?.side === 'ally' && r.dmg >= (this.c.get(r.id).maxHp || 1) * 0.2);
@@ -2132,10 +2133,25 @@ export class BattleScene {
     return Math.max(0.5, Math.min(2, this.fxSpeed || 1));
   }
 
-  // k … 同じ 相手に 何回も 当たった 時の 何回目か（0 から。少し ずらして 前の 数と かさならない。battle-hitpop.js）
-  floatNum(t, text, cls, k = 0) {
+  // 第134回 B1: 敵の 足もとの 札が 下の はしの 帯（スマホの たての「星の子の光」など）に かくれない ように、札の 下の はし（キャンバスの 高さ。0.5びょうごとに はかる）
+  hudMarkBottom() {
+    if (this.hmbAt !== undefined && Math.abs(this.time - this.hmbAt) < 500) return this.hmb;
+    this.hmbAt = this.time;
+    let bottom = BH - 1;
+    const hud = this.stage?.querySelector?.('.c9a-hud');
+    if (hud && this.canvas?.getBoundingClientRect) {
+      const r = this.canvas.getBoundingClientRect(), h = hud.getBoundingClientRect();
+      // 帯が キャンバスの 下の 半分に ある 時だけ（横の パソコンでは 左上）
+      if (h.height > 0 && r.height > 0 && h.top > r.top + r.height / 2 && h.top < r.bottom) bottom = Math.max(BH * 0.6, Math.floor(((h.top - r.top) / r.height) * BH) - 1);
+    }
+    this.hmb = bottom;
+    return bottom;
+  }
+
+  // k … 同じ 相手に 何回も 当たった 時の 何回目か（0 から。ずらして 前の 数と かさならない。-1 … ずらさない・'total' … 合計の 所。battle-hitpop.js）
+  floatNum(t, text, cls, k = -1) {
     let px, py;
-    const [ox, oy] = hitPopOffset(k);
+    const [ox, oy] = k === 'total' ? totalPopOffset(t.side) : k >= 0 ? hitPopOffset(k, t.side) : [0, 0];
     if (t.side === 'enemy') {
       const p = this.center(t);
       if (!p) return;
@@ -2490,7 +2506,7 @@ export class BattleScene {
       const wk = c.alive && !(c.dead > 0) && !c.burrow ? wkMarks?.get(c.id) : null;
       if (wk) drawWkTag(x, m, wk, BH - 1, this.wkPrev?.blocks);
       // バフ・デバフ・じわじわ回復の 札（足もと。のこりの 行動の 回数。battle-buffs.js）
-      drawEnemyMarks(x, m, c, BH - 1, wk ? { below: WK_TAG_H + 1.5, rows: 1 } : undefined);
+      drawEnemyMarks(x, m, c, this.hudMarkBottom(), wk ? { below: WK_TAG_H + 1.5, rows: 1 } : undefined);
     }
     this.fx.draw(x);
     x.setTransform(1, 0, 0, 1, 0, 0);

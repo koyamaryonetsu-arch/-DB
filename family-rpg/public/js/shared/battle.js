@@ -140,7 +140,7 @@ import { powScaleFor } from './pow-scale.js';
 // 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
 import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js';
 // 第134回 B1: 何回も 当たる 攻撃の 文を 1体ずつ まとめる
-import { hitMark, takeHitLead, mergeHits } from './battle-hits.js';
+import { hitMark, takeHitLead, mergeHits, shiftHits } from './battle-hits.js';
 // 第134回 B1: 次の 行動に 効く 状態（分身・力ため など）の 文と 札
 import { stateR134Pub, chargeLine, chargeUsedLine, isBunshinName } from './battle-state-r134.js';
 
@@ -2360,7 +2360,7 @@ export class Battle {
     const names = stats.map(statLabel).join('と');
     // 第134回 B1: 分身の術（かわしやすさだけ）は 分身の 文
     if (stats.length === 1 && stats[0] === 'eva' && t.buffs.eva?.bunshin && !maxed) {
-      ev.lines.push(evaWas > 0 ? `${t.name}の分身が、さらにふえた！` : `${t.name}は分身で、攻撃をかわしやすくなった！`);
+      ev.lines.push(evaWas > 0 ? `${t.name}の分身が、さらに増えた！` : `${t.name}は分身で、攻撃をかわしやすくなった！`);
       ev.upd.push(t);
       return;
     }
@@ -2462,6 +2462,7 @@ export class Battle {
     if (n >= 2) {
       ev.combo = n;
       ev.lines.splice(1, 0, `れんけい${n}！`);
+      shiftHits(ev, 1, 1); // 第134回 B1: 何回も 当たった 文の しるしも ずらす（battle-hits.js）
     }
     this.combo = { count: n, actor: c.id, element: element || 'phys', time: this.time };
   }
