@@ -13,24 +13,24 @@
 //   ・ふれると パーティーの みんなで 戦う（にげられる）。勝つと ごほうび・まれに 仲間（めずらしい 色）
 //   ・強さの 段（H 係）: 受けた 段の 魔物と 戦う（data/quests-v2-scripts.js の wantedFight）。はじめて クリアした 段の ごほうび（tierFriend … 伝説・幻の 仲間）
 // C 先回り（data/quests-v2.js の applyPrep … world/battles.js の startFixedBattle から）
-import { MAPS, isBlocked, PLACES, SEA_PLACES } from '../maps/index.js?v=23d9ec4275c2';
-import { PAST_PLACES } from '../data/past-places.js?v=23d9ec4275c2';
-import { MONSTERS } from '../data/monsters.js?v=23d9ec4275c2';
-import { MONSTER_FRIENDS } from '../data/companions.js?v=23d9ec4275c2';
-import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js?v=23d9ec4275c2';
-import { hasKeyItem, itemCount, computeStats } from '../stats.js?v=23d9ec4275c2';
+import { MAPS, isBlocked, PLACES, SEA_PLACES } from '../maps/index.js?v=b5ffe0e7bff6';
+import { PAST_PLACES } from '../data/past-places.js?v=b5ffe0e7bff6';
+import { MONSTERS } from '../data/monsters.js?v=b5ffe0e7bff6';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=b5ffe0e7bff6';
+import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js?v=b5ffe0e7bff6';
+import { hasKeyItem, itemCount, computeStats } from '../stats.js?v=b5ffe0e7bff6';
 import {
   QV_MEET, QV_WANTED, QV_MEET_BY_ID, QV_WANTED_BY_ID, QV_WANTED_BY_SYM, QV_BEFRIEND, meetReady, racesOf, qvFlag, qvKey, qvSnooze, setQv,
   wantedLive, wantedSymId, tierNow, tierCleared, wantedTierReward, QV_TIERS,
-} from '../data/quests-v2.js?v=23d9ec4275c2';
-import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js?v=23d9ec4275c2';
-import { ScriptRun, runScript } from './scripts.js?v=23d9ec4275c2';
-import { partyOf, companionOf, ensureStorage } from './party.js?v=23d9ec4275c2';
-import { isNightFor } from './clock.js?v=23d9ec4275c2';
-import { mapState } from './monsters.js?v=23d9ec4275c2';
-import { grantEgg } from './eggs.js?v=23d9ec4275c2';
-import { grantPrizeMonster } from './prizes-r50.js?v=23d9ec4275c2';
-import { colorMon } from '../data/variants.js?v=23d9ec4275c2';
+} from '../data/quests-v2.js?v=b5ffe0e7bff6';
+import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js?v=b5ffe0e7bff6';
+import { ScriptRun, runScript } from './scripts.js?v=b5ffe0e7bff6';
+import { partyOf, companionOf, ensureStorage } from './party.js?v=b5ffe0e7bff6';
+import { isNightFor } from './clock.js?v=b5ffe0e7bff6';
+import { mapState } from './monsters.js?v=b5ffe0e7bff6';
+import { grantEgg } from './eggs.js?v=b5ffe0e7bff6';
+import { grantPrizeMonster } from './prizes-r50.js?v=b5ffe0e7bff6';
+import { colorMon } from '../data/variants.js?v=b5ffe0e7bff6';
 
 // ───────────── 町の わく ─────────────
 const inRect = (x, y, [rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;

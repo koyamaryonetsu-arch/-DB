@@ -1,8 +1,8 @@
 // 第2章の マップ（風の海・海鳴りの洞窟・嵐の塔）
-import { T, parseRows } from '../tiles.js?v=23d9ec4275c2';
-import { npc } from './npc.js?v=23d9ec4275c2';
-import { buildSea, makeSeaZone, seaAreaName, seaSparkles, SEA_POS, PORT, ISLES, ISLETS } from './sea.js?v=23d9ec4275c2';
-import { SEA_CAVE_ROWS, TOWER_1F_ROWS, TOWER_2F_ROWS, TOWER_3F_ROWS } from './ch2-rows.js?v=23d9ec4275c2';
+import { T, parseRows } from '../tiles.js?v=b5ffe0e7bff6';
+import { npc } from './npc.js?v=b5ffe0e7bff6';
+import { buildSea, makeSeaZone, seaAreaName, seaSparkles, SEA_POS, PORT, ISLES, ISLETS } from './sea.js?v=b5ffe0e7bff6';
+import { SEA_CAVE_ROWS, TOWER_1F_ROWS, TOWER_2F_ROWS, TOWER_3F_ROWS } from './ch2-rows.js?v=b5ffe0e7bff6';
 
 const P = (x, y) => [PORT.x + x, PORT.y + y];
 

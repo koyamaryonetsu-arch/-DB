@@ -12,12 +12,12 @@
 //   autoBoost { acts }      … 天才しせつ管理者AIの 自動最適化を 強くする（c.autoBoost。自分の 行動 acts 回）
 // 行動の はじめ（battle-ch5.js の towerTurnStart から よぶ）
 //   天才しせつ管理者AI（jobs の passive.autoOpt）… 自分の 番の たびに、仲間全員の 力を 1つ じゅんばんに 上げる（自動最適化）
-import { JOBS } from './data/jobs.js?v=23d9ec4275c2';
-import { stackBuff } from './battle.js?v=23d9ec4275c2';
-import { BUFF_ACTS } from './buff-acts.js?v=23d9ec4275c2';
+import { JOBS } from './data/jobs.js?v=b5ffe0e7bff6';
+import { stackBuff } from './battle.js?v=b5ffe0e7bff6';
+import { BUFF_ACTS } from './buff-acts.js?v=b5ffe0e7bff6';
 
 // 第119回 R8: 気の 上限は data/ki-r119.js（ドラゴンボールの 技 ぜんぶに 効く。shared/battle-ki.js）
-import { KI_MAX } from './data/ki-r119.js?v=23d9ec4275c2';
+import { KI_MAX } from './data/ki-r119.js?v=b5ffe0e7bff6';
 export { KI_MAX };
 export const CLONE_MAX = 6;
 // 自動最適化で 上げる じゅん
@@ -65,7 +65,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
       if (consume || c.clones.left <= 0) {
         c.clones = null;
         ev.postLines = (ev.postLines || []).concat(n ? ['分身たちは、火の粉になって消えた。'] : []);
-      }
+      } else if (n) ev.postLines = (ev.postLines || []).concat([`（影分身は、あと${c.clones.left}回一緒に戦える）`]); // 第134回 B1
     }
     ev.upd.push(c);
   }

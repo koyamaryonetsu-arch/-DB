@@ -5,17 +5,17 @@
 //   ひきとる: あずかり中の 魔物を えらぶ → 酒場へ（仲間が いっぱい〈40〉なら できない）
 //   H 係: 預かりは 200ぴきまで。一覧の 上に「並び」（預けた順・種族順・ランク順・レベル順）と「さがす」（名前の 一部）、
 //     下に「前のページ・次のページ」（20ぴきずつ）。きまりは shared/storage-view.js。並びは この 機械に のこす（prefs.js）
-import { el, esc, askText } from './dom.js?v=23d9ec4275c2';
-import { Counter } from './counter.js?v=23d9ec4275c2';
-import { request } from './shop.js?v=23d9ec4275c2';
-import { faceURL } from '../field.js?v=23d9ec4275c2';
-import { boardIconURL } from '../render/boards.js?v=23d9ec4275c2';
-import { MONSTERS } from '../../shared/data/monsters.js?v=23d9ec4275c2';
+import { el, esc, askText } from './dom.js?v=b5ffe0e7bff6';
+import { Counter } from './counter.js?v=b5ffe0e7bff6';
+import { request } from './shop.js?v=b5ffe0e7bff6';
+import { faceURL } from '../field.js?v=b5ffe0e7bff6';
+import { boardIconURL } from '../render/boards.js?v=b5ffe0e7bff6';
+import { MONSTERS } from '../../shared/data/monsters.js?v=b5ffe0e7bff6';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../../shared/data/variants.js?v=23d9ec4275c2';
-import { RANKS } from '../../shared/data/companions.js?v=23d9ec4275c2';
-import { storageView, storageSortName, nextStorageSort, rankOfSp } from '../../shared/storage-view.js?v=23d9ec4275c2';
-import { storageSortPref, setStorageSortPref } from '../prefs.js?v=23d9ec4275c2';
+import { colorMon } from '../../shared/data/variants.js?v=b5ffe0e7bff6';
+import { RANKS } from '../../shared/data/companions.js?v=b5ffe0e7bff6';
+import { storageView, storageSortName, nextStorageSort, rankOfSp } from '../../shared/storage-view.js?v=b5ffe0e7bff6';
+import { storageSortPref, setStorageSortPref } from '../prefs.js?v=b5ffe0e7bff6';
 
 const AGAIN = 'ほかにもご用はある？';
 // 一覧の 上と 下の 行（魔物の key と かさならない）

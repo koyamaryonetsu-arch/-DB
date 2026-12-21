@@ -12,13 +12,14 @@
 //   monAllyInit(char, { controller, auto, tactics, owner }) … みかたの がわの 入れ方（Battle の allies に わたす）
 //   addMonFoe(battle, char, { controller, auto, tactics, owner, name }) … 敵の がわに 1ぴき 入れる（controller を わたすと その 人が コマンドを えらぶ）
 //   monSnapshot(entry) / snapChar(snap, ownerId) … 登録チームの 写し（もちぬしが 遊んで いなくても 戦える）
-import { Battle, allyFromCharacter, enemyFixedScale, agiFactor, effAgi, ATB, attackReach, reachFalloff } from './battle.js?v=23d9ec4275c2';
-import { decideAlly, isTactic, normTactic } from './ai.js?v=23d9ec4275c2';
-import { MONSTERS } from './data/monsters.js?v=23d9ec4275c2';
-import { ABILITIES } from './data/abilities.js?v=23d9ec4275c2';
-import { fullHeal, mpCost, computeStats } from './stats.js?v=23d9ec4275c2';
-import { SNAP_KEYS } from './data/monarena.js?v=23d9ec4275c2';
-import { scaleEnemy } from './data/treasure.js?v=23d9ec4275c2';
+import { shiftHits } from './battle-hits.js?v=b5ffe0e7bff6';
+import { Battle, allyFromCharacter, enemyFixedScale, agiFactor, effAgi, ATB, attackReach, reachFalloff } from './battle.js?v=b5ffe0e7bff6';
+import { decideAlly, isTactic, normTactic } from './ai.js?v=b5ffe0e7bff6';
+import { MONSTERS } from './data/monsters.js?v=b5ffe0e7bff6';
+import { ABILITIES } from './data/abilities.js?v=b5ffe0e7bff6';
+import { fullHeal, mpCost, computeStats } from './stats.js?v=b5ffe0e7bff6';
+import { SNAP_KEYS } from './data/monarena.js?v=b5ffe0e7bff6';
+import { scaleEnemy } from './data/treasure.js?v=b5ffe0e7bff6';
 
 export { SNAP_KEYS };
 
@@ -205,6 +206,7 @@ export class MonArenaBattle extends Battle {
     if (n >= 2) {
       ev.combo = n;
       ev.lines.splice(1, 0, `れんけい${n}！`);
+      shiftHits(ev, 1, 1); // 第134回 B1: 何回も 当たった 文の しるしも ずらす（battle-hits.js）
     }
     this.foeCombo = { count: n, actor: c.id, element: element || 'phys', time: this.time };
   }

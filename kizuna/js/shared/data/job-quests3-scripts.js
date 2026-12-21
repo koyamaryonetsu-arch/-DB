@@ -9,9 +9,9 @@
 // ・答え（作る 人むけ。家族への 報告には 書かない）:
 //   遊び人 … 左手・右足・頭の上で たたく・左を 向く・右手で 左の 耳 / ゲーマー … ステージ1: 1と4・ステージ2: 1と2と3 /
 //   おかん … 屋根 リク・料理 ウメ・洗たく ガン・子守り ナミ / 気象予報士 … 朝 雨・昼 嵐・夕方 強い風 → 夕方
-import { S, N } from './fq-common.js?v=23d9ec4275c2';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=23d9ec4275c2';
-import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot } from './jq-kit.js?v=23d9ec4275c2';
+import { S, N } from './fq-common.js?v=b5ffe0e7bff6';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=b5ffe0e7bff6';
+import { F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot } from './jq-kit.js?v=b5ffe0e7bff6';
 
 // まだ 見て いない 所（たのむ 人の ことば）
 const leftOf = (x, q, names) => q.clues.map((c, i) => (!x.flag(F(q, c.k)) ? names[i] : null)).filter(Boolean);
