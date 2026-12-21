@@ -15,7 +15,11 @@
 //   ・battle.js の emit で よぶ（行動の 時間〈lock〉は まとめる 前の 行の 数の まま。数の ポップを ずらして 出す 時間に なる）
 
 // 何回 出ても 1行に まとめて「〜が2回！」に する 文
-const COUNTABLE = new Set(['会心の一撃！', 'つうこんの一撃！', '魔力が暴走した！']);
+const COUNTABLE = {
+  '会心の一撃！': (k) => `会心の一撃が${k}回！`,
+  'つうこんの一撃！': (k) => `つうこんの一撃が${k}回！`,
+  '魔力が暴走した！': (k) => `魔力が${k}回暴走した！`,
+};
 
 // 1回 当たった（外れた）しるしを つける。from … その 1回の 文の はじめ（会心の一撃！・追撃！ など）
 export function hitMark(ev, m) {
@@ -52,7 +56,7 @@ export function hitSummary({ name, side, n, hit, sum }) {
   return ally ? `${name}は${cnt}攻撃を受けて、合計${sum}のダメージ！` : `${name}に${cnt}当たって、合計${sum}のダメージ！`;
 }
 
-const countLine = (line, k) => (k > 1 && COUNTABLE.has(line) ? `${line.replace(/！$/, '')}が${k}回！` : line);
+const countLine = (line, k) => (k > 1 && COUNTABLE[line] ? COUNTABLE[line](k) : line);
 
 // 1体ぶんを まとめた 文（ms … その 相手の しるし。lines … ev.lines）
 function mergeTarget(ms, lines) {
