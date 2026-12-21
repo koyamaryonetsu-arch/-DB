@@ -1933,8 +1933,11 @@ export class BattleScene {
       }
       for (const c of this.c.values()) {
         if (c.side === 'enemy' && !c.alive && !c.dead && (!only || c.id === only)) {
-          c.dead = 1;
-          g.audio.sfx(c.vanished ? 'sparkle' : 'defeat');
+          // 第134回 B1: 何回も 当たって 倒れた 敵は、さいごの 数が 出てから 消える
+          const n = pops.count.get(c.id) || 0;
+          const die = () => { if (this.destroyed || c.dead) return; c.dead = 1; g.audio.sfx(c.vanished ? 'sparkle' : 'defeat'); };
+          if (n >= 2) setTimeout(die, ((n - 1) * HIT_POP_GAP) / tempo);
+          else die();
         }
       }
     };

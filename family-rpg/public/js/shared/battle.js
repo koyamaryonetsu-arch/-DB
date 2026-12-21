@@ -1942,7 +1942,7 @@ export class Battle {
       ev.counter = (ev.counter || []).concat({ actor: t.id, target: a.id });
       const res = this.calcPhys(t, a, gear ? { mult: gear } : { mult: t.stance.mult, ignoreDef: t.stance.ignoreDef });
       if (res.miss) {
-        ev.lines.push(`${a.name}はひらりと身をかわした！`);
+        ev.lines.push(`${a.buffs?.eva?.bunshin ? '分身だった！' : ''}${a.name}はひらりと身をかわした！`); // 第134回 B1
         ev.results = ev.results || [];
         ev.results.push({ id: a.id, miss: true });
         continue;

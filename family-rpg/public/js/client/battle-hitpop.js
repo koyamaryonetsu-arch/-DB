@@ -17,7 +17,7 @@ if (typeof document !== 'undefined' && !document.getElementById('r134-hitpop-css
 export const HIT_POP_GAP = 200;
 
 // results … ev.results。only … その 相手だけ（ムチ・ブーメラン）
-// へんじ: nth … Map（result → 同じ 相手の 何回目か。0 から）・totals … [{ id, n, sum }]（2回 いじょう 当たった 相手）・multi … 2回 いじょうの 相手の id
+// へんじ: nth … Map（result → 同じ 相手の 何回目か。0 から）・totals … [{ id, n, sum }]（2回 いじょう 当たった 相手）・multi … 2回 いじょうの 相手の id・count … 相手ごとの 回数
 export function hitPops(results, only = null) {
   const nth = new Map();
   const by = new Map();
@@ -32,7 +32,8 @@ export function hitPops(results, only = null) {
   }
   const totals = [...by.values()].filter((s) => s.n >= 2 && s.hit >= 1).map(({ id, n, sum }) => ({ id, n, sum }));
   const multi = new Set([...by.values()].filter((s) => s.n >= 2).map((s) => s.id));
-  return { nth, totals, multi };
+  const count = new Map([...by.values()].map((s) => [s.id, s.n]));
+  return { nth, totals, multi, count };
 }
 
 // k 回目の 数の ずれ（px。何回も 当たる 相手だけ。k … 0 から）
