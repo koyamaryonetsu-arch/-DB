@@ -141,6 +141,8 @@ import { powScaleFor } from './pow-scale.js';
 import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js';
 // 第134回 B1: 何回も 当たる 攻撃の 文を 1体ずつ まとめる
 import { hitMark, takeHitLead, mergeHits } from './battle-hits.js';
+// 第134回 B1: 次の 行動に 効く 状態（分身・力ため など）の 文と 札
+import { stateR134Pub, chargeLine, chargeUsedLine, isBunshinName } from './battle-state-r134.js';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
@@ -1452,7 +1454,10 @@ export class Battle {
       case 'charge': {
         // 第83回 A班: 強化ふうじの 間は 力を ためられない（battle-r83a.js）
         if (r83aBuffBlock(this, c, c, ev)) break;
+        const chgWas = c.charge || 1;
         c.charge = Math.max(c.charge || 1, eff.mult);
+        // 第134回 B1: 次の 攻撃が 何倍か（battle-state-r134.js）
+        chargeLine(c, chgWas, ev);
         // 残業: 体をけずって 力を ためる
         if (eff.hpCost && c.hp > 1) {
           const d = Math.min(c.hp - 1, Math.max(1, Math.round(c.maxHp * eff.hpCost)));
@@ -1891,10 +1896,15 @@ export class Battle {
     // まぼろしの 分身は 当たると 消える（battle-ch4.js）
     if (mirageHit(this, c, t, ev)) return 0;
     this.noteCounter(c, t, ev);
+    const chg0 = c.charge > 1;
     const res = this.calcPhys(c, t, eff, powMult, element);
     ev.fx = ev.fx || { type: 'attack', actor: c.id, targets: [t.id], side: c.side };
+    // 第134回 B1: ためた 力を 使った（battle-state-r134.js）
+    if (chg0 && !res.miss && !(c.charge > 1)) chargeUsedLine(c, ev);
     if (res.miss) {
-      ev.lines.push(t.side === 'enemy' ? `ミス！${t.name}は素早く身をかわした！` : `${t.name}はひらりと身をかわした！`);
+      // 第134回 B1: 分身の術で よけた
+      const bs = t.buffs?.eva?.bunshin ? '分身だった！' : '';
+      ev.lines.push(t.side === 'enemy' ? `ミス！${bs}${t.name}は素早く身をかわした！` : `${bs}${t.name}はひらりと身をかわした！`);
       ev.results = ev.results || [];
       ev.results.push({ id: t.id, miss: true });
       hitMark(ev, { from: Math.min(from, ev.lines.length - 1), main: ev.lines.length - 1, to: ev.lines.length, id: t.id, name: t.name, side: t.side, miss: true });
@@ -2327,13 +2337,16 @@ export class Battle {
     const stats = eff.stats || [eff.stat];
     const mult = eff.mult >= 1 ? 1 + (eff.mult - 1) * k : eff.mult;
     // 2回目は さらに 上がる（2だんかいまで。stackBuff）
-    let top = 0, up = 0, maxed = true;
+    let top = 0, up = 0, maxed = true, evaWas = 0;
     for (const st of stats) {
       if (st === 'eva') {
         const was = t.buffs.eva?.lv || 0;
+        evaWas = was;
         const lv = Math.min(BUFF_STACK, was + tm.stages);
         if (!(was >= BUFF_STACK)) maxed = false;
-        t.buffs.eva = { add: Math.min(0.6, (eff.add || 0) * k * lv), lv, left: Math.max(renewLeft(t.buffs.eva, tm.acts), Number.isFinite(t.buffs.eva?.left) ? t.buffs.eva.left : 0) };
+        // 第134回 B1: 分身の術・影分身の術の かわしやすさは「分身」の 札（battle-state-r134.js）
+        const bunshin = !!t.buffs.eva?.bunshin || (c === t && isBunshinName(ev?.name));
+        t.buffs.eva = { add: Math.min(0.6, (eff.add || 0) * k * lv), lv, left: Math.max(renewLeft(t.buffs.eva, tm.acts), Number.isFinite(t.buffs.eva?.left) ? t.buffs.eva.left : 0), ...(bunshin ? { bunshin: true } : {}) };
         top = Math.max(top, lv);
         up = Math.max(up, lv - was);
       } else {
@@ -2345,6 +2358,12 @@ export class Battle {
       }
     }
     const names = stats.map(statLabel).join('と');
+    // 第134回 B1: 分身の術（かわしやすさだけ）は 分身の 文
+    if (stats.length === 1 && stats[0] === 'eva' && t.buffs.eva?.bunshin && !maxed) {
+      ev.lines.push(evaWas > 0 ? `${t.name}の分身が、さらにふえた！` : `${t.name}は分身で、攻撃をかわしやすくなった！`);
+      ev.upd.push(t);
+      return;
+    }
     ev.lines.push(maxed ? `${t.name}の${names}は、もうこれ以上上がらない！` : up >= 2 ? `${t.name}の${names}がぐーんと上がった！` : top >= 2 ? `${t.name}の${names}がさらに上がった！` : `${t.name}の${names}が上がった！`);
     ev.upd.push(t);
   }
@@ -2474,17 +2493,21 @@ export class Battle {
   actEnd(c, held, ev) {
     if (!c.alive) return;
     const back = [];
+    let bunshinGone = false;
     for (const kind of ['buffs', 'debuffs']) {
       for (const [st, b] of Object.entries(c[kind] || {})) {
         if (!b || !held.has(b) || !Number.isFinite(b.left)) continue;
         b.left--;
         if (b.left > 0) continue;
         delete c[kind][st];
+        // 第134回 B1: 分身の術の かわしやすさが 切れた
+        if (st === 'eva' && b.bunshin) bunshinGone = true;
         // 敵の かいひ（空を とぶ など）は だまって 切れる
-        if (c.side === 'ally' || st !== 'eva') back.push(statLabel(st));
+        else if (c.side === 'ally' || st !== 'eva') back.push(statLabel(st));
       }
     }
     if (back.length) ev.lines.push(`${c.name}の${[...new Set(back)].join('と')}が元にもどった。`);
+    if (bunshinGone) ev.lines.push(`${c.name}の分身が消えた！`);
     if (c.cover && held.has(c.cover) && Number.isFinite(c.cover.left)) {
       c.cover.left--;
       if (c.cover.left <= 0) c.cover = null;
@@ -3032,6 +3055,8 @@ export function pub(c) {
     ...r88mPub(c),
     // ともしび・スイトール1号・ホシモリの 夜明けの めもり（第3部 第1章 第1幕。battle-c9a.js）
     ...c9aPub(c),
+    // 第134回 B1: 分身・影分身・敵の 力ため・バリア・剣気・二重呪文・先読み（battle-state-r134.js）
+    ...stateR134Pub(c),
     // ためた 気・力ため（第119回 R8。battle-ki.js）
     ...kiPub(c),
   };

@@ -6,7 +6,9 @@
 //   c.eggBox … 卵の あずかり所（あたためて いない 卵。EGG_BOX_MAX まで）
 //   卵の 形: { id, theme, rar, lv, steps, need, at, gold? }
 //     theme … テーマ（data/tm-themes.js。炎の卵 など）/ rar … レア度（n ノーマル・r レア・sr 超レア）/ lv … 地図の レベル（かえる 魔物を えらぶ）
-//     steps … 歩いた 歩数 / need … かえる 歩数（ノーマル 500・レア 1500・超レア 3000）/ gold … 金の 地図の 卵
+//     steps … 歩いた 歩数 / need … かえる 歩数（ノーマル 1000・レア 3000・超レア 6000。第134回 B1 で 2倍）/ gold … 金の 地図の 卵
+//     第134回 B1: 前から 持って いる 卵は 前の need（500・1500・3000）の まま（のこりも そのまま。fixEgg は 前の 数も みとめる）。
+//     新しく 手に 入れた 卵から 2倍（家族の 声「卵の 孵化するまでの 歩数を 倍に して」）
 //
 // きまり
 //   ・レア度は 確率（EGG_RATES）。ふつうの 地図 7わり・2.5わり・0.5わり、金の 地図 4わり・4.5わり・1.5わり（謎の 地図は 少し よい）
@@ -20,11 +22,19 @@ import { MONSTER_FRIENDS, rankIdx } from './companions.js';
 import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js';
 import { variantFits } from './variants.js';
 
+// 第134回 B1: かえる 歩数を 2倍（old … 前の 歩数。前から 持って いる 卵は その まま）
+export const EGG_STEP_MULT = 2;
 export const EGG_RARITIES = {
-  n: { label: 'ノーマル', steps: 500 },
-  r: { label: 'レア', steps: 1500 },
-  sr: { label: '超レア', steps: 3000 },
+  n: { label: 'ノーマル', steps: 500 * EGG_STEP_MULT, old: 500 },
+  r: { label: 'レア', steps: 1500 * EGG_STEP_MULT, old: 1500 },
+  sr: { label: '超レア', steps: 3000 * EGG_STEP_MULT, old: 3000 },
 };
+// セーブの need（前の 数・今の 数なら その まま。ほかは 今の 数）
+export function eggNeed(rar, need) {
+  const r = EGG_RARITIES[rar];
+  const n = Math.floor(Number(need));
+  return n === r.steps || n === r.old ? n : r.steps;
+}
 export const EGG_RAR_KEYS = Object.keys(EGG_RARITIES);
 // レア度の 確率（地図の しゅるい ごと）
 export const EGG_RATES = {
@@ -117,7 +127,7 @@ export const eggWords = (egg) => EGG_WORDS[eggStage(egg)];
 // ───────────── セーブ ─────────────
 const okEgg = (e) => e && typeof e === 'object' && typeof e.id === 'string' && e.id.length <= 24 && TM_THEMES[e.theme] && EGG_RARITIES[e.rar];
 function fixEgg(e) {
-  const need = EGG_RARITIES[e.rar].steps;
+  const need = eggNeed(e.rar, e.need);
   const out = { id: e.id, theme: e.theme, rar: e.rar, lv: Math.max(1, Math.min(99, Math.floor(Number(e.lv) || 1))), steps: Math.max(0, Math.min(need, Math.floor(Number(e.steps) || 0))), need, at: Number.isFinite(e.at) ? e.at : 0 };
   if (e.gold) out.gold = true;
   return out;

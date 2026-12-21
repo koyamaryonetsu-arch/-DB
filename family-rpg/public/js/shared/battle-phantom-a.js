@@ -65,7 +65,7 @@ export function phantomAPhys(b, c, a, cmd, ev, powMult, targets) {
       if (consume || c.clones.left <= 0) {
         c.clones = null;
         ev.postLines = (ev.postLines || []).concat(n ? ['分身たちは、火の粉になって消えた。'] : []);
-      }
+      } else if (n) ev.postLines = (ev.postLines || []).concat([`（影分身は、あと${c.clones.left}回一緒に戦える）`]); // 第134回 B1
     }
     ev.upd.push(c);
   }

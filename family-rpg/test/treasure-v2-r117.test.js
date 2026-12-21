@@ -326,7 +326,7 @@ test('卵の レア度は 確率: ふつうの 地図 7・2.5・0.5わり／金�
   const a = cnt({}), b = cnt({ gold: true });
   assert.ok(Math.abs(a.n / 20000 - 0.7) < 0.02 && Math.abs(a.r / 20000 - 0.25) < 0.02 && Math.abs(a.sr / 20000 - 0.05) < 0.01, JSON.stringify(a));
   assert.ok(Math.abs(b.n / 20000 - 0.4) < 0.02 && Math.abs(b.r / 20000 - 0.45) < 0.02 && Math.abs(b.sr / 20000 - 0.15) < 0.015, JSON.stringify(b));
-  assert.deepEqual(Object.fromEntries(Object.entries(EGG_RARITIES).map(([k, v]) => [k, v.steps])), { n: 500, r: 1500, sr: 3000 });
+  assert.deepEqual(Object.fromEntries(Object.entries(EGG_RARITIES).map(([k, v]) => [k, v.steps])), { n: 1000, r: 3000, sr: 6000 }); // 第134回 B1: 2倍
 });
 
 test('かえる 魔物: その テーマの 仲間に なれる 魔物・超レアは 主の 子どもや ふだん 仲間に ならない 魔物・まれに 色ちがい', () => {
