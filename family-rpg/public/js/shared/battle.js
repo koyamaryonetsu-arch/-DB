@@ -139,6 +139,8 @@ import { r88DodgeTake } from './battle-r88-g19.js';
 import { powScaleFor } from './pow-scale.js';
 // 第114回 A2班: 技の 個性（型・場面）と 弱点の しるし（skill-identity.js・data/master-r114.js）
 import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js';
+// 第134回 B1: 何回も 当たる 攻撃の 文を 1体ずつ まとめる
+import { hitMark, takeHitLead, mergeHits } from './battle-hits.js';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
@@ -493,6 +495,8 @@ export class Battle {
   // ───────────── イベント ─────────────
   emit(ev) {
     // 第105回: 会話の イベント（せりふ・場面）に しるし（ev.talk … 番号）。talkWait の 戦いは 読み終わりを 待つ（shared/battle-talk.js）
+    // 第134回 B1: 何回も 当たった 文を 1体ずつ まとめる（行動の 時間は まとめる 前の 行の 数。battle-hits.js）
+    if (ev.hitMarks || ev.hitLead !== undefined) mergeHits(ev);
     if (ev.t === 'act' || ev.t === 'msg') {
       if (isTalkEvent(ev, this)) talkBegin(this, ev);
       else {
@@ -1881,6 +1885,8 @@ export class Battle {
 
   // ───────────── ダメージ計算 ─────────────
   physHit(c, t, eff, ev, element, powMult = 1) {
+    // 第134回 B1: この 1回の 文の はじめ（追撃！ など。何回も 当たる 文を まとめる。battle-hits.js）
+    const from = takeHitLead(ev);
     if (!t.alive) return 0;
     // まぼろしの 分身は 当たると 消える（battle-ch4.js）
     if (mirageHit(this, c, t, ev)) return 0;
@@ -1891,13 +1897,14 @@ export class Battle {
       ev.lines.push(t.side === 'enemy' ? `ミス！${t.name}は素早く身をかわした！` : `${t.name}はひらりと身をかわした！`);
       ev.results = ev.results || [];
       ev.results.push({ id: t.id, miss: true });
+      hitMark(ev, { from: Math.min(from, ev.lines.length - 1), main: ev.lines.length - 1, to: ev.lines.length, id: t.id, name: t.name, side: t.side, miss: true });
       return 0;
     }
     if (res.crit) ev.lines.push(c.side === 'ally' ? '会心の一撃！' : 'つうこんの一撃！');
     // 天下むそうの剣聖: 会心で 剣気が 上がる（battle-r51b.js）
     if (res.crit) kenkiGain(c, ev);
     // phys … 物理の 当たり（影の城の 風のかべ。battle-phantom.js）
-    this.damage(c, t, res.dmg, ev, { crit: res.crit, element, nonLethal: eff.nonLethal, phys: true });
+    this.damage(c, t, res.dmg, ev, { crit: res.crit, element, nonLethal: eff.nonLethal, phys: true, hitFrom: from });
     if (eff.forceCrit !== undefined || res.crit) { /* noop */ }
     return res.dmg;
   }
@@ -2024,6 +2031,7 @@ export class Battle {
   }
 
   magicHit(c, t, eff, ev, powMult) {
+    const from = takeHitLead(ev); // 第134回 B1（battle-hits.js）
     if (!t.alive) return 0;
     if (mirageHit(this, c, t, ev)) return 0;
     const res = this.calcMagic(c, t, eff, powMult);
@@ -2031,6 +2039,7 @@ export class Battle {
       ev.lines.push(t.side === 'enemy' ? `しかし${t.name}には効かなかった！` : `${t.name}はダメージを受けない！`);
       ev.results = ev.results || [];
       ev.results.push({ id: t.id, miss: true, element: eff.element, aff: this.noteTried(t, eff.element) || undefined, wk: this.noteWk(c, t, ev) || undefined });
+      hitMark(ev, { from: Math.min(from, ev.lines.length - 1), main: ev.lines.length - 1, to: ev.lines.length, id: t.id, name: t.name, side: t.side, dmg: 0 });
       return 0;
     }
     // 第110回 P班: 呪文の 会心（魔力の暴走。職業レベルの ボーナス。job-bonus.js）
@@ -2039,11 +2048,20 @@ export class Battle {
       dmg = Math.round(dmg * SPELL_CRIT_MULT);
       ev.lines.push('魔力が暴走した！');
     }
-    this.damage(c, t, dmg, ev, { element: eff.element, spellCrit: dmg !== res.dmg || undefined });
+    this.damage(c, t, dmg, ev, { element: eff.element, spellCrit: dmg !== res.dmg || undefined, hitFrom: from });
     return dmg;
   }
 
+  // 第134回 B1: 1回 当たる ごとに しるしを つける（何回も 当たる 文を 1体ずつ まとめる。battle-hits.js の mergeHits）
   damage(c, t, dmg, ev, info = {}) {
+    const from = Number.isInteger(info.hitFrom) ? info.hitFrom : takeHitLead(ev);
+    delete info.hitMain;
+    delete info.hitDmg;
+    this.damageCore(c, t, dmg, ev, info);
+    if (Number.isInteger(info.hitMain) && t && ev) hitMark(ev, { from: Math.min(from, info.hitMain), main: info.hitMain, to: ev.lines.length, id: t.id, name: t.name, side: t.side, dmg: info.hitDmg || 0 });
+  }
+
+  damageCore(c, t, dmg, ev, info = {}) {
     ev.results = ev.results || [];
     if (mirageHit(this, c, t, ev)) return;
     // 第83回 B班: 全体の 攻撃で 弱った 仲間 1人ぶんを 先生が かわりに 受ける・体をはって守る（battle-r83b.js）
@@ -2134,12 +2152,16 @@ export class Battle {
     if (info.nonLethal && dmg >= t.hp) {
       dmg = Math.max(0, t.hp - 1);
       if (dmg <= 0) {
+        info.hitMain = ev.lines.length;
+        info.hitDmg = 0;
         ev.lines.push(`${c.name}は手加減した。`);
         ev.results.push({ id: t.id, dmg: 0 });
         return;
       }
     }
     if (dmg <= 0) {
+      info.hitMain = ev.lines.length;
+      info.hitDmg = 0;
       ev.lines.push(t.side === 'enemy' ? `ミス！${t.name}にダメージを与えられない！` : `ミス！${t.name}はダメージを受けない！`);
       ev.results.push({ id: t.id, dmg: 0 });
       return;
@@ -2150,6 +2172,8 @@ export class Battle {
     if (t.side === 'ally') t.idnHurt = true;
     if (t.shade) mirageSync(this, t);
     if (t.side === 'enemy' && c?.side === 'ally') this.featDmg(c, dmg, info, ev);
+    info.hitMain = ev.lines.length;
+    info.hitDmg = dmg;
     ev.lines.push(t.side === 'enemy' ? `${t.name}に${dmg}のダメージ！` : `${t.name}は${dmg}のダメージを受けた！`);
     // 属性の 効きぐあい（敵だけ。ためした 属性は 図鑑に のこる）
     const aff = this.noteTried(t, info.element);

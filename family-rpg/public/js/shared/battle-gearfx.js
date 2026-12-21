@@ -7,6 +7,7 @@
 //   反撃 … ふつうの 攻撃を された とき（gearCounterNote。反撃の構えと 同じ しくみ）
 //   みかわし … 物理の 当たりやすさ（calcPhys の eva に gearEva）
 //   イオの 力 … 「道具」の コマンドで id 'gear:weapon'（何回でも。MP は いらない）
+import { hitLead } from './battle-hits.js';
 import { ABILITIES } from './data/abilities.js';
 import { ITEMS } from './data/items.js';
 import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js';
@@ -61,6 +62,7 @@ export function gearAfterAttack(b, c, t, dmg, ev, single = true) {
   let total = dmg || 0;
   const ch = fxOf(c, 'chase');
   if (single && ch && t?.alive && b.rng.chance(ch.chance)) {
+    hitLead(ev); // 第134回 B1: 追撃！の 行も その 1回の 文（同じ 敵への 2回を まとめる。battle-hits.js）
     ev.lines.push(`${c.name}の追撃！`);
     const m = attackMods(c, t);
     total += b.physHit(c, t, { mult: ch.mult * m.mult }, ev, m.element) || 0;

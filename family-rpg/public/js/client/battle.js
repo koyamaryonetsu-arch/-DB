@@ -104,6 +104,8 @@ import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } fro
 import { targetTag } from './ui/info.js';
 // 第38回 C: バフ・デバフ・じわじわ回復の しるし（のこりの 行動の 回数）
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
+// 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
+import { hitPops, hitPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
@@ -1858,12 +1860,30 @@ export class BattleScene {
         axHp.clear();
         this.renderStatus();
       }
+      // 第134回 B1: 同じ 相手に 何回も 当たった 数は 1回ずつ ずらして 出す（さいごに「合計」。battle-hits.js・battle-hitpop.js）
+      const pops = hitPops(ev.results || [], only);
       for (const r of ev.results || []) {
         if (only && r.id !== only) continue;
         const t = this.c.get(r.id);
         if (!t) continue;
         // まぼろしの 分身に 当たって 消えた（battle-ch4.js）
         if (r.vanish) { vanishFx(this, t); continue; }
+        const k = pops.nth.get(r) || 0;
+        if (k > 0) {
+          setTimeout(() => {
+            if (this.destroyed) return;
+            if (r.dmg > 0) {
+              if (t.side === 'enemy') t.flash = 320;
+              else this.hitStatus(t.id, r.dmg / (t.maxHp || 1));
+              g.audio.sfx(r.crit ? 'crit' : t.side === 'enemy' ? 'hit' : 'hurt');
+              this.floatNum(t, String(r.dmg), r.crit ? 'crit' : '', k);
+            } else if (r.miss || r.dmg === 0) {
+              this.floatNum(t, 'ミス', 'miss', k);
+              g.audio.sfx('miss');
+            }
+          }, (k * HIT_POP_GAP) / tempo);
+          continue;
+        }
         // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 種類に 当てた）
         if (r.wk && ev.wk && t.species) {
           if (!this.wkLocal.has(ev.id)) this.wkLocal.set(ev.id, new Set());
@@ -1890,6 +1910,12 @@ export class BattleScene {
           this.floatNum(t, 'ミス', 'miss');
           g.audio.sfx('miss');
         }
+      }
+      // 第134回 B1: 何回も 当たった 相手に「合計」の 数（さいごの 1回の あと）
+      for (const p of pops.totals) {
+        const t = this.c.get(p.id);
+        if (!t) continue;
+        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 0); }, (p.n * HIT_POP_GAP + 120) / tempo);
       }
       // 味方が 大きな ダメージを 受けた（HPの 2わりいじょう・つうこん・ボス）: 画面が ゆれて 赤く 光る
       const bigHurt = (ev.results || []).some((r) => r.dmg > 0 && this.c.get(r.id)?.side === 'ally' && r.dmg >= (this.c.get(r.id).maxHp || 1) * 0.2);
@@ -2106,8 +2132,10 @@ export class BattleScene {
     return Math.max(0.5, Math.min(2, this.fxSpeed || 1));
   }
 
-  floatNum(t, text, cls) {
+  // k … 同じ 相手に 何回も 当たった 時の 何回目か（0 から。少し ずらして 前の 数と かさならない。battle-hitpop.js）
+  floatNum(t, text, cls, k = 0) {
     let px, py;
+    const [ox, oy] = hitPopOffset(k);
     if (t.side === 'enemy') {
       const p = this.center(t);
       if (!p) return;
@@ -2115,13 +2143,13 @@ export class BattleScene {
       const sr = this.stage.getBoundingClientRect();
       px = r.left - sr.left + p.x / BW * r.width;
       py = r.top - sr.top + (p.y - 8) / BH * r.height;
-      const e = el('div', { class: `dmg ${cls}`, text, style: { left: `${px}px`, top: `${py}px` } });
+      const e = el('div', { class: `dmg ${cls}`, text, style: { left: `${px + ox}px`, top: `${py + oy}px` } });
       this.floatEl.append(e);
       setTimeout(() => e.remove(), 1150);
     } else {
       const s = this.statusBoxes.get(t.id);
       if (!s) return;
-      const e = el('div', { class: `dmg ${cls}`, text, style: { left: '50%', top: '40%' } });
+      const e = el('div', { class: `dmg ${cls}`, text, style: { left: `calc(50% + ${ox}px)`, top: `calc(40% + ${oy}px)` } });
       s.box.append(e);
       setTimeout(() => e.remove(), 1150);
     }
