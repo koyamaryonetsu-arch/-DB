@@ -82,6 +82,6 @@ export const MONSTERS_DQM = {
     name: '竜王のまご', lv: 58, hp: 1050, mp: 180, str: 170, def: 140, agi: 100, mag: 180,
     race: 'dragon', size: 'm', hit: 'magic', resist: { fire: 0.4, dark: 0.5, ice: 0.8, sleep: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_dark_breath' }, { w: 1, id: 'dq_dragon_lord', cond: 'notRecent:dq_dragon_lord' }],
-    desc: '大昔の竜王の、まご。まだ小さいが、おこると大きな竜の姿に代わり、ものすごい炎をはく。',
+    desc: '大昔の竜王の、まご。まだ小さいが、おこると大きな竜の姿に変わり、ものすごい炎をはく。',
   }),
 };

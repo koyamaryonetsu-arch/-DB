@@ -25,7 +25,7 @@ export const R66E2_ABILITIES = {
   ek_guard: {
     name: 'ガードキャンセル', kana: 'がーどきゃんせる', kind: 'skill', job: 'esports_king', mp: 8, target: 'enemy',
     effect: { type: 'multi', parts: [{ type: 'phys', mult: 1.7 }, { type: 'buff', stat: 'def', mult: 1.35, dur: 30, target: 'self' }] },
-    desc: '守りの構えから、すぐに反撃。敵1体を攻撃して、自分の守備力も上がる。せめながら守るプロのわざ。', cast: '{a}はガードから、すかさず切り替えした！', anim: 'slash_fast',
+    desc: '守りの構えから、すぐに反撃。敵1体を攻撃して、自分の守備力も上がる。せめながら守るプロのわざ。', cast: '{a}はガードから、すかさず切り返した！', anim: 'slash_fast',
   },
   ek_mahouken: {
     name: '魔法剣コンボ', kana: 'まほうけんこんぼ', kind: 'skill', job: 'esports_king', mp: 12, target: 'enemy',

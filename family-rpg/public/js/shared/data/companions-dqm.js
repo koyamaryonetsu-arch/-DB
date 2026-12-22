@@ -109,7 +109,7 @@ export const FRIENDS_DQM = {
     learn: [[1, 'm_bite'], [3, 'm_flame_breath'], [8, 'm_dragon_claw'], [13, 'dq_dark_breath'], [18, 'm_dragon_roar'], [24, 'm_blaze'], [30, 'dq_dragon_lord'], [38, 'dk_ikari']],
     // おじいちゃんの つえ（杖）と ローブ
     gear: { weapons: ['claw', 'staff'], armor: ['cloth', 'robe', 'heavy'] },
-    note: '竜王のまご。おこると大きな竜の姿に代わり、炎をはく。',
+    note: '竜王のまご。おこると大きな竜の姿に変わり、炎をはく。',
     hint: '竜王のしるし ＋ ドラゴン系2ひき',
   }),
 };

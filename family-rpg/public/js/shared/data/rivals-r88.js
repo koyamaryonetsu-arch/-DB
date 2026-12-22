@@ -650,7 +650,7 @@ function g9Rivals() {
       id: 'op_mihawk', work: 'onepiece', n: 4, name: 'ミホーク', lv: 80, job: 'sword_master', look: L(0, 'slick', 'black', 0, 'light', 'sharp'),
       use: 'r88_op_yoru', reward: ['r88_op_yoru'], words: '世界一の剣、見せてやろう。かかってこい。',
       same: 'ほう、海の者か。その心意気、見せてみろ。',
-      sig: { name: '黒刀・大ざん', at: 0.8, after: 3, hit: 1.3, anim: 'slash_heavy', charge: '{a}が、背中の大きな黒い刀に手をかけた…！\nするどい気配が、辺りを包む…！', cast: '{a}の黒刀から、大きな切り替えしがとんできた！' },
+      sig: { name: '黒刀・大ざん', at: 0.8, after: 3, hit: 1.3, anim: 'slash_heavy', charge: '{a}が、背中の大きな黒い刀に手をかけた…！\nするどい気配が、辺りを包む…！', cast: '{a}の黒刀から、大きな切り返しがとんできた！' },
       tune: { hp: 0.27, dmg: 1.2 },
     },
     {
