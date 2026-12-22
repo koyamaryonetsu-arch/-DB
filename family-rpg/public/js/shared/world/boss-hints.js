@@ -126,6 +126,11 @@ export function retryTrigger(id, mapId) {
     const tr = find(m);
     if (tr) return { mapId: mid, map: m, tr, sc };
   }
+  // 第135回 F4班: 話しかけて 始まる ボス（マスが ない）… その 人の 1マス 下を マスの かわりに
+  for (const [mid, m] of Object.entries(MAPS)) {
+    const n = (m?.npcs || []).find((x) => x.script === sc);
+    if (n) return { mapId: mid, map: m, tr: { x: Math.floor(n.x), y: Math.floor(n.y) + 1, w: 1, h: 1, script: sc }, sc };
+  }
   return null;
 }
 
