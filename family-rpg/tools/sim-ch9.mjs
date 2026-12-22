@@ -38,6 +38,7 @@ import { C9C_BATTLE } from '../public/js/shared/maps/c9c-flags.js';
 import { muState, okashiOf, songReady } from '../public/js/shared/battle-c9d.js';
 import { C9D_BATTLE } from '../public/js/shared/maps/c9d-flags.js';
 import { jobChar } from './sim-jobs.mjs';
+import { shopUpToAct, assertRealEquip } from './gear-kits.mjs';
 import { JOBS } from '../public/js/shared/data/jobs.js';
 import { dualPlan, CH6_JOBS } from './sim-ch6.mjs';
 import { monsterChar } from './sim-monster-party.mjs';
@@ -136,7 +137,7 @@ const shop9 = (boss) => CRATER_SHOP9[boss] || [];
 export const KIT9 = process.env.KIT === 'shop' ? 'shop' : process.env.KIT === 'none' ? false : true;
 // 第120回 Z班: 第4部 第1章 第1幕（12a。店の 品は c12as_… と する と ここで 数える。tools/sim-ch12.mjs）
 // 第4部 第2章 第1幕 B班: 13a（店は ランク 17 の まま … 新しい 店の 品は ない）。第2幕 B班: 13b・第3幕 B班: 13c（同じ）
-const ACTS9 = ['9a', '9b', '9c', '9d', '10a', '10b', '10c', '10d', '11a', '11b', '11c', '11d', '12a', '12b', '12c', '12d', '13a', '13b', '13c', '13d'];
+//   （幕の ならびは tools/gear-kits.mjs の SHOP_ACTS）
 // その ボスの 幕（戦いの id の c11a_… から。第2章 第1幕の 2つは c10r・c10g）
 export function actOf9(boss) {
   const m = /^c(\d+)([a-z])/.exec(CH9_IDS[boss] || '');
@@ -145,12 +146,8 @@ export function actOf9(boss) {
 }
 // その 幕 までに 買える 第3部の 店の 品（c9bs_・c10as_ … の 武具屋の 品。★なし）
 export function shopUpTo9(boss) {
-  const i = ACTS9.indexOf(actOf9(boss));
-  if (i < 0) return [];
-  return Object.keys(ITEMS).filter((id) => {
-    const m = /^c(\d+)([a-d])s_/.exec(id);
-    return m && ACTS9.indexOf(`${m[1]}${m[2]}`) >= 0 && ACTS9.indexOf(`${m[1]}${m[2]}`) <= i && !ITEMS[id].star;
-  });
+  // 第135回: 前は 作れない「＋1〜＋8」も 入って いた。tools/gear-kits.mjs の 1か所に まとめた
+  return shopUpToAct(actOf9(boss));
 }
 
 // 第118回 R1: EXTRAJOBS=warrior,mage,… … 人に マスターした 職業を 足す（転職して ほかの 系統の 技も 覚えた 人の 物さし。
@@ -172,6 +169,7 @@ export function ch9Party(boss, lv, kit = KIT9) {
       if (!canEquip(job, k[i])) throw new Error(`${job}: ${k[i]}`);
       c.equip[sl] = k[i];
     });
+    assertRealEquip(c);
     fullHeal(c);
     return c;
   });

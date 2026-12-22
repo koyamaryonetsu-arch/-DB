@@ -12,6 +12,7 @@ import { ITEMS, PART3_LATE_ITEMS } from '../public/js/shared/data/items.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { runBattle } from './sim.js';
+import { assertRealEquip } from './gear-kits.mjs';
 
 const N = Number(process.argv[2] || 20);
 // ほかの ファイルから jobChar だけ 使う ときは 何も しない
@@ -66,6 +67,7 @@ export function jobChar(job, lv, R, name = job, extra = []) {
   c.jobs[job] = { lv: JOB_MAX_LEVEL, b: 999 };
   c.job = job;
   c.equip = bestGear(job, R, extra);
+  assertRealEquip(c); // 第135回: 作れない 装備（店の 品の ＋1〜 など）を 着せたら 止まる
   fullHeal(c);
   return c;
 }

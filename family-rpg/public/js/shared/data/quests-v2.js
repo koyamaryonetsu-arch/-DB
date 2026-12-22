@@ -158,6 +158,18 @@ export const tierOpen = (cleared, t) => t >= 0 && t <= Math.min(QV_TIER_TOP, cle
 export const tierLv = (w, t) => MONSTERS[tierMon(w.mon, t)]?.lv || MONSTERS[w.mon]?.lv || 1;
 // 段の 戦いの id
 export const wantedEnc = (w, t) => tierEnc(w.enc, clampTier(t));
+// 幻の 2回目から: もらえる 経験値は 基本の 段と 同じ（第135回。幻だけ くり返して どんどん 育つ のを ふせぐ。お金・素材は その まま）
+//   戦いを 作った すぐ あとに 呼ぶ（world/battles.js の startFixedBattle）。c … リーダー（手配を 受けて いる 人）
+export function tierRepeatExp(b, c) {
+  for (const e of b?.enemies || []) {
+    const m = MONSTERS[e.species];
+    if (m?.qvTier !== QV_TIER_TOP) continue;
+    const w = QV_WANTED.find((x) => x.mon === m.qvBase);
+    if (!w || tierCleared(c, w) <= QV_TIER_TOP) continue;
+    e.rewardExpK = MONSTERS[m.qvBase].exp / m.exp; // 強さで かわる ほうしゅうの しくみ（data/treasure.js の scaledRewardBonus）
+    e.rewardGoldK = 1;
+  }
+}
 // 段の ごほうび（その 段を はじめて クリアした 時。基本は 今までの w.reward）
 //   gold・items … いっしょに いる みんな / egg … 超レアの 卵（みんなに 1こ）/ friend … 色ちがいの 仲間（リーダー。かならず）/ title … しょうごう
 const TIER_GOLD = [1, 2, 3, 4, 6];

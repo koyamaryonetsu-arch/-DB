@@ -90,7 +90,7 @@ export const QV_TIER_STATS = {
     T(105, 25000, 607, 300, 210, 700, 2.24, 2, 1.15, ['mqv_sweep', 'mqv_crush'], null, 3),
     T(140, 45000, 835, 400, 260, 1100, 1.71, 2, 1.25, ['mqv_sweep', 'mqv_crush', 'mqv_deer_light', 'mqv_dispel'],
       PH(0.5, '大ジカの角が、金色にもえ上がった！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
-    T(180, 65000, 1133, 480, 300, 1500, 1.42, 2, 1.3, ['mqv_sweep', 'mqv_crush', 'mqv_deer_light', 'mqv_dispel', 'mqv_roar'],
+    T(180, 65000, 1133, 480, 300, 1500, 1.42, 2, 1.3, ['mqv_sweep', 'mqv_crush', 'mqv_deer_light', 'mqv_dispel', 'mqv_roar', 'mqv_gather'],
       PH(0.5, '大ジカの角が、金色にもえ上がった！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
   ],
   [QV_MON.bird]: [
@@ -98,7 +98,7 @@ export const QV_TIER_STATS = {
     T(120, 24000, 2640, 300, 300, 1300, 0.6, 2, 1.3, ['mqv_sweep', 'mqv_crush'], null, 3),
     T(150, 36000, 2760, 400, 320, 1400, 0.77, 2, 1.35, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel'],
       PH(0.5, '青い火の鳥の火が、白くかがやいた！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
-    T(180, 48000, 2880, 480, 340, 1500, 0.69, 2, 1.4, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel', 'mqv_roar'],
+    T(180, 48000, 2880, 480, 340, 1500, 0.69, 2, 1.4, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel', 'mqv_roar', 'mqv_gather'],
       PH(0.5, '青い火の鳥の火が、白くかがやいた！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
   ],
   [QV_MON.frog]: [
@@ -106,7 +106,7 @@ export const QV_TIER_STATS = {
     T(155, 22000, 2266, 500, 290, 1300, 0.76, 2, 1.65, ['mqv_sweep', 'mqv_crush'], null, 3),
     T(165, 30000, 2369, 520, 300, 1400, 0.66, 2, 1.75, ['mqv_sweep', 'mqv_crush', 'mqv_frog_rain', 'mqv_dispel'],
       PH(0.5, '大ガエルが鳴くと、空が真っ暗になった！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
-    T(180, 40000, 2472, 540, 320, 1500, 0.51, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mqv_frog_rain', 'mqv_dispel', 'mqv_roar'],
+    T(180, 40000, 2472, 540, 320, 1500, 0.51, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mqv_frog_rain', 'mqv_dispel', 'mqv_roar', 'mqv_gather'],
       PH(0.5, '大ガエルが鳴くと、空が真っ暗になった！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
   ],
   [QV_MON.crab]: [
@@ -114,7 +114,7 @@ export const QV_TIER_STATS = {
     T(158, 25000, 2310, 640, 250, 1200, 0.76, 2, 1.65, ['mqv_sweep', 'mqv_crush'], null, 3),
     T(168, 32000, 2415, 660, 260, 1300, 0.67, 2, 1.75, ['mqv_sweep', 'mqv_crush', 'mqv_crab_wave', 'mqv_dispel'],
       PH(0.5, '大ガニのこうらが、七色にまぶしく光った！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
-    T(180, 42000, 2520, 680, 280, 1400, 0.53, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mqv_crab_wave', 'mqv_dispel', 'mqv_roar'],
+    T(180, 42000, 2520, 680, 280, 1400, 0.53, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mqv_crab_wave', 'mqv_dispel', 'mqv_roar', 'mqv_gather'],
       PH(0.5, '大ガニのこうらが、七色にまぶしく光った！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
   ],
 };

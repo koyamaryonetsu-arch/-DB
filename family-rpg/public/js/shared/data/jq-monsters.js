@@ -301,15 +301,15 @@ export function addJqHidden(table) {
 export const JQ_BASE_LV = 58;
 export const JQ_LV_K = [
   [58, 1, 1, 0, 1, 1],
-  [80, 1.5, 1.29, 39, 1.46, 3.56],
-  [100, 1.8, 1.47, 50, 1.75, 4.66],
-  [120, 2, 1.64, 60, 2.04, 5.2],
-  [130, 2.2, 1.73, 66, 2.18, 5.8],
-  // Lv131 から: 物さしの 人は 店の ランク 17 ＋ 第4部 第1章 までの 品（守りが ぐっと 上がる）
-  [131, 3, 2.61, 302, 2.2, 6],
-  [150, 3.3, 2.78, 312, 2.48, 8.06],
-  [180, 3.8, 3.05, 328, 2.91, 10.32],
+  [80, 1.25, 1.35, 350, 1.46, 1.2],
+  [100, 1.45, 1.7, 500, 1.75, 1.4],
+  [120, 1.6, 1.85, 620, 2.04, 1.6],
+  [131, 1.7, 2, 680, 2.2, 1.7],
+  [150, 1.85, 2.1, 740, 2.48, 2],
+  [180, 2.1, 2.25, 820, 2.91, 2.6],
 ];
+// もらえる 経験値・お金の もと（強くした ぶん。強さの 表とは べつ）
+const JQ_REWARD_K = [[58, 1], [80, 1.14], [100, 1.21], [120, 1.32], [131, 1.5], [140, 1.64], [150, 1.67], [180, 1.75]];
 export function jqLvK(L) {
   const t = JQ_LV_K;
   const x = Math.max(t[0][0], Math.min(t[t.length - 1][0], Number(L) || t[0][0]));
@@ -347,7 +347,7 @@ export function jqLvScale(m, L, adj = MONSTERS_JQ[m.species]?.lvAdj) {
   m.agi = Math.round(m.agi * b.agi / a.agi);
   m.dmgK = (m.dmgK > 0 ? m.dmgK : 1) * dk;
   m.lv = Math.round(L);
-  m.rewardK = Math.sqrt(b.def / a.def);
+  m.rewardK = jqAdjK(JQ_REWARD_K.slice(1), L) / jqAdjK(JQ_REWARD_K.slice(1), from);
   return m;
 }
 // 戦いの 中で 魔物を 合わせる（world/battles.js の startFixedBattle・tools/sim-job-quests.mjs）。L … 平均Lv・n … 人数（1〜5。scaleByPeople と 同じ 数え方）

@@ -402,7 +402,7 @@ export const tierRewardText = (w, t) => {
 };
 const tierInfo = (w, t, cleared) => {
   const lock = tierOpen(cleared, t) ? '' : `\n（「${QV_TIERS[t - 1]}」をクリアすると、選べる）`;
-  const got = t < cleared ? '\n（ごほうびは、もうもらった。素材は、倒すたびに落とすことがある）' : '';
+  const got = t < cleared ? `\n（ごほうびは、もうもらった。素材は、倒すたびに落とすことがある）${t === QV_TIER_TOP ? '\n（2回目からは、経験値は「基本」と同じ）' : ''}` : '';
   return `${QV_TIERS[t]}の強さ（おすすめLv${tierLv(w, t)}）\nごほうび：${tierRewardText(w, t)}${got}${lock}`;
 };
 // 受ける（段を 書く。基本は 書かない）

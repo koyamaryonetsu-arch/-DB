@@ -30,6 +30,17 @@ export const QV_TIER_ABILITIES = {
     effect: { type: 'status', status: 'paralyze', chance: 0.22, turns: [1, 1] }, cast: '{a}が、空がふるえるほどの声で、ほえた！', anim: 'warcry',
     desc: '大きな声で、敵みんなをすくませることがある。',
   },
+  // ── 幻だけの 前ぶれの ある 大技（第135回）: かまえ → 次の 番に みんなへ。身を 守れば 半分 ──
+  mqv_gather: {
+    name: '幻の構え', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mqv_finish', windup: 45 }, cast: '{a}の体に、まぶしい光が集まっていく…！', anim: 'charge',
+    desc: '光を集めて、次の番に、幻の一撃をはなつ。身を守れば、たえられる。',
+  },
+  mqv_finish: {
+    name: '幻の一撃', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'phys', mult: 1.35 }, cast: '{a}が、集めた光を、一気にはなった！\nまぶしい光が、みんなに向かってくる！', anim: 'gigabreak',
+    desc: '集めた光で、敵みんなにとても大きなダメージ。',
+  },
   // ── その 魔物らしい 大技（伝説・幻）──
   mqv_deer_light: {
     name: '黄金の角の光', kind: 'monster', mp: 0, target: 'enemies',

@@ -12,6 +12,7 @@ import { jobUpStats, jobTopCap } from '../public/js/shared/data/job-trials.js';
 import { jobBonus, HIDDEN, HIDDEN_KEYS, bonusName } from '../public/js/shared/job-bonus.js';
 import { PART3_LATE_ITEMS } from '../public/js/shared/data/items.js';
 import { jobChar } from './sim-jobs.mjs';
+import { shopUpToAct } from './gear-kits.mjs';
 
 const MD = process.argv[2] === 'md';
 // 前の しくみ（第109回まで）の 数
@@ -25,14 +26,8 @@ export function shopFor(lv) {
   return LATE.filter((id) => /^c(9|10|11)[a-d]s_/.test(id));
 }
 // その 幕 までの 店の 品（tools/sim-ch9.mjs の shopUpTo9 と 同じ。act … '11d' など）
-const ACTS = ['9a', '9b', '9c', '9d', '10a', '10b', '10c', '10d', '11a', '11b', '11c', '11d'];
-export function shopUpToAct(act) {
-  const i = ACTS.indexOf(act);
-  return LATE.filter((id) => {
-    const m = /^c(\d+)([a-d])s_/.exec(id);
-    return m && ACTS.indexOf(`${m[1]}${m[2]}`) >= 0 && ACTS.indexOf(`${m[1]}${m[2]}`) <= i;
-  });
-}
+//   第135回: 物さしは tools/gear-kits.mjs の 1か所に まとめた（鍛えた 店の 品は 入らない）
+export { shopUpToAct };
 // ボスの 物さしを 出す 所（ボス・めやすの Lv・幕）
 export const YARD_AT = [['デデドン大王', 100, '9b'], ['ムウ', 104, '9d'], ['第2章 第1幕', 108, '10a'], ['アルゴル', 116, '10c'], ['第3章 第1幕', 120, '11a'], ['第3章 第2幕', 122, '11b'], ['第3章 第3幕', 124, '11c'], ['女王', 126, '11d']];
 
