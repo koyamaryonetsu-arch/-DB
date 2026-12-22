@@ -68,7 +68,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.pri]: {
     name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 320, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'skeleton_king', artScale: 1.4, drops: {},
-    lvAdj: { hp: -0.3, spd: 1.05, tell: 1.3, k: [[80, 3.25], [100, 2.79], [120, 2.83], [130, 3.19], [142, 3.06], [180, 2.5]] },
+    lvAdj: { hp: -0.3, spd: 1.05, tell: 1.3, k: [[80, 3.09], [100, 2.65], [120, 2.69], [130, 3.03], [142, 2.91], [180, 2.38]] },
     people: { hp: [0.24, 0.47, 0.76, 1, 1.19], atk: [0.59, 0.74, 0.95, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.53, 0.71, 0.9, 1, 1.13] },
     tint: { hueTo: 280, sat: 1.4, light: 1.05 },
@@ -146,7 +146,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.kid]: {
     name: 'いたずら大ザル', short: '大ザル', lv: 58, hp: 8800, mp: 200, str: 300, def: 160, agi: 150, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.15, hit: 'slash', art: 'c13c_monkey', artScale: 1.3, drops: {},
-    lvAdj: { hp: -0.4, spd: 1.6, k: [[100, 3.69], [120, 3.33], [130, 3.13], [142, 2.78], [180, 2.15]] },
+    lvAdj: { hp: -0.4, spd: 1.5, k: [[100, 3.54], [120, 3.2], [130, 3.0], [142, 2.67], [180, 2.06]] },
     people: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.73, 0.93, 1, 1.1], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.46, 0.64, 0.83, 1, 1.18] },
     tint: { hueTo: 30, sat: 1.2, light: 1 },
