@@ -1,6 +1,6 @@
 
 
-import { kanaPad } from './kana-pad.js?v=a8f9a6908581';
+import { kanaPad } from './kana-pad.js?v=d0c8a3112ff6';
 
 export function el(tag, attrs = {}, ...kids) {
 const e = document.createElement(tag);

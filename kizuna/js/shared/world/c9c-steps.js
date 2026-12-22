@@ -6,13 +6,13 @@
 
 
 
-import { MAPS, effectiveTile, isBlocked, canStand } from '../maps/index.js?v=a8f9a6908581';
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js?v=a8f9a6908581';
-import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js?v=a8f9a6908581';
-import { C9C, C9C_MAP } from '../maps/c9c-flags.js?v=a8f9a6908581';
-import { partyOf } from './party.js?v=a8f9a6908581';
-import { runScript } from './scripts.js?v=a8f9a6908581';
+import { MAPS, effectiveTile, isBlocked, canStand } from '../maps/index.js?v=d0c8a3112ff6';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { PYR_C_POS, RIVER_POS } from '../maps/c9c-rows.js?v=d0c8a3112ff6';
+import { isPyrC, isShaftTile, isPadTile, shaftDest, flipOf } from '../maps/c9c-flip.js?v=d0c8a3112ff6';
+import { C9C, C9C_MAP } from '../maps/c9c-flags.js?v=d0c8a3112ff6';
+import { partyOf } from './party.js?v=d0c8a3112ff6';
+import { runScript } from './scripts.js?v=d0c8a3112ff6';
 
 
 const ARRIVE = { [C9C_MAP.p2]: [C9C.p2, 'c9c_p2_in'], [C9C_MAP.p3]: [C9C.p3, 'c9c_p3_in'], [C9C_MAP.p4]: [C9C.p4, 'c9c_p4_in'] };

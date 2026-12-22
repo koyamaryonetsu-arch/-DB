@@ -3,16 +3,16 @@
 
 
 
-import { ITEMS } from './data/items.js?v=a8f9a6908581';
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { MAT_DROPS, DROP_N } from './data/loot.js?v=a8f9a6908581';
-import { ENCOUNTER_TABLES } from './data/encounters.js?v=a8f9a6908581';
-import { NIGHT_ZONES } from './data/night.js?v=a8f9a6908581';
-import { SHOPS } from './data/shops.js?v=a8f9a6908581';
-import { MAPS } from './maps/index.js?v=a8f9a6908581';
+import { ITEMS } from './data/items.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { MAT_DROPS, DROP_N } from './data/loot.js?v=d0c8a3112ff6';
+import { ENCOUNTER_TABLES } from './data/encounters.js?v=d0c8a3112ff6';
+import { NIGHT_ZONES } from './data/night.js?v=d0c8a3112ff6';
+import { SHOPS } from './data/shops.js?v=d0c8a3112ff6';
+import { MAPS } from './maps/index.js?v=d0c8a3112ff6';
 
-import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=a8f9a6908581';
-import { JOB5_TIER_LV } from './job5-loot.js?v=a8f9a6908581';
+import { JOB5_THEME_NAMES } from './data/items-r117-job5.js?v=d0c8a3112ff6';
+import { JOB5_TIER_LV } from './job5-loot.js?v=d0c8a3112ff6';
 
 let cache = null;
 

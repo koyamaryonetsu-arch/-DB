@@ -4,33 +4,33 @@
 
 
 
-import { el } from './ui/dom.js?v=a8f9a6908581';
-import { buffMarks, regenMark, statusNames } from './ui/info.js?v=a8f9a6908581';
+import { el } from './ui/dom.js?v=d0c8a3112ff6';
+import { buffMarks, regenMark, statusNames } from './ui/info.js?v=d0c8a3112ff6';
 
-import { r82aMarks } from './battle-r82a.js?v=a8f9a6908581';
+import { r82aMarks } from './battle-r82a.js?v=d0c8a3112ff6';
 
-import { r82bMarks } from './battle-r82b.js?v=a8f9a6908581';
+import { r82bMarks } from './battle-r82b.js?v=d0c8a3112ff6';
 
-import { r83bMarks } from './battle-r83b.js?v=a8f9a6908581';
+import { r83bMarks } from './battle-r83b.js?v=d0c8a3112ff6';
 
-import { r83aMarks, paintPlanMarks } from './battle-r83a.js?v=a8f9a6908581';
+import { r83aMarks, paintPlanMarks } from './battle-r83a.js?v=d0c8a3112ff6';
 
-import { r84bMarks, paintFormMarks } from './battle-r84b.js?v=a8f9a6908581';
+import { r84bMarks, paintFormMarks } from './battle-r84b.js?v=d0c8a3112ff6';
 
-import { r84aMarks } from './battle-r84a.js?v=a8f9a6908581';
+import { r84aMarks } from './battle-r84a.js?v=d0c8a3112ff6';
 
-import { r85bMarks } from './battle-r85b.js?v=a8f9a6908581';
+import { r85bMarks } from './battle-r85b.js?v=d0c8a3112ff6';
 
-import { r85aMarks } from './battle-r85a.js?v=a8f9a6908581';
+import { r85aMarks } from './battle-r85a.js?v=d0c8a3112ff6';
 
-import { r86aMarks } from './battle-r86a.js?v=a8f9a6908581';
+import { r86aMarks } from './battle-r86a.js?v=d0c8a3112ff6';
 
-import { r88mMarks } from './battle-r88m.js?v=a8f9a6908581';
+import { r88mMarks } from './battle-r88m.js?v=d0c8a3112ff6';
 
-import { kiMarks } from './battle-ki.js?v=a8f9a6908581';
+import { kiMarks } from './battle-ki.js?v=d0c8a3112ff6';
 
-import { stateMarks, hidesEva, R134_COLORS } from './battle-state-r134.js?v=a8f9a6908581';
-import { BUFF_MARKS } from '../shared/buff-acts.js?v=a8f9a6908581';
+import { stateMarks, hidesEva, R134_COLORS } from './battle-state-r134.js?v=d0c8a3112ff6';
+import { BUFF_MARKS } from '../shared/buff-acts.js?v=d0c8a3112ff6';
 
 const CSS = `
 .b-mem .sts .bm { display: inline-block; font-size: 0.92em; line-height: 1.15; padding: 0 0.25em; margin: 0 0.2em 0.1em 0; border-radius: 4px; white-space: nowrap; border: 1px solid currentColor; }

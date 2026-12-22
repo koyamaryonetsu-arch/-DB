@@ -14,15 +14,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME } from './data/monsters-phantom.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME } from './data/monsters-phantom.js?v=d0c8a3112ff6';
 
-import { atbRate, pub } from './battle.js?v=a8f9a6908581';
-import { templeEffect } from './battle-temple.js?v=a8f9a6908581';
-import { mirrorPlan } from './battle-ch4.js?v=a8f9a6908581';
-import { bestHit } from './battle-earth.js?v=a8f9a6908581';
-import { actKind, dodgeCmd } from './battle-ch5.js?v=a8f9a6908581';
+import { atbRate, pub } from './battle.js?v=d0c8a3112ff6';
+import { templeEffect } from './battle-temple.js?v=d0c8a3112ff6';
+import { mirrorPlan } from './battle-ch4.js?v=d0c8a3112ff6';
+import { bestHit } from './battle-earth.js?v=d0c8a3112ff6';
+import { actKind, dodgeCmd } from './battle-ch5.js?v=d0c8a3112ff6';
 
 export { PHANTOM_STORM, PHANTOM_IGNIA, PHANTOM_MORGANA, PHANTOM_SOLDIER, PHANTOM_FLAME };
 export const WALL = 'm_ps_wall';

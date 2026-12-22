@@ -4,9 +4,9 @@
 
 
 
-import { npc } from './npc.js?v=a8f9a6908581';
-import { openSpot } from './labyrinth.js?v=a8f9a6908581';
-import { QV_MEET, qvFlag } from '../data/quests-v2.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { openSpot } from './labyrinth.js?v=d0c8a3112ff6';
+import { QV_MEET, qvFlag } from '../data/quests-v2.js?v=d0c8a3112ff6';
 
 const met = (id) => ({ all: [qvFlag.met(id)] });
 const on = (id) => ({ all: [qvFlag.on(id)] });

@@ -1,7 +1,7 @@
 
 
-import { rnd } from './axkit.js?v=a8f9a6908581';
-import { add, obj, txt, bg, claw, rays, hands, ground, above, per, upMark, fist, punchHit } from './axfx-o2-kit.js?v=a8f9a6908581';
+import { rnd } from './axkit.js?v=d0c8a3112ff6';
+import { add, obj, txt, bg, claw, rays, hands, ground, above, per, upMark, fist, punchHit } from './axfx-o2-kit.js?v=d0c8a3112ff6';
 
 const DARK = { main: '#8a4ae0', glow: '#c8a8f0', core: '#f0e0ff', dark: '#1a0a2a', list: ['#8a5ac8', '#3a2a5a', '#c8a8f0'] };
 const BLAST = { main: '#ff9a2a', glow: '#ffd66b', core: '#ffffff', dark: '#8a3a0a', list: ['#ffffff', '#ffd66b', '#ff8a2a'] };

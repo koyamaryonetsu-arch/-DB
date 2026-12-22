@@ -1,8 +1,8 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { RACE_NAMES, rankIdx } from './data/companions.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { RACE_NAMES, rankIdx } from './data/companions.js?v=d0c8a3112ff6';
 
 export const STORAGE_PAGE = 20;
 export const STORAGE_SORTS = [

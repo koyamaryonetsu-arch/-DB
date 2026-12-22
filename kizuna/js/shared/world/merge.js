@@ -11,29 +11,29 @@
 
 
 
-import { expForLevel, MAX_LEVEL, computeStats } from '../stats.js?v=a8f9a6908581';
-import { JOBS, jobBattlesForLevel } from '../data/jobs.js?v=a8f9a6908581';
+import { expForLevel, MAX_LEVEL, computeStats } from '../stats.js?v=d0c8a3112ff6';
+import { JOBS, jobBattlesForLevel } from '../data/jobs.js?v=d0c8a3112ff6';
 
-import { mergeTrialInfo, jobCapOf } from '../data/job-trials.js?v=a8f9a6908581';
-import { ITEMS, SLOTS } from '../data/items.js?v=a8f9a6908581';
-import { STORY_STEPS } from '../data/story.js?v=a8f9a6908581';
-import { COMPANION_SLOTS } from '../data/companions.js?v=a8f9a6908581';
-import { STORAGE_MAX } from './party.js?v=a8f9a6908581';
-import { WAGON_SLOTS } from '../data/wagon.js?v=a8f9a6908581';
-import { repairChar } from './save.js?v=a8f9a6908581';
+import { mergeTrialInfo, jobCapOf } from '../data/job-trials.js?v=d0c8a3112ff6';
+import { ITEMS, SLOTS } from '../data/items.js?v=d0c8a3112ff6';
+import { STORY_STEPS } from '../data/story.js?v=d0c8a3112ff6';
+import { COMPANION_SLOTS } from '../data/companions.js?v=d0c8a3112ff6';
+import { STORAGE_MAX } from './party.js?v=d0c8a3112ff6';
+import { WAGON_SLOTS } from '../data/wagon.js?v=d0c8a3112ff6';
+import { repairChar } from './save.js?v=d0c8a3112ff6';
 
-import { mergeWk } from '../skill-identity.js?v=a8f9a6908581';
-import { mergeTreasureMaps } from '../data/treasure.js?v=a8f9a6908581';
+import { mergeWk } from '../skill-identity.js?v=d0c8a3112ff6';
+import { mergeTreasureMaps } from '../data/treasure.js?v=d0c8a3112ff6';
 
-import { mergeEggs } from '../data/eggs.js?v=a8f9a6908581';
-import { mergeSecret } from '../data/secret.js?v=a8f9a6908581';
-import { mergeAlchemy } from './alchemy.js?v=a8f9a6908581';
-import { mergeArena } from '../data/arena.js?v=a8f9a6908581';
+import { mergeEggs } from '../data/eggs.js?v=d0c8a3112ff6';
+import { mergeSecret } from '../data/secret.js?v=d0c8a3112ff6';
+import { mergeAlchemy } from './alchemy.js?v=d0c8a3112ff6';
+import { mergeArena } from '../data/arena.js?v=d0c8a3112ff6';
 
-import { mergeRivals } from '../data/rivals-r88.js?v=a8f9a6908581';
-import { COIN_MAX } from '../data/casino.js?v=a8f9a6908581';
+import { mergeRivals } from '../data/rivals-r88.js?v=d0c8a3112ff6';
+import { COIN_MAX } from '../data/casino.js?v=d0c8a3112ff6';
 
-import { mergeFeats } from './phantom.js?v=a8f9a6908581';
+import { mergeFeats } from './phantom.js?v=d0c8a3112ff6';
 
 const GOLD_MAX = 9999999;
 const clone = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));

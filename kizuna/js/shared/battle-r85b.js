@@ -21,13 +21,13 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { RYU, RYU_SET, R85B_FIRE } from './data/abilities-r85b.js?v=a8f9a6908581';
-import { mpCost } from './stats.js?v=a8f9a6908581';
-import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
-import { weatherMult, WEATHER_UP } from './battle-weather.js?v=a8f9a6908581';
-import { CUT_FLOOR } from './battle-r83a.js?v=a8f9a6908581';
-import { r84bEva } from './battle-r84b.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { RYU, RYU_SET, R85B_FIRE } from './data/abilities-r85b.js?v=d0c8a3112ff6';
+import { mpCost } from './stats.js?v=d0c8a3112ff6';
+import { BUFF_ACTS } from './buff-acts.js?v=d0c8a3112ff6';
+import { weatherMult, WEATHER_UP } from './battle-weather.js?v=d0c8a3112ff6';
+import { CUT_FLOOR } from './battle-r83a.js?v=d0c8a3112ff6';
+import { r84bEva } from './battle-r84b.js?v=d0c8a3112ff6';
 
 export const R85B_LINE = ['enjutsushi', 'rekka'];
 

@@ -10,15 +10,15 @@
 
 
 
-import { C12C, C12C_ACT0, C12C_TRACKS, C12C_BATTLE, C12C_ACT_TITLE, C12C_SHOP } from '../maps/c12c-flags.js?v=a8f9a6908581';
+import { C12C, C12C_ACT0, C12C_TRACKS, C12C_BATTLE, C12C_ACT_TITLE, C12C_SHOP } from '../maps/c12c-flags.js?v=d0c8a3112ff6';
 import {
 C12C_MAP, C12C_MARK, C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_BUBBLE_NAME, C12C_GRANNY, C12C_BOSS_MON, C12C_PORT,
-} from '../maps/c12c-names.js?v=a8f9a6908581';
-import { FIELD_POS12C, VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C, SPILL12C } from '../maps/c12c-rows.js?v=a8f9a6908581';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { mergeBossHints } from './boss-hints.js?v=a8f9a6908581';
-import { innSteps } from './inn.js?v=a8f9a6908581';
+} from '../maps/c12c-names.js?v=d0c8a3112ff6';
+import { FIELD_POS12C, VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C, SPILL12C } from '../maps/c12c-rows.js?v=d0c8a3112ff6';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { mergeBossHints } from './boss-hints.js?v=d0c8a3112ff6';
+import { innSteps } from './inn.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

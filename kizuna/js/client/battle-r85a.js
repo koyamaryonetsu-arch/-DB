@@ -3,7 +3,7 @@
 
 
 
-import { isBig } from '../shared/battle-r85a.js?v=a8f9a6908581';
+import { isBig } from '../shared/battle-r85a.js?v=d0c8a3112ff6';
 
 export const CHANT_COLOR = '#ffd36a';
 const CSS = `

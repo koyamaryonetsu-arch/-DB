@@ -1,7 +1,7 @@
 
 
 
-import { prop, text, seal, hands, above, sky, per, partyTop, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=a8f9a6908581';
+import { prop, text, seal, hands, above, sky, per, partyTop, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=d0c8a3112ff6';
 
 const FIRE = '#ff7a3a', ICE = '#7ad8ff', VOID = '#c8a8ff', W = '#ffffff', RED = '#ff3a4a', GRN = '#5ae0a0', YEL = '#fff2a0', BLUE = '#4a8aff';
 

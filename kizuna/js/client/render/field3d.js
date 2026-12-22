@@ -3,32 +3,32 @@
 
 
 
-import * as THREE from '../../../vendor/three.min.js?v=a8f9a6908581';
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { effectiveTile } from '../../shared/maps/index.js?v=a8f9a6908581';
-import { pyramidLevel } from '../../shared/maps/south.js?v=a8f9a6908581';
-import { hash2, valueNoise } from '../../shared/rng.js?v=a8f9a6908581';
+import * as THREE from '../../../vendor/three.min.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { effectiveTile } from '../../shared/maps/index.js?v=d0c8a3112ff6';
+import { pyramidLevel } from '../../shared/maps/south.js?v=d0c8a3112ff6';
+import { hash2, valueNoise } from '../../shared/rng.js?v=d0c8a3112ff6';
 import {
 Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
-} from './tex3d.js?v=a8f9a6908581';
-import { tileCanvas } from './tiles.js?v=a8f9a6908581';
-import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js?v=a8f9a6908581';
+} from './tex3d.js?v=d0c8a3112ff6';
+import { tileCanvas } from './tiles.js?v=d0c8a3112ff6';
+import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js?v=d0c8a3112ff6';
 
-import { whirlCanvas } from './tiles-duna.js?v=a8f9a6908581';
+import { whirlCanvas } from './tiles-duna.js?v=d0c8a3112ff6';
 
-import { TEMPLE_LIQUIDS, TEMPLE_FLOOR_H, templeBlockSpec, waterMirrorCanvas, MIRROR_W, MIRROR_H, WATER_MIRROR_FRAMES } from './tiles-temple.js?v=a8f9a6908581';
-import { labBlockSpec } from './tiles-lab.js?v=a8f9a6908581';
-import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js?v=a8f9a6908581';
-import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js?v=a8f9a6908581';
-import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js?v=a8f9a6908581';
-import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js?v=a8f9a6908581';
-import { CASTLE_FLOOR_H } from './tiles-castle.js?v=a8f9a6908581';
-import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js?v=a8f9a6908581';
-import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js?v=a8f9a6908581';
-import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js?v=a8f9a6908581';
-import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js?v=a8f9a6908581';
+import { TEMPLE_LIQUIDS, TEMPLE_FLOOR_H, templeBlockSpec, waterMirrorCanvas, MIRROR_W, MIRROR_H, WATER_MIRROR_FRAMES } from './tiles-temple.js?v=d0c8a3112ff6';
+import { labBlockSpec } from './tiles-lab.js?v=d0c8a3112ff6';
+import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js?v=d0c8a3112ff6';
+import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js?v=d0c8a3112ff6';
+import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js?v=d0c8a3112ff6';
+import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js?v=d0c8a3112ff6';
+import { CASTLE_FLOOR_H } from './tiles-castle.js?v=d0c8a3112ff6';
+import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js?v=d0c8a3112ff6';
+import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js?v=d0c8a3112ff6';
+import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js?v=d0c8a3112ff6';
+import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js?v=d0c8a3112ff6';
 
-import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js?v=a8f9a6908581';
+import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js?v=d0c8a3112ff6';
 
 const PITCH = 55 * Math.PI / 180;
 const SIN = Math.sin(PITCH), COS = Math.cos(PITCH);

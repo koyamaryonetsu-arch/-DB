@@ -5,7 +5,7 @@
 
 
 
-import { kindOf } from './battle-tokei6.js?v=a8f9a6908581';
+import { kindOf } from './battle-tokei6.js?v=d0c8a3112ff6';
 const EATER = 'star_eater';
 const PENDULA = 'pendula';
 const AIM = 'm6_se_aim';

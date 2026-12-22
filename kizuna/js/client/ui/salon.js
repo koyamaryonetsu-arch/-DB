@@ -1,13 +1,13 @@
 
 
 
-import { el, esc } from './dom.js?v=a8f9a6908581';
-import { Counter } from './counter.js?v=a8f9a6908581';
-import { request } from './shop.js?v=a8f9a6908581';
-import { boardIconURL } from '../render/boards.js?v=a8f9a6908581';
-import { previewCache } from '../render/hero.js?v=a8f9a6908581';
-import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=a8f9a6908581';
-import { shownEquip } from '../../shared/look-equip.js?v=a8f9a6908581';
+import { el, esc } from './dom.js?v=d0c8a3112ff6';
+import { Counter } from './counter.js?v=d0c8a3112ff6';
+import { request } from './shop.js?v=d0c8a3112ff6';
+import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
+import { previewCache } from '../render/hero.js?v=d0c8a3112ff6';
+import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=d0c8a3112ff6';
+import { shownEquip } from '../../shared/look-equip.js?v=d0c8a3112ff6';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [

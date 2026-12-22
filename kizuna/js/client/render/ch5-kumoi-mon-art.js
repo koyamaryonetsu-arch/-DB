@@ -3,7 +3,7 @@
 
 
 
-import { fit, bez, taper, spark } from './ch3-draw.js?v=a8f9a6908581';
+import { fit, bez, taper, spark } from './ch3-draw.js?v=d0c8a3112ff6';
 
 
 function sub(g, x0, y0, sx, sy) {

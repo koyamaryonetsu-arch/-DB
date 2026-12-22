@@ -10,16 +10,16 @@
 
 
 
-import { C8 } from '../maps/c8a-flags.js?v=a8f9a6908581';
+import { C8 } from '../maps/c8a-flags.js?v=d0c8a3112ff6';
 import {
 C8B, ARRIVE8B, ENTRY8B, PF8B, MIKO8B, VOICE8B, WIN8B, CALM8B, FIRE8B, FIRE_LIMIT8B, LETTER8B, LETTER8B_TEMPLE, MIKO_LETTER8B, C7S_SEA_ID, KUMOI_ID, c8bMapId,
-} from '../maps/c8b-flags.js?v=a8f9a6908581';
-import { C8B_POS } from '../maps/c8b-temple.js?v=a8f9a6908581';
-import { C8B_SEA_POS } from '../maps/c8b-sea.js?v=a8f9a6908581';
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { applyC8bSide, letterReward8b } from './sidequests-c8b.js?v=a8f9a6908581';
+} from '../maps/c8b-flags.js?v=d0c8a3112ff6';
+import { C8B_POS } from '../maps/c8b-temple.js?v=d0c8a3112ff6';
+import { C8B_SEA_POS } from '../maps/c8b-sea.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { applyC8bSide, letterReward8b } from './sidequests-c8b.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

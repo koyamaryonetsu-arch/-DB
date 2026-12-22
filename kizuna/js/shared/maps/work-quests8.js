@@ -12,9 +12,9 @@
 
 
 
-import { npc } from './npc.js?v=a8f9a6908581';
-import { openSpot } from './labyrinth.js?v=a8f9a6908581';
-import { C9A } from './c9a-flags.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { openSpot } from './labyrinth.js?v=d0c8a3112ff6';
+import { C9A } from './c9a-flags.js?v=d0c8a3112ff6';
 
 
 

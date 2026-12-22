@@ -5,7 +5,7 @@
 
 
 
-import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './monsters-c7.js?v=a8f9a6908581';
+import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './monsters-c7.js?v=d0c8a3112ff6';
 
 export const ENCOUNTERS_C7 = {
 t7_kingdom: [

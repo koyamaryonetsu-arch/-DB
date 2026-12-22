@@ -3,28 +3,28 @@
 
 
 
-import { STAR_TRADES_R50 } from './prizes-r50.js?v=a8f9a6908581';
-import { SHOPS_CH2 } from './items-ch2.js?v=a8f9a6908581';
-import { NIGHT_SHOPS } from './night.js?v=a8f9a6908581';
-import { SHOPS_CH3, CH3_GUESTS } from './items-ch3.js?v=a8f9a6908581';
-import { SHOPS_CH4 } from './items-ch4.js?v=a8f9a6908581';
-import { POWDER_ID, POWDER_SHOPS } from './friend-powder.js?v=a8f9a6908581';
-import { LURE_ITEM, FIELD27_SHOPS } from './abilities-field27.js?v=a8f9a6908581';
-import { R33_SHOP_ADD } from './items-r33.js?v=a8f9a6908581';
-import { SHOPS_KUMOI } from './shops-kumoi.js?v=a8f9a6908581';
-import { SHOPS_HOSHIYOMI } from './shops-hoshiyomi.js?v=a8f9a6908581';
-import { SHOPS_EARTH } from './shops-earth.js?v=a8f9a6908581';
+import { STAR_TRADES_R50 } from './prizes-r50.js?v=d0c8a3112ff6';
+import { SHOPS_CH2 } from './items-ch2.js?v=d0c8a3112ff6';
+import { NIGHT_SHOPS } from './night.js?v=d0c8a3112ff6';
+import { SHOPS_CH3, CH3_GUESTS } from './items-ch3.js?v=d0c8a3112ff6';
+import { SHOPS_CH4 } from './items-ch4.js?v=d0c8a3112ff6';
+import { POWDER_ID, POWDER_SHOPS } from './friend-powder.js?v=d0c8a3112ff6';
+import { LURE_ITEM, FIELD27_SHOPS } from './abilities-field27.js?v=d0c8a3112ff6';
+import { R33_SHOP_ADD } from './items-r33.js?v=d0c8a3112ff6';
+import { SHOPS_KUMOI } from './shops-kumoi.js?v=d0c8a3112ff6';
+import { SHOPS_HOSHIYOMI } from './shops-hoshiyomi.js?v=d0c8a3112ff6';
+import { SHOPS_EARTH } from './shops-earth.js?v=d0c8a3112ff6';
 
-import { SHOPS_PAST } from './shops-past.js?v=a8f9a6908581';
+import { SHOPS_PAST } from './shops-past.js?v=d0c8a3112ff6';
 
-import { addR81Shops } from './items-r81.js?v=a8f9a6908581';
+import { addR81Shops } from './items-r81.js?v=d0c8a3112ff6';
 
-import { addR88Shops } from './gacha-r88.js?v=a8f9a6908581';
-import { addMovedShops } from './alchemy-move.js?v=a8f9a6908581';
-import { MINAMO_GUEST } from './companions-past.js?v=a8f9a6908581';
-import { RION_GUEST } from './companions-tokei.js?v=a8f9a6908581';
-import { KARIM_GUEST } from './companions-c7.js?v=a8f9a6908581';
-import { KAI_GUEST } from './companions-c7s.js?v=a8f9a6908581';
+import { addR88Shops } from './gacha-r88.js?v=d0c8a3112ff6';
+import { addMovedShops } from './alchemy-move.js?v=d0c8a3112ff6';
+import { MINAMO_GUEST } from './companions-past.js?v=d0c8a3112ff6';
+import { RION_GUEST } from './companions-tokei.js?v=d0c8a3112ff6';
+import { KARIM_GUEST } from './companions-c7.js?v=d0c8a3112ff6';
+import { KAI_GUEST } from './companions-c7s.js?v=d0c8a3112ff6';
 
 export const SHOPS = {
 village: {

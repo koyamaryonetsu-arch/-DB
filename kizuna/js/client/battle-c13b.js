@@ -6,10 +6,10 @@
 
 
 
-import { C13B_FRANKEN, C13B_DRACUL, C13B_DRACUL_HIDE, FRANKEN_NAME, DRACUL_NAME } from '../shared/data/monsters-c13b.js?v=a8f9a6908581';
-import { DAWN } from '../shared/data/items-c13b.js?v=a8f9a6908581';
-import { ITEMS } from '../shared/data/items.js?v=a8f9a6908581';
-import { monsterCanvas } from './render/monsters.js?v=a8f9a6908581';
+import { C13B_FRANKEN, C13B_DRACUL, C13B_DRACUL_HIDE, FRANKEN_NAME, DRACUL_NAME } from '../shared/data/monsters-c13b.js?v=d0c8a3112ff6';
+import { DAWN } from '../shared/data/items-c13b.js?v=d0c8a3112ff6';
+import { ITEMS } from '../shared/data/items.js?v=d0c8a3112ff6';
+import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
 
 export const HIDE_ART = C13B_DRACUL_HIDE;
 

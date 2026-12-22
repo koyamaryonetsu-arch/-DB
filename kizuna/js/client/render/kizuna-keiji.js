@@ -8,7 +8,7 @@
 
 
 
-import { birdArt } from './vehicle-r84a.js?v=a8f9a6908581';
+import { birdArt } from './vehicle-r84a.js?v=d0c8a3112ff6';
 
 const ID = 'motoyan_keiji';
 

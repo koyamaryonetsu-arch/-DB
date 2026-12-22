@@ -5,8 +5,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { prand } from './pixel.js?v=a8f9a6908581';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { prand } from './pixel.js?v=d0c8a3112ff6';
 
 export const ANIM_FRAMES13D = 2;
 

@@ -12,19 +12,19 @@
 
 
 
-import { ITEMS, baseItemId } from './items.js?v=a8f9a6908581';
-import { UPGRADE_TYPES, CAP_UP_MAX, LB_MAX, lbId, upgradeLimit } from './items-forge.js?v=a8f9a6908581';
-import { ALCHEMY_POT, ALCHEMY_MEMO, REBIRTH_START, REBIRTH } from './items-alchemy.js?v=a8f9a6908581';
-import { isShopGear } from './items-rare.js?v=a8f9a6908581';
+import { ITEMS, baseItemId } from './items.js?v=d0c8a3112ff6';
+import { UPGRADE_TYPES, CAP_UP_MAX, LB_MAX, lbId, upgradeLimit } from './items-forge.js?v=d0c8a3112ff6';
+import { ALCHEMY_POT, ALCHEMY_MEMO, REBIRTH_START, REBIRTH } from './items-alchemy.js?v=d0c8a3112ff6';
+import { isShopGear } from './items-rare.js?v=d0c8a3112ff6';
 
-import { KUMOI_RECIPES } from './items-kumoi.js?v=a8f9a6908581';
-import { HOSHIYOMI_RECIPES } from './items-hoshiyomi.js?v=a8f9a6908581';
-import { EARTH_RECIPES } from './items-earth.js?v=a8f9a6908581';
-import { CASTLE_RECIPES } from './items-castle.js?v=a8f9a6908581';
-import { PAST_RECIPES } from './items-past.js?v=a8f9a6908581';
-import { TOKEI6_RECIPES } from './items-tokei6.js?v=a8f9a6908581';
+import { KUMOI_RECIPES } from './items-kumoi.js?v=d0c8a3112ff6';
+import { HOSHIYOMI_RECIPES } from './items-hoshiyomi.js?v=d0c8a3112ff6';
+import { EARTH_RECIPES } from './items-earth.js?v=d0c8a3112ff6';
+import { CASTLE_RECIPES } from './items-castle.js?v=d0c8a3112ff6';
+import { PAST_RECIPES } from './items-past.js?v=d0c8a3112ff6';
+import { TOKEI6_RECIPES } from './items-tokei6.js?v=d0c8a3112ff6';
 
-import { ALCH_R65_RECIPES, ALCH_R65_TIER_FLAG, ALCH_R65_KEEPER } from './items-craft-r65.js?v=a8f9a6908581';
+import { ALCH_R65_RECIPES, ALCH_R65_TIER_FLAG, ALCH_R65_KEEPER } from './items-craft-r65.js?v=d0c8a3112ff6';
 
 export { ALCHEMY_POT, ALCHEMY_MEMO, CAP_UP_MAX, LB_MAX };
 

@@ -8,26 +8,26 @@
 
 
 
-import { C8R_BOSS_HINTS } from './boss-hints-c8r.js?v=a8f9a6908581';
-import { mergeBossHints } from './boss-hints.js?v=a8f9a6908581';
-import { C8C } from '../maps/c8c-flags.js?v=a8f9a6908581';
+import { C8R_BOSS_HINTS } from './boss-hints-c8r.js?v=d0c8a3112ff6';
+import { mergeBossHints } from './boss-hints.js?v=d0c8a3112ff6';
+import { C8C } from '../maps/c8c-flags.js?v=d0c8a3112ff6';
 import {
 C8R, WINGS, WING_MARK, WING_NAME, HERO_GUEST, wingCount, ARRIVE8R, GATE_DUE8R, WIN_GATE8R, CORE8R, WIN_SOL8R, SEAL8R, TRIAL_SEEN8R, FLOOR_SEEN8R,
 MIR8R, FIRE8R, DEV8R, CHASE8R, STAR8R, MISS8R, HALL_ID, NOW_FIELD_ID, lastMapId,
-} from '../maps/c8r-flags.js?v=a8f9a6908581';
-import { FLOOR_SPECS } from '../maps/c8r-wings.js?v=a8f9a6908581';
-import { floorPos } from '../maps/c8r-floor.js?v=a8f9a6908581';
-import { FIRE2_CHASE, FIRE2_CATCH } from '../maps/c8r-rows.js?v=a8f9a6908581';
-import { HALL_POS, HALL_DOORS, CORE_POS } from '../maps/c8r-hall.js?v=a8f9a6908581';
-import { RIFT8R, STATUES8R, HALL_ENTER8R } from '../maps/c8r-field.js?v=a8f9a6908581';
-import { TOKINE_SPOT } from '../maps/ch6c-side.js?v=a8f9a6908581';
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { shiftPeople } from '../world/time-glass.js?v=a8f9a6908581';
-import { lightFire8r } from '../world/c8r-steps.js?v=a8f9a6908581';
+} from '../maps/c8r-flags.js?v=d0c8a3112ff6';
+import { FLOOR_SPECS } from '../maps/c8r-wings.js?v=d0c8a3112ff6';
+import { floorPos } from '../maps/c8r-floor.js?v=d0c8a3112ff6';
+import { FIRE2_CHASE, FIRE2_CATCH } from '../maps/c8r-rows.js?v=d0c8a3112ff6';
+import { HALL_POS, HALL_DOORS, CORE_POS } from '../maps/c8r-hall.js?v=d0c8a3112ff6';
+import { RIFT8R, STATUES8R, HALL_ENTER8R } from '../maps/c8r-field.js?v=d0c8a3112ff6';
+import { TOKINE_SPOT } from '../maps/ch6c-side.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { shiftPeople } from '../world/time-glass.js?v=d0c8a3112ff6';
+import { lightFire8r } from '../world/c8r-steps.js?v=d0c8a3112ff6';
 
-import { part2ClearObjective, PART3_OPEN, C9_START_TALK, C9_START_TARGETS } from './story-c9.js?v=a8f9a6908581';
+import { part2ClearObjective, PART3_OPEN, C9_START_TALK, C9_START_TARGETS } from './story-c9.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

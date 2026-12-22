@@ -7,12 +7,12 @@
 
 
 
-import { el, ListMenu, toast, CONFIRM_Z } from './dom.js?v=a8f9a6908581';
-import { Counter } from './counter.js?v=a8f9a6908581';
-import { request } from './shop.js?v=a8f9a6908581';
-import { faceURL } from '../field.js?v=a8f9a6908581';
-import { boardIconURL } from '../render/boards.js?v=a8f9a6908581';
-import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from './monarena.js?v=a8f9a6908581';
+import { el, ListMenu, toast, CONFIRM_Z } from './dom.js?v=d0c8a3112ff6';
+import { Counter } from './counter.js?v=d0c8a3112ff6';
+import { request } from './shop.js?v=d0c8a3112ff6';
+import { faceURL } from '../field.js?v=d0c8a3112ff6';
+import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
+import { MONARENA_EXTRA, monArenaPickTeam, monArenaTeamCards, monArenaCss } from './monarena.js?v=d0c8a3112ff6';
 
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const evenText = (even) => (even ? 'レベルをそろえる' : 'そのままの強さ');

@@ -1,19 +1,19 @@
 
 
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { makeCanvas, ctxOf } from './pixel.js?v=a8f9a6908581';
-import { CANAL_CTX, CANAL_CTX_TILES } from './tiles-canal.js?v=a8f9a6908581';
-import { TEMPLE_TILES } from './tiles-temple.js?v=a8f9a6908581';
-import { LAB_TILES } from './tiles-lab.js?v=a8f9a6908581';
-import { TOWER_TILES, TOWER_THEMES } from './tiles-tower.js?v=a8f9a6908581';
-import { KUMOI_TILES, KUMOI_THEMES } from './tiles-kumoi.js?v=a8f9a6908581';
-import { MEMORY_KEEP_COLOR, MEMORY_THEMES } from './tiles-memory.js?v=a8f9a6908581';
-import { EARTH_KEEP_COLOR, EARTH_THEMES } from './tiles-earth.js?v=a8f9a6908581';
-import { CASTLE_KEEP_COLOR, CASTLE_THEMES, THEME_PARTS } from './tiles-castle.js?v=a8f9a6908581';
-import { TOP_KEEP_COLOR, TOP_THEMES } from './tiles-top.js?v=a8f9a6908581';
-import { CH6_KEEP_COLOR, CH6_THEMES } from './tiles-ch6.js?v=a8f9a6908581';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { makeCanvas, ctxOf } from './pixel.js?v=d0c8a3112ff6';
+import { CANAL_CTX, CANAL_CTX_TILES } from './tiles-canal.js?v=d0c8a3112ff6';
+import { TEMPLE_TILES } from './tiles-temple.js?v=d0c8a3112ff6';
+import { LAB_TILES } from './tiles-lab.js?v=d0c8a3112ff6';
+import { TOWER_TILES, TOWER_THEMES } from './tiles-tower.js?v=d0c8a3112ff6';
+import { KUMOI_TILES, KUMOI_THEMES } from './tiles-kumoi.js?v=d0c8a3112ff6';
+import { MEMORY_KEEP_COLOR, MEMORY_THEMES } from './tiles-memory.js?v=d0c8a3112ff6';
+import { EARTH_KEEP_COLOR, EARTH_THEMES } from './tiles-earth.js?v=d0c8a3112ff6';
+import { CASTLE_KEEP_COLOR, CASTLE_THEMES, THEME_PARTS } from './tiles-castle.js?v=d0c8a3112ff6';
+import { TOP_KEEP_COLOR, TOP_THEMES } from './tiles-top.js?v=d0c8a3112ff6';
+import { CH6_KEEP_COLOR, CH6_THEMES } from './tiles-ch6.js?v=d0c8a3112ff6';
 
-import { TK_PROPS_KEEP } from './tiles-tokei.js?v=a8f9a6908581';
+import { TK_PROPS_KEEP } from './tiles-tokei.js?v=d0c8a3112ff6';
 
 
 const PART_OF_TILE = {

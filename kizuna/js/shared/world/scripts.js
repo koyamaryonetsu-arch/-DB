@@ -1,26 +1,26 @@
 
-import { clearWake } from './wake.js?v=a8f9a6908581';
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=a8f9a6908581';
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=a8f9a6908581';
-import { startFixedBattle } from './battles.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=a8f9a6908581';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=a8f9a6908581';
-import { sayFarewell } from './farewell.js?v=a8f9a6908581';
+import { clearWake } from './wake.js?v=d0c8a3112ff6';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=d0c8a3112ff6';
+import { startFixedBattle } from './battles.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d0c8a3112ff6';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=d0c8a3112ff6';
+import { sayFarewell } from './farewell.js?v=d0c8a3112ff6';
 
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=a8f9a6908581';
-import { depositMonster, storeText } from './storage.js?v=a8f9a6908581';
-import { tavernInfo, ensureStorage } from './party.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=a8f9a6908581';
-import { openService } from './services.js?v=a8f9a6908581';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=a8f9a6908581';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=a8f9a6908581';
-import { GUESTS } from '../data/shops.js?v=a8f9a6908581';
-import { unstickAll } from './hazards.js?v=a8f9a6908581';
-import { MAPS, isBlocked } from '../maps/index.js?v=a8f9a6908581';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=d0c8a3112ff6';
+import { depositMonster, storeText } from './storage.js?v=d0c8a3112ff6';
+import { tavernInfo, ensureStorage } from './party.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=d0c8a3112ff6';
+import { openService } from './services.js?v=d0c8a3112ff6';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=d0c8a3112ff6';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=d0c8a3112ff6';
+import { GUESTS } from '../data/shops.js?v=d0c8a3112ff6';
+import { unstickAll } from './hazards.js?v=d0c8a3112ff6';
+import { MAPS, isBlocked } from '../maps/index.js?v=d0c8a3112ff6';
 
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=a8f9a6908581';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=d0c8a3112ff6';
 
 let runSeq = 1;
 
@@ -135,7 +135,7 @@ for (const m of this.everyone) {
 if (m.runId === this.id) {
 m.runId = null;
 if (m.busy === 'script') m.busy = null;
-this.world.send(m, { t: 'scriptEnd', runId: this.id });
+this.world.send(m, { t: 'scriptEnd', runId: this.id, ...(this.aborted ? { cut: true } : {}) });
 this.world.sendSelf(m);
 }
 }
@@ -168,7 +168,7 @@ const steps = this.batch;
 this.batch = [];
 this.lastSteps = steps;
 for (const m of this.everyone) {
-this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name });
+this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
 }
 if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
 return new Promise((resolve) => { this.waiting = { resolve }; });
@@ -177,7 +177,7 @@ return new Promise((resolve) => { this.waiting = { resolve }; });
 
 resend(m) {
 if (!this.waiting || !this.lastSteps) return;
-this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name });
+this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
 }
 
 
@@ -529,6 +529,8 @@ case 'ride': case 'hideMe': case 'weather':
 case 'roll':
 
 case 'look':
+
+case 'stage':
 
 case 'timeShift':
 

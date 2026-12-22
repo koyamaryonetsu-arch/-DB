@@ -4,24 +4,24 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js?v=a8f9a6908581';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=a8f9a6908581';
-import { jobLevelCap } from '../data/job-trials.js?v=a8f9a6908581';
-import { VEHICLES, cleanVehicles } from '../data/vehicles.js?v=a8f9a6908581';
-import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js?v=a8f9a6908581';
-import { STAR_TRADES, starTradesFor } from '../data/shops.js?v=a8f9a6908581';
-import { prizeCatOf } from '../data/prizes-r50.js?v=a8f9a6908581';
-import { expGain } from '../data/exp-slow.js?v=a8f9a6908581';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { MONSTER_FRIENDS, ROSTER_MAX, monsterLevelCap } from '../data/companions.js?v=d0c8a3112ff6';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=d0c8a3112ff6';
+import { jobLevelCap } from '../data/job-trials.js?v=d0c8a3112ff6';
+import { VEHICLES, cleanVehicles } from '../data/vehicles.js?v=d0c8a3112ff6';
+import { PRIZES, MEDAL_REWARDS, prizesFor, medalRewardOpen } from '../data/casino.js?v=d0c8a3112ff6';
+import { STAR_TRADES, starTradesFor } from '../data/shops.js?v=d0c8a3112ff6';
+import { prizeCatOf } from '../data/prizes-r50.js?v=d0c8a3112ff6';
+import { expGain } from '../data/exp-slow.js?v=d0c8a3112ff6';
 import {
 addItem, removeItem, itemCount, gainExp, gainJobBattles, expForLevel, MAX_LEVEL, newMonsterCompanion, catchUpLevel, computeStats,
-} from '../stats.js?v=a8f9a6908581';
-import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js?v=a8f9a6908581';
-import { jobLabel } from '../job-label.js?v=a8f9a6908581';
+} from '../stats.js?v=d0c8a3112ff6';
+import { ensureCompanions, ensureStorage, companionOf, addMonsterCompanion, afterRosterChange, partyOf, STORAGE_MAX } from './party.js?v=d0c8a3112ff6';
+import { jobLabel } from '../job-label.js?v=d0c8a3112ff6';
 
-import { jobUpBonus } from './growth.js?v=a8f9a6908581';
-import { breakCount } from '../job-bonus.js?v=a8f9a6908581';
+import { jobUpBonus } from './growth.js?v=d0c8a3112ff6';
+import { breakCount } from '../job-bonus.js?v=d0c8a3112ff6';
 
 
 const SEEN_MAX = 400;

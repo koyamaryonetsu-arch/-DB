@@ -5,16 +5,16 @@
 
 
 
-import { S, N } from './fq-common.js?v=a8f9a6908581';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=a8f9a6908581';
+import { S, N } from './fq-common.js?v=d0c8a3112ff6';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=d0c8a3112ff6';
 import {
-F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob,
-} from './jq-kit.js?v=a8f9a6908581';
+F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, at, put, go, fly, rm, look, turn, W, later, hide, unhide, stageOn, stageOff, cast, uncast, hop, takeJob, nowJob,
+} from './jq-kit.js?v=d0c8a3112ff6';
 import {
 MAG_MIRRORS, MAG_SEAL, MAG_LAMP, magFlag, magBeam, MON_BOX, MON_CELLS, MON_STONES, monFlag, monStones, monSlide, MON_HOLES, monHoleFlag,
 PER_GUESTS, PER_MOUND_OK, PER_MOUNDS, perFlag, BIZ_PARCELS, BIZ_PEOPLE, BIZ_HANDS, BIZ_MELT, BIZ_CRATES, bizCarry, bizGiven, bizCrate,
 KISHOU_SPOTS, KISHOU_CLOUD, kishouTry, KISHOU_PERCH, kishouPerch,
-} from './jq-puzzles.js?v=a8f9a6908581';
+} from './jq-puzzles.js?v=d0c8a3112ff6';
 
 const mid = (x, y, dx = 0, dy = 0) => ({ x: x + 0.5 + dx, y: y + 0.5 + dy });
 const up = (p, lift) => ({ ...p, lift });
@@ -547,6 +547,8 @@ const nap = k < 2 && live.find((g) => g.sleepy);
 const zz = nap ? [put('zz', 'mon:jq_zzz', gAt(nap), { lift: 1.45, shadow: false })] : [];
 return [['night', 'day'], look({ x: s.x, y: s.y + 2.4 }), ...hide(...ids), ...cast(list), ...zz, ...show, ...(nap ? rm('zz') : []), W(200), ...live.map((g) => face(g, g.sleepy ? 'down' : 'up')), ...uncast(list), ...unhide(...ids), ['look']];
 };
+
+const perSeats = () => stageOn(at('jq_per_stage'), 4.8, 2, 6.2, 'jq_per_g_');
 const PER_TRICKS = ['お手玉（球を、右へ左へ）', '楽しい笛', 'びっくり箱'];
 const perStage = (x) => {
 const st = stageOf(x, QR);
@@ -569,13 +571,13 @@ const pro = jqPro(x, QR);
 if (!pro) return [...N('人形劇の舞台だ。', 'お客さんが、待っている。\n…でも、舞台で芸を見せる人がいない。'), ...need(QR)];
 const found = PUPPETS.filter((g) => x.flag(perFlag(g.id))).map((g) => g.id);
 const tricks = (ids) => ['choice', `${pro.name}の芸は？`, [...PER_TRICKS, 'やめる'], [
-...[0, 1, 2].map((k) => [...N(`${pro.name}は、${['お手玉を投げはじめた', '楽しい笛をふきはじめた', 'びっくり箱を置いた…'][k]}！\n（お客さんの動きを、よく見よう）`), ...perTrick(k, ids), ...N('（動きのおかしいお客さんが、いなかったかな？\n見つけたら、その人のそばで話しかけよう）')]), [],
+...[0, 1, 2].map((k) => [perSeats(), ...N(`${pro.name}は、${['お手玉を投げはじめた', '楽しい笛をふきはじめた', 'びっくり箱を置いた…'][k]}！\n（お客さんの動きを、よく見よう）`), ...perTrick(k, ids), ...N('（動きのおかしいお客さんが、いなかったかな？\n見つけたら、その人のそばで話しかけよう）'), stageOff]), [],
 ]];
 if (x.flag('jq_per_show')) return [tricks(found)];
 const s = at('jq_per_stage');
 const come = PER_GUESTS.map((g) => [`e${g.id}`, g.sprite, { x: s.x + g.at[0], y: s.y + g.at[1] + 5 }, { dir: 'up' }]);
 return [
-...S(POPO, 'さあ、開演だ！'),
+...S(POPO, 'さあ、開演だ！'), perSeats(),
 look({ x: s.x, y: s.y + 2.4 }), ['bgm', 'festival'], ...cast(come), ...come.map(([id, , p]) => fly(id, { x: p.x, y: p.y - 5 }, { speed: 3.4 })), W(1700),
 ['flag', 'jq_per_show'], ['sync'], dirty, ...uncast(come),
 ...N('お客さんが、7人集まった。'),
@@ -583,7 +585,7 @@ look({ x: s.x, y: s.y + 2.4 }), ['bgm', 'festival'], ...cast(come), ...come.map(
 ...S(pro.name, '…もしかして、にげた人形が、お客さんに化けている？'),
 ...S(POPO, 'なるほど！本物のお客さんなら、芸を見て、心が動く。\nでも、人形には、心がない！'),
 ...N('（芸を見せて、動きのおかしいお客さんを、3つ見つけよう）'),
-['look'],
+['look'], stageOff,
 tricks([]),
 ];
 };

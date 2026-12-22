@@ -12,7 +12,7 @@
 
 
 
-import { PAST_SHOP_TOOLS } from './items-past.js?v=a8f9a6908581';
+import { PAST_SHOP_TOOLS } from './items-past.js?v=d0c8a3112ff6';
 
 
 const SWORD = [0, 6, 12, 20, 30, 40, 50, 61, 72, 85, 100];

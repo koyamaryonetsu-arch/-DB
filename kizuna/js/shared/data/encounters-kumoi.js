@@ -5,7 +5,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=a8f9a6908581';
+import { registerVariant } from './variants.js?v=d0c8a3112ff6';
 
 
 export const KUMOI_VARIANTS = [registerVariant('cloud_sheep', 'dark'), registerVariant('gaia_larva', 'red')];

@@ -16,13 +16,13 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { STAR_EATER, PENDULA } from './data/monsters-road.js?v=a8f9a6908581';
-import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { STAR_EATER, PENDULA } from './data/monsters-road.js?v=d0c8a3112ff6';
+import { BUFF_ACTS } from './buff-acts.js?v=d0c8a3112ff6';
 
-import { atbRate } from './battle.js?v=a8f9a6908581';
+import { atbRate } from './battle.js?v=d0c8a3112ff6';
 
-import { setupTokei, tokeiTurnStart, tokeiEffect, tokeiPub } from './battle-tokei.js?v=a8f9a6908581';
+import { setupTokei, tokeiTurnStart, tokeiEffect, tokeiPub } from './battle-tokei.js?v=d0c8a3112ff6';
 
 export { STAR_EATER, PENDULA };
 export const AIM = 'm6_se_aim';

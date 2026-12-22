@@ -5,10 +5,10 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { addItem, ownsItem } from '../stats.js?v=a8f9a6908581';
-import { CAP_UP_MAX, RECIPE_BY_ID, MERGE_RECIPE, capUp } from '../data/alchemy.js?v=a8f9a6908581';
-import { bossRareOf } from '../data/rare-loot.js?v=a8f9a6908581';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { addItem, ownsItem } from '../stats.js?v=d0c8a3112ff6';
+import { CAP_UP_MAX, RECIPE_BY_ID, MERGE_RECIPE, capUp } from '../data/alchemy.js?v=d0c8a3112ff6';
+import { bossRareOf } from '../data/rare-loot.js?v=d0c8a3112ff6';
 
 
 const SHELF_MAX = 400;

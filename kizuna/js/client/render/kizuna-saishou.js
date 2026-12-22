@@ -8,7 +8,7 @@
 
 
 
-import { addR83aVehicleArt } from './vehicle-r83a.js?v=a8f9a6908581';
+import { addR83aVehicleArt } from './vehicle-r83a.js?v=d0c8a3112ff6';
 
 const ID = 'kuni_saishou';
 

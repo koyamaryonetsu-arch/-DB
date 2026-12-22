@@ -21,15 +21,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { C8_KAMEK, C8_BOWSER, C8_AXE, KAMEK_KIDS, GIGA_ACTIONS, BOWSER_ACTIONS, GIGA_KID_ACTION, GIGA_NAME } from './data/monsters-c8c.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { C8_KAMEK, C8_BOWSER, C8_AXE, KAMEK_KIDS, GIGA_ACTIONS, BOWSER_ACTIONS, GIGA_KID_ACTION, GIGA_NAME } from './data/monsters-c8c.js?v=d0c8a3112ff6';
 
-import { atbRate, pub } from './battle.js?v=a8f9a6908581';
-import { canUse } from './ai.js?v=a8f9a6908581';
-import { AUTO_GUARD } from './battle-ch6.js?v=a8f9a6908581';
+import { atbRate, pub } from './battle.js?v=d0c8a3112ff6';
+import { canUse } from './ai.js?v=d0c8a3112ff6';
+import { AUTO_GUARD } from './battle-ch6.js?v=d0c8a3112ff6';
 
-import { setupC8r, c8rTurnStart, c8rEffect, c8rPlan, c8rPub, c8rDamage, c8rKill } from './battle-c8r.js?v=a8f9a6908581';
+import { setupC8r, c8rTurnStart, c8rEffect, c8rPlan, c8rPub, c8rDamage, c8rKill } from './battle-c8r.js?v=d0c8a3112ff6';
 
 export { C8_KAMEK, C8_BOWSER, C8_AXE };
 export const GROW = 'm8k_grow';

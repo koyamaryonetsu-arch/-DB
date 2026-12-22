@@ -7,9 +7,9 @@
 
 
 
-import { fit, spark, bez, flame } from './ch3-draw.js?v=a8f9a6908581';
+import { fit, spark, bez, flame } from './ch3-draw.js?v=d0c8a3112ff6';
 
-import { addC8cArt } from './c8c-art.js?v=a8f9a6908581';
+import { addC8cArt } from './c8c-art.js?v=d0c8a3112ff6';
 
 const EYE = ['#ffffff', '#1a1026'];
 

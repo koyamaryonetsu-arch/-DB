@@ -7,13 +7,13 @@
 
 
 
-import { kizunaMap } from './data/kizuna.js?v=a8f9a6908581';
-import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { strengthenEnemy } from './data/difficulty.js?v=a8f9a6908581';
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { mirrorSkillOk } from './battle-temple.js?v=a8f9a6908581';
-import { PHANTOM_NAME, phantomLook, trialWords, masterName, TRIALS } from './data/job-trials.js?v=a8f9a6908581';
+import { kizunaMap } from './data/kizuna.js?v=d0c8a3112ff6';
+import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { strengthenEnemy } from './data/difficulty.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { mirrorSkillOk } from './battle-temple.js?v=d0c8a3112ff6';
+import { PHANTOM_NAME, phantomLook, trialWords, masterName, TRIALS } from './data/job-trials.js?v=d0c8a3112ff6';
 
 
 export const PHANTOM_MODS = { hp: 0.5, str: 1, def: 0.6, agi: 0.5, mag: 1, heal: 0.6 };

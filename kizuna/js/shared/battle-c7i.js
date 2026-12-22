@@ -20,16 +20,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=a8f9a6908581';
-import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { C7_WITCH, C7_THORN, C7_SHADOW, DRAGON_ACTIONS } from './data/monsters-c7i.js?v=d0c8a3112ff6';
+import { BUFF_ACTS } from './buff-acts.js?v=d0c8a3112ff6';
 
-import { atbRate } from './battle.js?v=a8f9a6908581';
-import { canUse } from './ai.js?v=a8f9a6908581';
-import { AUTO_GUARD } from './battle-ch6.js?v=a8f9a6908581';
+import { atbRate } from './battle.js?v=d0c8a3112ff6';
+import { canUse } from './ai.js?v=d0c8a3112ff6';
+import { AUTO_GUARD } from './battle-ch6.js?v=d0c8a3112ff6';
 
-import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=a8f9a6908581';
+import { setupC8a, c8aTurnStart, c8aEffect, c8aPlan, c8aPub, c8aDamage, c8aKill } from './battle-c8a.js?v=d0c8a3112ff6';
 
 export { C7_WITCH, C7_THORN, C7_SHADOW };
 export const CURSE = 'm7m_curse';

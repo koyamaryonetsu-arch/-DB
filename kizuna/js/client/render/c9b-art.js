@@ -7,44 +7,44 @@
 
 
 
-import { fit, spark, bez } from './ch3-draw.js?v=a8f9a6908581';
-import { sparkled } from './c9a-art.js?v=a8f9a6908581';
+import { fit, spark, bez } from './ch3-draw.js?v=d0c8a3112ff6';
+import { sparkled } from './c9a-art.js?v=d0c8a3112ff6';
 
-import { addC9cArt } from './c9c-art.js?v=a8f9a6908581';
+import { addC9cArt } from './c9c-art.js?v=d0c8a3112ff6';
 
-import { addC9dArt } from './c9d-art.js?v=a8f9a6908581';
+import { addC9dArt } from './c9d-art.js?v=d0c8a3112ff6';
 
-import { addC10aArt } from './c10a-art.js?v=a8f9a6908581';
+import { addC10aArt } from './c10a-art.js?v=d0c8a3112ff6';
 
-import { addC10bArt } from './c10b-art.js?v=a8f9a6908581';
+import { addC10bArt } from './c10b-art.js?v=d0c8a3112ff6';
 
-import { addC10cArt } from './c10c-art.js?v=a8f9a6908581';
+import { addC10cArt } from './c10c-art.js?v=d0c8a3112ff6';
 
-import { addC10dArt } from './c10d-art.js?v=a8f9a6908581';
+import { addC10dArt } from './c10d-art.js?v=d0c8a3112ff6';
 
-import { addC11aArt } from './c11a-art.js?v=a8f9a6908581';
+import { addC11aArt } from './c11a-art.js?v=d0c8a3112ff6';
 
-import { addC11bArt } from './c11b-art.js?v=a8f9a6908581';
+import { addC11bArt } from './c11b-art.js?v=d0c8a3112ff6';
 
-import { addC11cArt } from './c11c-art.js?v=a8f9a6908581';
+import { addC11cArt } from './c11c-art.js?v=d0c8a3112ff6';
 
-import { addC11dArt } from './c11d-art.js?v=a8f9a6908581';
+import { addC11dArt } from './c11d-art.js?v=d0c8a3112ff6';
 
-import { addC12aArt } from './c12a-art.js?v=a8f9a6908581';
+import { addC12aArt } from './c12a-art.js?v=d0c8a3112ff6';
 
-import { addC12bArt } from './c12b-art.js?v=a8f9a6908581';
+import { addC12bArt } from './c12b-art.js?v=d0c8a3112ff6';
 
-import { addC12cArt } from './c12c-art.js?v=a8f9a6908581';
+import { addC12cArt } from './c12c-art.js?v=d0c8a3112ff6';
 
-import { addC12dArt } from './c12d-art.js?v=a8f9a6908581';
+import { addC12dArt } from './c12d-art.js?v=d0c8a3112ff6';
 
-import { addC13aArt } from './c13a-art.js?v=a8f9a6908581';
+import { addC13aArt } from './c13a-art.js?v=d0c8a3112ff6';
 
-import { addC13bArt } from './c13b-art.js?v=a8f9a6908581';
+import { addC13bArt } from './c13b-art.js?v=d0c8a3112ff6';
 
-import { addC13cArt } from './c13c-art.js?v=a8f9a6908581';
+import { addC13cArt } from './c13c-art.js?v=d0c8a3112ff6';
 
-import { addC13dArt } from './c13d-art.js?v=a8f9a6908581';
+import { addC13dArt } from './c13d-art.js?v=d0c8a3112ff6';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

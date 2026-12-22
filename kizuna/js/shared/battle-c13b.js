@@ -27,19 +27,19 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { DUAL_TECHS } from './data/dual.js?v=a8f9a6908581';
-import { FRANKEN_NAME, DRACUL_NAME, C13B_SWARM } from './data/monsters-c13b.js?v=a8f9a6908581';
-import { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK } from './data/abilities-c13b.js?v=a8f9a6908581';
-import { DAWN } from './data/items-c13b.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { DUAL_TECHS } from './data/dual.js?v=d0c8a3112ff6';
+import { FRANKEN_NAME, DRACUL_NAME, C13B_SWARM } from './data/monsters-c13b.js?v=d0c8a3112ff6';
+import { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK } from './data/abilities-c13b.js?v=d0c8a3112ff6';
+import { DAWN } from './data/items-c13b.js?v=d0c8a3112ff6';
 
-import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=a8f9a6908581';
-import { canUse } from './ai.js?v=a8f9a6908581';
-import { pickPeople } from './battle-c9a.js?v=a8f9a6908581';
-import { peopleOf10 } from './battle-c10a.js?v=a8f9a6908581';
+import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=d0c8a3112ff6';
+import { canUse } from './ai.js?v=d0c8a3112ff6';
+import { pickPeople } from './battle-c9a.js?v=d0c8a3112ff6';
+import { peopleOf10 } from './battle-c10a.js?v=d0c8a3112ff6';
 
-import { pub, attackReach } from './battle.js?v=a8f9a6908581';
+import { pub, attackReach } from './battle.js?v=d0c8a3112ff6';
 
 export { CHARGE, SMASH, STUN, CLOAK, BATS, GATHER, DAZE, SUCK, DAWN };
 

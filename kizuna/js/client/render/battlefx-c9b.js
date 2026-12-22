@@ -3,41 +3,41 @@
 
 
 
-import { playC9cFx } from './battlefx-c9c.js?v=a8f9a6908581';
+import { playC9cFx } from './battlefx-c9c.js?v=d0c8a3112ff6';
 
-import { playC9dFx } from './battlefx-c9d.js?v=a8f9a6908581';
+import { playC9dFx } from './battlefx-c9d.js?v=d0c8a3112ff6';
 
-import { playC10aFx } from './battlefx-c10a.js?v=a8f9a6908581';
+import { playC10aFx } from './battlefx-c10a.js?v=d0c8a3112ff6';
 
-import { playC10bFx } from './battlefx-c10b.js?v=a8f9a6908581';
+import { playC10bFx } from './battlefx-c10b.js?v=d0c8a3112ff6';
 
-import { playC10cFx } from './battlefx-c10c.js?v=a8f9a6908581';
+import { playC10cFx } from './battlefx-c10c.js?v=d0c8a3112ff6';
 
-import { playC10dFx } from './battlefx-c10d.js?v=a8f9a6908581';
+import { playC10dFx } from './battlefx-c10d.js?v=d0c8a3112ff6';
 
-import { playC11aFx } from './battlefx-c11a.js?v=a8f9a6908581';
+import { playC11aFx } from './battlefx-c11a.js?v=d0c8a3112ff6';
 
-import { playC11bFx } from './battlefx-c11b.js?v=a8f9a6908581';
+import { playC11bFx } from './battlefx-c11b.js?v=d0c8a3112ff6';
 
-import { playC11cFx } from './battlefx-c11c.js?v=a8f9a6908581';
+import { playC11cFx } from './battlefx-c11c.js?v=d0c8a3112ff6';
 
-import { playC11dFx } from './battlefx-c11d.js?v=a8f9a6908581';
+import { playC11dFx } from './battlefx-c11d.js?v=d0c8a3112ff6';
 
-import { playC12aFx } from './battlefx-c12a.js?v=a8f9a6908581';
+import { playC12aFx } from './battlefx-c12a.js?v=d0c8a3112ff6';
 
-import { playC12bFx } from './battlefx-c12b.js?v=a8f9a6908581';
+import { playC12bFx } from './battlefx-c12b.js?v=d0c8a3112ff6';
 
-import { playC12cFx } from './battlefx-c12c.js?v=a8f9a6908581';
+import { playC12cFx } from './battlefx-c12c.js?v=d0c8a3112ff6';
 
-import { playC12dFx } from './battlefx-c12d.js?v=a8f9a6908581';
+import { playC12dFx } from './battlefx-c12d.js?v=d0c8a3112ff6';
 
-import { playC13aFx } from './battlefx-c13a.js?v=a8f9a6908581';
+import { playC13aFx } from './battlefx-c13a.js?v=d0c8a3112ff6';
 
-import { playC13bFx } from './battlefx-c13b.js?v=a8f9a6908581';
+import { playC13bFx } from './battlefx-c13b.js?v=d0c8a3112ff6';
 
-import { playC13cFx } from './battlefx-c13c.js?v=a8f9a6908581';
+import { playC13cFx } from './battlefx-c13c.js?v=d0c8a3112ff6';
 
-import { playC13dFx } from './battlefx-c13d.js?v=a8f9a6908581';
+import { playC13dFx } from './battlefx-c13d.js?v=d0c8a3112ff6';
 
 const CRYSTAL = ['#c8f4ff', '#7ad8f0', '#ffffff'];
 const MOSS = ['#8aff9a', '#c8ffb0', '#4a9a4a'];

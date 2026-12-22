@@ -1,18 +1,18 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { FORGES } from '../data/facilities.js?v=a8f9a6908581';
-import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=a8f9a6908581';
-import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=a8f9a6908581';
-import { partyOf } from './party.js?v=a8f9a6908581';
-import { BAG_STACK } from './bank.js?v=a8f9a6908581';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { FORGES } from '../data/facilities.js?v=d0c8a3112ff6';
+import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js?v=d0c8a3112ff6';
+import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js?v=d0c8a3112ff6';
+import { partyOf } from './party.js?v=d0c8a3112ff6';
+import { BAG_STACK } from './bank.js?v=d0c8a3112ff6';
 
-import { GEAR_FX, fxText, baseOf } from '../data/gear-fx.js?v=a8f9a6908581';
-import { fxSlotBlock, fxSlotCost, fxOfMat, fxSlotV, setFxSlot, FX_SLOT_PLUS } from '../data/forge-fx.js?v=a8f9a6908581';
-import { salvageOf, salvageBlock } from '../data/salvage.js?v=a8f9a6908581';
+import { GEAR_FX, fxText, baseOf } from '../data/gear-fx.js?v=d0c8a3112ff6';
+import { fxSlotBlock, fxSlotCost, fxOfMat, fxSlotV, setFxSlot, FX_SLOT_PLUS } from '../data/forge-fx.js?v=d0c8a3112ff6';
+import { salvageOf, salvageBlock } from '../data/salvage.js?v=d0c8a3112ff6';
 
-import { rebirthNeedLack } from '../gear-r88.js?v=a8f9a6908581';
+import { rebirthNeedLack } from '../gear-r88.js?v=d0c8a3112ff6';
 
 export function forgeInfo(world, s, place) {
 const f = FORGES[place] || FORGES.town;

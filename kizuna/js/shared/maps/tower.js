@@ -11,10 +11,10 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { PLACES } from './overworld.js?v=a8f9a6908581';
-import { TOWER_ROWS, TOP_ROWS, STAR_ORDER, STAR_FAKE } from './tower-rows.js?v=a8f9a6908581';
+import { T, parseRows } from '../tiles.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { PLACES } from './overworld.js?v=d0c8a3112ff6';
+import { TOWER_ROWS, TOP_ROWS, STAR_ORDER, STAR_FAKE } from './tower-rows.js?v=d0c8a3112ff6';
 
 
 

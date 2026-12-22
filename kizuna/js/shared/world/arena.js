@@ -7,23 +7,23 @@
 
 
 
-import { Battle } from '../battle.js?v=a8f9a6908581';
-import { decideMonster } from '../ai.js?v=a8f9a6908581';
-import { enemyFixedScale } from '../battle.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { addItem } from '../stats.js?v=a8f9a6908581';
-import { scaleEnemy } from '../data/treasure.js?v=a8f9a6908581';
-import { startFixedBattle } from './battles.js?v=a8f9a6908581';
-import { partyOf } from './party.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=a8f9a6908581';
-import { ARENA_HOOKS } from '../data/story-arena.js?v=a8f9a6908581';
+import { Battle } from '../battle.js?v=d0c8a3112ff6';
+import { decideMonster } from '../ai.js?v=d0c8a3112ff6';
+import { enemyFixedScale } from '../battle.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { addItem } from '../stats.js?v=d0c8a3112ff6';
+import { scaleEnemy } from '../data/treasure.js?v=d0c8a3112ff6';
+import { startFixedBattle } from './battles.js?v=d0c8a3112ff6';
+import { partyOf } from './party.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=d0c8a3112ff6';
+import { ARENA_HOOKS } from '../data/story-arena.js?v=d0c8a3112ff6';
 import {
 ARENA_RANKS, ARENA_LEGEND_RANK, ARENA_POS, ARENA_MAP, rankInfo, rankLabel, rankOpen, rankCleared, visibleRanks, noteClear, nextRepeatMedal, firstMedalId,
 wallRows, arenaRecord, BET_LV, BET_POOL, BET_AMOUNTS, BET_PAIRS, ODDS_TRIES, duelRate, winChances, oddsOf, payout,
-} from '../data/arena.js?v=a8f9a6908581';
+} from '../data/arena.js?v=d0c8a3112ff6';
 
-import { dqKeyDue } from '../data/companions-dqm.js?v=a8f9a6908581';
+import { dqKeyDue } from '../data/companions-dqm.js?v=d0c8a3112ff6';
 
 const say = (who, text) => ['say', who, text];
 const CLERK = '闘技場の受付';

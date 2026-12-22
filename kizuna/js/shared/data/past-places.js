@@ -2,10 +2,10 @@
 
 
 
-import { PAST_ID, HAMLET, SPRING, C6 } from '../maps/past.js?v=a8f9a6908581';
-import { C7_FIELD, KINGDOM, C7 } from '../maps/c7-flags.js?v=a8f9a6908581';
-import { C7S_SEA, VILLAGE, C7S } from '../maps/c7s-flags.js?v=a8f9a6908581';
-import { C7I_SNOW, VILLAGE7I, C7I } from '../maps/c7i-flags.js?v=a8f9a6908581';
+import { PAST_ID, HAMLET, SPRING, C6 } from '../maps/past.js?v=d0c8a3112ff6';
+import { C7_FIELD, KINGDOM, C7 } from '../maps/c7-flags.js?v=d0c8a3112ff6';
+import { C7S_SEA, VILLAGE, C7S } from '../maps/c7s-flags.js?v=d0c8a3112ff6';
+import { C7I_SNOW, VILLAGE7I, C7I } from '../maps/c7i-flags.js?v=d0c8a3112ff6';
 
 const R = (p) => [p.x, p.y, p.w, p.h];
 export const PAST_PLACES = {

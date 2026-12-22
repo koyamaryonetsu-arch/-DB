@@ -7,9 +7,9 @@
 
 
 
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { parseRows16 } from './past.js?v=a8f9a6908581';
-import { PAST_TREASURE } from '../data/items-past.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { parseRows16 } from './past.js?v=d0c8a3112ff6';
+import { PAST_TREASURE } from '../data/items-past.js?v=d0c8a3112ff6';
 
 export const SHRINE_FLOORS = 3;
 export const shrineMapId = (n) => `toki_shrine_${n}f`;

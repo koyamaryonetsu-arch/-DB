@@ -1,7 +1,7 @@
 
 
 
-import { weapon, armor, shield, acc, priceUp } from './items-r88-kit.js?v=a8f9a6908581';
+import { weapon, armor, shield, acc, priceUp } from './items-r88-kit.js?v=d0c8a3112ff6';
 
 const P = { work: 'houshin', set: 'super_paopei' };
 const H = { work: 'houshin' };

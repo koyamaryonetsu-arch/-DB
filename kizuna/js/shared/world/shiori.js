@@ -7,46 +7,46 @@
 
 
 
-import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=a8f9a6908581';
-import { OBJECTIVE_TALK } from '../data/party-talk.js?v=a8f9a6908581';
-import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=a8f9a6908581';
-import { jobLine, inLine } from '../data/fq-common.js?v=a8f9a6908581';
-import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=a8f9a6908581';
-import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=a8f9a6908581';
-import { tmLvCap, tmTitle } from '../data/treasure.js?v=a8f9a6908581';
-import { tmPlaceShort } from '../data/treasure-hint.js?v=a8f9a6908581';
-import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=a8f9a6908581';
-import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=a8f9a6908581';
-import { phantomBook } from '../data/phantom.js?v=a8f9a6908581';
-import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=a8f9a6908581';
-import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=a8f9a6908581';
-import { bestiaryOrder } from '../data/companions.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=a8f9a6908581';
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { MAPS, condOk } from '../maps/index.js?v=a8f9a6908581';
-import { jobLabel } from '../job-label.js?v=a8f9a6908581';
+import { OBJECTIVE_TARGETS, liveTargets, whereName, subQuests } from '../data/quest-targets.js?v=d0c8a3112ff6';
+import { OBJECTIVE_TALK } from '../data/party-talk.js?v=d0c8a3112ff6';
+import { subQuestHints, availableSubQuests, subQuestStarted } from '../data/subquest-hints.js?v=d0c8a3112ff6';
+import { jobLine, inLine } from '../data/fq-common.js?v=d0c8a3112ff6';
+import { ARENA_RANKS, rankOpen, rankCleared, rankLabel, arenaOpen } from '../data/arena.js?v=d0c8a3112ff6';
+import { MONARENA_RANKS, MONARENA_OPEN_FLAG, monRankOpen, monRankCleared } from '../data/monarena.js?v=d0c8a3112ff6';
+import { tmLvCap, tmTitle } from '../data/treasure.js?v=d0c8a3112ff6';
+import { tmPlaceShort } from '../data/treasure-hint.js?v=d0c8a3112ff6';
+import { tierInfo, TIER_MAX, tmClearCount } from '../data/casino-tier.js?v=d0c8a3112ff6';
+import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js?v=d0c8a3112ff6';
+import { phantomBook } from '../data/phantom.js?v=d0c8a3112ff6';
+import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js?v=d0c8a3112ff6';
+import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js?v=d0c8a3112ff6';
+import { bestiaryOrder } from '../data/companions.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { MAPS, condOk } from '../maps/index.js?v=d0c8a3112ff6';
+import { jobLabel } from '../job-label.js?v=d0c8a3112ff6';
 
-import { bossHintsSeen } from '../data/boss-hints.js?v=a8f9a6908581';
+import { bossHintsSeen } from '../data/boss-hints.js?v=d0c8a3112ff6';
 
-import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=a8f9a6908581';
-import { workName } from '../data/works.js?v=a8f9a6908581';
+import { GACHA_PRICE, GACHA_PITY, gachaWorks, gachaPool, gachaGot, ORB_PLACES, orbChestId, orbsFound, SEVEN_ORBS, ownsR88 } from '../data/gacha-r88.js?v=d0c8a3112ff6';
+import { workName } from '../data/works.js?v=d0c8a3112ff6';
 
-import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=a8f9a6908581';
+import { DB_PLACES, dbChestId, ballsAll, ballsFound, hasRadar, wishWaitLeft, wishWaitDays, WISH_AT_FLAG, WISH_N_FLAG } from '../data/shenron-r88.js?v=d0c8a3112ff6';
 
-import { rivalTrack, rivalRec } from '../rivals-r88.js?v=a8f9a6908581';
+import { rivalTrack, rivalRec } from '../rivals-r88.js?v=d0c8a3112ff6';
 
-import { C12A, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=a8f9a6908581';
+import { C12A, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=d0c8a3112ff6';
 
-import { C12B, C12B_ACT_TITLE } from '../maps/c12b-flags.js?v=a8f9a6908581';
+import { C12B, C12B_ACT_TITLE } from '../maps/c12b-flags.js?v=d0c8a3112ff6';
 
-import { C12C, C12C_ACT_TITLE } from '../maps/c12c-flags.js?v=a8f9a6908581';
+import { C12C, C12C_ACT_TITLE } from '../maps/c12c-flags.js?v=d0c8a3112ff6';
 
-import { C12D, C12D_ACT_TITLE } from '../maps/c12d-flags.js?v=a8f9a6908581';
+import { C12D, C12D_ACT_TITLE } from '../maps/c12d-flags.js?v=d0c8a3112ff6';
 
-import { C13_CHAPTER, C13_TITLE_TEXT, C13_KINGDOMS, C13_STARTS } from '../maps/c13-flags.js?v=a8f9a6908581';
+import { C13_CHAPTER, C13_TITLE_TEXT, C13_KINGDOMS, C13_STARTS } from '../maps/c13-flags.js?v=d0c8a3112ff6';
 
-import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js?v=a8f9a6908581';
+import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js?v=d0c8a3112ff6';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';

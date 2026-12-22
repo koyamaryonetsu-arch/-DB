@@ -2,8 +2,8 @@
 
 
 
-import { rnd, lerp } from './axkit.js?v=a8f9a6908581';
-import { wrapPlay, sparkleFill, arrows, lifeFor, FRUITS, FRUIT_COL } from './axfx-g5-kit.js?v=a8f9a6908581';
+import { rnd, lerp } from './axkit.js?v=d0c8a3112ff6';
+import { wrapPlay, sparkleFill, arrows, lifeFor, FRUITS, FRUIT_COL } from './axfx-g5-kit.js?v=d0c8a3112ff6';
 
 const TAU = Math.PI * 2;
 const PINK = '#ff7ad8', HOT = '#ff3a9a', LIGHT = '#ffb0ec', YEL = '#ffe066', SKY = '#9ad1ff', WHITE = '#ffffff', GOLD = '#ffd23a';

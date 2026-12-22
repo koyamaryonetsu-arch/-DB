@@ -6,11 +6,11 @@
 
 
 
-import { T } from '../shared/tiles.js?v=a8f9a6908581';
-import { MONSTERS } from '../shared/data/monsters.js?v=a8f9a6908581';
-import { LIGHT_ME, lightCenters, litCells, unpackLit } from '../shared/maps/c9a-light.js?v=a8f9a6908581';
-import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=a8f9a6908581';
-import { ctxOf } from './render/pixel.js?v=a8f9a6908581';
+import { T } from '../shared/tiles.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../shared/data/monsters.js?v=d0c8a3112ff6';
+import { LIGHT_ME, lightCenters, litCells, unpackLit } from '../shared/maps/c9a-light.js?v=d0c8a3112ff6';
+import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=d0c8a3112ff6';
+import { ctxOf } from './render/pixel.js?v=d0c8a3112ff6';
 
 const DARK = 'rgba(2, 2, 8, 0.97)';
 

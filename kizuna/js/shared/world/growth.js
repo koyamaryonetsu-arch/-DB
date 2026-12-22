@@ -6,13 +6,13 @@
 
 
 
-import { JOB_MAX_LEVEL } from '../data/jobs.js?v=a8f9a6908581';
-import { grantSum, masterShare, masterRate, rateNote, breakCount, fmtBonusList } from '../job-bonus.js?v=a8f9a6908581';
+import { JOB_MAX_LEVEL } from '../data/jobs.js?v=d0c8a3112ff6';
+import { grantSum, masterShare, masterRate, rateNote, breakCount, fmtBonusList } from '../job-bonus.js?v=d0c8a3112ff6';
 
-import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js?v=a8f9a6908581';
-import { ABILITIES } from '../data/abilities.js?v=a8f9a6908581';
-import { abilityFor } from '../ability-label.js?v=a8f9a6908581';
-import { jobLabel } from '../job-label.js?v=a8f9a6908581';
+import { titleFor, jobTopCap, jobLevelCap, TITLE_LEVELS } from '../data/job-trials.js?v=d0c8a3112ff6';
+import { ABILITIES } from '../data/abilities.js?v=d0c8a3112ff6';
+import { abilityFor } from '../ability-label.js?v=d0c8a3112ff6';
+import { jobLabel } from '../job-label.js?v=d0c8a3112ff6';
 
 export const GROW_STATS = ['maxHp', 'maxMp', 'str', 'def', 'agi', 'mag', 'heal'];
 const SHORT = { maxHp: 'HP', maxMp: 'MP', str: '力', def: '守り', agi: '素早さ', mag: '魔力', heal: '回復' };

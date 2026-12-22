@@ -4,20 +4,20 @@
 
 
 
-import { npc } from './npc.js?v=a8f9a6908581';
-import { openSpot } from './labyrinth.js?v=a8f9a6908581';
-import { TILE_INFO, T } from '../tiles.js?v=a8f9a6908581';
-import { room, grid } from './fq-kit.js?v=a8f9a6908581';
-import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { openSpot } from './labyrinth.js?v=d0c8a3112ff6';
+import { TILE_INFO, T } from '../tiles.js?v=d0c8a3112ff6';
+import { room, grid } from './fq-kit.js?v=d0c8a3112ff6';
+import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js?v=d0c8a3112ff6';
 
 import {
 MAG_COLS, MAG_ROWS, MAG_MIRRORS, MAG_LAMP, MAG_SEAL, MAG_ORB, magFlag, magDir, magBeamParts, MAG_CANDLES, MAG_CANDLE_X,
 MON_BOX, MON_WALLS, MON_STONES, MON_CELLS, monFlag, MON_HOLES,
 PER_AT, PER_MOUNDS, PER_GUESTS, perFlag, perThreadCells, BIZ_PARCELS, BIZ_PEOPLE, BIZ_CRATES, bizCarry, bizGiven,
-} from '../data/jq-puzzles.js?v=a8f9a6908581';
+} from '../data/jq-puzzles.js?v=d0c8a3112ff6';
 
-import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js?v=a8f9a6908581';
-import { JQ3_ROOMS, JQ3_NPCS, JQ3_SAME_SPOT } from './job-quests3.js?v=a8f9a6908581';
+import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js?v=d0c8a3112ff6';
+import { JQ3_ROOMS, JQ3_NPCS, JQ3_SAME_SPOT } from './job-quests3.js?v=d0c8a3112ff6';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);

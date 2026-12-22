@@ -6,8 +6,8 @@
 
 
 
-import { skillStdPower, skillStdMp } from './skill-sort.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { skillStdPower, skillStdMp } from './skill-sort.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
 
 export const MENU_VIEWS = { full: '詳しい', simple: '簡単' };
 

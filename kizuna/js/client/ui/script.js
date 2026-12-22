@@ -1,24 +1,24 @@
 
-import { el } from './dom.js?v=a8f9a6908581';
-import { paintRare } from './rarity.js?v=a8f9a6908581';
-import { ListMenu, askText } from './dom.js?v=a8f9a6908581';
-import { backAction } from '../../shared/choice-back.js?v=a8f9a6908581';
-import { openServiceUI } from './services.js?v=a8f9a6908581';
-import { monsterCanvas } from '../render/monsters.js?v=a8f9a6908581';
-import { npcSprite } from '../field.js?v=a8f9a6908581';
-import { reportError } from '../errlog.js?v=a8f9a6908581';
+import { el } from './dom.js?v=d0c8a3112ff6';
+import { paintRare } from './rarity.js?v=d0c8a3112ff6';
+import { ListMenu, askText } from './dom.js?v=d0c8a3112ff6';
+import { backAction } from '../../shared/choice-back.js?v=d0c8a3112ff6';
+import { openServiceUI } from './services.js?v=d0c8a3112ff6';
+import { monsterCanvas } from '../render/monsters.js?v=d0c8a3112ff6';
+import { npcSprite } from '../field.js?v=d0c8a3112ff6';
+import { reportError } from '../errlog.js?v=d0c8a3112ff6';
 
-import { paperPop } from './paper-pop.js?v=a8f9a6908581';
+import { paperPop } from './paper-pop.js?v=d0c8a3112ff6';
 
-import { rivalPop } from './rivals-r88.js?v=a8f9a6908581';
+import { rivalPop } from './rivals-r88.js?v=d0c8a3112ff6';
 
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=a8f9a6908581';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=d0c8a3112ff6';
 
-import { eggCanvas } from './eggs.js?v=a8f9a6908581';
+import { eggCanvas } from './eggs.js?v=d0c8a3112ff6';
 
-import { ensureVariantId } from '../../shared/data/variants.js?v=a8f9a6908581';
+import { ensureVariantId } from '../../shared/data/variants.js?v=d0c8a3112ff6';
 
-import { setWide10a } from '../c10a-view.js?v=a8f9a6908581';
+import { setWide10a } from '../c10a-view.js?v=d0c8a3112ff6';
 
 const TYPE_MS = 28;
 
@@ -98,7 +98,7 @@ fastStep(st, msg) {
 const g = this.game;
 const [op, ...a] = st;
 switch (op) {
-case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'hideMe': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
+case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
 this.step(st, msg);
 return;
 case 'move':
@@ -244,6 +244,10 @@ return g.field.ride(a[0], a[1]);
 case 'hideMe':
 g.field.hideMe = !!a[0];
 return null;
+
+case 'stage':
+g.field.stageView = a.length >= 4 ? { box: a.slice(0, 4), keep: a[4] || null, by: msg.by || null } : null;
+return null;
 case 'weather':
 g.field.weatherOverride = a[0] === undefined ? null : a[0];
 return null;
@@ -377,6 +381,7 @@ if (spectator) autoTimer = setTimeout(close, 1200 + chars.length * 45);
 const close = () => {
 clearTimeout(autoTimer);
 g.input.pop(h);
+if (this.dlgMore) this.dlgMore.hidden = true; // 読み終わった 文を のこした まま 場面が 動く 間に「▼」を 出さない（おしても 進まない）
 this.advance = null;
 this.sayClose = null;
 resolve();

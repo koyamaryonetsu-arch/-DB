@@ -10,18 +10,18 @@
 
 import {
 C7I, ARRIVE7I, CF7, KAI4, SHADOW7, WIN7I, DRAGON7I, LETTER7I, LETTER7I_CASTLE, SPIRIT_LETTER, C7I_SNOW, PRESENT_SNOW, CASTLE_DOOR, WITCH_POS, c7icMapId,
-} from '../maps/c7i-flags.js?v=a8f9a6908581';
-import { C7S } from '../maps/c7s-flags.js?v=a8f9a6908581';
-import { C7I_POS } from '../maps/c7i-snow.js?v=a8f9a6908581';
-import { C7IC_POS } from '../maps/c7i-castle.js?v=a8f9a6908581';
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { SHOPS } from './shops.js?v=a8f9a6908581';
-import { SHOPS_C7I } from './shops-c7i.js?v=a8f9a6908581';
-import { GLASS_TEXT } from '../world/time-glass.js?v=a8f9a6908581';
-import { applyC7iSide } from './sidequests-c7i.js?v=a8f9a6908581';
-import { innSteps } from './inn.js?v=a8f9a6908581';
+} from '../maps/c7i-flags.js?v=d0c8a3112ff6';
+import { C7S } from '../maps/c7s-flags.js?v=d0c8a3112ff6';
+import { C7I_POS } from '../maps/c7i-snow.js?v=d0c8a3112ff6';
+import { C7IC_POS } from '../maps/c7i-castle.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { SHOPS } from './shops.js?v=d0c8a3112ff6';
+import { SHOPS_C7I } from './shops-c7i.js?v=d0c8a3112ff6';
+import { GLASS_TEXT } from '../world/time-glass.js?v=d0c8a3112ff6';
+import { applyC7iSide } from './sidequests-c7i.js?v=d0c8a3112ff6';
+import { innSteps } from './inn.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

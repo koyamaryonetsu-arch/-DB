@@ -4,23 +4,23 @@
 
 
 
-import { RIVAL_HOOKS } from '../data/story-rivals-r88.js?v=a8f9a6908581';
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=a8f9a6908581';
-import { RIVAL_BY_ID, DOOR_NEED, RIVAL_GOLD_PER_LV, rivalOpen, markRivalWin, rivalEnc, rivalMembers } from '../data/rivals-r88.js?v=a8f9a6908581';
-import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js?v=a8f9a6908581'; // G16班: 曜日で かわる ジムリーダー
+import { RIVAL_HOOKS } from '../data/story-rivals-r88.js?v=d0c8a3112ff6';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=d0c8a3112ff6';
+import { RIVAL_BY_ID, DOOR_NEED, RIVAL_GOLD_PER_LV, rivalOpen, markRivalWin, rivalEnc, rivalMembers } from '../data/rivals-r88.js?v=d0c8a3112ff6';
+import { rivalToday, WEEKDAY_NAMES } from '../data/rivals-r88.js?v=d0c8a3112ff6'; // G16班: 曜日で かわる ジムリーダー
 
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { addItem } from '../stats.js?v=a8f9a6908581';
-import { ownedIds } from '../gear-r88.js?v=a8f9a6908581';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { addItem } from '../stats.js?v=d0c8a3112ff6';
+import { ownedIds } from '../gear-r88.js?v=d0c8a3112ff6';
 
-import { copyIdFor } from '../data/gacha-copy.js?v=a8f9a6908581';
-import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js?v=a8f9a6908581';
-import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js?v=a8f9a6908581';
-import { startFixedBattle, battleSessions } from './battles.js?v=a8f9a6908581';
-import { partyOf } from './party.js?v=a8f9a6908581';
-import { setupRivalPhantom } from '../battle-rival-r88.js?v=a8f9a6908581';
+import { copyIdFor } from '../data/gacha-copy.js?v=d0c8a3112ff6';
+import { workOwned, doorLeft, refreshDoorFlags, rivalPaper, rivalButtons, rewardIds, HALL_NAME, doorName, doorGoods, rivalNeedLack, rivalNeedText } from '../rivals-r88.js?v=d0c8a3112ff6';
+import { HALL_ID, roomId, ROOM_START, doorFront } from '../maps/rivals-r88.js?v=d0c8a3112ff6';
+import { startFixedBattle, battleSessions } from './battles.js?v=d0c8a3112ff6';
+import { partyOf } from './party.js?v=d0c8a3112ff6';
+import { setupRivalPhantom } from '../battle-rival-r88.js?v=d0c8a3112ff6';
 
-import './job-trials.js?v=a8f9a6908581';
+import './job-trials.js?v=d0c8a3112ff6';
 
 const note = (text) => ['say', null, text];
 const keeper = (text) => ['say', TRIAL_KEEPER, text];

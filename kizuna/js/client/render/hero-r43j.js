@@ -26,7 +26,7 @@
 
 
 
-import { mat, ramp, TH, mixC } from './hero-raster.js?v=a8f9a6908581';
+import { mat, ramp, TH, mixC } from './hero-raster.js?v=d0c8a3112ff6';
 
 export const R43J_JOBS = ['plumber', 'mustache', 'mario'];
 

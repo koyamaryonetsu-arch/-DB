@@ -12,26 +12,26 @@
 
 
 
-import { AX_TIME_G1, AX_SKILLS_G1, AX_FAMILIES_G1 } from './data/ax-time-g1.js?v=a8f9a6908581';
-import { AX_TIME_G2, AX_SKILLS_G2, AX_FAMILIES_G2 } from './data/ax-time-g2.js?v=a8f9a6908581';
-import { AX_TIME_G3, AX_SKILLS_G3, AX_FAMILIES_G3 } from './data/ax-time-g3.js?v=a8f9a6908581';
-import { AX_TIME_G4, AX_SKILLS_G4, AX_FAMILIES_G4 } from './data/ax-time-g4.js?v=a8f9a6908581';
-import { AX_TIME_G5, AX_SKILLS_G5, AX_FAMILIES_G5 } from './data/ax-time-g5.js?v=a8f9a6908581';
-import { AX_TIME_G6, AX_SKILLS_G6, AX_FAMILIES_G6 } from './data/ax-time-g6.js?v=a8f9a6908581';
-import { AX_TIME_O1, AX_SKILLS_O1, AX_FAMILIES_O1 } from './data/ax-time-o1.js?v=a8f9a6908581';
-import { AX_TIME_O2, AX_SKILLS_O2, AX_FAMILIES_O2 } from './data/ax-time-o2.js?v=a8f9a6908581';
-import { AX_TIME_O3, AX_SKILLS_O3, AX_FAMILIES_O3 } from './data/ax-time-o3.js?v=a8f9a6908581';
-import { AX_TIME_O4, AX_SKILLS_O4, AX_FAMILIES_O4 } from './data/ax-time-o4.js?v=a8f9a6908581';
-import { AX_TIME_O5, AX_SKILLS_O5, AX_FAMILIES_O5 } from './data/ax-time-o5.js?v=a8f9a6908581';
-import { AX_TIME_O6, AX_SKILLS_O6, AX_FAMILIES_O6 } from './data/ax-time-o6.js?v=a8f9a6908581';
+import { AX_TIME_G1, AX_SKILLS_G1, AX_FAMILIES_G1 } from './data/ax-time-g1.js?v=d0c8a3112ff6';
+import { AX_TIME_G2, AX_SKILLS_G2, AX_FAMILIES_G2 } from './data/ax-time-g2.js?v=d0c8a3112ff6';
+import { AX_TIME_G3, AX_SKILLS_G3, AX_FAMILIES_G3 } from './data/ax-time-g3.js?v=d0c8a3112ff6';
+import { AX_TIME_G4, AX_SKILLS_G4, AX_FAMILIES_G4 } from './data/ax-time-g4.js?v=d0c8a3112ff6';
+import { AX_TIME_G5, AX_SKILLS_G5, AX_FAMILIES_G5 } from './data/ax-time-g5.js?v=d0c8a3112ff6';
+import { AX_TIME_G6, AX_SKILLS_G6, AX_FAMILIES_G6 } from './data/ax-time-g6.js?v=d0c8a3112ff6';
+import { AX_TIME_O1, AX_SKILLS_O1, AX_FAMILIES_O1 } from './data/ax-time-o1.js?v=d0c8a3112ff6';
+import { AX_TIME_O2, AX_SKILLS_O2, AX_FAMILIES_O2 } from './data/ax-time-o2.js?v=d0c8a3112ff6';
+import { AX_TIME_O3, AX_SKILLS_O3, AX_FAMILIES_O3 } from './data/ax-time-o3.js?v=d0c8a3112ff6';
+import { AX_TIME_O4, AX_SKILLS_O4, AX_FAMILIES_O4 } from './data/ax-time-o4.js?v=d0c8a3112ff6';
+import { AX_TIME_O5, AX_SKILLS_O5, AX_FAMILIES_O5 } from './data/ax-time-o5.js?v=d0c8a3112ff6';
+import { AX_TIME_O6, AX_SKILLS_O6, AX_FAMILIES_O6 } from './data/ax-time-o6.js?v=d0c8a3112ff6';
 
-import { AX_TIME_O10, AX_SKILLS_O10, AX_FAMILIES_O10 } from './data/ax-time-o10.js?v=a8f9a6908581';
+import { AX_TIME_O10, AX_SKILLS_O10, AX_FAMILIES_O10 } from './data/ax-time-o10.js?v=d0c8a3112ff6';
 
-import { AX_TIME_O9, AX_SKILLS_O9, AX_FAMILIES_O9 } from './data/ax-time-o9.js?v=a8f9a6908581';
+import { AX_TIME_O9, AX_SKILLS_O9, AX_FAMILIES_O9 } from './data/ax-time-o9.js?v=d0c8a3112ff6';
 
-import { AX_TIME_O7, AX_SKILLS_O7, AX_FAMILIES_O7 } from './data/ax-time-o7.js?v=a8f9a6908581';
+import { AX_TIME_O7, AX_SKILLS_O7, AX_FAMILIES_O7 } from './data/ax-time-o7.js?v=d0c8a3112ff6';
 
-import { AX_TIME_O8, AX_SKILLS_O8, AX_FAMILIES_O8 } from './data/ax-time-o8.js?v=a8f9a6908581';
+import { AX_TIME_O8, AX_SKILLS_O8, AX_FAMILIES_O8 } from './data/ax-time-o8.js?v=d0c8a3112ff6';
 
 
 export const AX_TIERS = ['basic', 'advanced', 'super', 'legend'];

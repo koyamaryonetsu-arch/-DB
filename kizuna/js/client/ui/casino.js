@@ -1,31 +1,31 @@
 
 
 
-import { el } from './dom.js?v=a8f9a6908581';
-import { Counter, itemInfo } from './counter.js?v=a8f9a6908581';
-import { request } from './shop.js?v=a8f9a6908581';
-import { boardIconURL } from '../render/boards.js?v=a8f9a6908581';
-import { symbolCanvas, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js?v=a8f9a6908581';
-import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js?v=a8f9a6908581';
-import { ITEMS } from '../../shared/data/items.js?v=a8f9a6908581';
-import { itemCount } from '../../shared/stats.js?v=a8f9a6908581';
+import { el } from './dom.js?v=d0c8a3112ff6';
+import { Counter, itemInfo } from './counter.js?v=d0c8a3112ff6';
+import { request } from './shop.js?v=d0c8a3112ff6';
+import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
+import { symbolCanvas, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js?v=d0c8a3112ff6';
+import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js?v=d0c8a3112ff6';
+import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
+import { itemCount } from '../../shared/stats.js?v=d0c8a3112ff6';
 import {
 REELS, SLOT_PAYS, SLOT_BETS, POKER_PAY_HANDS, POKER_BETS, pokerSuggest, cardName, coinsOf,
 medalsHeld, medalsGiven, medalsFound, medalsSpent, COIN_PRICE, COIN_MAX, COIN_BUY_MAX, COIN_PACKS,
-} from '../../shared/data/casino.js?v=a8f9a6908581';
+} from '../../shared/data/casino.js?v=d0c8a3112ff6';
 
 export function casinoUI(game, kind, data) {
 ensureStyle();
 
-if (kind === 'medalKing') return import('./prizes.js?v=a8f9a6908581').then((m) => m.medalKingUI(game, data || {}));
+if (kind === 'medalKing') return import('./prizes.js?v=d0c8a3112ff6').then((m) => m.medalKingUI(game, data || {}));
 switch (data?.mode) {
 case 'coins': return coinsUI(game, data);
 case 'slot': return slotUI(game, data);
 case 'poker': return pokerUI(game, data);
-case 'prizes': return import('./prizes.js?v=a8f9a6908581').then((m) => m.prizesUI(game, data));
+case 'prizes': return import('./prizes.js?v=d0c8a3112ff6').then((m) => m.prizesUI(game, data));
 
-case 'roulette': return import('./roulette.js?v=a8f9a6908581').then((m) => m.rouletteUI(game, data));
-case 'sugoroku': return import('./sugoroku.js?v=a8f9a6908581').then((m) => m.sugorokuUI(game, data));
+case 'roulette': return import('./roulette.js?v=d0c8a3112ff6').then((m) => m.rouletteUI(game, data));
+case 'sugoroku': return import('./sugoroku.js?v=d0c8a3112ff6').then((m) => m.sugorokuUI(game, data));
 default: return Promise.resolve();
 }
 }

@@ -6,7 +6,7 @@
 
 
 
-import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=a8f9a6908581';
+import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=d0c8a3112ff6';
 
 const C = { work: 'conan' };
 const KS = { work: 'conan', set: 'conan_kick' };

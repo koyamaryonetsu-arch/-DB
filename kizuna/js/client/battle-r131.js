@@ -2,8 +2,8 @@
 
 
 
-import './ui/r131-css.js?v=a8f9a6908581';
-import { markProgScroll } from './ui/dom.js?v=a8f9a6908581';
+import './ui/r131-css.js?v=d0c8a3112ff6';
+import { markProgScroll } from './ui/dom.js?v=d0c8a3112ff6';
 
 export const SKILL_LIST_CLASS = 'b-skl';
 

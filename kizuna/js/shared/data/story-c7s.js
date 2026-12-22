@@ -9,21 +9,21 @@
 
 import {
 C7S, ARRIVE7S, LF7, EBB3, OPEN6S, WAIT6S, WIN7S, LETTER7S, LETTER7S_LIGHT, KEEPER_LETTER, C7S_SEA, PRESENT_SEA, LIGHT_DOOR, c7slMapId,
-} from '../maps/c7s-flags.js?v=a8f9a6908581';
-import { C7 } from '../maps/c7-flags.js?v=a8f9a6908581';
-import { C7S_POS } from '../maps/c7s-sea.js?v=a8f9a6908581';
-import { C7SL_POS } from '../maps/c7s-light.js?v=a8f9a6908581';
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { SHOPS, NPC_SUPPORTS } from './shops.js?v=a8f9a6908581';
-import { SHOPS_C7S } from './shops-c7s.js?v=a8f9a6908581';
-import { GLASS_TEXT } from '../world/time-glass.js?v=a8f9a6908581';
-import { partyOf } from '../world/party.js?v=a8f9a6908581';
-import { applyC7sSide } from './sidequests-c7s.js?v=a8f9a6908581';
-import { innSteps } from './inn.js?v=a8f9a6908581';
+} from '../maps/c7s-flags.js?v=d0c8a3112ff6';
+import { C7 } from '../maps/c7-flags.js?v=d0c8a3112ff6';
+import { C7S_POS } from '../maps/c7s-sea.js?v=d0c8a3112ff6';
+import { C7SL_POS } from '../maps/c7s-light.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { SHOPS, NPC_SUPPORTS } from './shops.js?v=d0c8a3112ff6';
+import { SHOPS_C7S } from './shops-c7s.js?v=d0c8a3112ff6';
+import { GLASS_TEXT } from '../world/time-glass.js?v=d0c8a3112ff6';
+import { partyOf } from '../world/party.js?v=d0c8a3112ff6';
+import { applyC7sSide } from './sidequests-c7s.js?v=d0c8a3112ff6';
+import { innSteps } from './inn.js?v=d0c8a3112ff6';
 
-import { KAI_SUPPORT } from './companions-c7s.js?v=a8f9a6908581';
+import { KAI_SUPPORT } from './companions-c7s.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

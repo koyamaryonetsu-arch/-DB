@@ -8,9 +8,9 @@
 
 
 
-import { T, TILE_INFO, parseRows } from '../tiles.js?v=a8f9a6908581';
-import { fbm, hash2 } from '../rng.js?v=a8f9a6908581';
-import { HAMIL_ROWS, SAFARA_ROWS } from './south-rows.js?v=a8f9a6908581';
+import { T, TILE_INFO, parseRows } from '../tiles.js?v=d0c8a3112ff6';
+import { fbm, hash2 } from '../rng.js?v=d0c8a3112ff6';
+import { HAMIL_ROWS, SAFARA_ROWS } from './south-rows.js?v=d0c8a3112ff6';
 
 export const SOUTH_W = 144;
 export const SOUTH_H = 144;

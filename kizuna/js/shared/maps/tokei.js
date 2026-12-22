@@ -12,14 +12,14 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { TK_ROWS, TK_W, TK_H, TK3_W, TK3_H, CLOCKS, handCells, rimCell } from './tokei-rows.js?v=a8f9a6908581';
-import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=a8f9a6908581';
-import { TOWER_OUT, towerMapId } from './tower.js?v=a8f9a6908581';
-import { C6B } from './hoshimichi.js?v=a8f9a6908581';
+import { T, TILE_INFO } from '../tiles.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { TK_ROWS, TK_W, TK_H, TK3_W, TK3_H, CLOCKS, handCells, rimCell } from './tokei-rows.js?v=d0c8a3112ff6';
+import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=d0c8a3112ff6';
+import { TOWER_OUT, towerMapId } from './tower.js?v=d0c8a3112ff6';
+import { C6B } from './hoshimichi.js?v=d0c8a3112ff6';
 
-import { TOWER_TREASURE_FLOORS } from '../data/items-tower.js?v=a8f9a6908581';
+import { TOWER_TREASURE_FLOORS } from '../data/items-tower.js?v=d0c8a3112ff6';
 
 export const TK_FLOORS = 5; // Step 5 は 5階まで（Step 6 で 10階まで）
 export const TK_REST = 3; // 休み所（時の いずみ）

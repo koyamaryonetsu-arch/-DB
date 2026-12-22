@@ -1,15 +1,15 @@
 
 
-import { ITEMS, baseItemId } from './data/items.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=a8f9a6908581';
-import { WORKS } from './data/works.js?v=a8f9a6908581';
-import { GRADES } from './data/items-r88-kit.js?v=a8f9a6908581';
-import { REBIRTH } from './data/items-alchemy.js?v=a8f9a6908581';
-import { fxText, fxShort } from './data/gear-fx.js?v=a8f9a6908581';
-import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=a8f9a6908581';
+import { ITEMS, baseItemId } from './data/items.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=d0c8a3112ff6';
+import { WORKS } from './data/works.js?v=d0c8a3112ff6';
+import { GRADES } from './data/items-r88-kit.js?v=d0c8a3112ff6';
+import { REBIRTH } from './data/items-alchemy.js?v=d0c8a3112ff6';
+import { fxText, fxShort } from './data/gear-fx.js?v=d0c8a3112ff6';
+import { innateFx, ownedSetIds, wornSetIds, itemReach, rebirthNeedText } from './gear-r88.js?v=d0c8a3112ff6';
 
-import { job5Short, job5Parts, job5DetailLines } from './job5-view.js?v=a8f9a6908581';
+import { job5Short, job5Parts, job5DetailLines } from './job5-view.js?v=d0c8a3112ff6';
 
 const EL = { fire: '炎', ice: '氷', bolt: '雷', wind: '風', light: '光', dark: '闇' };
 const workIt = (id) => {

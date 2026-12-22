@@ -1,11 +1,11 @@
 
-import { Painter } from './pixel.js?v=a8f9a6908581';
+import { Painter } from './pixel.js?v=d0c8a3112ff6';
 
-import { paintShenronSpecial } from './shenron-art.js?v=a8f9a6908581';
+import { paintShenronSpecial } from './shenron-art.js?v=d0c8a3112ff6';
 
-import { paintGrailSpecial } from './grail-art.js?v=a8f9a6908581';
+import { paintGrailSpecial } from './grail-art.js?v=d0c8a3112ff6';
 
-import { paintFifthSpecial } from './frozen-art.js?v=a8f9a6908581';
+import { paintFifthSpecial } from './frozen-art.js?v=d0c8a3112ff6';
 
 
 function paintGacha(f) {

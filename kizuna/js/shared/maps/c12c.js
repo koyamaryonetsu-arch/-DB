@@ -5,25 +5,25 @@
 
 
 
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { parseRows16 } from './past.js?v=a8f9a6908581';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a8f9a6908581';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=a8f9a6908581';
-import { swapMedalId } from '../data/chest-swap.js?v=a8f9a6908581';
-import { SEA_PLACES } from './ch2.js?v=a8f9a6908581';
-import { SHOPS } from '../data/shops.js?v=a8f9a6908581';
-import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from '../data/items-c12c.js?v=a8f9a6908581';
-import { attachWorkQuests13 } from './work-quests13.js?v=a8f9a6908581';
-import { C12C, C12C_ACT0, C12C_TRACKS, C12C_TABLE, C12C_SHOP } from './c12c-flags.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { parseRows16 } from './past.js?v=d0c8a3112ff6';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d0c8a3112ff6';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=d0c8a3112ff6';
+import { swapMedalId } from '../data/chest-swap.js?v=d0c8a3112ff6';
+import { SEA_PLACES } from './ch2.js?v=d0c8a3112ff6';
+import { SHOPS } from '../data/shops.js?v=d0c8a3112ff6';
+import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from '../data/items-c12c.js?v=d0c8a3112ff6';
+import { attachWorkQuests13 } from './work-quests13.js?v=d0c8a3112ff6';
+import { C12C, C12C_ACT0, C12C_TRACKS, C12C_TABLE, C12C_SHOP } from './c12c-flags.js?v=d0c8a3112ff6';
 import {
 C12C_MAP, C12C_MAP_IDS, C12C_DAM_MAPS, C12C_MARK, C12C_PORT, C12C_KING, C12C_MIO, C12C_GRANNY, C12C_DOCTOR, C12C_MACHINE_NAME, C12C_BUBBLE_NAME,
 C12C_VILLAGE_NAME, C12C_CAPITAL_NAME, C12C_FIELD_NAME, C12C_DAM_NAME,
-} from './c12c-names.js?v=a8f9a6908581';
+} from './c12c-names.js?v=d0c8a3112ff6';
 import {
 FIELD_ROWS12C, FIELD_POS12C, SPILL12C, isRiver12c, VILLAGE_ROWS12C, VILLAGE_POS12C, CAPITAL_ROWS12C, CAPITAL_POS12C, DAM_ROWS12C, DAM_POS12C,
-} from './c12c-rows.js?v=a8f9a6908581';
-import { TOWN_ROWS12B } from './c12b-rows.js?v=a8f9a6908581';
+} from './c12c-rows.js?v=d0c8a3112ff6';
+import { TOWN_ROWS12B } from './c12b-rows.js?v=d0c8a3112ff6';
 
 export const CH12C_MAPS = [...C12C_MAP_IDS];
 

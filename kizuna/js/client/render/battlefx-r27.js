@@ -13,8 +13,8 @@
 
 
 
-import { makeCanvas, hexToRgb } from './pixel.js?v=a8f9a6908581';
-import { ABILITIES } from '../../shared/data/abilities.js?v=a8f9a6908581';
+import { makeCanvas, hexToRgb } from './pixel.js?v=d0c8a3112ff6';
+import { ABILITIES } from '../../shared/data/abilities.js?v=d0c8a3112ff6';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];

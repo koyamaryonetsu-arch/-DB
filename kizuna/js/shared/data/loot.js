@@ -16,66 +16,66 @@
 
 
 
-import { ITEMS } from './items.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { RARE_MAT_DROPS } from './monsters-rare.js?v=a8f9a6908581';
-import { CH3_MAT_DROPS } from './monsters-ch3.js?v=a8f9a6908581';
-import { CH4_MAT_DROPS } from './monsters-ch4.js?v=a8f9a6908581';
-import { R23_MAT_DROPS } from './monsters-r23.js?v=a8f9a6908581';
-import { TEMPLE_MAT_DROPS } from './monsters-temple.js?v=a8f9a6908581';
-import { CH5_MAT_DROPS } from './monsters-ch5.js?v=a8f9a6908581';
-import { KUMOI_MAT_DROPS } from './monsters-kumoi.js?v=a8f9a6908581';
-import { HOSHIYOMI_MAT_DROPS } from './monsters-hoshiyomi.js?v=a8f9a6908581';
-import { EARTH_MAT_DROPS } from './monsters-earth.js?v=a8f9a6908581';
-import { PHANTOM_MAT_DROPS } from './monsters-phantom.js?v=a8f9a6908581';
-import { PAST_MAT_DROPS } from './monsters-past.js?v=a8f9a6908581';
-import { ROAD_MAT_DROPS } from './monsters-road.js?v=a8f9a6908581';
-import { TOKEI_MAT_DROPS } from './monsters-tokei.js?v=a8f9a6908581';
-import { TOKEI6_MAT_DROPS } from './monsters-tokei6.js?v=a8f9a6908581';
-import { C7_MAT_DROPS } from './monsters-c7.js?v=a8f9a6908581';
-import { C7S_MAT_DROPS } from './monsters-c7s.js?v=a8f9a6908581';
-import { C7I_MAT_DROPS } from './monsters-c7i.js?v=a8f9a6908581';
-import { C8A_MAT_DROPS } from './monsters-c8a.js?v=a8f9a6908581';
-import { C8B_MAT_DROPS } from './monsters-c8b.js?v=a8f9a6908581';
-import { C8C_MAT_DROPS } from './monsters-c8c.js?v=a8f9a6908581';
-import { C8R_MAT_DROPS } from './monsters-c8r.js?v=a8f9a6908581';
-import { C9A_MAT_DROPS } from './monsters-c9a.js?v=a8f9a6908581';
-import { C9B_MAT_DROPS } from './monsters-c9b.js?v=a8f9a6908581';
-import { C9C_MAT_DROPS } from './monsters-c9c.js?v=a8f9a6908581';
-import { C9D_MAT_DROPS } from './monsters-c9d.js?v=a8f9a6908581';
-import { C10A_MAT_DROPS } from './monsters-c10a.js?v=a8f9a6908581';
+import { ITEMS } from './items.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { RARE_MAT_DROPS } from './monsters-rare.js?v=d0c8a3112ff6';
+import { CH3_MAT_DROPS } from './monsters-ch3.js?v=d0c8a3112ff6';
+import { CH4_MAT_DROPS } from './monsters-ch4.js?v=d0c8a3112ff6';
+import { R23_MAT_DROPS } from './monsters-r23.js?v=d0c8a3112ff6';
+import { TEMPLE_MAT_DROPS } from './monsters-temple.js?v=d0c8a3112ff6';
+import { CH5_MAT_DROPS } from './monsters-ch5.js?v=d0c8a3112ff6';
+import { KUMOI_MAT_DROPS } from './monsters-kumoi.js?v=d0c8a3112ff6';
+import { HOSHIYOMI_MAT_DROPS } from './monsters-hoshiyomi.js?v=d0c8a3112ff6';
+import { EARTH_MAT_DROPS } from './monsters-earth.js?v=d0c8a3112ff6';
+import { PHANTOM_MAT_DROPS } from './monsters-phantom.js?v=d0c8a3112ff6';
+import { PAST_MAT_DROPS } from './monsters-past.js?v=d0c8a3112ff6';
+import { ROAD_MAT_DROPS } from './monsters-road.js?v=d0c8a3112ff6';
+import { TOKEI_MAT_DROPS } from './monsters-tokei.js?v=d0c8a3112ff6';
+import { TOKEI6_MAT_DROPS } from './monsters-tokei6.js?v=d0c8a3112ff6';
+import { C7_MAT_DROPS } from './monsters-c7.js?v=d0c8a3112ff6';
+import { C7S_MAT_DROPS } from './monsters-c7s.js?v=d0c8a3112ff6';
+import { C7I_MAT_DROPS } from './monsters-c7i.js?v=d0c8a3112ff6';
+import { C8A_MAT_DROPS } from './monsters-c8a.js?v=d0c8a3112ff6';
+import { C8B_MAT_DROPS } from './monsters-c8b.js?v=d0c8a3112ff6';
+import { C8C_MAT_DROPS } from './monsters-c8c.js?v=d0c8a3112ff6';
+import { C8R_MAT_DROPS } from './monsters-c8r.js?v=d0c8a3112ff6';
+import { C9A_MAT_DROPS } from './monsters-c9a.js?v=d0c8a3112ff6';
+import { C9B_MAT_DROPS } from './monsters-c9b.js?v=d0c8a3112ff6';
+import { C9C_MAT_DROPS } from './monsters-c9c.js?v=d0c8a3112ff6';
+import { C9D_MAT_DROPS } from './monsters-c9d.js?v=d0c8a3112ff6';
+import { C10A_MAT_DROPS } from './monsters-c10a.js?v=d0c8a3112ff6';
 
-import { C10B_MAT_DROPS } from './monsters-c10b.js?v=a8f9a6908581';
+import { C10B_MAT_DROPS } from './monsters-c10b.js?v=d0c8a3112ff6';
 
-import { C10C_MAT_DROPS } from './monsters-c10c.js?v=a8f9a6908581';
+import { C10C_MAT_DROPS } from './monsters-c10c.js?v=d0c8a3112ff6';
 
-import { C11A_MAT_DROPS } from './monsters-c11a.js?v=a8f9a6908581';
+import { C11A_MAT_DROPS } from './monsters-c11a.js?v=d0c8a3112ff6';
 
-import { C11B_MAT_DROPS } from './monsters-c11b.js?v=a8f9a6908581';
+import { C11B_MAT_DROPS } from './monsters-c11b.js?v=d0c8a3112ff6';
 
-import { C11C_MAT_DROPS } from './monsters-c11c.js?v=a8f9a6908581';
+import { C11C_MAT_DROPS } from './monsters-c11c.js?v=d0c8a3112ff6';
 
-import { C11D_MAT_DROPS } from './monsters-c11d.js?v=a8f9a6908581';
+import { C11D_MAT_DROPS } from './monsters-c11d.js?v=d0c8a3112ff6';
 
-import { C12A_MAT_DROPS } from './monsters-c12a.js?v=a8f9a6908581';
+import { C12A_MAT_DROPS } from './monsters-c12a.js?v=d0c8a3112ff6';
 
-import { C12B_MAT_DROPS } from './monsters-c12b.js?v=a8f9a6908581';
+import { C12B_MAT_DROPS } from './monsters-c12b.js?v=d0c8a3112ff6';
 
-import { C12C_MAT_DROPS } from './monsters-c12c.js?v=a8f9a6908581';
+import { C12C_MAT_DROPS } from './monsters-c12c.js?v=d0c8a3112ff6';
 
-import { C12D_MAT_DROPS } from './monsters-c12d.js?v=a8f9a6908581';
+import { C12D_MAT_DROPS } from './monsters-c12d.js?v=d0c8a3112ff6';
 
-import { C13A_MAT_DROPS } from './monsters-c13a.js?v=a8f9a6908581';
+import { C13A_MAT_DROPS } from './monsters-c13a.js?v=d0c8a3112ff6';
 
-import { C13B_MAT_DROPS } from './monsters-c13b.js?v=a8f9a6908581';
+import { C13B_MAT_DROPS } from './monsters-c13b.js?v=d0c8a3112ff6';
 
-import { C13C_MAT_DROPS } from './monsters-c13c.js?v=a8f9a6908581';
+import { C13C_MAT_DROPS } from './monsters-c13c.js?v=d0c8a3112ff6';
 
-import { C13D_MAT_DROPS } from './monsters-c13d.js?v=a8f9a6908581';
+import { C13D_MAT_DROPS } from './monsters-c13d.js?v=d0c8a3112ff6';
 
-import { QV_MAT_DROPS } from './qv-monsters.js?v=a8f9a6908581';
-import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js?v=a8f9a6908581';
-import { sdFloorOf } from './secret.js?v=a8f9a6908581';
+import { QV_MAT_DROPS } from './qv-monsters.js?v=d0c8a3112ff6';
+import { bossRareOf, BOSS_RARE_N, regionRareList, REGION_RARE_N, pickSdGear, SD_DROP_N, SD_GUARD_DROP_N } from './rare-loot.js?v=d0c8a3112ff6';
+import { sdFloorOf } from './secret.js?v=d0c8a3112ff6';
 
 export const DROP_N = { common: 8, rare: 64, mat: 8 };
 

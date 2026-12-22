@@ -11,22 +11,22 @@
 
 import {
 C8, ARRIVE8, ENTRY8, PF8, NADIA4, VOICE7, WIN8, KING8, MIRROR8, LETTER8, LETTER8_PALACE, NADIA_LETTER, C7_FIELD_ID, SOUTH_ID, STAIR8, c8aMapId,
-} from '../maps/c8a-flags.js?v=a8f9a6908581';
-import { C7I } from '../maps/c7i-flags.js?v=a8f9a6908581';
-import { C8A_POS, bridgeOf } from '../maps/c8a-palace.js?v=a8f9a6908581';
-import { C8A_FIELD_POS } from '../maps/c8a-field.js?v=a8f9a6908581';
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=a8f9a6908581';
-import { MONSTERS } from './monsters.js?v=a8f9a6908581';
-import { applyC8aSide, letterReward8 } from './sidequests-c8a.js?v=a8f9a6908581';
+} from '../maps/c8a-flags.js?v=d0c8a3112ff6';
+import { C7I } from '../maps/c7i-flags.js?v=d0c8a3112ff6';
+import { C8A_POS, bridgeOf } from '../maps/c8a-palace.js?v=d0c8a3112ff6';
+import { C8A_FIELD_POS } from '../maps/c8a-field.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { applyC8aSide, letterReward8 } from './sidequests-c8a.js?v=d0c8a3112ff6';
 
-import { CH8B_STEPS, C8B_OBJ, CH8B_OBJECTIVE_TARGETS, CH8B_OBJECTIVE_TALK, CH8B_PROGRESS, applyCh8b } from './story-c8b.js?v=a8f9a6908581';
+import { CH8B_STEPS, C8B_OBJ, CH8B_OBJECTIVE_TARGETS, CH8B_OBJECTIVE_TALK, CH8B_PROGRESS, applyCh8b } from './story-c8b.js?v=d0c8a3112ff6';
 
-import { CH8C_STEPS, C8C_OBJ, CH8C_OBJECTIVE_TARGETS, CH8C_OBJECTIVE_TALK, CH8C_PROGRESS, applyCh8c } from './story-c8c.js?v=a8f9a6908581';
+import { CH8C_STEPS, C8C_OBJ, CH8C_OBJECTIVE_TARGETS, CH8C_OBJECTIVE_TALK, CH8C_PROGRESS, applyCh8c } from './story-c8c.js?v=d0c8a3112ff6';
 
-import { CH8R_STEPS, C8R_OBJ, CH8R_OBJECTIVE_TARGETS, CH8R_OBJECTIVE_TALK, CH8R_PROGRESS, applyCh8r } from './story-c8r.js?v=a8f9a6908581';
+import { CH8R_STEPS, C8R_OBJ, CH8R_OBJECTIVE_TARGETS, CH8R_OBJECTIVE_TALK, CH8R_PROGRESS, applyCh8r } from './story-c8r.js?v=d0c8a3112ff6';
 
-import { PART3_OPEN, PART2_END_OBJ } from './story-c9.js?v=a8f9a6908581';
+import { PART3_OPEN, PART2_END_OBJ } from './story-c9.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

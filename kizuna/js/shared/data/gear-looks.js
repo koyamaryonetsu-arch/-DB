@@ -8,7 +8,7 @@
 
 
 
-import { starsFor } from './items-rare.js?v=a8f9a6908581';
+import { starsFor } from './items-rare.js?v=d0c8a3112ff6';
 
 
 export const WEAPON_LOOKS = {

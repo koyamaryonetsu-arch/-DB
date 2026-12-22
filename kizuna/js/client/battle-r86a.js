@@ -6,8 +6,8 @@
 
 
 
-import { R86A_JOBS } from '../shared/battle-r86a.js?v=a8f9a6908581';
-import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=a8f9a6908581';
+import { R86A_JOBS } from '../shared/battle-r86a.js?v=d0c8a3112ff6';
+import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=d0c8a3112ff6';
 
 const CSS = `
 .b-mem .sts .bm.tame86 { color: #fff4f0; background: rgba(220, 40, 40, 0.35); font-weight: bold; }

@@ -2,14 +2,14 @@
 
 
 
-import { el, toast, ListMenu } from './ui/dom.js?v=a8f9a6908581';
-import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=a8f9a6908581';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=a8f9a6908581';
-import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=a8f9a6908581';
-import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=a8f9a6908581';
-import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=a8f9a6908581';
-import { playerSprite } from './field.js?v=a8f9a6908581';
-import { equipKey } from './render/chars.js?v=a8f9a6908581';
+import { el, toast, ListMenu } from './ui/dom.js?v=d0c8a3112ff6';
+import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=d0c8a3112ff6';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=d0c8a3112ff6';
+import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=d0c8a3112ff6';
+import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=d0c8a3112ff6';
+import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=d0c8a3112ff6';
+import { playerSprite } from './field.js?v=d0c8a3112ff6';
+import { equipKey } from './render/chars.js?v=d0c8a3112ff6';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）

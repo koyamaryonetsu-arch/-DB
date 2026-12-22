@@ -13,14 +13,14 @@
 
 
 
-import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=a8f9a6908581';
-import { normBattleSettings, pub } from '../battle.js?v=a8f9a6908581';
-import { TACTICS, isTactic } from '../ai.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=a8f9a6908581';
-import { monEntries, pickTeam } from './monarena.js?v=a8f9a6908581';
-import { battleTactics } from './tactics.js?v=a8f9a6908581';
-import { RESULT_MAX_MS } from './battles.js?v=a8f9a6908581';
+import { MonArenaBattle, monFighterChar, monAllyInit, MON_EVEN_LV } from '../battle-monarena.js?v=d0c8a3112ff6';
+import { normBattleSettings, pub } from '../battle.js?v=d0c8a3112ff6';
+import { TACTICS, isTactic } from '../ai.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js?v=d0c8a3112ff6';
+import { monEntries, pickTeam } from './monarena.js?v=d0c8a3112ff6';
+import { battleTactics } from './tactics.js?v=d0c8a3112ff6';
+import { RESULT_MAX_MS } from './battles.js?v=d0c8a3112ff6';
 
 export const LIVE_MAP = 'monarena';
 export const LIVE_ASK_MS = 30000;

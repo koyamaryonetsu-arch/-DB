@@ -14,8 +14,8 @@
 
 
 
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from './items-c13a.js?v=a8f9a6908581';
-import { C13B_DAWN_B } from '../maps/c13b-flags.js?v=a8f9a6908581';
+import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from './items-c13a.js?v=d0c8a3112ff6';
+import { C13B_DAWN_B } from '../maps/c13b-flags.js?v=d0c8a3112ff6';
 
 
 export const C13B_TOWN_ARMS = [...C13A_TOWN_ARMS];

@@ -3,10 +3,10 @@
 
 
 
-import { C12D_ROBO, C12D_GABRYU } from './monsters-c12d.js?v=a8f9a6908581';
-import { C12D_BATTLE_B as C12D_BATTLE, C12D_TABLE_B as C12D_TABLE, C12D_TRACKS_B as C12D_TRACKS, C12D_BG_B as C12D_BG } from '../maps/c12d-flags.js?v=a8f9a6908581';
+import { C12D_ROBO, C12D_GABRYU } from './monsters-c12d.js?v=d0c8a3112ff6';
+import { C12D_BATTLE_B as C12D_BATTLE, C12D_TABLE_B as C12D_TABLE, C12D_TRACKS_B as C12D_TRACKS, C12D_BG_B as C12D_BG } from '../maps/c12d-flags.js?v=d0c8a3112ff6';
 
-import './boss-hints-c12d.js?v=a8f9a6908581';
+import './boss-hints-c12d.js?v=d0c8a3112ff6';
 
 export const ENCOUNTERS_C12D = {
 [C12D_TABLE.mt]: [

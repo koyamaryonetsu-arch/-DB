@@ -8,7 +8,7 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=a8f9a6908581';
+import { C9A_TOOLS } from './audio-c9a.js?v=d0c8a3112ff6';
 
 const { FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 

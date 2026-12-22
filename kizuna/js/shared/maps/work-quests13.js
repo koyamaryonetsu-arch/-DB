@@ -7,10 +7,10 @@
 
 
 
-import { npc } from './npc.js?v=a8f9a6908581';
-import { C12C } from './c12c-flags.js?v=a8f9a6908581';
-import { C12C_MAP } from './c12c-names.js?v=a8f9a6908581';
-import { VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C } from './c12c-rows.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { C12C } from './c12c-flags.js?v=d0c8a3112ff6';
+import { C12C_MAP } from './c12c-names.js?v=d0c8a3112ff6';
+import { VILLAGE_POS12C, CAPITAL_POS12C, DAM_POS12C } from './c12c-rows.js?v=d0c8a3112ff6';
 
 
 export const WQ13_OPEN = { patrol: C12C.king, drycook: C12C.village, nurse: C12C.village };

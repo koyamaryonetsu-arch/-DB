@@ -1,10 +1,10 @@
 
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { MAPS, isBlocked } from '../maps/index.js?v=a8f9a6908581';
-import { NIGHT_ZONES, NIGHT_MORE } from '../data/night.js?v=a8f9a6908581';
-import { cursedOn, CURSE_SPAWN, CURSE_SPAWN_MS, CURSE_CHASE } from './pyramid.js?v=a8f9a6908581';
-import { LURE } from '../data/abilities-field27.js?v=a8f9a6908581';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { MAPS, isBlocked } from '../maps/index.js?v=d0c8a3112ff6';
+import { NIGHT_ZONES, NIGHT_MORE } from '../data/night.js?v=d0c8a3112ff6';
+import { cursedOn, CURSE_SPAWN, CURSE_SPAWN_MS, CURSE_CHASE } from './pyramid.js?v=d0c8a3112ff6';
+import { LURE } from '../data/abilities-field27.js?v=d0c8a3112ff6';
 
 
 const lured = (world, p) => p?.lureUntil > world.now();

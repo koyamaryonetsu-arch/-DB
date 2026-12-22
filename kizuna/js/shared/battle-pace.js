@@ -15,8 +15,8 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { AX_LOCK_BASE } from './ax-time.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { AX_LOCK_BASE } from './ax-time.js?v=d0c8a3112ff6';
 
 
 
@@ -173,12 +173,16 @@ export function foeMax(b) {
 const n = b.enemies.reduce((a, e) => a + (e.alive && !e.fled ? e.turns || 1 : 0), 0);
 return Math.max(2, Math.min(FOE_MAX, n));
 }
+
+const opening = (b, c) => c.side === 'enemy' && !!c.rest && !b.allyCame;
+export const foeActs = (b, c) => (opening(b, c) ? 1 : c.turns || 1);
 export function foeRest(b, c) {
-if (c.side !== 'enemy' || !c.rest || !(b.foeRun > 0)) return false;
-if (b.foeRun + (c.turns || 1) <= foeMax(b)) return false;
+if (c.side !== 'enemy' || !c.rest) return false;
+if (opening(b, c) ? !b.foeCame : !(b.foeRun > 0) || b.foeRun + (c.turns || 1) <= foeMax(b)) return false;
 return b.allies.some((a) => a.alive && !a.fled && !a.ready && !a.queued && !a.waitDual && !a.dualHold);
 }
 
 export function foeTurn(b, c) {
-b.foeRun = c.side === 'enemy' ? (b.foeRun || 0) + (c.turns || 1) : 0;
+b.foeRun = c.side === 'enemy' ? (b.foeRun || 0) + foeActs(b, c) : 0;
+if (c.side === 'enemy') b.foeCame = true; else b.allyCame = true;
 }

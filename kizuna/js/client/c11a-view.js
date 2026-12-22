@@ -5,10 +5,10 @@
 
 
 
-import { C11A_LENS, C11A_ISLE_CONS, C11A_CON_MAX } from '../shared/maps/c11a-flags.js?v=a8f9a6908581';
-import { CON_DIRS, lineFrom11a, fullMask11a } from '../shared/data/constellations-c11a.js?v=a8f9a6908581';
-import { T } from '../shared/tiles.js?v=a8f9a6908581';
-import { TS } from './render/tiles.js?v=a8f9a6908581';
+import { C11A_LENS, C11A_ISLE_CONS, C11A_CON_MAX } from '../shared/maps/c11a-flags.js?v=d0c8a3112ff6';
+import { CON_DIRS, lineFrom11a, fullMask11a } from '../shared/data/constellations-c11a.js?v=d0c8a3112ff6';
+import { T } from '../shared/tiles.js?v=d0c8a3112ff6';
+import { TS } from './render/tiles.js?v=d0c8a3112ff6';
 
 
 export function noteC11aSnap(field, d) {

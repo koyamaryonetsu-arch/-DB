@@ -6,11 +6,11 @@
 
 
 
-import { C7S, LETTER7S, LETTER7S_SIDE } from '../maps/c7s-flags.js?v=a8f9a6908581';
-import { LETTER7S_ASKERS, LETTER7S_PLACES, LETTER7S_NOW_PLACES } from '../maps/c7s-sea.js?v=a8f9a6908581';
-import { ITEMS } from './items.js?v=a8f9a6908581';
+import { C7S, LETTER7S, LETTER7S_SIDE } from '../maps/c7s-flags.js?v=d0c8a3112ff6';
+import { LETTER7S_ASKERS, LETTER7S_PLACES, LETTER7S_NOW_PLACES } from '../maps/c7s-sea.js?v=d0c8a3112ff6';
+import { ITEMS } from './items.js?v=d0c8a3112ff6';
 
-import { C7S_LETTER_REWARDS } from './items-c7s.js?v=a8f9a6908581';
+import { C7S_LETTER_REWARDS } from './items-c7s.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

@@ -4,13 +4,13 @@
 
 
 
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { parseRows16 } from './past.js?v=a8f9a6908581';
-import { C8R, WING_MARK, GATE_DUE8R, WIN_GATE8R, CORE8R, WIN_SOL8R, HALL_ID, CORE_ID, NOW_FIELD_ID, lastMapId } from './c8r-flags.js?v=a8f9a6908581';
-import { CORE_ARRIVE, belowUp } from './c8r-wings.js?v=a8f9a6908581';
-import { LAST1, LAST3, MOON1, FIRE1, IRON1, ICE1 } from './c8r-rows.js?v=a8f9a6908581';
-import { floorPos } from './c8r-floor.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { parseRows16 } from './past.js?v=d0c8a3112ff6';
+import { C8R, WING_MARK, GATE_DUE8R, WIN_GATE8R, CORE8R, WIN_SOL8R, HALL_ID, CORE_ID, NOW_FIELD_ID, lastMapId } from './c8r-flags.js?v=d0c8a3112ff6';
+import { CORE_ARRIVE, belowUp } from './c8r-wings.js?v=d0c8a3112ff6';
+import { LAST1, LAST3, MOON1, FIRE1, IRON1, ICE1 } from './c8r-rows.js?v=d0c8a3112ff6';
+import { floorPos } from './c8r-floor.js?v=d0c8a3112ff6';
 
 export const HALL_ROWS = [
 '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',

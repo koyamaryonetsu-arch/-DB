@@ -1,9 +1,9 @@
 
 
-import { N } from './fq-common.js?v=a8f9a6908581';
-import { medalSteps } from './story-lab.js?v=a8f9a6908581';
-import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=a8f9a6908581';
-import { JQ_ENTRIES, JQ_AT } from '../maps/job-quests.js?v=a8f9a6908581';
+import { N } from './fq-common.js?v=d0c8a3112ff6';
+import { medalSteps } from './story-lab.js?v=d0c8a3112ff6';
+import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=d0c8a3112ff6';
+import { JQ_ENTRIES, JQ_AT } from '../maps/job-quests.js?v=d0c8a3112ff6';
 
 export const F = jqf;
 export const stageOf = (x, q) => jqStage((k) => x.flag(k), q);
@@ -100,6 +100,9 @@ export const go = (id, path, o = {}) => ['move', `jq:${id}`, pathOf(path), o];
 export const fly = (id, path, o = {}) => ['move', `jq:${id}`, pathOf(path), { ...o, nowait: true }];
 export const rm = (...ids) => ids.map((id) => ['remove', `jq:${id}`]);
 export const look = (p) => ['look', p.x, p.y];
+
+export const stageOn = (p, w, y0, y1, keep) => ['stage', p.x - w, p.y + y0, p.x + w, p.y + y1, keep];
+export const stageOff = ['stage'];
 export const turn = (id, dir) => ['face', `jq:${id}`, dir];
 export const W = (ms) => ['wait', ms];
 

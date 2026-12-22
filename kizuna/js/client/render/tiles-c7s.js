@@ -5,10 +5,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { prand } from './pixel.js?v=a8f9a6908581';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { prand } from './pixel.js?v=d0c8a3112ff6';
 
-import { C7I_PAINTERS, C7I_FRAMES, C7I_SPEED, C7I_FLOOR_H, c7iBlockSpec, C7I_PROPS, C7I_PROPS_KEEP, C7I_THEMES } from './tiles-c7i.js?v=a8f9a6908581';
+import { C7I_PAINTERS, C7I_FRAMES, C7I_SPEED, C7I_FLOOR_H, c7iBlockSpec, C7I_PROPS, C7I_PROPS_KEEP, C7I_THEMES } from './tiles-c7i.js?v=d0c8a3112ff6';
 
 const SEA = { d: '#123a6a', b: '#1e5a9a', l: '#4a8ad0', w: '#d8f0ff' }; // 灯台の 中の 海の 水
 const WD = { d: '#5a3a1e', b: '#8a5a32', l: '#b8844e', n: '#3a2412' }; // 木の 板

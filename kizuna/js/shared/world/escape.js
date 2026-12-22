@@ -10,14 +10,14 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { itemCount, removeItem } from '../stats.js?v=a8f9a6908581';
-import { warpParty } from './travel.js?v=a8f9a6908581';
-import { treasureExitPoint } from './treasure.js?v=a8f9a6908581';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { itemCount, removeItem } from '../stats.js?v=d0c8a3112ff6';
+import { warpParty } from './travel.js?v=d0c8a3112ff6';
+import { treasureExitPoint } from './treasure.js?v=d0c8a3112ff6';
 
-import { secretEscape } from './secret.js?v=a8f9a6908581';
-import { SD_NAME } from '../data/secret.js?v=a8f9a6908581';
+import { secretEscape } from './secret.js?v=d0c8a3112ff6';
+import { SD_NAME } from '../data/secret.js?v=d0c8a3112ff6';
 
 
 export function isDungeonMap(m) {

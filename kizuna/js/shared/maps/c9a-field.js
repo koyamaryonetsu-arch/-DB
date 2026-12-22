@@ -5,12 +5,12 @@
 
 
 
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { PLACES } from './overworld.js?v=a8f9a6908581';
-import { C9A, C9A_MAP, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_ROPE, C9A_TRACKS } from './c9a-flags.js?v=a8f9a6908581';
-import { STAIRS9A, WELL9A, caveEntry } from './c9a-cave.js?v=a8f9a6908581';
-import { SIGNPOST9A, FOREST_POS9A } from './c9a-forest.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { PLACES } from './overworld.js?v=d0c8a3112ff6';
+import { C9A, C9A_MAP, C9A_PREP, C9A_LAMPS, C9A_FLOWERS, C9A_KIDS, C9A_ROPE, C9A_TRACKS } from './c9a-flags.js?v=d0c8a3112ff6';
+import { STAIRS9A, WELL9A, caveEntry } from './c9a-cave.js?v=d0c8a3112ff6';
+import { SIGNPOST9A, FOREST_POS9A } from './c9a-forest.js?v=d0c8a3112ff6';
 
 
 export const LAMPS9A = [{ x: 15, y: 97 }, { x: 40, y: 97 }, { x: 40, y: 111 }, { x: 15, y: 111 }];

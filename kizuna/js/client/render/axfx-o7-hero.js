@@ -1,8 +1,8 @@
 
 
 
-import { obj, fly, text, bg, hands, ground, above, per, partyTop, hitFx, allyGlow, upArrow, zap } from './axfx-o7-kit.js?v=a8f9a6908581';
-import { rnd } from './axkit.js?v=a8f9a6908581';
+import { obj, fly, text, bg, hands, ground, above, per, partyTop, hitFx, allyGlow, upArrow, zap } from './axfx-o7-kit.js?v=d0c8a3112ff6';
+import { rnd } from './axkit.js?v=d0c8a3112ff6';
 
 const GOLD = ['#ffffff', '#ffe45a', '#ffb02a'];
 const BOLT = ['#ffffff', '#fff27a', '#7ad8ff'];

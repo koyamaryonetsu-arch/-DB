@@ -7,9 +7,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { prand } from './pixel.js?v=a8f9a6908581';
-import { THEME_PARTS } from './tiles-castle.js?v=a8f9a6908581';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { prand } from './pixel.js?v=d0c8a3112ff6';
+import { THEME_PARTS } from './tiles-castle.js?v=d0c8a3112ff6';
 
 const BS = { d: '#18222e', b: '#3a4a5c', l: '#52667a', hl: '#7a90a6' }; // 青い 石の かべ
 const F0 = { d: '#4a5856', b: '#6a7a78', l: '#86968e', hl: '#a8b8b0' }; // 湖の 底（ぬれた 石・もの すじ）

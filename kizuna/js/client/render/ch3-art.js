@@ -4,8 +4,8 @@
 
 
 
-import { fit, flipX, spark, snowflake, icicle, flame } from './ch3-draw.js?v=a8f9a6908581';
-import { addCh3BossArt } from './ch3-boss-art.js?v=a8f9a6908581';
+import { fit, flipX, spark, snowflake, icicle, flame } from './ch3-draw.js?v=d0c8a3112ff6';
+import { addCh3BossArt } from './ch3-boss-art.js?v=d0c8a3112ff6';
 
 
 

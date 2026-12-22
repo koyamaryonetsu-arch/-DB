@@ -4,9 +4,9 @@
 
 
 
-import { el, ListMenu, esc } from './dom.js?v=a8f9a6908581';
-import './r78-shiori-css.js?v=a8f9a6908581';
-import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js?v=a8f9a6908581';
+import { el, ListMenu, esc } from './dom.js?v=d0c8a3112ff6';
+import './r78-shiori-css.js?v=d0c8a3112ff6';
+import { shioriOf, trackCount, trackRate } from '../../shared/world/shiori.js?v=d0c8a3112ff6';
 
 const NL = (s) => esc(s).replace(/\n/g, '<br>');
 const whereHtml = (w) => (w ? `<div class="sh-where">${esc(w)}</div>` : '');

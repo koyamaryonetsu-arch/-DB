@@ -6,10 +6,10 @@
 
 
 
-import { AX_O3_FINE as FINE, withBalance } from './axfx-o3-lib.js?v=a8f9a6908581';
-import { AX_O3_KAISHA } from './axfx-o3-kaisha.js?v=a8f9a6908581';
-import { AX_O3_JOUSHI } from './axfx-o3-joushi.js?v=a8f9a6908581';
-import { AX_O3_SHACHOU } from './axfx-o3-shachou.js?v=a8f9a6908581';
+import { AX_O3_FINE as FINE, withBalance } from './axfx-o3-lib.js?v=d0c8a3112ff6';
+import { AX_O3_KAISHA } from './axfx-o3-kaisha.js?v=d0c8a3112ff6';
+import { AX_O3_JOUSHI } from './axfx-o3-joushi.js?v=d0c8a3112ff6';
+import { AX_O3_SHACHOU } from './axfx-o3-shachou.js?v=d0c8a3112ff6';
 
 export const AX_O3 = withBalance({ ...AX_O3_KAISHA, ...AX_O3_JOUSHI, ...AX_O3_SHACHOU });
 

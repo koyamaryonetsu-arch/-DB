@@ -10,10 +10,10 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=a8f9a6908581';
-import { abilityRole } from './data/abilities.js?v=a8f9a6908581';
-import { evMods } from './skill-tier.js?v=a8f9a6908581';
-import { calcPhysCharge } from './battle-state-r134.js?v=a8f9a6908581'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
+import { JOBS } from './data/jobs.js?v=d0c8a3112ff6';
+import { abilityRole } from './data/abilities.js?v=d0c8a3112ff6';
+import { evMods } from './skill-tier.js?v=d0c8a3112ff6';
+import { calcPhysCharge } from './battle-state-r134.js?v=d0c8a3112ff6'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 
 export const critStackOf = (c) => (c?.side === 'ally' ? JOBS[c.job]?.passive?.critStack || null : null);

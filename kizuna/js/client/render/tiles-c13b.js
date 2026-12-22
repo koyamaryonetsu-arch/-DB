@@ -6,8 +6,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { prand } from './pixel.js?v=a8f9a6908581';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { prand } from './pixel.js?v=d0c8a3112ff6';
 
 const ST = { d: '#2a2030', b: '#4a3a4a', l: '#6a5a6a', ln: '#3a2e3e' };
 function castleFloor(p, v) {

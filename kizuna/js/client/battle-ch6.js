@@ -5,13 +5,13 @@
 
 
 
-import { ROAD_OWN_TELE, roadDraw, roadPresent } from './battle-road.js?v=a8f9a6908581';
+import { ROAD_OWN_TELE, roadDraw, roadPresent } from './battle-road.js?v=d0c8a3112ff6';
 
-import { tokeiDraw, tokeiPresent } from './battle-tokei.js?v=a8f9a6908581';
+import { tokeiDraw, tokeiPresent } from './battle-tokei.js?v=d0c8a3112ff6';
 
-import { kindOf, TOKEI6_OWN_TELE, tokei6Draw, tokei6Present } from './battle-tokei6.js?v=a8f9a6908581';
+import { kindOf, TOKEI6_OWN_TELE, tokei6Draw, tokei6Present } from './battle-tokei6.js?v=d0c8a3112ff6';
 
-import { C7_OWN_TELE, c7Draw, c7Present } from './battle-c7.js?v=a8f9a6908581';
+import { C7_OWN_TELE, c7Draw, c7Present } from './battle-c7.js?v=d0c8a3112ff6';
 
 const SAND = 'sand_clock';
 const GEAR = 'geardon';

@@ -7,8 +7,8 @@
 
 
 
-import './r35-css.js?v=a8f9a6908581';
-import { clickTab, findPreview, previewScroll, scrollerOf, wideOf, wideScroll } from './dom.js?v=a8f9a6908581';
+import './r35-css.js?v=d0c8a3112ff6';
+import { clickTab, findPreview, previewScroll, scrollerOf, wideOf, wideScroll } from './dom.js?v=d0c8a3112ff6';
 
 const SEL = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [data-pad]';
 

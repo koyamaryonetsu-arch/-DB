@@ -3,8 +3,8 @@
 
 
 
-import { TAMA, tamaSet, tamaOf, TAMA_NONE } from '../shared/battle-r82b.js?v=a8f9a6908581';
-import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=a8f9a6908581';
+import { TAMA, tamaSet, tamaOf, TAMA_NONE } from '../shared/battle-r82b.js?v=d0c8a3112ff6';
+import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=d0c8a3112ff6';
 
 const CSS = `
 .b-mem .sts .bm.tm { color: var(--tm, #ffe040); background: rgba(20, 20, 40, 0.55); font-weight: bold; }

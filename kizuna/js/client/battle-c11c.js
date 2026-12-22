@@ -6,10 +6,10 @@
 
 
 
-import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_ACE, C11C_GUARD, ACE_SHORT, MECHA_NAME } from '../shared/data/monsters-c11c.js?v=a8f9a6908581';
-import { TANOMU } from '../shared/data/abilities-c11c.js?v=a8f9a6908581';
-import { C11C_CMD_B } from '../shared/maps/c11c-flags.js?v=a8f9a6908581';
-import { monsterCanvas } from './render/monsters.js?v=a8f9a6908581';
+import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_ACE, C11C_GUARD, ACE_SHORT, MECHA_NAME } from '../shared/data/monsters-c11c.js?v=d0c8a3112ff6';
+import { TANOMU } from '../shared/data/abilities-c11c.js?v=d0c8a3112ff6';
+import { C11C_CMD_B } from '../shared/maps/c11c-flags.js?v=d0c8a3112ff6';
+import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
 
 export const C11C_CMD = C11C_CMD_B;
 

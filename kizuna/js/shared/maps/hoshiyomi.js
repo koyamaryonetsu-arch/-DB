@@ -5,12 +5,12 @@
 
 
 
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { hash2, fbm } from '../rng.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { SEA_PLACES } from './ch2.js?v=a8f9a6908581';
-import { KUMOI_POS } from './kumoi.js?v=a8f9a6908581';
-import { buildMemoryMaps } from './memory.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { hash2, fbm } from '../rng.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { SEA_PLACES } from './ch2.js?v=d0c8a3112ff6';
+import { KUMOI_POS } from './kumoi.js?v=d0c8a3112ff6';
+import { buildMemoryMaps } from './memory.js?v=d0c8a3112ff6';
 
 
 

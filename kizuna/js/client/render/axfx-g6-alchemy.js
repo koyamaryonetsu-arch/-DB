@@ -1,8 +1,8 @@
 
 
 
-import { spr, circ, spike, golem, tornado, trace, frame, cloud, glitter, along, org, gnd, q, METAL } from './axfx-g6-lib.js?v=a8f9a6908581';
-import { rnd, angleOf } from './axkit.js?v=a8f9a6908581';
+import { spr, circ, spike, golem, tornado, trace, frame, cloud, glitter, along, org, gnd, q, METAL } from './axfx-g6-lib.js?v=d0c8a3112ff6';
+import { rnd, angleOf } from './axkit.js?v=d0c8a3112ff6';
 
 const BLUE = '#4ad8ff', BLUE2 = '#e8fbff';
 const ROCKS = ['#a08060', '#6a5040', '#d8c0a0'];

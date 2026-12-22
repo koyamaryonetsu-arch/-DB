@@ -1,12 +1,12 @@
 
 
 
-import { el } from './dom.js?v=a8f9a6908581';
-import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=a8f9a6908581';
-import { jobProgress } from '../../shared/stats.js?v=a8f9a6908581';
-import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js?v=a8f9a6908581';
-import { breakCount, breakText } from '../../shared/job-bonus.js?v=a8f9a6908581';
-import { jobLabel } from '../../shared/job-label.js?v=a8f9a6908581';
+import { el } from './dom.js?v=d0c8a3112ff6';
+import { JOBS, JOB_MAX_LEVEL } from '../../shared/data/jobs.js?v=d0c8a3112ff6';
+import { jobProgress } from '../../shared/stats.js?v=d0c8a3112ff6';
+import { trialState, trialName, jobTitle, jobTopCap, PHANTOM_NAME } from '../../shared/data/job-trials.js?v=d0c8a3112ff6';
+import { breakCount, breakText } from '../../shared/job-bonus.js?v=d0c8a3112ff6';
+import { jobLabel } from '../../shared/job-label.js?v=d0c8a3112ff6';
 
 
 export function jobLevelText(c, j) {

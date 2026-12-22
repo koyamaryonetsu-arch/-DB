@@ -3,7 +3,7 @@
 
 
 
-import { softGlow, disc, hash, clamp01, lerp, easeOut, easeIn, easeInOut, fadeOut, mixHex } from './axkit.js?v=a8f9a6908581';
+import { softGlow, disc, hash, clamp01, lerp, easeOut, easeIn, easeInOut, fadeOut, mixHex } from './axkit.js?v=d0c8a3112ff6';
 
 export const TAU = Math.PI * 2;
 const ell = (x, cx, cy, rx, ry, rot = 0) => { if (rx > 0.05 && ry > 0.05) { x.beginPath(); x.ellipse(cx, cy, rx, ry, rot, 0, TAU); return true; } return false; };

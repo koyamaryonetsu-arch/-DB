@@ -4,10 +4,10 @@
 
 
 
-import { JOBS, jobAncestry } from './data/jobs.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
-import { MASTER_R114 } from './data/master-r114.js?v=a8f9a6908581';
-import { SKILLS_R117 } from './data/skills-r117.js?v=a8f9a6908581';
+import { JOBS, jobAncestry } from './data/jobs.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { MASTER_R114 } from './data/master-r114.js?v=d0c8a3112ff6';
+import { SKILLS_R117 } from './data/skills-r117.js?v=d0c8a3112ff6';
 
 
 export const NAME_PAIRS = [

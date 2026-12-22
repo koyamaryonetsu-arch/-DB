@@ -21,17 +21,17 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
-import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
 import {
 C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, BUBBLE_NAME, BALL_NAME, WAIDAM_NAME, MACHINE_NAME, WAIDAM_COLORS, WAIDAM_ACTIONS,
-} from './data/monsters-c12c.js?v=a8f9a6908581';
-import { TRAP, FLOAT } from './data/abilities-c12c.js?v=a8f9a6908581';
-import { pickPeople } from './battle-c9a.js?v=a8f9a6908581';
-import { peopleOf10 } from './battle-c10a.js?v=a8f9a6908581';
-import { canUse } from './ai.js?v=a8f9a6908581';
+} from './data/monsters-c12c.js?v=d0c8a3112ff6';
+import { TRAP, FLOAT } from './data/abilities-c12c.js?v=d0c8a3112ff6';
+import { pickPeople } from './battle-c9a.js?v=d0c8a3112ff6';
+import { peopleOf10 } from './battle-c10a.js?v=d0c8a3112ff6';
+import { canUse } from './ai.js?v=d0c8a3112ff6';
 
-import { pub } from './battle.js?v=a8f9a6908581';
+import { pub } from './battle.js?v=d0c8a3112ff6';
 
 export { TRAP, FLOAT };
 

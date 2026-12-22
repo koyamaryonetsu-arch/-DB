@@ -5,23 +5,23 @@
 
 
 
-import { AURA41B, aura41b } from './hero-r41b.js?v=a8f9a6908581';
+import { AURA41B, aura41b } from './hero-r41b.js?v=d0c8a3112ff6';
 
-import { AURA43J, aura43j } from './hero-r43j.js?v=a8f9a6908581';
+import { AURA43J, aura43j } from './hero-r43j.js?v=d0c8a3112ff6';
 
-import { AURA79 } from './hero-r79.js?v=a8f9a6908581';
+import { AURA79 } from './hero-r79.js?v=d0c8a3112ff6';
 
-import { AURA84B } from './hero-r84b.js?v=a8f9a6908581';
+import { AURA84B } from './hero-r84b.js?v=d0c8a3112ff6';
 
-import { AURA85B } from './hero-r85b.js?v=a8f9a6908581';
+import { AURA85B } from './hero-r85b.js?v=d0c8a3112ff6';
 
-import { AURA85A } from './hero-r85a.js?v=a8f9a6908581';
+import { AURA85A } from './hero-r85a.js?v=d0c8a3112ff6';
 
-import { AURA86B } from './hero-r86b.js?v=a8f9a6908581';
+import { AURA86B } from './hero-r86b.js?v=d0c8a3112ff6';
 
-import { AURA86A } from './hero-r86a.js?v=a8f9a6908581';
+import { AURA86A } from './hero-r86a.js?v=d0c8a3112ff6';
 
-import { KIZUNA_AURA } from './kizuna-art.js?v=a8f9a6908581';
+import { KIZUNA_AURA } from './kizuna-art.js?v=d0c8a3112ff6';
 
 
 

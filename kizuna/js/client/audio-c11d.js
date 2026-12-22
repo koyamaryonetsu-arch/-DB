@@ -25,13 +25,13 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=a8f9a6908581';
-import { C9C_TOOLS } from './audio-c9c.js?v=a8f9a6908581';
-import { C9D_SONG } from './audio-c9d.js?v=a8f9a6908581';
-import { MIRROR_LINES, EIGHTH_NOTE, BRIDGE_LAST } from './audio-c10d.js?v=a8f9a6908581';
-import { C11A_LINES } from './audio-c11a.js?v=a8f9a6908581';
-import { C11B_LINES, C11B_TRACKS, MIRROR_SUM } from './audio-c11b.js?v=a8f9a6908581';
-import { TOP_TRACKS } from './audio-top.js?v=a8f9a6908581';
+import { C9A_TOOLS } from './audio-c9a.js?v=d0c8a3112ff6';
+import { C9C_TOOLS } from './audio-c9c.js?v=d0c8a3112ff6';
+import { C9D_SONG } from './audio-c9d.js?v=d0c8a3112ff6';
+import { MIRROR_LINES, EIGHTH_NOTE, BRIDGE_LAST } from './audio-c10d.js?v=d0c8a3112ff6';
+import { C11A_LINES } from './audio-c11a.js?v=d0c8a3112ff6';
+import { C11B_LINES, C11B_TRACKS, MIRROR_SUM } from './audio-c11b.js?v=d0c8a3112ff6';
+import { TOP_TRACKS } from './audio-top.js?v=d0c8a3112ff6';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const { shift } = C9C_TOOLS;

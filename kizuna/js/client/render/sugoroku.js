@@ -7,10 +7,10 @@
 
 
 
-import { monsterCanvas } from './monsters.js?v=a8f9a6908581';
-import { nextOptions } from '../../shared/data/sugoroku.js?v=a8f9a6908581';
-import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=a8f9a6908581';
-import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=a8f9a6908581';
+import { monsterCanvas } from './monsters.js?v=d0c8a3112ff6';
+import { nextOptions } from '../../shared/data/sugoroku.js?v=d0c8a3112ff6';
+import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=d0c8a3112ff6';
+import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=d0c8a3112ff6';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 

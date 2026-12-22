@@ -24,10 +24,10 @@
 
 
 
-import { ABILITIES } from './abilities.js?v=a8f9a6908581';
-import { JOBS, ALL_JOBS, jobBases } from './jobs.js?v=a8f9a6908581';
-import { TAG_ORDER, jobsWithTag, tagName } from './job-tags.js?v=a8f9a6908581';
-import { isMasc, jobLabel } from '../job-label.js?v=a8f9a6908581';
+import { ABILITIES } from './abilities.js?v=d0c8a3112ff6';
+import { JOBS, ALL_JOBS, jobBases } from './jobs.js?v=d0c8a3112ff6';
+import { TAG_ORDER, jobsWithTag, tagName } from './job-tags.js?v=d0c8a3112ff6';
+import { isMasc, jobLabel } from '../job-label.js?v=d0c8a3112ff6';
 
 
 const byJob = (...jobs) => Object.keys(ABILITIES).filter((id) => {

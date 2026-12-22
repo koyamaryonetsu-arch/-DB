@@ -7,7 +7,7 @@
 
 
 
-import { C8D_OPEN, CAMEL8, CAMEL8_VOICES, MARKET8, MARKET8_VOICES, MARKET8_STEPS } from '../maps/c8d-side.js?v=a8f9a6908581';
+import { C8D_OPEN, CAMEL8, CAMEL8_VOICES, MARKET8, MARKET8_VOICES, MARKET8_STEPS } from '../maps/c8d-side.js?v=d0c8a3112ff6';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

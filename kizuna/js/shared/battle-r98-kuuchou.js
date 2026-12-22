@@ -3,7 +3,7 @@
 
 
 
-import { ryuMp, ryuSetOf } from './battle-r85b.js?v=a8f9a6908581';
+import { ryuMp, ryuSetOf } from './battle-r85b.js?v=d0c8a3112ff6';
 
 const badStatus = (x) => ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'].some((s) => x.status?.[s]);
 

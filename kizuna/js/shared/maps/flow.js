@@ -4,8 +4,8 @@
 
 
 
-import { TILE_INFO } from '../tiles.js?v=a8f9a6908581';
-import { effectiveTile, isBlocked } from './index.js?v=a8f9a6908581';
+import { TILE_INFO } from '../tiles.js?v=d0c8a3112ff6';
+import { effectiveTile, isBlocked } from './index.js?v=d0c8a3112ff6';
 
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 

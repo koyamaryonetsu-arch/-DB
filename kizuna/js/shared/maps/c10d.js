@@ -6,22 +6,22 @@
 
 
 
-import { T } from '../tiles.js?v=a8f9a6908581';
-import { npc } from './npc.js?v=a8f9a6908581';
-import { parseRows16 } from './past.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=d0c8a3112ff6';
+import { parseRows16 } from './past.js?v=d0c8a3112ff6';
 import {
 STAIR1_ROWS, STAIR1_POS, STAIR2_ROWS, STAIR2_POS, STAIR3_ROWS, STAIR3_POS, SUMMIT_ROWS, SUMMIT_POS, cells10d,
 TOWER1_GOLD10D, TOWER1_BACK10D, TOP_GOLD10D, TOP_ARRIVE10D, TOP_SKYSTAIR10D, TOP_BACK10D, TOP_SCENE10D,
 HILL_SCENE10D, HILL_BRIDGE10D, PED_DO10D, PED8_10D,
-} from './c10d-rows.js?v=a8f9a6908581';
+} from './c10d-rows.js?v=d0c8a3112ff6';
 import {
 C10D, C10D_ACT3, C10D_GATES, C10D_WELLS, C10D_PED, C10D_MAP, C10D_MAP_IDS, C10D_CHEST_IDS, C10D_TRACKS,
-} from './c10d-flags.js?v=a8f9a6908581';
-import { PEDESTALS9C } from './c9c.js?v=a8f9a6908581';
-import { CRATER_FORK10A } from './c10a-rows.js?v=a8f9a6908581';
-import { ALGOL, ALGOL_NAME } from './c9c-flags.js?v=a8f9a6908581';
-import { towerMapId } from './tower.js?v=a8f9a6908581';
-import { c10dChest } from '../data/items-c10d.js?v=a8f9a6908581';
+} from './c10d-flags.js?v=d0c8a3112ff6';
+import { PEDESTALS9C } from './c9c.js?v=d0c8a3112ff6';
+import { CRATER_FORK10A } from './c10a-rows.js?v=d0c8a3112ff6';
+import { ALGOL, ALGOL_NAME } from './c9c-flags.js?v=d0c8a3112ff6';
+import { towerMapId } from './tower.js?v=d0c8a3112ff6';
+import { c10dChest } from '../data/items-c10d.js?v=d0c8a3112ff6';
 
 export const CH10D_MAPS = [...C10D_MAP_IDS];
 export const TOWER_TOP10D = towerMapId(9);

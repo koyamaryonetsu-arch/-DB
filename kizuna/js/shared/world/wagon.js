@@ -1,23 +1,23 @@
 
 
-import { MAPS } from '../maps/index.js?v=a8f9a6908581';
-import { scaleExp } from '../data/difficulty.js?v=a8f9a6908581';
-import { expGain, battleCatchLv } from '../data/exp-slow.js?v=a8f9a6908581';
-import { COMPANION_SLOTS } from '../data/companions.js?v=a8f9a6908581';
-import { JOBS } from '../data/jobs.js?v=a8f9a6908581';
-import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=a8f9a6908581';
-import { computeStats, fullHeal } from '../stats.js?v=a8f9a6908581';
-import { pub } from '../battle.js?v=a8f9a6908581';
+import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { scaleExp } from '../data/difficulty.js?v=d0c8a3112ff6';
+import { expGain, battleCatchLv } from '../data/exp-slow.js?v=d0c8a3112ff6';
+import { COMPANION_SLOTS } from '../data/companions.js?v=d0c8a3112ff6';
+import { JOBS } from '../data/jobs.js?v=d0c8a3112ff6';
+import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=d0c8a3112ff6';
+import { computeStats, fullHeal } from '../stats.js?v=d0c8a3112ff6';
+import { pub } from '../battle.js?v=d0c8a3112ff6';
 import {
 partyOf, companionOf, ensureCompanions, stowGear, afterRosterChange, syncParty, nameOfKey, supportInfo,
 famCopy, humanCharIds, dropMissingFam, creditSupportOwner, PARTY_MAX, BATTLE_FILL,
-} from './party.js?v=a8f9a6908581';
+} from './party.js?v=d0c8a3112ff6';
 
-import { boardHirameki } from './family-board.js?v=a8f9a6908581';
+import { boardHirameki } from './family-board.js?v=d0c8a3112ff6';
 
-import { addFeats } from './phantom.js?v=a8f9a6908581';
+import { addFeats } from './phantom.js?v=d0c8a3112ff6';
 
-import { favLearned } from '../favorites.js?v=a8f9a6908581';
+import { favLearned } from '../favorites.js?v=d0c8a3112ff6';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');

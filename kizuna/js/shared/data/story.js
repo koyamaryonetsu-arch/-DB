@@ -12,53 +12,53 @@
 
 
 
-import { POS } from '../maps/index.js?v=a8f9a6908581';
-import { PLACES } from '../maps/overworld.js?v=a8f9a6908581';
-import { abilityLabel } from '../ability-label.js?v=a8f9a6908581';
-import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=a8f9a6908581';
-import { HIRAMEKI, hiraRatio } from './hirameki.js?v=a8f9a6908581';
-import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=a8f9a6908581';
-import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=a8f9a6908581';
-import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=a8f9a6908581';
-import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=a8f9a6908581';
+import { POS } from '../maps/index.js?v=d0c8a3112ff6';
+import { PLACES } from '../maps/overworld.js?v=d0c8a3112ff6';
+import { abilityLabel } from '../ability-label.js?v=d0c8a3112ff6';
+import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js?v=d0c8a3112ff6';
+import { HIRAMEKI, hiraRatio } from './hirameki.js?v=d0c8a3112ff6';
+import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js?v=d0c8a3112ff6';
+import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js?v=d0c8a3112ff6';
+import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js?v=d0c8a3112ff6';
+import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js?v=d0c8a3112ff6';
 
-import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=a8f9a6908581';
+import { CH6_STEPS, applyCh6 } from './story-ch6.js?v=d0c8a3112ff6';
 
-import { CH7_STEPS, applyCh7 } from './story-c7.js?v=a8f9a6908581';
+import { CH7_STEPS, applyCh7 } from './story-c7.js?v=d0c8a3112ff6';
 
-import { CH8_STEPS, applyCh8 } from './story-c8.js?v=a8f9a6908581';
+import { CH8_STEPS, applyCh8 } from './story-c8.js?v=d0c8a3112ff6';
 
-import { CH9_STEPS, applyCh9 } from './story-c9.js?v=a8f9a6908581';
-import { wrapC9cdGrave } from './sidequests-c9cd.js?v=a8f9a6908581';
+import { CH9_STEPS, applyCh9 } from './story-c9.js?v=d0c8a3112ff6';
+import { wrapC9cdGrave } from './sidequests-c9cd.js?v=d0c8a3112ff6';
 
-import { CH10_STEPS, applyCh10 } from './story-c10.js?v=a8f9a6908581';
+import { CH10_STEPS, applyCh10 } from './story-c10.js?v=d0c8a3112ff6';
 
-import { CH11_STEPS, applyCh11 } from './story-c11.js?v=a8f9a6908581';
+import { CH11_STEPS, applyCh11 } from './story-c11.js?v=d0c8a3112ff6';
 
-import { CH12_STEPS, applyCh12 } from './story-c12.js?v=a8f9a6908581';
+import { CH12_STEPS, applyCh12 } from './story-c12.js?v=d0c8a3112ff6';
 
-import { CH13_STEPS, applyCh13 } from './story-c13.js?v=a8f9a6908581';
-import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=a8f9a6908581';
-import { SD_SCRIPTS } from './story-secret.js?v=a8f9a6908581';
-import { CASINO_SCRIPTS } from './story-casino.js?v=a8f9a6908581';
-import { innSteps } from './inn.js?v=a8f9a6908581';
-import { NIGHT_SCRIPTS } from './night.js?v=a8f9a6908581';
-import { skyScripts } from './sky.js?v=a8f9a6908581';
-import { FACILITY_SCRIPTS } from './facilities.js?v=a8f9a6908581';
-import { wagonEventSteps } from './wagon.js?v=a8f9a6908581';
-import { JOB_GREET } from './job-talk.js?v=a8f9a6908581';
-import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=a8f9a6908581';
-import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=a8f9a6908581';
+import { CH13_STEPS, applyCh13 } from './story-c13.js?v=d0c8a3112ff6';
+import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js?v=d0c8a3112ff6';
+import { SD_SCRIPTS } from './story-secret.js?v=d0c8a3112ff6';
+import { CASINO_SCRIPTS } from './story-casino.js?v=d0c8a3112ff6';
+import { innSteps } from './inn.js?v=d0c8a3112ff6';
+import { NIGHT_SCRIPTS } from './night.js?v=d0c8a3112ff6';
+import { skyScripts } from './sky.js?v=d0c8a3112ff6';
+import { FACILITY_SCRIPTS } from './facilities.js?v=d0c8a3112ff6';
+import { wagonEventSteps } from './wagon.js?v=d0c8a3112ff6';
+import { JOB_GREET } from './job-talk.js?v=d0c8a3112ff6';
+import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js?v=d0c8a3112ff6';
+import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js?v=d0c8a3112ff6';
 
-import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=a8f9a6908581';
+import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js?v=d0c8a3112ff6';
 
-import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=a8f9a6908581';
-import { TRIAL_SCRIPTS } from './story-trials.js?v=a8f9a6908581';
+import { MONARENA_A_SCRIPTS } from './story-monarena-a.js?v=d0c8a3112ff6';
+import { TRIAL_SCRIPTS } from './story-trials.js?v=d0c8a3112ff6';
 
-import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=a8f9a6908581';
+import { GACHA_R88_SCRIPTS } from '../world/gacha-r88.js?v=d0c8a3112ff6';
 
-import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=a8f9a6908581';
-import { applyTownHints } from './secret-hints.js?v=a8f9a6908581';
+import { RIVAL_SCRIPTS } from './story-rivals-r88.js?v=d0c8a3112ff6';
+import { applyTownHints } from './secret-hints.js?v=d0c8a3112ff6';
 
 const V = (x, y) => [PLACES.village.x + x + 0.5, PLACES.village.y + y + 0.5];
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);

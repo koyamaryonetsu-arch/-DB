@@ -13,11 +13,11 @@
 
 
 
-import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=a8f9a6908581';
-import { rewardSteps } from './sidequests-work2.js?v=a8f9a6908581';
+import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=d0c8a3112ff6';
+import { rewardSteps } from './sidequests-work2.js?v=d0c8a3112ff6';
 import {
 WQ8, WQ8_OPEN, KIDS_VOICES, KIDS_STEPS, GLOW_VOICES, GLOW_STEPS, ROAD_VOICES, ROAD_STEPS,
-} from '../maps/work-quests8.js?v=a8f9a6908581';
+} from '../maps/work-quests8.js?v=d0c8a3112ff6';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;

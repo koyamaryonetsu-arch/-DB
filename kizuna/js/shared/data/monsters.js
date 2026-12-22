@@ -11,88 +11,88 @@
 const ROCK_RESIST = { fire: 0.5, ice: 0.7, wind: 0.6, blast: 1.5, poison: 0, sleep: 0, confuse: 0.3, paralyze: 0.2 };
 const METAL_RESIST = { fire: 0, ice: 0, wind: 0, blast: 0, bolt: 0, light: 0, dark: 0, void: 0.5, sleep: 0, poison: 0, confuse: 0, blind: 0, silence: 0, paralyze: 0, debuff: 0 };
 
-import { MONSTERS_CH2 } from './monsters-ch2.js?v=a8f9a6908581';
-import { MONSTERS_TM } from './monsters-tm.js?v=a8f9a6908581';
-import { NIGHT_MONSTERS } from './night.js?v=a8f9a6908581';
-import { MONSTERS_RARE } from './monsters-rare.js?v=a8f9a6908581';
-import { MONSTERS_CH3 } from './monsters-ch3.js?v=a8f9a6908581';
-import { MONSTERS_CH4 } from './monsters-ch4.js?v=a8f9a6908581';
-import { MONSTERS_R23 } from './monsters-r23.js?v=a8f9a6908581';
+import { MONSTERS_CH2 } from './monsters-ch2.js?v=d0c8a3112ff6';
+import { MONSTERS_TM } from './monsters-tm.js?v=d0c8a3112ff6';
+import { NIGHT_MONSTERS } from './night.js?v=d0c8a3112ff6';
+import { MONSTERS_RARE } from './monsters-rare.js?v=d0c8a3112ff6';
+import { MONSTERS_CH3 } from './monsters-ch3.js?v=d0c8a3112ff6';
+import { MONSTERS_CH4 } from './monsters-ch4.js?v=d0c8a3112ff6';
+import { MONSTERS_R23 } from './monsters-r23.js?v=d0c8a3112ff6';
 
-import { MONSTERS_TEMPLE } from './monsters-temple.js?v=a8f9a6908581';
-import { MONSTERS_LAB } from './monsters-lab.js?v=a8f9a6908581';
+import { MONSTERS_TEMPLE } from './monsters-temple.js?v=d0c8a3112ff6';
+import { MONSTERS_LAB } from './monsters-lab.js?v=d0c8a3112ff6';
 
-import { addArenaHidden } from './monsters-arena.js?v=a8f9a6908581';
+import { addArenaHidden } from './monsters-arena.js?v=d0c8a3112ff6';
 
-import { addTrialHidden } from './monsters-trial.js?v=a8f9a6908581';
-import { addRivalHidden } from './rivals-r88.js?v=a8f9a6908581';
-import { MONSTERS_CH5 } from './monsters-ch5.js?v=a8f9a6908581';
-import { MONSTERS_KUMOI, addGaiaParts } from './monsters-kumoi.js?v=a8f9a6908581';
-import { MONSTERS_HOSHIYOMI } from './monsters-hoshiyomi.js?v=a8f9a6908581';
-import { MONSTERS_EARTH, addEarthHidden } from './monsters-earth.js?v=a8f9a6908581';
-import { MONSTERS_FINAL } from './monsters-final.js?v=a8f9a6908581';
-import { MONSTERS_PHANTOM, addPhantomHidden } from './monsters-phantom.js?v=a8f9a6908581';
-import { MONSTERS_PAST } from './monsters-past.js?v=a8f9a6908581';
-import { MONSTERS_ROAD } from './monsters-road.js?v=a8f9a6908581';
-import { MONSTERS_TOKEI } from './monsters-tokei.js?v=a8f9a6908581';
-import { MONSTERS_TOKEI6, addTokei6Hidden } from './monsters-tokei6.js?v=a8f9a6908581';
-import { MONSTERS_C7, addC7Hidden } from './monsters-c7.js?v=a8f9a6908581';
-import { MONSTERS_C7S } from './monsters-c7s.js?v=a8f9a6908581';
-import { MONSTERS_C7I, addC7iHidden } from './monsters-c7i.js?v=a8f9a6908581';
-import { MONSTERS_C8A, addC8aHidden } from './monsters-c8a.js?v=a8f9a6908581';
-import { MONSTERS_C8B } from './monsters-c8b.js?v=a8f9a6908581';
-import { MONSTERS_C8C, addC8cHidden } from './monsters-c8c.js?v=a8f9a6908581';
-import { MONSTERS_C8R, addC8rHidden } from './monsters-c8r.js?v=a8f9a6908581';
-import { MONSTERS_C9A, addC9aHidden } from './monsters-c9a.js?v=a8f9a6908581';
-import { MONSTERS_C9B, addC9bHidden } from './monsters-c9b.js?v=a8f9a6908581';
-import { MONSTERS_C9C } from './monsters-c9c.js?v=a8f9a6908581';
-import { MONSTERS_C9D } from './monsters-c9d.js?v=a8f9a6908581';
-import { MONSTERS_C10A } from './monsters-c10a.js?v=a8f9a6908581';
+import { addTrialHidden } from './monsters-trial.js?v=d0c8a3112ff6';
+import { addRivalHidden } from './rivals-r88.js?v=d0c8a3112ff6';
+import { MONSTERS_CH5 } from './monsters-ch5.js?v=d0c8a3112ff6';
+import { MONSTERS_KUMOI, addGaiaParts } from './monsters-kumoi.js?v=d0c8a3112ff6';
+import { MONSTERS_HOSHIYOMI } from './monsters-hoshiyomi.js?v=d0c8a3112ff6';
+import { MONSTERS_EARTH, addEarthHidden } from './monsters-earth.js?v=d0c8a3112ff6';
+import { MONSTERS_FINAL } from './monsters-final.js?v=d0c8a3112ff6';
+import { MONSTERS_PHANTOM, addPhantomHidden } from './monsters-phantom.js?v=d0c8a3112ff6';
+import { MONSTERS_PAST } from './monsters-past.js?v=d0c8a3112ff6';
+import { MONSTERS_ROAD } from './monsters-road.js?v=d0c8a3112ff6';
+import { MONSTERS_TOKEI } from './monsters-tokei.js?v=d0c8a3112ff6';
+import { MONSTERS_TOKEI6, addTokei6Hidden } from './monsters-tokei6.js?v=d0c8a3112ff6';
+import { MONSTERS_C7, addC7Hidden } from './monsters-c7.js?v=d0c8a3112ff6';
+import { MONSTERS_C7S } from './monsters-c7s.js?v=d0c8a3112ff6';
+import { MONSTERS_C7I, addC7iHidden } from './monsters-c7i.js?v=d0c8a3112ff6';
+import { MONSTERS_C8A, addC8aHidden } from './monsters-c8a.js?v=d0c8a3112ff6';
+import { MONSTERS_C8B } from './monsters-c8b.js?v=d0c8a3112ff6';
+import { MONSTERS_C8C, addC8cHidden } from './monsters-c8c.js?v=d0c8a3112ff6';
+import { MONSTERS_C8R, addC8rHidden } from './monsters-c8r.js?v=d0c8a3112ff6';
+import { MONSTERS_C9A, addC9aHidden } from './monsters-c9a.js?v=d0c8a3112ff6';
+import { MONSTERS_C9B, addC9bHidden } from './monsters-c9b.js?v=d0c8a3112ff6';
+import { MONSTERS_C9C } from './monsters-c9c.js?v=d0c8a3112ff6';
+import { MONSTERS_C9D } from './monsters-c9d.js?v=d0c8a3112ff6';
+import { MONSTERS_C10A } from './monsters-c10a.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C10B } from './monsters-c10b.js?v=a8f9a6908581';
+import { MONSTERS_C10B } from './monsters-c10b.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C10C } from './monsters-c10c.js?v=a8f9a6908581';
+import { MONSTERS_C10C } from './monsters-c10c.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C10D } from './monsters-c10d.js?v=a8f9a6908581';
+import { MONSTERS_C10D } from './monsters-c10d.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C11A } from './monsters-c11a.js?v=a8f9a6908581';
+import { MONSTERS_C11A } from './monsters-c11a.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C11B } from './monsters-c11b.js?v=a8f9a6908581';
+import { MONSTERS_C11B } from './monsters-c11b.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C11C } from './monsters-c11c.js?v=a8f9a6908581';
+import { MONSTERS_C11C } from './monsters-c11c.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C11D } from './monsters-c11d.js?v=a8f9a6908581';
+import { MONSTERS_C11D } from './monsters-c11d.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C12A } from './monsters-c12a.js?v=a8f9a6908581';
+import { MONSTERS_C12A } from './monsters-c12a.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C12B, addC12bHidden } from './monsters-c12b.js?v=a8f9a6908581';
+import { MONSTERS_C12B, addC12bHidden } from './monsters-c12b.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C12C, addC12cHidden } from './monsters-c12c.js?v=a8f9a6908581';
+import { MONSTERS_C12C, addC12cHidden } from './monsters-c12c.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C12D, addC12dHidden } from './monsters-c12d.js?v=a8f9a6908581';
+import { MONSTERS_C12D, addC12dHidden } from './monsters-c12d.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C13A, addC13aHidden } from './monsters-c13a.js?v=a8f9a6908581';
+import { MONSTERS_C13A, addC13aHidden } from './monsters-c13a.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C13B, addC13bHidden } from './monsters-c13b.js?v=a8f9a6908581';
+import { MONSTERS_C13B, addC13bHidden } from './monsters-c13b.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C13C, addC13cHidden } from './monsters-c13c.js?v=a8f9a6908581';
+import { MONSTERS_C13C, addC13cHidden } from './monsters-c13c.js?v=d0c8a3112ff6';
 
-import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js?v=a8f9a6908581';
+import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js?v=d0c8a3112ff6';
 
-import { addQvHidden } from './qv-monsters.js?v=a8f9a6908581';
+import { addQvHidden } from './qv-monsters.js?v=d0c8a3112ff6';
 
-import { addJqHidden } from './jq-monsters.js?v=a8f9a6908581';
-import { MONSTERS_BOSS } from './monsters-boss.js?v=a8f9a6908581';
+import { addJqHidden } from './jq-monsters.js?v=d0c8a3112ff6';
+import { MONSTERS_BOSS } from './monsters-boss.js?v=d0c8a3112ff6';
 
-import { MONSTERS_POKEMON } from './monsters-pokemon.js?v=a8f9a6908581';
+import { MONSTERS_POKEMON } from './monsters-pokemon.js?v=d0c8a3112ff6';
 
-import { MONSTERS_DQM } from './monsters-dqm.js?v=a8f9a6908581';
+import { MONSTERS_DQM } from './monsters-dqm.js?v=d0c8a3112ff6';
 
-import { MONSTERS_PRIZE } from './monsters-prize.js?v=a8f9a6908581';
+import { MONSTERS_PRIZE } from './monsters-prize.js?v=d0c8a3112ff6';
 
-import { applyWater } from './water.js?v=a8f9a6908581';
+import { applyWater } from './water.js?v=d0c8a3112ff6';
 
-import { applyBossR110Monsters } from './boss-r110.js?v=a8f9a6908581';
+import { applyBossR110Monsters } from './boss-r110.js?v=d0c8a3112ff6';
 
 export const MONSTERS = {
 pururin: {

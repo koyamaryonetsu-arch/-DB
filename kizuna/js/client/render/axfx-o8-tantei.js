@@ -1,7 +1,7 @@
 
 
 
-import { prop, text, hands, above, sky, per, partyTop, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=a8f9a6908581';
+import { prop, text, hands, above, sky, per, partyTop, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=d0c8a3112ff6';
 
 const GOLD = '#ffd23a', NAVY = '#1a3a8a', BLUE = '#3a7ae0', SKY = '#9ad8ff', W = '#ffffff', RED = '#ff4a5a';
 

@@ -1,11 +1,11 @@
 
 
-import { Painter, scale2x, rimShade, outline2, flipCanvas } from './pixel.js?v=a8f9a6908581';
-import { MAPS, tileAt, onWater } from '../../shared/maps/index.js?v=a8f9a6908581';
-import { PLACES } from '../../shared/maps/overworld.js?v=a8f9a6908581';
-import { SEA_PLACES } from '../../shared/maps/ch2.js?v=a8f9a6908581';
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { wagonMapOk } from '../../shared/data/wagon.js?v=a8f9a6908581';
+import { Painter, scale2x, rimShade, outline2, flipCanvas } from './pixel.js?v=d0c8a3112ff6';
+import { MAPS, tileAt, onWater } from '../../shared/maps/index.js?v=d0c8a3112ff6';
+import { PLACES } from '../../shared/maps/overworld.js?v=d0c8a3112ff6';
+import { SEA_PLACES } from '../../shared/maps/ch2.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { wagonMapOk } from '../../shared/data/wagon.js?v=d0c8a3112ff6';
 
 const OUT = '#1b1330';
 const C = {

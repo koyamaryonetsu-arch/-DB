@@ -1,24 +1,24 @@
 
-import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=a8f9a6908581';
-import { abilityTypeText } from '../../shared/data/abilities.js?v=a8f9a6908581';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=a8f9a6908581';
-import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js?v=a8f9a6908581';
-import { jobLabel } from '../../shared/job-label.js?v=a8f9a6908581';
-import { MONSTERS } from '../../shared/data/monsters.js?v=a8f9a6908581';
-import { MONSTER_FRIENDS } from '../../shared/data/companions.js?v=a8f9a6908581';
-import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js?v=a8f9a6908581';
-import { attackReach } from '../../shared/battle.js?v=a8f9a6908581';
-import { maxPlus } from '../../shared/data/forge.js?v=a8f9a6908581';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=a8f9a6908581';
-import { perkText } from '../../shared/data/items-r31.js?v=a8f9a6908581';
-import { BUFF_MARKS } from '../../shared/buff-acts.js?v=a8f9a6908581';
-import { starsOf, isShopItem, rareWhereText, traitText } from '../../shared/data/rare-loot.js?v=a8f9a6908581';
+import { ITEMS, SLOT_NAMES, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=d0c8a3112ff6';
+import { abilityTypeText } from '../../shared/data/abilities.js?v=d0c8a3112ff6';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=d0c8a3112ff6';
+import { JOBS, ALL_JOBS } from '../../shared/data/jobs.js?v=d0c8a3112ff6';
+import { jobLabel } from '../../shared/job-label.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../../shared/data/monsters.js?v=d0c8a3112ff6';
+import { MONSTER_FRIENDS } from '../../shared/data/companions.js?v=d0c8a3112ff6';
+import { computeStats, canEquip, canEquipChar, canEquipMonster, monsterGear, mpCost, comboJobNames, comboAllowed, jobPower } from '../../shared/stats.js?v=d0c8a3112ff6';
+import { attackReach } from '../../shared/battle.js?v=d0c8a3112ff6';
+import { maxPlus } from '../../shared/data/forge.js?v=d0c8a3112ff6';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=d0c8a3112ff6';
+import { perkText } from '../../shared/data/items-r31.js?v=d0c8a3112ff6';
+import { BUFF_MARKS } from '../../shared/buff-acts.js?v=d0c8a3112ff6';
+import { starsOf, isShopItem, rareWhereText, traitText } from '../../shared/data/rare-loot.js?v=d0c8a3112ff6';
 
-import { GEAR_STAT_LABELS, gearOwn, gearBaseId } from '../../shared/gear-base.js?v=a8f9a6908581';
+import { GEAR_STAT_LABELS, gearOwn, gearBaseId } from '../../shared/gear-base.js?v=d0c8a3112ff6';
 
-import { r88DetailLines, r88ReachText, r88Parts } from '../../shared/gear-r88-view.js?v=a8f9a6908581';
+import { r88DetailLines, r88ReachText, r88Parts } from '../../shared/gear-r88-view.js?v=d0c8a3112ff6';
 
-import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=a8f9a6908581';
+import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=d0c8a3112ff6';
 
 const TARGET_NAMES = { enemy: '敵1体', group: '敵1グループ', enemies: '敵全体', ally: '味方1人', allies: '味方全員', self: '自分', deadAlly: '死んだ味方', deadAllies: '死んだ味方全員' };
 

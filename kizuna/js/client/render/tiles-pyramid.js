@@ -4,10 +4,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=a8f9a6908581';
-import { PYRAMID } from '../../shared/maps/south.js?v=a8f9a6908581';
-import { prand } from './pixel.js?v=a8f9a6908581';
-import { desertBase } from './tiles-ch4.js?v=a8f9a6908581';
+import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
+import { PYRAMID } from '../../shared/maps/south.js?v=d0c8a3112ff6';
+import { prand } from './pixel.js?v=d0c8a3112ff6';
+import { desertBase } from './tiles-ch4.js?v=d0c8a3112ff6';
 
 const TAU = Math.PI * 2;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);

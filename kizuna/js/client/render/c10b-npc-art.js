@@ -5,7 +5,7 @@
 
 
 
-import { Painter } from './pixel.js?v=a8f9a6908581';
+import { Painter } from './pixel.js?v=d0c8a3112ff6';
 
 function paintGecko(dir, f) {
 const p = new Painter(20, 24);

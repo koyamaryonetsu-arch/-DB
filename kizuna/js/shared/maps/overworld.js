@@ -1,9 +1,9 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=a8f9a6908581';
-import { fbm, hash2, makeRng } from '../rng.js?v=a8f9a6908581';
-import { VILLAGE_ROWS, TOWN_ROWS, SHRINE_ROWS } from './stamps.js?v=a8f9a6908581';
+import { T, parseRows } from '../tiles.js?v=d0c8a3112ff6';
+import { fbm, hash2, makeRng } from '../rng.js?v=d0c8a3112ff6';
+import { VILLAGE_ROWS, TOWN_ROWS, SHRINE_ROWS } from './stamps.js?v=d0c8a3112ff6';
 
 export const OW_W = 168;
 export const OW_H = 128;

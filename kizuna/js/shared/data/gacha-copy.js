@@ -9,8 +9,8 @@
 
 
 
-import { ITEMS, EQUIP_RANKS } from './items.js?v=a8f9a6908581';
-import { storyShopRank, equipRankOfShop } from './shop-rank.js?v=a8f9a6908581';
+import { ITEMS, EQUIP_RANKS } from './items.js?v=d0c8a3112ff6';
+import { storyShopRank, equipRankOfShop } from './shop-rank.js?v=d0c8a3112ff6';
 
 
 export const COPY_RANKS = [2, 4, 6, 8, 10];

@@ -5,9 +5,9 @@
 
 
 
-import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js?v=a8f9a6908581';
+import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js?v=d0c8a3112ff6';
 
-import { drawDragonCrest, drawRotoCrest, crestSimple } from './crest-shapes.js?v=a8f9a6908581';
+import { drawDragonCrest, drawRotoCrest, crestSimple } from './crest-shapes.js?v=d0c8a3112ff6';
 
 const TAU = Math.PI * 2;
 

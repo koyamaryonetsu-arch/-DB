@@ -11,25 +11,25 @@
 
 
 
-import { sourcesFlow } from './sources.js?v=a8f9a6908581';
-import { salvageOf } from '../../shared/data/salvage.js?v=a8f9a6908581';
-import { el, esc, toast } from './dom.js?v=a8f9a6908581';
-import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=a8f9a6908581';
-import { request } from './shop.js?v=a8f9a6908581';
-import { rankText } from './info.js?v=a8f9a6908581';
-import { rareNameHtml } from './rarity.js?v=a8f9a6908581';
-import { ITEMS } from '../../shared/data/items.js?v=a8f9a6908581';
-import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=a8f9a6908581';
-import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=a8f9a6908581';
+import { sourcesFlow } from './sources.js?v=d0c8a3112ff6';
+import { salvageOf } from '../../shared/data/salvage.js?v=d0c8a3112ff6';
+import { el, esc, toast } from './dom.js?v=d0c8a3112ff6';
+import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js?v=d0c8a3112ff6';
+import { request } from './shop.js?v=d0c8a3112ff6';
+import { rankText } from './info.js?v=d0c8a3112ff6';
+import { rareNameHtml } from './rarity.js?v=d0c8a3112ff6';
+import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
+import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js?v=d0c8a3112ff6';
+import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js?v=d0c8a3112ff6';
 
-import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=a8f9a6908581';
-import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=a8f9a6908581';
-import { setForgeViewer } from '../../shared/data/forge.js?v=a8f9a6908581';
+import { rebirthNeedLack, rebirthNeedText } from '../../shared/gear-r88.js?v=d0c8a3112ff6';
+import { REBIRTH_START } from '../../shared/data/items-alchemy.js?v=d0c8a3112ff6';
+import { setForgeViewer } from '../../shared/data/forge.js?v=d0c8a3112ff6';
 
-import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=a8f9a6908581';
-import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=a8f9a6908581';
-import { computeStats, itemCount } from '../../shared/stats.js?v=a8f9a6908581';
-import { boardIconURL } from '../render/boards.js?v=a8f9a6908581';
+import { GEAR_FX, fxText, fxListOf, baseOf } from '../../shared/data/gear-fx.js?v=d0c8a3112ff6';
+import { FX_SLOT_PLUS, FX_SLOT_HELP, fxSlotCount, fxSlotsOpen, fxNextSlotPlus, fxMatsFor, fxSlotCost, fxSlotBlock, fxSlotV, fxPart } from '../../shared/data/forge-fx.js?v=d0c8a3112ff6';
+import { computeStats, itemCount } from '../../shared/stats.js?v=d0c8a3112ff6';
+import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
 
 const BONUS_NAMES = { str: '力', def: '身の守り', agi: '素早さ', mag: '攻撃魔力', heal: '回復魔力', hp: '最大HP', mp: '最大MP' };
 

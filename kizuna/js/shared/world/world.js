@@ -2,108 +2,108 @@
 
 
 
-import { vehicleSnap } from './vehicles.js?v=a8f9a6908581';
-import { makeRng } from '../rng.js?v=a8f9a6908581';
+import { vehicleSnap } from './vehicles.js?v=d0c8a3112ff6';
+import { makeRng } from '../rng.js?v=d0c8a3112ff6';
 
-import { colorMon } from '../data/variants.js?v=a8f9a6908581';
-import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js?v=a8f9a6908581';
-import { PLACES } from '../maps/overworld.js?v=a8f9a6908581';
-import { startNews } from '../data/news.js?v=a8f9a6908581';
-import { noteWake, wakeSpot } from './wake.js?v=a8f9a6908581';
-import { pastPlaceAt } from '../data/past-places.js?v=a8f9a6908581';
-import { T, TILE_INFO } from '../tiles.js?v=a8f9a6908581';
-import { ITEMS } from '../data/items.js?v=a8f9a6908581';
-import { JOBS } from '../data/jobs.js?v=a8f9a6908581';
-import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js?v=a8f9a6908581';
-import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js?v=a8f9a6908581';
+import { colorMon } from '../data/variants.js?v=d0c8a3112ff6';
+import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js?v=d0c8a3112ff6';
+import { PLACES } from '../maps/overworld.js?v=d0c8a3112ff6';
+import { startNews } from '../data/news.js?v=d0c8a3112ff6';
+import { noteWake, wakeSpot } from './wake.js?v=d0c8a3112ff6';
+import { pastPlaceAt } from '../data/past-places.js?v=d0c8a3112ff6';
+import { T, TILE_INFO } from '../tiles.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
+import { JOBS } from '../data/jobs.js?v=d0c8a3112ff6';
+import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob } from '../stats.js?v=d0c8a3112ff6';
+import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js?v=d0c8a3112ff6';
 
-import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js?v=a8f9a6908581';
-import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js?v=a8f9a6908581';
-import { chestVanishes } from '../data/fieldchests.js?v=a8f9a6908581';
-import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js?v=a8f9a6908581';
+import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js?v=d0c8a3112ff6';
+import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js?v=d0c8a3112ff6';
+import { chestVanishes } from '../data/fieldchests.js?v=d0c8a3112ff6';
+import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js?v=d0c8a3112ff6';
 
-import { JOIN_COOLDOWN_MS } from '../join-rule.js?v=a8f9a6908581';
-import { runScript, runSteps } from './scripts.js?v=a8f9a6908581';
+import { JOIN_COOLDOWN_MS } from '../join-rule.js?v=d0c8a3112ff6';
+import { runScript, runSteps } from './scripts.js?v=d0c8a3112ff6';
 
-import { checkEvolve } from './scripts.js?v=a8f9a6908581';
-import { serviceAction, menuAction } from './services.js?v=a8f9a6908581';
-import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js?v=a8f9a6908581';
-import { rosterIsFull, befriendFullSteps } from './farewell.js?v=a8f9a6908581';
-import { hasWagon, dropGoneFamily } from '../data/wagon.js?v=a8f9a6908581';
-import { takeTavernNews, checkBefriendWait } from './recruit-share.js?v=a8f9a6908581';
+import { checkEvolve } from './scripts.js?v=d0c8a3112ff6';
+import { serviceAction, menuAction } from './services.js?v=d0c8a3112ff6';
+import { newParty, partyOf, partyState, syncParty, ensureCompanions, companionWait, PARTY_MAX, befriendLevel, rosterFull, nameOfKey, dropMissingFam, companionOf } from './party.js?v=d0c8a3112ff6';
+import { rosterIsFull, befriendFullSteps } from './farewell.js?v=d0c8a3112ff6';
+import { hasWagon, dropGoneFamily } from '../data/wagon.js?v=d0c8a3112ff6';
+import { takeTavernNews, checkBefriendWait } from './recruit-share.js?v=d0c8a3112ff6';
 
-import { boardPost, boardMessage } from './family-board.js?v=a8f9a6908581';
-import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
-import { jobLabel } from '../job-label.js?v=a8f9a6908581';
+import { boardPost, boardMessage } from './family-board.js?v=d0c8a3112ff6';
+import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
+import { jobLabel } from '../job-label.js?v=d0c8a3112ff6';
 
-import { job5ChestItem } from '../job5-loot.js?v=a8f9a6908581';
-import { CH1_CLEAR_OBJECTIVE } from '../data/story.js?v=a8f9a6908581';
-import { upgradeSave, repairChar } from './save.js?v=a8f9a6908581';
-import { exportCode, parseCode, importChar } from './transfer.js?v=a8f9a6908581';
-import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js?v=a8f9a6908581';
-import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js?v=a8f9a6908581';
-import { isNightFor, timeFlag, fracFor } from './clock.js?v=a8f9a6908581';
-import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js?v=a8f9a6908581';
-import { walkSteps } from './perks.js?v=a8f9a6908581';
-import { warpLanding, guardStair, stairGuarded } from './stairs.js?v=a8f9a6908581';
+import { job5ChestItem } from '../job5-loot.js?v=d0c8a3112ff6';
+import { CH1_CLEAR_OBJECTIVE } from '../data/story.js?v=d0c8a3112ff6';
+import { upgradeSave, repairChar } from './save.js?v=d0c8a3112ff6';
+import { exportCode, parseCode, importChar } from './transfer.js?v=d0c8a3112ff6';
+import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js?v=d0c8a3112ff6';
+import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js?v=d0c8a3112ff6';
+import { isNightFor, timeFlag, fracFor } from './clock.js?v=d0c8a3112ff6';
+import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js?v=d0c8a3112ff6';
+import { walkSteps } from './perks.js?v=d0c8a3112ff6';
+import { warpLanding, guardStair, stairGuarded } from './stairs.js?v=d0c8a3112ff6';
 
-import { eggSteps, eggChestSteps, eggMenu } from './eggs.js?v=a8f9a6908581';
-import { shelfHint } from '../data/secret-hints.js?v=a8f9a6908581';
-import { migrateSky } from '../data/sky.js?v=a8f9a6908581';
-import { migrateCh4 } from '../data/story-ch4.js?v=a8f9a6908581';
-import { migrateCmdOffAll } from '../cmd-off.js?v=a8f9a6908581';
+import { eggSteps, eggChestSteps, eggMenu } from './eggs.js?v=d0c8a3112ff6';
+import { shelfHint } from '../data/secret-hints.js?v=d0c8a3112ff6';
+import { migrateSky } from '../data/sky.js?v=d0c8a3112ff6';
+import { migrateCh4 } from '../data/story-ch4.js?v=d0c8a3112ff6';
+import { migrateCmdOffAll } from '../cmd-off.js?v=d0c8a3112ff6';
 
-import { migrateTacticsAll } from '../ai.js?v=a8f9a6908581';
-import { repairObjective } from '../data/progress.js?v=a8f9a6908581';
-import { wagonLook } from './wagon.js?v=a8f9a6908581';
-import { medalSearchSteps, medalChestSteps } from './casino.js?v=a8f9a6908581';
-import { ensureTmClears } from '../data/casino-tier.js?v=a8f9a6908581';
-import { stepHazard } from './hazards.js?v=a8f9a6908581';
-import { stepTremor } from './tremor.js?v=a8f9a6908581';
-import { stepSand } from './time-glass.js?v=a8f9a6908581';
-import { stepStars } from './star-sight.js?v=a8f9a6908581';
-import { stepTokei } from './tokei.js?v=a8f9a6908581';
-import { noteDungeonEntry } from './escape.js?v=a8f9a6908581';
-import { notePyramidMove } from './pyramid.js?v=a8f9a6908581';
-import { noteSecretMove, fixSecretPos, secretRespawn, pruneSecretStates } from './secret.js?v=a8f9a6908581';
+import { migrateTacticsAll } from '../ai.js?v=d0c8a3112ff6';
+import { repairObjective } from '../data/progress.js?v=d0c8a3112ff6';
+import { wagonLook } from './wagon.js?v=d0c8a3112ff6';
+import { medalSearchSteps, medalChestSteps } from './casino.js?v=d0c8a3112ff6';
+import { ensureTmClears } from '../data/casino-tier.js?v=d0c8a3112ff6';
+import { stepHazard } from './hazards.js?v=d0c8a3112ff6';
+import { stepTremor } from './tremor.js?v=d0c8a3112ff6';
+import { stepSand } from './time-glass.js?v=d0c8a3112ff6';
+import { stepStars } from './star-sight.js?v=d0c8a3112ff6';
+import { stepTokei } from './tokei.js?v=d0c8a3112ff6';
+import { noteDungeonEntry } from './escape.js?v=d0c8a3112ff6';
+import { notePyramidMove } from './pyramid.js?v=d0c8a3112ff6';
+import { noteSecretMove, fixSecretPos, secretRespawn, pruneSecretStates } from './secret.js?v=d0c8a3112ff6';
 
-import './arena.js?v=a8f9a6908581';
+import './arena.js?v=d0c8a3112ff6';
 
-import './job-trials.js?v=a8f9a6908581';
+import './job-trials.js?v=d0c8a3112ff6';
 
-import { rivalHallEnter } from './rivals-r88.js?v=a8f9a6908581';
-import { shownEquipKey } from '../look-equip.js?v=a8f9a6908581';
+import { rivalHallEnter } from './rivals-r88.js?v=d0c8a3112ff6';
+import { shownEquipKey } from '../look-equip.js?v=d0c8a3112ff6';
 
-import { tickMonLive } from './monarena-live.js?v=a8f9a6908581';
+import { tickMonLive } from './monarena-live.js?v=d0c8a3112ff6';
 
-import { missionMessage, missionChest, missionFloor, chatName } from './missions.js?v=a8f9a6908581';
+import { missionMessage, missionChest, missionFloor, chatName } from './missions.js?v=d0c8a3112ff6';
 
-import { stepC8r } from './c8r-steps.js?v=a8f9a6908581';
+import { stepC8r } from './c8r-steps.js?v=d0c8a3112ff6';
 
-import { stepC9a, c9aSnap, spicaFollows, spicaLook } from './c9a-steps.js?v=a8f9a6908581';
+import { stepC9a, c9aSnap, spicaFollows, spicaLook } from './c9a-steps.js?v=d0c8a3112ff6';
 
-import './c9b-steps.js?v=a8f9a6908581';
+import './c9b-steps.js?v=d0c8a3112ff6';
 
-import { stepC9c, noteC9cMove, c9cOnPlay, c9cChestSteps, c9cFlipSnap } from './c9c-steps.js?v=a8f9a6908581';
+import { stepC9c, noteC9cMove, c9cOnPlay, c9cChestSteps, c9cFlipSnap } from './c9c-steps.js?v=d0c8a3112ff6';
 
-import { c9dSnap, spicaWalks9d } from './c9d-steps.js?v=a8f9a6908581';
+import { c9dSnap, spicaWalks9d } from './c9d-steps.js?v=d0c8a3112ff6';
 
-import { tickC10a, noteC10aMove, c10aSnap, c10aHold } from './c10a-steps.js?v=a8f9a6908581';
+import { tickC10a, noteC10aMove, c10aSnap, c10aHold } from './c10a-steps.js?v=d0c8a3112ff6';
 
-import { c10bFlag, stepC10b, noteC10bMove, c10bOnPlay, tickC10b, c10bSnap, C10B_API } from './c10b-steps.js?v=a8f9a6908581';
+import { c10bFlag, stepC10b, noteC10bMove, c10bOnPlay, tickC10b, c10bSnap, C10B_API } from './c10b-steps.js?v=d0c8a3112ff6';
 
-import { c10cFlag, stepC10c, c10cOnPlay, tickC10c, c10cSnap, C10C_API } from './c10c-steps.js?v=a8f9a6908581';
+import { c10cFlag, stepC10c, c10cOnPlay, tickC10c, c10cSnap, C10C_API } from './c10c-steps.js?v=d0c8a3112ff6';
 
-import { c10dRespawn, c10dOnPlay, C10D_API } from './c10d-steps.js?v=a8f9a6908581';
+import { c10dRespawn, c10dOnPlay, C10D_API } from './c10d-steps.js?v=d0c8a3112ff6';
 
-import { c11aInteract, stepC11a, tickC11a, c11aOnPlay, c11aSnap, C11A_API } from './c11a-steps.js?v=a8f9a6908581';
+import { c11aInteract, stepC11a, tickC11a, c11aOnPlay, c11aSnap, C11A_API } from './c11a-steps.js?v=d0c8a3112ff6';
 
-import { c11bInteract, stepC11b, c11bOnPlay, c11bSnap } from './c11b-steps.js?v=a8f9a6908581';
+import { c11bInteract, stepC11b, c11bOnPlay, c11bSnap } from './c11b-steps.js?v=d0c8a3112ff6';
 
-import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cAlgolFollows } from './c11c-steps.js?v=a8f9a6908581';
+import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cAlgolFollows } from './c11c-steps.js?v=d0c8a3112ff6';
 
-import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js?v=a8f9a6908581';
-import { bossHintCheck } from './boss-hints.js?v=a8f9a6908581';
+import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js?v=d0c8a3112ff6';
+import { bossHintCheck } from './boss-hints.js?v=d0c8a3112ff6';
 
 export const PROTOCOL_VERSION = 1;
 const SPARKLE_RESPAWN_MS = 20 * 60 * 1000;
@@ -224,7 +224,7 @@ const p = partyOf(this, s);
 this.send(s, {
 t: 'enter', sid: s.id, char: s.char, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
 party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(),
-players: this.playerList(s), resumed: true, rescued: true, fly: !!s.flying,
+players: this.playerList(s), resumed: true, rescued: true, inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
 });
 const ctx = s.battleId && this.battles.get(s.battleId);
 if (ctx && !ctx.battle.over) {
@@ -284,7 +284,7 @@ const p = partyOf(this, t);
 this.send(t, {
 t: 'enter', sid: t.id, char: t.char, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
 party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(),
-players: this.playerList(t), resumed: true, fly: !!t.flying,
+players: this.playerList(t), resumed: true, inScript: !!(t.runId && this.runs.get(t.runId)), fly: !!t.flying,
 });
 if (ctx && !ctx.battle.over) {
 

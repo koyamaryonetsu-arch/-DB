@@ -5,10 +5,10 @@
 
 
 
-import { C11C } from '../shared/maps/c11c-flags.js?v=a8f9a6908581';
-import { C11C_RANGE } from '../shared/maps/c11c-rows.js?v=a8f9a6908581';
-import { c11cMapFlag, cardFrozen11c } from '../shared/maps/c11c.js?v=a8f9a6908581';
-import { TS } from './render/tiles.js?v=a8f9a6908581';
+import { C11C } from '../shared/maps/c11c-flags.js?v=d0c8a3112ff6';
+import { C11C_RANGE } from '../shared/maps/c11c-rows.js?v=d0c8a3112ff6';
+import { c11cMapFlag, cardFrozen11c } from '../shared/maps/c11c.js?v=d0c8a3112ff6';
+import { TS } from './render/tiles.js?v=d0c8a3112ff6';
 
 const PED_COLOR = { a: [90, 138, 255], b: [90, 216, 112], c: [255, 106, 106], d: [255, 216, 74] };
 const rgba = ([r, g, b], a) => `rgba(${r}, ${g}, ${b}, ${a})`;

@@ -14,16 +14,16 @@
 
 
 
-import { ITEMS, sellPrice } from './items.js?v=a8f9a6908581';
-import { UPGRADE_TYPES, upgradeId, upgradeLimit, addUpgradeItems, CAP_UP_MAX, LB_MAX, lbId } from './items-forge.js?v=a8f9a6908581';
-import { isShopGear } from './items-rare.js?v=a8f9a6908581';
-import { CH3_RECIPES } from './items-ch3.js?v=a8f9a6908581';
-import { REBIRTH } from './items-alchemy.js?v=a8f9a6908581';
-import { capUp } from './alchemy.js?v=a8f9a6908581';
+import { ITEMS, sellPrice } from './items.js?v=d0c8a3112ff6';
+import { UPGRADE_TYPES, upgradeId, upgradeLimit, addUpgradeItems, CAP_UP_MAX, LB_MAX, lbId } from './items-forge.js?v=d0c8a3112ff6';
+import { isShopGear } from './items-rare.js?v=d0c8a3112ff6';
+import { CH3_RECIPES } from './items-ch3.js?v=d0c8a3112ff6';
+import { REBIRTH } from './items-alchemy.js?v=d0c8a3112ff6';
+import { capUp } from './alchemy.js?v=d0c8a3112ff6';
 
-import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js?v=a8f9a6908581';
+import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js?v=d0c8a3112ff6';
 
-import { movedForgeRecipes } from './alchemy-move.js?v=a8f9a6908581';
+import { movedForgeRecipes } from './alchemy-move.js?v=d0c8a3112ff6';
 
 
 addUpgradeItems(ITEMS);

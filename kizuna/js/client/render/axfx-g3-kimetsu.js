@@ -2,7 +2,7 @@
 
 
 
-import { G3_STYLE as ST, ribbon, dragon, line, sun, wheel, bg, prop, text, rain, embers, arcPts, spiralPts, per, hitBurst, blast, splashN, glitter } from './axfx-g3-kit.js?v=a8f9a6908581';
+import { G3_STYLE as ST, ribbon, dragon, line, sun, wheel, bg, prop, text, rain, embers, arcPts, spiralPts, per, hitBurst, blast, splashN, glitter } from './axfx-g3-kit.js?v=d0c8a3112ff6';
 
 const WATER = ['#ffffff', '#8fd8ff', '#2f6fe8'];
 const FIRE = ['#fff2a0', '#ffb040', '#ff6a1a', '#ff3a14'];
