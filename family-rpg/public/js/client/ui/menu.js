@@ -63,6 +63,7 @@ import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
 import { partyRows } from './hud.js';
 import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
+import { jqSubQuests } from '../../shared/data/job-quests.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
 import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js';
 import { memberTalk, talkFor } from '../../shared/data/party-talk.js';
@@ -206,6 +207,20 @@ export function barPct(v, max) {
 
 // ずかんの ならび（shared/data/companions.js の bestiaryOrder）
 const zukanOrder = () => bestiaryOrder(MONSTERS);
+
+// 受けて いる クエスト（名前・次に する こと・行き先）。なければ null
+export function questNow(list, leaderName = null) {
+  if (!list.length) return null;
+  const box = el('div', { class: 'quest-now' }, el('h3', { text: leaderName ? `${leaderName}の受けているクエスト` : '受けているクエスト' }));
+  for (const q of list) {
+    const where = whereName({ npc: q.ready ? q.who : q.find || q.who });
+    box.append(el('div', { class: 'qn' },
+      el('div', { class: 'qn-name' }, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name),
+      el('div', { class: 'qn-next', text: `次：${q.text}` }),
+      ...(where ? [el('div', { class: 'small muted', text: `行き先：${where}（地図の${q.ready ? '緑' : '水色'}のしるし）` })] : [])));
+  }
+  return box;
+}
 
 export class FieldMenu {
   constructor(game) {
@@ -2482,6 +2497,9 @@ export class FieldMenu {
     const c = this.game.me;
     const box = el('div');
     const leader = this.game.visitingLeader?.();
+    // 第135回 F3: 受けて いる クエストと 次の 行き先（いちばん 上の 一まとまり。手伝って いる 時は リーダーの 職業クエスト）
+    const doing = questNow(leader ? jqSubQuests({}, (k) => !!this.game.worldFlagSet?.has(k)) : subQuests(c).filter((q) => !q.qv && !QV_PREP_NAMES.has(q.name)), leader?.name);
+    if (doing) box.append(doing);
     if (leader) {
       box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: this.game.party.objective || '（特になし）' }));
       box.append(el('div', { class: 'detail', text: `${leader.name}の冒険を手伝っているあいだは、自分のストーリーは進みません。\nレベル・お金・道具はそのままもらえるよ。パーティーをぬけると、自分の冒険の場所にもどります。` }));

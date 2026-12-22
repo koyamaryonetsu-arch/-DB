@@ -2085,7 +2085,13 @@ body.big-choice #ui .dialog { visibility: hidden; }
 }
 .choice.has-info .q { grid-area: q; font-size: var(--fs); color: var(--accent); margin-bottom: 0.4em; }
 .choice.has-info .menu { grid-area: m; max-height: none; min-height: 0; overflow-y: auto; }
-.choice.has-info .menu .item { min-height: 2.25em; align-items: center; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 0; }
+.choice.has-info .menu .item { flex: 0 0 auto; min-height: 2.25em; padding-top: 0.25em; padding-bottom: 0.25em; line-height: 1.3; align-items: center; border-bottom: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 0; }
+/* 第135回 F3: クエストの 画面の いちばん 上（受けて いる クエストと 次の 行き先） */
+.quest-now { margin-bottom: 0.7em; padding: 0.4em 0.55em; border: 1px solid var(--accent); border-radius: 6px; }
+.quest-now h3 { margin-top: 0; }
+.quest-now .qn + .qn { margin-top: 0.45em; padding-top: 0.45em; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+.quest-now .qn-next { padding-left: 1.1em; }
+.quest-now .small { padding-left: 1.4em; }
 .choice.has-info .choice-info {
   grid-area: i; align-self: start; margin: 0; min-height: 0; max-height: none; overflow: visible;
   font-size: var(--fs); line-height: 1.8; padding: 0.6em 0.8em;

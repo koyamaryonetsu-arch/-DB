@@ -180,14 +180,14 @@ export const bizGiven = (k) => `jq_biz_g_${k}`; // とどけた
 export const BIZ_PEOPLE = [
   { id: 'fish', name: '東のさん橋の漁師', sprite: 'fisher', at: [44, 36] },
   { id: 'kid', name: 'まつりの練習をする子ども', sprite: 'boy', at: [27, 29] },
-  { id: 'night', name: '高台の職人', sprite: 'carpenter', at: [53, 22] },
+  { id: 'night', name: '東の通りの職人', sprite: 'carpenter', at: [48, 23] },
   { id: 'gran', name: '北の通りのおばあさん', sprite: 'elder', at: [33, 22] },
 ];
 export const BIZ_MELT = 'jq_biz_melt';
 export const BIZ_HANDS = 2;
 // いたずらゴブリンの 箱（3つ。どれに 入ったかを 目で 追う）
 export const BIZ_CRATES = [[24, 31], [26, 31], [28, 31]];
-export const bizCrate = (i) => `jq_biz_c${i}`; // ゴブリンが 入って いる 箱
+export const bizCrate = (i) => `jq_biz_box${i}`; // ゴブリンが 入って いる 箱
 
 // ═════════════ 気象予報士: 雨雲の 行き先を 読む ═════════════
 // 大凧を 上げる 所 4つ（旗と 風ぐるま）。wind 0 なし・1 弱い・2 強い

@@ -233,7 +233,7 @@ export const JQ_NPCS = [
   ...BIZ_PARCELS.map((b, i) => ['duna', `jq_biz_p_${b.k}`, b.name, `mon:jq_box_${b.k}`, `jq_biz_p_${b.k}`, [33, 34, 35, 38][i], 31, { show: { all: ['c1', 'c2', 'c3'].map((k) => F('biz', k)), not: [F('biz', 'skill'), bizCarry(b.k), bizGiven(b.k)] }, fixed: true }]),
   ...BIZ_PEOPLE.map((m) => ['duna', `jq_biz_m_${m.id}`, m.name, m.sprite, `jq_biz_m_${m.id}`, m.at[0], m.at[1], { show: on('biz'), fixed: true }]),
   ['duna', 'jq_biz_drum', 'まつりの太鼓', 'mon:jq_drum', 'jq_biz_m_kid', 28, 29, { show: { all: [bizGiven('drum')] }, deco: true }],
-  ['duna', 'jq_biz_tube', '花火のつつ', 'mon:jq_tube', 'jq_biz_m_night', 54, 22, { show: { all: [bizGiven('fire')] }, deco: true }],
+  ['duna', 'jq_biz_tube', '花火のつつ', 'mon:jq_tube', 'jq_biz_m_night', 47, 23, { show: { all: [bizGiven('fire')] }, deco: true }],
   ['duna', 'jq_biz_drum2', 'まつりの太鼓', 'mon:jq_drum', 'jq_biz_m_kid', 28, 29, { show: { all: [F('biz', 'done')], not: [bizGiven('drum')] }, deco: true }],
   ['duna', 'jq_biz_worker1', '荷物を運ぶ社員', 'sailor', 'jq_biz_worker', 33, 32, { show: done('biz'), wander: 1 }],
   ['duna', 'jq_biz_worker2', '荷物を受け取った人', 'woman', 'jq_biz_worker2', 45, 33, { show: done('biz') }],
