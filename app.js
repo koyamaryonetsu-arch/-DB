@@ -77,7 +77,7 @@
     'hold_flag', 'case_no',   // 保留の印（社内メモから DB が決める）・通し番号（2026-12-09）
     'date_history',   // 前の回の調査日・見積り・作業日（再調査・再提出・再作業。2026-12-11）
     'order_date', 'estimate_rough',   // 受注日・概算（2026-12-14）
-    'origin', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
+    'origin', 'sender_kind', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
     'urgent', 'other_vendor', 'other_amount', 'other_rate'   // 🚩 緊急・他社案件（保守会社名・金額・利率）は TOHO にも見せる（2026-11-19）
   ].join(',');
   const STATUS_FILTER_OPTIONS_RYO  = ['', '受付','見積り中','見積り提出済','作業中','完了'];
@@ -420,6 +420,7 @@
   // cases.schedule_adjusting 列がDBに存在するか（日程調整中フラグ・同上）
   let scheduleAdjustSupported = false;
   let initialReportSupported = false;
+  let senderKindSupported = false;   // だれから来た話か（SETUP_SENDER_KIND.sql。2026-12-22）
   let dateHistorySupported = false;
   let orderSupported = false;   // 受注日・概算の列（SETUP_ORDER.sql。2026-12-14）   // 前の回の日付の列（SETUP_DATE_ROUNDS.sql。2026-12-11）   // 初動報告・期日免除・調査日調整中の列（SETUP_INITIAL_REPORT.sql）
   function scheduleAdjustAvailable() { return store.mode === 'local' || scheduleAdjustSupported; }
@@ -472,6 +473,7 @@
     if (dateHistorySupported) row.date_history = (c.dateHistory && typeof c.dateHistory === 'object') ? c.dateHistory : {};
     if (initialReportSupported && isPrivileged(currentUser)) {
       // origin は DB が登録の時に決める（ここでは送らない）
+      if (senderKindSupported) row.sender_kind = c.senderKind || '';
       row.initial_report_at = c.initialReportAt || null;
       row.initial_report_kubun = c.initialReportKubun || '';
       row.initial_report_by = c.initialReportBy || '';
@@ -548,6 +550,8 @@
     if (Object.prototype.hasOwnProperty.call(r, 'initial_report_at')) {
       initialReportSupported = true;
       c.origin = r.origin || '';
+      if (Object.prototype.hasOwnProperty.call(r, 'sender_kind')) senderKindSupported = true;
+      c.senderKind = r.sender_kind || '';
       c.initialReportAt = r.initial_report_at || '';
       c.initialReportKubun = r.initial_report_kubun || '';
       c.initialReportBy = r.initial_report_by || '';
@@ -2260,8 +2264,9 @@
     let to = ''; try { to = caseMailSupported ? await caseMailRecipientsText(c) : ''; } catch (e) { to = ''; }
     ov.innerHTML = `<div class="kt-dialog kt-dialog-mid ir-dlg"><div class="kt-dlg-head">📣 初動対応・区分判定の報告${opt.forced ? `<span class="ir-left">TOHO の報告がまだ ${opt.left} 件</span>` : '<button type="button" class="close-btn" data-irx>×</button>'}</div>
       <div class="kt-dlg-body">
-        ${opt.forced ? '<p class="ir-must">TOHO の自動登録の案件は、初動報告をしないと一覧で見られません（契約）。区分を選んで送ってください。</p>' : ''}
+        ${opt.forced ? '<p class="ir-must">TOHO の劇場・コールセンターから来た案件は、初動報告をしないと一覧で見られません（契約）。区分を選んで送ってください。</p>' : ''}
         <table class="ms-table"><tr><th>劇場</th><td>${escapeHtml(c.theater || '')}</td></tr>
+          ${c.senderKind && SENDER_LABEL[c.senderKind] ? `<tr><th>だれから</th><td>${escapeHtml(SENDER_LABEL[c.senderKind])}</td></tr>` : ''}
           <tr><th>受付日</th><td>${escapeHtml(c.receivedDate || '')}</td></tr>
           <tr><th>案件名</th><td>${escapeHtml(c.title || '')}</td></tr>
           <tr><th>内容</th><td class="ir-content">${escapeHtml(c.content || '')}</td></tr></table>
@@ -2270,6 +2275,7 @@
         <textarea id="irBody" rows="12" class="ir-body" placeholder="区分を選ぶと、送る文が出ます（直せます）"></textarea>
       </div><div class="kt-dlg-foot">
         ${opt.forced ? '<button type="button" data-irother>ほかの会社を見る</button>' : '<button type="button" data-irx>やめる</button>'}
+        ${senderKindSupported && needsInitialReport(c) ? '<button type="button" data-irnone title="本社や菱熱工業からの発信の案件は、初動報告は要りません">本社・菱熱からの案件（初動報告は不要）</button>' : ''}
         <button type="button" class="danger" data-irdrop>案件ではない（取り下げにする）</button>
         <button type="button" class="primary" data-irsend disabled>送って報告済みにする</button></div></div>`;
     document.body.appendChild(ov);
@@ -2286,6 +2292,11 @@
       if (e.target.closest('[data-irother]')) {
         close(); companyFilter.clear(); saveUserFilter('coFV1', companyFilter); renderCompanyBar(); refresh();
         showToastLite('全社にしました（TOHO の報告がまだの案件は、中身を隠しています）'); return;
+      }
+      if (e.target.closest('[data-irnone]')) {
+        if (!(await K.ask('この案件は「本社・菱熱からの発信」として、初動報告を不要にします（メールは送りません）。\n劇場・コールセンターから来た案件は、必ず報告してください。よろしいですか？', { ok: '不要にする' }))) return;
+        c.senderKind = 'none'; c.updatedAt = new Date().toISOString();
+        await persistCase(c); close(); render(); return;
       }
       if (e.target.closest('[data-irdrop]')) {
         if (!(await K.ask('この案件を「取り下げ」にします（初動報告のメールは送りません）。よろしいですか？', { ok: '取り下げにする', danger: true }))) return;
@@ -2350,14 +2361,20 @@
     const fmt = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()}`; };
     $('irState').textContent = c.initialReportKubun === '登録' && c.initialReportAt ? `✅ 菱熱工業が登録（登録が初動報告・${fmt(c.initialReportAt)}・${c.initialReportBy || ''}）`
       : c.initialReportAt ? `✅ 報告済み（${irKubunLabel(c.initialReportKubun)}・${fmt(c.initialReportAt)}・${c.initialReportBy || ''}）`
-      : (needsInitialReport(c) ? '⚠ まだ（自動登録の TOHO 案件なので必須）' : '（自動登録の案件ではないので必須ではありません）');
+      : (needsInitialReport(c) ? `⚠ まだ（${c.senderKind ? SENDER_LABEL[c.senderKind] + 'から来た案件' : '自動登録の TOHO 案件'}なので必須）`
+        : c.senderKind === 'none' ? '（菱熱が「初動報告は不要」にしました）'
+        : IR_NOT_NEEDED.has(c.senderKind) ? `（${SENDER_LABEL[c.senderKind]}からの案件なので、初動報告は不要です）` : '（自動登録の案件ではないので必須ではありません）');
     $('irOpenBtn').classList.toggle('hidden', !!c.initialReportAt);
     $('irOpenBtn').onclick = () => { closeModal(); openInitialReport(c); };
   }
   // 種別が「メモ」（前の名前「タスク」も）＝社内だけの案件: 客先に見せない・通知メールも LINE も送らない（2026-12-16 小山さん）
   function isMemoCase(c) { return /^(メモ|タスク)$/.test(String((c && c.category) || '').trim()); }
+  // だれから来た話か（2026-12-22 小山さん）: 初動報告が要るのは、コールセンター（セントラル・アイ）と劇場から来たメールだけ。本社・菱熱からの発信は不要
+  //   toho＝TOHO の人だが劇場か本社か分からない → 要る扱い。空＝この仕組みの前の案件 → 今までどおり要る（「不要にする」で外せる）
+  const SENDER_LABEL = { theater: '劇場', callcenter: 'コールセンター（セントラル・アイ）', toho: 'TOHO の方（アドレスの表に無いので、劇場か本社か分からない）', hq: '本社', ryonetsu: '菱熱工業', other: '劇場・コールセンター以外', none: '' };
+  const IR_NOT_NEEDED = new Set(['hq', 'ryonetsu', 'other', 'none']);
   function needsInitialReport(c) {
-    return !!(initialReportSupported && c && c.company === 'TOHOシネマズ' && c.origin === 'auto' && !c.initialReportAt && !isMemoCase(c) &&
+    return !!(!IR_NOT_NEEDED.has((c && c.senderKind) || '') && initialReportSupported && c && c.company === 'TOHOシネマズ' && c.origin === 'auto' && !c.initialReportAt && !isMemoCase(c) &&
       !TERMINAL_LIKE_STATUSES.has(statusOf(c)));
   }
   function rowColorClass(c) {
@@ -2745,7 +2762,7 @@
   };
   const COLOR_RULES = {
     'cl-red': '調査日の翌日から平日3日を過ぎても、見積りが出ていない（見積り中のまま）',
-    'cl-yellow': 'TOHO の自動登録の案件で、初動報告がまだ',
+    'cl-yellow': 'TOHO の劇場・コールセンターから来た案件で、初動報告がまだ（本社・菱熱からの発信は不要）',
     'cl-orange': '受付・調査日調整中のまま、初動報告（無ければ受付）の翌日から平日3日を過ぎても調査日が決まっていない',
     'cl-blue': '見積り提出済（発注待ち）'
   };
@@ -7828,6 +7845,7 @@
       invoiceDate: '', paymentDate: '',
       marginRate: DEFAULT_MARGIN_RATE, allocations: {}, tasks: [],
       customerMemo: '', adviceNote: '', purchases: [],
+      senderKind: it.sender_kind || (conv ? 'ryonetsu' : ''),   // だれから来た話か（LINE・Plaud は菱熱の中の話）
       updatedAt: new Date().toISOString()
     };
     // LINE・Plaud の話は全部 社内アドバイスへ（AI の要約はしない・LINE 通知もしない）
