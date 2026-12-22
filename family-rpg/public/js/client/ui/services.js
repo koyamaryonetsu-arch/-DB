@@ -84,7 +84,9 @@ export function openServiceUI(game, kind, data) {
 }
 
 // サーバーの へんじを まつ
-function request(game, msg) {
+//   ms … 待つ 長さ。第135回 F6: 前は この 引数が なく、いつも 6秒で あきらめて いた。「作れる魔物から選ぶ」（60秒の つもり）は、
+//   魔物が 多くて サーバーが いそがしいと 6秒を こえ、「調べています」の あと 親えらびに もどって しまった
+function request(game, msg, ms = 6000) {
   return new Promise((resolve) => {
     game.svcWaiter = resolve;
     game.net.send({ t: 'svc', ...msg });
@@ -93,7 +95,7 @@ function request(game, msg) {
         game.svcWaiter = null;
         resolve({ ok: false, text: '通信が遅れています' });
       }
-    }, 6000);
+    }, ms);
   });
 }
 

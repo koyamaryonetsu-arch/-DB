@@ -178,6 +178,18 @@ export const JQ_ABILITIES = {
     cast: '{a}の、すみの大しぶき！\n辺りが、真っ黒になった！', anim: 'breath',
     desc: 'すみをはいて、敵みんなにダメージ。守りも下がる。',
   },
+  // ── 僧侶: ねむれぬ墓のがいこつ王（王の呪い … ミイラの王の 物に ダメージを 足した 物。前ぶれの ある 大技らしく。第135回 F6）──
+  mjq_pri_curse_charge: {
+    name: '王の呪いの前触れ', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mjq_pri_curse' }, cast: '{a}の目が、あやしく光り始めた…！\n周りに、黒いもやがうずをまいている…！', anim: 'charge',
+    desc: '次の番に「王の呪い」。身を守って、備えよう。',
+  },
+  mjq_pri_curse: {
+    name: '王の呪い', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 1, element: 'dark' }, { type: 'status', status: 'poison', chance: 0.65, quiet: true, also: { status: 'blind', chance: 0.45, turns: [2, 3], quiet: true } }] },
+    cast: '{a}の「王の呪い」！\n黒いもやが、みんなを包み込んだ！', anim: 'dark1',
+    desc: '黒いもやで、敵みんなにダメージ。毒とマヌーサにすることもある。',
+  },
   // ── 気象予報士: あらし雲の大入道（大つむじ風 … 強くした 力を 吹き飛ばす）──
   mjq_kishou_bolt: {
     name: 'いなずま', kind: 'monster', mp: 0, target: 'enemy',

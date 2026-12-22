@@ -14,7 +14,7 @@ const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silenc
 // peopleHi … Lv100 から 先の 人数の 表（第135回に はかり直した。★の 装備・スピカの 応援つきで どの 人数も 8わり くらい）
 
 // J3: ジョーカーと トランプの兵の Lv の 合わせ方（兵も いっしょに 強く なる）
-const JOKER_ADJ = { hp: 0.2, spd: 1.2, k: [[80, 1.58], [100, 1.34], [120, 1.22], [130, 1.24], [142, 1.13], [180, 0.91]] };
+const JOKER_ADJ = { hp: 0.2, spd: 1.2, k: [[80, 1.61], [100, 1.4], [120, 1.34], [130, 1.26], [142, 1.19], [180, 0.95]] };
 
 export const JQ_MON = {
   war: 'jq_b_yeti',
@@ -41,7 +41,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.war]: {
     name: '雪山の暴れ大将', short: '暴れ大将', lv: 58, hp: 8950, mp: 200, str: 320, def: 180, agi: 120, mag: 140, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'yeti', artScale: 1.3, drops: {},
-    lvAdj: { hp: -0.3, spd: 1.2, k: [[80, 1.38], [100, 1.31], [120, 1.25], [130, 1.25], [142, 1.11], [180, 0.96]] },
+    lvAdj: { hp: -0.3, spd: 1.2, k: [[80, 1.38], [100, 1.37], [120, 1.33], [130, 1.27], [142, 1.17], [180, 0.98]] },
     people: { hp: [0.36, 0.54, 0.78, 1, 1.26], atk: [0.6, 0.73, 0.88, 1, 1.12], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.36, 0.7, 0.85, 1, 1.21], atk: [0.65, 0.8, 0.9, 1, 1.19] },
     tint: { hueTo: 18, sat: 1.5, light: 0.9 },
@@ -54,7 +54,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.mag]: {
     name: '魔導書の炎おばけ', short: '炎おばけ', lv: 58, hp: 8600, mp: 400, str: 280, def: 330, agi: 125, mag: 275, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
-    lvAdj: { hp: -1.3, atk: 0.3, spd: 2, k: [[80, 4.03], [100, 4.5], [120, 4.12], [130, 4.14], [142, 3.73], [180, 3.17]] },
+    lvAdj: { hp: -0.9, atk: 0.3, spd: 2, tell: 1.5, k: [[80, 3.94], [100, 4.8], [120, 4.27], [130, 3.77], [142, 3.69], [180, 3.16]] },
     people: { hp: [0.07, 0.26, 0.75, 1, 1.3], atk: [0.2, 0.51, 0.87, 1, 1.12], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.4], atk: [0.47, 0.75, 0.9, 1, 1.19] },
     peopleDmg: true,
@@ -64,29 +64,29 @@ export const MONSTERS_JQ = {
     desc: '古い魔導書のページから出てきた、青白いろうそくのおばけ。ろうの体はかたいが、氷に、とても弱い。',
   },
   // 僧侶の 系統: ルミナの町の 地下の 古い お墓で 目を さました がいこつの 王（むらさきの すがた）
-  //   しかけ … 呪いの 前ぶれの あと、毒と マヌーサ（みんなに）。光に とても 弱い・闇は ききにくい
+  //   しかけ … 呪いの 前ぶれの あと、王の呪い（みんなに ダメージ・毒・マヌーサ）。光に とても 弱い・闇は ききにくい
   [JQ_MON.pri]: {
-    name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 390, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
+    name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 320, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'skeleton_king', artScale: 1.4, drops: {},
-    lvAdj: { hp: -1.6, spd: 2, k: [[80, 2], [100, 1.94], [120, 1.92], [130, 2.05], [142, 2], [180, 1.63]] },
+    lvAdj: { hp: -1.7, spd: 2, tell: 1.3, k: [[80, 1.86], [100, 1.67], [120, 1.69], [130, 1.91], [142, 1.86], [180, 1.48]] },
     people: { hp: [0.24, 0.47, 0.76, 1, 1.19], atk: [0.49, 0.69, 0.88, 1, 1.09], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.42, 0.65, 0.83, 1, 1.24] },
     tint: { hueTo: 280, sat: 1.4, light: 1.05 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 1, ice: 1, wind: 1.2, bolt: 1, blast: 1, light: 1.7, dark: 0.2 },
-    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 1, id: 'm_bone_breath' }, { w: 2, id: 'm_anku_curse_charge', cond: 'notRecent:m_anku_curse_charge' }],
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 2, id: 'm_bone_breath', cond: 'notRecent:m_bone_breath' }, { w: 2, id: 'mjq_pri_curse_charge', cond: 'notRecent:mjq_pri_curse_charge' }],
     desc: '古いお墓の下で目をさました、がいこつの王。呪いで毒とマヌーサをまく。聖なる光に、とても弱い。',
   },
   // 武闘家の 系統: カナトコの 古い 坑道の 岩くい大ゴーレム（灰色の すがた）
-  //   しかけ … 体を かたく する（守りが 上がる）・ふりかぶって 大ぶり。とても かたいが、会心の 一撃は 守りを 通る
+  //   しかけ … 体を かたく する（守りが 上がる）・ふりかぶって 大ぶり・地ならし（みんなに）。とても かたいが、会心の 一撃は 守りを 通る
   [JQ_MON.mon]: {
-    name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 420, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
+    name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 391, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'sand_golem', artScale: 1.3, drops: {},
-    lvAdj: { hp: -1, spd: 1.7, k: [[80, 1.69], [100, 1.78], [120, 1.76], [130, 1.79], [142, 1.63], [180, 1.36]] },
+    lvAdj: { hp: -0.9, spd: 1.7, tell: 1.5, k: [[80, 1.67], [100, 1.86], [120, 1.84], [130, 2.01], [142, 1.87], [180, 1.48]] },
     people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.36, 0.52, 0.8, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.42, 0.63, 0.85, 1, 1.29] },
     tint: { hueTo: 30, sat: 0.35, light: 0.9 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 0.8, wind: 1.4, bolt: 1, blast: 0.8, light: 1, dark: 1 },
-    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
+    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 3, id: 'm_stomp', cond: 'notRecent:m_stomp' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
     desc: '坑道の岩を食べて、大きくなったゴーレム。とてもかたいが、会心の一撃と、風には弱い。',
   },
   // 旅芸人の 系統: ハミルの キャラバンの 人形を ぬすんだ あやつり人形（あざやかな 赤い すがた）
@@ -94,7 +94,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.per]: {
     name: '操り人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'bash', art: 'lonely_doll', artScale: 1.5, drops: {},
-    lvAdj: { hp: 0.2, spd: 1.1, k: [[80, 1.44], [100, 1.31], [120, 1.2], [130, 1.22], [142, 1.11], [180, 1]] },
+    lvAdj: { hp: 0.2, spd: 1.1, k: [[80, 1.62], [100, 1.52], [120, 1.37], [130, 1.37], [142, 1.21], [180, 1.13]] },
     people: { hp: [0.08, 0.32, 0.65, 1, 1.12], atk: [0.29, 0.57, 0.81, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.12, 0.38, 0.71, 1, 1.22], atk: [0.32, 0.62, 0.83, 1, 1.32] },
     tint: { hueTo: 350, sat: 1.5, light: 1.05 },
@@ -107,7 +107,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.biz]: {
     name: '暴走仕分けからくり', short: '仕分けからくり', lv: 58, hp: 8460, mp: 200, str: 320, def: 200, agi: 130, mag: 120, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'killer_karakuri', artScale: 1.5, drops: {},
-    lvAdj: { hp: 0.55, spd: 1.1, k: [[80, 1.5], [100, 1.51], [120, 1.3], [130, 1.33], [142, 1.22], [180, 1.02]] },
+    lvAdj: { hp: 0.55, spd: 1.1, k: [[80, 1.57], [100, 1.63], [120, 1.35], [130, 1.37], [142, 1.28], [180, 1.07]] },
     people: { hp: [0.17, 0.39, 0.67, 1, 1.15], atk: [0.41, 0.63, 0.82, 1, 1.07], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.3, 0.51, 0.8, 1, 1.05], atk: [0.52, 0.8, 0.95, 1, 1.14] },
     tint: { hueTo: 45, sat: 1.4, light: 1.15 },
@@ -122,7 +122,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.pol]: {
     name: '夜歩きの大泥棒', short: '大泥棒', lv: 58, hp: 7800, mp: 200, str: 330, def: 170, agi: 140, mag: 150, exp: 9000, gold: 3000,
     race: 'human', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'black_agent', artScale: 1.35, drops: {},
-    lvAdj: { hp: -0.3, spd: 1.1, k: [[80, 1.8], [100, 1.61], [120, 1.42], [130, 1.38], [142, 1.19], [180, 0.83]] },
+    lvAdj: { hp: -0.3, spd: 1.1, k: [[80, 1.92], [100, 1.81], [120, 1.54], [130, 1.55], [142, 1.29], [180, 0.84]] },
     people: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.34, 0.66, 0.83, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.57, 0.75, 0.9, 1, 1.32] },
     tint: { hueTo: 275, sat: 1.3, light: 0.95 },
@@ -146,7 +146,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.kid]: {
     name: 'いたずら大ザル', short: '大ザル', lv: 58, hp: 8800, mp: 200, str: 300, def: 160, agi: 150, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.15, hit: 'slash', art: 'c13c_monkey', artScale: 1.3, drops: {},
-    lvAdj: { hp: -1, spd: 2, k: [[100, 2.12], [120, 1.98], [130, 1.94], [142, 1.69], [180, 1.47]] },
+    lvAdj: { hp: -0.8, spd: 2, k: [[100, 2.88], [120, 2.52], [130, 2.6], [142, 2.17], [180, 1.77]] },
     people: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.73, 0.93, 1, 1.1], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.72, 0.86, 1, 1.17] },
     tint: { hueTo: 30, sat: 1.2, light: 1 },
@@ -164,7 +164,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.cook]: {
     name: 'くいしんぼうの大モグラ', short: '大モグラ', lv: 58, hp: 10200, mp: 200, str: 340, def: 210, agi: 110, mag: 140, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'c9b_mole_pot', artScale: 1.4, drops: {},
-    lvAdj: { hp: 0.3, spd: 1.3, k: [[100, 1.85], [120, 1.7], [130, 1.67], [142, 1.45], [180, 1.14]] },
+    lvAdj: { hp: 0.4, spd: 1.3, k: [[100, 2.06], [120, 2.03], [130, 1.91], [142, 1.63], [180, 1.25]] },
     people: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.53, 0.79, 0.9, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.45, 0.71, 0.88, 1, 1.19] },
     tint: { hueTo: 20, sat: 1.3, light: 1.05 },
@@ -177,7 +177,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.ball]: {
     name: '魔物チームの大ガエル', short: '大ガエル', lv: 58, hp: 9600, mp: 200, str: 350, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12c_frog', artScale: 1.4, drops: {},
-    lvAdj: { hp: 0.4, spd: 1.4, k: [[142, 1.15], [180, 0.96]] },
+    lvAdj: { hp: 0.4, spd: 1.4, k: [[142, 1.25], [180, 1.03]] },
     people: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.58, 0.91, 0.94, 1, 1.02], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.62, 0.85, 0.97, 1, 1.22] },
     tint: { hueTo: 210, sat: 1.3, light: 1 },
@@ -191,7 +191,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.rail]: {
     name: 'トロッコ線の大ネズミ', short: '大ネズミ', lv: 58, hp: 9000, mp: 200, str: 340, def: 300, agi: 130, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c13a_rat', artScale: 1.5, drops: {},
-    lvAdj: { hp: 0, spd: 1.4, k: [[142, 1.22], [180, 1.02]] },
+    lvAdj: { hp: 0, spd: 1.4, k: [[142, 1.31], [180, 1.04]] },
     people: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.35, 0.88, 0.94, 1, 1.01], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.65, 0.75, 0.92, 1, 1.12] },
     tint: { hueTo: 40, sat: 0.4, light: 0.85 },
@@ -205,12 +205,12 @@ export const MONSTERS_JQ = {
     name: '光をぬすむかげの歌い手', short: '影の歌い手', lv: 58, hp: 9000, mp: 300, str: 300, def: 170, agi: 130, mag: 230, exp: 9000, gold: 3000,
     race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'foam_siren', artScale: 1.4, drops: {},
     peopleDmg: true,
-    lvAdj: { hp: -1.3, atk: 0.3, spd: 2.2, k: [[142, 5.54], [180, 5.32]] },
+    lvAdj: { hp: -1.1, atk: 0.3, spd: 2.2, k: [[142, 6.66], [180, 6.57]] },
     people: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.33, 0.68, 0.86, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.49, 0.69, 0.9, 1, 1.1] },
     tint: { hueTo: 260, sat: 0.7, light: 0.6 },
     resist: { ...BOSS_STATUS, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.6, dark: 0.2 },
-    actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_idol_note' }, { w: 1, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
+    actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'mjq_idol_note' }, { w: 2, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
     desc: '大ランプの光と歌をぬすんだ、影の歌い手。マイクを構えたら、なぐると歌い返される。光に、とても弱い。',
   },
 
@@ -245,7 +245,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.gamer]: {
     name: 'ピコピコ大魔王', short: '大魔王', lv: 58, hp: 8800, mp: 200, str: 345, def: 190, agi: 130, mag: 150, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'buriki_koopa', artScale: 1.3, drops: {},
-    lvAdj: { hp: -0.8, spd: 1.5, k: [[80, 1.83], [100, 1.85], [120, 1.6], [130, 1.69], [142, 1.63], [180, 1.39]] },
+    lvAdj: { hp: -0.6, spd: 1.5, k: [[80, 2.06], [100, 2.23], [120, 1.89], [130, 2.17], [142, 2.1], [180, 1.71]] },
     people: { hp: [0.08, 0.38, 0.75, 1, 1.45], atk: [0.32, 0.58, 0.87, 1, 1.25], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.15, 0.7, 0.85, 1, 1.12], atk: [0.48, 0.65, 0.85, 1, 1.24] },
     tint: { hueTo: 120, sat: 1.3, light: 1.05 },
@@ -258,7 +258,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.okan]: {
     name: 'すみはきの大イカ', short: '大イカ', lv: 58, hp: 9400, mp: 200, str: 340, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12b_squid', artScale: 1.5, drops: {},
-    lvAdj: { hp: -0.2, spd: 1.1, k: [[142, 1.39], [180, 1.09]] },
+    lvAdj: { hp: -0.2, spd: 1.1, k: [[142, 1.5], [180, 1.23]] },
     people: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.33, 0.72, 0.89, 1, 1.08], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.4, 0.72, 0.94, 1, 1.22] },
     tint: { hueTo: 270, sat: 0.6, light: 0.7 },
@@ -272,7 +272,7 @@ export const MONSTERS_JQ = {
     name: '嵐雲の大入道', short: '大入道', lv: 58, hp: 8800, mp: 400, str: 290, def: 180, agi: 130, mag: 240, exp: 9000, gold: 3000,
     race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'thunder_puff', artScale: 1.6, drops: {},
     peopleDmg: true,
-    lvAdj: { hp: -0.7, atk: 0.3, spd: 1.6, k: [[142, 3.2], [180, 2.84]] },
+    lvAdj: { hp: -0.5, atk: 0.3, spd: 1.6, k: [[142, 3.6], [180, 3.17]] },
     people: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.24, 0.7, 0.91, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.38, 0.72, 0.9, 1, 1.1] },
     tint: { hueTo: 220, sat: 0.4, light: 0.75 },
