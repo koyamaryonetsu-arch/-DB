@@ -3,7 +3,7 @@
 //   生まれる 子ごとに「どの 2ひきで 生まれるか」を まとめる。1つ 1つの 組は data/companions.js の breedCandidates と 同じ 計算
 //   （ランクが 上がる 子・minLv・4体配合・素材配合〈ふくろの 品〉も 親の 本当の レベル・＋・血統で 見る）
 //   サーバーの 酒場（world/breed.js の breedFinder・action 'breedFinder'）と テスト（test/breed-finder-r70.test.js）で 使う
-import { BREED_MIN_LEVEL, RANKS, breedCandidates, breedPlus, bestiaryKnow, SPECIAL_KINDS } from './data/companions.js';
+import { BREED_MIN_LEVEL, RANKS, breedCandidates, breedCandMemo, breedPlus, bestiaryKnow, SPECIAL_KINDS } from './data/companions.js';
 import { breedTrend, breedTrendMemo } from './breed-calc.js';
 import { colorMon } from './data/variants.js';
 
@@ -30,10 +30,11 @@ export function breedParents(c) {
 
 // よい 組が 先: ランクが 下がらない → 育てると 強く なる（↑→↓）→ ＋が 大きい → パーティーに いない 親 → 親の ならび
 const busy = (P) => WHERE_ORDER[P.where] || 0;
-function pairCmp(x, y) {
-  return (x.low - y.low) || (TREND_ORDER[x.trend] - TREND_ORDER[y.trend]) || (y.plus - x.plus)
-    || (Math.max(busy(x.A), busy(x.B)) - Math.max(busy(y.A), busy(y.B))) || (busy(x.A) + busy(x.B) - busy(y.A) - busy(y.B))
-    || (x.i - y.i) || (x.j - y.j);
+//   第135回 F4班: 上の じゅんを 1つの 数に する（小さいほど 先。くらべるのが 速い。n … 親の 数・i と j … 親の ならび）
+//   ＋は 0〜99（breedPlus）・いる ところは 0〜3 なので、けたは まざらない
+function pairOrd(low, trend, plus, A, B, i, j, n) {
+  const x = busy(A), y = busy(B);
+  return ((((low ? 3 : 0) + TREND_ORDER[trend]) * 100 + (99 - plus)) * 32 + Math.max(x, y) * 8 + x + y) * n * n + i * n + j;
 }
 
 // さがし表（parents … breedParents の 形。MONSTERS … data/monsters.js。c … 図鑑と ふくろを もつ キャラ）
@@ -41,28 +42,67 @@ function pairCmp(x, y) {
 //   かえす もの: { kids: Map(しゅぞく → { sp, rank, know, pairs: [{ a, b, kind, low, item, plus, trend }] }), pairs: 組の 数 }
 //   pairs の a・b は 親の key（a が parents で 先の 方）。どちらを 1ぴきめに しても 同じ（breedCandidates）
 //   trend（↑→↓）は shared/breed-calc.js の breedForecast と 同じ（breedTrend。親ごと・組ごとの 能力は 覚えて おく）
-export function breedMatrix(parents, MONSTERS, c = null, { room = false } = {}) {
+export function breedMatrix(parents, MONSTERS, c = null, opts = {}) {
+  const g = matrixSteps(parents, MONSTERS, c, opts);
+  let r = g.next();
+  while (!r.done) r = g.next();
+  return r.value;
+}
+
+// 第135回 F4班: 少しずつ 計算する 版（けっかは breedMatrix と まったく 同じ）
+//   200ぴき 預けて いると 1万5千組 いじょう で 数秒 かかり、その 間 サーバーが 止まって いっしょに 遊ぶ 家族も 動けなかった。
+//   slice ミリ秒 ごとに 手を 止めて（rest）、ほかの 人の 分を 先に 進める。live() が false に なったら やめる（null。店を 出た・親が かわった 時）
+//   はじめの ひとくぎりで おわれば すぐ m が 入る（魔物が 少ない 時は 今までと 同じ ように その 場で 返事）。おわらなければ job（Promise）
+export function breedMatrixJob(parents, MONSTERS, c = null, { slice = 8, rest = () => new Promise((ok) => setTimeout(ok, 0)), live = () => true, ...opts } = {}) {
+  const g = matrixSteps(parents, MONSTERS, c, opts);
+  const run = () => {
+    const until = performance.now() + slice;
+    let r;
+    do r = g.next(); while (!r.done && performance.now() < until);
+    return r.done ? r.value : null;
+  };
+  const m = run();
+  if (m) return { m, job: null };
+  const job = (async () => {
+    for (;;) {
+      await rest();
+      if (!live()) return null;
+      const v = run();
+      if (v) return v;
+    }
+  })();
+  return { m: null, job };
+}
+
+// 計算の 中身（yield … ここで 手を 止めて よい。ひとくぎりは 1ミリ秒 ほど）
+function* matrixSteps(parents, MONSTERS, c, { room = false } = {}) {
   const know = bestiaryKnow(c);
   const kids = new Map();
-  const memo = breedTrendMemo();
+  const memo = breedTrendMemo(), cmemo = breedCandMemo();
+  const n = parents.length;
   let pairs = 0;
   for (let i = 0; i < parents.length; i++) {
     for (let j = i + 1; j < parents.length; j++) {
       const A = parents[i], B = parents[j];
       if (room && A.where === 'storage' && B.where === 'storage') continue;
       pairs++;
-      const cand = breedCandidates(A, B, MONSTERS, c);
+      if (pairs % 8 === 0) yield;
+      const cand = breedCandidates(A, B, MONSTERS, c, cmemo);
       for (const it of cand.items) {
         let k = kids.get(it.sp);
-        if (!k) kids.set(it.sp, (k = { sp: it.sp, rank: it.rank, know: know(it.sp), pairs: [] }));
+        if (!k) kids.set(it.sp, (k = { sp: it.sp, rank: it.rank, know: know(it.sp), pairs: [], ord: [] }));
         const plus = breedPlus(A, B, it.kind === 'same');
-        k.pairs.push({ a: A.key, b: B.key, kind: it.kind, low: it.rank < cand.hi, item: it.item || null, plus, trend: breedTrend(A, B, it.sp, plus, memo), A, B, i, j });
+        const low = it.rank < cand.hi;
+        const trend = breedTrend(A, B, it.sp, plus, memo, low);
+        k.ord.push(pairOrd(low, trend, plus, A, B, i, j, n));
+        k.pairs.push({ a: A.key, b: B.key, kind: it.kind, low, item: it.item || null, plus, trend });
       }
     }
   }
   for (const k of kids.values()) {
-    k.pairs.sort(pairCmp);
-    for (const p of k.pairs) { delete p.A; delete p.B; delete p.i; delete p.j; }
+    yield;
+    const at = k.ord.map((_, x) => x).sort((x, y) => k.ord[x] - k.ord[y]);
+    kids.set(k.sp, { sp: k.sp, rank: k.rank, know: k.know, pairs: at.map((x) => k.pairs[x]) });
   }
   return { kids, pairs };
 }

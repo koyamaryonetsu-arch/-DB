@@ -58,7 +58,9 @@ function forecastCore(A, B, sa, sb, bonus, child, plus) {
 // 第70回: めやすの ↑→↓ だけ（breedForecast と 同じ 計算。たくさんの 組を 見る ときは memo に 親の 能力・受けつぐ 能力を 覚えて おく）
 //   memo … breedTrendMemo() で つくる（同じ 親の 中身が かわったら 作りなおす）
 export const breedTrendMemo = () => ({ stats: new Map(), bonus: new Map() });
-export function breedTrend(A, B, child, plus, memo = breedTrendMemo()) {
+//   low … 子の ランクが 高いほうの 親より 下だと もう わかって いる 時（いつも ↓ なので、能力を 計算しない。第135回 F4班）
+export function breedTrend(A, B, child, plus, memo = breedTrendMemo(), low = false) {
+  if (low) return 'down';
   const st = (x) => {
     let v = memo.stats.get(x);
     if (!v) memo.stats.set(x, (v = bareStats(x)));
