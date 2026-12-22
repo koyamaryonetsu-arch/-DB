@@ -96,10 +96,10 @@ function moleHole(g) {
 // 砂の 上の 糸（むき ごとに つなぐ。l・r・u・d … つながる 方）
 const thread = (dirs) => (g) => {
   const to = { l: [0, 0.5], r: [1, 0.5], u: [0.5, 0], d: [0.5, 1] };
-  for (const [c, w] of [[P.yd, 4], [P.y, 2.4], [P.yl, 1]]) for (const k of dirs) g.line([[0.5, 0.5], to[k]], c, w);
+  for (const [c, w] of [[P.o, 2.4], [P.yl, 1.4]]) for (const k of dirs) g.line([[0.5, 0.5], to[k]], c, w);
 };
 // 糸が 交わる 所（たての 糸が 上を 通る）
-const threadCross = (g) => { thread('lr')(g); g.rect(0.26, 0.16, 0.48, 0.68, '#e8c88a'); thread('ud')(g); };
+const threadCross = (g) => { thread('lr')(g); g.rect(0.34, 0.24, 0.32, 0.52, '#e8c88a'); thread('ud')(g); };
 // 砂の 山（糸の 先が うまって いる）
 function mound(g) {
   g.poly([[0.02, 0.9], [0.24, 0.42], [0.5, 0.2], [0.76, 0.44], [0.98, 0.9]], '#a8844a'); g.poly([[0.06, 0.86], [0.26, 0.42], [0.48, 0.22], [0.6, 0.5], [0.56, 0.86]], '#e8c88a');

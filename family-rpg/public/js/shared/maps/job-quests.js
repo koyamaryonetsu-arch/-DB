@@ -113,7 +113,7 @@ export const JQ_ROOMS = {
     name: 'カナトコの古い第二坑道', bgm: 'mine', exit: [2, 10], arrive: [2.5, 9.4],
     rows: () => {
       const s = grid(24, 12, 'G');
-      s.rect(1, 7, 6, 4, 'g').rect(MON_BOX.x, MON_BOX.y, MON_BOX.w, MON_BOX.h, 'g').rect(15, 3, 1, 8, '[').put(15, 8, 'g').rect(16, 1, 1, 10, 'v').rect(17, 2, 6, 9, 'g');
+      s.rect(1, 7, 6, 4, 'g').rect(MON_BOX.x, MON_BOX.y, MON_BOX.w, MON_BOX.h, 'g').rect(15, 3, 1, 8, 'F').put(15, 8, 'g').rect(16, 1, 1, 10, 'v').rect(17, 2, 6, 9, 'g');
       for (const [x, y] of MON_WALLS) s.put(MON_BOX.x + x, MON_BOX.y + y, 'y');
       for (const x of [3, 9, 12]) s.put(x, x === 3 ? 6 : 2, 'i');
       s.put(20, 1, 'i').put(22, 10, 'x').put(18, 10, 'x');
@@ -130,7 +130,7 @@ export const JQ_ROOMS = {
         return [`jq_mon_b${x}${y}`, '大岩', 'mon:jq_boulder', `jq_mon_b${x}${y}`, MON_BOX.x + x, MON_BOX.y + y, { show: start ? { all: [JQ_OPEN], not: [monFlag(x, y)] } : { all: [monFlag(x, y)] } }];
       }),
       ['jq_mon_sunk', '足場の岩', 'mon:jq_sunk', 'jq_mon_wall', MON_BOX.river, MON_BOX.goalRow, { show: { all: ['jq_mon_fill'] }, deco: true }],
-      ['jq_mon_bossmon', '岩くい大ゴーレム', 'mon:jq_b_golem', 'jq_mon_boss', 20, 6, { show: bossShow('mon') }],
+      ['jq_mon_bossmon', '岩くい大ゴーレム', 'mon:jq_b_golem', 'jq_mon_boss', 18, 5, { show: bossShow('mon') }],
       ['jq_mon_miners', '取り残された鉱夫たち', 'oldman', 'jq_mon_miners', 20, 3, { show: { all: [JQ_OPEN], not: [F('mon', 'boss')] } }],
       ['jq_mon_minerson', '鉱夫の息子コロ', 'boy', 'jq_mon_miners', 21, 3, { show: { all: [JQ_OPEN], not: [F('mon', 'boss')] } }],
     ],
@@ -201,7 +201,7 @@ export const JQ_NPCS = [
   ['north', 'jq_mon_host', '鉱夫のおかみさんイワ', 'woman', 'jq_mon_host', 124, 45, { show: OPEN }],
   ['north', 'jq_mon_beam', 'こわれたつっかえ棒', 'mon:fq_rail_broken', 'jq_mon_beam', 114, 33, { show: notDone('mon') }],
   // もぐらの 穴 5つ（もぐらは「1つ とばし」で 顔を 出す。つぎの 穴で まちぶせ）
-  ['north', 'jq_mon_moles', '地図をかかえた岩もぐら', 'mon:rock_mole', 'jq_mon_moles', 94, 49, { show: { all: [F('mon', 'on')], not: [F('mon', 'c2'), 'jq_mon_dive'] }, fixed: true }],
+  ['north', 'jq_mon_moles', '地図をかかえた岩もぐら', 'mon:rock_mole', 'jq_mon_moles', 94, 48, { show: { all: [F('mon', 'on')], not: [F('mon', 'c2'), 'jq_mon_dive'] }, fixed: true }],
   ...MON_HOLES.map(([x, y], i) => ['north', `jq_mon_hole${i}`, 'もぐらの穴', 'mon:jq_hole', `jq_mon_hole${i}`, x, y, { show: until('mon', 'c2'), solid: false, fixed: true }]),
   ['north', 'jq_mon_shaft', '古い第二坑道の入り口', 'mon:fq_dig_hole', 'jq_mon_shaft', 123, 34, { show: on('mon'), entry: 'jq_mon_mine' }],
   ['north', 'jq_mon_dad', '鉱夫のゴロ', 'merchant', 'jq_mon_dad', 122, 46, { show: done('mon') }],
