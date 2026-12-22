@@ -42,11 +42,15 @@ export class ScriptPlayer {
     try {
       while (this.queue.length) {
         const msg = this.queue.shift();
+        this.now = msg;
+        // 見て いる 人の 場面は、とちゅうで 戦いが 始まったら のこりを 飛ばす（skipForBattle）
+        const skip = msg.spectator ? new Promise((r) => { this.skipNow = r; }) : null;
         let choice;
         for (const step of msg.steps) {
           let r;
           try {
-            r = await this.step(step, msg);
+            if (msg.skip) this.fastStep(step, msg);
+            else r = await (skip ? Promise.race([this.step(step, msg), skip]) : this.step(step, msg));
           } catch (e) {
             // 1つの えんしゅつが こわれても とまらない（「だいほん中」の まま うごけなく ならない ように つぎへ）
             reportError(this.game, e, `script:${step?.[0]}`);
@@ -61,9 +65,60 @@ export class ScriptPlayer {
     } finally {
       if (gen === this.gen) {
         this.running = false;
+        this.now = null;
+        this.skipNow = null;
         this.closeDialog();
         if (this.game.scriptEnded) this.game.endScript();
       }
+    }
+  }
+
+  // 戦いが 始まった（game.js の onBattleStart）: 見て いる 人が まだ 前の 場面を 読んで いる 時は、のこりを 飛ばす（第135回）
+  //   前は リーダーが 先に 戦いに 入ると、2人目の 画面に 会話の 窓と 全面の 板（.talk-catcher）が のこって、コマンドが 押せなかった
+  //   （文は 自動で 送られるが 長い・['move'] は 戦いの 間 終わらない）。人の 出入り・場所・目標などの「あとに のこる こと」だけ、すぐに そろえる
+  //   自分が 進めて いる 台本（spectator で ない）は 飛ばさない … 答えを サーバーが まって いる
+  skipForBattle() {
+    const list = [this.now, ...this.queue].filter((m) => m?.spectator);
+    this.game.field?.finishMoves();
+    if (!this.running || !list.length) return;
+    for (const m of list) m.skip = true;
+    if (!this.now?.spectator) return;
+    this.popClose?.();
+    this.sayClose?.();
+    this.rolling = false;
+    document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
+    clearTimeShift();
+    document.getElementById('curtain')?.classList.remove('on', 'flash');
+    this.closeDialog();
+    this.skipNow?.();
+  }
+
+  // 飛ばす 時の 1つ: 見せる だけの 物（文・待つ・音・光・題）は 出さない。あとに のこる 物は すぐに おわりの 形に
+  fastStep(st, msg) {
+    const g = this.game;
+    const [op, ...a] = st;
+    switch (op) {
+      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'hideMe': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
+        this.step(st, msg);
+        return;
+      case 'move':
+        g.field.moveActor(a[0], a[1], a[2]);
+        g.field.finishMoves();
+        return;
+      case 'ride':
+        g.field.ride(a[0], a[1]);
+        g.field.finishMoves();
+        return;
+      case 'look':
+        g.field.lookAt = a.length >= 2 ? { x: a[0], y: a[1] } : null;
+        return;
+      case 'c10Wide':
+        setWide10a(g.field, !!a[0]);
+        return;
+      case 'bgm': // 戦いの 曲は 止めない。戦いの あとの 曲だけ おぼえる
+        g.scriptBgm = a[0];
+        return;
+      default:
     }
   }
 
@@ -77,6 +132,8 @@ export class ScriptPlayer {
     this.popClose?.();
     this.queue = [];
     this.running = false;
+    this.now = null;
+    this.skipNow = null;
     this.advance = null;
     this.closeDialog();
   }
@@ -320,9 +377,11 @@ export class ScriptPlayer {
         clearTimeout(autoTimer);
         g.input.pop(h);
         this.advance = null;
+        this.sayClose = null;
         resolve();
       };
       let autoTimer = null;
+      this.sayClose = () => { if (!done) finishType(); close(); };
       this.advance = () => {
         if (!done) finishType();
         else {

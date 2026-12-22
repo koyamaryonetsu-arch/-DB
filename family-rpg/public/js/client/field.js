@@ -833,6 +833,25 @@ export class Field {
       a.moving = true;
     });
   }
+  // 動いて いる とちゅうの 役者・トロッコを、道の おわりへ（戦いの 間は field.update が 止まるので、戦いが 始まる 時に よぶ。まって いる 台本も 進む）
+  finishMoves() {
+    for (const a of this.actors.values()) {
+      const e = a.path?.[a.path.length - 1];
+      if (e) { a.x = e.x; a.y = e.y; a.lift = e.lift ?? a.lift; }
+      a.path = [];
+      a.moving = false;
+      const done = a.onDone;
+      a.onDone = null;
+      done?.();
+    }
+    const r = this.riding;
+    if (r) {
+      const e = r.pts[r.pts.length - 1];
+      if (e) { this.me.x = e.x; this.me.y = e.y; }
+      this.riding = null;
+      r.resolve?.();
+    }
+  }
   updateActors(dt) {
     for (const a of this.actors.values()) {
       if (!a.moving) continue;

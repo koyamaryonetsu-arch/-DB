@@ -1,0 +1,160 @@
+// 第135回: 家族で 場面を 見て いる 時に 戦いが 始まったら、見て いる 人の 残りの 場面は 必ず 終わる（client/ui/script.js の skipForBattle）
+//   前は リーダーが 先に 戦いに 入ると、2人目の 画面に 会話の 窓と 全面の 板（.talk-catcher）が 残り、コマンドが 押せなかった
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+// ───── 小さな 画面（DOM の まね。この テストに いる 所だけ）─────
+class El {
+  constructor(tag) { this.tag = tag; this.kids = []; this.parent = null; this.style = { setProperty() {} }; this.on = {}; this.txt = ''; this.cls = new Set(); this.width = 64; this.height = 64; this.dataset = {}; const c = this.cls; this.classList = { add: (...a) => a.forEach((x) => c.add(x)), remove: (...a) => a.forEach((x) => c.delete(x)), contains: (x) => c.has(x), toggle: (x, v = !c.has(x)) => { if (v) c.add(x); else c.delete(x); return v; } }; }
+  get className() { return [...this.cls].join(' '); }
+  set className(v) { this.cls.clear(); for (const x of String(v).split(/\s+/)) if (x) this.cls.add(x); }
+  get textContent() { return this.txt + this.kids.map((k) => k.textContent).join(''); }
+  set textContent(v) { this.txt = String(v); this.kids = []; }
+  set innerHTML(v) { this.txt = String(v); this.kids = []; }
+  get innerHTML() { return this.txt; }
+  get children() { return this.kids; }
+  get isConnected() { let e = this; while (e.parent) e = e.parent; return e === body; }
+  append(...a) { for (const k of a) { if (!(k instanceof El)) continue; k.remove(); k.parent = this; this.kids.push(k); } }
+  prepend(...a) { this.append(...a); }
+  remove() { if (this.parent) this.parent.kids = this.parent.kids.filter((k) => k !== this); this.parent = null; }
+  setAttribute() {} getAttribute() { return null; } addEventListener(k, f) { this.on[k] = f; } removeEventListener() {} scrollIntoView() {} focus() {} blur() {}
+  getContext() { return new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'getImageData' || k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(64 * 64 * 4) }) : () => ({ addColorStop() {} })), set: (t, k, v) => { t[k] = v; return true; } }); }
+  all() { return this.kids.flatMap((k) => [k, ...k.all()]); }
+  querySelectorAll(sel) { return sel.split(',').flatMap((s) => { const m = /\.([\w-]+)$/.exec(s.trim()); return m ? this.all().filter((k) => k.cls.has(m[1])) : []; }); }
+  querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+}
+const body = new El('body');
+const ids = Object.fromEntries(['ui', 'fx', 'curtain'].map((id) => { const e = new El('div'); body.append(e); return [id, e]; }));
+globalThis.Node = El;
+globalThis.document = { body, head: new El('head'), documentElement: new El('html'), createElement: (t) => new El(t), createTextNode: (t) => { const e = new El('#'); e.txt = t; return e; }, getElementById: (id) => ids[id] || null, querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), addEventListener() {} };
+globalThis.requestAnimationFrame = (f) => { const t = setTimeout(() => f(performance.now()), 16); t.unref?.(); return t; };
+Object.assign(globalThis, { devicePixelRatio: 1, innerWidth: 390, innerHeight: 664 });
+
+const { Game } = await import('../public/js/client/game.js'); // 先に 読む（店の 窓が たがいに 読み合う ので 順番が いる）
+const { ScriptPlayer } = await import('../public/js/client/ui/script.js');
+const fieldMod = await import('../public/js/client/field.js');
+const Field = Object.values(fieldMod).find((c) => typeof c === 'function' && c.prototype?.moveActor);
+
+function screen() {
+  ids.ui.kids = []; ids.fx.kids = []; ids.curtain.className = '';
+  const log = { ack: 0, sound: [], pos: [], objective: null };
+  const field = Object.assign(Object.create(Field.prototype), { actors: new Map(), scriptHidden: new Set(), me: { x: 1, y: 1 }, riding: null, lookAt: null, nightOverride: null, weatherOverride: null, hideMe: false, hideGuests: false, areaBgm: () => 'town' });
+  const stack = [];
+  const g = {
+    field, me: { name: 'ミナ' }, sid: 's2', party: { objective: '' }, busy: false, scriptEnded: false, ended: 0,
+    input: { stack, push: (h) => stack.push(h), pop: (h) => { const i = stack.lastIndexOf(h); if (i >= 0) stack.splice(i, 1); } },
+    audio: new Proxy({}, { get: (_, k) => (...a) => { log.sound.push([k, ...a]); } }),
+    net: { send: (m) => { if (m.t === 'ack') log.ack++; } },
+    fade: (out) => { ids.curtain.classList.toggle('on', out); return new Promise((r) => { setTimeout(r, 480); }); },
+    flash: () => new Promise((r) => { setTimeout(r, 280); }),
+    applyPos: (map, x, y) => { log.pos.push([map, x, y]); },
+    refreshObjective() {}, setObjective() {}, endScript() { this.ended++; this.busy = false; },
+  };
+  const p = new ScriptPlayer(g);
+  const clean = (what) => {
+    assert.equal(p.running, false, `${what}: 場面が 終わる`);
+    assert.ok(!body.querySelector('.talk-catcher') && !body.querySelector('.dialog') && !body.querySelector('.mon-pop') && !body.cls.has('talking'), `${what}: 窓も 板も ない`);
+    assert.equal(ids.fx.kids.length, 0, `${what}: 上に かさねた 絵が ない`);
+    assert.ok(!ids.curtain.cls.has('on'), `${what}: 暗い まま に ならない`);
+    assert.equal(stack.length, 0, `${what}: ボタンを 横取り しない`);
+    assert.ok([...field.actors.values()].every((a) => !a.moving) && !field.riding, `${what}: 動きかけの 人が いない`);
+  };
+  return { g, p, field, log, clean };
+}
+const tick = (ms = 0) => new Promise((r) => { setTimeout(r, ms); });
+const A = ['actor', 'a', { sprite: 'boy', x: 1, y: 1 }];
+// だいほんの 命令 ぜんぶ（client/ui/script.js の step の case と 同じ。ふえたら ここに 足す）
+const OPS = {
+  say: ['say', '村人', 'こんにちは。とても 長い お話です。'], choice: ['choice', 'どうする？', ['はい', 'いいえ']], askText: ['askText', '名前', {}],
+  fade: ['fade', 'out'], flash: ['flash'], shake: ['shake'], night: ['night', true], clock: ['clock', 5], bgm: ['bgm', null], sfx: ['sfx', 'item'], wait: ['wait', 1500],
+  actor: A, move: ['move', 'a', [[5, 1], [5, 9, 2]]], face: ['face', 'a', 'up'], remove: ['remove', 'zz'], chapter: ['chapter', '第1章', '旅立ち'], roll: ['roll', { lines: [['t', 'あ']], end: '完' }],
+  timeShift: ['timeShift', 'in', null, 'past'], teleport: ['teleport', 'overworld', 3, 4, 'up', [['s2', 3, 4, 1]]], objective: ['objective', 'つぎへ'], guestHide: ['guestHide', true], hideNpc: ['hideNpc', 'n1'],
+  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], crest: ['crest'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], weather: ['weather', 'snow'],
+  c10Wide: ['c10Wide', false], look: ['look', 7, 8],
+};
+const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });
+
+test('命令の 一らん: 画面が 知って いる 命令は 全部 しらべて いる', () => {
+  const src = readFileSync(new URL('../public/js/client/ui/script.js', import.meta.url), 'utf8');
+  const step = src.slice(src.indexOf('  async step(st, msg) {'), src.indexOf('  // ───── メッセージ ─────'));
+  assert.deepEqual([...new Set([...step.matchAll(/^ {6}case '(\w+)'/gm)].map((m) => m[1]))].sort(), Object.keys(OPS).sort());
+});
+
+test('見て いる 人: どの 命令の とちゅうで 戦いが 始まっても、場面は すぐ 終わる', async () => {
+  for (const [op, st] of Object.entries(OPS)) {
+    const { g, p, field, log, clean } = screen();
+    p.enqueue(msg([A, st, ['say', null, 'つづき'], ['move', 'a', [[8, 8]]], ['wait', 1500]]));
+    p.enqueue(msg([['say', null, 'もっと つづき'], ['fade', 'out'], ['actor', 'b', { sprite: 'girl', x: 2, y: 2 }], ['bgm', 'boss']]));
+    await tick(5);
+    log.sound.length = 0;
+    p.skipForBattle();
+    g.input.stack.length = 0; // すぐ 後に closeFieldUI が 空に する（game.js の onBattleStart）
+    await tick();
+    clean(op);
+    assert.equal(log.ack, 0, `${op}: 見て いる 人は 返事を しない`);
+    assert.deepEqual([field.actors.get('a').x, field.actors.get('a').y], [8, 8], `${op}: 人は 道の 終わりに いる`);
+    assert.ok(field.actors.has('b'), `${op}: 後の 場面で 出る 人も いる（戦いの 後の 台本が 片づける）`);
+    assert.equal(g.scriptBgm, 'boss');
+    assert.ok(!log.sound.some(([k]) => k === 'play' || k === 'stop'), `${op}: 戦いの 曲を 止めない`);
+    await tick(op === 'flash' || op === 'fade' ? 520 : 30);
+    clean(`${op}（少し 後）`);
+  }
+});
+
+test('飛ばしても、あとに 残る ことは リーダーと 同じ（人の 場所・かくした 人・自分の 場所・目標）', async () => {
+  const steps = [A, ['say', null, 'あ'], ['move', 'a', [[4, 4]], { nowait: true }], ['actor', 'c', { sprite: 'girl', x: 3, y: 3 }], ['remove', 'c'], ['hideNpc', 'n1'], ['hideNpc', 'n2'], ['hideNpc', 'n2', false], OPS.teleport, OPS.objective, OPS.look, ['look'], ['night', true], ['night', false], ['face', 'a', 'left']];
+  const { g, p, field, log, clean } = screen();
+  p.enqueue(msg(steps));
+  await tick(3);
+  p.skipForBattle();
+  await tick();
+  clean('まとめて');
+  const a = field.actors.get('a');
+  assert.deepEqual([a.x, a.y, a.dir], [4, 4, 'left']);
+  assert.deepEqual([...field.actors.keys()], ['a']);
+  assert.deepEqual([...field.scriptHidden], ['n1']);
+  assert.deepEqual(log.pos, [['overworld', 3, 4]]);
+  assert.equal(g.party.objective, 'つぎへ');
+  assert.equal(field.lookAt, null);
+  assert.equal(field.nightOverride, null);
+  // 戦いの 後の 場面は ふつうに 見る
+  p.enqueue(msg([['say', null, '勝った！'], ['remove', 'a']]));
+  await tick(3);
+  assert.ok(p.running && body.querySelector('.dialog'), '戦いの 後の 文は 読める');
+  p.advance(); p.advance();
+  await tick(3);
+  clean('戦いの 後');
+  assert.equal(field.actors.size, 0);
+});
+
+test('自分が 進めて いる 台本は 飛ばさない（答えを サーバーが 待って いる）・動きだけ 終わらせる', async () => {
+  const { p, field, log } = screen();
+  p.enqueue(msg([A, ['move', 'a', [[6, 6]]], ['say', null, '自分の 話']], { spectator: false }));
+  await tick(3);
+  p.skipForBattle();
+  await tick(3);
+  assert.deepEqual([field.actors.get('a').x, field.actors.get('a').y], [6, 6]);
+  assert.ok(p.running && body.querySelector('.dialog') && log.ack === 0);
+  p.advance(); p.advance();
+  await tick(3);
+  assert.equal(log.ack, 1);
+  assert.ok(!p.running);
+});
+
+test('ゲームの 画面: 戦いの 始まりで 必ず 飛ばす・前の 戦いの けっかを 読む 間に 来た 場面も、次の 戦いが 始まったら 飛ばす', async () => {
+  // 戦いの 始まり（窓を 消して から 画面が 光る）
+  const calls = [];
+  const g = Object.assign(Object.create(Game.prototype), { waiters: [], state: 'battle', menu: { close() {} }, battleClosing: true, script: { skipForBattle: () => calls.push('skip'), enqueue: (m) => calls.push(m), running: true }, closeFieldUI: () => calls.push('close'), audio: { sfx() {} }, flash: () => new Promise(() => {}) });
+  const m1 = msg([['say', null, '次の ボスの 前']]);
+  const p1 = g.onMessage({ t: 'script', ...m1 });
+  g.onBattleStart({ id: 'b2' });
+  assert.deepEqual(calls, ['skip', 'close']);
+  const m2 = msg([['say', null, '次の ボスの 後']]);
+  const p2 = g.onMessage({ t: 'script', ...m2 });
+  g.battleClosing = false;
+  g.state = 'field';
+  for (const w of g.battleWaiters) w();
+  await Promise.all([p1, p2]);
+  assert.deepEqual(calls.slice(2).map((m) => !!m.skip), [true, false]);
+});

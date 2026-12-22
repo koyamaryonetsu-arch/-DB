@@ -511,7 +511,12 @@ export class Game {
         break;
       case 'script':
         this.scriptEnded = false;
-        await this.waitBattleClosed();
+        {
+          // まって いる 間に 次の 戦いが 始まった（前の 戦いの けっかを ゆっくり 読んで いた など）: 見て いる だけの 場面は 飛ばす
+          const n = this.battleCount || 0;
+          await this.waitBattleClosed();
+          if (m.spectator && n !== (this.battleCount || 0)) m.skip = true;
+        }
         this.script.enqueue(m);
         break;
       case 'scriptEnd':
@@ -827,7 +832,9 @@ export class Game {
   }
 
   async onBattleStart(m) {
+    this.battleCount = (this.battleCount || 0) + 1;
     this.menu.close();
+    this.script.skipForBattle();
     this.closeFieldUI();
     if (this.battle) {
       this.battle.destroy();
@@ -840,6 +847,7 @@ export class Game {
       this.audio.sfx('encounter');
       this.state = 'battle-intro';
       await this.flash();
+      if (this.battleEvBuf === buf) document.getElementById('curtain')?.classList.remove('on'); // 飛ばした 場面の 暗転を のこさない
     }
     if (this.battleEvBuf !== buf) return; // その 間に べつの 戦いが はじまった
     this.battleEvBuf = null;
