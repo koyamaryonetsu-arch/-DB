@@ -22,7 +22,7 @@ const CSS = `
   .tavern-panel .main { max-height: 100%; align-self: start; }
 }
 @media (orientation: portrait) {
-  body.big-text .st-mon .tv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.big-text .st-mon .tv-stats { font-size: 0.78em; gap: 0 0.6em; }
   body.big-text .eq-pick.big-pick { grid-template-rows: auto auto auto minmax(11.5em, 1fr) minmax(0, auto); }
   body.big-text .eq-pick.big-pick .menu .item.eq-opt { font-size: 0.94em; padding-top: 0.2em; padding-bottom: 0.25em; }
   body.big-text .eq-pick.big-pick .menu .item.eq-opt .eq-sc .sc { min-width: 0; margin-right: 0.8em; }

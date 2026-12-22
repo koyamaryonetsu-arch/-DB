@@ -216,7 +216,9 @@ async function retryNow(run, h) {
     w.placeSession(m, dest.map, at.x, at.y, dest.dir, true);
   }
   if (others.length) w.broadcastPlayers?.();
-  await run.runSteps([['fade', 'in'], ['say', h.who, 'この先に、さっきの相手がいるよ。\nヒントを思い出して、がんばろう！']]);
+  await run.runSteps([['fade', 'in'], ['say', h.who, 'この先に、さっきの相手がいるよ。\nヒントを思い出して、がんばろう！'], ['sync']]);
+  // 第135回 F4班: 着いて すぐ まわりの 魔物に ぶつかって、せっかくの HP・MPが へらない ように（ボスは かわらない）
+  for (const m of [s, ...others]) m.invuln = Math.max(m.invuln || 0, 5000);
 }
 
 // world.js の tick から（ひまに なった 時に 1回だけ）
