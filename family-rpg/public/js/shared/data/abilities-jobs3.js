@@ -168,7 +168,7 @@ export const JOB3_ABILITIES = {
   ab_yakin: {
     name: '深夜勤務', kana: 'しんやきんむ', kind: 'skill', job: 'parttimer', mp: 0, target: 'self',
     effect: { type: 'charge', mult: 2.0, hpCost: 0.08 },
-    desc: 'ねむい目をこすって、力をためる。自分のHPが少しへるが、次の攻撃の威力が2倍。', cast: '{a}は深夜勤務でがんばっている…', anim: 'charge',
+    desc: 'ねむい目をこすって、力をためる。自分のHPが少しへるが、次の一撃の力が2倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}は深夜勤務でがんばっている…', anim: 'charge',
   },
   ab_tenchou: {
     name: '店長をよぶ', kana: 'てんちょうをよぶ', kind: 'skill', job: 'parttimer', mp: 5, target: 'self',
@@ -232,7 +232,7 @@ export const JOB3_ABILITIES = {
   tk_konjou: {
     name: 'どろんこ根性', kana: 'どろんこごんじょう', kind: 'skill', job: 'tatakiage', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.5 }, { type: 'heal', base: [60, 80], thr: 40 }] },
-    desc: 'どろんこになっても、あきらめない。自分のHPを回復して、次の攻撃の威力が2.5倍。', cast: '{a}はどろんこになっても立ち上がった！', anim: 'charge',
+    desc: 'どろんこになっても、あきらめない。自分のHPを回復して、次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}はどろんこになっても立ち上がった！', anim: 'charge',
   },
   tk_zensha: {
     name: '全社一丸', kana: 'ぜんしゃいちがん', kind: 'skill', job: 'tatakiage', mp: 18, target: 'allies',

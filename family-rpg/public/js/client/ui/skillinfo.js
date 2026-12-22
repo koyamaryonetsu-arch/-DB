@@ -72,7 +72,7 @@ function partText(e, pm, own = false, st = null, tm = TIER_MODS[0]) {
     case 'cure': return `${(e.statuses || []).map((s) => STATUS[s] || s).join('・')}を治す`;
     case 'revive': return `生き返らせる（HP${pct(Math.min(1, (e.hpRatio || 0.25) * tm.healMul))}）`;
     case 'reviveAll': return '倒れた味方みんなを生き返らせる';
-    case 'charge': return `次の攻撃が${num(e.mult)}倍`;
+    case 'charge': return e.mult > 1 ? `次の一撃の力が${num(e.mult)}倍` : ''; // 第135回: ためは 当たった 最初の 1回だけに のる（mult 1 は ためない 技）
     case 'drainHp': return `普通の攻撃の約${num((e.mult ?? 1) * pm)}倍・HPを吸い取る`;
     case 'drainMp': return `MPを${range(e.amount)}吸い取る`;
     case 'cover': return `味方をかばう・${TIER_MODS[0].acts}回行動の間${e.defMult ? `（守備力${num(e.defMult)}倍）` : ''}`;

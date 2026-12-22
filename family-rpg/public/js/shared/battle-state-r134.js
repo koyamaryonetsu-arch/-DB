@@ -28,17 +28,37 @@ export function stateR134Pub(c) {
 
 const fmt = (x) => String(Math.round(x * 10) / 10);
 
-// 力を ためた（battle.js の applyAbility の charge）。was … ためる 前の 倍
-export function chargeLine(c, was, ev) {
-  if (!c || !ev) return;
-  if ((c.charge || 1) > (was || 1)) ev.lines.push(`${c.name}の次の攻撃が${fmt(c.charge)}倍になる！`);
+// 力を ためた（battle.js の applyAbility の charge）。was … ためる 前の 倍・mult … この 技の 倍
+//   第135回 F2: mult が 1 の 技（界王拳・ひじんけっそう・禁断の契約 など。HPを けずる だけで 力は ためない）は 何も 言わない
+export function chargeLine(c, was, ev, mult = Infinity) {
+  if (!c || !ev || !(mult > 1)) return;
+  // 「攻撃」では なく「一撃の力」… ためは 最初に 当たった 1回の 攻撃力に だけ のる（何回も 当たる 技の 合計は 2倍に ならない）
+  if ((c.charge || 1) > (was || 1)) ev.lines.push(`${c.name}の次の一撃の力が${fmt(c.charge)}倍になる！`);
   else ev.lines.push(`${c.name}の力は、もうたまっている！`);
 }
 
-// ためた 力を 使った（physHit。1回の 行動で 1回 だけ 言う）
-const usedOn = new WeakSet();
+// 止められる 前触れ（effect.chant）が 呪文か。職業クエストの 投球・シャッフル、闘技場の まい などは「技」
+export const chantIsSpell = (a) => a?.kind === 'spell' || !!a?.spellLike || /呪文/.test(a?.name || '');
+export const chantWord = (spell) => (spell ? '呪文' : '技');
+
+// ためた 力を 使った（1回の 行動で 1人 1回 だけ 言う。攻撃した 人と 反撃した 人が どちらも 使う ことも ある）
+const usedOn = new WeakMap();
 export function chargeUsedLine(c, ev) {
-  if (!c || !ev || usedOn.has(ev)) return;
-  usedOn.add(ev);
+  if (!c || !ev) return;
+  const who = usedOn.get(ev) || new Set();
+  if (who.has(c)) return;
+  usedOn.set(ev, who.add(c));
   ev.lines.push(`${c.name}は、ためた力を解き放った！`);
+}
+
+// 第135回 F2: 反撃など（physHit を 通らない 物理）で ためた 力を 使ったか。b.calcPhys の かわりに よぶ
+//   使った 時は 文と、画面への 知らせ（ev.upd。攻撃が 外れた 時は damage が 入れない ので「ため」の 札が のこって いた）
+export function calcPhysCharge(b, c, t, eff, ev, powMult, element) {
+  const was = c.charge > 1;
+  const res = b.calcPhys(c, t, eff, powMult, element);
+  if (was && !(c.charge > 1)) {
+    chargeUsedLine(c, ev);
+    if (!ev.upd.includes(c)) ev.upd.push(c);
+  }
+  return res;
 }

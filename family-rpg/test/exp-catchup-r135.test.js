@@ -1,0 +1,55 @@
+// 第135回 F2: 経験値の 追いつきの 境目が なめらか（data/exp-slow.js の catchUpMult・docs/plan-r135-review.md の「F2 実装メモ」）
+//   前は 追いついた とたんに 8〜12倍 かかった（第4部 第2章の 道で Lv139 → Lv140）
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
+import { registerSdVariants, ensureSdTable } from '../public/js/shared/data/secret.js';
+import { STORY_ACTS, tableFights, fightsFor, actFights } from '../tools/exp-catchup.mjs';
+
+test('第135回 F2: 追いつきの 倍率 … 5つ 下までは 1・近づくほど 少しずつ へる・追いついたら 表の 倍率（はしは つながって いる）', () => {
+  assert.equal(CATCH_FADE, 5);
+  for (let lv = 100; lv <= storyTopLv() + STORY_MARGIN; lv++) {
+    const m = levelExpMult(lv);
+    const at = (gap) => catchUpMult(lv, lv + gap);
+    if (lv + CATCH_FADE <= storyTopLv() + STORY_MARGIN) assert.equal(at(CATCH_FADE), 1, `Lv${lv}`);
+    assert.equal(at(0), m);
+    assert.equal(at(-20), m);
+    for (let gap = 1; gap <= CATCH_FADE; gap++) {
+      assert.ok(at(gap) >= at(gap - 1), `Lv${lv} 差${gap}: 近いほど 少ない`);
+      assert.ok(at(gap) <= at(gap - 1) * 2.4, `Lv${lv} 差${gap}: 1つで 2.4倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
+    }
+  }
+  // Lv99 いか・戦い いがい（追いつき なし）は 今までと 同じ
+  assert.equal(catchUpMult(99, 101), 1);
+  assert.equal(catchUpMult(140), levelExpMult(140));
+  assert.equal(expGain({ level: 140 }, 10000, 142), Math.round(10000 * catchUpMult(140, 142)));
+});
+
+test('第135回 F2: 同じ 場所で レベルが 1つ 上がっても、次の レベルまでの 戦いは 急に ふえない（道・塔・ひみつのダンジョンの 階）', () => {
+  for (const id of ['t13a_road', 't13d_tower']) {
+    const f = tableFights(id);
+    for (let L = 125; L < 155; L++) {
+      const a = fightsFor(L, f), b = fightsFor(L + 1, f);
+      assert.ok(b < a * 2.4, `${id} Lv${L}→${L + 1}: ${a.toFixed(1)}回 → ${b.toFixed(1)}回`);
+    }
+  }
+  // 前（境目 なし）は 7倍より 大きかった
+  const road = tableFights('t13a_road');
+  assert.ok(fightsFor(140, road, 0) / fightsFor(139, road, 0) > 7);
+  registerSdVariants();
+  for (const L of [125, 137]) {
+    for (let fl = L - 6; fl <= L + 6; fl++) {
+      const a = fightsFor(L, tableFights(ensureSdTable(fl), fl)), b = fightsFor(L, tableFights(ensureSdTable(fl + 1), fl + 1));
+      assert.ok(a < b * 2.4, `ひみつの${fl}階 → ${fl + 1}階 Lv${L}: ${a.toFixed(1)}回 → ${b.toFixed(1)}回`);
+    }
+  }
+});
+
+test('第135回 F2: 物語の ボスの レベルには、その 場所で 無理なく 届く（よけいに かかる 戦いは どの 章も 4割・30回 まで）', () => {
+  let prev = 96;
+  for (const [name, pre, boss] of STORY_ACTS) {
+    const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
+    assert.ok(now <= was * 1.4 && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);
+    prev = boss;
+  }
+});

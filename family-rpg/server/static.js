@@ -8,11 +8,13 @@
 // ・index.html は 今までどおり 毎回 たしかめる（no-cache）。字の ファイルは 30日
 // ・版 ＝ version.json の sha。ない 時（開発中）や、起動の あとに ファイルが かわった 時は、
 //   ファイルの ようす（大きさ・時こく）から 作る（ファイルが かわれば 版も かわる）
+// ・第135回 F2: JS・CSS は コメントだけの 行と 字下げを 取って 送る（server/slim.js。1つずつの ファイルも パックも 同じ 中み）
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { stampImports, stampHtml, stampable, shortVersion, contentHash } from './stamp.js';
+import { slim, slimmable } from './slim.js';
 
 export const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -68,6 +70,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
   const cache = new Map(); // file → { key, body, etag, hash（もとの 中みの ハッシュ）, enc: { br, gzip } }
   const startFp = fingerprint(root);
   let ver = { v: '', fp: '', at: 0 };
+  const slims = new Map(); // slimSource の おぼえ（entry と パックで わけあう）
   // いまの 版。index.html の ときは かならず しらべなおす（ほかは 2秒に 1回まで）
   function version(fresh = false) {
     const now = Date.now();
@@ -85,7 +88,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
     const key = `${st.size}:${st.mtimeMs}:${v}`;
     const old = cache.get(file);
     if (old && old.key === key) return old;
-    const raw = fs.readFileSync(file);
+    const raw = slimmable(rel) ? Buffer.from(slimSource(root, rel, slims)) : fs.readFileSync(file);
     let body = raw;
     if (stampable(rel)) body = Buffer.from(stampImports(raw.toString('utf8'), v));
     else if (rel === 'index.html') body = Buffer.from(stampHtml(raw.toString('utf8'), v, date, { sw, pack: true }));
@@ -164,7 +167,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
   let packs = { v: '', manifest: null, pack: null };
   function packFor(v) {
     if (packs.v === v && packs.manifest) return packs;
-    const { manifest: m, pack: p } = buildPack(root, v);
+    const { manifest: m, pack: p } = buildPack(root, v, slims);
     const mBody = Buffer.from(JSON.stringify(m));
     const pBody = Buffer.from(JSON.stringify(p));
     const pk = { body: null, size: pBody.length, etag: `W/"${contentHash(pBody)}"`, enc: {} };
@@ -217,16 +220,31 @@ function failPack(res) {
   } catch { /* */ }
 }
 
+// 送る 中み（JS・CSS の コメントだけの 行と 字下げを 取った 文字。?v= を つける 前）
+//   memo … file → { key, text }。大きさ・時こくが 同じなら 作りなおさない
+export function slimSource(root, rel, memo = null) {
+  const file = path.join(root, rel);
+  if (!memo) return slim(rel, fs.readFileSync(file, 'utf8'));
+  const st = fs.statSync(file);
+  const key = `${st.size}:${st.mtimeMs}`;
+  const old = memo.get(rel);
+  if (old && old.key === key) return old.text;
+  const text = slim(rel, fs.readFileSync(file, 'utf8'));
+  memo.set(rel, { key, text });
+  return text;
+}
+
 // パックを 作る（家族サーバーと tools/build-site.mjs で 同じ もの）
-export function buildPack(root, v) {
+export function buildPack(root, v, memo = null) {
   const manifest = { v, size: 0, files: {} };
   const pack = { v, files: {} };
   for (const rel of listPackFiles(root)) {
-    const buf = fs.readFileSync(path.join(root, rel));
+    const text = slimSource(root, rel, memo);
+    const buf = Buffer.from(text);
     const h = contentHash(buf);
     manifest.files[rel] = h;
     manifest.size += buf.length;
-    pack.files[rel] = [h, buf.toString('utf8')];
+    pack.files[rel] = [h, text];
   }
   return { manifest, pack };
 }

@@ -13,6 +13,7 @@
 import { JOBS } from './data/jobs.js';
 import { abilityRole } from './data/abilities.js';
 import { evMods } from './skill-tier.js';
+import { calcPhysCharge } from './battle-state-r134.js'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 // 剣気の きまり（passive.critStack。剣聖で ない 人は null）
 export const critStackOf = (c) => (c?.side === 'ally' ? JOBS[c.job]?.passive?.critStack || null : null);
@@ -115,7 +116,7 @@ export function r51bPerform(b, c, cmd, ev) {
   const stop = b.rng.chance(Math.min(1, (y.chance ?? 1) * (c.boss ? 0.5 : 1)));
   ev.lines.push(`${by.name}「読みどおりだ！」`);
   ev.yomiHit = { by: by.id, who: c.id, stop };
-  const res = b.calcPhys(by, c, { mult: y.mult ?? 2 }, 1, 'phys');
+  const res = calcPhysCharge(b, by, c, { mult: y.mult ?? 2 }, ev, 1, 'phys');
   ev.fx = { type: 'ability', anim: 'ox_tk_yomi_hit', actor: by.id, targets: [c.id], side: by.side };
   if (res.miss) {
     ev.lines.push(`${c.name}はひらりと身をかわした！`);

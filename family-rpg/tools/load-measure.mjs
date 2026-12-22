@@ -1,7 +1,7 @@
 // はじめの 読みこみを はかる（家族サーバー ＋ スマホの 回線の まね）
 //
 // つかいかた:
-//   node tools/load-measure.mjs [--net 4g,slow4g] [--runs 2] [--cpu 4] [--out 結果.json] [--http] [--nopack] [--keep]
+//   node tools/load-measure.mjs [--net 4g,slow4g] [--runs 2] [--cpu 4] [--out 結果.json] [--http] [--nopack] [--keep] [--first]
 //
 // ・この フォルダの public/ と server/ を 一時フォルダに コピーして 家族サーバーを 立てる
 //   （自動更新は 切る。version.json は にせの sha）
@@ -13,6 +13,7 @@
 // ・3つの 場面: はじめて（キャッシュ 空）→ 2回目（開きなおし）→ 更新の あと（版が かわり、5ファイルだけ 中みが かわる）
 // ・はかる もの: 通信の 回数（サーバーに とどいた 数）・送られた バイト（回線の 上の 下り）・
 //   タイトル画面（.title-screen）が 出る までの 時間・JS を 動かした 時間（CDP の ScriptDuration）
+// ・--first: 「はじめて」の 場面だけ（はやい）
 // ・--cpu 4: CPU を 4倍 おそく（スマホの まね）
 // ・Playwright と chromium は 下の PW / CHROME（かんきょう変数 PLAYWRIGHT_MJS / CHROME_PATH で かえられる）
 import fs from 'node:fs';
@@ -131,7 +132,21 @@ export function createFront(backend, { tls } = {}) {
   return { server, log };
 }
 
-const listen = (srv) => new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok(srv.address().port)));
+// 一時フォルダ: MEASURE_TMP（なければ os.tmpdir）・使う ポート: MEASURE_PORTS=3240-3249 の ように きめられる（なければ 空いて いる もの）
+const PORTS = (() => { const m = /^(\d+)-(\d+)$/.exec(process.env.MEASURE_PORTS || ''); return m ? Array.from({ length: m[2] - m[1] + 1 }, (_, i) => Number(m[1]) + i) : null; })();
+let portAt = 0;
+async function listen(srv) {
+  for (let i = 0; i < (PORTS?.length || 1); i++) {
+    const port = PORTS ? PORTS[portAt++ % PORTS.length] : 0;
+    const got = await new Promise((ok, ng) => {
+      const bad = (e) => (e.code === 'EADDRINUSE' && PORTS ? ok(0) : ng(e));
+      srv.once('error', bad);
+      srv.listen(port, '127.0.0.1', () => { srv.off('error', bad); ok(srv.address().port); });
+    });
+    if (got) return got;
+  }
+  throw new Error('空いて いる ポートが ありません（MEASURE_PORTS）');
+}
 async function freePort() {
   const s = net.createServer();
   const p = await listen(s);
@@ -165,7 +180,7 @@ export const CHANGED = [
   'public/js/shared/data/monsters.js', 'public/js/shared/world/world.js',
 ];
 function changeFiles(app, tag) {
-  for (const f of CHANGED) fs.appendFileSync(path.join(app, f), `\n// measure ${tag}\n`);
+  for (const f of CHANGED) fs.appendFileSync(path.join(app, f), `\nglobalThis.__kzMeasure = '${tag}';\n`); // コメントは 送る 時に 取れる（server/slim.js）ので コードで
 }
 
 // ───── 1回 はかる ─────
@@ -233,11 +248,12 @@ async function visit(context, url, front, shaper, { cpu = 1 } = {}) {
   return r;
 }
 
-export async function measure({ nets = ['4g', 'slow4g'], cpu = 1, runsN = 1, warmMs = 8000, useHttp = false, nopack = false, keep = false, log = console.log } = {}) {
+export async function measure({ nets = ['4g', 'slow4g'], cpu = 1, runsN = 1, warmMs = 8000, useHttp = false, nopack = false, keep = false, firstOnly = false, log = console.log } = {}) {
   const { chromium } = await import(pathToFileURL(PW).href);
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-measure-'));
+  const tmp = fs.mkdtempSync(path.join(process.env.MEASURE_TMP || os.tmpdir(), 'kizuna-measure-'));
   const tls = useHttp ? null : makeCert(tmp);
-  const browser = await chromium.launch({ executablePath: CHROME, args: tls ? [`--ignore-certificate-errors-spki-list=${tls.spki}`] : [] });
+  const launch = () => chromium.launch({ executablePath: CHROME, args: tls ? [`--ignore-certificate-errors-spki-list=${tls.spki}`] : [] });
+  let browser = firstOnly ? null : await launch();
   const results = {};
   try {
     for (const name of nets) {
@@ -255,23 +271,27 @@ export async function measure({ nets = ['4g', 'slow4g'], cpu = 1, runsN = 1, war
         const shaper = createShaper(frontPort, prof);
         const shapePort = await listen(shaper.server);
         const url = `${tls ? 'https' : 'http'}://localhost:${shapePort}/${nopack ? '?nopack' : ''}`;
+        // --first: ブラウザは サーバーの したくが できてから 開く（はじめての 場面だけ）
+        if (firstOnly) { await new Promise((r) => setTimeout(r, warmMs)); await browser?.close(); browser = await launch(); }
         const context = await browser.newContext({ ignoreHTTPSErrors: true, serviceWorkers: 'allow' });
         await context.addInitScript(TITLE_WATCH);
         const row = {};
         log(`-- ${prof.label} ${url}（${run + 1}回目の はかり）`);
         // サーバーが 起動の あとに ファイルを ちぢめ おわるまで 少し まつ（家族が 開く 前に おわっている はず）
-        await new Promise((r) => setTimeout(r, warmMs));
+        if (!firstOnly) await new Promise((r) => setTimeout(r, warmMs));
         row.first = await visit(context, url, front, shaper, { cpu });
         log('  はじめて', JSON.stringify(row.first));
-        row.second = await visit(context, url, front, shaper, { cpu });
-        log('  2回目  ', JSON.stringify(row.second));
-        await stopServer(proc);
-        changeFiles(app, name);
-        writeVersion(app, `measure1111111111111111111111111111${name}`.slice(-40));
-        proc = await startServer(app, data, srvPort);
-        await new Promise((r) => setTimeout(r, warmMs));
-        row.update = await visit(context, url, front, shaper, { cpu });
-        log('  更新あと', JSON.stringify(row.update));
+        if (!firstOnly) {
+          row.second = await visit(context, url, front, shaper, { cpu });
+          log('  2回目  ', JSON.stringify(row.second));
+          await stopServer(proc);
+          changeFiles(app, name);
+          writeVersion(app, `measure1111111111111111111111111111${name}`.slice(-40));
+          proc = await startServer(app, data, srvPort);
+          await new Promise((r) => setTimeout(r, warmMs));
+          row.update = await visit(context, url, front, shaper, { cpu });
+          log('  更新あと', JSON.stringify(row.update));
+        }
         await context.close();
         await stopServer(proc);
         shaper.server.close();
@@ -281,13 +301,14 @@ export async function measure({ nets = ['4g', 'slow4g'], cpu = 1, runsN = 1, war
       // 時間は いちばん 速かった 回（ほかの 仕事で PC が いそがしい 時の ぶれを へらす）
       const pick = {};
       for (const k of ['first', 'second', 'update']) {
-        const all = runs.map((r) => r[k]);
+        const all = runs.map((r) => r[k]).filter(Boolean);
+        if (!all.length) continue;
         pick[k] = { ...all.reduce((a, b) => (b.titleMs < a.titleMs ? b : a)), titles: all.map((r) => r.titleMs) };
       }
       results[name] = pick;
     }
   } finally {
-    await browser.close();
+    await browser?.close();
     if (!keep) fs.rmSync(tmp, { recursive: true, force: true });
   }
   return results;
@@ -375,7 +396,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     process.exit(0);
   }
   const nets = String(opt('--net', '4g,slow4g')).split(',').filter((n) => NETS[n]);
-  const res = await measure({ nets, runsN: Number(opt('--runs', 1)), warmMs: Number(opt('--warm', 8000)), cpu: Number(opt('--cpu', 1)), useHttp: args.includes('--http'), nopack: args.includes('--nopack'), keep: args.includes('--keep') });
+  const res = await measure({ nets, runsN: Number(opt('--runs', 1)), warmMs: Number(opt('--warm', 8000)), cpu: Number(opt('--cpu', 1)), useHttp: args.includes('--http'), nopack: args.includes('--nopack'), keep: args.includes('--keep'), firstOnly: args.includes('--first') });
   console.log('\n' + table(res));
   const out = opt('--out', '');
   if (out) fs.writeFileSync(out, JSON.stringify(res, null, 2));
