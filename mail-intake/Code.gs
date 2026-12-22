@@ -152,7 +152,8 @@ function importCaseEmails() {
     // 取込対象は「直近に届いたメール」だけ。過去メールは遡って登録しない（newer_than:2d＋下の時間ガード）
     // ※Gmailのラベルは1通ごと。処理済みのやり取りでも、新しい返信には印が無いので再び拾われる
     //   （＝返信は進捗として扱いたいので、これ自体は正しい）。重複しないよう下の「記録」で判定する。
-    var q = 'label:' + SRC_LABEL + ' -label:' + DONE_LABEL + ' -label:' + UPD_LABEL +
+    // コールセンター（セントラル・アイ）のメールは、ラベルが無くても取り込む（2026-12-22）
+    var q = '{label:' + SRC_LABEL + ' ' + CALLCENTER_DOMAINS_().map(function (d) { return 'from:' + d; }).join(' ') + '} -label:' + DONE_LABEL + ' -label:' + UPD_LABEL +
             ' -label:' + SKIP_LABEL + ' -label:' + DUP_LABEL + ' -label:' + OLD_LABEL +
             ' -label:' + CONFIRM_LABEL + ' -label:' + MULTI_LABEL + ' newer_than:2d';
     var threads = GmailApp.search(q, 0, 20);
@@ -223,7 +224,8 @@ function importCaseEmails() {
       var quotes = readNewQuotes_(th);
 
       var lastDateStr = Utilities.formatDate(lastAt || msgs[msgs.length - 1].getDate(), 'Asia/Tokyo', 'yyyy-MM-dd');
-      var ctx = { th: th, m: m, emailText: emailText, participants: threadParticipants_(th), legacy: known.kind === 'legacy',
+      var senderKind = senderKindOfThread_(th);   // だれから来た話か（初動報告が要るかを決める。2026-12-22）
+      var ctx = { senderKind: senderKind, th: th, m: m, emailText: emailText, participants: threadParticipants_(th), legacy: known.kind === 'legacy',
         knownRows: knownRows, quotes: quotes, single: items.length === 1, lastDateStr: lastDateStr, pendingIds: known.pendingIds || [] };
       var mem = { cs: [], ps: [] };
       var outcome = { neu: 0, upd: 0, dup: 0, conf: 0 };
@@ -611,6 +613,49 @@ function parseEmailCases_(emailText, opts) {
   j.cases.forEach(fixTheater_);   // 劇場名をアプリの劇場の一覧にそろえる（同じ劇場を別の名前で増やさない）
   return j;
 }
+// ===== だれから来た話か（2026-12-22 小山さん: 初動報告が要るのは、コールセンターと劇場から来たメールだけ。本社・菱熱からの発信は不要） =====
+//  callcenter＝コールセンター / theater＝劇場 / hq＝本社 / toho＝TOHO の人だが劇場か本社か分からない（要る扱い） / ryonetsu＝菱熱工業 / other＝そのほか
+//  見るのは、やり取りの最初のメールの差出人。菱熱が転送・返信したものから始まる時は、引用の一番古い差出人
+function CALLCENTER_DOMAINS_() { return cfg_('CALLCENTER_DOMAINS', 'central-eye.co.jp').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(String); }
+function addrOf_(s) { var m = String(s || '').match(/[^\s<>,;"'（(]+@[A-Za-z0-9.-]+/g); return m ? m[m.length - 1].toLowerCase().replace(/^mailto:/, '') : ''; }
+function senderKindOf_(addr) {
+  addr = addrOf_(addr);
+  if (!addr) return 'other';
+  var local = addr.split('@')[0], dom = addr.split('@')[1];
+  if (/^ryonetsu(-ai)?\.com$/.test(dom) || MEMBER_EMAILS[addr]) return 'ryonetsu';
+  if (CALLCENTER_DOMAINS_().some(function (d) { return dom === d || dom.slice(-(d.length + 1)) === '.' + d; })) return 'callcenter';
+  // アプリのアドレスの表: 劇場が入っていれば劇場（支配人・社員も）、本社の人なら本社
+  var row = null;
+  try {
+    var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+    var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/customer_accounts?select=*&email=eq.' + encodeURIComponent(addr), { headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    if (r.getResponseCode() < 300) row = (JSON.parse(r.getContentText()) || [])[0] || null;
+  } catch (e) { Logger.log('アドレスの表を読めない: ' + e); }
+  if (row) {
+    if (String(row.role || '').trim() === '本社') return 'hq';
+    return String(row.theater || '').trim() ? 'theater' : 'hq';
+  }
+  if (dom === 'tohocinemas.co.jp') return local.indexOf('.') === -1 ? 'theater' : 'toho';   // 表に無い: 劇場名だけのアドレスは劇場・個人名（名前.頭文字）は分からない
+  return 'other';
+}
+// 転送・返信の引用から、一番古い差出人（一番下の引用）
+function oldestQuotedSender_(body) {
+  var re = /^[>\s*]*(?:差出人|送信者|送信元|From)[*\s]*[:：]([^\n]*@[^\n]*)$|^([^\n]*@[^\n]*?)(?:>|&gt;)?\s*(?:wrote|のメール|さんは書きました)?\s*[:：]\s*$/gim;
+  var m, last = '';
+  while ((m = re.exec(String(body || ''))) !== null) { var a = addrOf_(m[1] || m[2]); if (a) last = a; }
+  return last;
+}
+function senderKindOfThread_(th) {
+  try {
+    var m0 = th.getMessages()[0];
+    var kind = senderKindOf_(m0.getFrom());
+    if ((kind === 'ryonetsu' || kind === 'other') && /^\s*(re|fwd?|返信|転送)\s*[:：]/i.test(String(m0.getSubject() || ''))) {
+      var q = oldestQuotedSender_(m0.getPlainBody());
+      if (q) kind = senderKindOf_(q);
+    }
+    return kind;
+  } catch (e) { Logger.log('差出人の種類が分からない: ' + e); return ''; }
+}
 // 緊急案件: メールの件名に【緊急】（[緊急] も）があれば、案件に 🚩（cases.urgent）を付ける。自動では外さない（外すのは菱熱が手で）
 var URGENT_SUBJECT_RE = /【\s*緊急\s*】|\[\s*緊急\s*\]|［\s*緊急\s*］/;
 function isUrgentMail_(m) { try { return !!(m && URGENT_SUBJECT_RE.test(String(m.getSubject() || ''))); } catch (e) { return false; } }
@@ -640,13 +685,13 @@ function handleCaseItem_(p, ctx) {
   }
   if (decision.decision === 'review') {
     // 新規か更新か決められない → 登録せず「登録確認」へ（人がアプリで選ぶ。LINE には送らない）
-    return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, decision.reason || '新規か更新か判断できませんでした') };
+    return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, decision.reason || '新規か更新か判断できませんでした', null, '', ctx.senderKind) };
   }
   // 近い日程（既定7日）に同じ劇場の進行中案件があれば、AIが「新規」と言っても人に確かめる
   var near = findNearbyActiveCases_(p, received);
-  if (near.length) return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, INTAKE_CONFIRM_DAYS_() + '日以内に同じ劇場の進行中案件があります', near) };
+  if (near.length) return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, INTAKE_CONFIRM_DAYS_() + '日以内に同じ劇場の進行中案件があります', near, '', ctx.senderKind) };
   var newId = insertCase_({
-    urgent: urgent,
+    urgent: urgent, sender_kind: ctx.senderKind || '',
     dup_suspect_id: findDupSuspect_(p, received),
     company: normalizeCompany_(p.company), theater: p.theater || '', received_date: received,
     tc_person: p.tc_person || '', r_person: p.r_person || '',
@@ -1095,7 +1140,8 @@ function findNearbyActiveCases_(p, received) {
 // 確認待ちとして case_intake_pending に積む（アプリの「🆕 登録確認」で人が決める）。
 // 案件は登録しない（人がアプリでボタンを押した時に登録/更新される）。LINE には送らない（2026-11-30 から。LINE の送信数の上限のため）
 // srcUrl（任意）: メール以外（LINE・Plaud）の時の、元の記録へのリンク
-function queueIntakeConfirm_(p, received, m, th, reason, candidates, srcUrl) {
+// senderKind（任意）: だれから来た話か（senderKindOfThread_）。メールでない時（LINE・Plaud）は菱熱の中の話
+function queueIntakeConfirm_(p, received, m, th, reason, candidates, srcUrl, senderKind) {
   var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
   if (!key) { Logger.log('SUPABASE_SERVICE_ROLE_KEY未設定のため確認キューに積めません'); return ''; }
   var cands = candidates || [];
@@ -1125,13 +1171,18 @@ function queueIntakeConfirm_(p, received, m, th, reason, candidates, srcUrl) {
         estimate_name: x.estimate_name || '', content: String(x.content || '').slice(0, 200)
       };
     }),
-    thread_url: th ? threadUrl_(th) : (srcUrl || '')
+    thread_url: th ? threadUrl_(th) : (srcUrl || ''),
+    sender_kind: senderKind || (th ? '' : 'ryonetsu')
   };
-  var res = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/case_intake_pending', {
-    method: 'post', contentType: 'application/json',
-    headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=representation' },
-    payload: JSON.stringify(body), muteHttpExceptions: true
-  });
+  var postPending = function () {
+    return UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/case_intake_pending', {
+      method: 'post', contentType: 'application/json',
+      headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=representation' },
+      payload: JSON.stringify(body), muteHttpExceptions: true
+    });
+  };
+  var res = postPending();
+  if (res.getResponseCode() >= 300 && /sender_kind/.test(res.getContentText())) { delete body.sender_kind; res = postPending(); }   // 列がまだ（SETUP_SENDER_KIND.sql の前）
   if (res.getResponseCode() >= 300) {
     Logger.log('確認キュー登録失敗（テーブル未作成かも: SETUP_INTAKE_CONFIRM.sql）: ' + res.getContentText());
     return '';
@@ -1213,6 +1264,7 @@ function insertCase_(f) {
   // 二重登録の疑い（アプリで「⚠️二重の可能性」表示・LINE通知にも出す）
   if (f.dup_suspect_id) body.dup_suspect_id = f.dup_suspect_id;
   if (f.urgent) body.urgent = true;   // 件名に【緊急】
+  if (f.sender_kind) body.sender_kind = f.sender_kind;   // だれから来た話か（初動報告が要るかを決める）
   // 添付見積書のOCR結果があれば書き込む（空はnullでスキップ）
   if (f.estimate_name) body.estimate_name = f.estimate_name;
   if (f.estimate_amount) body.estimate_amount = normalizeAmount_(f.estimate_amount);
@@ -1229,8 +1281,11 @@ function insertCase_(f) {
     headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=representation' },
     payload: JSON.stringify(body), muteHttpExceptions: true
   });
-  if (res.getResponseCode() >= 300 && (body.title || body.urgent) && /title|urgent/.test(res.getContentText())) {
-    if (/urgent/.test(res.getContentText())) delete body.urgent; else delete body.title;
+  // まだ無い列（SQL の前）は外して入れ直す
+  for (var tries = 0; tries < 3 && res.getResponseCode() >= 300; tries++) {
+    var missing = ['sender_kind', 'urgent', 'title'].filter(function (k) { return body[k] && res.getContentText().indexOf(k) !== -1; })[0];
+    if (!missing) break;
+    delete body[missing];
     res = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/cases', {
       method: 'post', contentType: 'application/json',
       headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=representation' },
