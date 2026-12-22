@@ -13,7 +13,7 @@
 //             だれの → どの 装備（わくの ようす）→ どの わく → どの 素材（つく 効果・いる 物）→「入れるか？」→ トン、トン…キラリ！
 import { sourcesFlow } from './sources.js';
 import { salvageOf } from '../../shared/data/salvage.js';
-import { el, esc } from './dom.js';
+import { el, esc, toast } from './dom.js';
 import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js';
 import { request } from './shop.js';
 import { rankText } from './info.js';
