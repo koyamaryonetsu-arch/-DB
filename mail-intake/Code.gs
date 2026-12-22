@@ -226,7 +226,7 @@ function importCaseEmails() {
 
       var lastDateStr = Utilities.formatDate(lastAt || msgs[msgs.length - 1].getDate(), 'Asia/Tokyo', 'yyyy-MM-dd');
       var senderKind = senderKindOfThread_(th);   // だれから来た話か（初動報告が要るかを決める。2026-12-22）
-      var ctx = { senderKind: senderKind, th: th, m: m, emailText: emailText, participants: threadParticipants_(th), legacy: known.kind === 'legacy',
+      var ctx = { senderKind: senderKind, senderCode: senderCodeOfMessage_(m), th: th, m: m, emailText: emailText, participants: threadParticipants_(th), legacy: known.kind === 'legacy',
         knownRows: knownRows, quotes: quotes, single: items.length === 1, lastDateStr: lastDateStr, pendingIds: known.pendingIds || [] };
       var mem = { cs: [], ps: [] };
       var outcome = { neu: 0, upd: 0, dup: 0, conf: 0 };
@@ -658,6 +658,35 @@ function oldestQuotedSender_(body) {
   while ((m = re.exec(String(body || ''))) !== null) { var a = addrOf_(m[1] || m[2]); if (a) last = a; }
   return last;
 }
+// 今回のメール1通の差出人（LINE の「自動更新（客先 or 菱熱）」に出す。2026-12-23）: mail:<種類>[:菱熱の人の名前]
+//  菱熱の人が客先のメールを転送してきた時は、もとの客先。グループのアドレス（tc-hvac-desk@）経由で届いた客先の返信も、もとの人
+function senderCodeOfMessage_(m) {
+  try {
+    var from = m.getFrom(), kind = senderKindOf_(from);
+    if (kind === 'ryonetsu') {
+      var orig = ''; try { orig = addrOf_(m.getHeader('X-Original-From') || m.getHeader('X-Original-Sender') || ''); } catch (e) {}
+      if (!orig && !MEMBER_EMAILS[addrOf_(from)]) { try { orig = addrOf_(m.getReplyTo()); } catch (e) {} }
+      if (!orig && /^\s*(fwd?|転送)\s*[:：]/i.test(String(m.getSubject() || ''))) orig = oldestQuotedSender_(m.getPlainBody());
+      if (orig && senderKindOf_(orig) !== 'ryonetsu') { from = orig; kind = senderKindOf_(orig); }
+    }
+    return senderCode_(from, kind);
+  } catch (e) { Logger.log('今回の差出人が分からない: ' + e); return ''; }
+}
+function senderCode_(from, kind) {
+  var addr = addrOf_(from);
+  if (kind === 'ryonetsu') return 'mail:ryonetsu' + (MEMBER_EMAILS[addr] ? ':' + MEMBER_EMAILS[addr] : '');
+  if (kind === 'other' && isCustomerDomain_(addr.split('@')[1])) return 'mail:customer';
+  return 'mail:' + kind;
+}
+// アドレスの表に、同じ会社のメール（@より後ろ）の人がいれば客先（本人が表に無くても）。フリーメールは数えない
+function isCustomerDomain_(dom) {
+  if (!dom || /^(gmail\.com|googlemail\.com|yahoo\.co\.jp|yahoo\.com|outlook\.(com|jp)|hotmail\.(com|co\.jp)|icloud\.com|docomo\.ne\.jp|ezweb\.ne\.jp|softbank\.ne\.jp)$/.test(dom)) return false;
+  try {
+    var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+    var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/customer_accounts?select=company&limit=1&email=ilike.' + encodeURIComponent('*@' + dom), { headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    return r.getResponseCode() < 300 && (JSON.parse(r.getContentText()) || []).length > 0;
+  } catch (e) { return false; }
+}
 function senderKindOfThread_(th) {
   try {
     var m0 = th.getMessages()[0];
@@ -683,7 +712,7 @@ function handleCaseItem_(p, ctx) {
   // 前にこのやり取りで登録した案件で、同じ劇場のもの → その案件の続き（AIの判断はしない）
   var kc = matchKnownRow_(ctx.knownRows, p, ctx.single);
   if (kc) {
-    if (hasNews || quote || urgent) { updateCase_(kc, prog, p.content, quote, null, { urgent: urgent }); return { kind: 'upd', caseId: kc.id }; }
+    if (hasNews || quote || urgent) { updateCase_(kc, prog, p.content, quote, null, { urgent: urgent, by: ctx.senderCode }); return { kind: 'upd', caseId: kc.id }; }
     return { kind: 'dup', caseId: kc.id };
   }
   var decision = decideCaseWithRecheck_(p, received, ctx.participants, ctx.emailText, ctx.legacy);
@@ -692,7 +721,7 @@ function handleCaseItem_(p, ctx) {
     return { kind: 'dup' };
   }
   if (decision.decision === 'update' && decision.row) {
-    if (p.intent === 'progress' || quote || hasNews || urgent) { updateCase_(decision.row, prog, p.content, quote, null, { urgent: urgent }); return { kind: 'upd', caseId: decision.row.id }; }
+    if (p.intent === 'progress' || quote || hasNews || urgent) { updateCase_(decision.row, prog, p.content, quote, null, { urgent: urgent, by: ctx.senderCode }); return { kind: 'upd', caseId: decision.row.id }; }
     Logger.log('既存と同一（新情報なし）で登録せず: ' + (p.title || '') + ' → id=' + decision.row.id);
     return { kind: 'dup', caseId: decision.row.id };
   }
@@ -704,7 +733,7 @@ function handleCaseItem_(p, ctx) {
   var near = findNearbyActiveCases_(p, received);
   if (near.length) return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, INTAKE_CONFIRM_DAYS_() + '日以内に同じ劇場の進行中案件があります', near, '', ctx.senderKind) };
   var newId = insertCase_({
-    urgent: urgent, sender_kind: ctx.senderKind || '',
+    urgent: urgent, sender_kind: ctx.senderKind || '', by: ctx.senderKind && ctx.senderKind !== 'other' ? 'mail:' + ctx.senderKind : (ctx.senderCode || ''),
     dup_suspect_id: findDupSuspect_(p, received),
     company: normalizeCompany_(p.company), theater: p.theater || '', received_date: received,
     tc_person: p.tc_person || '', r_person: p.r_person || '',
@@ -1277,6 +1306,7 @@ function insertCase_(f) {
   // 二重登録の疑い（アプリで「⚠️二重の可能性」表示・LINE通知にも出す）
   if (f.dup_suspect_id) body.dup_suspect_id = f.dup_suspect_id;
   if (f.urgent) body.urgent = true;   // 件名に【緊急】
+  if (f.by) body.last_update_by = f.by;   // LINE の「新規登録（客先 or 菱熱）」
   if (f.sender_kind) body.sender_kind = f.sender_kind;   // だれから来た話か（初動報告が要るかを決める）
   // 添付見積書のOCR結果があれば書き込む（空はnullでスキップ）
   if (f.estimate_name) body.estimate_name = f.estimate_name;
@@ -1295,8 +1325,8 @@ function insertCase_(f) {
     payload: JSON.stringify(body), muteHttpExceptions: true
   });
   // まだ無い列（SQL の前）は外して入れ直す
-  for (var tries = 0; tries < 3 && res.getResponseCode() >= 300; tries++) {
-    var missing = ['sender_kind', 'urgent', 'title'].filter(function (k) { return body[k] && res.getContentText().indexOf(k) !== -1; })[0];
+  for (var tries = 0; tries < 4 && res.getResponseCode() >= 300; tries++) {
+    var missing = ['last_update_by', 'sender_kind', 'urgent', 'title'].filter(function (k) { return body[k] && res.getContentText().indexOf(k) !== -1; })[0];
     if (!missing) break;
     delete body[missing];
     res = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/cases', {
@@ -1372,13 +1402,16 @@ function updateCase_(matched, prog, summary, quote, tag, opts) {
   }
   if (!Object.keys(patch).length) { Logger.log('更新項目なし: id=' + matched.id); return; }
   patch.last_update_source = 'auto';  // AI・メール自動更新（LINE通知を「自動更新」にするため）
+  patch.last_update_by = opts.by || (conv ? 'mail:ryonetsu' : '');   // 今回のメールの差出人（LINE の「自動更新（客先 or 菱熱）」）
   var res = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/cases?id=eq.' + encodeURIComponent(matched.id), {
     method: 'patch', contentType: 'application/json',
     headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=minimal' },
     payload: JSON.stringify(patch), muteHttpExceptions: true
   });
-  if (res.getResponseCode() >= 300 && patch.urgent && /urgent/.test(res.getContentText())) {   // 緊急の列がまだ無い DB
-    delete patch.urgent;
+  for (var t2 = 0; t2 < 2 && res.getResponseCode() >= 300; t2++) {   // まだ無い列（SQL の前）は外して入れ直す
+    var miss = ['last_update_by', 'urgent'].filter(function (k) { return k in patch && res.getContentText().indexOf(k) !== -1; })[0];
+    if (!miss) break;
+    delete patch[miss];
     res = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/cases?id=eq.' + encodeURIComponent(matched.id), {
       method: 'patch', contentType: 'application/json',
       headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=minimal' },
