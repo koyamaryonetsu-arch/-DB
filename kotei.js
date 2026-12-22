@@ -580,7 +580,10 @@
   $('#viewKotei #btnClear').addEventListener('click', () => { if (!state) return; if (confirm('この工程表のバーをすべて消去します。縦軸・設定は残ります。よろしいですか？\n（↶ 戻す で元に戻せます）')) { recordUndo(snap()); state.bars = []; selectedIds = new Set(); changed(); render(); } });
 
   /* ---- 印刷 ---- */
-  function print() {
+  let outName = '';   // 出すファイルの名前（書類棚が渡す。【店舗名】日付_工程表_件名_菱熱工業）
+  const fileNm = () => outName || window.CINEMA_DB.fileName({ group: '劇場未設定', kind: '工程表', name: state.title });
+  function print(name) {
+    outName = name || ''; window.CINEMA_DB.printTitle(fileNm());
     closeBarPop();
     fillPrintHead(); document.body.classList.add('kotei-printing');
     const cleanup = () => { document.body.classList.remove('kotei-printing'); window.removeEventListener('afterprint', cleanup); };
@@ -829,13 +832,13 @@
     zip.file('xl/styles.xml', styles); zip.file('xl/worksheets/sheet1.xml', sheet);
     zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }).then((blob) => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = (state.title || '工程表').replace(/[\\/:*?"<>|\s]+/g, '_') + '.xlsx';
+      a.download = fileNm() + '.xlsx';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     });
   }
   function kindLabel() { return isMaster() ? ('マスター工程（' + (state.unit === 'month' ? '月' : '週') + '）') : (state.kind === 'zero' ? 'ゼロ工程表' : '通常'); }
 
-  function excel() { try { exportExcel(); } catch (err) { alert('Excel出力に失敗しました：' + (err.message || err)); } }
+  function excel(name) { outName = name || ''; try { exportExcel(); } catch (err) { alert('Excel出力に失敗しました：' + (err.message || err)); } }
 
   /* ============================================================
      公開API（書類棚 shelf.js から使う）
