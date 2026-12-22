@@ -1,4 +1,5 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
+import { clearWake } from './wake.js';
 import { markNewsRead } from '../data/news.js';
 // 第50回 N4: 困っている人を 知らせた・見た 印
 import { markAsks } from '../data/subquest-hints.js';
@@ -375,6 +376,7 @@ export function serviceAction(world, s, msg) {
         else {
           // lv … マップの レイアウトの 版（world.js の posOf・layoutFix。ひろげた ダンジョンの 前の 版の いのりの場所を 見分ける）
           c.spawn = { map: s.map, x: s.x, y: s.y, ...(MAPS[s.map]?.layoutVer ? { lv: MAPS[s.map].layoutVer } : {}) };
+          clearWake(c); // 第135回 F4班: お祈りした 所が 先（world/wake.js）
           reply(true, '神のご加護がありますように。\nここを祈りの場所として記録しました。');
         }
         world.saveNow({ urgent: true });

@@ -8,6 +8,7 @@ import { makeRng } from '../rng.js';
 import { colorMon } from '../data/variants.js';
 import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js';
 import { PLACES } from '../maps/overworld.js';
+import { noteWake, wakeSpot } from './wake.js';
 import { pastPlaceAt } from '../data/past-places.js';
 import { T, TILE_INFO } from '../tiles.js';
 import { ITEMS } from '../data/items.js';
@@ -742,6 +743,7 @@ export class GameWorld {
     if (pid && !s.char.visited?.[pid]) {
       s.char.visited = s.char.visited || {};
       s.char.visited[pid] = true;
+      noteWake(s.char, pid);
       const party = partyOf(this, s);
       if (party && party.members.length > 1) this.sendParty(party);
     }
@@ -782,6 +784,7 @@ export class GameWorld {
         s.char.visited = s.char.visited || {};
         s.char.visited[id] = true;
         found = true;
+        noteWake(s.char, id);
       }
     }
     for (const [id, p] of Object.entries(SEA_PLACES)) {
@@ -790,6 +793,7 @@ export class GameWorld {
         s.char.visited = s.char.visited || {};
         s.char.visited[id] = true;
         found = true;
+        noteWake(s.char, id);
       }
     }
     // リーダーが 新しい 場所に 来たら、なかまの 行き先（帰り道の羽・ルーラ）も ふえる
@@ -896,13 +900,16 @@ export class GameWorld {
     // 第99回 A班: 星の 階段・いただきで 全滅: その 門の 前の おどり場で 目を 覚ます（world/c10d-steps.js）
     if (c10dRespawn(this, s, note)) return;
     // さそわれて 来ている 人は リーダーの いのりの場所で（みんな いっしょに 目を覚ます）
-    const own = this.hostOf(s)?.char.spawn || s.char.spawn;
-    const sp = own && MAPS[own.map] ? layoutFix(own) : { map: 'overworld', x: POS.villageChurch[0] + 0.5, y: POS.villageChurch[1] + 0.5 };
+    // 第135回 F4班: 新しい 町に 着いた あと、まだ お祈りを して いない 時は その 町で（world/wake.js）
+    const home = this.hostOf(s)?.char || s.char;
+    const wake = wakeSpot(home, s.map);
+    const own = home.spawn || s.char.spawn;
+    const sp = wake || (own && MAPS[own.map] ? layoutFix(own) : { map: 'overworld', x: POS.villageChurch[0] + 0.5, y: POS.villageChurch[1] + 0.5 });
     // 教会の 人・かべ・宝箱と 重ならない、いちばん ちかい ところで 目を覚ます（重なると 動けなく なる）
     const at = standSpot(MAPS[sp.map], sp.x, sp.y, this.hasFlagFn(s));
     fullHeal(s.char);
     this.placeSession(s, sp.map, at.x, at.y, 'down', true);
-    this.send(s, { t: 'toast', text: `${s.char.name}は祈りの場所で目を覚ました。\n「無理はいけませんよ」${note ? `\n${note}` : ''}`, afterBattle: true });
+    this.send(s, { t: 'toast', text: `${s.char.name}は${wake ? wake.name : '祈りの場所'}で目を覚ました。\n「無理はいけませんよ」${note ? `\n${note}` : ''}`, afterBattle: true });
   }
 
   mapKind(id) { return MAPS[id]?.kind; }
