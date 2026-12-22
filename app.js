@@ -409,6 +409,7 @@
   let purchasesSupported = false;
   // cases.last_update_source 列（通知の操作元 ryo/customer/auto）がDBに存在するか
   let lastUpdateSourceSupported = false;
+  let lastUpdateBySupported = false;   // cases.last_update_by（SETUP_LINE_WHO.sql）
   // cases.dup_suspect_id 列（二重登録の疑い: 重複相手の案件id）がDBに存在するか
   let dupSuspectSupported = false;
   // status_override 列がDBに存在するか（fetch時に検出）。未追加環境でも保存が壊れないようにするため
@@ -503,6 +504,8 @@
     if (lastUpdateSourceSupported) {
       // sourceOverride='auto' は「登録確認」画面からのメール内容の反映（LINEは自動登録/自動更新と表示）
       row.last_update_source = sourceOverride || (realPrivileged(currentUser) ? 'ryo' : 'customer');
+      // だれが直したかは DB がログインの情報から入れる。「登録確認」からの反映だけ、メールの差出人の種類を送る（LINE の「客先 or 菱熱」。2026-12-23）
+      if (lastUpdateBySupported && sourceOverride === 'auto') row.last_update_by = c.mailFrom ? 'mail:' + c.mailFrom : '';
     }
     // 二重登録の疑い（菱熱のみが判定・解除する）
     if (dupSuspectSupported) row.dup_suspect_id = c.dupSuspectId ? c.dupSuspectId : null;
@@ -633,6 +636,7 @@
     if (Object.prototype.hasOwnProperty.call(r, 'last_update_source')) {
       lastUpdateSourceSupported = true;
     }
+    if (Object.prototype.hasOwnProperty.call(r, 'last_update_by')) lastUpdateBySupported = true;
     c.fieldSources = (r.field_sources && typeof r.field_sources === 'object') ? r.field_sources : {};   // 欄ごとの最後の入れ手（菱熱の画面の印）
     MAIL_BASE.set(String(c.id), { content: c.content || '', workStartDate: c.workStartDate || '' });   // 通知メールを聞く時の「前に保存した値」
     if (Object.prototype.hasOwnProperty.call(r, 'kw_status')) kwSupported = true;
@@ -8091,6 +8095,7 @@
       const body = [String(it.content || '').trim(), String(it.progress_note || '').trim()].filter((x, i, arr) => x && arr.indexOf(x) === i).join('\n');
       if (body) c.adviceNote = '【' + (/^【Plaud】/.test(it.title) ? 'Plaud' : 'LINE') + '自動登録 ' + today + '】（登録確認で「新規」を選択）\n' + body;
     }
+    c.mailFrom = c.senderKind;
     cases.push(c);
     await persistCase(c, 'auto');   // 社内メモ→内容のAI要約はサーバ側(webhook)が行う
     await store.decideIntakePending(it.id, 'registered', c.id);
@@ -8119,6 +8124,7 @@
     autoClearOverride(c, before1);
     if (ikState(it).r) c.rPerson = ikState(it).r;   // 登録確認で選び直したR担当者（2026-11-24）
     c.updatedAt = new Date().toISOString();
+    c.mailFrom = it.sender_kind || (conv ? 'ryonetsu' : '');
     await persistCase(c, 'auto');
     await store.decideIntakePending(it.id, 'updated', c.id);
     intakePending = intakePending.filter((x) => String(x.id) !== String(it.id));
