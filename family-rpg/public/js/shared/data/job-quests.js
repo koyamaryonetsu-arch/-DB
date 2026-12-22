@@ -42,11 +42,11 @@ export const JOB_QUESTS = [
     paper: '古い魔導書の封印がとけて、ページが飛び散りました。\n本の中から、何かが出てきそうです。\n呪文に詳しい方、助けてください。',
     reward: { item: 'jq_mag_bookmark', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: '星読みの里の封印師' },
     clues: [
-      { k: 'c1', at: 'jq_mag_p1', text: '里の東の、木の下の子どもに話を聞こう（ページ1まいめ）' },
-      { k: 'c2', at: 'jq_mag_imps', text: '書庫の地下で、ページを持った魔物を追い払おう' },
+      { k: 'c1', at: 'jq_mag_p1', now: (f) => (f('jq_mag_pb') ? 'jq_mag_pb1' : f('jq_mag_pa') ? 'jq_mag_pa1' : null), text: '里の東の、木の上のページをつかまえよう' },
+      { k: 'c2', at: 'jq_mag_imps', text: '書庫の地下で、ろうそくに化けた魔物を見つけよう' },
       { k: 'c3', at: 'jq_mag_seal', text: '書庫の地下の、こわれた封印の台を調べよう' },
     ],
-    skill: { at: 'jq_mag_seal', text: '封印の台に、3まいのページを正しい順番でもどそう（魔法使いの出番）' },
+    skill: { at: 'jq_mag_seal', text: '光の鏡を回して、星のランプの光を封印の台まで届けよう（魔法使いの出番）' },
     boss: { at: 'jq_mag_bossmon', text: '書庫の地下で、魔導書のおばけと戦おう' },
   },
   {
@@ -69,10 +69,10 @@ export const JOB_QUESTS = [
     reward: { item: 'jq_mon_belt', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'カナトコの岩わり名人' },
     clues: [
       { k: 'c1', at: 'jq_mon_beam', text: '町の北の、こわれたつっかえ棒を調べよう' },
-      { k: 'c2', at: 'jq_mon_moles', text: '町の西の岩場で、地図をかかえた岩もぐらを追い払おう' },
-      { k: 'c3', at: 'jq_mon_wall', text: '古い坑道の奥の、くずれた岩を調べよう' },
+      { k: 'c2', at: 'jq_mon_moles', text: '町の西の岩場で、地図をかかえた岩もぐらをつかまえよう' },
+      { k: 'c3', at: 'jq_mon_wall', text: '古い坑道の中の、くずれた岩を調べよう' },
     ],
-    skill: { at: 'jq_mon_rock1', text: '坑道をふさぐ3つの大岩を、正しい所を見抜いて割ろう（武闘家の出番）' },
+    skill: { at: 'jq_mon_miners', text: '大岩を正けんで飛ばして川に落とし、鉱夫たちの所への道を作ろう（武闘家の出番）' },
     boss: { at: 'jq_mon_bossmon', text: '坑道の奥で、岩くい大ゴーレムと戦おう' },
   },
   {
@@ -82,10 +82,10 @@ export const JOB_QUESTS = [
     reward: { item: 'jq_per_ball', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ハミルの人気者' },
     clues: [
       { k: 'c1', at: 'jq_per_stage', text: '広場の、こわれた人形劇の舞台を調べよう' },
-      { k: 'c2', at: 'jq_per_crabs', text: '村の南の砂の道で、人形をかかえた魔物を追い払おう' },
+      { k: 'c2', at: 'jq_per_crabs', text: '村の南の砂の道で、人形の糸をたどって道具箱を探そう' },
       { k: 'c3', at: 'jq_per_pile', text: '村の東の、砂のほら穴の奥を調べよう' },
     ],
-    skill: { at: 'jq_per_stage', text: '人形劇の舞台で、お客さんを見ながら出し物を選ぼう（旅芸人の出番）' },
+    skill: { at: 'jq_per_stage', text: '舞台で芸を見せて、お客さんにまぎれた3つの人形を見つけよう（旅芸人の出番）' },
     boss: { at: 'jq_per_bossmon', text: '舞台に出てきた、操り人形と戦おう' },
   },
   {
@@ -95,10 +95,10 @@ export const JOB_QUESTS = [
     reward: { item: 'jq_biz_pin', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'すなかぜ便の名社員' },
     clues: [
       { k: 'c1', at: 'jq_biz_machine', text: '倉庫の、止まった仕分けからくりを調べよう' },
-      { k: 'c2', at: 'jq_biz_gobs', text: '港の南の船着き場で、歯車を持ったいたずらゴブリンを追いかけよう' },
+      { k: 'c2', at: 'jq_biz_gobs', text: '通りの西の荷物置き場で、歯車を持ったいたずらゴブリンを見つけよう' },
       { k: 'c3', at: 'jq_biz_slips', text: '倉庫の地下で、散らばった伝票を集めよう' },
     ],
-    skill: { at: 'jq_biz_machine', text: '伝票を仕分けて、からくりを正しい手順で動かそう（会社員の出番）' },
+    skill: { at: 'jq_biz_machine', text: '急ぎの荷物4つを、受け取る人に届けて、からくりを動かそう（会社員の出番）' },
     boss: { at: 'jq_biz_bossmon', text: '暴走した仕分けからくりを止めよう' },
   },
   // ───────────── 2回目の 6こ（J2。ちがう 時代・地方の 町。open … いらい板に 出る しるし・lv … その 町の ころの めやす〈ボスの いちばん 低い Lv〉）─────────────
@@ -123,7 +123,7 @@ export const JOB_QUESTS = [
     clues: [
       { k: 'c1', at: 'jq_kid_board', text: '村の広場の、いたずら書きの黒板を調べよう' },
       { k: 'c2', at: 'jq_kid_crows', text: '村の北の野原で、なぞなぞの紙を持ったカラスを追い払おう' },
-      { k: 'c3', at: 'jq_kid_base', text: '村の西の、秘密基地のほら穴の奥を調べよう' },
+      { k: 'c3', at: 'jq_kid_base', text: '村の南の、秘密基地のほら穴の奥を調べよう' },
     ],
     skill: { at: 'jq_kid_host', text: '3つのなぞなぞをといて、村に隠された宝物を探そう（小学生の出番）' },
     boss: { at: 'jq_kid_bossmon', text: '村の広場で、いたずら大ザルと戦おう' },
@@ -138,7 +138,7 @@ export const JOB_QUESTS = [
       { k: 'c2', at: 'jq_cook_moles', text: '里の東の光るこけの原で、キノコをかかえたモグラを追い払おう' },
       { k: 'c3', at: 'jq_cook_shelf', text: '里の古い食料庫の、食べあらされた棚を調べよう' },
     ],
-    skill: { at: 'jq_cook_pot', text: '材料を組み合わせて、光る光るなべを作ろう（料理人の出番）' },
+    skill: { at: 'jq_cook_pot', text: '材料を組み合わせて、光るなべを作ろう（料理人の出番）' },
     boss: { at: 'jq_cook_bossmon', text: 'なべのにおいにつられた、くいしんぼうの大モグラと戦おう' },
   },
   {
@@ -223,15 +223,15 @@ export const JOB_QUESTS = [
   {
     id: 'jq_kishou', line: 'kishou', name: 'ウィンデルの、風まつりの天気予報', roots: ['kishou'], job: '気象予報士', town: '風車の都ウィンデル', lv: 141, open: ['c13c_start'],
     npc: 'jq_kishou_host', who: '風まつりの係のソヨカ', where: 'ウィンデルの、広場の東',
-    paper: '明日は、ウィンデルの風まつり。大きな凧を、空いっぱいに上げるおまつりです。\nでも、このごろ天気がめちゃくちゃで、いつ凧を上げればいいか分かりません。\n空を読むのが得意な方、天気を予報してください！',
+    paper: '明日は、ウィンデルの風まつり。大きな凧を、空高く上げるおまつりです。\nでも、このごろ天気がめちゃくちゃで、どこで凧を上げればいいか分かりません。\n空を読むのが得意な方、天気を予報してください！',
     reward: { item: 'jq_kishou_vane', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ウィンデルのお天気名人' },
     clues: [
       { k: 'c1', at: 'jq_kishou_chart', text: '都の北西の、風に飛ばされた天気の早見表を見つけよう' },
-      { k: 'c2', at: 'jq_kishou_crows', text: '都の外の西の山道で、雨量計を持ったかざみガラスを追い払おう' },
+      { k: 'c2', at: 'jq_kishou_crows', text: '都の外の西の山道で、風に乗ってにげるかざみガラスを追いかけよう' },
       { k: 'c3', at: 'jq_kishou_gear', text: '大風車の中の、止まった歯車を調べよう' },
     ],
-    skill: { at: 'jq_kishou_hill', text: '観測台で、風車の回る数と雨のしずくを数えて、天気を予報しよう（気象予報士の出番）' },
-    boss: { at: 'jq_kishou_bossmon', text: '空に居座る、嵐雲の大入道と戦おう' },
+    skill: { at: 'jq_kishou_hill', text: '雨雲の動きと風車を見て、夕方に大凧を上げる場所を決めよう（気象予報士の出番）' },
+    boss: { at: 'jq_kishou_bossmon', text: '広場の空に居座る、嵐雲の大入道と戦おう' },
   },
 ];
 export const JQ_BY_ID = Object.fromEntries(JOB_QUESTS.map((q) => [q.id, q]));
@@ -280,7 +280,7 @@ export function jqSubQuests(c, f) {
     if (st === 1) {
       const left = q.clues.filter((x) => !f(jqf(q, x.k)));
       const now = left[0];
-      out.push({ ...base, find: now.at, ready: false, text: `${now.text}（${3 - left.length}/3）`, hint: `${now.text}。${left.length > 1 ? `ほかに、${left.slice(1).map((x) => x.text).join('、')}。` : ''}` });
+      out.push({ ...base, find: now.now?.(f) || now.at, ready: false, text: `${now.text}（${3 - left.length}/3）`, hint: `${now.text}。${left.length > 1 ? `ほかに、${left.slice(1).map((x) => x.text).join('、')}。` : ''}` });
     } else if (st === 2) {
       out.push({ ...base, find: q.skill.at, ready: false, text: q.skill.text, hint: `${q.skill.text}。${q.job}をマスターした人か、今${q.job}の系統の人が、パーティーにいるとできる。` });
     } else if (st === 3) {

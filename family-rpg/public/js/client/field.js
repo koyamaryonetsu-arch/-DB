@@ -809,8 +809,9 @@ export class Field {
   }
 
   // ───────────── えんしゅつの ひとたち ─────────────
+  //   lift … 地面からの 高さ（マス）・scale … 大きさ・shadow: false … かげなし（第135回 F3: 凧・とぶ ページ・地面の 糸 など）
   spawnActor(id, o) {
-    this.actors.set(id, { id, sprite: o.sprite, x: o.x, y: o.y, dir: o.dir || 'down', path: [], moving: false });
+    this.actors.set(id, { id, sprite: o.sprite, x: o.x, y: o.y, dir: o.dir || 'down', path: [], moving: false, lift: o.lift || 0, scale: o.scale || 1, shadow: o.shadow !== false });
   }
   removeActor(id) { this.actors.delete(id); }
   faceActor(id, dir) {
@@ -818,11 +819,16 @@ export class Field {
     if (a) a.dir = dir;
     else if (id === 'me') this.me.dir = dir;
   }
-  moveActor(id, path) {
+  // path … [[x, y], …] か [[x, y, 高さ], …]・opt … { speed 1びょうに 何マス, keepDir 向きを かえない }
+  moveActor(id, path, opt = null) {
     const a = this.actors.get(id);
     if (!a) return Promise.resolve();
+    // 前の 動きを まって いる 台本が あれば、そこで 終わりに する（ずっと まつ ことが ない ように）
+    a.onDone?.();
     return new Promise((resolve) => {
-      a.path = path.map(([x, y]) => ({ x, y }));
+      a.path = path.map(([x, y, lift]) => ({ x, y, lift: lift ?? a.lift ?? 0 }));
+      a.speed = opt?.speed || 0;
+      a.keepDir = !!opt?.keepDir;
       a.onDone = resolve;
       a.moving = true;
     });
@@ -833,15 +839,18 @@ export class Field {
       const g = a.path[0];
       if (!g) {
         a.moving = false;
-        a.onDone?.();
+        const done = a.onDone;
+        a.onDone = null;
+        done?.();
         continue;
       }
-      const sp = 3.2 * dt / 1000;
+      const sp = (a.speed || 3.2) * dt / 1000;
       const dx = g.x - a.x, dy = g.y - a.y;
-      const d = Math.hypot(dx, dy);
-      if (Math.abs(dx) > Math.abs(dy)) a.dir = dx > 0 ? 'right' : 'left'; else if (Math.abs(dy) > 0.01) a.dir = dy > 0 ? 'down' : 'up';
-      if (d <= sp) { a.x = g.x; a.y = g.y; a.path.shift(); }
-      else { a.x += dx / d * sp; a.y += dy / d * sp; }
+      const dl = g.lift - (a.lift || 0);
+      const d = Math.hypot(dx, dy, dl);
+      if (a.keepDir) { /* 向きは そのまま */ } else if (Math.abs(dx) > Math.abs(dy)) a.dir = dx > 0 ? 'right' : 'left'; else if (Math.abs(dy) > 0.01) a.dir = dy > 0 ? 'down' : 'up';
+      if (d <= sp) { a.x = g.x; a.y = g.y; a.lift = g.lift; a.path.shift(); }
+      else { a.x += dx / d * sp; a.y += dy / d * sp; a.lift = (a.lift || 0) + dl / d * sp; }
     }
   }
 
@@ -925,7 +934,7 @@ export class Field {
   npcNear(x, y) {
     let best = null, bd = 0.85;
     for (const n of this.map.npcs) {
-      if (!this.npcVisible(n)) continue;
+      if (n.deco || !this.npcVisible(n)) continue; // deco … かざり（光の すじ・糸・空の 凧 など。第135回 F3）
       const s = this.npcState.get(n.id);
       const r = n.big ? 1.9 : 0.85;
       const d = Math.hypot(s.x - x, s.y - 0.2 - y);
@@ -1125,7 +1134,7 @@ export class Field {
     // 馬車（render/wagon.js）
     for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.walkFrame(true)), a.x, a.y, camX, camY) });
+      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.walkFrame(true)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
     }
     if (!this.hideMe) objs.push({ y: this.me.y, draw: () => this.drawPlayer(this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
     // 第93回 A班: ひびきの石の 前で 歌って いる スピカ
@@ -1409,7 +1418,7 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: npcSprite('sand_ship', s.dir, this.shipFrame()), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
-      out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined });
+      out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
     }
     for (const s of this.syms.values()) {
       const c0 = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
@@ -1448,7 +1457,7 @@ export class Field {
     });
     for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
-      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.walkFrame(true)), x: a.x, y: a.y });
+      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.walkFrame(true)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
     this.game.sky?.extra3d(this, out);
     if (!this.hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
@@ -1635,7 +1644,7 @@ export class Field {
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
-    this.drawAt(this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), s.x, s.y, camX, camY);
+    this.drawAt(this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), s.x, s.y - (n.lift || 0), camX, camY, !n.deco);
   }
 
   // より道 2.0: 「あとで」で 待って いる 人の 頭の 上に「！」（n.bang … 出す 条件。maps/quests-v2.js）

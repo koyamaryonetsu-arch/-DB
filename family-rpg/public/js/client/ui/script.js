@@ -125,8 +125,11 @@ export class ScriptPlayer {
       case 'actor':
         g.field.spawnActor(a[0], a[1]);
         return null;
-      case 'move':
-        return g.field.moveActor(a[0], a[1]);
+      // ['move', id, 道, { speed, keepDir, nowait }] … nowait は 動かしながら つぎへ（何人も いっしょに 動く 場面。第135回 F3）
+      case 'move': {
+        const p = g.field.moveActor(a[0], a[1], a[2]);
+        return a[2]?.nowait ? null : p;
+      }
       case 'face':
         g.field.faceActor(a[0], a[1]);
         return null;

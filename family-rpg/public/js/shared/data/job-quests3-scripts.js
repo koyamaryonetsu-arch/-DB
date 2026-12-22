@@ -445,161 +445,6 @@ const okanBoss = bossSpot(QO, { name: '大イカ', again: ['すみはきの大�
 const okanFeast = () => S('ごちそうを食べる漁師', 'こんなにうまい大漁まつりは、初めてだ！', '当番表どおりに動いたら、仕事が、あっという間に終わったんだよ。');
 const okanKids = () => S('港のちびっこ', 'ナミおねえちゃんと、かくれんぼしたの！', 'リクおにいちゃんも、こわくなかったよ！');
 
-// ═════════════ 気象予報士: ウィンデルの、風まつりの天気予報 ═════════════
-const QK = JQ_BY_LINE.kishou;
-const SOYOKA = QK.who;
-const CLOUD = '嵐雲の大入道';
-// 天気の 早見表（風車が 4回 いじょう … 風が 強い・しずくが 1つ いじょう … 雨）
-export const KISHOU_WEATHER = ['晴れ', '強い風', '雨', '嵐'];
-export const kishouForecast = (spins, drops) => (spins >= 4 ? 1 : 0) + (drops >= 1 ? 2 : 0);
-export const KISHOU_OBS = [
-  { time: '朝', spins: 3, drops: 2 },
-  { time: '昼', spins: 4, drops: 1 },
-  { time: '夕方', spins: 6, drops: 0 },
-];
-export const KISHOU_TIMES = KISHOU_OBS.map((o) => o.time);
-// 凧あげに いい 時（強い風で 雨が ない 時）
-export const KISHOU_KITE = KISHOU_OBS.findIndex((o) => kishouForecast(o.spins, o.drops) === 1);
-const CHART = [
-  '「天気の早見表」\n「大風車が、3回まで回る…風は弱い。4回以上回る…風は強い」',
-  '「雨量計に、しずくが1つでも落ちる…雨」\n「風が弱くて雨なし…晴れ。風が強くて雨なし…強い風」\n「風が弱くて雨…雨。風が強くて雨…嵐」',
-];
-const spinText = (n) => `大風車の羽が、${Array(n).fill('くるり').join('、')}と回った。`;
-const dropText = (n) => (n ? `雨量計に、${Array(n).fill('ぽちゃん').join('、')}と、しずくが落ちた。` : '雨量計には、しずくが一つも落ちてこない。');
-const kishouHost = (x) => {
-  const pro = jqPro(x, QK);
-  const st = stageOf(x, QK);
-  if (st === 5) return S(SOYOKA, '風まつりの凧、とってもきれいだったでしょう？', 'これからは、毎朝、観測台で、風車と雨のしずくを数えることにしたの。\n天気は、ちゃんと読めるのね！');
-  if (st === 4) {
-    return [
-      ...S(SOYOKA, '嵐雲が、消えた…！'),
-      ['fade', 'out'], ['bgm', 'festival'], ['wait', 700], ['fade', 'in'],
-      ...N('夕方の空に、強い風が、びゅうっとふいた。', '色とりどりの大凧が、ウィンデルの空いっぱいに、高く高く上がっていく！'),
-      ...N('都の人たちが、凧の糸を引きながら、空を見上げて笑っている！'),
-      ...S(SOYOKA, '予報が、ぴったり当たった！\n空を数えて、空を読む。天気予報って、すごいのね。'),
-      ...(pro ? S(pro.name, '空は、毎日ちがう顔をしている。\nよく見て、よく数えれば、ちゃんと教えてくれるんだ。') : []),
-      ['takeItem', 'jq_kishou_chart', 1], ['takeItem', 'jq_kishou_gauge', 1],
-      ...S(SOYOKA, 'これは、風まつりで、天気を当てた人に送る、金の風見鶏よ。'),
-      ...rewardSteps(QK),
-      ['bgm', 'resume'],
-    ];
-  }
-  if (st === 3) return S(SOYOKA, '空に、嵐雲の大入道が…！', 'あいつの大つむじ風は、強くした力を、吹き飛ばしてしまうの。\n雲だから、風で散らせるはずよ！');
-  if (st === 2) {
-    return [
-      ...S(SOYOKA, '早見表も、雨量計も、大風車も、そろったわね！', '観測台で、朝・昼・夕方の天気を、予報してほしいの。\n凧には、強い風がいいの。でも、雨や嵐だと、凧が破れちゃう。'),
-      ...(pro ? S(SOYOKA, `${pro.name}、観測台へ、お願い！`) : need(QK)),
-    ];
-  }
-  if (st === 1) {
-    const left = leftOf(x, QK, ['都の北西の早見表', '西の山道', '大風車の中']);
-    return S(SOYOKA, `まだ見ていない所は…${left.join('・')}ね。`, '大風車の戸は、都の北西の、風車番のおじさんの近くよ。');
-  }
-  return [
-    ...S(SOYOKA, 'ああ、どうしよう…。', 'あら、旅の人？わたしはソヨカ。風まつりの係よ。'),
-    ...S(SOYOKA, '明日は、ウィンデルの風まつり。\n大きな凧を、空いっぱいに上げる、大事なおまつりなの。'),
-    ...S(SOYOKA, 'でも、このごろ、晴れたと思ったら嵐、嵐かと思ったら、ぴたりと無風…。\nいつ凧を上げればいいのか、だれにも分からないの。'),
-    ...(pro ? S(SOYOKA, `…あなた、${pro.name}！空を読むお仕事の人ね？\nいつも空を見上げているもの。お願い、天気を予報して！`) : S(SOYOKA, '空を読むのが得意な人が、いてくれたら…。')),
-    ...askTake(QK, SOYOKA, '風まつりの天気予報を、手伝う？',
-      ['ありがとう！', 'まずは、都の北西で、風に飛ばされた天気の早見表を探して。\nそれから、都の外の西の山道と、大風車の中よ。'],
-      'そう…。気が向いたら、また来てね。'),
-  ];
-};
-const kishouChart = (x) => {
-  if (!x.flag(F(QK, 'on'))) return N('しげみに、紙がひっかかっている。');
-  if (x.flag(F(QK, 'c1'))) return N('しげみだ。', '風で、葉っぱがさらさら鳴っている。');
-  return [
-    ...N('しげみに、紙がひっかかって、ぱたぱたゆれている。', '…天気の早見表だ！'),
-    ['item', 'jq_kishou_chart', 1],
-    ...N(...CHART),
-    ...clueGot(x, QK, 'c1'),
-  ];
-};
-const kishouCrows = (x) => {
-  if (x.flag(F(QK, 'c2'))) return null;
-  return [
-    ...N('かざみガラスとつむじこぞうが、雨量計を持って、山道をふさいでいる！'),
-    ['bgm', null], ['battle', 'jq_kishou_road'], ['bgm', 'resume'],
-    ...N('魔物たちは、風に乗って、山のほうへにげていった。', '観測台の雨量計を、取り戻した！'),
-    ['item', 'jq_kishou_gauge', 1],
-    ...clueGot(x, QK, 'c2'),
-  ];
-};
-const kishouDoor = entry('jq_kishou_door', ['大風車の戸だ。', '中から、ぎし、ぎし…と、きしむ音がする。']);
-const kishouGear = (x) => {
-  if (!x.flag(F(QK, 'on'))) return N('大風車の、大きな歯車だ。');
-  if (x.flag(F(QK, 'c3'))) return N('大風車の歯車だ。', 'ごとん、ごとんと、元気に回っている。');
-  return [
-    ...N('大風車の、大きな歯車だ。', '…止まっている。すき間に、黒い雲が、ぎゅうぎゅうにつまっている！'),
-    ['shake'], ['sfx', 'wind'],
-    ...N('つまった雲を、ぐいっと引き抜いた。', 'ごとん、ごとん…。歯車が、また回り始めた！'),
-    ...N('かべに、古い紙がはってある。\n「大風車の回る数を数えれば、風の強さが分かる。\n観測台から、よく見えるように作ってある」'),
-    ...clueGot(x, QK, 'c3'),
-  ];
-};
-const kishouBossTalk = {
-  pre: [],
-  win: [...N('嵐雲の大入道は、強い風にちぎられて、小さな雲になって流れていった。', '空が、すっきりと晴れ渡った！'), ...S(CLOUD, 'ぷしゅう…。もう、いたずらしないよう…。')],
-  lose: [...N('嵐雲の大入道は、都の空で、ごろごろと笑っている…。'), ...S(SOYOKA, '（大つむじ風で、強くした力が飛ばされても、またかけ直して！\n雲だから、風の技が、よくきくはずよ！）')],
-};
-const kishouHill = (x) => {
-  const st = stageOf(x, QK);
-  if (st >= 4) return N('観測台だ。', '風見鶏が、くるくる回っている。');
-  if (st === 3) return null;
-  if (st < 2) return N('観測台だ。', x.flag(F(QK, 'on')) ? '（雨量計がないと、観測できない）' : '風見鶏が、ゆらゆらゆれている。');
-  const pro = jqPro(x, QK);
-  if (!pro) return [...N('観測台だ。', '大風車も、雨量計も見える。\n…でも、どう読めば天気が分かるのか、さっぱりだ。'), ...need(QK)];
-  const miss = (i, why) => [
-    ['sfx', 'cancel'],
-    ...N(why),
-    ...S(pro.name, `${KISHOU_OBS[i].time}は、大風車が${KISHOU_OBS[i].spins}回で、しずくが${KISHOU_OBS[i].drops}こ…。\n早見表を、もう一度よく見よう。`),
-    ...N('（もう一度、話しかけると、朝の観測から）'),
-    ['bgm', 'resume'],
-  ];
-  const kite = () => [
-    ...S(SOYOKA, '朝・昼・夕方の予報が、全部そろったわね！\n大凧は、いつ上げればいい？'),
-    ['choice', '大凧を上げるのは？', KISHOU_TIMES, KISHOU_TIMES.map((_, k) => (k === KISHOU_KITE ? [
-      ['flash'], ['sfx', 'sparkle'],
-      ...S(pro.name, `${KISHOU_TIMES[k]}は、強い風で、雨はふらない。\n凧あげには、ぴったりだ！`),
-      ...S(SOYOKA, '決まりね！明日の風まつりは、夕方に大凧を上げるわ！'),
-      ['flag', F(QK, 'skill')], ['sync'], dirty,
-      ['shake'], ['sfx', 'thunder'],
-      ...N('そのとき、空が、急に真っ暗になった！', '大きなあらし雲が、ほっぺたをふくらませて、都の上に、ずしんと居座った！'),
-      ...S(CLOUD, 'ゴロゴロ…！天気を読まれたら、いたずらできないじゃないか！\n風まつりなんか、吹き飛ばしてやる！'),
-      ...bossSteps(QK, kishouBossTalk),
-    ] : [
-      ['sfx', 'cancel'],
-      ...S(SOYOKA, `${KISHOU_TIMES[k]}は、${KISHOU_WEATHER[kishouForecast(KISHOU_OBS[k].spins, KISHOU_OBS[k].drops)]}よね…。\n凧が、破れちゃうか、上がらないわ。`),
-      ...N('（凧には、強い風。でも、雨と嵐はだめ。もう一度、話しかけると、朝の観測から）'),
-      ['bgm', 'resume'],
-    ]))],
-  ];
-  const obs = (i) => {
-    if (i >= KISHOU_OBS.length) return kite();
-    const o = KISHOU_OBS[i];
-    const ans = kishouForecast(o.spins, o.drops);
-    return [
-      ['fade', 'out'], ['wait', 400], ['fade', 'in'],
-      ...N(`${o.time}の観測。`),
-      ['sfx', 'wind'], ...N(spinText(o.spins)),
-      ['sfx', 'splash'], ...N(dropText(o.drops)),
-      ['choice', `${o.time}の天気は？`, KISHOU_WEATHER, KISHOU_WEATHER.map((_, k) => (k === ans
-        ? [['sfx', 'item'], ...S(pro.name, `${o.time}は、${KISHOU_WEATHER[k]}！`), ...obs(i + 1)]
-        : miss(i, `…予報は、${KISHOU_WEATHER[k]}。でも、本当は、${KISHOU_WEATHER[ans]}だった！\n予報が外れた…。`)))],
-    ];
-  };
-  return [
-    ...N('観測台に、雨量計を取りつけた。', 'ここからなら、大風車が、よく見える。'),
-    ...S(pro.name, '早見表を、もう一度読んでおこう。'),
-    ...N(...CHART),
-    ['bgm', 'festival'],
-    ...S(pro.name, '大風車の回る数と、雨のしずくを、よく数えるんだ。'),
-    ...obs(0),
-  ];
-};
-const kishouBoss = bossSpot(QK, { name: '大入道', again: ['嵐雲の大入道が、観測台の上で、ごろごろと笑っている！'], ...kishouBossTalk });
-const kishouKids = () => S('凧を持った子ども', 'ぼくの凧、空の一番上まで上がったよ！', '明日の天気、ぼくも数えてみるんだ。\n大風車が、くるり、くるり…。');
-
 // ───────────── だいほんの 一らん ─────────────
 export const JQ3_SCRIPTS = {
   jq_jester_host: jestHost, jq_jester_box: jestBox, jq_jester_gulls: jestGulls, jq_jester_stairs: jestStairs, jq_jester_mirror: jestMirror,
@@ -608,13 +453,10 @@ export const JQ3_SCRIPTS = {
   jq_gamer_machine: gamerMachine, jq_gamer_boss: gamerBoss, jq_gamer_kids: gamerKids,
   jq_okan_host: okanHost, jq_okan_laundry: okanLaundry, jq_okan_merman: okanMerman, jq_okan_cave_in: okanCaveIn, jq_okan_pen: okanPen,
   jq_okan_chores: okanChores, jq_okan_boss: okanBoss, jq_okan_feast: okanFeast, jq_okan_kids: okanKids,
-  jq_kishou_host: kishouHost, jq_kishou_chart: kishouChart, jq_kishou_crows: kishouCrows, jq_kishou_door: kishouDoor, jq_kishou_gear: kishouGear,
-  jq_kishou_hill: kishouHill, jq_kishou_boss: kishouBoss, jq_kishou_kids: kishouKids,
 };
 // パーティーの みんなで 見る（戦い・小さな ダンジョンへ 入る・見せ場・ごほうびを もらう 所）
 export const JQ3_STORY_SCRIPTS = [
   'jq_jester_host', 'jq_jester_gulls', 'jq_jester_stairs', 'jq_jester_stage', 'jq_jester_boss',
   'jq_gamer_host', 'jq_gamer_bats', 'jq_gamer_cave_in', 'jq_gamer_machine', 'jq_gamer_boss',
   'jq_okan_host', 'jq_okan_merman', 'jq_okan_cave_in', 'jq_okan_chores', 'jq_okan_boss',
-  'jq_kishou_host', 'jq_kishou_crows', 'jq_kishou_door', 'jq_kishou_hill', 'jq_kishou_boss',
 ];
