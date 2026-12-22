@@ -9,7 +9,6 @@
 //   3. 止まらない 戦い（家族の 戦い・ウェイト OFF。liveFight）で 選んで いる 人が 損を しない ように（家族が 決めた「止めない」は まもる）
 //      a. 選んで いる 間も、その 人の「次の ゲージ」が たまる（keepGauge・takeKeep）。選んだ 行動が おわると、そこから 始まる
 //      b. 番が 来た あとに ならんだ 敵の 行動より、選んだ 行動が 先に 出る（queueAt。オートなら そこに ならんで いた）
-//      c. ボス戦では、だれかが 選びはじめて から 少しの 間、みんなの ゲージが ゆっくり 進む（choosePace）。ふつうの 戦いは そのままの 速さ
 //      これが ないと、家族 4人が 2びょうずつ 選ぶ だけで 番の 回数が オートの 6割に なり、オートで 勝てる ボスに まず 勝てなかった
 //      選ばずに 待っても、オートより 多く 動ける ことは ない（たまる 速さは ふだんの ゲージと 同じ・時間と 量に かぎりが ある）
 //
@@ -21,9 +20,9 @@ import { AX_LOCK_BASE } from './ax-time.js';
 
 // fx・first・more・echo・minor・min … ミリびょう（速さ・文字の 速さ 1 の とき。文は 文字の 速さで、ほかは 戦いの 速さで わる）
 //   first … はじめの 2行（だれが 何を した・その けっか）、more … 3行目から、echo … 前の 行と 同じ 形（「〜に◯のダメージ！」が 2体目 いこう）、
-//   keep・bossKeep … 選びはじめて から 次の ゲージが たまる 時間（ふつう・ボス戦。技の えんしゅつの 間は 数えない）、bossSlow … ボス戦で その 間の ゲージの 速さ
+//   keep … 選びはじめて から 次の ゲージが たまる 時間（技の えんしゅつの 間は 数えない）
 //   minor … れんけい・弱点・会心（バナーや 数の ポップでも 出る みじかい 行）、long … （ ）の 文や 長い 文（今までと 同じ 1行 380）
-export const PACE = { fx: 200, first: 225, more: 320, echo: 240, minor: 90, long: 380, min: 640, spellFx: 180, mp: 8, longLen: 26, flow: 2, keep: 4000, bossKeep: 6000, bossSlow: 0.15 };
+export const PACE = { fx: 200, first: 225, more: 320, echo: 240, minor: 90, long: 380, min: 640, spellFx: 180, mp: 8, longLen: 26, flow: 2, keep: 4000 };
 
 const MINOR = /^(れんけい\d+！|弱点をついた！|会心の一撃！|魔力が暴走した！|追撃！)$/;
 const SUPPORT = new Set(['heal', 'cure', 'buff', 'debuff', 'status', 'cover', 'regen', 'mpHeal', 'drainMp']);
@@ -138,12 +137,11 @@ export function flowSteps(b) {
 // c.keep … たまった 次の ゲージ（0〜KEEP_MAX）、c.keepMs … この 番で 選んで いる 時間（本当の ミリびょう）、c.readyAt … 番が 来た 戦いの 時間
 export const KEEP_MAX = 99;
 export const liveFight = (b) => !b.wait || b.family();
-const keepWindow = (b) => (b.boss ? PACE.bossKeep : PACE.keep);
 
 // 選んで いる 人の 次の ゲージ（battle.js の advance。dt … すすんだ 戦いの 時間、ms … 本当の 時間、rate … ふだんの ゲージの 速さ）
-//   ・keepWindow まで（席を はなれて いる 人の 分が いくらでも たまる ことは ない。1回 ぶんより 多くも たまらない）
+//   ・PACE.keep まで（席を はなれて いる 人の 分が いくらでも たまる ことは ない。1回 ぶんより 多くも たまらない）
 export function keepGauge(b, c, dt, ms, rate) {
-  if (!c.controller || c.auto || c.status?.sleep || c.status?.paralyze || (c.keepMs || 0) >= keepWindow(b)) return;
+  if (!c.controller || c.auto || c.status?.sleep || c.status?.paralyze || (c.keepMs || 0) >= PACE.keep) return;
   c.keepMs = (c.keepMs || 0) + ms;
   c.keep = Math.min(KEEP_MAX, (c.keep || 0) + rate * dt);
 }
@@ -157,11 +155,6 @@ export function takeKeep(c, base = 0) {
   const k = c.keep || 0;
   c.keep = c.keepMs = 0;
   return k > 0 ? Math.max(base, Math.min(KEEP_MAX, base + k)) : base;
-}
-// ボス戦で 選んで いる 人が いる 間の ゲージの 速さ（みんな・敵も 同じに ゆっくり）
-export function choosePace(b) {
-  if (!b.boss || !liveFight(b)) return 1;
-  return b.humans().some((h) => h.alive && h.ready && (h.keepMs || 0) < PACE.bossKeep) ? PACE.bossSlow : 1;
 }
 // 選んだ 行動を ならびの どこに 入れるか: 番が 来た あとに ならんだ 行動の 前
 export function queueAt(b, c) {

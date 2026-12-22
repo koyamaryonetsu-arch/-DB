@@ -2299,7 +2299,7 @@ export class BattleScene {
     const locked = !!this.showing || this.choosingPause() || talkBusy(this) || this.actLeft > 0;
     if (this.actLeft > 0) this.actLeft -= dt;
     // 第135回 F5: だれも 選んで いない 間は サーバーが ゲージを 早送り（shared/battle-pace.js の flowSteps）
-    const flow = locked || someoneChoosing(this.c.values()) ? (this.boss ? PACE.bossSlow : 1) : PACE.flow;
+    const flow = locked || someoneChoosing(this.c.values()) ? 1 : PACE.flow;
     for (const c of this.c.values()) {
       if (!c.alive || c.ready || locked) continue;
       // 前ぶれの 間に 人が えらんで いる: 敵の ゲージは 止まる（サーバーと おなじ。shared/battle-tell.js）

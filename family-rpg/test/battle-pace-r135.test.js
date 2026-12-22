@@ -1,14 +1,14 @@
 // 第135回 F5: 戦いの 待ち時間を 短くする（shared/battle-pace.js。docs/plan-r135-review.md の「F5 実装メモ」）
 // ・軽い 行動（ふつうの 攻撃・ミス・小さい 呪文・回復）の 間は 前の 半分 ほど。大技・ボスの 技・何回も 当たる 技・味方が 倒れた・さいごの 行動は 前の まま
 // ・動く じゅんばん・らんすうは 前と まったく 同じ（強さの つり合いは かわらない）
-// ・家族の 戦いで 選んで いる 人は 損を しない（次の ゲージが たまる・先に 出る・ボス戦は みんな ゆっくり。止めは しない）
+// ・家族の 戦いで 選んで いる 人は 損を しない（次の ゲージが たまる・先に 出る。戦いの 速さは かえない・止めない）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Battle, BATTLE_SPEEDS, TEXT_SPEEDS } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { decideAlly } from '../public/js/shared/ai.js';
-import { PACE, lightAct, lightMs, lineKinds, actLock, deciding, someoneChoosing, liveFight, keepGauge, takeKeep, choosePace, queueAt, KEEP_MAX } from '../public/js/shared/battle-pace.js';
+import { PACE, lightAct, lightMs, lineKinds, actLock, deciding, someoneChoosing, liveFight, keepGauge, takeKeep, queueAt, KEEP_MAX } from '../public/js/shared/battle-pace.js';
 import { AX_LOCK_BASE } from '../public/js/shared/ax-time.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { makeChar } from '../tools/sim.js';
@@ -165,16 +165,13 @@ test('F5: 番が 来た あとに ならんだ 敵の 行動より、選んだ �
   assert.deepEqual(b.queue.map((q) => q.id), [e1.id, h.id, e2.id]);
 });
 
-test('F5: ボス戦だけ、選びはじめて 少しの 間 みんなの ゲージが ゆっくり（止まらない・ずっとは つづかない）。1人の 戦い（ウェイト）は 今までどおり 止まって 何も たまらない', () => {
-  const boss = openTurn({ boss: true });
-  assert.equal(choosePace(boss.b), PACE.bossSlow);
-  assert.ok(PACE.bossSlow > 0);
-  const t0 = boss.b.time;
-  for (let i = 0; i < 20; i++) { others(boss.b); boss.b.tick(50); }
-  assert.ok(Math.abs((boss.b.time - t0) / (1000 * boss.b.speed) - PACE.bossSlow) < 0.02);
-  for (let t = 0; t < PACE.bossKeep; t += 50) { others(boss.b); boss.b.tick(50); }
-  assert.equal(choosePace(boss.b), 1, '長く 選ぶ 人が いても、ずっと ゆっくりには ならない');
-  assert.equal(choosePace(openTurn().b), 1, 'ふつうの 戦いは そのまま');
+test('F5: 選んで いる 間も 戦いの 速さは かわらない（ボス戦も）。1人の 戦い（ウェイト）は 今までどおり 止まって 何も たまらない', () => {
+  for (const boss of [false, true]) {
+    const { b } = openTurn({ boss });
+    const t0 = b.time;
+    for (let i = 0; i < 20; i++) { others(b); b.tick(50); }
+    assert.ok(Math.abs((b.time - t0) / (1000 * b.speed) - 1) < 1e-6, `boss ${boss}`);
+  }
   // 1人の 戦い
   const s = setup({ humans: 1, seed: 3, boss: true });
   assert.equal(liveFight(s), false);

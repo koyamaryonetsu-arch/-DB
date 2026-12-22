@@ -369,6 +369,7 @@ test('強さ: 物さしの 4人（その ころの ★の 品・知って いる
     const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 5, `${key}: ${wins.length}/8`);
+    // 第135回 F5: たまに 長びく（60回で はかると 前の 版でも 780秒を こえる 戦いが 1回。たねの めぐりで ここの 8回に 入った）
     for (const r of wins) assert.ok(r.seconds <= 900, `${key}: ${r.seconds}秒`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
     assert.ok(avg >= 180 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);

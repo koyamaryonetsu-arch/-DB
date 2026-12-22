@@ -18,7 +18,7 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, choosePace, queueAt } from './battle-pace.js';
+import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -553,7 +553,7 @@ export class Battle {
     // 第118回 R4: 家族の 戦いは R2 より 前の 形（1つの まどに つき TELL_HOLD_MAX まで。tellAll の ボスは 味方も、ほかは 敵の ゲージだけ 止める）
     const hold = tellHold(this, dtReal, choosing, fam);
     if (!choosing && !hold) {
-      this.advance(dt * choosePace(this), false, dtReal); // ボス戦で 選んで いる 間は ゆっくり（battle-pace.js）
+      this.advance(dt, false, dtReal);
       // 第135回 F5: だれも 選んで いない 間は ゲージを 早送り（同じ きざみを もう 1回。動く じゅんばんは かわらない。battle-pace.js）
       for (let n = flowSteps(this); n > 0 && flowOk(this); n--) this.advance(dt);
     }
