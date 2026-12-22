@@ -767,7 +767,6 @@ const COMPACT_HIDE = ['stage', 'margin_rate', 'partner', 'note'];
   /* ============================================================
      Excel（同じ形で出す・読む）
      ============================================================ */
-  const fileSafe = (s) => String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_');
   function buildXlsx() {
     const wb = XLSXW.book();
     const cols = COLS, keys = slotKeys(), mos = months(), n = slotsN();
@@ -818,12 +817,13 @@ const COMPACT_HIDE = ['stage', 'margin_rate', 'partner', 'note'];
     sh.set(`${PF}${r}`, { f: `SUM(${sumOf(PF)})`, v: 0, st: Object.assign({}, T, { h: 'right', fmt: '#,##0' }) });
     return wb;
   }
+  const fileNm = () => window.CINEMA_DB.fileName({ kind: '工事予定表', name: S.plan.title });
   async function exportXlsx() {
     if (!window.XLSXW) { say('Excel を作る部品が読み込まれていません'); return; }
     flush();
     const blob = await buildXlsx().blob();
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    const d = new Date(); a.download = `工事予定表_${fileSafe(S.plan.title)}_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.xlsx`;
+    a.download = fileNm() + '.xlsx';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
   // この画面で出した形の Excel を読む（行IDで行を見つけて直す。行IDの無い行は新しい行として足す）
@@ -899,7 +899,7 @@ const COMPACT_HIDE = ['stage', 'margin_rate', 'partner', 'note'];
     tbl.style.zoom = z;
     const done = () => { document.body.classList.remove('pl-printing'); tbl.style.zoom = ''; window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
-    setTimeout(() => { window.print(); setTimeout(done, 500); }, 50);
+    window.CINEMA_DB.printTitle(fileNm()); setTimeout(() => { window.print(); setTimeout(done, 500); }, 50);
   }
 
   /* ============================================================

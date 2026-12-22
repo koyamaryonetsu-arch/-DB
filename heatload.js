@@ -278,6 +278,7 @@
   const unitSeg = () => `<span class="seg" role="group" aria-label="単位">${[['kw', 'kW'], ['kcal', 'kcal/h']].map((u) => `<button type="button" class="${S.unit === u[0] ? 'on' : ''}" data-unit="${u[0]}">${u[1]}</button>`).join('')}</span>`;
   const theaterName = () => ctx.theater || '';
   const docTitle = () => ctx.name || '空調負荷計算';
+  const fileNm = () => DB().fileName({ theater: ctx.theater, company: ctx.company, group: '劇場未設定', kind: '空調負荷計算書', name: ctx.name });
 
   /* ============================================================
      描画
@@ -972,7 +973,7 @@
     pcss.textContent = '@media print{@page{size:A4 portrait;margin:0}}';
     const cleanup = () => { document.body.classList.remove('heat-printing'); box.innerHTML = ''; pcss.textContent = ''; window.removeEventListener('afterprint', cleanup); };
     window.addEventListener('afterprint', cleanup);
-    setTimeout(() => window.print(), 50);
+    DB().printTitle(fileNm()); setTimeout(() => window.print(), 50);
   }
 
   /* ============================================================
@@ -984,7 +985,7 @@
     if (!window.HLXL) { alert('Excel を作る部品が読み込まれていません'); return; }
     try {
       const blob = await window.HLXL.build(window.HL._x()).blob();
-      const name = (docTitle() || '空調負荷計算').replace(/[\\/:*?"<>|\s]+/g, '_') + '.xlsx';
+      const name = fileNm() + '.xlsx';
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
       toast('Excel を作りました（黄色のセルを変えると計算し直されます）');

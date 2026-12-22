@@ -19,6 +19,14 @@
   const yen = (n) => (Number(n) || 0).toLocaleString('ja-JP');
   const num = (v) => { const n = Number(String(v == null ? '' : v).normalize('NFKC').replace(/[,，円\s]/g, '')); return isNaN(n) ? 0 : n; };
   const clean = (s) => String(s || '').replace(/[\\/:*?"<>|\s　]/g, '').slice(0, 40);
+  const outName = (o) => DB().fileName(o);   // 名前の決まりは app.js の outFileName（【店舗名】日付_書類の名前_件名_菱熱工業）
+  // 残してある書類を出す時の名前（前に作った、決まりの前の名前の物も、作った日で決まりの形にする）
+  function storedName(r) {
+    const m = r.meta || {}, ext = (String(r.name).match(/\.\w+$/) || [''])[0], base = String(r.name).slice(0, String(r.name).length - ext.length);
+    if (/^【/.test(base) || (r.kind !== 'safety' && r.kind !== 'budget')) return r.name;
+    const at = r.created_at ? new Date(r.created_at) : new Date();
+    return outName({ theater: m.theater, company: m.company, date: `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`, kind: base }) + ext;
+  }
   const yymmdd = (iso) => { const d = String(iso || today()).slice(0, 10).split('-'); return d[0].slice(2) + d[1] + d[2]; };
   const API = '/api/safety-ai';
   const RYONETSU = { company: '菱熱工業株式会社', address: '東京都品川区北品川6-7-29 ガーデンシティ品川御殿山', tel: '03-6456-4201' };
@@ -220,7 +228,7 @@
     let { data: row } = await sb.from('case_files').select('*').eq('id', cfId).maybeSingle();
     if (!row) { K().say('書類が見つかりません'); return; }
     if (!/\.xlsx$/i.test(row.name)) {
-      const r = await sb.storage.from('case-files').createSignedUrl(row.path, 600);
+      const r = await sb.storage.from('case-files').createSignedUrl(row.path, 600, /\.(pdf|jpe?g|png|webp|gif)$/i.test(row.path) ? undefined : { download: storedName(row) });
       if (r.error) { K().say('開けませんでした: ' + r.error.message); return; }
       window.open(r.data.signedUrl, '_blank', 'noopener'); return;
     }
@@ -267,7 +275,7 @@
         d.ov.remove(); return;
       }
       if (e.target.closest('[data-dsave]')) { try { await save(); } catch (err) { K().say('保存できませんでした: ' + (err.message || err)); } return; }
-      if (e.target.closest('[data-ddl]')) { applyChanges(); download(row.name, await x.save(book), row.mime || 'application/octet-stream'); book = await x.open(await x.save(book)); draw(); return; }
+      if (e.target.closest('[data-ddl]')) { applyChanges(); download(storedName(row), await x.save(book), row.mime || 'application/octet-stream'); book = await x.open(await x.save(book)); draw(); return; }
       if (e.target.closest('[data-drevert]')) {
         const v = row.meta.versions[0];
         if (!(await K().ask(`${String(v.at).slice(0, 16).replace('T', ' ')} の版（${v.by || ''}${v.note ? '・' + v.note : ''}）に戻しますか？（今の版も残ります）`, { ok: '戻す', cancel: 'やめる' }))) return;
@@ -291,9 +299,10 @@
     const rows = (data || []).filter((r) => r.meta && r.meta.group === gid);
     if (!rows.length) { K().say('書類が見つかりません'); return; }
     const zip = new window.JSZip();
-    for (const r of rows) zip.file((r.meta.folder ? r.meta.folder + '/' : '') + r.name, await caseFileBytes(r.path));
+    for (const r of rows) zip.file((r.meta.folder ? r.meta.folder + '/' : '') + storedName(r), await caseFileBytes(r.path));
     const head = rows.find((r) => r.meta.answers) || rows[0];
-    download(`【${clean(String(head.meta.theater || '').replace(/^\S+\s/, ''))}】${clean(head.meta.group_name || '安全書類')}_菱熱工業.zip`, await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }), 'application/zip');
+    const g = String(head.meta.group_name || '安全書類').match(/^(\S+?)\s*(?:(\d{2})(\d{2})(\d{2})(?:\s+(.*))?)?$/) || [, '安全書類'];   // 「安全書類 261216 件名」
+    download(outName({ theater: head.meta.theater, company: head.meta.company, date: g[2] ? `20${g[2]}-${g[3]}-${g[4]}` : '', kind: g[1], name: g[5] || '' }) + '.zip', await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }), 'application/zip');
   }
 
   /* ============================================================
@@ -661,7 +670,8 @@
         } catch (err) { j.state = 'err'; j.err = err.message || String(err); }
         redraw();
       };
-      const fileOf = (j) => ({ name: j.asis ? j.label : clean(j.label) + '.xlsx', folder: j.folder, bytes: j.res.bytes,
+      const extOf = (j) => j.asis ? (String(j.label).match(/\.\w+$/) || [''])[0] : '.xlsx';
+      const fileOf = (j) => ({ name: outName({ theater: c.theater, company: c.company, kind: j.asis ? String(j.label).slice(0, String(j.label).length - extOf(j).length) : j.label }) + extOf(j), folder: j.folder, bytes: j.res.bytes,
         mime: j.asis ? (j.tpl.data.mime || 'application/octet-stream') : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', fill: j.asis ? null : { kind: j.kind, data: j.data } });
       const keepJobs = async (list) => {
         const files = list.map(fileOf);
@@ -671,7 +681,7 @@
       redraw();
       let next = 0;
       await Promise.all([0, 1, 2].map(async () => { while (next < jobs.length) { const j = jobs[next++]; await runOne(j); } }));
-      const zipName = `【${clean(c.theaterShort || c.theater)}】${yymmdd()}_安全書類_菱熱工業.zip`;
+      const zipName = outName({ theater: c.theater, company: c.company, kind: '安全書類', name: c.title }) + '.zip';
       try { if (jobs.some((j) => j.state === 'done')) { redraw('案件と書類棚に残しています…'); await keepJobs(jobs.filter((j) => j.state === 'done')); } redraw('✅ 1枚ずつ、案件の書類と書類棚に残しました'); }
       catch (err) { redraw('残せませんでした: ' + (err.message || err)); }
       d.ov.addEventListener('click', async (e) => {
@@ -785,7 +795,7 @@
       d.body.innerHTML = '<p class="ms-note">⏳ AI がひな形に書き込んでいます（1分ほど）…</p>'; d.foot.innerHTML = '<button type="button" data-dgx>閉じる</button>';
       try {
         const res = await fillOne(tpls[0], 'budget', data);
-        const name = `【${clean(c.theaterShort || c.theater)}】${yymmdd()}_大口工事予算書_菱熱工業.xlsx`;
+        const name = outName({ theater: c.theater, company: c.company, kind: '大口工事予算書', name: B.work_name }) + '.xlsx';
         const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
         d.body.innerHTML = `<p>✅ できました。<b>${esc(name)}</b></p>${res.unfilled.length ? `<p class="ms-note">空けた欄: ${esc(res.unfilled.join('・'))}</p>` : ''}${res.warnings.length ? `<p class="ms-note">⚠ ${esc(res.warnings.join('・'))}</p>` : ''}
           <p><button type="button" class="primary" data-bopen disabled>📄 開く（見る・直す）</button> <button type="button" data-bdl>⬇ Excel をダウンロード</button> <span class="ms-note dg-keep">案件と書類棚に残しています…</span></p>`;

@@ -5419,9 +5419,11 @@
       // 安全書類・予算書（Excel）はその場で開いて直せる
       if (window.DOCGEN) { const { data: fr1 } = await sb.from('case_files').select('kind,name,meta').eq('id', op.dataset.cmopen).limit(1); const f1 = fr1 && fr1[0];
         if (f1 && (f1.kind === 'safety' || f1.kind === 'budget') && /\.xlsx$/i.test(f1.name)) { window.DOCGEN.openDoc(op.dataset.cmopen); return; } }
-      const { data } = await sb.from('case_files').select('path').eq('id', op.dataset.cmopen).limit(1);
+      const { data } = await sb.from('case_files').select('path,name').eq('id', op.dataset.cmopen).limit(1);
       const path = data && data[0] && data[0].path; if (!path) return;
-      const r = await sb.storage.from('case-files').createSignedUrl(path, 600);
+      // PDF・画像は画面で開く。Word・Excel は落ちてくるので、書類の名前を付ける（付けないと番号の名前になる）
+      const nm = String(data[0].name || '');
+      const r = await sb.storage.from('case-files').createSignedUrl(path, 600, /\.(pdf|jpe?g|png|webp|gif)$/i.test(path) || !nm ? undefined : { download: nm });
       if (r.error) { K.say('開けませんでした: ' + r.error.message); return; }
       window.open(r.data.signedUrl, '_blank', 'noopener');
       return;
@@ -5831,7 +5833,7 @@
       if (includesMemo) row.push(c.customerMemo, c.memo);
       return row;
     }));
-    downloadCSV(`cinema-cases-${todayStr()}.csv`, rows);
+    downloadCSV(outFileName(Object.assign(outPlace(filtered), { kind: '案件一覧' })) + '.csv', rows);
   }
 
   // ---------- invoice generation (JSZip preserves drawings/VML/seals) ----------
@@ -6018,26 +6020,45 @@
     $('invoiceModal').classList.remove('hidden');
   }
   function closeInvoiceModal() { $('invoiceModal').classList.add('hidden'); INV.single = ''; }
-  function safeFilename(s) { return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_'); }
-  // 請求書・完了届のファイル名（2026-12-23 金子さん）: 【店舗名】日付_請求書_見積名_菱熱工業（例: 【宇都宮】261222_請求書_塗装センサカバー送付_菱熱工業）
-  //  日付は請求書発行日（年月日の6けた）。見積り名の頭に劇場名が付いている時は外す（店舗名と重なるので）
-  function invFileName(kind, c, iso, no) {
+  // 出すファイルの名前の決まり（2026-12-23 小山さん）: 【店舗名】日付_書類の名前_件名_菱熱工業（例: 【宇都宮】261222_請求書_塗装センサカバー送付_菱熱工業）
+  //  o = { theater 劇場, company 会社, group 劇場がひとつでない時の【】の中, date 日付（無ければ今日）, kind 書類の名前, name 件名（無くてもよい）, no 同じ名前の2つ目から }
+  //  劇場が無い時は、会社の略称 → group → 全社。件名の頭の劇場名と、書類の名前と同じ言葉は外す。もう決まりの形の名前は、そのまま使う
+  function outFileName(o) {
     const clean = (t) => String(t || '').replace(/[\\/:*?"<>|\r\n\t]/g, '_').replace(/[\s　]+/g, ' ').trim();
     const sq = (t) => String(t || '').normalize('NFKC').replace(/[\s・]/g, '').toLowerCase();
-    const short = shortTheaterName(c.theater) || c.theater || '';
-    let name = String(c.estimateName || '').replace(/^[\s　]+/, '');
-    const heads = [c.theater, companyAbbr(c.company) + short, String(c.company || '') + short, 'TC' + short, 'UC' + short].map(sq).filter(Boolean);
-    const cut = (n, min) => {   // 頭の n 文字分（空白・中黒は数えない）が劇場名なら、その後ろだけにする
-      for (let i = 1; i <= n.length; i++) {
-        const h = sq(n.slice(0, i).replace(/[【】]/g, '')).replace(/様$/, '');
-        const rest = n.slice(i).replace(/^(?:様)?[】\s　_＿・:：\-－]+/, '');
-        const sep = /^(?:様)?[】\s　_＿:：\-－]/.test(n.slice(i));
-        if (rest && (heads.indexOf(h) !== -1 || (min && sep && h === sq(short)))) return rest;
+    let name = String(o.name || '').trim();
+    if (/^【[^】]+】\d{6}_.+_菱熱工業$/.test(name)) return clean(name);
+    const short = o.theater ? (shortTheaterName(o.theater) || o.theater) : '';
+    const place = short || (o.company ? companyAbbr(o.company) || o.company : '') || o.group || '全社';
+    const heads = short ? [o.theater, companyAbbr(o.company) + short, String(o.company || '') + short, 'TC' + short, 'UC' + short].map(sq).filter(Boolean) : [];
+    if (short) {   // 頭の n 文字分（空白・中黒は数えない）が劇場名なら、その後ろだけにする
+      for (let n = 1; n <= name.length; n++) {
+        const h = sq(name.slice(0, n).replace(/[【】]/g, '')).replace(/様$/, ''), after = name.slice(n);
+        const hit = heads.indexOf(h) !== -1 || (h === sq(short) && (!after || /^(?:様)?[】\s　_＿:：\-－]/.test(after)));
+        if (hit) { name = after.replace(/^(?:様)?[】\s　_＿・:：\-－]+/, ''); break; }
       }
-      return n;
-    };
-    name = cut(name, true);
-    return `【${clean(short)}】${String(iso || '').slice(2, 10).replace(/-/g, '')}_${kind}_${clean(name)}${no > 1 ? `（${no}）` : ''}_菱熱工業`;
+    }
+    // 「日比谷 SCR5 更新 工程表」の「工程表」のように、書類の名前と同じ言葉が頭か終わりにある時は外す
+    const k = String(o.kind || ''), ks = [k, k.replace(/書$/, ''), k.replace(/^工事/, '')].filter(Boolean), sep = /^[\s　_＿・:：\-－]+|[\s　_＿・:：\-－]+$/g;
+    ks.forEach((w) => {
+      if (sq(name) === sq(w)) name = '';
+      else if (name.startsWith(w) && /^[\s　_＿:：\-－]/.test(name.slice(w.length))) name = name.slice(w.length).replace(sep, '');
+      else if (name.endsWith(w) && /[\s　_＿:：\-－]$/.test(name.slice(0, -w.length))) name = name.slice(0, -w.length).replace(sep, '');
+    });
+    const ymd = String(o.date || todayStr()).slice(2, 10).replace(/-/g, '');
+    return ['【' + clean(place) + '】' + ymd, clean(k), clean(name).slice(0, 80)].filter(Boolean).join('_') + (o.no > 1 ? `（${o.no}）` : '') + '_菱熱工業';
+  }
+  const invFileName = (kind, c, iso, no) => outFileName({ theater: c.theater, company: c.company, date: iso, kind, name: c.estimateName, no });
+  // いくつかの案件をまとめて出す時の【】の中: 劇場が1つならその劇場・会社が1つならその会社・ほかは全社
+  function outPlace(list) {
+    const th = new Set(list.map((c) => c.theater || '')), co = new Set(list.map((c) => c.company || ''));
+    return { theater: th.size === 1 ? [...th][0] : '', company: co.size === 1 ? [...co][0] : '' };
+  }
+  // 印刷の画面で「PDF に保存」を選んだ時の名前（ブラウザはページの題名を使う）。印刷が終わったら戻す
+  function printTitle(name) {
+    const old = document.title; document.title = name;
+    const back = () => { window.removeEventListener('afterprint', back); if (document.title === name) document.title = old; };
+    window.addEventListener('afterprint', back);
   }
   async function generateInvoices() {
     const month = $('invoiceMonth').value;
@@ -6070,7 +6091,7 @@
       if (openId && matches.some((c) => String(c.id) === openId) && $('invoiceDate')) { setDateField('invoiceDate', issueIso); refreshInvoiceBtn(); }
       // 3) ダウンロード
       const co = INV.single ? '' : $('invoiceCompany').value;
-      const fname = INV.single ? `${invFileName('請求書・完了届', Object.assign({}, matches[0], { estimateName: invName(matches[0]) }), issueIso, 1)}.zip` : `請求書セット_${month}${co ? '_' + safeFilename(co) : ''}.zip`;
+      const fname = INV.single ? `${invFileName('請求書・完了届', Object.assign({}, matches[0], { estimateName: invName(matches[0]) }), issueIso, 1)}.zip` : `${outFileName({ company: co, date: issueIso, kind: '請求書・完了届', name: String(Number(String(month).slice(5, 7)) || '') + '月分' })}.zip`;
       triggerDownload(blob, fname);
       closeInvoiceModal();
       render();
@@ -7346,7 +7367,7 @@
     const grandMembers = team.map((m) => sections.reduce((s, k) => s + sectionTotals[k].members[m], 0));
     rows.push(['【合計（見込み+実績+予想）】', grandCount + '件', '', grandAmount, '', '', '', Math.round(grandProfit)]
       .concat(grandMembers.map((v) => Math.round(v))));
-    downloadCSV(`A集計_${todayStr()}.csv`, rows);
+    downloadCSV(outFileName({ company: companyFilter.size === 1 ? [...companyFilter][0] : '', kind: 'A集計' }) + '.csv', rows);
   }
 
   // ---------- 各劇場情報（支配人・保守契約・パートナー連絡先）モーダル ----------
@@ -10314,6 +10335,9 @@
       // 劇場カルテ(karte.js)用: 不具合の履歴の行から案件を開く
       openCase: (id) => { try { const c = cases.find((x) => String(x.id) === String(id)); if (c) openModalGuarded(c, 'full'); } catch (e) { console.warn(e); } },
       shortTheater: (name) => shortTheaterName(name),
+      // 出すファイルの名前（【店舗名】日付_書類の名前_件名_菱熱工業）と、印刷→PDF の名前
+      fileName: (o) => outFileName(o || {}),
+      printTitle: (name) => printTitle(name),
       userEmail: () => (currentUser && currentUser.email) || '',
       // 作業申請書の自動作成(workapp.js)用: 案件の中身・担当者マスター・書類を変えた後の描き直し・通知メールの宛先の文
       caseInfo: (id) => { const c = cases.find((x) => String(x.id) === String(id)); return c ? { id: c.id, company: c.company || '', theater: c.theater || '', title: c.title || '', content: c.content || '', category: c.category || '', estimateName: c.estimateName || '', surveyDate: c.surveyDate || '', workStartDate: c.workStartDate || '', workEndDate: c.workEndDate || '', rPerson: c.rPerson || '', tcPerson: c.tcPerson || '', estimateAmount: c.estimateAmount,

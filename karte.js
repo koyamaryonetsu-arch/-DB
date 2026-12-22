@@ -815,8 +815,6 @@
       }
     });
   }
-  const fileSafe = (s) => String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
-  const ymd = () => isoDay(new Date()).replace(/-/g, '');
   async function exportTheaters(names, progress) {
     if (!window.XLSXW) throw new Error('Excel を作る部品（xlsx-lite.js）がありません');
     if (!checked) await api.probe();
@@ -831,14 +829,15 @@
       const name = names[i];
       progress && progress(`Excel を作っています… ${i + 1} / ${names.length}`);
       const blob = await buildBook(thInfo[name] || { name, company: '' }, N[name] || [], E[name] || [], casesOf(name), C[name] || []).blob();
-      files.push({ name: `劇場カルテ_${fileSafe(call('shortTheater', name, name) || name)}_${ymd()}.xlsx`, blob });
+      let no = 1, n; do { n = window.CINEMA_DB.fileName({ theater: name, company: (thInfo[name] || {}).company, kind: '劇場カルテ', no: no++ }) + '.xlsx'; } while (files.some((f) => f.name === n));
+      files.push({ name: n, blob });
     }
     if (files.length === 1) { download(files[0].blob, files[0].name); return; }
     progress && progress('ZIP にまとめています…');
     const zip = new JSZip();
-    const used = {};
-    files.forEach((f) => { let n = f.name; if (used[n]) n = n.replace(/\.xlsx$/, `_${++used[f.name]}.xlsx`); else used[n] = 1; zip.file(n, f.blob); });
-    download(await zip.generateAsync({ type: 'blob' }), `劇場カルテ_${files.length}劇場_${ymd()}.zip`);
+    files.forEach((f) => zip.file(f.name, f.blob));
+    const cos = new Set(names.map((n) => (thInfo[n] || {}).company || ''));
+    download(await zip.generateAsync({ type: 'blob' }), window.CINEMA_DB.fileName({ company: cos.size === 1 ? [...cos][0] : '', kind: '劇場カルテ', name: files.length + '劇場' }) + '.zip');
   }
   function download(blob, name) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;

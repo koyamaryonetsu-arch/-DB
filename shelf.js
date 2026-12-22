@@ -176,9 +176,9 @@
       if (error) throw error;
       return path;
     },
-    async formUrl(path) {
+    async formUrl(path, name) {
       const sb = sbc(); if (!sb) return '';
-      const { data, error } = await sb.storage.from(FORM_BUCKET).createSignedUrl(path, 600);
+      const { data, error } = await sb.storage.from(FORM_BUCKET).createSignedUrl(path, 600, /\.(pdf|jpe?g|png|webp|gif)$/i.test(path) || !name ? undefined : { download: name });
       if (error) throw error;
       return data.signedUrl;
     },
@@ -781,6 +781,7 @@
     }, 400);
   }
   const dropDraft = (type, id) => { try { localStorage.removeItem(DRAFT(type, id)); } catch (e) {} };
+  const fileNm = (kind) => DB().fileName({ theater: S.cur.row.theater, company: S.cur.row.company, group: '劇場未設定', kind, name: currentName() });
   function currentName() { return ($('dtName').value || '').trim() || S.cur.row.name; }
   function currentData() {
     const c = S.cur; if (!c) return null;
@@ -867,7 +868,7 @@
     if (meta.type === 'form' && meta.data && meta.data.case_file_id && window.DOCGEN) { window.DOCGEN.openDoc(meta.data.case_file_id); return; }
     if (meta.type === 'form') {   // 作業申請書の書式はファイルなので、ダウンロードして開く
       const w = window.open('', '_blank');
-      try { const url = await api.formUrl((meta.data || {}).path); if (w) w.location.href = url; else window.location.href = url; }
+      try { const url = await api.formUrl((meta.data || {}).path, (meta.data || {}).file_name); if (w) w.location.href = url; else window.location.href = url; }
       catch (e) { if (w) w.close(); fail('ファイルを開く', e); }
       return;
     }
@@ -976,10 +977,10 @@
   $('dtBack').addEventListener('click', () => backToShelf('folder'));
   $('dtSave').addEventListener('click', () => saveOver());
   $('dtSaveAs').addEventListener('click', saveAs);
-  $('dtPrint').addEventListener('click', () => { if (!S.cur) return; if (S.cur.type === 'kotei') { window.KOTEI.setTitle(currentName()); window.KOTEI.print(); } else if (S.cur.type === 'heat') { window.HL.setTitle(currentName()); window.HL.print(); } else PH.print(); });
+  $('dtPrint').addEventListener('click', () => { if (!S.cur) return; if (S.cur.type === 'kotei') { window.KOTEI.setTitle(currentName()); window.KOTEI.print(fileNm('工程表')); } else if (S.cur.type === 'heat') { window.HL.setTitle(currentName()); window.HL.print(); } else PH.print(fileNm('工事写真台帳')); });
   $('dtPin').addEventListener('click', togglePin);
   $('dtExcel').addEventListener('click', () => {
-    if (S.cur && S.cur.type === 'kotei') { window.KOTEI.setTitle(currentName()); window.KOTEI.excel(); }
+    if (S.cur && S.cur.type === 'kotei') { window.KOTEI.setTitle(currentName()); window.KOTEI.excel(fileNm('工程表')); }
     if (S.cur && S.cur.type === 'heat') { window.HL.setTitle(currentName()); window.HL.excel(); }
   });
   $('dtName').addEventListener('input', () => { sizeName(); if (S.cur && S.cur.type === 'kotei') window.KOTEI.setTitle(currentName()); if (S.cur && S.cur.type === 'heat') window.HL.setTitle(currentName()); markDirty(); });
@@ -1291,8 +1292,8 @@
     }
 
     // ---- 印刷（A4縦。写真が全部読み込まれてから印刷の画面を出す） ----
-    function print() {
-      const box = $('photoPrint');
+    function print(name) {
+      const box = $('photoPrint'); if (name) DB().printTitle(name);
       box.innerHTML = pagesHtml(true);
       document.body.classList.add('photo-printing');
       // 工程表の印刷（A3横）の設定より後ろに置いて、写真台帳はA4縦で印刷する
