@@ -48,3 +48,13 @@ export function hitPopOffset(k = 0, side = 'enemy') {
 export function totalPopOffset(side = 'enemy') {
   return side === 'ally' ? [0, 16] : [0, 48];
 }
+
+// 第135回 F5: 行動の 間が みじかく なったので、前の 行動の 数が まだ 見えて いる 相手に 次の 数が 出る 時は、右・左・まん中の じゅんに ずらす（重なると 読めない）
+//   t … 相手（popAt・popN を おぼえる）、now … ミリびょう
+export const POP_SHOW = 1000;
+export function nextPopOffset(t, now, text = '') {
+  t.popN = now - (t.popAt ?? -1e9) < POP_SHOW ? ((t.popN || 0) + 1) % 3 : 0;
+  t.popAt = now;
+  const w = Math.min(t.side === 'ally' ? 26 : 40, 16 + String(text).length * 7);
+  return [[0, 0], [w, 12], [-w, 12]][t.popN];
+}
