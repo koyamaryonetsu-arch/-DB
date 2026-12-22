@@ -4674,7 +4674,7 @@
 
     let done = false;
     let reEditing = false; // 不正日付で再入力中（重複起動防止）
-    let advance = false;   // Enterで右の項目へ移動
+    let rejected = false;  // 入れた値が使えなかった（Tab でも次へ移らない）
     const commit = () => {
       if (done || reEditing) return;
       if (el.dataset.redone) { done = true; return; }   // 再調査・再提出・再作業で直した（2026-12-11）
@@ -4682,7 +4682,7 @@
       if (typeof newVal === 'string') newVal = newVal.trim();
       if (field === 'rPerson') {
         const rerr = rPersonError(newVal, c.rPerson || '');
-        if (rerr) { done = true; window.KARTE.say(rerr); render(); return; }
+        if (rerr) { done = true; rejected = true; window.KARTE.say(rerr); render(); return; }
       }
 
       // 調査日に「調整中」→ 調査日調整中（2026-12-11）
@@ -4768,28 +4768,31 @@
         persistCase(c);
       }
       render();
-      if (advance) focusNextEditable(c.id, field);
     };
     const cancel = () => { if (done) return; done = true; render(); };
 
     el.addEventListener('blur', commit);
     el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && cfg.type !== 'textarea') { e.preventDefault(); advance = true; el.blur(); }
+      if (e.isComposing || e.keyCode === 229) return;   // 日本語の変換を決める Enter・Tab は、欄の確定にしない
+      // Enter は確定だけ。次の項目へ移るのは Tab（Shift+Tab で前へ。2026-12-22 小山さん）
+      if (e.key === 'Enter' && cfg.type !== 'textarea') { e.preventDefault(); el.blur(); }
+      else if (e.key === 'Tab') { e.preventDefault(); el.blur(); if (done && !rejected) focusNextEditable(c.id, field, e.shiftKey ? -1 : 1); }
       else if (e.key === 'Escape') { e.preventDefault(); cancel(); }
     });
   }
-  // Enter後、同じ行の次の編集可能セル（内容・メモのポップアップは飛ばす）を開く
-  function focusNextEditable(caseId, field) {
+  // Tab で、同じ行の次（dir=-1 は前）の編集可能セル（内容・メモのポップアップ・隠した列は飛ばす）を開く
+  function focusNextEditable(caseId, field, dir) {
     const tr = $('casesBody').querySelector(`tr[data-case-id="${caseId}"]`);
     if (!tr) return;
     const c = cases.find((x) => x.id === caseId);
     if (!c) return;
     const cells = Array.prototype.slice.call(tr.querySelectorAll('td.editable[data-field]'));
     const idx = cells.findIndex((td) => td.dataset.field === field);
-    for (let i = idx + 1; i < cells.length; i++) {
+    if (idx === -1) return;
+    for (let i = idx + dir; i >= 0 && i < cells.length; i += dir) {
       const f = cells[i].dataset.field;
       const cfg = EDITABLE_FIELDS[f];
-      if (cfg && cfg.type === 'popup') continue; // 内容・メモはスキップ
+      if ((cfg && cfg.type === 'popup') || !cells[i].offsetWidth) continue; // 内容・メモはスキップ
       startInlineEdit(cells[i], c, f);
       return;
     }
