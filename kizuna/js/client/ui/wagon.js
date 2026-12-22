@@ -1,18 +1,18 @@
 // 馬車の がめん: たたかいの「いれかえ」「総入れかえ」・メニューの「仲間」→「総入れかえ」「馬車」・酒場の 乗りかえ
 //   きまりは shared/data/wagon.js と shared/world/wagon.js
-import { el, esc, toast, ListMenu } from './dom.js?v=02dbed481f9d';
-import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js?v=02dbed481f9d';
-import { COMPANION_SLOTS } from '../../shared/data/companions.js?v=02dbed481f9d';
-import { MAPS } from '../../shared/maps/index.js?v=02dbed481f9d';
-import { jobLabel } from '../../shared/job-label.js?v=02dbed481f9d';
-import { MONSTERS } from '../../shared/data/monsters.js?v=02dbed481f9d';
+import { el, esc, toast, ListMenu } from './dom.js?v=e46b1f818ade';
+import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js?v=e46b1f818ade';
+import { COMPANION_SLOTS } from '../../shared/data/companions.js?v=e46b1f818ade';
+import { MAPS } from '../../shared/maps/index.js?v=e46b1f818ade';
+import { jobLabel } from '../../shared/job-label.js?v=e46b1f818ade';
+import { MONSTERS } from '../../shared/data/monsters.js?v=e46b1f818ade';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../../shared/data/variants.js?v=02dbed481f9d';
-import { computeStats } from '../../shared/stats.js?v=02dbed481f9d';
-import { faceURL } from '../field.js?v=02dbed481f9d';
-import { wagonSprite } from '../render/wagon.js?v=02dbed481f9d';
-import { request } from './shop.js?v=02dbed481f9d';
-import { shownEquip } from '../../shared/look-equip.js?v=02dbed481f9d';
+import { colorMon } from '../../shared/data/variants.js?v=e46b1f818ade';
+import { computeStats } from '../../shared/stats.js?v=e46b1f818ade';
+import { faceURL } from '../field.js?v=e46b1f818ade';
+import { wagonSprite } from '../render/wagon.js?v=e46b1f818ade';
+import { request } from './shop.js?v=e46b1f818ade';
+import { shownEquip } from '../../shared/look-equip.js?v=e46b1f818ade';
 
 const isFam = (k) => String(k || '').startsWith('fam:');
 const BATTLE_MAX = 1 + COMPANION_SLOTS; // 戦う 仲間（自分を ふくめて）

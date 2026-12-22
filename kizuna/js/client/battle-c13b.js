@@ -6,10 +6,10 @@
 // ・大きな 知らせ: かみなりを ためた・しびれた・いなずまハンマー・マントを 広げた・こうもりに 化けた・まとめて たおした・
 //   朝日のかけら・こうもりが 集まった・勝った（すわりこんだ・顔を かくした）
 // ・道具の 一覧: 朝日のかけら（こうもりの 間だけ 光る … c13bItemEntries。client/battle-ch4.js の ch4ItemEntries から）
-import { C13B_FRANKEN, C13B_DRACUL, C13B_DRACUL_HIDE, FRANKEN_NAME, DRACUL_NAME } from '../shared/data/monsters-c13b.js?v=02dbed481f9d';
-import { DAWN } from '../shared/data/items-c13b.js?v=02dbed481f9d';
-import { ITEMS } from '../shared/data/items.js?v=02dbed481f9d';
-import { monsterCanvas } from './render/monsters.js?v=02dbed481f9d';
+import { C13B_FRANKEN, C13B_DRACUL, C13B_DRACUL_HIDE, FRANKEN_NAME, DRACUL_NAME } from '../shared/data/monsters-c13b.js?v=e46b1f818ade';
+import { DAWN } from '../shared/data/items-c13b.js?v=e46b1f818ade';
+import { ITEMS } from '../shared/data/items.js?v=e46b1f818ade';
+import { monsterCanvas } from './render/monsters.js?v=e46b1f818ade';
 
 export const HIDE_ART = C13B_DRACUL_HIDE;
 // 全体の 技は がめんの まん中に 大きく（client/battle-ch4.js の SCREEN_ANIMS）

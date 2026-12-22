@@ -7,11 +7,11 @@
 //   67. まんなかの湖の、渡し守（僧侶の 流れ。酒場の 仲間でも できる。いたむ 所の 手当て）… 場面 0 の あと から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=02dbed481f9d';
-import { openSpot } from './labyrinth.js?v=02dbed481f9d';
-import { C13D } from './c13d-flags.js?v=02dbed481f9d';
-import { C13D_MAP, C13D_CAPITAL } from './c13d-names.js?v=02dbed481f9d';
-import { LAKE_POS13D } from './c13d-rows.js?v=02dbed481f9d';
+import { npc } from './npc.js?v=e46b1f818ade';
+import { openSpot } from './labyrinth.js?v=e46b1f818ade';
+import { C13D } from './c13d-flags.js?v=e46b1f818ade';
+import { C13D_MAP, C13D_CAPITAL } from './c13d-names.js?v=e46b1f818ade';
+import { LAKE_POS13D } from './c13d-rows.js?v=e46b1f818ade';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ18_OPEN = { dseat: C13D.island, dprep: C13D.start, dferry: C13D.start };

@@ -7,8 +7,8 @@
 //   const h = padNav(root, { onB, start, sound });  game.input.push(h);  …  game.input.pop(h);
 //   h.refresh() … 中みを 作りなおした あと（カーソルの ボタンが なくなったら はじめの ボタンへ）
 //   h.focusEl(e) … カーソルを その ボタンへ
-import './r35-css.js?v=02dbed481f9d';
-import { clickTab, findPreview, previewScroll, scrollerOf, wideOf, wideScroll } from './dom.js?v=02dbed481f9d';
+import './r35-css.js?v=e46b1f818ade';
+import { clickTab, findPreview, previewScroll, scrollerOf, wideOf, wideScroll } from './dom.js?v=e46b1f818ade';
 
 const SEL = 'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [data-pad]';
 

@@ -12,8 +12,8 @@
 // ・o9Rainbow … にじ（7色の 弧が のびる）。x・y・r
 // ・o9Zabuton … ざぶとん（正座）。keys・size
 // どれも ふちどり つき。毎フレーム グラデーションを 作らない（softGlow の キャッシュ）
-import { softGlow, disc, clamp01, lerp, easeOut, hash } from './axkit.js?v=02dbed481f9d';
-import { kf, envOf } from './axfx-o4-kit.js?v=02dbed481f9d';
+import { softGlow, disc, clamp01, lerp, easeOut, hash } from './axkit.js?v=e46b1f818ade';
+import { kf, envOf } from './axfx-o4-kit.js?v=e46b1f818ade';
 
 const TAU = Math.PI * 2;
 const OUT = '#1c1a2a';

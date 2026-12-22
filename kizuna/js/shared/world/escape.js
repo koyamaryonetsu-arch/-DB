@@ -10,14 +10,14 @@
 //
 //   c.dungeonFrom … フィールドから 洞窟に 入った ときの 外の 場所 { map, x, y, dir, in: 入った 洞窟 }
 //                   （placeSession で おぼえる。セーブに のこるので 読みこみなおしても 使える）
-import { MAPS } from '../maps/index.js?v=02dbed481f9d';
-import { ITEMS } from '../data/items.js?v=02dbed481f9d';
-import { itemCount, removeItem } from '../stats.js?v=02dbed481f9d';
-import { warpParty } from './travel.js?v=02dbed481f9d';
-import { treasureExitPoint } from './treasure.js?v=02dbed481f9d';
+import { MAPS } from '../maps/index.js?v=e46b1f818ade';
+import { ITEMS } from '../data/items.js?v=e46b1f818ade';
+import { itemCount, removeItem } from '../stats.js?v=e46b1f818ade';
+import { warpParty } from './travel.js?v=e46b1f818ade';
+import { treasureExitPoint } from './treasure.js?v=e46b1f818ade';
 // 第79回: ひみつのダンジョンの 階では、糸・リレミトで 入口の 広間へ（帰り道の羽・ルーラは 今まで どおり 使えない）
-import { secretEscape } from './secret.js?v=02dbed481f9d';
-import { SD_NAME } from '../data/secret.js?v=02dbed481f9d';
+import { secretEscape } from './secret.js?v=e46b1f818ade';
+import { SD_NAME } from '../data/secret.js?v=e46b1f818ade';
 
 // 糸が 使える マップ（洞窟・塔・宝の洞窟。カジノや お城などの たてものの 中は のぞく）
 export function isDungeonMap(m) {

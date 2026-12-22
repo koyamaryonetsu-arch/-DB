@@ -30,15 +30,15 @@
 //   完全オートは 投げない（かまれ つづけて 勝てない）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数で 合わせる（few・solo・monK）は 第2章 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
-import { MONSTERS } from './data/monsters.js?v=02dbed481f9d';
-import { ABILITIES } from './data/abilities.js?v=02dbed481f9d';
-import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=02dbed481f9d';
-import { TOKEI_NAGE } from './data/abilities-c11a.js?v=02dbed481f9d';
-import { C11A_B as C11A } from './maps/c11a-flags.js?v=02dbed481f9d';
-import { SONG } from './data/abilities-c9d.js?v=02dbed481f9d';
-import { canUse } from './ai.js?v=02dbed481f9d';
-import { atbRate } from './battle.js?v=02dbed481f9d';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=02dbed481f9d';
+import { MONSTERS } from './data/monsters.js?v=e46b1f818ade';
+import { ABILITIES } from './data/abilities.js?v=e46b1f818ade';
+import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=e46b1f818ade';
+import { TOKEI_NAGE } from './data/abilities-c11a.js?v=e46b1f818ade';
+import { C11A_B as C11A } from './maps/c11a-flags.js?v=e46b1f818ade';
+import { SONG } from './data/abilities-c9d.js?v=e46b1f818ade';
+import { canUse } from './ai.js?v=e46b1f818ade';
+import { atbRate } from './battle.js?v=e46b1f818ade';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=e46b1f818ade';
 
 export { TOKEI_NAGE };
 export const FANG = 'm11b_fang';

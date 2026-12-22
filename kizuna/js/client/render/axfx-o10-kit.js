@@ -1,7 +1,7 @@
 // 第51回 W（天気の 職業）: え で つかう 小さな どうぐ（つぶ o10〜 を 足す）と つぶの かずの あわせ（balance）。この ファイルは W だけが さわる
 // しくみは axfx-o5-kit.js と おなじ（段の 予算 AX_BUDGET_ORIG に あわせて こまかい つぶを へらす・足す）
-import { rnd } from './axkit.js?v=02dbed481f9d';
-import { AX_BUDGET_ORIG } from '../../shared/ax-time.js?v=02dbed481f9d';
+import { rnd } from './axkit.js?v=e46b1f818ade';
+import { AX_BUDGET_ORIG } from '../../shared/ax-time.js?v=e46b1f818ade';
 
 // つぶを 1つ 足す（kind は o10〜）。x,y は 画面の 中の いち（とおい つぶの しらべに つかう）
 export function add(c, kind, o) {

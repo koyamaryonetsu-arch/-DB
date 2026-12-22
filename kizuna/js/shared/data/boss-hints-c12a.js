@@ -3,8 +3,8 @@
 //   中ボス（ポケット団）・幕の ボス（ポケット団と 大ダコ）は 3だん・森の 長老は 1だん
 //   40字 くらいまで・子どもに わかる 言葉・しかけの 話だけ（「〜しないと 勝てない」は 言わない）
 //   ここで mergeBossHints を よぶ（encounters-c12a.js が import する）。もう一度 いどむ 行き先（retry）は A班が 足す
-import { mergeBossHints } from './boss-hints.js?v=02dbed481f9d';
-import { C12A_BATTLE_B as C12A_BATTLE } from '../maps/c12a-flags.js?v=02dbed481f9d';
+import { mergeBossHints } from './boss-hints.js?v=e46b1f818ade';
+import { C12A_BATTLE_B as C12A_BATTLE } from '../maps/c12a-flags.js?v=e46b1f818ade';
 
 export const C12A_HINT_WHO = 'ノクト';
 export const C12A_BOSS_HINTS = {

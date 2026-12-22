@@ -3,9 +3,9 @@
 //     { name, paper, town, where, who, job, jobs: [系統の 職業の 名前], has, pro, rewards: [{ kind, id, name, n }], gold, medals, state, ask }
 //   下の 大きな ボタン（うける／やめる など）で えらぶ。キーボード・ゲームパッド（左右・上下・決定・もどる）・タッチで うごく。
 //   見ている だけの 人（spectator）は 少しの 間 はり紙を 見せて とじる
-import { el, ListMenu, esc } from './dom.js?v=02dbed481f9d';
-import { rareNameHtml } from './rarity.js?v=02dbed481f9d';
-import { ITEMS } from '../../shared/data/items.js?v=02dbed481f9d';
+import { el, ListMenu, esc } from './dom.js?v=e46b1f818ade';
+import { rareNameHtml } from './rarity.js?v=e46b1f818ade';
+import { ITEMS } from '../../shared/data/items.js?v=e46b1f818ade';
 
 // 職業クエスト 2.0: title … 称号（shared/data/job-quests.js の reward.title）
 const KIND_NAMES = { acc: 'アクセサリー', vehicle: '乗り物', goods: '道具・素材', title: '称号' };

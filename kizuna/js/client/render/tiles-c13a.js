@@ -5,8 +5,8 @@
 // ・実りの道・ワラビ村: 麦畑（869。2コマ）/ かれた 畑（870）/ 実った 畑（871）/ 森の 洞窟を ふさぐ いばら（873）
 // ・森の 洞窟: ごちそうの 山（872）/ ゆか（874）/ かべ（875）
 // どれも テーマで 色を かえない
-import { T } from '../../shared/tiles.js?v=02dbed481f9d';
-import { prand } from './pixel.js?v=02dbed481f9d';
+import { T } from '../../shared/tiles.js?v=e46b1f818ade';
+import { prand } from './pixel.js?v=e46b1f818ade';
 
 const WOOD = { d: '#5a3a1e', b: '#a8865a', l: '#c8a678', straw: '#e8d088' };
 function storeFloor(p, v) {

@@ -4,8 +4,8 @@
 // ・町は J1・J2 と かぶらない: カモメ港（第1部・風の海。カジノの 中と 地下の 楽屋）・温泉の里ユノハ（第1部・シロガネ地方）・
 //   しおさいの港（第4部 第1章の 港）・風車の都ウィンデル（第4部 第2章 風の国）
 // ・どの 人も 物も、その 町に 行ける ころ（q.open）から 出る
-import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=02dbed481f9d';
-import { grid } from './fq-kit.js?v=02dbed481f9d';
+import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=e46b1f818ade';
+import { grid } from './fq-kit.js?v=e46b1f818ade';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);

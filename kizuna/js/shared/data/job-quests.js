@@ -9,8 +9,8 @@
 // ・セーブ: キャラの flags だけ（<id>_on 受けた・<id>_c1〜c3 調べた・<id>_skill 見せ場・<id>_boss ボスに 勝った・<id>_done おわった）。
 //   家族で 遊ぶ 時は リーダーの フラグで 進む（今の たのまれごとと 同じ）
 // ・だいほんは data/job-quests-scripts.js・人と 物と 小さな ダンジョンは maps/job-quests.js・ボスは data/jq-monsters.js
-import { jobLineNames, lineMember } from './fq-common.js?v=02dbed481f9d';
-import { QV_ITEM } from './qv-items.js?v=02dbed481f9d';
+import { jobLineNames, lineMember } from './fq-common.js?v=e46b1f818ade';
+import { QV_ITEM } from './qv-items.js?v=e46b1f818ade';
 
 export const JQ_OPEN = 'c5_clear';
 // その クエストの フラグ

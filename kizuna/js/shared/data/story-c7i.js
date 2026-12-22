@@ -10,18 +10,18 @@
 // より道「時をこえる手紙」（雪の 地方）は data/sidequests-c7i.js。魔物・きまった 戦い・品は B（plan-ch7.md の 8-2）。ゲストは いない
 import {
   C7I, ARRIVE7I, CF7, KAI4, SHADOW7, WIN7I, DRAGON7I, LETTER7I, LETTER7I_CASTLE, SPIRIT_LETTER, C7I_SNOW, PRESENT_SNOW, CASTLE_DOOR, WITCH_POS, c7icMapId,
-} from '../maps/c7i-flags.js?v=02dbed481f9d';
-import { C7S } from '../maps/c7s-flags.js?v=02dbed481f9d';
-import { C7I_POS } from '../maps/c7i-snow.js?v=02dbed481f9d';
-import { C7IC_POS } from '../maps/c7i-castle.js?v=02dbed481f9d';
-import { MAPS } from '../maps/index.js?v=02dbed481f9d';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=02dbed481f9d';
-import { MONSTERS } from './monsters.js?v=02dbed481f9d';
-import { SHOPS } from './shops.js?v=02dbed481f9d';
-import { SHOPS_C7I } from './shops-c7i.js?v=02dbed481f9d';
-import { GLASS_TEXT } from '../world/time-glass.js?v=02dbed481f9d';
-import { applyC7iSide } from './sidequests-c7i.js?v=02dbed481f9d';
-import { innSteps } from './inn.js?v=02dbed481f9d';
+} from '../maps/c7i-flags.js?v=e46b1f818ade';
+import { C7S } from '../maps/c7s-flags.js?v=e46b1f818ade';
+import { C7I_POS } from '../maps/c7i-snow.js?v=e46b1f818ade';
+import { C7IC_POS } from '../maps/c7i-castle.js?v=e46b1f818ade';
+import { MAPS } from '../maps/index.js?v=e46b1f818ade';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=e46b1f818ade';
+import { MONSTERS } from './monsters.js?v=e46b1f818ade';
+import { SHOPS } from './shops.js?v=e46b1f818ade';
+import { SHOPS_C7I } from './shops-c7i.js?v=e46b1f818ade';
+import { GLASS_TEXT } from '../world/time-glass.js?v=e46b1f818ade';
+import { applyC7iSide } from './sidequests-c7i.js?v=e46b1f818ade';
+import { innSteps } from './inn.js?v=e46b1f818ade';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

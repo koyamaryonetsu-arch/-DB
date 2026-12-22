@@ -5,17 +5,17 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
-import { offList } from '../cmd-off.js?v=02dbed481f9d';
-import { expGain } from '../data/exp-slow.js?v=02dbed481f9d';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=02dbed481f9d';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=02dbed481f9d';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=02dbed481f9d';
-import { MONSTERS } from '../data/monsters.js?v=02dbed481f9d';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=02dbed481f9d';
-import { SLOTS, ITEMS } from '../data/items.js?v=02dbed481f9d';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=02dbed481f9d';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=02dbed481f9d';
-import { difficultyOf } from '../data/difficulty.js?v=02dbed481f9d';
+import { offList } from '../cmd-off.js?v=e46b1f818ade';
+import { expGain } from '../data/exp-slow.js?v=e46b1f818ade';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=e46b1f818ade';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=e46b1f818ade';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=e46b1f818ade';
+import { MONSTERS } from '../data/monsters.js?v=e46b1f818ade';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=e46b1f818ade';
+import { SLOTS, ITEMS } from '../data/items.js?v=e46b1f818ade';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=e46b1f818ade';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=e46b1f818ade';
+import { difficultyOf } from '../data/difficulty.js?v=e46b1f818ade';
 
 // パーティーに 入れる 人（家族の プレイヤー）は 5人まで。いっしょに フィールドを 歩いて、いっしょに 戦う
 export const PARTY_MAX = 5;
