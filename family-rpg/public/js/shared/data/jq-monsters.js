@@ -81,7 +81,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.mon]: {
     name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 391, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'sand_golem', artScale: 1.3, drops: {},
-    lvAdj: { hp: 0, spd: 1.05, tell: 1.5, k: [[80, 3.31], [100, 3.29], [120, 3.35], [130, 3.52], [142, 3.22], [180, 2.47]] },
+    lvAdj: { hp: 0, spd: 1.05, tell: 0.6, k: [[80, 3.31], [100, 3.29], [120, 3.35], [130, 3.52], [142, 3.22], [180, 2.47]] },
     people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.37, 0.63, 0.78, 1, 1.06], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.41, 0.59, 0.84, 1, 1.23] },
     tint: { hueTo: 30, sat: 0.35, light: 0.9 },
@@ -191,7 +191,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.rail]: {
     name: 'トロッコ線の大ネズミ', short: '大ネズミ', lv: 58, hp: 9000, mp: 200, str: 340, def: 300, agi: 130, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c13a_rat', artScale: 1.5, drops: {},
-    lvAdj: { hp: 0.4, spd: 1.1, k: [[142, 1.55], [180, 1.31]] },
+    lvAdj: { hp: 0.4, spd: 1.1, tell: 0.92, k: [[142, 1.55], [180, 1.31]] },
     people: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.35, 0.88, 0.94, 1, 1.01], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.64, 0.73, 0.94, 1, 1.17] },
     tint: { hueTo: 40, sat: 0.4, light: 0.85 },
@@ -302,7 +302,7 @@ export function addJqHidden(table) {
 //   めやす（tools/sim-job-quests.mjs LVS=58,80,…,180。4人・完全オート）: ★の 装備で 8〜9わり・1戦 2〜3分。
 //   第135回 F6: spd は 1.1 くらいまで（1.2 を こえると、家族が 手で 選ぶ 戦いで 急に 勝てなく なる）。強くする 時は HP と k と、前ぶれの ある 大技（tell）。
 //     k が 大きくても、前ぶれの ない 1発では 満タンの 人は 倒れない（JQ_SOFT）。手ごたえは tools/sim-boss-feel.mjs で 見る
-//   tell … 前ぶれの ある 大技の ダメージに かける 数（Lv66〜80 で だんだん）
+//   tell … 前ぶれの ある 大技だけに かける 数（Lv66〜80 で だんだん。k が 大きい ボスは 1 より 小さく して 前と 同じ くらいに … 守らない 人は 倒れる・守れば 半分で 立って いる）
 export const JQ_BASE_LV = 58;
 // ここまでは 魔物ごとの 倍率（lvAdj の k・spd）を かけない
 const JQ_SLOW_LV = 66;

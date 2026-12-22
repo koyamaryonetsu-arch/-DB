@@ -2970,10 +2970,14 @@ export function dmgKFor(d, allies) {
 
 // 第135回 F6: 前ぶれの ない 1回の 行動で 1人が 受ける ダメージの 頭打ち（敵の soft: { from, k, top }。最大HPに 対する わりあい）
 //   from を こえた ぶんは k だけ のこり、top より 上には ならない（満タンなら かならず 立って いる）。何回も 当たる 技は 合計で 見る。
-//   前ぶれの ある 大技（ev.big）には かからない（かわりに tellK で 強く できる）。味方の 行動の 中の 反撃・歌い返しは 構えの 前ぶれが あるので そのまま
+//   前ぶれの ある 大技（ev.big）には かからない（tellK で 強さを かえられる）。ただし 身を 守って いた 人は、満タンなら かならず 立って いる（守った かいが ある ように）。
+//   味方の 行動の 中の 反撃・歌い返しは 構えの 前ぶれが あるので そのまま
 const softSum = new WeakMap(); // その 行動で もう 受けた ぶん（画面には 送らない）
 export function softHit(c, t, dmg, ev) {
-  if (ev?.big) return c.tellK > 0 ? Math.max(1, Math.round(dmg * c.tellK)) : dmg;
+  if (ev?.big) {
+    if (c.tellK > 0) dmg = Math.max(1, Math.round(dmg * c.tellK));
+    if (!t.defending) return dmg;
+  }
   if (!c.soft || ev?.id !== c.id) return dmg;
   const { from, k, top } = c.soft;
   const f = (x) => (x <= from ? x : Math.min(top, from + (x - from) * k));

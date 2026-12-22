@@ -39,6 +39,7 @@ test('前ぶれの ない 1回の 行動は、満タンの 人を 倒さない�
   assert.equal(JSON.stringify(ev), '{"id":"e1"}', '画面に 送る 物は ふえない');
   assert.equal(softHit(c, t, 1000, { id: 'e1', big: true }), 1500, '前ぶれの ある 大技');
   assert.equal(softHit({ ...c, tellK: 0 }, t, 1000, { id: 'e1', big: true }), 1000);
+  assert.equal(softHit(c, { ...t, defending: true }, 1000, { id: 'e1', big: true }), 900, '身を 守って いれば、大技でも 満タンから 倒れない');
   assert.equal(softHit(c, t, 1200, { id: 'a1' }), 1200, '味方の 行動の 中の やり返し（構えの 前ぶれが ある）');
   assert.equal(softHit({ id: 'e1', side: 'enemy' }, t, 5000, { id: 'e1' }), 5000, 'ほかの 魔物は 今までどおり');
 });
