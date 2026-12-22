@@ -138,7 +138,15 @@ async function accumulatePendingUpdate(c, changes) {
       merged[ch.label] = ch.value;
     }
   }
+  // 項目ごとに、だれが直したか（5分の間に客先と菱熱の両方が直すことがある）
+  const by = Object.assign({}, prev && prev.record && prev.record.by), me = actorOf(c, false);
+  for (const ch of changes) {
+    const same = (a) => a.auto === me.auto && a.side === me.side && a.who === me.who;
+    const cur = TEXT_LABELS.has(ch.label) && Array.isArray(by[ch.label]) ? by[ch.label] : [];
+    by[ch.label] = cur.some(same) ? cur : cur.concat([me]);
+  }
   const record = {
+    by, last_update_by: c.last_update_by || '',
     id: id, company: c.company, theater: c.theater, category: c.category,
     r_person: c.r_person, content: c.content, estimate_name: c.estimate_name,
     // 通知文言（更新/顧客が更新/自動更新）の判定用の操作元
@@ -473,18 +481,44 @@ async function getInitialResponseAdvice(c) {
 function notifySource(c, isInsert) {
   const s = c && c.last_update_source;
   if (s === 'ryo' || s === 'customer' || s === 'auto') return s;
+  if (s === 'ryo_quiet') return 'ryo';   // 通知メールを聞いてから送る保存（菱熱が内容・作業日を直した時）
   const by = isInsert ? (c && c.created_by) : (c && c.updated_by);
   return by ? 'ryo' : 'auto';
 }
-function insertHeader(src) {
-  if (src === 'customer') return '📋 顧客が新規登録しました';
-  if (src === 'ryo') return '📋 新規案件が登録されました';
-  return '📋 新規案件が自動登録されました';
+// ===== だれから・だれが（2026-12-23 小山さん: 自動更新・新規登録に「客先 or 菱熱」、手動の更新は「だれ」） =====
+//  cases.last_update_by（SETUP_LINE_WHO.sql）: 画面で直した時は「菱熱：小山」「客先：日比谷」（DB が入れる）、
+//  メールの自動更新は mail:<差出人の種類>[:名前]（GAS が入れる）。新規は sender_kind（だれから来た話か）も使う
+const MAIL_FROM = {
+  theater: ['客先', '劇場'], callcenter: ['客先', 'コールセンター'], toho: ['客先', 'TOHO の方'], hq: ['客先', '本社'], customer: ['客先', ''],
+  ryonetsu: ['菱熱', ''], other: ['社外', '協力会社など・アドレス未登録']
+};
+// { auto: メールからの自動か, side: 客先／菱熱／社外（分からない時は空）, who: だれ }
+export function actorOf(c, isNew) {
+  const src = notifySource(c, isNew), by = norm(c && c.last_update_by);
+  if (src === 'auto' || (isNew && c && c.origin === 'auto')) {
+    const m = by.match(/^mail:([a-z]+)(?::(.*))?$/), kind = (m && m[1]) || (isNew ? norm(c.sender_kind) : '');
+    const f = MAIL_FROM[kind] || ['', ''];
+    return { auto: true, side: f[0], who: (m && m[2]) || f[1] };
+  }
+  const m = by.match(/^(菱熱|客先)：(.*)$/), side = src === 'customer' ? '客先' : '菱熱';
+  return { auto: false, side, who: m && m[1] === side ? m[2] : '' };
 }
-function updateHeader(src) {
-  if (src === 'customer') return '✏️ 顧客が更新しました';
-  if (src === 'ryo') return '✏️ 案件が更新されました';
-  return '✏️ 案件が自動更新されました';
+const paren = (t) => t ? `（${t}）` : '';
+const actorText = (a) => a.who ? a.who + paren(a.side) : a.side;   // 「小山（菱熱）」「劇場（客先）」
+function insertHeader(c) {
+  const a = actorOf(c, true);
+  return `📋 新規登録${paren(a.side)}` + (a.auto ? `\n発信: ${actorText(a) || '分かりません'}・メールから自動で登録` : `\n登録した人: ${actorText(a)}`);
+}
+// 5分の間に何人かが直した時（c.by＝項目ごとの直した人）は、全員の名前を出す
+function actorsOfUpdate(c) {
+  const all = c.by && typeof c.by === 'object' ? Object.values(c.by).flat() : [];
+  const list = all.length ? all : [actorOf(c, false)], seen = new Set();
+  return list.filter((a) => { const k = JSON.stringify([a.auto, a.side, a.who]); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+function updateHeader(c) {
+  const as = actorsOfUpdate(c), sides = [...new Set(as.map((a) => a.side).filter(Boolean))];
+  if (as.every((a) => a.auto)) return `✏️ 自動更新${paren(sides.join('・'))}\n発信: ${as.map((a) => actorText(a)).filter(Boolean).join(' ／ ') || '分かりません'}・メールから自動で更新`;
+  return `✏️ 案件更新${paren(sides.join('・'))}\n更新した人: ${as.map((a) => (a.auto ? '自動更新・' : '') + (actorText(a) || '分かりません')).join(' ／ ')}`;
 }
 
 function buildLineMessage(c, aiAdvice) {
@@ -496,7 +530,7 @@ function buildLineMessage(c, aiAdvice) {
     ''
   ] : [];
   const head = [
-    insertHeader(notifySource(c, true)),
+    insertHeader(c),
     ...dupLines,
     '━━━━━━━━━━━━',
     `会社: ${c.company || '-'}`,
@@ -677,7 +711,7 @@ async function summarizeMemoIntoContent(before, after) {
 
 function buildUpdateMessage(c, changes, summary) {
   const head = [
-    updateHeader(notifySource(c, false)),
+    updateHeader(c),
     '━━━━━━━━━━━━',
     `会社: ${c.company || '-'}`,
     `劇場: ${c.theater || '-'}`,
@@ -688,7 +722,8 @@ function buildUpdateMessage(c, changes, summary) {
     '',                                  // 空行（案件と更新項目の間）
     '【更新項目】'
   ];
-  const body = changes.map((ch) => `・${ch.label}: ${ch.value}`);
+  const many = actorsOfUpdate(c).length > 1;   // 何人かが直した時は、項目ごとにだれかも書く
+  const body = changes.map((ch) => `・${ch.label}: ${ch.value}` + (many && c.by && c.by[ch.label] ? `\n　→ ${c.by[ch.label].map((a) => (a.auto ? '自動更新・' : '') + (actorText(a) || '分かりません')).join(' ／ ')}` : ''));
   const tail = ['', '━━━━━━━━━━━━', `🔗 ${APP_URL}/?case=${c.id}`];
   return [...head, ...body, ...tail].join('\n').slice(0, 4900);
 }
