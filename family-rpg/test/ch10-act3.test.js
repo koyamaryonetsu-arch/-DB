@@ -445,7 +445,8 @@ test('一人（仲間なし）: 2つの ボスに 知って いる 動きで い
   const r1 = await bossUntilWin(bot, 'colonel', { ...opts, mode0: 'know', max: 10 });
   assert.ok(c.flags[C10C.colonel], `一人でも たいさに 勝てる（${r1.join(',')}）`);
   await fortRoad(bot, opts, log);
-  const r2 = await bossUntilWin(bot, 'algol', { ...opts, mode0: 'know', max: 10 });
+  // 第135回: 1回に 勝つのは 3回に 1回くらい（24の 種で 33%。直す 前も 32%）。10回だと 60回に 1回は ぜんぶ 負けるので 20回まで
+  const r2 = await bossUntilWin(bot, 'algol', { ...opts, mode0: 'know', max: 20 });
   assert.ok(c.flags[C10C.note], `一人でも 少年に 勝てる（${r2.join(',')}）`);
   console.log('# solo', log.join(' '), `colonel:${r1.join(',')} algol:${r2.join(',')}`, [...sent].map(([k, v]) => `${k}:${v}`).join(' '));
 });
