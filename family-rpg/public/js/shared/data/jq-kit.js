@@ -27,7 +27,7 @@ export function rewardSteps(q) {
     ...(r.goods || []).map(([id, n]) => ['item', id, n]),
     ['gold', r.gold],
     ...medalSteps(q.id, r.medals),
-    ['flag', F(q, 'done')], ['sync'], dirty,
+    ['unflag', F(q, 'met')], ['flag', F(q, 'done')], ['sync'], dirty,
     ['sfx', 'sparkle'],
     ['call', (run) => run.say(`★ ${run.owner.char.name}は、称号「${r.title}」を手に入れた！\n（メニューの「クエスト」の、終わったたのまれごとで見られる）`)],
   ];
@@ -61,7 +61,10 @@ export function bossSteps(q, o) {
 }
 export const bossSpot = (q, o) => (x) => {
   if (x.flag(F(q, 'boss')) || !x.flag(F(q, 'skill'))) return null;
-  return [...N(...o.again), ['choice', `${o.name}と戦う？`, ['戦う', 'まだ'], [bossSteps(q, { ...o, pre: [] }), []]]];
+  // enter … はじめて 会った 時の 場面（2回目からは again の 文だけ）
+  const met = F(q, 'met');
+  const first = o.enter && !x.flag(met);
+  return [...(first ? [...o.enter(), ['flag', met], ['sync'], dirty] : N(...o.again)), ['choice', `${o.name}と戦う？`, ['戦う', 'まだ'], [bossSteps(q, { ...o, pre: [] }), []]]];
 };
 // 選たくしを じゅんに 選ぶ（list … 全部の 選たくし・answer … 正しい じゅん〈list の 番号〉）。まちがえたら wrong(えらんだ, 正しい) の あと おわり
 //   さいごの 1つは 選ばせない（選たくしが 1つ だけの まどを 出さない。第135回 F3）
@@ -108,3 +111,15 @@ export function takeJob(x, q, ask, opts, yes, no) {
 }
 // 今 その 職業 そのものか（マスター した だけの 人や、いろいろな 職業から なる 上の 職業の 人に「その杖！」などと 言わない）
 export const nowJob = (pro, q) => !!pro && q.roots.includes(pro.job);
+
+// ボスが 出て くる（役者が 道を 動いて ボスの 所へ → 見せ場の しるしを つけて、本物の ボスに 入れかわる → 大きな 絵と せりふ）
+//   path … はじめの 所から ボスの 所の 手前まで（[{ x, y, lift }]）・talk … 大きな 絵の 時の せりふ
+export function bossCome(q, sprite, path, talk, o = {}) {
+  const b = at(q.boss.at);
+  return [
+    look({ x: b.x, y: b.y - 0.5 }), put('boss', `mon:${sprite}`, path[0], { lift: path[0].lift || 0 }), ['sfx', o.sfx || 'dark'],
+    go('boss', [...path.slice(1), { ...b, lift: 0 }], { speed: o.speed || 5, keepDir: true }), ['shake'],
+    ['flag', F(q, 'skill')], ['sync'], dirty, ...rm('boss'),
+    ['showMon', sprite], ...talk, ['showMon', null],
+  ];
+}

@@ -95,6 +95,8 @@ export const JQ3_NPCS = [
   ['casino', 'jq_jester_stage', 'カジノの舞台', 'mon:fq_magic_stage', 'jq_jester_stage', 13, 8, { show: untilSkill('jester') }],
   ['casino', 'jq_jester_bossmon', 'いたずらジョーカー', 'mon:jq_b_joker', 'jq_jester_boss', 13, 8, { show: bossShow('jester') }],
   ['casino', 'jq_jester_friend', '舞台のジョーカー', 'mon:jq_b_joker', 'jq_jester_friend', 13, 8, { show: { all: [F('jester', 'boss')] } }],
+  ['casino', 'jq_jester_card0', 'トランプの兵', 'mon:jq_m_card', 'jq_jester_friend', 12, 7, { show: done('jester'), deco: true }],
+  ['casino', 'jq_jester_card1', 'トランプの兵', 'mon:jq_m_card', 'jq_jester_friend', 14, 7, { show: done('jester'), deco: true }],
   ['casino', 'jq_jester_stairs', 'カジノの地下への階段', 'mon:c9ad_ladder', 'jq_jester_stairs', 24, 4, { show: on('jester'), entry: 'jq_jester_backstage' }],
   ['casino', 'jq_jester_fan1', 'ショーを見に来たお客さん', 'girl', 'jq_jester_fans', 11, 10, { show: done('jester'), dir: 'up' }],
   ['casino', 'jq_jester_fan2', 'ショーを見に来たお客さん', 'boy', 'jq_jester_fans', 15, 10, { show: done('jester'), dir: 'up' }],
@@ -103,6 +105,7 @@ export const JQ3_NPCS = [
   ['north', 'jq_gamer_machine', 'からくりゲーム「光のパネル」', 'mon:fq_game_machine', 'jq_gamer_machine', 106, 81, { show: { all: [...Q.gamer.open], not: [F('gamer', 'skill')] } }],
   ['north', 'jq_gamer_bossmon', 'ピコピコ大魔王', 'mon:jq_b_pico', 'jq_gamer_boss', 106, 81, { show: bossShow('gamer') }],
   ['north', 'jq_gamer_machine2', 'からくりゲーム「光のパネル」', 'mon:fq_game_machine', 'jq_gamer_machine', 106, 81, { show: { all: [F('gamer', 'boss')] } }],
+  ...[0, 1, 2, 3].map((i) => ['north', `jq_gamer_lamp${i}`, '光るランプ', 'mon:jq_lamp_1', 'jq_gamer_machine', 104.5 + i, 81, { show: done('gamer'), deco: true, lift: 1.9 }]),
   ['north', 'jq_gamer_book', '足湯のそばのベンチ', 'mon:fq_note', 'jq_gamer_book', 95, 83, { show: notDone('gamer'), solid: false }],
   ['north', 'jq_gamer_bats', 'ボタンを持ったつららコウモリ', 'mon:ice_bat', 'jq_gamer_bats', 97, 99, { show: until('gamer', 'c2') }],
   ['north', 'jq_gamer_cave_in', '源泉の洞窟', 'mon:fq_dig_hole', 'jq_gamer_cave_in', 90, 100, { show: on('gamer'), entry: 'jq_gamer_cave' }],
@@ -111,7 +114,11 @@ export const JQ3_NPCS = [
   // ── おかん: しおさいの港（c12b_town。真ん中の 広場・東の 物干し場・南の さん橋・南の 岸の 岩の すき間）──
   ['c12b_town', 'jq_okan_host', '港の食堂のおかみシオネ', 'woman', 'jq_okan_host', 14, 9, { show: open('okan') }],
   ['c12b_town', 'jq_okan_chores', '港の当番の黒板', 'mon:fq_board', 'jq_okan_chores', 17, 11, { show: notDone('okan') }],
-  ['c12b_town', 'jq_okan_laundry', 'すみだらけの洗たく物', 'mon:fq_mud', 'jq_okan_laundry', 25, 8, { show: notDone('okan'), solid: false }],
+  ['c12b_town', 'jq_okan_laundry', 'すみだらけの洗たく物', 'mon:jq_wash_0', 'jq_okan_laundry', 25, 8, { show: notDone('okan'), solid: false }],
+  ['c12b_town', 'jq_okan_laundry2', 'きれいな洗たく物', 'mon:jq_wash_1', 'jq_okan_laundry2', 25, 8, { show: done('okan') }],
+  ['c12b_town', 'jq_okan_pot2', 'まつりの大なべ', 'mon:jq_pot_lit', 'jq_okan_pot2', 11, 12, { show: done('okan') }],
+  ['c12b_town', 'jq_okan_flag0', 'まつりの旗', 'mon:jq_bunting', 'jq_okan_feast', 9, 9, { show: done('okan'), deco: true, lift: 1.6 }],
+  ['c12b_town', 'jq_okan_flag1', 'まつりの旗', 'mon:jq_bunting', 'jq_okan_feast', 12, 9, { show: done('okan'), deco: true, lift: 1.6 }],
   ['c12b_town', 'jq_okan_merman', '大なべを持った渦潮魚人', 'mon:c12b_merman', 'jq_okan_merman', 20, 19, { show: until('okan', 'c2') }],
   ['c12b_town', 'jq_okan_cave_in', '南の岸の岩のすき間', 'mon:fq_dig_hole', 'jq_okan_cave_in', 27, 19, { show: on('okan'), entry: 'jq_okan_cave' }],
   ['c12b_town', 'jq_okan_bossmon', 'すみはきの大イカ', 'mon:jq_b_squid', 'jq_okan_boss', 16, 19, { show: bossShow('okan') }],
@@ -136,5 +143,5 @@ export const JQ3_NPCS = [
 // 同じ いちに かさねて 置く 物（見た目の 入れかえ）
 export const JQ3_SAME_SPOT = {
   jq_jester_bossmon: 'jq_jester_stage', jq_jester_friend: 'jq_jester_stage',
-  jq_gamer_bossmon: 'jq_gamer_machine', jq_gamer_machine2: 'jq_gamer_machine',
+  jq_okan_laundry2: 'jq_okan_laundry', jq_gamer_bossmon: 'jq_gamer_machine', jq_gamer_machine2: 'jq_gamer_machine',
 };

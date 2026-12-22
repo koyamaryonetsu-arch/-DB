@@ -59,7 +59,7 @@ export const JOB_QUESTS = [
       { k: 'c2', at: 'jq_pri_skel', text: '町の西の古いお墓で、さまよう魔物を鎮めよう' },
       { k: 'c3', at: 'jq_pri_altar', text: '地下墓地の、消えた燭台を調べよう' },
     ],
-    skill: { at: 'jq_pri_altar', text: '地下墓地で、本当のリラを見抜いて祈ろう（僧侶の出番）' },
+    skill: { at: 'jq_pri_g2', text: '地下墓地で、手紙と話を比べて、本当のリラに祈ろう（僧侶の出番）' },
     boss: { at: 'jq_pri_bossmon', text: '地下墓地の奥で、がいこつ王と戦おう' },
   },
   {

@@ -45,7 +45,7 @@ const magHost = (x) => {
       ['flash'], ['sfx', 'sparkle'],
       ...pages.map(([id, art, dx]) => put(id, art, { x: h.x + dx * 0.3, y: h.y + 0.6 }, { shadow: false })),
       ...pages.map(([id, , dx]) => fly(id, up({ x: h.x + dx * 1.6, y: h.y - 0.5 }, 2.6), { speed: 1.8, keepDir: true })), W(1700),
-      ...N('魔導書から、星と月と太陽の光が、\nふわりと空へのぼった！'),
+      ...N('魔導書から、星と月と太陽の光が、\nふわりと舞い上がった！'),
       ...hop(kids.map(([id]) => id), seats, 2),
       ...S('里の子ども', 'わあ…！きれい！'),
       ...(pro ? S(pro.name, '呪文は、こわい力じゃない。\n正しく使えば、みんなを照らす光になるんだ。') : []),
@@ -80,7 +80,7 @@ const KID_M = '木の下の里の子ども';
 // 木の 上の ページ → 風で とばす → 追いかけて つかまえる
 const magP1 = (x) => {
   if (x.flag(F(QM, 'done'))) return S(KID_M, 'あの紙、魔導書のページだったんだね！');
-  if (!x.flag(F(QM, 'on'))) return S(KID_M, 'この木、のぼると、里じゅうが見えるんだよ。');
+  if (!x.flag(F(QM, 'on'))) return S(KID_M, 'この木、上ると、里じゅうが見えるんだよ。');
   if (x.flag(F(QM, 'c1'))) return S(KID_M, 'ページ、つかまえられてよかったね！');
   if (x.flag('jq_mag_pb')) return S(KID_M, '紙は、西のほうへ飛んでいったよ！');
   if (x.flag('jq_mag_pa')) return S(KID_M, '紙は、東の岸のほうへ飛んでいったよ！');
@@ -103,7 +103,7 @@ const magPa = (x) => {
   return [
     ...hide('jq_mag_pa1'), put('page', 'mon:jq_page_star', a, { shadow: false }),
     ['sfx', 'wind'], go('page', [up({ x: a.x - 0.6, y: a.y }, 1.4)], { speed: 4, keepDir: true }),
-    ...N('手をのばしたら、ひらり！\n…紙は、また風に乗って、飛んでいった！'),
+    ...N('手を伸ばしたら、ひらり！\n…紙は、また風に乗って、飛んでいった！'),
     look(b), go('page', [up({ x: b.x + 4, y: b.y - 2 }, 2), up({ x: b.x - 1, y: b.y - 1 }, 1.2), up(b, 0.1)], { speed: 5, keepDir: true }),
     ['flag', 'jq_mag_pb'], ['sync'], dirty, ...rm('page'), ...unhide('jq_mag_pa1'),
     ...N('今度は、里の西の道に落ちた。\n（もう少しで、つかまえられる！）'),
@@ -118,7 +118,7 @@ const magPb = (x) => {
     ...N('にげようとした紙を、ぱっとつかんだ！', '魔導書のページだ！星の絵がかいてある。'),
     ...rm('page'),
     ['item', 'jq_mag_page1', 1],
-    ...N('「星の光は、まっすぐに進む。\n鏡に当たると、横へ曲がる」'),
+    ...N('「星の光は、真っ直ぐに進む。\n鏡に当たると、横へ曲がる」'),
     ...clueGot(x, QM, 'c1'),
     ...unhide('jq_mag_pb1'),
   ];
@@ -134,7 +134,7 @@ const magImps = (x) => {
     ...N('ろうそくだ。…あれ？今、まばたきした？'),
     ['sfx', 'encounter'], ...hide('jq_mag_imps'), put('sm', 'mon:jq_smoke', p, { shadow: false }), W(260), ...cast(imps), ...rm('sm'),
     ...S('火こぞう', 'げっ！見つかった！\nうまく化けてたのに〜！'),
-    ...S('火こぞう', 'このページは、わたさないぞ！\n燃やして、おやつにするんだ！'),
+    ...S('火こぞう', 'このページは、渡さないぞ！\n燃やして、おやつにするんだ！'),
     ...uncast(imps),
     ['bgm', null], ['battle', 'jq_mag_road'], ['bgm', 'resume'],
     ...N('火こぞうたちは、本棚のすきまへ、にげていった。', 'ページは、少しこげているけど、無事だ。\n三日月の絵がかいてある。'),
@@ -152,7 +152,7 @@ const magDoor = (x) => {
   if (!x.flag(F(QM, 'c2'))) return [...S(KEEPER_M, 'マドカから聞いておるよ。気をつけてな。\n…はて、ろうそくは、6本しか立てておらんのじゃが。'), ...magDoorIn(x)];
   return [...S(KEEPER_M, '気をつけてな。'), ...magDoorIn(x)];
 };
-const magLamp = (x) => N('星のランプだ。', x.flag(F(QM, 'c3')) && !x.flag(F(QM, 'skill')) ? '光が、まっすぐに出ている。\nこの光を、封印の台まで届けたい…。' : '今は、ぼんやりと光っている。');
+const magLamp = (x) => N('星のランプだ。', x.flag(F(QM, 'c3')) && !x.flag(F(QM, 'skill')) ? '光が、真っ直ぐに出ている。\nこの光を、封印の台まで届けたい…。' : '今は、ぼんやりと光っている。');
 const magOrb = (x) => N('黒い水晶だ。', x.flag(F(QM, 'skill')) ? '中で、だれかが、すやすやねむっている。' : '中で、何かがねむっている…。起こさないほうが、よさそうだ。');
 // 光の 鏡: 調べると 回る（1回で 向きが かわる）
 const magMirror = (i) => (x) => {
@@ -236,7 +236,7 @@ const MON_TMP = ['jq_mon_dive', 'jq_mon_r1', 'jq_mon_r2', 'jq_mon_r3', ...MON_HO
 const monHost = (x) => {
   const pro = jqPro(x, QO);
   const st = stageOf(x, QO);
-  if (st === 5) return S(IWA, 'うちの人も、コロも、今日も元気に坑道へ行ったよ。', '岩もぐらたちも、今は、いっしょに働いてるの。\nあんたの正けんは、カナトコの語り草さ！');
+  if (st === 5) return S(IWA, 'うちの人も、コロも、今日も元気に坑道へ行ったよ。', '岩もぐらたちも、今は、一緒に働いてるの。\nあんたの正けんは、カナトコの語り草さ！');
   if (st === 4) {
     const h = at('jq_mon_host');
     const fam = [['dad', 'merchant', { x: h.x - 6, y: h.y - 0.4 }], ['son', 'boy', { x: h.x - 7, y: h.y + 0.6 }]];
@@ -258,7 +258,7 @@ const monHost = (x) => {
       ['bgm', 'resume'],
     ];
   }
-  if (st === 3) return S(IWA, '川をわたれるようになったの！？', '坑道の奥の、岩くい大ゴーレム…どうか、うちの人たちを助けて！');
+  if (st === 3) return S(IWA, '川を渡れるようになったの！？', '坑道の奥の、岩くい大ゴーレム…どうか、うちの人たちを助けて！');
   if (st === 2) {
     return [
       ...S(IWA, 'うちの人たちは、地下の川の向こうにいるのね…。', '橋は、くずれた岩で流されちゃったし、\n残っているのは、重たい大岩だけ…。'),
@@ -307,7 +307,7 @@ const monMoles = (x) => {
     ['sfx', 'step'], ['flag', 'jq_mon_dive'], ['sync'], dirty,
     ...N('もぐらは、穴にもぐって、あちこちから顔を出す！\n（どんな順番か、よく見よう）'),
     ...moleShow(),
-    ...N('もぐらが、もぐった！\n（次に出てくる穴のそばで、待ちぶせしよう）'),
+    ...N('もぐらが、もぐった！\n（次に出てくる穴のそばで、待ち伏せしよう）'),
   ];
 };
 const monHole = (i) => (x) => {
@@ -339,7 +339,7 @@ const monHole = (i) => (x) => {
     ...S(MOLE, 'まいったよう…。地図は、返すよ。\nおわびに、坑道の岩運び、手伝うね。'),
     ['item', 'jq_mon_map', 1],
     ...N('坑道の地図だ。すみに、昔の鉱夫の字が書いてある。'),
-    ...N('「ここの大岩は、強く打つと、まっすぐ飛んでいく。\n何かに当たるまで、止まらない」', '「川の切れ目に、岩を落とせば、歩いてわたれる」'),
+    ...N('「ここの大岩は、強く打つと、真っ直ぐ飛んでいく。\n何かに当たるまで、止まらない」', '「川の切れ目に、岩を落とせば、歩いてわたれる」'),
     ...unflags(MON_HOLES.map((_, k) => monHoleFlag(k))), ['unflag', 'jq_mon_dive'],
     ...clueGot(x, QO, 'c2'), ...rm('mole'),
   ];
@@ -375,7 +375,7 @@ const monPunch = (cx, cy) => (x) => {
     const [dx, dy] = Math.abs(dx0) > Math.abs(dy0) ? [Math.sign(dx0), 0] : [0, Math.sign(dy0)];
     const to = monSlide(st, cx, cy, dx, dy);
     const start = MON_STONES.some(([a, b]) => a === cx && b === cy);
-    if (!to.fall && to.x === cx && to.y === cy) return [['sfx', 'hammer'], ...N('ガツン！…向こうがつかえていて、動かない。')];
+    if (!to.fall && to.x === cx && to.y === cy) return [['sfx', 'hammer'], ...N('ガツン！…向こうがふさがっていて、動かない。')];
     const id = `jq_mon_b${cx}${cy}`;
     const q = to.fall ? mid(MON_BOX.river, MON_BOX.goalRow) : mid(MON_BOX.x + to.x, MON_BOX.y + to.y);
     const toStart = MON_STONES.some(([a, b]) => a === to.x && b === to.y);
@@ -394,7 +394,7 @@ const monPunch = (cx, cy) => (x) => {
       leave, ['flag', 'jq_mon_fill'], ['sync'], dirty, ...unhide(id), W(400),
       ...N('ザッパーン！\n大岩が、川の切れ目に、ぴたりとはまった！'),
       look({ x: m.x - 1, y: m.y + 2 }), ...S('鉱夫の息子コロ', 'わあ！岩で、道ができた！'),
-      ['look'], ...N('（川をわたって、二人の所へ行こう！）'),
+      ['look'], ...N('（川を渡って、二人の所へ行こう！）'),
     ];
   });
 };
@@ -444,7 +444,7 @@ const monBossTalk = {
     ...later(() => {
       const m = at('jq_mon_miners');
       const road = [{ x: m.x - 2, y: m.y + 4.6 }, mid(MON_BOX.river, MON_BOX.goalRow), mid(9, MON_BOX.goalRow)];
-      return [put('dad', 'oldman', m), put('son', 'boy', { x: m.x + 1, y: m.y }), ...S('鉱夫のゴロ', '助かった…！コロ、かあちゃんの所へ帰ろう！'), look(mid(16, 7)), ['sfx', 'run'], fly('son', road, { speed: 5 }), W(300), go('dad', road, { speed: 5 }), ...rm('dad', 'son'), ...N('ゴロとコロは、足場の岩をわたって、町へ走っていった。')];
+      return [put('dad', 'oldman', m), put('son', 'boy', { x: m.x + 1, y: m.y }), ...S('鉱夫のゴロ', '助かった…！コロ、かあちゃんの所へ帰ろう！'), look(mid(16, 7)), ['sfx', 'run'], fly('son', road, { speed: 5 }), W(300), go('dad', road, { speed: 5 }), ...rm('dad', 'son'), ...N('ゴロとコロは、足場の岩を渡って、町へ走っていった。')];
     }),
   ],
   lose: [...N('大ゴーレムは、ゴリゴリと岩を食べながら、坑道の奥に座りこんだ…。'), ...S('鉱夫のゴロ', '（あいつは、体をかたくするんだ…！\n会心の一撃なら、かたさなんて関係ないはずだ！）')],
@@ -646,7 +646,7 @@ const perBoss = bossSpot(QR, { name: 'ピエロット', again: ['操り人形ピ
 const perDoll = (x) => {
   if (!x.flag(F(QR, 'on')) || x.flag(F(QR, 'c2'))) return null;
   return [
-    ...N('砂の上に、人形が一つ、すわりこんでいる。', '手に、金色の糸が結んである。\n糸の先は、砂の山にうまっているみたいだ。'),
+    ...N('砂の上に、人形が一つ、座りこんでいる。', '手に、金色の糸が結んである。\n糸の先は、砂の山にうまっているみたいだ。'),
     ...N('糸は、ほかの糸とからまって、砂の上をくねくね続いている…。\n（人形の糸を、たどってみよう）'),
   ];
 };
@@ -725,7 +725,7 @@ const bizHost = (x) => {
       ...S(KARUMU, '荷物を待っている人の顔を思い浮かべて、順番を考える…。\n段取りって、優しさなんだなあ。'),
       ['fade', 'out'], ...rm('w0', 'w1', 'w2'), ...uncast(folk), ['night', false], ['look'], ['fade', 'in'],
       ...S(KARUMU, 'これは、すなかぜ便の、一番のやり手社員にだけわたす、金のネクタイピンだ！'),
-      ...(pro ? S(pro.name, '先のことを考えて、一つずつ、ていねいに。\nそれが、仕事の一番の近道なんだ。') : []),
+      ...(pro ? S(pro.name, '先のことを考えて、一つずつ、丁寧に。\nそれが、仕事の一番の近道なんだ。') : []),
       ['takeItem', 'jq_biz_gear', 1], ['takeItem', 'jq_biz_slips', 1],
       ...unflags(BIZ_TMP), ...unflags([bizGiven('ice'), bizGiven('soft')]),
       ...rewardSteps(QB),
@@ -775,7 +775,7 @@ const bizMachine = (x) => {
   if (st === 1) return N('止まった仕分けからくりだ。', '（歯車と、伝票を、探そう）');
   if (st >= 3) return null;
   const pro = jqPro(x, QB);
-  if (!pro) return [...N('仕分けからくりだ。歯車も、伝票もそろった。', '…でも、急ぎの荷物が4つ、じゃまをしている。\nどこへ届ければいいのか、分からない。'), ...need(QB)];
+  if (!pro) return [...N('仕分けからくりだ。歯車も、伝票もそろった。', '…でも、急ぎの荷物が4つ、邪魔をしている。\nどこへ届ければいいのか、分からない。'), ...need(QB)];
   const left = BIZ_PARCELS.length - givenCount(x);
   if (left) return N('仕分けからくりだ。歯車は、もうはめた。', `前に、急ぎの荷物が置いてある。\n（先に、荷物を届けよう。残りは${left}つ）`);
   const boxes = [[-3, 3.4], [3, 3.2], [-1.6, 4], [1.8, 4.2]];
@@ -841,13 +841,13 @@ const bizCrateOpen = (i) => (x) => {
   if (!x.flag(bizCrate(i))) {
     return [
       ...N('箱を開けた。…空っぽだ！'),
-      ...S(GOB, 'ギシシ！はずれ〜！\nもう一回、やってやろうか？'),
+      ...S(GOB, 'ギシシ！外れ〜！\nもう一回、やってやろうか？'),
       ...crateShow(3, 4),
     ];
   }
   return [
     ['sfx', 'encounter'], put('g', 'mon:goblin', p, { lift: 0.4 }), go('g', [up({ x: p.x, y: p.y + 0.5 }, 1.2), { x: p.x, y: p.y + 1 }], { speed: 5 }),
-    ...S(GOB, 'ギギッ！？なんで分かったんだ！\nくそー、歯車は、わたさないぞ！'), ...rm('g'),
+    ...S(GOB, 'ギギッ！？なんで分かったんだ！\nくそー、歯車は、渡さないぞ！'), ...rm('g'),
     ['bgm', null], ['battle', 'jq_biz_road'], ['bgm', 'resume'],
     ...N('いたずらゴブリンたちは、船のかげへにげていった。', '仕分けからくりの、大きな歯車を取り戻した！'),
     ['item', 'jq_biz_gear', 1],
@@ -890,11 +890,11 @@ const BIZ_TALK = {
   fish: { want: ['この暑さで、とった魚が、ぐったりなんだ…。\n早くしないと、まつりの夕飯が台無しだよ。'], thanks: ['おおっ、氷だ！冷たーい！\nこれで、魚がぴちぴちのままだ！'], after: ['氷のおかげで、魚は、とれたてのままだ！\nまつりの夕飯、楽しみにしてな！'],
     wrong: { drum: 'ドン、だって？魚は、太鼓じゃ冷えないよ！', fire: '火薬！？やめてくれ、焼き魚どころか、丸こげだ！', soft: 'ふわふわ…？魚に着せたら、よけい暑いよ！' } },
   kid: { want: ['まつりで、ドンドンってやる係なのに…。\n手で、ひざをたたいて練習してるんだ。'], thanks: ['やったー！ぼくの太鼓だ！\nドン！ドドン！'], after: ['ドン！ドドン！どう？かっこいい？'],
-    wrong: { ice: 'つめたっ！これ、たたいたら、手がこおっちゃうよ！', fire: 'わっ、火薬のにおい！\nたたいたら、大変なことになっちゃう！', soft: 'ぽふっ…。たたいても、音がしないよ？' } },
+    wrong: { ice: 'つめたっ！これ、たたいたら、手が凍っちゃうよ！', fire: 'わっ、火薬のにおい！\nたたいたら、大変なことになっちゃう！', soft: 'ぽふっ…。たたいても、音がしないよ？' } },
   night: { want: ['今夜の空を、ぱあっと明るくするのが、おれの仕事さ。\nだが、大事な物が、まだ届かなくてな。'], thanks: ['待ってました！\nこれで、港の空に、大きな花を咲かせてみせるぜ！'], after: ['つつの準備は、ばっちりだ。\nまつりの夜を、楽しみにしてな！'],
     wrong: { ice: 'ぬれたら、火がつかなくなっちまう！\nこれは、うちのじゃないな。', drum: 'いい音だが、空には上がらねえなあ。', soft: '軽いなあ。…これが飛んでも、光らないだろ？' } },
   gran: { want: ['この港は、夜になると冷えてねえ。\n年を取ると、足が冷たくて、ねむれないんだよ。'], thanks: ['まあ、ふわふわの毛布！\nこれで、今夜は、ぐっすりねむれるよ。'], after: ['毛布、あったかいよ。\nありがとうねえ。'],
-    wrong: { ice: 'ひえっ、冷たい！\nこれ以上冷えたら、こおっちまうよ。', drum: 'おやまあ、ドンドン鳴ったら、ねむれないねえ。', fire: '火薬？あったまる前に、家が飛んじまうよ！' } },
+    wrong: { ice: 'ひえっ、冷たい！\nこれ以上冷えたら、凍っちまうよ。', drum: 'おやまあ、ドンドン鳴ったら、ねむれないねえ。', fire: '火薬？あったまる前に、家が飛んじまうよ！' } },
 };
 const bizPerson = (m) => (x) => {
   const st = stageOf(x, QB);
@@ -908,8 +908,8 @@ const bizPerson = (m) => (x) => {
     if (b.to !== m.id) return [['sfx', 'cancel'], ...S(m.name, t.wrong[b.k]), ...N('（ちがったみたいだ。荷物は、持ったままだ）')];
     if (b.k === 'ice' && x.flag(BIZ_MELT)) {
       return [
-        ...S(m.name, '…あれ？箱の中、水しか入ってないよ？'), ...N('しまった！寄り道しているうちに、氷がとけてしまった！'),
-        ...S(m.name, 'すなかぜ便の社長なら、氷をつめ直してくれるんじゃないか？\n今度は、まっすぐ持ってきておくれ！'),
+        ...S(m.name, '…あれ？箱の中、水しか入ってないよ？'), ...N('しまった！寄り道しているうちに、氷が溶けてしまった！'),
+        ...S(m.name, 'すなかぜ便の社長なら、氷をつめ直してくれるんじゃないか？\n今度は、真っ直ぐ持ってきておくれ！'),
         ['unflag', bizCarry('ice')], ['unflag', BIZ_MELT], ['sync'], dirty, ...N('（青い箱は、からくりの横にもどした。氷も、つめ直してもらった）'),
       ];
     }
@@ -924,7 +924,7 @@ const bizPerson = (m) => (x) => {
   };
   return [
     ...S(m.name, ...t.want),
-    ['choice', 'どの荷物をわたす？', [...have.map((b) => b.name), 'まだわたさない'], [...have.map(give), []]],
+    ['choice', 'どの荷物を渡す？', [...have.map((b) => b.name), 'まだわたさない'], [...have.map(give), []]],
   ];
 };
 const bizWorker = () => S('荷物を運ぶ社員', '社長が、「段取り八分！」って、毎朝言うようになったんだ。', '仕事の前に、順番を考えると、ずっと楽になるね！');
@@ -975,7 +975,7 @@ const kishouHost = (x) => {
     ...S(SOYOKA, 'ああ、どうしよう…。', 'あら、旅の人？わたしはソヨカ。風まつりの係よ。'),
     ...S(SOYOKA, '明日は、ウィンデルの風まつり。\n大きな凧を、空高く上げる、大事なおまつりなの。'),
     ...S(SOYOKA, 'でも、このごろ、晴れたと思ったら雨、風がふいたと思ったら無風…。\nどこで凧を上げればいいのか、だれにも分からないの。'),
-    ...(!pro ? S(SOYOKA, '空を読むのが得意な人が、いてくれたら…。') : nowJob(pro, QK) ? S(SOYOKA, `…あなた、${pro.name}！空を読むお仕事の人ね？\nいつも空を見上げているもの。お願い、天気を予報して！`) : S(SOYOKA, `…${pro.name}は、空を見るのが、とくいそうね！\nお願い、天気を予報して！`)),
+    ...(!pro ? S(SOYOKA, '空を読むのが得意な人が、いてくれたら…。') : nowJob(pro, QK) ? S(SOYOKA, `…あなた、${pro.name}！空を読むお仕事の人ね？\nいつも空を見上げているもの。お願い、天気を予報して！`) : S(SOYOKA, `…${pro.name}は、空を見るのが、得意そうね！\nお願い、天気を予報して！`)),
     ...takeJob(x, QK, '風まつりの天気予報を、手伝う？', ['手伝う', 'またこんど'], [
       ...S(SOYOKA, 'ありがとう！', 'まずは、都の北西で、風に飛ばされた天気の早見表を探して。\nそれから、都の外の西の山道と、大風車の中よ。'),
     ], S(SOYOKA, 'そう…。気が向いたら、また来てね。')),
@@ -1018,7 +1018,7 @@ const kishouCrows = (x) => {
   if (!x.flag(F(QK, 'on')) || x.flag(F(QK, 'c2')) || !x.flag(kishouPerch(KISHOU_PERCH.length - 1))) return null;
   return [
     ...S('かざみガラス', 'カア…！ここは、風がないカア！\nこれじゃ、飛べないカア！'),
-    ...N('風のない所に、追いつめた！'),
+    ...N('風のない所に、追い詰めた！'),
     ...S('かざみガラス', 'こうなったら、勝負だカア！\nつむじこぞう、手伝えカア！'),
     ['bgm', null], ['battle', 'jq_kishou_road'], ['bgm', 'resume'],
     ...N('魔物たちは、歩いて、山のほうへにげていった。', '観測台の雨量計を、取り戻した！'),

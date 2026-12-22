@@ -190,7 +190,19 @@ function cartFull(g) {
 // 野球の 球・まつりの 旗・足跡（ぎざぎざ。左だけ 深い）・洗たく物・人形（糸が ついた）
 const baseball = (g, f) => { g.ell(0.5, 0.5, 0.46, 0.46, W); g.line([[0.3, 0.12], [0.4, 0.5], [0.3, 0.88]], P.r, 1); if (f) g.line([[0.7, 0.12], [0.6, 0.5], [0.7, 0.88]], P.r, 1); };
 const bunting = (g, f) => { g.line([[0, 0.16], [0.5, 0.34], [1, 0.16]], P.ink, 1.2); [P.r, P.y, P.b, P.g, P.k].forEach((c, i) => { const x = 0.06 + i * 0.19, y = 0.2 + (i === 2 ? 0.13 : i % 4 ? 0.08 : 0); g.poly([[x, y], [x + 0.13, y], [x + 0.065 + (f ? 0.02 : 0), y + 0.42]], c); }); };
-const print = (l, r) => (g) => { const one = (x, y, c) => { g.ell(x, y, 0.11, 0.17, c); g.ell(x, y + 0.24, 0.08, 0.07, c); for (const d of [-0.08, 0, 0.08]) g.line([[x - 0.07, y + d], [x + 0.07, y + d + 0.03]], '#d8b47a', 0.8); }; one(0.3, 0.56, l ? '#4a3018' : '#a8844a'); one(0.7, 0.26, r ? '#4a3018' : '#a8844a'); };
+// 足跡（sole … zig ぎざぎざ・flat 平ら・bare はだし・cat ネコ。l・r … その 足が 深い）
+const print = (sole, l, r) => (g) => {
+  const one = (x, y, deep) => {
+    const c = deep ? '#4a3018' : '#a8844a';
+    if (sole === 'cat') { g.ell(x, y, 0.08, 0.07, c); for (const d of [-0.09, -0.03, 0.03, 0.09]) g.ell(x + d, y - 0.1, 0.028, 0.035, c); return; }
+    if (deep) { g.ell(x, y, 0.15, 0.21, P.nl); g.ell(x, y + 0.27, 0.12, 0.1, P.nl); }
+    g.ell(x, y, 0.11, 0.17, c); g.ell(x, y + 0.26, 0.085, 0.07, c);
+    if (sole === 'bare') for (const d of [-0.09, -0.045, 0, 0.045, 0.09]) g.ell(x + d, y - 0.2, 0.025, 0.035, c);
+    if (sole === 'zig') for (const d of [-0.1, -0.02, 0.06]) g.line([[x - 0.09, y + d], [x - 0.03, y + d + 0.05], [x + 0.03, y + d], [x + 0.09, y + d + 0.05]], P.p, 0.9);
+  };
+  if (sole === 'cat') { one(0.28, 0.3); one(0.7, 0.24); one(0.3, 0.74); one(0.72, 0.68); return; }
+  one(0.28, 0.5, l); one(0.7, 0.28, r);
+};
 const laundry = (clean) => (g, f) => { const s = f ? 0.03 : 0; g.rect(0.03, 0.06, 0.05, 0.92, P.nd); g.rect(0.92, 0.06, 0.05, 0.92, P.nd); g.line([[0.05, 0.14], [0.95, 0.14]], P.ink, 1); for (const [x, c] of [[0.13, P.sl], [0.39, P.bl], [0.65, P.k]]) { g.poly([[x, 0.14], [x + 0.22, 0.14], [x + 0.22 + s, 0.7], [x + s, 0.7]], clean ? c : P.sd); if (!clean) { g.ell(x + 0.1, 0.36, 0.09, 0.1, K); g.ell(x + 0.15, 0.56, 0.06, 0.07, K); } } if (clean && f) spark(g, 0.5, 0.3, 0.1, W, W); };
 function puppet(g, f) {
   const s = f ? 0.03 : -0.03;
@@ -226,5 +238,6 @@ export function addJqArt(ART) {
   [['r', P.r, P.rl], ['b', P.b, P.bl], ['y', P.y, P.yl], ['g', P.gd, P.g]].forEach(([k, c, cl]) => { add(`light_${k}`, 16, 18, lamp(c, cl, true)); });
   add('light_0', 16, 18, lamp(P.y, P.yl, false));
   add('pot', 32, 28, cauldron(false)); add('pot_lit', 34, 32, cauldron(true)); add('cart', 24, 24, cartFull); add('baseball', 7, 7, baseball); add('bunting', 34, 16, bunting);
-  add('print', 14, 14, print(true, false)); add('wash_0', 34, 26, laundry(false)); add('wash_1', 34, 26, laundry(true)); add('puppet', 16, 24, puppet); add('smoke', 22, 20, smoke); add('splash', 26, 26, splash);
+  for (const [id, a] of [['zl', ['zig', 1, 0]], ['zr', ['zig', 0, 1]], ['zz', ['zig', 0, 0]], ['zd', ['zig', 1, 1]], ['fl', ['flat', 1, 0]], ['ba', ['bare', 0, 0]], ['ca', ['cat', 0, 0]]]) add(`print_${id}`, 26, 26, print(...a));
+  add('wash_0', 34, 26, laundry(false)); add('wash_1', 34, 26, laundry(true)); add('puppet', 16, 24, puppet); add('smoke', 22, 20, smoke); add('splash', 26, 26, splash);
 }

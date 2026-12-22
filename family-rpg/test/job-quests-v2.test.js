@@ -1,6 +1,7 @@
 // 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1・1-2・1-3。J1 の 実装メモ）
 //   1. 表・人・だいほん・小さな ダンジョン・ボス・ごほうび・漢字・ネタバレ
 //   2. 参加の 条件（マスター 済みで OK・今 その 系統で OK・だれも いないと 見せ場が できない「〇〇をマスターした人が…」）
+//   （魔法使い・武闘家・旅芸人・会社員・気象予報士は 第135回 F3 で 作り直した … test/job-quests-play.test.js）
 //   3. 6こ それぞれを 最後まで（受ける → 調べる 3か所 → 見せ場 → ボスに 勝つ → 結末 → ごほうび・町が かわる）
 //   4. ボスに 負けても 全滅に しない（その場で 立ち上がる・お金は へらない・もう一度 いどめる）
 //   5. お仕事いらい板（職業クエストを はる・前の お仕事いらいは 新しくは 受けられない・とちゅうの 物は さいごまで できる）
@@ -14,7 +15,7 @@ import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { JOBS } from '../public/js/shared/data/jobs.js';
 import { JOB_QUESTS, JQ_BY_LINE, jqf, jqStage, jqPro, jqNeedText } from '../public/js/shared/data/job-quests.js';
-import { JQ_SCRIPTS, JQ_STORY_SCRIPTS, WAR_FORGE, WAR_FORGE_ANSWER, MAG_PAGES, MAG_ANSWER, MON_ROCKS, PER_ROUNDS, BIZ_SLIPS, BIZ_STEPS, BIZ_STEP_ANSWER } from '../public/js/shared/data/job-quests-scripts.js';
+import { JQ_SCRIPTS, JQ_STORY_SCRIPTS, WAR_FORGE, WAR_FORGE_ANSWER } from '../public/js/shared/data/job-quests-scripts.js';
 import { JQ_ROOMS, JQ_NPCS, JQ_NPC_IDS, JQ_ENTRIES } from '../public/js/shared/maps/job-quests.js';
 import { JQ_MON } from '../public/js/shared/data/jq-monsters.js';
 import { FAMILY_QUESTS, boardList, boardPaper, takeFlag } from '../public/js/shared/data/sidequests-family.js';
@@ -36,7 +37,7 @@ import { tickN } from './helpers.js';
 
 const FILES = [
   'public/js/shared/data/job-quests.js', 'public/js/shared/data/job-quests-scripts.js', 'public/js/shared/data/jq-items.js',
-  'public/js/shared/data/jq-monsters.js', 'public/js/shared/data/jq-encounters.js', 'public/js/shared/maps/job-quests.js',
+  'public/js/shared/data/job-quests-play.js', 'public/js/shared/data/jq-puzzles.js', 'public/js/shared/data/jq-monsters.js', 'public/js/shared/data/jq-encounters.js', 'public/js/shared/maps/job-quests.js',
 ];
 // その 系統の 職業で 始める（job … 今の 職業。master … マスター 済みに する 職業）
 async function setup(seed, { job = 'warrior', master = [] } = {}) {
@@ -237,33 +238,13 @@ test('戦士「竜守りの村の、雪山の暴れ大将」: 柵・雪原のオ
   assert.ok(!c.keyItems.includes('jq_war_blade'), '守り刀は 村に かえす');
 });
 
-test('魔法使い「星読みの里の、飛び出した魔導書」: 木の上のページ・書庫の地下の火こぞう・封印の台 → ページを正しい順番に（やり直し）→ ほのおおばけ → 結末', async () => {
-  const { bot, c } = await setup(912, { job: 'mage' });
-  const q = JQ_BY_LINE.mag;
-  await accept(bot, c, q);
-  await talkTo(bot, 'jq_mag_p1');
-  assert.ok(c.flags[jqf(q, 'c1')] && c.keyItems.includes('jq_mag_page1'));
-  await enterRoom(bot, 'jq_mag_door');
-  let msgs = await talkTo(bot, 'jq_mag_imps');
-  assert.ok(msgs.some((m) => m.t === 'battleStart') && c.flags[jqf(q, 'c2')] && !shown(c, 'jq_mag_imps'));
-  msgs = await talkTo(bot, 'jq_mag_seal');
-  assert.ok(c.flags[jqf(q, 'c3')] && said(msgs, /小さく見える光から、大きく見える光へ/));
-  assert.ok(['jq_mag_page1', 'jq_mag_page2', 'jq_mag_page3'].every((k) => c.keyItems.includes(k)));
-  msgs = await talkTo(bot, 'jq_mag_seal', [0]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /順番が、ちがう/), 'まちがえると やり直し');
-  // 見せ場 → そのまま ボス戦
-  msgs = await talkTo(bot, 'jq_mag_seal', orderChoices(MAG_PAGES, MAG_ANSWER));
-  assert.ok(c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')] && msgs.some((m) => m.t === 'battleStart'));
-  await finish(bot, c, q);
-  assert.ok(shown(c, 'jq_mag_kid1'));
-});
-
 test('僧侶「ルミナの町の、ねむれない地下墓地」: 古い手紙・墓地のがいこつ・地下墓地の燭台 → 本当のリラを見ぬく（やり直し）→ がいこつ王 → 結末', async () => {
   const { bot, c } = await setup(913, { job: 'priest' });
   const q = JQ_BY_LINE.pri;
   await accept(bot, c, q);
   let msgs = await talkTo(bot, 'jq_pri_box');
-  assert.ok(c.keyItems.includes('jq_pri_letter') && said(msgs, /白い花の好きな、リラへ/));
+  assert.ok(c.keyItems.includes('jq_pri_letter') && said(msgs, /白い花の好きな、リラへ/) && said(msgs, /毎年/));
+  assert.ok(['jq_pri_g1', 'jq_pri_g2', 'jq_pri_g3'].every((id) => npcAnywhere(id).n.name === 'ゆうれい'), '名前で 答えを 言わない');
   msgs = await talkTo(bot, 'jq_pri_skel');
   assert.ok(msgs.some((m) => m.t === 'battleStart') && c.flags[jqf(q, 'c2')]);
   await enterRoom(bot, 'jq_pri_crack');
@@ -278,70 +259,6 @@ test('僧侶「ルミナの町の、ねむれない地下墓地」: 古い手紙
   assert.ok(c.flags[jqf(q, 'boss')]);
   await finish(bot, c, q);
   assert.ok(shown(c, 'jq_pri_girl') && !shown(c, 'jq_pri_rila'));
-});
-
-test('武闘家「カナトコの、ふさがれた坑道」: つっかえ棒・岩場の岩もぐら（古い地図）・坑道のくずれた岩 → 3つの大岩を割る（やり直し）→ 大ゴーレム → 結末', async () => {
-  const { bot, c } = await setup(914, { job: 'monk' });
-  const q = JQ_BY_LINE.mon;
-  await accept(bot, c, q);
-  await talkTo(bot, 'jq_mon_beam');
-  let msgs = await talkTo(bot, 'jq_mon_moles');
-  assert.ok(msgs.some((m) => m.t === 'battleStart') && c.keyItems.includes('jq_mon_map'));
-  await enterRoom(bot, 'jq_mon_shaft');
-  await talkTo(bot, 'jq_mon_wall');
-  assert.equal(jqStage(F(c), q), 2);
-  const wrongOf = (r) => (r.answer === 0 ? 1 : 0);
-  msgs = await talkTo(bot, 'jq_mon_rock1', [wrongOf(MON_ROCKS[0])]);
-  assert.ok(!c.flags.jq_mon_r1 && said(msgs, /びくともしない/), 'まちがえると やり直し');
-  for (const [i, r] of MON_ROCKS.entries()) {
-    await talkTo(bot, `jq_mon_rock${i + 1}`, [r.answer]);
-    assert.ok(c.flags[r.id] && !shown(c, `jq_mon_rock${i + 1}`), `大岩${i + 1}`);
-  }
-  assert.ok(c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')], '3つめの 大岩の あと そのまま ボス');
-  await finish(bot, c, q);
-  assert.ok(shown(c, 'jq_mon_dad') && shown(c, 'jq_mon_son') && !shown(c, 'jq_mon_miners'));
-});
-
-test('旅芸人「ハミルの、キャラバンの人形劇」: 舞台・砂の道の魔物（人形）・砂のほら穴（金の糸）→ お客さんを見て出し物を選ぶ（やり直し）→ ピエロット → 結末', async () => {
-  const { bot, c } = await setup(915, { job: 'performer' });
-  const q = JQ_BY_LINE.per;
-  await accept(bot, c, q);
-  await talkTo(bot, 'jq_per_stage');
-  assert.ok(c.flags[jqf(q, 'c1')]);
-  let msgs = await talkTo(bot, 'jq_per_crabs');
-  assert.ok(msgs.some((m) => m.t === 'battleStart') && c.keyItems.includes('jq_per_doll'));
-  await enterRoom(bot, 'jq_per_cave_in');
-  await talkTo(bot, 'jq_per_pile');
-  assert.ok(c.keyItems.includes('jq_per_string') && jqStage(F(c), q) === 2);
-  msgs = await talkTo(bot, 'jq_per_stage', [PER_ROUNDS[0].answer, PER_ROUNDS[1].answer === 0 ? 1 : 0]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /もう一度、/), 'まちがえると やり直し');
-  msgs = await talkTo(bot, 'jq_per_stage', PER_ROUNDS.map((r) => r.answer));
-  assert.ok(c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')] && msgs.some((m) => m.t === 'battleStart'));
-  await finish(bot, c, q);
-  assert.ok(shown(c, 'jq_per_fan1') && !shown(c, 'jq_per_bossmon'));
-  assert.ok(!c.keyItems.includes('jq_per_doll') && !c.keyItems.includes('jq_per_string'));
-});
-
-test('会社員「ドゥナの、すなかぜ便の大さわぎ」: からくり・船着き場のゴブリン（歯車）・倉庫の地下（伝票）→ 仕分けと手順（やり直し）→ 暴走からくり → 結末', async () => {
-  const { bot, c } = await setup(916, { job: 'salaryman' });
-  const q = JQ_BY_LINE.biz;
-  await accept(bot, c, q);
-  await talkTo(bot, 'jq_biz_machine');
-  let msgs = await talkTo(bot, 'jq_biz_gobs');
-  assert.ok(msgs.some((m) => m.t === 'battleStart') && c.keyItems.includes('jq_biz_gear'));
-  await enterRoom(bot, 'jq_biz_cellar_in');
-  await talkTo(bot, 'jq_biz_slips');
-  assert.ok(c.keyItems.includes('jq_biz_slips') && jqStage(F(c), q) === 2);
-  // 伝票の まちがい・手順の まちがい → やり直し
-  msgs = await talkTo(bot, 'jq_biz_machine', [BIZ_SLIPS[0].answer === 0 ? 1 : 0]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /からやり直そう/));
-  msgs = await talkTo(bot, 'jq_biz_machine', [...BIZ_SLIPS.map((s) => s.answer), 0]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /からやり直そう/));
-  msgs = await talkTo(bot, 'jq_biz_machine', [...BIZ_SLIPS.map((s) => s.answer), ...orderChoices(BIZ_STEPS, BIZ_STEP_ANSWER)]);
-  assert.ok(c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')] && msgs.some((m) => m.t === 'battleStart'));
-  assert.ok(shown(c, 'jq_biz_machine2') && !shown(c, 'jq_biz_bossmon'));
-  await finish(bot, c, q);
-  assert.ok(shown(c, 'jq_biz_worker1'));
 });
 
 // ───────────── 4. ボスに 負けても ─────────────

@@ -82,13 +82,14 @@ export const npcAnywhere = (id) => {
   return null;
 };
 // NPC の となりへ 行って 話す。choices … 選たくしが 来るたびに 1つずつ（たりない 時は 0）
+//   choices が null … えらび方は 外で（talkPick）
 export async function talkTo(bot, id, choices = []) {
-  const list = [...choices];
+  const list = [...(choices || [])];
   const orig = bot.onMsg;
   bot.onMsg = (m) => {
     if (m.t === 'script' && !m.spectator) {
       const last = m.steps[m.steps.length - 1];
-      if (last?.[0] === 'choice') bot.choice = list.length ? list.shift() : 0;
+      if (last?.[0] === 'choice' && choices) bot.choice = list.length ? list.shift() : 0;
     }
     orig.call(bot, m);
   };
@@ -139,4 +140,29 @@ export async function checkRetiredBoard(list, seed) {
   assert.ok(page > 0 && menus[page][2].includes(`${qd.name}（受けている）`) && menus[page][2].includes('前のページへ') && menus[page][2].at(-1) === 'やめる');
   assert.match(menus[page + 1][1], /途中まで進んでいる/);
   assert.ok(c.flags[qd.start] && !bot.s.busy);
+}
+
+// 台本が その 場で 作る 選たくし（ならびが かわる・くせを 見る など）を、文を 見て えらぶ。pick(選たくし, 問い, それまでの 文) … 番号（ラベルの 文字でも よい）
+export async function talkPick(bot, id, pick, max = 60) {
+  const orig = bot.onMsg;
+  const texts = [];
+  let n = 0;
+  bot.onMsg = (m) => {
+    if (m.t === 'script' && !m.spectator) {
+      for (const st of m.steps) if (st[0] === 'say') texts.push(String(st[2]));
+      const last = m.steps[m.steps.length - 1];
+      if (last?.[0] === 'choice') {
+        assert.ok(++n <= max, '選たくしが 終わらない');
+        const labels = last[2].map((o) => (o && typeof o === 'object' ? o.label : o));
+        const r = pick(labels, String(last[1]), texts);
+        bot.choice = typeof r === 'string' ? labels.findIndex((l) => l.includes(r)) : r;
+        assert.ok(bot.choice >= 0 && bot.choice < labels.length, `えらべない: ${r} / ${labels}`);
+      }
+    }
+    orig.call(bot, m);
+  };
+  const msgs = await talkTo(bot, id, null);
+  bot.onMsg = orig;
+  bot.choice = 0;
+  return msgs;
 }
