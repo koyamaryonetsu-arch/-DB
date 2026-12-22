@@ -59,7 +59,7 @@ export const R82B_ABILITIES = {
   rj_tame: {
     name: '雷の力をためる', kana: 'かみなりのちからをためる', kind: 'skill', job: 'raijin_sword', mp: 4, target: 'self', role: 'sup',
     effect: { type: 'charge', mult: 2.0 },
-    desc: '刀に、ぱちぱちと雷の力をためる。次の一撃の力が2倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}の刀に、ぱちぱちと雷がたまっていく…！', anim: 'charge',
+    desc: '刀に、ぱちぱちと雷の力をためる。次の一撃の力が2倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}の刀に、ぱちぱちと雷がたまっていく…！', anim: 'charge',
   },
   rj_inazuma: {
     name: '稲妻風車', kana: 'いなずまかざぐるま', kind: 'skill', job: 'raijin_sword', mp: 7, target: 'group',

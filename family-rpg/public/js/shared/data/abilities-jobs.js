@@ -113,7 +113,7 @@ export const JOB_ABILITIES = {
   sm_zangyo: {
     name: '残業', kana: 'ざんぎょう', kind: 'skill', job: 'salaryman', mp: 0, target: 'self',
     effect: { type: 'charge', mult: 2.5, hpCost: 0.1 },
-    desc: '体をけずってがんばる。HPが少し減るが、次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}は残業を始めた…「今日中に終わらせる！」', anim: 'charge',
+    desc: '体をけずってがんばる。HPが少し減るが、次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}は残業を始めた…「今日中に終わらせる！」', anim: 'charge',
   },
   sm_coffee: {
     name: 'コーヒーブレイク', kana: 'こーひーぶれいく', kind: 'skill', job: 'salaryman', mp: 0, target: 'self',
@@ -209,7 +209,7 @@ export const JOB_ABILITIES = {
   rw_yubisashi: {
     name: '指さし確認', kana: 'ゆびさしかくにん', kind: 'skill', job: 'railman', mp: 0, target: 'self',
     effect: { type: 'charge', mult: 1.5 },
-    desc: '「ヨシ！」次の一撃の力が1.5倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}は指をさして確認した！「前方、ヨシ！」', anim: 'charge',
+    desc: '「ヨシ！」次の一撃の力が1.5倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}は指をさして確認した！「前方、ヨシ！」', anim: 'charge',
   },
   rw_shuppatsu: {
     name: '出発進行', kana: 'しゅっぱつしんこう', kind: 'skill', job: 'railman', mp: 4, target: 'allies',

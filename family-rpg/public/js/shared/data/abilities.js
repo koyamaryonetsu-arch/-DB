@@ -174,7 +174,7 @@ export const ABILITIES = {
   chikaratame: {
     name: '力ため', kana: 'ちからため', kind: 'skill', job: 'warrior', mp: 0, target: 'self',
     effect: { type: 'charge', mult: 2.0 },
-    desc: '力をためて、次の一撃の力を2倍にする（何回も当たる技や全体の技は、最初の1回だけ）。',
+    desc: '力をためて、次の一撃の力を2倍にする（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: '{a}は力をためている！', anim: 'charge',
   },
   kaiha: {
@@ -242,7 +242,7 @@ export const ABILITIES = {
   kiaitame: {
     name: '気合いため', kana: 'きあいため', kind: 'skill', job: 'monk', mp: 0, target: 'self',
     effect: { type: 'charge', mult: 2.5 },
-    desc: '気合いをためて、次の一撃の力を2.5倍にする（何回も当たる技や全体の技は、最初の1回だけ）。',
+    desc: '気合いをためて、次の一撃の力を2.5倍にする（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: '{a}は気合いをためている！', anim: 'charge',
   },
   mouko: {
