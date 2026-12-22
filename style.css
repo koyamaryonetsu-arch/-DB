@@ -3220,3 +3220,17 @@ body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !import
 .status-next .sn-foot { margin-top: 6px; }
 .di-calbtn { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
 .di-calbtn:hover { background: #dbeafe; }
+
+/* 重複した案件の統合（内容のポップアップの下。2026-12-23） */
+#contentModal .content-modal-body { overflow: auto; }
+#contentModal .content-modal-body textarea { min-height: 180px; }
+.merge-box { flex: none; margin-top: 10px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 12px; background: #f8fafc; font-size: 13px; }
+.merge-box summary { cursor: pointer; font-weight: 700; padding: 4px 0; color: #334155; }
+.merge-box .tm-input { width: 100%; box-sizing: border-box; }
+.mg-list { list-style: none; margin: 8px 0 4px; padding: 0; max-height: 300px; overflow: auto; }
+.mg-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 8px 2px; border-top: 1px solid #e2e8f0; }
+.mg-list .mg-t, .mg-list .mg-c { grid-column: 1; min-width: 0; }
+.mg-list .mg-c { color: #475569; font-size: 12.5px; overflow-wrap: anywhere; }
+.mg-list button { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; }
+.mg-like { font-size: 11px; font-weight: 700; color: #b45309; background: #fef3c7; border-radius: 4px; padding: 1px 6px; }
+.mg-none { color: #64748b; }

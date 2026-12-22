@@ -183,6 +183,8 @@ export default async function handler(req, res) {
   const c = payload.record;
   // 種別が「メモ」の案件は社内だけ → LINE に送らない（新規も更新も。2026-12-16 小山さん）
   if (isMemoCase(c)) return res.status(200).json({ skipped: 'memo case' });
+  // 重複した案件の統合（merge_cases）: LINE も、社内メモ→内容の AI の要約もしない（2026-12-23 小山さん）
+  if (c.last_update_source === 'merge') return res.status(200).json({ skipped: 'merged' });
 
   // ── 新規登録（INSERT）: 修理案件のみAI診断（依頼先パートナー）つきで通知 ──
   // 「内容」がまだ空なら送らない（ほぼ白紙の「新規登録」通知を出さない。2026-11-30）。

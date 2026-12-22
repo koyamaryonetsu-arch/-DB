@@ -805,6 +805,20 @@
       const { error } = await sb.from('cases').upsert(arr.map((c) => caseToRow(c)));
       if (error) throw error;
     },
+    // 重複した案件の統合（SETUP_CASE_MERGE.sql。2026-12-23）。表がまだ無い時は null
+    async mergeReady() {
+      if (this.mode !== 'supabase' || !realPrivileged(currentUser)) return false;
+      try { const { error } = await sb.from('case_merges').select('src_id').limit(1); return !error; } catch (e) { return false; }
+    },
+    async mergeCases(srcId, dstId) {
+      const { data, error } = await sb.rpc('merge_cases', { p_src: String(srcId), p_dst: String(dstId), p_by: currentUserName() });
+      if (error) throw error;
+      return data || {};
+    },
+    async mergedInto(id) {
+      if (this.mode !== 'supabase' || !realPrivileged(currentUser)) return '';
+      try { const { data } = await sb.from('case_merges').select('dst_id').eq('src_id', String(id)).limit(1); return data && data[0] ? String(data[0].dst_id) : ''; } catch (e) { return ''; }
+    },
     async deleteCase(id) {
       if (this.mode === 'local') { saveCases(); return; }
       const { error } = await sb.from('cases').delete().eq('id', id);
@@ -1888,7 +1902,10 @@
   // 文字列に「保留」が含まれるか。ただし明示的な否定/解除文言は除外
   // 例: 保留 / 保留中 / 要保留対応 → 保留扱い
   //     保留しない / 保留解除 / 保留中止 / 保留終了 / 保留不要 → 通常扱い
+  // 統合した時に足した「統合元の情報」は、情報として残すだけ。「保留」「経過観察」などの判定には使わない（2026-12-23。DB の case_own_text と同じ）
+  function ownText(t) { return String(t || '').replace(/【統合元の情報 ここから】[\s\S]*?【統合元の情報 ここまで】/g, ''); }
   function hasHoldKeyword(text) {
+    text = ownText(text);
     if (!text) return false;
     if (!/保留/.test(text)) return false;
     if (/保留(?:しない|しません|解除|中止|終了|不要|なし|無し)/.test(text)) return false;
@@ -1914,8 +1931,8 @@
   }
   function applyKwStatus(c) {
     const id = String(c.id), b = KW_BASE.get(id);
-    if (!b) { c.kwStatus = kwOf(c.content); KW_BASE.set(id, kwSnap(c)); return; }
-    const tidy = (x) => String(x || '').replace(/\r/g, '').trim(), o = tidy(b.content), n = tidy(c.content), a = kwSnap(c);
+    if (!b) { c.kwStatus = kwOf(ownText(c.content)); KW_BASE.set(id, kwSnap(c)); return; }
+    const tidy = (x) => ownText(x).replace(/\r/g, '').trim(), o = tidy(b.content), n = tidy(c.content), a = kwSnap(c);
     let added = '', appended = false;
     if (o !== n) {
       appended = !!o && n.startsWith(o);
@@ -5654,8 +5671,65 @@
     $('contentCancelBtn').textContent = readOnly ? '閉じる' : 'キャンセル';
     applyContentModalSize();
     $('contentModal').classList.remove('hidden');
+    renderMergeBox(c, field);
     setTimeout(() => $('contentEditor').focus(), 50);
   }
+  // ===== 重複した案件の統合（2026-12-23 小山さん）: 内容のポップアップの下で統合先を選ぶ。今開いている案件が、選んだ案件に吸収される =====
+  //  内容・社内メモは「統合元の情報」として統合先の下に残す。LINE・客先へのメール・AI の要約はしない。本体は DB の merge_cases（SETUP_CASE_MERGE.sql）
+  let mergeOk = null, mergeQ = '';
+  const mergeText = (c) => [c.title, ownText(c.content), c.estimateName].filter(Boolean).join(' ');
+  function mergeScore(a, b) {
+    const bg = (t) => { const x = String(t || '').normalize('NFKC').replace(/[\s、。・,.:：（）()「」【】\-]/g, ''), s = new Set(); for (let i = 0; i < x.length - 1; i++) s.add(x.slice(i, i + 2)); return s; };
+    const x = bg(mergeText(a)), y = bg(mergeText(b)); if (!x.size || !y.size) return 0;
+    let hit = 0; x.forEach((g) => { if (y.has(g)) hit++; });
+    return hit / Math.min(x.size, y.size);
+  }
+  function mergeCandidates(c) {
+    const q = mergeQ.normalize('NFKC').trim().toLowerCase();
+    let list = cases.filter((x) => x.id !== c.id && x.company === c.company);
+    if (q) list = list.filter((x) => { const t = [caseNoLabel(x), x.theater, shortTheaterName(x.theater), x.title, x.content, x.estimateName, x.rPerson].join(' ').normalize('NFKC').toLowerCase(); return q.split(/\s+/).every((w) => t.includes(w)); });
+    else list = list.filter((x) => x.theater === c.theater);
+    return list.map((x) => ({ x, s: mergeScore(c, x) + (String(c.dupSuspectId || '') === String(x.id) || String(x.dupSuspectId || '') === String(c.id) ? 1 : 0) }))
+      .sort((a, b) => b.s - a.s || String(b.x.receivedDate || '').localeCompare(String(a.x.receivedDate || ''))).slice(0, 8);
+  }
+  function mergeRowsHtml(c) {
+    const l = mergeCandidates(c);
+    return l.length ? l.map(({ x, s }) => `<li><div class="mg-t"><b>No. ${escapeHtml(caseNoLabel(x))}</b> <span class="status-badge status-${escapeHtml(statusOf(x))}">${escapeHtml(statusLabelOf(x))}</span> ${s >= 0.35 ? '<span class="mg-like">似ている</span>' : ''} ${escapeHtml(shortTheaterName(x.theater) || x.theater || '')}・受付 ${escapeHtml(fmtDateShort(x.receivedDate) || '—')}・${escapeHtml(x.rPerson || '')}</div>
+        <div class="mg-c"><b>${escapeHtml(x.title || '')}</b> ${escapeHtml(ownText(x.content).replace(/\s+/g, ' ').trim().slice(0, 110))}</div><button type="button" class="mini-btn" data-mgto="${escapeHtml(String(x.id))}">この案件と統合</button></li>`).join('')
+      : `<li class="mg-none">${mergeQ ? '見つかりません' : '同じ劇場に、ほかの案件はありません。下の欄で探せます'}</li>`;
+  }
+  async function renderMergeBox(c, field) {
+    const box = $('mergeBox'); if (!box) return;
+    box.classList.add('hidden'); box.innerHTML = ''; mergeQ = '';
+    if (field !== 'content' || !isPrivileged(currentUser) || store.mode !== 'supabase') return;
+    if (mergeOk === null) mergeOk = await store.mergeReady();
+    if (!mergeOk || contentEditCaseId !== c.id || popupEditField !== 'content') return;
+    box.innerHTML = `<details><summary>🔗 この案件と統合（重複していた時）</summary>
+      <p class="ms-note">今開いている <b>No. ${escapeHtml(caseNoLabel(c))}</b> が、下で選んだ案件に吸収されます（一覧から消えます）。内容と社内メモは「統合元の情報」として、選んだ案件の下に残ります。</p>
+      <input type="search" id="mergeSearch" class="tm-input" placeholder="🔍 ほかの案件を探す（番号・劇場・案件名・内容）" autocomplete="off"><ul class="mg-list">${mergeRowsHtml(c)}</ul></details>`;
+    box.classList.remove('hidden');
+  }
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'mergeSearch') return;
+    mergeQ = e.target.value; const c = cases.find((x) => x.id === contentEditCaseId), ul = document.querySelector('#mergeBox .mg-list'); if (c && ul) ul.innerHTML = mergeRowsHtml(c);
+  });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest && e.target.closest('#mergeBox [data-mgto]'); if (!b) return;
+    const K = window.KARTE, c = cases.find((x) => x.id === contentEditCaseId), to = cases.find((x) => String(x.id) === b.dataset.mgto);
+    if (!c || !to) { K.say('案件が見つかりません。画面を読み込み直してください'); return; }
+    if ($('contentEditor').value.trim() !== String(c.content || '').trim()) { K.say('内容の直しがまだ保存されていません。先に「保存」か「キャンセル」をしてから、統合してください'); return; }
+    const name = (x) => `No. ${caseNoLabel(x)}  ${shortTheaterName(x.theater) || x.theater || ''}  ${x.title || ''}`;
+    if (!(await K.ask(`【消える案件（統合元）】\n${name(c)}\n\n　↓ 吸収される\n\n【残る案件（統合先）】\n${name(to)}\n\n・内容と社内メモは「統合元の情報」として、残る案件の下に付きます\n・日付や見積りは、残る案件が空の所だけ埋めます\n・書類・タスク・メールの記録も移します\n・LINE・客先へのメール・AI の要約はしません${c.theater !== to.theater ? '\n\n⚠ 劇場が違います' : ''}`, { ok: '統合する', danger: true }))) return;
+    b.disabled = true; b.textContent = '統合しています…';
+    try {
+      await store.mergeCases(c.id, to.id);
+      MAIL_PENDING.delete(String(c.id));
+      if (!$('modal').classList.contains('hidden') && String($('caseId').value) === String(c.id)) closeModal();
+      closeContentModal();
+      cases = await store.fetchCases(); render(); if (calMode) renderCalendar();
+      showToastLite(`No. ${caseNoLabel(c)} を No. ${caseNoLabel(to)} に統合しました`);
+    } catch (err) { b.disabled = false; b.textContent = 'この案件と統合'; K.say('統合できませんでした（何も変わっていません）: ' + (err.message || err)); }
+  });
   // 内容・アドバイスなどのポップアップの大きさ（2026-11-24）: 右下の角で好きな大きさに。大きさは人ごと（このブラウザ）に覚える
   const CM_SIZE_KEY = 'contentModalSizeV1';
   function applyContentModalSize() {
@@ -8715,6 +8789,7 @@
       if (!id) return;
       const c = cases.find((x) => String(x.id) === String(id));
       if (c) openModal(c, 'full');
+      else store.mergedInto(id).then((to) => { const m = to && cases.find((x) => String(x.id) === to); if (m) { openModal(m, 'full'); showToastLite('この案件は統合されました。統合先を開きました'); } });   // 前の LINE のリンクなど
       // 再描画・再読込で二重に開かないよう、URLから case パラメータだけ除去（他のパラメータは保持）
       params.delete('case');
       const qs = params.toString();
