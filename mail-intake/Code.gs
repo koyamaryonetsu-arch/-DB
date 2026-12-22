@@ -296,10 +296,10 @@ function loadKnownTasks_() {
   sg.forEach(function (r) { if (r && r.text) K.list.push({ id: 'p' + K.list.length, kind: 's', person: r.person, text: String(r.text), row: r, done: false }); });
   return K;
 }
-// 同じ人の登録済みのタスクと同じか・ほぼ同じか
+// 登録済みのタスクと同じか・ほぼ同じか（担当が違っても同じ取組なら同じ。2026-12-22）
 function isKnownTask_(K, person, text) {
   if (!K) return false;
-  return K.list.some(function (k) { return k.person === person && (isDuplicateNote_(k.text, text) || isDuplicateNote_(text, k.text)); });
+  return K.list.some(function (k) { return isDuplicateNote_(k.text, text) || isDuplicateNote_(text, k.text); });
 }
 // 「もう終わった」と分かった登録済みのタスクを完了にする（個人タスク→done・提案中→完了として個人タスクに登録）
 function markKnownTasksDone_(K, ids) {
@@ -333,6 +333,15 @@ function isContactOnlyTask_(text) {
   return /(メール|電話|TEL|ＴＥＬ|連絡|返信|返事|伝える|伝達|リマインド|折り返|一報|お礼|フォロー)/.test(t) &&
     /(する|しておく|を送る|を入れる|をかける|をする|伝える|入れる|送る|かける|返す|確認する)$/.test(t);
 }
+// 大きな取組のための手順・下準備だけのタスクか（現地へ行く・資料をもらう・聞き取り・打合せ・確認する…）。2026-12-22 小山さん
+// ※ アプリ（app.js の isSmallStepTask）と同じ決まり
+function isSmallStepTask_(text) {
+  var t = String(text || '').replace(/^[^：:]{1,20}[：:]/, '').replace(/\s/g, '');
+  if (/(現地|現場)(へ|に)?(行く|向かう|確認|調査|立会|立ち会)/.test(t)) return true;
+  if (/(資料|仕様書|図面|データ|カタログ|書類|写真|情報)(を)?(もらう|貰う|いただく|頂く|取り寄せる|受け取る|入手する|回収する|借りる|集める|依頼する)$/.test(t)) return true;
+  if (/(聞き取り|ヒアリング|打合せ|打ち合わせ|会議|日程調整|日程を調整)/.test(t)) return true;
+  return /(行く|向かう|訪問する|伺う|立ち会う|立会う|もらう|貰う|取り寄せる|受け取る|入手する|聞く|確認する|調べる|調整する)$/.test(t);
+}
 // 文章からやることを拾って task_suggestions に入れる。入れた件数を返す
 // aiOpts（任意）: { model, effort } … LINE・Plaud は Sonnet 5.5 で読む（Conversations.gs）。CV_DRY の時は書き込まない
 function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpts, opt) {
@@ -340,25 +349,29 @@ function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpt
   var today = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
   // 登録済みのタスク（2026-11-30）: 先に「もう終わったもの」を完了にし、同じもの・ほぼ同じものは登録しない
   var K = loadKnownTasks_();
-  var open = K ? K.list.filter(function (k) { return !k.done && RYONETSU_MEMBERS.indexOf(k.person) !== -1; }).slice(-120) : [];
+  var open = K ? K.list.filter(function (k) { return !k.done && RYONETSU_MEMBERS.indexOf(k.person) !== -1; }).slice(-150) : [];
   var ccOnly = (opt.ccOnly || []).filter(function (n) { return RYONETSU_MEMBERS.indexOf(n) !== -1; });
   var sys = [
     'あなたは菱熱工業（シネコン設備の保守・工事会社）の業務アシスタントです。',
-    'メールやLINEのやり取り、会議・電話の記録（Plaud の要約）から、菱熱工業のメンバーがこれからやるべき具体的な作業（個人タスク）を拾い出します。JSONのみ出力（前後に文章なし）。',
+    'メールやLINEのやり取り、会議・電話の記録（Plaud の要約）から、菱熱工業のメンバーが受け持つ「大きな取組」（個人タスク）を拾い出します。JSONのみ出力（前後に文章なし）。',
     '菱熱工業のメンバー（苗字）: ' + membersText_(),
-    '拾うもの: メンバーが頼まれた・引き受けた・約束した、まだ終わっていない作業。',
-    '  例: 見積書を作って出す／発注・手配する／日程を決める／確認して回答する／現地へ行く／書類を作る。',
-    '拾わないもの: すでに終わったこと／客先や協力会社など相手側がやること／',
+    '拾うもの: メンバーが頼まれた・引き受けた、まだ終わっていない「大きな取組」だけ（工事・計画・見積り・発注など、1つの成果になる単位）。',
+    '  例: 「109川崎：シアター系統の搬出入計画を決める」「平和島：厨房空調更新の見積りを出す」「日比谷：GHP更新の工程を決める」。',
+    '拾わないもの（大事・2026-12-22 小山さん）: その取組のための手順・下準備はすべて出さない。',
+    '  例: 現地へ行く・現地確認・現地調査に立ち会う／資料・仕様書・図面・データをもらう・取り寄せる／聞き取り・ヒアリング／打合せ・会議に出る／日程を調整する／確認する・調べる。',
+    '  手順しか書いていない時は、その手順が目指している大きな取組を1つだけ出す（その取組がもう登録済みなら何も出さない）。',
+    '同じ取組は1つにまとめる（担当が違っても・言い方が違っても1つ）。1つの文章から出すのは多くても' + (source === 'plaud' ? 3 : 2) + '件。',
+    '拾わないもの（ほか）: すでに終わったこと／客先や協力会社など相手側がやること／',
     '  連絡するだけのこと（「〜にメールする」「〜に電話する」「返信する」「連絡する」「伝える」「確認の連絡をする」など。書類・見積りなど作る物が無いもの）／',
     '  新しい修理・工事の依頼そのもの（案件として別に登録している）／挨拶・お礼・雑談・情報共有だけのもの。',
     'person: 担当がメンバーの誰か、名指し・宛先・「○○さんお願いします」・本人の「対応します」などで',
     '  はっきり分かる時だけ、その苗字（上のリストの表記）。はっきりしなければ、その作業は出さない。',
-    'text: 30字以内。「劇場名：やること」（劇場が無ければ「やること」だけ）。動詞で終える。例「平和島：厨房水道の見積りを送る」。',
+    'text: 30字以内。「劇場名：大きな取組」（劇場が無ければ「取組」だけ）。「決める」「出す」「仕上げる」など成果で終える。例「109川崎：シアター系統の搬出入計画を決める」。',
     'due: 期限が書いてあれば YYYY-MM-DD。今日は ' + today + '。「明日」「今週中」「来週月曜」などは日付に直す。無ければ空文字。',
     'reason: 根拠を40字以内（誰が何と言ったか）。',
-    'confidence: 0〜1。確信が持てないものは出さない。最大' + (source === 'plaud' ? 10 : 5) + '件。無ければ空配列。',
+    'confidence: 0〜1。確信が持てないものは出さない。無ければ空配列（出さないのが普通）。',
     'done: 下の「登録済みのタスク」のうち、この文章で「もう終わった・済んだ・送った・手配した」とはっきり分かるものの id。はっきりしなければ入れない。',
-    'tasks には、登録済みのタスクと同じもの・ほぼ同じものは出さない（言い方が違っても同じ作業なら出さない）。',
+    'tasks には、登録済みのタスク（全員分）と同じ取組・その取組の一部になる手順は出さない（言い方・担当が違っても出さない）。',
     (ccOnly.length ? 'CC に入っているだけのメンバー（' + ccOnly.join('・') + '）の作業は出さない（宛先の人の作業だけ）。' : ''),
     '登録済みのタスク（まだ終わっていない）: ' + JSON.stringify(open.map(function (k) { return { id: k.id, person: k.person, text: k.text }; })),
     'スキーマ: {"done":[string],"tasks":[{"person":string,"text":string,"due":string,"reason":string,"confidence":number}]}'
@@ -375,9 +388,10 @@ function suggestTasksFromText_(apiKey, text, source, keyPrefix, sourceUrl, aiOpt
     var conf = (typeof t.confidence === 'number') ? t.confidence : 0;
     if (!person || !body || conf < SUGG_MIN_CONF) return;
     if (isContactOnlyTask_(body)) return;   // メール・電話・返信など連絡だけのものは入れない（2026-11-20）
+    if (isSmallStepTask_(body)) return;   // 現地へ行く・資料をもらう・聞き取りなど手順だけのものは入れない（2026-12-22）
     if (ccOnly.indexOf(person) !== -1) return;   // CC に入っているだけの人の作業は入れない（2026-11-30）
     if (isKnownTask_(K, person, body)) return;   // もう登録してあるもの（個人タスク・提案中・今完了にしたもの）は入れない
-    if (rows.some(function (r) { return r.person === person && (isDuplicateNote_(r.text, body) || isDuplicateNote_(body, r.text)); })) return;
+    if (rows.some(function (r) { return isDuplicateNote_(r.text, body) || isDuplicateNote_(body, r.text); })) return;   // 同じ取組は1つ（担当が違っても）
     var due = /^\d{4}-\d{2}-\d{2}$/.test(String(t.due || '')) ? t.due : null;
     rows.push({
       person: person, text: body, due: due, priority: 'mid', source: source,
