@@ -4,6 +4,7 @@
 //   下の 大きな ボタン（「○○とたたかう」／やめる）で えらぶ。キーボード・ゲームパッド・タッチで うごく。
 //   見ている だけの 人（spectator）は 少しの 間 見せて とじる
 import { el, ListMenu, esc } from './dom.js';
+import { backIndex } from '../../shared/choice-back.js';
 import { rareNameHtml } from './rarity.js';
 import { boardIconURL } from '../render/boards.js';
 
@@ -101,6 +102,8 @@ export function rivalPop(sp, p, options, spectator, who) {
     let menu = null;
     let timer = null;
     const last = options.length - 1;
+    // 第135回 F4班: B は「やめる側」の 行（shared/choice-back.js）
+    const backAt = backIndex(options) >= 0 ? backIndex(options) : last;
     const finish = (v) => {
       clearTimeout(timer);
       menu?.blur();
@@ -127,7 +130,7 @@ export function rivalPop(sp, p, options, spectator, who) {
       sound: (s) => g.audio.sfx(s),
       back: null,
       onSelect: (it) => finish(it.value),
-      onCancel: () => { g.audio.sfx('cancel'); finish(last); },
+      onCancel: () => { g.audio.sfx('cancel'); finish(backAt); },
     });
     box.append(el('div', { class: 'rv-foot' }, el('div', { class: 'rv-q', text: p.ask || '' }), menu.root));
     document.getElementById('ui').append(box);
