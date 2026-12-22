@@ -14,6 +14,13 @@
 //   その ファイルは 自分の 戦いの ファイル（encounters-c8r.js など）から import する。ない 時は 何も まざらない（この ファイルは 読まない）
 
 export const BOSS_HINTS = {
+  // ───── 第1章（第135回 F4班: はじめての ボス。前は 第6章からの「しかけの ある ボス」だけで、はじめて 負けた 子に 何も 出なかった）─────
+  //   しかけは ないので、準備の こと（MPを のこす・宿屋・店の 装備・仲間）を 言う。言う 人は 目を 覚ます 所の 神父様（トキネは まだ 出て こない）
+  treant: [
+    '森で戦うと、MPが減ってしまうね。宿屋で休んで、MPを残して行こう。',
+    '町の店の武器やよろいを装備しよう。買ったら、装備するのも忘れずに。',
+    '宿屋で休む・店の装備・酒場の仲間。レベル5くらいで、三つそろえて行こう！',
+  ],
   // ───── 第6章 ─────
   sand_clock: [
     '体の中の砂が、へっていくのを見てみよう。',
@@ -110,7 +117,9 @@ export const BOSS_HINTS = {
 };
 
 // もう一度いどむ 行き先（その ボスの 台本が 始まる マスの 台本の id）
+//   マスの ない ボス（話しかけて 始まる 人・魔物。第135回 F4班: はじめての ボス）は、その 人の すぐ 前へ（world/boss-hints.js の retryTrigger）
 export const BOSS_RETRY = {
+  treant: 'treant',
   sand_clock: 'c6_altar_event', geardon: 'c6_gear_event', star_eater: 'c6_bird_event', pendula: 'c6_pendula_event',
   carillon: 'c6_carillon_event', zenmai: 'c6_zenmai_event',
   c7_gate: 'c7_gate_event', c7_temple: 'c7_boss_event', c7_reef: 'c7s_reef_event', c7_light: 'c7s_boss_event',
@@ -120,7 +129,7 @@ export const BOSS_RETRY = {
 };
 
 // ヒントを 言う 人（ない 戦いは ゲスト・いなければ トキネ）
-export const BOSS_HINT_WHO = {};
+export const BOSS_HINT_WHO = { treant: '神父様' };
 
 export const HINT_SPEAKER = 'トキネ';
 

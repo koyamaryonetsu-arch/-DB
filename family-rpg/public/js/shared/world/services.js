@@ -1,4 +1,5 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
+import { clearWake } from './wake.js';
 import { markNewsRead } from '../data/news.js';
 // 第50回 N4: 困っている人を 知らせた・見た 印
 import { markAsks } from '../data/subquest-hints.js';
@@ -21,7 +22,7 @@ import { FAV_MAX, favApply, favCount, favFullText } from '../favorites.js';
 import { setMenuView } from '../menu-view.js';
 import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js';
 import { salonInfo, salonAction } from './salon.js';
-import { breedMonsters, breedPreview, breedFinder } from './breed.js';
+import { breedMonsters, breedPreview, breedFinderLater, stopBreedFinder } from './breed.js';
 import { farewellText } from './farewell.js';
 // 第43回 C: 魔物あずかり所（world/storage.js）
 import { storageInfo, storageAction, depositMonster, storeText } from './storage.js';
@@ -188,6 +189,7 @@ export function serviceAction(world, s, msg) {
     world.send(s, { t: 'svcRes', ok, text, ...extra });
     world.markDirty();
   };
+  if (msg.action !== 'breedFinder') stopBreedFinder(s); // 第135回 F4班: 調べて いる 途中で 店を 出た など（おくれた 返事が ほかの 店の 返事に まざらない）
   switch (msg.kind) {
     case 'casino': case 'medal': return casinoAction(world, s, msg);
     // 第66回: 幻の書（パーティーの みんなの ぶん。world/phantom.js の phantomPeople）。見るだけ なので 記録は かえない
@@ -323,8 +325,9 @@ export function serviceAction(world, s, msg) {
         }
         case 'breedFinder': {
           // 第70回: 作れる 魔物から 選ぶ（みるだけ。world/breed.js の breedFinder）
-          const f = breedFinder(s, { child: msg.child ? String(msg.child) : null, low: !!msg.low, room: !!msg.room });
-          world.send(s, { t: 'svcRes', ok: f.ok, text: f.ok ? '' : f.reason, finder: f });
+          //   第135回 F4班: 数が 多い 時は 少しずつ 計算して、できたら 返事
+          breedFinderLater(world, s, { child: msg.child ? String(msg.child) : null, low: !!msg.low, room: !!msg.room },
+            (f) => world.send(s, { t: 'svcRes', ok: f.ok, text: f.ok ? '' : f.reason, finder: f }));
           return;
         }
         case 'breed':
@@ -375,6 +378,7 @@ export function serviceAction(world, s, msg) {
         else {
           // lv … マップの レイアウトの 版（world.js の posOf・layoutFix。ひろげた ダンジョンの 前の 版の いのりの場所を 見分ける）
           c.spawn = { map: s.map, x: s.x, y: s.y, ...(MAPS[s.map]?.layoutVer ? { lv: MAPS[s.map].layoutVer } : {}) };
+          clearWake(c); // 第135回 F4班: お祈りした 所が 先（world/wake.js）
           reply(true, '神のご加護がありますように。\nここを祈りの場所として記録しました。');
         }
         world.saveNow({ urgent: true });

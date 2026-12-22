@@ -4,6 +4,7 @@
 //   下の 大きな ボタン（うける／やめる など）で えらぶ。キーボード・ゲームパッド（左右・上下・決定・もどる）・タッチで うごく。
 //   見ている だけの 人（spectator）は 少しの 間 はり紙を 見せて とじる
 import { el, ListMenu, esc } from './dom.js';
+import { backIndex } from '../../shared/choice-back.js';
 import { rareNameHtml } from './rarity.js';
 import { ITEMS } from '../../shared/data/items.js';
 
@@ -79,6 +80,8 @@ export function paperPop(sp, p, options, spectator, who) {
     }
     const q = el('div', { class: 'pp-q', text: p.ask || '' });
     const last = options.length - 1;
+    // 第135回 F4班: B は「やめる側」の 行（shared/choice-back.js）
+    const backAt = backIndex(options) >= 0 ? backIndex(options) : last;
     menu = new ListMenu(g.input, {
       items: options.map((o, i) => ({ label: o, value: i, cls: `pp-btn${i === 0 && options.length > 1 ? ' main' : ''}` })),
       cols: options.length > 1 ? 2 : 1,
@@ -88,7 +91,7 @@ export function paperPop(sp, p, options, spectator, who) {
       sound: (s) => g.audio.sfx(s),
       back: null,
       onSelect: (it) => finish(it.value),
-      onCancel: () => { g.audio.sfx('cancel'); finish(last); },
+      onCancel: () => { g.audio.sfx('cancel'); finish(backAt); },
     });
     box.append(el('div', { class: 'pp-foot' }, q, menu.root));
     document.getElementById('ui').append(box);

@@ -12,6 +12,7 @@ import { faceURL } from '../field.js';
 import { boardIconURL } from '../render/boards.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 // 第53回 D: 色ちがいの 仲間の 絵
+import { statBox, skillLine } from './mon-stats.js';
 import { colorMon } from '../../shared/data/variants.js';
 import { RANKS } from '../../shared/data/companions.js';
 import { storageView, storageSortName, nextStorageSort, rankOfSp } from '../../shared/storage-view.js';
@@ -20,6 +21,14 @@ import { storageSortPref, setStorageSortPref } from '../prefs.js';
 const AGAIN = 'ほかにもご用はある？';
 // 一覧の 上と 下の 行（魔物の key と かさならない）
 const SORT_KEY = '#sort', FIND_KEY = '#find', PREV_KEY = '#prev', NEXT_KEY = '#next';
+
+// みぎの まど: カーソルの 魔物の 強さと 技（第135回 F4班。酒場と 同じ 表。前は 数と せつめいの まま で、だれを 選んで いるか くらべられなかった）
+function monBox(e, hint = '') {
+  return el('div', { class: 'ct-item st-mon' },
+    el('div', { class: 'hd' }, el('span', { class: 'gold', text: `${e.name}${e.plus ? ` ＋${e.plus}` : ''}` }), el('span', { class: 'small', text: `${MONSTERS[e.species]?.name || ''} Lv${e.level}` }),
+      hint ? el('span', { class: 'small muted st-page', text: hint }) : null),
+    statBox(e), skillLine(e));
+}
 
 // みぎの まど: 数と せつめい
 function summary(data, hint = '') {
@@ -86,6 +95,7 @@ async function loop(game, ct, info, deposit) {
   let line = deposit ? 'どの魔物をあずける？' : 'どの魔物を引き取る？';
   let at = null; // カーソルを もどす 行（value）
   let sort = storageSortPref(), word = '', page = 0;
+  let keepRow = -1; // ◀▶で ページを 送った 時の カーソルの 行
   while (!ct.closed) {
     const list = deposit ? info.roster : info.stored;
     if (!list.length) {
@@ -121,8 +131,15 @@ async function loop(game, ct, info, deposit) {
     }
     await ct.say(line);
     const start = Math.max(0, rows.findIndex((r) => r.value === at));
-    const hint = (it) => ct.info(summary(info, HINTS[it?.value] || HINTS[deposit ? 'deposit' : 'withdraw']));
-    const it = await ct.pick(rows, { start: rows[start]?.disabled ? null : start, onMove: hint });
+    const byKey = new Map(v.rows.map((e) => [e.key, e]));
+    const pageHint = v.pages > 1 ? `◀▶でページ ${v.page + 1}／${v.pages}` : '';
+    const hint = (it) => ct.info(byKey.has(it?.value) ? monBox(byKey.get(it.value), pageHint) : summary(info, HINTS[it?.value] || HINTS[deposit ? 'deposit' : 'withdraw']));
+    const it = await ct.pick(rows, {
+      start: keepRow >= 0 ? Math.min(keepRow, rows.length - 1) : rows[start]?.disabled ? null : start, onMove: hint,
+      // ◀▶・L/R: カーソルの 高さは そのまま で ページだけ（はしまで 行ったら 反対の はしへ）
+      onPage: v.pages > 1 ? (d, idx) => ({ value: d > 0 ? NEXT_KEY : PREV_KEY, keep: idx }) : null,
+    });
+    keepRow = it?.keep ?? -1;
     if (ct.closed || !it) return info;
     at = it.value;
     if (it.value === SORT_KEY) {

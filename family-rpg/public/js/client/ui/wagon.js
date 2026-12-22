@@ -542,8 +542,8 @@ export function tavernWagonItems(info, entries, fmt) {
   wagonStyles();
   if (!info.wagon) return [];
   const list = [...entries.values()].filter((e) => e.inWagon);
+  if (!list.length) return []; // 第135回 F4班: 0人の 見出しは 出さない（馬車の 人数は 上の 見出しに いつも 出て いる）
   const out = [{ header: true, label: `馬車の仲間（${list.length}/${info.wagon.max}）` }];
-  if (!list.length) out.push({ label: '（まだだれも乗っていない）', value: null, disabled: true });
   for (const e of list) out.push({ face: fmt.face(e), html: `${esc(e.name)}${fmt.plusTag(e)} <span class="muted small">${fmt.who(e)}</span><span class="tag gold">${e.family ? '家族・' : ''}馬車</span>${e.hp <= 0 ? '<span class="tag warn">死んでいる</span>' : ''}`, value: e.key });
   return out;
 }

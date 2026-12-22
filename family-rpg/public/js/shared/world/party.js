@@ -176,7 +176,7 @@ export function npcStartLevel(c, story = false) {
   return story ? Math.max(1, c.level - 1) : TAVERN_JOIN_LEVEL;
 }
 
-function companionInfo(e, activeKeys, partyKeys) {
+export function companionInfo(e, activeKeys, partyKeys) {
   const ch = e.char;
   const st = computeStats(ch);
   const def = e.kind === 'npc' ? NPC_SUPPORTS.find((n) => n.id === e.key) : null;

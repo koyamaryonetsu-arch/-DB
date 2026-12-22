@@ -660,15 +660,24 @@ function mixOrd(pairKey, sp) {
 // 生まれる 子の 候補（a・b は { species, level, plus, lineage }。c … 品を もつ キャラ）
 //   list: しゅぞくID の ならび（いちばん 上が おすすめ）/ items: { sp, kind, rank, item? } / hi: 高いほうの 親の ランク / up: 1つ上の ランクも 入るか
 //   どちらを 1ぴきめに しても 同じ（両方の 親の 系統・組み合わせは どちら向きでも・さいごに ならびなおす）
-export function breedCandidates(a, b, MONSTERS, c = null) {
+//   memo … breedCandMemo()（たくさんの 組を つづけて 見る 時。ランク・系統の 子の 一覧を 覚えて おく。けっかは 同じ。第135回 F4班）
+export const breedCandMemo = () => ({ rank: new Map(), family: new Map() });
+export function breedCandidates(a, b, MONSTERS, c = null, memo = null) {
   const spA = a.species, spB = b.species;
-  const ra = rankIdx(spA, MONSTERS), rb = rankIdx(spB, MONSTERS);
+  const keep = (map, key, make) => {
+    if (!map) return make();
+    let v = map.get(key);
+    if (v === undefined) map.set(key, (v = make()));
+    return v;
+  };
+  const rankOfSp = (sp) => keep(memo?.rank, sp, () => rankIdx(sp, MONSTERS));
+  const ra = rankOfSp(spA), rb = rankOfSp(spB);
   const hi = Math.max(ra, rb);
   const up = rankUpOk(a, b, hi);
   const found = new Map();
   const add = (sp, kind, extra = {}) => {
     if (!MONSTERS[sp] || !MONSTER_FRIENDS[sp] || found.has(sp)) return;
-    found.set(sp, { sp, kind, rank: rankIdx(sp, MONSTERS), ...extra });
+    found.set(sp, { sp, kind, rank: rankOfSp(sp), ...extra });
   };
   for (const r of FOUR_RECIPES) if (fourOk(a, r.all) && fourOk(b, r.all)) add(r.child, 'four');
   for (const r of MATERIAL_RECIPES) if (hasItem(c, r.item) && recipeMatch(r, spA, spB, MONSTERS)) add(r.child, 'material', { item: r.item });
@@ -682,12 +691,12 @@ export function breedCandidates(a, b, MONSTERS, c = null) {
   const ranks = [...(hi > 0 ? [hi - 1] : []), hi, ...(up ? [hi + 1] : [])];
   const raceA = MONSTERS[spA]?.race, raceB = MONSTERS[spB]?.race;
   // 第53回 A: 系統まぜ配合（ちがう 系統の 親 どうし）
-  for (const sp of mixPool(raceA, raceB, MONSTERS)) if (ranks.includes(rankIdx(sp, MONSTERS))) add(sp, 'mix');
+  for (const sp of mixPool(raceA, raceB, MONSTERS)) if (ranks.includes(rankOfSp(sp))) add(sp, 'mix');
   for (const race of new Set([raceA, raceB])) {
     if (!race) continue;
-    for (const sp of familyPool(race, MONSTERS)) if (ranks.includes(rankIdx(sp, MONSTERS))) add(sp, 'family');
+    for (const sp of keep(memo?.family, race, () => familyPool(race, MONSTERS))) if (ranks.includes(rankOfSp(sp))) add(sp, 'family');
   }
-  for (const sp of [spA, spB]) if (rankIdx(sp, MONSTERS) === hi) add(sp, 'parent');
+  for (const sp of [spA, spB]) if (rankOfSp(sp) === hi) add(sp, 'parent');
   // 第53回 B: 同じ しゅるい・同じ ランクの 中では、図鑑で まだ 見ていない → 見た → 仲間に した の じゅん。その 次に まぜの 子
   //   まぜの 子 どうしは 親の 組み合わせで きまる じゅん（mixOrd。同じ 親なら いつも 同じ・親が かわると おすすめも かわる）
   const know = bestiaryKnow(c);

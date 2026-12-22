@@ -122,6 +122,8 @@ export function repairChar(c, id) {
   // 第51回 F: 幻の職業の 記録（ある 人だけ。引っこしの みじかい 形も もどす。world/phantom.js）
   repairFeats(c);
   if (!c.species && !Object.keys(c.visited).length) c.visited.village = true;
+  // 第135回 F4班: 全滅で 目を 覚ます 町（ない ことも ある。新しい 項目なので 版は 上げない。world/wake.js）
+  if (c.wake !== undefined && (typeof c.wake !== 'string' || c.wake.length > 24)) delete c.wake;
   const st = stashOf(c);
 
   // ふくろ（おなじ 品物は まとめる。知らない 品物は しまう）

@@ -15,7 +15,7 @@ export const JOB_ABILITIES = {
   js_asobu: {
     name: '遊ぶ', kana: 'あそぶ', kind: 'skill', job: 'jester', mp: 0, target: 'self',
     effect: { type: 'random', options: ['js_p_otedama', 'js_p_hirune', 'js_p_shiritori', 'js_p_dance', 'js_p_ishikeri', 'js_p_hirameki'] },
-    desc: '思一気り遊ぶ。何が起こるかはお楽しみ。たまにすごいことが起きる。', cast: '{a}は遊び始めた！', anim: 'dance',
+    desc: '思い切り遊ぶ。何が起こるかはお楽しみ。たまにすごいことが起きる。', cast: '{a}は遊び始めた！', anim: 'dance',
   },
   js_gag: {
     name: 'ギャグ', kana: 'ぎゃぐ', kind: 'skill', job: 'jester', mp: 3, target: 'group',

@@ -2,6 +2,7 @@
 import { el } from './dom.js';
 import { paintRare } from './rarity.js';
 import { ListMenu, askText } from './dom.js';
+import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { npcSprite } from '../field.js';
@@ -365,7 +366,19 @@ export class ScriptPlayer {
         sound: (s) => g.audio.sfx(s),
         back: null,
         onSelect: (it) => finish(it.value),
-        onCancel: () => finish(options.length - 1),
+        // 第135回 F4班: B は「やめる側」の 行だけ（なければ 決まらない。shared/choice-back.js）
+        onCancel: () => {
+          const b = backAction(question, options);
+          if (b.pick >= 0) { finish(b.pick); return; }
+          if (b.move >= 0 && menu.idx !== b.move) {
+            menu.idx = b.move;
+            menu.updateSel();
+            showInfo(b.move);
+            return;
+          }
+          // どれかを えらぶ 所: 問いの 上に 小さく 知らせる
+          if (!box.querySelector('.choice-must')) box.prepend(el('div', { class: 'choice-must', text: '一つ選んで、決定してね' }));
+        },
         onMove: (it, i) => showInfo(it?.value ?? i),
       });
       box.append(menu.root);

@@ -1037,7 +1037,7 @@ export const NEWS = [
     id: 'r51-weather',
     date: '2026-10-29',
     title: '天気の職業',
-    text: '新しい基本職「気象予報士」ができました。お天気キャスター、天候を操る者へと進めます。天候を操る者の技を使うと、戦いの天気が代わり、使った側の得意な属性が強くなります。',
+    text: '新しい基本職「気象予報士」ができました。お天気キャスター、天候を操る者へと進めます。天候を操る者の技を使うと、戦いの天気が変わり、使った側の得意な属性が強くなります。',
   },
   {
     id: 'r51-heal',
@@ -1338,8 +1338,18 @@ export const NEWS = [
 const IDS = new Set(NEWS.map((n) => n.id));
 
 // 読んだ お知らせ（キャラに 記録。ない ときは 空）
+//   第135回 F4班: 新しく 作った キャラは、その 時までの お知らせ（NEWS の 先頭 ＝ char.newsFrom から 下）を 読んだ ことに する
+//   （はじめて 遊ぶ 子に、知らない 昔の 知らせの ● が 出て いた）
 export function newsReadOf(char) {
-  return new Set(Array.isArray(char?.newsRead) ? char.newsRead.filter((id) => IDS.has(id)) : []);
+  return new Set([...(Array.isArray(char?.newsRead) ? char.newsRead.filter((id) => IDS.has(id)) : []), ...oldNews(char)]);
+}
+function oldNews(char) {
+  const i = char?.newsFrom ? NEWS.findIndex((n) => n.id === char.newsFrom) : -1;
+  return i < 0 ? [] : NEWS.slice(i).map((n) => n.id);
+}
+// 新しい キャラ（world.js の createCharacter から）
+export function startNews(char) {
+  if (char && NEWS.length) char.newsFrom = NEWS[0].id;
 }
 
 // まだ 読んでいない お知らせ
@@ -1358,8 +1368,9 @@ export function markNewsRead(char, ids) {
   const read = newsReadOf(char);
   const before = read.size;
   for (const id of Array.isArray(ids) ? ids : [ids]) if (IDS.has(id)) read.add(id);
-  if (read.size === before && Array.isArray(char.newsRead) && char.newsRead.length === before) return false;
-  char.newsRead = NEWS.map((n) => n.id).filter((id) => read.has(id));
+  const old = new Set(oldNews(char)); // newsFrom で わかる 物は 書かない（セーブを 長く しない）
+  if (read.size === before && Array.isArray(char.newsRead) && char.newsRead.length === before - old.size) return false;
+  char.newsRead = NEWS.map((n) => n.id).filter((id) => read.has(id) && !old.has(id));
   return true;
 }
 

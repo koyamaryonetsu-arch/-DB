@@ -156,7 +156,7 @@ export const DQM_ABILITIES = {
         { type: 'magic', element: 'fire', base: [140, 170], thr: 80, breath: true },
       ],
     },
-    desc: 'おじいちゃんゆずりの力で、大きな竜の姿に代わり、ものすごい炎をはく。敵全体に炎の大ダメージ。自分の攻撃力と守備力も上がる。', cast: '{a}の体が光に包まれ…大きな竜の姿になった！', anim: 'dq_dragon_lord',
+    desc: 'おじいちゃんゆずりの力で、大きな竜の姿に変わり、ものすごい炎をはく。敵全体に炎の大ダメージ。自分の攻撃力と守備力も上がる。', cast: '{a}の体が光に包まれ…大きな竜の姿になった！', anim: 'dq_dragon_lord',
   },
 };
 

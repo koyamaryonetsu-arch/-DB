@@ -20,7 +20,7 @@ import { VARIANT_KINDS, colorKinds } from '../data/variants.js';
 import { COLOR_STONE } from '../data/breed-mix.js';
 // 第70回: 作れる 魔物から 選ぶ（shared/breed-finder.js）
 import { MATERIAL_RECIPES } from '../data/companions.js';
-import { breedParents, breedMatrix, kidList, kidSummary, kidPairs } from '../breed-finder.js';
+import { breedParents, breedMatrix, breedMatrixJob, kidList, kidSummary, kidPairs } from '../breed-finder.js';
 
 // おやから うけつげる わざ（第43回 B: 親ごとに 4つずつ・あわせて 8つ。docs/plan-monsters.md の 2-4）
 //   { a: [親A の 技], b: [親B の 技] }。両方の 親が 知っている 技は a に だけ 入れる（1つと 数える。b の あいた ぶんは ほかの 技から えらべる）
@@ -177,15 +177,42 @@ function finderSig(c, parents, room) {
   const ps = parents.map((p) => [p.key, p.species, p.level, p.plus || 0, p.bonus || null, p.seeds || null, p.lineage?.p || null, p.where]);
   return JSON.stringify([room ? 1 : 0, mats, ps]);
 }
-export function breedFinder(s, { child = null, low = false, room = false } = {}) {
+export function breedFinder(s, opts = {}) {
+  const q = finderAsk(s, opts.room);
+  if (q.memo?.sig !== q.sig || !q.memo.m) q.memo = s.breedFinderMemo = { sig: q.sig, m: breedMatrix(q.parents, MONSTERS, q.c, { room: !!opts.room }) };
+  return finderAnswer(q, opts);
+}
+// 第135回 F4班: 少しずつ 計算する 版（酒場の 画面から。200ぴき 預けて いても、その 間 家族の サーバーが 止まらない）
+//   done(answer) … できたら よぶ（少ない 時は その 場で）。待って いる 間に 別の ことを はじめた・いなく なった 時は よばない
+export function breedFinderLater(world, s, opts, done) {
+  const q = finderAsk(s, opts.room);
+  let memo = q.memo;
+  if (memo?.sig !== q.sig || !memo.m) {
+    memo = { sig: q.sig, m: null };
+    s.breedFinderMemo = memo;
+    const r = breedMatrixJob(q.parents, MONSTERS, q.c, { room: !!opts.room, live: () => s.breedFinderMemo === memo && world.sessions.has(s.id) });
+    memo.m = r.m;
+    if (r.job) {
+      r.job.then((m) => {
+        if (!m || s.breedFinderMemo !== memo || !world.sessions.has(s.id)) return;
+        memo.m = m;
+        done(finderAnswer({ ...q, memo }, opts));
+      });
+      return;
+    }
+  }
+  done(finderAnswer({ ...q, memo }, opts));
+}
+// 計算の 途中で 酒場の ほかの ことを はじめた（もどる など）: 途中の 計算を やめる（services.js の serviceAction から）
+export function stopBreedFinder(s) {
+  if (s.breedFinderMemo && !s.breedFinderMemo.m) s.breedFinderMemo = null;
+}
+function finderAsk(s, room) {
   const c = ensureCompanions(s.char);
   const parents = breedParents(c);
-  const sig = finderSig(c, parents, room);
-  let memo = s.breedFinderMemo;
-  if (!memo || memo.sig !== sig) {
-    memo = { sig, m: breedMatrix(parents, MONSTERS, c, { room }) };
-    s.breedFinderMemo = memo;
-  }
+  return { c, parents, sig: finderSig(c, parents, room), memo: s.breedFinderMemo || null };
+}
+function finderAnswer({ c, parents, memo }, { child = null, low = false }) {
   const { m } = memo;
   // 図鑑は 配合の あとで かわるので、ここで 見なおす
   const know = bestiaryKnow(c);

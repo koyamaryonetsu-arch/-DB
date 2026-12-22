@@ -56,7 +56,7 @@ test('負けるたびに 次の ヒント（3回より あとは 3つ目）', ()
   assert.equal(bossHintAt('c8_bowser', 2), h[1]);
   assert.equal(bossHintAt('c8_bowser', 3), h[2]);
   assert.equal(bossHintAt('c8_bowser', 7), h[2]);
-  assert.equal(bossHintAt('treant', 1), '');
+  assert.equal(bossHintAt('goldoon', 1), '');
 });
 
 test('ボス以外・負けても よい 戦い・闘技場・ヒントの ない ボスには 出さない', () => {
@@ -64,7 +64,7 @@ test('ボス以外・負けても よい 戦い・闘技場・ヒントの な�
   assert.ok(!hintBattle({ boss: false, fixed: 'c8_bowser' }));
   assert.ok(!hintBattle({ boss: true, fixed: 'c8_bowser', loseOk: true }));
   assert.ok(!hintBattle({ boss: true }));
-  for (const id of ['ar1_3', 'rion_spar1', 'toki_phantom', 'treant', 'solitus', 'job_trial_1']) {
+  for (const id of ['ar1_3', 'rion_spar1', 'toki_phantom', 'goldoon', 'solitus', 'job_trial_1']) {
     const e = FIXED_ENCOUNTERS[id];
     assert.ok(!hintBattle({ boss: e.boss, fixed: id, loseOk: e.loseOk, solo: e.solo }), id);
   }
@@ -104,7 +104,7 @@ test('もう一度いどむ 行き先: ボスの 台本が 始まる マスの �
     if (npc) assert.ok((npc.y < tr.y) === (ty >= tr.y + tr.h), `${id}: ボスと 反対側`);
   }
   // 行き先が 分からない 戦いは null（「あとにする」だけ）
-  assert.equal(retrySpot('treant', 'overworld'), null);
+  assert.equal(retrySpot('goldoon', 'overworld'), null);
 });
 
 test('ほかの 表を まぜられる（第4幕は B班の data/boss-hints-c8r.js から。ない 時は そのまま）', () => {
@@ -137,7 +137,7 @@ test('冒険のしおり: 物語の だんに 今までに 出た ヒント（�
   assert.deepEqual(st.bossHints, [{ id: 'c8_bowser', n: 2, hints: BOSS_HINTS.c8_bowser.slice(0, 2) }]);
   assert.deepEqual(bossHintsSeen({ bossLoss: { c8_bowser: 9 } })[0].hints, BOSS_HINTS.c8_bowser);
   assert.deepEqual(shioriOf({ flags: {} }).story.bossHints, []);
-  assert.deepEqual(bossHintsSeen({ bossLoss: { treant: 2 } }), []);
+  assert.deepEqual(bossHintsSeen({ bossLoss: { goldoon: 2 } }), []);
 });
 
 test('文字の決まり（使える 漢字・空白）と gameFiles', () => {

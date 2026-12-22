@@ -149,7 +149,7 @@ export function familySubQuests(c, f, has) {
     if (!f(FQ.shopPlan)) {
       if (n < 3) q('shop', { who: 'fq_shop_owner', find: `fq_shop_v${firstMissing(f, SHOP_VOICES) + 1}`, ready: false, text: `町の人の声 ${n}/4`, hint: 'ユノハの町の人や旅人に、お土産屋のことを聞いてみよう。' });
       else q('shop', { who: 'fq_shop_owner', ready: true, text: 'ユキエに、大事な3つを伝えよう', hint: `町の人の声を思い出して、お店を立て直す「本当に大事な3つ」を選ぼう。まちがえても、やり直せる。（${Q.shop.job}の人がパーティーにいると、計画を立てられる）` });
-    } else q('shop', { who: 'fq_shop_owner', ready: true, text: '夜に、お土産屋を尋ねよう', hint: 'お土産屋のユキエは、夜までに準備すると言っていた。宿屋で「夜まで休む」と、すぐ夜になる。' });
+    } else q('shop', { who: 'fq_shop_owner', ready: true, text: '夜に、お土産屋を訪ねよう', hint: 'お土産屋のユキエは、夜までに準備すると言っていた。宿屋で「夜まで休む」と、すぐ夜になる。' });
   }
   // 3. 料理大会
   if (f(FQ.cookStart) && !f(FQ.cookDone)) {

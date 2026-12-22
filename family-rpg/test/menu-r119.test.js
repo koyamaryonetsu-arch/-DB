@@ -151,11 +151,9 @@ test('行き先: どの 項目も 右に 見本が 出て、選ぶと 前と 同
     fm.preview(v);
     assert.ok(fm.main.children.length > 0, `${label}: 右の 見本`);
   }
-  // 強さは 右の 見本だけ（仲間が いない 時。前と 同じ）
-  fm.select('status');
-  assert.ok(fm.menu.active);
+  // 第135回 F4班: 強さと クエストは、仲間が いない 時も 大きい まどに 入る（前は 右の 見本だけで、スマホでは 3行半しか 見えなかった）
   // 画面に 入って、B で もどる 項目（仲間が いないので 呪文・技・装備は すぐ その 人の 画面）
-  for (const v of ['items', 'skills', 'equip', 'party', 'tactics', 'vehicle', 'zukan', 'phantom', 'news', 'fboard', 'settings']) {
+  for (const v of ['items', 'skills', 'equip', 'status', 'quest', 'party', 'tactics', 'vehicle', 'zukan', 'phantom', 'news', 'fboard', 'settings']) {
     const i = fm.menu.items.findIndex((x) => x.value === v);
     fm.menu.idx = i;
     fm.preview(v);

@@ -22,7 +22,7 @@ import { abilityFor, dualForView } from '../../shared/ability-label.js';
 import { jobLabel } from '../../shared/job-label.js';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
 import { nowBonusBox } from './job-bonus-view.js';
-import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, turnSeconds, waitOn } from '../../shared/battle.js';
+import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, waitOn } from '../../shared/battle.js';
 import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js';
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js';
 import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js';
@@ -161,6 +161,9 @@ export const MAIN = [
   { label: '終わる', value: 'quit' },
 ];
 
+// 名前が 長くて 1行に 入らない 時の 切れ目（何文字めの あとか。fitMain）
+const MAIN_BREAK = { 家族ミッション: 2, 冒険のしおり: 3 };
+
 // 第35回: 道具の 分類の タブ（メニューの 道具）
 // 第117回: 魔物の卵（卵を 持って いる 時だけ）
 const ITEM_TABS = [['use', '消耗品'], ['equip', '装備品'], ['key', '大事な物'], ['mat', '素材'], ['tmap', '宝の地図'], ['egg', '魔物の卵']];
@@ -247,14 +250,36 @@ export class FieldMenu {
       sound: this.sfx,
       back: null,
       onMove: (it) => this.preview(it.value),
+      className: 'mainfit', // 第135回 F4班: 名前は 1行で（fitMain）
       onSelect: (it) => this.select(it.value),
       onCancel: () => this.close(),
       // 第106回: 右スティックの 上下で 右の 見本を スクロール
       preview: () => this.main,
     });
     this.side.append(this.menu.root);
+    this.fitMain();
     this.menu.focus();
     prefetchMissions(this); // 第78回 3-10: 家族ミッション（見本・冒険のしおりの 行）
+  }
+
+  // 第135回 F4班: コマンドの 名前が 2行に 折れる 時（スマホの「家族ミッショ／ン」）は、その 名前だけ 文字を 少し 小さく して 1行に
+  //   （●も いっしょに。並び・名前は そのまま。CSS は ui/r135-f4-css.js の .mainfit）。
+  //   大きい 文字で 8割より 小さく なる 時は、大きさは そのままで、ことばの 切れ目で 2行に（MAIN_BREAK）
+  fitMain() {
+    for (const lab of this.menu?.root.querySelectorAll('.item > .l') || []) {
+      if (!lab.clientWidth) continue;
+      let k = 1;
+      while (lab.scrollWidth > lab.clientWidth && k > 0.8) {
+        k -= 0.05;
+        lab.style.fontSize = `${k.toFixed(2)}em`;
+      }
+      const at = MAIN_BREAK[lab.textContent];
+      if (lab.scrollWidth <= lab.clientWidth || !at) continue;
+      const t = lab.textContent;
+      lab.style.fontSize = '';
+      lab.classList.add('two');
+      lab.replaceChildren(t.slice(0, at), el('br'), t.slice(at));
+    }
   }
 
   // コマンドを えらんで 中の 画面に 入った（true）／コマンドの 一覧に もどった（false）
@@ -511,6 +536,8 @@ export class FieldMenu {
     this.view = null;
     if (['skills', 'equip'].includes(v) && this.myMates().length) return this.openView(() => this.whoView(v));
     if (v === 'status' && (this.myMates().length || this.hasOthers())) return this.openView(() => this.whoView(v));
+    // 第135回 F4班: ひとりの 時も、仲間が いる 時と 同じ 大きさで 開く（前は 下の 小さい 見本の まま で、3行半しか 見えなかった）
+    if (v === 'status') return this.openView(() => this.statusView('self', true));
     switch (v) {
       case 'items': return this.focusSub(this.itemsList(true));
       case 'skills': return this.focusSub(this.skillsView(true));
@@ -550,6 +577,8 @@ export class FieldMenu {
         if (availableSubQuests(g.me).length) this.openView(() => qvView(this, () => this.pushView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }))) || askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }));
         // より道 2.0: 受けている クエストを やめる（ui/quests-v2.js。困っている人が いる 時は その 下から 見られる）
         else if (qvHasList(g.me)) this.openView(() => qvView(this) || el('div', { class: 'muted', text: '今は、寄り道のクエストはない。' }));
+        // 第135回 F4班: 寄り道が まだ ない 時も、目標や たのまれごとを 大きい まどで 読める
+        else this.openView(() => this.readOnly(this.questView()));
         return undefined;
       case 'quit':
         this.menu.blur();
@@ -1945,6 +1974,14 @@ export class FieldMenu {
   }
 
   // ───── つよさ ─────
+  // 読む だけの 画面（「もどる」と、上下で スクロール）
+  readOnly(box) {
+    this.mkSub({ items: [{ label: 'もどる', value: 'back' }], list: false, onSelect: () => this.back() });
+    padScroll(this.sub, { ys: () => scrollerOf(box) || this.main });
+    box.append(this.sub.root);
+    return box;
+  }
+
   statusView(who = 'self', active = false) {
     const c = this.charOf(who) || this.game.me;
     const st = computeStats(c);
@@ -1989,17 +2026,12 @@ export class FieldMenu {
       const sd = sdRecordOf(c);
       if (sd.best > 0) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: 'ひみつのダンジョン' }), el('span', { class: 'gold', text: `最高は地下${sd.best}階` })));
     }
-    // 素早さの 差は すこしだけ（shared/battle.js の ATB）。戦いの 速さの 設定も かける
-    const bspeed = normBattleSettings(this.game.me?.battleSettings || {}).speed;
-    const speedNote = el('div', { class: 'detail', text: `素早さ ${st.agi}…戦いで約${turnSeconds(st.agi, bspeed).toFixed(1)}秒ごとに順番が来る\n素早さの差は少しだけ（3倍ちがっても約1.2倍）。ピオリムなどは約1.25倍` });
+    // 素早さの 差は すこしだけ（shared/battle.js の ATB）。第135回 F4班:「約◯秒ごとに順番が来る」は、技の 動きや 待ち時間で
+    //   本当の 戦いと 大きく ちがうので 書かない
+    const speedNote = el('div', { class: 'detail', text: `素早さが高いほど、戦いで早く順番が来る\n素早さの差は少しだけ（3倍ちがっても約1.2倍）。ピオリムなどは約1.25倍` });
     box.append(speedNote);
-    if (active) {
-      this.mkSub({ items: [{ label: 'もどる', value: 'back' }], list: false, onSelect: () => this.back() });
-      // 第50回 C: コントローラーの 上下で 画面を スクロール
-      padScroll(this.sub, { ys: () => scrollerOf(box) || this.main });
-      box.append(this.sub.root);
-    }
-    return box;
+    // 第50回 C: コントローラーの 上下で 画面を スクロール
+    return active ? this.readOnly(box) : box;
   }
 
   // ───── つよさ（全員を 一覧で くらべる） ─────
@@ -2873,6 +2905,15 @@ const QUEST_COLORS = { main: '#ff5fd2', sub: '#5fd8ff', subReady: '#7dff8a', ask
 export function currentObjective(game) {
   return game.visitingLeader?.() ? game.party?.objective : game.me?.objective;
 }
+// 小さい 地図（84×84 の 絵）の 左下で、時計に かくれる 大きさ（スマホで 16・パソコンで 20 ほど）と、矢じるしの 半分
+const CLOCK_COVER = 20, ARROW_HALF = 6;
+const underClock = (px, py, canvas, size) => px < size && py > canvas.height - size;
+// 矢じるしが 時計に かくれる 時は、ふちに そって 時計の 外まで ずらす（向きは そのまま）
+export function clearOfClock(px, py, canvas) {
+  const size = CLOCK_COVER + ARROW_HALF;
+  if (!underClock(px, py, canvas, size)) return [px, py];
+  return px <= canvas.height - py ? [px, canvas.height - size] : [size, py];
+}
 function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full) {
   // ゲームの 難しさで 出さない しるしは かかない
   const marks = visibleMarks(game.me, questMarks(game.me, game.field.mapId, currentObjective(game)));
@@ -2884,7 +2925,8 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full) {
     const col = QUEST_COLORS[m.kind];
     let px = (m.x + 0.5 - x0) * pxPer, py = (m.y + 0.5 - y0) * pxPer;
     const r = full ? Math.max(5, pxPer * 1.6) : 4;
-    const out = px < r || py < r || px > canvas.width - r || py > canvas.height - r;
+    // 第135回 F4班: 小さい 地図の 左下は 昼・夜の 時計（.hud-clock）の 下なので、そこの しるしも 矢じるしに する
+    const out = px < r || py < r || px > canvas.width - r || py > canvas.height - r || (!full && underClock(px, py, canvas, CLOCK_COVER));
     // 第108回: 大きな 地図では、はしの 出入り口（地図の いちばん はしの マス）の しるしも 絵の 中に 入れて かく（前は かかなかった）
     if (out && full && px >= -pxPer && py >= -pxPer && px <= canvas.width + pxPer && py <= canvas.height + pxPer) {
       px = Math.max(r + 1, Math.min(canvas.width - r - 1, px));
@@ -2895,8 +2937,7 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full) {
       const cx = canvas.width / 2, cy = canvas.height / 2;
       const ang = Math.atan2(py - cy, px - cx);
       const k = Math.min((cx - 5) / Math.max(1e-6, Math.abs(Math.cos(ang))), (cy - 5) / Math.max(1e-6, Math.abs(Math.sin(ang))));
-      px = cx + Math.cos(ang) * k;
-      py = cy + Math.sin(ang) * k;
+      [px, py] = clearOfClock(cx + Math.cos(ang) * k, cy + Math.sin(ang) * k, canvas);
       ctx.save();
       ctx.translate(px, py);
       ctx.rotate(ang);

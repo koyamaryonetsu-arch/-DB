@@ -248,7 +248,8 @@ function stepOf(c, from, to, has) {
 // 2行の 目標（すきな じゅんの 赤と 緑 など）: 行ごとに 行き先が ある 時は、行ごとに しるしを 出す（label … 「緑の行き先」など）
 //   前は 上の 行の 行き先の マップへの 矢印 だけで、下の 行（緑）を すすめて いる 人には 炎の山への 矢印が 出て いた
 export function objectiveLines(objective) {
-  const text = objective || '';
+  // 第135回 F4班: 「尋ねよう」を「訪ねよう」に 直した（前の セーブの 目標の 文でも 行き先が 出る ように）
+  const text = (objective || '').replace(/を尋ねよう$/, 'を訪ねよう');
   const lines = text.split('\n');
   if (lines.length < 2 || !lines.every((l) => OBJECTIVE_TARGETS[l])) return [{ specs: OBJECTIVE_TARGETS[text], label: '次の行き先' }];
   return lines.map((l) => {

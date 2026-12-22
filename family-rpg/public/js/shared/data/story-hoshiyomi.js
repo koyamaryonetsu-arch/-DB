@@ -27,7 +27,7 @@ export const HOSHIYOMI_STEPS = [K6.village, K6.kanata, K6.grandma, K6.memory, K6
 // ───── 目標 ─────
 // c5_shard の あとの 目標（KUMOI_OBJ.shard）は story-kumoi.js（前の 文は story-ch5.js の OLD_C5_OBJ.shard）
 export const HOSHIYOMI_OBJ = {
-  village: '里の奥の大きな家にいる、星読みのじいさまカナタを尋ねよう',
+  village: '里の奥の大きな家にいる、星読みのじいさまカナタを訪ねよう',
   kanata: 'カナタの家の外へ出てみよう（大きな羽の音が聞こえる…）',
   grandma: 'カナタの家の「星読みの水晶」に手をかざして、ノクトの思い出の中へ入ろう',
   // memory・m2〜m6 は その 階に 来た しるし（c5_memory・c5_mf2〜c5_mf6）の あとの 目標

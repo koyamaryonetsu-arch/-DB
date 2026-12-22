@@ -1,4 +1,5 @@
 // だいほん（イベント）を すすめる しくみ
+import { clearWake } from './wake.js';
 import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js';
 import { ITEMS } from '../data/items.js';
 import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js';
@@ -496,6 +497,7 @@ export class ScriptRun {
         case 'spawn': {
           const [map, x, y] = a;
           this.owner.char.spawn = { map, x, y, ...(MAPS[map]?.layoutVer ? { lv: MAPS[map].layoutVer } : {}) };
+          clearWake(this.owner.char);
           break;
         }
         case 'curse': {
