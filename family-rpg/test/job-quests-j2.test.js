@@ -11,7 +11,7 @@ import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { JOB_QUESTS, JQ_BY_LINE, jqf, jqStage } from '../public/js/shared/data/job-quests.js';
 import {
-  POL_FORKS, KID_RIDDLES, COOK_PARTS, cookCheck, BALL_PITCHES, RAIL_JUNCTIONS, IDOL_ROUNDS,
+  POL_FORKS, KID_RIDDLES, COOK_PARTS, cookCheck, BALL_KINDS, BALL_SWINGS, ballOrder, RAIL_JUNCTIONS, IDOL_ROUNDS,
 } from '../public/js/shared/data/job-quests2-scripts.js';
 import { POL_TRAIL, KID_FOUND } from '../public/js/shared/maps/job-quests2.js';
 import { JQ_ENTRIES } from '../public/js/shared/maps/job-quests.js';
@@ -24,7 +24,7 @@ import { itemCount } from '../public/js/shared/stats.js';
 import { medalsFound } from '../public/js/shared/data/casino.js';
 import { enemyFromSpecies } from '../public/js/shared/battle.js';
 import { jqBatch } from '../tools/sim-job-quests.mjs';
-import { setup as setup0, talkTo, said, npcAnywhere, play } from './fq-helpers.js';
+import { setup as setup0, talkTo, talkPick, said, npcAnywhere, play } from './fq-helpers.js';
 
 const J2 = ['pol', 'kid', 'cook', 'ball', 'rail', 'idol'];
 const J1 = ['war', 'mag', 'pri', 'mon', 'per', 'biz'];
@@ -194,9 +194,16 @@ test('プロ野球選手「かれ川の村の、川原の野球」: ノート・
   await enterRoom(bot, 'jq_ball_pipe');
   await talkTo(bot, 'jq_ball_watch');
   assert.equal(jqStage(F(c), q), 2);
-  msgs = await talkTo(bot, 'jq_ball_plate', [BALL_PITCHES[0].answer, BALL_PITCHES[1].answer === 0 ? 2 : 0]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /さんしん/) && said(msgs, /初めから/), '三振すると やり直し');
-  msgs = await talkTo(bot, 'jq_ball_plate', BALL_PITCHES.map((p) => p.answer));
+  // 球の じゅんは 打席の たびに かわる。しっぽの 球は 3球目から・1球目で いきなり 終わらない
+  const orders = new Set(Array.from({ length: 60 }, () => ballOrder().slice(0, 5).join()));
+  assert.ok(orders.size >= 4 && [...orders].every((o) => !o.split(',').slice(0, 2).includes('tail') && o.includes('tail')), '毎回 同じ じゅんばんに しない');
+  const swing = (ok) => (labels, ask, texts) => {
+    const kind = Object.values(BALL_KINDS).find((k) => texts.at(-1).includes(k.look));
+    return ok ? kind.answer : (kind.answer + 1) % BALL_SWINGS.length;
+  };
+  msgs = await talkPick(bot, 'jq_ball_plate', swing(false));
+  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /ワン/) && said(msgs, /ツー/) && said(msgs, /さんしん/) && said(msgs, /打席に立てる/), '3つ まちがえて さんしん');
+  msgs = await talkPick(bot, 'jq_ball_plate', swing(true));
   assert.ok(said(msgs, /サヨナラ勝ち/) && battled(msgs) && c.flags[jqf(q, 'boss')]);
   await finish(bot, c, q);
   assert.ok(shown(c, 'jq_ball_kid1') && !shown(c, 'jq_ball_plate'));
@@ -233,8 +240,9 @@ test('アイドル「ランプールの、光の歌」: 大ランプ（楽譜）
   assert.equal(jqStage(F(c), q), 2);
   // 合図を 見せてから 選ぶ（選たくしの 前に 色の 合図）
   msgs = await talkTo(bot, 'jq_idol_stage', [...IDOL_ROUNDS[0], (IDOL_ROUNDS[1][0] + 1) % 4]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /音が外れた/) && said(msgs, /やり直し/), '外れると 最初から');
-  assert.ok(said(msgs, /ピカッ！赤/));
+  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /音が外れた/) && said(msgs, /やり直せる/), '外れると 最初から');
+  assert.ok(msgs.some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'actor' && st[2].sprite === 'mon:jq_light_r')), 'ランプは 画面で 光る（文では 言わない）');
+  assert.ok(!said(msgs, /赤！/));
   msgs = await talkTo(bot, 'jq_idol_stage', IDOL_ROUNDS.flat());
   assert.ok(battled(msgs) && c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')]);
   await finish(bot, c, q);

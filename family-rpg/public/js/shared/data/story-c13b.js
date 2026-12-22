@@ -413,16 +413,17 @@ const markTalk = (k) => ['call', async (run) => {
 }];
 
 // ───── 目標の 行き先（quest-targets.js）─────
-const at = (map, p) => ({ map, x: p.x, y: p.y });
+const at = (map, p, unless) => ({ map, x: p.x, y: p.y, ...(unless ? { unless } : {}) });
 const P = TOWN_POS13B, CP = CASTLE_POS13B, F = FIELD_POS13B, V = VILLAGE_POS13B;
 // 国の 目標「四つの王国をめぐろう（残り：…明かりの国…）」の 行き先（data/story-c13.js が まぜる）
 export const CH13B_GO_TARGETS = [at(C13B_CAPITAL, CAPITAL_NORTH13B[0]), at(C13B_MAP.field, F.town[0]), at(TOWN, { x: P.scene.x + 1, y: P.scene.y + 2 })];
+// unless … もう すんだ 所（火を つけた 燭台など）には しるしを 出さない（第135回 F3。森の門・さくは、この 目標の 時には もう 開いて いるので 行き先に 入れない）
 export const CH13B_OBJECTIVE_TARGETS = {
   [C13B_OBJ.start]: [at(TOWN, { x: P.queenScene.x + 2, y: P.queenScene.y })],
   [C13B_OBJ.queen]: [at(C13B_MAP.field, F.village[0]), at(C13B_MAP.village, { x: V.scene.x + 1, y: V.arrive.y })],
-  [C13B_OBJ.village]: [at(C13B_MAP.field, F.forestGate[0]), at(C13B_MAP.field, F.castle[0]), at(C13B_MAP.castle1, CP[0].candle), at(C13B_MAP.castle1, CP[0].up[0]),
+  [C13B_OBJ.village]: [at(C13B_MAP.field, F.castle[0]), at(C13B_MAP.castle1, CP[0].candle, C13B_MARK.candle1), at(C13B_MAP.castle1, CP[0].up[0]),
     at(C13B_MAP.castle2, { x: CP[1].scene.x, y: CP[1].scene.y + 5 })],
-  [C13B_OBJ.franken]: [at(C13B_MAP.castle2, CP[1].up[0]), at(C13B_MAP.castle3, CP[2].candle), at(C13B_MAP.castle3, CP[2].up[0]), at(C13B_MAP.castle4, CP[3].candle),
+  [C13B_OBJ.franken]: [at(C13B_MAP.castle2, CP[1].up[0]), at(C13B_MAP.castle3, CP[2].candle, C13B_MARK.candle3), at(C13B_MAP.castle3, CP[2].up[0]), at(C13B_MAP.castle4, CP[3].candle, C13B_MARK.candle4),
     at(C13B_MAP.castle4, CP[3].up[0]), at(C13B_MAP.tower, { x: TOWER_POS13B.scene.x + 6, y: TOWER_POS13B.scene.y })],
   [C13B_OBJ.dracul]: [at(TOWN, { x: P.queenScene.x + 2, y: P.queenScene.y })],
 };

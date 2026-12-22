@@ -713,7 +713,7 @@ test('絵と 音: 迷宮と 里の タイル（2D は 16×16 を ぬる・2.5D�
   assert.ok(fl(6).reduce((a, b) => a + b) < fl(3).reduce((a, b) => a + b), '今は くらい');
   assert.equal(new Set([1, 2, 3, 4, 5, 6].map((n) => fl(n).join())).size, 6, '6つの 年で ちがう 色');
   // 人の 絵
-  for (const n of [...MAPS.hoshiyomi.npcs, ...MAPS[memoryMapId(6)].npcs]) assert.ok(npcOpts(n.sprite), n.id);
+  for (const n of [...MAPS.hoshiyomi.npcs, ...MAPS[memoryMapId(6)].npcs]) assert.ok(n.sprite.startsWith('mon:jq_') || npcOpts(n.sprite), n.id); // mon:jq_ … 職業クエストの 物（test/job-quests-play.test.js で 絵を しらべる）
   for (const kind of ['kanata', 'nocto', 'nocto_shade']) assert.ok(npcOpts(kind), kind);
   assert.notEqual(paintHuman('down', 0, npcOpts('nocto')).px.join(), paintHuman('down', 0, npcOpts('hood_kid')).px.join(), 'フードを はずした ノクト');
   assert.notEqual(paintHuman('down', 0, npcOpts('nocto_shade')).px.join(), paintHuman('down', 0, npcOpts('hood_kid')).px.join(), '真っ黒な 影');

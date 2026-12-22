@@ -12,6 +12,8 @@ import { addFamilyArt } from './family-art.js';
 // より道 2.0: 手配書の 板・雪の やま（qv-art.js）
 import { addQvArt } from './qv-art.js';
 // 職業クエスト 2.0: クエストだけの ボス（もとの 魔物の 絵の 色がえ。'mon:<id>' の NPC でも 同じ 色で 見える）
+// 第135回 F3: 職業クエストの 場面の 物（jq-art.js）
+import { addJqArt } from './jq-art.js';
 import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js';
 import { addR23Art } from './r23-art.js';
 import { addCh5Art } from './ch5-tower-art.js';
@@ -872,6 +874,7 @@ addTokei6Art(MONSTER_ART);
 addC7Art(MONSTER_ART);
 addPokemonArt(MONSTER_ART);
 addDqmArt(MONSTER_ART);
+addJqArt(MONSTER_ART);
 // 職業クエスト 2.0: ボスの 絵（もとの 絵 ＋ 色がえ ＋ 大きさ。地図の 上の ボスの すがたも この 絵）
 for (const [id, m] of Object.entries(MONSTERS_JQ)) {
   const base = MONSTER_ART[m.art];

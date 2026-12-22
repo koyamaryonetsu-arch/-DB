@@ -556,7 +556,8 @@ const PART_TARGETS = {
   [SAIL]: [{ npc: 'c12a_weaver1', unless: SAIL }, at(C12A_MAP.isle, ISLE_POS.arrive, SAIL)],
 };
 export const CH12A_OBJECTIVE_TARGETS = {
-  [C12A_OBJ.letter]: [at(C12A_SEA, SEA_POS12A.door)],
+  // 工房の 中では オルカじいさんに しるし（出口の 戸を さして いた。第135回 F3）
+  [C12A_OBJ.letter]: [at(C12A_SEA, SEA_POS12A.door), { npc: 'c12a_orca' }],
   ...Object.fromEntries(LEFT_SETS.map((L) => [partsObj(L), L.flatMap((f) => PART_TARGETS[f])])),
   [C12A_OBJ.parts]: [at(C12A_SEA, SEA_POS12A.door)],
   [C12A_OBJ.end]: [at(C12A_SEA, SEA_POS12A.stand)],

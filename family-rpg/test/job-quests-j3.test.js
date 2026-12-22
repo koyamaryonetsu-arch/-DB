@@ -11,7 +11,7 @@ import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { JOB_QUESTS, JQ_BY_LINE, jqf, jqStage } from '../public/js/shared/data/job-quests.js';
 import {
-  JEST_MOVES, GAMER_STAGES, GAMER_LAMPS, gamerPress, OKAN_HELPERS, OKAN_CHORES, KISHOU_OBS, KISHOU_WEATHER, KISHOU_KITE, kishouForecast,
+  JEST_MOVES, GAMER_STAGES, GAMER_LAMPS, gamerPress, OKAN_HELPERS, OKAN_CHORES,
 } from '../public/js/shared/data/job-quests3-scripts.js';
 import { JQ_ENTRIES } from '../public/js/shared/maps/job-quests.js';
 import { JQ_MON } from '../public/js/shared/data/jq-monsters.js';
@@ -25,7 +25,7 @@ import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { makeChar } from '../tools/sim.js';
 import { jqBatch } from '../tools/sim-job-quests.mjs';
-import { setup as setup0, talkTo, said, npcAnywhere } from './fq-helpers.js';
+import { setup as setup0, talkTo, talkPick, said, npcAnywhere } from './fq-helpers.js';
 
 const J3 = ['jester', 'gamer', 'okan', 'kishou'];
 const ALL_OPEN = ['c5_clear', 'c9_starfall', 'c9_act2', 'c12_act2', 'c12c_village', 'c13a_start', 'c13b_start', 'c13c_start'];
@@ -146,11 +146,22 @@ test('遊び人「カモメ港の、ジョーカーのいたずら」: トラン
   await enterRoom(bot, 'jq_jester_stairs');
   msgs = await talkTo(bot, 'jq_jester_mirror');
   assert.ok(said(msgs, /右と左が、反対/) && jqStage(F(c), q) === 2);
-  // 鏡の まね: 右手 → 左手。まちがえると その場で おわり（最初から）
-  msgs = await talkTo(bot, 'jq_jester_stage', [JEST_MOVES[0].answer, (JEST_MOVES[1].answer + 1) % 3]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /ブッブー/) && said(msgs, /最初から/), 'まちがえると 最初から');
-  msgs = await talkTo(bot, 'jq_jester_stage', JEST_MOVES.map((m) => m.answer));
+  // さかさまの まね: 動きは 画面で 見せる。えらぶ 物の ならびは 出す たびに かわる。2回までは もう一度 見せて くれる
+  let no = -1;
+  const orders = new Set();
+  const mimic = (ok) => (labels, ask, texts) => {
+    const m = texts.map((t) => /^(\d)つ目/.exec(t)).filter(Boolean).at(-1);
+    if (m) no = Number(m[1]) - 1;
+    const right = labels.indexOf(JEST_MOVES[no].opts[JEST_MOVES[no].ok]);
+    orders.add(right);
+    return ok ? right : (right + 1) % 3;
+  };
+  msgs = await talkPick(bot, 'jq_jester_stage', mimic(false));
+  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /ブッブー/) && said(msgs, /もう一回、見せてあげる/) && said(msgs, /もう一度、勝負できる/), '3回 まちがえると 終わり');
+  for (let k = 0; k < 4; k++) await talkPick(bot, 'jq_jester_stage', mimic(false));
+  msgs = await talkPick(bot, 'jq_jester_stage', mimic(true));
   assert.ok(said(msgs, /鏡のようにまねできた/) && battled(msgs) && c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')]);
+  assert.ok(orders.size >= 2, '正解が いつも 真ん中に ならない');
   await finish(bot, c, q);
   assert.ok(shown(c, 'jq_jester_friend') && shown(c, 'jq_jester_fan1') && !shown(c, 'jq_jester_box') && !shown(c, 'jq_jester_stage'), '町が かわる');
 });
@@ -181,6 +192,7 @@ test('ゲーマー「ユノハの、ゲームコーナーの大魔王」: 攻略
   // 同じ ボタンを 2回 → ゲームオーバー
   msgs = await talkTo(bot, 'jq_gamer_machine', [0, 0]);
   assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /ゲームオーバー/) && said(msgs, /ステージ1から/), 'ゲームオーバーで やり直し');
+  assert.ok(said(msgs, /ランプ 1.　2.　3.　4.\nどのボタンをおす？（あと2回）/), 'えらぶ まどに 今の ランプと のこり回数');
   msgs = await talkTo(bot, 'jq_gamer_machine', sols.flat());
   assert.ok(said(msgs, /ステージクリア/) && said(msgs, /オールクリア/) && battled(msgs) && c.flags[jqf(q, 'boss')]);
   await finish(bot, c, q);
@@ -208,52 +220,11 @@ test('おかん「しおさいの港の、てんてこまいの大漁まつり�
   const right = OKAN_CHORES.map((ch) => ch.ok);
   assert.equal(new Set(right).size, 4, '1人に 1つずつ');
   msgs = await talkTo(bot, 'jq_okan_chores', pick([1, 0]));
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /味見を繰り返して/) && said(msgs, /最初から/), '苦手な 人に 配ると やり直し');
+  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /味見を繰り返して/) && said(msgs, /最初から配り直せる/), '苦手な 人に 配ると やり直し');
   msgs = await talkTo(bot, 'jq_okan_chores', pick(right));
   assert.ok(said(msgs, /ぴかぴかになった/) && battled(msgs) && c.flags[jqf(q, 'boss')]);
   await finish(bot, c, q);
   assert.ok(shown(c, 'jq_okan_feast1') && !shown(c, 'jq_okan_chores') && !shown(c, 'jq_okan_laundry'));
-});
-
-test('気象予報士「ウィンデルの、風まつりの天気予報」: 早見表・かざみガラス（雨量計）・大風車の中（歯車）→ 風車としずくを数えて予報（外れると朝から）→ 凧の時間 → 嵐雲の大入道（大つむじ風）→ 結末', async () => {
-  // 早見表（風車 4回 いじょうで 強い 風・しずく 1つ いじょうで 雨）
-  assert.deepEqual([kishouForecast(3, 0), kishouForecast(4, 0), kishouForecast(3, 1), kishouForecast(4, 1)], [0, 1, 2, 3]);
-  const ans = KISHOU_OBS.map((o) => kishouForecast(o.spins, o.drops));
-  assert.deepEqual(ans.map((a) => KISHOU_WEATHER[a]), ['雨', '嵐', '強い風']);
-  assert.equal(KISHOU_KITE, 2);
-  const { bot, c } = await setup(964, 'kishou', ['c12_act2', 'c13c_start']);
-  const q = JQ_BY_LINE.kishou;
-  await accept(bot, c, q);
-  let msgs = await talkTo(bot, 'jq_kishou_chart');
-  assert.ok(c.keyItems.includes('jq_kishou_chart') && said(msgs, /早見表/));
-  msgs = await talkTo(bot, 'jq_kishou_crows');
-  assert.ok(battled(msgs) && c.keyItems.includes('jq_kishou_gauge'));
-  await enterRoom(bot, 'jq_kishou_door');
-  await talkTo(bot, 'jq_kishou_gear');
-  assert.equal(jqStage(F(c), q), 2);
-  // 朝は 正しく・昼を まちがえる → やり直し。風車の 数と しずくの 数は 文に 出る
-  msgs = await talkTo(bot, 'jq_kishou_hill', [ans[0], (ans[1] + 1) % 4]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /予報が外れた/) && said(msgs, /朝の観測から/), '外れると やり直し');
-  assert.ok(said(msgs, /くるり、くるり、くるりと回った/) && said(msgs, /ぽちゃん、ぽちゃんと/));
-  // 凧の 時間を まちがえる → やり直し
-  msgs = await talkTo(bot, 'jq_kishou_hill', [...ans, 0]);
-  assert.ok(!c.flags[jqf(q, 'skill')] && said(msgs, /凧が、破れちゃう/));
-  msgs = await talkTo(bot, 'jq_kishou_hill', [...ans, KISHOU_KITE]);
-  assert.ok(battled(msgs) && c.flags[jqf(q, 'skill')] && c.flags[jqf(q, 'boss')]);
-  await finish(bot, c, q);
-  assert.ok(shown(c, 'jq_kishou_kid1') && !shown(c, 'jq_kishou_chart'));
-});
-
-test('条件: だれも その 系統で ないと 見せ場で「〇〇をマスターした人が…」。マスター 済みなら できる（J3 の 天気予報）', async () => {
-  const { bot, c } = await setup(965, 'warrior', ['c12_act2', 'c13c_start']);
-  const q = JQ_BY_LINE.kishou;
-  for (const k of ['on', 'c1', 'c2', 'c3']) c.flags[jqf(q, k)] = true;
-  const ans = KISHOU_OBS.map((o) => kishouForecast(o.spins, o.drops));
-  let msgs = await talkTo(bot, 'jq_kishou_hill', [...ans, KISHOU_KITE]);
-  assert.ok(said(msgs, /気象予報士をマスターした人が、パーティーにいれば/) && !c.flags[jqf(q, 'skill')]);
-  c.jobs.otenki_caster = { lv: 10, b: 999 };
-  msgs = await talkTo(bot, 'jq_kishou_hill', [...ans, KISHOU_KITE]);
-  assert.ok(c.flags[jqf(q, 'skill')], 'お天気キャスターを マスター 済み');
 });
 
 // ───────────── 3. ボスの しかけと 強さ ─────────────

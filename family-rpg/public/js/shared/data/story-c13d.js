@@ -398,10 +398,11 @@ const markTalk = (k) => ['call', async (run) => {
 }];
 
 // ───── 目標の 行き先（quest-targets.js。data/story-c13.js が まぜる）─────
-const at = (map, p) => ({ map, x: p.x, y: p.y });
+const at = (map, p) => ({ map, x: p.x, y: p.y, ...(p.unless ? { unless: p.unless } : {}) });
 const TP = TOWER_POS13D, L = LAKE_POS13D, KS = CAPITAL_POS12C.kingScene;
 const [T1, T2, T3] = [C13D_MAP.tower1, C13D_MAP.tower2, C13D_MAP.tower3];
-const ped = (n, i = 0) => ({ x: TP[n].ped[i][1], y: TP[n].ped[i][2] });
+// しるしを もう のせた 台には 出さない（第135回 F3）
+const ped = (n, i = 0) => ({ x: TP[n].ped[i][1], y: TP[n].ped[i][2], unless: C13D_MARK[TP[n].ped[i][0]] });
 export const CH13D_OBJECTIVE_TARGETS = {
   [C13D_OBJ.go]: [at(C13D_CAPITAL, { x: KS.x + 2, y: KS.y }), { npc: 'c12c_king' }],
   [C13D_OBJ.start]: [at(C13D_CAPITAL, CAPITAL_SOUTH13D[0]), at(LAKE, L.boatN[0]), at(LAKE, L.scene)],
