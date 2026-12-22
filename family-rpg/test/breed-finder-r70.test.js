@@ -29,6 +29,12 @@ async function solo(seed = 70) {
   return { world, bot, c };
 }
 const lastRes = (bot) => bot.msgs.filter((m) => m.t === 'svcRes').pop();
+// 第135回 F4班: さがし表は 少しずつ 計算するので、返事を 待つ（こんで いる 時は 8ミリ秒で おわらない）
+async function askFinder(bot, msg) {
+  const n = bot.msgs.filter((m) => m.t === 'svcRes').length;
+  bot.send(msg);
+  for (let i = 0; i < 2000 && bot.msgs.filter((m) => m.t === 'svcRes').length === n; i++) await new Promise((ok) => setTimeout(ok, 5));
+}
 // 仲間の 魔物（plus・lineage も きめられる）
 function mon(c, species, level, extra = {}) {
   const r = addMonsterEntry(c, species, level);
@@ -203,7 +209,7 @@ test('第70回: 酒場の 返事（breedFinder）→ 組を 選ぶと、手で �
     return { ...w, K };
   };
   const one = await mk();
-  one.bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder' });
+  await askFinder(one.bot, { t: 'svc', kind: 'tavern', action: 'breedFinder' });
   const r = lastRes(one.bot);
   assert.ok(r.ok && r.finder, r.text);
   const f = r.finder;
@@ -212,14 +218,14 @@ test('第70回: 酒場の 返事（breedFinder）→ 組を 選ぶと、手で �
   assert.ok(f.hidden > 0, '隠した 子の 数');
   assert.equal(f.parents[one.K.sk].where, 'storage');
   // 4体配合の 子を えらぶ
-  one.bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder', child: 'kirakira' });
+  await askFinder(one.bot, { t: 'svc', kind: 'tavern', action: 'breedFinder', child: 'kirakira' });
   const rk = lastRes(one.bot).finder;
   assert.equal(rk.child.sp, 'kirakira');
   assert.ok(rk.pairs.length >= 1 && rk.pairs.length <= PAIR_MAX);
   const p = rk.pairs.find((x) => x.kind === 'four');
   assert.ok(p, '4体配合の 組');
   // 生まれない 子
-  one.bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder', child: 'ss_gaia' });
+  await askFinder(one.bot, { t: 'svc', kind: 'tavern', action: 'breedFinder', child: 'ss_gaia' });
   assert.equal(lastRes(one.bot).ok, false);
   // さがし表は セッションに 覚えて おく（2回目は 計算しない）
   const memo = one.bot.s.breedFinderMemo;
@@ -252,7 +258,7 @@ test('第70回: 酒場の 返事（breedFinder）→ 組を 選ぶと、手で �
   assert.deepEqual(kid1.bonus, kid2.bonus);
 
   // 配合の あとは 親が いなく なる → さがし表を 作りなおす
-  one.bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder' });
+  await askFinder(one.bot, { t: 'svc', kind: 'tavern', action: 'breedFinder' });
   const after = lastRes(one.bot).finder;
   assert.notEqual(one.bot.s.breedFinderMemo, memo);
   assert.ok(!after.parents[p.a] && !after.parents[p.b], '旅立った 親は いない');
@@ -262,17 +268,17 @@ test('第70回: 酒場の 返事（breedFinder）→ 組を 選ぶと、手で �
 test('第70回: 酒場の 返事: low（ランクが 下がる 子も）・room（預かり中 どうしは のぞく）', async () => {
   const { bot, c } = await solo(72);
   sampleChar(c);
-  bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder' });
+  await askFinder(bot, { t: 'svc', kind: 'tavern', action: 'breedFinder' });
   const off = lastRes(bot).finder;
-  bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder', low: true });
+  await askFinder(bot, { t: 'svc', kind: 'tavern', action: 'breedFinder', low: true });
   const on = lastRes(bot).finder;
   assert.equal(on.kids.length, off.kids.length + off.hidden);
   assert.equal(on.hidden, 0);
   const lowKid = on.kids.find((k) => k.lowOnly);
   assert.ok(lowKid);
-  bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder', child: lowKid.sp, low: true });
+  await askFinder(bot, { t: 'svc', kind: 'tavern', action: 'breedFinder', child: lowKid.sp, low: true });
   assert.ok(lastRes(bot).finder.pairs.every((p) => p.low));
-  bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder', room: true });
+  await askFinder(bot, { t: 'svc', kind: 'tavern', action: 'breedFinder', room: true });
   assert.equal(lastRes(bot).finder.pairCount, off.pairCount - 1);
 });
 
@@ -305,7 +311,7 @@ test('第71回: 探し表の 絵: 子は 絵（見た ことが ない 子は �
   // サーバーの へんじの 親には しゅぞくと 色が ある（絵を 出せる）・子の 一覧には sp と unseen
   const { bot, c } = await solo(71);
   mon(c, 'wolf', 22); mon(c, 'kirakira', 18); mon(c, 'pururin', 14, { color: 'gold' });
-  bot.send({ t: 'svc', kind: 'tavern', action: 'breedFinder' });
+  await askFinder(bot, { t: 'svc', kind: 'tavern', action: 'breedFinder' });
   await bot.settle();
   const f = lastRes(bot).finder;
   assert.ok(f.kids.length > 0);
