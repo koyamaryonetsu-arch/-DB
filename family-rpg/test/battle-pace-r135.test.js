@@ -1,14 +1,14 @@
 // 第135回 F5: 戦いの 待ち時間を 短くする（shared/battle-pace.js。docs/plan-r135-review.md の「F5 実装メモ」）
 // ・軽い 行動（ふつうの 攻撃・ミス・小さい 呪文・回復）の 間は 前の 半分 ほど。大技・ボスの 技・何回も 当たる 技・味方が 倒れた・さいごの 行動は 前の まま
 // ・動く じゅんばん・らんすうは 前と まったく 同じ（強さの つり合いは かわらない）
-// ・家族の 戦いで 選んで いる 間は、ゲージの 進み方が 前と 同じ（止めは しない）
+// ・家族の 戦いで 選んで いる 人は 損を しない（次の ゲージが たまる・先に 出る・ボス戦は みんな ゆっくり。止めは しない）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Battle, BATTLE_SPEEDS, TEXT_SPEEDS } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { decideAlly } from '../public/js/shared/ai.js';
-import { PACE, lightAct, lightMs, lineKinds, actLock, deciding, someoneChoosing } from '../public/js/shared/battle-pace.js';
+import { PACE, lightAct, lightMs, lineKinds, actLock, deciding, someoneChoosing, liveFight, keepGauge, takeKeep, choosePace, queueAt, KEEP_MAX } from '../public/js/shared/battle-pace.js';
 import { AX_LOCK_BASE } from '../public/js/shared/ax-time.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { makeChar } from '../tools/sim.js';
@@ -29,7 +29,7 @@ function withPace(over, fn) {
   Object.assign(PACE, over);
   try { return fn(); } finally { Object.assign(PACE, was); }
 }
-const OLD = { fx: 1e6, flow: 1, lag: 0, minor: PACE.long, echo: PACE.long }; // 軽い 行動も full（Math.min）に なる
+const OLD = { fx: 1e6, flow: 1, minor: PACE.long, echo: PACE.long }; // 軽い 行動も full（Math.min）に なる
 // 1回 戦う。react … 人が 選ぶ 時間
 function play(o, react = 2000) {
   const b = setup(o);
@@ -84,58 +84,119 @@ test('F5: ボス（大きな木の 魔物）の オートも、じゅんばん�
   }
 });
 
-test('F5: 家族の 戦いで 選んで いる 間は、ゲージが すすむ 量が 前と 同じ（多くも 少なくも ない）・止まっては いない', () => {
-  // 2人が 選んで いる（1人目は えらばない）間の 8びょうに、戦いの 時間が どれだけ すすむか
-  const run = () => {
-    let sum = 0;
-    for (let seed = 1; seed <= 24; seed++) {
-      const b = setup({ humans: 2, seed: seed * 31, enemies: Array(4).fill('wolf') });
-      for (let t = 0; t < 60000 && !b.allies[0].ready; t += 50) { b.tick(50); if (b.allies[1].ready) b.command(b.allies[1].id, { type: 'attack', target: b.aliveEnemies()[0].id }, 'h1'); }
-      if (!b.allies[0].ready) continue;
-      const t0 = b.time;
-      for (let t = 0; t < 8000; t += 50) b.tick(50);
-      sum += b.time - t0;
-    }
-    return sum;
-  };
-  const now = run(), was = withPace(OLD, run), none = withPace({ lag: 0 }, run);
-  assert.ok(was > 0 && now > 0);
-  assert.ok(Math.abs(now / was - 1) < 0.12, `前 ${was} → 後 ${now}`);
-  assert.ok(none > was * 1.25, `待たないと 選ぶ 間に 戦いが すすみすぎる: ${was} → ${none}`);
+// 番を 1人に わたす（ほかは 動かない）
+function openTurn(o = {}) {
+  const b = setup({ humans: 2, seed: 3, ...o });
+  b.flush(); b.lock = 0; b.queue = [];
+  for (const c of b.combatants) c.atb = 0;
+  const h = b.allies[0];
+  h.atb = 99.99; b.tick(50);
+  assert.equal(h.ready, true);
+  return { b, h };
+}
+const others = (b) => { for (const c of b.combatants) if (!c.ready) c.atb = 0; };
+
+test('F5: 家族の 戦い: 選んで いる 間も 時間は 進み、その 人の 次の ゲージが ふだんの 速さで たまる。選んだ 行動の あとは そこから 始まる', () => {
+  for (const cmd of ['attack', 'defend']) {
+    const { b, h } = openTurn();
+    const t0 = b.time;
+    let g = null;
+    for (let i = 0; i < 40; i++) { others(b); for (const e of b.tick(50)) if (e.t === 'g') g = e; }
+    assert.ok(b.time - t0 >= 2000 * b.speed - 1, '止まらない');
+    assert.ok(h.keep > 20 && h.keep < 80, String(h.keep));
+    assert.equal(g.k[h.id] > 0, true, '画面へも 送る');
+    const keep = h.keep;
+    assert.ok(b.command(h.id, { type: cmd, target: b.enemies[0].id }, 'h0').ok);
+    for (let i = 0; i < 3 && h.queued; i++) b.tick(50);
+    assert.ok(Math.abs(h.atb - keep) < 1e-6, `${cmd}: ${h.atb} / ${keep}`);
+    assert.equal(h.keep, 0);
+  }
 });
 
-test('F5: 選び終わったら のこりの 待ちは すてる・1人の 戦い（ウェイト）は 今までどおり 止まる・だれも 選んで いない 間だけ 早送り', () => {
+test('F5: 抜け道が ない: 長く 選んでも たまるのは かぎりまで・1回ぶんより 多くは ない・オートより 多く 動けない・番が なくなったら 消える・オートには たまらない', () => {
+  const { b, h } = openTurn();
+  const run = (ms) => { for (let t = 0; t < ms; t += 50) { others(b); b.tick(50); } };
+  run(PACE.keep);
+  const top = h.keep;
+  run(20000);
+  assert.ok(h.keep - top < 3, `${top} → ${h.keep}`);
+  assert.ok(h.keep <= KEEP_MAX);
+  h.keep = 90;
+  assert.equal(takeKeep({ keep: 90 }, 60), KEEP_MAX);
+  assert.equal(takeKeep({ keep: 30 }, -40), -10);
+  assert.equal(takeKeep({}, 60), 60);
+  // 番が なくなって（ねむり など）また 番が 来た
+  h.ready = false; h.atb = 99.99;
+  b.tick(50);
+  assert.equal(h.keep, 0);
+  // オートの 人・自動の 仲間
+  const a = { controller: 'x', auto: true }, n = { controller: null };
+  keepGauge(b, a, 100, 100, 0.03); keepGauge(b, n, 100, 100, 0.03);
+  assert.ok(!a.keep && !n.keep);
+  // 3びょうずつ 選ぶ 人の 1びょう（戦いの 時間）あたりの 行動の 回数は、オートを こえない・9割 より 下がらない
+  const rate = (humans) => {
+    let acts = 0, time = 0;
+    for (let seed = 1; seed <= 6; seed++) {
+      const x = setup({ humans, seed: seed * 17, enemies: ['wolf'] });
+      x.enemies[0].hp = x.enemies[0].maxHp = 1e6; x.enemies[0].atk = 1; x.enemies[0].actions = [{ w: 1, id: 'm_nothing' }];
+      const rdy = new Map();
+      for (let t = 0; t < 120000; t += 50) {
+        for (const e of x.tick(50)) if (e.t === 'act' && e.id === x.allies[0].id) acts++;
+        for (const p of x.allies) {
+          if (!p.controller || !p.ready) { rdy.delete(p.id); continue; }
+          if (!rdy.has(p.id)) rdy.set(p.id, t);
+          if (t - rdy.get(p.id) >= 3000) x.command(p.id, { type: 'attack', target: x.enemies[0].id }, p.controller);
+        }
+      }
+      time += x.time;
+    }
+    return acts / time;
+  };
+  const r = rate(4) / rate(0);
+  assert.ok(r > 0.9 && r <= 1.02, String(r));
+});
+
+test('F5: 番が 来た あとに ならんだ 敵の 行動より、選んだ 行動が 先（番より 前に ならんで いた 行動は 追いこさない）', () => {
+  const { b, h } = openTurn();
+  const [e1, e2] = b.enemies;
+  b.queue = [{ id: e1.id, cmd: { type: 'ai' }, last: true, at: h.readyAt }, { id: e2.id, cmd: { type: 'ai' }, last: true, at: h.readyAt + 10 }];
+  assert.equal(queueAt(b, h), 1);
+  b.command(h.id, { type: 'attack', target: e1.id }, 'h0');
+  assert.deepEqual(b.queue.map((q) => q.id), [e1.id, h.id, e2.id]);
+});
+
+test('F5: ボス戦だけ、選びはじめて 少しの 間 みんなの ゲージが ゆっくり（止まらない・ずっとは つづかない）。1人の 戦い（ウェイト）は 今までどおり 止まって 何も たまらない', () => {
+  const boss = openTurn({ boss: true });
+  assert.equal(choosePace(boss.b), PACE.bossSlow);
+  assert.ok(PACE.bossSlow > 0);
+  const t0 = boss.b.time;
+  for (let i = 0; i < 20; i++) { others(boss.b); boss.b.tick(50); }
+  assert.ok(Math.abs((boss.b.time - t0) / (1000 * boss.b.speed) - PACE.bossSlow) < 0.02);
+  for (let t = 0; t < PACE.bossKeep; t += 50) { others(boss.b); boss.b.tick(50); }
+  assert.equal(choosePace(boss.b), 1, '長く 選ぶ 人が いても、ずっと ゆっくりには ならない');
+  assert.equal(choosePace(openTurn().b), 1, 'ふつうの 戦いは そのまま');
+  // 1人の 戦い
+  const s = setup({ humans: 1, seed: 3, boss: true });
+  assert.equal(liveFight(s), false);
+  s.allies[0].ready = true;
+  for (let i = 0; i < 40; i++) s.tick(50);
+  assert.equal(s.time, 0);
+  assert.ok(!s.allies[0].keep);
+});
+
+test('F5: 早送りは だれも 選んで いない 間だけ', () => {
   const b = setup({ humans: 2, seed: 3 });
-  b.flush();
-  b.allies[0].atb = 100; b.allies[0].ready = true;
-  assert.equal(deciding(b), true);
-  assert.equal(someoneChoosing(b.combatants), true);
-  b.lag = 1000;
-  const t0 = b.time;
-  const evs = b.tick(50);
-  assert.equal(b.time, t0, 'ゲージは 待つ');
-  assert.ok(evs.some((e) => e.t === 'g' && e.still), '画面にも しるし');
-  assert.ok(b.lag < 1000);
-  b.command(b.allies[0].id, { type: 'attack', target: b.enemies[0].id }, 'h0');
-  b.queue.length = 0; b.allies[0].queued = false; b.allies[0].atb = 0; b.lock = 0;
-  const e2 = b.tick(50);
-  assert.equal(b.lag, 0);
-  assert.ok(b.time > t0);
-  assert.ok(e2.some((e) => e.t === 'g' && !e.still));
-  // 早送り: だれも 選んで いない 10回で PACE.flow 倍
+  b.lock = 0;
   for (const c of b.combatants) c.atb = 0;
   const t1 = b.time;
   for (let i = 0; i < 10; i++) b.tick(50);
   assert.ok(Math.abs((b.time - t1) / (500 * b.speed) - PACE.flow) < 0.11, String((b.time - t1) / (500 * b.speed)));
   b.allies[0].ready = true;
+  assert.equal(deciding(b), true);
+  assert.equal(someoneChoosing(b.combatants), true);
   const t2 = b.time;
   for (let i = 0; i < 10; i++) b.tick(50);
-  assert.ok(Math.abs((b.time - t2) / (500 * b.speed) - 1) < 1e-6, '選んで いる 間は 早送り しない');
-  // 1人の 戦い
-  const s = setup({ humans: 1, seed: 3 });
-  s.allies[0].ready = true;
-  for (let i = 0; i < 40; i++) s.tick(50);
-  assert.equal(s.time, 0);
+  assert.ok(Math.abs((b.time - t2) / (500 * b.speed) - 1) < 1e-6);
 });
 
 const act = (b, over) => ({ t: 'act', id: b.allies[0].id, lines: ['人0の攻撃！', 'オオカミAに5のダメージ！'], upd: [], results: [{ id: b.enemies[0].id, dmg: 5 }], fx: { type: 'attack', actor: b.allies[0].id }, ...over });
@@ -206,6 +267,6 @@ test('F5: 画面: 続けて 出た 数は ずらす・れんけいの バナー�
   assert.ok(a[0] > 20 && b[0] < -20);
   assert.deepEqual(nextPopOffset(t, 1600 + 1200, '12'), [0, 0]);
   const src = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
-  assert.match(src, /this\.gaugeStill = !!ev\.still/);
-  assert.match(src, /someoneChoosing\(this\.c\.values\(\)\) \? 1 : PACE\.flow/);
+  assert.match(src, /c\.keep = ev\.k\?\.\[c\.id\] \|\| 0/);
+  assert.match(src, /someoneChoosing\(this\.c\.values\(\)\) \?/);
 });

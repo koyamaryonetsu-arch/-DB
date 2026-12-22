@@ -644,10 +644,10 @@ export class BattleScene {
         const hp = gauge('HP', 'hp');
         const mp = gauge('MP', 'mp');
         const sts = el('div', { class: 'sts' });
-        const atb = el('div', { class: 'atb' }, el('i'));
+        const atb = el('div', { class: 'atb' }, el('i'), el('b'));
         box.append(nm, hp.row, mp.row, sts, atb);
         this.statusEl.append(box);
-        this.statusBoxes.set(a.id, { box, name, tag, jb, lv, hp, mp, sts, atb: atb.firstChild, atbBox: atb });
+        this.statusBoxes.set(a.id, { box, name, tag, jb, lv, hp, mp, sts, atb: atb.firstChild, atbKeep: atb.lastChild, atbBox: atb });
       }
     }
     // 家族と いっしょの ときは、人が 動かしている キャラの 名前を 黄緑に
@@ -684,6 +684,9 @@ export class BattleScene {
       const v = a.alive ? Math.min(100, a.atb) : 0;
       s.atb.style.width = `${v}%`;
       s.atbBox.classList.toggle('full', v >= 99.9);
+      // 番が 来て いる（まんたんの）ゲージの 上に、次の ゲージを 青で かさねる
+      const k = v >= 99.9 && a.alive ? a.keep || 0 : 0;
+      if (s.keepW !== k) { s.keepW = k; s.atbKeep.style.width = `${k}%`; s.atbBox.classList.toggle('keep', k > 0); }
     }
   }
 
@@ -1528,8 +1531,9 @@ export class BattleScene {
             const c = this.c.get(id);
             if (c) c.atb = v;
           }
-          this.gaugeStill = !!ev.still; // 第135回 F5: 今は ゲージが 待って いる（shared/battle-pace.js の lagHold）
-          this.actLeft = 0;
+          // 第135回 F5: 選んで いる 間に たまった 次の ゲージ（shared/battle-pace.js の keepGauge）
+          for (const c of this.c.values()) c.keep = ev.k?.[c.id] || 0;
+          this.actLeft = 0; // 第135回 F5: サーバーの ゲージが 動いて いる
           break;
         // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（敵の ゲージが 止まる。shared/battle-tell.js）
         case 'hold':
@@ -2292,10 +2296,10 @@ export class BattleScene {
       this.closeMenus();
     }
     // ゲージを なめらかに（ウェイトで だれかが えらんでいる 間は 1ミリも うごかさない）
-    const locked = !!this.showing || this.choosingPause() || talkBusy(this) || this.gaugeStill || this.actLeft > 0;
+    const locked = !!this.showing || this.choosingPause() || talkBusy(this) || this.actLeft > 0;
     if (this.actLeft > 0) this.actLeft -= dt;
     // 第135回 F5: だれも 選んで いない 間は サーバーが ゲージを 早送り（shared/battle-pace.js の flowSteps）
-    const flow = locked || someoneChoosing(this.c.values()) ? 1 : PACE.flow;
+    const flow = locked || someoneChoosing(this.c.values()) ? (this.boss ? PACE.bossSlow : 1) : PACE.flow;
     for (const c of this.c.values()) {
       if (!c.alive || c.ready || locked) continue;
       // 前ぶれの 間に 人が えらんで いる: 敵の ゲージは 止まる（サーバーと おなじ。shared/battle-tell.js）

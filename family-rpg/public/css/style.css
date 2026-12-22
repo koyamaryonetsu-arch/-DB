@@ -1557,6 +1557,10 @@ body.bd-3 #battle .b-cmd .menu .item { font-size: calc(var(--bcmd-fs) * 0.9); pa
 .atb { background: #16161c; }
 .atb i { background: linear-gradient(90deg, #8e8e8e, #dcdcdc); }
 .atb.full i { background: #ffffff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.7); }
+/* 第135回 F5: 選んで いる 間に たまる 次の ゲージ（青。まんたんの 白の 上に かさねる） */
+.atb b { display: block; width: 0; height: 100%; margin-top: 0; background: #2f9bff; transition: width 0.2s linear; }
+.atb.keep i { height: 0; box-shadow: none; }
+.atb.keep { background: #ffffff; }
 
 /* お気に入りの まど（戦いの 呪文・特技） */
 .b-cmd .menu .hdr { grid-column: 1 / -1; font-size: 0.8em; color: var(--muted); padding: 0.15em 0.2em 0; letter-spacing: 0.05em; }
@@ -1799,6 +1803,7 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
   .b-mem .grow.hp .gn { min-width: 3.6em; }
   .b-mem .sts { grid-column: 1 / -1; font-size: 0.85em; }
   .b-mem .atb { position: absolute; left: 0.45em; right: 0.45em; bottom: 2px; height: 2px; margin: 0; }
+  .b-mem .atb.keep { height: 4px; bottom: 1px; }
   .b-bond { grid-area: bond; width: auto; flex-direction: row; align-items: center; padding: 0.05em 0.5em; font-size: calc(var(--fs) * 0.72); }
   .b-bond .bb { flex: 1; height: 0.5em; }
   .b-cmd { grid-area: cmd; width: auto; min-height: 0; overflow: hidden; padding: 0.35em 0.5em; }
