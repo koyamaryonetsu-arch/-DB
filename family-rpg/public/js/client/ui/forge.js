@@ -194,14 +194,17 @@ async function craftOne(game, ct, id) {
   const rows = compareTeam(game, id);
   if (rows.some((x) => x.can && !x.same)) {
     const now = await ct.ask('完成したら、すぐに装備するか？');
-    if (ct.closed) return AGAIN;
     if (now === 0) {
       await ct.say('だれが装備する？');
       const w = await ct.pick(whoItems(rows), { box: 'info', back: '装備しない' });
       if (w) who = w.value;
     }
   }
-  if (ct.closed) return AGAIN;
+  if (ct.closed) {
+    // 第135回 F4班:「作る」の あと、装備する 人を 選ぶ 途中で 閉じた（まだ 作って いない）
+    toast(`${it.name}は、まだ作っていないよ。\n（途中で閉じたので、素材もお金も減っていない）`, 4500);
+    return AGAIN;
+  }
   game.audio.sfx('hammer');
   const res = await request(game, { kind: 'forge', action: 'craft', id, who });
   ct.updGold();

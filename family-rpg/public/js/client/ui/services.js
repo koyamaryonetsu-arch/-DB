@@ -1,4 +1,6 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
+import { statBox, skillLine } from './mon-stats.js';
+import './r135-f4-css.js';
 import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js';
 // 第106回: 転職の「だれが転職する？」の 帯の CSS
 import './r106-css.js';
@@ -454,8 +456,7 @@ function tavernUI(game, data) {
       const list = [...map.values()];
       const out = [];
       const inParty = list.filter((e) => e.inParty);
-      out.push({ header: true, label: `一緒にいる人間の仲間（${inParty.length}）` });
-      if (!inParty.length) out.push({ label: '（今はだれもいない）', value: null, disabled: true });
+      if (inParty.length) out.push({ header: true, label: `一緒にいる人間の仲間（${inParty.length}）` });
       for (const e of inParty) out.push(rowOf(e, `${e.family ? `<span class="tag gold">${e.here ? '本人が一緒' : '家族'}</span>` : ''}${!e.active && !e.here ? '<span class="tag muted">今は待つ</span>' : ''}`));
       out.push(...wagonRows(map, '馬車の人間の仲間'));
       const waiting = sortRoster(info.roster.filter((e) => !e.species && !e.inParty && !e.inWagon), sortMode);
@@ -479,12 +480,12 @@ function tavernUI(game, data) {
       const list = [...map.values()];
       const out = [];
       const inParty = list.filter((e) => e.inParty);
-      out.push({ header: true, label: `一緒にいるモンスター（${inParty.length}）` });
-      if (!inParty.length) out.push({ label: '（今はいない）', value: null, disabled: true });
+      // 第135回 F4班: だれも いない 見出しは 出さない（スマホで 0人の 見出しだけで いっぱいに なり、待って いる 魔物が 1ぴきも 見えなかった）
+      if (inParty.length) out.push({ header: true, label: `一緒にいるモンスター（${inParty.length}）` });
       for (const e of inParty) out.push(rowOf(e, !e.active ? '<span class="tag muted">今は待つ</span>' : ''));
       out.push(...wagonRows(map, '馬車のモンスター'));
       const waiting = sortRoster(list.filter((e) => !e.inParty && !e.inWagon), sortMode);
-      out.push({ header: true, label: `酒場で待っているモンスター（${waiting.length}）　仲間${info.roster.length}/${info.rosterMax || info.roster.length}` });
+      if (waiting.length) out.push({ header: true, label: `酒場で待っているモンスター（${waiting.length}）　仲間${info.roster.length}/${info.rosterMax || info.roster.length}` });
       if (!list.length) out.push({ label: '（まだモンスターの仲間はいない）', value: null, disabled: true });
       out.push(...sortRow(waiting.length));
       for (const e of waiting) out.push(rowOf(e, e.hp <= 0 ? '<span class="tag warn">休んでいる</span>' : ''));
@@ -546,7 +547,7 @@ function tavernUI(game, data) {
     const itemTag = (id) => (id ? `<span class="tag warn">${esc(ITEMS[id]?.name || '')}を使う</span>` : '');
     const findItems = () => {
       const f = finder;
-      if (!f) return [{ label: '調べている…', value: null, disabled: true }];
+      if (!f) return [{ label: '調べています…', value: null, disabled: true }];
       const out = [{ header: true, label: `作れる魔物 ${f.kids.length}種（${f.count}ひきの親から）` }];
       if (room) out.unshift({ header: true, label: `${room.name}がまっている（配合すると1ぴきあく）` });
       out.push({ html: `ランクが下がる子も見る：<span class="gold">${findLow ? '見る' : '見ない'}</span>`, right: !findLow && f.hidden ? `ほかに${f.hidden}種` : '', value: FIND_LOW });
@@ -575,7 +576,7 @@ function tavernUI(game, data) {
     };
     const findKidItems = () => {
       const f = finderKid;
-      if (!f?.child) return [{ label: '調べている…', value: null, disabled: true }];
+      if (!f?.child) return [{ label: '調べています…', value: null, disabled: true }];
       const k = f.child;
       const out = [{ header: true, label: `${kidName(k)}が生まれる組み合わせ（${f.pairs.length + (f.more || 0)}組）` }];
       if (room) out.unshift({ header: true, label: `${room.name}がまっている（配合すると1ぴきあく）` });
@@ -609,18 +610,7 @@ function tavernUI(game, data) {
       return out;
     };
     // 第67回: 強さと 技（酒場の 仲間・配合の 親。家族が ねがった「強さが 見えないと 決められない」）
-    const STAT_ROWS = [['攻撃力', 'atk'], ['守備力', 'dfn'], ['力', 'str'], ['身の守り', 'def'], ['素早さ', 'agi'], ['攻撃魔力', 'mag'], ['回復魔力', 'heal']];
-    const statBox = (e) => {
-      const box = el('div', { class: 'tv-stats' });
-      const kv = (k, v, cls = '') => el('div', { class: 'kv' }, el('span', { class: 'k', text: k }), el('span', { class: cls, text: String(v) }));
-      if (e.maxHp) box.append(kv('HP', `${Math.max(0, e.hp ?? e.maxHp)}/${e.maxHp}`), kv('MP', `${Math.max(0, e.mp ?? e.maxMp)}/${e.maxMp}`));
-      if (e.st) for (const [nm, k] of STAT_ROWS) box.append(kv(nm, e.st[k] ?? '－', k === 'atk' || k === 'dfn' ? 'gold' : ''));
-      return box;
-    };
-    const skillLine = (e) => {
-      const learned = e.abilities || (e.species ? learnedAbilities({ species: e.species, level: e.level }) : []);
-      return el('div', { class: 'small', text: `技: ${learned.map((id) => ABILITIES[id]?.name).filter(Boolean).join('・') || 'なし'}` });
-    };
+    //   第135回 F4班: 表は ui/mon-stats.js（預かり所と 同じ）
     // 配合の 親 2ひきを ならべて くらべる（えらんでいる 相手の 強さと 技も 見える。スマホでも 見える ように 1人 1〜2行）
     const shortStats = (e) => (e.st ? `HP${e.maxHp} 攻${e.st.atk} 守${e.st.dfn} 速${e.st.agi} 魔${e.st.mag} 回${e.st.heal}` : '');
     const parentsBox = (A, X) => {
@@ -826,13 +816,23 @@ function tavernUI(game, data) {
       show(menu.current?.value);
     };
     // 第70回: 作れる 魔物（サーバーの world/breed.js の breedFinder。みるだけ）
-    const askFinder = (child = null) => request(game, { kind: 'tavern', action: 'breedFinder', child, low: findLow, room: !!room });
+    const askFinder = (child = null) => request(game, { kind: 'tavern', action: 'breedFinder', child, low: findLow, room: !!room }, 60000);
+    // 一覧の かわりに「調べています…」だけを 出す（行は えらべない）
+    const showWait = (text) => {
+      menu.setItems([{ header: true, label: text }], false);
+      main.innerHTML = '';
+      main.append(el('div', { class: 'detail', text: `預けている魔物もふくめて、組み合わせを全部調べているよ。\n少し待ってね。` }));
+    };
     const openFinder = async (at = null, row = null) => {
       menu.blur();
+      // 第135回 F4班: 魔物が 多いと 少し かかるので、待って いる ことが わかる ように（はやい 時は 出さない）
+      const wait = setTimeout(() => { if (!shut) showWait('調べています…'); }, 150);
       const r = await askFinder();
+      clearTimeout(wait);
       if (shut) return;
       menu.focus();
       if (!r.ok || !r.finder) {
+        refresh();
         toast(r.text || '調べられなかった');
         return;
       }
@@ -846,10 +846,13 @@ function tavernUI(game, data) {
     };
     const openKid = async (sp) => {
       menu.blur();
+      const wait = setTimeout(() => { if (!shut) showWait('調べています…'); }, 150);
       const r = await askFinder(sp);
+      clearTimeout(wait);
       if (shut) return;
       menu.focus();
       if (!r.ok || !r.finder?.child) {
+        refresh();
         toast(r.text || '調べられなかった');
         return;
       }

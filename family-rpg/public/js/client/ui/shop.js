@@ -5,14 +5,15 @@
 //         → 装備品なら「ここで装備していきますか？」→「どなたが装備しますか？」→「今までの〇〇は引き取りましょうか？」
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
+import { toast } from './dom.js';
 import { rareNameHtml } from './rarity.js';
 import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js';
 import { ITEMS, sellPrice } from '../../shared/data/items.js';
 import { itemCount } from '../../shared/stats.js';
 import { boardIconURL } from '../render/boards.js';
 
-// サーバーの へんじを まつ
-export function request(game, msg) {
+// サーバーの へんじを まつ（ms … 待つ 長さ。時間の かかる 計算の 時だけ 長く）
+export function request(game, msg, ms = 6000) {
   return new Promise((resolve) => {
     game.svcWaiter = resolve;
     game.net.send({ t: 'svc', ...msg });
@@ -21,7 +22,7 @@ export function request(game, msg) {
         game.svcWaiter = null;
         resolve({ ok: false, text: '通信が遅れています' });
       }
-    }, 6000);
+    }, ms);
   });
 }
 
@@ -132,7 +133,11 @@ async function buyOne(game, ct, id, price = ITEMS[id].price) {
       }
     }
   }
-  if (ct.closed) return AGAIN;
+  if (ct.closed) {
+    // 第135回 F4班:「はい」の あと、だれが 装備するかを 選ぶ 途中で 閉じた（まだ お金は 払って いない）
+    toast(`${it.name}は、まだ買っていないよ。\n（途中で閉じたので、お金も減っていない）`, 4500);
+    return AGAIN;
+  }
   const res = await request(game, { kind: 'shop', action: 'buy', id, qty, who, sellOld });
   ct.updGold();
   if (!res.ok) {
