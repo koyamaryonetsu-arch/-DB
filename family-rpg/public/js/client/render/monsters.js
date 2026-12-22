@@ -984,8 +984,8 @@ export function monsterSize(sp) {
 // フィールドの おおきな NPC の 大きさ（'mon:<id>' の え に npc が あれば その ばい。ないときは null → field.js の きまり）
 // 星の竜の ような とても 大きな え は npc で すこし 大きく かく（ch3-boss-art.js）
 export function bigNpcScale(kind) {
-  if (!kind?.startsWith('mon:')) return null;
-  return MONSTER_ART[kind.slice(4)]?.npc || null;
+  const m = /^monv?:(.*)/.exec(kind || ''); // 'monv:' … さかさま（field.js の npcSprite）
+  return m ? MONSTER_ART[m[1]]?.npc || null : null;
 }
 
 // フィールドの おおきな NPC（ボスの すがた など）

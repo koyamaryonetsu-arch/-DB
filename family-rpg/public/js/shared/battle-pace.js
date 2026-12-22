@@ -161,3 +161,24 @@ export function queueAt(b, c) {
   const i = liveFight(b) && c.readyAt >= 0 ? b.queue.findIndex((q) => q.at > c.readyAt) : -1;
   return i < 0 ? b.queue.length : i;
 }
+
+// ───────────── 4. 敵だけが つづけて 動きすぎない（第135回 F6。職業クエストの ボス）─────────────
+// 前は、速い ボス（2回行動）の 番が、味方の だれの 番も 来ない うちに 2回・3回と 来て、4〜6回 つづけて 動く ことが あった。
+// 敵の がわが つづけて 動いた 数（番が 来た 時に 数える）が foeMax を こえそうな 時は、つぎの 味方の 番が 来るまで ゲージが いっぱいの まま 待つ。
+//   ・ゲージの 速さは かえない。味方の ゲージが たまる までの 少しの 間 だけ（選ぶ のを 待つ のでは ない: 番が 来たら 数は 0 に もどる）
+//   ・味方が みんな 選んで いる 途中（これから 番が 来る 人が いない）なら 待たない ＝ 選ばずに いても 敵は 動く（選ぶ 間 止まらない きまりは そのまま）
+//   ・c.rest を もつ 敵だけ（data/jq-monsters.js の jqBattleMod）
+const FOE_MAX = 4;
+export function foeMax(b) {
+  const n = b.enemies.reduce((a, e) => a + (e.alive && !e.fled ? e.turns || 1 : 0), 0);
+  return Math.max(2, Math.min(FOE_MAX, n));
+}
+export function foeRest(b, c) {
+  if (c.side !== 'enemy' || !c.rest || !(b.foeRun > 0)) return false;
+  if (b.foeRun + (c.turns || 1) <= foeMax(b)) return false;
+  return b.allies.some((a) => a.alive && !a.fled && !a.ready && !a.queued && !a.waitDual && !a.dualHold);
+}
+// 番が 来た（battle.js の onReady）
+export function foeTurn(b, c) {
+  b.foeRun = c.side === 'enemy' ? (b.foeRun || 0) + (c.turns || 1) : 0;
+}

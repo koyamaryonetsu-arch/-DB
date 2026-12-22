@@ -18,7 +18,7 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt } from './battle-pace.js';
+import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -615,6 +615,8 @@ export class Battle {
       c.atb += atbRate(c) * dt;
       if (c.atb >= 100) {
         c.atb = 100;
+        // 第135回 F6: 味方の 番が 来る 前に、敵だけが つづけて 動きすぎない（職業クエストの ボス。battle-pace.js の foeRest）
+        if (foeRest(this, c)) continue;
         startTurn(this, c);
         if (dualRecharged(this, c)) continue;
         // 合体技を よやくして まっている 仲間が いれば、この 番で いっしょに 出す
@@ -629,6 +631,7 @@ export class Battle {
   }
 
   onReady(c) {
+    foeTurn(this, c);
     // ねむり・まひ・水のろう・地われ（のみこまれ）・おかし（battle-c9d.js）は じゅんばんが とばされる
     if (c.status.sleep || c.status.paralyze || c.status.prison || c.status.rift || c.status.okashi || c10Stuck(c)) {
       this.enqueue(c, { type: 'incapacitated' });
@@ -1512,6 +1515,8 @@ export class Battle {
           ev.lines.push(fmtLine(eff.msg || (t.side === 'enemy' ? '{t}の動きが止まった！' : '{t}はすぐに動けそうだ！'), c, t));
           ev.upd.push(t);
         }
+        // 第135回 F6: みんなを 止めた 敵は、その ぶん 1回 多く つづけて 動ける（battle-pace.js の foeRest）
+        if (c.rest) this.foeRun = (this.foeRun || 0) - (c.turns || 1);
         break;
       }
       case 'overtime': {
@@ -2178,6 +2183,8 @@ export class Battle {
     r86aStore(this, c, t, dmg, info, ev);
     // 第88回 M1班: 天地魔闘の構え（天）の 手刀の よやく・さいごに 攻撃して きた 敵（魔）を おぼえる（battle-r88m.js）
     r88mNote(this, c, t, dmg, info, ev);
+    // 第135回 F6: 職業クエストの ボスの、前ぶれの ない 攻撃は、満タンの 人を 1発で たおさない（softHit。下の 関数）。前ぶれの ある 大技は 強く できる（tellK）
+    if (c?.side === 'enemy' && t.side === 'ally' && dmg > 0 && (c.soft || c.tellK)) dmg = softHit(c, t, dmg, ev);
     // 峰打ち: たおさずに HP を 1 のこす
     if (info.nonLethal && dmg >= t.hp) {
       dmg = Math.max(0, t.hp - 1);
@@ -2959,6 +2966,21 @@ export function dmgKFor(d, allies) {
   else if (al.length >= 2 && al.length <= 3 && al.every((a) => a.kind === 'player') && Array.isArray(d.bare)) r = d.bare[al.length - 2] ?? 1;
   else if (Array.isArray(d.few)) r = d.few[Math.max(1, Math.min(5, players || 4)) - 1] ?? 1;
   return (d.k ?? 1) * r;
+}
+
+// 第135回 F6: 前ぶれの ない 1回の 行動で 1人が 受ける ダメージの 頭打ち（敵の soft: { from, k, top }。最大HPに 対する わりあい）
+//   from を こえた ぶんは k だけ のこり、top より 上には ならない（満タンなら かならず 立って いる）。何回も 当たる 技は 合計で 見る。
+//   前ぶれの ある 大技（ev.big）には かからない（かわりに tellK で 強く できる）。味方の 行動の 中の 反撃・歌い返しは 構えの 前ぶれが あるので そのまま
+const softSum = new WeakMap(); // その 行動で もう 受けた ぶん（画面には 送らない）
+export function softHit(c, t, dmg, ev) {
+  if (ev?.big) return c.tellK > 0 ? Math.max(1, Math.round(dmg * c.tellK)) : dmg;
+  if (!c.soft || ev?.id !== c.id) return dmg;
+  const { from, k, top } = c.soft;
+  const f = (x) => (x <= from ? x : Math.min(top, from + (x - from) * k));
+  if (!softSum.has(ev)) softSum.set(ev, {});
+  const raw = softSum.get(ev);
+  const r0 = raw[t.id] || 0, r1 = (raw[t.id] = r0 + dmg / t.maxHp);
+  return Math.max(1, Math.round((f(r1) - f(r0)) * t.maxHp));
 }
 
 export function enemyFromSpecies(sp) {

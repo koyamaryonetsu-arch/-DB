@@ -12,7 +12,7 @@ import { wantedCanvas, bangCanvas } from './render/qv-art.js';
 import { MONSTERS } from '../shared/data/monsters.js';
 // 第53回 D: 色ちがいの 仲間の 絵
 import { colorMon } from '../shared/data/variants.js';
-import { makeCanvas, ctxOf, shade, flipCanvas } from './render/pixel.js';
+import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js';
 import { chestCanvas as chestCanvas3d } from './render/tex3d.js';
 import { chestVanishes } from '../shared/data/fieldchests.js';
 import { boardCanvas } from './render/boards.js';
@@ -134,6 +134,7 @@ export function playerSprite(look, job, dir, frame, eq, res = 4) {
 // なかま（モンスターは ちいさい モンスターの え。みぎむきは はんてん）
 // 大きな 魔物（ヴァルドラゴン など）も、ついてくる ときは 主人公を かくさない ように 24ドットまで
 const monFlip = new WeakMap();
+const monFlipV = new WeakMap();
 const FOLLOW_MAX = 24;
 // 通った 道（o.trail。新しい ほうが 先）を、今の いち（o.x, o.y）から want マス もどった ところ（点の 間は なめらかに）
 export function trailAt(o, want) {
@@ -186,6 +187,13 @@ export function npcSprite(kind, dir, frame) {
     if (dir !== 'right') return c;
     let fc = monFlip.get(c);
     if (!fc) { fc = flipCanvas(c); monFlip.set(c, fc); }
+    return fc;
+  }
+  // 'monv:ID' … さかさまの 魔物（ひっくり返った ボス。台本の 役者だけ。第135回 F6）
+  if (kind.startsWith('monv:')) {
+    const c = monsterCanvas(kind.slice(5), 0, true);
+    let fc = monFlipV.get(c);
+    if (!fc) { fc = flipCanvasV(c); monFlipV.set(c, fc); }
     return fc;
   }
   const o = npcOpts(kind);

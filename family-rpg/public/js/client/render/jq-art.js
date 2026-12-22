@@ -37,6 +37,17 @@ const page = (i) => (g, f) => {
   if (i === 1) { g.ell(0.52, 0.48 + u, 0.24, 0.22, P.y); g.ell(0.62, 0.44 + u, 0.2, 0.19, P.p); }
   if (i === 2) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.line([[0.52, 0.48 + u], [0.52 + Math.cos(a) * 0.3, 0.48 + u + Math.sin(a) * 0.28]], P.o, 1.4); } g.ell(0.52, 0.48 + u, 0.17, 0.16, P.r); }
 };
+// ぐう ぐう（ねて いる 人の 上。Z が 2つ。第135回 F6）
+function zzz(g, f) {
+  const z = (x, y, s) => { const p = [[x, y], [x + s, y], [x, y + s * 1.05], [x + s, y + s * 1.05]]; g.line(p, K, 4.4); g.line(p, P.bl, 2); };
+  const u = f ? 0.04 : 0;
+  z(0.12, 0.5 - u, 0.3); z(0.58, 0.14 + u, 0.24);
+}
+// 目を 回した 人の 頭の 上の 星（くるくる まわる）
+function dizzy(g, f) {
+  const o = f ? 0.5 : 0;
+  for (let i = 0; i < 4; i++) { const a = (i + o) * Math.PI / 2 + 0.4; spark(g, 0.5 + Math.cos(a) * 0.38, 0.5 + Math.sin(a) * 0.3, Math.sin(a) > 0 ? 0.26 : 0.18, P.y, W); }
+}
 // 光の 鏡（台に のった ななめの 鏡。k … 1 が「／」・-1 が「＼」）
 const mirror = (k) => (g, f) => {
   g.ell(0.5, 0.86, 0.36, 0.11, P.nd); g.ell(0.5, 0.82, 0.32, 0.1, P.n);
@@ -320,7 +331,7 @@ export function addJqArt(ART) {
   for (const d of ['lr', 'ud', 'lu', 'ld', 'ru', 'rd', 'l', 'r', 'u', 'd']) add(`thread_${d}`, 16, 16, thread(d));
   add('thread_x', 16, 16, threadCross); add('mound', 20, 16, mound);
   add('ball_r', 8, 8, ball(P.r, P.rl)); add('ball_y', 8, 8, ball(P.y, P.yl)); add('ball_b', 8, 8, ball(P.b, P.bl));
-  add('jack', 16, 20, jackBox(false)); add('jack_open', 18, 30, jackBox(true)); add('note_y', 10, 14, musicNote(P.y)); add('note_k', 10, 14, musicNote(P.k)); add('note_b', 10, 14, musicNote(P.bl));
+  add('jack', 16, 20, jackBox(false)); add('jack_open', 18, 30, jackBox(true)); add('note_y', 10, 14, musicNote(P.y)); add('note_k', 10, 14, musicNote(P.k)); add('note_b', 10, 14, musicNote(P.bl)); add('zzz', 15, 13, zzz); add('dizzy', 28, 18, dizzy);
   add('box', 17, 16, box(P.n, P.nd, P.nl)); add('box_ice', 17, 16, box(P.b, P.bd, P.bl, BOX_MARK.ice)); add('box_drum', 17, 16, box(P.n, P.nd, P.nl, BOX_MARK.drum)); add('box_fire', 17, 16, box(P.r, P.rd, P.rl, BOX_MARK.fire)); add('box_soft', 17, 16, box(P.g, P.gd, P.yl, BOX_MARK.soft));
   add('drum', 20, 20, drum); add('tube', 18, 16, fireTube); add('fw_r', 40, 40, firework(P.r, P.yl)); add('fw_b', 40, 40, firework(P.b, P.bl)); add('fw_y', 40, 40, firework(P.y, P.k));
   add('pin_0', 16, 28, pinwheel(0)); add('pin_1', 16, 28, pinwheel(1)); add('pin_2', 16, 28, pinwheel(2));

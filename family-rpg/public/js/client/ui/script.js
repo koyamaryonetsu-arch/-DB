@@ -164,7 +164,8 @@ export class ScriptPlayer {
         g.audio.sfx('rumble');
         return wait(500);
       case 'night':
-        g.field.nightOverride = a[0] ? true : null;
+        // 'day' … 夜でも 明るく（舞台の 明かり など。第135回 F6）・true … 夜・false／なし … 本当の 時こくに もどす
+        g.field.nightOverride = a[0] === 'day' ? false : a[0] ? true : null;
         return null;
       case 'clock':
         // 宿屋で ねている あいだに 時間が すすんだ（sky.js）

@@ -373,6 +373,16 @@ export function flipCanvas(c) {
   x.drawImage(c, 0, 0);
   return o;
 }
+// 上下 さかさま（ひっくり返った 魔物。第135回 F6）
+export function flipCanvasV(c) {
+  const o = makeCanvas(c.width, c.height);
+  o.res = c.res || 1;
+  const x = ctxOf(o);
+  x.translate(0, c.height);
+  x.scale(1, -1);
+  x.drawImage(c, 0, 0);
+  return o;
+}
 
 // しろく ひかる（ダメージの てんめつ）
 export function whiteCopy(c, color = '#ffffff') {

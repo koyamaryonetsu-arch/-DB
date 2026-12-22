@@ -32,6 +32,17 @@ export function rewardSteps(q) {
     ['call', (run) => run.say(`★ ${run.owner.char.name}は、称号「${r.title}」を手に入れた！\n（メニューの「クエスト」の、終わったたのまれごとで見られる）`)],
   ];
 }
+// 負けた ボスが 目を 回す 場面（b … ボスの 所・sprite … 'jq_b_frog' など・o … { flip: ひっくり返る, dx: よこへ ころがる, lift: 星の 高さ }）。さいごに koEnd() で けす（第135回 F6）
+export function koBoss(b, sprite, o = {}) {
+  const e = { x: b.x + (o.dx || 0), y: b.y };
+  return [
+    look({ x: b.x + (o.dx || 0) / 2, y: b.y - 0.5 }), put('ko', `mon:${sprite}`, b), ...hop(['ko'], [b], 1), ['sfx', 'smash'],
+    ...(o.flip || o.dx ? [go('ko', [[(b.x + e.x) / 2, b.y, 1], [e.x, e.y, 0]], { speed: 5, keepDir: true })] : []),
+    ...(o.flip ? [...rm('ko'), put('ko', `monv:${sprite}`, e)] : []), ['shake'],
+    put('st', 'mon:jq_dizzy', e, { lift: o.lift ?? 1.7, shadow: false }), W(500),
+  ];
+}
+export const koEnd = () => rm('ko', 'st');
 // 小さな ダンジョンの 入り口（入り口の 物に 話す → 中へ）
 export const entry = (id, look) => (x) => {
   const e = JQ_ENTRIES[id];

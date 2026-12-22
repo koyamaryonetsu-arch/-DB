@@ -357,11 +357,18 @@ export function jqLvScale(m, L, adj = MONSTERS_JQ[m.species]?.lvAdj) {
   m.rewardK = jqAdjK(JQ_REWARD_K.slice(1), L) / jqAdjK(JQ_REWARD_K.slice(1), from);
   return m;
 }
+// 前ぶれの ない 1回の 行動で 1人が 受ける ダメージの 頭打ち（最大HPに 対する わりあい。from を こえた ぶんは k だけ・top まで）
+export const JQ_SOFT = { from: 0.6, k: 0.4, top: 0.9 };
 // 戦いの 中で 魔物を 合わせる（world/battles.js の startFixedBattle・tools/sim-job-quests.mjs）。L … 平均Lv・n … 人数（1〜5。scaleByPeople と 同じ 数え方）
 //   呼ばれて 出てくる 手下（helperPeople … [1人, …, 5人] の HP・攻撃の 倍率）は 戦いの 始めの 人数あわせ（scaleByPeople）に 入らないので ここで 合わせる
 export function jqBattleMod(L, n) {
   return (m) => {
     jqLvScale(m, L);
+    // 第135回 F6: 前ぶれの ない 攻撃は 満タンから 1発で たおさない・前ぶれの ある 大技は 強く（battle.js の softHit）
+    m.soft = JQ_SOFT;
+    m.rest = true; // 味方の 番が 来る 前に 4回も 5回も つづけて 動かない（battle-pace.js の foeRest）
+    const tell = MONSTERS_JQ[m.species]?.lvAdj?.tell;
+    if (tell) m.tellK = jqAdjK(tell, L);
     // peopleHi … Lv100 から 先の 人数の 表（people は Lv58 で 合わせた 表。あいだは まぜる）。scaleByPeople が あとで people を かけるので、ここで その わりあいを かけて おく
     const me0 = MONSTERS_JQ[m.species];
     if (me0?.peopleHi && me0.people && n >= 1 && L > JQ_BASE_LV) {
