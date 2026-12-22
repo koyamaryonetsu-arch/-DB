@@ -201,7 +201,8 @@ function importCaseEmails() {
         return;
       }
       if (known.kind === 'case') nKnown++;
-      var knownRows = (known.caseIds || []).map(function (id) { return fetchCaseById_(id); }).filter(function (r) { return !!r; });
+      var knownRows = (known.caseIds || []).map(function (id) { return fetchCaseById_(id); })
+        .filter(function (r, i, a) { return !!r && a.findIndex(function (x) { return x && String(x.id) === String(r.id); }) === i; });   // 統合で同じ案件になったものは1件に
       if (known.kind === 'case' && !knownRows.length) {
         // 案件が削除されている（人が消した）→ 作り直さない
         th.addLabel(lblDup); nDup++;
@@ -487,7 +488,19 @@ function pruneThreadMemory_() {
 // 案件1件を取得（記録の案件が残っているか・更新の基準にする）
 function fetchCaseById_(id) {
   var rows = queryCases_('id=eq.' + encodeURIComponent(id));
+  if (rows && rows.length) return rows[0];
+  // 重複でほかの案件に統合されていたら、統合先の案件（統合元のメールに来た返信も、統合先の続きとして取り込む。2026-12-23）
+  var to = mergedInto_(id);
+  rows = to ? queryCases_('id=eq.' + encodeURIComponent(to)) : null;
   return rows && rows.length ? rows[0] : null;
+}
+function mergedInto_(id) {
+  try {
+    var key = cfg_('SUPABASE_SERVICE_ROLE_KEY'); if (!key) return '';
+    var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/case_merges?select=dst_id&src_id=eq.' + encodeURIComponent(id), { headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    if (r.getResponseCode() >= 300) return '';   // 表がまだ（SETUP_CASE_MERGE.sql の前）
+    var j = JSON.parse(r.getContentText()) || []; return j[0] ? String(j[0].dst_id) : '';
+  } catch (e) { return ''; }
 }
 function fetchPendingRows_(filter) {
   var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
