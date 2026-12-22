@@ -227,10 +227,10 @@ export const JOB_QUESTS = [
     reward: { item: 'jq_kishou_vane', goods: [[QV_ITEM.jobSeed, 2]], gold: 5000, medals: 3, title: 'ウィンデルのお天気名人' },
     clues: [
       { k: 'c1', at: 'jq_kishou_chart', text: '都の北西の、風に飛ばされた天気の早見表を見つけよう' },
-      { k: 'c2', at: 'jq_kishou_crows', text: '都の外の西の山道で、風に乗ってにげるかざみガラスを追いかけよう' },
+      { k: 'c2', at: 'jq_kishou_crows', now: (f) => (f('jq_kishou_k1') ? '' : null), text: '都の外の西の山道で、風に乗ってにげるかざみガラスを追いかけよう' },
       { k: 'c3', at: 'jq_kishou_gear', text: '大風車の中の、止まった歯車を調べよう' },
     ],
-    skill: { at: 'jq_kishou_hill', text: '雨雲の動きと風車を見て、夕方に大凧を上げる場所を決めよう（気象予報士の出番）' },
+    skill: { at: 'jq_kishou_hill', text: '雨雲の動きと、かざぐるまの回り方を見て、夕方に大凧を上げる場所を決めよう（気象予報士の出番）' },
     boss: { at: 'jq_kishou_bossmon', text: '広場の空に居座る、嵐雲の大入道と戦おう' },
   },
 ];
@@ -280,7 +280,7 @@ export function jqSubQuests(c, f) {
     if (st === 1) {
       const left = q.clues.filter((x) => !f(jqf(q, x.k)));
       const now = left[0];
-      out.push({ ...base, find: now.now?.(f) || now.at, ready: false, text: `${now.text}（${3 - left.length}/3）`, hint: `${now.text}。${left.length > 1 ? `ほかに、${left.slice(1).map((x) => x.text).join('、')}。` : ''}` });
+      out.push({ ...base, find: now.now?.(f) ?? now.at, ready: false, text: `${now.text}（${3 - left.length}/3）`, hint: `${now.text}。${left.length > 1 ? `ほかに、${left.slice(1).map((x) => x.text).join('、')}。` : ''}` });
     } else if (st === 2) {
       out.push({ ...base, find: q.skill.at, ready: false, text: q.skill.text, hint: `${q.skill.text}。${q.job}をマスターした人か、今${q.job}の系統の人が、パーティーにいるとできる。` });
     } else if (st === 3) {

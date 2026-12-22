@@ -943,7 +943,7 @@ const kishouHost = (x) => {
   if (st === 5) return S(SOYOKA, '見て、凧が、まだあんなに高く上がってる！', 'これからは、毎朝、観測台で、雲と風を見ることにしたの。\n空は、ちゃんと教えてくれるのね！');
   if (st === 4) {
     const c = mid(19, 17);
-    const kites = [['kite_r', -4, 2.6], ['kite_b', 4, 3], ['kite_y', -2.4, 3.8], ['kite_g', 2.6, 4]].map(([a, dx, l], i) => [`k${i}`, `mon:jq_${a}`, { x: c.x + dx, y: c.y + 1.2 }, l]);
+    const kites = [['kite_r', -4, 2.4], ['kite_b', 4, 2.8], ['kite_y', -2.4, 3.2], ['kite_g', 2.6, 3.4], ['kite_b', -3.4, 4.4], ['kite_y', 3.6, 4.6], ['kite_r', 1.6, 2], ['kite_g', -1.4, 2.2]].map(([a, dx, l], i) => [`k${i}`, `mon:jq_${a}`, { x: c.x + dx, y: c.y + 1.2 }, l]);
     const folk = [['f0', 'boy', { x: c.x - 3, y: c.y + 2.4 }], ['f1', 'girl', { x: c.x - 1.4, y: c.y + 2.8 }], ['f2', 'oldman', { x: c.x + 1.4, y: c.y + 2.8 }], ['f3', 'woman', { x: c.x + 3, y: c.y + 2.4 }]];
     return [
       ...S(SOYOKA, '嵐雲が、消えた…！', 'さあ、夕方よ。風まつりの、始まり！'),
@@ -963,10 +963,10 @@ const kishouHost = (x) => {
   }
   if (st === 3) return S(SOYOKA, '空に、嵐雲の大入道が…！', 'あいつの大つむじ風は、強くした力を、吹き飛ばしてしまうの。\n雲だから、風で散らせるはずよ！');
   if (st === 2) {
-    if (x.flag('jq_kishou_hold')) return S(SOYOKA, '大凧の台を、いい場所に置いてね！', '観測台からは、雲の動きを、何度でも見られるわ。\n風車も、回り方が、場所でちがうみたい。');
+    if (x.flag('jq_kishou_hold')) return S(SOYOKA, '大凧の台を、いい場所に置いてね！', '観測台からは、雲の動きを、何度でも見られるわ。\nかざぐるまも、回り方が、場所でちがうみたい。');
     return [
       ...S(SOYOKA, '早見表も、雨量計も、大風車も、そろったわね！', '大凧を上げるのは、明日の夕方。\nどこで上げればいいか、予報してほしいの。'),
-      ...S(SOYOKA, '場所は、風車の立っている、4つの所のどれか。\n風がないと上がらないし、雨にぬれたら、破れちゃう。'),
+      ...S(SOYOKA, '場所は、色とりどりのかざぐるまが立っている、\n4つの所のどれか。', '風がないと上がらないし、雨にぬれたら、破れちゃう。'),
       ...(pro ? S(SOYOKA, `${pro.name}、まずは、観測台で、雲を見て！\n大凧の台は、観測台のそばにあるわ。`) : need(QK)),
     ];
   }
@@ -987,7 +987,7 @@ const kishouChart = (x) => {
   return [
     ...N('しげみに、紙がひっかかって、ぱたぱたゆれている。', '…天気の早見表だ！'),
     ['item', 'jq_kishou_chart', 1],
-    ...N('「風車が速く回る所は、風が強い。\n凧は、強い風がないと、上がらない」', '「雨雲は、一日じゅう、同じ向きへ、同じ速さで流れる」'),
+    ...N('「かざぐるまが速く回る所は、風が強い。\n凧は、強い風がないと、上がらない」', '「雨雲は、一日じゅう、同じ向きへ、同じ速さで流れる」'),
     ...clueGot(x, QK, 'c1'),
   ];
 };
@@ -1038,7 +1038,7 @@ const kishouGear = (x) => {
     ...S('ちび雲', 'ゴロ！？見つかっちゃった！\nおやぶーん！'),
     go('c', up({ x: g.x + 7, y: g.y + 3 }, 3), { speed: 6 }), ...rm('c'),
     ...N('つまった雲が、ぴゅーっと飛んでいった。', 'ごとん、ごとん…。歯車が、また回り始めた！'),
-    ...N('かべに、古い紙がはってある。\n「都の風車は、立っている場所で、回り方がちがう。\n大風車がこわれると、天気もくるう」'),
+    ...N('かべに、古い紙がはってある。\n「都の風は、場所によって、強さがちがう。\n大風車がこわれると、天気もくるう」'),
     ...clueGot(x, QK, 'c3'),
   ];
 };
@@ -1063,7 +1063,7 @@ const kishouHill = (x) => {
     ...N('観測台に上がって、空を見た。\n（雨雲がどこにいるか、よく覚えよう）'),
     look({ x: m.x, y: m.y + 1 }), put('cl', 'mon:jq_rain', m, { lift: 2.2 }), ['sfx', 'splash'], W(500),
     ...N('朝。雨雲は、ここにいる。'),
-    look({ x: (m.x + n.x) / 2, y: m.y + 1 }), fly('cl', up(n, 2.2), { speed: 5, keepDir: true }), W(700), look({ x: n.x, y: n.y + 1 }), W(1300),
+    look({ x: (m.x + n.x) / 2, y: m.y + 1 }), go('cl', up({ x: (m.x + n.x) / 2, y: (m.y + n.y) / 2 }, 2.2), { speed: 5, keepDir: true }), look({ x: n.x, y: n.y + 1 }), go('cl', up(n, 2.2), { speed: 5, keepDir: true }), W(300),
     ...N('昼。雨雲は、ここまで来た。'),
     ...rm('cl'), ['look'],
     ['flag', 'jq_kishou_seen'], ['sync'], dirty,
@@ -1076,9 +1076,9 @@ const kishouStand = (x) => {
   if (x.flag('jq_kishou_hold')) return N('大凧の台が、置いてあった所だ。');
   if (!jqPro(x, QK)) return [...N('大凧の台だ。凧の糸を、ここに結ぶ。'), ...need(QK)];
   if (!x.flag('jq_kishou_seen')) return N('大凧の台だ。凧の糸を、ここに結ぶ。', '（まずは、観測台で、空を見よう）');
-  return [...hide('jq_kishou_stand'), ['sfx', 'item'], ['flag', 'jq_kishou_hold'], ['sync'], dirty, ...N('大凧の台を、よいしょと持ち上げた！', '（風車の立っている所を調べて、置く場所を決めよう）')];
+  return [...hide('jq_kishou_stand'), ['sfx', 'item'], ['flag', 'jq_kishou_hold'], ['sync'], dirty, ...N('大凧の台を、よいしょと持ち上げた！', '（かざぐるまの立っている所を調べて、置く場所を決めよう）')];
 };
-const WIND_TEXT = ['風車は、止まったままだ。\n草も、ゆれていない。', '風車は、ゆっくり回っている。\nそよそよと、優しい風だ。', '風車が、びゅんびゅん回っている！\nぼうしが、飛ばされそうだ。'];
+const WIND_TEXT = ['かざぐるまは、止まったままだ。\n風が、ぴたりとやんでいる。', 'かざぐるまは、ゆっくり回っている。\nそよそよと、優しい風だ。', 'かざぐるまが、びゅんびゅん回っている！\nぼうしが、飛ばされそうだ。'];
 const kishouSpot = (s) => (x) => {
   const st = stageOf(x, QK);
   const say = N(`${s.name}だ。`, WIND_TEXT[s.wind]);
@@ -1092,7 +1092,7 @@ const kishouSpot = (s) => (x) => {
   const evening = [
     ['sfx', 'step'], put('st', 'mon:jq_stand', stand), put('ki', 'mon:jq_kite_big', { x: stand.x, y: stand.y + 0.1 }, { shadow: false }), ...N('台を置いて、大凧をつないだ。\n…そして、夕方になった。'),
     // 昼の 所から 夕方の 所へ、雨雲が 流れる
-    look({ x: (n.x + e.x) / 2, y: n.y + 1 }), put('cl', 'mon:jq_rain', n, { lift: 2.2 }), fly('cl', up(e, 2.2), { speed: 6, keepDir: true }), W(2200), look({ x: p.x, y: p.y - 0.5 }), W(300),
+    look({ x: (n.x + e.x) / 2, y: n.y + 1 }), put('cl', 'mon:jq_rain', n, { lift: 2.2 }), go('cl', up({ x: (n.x + e.x) / 2, y: (n.y + e.y) / 2 }, 2.2), { speed: 6, keepDir: true }), look({ x: e.x, y: e.y }), go('cl', up(e, 2.2), { speed: 6, keepDir: true }), W(300), look({ x: p.x, y: p.y - 0.5 }), W(300),
   ];
   const back = (lines) => [...lines, ...rm('st', 'ki', 'cl'), ['look'], ...N('（台は、また持った。ほかの場所も、考えてみよう）')];
   return [
@@ -1109,10 +1109,10 @@ const kishouSpot = (s) => (x) => {
                 ...S(SOYOKA, 'すごい！予報が、当たったわ！'),
                 ['bgm', null], ['shake'], ['sfx', 'thunder'], ['night', true], ...rm('cl'),
                 ...N('そのとき、空が、急に真っ暗になった！'),
-                put('bo', 'mon:jq_b_cloud', { x: b.x, y: b.y - 1 }, { lift: 7, shadow: false }), fly('ki', up({ x: stand.x, y: stand.y }, 0), { speed: 5, keepDir: true }), go('bo', up(b, 0), { speed: 5, keepDir: true }), ['shake'],
+                put('bo', 'mon:jq_b_cloud', { x: b.x, y: b.y - 1 }, { lift: 7, shadow: false }), go('ki', up({ x: stand.x - 3, y: stand.y + 1 }, 0), { speed: 6, keepDir: true }), ...rm('ki'), go('bo', up(b, 0), { speed: 5, keepDir: true }), ['shake'],
                 ['flag', F(QK, 'skill')], ['sync'], dirty, ...rm('bo'),
                 ['showMon', 'jq_b_cloud'], ...S(CLOUD, 'ゴロゴロ…！天気を読まれたら、いたずらできないじゃないか！\n風まつりなんか、吹き飛ばしてやる！'), ['showMon', null],
-                ...rm('st', 'ki'), ['night', false],
+                ...rm('st'), ['night', false],
                 ...bossSteps(QK, kishouBossTalk),
                 ['look'],
               ]),

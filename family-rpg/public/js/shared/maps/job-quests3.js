@@ -127,9 +127,9 @@ export const JQ3_NPCS = [
   ['c13c_town', 'jq_kishou_kid2', '凧を持った子ども', 'girl', 'jq_kishou_kids', 37, 11, { show: done('kishou') }],
   // 大凧を 上げる 所 4つ（風ぐるまの 回り方が ちがう。そばの 旗を 調べて 台を 置く）
   ...KISHOU_SPOTS.map((s) => ['c13c_town', `jq_kishou_s_${s.k}`, s.name, `mon:jq_pin_${s.wind}`, `jq_kishou_s_${s.k}`, s.at[0], s.at[1], { show: { all: [F('kishou', 'on')] }, fixed: true }]),
-  ['c13c_town', 'jq_kishou_stand', '大凧の台', 'mon:jq_stand', 'jq_kishou_stand', 33, 9, { show: { all: ['c1', 'c2', 'c3'].map((k) => F('kishou', k)), not: [F('kishou', 'skill')] }, fixed: true }],
+  ['c13c_town', 'jq_kishou_stand', '大凧の台', 'mon:jq_stand', 'jq_kishou_stand', 33, 9, { show: { all: ['c1', 'c2', 'c3'].map((k) => F('kishou', k)), not: [F('kishou', 'skill'), 'jq_kishou_hold'] }, fixed: true }],
   // 風まつりの あと: 空に 凧が 上がった ままに なる
-  ...[['kite_big', 19, 15, 4.2], ['kite_r', 15, 15, 3.4], ['kite_b', 23, 16, 3.8], ['kite_y', 26, 14, 2.8], ['kite_g', 12, 17, 2.6], ['kite_r', 30, 16, 3.2], ['kite_y', 9, 14, 3.6], ['kite_b', 34, 12, 2.4]].map(([a, x, y, lift], i) => ['c13c_town', `jq_kishou_kite${i}`, '凧', `mon:jq_${a}`, 'jq_kishou_kids', x, y, { show: done('kishou'), deco: true, lift }]),
+  ...[['kite_big', 21, 18, 2.4], ['kite_r', 16, 18, 2.2], ['kite_b', 25, 18, 2.6], ['kite_y', 27, 16, 2.2], ['kite_g', 12, 18, 2.4], ['kite_r', 32, 17, 2.4], ['kite_y', 9, 16, 2.2], ['kite_b', 34, 13, 2]].map(([a, x, y, lift], i) => ['c13c_town', `jq_kishou_kite${i}`, '凧', `mon:jq_${a}`, 'jq_kishou_kids', x, y, { show: done('kishou'), deco: true, lift }]),
   // かざみガラス（風下へ とんで いく。はじめの 所から 3回 追いかける）
   ...KISHOU_PERCH.map(([x, y], i) => ['c13c_field', i ? `jq_kishou_crow${i}` : 'jq_kishou_crows', '雨量計を持ったかざみガラス', 'mon:c13c_crow', i < KISHOU_PERCH.length - 1 ? `jq_kishou_crow${i}` : 'jq_kishou_crows', x, y, { show: { all: [F('kishou', 'on'), ...(i ? [kishouPerch(i)] : [])], not: [F('kishou', 'c2'), ...(i < KISHOU_PERCH.length - 1 ? [kishouPerch(i + 1)] : [])] }, fixed: true }]),
 ];
