@@ -4,14 +4,14 @@
 //   ・メニューの「強さ」（nowBonusBox）: 今 ついて いる ボーナスの 合計 だけを 1つの 一覧で（わけの 言葉は 出さない）
 //   スマホの たてでも 切れない ように 1つずつ 行を 分けて、行の 中は おり返す
 // 第133回 G2: 格ごとの 合計と 上限（「基本職から +4%（上限+6%）」。たたんで おく）・職業突破（「突破2：技の強さ+20%・いつも効く率90%」）
-import { el } from './dom.js?v=e46b1f818ade';
-import { jobLabel } from '../../shared/job-label.js?v=e46b1f818ade';
-import { JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=e46b1f818ade';
-import { jobLevelCap, jobTopCap, trialJob, TRIALS } from '../../shared/data/job-trials.js?v=e46b1f818ade';
+import { el } from './dom.js?v=ffde3a3f3031';
+import { jobLabel } from '../../shared/job-label.js?v=ffde3a3f3031';
+import { JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=ffde3a3f3031';
+import { jobLevelCap, jobTopCap, trialJob, TRIALS } from '../../shared/data/job-trials.js?v=ffde3a3f3031';
 import {
   growthOf, jobBonus, nextGrant, masterShare, bonusName, fmtBonus, fmtBonusList, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS,
   TIER_RATE, TRIAL_RATE_UP, masterRate, rateIn, breakCount, breakText, rateNote,
-} from '../../shared/job-bonus.js?v=e46b1f818ade';
+} from '../../shared/job-bonus.js?v=ffde3a3f3031';
 
 const CSS = `
 .jbv { margin: 0.5em 0; padding: 0.35em 0.5em; border: 1px dashed var(--muted, #888); border-radius: 6px; }

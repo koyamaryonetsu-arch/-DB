@@ -7,15 +7,15 @@
 //   → 塔の 上で 大時計が 動き出す・ゼンマイの 声 →「第6章の続きはアップデートで！」（c6_heart）
 // 魔物・きまった 戦い（carillon）・品・リオンの 強さ（RION_GUEST）は B（戦い・品）が 作る（plan-ch6.md の 15）
 // このファイルは story-ch6.js・story-ch6b.js を 読まない（story-ch6.js・story-ch6b.js が ここを 読んで まぜる）
-import { MAPS } from '../maps/index.js?v=e46b1f818ade';
-import { PAST_ID } from '../maps/past.js?v=e46b1f818ade';
-import { C6B } from '../maps/hoshimichi.js?v=e46b1f818ade';
+import { MAPS } from '../maps/index.js?v=ffde3a3f3031';
+import { PAST_ID } from '../maps/past.js?v=ffde3a3f3031';
+import { C6B } from '../maps/hoshimichi.js?v=ffde3a3f3031';
 import {
   C6C, BELL_NEWS, MURAL6, TF, HOUR, TURN3, OPEN5, WAIT5, TBOSS, TK_POS, TK_OUT, TK_FLOORS, TK_LINK, TK_BOSS_FLOOR, LINK_TOWER,
   MURAL_NEW_AT, VANE_AT, CLOCKS, handCells, hourOf, hourWord, tkMapId,
-} from '../maps/tokei.js?v=e46b1f818ade';
-import { unstickAll } from '../world/hazards.js?v=e46b1f818ade';
-import { partyOf } from '../world/party.js?v=e46b1f818ade';
+} from '../maps/tokei.js?v=ffde3a3f3031';
+import { unstickAll } from '../world/hazards.js?v=ffde3a3f3031';
+import { partyOf } from '../world/party.js?v=ffde3a3f3031';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

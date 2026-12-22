@@ -1,23 +1,23 @@
 // 馬車（サーバーの きまり）: もらう・乗りかえ・総入れかえ・経験値の おすそわけ・たたかいでの いれかえ
 //   きまりの せつめいは data/wagon.js
-import { MAPS } from '../maps/index.js?v=e46b1f818ade';
-import { scaleExp } from '../data/difficulty.js?v=e46b1f818ade';
-import { expGain, battleCatchLv } from '../data/exp-slow.js?v=e46b1f818ade';
-import { COMPANION_SLOTS } from '../data/companions.js?v=e46b1f818ade';
-import { JOBS } from '../data/jobs.js?v=e46b1f818ade';
-import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=e46b1f818ade';
-import { computeStats, fullHeal } from '../stats.js?v=e46b1f818ade';
-import { pub } from '../battle.js?v=e46b1f818ade';
+import { MAPS } from '../maps/index.js?v=ffde3a3f3031';
+import { scaleExp } from '../data/difficulty.js?v=ffde3a3f3031';
+import { expGain, battleCatchLv } from '../data/exp-slow.js?v=ffde3a3f3031';
+import { COMPANION_SLOTS } from '../data/companions.js?v=ffde3a3f3031';
+import { JOBS } from '../data/jobs.js?v=ffde3a3f3031';
+import { WAGON_SLOTS, wagonExpRate, hasWagon, cleanWagon, wagonMapOk } from '../data/wagon.js?v=ffde3a3f3031';
+import { computeStats, fullHeal } from '../stats.js?v=ffde3a3f3031';
+import { pub } from '../battle.js?v=ffde3a3f3031';
 import {
   partyOf, companionOf, ensureCompanions, stowGear, afterRosterChange, syncParty, nameOfKey, supportInfo,
   famCopy, humanCharIds, dropMissingFam, creditSupportOwner, PARTY_MAX, BATTLE_FILL,
-} from './party.js?v=e46b1f818ade';
+} from './party.js?v=ffde3a3f3031';
 // 第51回 B: 家族のけいじ板（入れかえで ぬけた 人の ひらめき技）
-import { boardHirameki } from './family-board.js?v=e46b1f818ade';
+import { boardHirameki } from './family-board.js?v=ffde3a3f3031';
 // 第51回 F: 幻の職業の 記録（馬車に もどる 自分の キャラの ぶん）
-import { addFeats } from './phantom.js?v=e46b1f818ade';
+import { addFeats } from './phantom.js?v=ffde3a3f3031';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
-import { favLearned } from '../favorites.js?v=e46b1f818ade';
+import { favLearned } from '../favorites.js?v=ffde3a3f3031';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');

@@ -7,13 +7,13 @@
 // 島と 神殿の 魔物・きまった 戦い gaia_eater・ランク8の 店の 品・神殿の 宝箱の ★の 品は B（戦い・品）が 作る（plan-ch5.md の 13）
 import {
   K5, HANONO_SEEN, KUMOI_VANES, KUMOI_JUNCTIONS, KUMOI_POS, HANONO_POS,
-} from '../maps/kumoi.js?v=e46b1f818ade';
+} from '../maps/kumoi.js?v=ffde3a3f3031';
 import {
   RF, RUIN_FLOORS, RUIN_POS, RUIN_OUT, TILTS, SCALES, LADDER_FLAG, ruinMapId,
-} from '../maps/sink-ruin.js?v=e46b1f818ade';
-import { innSteps } from './inn.js?v=e46b1f818ade';
+} from '../maps/sink-ruin.js?v=ffde3a3f3031';
+import { innSteps } from './inn.js?v=ffde3a3f3031';
 // 第5章 Step 6・7: 本物の ノクトに 会った あとの 長ソラネ・ピピ（story-earth.js）
-import { soraneEarth, pipiEarth } from './story-earth.js?v=e46b1f818ade';
+import { soraneEarth, pipiEarth } from './story-earth.js?v=ffde3a3f3031';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

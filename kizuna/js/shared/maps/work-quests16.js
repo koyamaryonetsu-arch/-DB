@@ -7,9 +7,9 @@
 //   61. ランプールの、影絵しばい（旅芸人の 流れ。酒場の 仲間〈旅芸人〉でも できる）… 場面 0 の あと から
 //
 // フラグは いらい 1つに 2こだけ（受けた・すんだ。引っこしコードを のばさない）
-import { npc } from './npc.js?v=e46b1f818ade';
-import { C13B } from './c13b-flags.js?v=e46b1f818ade';
-import { C13B_MAP } from './c13b-names.js?v=e46b1f818ade';
+import { npc } from './npc.js?v=ffde3a3f3031';
+import { C13B } from './c13b-flags.js?v=ffde3a3f3031';
+import { C13B_MAP } from './c13b-names.js?v=ffde3a3f3031';
 
 // ───────────── フラグ（セーブに のこるので かえない）─────────────
 export const WQ16_OPEN = { ylamp: C13B.start, ykids: C13B.start, kagee: C13B.start };

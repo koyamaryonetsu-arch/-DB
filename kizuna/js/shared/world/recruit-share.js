@@ -10,11 +10,11 @@
 //   - 酒場が いっぱい（ROSTER_MAX）なら、その 人に ふだんと 同じ「どうする？」の まどを 出す（第131回 M。下の befriendWait）
 // ・知らせ: 遊んでいる 人には その 場で（戦いの けっかを とじてから）。今 いない 人は c.tavernNews に のこし、
 //   つぎに 入った ときに 出す（world.js の takeTavernNews）
-import { MONSTERS } from '../data/monsters.js?v=e46b1f818ade';
-import { addMonsterEntry } from './party.js?v=e46b1f818ade';
-import { MONSTER_FRIENDS } from '../data/companions.js?v=e46b1f818ade';
+import { MONSTERS } from '../data/monsters.js?v=ffde3a3f3031';
+import { addMonsterEntry } from './party.js?v=ffde3a3f3031';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=ffde3a3f3031';
 // 第50回 N6: 家族から もらった 道具の 知らせも 同じ 所に のこす（world/gift.js）
-import { giftNewsText } from './gift.js?v=e46b1f818ade';
+import { giftNewsText } from './gift.js?v=ffde3a3f3031';
 
 export const TAVERN_NEWS_MAX = 10;
 

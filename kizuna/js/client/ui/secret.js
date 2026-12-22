@@ -1,8 +1,8 @@
 // ひみつのダンジョンの「家族の記録の板」（入口の 広間。world/secret.js の boardData）
 //   data.rows … 深い じゅん（家族サーバーでは 家族みんな、ひとりの サイトでは 自分の キャラたち）
 //   data.me   … 自分の 記録
-import { el, ListMenu } from './dom.js?v=e46b1f818ade';
-import { sdDate, sdStartText } from '../../shared/data/secret.js?v=e46b1f818ade';
+import { el, ListMenu } from './dom.js?v=ffde3a3f3031';
+import { sdDate, sdStartText } from '../../shared/data/secret.js?v=ffde3a3f3031';
 
 export function sdBoardUI(game, data) {
   return new Promise((resolve) => {

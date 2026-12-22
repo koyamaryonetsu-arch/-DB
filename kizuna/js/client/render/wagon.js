@@ -1,11 +1,11 @@
 // 馬車（ほろ馬車と 馬）の ドット絵と、パーティーの うしろを ついてくる うごき
 //   よこむきは left を かく（right は はんてん）。down は 馬が てまえ、up は 馬車の うしろが てまえ
-import { Painter, scale2x, rimShade, outline2, flipCanvas } from './pixel.js?v=e46b1f818ade';
-import { MAPS, tileAt, onWater } from '../../shared/maps/index.js?v=e46b1f818ade';
-import { PLACES } from '../../shared/maps/overworld.js?v=e46b1f818ade';
-import { SEA_PLACES } from '../../shared/maps/ch2.js?v=e46b1f818ade';
-import { T } from '../../shared/tiles.js?v=e46b1f818ade';
-import { wagonMapOk } from '../../shared/data/wagon.js?v=e46b1f818ade';
+import { Painter, scale2x, rimShade, outline2, flipCanvas } from './pixel.js?v=ffde3a3f3031';
+import { MAPS, tileAt, onWater } from '../../shared/maps/index.js?v=ffde3a3f3031';
+import { PLACES } from '../../shared/maps/overworld.js?v=ffde3a3f3031';
+import { SEA_PLACES } from '../../shared/maps/ch2.js?v=ffde3a3f3031';
+import { T } from '../../shared/tiles.js?v=ffde3a3f3031';
+import { wagonMapOk } from '../../shared/data/wagon.js?v=ffde3a3f3031';
 
 const OUT = '#1b1330';
 const C = {

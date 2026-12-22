@@ -5,8 +5,8 @@
 //   ヒカリゴケの里（第3部・大地の下）・かれ川の村（第4部 第1章）・ハーベスタ（第4部 第2章）・ランプール（第4部 第2章）
 // ・どの 人も 物も、その 町に 行ける ころ（q.open）から 出る
 // ・fixed … openSpot で ずらさない（なぞなぞの かくし場所。目じるしの となりに ぴったり 置く）
-import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=e46b1f818ade';
-import { grid } from './fq-kit.js?v=e46b1f818ade';
+import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=ffde3a3f3031';
+import { grid } from './fq-kit.js?v=ffde3a3f3031';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);

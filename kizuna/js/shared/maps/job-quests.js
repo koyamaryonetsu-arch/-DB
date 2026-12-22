@@ -4,14 +4,14 @@
 // ・小さな ダンジョンは べつの 小さな マップ（fq-kit.js の room）。入り口は 町や フィールドの「入り口の 物」に 話して 入る（teleport）。
 //   出口は 下の 階だん（入り口の 物の となりに もどる）。宝箱は お金（種は 物語の 宝箱で へらした ので 入れない … test/seeds-r50）
 // ・maps/index.js の buildMaps から（ほかの マップが そろった あと）。第1部 クリア（c5_clear）の あとに 出る
-import { npc } from './npc.js?v=e46b1f818ade';
-import { openSpot } from './labyrinth.js?v=e46b1f818ade';
-import { TILE_INFO } from '../tiles.js?v=e46b1f818ade';
-import { room, grid } from './fq-kit.js?v=e46b1f818ade';
-import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js?v=e46b1f818ade';
+import { npc } from './npc.js?v=ffde3a3f3031';
+import { openSpot } from './labyrinth.js?v=ffde3a3f3031';
+import { TILE_INFO } from '../tiles.js?v=ffde3a3f3031';
+import { room, grid } from './fq-kit.js?v=ffde3a3f3031';
+import { JOB_QUESTS, JQ_OPEN, jqf } from '../data/job-quests.js?v=ffde3a3f3031';
 // 2回目の 6こ（J2）・3回目の 4こ（J3）の 人・物・小さな ダンジョン
-import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js?v=e46b1f818ade';
-import { JQ3_ROOMS, JQ3_NPCS, JQ3_SAME_SPOT } from './job-quests3.js?v=e46b1f818ade';
+import { JQ2_ROOMS, JQ2_NPCS, JQ2_SAME_SPOT } from './job-quests2.js?v=ffde3a3f3031';
+import { JQ3_ROOMS, JQ3_NPCS, JQ3_SAME_SPOT } from './job-quests3.js?v=ffde3a3f3031';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);

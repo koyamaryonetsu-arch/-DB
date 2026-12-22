@@ -2,10 +2,10 @@
 // ※ ネタバレ注意（docs/plan-ch8.md の 7-3・9）
 // ・時の さけめ（トキネの 話 c8_rift の あと。入ると 時の広間）
 // ・エンディングの あと（c8_solitus）: ほしみの丘に もどった 4人の 勇者の 像
-import { T, TILE_INFO } from '../tiles.js?v=e46b1f818ade';
-import { npc } from './npc.js?v=e46b1f818ade';
-import { C8R, HALL_ID, NOW_FIELD_ID } from './c8r-flags.js?v=e46b1f818ade';
-import { HALL_POS } from './c8r-hall.js?v=e46b1f818ade';
+import { T, TILE_INFO } from '../tiles.js?v=ffde3a3f3031';
+import { npc } from './npc.js?v=ffde3a3f3031';
+import { C8R, HALL_ID, NOW_FIELD_ID } from './c8r-flags.js?v=ffde3a3f3031';
+import { HALL_POS } from './c8r-hall.js?v=ffde3a3f3031';
 
 // 今の ほしみの丘（トキネの そば 57,84）。広間に 着く 所は HALL_ENTER8R
 export const HALL_ENTER8R = { map: HALL_ID, x: HALL_POS.enter.x + 0.5, y: HALL_POS.enter.y + 0.5, dir: 'up' };

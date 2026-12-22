@@ -18,8 +18,8 @@
 // ・c13_feast … わけあう ごちそう（イ長調 84。くり返さない。みんなで まつり。あたたかい。さいごは 高い ラ）
 //
 // メロディは 手で 書く。ベース・きざみ・和音・アルペジオは audio-c9a.js と 同じ 小さな 道具（C9A_TOOLS）で 作る
-import { C9A_TOOLS } from './audio-c9a.js?v=e46b1f818ade';
-import { SEA_MOTIF } from './audio-c12a.js?v=e46b1f818ade';
+import { C9A_TOOLS } from './audio-c9a.js?v=ffde3a3f3031';
+import { SEA_MOTIF } from './audio-c12a.js?v=ffde3a3f3031';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

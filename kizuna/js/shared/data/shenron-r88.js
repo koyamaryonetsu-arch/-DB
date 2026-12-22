@@ -10,10 +10,10 @@
 //   セーブ: c.chests.r88db_<n>（ふつうの 宝箱と 同じ）・c.flags.r88_wish_at（さいごに ねがった 時こく。ミリ秒）・c.flags.r88_wish_n（ねがった 回数）。
 //   どれも 今の 形の まま 引っこしコードで 運べる（transfer-prime.js は かえない）
 //   この ファイルは データと きまりだけ（だいほんは world/shenron-r88.js）
-import { ITEMS, SLOTS, baseItemId } from './items.js?v=e46b1f818ade';
-import { WORKS } from './works.js?v=e46b1f818ade';
-import { gachaWorks, gachaPool } from './gacha-r88.js?v=e46b1f818ade';
-import { DRAGON_BALLS } from './items-r88-dragonball.js?v=e46b1f818ade';
+import { ITEMS, SLOTS, baseItemId } from './items.js?v=ffde3a3f3031';
+import { WORKS } from './works.js?v=ffde3a3f3031';
+import { gachaWorks, gachaPool } from './gacha-r88.js?v=ffde3a3f3031';
+import { DRAGON_BALLS } from './items-r88-dragonball.js?v=ffde3a3f3031';
 
 export { DRAGON_BALLS };
 export const DRAGON_RADAR = 'r88_db_radar';

@@ -8,8 +8,8 @@
 // ・o1Spot    … 上から の スポットライト
 // ・o1Tri     … 光の 三角形（デルタストライク）
 // 画面の 文字は カタカナ・ひらがな・記号だけ（漢字は 出さない）
-import { rnd, clamp01, lerp, easeOut, easeInOut, softGlow, disc } from './axkit.js?v=e46b1f818ade';
-import { prop as g3prop, text as g3text, hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, capLife } from './axfx-g3-kit.js?v=e46b1f818ade';
+import { rnd, clamp01, lerp, easeOut, easeInOut, softGlow, disc } from './axkit.js?v=ffde3a3f3031';
+import { prop as g3prop, text as g3text, hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, capLife } from './axfx-g3-kit.js?v=ffde3a3f3031';
 
 export { hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, capLife, g3prop, g3text };
 
