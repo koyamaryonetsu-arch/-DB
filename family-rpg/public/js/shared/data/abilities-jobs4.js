@@ -622,7 +622,7 @@ export const JOB4_ABILITIES = {
   // ニート「明日から本気出す」
   ne_h_yaru: {
     name: '本気を出した', kana: 'ほんきをだした', kind: 'skill', job: 'neet', mp: 0, target: 'self', hidden: true,
-    effect: { type: 'charge', mult: 3.0 }, desc: '', cast: 'なんと、本当に本気を出した！次の攻撃の威力が3倍！', anim: 'charge',
+    effect: { type: 'charge', mult: 3.0 }, desc: '', cast: 'なんと、本当に本気を出した！', anim: 'charge',
   },
   ne_h_ashita: {
     name: 'やっぱり明日', kana: 'やっぱりあした', kind: 'skill', job: 'neet', mp: 0, target: 'self', hidden: true,

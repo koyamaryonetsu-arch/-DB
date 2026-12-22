@@ -41,6 +41,7 @@ import { c7Kill } from './battle-c7.js';
 import { arenaCond, arenaEffect } from './battle-arena.js';
 // 第51回 C1: 幻の職業の 技（気を ためる・影分身・自動最適化。battle-phantom-a.js）
 import { phantomAEffect, phantomATurnStart } from './battle-phantom-a.js';
+import { calcPhysCharge } from './battle-state-r134.js'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 export const ARGOS = 'argos';
 export const JUDGE = 'm_argos_judge';
@@ -239,7 +240,7 @@ function foreseeHit(b, c, cmd, ev, by, kind) {
     // かわして 反撃
     ev.lines.push(`しかし${A}は、3つの目で動きを見切っていた！`, `${A}は、ひらりとかわして反撃してきた！`);
     (ev.results = ev.results || []).push({ id: by.id, miss: true });
-    const res = b.calcPhys(by, c, { mult: conf.counter ?? 1.3 });
+    const res = calcPhysCharge(b, by, c, { mult: conf.counter ?? 1.3 }, ev);
     if (res.miss) {
       ev.lines.push(`${c.name}はひらりと身をかわした！`);
       ev.results.push({ id: c.id, miss: true });
