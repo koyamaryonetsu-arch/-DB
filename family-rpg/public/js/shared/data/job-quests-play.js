@@ -1076,7 +1076,7 @@ const kishouStand = (x) => {
   if (x.flag('jq_kishou_hold')) return N('大凧の台が、置いてあった所だ。');
   if (!jqPro(x, QK)) return [...N('大凧の台だ。凧の糸を、ここに結ぶ。'), ...need(QK)];
   if (!x.flag('jq_kishou_seen')) return N('大凧の台だ。凧の糸を、ここに結ぶ。', '（まずは、観測台で、空を見よう）');
-  return [...hide('jq_kishou_stand'), ['sfx', 'item'], ['flag', 'jq_kishou_hold'], ['sync'], dirty, ...N('大凧の台を、よいしょと持ち上げた！', '（かざぐるまの立っている所を調べて、置く場所を決めよう）')];
+  return [...hide('jq_kishou_stand'), ['sfx', 'item'], ['flag', 'jq_kishou_hold'], ['sync'], dirty, ...unhide('jq_kishou_stand'), ...N('大凧の台を、よいしょと持ち上げた！', '（かざぐるまの立っている所を調べて、置く場所を決めよう）')];
 };
 const WIND_TEXT = ['かざぐるまは、止まったままだ。\n風が、ぴたりとやんでいる。', 'かざぐるまは、ゆっくり回っている。\nそよそよと、優しい風だ。', 'かざぐるまが、びゅんびゅん回っている！\nぼうしが、飛ばされそうだ。'];
 const kishouSpot = (s) => (x) => {

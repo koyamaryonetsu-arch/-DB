@@ -433,16 +433,17 @@ const markTalk = (k) => ['call', async (run) => {
 }];
 
 // ───── 目標の 行き先（quest-targets.js）─────
-const at = (map, p) => ({ map, x: p.x, y: p.y });
+const at = (map, p, unless) => ({ map, x: p.x, y: p.y, ...(unless ? { unless } : {}) });
 const P = TOWN_POS13C, TP = TOWER_POS13C, F = FIELD_POS13C, V = VILLAGE_POS13C;
 // 国の 目標「四つの王国をめぐろう（残り：…風の国…）」の 行き先（data/story-c13.js が まぜる）
 export const CH13C_GO_TARGETS = [at(C13C_CAPITAL, CAPITAL_WEST13C[0]), at(C13C_MAP.field, F.town[0]), at(TOWN, { x: P.scene.x + 3, y: P.scene.y + 2 })];
+// unless … もう すんだ 所（引いた レバーなど）には しるしを 出さない（第135回 F3。森の門・さくは、この 目標の 時には もう 開いて いるので 行き先に 入れない）
 export const CH13C_OBJECTIVE_TARGETS = {
   [C13C_OBJ.start]: [at(TOWN, { x: P.kingScene.x + 2, y: P.kingScene.y })],
   [C13C_OBJ.king]: [at(C13C_MAP.field, F.village[0]), at(C13C_MAP.village, { x: V.scene.x + 1, y: V.arrive.y })],
-  [C13C_OBJ.village]: [at(C13C_MAP.field, F.fence[0]), at(C13C_MAP.field, F.tower[0]), at(C13C_MAP.tower1, TP[0].lever), at(C13C_MAP.tower1, TP[0].up[0]),
+  [C13C_OBJ.village]: [at(C13C_MAP.field, F.tower[0]), at(C13C_MAP.tower1, TP[0].lever, C13C_MARK.lever1), at(C13C_MAP.tower1, TP[0].up[0]),
     at(C13C_MAP.tower2, { x: TP[1].scene.x, y: TP[1].scene.y + 5 })],
-  [C13C_OBJ.monkeys]: [at(C13C_MAP.tower2, TP[1].up[0]), at(C13C_MAP.tower3, TP[2].lever), at(C13C_MAP.tower3, TP[2].up[0]), at(C13C_MAP.tower4, TP[3].lever),
+  [C13C_OBJ.monkeys]: [at(C13C_MAP.tower2, TP[1].up[0]), at(C13C_MAP.tower3, TP[2].lever, C13C_MARK.lever3), at(C13C_MAP.tower3, TP[2].up[0]), at(C13C_MAP.tower4, TP[3].lever, C13C_MARK.lever4),
     at(C13C_MAP.tower4, TP[3].up[0]), at(C13C_MAP.top, { x: TOP_POS13C.scene.x + 6, y: TOP_POS13C.scene.y })],
   [C13C_OBJ.witch]: [at(TOWN, { x: P.kingScene.x + 2, y: P.kingScene.y })],
 };

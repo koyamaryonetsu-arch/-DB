@@ -143,14 +143,14 @@ export const JQ2_NPCS = [
   ['south', 'jq_pol_gold', '噴水の金貨', 'mon:jq_gold', 'jq_pol_kid', 43, 100, { show: done('pol'), deco: true, lift: 0.4 }],
   ['south', 'jq_pol_jeweler', '宝石屋のおかみさんサリマ', 'woman', 'jq_pol_jeweler', 23, 96, { show: done('pol') }],
   ['south', 'jq_pol_kid', '噴水で遊ぶ子ども', 'boy', 'jq_pol_kid', 45, 101, { show: done('pol'), wander: 1 }],
-  // ── 小学生: ホシフル村（overworld。広場の 黒板・北の 野原に カラス・南の ひみつ基地。なぞなぞの かくし場所は 井戸・南の 立て札・家の 前の つぼ）──
+  // ── 小学生: ホシフル村（overworld。広場の 黒板・北の 野原に カラス・南の ひみつ基地。なぞなぞの かくし場所は 井戸・南の 立て札・家の 中の つぼ）──
   ['overworld', 'jq_kid_host', '村の子どものタケル', 'boy', 'jq_kid_host', 31, 105, { show: open('kid') }],
   ['overworld', 'jq_kid_board', 'いたずら書きの黒板', 'mon:fq_board', 'jq_kid_board', 34, 103, { show: notDone('kid') }],
   ['overworld', 'jq_kid_crows', 'なぞなぞの紙を持ったカラス', 'mon:crow', 'jq_kid_crows', 30, 86, { show: until('kid', 'c2') }],
   ['overworld', 'jq_kid_base_in', '秘密基地のほら穴', 'mon:fq_dig_hole', 'jq_kid_base_in', 18, 117, { show: on('kid'), entry: 'jq_kid_hideout' }],
   ['overworld', 'jq_kid_s1', '井戸のふち', 'none', 'jq_kid_s1', 27, 106, { show: { all: [F('kid', 'c3')], not: [KID_FOUND[0]] }, solid: false, fixed: true }],
   ['overworld', 'jq_kid_s2', '村の南の立て札', 'none', 'jq_kid_s2', 30, 115, { show: { all: [F('kid', 'c3')], not: [KID_FOUND[1]] }, solid: false, fixed: true }],
-  ['overworld', 'jq_kid_s3', '家の前のつぼ', 'none', 'jq_kid_s3', 19, 95, { show: { all: [F('kid', 'c3')], not: [KID_FOUND[2]] }, solid: false, fixed: true }],
+  ['overworld', 'jq_kid_s3', '家の中のつぼ', 'none', 'jq_kid_s3', 19, 95, { show: { all: [F('kid', 'c3')], not: [KID_FOUND[2]] }, solid: false, fixed: true }],
   ['overworld', 'jq_kid_bossmon', 'いたずら大ザル', 'mon:jq_b_monkey', 'jq_kid_boss', 29, 107, { show: bossShow('kid') }],
   ['overworld', 'jq_kid_friend', 'なかよくなった大ザル', 'mon:c13c_monkey', 'jq_kid_friend', 29, 107, { show: done('kid') }],
   ['overworld', 'jq_kid_k1', 'かくれんぼする子ども', 'girl', 'jq_kid_kids', 36, 106, { show: done('kid'), wander: 1 }],
