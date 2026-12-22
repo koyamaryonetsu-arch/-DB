@@ -1,13 +1,13 @@
-// 第131回 R131U（家族の 声 2026-12-13「スマホの時、戦闘中技は8個出るように文字のサイズか、技の紹介文を調整して。今は6個しか出てない」）の CSS。
-//   css/style.css は ほかの 人も かえるので、ここで 入れる。docs/plan-r118-trim.md の「R131U の 実装メモ」
-//   ・スマホの たてむき（タッチ）で 技の 一覧（呪文・特技）を 開いて いる 間（#battle.b-skl。client/battle-r131.js）だけ:
-//     - 上の 説明の まど（.b-info.hasfav）は 2行ぶんの 高さに きめる（カーソルを 動かしても 一覧の 高さが かわらない）。
-//       文が 長い 時は 2行めの おわりで「…」（相手を えらぶ 所では 今までどおり 全部 出る）
-//     - 技の 行は 少し うすく（文字は ほぼ 同じ 大きさ・行の 高さと すきまを 少し 小さく）・見出し（呪文・技）も うすく
-//     - 一覧の 間 だけ: メッセージは 1行・つよさの まどは 2行（名前と 状態／HP と MP の 数）・行動ゲージは 細い 線（とじると 元に もどる）
-//     - 開いた 時は 一覧の 上の はしを 行の 上に そろえる（半分 切れた 行を 上に 出さない。battle-r131.js の alignRows）
-//   ・★お気に入りの 並び替えの ボタン（やめる・▲▼◀▶・置く）は 説明の まどの 中（.fav-sortbar。札の ならびは かえない）
-//   PC・よこむきの スマホは かわらない（たてむきの メディアの 中だけ）
+
+
+
+
+
+
+
+
+
+
 
 const CSS = `
 .b-info .fav-sortbar { display: flex; align-items: center; gap: 0.25em; flex-wrap: wrap; scrollbar-width: none; margin-bottom: 0.15em; }
@@ -49,11 +49,11 @@ const CSS = `
 `;
 
 export function addR131Css() {
-  if (typeof document === 'undefined' || document.getElementById('r131u-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r131u-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r131u-css')) return;
+const st = document.createElement('style');
+st.id = 'r131u-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 
 addR131Css();

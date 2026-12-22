@@ -1,6 +1,6 @@
-// 第78回: 冒険のしおり（client/ui/shiori.js）の CSS。css/style.css は ほかの 人も かえるので、ここで 入れる（よみこんだ ときに 1回だけ）
-//   画面を 大きく 使う まど 1まい（第76回の はり紙・装備の まどと おなじ 考え。小さく まとめない）
-//   よこ画面・PC: のこって いる ことは 2〜3列。たて画面: 1列。どちらも 横には はみ出さない
+
+
+
 const CSS = `
 .shiori-pop {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5;
@@ -85,10 +85,10 @@ const CSS = `
 }
 `;
 function addCss() {
-  if (typeof document === 'undefined' || document.getElementById('r78-shiori-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r78-shiori-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r78-shiori-css')) return;
+const st = document.createElement('style');
+st.id = 'r78-shiori-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 addCss();

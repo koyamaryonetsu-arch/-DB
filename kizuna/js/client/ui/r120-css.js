@@ -1,7 +1,7 @@
-// 第120回 R10（お気に入り 16＋16・お任せの 並び・戦いの 中の 並び替え）の 文と CSS。css/style.css は ほかの 人も かえるので、ここで 入れる
-//   ・メニューの お気に入りの「お任せの並びにもどす」（client/ui/menu.js の skillsView）
-//   ・戦いの ★お気に入りの「並び替え」（client/battle-fav.js。第131回 R131U: 並び替えの ボタンの CSS は ui/r131-css.js）
-// docs/plan-r114-skills-kanji.md の「R10の 実装メモ」
+
+
+
+
 
 export const FAV_AUTO_LABEL = 'お任せの並びにもどす';
 export const FAV_AUTO_INFO = '呪文と技それぞれ、回復→強くする・弱くする→攻撃1体→攻撃全体→そのほかの順に並べる。同じ種類の中は消費MPの少ない順。';
@@ -15,11 +15,11 @@ const CSS = `
 `;
 
 export function addR120Css() {
-  if (typeof document === 'undefined' || document.getElementById('r120-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r120-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r120-css')) return;
+const st = document.createElement('style');
+st.id = 'r120-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 
 addR120Css();

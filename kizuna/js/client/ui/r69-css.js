@@ -1,6 +1,6 @@
-// 第69回（技の 一覧の 見なおし）の CSS。css/style.css は ほかの 人も かえるので、ここで 入れる（よみこんだ ときに 1回だけ）
-//   ・戦いの 技の 一覧の 左右の はしの ◀ ▶（スマホ。client/battle.js の pagerWrap）
-//   ・メニューの お気に入り（戦いと おなじ 列の ならび・つかんで 動かす。client/ui/menu.js の skillsView）
+
+
+
 const CSS = `
 .b-cmd .b-pagewrap { display: flex; align-items: stretch; gap: 0.2em; min-height: 0; }
 .b-cmd .b-pagewrap > .menu { flex: 1 1 auto; min-width: 0; }
@@ -82,11 +82,11 @@ const CSS = `
 `;
 
 export function addR69Css() {
-  if (typeof document === 'undefined' || document.getElementById('r69-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r69-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r69-css')) return;
+const st = document.createElement('style');
+st.id = 'r69-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 
 addR69Css();

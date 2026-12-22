@@ -1,257 +1,259 @@
-// セーブデータの バージョンと ひきつぎ
-//
-// やくそく（これからも ずっと まもる こと）
-// ・あたらしい ゲームは、むかしの セーブを かならず 読める。形を かえた ときは UPGRADES に 手順を たす
-// ・知らない 項目や 知らない 品物・職業・モンスターは けさずに とっておく（stash）。
-//   あとで その ゲームが 知っている ものに なったら もとに もどす
-// ・品物・職業・モンスター・マップの ID は けさない・なまえを かえない
-import { repairGearFx } from '../data/gear-fx.js?v=ffde3a3f3031';
-import { ITEMS, SLOTS } from '../data/items.js?v=ffde3a3f3031';
-import { JOBS } from '../data/jobs.js?v=ffde3a3f3031';
-import { MONSTERS } from '../data/monsters.js?v=ffde3a3f3031';
-import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=ffde3a3f3031';
-import { repairTreasureMaps } from '../data/treasure.js?v=ffde3a3f3031';
-// 第117回 T班: 魔物の 卵（data/eggs.js）
-import { repairEggs } from '../data/eggs.js?v=ffde3a3f3031';
-import { ensureTmClears } from '../data/casino-tier.js?v=ffde3a3f3031';
-import { repairSecret } from '../data/secret.js?v=ffde3a3f3031';
-import { repairAlchemy } from './alchemy.js?v=ffde3a3f3031';
-import { normBank } from './bank.js?v=ffde3a3f3031';
-import { cleanWagon } from '../data/wagon.js?v=ffde3a3f3031';
-import { cleanLookEquip } from '../look-equip.js?v=ffde3a3f3031';
-import { cleanVehicles } from '../data/vehicles.js?v=ffde3a3f3031';
-import { repairTrialInfo } from '../data/job-trials.js?v=ffde3a3f3031';
-import { cleanQuick } from '../data/quick-item.js?v=ffde3a3f3031';
-import { repairSubAsk } from '../data/subquest-hints.js?v=ffde3a3f3031';
-import { cleanStamps } from '../data/stamps.js?v=ffde3a3f3031';
-import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=ffde3a3f3031';
-import { repairFeats } from './phantom.js?v=ffde3a3f3031';
-// 第114回 A2班: 弱点の しるしの きろく
-import { wkSet, wkJoin } from '../skill-identity.js?v=ffde3a3f3031';
-// 第67回 B: モンスター闘技場の 記録
-import { repairMonArena } from '../data/monarena.js?v=ffde3a3f3031';
-// 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
-import { repairRivals } from '../data/rivals-r88.js?v=ffde3a3f3031';
-// 第114回 A1班: お気に入りの 職業ごとの セット
-import { favRepair } from '../favorites.js?v=ffde3a3f3031';
+
+
+
+
+
+
+
+import { repairGearFx } from '../data/gear-fx.js?v=9507974a6014';
+import { ITEMS, SLOTS } from '../data/items.js?v=9507974a6014';
+import { JOBS } from '../data/jobs.js?v=9507974a6014';
+import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
+import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=9507974a6014';
+import { repairTreasureMaps } from '../data/treasure.js?v=9507974a6014';
+
+import { repairEggs } from '../data/eggs.js?v=9507974a6014';
+import { ensureTmClears } from '../data/casino-tier.js?v=9507974a6014';
+import { repairSecret } from '../data/secret.js?v=9507974a6014';
+import { repairAlchemy } from './alchemy.js?v=9507974a6014';
+import { normBank } from './bank.js?v=9507974a6014';
+import { cleanWagon } from '../data/wagon.js?v=9507974a6014';
+import { cleanLookEquip } from '../look-equip.js?v=9507974a6014';
+import { cleanVehicles } from '../data/vehicles.js?v=9507974a6014';
+import { repairTrialInfo } from '../data/job-trials.js?v=9507974a6014';
+import { cleanQuick } from '../data/quick-item.js?v=9507974a6014';
+import { repairSubAsk } from '../data/subquest-hints.js?v=9507974a6014';
+import { cleanStamps } from '../data/stamps.js?v=9507974a6014';
+import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=9507974a6014';
+import { repairFeats } from './phantom.js?v=9507974a6014';
+
+import { wkSet, wkJoin } from '../skill-identity.js?v=9507974a6014';
+
+import { repairMonArena } from '../data/monarena.js?v=9507974a6014';
+
+import { repairRivals } from '../data/rivals-r88.js?v=9507974a6014';
+
+import { favRepair } from '../favorites.js?v=9507974a6014';
 
 export const SAVE_VERSION = 4;
 
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const num = (v, d = 0) => (Number.isFinite(v) ? v : d);
-// 'constructor' などを 品物や 職業と まちがえない
+
 const known = (table, id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(table, id);
 
-// バージョンごとの 手順（from の バージョンから 1つ 上げる）
+
 const UPGRADES = {
-  // 1 → 2: 職業レベル（勝った 数）・仲間・ゲスト・第2章。1人ずつの 手直しは repairChar が する
-  1: (d) => {
-    for (const c of Object.values(d.characters)) migrateJobs(c);
-  },
-  // 2 → 3: 掛け合わせ技は「ひらめき」で 覚える きまりに なった。
-  //        今まで 覚えていた 掛け合わせ技は、ひらめいた 技として のこす（仲間・ゲストも）
-  2: (d) => {
-    const keep = (c) => {
-      if (!c || typeof c !== 'object' || c.species) return;
-      const had = oldComboUnlocks(c);
-      const list = Array.isArray(c.hirameki) ? c.hirameki : [];
-      c.hirameki = [...new Set([...list, ...had])];
-    };
-    for (const c of Object.values(d.characters)) {
-      keep(c);
-      for (const e of Array.isArray(c?.companions) ? c.companions : []) keep(e?.char);
-      for (const g of Array.isArray(c?.guests) ? c.guests : []) keep(g?.char);
-    }
-  },
-  // 3 → 4: ボスが かならず 物を 落とす ように なった。もう たおした ボスの ぶんを わたす
-  //        （ふくろ・装備・仲間の 装備に もう あれば わたさない）
-  3: (d) => {
-    const BOSS = [['c1_treant', 'dark_treant', 'forest_necklace'], ['c1_boss', 'goldoon', 'rock_bangle'],
-      ['c2_kraken', 'giant_squid', 'deep_ring'], ['c2_boss', 'storm_general', 'storm_bangle']];
-    for (const c of Object.values(d.characters)) {
-      if (!c || typeof c !== 'object' || !c.flags || typeof c.flags !== 'object') continue;
-      const have = (id) => (Array.isArray(c.items) && c.items.some((e) => e?.id === id))
-        || Object.values(obj(c.equip)).includes(id)
-        || (Array.isArray(c.companions) && c.companions.some((e) => Object.values(obj(e?.char?.equip)).includes(id)));
-      for (const [flag, boss, id] of BOSS) {
-        if (!c.flags[flag] || have(id)) continue;
-        if (!Array.isArray(c.items)) c.items = [];
-        addItem(c, id, 1);
-        c.bestiary = obj(c.bestiary);
-        c.bestiary[boss] = { ...obj(c.bestiary[boss]), [`drop_${id}`]: 1 };
-      }
-    }
-  },
+
+1: (d) => {
+for (const c of Object.values(d.characters)) migrateJobs(c);
+},
+
+
+2: (d) => {
+const keep = (c) => {
+if (!c || typeof c !== 'object' || c.species) return;
+const had = oldComboUnlocks(c);
+const list = Array.isArray(c.hirameki) ? c.hirameki : [];
+c.hirameki = [...new Set([...list, ...had])];
+};
+for (const c of Object.values(d.characters)) {
+keep(c);
+for (const e of Array.isArray(c?.companions) ? c.companions : []) keep(e?.char);
+for (const g of Array.isArray(c?.guests) ? c.guests : []) keep(g?.char);
+}
+},
+
+
+3: (d) => {
+const BOSS = [['c1_treant', 'dark_treant', 'forest_necklace'], ['c1_boss', 'goldoon', 'rock_bangle'],
+['c2_kraken', 'giant_squid', 'deep_ring'], ['c2_boss', 'storm_general', 'storm_bangle']];
+for (const c of Object.values(d.characters)) {
+if (!c || typeof c !== 'object' || !c.flags || typeof c.flags !== 'object') continue;
+const have = (id) => (Array.isArray(c.items) && c.items.some((e) => e?.id === id))
+|| Object.values(obj(c.equip)).includes(id)
+|| (Array.isArray(c.companions) && c.companions.some((e) => Object.values(obj(e?.char?.equip)).includes(id)));
+for (const [flag, boss, id] of BOSS) {
+if (!c.flags[flag] || have(id)) continue;
+if (!Array.isArray(c.items)) c.items = [];
+addItem(c, id, 1);
+c.bestiary = obj(c.bestiary);
+c.bestiary[boss] = { ...obj(c.bestiary[boss]), [`drop_${id}`]: 1 };
+}
+}
+},
 };
 
-// 知らない ものを しまう・知っている ものに なったら もどす
+
 function stashOf(c) {
-  c.stash = obj(c.stash);
-  c.stash.items = Array.isArray(c.stash.items) ? c.stash.items : [];
-  c.stash.keyItems = Array.isArray(c.stash.keyItems) ? c.stash.keyItems : [];
-  c.stash.companions = Array.isArray(c.stash.companions) ? c.stash.companions : [];
-  return c.stash;
+c.stash = obj(c.stash);
+c.stash.items = Array.isArray(c.stash.items) ? c.stash.items : [];
+c.stash.keyItems = Array.isArray(c.stash.keyItems) ? c.stash.keyItems : [];
+c.stash.companions = Array.isArray(c.stash.companions) ? c.stash.companions : [];
+return c.stash;
 }
 
 function cleanStash(c) {
-  const st = c.stash;
-  if (st && !st.items.length && !st.keyItems.length && !st.companions.length && !st.job && !st.storage?.length) delete c.stash;
+const st = c.stash;
+if (st && !st.items.length && !st.keyItems.length && !st.companions.length && !st.job && !st.storage?.length) delete c.stash;
 }
 
-// 1人ぶんを 読める 形に ととのえる（何回 よんでも おなじ けっか）
+
 export function repairChar(c, id) {
-  if (!c || typeof c !== 'object') return null;
-  if (!c.id && id) c.id = id;
-  c.name = typeof c.name === 'string' && c.name ? c.name : '勇者';
-  repairGearFx(c); // 第64回 ⑥c: れん金で つけた 装備の 効果
-  c.level = Math.max(1, Math.floor(num(c.level, 1)));
-  c.exp = Math.max(0, num(c.exp, 0));
-  c.gold = Math.max(0, Math.floor(num(c.gold, 0)));
-  c.hp = num(c.hp, 1);
-  c.mp = num(c.mp, 0);
-  for (const k of ['flags', 'chests', 'kills', 'quests', 'seeds', 'status', 'visited']) c[k] = obj(c[k]);
-  // 技を 使った 回数・ひらめいた 技（知らない 技も けさずに のこす）
-  c.skillUse = Object.fromEntries(Object.entries(obj(c.skillUse)).filter(([, v]) => Number.isFinite(v) && v > 0));
-  c.hirameki = Array.isArray(c.hirameki) ? [...new Set(c.hirameki.filter((x) => typeof x === 'string'))] : [];
-  // 第114回 A2班: 弱点の しるしの きろく（5文字ずつの 文字列。前の セーブは 空から。こわれた 所は すてる。shared/skill-identity.js）
-  if (c.wkHit !== undefined) {
-    const wk = wkJoin(wkSet(typeof c.wkHit === 'string' ? c.wkHit : ''));
-    if (wk) c.wkHit = wk;
-    else delete c.wkHit;
-  }
-  // 第51回 F: 幻の職業の 記録（ある 人だけ。引っこしの みじかい 形も もどす。world/phantom.js）
-  repairFeats(c);
-  if (!c.species && !Object.keys(c.visited).length) c.visited.village = true;
-  const st = stashOf(c);
+if (!c || typeof c !== 'object') return null;
+if (!c.id && id) c.id = id;
+c.name = typeof c.name === 'string' && c.name ? c.name : '勇者';
+repairGearFx(c); // 第64回 ⑥c: れん金で つけた 装備の 効果
+c.level = Math.max(1, Math.floor(num(c.level, 1)));
+c.exp = Math.max(0, num(c.exp, 0));
+c.gold = Math.max(0, Math.floor(num(c.gold, 0)));
+c.hp = num(c.hp, 1);
+c.mp = num(c.mp, 0);
+for (const k of ['flags', 'chests', 'kills', 'quests', 'seeds', 'status', 'visited']) c[k] = obj(c[k]);
 
-  // ふくろ（おなじ 品物は まとめる。知らない 品物は しまう）
-  const bag = new Map();
-  const put = (e) => {
-    if (!e || typeof e.id !== 'string') return;
-    const n = Math.max(0, Math.floor(num(e.n, 1)));
-    if (!n) return;
-    if (known(ITEMS, e.id)) bag.set(e.id, (bag.get(e.id) || 0) + n);
-    else st.items.push({ id: e.id, n });
-  };
-  for (const e of Array.isArray(c.items) ? c.items : []) put(e);
-  const unknown = st.items.splice(0);
-  for (const e of unknown) put(e);
-  c.items = [...bag].map(([iid, n]) => ({ id: iid, n }));
+c.skillUse = Object.fromEntries(Object.entries(obj(c.skillUse)).filter(([, v]) => Number.isFinite(v) && v > 0));
+c.hirameki = Array.isArray(c.hirameki) ? [...new Set(c.hirameki.filter((x) => typeof x === 'string'))] : [];
 
-  // だいじな もの
-  const keys = [...(Array.isArray(c.keyItems) ? c.keyItems : []), ...st.keyItems.splice(0)];
-  c.keyItems = [];
-  for (const k of keys) {
-    if (typeof k !== 'string' || c.keyItems.includes(k) || st.keyItems.includes(k)) continue;
-    (known(ITEMS, k) ? c.keyItems : st.keyItems).push(k);
-  }
-
-  // 預かり所（ある ときだけ。知らない 品物も 預けた まま のこす）
-  if (c.bank !== undefined) c.bank = normBank(c.bank);
-
-  // そうび（知らない そうびは ふくろの かわりに しまう）
-  c.equip = obj(c.equip);
-  for (const slot of SLOTS) {
-    const eid = c.equip[slot];
-    if (eid && !known(ITEMS, eid)) {
-      st.items.push({ id: eid, n: 1 });
-      c.equip[slot] = null;
-    } else if (!eid) c.equip[slot] = null;
-  }
-  // 見た目装備（ない ことも ある。新しい 項目なので 版は 上げない。shared/look-equip.js）
-  cleanLookEquip(c);
-  // 乗り物（第37回。ない ことも ある。新しい 項目なので 版は 上げない。data/vehicles.js）
-  if (!c.species) cleanVehicles(c);
-  // 第50回 N3: 大事な物の すぐ使う ボタン（ない ことも ある。新しい 項目なので 版は 上げない。data/quick-item.js）
-  cleanQuick(c);
-  // 第50回 N7: チャットの スタンプ（ない ことも ある。新しい 項目なので 版は 上げない。data/stamps.js）
-  cleanStamps(c);
-  // 第51回 B: 家族のけいじ板を さいごに 見た 時こく（ない ことも ある。新しい 項目なので 版は 上げない。world/family-board.js）
-  cleanBoardSeen(c);
-
-  // 職業（知らない 職業なら 戦士に して、もとの 職業を おぼえておく）
-  if (!c.species) {
-    if (!known(JOBS, c.job)) {
-      if (c.job && !st.job) st.job = c.job;
-      c.job = 'warrior';
-    } else if (st.job && known(JOBS, st.job)) {
-      c.job = st.job;
-      delete st.job;
-    }
-    c.jobs = obj(c.jobs);
-    if (!c.jobs[c.job]) c.jobs[c.job] = { lv: 1, b: 0 };
-    // 第38回 B: 職業レベルの 上限と 職業の試練の 項目（tr・tq・tn。古い セーブには ない。版は 上げない。data/job-trials.js）
-    // （職業レベルが 1〜20 だった とても 古い しくみ〈jobSys が 2 で ない〉は、あとの migrateJobs が 1〜10 に なおす ので さわらない）
-    if (c.jobSys === 2) for (const [jid, info] of Object.entries(c.jobs)) if (known(JOBS, jid) && info && typeof info === 'object') repairTrialInfo(jid, info);
-    // 第114回 A1班: お気に入りは 職業ごとの セット（16こ まで）。前の セーブの お気に入りは 今の 職業の セット
-    //   （16こを こえて いたら 前から 16こ。新しい 項目〈favSets〉は 転職した 時に できる ので 版は 上げない。shared/favorites.js）
-    favRepair(c);
-  }
-
-  // 仲間（知らない モンスターは しまう）
-  if (Array.isArray(c.companions) || st.companions.length) {
-    const all = [...(Array.isArray(c.companions) ? c.companions : []), ...st.companions.splice(0)];
-    c.companions = [];
-    for (const e of all) {
-      if (!e || !e.key || !e.char) continue;
-      if (e.kind === 'monster' && !known(MONSTERS, e.species || e.char.species)) st.companions.push(e);
-      else {
-        repairChar(e.char);
-        c.companions.push(e);
-      }
-    }
-  }
-  // 魔物あずかり所（第43回 C。ない ときは そのまま〈空と 同じ〉。知らない モンスターは しまう。新しい 項目なので 版は 上げない）
-  if (Array.isArray(c.storage) || st.storage?.length) {
-    const all = [...(Array.isArray(c.storage) ? c.storage : []), ...(Array.isArray(st.storage) ? st.storage.splice(0) : [])];
-    c.storage = [];
-    for (const e of all) {
-      if (!e || !e.key || !e.char) continue;
-      if (!known(MONSTERS, e.species || e.char.species)) (st.storage = Array.isArray(st.storage) ? st.storage : []).push(e);
-      else {
-        repairChar(e.char);
-        c.storage.push(e);
-      }
-    }
-    if (Array.isArray(st.storage) && !st.storage.length) delete st.storage;
-  }
-  repairTreasureMaps(c); // 宝の地図（なくても よい）
-  repairEggs(c); // 第117回: 魔物の 卵（なくても よい）
-  // 第37回 B: 宝の地図の クリア数（カジノの 段）。むかしの セーブは 1回だけ のこっている きろくから 数える（版は 上げない）
-  if (id && !c.species) ensureTmClears(c);
-  repairSecret(c); // ひみつのダンジョンの 記録（なくても よい。新しい 項目なので 版は 上げない）
-  repairAlchemy(c); // れん金がま（第32回。なくても よい）・もう たおした ボスの 品
-  repairMonArena(c); // 第67回 B: モンスター闘技場の 記録（なくても よい。data/monarena.js）
-  repairRivals(c); // 第88回 G3班: まぼろしの回廊の 勝った 記録（なくても よい。data/rivals-r88.js）
-  repairSubAsk(c); // 第50回 N4: 困っている人を 知らせた・見た 印（なくても よい。新しい 項目なので 版は 上げない）
-  // 馬車の 仲間（いなくなった 仲間の key は はずす）
-  cleanWagon(c);
-  cleanStash(c);
-  return c;
+if (c.wkHit !== undefined) {
+const wk = wkJoin(wkSet(typeof c.wkHit === 'string' ? c.wkHit : ''));
+if (wk) c.wkHit = wk;
+else delete c.wkHit;
 }
 
-// セーブ ぜんたいを 読める 形に（知らない 項目は そのまま のこす）
+repairFeats(c);
+if (!c.species && !Object.keys(c.visited).length) c.visited.village = true;
+
+if (c.wake !== undefined && (typeof c.wake !== 'string' || c.wake.length > 24)) delete c.wake;
+const st = stashOf(c);
+
+
+const bag = new Map();
+const put = (e) => {
+if (!e || typeof e.id !== 'string') return;
+const n = Math.max(0, Math.floor(num(e.n, 1)));
+if (!n) return;
+if (known(ITEMS, e.id)) bag.set(e.id, (bag.get(e.id) || 0) + n);
+else st.items.push({ id: e.id, n });
+};
+for (const e of Array.isArray(c.items) ? c.items : []) put(e);
+const unknown = st.items.splice(0);
+for (const e of unknown) put(e);
+c.items = [...bag].map(([iid, n]) => ({ id: iid, n }));
+
+
+const keys = [...(Array.isArray(c.keyItems) ? c.keyItems : []), ...st.keyItems.splice(0)];
+c.keyItems = [];
+for (const k of keys) {
+if (typeof k !== 'string' || c.keyItems.includes(k) || st.keyItems.includes(k)) continue;
+(known(ITEMS, k) ? c.keyItems : st.keyItems).push(k);
+}
+
+
+if (c.bank !== undefined) c.bank = normBank(c.bank);
+
+
+c.equip = obj(c.equip);
+for (const slot of SLOTS) {
+const eid = c.equip[slot];
+if (eid && !known(ITEMS, eid)) {
+st.items.push({ id: eid, n: 1 });
+c.equip[slot] = null;
+} else if (!eid) c.equip[slot] = null;
+}
+
+cleanLookEquip(c);
+
+if (!c.species) cleanVehicles(c);
+
+cleanQuick(c);
+
+cleanStamps(c);
+
+cleanBoardSeen(c);
+
+
+if (!c.species) {
+if (!known(JOBS, c.job)) {
+if (c.job && !st.job) st.job = c.job;
+c.job = 'warrior';
+} else if (st.job && known(JOBS, st.job)) {
+c.job = st.job;
+delete st.job;
+}
+c.jobs = obj(c.jobs);
+if (!c.jobs[c.job]) c.jobs[c.job] = { lv: 1, b: 0 };
+
+
+if (c.jobSys === 2) for (const [jid, info] of Object.entries(c.jobs)) if (known(JOBS, jid) && info && typeof info === 'object') repairTrialInfo(jid, info);
+
+
+favRepair(c);
+}
+
+
+if (Array.isArray(c.companions) || st.companions.length) {
+const all = [...(Array.isArray(c.companions) ? c.companions : []), ...st.companions.splice(0)];
+c.companions = [];
+for (const e of all) {
+if (!e || !e.key || !e.char) continue;
+if (e.kind === 'monster' && !known(MONSTERS, e.species || e.char.species)) st.companions.push(e);
+else {
+repairChar(e.char);
+c.companions.push(e);
+}
+}
+}
+
+if (Array.isArray(c.storage) || st.storage?.length) {
+const all = [...(Array.isArray(c.storage) ? c.storage : []), ...(Array.isArray(st.storage) ? st.storage.splice(0) : [])];
+c.storage = [];
+for (const e of all) {
+if (!e || !e.key || !e.char) continue;
+if (!known(MONSTERS, e.species || e.char.species)) (st.storage = Array.isArray(st.storage) ? st.storage : []).push(e);
+else {
+repairChar(e.char);
+c.storage.push(e);
+}
+}
+if (Array.isArray(st.storage) && !st.storage.length) delete st.storage;
+}
+repairTreasureMaps(c); // 宝の地図（なくても よい）
+repairEggs(c); // 第117回: 魔物の 卵（なくても よい）
+
+if (id && !c.species) ensureTmClears(c);
+repairSecret(c); // ひみつのダンジョンの 記録（なくても よい。新しい 項目なので 版は 上げない）
+repairAlchemy(c); // れん金がま（第32回。なくても よい）・もう たおした ボスの 品
+repairMonArena(c); // 第67回 B: モンスター闘技場の 記録（なくても よい。data/monarena.js）
+repairRivals(c); // 第88回 G3班: まぼろしの回廊の 勝った 記録（なくても よい。data/rivals-r88.js）
+repairSubAsk(c); // 第50回 N4: 困っている人を 知らせた・見た 印（なくても よい。新しい 項目なので 版は 上げない）
+
+cleanWagon(c);
+cleanStash(c);
+return c;
+}
+
+
 export function upgradeSave(raw) {
-  const src = raw && typeof raw === 'object' ? raw : {};
-  const hasChars = src.characters && typeof src.characters === 'object';
-  const from = Number.isFinite(src.version) ? src.version : hasChars ? 1 : SAVE_VERSION;
-  const d = { ...src };
-  d.characters = hasChars ? { ...src.characters } : {};
-  d.board = Array.isArray(src.board) ? src.board : [];
-  // 第51回 B: 家族のけいじ板（自動の 知らせ。world/family-board.js）
-  d.familyBoard = cleanFamilyBoard(src.familyBoard);
-  d.createdAt = src.createdAt || Date.now();
-  for (let v = from; v < SAVE_VERSION; v++) UPGRADES[v]?.(d);
-  for (const [id, c] of Object.entries(d.characters)) {
-    if (!repairChar(c, id)) delete d.characters[id];
-    else {
-      migrateJobs(c);
-      // 体で なれない 職業（フルーツジッパー・アラシ）に なっていたら もとに もどす
-      fixBodyJob(c);
-      for (const e of Array.isArray(c.companions) ? c.companions : []) fixBodyJob(e?.char);
-    }
-  }
-  // あたらしい ゲームで 作った セーブを 読んだ ときは、バージョンを 下げない
-  d.version = Math.max(from, SAVE_VERSION);
-  return { data: d, from };
+const src = raw && typeof raw === 'object' ? raw : {};
+const hasChars = src.characters && typeof src.characters === 'object';
+const from = Number.isFinite(src.version) ? src.version : hasChars ? 1 : SAVE_VERSION;
+const d = { ...src };
+d.characters = hasChars ? { ...src.characters } : {};
+d.board = Array.isArray(src.board) ? src.board : [];
+
+d.familyBoard = cleanFamilyBoard(src.familyBoard);
+d.createdAt = src.createdAt || Date.now();
+for (let v = from; v < SAVE_VERSION; v++) UPGRADES[v]?.(d);
+for (const [id, c] of Object.entries(d.characters)) {
+if (!repairChar(c, id)) delete d.characters[id];
+else {
+migrateJobs(c);
+
+fixBodyJob(c);
+for (const e of Array.isArray(c.companions) ? c.companions : []) fixBodyJob(e?.char);
+}
+}
+
+d.version = Math.max(from, SAVE_VERSION);
+return { data: d, from };
 }

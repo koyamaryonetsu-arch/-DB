@@ -1,251 +1,251 @@
-// 第3章の モンスターの 技（abilities.js で まぜる）
-// 呪文の ダメージは base（thr: 99 で 魔力に よらない）。レベル22から 0.7倍に なる（battle.js の enemyFixedScale）
-export const CH3_ABILITIES = {
-  // ── 雪原・森・湖 ──
-  m_snowball: {
-    name: '雪玉なげ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.25, element: 'ice' }, cast: '{a}は大きな雪玉を投げつけた！', anim: 'ice1',
-    desc: 'かたい雪玉を投げつける。',
-  },
-  m_frost_breath: {
-    name: '氷の息', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [24, 32], thr: 99, breath: true }, cast: '{a}は冷たい息をはいた！', anim: 'breath',
-    desc: '氷の息で敵みんなをこごえさせる。',
-  },
-  m_frost_howl: {
-    name: '遠ぼえ', kind: 'monster', target: 'self',
-    effect: { type: 'callHelp', species: 'frost_wolf' }, cast: '{a}は雪山にひびく遠ぼえを上げた！', anim: 'none',
-  },
-  m_broom_sweep: {
-    name: 'ほうきではらう', kind: 'monster', mp: 2, target: 'enemies',
-    effect: { type: 'phys', mult: 0.6 }, cast: '{a}はほうきで雪ごと、はらいとばした！', anim: 'hit_all',
-    desc: 'ほうきで敵みんなをはらいとばす。',
-  },
-  m_snow_mend: {
-    name: '雪を固める', kind: 'monster', mp: 4, target: 'self',
-    effect: { type: 'heal', base: [80, 100] }, cast: '{a}は周りの雪を体にくっつけた！', anim: 'heal1',
-    desc: '雪をくっつけて、体を治す。',
-  },
-  m_yeti_punch: {
-    name: 'ギガトンパンチ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は大きなこぶしをふり下ろした！', anim: 'slash_heavy',
-    desc: '大きなこぶしでなぐりつける。',
-  },
-  m_snow_quake: {
-    name: '雪ゆらし', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は地面をなぐりつけた！雪がどさどさ落ちてくる！', anim: 'quake',
-    desc: '地面をたたいて、敵みんなに雪を落とす。',
-  },
-  m_icicle_dive: {
-    name: 'つららダイブ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.35, element: 'ice' }, cast: '{a}はつららのように真っ直ぐ落ちてきた！', anim: 'ice1',
-    desc: 'つららのように急降下する。',
-  },
-  m_snow_flurry: {
-    name: '小吹雪', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [20, 28], thr: 99 }, cast: '{a}はくるくる回って、吹雪を起こした！', anim: 'blizzard',
-    desc: '小さなふぶきで敵みんなをこごえさせる。',
-  },
-  m_belly_slide: {
-    name: 'はらすべり', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.4 }, cast: '{a}ははらばいで、すべりこんできた！', anim: 'tackle',
-    desc: 'はらばいですべって体当たりする。',
-  },
-  m_shield_guard: {
-    name: 'たてをかまえる', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.5, dur: 30 }, cast: '{a}は丸いたてをしっかりかまえた！', anim: 'guard',
-    desc: 'たてを構えて守備力を上げる。',
-  },
-  m_ice_punch: {
-    name: '氷のこぶし', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.5, element: 'ice' }, cast: '{a}は氷のこぶしをたたきつけた！', anim: 'slash_heavy',
-    desc: '氷のこぶしでなぐる。',
-  },
-  m_tusk: {
-    name: 'キバでつく', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.5 }, cast: '{a}は長いキバを突き立てた！', anim: 'bite',
-    desc: '長いキバでつきさす。',
-  },
-  // ── 鉱山 ──
-  m_pickaxe: {
-    name: 'ツルハシ', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.45 }, cast: '{a}はツルハシをふり下ろした！', anim: 'slash_heavy',
-    desc: 'ツルハシでたたく。',
-  },
-  m_ore_bash: {
-    name: '鉱石アタック', kind: 'monster', mp: 2, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3 }, cast: '{a}はかたい体で体当たりしてきた！', anim: 'tackle',
-    desc: 'かたい体でぶつかる。',
-  },
-  m_cart_rush: {
-    name: '暴走トロッコ', kind: 'monster', mp: 4, target: 'enemies',
-    effect: { type: 'phys', mult: 0.75 }, cast: '{a}はガタガタと走り出した！暴走トロッコだ！', anim: 'hit_all',
-    desc: '走り回って敵みんなをはねとばす。',
-  },
-  m_fire_spark: {
-    name: '火の玉', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'magic', element: 'fire', base: [34, 44], thr: 99 }, cast: '{a}は火の玉を飛ばした！', anim: 'fire1',
-    desc: '火の玉を1つとばす。',
-  },
-  // ── 炎の山 ──
-  m_lava_spit: {
-    name: 'ようがんをはく', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', element: 'fire', base: [40, 52], thr: 99 }, cast: '{a}はどろどろのようがんをはきかけた！', anim: 'fire2',
-    desc: 'ようがんをはきかける。',
-  },
-  m_tail_whip: {
-    name: 'しっぽをふる', kind: 'monster', mp: 3, target: 'enemies',
-    effect: { type: 'phys', mult: 0.7 }, cast: '{a}は長いしっぽを振り回した！', anim: 'hit_all',
-    desc: 'しっぽで敵みんなをなぎはらう。',
-  },
-  m_flame_breath: {
-    name: '炎の息', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [28, 36], thr: 99, breath: true }, cast: '{a}は炎の息をはいた！', anim: 'breath',
-    desc: '炎の息で敵みんなを焼く。',
-  },
-  m_magma_splash: {
-    name: 'マグマしぶき', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [24, 32], thr: 99 }, cast: '{a}は体をふるわせて、マグマをまきちらした！', anim: 'fire_wave',
-    desc: 'マグマをまきちらす。',
-  },
-  m_spark_wing: {
-    name: '火の粉の翼', kind: 'monster', mp: 5, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [22, 30], thr: 99 }, cast: '{a}は羽ばたいて、火の粉をふりまいた！', anim: 'fire_wave',
-    desc: '火の粉を敵みんなにふりまく。',
-  },
-  m_obsidian_slash: {
-    name: '黒曜斬り', kind: 'monster', mp: 3, target: 'enemy',
-    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は黒くかがやく大剣をふり下ろした！', anim: 'slash_heavy',
-    desc: '黒曜石の大剣で切りつける。',
-  },
-  // ── 神殿・星竜山 ──
-  m_stone_gaze: {
-    name: '石のまなざし', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'status', status: 'paralyze', chance: 0.25, turns: [1, 2] }, cast: '{a}の目が青く光った！', anim: 'debuff',
-    desc: 'あやしい光で、体を動かなくする。',
-  },
-  m_star_breath: {
-    name: '星のいき', kind: 'monster', mp: 7, target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [36, 46], thr: 99, breath: true }, cast: '{a}は夜空のようにきらめく息をはいた！', anim: 'breath',
-    desc: '星の光の息で敵みんなをうつ。',
-  },
-  m_shadow_fire: {
-    name: '影の炎', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'magic', element: 'dark', base: [40, 52], thr: 99 }, cast: '{a}はむらさきの炎を飛ばした！', anim: 'dark1',
-    desc: 'むらさきのかげの炎を飛ばす。',
-  },
-  m_blizzard_breath: {
-    name: '吹雪の息', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'ice', base: [48, 60], thr: 99, breath: true }, cast: '{a}は凍りつくふぶきの息をはいた！', anim: 'blizzard',
-    desc: '激しいふぶきの息で敵みんなを凍らせる。',
-  },
 
-  // ── ブリザマンモス ──
-  m_tusk_charge: {
-    name: 'キバのとっしん', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.6 }, cast: '{a}は大きなキバを構えて、つっこんできた！', anim: 'tackle',
-  },
-  m_mammoth_roar: {
-    name: '鼻を上げる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_snow_avalanche' }, cast: '{a}は鼻を高く上げた！パオオオオン！\n天井の雪がゆれている…！', anim: 'charge',
-  },
-  m_snow_avalanche: {
-    name: '大なだれ', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 1.15, element: 'ice', ignoreDef: 0.3 }, cast: '大なだれ！天井の雪と氷が、一気に崩れ落ちてきた！', anim: 'quake',
-    desc: 'なだれを起こして敵みんなに大ダメージ。',
-  },
-  // ── マグマゴーレム ──
-  m_magma_punch: {
-    name: 'マグマパンチ', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.6, element: 'fire' }, cast: '{a}はマグマのこぶしをたたきつけた！', anim: 'slash_heavy',
-  },
-  m_lava_burst: {
-    name: '溶岩噴出', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [32, 42], thr: 99 }, cast: '{a}の体のひびから、溶岩が吹き出した！', anim: 'fire_wave',
-    desc: '溶岩を吹き出して敵みんなを焼く。',
-  },
-  // ── 炎の騎士フレアード ──
-  m_flame_sword: {
-    name: '炎の剣', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.55, element: 'fire' }, cast: '{a}の炎の剣！燃えるやいばがうなりを上げる！', anim: 'slash_heavy',
-  },
-  m_flame_wave: {
-    name: '炎の波', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [34, 44], thr: 99 }, cast: '{a}は剣をふり、炎の波を起こした！', anim: 'fire_wave',
-    desc: '炎の波で敵みんなを焼く。',
-  },
-  m_blaze_charge: {
-    name: '炎をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_flame_tornado' }, cast: '{a}のマントがふくらんだ！\n周りの炎が、うずをまき始めた…！', anim: 'charge',
-  },
-  m_flame_tornado: {
-    name: '炎の竜巻', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [56, 68], thr: 99 }, cast: '{a}の炎の竜巻！燃えさかる風が全てを飲み込む！', anim: 'fire_tornado',
-    desc: '炎の竜巻で敵みんなに大ダメージ。',
-  },
-  // ── 竜の番人 ──
-  m_halberd_thrust: {
-    name: 'ほこのひとつき', kind: 'monster', target: 'enemy',
-    effect: { type: 'phys', mult: 1.7 }, cast: '{a}は古いほこを、するどく突き出した！', anim: 'slash_fast',
-  },
-  m_halberd_sweep: {
-    name: 'ほこのなぎはらい', kind: 'monster', target: 'enemies',
-    effect: { type: 'phys', mult: 0.85 }, cast: '{a}はほこを大きく振り回した！', anim: 'hit_all',
-  },
-  m_rune_beam: {
-    name: '古代文字の光', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'magic', element: 'light', base: [52, 62], thr: 99 }, cast: '{a}の体の古い文字が光り、光線が放たれた！', anim: 'dragon_beam',
-  },
-  m_guard_stance: {
-    name: '守りの構え', kind: 'monster', target: 'self',
-    effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 30 }, cast: '{a}はほこを地面に突き立て、どっしりと構えた！', anim: 'guard',
-  },
-  m_judgment_charge: {
-    name: 'さばきの光をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_judgment' }, cast: '{a}の体中の文字が、まぶしくかがやき始めた…！', anim: 'charge',
-  },
-  m_judgment: {
-    name: 'さばきの光', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'light', base: [56, 66], thr: 99 }, cast: '{a}のさばきの光！真っ白な光が、全てを照らす！', anim: 'holy',
-    desc: 'さばきの光で敵みんなに大ダメージ。',
-  },
-  // ── 炎の魔女イグニア ──
-  m_witch_fire: {
-    name: '魔女の炎', kind: 'monster', mp: 6, target: 'enemy',
-    effect: { type: 'magic', element: 'fire', base: [50, 62], thr: 99 }, cast: '{a}はつえの宝石から、大きな火の玉をはなった！', anim: 'fire3',
-  },
-  m_hellfire: {
-    name: 'ごうかの炎', kind: 'monster', mp: 10, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 99 }, cast: '{a}はつえをふりかざした！ごうかの炎がうずまく！', anim: 'fire_wave',
-  },
-  m_heat_haze: {
-    name: 'かげろう', kind: 'monster', mp: 6, target: 'enemies',
-    effect: { type: 'status', status: 'blind', chance: 0.35, turns: [2, 3] }, cast: '{a}の周りに、ゆらゆらとかげろうが立ちのぼった！', anim: 'debuff',
-    desc: 'かげろうで、敵みんなにまぼろしを見せる。',
-  },
-  m_witch_call: {
-    name: '手下を呼ぶ', kind: 'monster', target: 'self',
-    effect: { type: 'callHelp', species: 'shadow_flame' }, cast: '{a}は指をならした！', anim: 'none',
-  },
-  m_flame_wing: {
-    name: '炎の翼', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は炎の翼を大きくはばたかせた！', anim: 'fire_wave',
-  },
-  m_crown_flare: {
-    name: '炎のかんむり', kind: 'monster', mp: 10, target: 'enemy',
-    effect: { type: 'magic', element: 'fire', base: [64, 78], thr: 99 }, cast: '{a}の炎のかんむりから、白い炎がほとばしった！', anim: 'fire3',
-  },
-  m_dark_flame: {
-    name: '闇の炎', kind: 'monster', mp: 10, target: 'enemies',
-    effect: { type: 'magic', element: 'dark', base: [38, 48], thr: 99 }, cast: '{a}は黒い炎をまきちらした！', anim: 'dark1',
-  },
-  m_inferno_charge: {
-    name: '大炎をためる', kind: 'monster', target: 'self',
-    effect: { type: 'telegraph', next: 'm_inferno' }, cast: '{a}は炎の翼を大きく広げた！\n山が、ふるえている…！', anim: 'charge',
-  },
-  m_inferno: {
-    name: '大炎', kind: 'monster', target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [64, 76], thr: 99 }, cast: '{a}の大炎！山を包むほどの炎が、全てを飲み込む！', anim: 'fire_tornado',
-    desc: '全てをやく大炎。敵みんなに大ダメージ。',
-  },
+
+export const CH3_ABILITIES = {
+
+m_snowball: {
+name: '雪玉なげ', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.25, element: 'ice' }, cast: '{a}は大きな雪玉を投げつけた！', anim: 'ice1',
+desc: 'かたい雪玉を投げつける。',
+},
+m_frost_breath: {
+name: '氷の息', kind: 'monster', mp: 6, target: 'enemies',
+effect: { type: 'magic', element: 'ice', base: [24, 32], thr: 99, breath: true }, cast: '{a}は冷たい息をはいた！', anim: 'breath',
+desc: '氷の息で敵みんなをこごえさせる。',
+},
+m_frost_howl: {
+name: '遠ぼえ', kind: 'monster', target: 'self',
+effect: { type: 'callHelp', species: 'frost_wolf' }, cast: '{a}は雪山にひびく遠ぼえを上げた！', anim: 'none',
+},
+m_broom_sweep: {
+name: 'ほうきではらう', kind: 'monster', mp: 2, target: 'enemies',
+effect: { type: 'phys', mult: 0.6 }, cast: '{a}はほうきで雪ごと、はらいとばした！', anim: 'hit_all',
+desc: 'ほうきで敵みんなをはらいとばす。',
+},
+m_snow_mend: {
+name: '雪を固める', kind: 'monster', mp: 4, target: 'self',
+effect: { type: 'heal', base: [80, 100] }, cast: '{a}は周りの雪を体にくっつけた！', anim: 'heal1',
+desc: '雪をくっつけて、体を治す。',
+},
+m_yeti_punch: {
+name: 'ギガトンパンチ', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.6 }, cast: '{a}は大きなこぶしをふり下ろした！', anim: 'slash_heavy',
+desc: '大きなこぶしでなぐりつける。',
+},
+m_snow_quake: {
+name: '雪ゆらし', kind: 'monster', mp: 4, target: 'enemies',
+effect: { type: 'phys', mult: 0.7 }, cast: '{a}は地面をなぐりつけた！雪がどさどさ落ちてくる！', anim: 'quake',
+desc: '地面をたたいて、敵みんなに雪を落とす。',
+},
+m_icicle_dive: {
+name: 'つららダイブ', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.35, element: 'ice' }, cast: '{a}はつららのように真っ直ぐ落ちてきた！', anim: 'ice1',
+desc: 'つららのように急降下する。',
+},
+m_snow_flurry: {
+name: '小吹雪', kind: 'monster', mp: 5, target: 'enemies',
+effect: { type: 'magic', element: 'ice', base: [20, 28], thr: 99 }, cast: '{a}はくるくる回って、吹雪を起こした！', anim: 'blizzard',
+desc: '小さなふぶきで敵みんなをこごえさせる。',
+},
+m_belly_slide: {
+name: 'はらすべり', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.4 }, cast: '{a}ははらばいで、すべりこんできた！', anim: 'tackle',
+desc: 'はらばいですべって体当たりする。',
+},
+m_shield_guard: {
+name: 'たてをかまえる', kind: 'monster', target: 'self',
+effect: { type: 'buff', stat: 'def', mult: 1.5, dur: 30 }, cast: '{a}は丸いたてをしっかりかまえた！', anim: 'guard',
+desc: 'たてを構えて守備力を上げる。',
+},
+m_ice_punch: {
+name: '氷のこぶし', kind: 'monster', mp: 3, target: 'enemy',
+effect: { type: 'phys', mult: 1.5, element: 'ice' }, cast: '{a}は氷のこぶしをたたきつけた！', anim: 'slash_heavy',
+desc: '氷のこぶしでなぐる。',
+},
+m_tusk: {
+name: 'キバでつく', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.5 }, cast: '{a}は長いキバを突き立てた！', anim: 'bite',
+desc: '長いキバでつきさす。',
+},
+
+m_pickaxe: {
+name: 'ツルハシ', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.45 }, cast: '{a}はツルハシをふり下ろした！', anim: 'slash_heavy',
+desc: 'ツルハシでたたく。',
+},
+m_ore_bash: {
+name: '鉱石アタック', kind: 'monster', mp: 2, target: 'enemy',
+effect: { type: 'phys', mult: 1.3 }, cast: '{a}はかたい体で体当たりしてきた！', anim: 'tackle',
+desc: 'かたい体でぶつかる。',
+},
+m_cart_rush: {
+name: '暴走トロッコ', kind: 'monster', mp: 4, target: 'enemies',
+effect: { type: 'phys', mult: 0.75 }, cast: '{a}はガタガタと走り出した！暴走トロッコだ！', anim: 'hit_all',
+desc: '走り回って敵みんなをはねとばす。',
+},
+m_fire_spark: {
+name: '火の玉', kind: 'monster', mp: 3, target: 'enemy',
+effect: { type: 'magic', element: 'fire', base: [34, 44], thr: 99 }, cast: '{a}は火の玉を飛ばした！', anim: 'fire1',
+desc: '火の玉を1つとばす。',
+},
+
+m_lava_spit: {
+name: 'ようがんをはく', kind: 'monster', mp: 4, target: 'enemy',
+effect: { type: 'magic', element: 'fire', base: [40, 52], thr: 99 }, cast: '{a}はどろどろのようがんをはきかけた！', anim: 'fire2',
+desc: 'ようがんをはきかける。',
+},
+m_tail_whip: {
+name: 'しっぽをふる', kind: 'monster', mp: 3, target: 'enemies',
+effect: { type: 'phys', mult: 0.7 }, cast: '{a}は長いしっぽを振り回した！', anim: 'hit_all',
+desc: 'しっぽで敵みんなをなぎはらう。',
+},
+m_flame_breath: {
+name: '炎の息', kind: 'monster', mp: 6, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [28, 36], thr: 99, breath: true }, cast: '{a}は炎の息をはいた！', anim: 'breath',
+desc: '炎の息で敵みんなを焼く。',
+},
+m_magma_splash: {
+name: 'マグマしぶき', kind: 'monster', mp: 5, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [24, 32], thr: 99 }, cast: '{a}は体をふるわせて、マグマをまきちらした！', anim: 'fire_wave',
+desc: 'マグマをまきちらす。',
+},
+m_spark_wing: {
+name: '火の粉の翼', kind: 'monster', mp: 5, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [22, 30], thr: 99 }, cast: '{a}は羽ばたいて、火の粉をふりまいた！', anim: 'fire_wave',
+desc: '火の粉を敵みんなにふりまく。',
+},
+m_obsidian_slash: {
+name: '黒曜斬り', kind: 'monster', mp: 3, target: 'enemy',
+effect: { type: 'phys', mult: 1.6 }, cast: '{a}は黒くかがやく大剣をふり下ろした！', anim: 'slash_heavy',
+desc: '黒曜石の大剣で切りつける。',
+},
+
+m_stone_gaze: {
+name: '石のまなざし', kind: 'monster', mp: 4, target: 'enemy',
+effect: { type: 'status', status: 'paralyze', chance: 0.25, turns: [1, 2] }, cast: '{a}の目が青く光った！', anim: 'debuff',
+desc: 'あやしい光で、体を動かなくする。',
+},
+m_star_breath: {
+name: '星のいき', kind: 'monster', mp: 7, target: 'enemies',
+effect: { type: 'magic', element: 'light', base: [36, 46], thr: 99, breath: true }, cast: '{a}は夜空のようにきらめく息をはいた！', anim: 'breath',
+desc: '星の光の息で敵みんなをうつ。',
+},
+m_shadow_fire: {
+name: '影の炎', kind: 'monster', mp: 4, target: 'enemy',
+effect: { type: 'magic', element: 'dark', base: [40, 52], thr: 99 }, cast: '{a}はむらさきの炎を飛ばした！', anim: 'dark1',
+desc: 'むらさきのかげの炎を飛ばす。',
+},
+m_blizzard_breath: {
+name: '吹雪の息', kind: 'monster', mp: 8, target: 'enemies',
+effect: { type: 'magic', element: 'ice', base: [48, 60], thr: 99, breath: true }, cast: '{a}は凍りつくふぶきの息をはいた！', anim: 'blizzard',
+desc: '激しいふぶきの息で敵みんなを凍らせる。',
+},
+
+
+m_tusk_charge: {
+name: 'キバのとっしん', kind: 'monster', target: 'enemy',
+effect: { type: 'phys', mult: 1.6 }, cast: '{a}は大きなキバを構えて、つっこんできた！', anim: 'tackle',
+},
+m_mammoth_roar: {
+name: '鼻を上げる', kind: 'monster', target: 'self',
+effect: { type: 'telegraph', next: 'm_snow_avalanche' }, cast: '{a}は鼻を高く上げた！パオオオオン！\n天井の雪がゆれている…！', anim: 'charge',
+},
+m_snow_avalanche: {
+name: '大なだれ', kind: 'monster', target: 'enemies',
+effect: { type: 'phys', mult: 1.15, element: 'ice', ignoreDef: 0.3 }, cast: '大なだれ！天井の雪と氷が、一気に崩れ落ちてきた！', anim: 'quake',
+desc: 'なだれを起こして敵みんなに大ダメージ。',
+},
+
+m_magma_punch: {
+name: 'マグマパンチ', kind: 'monster', target: 'enemy',
+effect: { type: 'phys', mult: 1.6, element: 'fire' }, cast: '{a}はマグマのこぶしをたたきつけた！', anim: 'slash_heavy',
+},
+m_lava_burst: {
+name: '溶岩噴出', kind: 'monster', mp: 8, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [32, 42], thr: 99 }, cast: '{a}の体のひびから、溶岩が吹き出した！', anim: 'fire_wave',
+desc: '溶岩を吹き出して敵みんなを焼く。',
+},
+
+m_flame_sword: {
+name: '炎の剣', kind: 'monster', target: 'enemy',
+effect: { type: 'phys', mult: 1.55, element: 'fire' }, cast: '{a}の炎の剣！燃えるやいばがうなりを上げる！', anim: 'slash_heavy',
+},
+m_flame_wave: {
+name: '炎の波', kind: 'monster', mp: 8, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [34, 44], thr: 99 }, cast: '{a}は剣をふり、炎の波を起こした！', anim: 'fire_wave',
+desc: '炎の波で敵みんなを焼く。',
+},
+m_blaze_charge: {
+name: '炎をためる', kind: 'monster', target: 'self',
+effect: { type: 'telegraph', next: 'm_flame_tornado' }, cast: '{a}のマントがふくらんだ！\n周りの炎が、うずをまき始めた…！', anim: 'charge',
+},
+m_flame_tornado: {
+name: '炎の竜巻', kind: 'monster', target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [56, 68], thr: 99 }, cast: '{a}の炎の竜巻！燃えさかる風が全てを飲み込む！', anim: 'fire_tornado',
+desc: '炎の竜巻で敵みんなに大ダメージ。',
+},
+
+m_halberd_thrust: {
+name: 'ほこのひとつき', kind: 'monster', target: 'enemy',
+effect: { type: 'phys', mult: 1.7 }, cast: '{a}は古いほこを、するどく突き出した！', anim: 'slash_fast',
+},
+m_halberd_sweep: {
+name: 'ほこのなぎはらい', kind: 'monster', target: 'enemies',
+effect: { type: 'phys', mult: 0.85 }, cast: '{a}はほこを大きく振り回した！', anim: 'hit_all',
+},
+m_rune_beam: {
+name: '古代文字の光', kind: 'monster', mp: 6, target: 'enemy',
+effect: { type: 'magic', element: 'light', base: [52, 62], thr: 99 }, cast: '{a}の体の古い文字が光り、光線が放たれた！', anim: 'dragon_beam',
+},
+m_guard_stance: {
+name: '守りの構え', kind: 'monster', target: 'self',
+effect: { type: 'buff', stat: 'def', mult: 1.4, dur: 30 }, cast: '{a}はほこを地面に突き立て、どっしりと構えた！', anim: 'guard',
+},
+m_judgment_charge: {
+name: 'さばきの光をためる', kind: 'monster', target: 'self',
+effect: { type: 'telegraph', next: 'm_judgment' }, cast: '{a}の体中の文字が、まぶしくかがやき始めた…！', anim: 'charge',
+},
+m_judgment: {
+name: 'さばきの光', kind: 'monster', target: 'enemies',
+effect: { type: 'magic', element: 'light', base: [56, 66], thr: 99 }, cast: '{a}のさばきの光！真っ白な光が、全てを照らす！', anim: 'holy',
+desc: 'さばきの光で敵みんなに大ダメージ。',
+},
+
+m_witch_fire: {
+name: '魔女の炎', kind: 'monster', mp: 6, target: 'enemy',
+effect: { type: 'magic', element: 'fire', base: [50, 62], thr: 99 }, cast: '{a}はつえの宝石から、大きな火の玉をはなった！', anim: 'fire3',
+},
+m_hellfire: {
+name: 'ごうかの炎', kind: 'monster', mp: 10, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [36, 46], thr: 99 }, cast: '{a}はつえをふりかざした！ごうかの炎がうずまく！', anim: 'fire_wave',
+},
+m_heat_haze: {
+name: 'かげろう', kind: 'monster', mp: 6, target: 'enemies',
+effect: { type: 'status', status: 'blind', chance: 0.35, turns: [2, 3] }, cast: '{a}の周りに、ゆらゆらとかげろうが立ちのぼった！', anim: 'debuff',
+desc: 'かげろうで、敵みんなにまぼろしを見せる。',
+},
+m_witch_call: {
+name: '手下を呼ぶ', kind: 'monster', target: 'self',
+effect: { type: 'callHelp', species: 'shadow_flame' }, cast: '{a}は指をならした！', anim: 'none',
+},
+m_flame_wing: {
+name: '炎の翼', kind: 'monster', mp: 8, target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [40, 50], thr: 99 }, cast: '{a}は炎の翼を大きくはばたかせた！', anim: 'fire_wave',
+},
+m_crown_flare: {
+name: '炎のかんむり', kind: 'monster', mp: 10, target: 'enemy',
+effect: { type: 'magic', element: 'fire', base: [64, 78], thr: 99 }, cast: '{a}の炎のかんむりから、白い炎がほとばしった！', anim: 'fire3',
+},
+m_dark_flame: {
+name: '闇の炎', kind: 'monster', mp: 10, target: 'enemies',
+effect: { type: 'magic', element: 'dark', base: [38, 48], thr: 99 }, cast: '{a}は黒い炎をまきちらした！', anim: 'dark1',
+},
+m_inferno_charge: {
+name: '大炎をためる', kind: 'monster', target: 'self',
+effect: { type: 'telegraph', next: 'm_inferno' }, cast: '{a}は炎の翼を大きく広げた！\n山が、ふるえている…！', anim: 'charge',
+},
+m_inferno: {
+name: '大炎', kind: 'monster', target: 'enemies',
+effect: { type: 'magic', element: 'fire', base: [64, 76], thr: 99 }, cast: '{a}の大炎！山を包むほどの炎が、全てを飲み込む！', anim: 'fire_tornado',
+desc: '全てをやく大炎。敵みんなに大ダメージ。',
+},
 };

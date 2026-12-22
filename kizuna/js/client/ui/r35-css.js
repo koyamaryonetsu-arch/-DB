@@ -1,7 +1,7 @@
-// 第35回 A（画面と そうさ）の CSS。css/style.css は ほかの 人も かえるので、ここで 入れる（よみこんだ ときに 1回だけ）
-//   ・戦いの 技の タブ（.b-tabs）・弱点の しるし（.tag.weak）
-//   ・職業の 短い 名前（戦いの まど .b-mem .jb・メニューの .fm-mem .jb・全員の 一覧）
-//   ・お知らせ（.news-*・メニューボタンの ●）・道具の タブ（.item-tabs）・れん金の ボタン
+
+
+
+
 const CSS = `
 /* 戦いの 技の タブ（client/battle.js の abilityMenu）。入りきらない ときは よこに スクロール */
 .b-tabs { display: flex; gap: 0.25em; overflow-x: auto; overflow-y: hidden; flex: none; margin: 0 0 0.3em; padding: 0.1em 0.05em 0.15em; scrollbar-width: none; touch-action: pan-x; }
@@ -48,11 +48,11 @@ input.pad-focus { outline-offset: 0; }
 `;
 
 export function addR35Css() {
-  if (typeof document === 'undefined' || document.getElementById('r35a-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r35a-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r35a-css')) return;
+const st = document.createElement('style');
+st.id = 'r35a-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 
 addR35Css();

@@ -1,6 +1,6 @@
-// 第111回 A班（技の オン／オフ）の CSS。css/style.css は ほかの 人も かえるので、ここで 入れる（よみこんだ ときに 1回だけ）
-//   ・戦いの 技の 一覧の「オート×」の 印と、せつめいの「オート○使う／オート×使わない」の ボタン（client/battle.js の abilityMenu）
-//   ・メニューの 作戦の「オートで使う技」「命令で出す技」の タブと「全部使う・全部使わない」（client/ui/menu.js の skillOffView）
+
+
+
 const CSS = `
 /* 戦いの せつめいの 右上: ☆お気に入り と オート の ボタンを よこに 2つ（下に ひとこと）。高さは 前と 同じ 2行 */
 .b-info .favwrap { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 0.35em; justify-items: center; }
@@ -19,11 +19,11 @@ const CSS = `
 `;
 
 export function addR111Css() {
-  if (typeof document === 'undefined' || document.getElementById('r111-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r111-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r111-css')) return;
+const st = document.createElement('style');
+st.id = 'r111-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 
 addR111Css();

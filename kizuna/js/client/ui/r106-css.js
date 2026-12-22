@@ -1,7 +1,7 @@
-// 第106回: コントローラーの 操作を そろえた 時の CSS（css/style.css は ほかの 人も かえるので、ここで 入れる。よみこんだ ときに 1回だけ）
-//   ・道具の 場所の タブ（.item-tabs .slot。装備品の うしろ。2行に なっても 字が 切れない）
-//   ・転職の「だれが転職する？ ◀ 名前 ▶」の 帯（.job-band）
-//   ・装備の くらべる まどの らんの 切りかえ（.eqc-view。L2・R2）
+
+
+
+
 const CSS = `
 /* 道具の タブ: 場所の タブは 少し 小さく、点線の わく（装備品の 中の 分け方 と わかる ように） */
 .items-view > .item-tabs { row-gap: 0.25em; }
@@ -25,11 +25,11 @@ const CSS = `
 `;
 
 export function addR106Css() {
-  if (typeof document === 'undefined' || !document.head || document.getElementById?.('r106-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r106-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || !document.head || document.getElementById?.('r106-css')) return;
+const st = document.createElement('style');
+st.id = 'r106-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 
 addR106Css();

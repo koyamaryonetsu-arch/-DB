@@ -1,146 +1,146 @@
-// 第51回 B: 家族のけいじ板（メニューの「けいじ板」。サーバーの きまりは shared/world/family-board.js）
-//   一覧は 見出しだけ（だれが・何を・いつ）。なりかた・覚えかたは その 行で「見る」を おした 時だけ 出る（ネタバレ よけ）
-//   まだ 見ていない 知らせが あると メニューに ●（キャラごとの c.boardSeen）。
-//   だれかの 知らせが のると、遊んでいる 人に 小さな 知らせ（戦いの 間は 戦いが おわってから）
-import { el, esc, toast } from './dom.js?v=ffde3a3f3031';
-import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=ffde3a3f3031';
+
+
+
+
+import { el, esc, toast } from './dom.js?v=9507974a6014';
+import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=9507974a6014';
 
 export const BOARD_TOAST = '家族の掲示板に、\n新しい知らせがあります';
 const TOAST_GAP = 8000;
 
 function stateOf(g) {
-  if (!g.fboard) g.fboard = { list: null, last: 0, opened: new Set(), onChange: null, toastWait: false, toastAt: 0 };
-  return g.fboard;
+if (!g.fboard) g.fboard = { list: null, last: 0, opened: new Set(), onChange: null, toastWait: false, toastAt: 0 };
+return g.fboard;
 }
 
-// まだ 見ていない 知らせが あるか（メニューの ●）
+
 export function hasBoardUnread(g) {
-  return !!g?.me && boardUnread(stateOf(g).last, g.me);
+return !!g?.me && boardUnread(stateOf(g).last, g.me);
 }
 
-// メニューが 開いていれば「家族のけいじ板」の ● を 今の ようすに
+
 function markMenu(g) {
-  const lm = g.menu?.root && g.menu.menu;
-  if (!lm?.items) return;
-  const on = hasBoardUnread(g);
-  lm.items.forEach((it, i) => {
-    if (it.value !== 'fboard') return;
-    it.cls = on ? 'has-new' : '';
-    lm.root.children[i]?.classList.toggle('has-new', on);
-  });
+const lm = g.menu?.root && g.menu.menu;
+if (!lm?.items) return;
+const on = hasBoardUnread(g);
+lm.items.forEach((it, i) => {
+if (it.value !== 'fboard') return;
+it.cls = on ? 'has-new' : '';
+lm.root.children[i]?.classList.toggle('has-new', on);
+});
 }
 
-// 小さな 知らせ（戦いの 間は おわってから。つづけて 来ても 1回）
+
 function newToast(g) {
-  const st = stateOf(g);
-  if (st.toastWait || performance.now() - st.toastAt < TOAST_GAP) return;
-  const show = () => {
-    st.toastWait = false;
-    if (!g.me) return;
-    st.toastAt = performance.now();
-    toast(BOARD_TOAST, 4000);
-  };
-  if (g.state === 'battle' || g.battleClosing) {
-    st.toastWait = true;
-    g.waitBattleClosed().then(show);
-  } else show();
+const st = stateOf(g);
+if (st.toastWait || performance.now() - st.toastAt < TOAST_GAP) return;
+const show = () => {
+st.toastWait = false;
+if (!g.me) return;
+st.toastAt = performance.now();
+toast(BOARD_TOAST, 4000);
+};
+if (g.state === 'battle' || g.battleClosing) {
+st.toastWait = true;
+g.waitBattleClosed().then(show);
+} else show();
 }
 
-// フィールドに 入った 時（キャラが かわる ことも ある）: 前の 一覧は すてて、さいごの 時こくだけ 聞く
+
 export function boardOnEnter(g) {
-  const st = stateOf(g);
-  st.list = null;
-  st.opened = new Set();
-  st.last = 0;
-  g.net.send({ t: 'fboard', action: 'peek' });
+const st = stateOf(g);
+st.list = null;
+st.opened = new Set();
+st.last = 0;
+g.net.send({ t: 'fboard', action: 'peek' });
 }
 
-// サーバーからの 知らせ（game.js の onMessage）
+
 export function onBoardMsg(g, m) {
-  const st = stateOf(g);
-  switch (m.t) {
-    case 'fboardLast':
-      st.last = Math.max(st.last, m.last || 0);
-      markMenu(g);
-      return;
-    case 'fboardList':
-      st.list = Array.isArray(m.list) ? m.list : [];
-      st.last = Math.max(st.last, m.last || 0);
-      st.onChange?.();
-      return;
-    case 'fboardNew': {
-      const e = m.entry;
-      if (!e || !g.me) return;
-      if (st.list && !st.list.some((x) => x.id === e.id)) st.list.unshift(e);
-      // 自分の 知らせは ● も 知らせも 出さない（自分で 知っている）
-      if (e.charId !== g.me.id) st.last = Math.max(st.last, e.at || 0);
-      st.onChange?.();
-      if (e.charId === g.me.id) return;
-      markMenu(g);
-      newToast(g);
-      return;
-    }
-    default:
-  }
+const st = stateOf(g);
+switch (m.t) {
+case 'fboardLast':
+st.last = Math.max(st.last, m.last || 0);
+markMenu(g);
+return;
+case 'fboardList':
+st.list = Array.isArray(m.list) ? m.list : [];
+st.last = Math.max(st.last, m.last || 0);
+st.onChange?.();
+return;
+case 'fboardNew': {
+const e = m.entry;
+if (!e || !g.me) return;
+if (st.list && !st.list.some((x) => x.id === e.id)) st.list.unshift(e);
+
+if (e.charId !== g.me.id) st.last = Math.max(st.last, e.at || 0);
+st.onChange?.();
+if (e.charId === g.me.id) return;
+markMenu(g);
+newToast(g);
+return;
+}
+default:
+}
 }
 
-// 行の 見た目
+
 function rowItem(r) {
-  const head = `<span class="fb-tag fb-${esc(r.kind)}">${esc(r.tag)}</span><span class="fb-tt">${esc(r.title)}</span>`;
-  const when = `<span class="ln fb-when">${esc(boardWhen(r.at))}${r.mine ? '　（自分）' : ''}</span>`;
-  const body = r.open ? `<span class="ln fb-detail">${esc(r.detail)}</span>` : '';
-  return { html: head + when + body, value: r.id, right: r.open ? '閉じる' : '見る', rightCls: 'fb-see', cls: `fb-row ${r.unread ? 'unread' : ''} ${r.open ? 'open' : ''}` };
+const head = `<span class="fb-tag fb-${esc(r.kind)}">${esc(r.tag)}</span><span class="fb-tt">${esc(r.title)}</span>`;
+const when = `<span class="ln fb-when">${esc(boardWhen(r.at))}${r.mine ? '　（自分）' : ''}</span>`;
+const body = r.open ? `<span class="ln fb-detail">${esc(r.detail)}</span>` : '';
+return { html: head + when + body, value: r.id, right: r.open ? '閉じる' : '見る', rightCls: 'fb-see', cls: `fb-row ${r.unread ? 'unread' : ''} ${r.open ? 'open' : ''}` };
 }
 
-// menu: FieldMenu（mkSub・back を 使う）。active: えらべる 画面か（false は 右の 見本）
+
 export function familyBoardView(menu, active) {
-  addCss();
-  const g = menu.game;
-  const st = stateOf(g);
-  const box = el('div', { class: 'items-view fboard-view' });
-  if (!active) {
-    const fresh = hasBoardUnread(g);
-    box.append(el('div', { class: 'muted', text: `${fresh ? '新しい知らせがあります。\n' : ''}家族のだれかが転職したり、ひらめき技や合体技を覚えたりすると、ここに自動でのる。\nなりかた・覚えかたは「見る」をおした時だけ出る。` }));
-    return box;
-  }
-  // ● は この 画面の 間は 出した まま（開いた 時の「見た 時こく」で 見る）
-  const seenMe = { id: g.me?.id, boardSeen: g.me?.boardSeen || 0 };
-  const m = menu.mkSub({
-    items: [{ label: '読み込み中…', value: null, disabled: true }],
-    onSelect: (it) => {
-      if (!it?.value) return;
-      if (st.opened.has(it.value)) st.opened.delete(it.value);
-      else st.opened.add(it.value);
-      render();
-    },
-  });
-  const render = () => {
-    if (!st.list) return;
-    const rows = boardRows(st.list, st.opened, seenMe);
-    m.setItems(rows.length ? rows.map(rowItem) : [{ label: 'まだ知らせはない。', value: null, disabled: true }]);
-  };
-  // 見た ことに する（サーバーに 記録。キャラごと）
-  const markSeen = () => {
-    if (!st.last || !g.me || st.last <= (g.me.boardSeen || 0)) return;
-    g.net.send({ t: 'fboard', action: 'seen', at: st.last });
-    g.me.boardSeen = st.last;
-    markMenu(g);
-  };
-  // ひとりモードでは 返事が すぐ 来る ことが ある（まだ 画面に 出す 前）ので、出た あとで はずれていたら やめる
-  let born = true;
-  setTimeout(() => { born = false; }, 0);
-  st.onChange = () => {
-    if (!born && !m.root.isConnected) { st.onChange = null; return; }
-    render();
-    markSeen();
-  };
-  if (st.list) {
-    render();
-    markSeen();
-  }
-  g.net.send({ t: 'fboard', action: 'list' });
-  box.append(el('div', { class: 'small muted fb-help', text: '行を選ぶと、なりかた・覚えかたが出る（ネタバレ注意）' }), m.root);
-  return box;
+addCss();
+const g = menu.game;
+const st = stateOf(g);
+const box = el('div', { class: 'items-view fboard-view' });
+if (!active) {
+const fresh = hasBoardUnread(g);
+box.append(el('div', { class: 'muted', text: `${fresh ? '新しい知らせがあります。\n' : ''}家族のだれかが転職したり、ひらめき技や合体技を覚えたりすると、ここに自動でのる。\nなりかた・覚えかたは「見る」をおした時だけ出る。` }));
+return box;
+}
+
+const seenMe = { id: g.me?.id, boardSeen: g.me?.boardSeen || 0 };
+const m = menu.mkSub({
+items: [{ label: '読み込み中…', value: null, disabled: true }],
+onSelect: (it) => {
+if (!it?.value) return;
+if (st.opened.has(it.value)) st.opened.delete(it.value);
+else st.opened.add(it.value);
+render();
+},
+});
+const render = () => {
+if (!st.list) return;
+const rows = boardRows(st.list, st.opened, seenMe);
+m.setItems(rows.length ? rows.map(rowItem) : [{ label: 'まだ知らせはない。', value: null, disabled: true }]);
+};
+
+const markSeen = () => {
+if (!st.last || !g.me || st.last <= (g.me.boardSeen || 0)) return;
+g.net.send({ t: 'fboard', action: 'seen', at: st.last });
+g.me.boardSeen = st.last;
+markMenu(g);
+};
+
+let born = true;
+setTimeout(() => { born = false; }, 0);
+st.onChange = () => {
+if (!born && !m.root.isConnected) { st.onChange = null; return; }
+render();
+markSeen();
+};
+if (st.list) {
+render();
+markSeen();
+}
+g.net.send({ t: 'fboard', action: 'list' });
+box.append(el('div', { class: 'small muted fb-help', text: '行を選ぶと、なりかた・覚えかたが出る（ネタバレ注意）' }), m.root);
+return box;
 }
 
 const CSS = `
@@ -159,9 +159,9 @@ const CSS = `
 .fboard-view .fb-row.open .r.fb-see { color: var(--muted); }
 `;
 function addCss() {
-  if (typeof document === 'undefined' || document.getElementById('fboard-css')) return;
-  const st = document.createElement('style');
-  st.id = 'fboard-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('fboard-css')) return;
+const st = document.createElement('style');
+st.id = 'fboard-css';
+st.textContent = CSS;
+document.head.append(st);
 }

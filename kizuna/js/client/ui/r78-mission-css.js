@@ -1,5 +1,5 @@
-// 第78回 3-10: 家族ミッション（client/ui/missions.js）の CSS。css/style.css は ほかの 人も かえるので、ここで 入れる（よみこんだ ときに 1回だけ）
-//   冒険のしおり（r78-shiori-css.js）と おなじ 大きさの まど。よこ画面・PC は 2〜3列、たて画面は 1列。横には はみ出さない
+
+
 const CSS = `
 .mission-pop {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5;
@@ -65,10 +65,10 @@ const CSS = `
 }
 `;
 function addCss() {
-  if (typeof document === 'undefined' || document.getElementById('r78-mission-css')) return;
-  const st = document.createElement('style');
-  st.id = 'r78-mission-css';
-  st.textContent = CSS;
-  document.head.append(st);
+if (typeof document === 'undefined' || document.getElementById('r78-mission-css')) return;
+const st = document.createElement('style');
+st.id = 'r78-mission-css';
+st.textContent = CSS;
+document.head.append(st);
 }
 addCss();

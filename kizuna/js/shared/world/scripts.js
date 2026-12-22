@@ -1,608 +1,610 @@
-// だいほん（イベント）を すすめる しくみ
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=ffde3a3f3031';
-import { ITEMS } from '../data/items.js?v=ffde3a3f3031';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=ffde3a3f3031';
-import { startFixedBattle } from './battles.js?v=ffde3a3f3031';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=ffde3a3f3031';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=ffde3a3f3031';
-import { sayFarewell } from './farewell.js?v=ffde3a3f3031';
-// 第43回 C: 仲間が いっぱいの 時の えらぶ文・配合して あける・あずかり所へ 送る（world/farewell.js・world/storage.js）
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=ffde3a3f3031';
-import { depositMonster, storeText } from './storage.js?v=ffde3a3f3031';
-import { tavernInfo, ensureStorage } from './party.js?v=ffde3a3f3031';
-import { MONSTERS } from '../data/monsters.js?v=ffde3a3f3031';
-import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=ffde3a3f3031';
-import { openService } from './services.js?v=ffde3a3f3031';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=ffde3a3f3031';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=ffde3a3f3031';
-import { GUESTS } from '../data/shops.js?v=ffde3a3f3031';
-import { unstickAll } from './hazards.js?v=ffde3a3f3031';
-import { MAPS, isBlocked } from '../maps/index.js?v=ffde3a3f3031';
-// 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=ffde3a3f3031';
+
+import { clearWake } from './wake.js?v=9507974a6014';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=9507974a6014';
+import { ITEMS } from '../data/items.js?v=9507974a6014';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=9507974a6014';
+import { startFixedBattle } from './battles.js?v=9507974a6014';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=9507974a6014';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=9507974a6014';
+import { sayFarewell } from './farewell.js?v=9507974a6014';
+
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=9507974a6014';
+import { depositMonster, storeText } from './storage.js?v=9507974a6014';
+import { tavernInfo, ensureStorage } from './party.js?v=9507974a6014';
+import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
+import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=9507974a6014';
+import { openService } from './services.js?v=9507974a6014';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=9507974a6014';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=9507974a6014';
+import { GUESTS } from '../data/shops.js?v=9507974a6014';
+import { unstickAll } from './hazards.js?v=9507974a6014';
+import { MAPS, isBlocked } from '../maps/index.js?v=9507974a6014';
+
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=9507974a6014';
 
 let runSeq = 1;
 
-// だいほんに わたす じょうほう
-//  s … 話しかけた 人 / owner … その 世界の もちぬし（さそわれて 手伝っている ときは リーダー）
-//  ものがたりの すすみぐあい（フラグ・大事な物・たのまれごと）は owner、ふつうの 道具は 話しかけた 人
-//  night … 夜か（パーティーの 時計。world/clock.js）/ helper … さそわれて 手伝っている 人
-//  clock … 1日の わりあい（パーティーの 時計。0 が 朝6時。第4章の 日時計の とびら。ない ときは null）
+
+
+
+
+
 export function scriptCtx(s, owner = s, world = null) {
-  const c = s.char;
-  const o = owner.char;
-  return {
-    c,
-    name: c.name,
-    night: world ? isNightFor(world, owner) : false,
-    clock: world ? fracFor(world, owner) : null,
-    helper: s !== owner,
-    flag: (f) => !!o.flags[f],
-    has: (id) => hasKeyItem(o, id) || (ITEMS[id]?.type !== 'key' && itemCount(c, id) > 0),
-    count: (id) => (ITEMS[id]?.type === 'key' ? (hasKeyItem(o, id) ? 1 : 0) : itemCount(c, id)),
-    kills: (sp) => o.kills?.[sp] || 0,
-    quest: (k) => o.quests?.[k],
-    // いっしょに 戦う 人の キャラ（自分・家族・パーティーの 仲間。馬車の 仲間は 入れない）。
-    // ひらめきの賢者が、パーティーに 関係する 技の ヒントだけ 話す ため（stats.js の partyJobSet）
-    partyChars: () => fightingChars(world, s),
-  };
+const c = s.char;
+const o = owner.char;
+return {
+c,
+name: c.name,
+night: world ? isNightFor(world, owner) : false,
+clock: world ? fracFor(world, owner) : null,
+helper: s !== owner,
+flag: (f) => !!o.flags[f],
+has: (id) => hasKeyItem(o, id) || (ITEMS[id]?.type !== 'key' && itemCount(c, id) > 0),
+count: (id) => (ITEMS[id]?.type === 'key' ? (hasKeyItem(o, id) ? 1 : 0) : itemCount(c, id)),
+kills: (sp) => o.kills?.[sp] || 0,
+quest: (k) => o.quests?.[k],
+
+
+partyChars: () => fightingChars(world, s),
+};
 }
 
 function fightingChars(world, s) {
-  const p = world && s ? partyOf(world, s) : null;
-  if (!p) return [s.char];
-  const out = [s.char];
-  for (const sid of p.members) {
-    const m = world.sessions.get(sid);
-    if (m?.char && m.char !== s.char) out.push(m.char);
-  }
-  for (const x of p.supports) if (x?.char) out.push(x.char);
-  return out;
+const p = world && s ? partyOf(world, s) : null;
+if (!p) return [s.char];
+const out = [s.char];
+for (const sid of p.members) {
+const m = world.sessions.get(sid);
+if (m?.char && m.char !== s.char) out.push(m.char);
+}
+for (const x of p.supports) if (x?.char) out.push(x.char);
+return out;
 }
 
-// ものがたりの すすみぐあい（STORY_STEPS の なんばんめまで おわったか。まだなら -1）
+
 export function storyIndex(c) {
-  let idx = -1;
-  STORY_STEPS.forEach((f, i) => {
-    if (c?.flags?.[f]) idx = i;
-  });
-  return idx;
+let idx = -1;
+STORY_STEPS.forEach((f, i) => {
+if (c?.flags?.[f]) idx = i;
+});
+return idx;
 }
 
 export function setStoryFlag(c, f) {
-  c.flags[f] = true;
-  const i = STORY_STEPS.indexOf(f);
-  if (i > 0) for (let j = 0; j < i; j++) c.flags[STORY_STEPS[j]] = true;
+c.flags[f] = true;
+const i = STORY_STEPS.indexOf(f);
+if (i > 0) for (let j = 0; j < i; j++) c.flags[STORY_STEPS[j]] = true;
 }
 
 export class ScriptRun {
-  constructor(world, initiator, participants, steps, meta = {}) {
-    this.id = 'r' + (runSeq++);
-    this.world = world;
-    this.init = initiator;
-    // ものがたりが すすむ 人（ふつうは はじめた 人。さそわれて 手伝っている 人が はじめた ときは リーダー）
-    this.owner = meta.owner || initiator;
-    this.parts = participants;
-    this.steps = steps;
-    this.meta = meta;
-    this.batch = [];
-    this.waiting = null;
-    this.aborted = false;
-  }
+constructor(world, initiator, participants, steps, meta = {}) {
+this.id = 'r' + (runSeq++);
+this.world = world;
+this.init = initiator;
 
-  get everyone() { return this.parts.filter((m) => this.world.sessions.has(m.id)); }
-
-  // パーティーの イベントは リーダー（さそった 人）の ものがたり（this.owner）。
-  // さそわれて 来ている なかまの ものがたり（フラグ・目標・大事な物・ゲスト・いのりの場所）は かえない。
-  // ごほうび（ゴールド・ふつうの 道具・たたかいの 経験値）は みんなで もらえる
-
-  async start() {
-    for (const m of this.everyone) {
-      m.busy = 'script';
-      m.runId = this.id;
-    }
-    this.world.runs.set(this.id, this);
-    try {
-      await this.runSteps(this.steps);
-      await this.flush();
-    } catch (e) {
-      if (!this.aborted) console.error('script error', e);
-    }
-    // おわりの かたづけで エラーが おきても、うごけなく ならない ように する
-    // （ここで エラーが 出ると、Promise の エラーで 家族サーバーが 止まる おそれが あった）
-    try {
-      this.finish();
-    } catch (e) {
-      console.error('script finish error', e);
-      this.world.runs.delete(this.id);
-      for (const m of this.parts) {
-        if (m.runId !== this.id) continue;
-        m.runId = null;
-        if (m.busy === 'script') m.busy = null;
-      }
-    }
-  }
-
-  finish() {
-    this.world.runs.delete(this.id);
-    // 第44回: 台本が おわったら、進化を まっている 仲間が いないか 見る（world.js の tick。checkEvolve）
-    if (!this.aborted) for (const m of this.everyone) m.evoCheck = true;
-    // リーダーの ものがたりが すすんだら、なかまの 画面の 世界（人・橋 など）も あわせる
-    const p = partyOf(this.world, this.owner);
-    if (p && p.members.length > 1) this.world.sendParty(p);
-    for (const m of this.everyone) {
-      if (m.runId === this.id) {
-        m.runId = null;
-        if (m.busy === 'script') m.busy = null;
-        this.world.send(m, { t: 'scriptEnd', runId: this.id });
-        this.world.sendSelf(m);
-      }
-    }
-    // 手伝いの 人が リーダーの 世界を かえた（レバー など）: リーダーの 画面も あわせる
-    if (this.owner !== this.init && !this.everyone.includes(this.owner) && this.world.sessions.has(this.owner.id)) this.world.sendSelf(this.owner);
-    this.world.markDirty();
-  }
-
-  abort() {
-    this.aborted = true;
-    if (this.waiting) {
-      const w = this.waiting;
-      this.waiting = null;
-      w.resolve({ aborted: true });
-    }
-  }
-
-  // うけとった へんじ
-  ack(s, msg) {
-    if (!this.waiting) return;
-    if (s.id !== this.init.id) return;
-    const w = this.waiting;
-    this.waiting = null;
-    w.resolve(msg);
-  }
-
-  flush() {
-    if (!this.batch.length) return Promise.resolve({});
-    const steps = this.batch;
-    this.batch = [];
-    this.lastSteps = steps;
-    for (const m of this.everyone) {
-      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name });
-    }
-    if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
-    return new Promise((resolve) => { this.waiting = { resolve }; });
-  }
-
-  // つなぎなおした 人に、いま まっている ところを もういちど おくる
-  resend(m) {
-    if (!this.waiting || !this.lastSteps) return;
-    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name });
-  }
-
-  // パーティーの いま（だいほんの 'call' から つかう。第3章の きずなの間）
-  //  people: いっしょに いる 人（セッション）/ helpers: サポート・ゲスト・馬車の なかまの キャラ
-  partyNow() {
-    const w = this.world;
-    const p = partyOf(w, this.init);
-    const people = (p ? p.members : [this.init.id]).map((id) => w.sessions.get(id)).filter(Boolean);
-    const helpers = p ? [...p.supports.map((x) => x.char), ...p.guests.map((g) => g.char), ...wagonChars(w, p)].filter(Boolean) : [];
-    return { people, helpers };
-  }
-
-  say(text, who = null) {
-    this.batch.push(['say', who, text]);
-  }
-
-  who() {
-    return this.everyone.length > 1 ? `${this.init.char.name}たち` : this.init.char.name;
-  }
-
-  async runSteps(steps) {
-    const w = this.world;
-    for (const step of steps) {
-      if (this.aborted) return;
-      const [op, ...a] = step;
-      const all = this.everyone;
-      switch (op) {
-        case 'if': {
-          const ok = a[0](scriptCtx(this.init, this.owner, w));
-          await this.runSteps(ok ? a[1] || [] : a[2] || []);
-          break;
-        }
-        case 'choice': {
-          // a[3] … えらぶ 物ごとの せつめい（なくても よい。第65回 お仕事いらい板: カーソルを 合わせた はり紙の 職業・ごほうび）
-          // a[4] … 第76回: お仕事いらい板の はり紙（大きな まどで 見せる 中み。sidequests-family.js の boardPaper）
-          if (a[4] && typeof a[4] === 'object') this.batch.push(['choice', a[0], a[1], Array.isArray(a[3]) ? a[3] : null, a[4]]);
-          else this.batch.push(Array.isArray(a[3]) ? ['choice', a[0], a[1], a[3]] : ['choice', a[0], a[1]]);
-          const r = await this.flush();
-          if (r.aborted) return this.abort();
-          const idx = Math.max(0, Math.min(a[1].length - 1, Number(r.choice) || 0));
-          await this.runSteps(a[2][idx] || []);
-          break;
-        }
-        case 'askText': {
-          // 第120回 A班: 文字を 入れて もらう（第4部 第1章 第1幕の 船の 名前）。a[0] … 見出し・a[1] … { max, placeholder }。
-          //   答えは this.lastText（文字で ない 答え・やめた 時は ''。中みの きまりは 使う 台本の 方で 見る）
-          this.batch.push(['askText', String(a[0] || ''), { max: Math.max(1, Math.min(20, Number(a[1]?.max) || 8)), placeholder: String(a[1]?.placeholder || '') }]);
-          const r = await this.flush();
-          if (r.aborted) return this.abort();
-          this.lastText = typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
-          break;
-        }
-        case 'flag':
-          setStoryFlag(this.owner.char, a[0]);
-          break;
-        case 'unflag':
-          // フラグを もどす（しかけの やりなおし など。ものがたりの すすみぐあいの フラグには つかわない）
-          delete this.owner.char.flags[a[0]];
-          break;
-        case 'toggle': {
-          // レバー: フラグを 入れかえる。かわった マスに 立っている 人は となりへ よける（world/hazards.js）
-          const c = this.owner.char;
-          if (c.flags[a[0]]) delete c.flags[a[0]];
-          else c.flags[a[0]] = true;
-          unstickAll(w, this.owner);
-          break;
-        }
-        case 'sync': {
-          // ここまでの えんしゅつを 見せてから、フラグの かわった 世界（とびら・橋）を 画面に 出す
-          const r = await this.flush();
-          if (r.aborted) return this.abort();
-          for (const m of this.everyone) w.sendSelf(m);
-          if (!this.everyone.includes(this.owner)) w.sendSelf(this.owner);
-          const p = partyOf(w, this.owner);
-          if (p && p.members.length > 1) w.sendParty(p);
-          break;
-        }
-        case 'questBase': {
-          const c = this.owner.char;
-          c.quests = c.quests || {};
-          c.quests[a[0]] = c.kills?.[a[1]] || 0;
-          break;
-        }
-        case 'item': {
-          const [id, n = 1] = a;
-          // 大事な物は ものがたりの もちぬし（リーダー）だけ（なかまの ものがたりは かえない）
-          const key = ITEMS[id]?.type === 'key';
-          if (key) addItem(this.owner.char, id, n);
-          else for (const m of all) addItem(m.char, id, n);
-          const name = ITEMS[id]?.name || id;
-          this.batch.push(['sfx', key ? 'key' : 'item']);
-          this.say(`${key ? this.owner.char.name : this.who()}は${name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`);
-          break;
-        }
-        case 'takeItem': {
-          // 大事な物は もちぬしから、ふつうの 道具は 話しかけた 人から
-          const [id, n = 1] = a;
-          if (ITEMS[id]?.type === 'key') this.owner.char.keyItems = this.owner.char.keyItems.filter((k) => k !== id);
-          else removeItem(this.init.char, id, n);
-          break;
-        }
-        case 'gold':
-          for (const m of all) m.char.gold += a[0];
-          this.batch.push(['sfx', 'item']);
-          this.say(`${this.who()}は${a[0]}ゴールドを手に入れた！`);
-          break;
-        case 'objective': {
-          this.owner.char.objective = a[0];
-          this.batch.push(['objective', a[0]]);
-          // なかまの 画面にも リーダーの 目標を 出す
-          const p = partyOf(w, this.owner);
-          if (p && p.members.length > 1) w.sendParty(p);
-          break;
-        }
-        case 'heal': {
-          // ['heal', { mp: 0.3 }] … HPは ぜんぶ、MPは さいだいの 3わり だけ ふえる（大臣ザイードの あとの 月の光）
-          const [opt] = a;
-          const heal = (ch) => {
-            const mp = ch.mp;
-            fullHeal(ch);
-            if (opt?.mp !== undefined && Number.isFinite(mp)) ch.mp = Math.min(ch.mp, mp + Math.round(ch.mp * opt.mp));
-          };
-          for (const m of all) heal(m.char);
-          const p = partyOf(w, this.init);
-          for (const sup of p?.supports || []) heal(sup.char);
-          for (const g of p?.guests || []) heal(g.char);
-          for (const ch of wagonChars(w, p)) heal(ch);
-          for (const m of all) w.sendSelf(m);
-          if (p) w.sendParty(p);
-          break;
-        }
-        case 'inn': {
-          // ['inn', ねだん, 宿屋の人, 'morning'|'night'|'noon']（ねだん 0 は 家の ベッド。宿屋は ふつう 朝まで。昼までは 王都サファラの 宿屋）
-          const price = a[0] || 0;
-          const keeper = a[1] || null;
-          const until = a[2] || (price ? 'morning' : null);
-          const c = this.init.char;
-          if (c.gold < price) {
-            this.say('おや？ゴールドが足りないようですね。', keeper);
-            break;
-          }
-          c.gold -= price;
-          for (const m of all) fullHeal(m.char);
-          const p = partyOf(w, this.init);
-          for (const sup of p?.supports || []) fullHeal(sup.char);
-          for (const g of p?.guests || []) fullHeal(g.char);
-          for (const ch of wagonChars(w, p)) fullHeal(ch);
-          if (price) this.say('では、ごゆっくりお休みください。', keeper);
-          this.batch.push(['fade', 'out'], ['bgm', 'inn'], ['wait', 2200]);
-          // 時間を すすめる（パーティーの 時計。さそわれて 手伝っている 人は かえない）
-          if (until && this.owner === this.init) this.batch.push(['clock', advanceClock(w, this.init, until)]);
-          this.batch.push(['bgm', 'resume'], ['fade', 'in']);
-          if (price && until === 'night') {
-            this.say('こんばんは。\nよくお休みになれましたか？', keeper);
-            this.say('HPとMPがすっかり回復した！');
-            this.say('外はもう夜です。夜は魔物が強くなりますから、お気を付けて。', keeper);
-          } else if (price && until === 'noon') {
-            this.say('おはようございます…と言っても、\nもうすぐお昼ですよ。ずいぶん、よくおねむりでしたね。', keeper);
-            this.say('HPとMPがすっかり回復した！');
-            this.say('日が高くなってきました。では、いってらっしゃいませ。', keeper);
-          } else if (price) {
-            this.say('おはようございます。\nゆうべは、よくねむれましたか？', keeper);
-            this.say('HPとMPがすっかり回復した！');
-            this.say('では、いってらっしゃいませ。', keeper);
-          } else {
-            this.say('{name}はぐっすりねむった。');
-            this.say('HPとMPがすっかり回復した！');
-          }
-          for (const m of all) w.sendSelf(m);
-          if (p) w.sendParty(p);
-          // 宿屋で ねたら すぐ セーブ（ドラクエと おなじ 安心感）
-          w.markDirty();
-          w.saveNow({ urgent: true });
-          break;
-        }
-        case 'guest': case 'unguest': {
-          // ゲストは セーブデータに のこす（アプリを おとしても いなくならない）。リーダーだけ
-          // ['guest', id] くわわる / ['guest', null] みんな はなれる / ['unguest', id] その 人だけ はなれる
-          const gc = this.owner.char;
-          ensureCompanions(gc);
-          const before = gc.guests.slice();
-          if (op === 'guest' && a[0]) {
-            if (!gc.guests.includes(a[0])) gc.guests.push(a[0]);
-          } else if (op === 'unguest') gc.guests = gc.guests.filter((g) => g !== a[0]);
-          else gc.guests = [];
-          const left = before.filter((g) => !gc.guests.includes(g));
-          if (left.length) {
-            this.batch.push(['sfx', 'leave']);
-            this.say(`${left.map((g) => GUESTS[g]?.name || g).join('と')}はパーティーからはなれた。`);
-          }
-          const p = partyOf(w, this.owner);
-          if (p) {
-            syncParty(w, p);
-            w.sendParty(p);
-          }
-          w.markDirty();
-          break;
-        }
-        case 'recruit': {
-          // ものがたりで なかまに なる（パーティーが いっぱいなら 酒場で まつ）。リーダーだけ
-          const r = recruitNpc(w, this.owner, a[0], { force: true });
-          if (r.ok) {
-            this.batch.push(['sfx', 'join']);
-            this.say(r.joined ? `${r.name}が仲間に加わった！${r.where === 'wagon' ? `\n${r.name}は馬車に乗り込んだ。` : ''}` : `${r.name}が仲間になった！\n（今はルミナの町の酒場で待っている）`);
-          }
-          break;
-        }
-        case 'wagon': {
-          // 馬車を もらう（話しかけた 人の もの。data/wagon.js）
-          grantWagon(this.init.char);
-          const p = partyOf(w, this.init);
-          if (p) w.sendParty(p);
-          w.sendSelf(this.init);
-          w.markDirty();
-          break;
-        }
-        case 'befriend': {
-          // たおした まものが なかまに なる（a[1]: 酒場へ もどる なかま / false: ことわった）
-          const s = this.init;
-          const off = s.befriendOffer;
-          if (!off || off.id !== a[0]) break;
-          s.befriendOffer = null;
-          // 第131回 M: まっていた 魔物（家族の 冒険で 酒場が いっぱいだった）は、えらび おわったので けす（world/recruit-share.js）
-          if (off.wait) dropBefriendWait(s.char, off.wait);
-          if (a[1] === false) break;
-          // 仲間が いっぱいの ときは a[2] の 仲間と さよならしてから（world/farewell.js）
-          if (a[2]) this.say(sayFarewell(w, s, a[2]));
-          // a[3] の 魔物を あずかり所へ 送ってから（world/storage.js。第43回 C）
-          if (a[3]) this.say(storeText(depositMonster(w, s, a[3])));
-          // たたかいで なかまに なった まものは いつも レベル1（party.js の befriendLevel）
-          const r = addMonsterCompanion(w, s, off.species, befriendLevel(), a[1]);
-          if (!r.ok) {
-            this.say(r.reason);
-            break;
-          }
-          this.batch.push(['sfx', 'join']);
-          if (r.where === 'wagon') {
-            // パーティーが いっぱいで 馬車が あいていた（洞窟の 中では 馬車は 入り口で 待っている）
-            this.say(wagonHere(s.map) ? `${r.name}が仲間に加わった！\n${r.name}は馬車に乗り込んだ！` : `${r.name}が仲間に加わった！\n${r.name}は入り口で待つ馬車へ向かった！`);
-          } else if (r.joined) this.say(`${r.name}が仲間に加わった！`);
-          else this.say(`${r.name}が仲間になった！\n${r.name}はルミナの町の酒場で待っている。`);
-          if (r.benchedName) this.say(`${r.benchedName}は酒場へもどった。${r.stowed?.length ? '\n（装備は袋にしまった）' : ''}`);
-          this.say(`（名前は酒場で変えられるよ）`);
-          // 家族の パーティー: いっしょに 戦った 家族の 酒場にも 入る（world/recruit-share.js）
-          const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
-          if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
-          if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいなので、\n${sh.spName}をどうするか、後で選んでもらおう。`);
-          w.sendSelf(s);
-          break;
-        }
-        case 'evolve': case 'evolveStop': {
-          // 第44回: 魔物の 進化（['evolve', 仲間の key, 進化した すがた] … みまもる / ['evolveStop', key] … とめる。world/evolve.js）
-          for (const st of evolveScriptStep(w, this.init, op, a[0], a[1])) this.batch.push(st);
-          break;
-        }
-        case 'befriendFull': case 'breedOpen': {
-          // 第43回 C: 仲間が いっぱいの 時（world/farewell.js の befriendFullSteps）
-          //   ['befriendFull', id] … えらぶ文に もどる / ['breedOpen', id] … 酒場の 配合の 画面を「あける モード」で 開く
-          //   配合が すんで 1つ あいたら、まっていた 魔物が 仲間に なる。とじたら（やめたら）えらぶ文に もどる
-          //   この 台本は なつかれた 人だけ（world.js の offerBefriend の runSteps）なので、家族の ほかの 人には 画面は 出ない
-          const s = this.init;
-          const off = s.befriendOffer;
-          if (!off || off.id !== a[0]) break;
-          const name = MONSTERS[off.species]?.name || '';
-          let bred = false;
-          if (op === 'breedOpen' && rosterIsFull(s.char)) {
-            const before = s.char.companions.length + ensureStorage(s.char).storage.length;
-            const r = await this.flush();
-            if (r.aborted) return this.abort();
-            this.batch.push(['ui', 'tavern', { ...tavernInfo(w, s), makeRoom: { name } }]);
-            const r2 = await this.flush();
-            if (r2.aborted) return this.abort();
-            if (s.befriendOffer !== off) break;
-            bred = s.char.companions.length + ensureStorage(s.char).storage.length < before;
-          }
-          if (!rosterIsFull(s.char)) {
-            await this.runSteps([['befriend', off.id, null]]);
-            break;
-          }
-          // あずかり中の 2ひきで 配合した 時は、仲間は あかない
-          if (bred) this.say('預かり中の魔物どうしの配合では、仲間はあかない…');
-          await this.runSteps(befriendFullSteps(s.char, off.id, name, true));
-          break;
-        }
-        case 'battle': {
-          const r = await this.flush();
-          if (r.aborted) return this.abort();
-          const res = await startFixedBattle(w, this.init, this.everyone, a[0]);
-          // 職業クエスト 2.0: 戦いの けっか（負けても よい 戦いの あとで 勝ち・負けを 見る。data/job-quests-scripts.js）
-          this.lastBattle = res;
-          // 負けても よい 戦い（loseOk）は 負けても 物語が つづく
-          if (res !== 'win' && !(res === 'lose' && FIXED_ENCOUNTERS[a[0]]?.loseOk)) return this.abort();
-          break;
-        }
-        case 'call':
-          // ほかの しくみの しょり（宝の地図など）。a[0](run) を まつ
-          await a[0](this);
-          break;
-        case 'teleport': {
-          const [map, x, y, dir] = a;
-          const offs = [[0, 0], [-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]];
-          const dest = MAPS[map];
-          const has = w.hasFlagFn(this.owner);
-          // かべの 中には おかない（ふさがって いたら まん中に）
-          const pos = all.map((m, i) => {
-            const [ox, oy] = offs[i % offs.length];
-            return !dest || isBlocked(dest, Math.floor(x + ox), Math.floor(y + oy), has) ? [x, y] : [x + ox, y + oy];
-          });
-          const from = { map: this.init.map, x: this.init.x, y: this.init.y };
-          all.forEach((m, i) => w.placeSession(m, map, pos[i][0], pos[i][1], dir || m.dir, false));
-          // 「ついていく」なかまも いっしょに（トロッコ・船 など。だいほんに 入っていない 人）
-          if (all.includes(this.init)) w.warpFollowers(this.init, from.map, from.x, from.y, { map, x, y, dir: dir || 'down' });
-          // それぞれの いちを つたえる
-          this.batch.push(['teleport', map, x, y, dir || 'down', all.map((m, i) => [m.id, pos[i][0], pos[i][1], m.posSeq])]);
-          break;
-        }
-        case 'spawn': {
-          const [map, x, y] = a;
-          this.owner.char.spawn = { map, x, y, ...(MAPS[map]?.layoutVer ? { lv: MAPS[map].layoutVer } : {}) };
-          break;
-        }
-        case 'curse': {
-          // のろいの宝（第4章の 王家のピラミッド）: いっしょに いる みんなに のろい。ピラミッドの 外に 出ると とける（world/pyramid.js）
-          for (const m of all) {
-            if (a[0]) m.char.pyrCurse = true;
-            else delete m.char.pyrCurse;
-          }
-          break;
-        }
-        // 第43回 C: 魔物あずかり所（world/storage.js）
-        case 'storage':
-        case 'shop': case 'jobChange': case 'tavern': case 'board': case 'starTrade': case 'church': case 'bank': case 'forge': case 'casino': case 'medalKing': case 'salon': case 'vehicles': {
-          const r = await this.flush();
-          if (r.aborted) return this.abort();
-          const ui = openService(w, this.init, op, a[0]);
-          if (!ui) break;
-          this.batch.push(['ui', op, ui]);
-          const r2 = await this.flush();
-          if (r2.aborted) return this.abort();
-          break;
-        }
-        case 'say':
-        case 'fade': case 'flash': case 'shake': case 'night': case 'bgm': case 'sfx': case 'wait':
-        case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':
-        // 第3章: トロッコに のる・自分を かくす・天気・大きな 役者
-        case 'ride': case 'hideMe': case 'weather':
-        // 第5章 Step 9: エンディングの ふりかえり（スタッフロールふう。client/ui/script.js の roll）
-        case 'roll':
-        // カメラを その 場所へ（['look', x, y]）・自分に もどす（['look']）
-        case 'look':
-        // 第6章: 時の砂時計の 砂の うず（client/time-shift.js）
-        case 'timeShift':
-        // 第117回 T班: 魔物の 卵の 絵（['showEgg', 卵]。卵が かえる 所。world/eggs.js・client/ui/eggs.js）
-        //   （第89回の 'tmAsk'〈宝の地図が いっぱいの 時に えらぶ〉は 第117回で なくした）
-        case 'showEgg':
-        // 第94回 A班: 見はらし台で 画面を 広く 引く（['c10Wide', true/false]。client/c10a-view.js）
-        case 'c10Wide':
-          this.batch.push(step);
-          break;
-        default:
-          console.warn('unknown step', op);
-      }
-    }
-  }
+this.owner = meta.owner || initiator;
+this.parts = participants;
+this.steps = steps;
+this.meta = meta;
+this.batch = [];
+this.waiting = null;
+this.aborted = false;
 }
 
-// NPCや ばしょから だいほんを はじめる
-// ストーリーを いっしょに すすめられる くらい 近いか
+get everyone() { return this.parts.filter((m) => this.world.sessions.has(m.id)); }
+
+
+
+
+
+async start() {
+for (const m of this.everyone) {
+m.busy = 'script';
+m.runId = this.id;
+}
+this.world.runs.set(this.id, this);
+try {
+await this.runSteps(this.steps);
+await this.flush();
+} catch (e) {
+if (!this.aborted) console.error('script error', e);
+}
+
+
+try {
+this.finish();
+} catch (e) {
+console.error('script finish error', e);
+this.world.runs.delete(this.id);
+for (const m of this.parts) {
+if (m.runId !== this.id) continue;
+m.runId = null;
+if (m.busy === 'script') m.busy = null;
+}
+}
+}
+
+finish() {
+this.world.runs.delete(this.id);
+
+if (!this.aborted) for (const m of this.everyone) m.evoCheck = true;
+
+const p = partyOf(this.world, this.owner);
+if (p && p.members.length > 1) this.world.sendParty(p);
+for (const m of this.everyone) {
+if (m.runId === this.id) {
+m.runId = null;
+if (m.busy === 'script') m.busy = null;
+this.world.send(m, { t: 'scriptEnd', runId: this.id });
+this.world.sendSelf(m);
+}
+}
+
+if (this.owner !== this.init && !this.everyone.includes(this.owner) && this.world.sessions.has(this.owner.id)) this.world.sendSelf(this.owner);
+this.world.markDirty();
+}
+
+abort() {
+this.aborted = true;
+if (this.waiting) {
+const w = this.waiting;
+this.waiting = null;
+w.resolve({ aborted: true });
+}
+}
+
+
+ack(s, msg) {
+if (!this.waiting) return;
+if (s.id !== this.init.id) return;
+const w = this.waiting;
+this.waiting = null;
+w.resolve(msg);
+}
+
+flush() {
+if (!this.batch.length) return Promise.resolve({});
+const steps = this.batch;
+this.batch = [];
+this.lastSteps = steps;
+for (const m of this.everyone) {
+this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name });
+}
+if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
+return new Promise((resolve) => { this.waiting = { resolve }; });
+}
+
+
+resend(m) {
+if (!this.waiting || !this.lastSteps) return;
+this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name });
+}
+
+
+
+partyNow() {
+const w = this.world;
+const p = partyOf(w, this.init);
+const people = (p ? p.members : [this.init.id]).map((id) => w.sessions.get(id)).filter(Boolean);
+const helpers = p ? [...p.supports.map((x) => x.char), ...p.guests.map((g) => g.char), ...wagonChars(w, p)].filter(Boolean) : [];
+return { people, helpers };
+}
+
+say(text, who = null) {
+this.batch.push(['say', who, text]);
+}
+
+who() {
+return this.everyone.length > 1 ? `${this.init.char.name}たち` : this.init.char.name;
+}
+
+async runSteps(steps) {
+const w = this.world;
+for (const step of steps) {
+if (this.aborted) return;
+const [op, ...a] = step;
+const all = this.everyone;
+switch (op) {
+case 'if': {
+const ok = a[0](scriptCtx(this.init, this.owner, w));
+await this.runSteps(ok ? a[1] || [] : a[2] || []);
+break;
+}
+case 'choice': {
+
+
+if (a[4] && typeof a[4] === 'object') this.batch.push(['choice', a[0], a[1], Array.isArray(a[3]) ? a[3] : null, a[4]]);
+else this.batch.push(Array.isArray(a[3]) ? ['choice', a[0], a[1], a[3]] : ['choice', a[0], a[1]]);
+const r = await this.flush();
+if (r.aborted) return this.abort();
+const idx = Math.max(0, Math.min(a[1].length - 1, Number(r.choice) || 0));
+await this.runSteps(a[2][idx] || []);
+break;
+}
+case 'askText': {
+
+
+this.batch.push(['askText', String(a[0] || ''), { max: Math.max(1, Math.min(20, Number(a[1]?.max) || 8)), placeholder: String(a[1]?.placeholder || '') }]);
+const r = await this.flush();
+if (r.aborted) return this.abort();
+this.lastText = typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
+break;
+}
+case 'flag':
+setStoryFlag(this.owner.char, a[0]);
+break;
+case 'unflag':
+
+delete this.owner.char.flags[a[0]];
+break;
+case 'toggle': {
+
+const c = this.owner.char;
+if (c.flags[a[0]]) delete c.flags[a[0]];
+else c.flags[a[0]] = true;
+unstickAll(w, this.owner);
+break;
+}
+case 'sync': {
+
+const r = await this.flush();
+if (r.aborted) return this.abort();
+for (const m of this.everyone) w.sendSelf(m);
+if (!this.everyone.includes(this.owner)) w.sendSelf(this.owner);
+const p = partyOf(w, this.owner);
+if (p && p.members.length > 1) w.sendParty(p);
+break;
+}
+case 'questBase': {
+const c = this.owner.char;
+c.quests = c.quests || {};
+c.quests[a[0]] = c.kills?.[a[1]] || 0;
+break;
+}
+case 'item': {
+const [id, n = 1] = a;
+
+const key = ITEMS[id]?.type === 'key';
+if (key) addItem(this.owner.char, id, n);
+else for (const m of all) addItem(m.char, id, n);
+const name = ITEMS[id]?.name || id;
+this.batch.push(['sfx', key ? 'key' : 'item']);
+this.say(`${key ? this.owner.char.name : this.who()}は${name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`);
+break;
+}
+case 'takeItem': {
+
+const [id, n = 1] = a;
+if (ITEMS[id]?.type === 'key') this.owner.char.keyItems = this.owner.char.keyItems.filter((k) => k !== id);
+else removeItem(this.init.char, id, n);
+break;
+}
+case 'gold':
+for (const m of all) m.char.gold += a[0];
+this.batch.push(['sfx', 'item']);
+this.say(`${this.who()}は${a[0]}ゴールドを手に入れた！`);
+break;
+case 'objective': {
+this.owner.char.objective = a[0];
+this.batch.push(['objective', a[0]]);
+
+const p = partyOf(w, this.owner);
+if (p && p.members.length > 1) w.sendParty(p);
+break;
+}
+case 'heal': {
+
+const [opt] = a;
+const heal = (ch) => {
+const mp = ch.mp;
+fullHeal(ch);
+if (opt?.mp !== undefined && Number.isFinite(mp)) ch.mp = Math.min(ch.mp, mp + Math.round(ch.mp * opt.mp));
+};
+for (const m of all) heal(m.char);
+const p = partyOf(w, this.init);
+for (const sup of p?.supports || []) heal(sup.char);
+for (const g of p?.guests || []) heal(g.char);
+for (const ch of wagonChars(w, p)) heal(ch);
+for (const m of all) w.sendSelf(m);
+if (p) w.sendParty(p);
+break;
+}
+case 'inn': {
+
+const price = a[0] || 0;
+const keeper = a[1] || null;
+const until = a[2] || (price ? 'morning' : null);
+const c = this.init.char;
+if (c.gold < price) {
+this.say('おや？ゴールドが足りないようですね。', keeper);
+break;
+}
+c.gold -= price;
+for (const m of all) fullHeal(m.char);
+const p = partyOf(w, this.init);
+for (const sup of p?.supports || []) fullHeal(sup.char);
+for (const g of p?.guests || []) fullHeal(g.char);
+for (const ch of wagonChars(w, p)) fullHeal(ch);
+if (price) this.say('では、ごゆっくりお休みください。', keeper);
+this.batch.push(['fade', 'out'], ['bgm', 'inn'], ['wait', 2200]);
+
+if (until && this.owner === this.init) this.batch.push(['clock', advanceClock(w, this.init, until)]);
+this.batch.push(['bgm', 'resume'], ['fade', 'in']);
+if (price && until === 'night') {
+this.say('こんばんは。\nよくお休みになれましたか？', keeper);
+this.say('HPとMPがすっかり回復した！');
+this.say('外はもう夜です。夜は魔物が強くなりますから、お気を付けて。', keeper);
+} else if (price && until === 'noon') {
+this.say('おはようございます…と言っても、\nもうすぐお昼ですよ。ずいぶん、よくおねむりでしたね。', keeper);
+this.say('HPとMPがすっかり回復した！');
+this.say('日が高くなってきました。では、いってらっしゃいませ。', keeper);
+} else if (price) {
+this.say('おはようございます。\nゆうべは、よくねむれましたか？', keeper);
+this.say('HPとMPがすっかり回復した！');
+this.say('では、いってらっしゃいませ。', keeper);
+} else {
+this.say('{name}はぐっすりねむった。');
+this.say('HPとMPがすっかり回復した！');
+}
+for (const m of all) w.sendSelf(m);
+if (p) w.sendParty(p);
+
+w.markDirty();
+w.saveNow({ urgent: true });
+break;
+}
+case 'guest': case 'unguest': {
+
+
+const gc = this.owner.char;
+ensureCompanions(gc);
+const before = gc.guests.slice();
+if (op === 'guest' && a[0]) {
+if (!gc.guests.includes(a[0])) gc.guests.push(a[0]);
+} else if (op === 'unguest') gc.guests = gc.guests.filter((g) => g !== a[0]);
+else gc.guests = [];
+const left = before.filter((g) => !gc.guests.includes(g));
+if (left.length) {
+this.batch.push(['sfx', 'leave']);
+this.say(`${left.map((g) => GUESTS[g]?.name || g).join('と')}はパーティーからはなれた。`);
+}
+const p = partyOf(w, this.owner);
+if (p) {
+syncParty(w, p);
+w.sendParty(p);
+}
+w.markDirty();
+break;
+}
+case 'recruit': {
+
+const r = recruitNpc(w, this.owner, a[0], { force: true });
+if (r.ok) {
+this.batch.push(['sfx', 'join']);
+this.say(r.joined ? `${r.name}が仲間に加わった！${r.where === 'wagon' ? `\n${r.name}は馬車に乗り込んだ。` : ''}` : `${r.name}が仲間になった！\n（今はルミナの町の酒場で待っている）`);
+}
+break;
+}
+case 'wagon': {
+
+grantWagon(this.init.char);
+const p = partyOf(w, this.init);
+if (p) w.sendParty(p);
+w.sendSelf(this.init);
+w.markDirty();
+break;
+}
+case 'befriend': {
+
+const s = this.init;
+const off = s.befriendOffer;
+if (!off || off.id !== a[0]) break;
+s.befriendOffer = null;
+
+if (off.wait) dropBefriendWait(s.char, off.wait);
+if (a[1] === false) break;
+
+if (a[2]) this.say(sayFarewell(w, s, a[2]));
+
+if (a[3]) this.say(storeText(depositMonster(w, s, a[3])));
+
+const r = addMonsterCompanion(w, s, off.species, befriendLevel(), a[1]);
+if (!r.ok) {
+this.say(r.reason);
+break;
+}
+this.batch.push(['sfx', 'join']);
+if (r.where === 'wagon') {
+
+this.say(wagonHere(s.map) ? `${r.name}が仲間に加わった！\n${r.name}は馬車に乗り込んだ！` : `${r.name}が仲間に加わった！\n${r.name}は入り口で待つ馬車へ向かった！`);
+} else if (r.joined) this.say(`${r.name}が仲間に加わった！`);
+else this.say(`${r.name}が仲間になった！\n${r.name}はルミナの町の酒場で待っている。`);
+if (r.benchedName) this.say(`${r.benchedName}は酒場へもどった。${r.stowed?.length ? '\n（装備は袋にしまった）' : ''}`);
+this.say(`（名前は酒場で変えられるよ）`);
+
+const sh = shareBefriend(w, s, off.species, befriendLevel(), off.share);
+if (sh.got.length) this.say(`一緒に戦った${sh.got.join('と')}の酒場にも、\n${sh.spName}が仲間になってくれた！`);
+if (sh.full.length) this.say(`${sh.full.join('と')}の酒場はいっぱいなので、\n${sh.spName}をどうするか、後で選んでもらおう。`);
+w.sendSelf(s);
+break;
+}
+case 'evolve': case 'evolveStop': {
+
+for (const st of evolveScriptStep(w, this.init, op, a[0], a[1])) this.batch.push(st);
+break;
+}
+case 'befriendFull': case 'breedOpen': {
+
+
+
+
+const s = this.init;
+const off = s.befriendOffer;
+if (!off || off.id !== a[0]) break;
+const name = MONSTERS[off.species]?.name || '';
+let bred = false;
+if (op === 'breedOpen' && rosterIsFull(s.char)) {
+const before = s.char.companions.length + ensureStorage(s.char).storage.length;
+const r = await this.flush();
+if (r.aborted) return this.abort();
+this.batch.push(['ui', 'tavern', { ...tavernInfo(w, s), makeRoom: { name } }]);
+const r2 = await this.flush();
+if (r2.aborted) return this.abort();
+if (s.befriendOffer !== off) break;
+bred = s.char.companions.length + ensureStorage(s.char).storage.length < before;
+}
+if (!rosterIsFull(s.char)) {
+await this.runSteps([['befriend', off.id, null]]);
+break;
+}
+
+if (bred) this.say('預かり中の魔物どうしの配合では、仲間はあかない…');
+await this.runSteps(befriendFullSteps(s.char, off.id, name, true));
+break;
+}
+case 'battle': {
+const r = await this.flush();
+if (r.aborted) return this.abort();
+const res = await startFixedBattle(w, this.init, this.everyone, a[0]);
+
+this.lastBattle = res;
+
+if (res !== 'win' && !(res === 'lose' && FIXED_ENCOUNTERS[a[0]]?.loseOk)) return this.abort();
+break;
+}
+case 'call':
+
+await a[0](this);
+break;
+case 'teleport': {
+const [map, x, y, dir] = a;
+const offs = [[0, 0], [-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]];
+const dest = MAPS[map];
+const has = w.hasFlagFn(this.owner);
+
+const pos = all.map((m, i) => {
+const [ox, oy] = offs[i % offs.length];
+return !dest || isBlocked(dest, Math.floor(x + ox), Math.floor(y + oy), has) ? [x, y] : [x + ox, y + oy];
+});
+const from = { map: this.init.map, x: this.init.x, y: this.init.y };
+all.forEach((m, i) => w.placeSession(m, map, pos[i][0], pos[i][1], dir || m.dir, false));
+
+if (all.includes(this.init)) w.warpFollowers(this.init, from.map, from.x, from.y, { map, x, y, dir: dir || 'down' });
+
+this.batch.push(['teleport', map, x, y, dir || 'down', all.map((m, i) => [m.id, pos[i][0], pos[i][1], m.posSeq])]);
+break;
+}
+case 'spawn': {
+const [map, x, y] = a;
+this.owner.char.spawn = { map, x, y, ...(MAPS[map]?.layoutVer ? { lv: MAPS[map].layoutVer } : {}) };
+clearWake(this.owner.char);
+break;
+}
+case 'curse': {
+
+for (const m of all) {
+if (a[0]) m.char.pyrCurse = true;
+else delete m.char.pyrCurse;
+}
+break;
+}
+
+case 'storage':
+case 'shop': case 'jobChange': case 'tavern': case 'board': case 'starTrade': case 'church': case 'bank': case 'forge': case 'casino': case 'medalKing': case 'salon': case 'vehicles': {
+const r = await this.flush();
+if (r.aborted) return this.abort();
+const ui = openService(w, this.init, op, a[0]);
+if (!ui) break;
+this.batch.push(['ui', op, ui]);
+const r2 = await this.flush();
+if (r2.aborted) return this.abort();
+break;
+}
+case 'say':
+case 'fade': case 'flash': case 'shake': case 'night': case 'bgm': case 'sfx': case 'wait':
+case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':
+
+case 'ride': case 'hideMe': case 'weather':
+
+case 'roll':
+
+case 'look':
+
+case 'timeShift':
+
+
+case 'showEgg':
+
+case 'c10Wide':
+this.batch.push(step);
+break;
+default:
+console.warn('unknown step', op);
+}
+}
+}
+}
+
+
+
 const STORY_NEAR = 16;
 
 export function runScript(world, s, scriptId, opts = {}) {
-  const fn = SCRIPTS[scriptId];
-  if (!fn) return false;
-  const story = STORY_SCRIPTS.has(scriptId) || opts.story;
-  const p = story ? partyOf(world, s) : null;
-  // パーティーでは、リーダー（さそった 人）の ストーリーを みんなで すすめる
-  let init = s;
-  let splitOwner = null;
-  if (p && p.leader !== s.id) {
-    const leader = world.sessions.get(p.leader);
-    if (leader?.inWorld) {
-      // fn.sameMap … 同じ マップなら 遠くても（第4章の 砂の古城の 2つの 石の 板。家族が はなれた 板を べつべつに ふむ）
-      const near = leader.map === s.map && !leader.busy && !leader.away && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
-      // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
-      //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
-      if (!near && fn.split) splitOwner = leader;
-      else if (!near) {
-        const now = world.now();
-        if (!(s.storyHintAt > now - 8000)) {
-          s.storyHintAt = now;
-          // リーダーが ボス・物語の たたかいの 中なら、そばへ 行けば とちゅうから 入れる（battles.js の joinBattle）
-          const fighting = leader.busy === 'battle' && leader.map === s.map && world.battles.get(leader.battleId)?.opts.fixed;
-          world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}と一緒に進めよう` });
-        }
-        return false;
-      } else init = leader;
-    }
-  }
-  // さそわれて 手伝っている 人が 町の 人に 話しかけた ときも、リーダーの 世界（ものがたり）で
-  const owner = story ? (splitOwner || init) : (world.hostOf?.(init) || init);
-  const steps = fn(scriptCtx(init, owner, world));
-  if (!steps || !steps.length) return false;
-  const participants = [init];
-  if (init !== s && !s.busy) participants.push(s);
-  if (story) {
-    for (const sid of p?.members || []) {
-      const m = world.sessions.get(sid);
-      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away) participants.push(m);
-    }
-  }
-  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner });
-  run.start();
-  return true;
+const fn = SCRIPTS[scriptId];
+if (!fn) return false;
+const story = STORY_SCRIPTS.has(scriptId) || opts.story;
+const p = story ? partyOf(world, s) : null;
+
+let init = s;
+let splitOwner = null;
+if (p && p.leader !== s.id) {
+const leader = world.sessions.get(p.leader);
+if (leader?.inWorld) {
+
+const near = leader.map === s.map && !leader.busy && !leader.away && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
+
+
+if (!near && fn.split) splitOwner = leader;
+else if (!near) {
+const now = world.now();
+if (!(s.storyHintAt > now - 8000)) {
+s.storyHintAt = now;
+
+const fighting = leader.busy === 'battle' && leader.map === s.map && world.battles.get(leader.battleId)?.opts.fixed;
+world.send(s, { t: 'toast', text: fighting ? `${leader.char.name}が戦っている！そばへ行くと、戦いに入れるよ` : `ストーリーは、リーダーの${leader.char.name}と一緒に進めよう` });
+}
+return false;
+} else init = leader;
+}
 }
 
-// 第44回: 進化を まっている 仲間が いれば「…おや？」の 台本を その 人だけに 出す（world.js の tick から。ひまな ときだけ）
+const owner = story ? (splitOwner || init) : (world.hostOf?.(init) || init);
+const steps = fn(scriptCtx(init, owner, world));
+if (!steps || !steps.length) return false;
+const participants = [init];
+if (init !== s && !s.busy) participants.push(s);
+if (story) {
+for (const sid of p?.members || []) {
+const m = world.sessions.get(sid);
+if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away) participants.push(m);
+}
+}
+const run = new ScriptRun(world, init, participants, steps, { scriptId, owner });
+run.start();
+return true;
+}
+
+
 export function checkEvolve(world, s) {
-  if (!s || !world.sessions.has(s.id) || !s.inWorld || s.busy || s.away) return false;
-  const e = pendingEvolve(s.char);
-  if (!e) return false;
-  runSteps(world, s, evolveAskSteps(e));
-  return true;
+if (!s || !world.sessions.has(s.id) || !s.inWorld || s.busy || s.away) return false;
+const e = pendingEvolve(s.char);
+if (!e) return false;
+runSteps(world, s, evolveAskSteps(e));
+return true;
 }
 
 export function runSteps(world, s, steps) {
-  const run = new ScriptRun(world, s, [s], steps, {});
-  run.start();
-  return run;
+const run = new ScriptRun(world, s, [s], steps, {});
+run.start();
+return run;
 }
