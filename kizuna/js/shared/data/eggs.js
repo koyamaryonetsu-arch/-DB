@@ -17,10 +17,10 @@
 //     地図の レベルより ずっと 強い 魔物・物語で まだ 会わない 魔物は 出さない（ネタバレを ふせぐ。tmMonFrom）
 //   ・まれに 色ちがい（EGG_SHINY ＝ 1/64。data/variants.js の 色。仲間の color）
 //   ・どこを 歩いても 数える（world.js の onMove → world/eggs.js の eggSteps）
-import { MONSTERS } from './monsters.js?v=b5ffe0e7bff6';
-import { MONSTER_FRIENDS, rankIdx } from './companions.js?v=b5ffe0e7bff6';
-import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js?v=b5ffe0e7bff6';
-import { variantFits } from './variants.js?v=b5ffe0e7bff6';
+import { MONSTERS } from './monsters.js?v=02dbed481f9d';
+import { MONSTER_FRIENDS, rankIdx } from './companions.js?v=02dbed481f9d';
+import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js?v=02dbed481f9d';
+import { variantFits } from './variants.js?v=02dbed481f9d';
 
 // 第134回 B1: かえる 歩数を 2倍（old … 前の 歩数。前から 持って いる 卵は その まま）
 export const EGG_STEP_MULT = 2;

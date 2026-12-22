@@ -22,9 +22,9 @@
 //     ピンチは 琴の 16分）
 //
 // メロディは 手で 書く。ベース・きざみ・和音・アルペジオは audio-c9a.js と 同じ 小さな 道具（C9A_TOOLS）で 作る
-import { C9A_TOOLS } from './audio-c9a.js?v=b5ffe0e7bff6';
-import { C9C_TOOLS } from './audio-c9c.js?v=b5ffe0e7bff6';
-import { C9D_SONG } from './audio-c9d.js?v=b5ffe0e7bff6';
+import { C9A_TOOLS } from './audio-c9a.js?v=02dbed481f9d';
+import { C9C_TOOLS } from './audio-c9c.js?v=02dbed481f9d';
+import { C9D_SONG } from './audio-c9d.js?v=02dbed481f9d';
 
 const { SHARP, FLAT, bassLine, comp, arp, pad, drums, rest, bars, oldView } = C9A_TOOLS;
 const { mirror } = C9C_TOOLS;

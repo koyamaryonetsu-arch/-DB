@@ -14,7 +14,7 @@
 // ・戦い いがい（経験値の 本 など）は、その キャラの レベル だけで 倍率
 // ・家族・酒場の 仲間・魔物の 仲間 みんな 同じ（魔物の 仲間の 配合の 追いつき〈3倍〉は この あとに かかる。stats.js の gainExp）
 // ・必要経験値の 表（stats.js の expForLevel）は かえない。今の セーブの レベル・経験値も そのまま
-import { MONSTERS } from './monsters.js?v=b5ffe0e7bff6';
+import { MONSTERS } from './monsters.js?v=02dbed481f9d';
 
 export const GROW_SLOW_FROM = 100;
 // [レベル, 倍率]。あいだの レベルは 前後の 倍率を かけ算で つなぐ（段に しない）。最後の 行より 上は 最後の 倍率

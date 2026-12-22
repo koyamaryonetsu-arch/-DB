@@ -4,19 +4,19 @@
 //   うえ: 店の なまえ・所持金・✕閉じる
 //   まんなか: ひだり＝品物や コマンド、みぎ＝せつめいと「だれが どう かわるか」
 //   した: 店の人の ことば（はい／いいえ は ここの みぎに 出る）
-import { el, ListMenu, esc, moreMark } from './dom.js?v=b5ffe0e7bff6';
-import { ITEMS, sellPrice } from '../../shared/data/items.js?v=b5ffe0e7bff6';
-import { MONSTERS } from '../../shared/data/monsters.js?v=b5ffe0e7bff6';
+import { el, ListMenu, esc, moreMark } from './dom.js?v=02dbed481f9d';
+import { ITEMS, sellPrice } from '../../shared/data/items.js?v=02dbed481f9d';
+import { MONSTERS } from '../../shared/data/monsters.js?v=02dbed481f9d';
 // 第53回 D: 色ちがいの 仲間の 絵
-import { colorMon } from '../../shared/data/variants.js?v=b5ffe0e7bff6';
-import { jobLabel } from '../../shared/job-label.js?v=b5ffe0e7bff6';
-import { computeStats, canEquipChar, itemCount } from '../../shared/stats.js?v=b5ffe0e7bff6';
-import { itemStats, whoCanEquip, rankText, gearSummary } from './info.js?v=b5ffe0e7bff6';
-import { faceURL } from '../field.js?v=b5ffe0e7bff6';
-import { boardIconURL } from '../render/boards.js?v=b5ffe0e7bff6';
-import { partyRows } from './hud.js?v=b5ffe0e7bff6';
-import { shownEquip } from '../../shared/look-equip.js?v=b5ffe0e7bff6';
-import { rareNameHtml } from './rarity.js?v=b5ffe0e7bff6';
+import { colorMon } from '../../shared/data/variants.js?v=02dbed481f9d';
+import { jobLabel } from '../../shared/job-label.js?v=02dbed481f9d';
+import { computeStats, canEquipChar, itemCount } from '../../shared/stats.js?v=02dbed481f9d';
+import { itemStats, whoCanEquip, rankText, gearSummary } from './info.js?v=02dbed481f9d';
+import { faceURL } from '../field.js?v=02dbed481f9d';
+import { boardIconURL } from '../render/boards.js?v=02dbed481f9d';
+import { partyRows } from './hud.js?v=02dbed481f9d';
+import { shownEquip } from '../../shared/look-equip.js?v=02dbed481f9d';
+import { rareNameHtml } from './rarity.js?v=02dbed481f9d';
 
 const TYPE_MS = 18;
 

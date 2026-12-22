@@ -7,17 +7,17 @@
 //   反撃 … ふつうの 攻撃を された とき（gearCounterNote。反撃の構えと 同じ しくみ）
 //   みかわし … 物理の 当たりやすさ（calcPhys の eva に gearEva）
 //   イオの 力 … 「道具」の コマンドで id 'gear:weapon'（何回でも。MP は いらない）
-import { hitLead } from './battle-hits.js?v=b5ffe0e7bff6';
-import { ABILITIES } from './data/abilities.js?v=b5ffe0e7bff6';
-import { ITEMS } from './data/items.js?v=b5ffe0e7bff6';
-import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=b5ffe0e7bff6';
+import { hitLead } from './battle-hits.js?v=02dbed481f9d';
+import { ABILITIES } from './data/abilities.js?v=02dbed481f9d';
+import { ITEMS } from './data/items.js?v=02dbed481f9d';
+import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=02dbed481f9d';
 // 第88回: 作品の 品の とどく 広さ・玉・1回だけの「使う」（battle-r88.js）
-import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=b5ffe0e7bff6';
-import { r88dqAtkMult } from './battle-r88-dq.js?v=b5ffe0e7bff6'; // 第88回 G15班
+import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=02dbed481f9d';
+import { r88dqAtkMult } from './battle-r88-dq.js?v=02dbed481f9d'; // 第88回 G15班
 // 第88回 G13班: 使った あと（スーパースター）
-import { r88AfterUse } from './battle-r88.js?v=b5ffe0e7bff6';
+import { r88AfterUse } from './battle-r88.js?v=02dbed481f9d';
 // 第88回 G19班: 変装のマスク（battle-r88-g19.js）
-import { r88g19AfterUse } from './battle-r88-g19.js?v=b5ffe0e7bff6';
+import { r88g19AfterUse } from './battle-r88-g19.js?v=02dbed481f9d';
 
 export const GEAR_USE_PREFIX = 'gear:';
 
