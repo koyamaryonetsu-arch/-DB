@@ -6717,11 +6717,35 @@
     return /(メール|電話|TEL|ＴＥＬ|連絡|返信|返事|伝える|伝達|リマインド|折り返|一報|お礼|フォロー)/.test(t) &&
       /(する|しておく|を送る|を入れる|をかける|をする|伝える|入れる|送る|かける|返す|確認する)$/.test(t);
   }
+  // 大きな取組のための手順・下準備だけのタスクか（現地へ行く・資料をもらう・聞き取り・打合せ・確認する…）。2026-12-22 小山さん
+  // ※ GAS（Code.gs の isSmallStepTask_）と同じ決まり。今たまっている提案も、これに当たるものは出さない
+  function isSmallStepTask(text) {
+    const t = String(text || '').replace(/^[^：:]{1,20}[：:]/, '').replace(/\s/g, '');
+    if (/(現地|現場)(へ|に)?(行く|向かう|確認|調査|立会|立ち会)/.test(t)) return true;
+    if (/(資料|仕様書|図面|データ|カタログ|書類|写真|情報)(を)?(もらう|貰う|いただく|頂く|取り寄せる|受け取る|入手する|回収する|借りる|集める|依頼する)$/.test(t)) return true;
+    if (/(聞き取り|ヒアリング|打合せ|打ち合わせ|会議|日程調整|日程を調整)/.test(t)) return true;
+    return /(行く|向かう|訪問する|伺う|立ち会う|立会う|もらう|貰う|取り寄せる|受け取る|入手する|聞く|確認する|調べる|調整する)$/.test(t);
+  }
+  // 同じ取組か（言い方が少し違っても・担当が違っても）。2文字ずつの組の8割が同じなら同じ
+  function sameTaskText(a, b) {
+    const norm = (x) => String(x || '').normalize('NFKC').replace(/[\s　、。・：:（）()「」]/g, '');
+    const x = norm(a), y = norm(b); if (!x || !y) return false;
+    if (x.includes(y) || y.includes(x)) return true;
+    const bg = (z) => { const st = new Set(); for (let i = 0; i < z.length - 1; i++) st.add(z.slice(i, i + 2)); return st; };
+    const [sa, sb] = x.length <= y.length ? [bg(x), y] : [bg(y), x];
+    if (!sa.size) return false;
+    let hit = 0; sa.forEach((g) => { if (sb.includes(g)) hit++; });
+    return hit / sa.size >= 0.8;
+  }
   // 表示する提案（担当者ごと）。止まり＋メール/LINE の提案中から、押したものを除く
   function currentSuggestions() {
     if (store.mode === 'supabase' && !taskSuggestionsSupported) return [];
     const decided = new Set(taskSuggestionRows.filter((r) => r.status !== 'pending').map((r) => r.dedupe_key));
-    const fromTable = taskSuggestionRows.filter((r) => r.status === 'pending' && r.source !== 'stall' && !isContactOnlyTask(r.text));
+    const fromTable0 = taskSuggestionRows.filter((r) => r.status === 'pending' && r.source !== 'stall' && !isContactOnlyTask(r.text) && !isSmallStepTask(r.text));
+    // 同じ取組は1つだけ（登録済みの個人タスク・ほかの提案と同じものは出さない。2026-12-22）
+    const known = []; Object.keys(personalTasks || {}).forEach((p) => (personalTasks[p] || []).forEach((t) => { if (t && t.text && !t.done) known.push(t.text); }));
+    const fromTable = [];
+    fromTable0.forEach((r) => { if (known.some((k) => sameTaskText(k, r.text)) || fromTable.some((x) => sameTaskText(x.text, r.text))) return; fromTable.push(r); });
     return stallSuggestions().concat(fromTable).filter((x) => x.person && !decided.has(x.dedupe_key));
   }
   const SUGG_SOURCE_LABEL = { stall: '止まり', mail: 'メール', line: 'LINE', plaud: 'Plaud' };
