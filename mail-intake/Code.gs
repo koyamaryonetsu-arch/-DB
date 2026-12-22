@@ -240,6 +240,7 @@ function importCaseEmails() {
       // 前に記録した案件も残す（このやり取りの続きで使う）
       knownRows.forEach(function (r) { if (mem.cs.indexOf(String(r.id)) === -1) mem.cs.push(String(r.id)); });
       if (mem.cs.length || mem.ps.length) rememberThread_(th, mem);
+      if (mem.cs.length || mem.ps.length) rememberCustomers_(th);   // 客先の人をアドレスの表にためる
       nNew += outcome.neu; nUpd += outcome.upd; nDup += outcome.dup; nConfirm += outcome.conf;
       th.addLabel(outcome.conf ? lblConfirm : outcome.neu ? lblDone : outcome.upd ? lblUpd : lblDup);
       if (items.length > 1) { nMulti++; Logger.log('1通に ' + items.length + ' 件の案件: 新規 ' + outcome.neu + ' / 更新 ' + outcome.upd + ' / 確認待ち ' + outcome.conf + ' / 新しい話なし ' + outcome.dup + '（' + m.getSubject() + '）'); }
@@ -631,6 +632,28 @@ function parseEmailCases_(emailText, opts) {
 //  見るのは、やり取りの最初のメールの差出人。菱熱が転送・返信したものから始まる時は、引用の一番古い差出人
 function CALLCENTER_DOMAINS_() { return cfg_('CALLCENTER_DOMAINS', 'central-eye.co.jp').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(String); }
 function addrOf_(s) { var m = String(s || '').match(/[^\s<>,;"'（(]+@[A-Za-z0-9.-]+/g); return m ? m[m.length - 1].toLowerCase().replace(/^mailto:/, '') : ''; }
+// アドレスの表の1行（同じ回の中では1回だけ読む）
+var ACCOUNT_MEMO_ = {};
+function accountOf_(addr) {
+  if (Object.prototype.hasOwnProperty.call(ACCOUNT_MEMO_, addr)) return ACCOUNT_MEMO_[addr];
+  var row = null;
+  try {
+    var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+    var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/customer_accounts?select=*&email=eq.' + encodeURIComponent(addr), { headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    if (r.getResponseCode() >= 300) return undefined;   // 読めない（無いのとは違う → 登録もしない）
+    row = (JSON.parse(r.getContentText()) || [])[0] || null;
+  } catch (e) { Logger.log('アドレスの表を読めない: ' + e); return undefined; }
+  ACCOUNT_MEMO_[addr] = row;
+  return row;
+}
+// 客先の会社のメール（@より後ろ）→ アプリの会社名。表に無い人でも、これで客先と分かる（2026-12-23 小山さん「ドメインを見たら分かる」）
+//  スクリプトのプロパティ CUSTOMER_DOMAINS（例 example.co.jp=会社名,…）で足せる
+var CUSTOMER_DOMAIN_COMPANY_ = { 'tohocinemas.co.jp': 'TOHOシネマズ', 'tokyu-rec.co.jp': '109シネマズ', 'unitedcinemas.co.jp': 'ユナイテッドシネマ', 'cinemasunshine.co.jp': '佐々木興業', 'korona.co.jp': 'コロナワールド', 'aeonent.jp': 'イオンシネマズ', 'movix.co.jp': 'MOVIX' };
+function customerCompanyOfDomain_(dom) {
+  dom = String(dom || '').toLowerCase();
+  var extra = {}; cfg_('CUSTOMER_DOMAINS', '').split(',').forEach(function (x) { var a = x.split('='); if (a.length === 2 && a[0].trim()) extra[a[0].trim().toLowerCase()] = a[1].trim(); });
+  return extra[dom] || CUSTOMER_DOMAIN_COMPANY_[dom] || '';
+}
 function senderKindOf_(addr) {
   addr = addrOf_(addr);
   if (!addr) return 'other';
@@ -638,15 +661,12 @@ function senderKindOf_(addr) {
   if (/^ryonetsu(-ai)?\.com$/.test(dom) || MEMBER_EMAILS[addr]) return 'ryonetsu';
   if (CALLCENTER_DOMAINS_().some(function (d) { return dom === d || dom.slice(-(d.length + 1)) === '.' + d; })) return 'callcenter';
   // アプリのアドレスの表: 劇場が入っていれば劇場（支配人・社員も）、本社の人なら本社
-  var row = null;
-  try {
-    var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
-    var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/customer_accounts?select=*&email=eq.' + encodeURIComponent(addr), { headers: { apikey: key, Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
-    if (r.getResponseCode() < 300) row = (JSON.parse(r.getContentText()) || [])[0] || null;
-  } catch (e) { Logger.log('アドレスの表を読めない: ' + e); }
+  var row = accountOf_(addr);
   if (row) {
-    if (String(row.role || '').trim() === '本社') return 'hq';
-    return String(row.theater || '').trim() ? 'theater' : 'hq';
+    var role = String(row.role || '').trim();
+    if (role === '本社') return 'hq';
+    if (String(row.theater || '').trim()) return 'theater';
+    if (!role) return 'hq';   // 役職も劇場も空＝今までの書き方の本社。役職だけあって劇場が空（自動で登録・要確認）は、下でアドレスから見る
   }
   if (dom === 'tohocinemas.co.jp') return local.indexOf('.') === -1 ? 'theater' : 'toho';   // 表に無い: 劇場名だけのアドレスは劇場・個人名（名前.頭文字）は分からない
   return 'other';
@@ -662,21 +682,100 @@ function oldestQuotedSender_(body) {
 //  菱熱の人が客先のメールを転送してきた時は、もとの客先。グループのアドレス（tc-hvac-desk@）経由で届いた客先の返信も、もとの人
 function senderCodeOfMessage_(m) {
   try {
-    var from = m.getFrom(), kind = senderKindOf_(from);
-    if (kind === 'ryonetsu') {
-      var orig = ''; try { orig = addrOf_(m.getHeader('X-Original-From') || m.getHeader('X-Original-Sender') || ''); } catch (e) {}
-      if (!orig && !MEMBER_EMAILS[addrOf_(from)]) { try { orig = addrOf_(m.getReplyTo()); } catch (e) {} }
-      if (!orig && /^\s*(fwd?|転送)\s*[:：]/i.test(String(m.getSubject() || ''))) orig = oldestQuotedSender_(m.getPlainBody());
-      if (orig && senderKindOf_(orig) !== 'ryonetsu') { from = orig; kind = senderKindOf_(orig); }
-    }
+    var from = realSenderOf_(m), kind = senderKindOf_(from);
     return senderCode_(from, kind);
   } catch (e) { Logger.log('今回の差出人が分からない: ' + e); return ''; }
 }
+// もとの差出人（「名前 <アドレス>」の形）
+function realSenderOf_(m) {
+  var from = m.getFrom();
+  if (senderKindOf_(from) !== 'ryonetsu') return from;
+  var orig = ''; try { orig = String(m.getHeader('X-Original-From') || m.getHeader('X-Original-Sender') || ''); } catch (e) {}
+  if (!addrOf_(orig) && !MEMBER_EMAILS[addrOf_(from)]) { try { orig = String(m.getReplyTo() || ''); } catch (e) {} }
+  if (!addrOf_(orig) && /^\s*(fwd?|転送)\s*[:：]/i.test(String(m.getSubject() || ''))) orig = oldestQuotedSender_(m.getPlainBody());
+  return addrOf_(orig) && senderKindOf_(orig) !== 'ryonetsu' ? orig : from;
+}
+// 差出人の名前（「柳本 崇嘉 <…>」の名前の所。アドレスだけの時は ''）
+function displayNameOf_(from) {
+  var n = String(from || '').replace(/<[^>]*>\s*$/, '').replace(/^[\s"']+|[\s"']+$/g, '').trim();
+  return /@/.test(n) ? '' : n.replace(/[:：\n]/g, ' ').slice(0, 30);
+}
+// mail:<種類>[:だれ]。だれ＝劇場の短い名前と名前（例「宇都宮 柳本 崇嘉」）。名前が劇場名だけの時は「宇都宮 劇場」
 function senderCode_(from, kind) {
-  var addr = addrOf_(from);
-  if (kind === 'ryonetsu') return 'mail:ryonetsu' + (MEMBER_EMAILS[addr] ? ':' + MEMBER_EMAILS[addr] : '');
-  if (kind === 'other' && isCustomerDomain_(addr.split('@')[1])) return 'mail:customer';
-  return 'mail:' + kind;
+  var addr = addrOf_(from), dom = addr.split('@')[1], nm = displayNameOf_(from), row = accountOf_(addr) || {};
+  if (kind === 'ryonetsu') return 'mail:ryonetsu' + (MEMBER_EMAILS[addr] ? ':' + MEMBER_EMAILS[addr] : nm ? ':' + nm : '');
+  if (kind === 'callcenter') return 'mail:callcenter';
+  if (kind === 'other' && (customerCompanyOfDomain_(dom) || isCustomerDomain_(dom))) kind = 'customer';
+  if (canonTheater_(nm, customerCompanyOfDomain_(dom))) nm = '';   // 差出人の名前が「TOHOシネマズ宇都宮」のような劇場名
+  nm = String(row.person || '').trim() || nm;
+  var th = String(row.theater || '').trim(), who = nm;
+  if (th) who = (shortTheaterOf_(th) + ' ' + (nm || '劇場')).trim();
+  else if (kind === 'hq') who = ('本社 ' + nm).trim();
+  return 'mail:' + kind + (who ? ':' + who : '');
+}
+function shortTheaterOf_(name) {
+  var r = theaterMasterList_().filter(function (x) { return x.name === name; })[0];
+  return (r && r.short_name) || String(name).replace(/^[^\s　]+[\s　]+/, '');
+}
+
+// ===== 客先のアドレスを自動でためる（2026-12-23 小山さん） =====
+//  案件のやり取りに出てきた客先の人が、アドレスの表に無ければ足す。もうある人は触らない。
+//  ・足すのは差出人だけ・会社のメール（CUSTOMER_DOMAIN_COMPANY_）だけ
+//  ・署名に劇場名があればその劇場の「社員」、部署名があれば「本社」、分からなければ劇場を空にして「要確認」
+//  ・「通知だけ」で入れる（ログインはできない）。社員なので、劇場の通知メールは自動では届かない（案件の担当者の時だけ）
+function rememberCustomers_(th) {
+  var n = 0;
+  try {
+    th.getMessages().slice(-10).forEach(function (m) { if (rememberCustomer_(realSenderOf_(m), m.getPlainBody())) n++; });
+  } catch (e) { Logger.log('客先のアドレスをためる所でエラー: ' + e); }
+  return n;
+}
+function rememberCustomer_(from, body) {
+  var addr = addrOf_(from), co = customerCompanyOfDomain_(addr.split('@')[1]);
+  if (!co || /^(no-?reply|do-?not-?reply|mailer-daemon|postmaster|info|system|support)/.test(addr) || accountOf_(addr) !== null) return false;   // undefined＝表を読めない時も足さない
+  var nm = displayNameOf_(from), own = canonTheater_(nm, co), sig = own ? { theater: own.name } : placeOfSignature_(ownText_(body), co);
+  if (own) nm = '';
+  var role = sig.hq ? '本社' : '社員', today = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd');
+  var row = { email: addr, company: co, theater: sig.theater || '', person: nm, role: role, notify_only: true, note: 'メールから自動 ' + today + (sig.theater || sig.hq ? '' : '・要確認'), updated_by: '自動', updated_at: new Date().toISOString() };
+  if (typeof CV_DRY !== 'undefined' && CV_DRY) return false;
+  var key = cfg_('SUPABASE_SERVICE_ROLE_KEY');
+  var r = UrlFetchApp.fetch(SUPABASE_URL_() + '/rest/v1/customer_accounts?on_conflict=email', { method: 'post', contentType: 'application/json',
+    headers: { apikey: key, Authorization: 'Bearer ' + key, Prefer: 'resolution=ignore-duplicates,return=minimal' }, payload: JSON.stringify(row), muteHttpExceptions: true });
+  if (r.getResponseCode() >= 300) { Logger.log('客先のアドレスを足せない: ' + r.getResponseCode()); return false; }
+  ACCOUNT_MEMO_[addr] = row;
+  Logger.log('客先のアドレスを足した: ' + co + ' ' + (row.theater || (sig.hq ? '本社' : '要確認')));
+  return true;
+}
+// その人が書いた所だけ（下の引用は除く）
+function ownText_(body) {
+  var out = [];
+  String(body || '').split(/\r?\n/).some(function (l) {
+    if (/^\s*>/.test(l) || /^[\s*]*(差出人|送信者|送信元|From)[*\s]*[:：]/i.test(l) || /^\s*[-_＿]{2,}.*(Original|Forwarded|転送)/i.test(l) || /^\s*_{10,}\s*$/.test(l) || /@[^\n]*[>＞]?\s*(wrote|のメール)?\s*[:：]\s*$/.test(l)) return true;
+    out.push(l); return false;
+  });
+  return out.join('\n');
+}
+// 署名（終わりの12行）から、劇場か本社かを見る。劇場名だけの行・「劇場名 名前」の行だけを数える（「宇都宮の件」のような文は数えない）
+function placeOfSignature_(text, co) {
+  var lines = String(text || '').split('\n').map(function (l) { return tmNorm_(l).trim(); }).filter(String).slice(-12), found = {}, hq = false;
+  var list = theaterMasterList_().filter(function (t) { return t.company === co || (co === '109シネマズ' && t.company === '東急レクリエーション'); });
+  lines.forEach(function (l) {
+    var k = tmKey_(l);
+    list.forEach(function (t) {
+      [t.name].concat(tmAliases_(t)).some(function (n) {
+        var q = tmKey_(n); if (q.length < 5 || k.indexOf(q) !== 0) return false;
+        var rest = k.slice(q.length);
+        if (rest.length > 14 || /^(の|に|は|を|が|で|へ|と|様|さん|御中)|(です|ます|件|様|御中)$/.test(rest)) return false;
+        found[t.name] = Math.max(found[t.name] || 0, q.length); return true;
+      });
+    });
+    if (l.length <= 40 && !/様|御中|菱熱/.test(l) && /(本社|本部|建設部|施設部|管理部|事業部|開発部|運営部|営業部|総務部|経理部)/.test(l)) hq = true;
+  });
+  // 「日本橋」と「日本橋〇〇」のように重なる時は、長い名前の方
+  var names = Object.keys(found).sort(function (a, b) { return found[b] - found[a]; });
+  names = names.filter(function (n) { return !names.some(function (o) { return o !== n && tmKey_(o).indexOf(tmKey_(n)) === 0; }); });
+  if (names.length === 1) return { theater: names[0] };
+  return names.length ? {} : { hq: hq };
 }
 // アドレスの表に、同じ会社のメール（@より後ろ）の人がいれば客先（本人が表に無くても）。フリーメールは数えない
 function isCustomerDomain_(dom) {
@@ -733,7 +832,7 @@ function handleCaseItem_(p, ctx) {
   var near = findNearbyActiveCases_(p, received);
   if (near.length) return { kind: 'conf', pendingId: queueIntakeConfirm_(p, received, ctx.m, ctx.th, INTAKE_CONFIRM_DAYS_() + '日以内に同じ劇場の進行中案件があります', near, '', ctx.senderKind) };
   var newId = insertCase_({
-    urgent: urgent, sender_kind: ctx.senderKind || '', by: ctx.senderKind && ctx.senderKind !== 'other' ? 'mail:' + ctx.senderKind : (ctx.senderCode || ''),
+    urgent: urgent, sender_kind: ctx.senderKind || '', by: ctx.senderKind && ctx.senderKind !== 'other' && String(ctx.senderCode || '').split(':')[1] !== ctx.senderKind ? 'mail:' + ctx.senderKind : (ctx.senderCode || ''),
     dup_suspect_id: findDupSuspect_(p, received),
     company: normalizeCompany_(p.company), theater: p.theater || '', received_date: received,
     tc_person: p.tc_person || '', r_person: p.r_person || '',
