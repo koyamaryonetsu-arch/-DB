@@ -146,7 +146,7 @@ export const MONSTERS_JQ = {
   [JQ_MON.kid]: {
     name: 'いたずら大ザル', short: '大ザル', lv: 58, hp: 8800, mp: 200, str: 300, def: 160, agi: 150, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.15, hit: 'slash', art: 'c13c_monkey', artScale: 1.3, drops: {},
-    lvAdj: { hp: -0.4, spd: 1.5, k: [[100, 3.54], [120, 3.2], [130, 3.0], [142, 2.67], [180, 2.06]] },
+    lvAdj: { hp: -0.4, spd: 1.6, k: [[100, 3.43], [120, 3.1], [130, 2.91], [142, 2.59], [180, 2.0]] },
     people: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.73, 0.93, 1, 1.1], spd: [1, 1, 1, 1, 1] },
     peopleHi: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.46, 0.64, 0.83, 1, 1.18] },
     tint: { hueTo: 30, sat: 1.2, light: 1 },
