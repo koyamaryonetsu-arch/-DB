@@ -517,10 +517,13 @@ export class Game {
           await this.waitBattleClosed();
           if (m.spectator && n !== (this.battleCount || 0)) m.skip = true;
         }
+        // 見て いる 場面は、リーダーが 次へ 進めるまで 続いて いる（scriptEnd まで。watchStuck が「止まった」と まちがえない ように。第135回 F6）
+        this.watchRun = m.spectator ? m.runId : null;
         this.script.enqueue(m);
         break;
       case 'scriptEnd':
         await this.waitBattleClosed();
+        if (m.runId === undefined || m.runId === this.watchRun) this.watchRun = null;
         this.scriptEnded = true;
         if (!this.script.running) this.endScript();
         break;
@@ -629,7 +632,11 @@ export class Game {
     const curtain = document.getElementById('curtain');
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
-    if (since('busy', this.busy && !this.script.running && !this.battleClosing) > 3000) {
+    // 見て いる 人が リーダーを 待って いる 間（台本の つぎの ところが まだ 来て いない）は 止まって いない。
+    //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
+    //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
+    const waiting = !!this.watchRun && this.busy && !this.script.running;
+    if (since('busy', this.busy && !waiting && !this.script.running && !this.battleClosing) > 3000) {
       w.busy = 0;
       reportError(this, new Error('busy without script'), 'stuck:busy');
       this.endScript();
@@ -660,7 +667,8 @@ export class Game {
     // （エンディングの ふりかえり〈ui/script.js の roll〉が 流れている 間は 止まっていない）
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
     const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
-    if (still > 15000 || push > 4000) this.showRescue();
+    const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
+    if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     else if (canMove && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
   }
 
@@ -786,6 +794,7 @@ export class Game {
     document.getElementById('ui').innerHTML = '';
     this.busy = false;
     this.scriptEnded = false;
+    this.watchRun = null;
   }
 
   onEnter(m) {

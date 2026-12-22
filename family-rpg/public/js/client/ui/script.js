@@ -424,7 +424,7 @@ export class ScriptPlayer {
       };
       // えらぶ 物は 文字か { label, right, off }（手配書の 強さの 段。off … まだ えらべない〈灰色〉。H 係）
       const menu = new ListMenu(g.input, {
-        items: options.map((o, i) => (o && typeof o === 'object' ? { label: String(o.label ?? ''), right: o.right ? String(o.right) : undefined, disabled: !!o.off, value: i } : { label: o, value: i })),
+        items: options.map((o, i) => (hasInfo && !info[i] && typeof o === 'string' ? { label: o, value: i, cls: 'ch-nav' } : o && typeof o === 'object' ? { label: String(o.label ?? ''), right: o.right ? String(o.right) : undefined, disabled: !!o.off, value: i } : { label: o, value: i })),
         sound: (s) => g.audio.sfx(s),
         back: null,
         onSelect: (it) => finish(it.value),
