@@ -5,7 +5,8 @@
 // ・Lv100 から … キャラの レベルで 倍率を かける（GROW_MULT の 表。あいだは なめらかに つなぐ）
 //     めやす（その レベルの 魔物と 戦った 時、1つ 上がるまでの 戦いの 回数。G1 実装メモ）
 //       Lv100：6回 / Lv120：12回 / Lv140：25回 / Lv160：50回 / Lv175〜：100回 くらい
-// ・物語の 追いつき … キャラの レベルが、その 戦いの「追いつきの レベル」より 低い 間は かけない（今と 同じ 早さ。battleCatchLv）
+// ・物語の 追いつき … キャラの レベルが、その 戦いの「追いつきの レベル」より 低い 間は かけない（今と 同じ 早さ。battleCatchLv）。
+//     追いつきの レベルに 近づく さいごの 5つで 少しずつ へらす（第135回。catchUpMult）
 //     追いつきの レベル = 敵の いちばん 高い レベル。ただし
 //       物語の 魔物（強さを かえていない 魔物）… ＋STORY_MARGIN（3）。ボスは その 場所の 魔物より 3つまで 上
 //         （第3部 第10章 … 森の 魔物 Lv110 → フクロウの ボス Lv113 など。物語の ボスの レベルまで 今と 同じ 早さで 届く）
@@ -68,11 +69,28 @@ export function storyTopLv() {
 // 物語の 魔物の ボスは、その 場所の 魔物より ここまで 上
 export const STORY_MARGIN = 3;
 
-// 追いつきの 間か（キャラの レベルが 追いつきの レベルより 低い。上限は 物語の 魔物の いちばん 高い レベル ＋ STORY_MARGIN）
+// 第135回 F2: 追いつきの おわりを なめらかに。追いつきの レベルの CATCH_FADE こ 下から 少しずつ へらし、追いつきの レベルで ちょうど 表の 倍率に なる
+//   （前は 1つ 下まで 倍率なし・追いついた とたんに 8〜12倍 かかった）
+//   へらし方は CATCH_CURVE で はじめ ゆるく・おわり きつく（物語の ボスの レベルまでに よけいに かかる 戦いを 少なく する ため。tools/exp-catchup.mjs）
+//     例: 表の 倍率 0.13（Lv140）… 5つ 下 1 → 4つ 下 0.92 → 3つ 下 0.72 → 2つ 下 0.48 → 1つ 下 0.27 → 追いついた 0.13
+export const CATCH_FADE = 5;
+export const CATCH_CURVE = 2;
+
+// 追いつきの レベルまで あと いくつか（上限は 物語の 魔物の いちばん 高い レベル ＋ STORY_MARGIN。0 いか … 追いついた）
+const catchGap = (lv, catchLv) => Math.min(Number(catchLv) || 0, storyTopLv() + STORY_MARGIN) - lv;
+
+// その レベルで、その 戦いの 倍率（1 … へらない）
+export function catchUpMult(level, catchLv = 0, fade = CATCH_FADE) {
+  const lv = level || 1;
+  if (lv < GROW_SLOW_FROM) return 1;
+  const gap = catchGap(lv, catchLv);
+  if (gap <= 0) return levelExpMult(lv);
+  return gap >= fade ? 1 : Math.pow(levelExpMult(lv), (1 - gap / fade) ** CATCH_CURVE);
+}
+
+// 追いつきの 間か（倍率が まったく かからない）
 export function expCatchingUp(char, catchLv) {
-  const lv = char?.level || 1;
-  const e = Math.min(Number(catchLv) || 0, storyTopLv() + STORY_MARGIN);
-  return e > lv;
+  return catchGap(char?.level || 1, catchLv) >= CATCH_FADE;
 }
 
 // 実際に 入る 経験値（倍率の あと。0 で なければ 1 いじょう）
@@ -80,9 +98,8 @@ export function expCatchingUp(char, catchLv) {
 //   gainExp（stats.js）の 中で かける。画面の 数（「〇ポイントの経験値をかくとく！」）も これで 出す（gainExp の 前に よぶ）
 export function expGain(char, exp, catchLv = 0) {
   if (!(exp > 0)) return 0;
-  const lv = char?.level || 1;
-  if (lv < GROW_SLOW_FROM || expCatchingUp(char, catchLv)) return exp;
-  return Math.max(1, Math.round(exp * levelExpMult(lv)));
+  const m = catchUpMult(char?.level, catchLv);
+  return m >= 1 ? exp : Math.max(1, Math.round(exp * m));
 }
 
 // 敵 1体の 追いつきの レベル（物語の 魔物は ＋STORY_MARGIN・レベルや 強さを かえた 魔物は storyTopLv まで）
