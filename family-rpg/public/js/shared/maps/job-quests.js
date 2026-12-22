@@ -241,7 +241,7 @@ export const JQ_NPCS = [
   ['duna', 'jq_biz_drum2', 'まつりの太鼓', 'mon:jq_drum', 'jq_biz_m_kid', 28, 29, { show: { all: [F('biz', 'done')], not: [bizGiven('drum')] }, deco: true }],
   ['duna', 'jq_biz_worker1', '荷物を運ぶ社員', 'sailor', 'jq_biz_worker', 33, 32, { show: done('biz'), wander: 1 }],
   ['duna', 'jq_biz_worker2', '荷物を受け取った人', 'woman', 'jq_biz_worker2', 45, 33, { show: done('biz') }],
-  ...[[35, 30.6, 'jq_bunting'], [39, 30.6, 'jq_bunting']].map(([x, y, a], i) => ['duna', `jq_biz_flag${i}`, 'まつりの旗', `mon:${a}`, 'jq_biz_worker', x, y, { show: done('biz'), deco: true, lift: 1.2 }]),
+  ...[[35, 31, 'jq_bunting'], [39, 31, 'jq_bunting']].map(([x, y, a], i) => ['duna', `jq_biz_flag${i}`, 'まつりの旗', `mon:${a}`, 'jq_biz_worker', x, y, { show: done('biz'), deco: true, lift: 1.7 }]),
 ];
 // 同じ いちに かさねて 置く 物（見た目の 入れかえ … もとの 物と 同じ 所）
 const SAME_SPOT = { jq_biz_machine2: 'jq_biz_machine', jq_biz_bossmon: 'jq_biz_machine', ...JQ2_SAME_SPOT, ...JQ3_SAME_SPOT };
