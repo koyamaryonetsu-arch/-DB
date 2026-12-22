@@ -684,7 +684,7 @@ export class BattleScene {
       const v = a.alive ? Math.min(100, a.atb) : 0;
       s.atb.style.width = `${v}%`;
       s.atbBox.classList.toggle('full', v >= 99.9);
-      // 番が 来て いる（まんたんの）ゲージの 上に、次の ゲージを 青で かさねる
+      // 番が 来て いる（まんたんの）ゲージの 上に、次の ゲージを 紫で かさねる
       const k = v >= 99.9 && a.alive ? a.keep || 0 : 0;
       if (s.keepW !== k) { s.keepW = k; s.atbKeep.style.width = `${k}%`; s.atbBox.classList.toggle('keep', k > 0); }
     }

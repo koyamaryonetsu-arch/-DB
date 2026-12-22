@@ -1557,8 +1557,8 @@ body.bd-3 #battle .b-cmd .menu .item { font-size: calc(var(--bcmd-fs) * 0.9); pa
 .atb { background: #16161c; }
 .atb i { background: linear-gradient(90deg, #8e8e8e, #dcdcdc); }
 .atb.full i { background: #ffffff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.7); }
-/* 第135回 F5: 選んで いる 間に たまる 次の ゲージ（青。まんたんの 白の 上に かさねる） */
-.atb b { display: block; width: 0; height: 100%; margin-top: 0; background: #2f9bff; transition: width 0.2s linear; }
+/* 第135回 F5: 選んで いる 間に たまる 次の ゲージ（紫。HP の 緑・MP の 青と まざらない。まんたんの 白の 上に かさねる） */
+.atb b { display: block; width: 0; height: 100%; margin-top: 0; background: #a24dff; transition: width 0.2s linear; }
 .atb.keep i { height: 0; box-shadow: none; }
 .atb.keep { background: #ffffff; }
 
