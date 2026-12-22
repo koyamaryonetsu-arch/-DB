@@ -13,6 +13,9 @@
 import { tierMon, tierName } from './qv-tiers.js';
 import { QV_ITEM } from './qv-items.js';
 
+// 第135回 F6: 前ぶれの ない 1回の 行動で 満タンの 人を 倒さない（最大HPに 対する わりあいの 頭打ち。battle.js の softHit・職業クエストの ボスと 同じ 数）
+//   前は 青い火の鳥（基本）の 当たりの 5回に 1回が 満タンから 1発だった。前ぶれの ある 大技（mqv_gather）には かからない
+export const QV_SOFT = { from: 0.6, k: 0.4, top: 0.9 };
 const BOSS_STATUS = { sleep: 0, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 
 export const QV_MON = {
@@ -26,7 +29,7 @@ export const MONSTERS_QV = {
   // 1. 黄金の角の大ジカ（シロガネ地方の 静か雪の森。昼。第1部 クリアの あと）… こけむしツノジカの 金の すがた
   [QV_MON.deer]: {
     name: '黄金の角の大ジカ', short: '大ジカ', lv: 58, hp: 9800, mp: 200, str: 348, def: 196, agi: 132, mag: 195, exp: 9000, gold: 3000,
-    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'moss_deer', artScale: 1.25, drops: {}, dmgK: 0.8,
+    race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'moss_deer', artScale: 1.25, drops: {}, dmgK: 0.8, soft: QV_SOFT,
     people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.58, 0.8, 0.88, 1, 1], spd: [0.7, 0.84, 1, 1, 1] },
     tint: { hueTo: 46, sat: 1.4, light: 1.15 },
     resist: { ...BOSS_STATUS, fire: 1.3, wind: 0.8, ice: 0.8 },
@@ -36,7 +39,7 @@ export const MONSTERS_QV = {
   // 2. 青い火の鳥（コガネ地方の 砂丘。夜だけ。第2部 第7章の あと）… ひばなドリの 青い すがた
   [QV_MON.bird]: {
     name: '青い火の鳥', short: '火の鳥', lv: 84, hp: 11000, mp: 400, str: 2400, def: 220, agi: 250, mag: 1000, exp: 18000, gold: 5000,
-    race: 'beast', size: 'xl', flying: true, boss: true, turns: 1, speed: 2.3, hit: 'claw', art: 'ember_bird', artScale: 2.4, drops: {}, dmgK: 1.6,
+    race: 'beast', size: 'xl', flying: true, boss: true, turns: 1, speed: 2.3, hit: 'claw', art: 'ember_bird', artScale: 2.4, drops: {}, dmgK: 1.6, soft: QV_SOFT,
     people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.27, 0.43, 0.55, 1, 1], spd: [0.55, 0.69, 0.86, 1, 1] },
     tint: { hueTo: 205, sat: 1.3, light: 1.1 },
     resist: { ...BOSS_STATUS, fire: 0.6, ice: 1.3, wind: 1.1, light: 1, dark: 1 },
@@ -46,7 +49,7 @@ export const MONSTERS_QV = {
   // 3. 雨よびの大ガエル（大陸の かれ川の道の 南東。第4部 第1章 第3幕の あと）… ひでりガエルの 緑の すがた
   [QV_MON.frog]: {
     name: '雨よびの大ガエル', short: '大ガエル', lv: 133, hp: 9000, mp: 400, str: 2060, def: 470, agi: 260, mag: 1100, exp: 60000, gold: 12000,
-    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'bite', art: 'c12c_frog', artScale: 1.6, drops: {}, dmgK: 1,
+    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'bite', art: 'c12c_frog', artScale: 1.6, drops: {}, dmgK: 1, soft: QV_SOFT,
     people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.5, 0.72, 0.88, 1, 1], spd: [0.7, 0.81, 0.9, 1, 1] },
     tint: { hueTo: 150, sat: 1.2, light: 1.05 },
     resist: { ...BOSS_STATUS, fire: 1.2, ice: 1, wind: 1, bolt: 1.2, light: 1, dark: 1 },
@@ -56,7 +59,7 @@ export const MONSTERS_QV = {
   // 4. 七色こうらの大ガニ（大陸の みなもと湖の 南の 岸。第4部 第1章 クリアの あと）… みずうみガニの 赤い すがた
   [QV_MON.crab]: {
     name: '七色こうらの大ガニ', short: '大ガニ', lv: 136, hp: 9500, mp: 300, str: 2100, def: 600, agi: 220, mag: 950, exp: 64000, gold: 13000,
-    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'slash', art: 'c12d_crab', artScale: 1.6, drops: {}, dmgK: 1.02,
+    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'slash', art: 'c12d_crab', artScale: 1.6, drops: {}, dmgK: 1.02, soft: QV_SOFT,
     people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.52, 0.7, 0.86, 1, 1], spd: [0.69, 0.82, 0.9, 1, 1] },
     tint: { hueTo: 330, sat: 1.25, light: 1.1 },
     resist: { ...BOSS_STATUS, fire: 1, ice: 0.9, wind: 1, bolt: 1.3, light: 1, dark: 1 },

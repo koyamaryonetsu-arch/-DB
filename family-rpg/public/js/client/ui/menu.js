@@ -217,7 +217,8 @@ const zukanOrder = () => bestiaryOrder(MONSTERS);
 export function questNow(all, leaderName = null, max = 0, more = null) {
   if (!all.length) return null;
   const list = max ? [...all].sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0)).slice(0, max) : all;
-  const box = el('div', { class: `quest-now${max ? ' small-now' : ''}` }, el('h3', {}, el('span', { text: leaderName ? `${leaderName}の受けているクエスト` : '受けているクエスト' })));
+  const head = el('h3', {}, el('span', { text: leaderName ? `${leaderName}の受けているクエスト` : '受けているクエスト' }));
+  const box = el('div', { class: `quest-now${max ? ' small-now' : ''}` }, head);
   for (const q of list) {
     const where = whereName({ npc: q.ready ? q.who : q.find || q.who });
     box.append(el('div', { class: 'qn' },
@@ -228,7 +229,7 @@ export function questNow(all, leaderName = null, max = 0, more = null) {
   const rest = all.length - list.length;
   if (more && all.length > 1) {
     // 大きい 文字の 時は 1つだけ 見える（CSS）ので、数は 2とおり
-    box.querySelector('h3').append(el('button', { class: `btn qn-more${rest > 0 ? '' : ' big-only'}`, type: 'button', onclick: (e) => { e.stopPropagation(); more(); } }, el('span', { class: 'qn-r', text: `ほかに${rest}つ` }), el('span', { class: 'qn-r1', text: `ほかに${all.length - 1}つ` }), ' ▶'));
+    head.append(el('button', { class: `btn qn-more${rest > 0 ? '' : ' big-only'}`, type: 'button', onclick: (e) => { e.stopPropagation(); more(); } }, el('span', { class: 'qn-r', text: `ほかに${rest}つ` }), el('span', { class: 'qn-r1', text: `ほかに${all.length - 1}つ` }), ' ▶'));
     box.classList.add('has-more');
     box.addEventListener('click', () => more());
   } else if (rest > 0) box.append(el('div', { class: 'small muted', text: `ほかに${rest}つ、受けている。` }));

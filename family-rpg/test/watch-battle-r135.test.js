@@ -158,3 +158,67 @@ test('ゲームの 画面: 戦いの 始まりで 必ず 飛ばす・前の 戦�
   await Promise.all([p1, p2]);
   assert.deepEqual(calls.slice(2).map((m) => !!m.skip), [true, false]);
 });
+
+// ───── 第135回 F6: リーダーを 待って いる 間は「止まった」と まちがえない ─────
+test('見て いる 人が リーダーを 長く 待っても、場面は おわらない（カメラ・夜の 色が もどらない）。止まった 時の「動けない時はここ」は 出る', async () => {
+  const mk = () => {
+    const field = { lookAt: { x: 3, y: 3 }, nightOverride: true, riding: null, hideMe: false };
+    return Object.assign(Object.create(Game.prototype), {
+      waiters: [], state: 'field', busy: true, menuOpen: false, battleClosing: false, field, sky: { scriptEnd() {} }, sent: [], ended: 0, rescued: 0,
+      input: { busy: false, dir: { x: 0, y: 0 }, stack: [] }, script: { running: false, rolling: false, enqueue() {} }, net: { send() {} }, showRescue() { this.rescued++; },
+      endScript() { this.ended++; Game.prototype.endScript.call(this); },
+    });
+  };
+  const real = performance.now.bind(performance);
+  let now = real();
+  performance.now = () => now;
+  try {
+    const run = (g, ms, step = 500) => { for (let t = 0; t < ms; t += step) { now += step; g.watchStuck(step, !g.busy); } };
+    // 台本の はじめの ところを 見おわって、つぎを 待って いる（12秒）
+    const g = mk();
+    await g.onMessage({ t: 'script', ...msg([['look', 1, 1]]) });
+    run(g, 12000);
+    assert.equal(g.ended, 0);
+    assert.ok(g.busy && g.field.lookAt && g.field.nightOverride === true, 'カメラと 夜の 色は そのまま');
+    assert.equal(g.rescued, 0, 'まだ ボタンは 出さない');
+    // 動こうと した 時は 4びょうで 助けの ボタン（今までと 同じ）
+    g.input.dir = { x: 1, y: 0 };
+    run(g, 5000);
+    assert.ok(g.rescued > 0);
+    // 何も しなくても、とても 長い 時は 出る
+    const g2 = mk();
+    await g2.onMessage({ t: 'script', ...msg([['look', 1, 1]]) });
+    run(g2, 32000);
+    assert.ok(g2.rescued > 0 && g2.ended === 0);
+    // リーダーの 台本が おわれば、ふつうに おわる
+    await g2.onMessage({ t: 'scriptEnd', runId: 'r1' });
+    assert.ok(!g2.busy && g2.field.lookAt === null && !g2.watchRun);
+    // 本当に 止まった 時（おわった 台本の「台本中」だけ のこった・自分の 台本）は 今までどおり 3びょうで なおす
+    const err = console.error, warn = console.warn; console.error = console.warn = () => {};
+    try {
+      const g3 = mk();
+      run(g3, 4000);
+      assert.equal(g3.ended, 1);
+      const g4 = mk();
+      await g4.onMessage({ t: 'script', ...msg([['look', 1, 1]], { spectator: false }) });
+      run(g4, 4000);
+      assert.equal(g4.ended, 1, '自分の 台本（見て いる だけでは ない）');
+    } finally { console.error = err; console.warn = warn; }
+  } finally { performance.now = real; }
+});
+
+test('メニュー「クエスト」: 「ほかに◯つ ▶」を おすと 全部 読める（受けて いるのが 2つの 時は 大きい 文字だけ 出る）', async () => {
+  const { questNow } = await import('../public/js/client/ui/menu.js');
+  const q = (n) => ({ name: `クエスト${n}`, text: `次の こと${n}`, who: 'だれか' });
+  let opened = 0;
+  const box = questNow([1, 2, 3, 4, 5, 6].map(q), null, 2, () => { opened++; });
+  const chip = box.querySelector('.qn-more');
+  assert.ok(chip && /ほかに4つ/.test(chip.textContent) && /ほかに5つ/.test(chip.textContent));
+  assert.equal(box.querySelectorAll('.qn').length, 2);
+  (chip.on.click || chip.onclick)({ stopPropagation() {} });
+  assert.equal(opened, 1);
+  assert.equal(questNow([1, 2, 3, 4, 5, 6].map(q)).querySelectorAll('.qn').length, 6, '全部の 画面');
+  assert.ok(!questNow([1, 2, 3].map(q)).querySelector('.qn-more'));
+  assert.ok(questNow([1, 2].map(q), null, 2, () => {}).querySelector('.big-only'));
+  assert.ok(!questNow([q(1)], null, 2, () => {}).querySelector('.qn-more'));
+});

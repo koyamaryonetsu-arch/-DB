@@ -2991,7 +2991,7 @@ export function enemyFromSpecies(sp) {
     name: m.name, baseName: m.name, letter: '',
     lv: m.lv, maxHp: m.hp, hp: m.hp, maxMp: m.mp || 0, mp: m.mp || 0,
     atk: m.str, dfn: m.def, agi: m.agi, mag: m.mag || 0, healPow: m.mag || 0,
-    dmgK: m.dmgK || 0, spdK: m.spdK || null,
+    dmgK: m.dmgK || 0, spdK: m.spdK || null, soft: m.soft || null,
     resist: { ...(m.resist || {}) }, race: m.race, metal: !!m.metal, flying: !!m.flying, boss: !!m.boss,
     turns: m.turns || 1, size: m.size,
     // こうどうゲージの とくべつな 速さ（ボスは ATB.boss。monsters の speed が あれば そちら）
