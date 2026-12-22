@@ -6019,6 +6019,26 @@
   }
   function closeInvoiceModal() { $('invoiceModal').classList.add('hidden'); INV.single = ''; }
   function safeFilename(s) { return String(s || '').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, '_'); }
+  // 請求書・完了届のファイル名（2026-12-23 金子さん）: 【店舗名】日付_請求書_見積名_菱熱工業（例: 【宇都宮】261222_請求書_塗装センサカバー送付_菱熱工業）
+  //  日付は請求書発行日（年月日の6けた）。見積り名の頭に劇場名が付いている時は外す（店舗名と重なるので）
+  function invFileName(kind, c, iso, no) {
+    const clean = (t) => String(t || '').replace(/[\\/:*?"<>|\r\n\t]/g, '_').replace(/[\s　]+/g, ' ').trim();
+    const sq = (t) => String(t || '').normalize('NFKC').replace(/[\s・]/g, '').toLowerCase();
+    const short = shortTheaterName(c.theater) || c.theater || '';
+    let name = String(c.estimateName || '').replace(/^[\s　]+/, '');
+    const heads = [c.theater, companyAbbr(c.company) + short, String(c.company || '') + short, 'TC' + short, 'UC' + short].map(sq).filter(Boolean);
+    const cut = (n, min) => {   // 頭の n 文字分（空白・中黒は数えない）が劇場名なら、その後ろだけにする
+      for (let i = 1; i <= n.length; i++) {
+        const h = sq(n.slice(0, i).replace(/[【】]/g, '')).replace(/様$/, '');
+        const rest = n.slice(i).replace(/^(?:様)?[】\s　_＿・:：\-－]+/, '');
+        const sep = /^(?:様)?[】\s　_＿:：\-－]/.test(n.slice(i));
+        if (rest && (heads.indexOf(h) !== -1 || (min && sep && h === sq(short)))) return rest;
+      }
+      return n;
+    };
+    name = cut(name, true);
+    return `【${clean(short)}】${String(iso || '').slice(2, 10).replace(/-/g, '')}_${kind}_${clean(name)}${no > 1 ? `（${no}）` : ''}_菱熱工業`;
+  }
   async function generateInvoices() {
     const month = $('invoiceMonth').value;
     const issueIso = parseSmartDate($('invoiceIssueDate').value);
@@ -6035,9 +6055,10 @@
         const cc = Object.assign({}, c, { estimateName: invName(c) });   // 見積り名が無い時は案件名で出す
         const invBlob = await buildInvoiceXlsx(cc);
         const comBlob = await buildCompletionXlsx(cc);
-        const tag = `${safeFilename(c.theater)}_${safeFilename(cc.estimateName)}`;
-        zip.file(`請求書_${tag}.xlsx`, invBlob);
-        zip.file(`完了届_${tag}.xlsx`, comBlob);
+        // 同じ劇場・同じ見積り名が2件ある時は（2）を付ける（同じ名前だと片方が消える）
+        let no = 1; while (zip.file(`${invFileName('請求書', cc, issueIso, no)}.xlsx`)) no++;
+        zip.file(`${invFileName('請求書', cc, issueIso, no)}.xlsx`, invBlob);
+        zip.file(`${invFileName('完了届', cc, issueIso, no)}.xlsx`, comBlob);
       }
       const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 9 } });
       // 2) ここまで来たら成功確定。請求書発行日を全件まとめて更新→保存
@@ -6049,7 +6070,7 @@
       if (openId && matches.some((c) => String(c.id) === openId) && $('invoiceDate')) { setDateField('invoiceDate', issueIso); refreshInvoiceBtn(); }
       // 3) ダウンロード
       const co = INV.single ? '' : $('invoiceCompany').value;
-      const fname = INV.single ? `請求書セット_${safeFilename(shortTheaterName(matches[0].theater))}_${safeFilename(invName(matches[0]))}.zip` : `請求書セット_${month}${co ? '_' + safeFilename(co) : ''}.zip`;
+      const fname = INV.single ? `${invFileName('請求書・完了届', Object.assign({}, matches[0], { estimateName: invName(matches[0]) }), issueIso, 1)}.zip` : `請求書セット_${month}${co ? '_' + safeFilename(co) : ''}.zip`;
       triggerDownload(blob, fname);
       closeInvoiceModal();
       render();
