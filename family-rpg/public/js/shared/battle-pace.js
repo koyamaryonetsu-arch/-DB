@@ -18,7 +18,7 @@ import { AX_LOCK_BASE } from './ax-time.js';
 // fx・first・more・echo・minor・min … ミリびょう（速さ・文字の 速さ 1 の とき。文は 文字の 速さで、ほかは 戦いの 速さで わる）
 //   first … はじめの 2行（だれが 何を した・その けっか）、more … 3行目から、echo … 前の 行と 同じ 形（「〜に◯のダメージ！」が 2体目 いこう）、
 //   minor … れんけい・弱点・会心（バナーや 数の ポップでも 出る みじかい 行）、long … （ ）の 文や 長い 文（今までと 同じ 1行 380）
-export const PACE = { fx: 200, first: 225, more: 320, echo: 240, minor: 90, long: 380, min: 640, spellFx: 180, mp: 8, longLen: 26, flow: 1.5, lag: 1 };
+export const PACE = { fx: 200, first: 225, more: 320, echo: 240, minor: 90, long: 380, min: 640, spellFx: 180, mp: 8, longLen: 26, flow: 2, lag: 1 };
 
 const MINOR = /^(れんけい\d+！|弱点をついた！|会心の一撃！|魔力が暴走した！|追撃！)$/;
 const SUPPORT = new Set(['heal', 'cure', 'buff', 'debuff', 'status', 'cover', 'regen', 'mpHeal', 'drainMp']);
@@ -128,11 +128,16 @@ export function lagHold(b, dtReal, stopped) {
   return true;
 }
 
-// もう 1きざみ すすめるか（だれも 選んで いない 間の 早送り）。何か おきたら（だれかの 番・間・戦いの おわり）早送りしない
-export function flowMore(b) {
-  if (b.over || b.pendingEnd || b.lock > 0 || b.queue.length || b.tell || deciding(b)) { b.flowAcc = 0; return false; }
+// 早送りして よいか（だれも 選んで いない・何も おきて いない）
+export function flowOk(b) {
+  return !(b.over || b.pendingEnd || b.lock > 0 || b.queue.length || b.tell || deciding(b));
+}
+
+// この ティックで よぶんに すすめる きざみの 数（battle.js の tick。PACE.flow が 2 なら 1つ）
+export function flowSteps(b) {
+  if (!flowOk(b)) { b.flowAcc = 0; return 0; }
   b.flowAcc = (b.flowAcc || 0) + PACE.flow - 1;
-  if (b.flowAcc < 1 - 1e-9) return false;
-  b.flowAcc -= 1;
-  return true;
+  const n = Math.floor(b.flowAcc + 1e-9);
+  b.flowAcc -= n;
+  return n;
 }

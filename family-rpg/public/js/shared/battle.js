@@ -18,7 +18,7 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { actLock, addLag, lagHold, flowMore } from './battle-pace.js';
+import { actLock, addLag, lagHold, flowOk, flowSteps } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -560,7 +560,7 @@ export class Battle {
     if (!choosing && !hold) {
       this.advance(dt);
       // 第135回 F5: だれも 選んで いない 間は ゲージを 早送り（同じ きざみを もう 1回。動く じゅんばんは かわらない。battle-pace.js）
-      while (flowMore(this)) this.advance(dt);
+      for (let n = flowSteps(this); n > 0 && flowOk(this); n--) this.advance(dt);
     }
     else if (hold && fam && !this.tellAll) this.advance(dt, true);
     this.gaugeTimer += dtReal;

@@ -1529,6 +1529,7 @@ export class BattleScene {
             if (c) c.atb = v;
           }
           this.gaugeStill = !!ev.still; // 第135回 F5: 今は ゲージが 待って いる（shared/battle-pace.js の lagHold）
+          this.actLeft = 0;
           break;
         // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（敵の ゲージが 止まる。shared/battle-tell.js）
         case 'hold':
@@ -1569,6 +1570,8 @@ export class BattleScene {
           // 馬車との いれかえは すぐ まどに（メッセージは じゅんばんに）
           if (ev.swap) applyBattleSwap(this, ev);
           this.queue.push(ev);
+          // 第135回 F5: サーバーの 間（ev.dur）が おわるまで ゲージを うごかさない（先に うごくと、つぎの しるしで もどって 見える）
+          this.actLeft = ev.dur || 0;
           break;
         case 'dualInvite': {
           if (this.mine.includes(ev.to)) this.showInvite(ev);
@@ -2289,8 +2292,9 @@ export class BattleScene {
       this.closeMenus();
     }
     // ゲージを なめらかに（ウェイトで だれかが えらんでいる 間は 1ミリも うごかさない）
-    const locked = !!this.showing || this.choosingPause() || talkBusy(this) || this.gaugeStill;
-    // 第135回 F5: だれも 選んで いない 間は サーバーが ゲージを 早送り（shared/battle-pace.js の flowMore）
+    const locked = !!this.showing || this.choosingPause() || talkBusy(this) || this.gaugeStill || this.actLeft > 0;
+    if (this.actLeft > 0) this.actLeft -= dt;
+    // 第135回 F5: だれも 選んで いない 間は サーバーが ゲージを 早送り（shared/battle-pace.js の flowSteps）
     const flow = locked || someoneChoosing(this.c.values()) ? 1 : PACE.flow;
     for (const c of this.c.values()) {
       if (!c.alive || c.ready || locked) continue;
