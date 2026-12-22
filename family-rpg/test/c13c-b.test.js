@@ -56,7 +56,7 @@ const FLAGS = Object.fromEntries(['c9_child', 'c9_act1', 'c9_song1', ...ORDER_FL
 // kinds … 味方の 種類（'player' 家族の キャラ・'support' 酒場の 人・'monster' 魔物の 仲間）
 function battle({ id = C13C_BATTLE_B.witch, kinds = ['player', 'player', 'player', 'player'], seed = 3, hooks = {} } = {}) {
   const key = Object.keys(CH13_IDS).find((k) => CH13_IDS[k] === id);
-  const four = ch9Party(key, CH13C_LV[key], 'shop');
+  const four = ch9Party(key, CH13C_LV[key], true);
   const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? `sim${i}` : null, auto: true, tactics: 'balanced' }));
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(id), hooks: { leaderFlag: (f) => !!FLAGS[f], ...hooks } });
 }
@@ -491,11 +491,11 @@ test('人数で 合わせる: ひとり（solo）・仲間なしの 2人・3人�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・勝った 時の 平均 2〜8分（tools/sim-ch13.mjs）', { timeout: 900000 }, () => {
+test('強さ: 物さしの 4人（その ころの ★の 品・知って いる 人・2秒）で 半分より 多く 勝てる・勝った 時の 平均 2〜8分（tools/sim-ch13.mjs）', { timeout: 900000 }, () => {
   for (const key of ['monkeys', 'witch']) {
-    const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch13Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4' }));
+    const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch13Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
-    assert.ok(wins.length >= 2 && wins.length <= 8, `${key}: ${wins.length}/8`);
+    assert.ok(wins.length >= 5, `${key}: ${wins.length}/8`);
     for (const r of wins) assert.ok(r.seconds <= 780, `${key}: ${r.seconds}秒`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
     assert.ok(avg >= 120 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
@@ -504,7 +504,7 @@ test('強さ: 物さしの 4人（店の いちばん よい 品・知って い
 
 test('強さ: 全員 完全オートでも 勝てる（つかんだ 猿を ねらう・前ぶれの 間は 風）・完全オートでも 8分 いない', { timeout: 900000 }, () => {
   for (const key of ['monkeys', 'witch']) {
-    const res = [0, 1, 2, 3, 4, 5].map((i) => ch13Run(key, LV9[key], 'auto', 9090 + i * 7919, { party: 'p4' }));
+    const res = [0, 1, 2, 3, 4, 5].map((i) => ch13Run(key, LV9[key], 'auto', 9090 + i * 7919, { party: 'p4', kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 1, `${key} 完全オート: ${wins.length}/6`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;

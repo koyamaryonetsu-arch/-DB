@@ -52,7 +52,7 @@ const FLAGS = Object.fromEntries(['c9_child', 'c9_act1', 'c9_song1', ...ORDER_FL
 // kinds … 味方の 種類（'player' 家族の キャラ・'support' 酒場の 人・'monster' 魔物の 仲間）
 function battle({ id = C12D_BATTLE.gabryu, kinds = ['player', 'player', 'player', 'player'], seed = 3 } = {}) {
   const key = Object.keys(CH12_IDS).find((k) => CH12_IDS[k] === id);
-  const four = ch9Party(key, CH12D_LV[key], 'shop');
+  const four = ch9Party(key, CH12D_LV[key], true);
   const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? `sim${i}` : null, auto: true, tactics: 'balanced' }));
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(id), hooks: { leaderFlag: (f) => !!FLAGS[f] } });
 }
@@ -341,7 +341,7 @@ test('オートの ねらい: 前触れの 間は 完全オートの 人も 攻�
   assert.equal(knowTarget(p), tr[2]);
   assert.deepEqual(c12dPlan(p, c, patk, null), { type: 'attack', target: tr[2].id });
   // ほかの 戦いでは undefined
-  const o = new Battle({ rng: makeRng(1), allies: [{ char: structuredClone(ch9Party('gabryu', 135, 'shop')[0]), kind: 'player', controller: 'p', auto: true }], enemies: ['pururin'] });
+  const o = new Battle({ rng: makeRng(1), allies: [{ char: structuredClone(ch9Party('gabryu', 135, true)[0]), kind: 'player', controller: 'p', auto: true }], enemies: ['pururin'] });
   assert.equal(c12dPlan(o, o.allies[0], atk, null), undefined);
 });
 
@@ -364,12 +364,12 @@ test('人数で 合わせる: ひとり（solo）・仲間なしの 2人・3人�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・勝った 時の 平均 3〜8分（tools/sim-ch12.mjs）', { timeout: 900000 }, () => {
+test('強さ: 物さしの 4人（その ころの ★の 品・知って いる 人・2秒）で 半分より 多く 勝てる・勝った 時の 平均 3〜8分（tools/sim-ch12.mjs）', { timeout: 900000 }, () => {
   for (const key of ['robo', 'gabryu']) {
-    const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: 'shop' }));
+    const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
-    assert.ok(wins.length >= 2 && wins.length <= 8, `${key}: ${wins.length}/8`);
-    for (const r of wins) assert.ok(r.seconds <= 660, `${key}: ${r.seconds}秒`);
+    assert.ok(wins.length >= 5, `${key}: ${wins.length}/8`);
+    for (const r of wins) assert.ok(r.seconds <= 780, `${key}: ${r.seconds}秒`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
     assert.ok(avg >= 180 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
   }

@@ -33,7 +33,7 @@ import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 const LEFT = '四つの王国をめぐろう（残り：食べ物の国・明かりの国・風の国）';
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 function gear(chars, boss) {
-  const kit = ch9Party(boss, CH13_LV[boss], 'shop');
+  const kit = ch9Party(boss, CH13_LV[boss], true);
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {

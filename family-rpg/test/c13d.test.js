@@ -32,7 +32,7 @@ import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 const DONE3 = [...C13_KINGDOMS.flatMap((k) => [k.start, k.clear]), ...C13D_NEED];
 const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', 'equip', 'hp', 'mp', 'status'];
 function gear(chars, boss) {
-  const kit = ch9Party(boss, CH13_LV[boss], 'shop');
+  const kit = ch9Party(boss, CH13_LV[boss], true);
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {

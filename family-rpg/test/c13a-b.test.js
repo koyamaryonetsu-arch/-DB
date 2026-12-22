@@ -50,7 +50,7 @@ const FLAGS = Object.fromEntries(['c9_child', 'c9_act1', 'c9_song1', ...ORDER_FL
 // kinds … 味方の 種類（'player' 家族の キャラ・'support' 酒場の 人・'monster' 魔物の 仲間）
 function battle({ id = C13A_BATTLE_B.grincho, kinds = ['player', 'player', 'player', 'player'], seed = 3 } = {}) {
   const key = Object.keys(CH13_IDS).find((k) => CH13_IDS[k] === id);
-  const four = ch9Party(key, CH13A_LV[key], 'shop');
+  const four = ch9Party(key, CH13A_LV[key], true);
   const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? `sim${i}` : null, auto: true, tactics: 'balanced' }));
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(id), hooks: { leaderFlag: (f) => !!FLAGS[f] } });
 }
@@ -370,7 +370,7 @@ test('オート（グリンチョ）: 前ぶれの 間は 完全オートの 人
   p.knows9 = 'know';
   assert.deepEqual(c13aPlan(k, p, atk, null), { type: 'ability', id: 'sukuruto' });
   // ほかの 戦いでは undefined
-  const o = new Battle({ rng: makeRng(1), allies: [{ char: structuredClone(ch9Party('grincho', 139, 'shop')[0]), kind: 'player', controller: 'p', auto: true }], enemies: ['pururin'] });
+  const o = new Battle({ rng: makeRng(1), allies: [{ char: structuredClone(ch9Party('grincho', 139, true)[0]), kind: 'player', controller: 'p', auto: true }], enemies: ['pururin'] });
   assert.equal(c13aPlan(o, o.allies[0], atk, null), undefined);
 });
 
@@ -416,21 +416,21 @@ test('人数で 合わせる: ひとり（solo）・仲間なしの 2人・3人�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・勝った 時の 平均 3〜8分（tools/sim-ch13.mjs）', { timeout: 900000 }, () => {
+test('強さ: 物さしの 4人（その ころの ★の 品・知って いる 人・2秒）で 半分より 多く 勝てる・勝った 時の 平均 3〜8分（tools/sim-ch13.mjs）', { timeout: 900000 }, () => {
   for (const key of ['snack', 'grincho']) {
-    const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c13a[key], react: 2000, kit: 'shop' }));
+    const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c13a[key], react: 2000, kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
-    assert.ok(wins.length >= 2 && wins.length <= 8, `${key}: ${wins.length}/8`);
-    for (const r of wins) assert.ok(r.seconds <= 660, `${key}: ${r.seconds}秒`);
+    assert.ok(wins.length >= 5, `${key}: ${wins.length}/8`);
+    for (const r of wins) assert.ok(r.seconds <= 780, `${key}: ${r.seconds}秒`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
     assert.ok(avg >= 180 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
   }
 });
 
 test('強さ: 全員 完全オートでも グリンチョに 勝てる 時が ある（前ぶれの 間は オートも 身を 守る）', { timeout: 900000 }, () => {
-  const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run('grincho', LV9.grincho, 'auto', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c13a.grincho, react: 2000, kit: 'shop' }));
+  const res = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ch9Run('grincho', LV9.grincho, 'auto', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c13a.grincho, react: 2000, kit: true }));
   const wins = res.filter((r) => r.outcome === 'win').length;
-  assert.ok(wins >= 1 && wins <= 7, `完全オート: ${wins}/8`);
+  assert.ok(wins >= 4, `完全オート: ${wins}/8`);
   assert.ok(res.reduce((t, r) => t + (r.gAuto || 0), 0) > 0, 'オートで 身を 守った');
 });
 

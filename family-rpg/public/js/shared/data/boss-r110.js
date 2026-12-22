@@ -31,7 +31,7 @@ export const BOSS_R110 = {
     // mold
     c10g_mold: { dmgK: { k: 0.1065, few: [1, 1, 1, 1, 1], bare: [0.73, 0.795], solo: 1 }, c10: { bomb: { mult: 0.704 }, few: { atk: [1.4, 1.3, 0.85, 1.4, 2.5] }, bare: { atk: [1.4, 1.4], hp: [0.384, 2.018] }, solo: { atk: 1.4, hp: 0.268 } }, hp: 29820, speed: 4.753, spdK: { solo: 0.252 } },
     // gecko
-    c10b_gecko: { dmgK: { k: 0.0881, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 1 }, hp: 24250, speed: 5.254, spdK: { solo: 0.257 }, c10b: { few: { atk: [1.12, 0.62, 0.8, 1.12, 1.4], hp: [1.1, 0.75, 0.75, 0.65, 0.6] }, bare: { atk: [1.12, 1.12] }, solo: { atk: 1.12, hp: 0.404 } } },
+    c10b_gecko: { dmgK: { k: 0.0881, few: [1, 1, 1, 1, 1], bare: [0.632, 0.795], solo: 0.55 }, hp: 24250, speed: 5.254, spdK: { solo: 0.257 }, c10b: { few: { atk: [1.12, 0.62, 0.8, 1.12, 1.4], hp: [1.1, 0.75, 0.75, 0.65, 0.6] }, bare: { atk: [1.12, 1.12] }, solo: { atk: 1.12, hp: 0.404 } } },
     // owl
     c10b_owl: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 5220, speed: 9.634, spdK: { solo: 0.432 }, c10b: { few: { atk: [1.06, 1, 0.85, 1.06, 0.97], hp: [2.2, 0.8, 0.9, 0.71, 0.9] }, bare: { atk: [1.06, 1.06] }, solo: { atk: 1.06, hp: 0.3 } } },
     c10b_owl_fake: { dmgK: { k: 0.0868, few: [1, 1, 1, 1, 1], bare: [0.632, 0.892], solo: 1 }, hp: 5220, speed: 9.634, spdK: { solo: 0.432 } },
@@ -55,7 +55,7 @@ export const BOSS_R110 = {
     c11a_beast_chest: { dmgK: { k: 0.3556, few: [1, 1, 1, 1, 1], bare: [0.67, 0.709], solo: 0.842 }, hp: 3140, speed: 1.427, spdK: { solo: 0.652 }, c11a: { few: { atk: [1.05, 0.85, 1, 1.05, 1.1], hp: [1.5, 0.8, 1, 0.7, 0.85] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.905 } } },
     c11a_beast_tail: { dmgK: { k: 0.3556, few: [1, 1, 1, 1, 1], bare: [0.67, 0.709], solo: 0.842 }, hp: 3140, speed: 1.496, spdK: { solo: 0.652 }, c11a: { few: { atk: [1.05, 0.85, 1, 1.05, 1.1], hp: [1.5, 0.8, 1, 0.7, 0.85] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 0.905 } } },
     // pirate
-    c11a_captain: { dmgK: { k: 0.0751, few: [1, 1, 1, 1, 1], bare: [0.098, 0.632], solo: 1 }, c11a: { anchor: { mult: 0.43 }, few: { atk: [1.12, 0.78, 1, 1.12, 1.15], hp: [1.202, 0.75, 1, 0.68, 0.65] }, bare: { atk: [1.12, 1.12] }, solo: { atk: 1.12 } }, hp: 26010, speed: 4.209, spdK: { solo: 0.435 } },
+    c11a_captain: { dmgK: { k: 0.0751, few: [1, 1, 1, 1, 1], bare: [1, 0.632], solo: 1 }, c11a: { anchor: { mult: 0.43 }, few: { atk: [1.12, 0.78, 1, 1.12, 1.15], hp: [1.202, 0.75, 1, 0.68, 0.65] }, bare: { atk: [1.12, 1.12], hp: [0.75, 1] }, solo: { atk: 1.12 } }, hp: 26010, speed: 4.209, spdK: { bare: [0.6, 1], solo: 0.435 } },
     // keeper
     c11b_keeper: { c11b: { wave: { mult: 0.955 }, few: { atk: [1.05, 0.9, 0.95, 1.05, 1.05], hp: [1.7, 0.95, 0.95, 1.1, 1.25] }, bare: { atk: [1.05, 1.05] }, solo: { atk: 1.05, hp: 1.5 } }, dmgK: { k: 0.2277, few: [1, 1, 1, 1, 1], bare: [0.651, 0.795], solo: 1 }, hp: 18750, speed: 3.968, spdK: { solo: 0.551 } },
     // oboro
