@@ -248,6 +248,7 @@ export class Field {
     // 流れる 砂に 流されている（{ tx, ty }。第4章の ピラミッド 3階）
     this.flow = null;
     this.hideMe = false;
+    this.stageView = null; // 芸の 舞台（台本の 'stage'）
     // 雪・ふぶき・火の粉（render/weather.js）
     this.weather = new Weather();
     addEventListener('resize', () => this.resize());
@@ -329,6 +330,7 @@ export class Field {
     this.me.y = y;
     this.me.dir = dir || this.me.dir;
     this.me.trail = [];
+    this.stageView = null;
     this.leaderCrumbs = [];
     this.slide = null;
     this.flow = null;
@@ -383,6 +385,16 @@ export class Field {
 
   gateFlag(f) {
     return this.hasFlag(f);
+  }
+
+  // 芸の 舞台: 客席（box）の 中に いる 物は かくす。人（sid）は、芸を する 人の ほかは どこに いても かくす。
+  //   絵だけ（あたり判定・話しかける 相手は かわらない。芸の 間は だれも 動けない）
+  offStage(x, y, sid = null) {
+    const v = this.stageView;
+    if (!v) return false;
+    if (sid !== null && v.by && sid !== v.by) return true;
+    const [x0, y0, x1, y1] = v.box;
+    return x >= x0 && x <= x1 && y >= y0 && y <= y1;
   }
 
   npcVisible(n) {
@@ -1139,31 +1151,34 @@ export class Field {
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
+      if (this.offStage(s.x, s.y) && !(this.stageView.keep && n.id.startsWith(this.stageView.keep))) continue;
       objs.push({ y: s.y, draw: () => this.drawNpc(n, s, camX, camY) });
     }
     for (const s of this.syms.values()) {
       objs.push({ y: s.y, draw: () => this.drawSym(s, camX, camY) });
     }
     for (const o of this.others.values()) {
+      if (this.offStage(o.x, o.y, o.sid)) continue;
       objs.push({ y: o.y, draw: () => this.drawPlayer(o, camX, camY, o.look, o.job, false, o.eq) });
       o.fl.forEach((f, i) => {
-        if (this.hideGuests && f.guest) return;
+        if (this.stageView || (this.hideGuests && f.guest)) return;
         const tp = this.trailPos(o, i + 1);
         if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(followerSprite(f, tp.dir, this.walkFrame(o.moving)), tp.x, tp.y, camX, camY) });
       });
     }
     // じぶんの なかま（酒場の なかま・モンスター・ゲスト）
-    const fl = this.myVehicle() ? [] : this.myFollowers(); // 乗り物に 乗っている 間は みんなで 乗っている（第37回）
+    const fl = this.stageView || this.myVehicle() ? [] : this.myFollowers(); // 乗り物に 乗っている 間は みんなで 乗っている（第37回）
     fl.forEach((f, i) => {
       const tp = this.trailPos(this.me, i + 1);
       if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(followerSprite(f, tp.dir, this.walkFrame(this.myStep)), tp.x, tp.y, camX, camY) });
     });
     // 馬車（render/wagon.js）
-    for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
+    if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
       objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.walkFrame(true)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
     }
-    if (!this.hideMe) objs.push({ y: this.me.y, draw: () => this.drawPlayer(this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
+    const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
+    if (!hideMe) objs.push({ y: this.me.y, draw: () => this.drawPlayer(this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
     // 第93回 A班: ひびきの石の 前で 歌って いる スピカ
     const sing = c9dSingingSpica(this);
     if (sing) objs.push({ y: sing.y, draw: () => this.drawAt(npcSprite('c9a_spica', 'down', this.walkFrame(false)), sing.x, sing.y, camX, camY) });
@@ -1428,6 +1443,7 @@ export class Field {
     for (const n of m.npcs) {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
+      if (this.offStage(s.x, s.y) && !(this.stageView.keep && n.id.startsWith(this.stageView.keep))) continue;
       // 大きな とくべつな え（第6章の 星の木・テント・番兵・星くいのよる鳥 など）は bigNpcCanvas に ないので、ふつうの え の 大きさで
       const bigC = n.big ? bigNpcCanvas(n.sprite, Math.floor(this.time / 600) % 2) : null;
       if (bigC) {
@@ -1454,6 +1470,7 @@ export class Field {
       out.push({ key: 's:' + s.id, canvas: c, x: s.x, y: s.y, flip: s.dir === 'right', anchor: 2, lift: fly ? 0.35 + Math.sin(this.time / 200) * 0.12 : 0 });
     }
     for (const o of this.others.values()) {
+      if (this.offStage(o.x, o.y, o.sid)) continue;
       // 大鳥に のっている 人（sky.js）
       if (this.game.sky?.entity3d(this, o, false, out, o.look, o.job, o.eq)) continue;
       const mate = o.partyId === this.game.party?.id;
@@ -1465,7 +1482,7 @@ export class Field {
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
       out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
       o.fl.forEach((f, i) => {
-        if (this.hideGuests && f.guest) return;
+        if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
         const tp = this.trailPos(o, i + 1);
         if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: followerSprite(f, tp.dir, this.walkFrame(o.moving)), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
@@ -1478,17 +1495,18 @@ export class Field {
     // 第103回 A班: かげの 台の 上の アルゴル
     const alg = c11cAlgolOnPed(this);
     if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
-    (myVeh ? [] : this.myFollowers()).forEach((f, i) => {
+    (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
       const tp = this.trailPos(this.me, i + 1);
       if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: followerSprite(f, tp.dir, this.walkFrame(this.myStep)), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
     });
-    for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
+    if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
       out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.walkFrame(true)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
     this.game.sky?.extra3d(this, out);
-    if (!this.hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
-    if (!this.hideMe && this.game.me) {
+    const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
+    if (!hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
+    if (!hideMe && this.game.me) {
       const ship = this.isOnWater(this.me.x, this.me.y);
       const mc = ship ? shipSprite(this.me.dir || 'down', this.shipFrame(), this.map.ship)
         : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir)
@@ -1843,6 +1861,7 @@ export class Field {
     };
     const myParty = this.game.party?.id;
     for (const o of this.others.values()) {
+      if (this.offStage(o.x, o.y, o.sid)) continue;
       const mate = o.partyId === myParty;
       const text = o.away ? `${o.name}（通信待ち）` : o.battle && mate ? `${o.name}（戦い中！近づくと参加）` : o.name;
       put('p:' + o.sid, text, o.x, o.y, mate ? 'party' : '');

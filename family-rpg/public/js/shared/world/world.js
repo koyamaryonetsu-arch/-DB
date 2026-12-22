@@ -224,7 +224,7 @@ export class GameWorld {
     this.send(s, {
       t: 'enter', sid: s.id, char: s.char, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(),
-      players: this.playerList(s), resumed: true, rescued: true, fly: !!s.flying,
+      players: this.playerList(s), resumed: true, rescued: true, inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
     const ctx = s.battleId && this.battles.get(s.battleId);
     if (ctx && !ctx.battle.over) {
@@ -284,7 +284,7 @@ export class GameWorld {
     this.send(t, {
       t: 'enter', sid: t.id, char: t.char, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(),
-      players: this.playerList(t), resumed: true, fly: !!t.flying,
+      players: this.playerList(t), resumed: true, inScript: !!(t.runId && this.runs.get(t.runId)), fly: !!t.flying,
     });
     if (ctx && !ctx.battle.over) {
       // 馬車に もどった 人は のぞく（その 人が うごかす キャラ）

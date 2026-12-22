@@ -18,7 +18,7 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn } from './battle-pace.js';
+import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -631,6 +631,7 @@ export class Battle {
   }
 
   onReady(c) {
+    const acts = foeActs(this, c); // この 番に 動く 回数（職業クエストの ボスは、さいしょの 味方の 番までは 1回。battle-pace.js）
     foeTurn(this, c);
     // ねむり・まひ・水のろう・地われ（のみこまれ）・おかし（battle-c9d.js）は じゅんばんが とばされる
     if (c.status.sleep || c.status.paralyze || c.status.prison || c.status.rift || c.status.okashi || c10Stuck(c)) {
@@ -638,8 +639,7 @@ export class Battle {
       return;
     }
     if (c.side === 'enemy') {
-      const n = c.turns || 1;
-      for (let i = 0; i < n; i++) this.enqueue(c, { type: 'ai' }, i === n - 1);
+      for (let i = 0; i < acts; i++) this.enqueue(c, { type: 'ai' }, i === acts - 1);
       return;
     }
     if (c.controller && !c.auto && !c.status.confuse) {

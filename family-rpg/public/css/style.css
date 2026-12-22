@@ -531,6 +531,7 @@ body.touch .hud-chat { bottom: calc(230px + var(--safe-b)); }
   text-align: center;
   animation: toast 3.2s forwards;
 }
+#toast .wait-note { animation: none; font-size: var(--fs-small); padding: 0.3em 0.9em; color: var(--muted); }
 @keyframes toast { 0% { opacity: 0; transform: translateY(8px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 #curtain {

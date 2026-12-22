@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { Bot, tickN } from './helpers.js';
 import { setup as setup0, CLEAR, place, talkTo, npcAnywhere } from './fq-helpers.js';
 import { softHit } from '../public/js/shared/battle.js';
-import { foeRest, foeTurn, foeMax } from '../public/js/shared/battle-pace.js';
+import { foeRest, foeTurn, foeMax, foeActs } from '../public/js/shared/battle-pace.js';
 import { feelRun, TOLD } from '../tools/sim-boss-feel.mjs';
 import { JQ_SIM_JOB } from '../tools/sim-job-quests.mjs';
 import { QV_SIM } from '../tools/sim-quests-v2.mjs';
@@ -49,6 +49,14 @@ test('敵だけが つづけて 動きすぎない: 味方の 番が 来るま�
   const a = [1, 2].map((i) => ({ id: `a${i}`, side: 'ally', alive: true }));
   const b = { enemies: [e], allies: a };
   assert.equal(foeMax(b), 2);
+  // はじめ: さいしょの 味方の 番までは、2回行動の ボスも 1回だけ
+  assert.ok(!foeRest(b, e));
+  assert.equal(foeActs(b, e), 1);
+  foeTurn(b, e);
+  assert.ok(foeRest(b, e), 'はじめの 1回の あとは 味方の 番を 待つ');
+  assert.equal(foeActs(b, { ...e, rest: false }), 2, 'ほかの ボスは 今までどおり');
+  foeTurn(b, a[0]);
+  assert.equal(foeActs(b, e), 2);
   assert.ok(!foeRest(b, e));
   foeTurn(b, e);
   assert.ok(foeRest(b, e), '2回 動いた → 待つ');
@@ -72,6 +80,7 @@ test('職業クエストの 16体・手配の 4体（全部の 段）: 前ぶれ
       const r = feelRun(id, seed, lv);
       assert.equal(r.fullKo, 0, `${id}: 満タンから 1発`);
       assert.equal(r.big, 0, `${id}: 最大HPの 95% いじょう`);
+      assert.ok(r.start <= 1, `${id}: はじめの 味方の 番の 前に ${r.start}回`);
       const many = ['pol', 'jester', 'gamer'].includes(id); // 子分・トランプの兵が いる・みんなを 止める 技
       assert.ok(r.run <= (many ? 6 : id === 'kid' ? 3 : 2), `${id}: ${r.run}回 つづけて 動いた`);
     }
@@ -170,6 +179,29 @@ test('人形さがしの お手玉: 球が 止まって から みんなが い�
     }
   }
   assert.equal(rounds, 3);
+});
+
+test('芸の 間は、客席の 関係の ない 人・ついて 来る 仲間・もう 1人の 人を かくす。さいごに かならず もどす', async () => {
+  const { Field } = await import('../public/js/client/field.js');
+  const { bot, c } = await setup0(1399, { job: 'performer', flags: OPEN });
+  c.job = 'performer';
+  for (const k of ['on', 'c1', 'c2', 'c3']) c.flags[jqf(JQ_BY_LINE.per, k)] = true;
+  for (const [show, picks] of [[false, [0]], [true, [0]], [true, [1]], [true, [2]]]) {
+    if (show) c.flags.jq_per_show = true;
+    const st = steps(await talkTo(bot, 'jq_per_stage', picks));
+    const ops = st.filter((s) => s[0] === 'stage');
+    assert.ok(ops.length >= 2 && ops[0].length === 6 && ops.at(-1).length === 1, 'かくす … もどす');
+    const on = st.findIndex((s) => s[0] === 'stage');
+    assert.ok(on < st.findIndex((s) => s[0] === 'actor') && st.map((s) => s[0]).lastIndexOf('stage') > st.map((s) => s[0]).lastIndexOf('actor'));
+    // 画面: お客さんの 席は ぜんぶ 客席の 中・座長と 芸を する 人は 見える
+    const f = Object.assign(Object.create(Field.prototype), { stageView: { box: ops[0].slice(1, 5), keep: ops[0][5], by: 's1' } });
+    for (const g of PER_GUESTS) { const n = npcAnywhere(`jq_per_g_${g.id}`).n; assert.ok(f.offStage(n.x + 0.5, n.y + 0.5) && n.id.startsWith(ops[0][5])); }
+    for (const id of ['jq_per_host', 'jq_per_stage']) { const n = npcAnywhere(id).n; assert.ok(!f.offStage(n.x + 0.5, n.y + 0.5), id); }
+    const s = npcAnywhere('jq_per_stage').n;
+    assert.ok(!f.offStage(s.x + 0.5, s.y + 1.5, 's1') && f.offStage(s.x + 0.5, s.y + 1.5, 's2') && f.offStage(s.x + 3, s.y - 2, 's2'), '芸を する 人だけ のこす');
+    f.stageView = null;
+    assert.ok(!f.offStage(s.x, s.y + 4, 's2'));
+  }
 });
 
 // ───────────── 8. 結末の 絵 ─────────────

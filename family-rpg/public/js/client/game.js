@@ -406,6 +406,7 @@ export class Game {
   }
 
   leaveField() {
+    this.waitNote(false);
     this.field.clearLabels();
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
@@ -524,6 +525,8 @@ export class Game {
       case 'scriptEnd':
         await this.waitBattleClosed();
         if (m.runId === undefined || m.runId === this.watchRun) this.watchRun = null;
+        // とちゅうで 切れた 台本: 出したままの 役者・かくしたままの 人を のこさない（第135回 F6）
+        if (m.cut) this.clearScene();
         this.scriptEnded = true;
         if (!this.script.running) this.endScript();
         break;
@@ -667,6 +670,8 @@ export class Game {
     // （エンディングの ふりかえり〈ui/script.js の roll〉が 流れている 間は 止まっていない）
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
     const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
+    // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
+    this.waitNote(since('note', waiting && !shown && !this.battleClosing) > 2000);
     const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     else if (canMove && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
@@ -722,6 +727,7 @@ export class Game {
       f.slide = null;
       f.lookAt = null;
       f.hideMe = false;
+      f.stageView = null;
       f.weatherOverride = null;
     }
     document.getElementById('curtain')?.classList.remove('on', 'flash');
@@ -730,7 +736,23 @@ export class Game {
     toast('立てなおしています…');
   }
 
+  // 台本の 役者を けして、かくした 人を もどす（とちゅうで 切れた 時・つなぎなおして もう その 台本が ない 時）
+  clearScene() {
+    this.field?.actors?.clear();
+    this.field?.scriptHidden?.clear();
+    if (this.field) this.field.stageView = null;
+  }
+
+  // 見て いる 人が リーダーを 待って いる 間の 小さな 知らせ（トーストと 同じ 所・同じ 形。待ち おわったら すぐ 消える。第135回 F6）
+  waitNote(on) {
+    if (on === !!this.waitEl) return;
+    this.waitEl?.remove();
+    this.waitEl = on ? el('div', { class: 'win t wait-note', text: 'リーダーが読み終わるのを\n待っています' }) : null;
+    if (on) document.getElementById('toast')?.append(this.waitEl);
+  }
+
   endScript() {
+    this.waitNote(false);
     this.busy = false;
     if (this.field) this.field.lookAt = null;
     this.sky.scriptEnd();
@@ -738,6 +760,7 @@ export class Game {
     this.field.nightOverride = null;
     this.field.hideGuests = false;
     this.field.hideMe = false;
+    this.field.stageView = null;
     this.field.weatherOverride = null;
   }
 
@@ -795,6 +818,7 @@ export class Game {
     this.busy = false;
     this.scriptEnded = false;
     this.watchRun = null;
+    this.waitNote(false);
   }
 
   onEnter(m) {
@@ -814,6 +838,7 @@ export class Game {
     this.busy = false;
     this.state = 'field';
     this.field.setMap(m.map, m.x, m.y, m.dir);
+    if (!m.inScript) this.clearScene();
     this.hud.show(true);
     this.hud.renderParty();
     this.refreshObjective();
@@ -843,6 +868,8 @@ export class Game {
   async onBattleStart(m) {
     this.battleCount = (this.battleCount || 0) + 1;
     this.menu.close();
+    this.waitNote(false);
+    if (this.field) this.field.stageView = null;
     this.script.skipForBattle();
     this.closeFieldUI();
     if (this.battle) {

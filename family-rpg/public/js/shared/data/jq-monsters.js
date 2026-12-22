@@ -92,7 +92,7 @@ export const MONSTERS_JQ = {
   // 旅芸人の 系統: ハミルの キャラバンの 人形を ぬすんだ あやつり人形（あざやかな 赤い すがた）
   //   しかけ … HPが へると つぎあてで 回復する・ボタンの 目で マヒ。ねむりや 混乱・マヌーサが よく 効き、炎に 弱い
   [JQ_MON.per]: {
-    name: '操り人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
+    name: '操り人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 314, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'bash', art: 'lonely_doll', artScale: 1.5, drops: {},
     lvAdj: { hp: 0.2, spd: 1.1, k: [[80, 1.62], [100, 1.52], [120, 1.37], [130, 1.37], [142, 1.21], [180, 1.13]] },
     people: { hp: [0.08, 0.32, 0.65, 1, 1.12], atk: [0.29, 0.57, 0.81, 1, 1.06], spd: [1, 1, 1, 1, 1] },

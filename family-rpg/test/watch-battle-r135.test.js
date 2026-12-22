@@ -70,7 +70,7 @@ const OPS = {
   fade: ['fade', 'out'], flash: ['flash'], shake: ['shake'], night: ['night', true], clock: ['clock', 5], bgm: ['bgm', null], sfx: ['sfx', 'item'], wait: ['wait', 1500],
   actor: A, move: ['move', 'a', [[5, 1], [5, 9, 2]]], face: ['face', 'a', 'up'], remove: ['remove', 'zz'], chapter: ['chapter', '第1章', '旅立ち'], roll: ['roll', { lines: [['t', 'あ']], end: '完' }],
   timeShift: ['timeShift', 'in', null, 'past'], teleport: ['teleport', 'overworld', 3, 4, 'up', [['s2', 3, 4, 1]]], objective: ['objective', 'つぎへ'], guestHide: ['guestHide', true], hideNpc: ['hideNpc', 'n1'],
-  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], crest: ['crest'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], weather: ['weather', 'snow'],
+  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], crest: ['crest'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
   c10Wide: ['c10Wide', false], look: ['look', 7, 8],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });
@@ -181,6 +181,7 @@ test('見て いる 人が リーダーを 長く 待っても、場面は お�
     assert.equal(g.ended, 0);
     assert.ok(g.busy && g.field.lookAt && g.field.nightOverride === true, 'カメラと 夜の 色は そのまま');
     assert.equal(g.rescued, 0, 'まだ ボタンは 出さない');
+    assert.ok(g.waitEl && /リーダーが読み終わるのを/.test(g.waitEl.textContent), 'なぜ 動けないかの 小さな 知らせ');
     // 動こうと した 時は 4びょうで 助けの ボタン（今までと 同じ）
     g.input.dir = { x: 1, y: 0 };
     run(g, 5000);
@@ -192,7 +193,7 @@ test('見て いる 人が リーダーを 長く 待っても、場面は お�
     assert.ok(g2.rescued > 0 && g2.ended === 0);
     // リーダーの 台本が おわれば、ふつうに おわる
     await g2.onMessage({ t: 'scriptEnd', runId: 'r1' });
-    assert.ok(!g2.busy && g2.field.lookAt === null && !g2.watchRun);
+    assert.ok(!g2.busy && g2.field.lookAt === null && !g2.watchRun && !g2.waitEl, '知らせも 消える');
     // 本当に 止まった 時（おわった 台本の「台本中」だけ のこった・自分の 台本）は 今までどおり 3びょうで なおす
     const err = console.error, warn = console.warn; console.error = console.warn = () => {};
     try {
@@ -221,4 +222,37 @@ test('メニュー「クエスト」: 「ほかに◯つ ▶」を おすと 全
   assert.ok(!questNow([1, 2, 3].map(q)).querySelector('.qn-more'));
   assert.ok(questNow([1, 2].map(q), null, 2, () => {}).querySelector('.big-only'));
   assert.ok(!questNow([q(1)], null, 2, () => {}).querySelector('.qn-more'));
+});
+
+test('とちゅうで 切れた 台本: かくした 仲間・人・出したままの 役者が のこらない（切れた 時・つなぎなおした 時・助けの ボタン・戦いの 始まり）', async () => {
+  const mk = () => Object.assign(Object.create(Game.prototype), { waiters: [], state: 'field', battleClosing: false, watchRun: 'r1', script: { running: false }, sky: { scriptEnd() {} }, field: { stageView: { box: [0, 0, 9, 9], by: 's1' }, actors: new Map([['a', {}]]), scriptHidden: new Set(['n1']) } });
+  const g = mk();
+  await g.onMessage({ t: 'scriptEnd', runId: 'r1', cut: true });
+  assert.deepEqual([g.field.stageView, g.field.actors.size, g.field.scriptHidden.size], [null, 0, 0]);
+  // さいごまで すんだ 台本は、場面が のこした 物に さわらない（今までと 同じ）
+  const g2 = mk();
+  await g2.onMessage({ t: 'scriptEnd', runId: 'r1' });
+  assert.deepEqual([g2.field.stageView, g2.field.actors.size, g2.field.scriptHidden.size], [null, 1, 1]);
+  const src = readFileSync(new URL('../public/js/client/game.js', import.meta.url), 'utf8');
+  assert.match(src, /if \(!m\.inScript\) this\.clearScene\(\);/);
+  assert.match(src, /async onBattleStart\(m\) \{[\s\S]{0,260}stageView = null/);
+  // 見て いる 人が 飛ばした 時も、さいごの ['stage'] で もどる
+  const { p, field } = screen();
+  p.enqueue(msg([['stage', 1, 1, 5, 5, 'jq_'], ['wait', 5000], ['stage']]));
+  await tick(5);
+  assert.ok(field.stageView);
+  p.skipForBattle();
+  await tick(5);
+  assert.equal(field.stageView, null);
+});
+
+test('読み終わった 文の「▼」は、場面が 動いて いる 間は 出さない（おしても 進まない ため）', async () => {
+  const { p } = screen();
+  p.enqueue(msg([['say', null, 'お手玉'], ['wait', 400], ['say', null, '次']], { spectator: false }));
+  await tick(3);
+  p.advance();
+  assert.equal(p.dlgMore.hidden, false);
+  p.advance();
+  assert.equal(p.dlgMore.hidden, true);
+  p.reset();
 });

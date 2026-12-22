@@ -100,6 +100,9 @@ export const go = (id, path, o = {}) => ['move', `jq:${id}`, pathOf(path), o];
 export const fly = (id, path, o = {}) => ['move', `jq:${id}`, pathOf(path), { ...o, nowait: true }];
 export const rm = (...ids) => ids.map((id) => ['remove', `jq:${id}`]);
 export const look = (p) => ['look', p.x, p.y];
+// 芸の 舞台: 客席（p の まわり。左右 w・上 y0〜下 y1）の 関係の ない 人と 仲間を かくす・もどす（第135回 F6）。keep … のこす 人の id の はじめ（お客さん）
+export const stageOn = (p, w, y0, y1, keep) => ['stage', p.x - w, p.y + y0, p.x + w, p.y + y1, keep];
+export const stageOff = ['stage'];
 export const turn = (id, dir) => ['face', `jq:${id}`, dir];
 export const W = (ms) => ['wait', ms];
 // その場で 次の 段を 作る（今の フラグ・その 人の いる 所を 見て 作る・えらぶ たびに 台本が 大きく ならない）

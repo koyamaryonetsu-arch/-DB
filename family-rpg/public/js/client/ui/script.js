@@ -98,7 +98,7 @@ export class ScriptPlayer {
     const g = this.game;
     const [op, ...a] = st;
     switch (op) {
-      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'hideMe': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
+      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
         this.step(st, msg);
         return;
       case 'move':
@@ -244,6 +244,10 @@ export class ScriptPlayer {
       case 'hideMe':
         g.field.hideMe = !!a[0];
         return null;
+      // 芸の 舞台（第135回 F6）: 客席の 中の 関係の ない 人・仲間・見て いる 人を かくす。芸を する 人（by）だけ のこす。['stage'] で もどす
+      case 'stage':
+        g.field.stageView = a.length >= 4 ? { box: a.slice(0, 4), keep: a[4] || null, by: msg.by || null } : null;
+        return null;
       case 'weather':
         g.field.weatherOverride = a[0] === undefined ? null : a[0];
         return null;
@@ -377,6 +381,7 @@ export class ScriptPlayer {
       const close = () => {
         clearTimeout(autoTimer);
         g.input.pop(h);
+        if (this.dlgMore) this.dlgMore.hidden = true; // 読み終わった 文を のこした まま 場面が 動く 間に「▼」を 出さない（おしても 進まない）
         this.advance = null;
         this.sayClose = null;
         resolve();

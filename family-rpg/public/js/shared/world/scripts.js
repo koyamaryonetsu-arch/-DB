@@ -135,7 +135,7 @@ export class ScriptRun {
       if (m.runId === this.id) {
         m.runId = null;
         if (m.busy === 'script') m.busy = null;
-        this.world.send(m, { t: 'scriptEnd', runId: this.id });
+        this.world.send(m, { t: 'scriptEnd', runId: this.id, ...(this.aborted ? { cut: true } : {}) });
         this.world.sendSelf(m);
       }
     }
@@ -168,7 +168,7 @@ export class ScriptRun {
     this.batch = [];
     this.lastSteps = steps;
     for (const m of this.everyone) {
-      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name });
+      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
     }
     if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
     return new Promise((resolve) => { this.waiting = { resolve }; });
@@ -177,7 +177,7 @@ export class ScriptRun {
   // つなぎなおした 人に、いま まっている ところを もういちど おくる
   resend(m) {
     if (!this.waiting || !this.lastSteps) return;
-    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name });
+    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
   }
 
   // パーティーの いま（だいほんの 'call' から つかう。第3章の きずなの間）
@@ -529,6 +529,8 @@ export class ScriptRun {
         case 'roll':
         // カメラを その 場所へ（['look', x, y]）・自分に もどす（['look']）
         case 'look':
+        // 芸の 舞台: 客席の 関係の ない 人・ついて 来る 仲間を かくす（['stage', x0, y0, x1, y1, のこす NPC の id の はじめ]・['stage'] で もどす。client/field.js の stageView）
+        case 'stage':
         // 第6章: 時の砂時計の 砂の うず（client/time-shift.js）
         case 'timeShift':
         // 第117回 T班: 魔物の 卵の 絵（['showEgg', 卵]。卵が かえる 所。world/eggs.js・client/ui/eggs.js）
