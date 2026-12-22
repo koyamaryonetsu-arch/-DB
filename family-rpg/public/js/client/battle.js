@@ -104,6 +104,7 @@ import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } fro
 import { targetTag } from './ui/info.js';
 // 第38回 C: バフ・デバフ・じわじわ回復の しるし（のこりの 行動の 回数）
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
+import { chantWord } from '../shared/battle-state-r134.js';
 // 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
 import { hitPops, hitPopOffset, totalPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
@@ -1813,9 +1814,9 @@ export class BattleScene {
       }
     }
     // 第5章 Step 9 の ノクト（本気）・ソリトゥスは、自分の 前ぶれの バナー（client/battle-final.js）
-    if (fx.type === 'telegraph' && !FINAL_OWN_TELE.has(actor?.species) && !CH6_OWN_TELE.has(actor?.species)) { g.audio.sfx('warn'); this.banner(fx.chant ? '！呪文の前触れ！大きなダメージで止めろ！' : '！大技が来る！防御で身を守れ！', 'danger'); }
+    if (fx.type === 'telegraph' && !FINAL_OWN_TELE.has(actor?.species) && !CH6_OWN_TELE.has(actor?.species)) { g.audio.sfx('warn'); this.banner(fx.chant ? `！${chantWord(fx.chantSpell)}の前触れ！大きなダメージで止めろ！` : '！大技が来る！防御で身を守れ！', 'danger'); }
     // よみがえりの呪文を 止めた
-    if (ev.chantBreak) { g.audio.sfx('crit'); this.banner('呪文を止めた！', 'combo'); }
+    if (ev.chantBreak) { g.audio.sfx('crit'); this.banner(`${chantWord(ev.chantSpell)}を止めた！`, 'combo'); }
     // 第82回 A: ようかい化・おすわり！・ばくりゅうはで 返した（battle-r82a.js）
     r82aPresent(this, ev, hitDelay);
     // 第83回 B班: おにの手を 出した・ふういんに もどった・先生が かばった（battle-r83b.js）

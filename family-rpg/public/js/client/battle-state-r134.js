@@ -1,7 +1,7 @@
 // 第134回 B1: 次の 行動に 効く 状態の 札（shared/battle-state-r134.js の stateR134Pub。docs/plan-r118-trim.md の「R134 メモ」）
 //   仲間の まど（.b-mem .sts）と 敵の 足もと（キャンバス。battle-buffs.js の drawEnemyMarks）に、バフの 札と 同じ 形で 出す
 //   分身3 … 分身の術（かわしやすい。数は のこりの 行動）  分身×4 … 影分身（人数）
-//   反撃 … 反撃の構え  前触れ・呪文 … 敵の 大技・呪文の 前ぶれ  ため2倍 … 力ため（札は battle-ki.js の kiMarks。敵の ぶんも pub した）
+//   反撃 … 反撃の構え  前触れ・呪文 … 敵の 大技・呪文の 前ぶれ（呪文は となえる 呪文だけ）  ため2倍 … 力ため（札は battle-ki.js の kiMarks。敵の ぶんも pub した）
 //   バリア120・剣気3・二重2・先読み（読まれた 敵）
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
 const CSS = `
@@ -29,7 +29,7 @@ export function stateMarks(a) {
   if (a.clones?.n > 0) out.push({ text: `分身×${a.clones.n}`, cls: 'bs' });
   // 反撃の構え（ほかの 構え〈ばくりゅうは・飛竜しょう天は〉は それぞれの 札）
   if (a.stance === 'counter') out.push({ text: '反撃', cls: 'cn' });
-  if (a.side === 'enemy' && a.telegraph) out.push({ text: a.chant !== null && a.chant !== undefined ? '呪文' : '前触れ', cls: 'tg' });
+  if (a.side === 'enemy' && a.telegraph) out.push({ text: a.chantSpell && a.chant !== null && a.chant !== undefined ? '呪文' : '前触れ', cls: 'tg' });
   if (a.barrierN > 0) out.push({ text: `バリア${a.barrierN}`, cls: 'cv' });
   if (a.kenkiN > 0) out.push({ text: `剣気${a.kenkiN}`, cls: 'up' });
   if (a.twinN > 0) out.push({ text: `二重${a.twinN}`, cls: 'up' });

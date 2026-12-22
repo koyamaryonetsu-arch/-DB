@@ -32,9 +32,14 @@ const fmt = (x) => String(Math.round(x * 10) / 10);
 //   第135回 F2: mult が 1 の 技（界王拳・ひじんけっそう・禁断の契約 など。HPを けずる だけで 力は ためない）は 何も 言わない
 export function chargeLine(c, was, ev, mult = Infinity) {
   if (!c || !ev || !(mult > 1)) return;
-  if ((c.charge || 1) > (was || 1)) ev.lines.push(`${c.name}の次の攻撃が${fmt(c.charge)}倍になる！`);
+  // 「攻撃」では なく「一撃の力」… ためは 最初に 当たった 1回の 攻撃力に だけ のる（何回も 当たる 技の 合計は 2倍に ならない）
+  if ((c.charge || 1) > (was || 1)) ev.lines.push(`${c.name}の次の一撃の力が${fmt(c.charge)}倍になる！`);
   else ev.lines.push(`${c.name}の力は、もうたまっている！`);
 }
+
+// 止められる 前触れ（effect.chant）が 呪文か。職業クエストの 投球・シャッフル、闘技場の まい などは「技」
+export const chantIsSpell = (a) => a?.kind === 'spell' || !!a?.spellLike || /呪文/.test(a?.name || '');
+export const chantWord = (spell) => (spell ? '呪文' : '技');
 
 // ためた 力を 使った（1回の 行動で 1人 1回 だけ 言う。攻撃した 人と 反撃した 人が どちらも 使う ことも ある）
 const usedOn = new WeakMap();

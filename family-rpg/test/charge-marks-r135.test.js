@@ -9,6 +9,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { r88mResolve } from '../public/js/shared/battle-r88m.js';
 import { r51bPerform } from '../public/js/shared/battle-r51b.js';
 import { unitMarks, drawEnemyMarks } from '../public/js/client/battle-buffs.js';
+import { battleSkillText } from '../public/js/client/ui/skillinfo.js';
 import { checkText } from '../tools/kanji-check.mjs';
 
 function char(job, name) {
@@ -121,7 +122,7 @@ test('第135回 F2: ためない 技（界王拳 など mult 1）は「もうた
     const me = b.allies[0];
     const ev = { t: 'act', id: me.id, lines: [], upd: [], fx: null };
     b.applyAbility(me, a, { target: a.target === 'self' ? me.id : b.enemies[0].id }, ev, 1);
-    const said = ev.lines.filter((l) => /次の攻撃が[\d.]+倍になる！$/.test(l));
+    const said = ev.lines.filter((l) => /次の一撃の力が[\d.]+倍になる！$/.test(l));
     assert.ok(!ev.lines.some((l) => l.includes('もうたまっている')), `${id}: ${ev.lines.join(' / ')}`);
     if (mult <= 1) {
       none++;
@@ -138,10 +139,15 @@ test('第135回 F2: ためない 技（界王拳 など mult 1）は「もうた
     }
     some++;
     assert.equal(said.length, 1, `${id}: ${ev.lines.join(' / ')}`);
-    assert.equal(said[0], `${me.name}の次の攻撃が${mult}倍になる！`);
+    assert.equal(said[0], `${me.name}の次の一撃の力が${mult}倍になる！`);
     assert.ok(unitMarks(pub(me)).some((m) => m.text === `ため${mult}倍`), `${id} の 札`);
     // 説明・技の 文に 数が あれば 同じ 数
     for (const m of `${a.desc || ''}${a.cast || ''}`.matchAll(/([\d.]+)倍/g)) assert.equal(Number(m[1]), mult, `${id}: ${a.desc}`);
+    // 説明: 1回の 一撃だけに のる ことが わかる（運しだいの 中みの 技〈説明なし〉は もとの 技に 書く）
+    const told = a.desc ? a : ABILITIES.ne_honki;
+    assert.match(told.desc, /次の一撃の力が?を?[\d.]+倍/, `${id}: ${told.desc}`);
+    assert.ok(told.desc.includes('（何回も当たる技や全体の技は、最初の1回だけ）'), `${id}: ${told.desc}`);
+    assert.ok(battleSkillText(id, me.penChar).includes(`次の一撃の力が${mult}倍`) || !a.desc, `${id}: ${battleSkillText(id, me.penChar)}`);
     // もう 1回 … 今までどおり
     const ev3 = { t: 'act', id: me.id, lines: [], upd: [], fx: null };
     b.applyAbility(me, a, { target: me.id }, ev3, 1);
@@ -177,4 +183,50 @@ test('第135回 F2: 札が 多い 時も「前触れ」「ため」「反撃」�
   // 味方の まども ためが 先
   const me = { side: 'ally', alive: true, buffs: ['+atk', '+def'], buffLeft: {}, ki: 2, chargeX: 3 };
   assert.equal(unitMarks(me)[0].text, 'ため3倍');
+});
+
+test('第135回 F2: ためは 最初に 当たった 1回だけに のる（文と 説明の とおり。強さは かえて いない）', () => {
+  for (const id of ['hf_hyakka', 'kiku_all']) {
+    const hitsOf = (charge) => {
+      const b = setup();
+      const me = b.allies[0];
+      Object.assign(b.rng, { chance: (p) => p > 0.5, float: (lo, hi) => (lo + hi) / 2 });
+      me.charge = charge;
+      const e2 = b.enemies[0];
+      const ev = { t: 'act', id: me.id, lines: [], upd: [], fx: null };
+      const a = id === 'kiku_all' ? { effect: { type: 'phys', mult: 1 }, target: 'enemies', name: 'x', kind: 'skill' } : ABILITIES[id];
+      if (id === 'kiku_all') { b.combatants.push(Object.assign(Object.create(Object.getPrototypeOf(e2)), structuredClone({ ...e2, char: null, penChar: null }), { id: 'e99' })); }
+      b.applyAbility(me, a, { target: e2.id }, ev, 1);
+      return ev.results.filter((r) => r.dmg > 0).map((r) => r.dmg);
+    };
+    const n = hitsOf(1), c = hitsOf(3);
+    assert.ok(n.length >= 2 && n.length === c.length, `${id}: ${n} / ${c}`);
+    assert.ok(c[0] > n[0] * 2.5, `${id}: 1回目に のる ${n} / ${c}`);
+    assert.deepEqual(c.slice(1), n.slice(1), `${id}: 2回目からは のらない`);
+  }
+});
+
+test('第135回 F2: 止められる 前触れ … 呪文では ない 技（投球・シャッフル・まい・声）は「技」・札は「前触れ」。となえる 呪文は「呪文」', () => {
+  const seen = { spell: [], skill: [] };
+  for (const [id, a] of Object.entries(ABILITIES)) {
+    if (a.effect?.type !== 'telegraph' || !a.effect.chant) continue;
+    const b = setup();
+    const e = b.enemies[0];
+    const ev = { t: 'act', id: e.id, lines: [], upd: [], fx: null };
+    b.applyAbility(e, a, { target: e.id }, ev, 1);
+    const spell = id === 'm_anku_chant';
+    seen[spell ? 'spell' : 'skill'].push(id);
+    assert.ok(ev.lines.includes(`（${e.name}に大きなダメージを与えれば、${spell ? '呪文' : '技'}を止められそうだ…！）`), `${id}: ${ev.lines.join(' / ')}`);
+    assert.equal(ev.fx.chantSpell, spell);
+    assert.equal(unitMarks(pub(e))[0].text, spell ? '呪文' : '前触れ', id);
+    // 止めた 時の 文
+    const ev2 = { t: 'act', id: 'x', lines: [], upd: [], fx: null };
+    b.damage(b.allies[0], e, e.chant.need, ev2, { element: 'phys' });
+    assert.ok(ev2.lines.includes(spell ? `${e.name}の呪文がとぎれた！` : `${e.name}の技が止まった！`), `${id}: ${ev2.lines.join(' / ')}`);
+    assert.equal(ev2.chantSpell, spell);
+    assert.equal(unitMarks(pub(e)).length, 0);
+    for (const l of [...ev.lines, ...ev2.lines]) assert.deepEqual(checkText(l), [], l);
+  }
+  assert.equal(seen.spell.length, 1);
+  assert.ok(seen.skill.includes('mjq_ball_windup') && seen.skill.includes('mjq_jest_shuffle_charge') && seen.skill.length >= 6);
 });
