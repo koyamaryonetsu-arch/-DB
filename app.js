@@ -74,7 +74,7 @@
     'schedule_adjusting', 'payment_confirmed', 'survey_time', 'work_start_time', 'work_end_time',
     'customer_memo', 'last_update_source', 'created_at', 'updated_at', 'title',   // title=案件名（客先にも見せる）
     'survey_adjusting',   // 調査日調整中（客先にも「調整中」と出す）
-    'hold_flag', 'case_no',   // 保留の印（社内メモから DB が決める）・通し番号（2026-12-09）
+    'hold_flag', 'kw_status', 'case_no',   // 保留の印（社内メモから DB が決める）・通し番号（2026-12-09）
     'date_history',   // 前の回の調査日・見積り・作業日（再調査・再提出・再作業。2026-12-11）
     'order_date', 'estimate_rough',   // 受注日・概算（2026-12-14）
     'origin', 'sender_kind', 'initial_report_at', 'due_exempt',   // 行の色（黄＝初動報告前・赤＝見積り遅れ。期日免除なら赤にしない）を客先の画面でも同じにする。免除の理由は渡さない
@@ -635,6 +635,9 @@
     }
     c.fieldSources = (r.field_sources && typeof r.field_sources === 'object') ? r.field_sources : {};   // 欄ごとの最後の入れ手（菱熱の画面の印）
     MAIL_BASE.set(String(c.id), { content: c.content || '', workStartDate: c.workStartDate || '' });   // 通知メールを聞く時の「前に保存した値」
+    if (Object.prototype.hasOwnProperty.call(r, 'kw_status')) kwSupported = true;
+    c.kwStatus = r.kw_status || '';   // 内容の言葉で決まったステータス（観察・仕様検討中。DB が決める）
+    KW_BASE.set(String(c.id), kwSnap(c));
     return c;
   }
 
@@ -723,6 +726,7 @@
       return meetingScrub((data || []).map(rowToCase));
     },
     async upsertCase(c, sourceOverride) {
+      applyKwStatus(c);
       if (this.mode === 'local') { saveCases(); return; }
       // 客先（TOHO などのアカウント・打合せモード）は「自社のメモ」だけ直せる（TOHO の要望 2026-11-16）
       if (!isPrivileged(currentUser)) return this.saveCustomerMemo(c);
@@ -794,6 +798,7 @@
       if (error) throw error;
     },
     async upsertCases(arr) {
+      (arr || []).forEach(applyKwStatus);
       if (this.mode === 'local') { saveCases(); return; }
       if (!arr.length) return;
       if (!isPrivileged(currentUser)) { for (const c of arr) await this.saveCustomerMemo(c); return; }
@@ -1891,13 +1896,50 @@
   }
   // 後方互換のため旧名は残す（誰かが直接呼んでもOK）
   const memoHasHold = hasHoldKeyword;
-  function deriveStatus(c) {
+  // ===== 内容に書いた言葉で決まるステータス（2026-12-22 小山さん） =====
+  //  様子見・観察中・経過観察・要観察 → 観察 ／ 仕様検討中 → 仕様検討中。言葉が新しく書かれた時に付く（前からある見積り・作業日より先に見る）
+  //  そのあと、言葉の無い話が内容に足された・見積り・作業日などが新しく入った → はずれて、日付などから自動で決まる
+  //  本当に決めるのは DB（SETUP_KW_STATUS.sql の cases_kw_status）。ここは保存した時にすぐ画面に出すため（同じ決まりにする）
+  let kwSupported = false;
+  const KW_BASE = new Map();   // 案件 id → 前に保存した値
+  const KW_FIELDS = ['surveyDate', 'quoteDate', 'estimateAmount', 'orderDate', 'workStartDate', 'workEndDate', 'invoiceDate'];
+  function kwOf(text) {
+    const m = String(text || '').match(/(?:様子見|観察中|経過観察|要観察|仕様検討中)(?!止|中?(?:は|が|を|も)?(?:終了|完了|終わ|不要|解除|中止|なし|無し|しない|せず))/g);
+    return m ? (m[m.length - 1].startsWith('仕様') ? '仕様検討中' : '観察') : '';
+  }
+  function kwSnap(c) {
+    const o = { content: c.content || '', hold: hasHoldKeyword(c.memo), kwStatus: c.kwStatus || '', statusOverride: c.statusOverride || '', surveyAdjusting: !!c.surveyAdjusting, scheduleAdjusting: !!c.scheduleAdjusting };
+    KW_FIELDS.forEach((f) => { o[f] = c[f] == null ? '' : String(c[f]); });
+    return o;
+  }
+  function applyKwStatus(c) {
+    const id = String(c.id), b = KW_BASE.get(id);
+    if (!b) { c.kwStatus = kwOf(c.content); KW_BASE.set(id, kwSnap(c)); return; }
+    const tidy = (x) => String(x || '').replace(/\r/g, '').trim(), o = tidy(b.content), n = tidy(c.content), a = kwSnap(c);
+    let added = '', appended = false;
+    if (o !== n) {
+      appended = !!o && n.startsWith(o);
+      const ol = o.split('\n');
+      added = appended ? n.slice(o.length) : n.split('\n').filter((l) => l.trim() && ol.indexOf(l) === -1).join('\n');
+    }
+    const k = kwOf(added), news = appended && !!added.trim();
+    const moved = KW_FIELDS.some((f) => a[f] && a[f] !== b[f]) || (a.surveyAdjusting && !b.surveyAdjusting) || (a.scheduleAdjusting && !b.scheduleAdjusting) || (a.hold && !b.hold);
+    if (k) c.kwStatus = k;
+    else if (moved || news || (o !== n && !kwOf(n))) c.kwStatus = '';
+    // 手で選んだステータスも自動に戻す（同じ保存で選び直した時・取り下げ・失注は、そのまま）
+    if (kwSupported && c.statusOverride && ['取り下げ', '失注'].indexOf(c.statusOverride) === -1 && c.statusOverride === b.statusOverride &&
+        (k || (a.estimateAmount && a.estimateAmount !== b.estimateAmount) || (news && ['観察', '仕様検討中'].indexOf(c.statusOverride) !== -1))) c.statusOverride = '';
+    KW_BASE.set(id, kwSnap(c));
+  }
+  function deriveStatus(c, day) {
     // メモまたは内容に「保留」と記入されていたら最優先で 保留
     // 客先の画面には社内メモが無いので、DB が社内メモから決めた印（hold_flag）も見る（2026-12-09 菱熱は保留・客先は受付、とずれていた）
-    const today = todayStr();
+    const today = day || todayStr();
     const e = effDates(c);
     // 完了: 請求書を発行した（請求書発行日が入った）時だけ。0円の案件も同じ。入金は「完了」の下に出す（2026-12-18 小山さん）
     if (e.invoiceDate) return '完了';
+    // 内容に新しく書いた言葉（観察・仕様検討中）。そのあと見積り・作業日・内容が新しくなったら、はずれる（2026-12-22）
+    if (kwSupported && c.kwStatus) return c.kwStatus;
     // 対応済み: 作業完了日を過ぎたら（その日までは作業中・作業日確定。2026-12-14）
     if (e.workEndDate && today > e.workEndDate) return '対応済み';
     if (e.workStartDate && e.workStartDate <= today) return '作業中';
@@ -1911,7 +1953,7 @@
     // 見積り提出済: 見積り提出日か見積り金額のどちらかが入ったら（足りない方はステータスの下に出す。2026-12-14 小山さん）
     if ((e.quoteDate && e.quoteDate <= today) || hasEstimateAmount(c)) return '見積り提出済';
     // 仕様検討中（見積りを出す前）: 内容に「仕様検討中」と書いてある時（2026-12-09）。見積りの期日は数えない
-    if (/仕様検討中/.test(String(c.content || ''))) return '仕様検討中';
+    if (!kwSupported && /仕様検討中/.test(String(c.content || ''))) return '仕様検討中';
     if (c.surveyDate && c.surveyDate <= today)       return '見積り中';
     // 調査日確定: 調査日が先の日付で決まっている（当日から見積り中。2026-12-16 小山さん）
     if (c.surveyDate && c.surveyDate > today)        return '調査日確定';
@@ -2744,7 +2786,7 @@
     '受付': '案件を登録したところ（まだ調査日などが入っていない）',
     '調査日調整中': '調査日の欄に「調整中」を入れた時（初動報告で C工事 を選んだ時も）',
     '調査日確定': '調査日が先の日付で決まった時（調査日の当日から「見積り中」）',
-    '仕様検討中': '見積りを出す前で、内容に「仕様検討中」と書いてある時（遅れの色は付けない）',
+    '仕様検討中': '内容に「仕様検討中」と新しく書かれた時（遅れの色は付けない）。そのあと、ほかの話が足されるか、見積り・作業日などが入ったら、それに合わせて変わる',
     '見積り中': '調査日が来た（今日か過去）。見積り提出日も金額もまだ',
     '見積り提出済': '見積り提出日か見積り金額のどちらかが入った時（足りない方は下に「金額なし」「提出日なし」と出る）',
     '受注': '受注日が入った時（メールで注文・依頼が来た時や「受注きた？」で選んだ時も）。ここから作業日を決める期日（平日6日）を数える',
@@ -2754,7 +2796,7 @@
     '他社対応': '手で選ぶ（初動報告で「他社案件」を選んだ時も）',
     '作業中': '作業開始日が来た（今日か過去）。作業完了日はまだ過ぎていない',
     '対応済み': '作業完了日を過ぎた時（請求書をまだ発行していない）',
-    '観察': '手で選ぶ（経過観察）。遅れの色は付けない',
+    '観察': '内容に「様子見」「観察中」「経過観察」「要観察」と新しく書かれた時（手で選ぶことも。遅れの色は付けない）。そのあと、ほかの話が足されるか、見積り・作業日などが入ったら、それに合わせて変わる',
     '完了': '請求書を発行した時（請求書発行日が入った時。0円の案件も同じ）。入金済み・入金まだは下に出る',
     '保留': '社内用メモか内容に「保留」と書いてある時（作業・請求・入金まで進んだら、そちらが出る）。手で選ぶことも',
     '取り下げ': '手で選ぶ（初動報告の「案件ではない」も）。日付が入っても自動に戻らない',
@@ -4270,12 +4312,73 @@
     }
     return '';
   }
+  // ===== ステータスにマウスを1秒当てると「次に何が入ると、何になるか」（2026-12-22 小山さん。菱熱の画面だけ） =====
+  //  その案件に、ためしに日付などを入れて deriveStatus で決める（決まりを変えても、ここは直さなくてよい）
+  function nextStatusLines(c) {
+    const today = todayStr(), day = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const cur = statusOf(c), manual = isStatusManual(c), fixed = manual && ['取り下げ', '失注'].indexOf(cur) !== -1, label = (s) => statusDisplayLabel(s);
+    const kw = !manual && kwSupported && !!c.kwStatus && cur === c.kwStatus;
+    const out = { now: label(cur), why: '', next: [], words: [], foot: 'クリックすると、手で選べます' };
+    if (fixed) { out.why = '手で選んだステータスです。日付などが入っても変わりません'; out.foot = '変える時は、クリックして「自動」か、ほかのステータスを選びます'; return out; }
+    if (manual) out.why = '手で選んだステータスです。下のどれかが新しく入ると、自動に戻ります';
+    else if (kw) out.why = '内容に書いた言葉で決まっています。下のどれかが新しく入ると変わります';
+    const seen = new Set();
+    const add = (list, what, patch, on) => { const st = deriveStatus(Object.assign({}, c, { statusOverride: '', kwStatus: '' }, patch), on); if (st === cur || seen.has(what)) return; seen.add(what); list.push({ what, to: label(st) }); };
+    const md = (d) => fmtDateShort(d), f = day(today, 7), p = day(today, -1);
+    if (kwSupported && (kw || cur === '観察' || cur === '仕様検討中')) add(out.next, '内容に、ほかの話が足される', {});
+    // 日が来ると変わるもの（言葉・手で選んだ時は、日が来ただけでは変わらない）
+    if (!manual && !kw) {
+      if (c.surveyDate > today) add(out.next, `${md(c.surveyDate)}（調査日）になる`, {}, c.surveyDate);
+      if (c.workStartDate > today) add(out.next, `${md(c.workStartDate)}（作業開始日）になる`, {}, c.workStartDate);
+      if (c.workEndDate >= today) add(out.next, `${md(c.workEndDate)}（作業完了日）を過ぎる`, {}, day(c.workEndDate, 1));
+    }
+    if (!c.surveyDate) add(out.next, '調査日（先の日付）', { surveyDate: f, surveyAdjusting: false });
+    if (!c.quoteDate && !hasEstimateAmount(c)) add(out.next, '見積り提出日か見積り金額', { quoteDate: today });
+    else if (manual || kw) add(out.next, '見積り提出日・金額の変更', { quoteDate: today });
+    if ((manual || kw) && (c.workStartDate || c.workEndDate)) add(out.next, '作業日の変更', {});
+    if (!c.orderDate) add(out.next, '受注日', { orderDate: today });
+    if (!c.workStartDate) { add(out.next, '作業開始日に「調整中」', { scheduleAdjusting: true }); add(out.next, '作業開始日（先の日付）', { workStartDate: f, scheduleAdjusting: false }); }
+    if (!c.workEndDate) add(out.next, '作業完了日（過ぎた日付）', { workEndDate: p, workStartDate: c.workStartDate || p, scheduleAdjusting: false });
+    if (!c.invoiceDate) add(out.next, '請求書の発行', { invoiceDate: today });
+    if (kwSupported) { add(out.words, '内容に「様子見・観察中・経過観察・要観察」', { kwStatus: '観察' }); add(out.words, '内容に「仕様検討中」', { kwStatus: '仕様検討中' }); }
+    add(out.words, '内容か社内メモに「保留」', { memo: '保留' });
+    return out;
+  }
+  function nextStatusHtml(c) {
+    const x = nextStatusLines(c), li = (l) => l.map((r) => `<li><span>${escapeHtml(r.what)}</span><b>→ ${escapeHtml(r.to)}</b></li>`).join('');
+    return `<div class="sn-now">今: <b>${escapeHtml(x.now)}</b></div>${x.why ? `<div class="sn-why">${escapeHtml(x.why)}</div>` : ''}${x.next.length ? `<div class="sn-h">次に入ると</div><ul>${li(x.next)}</ul>` : ''}${x.words.length ? `<div class="sn-h">言葉を書くと</div><ul>${li(x.words)}</ul>` : ''}<div class="sn-foot">${escapeHtml(x.foot)}</div>`;
+  }
+  (function statusNextTip() {
+    const SEL = '#casesBody .status-pick, #modalSub .status-badge';
+    let timer = 0, el = null, on = null;
+    const caseOf = (t) => { const id = t.closest('#modalSub') ? $('caseId').value : t.dataset.id; return cases.find((x) => String(x.id) === String(id)); };
+    const hide = () => { clearTimeout(timer); timer = 0; on = null; if (el) { el.remove(); el = null; } };
+    const show = (t) => {
+      const c = t.isConnected && isPrivileged(currentUser) && !t.querySelector('select') ? caseOf(t) : null; if (!c) return;
+      if (el) el.remove();
+      el = document.createElement('div'); el.className = 'status-next'; el.setAttribute('role', 'tooltip'); el.innerHTML = nextStatusHtml(c); document.body.appendChild(el);
+      const r = t.getBoundingClientRect(), h = el.offsetHeight, w = el.offsetWidth;
+      el.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+      el.style.top = Math.max(8, r.bottom + 6 + h > window.innerHeight ? r.top - h - 6 : r.bottom + 6) + 'px';
+    };
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType === 'touch') return;
+      const t = e.target.closest && e.target.closest(SEL);
+      if (t === on) return;
+      hide(); if (!t) return;
+      on = t; timer = setTimeout(() => show(t), 1000);
+    });
+    ['pointerdown', 'keydown'].forEach((k) => document.addEventListener(k, hide, true));
+    window.addEventListener('scroll', hide, true);
+    // スマホ: マウスが無いので、編集画面の上のステータスをタップすると出る（ほかを触ると消える）
+    document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('#modalSub .status-badge'); if (t && window.matchMedia('(hover: none)').matches) show(t); });
+  })();
   function buildStatusCell(c) {
     const statusCode = statusOf(c);
     const manualStatus = isStatusManual(c) && isPrivileged(currentUser);   // 白い字（手で選んだ印）は菱熱の画面だけ（2026-12-09）
     const statusHtml = `<span class="status-badge status-${escapeHtml(statusCode)}${manualStatus ? ' manual' : ''}">${escapeHtml(statusLabelOf(c, statusCode))}</span>` + lateDaysHtml(c) + quoteNoteHtml(c, statusCode);
     return (isPrivileged(currentUser) || meetingActive(currentUser))
-      ? `<td class="col-status status-cell" data-colkey="status" data-case-id="${escapeHtml(c.id)}" data-label="ステータス"><span class="status-pick" data-action="status-edit" data-id="${escapeHtml(c.id)}" title="クリックでステータスを変更（先頭の「自動」で自動判定に戻ります）">${statusHtml}</span></td>`
+      ? `<td class="col-status status-cell" data-colkey="status" data-case-id="${escapeHtml(c.id)}" data-label="ステータス"><span class="status-pick" data-action="status-edit" data-id="${escapeHtml(c.id)}">${statusHtml}</span></td>`
       : `<td class="col-status status-cell" data-colkey="status" data-label="ステータス">${statusHtml}</td>`;
   }
   // ===== 列幅のドラッグ調整（どの画面でも） =====

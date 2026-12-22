@@ -3208,3 +3208,13 @@ body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !import
 .mst-hq .hq-name { width: 9em; font-weight: 700; }
 .q-note.q-paid { background: #dcfce7; color: #166534; }
 .q-note.q-unpaid { background: #fef3c7; color: #92400e; }
+
+/* ステータスにマウスを当てた時の「次に何が入ると、何になるか」（2026-12-22） */
+.status-next { position: fixed; z-index: 9500; width: max-content; max-width: min(380px, calc(100vw - 16px)); padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px solid #cbd5e1; box-shadow: 0 8px 24px rgba(15,23,42,.18); font-size: 12.5px; line-height: 1.5; color: #0f172a; pointer-events: none; }
+.status-next .sn-now { font-size: 13px; }
+.status-next .sn-why, .status-next .sn-foot { color: #64748b; font-size: 11.5px; }
+.status-next .sn-h { margin-top: 6px; font-weight: 700; color: #334155; }
+.status-next ul { margin: 2px 0 0; padding: 0; list-style: none; }
+.status-next li { display: flex; justify-content: space-between; gap: 14px; padding: 2px 0; border-bottom: 1px solid #f1f5f9; }
+.status-next li b { white-space: nowrap; color: #1d4ed8; }
+.status-next .sn-foot { margin-top: 6px; }
