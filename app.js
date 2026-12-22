@@ -1924,13 +1924,28 @@
     const m = String(text || '').match(/(?:様子見|観察中|経過観察|要観察|仕様検討中)(?!止|中?(?:は|が|を|も)?(?:終了|完了|終わ|不要|解除|中止|なし|無し|しない|せず))/g);
     return m ? (m[m.length - 1].startsWith('仕様') ? '仕様検討中' : '観察') : '';
   }
+  // 内容・社内メモの言葉で「受注」（2026-12-23 小山さん）: 新しく書かれたら、受注日（空の時だけ）に今日を入れる
+  //  本当に決めるのは DB（SETUP_ORDER_WORDS.sql の cases_order_word）。「受注後4週間」「受注生産」「未受注」「ご発注いただいた場合」などは数えない
+  const ORDER_WORD = /(?:注文書?[をの]?受領(?!次第|後|前|待ち|予定|した?ら|した場合|した際|して(?:いない|いません|おりません)|でき|なし|日)|(?:注文|発注)書?[をも]?(?:頂|いただ)(?:いた(?!ら|場合|際|後|とき|時|上)|きました(?!ら|場合|際|後)|いており(?!ません)|いてい(?!ない|ません)|き[、,]?(?:誠に|まことに)?ありがとう)|(?<![未非])受注(?:しました(?!ら|場合|際)|した(?!ら|場合|際|後|とき|時|い|く|上)|いたしました(?!ら)|致しました(?!ら)|済|となりました|になりました|決定(?!後|次第|前)|確定(?!後|次第|前)|(?=[。、．，!！）)」】\s]|$)))/;
+  function addedText(o0, n0) {
+    const t = (x) => ownText(x).replace(/\r/g, '').trim(), o = t(o0), n = t(n0); if (o === n) return '';
+    if (o && n.startsWith(o)) return n.slice(o.length);
+    const ol = o.split('\n'); return n.split('\n').filter((l) => l.trim() && ol.indexOf(l) === -1).join('\n');
+  }
+  function applyOrderWord(c, b) {
+    if (!kwSupported || !orderSupported || c.orderDate || (b && b.orderDate)) return;
+    if (!ORDER_WORD.test(addedText(b ? b.content : '', c.content)) && !ORDER_WORD.test(addedText(b ? b.memo : '', c.memo))) return;
+    c.orderDate = todayStr();
+    if (b && c.statusOverride && ['取り下げ', '失注'].indexOf(c.statusOverride) === -1 && c.statusOverride === b.statusOverride) c.statusOverride = '';
+  }
   function kwSnap(c) {
-    const o = { content: c.content || '', hold: hasHoldKeyword(c.memo), kwStatus: c.kwStatus || '', statusOverride: c.statusOverride || '', surveyAdjusting: !!c.surveyAdjusting, scheduleAdjusting: !!c.scheduleAdjusting };
+    const o = { content: c.content || '', memo: c.memo || '', hold: hasHoldKeyword(c.memo), kwStatus: c.kwStatus || '', statusOverride: c.statusOverride || '', surveyAdjusting: !!c.surveyAdjusting, scheduleAdjusting: !!c.scheduleAdjusting };
     KW_FIELDS.forEach((f) => { o[f] = c[f] == null ? '' : String(c[f]); });
     return o;
   }
   function applyKwStatus(c) {
     const id = String(c.id), b = KW_BASE.get(id);
+    applyOrderWord(c, b);
     if (!b) { c.kwStatus = kwOf(ownText(c.content)); KW_BASE.set(id, kwSnap(c)); return; }
     const tidy = (x) => ownText(x).replace(/\r/g, '').trim(), o = tidy(b.content), n = tidy(c.content), a = kwSnap(c);
     let added = '', appended = false;
@@ -2806,7 +2821,7 @@
     '仕様検討中': '内容に「仕様検討中」と新しく書かれた時（遅れの色は付けない）。そのあと、ほかの話が足されるか、見積り・作業日などが入ったら、それに合わせて変わる',
     '見積り中': '調査日が来た（今日か過去）。見積り提出日も金額もまだ',
     '見積り提出済': '見積り提出日か見積り金額のどちらかが入った時（足りない方は下に「金額なし」「提出日なし」と出る）',
-    '受注': '受注日が入った時（メールで注文・依頼が来た時や「受注きた？」で選んだ時も）。ここから作業日を決める期日（平日6日）を数える',
+    '受注': '受注日が入った時（メールで注文・依頼が来た時や「受注きた？」で選んだ時、内容か社内メモに「受注」「注文いただいた」などと新しく書かれた時も）。ここから作業日を決める期日（平日6日）を数える',
     '日程調整中': '作業開始日の欄に「調整中」を入れた時',
     '作業日確定': '作業開始日（か作業完了日）が先の日付で入った時',
     '客先対応中': '手で選ぶ（初動報告で A・B 工事を選んだ時も）。客先の答え待ち',
@@ -4358,6 +4373,7 @@
     if (!c.workEndDate) add(out.next, '作業完了日（過ぎた日付）', { workEndDate: p, workStartDate: c.workStartDate || p, scheduleAdjusting: false });
     if (!c.invoiceDate) add(out.next, '請求書の発行', { invoiceDate: today });
     if (kwSupported) { add(out.words, '内容に「様子見・観察中・経過観察・要観察」', { kwStatus: '観察' }); add(out.words, '内容に「仕様検討中」', { kwStatus: '仕様検討中' }); }
+    if (kwSupported && !c.orderDate) add(out.words, '内容か社内メモに「受注」「注文いただいた」など', { orderDate: today });
     add(out.words, '内容か社内メモに「保留」', { memo: '保留' });
     return out;
   }
