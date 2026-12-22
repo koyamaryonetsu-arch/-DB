@@ -131,7 +131,21 @@ export function createFront(backend, { tls } = {}) {
   return { server, log };
 }
 
-const listen = (srv) => new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok(srv.address().port)));
+// 使う ポート: MEASURE_PORTS=3240-3249 の ように きめられる（なければ 空いて いる もの）
+const PORTS = (() => { const m = /^(\d+)-(\d+)$/.exec(process.env.MEASURE_PORTS || ''); return m ? Array.from({ length: m[2] - m[1] + 1 }, (_, i) => Number(m[1]) + i) : null; })();
+let portAt = 0;
+async function listen(srv) {
+  for (let i = 0; i < (PORTS?.length || 1); i++) {
+    const port = PORTS ? PORTS[portAt++ % PORTS.length] : 0;
+    const got = await new Promise((ok, ng) => {
+      const bad = (e) => (e.code === 'EADDRINUSE' && PORTS ? ok(0) : ng(e));
+      srv.once('error', bad);
+      srv.listen(port, '127.0.0.1', () => { srv.off('error', bad); ok(srv.address().port); });
+    });
+    if (got) return got;
+  }
+  throw new Error('空いて いる ポートが ありません（MEASURE_PORTS）');
+}
 async function freePort() {
   const s = net.createServer();
   const p = await listen(s);
@@ -165,7 +179,7 @@ export const CHANGED = [
   'public/js/shared/data/monsters.js', 'public/js/shared/world/world.js',
 ];
 function changeFiles(app, tag) {
-  for (const f of CHANGED) fs.appendFileSync(path.join(app, f), `\n// measure ${tag}\n`);
+  for (const f of CHANGED) fs.appendFileSync(path.join(app, f), `\nglobalThis.__kzMeasure = '${tag}';\n`); // コメントは 送る 時に 取れる（server/slim.js）ので コードで
 }
 
 // ───── 1回 はかる ─────
