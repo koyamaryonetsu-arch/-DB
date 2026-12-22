@@ -15,6 +15,7 @@ do $$
 begin
   if to_regclass('public.theaters_backup_20261112') is null then
     execute 'create table public.theaters_backup_20261112 as select * from public.theaters';
+    execute 'alter table public.theaters_backup_20261112 enable row level security';   -- 鍵（だれも読めない。2026-12-23）
   end if;
 end $$;
 

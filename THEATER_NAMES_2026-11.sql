@@ -17,9 +17,11 @@ do $$
 begin
   if to_regclass('public.theaters_backup_20261113') is null then
     execute 'create table public.theaters_backup_20261113 as select * from public.theaters';
+    execute 'alter table public.theaters_backup_20261113 enable row level security';   -- 鍵（だれも読めない。2026-12-23）
   end if;
   if to_regclass('public.theater_name_changes_20261113') is null then
     execute 'create table public.theater_name_changes_20261113 (tbl text, row_id text, old_name text, new_name text, at timestamptz default now())';
+    execute 'alter table public.theater_name_changes_20261113 enable row level security';   -- 鍵（だれも読めない。2026-12-23）
   end if;
 end $$;
 alter table public.theaters add column if not exists short_name text not null default '';
