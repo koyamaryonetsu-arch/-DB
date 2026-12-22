@@ -130,7 +130,10 @@ test('C: padScroll … 「もどる」だけの 画面で 上下（と 左右）
 test('C: 強さ（詳しい 画面）・全員の 強さは padScroll を 使う', () => {
   const s = src('js/client/ui/menu.js');
   const st = s.slice(s.indexOf('  statusView(who'), s.indexOf('  allStatusView('));
-  assert.match(st, /padScroll\(this\.sub, \{ ys: /);
+  // 第135回 F4班: 読む だけの 画面は readOnly に まとめた
+  assert.match(st, /active \? this\.readOnly\(box\) : box/);
+  const ro = s.slice(s.indexOf('  readOnly(box)'), s.indexOf('  statusView(who'));
+  assert.match(ro, /padScroll\(this\.sub, \{ ys: /);
   const all = s.slice(s.indexOf('  allStatusView('), s.indexOf('  partyView(active)'));
   assert.match(all, /padScroll\(this\.sub, \{ ys: .*xs: wrap \}\)/);
   assert.match(all, /class: 'allstat-wrap'/);

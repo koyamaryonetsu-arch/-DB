@@ -198,7 +198,7 @@ test('どの 窓が「一覧（2回）」か「選ぶ（1回）」か（窓の �
   assert.ok(cb.includes('new ListMenu') && !/list: true/.test(cb));
   // お店（せつめいの ある 品物の 一覧）は 2回、買う・売る などは 1回。お金の 数・作品の 力の 入れかえ・闘技場の コマンドは 1回
   const ct = src('js/client/ui/counter.js');
-  assert.match(ct, /pick\(items, \{ box = 'list', onMove, back = 'もどる', start = null, list = !!onMove && box === 'list' \} = \{\}\)/);
+  assert.match(ct, /pick\(items, \{ box = 'list', onMove, back = 'もどる', start = null, list = !!onMove && box === 'list', onPage = null \} = \{\}\)/);
   assert.match(src('js/client/ui/bank.js'), /back: 'もどる', list: false, onMove/);
   // 第117回 G1班: 錬金がまの 画面は なくした。鍛冶屋の 効果の わくを えらぶ 所は 1回
   assert.match(src('js/client/ui/forge.js'), /list: false, onMove: \(x\) => ct\.info\(slotsBox/);
