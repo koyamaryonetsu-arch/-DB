@@ -405,7 +405,7 @@ test('第48回: 戦いの 中み（shared/）は 変わらない', () => {
   }
   // 行動の 時間（lock）の けいさんは そのまま
   const sh = src('../public/js/shared/battle.js');
-  assert.match(sh, /this\.axMark\(c, ev\);\n\s+this\.lock = this\.pace\(450, 380, ev\.lines\.length, 900\) \+ \(ev\.extraLock \|\| 0\) \/ this\.speed;/);
+  assert.match(sh, /this\.axMark\(c, ev\);\n\s+const full = this\.pace\(450, 380, ev\.lines\.length, 900\) \+ \(ev\.extraLock \|\| 0\) \/ this\.speed;/);
   // おためしの 技は どの 技にも つないで いない
   const data = readdirSync(new URL('../public/js/shared/data/', import.meta.url)).map((n) => readFileSync(new URL(`../public/js/shared/data/${n}`, import.meta.url), 'utf8')).join('\n');
   assert.ok(!data.includes('ax_demo_'), 'ax_demo_ は データに ない');
