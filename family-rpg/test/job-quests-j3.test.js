@@ -287,12 +287,12 @@ test('ボスの しかけ: シャッフルで 兵が よみがえる・ポーズ
   assert.ok(ABILITIES.mjq_game_pause.effect.sub > 0);
 });
 
-test('ボスの 強さ（sim）: 4体 いろいろな Lv の 4人・完全オートで 5〜9わり（めやす 6〜8わり）', () => {
+test('ボスの 強さ（sim）: 4体 いろいろな Lv の 4人・完全オートで 勝てるが 楽勝では ない（めやす ★の 装備で 7〜9わり。第135回）', () => {
   const lvs = { jester: [58, 140], gamer: [100, 180], okan: [130, 160], kishou: [141, 180] };
   for (const [line, list] of Object.entries(lvs)) {
     for (const lv of list) {
-      const r = jqBatch(line, 'p4', 12, lv);
-      assert.ok(r.win >= 0.4 && r.win <= 0.95, `${line} Lv${lv}: 4人の 勝率 ${r.win}`);
+      const r = jqBatch(line, 'p4', 16, lv, 'star');
+      assert.ok(r.win >= 0.5 && r.hp <= 0.85, `${line} Lv${lv}: 4人の 勝率 ${r.win}`);
     }
   }
 });

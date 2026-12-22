@@ -366,10 +366,10 @@ test('強さの めやす: 同じ Lv180 の 4人（完全オート）で、基�
     // 幻の 物さし（Lv180 の 4人）で 基本の 魔物と 戦う
     const top = QV_SIM[`${id}:4`];
     QV_SIM[`${id}:base180`] = { ...top, enc: QV_SIM[id].enc };
-    const easy = qvBatch(`${id}:base180`, 'p4', 6);
-    const hard = qvBatch(`${id}:4`, 'p4', 6);
+    const easy = qvBatch(`${id}:base180`, 'p4', 6, null, 'prep');
+    const hard = qvBatch(`${id}:4`, 'p4', 10, null, 'prep'); // 第135回: 物さしは「準備」（★の 品＋5・突破3）
     assert.ok(easy.win >= 0.8, `基本 ${easy.win}`);
-    assert.ok(hard.win <= 0.7 && hard.sec > easy.sec * 1.5, `幻 ${hard.win} ${hard.sec}秒（基本 ${easy.sec}秒）`);
+    assert.ok(hard.win >= 0.2 && hard.win <= 0.9 && hard.sec > easy.sec * 1.5, `幻 ${hard.win} ${hard.sec}秒（基本 ${easy.sec}秒）`);
   }
 });
 

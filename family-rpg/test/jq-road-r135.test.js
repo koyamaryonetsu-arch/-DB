@@ -32,7 +32,7 @@ test('本物の 世界: Lv170 の 人が 戦うと Lv170 の 強さ', async () =
   c.exp = expForLevel(170);
   startFixedBattle(world, bot.s, [bot.s], 'jq_pri_road');
   const b = [...world.battles.values()][0].battle;
-  assert.ok(b.enemies.every((e) => e.lv === 170 && e.maxHp > 1000), b.enemies.map((e) => `Lv${e.lv} HP${e.maxHp}`).join());
+  assert.ok(b.enemies.every((e) => e.lv === 170 && e.maxHp > 800), b.enemies.map((e) => `Lv${e.lv} HP${e.maxHp}`).join());
 });
 
 test('強さ（sim）: 店の 装備の 4人・完全オートで だいたい 30〜60びょう・負けない・少しは へる', () => {

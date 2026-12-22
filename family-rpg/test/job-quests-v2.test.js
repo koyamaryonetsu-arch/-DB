@@ -433,7 +433,7 @@ test('ボスの 強さ: 人数で 合わせる（人数が へると 弱く）�
     const b = { allies: [{}], enemies: [{ species: JQ_MON[q.line], maxHp: m.hp, hp: m.hp, atk: m.str, mag: m.mag, speed: 1 }] };
     scaleByPeople(b);
     assert.ok(b.enemies[0].maxHp < m.hp * 0.5, `${q.id}: ひとりだと HP が へる`);
-    const r = jqBatch(q.line, 'p4', 16);
-    assert.ok(r.win >= 0.5 && r.win <= 0.94, `${q.id}: 4人の 勝率 ${r.win}`);
+    const r = jqBatch(q.line, 'p4', 16, 58, 'star'); // 第135回: 物さしは ★の 装備（tools/gear-kits.mjs）
+    assert.ok(r.win >= 0.5 && r.hp <= 0.85, `${q.id}: 4人の 勝率 ${r.win}`);
   }
 });
