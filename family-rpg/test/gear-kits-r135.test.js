@@ -33,7 +33,7 @@ test('店の 物さし: 本当に 店で 売って いる 品だけ・その Lv 
   for (const id of shopIdsAt(180)) assert.ok(SOLD.has(id) && !ITEMS[id].plus && !ITEMS[id].base, `${id}: 店の 品`);
   for (const act of SHOP_ACTS) for (const id of shopUpToAct(act)) assert.ok(!ITEMS[id].plus && isRealGear(id), id);
   assert.equal(powerShop, shopUpToAct);
-  assert.deepEqual(shopUpTo9('queen'), shopUpToAct('11d'));
+  assert.deepEqual(shopUpTo9('mu'), shopUpToAct('9d'));
   assert.ok(!shopIdsAt(100).some((id) => /^c1[0-2]/.test(id)), 'Lv100 の ころに 第2章の 店は まだ ない');
   assert.ok(shopIdsAt(131).includes('c12as_mail'));
 });

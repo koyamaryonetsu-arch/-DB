@@ -345,6 +345,7 @@ export function jqLvScale(m, L, adj = MONSTERS_JQ[m.species]?.lvAdj) {
   m.dfn = Math.round(m.dfn * b.def / a.def);
   m.atk = Math.round(m.atk + (b.atkAdd - a.atkAdd) * (adj?.atk ?? 1));
   m.agi = Math.round(m.agi * b.agi / a.agi);
+  if (adj?.spd) m.speed = (m.speed || 1) * jqAdjK(adj.spd, L) / jqAdjK(adj.spd, from);
   m.dmgK = (m.dmgK > 0 ? m.dmgK : 1) * dk;
   m.lv = Math.round(L);
   m.rewardK = jqAdjK(JQ_REWARD_K.slice(1), L) / jqAdjK(JQ_REWARD_K.slice(1), from);
