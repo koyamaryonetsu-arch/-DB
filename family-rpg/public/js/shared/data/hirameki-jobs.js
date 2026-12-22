@@ -225,7 +225,7 @@ export const HIRA_JOB_ABILITIES = {
   hi_drink3: {
     name: '栄養ドリンク3本目', kana: 'えいようどりんくさんぼんめ', kind: 'skill', job: 'shachiku', mp: 0, target: 'self', hirameki: true,
     effect: { type: 'multi', parts: [{ type: 'heal', base: [40, 55], thr: 25 }, { type: 'charge', mult: 1.8 }] },
-    desc: '今日3本目の栄養ドリンク。自分のHPを回復して、次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ）。',
+    desc: '今日3本目の栄養ドリンク。自分のHPを回復して、次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: '{a}は今日3本目の栄養ドリンクを一気に飲んだ！', anim: 'charge',
   },
   // ───────────── はかい神 ─────────────

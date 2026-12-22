@@ -264,7 +264,8 @@ test('第3章を 初めから 最後まで 通して 遊べる', { timeout: 3000
   await bot.walkTo(24, 1);
   assert.equal(bot.map, 'peak5');
   await bot.walkTo(14, 1);
-  assert.equal(bot.map, 'peak_top');
+  // 戦いの 間が みじかく なったので、着いて すぐの 戦いと 場面が もう おわって 村へ もどって いる ことも ある（第135回 F5）
+  assert.ok(bot.map === 'peak_top' || bot.flag('c3_ignia'), bot.map);
   await bot.settle(BOSS_TICKS * 2);
   assert.ok(bot.flag('c3_ignia'), 'イグニアを たおした');
   assert.ok(bot.flag('c3_dragon'), '星の竜が 目覚めた');

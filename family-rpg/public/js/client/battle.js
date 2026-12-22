@@ -16,6 +16,7 @@ import { MONSTERS } from '../shared/data/monsters.js';
 // 第67回 B: モンスター闘技場で 家族の 色ちがいの 仲間が 敵の がわに 出る 時（まだ とうろく されていない 色ちがい）
 import { ensureVariantId } from '../shared/data/variants.js';
 import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js';
+import { PACE, someoneChoosing } from '../shared/battle-pace.js';
 import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from '../shared/battle.js';
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
 import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js';
@@ -106,7 +107,7 @@ import { targetTag } from './ui/info.js';
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
 import { chantWord } from '../shared/battle-state-r134.js';
 // 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
-import { hitPops, hitPopOffset, totalPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
+import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
@@ -1527,6 +1528,8 @@ export class BattleScene {
             const c = this.c.get(id);
             if (c) c.atb = v;
           }
+          this.gaugeStill = !!ev.still; // 第135回 F5: 今は ゲージが 待って いる（shared/battle-pace.js の lagHold）
+          this.actLeft = 0;
           break;
         // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（敵の ゲージが 止まる。shared/battle-tell.js）
         case 'hold':
@@ -1567,6 +1570,8 @@ export class BattleScene {
           // 馬車との いれかえは すぐ まどに（メッセージは じゅんばんに）
           if (ev.swap) applyBattleSwap(this, ev);
           this.queue.push(ev);
+          // 第135回 F5: サーバーの 間（ev.dur）が おわるまで ゲージを うごかさない（先に うごくと、つぎの しるしで もどって 見える）
+          this.actLeft = ev.dur || 0;
           break;
         case 'dualInvite': {
           if (this.mine.includes(ev.to)) this.showInvite(ev);
@@ -2155,7 +2160,7 @@ export class BattleScene {
   // k … 同じ 相手に 何回も 当たった 時の 何回目か（0 から。ずらして 前の 数と かさならない。-1 … ずらさない・'total' … 合計の 所。battle-hitpop.js）
   floatNum(t, text, cls, k = -1) {
     let px, py;
-    const [ox, oy] = k === 'total' ? totalPopOffset(t.side) : k >= 0 ? hitPopOffset(k, t.side) : [0, 0];
+    const [ox, oy] = k === 'total' ? totalPopOffset(t.side) : k >= 0 ? hitPopOffset(k, t.side) : k === -1 && cls !== 'weak' ? nextPopOffset(t, performance.now(), text) : [0, 0];
     if (t.side === 'enemy') {
       const p = this.center(t);
       if (!p) return;
@@ -2251,6 +2256,8 @@ export class BattleScene {
   }
 
   banner(text, cls = '') {
+    // 第135回 F5: 行動の 間が みじかく なったので、前の「れんけい 2！」が 残って いたら 消す（同じ 所に 重なる）
+    if (cls === 'combo') for (const o of this.stage.querySelectorAll?.('.b-banner.combo') || []) o.remove();
     const b = el('div', { class: `b-banner ${cls}`, text });
     this.stage.append(b);
     setTimeout(() => b.remove(), 1600);
@@ -2285,13 +2292,16 @@ export class BattleScene {
       this.closeMenus();
     }
     // ゲージを なめらかに（ウェイトで だれかが えらんでいる 間は 1ミリも うごかさない）
-    const locked = !!this.showing || this.choosingPause() || talkBusy(this);
+    const locked = !!this.showing || this.choosingPause() || talkBusy(this) || this.gaugeStill || this.actLeft > 0;
+    if (this.actLeft > 0) this.actLeft -= dt;
+    // 第135回 F5: だれも 選んで いない 間は サーバーが ゲージを 早送り（shared/battle-pace.js の flowSteps）
+    const flow = locked || someoneChoosing(this.c.values()) ? 1 : PACE.flow;
     for (const c of this.c.values()) {
       if (!c.alive || c.ready || locked) continue;
       // 前ぶれの 間に 人が えらんで いる: 敵の ゲージは 止まる（サーバーと おなじ。shared/battle-tell.js）
       //   第118回 R4: 1人の 戦い・tellAll の ボスは 味方も 止まる（サーバーの { t: 'hold', all }）
       if (this.tellHold && (this.tellHoldAll || c.side === 'enemy')) continue;
-      if (c.rate && c.atb < 100) c.atb = Math.min(99.5, c.atb + c.rate * dt * (this.fxSpeed || 1) * 0.6);
+      if (c.rate && c.atb < 100) c.atb = Math.min(99.5, c.atb + c.rate * dt * (this.fxSpeed || 1) * 0.6 * flow);
       if (c.flash > 0) c.flash -= dt;
       if (c.lunge > 0) c.lunge -= dt;
     }

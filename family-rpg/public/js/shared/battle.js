@@ -18,6 +18,7 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
+import { actLock, addLag, lagHold, flowOk, flowSteps } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -546,15 +547,24 @@ export class Battle {
     // 第118回 R4: 家族の 戦い（人が 動かす 家族の キャラが 2人 以上）は ウェイトの 設定に かかわらず 止めない（waitNow）
     const fam = this.family();
     const choosing = this.wait && !fam && this.humans().some((h) => h.alive && h.ready);
+    // 第135回 F5: 人が 選んで いる 間は、短くした ぶんの 間を ゲージが 待つ（選ぶ 間に 敵が 動く 回数を ふやさない。battle-pace.js）
+    if (lagHold(this, dtReal, choosing)) {
+      if (!this.lagStill) this.emitGauges(true); // 画面の ゲージも 止まって 見える
+      return this.flush();
+    }
     // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（battle-tell.js）
     // 第118回 R2（M5）: 1人の 戦いは 前ぶれ待ちを ウェイトに まとめた。ウェイト ON なら 上の choosing で 止まる（べつの 待ちは ない）。
     //   ウェイト OFF でも、しくみの ある ボスの 前ぶれ（b.tell）の 間は ウェイトと 同じに 止まる（かぎりは ない）
     // 第118回 R4: 家族の 戦いは R2 より 前の 形（1つの まどに つき TELL_HOLD_MAX まで。tellAll の ボスは 味方も、ほかは 敵の ゲージだけ 止める）
     const hold = tellHold(this, dtReal, choosing, fam);
-    if (!choosing && !hold) this.advance(dt);
+    if (!choosing && !hold) {
+      this.advance(dt);
+      // 第135回 F5: だれも 選んで いない 間は ゲージを 早送り（同じ きざみを もう 1回。動く じゅんばんは かわらない。battle-pace.js）
+      for (let n = flowSteps(this); n > 0 && flowOk(this); n--) this.advance(dt);
+    }
     else if (hold && fam && !this.tellAll) this.advance(dt, true);
     this.gaugeTimer += dtReal;
-    if (this.gaugeTimer >= 200) {
+    if (this.gaugeTimer >= 200 || this.lagStill) {
       this.gaugeTimer = 0;
       this.emitGauges();
     }
@@ -566,10 +576,12 @@ export class Battle {
     return Math.round(Math.max(min / this.speed, fxMs / this.speed + (lineMs * lines) / this.textSpeed));
   }
 
-  emitGauges() {
+  // still … 今は ゲージが すすまない（battle-pace.js の lagHold。次の しるしまで 画面も うごかさない）
+  emitGauges(still = false) {
+    this.lagStill = still;
     const g = {};
     for (const c of this.combatants) if (c.alive && !c.fled) g[c.id] = Math.round(c.atb * 10) / 10;
-    this.emit({ t: 'g', g });
+    this.emit(still ? { t: 'g', g, still } : { t: 'g', g });
   }
 
   advance(dt, hold = false) {
@@ -916,7 +928,9 @@ export class Battle {
     ev.upd = [...new Set(ev.upd)].map((x) => (x.id ? pub(x) : x));
     // 第48回の 大技: ためて はなつ 時間だけ ev.extraLock を のばす（2回目は ため 半分。ev.fx.ax で クライアントに つたえる）
     this.axMark(c, ev);
-    this.lock = this.pace(450, 380, ev.lines.length, 900) + (ev.extraLock || 0) / this.speed;
+    const full = this.pace(450, 380, ev.lines.length, 900) + (ev.extraLock || 0) / this.speed;
+    // 第135回 F5: 軽い 行動（ふつうの 攻撃・ミス・小さい 呪文や 回復）の 後の 間は 短く（battle-pace.js）
+    this.lock = actLock(this, c, ev, full);
     ev.dur = this.lock;
     delete ev.extraLock;
     delete ev.atbAfter;
@@ -924,6 +938,9 @@ export class Battle {
     this.emit(ev);
     this.cur = null;
     this.checkEnd();
+    // 戦いの さいごの 行動は 今までの 長さ（読んでから 終わる）
+    if (this.pendingEnd && this.lock < full) this.lock = ev.dur = full;
+    addLag(this, full - this.lock);
   }
 
   doIncapacitated(c, ev) {

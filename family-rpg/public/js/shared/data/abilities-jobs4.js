@@ -37,7 +37,7 @@ export const JOB4_ABILITIES = {
   ne_honki: {
     name: '明日から本気出す', kana: 'あしたからほんきだす', kind: 'skill', job: 'neet', mp: 2, target: 'self',
     effect: { type: 'random', options: ['ne_h_yaru', 'ne_h_ashita'] },
-    desc: '本気を出すと決める。本当に出すかどうかは運しだい。出すと、次の一撃の力が3倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}「明日から本気出す！」', anim: 'charge',
+    desc: '本気を出すと決める。本当に出すかどうかは運しだい。出すと、次の一撃の力が3倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}「明日から本気出す！」', anim: 'charge',
   },
   ne_guguru: {
     name: 'ネットで調べる', kana: 'ねっとでしらべる', kind: 'skill', job: 'neet', mp: 4, target: 'enemy',
@@ -138,7 +138,7 @@ export const JOB4_ABILITIES = {
   sy_kiai: {
     name: '気を高める', kana: 'きをたかめる', kind: 'skill', job: 'saiyan', mp: 0, target: 'self',
     effect: { type: 'charge', mult: 2.0 },
-    desc: '自分の体の中の気を高める。次の一撃の力が2倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}は気を高めている…！', anim: 'super_aura',
+    desc: '自分の体の中の気を高める。次の一撃の力が2倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}は気を高めている…！', anim: 'super_aura',
   },
   sy_renzoku: {
     name: '連続エネルギーだん', kana: 'れんぞくえねるぎーだん', kind: 'skill', job: 'saiyan', mp: 5, target: 'enemies',
@@ -200,7 +200,7 @@ export const JOB4_ABILITIES = {
   sz_ikari: {
     name: 'いかりのかくせい', kana: 'いかりのかくせい', kind: 'skill', job: 'super_saiyan', mp: 5, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.5 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 30 }] },
-    desc: 'いかりで力が覚醒する。次の一撃の力が2.5倍になり（何回も当たる技や全体の技は、最初の1回だけ）、自分の素早さも上がる。', cast: '{a}のいかりが、爆発した！', anim: 'super_aura',
+    desc: 'いかりで力が覚醒する。次の一撃の力が2.5倍になり（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）、自分の素早さも上がる。', cast: '{a}のいかりが、爆発した！', anim: 'super_aura',
   },
   sz_final: {
     name: 'ファイナルフラッシュ', kana: 'ふぁいなるふらっしゅ', kind: 'skill', job: 'super_saiyan', mp: 14, target: 'enemy',
@@ -529,7 +529,7 @@ export const JOB4_ABILITIES = {
   ga_tetsuya: {
     name: '徹夜ゲーム', kana: 'てつやげーむ', kind: 'skill', job: 'gamer', mp: 0, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.0, hpCost: 0.08 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 30 }] },
-    desc: '徹夜で集中力が高まる。自分のHPが少しへるが、次の一撃の力が2倍になり（何回も当たる技や全体の技は、最初の1回だけ）、素早さも上がる。', cast: '{a}は徹夜で、目がギラギラしている…', anim: 'charge',
+    desc: '徹夜で集中力が高まる。自分のHPが少しへるが、次の一撃の力が2倍になり（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）、素早さも上がる。', cast: '{a}は徹夜で、目がギラギラしている…', anim: 'charge',
   },
   ga_hame: {
     name: 'ハメ技', kana: 'はめわざ', kind: 'skill', job: 'gamer', mp: 6, target: 'enemy',

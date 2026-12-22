@@ -165,11 +165,13 @@ test('ワールド: かった 戦いで 職業レベルが 進む。ワンパン
   gainExp(c, expForLevel(40) - c.exp);
   fullHeal(c);
   // 1体ずつ 攻撃して 勝つ（Lv40 なので 1回の 攻撃で 1体 たおせる）
+  const b0rng = world.rng;
   const fight = async (group) => {
     startFieldBattle(world, bot.s, { id: 't' + Math.random(), sp: group[0], group, zone: 'outskirts', table: 'outskirts', busy: false });
     const ctx = world.battles.get(bot.s.battleId);
     const b = ctx.battle;
     for (const e of b.enemies) e.actions = [{ w: 1, id: 'm_nothing' }];
+    b.rng = { ...b.rng, chance: (p) => p > 0.9 || b0rng.chance(p) }; // 攻撃は かならず 当たる（10回に 1回 くらい 外れて 回数が ずれて いた）
     const me = b.allies.find((a) => a.controller === bot.s.id);
     for (let i = 0; i < 4000 && !b.over; i++) {
       if (me.ready && !me.queued) {

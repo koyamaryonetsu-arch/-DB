@@ -26,6 +26,7 @@ import { itemCount, fullHeal } from '../public/js/shared/stats.js';
 import { mapState } from '../public/js/shared/world/monsters.js';
 import { startFieldBattle } from '../public/js/shared/world/battles.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { ch9Party } from '../tools/sim-ch9.mjs';
 import { Bot, tickN } from './helpers.js';
 import { fixedWorld, said, play, place, stepOn, examine, talkTo, walkTo, pathTo, D4, addPlayer } from './c9a-play.js';
@@ -139,9 +140,14 @@ test('通し（本当の 戦い）: 第1幕 クリア → 窪地 → 鉱山 → 
   // 7 大王: はじめは 完全オートで 負ける → ノクトの ヒント → とびらの 前
   const v0 = bot.msgs.length;
   await place(bot, C9B_MAP.hall, HALL_POS.door.x, HALL_POS.door.y + 2);
+  //   （オートでも 勝つ ことが 多く、たねや 時間で 変わる ので、この 1回だけ 大王の HP を 5倍に して かならず 負ける。第135回 F5）
+  const [KING] = FIXED_ENCOUNTERS[C9B_BATTLE.king].group.map(([sp]) => sp).filter((sp) => MONSTERS[sp].boss);
+  const kingHp = MONSTERS[KING].hp;
+  MONSTERS[KING].hp = kingHp * 5;
   await walkTo(bot, HALL_POS.door.x, HALL_POS.door.y, { fought, real: REAL('auto') });
+  MONSTERS[KING].hp = kingHp;
   assert.equal(fought.at(-1), C9B_BATTLE.king);
-  assert.equal(bot.battles.at(-1)?.outcome, 'lose', '完全オートは 皿を ねらわないので 負ける');
+  assert.equal(bot.battles.at(-1)?.outcome, 'lose', 'はじめは 負ける');
   assert.ok(!c.flags[C9B.king]);
   assert.equal(c.bossLoss?.c9b_king, 1);
   assert.ok(said(bot, BOSS_HINTS.c9b_king[0].slice(0, 8), v0), 'ノクトの ヒント');

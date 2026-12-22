@@ -22,7 +22,7 @@ export const ADV_ABILITIES = {
   bm_tension: {
     name: 'テンションバーン', kana: 'てんしょんばーん', kind: 'skill', job: 'battlemaster', mp: 3, target: 'self',
     effect: { type: 'charge', mult: 3.0 },
-    desc: '気合いを爆発させ、次の一撃の力を3倍にする（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}のテンションが爆発した！', anim: 'charge',
+    desc: '気合いを爆発させ、次の一撃の力を3倍にする（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}のテンションが爆発した！', anim: 'charge',
   },
   bm_hakai: {
     name: '破壊の一撃', kana: 'はかいのいちげき', kind: 'skill', job: 'battlemaster', mp: 12, target: 'enemy',

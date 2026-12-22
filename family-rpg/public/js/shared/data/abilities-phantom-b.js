@@ -179,7 +179,7 @@ export const PHANTOM_ABILITIES_B = {
   ks_kenki: {
     name: '剣気の高まり', kana: 'けんきのたかまり', kind: 'skill', job: 'sword_saint', mp: 16, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 1.6 }, { type: 'kenki', add: 3 }] },
-    desc: '体じゅうに剣気をみなぎらせる。次の一撃の力が1.6倍になり（何回も当たる技や全体の技は、最初の1回だけ）、剣気も3だん高まる。', cast: '{a}の周りの空気が、ぴんとはりつめた…！', anim: 'ox_ks_kenki',
+    desc: '体じゅうに剣気をみなぎらせる。次の一撃の力が1.6倍になり（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）、剣気も3だん高まる。', cast: '{a}の周りの空気が、ぴんとはりつめた…！', anim: 'ox_ks_kenki',
   },
   ks_hyakka: {
     name: '百花の太刀', kana: 'ひゃっかのたち', kind: 'skill', job: 'sword_saint', mp: 20, target: 'enemies', sword: true,

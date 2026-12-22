@@ -146,7 +146,7 @@ test('第135回 F2: ためない 技（界王拳 など mult 1）は「もうた
     // 説明: 1回の 一撃だけに のる ことが わかる（運しだいの 中みの 技〈説明なし〉は もとの 技に 書く）
     const told = a.desc ? a : ABILITIES.ne_honki;
     assert.match(told.desc, /次の一撃の力が?を?[\d.]+倍/, `${id}: ${told.desc}`);
-    assert.ok(told.desc.includes('（何回も当たる技や全体の技は、最初の1回だけ）'), `${id}: ${told.desc}`);
+    assert.ok(told.desc.includes('（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）'), `${id}: ${told.desc}`);
     assert.ok(battleSkillText(id, me.penChar).includes(`次の一撃の力が${mult}倍`) || !a.desc, `${id}: ${battleSkillText(id, me.penChar)}`);
     // もう 1回 … 今までどおり
     const ev3 = { t: 'act', id: me.id, lines: [], upd: [], fx: null };

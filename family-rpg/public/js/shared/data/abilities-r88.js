@@ -730,7 +730,7 @@ Object.assign(R88_ABILITIES, {
   r88u_da_saya: {
     name: 'さやにおさめる', kana: 'さやにおさめる', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'charge', mult: 2.5 },
-    desc: 'ダイの剣をさやにおさめて、雷の力をためる。次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}は、ダイの剣をさやにおさめた！\nさやの中で、雷の力がたまっていく…！', anim: 'r88_saya',
+    desc: 'ダイの剣をさやにおさめて、雷の力をためる。次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}は、ダイの剣をさやにおさめた！\nさやの中で、雷の力がたまっていく…！', anim: 'r88_saya',
   },
   r88u_da_madan: {
     name: '回復の呪文の玉', kana: 'かいふくのじゅもんのたま', kind: 'skill', mp: 0, target: 'ally', hidden: true, role: 'heal',
@@ -860,7 +860,7 @@ Object.assign(R88_ABILITIES, {
   r88u_pk_z: {
     name: 'ぜんりょくのZパワー', kana: 'ぜんりょくのぜっとぱわー', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
     effect: { type: 'charge', mult: 2.2 },
-    desc: 'Zリングでポーズを決めて、全力の力をためる。次の一撃の力が2.2倍になる（何回も当たる技や全体の技は、最初の1回だけ）。', cast: '{a}は、Zリングをかかげて、ポーズを決めた！\nZリングに、全力の力が集まっていく…！', anim: 'r88_zpower',
+    desc: 'Zリングでポーズを決めて、全力の力をためる。次の一撃の力が2.2倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。', cast: '{a}は、Zリングをかかげて、ポーズを決めた！\nZリングに、全力の力が集まっていく…！', anim: 'r88_zpower',
   },
   r88u_pk_mega: {
     name: 'メガシンカのかがやき', kana: 'めがしんかのかがやき', kind: 'skill', mp: 0, target: 'self', hidden: true, role: 'sup',
