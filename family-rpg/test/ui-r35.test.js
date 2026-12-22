@@ -144,6 +144,9 @@ test('お知らせ: サーバーに 読んだ 記録（menu → newsRead。返�
   await bot.createAndPlay('mage');
   await bot.settle();
   const c = world.data.characters[bot.char.id];
+  // 第135回 F4班: 新しい キャラは 今までの お知らせを 読んだ ことに なる（newsFrom）
+  assert.ok(!hasUnreadNews(c));
+  delete c.newsFrom;
   assert.ok(hasUnreadNews(c));
   const before = bot.msgs.length;
   bot.send({ t: 'menu', action: 'newsRead', ids: NEWS.map((n) => n.id) });

@@ -8,6 +8,7 @@ import { makeRng } from '../rng.js';
 import { colorMon } from '../data/variants.js';
 import { MAPS, isBlocked, effectiveTile, condOk, searchLoot, sparkleLoot, tileAt, POS, SEA_PLACES, standSpot } from '../maps/index.js';
 import { PLACES } from '../maps/overworld.js';
+import { startNews } from '../data/news.js';
 import { noteWake, wakeSpot } from './wake.js';
 import { pastPlaceAt } from '../data/past-places.js';
 import { T, TILE_INFO } from '../tiles.js';
@@ -428,6 +429,7 @@ export class GameWorld {
     const id = 'c' + this.now().toString(36) + Math.floor(this.rng.next() * 1e6).toString(36);
     const c = newCharacter({ id, name, look: msg.look, job: msg.job });
     c.pos = { map: 'overworld', x: START_POS[0] + 0.5, y: START_POS[1] + 0.5, dir: 'down' };
+    startNews(c); // 第135回 F4班: 今までの お知らせは 読んだ ことに する（data/news.js）
     c.spawn = { map: 'overworld', x: POS.villageChurch[0] + 0.5, y: POS.villageChurch[1] + 0.5 };
     this.data.characters[id] = c;
     this.markDirty();
