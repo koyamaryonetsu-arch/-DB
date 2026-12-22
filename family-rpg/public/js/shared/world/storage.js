@@ -9,7 +9,7 @@ import { MONSTERS } from '../data/monsters.js';
 import { ROSTER_MAX } from '../data/companions.js';
 import { SLOTS } from '../data/items.js';
 import { addItem, fullHeal } from '../stats.js';
-import { ensureCompanions, ensureStorage, storedOf, companionOf, afterRosterChange, STORAGE_MAX } from './party.js';
+import { ensureCompanions, ensureStorage, storedOf, companionOf, companionInfo, afterRosterChange, STORAGE_MAX } from './party.js';
 
 export const STORAGE_KEEPER = '魔物預かり所のモモ';
 
@@ -63,10 +63,17 @@ export function storeText(r) {
 }
 
 // あずかり所の まどに わたす じょうほう
+// 第135回 F4班: 選んだ 魔物の 強さと 技（酒場と 同じ 表。client/ui/mon-stats.js）
+function strength(e, none) {
+  const { hp, maxHp, mp, maxMp, st, abilities } = companionInfo(e, none, []);
+  return { hp, maxHp, mp, maxMp, st, abilities };
+}
 export function storageInfo(world, s) {
   const c = ensureStorage(ensureCompanions(s.char));
   const busy = new Set([...(c.partyKeys || []), ...(c.wagonKeys || [])]);
+  const none = new Set();
   const row = (e, where) => ({
+    ...strength(e, none),
     key: e.key, name: e.char.name, species: e.species, level: e.char.level || 1, plus: e.char.plus || 0, color: e.char.color || undefined,
     spName: MONSTERS[e.species]?.name || '', where,
   });

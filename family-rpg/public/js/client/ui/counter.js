@@ -141,7 +141,8 @@ export class Counter {
   // えらぶ（box: 'list' か 'info'）。もどる・B・とじる は null
   // list: 第96回 一覧の まど（タップ 1回め … カーソルと せつめい・同じ 行を もう1回 … 決定）。
   //   はじめは「せつめいの ある 品物の 一覧」（onMove が ある 左の まど）。「買いにきた・売りにきた」などは 1回で 決定
-  pick(items, { box = 'list', onMove, back = 'もどる', start = null, list = !!onMove && box === 'list' } = {}) {
+  // onPage: ◀▶（L・R）で ページを 送る 一覧。かえした 物が えらんだ 行に なる
+  pick(items, { box = 'list', onMove, back = 'もどる', start = null, list = !!onMove && box === 'list', onPage = null } = {}) {
     return this.wait((done) => {
       if (!done) return null;
       const target = box === 'info' ? this.infoBox : this.listBox;
@@ -153,6 +154,8 @@ export class Counter {
         onMove: (it) => onMove?.(it),
         onSelect: (it) => finish(it),
         onCancel: () => finish(null),
+        // 第135回 F4班: onPage … ページの ある 一覧（◀▶・L/R で ページを 送る。d: -1 か 1）
+        ...(onPage ? { onSide: (d) => finish(onPage(d, m.idx)), onTab: (d) => finish(onPage(d, m.idx)) } : {}),
       });
       if (start !== null && start >= 0 && start < items.length && !items[start].header) {
         m.idx = start;
