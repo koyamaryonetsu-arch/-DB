@@ -8,7 +8,7 @@
 
 
 
-import { pandaArt } from './vehicle-r84b.js?v=9507974a6014';
+import { pandaArt } from './vehicle-r84b.js?v=a8f9a6908581';
 
 const ID = 'otenki_shihan';
 

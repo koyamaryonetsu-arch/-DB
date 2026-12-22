@@ -2,7 +2,7 @@
 
 
 
-import { CHANT_COLOR } from './battle-r85a.js?v=9507974a6014';
+import { CHANT_COLOR } from './battle-r85a.js?v=a8f9a6908581';
 
 export const REI_COLOR = '#8ad8ff';
 

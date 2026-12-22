@@ -1,12 +1,12 @@
 
 
 
-import { ITEMS } from './data/items.js?v=9507974a6014';
-import { ownedIds } from './gear-r88.js?v=9507974a6014';
-import { workName } from './data/works.js?v=9507974a6014';
-import { RIVAL_DOORS, DOOR_NEED, rivalsOf, rivalWon, rivalOpen, rivalMembers, doorOf, doorFlag, doorWorks } from './data/rivals-r88.js?v=9507974a6014';
-import { rivalToday, dailyRivalOf, weekdayOf, WEEKDAY_NAMES } from './data/rivals-r88.js?v=9507974a6014'; // G16班: 曜日で かわる ジムリーダー
-import { GEAR_SETS } from './data/gear-sets.js?v=9507974a6014'; // G15班: 竜王のひ孫の じょうけん（ロトの装備 5つ）
+import { ITEMS } from './data/items.js?v=a8f9a6908581';
+import { ownedIds } from './gear-r88.js?v=a8f9a6908581';
+import { workName } from './data/works.js?v=a8f9a6908581';
+import { RIVAL_DOORS, DOOR_NEED, rivalsOf, rivalWon, rivalOpen, rivalMembers, doorOf, doorFlag, doorWorks } from './data/rivals-r88.js?v=a8f9a6908581';
+import { rivalToday, dailyRivalOf, weekdayOf, WEEKDAY_NAMES } from './data/rivals-r88.js?v=a8f9a6908581'; // G16班: 曜日で かわる ジムリーダー
+import { GEAR_SETS } from './data/gear-sets.js?v=a8f9a6908581'; // G15班: 竜王のひ孫の じょうけん（ロトの装備 5つ）
 
 export const HALL_NAME = 'まぼろしの回廊';
 

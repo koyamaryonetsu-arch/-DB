@@ -1,26 +1,26 @@
 
-import { clearWake } from './wake.js?v=9507974a6014';
-import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=9507974a6014';
-import { ITEMS } from '../data/items.js?v=9507974a6014';
-import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=9507974a6014';
-import { startFixedBattle } from './battles.js?v=9507974a6014';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=9507974a6014';
-import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=9507974a6014';
-import { sayFarewell } from './farewell.js?v=9507974a6014';
+import { clearWake } from './wake.js?v=a8f9a6908581';
+import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js?v=a8f9a6908581';
+import { ITEMS } from '../data/items.js?v=a8f9a6908581';
+import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js?v=a8f9a6908581';
+import { startFixedBattle } from './battles.js?v=a8f9a6908581';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=a8f9a6908581';
+import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js?v=a8f9a6908581';
+import { sayFarewell } from './farewell.js?v=a8f9a6908581';
 
-import { befriendFullSteps, rosterIsFull } from './farewell.js?v=9507974a6014';
-import { depositMonster, storeText } from './storage.js?v=9507974a6014';
-import { tavernInfo, ensureStorage } from './party.js?v=9507974a6014';
-import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
-import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=9507974a6014';
-import { openService } from './services.js?v=9507974a6014';
-import { isNightFor, advanceClock, fracFor } from './clock.js?v=9507974a6014';
-import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=9507974a6014';
-import { GUESTS } from '../data/shops.js?v=9507974a6014';
-import { unstickAll } from './hazards.js?v=9507974a6014';
-import { MAPS, isBlocked } from '../maps/index.js?v=9507974a6014';
+import { befriendFullSteps, rosterIsFull } from './farewell.js?v=a8f9a6908581';
+import { depositMonster, storeText } from './storage.js?v=a8f9a6908581';
+import { tavernInfo, ensureStorage } from './party.js?v=a8f9a6908581';
+import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
+import { shareBefriend, dropBefriendWait } from './recruit-share.js?v=a8f9a6908581';
+import { openService } from './services.js?v=a8f9a6908581';
+import { isNightFor, advanceClock, fracFor } from './clock.js?v=a8f9a6908581';
+import { grantWagon, wagonChars, wagonHere } from './wagon.js?v=a8f9a6908581';
+import { GUESTS } from '../data/shops.js?v=a8f9a6908581';
+import { unstickAll } from './hazards.js?v=a8f9a6908581';
+import { MAPS, isBlocked } from '../maps/index.js?v=a8f9a6908581';
 
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=9507974a6014';
+import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js?v=a8f9a6908581';
 
 let runSeq = 1;
 

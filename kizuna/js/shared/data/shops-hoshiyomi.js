@@ -1,7 +1,7 @@
 
 
 
-import { HOSHIYOMI_SHOP_WEAPONS, HOSHIYOMI_SHOP_ARMOR, HOSHIYOMI_SHOP_TOOLS } from './items-hoshiyomi.js?v=9507974a6014';
+import { HOSHIYOMI_SHOP_WEAPONS, HOSHIYOMI_SHOP_ARMOR, HOSHIYOMI_SHOP_TOOLS } from './items-hoshiyomi.js?v=a8f9a6908581';
 
 export const SHOPS_HOSHIYOMI = {
 hoshiyomi_weapon: {

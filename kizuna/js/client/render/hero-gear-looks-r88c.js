@@ -5,9 +5,9 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=9507974a6014';
-import { metal, cloth, gem, glow } from './hero-outfit.js?v=9507974a6014';
-import { ornate, sparkleList } from './hero-gear-looks.js?v=9507974a6014';
+import { mat, ramp, TH } from './hero-raster.js?v=a8f9a6908581';
+import { metal, cloth, gem, glow } from './hero-outfit.js?v=a8f9a6908581';
+import { ornate, sparkleList } from './hero-gear-looks.js?v=a8f9a6908581';
 
 
 export const R88C_STAFF = new Set(['clima', 'moonstick', 'heartrod', 'elder', 'kouma', 'frieren']);

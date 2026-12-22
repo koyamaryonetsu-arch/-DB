@@ -5,8 +5,8 @@
 
 
 
-import { el, toast } from './dom.js?v=9507974a6014';
-import { JOIN_COOLDOWN_MS } from '../../shared/join-rule.js?v=9507974a6014';
+import { el, toast } from './dom.js?v=a8f9a6908581';
+import { JOIN_COOLDOWN_MS } from '../../shared/join-rule.js?v=a8f9a6908581';
 
 const CSS = `
 .hud-btn.hud-join { color: #ffe9a8; border-color: #e0a040; background: rgba(90, 40, 10, 0.88); font-weight: bold; }

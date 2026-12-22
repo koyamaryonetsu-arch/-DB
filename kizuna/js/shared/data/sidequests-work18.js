@@ -11,10 +11,10 @@
 
 
 
-import { S, N, proOf, need } from './fq-common.js?v=9507974a6014';
-import { rewardSteps } from './sidequests-work2.js?v=9507974a6014';
-import { quiz } from './sidequests-work9.js?v=9507974a6014';
-import { WQ18, WQ18_OPEN } from '../maps/work-quests18.js?v=9507974a6014';
+import { S, N, proOf, need } from './fq-common.js?v=a8f9a6908581';
+import { rewardSteps } from './sidequests-work2.js?v=a8f9a6908581';
+import { quiz } from './sidequests-work9.js?v=a8f9a6908581';
+import { WQ18, WQ18_OPEN } from '../maps/work-quests18.js?v=a8f9a6908581';
 
 const accept = (ask, yes, no, flag) => [['choice', ask, ['引き受ける', 'またこんど'], [[...yes, ['flag', flag], ['sync']], no]]];
 

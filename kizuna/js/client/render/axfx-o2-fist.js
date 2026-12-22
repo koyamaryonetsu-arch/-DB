@@ -1,7 +1,7 @@
 
 
-import { rnd } from './axkit.js?v=9507974a6014';
-import { obj, txt, bg, claw, rays, hands, ground, above, per, solo, upMark, downMark, fist, punchHit } from './axfx-o2-kit.js?v=9507974a6014';
+import { rnd } from './axkit.js?v=a8f9a6908581';
+import { obj, txt, bg, claw, rays, hands, ground, above, per, solo, upMark, downMark, fist, punchHit } from './axfx-o2-kit.js?v=a8f9a6908581';
 
 const ORANGE = ['#ffffff', '#ffa040', '#ffe080'];
 const HOLY = ['#ffffff', '#fff0a0', '#ffe08a'];

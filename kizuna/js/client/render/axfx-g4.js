@@ -5,13 +5,13 @@
 
 
 
-import { AX_G4_DAI } from './axfx-g4-dai.js?v=9507974a6014';
-import { AX_G4_LOTO } from './axfx-g4-loto.js?v=9507974a6014';
-import { AX_G4_MARIO } from './axfx-g4-mario.js?v=9507974a6014';
-import { AX_G4_3B } from './axfx-g4-3b.js?v=9507974a6014';
-import { AX_G4_FINE as FINE } from './axfx-g4-fine.js?v=9507974a6014';
-import { rnd } from './axkit.js?v=9507974a6014';
-import { AX_BUDGET } from '../../shared/ax-time.js?v=9507974a6014';
+import { AX_G4_DAI } from './axfx-g4-dai.js?v=a8f9a6908581';
+import { AX_G4_LOTO } from './axfx-g4-loto.js?v=a8f9a6908581';
+import { AX_G4_MARIO } from './axfx-g4-mario.js?v=a8f9a6908581';
+import { AX_G4_3B } from './axfx-g4-3b.js?v=a8f9a6908581';
+import { AX_G4_FINE as FINE } from './axfx-g4-fine.js?v=a8f9a6908581';
+import { rnd } from './axkit.js?v=a8f9a6908581';
+import { AX_BUDGET } from '../../shared/ax-time.js?v=a8f9a6908581';
 
 
 const TRIM = ['spark', 'twinkle', 'puff', 'drop', 'bubble', 'petal', 'axShape', 'converge'];

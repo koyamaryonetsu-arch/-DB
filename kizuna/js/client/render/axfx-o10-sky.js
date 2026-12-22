@@ -2,8 +2,8 @@
 
 
 
-import { rnd } from './axkit.js?v=9507974a6014';
-import { obj, text, rain, rays, front, sky, arrow, UP, above, ground, hands, partyTop, pick, hitFx, strike, tierShake, allyGlow, splashAt } from './axfx-o10-kit.js?v=9507974a6014';
+import { rnd } from './axkit.js?v=a8f9a6908581';
+import { obj, text, rain, rays, front, sky, arrow, UP, above, ground, hands, partyTop, pick, hitFx, strike, tierShake, allyGlow, splashAt } from './axfx-o10-kit.js?v=a8f9a6908581';
 
 const W = '#ffffff', YEL = '#ffe040', PALE = '#fff6b0', RAIN = '#9ad8ff', WATER = '#3a8ae0', HEAT = '#ff8a3a', SUN = '#ffd060', HEAL = '#7dffb0';
 const BOLT_COLS = [W, PALE, YEL];

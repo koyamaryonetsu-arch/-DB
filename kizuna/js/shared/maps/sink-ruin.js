@@ -10,10 +10,10 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { RUIN_ROWS } from './sink-ruin-rows.js?v=9507974a6014';
-import { RUIN_TREASURE } from '../data/items-kumoi.js?v=9507974a6014';
+import { T, parseRows } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { RUIN_ROWS } from './sink-ruin-rows.js?v=a8f9a6908581';
+import { RUIN_TREASURE } from '../data/items-kumoi.js?v=a8f9a6908581';
 
 
 export const RUIN_FLOORS = 7;

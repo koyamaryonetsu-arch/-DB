@@ -7,10 +7,10 @@
 
 
 
-import { npc } from './npc.js?v=9507974a6014';
-import { C12B } from './c12b-flags.js?v=9507974a6014';
-import { C12B_MAP } from './c12b-names.js?v=9507974a6014';
-import { REEF_POS12B, LIGHT_POS12B, TOWN_POS12B } from './c12b-rows.js?v=9507974a6014';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { C12B } from './c12b-flags.js?v=a8f9a6908581';
+import { C12B_MAP } from './c12b-names.js?v=a8f9a6908581';
+import { REEF_POS12B, LIGHT_POS12B, TOWN_POS12B } from './c12b-rows.js?v=a8f9a6908581';
 
 
 export const WQ12_OPEN = { song: C12B.voice, pirate: C12B.keeper, ledger: C12B.act2 };

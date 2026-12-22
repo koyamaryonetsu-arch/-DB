@@ -8,7 +8,7 @@
 
 
 
-import { feastCartArt } from './vehicle-r85a.js?v=9507974a6014';
+import { feastCartArt } from './vehicle-r85a.js?v=a8f9a6908581';
 
 const ID = 'touka_madoushi';
 

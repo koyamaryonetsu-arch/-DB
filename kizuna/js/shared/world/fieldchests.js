@@ -2,12 +2,12 @@
 
 
 
-import { MAPS, isBlocked } from '../maps/index.js?v=9507974a6014';
-import { T } from '../tiles.js?v=9507974a6014';
-import { ITEMS } from '../data/items.js?v=9507974a6014';
-import { addItem } from '../stats.js?v=9507974a6014';
-import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=9507974a6014';
-import { chestMemo } from '../data/secret-hints.js?v=9507974a6014';
+import { MAPS, isBlocked } from '../maps/index.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { ITEMS } from '../data/items.js?v=a8f9a6908581';
+import { addItem } from '../stats.js?v=a8f9a6908581';
+import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=a8f9a6908581';
+import { chestMemo } from '../data/secret-hints.js?v=a8f9a6908581';
 
 const GROUND = new Set([T.GRASS, T.FLOWERS, T.TALLGRASS, T.FOREST_FLOOR, T.SAND, T.HILL, T.DIRT, T.SNOW, T.DEEP_SNOW, T.ASH, T.DESERT]);
 const SPACING = 10; // ほかの 宝箱との あいだ（マス）

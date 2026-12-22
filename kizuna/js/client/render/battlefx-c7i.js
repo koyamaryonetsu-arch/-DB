@@ -7,7 +7,7 @@
 
 
 
-import { playC8aFx, C8A_FINE } from './battlefx-c8a.js?v=9507974a6014';
+import { playC8aFx, C8A_FINE } from './battlefx-c8a.js?v=a8f9a6908581';
 
 const ICE = ['#e8f8ff', '#9ad8f0', '#5ab0e0', '#ffffff'];
 const GREEN = ['#4ae870', '#c8ffb0', '#1a8a3a', '#ffffff'];

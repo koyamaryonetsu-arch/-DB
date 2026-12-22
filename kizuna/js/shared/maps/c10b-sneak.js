@@ -5,9 +5,9 @@
 
 
 
-import { effectiveTile } from './index.js?v=9507974a6014';
-import { T, TILE_INFO } from '../tiles.js?v=9507974a6014';
-import { C10B_OWL_TURN_STEPS, C10B_OWL_RANGE, C10B_CAUGHT_EASE } from './c10b-flags.js?v=9507974a6014';
+import { effectiveTile } from './index.js?v=a8f9a6908581';
+import { T, TILE_INFO } from '../tiles.js?v=a8f9a6908581';
+import { C10B_OWL_TURN_STEPS, C10B_OWL_RANGE, C10B_CAUGHT_EASE } from './c10b-flags.js?v=a8f9a6908581';
 
 const DV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 

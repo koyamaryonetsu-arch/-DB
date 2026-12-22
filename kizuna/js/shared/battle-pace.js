@@ -15,8 +15,8 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { AX_LOCK_BASE } from './ax-time.js?v=9507974a6014';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { AX_LOCK_BASE } from './ax-time.js?v=a8f9a6908581';
 
 
 
@@ -160,4 +160,25 @@ return k > 0 ? Math.max(base, Math.min(KEEP_MAX, base + k)) : base;
 export function queueAt(b, c) {
 const i = liveFight(b) && c.readyAt >= 0 ? b.queue.findIndex((q) => q.at > c.readyAt) : -1;
 return i < 0 ? b.queue.length : i;
+}
+
+
+
+
+
+
+
+const FOE_MAX = 4;
+export function foeMax(b) {
+const n = b.enemies.reduce((a, e) => a + (e.alive && !e.fled ? e.turns || 1 : 0), 0);
+return Math.max(2, Math.min(FOE_MAX, n));
+}
+export function foeRest(b, c) {
+if (c.side !== 'enemy' || !c.rest || !(b.foeRun > 0)) return false;
+if (b.foeRun + (c.turns || 1) <= foeMax(b)) return false;
+return b.allies.some((a) => a.alive && !a.fled && !a.ready && !a.queued && !a.waitDual && !a.dualHold);
+}
+
+export function foeTurn(b, c) {
+b.foeRun = c.side === 'enemy' ? (b.foeRun || 0) + (c.turns || 1) : 0;
 }

@@ -2,8 +2,8 @@
 
 
 
-import { ITEMS, lookBaseId } from '../../shared/data/items.js?v=9507974a6014';
-import { MONSTERS } from '../../shared/data/monsters.js?v=9507974a6014';
+import { ITEMS, lookBaseId } from '../../shared/data/items.js?v=a8f9a6908581';
+import { MONSTERS } from '../../shared/data/monsters.js?v=a8f9a6908581';
 
 
 

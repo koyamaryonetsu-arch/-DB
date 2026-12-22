@@ -4,7 +4,7 @@
 
 
 
-import { R85B_FIRE } from './abilities-r85b.js?v=9507974a6014';
+import { R85B_FIRE } from './abilities-r85b.js?v=a8f9a6908581';
 
 const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 

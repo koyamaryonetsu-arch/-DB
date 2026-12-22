@@ -7,8 +7,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand } from './pixel.js?v=a8f9a6908581';
 
 const ROCK = { d: '#3a4652', b: '#5a6a78', l: '#7a8a98', hl: '#a8b8c4', moss: '#4a7a6a' };
 function rockFloor(p, v) {

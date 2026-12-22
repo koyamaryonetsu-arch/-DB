@@ -3,7 +3,7 @@
 
 
 
-import { rewardGold } from './difficulty.js?v=9507974a6014';
+import { rewardGold } from './difficulty.js?v=a8f9a6908581';
 
 
 export const FIELD_CHEST_COUNT = { overworld: 7, sea: 5, north: 6, south: 6 };

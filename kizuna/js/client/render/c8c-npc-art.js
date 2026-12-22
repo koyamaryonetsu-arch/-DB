@@ -5,9 +5,9 @@
 
 
 
-import { Painter } from './pixel.js?v=9507974a6014';
+import { Painter } from './pixel.js?v=a8f9a6908581';
 
-import { C8R_NPC_LOOKS, paintC8rSpecial, C8R_SPECIALS } from './c8r-npc-art.js?v=9507974a6014';
+import { C8R_NPC_LOOKS, paintC8rSpecial, C8R_SPECIALS } from './c8r-npc-art.js?v=a8f9a6908581';
 
 const person = (o) => o;
 export const C8C_NPC_LOOKS = {

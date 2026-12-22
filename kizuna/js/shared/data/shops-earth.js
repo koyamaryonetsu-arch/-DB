@@ -1,7 +1,7 @@
 
 
 
-import { HANONO9_SHOP_WEAPONS, HANONO9_SHOP_ARMOR, HANONO9_SHOP_TOOLS } from './items-earth.js?v=9507974a6014';
+import { HANONO9_SHOP_WEAPONS, HANONO9_SHOP_ARMOR, HANONO9_SHOP_TOOLS } from './items-earth.js?v=a8f9a6908581';
 
 export const SHOPS_EARTH = {
 hanono9_weapon: {

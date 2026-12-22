@@ -12,8 +12,8 @@
 
 
 
-import { C9B_KING_NAME } from '../maps/c9b-flags.js?v=9507974a6014';
-import { C9BD_OPEN, LAMP9, LAMP9_GOT, MOLE9, MOLE9_LIT } from '../maps/c9bd-side.js?v=9507974a6014';
+import { C9B_KING_NAME } from '../maps/c9b-flags.js?v=a8f9a6908581';
+import { C9BD_OPEN, LAMP9, LAMP9_GOT, MOLE9, MOLE9_LIT } from '../maps/c9bd-side.js?v=a8f9a6908581';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

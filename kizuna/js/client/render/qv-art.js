@@ -4,7 +4,7 @@
 
 
 
-import { spark } from './ch3-draw.js?v=9507974a6014';
+import { spark } from './ch3-draw.js?v=a8f9a6908581';
 
 
 const WB = { W: '#8a5a2a', WD: '#5a3a1a', WL: '#c89050', R: '#a82a2a', RD: '#6a1a1a', P: '#f4e4c0', PD: '#c8b088', K: '#3a2a1a', X: '#c83a3a', G: '#f2c14e' };

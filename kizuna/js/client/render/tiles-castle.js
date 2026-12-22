@@ -4,8 +4,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand } from './pixel.js?v=a8f9a6908581';
 
 
 const ST = { d: '#2e2a3a', b: '#4a4458', m: '#625a74', l: '#7e7690', ln: '#3a3448' };

@@ -6,9 +6,9 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { DOME_ROWS, B1_ROWS, B2_ROWS, B3_ROWS, HALL_ROWS } from './temple-rows.js?v=9507974a6014';
+import { T, parseRows } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { DOME_ROWS, B1_ROWS, B2_ROWS, B3_ROWS, HALL_ROWS } from './temple-rows.js?v=a8f9a6908581';
 
 
 

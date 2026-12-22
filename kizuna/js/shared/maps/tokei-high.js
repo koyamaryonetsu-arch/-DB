@@ -10,14 +10,14 @@
 
 
 
-import { T } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { TH_ROWS, TH_W, TH_H, TH6_W, TH6_H, TOP_W, TOP_H } from './tokei-high-rows.js?v=9507974a6014';
-import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=9507974a6014';
-import { towerMapId } from './tower.js?v=9507974a6014';
-import { C6C, TF, TK_POS, tkMapId, handGates, CLOCKS, MURAL_NEW_AT } from './tokei.js?v=9507974a6014';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { TH_ROWS, TH_W, TH_H, TH6_W, TH6_H, TOP_W, TOP_H } from './tokei-high-rows.js?v=a8f9a6908581';
+import { parseRows16, PAST_ID, PAST_POS } from './past.js?v=a8f9a6908581';
+import { towerMapId } from './tower.js?v=a8f9a6908581';
+import { C6C, TF, TK_POS, tkMapId, handGates, CLOCKS, MURAL_NEW_AT } from './tokei.js?v=a8f9a6908581';
 
-import { TOKEI_TREASURE_HIGH } from '../data/items-tokei.js?v=9507974a6014';
+import { TOKEI_TREASURE_HIGH } from '../data/items-tokei.js?v=a8f9a6908581';
 
 export const TH_FLOORS = [6, 7, 8, 9, 10];
 export const TH_REST = [6, 9];

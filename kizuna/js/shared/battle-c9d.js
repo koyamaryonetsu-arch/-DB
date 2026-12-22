@@ -16,15 +16,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { SONG } from './data/abilities-c9d.js?v=9507974a6014';
-import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=9507974a6014';
-import { C9D } from './maps/c9d-flags.js?v=9507974a6014';
-import { canUse } from './ai.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { SONG } from './data/abilities-c9d.js?v=a8f9a6908581';
+import { C9D_MU, C9D_MUMU } from './data/monsters-c9d.js?v=a8f9a6908581';
+import { C9D } from './maps/c9d-flags.js?v=a8f9a6908581';
+import { canUse } from './ai.js?v=a8f9a6908581';
 
-import { pickPeople } from './battle-c9a.js?v=9507974a6014';
-import { someoneChooses } from './battle-c10a.js?v=9507974a6014';
+import { pickPeople } from './battle-c9a.js?v=a8f9a6908581';
+import { someoneChooses } from './battle-c10a.js?v=a8f9a6908581';
 
 export { SONG };
 export const SPLIT = 'm9m_split';

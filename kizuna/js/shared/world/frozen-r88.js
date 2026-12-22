@@ -4,10 +4,10 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=9507974a6014';
-import { addItem } from '../stats.js?v=9507974a6014';
-import { ownedIds } from '../gear-r88.js?v=9507974a6014';
-import { SPIRIT_MARKS, FIFTH_DRESS, FIFTH_FLAG } from '../data/items-r88-frozen.js?v=9507974a6014';
+import { ITEMS } from '../data/items.js?v=a8f9a6908581';
+import { addItem } from '../stats.js?v=a8f9a6908581';
+import { ownedIds } from '../gear-r88.js?v=a8f9a6908581';
+import { SPIRIT_MARKS, FIFTH_DRESS, FIFTH_FLAG } from '../data/items-r88-frozen.js?v=a8f9a6908581';
 
 export const marksOf = (c) => {
 const own = ownedIds(c);

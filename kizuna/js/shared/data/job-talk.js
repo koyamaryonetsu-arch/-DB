@@ -154,7 +154,7 @@ yokai_bridge: '「人も妖怪も、おれが守ってやる！」',
 ryujin_kenshi: '「雷の竜、火の竜、力をかしてくれ！」',
 });
 
-import { kizunaMap } from './kizuna.js?v=9507974a6014';
+import { kizunaMap } from './kizuna.js?v=a8f9a6908581';
 Object.assign(JOB_SAY, kizunaMap('say'));
 
 export const JOB_SAY_MASC = {

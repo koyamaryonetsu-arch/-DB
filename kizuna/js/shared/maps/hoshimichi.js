@@ -12,13 +12,13 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=9507974a6014';
-import { hash2 } from '../rng.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { FOREST_CLEARING } from './overworld.js?v=9507974a6014';
-import { HM_ROWS, HM_W, HM_H, MIST_ROUTES } from './hoshimichi-rows.js?v=9507974a6014';
-import { parseRows16, PAST_ID } from './past.js?v=9507974a6014';
-import { ROAD_TREASURE_FLOORS, ROAD_FIELD_TREASURE } from '../data/items-road.js?v=9507974a6014';
+import { T, TILE_INFO } from '../tiles.js?v=a8f9a6908581';
+import { hash2 } from '../rng.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { FOREST_CLEARING } from './overworld.js?v=a8f9a6908581';
+import { HM_ROWS, HM_W, HM_H, MIST_ROUTES } from './hoshimichi-rows.js?v=a8f9a6908581';
+import { parseRows16, PAST_ID } from './past.js?v=a8f9a6908581';
+import { ROAD_TREASURE_FLOORS, ROAD_FIELD_TREASURE } from '../data/items-road.js?v=a8f9a6908581';
 
 export const HM_FLOORS = 8;
 export const HM_RESTS = [3, 7]; // 休み所の ある 階（4階と 8階の 前）

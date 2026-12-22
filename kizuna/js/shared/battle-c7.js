@@ -16,16 +16,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './data/monsters-c7.js?v=9507974a6014';
-import { BUFF_ACTS } from './buff-acts.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL } from './data/monsters-c7.js?v=a8f9a6908581';
+import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
 
-import { atbRate } from './battle.js?v=9507974a6014';
-import { canUse } from './ai.js?v=9507974a6014';
-import { AUTO_GUARD } from './battle-ch6.js?v=9507974a6014';
+import { atbRate } from './battle.js?v=a8f9a6908581';
+import { canUse } from './ai.js?v=a8f9a6908581';
+import { AUTO_GUARD } from './battle-ch6.js?v=a8f9a6908581';
 
-import { setupC7s, c7sTurnStart, c7sEffect, c7sPlan, c7sPub, c7sDamage, c7sKill } from './battle-c7s.js?v=9507974a6014';
+import { setupC7s, c7sTurnStart, c7sEffect, c7sPlan, c7sPub, c7sDamage, c7sKill } from './battle-c7s.js?v=a8f9a6908581';
 
 export { C7_GATE, C7_GATE_B, C7_TEMPLE, C7_SHELL };
 export const SWIRL = 'm7g_swirl';

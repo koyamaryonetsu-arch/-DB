@@ -7,13 +7,13 @@
 
 import {
 K5, HANONO_SEEN, KUMOI_VANES, KUMOI_JUNCTIONS, KUMOI_POS, HANONO_POS,
-} from '../maps/kumoi.js?v=9507974a6014';
+} from '../maps/kumoi.js?v=a8f9a6908581';
 import {
 RF, RUIN_FLOORS, RUIN_POS, RUIN_OUT, TILTS, SCALES, LADDER_FLAG, ruinMapId,
-} from '../maps/sink-ruin.js?v=9507974a6014';
-import { innSteps } from './inn.js?v=9507974a6014';
+} from '../maps/sink-ruin.js?v=a8f9a6908581';
+import { innSteps } from './inn.js?v=a8f9a6908581';
 
-import { soraneEarth, pipiEarth } from './story-earth.js?v=9507974a6014';
+import { soraneEarth, pipiEarth } from './story-earth.js?v=a8f9a6908581';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

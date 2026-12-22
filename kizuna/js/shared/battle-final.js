@@ -20,15 +20,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { NOCTO2, SOLITUS } from './data/monsters-final.js?v=9507974a6014';
-import { NOCTO_COMPANION, NOCTO_GUEST } from './data/companions-castle.js?v=9507974a6014';
-import { JOBS, jobBattlesForLevel } from './data/jobs.js?v=9507974a6014';
-import { newCharacter, expForLevel, fullHeal } from './stats.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { NOCTO2, SOLITUS } from './data/monsters-final.js?v=a8f9a6908581';
+import { NOCTO_COMPANION, NOCTO_GUEST } from './data/companions-castle.js?v=a8f9a6908581';
+import { JOBS, jobBattlesForLevel } from './data/jobs.js?v=a8f9a6908581';
+import { newCharacter, expForLevel, fullHeal } from './stats.js?v=a8f9a6908581';
 
-import { atbRate, pub, effAtk, effMag } from './battle.js?v=9507974a6014';
-import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=9507974a6014';
-import { trap, trappedAllies } from './battle-earth.js?v=9507974a6014';
+import { atbRate, pub, effAtk, effMag } from './battle.js?v=a8f9a6908581';
+import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=a8f9a6908581';
+import { trap, trappedAllies } from './battle-earth.js?v=a8f9a6908581';
 
 export { NOCTO2, SOLITUS };
 export const CALL = 'call';

@@ -9,22 +9,22 @@
 
 
 
-import { T } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { parseRows16 } from './past.js?v=9507974a6014';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=9507974a6014';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { parseRows16 } from './past.js?v=a8f9a6908581';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a8f9a6908581';
 import {
 BLUE1_ROWS, BLUE1_POS, BLUE2_ROWS, BLUE2_POS, WHITE1_ROWS, WHITE2_ROWS, WHITE3_ROWS, WHITE1_POS, WHITE2_POS, WHITE3_POS,
 WHITE1_OWLS, WHITE2_OWLS, WHITE1_ROOMS, WHITE2_ROOMS, cells10b, heightAt10b, HALL_ARRIVE10B, LAKE_STAIRS10B, LAKE_SIGN10B, LAKE_LAND10B,
 LAKE_SCENE10B, SHORE_STAIRS10B, PED_SO10B, PED_LA10B,
-} from './c10b-rows.js?v=9507974a6014';
+} from './c10b-rows.js?v=a8f9a6908581';
 import {
 C10B, C10B_ACT1, C10B_BLUE, C10B_WHITE, C10B_BONUS, C10B_PED, C10B_MAP, C10B_MAP_IDS, C10B_TABLE, C10B_CHEST_IDS, C10B_TRACKS,
 C10B_BLUE_BOSS_NAME, C10B_WHITE_BOSS_NAME,
-} from './c10b-flags.js?v=9507974a6014';
-import { PEDESTALS9C } from './c9c.js?v=9507974a6014';
-import { CRATER_FORK10A } from './c10a-rows.js?v=9507974a6014';
-import { c10bChest } from '../data/items-c10b.js?v=9507974a6014';
+} from './c10b-flags.js?v=a8f9a6908581';
+import { PEDESTALS9C } from './c9c.js?v=a8f9a6908581';
+import { CRATER_FORK10A } from './c10a-rows.js?v=a8f9a6908581';
+import { c10bChest } from '../data/items-c10b.js?v=a8f9a6908581';
 
 export const CH10B_MAPS = [...C10B_MAP_IDS];
 

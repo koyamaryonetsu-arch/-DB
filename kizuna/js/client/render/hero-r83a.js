@@ -13,7 +13,7 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=9507974a6014';
+import { mat, ramp, TH } from './hero-raster.js?v=a8f9a6908581';
 
 export const R83A_JOBS = ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'];
 

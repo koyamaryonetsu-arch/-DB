@@ -19,7 +19,7 @@
 
 
 
-import { mat, ramp, TH, mixC } from './hero-raster.js?v=9507974a6014';
+import { mat, ramp, TH, mixC } from './hero-raster.js?v=a8f9a6908581';
 
 export const R41B_JOBS = ['snow_queen', 'fifth_spirit'];
 

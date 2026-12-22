@@ -1,8 +1,8 @@
 
 
 
-import { rnd } from './axkit.js?v=9507974a6014';
-import { add, obj, text, arrow, UP, line, bg, fly, toss, hands, ground, above, pick, per, solo, partyTop, hitFx, tierShake, allyGlow } from './axfx-o5-kit.js?v=9507974a6014';
+import { rnd } from './axkit.js?v=a8f9a6908581';
+import { add, obj, text, arrow, UP, line, bg, fly, toss, hands, ground, above, pick, per, solo, partyTop, hitFx, tierShake, allyGlow } from './axfx-o5-kit.js?v=a8f9a6908581';
 
 const CONFETTI = ['#ff5a8a', '#ffe060', '#5ac8ff', '#7ae070', '#ffffff', '#ff9a3a'];
 const NOTE = ['#ffffff', '#ffe060', '#9ad8ff'];

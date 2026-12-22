@@ -10,11 +10,11 @@
 
 
 
-import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
-import { addMonsterEntry } from './party.js?v=9507974a6014';
-import { MONSTER_FRIENDS } from '../data/companions.js?v=9507974a6014';
+import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
+import { addMonsterEntry } from './party.js?v=a8f9a6908581';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=a8f9a6908581';
 
-import { giftNewsText } from './gift.js?v=9507974a6014';
+import { giftNewsText } from './gift.js?v=a8f9a6908581';
 
 export const TAVERN_NEWS_MAX = 10;
 

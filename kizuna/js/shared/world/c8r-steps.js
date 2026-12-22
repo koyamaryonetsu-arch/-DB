@@ -4,10 +4,10 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=9507974a6014';
-import { FIRE_STEPS } from '../maps/c8r-floor.js?v=9507974a6014';
-import { unstickAll } from './hazards.js?v=9507974a6014';
-import { partyOf } from './party.js?v=9507974a6014';
+import { MAPS } from '../maps/index.js?v=a8f9a6908581';
+import { FIRE_STEPS } from '../maps/c8r-floor.js?v=a8f9a6908581';
+import { unstickAll } from './hazards.js?v=a8f9a6908581';
+import { partyOf } from './party.js?v=a8f9a6908581';
 
 const fireFloor = (flag) => /^c8r_([a-z]+\d)_f\d+$/.exec(flag)?.[1] || null;
 

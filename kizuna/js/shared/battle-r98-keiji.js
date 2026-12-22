@@ -3,7 +3,7 @@
 
 
 
-import { reiLeft, reiMax } from './battle-r84a.js?v=9507974a6014';
+import { reiLeft, reiMax } from './battle-r84a.js?v=a8f9a6908581';
 
 
 export const KEIJI_AI = { last: 0.85, stop: 0.6, reigan: 0.5, siren: 0.5, kikikomi: 0.25, low: 2 };

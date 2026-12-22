@@ -6,10 +6,10 @@
 
 
 
-import { G3_FINE, capLife } from './axfx-g3-kit.js?v=9507974a6014';
-import { AX_G3_KIMETSU } from './axfx-g3-kimetsu.js?v=9507974a6014';
-import { AX_G3_RUROUNI } from './axfx-g3-rurouni.js?v=9507974a6014';
-import { AX_G3_SHOGUN } from './axfx-g3-shogun.js?v=9507974a6014';
+import { G3_FINE, capLife } from './axfx-g3-kit.js?v=a8f9a6908581';
+import { AX_G3_KIMETSU } from './axfx-g3-kimetsu.js?v=a8f9a6908581';
+import { AX_G3_RUROUNI } from './axfx-g3-rurouni.js?v=a8f9a6908581';
+import { AX_G3_SHOGUN } from './axfx-g3-shogun.js?v=a8f9a6908581';
 
 
 const guard = (defs) => Object.fromEntries(Object.entries(defs).map(([anim, d]) => [anim, {

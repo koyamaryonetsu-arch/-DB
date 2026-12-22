@@ -2,7 +2,7 @@
 
 
 
-import { softGlow, disc, rgba, clamp01, lerp, easeOut, easeIn, hash, rnd } from './axkit.js?v=9507974a6014';
+import { softGlow, disc, rgba, clamp01, lerp, easeOut, easeIn, hash, rnd } from './axkit.js?v=a8f9a6908581';
 
 const TAU = Math.PI * 2;
 

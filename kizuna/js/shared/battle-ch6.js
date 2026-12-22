@@ -16,21 +16,21 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { SAND_CLOCK, GEARDON } from './data/monsters-past.js?v=9507974a6014';
-import { BUFF_ACTS } from './buff-acts.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { SAND_CLOCK, GEARDON } from './data/monsters-past.js?v=a8f9a6908581';
+import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
 
-import { atbRate } from './battle.js?v=9507974a6014';
-import { canUse } from './ai.js?v=9507974a6014';
+import { atbRate } from './battle.js?v=a8f9a6908581';
+import { canUse } from './ai.js?v=a8f9a6908581';
 
-import { setupRoad, roadTurnStart, roadEffect, roadDamage, roadKnow, roadPub, ROAD_BIG } from './battle-road.js?v=9507974a6014';
+import { setupRoad, roadTurnStart, roadEffect, roadDamage, roadKnow, roadPub, ROAD_BIG } from './battle-road.js?v=a8f9a6908581';
 
-import { tokeiKnow, bellBefore } from './battle-tokei.js?v=9507974a6014';
+import { tokeiKnow, bellBefore } from './battle-tokei.js?v=a8f9a6908581';
 
-import { setupTokei6, tokei6TurnStart, tokei6TurnEnd, tokei6Effect, tokei6Know, tokei6Pub, collapseBefore } from './battle-tokei6.js?v=9507974a6014';
+import { setupTokei6, tokei6TurnStart, tokei6TurnEnd, tokei6Effect, tokei6Know, tokei6Pub, collapseBefore } from './battle-tokei6.js?v=a8f9a6908581';
 
-import { setupC7, c7TurnStart, c7Effect, c7Plan, c7Pub, c7Damage } from './battle-c7.js?v=9507974a6014';
+import { setupC7, c7TurnStart, c7Effect, c7Plan, c7Pub, c7Damage } from './battle-c7.js?v=a8f9a6908581';
 
 export { SAND_CLOCK, GEARDON };
 export const FALL = 'm6_sc_fall';

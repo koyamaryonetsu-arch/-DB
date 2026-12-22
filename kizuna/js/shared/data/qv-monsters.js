@@ -10,9 +10,12 @@
 
 
 
-import { tierMon, tierName } from './qv-tiers.js?v=9507974a6014';
-import { QV_ITEM } from './qv-items.js?v=9507974a6014';
+import { tierMon, tierName } from './qv-tiers.js?v=a8f9a6908581';
+import { QV_ITEM } from './qv-items.js?v=a8f9a6908581';
 
+
+
+export const QV_SOFT = { from: 0.6, k: 0.4, top: 0.9 };
 const BOSS_STATUS = { sleep: 0, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 
 export const QV_MON = {
@@ -26,7 +29,7 @@ export const MONSTERS_QV = {
 
 [QV_MON.deer]: {
 name: '黄金の角の大ジカ', short: '大ジカ', lv: 58, hp: 9800, mp: 200, str: 348, def: 196, agi: 132, mag: 195, exp: 9000, gold: 3000,
-race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'moss_deer', artScale: 1.25, drops: {}, dmgK: 0.8,
+race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'moss_deer', artScale: 1.25, drops: {}, dmgK: 0.8, soft: QV_SOFT,
 people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.58, 0.8, 0.88, 1, 1], spd: [0.7, 0.84, 1, 1, 1] },
 tint: { hueTo: 46, sat: 1.4, light: 1.15 },
 resist: { ...BOSS_STATUS, fire: 1.3, wind: 0.8, ice: 0.8 },
@@ -36,7 +39,7 @@ desc: '静か雪の森を歩く、金色の角の大きなシカ。角が光る�
 
 [QV_MON.bird]: {
 name: '青い火の鳥', short: '火の鳥', lv: 84, hp: 11000, mp: 400, str: 2400, def: 220, agi: 250, mag: 1000, exp: 18000, gold: 5000,
-race: 'beast', size: 'xl', flying: true, boss: true, turns: 1, speed: 2.3, hit: 'claw', art: 'ember_bird', artScale: 2.4, drops: {}, dmgK: 1.6,
+race: 'beast', size: 'xl', flying: true, boss: true, turns: 1, speed: 2.3, hit: 'claw', art: 'ember_bird', artScale: 2.4, drops: {}, dmgK: 1.6, soft: QV_SOFT,
 people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.27, 0.43, 0.55, 1, 1], spd: [0.55, 0.69, 0.86, 1, 1] },
 tint: { hueTo: 205, sat: 1.3, light: 1.1 },
 resist: { ...BOSS_STATUS, fire: 0.6, ice: 1.3, wind: 1.1, light: 1, dark: 1 },
@@ -46,7 +49,7 @@ desc: '夜の砂丘にだけ現れる、青い火をまとった大きな鳥。�
 
 [QV_MON.frog]: {
 name: '雨よびの大ガエル', short: '大ガエル', lv: 133, hp: 9000, mp: 400, str: 2060, def: 470, agi: 260, mag: 1100, exp: 60000, gold: 12000,
-race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'bite', art: 'c12c_frog', artScale: 1.6, drops: {}, dmgK: 1,
+race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'bite', art: 'c12c_frog', artScale: 1.6, drops: {}, dmgK: 1, soft: QV_SOFT,
 people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.5, 0.72, 0.88, 1, 1], spd: [0.7, 0.81, 0.9, 1, 1] },
 tint: { hueTo: 150, sat: 1.2, light: 1.05 },
 resist: { ...BOSS_STATUS, fire: 1.2, ice: 1, wind: 1, bolt: 1.2, light: 1, dark: 1 },
@@ -56,7 +59,7 @@ desc: 'かれ川の道の岩場にすむ、大きなカエル。鳴くと、遠�
 
 [QV_MON.crab]: {
 name: '七色こうらの大ガニ', short: '大ガニ', lv: 136, hp: 9500, mp: 300, str: 2100, def: 600, agi: 220, mag: 950, exp: 64000, gold: 13000,
-race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'slash', art: 'c12d_crab', artScale: 1.6, drops: {}, dmgK: 1.02,
+race: 'beast', size: 'xl', boss: true, turns: 1, speed: 3.0, hit: 'slash', art: 'c12d_crab', artScale: 1.6, drops: {}, dmgK: 1.02, soft: QV_SOFT,
 people: { hp: [0.3, 0.5, 0.75, 1, 1], atk: [0.52, 0.7, 0.86, 1, 1], spd: [0.69, 0.82, 0.9, 1, 1] },
 tint: { hueTo: 330, sat: 1.25, light: 1.1 },
 resist: { ...BOSS_STATUS, fire: 1, ice: 0.9, wind: 1, bolt: 1.3, light: 1, dark: 1 },
@@ -94,8 +97,8 @@ T(180, 46000, 1133, 480, 300, 1500, 2.18, 2, 1.3, ['mqv_sweep', 'mqv_crush', 'mq
 PH(0.5, '大ジカの角が、金色にもえ上がった！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
 ],
 [QV_MON.bird]: [
-T(100, 15000, 2520, 260, 280, 1200, 0.96, 1, 2.3, ['m8n_bs_flame', 'mqv_sweep'], null, 2),
-T(120, 19000, 2640, 300, 300, 1300, 0.91, 2, 1.3, ['mqv_sweep', 'mqv_crush'], null, 3),
+T(100, 15000, 2520, 260, 280, 1200, 1.01, 1, 2.3, ['m8n_bs_flame', 'mqv_sweep'], null, 2),
+T(120, 19000, 2640, 300, 300, 1300, 0.96, 2, 1.3, ['mqv_sweep', 'mqv_crush'], null, 3),
 T(150, 28000, 2760, 400, 320, 1400, 1.03, 2, 1.35, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel'],
 PH(0.5, '青い火の鳥の火が、白くかがやいた！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),
 T(180, 37000, 2880, 480, 340, 1500, 0.82, 2, 1.4, ['mqv_sweep', 'mqv_crush', 'mqv_bird_storm', 'mqv_dispel', 'mqv_roar', 'mqv_gather'],
@@ -110,7 +113,7 @@ T(180, 30000, 2472, 540, 320, 1500, 0.68, 2, 1.8, ['mqv_sweep', 'mqv_crush', 'mq
 PH(0.5, '大ガエルが鳴くと、空が真っ暗になった！\n動きが、とても速くなった！', { turns: 3, buff: { atk: 1.15 } }), 8),
 ],
 [QV_MON.crab]: [
-T(148, 13000, 2205, 620, 240, 1100, 1.04, 1, 3.0, ['mqv_sweep'], null, 2),
+T(148, 13000, 2205, 620, 240, 1100, 1.08, 1, 3.0, ['mqv_sweep'], null, 2),
 T(158, 17000, 2310, 640, 250, 1200, 0.95, 2, 1.65, ['mqv_sweep', 'mqv_crush'], null, 3),
 T(168, 23000, 2415, 660, 260, 1300, 0.89, 2, 1.75, ['mqv_sweep', 'mqv_crush', 'mqv_crab_wave', 'mqv_dispel'],
 PH(0.5, '大ガニのこうらが、七色にまぶしく光った！\n力が、どんどんわいてくる…！', { buff: { atk: 1.2 } }), 5),

@@ -8,7 +8,7 @@
 
 
 
-import { fit, bez } from './ch3-draw.js?v=9507974a6014';
+import { fit, bez } from './ch3-draw.js?v=a8f9a6908581';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

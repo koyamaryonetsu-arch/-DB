@@ -2,7 +2,7 @@
 
 
 
-import { fit } from './ch3-draw.js?v=9507974a6014';
+import { fit } from './ch3-draw.js?v=a8f9a6908581';
 
 
 const COG = {

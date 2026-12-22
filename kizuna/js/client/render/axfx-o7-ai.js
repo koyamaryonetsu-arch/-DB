@@ -1,8 +1,8 @@
 
 
 
-import { obj, fly, text, bg, hex, reticle, hands, ground, above, per, partyTop, hitFx, allyGlow, upArrow, zap } from './axfx-o7-kit.js?v=9507974a6014';
-import { rnd } from './axkit.js?v=9507974a6014';
+import { obj, fly, text, bg, hex, reticle, hands, ground, above, per, partyTop, hitFx, allyGlow, upArrow, zap } from './axfx-o7-kit.js?v=a8f9a6908581';
+import { rnd } from './axkit.js?v=a8f9a6908581';
 
 const TEAL = '#20d0c8';
 const CYAN = ['#ffffff', '#c8fff8', '#20d0c8'];

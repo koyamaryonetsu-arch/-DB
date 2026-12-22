@@ -5,24 +5,24 @@
 
 
 
-import { spark } from './ch3-draw.js?v=9507974a6014';
+import { spark } from './ch3-draw.js?v=a8f9a6908581';
 
-import { WORK2_NPC_LOOKS, addWork2Art, addWork2VehicleArt } from './work2-art.js?v=9507974a6014';
+import { WORK2_NPC_LOOKS, addWork2Art, addWork2VehicleArt } from './work2-art.js?v=a8f9a6908581';
 
-import { WORK3_NPC_LOOKS, addWork3Art } from './work3-art.js?v=9507974a6014';
+import { WORK3_NPC_LOOKS, addWork3Art } from './work3-art.js?v=a8f9a6908581';
 
-import { WORK4_NPC_LOOKS, addWork4Art } from './work4-art.js?v=9507974a6014';
+import { WORK4_NPC_LOOKS, addWork4Art } from './work4-art.js?v=a8f9a6908581';
 
-import { WORK5_NPC_LOOKS, addWork5Art } from './work5-art.js?v=9507974a6014';
+import { WORK5_NPC_LOOKS, addWork5Art } from './work5-art.js?v=a8f9a6908581';
 
-import { WORK6_NPC_LOOKS, addWork6Art } from './work6-art.js?v=9507974a6014';
+import { WORK6_NPC_LOOKS, addWork6Art } from './work6-art.js?v=a8f9a6908581';
 
-import { WORK7_NPC_LOOKS, addWork7Art } from './work7-art.js?v=9507974a6014';
+import { WORK7_NPC_LOOKS, addWork7Art } from './work7-art.js?v=a8f9a6908581';
 
-import { WORK8_NPC_LOOKS, addWork8Art } from './work8-art.js?v=9507974a6014';
+import { WORK8_NPC_LOOKS, addWork8Art } from './work8-art.js?v=a8f9a6908581';
 
-import { addWork9Art } from './work9-art.js?v=9507974a6014';
-import { addWork10Art } from './work10-art.js?v=9507974a6014';
+import { addWork9Art } from './work9-art.js?v=a8f9a6908581';
+import { addWork10Art } from './work10-art.js?v=a8f9a6908581';
 
 
 export const WORK_NPC_LOOKS = {

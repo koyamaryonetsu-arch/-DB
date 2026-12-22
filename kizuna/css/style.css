@@ -2099,6 +2099,11 @@ padding: 0.7em 1em;
 .quest-now.small-now .qn + .qn { margin-top: 0.15em; padding-top: 0.15em; }
 .quest-now.small-now span.small { padding-left: 0; }
 .quest-now.small-now .qn-next { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.quest-now h3 { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; }
+.quest-now.has-more { cursor: pointer; }
+.quest-now .qn-more { flex: none; font-size: var(--fs-small); padding: 0.1em 0.7em; min-height: 0; letter-spacing: 0; white-space: nowrap; }
+.quest-now .qn-more .qn-r1, .quest-now .qn-more.big-only { display: none; }
 .quest-now .qn + .qn { margin-top: 0.45em; padding-top: 0.45em; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
 .quest-now .qn-next { padding-left: 1.1em; }
 .quest-now .small { padding-left: 1.4em; }
@@ -2117,6 +2122,20 @@ border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; background: rgb
 .choice.has-info .q { margin-bottom: 0.2em; }
 .choice.has-info .menu .item { min-height: 2.05em; padding-top: 0.1em; padding-bottom: 0.1em; line-height: 1.25; }
 .choice.has-info .choice-info { font-size: calc(var(--fs) * 0.92); line-height: 1.4; padding: 0.35em 0.7em; }
+
+body.big-text .choice.has-info .menu { flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 0; scroll-padding-bottom: 2.4em; }
+body.big-text .choice.has-info .menu .item { flex: 0 0 100%; line-height: 1.18; }
+body.big-text .choice.has-info .menu .item.ch-nav { flex: 1 1 auto; position: sticky; bottom: 0; z-index: 1; background: #0b0b1e; border-bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.3); font-size: 0.86em; padding-left: 1.3em; padding-right: 0.2em; white-space: nowrap; }
+body.big-text .choice.has-info .menu .item.ch-nav.sel { background: #26263c; }
+body.big-text .choice.has-info .menu .item.ch-nav::before { left: 0.3em; }
+body.big-text .choice.has-info .choice-info { font-size: calc(var(--fs) * 0.82); line-height: 1.32; }
+
+body.big-text .quest-now.small-now .qn + .qn { display: none; }
+body.big-text .quest-now.small-now .qn-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.big-text .quest-now.small-now .qn-more.big-only { display: inline-block; }
+body.big-text .quest-now.small-now .qn-more .qn-r { display: none; }
+body.big-text .quest-now.small-now .qn-more .qn-r1 { display: inline; }
+body.big-text .items-view.has-now > .menu { min-height: 4.4em; }
 }
 
 

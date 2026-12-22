@@ -5,10 +5,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand } from './pixel.js?v=a8f9a6908581';
 
-import { C8B_PAINTERS, C8B_FRAMES, C8B_SPEED, C8B_FLOOR_H, c8bBlockSpec, C8B_PROPS, C8B_PROPS_KEEP, C8B_THEMES } from './tiles-c8b.js?v=9507974a6014';
+import { C8B_PAINTERS, C8B_FRAMES, C8B_SPEED, C8B_FLOOR_H, c8bBlockSpec, C8B_PROPS, C8B_PROPS_KEEP, C8B_THEMES } from './tiles-c8b.js?v=a8f9a6908581';
 
 const ST = { d: '#2a2848', b: '#4a4a78', l: '#7a7aa8', hl: '#a8a8d0', ln: '#1e1c38' }; // 月の 王宮の 石
 const SV = { d: '#6a7088', b: '#c8d0e4', l: '#eef2ff', w: '#ffffff' }; // 銀

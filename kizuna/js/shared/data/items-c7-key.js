@@ -5,15 +5,15 @@
 
 
 
-import { MIKO_LETTER } from '../maps/c7-flags.js?v=9507974a6014';
-import { KEEPER_LETTER } from '../maps/c7s-flags.js?v=9507974a6014';
-import { SPIRIT_LETTER } from '../maps/c7i-flags.js?v=9507974a6014';
+import { MIKO_LETTER } from '../maps/c7-flags.js?v=a8f9a6908581';
+import { KEEPER_LETTER } from '../maps/c7s-flags.js?v=a8f9a6908581';
+import { SPIRIT_LETTER } from '../maps/c7i-flags.js?v=a8f9a6908581';
 
-import { NADIA_LETTER } from '../maps/c8a-flags.js?v=9507974a6014';
+import { NADIA_LETTER } from '../maps/c8a-flags.js?v=a8f9a6908581';
 
-import { MIKO_LETTER8B } from '../maps/c8b-flags.js?v=9507974a6014';
+import { MIKO_LETTER8B } from '../maps/c8b-flags.js?v=a8f9a6908581';
 
-import { POCO_LETTER8C } from '../maps/c8c-flags.js?v=9507974a6014';
+import { POCO_LETTER8C } from '../maps/c8c-flags.js?v=a8f9a6908581';
 
 
 export const C7_KEY_ITEMS = {

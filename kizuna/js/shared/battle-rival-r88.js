@@ -7,12 +7,12 @@
 
 
 
-import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { strengthenEnemy } from './data/difficulty.js?v=9507974a6014';
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { phantomStats, phantomSkills, HEAL_BELOW, HEAL_CAP } from './battle-trial.js?v=9507974a6014';
-import { rivalMembers, sigId, sigChargeId, SIG_AT, SIG_AFTER, SAME_WORDS, doorOf } from './data/rivals-r88.js?v=9507974a6014';
+import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { strengthenEnemy } from './data/difficulty.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { phantomStats, phantomSkills, HEAL_BELOW, HEAL_CAP } from './battle-trial.js?v=a8f9a6908581';
+import { rivalMembers, sigId, sigChargeId, SIG_AT, SIG_AFTER, SAME_WORDS, doorOf } from './data/rivals-r88.js?v=a8f9a6908581';
 
 
 export const GROUP_HP = { 2: 0.6, 3: 0.45 };

@@ -3,7 +3,7 @@
 
 
 
-import { makeRng } from '../rng.js?v=9507974a6014';
+import { makeRng } from '../rng.js?v=a8f9a6908581';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 const JST_MS = 9 * 60 * 60 * 1000;

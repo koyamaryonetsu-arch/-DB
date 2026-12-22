@@ -1,7 +1,7 @@
 
 
-import { rnd, pal } from './axkit.js?v=9507974a6014';
-import { add, obj, txt, bg, claw, whirl, rays, hands, ground, above, per, upMark, downMark, fist, angTo } from './axfx-o2-kit.js?v=9507974a6014';
+import { rnd, pal } from './axkit.js?v=a8f9a6908581';
+import { add, obj, txt, bg, claw, whirl, rays, hands, ground, above, per, upMark, downMark, fist, angTo } from './axfx-o2-kit.js?v=a8f9a6908581';
 
 const FIRE_P = pal('fire');
 

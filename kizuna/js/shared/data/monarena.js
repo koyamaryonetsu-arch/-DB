@@ -14,8 +14,8 @@
 
 
 
-import { registerVariant } from './variants.js?v=9507974a6014';
-import { MONSTERS } from './monsters.js?v=9507974a6014';
+import { registerVariant } from './variants.js?v=a8f9a6908581';
+import { MONSTERS } from './monsters.js?v=a8f9a6908581';
 
 
 export const SNAP_KEYS = ['species', 'name', 'level', 'plus', 'color', 'bonus', 'seeds', 'equip', 'gearFx', 'inherit', 'tactics', 'autoOff', 'ranked'];

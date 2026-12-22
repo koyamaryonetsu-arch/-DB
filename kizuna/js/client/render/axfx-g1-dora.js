@@ -1,7 +1,7 @@
 
 
-import { org, selfAt, N, darken, bg, ball, mark, prop, fist, boom, path, ghost, wind, cone, arc, air, flower, TAU, lerp } from './axfx-g1-lib.js?v=9507974a6014';
-import { kiHit } from './axfx-g1-dbz.js?v=9507974a6014';
+import { org, selfAt, N, darken, bg, ball, mark, prop, fist, boom, path, ghost, wind, cone, arc, air, flower, TAU, lerp } from './axfx-g1-lib.js?v=a8f9a6908581';
+import { kiHit } from './axfx-g1-dbz.js?v=a8f9a6908581';
 
 const DORA = { main: '#2a9aff', glow: '#bfe4ff', core: '#ffffff', list: ['#ffffff', '#bfe4ff', '#2a9aff'] };
 const STAR = { main: '#ffffff', glow: '#ffe066', core: '#ffffff', list: ['#ffffff', '#ffe066', '#ffb03a'] };

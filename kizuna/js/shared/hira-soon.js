@@ -4,9 +4,9 @@
 
 
 
-import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { hiraAllowed, weaponOk } from './stats.js?v=9507974a6014';
+import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { hiraAllowed, weaponOk } from './stats.js?v=a8f9a6908581';
 
 export const HIRA_SOON_TEXT = 'もうすぐひらめきそう！';
 

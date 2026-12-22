@@ -9,13 +9,13 @@
 
 
 
-import { S, N } from './fq-common.js?v=9507974a6014';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=9507974a6014';
+import { S, N } from './fq-common.js?v=a8f9a6908581';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=a8f9a6908581';
 import {
 F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot,
-at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob, bossCome,
-} from './jq-kit.js?v=9507974a6014';
-import { POL_TRAIL, KID_FOUND } from '../maps/job-quests2.js?v=9507974a6014';
+at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob, bossCome, koBoss, koEnd,
+} from './jq-kit.js?v=a8f9a6908581';
+import { POL_TRAIL, KID_FOUND } from '../maps/job-quests2.js?v=a8f9a6908581';
 
 
 const leftOf = (x, q, names) => q.clues.map((c, i) => (!x.flag(F(q, c.k)) ? names[i] : null)).filter(Boolean);
@@ -318,7 +318,15 @@ return [
 };
 const kidBossTalk = {
 pre: [],
-win: [...N('大ザルの分身が、ぽんっと消えた。', '大ザルは、目を回して、座りこんだ…。'), ...S(MONKEY, 'ウ、ウキ〜…。まいった…。')],
+win: [...later(() => {
+const b = at('jq_kid_bossmon'), c = [[-1.8, 0.3], [1.8, 0.3]].map(([dx, dy]) => ({ x: b.x + dx, y: b.y + dy }));
+return [
+look({ x: b.x, y: b.y - 0.5 }), ...['b', 'c0', 'c1'].map((id, i) => put(id, 'mon:jq_b_monkey', [b, ...c][i], { shadow: i === 0 })), W(500),
+['sfx', 'item'], ...c.map((p, i) => put(`s${i}`, 'mon:jq_smoke', p, { shadow: false })), ...rm('c0', 'c1'), W(450), ...rm('s0', 's1'),
+...N('大ザルの分身が、ぽんっと消えた。'), ...rm('b'), ...koBoss(b, 'jq_b_monkey', { dx: -2 }),
+...N('大ザルは、目を回して、座りこんだ…。'), ...S(MONKEY, 'ウ、ウキ〜…。まいった…。'), ...koEnd(), ['look'],
+];
+})],
 lose: [...N('大ザルは、3びきに分かれて、木の上でキキキと笑っている…。'), ...S(TAKERU, '（本物の足元にだけ、影があるんだ！\nリコーダーの音で、ねむくなるかも！）')],
 };
 const kidBoss = bossSpot(QK, { name: '大ザル', again: ['いたずら大ザルが、広場の木の上で、キキキと笑っている！'], ...kidBossTalk });
@@ -445,7 +453,10 @@ return [
 };
 const cookBossTalk = {
 pre: [],
-win: [...N('大モグラは、おなかを出して、ひっくり返った。', '「…もう、食べられないモグ…」'), ...S(KOTOKO, '食料庫の材料を食べたのは、あんただったんだね！')],
+win: [...later(() => {
+const b = at('jq_cook_bossmon');
+return [...koBoss(b, 'jq_b_mole', { flip: true, dx: 2 }), ...N('大モグラは、おなかを出して、ひっくり返った。', '「…もう、食べられないモグ…」'), ...S(KOTOKO, '食料庫の材料を食べたのは、あんただったんだね！'), ...koEnd(), ['look']];
+})],
 lose: [...N('大モグラは、なべぶたをかぶって、なべの周りをぐるぐる回っている…。'), ...S(KOTOKO, '（あいつは、炎に、とても弱いはずだよ！\n元気をつまみ食いされたら、すぐ回復するんだよ！）')],
 };
 const cookBoss = bossSpot(QC, { name: '大モグラ', again: ['くいしんぼうの大モグラが、大なべの周りを、くんくんかぎ回っている！'], ...cookBossTalk });
@@ -650,7 +661,10 @@ return [
 };
 const ballBossTalk = {
 pre: [],
-win: [...N('大ガエルは、目を回して、マウンドにひっくり返った。', '「…ゲコ。参ったゲコ…」'), ...S(GON, '勝負は、ついたな！')],
+win: [...later(() => {
+const b = at('jq_ball_bossmon');
+return [...koBoss(b, 'jq_b_frog', { flip: true }), ...N('大ガエルは、目を回して、マウンドにひっくり返った。', '「…ゲコ。参ったゲコ…」'), ...S(GON, '勝負は、ついたな！'), ...koEnd(), ['look']];
+})],
 lose: [...N('大ガエルは、マウンドの上で、ゲコゲコと笑っている…。'), ...S(GON, '（大きくふりかぶったら、大魔球が来る！\nその前に、大きな一撃で、止めるんだ！）')],
 };
 const ballPitcher = () => S(FROG, 'ゲコゲコ。おれさまの魔球が、打てるゲコ？\nホームベースに立ってみるゲコ！');

@@ -58,3 +58,21 @@ t.popAt = now;
 const w = Math.min(t.side === 'ally' ? 26 : 40, 16 + String(text).length * 7);
 return [[0, 0], [w, 12], [-w, 12]][t.popN];
 }
+
+
+
+
+
+export function clearPop(live, box, now, o = {}) {
+for (let i = live.length - 1; i >= 0; i--) if (live[i].until <= now) live.splice(i, 1);
+
+const hit = (dy, sum) => live.some((b) => (sum ? b.sum : o.own || b.id !== box.id) && Math.abs(b.x - box.x) < (b.w + box.w) / 2 && Math.abs(b.y - (box.y + dy)) < (b.h + box.h) / 2);
+const top = o.top ?? -Infinity, bottom = o.bottom ?? Infinity;
+const free = (sum) => [0, 1, -1, 2, -2, 3, -3].map((k) => k * box.h).find((d) => {
+const y = box.y + d;
+return !(d && (y - box.h / 2 < top || y + box.h / 2 > bottom)) && !hit(d, sum);
+});
+const dy = free(false) ?? (o.own ? free(true) : undefined) ?? 0;
+live.push({ ...box, y: box.y + dy, sum: !!o.own, until: now + POP_SHOW });
+return dy;
+}

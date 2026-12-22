@@ -8,65 +8,65 @@
 
 
 
-import { HIRA_JOB_ABILITIES, HIRAMEKI_JOBS } from './hirameki-jobs.js?v=9507974a6014';
+import { HIRA_JOB_ABILITIES, HIRAMEKI_JOBS } from './hirameki-jobs.js?v=a8f9a6908581';
 
-import { HIRA_R27_ABILITIES, HIRAMEKI_R27 } from './hirameki-r27.js?v=9507974a6014';
+import { HIRA_R27_ABILITIES, HIRAMEKI_R27 } from './hirameki-r27.js?v=a8f9a6908581';
 
-import { HIRA_R29_ABILITIES, HIRAMEKI_R29 } from './hirameki-r29.js?v=9507974a6014';
+import { HIRA_R29_ABILITIES, HIRAMEKI_R29 } from './hirameki-r29.js?v=a8f9a6908581';
 
-import { HIRA_R33_ABILITIES, HIRAMEKI_R33 } from './hirameki-r33.js?v=9507974a6014';
+import { HIRA_R33_ABILITIES, HIRAMEKI_R33 } from './hirameki-r33.js?v=a8f9a6908581';
 
-import { HIRA_R40_ABILITIES, HIRAMEKI_R40 } from './hirameki-r40.js?v=9507974a6014';
+import { HIRA_R40_ABILITIES, HIRAMEKI_R40 } from './hirameki-r40.js?v=a8f9a6908581';
 
-import { HIRA_R41B_ABILITIES, HIRAMEKI_R41B } from './hirameki-r41b.js?v=9507974a6014';
+import { HIRA_R41B_ABILITIES, HIRAMEKI_R41B } from './hirameki-r41b.js?v=a8f9a6908581';
 
-import { HIRA_R41A_ABILITIES, HIRAMEKI_R41A } from './hirameki-r41a.js?v=9507974a6014';
+import { HIRA_R41A_ABILITIES, HIRAMEKI_R41A } from './hirameki-r41a.js?v=a8f9a6908581';
 
-import { HIRA_R43J_ABILITIES, HIRAMEKI_R43J } from './hirameki-r43j.js?v=9507974a6014';
+import { HIRA_R43J_ABILITIES, HIRAMEKI_R43J } from './hirameki-r43j.js?v=a8f9a6908581';
 
-import { HIRA_WEATHER_ABILITIES, HIRAMEKI_WEATHER } from './hirameki-weather.js?v=9507974a6014';
+import { HIRA_WEATHER_ABILITIES, HIRAMEKI_WEATHER } from './hirameki-weather.js?v=a8f9a6908581';
 
-import { HIRA_PHANTOM_C_ABILITIES, HIRAMEKI_PHANTOM_C } from './hirameki-phantom-c.js?v=9507974a6014';
+import { HIRA_PHANTOM_C_ABILITIES, HIRAMEKI_PHANTOM_C } from './hirameki-phantom-c.js?v=a8f9a6908581';
 
-import { HIRA_PHANTOM_A_ABILITIES, HIRAMEKI_PHANTOM_A } from './hirameki-phantom-a.js?v=9507974a6014';
+import { HIRA_PHANTOM_A_ABILITIES, HIRAMEKI_PHANTOM_A } from './hirameki-phantom-a.js?v=a8f9a6908581';
 
-import { HIRA_PHANTOM_B_ABILITIES, HIRAMEKI_PHANTOM_B } from './hirameki-phantom-b.js?v=9507974a6014';
+import { HIRA_PHANTOM_B_ABILITIES, HIRAMEKI_PHANTOM_B } from './hirameki-phantom-b.js?v=a8f9a6908581';
 
-import { HIRA_R66B_ABILITIES, HIRAMEKI_R66B } from './hirameki-r66b.js?v=9507974a6014';
+import { HIRA_R66B_ABILITIES, HIRAMEKI_R66B } from './hirameki-r66b.js?v=a8f9a6908581';
 
-import { HIRA_R66A_ABILITIES, HIRAMEKI_R66A } from './hirameki-r66a.js?v=9507974a6014';
+import { HIRA_R66A_ABILITIES, HIRAMEKI_R66A } from './hirameki-r66a.js?v=a8f9a6908581';
 
-import { HIRA_R66C_ABILITIES, HIRAMEKI_R66C } from './hirameki-r66c.js?v=9507974a6014';
+import { HIRA_R66C_ABILITIES, HIRAMEKI_R66C } from './hirameki-r66c.js?v=a8f9a6908581';
 
-import { HIRA_R66D_ABILITIES, HIRAMEKI_R66D } from './hirameki-r66d.js?v=9507974a6014';
+import { HIRA_R66D_ABILITIES, HIRAMEKI_R66D } from './hirameki-r66d.js?v=a8f9a6908581';
 
-import { HIRA_R66E1_ABILITIES, HIRAMEKI_R66E1 } from './hirameki-r66e1.js?v=9507974a6014';
+import { HIRA_R66E1_ABILITIES, HIRAMEKI_R66E1 } from './hirameki-r66e1.js?v=a8f9a6908581';
 
-import { HIRA_R66E2_ABILITIES, HIRAMEKI_R66E2 } from './hirameki-r66e2.js?v=9507974a6014';
+import { HIRA_R66E2_ABILITIES, HIRAMEKI_R66E2 } from './hirameki-r66e2.js?v=a8f9a6908581';
 
-import { HIRA_R82A_ABILITIES, HIRAMEKI_R82A } from './hirameki-r82a.js?v=9507974a6014';
+import { HIRA_R82A_ABILITIES, HIRAMEKI_R82A } from './hirameki-r82a.js?v=a8f9a6908581';
 
-import { HIRA_R82B_ABILITIES, HIRAMEKI_R82B } from './hirameki-r82b.js?v=9507974a6014';
+import { HIRA_R82B_ABILITIES, HIRAMEKI_R82B } from './hirameki-r82b.js?v=a8f9a6908581';
 
-import { HIRA_R83B_ABILITIES, HIRAMEKI_R83B } from './hirameki-r83b.js?v=9507974a6014';
+import { HIRA_R83B_ABILITIES, HIRAMEKI_R83B } from './hirameki-r83b.js?v=a8f9a6908581';
 
-import { HIRA_R83A_ABILITIES, HIRAMEKI_R83A } from './hirameki-r83a.js?v=9507974a6014';
+import { HIRA_R83A_ABILITIES, HIRAMEKI_R83A } from './hirameki-r83a.js?v=a8f9a6908581';
 
-import { HIRA_R84B_ABILITIES, HIRAMEKI_R84B } from './hirameki-r84b.js?v=9507974a6014';
+import { HIRA_R84B_ABILITIES, HIRAMEKI_R84B } from './hirameki-r84b.js?v=a8f9a6908581';
 
-import { HIRA_R84A_ABILITIES, HIRAMEKI_R84A } from './hirameki-r84a.js?v=9507974a6014';
+import { HIRA_R84A_ABILITIES, HIRAMEKI_R84A } from './hirameki-r84a.js?v=a8f9a6908581';
 
-import { HIRA_R85B_ABILITIES, HIRAMEKI_R85B } from './hirameki-r85b.js?v=9507974a6014';
+import { HIRA_R85B_ABILITIES, HIRAMEKI_R85B } from './hirameki-r85b.js?v=a8f9a6908581';
 
-import { HIRA_R85A_ABILITIES, HIRAMEKI_R85A } from './hirameki-r85a.js?v=9507974a6014';
+import { HIRA_R85A_ABILITIES, HIRAMEKI_R85A } from './hirameki-r85a.js?v=a8f9a6908581';
 
-import { HIRA_R86B_ABILITIES, HIRAMEKI_R86B } from './hirameki-r86b.js?v=9507974a6014';
+import { HIRA_R86B_ABILITIES, HIRAMEKI_R86B } from './hirameki-r86b.js?v=a8f9a6908581';
 
-import { HIRA_R86A_ABILITIES, HIRAMEKI_R86A } from './hirameki-r86a.js?v=9507974a6014';
+import { HIRA_R86A_ABILITIES, HIRAMEKI_R86A } from './hirameki-r86a.js?v=a8f9a6908581';
 
-import { KIZUNA_HIRA_ABILITIES, KIZUNA_HIRAMEKI } from './kizuna.js?v=9507974a6014';
+import { KIZUNA_HIRA_ABILITIES, KIZUNA_HIRAMEKI } from './kizuna.js?v=a8f9a6908581';
 
-import { HIRA_R88M_ABILITIES, HIRAMEKI_R88M } from './hirameki-r88m.js?v=9507974a6014';
+import { HIRA_R88M_ABILITIES, HIRAMEKI_R88M } from './hirameki-r88m.js?v=a8f9a6908581';
 
 
 export const HIRA_ABILITIES = {

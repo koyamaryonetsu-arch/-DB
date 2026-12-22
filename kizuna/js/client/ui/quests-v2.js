@@ -1,8 +1,8 @@
 
 
 
-import { el, toast, confirmBox } from './dom.js?v=9507974a6014';
-import { qvScreen, qvTitles } from '../../shared/data/quests-v2.js?v=9507974a6014';
+import { el, toast, confirmBox } from './dom.js?v=a8f9a6908581';
+import { qvScreen, qvTitles } from '../../shared/data/quests-v2.js?v=a8f9a6908581';
 
 const CSS = `
 .qdot.qv { background: #ff9a3a; }

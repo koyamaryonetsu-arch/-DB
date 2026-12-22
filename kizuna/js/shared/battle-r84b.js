@@ -31,9 +31,9 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=9507974a6014';
-import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
+import { JOBS } from './data/jobs.js?v=a8f9a6908581';
+import { R84B_FORM_ATB } from './data/abilities-r84b.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
 
 export const R84B_LINE = ['musabetsu_student', 'ranma', 'hiryu_master'];
 

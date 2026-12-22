@@ -12,13 +12,13 @@
 
 
 
-import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js?v=9507974a6014';
-import { ABILITIES } from '../data/abilities.js?v=9507974a6014';
-import { HIRAMEKI } from '../data/hirameki.js?v=9507974a6014';
-import { DUAL_TECHS, dualSize } from '../data/dual.js?v=9507974a6014';
-import { abilityLabel } from '../ability-label.js?v=9507974a6014';
-import { jobLabel } from '../job-label.js?v=9507974a6014';
-import { comboJobNames } from '../stats.js?v=9507974a6014';
+import { JOBS, TIER_NAMES, jobReqText, BODY_NAMES } from '../data/jobs.js?v=a8f9a6908581';
+import { ABILITIES } from '../data/abilities.js?v=a8f9a6908581';
+import { HIRAMEKI } from '../data/hirameki.js?v=a8f9a6908581';
+import { DUAL_TECHS, dualSize } from '../data/dual.js?v=a8f9a6908581';
+import { abilityLabel } from '../ability-label.js?v=a8f9a6908581';
+import { jobLabel } from '../job-label.js?v=a8f9a6908581';
+import { comboJobNames } from '../stats.js?v=a8f9a6908581';
 
 export const BOARD_MAX = 200;
 

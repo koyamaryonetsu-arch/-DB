@@ -9,10 +9,10 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { GAIA, GAIA_BODY, GAIA_TAIL } from './data/monsters-kumoi.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { GAIA, GAIA_BODY, GAIA_TAIL } from './data/monsters-kumoi.js?v=a8f9a6908581';
 
-import { atbRate } from './battle.js?v=9507974a6014';
+import { atbRate } from './battle.js?v=a8f9a6908581';
 
 export { GAIA, GAIA_BODY, GAIA_TAIL };
 

@@ -5,10 +5,10 @@
 
 
 
-import { C9B_DEDEDON, C9B_DISHES, C9B_MIMIZU } from './monsters-c9b.js?v=9507974a6014';
-import { C9B_BATTLE, C9B_TRACKS } from '../maps/c9b-flags.js?v=9507974a6014';
+import { C9B_DEDEDON, C9B_DISHES, C9B_MIMIZU } from './monsters-c9b.js?v=a8f9a6908581';
+import { C9B_BATTLE, C9B_TRACKS } from '../maps/c9b-flags.js?v=a8f9a6908581';
 
-import './boss-hints-c9b.js?v=9507974a6014';
+import './boss-hints-c9b.js?v=a8f9a6908581';
 
 export const ENCOUNTERS_C9B = {
 t9b_shaft: [

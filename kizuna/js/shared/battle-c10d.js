@@ -26,16 +26,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js?v=9507974a6014';
-import { NARASU } from './data/abilities-c10d.js?v=9507974a6014';
-import { C10D_B as C10D, C10D_POWER_B as C10D_POWER } from './maps/c10d-flags.js?v=9507974a6014';
-import { TERU } from './data/abilities-c9b.js?v=9507974a6014';
-import { SONG } from './data/abilities-c9d.js?v=9507974a6014';
-import { canUse } from './ai.js?v=9507974a6014';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=9507974a6014';
-import { mirrorCopy, mirrorSkillOk } from './battle-temple.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js?v=a8f9a6908581';
+import { NARASU } from './data/abilities-c10d.js?v=a8f9a6908581';
+import { C10D_B as C10D, C10D_POWER_B as C10D_POWER } from './maps/c10d-flags.js?v=a8f9a6908581';
+import { TERU } from './data/abilities-c9b.js?v=a8f9a6908581';
+import { SONG } from './data/abilities-c9d.js?v=a8f9a6908581';
+import { canUse } from './ai.js?v=a8f9a6908581';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=a8f9a6908581';
+import { mirrorCopy, mirrorSkillOk } from './battle-temple.js?v=a8f9a6908581';
 
 export { NARASU };
 export const MARK = 'm10d_mark';

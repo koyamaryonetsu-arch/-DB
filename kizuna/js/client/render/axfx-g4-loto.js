@@ -1,7 +1,7 @@
 
 
-import { pal, rnd } from './axkit.js?v=9507974a6014';
-import { add, bg, darken, hands, ground, per, solo, ringPts } from './axfx-g4-kit.js?v=9507974a6014';
+import { pal, rnd } from './axkit.js?v=a8f9a6908581';
+import { add, bg, darken, hands, ground, per, solo, ringPts } from './axfx-g4-kit.js?v=a8f9a6908581';
 
 const GOLD = { main: '#ffd23a', glow: '#fff0a0', core: '#ffffff', list: ['#ffd23a', '#fff6b0', '#ffffff'] };
 const DEIN = { color: '#e8f4ff', glow: '#ffd23a', core: '#ffffff' };

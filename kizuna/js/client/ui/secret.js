@@ -1,8 +1,8 @@
 
 
 
-import { el, ListMenu } from './dom.js?v=9507974a6014';
-import { sdDate, sdStartText } from '../../shared/data/secret.js?v=9507974a6014';
+import { el, ListMenu } from './dom.js?v=a8f9a6908581';
+import { sdDate, sdStartText } from '../../shared/data/secret.js?v=a8f9a6908581';
 
 export function sdBoardUI(game, data) {
 return new Promise((resolve) => {

@@ -6,10 +6,10 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { C8, ARRIVE8, ENTRY8, KING8, LETTER8, LETTER8_SIDE, C7_FIELD_ID, SOUTH_ID, STAIR8 } from './c8a-flags.js?v=9507974a6014';
-import { c8aArrive, c8aMapId } from './c8a-palace.js?v=9507974a6014';
+import { T, TILE_INFO } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { C8, ARRIVE8, ENTRY8, KING8, LETTER8, LETTER8_SIDE, C7_FIELD_ID, SOUTH_ID, STAIR8 } from './c8a-flags.js?v=a8f9a6908581';
+import { c8aArrive, c8aMapId } from './c8a-palace.js?v=a8f9a6908581';
 
 const KX = 15, KY = 84;
 const K = (x, y) => ({ x: KX + x, y: KY + y });

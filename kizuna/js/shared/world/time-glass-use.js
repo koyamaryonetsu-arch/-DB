@@ -1,8 +1,8 @@
 
 
 
-import { ScriptRun } from './scripts.js?v=9507974a6014';
-import { glassCheck, glassCompanions, shiftSteps, GLASS_TEXT } from './time-glass.js?v=9507974a6014';
+import { ScriptRun } from './scripts.js?v=a8f9a6908581';
+import { glassCheck, glassCompanions, shiftSteps, GLASS_TEXT } from './time-glass.js?v=a8f9a6908581';
 
 
 export function useTimeGlass(world, s, reply) {

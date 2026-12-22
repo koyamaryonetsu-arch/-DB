@@ -23,11 +23,11 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=9507974a6014';
-import { BUFF_ACTS } from './buff-acts.js?v=9507974a6014';
+import { JOBS } from './data/jobs.js?v=a8f9a6908581';
+import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
 
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { chanting } from './battle-r85a.js?v=9507974a6014';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { chanting } from './battle-r85a.js?v=a8f9a6908581';
 
 export const R83A_LINE = ['fishing_doshi', 'sennin_doshi', 'taikobo', 'hoshin_gunshi'];
 

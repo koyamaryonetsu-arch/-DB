@@ -3,8 +3,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand } from './pixel.js?v=a8f9a6908581';
 
 const NS = { d: '#1a1c34', b: '#2a2e50', l: '#3c4270', ln: '#14162a' }; // 夜色の 石
 const MIST = { a: '#9aa0d0', b: '#c8ccf0', w: '#eef0ff' };

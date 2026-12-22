@@ -1,8 +1,8 @@
 
 
-import { Painter } from './pixel.js?v=9507974a6014';
+import { Painter } from './pixel.js?v=a8f9a6908581';
 
-import { paintCastleSpecial } from './ch5-castle-art.js?v=9507974a6014';
+import { paintCastleSpecial } from './ch5-castle-art.js?v=a8f9a6908581';
 
 const K = { dd: '#0e0a16', d: '#1a1426', b: '#2a2238', m: '#3a3050', l: '#544a70' };
 const WIN = ['#b07ae8', '#e0b0ff'];

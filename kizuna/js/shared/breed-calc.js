@@ -1,9 +1,9 @@
 
 
 
-import { computeStats, STAT_KEYS, MAX_LEVEL } from './stats.js?v=9507974a6014';
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { monsterLevelCap, rankIdx } from './data/companions.js?v=9507974a6014';
+import { computeStats, STAT_KEYS, MAX_LEVEL } from './stats.js?v=a8f9a6908581';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { monsterLevelCap, rankIdx } from './data/companions.js?v=a8f9a6908581';
 
 
 export const INHERIT_RATE = 0.3;

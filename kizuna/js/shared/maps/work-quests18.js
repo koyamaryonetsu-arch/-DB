@@ -7,11 +7,11 @@
 
 
 
-import { npc } from './npc.js?v=9507974a6014';
-import { openSpot } from './labyrinth.js?v=9507974a6014';
-import { C13D } from './c13d-flags.js?v=9507974a6014';
-import { C13D_MAP, C13D_CAPITAL } from './c13d-names.js?v=9507974a6014';
-import { LAKE_POS13D } from './c13d-rows.js?v=9507974a6014';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { openSpot } from './labyrinth.js?v=a8f9a6908581';
+import { C13D } from './c13d-flags.js?v=a8f9a6908581';
+import { C13D_MAP, C13D_CAPITAL } from './c13d-names.js?v=a8f9a6908581';
+import { LAKE_POS13D } from './c13d-rows.js?v=a8f9a6908581';
 
 
 export const WQ18_OPEN = { dseat: C13D.island, dprep: C13D.start, dferry: C13D.start };

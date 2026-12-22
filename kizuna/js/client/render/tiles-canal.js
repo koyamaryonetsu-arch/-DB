@@ -2,8 +2,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand, shade } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand, shade } from './pixel.js?v=a8f9a6908581';
 
 const TAU = Math.PI * 2;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);

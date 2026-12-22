@@ -6,35 +6,35 @@
 
 
 
-import { C7, LETTER, LETTER_SIDE } from '../maps/c7-flags.js?v=9507974a6014';
-import { LETTER_ASKERS, LETTER_PLACES, LETTER_NOW_PLACES } from '../maps/c7-field.js?v=9507974a6014';
-import { ITEMS } from './items.js?v=9507974a6014';
+import { C7, LETTER, LETTER_SIDE } from '../maps/c7-flags.js?v=a8f9a6908581';
+import { LETTER_ASKERS, LETTER_PLACES, LETTER_NOW_PLACES } from '../maps/c7-field.js?v=a8f9a6908581';
+import { ITEMS } from './items.js?v=a8f9a6908581';
 
-import { C7_LETTER_REWARDS } from './items-c7.js?v=9507974a6014';
+import { C7_LETTER_REWARDS } from './items-c7.js?v=a8f9a6908581';
 
-import { c7sSubQuests, c7sDoneQuests } from './sidequests-c7s.js?v=9507974a6014';
+import { c7sSubQuests, c7sDoneQuests } from './sidequests-c7s.js?v=a8f9a6908581';
 
-import { c7iSubQuests, c7iDoneQuests } from './sidequests-c7i.js?v=9507974a6014';
+import { c7iSubQuests, c7iDoneQuests } from './sidequests-c7i.js?v=a8f9a6908581';
 
-import { c8dSubQuests, c8dDoneQuests, applyC8dSide } from './sidequests-c8d.js?v=9507974a6014';
+import { c8dSubQuests, c8dDoneQuests, applyC8dSide } from './sidequests-c8d.js?v=a8f9a6908581';
 
-import { c8aSubQuests, c8aDoneQuests } from './sidequests-c8a.js?v=9507974a6014';
+import { c8aSubQuests, c8aDoneQuests } from './sidequests-c8a.js?v=a8f9a6908581';
 
-import { c8bdSubQuests, c8bdDoneQuests, applyC8bdSide } from './sidequests-c8bd.js?v=9507974a6014';
+import { c8bdSubQuests, c8bdDoneQuests, applyC8bdSide } from './sidequests-c8bd.js?v=a8f9a6908581';
 
-import { c8bSubQuests, c8bDoneQuests } from './sidequests-c8b.js?v=9507974a6014';
+import { c8bSubQuests, c8bDoneQuests } from './sidequests-c8b.js?v=a8f9a6908581';
 
-import { c8cdSubQuests, c8cdDoneQuests, applyC8cdSide } from './sidequests-c8cd.js?v=9507974a6014';
+import { c8cdSubQuests, c8cdDoneQuests, applyC8cdSide } from './sidequests-c8cd.js?v=a8f9a6908581';
 
-import { c8rdSubQuests, c8rdDoneQuests, applyC8rdSide } from './sidequests-c8rd.js?v=9507974a6014';
+import { c8rdSubQuests, c8rdDoneQuests, applyC8rdSide } from './sidequests-c8rd.js?v=a8f9a6908581';
 
-import { c9adSubQuests, c9adDoneQuests, applyC9adSide } from './sidequests-c9ad.js?v=9507974a6014';
+import { c9adSubQuests, c9adDoneQuests, applyC9adSide } from './sidequests-c9ad.js?v=a8f9a6908581';
 
-import { c9bdSubQuests, c9bdDoneQuests, applyC9bdSide } from './sidequests-c9bd.js?v=9507974a6014';
+import { c9bdSubQuests, c9bdDoneQuests, applyC9bdSide } from './sidequests-c9bd.js?v=a8f9a6908581';
 
-import { c9cdSubQuests, c9cdDoneQuests, applyC9cdSide } from './sidequests-c9cd.js?v=9507974a6014';
+import { c9cdSubQuests, c9cdDoneQuests, applyC9cdSide } from './sidequests-c9cd.js?v=a8f9a6908581';
 
-import { c8cSubQuests, c8cDoneQuests } from './sidequests-c8c.js?v=9507974a6014';
+import { c8cSubQuests, c8cDoneQuests } from './sidequests-c8c.js?v=a8f9a6908581';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

@@ -6,7 +6,7 @@
 
 
 
-import { playC8rFx, C8R_FINE } from './battlefx-c8r.js?v=9507974a6014';
+import { playC8rFx, C8R_FINE } from './battlefx-c8r.js?v=a8f9a6908581';
 
 const FIRE = ['#ff8a2a', '#ffe06a', '#e0301a', '#ffffff'];
 const MAGIC = ['#ff7ae0', '#9ae6ff', '#fff6a0', '#ffffff'];

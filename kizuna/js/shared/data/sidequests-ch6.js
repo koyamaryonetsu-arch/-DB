@@ -7,15 +7,15 @@
 
 
 
-import { C6 } from '../maps/past.js?v=9507974a6014';
-import { TC, RC, CT, TC_ASKERS, TC_NAMES, KIRA_SPOTS } from '../maps/ch6-side.js?v=9507974a6014';
-import { SHOPS } from './shops.js?v=9507974a6014';
+import { C6 } from '../maps/past.js?v=a8f9a6908581';
+import { TC, RC, CT, TC_ASKERS, TC_NAMES, KIRA_SPOTS } from '../maps/ch6-side.js?v=a8f9a6908581';
+import { SHOPS } from './shops.js?v=a8f9a6908581';
 
-import { ch6cSubQuests, ch6cDoneQuests, applyCh6cSide } from './sidequests-ch6c.js?v=9507974a6014';
+import { ch6cSubQuests, ch6cDoneQuests, applyCh6cSide } from './sidequests-ch6c.js?v=a8f9a6908581';
 
-import { ch6dSubQuests, ch6dDoneQuests } from './sidequests-ch6d.js?v=9507974a6014';
+import { ch6dSubQuests, ch6dDoneQuests } from './sidequests-ch6d.js?v=a8f9a6908581';
 
-import { c7SubQuests, c7DoneQuests } from './sidequests-c7.js?v=9507974a6014';
+import { c7SubQuests, c7DoneQuests } from './sidequests-c7.js?v=a8f9a6908581';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

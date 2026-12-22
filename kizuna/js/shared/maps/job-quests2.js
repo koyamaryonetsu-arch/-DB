@@ -5,8 +5,8 @@
 
 
 
-import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=9507974a6014';
-import { grid } from './fq-kit.js?v=9507974a6014';
+import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=a8f9a6908581';
+import { grid } from './fq-kit.js?v=a8f9a6908581';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);

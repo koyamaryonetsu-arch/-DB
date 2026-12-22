@@ -8,8 +8,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { Painter } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { Painter } from './pixel.js?v=a8f9a6908581';
 
 
 export const TOUCH_LOOK = {

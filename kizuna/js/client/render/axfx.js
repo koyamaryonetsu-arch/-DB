@@ -10,9 +10,9 @@
 
 
 
-import { playCharge, TIERS, TIER_K, CHARGE_KINDS, KIND_LOOK } from './axcharge.js?v=9507974a6014';
-import { bindKit, pal, rnd, lerp, clamp01, angleOf, centerOf, hitMark, AX_FINE } from './axkit.js?v=9507974a6014';
-import { AX_TIME, AX_SPREAD_MAX, axSkill, axTimes, axTs, axResolveCharge, axKindOf, axGroupOf, AX_GROUP_IDS } from '../../shared/ax-time.js?v=9507974a6014';
+import { playCharge, TIERS, TIER_K, CHARGE_KINDS, KIND_LOOK } from './axcharge.js?v=a8f9a6908581';
+import { bindKit, pal, rnd, lerp, clamp01, angleOf, centerOf, hitMark, AX_FINE } from './axkit.js?v=a8f9a6908581';
+import { AX_TIME, AX_SPREAD_MAX, axSkill, axTimes, axTs, axResolveCharge, axKindOf, axGroupOf, AX_GROUP_IDS } from '../../shared/ax-time.js?v=a8f9a6908581';
 
 const AX = new Map();
 
@@ -268,13 +268,13 @@ return true;
 
 
 
-import { AX_DEMO } from './ax-demo.js?v=9507974a6014';
-import { AX_G1, AX_G1_FINE } from './axfx-g1.js?v=9507974a6014';
-import { AX_G2, AX_G2_FINE } from './axfx-g2.js?v=9507974a6014';
-import { AX_G3, AX_G3_FINE } from './axfx-g3.js?v=9507974a6014';
-import { AX_G4, AX_G4_FINE } from './axfx-g4.js?v=9507974a6014';
-import { AX_G5, AX_G5_FINE } from './axfx-g5.js?v=9507974a6014';
-import { AX_G6, AX_G6_FINE } from './axfx-g6.js?v=9507974a6014';
+import { AX_DEMO } from './ax-demo.js?v=a8f9a6908581';
+import { AX_G1, AX_G1_FINE } from './axfx-g1.js?v=a8f9a6908581';
+import { AX_G2, AX_G2_FINE } from './axfx-g2.js?v=a8f9a6908581';
+import { AX_G3, AX_G3_FINE } from './axfx-g3.js?v=a8f9a6908581';
+import { AX_G4, AX_G4_FINE } from './axfx-g4.js?v=a8f9a6908581';
+import { AX_G5, AX_G5_FINE } from './axfx-g5.js?v=a8f9a6908581';
+import { AX_G6, AX_G6_FINE } from './axfx-g6.js?v=a8f9a6908581';
 useAxGroup('demo', AX_DEMO);
 useAxGroup('g1', AX_G1, AX_G1_FINE);
 useAxGroup('g2', AX_G2, AX_G2_FINE);
@@ -283,18 +283,18 @@ useAxGroup('g4', AX_G4, AX_G4_FINE);
 useAxGroup('g5', AX_G5, AX_G5_FINE);
 useAxGroup('g6', AX_G6, AX_G6_FINE);
 
-import { AX_O1, AX_O1_FINE } from './axfx-o1.js?v=9507974a6014';
-import { AX_O2, AX_O2_FINE } from './axfx-o2.js?v=9507974a6014';
-import { AX_O3, AX_O3_FINE } from './axfx-o3.js?v=9507974a6014';
-import { AX_O4, AX_O4_FINE } from './axfx-o4.js?v=9507974a6014';
-import { AX_O5, AX_O5_FINE } from './axfx-o5.js?v=9507974a6014';
-import { AX_O6, AX_O6_FINE } from './axfx-o6.js?v=9507974a6014';
+import { AX_O1, AX_O1_FINE } from './axfx-o1.js?v=a8f9a6908581';
+import { AX_O2, AX_O2_FINE } from './axfx-o2.js?v=a8f9a6908581';
+import { AX_O3, AX_O3_FINE } from './axfx-o3.js?v=a8f9a6908581';
+import { AX_O4, AX_O4_FINE } from './axfx-o4.js?v=a8f9a6908581';
+import { AX_O5, AX_O5_FINE } from './axfx-o5.js?v=a8f9a6908581';
+import { AX_O6, AX_O6_FINE } from './axfx-o6.js?v=a8f9a6908581';
 
-import { AX_O10, AX_O10_FINE } from './axfx-o10.js?v=9507974a6014';
+import { AX_O10, AX_O10_FINE } from './axfx-o10.js?v=a8f9a6908581';
 
-import { AX_O7, AX_O7_FINE } from './axfx-o7.js?v=9507974a6014';
+import { AX_O7, AX_O7_FINE } from './axfx-o7.js?v=a8f9a6908581';
 
-import { AX_O8, AX_O8_FINE } from './axfx-o8.js?v=9507974a6014';
+import { AX_O8, AX_O8_FINE } from './axfx-o8.js?v=a8f9a6908581';
 useAxGroup('o1', AX_O1, AX_O1_FINE);
 useAxGroup('o2', AX_O2, AX_O2_FINE);
 useAxGroup('o3', AX_O3, AX_O3_FINE);
@@ -303,7 +303,7 @@ useAxGroup('o5', AX_O5, AX_O5_FINE);
 useAxGroup('o6', AX_O6, AX_O6_FINE);
 useAxGroup('o10', AX_O10, AX_O10_FINE);
 
-import { AX_O9, AX_O9_FINE } from './axfx-o9.js?v=9507974a6014';
+import { AX_O9, AX_O9_FINE } from './axfx-o9.js?v=a8f9a6908581';
 useAxGroup('o9', AX_O9, AX_O9_FINE);
 useAxGroup('o7', AX_O7, AX_O7_FINE);
 useAxGroup('o8', AX_O8, AX_O8_FINE);

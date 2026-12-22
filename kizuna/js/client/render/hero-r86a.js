@@ -15,7 +15,7 @@
 
 
 
-import { mat, TH } from './hero-raster.js?v=9507974a6014';
+import { mat, TH } from './hero-raster.js?v=a8f9a6908581';
 
 export const R86A_JOBS = ['yokai_bridge', 'ryujin_kenshi'];
 

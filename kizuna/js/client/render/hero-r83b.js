@@ -11,7 +11,7 @@
 
 
 
-import { mat, TH } from './hero-raster.js?v=9507974a6014';
+import { mat, TH } from './hero-raster.js?v=a8f9a6908581';
 
 export const R83B_JOBS = ['elem_teacher', 'nube', 'jigoku_sensei'];
 

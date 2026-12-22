@@ -11,14 +11,14 @@
 
 
 
-import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js?v=9507974a6014';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9507974a6014';
-import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js?v=9507974a6014';
-import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js?v=9507974a6014';
-import { C9D_SEEN } from '../maps/c9d.js?v=9507974a6014';
-import { PEDESTALS9C, PED_MI } from '../maps/c9c.js?v=9507974a6014';
-import { MONSTERS } from './monsters.js?v=9507974a6014';
-import { mergeBossHints } from './boss-hints.js?v=9507974a6014';
+import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js?v=a8f9a6908581';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=a8f9a6908581';
+import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js?v=a8f9a6908581';
+import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js?v=a8f9a6908581';
+import { C9D_SEEN } from '../maps/c9d.js?v=a8f9a6908581';
+import { PEDESTALS9C, PED_MI } from '../maps/c9c.js?v=a8f9a6908581';
+import { MONSTERS } from './monsters.js?v=a8f9a6908581';
+import { mergeBossHints } from './boss-hints.js?v=a8f9a6908581';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

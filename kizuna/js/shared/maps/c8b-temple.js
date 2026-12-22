@@ -12,16 +12,16 @@
 
 
 
-import { T } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { parseRows16 } from './past.js?v=9507974a6014';
-import { C8B_ROWS, C8B_W, C8B_H } from './c8b-temple-rows.js?v=9507974a6014';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { parseRows16 } from './past.js?v=a8f9a6908581';
+import { C8B_ROWS, C8B_W, C8B_H } from './c8b-temple-rows.js?v=a8f9a6908581';
 import {
 C8B, PF8B, FIRE8B, LIGHT_R2, LETTER8B, LETTER8B_TEMPLE, MIKO8B, VOICE8B, WIN8B, CALM8B, C7S_SEA_ID, KUMOI_ID, ENTRANCE8B,
 c8bMapId, C8B_FLOORS, C8B_NOW_FLOORS, C8B_REST, C8B_BOSS_FLOOR, C8B_IMPS_FLOOR,
-} from './c8b-flags.js?v=9507974a6014';
+} from './c8b-flags.js?v=a8f9a6908581';
 
-import { C8B_TREASURE } from '../data/items-c8b.js?v=9507974a6014';
+import { C8B_TREASURE } from '../data/items-c8b.js?v=a8f9a6908581';
 
 export { c8bMapId, C8B_FLOORS, C8B_NOW_FLOORS, C8B_REST, C8B_BOSS_FLOOR, C8B_W, C8B_H };
 export const C8B_PAST_MAPS = Array.from({ length: C8B_FLOORS }, (_, i) => c8bMapId(i + 1));

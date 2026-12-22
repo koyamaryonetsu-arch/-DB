@@ -4,7 +4,7 @@
 
 
 
-import { el } from './dom.js?v=9507974a6014';
+import { el } from './dom.js?v=a8f9a6908581';
 
 const KEY = 'kizuna_layout';
 export const SIZES = [['小', 0.8], ['中', 1], ['大', 1.25], ['特大', 1.5]];

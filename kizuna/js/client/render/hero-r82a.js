@@ -14,7 +14,7 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=9507974a6014';
+import { mat, ramp, TH } from './hero-raster.js?v=a8f9a6908581';
 
 export const R82A_JOBS = ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'];
 

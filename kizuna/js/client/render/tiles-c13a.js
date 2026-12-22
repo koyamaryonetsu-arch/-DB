@@ -5,8 +5,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand } from './pixel.js?v=a8f9a6908581';
 
 const WOOD = { d: '#5a3a1e', b: '#a8865a', l: '#c8a678', straw: '#e8d088' };
 function storeFloor(p, v) {

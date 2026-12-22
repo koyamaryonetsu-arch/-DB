@@ -3,8 +3,8 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=9507974a6014';
-import { HOLD8 } from '../maps/tokei-high.js?v=9507974a6014';
+import { MAPS } from '../maps/index.js?v=a8f9a6908581';
+import { HOLD8 } from '../maps/tokei-high.js?v=a8f9a6908581';
 
 const GEAR_MAP = 'tokei_8f';
 

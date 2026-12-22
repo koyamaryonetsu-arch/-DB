@@ -18,15 +18,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { NOCTO1, NOCTO_CLONE } from './data/monsters-earth.js?v=a8f9a6908581';
 
-import { atbRate, pub } from './battle.js?v=9507974a6014';
-import { BUFF_ACTS } from './buff-acts.js?v=9507974a6014';
-import { canUse } from './ai.js?v=9507974a6014';
+import { atbRate, pub } from './battle.js?v=a8f9a6908581';
+import { BUFF_ACTS } from './buff-acts.js?v=a8f9a6908581';
+import { canUse } from './ai.js?v=a8f9a6908581';
 
-import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=9507974a6014';
+import { bondTeams, breakTeam, crushBonds } from './battle-nocto.js?v=a8f9a6908581';
 
 export { NOCTO1, NOCTO_CLONE };
 export const REACH = 'reach';

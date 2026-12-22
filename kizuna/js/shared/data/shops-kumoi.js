@@ -1,7 +1,7 @@
 
 
 
-import { KUMOI_SHOP_WEAPONS, KUMOI_SHOP_ARMOR, KUMOI_SHOP_TOOLS } from './items-kumoi.js?v=9507974a6014';
+import { KUMOI_SHOP_WEAPONS, KUMOI_SHOP_ARMOR, KUMOI_SHOP_TOOLS } from './items-kumoi.js?v=a8f9a6908581';
 
 export const SHOPS_KUMOI = {
 hanono_weapon: {

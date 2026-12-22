@@ -5,10 +5,10 @@
 
 
 
-import { C9C_NAZOKAKE, C9C_HIKKURI } from './monsters-c9c.js?v=9507974a6014';
-import { C9C_BATTLE, C9C_TRACKS } from '../maps/c9c-flags.js?v=9507974a6014';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from './monsters-c9c.js?v=a8f9a6908581';
+import { C9C_BATTLE, C9C_TRACKS } from '../maps/c9c-flags.js?v=a8f9a6908581';
 
-import './boss-hints-c9c.js?v=9507974a6014';
+import './boss-hints-c9c.js?v=a8f9a6908581';
 
 export const ENCOUNTERS_C9C = {
 t9c_river: [

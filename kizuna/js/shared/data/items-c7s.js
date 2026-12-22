@@ -13,7 +13,7 @@
 
 
 
-import { C7_SHOP_TOOLS } from './items-c7.js?v=9507974a6014';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=a8f9a6908581';
 
 
 const SWORD = [0, 6, 12, 20, 30, 40, 50, 61, 72, 85, 100];

@@ -2,25 +2,25 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { tileCanvas } from './tiles.js?v=9507974a6014';
-import { Painter, prand, makeCanvas, ctxOf, shade } from './pixel.js?v=9507974a6014';
-import { paintStorm } from './tiles-ch4.js?v=9507974a6014';
-import { PYRAMID_EXTRAS } from './tiles-pyramid.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { tileCanvas } from './tiles.js?v=a8f9a6908581';
+import { Painter, prand, makeCanvas, ctxOf, shade } from './pixel.js?v=a8f9a6908581';
+import { paintStorm } from './tiles-ch4.js?v=a8f9a6908581';
+import { PYRAMID_EXTRAS } from './tiles-pyramid.js?v=a8f9a6908581';
 
-import { TEMPLE_PROPS } from './tiles-temple.js?v=9507974a6014';
-import { LAB_PROPS } from './tiles-lab.js?v=9507974a6014';
-import { TOWER_PROPS } from './tiles-tower.js?v=9507974a6014';
-import { KUMOI_PROPS } from './tiles-kumoi.js?v=9507974a6014';
-import { MEMORY_PROPS } from './tiles-memory.js?v=9507974a6014';
-import { EARTH_PROPS } from './tiles-earth.js?v=9507974a6014';
-import { CASTLE_PROPS } from './tiles-castle.js?v=9507974a6014';
-import { TOP_PROPS } from './tiles-top.js?v=9507974a6014';
-import { CH6_PROPS } from './tiles-ch6.js?v=9507974a6014';
+import { TEMPLE_PROPS } from './tiles-temple.js?v=a8f9a6908581';
+import { LAB_PROPS } from './tiles-lab.js?v=a8f9a6908581';
+import { TOWER_PROPS } from './tiles-tower.js?v=a8f9a6908581';
+import { KUMOI_PROPS } from './tiles-kumoi.js?v=a8f9a6908581';
+import { MEMORY_PROPS } from './tiles-memory.js?v=a8f9a6908581';
+import { EARTH_PROPS } from './tiles-earth.js?v=a8f9a6908581';
+import { CASTLE_PROPS } from './tiles-castle.js?v=a8f9a6908581';
+import { TOP_PROPS } from './tiles-top.js?v=a8f9a6908581';
+import { CH6_PROPS } from './tiles-ch6.js?v=a8f9a6908581';
 import {
 canalWallFace, canalWallTop, canalSidePaint, damTopPaint, paintCanalWater, sluiceTopPaint, sluiceBoardPaint, pillarSidePaint, pillarTopPaint, rubbleAtlasPaint,
 CANAL_SUN,
-} from './tiles-canal.js?v=9507974a6014';
+} from './tiles-canal.js?v=a8f9a6908581';
 
 const TAU = Math.PI * 2;
 

@@ -7,14 +7,14 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { prand } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { prand } from './pixel.js?v=a8f9a6908581';
 
-import { HM_PAINTERS, HM_FRAMES, HM_SPEED, HM_FLOOR_H, hmBlockSpec, HM_PROPS, HM_THEMES } from './tiles-hoshimichi.js?v=9507974a6014';
+import { HM_PAINTERS, HM_FRAMES, HM_SPEED, HM_FLOOR_H, hmBlockSpec, HM_PROPS, HM_THEMES } from './tiles-hoshimichi.js?v=a8f9a6908581';
 
-import { TK_PAINTERS, TK_FRAMES, TK_SPEED, TK_FLOOR_H, tkBlockSpec, TK_PROPS, TK_THEMES, TK_PROPS_KEEP } from './tiles-tokei.js?v=9507974a6014';
+import { TK_PAINTERS, TK_FRAMES, TK_SPEED, TK_FLOOR_H, tkBlockSpec, TK_PROPS, TK_THEMES, TK_PROPS_KEEP } from './tiles-tokei.js?v=a8f9a6908581';
 
-import { C7_PAINTERS, C7_FRAMES, C7_SPEED, C7_FLOOR_H, c7BlockSpec, C7_PROPS, C7_PROPS_KEEP, C7_THEMES } from './tiles-c7.js?v=9507974a6014';
+import { C7_PAINTERS, C7_FRAMES, C7_SPEED, C7_FLOOR_H, c7BlockSpec, C7_PROPS, C7_PROPS_KEEP, C7_THEMES } from './tiles-c7.js?v=a8f9a6908581';
 
 for (const id of C7_PROPS_KEEP) TK_PROPS_KEEP.add(id);
 

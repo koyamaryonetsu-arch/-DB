@@ -2,15 +2,15 @@
 
 
 
-import { npc } from './npc.js?v=9507974a6014';
-import { PLACES } from './overworld.js?v=9507974a6014';
-import { ORB_PLACES, orbChestId, HOKORA } from '../data/gacha-r88.js?v=9507974a6014';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { PLACES } from './overworld.js?v=a8f9a6908581';
+import { ORB_PLACES, orbChestId, HOKORA } from '../data/gacha-r88.js?v=a8f9a6908581';
 
-import { DB_PLACES, dbChestId, dbChestScript, SHENRON } from '../data/shenron-r88.js?v=9507974a6014';
+import { DB_PLACES, dbChestId, dbChestScript, SHENRON } from '../data/shenron-r88.js?v=a8f9a6908581';
 
-import { GRAIL_ALTAR } from '../data/items-r88-sailormoon.js?v=9507974a6014';
+import { GRAIL_ALTAR } from '../data/items-r88-sailormoon.js?v=a8f9a6908581';
 
-import { FIFTH_ALTAR } from '../data/items-r88-frozen.js?v=9507974a6014';
+import { FIFTH_ALTAR } from '../data/items-r88-frozen.js?v=a8f9a6908581';
 
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
 

@@ -18,16 +18,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
 import {
 C12D_ROBO, C12D_TRIO, C12D_GABRYU, ROBO_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME, GABRYU_NAME,
-} from './data/monsters-c12d.js?v=9507974a6014';
-import { LEAN, DRINK, COUGH } from './data/abilities-c12d.js?v=9507974a6014';
-import { pickPeople } from './battle-c9a.js?v=9507974a6014';
-import { peopleOf10 } from './battle-c10a.js?v=9507974a6014';
+} from './data/monsters-c12d.js?v=a8f9a6908581';
+import { LEAN, DRINK, COUGH } from './data/abilities-c12d.js?v=a8f9a6908581';
+import { pickPeople } from './battle-c9a.js?v=a8f9a6908581';
+import { peopleOf10 } from './battle-c10a.js?v=a8f9a6908581';
 
-import { pub } from './battle.js?v=9507974a6014';
+import { pub } from './battle.js?v=a8f9a6908581';
 
 export { LEAN, DRINK, COUGH };
 

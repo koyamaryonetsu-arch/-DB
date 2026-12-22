@@ -10,26 +10,26 @@
 
 
 
-import { T } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { NORTH_PLACES } from './north.js?v=9507974a6014';
-import { SOUTH_PLACES } from './south.js?v=9507974a6014';
-import { PORT } from './sea.js?v=9507974a6014';
-import { openSpot } from './labyrinth.js?v=9507974a6014';
-import { room } from './fq-kit.js?v=9507974a6014';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { NORTH_PLACES } from './north.js?v=a8f9a6908581';
+import { SOUTH_PLACES } from './south.js?v=a8f9a6908581';
+import { PORT } from './sea.js?v=a8f9a6908581';
+import { openSpot } from './labyrinth.js?v=a8f9a6908581';
+import { room } from './fq-kit.js?v=a8f9a6908581';
 
-import { attachWorkQuests2 } from './work-quests2.js?v=9507974a6014';
+import { attachWorkQuests2 } from './work-quests2.js?v=a8f9a6908581';
 
-import { attachWorkQuests3 } from './work-quests3.js?v=9507974a6014';
+import { attachWorkQuests3 } from './work-quests3.js?v=a8f9a6908581';
 
-import { attachWorkQuests4 } from './work-quests4.js?v=9507974a6014';
-import { attachWorkQuests5 } from './work-quests5.js?v=9507974a6014';
+import { attachWorkQuests4 } from './work-quests4.js?v=a8f9a6908581';
+import { attachWorkQuests5 } from './work-quests5.js?v=a8f9a6908581';
 
-import { attachWorkQuests6 } from './work-quests6.js?v=9507974a6014';
+import { attachWorkQuests6 } from './work-quests6.js?v=a8f9a6908581';
 
-import { attachWorkQuests7 } from './work-quests7.js?v=9507974a6014';
+import { attachWorkQuests7 } from './work-quests7.js?v=a8f9a6908581';
 
-import { attachWorkQuests8 } from './work-quests8.js?v=9507974a6014';
+import { attachWorkQuests8 } from './work-quests8.js?v=a8f9a6908581';
 
 
 export const WQ_OPEN = 'c5_clear'; // 第1部クリアで たのみたい 人が 立つ（maps/family-quests.js の FQ_OPEN と おなじ）

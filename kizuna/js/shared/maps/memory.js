@@ -8,10 +8,10 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { MEMORY_ROWS, MEMORY_KEEP } from './memory-rows.js?v=9507974a6014';
-import { MEMORY_TREASURE } from '../data/items-hoshiyomi.js?v=9507974a6014';
+import { T, parseRows } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { MEMORY_ROWS, MEMORY_KEEP } from './memory-rows.js?v=a8f9a6908581';
+import { MEMORY_TREASURE } from '../data/items-hoshiyomi.js?v=a8f9a6908581';
 
 
 export const MEMORY_FLOORS = 6;

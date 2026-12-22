@@ -7,8 +7,8 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=9507974a6014';
-import { flames, explosion, pal } from './axkit.js?v=9507974a6014';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=a8f9a6908581';
+import { flames, explosion, pal } from './axkit.js?v=a8f9a6908581';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const FIRE = pal('fire');

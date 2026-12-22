@@ -2,9 +2,9 @@
 
 
 
-import { ELEMENT_FX } from './battlefx-r27.js?v=9507974a6014';
+import { ELEMENT_FX } from './battlefx-r27.js?v=a8f9a6908581';
 
-import { playKumoiFx } from './battlefx-kumoi.js?v=9507974a6014';
+import { playKumoiFx } from './battlefx-kumoi.js?v=a8f9a6908581';
 
 const LIGHT = ELEMENT_FX.light.colors, WIND = ELEMENT_FX.wind.colors, FIRE = ELEMENT_FX.fire.colors;
 const EYE = ['#7af0ff', '#e8ffff', '#ffffff', '#b8a8ff'];

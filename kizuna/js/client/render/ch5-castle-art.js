@@ -1,6 +1,6 @@
 
 
-import { Painter } from './pixel.js?v=9507974a6014';
+import { Painter } from './pixel.js?v=a8f9a6908581';
 
 const IC = { d: '#2a5a8a', b: '#5a9ad0', m: '#8ac4f0', l: '#c8ecff', w: '#ffffff', base: '#4a4a5e', baseL: '#6a6a80', baseD: '#2e2e3e' };
 const BREATH = ['#e8f8ff', '#b8e4ff'];

@@ -7,9 +7,9 @@
 
 
 
-import { npc } from './npc.js?v=9507974a6014';
-import { C12D } from './c12d-flags.js?v=9507974a6014';
-import { C12D_CAPITAL, C12D_VILLAGE } from './c12d-names.js?v=9507974a6014';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { C12D } from './c12d-flags.js?v=a8f9a6908581';
+import { C12D_CAPITAL, C12D_VILLAGE } from './c12d-names.js?v=a8f9a6908581';
 
 
 export const WQ14_OPEN = { cycle: C12D.start, kfield: C12D.start, jar: C12D.start };

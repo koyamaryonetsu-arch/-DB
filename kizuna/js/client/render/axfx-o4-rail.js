@@ -1,6 +1,6 @@
 
 
-import { obj, car, rings, txt, line, bg, pow, boom, blessing, arrows, N, org, ground, rnd } from './axfx-o4-kit.js?v=9507974a6014';
+import { obj, car, rings, txt, line, bg, pow, boom, blessing, arrows, N, org, ground, rnd } from './axfx-o4-kit.js?v=a8f9a6908581';
 
 const PI = Math.PI;
 const SPARK = ['#ffffff', '#fff6b0', '#ffd23a'];

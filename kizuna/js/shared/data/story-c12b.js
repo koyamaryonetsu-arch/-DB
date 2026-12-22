@@ -10,18 +10,18 @@
 
 
 
-import { C12B, C12B_ACT0, C12B_GANG, C12B_TRACKS, C12B_BATTLE, C12B_ACT_TITLE, C12B_SHOP } from '../maps/c12b-flags.js?v=9507974a6014';
+import { C12B, C12B_ACT0, C12B_GANG, C12B_TRACKS, C12B_BATTLE, C12B_ACT_TITLE, C12B_SHOP } from '../maps/c12b-flags.js?v=a8f9a6908581';
 import {
 C12B_MAP, C12B_MARK, C12B_WITCH_SHORT, C12B_EELS, C12B_MERMAID_CHIEF, C12B_KEEPER, C12B_TOWN_NAME, C12B_NECKLACE_ITEM, C12B_BOSS_MON,
-} from '../maps/c12b-names.js?v=9507974a6014';
-import { SEA_POS12B, PUSH12B, LIGHT_POS12B, REEF_POS12B, SHELL_POS12B, TOWN_POS12B } from '../maps/c12b-rows.js?v=9507974a6014';
-import { C12A_GANG, C12A_GANG_NAMES, C12A_ORCA_NAME, C12A_GAMON_NAME } from '../maps/c12a-names.js?v=9507974a6014';
-import { SEA_POS12A } from '../maps/c12a-rows.js?v=9507974a6014';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=9507974a6014';
-import { shipNameOf } from './story-c12a.js?v=9507974a6014';
-import { MONSTERS } from './monsters.js?v=9507974a6014';
-import { mergeBossHints } from './boss-hints.js?v=9507974a6014';
-import { innSteps } from './inn.js?v=9507974a6014';
+} from '../maps/c12b-names.js?v=a8f9a6908581';
+import { SEA_POS12B, PUSH12B, LIGHT_POS12B, REEF_POS12B, SHELL_POS12B, TOWN_POS12B } from '../maps/c12b-rows.js?v=a8f9a6908581';
+import { C12A_GANG, C12A_GANG_NAMES, C12A_ORCA_NAME, C12A_GAMON_NAME } from '../maps/c12a-names.js?v=a8f9a6908581';
+import { SEA_POS12A } from '../maps/c12a-rows.js?v=a8f9a6908581';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=a8f9a6908581';
+import { shipNameOf } from './story-c12a.js?v=a8f9a6908581';
+import { MONSTERS } from './monsters.js?v=a8f9a6908581';
+import { mergeBossHints } from './boss-hints.js?v=a8f9a6908581';
+import { innSteps } from './inn.js?v=a8f9a6908581';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

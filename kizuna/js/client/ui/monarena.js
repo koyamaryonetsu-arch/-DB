@@ -10,17 +10,17 @@
 
 
 
-import { el, esc, toast } from './dom.js?v=9507974a6014';
-import { Counter } from './counter.js?v=9507974a6014';
-import { request } from './shop.js?v=9507974a6014';
-import { faceURL } from '../field.js?v=9507974a6014';
-import { boardIconURL } from '../render/boards.js?v=9507974a6014';
-import { monsterCanvas } from '../render/monsters.js?v=9507974a6014';
-import { MONSTERS } from '../../shared/data/monsters.js?v=9507974a6014';
+import { el, esc, toast } from './dom.js?v=a8f9a6908581';
+import { Counter } from './counter.js?v=a8f9a6908581';
+import { request } from './shop.js?v=a8f9a6908581';
+import { faceURL } from '../field.js?v=a8f9a6908581';
+import { boardIconURL } from '../render/boards.js?v=a8f9a6908581';
+import { monsterCanvas } from '../render/monsters.js?v=a8f9a6908581';
+import { MONSTERS } from '../../shared/data/monsters.js?v=a8f9a6908581';
 import {
 TEAM_MAX, whereLabel, normTeam, sortStrong, presetTeam, initialTeam, placeInSlot, removeAt, moveUp,
 rankState, rankName, familyRows, teamStats, avgLevel,
-} from './monarena-team.js?v=9507974a6014';
+} from './monarena-team.js?v=a8f9a6908581';
 
 
 

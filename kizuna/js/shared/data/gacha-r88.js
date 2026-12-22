@@ -10,14 +10,14 @@
 
 
 
-import { ITEMS } from './items.js?v=9507974a6014';
-import { REBIRTH } from './items-alchemy.js?v=9507974a6014';
-import { WORKS } from './works.js?v=9507974a6014';
-import { RIVALS } from './rivals-r88.js?v=9507974a6014';
-import { GEAR_SETS } from './gear-sets.js?v=9507974a6014'; // G15班
-import { ownedIds } from '../gear-r88.js?v=9507974a6014';
+import { ITEMS } from './items.js?v=a8f9a6908581';
+import { REBIRTH } from './items-alchemy.js?v=a8f9a6908581';
+import { WORKS } from './works.js?v=a8f9a6908581';
+import { RIVALS } from './rivals-r88.js?v=a8f9a6908581';
+import { GEAR_SETS } from './gear-sets.js?v=a8f9a6908581'; // G15班
+import { ownedIds } from '../gear-r88.js?v=a8f9a6908581';
 
-import { addCopyItems } from './gacha-copy.js?v=9507974a6014';
+import { addCopyItems } from './gacha-copy.js?v=a8f9a6908581';
 
 
 

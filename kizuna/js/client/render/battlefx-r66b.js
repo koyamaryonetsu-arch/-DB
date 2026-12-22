@@ -18,7 +18,7 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=9507974a6014';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=a8f9a6908581';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);

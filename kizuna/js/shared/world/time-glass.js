@@ -15,11 +15,11 @@
 
 
 
-import { MAPS, canStand, standSpot, isBlocked, effectiveTile } from '../maps/index.js?v=9507974a6014';
-import { TILE_INFO } from '../tiles.js?v=9507974a6014';
-import { hasKeyItem } from '../stats.js?v=9507974a6014';
-import { partyOf } from './party.js?v=9507974a6014';
-import { unstickAll } from './hazards.js?v=9507974a6014';
+import { MAPS, canStand, standSpot, isBlocked, effectiveTile } from '../maps/index.js?v=a8f9a6908581';
+import { TILE_INFO } from '../tiles.js?v=a8f9a6908581';
+import { hasKeyItem } from '../stats.js?v=a8f9a6908581';
+import { partyOf } from './party.js?v=a8f9a6908581';
+import { unstickAll } from './hazards.js?v=a8f9a6908581';
 
 export const TIME_GLASS = 'toki_glass';
 

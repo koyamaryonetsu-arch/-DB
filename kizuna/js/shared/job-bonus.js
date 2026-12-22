@@ -15,9 +15,9 @@
 
 
 
-import { JOBS, JOB_TOP_LEVEL, JOB_MAX_LEVEL, TIER_NAMES, jobAncestry } from './data/jobs.js?v=9507974a6014';
-import { jobTopCap, trialsCleared } from './data/job-trials.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
+import { JOBS, JOB_TOP_LEVEL, JOB_MAX_LEVEL, TIER_NAMES, jobAncestry } from './data/jobs.js?v=a8f9a6908581';
+import { jobTopCap, trialsCleared } from './data/job-trials.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
 
 
 export const STAT_STEP = 0.01;

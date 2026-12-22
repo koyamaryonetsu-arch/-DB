@@ -2,8 +2,8 @@
 
 
 
-import { rnd, lerp, clamp01, easeOut, softGlow, disc, mixHex } from './axkit.js?v=9507974a6014';
-import { wrapPlay, sparkleFill, crescentPath, arrows } from './axfx-g5-kit.js?v=9507974a6014';
+import { rnd, lerp, clamp01, easeOut, softGlow, disc, mixHex } from './axkit.js?v=a8f9a6908581';
+import { wrapPlay, sparkleFill, crescentPath, arrows } from './axfx-g5-kit.js?v=a8f9a6908581';
 
 const TAU = Math.PI * 2;
 

@@ -15,19 +15,19 @@
 
 
 
-import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=9507974a6014';
-import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=9507974a6014';
-import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=9507974a6014';
-import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=9507974a6014';
+import { C13_KINGDOMS, C13_ACT0 } from '../maps/c13-flags.js?v=a8f9a6908581';
+import { PART4_C13A_OPEN, C13A } from '../maps/c13a-flags.js?v=a8f9a6908581';
+import { C13_WAIT_OBJ, C13_ALL_OBJ, kingdomsObjective, kingdomsProgress, openKingdoms, kingdomSubsets, kingdomsLeftText, allKingdomsOpen } from './c13-kingdoms.js?v=a8f9a6908581';
+import { applyCh13a, c13aTitleSteps, CH13A_PROGRESS, CH13A_OBJECTIVE_TARGETS, CH13A_OBJECTIVE_TALK, CH13A_GO_TARGETS } from './story-c13a.js?v=a8f9a6908581';
 
-import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=9507974a6014';
-import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=9507974a6014';
+import { PART4_C13B_OPEN } from '../maps/c13b-flags.js?v=a8f9a6908581';
+import { applyCh13b, c13bTitleSteps, CH13B_PROGRESS, CH13B_OBJECTIVE_TARGETS, CH13B_OBJECTIVE_TALK, CH13B_GO_TARGETS } from './story-c13b.js?v=a8f9a6908581';
 
-import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=9507974a6014';
-import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=9507974a6014';
+import { PART4_C13C_OPEN } from '../maps/c13c-flags.js?v=a8f9a6908581';
+import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH13C_OBJECTIVE_TALK, CH13C_GO_TARGETS } from './story-c13c.js?v=a8f9a6908581';
 
-import { PART4_C13D_OPEN } from '../maps/c13d-flags.js?v=9507974a6014';
-import { applyCh13d, c13dTitleSteps, CH13D_PROGRESS, CH13D_OBJECTIVE_TARGETS, CH13D_OBJECTIVE_TALK, CH13D_GO_TARGETS, C13D_OBJ } from './story-c13d.js?v=9507974a6014';
+import { PART4_C13D_OPEN } from '../maps/c13d-flags.js?v=a8f9a6908581';
+import { applyCh13d, c13dTitleSteps, CH13D_PROGRESS, CH13D_OBJECTIVE_TARGETS, CH13D_OBJECTIVE_TALK, CH13D_GO_TARGETS, C13D_OBJ } from './story-c13d.js?v=a8f9a6908581';
 
 
 

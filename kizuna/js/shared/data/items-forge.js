@@ -8,7 +8,7 @@
 
 
 
-import { isShopGear } from './items-rare.js?v=9507974a6014';
+import { isShopGear } from './items-rare.js?v=a8f9a6908581';
 
 export const ITEMS_FORGE = {
 

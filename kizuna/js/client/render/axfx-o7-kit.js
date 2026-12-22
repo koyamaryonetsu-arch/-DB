@@ -3,8 +3,8 @@
 
 
 
-import { softGlow, clamp01, lerp, easeOut, easeIn, easeInOut, rnd, hash } from './axkit.js?v=9507974a6014';
-import { AX_BUDGET_ORIG } from '../../shared/ax-time.js?v=9507974a6014';
+import { softGlow, clamp01, lerp, easeOut, easeIn, easeInOut, rnd, hash } from './axkit.js?v=a8f9a6908581';
+import { AX_BUDGET_ORIG } from '../../shared/ax-time.js?v=a8f9a6908581';
 
 const TAU = Math.PI * 2;
 const OUT = '#2a1a10';

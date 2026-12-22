@@ -8,23 +8,23 @@
 
 
 
-import { T } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { parseRows16 } from './past.js?v=9507974a6014';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=9507974a6014';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { parseRows16 } from './past.js?v=a8f9a6908581';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=a8f9a6908581';
 import {
 ISLES1_ROWS, ISLES1_POS, ISLES1_SPANS, ISLES2_ROWS, ISLES2_POS, ISLES2_SPANS, ISLES3_ROWS, ISLES3_POS,
 FORT1_ROWS, FORT1_POS, FORT2_ROWS, FORT2_POS, FORT3_ROWS, FORT3_POS, cells10c,
 KUMOI_VORTEX10C, KUMOI_LAND10C, KUMOI_BACK10C, UNDER_BACKDOOR10C, UNDER_LAND10C, PED_SI10C,
-} from './c10c-rows.js?v=9507974a6014';
+} from './c10c-rows.js?v=a8f9a6908581';
 import {
 C10C, C10C_ACT2, C10C_LEVER, C10C_PED, C10C_MAP, C10C_MAP_IDS, C10C_TABLE, C10C_CHEST_IDS, C10C_TRACKS, C10C_BRIDGE_COLORS,
 C10C_COLONEL_NAME, C10C_ALGOL_NAME,
-} from './c10c-flags.js?v=9507974a6014';
-import { PEDESTALS9C } from './c9c.js?v=9507974a6014';
-import { CRATER_FORK10A } from './c10a-rows.js?v=9507974a6014';
-import { ALGOL } from './c9c-flags.js?v=9507974a6014';
-import { c10cChest } from '../data/items-c10c.js?v=9507974a6014';
+} from './c10c-flags.js?v=a8f9a6908581';
+import { PEDESTALS9C } from './c9c.js?v=a8f9a6908581';
+import { CRATER_FORK10A } from './c10a-rows.js?v=a8f9a6908581';
+import { ALGOL } from './c9c-flags.js?v=a8f9a6908581';
+import { c10cChest } from '../data/items-c10c.js?v=a8f9a6908581';
 
 export const CH10C_MAPS = [...C10C_MAP_IDS];
 

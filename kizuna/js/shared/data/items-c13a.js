@@ -11,7 +11,7 @@
 
 
 
-import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from './items-c12c.js?v=9507974a6014';
+import { C12C_CAPITAL_ARMS, C12C_CAPITAL_TOOLS } from './items-c12c.js?v=a8f9a6908581';
 
 
 export const C13A_TOWN_ARMS = [...C12C_CAPITAL_ARMS];

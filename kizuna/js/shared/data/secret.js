@@ -24,18 +24,18 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=9507974a6014';
-import { registerVariant, variantFits, variantId } from './variants.js?v=9507974a6014';
-import { ITEMS, SLOTS } from './items.js?v=9507974a6014';
-import { ENCOUNTER_TABLES, ZONE_BG, FIXED_ENCOUNTERS } from './encounters.js?v=9507974a6014';
-import { makeRng } from '../rng.js?v=9507974a6014';
-import { rewardGold } from './difficulty.js?v=9507974a6014';
-import { pickSdGear, SD_GEAR_FROM } from './rare-loot.js?v=9507974a6014';
-import { sdGuardStrength } from './secret-guard.js?v=9507974a6014';
+import { MONSTERS } from './monsters.js?v=a8f9a6908581';
+import { registerVariant, variantFits, variantId } from './variants.js?v=a8f9a6908581';
+import { ITEMS, SLOTS } from './items.js?v=a8f9a6908581';
+import { ENCOUNTER_TABLES, ZONE_BG, FIXED_ENCOUNTERS } from './encounters.js?v=a8f9a6908581';
+import { makeRng } from '../rng.js?v=a8f9a6908581';
+import { rewardGold } from './difficulty.js?v=a8f9a6908581';
+import { pickSdGear, SD_GEAR_FROM } from './rare-loot.js?v=a8f9a6908581';
+import { sdGuardStrength } from './secret-guard.js?v=a8f9a6908581';
 
-import { dqKeyDue } from './companions-dqm.js?v=9507974a6014';
+import { dqKeyDue } from './companions-dqm.js?v=a8f9a6908581';
 
-import { newPackedSeed } from './secret-themes.js?v=9507974a6014';
+import { newPackedSeed } from './secret-themes.js?v=a8f9a6908581';
 
 export const SD_GATE = 'sd_gate';
 export const SD_NAME = '秘密のダンジョン';

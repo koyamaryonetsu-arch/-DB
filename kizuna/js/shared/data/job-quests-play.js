@@ -5,16 +5,16 @@
 
 
 
-import { S, N } from './fq-common.js?v=9507974a6014';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=9507974a6014';
+import { S, N } from './fq-common.js?v=a8f9a6908581';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=a8f9a6908581';
 import {
 F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob,
-} from './jq-kit.js?v=9507974a6014';
+} from './jq-kit.js?v=a8f9a6908581';
 import {
 MAG_MIRRORS, MAG_SEAL, MAG_LAMP, magFlag, magBeam, MON_BOX, MON_CELLS, MON_STONES, monFlag, monStones, monSlide, MON_HOLES, monHoleFlag,
 PER_GUESTS, PER_MOUND_OK, PER_MOUNDS, perFlag, BIZ_PARCELS, BIZ_PEOPLE, BIZ_HANDS, BIZ_MELT, BIZ_CRATES, bizCarry, bizGiven, bizCrate,
 KISHOU_SPOTS, KISHOU_CLOUD, kishouTry, KISHOU_PERCH, kishouPerch,
-} from './jq-puzzles.js?v=9507974a6014';
+} from './jq-puzzles.js?v=a8f9a6908581';
 
 const mid = (x, y, dx = 0, dy = 0) => ({ x: x + 0.5 + dx, y: y + 0.5 + dy });
 const up = (p, lift) => ({ ...p, lift });
@@ -520,10 +520,12 @@ const opp = { left: 'right', right: 'left' };
 const show = [];
 if (k === 0) {
 
+
 show.push(...[['ba', 'mon:jq_ball_r'], ['bb', 'mon:jq_ball_y'], ['bc', 'mon:jq_ball_b']].map(([id, a], i) => put(id, a, { x: s.x - 0.6 + i * 0.6, y: s.y + 1.4 }, { lift: 1.2, shadow: false })));
-for (const [dir, dx] of [['right', 3.4], ['left', -3.4], ['right', 3.4]]) {
-show.push(['sfx', 'step'], ...['ba', 'bb', 'bc'].map((id, i) => fly(id, [up({ x: s.x + dx * 0.5, y: s.y + 1.4 }, 2.8 - i * 0.3), up({ x: s.x + dx - i * 0.5, y: s.y + 1.4 }, 1.4)], { speed: 6, keepDir: true })), W(260),
-...live.filter((g) => !g.sleepy).map((g) => face(g, odd(g) ? opp[dir] : dir)), W(900));
+const awake = live.filter((g) => !g.sleepy);
+for (const [dir, dx] of [['right', 3], ['left', -3], ['right', 3]]) {
+show.push(['sfx', 'step'], ...['ba', 'bb', 'bc'].map((id, i) => fly(id, [up({ x: s.x + dx * 0.3, y: s.y + 1.4 }, 2.8 - i * 0.3), up({ x: s.x + dx - Math.sign(dx) * i * 0.5, y: s.y + 1.4 }, 1.4)], { speed: 7, keepDir: true })), W(850),
+...awake.map((g) => face(g, odd(g) ? opp[dir] : dir)), W(1500), ...awake.map((g) => face(g, 'up')), W(250));
 }
 show.push(...rm('ba', 'bb', 'bc'));
 } else if (k === 1) {
@@ -540,7 +542,10 @@ show.push(put('box', 'mon:jq_jack', { x: s.x, y: s.y + 1.4 }), W(700), ...rm('bo
 ...live.map((g) => fly(`c${g.id}`, [up({ x: gAt(g).x, y: gAt(g).y + (odd(g) ? -0.45 : 0.2) }, odd(g) ? 0 : 0.5), up({ x: gAt(g).x, y: gAt(g).y + (odd(g) ? -0.9 : 0.55) }, 0)], { speed: 3.6, keepDir: true })), W(1300),
 ...live.map((g) => fly(`c${g.id}`, gAt(g), { speed: 2, keepDir: true })), W(500), ...rm('box'));
 }
-return [look({ x: s.x, y: s.y + 2.4 }), ...hide(...ids), ...cast(list), ...show, W(200), ...live.map((g) => face(g, g.sleepy ? 'down' : 'up')), ...uncast(list), ...unhide(...ids), ['look']];
+
+const nap = k < 2 && live.find((g) => g.sleepy);
+const zz = nap ? [put('zz', 'mon:jq_zzz', gAt(nap), { lift: 1.45, shadow: false })] : [];
+return [['night', 'day'], look({ x: s.x, y: s.y + 2.4 }), ...hide(...ids), ...cast(list), ...zz, ...show, ...(nap ? rm('zz') : []), W(200), ...live.map((g) => face(g, g.sleepy ? 'down' : 'up')), ...uncast(list), ...unhide(...ids), ['look']];
 };
 const PER_TRICKS = ['お手玉（球を、右へ左へ）', '楽しい笛', 'びっくり箱'];
 const perStage = (x) => {

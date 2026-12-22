@@ -7,9 +7,9 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=9507974a6014';
-import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=9507974a6014';
-import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=9507974a6014';
+import { mat, ramp, TH } from './hero-raster.js?v=a8f9a6908581';
+import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=a8f9a6908581';
+import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=a8f9a6908581';
 
 
 export const R88A_SWORD = ['raijin', 'hikari', 'tessaiga', 'yoru', 'dai', 'shinma', 'roto', 'tenku', 'saber'];

@@ -2,9 +2,9 @@
 
 
 
-import { C10D_GATES } from '../shared/maps/c10d-flags.js?v=9507974a6014';
-import { T } from '../shared/tiles.js?v=9507974a6014';
-import { TS } from './render/tiles.js?v=9507974a6014';
+import { C10D_GATES } from '../shared/maps/c10d-flags.js?v=a8f9a6908581';
+import { T } from '../shared/tiles.js?v=a8f9a6908581';
+import { TS } from './render/tiles.js?v=a8f9a6908581';
 
 
 export function noteC10dStage(field) {

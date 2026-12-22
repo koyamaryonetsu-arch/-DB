@@ -1,9 +1,9 @@
 
 
-import { N } from './fq-common.js?v=9507974a6014';
-import { medalSteps } from './story-lab.js?v=9507974a6014';
-import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=9507974a6014';
-import { JQ_ENTRIES, JQ_AT } from '../maps/job-quests.js?v=9507974a6014';
+import { N } from './fq-common.js?v=a8f9a6908581';
+import { medalSteps } from './story-lab.js?v=a8f9a6908581';
+import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=a8f9a6908581';
+import { JQ_ENTRIES, JQ_AT } from '../maps/job-quests.js?v=a8f9a6908581';
 
 export const F = jqf;
 export const stageOf = (x, q) => jqStage((k) => x.flag(k), q);
@@ -32,6 +32,17 @@ return [
 ['call', (run) => run.say(`★ ${run.owner.char.name}は、称号「${r.title}」を手に入れた！\n（メニューの「クエスト」の、終わったたのまれごとで見られる）`)],
 ];
 }
+
+export function koBoss(b, sprite, o = {}) {
+const e = { x: b.x + (o.dx || 0), y: b.y };
+return [
+look({ x: b.x + (o.dx || 0) / 2, y: b.y - 0.5 }), put('ko', `mon:${sprite}`, b), ...hop(['ko'], [b], 1), ['sfx', 'smash'],
+...(o.flip || o.dx ? [go('ko', [[(b.x + e.x) / 2, b.y, 1], [e.x, e.y, 0]], { speed: 5, keepDir: true })] : []),
+...(o.flip ? [...rm('ko'), put('ko', `monv:${sprite}`, e)] : []), ['shake'],
+put('st', 'mon:jq_dizzy', e, { lift: o.lift ?? 1.7, shadow: false }), W(500),
+];
+}
+export const koEnd = () => rm('ko', 'st');
 
 export const entry = (id, look) => (x) => {
 const e = JQ_ENTRIES[id];

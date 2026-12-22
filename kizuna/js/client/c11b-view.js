@@ -5,9 +5,9 @@
 
 
 
-import { T } from '../shared/tiles.js?v=9507974a6014';
-import { effectiveTile } from '../shared/maps/index.js?v=9507974a6014';
-import { TS } from './render/tiles.js?v=9507974a6014';
+import { T } from '../shared/tiles.js?v=a8f9a6908581';
+import { effectiveTile } from '../shared/maps/index.js?v=a8f9a6908581';
+import { TS } from './render/tiles.js?v=a8f9a6908581';
 
 
 export function noteC11bSnap(field, d) {

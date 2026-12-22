@@ -29,18 +29,18 @@
 
 
 
-import { mat, ramp, TH, mixC } from './hero-raster.js?v=9507974a6014';
-import { EYE_V } from './hero-face.js?v=9507974a6014';
+import { mat, ramp, TH, mixC } from './hero-raster.js?v=a8f9a6908581';
+import { EYE_V } from './hero-face.js?v=a8f9a6908581';
 
-import { R40_MASC } from './hero-r40.js?v=9507974a6014';
+import { R40_MASC } from './hero-r40.js?v=a8f9a6908581';
 
-import { R41B_MASC } from './hero-r41b.js?v=9507974a6014';
+import { R41B_MASC } from './hero-r41b.js?v=a8f9a6908581';
 
-import { R43J_MASC } from './hero-r43j.js?v=9507974a6014';
+import { R43J_MASC } from './hero-r43j.js?v=a8f9a6908581';
 
-import { R66D_MASC } from './hero-r66d.js?v=9507974a6014';
+import { R66D_MASC } from './hero-r66d.js?v=a8f9a6908581';
 
-import { R79_MASC } from './hero-r79.js?v=9507974a6014';
+import { R79_MASC } from './hero-r79.js?v=a8f9a6908581';
 
 export const R33_JOBS = ['magician', 'kaito', 'kaito_kid', 'wizard_student', 'harry', 'homeroom_3b', 'alchemist', 'state_alchemist', 'fullmetal', 'sailor_soldier', 'sailor_moon'];
 

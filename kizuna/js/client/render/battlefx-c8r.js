@@ -5,7 +5,7 @@
 
 
 
-import { playC9aFx, C9A_FINE } from './battlefx-c9a.js?v=9507974a6014';
+import { playC9aFx, C9A_FINE } from './battlefx-c9a.js?v=a8f9a6908581';
 
 const SAND = ['#f0d070', '#fff4c0', '#c89a4a', '#ffffff'];
 const SOUL = ['#b06af0', '#e0c0ff', '#6a2aa8', '#ffffff'];

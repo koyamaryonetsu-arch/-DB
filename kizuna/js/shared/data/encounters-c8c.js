@@ -6,7 +6,7 @@
 
 
 
-import { C8_KAMEK, C8_BOWSER, KAMEK_KIDS } from './monsters-c8c.js?v=9507974a6014';
+import { C8_KAMEK, C8_BOWSER, KAMEK_KIDS } from './monsters-c8c.js?v=a8f9a6908581';
 
 export const ENCOUNTERS_C8C = {
 t8c_fort: [

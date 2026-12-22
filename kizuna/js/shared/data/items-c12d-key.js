@@ -1,6 +1,6 @@
 
 
-import { C12D_PROMISE_ITEM } from '../maps/c12d-names.js?v=9507974a6014';
+import { C12D_PROMISE_ITEM } from '../maps/c12d-names.js?v=a8f9a6908581';
 
 export const ITEMS_C12D_KEY = {
 [C12D_PROMISE_ITEM]: {

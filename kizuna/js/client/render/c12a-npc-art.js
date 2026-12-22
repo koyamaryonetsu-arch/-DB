@@ -3,7 +3,7 @@
 
 
 
-import { Painter } from './pixel.js?v=9507974a6014';
+import { Painter } from './pixel.js?v=a8f9a6908581';
 
 export const C12A_NPC_LOOKS = {
 c12a_orca: { hair: 5, hairStyle: 'bald', skin: 1, outfit: 'apron', cloth: '#7a5a3a', beard: true, hat: 'bandana', hatColor: '#3a6aa8' },

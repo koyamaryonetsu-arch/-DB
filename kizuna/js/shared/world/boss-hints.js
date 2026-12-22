@@ -10,12 +10,12 @@
 
 
 
-import { BOSS_HINTS, BOSS_RETRY, BOSS_HINT_WHO, HINT_SPEAKER, bossHintAt, PART3_BATTLE, BASIC_JOB_LV, PARTY_NOTE, PARTY_NOTE_MAX } from '../data/boss-hints.js?v=9507974a6014';
-import { c9Life } from '../battle-c9a.js?v=9507974a6014';
-import { JOBS } from '../data/jobs.js?v=9507974a6014';
-import { MAPS, canStand, isBlocked } from '../maps/index.js?v=9507974a6014';
-import { runSteps } from './scripts.js?v=9507974a6014';
-import { partyOf } from './party.js?v=9507974a6014';
+import { BOSS_HINTS, BOSS_RETRY, BOSS_HINT_WHO, HINT_SPEAKER, bossHintAt, PART3_BATTLE, BASIC_JOB_LV, PARTY_NOTE, PARTY_NOTE_MAX } from '../data/boss-hints.js?v=a8f9a6908581';
+import { c9Life } from '../battle-c9a.js?v=a8f9a6908581';
+import { JOBS } from '../data/jobs.js?v=a8f9a6908581';
+import { MAPS, canStand, isBlocked } from '../maps/index.js?v=a8f9a6908581';
+import { runSteps } from './scripts.js?v=a8f9a6908581';
+import { partyOf } from './party.js?v=a8f9a6908581';
 
 const LOSS_MAX = 9;
 

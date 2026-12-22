@@ -14,7 +14,7 @@ const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silenc
 
 
 
-const JOKER_ADJ = { hp: 0.2, spd: 1.2, k: [[80, 1.58], [100, 1.34], [120, 1.22], [130, 1.24], [142, 1.13], [180, 0.91]] };
+const JOKER_ADJ = { hp: 0.2, spd: 1.2, k: [[80, 1.61], [100, 1.4], [120, 1.34], [130, 1.26], [142, 1.19], [180, 0.95]] };
 
 export const JQ_MON = {
 war: 'jq_b_yeti',
@@ -41,9 +41,9 @@ export const MONSTERS_JQ = {
 [JQ_MON.war]: {
 name: '雪山の暴れ大将', short: '暴れ大将', lv: 58, hp: 8950, mp: 200, str: 320, def: 180, agi: 120, mag: 140, exp: 9000, gold: 3000,
 race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'yeti', artScale: 1.3, drops: {},
-lvAdj: { hp: -0.3, spd: 1.2, k: [[80, 1.38], [100, 1.31], [120, 1.25], [130, 1.25], [142, 1.11], [180, 0.96]] },
+lvAdj: { hp: -0.3, spd: 1.2, k: [[80, 1.38], [100, 1.37], [120, 1.33], [130, 1.27], [142, 1.17], [180, 0.98]] },
 people: { hp: [0.36, 0.54, 0.78, 1, 1.26], atk: [0.6, 0.73, 0.88, 1, 1.12], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.36, 0.7, 0.85, 1, 1.21], atk: [0.65, 0.8, 0.9, 1, 1.19] },
+peopleHi: { hp: [0.36, 0.7, 0.85, 1, 1.21], atk: [0.7, 0.86, 0.92, 1, 1.19] },
 tint: { hueTo: 18, sat: 1.5, light: 0.9 },
 resist: { ...BOSS_STATUS, fire: 0.6, ice: 0.3, wind: 0.6, bolt: 0.6, blast: 0.6, light: 0.7, dark: 0.7 },
 actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_yeti_punch' }, { w: 1, id: 'm_snow_quake' }, { w: 2, id: 'm_inhale', cond: 'notRecent:m_inhale' }],
@@ -54,9 +54,9 @@ desc: '雪山から下りてきた、大きなイエティの大将。呪文が�
 [JQ_MON.mag]: {
 name: '魔導書の炎おばけ', short: '炎おばけ', lv: 58, hp: 8600, mp: 400, str: 280, def: 330, agi: 125, mag: 275, exp: 9000, gold: 3000,
 race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
-lvAdj: { hp: -1.3, atk: 0.3, spd: 2, k: [[80, 4.03], [100, 4.5], [120, 4.12], [130, 4.14], [142, 3.73], [180, 3.17]] },
+lvAdj: { hp: 0.2, atk: 0.3, spd: 1.2, tell: 1.5, k: [[80, 5.36], [100, 6.34], [120, 5.89], [130, 4.94], [142, 4.76], [180, 4.33]] },
 people: { hp: [0.07, 0.26, 0.75, 1, 1.3], atk: [0.2, 0.51, 0.87, 1, 1.12], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.4], atk: [0.47, 0.75, 0.9, 1, 1.19] },
+peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.4], atk: [0.58, 0.83, 0.93, 1, 1.17] },
 peopleDmg: true,
 tint: { hueTo: 210, sat: 1.3, light: 1.15 },
 resist: { ...BOSS_STATUS, fire: 0.2, ice: 1.6, wind: 1, bolt: 1.2, blast: 1.2, light: 1, dark: 0.8 },
@@ -66,27 +66,27 @@ desc: '古い魔導書のページから出てきた、青白いろうそくの�
 
 
 [JQ_MON.pri]: {
-name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 390, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
+name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 320, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
 race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'skeleton_king', artScale: 1.4, drops: {},
-lvAdj: { hp: -1.6, spd: 2, k: [[80, 2], [100, 1.94], [120, 1.92], [130, 2.05], [142, 2], [180, 1.63]] },
-people: { hp: [0.24, 0.47, 0.76, 1, 1.19], atk: [0.49, 0.69, 0.88, 1, 1.09], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.42, 0.65, 0.83, 1, 1.24] },
+lvAdj: { hp: -0.3, spd: 1.05, tell: 1.3, k: [[80, 3.09], [100, 2.65], [120, 2.69], [130, 3.03], [142, 2.91], [180, 2.38]] },
+people: { hp: [0.24, 0.47, 0.76, 1, 1.19], atk: [0.59, 0.74, 0.95, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.53, 0.71, 0.9, 1, 1.13] },
 tint: { hueTo: 280, sat: 1.4, light: 1.05 },
 resist: { ...BOSS_STATUS, poison: 0, fire: 1, ice: 1, wind: 1.2, bolt: 1, blast: 1, light: 1.7, dark: 0.2 },
-actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 1, id: 'm_bone_breath' }, { w: 2, id: 'm_anku_curse_charge', cond: 'notRecent:m_anku_curse_charge' }],
+actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 2, id: 'm_bone_breath', cond: 'notRecent:m_bone_breath' }, { w: 2, id: 'mjq_pri_curse_charge', cond: 'notRecent:mjq_pri_curse_charge' }],
 desc: '古いお墓の下で目をさました、がいこつの王。呪いで毒とマヌーサをまく。聖なる光に、とても弱い。',
 },
 
 
 [JQ_MON.mon]: {
-name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 420, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
+name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 391, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
 race: 'material', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'sand_golem', artScale: 1.3, drops: {},
-lvAdj: { hp: -1, spd: 1.7, k: [[80, 1.69], [100, 1.78], [120, 1.76], [130, 1.79], [142, 1.63], [180, 1.36]] },
-people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.36, 0.52, 0.8, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.42, 0.63, 0.85, 1, 1.29] },
+lvAdj: { hp: 0, spd: 1.05, tell: 0.6, k: [[80, 3.31], [100, 3.29], [120, 3.35], [130, 3.52], [142, 3.22], [180, 2.47]] },
+people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.37, 0.63, 0.78, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.41, 0.59, 0.84, 1, 1.23] },
 tint: { hueTo: 30, sat: 0.35, light: 0.9 },
 resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 0.8, wind: 1.4, bolt: 1, blast: 0.8, light: 1, dark: 1 },
-actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
+actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 3, id: 'm_stomp', cond: 'notRecent:m_stomp' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
 desc: '坑道の岩を食べて、大きくなったゴーレム。とてもかたいが、会心の一撃と、風には弱い。',
 },
 
@@ -94,7 +94,7 @@ desc: '坑道の岩を食べて、大きくなったゴーレム。とてもか�
 [JQ_MON.per]: {
 name: '操り人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
 race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'bash', art: 'lonely_doll', artScale: 1.5, drops: {},
-lvAdj: { hp: 0.2, spd: 1.1, k: [[80, 1.44], [100, 1.31], [120, 1.2], [130, 1.22], [142, 1.11], [180, 1]] },
+lvAdj: { hp: 0.2, spd: 1.1, k: [[80, 1.62], [100, 1.52], [120, 1.37], [130, 1.37], [142, 1.21], [180, 1.13]] },
 people: { hp: [0.08, 0.32, 0.65, 1, 1.12], atk: [0.29, 0.57, 0.81, 1, 1.06], spd: [1, 1, 1, 1, 1] },
 peopleHi: { hp: [0.12, 0.38, 0.71, 1, 1.22], atk: [0.32, 0.62, 0.83, 1, 1.32] },
 tint: { hueTo: 350, sat: 1.5, light: 1.05 },
@@ -107,9 +107,9 @@ desc: 'キャラバンの人形劇の人形たちを、操っていた人形。�
 [JQ_MON.biz]: {
 name: '暴走仕分けからくり', short: '仕分けからくり', lv: 58, hp: 8460, mp: 200, str: 320, def: 200, agi: 130, mag: 120, exp: 9000, gold: 3000,
 race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'killer_karakuri', artScale: 1.5, drops: {},
-lvAdj: { hp: 0.55, spd: 1.1, k: [[80, 1.5], [100, 1.51], [120, 1.3], [130, 1.33], [142, 1.22], [180, 1.02]] },
+lvAdj: { hp: 0.55, spd: 1.1, k: [[80, 1.57], [100, 1.63], [120, 1.35], [130, 1.37], [142, 1.28], [180, 1.07]] },
 people: { hp: [0.17, 0.39, 0.67, 1, 1.15], atk: [0.41, 0.63, 0.82, 1, 1.07], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.3, 0.51, 0.8, 1, 1.05], atk: [0.52, 0.8, 0.95, 1, 1.14] },
+peopleHi: { hp: [0.3, 0.51, 0.8, 1, 1.05], atk: [0.52, 0.79, 0.92, 1, 1.12] },
 tint: { hueTo: 45, sat: 1.4, light: 1.15 },
 resist: { ...BOSS_STATUS, poison: 0, sleep: 0.8, debuff: 1.3, fire: 1, ice: 1, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }, { w: 2, id: 'm6_gd_press_charge', cond: 'notRecent:m6_gd_press_charge' }],
@@ -122,9 +122,9 @@ desc: '荷物を仕分ける、大きなからくり。止まらなくなって�
 [JQ_MON.pol]: {
 name: '夜歩きの大泥棒', short: '大泥棒', lv: 58, hp: 7800, mp: 200, str: 330, def: 170, agi: 140, mag: 150, exp: 9000, gold: 3000,
 race: 'human', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'black_agent', artScale: 1.35, drops: {},
-lvAdj: { hp: -0.3, spd: 1.1, k: [[80, 1.8], [100, 1.61], [120, 1.42], [130, 1.38], [142, 1.19], [180, 0.83]] },
+lvAdj: { hp: -0.3, spd: 1.1, k: [[80, 1.92], [100, 1.81], [120, 1.54], [130, 1.55], [142, 1.29], [180, 0.84]] },
 people: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.34, 0.66, 0.83, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.57, 0.75, 0.9, 1, 1.32] },
+peopleHi: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.59, 0.73, 0.85, 1, 1.25] },
 tint: { hueTo: 275, sat: 1.3, light: 0.95 },
 resist: { ...BOSS_STATUS, paralyze: 0.35, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.2, dark: 0.6 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_pol_kick' }, { w: 1, id: 'mjq_pol_sack' }, { w: 3, id: 'mjq_pol_call', cond: ['callHelp', 'notRecent:mjq_pol_call'] }],
@@ -146,9 +146,9 @@ desc: '大泥棒の子分。口笛で、どこからともなく現れる。',
 [JQ_MON.kid]: {
 name: 'いたずら大ザル', short: '大ザル', lv: 58, hp: 8800, mp: 200, str: 300, def: 160, agi: 150, mag: 120, exp: 9000, gold: 3000,
 race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.15, hit: 'slash', art: 'c13c_monkey', artScale: 1.3, drops: {},
-lvAdj: { hp: -1, spd: 2, k: [[100, 2.12], [120, 1.98], [130, 1.94], [142, 1.69], [180, 1.47]] },
+lvAdj: { hp: -0.4, spd: 1.6, k: [[100, 3.43], [120, 3.1], [130, 2.91], [142, 2.59], [180, 2.0]] },
 people: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.73, 0.93, 1, 1.1], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.72, 0.86, 1, 1.17] },
+peopleHi: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.46, 0.64, 0.83, 1, 1.18] },
 tint: { hueTo: 30, sat: 1.2, light: 1 },
 resist: { ...BOSS_STATUS, sleep: 0.35, confuse: 0.2, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
 mirage: {
@@ -164,9 +164,9 @@ desc: '村の子どもたちの宝物を隠した、いたずら大ザル。分�
 [JQ_MON.cook]: {
 name: 'くいしんぼうの大モグラ', short: '大モグラ', lv: 58, hp: 10200, mp: 200, str: 340, def: 210, agi: 110, mag: 140, exp: 9000, gold: 3000,
 race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'c9b_mole_pot', artScale: 1.4, drops: {},
-lvAdj: { hp: 0.3, spd: 1.3, k: [[100, 1.85], [120, 1.7], [130, 1.67], [142, 1.45], [180, 1.14]] },
+lvAdj: { hp: 1, spd: 1.1, k: [[100, 2.52], [120, 2.28], [130, 2.3], [142, 1.8], [180, 1.41]] },
 people: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.53, 0.79, 0.9, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.45, 0.71, 0.88, 1, 1.19] },
+peopleHi: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.46, 0.68, 0.86, 1, 1.19] },
 tint: { hueTo: 20, sat: 1.3, light: 1.05 },
 resist: { ...BOSS_STATUS, fire: 1.6, ice: 0.8, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_cook_lid' }, { w: 1, id: 'mjq_cook_dig' }, { w: 2, id: 'mjq_cook_eat', cond: 'notRecent:mjq_cook_eat' }],
@@ -177,9 +177,9 @@ desc: '里の食料庫の材料を、全部食べてしまった大モグラ。�
 [JQ_MON.ball]: {
 name: '魔物チームの大ガエル', short: '大ガエル', lv: 58, hp: 9600, mp: 200, str: 350, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
 race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12c_frog', artScale: 1.4, drops: {},
-lvAdj: { hp: 0.4, spd: 1.4, k: [[142, 1.15], [180, 0.96]] },
+lvAdj: { hp: 0.8, spd: 1.1, k: [[142, 1.41], [180, 1.24]] },
 people: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.58, 0.91, 0.94, 1, 1.02], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.62, 0.85, 0.97, 1, 1.22] },
+peopleHi: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.67, 0.87, 0.96, 1, 1.32] },
 tint: { hueTo: 210, sat: 1.3, light: 1 },
 resist: { ...BOSS_STATUS, fire: 1, ice: 1.2, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_ball_bat' }, { w: 1, id: 'mjq_ball_liner' }, { w: 2, id: 'mjq_ball_windup', cond: 'notRecent:mjq_ball_windup' }],
@@ -191,9 +191,9 @@ desc: '魔物の野球チームの、四番でエースの大ガエル。大き�
 [JQ_MON.rail]: {
 name: 'トロッコ線の大ネズミ', short: '大ネズミ', lv: 58, hp: 9000, mp: 200, str: 340, def: 300, agi: 130, mag: 120, exp: 9000, gold: 3000,
 race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c13a_rat', artScale: 1.5, drops: {},
-lvAdj: { hp: 0, spd: 1.4, k: [[142, 1.22], [180, 1.02]] },
+lvAdj: { hp: 0.4, spd: 1.1, tell: 0.92, k: [[142, 1.55], [180, 1.31]] },
 people: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.35, 0.88, 0.94, 1, 1.01], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.65, 0.75, 0.92, 1, 1.12] },
+peopleHi: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.64, 0.73, 0.94, 1, 1.17] },
 tint: { hueTo: 40, sat: 0.4, light: 0.85 },
 resist: { ...BOSS_STATUS, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 0.8, light: 1, dark: 1 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_rail_bite' }, { w: 1, id: 'mjq_rail_tail' }, { w: 2, id: 'mjq_rail_dig', cond: 'notRecent:mjq_rail_dig' }],
@@ -205,12 +205,12 @@ desc: '線路の下を穴だらけにした、大ネズミ。地面にもぐる�
 name: '光をぬすむかげの歌い手', short: '影の歌い手', lv: 58, hp: 9000, mp: 300, str: 300, def: 170, agi: 130, mag: 230, exp: 9000, gold: 3000,
 race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'foam_siren', artScale: 1.4, drops: {},
 peopleDmg: true,
-lvAdj: { hp: -1.3, atk: 0.3, spd: 2.2, k: [[142, 5.54], [180, 5.32]] },
+lvAdj: { hp: 0, atk: 0.3, spd: 1.05, k: [[142, 9.64], [180, 9.12]] },
 people: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.33, 0.68, 0.86, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.49, 0.69, 0.9, 1, 1.1] },
+peopleHi: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.55, 0.75, 0.95, 1, 1.17] },
 tint: { hueTo: 260, sat: 0.7, light: 0.6 },
 resist: { ...BOSS_STATUS, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.6, dark: 0.2 },
-actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_idol_note' }, { w: 1, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
+actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'mjq_idol_note' }, { w: 2, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
 desc: '大ランプの光と歌をぬすんだ、影の歌い手。マイクを構えたら、なぐると歌い返される。光に、とても弱い。',
 },
 
@@ -223,7 +223,7 @@ name: 'いたずらジョーカー', short: 'ジョーカー', lv: 58, hp: 6000,
 race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'slash', art: 'card_soldier', artScale: 1.5, drops: {},
 lvAdj: JOKER_ADJ,
 people: { hp: [0.05, 0.45, 0.67, 1, 1.35], atk: [0.4, 0.66, 0.8, 1, 1.15], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.08, 0.45, 0.95, 1, 1.1], atk: [0.36, 0.62, 0.86, 1, 1.16] },
+peopleHi: { hp: [0.08, 0.45, 0.95, 1, 1.1], atk: [0.37, 0.63, 0.86, 1, 1.16] },
 tint: { hueTo: 290, sat: 1.4, light: 1.05 },
 resist: { ...BOSS_STATUS, confuse: 0.3, sleep: 0.3, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 0.8 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_jest_card' }, { w: 1, id: 'mjq_jest_juggle' }, { w: 4, id: 'mjq_jest_shuffle_charge', cond: ['deadFriend:jq_m_card', 'notRecent:mjq_jest_shuffle_charge'] }],
@@ -245,9 +245,9 @@ desc: 'ジョーカーの家来のトランプ。倒しても、ジョーカー�
 [JQ_MON.gamer]: {
 name: 'ピコピコ大魔王', short: '大魔王', lv: 58, hp: 8800, mp: 200, str: 345, def: 190, agi: 130, mag: 150, exp: 9000, gold: 3000,
 race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'buriki_koopa', artScale: 1.3, drops: {},
-lvAdj: { hp: -0.8, spd: 1.5, k: [[80, 1.83], [100, 1.85], [120, 1.6], [130, 1.69], [142, 1.63], [180, 1.39]] },
+lvAdj: { hp: -0.5, spd: 1.3, k: [[80, 2.72], [100, 2.68], [120, 2.2], [130, 2.47], [142, 2.29], [180, 1.98]] },
 people: { hp: [0.08, 0.38, 0.75, 1, 1.45], atk: [0.32, 0.58, 0.87, 1, 1.25], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.15, 0.7, 0.85, 1, 1.12], atk: [0.48, 0.65, 0.85, 1, 1.24] },
+peopleHi: { hp: [0.15, 0.7, 0.85, 1, 1.12], atk: [0.47, 0.58, 0.8, 1, 1.6] },
 tint: { hueTo: 120, sat: 1.3, light: 1.05 },
 resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 1, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 1 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_game_stomp' }, { w: 1, id: 'mjq_game_fire' }, { w: 2, id: 'mjq_game_pause', cond: 'notRecent:mjq_game_pause' }],
@@ -258,9 +258,9 @@ desc: 'からくりゲームの中から出てきた、ゲームの大魔王。�
 [JQ_MON.okan]: {
 name: 'すみはきの大イカ', short: '大イカ', lv: 58, hp: 9400, mp: 200, str: 340, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
 race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12b_squid', artScale: 1.5, drops: {},
-lvAdj: { hp: -0.2, spd: 1.1, k: [[142, 1.39], [180, 1.09]] },
+lvAdj: { hp: -0.2, spd: 1.1, k: [[142, 1.5], [180, 1.23]] },
 people: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.33, 0.72, 0.89, 1, 1.08], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.4, 0.72, 0.94, 1, 1.22] },
+peopleHi: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.42, 0.71, 0.94, 1, 1.17] },
 tint: { hueTo: 270, sat: 0.6, light: 0.7 },
 resist: { ...BOSS_STATUS, blind: 0.1, fire: 1, ice: 0.8, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 0.8 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_okan_leg' }, { w: 1, id: 'mjq_okan_wrap' }, { w: 2, id: 'mjq_okan_ink', cond: 'notRecent:mjq_okan_ink' }],
@@ -272,9 +272,9 @@ desc: '港じゅうをすみだらけにした、大イカ。すみをためこ�
 name: '嵐雲の大入道', short: '大入道', lv: 58, hp: 8800, mp: 400, str: 290, def: 180, agi: 130, mag: 240, exp: 9000, gold: 3000,
 race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'thunder_puff', artScale: 1.6, drops: {},
 peopleDmg: true,
-lvAdj: { hp: -0.7, atk: 0.3, spd: 1.6, k: [[142, 3.2], [180, 2.84]] },
+lvAdj: { hp: 0.2, atk: 0.3, spd: 1.05, k: [[142, 4.23], [180, 3.94]] },
 people: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.24, 0.7, 0.91, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-peopleHi: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.38, 0.72, 0.9, 1, 1.1] },
+peopleHi: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.49, 0.78, 0.94, 1, 1.13] },
 tint: { hueTo: 220, sat: 0.4, light: 0.75 },
 resist: { ...BOSS_STATUS, fire: 1, ice: 0.6, wind: 1.5, bolt: 0.5, blast: 1, light: 1.1, dark: 1 },
 actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_kishou_bolt' }, { w: 1, id: 'mjq_kishou_rain' }, { w: 2, id: 'mjq_kishou_gust', cond: 'notRecent:mjq_kishou_gust' }],
@@ -289,6 +289,9 @@ if (Object.prototype.hasOwnProperty.call(table, id)) continue;
 Object.defineProperty(table, id, { value: v, enumerable: false, configurable: true, writable: true });
 }
 }
+
+
+
 
 
 
@@ -358,10 +361,17 @@ m.rewardK = jqAdjK(JQ_REWARD_K.slice(1), L) / jqAdjK(JQ_REWARD_K.slice(1), from)
 return m;
 }
 
+export const JQ_SOFT = { from: 0.6, k: 0.4, top: 0.9 };
+
 
 export function jqBattleMod(L, n) {
 return (m) => {
 jqLvScale(m, L);
+
+m.soft = JQ_SOFT;
+m.rest = true; // 味方の 番が 来る 前に 4回も 5回も つづけて 動かない（battle-pace.js の foeRest）
+const tell = MONSTERS_JQ[m.species]?.lvAdj?.tell;
+if (tell) m.tellK = jqAdjK(tell, L);
 
 const me0 = MONSTERS_JQ[m.species];
 if (me0?.peopleHi && me0.people && n >= 1 && L > JQ_BASE_LV) {

@@ -374,6 +374,16 @@ x.drawImage(c, 0, 0);
 return o;
 }
 
+export function flipCanvasV(c) {
+const o = makeCanvas(c.width, c.height);
+o.res = c.res || 1;
+const x = ctxOf(o);
+x.translate(0, c.height);
+x.scale(1, -1);
+x.drawImage(c, 0, 0);
+return o;
+}
+
 
 export function whiteCopy(c, color = '#ffffff') {
 const o = makeCanvas(c.width, c.height);

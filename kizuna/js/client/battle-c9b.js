@@ -6,45 +6,45 @@
 
 
 
-import { C9B_DEDEDON, C9B_DISH_IDS } from '../shared/data/monsters-c9b.js?v=9507974a6014';
-import { TERU } from '../shared/data/abilities-c9b.js?v=9507974a6014';
-import { monsterCanvas } from './render/monsters.js?v=9507974a6014';
+import { C9B_DEDEDON, C9B_DISH_IDS } from '../shared/data/monsters-c9b.js?v=a8f9a6908581';
+import { TERU } from '../shared/data/abilities-c9b.js?v=a8f9a6908581';
+import { monsterCanvas } from './render/monsters.js?v=a8f9a6908581';
 
-import { c9cSprite, c9cDraw, c9cPresent, c9cCmdItems, c9cCmdPick } from './battle-c9c.js?v=9507974a6014';
+import { c9cSprite, c9cDraw, c9cPresent, c9cCmdItems, c9cCmdPick } from './battle-c9c.js?v=a8f9a6908581';
 
-import { c9dHud, c9dSprite, c9dDraw, c9dPresent, c9dCmdItems, c9dCmdPick } from './battle-c9d.js?v=9507974a6014';
+import { c9dHud, c9dSprite, c9dDraw, c9dPresent, c9dCmdItems, c9dCmdPick } from './battle-c9d.js?v=a8f9a6908581';
 
-import { c10aSprite, c10aDraw, c10aPresent, c10aCmdInfo } from './battle-c10a.js?v=9507974a6014';
+import { c10aSprite, c10aDraw, c10aPresent, c10aCmdInfo } from './battle-c10a.js?v=a8f9a6908581';
 
-import { c10bSprite, c10bDraw, c10bPresent, c10bCmdItems, c10bCmdPick } from './battle-c10b.js?v=9507974a6014';
+import { c10bSprite, c10bDraw, c10bPresent, c10bCmdItems, c10bCmdPick } from './battle-c10b.js?v=a8f9a6908581';
 
-import { c10cSprite, c10cDraw, c10cPresent, c10cCmdItems, c10cCmdPick } from './battle-c10c.js?v=9507974a6014';
+import { c10cSprite, c10cDraw, c10cPresent, c10cCmdItems, c10cCmdPick } from './battle-c10c.js?v=a8f9a6908581';
 
-import { c10dSprite, c10dDraw, c10dPresent, c10dCmdItems, c10dCmdPick } from './battle-c10d.js?v=9507974a6014';
+import { c10dSprite, c10dDraw, c10dPresent, c10dCmdItems, c10dCmdPick } from './battle-c10d.js?v=a8f9a6908581';
 
-import { c11aSprite, c11aDraw, c11aPresent, c11aCmdItems, c11aCmdPick } from './battle-c11a.js?v=9507974a6014';
+import { c11aSprite, c11aDraw, c11aPresent, c11aCmdItems, c11aCmdPick } from './battle-c11a.js?v=a8f9a6908581';
 
-import { c11bSprite, c11bDraw, c11bPresent, c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=9507974a6014';
+import { c11bSprite, c11bDraw, c11bPresent, c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=a8f9a6908581';
 
-import { c11cSprite, c11cDraw, c11cPresent, c11cCmdItems, c11cCmdPick } from './battle-c11c.js?v=9507974a6014';
+import { c11cSprite, c11cDraw, c11cPresent, c11cCmdItems, c11cCmdPick } from './battle-c11c.js?v=a8f9a6908581';
 
-import { c11dSprite, c11dDraw, c11dPresent, c11dCmdItems, c11dCmdPick } from './battle-c11d.js?v=9507974a6014';
+import { c11dSprite, c11dDraw, c11dPresent, c11dCmdItems, c11dCmdPick } from './battle-c11d.js?v=a8f9a6908581';
 
-import { c12aSprite, c12aDraw, c12aPresent } from './battle-c12a.js?v=9507974a6014';
+import { c12aSprite, c12aDraw, c12aPresent } from './battle-c12a.js?v=a8f9a6908581';
 
-import { c12bSprite, c12bDraw, c12bPresent } from './battle-c12b.js?v=9507974a6014';
+import { c12bSprite, c12bDraw, c12bPresent } from './battle-c12b.js?v=a8f9a6908581';
 
-import { c12cSprite, c12cDraw, c12cPresent } from './battle-c12c.js?v=9507974a6014';
+import { c12cSprite, c12cDraw, c12cPresent } from './battle-c12c.js?v=a8f9a6908581';
 
-import { c12dSprite, c12dDraw, c12dPresent } from './battle-c12d.js?v=9507974a6014';
+import { c12dSprite, c12dDraw, c12dPresent } from './battle-c12d.js?v=a8f9a6908581';
 
-import { c13aSprite, c13aDraw, c13aPresent } from './battle-c13a.js?v=9507974a6014';
+import { c13aSprite, c13aDraw, c13aPresent } from './battle-c13a.js?v=a8f9a6908581';
 
-import { c13bSprite, c13bDraw, c13bPresent, c13bNoteDawn } from './battle-c13b.js?v=9507974a6014';
+import { c13bSprite, c13bDraw, c13bPresent, c13bNoteDawn } from './battle-c13b.js?v=a8f9a6908581';
 
-import { c13cSprite, c13cDraw, c13cPresent, c13cNoteBoots } from './battle-c13c.js?v=9507974a6014';
+import { c13cSprite, c13cDraw, c13cPresent, c13cNoteBoots } from './battle-c13c.js?v=a8f9a6908581';
 
-import { c13dSprite, c13dDraw, c13dPresent } from './battle-c13d.js?v=9507974a6014';
+import { c13dSprite, c13dDraw, c13dPresent } from './battle-c13d.js?v=a8f9a6908581';
 
 
 export const C9B_OWN_TELE = [C9B_DEDEDON];

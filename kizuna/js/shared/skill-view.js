@@ -4,8 +4,8 @@
 
 
 
-import { skillTabs } from './skill-tabs.js?v=9507974a6014';
-import { sortByStdPower, favSection } from './skill-sort.js?v=9507974a6014';
+import { skillTabs } from './skill-tabs.js?v=a8f9a6908581';
+import { sortByStdPower, favSection } from './skill-sort.js?v=a8f9a6908581';
 
 export const LEARN_SECS = [['spell', '呪文'], ['skill', '特技']];
 

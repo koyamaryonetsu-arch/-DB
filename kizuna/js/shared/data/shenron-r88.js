@@ -10,10 +10,10 @@
 
 
 
-import { ITEMS, SLOTS, baseItemId } from './items.js?v=9507974a6014';
-import { WORKS } from './works.js?v=9507974a6014';
-import { gachaWorks, gachaPool } from './gacha-r88.js?v=9507974a6014';
-import { DRAGON_BALLS } from './items-r88-dragonball.js?v=9507974a6014';
+import { ITEMS, SLOTS, baseItemId } from './items.js?v=a8f9a6908581';
+import { WORKS } from './works.js?v=a8f9a6908581';
+import { gachaWorks, gachaPool } from './gacha-r88.js?v=a8f9a6908581';
+import { DRAGON_BALLS } from './items-r88-dragonball.js?v=a8f9a6908581';
 
 export { DRAGON_BALLS };
 export const DRAGON_RADAR = 'r88_db_radar';

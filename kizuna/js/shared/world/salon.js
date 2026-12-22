@@ -1,8 +1,8 @@
 
 
 
-import { SALON_FEE, salonLook } from '../data/looks.js?v=9507974a6014';
-import { partyOf } from './party.js?v=9507974a6014';
+import { SALON_FEE, salonLook } from '../data/looks.js?v=a8f9a6908581';
+import { partyOf } from './party.js?v=a8f9a6908581';
 
 
 export function salonInfo(world, s) {

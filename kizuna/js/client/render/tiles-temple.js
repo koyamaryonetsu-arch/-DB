@@ -4,9 +4,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=9507974a6014';
-import { HALL_POS } from '../../shared/maps/temple.js?v=9507974a6014';
-import { makeCanvas, ctxOf, prand, shade, mix } from './pixel.js?v=9507974a6014';
+import { T } from '../../shared/tiles.js?v=a8f9a6908581';
+import { HALL_POS } from '../../shared/maps/temple.js?v=a8f9a6908581';
+import { makeCanvas, ctxOf, prand, shade, mix } from './pixel.js?v=a8f9a6908581';
 
 
 const ST = { floor: '#5e808c', floorD: '#4a6a76', floorL: '#7a9ca8', line: '#3e5e6a', wall: '#2e525a', wallL: '#4a7680' };

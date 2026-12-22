@@ -9,12 +9,12 @@
 
 
 
-import { finish } from './axfx-o4-kit.js?v=9507974a6014';
-import { AX_O9_KIT_FINE } from './axfx-o9-kit.js?v=9507974a6014';
-import { AX_O9_OKAN } from './axfx-o9-okan.js?v=9507974a6014';
-import { AX_O9_CHAOS } from './axfx-o9-chaos.js?v=9507974a6014';
-import { AX_O9_STADIUM } from './axfx-o9-stadium.js?v=9507974a6014';
-import { AX_O9_WEATHER } from './axfx-o9-weather.js?v=9507974a6014';
+import { finish } from './axfx-o4-kit.js?v=a8f9a6908581';
+import { AX_O9_KIT_FINE } from './axfx-o9-kit.js?v=a8f9a6908581';
+import { AX_O9_OKAN } from './axfx-o9-okan.js?v=a8f9a6908581';
+import { AX_O9_CHAOS } from './axfx-o9-chaos.js?v=a8f9a6908581';
+import { AX_O9_STADIUM } from './axfx-o9-stadium.js?v=a8f9a6908581';
+import { AX_O9_WEATHER } from './axfx-o9-weather.js?v=a8f9a6908581';
 
 export const AX_O9 = Object.fromEntries(Object.entries({
 ...AX_O9_OKAN,

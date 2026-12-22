@@ -6,15 +6,15 @@
 
 
 
-import { KIZUNA_KUUCHOU } from './jobs-r98-kuuchou.js?v=9507974a6014';
-import { KIZUNA_HOKAGE } from './jobs-r98-hokage.js?v=9507974a6014';
-import { KIZUNA_HYAKKI } from './jobs-r98-hyakki.js?v=9507974a6014';
-import { KIZUNA_KENGOU } from './jobs-r98-kengou.js?v=9507974a6014';
-import { KIZUNA_SAISHOU } from './jobs-r98-saishou.js?v=9507974a6014';
-import { KIZUNA_PTA } from './jobs-r98-pta.js?v=9507974a6014';
-import { KIZUNA_KEIJI } from './jobs-r98-keiji.js?v=9507974a6014';
-import { KIZUNA_OTENKI } from './jobs-r98-otenki.js?v=9507974a6014';
-import { KIZUNA_TOUKA } from './jobs-r98-touka.js?v=9507974a6014';
+import { KIZUNA_KUUCHOU } from './jobs-r98-kuuchou.js?v=a8f9a6908581';
+import { KIZUNA_HOKAGE } from './jobs-r98-hokage.js?v=a8f9a6908581';
+import { KIZUNA_HYAKKI } from './jobs-r98-hyakki.js?v=a8f9a6908581';
+import { KIZUNA_KENGOU } from './jobs-r98-kengou.js?v=a8f9a6908581';
+import { KIZUNA_SAISHOU } from './jobs-r98-saishou.js?v=a8f9a6908581';
+import { KIZUNA_PTA } from './jobs-r98-pta.js?v=a8f9a6908581';
+import { KIZUNA_KEIJI } from './jobs-r98-keiji.js?v=a8f9a6908581';
+import { KIZUNA_OTENKI } from './jobs-r98-otenki.js?v=a8f9a6908581';
+import { KIZUNA_TOUKA } from './jobs-r98-touka.js?v=a8f9a6908581';
 
 export const KIZUNA = [
 KIZUNA_KUUCHOU, // 第98回 K1班: 熱と風の空調マスター（烈火 ＋ 天才しせつ管理者）

@@ -4,7 +4,7 @@
 
 
 
-import { playC9bFx } from './battlefx-c9b.js?v=9507974a6014';
+import { playC9bFx } from './battlefx-c9b.js?v=a8f9a6908581';
 
 const STAR = ['#ffffff', '#bff4ff', '#fff2a8', '#8ad8ff'];
 const MOSS = ['#8aff9a', '#c8ffb0', '#4a9a4a'];

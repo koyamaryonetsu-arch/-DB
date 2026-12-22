@@ -38,21 +38,21 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=9507974a6014';
-import { ABILITIES } from './data/abilities.js?v=9507974a6014';
-import { GUESTS } from './data/shops.js?v=9507974a6014';
+import { MONSTERS } from './data/monsters.js?v=a8f9a6908581';
+import { ABILITIES } from './data/abilities.js?v=a8f9a6908581';
+import { GUESTS } from './data/shops.js?v=a8f9a6908581';
 import {
 C8_WIND, C8_PUFF, GATE_FINAL_ACTIONS, FINAL_NAME, HEARTS, HEART_ACTIONS, STAR_ACTIONS, PROMISE_ACTIONS,
-} from './data/monsters-c8r.js?v=9507974a6014';
+} from './data/monsters-c8r.js?v=a8f9a6908581';
 
-import { atbRate, pub, allyFromCharacter } from './battle.js?v=9507974a6014';
-import { canUse } from './ai.js?v=9507974a6014';
-import { AUTO_GUARD } from './battle-ch6.js?v=9507974a6014';
-import { trap } from './battle-earth.js?v=9507974a6014';
-import { fightPower, scaleGuestActor } from './guest-rule.js?v=9507974a6014';
-import { makeNpcSupportChar } from './world/party.js?v=9507974a6014';
+import { atbRate, pub, allyFromCharacter } from './battle.js?v=a8f9a6908581';
+import { canUse } from './ai.js?v=a8f9a6908581';
+import { AUTO_GUARD } from './battle-ch6.js?v=a8f9a6908581';
+import { trap } from './battle-earth.js?v=a8f9a6908581';
+import { fightPower, scaleGuestActor } from './guest-rule.js?v=a8f9a6908581';
+import { makeNpcSupportChar } from './world/party.js?v=a8f9a6908581';
 
-import { setupC9a, c9aTurnStart, c9aEffect, c9aPlan, c9aDamage, c9aKill } from './battle-c9a.js?v=9507974a6014';
+import { setupC9a, c9aTurnStart, c9aEffect, c9aPlan, c9aDamage, c9aKill } from './battle-c9a.js?v=a8f9a6908581';
 
 export const ORB = 'm8g_orb';
 export const ORBFAIL = 'm8g_orbfail';

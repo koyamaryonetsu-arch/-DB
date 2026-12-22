@@ -13,20 +13,20 @@
 
 
 
-import { C9A_LINE } from '../maps/c9a-flags.js?v=9507974a6014';
+import { C9A_LINE } from '../maps/c9a-flags.js?v=a8f9a6908581';
 
-import { applyCh9a, CH9A_PROGRESS, CH9A_OBJECTIVE_TARGETS, CH9A_OBJECTIVE_TALK, C9A_OBJ } from './story-c9a.js?v=9507974a6014';
+import { applyCh9a, CH9A_PROGRESS, CH9A_OBJECTIVE_TARGETS, CH9A_OBJECTIVE_TALK, C9A_OBJ } from './story-c9a.js?v=a8f9a6908581';
 
-import { C9B_LINE } from '../maps/c9b-flags.js?v=9507974a6014';
-import { applyCh9b, CH9B_PROGRESS, CH9B_OBJECTIVE_TARGETS, CH9B_OBJECTIVE_TALK, C9B_OBJ } from './story-c9b.js?v=9507974a6014';
+import { C9B_LINE } from '../maps/c9b-flags.js?v=a8f9a6908581';
+import { applyCh9b, CH9B_PROGRESS, CH9B_OBJECTIVE_TARGETS, CH9B_OBJECTIVE_TALK, C9B_OBJ } from './story-c9b.js?v=a8f9a6908581';
 
-import { C9C_LINE } from '../maps/c9c-flags.js?v=9507974a6014';
-import { applyCh9c, CH9C_PROGRESS, CH9C_OBJECTIVE_TARGETS, CH9C_OBJECTIVE_TALK, C9C_OBJ } from './story-c9c.js?v=9507974a6014';
+import { C9C_LINE } from '../maps/c9c-flags.js?v=a8f9a6908581';
+import { applyCh9c, CH9C_PROGRESS, CH9C_OBJECTIVE_TARGETS, CH9C_OBJECTIVE_TALK, C9C_OBJ } from './story-c9c.js?v=a8f9a6908581';
 
-import { C9D_LINE } from '../maps/c9d-flags.js?v=9507974a6014';
-import { applyCh9d, CH9D_PROGRESS, CH9D_OBJECTIVE_TARGETS, CH9D_OBJECTIVE_TALK, C9D_OBJ } from './story-c9d.js?v=9507974a6014';
+import { C9D_LINE } from '../maps/c9d-flags.js?v=a8f9a6908581';
+import { applyCh9d, CH9D_PROGRESS, CH9D_OBJECTIVE_TARGETS, CH9D_OBJECTIVE_TALK, C9D_OBJ } from './story-c9d.js?v=a8f9a6908581';
 
-import { PART3_C10A_OPEN, C10A_START_OBJ } from './story-c10.js?v=9507974a6014';
+import { PART3_C10A_OPEN, C10A_START_OBJ } from './story-c10.js?v=a8f9a6908581';
 
 
 

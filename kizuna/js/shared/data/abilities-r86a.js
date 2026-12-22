@@ -15,7 +15,7 @@
 
 
 
-import { RYU_SET } from './abilities-r85b.js?v=9507974a6014';
+import { RYU_SET } from './abilities-r85b.js?v=a8f9a6908581';
 
 
 RYU_SET.kenshi = ['saiha', 'nadare', 'madoka', 'resshin'];

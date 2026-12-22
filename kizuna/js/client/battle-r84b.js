@@ -4,7 +4,7 @@
 
 
 
-import { FORMS, FORM_ORDER, formCap } from '../shared/battle-r84b.js?v=9507974a6014';
+import { FORMS, FORM_ORDER, formCap } from '../shared/battle-r84b.js?v=a8f9a6908581';
 
 const CSS = `
 .b-mem .sts .bm.fm { color: var(--fm, #5ab8ff); background: rgba(20, 20, 40, 0.55); font-weight: bold; }

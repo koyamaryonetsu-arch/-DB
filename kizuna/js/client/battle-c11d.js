@@ -7,19 +7,19 @@
 
 
 
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from '../shared/data/monsters-c11d.js?v=9507974a6014';
-import { HOLD, EIGHT } from '../shared/data/abilities-c11d.js?v=9507974a6014';
-import { C11D_CMD_B, C11D_TRACKS_B } from '../shared/maps/c11d-flags.js?v=9507974a6014';
-import { C10D_MIRARE } from '../shared/data/monsters-c10d.js?v=9507974a6014';
-import { C11B_OBORO } from '../shared/data/monsters-c11b.js?v=9507974a6014';
-import { NOTE_COLORS } from '../shared/battle-c10d.js?v=9507974a6014';
-import { monsterCanvas } from './render/monsters.js?v=9507974a6014';
-import { c10dCmdItems, c10dNoteMenu } from './battle-c10d.js?v=9507974a6014';
-import { c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=9507974a6014';
-import { TRAP_LABEL } from './battle-earth.js?v=9507974a6014';
-import { EIGHT_CSS } from './render/battlefx-c11d.js?v=9507974a6014';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from '../shared/data/monsters-c11d.js?v=a8f9a6908581';
+import { HOLD, EIGHT } from '../shared/data/abilities-c11d.js?v=a8f9a6908581';
+import { C11D_CMD_B, C11D_TRACKS_B } from '../shared/maps/c11d-flags.js?v=a8f9a6908581';
+import { C10D_MIRARE } from '../shared/data/monsters-c10d.js?v=a8f9a6908581';
+import { C11B_OBORO } from '../shared/data/monsters-c11b.js?v=a8f9a6908581';
+import { NOTE_COLORS } from '../shared/battle-c10d.js?v=a8f9a6908581';
+import { monsterCanvas } from './render/monsters.js?v=a8f9a6908581';
+import { c10dCmdItems, c10dNoteMenu } from './battle-c10d.js?v=a8f9a6908581';
+import { c11bCmdItems, c11bCmdPick } from './battle-c11b.js?v=a8f9a6908581';
+import { TRAP_LABEL } from './battle-earth.js?v=a8f9a6908581';
+import { EIGHT_CSS } from './render/battlefx-c11d.js?v=a8f9a6908581';
 
-import { paintC11dSpecial } from './render/c11d-npc-art.js?v=9507974a6014';
+import { paintC11dSpecial } from './render/c11d-npc-art.js?v=a8f9a6908581';
 
 export const C11D_CMD = C11D_CMD_B;
 

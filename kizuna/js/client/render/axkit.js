@@ -5,9 +5,9 @@
 
 
 
-import { makeCanvas, hexToRgb } from './pixel.js?v=9507974a6014';
+import { makeCanvas, hexToRgb } from './pixel.js?v=a8f9a6908581';
 
-import { drawDragonCrest, crestSimple } from './crest-shapes.js?v=9507974a6014';
+import { drawDragonCrest, crestSimple } from './crest-shapes.js?v=a8f9a6908581';
 
 const TAU = Math.PI * 2;
 export const rnd = (a, b) => a + Math.random() * (b - a);

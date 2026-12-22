@@ -15,54 +15,54 @@
 
 
 
-import { applyField27Learn } from './abilities-field27.js?v=9507974a6014';
-import { JOB_TAGS } from './job-tags.js?v=9507974a6014';
+import { applyField27Learn } from './abilities-field27.js?v=a8f9a6908581';
+import { JOB_TAGS } from './job-tags.js?v=a8f9a6908581';
 
-import { WEATHER_JOBS } from './jobs-weather.js?v=9507974a6014';
+import { WEATHER_JOBS } from './jobs-weather.js?v=a8f9a6908581';
 
-import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=9507974a6014';
+import { PHANTOM_JOBS_C, PHANTOM_HINTS_C } from './jobs-phantom-c.js?v=a8f9a6908581';
 
-import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=9507974a6014';
+import { PHANTOM_JOBS_A } from './jobs-phantom-a.js?v=a8f9a6908581';
 
-import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=9507974a6014';
+import { PHANTOM_JOBS_B } from './jobs-phantom-b.js?v=a8f9a6908581';
 
-import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=9507974a6014';
-import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=9507974a6014';
-import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=9507974a6014';
-import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=9507974a6014';
-import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=9507974a6014';
-import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=9507974a6014';
-import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=9507974a6014';
+import { LEGEND_R66A_JOBS, LEGEND_R66A_ORDER } from './jobs-legend-r66a.js?v=a8f9a6908581';
+import { LEGEND_R66A_HINTS } from './jobs-legend-r66a.js?v=a8f9a6908581';
+import { LEGEND_R66B_JOBS, LEGEND_R66B_ORDER } from './jobs-legend-r66b.js?v=a8f9a6908581';
+import { LEGEND_R66C_JOBS, LEGEND_R66C_ORDER } from './jobs-legend-r66c.js?v=a8f9a6908581';
+import { LEGEND_R66D_JOBS, LEGEND_R66D_ORDER } from './jobs-legend-r66d.js?v=a8f9a6908581';
+import { JOBS_R66E1, SUPER_R66E1_ORDER, LEGEND_R66E1_ORDER } from './jobs-r66e1.js?v=a8f9a6908581';
+import { JOBS_R66E2, SUPER_R66E2_ORDER, LEGEND_R66E2_ORDER } from './jobs-r66e2.js?v=a8f9a6908581';
 
-import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=9507974a6014';
+import { LEGEND_R66B_HINTS } from './jobs-legend-r66b.js?v=a8f9a6908581';
 
-import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=9507974a6014';
-import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=9507974a6014';
+import { LEGEND_R66C_HINTS } from './jobs-legend-r66c.js?v=a8f9a6908581';
+import { LEGEND_R66D_HINTS } from './jobs-legend-r66d.js?v=a8f9a6908581';
 
-import { HINTS_R66E1 } from './jobs-r66e1.js?v=9507974a6014';
-import { HINTS_R66E2 } from './jobs-r66e2.js?v=9507974a6014';
+import { HINTS_R66E1 } from './jobs-r66e1.js?v=a8f9a6908581';
+import { HINTS_R66E2 } from './jobs-r66e2.js?v=a8f9a6908581';
 
-import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=9507974a6014';
+import { JOBS_R82A, BASE_R82A_ORDER, ADV_R82A_ORDER, SUPER_R82A_ORDER, LEGEND_R82A_ORDER, HINTS_R82A } from './jobs-r82a.js?v=a8f9a6908581';
 
-import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=9507974a6014';
+import { JOBS_R82B, R82B_ORDERS, HINTS_R82B } from './jobs-r82b.js?v=a8f9a6908581';
 
-import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=9507974a6014';
+import { JOBS_R83B, R83B_ORDERS, HINTS_R83B } from './jobs-r83b.js?v=a8f9a6908581';
 
-import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=9507974a6014';
+import { JOBS_R83A, R83A_ORDERS, HINTS_R83A } from './jobs-r83a.js?v=a8f9a6908581';
 
-import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=9507974a6014';
+import { JOBS_R84B, R84B_ORDERS, HINTS_R84B } from './jobs-r84b.js?v=a8f9a6908581';
 
-import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=9507974a6014';
+import { JOBS_R84A, R84A_ORDERS, HINTS_R84A } from './jobs-r84a.js?v=a8f9a6908581';
 
-import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=9507974a6014';
+import { JOBS_R85B, R85B_ORDERS, HINTS_R85B } from './jobs-r85b.js?v=a8f9a6908581';
 
-import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=9507974a6014';
+import { JOBS_R85A, R85A_ORDERS, HINTS_R85A } from './jobs-r85a.js?v=a8f9a6908581';
 
-import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=9507974a6014';
+import { JOBS_R86B, R86B_JOBS, HINTS_R86B } from './jobs-r86b.js?v=a8f9a6908581';
 
-import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=9507974a6014';
+import { JOBS_R86A, R86A_PHANTOM, HINTS_R86A } from './jobs-r86a.js?v=a8f9a6908581';
 
-import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=9507974a6014';
+import { KIZUNA, KIZUNA_IDS, kizunaMap } from './kizuna.js?v=a8f9a6908581';
 export const JOB_MAX_LEVEL = 10;
 
 export const JOB_EASY_RATE = 0.5;

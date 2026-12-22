@@ -8,11 +8,11 @@
 
 
 
-import { el } from './ui/dom.js?v=9507974a6014';
-import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=9507974a6014';
-import { SKILL_TABS } from '../shared/skill-tabs.js?v=9507974a6014';
-import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=9507974a6014';
-import { FAV_SORT_LABEL } from './ui/r120-css.js?v=9507974a6014';
+import { el } from './ui/dom.js?v=a8f9a6908581';
+import { FAV_GROUPS, favGroup } from '../shared/favorites.js?v=a8f9a6908581';
+import { SKILL_TABS } from '../shared/skill-tabs.js?v=a8f9a6908581';
+import { moveInGrid, mergeSectionOrder } from '../shared/skill-sort.js?v=a8f9a6908581';
+import { FAV_SORT_LABEL } from './ui/r120-css.js?v=a8f9a6908581';
 
 const same = (x, y) => x.length === y.length && x.every((id) => y.includes(id));
 

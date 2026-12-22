@@ -8,14 +8,14 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=9507974a6014';
-import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
-import { newLight, stepLight, glowMoss, doorOpen, packLit, litCells } from '../maps/c9a-light.js?v=9507974a6014';
-import { C9A, SPICA, SPICA_NAME } from '../maps/c9a-flags.js?v=9507974a6014';
-import { C9A_CAVE_IDS } from '../maps/c9a-cave.js?v=9507974a6014';
-import { partyOf } from './party.js?v=9507974a6014';
-import { setStoryFlag } from './scripts.js?v=9507974a6014';
-import { C9A_OBJ } from '../data/story-c9a.js?v=9507974a6014';
+import { MAPS } from '../maps/index.js?v=a8f9a6908581';
+import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
+import { newLight, stepLight, glowMoss, doorOpen, packLit, litCells } from '../maps/c9a-light.js?v=a8f9a6908581';
+import { C9A, SPICA, SPICA_NAME } from '../maps/c9a-flags.js?v=a8f9a6908581';
+import { C9A_CAVE_IDS } from '../maps/c9a-cave.js?v=a8f9a6908581';
+import { partyOf } from './party.js?v=a8f9a6908581';
+import { setStoryFlag } from './scripts.js?v=a8f9a6908581';
+import { C9A_OBJ } from '../data/story-c9a.js?v=a8f9a6908581';
 
 const lights = (world) => world.c9aLight || (world.c9aLight = new Map());
 const partyKey = (world, s) => partyOf(world, s)?.id ?? `s:${s.id}`;

@@ -1,24 +1,24 @@
 
-import { el } from './dom.js?v=9507974a6014';
-import { paintRare } from './rarity.js?v=9507974a6014';
-import { ListMenu, askText } from './dom.js?v=9507974a6014';
-import { backAction } from '../../shared/choice-back.js?v=9507974a6014';
-import { openServiceUI } from './services.js?v=9507974a6014';
-import { monsterCanvas } from '../render/monsters.js?v=9507974a6014';
-import { npcSprite } from '../field.js?v=9507974a6014';
-import { reportError } from '../errlog.js?v=9507974a6014';
+import { el } from './dom.js?v=a8f9a6908581';
+import { paintRare } from './rarity.js?v=a8f9a6908581';
+import { ListMenu, askText } from './dom.js?v=a8f9a6908581';
+import { backAction } from '../../shared/choice-back.js?v=a8f9a6908581';
+import { openServiceUI } from './services.js?v=a8f9a6908581';
+import { monsterCanvas } from '../render/monsters.js?v=a8f9a6908581';
+import { npcSprite } from '../field.js?v=a8f9a6908581';
+import { reportError } from '../errlog.js?v=a8f9a6908581';
 
-import { paperPop } from './paper-pop.js?v=9507974a6014';
+import { paperPop } from './paper-pop.js?v=a8f9a6908581';
 
-import { rivalPop } from './rivals-r88.js?v=9507974a6014';
+import { rivalPop } from './rivals-r88.js?v=a8f9a6908581';
 
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=9507974a6014';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=a8f9a6908581';
 
-import { eggCanvas } from './eggs.js?v=9507974a6014';
+import { eggCanvas } from './eggs.js?v=a8f9a6908581';
 
-import { ensureVariantId } from '../../shared/data/variants.js?v=9507974a6014';
+import { ensureVariantId } from '../../shared/data/variants.js?v=a8f9a6908581';
 
-import { setWide10a } from '../c10a-view.js?v=9507974a6014';
+import { setWide10a } from '../c10a-view.js?v=a8f9a6908581';
 
 const TYPE_MS = 28;
 
@@ -164,7 +164,8 @@ g.field.shakeT = 700;
 g.audio.sfx('rumble');
 return wait(500);
 case 'night':
-g.field.nightOverride = a[0] ? true : null;
+
+g.field.nightOverride = a[0] === 'day' ? false : a[0] ? true : null;
 return null;
 case 'clock':
 
@@ -424,7 +425,7 @@ infoBox.classList.toggle('empty', !t);
 };
 
 const menu = new ListMenu(g.input, {
-items: options.map((o, i) => (o && typeof o === 'object' ? { label: String(o.label ?? ''), right: o.right ? String(o.right) : undefined, disabled: !!o.off, value: i } : { label: o, value: i })),
+items: options.map((o, i) => (hasInfo && !info[i] && typeof o === 'string' ? { label: o, value: i, cls: 'ch-nav' } : o && typeof o === 'object' ? { label: String(o.label ?? ''), right: o.right ? String(o.right) : undefined, disabled: !!o.off, value: i } : { label: o, value: i })),
 sound: (s) => g.audio.sfx(s),
 back: null,
 onSelect: (it) => finish(it.value),

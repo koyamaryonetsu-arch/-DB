@@ -5,17 +5,17 @@
 
 
 
-import { T } from '../tiles.js?v=9507974a6014';
-import { npc } from './npc.js?v=9507974a6014';
-import { parseRows16 } from './past.js?v=9507974a6014';
-import { RIVER_ROWS, RIVER_POS, RIVER_LIGHTS, RIVER_DECOR, PYR_C1, PYR_C2, PYR_C3, PYR_C4, PYR_C_POS } from './c9c-rows.js?v=9507974a6014';
-import { FLIP_FLAG } from './c9c-flip.js?v=9507974a6014';
-import { UNDER_POS } from './c9b-rows.js?v=9507974a6014';
-import { CRATER_POS } from './c9a-rows.js?v=9507974a6014';
-import { c9cChest } from '../data/items-c9c.js?v=9507974a6014';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { parseRows16 } from './past.js?v=a8f9a6908581';
+import { RIVER_ROWS, RIVER_POS, RIVER_LIGHTS, RIVER_DECOR, PYR_C1, PYR_C2, PYR_C3, PYR_C4, PYR_C_POS } from './c9c-rows.js?v=a8f9a6908581';
+import { FLIP_FLAG } from './c9c-flip.js?v=a8f9a6908581';
+import { UNDER_POS } from './c9b-rows.js?v=a8f9a6908581';
+import { CRATER_POS } from './c9a-rows.js?v=a8f9a6908581';
+import { c9cChest } from '../data/items-c9c.js?v=a8f9a6908581';
 import {
 C9C, C9C_MAP, C9C_MAP_IDS, C9C_CHEST_IDS, C9C_TABLE, C9C_TRACKS, C9C_SPICA_LIGHT, C9C_SONG, ALGOL, C9C_ACT2,
-} from './c9c-flags.js?v=9507974a6014';
+} from './c9c-flags.js?v=a8f9a6908581';
 
 
 export const CH9C_MAPS = [...C9C_MAP_IDS];

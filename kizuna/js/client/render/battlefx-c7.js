@@ -7,7 +7,7 @@
 
 
 
-import { playC7sFx, C7S_FINE } from './battlefx-c7s.js?v=9507974a6014';
+import { playC7sFx, C7S_FINE } from './battlefx-c7s.js?v=a8f9a6908581';
 
 const WATER = ['#7ad8e8', '#bff4ff', '#2a8aa8', '#ffffff'];
 const EEL = ['#b8d860', '#e8f8a0', '#5a7a2a', '#ffe060'];

@@ -5,35 +5,35 @@
 
 
 
-import { repairGearFx } from '../data/gear-fx.js?v=9507974a6014';
-import { ITEMS, SLOTS } from '../data/items.js?v=9507974a6014';
-import { JOBS } from '../data/jobs.js?v=9507974a6014';
-import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
-import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=9507974a6014';
-import { repairTreasureMaps } from '../data/treasure.js?v=9507974a6014';
+import { repairGearFx } from '../data/gear-fx.js?v=a8f9a6908581';
+import { ITEMS, SLOTS } from '../data/items.js?v=a8f9a6908581';
+import { JOBS } from '../data/jobs.js?v=a8f9a6908581';
+import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
+import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js?v=a8f9a6908581';
+import { repairTreasureMaps } from '../data/treasure.js?v=a8f9a6908581';
 
-import { repairEggs } from '../data/eggs.js?v=9507974a6014';
-import { ensureTmClears } from '../data/casino-tier.js?v=9507974a6014';
-import { repairSecret } from '../data/secret.js?v=9507974a6014';
-import { repairAlchemy } from './alchemy.js?v=9507974a6014';
-import { normBank } from './bank.js?v=9507974a6014';
-import { cleanWagon } from '../data/wagon.js?v=9507974a6014';
-import { cleanLookEquip } from '../look-equip.js?v=9507974a6014';
-import { cleanVehicles } from '../data/vehicles.js?v=9507974a6014';
-import { repairTrialInfo } from '../data/job-trials.js?v=9507974a6014';
-import { cleanQuick } from '../data/quick-item.js?v=9507974a6014';
-import { repairSubAsk } from '../data/subquest-hints.js?v=9507974a6014';
-import { cleanStamps } from '../data/stamps.js?v=9507974a6014';
-import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=9507974a6014';
-import { repairFeats } from './phantom.js?v=9507974a6014';
+import { repairEggs } from '../data/eggs.js?v=a8f9a6908581';
+import { ensureTmClears } from '../data/casino-tier.js?v=a8f9a6908581';
+import { repairSecret } from '../data/secret.js?v=a8f9a6908581';
+import { repairAlchemy } from './alchemy.js?v=a8f9a6908581';
+import { normBank } from './bank.js?v=a8f9a6908581';
+import { cleanWagon } from '../data/wagon.js?v=a8f9a6908581';
+import { cleanLookEquip } from '../look-equip.js?v=a8f9a6908581';
+import { cleanVehicles } from '../data/vehicles.js?v=a8f9a6908581';
+import { repairTrialInfo } from '../data/job-trials.js?v=a8f9a6908581';
+import { cleanQuick } from '../data/quick-item.js?v=a8f9a6908581';
+import { repairSubAsk } from '../data/subquest-hints.js?v=a8f9a6908581';
+import { cleanStamps } from '../data/stamps.js?v=a8f9a6908581';
+import { cleanFamilyBoard, cleanBoardSeen } from './family-board.js?v=a8f9a6908581';
+import { repairFeats } from './phantom.js?v=a8f9a6908581';
 
-import { wkSet, wkJoin } from '../skill-identity.js?v=9507974a6014';
+import { wkSet, wkJoin } from '../skill-identity.js?v=a8f9a6908581';
 
-import { repairMonArena } from '../data/monarena.js?v=9507974a6014';
+import { repairMonArena } from '../data/monarena.js?v=a8f9a6908581';
 
-import { repairRivals } from '../data/rivals-r88.js?v=9507974a6014';
+import { repairRivals } from '../data/rivals-r88.js?v=a8f9a6908581';
 
-import { favRepair } from '../favorites.js?v=9507974a6014';
+import { favRepair } from '../favorites.js?v=a8f9a6908581';
 
 export const SAVE_VERSION = 4;
 

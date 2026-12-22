@@ -7,9 +7,9 @@
 
 
 
-import { npc } from './npc.js?v=9507974a6014';
-import { C13B } from './c13b-flags.js?v=9507974a6014';
-import { C13B_MAP } from './c13b-names.js?v=9507974a6014';
+import { npc } from './npc.js?v=a8f9a6908581';
+import { C13B } from './c13b-flags.js?v=a8f9a6908581';
+import { C13B_MAP } from './c13b-names.js?v=a8f9a6908581';
 
 
 export const WQ16_OPEN = { ylamp: C13B.start, ykids: C13B.start, kagee: C13B.start };

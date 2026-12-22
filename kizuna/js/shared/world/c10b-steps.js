@@ -17,13 +17,13 @@
 
 
 
-import { MAPS, effectiveTile, isBlocked, canStand, standSpot } from '../maps/index.js?v=9507974a6014';
-import { T } from '../tiles.js?v=9507974a6014';
-import { C10B_MAP, C10B_SNEAK_MAPS, C10B_WATER_START, C10B_NOISE_MAX, C10B_CAUGHT_EASE, C10B_BATTLE } from '../maps/c10b-flags.js?v=9507974a6014';
-import { owlDir10b, activeOwls10b, owlView10b, watchedCells10b, hidden10b, roomAt10b } from '../maps/c10b-sneak.js?v=9507974a6014';
-import { BLUE1_POS } from '../maps/c10b-rows.js?v=9507974a6014';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=9507974a6014';
-import { runSteps } from './scripts.js?v=9507974a6014';
+import { MAPS, effectiveTile, isBlocked, canStand, standSpot } from '../maps/index.js?v=a8f9a6908581';
+import { T } from '../tiles.js?v=a8f9a6908581';
+import { C10B_MAP, C10B_SNEAK_MAPS, C10B_WATER_START, C10B_NOISE_MAX, C10B_CAUGHT_EASE, C10B_BATTLE } from '../maps/c10b-flags.js?v=a8f9a6908581';
+import { owlDir10b, activeOwls10b, owlView10b, watchedCells10b, hidden10b, roomAt10b } from '../maps/c10b-sneak.js?v=a8f9a6908581';
+import { BLUE1_POS } from '../maps/c10b-rows.js?v=a8f9a6908581';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=a8f9a6908581';
+import { runSteps } from './scripts.js?v=a8f9a6908581';
 
 const BLUE1 = C10B_MAP.blue1;
 const partyKey = (s) => s?.partyId || s?.id;

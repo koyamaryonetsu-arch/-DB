@@ -9,42 +9,42 @@
 
 
 
-import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js?v=9507974a6014';
-import { addFamilyVehicleArt } from './family-art.js?v=9507974a6014';
+import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js?v=a8f9a6908581';
+import { addFamilyVehicleArt } from './family-art.js?v=a8f9a6908581';
 
-import { addQvVehicleArt } from './qv-art.js?v=9507974a6014';
+import { addQvVehicleArt } from './qv-art.js?v=a8f9a6908581';
 
-import { addPrizeVehicleArt } from './prize-vehicle-art.js?v=9507974a6014';
+import { addPrizeVehicleArt } from './prize-vehicle-art.js?v=a8f9a6908581';
 
-import { addTokeiVehicleArt } from './vehicle-tokei.js?v=9507974a6014';
+import { addTokeiVehicleArt } from './vehicle-tokei.js?v=a8f9a6908581';
 
-import { addR43jVehicleArt } from './vehicle-r43j.js?v=9507974a6014';
+import { addR43jVehicleArt } from './vehicle-r43j.js?v=a8f9a6908581';
 
-import { addPhantomVehicleArt } from './vehicle-phantom.js?v=9507974a6014';
+import { addPhantomVehicleArt } from './vehicle-phantom.js?v=a8f9a6908581';
 
-import { addR82aVehicleArt } from './vehicle-r82a.js?v=9507974a6014';
+import { addR82aVehicleArt } from './vehicle-r82a.js?v=a8f9a6908581';
 
-import { addR82bVehicleArt } from './vehicle-r82b.js?v=9507974a6014';
+import { addR82bVehicleArt } from './vehicle-r82b.js?v=a8f9a6908581';
 
-import { addR83bVehicleArt } from './vehicle-r83b.js?v=9507974a6014';
+import { addR83bVehicleArt } from './vehicle-r83b.js?v=a8f9a6908581';
 
-import { addR83aVehicleArt } from './vehicle-r83a.js?v=9507974a6014';
+import { addR83aVehicleArt } from './vehicle-r83a.js?v=a8f9a6908581';
 
-import { addR84bVehicleArt } from './vehicle-r84b.js?v=9507974a6014';
+import { addR84bVehicleArt } from './vehicle-r84b.js?v=a8f9a6908581';
 
-import { addR84aVehicleArt } from './vehicle-r84a.js?v=9507974a6014';
+import { addR84aVehicleArt } from './vehicle-r84a.js?v=a8f9a6908581';
 
-import { addR85bVehicleArt } from './vehicle-r85b.js?v=9507974a6014';
+import { addR85bVehicleArt } from './vehicle-r85b.js?v=a8f9a6908581';
 
-import { addR85aVehicleArt } from './vehicle-r85a.js?v=9507974a6014';
+import { addR85aVehicleArt } from './vehicle-r85a.js?v=a8f9a6908581';
 
-import { addR86bVehicleArt } from './vehicle-r86b.js?v=9507974a6014';
+import { addR86bVehicleArt } from './vehicle-r86b.js?v=a8f9a6908581';
 
-import { addR86aVehicleArt } from './vehicle-r86a.js?v=9507974a6014';
+import { addR86aVehicleArt } from './vehicle-r86a.js?v=a8f9a6908581';
 
-import { addKizunaVehicleArt } from './kizuna-art.js?v=9507974a6014';
+import { addKizunaVehicleArt } from './kizuna-art.js?v=a8f9a6908581';
 
-import { addR131VehicleArt } from './vehicle-r131.js?v=9507974a6014';
+import { addR131VehicleArt } from './vehicle-r131.js?v=a8f9a6908581';
 
 const OUT = '#1b1330';
 export const RIDER_W = 32;

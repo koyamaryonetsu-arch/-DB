@@ -1,42 +1,42 @@
 
-import { applyHand } from './ui/hand.js?v=9507974a6014';
-import { bindLayout } from './ui/layout.js?v=9507974a6014';
-import { Input } from './input.js?v=9507974a6014';
-import { GameAudio, _TRACKS } from './audio.js?v=9507974a6014';
+import { applyHand } from './ui/hand.js?v=a8f9a6908581';
+import { bindLayout } from './ui/layout.js?v=a8f9a6908581';
+import { Input } from './input.js?v=a8f9a6908581';
+import { GameAudio, _TRACKS } from './audio.js?v=a8f9a6908581';
 
-import { SceneAudio } from './audio-scene.js?v=9507974a6014';
-import { MONSTERS } from '../shared/data/monsters.js?v=9507974a6014';
-import { Field } from './field.js?v=9507974a6014';
-import { Hud, STAMPS } from './ui/hud.js?v=9507974a6014';
-import { FieldMenu, openWorldMap } from './ui/menu.js?v=9507974a6014';
-import { ScriptPlayer, wait } from './ui/script.js?v=9507974a6014';
-import { BattleScene } from './battle.js?v=9507974a6014';
-import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js?v=9507974a6014';
-import { showServerDown } from './ui/syncui.js?v=9507974a6014';
-import { toast, confirmBox, el } from './ui/dom.js?v=9507974a6014';
-import { MAPS } from '../shared/maps/index.js?v=9507974a6014';
-import { applyBattlePrefs, applyUiFont } from './prefs.js?v=9507974a6014';
-import { SkyClient } from './sky.js?v=9507974a6014';
+import { SceneAudio } from './audio-scene.js?v=a8f9a6908581';
+import { MONSTERS } from '../shared/data/monsters.js?v=a8f9a6908581';
+import { Field } from './field.js?v=a8f9a6908581';
+import { Hud, STAMPS } from './ui/hud.js?v=a8f9a6908581';
+import { FieldMenu, openWorldMap } from './ui/menu.js?v=a8f9a6908581';
+import { ScriptPlayer, wait } from './ui/script.js?v=a8f9a6908581';
+import { BattleScene } from './battle.js?v=a8f9a6908581';
+import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js?v=a8f9a6908581';
+import { showServerDown } from './ui/syncui.js?v=a8f9a6908581';
+import { toast, confirmBox, el } from './ui/dom.js?v=a8f9a6908581';
+import { MAPS } from '../shared/maps/index.js?v=a8f9a6908581';
+import { applyBattlePrefs, applyUiFont } from './prefs.js?v=a8f9a6908581';
+import { SkyClient } from './sky.js?v=a8f9a6908581';
 
-import { QuickButton } from './ui/quick-item.js?v=9507974a6014';
+import { QuickButton } from './ui/quick-item.js?v=a8f9a6908581';
 
-import { FollowButton } from './ui/follow-btn.js?v=9507974a6014';
+import { FollowButton } from './ui/follow-btn.js?v=a8f9a6908581';
 
-import { C9dCallButton } from './c9d-view.js?v=9507974a6014';
+import { C9dCallButton } from './c9d-view.js?v=a8f9a6908581';
 
-import { C10aLavaHud } from './c10a-view.js?v=9507974a6014';
+import { C10aLavaHud } from './c10a-view.js?v=a8f9a6908581';
 
-import { C10bHud } from './c10b-view.js?v=9507974a6014';
-import { C10cHud } from './c10c-view.js?v=9507974a6014';
-import { HuntButton } from './ui/sources.js?v=9507974a6014';
-import { reportError } from './errlog.js?v=9507974a6014';
+import { C10bHud } from './c10b-view.js?v=a8f9a6908581';
+import { C10cHud } from './c10c-view.js?v=a8f9a6908581';
+import { HuntButton } from './ui/sources.js?v=a8f9a6908581';
+import { reportError } from './errlog.js?v=a8f9a6908581';
 
-import { onBoardMsg, boardOnEnter } from './ui/family-board.js?v=9507974a6014';
+import { onBoardMsg, boardOnEnter } from './ui/family-board.js?v=a8f9a6908581';
 
-import { onMonLive } from './ui/monarena-live.js?v=9507974a6014';
+import { onMonLive } from './ui/monarena-live.js?v=a8f9a6908581';
 
 
-import { JoinButton } from './ui/join-btn.js?v=9507974a6014';
+import { JoinButton } from './ui/join-btn.js?v=a8f9a6908581';
 
 export class Game {
 constructor(net) {
@@ -517,10 +517,13 @@ const n = this.battleCount || 0;
 await this.waitBattleClosed();
 if (m.spectator && n !== (this.battleCount || 0)) m.skip = true;
 }
+
+this.watchRun = m.spectator ? m.runId : null;
 this.script.enqueue(m);
 break;
 case 'scriptEnd':
 await this.waitBattleClosed();
+if (m.runId === undefined || m.runId === this.watchRun) this.watchRun = null;
 this.scriptEnded = true;
 if (!this.script.running) this.endScript();
 break;
@@ -629,7 +632,11 @@ const shown = [...ui.children].some((x) => !x.hidden && x.id !== 'rescue' && x.g
 const curtain = document.getElementById('curtain');
 const dark = curtain?.classList.contains('on');
 const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
-if (since('busy', this.busy && !this.script.running && !this.battleClosing) > 3000) {
+
+
+
+const waiting = !!this.watchRun && this.busy && !this.script.running;
+if (since('busy', this.busy && !waiting && !this.script.running && !this.battleClosing) > 3000) {
 w.busy = 0;
 reportError(this, new Error('busy without script'), 'stuck:busy');
 this.endScript();
@@ -660,7 +667,8 @@ curtain.classList.remove('on', 'flash');
 
 const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
 const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
-if (still > 15000 || push > 4000) this.showRescue();
+const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
+if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
 else if (canMove && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
 }
 
@@ -786,6 +794,7 @@ this.hud.stampBox = null;
 document.getElementById('ui').innerHTML = '';
 this.busy = false;
 this.scriptEnded = false;
+this.watchRun = null;
 }
 
 onEnter(m) {
@@ -822,7 +831,7 @@ toast(`${log.helper}の冒険を${log.count}回手伝って\n経験値${log.exp}
 if (this.net.mode === 'offline' && !this.saveWarned) {
 this.saveWarned = true;
 const cloud = this.net.local?.cloud;
-import('./offline.js?v=9507974a6014').then(({ offlineStorage }) => {
+import('./offline.js?v=a8f9a6908581').then(({ offlineStorage }) => {
 offlineStorage.load();
 if (cloud?.state === 'on') return;
 if (!offlineStorage.ok) toast('このブラウザではセーブができないかもしれません', 5000);

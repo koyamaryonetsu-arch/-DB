@@ -7,10 +7,10 @@
 
 
 
-import { MONSTERS } from '../data/monsters.js?v=9507974a6014';
-import { ROSTER_MAX, BREED_MIN_LEVEL } from '../data/companions.js?v=9507974a6014';
-import { jobLabel } from '../job-label.js?v=9507974a6014';
-import { ensureCompanions, companionRelease, ensureStorage, STORAGE_MAX } from './party.js?v=9507974a6014';
+import { MONSTERS } from '../data/monsters.js?v=a8f9a6908581';
+import { ROSTER_MAX, BREED_MIN_LEVEL } from '../data/companions.js?v=a8f9a6908581';
+import { jobLabel } from '../job-label.js?v=a8f9a6908581';
+import { ensureCompanions, companionRelease, ensureStorage, STORAGE_MAX } from './party.js?v=a8f9a6908581';
 
 
 export function rosterIsFull(c) {
