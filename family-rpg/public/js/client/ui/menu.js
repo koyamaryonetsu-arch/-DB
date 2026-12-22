@@ -209,16 +209,19 @@ export function barPct(v, max) {
 const zukanOrder = () => bestiaryOrder(MONSTERS);
 
 // 受けて いる クエスト（名前・次に する こと・行き先）。なければ null
-export function questNow(list, leaderName = null) {
-  if (!list.length) return null;
-  const box = el('div', { class: 'quest-now' }, el('h3', { text: leaderName ? `${leaderName}の受けているクエスト` : '受けているクエスト' }));
+//   max … えらんだ 後の 画面では 上に 2つ まで（報告できる 物から。のこりは 数だけ）
+export function questNow(all, leaderName = null, max = 0) {
+  if (!all.length) return null;
+  const list = max ? [...all].sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0)).slice(0, max) : all;
+  const box = el('div', { class: `quest-now${max ? ' small-now' : ''}` }, el('h3', { text: leaderName ? `${leaderName}の受けているクエスト` : '受けているクエスト' }));
   for (const q of list) {
     const where = whereName({ npc: q.ready ? q.who : q.find || q.who });
     box.append(el('div', { class: 'qn' },
-      el('div', { class: 'qn-name' }, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name),
+      el('div', { class: 'qn-name' }, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name, ...(max && where ? [el('span', { class: 'small muted', text: `（${where}）` })] : [])),
       el('div', { class: 'qn-next', text: `次：${q.text}` }),
-      ...(where ? [el('div', { class: 'small muted', text: `行き先：${where}（地図の${q.ready ? '緑' : '水色'}のしるし）` })] : [])));
+      ...(where && !max ? [el('div', { class: 'small muted', text: `行き先：${where}（地図の${q.ready ? '緑' : '水色'}のしるし）` })] : [])));
   }
+  if (all.length > list.length) box.append(el('div', { class: 'small muted', text: `ほかに${all.length - list.length}つ、受けている。` }));
   return box;
 }
 
@@ -562,9 +565,9 @@ export class FieldMenu {
         return openWorldMap(g);
       // 第50回 N4: 困っている人を 1人ずつ（地図に しるし）。いない ときは 右の 見本の まま
       case 'quest':
-        if (availableSubQuests(g.me).length) this.openView(() => qvView(this, () => this.pushView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }))) || askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }));
+        if (availableSubQuests(g.me).length) this.openView(() => this.withQuestNow(qvView(this, () => this.pushView(() => askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' }))) || askView(this) || el('div', { class: 'muted', text: '今は、だれも困っていないみたい。' })));
         // より道 2.0: 受けている クエストを やめる（ui/quests-v2.js。困っている人が いる 時は その 下から 見られる）
-        else if (qvHasList(g.me)) this.openView(() => qvView(this) || el('div', { class: 'muted', text: '今は、寄り道のクエストはない。' }));
+        else if (qvHasList(g.me)) this.openView(() => this.withQuestNow(qvView(this) || el('div', { class: 'muted', text: '今は、寄り道のクエストはない。' })));
         return undefined;
       case 'quit':
         this.menu.blur();
@@ -2493,12 +2496,24 @@ export class FieldMenu {
   }
 
   // ───── クエスト ─────
+  questDoing(max = 0) {
+    const leader = this.game.visitingLeader?.();
+    return questNow(leader ? jqSubQuests({}, (k) => !!this.game.worldFlagSet?.has(k)) : subQuests(this.game.me).filter((q) => !q.qv && !QV_PREP_NAMES.has(q.name)), leader?.name, max);
+  }
+
+  // 「クエスト」を えらんだ 後の 画面（困っている人・より道）の いちばん 上にも、受けて いる クエストを 出す（第135回 F3）
+  withQuestNow(view) {
+    const now = view && this.questDoing(2);
+    if (now) { view.classList.add('has-now'); view.prepend(now); }
+    return view;
+  }
+
   questView() {
     const c = this.game.me;
     const box = el('div');
     const leader = this.game.visitingLeader?.();
     // 第135回 F3: 受けて いる クエストと 次の 行き先（いちばん 上の 一まとまり。手伝って いる 時は リーダーの 職業クエスト）
-    const doing = questNow(leader ? jqSubQuests({}, (k) => !!this.game.worldFlagSet?.has(k)) : subQuests(c).filter((q) => !q.qv && !QV_PREP_NAMES.has(q.name)), leader?.name);
+    const doing = this.questDoing();
     if (doing) box.append(doing);
     if (leader) {
       box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: this.game.party.objective || '（特になし）' }));

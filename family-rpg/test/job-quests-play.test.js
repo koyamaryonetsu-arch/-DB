@@ -5,6 +5,8 @@
 //   4. メニュー「クエスト」の いちばん 上・なぞなぞの つぼの 場所・2人の パーティーで いっしょに 見る
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Bot, tickN } from './helpers.js';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { JOB_QUESTS, JQ_BY_LINE, jqf, jqStage } from '../public/js/shared/data/job-quests.js';
@@ -406,4 +408,52 @@ test('次の行き先: すんだ 所（火を つけた 燭台・引いた レ�
   assert.ok(at(C13D_MAP.tower1, C13D_OBJ.island, []).includes(`${x},${y}`) && !at(C13D_MAP.tower1, C13D_OBJ.island, [C13D_MARK[k]]).includes(`${x},${y}`));
   const o = npcAnywhere('c12a_orca');
   assert.deepEqual(at(o.map, C12A_OBJ.letter, ['c12a_letter']), [`${Math.floor(o.n.x)},${Math.floor(o.n.y)}`]);
+});
+
+test('2人の パーティー: 結末・見せ場の 場面を いっしょに 見る（役者は 2人とも けす・2人とも 動ける ように もどる・ごほうびは リーダーの 物語）', async () => {
+  const { world, bot, c } = await setup(1390, 'warrior');
+  const yui = new Bot(world, 'ユイ');
+  await yui.login();
+  await yui.createAndPlay('mage');
+  await yui.settle();
+  const cy = world.data.characters[yui.char.id];
+  for (const k of OPEN) cy.flags[k] = true;
+  yui.s.repelUntil = 1e15;
+  bot.send({ t: 'party', action: 'invite', sid: yui.sid });
+  yui.send({ t: 'party', action: 'accept', from: bot.sid });
+  assert.equal(yui.party?.members?.length, 2, 'パーティー');
+  const both = async (id, map, x, y) => {
+    world.placeSession(yui.s, map, x + 0.5, y + 0.5, 'up', true);
+    yui.msgs.length = 0; bot.msgs.length = 0;
+    const pump = setInterval(() => yui.flushQueue(), 1);
+    const msgs = await talkTo(bot, id);
+    for (let i = 0; i < 40; i++) { yui.flushQueue(); bot.flushQueue(); await tickN(world, 1); }
+    clearInterval(pump);
+    return msgs;
+  };
+  // 魔法使いは ユイだけ（リーダーは 戦士）… ユイが いれば 見せ場が できる
+  const q = JQ_BY_LINE.mag;
+  upTo(c, q, ['on', 'c1', 'c2', 'c3']);
+  c.flags.jq_mag_lit = true;
+  const s = npcAnywhere('jq_mag_seal2');
+  let msgs = await both('jq_mag_seal2', s.map, s.n.x - 0.5, s.n.y + 3);
+  assert.ok(battled(msgs) && c.flags[jqf(q, 'boss')], 'なかまが 魔法使い');
+  assert.ok(yui.msgs.some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'actor')), 'ユイも 場面を 見る');
+  assert.deepEqual(actorsLeft(yui.msgs), []);
+  assert.deepEqual(npcsHidden(yui.msgs), []);
+  assert.ok(!yui.s.busy && !bot.s.busy, '2人とも 動ける');
+  const h = npcAnywhere(q.npc);
+  msgs = await both(q.npc, h.map, h.n.x - 0.5, h.n.y + 2);
+  assert.ok(c.flags[jqf(q, 'done')] && !cy.flags[jqf(q, 'done')]);
+  assert.ok(yui.msgs.some((m) => m.t === 'script' && m.steps.some((st) => st[0] === 'actor')));
+  assert.deepEqual(actorsLeft(yui.msgs), []);
+  assert.ok(!yui.s.busy && !bot.s.busy);
+});
+
+test('メニュー「クエスト」: いちばん 上に 受けて いる クエストと 次の 行き先（えらんだ 後の 画面にも）・板の 一らんは 重ならない', () => {
+  const src = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
+  const menu = src('js/client/ui/menu.js');
+  assert.match(menu, /questView\(\) \{[\s\S]{0,400}?const doing = this\.questDoing\(\);\n\s+if \(doing\) box\.append\(doing\);/);
+  assert.equal((menu.match(/this\.openView\(\(\) => this\.withQuestNow\(qvView\(this/g) || []).length, 2);
+  assert.match(src('css/style.css'), /\.choice\.has-info \.menu \.item \{ flex: 0 0 auto;/);
 });

@@ -2089,6 +2089,11 @@ body.big-choice #ui .dialog { visibility: hidden; }
 /* 第135回 F3: クエストの 画面の いちばん 上（受けて いる クエストと 次の 行き先） */
 .quest-now { margin-bottom: 0.7em; padding: 0.4em 0.55em; border: 1px solid var(--accent); border-radius: 6px; }
 .quest-now h3 { margin-top: 0; }
+.quest-now.small-now { flex: 0 0 auto; margin-bottom: 0.4em; padding: 0.25em 0.5em; line-height: 1.35; font-size: 0.95em; }
+.quest-now.small-now h3 { margin-bottom: 0; font-size: 1em; }
+.quest-now.small-now .qn + .qn { margin-top: 0.15em; padding-top: 0.15em; }
+.quest-now.small-now span.small { padding-left: 0; }
+.quest-now.small-now .qn-next { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quest-now .qn + .qn { margin-top: 0.45em; padding-top: 0.45em; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
 .quest-now .qn-next { padding-left: 1.1em; }
 .quest-now .small { padding-left: 1.4em; }
@@ -2099,7 +2104,14 @@ body.big-choice #ui .dialog { visibility: hidden; }
 }
 @media (orientation: portrait) {
   .choice.has-info { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "q" "m" "i"; }
-  .choice.has-info .choice-info { margin-top: 0.5em; }
+  .choice.has-info .choice-info { margin-top: 0.4em; }
+}
+/* 第135回 F3: スマホの たて画面では 1ページ（6まい＋つぎのページへ＋やめる）が 送らずに 全部 見える 大きさに */
+@media (orientation: portrait) and (max-width: 600px) {
+  .choice.has-info { font-size: var(--fs); padding: 0.5em 0.8em; }
+  .choice.has-info .q { margin-bottom: 0.2em; }
+  .choice.has-info .menu .item { min-height: 2.05em; padding-top: 0.1em; padding-bottom: 0.1em; line-height: 1.25; }
+  .choice.has-info .choice-info { font-size: calc(var(--fs) * 0.92); line-height: 1.4; padding: 0.35em 0.7em; }
 }
 
 /* お仕事いらい板の はり紙（client/ui/paper-pop.js）: 1まいで ぜんぶ。下に 大きな ボタン */
