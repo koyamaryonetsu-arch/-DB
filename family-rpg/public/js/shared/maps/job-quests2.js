@@ -39,7 +39,7 @@ export const JQ2_ROOMS = {
       return s.rows();
     },
     npcs: [
-      ['jq_pol_den', 'どろぼうのかくれが', 'mon:fq_closet', 'jq_pol_den', 14, 2, { show: open('pol') }],
+      ['jq_pol_den', 'どろぼうのかくれが', 'mon:jq_crates', 'jq_pol_den', 14, 2, { show: open('pol') }],
     ],
     chests: [{ id: 'jq_pol_chest', x: 15, y: 9, gold: 2500 }],
   },
@@ -120,7 +120,7 @@ export const JQ2_ROOMS = {
       return s.rows();
     },
     npcs: [
-      ['jq_idol_trunk', '古い衣装の箱', 'mon:fq_closet', 'jq_idol_trunk', 7, 2, { show: open('idol') }],
+      ['jq_idol_trunk', '古い衣装の箱', 'mon:jq_trunk', 'jq_idol_trunk', 7, 2, { show: open('idol') }],
     ],
     chests: [{ id: 'jq_idol_chest', x: 12, y: 7, gold: 3000 }],
   },
@@ -133,12 +133,12 @@ export const JQ2_NPCS = [
   ['south', 'jq_pol_window', '宝石屋の割れた窓', 'mon:fq_window', 'jq_pol_window', 21, 97, { show: notDone('pol') }],
   ['south', 'jq_pol_birds', '金貨を持った砂ハゲタカ', 'mon:sand_vulture', 'jq_pol_birds', 36, 80, { show: until('pol', 'c2') }],
   ['south', 'jq_pol_well', '古い井戸', 'mon:fq_dig_hole', 'jq_pol_well', 60, 103, { show: on('pol'), entry: 'jq_pol_canal' }],
-  // 足跡（宝石屋の 前 → 東の 市場 → 広場の 南 → 西の 路地の 行き止まり）。どれも 見せ場の 間だけ
+  // 足跡（宝石屋の 前 → 東の 市場 → 広場の 南 → 神殿と 宮殿の 間の 細い 路地）。どれも 見せ場の 間だけ
   ['south', 'jq_pol_fp0', '宝石屋の前の足跡', 'mon:fq_mud', 'jq_pol_fp0', 24, 97, { show: ready('pol'), solid: false }],
   ['south', 'jq_pol_fp1', '市場の前の足跡', 'mon:fq_mud', 'jq_pol_fp1', 56, 96, { show: { all: [POL_TRAIL[0]], not: [F('pol', 'skill')] }, solid: false }],
   ['south', 'jq_pol_fp2', '広場の南の足跡', 'mon:fq_mud', 'jq_pol_fp2', 44, 104, { show: { all: [POL_TRAIL[1]], not: [F('pol', 'skill')] }, solid: false }],
-  ['south', 'jq_pol_fp3', '路地の行き止まりの足跡', 'mon:fq_mud', 'jq_pol_fp3', 19, 104, { show: { all: [POL_TRAIL[2]], not: [F('pol', 'skill')] }, solid: false }],
-  ['south', 'jq_pol_bossmon', '夜歩きの大泥棒', 'mon:jq_b_thief', 'jq_pol_boss', 19, 104, { show: bossShow('pol') }],
+  ['south', 'jq_pol_fp3', '細い路地の足跡', 'mon:fq_mud', 'jq_pol_fp3', 28, 108, { show: { all: [POL_TRAIL[2]], not: [F('pol', 'skill')] }, solid: false }],
+  ['south', 'jq_pol_bossmon', '夜歩きの大泥棒', 'mon:jq_b_thief', 'jq_pol_boss', 28, 108, { show: bossShow('pol') }],
   ['south', 'jq_pol_window2', '直した宝石屋の窓', 'mon:fq_window_clean', 'jq_pol_window2', 21, 97, { show: done('pol') }],
   ['south', 'jq_pol_gold', '噴水の金貨', 'mon:jq_gold', 'jq_pol_kid', 43, 100, { show: done('pol'), deco: true, lift: 0.4 }],
   ['south', 'jq_pol_jeweler', '宝石屋のおかみさんサリマ', 'woman', 'jq_pol_jeweler', 23, 96, { show: done('pol') }],
@@ -152,7 +152,7 @@ export const JQ2_NPCS = [
   ['overworld', 'jq_kid_s2', '村の南の立て札', 'none', 'jq_kid_s2', 30, 115, { show: { all: [F('kid', 'c3')], not: [KID_FOUND[1]] }, solid: false, fixed: true }],
   ['overworld', 'jq_kid_s3', '家の中のつぼ', 'none', 'jq_kid_s3', 19, 95, { show: { all: [F('kid', 'c3')], not: [KID_FOUND[2]] }, solid: false, fixed: true }],
   ['overworld', 'jq_kid_bossmon', 'いたずら大ザル', 'mon:jq_b_monkey', 'jq_kid_boss', 29, 107, { show: bossShow('kid') }],
-  ['overworld', 'jq_kid_friend', 'なかよくなった大ザル', 'mon:c13c_monkey', 'jq_kid_friend', 29, 107, { show: done('kid') }],
+  ['overworld', 'jq_kid_friend', 'なかよくなった大ザル', 'mon:jq_b_monkey', 'jq_kid_friend', 29, 107, { show: done('kid') }],
   ['overworld', 'jq_kid_k1', 'かくれんぼする子ども', 'girl', 'jq_kid_kids', 36, 106, { show: done('kid'), wander: 1 }],
   // ── 料理人: ヒカリゴケの里（c9b_under。里の 北の 広場に 大なべ・東の 光る こけの 原に モグラ・西に 古い 食料庫）──
   ['c9b_under', 'jq_cook_host', '料理番のおばあさんコトコ', 'c9b_folk4', 'jq_cook_host', 40, 27, { show: open('cook') }],
@@ -160,12 +160,12 @@ export const JQ2_NPCS = [
   ['c9b_under', 'jq_cook_pot2', '光るなべ', 'mon:jq_pot_lit', 'jq_cook_pot', 43, 29, { show: { all: [F('cook', 'boss')] } }],
   ['c9b_under', 'jq_cook_bossmon', 'くいしんぼうの大モグラ', 'mon:jq_b_mole', 'jq_cook_boss', 43, 29, { show: bossShow('cook') }],
   ['c9b_under', 'jq_cook_moles', 'キノコをかかえたモグラ', 'mon:c9b_mole_spear', 'jq_cook_moles', 58, 31, { show: until('cook', 'c2') }],
-  ['c9b_under', 'jq_cook_store_in', '古い食料庫の戸', 'mon:fq_closet', 'jq_cook_store_in', 36, 41, { show: on('cook'), entry: 'jq_cook_store' }],
+  ['c9b_under', 'jq_cook_store_in', '古い食料庫の戸', 'mon:jq_door', 'jq_cook_store_in', 36, 41, { show: on('cook'), entry: 'jq_cook_store' }],
   ['c9b_under', 'jq_cook_kid', '光るなべを食べる子ども', 'c9b_kid', 'jq_cook_kid', 46, 29, { show: done('cook') }],
   // ── プロ野球選手: かれ川の村（c12c_village。南の 川岸が 球場〈川に 水が もどっても 歩ける 所〉。村の 外の 道に ハゲタカ）──
   ['c12c_village', 'jq_ball_host', '子ども野球の監督ゴン', 'farmer', 'jq_ball_host', 8, 20, { show: open('ball'), fixed: true }],
   ['c12c_village', 'jq_ball_note', '監督の古いノート', 'mon:fq_note', 'jq_ball_note', 3, 19, { show: notDone('ball'), solid: false, fixed: true }],
-  ['c12c_village', 'jq_ball_plate', '川原の球場のホームベース', 'mon:fq_white_rock', 'jq_ball_plate', 15, 20, { show: notDone('ball'), solid: false, fixed: true }],
+  ['c12c_village', 'jq_ball_plate', '川原の球場のホームベース', 'mon:jq_base', 'jq_ball_plate', 15, 20, { show: notDone('ball'), solid: false, fixed: true }],
   ['c12c_village', 'jq_ball_pipe', '川原の古い土管', 'mon:fq_dig_hole', 'jq_ball_pipe', 27, 20, { show: on('ball'), entry: 'jq_ball_field', fixed: true }],
   ['c12c_village', 'jq_ball_pitcher', '魔物チームのピッチャー', 'mon:jq_b_frog', 'jq_ball_pitcher', 20, 20, { show: ready('ball'), fixed: true }],
   ['c12c_village', 'jq_ball_friend', '魔物チームのカエル', 'mon:c12c_frog', 'jq_ball_friend', 21, 20, { show: done('ball'), fixed: true }],
@@ -179,11 +179,12 @@ export const JQ2_NPCS = [
   ['c13a_town', 'jq_rail_lever', '分かれ道の切り替え台', 'mon:fq_panel', 'jq_rail_lever', 37, 18, { show: open('rail') }],
   ['c13a_town', 'jq_rail_tunnel_in', 'トロッコ線の古いトンネル', 'mon:fq_dig_hole', 'jq_rail_tunnel_in', 36, 23, { show: on('rail'), entry: 'jq_rail_tunnel' }],
   ['c13a_town', 'jq_rail_bossmon', 'トロッコ線の大ネズミ', 'mon:jq_b_rat', 'jq_rail_boss', 34, 17, { show: bossShow('rail') }],
-  ['c13a_town', 'jq_rail_kid', 'トロッコに乗りたい子ども', 'boy', 'jq_rail_kid', 31, 17, { show: done('rail') }],
+  ['c13a_town', 'jq_rail_kid', 'トロッコに乗りたい子ども', 'boy', 'jq_rail_kid', 32, 16, { show: done('rail') }],
+  ...[15, 18, 21, 24, 27, 30, 33, 35].map((x, i) => ['c13a_town', `jq_rail_track${i}`, 'トロッコの線路', 'mon:jq_rails', 'jq_rail_cart', x, 18, { show: open('rail'), deco: true }]),
   ['c13a_road', 'jq_rail_rats', 'レバーの取っ手をかじるネズミ', 'mon:c13a_rat', 'jq_rail_rats', 36, 17, { show: until('rail', 'c2') }],
   // ── アイドル: ランプール（c13b_town。広場に 大ランプと ステージ。南西に 劇場の 地下への 階段。町の 外の 暗い 道に コウモリ）──
   ['c13b_town', 'jq_idol_host', '大ランプの灯り番トモリ', 'woman', 'jq_idol_host', 27, 13, { show: open('idol') }],
-  ['c13b_town', 'jq_idol_lamp', '消えた大ランプ', 'mon:fq_frozen_fire', 'jq_idol_lamp', 22, 14, { show: { all: [...Q.idol.open], not: [F('idol', 'boss')] } }],
+  ['c13b_town', 'jq_idol_lamp', '消えた大ランプ', 'mon:jq_lamp_off', 'jq_idol_lamp', 22, 14, { show: { all: [...Q.idol.open], not: [F('idol', 'boss')] } }],
   ['c13b_town', 'jq_idol_lamp2', '光る大ランプ', 'mon:fq_lit_fire', 'jq_idol_lamp', 22, 14, { show: { all: [F('idol', 'boss')] } }],
   ['c13b_town', 'jq_idol_stage', '広場のステージ', 'mon:fq_stage', 'jq_idol_stage', 22, 17, { show: open('idol') }],
   ['c13b_town', 'jq_idol_cellar_in', '劇場の地下への階段', 'mon:c9ad_ladder', 'jq_idol_cellar_in', 12, 22, { show: on('idol'), entry: 'jq_idol_cellar' }],

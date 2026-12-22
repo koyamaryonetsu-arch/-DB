@@ -28,15 +28,13 @@ const THIEF = '夜歩きの大泥棒';
 export const POL_FORKS = [
   {
     look: '宝石屋の前に、足跡がたくさんある。3つの方へ、分かれている…。',
-    prints: ['ca', 'zl', 'zz'],
-    opts: ['左の足跡（北の通りへ）', '真ん中の足跡（東の市場へ）', '右の足跡（西の路地へ）'],
+    opts: ['左の足跡（北の通りへ）', '真ん中の足跡（東の市場へ）', '右の足跡（西の通りへ）'],
     answer: 1,
     why: ['…足跡の先で、ネコが「ニャー」と鳴いた。ネコの足跡だった！', '', '…足跡の先には、両手に荷物をかかえた、荷物運びの人がいた。'],
     next: '足跡は、東の市場のほうへ続いている…。',
   },
   {
     look: '市場の前で、足跡が、また3つに分かれている…。',
-    prints: ['zr', 'ba', 'zl'],
     opts: ['左の足跡（南へ）', '真ん中の足跡（北へ）', '右の足跡（広場の南へ）'],
     answer: 2,
     why: ['…足跡の先には、右手に重いやりを持った、町の兵士がいた。', '…足跡の先では、子どもたちが、はだしで水をかけあって遊んでいた。', ''],
@@ -44,11 +42,10 @@ export const POL_FORKS = [
   },
   {
     look: '広場の南。水たまりの近くで、ぬれた足跡が、3つに分かれている…。',
-    prints: ['zl', 'zd', 'fl'],
-    opts: ['左の足跡（西の路地へ）', '真ん中の足跡（北へ）', '右の足跡（南の門へ）'],
+    opts: ['左の足跡（細い路地へ）', '真ん中の足跡（北へ）', '右の足跡（南の門へ）'],
     answer: 0,
     why: ['', '…足跡の先には、大きな箱を両手でかついだ、荷物運びがいた。', '…くつのうらが、平らだ。足跡の先には、ねぼけた夜回りのおじさんがいた。'],
-    next: '足跡は、西の路地の、行き止まりのほうへ続いている…。',
+    next: '足跡は、神殿と宮殿の間の、細い路地へ続いている…。',
   },
 ];
 const polHost = (x) => {
@@ -79,7 +76,7 @@ const polHost = (x) => {
       ['bgm', 'resume'],
     ];
   }
-  if (st === 3) return S(HASAN, '足跡の行き止まりに、大泥棒がおるんじゃな！', 'あいつは、口笛で子分を呼ぶ。\n子分は、まとめてたおすんじゃ！');
+  if (st === 3) return S(HASAN, '細い路地に、大泥棒がおるんじゃな！', 'あいつは、口笛で子分を呼ぶ。\n子分は、まとめてたおすんじゃ！');
   if (st === 2) {
     return [
       ...S(HASAN, '手掛かりが、そろったな。', '泥棒は、左手に、重いふくろを持っておるはずじゃ。\n…その足跡は、どんな形になるかのう？'),
@@ -154,13 +151,13 @@ const polFork = (i) => (x) => {
   if (!pro) return [...N(f.look, '…どれが、泥棒の足跡だろう？見分けがつかない。'), ...need(QL)];
   return [
     ...N(f.look),
-    ...later((run) => { const p = { x: run.init.x, y: run.init.y - 3.4 }; return f.prints.map((a, k) => put(`fp${k}`, `mon:jq_print_${a}`, { x: p.x - 2.6 + k * 2.4, y: p.y }, { shadow: false, scale: 1.3 })); }),
-    ['choice', 'どの足跡をたどる？', f.opts, f.opts.map((_, k) => (k === f.answer ? [
-      ...rm('fp0', 'fp1', 'fp2'), ['sfx', 'step'],
+    ['showMon', `jq_prints_${i}`],
+    ['choice', 'どの足跡をたどる？', [...f.opts, 'やめる'], [...f.opts.map((_, k) => (k === f.answer ? [
+      ['showMon', null], ['sfx', 'step'],
       ...S(pro.name, '足跡は、この先へ、ずっと続いている…！'),
       ['flag', POL_TRAIL[i]], ['sync'], dirty,
       ...N(f.next),
-    ] : [...rm('fp0', 'fp1', 'fp2'), ...polLost(pro, f.why[k])]))],
+    ] : [['showMon', null], ...polLost(pro, f.why[k])])), [['showMon', null]]]],
   ];
 };
 // 足跡の 行き止まり（ここで 大どろぼうが 出る）
@@ -169,11 +166,11 @@ const polEnd = (x) => {
   const pro = jqPro(x, QL);
   if (!pro) return [...N('足跡は、ここで止まっている…。'), ...need(QL)];
   return [
-    ...N('路地の行き止まりだ。足跡は、ここで止まっている…。'),
+    ...N('神殿と宮殿の間の、細い路地だ。足跡は、ここで止まっている…。'),
     ...S(pro.name, '…足跡が、消えた？\nいや、ちがう。上だ！'),
     ...later(() => {
       const b = at('jq_pol_bossmon');
-      const kob = [['k0', 'mon:jq_m_kobun', { x: b.x - 1.6, y: b.y + 1 }], ['k1', 'mon:jq_m_kobun', { x: b.x + 1.6, y: b.y + 1 }]];
+      const kob = [['k0', 'mon:jq_m_kobun', { x: b.x - 0.2, y: b.y - 1.2 }], ['k1', 'mon:jq_m_kobun', { x: b.x + 1, y: b.y - 0.8 }]];
       return [['bgm', null], ...bossCome(QL, 'jq_b_thief', [{ x: b.x - 1.5, y: b.y - 1, lift: 6 }, { x: b.x - 1, y: b.y - 0.6, lift: 3 }], S(THIEF, 'ちっ、足跡をたどってくるとは！\nおい、子分ども、出てこい！')), ['sfx', 'run'], ...kob.map(([id, a, p]) => put(id, a, { x: p.x, y: p.y - 0.4 }, { lift: 4 })), ...kob.map(([id, , p]) => fly(id, { ...p, lift: 0 }, { speed: 7 })), W(700), ...uncast(kob), ['look']];
     }),
     ...bossSteps(QL, polBossTalk),
@@ -184,11 +181,13 @@ const polBossTalk = {
   win: [...later(() => {
     const b = at('jq_pol_bossmon');
     const g = [[-1.6, 0.6, 'gem'], [-0.7, 1.2, 'gold'], [0.6, 1.3, 'gem'], [1.5, 0.7, 'gold'], [2, 0, 'gold']];
-    return [put('b', 'mon:jq_b_thief', b), ...g.map(([, , a], i) => put(`g${i}`, `mon:jq_${a}`, { ...b }, { lift: 1.6, shadow: false })), ...g.map(([dx, dy], i) => fly(`g${i}`, [{ x: b.x + dx * 0.6, y: b.y + dy * 0.5, lift: 2 }, { x: b.x + dx, y: b.y + dy, lift: 0 }], { speed: 5 })), ['sfx', 'item'], W(700), ...N('大泥棒の袋から、王都の宝物が、ざらざらとこぼれ出た！'), ...rm('b', ...g.map((_, i) => `g${i}`))];
-  }), ...N('大泥棒は、目を回して、ばったりたおれた。'), ...S(HASAN, '（ハッサンが、息を切らしてかけつけてきた）\n見事じゃ！こやつは、わしらが、つれていく！')],
+    return [put('b', 'mon:jq_b_thief', b), ...g.map(([, , a], i) => put(`g${i}`, `mon:jq_${a}`, { ...b }, { lift: 1.6, shadow: false })), ...g.map(([dx, dy], i) => fly(`g${i}`, [{ x: b.x + dx * 0.6, y: b.y + dy * 0.5, lift: 2 }, { x: b.x + dx, y: b.y + dy, lift: 0 }], { speed: 5 })), ['sfx', 'item'], W(700), ...N('大泥棒の袋から、王都の宝物が、ざらざらとこぼれ出た！'), ...N('大泥棒は、目を回して、ばったりたおれた。'),
+      put('ha', 'guard', { x: b.x, y: b.y - 6 }), ['sfx', 'run'], go('ha', { x: b.x, y: b.y - 1 }, { speed: 5 }), ...S(HASAN, 'はあ、はあ…。見事じゃ！\nこやつは、わしが、つれていく！'),
+      ...rm(...g.map((_, i) => `g${i}`)), fly('b', { x: b.x, y: b.y - 6 }, { speed: 4 }), go('ha', { x: b.x, y: b.y - 7 }, { speed: 4 }), ...rm('b', 'ha')];
+  })],
   lose: [...N('大泥棒は、袋をかついで、屋根の上で笑っている…。'), ...S(HASAN, '（子分は、まとめてたおすんじゃ！\nあいつは、動けなくなる技や、まどわす技に弱いはずじゃ！）')],
 };
-const polBoss = bossSpot(QL, { name: '大泥棒', again: ['路地の行き止まりで、大泥棒が、袋をかついで笑っている！'], ...polBossTalk });
+const polBoss = bossSpot(QL, { name: '大泥棒', again: ['細い路地で、大泥棒が、袋をかついで笑っている！'], ...polBossTalk });
 const polJeweler = () => S('宝石屋のおかみさんサリマ', '青い宝石が、帰ってきたのよ！', '窓も、新しくしたわ。\n今度は、かぎも二つつけたの。');
 const polKid = () => S('噴水で遊ぶ子ども', '噴水の金貨、もどってきたんだ！', 'ぼくも大きくなったら、町を守る仕事をするんだ！');
 
@@ -360,10 +359,10 @@ const cookHost = (x) => {
           ...S('里の子どもたち', 'わあ、なべが光ってるー！'),
           ...folk.map(([id, , p]) => put(`s${id}`, 'mon:c9b_dish_soup', p, { lift: 1.3, shadow: false })), ['sfx', 'item'], W(500), ...hop(folk.map(([id]) => id), folk.map(([, , p]) => p), 2),
           ...N('地下の民が、みんな集まって、おわんを手に、にこにこしている！'),
+          ...S('里の長老', 'ほっほっ。やわらかくて、あまくて、光っておる。\nこれぞ、本物の光るなべじゃ。'),
           ...uncast(folk), ...rm('sa', 'sb', 'sc', 'sd'), ['look'],
         ];
       }),
-      ...S('里の長老', 'ほっほっ。やわらかくて、あまくて、光っておる。\nこれぞ、本物の光るなべじゃ。'),
       ...S(KOTOKO, '組み合わせを考えるのが、料理なんだねえ。', 'これは、わたしが若いころから使ってきた、金のおたま。\nあなたが持っていておくれ。'),
       ...(pro ? S(pro.name, '料理は、食べる人の顔を思い浮かべて作るものなんだね。') : []),
       ['takeItem', 'jq_cook_recipe', 1], ['takeItem', 'jq_cook_kinoko', 1], ['takeItem', 'jq_cook_milk', 1],
@@ -436,7 +435,7 @@ const cookPot = (x) => {
   const pick = (i, picks) => {
     if (i >= COOK_PARTS.length) return make(picks);
     const p = COOK_PARTS[i];
-    return [['choice', p.ask, p.opts, p.opts.map((_, k) => pick(i + 1, [...picks, k]))]];
+    return [['choice', p.ask, [...p.opts, 'やめる'], [...p.opts.map((_, k) => pick(i + 1, [...picks, k])), []]]];
   };
   return [
     ...N('里の大なべだ。集めた材料が、ならんでいる。'),
@@ -605,7 +604,7 @@ const ballPlate = (x) => {
     if (kind === 'neck') return ['right', 'left', 'right', 'left'].flatMap((d) => [turn('fr', d), W(170)]);
     return [put('sm', 'mon:jq_smoke', { x: b.x + 0.8, y: b.y }, { shadow: false }), go('fr', { ...b, lift: 0.5 }, { speed: 6, keepDir: true }), W(260), go('fr', { ...b, lift: 0 }, { speed: 6, keepDir: true }), ...rm('sm')];
   });
-  const count = (st, ba) => `（ストライク ${'●'.repeat(st)}${'○'.repeat(3 - st)}　ボール ${ba}）`;
+  const count = (st, ba) => `（さんしんまで、あと${3 - st}つ　ボール ${ba}）`; // ねばった ファウルは 数えない
   // i … 何球目か・st … ストライク・ba … ボール・order … この 打席の 球の じゅん
   const pitch = (order, i, st, ba) => later(() => {
     const kind = order[i], p = BALL_KINDS[kind];
@@ -618,7 +617,7 @@ const ballPlate = (x) => {
           return [...throwBall(kind, kind === 'neck' ? 'foul' : null), ...N(p.ok), ...pitch(order, i + 1, st, ba + (kind === 'hat' ? 1 : 0))];
         }
         const n = st + 1;
-        return [...throwBall(kind, k === 1 ? 'foul' : null), ['sfx', 'cancel'], ...N(p.miss[k], `ストライク${['ワン', 'ツー', 'スリー'][n - 1]}！`),
+        return [...throwBall(kind, k === 1 ? 'foul' : null), ['sfx', 'cancel'], ...N(p.miss[k], `${['ワン', 'ツー', 'スリー'][n - 1]}ストライク！`),
           ...(n < 3 ? pitch(order, i + 1, n, ba) : [
             ...N('さんしん…！'), ...rm('fr', 'me2'), ...unhide('jq_ball_pitcher'),
             ...S(GON, 'どんまい、どんまい！\n大ガエルのくせと、投げる球。ノートとメモを、思い出すんだ！'), ...N('（もう一度、ホームベースを調べると、打席に立てる）'), ['look'], ['bgm', 'resume'],
@@ -680,11 +679,11 @@ const railHost = (x) => {
     return [
       ...S(POPPO, '大ネズミを、おとなしくさせたんじゃな！'),
       ...later(() => {
-        const c = at('jq_rail_cart');
-        const y = c.y + 1;
-        const folk = [['a', 'woman', { x: c.x - 4, y: y + 1 }], ['b', 'boy', { x: c.x - 3, y: y + 1.2 }], ['c', 'farmer', { x: c.x - 2, y: y + 1 }]];
+        const c = at('jq_rail_lever', -2);
+        const y = c.y + 0.1;
+        const folk = [['a', 'woman', { x: c.x - 4, y: y - 1.6 }], ['b', 'boy', { x: c.x - 3, y: y - 1.4 }], ['c', 'farmer', { x: c.x - 2, y: y - 1.6 }]];
         return [
-          ['bgm', 'festival'], look({ x: c.x - 3, y }), ...cast(folk), ...folk.map(([id]) => turn(id, 'up')), ['sfx', 'train'],
+          ['bgm', 'festival'], look({ x: c.x - 3, y: y - 1 }), ...cast(folk), ['sfx', 'train'],
           ...[0, 1, 2].map((i) => put(`t${i}`, 'mon:jq_cart', { x: c.x - 11 - i * 1.8, y })), ...[0, 1, 2].map((i) => fly(`t${i}`, { x: c.x - i * 1.7, y }, { speed: 4.6 })), W(2600),
           ...N('ポッポー！\n麦とかぼちゃを山盛りにつんだトロッコが、次々と着いた！'), ...hop(['a', 'b', 'c'], folk.map(([, , p]) => p), 2), ...S('町の人たち', 'わーい！これで、おなかいっぱい食べられるぞ！'),
           ...uncast(folk), ...rm('t0', 't1', 't2'), ['look'],
@@ -728,9 +727,9 @@ const railCart = (x) => {
   return [
     ...N('止まったトロッコだ。', '麦とかぼちゃを、山盛りにつんだまま、動かない…。'),
     ...N('運転台に、線路の図がはってある。'),
-    ['item', 'jq_rail_map', 1],
+    ['item', 'jq_rail_map', 1], ['showMon', 'jq_track_0'],
     ...N('「はたけ駅 → 分かれ道1（左：川ぞいの線・右：丘の線）」\n「丘の線は、上り坂。重い荷物は、上れない」'),
-    ...N('「川ぞいの線 → 分かれ道2（左：古いトンネル・右：川の橋）」\n「古いトンネル → 分かれ道3（左：東の線・右：西の線）→ 食料庫」'),
+    ...N('「川ぞいの線 → 分かれ道2（左：古いトンネル・右：川の橋）」\n「古いトンネル → 分かれ道3（左：東の線・右：西の線）→ 食料庫」'), ['showMon', null],
     ...clueGot(x, QR, 'c1'),
   ];
 };
@@ -763,10 +762,10 @@ const railLever = (x) => {
   const pro = jqPro(x, QR);
   if (!pro) return [...N('分かれ道の切り替え台だ。取っ手は、はめた。', '…でも、どの分かれ道を、どう切り替えればいいのか、分からない。'), ...need(QR)];
   // トロッコの 道（切りかえ台の 前の 通りを、西の 畑の ほうから 東の 食料庫へ。3つの 分かれ道）
-  const RX = () => { const l = at('jq_rail_lever'); return { y: l.y - 1.6, xs: [l.x - 13, l.x - 9, l.x - 5, l.x - 1], l }; };
+  const RX = () => { const l = at('jq_rail_lever'); return { y: l.y + 0.1, xs: [l.x - 14, l.x - 10, l.x - 6, l.x - 2], l }; };
   const roll = (i) => later(() => { const { y, xs } = RX(); return [look({ x: xs[i] + 1.5, y }), ['sfx', 'train'], go('tr', { x: xs[i], y }, { speed: 4 })]; });
   const crash = (why, i) => [
-    ...later(() => { const { y, xs } = RX(); const p = { x: xs[i] + 1.4, y: y + (i === 0 ? -1.4 : 1.2) }; return [go('tr', p, { speed: 4 }), put('sm', 'mon:jq_smoke', p, { lift: 0.6, shadow: false })]; }),
+    ...later(() => { const { y, xs } = RX(); const p = { x: xs[i] + 1.4, y: y - 0.7 }; return [go('tr', p, { speed: 4 }), put('sm', 'mon:jq_smoke', p, { lift: 0.6, shadow: false })]; }),
     ['shake'], ['sfx', 'cancel'],
     ...N(why),
     ...S(pro.name, '線路の図を、もう一度思い出そう…。'),
@@ -788,8 +787,8 @@ const railLever = (x) => {
     const j = RAIL_JUNCTIONS[i];
     return [
       ...roll(i),
-      ...N(`ガタンゴトン…${j.name}が、近づいてきた！`),
-      ['choice', `${j.name}の切り替えは？`, RAIL_TURNS, RAIL_TURNS.map((_, k) => (k === j.answer ? [['sfx', 'click'], ...N(j.ok), ...run(i + 1)] : crash(j.why, i)))],
+      ...N(`ガタンゴトン…${j.name}が、近づいてきた！`), ['showMon', `jq_track_${i + 1}`],
+      ['choice', `${j.name}の切り替えは？`, RAIL_TURNS, RAIL_TURNS.map((_, k) => [['showMon', null], ...(k === j.answer ? [['sfx', 'click'], ...N(j.ok), ...run(i + 1)] : crash(j.why, i))])],
     ];
   };
   return [
@@ -803,7 +802,11 @@ const railLever = (x) => {
 };
 const railBossTalk = {
   pre: [],
-  win: [...N('大ネズミは、目を回して、線路の上に伸びてしまった。', '「…チュ、チュー…。もう、穴はほらないチュー…」'), ...S(POPPO, '（ポッポじいが、走ってきた）\nようやった！これで、トロッコが走れる！')],
+  win: [...later(() => {
+    const b = at('jq_rail_bossmon');
+    return [put('b', 'mon:jq_b_rat', b), ...N('大ネズミは、目を回して、線路の上に伸びてしまった。', '「…チュ、チュー…。もう、穴はほらないチュー…」'),
+      put('po', 'oldman', { x: b.x - 1.6, y: b.y - 4 }), ['sfx', 'run'], go('po', { x: b.x - 1.4, y: b.y + 0.2 }, { speed: 5 }), ...S(POPPO, 'はあ、はあ…。ようやった！\nこれで、トロッコが走れる！'), ...rm('b', 'po')];
+  })],
   lose: [...N('大ネズミは、チューチューと笑いながら、線路の下にもぐっていった…。'), ...S(POPPO, '（地面がふくらんだら、身を守るんじゃ！\nとてもかたいから、守りを通す技がいいぞ！）')],
 };
 const railBoss = bossSpot(QR, { name: '大ネズミ', again: ['トロッコ線の大ネズミが、線路の上で、チューチューと笑っている！'], ...railBossTalk });
@@ -833,9 +836,9 @@ const idolHost = (x) => {
         return [
           ['bgm', 'festival'], ['night', true], look({ x: s.x, y: s.y - 0.6 }), ...folk.map(([id, sp, p]) => put(id, sp, { x: p.x, y: p.y + 4 }, { dir: 'up' })), ...folk.map(([id, , p]) => fly(id, p, { speed: 4 })), W(1200),
           ...N('大ランプに、光がもどった！\n…そして、町じゅうのランプへ、光が届いていく！'),
-          ...st.flatMap(([id, a, p]) => [['sfx', 'item'], put(id, a, l, { lift: 1.2, shadow: false }), fly(id, { ...p, lift: 2.2 }, { speed: 7 }), W(260)]), ...[0, 1, 2, 3].map((i) => put(`l${i}`, `mon:jq_light_${IDOL_LIGHT[i][3]}`, lampAt(i), { lift: 1.6, shadow: false })), ['flash'], ['sfx', 'sparkle'],
+          ...st.flatMap(([id, a, p]) => [['sfx', 'item'], put(id, a, l, { lift: 1.2, shadow: false }), fly(id, { ...p, lift: 2.2 }, { speed: 7 }), W(260)]), ...[0, 1, 2, 3].map((i) => put(`l${i}`, `mon:jq_light_${IDOL_LIGHT[i][3]}`, lampAt(i), { lift: 1.6, shadow: false })), ['flash'], ['night', false], ['sfx', 'sparkle'],
           ...S('町の人たち', '♪〜ラララ、光の歌〜♪'), ...hop(folk.map(([id]) => id), folk.map(([, , p]) => p), 3),
-          ...N('広場じゅうが、一緒に、光の歌を歌っている！'), ...uncast(folk), ...uncast(st), ...rm('l0', 'l1', 'l2', 'l3'), ['night', false], ['look'],
+          ...N('広場じゅうが、一緒に、光の歌を歌っている！'), ...uncast(folk), ...uncast(st), ...rm('l0', 'l1', 'l2', 'l3'), ['look'],
         ];
       }),
       ...S(TOMORI, '歌は、みんなの心に灯りをともすのね。', 'これは、大ランプの台にしまってあった、金のマイク。\n光の歌を歌った人に、渡すことになっているの。'),

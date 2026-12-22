@@ -43,7 +43,7 @@ export const JQ_ROOMS = {
       return s.rows();
     },
     npcs: [
-      ['jq_war_nest', '大きなねどこ', 'mon:qv_snow_pile', 'jq_war_nest', 16, 4, { show: OPEN, solid: false }],
+      ['jq_war_nest', '大きなねどこ', 'mon:jq_nest', 'jq_war_nest', 16, 4, { show: OPEN, solid: false }],
       ['jq_war_bossmon', '雪山の暴れ大将', 'mon:jq_b_yeti', 'jq_war_boss', 15, 7, { show: bossShow('war') }],
     ],
     chests: [{ id: 'jq_war_chest', x: 18, y: 2, gold: 2500 }],
@@ -97,7 +97,7 @@ export const JQ_ROOMS = {
       return s.rows();
     },
     npcs: [
-      ['jq_pri_altar', '消えた燭台', 'mon:fq_frozen_fire', 'jq_pri_altar', 8, 9, { show: { all: [JQ_OPEN], not: [F('pri', 'skill')] } }],
+      ['jq_pri_altar', '消えた燭台', 'mon:jq_lamp_off', 'jq_pri_altar', 8, 9, { show: { all: [JQ_OPEN], not: [F('pri', 'skill')] } }],
       ['jq_pri_altar2', 'ともった燭台', 'mon:fq_lit_fire', 'jq_pri_altar', 8, 9, { show: { all: [F('pri', 'skill')] } }],
       // 3人の ゆうれい（燭台を 調べた あと、見せ場が すむ まで）
       ['jq_pri_g1', 'ゆうれい', 'mon:lantern_ghost', 'jq_pri_g1', 5, 9, { show: { all: [F('pri', 'c3')], not: [F('pri', 'skill')] }, solid: false }],
@@ -147,7 +147,7 @@ export const JQ_ROOMS = {
       return s.rows();
     },
     npcs: [
-      ['jq_per_pile', '人形の山', 'mon:lonely_doll', 'jq_per_pile', 12, 3, { show: { all: [JQ_OPEN], not: [F('per', 'c3')] } }],
+      ['jq_per_pile', '人形の山', 'mon:jq_dolls', 'jq_per_pile', 12, 3, { show: { all: [JQ_OPEN], not: [F('per', 'c3')] } }],
     ],
     chests: [{ id: 'jq_per_chest', x: 14, y: 4, gold: 2500 }],
   },
@@ -162,7 +162,7 @@ export const JQ_ROOMS = {
       return s.rows();
     },
     npcs: [
-      ['jq_biz_slips', '散らばった伝票', 'mon:fq_note', 'jq_biz_slips', 10, 3, { show: { all: [JQ_OPEN], not: [F('biz', 'c3')] }, solid: false }],
+      ['jq_biz_slips', '散らばった伝票', 'mon:jq_papers', 'jq_biz_slips', 10, 3, { show: { all: [JQ_OPEN], not: [F('biz', 'c3')] }, solid: false }],
     ],
     chests: [{ id: 'jq_biz_chest', x: 12, y: 7, gold: 3000 }],
   },
@@ -173,7 +173,7 @@ export const JQ_ROOMS = {
 export const JQ_NPCS = [
   // ── 戦士: 竜守りの村（north）──
   ['north', 'jq_war_host', '村の老戦士ガンロク', 'oldman', 'jq_war_host', 58, 52, { show: OPEN }],
-  ['north', 'jq_war_fence', 'こわれた柵', 'mon:fq_oasis_fence', 'jq_war_fence', 60, 64, { show: notDone('war') }],
+  ['north', 'jq_war_fence', 'こわれた柵', 'mon:jq_fence_broken', 'jq_war_fence', 60, 64, { show: notDone('war') }],
   ['north', 'jq_war_forge', '村の鍛冶場の炉', 'mon:fq_fire_pile', 'jq_war_forge', 70, 56, { show: OPEN }],
   ['north', 'jq_war_wolves', '道をふさぐこおりオオカミ', 'mon:frost_wolf', 'jq_war_wolves', 45, 56, { show: until('war', 'c2') }],
   ['north', 'jq_war_cave_in', '雪のほら穴', 'mon:fq_dig_hole', 'jq_war_cave_in', 45, 64, { show: on('war'), entry: 'jq_war_cave' }],
@@ -196,11 +196,11 @@ export const JQ_NPCS = [
   ...['star', 'moon', 'sun'].map((k, i) => ['hoshiyomi', `jq_mag_sky${i}`, '魔導書の光', `mon:jq_page_${k}`, 'jq_mag_kid', 18 + i * 2, 10, { show: done('mag'), deco: true, lift: 2.4 + (i % 2) * 0.4 }]),
   // ── 僧侶: ルミナの町（overworld）・町の 西の 古い お墓 ──
   ['overworld', 'jq_pri_host', '墓守のじいさんトマス', 'oldman', 'jq_pri_host', 33, 52, { show: OPEN }],
-  ['overworld', 'jq_pri_box', '教会の古い木の箱', 'mon:fq_closet', 'jq_pri_box', 37, 52, { show: OPEN }],
+  ['overworld', 'jq_pri_box', '教会の古い木の箱', 'mon:jq_trunk', 'jq_pri_box', 37, 52, { show: OPEN }],
   ['overworld', 'jq_pri_skel', 'さまようがいこつ剣士', 'mon:skeleton', 'jq_pri_skel', 24, 52, { show: until('pri', 'c2') }],
   ['overworld', 'jq_pri_crack', '古いお墓の地下への入り口', 'mon:fq_ghost_crack', 'jq_pri_crack', 22, 48, { show: on('pri'), entry: 'jq_pri_crypt' }],
-  ['overworld', 'jq_pri_girl', '白い花を持った女の子', 'girl', 'jq_pri_girl', 26, 50, { show: done('pri') }],
-  ...[[23, 50], [24, 50], [25, 50], [26, 50]].map(([x, y], i) => ['overworld', `jq_pri_flower${i}`, '白い花', 'mon:jq_flowers', 'jq_pri_girl', x, y, { show: done('pri'), deco: true }]),
+  ['overworld', 'jq_pri_girl', '白い花を持った女の子', 'girl', 'jq_pri_girl', 24, 50, { show: done('pri') }],
+  ...[[20, 48], [21, 49], [23, 49], [24, 48]].map(([x, y], i) => ['overworld', `jq_pri_flower${i}`, '白い花', 'mon:jq_flowers', 'jq_pri_girl', x, y, { show: done('pri'), deco: true }]),
   // ── 武闘家: 鉱山の町カナトコ（north）──
   ['north', 'jq_mon_host', '鉱夫のおかみさんイワ', 'woman', 'jq_mon_host', 124, 45, { show: OPEN }],
   ['north', 'jq_mon_beam', 'こわれたつっかえ棒', 'mon:fq_rail_broken', 'jq_mon_beam', 114, 33, { show: notDone('mon') }],

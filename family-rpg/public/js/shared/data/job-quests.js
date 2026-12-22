@@ -113,7 +113,7 @@ export const JOB_QUESTS = [
       { k: 'c3', at: 'jq_pol_den', text: '古い井戸の下の、地下水路を調べよう' },
     ],
     skill: { at: 'jq_pol_fp0', text: '宝石屋の前の足跡から、泥棒の足跡をたどろう（地方公務員の出番）' },
-    boss: { at: 'jq_pol_bossmon', text: '足跡の行き止まりで、大泥棒と戦おう' },
+    boss: { at: 'jq_pol_bossmon', text: '神殿と宮殿の間の細い路地で、大泥棒と戦おう' },
   },
   {
     id: 'jq_kid', line: 'kid', name: 'ホシフル村の、なぞなぞかくれんぼ', roots: ['schoolkid'], job: '小学生', town: 'ホシフル村', lv: 96, open: ['c9_starfall'],

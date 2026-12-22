@@ -72,7 +72,7 @@ export function orderPick(ask, list, answer, picked, wrong, ok) {
   const i = picked.length;
   if (i >= answer.length - (answer.length === list.length ? 1 : 0)) return ok;
   const left = list.map((_, k) => k).filter((k) => !picked.includes(k));
-  return [['choice', `${ask}（${i + 1}番目）`, left.map((k) => list[k]), left.map((k) => (k === answer[i] ? orderPick(ask, list, answer, [...picked, k], wrong, ok) : wrong(k, answer[i])))]];
+  return [['choice', `${ask}（${i + 1}番目）`, [...left.map((k) => list[k]), 'やめる'], [...left.map((k) => (k === answer[i] ? orderPick(ask, list, answer, [...picked, k], wrong, ok) : wrong(k, answer[i]))), []]]];
 }
 
 

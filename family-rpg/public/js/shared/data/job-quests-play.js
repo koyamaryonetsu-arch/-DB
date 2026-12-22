@@ -601,7 +601,7 @@ const perGuest = (g) => (x) => {
   const n = PUPPETS.filter((k) => x.flag(perFlag(k.id))).length + 1;
   return [
     ...say,
-    ['choice', 'この人が、人形？', ['人形だ！糸をかける', 'ちがうと思う'], [
+    ['choice', 'この人が、人形？', ['人形だ！糸をかける', 'やめる'], [
       !isP ? [
         ['sfx', 'cancel'],
         ...(g.sleepy ? [...N('金の糸を、そっとかけた…。'), ...S(g.name, 'ふがっ！？…な、なんじゃ？\nわしは、ただ、ねむいだけじゃよ…。')]
@@ -924,7 +924,7 @@ const bizPerson = (m) => (x) => {
   };
   return [
     ...S(m.name, ...t.want),
-    ['choice', 'どの荷物を渡す？', [...have.map((b) => b.name), 'まだわたさない'], [...have.map(give), []]],
+    ['choice', 'どの荷物を渡す？', [...have.map((b) => b.name), 'やめる'], [...have.map(give), []]],
   ];
 };
 const bizWorker = () => S('荷物を運ぶ社員', '社長が、「段取り八分！」って、毎朝言うようになったんだ。', '仕事の前に、順番を考えると、ずっと楽になるね！');

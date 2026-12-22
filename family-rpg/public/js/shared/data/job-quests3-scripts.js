@@ -43,13 +43,13 @@ const jestHost = (x) => {
       ...S(RULE, 'ジョーカーを、おとなしくさせたのね！'),
       ...later(() => {
         const h = at('jq_jester_host');
-        const jk = { x: h.x + 2, y: h.y + 1.4 };
-        const cards = [['c0', 'mon:jq_m_card', { x: jk.x - 1.2, y: jk.y + 0.8 }], ['c1', 'mon:jq_m_card', { x: jk.x + 1.2, y: jk.y + 0.8 }]];
-        const folk = [['p0', 'girl', { x: h.x - 2, y: h.y + 2.6 }], ['p1', 'merchant', { x: h.x - 0.8, y: h.y + 3 }], ['p2', 'boy', { x: h.x + 0.4, y: h.y + 3.4 }]];
+        const jk = { x: h.x + 2, y: h.y + 1.2 };
+        const cards = [['c0', 'mon:jq_m_card', { x: jk.x - 1.2, y: jk.y + 0.2 }], ['c1', 'mon:jq_m_card', { x: jk.x + 1.2, y: jk.y + 0.2 }]];
+        const folk = [['p0', 'girl', { x: h.x - 3, y: h.y + 1 }], ['p1', 'merchant', { x: h.x - 2, y: h.y + 1.7 }], ['p2', 'boy', { x: h.x - 1, y: h.y + 1.5 }]];
         return [
           ['bgm', 'festival'], look({ x: h.x + 0.6, y: h.y + 1.6 }), ...folk.map(([id, sp, p]) => put(id, sp, { x: p.x - 4, y: p.y + 2 })), ...folk.map(([id, , p]) => fly(id, p, { speed: 4 })), put('jk', 'mon:jq_b_joker', { x: jk.x, y: jk.y - 1 }, { lift: 4, shadow: false }), go('jk', { ...jk, lift: 0 }, { speed: 4 }), ['flash'], ...cast(cards), ['sfx', 'item'],
           ...S(JOKER, 'ヒッヒッ…。まねっこで負けたのは、初めてだよ。\nいたずらは、もうおしまい。これからは、みんなを笑わせるよ！'),
-          ...S(JOKER, '見てて！港長さんの、ものまね〜！'), ...['right', 'left', 'right', 'left'].flatMap((d) => [turn('jk', d), W(180)]), ...hop(['jk', 'c0', 'c1'], [jk, ...cards.map(([, , p]) => p)], 2), ...hop(folk.map(([id]) => id), folk.map(([, , p]) => p), 2),
+          ...S(JOKER, '見てて！港長さんの、ものまね〜！'), put('sm', 'mon:jq_smoke', jk, { shadow: false }), ['sfx', 'item'], ...rm('jk'), W(300), put('jk', 'harbor_master', jk), ...rm('sm'), ...['right', 'left', 'right', 'left'].flatMap((d) => [turn('jk', d), W(180)]), ...hop(['jk', 'c0', 'c1'], [jk, ...cards.map(([, , p]) => p)], 2), ...hop(folk.map(([id]) => id), folk.map(([, , p]) => p), 2),
           ...S('町の人たち', 'あはははは！そっくりだ！'), ...uncast(cards), ...uncast(folk), ...rm('jk'), ['look'],
         ];
       }),
@@ -128,11 +128,11 @@ const jestStage = (x) => {
   if (st < 2) return N('カジノの舞台だ。', x.flag(F(QJ, 'on')) ? '（まずは、ジョーカーのことを調べよう）' : '今夜は、ショーはお休みらしい。');
   const pro = jqPro(x, QJ);
   if (!pro) return [...N('カジノの舞台だ。', 'ジョーカーが、だれかのまねをして、くるくるおどっている…。\n動きが速すぎて、だれもついていけない。'), ...need(QJ)];
-  const jp = () => at('jq_jester_stage', 0, 1.1);
+  const jp = () => ({ ...at('jq_jester_stage', 0, 0.2), lift: 0.7 }); // 舞台の 上（舞台を 調べる 人の 頭の 上に 見える 高さ）
   const miss = (why) => [
     ['sfx', 'cancel'],
     ...S(JOKER, why),
-    ...later(() => hop(['jk'], [jp()], 2)),
+    ...later(() => { const p = jp(); return [go('jk', [{ ...p, lift: 1.4 }, p, { ...p, lift: 1.4 }, p], { speed: 4, keepDir: true })]; }),
     ...S(JOKER, 'ヒッヒッ！まねっこ勝負は、ぼくの勝ち〜。\nもう一回、やってみる？'),
     ...rm('jk'), ['look'],
     ...N('（舞台を調べると、もう一度、勝負できる）'),
@@ -147,7 +147,7 @@ const jestStage = (x) => {
         ...N('全部、ぴったり、鏡のようにまねできた！', 'お客さんたちから、大きな拍手が起こった！'),
         ['bgm', null],
         ...S(JOKER, 'ぐぬぬ…！ぼくより、まねっこが上手だなんて！\nこうなったら…！'),
-        ...rm('jk'), ...bossCome(QJ, 'jq_b_joker', [p, { x: p.x, y: p.y - 0.5, lift: 3 }], S(JOKER, 'トランプの兵隊、出てこーい！')),
+        ...rm('jk'), ...bossCome(QJ, 'jq_b_joker', [p, { x: p.x, y: p.y, lift: 3 }], S(JOKER, 'トランプの兵隊、出てこーい！')),
         ...later(() => { const b = at('jq_jester_bossmon'); const cs = [['c0', { x: b.x - 1.6, y: b.y + 0.8 }], ['c1', { x: b.x + 1.6, y: b.y + 0.8 }]]; return [...cs.map(([id]) => put(id, 'mon:jq_m_card', b, { lift: 3, shadow: false })), ...cs.map(([id, q]) => fly(id, { ...q, lift: 0 }, { speed: 5 })), ['sfx', 'run'], W(900), ...rm('c0', 'c1')]; }),
         ...bossSteps(QJ, jestBossTalk), ['look'],
       ];
@@ -157,14 +157,14 @@ const jestStage = (x) => {
     const order = m.opts.map((_, k) => k).sort(() => Math.random() - 0.5);
     return [
       ...N(`${i + 1}つ目。ジョーカーの動きを、よく見て！`),
-      ...m.see.flatMap(([dx, dy, lift]) => [['sfx', 'step'], go('jk', { x: p.x + dx, y: p.y + dy, lift }, { speed: 4.4, keepDir: true }), W(120)]), W(250),
+      ...m.see.flatMap(([dx, dy, lift]) => [['sfx', 'step'], go('jk', { x: p.x + dx, y: p.y + dy, lift: p.lift + lift }, { speed: 4.4, keepDir: true }), W(120)]), W(250),
       ['choice', `${pro.name}は、どう動く？`, order.map((k) => m.opts[k]), order.map((k) => (k === m.ok ? [['sfx', 'item'], ...N('ぴったり！'), ...move(i + 1, tries)]
         : tries < 2 ? [['sfx', 'cancel'], ...S(JOKER, m.why, `おまけだよ〜。もう一回、見せてあげる。\n（あと${2 - tries}回まで）`), ...move(i, tries + 1)] : miss(m.why)))],
     ];
   });
   return [
     ...N('カジノの舞台に、ジョーカーが、ぴょんと飛び出してきた！'),
-    ...later(() => { const p = jp(); return [['bgm', 'festival'], look({ x: p.x, y: p.y + 0.6 }), put('jk', 'mon:jq_b_joker', { x: p.x, y: p.y - 0.5 }, { lift: 4, shadow: false }), go('jk', { ...p, lift: 0 }, { speed: 5, keepDir: true }), ['shake']]; }),
+    ...later(() => { const p = jp(); return [['bgm', 'festival'], look({ x: p.x, y: p.y + 0.6 }), put('jk', 'mon:jq_b_joker', p, { lift: 4, shadow: false, scale: 1.35 }), go('jk', p, { speed: 5, keepDir: true }), ['shake']]; }),
     ...S(JOKER, 'ヒッヒッ！ぼくと、逆さま鏡の、まねっこ勝負だよ〜！', 'ぼくが右へ動いたら、きみは左。左なら、右。\nジャンプは、一緒にジャンプ！順番も、ちゃんとまねしてね〜。'),
     ...move(0, 0),
   ];
@@ -303,13 +303,13 @@ const gamerMachine = (x) => {
     ]);
   // 1回 おす（lamps … 今の ランプ・left … のこりの 回数）
   const press = (s, lamps, left) => [
-    ...lampRow(lamps), W(120),
-    ['choice', `${lampText(lamps)}\nどのボタンをおす？（あと${left}回）`, GAMER_BUTTONS, GAMER_BUTTONS.map((_, k) => [['sfx', 'click'], ...later(() => {
+    ...lampRow(lamps), ['showMon', `jq_panel_${lamps.join('')}`], W(120),
+    ['choice', `${lampText(lamps)}\nどのボタンをおす？（あと${left}回）`, [...GAMER_BUTTONS, 'やめる'], [...GAMER_BUTTONS.map((_, k) => [['sfx', 'click'], ['showMon', null], ...later(() => {
       const next = gamerPress(lamps, k);
       if (next.every((v) => v)) return [...lampRow(next), ['sfx', 'item'], ...N(`${lampText(next)}\n全部ついた！`), ...clear(s)];
       if (left <= 1) return over(next);
       return press(s, next, left - 1);
-    })])],
+    })]), [['showMon', null], ...rm(...LAMP_IDS), ['look'], ['bgm', 'resume']]]],
   ];
   const stage = (s) => [
     ...N(`ステージ${s + 1}。おせるのは、${GAMER_STAGES[s].moves}回まで。`),
@@ -424,7 +424,13 @@ const okanPen = (x) => {
 };
 const okanBossTalk = {
   pre: [],
-  win: [...later(() => { const b = at('jq_okan_bossmon'); return [put('b', 'mon:jq_b_squid', b), go('b', { x: b.x - 1, y: b.y, lift: 2 }, { speed: 4 }), go('b', { x: b.x - 1.4, y: b.y + 0.3, lift: -0.6 }, { speed: 5 }), put('s', 'mon:jq_splash', { x: b.x - 1.4, y: b.y + 0.2 }, { shadow: false }), ['sfx', 'splash'], W(500), ...rm('b', 's')]; }), ...N('大イカは、目を回して、海の中へ、ぶくぶくしずんでいった。', '…と思ったら、ぷかりとうかんで、ぺこりと頭を下げた。'), ...S(SHIONE, '（シオネが、かけつけてきた）\nもう、いけすを荒らすんじゃないよ！')],
+  win: [...later(() => {
+    const b = at('jq_okan_bossmon'), sea = { x: b.x, y: b.y + 2.8 };
+    const pl = () => [put('s', 'mon:jq_splash', sea, { shadow: false }), ['sfx', 'splash'], W(450), ...rm('s')];
+    return [put('b', 'mon:jq_b_squid', b), go('b', [{ x: b.x, y: b.y + 1.4, lift: 2.4 }, { ...sea, lift: 0 }], { speed: 5 }), ...rm('b'), ...pl(), ...N('大イカは、目を回して、海の中へ、ぶくぶくしずんでいった。'),
+      ...pl(), put('b', 'mon:jq_b_squid', sea), ...hop(['b'], [sea], 1), ...N('…と思ったら、ぷかりとうかんで、ぺこりと頭を下げた。'),
+      put('si', 'woman', { x: b.x - 1.2, y: b.y - 6 }), ['sfx', 'run'], go('si', { x: b.x - 1.2, y: b.y }, { speed: 5 }), ...S(SHIONE, 'こら！もう、いけすを荒らすんじゃないよ！'), ...rm('b', 'si')];
+  })],
   lose: [...N('大イカは、さん橋の上で、足をくねくねさせている…。'), ...S(SHIONE, '（すみをためたら、大しぶきが来るよ！\n守りが下がったら、すぐ元にもどして！）')],
 };
 const okanChores = (x) => {
@@ -435,7 +441,7 @@ const okanChores = (x) => {
   if (!pro) return [...N('港の当番の黒板だ。', '手伝いの4人が、だれが何をするかで、もめている…。'), ...need(QO)];
   // 手伝いの 4人（黒板の 前に ならぶ。仕事を もらうと 持ち場へ 走る）
   const HP = () => { const b = at('jq_okan_chores'); return OKAN_HELPERS.map((_, i) => ({ x: b.x - 2.6 + i * 1.7, y: b.y + 1.8 })); };
-  const JOB_AT = () => { const b = at('jq_okan_chores'); return [{ x: b.x - 5, y: b.y - 2 }, { x: b.x - 4.5, y: b.y + 0.4 }, { x: b.x + 6, y: b.y - 2 }, { x: b.x + 5, y: b.y + 1.6 }]; };
+  const JOB_AT = () => { const b = at('jq_okan_chores'); return [{ x: b.x + 3.4, y: b.y - 4.2, lift: 1.5 }, /* 屋根の はし */ { x: b.x - 4.5, y: b.y + 0.4 }, { x: b.x + 2.8, y: b.y - 1.6 }, { x: b.x + 3.6, y: b.y + 1.4 }]; };
   const HSP = ['fisher', 'carpenter', 'elder', 'girl'];
   const helpersGone = OKAN_HELPERS.map((_, i) => `h${i}`);
   const miss = (why) => [
@@ -449,12 +455,12 @@ const okanChores = (x) => {
   const give = (i, used) => {
     if (i >= OKAN_CHORES.length) {
       return [
-        ...later(() => { const j = JOB_AT(); const b = at('jq_okan_chores'); return [look({ x: b.x, y: b.y }), ...[1, 2, 0, 3].flatMap((k, n) => [put(`w${n}`, `mon:${['c9cd_bucket', 'jq_pot', 'jq_wash_1', 'jq_ball_r'][n]}`, { x: j[n].x + 1, y: j[n].y }), ['sfx', 'item'], fly(`h${k}`, [{ ...j[n], lift: 0.4 }, { ...j[n], lift: 0 }, { ...j[n], lift: 0.4 }, { ...j[n], lift: 0 }], { speed: 2 }), W(250)]), ['sfx', 'sparkle']]; }),
+        ...later(() => { const j = JOB_AT(); const b = at('jq_okan_chores'); return [look({ x: b.x, y: b.y - 1.6 }), ...[1, 2, 0, 3].flatMap((k, n) => [put(`w${n}`, `mon:${['c9cd_bucket', 'jq_pot', 'jq_wash_1', 'jq_ball_r'][n]}`, { x: j[n].x + 1, y: j[n].y }, { lift: j[n].lift || 0 }), ['sfx', 'item'], fly(`h${k}`, [0.4, 0, 0.4, 0].map((u) => ({ ...j[n], lift: (j[n].lift || 0) + u })), { speed: 2 }), W(250)]), ['sfx', 'sparkle']]; }),
         ...N('リクが屋根をふき、ウメばあちゃんが大なべをかきまぜ、\nガンさんが洗たく物を運び、ナミちゃんがちびっこと遊んでいる。', 'みんな、てきぱきと動いて、港が、みるみるぴかぴかになった！'),
         ...later(() => {
           const b = at('jq_okan_bossmon');
-          return [['bgm', null], ['shake'], look(b), put('sp', 'mon:jq_splash', { x: b.x - 1, y: b.y }, { shadow: false }), ['sfx', 'splash'], ...N('そのとき、海から、大きな水しぶきが上がった！'),
-            ...bossCome(QO, 'jq_b_squid', [{ x: b.x - 1, y: b.y, lift: 0 }, { x: b.x - 0.6, y: b.y, lift: 2.6 }], S(SQUID, 'ぷしゅー…。いいにおい…。\nその大なべ、ぜーんぶ、よこすイカー！'), { sfx: 'splash' }), ...rm('sp', ...helpersGone, 'w0', 'w1', 'w2', 'w3')];
+          return [['bgm', null], ['shake'], look(b), put('sp', 'mon:jq_splash', { x: b.x, y: b.y + 2.8 }, { shadow: false }), ['sfx', 'splash'], ...N('そのとき、海から、大きな水しぶきが上がった！'),
+            ...bossCome(QO, 'jq_b_squid', [{ x: b.x, y: b.y + 2.8, lift: 0 }, { x: b.x, y: b.y + 1.4, lift: 2.8 }], S(SQUID, 'ぷしゅー…。いいにおい…。\nその大なべ、ぜーんぶ、よこすイカー！'), { sfx: 'splash' }), ...rm('sp', ...helpersGone, 'w0', 'w1', 'w2', 'w3')];
         }),
         ...bossSteps(QO, okanBossTalk), ['look'],
       ];
@@ -464,9 +470,9 @@ const okanChores = (x) => {
     const send = (k) => [['sfx', 'step'], ...N(`${OKAN_HELPERS[k].name}「任せて！」`), ...later(() => [fly(`h${k}`, JOB_AT()[i], { speed: 5 }), W(300)])];
     // さいごの 1人は 選ばせない（選たくしが 1つ だけの まどを 出さない）
     if (left.length === 1) return [...N(`「${ch.name}」は、残った${OKAN_HELPERS[left[0]].name}に、たのもう。`), ...send(left[0]), ...give(i + 1, [...used, left[0]])];
-    return [['choice', `「${ch.name}」は、だれにたのむ？`, left.map((k) => OKAN_HELPERS[k].name), left.map((k) => (k === ch.ok
+    return [['choice', `「${ch.name}」は、だれにたのむ？`, [...left.map((k) => OKAN_HELPERS[k].name), 'やめる'], [...left.map((k) => (k === ch.ok
       ? [...send(k), ...give(i + 1, [...used, k])]
-      : miss(ch.why[k])))]];
+      : miss(ch.why[k]))), [...rm(...helpersGone), ['look'], ['bgm', 'resume']]]]];
   };
   return [
     ...later(() => { const b = at('jq_okan_chores'), hp = HP(); return [look({ x: b.x, y: b.y + 1.2 }), ...hp.map((p, i) => put(`h${i}`, HSP[i], { x: p.x, y: p.y + 4 }, { dir: 'up' })), ...hp.map((p, i) => fly(`h${i}`, p, { speed: 4 })), W(1200)]; }),

@@ -178,16 +178,16 @@ const priHost = (x) => {
     return [
       ...S(TOM, 'そうか…リラは、やっと、ねむれたんじゃな。'),
       ...later(() => {
-        const g = at('jq_pri_flower0');
+        const g = at('jq_pri_crack');
         const fl = [0, 1, 2, 3].map((i) => [`f${i}`, 'mon:jq_flowers', at(`jq_pri_flower${i}`), { shadow: false }]);
-        const r = { x: g.x + 1.5, y: g.y - 0.6 };
+        const r = { x: g.x, y: g.y + 0.6 };
         return [
-          look({ x: g.x + 1.5, y: g.y }), put('gi', 'girl', { x: g.x + 6, y: g.y + 1 }), go('gi', { x: g.x + 2, y: g.y + 1.2 }, { speed: 4 }), turn('gi', 'up'),
+          look({ x: g.x, y: g.y + 1 }), put('gi', 'girl', { x: g.x - 1, y: g.y + 7 }), go('gi', { x: g.x, y: g.y + 2.2 }, { speed: 4 }), turn('gi', 'up'),
           ...S('町の女の子', 'リラちゃんへ。\n白いお花、持ってきたよ。'),
           ...fl.flatMap((f) => [['sfx', 'item'], put(...f), W(280)]),
-          ...N('町の西のお墓に、白い花が、いっぱいに備えられた。'),
+          ...N('町の西のお墓に、白い花が、いっぱいにかざられた。'),
           ['sfx', 'sparkle'], put('ri', 'mon:lantern_ghost', r, { lift: 0.3, shadow: false }), ...S(RILA, 'わあ…白いお花！\nみんな、ありがとう…。'),
-          go('ri', { ...r, lift: 5 }, { speed: 1.6, keepDir: true }), ...rm('ri'), ...N('リラは、優しい光になって、空へ登っていった…。'),
+          go('ri', { ...r, lift: 5 }, { speed: 1.6, keepDir: true }), ...rm('ri'), ...N('リラは、優しい光になって、空へ帰っていった…。'),
           ...uncast(fl), ...rm('gi'), ['look'],
         ];
       }),
