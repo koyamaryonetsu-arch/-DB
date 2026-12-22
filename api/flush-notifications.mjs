@@ -14,7 +14,7 @@ import {
 import { runScheduledLine, runTestLine, isMemoCase } from '../lib/line-schedule.mjs';
 
 // 決まった時刻の通知で使う案件の列（社内メモなど長い列は読まない）
-const SCHEDULE_COLS = 'id,company,theater,title,category,content,memo,estimate_name,estimate_amount,r_person,received_date,survey_date,quote_date,work_start_date,work_end_date,invoice_date,payment_date,payment_confirmed,status_override,schedule_adjusting,schedule_adjusting_at,survey_adjusting,due_exempt,origin,initial_report_at,date_history,order_date';
+const SCHEDULE_COLS = 'id,company,theater,title,category,content,memo,estimate_name,estimate_amount,r_person,received_date,survey_date,quote_date,work_start_date,work_end_date,invoice_date,payment_date,payment_confirmed,status_override,sender_kind,schedule_adjusting,schedule_adjusting_at,survey_adjusting,due_exempt,origin,initial_report_at,date_history,order_date';
 function scheduleDeps() {
   return {
     seen: async (sig) => { try { const r = await sbGet(`line_notify_log?signature=eq.${encodeURIComponent(sig)}&select=signature`); return Array.isArray(r) && r.length > 0; } catch (e) { return false; } },
