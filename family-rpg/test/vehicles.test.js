@@ -212,10 +212,10 @@ test('乗り物: 走っている 時だけ 乗る。船・大鳥・竜・トロ�
 test('乗り物: 乗っている 間は 仲間・馬車・ほかの 人の 仲間を かかない（2D と 2.5D）', () => {
   const s = src('js/client/field.js');
   // 2D: 自分の 仲間 / ほかの 人の 仲間
-  assert.match(s, /const fl = this\.myVehicle\(\) \? \[\] : this\.myFollowers\(\);/);
+  assert.match(s, /const fl = (?:this\.stageView \|\| )?this\.myVehicle\(\) \? \[\] : this\.myFollowers\(\);/);
   assert.match(s, /if \(tp && !o\.air && !this\.otherVehicle\(o\) && !this\.isOnWater/);
   // 2.5D
-  assert.match(s, /\(myVeh \? \[\] : this\.myFollowers\(\)\)\.forEach/);
+  assert.match(s, /\(myVeh(?: \|\| this\.stageView)? \? \[\] : this\.myFollowers\(\)\)\.forEach/);
   assert.match(s, /if \(oVeh\) return;/);
   // 馬車
   const w = src('js/client/render/wagon.js');
