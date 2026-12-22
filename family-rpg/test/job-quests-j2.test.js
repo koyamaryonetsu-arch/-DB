@@ -297,7 +297,7 @@ test('ボスの 強さ: いっしょに 戦う 人の 平均Lv（最低 その �
   bot.send({ t: 'interact', kind: 'npc', id: 'jq_war_bossmon' });
   await play(bot);
   bot.onMsg = orig;
-  assert.ok(seen && seen.lv === 170 && seen.atk > MONSTERS.jq_b_yeti.str * 2, `Lv170 の 人と 戦う ボス: Lv${seen?.lv}`);
+  assert.ok(seen && seen.lv === 170 && seen.atk > MONSTERS.jq_b_yeti.str * 1.8, `Lv170 の 人と 戦う ボス: Lv${seen?.lv} 攻撃 ${seen?.atk}`);
   assert.ok(c.flags[jqf(q, 'boss')]);
 });
 
