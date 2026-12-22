@@ -19,7 +19,7 @@ import { variantFits } from '../public/js/shared/data/variants.js';
 import { EXTRA_SOURCES } from '../public/js/shared/item-sources.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
 import {
-  QV_WANTED, QV_TIERS, QV_TIER_TOP, qvFlag, qvKey, qvScreen, qvTitles, qvSubQuests, scaleByPeople, tierNow, tierCleared, tierClearedOf, tierOpen,
+  QV_WANTED, QV_TIERS, QV_TIER_TOP, qvFlag, qvKey, qvScreen, qvTitles, qvSubQuests, scaleByPeople, tierNow, tierCleared, tierClearedOf, tierOpen, tierReach, tierBeaten, tierRepeatExp,
   tierLv, tierMon, wantedEnc, wantedTierReward,
 } from '../public/js/shared/data/quests-v2.js';
 import { QV_TIER_STATS } from '../public/js/shared/data/qv-monsters.js';
@@ -149,7 +149,7 @@ test('段えらび: 基本だけ えらべる → クリアで 上級 → 受け
     assert.deepEqual(ch[2].slice(0, 5).map((o) => !!o.off), [false, true, true, true, true]);
     assert.match(ch[2][1].right, /おすすめLv80/);
     assert.equal(ch[2].at(-1), 'やめておく');
-    assert.ok(Array.isArray(ch[3]) && /ごほうび/.test(ch[3][1]) && /「基本」をクリアすると/.test(ch[3][1]), '右の まどに ごほうびと 条件');
+    assert.ok(Array.isArray(ch[3]) && /ごほうび/.test(ch[3][1]) && /「基本」をクリアするか、平均Lvが78以上なら、選べる/.test(ch[3][1]), '右の まどに ごほうびと 条件');
     // 灰色の 段は えらべない（えらんでも 受けない）
     msgs = await talkTo(bot, 'qv_board', [0, 2]);
     assert.ok(said(msgs, /まだ選べない/));
@@ -163,6 +163,7 @@ test('段えらび: 基本だけ えらべる → クリアで 上級 → 受け
     assert.equal(tierCleared(c, w), 1);
     assert.ok(!('qw1c' in c.quests), '基本だけの 時は 書かない（おわった フラグで わかる）');
     assert.equal(itemCount(c, w.drop), 1);
+    assert.ok(said(msgs, /次は「上級」の強さに、挑戦できる/), '基本の あとにも 次の 段の お知らせ');
     // 上級が えらべる
     msgs = await talkTo(bot, 'qv_board', [0, 9]);
     assert.deepEqual(tierChoice(msgs)[2].slice(0, 5).map((o) => !!o.off), [false, false, true, true, true]);
@@ -255,7 +256,7 @@ test('前の セーブ: 「おわった」フラグだけの 人は 基本 ク�
   assert.equal(tierClearedOf(undefined, false), 0);
   assert.equal(tierClearedOf(99, false), 5, 'こわれた 数は 5まで');
   assert.equal(tierClearedOf('x', true), 1);
-  assert.ok(tierOpen(0, 0) && !tierOpen(0, 1) && tierOpen(1, 1) && tierOpen(5, 4) && !tierOpen(5, 5));
+  assert.ok(tierOpen(QW.w1, 0, 0) && !tierOpen(QW.w1, 0, 1) && tierOpen(QW.w1, 1, 1) && tierOpen(QW.w1, 5, 4) && !tierOpen(QW.w1, 5, 5));
   // 4体 とも 幻まで ＋ 1つ 受けて いる: ふえる 長さ
   const { world, bot, c } = await setup(902);
   const before = exportCode(c).length;
@@ -303,6 +304,61 @@ test('仲間も 預かり所も いっぱいの 時: 伝説の 仲間は あと�
   }
 });
 
+// ───────────── 第135回: 段を 飛ばす・幻の 前ぶれと 2回目の 経験値 ─────────────
+test('段を 飛ばす: 平均Lv が おすすめLv＋20 以上なら 倒して いなくても 次の 段・飛ばした 段の はじめての ごほうびは あとで もらえる・戦いの 名前に 段', { timeout: 120000 }, async () => {
+  const w = QW.w1; // おすすめLv 58・80・105・140・180
+  assert.deepEqual([57, 77, 78, 99, 100, 125, 160].map((lv) => tierReach(w, 0, lv)), [0, 0, 1, 1, 2, 3, 4]);
+  assert.equal(tierReach(w, 3, 50), 3, 'クリアした 段の 次は 前と 同じ');
+  const { world, bot, c } = await setup(905);
+  const chance0 = world.rng.chance;
+  world.rng.chance = () => false;
+  try {
+    c.level = 78;
+    let msgs = await talkTo(bot, 'qv_board', [0, 9]);
+    assert.deepEqual(tierChoice(msgs)[2].slice(0, 5).map((o) => !!o.off), [false, false, true, true, true]);
+    await talkTo(bot, 'qv_board', [0, 1]);
+    msgs = await fight(bot, w);
+    assert.equal(enemyOf(msgs), tierMon(w.mon, 1));
+    assert.match(MONSTERS[tierMon(w.mon, 1)].name, /（上級）$/);
+    assert.ok(tierCleared(c, w) === 2 && tierBeaten(c, w, 1) && !tierBeaten(c, w, 0) && c.quests.qw1x === 1, '基本は 飛ばした');
+    assert.ok(!qvTitles(c).includes(w.reward.title), '基本の しょうごうは まだ');
+    // もう一度 上級 → ごほうびは ない。基本 → はじめての ごほうび
+    msgs = await talkTo(bot, 'qv_board', [0, 9]);
+    assert.ok(!/クリア/.test(tierChoice(msgs)[2][0].label) && /クリア/.test(tierChoice(msgs)[2][1].label));
+    await talkTo(bot, 'qv_board', [0, 0]);
+    msgs = await fight(bot, w);
+    assert.ok(said(msgs, /手配書のごほうびをもらった/));
+    assert.ok(tierCleared(c, w) === 2 && tierBeaten(c, w, 0) && !('qw1x' in c.quests));
+    assert.ok(qvTitles(c).includes(w.reward.title));
+    await talkTo(bot, 'qv_board', [0, 0]);
+    msgs = await fight(bot, w);
+    assert.ok(said(msgs, /もう一度倒した/));
+  } finally {
+    world.rng.chance = chance0;
+  }
+});
+test('幻: 前ぶれの ある 大技が 1つ・2回目からの 経験値は 基本の 段と 同じ（お金は その まま）', async () => {
+  const { scaledRewardBonus } = await import('../public/js/shared/data/treasure.js');
+  for (const w of QV_WANTED) {
+    const id = tierMon(w.mon, 4), m = MONSTERS[id];
+    const tele = m.actions.filter((a) => ABILITIES[a.id]?.effect?.type === 'telegraph');
+    assert.equal(tele.length, 1, id);
+    assert.ok(tele[0].cond && ABILITIES[ABILITIES[tele[0].id].effect.next].target === 'enemies');
+    for (const t of [0, 1, 2, 3]) assert.ok(!MONSTERS[tierMon(w.mon, t)].actions.some((a) => ABILITIES[a.id]?.effect?.type === 'telegraph'), '前ぶれは 幻だけ');
+    const c = { flags: { [qvFlag.done(w.id)]: true }, quests: { [qvKey(w.id, 'c')]: 4 } };
+    const foe = () => ({ species: id, side: 'enemy', alive: false });
+    const total = (b) => m.exp + scaledRewardBonus({ combatants: b.enemies }).exp;
+    let b = { enemies: [foe()] };
+    tierRepeatExp(b, c);
+    assert.equal(total(b), m.exp, 'はじめては その まま');
+    c.quests[qvKey(w.id, 'c')] = 5;
+    b = { enemies: [foe()] };
+    tierRepeatExp(b, c);
+    assert.equal(total(b), MONSTERS[w.mon].exp, '2回目からは 基本と 同じ');
+    assert.equal(scaledRewardBonus({ combatants: b.enemies }).gold, 0);
+  }
+});
+
 // ───────────── 6. 強さの めやす ─────────────
 test('強さの めやす: 同じ Lv180 の 4人（完全オート）で、基本は かんたん・幻は ずっと 手ごわい', { timeout: 300000 }, async () => {
   const { qvBatch, QV_SIM } = await import('../tools/sim-quests-v2.mjs');
@@ -310,10 +366,10 @@ test('強さの めやす: 同じ Lv180 の 4人（完全オート）で、基�
     // 幻の 物さし（Lv180 の 4人）で 基本の 魔物と 戦う
     const top = QV_SIM[`${id}:4`];
     QV_SIM[`${id}:base180`] = { ...top, enc: QV_SIM[id].enc };
-    const easy = qvBatch(`${id}:base180`, 'p4', 6);
-    const hard = qvBatch(`${id}:4`, 'p4', 6);
+    const easy = qvBatch(`${id}:base180`, 'p4', 6, null, 'prep');
+    const hard = qvBatch(`${id}:4`, 'p4', 10, null, 'prep'); // 第135回: 物さしは「準備」（★の 品＋5・突破3）
     assert.ok(easy.win >= 0.8, `基本 ${easy.win}`);
-    assert.ok(hard.win <= 0.7 && hard.sec > easy.sec * 1.5, `幻 ${hard.win} ${hard.sec}秒（基本 ${easy.sec}秒）`);
+    assert.ok(hard.win >= 0.2 && hard.win <= 0.9 && hard.sec > easy.sec * 1.5, `幻 ${hard.win} ${hard.sec}秒（基本 ${easy.sec}秒）`);
   }
 });
 

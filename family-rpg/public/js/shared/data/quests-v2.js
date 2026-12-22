@@ -16,9 +16,9 @@ import { MONSTERS } from './monsters.js';
 import { QV_ITEM } from './qv-items.js';
 import { QV_MON } from './qv-monsters.js';
 // 手配の 魔物の 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）
-import { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js';
+import { QV_TIERS, QV_TIER_TOP, TIER_SKIP_LV, tierName, tierMon, tierEnc, clampTier } from './qv-tiers.js';
 
-export { QV_TIERS, QV_TIER_TOP, tierName, tierMon, tierEnc };
+export { QV_TIERS, QV_TIER_TOP, TIER_SKIP_LV, tierName, tierMon, tierEnc };
 // 第4部 第2章 第2幕「明かりの国」の 先回りクエスト「朝日のかけら」（A班が ふつうの より道の 形で 作った 物を、ここの わくに つなぐ。id・フラグは かえない）
 import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js';
 // 第4部 第2章 第3幕「風の国」の 先回りクエスト「金のくつ」（第126回 A班。うわさ・見つける 所・地図の しるしは story-c13c.js）
@@ -152,12 +152,43 @@ export const tierNow = (c, w) => clampTier(c?.quests?.[qvKey(w.id, 'k')]);
 // クリアした 段の 数（0 … まだ・1 … 基本・5 … 幻まで）。q … q<id>c の 数・done … おわった フラグ
 export const tierClearedOf = (q, done) => Math.max(Math.min(QV_TIERS.length, Math.floor(Number(q) || 0)), done ? 1 : 0);
 export const tierCleared = (c, w) => tierClearedOf(c?.quests?.[qvKey(w.id, 'c')], !!c?.flags?.[qvFlag.done(w.id)]);
-// その 段を えらべるか（基本は はじめから・クリアした 段の 次まで）
-export const tierOpen = (cleared, t) => t >= 0 && t <= Math.min(QV_TIER_TOP, cleared);
 // おすすめの Lv（その 段の 魔物の レベル）
 export const tierLv = (w, t) => MONSTERS[tierMon(w.mon, t)]?.lv || MONSTERS[w.mon]?.lv || 1;
+// 飛ばした（まだ 倒して いない）下の 段か。bits … q<id>x
+export const tierSkipped = (bits, t) => !!((Number(bits) || 0) & (1 << t));
+export const tierSkips = (c, w) => Number(c?.quests?.[qvKey(w.id, 'x')]) || 0;
+// その 段を 倒した ことが あるか（ごほうびを もらったか）
+export const tierBeaten = (c, w, t) => t < tierCleared(c, w) && !tierSkipped(tierSkips(c, w), t);
+// どこまで えらべるか（段の 番号）: クリアした 段の 次まで。avgLv（いっしょに 戦う 人の 平均Lv）が 今の いちばん 上の 段の おすすめLv＋20 以上なら、さらに 次へ
+export function tierReach(w, cleared, avgLv = 0) {
+  let t = Math.min(QV_TIER_TOP, cleared);
+  while (t < QV_TIER_TOP && avgLv >= tierLv(w, t) + TIER_SKIP_LV) t++;
+  return t;
+}
+// その 段を えらべるか（基本は はじめから）
+export const tierOpen = (w, cleared, t, avgLv = 0) => t >= 0 && t <= tierReach(w, cleared, avgLv);
+// 段 t に 勝った: クリアした 数と 飛ばした 段を 書く（基本だけの 時は 書かない … おわった フラグで わかる）
+//   cleared … 勝つ 前の クリアした 数（ごほうびの だいほんが「おわった」フラグを 立てる ので、その 前に 数えた 物を わたす）
+export function tierWin(c, w, t, cleared = tierCleared(c, w)) {
+  let bits = tierSkips(c, w) & ~(1 << t);
+  for (let i = cleared; i < t; i++) bits |= 1 << i;
+  setQv(c, qvKey(w.id, 'x'), bits);
+  if (t > 0 && t + 1 > cleared) setQv(c, qvKey(w.id, 'c'), t + 1);
+}
 // 段の 戦いの id
 export const wantedEnc = (w, t) => tierEnc(w.enc, clampTier(t));
+// 幻の 2回目から: もらえる 経験値は 基本の 段と 同じ（第135回。幻だけ くり返して どんどん 育つ のを ふせぐ。お金・素材は その まま）
+//   戦いを 作った すぐ あとに 呼ぶ（world/battles.js の startFixedBattle）。c … リーダー（手配を 受けて いる 人）
+export function tierRepeatExp(b, c) {
+  for (const e of b?.enemies || []) {
+    const m = MONSTERS[e.species];
+    if (m?.qvTier !== QV_TIER_TOP) continue;
+    const w = QV_WANTED.find((x) => x.mon === m.qvBase);
+    if (!w || tierCleared(c, w) <= QV_TIER_TOP) continue;
+    e.rewardExpK = MONSTERS[m.qvBase].exp / m.exp; // 強さで かわる ほうしゅうの しくみ（data/treasure.js の scaledRewardBonus）
+    e.rewardGoldK = 1;
+  }
+}
 // 段の ごほうび（その 段を はじめて クリアした 時。基本は 今までの w.reward）
 //   gold・items … いっしょに いる みんな / egg … 超レアの 卵（みんなに 1こ）/ friend … 色ちがいの 仲間（リーダー。かならず）/ title … しょうごう
 const TIER_GOLD = [1, 2, 3, 4, 6];
@@ -247,7 +278,7 @@ export const wantedOpen = (flags, w) => !w.need || !!flags?.[w.need];
 // しょうごう（おわった クエストの もの。強さには 関係 ない）
 export function qvTitles(c) {
   const f = (k) => !!c?.flags?.[k];
-  const out = [...QV_MEET, ...QV_WANTED].filter((q) => f(qvFlag.done(q.id))).map((q) => q.reward.title);
+  const out = [...QV_MEET.filter((q) => f(qvFlag.done(q.id))), ...QV_WANTED.filter((w) => tierBeaten(c, w, 0))].map((q) => q.reward.title);
   // 手配の 魔物の「幻」の 段を クリアした（H 係）
   for (const w of QV_WANTED) if (w.title5 && tierCleared(c, w) > QV_TIER_TOP) out.push(w.title5);
   return out;
@@ -284,7 +315,7 @@ export function qvScreen(c) {
     const t = tierNow(c, w), cl = tierCleared(c, w);
     if (f(qvFlag.on(w.id))) active.push({ id: w.id, name: `手配書「${w.name}」`, text: `強さ：${tierName(t)}。最後に見たのは、${w.where}`, quit: true });
     // 強さの 段（H 係）: クリアした いちばん 上の 段を 名前に。幻まで クリアした 時は 幻の しょうごう
-    if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : w.reward.title });
+    if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : tierBeaten(c, w, 0) ? w.reward.title : '' });
   }
   return { active, found, done };
 }

@@ -30,7 +30,7 @@ const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', '
 const { wood: WOOD, anchor: ANCHOR, sail: SAIL } = C12A_PARTS;
 const P3_END = C11D_OBJ.act4;
 function gear(chars, boss) {
-  const kit = ch9Party(boss, { elder: 128, pocket: 128, octo: 129 }[boss], 'shop');
+  const kit = ch9Party(boss, { elder: 128, pocket: 128, octo: 129 }[boss], true);
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {

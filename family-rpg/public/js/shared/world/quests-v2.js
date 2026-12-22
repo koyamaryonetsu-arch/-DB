@@ -21,7 +21,7 @@ import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js';
 import { hasKeyItem, itemCount, computeStats } from '../stats.js';
 import {
   QV_MEET, QV_WANTED, QV_MEET_BY_ID, QV_WANTED_BY_ID, QV_WANTED_BY_SYM, QV_BEFRIEND, meetReady, racesOf, qvFlag, qvKey, qvSnooze, setQv,
-  wantedLive, wantedSymId, tierNow, tierCleared, wantedTierReward, QV_TIERS,
+  wantedLive, wantedSymId, tierNow, tierCleared, tierBeaten, tierWin, wantedTierReward, QV_TIERS,
 } from '../data/quests-v2.js';
 import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun, runScript } from './scripts.js';
@@ -272,11 +272,10 @@ QV_HOOKS.wantedWin = async (run, w) => {
   const c = run.owner.char;
   mapState(world, w.map).symbols.delete(wantedSymId(w));
   const t = tierNow(c, w);
-  const cleared = tierCleared(c, w);
-  const first = t > 0 ? cleared < t + 1 : !c.flags?.[qvFlag.done(w.id)];
+  const before = tierCleared(c, w), first = !tierBeaten(c, w, t);
   await run.runSteps(wantedRewardSteps(w, first, t));
-  // 基本だけ（q<id>c が 1）の 時は 書かない（「おわった」フラグで わかる。セーブを 小さく）
-  if (t > 0 && t + 1 > cleared) setQv(c, qvKey(w.id, 'c'), t + 1);
+  // クリアした 数・飛ばした 段（ごほうびの だいほんの 中で「おわった」フラグが 立つ 前の 数は before に）
+  tierWin(c, w, t, before);
   setQv(c, qvKey(w.id, 'k'), 0);
   // まれに 仲間に なりたがる（伝説・幻は ごほうびで かならず 仲間が 来るので 出さない）
   const gift = first && wantedTierReward(w, t)?.friend;

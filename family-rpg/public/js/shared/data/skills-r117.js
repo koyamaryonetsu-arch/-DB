@@ -329,18 +329,18 @@ export const SKILLS_R117 = {
   hh_rasen: { g: 'K', type: 'mp', ref: 1.0999, scene: 'big' },
   hh_rendan: { g: 'K', type: 'gauge', typeWord: '分身が多いほど強くなる。', word: 'protect' },
   hh_hanabi: { g: 'K', type: 'spd', ref: 1.0566 },
-  hachiryu_hokage_sig: { g: 'K', type: 'gauge', typeWord: '分身が多いほど強くなる。', word: 'protect' },
+  hachiryu_hokage_sig: { g: 'K', k: 1.26, type: 'gauge', typeWord: '分身が多いほど強くなる。', word: 'protect' }, // 第135回: 本当の 店の 品で はかり直すと 下の 段の 技と 逆だった ので 少し 強く
   // 百鬼の大将
   hyk_kaze: { g: 'K', type: 'power', word: 'dispel' },
-  hyk_harite: { g: 'K', k: 1.26, type: 'guard', ref: 1.8655, scene: 'big' },
+  hyk_harite: { g: 'K', k: 1.3, type: 'guard', ref: 1.8655, scene: 'big' }, // 第135回: 本当の 店の 品で はかり直すと 下の 段の 技と 逆だった ので 少し 強く
   hyk_ryurin: { g: 'K', type: 'power' },
   hyk_osara: { g: 'K', type: 'ki', ref: 0.9883, scene: 'swarm' },
   hyk_bakuryu: { g: 'K', k: 1.4, type: 'foe' },
   hyakki_taishou_sig: { g: 'K', k: 1.5, type: 'crew' },
   // 天下無双の剣豪
-  kg_shinsoku: { g: 'K', type: 'gauge', typeWord: '玉の力で強くなる。', word: 'crit' },
+  kg_shinsoku: { g: 'K', k: 1.3, type: 'gauge', typeWord: '玉の力で強くなる。', word: 'crit' }, // 第135回: 本当の 店の 品で はかり直すと 下の 段の 技と 逆だった ので 少し 強く
   kg_futatachi: { g: 'K', type: 'gauge', typeWord: '玉の力で強くなる。', word: 'weakpt' },
-  kg_tatsumaki: { g: 'K', k: 1.3, type: 'gauge', typeWord: '玉の力で強くなる。' },
+  kg_tatsumaki: { g: 'K', k: 1.44, type: 'gauge', typeWord: '玉の力で強くなる。' }, // 第135回: 本当の 店の 品で はかり直すと 下の 段の 技と 逆だった ので 少し 強く
   kg_ikari: { g: 'K', k: 1.26, type: 'gauge', typeWord: '玉の力で強くなる。' },
   kg_kuzuryu: { g: 'K', type: 'gauge', typeWord: '玉の力で強くなる。' },
   tenka_kengou_sig: { g: 'K', type: 'gauge', typeWord: '玉の力で強くなる。', word: 'weakpt' },

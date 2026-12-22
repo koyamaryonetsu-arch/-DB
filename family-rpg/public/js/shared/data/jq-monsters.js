@@ -11,9 +11,10 @@
 const BOSS_STATUS = { sleep: 0.15, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 // people … 人数で 合わせる（[1人, 2人, 3人, 4人, 5人] の HP・攻撃の 倍率。4人が 1）。tools/sim-job-quests.mjs で どの 人数も 7わり くらいに 合わせた
 //   （5人は 1より 少し 大きい … 5人だと 楽すぎたので。ひとりは その 系統の 人 1人で はかった）
+// peopleHi … Lv100 から 先の 人数の 表（第135回に はかり直した。★の 装備・スピカの 応援つきで どの 人数も 8わり くらい）
 
 // J3: ジョーカーと トランプの兵の Lv の 合わせ方（兵も いっしょに 強く なる）
-const JOKER_K = [[80, 1.5], [100, 1.5], [120, 1.56], [140, 1.62], [160, 1.58], [180, 1.5]];
+const JOKER_ADJ = { hp: 0.2, spd: 1.2, k: [[80, 1.58], [100, 1.34], [120, 1.22], [130, 1.24], [142, 1.13], [180, 0.91]] };
 
 export const JQ_MON = {
   war: 'jq_b_yeti',
@@ -40,9 +41,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.war]: {
     name: '雪山の暴れ大将', short: '暴れ大将', lv: 58, hp: 8950, mp: 200, str: 320, def: 180, agi: 120, mag: 140, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'yeti', artScale: 1.3, drops: {},
-    lvAdj: { k: 0.95 },
+    lvAdj: { hp: -0.3, spd: 1.2, k: [[80, 1.38], [100, 1.31], [120, 1.25], [130, 1.25], [142, 1.11], [180, 0.96]] },
     people: { hp: [0.36, 0.54, 0.78, 1, 1.26], atk: [0.6, 0.73, 0.88, 1, 1.12], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.36, 0.7, 0.85, 1, 1.21], atk: [0.6, 0.83, 0.92, 1, 1.1] },
+    peopleHi: { hp: [0.36, 0.7, 0.85, 1, 1.21], atk: [0.65, 0.8, 0.9, 1, 1.19] },
     tint: { hueTo: 18, sat: 1.5, light: 0.9 },
     resist: { ...BOSS_STATUS, fire: 0.6, ice: 0.3, wind: 0.6, bolt: 0.6, blast: 0.6, light: 0.7, dark: 0.7 },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_yeti_punch' }, { w: 1, id: 'm_snow_quake' }, { w: 2, id: 'm_inhale', cond: 'notRecent:m_inhale' }],
@@ -53,10 +54,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.mag]: {
     name: '魔導書の炎おばけ', short: '炎おばけ', lv: 58, hp: 8600, mp: 400, str: 280, def: 330, agi: 125, mag: 275, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'candle_ghost', artScale: 1.6, drops: {},
-    // J3 の 見直し: 戦いが 長かった（Lv が 上がると 5〜6分）ので HP を 下げて 呪文を 強く した（強さは そのまま）
-    lvAdj: { hp: 0.55, k: [[80, 1.25], [100, 1.27], [120, 1.33], [140, 1.3], [150, 1.25], [160, 1.2], [170, 1.18], [180, 1.17]] },
+    lvAdj: { hp: -1.3, atk: 0.3, spd: 2, k: [[80, 4.03], [100, 4.5], [120, 4.12], [130, 4.14], [142, 3.73], [180, 3.17]] },
     people: { hp: [0.07, 0.26, 0.75, 1, 1.3], atk: [0.2, 0.51, 0.87, 1, 1.12], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.4], atk: [0.37, 0.65, 0.86, 1, 1.15] },
+    peopleHi: { hp: [0.25, 0.42, 0.72, 1, 1.4], atk: [0.47, 0.75, 0.9, 1, 1.19] },
     peopleDmg: true,
     tint: { hueTo: 210, sat: 1.3, light: 1.15 },
     resist: { ...BOSS_STATUS, fire: 0.2, ice: 1.6, wind: 1, bolt: 1.2, blast: 1.2, light: 1, dark: 0.8 },
@@ -68,10 +68,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.pri]: {
     name: 'ねむれぬ墓のがいこつ王', short: 'がいこつ王', lv: 58, hp: 9800, mp: 300, str: 390, def: 190, agi: 120, mag: 220, exp: 9000, gold: 3000,
     race: 'undead', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'skeleton_king', artScale: 1.4, drops: {},
-    // J3 の 見直し: 戦いが 長かった（Lv が 上がると 5〜6分）ので HP を 下げて 攻撃を 上げた（強さは そのまま。Lv80・100・180 の ずれも 直した）
-    lvAdj: { hp: 0.6, k: [[80, 1.3], [100, 1.43], [110, 1.4], [120, 1.49], [130, 1.45], [131, 1.58], [140, 1.62], [160, 1.5], [180, 1.52]] },
+    lvAdj: { hp: -1.6, spd: 2, k: [[80, 2], [100, 1.94], [120, 1.92], [130, 2.05], [142, 2], [180, 1.63]] },
     people: { hp: [0.24, 0.47, 0.76, 1, 1.19], atk: [0.49, 0.69, 0.88, 1, 1.09], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.4, 0.77, 0.87, 1, 1.18] },
+    peopleHi: { hp: [0.16, 0.6, 0.75, 1, 1.4], atk: [0.42, 0.65, 0.83, 1, 1.24] },
     tint: { hueTo: 280, sat: 1.4, light: 1.05 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 1, ice: 1, wind: 1.2, bolt: 1, blast: 1, light: 1.7, dark: 0.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm_darkslash' }, { w: 1, id: 'm_bone_breath' }, { w: 2, id: 'm_anku_curse_charge', cond: 'notRecent:m_anku_curse_charge' }],
@@ -82,11 +81,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.mon]: {
     name: '岩くい大ゴーレム', short: '大ゴーレム', lv: 58, hp: 9500, mp: 200, str: 420, def: 330, agi: 100, mag: 140, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'sand_golem', artScale: 1.3, drops: {},
-    // J3 の 見直し: 戦いが 長かった（Lv が 上がると 7〜8分）ので HP を 下げて 攻撃を 上げた（強さは そのまま）。
-    //   ダメージの 倍率（k）は かばう 人に 止められて あまり 効かないので、Lv131 から は 攻撃に 足す 数（atk）で 合わせる
-    lvAdj: { hp: 0.5, atk: 1.85, k: [[80, 1.55], [100, 1.8], [130, 1.85], [131, 2.25], [140, 2.2], [150, 2.6], [160, 2.3], [180, 2.25]] },
+    lvAdj: { hp: -1, spd: 1.7, k: [[80, 1.69], [100, 1.78], [120, 1.76], [130, 1.79], [142, 1.63], [180, 1.36]] },
     people: { hp: [0.13, 0.27, 0.64, 1, 1.12], atk: [0.36, 0.52, 0.8, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.45, 0.6, 0.68, 1, 1.25] },
+    peopleHi: { hp: [0.16, 0.42, 0.55, 1, 1.5], atk: [0.42, 0.63, 0.85, 1, 1.29] },
     tint: { hueTo: 30, sat: 0.35, light: 0.9 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 0.8, wind: 1.4, bolt: 1, blast: 0.8, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'm6_sgl_fist' }, { w: 2, id: 'm_golem_windup', cond: 'notRecent:m_golem_windup' }, { w: 1, id: 'm_golem_harden', cond: 'notRecent:m_golem_harden' }],
@@ -97,8 +94,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.per]: {
     name: '操り人形ピエロット', short: 'ピエロット', lv: 58, hp: 9210, mp: 300, str: 320, def: 120, agi: 140, mag: 160, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'bash', art: 'lonely_doll', artScale: 1.5, drops: {},
+    lvAdj: { hp: 0.2, spd: 1.1, k: [[80, 1.44], [100, 1.31], [120, 1.2], [130, 1.22], [142, 1.11], [180, 1]] },
     people: { hp: [0.08, 0.32, 0.65, 1, 1.12], atk: [0.29, 0.57, 0.81, 1, 1.06], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.12, 0.38, 0.71, 1, 1.22], atk: [0.36, 0.62, 0.85, 1, 1.11] },
+    peopleHi: { hp: [0.12, 0.38, 0.71, 1, 1.22], atk: [0.32, 0.62, 0.83, 1, 1.32] },
     tint: { hueTo: 350, sat: 1.5, light: 1.05 },
     resist: { ...BOSS_STATUS, sleep: 0.7, confuse: 0.7, blind: 0.8, fire: 1.4, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'm_doll_spin' }, { w: 1, id: 'm_doll_stare', cond: 'notRecent:m_doll_stare' }, { w: 2, id: 'm_doll_mend', cond: 'hpBelow:0.4,notRecent:m_doll_mend' }],
@@ -109,10 +107,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.biz]: {
     name: '暴走仕分けからくり', short: '仕分けからくり', lv: 58, hp: 8460, mp: 200, str: 320, def: 200, agi: 130, mag: 120, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'killer_karakuri', artScale: 1.5, drops: {},
-    // J3 の 見直し: Lv70〜80（超級職に なった ころ）が やさしすぎた（Lv80 87%）ので 合わせ直した（Lv120・140 の ずれも）
-    lvAdj: { k: [[70, 1.33], [75, 1.1], [80, 0.96], [90, 1.03], [100, 0.98], [110, 0.98], [120, 1.02], [130, 1], [140, 0.95], [160, 1], [180, 1]] },
+    lvAdj: { hp: 0.55, spd: 1.1, k: [[80, 1.5], [100, 1.51], [120, 1.3], [130, 1.33], [142, 1.22], [180, 1.02]] },
     people: { hp: [0.17, 0.39, 0.67, 1, 1.15], atk: [0.41, 0.63, 0.82, 1, 1.07], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.3, 0.51, 0.8, 1, 1.05], atk: [0.54, 0.72, 0.89, 1, 1.02] },
+    peopleHi: { hp: [0.3, 0.51, 0.8, 1, 1.05], atk: [0.52, 0.8, 0.95, 1, 1.14] },
     tint: { hueTo: 45, sat: 1.4, light: 1.15 },
     resist: { ...BOSS_STATUS, poison: 0, sleep: 0.8, debuff: 1.3, fire: 1, ice: 1, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }, { w: 2, id: 'm6_gd_press_charge', cond: 'notRecent:m6_gd_press_charge' }],
@@ -125,9 +122,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.pol]: {
     name: '夜歩きの大泥棒', short: '大泥棒', lv: 58, hp: 7800, mp: 200, str: 330, def: 170, agi: 140, mag: 150, exp: 9000, gold: 3000,
     race: 'human', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'slash', art: 'black_agent', artScale: 1.35, drops: {},
-    // J3 の 見直し: Lv180 が やさしすぎた（83%）
-    lvAdj: { k: [[80, 1.26], [130, 1.3], [131, 2.1], [160, 1.9], [170, 1.78], [180, 1.8]] },
+    lvAdj: { hp: -0.3, spd: 1.1, k: [[80, 1.8], [100, 1.61], [120, 1.42], [130, 1.38], [142, 1.19], [180, 0.83]] },
     people: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.34, 0.66, 0.83, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.11, 0.43, 0.69, 1, 1.13], atk: [0.57, 0.75, 0.9, 1, 1.32] },
     tint: { hueTo: 275, sat: 1.3, light: 0.95 },
     resist: { ...BOSS_STATUS, paralyze: 0.35, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.2, dark: 0.6 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_pol_kick' }, { w: 1, id: 'mjq_pol_sack' }, { w: 3, id: 'mjq_pol_call', cond: ['callHelp', 'notRecent:mjq_pol_call'] }],
@@ -149,8 +146,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.kid]: {
     name: 'いたずら大ザル', short: '大ザル', lv: 58, hp: 8800, mp: 200, str: 300, def: 160, agi: 150, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 1, speed: 1.15, hit: 'slash', art: 'c13c_monkey', artScale: 1.3, drops: {},
-    lvAdj: { k: [[96, 3.7], [100, 3.5], [130, 3.7], [131, 6.3], [160, 5.4], [180, 5.9]] },
+    lvAdj: { hp: -1, spd: 2, k: [[100, 2.12], [120, 1.98], [130, 1.94], [142, 1.69], [180, 1.47]] },
     people: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.73, 0.93, 1, 1.1], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.2, 0.53, 0.85, 1, 1.22], atk: [0.45, 0.72, 0.86, 1, 1.17] },
     tint: { hueTo: 30, sat: 1.2, light: 1 },
     resist: { ...BOSS_STATUS, sleep: 0.35, confuse: 0.2, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
     mirage: {
@@ -166,8 +164,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.cook]: {
     name: 'くいしんぼうの大モグラ', short: '大モグラ', lv: 58, hp: 10200, mp: 200, str: 340, def: 210, agi: 110, mag: 140, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1, hit: 'bash', art: 'c9b_mole_pot', artScale: 1.4, drops: {},
-    lvAdj: { k: [[100, 1.65], [120, 1.55], [140, 1.65], [180, 1.65]] },
+    lvAdj: { hp: 0.3, spd: 1.3, k: [[100, 1.85], [120, 1.7], [130, 1.67], [142, 1.45], [180, 1.14]] },
     people: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.53, 0.79, 0.9, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.28, 0.61, 0.79, 1, 1.13], atk: [0.45, 0.71, 0.88, 1, 1.19] },
     tint: { hueTo: 20, sat: 1.3, light: 1.05 },
     resist: { ...BOSS_STATUS, fire: 1.6, ice: 0.8, wind: 1, bolt: 1, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_cook_lid' }, { w: 1, id: 'mjq_cook_dig' }, { w: 2, id: 'mjq_cook_eat', cond: 'notRecent:mjq_cook_eat' }],
@@ -178,9 +177,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.ball]: {
     name: '魔物チームの大ガエル', short: '大ガエル', lv: 58, hp: 9600, mp: 200, str: 350, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12c_frog', artScale: 1.4, drops: {},
-    // J3 の 見直し: Lv150〜160 が むずかしすぎた（160 57%）
-    lvAdj: { k: [[133, 1.1], [140, 1.03], [145, 1.05], [150, 0.97], [160, 0.9], [170, 0.97], [180, 0.93]] },
+    lvAdj: { hp: 0.4, spd: 1.4, k: [[142, 1.15], [180, 0.96]] },
     people: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.58, 0.91, 0.94, 1, 1.02], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.34, 0.82, 0.89, 1, 1.05], atk: [0.62, 0.85, 0.97, 1, 1.22] },
     tint: { hueTo: 210, sat: 1.3, light: 1 },
     resist: { ...BOSS_STATUS, fire: 1, ice: 1.2, wind: 1, bolt: 1.2, blast: 1, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_ball_bat' }, { w: 1, id: 'mjq_ball_liner' }, { w: 2, id: 'mjq_ball_windup', cond: 'notRecent:mjq_ball_windup' }],
@@ -192,8 +191,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.rail]: {
     name: 'トロッコ線の大ネズミ', short: '大ネズミ', lv: 58, hp: 9000, mp: 200, str: 340, def: 300, agi: 130, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c13a_rat', artScale: 1.5, drops: {},
-    lvAdj: { hp: 0.9, k: [[136, 1.42], [140, 1.45], [150, 1.3], [180, 1.25]] },
+    lvAdj: { hp: 0, spd: 1.4, k: [[142, 1.22], [180, 1.02]] },
     people: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.35, 0.88, 0.94, 1, 1.01], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.12, 0.76, 0.89, 1, 1.02], atk: [0.65, 0.75, 0.92, 1, 1.12] },
     tint: { hueTo: 40, sat: 0.4, light: 0.85 },
     resist: { ...BOSS_STATUS, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 0.8, light: 1, dark: 1 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_rail_bite' }, { w: 1, id: 'mjq_rail_tail' }, { w: 2, id: 'mjq_rail_dig', cond: 'notRecent:mjq_rail_dig' }],
@@ -204,9 +204,10 @@ export const MONSTERS_JQ = {
   [JQ_MON.idol]: {
     name: '光をぬすむかげの歌い手', short: '影の歌い手', lv: 58, hp: 9000, mp: 300, str: 300, def: 170, agi: 130, mag: 230, exp: 9000, gold: 3000,
     race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'foam_siren', artScale: 1.4, drops: {},
-    lvAdj: { hp: 0.9, k: 1.25 },
     peopleDmg: true,
+    lvAdj: { hp: -1.3, atk: 0.3, spd: 2.2, k: [[142, 5.54], [180, 5.32]] },
     people: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.33, 0.68, 0.86, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.11, 0.46, 0.74, 1, 1.13], atk: [0.49, 0.69, 0.9, 1, 1.1] },
     tint: { hueTo: 260, sat: 0.7, light: 0.6 },
     resist: { ...BOSS_STATUS, confuse: 0.3, fire: 1, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1.6, dark: 0.2 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_idol_note' }, { w: 1, id: 'mjq_idol_chorus' }, { w: 2, id: 'mjq_idol_stance', cond: 'notRecent:mjq_idol_stance' }],
@@ -220,9 +221,9 @@ export const MONSTERS_JQ = {
   [JQ_MON.jester]: {
     name: 'いたずらジョーカー', short: 'ジョーカー', lv: 58, hp: 6000, mp: 200, str: 260, def: 160, agi: 140, mag: 150, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.1, hit: 'slash', art: 'card_soldier', artScale: 1.5, drops: {},
-    lvAdj: { k: JOKER_K },
+    lvAdj: JOKER_ADJ,
     people: { hp: [0.05, 0.45, 0.67, 1, 1.35], atk: [0.4, 0.66, 0.8, 1, 1.15], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.08, 0.45, 0.95, 1, 1.1], atk: [0.45, 0.66, 0.95, 1, 1.05] },
+    peopleHi: { hp: [0.08, 0.45, 0.95, 1, 1.1], atk: [0.36, 0.62, 0.86, 1, 1.16] },
     tint: { hueTo: 290, sat: 1.4, light: 1.05 },
     resist: { ...BOSS_STATUS, confuse: 0.3, sleep: 0.3, fire: 1.2, ice: 1, wind: 1, bolt: 1, blast: 1, light: 1, dark: 0.8 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_jest_card' }, { w: 1, id: 'mjq_jest_juggle' }, { w: 4, id: 'mjq_jest_shuffle_charge', cond: ['deadFriend:jq_m_card', 'notRecent:mjq_jest_shuffle_charge'] }],
@@ -232,7 +233,7 @@ export const MONSTERS_JQ = {
   jq_m_card: {
     name: 'トランプの兵', short: 'トランプ兵', lv: 58, hp: 1100, mp: 0, str: 185, def: 130, agi: 115, mag: 60, exp: 300, gold: 100,
     race: 'material', size: 'm', turns: 1, speed: 1, hit: 'slash', art: 'card_soldier', drops: {},
-    lvAdj: { k: JOKER_K },
+    lvAdj: JOKER_ADJ,
     helperPeople: { hp: [0.05, 0.55, 0.72, 1, 1.3], atk: [0.3, 0.66, 0.8, 1, 1.12] },
     tint: { hueTo: 350, sat: 1.2, light: 1 },
     resist: { sleep: 0.8, confuse: 0.8, paralyze: 0.8, fire: 1.2 },
@@ -244,11 +245,11 @@ export const MONSTERS_JQ = {
   [JQ_MON.gamer]: {
     name: 'ピコピコ大魔王', short: '大魔王', lv: 58, hp: 8800, mp: 200, str: 345, def: 190, agi: 130, mag: 150, exp: 9000, gold: 3000,
     race: 'material', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'buriki_koopa', artScale: 1.3, drops: {},
+    lvAdj: { hp: -0.8, spd: 1.5, k: [[80, 1.83], [100, 1.85], [120, 1.6], [130, 1.69], [142, 1.63], [180, 1.39]] },
     people: { hp: [0.08, 0.38, 0.75, 1, 1.45], atk: [0.32, 0.58, 0.87, 1, 1.25], spd: [1, 1, 1, 1, 1] },
-    peopleHi: { hp: [0.15, 0.7, 0.85, 1, 1.12], atk: [0.45, 0.86, 0.93, 1, 1.06] },
+    peopleHi: { hp: [0.15, 0.7, 0.85, 1, 1.12], atk: [0.48, 0.65, 0.85, 1, 1.24] },
     tint: { hueTo: 120, sat: 1.3, light: 1.05 },
     resist: { ...BOSS_STATUS, poison: 0, fire: 0.8, ice: 1, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 1 },
-    lvAdj: { hp: 0.85, k: [[80, 1.3], [100, 1.35], [120, 1.45], [140, 1.68], [160, 1.75], [180, 1.45]] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_game_stomp' }, { w: 1, id: 'mjq_game_fire' }, { w: 2, id: 'mjq_game_pause', cond: 'notRecent:mjq_game_pause' }],
     desc: 'からくりゲームの中から出てきた、ゲームの大魔王。ポーズボタンをおすと、みんなの動きが止まる。からくりの体は、雷に弱い。',
   },
@@ -257,10 +258,11 @@ export const MONSTERS_JQ = {
   [JQ_MON.okan]: {
     name: 'すみはきの大イカ', short: '大イカ', lv: 58, hp: 9400, mp: 200, str: 340, def: 190, agi: 120, mag: 120, exp: 9000, gold: 3000,
     race: 'beast', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'c12b_squid', artScale: 1.5, drops: {},
+    lvAdj: { hp: -0.2, spd: 1.1, k: [[142, 1.39], [180, 1.09]] },
     people: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.33, 0.72, 0.89, 1, 1.08], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.11, 0.55, 0.82, 1, 1.15], atk: [0.4, 0.72, 0.94, 1, 1.22] },
     tint: { hueTo: 270, sat: 0.6, light: 0.7 },
     resist: { ...BOSS_STATUS, blind: 0.1, fire: 1, ice: 0.8, wind: 1, bolt: 1.4, blast: 1, light: 1, dark: 0.8 },
-    lvAdj: { hp: 0.7, k: [[130, 1.1], [131, 1.3], [136, 1.38], [140, 1.32], [150, 1.2], [180, 1.2]] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_okan_leg' }, { w: 1, id: 'mjq_okan_wrap' }, { w: 2, id: 'mjq_okan_ink', cond: 'notRecent:mjq_okan_ink' }],
     desc: '港じゅうをすみだらけにした、大イカ。すみをためこむと、大しぶきで、みんなの守りを下げてくる。雷に弱い。',
   },
@@ -270,10 +272,11 @@ export const MONSTERS_JQ = {
     name: '嵐雲の大入道', short: '大入道', lv: 58, hp: 8800, mp: 400, str: 290, def: 180, agi: 130, mag: 240, exp: 9000, gold: 3000,
     race: 'spirit', size: 'xl', boss: true, turns: 2, speed: 1.05, hit: 'bash', art: 'thunder_puff', artScale: 1.6, drops: {},
     peopleDmg: true,
+    lvAdj: { hp: -0.7, atk: 0.3, spd: 1.6, k: [[142, 3.2], [180, 2.84]] },
     people: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.24, 0.7, 0.91, 1, 1.06], spd: [1, 1, 1, 1, 1] },
+    peopleHi: { hp: [0.065, 0.48, 0.85, 1, 1.12], atk: [0.38, 0.72, 0.9, 1, 1.1] },
     tint: { hueTo: 220, sat: 0.4, light: 0.75 },
     resist: { ...BOSS_STATUS, fire: 1, ice: 0.6, wind: 1.5, bolt: 0.5, blast: 1, light: 1.1, dark: 1 },
-    lvAdj: { hp: 0.7, k: [[141, 0.86], [150, 0.8], [180, 0.8]] },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'mjq_kishou_bolt' }, { w: 1, id: 'mjq_kishou_rain' }, { w: 2, id: 'mjq_kishou_gust', cond: 'notRecent:mjq_kishou_gust' }],
     desc: '都の空に居座って、天気をめちゃくちゃにした、嵐雲の大入道。大つむじ風で、強くした力を吹き飛ばす。風で、雲を散らせる。',
   },
@@ -291,25 +294,28 @@ export function addJqHidden(table) {
 // ・ボスの 表の 数は Lv58（第1部 クリアの ころ）の 強さ。戦いの 時、いっしょに 戦う 人（家族・家族の 仲間・酒場の 仲間。魔物の 仲間と ゲストは 数えない）の
 //   平均Lv（最低 58。その クエストの 町の ころの めやす Lv）まで 上げる（world/battles.js の startFixedBattle … 戦いの partyLv）
 // ・JQ_LV_K … [Lv, HP, 守り, 攻撃に 足す 数, 素早さ, ダメージ] の 倍率。あいだの Lv は まっすぐ つなぐ
-//   （その Lv の ころの 人〈tools/sim-job-quests.mjs の 物さし〉の 強さから: 守りと 素早さは 人の 攻撃と 素早さの のび、
-//    攻撃に 足す 数は 人の 守りの のびの 半分〈物理の ダメージの もとが Lv58 と 同じ くらいに なる〉、ダメージは 人の HP の のびの 2倍〈Lv80 から は 超級職。回復も 守りも ずっと 強い〉。
-//    呪文の 強さは 魔力で 頭打ちに なるので、ダメージは 戦いの ダメージの 倍率〈battle.js の dmgK〉で 上げる）
-// ・魔物ごとの lvAdj … { hp, dmg, k, atk }（HP と ダメージの 倍率の 何乗に するか・攻撃に 足す 数の 倍率〈1人を ねらう 物理だけの ボスは かばう 人に 止められるので 多め〉・ダメージに さらに かける 数〈数 … Lv80 までに だんだん・
-//   [[Lv, 数], …] … Lv ごと〉。なければ 表の まま）。
-//   しかけで 強さの のび方が ちがうので
-//   tools/sim-job-quests.mjs（LVS=58,80,100,120,150,180）で どの Lv も 4人・完全オートで 6〜8わり くらいに 合わせた
+//   第135回: 前の 表は、作れない 装備（店の 品の ＋8）を 着た 人で 合わせて いて、Lv131 から 上は ふつうの 装備では 勝てなかった。
+//     本当に 店で 買える 品と、物語で 手に 入る ★の 品（tools/gear-kits.mjs）・スピカの 応援つきで 合わせ直した。
+//     攻撃に 足す 数を 多く・ダメージの 倍率を 少なく した（守りの 小さな 差で 勝ち負けが 大きく かわらない ように）。段差（130 → 131）は ない
+// ・魔物ごとの lvAdj … { hp, dmg, spd, k, atk }（HP と ダメージの 倍率の 何乗に するか〈マイナス … Lv が 上がると へらす。戦いが 長く なりすぎない ように〉・
+//   行動の 速さの 倍率・攻撃に 足す 数の 倍率〈呪文の 多い ボスは 少なく〉・ダメージに さらに かける 数〈数 … Lv80 までに だんだん・[[Lv, 数], …] … Lv ごと〉。なければ 表の まま）。
+//   めやす（tools/sim-job-quests.mjs LVS=58,80,…,180。4人・完全オート）: ★の 装備で 7〜9わり・1戦 2〜3分。1発で たおれない ように、強くする 時は k より spd
 export const JQ_BASE_LV = 58;
+// ここまでは 魔物ごとの 倍率（lvAdj の k・spd）を かけない
+const JQ_SLOW_LV = 66;
 export const JQ_LV_K = [
   [58, 1, 1, 0, 1, 1],
-  [80, 1.5, 1.29, 39, 1.46, 3.56],
-  [100, 1.8, 1.47, 50, 1.75, 4.66],
-  [120, 2, 1.64, 60, 2.04, 5.2],
-  [130, 2.2, 1.73, 66, 2.18, 5.8],
-  // Lv131 から: 物さしの 人は 店の ランク 17 ＋ 第4部 第1章 までの 品（守りが ぐっと 上がる）
-  [131, 3, 2.61, 302, 2.2, 6],
-  [150, 3.3, 2.78, 312, 2.48, 8.06],
-  [180, 3.8, 3.05, 328, 2.91, 10.32],
+  // Lv66 まで は ゆっくり（基本職・上級職の 人も 多い。超級職で そろう Lv70 くらいから ぐっと 強く する）
+  [66, 1.02, 1.06, 25, 1.1, 1.05],
+  [80, 1.25, 1.35, 350, 1.46, 1.2],
+  [100, 1.45, 1.7, 500, 1.75, 1.4],
+  [120, 1.6, 1.85, 620, 2.04, 1.6],
+  [131, 1.7, 2, 680, 2.2, 1.7],
+  [150, 1.85, 2.1, 740, 2.48, 2],
+  [180, 2.1, 2.25, 820, 2.91, 2.6],
 ];
+// もらえる 経験値・お金の もと（強くした ぶん。強さの 表とは べつ）
+const JQ_REWARD_K = [[58, 1], [80, 1.14], [100, 1.21], [120, 1.32], [131, 1.5], [140, 1.64], [150, 1.67], [180, 1.75]];
 export function jqLvK(L) {
   const t = JQ_LV_K;
   const x = Math.max(t[0][0], Math.min(t[t.length - 1][0], Number(L) || t[0][0]));
@@ -323,14 +329,14 @@ export function jqLvK(L) {
 // lvAdj.k … 数（Lv80 までに だんだん）か [[Lv, 数], …]（あいだは まっすぐ つなぐ。いちばん 低い Lv までは 58 の 1 から だんだん）
 export function jqAdjK(k, L) {
   if (Array.isArray(k) && k.length) {
-    const pts = [[JQ_BASE_LV, 1], ...k];
+    const pts = [[JQ_BASE_LV, 1], ...(k[0][0] > JQ_SLOW_LV ? [[JQ_SLOW_LV, 1]] : []), ...k];
     const x = Math.max(JQ_BASE_LV, Math.min(pts[pts.length - 1][0], L));
     let i = 1;
     while (i < pts.length - 1 && x > pts[i][0]) i++;
     const [a, b] = [pts[i - 1], pts[i]];
     return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0])));
   }
-  return 1 + ((k ?? 1) - 1) * Math.max(0, Math.min(1, (L - JQ_BASE_LV) / 22));
+  return 1 + ((k ?? 1) - 1) * Math.max(0, Math.min(1, (L - JQ_SLOW_LV) / 14));
 }
 // 戦いの 中の 魔物（battle.js の enemyFromSpecies の 形）を Lv L に（もとの Lv が 58 で ない 時は その Lv からの 割合）
 //   adj … 魔物の 表の lvAdj（なければ MONSTERS_JQ から 引く）
@@ -345,9 +351,10 @@ export function jqLvScale(m, L, adj = MONSTERS_JQ[m.species]?.lvAdj) {
   m.dfn = Math.round(m.dfn * b.def / a.def);
   m.atk = Math.round(m.atk + (b.atkAdd - a.atkAdd) * (adj?.atk ?? 1));
   m.agi = Math.round(m.agi * b.agi / a.agi);
+  if (adj?.spd) m.speed = (m.speed || 1) * jqAdjK(adj.spd, L) / jqAdjK(adj.spd, from);
   m.dmgK = (m.dmgK > 0 ? m.dmgK : 1) * dk;
   m.lv = Math.round(L);
-  m.rewardK = Math.sqrt(b.def / a.def);
+  m.rewardK = jqAdjK(JQ_REWARD_K.slice(1), L) / jqAdjK(JQ_REWARD_K.slice(1), from);
   return m;
 }
 // 戦いの 中で 魔物を 合わせる（world/battles.js の startFixedBattle・tools/sim-job-quests.mjs）。L … 平均Lv・n … 人数（1〜5。scaleByPeople と 同じ 数え方）
@@ -387,4 +394,25 @@ export function jqPartyLv(chars, min = JQ_BASE_LV) {
   const lv = (chars || []).filter((c) => c && !c.species && c.level > 0).map((c) => c.level);
   if (!lv.length) return min;
   return Math.max(min, Math.round(lv.reduce((s, x) => s + x, 0) / lv.length));
+}
+
+// ───────────── 道を ふさぐ 魔物（jq_<系統>_road。第135回）─────────────
+// もとの 魔物は Lv4〜142 と ばらばら なので、強さは 魔物の 表に よらず、パーティーの 平均Lv L と 人数 n だけで きめる（技と 弱点は もとの まま）。
+//   めやす（tools/sim-job-quests.mjs の ROAD=1）: 店の 装備の 4人・完全オートで 30〜60びょう・ほとんど 負けない・少しは HP が へる
+//   もらえる 経験値・お金は 前と 同じ（rewardK は 先に かけた scaleEnemy の まま。Lv を 上げても ふえない）
+//   hp … 1体の HP・dmg … ダメージの 倍率（[Lv, HP, 倍率]。あいだは まっすぐ つなぐ）
+export const JQ_ROAD = { k: [[58, 900, 0.5], [80, 2000, 1], [100, 2800, 1.2], [130, 3900, 1.4], [150, 4300, 1.6], [180, 4800, 1.9]], atk: 250, def: 110, agi: 110, people: { hp: [0.18, 0.45, 0.76, 1, 1.2], atk: [0.25, 0.5, 0.85, 1, 1.05] } };
+//   hpK … その 戦いだけの HP の 倍率（enc.roadHp。仲間を 呼ぶ・弱点を つかれやすい 魔物を 30〜60びょうに そろえる）
+export function jqRoadMod(L, n, hpK = 1) {
+  const at = (j) => { const k = JQ_ROAD.k, x = Math.max(k[0][0], Math.min(k[k.length - 1][0], L)); const t = Math.max(1, k.findIndex(([l]) => l >= x)); const [a, b] = [k[t - 1], k[t]]; return a[j] + (b[j] - a[j]) * ((x - a[0]) / (b[0] - a[0])); };
+  const c = jqLvK(L), R = JQ_ROAD, hp = at(1), dmg = at(2), i = Math.max(1, Math.min(5, n)) - 1;
+  return (m) => {
+    m.maxHp = m.hp = Math.max(1, Math.round(hp * hpK * R.people.hp[i]));
+    m.atk = Math.round(R.atk + c.atkAdd);
+    m.dfn = Math.round(R.def * c.def);
+    m.agi = Math.round(R.agi * c.agi);
+    m.dmgK = dmg * R.people.atk[i];
+    m.lv = Math.round(L);
+    return m;
+  };
 }

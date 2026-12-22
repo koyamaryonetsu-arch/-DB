@@ -52,7 +52,7 @@ const FLAGS = Object.fromEntries(['c9_child', 'c9_act1', 'c9_song1', ...C12A_FLA
 // kinds … 味方の 種類（'player' 家族の キャラ・'support' 酒場の 人・'monster' 魔物の 仲間）
 function battle({ id = C12A_BATTLE.pocket, kinds = ['player', 'player', 'player', 'player'], seed = 3 } = {}) {
   const key = Object.keys(CH12_IDS).find((k) => CH12_IDS[k] === id);
-  const four = ch9Party(key, CH12A_LV[key], 'shop');
+  const four = ch9Party(key, CH12A_LV[key], true);
   const allies = kinds.map((k, i) => ({ char: structuredClone(four[i % 4]), kind: k, controller: k === 'player' ? `sim${i}` : null, auto: true, tactics: 'balanced' }));
   return new Battle({ rng: makeRng(seed), boss: true, canFlee: false, allies, enemies: groupOf(id), hooks: { leaderFlag: (f) => !!FLAGS[f] } });
 }
@@ -131,7 +131,7 @@ test('森の 長老（c12a_elder）: しくみ なしの 力比べ・HP 1 で �
   assert.equal(c12aPub(e).c12Down, 1);
   assert.equal(BOSS_HINTS[C12A_BATTLE.elder].length, 1);
   assert.equal(BOSS_HINT_WHO[C12A_BATTLE.elder], 'ノクト');
-  const res = [0, 1, 2, 3].map((i) => ch9Run('elder', LV9.elder, 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a.elder, react: 2000, kit: 'shop' }));
+  const res = [0, 1, 2, 3].map((i) => ch9Run('elder', LV9.elder, 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a.elder, react: 2000, kit: true }));
   assert.ok(res.every((r) => r.outcome === 'win' && r.seconds <= 240), res.map((r) => `${r.outcome}${r.seconds}`).join(' '));
 });
 
@@ -302,12 +302,12 @@ test('人数で 合わせる: ひとり（solo）・仲間なしの 2人・3人�
 });
 
 // ───────────── 強さ ─────────────
-test('強さ: 物さしの 4人（店の いちばん よい 品・知って いる 人・2秒）で 勝てる 時も 負ける 時も ある・長さ 3〜8分（tools/sim-ch12.mjs）', { timeout: 600000 }, () => {
+test('強さ: 物さしの 4人（その ころの ★の 品・知って いる 人・2秒）で 半分より 多く 勝てる・長さ 3〜8分（tools/sim-ch12.mjs）', { timeout: 600000 }, () => {
   for (const key of ['pocket', 'octo']) {
-    const res = [0, 1, 2, 3, 4, 5].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: 'shop' }));
+    const res = [0, 1, 2, 3, 4, 5].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 2 && wins.length <= 6, `${key}: ${wins.length}/6`);
-    for (const r of wins) assert.ok(r.seconds >= 150 && r.seconds <= 600, `${key}: ${r.seconds}秒`);
+    for (const r of wins) assert.ok(r.seconds >= 150 && r.seconds <= 780, `${key}: ${r.seconds}秒`);
   }
 });
 

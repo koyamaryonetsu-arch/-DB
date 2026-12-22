@@ -11,9 +11,9 @@ import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js';
 import { expGain, battleCatchLv } from '../data/exp-slow.js';
 import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal, hasKeyItem } from '../stats.js';
 // より道 2.0: 先回りの 品（data/quests-v2.js の QV_PREP。ボスの 戦いの がわが prepReady・prepUse で 見る）
-import { applyPrep, scaleByPeople, peopleCount } from '../data/quests-v2.js';
+import { applyPrep, scaleByPeople, tierRepeatExp, peopleCount } from '../data/quests-v2.js';
 // 職業クエスト 2.0（J2）: クエストだけの ボスを いっしょに 戦う 人の 平均Lv に 合わせる（data/jq-monsters.js）
-import { jqBattleMod, jqPartyLv } from '../data/jq-monsters.js';
+import { jqBattleMod, jqRoadMod, jqPartyLv } from '../data/jq-monsters.js';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
 import { jobLevelCap } from '../data/job-trials.js';
 import { befriendShare } from './recruit-share.js';
@@ -374,18 +374,21 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
   // 職業クエスト 2.0（J2）: enc.partyLv … いっしょに 戦う 人（家族・家族の 仲間・酒場の 仲間。魔物の 仲間と ゲストは 数えない）の 平均Lv
   //   （最低 enc.partyLv）まで ボスを 強く する（data/jq-monsters.js の jqLvScale）。人数で 合わせるのは その あと（setup）
   let lvMod = null;
-  if (enc.partyLv) {
+  const minLv = enc.partyLv || enc.roadLv;
+  if (minLv) {
     const sups = enc.solo ? [] : party.supports;
-    const L = jqPartyLv([...sessions.map((m) => m.char), ...sups.map((x) => x.char)], enc.partyLv);
+    const L = jqPartyLv([...sessions.map((m) => m.char), ...sups.map((x) => x.char)], minLv);
     // 人数（scaleByPeople と 同じ 数え方。呼ばれて 出てくる 手下を 合わせる）
     const n = peopleCount([...sessions.map(() => ({ kind: 'player' })), ...sups.map((x) => ({ kind: x.kind === 'monster' ? 'monster' : 'support' })), ...(enc.solo ? [] : party.guests.map(() => ({ kind: 'guest' })))].slice(0, 6));
     lvMod = jqBattleMod(L, n);
+    // 道を ふさぐ 魔物（enc.roadLv）: 前の 合わせ方（もらえる 経験値の もと）→ 強さは 平均Lv から
+    if (enc.roadLv) { const mod = jqRoadMod(L, n, enc.roadHp); lvMod = (m) => mod(scaleEnemy(m, enc.enemyLv, enc.enemyPow)); }
   }
   return new Promise((resolve) => {
     for (const m of sessions) m.busy = null; // だいほんの あいだは busy='script' だが たたかいに きりかえる
     const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
       // より道 2.0: 手配の 魔物は 戦いの 人数で 強さを 合わせる（魔物の 表の people。data/quests-v2.js）
-      setup: (b) => { scaleByPeople(b); extra.setup?.(b); } });
+      setup: (b) => { scaleByPeople(b); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
     // より道 2.0: リーダーが 持って いる 先回りの 品（その ボスが 1回 弱まる。b.prep）
     applyPrep(ctx.battle, encId, (id) => hasKeyItem(world.sessions.get(party.leader)?.char || initiator.char, id));
     ctx.resolve = resolve;

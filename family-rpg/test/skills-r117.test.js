@@ -243,7 +243,7 @@ test('S班: 系れつ（お気に入りの 上位の 技）は 型の しるし�
 // 段の 順: 物さしの 人（その 職業・Lv126・職業Lv10）が かかし 1体に 1回 使った ダメージ（場面 なし・8回の 平均）
 //   返す 技は 返す 倍（ret・mult）。tools/sim-r114.mjs order と 同じ（ここは 店の 装備で なく jobChar の 装備）
 test('S班: 段の 順（超級職の マスター技 ＜ 伝説 ＜ 幻・きずな）が 逆に ならない', () => {
-  const val = (id) => orderValue(id, true, 12);
+  const val = (id) => orderValue(id, true, 200); // 第135回: 12回だと 会心・はずれの かたよりで 逆に 見える ことが あった（ギア3・解放の戦士。600回だと 599 と 768）
   const pairs = tierPairs();
   assert.ok(pairs.length >= 100, `組 ${pairs.length}`);
   const bad = [];

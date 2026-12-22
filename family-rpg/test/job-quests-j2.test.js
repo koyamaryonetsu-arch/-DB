@@ -269,13 +269,21 @@ test('ボスの 強さ: いっしょに 戦う 人の 平均Lv（最低 その �
   // 表は Lv が 上がるほど 強い（HP・守り・ダメージ）
   for (let i = 1; i < JQ_LV_K.length; i++) for (const k of [1, 2, 4, 5]) assert.ok(JQ_LV_K[i][k] >= JQ_LV_K[i - 1][k]);
   assert.equal(jqLvK(58).hp, 1);
+  // 第135回: Lv130 → 131 の 段差は ない（となりの Lv との 差は 1わり まで。超級職で そろう Lv66〜80 だけ 少し 急）
+  for (const line of [...J1, ...J2]) for (let L = 70; L < 180; L++) {
+    const [a, b] = [L, L + 1].map((l) => jqLvScale(enemyFromSpecies(JQ_MON[line]), l));
+    const hit = (m) => m.atk * m.dmgK * m.speed;
+    assert.ok(Math.abs(hit(b) / hit(a) - 1) < (L < 80 ? 0.25 : 0.1) && Math.abs(b.maxHp / a.maxHp - 1) < 0.05 && Math.abs(b.dfn / a.dfn - 1) < 0.05, `${line} Lv${L}`);
+  }
   for (const line of [...J1, ...J2]) {
     const sp = JQ_MON[line];
     const at = (L) => jqLvScale(enemyFromSpecies(sp), L);
     const a = at(58), b = at(120), z = at(180);
     assert.equal(a.maxHp, MONSTERS[sp].hp, `${line}: Lv58 は 表の まま`);
-    assert.ok(b.maxHp > a.maxHp && z.maxHp > b.maxHp, `${line}: HP`);
-    assert.ok(z.dfn > a.dfn && z.atk > a.atk && z.dmgK > b.dmgK && b.dmgK > 1, `${line}: 守り・攻撃・ダメージ`);
+    // 第135回: HP は 魔物ごとに ちがう（Lv が 上がると 戦いが 長く なりすぎる ボスは へらす）。攻撃の 強さ（攻撃 × ダメージの 倍率 × 速さ）と 守りは かならず ふえる
+    const hit = (m) => m.atk * (m.dmgK || 1) * (m.speed || 1);
+    assert.ok(hit(b) > hit(a) * 2 && hit(z) > hit(b), `${line}: 攻撃の 強さ ${[a, b, z].map((m) => Math.round(hit(m)))}`);
+    assert.ok(z.dfn > b.dfn && b.dfn > a.dfn && z.atk > b.atk && b.atk > a.atk, `${line}: 守り・攻撃`);
     assert.equal(z.lv, 180);
   }
   // 戦いの 中で: Lv170 の 2人と 戦うと ボスは Lv170（world/battles.js の startFixedBattle）
@@ -297,16 +305,16 @@ test('ボスの 強さ: いっしょに 戦う 人の 平均Lv（最低 その �
   bot.send({ t: 'interact', kind: 'npc', id: 'jq_war_bossmon' });
   await play(bot);
   bot.onMsg = orig;
-  assert.ok(seen && seen.lv === 170 && seen.maxHp > MONSTERS.jq_b_yeti.hp, `Lv170 の 人と 戦う ボス: Lv${seen?.lv}`);
+  assert.ok(seen && seen.lv === 170 && seen.atk > MONSTERS.jq_b_yeti.str * 1.8, `Lv170 の 人と 戦う ボス: Lv${seen?.lv} 攻撃 ${seen?.atk}`);
   assert.ok(c.flags[jqf(q, 'boss')]);
 });
 
-test('ボスの 強さ（sim）: 12体 どれも いろいろな Lv の 4人・完全オートで 5〜9わり（めやす 6〜8わり）', () => {
+test('ボスの 強さ（sim）: 12体 どれも いろいろな Lv の 4人・完全オートで 勝てるが 楽勝では ない（めやす ★の 装備で 7〜9わり。第135回に 作れない 装備の 物さしを 直した）', () => {
   const lvs = { war: [58, 150], mag: [100, 180], pri: [80, 120], mon: [58, 180], per: [100, 150], biz: [80, 180], pol: [58, 120], kid: [100, 180], cook: [100, 150], ball: [133, 180], rail: [136, 165], idol: [138, 180] };
   for (const [line, list] of Object.entries(lvs)) {
     for (const lv of list) {
-      const r = jqBatch(line, 'p4', 12, lv);
-      assert.ok(r.win >= 0.4 && r.win <= 0.95, `${line} Lv${lv}: 4人の 勝率 ${r.win}`);
+      const r = jqBatch(line, 'p4', 16, lv, 'star');
+      assert.ok(r.win >= 0.5 && r.hp <= 0.88, `${line} Lv${lv}: 4人の 勝率 ${r.win}`);
     }
   }
 });

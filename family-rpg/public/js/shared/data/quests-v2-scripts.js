@@ -13,7 +13,7 @@ import { colorMon, VARIANT_KINDS } from './variants.js';
 import { QV_VEHICLES } from './qv-items.js';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
-  QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierLv, wantedEnc, wantedTierReward,
+  QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierSkipped, tierLv, TIER_SKIP_LV, wantedEnc, wantedTierReward,
 } from './quests-v2.js';
 
 // 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w) /
@@ -386,8 +386,14 @@ const a5Kid = ([k, , who, text]) => (x) => {
 // ───────────── B. 手配書の 板（ルミナの町・しおさいの港）─────────────
 // 強さの 段（H 係。docs/plan-job-quests-v2.md の 2）: 受ける 時に 段を えらぶ。まだ えらべない 段は 灰色（choice の 物 { label, right, off }）
 //   えらぶ 物ごとの せつめい（右か 下の まど）に その 段の ごほうび
-const tierLabelOf = (w, t, cleared) => ({
-  label: `${QV_TIERS[t]}${t < cleared ? '（クリア）' : ''}`, right: `おすすめLv${tierLv(w, t)}`, ...(tierOpen(cleared, t) ? {} : { off: true }),
+//   st … { cleared（クリアした 数）, skip（飛ばした 段の ビット）, lv（いっしょに 戦う 人の 平均Lv）}
+const tierState = (w, x) => {
+  const lvs = (x.partyChars?.() || []).filter((c) => c && !c.species && c.level > 0).map((c) => c.level);
+  return { cleared: tierClearedOf(x.quest(qvKey(w.id, 'c')), x.flag(qvFlag.done(w.id))), skip: x.quest(qvKey(w.id, 'x')) || 0, lv: lvs.length ? lvs.reduce((a, b) => a + b, 0) / lvs.length : 0 };
+};
+const beaten = (st, t) => t < st.cleared && !tierSkipped(st.skip, t);
+const tierLabelOf = (w, t, st) => ({
+  label: `${QV_TIERS[t]}${beaten(st, t) ? '（クリア）' : ''}`, right: `おすすめLv${tierLv(w, t)}`, ...(tierOpen(w, st.cleared, t, st.lv) ? {} : { off: true }),
 });
 export const tierRewardText = (w, t) => {
   if (!(t > 0)) return rewardText(w);
@@ -400,9 +406,10 @@ export const tierRewardText = (w, t) => {
     `${r.gold}ゴールド`, ...(r.title ? [`称号「${r.title}」`] : []),
   ].join('・');
 };
-const tierInfo = (w, t, cleared) => {
-  const lock = tierOpen(cleared, t) ? '' : `\n（「${QV_TIERS[t - 1]}」をクリアすると、選べる）`;
-  const got = t < cleared ? '\n（ごほうびは、もうもらった。素材は、倒すたびに落とすことがある）' : '';
+const tierLock = (w, t) => `（「${QV_TIERS[t - 1]}」をクリアするか、平均Lvが${tierLv(w, t - 1) + TIER_SKIP_LV}以上なら、選べる）`;
+const tierInfo = (w, t, st) => {
+  const lock = tierOpen(w, st.cleared, t, st.lv) ? '' : `\n${tierLock(w, t)}`;
+  const got = beaten(st, t) ? `\n（ごほうびは、もうもらった。素材は、倒すたびに落とすことがある）${t === QV_TIER_TOP ? '\n（2回目からは、経験値は「基本」と同じ）' : ''}` : '';
   return `${QV_TIERS[t]}の強さ（おすすめLv${tierLv(w, t)}）\nごほうび：${tierRewardText(w, t)}${got}${lock}`;
 };
 // 受ける（段を 書く。基本は 書かない）
@@ -412,14 +419,14 @@ const takeTier = (w, t) => [
   dirty, ['sync'],
   ...N(`手配書を受けた！（強さ：${QV_TIERS[t]}）\n（地図に、最後に見た所のしるしが出る）`),
 ];
-const tierPick = (w, x, cleared, q) => [
-  ['choice', q, [...QV_TIERS.map((_, t) => tierLabelOf(w, t, cleared)), 'やめておく'],
-    [...QV_TIERS.map((_, t) => (tierOpen(cleared, t) ? takeTier(w, t) : N(`「${QV_TIERS[t]}」は、まだ選べない。\n（1つ前の強さをクリアすると、選べる）`))), []],
-    [...QV_TIERS.map((_, t) => tierInfo(w, t, cleared)), '']],
+const tierPick = (w, x, st, q) => [
+  ['choice', q, [...QV_TIERS.map((_, t) => tierLabelOf(w, t, st)), 'やめておく'],
+    [...QV_TIERS.map((_, t) => (tierOpen(w, st.cleared, t, st.lv) ? takeTier(w, t) : N(`「${QV_TIERS[t]}」は、まだ選べない。\n${tierLock(w, t)}`))), []],
+    [...QV_TIERS.map((_, t) => tierInfo(w, t, st)), '']],
 ];
 const wantedPaper = (w, x) => {
   const on = x.flag(qvFlag.on(w.id)), done = x.flag(qvFlag.done(w.id)), friend = x.flag(qvFlag.friend(w.id));
-  const cleared = tierClearedOf(x.quest(qvKey(w.id, 'c')), done);
+  const st = tierState(w, x), cleared = st.cleared;
   const head = N(`手配書「${w.name}」\n最後に見たのは、${w.where}。${w.night ? '\n夜にだけ、姿を見せるらしい。' : ''}`, `強さを選んで、受けられる。\n強いほど、ごほうびがよくなる。（強さをクリアすると、次の強さが選べる）`);
   // まだ わたせて いない 仲間（仲間も 預かり所も いっぱいだった 時）
   const pend = x.quest(qvKey(w.id, 'p')) || 0;
@@ -432,9 +439,9 @@ const wantedPaper = (w, x) => {
     const top = cleared > QV_TIER_TOP;
     return [...give, ...head,
       ...N(top ? `${w.name}は、幻の強さまで、全部倒した！\nでも、また見かけたという、うわさがある。` : `${w.name}は、もうたおした。\n…でも、もっと強いのを見かけたという、うわさがある。${friend ? `\n（${MONSTERS[w.base]?.name || '魔物'}が、仲間になってくれた）` : ''}`),
-      ...tierPick(w, x, cleared, 'どの強さで、探しに行く？')];
+      ...tierPick(w, x, st, 'どの強さで、探しに行く？')];
   }
-  return [...give, ...head, ...tierPick(w, x, cleared, 'どの強さで、受ける？')];
+  return [...give, ...head, ...tierPick(w, x, st, 'どの強さで、受ける？')];
 };
 const qvBoard = (x, intro = null) => {
   const flags = new Proxy({}, { get: (t, k) => x.flag(k) });
@@ -465,7 +472,7 @@ const wantedFight = (w) => (x) => {
 export function wantedRewardSteps(w, first, t = 0) {
   const nm = t > 0 ? `${w.name}（${QV_TIERS[t]}）` : w.name;
   if (!first) return [['unflag', qvFlag.on(w.id)], ...N(`${nm}を、もう一度倒した！`), ['sync']];
-  if (!(t > 0)) return [...N(`${w.name}を、倒した！\n手配書のごほうびをもらった！`), ...rewardSteps(w)];
+  if (!(t > 0)) return [...N(`${w.name}を、倒した！\n手配書のごほうびをもらった！`), ...rewardSteps(w), ...N(`次は「${QV_TIERS[1]}」の強さに、挑戦できる！`)];
   return [...N(`${nm}を、倒した！\n「${QV_TIERS[t]}」のごほうびをもらった！`), ...tierRewardSteps(w, t)];
 }
 // 強さの 段の ごほうび（上級〜幻。品・お金は いっしょに いる みんな・卵は みんなに 1こ・仲間と しょうごうは リーダー）

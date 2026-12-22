@@ -34,7 +34,8 @@ const COPY = ['level', 'exp', 'job', 'jobs', 'jobSys', 'skillUse', 'hirameki', '
 const ACT1 = ['c10_note_re', 'c10_note_fa', 'c10_r_stairs', 'c10_r_boss', 'c10_g_root', 'c10_g_boss', 'c9_river'];
 // 第110回 T班: 新しい 物さし（店の いちばん よい 品。docs/plan-r110-power.md の 3）で 遊ぶ。前の しくみを ためす 間（withOld）は 前の ★装備
 function gear(chars, boss, lv) {
-  const kit = ch9Party(boss, lv, inOld() ? true : 'shop');
+  // 第135回: 仲間が いる 時は 店の 品・一人の 時は その ころの ★の 品（前は 作れない 店の ＋8 で 勝てて いた）
+  const kit = ch9Party(boss, lv, inOld() || chars.length < 2 ? true : 'shop');
   chars.forEach((c, i) => { for (const k of COPY) c[k] = structuredClone(kit[i % kit.length][k]); });
 }
 async function famIds(world, names) {
