@@ -248,7 +248,7 @@ export function gameFiles() {
     'public/js/client/game.js', 'public/js/client/battle.js', 'public/js/client/field.js', 'public/js/client/offline.js', 'public/js/client/net.js', 'public/js/client/cloudsave.js', 'public/js/client/links.js',
     'public/js/client/ui/dom.js', 'public/js/client/ui/hud.js', 'public/js/client/ui/info.js', 'public/js/client/ui/menu.js',
     'public/js/client/ui/script.js', 'public/js/client/ui/services.js', 'public/js/client/ui/title.js', 'public/js/client/ui/syncui.js',
-    'public/js/client/ui/counter.js', 'public/js/client/ui/shop.js', 'public/js/shared/data/inn.js',
+    'public/js/client/ui/counter.js', 'public/js/client/ui/mon-stats.js', 'public/js/shared/world/wake.js', 'public/js/client/ui/shop.js', 'public/js/shared/data/inn.js',
     // 美容室・主人公の え
     'public/js/shared/data/looks.js', 'public/js/shared/world/salon.js', 'public/js/client/ui/salon.js',
     'public/js/shared/ai.js', 'public/js/shared/battle.js', 'public/js/shared/stats.js',
