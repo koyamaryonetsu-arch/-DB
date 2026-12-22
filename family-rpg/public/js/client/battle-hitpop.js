@@ -58,3 +58,21 @@ export function nextPopOffset(t, now, text = '') {
   const w = Math.min(t.side === 'ally' ? 26 : 40, 16 + String(text).length * 7);
   return [[0, 0], [w, 12], [-w, 12]][t.popN];
 }
+
+// 第135回 F6: となりの 敵の 数と 重なる 時は、上か 下の あいて いる だんに ずらす（前は 小さい 敵が ならぶと「合計45」の「合」が となりの 数に かくれて 4 に 見えた）
+//   live … 今 見えて いる 敵の 数 [{ id, x, y, w, h, until }]（この 中で 古い 物を けして、新しい 物を 足す）
+//   box … { id, x, y, w, h }（x・y は まん中）・o … { own: 自分の 数とも くらべる（合計）, top, bottom: 出して よい 高さ }
+//   へんじ: たてに ずらす px
+export function clearPop(live, box, now, o = {}) {
+  for (let i = live.length - 1; i >= 0; i--) if (live[i].until <= now) live.splice(i, 1);
+  // sum … 合計どうしだけ くらべる（どの だんも ふさがって いる 時。1回ずつの 数は もう すぐ 消える）
+  const hit = (dy, sum) => live.some((b) => (sum ? b.sum : o.own || b.id !== box.id) && Math.abs(b.x - box.x) < (b.w + box.w) / 2 && Math.abs(b.y - (box.y + dy)) < (b.h + box.h) / 2);
+  const top = o.top ?? -Infinity, bottom = o.bottom ?? Infinity;
+  const free = (sum) => [0, 1, -1, 2, -2, 3, -3].map((k) => k * box.h).find((d) => {
+    const y = box.y + d;
+    return !(d && (y - box.h / 2 < top || y + box.h / 2 > bottom)) && !hit(d, sum);
+  });
+  const dy = free(false) ?? (o.own ? free(true) : undefined) ?? 0;
+  live.push({ ...box, y: box.y + dy, sum: !!o.own, until: now + POP_SHOW });
+  return dy;
+}

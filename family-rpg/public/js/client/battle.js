@@ -107,7 +107,7 @@ import { targetTag } from './ui/info.js';
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
 import { chantWord } from '../shared/battle-state-r134.js';
 // 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
-import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, HIT_POP_GAP } from './battle-hitpop.js';
+import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, HIT_POP_GAP } from './battle-hitpop.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
@@ -2174,6 +2174,13 @@ export class BattleScene {
       py = r.top - sr.top + (p.y - 8) / BH * r.height;
       const e = el('div', { class: `dmg ${cls}`, text, style: { left: `${px + ox}px`, top: `${py + oy}px` } });
       this.floatEl.append(e);
+      // となりの 敵の 数と 重ならない だんに（battle-hitpop.js の clearPop）
+      if (cls !== 'weak') {
+        const w = e.offsetWidth, x = Math.max(w / 2, Math.min(sr.width - w / 2, px + ox));
+        const dy = clearPop(this.livePops || (this.livePops = []), { id: t.id, x, y: py + oy, w, h: e.offsetHeight * 0.8 }, performance.now(), { own: k === 'total', top: 0, bottom: sr.height });
+        if (dy) e.style.top = `${py + oy + dy}px`;
+        if (x !== px + ox) e.style.left = `${x}px`; // 画面の はしで 切れない
+      }
       setTimeout(() => e.remove(), 1150);
     } else {
       const s = this.statusBoxes.get(t.id);
