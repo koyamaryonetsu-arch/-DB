@@ -32,6 +32,8 @@ import { koteMark85 } from './hero-r85b.js';
 // 第86回 A班: 竜神の剣士の 左右の こて（右 ＝ 赤い 炎・左 ＝ 青い 雷。hero-r86a.js）
 import { koteMark86 } from './hero-r86a.js';
 import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide } from './hero-gear.js';
+// なめらかな うごき（見本。7つめの 引数 motion を わたした ときだけ）
+import { MotionCanvas, startMotion, marginOf } from './hero-motion.js';
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 
@@ -221,6 +223,7 @@ function bootShape(cv, L, P, O) {
       cv.cap(top[0], top[1] - 0.15, (fem ? 1.68 : 1.88) * (B.wide || 1), top[0], top[1] + 0.75, (fem ? 1.62 : 1.82) * (B.wide || 1), B.cuff, { n: [0, -0.2], cap: false });
     }
   }
+  cv.group?.('foot', L);
   cv.part({ ol: 'soft' });
   if (B.sandal === 'strap') {
     // サンダル（そこ・はだの あし・こうの ひも）
@@ -461,13 +464,31 @@ function jobSkin(Lk, id) {
   return { ...Lk, ...v };
 }
 
+// あたまの かぶりもののうち、ぬのや リボンで ゆれる もの（motion の とき）
+const SOFT_HAT = new Set(['headband', 'wizard', 'ribbon', 'fruitbow', 'bandana', 'veil', 'hood', 'towel']);
+// ぶきの 大きさの ちぢめかた（hero-gear.js の fitScale）を、いつもの 32×42 の えで さきに おぼえさせる。
+// motion の えは よはくが 広いので、そのまま はかると ちがう 大きさが のこって しまう
+const warmed = new Set();
+function warmFit(cv, P0, A0, W, phase) {
+  const key = `${W.id}|${W.plus ? 1 : 0}|${P0.side ? P0.facing : P0.back ? 'b' : 'f'}|${A0.hand}|${cv.res}|${cv.T ? `${cv.T.sx},${cv.T.ax}` : ''}|${phase}`;
+  if (warmed.has(key)) return;
+  warmed.add(key);
+  const c = new HeroCanvas(cv.res);
+  c.T = cv.T;
+  drawWeapon(c, P0, A0, W, phase);
+}
+
 // ───────────── くみたて ─────────────
-export function paintHero(look, job, equip, dir, f, res = 4) {
-  const cv = new HeroCanvas(res);
+// motion: { act, t, blink }（hero-motion.js）。ない ときは これまでと まったく おなじ 絵
+export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
+  const cv = motion ? new MotionCanvas(res, marginOf(motion.act)) : new HeroCanvas(res);
   const JB0 = jobBody(job);
   const Lk = JB0?.skin && R26_SKIN[JB0.skin] ? jobSkin(looksOf(look), JB0.skin) : looksOf(look);
   const fem = Lk.body === 1;
-  const P = pose(dir, f, fem);
+  const mo = motion ? startMotion(motion, dir, fem, res, pose) : null;
+  const P = mo ? mo.P : pose(dir, f, fem);
+  const G = mo ? (g, A, L) => mo.group(cv, g, A, L) : () => {};
+  if (mo) cv.group = G;
   const eq = parseEquip(equip, job);
   const O = outfitOf(Lk, job, eq.armor, fem);
   O.skin = Lk.skin;
@@ -488,60 +509,75 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
   const hairStyle = HD?.hides === 'all' ? 'none' : B?.hair || Lk.style;
   const hairM = JH ? JH.hair : Lk.hair;
   const hairO = { hat, stubble: Lk.stubble, tie: O.tie || '#e04a6a' };
-  const faceO = { face: Lk.face, fem, iris: B?.iris || Lk.iris, skinBase: Lk.skinBase, skinD: Lk.skinD, browCol: B?.noBrow ? null : JH ? JH.brow : Lk.brow, grin: !!B?.grin, tired: !!B?.tired, fire: !!B?.fire };
+  const faceO = { face: Lk.face, fem, iris: B?.iris || Lk.iris, skinBase: Lk.skinBase, skinD: Lk.skinD, browCol: B?.noBrow ? null : JH ? JH.brow : Lk.brow, grin: !!B?.grin, tired: !!B?.tired, fire: !!B?.fire, blink: mo ? mo.blink : 0 };
   // かみの うえに かく もの（あせ・イヤリング）
   const over = B && (B.sweat || B.earring);
   const view = P.side ? 'side' : P.back ? 'back' : 'front';
   const weaponArm = P.arms.find((a) => a.right);
   const shieldArm = P.arms.find((a) => !a.right);
   if (W && P.carry) P.carry(weaponArm, isLongSide(W));
+  // ぶき・盾は 止まった 手で かいて、手の うごきの ぶんだけ ずらす（P0・rest）。motion が ない ときは P・A の まま
+  const P0 = mo ? mo.P0 : P;
+  const rest = mo ? mo.restArm : (A) => A;
+  const weapon = (A, phase) => {
+    G('weapon', A);
+    if (mo) warmFit(cv, P0, rest(A), W, phase);
+    drawWeapon(cv, P0, rest(A), W, phase);
+    G('torso');
+  };
+  const shield = (A) => { G('shield', A); drawShield(cv, P0, rest(A), SH); G('torso'); };
+  const prop = (A) => { G('weapon', A); drawProp26(cv, P0, rest(A), O); G('torso'); };
 
   // からだは よこに すこし ふとく、あたまは すこし 大きく（ほかの 人と ならんでも 小さく 見えないように）
   // ちびキャラ（はなかっぱ）: からだを あしもとに むかって ちぢめ、あたまを 大きく して したに ずらす
   const CH = O.chibi || null;
-  const body = () => (CH ? cv.xf(BODY_SX * (O.bodySX || 1), CH.sy, 16, 40) : cv.xf(BODY_SX * (O.bodySX || 1), 1, 16, 21));
+  const body = () => { if (CH) cv.xf(BODY_SX * (O.bodySX || 1), CH.sy, 16, 40); else cv.xf(BODY_SX * (O.bodySX || 1), 1, 16, 21); G('torso'); };
   const head = () => {
     cv.xf(HEAD_S * (CH ? CH.s : 1), HEAD_S * (CH ? CH.s : 1), H.x, H.y, CH ? CH.top : 3.4);
     if (CH) cv.T.ay += CH.dy;
+    G('head');
   };
   const arm = (A) => {
     cv.part();
     armShape(cv, A, P, O, { hand: false });
     if (O.pauldron) drawPauldron(cv, P, A, O);
-    if (A === weaponArm && W) drawWeapon(cv, P, A, W, 'grip');
-    if (A === shieldArm && !SH) drawProp26(cv, P, A, O);
+    if (A === weaponArm && W) weapon(A, 'grip');
+    if (A === shieldArm && !SH) prop(A);
     handShape(cv, A, P, O);
-    if (A === weaponArm && W) drawWeapon(cv, P, A, W, 'over');
-    if (A === shieldArm && SH) drawShield(cv, P, A, SH);
+    if (A === weaponArm && W) weapon(A, 'over');
+    if (A === shieldArm && SH) shield(A);
   };
   const legs = (list) => {
-    for (const L of list) { cv.part(); legShape(cv, L, P, O); bootShape(cv, L, P, O); }
+    for (const L of list) { G('leg'); cv.part(); legShape(cv, L, P, O); bootShape(cv, L, P, O); }
+    G('torso');
   };
   const hands = () => {
     for (const A of P.arms) {
-      if (A === weaponArm && W) drawWeapon(cv, P, A, W, 'grip');
-      if (A === shieldArm && !SH) drawProp26(cv, P, A, O);
+      if (A === weaponArm && W) weapon(A, 'grip');
+      if (A === shieldArm && !SH) prop(A);
       handShape(cv, A, P, O);
-      if (A === weaponArm && W) drawWeapon(cv, P, A, W, 'over');
-      if (A === shieldArm && SH) drawShield(cv, P, A, SH);
+      if (A === weaponArm && W) weapon(A, 'over');
+      if (A === shieldArm && SH) shield(A);
     }
   };
 
   if (view === 'front') {
     body();
     if (O.wings) drawWings(cv, P, O, 'behind');
-    if (O.tail) drawTail(cv, P, O, 'behind');
-    if (O.cape) drawCape(cv, P, O, 'behind');
+    if (O.tail) { G('cape'); drawTail(cv, P, O, 'behind'); G('torso'); }
+    if (O.cape) { G('cape'); drawCape(cv, P, O, 'behind'); G('torso'); }
     if (O.pack) drawPack(cv, P, O, 'behind');
     drawR26(cv, P, O, 'behind');
     head();
     cv.part();
+    G('hair');
     drawHair(cv, H, 'behind', 'front', hairStyle, hairM, hairO);
+    G('head');
     body();
     legs(P.legs);
-    if (O.skirt && !O.skirt.over) drawSkirt(cv, P, O);
+    if (O.skirt && !O.skirt.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     drawTorsoFront(cv, P, O);
-    if (O.skirt?.over) drawSkirt(cv, P, O);
+    if (O.skirt?.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     if (O.apron) drawApron(cv, P, O);
     if (O.belt) drawBelt(cv, P, O);
     drawR26(cv, P, O, 'over');
@@ -562,28 +598,30 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     if (B) face26(cv, H, B, 'front', 'face');
     if (O.glasses) drawGlasses(cv, P, H);
     cv.part();
+    G('hair');
     drawHair(cv, H, 'head', 'front', hairStyle, hairM, hairO);
+    G('head');
     if (B) face26(cv, H, B, 'front', 'top');
     if (over) faceOver(cv, H, B, 'front');
-    if (HD) drawHeadgear(cv, P, H, HD, 'front');
+    if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); drawHeadgear(cv, P, H, HD, 'front'); G('head'); }
     if (B) face26(cv, H, B, 'front', 'over');
     body();
     hands();
   } else if (view === 'back') {
     body();
     legs(P.legs);
-    if (O.skirt && !O.skirt.over) drawSkirt(cv, P, O);
+    if (O.skirt && !O.skirt.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     drawTorsoBack(cv, P, O);
-    if (O.skirt?.over) drawSkirt(cv, P, O);
+    if (O.skirt?.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     if (O.apron) drawApron(cv, P, O);
     if (O.belt) drawBelt(cv, P, O);
     drawR26(cv, P, O, 'over');
-    if (O.tail) drawTail(cv, P, O, 'back');
+    if (O.tail) { G('cape'); drawTail(cv, P, O, 'back'); G('torso'); }
     for (const A of P.arms) {
       cv.part();
       armShape(cv, A, P, O, { hand: false });
     }
-    if (O.cape) drawCape(cv, P, O, 'back');
+    if (O.cape) { G('cape'); drawCape(cv, P, O, 'back'); G('torso'); }
     if (O.wings) drawWings(cv, P, O, 'back');
     for (const A of P.arms) if (O.pauldron) drawPauldron(cv, P, A, O);
     drawR26(cv, P, O, 'backTop');
@@ -594,11 +632,13 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     head();
     headBack(cv, P, O);
     cv.part();
+    G('hair');
     drawHair(cv, H, 'head', 'back', hairStyle, hairM, hairO);
+    G('head');
     if (B) faceMarks(cv, H, B, 'back');
     if (B) face26(cv, H, B, 'back', 'top');
     if (over) faceOver(cv, H, B, 'back');
-    if (HD) drawHeadgear(cv, P, H, HD, 'back');
+    if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); drawHeadgear(cv, P, H, HD, 'back'); G('head'); }
     if (B) face26(cv, H, B, 'back', 'over');
     body();
     hands();
@@ -608,19 +648,21 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     if (O.wings) drawWings(cv, P, O, 'far');
     arm(far);
     legs([P.legs[0]]);
-    if (O.tail) drawTail(cv, P, O, 'side');
-    if (O.cape) drawCape(cv, P, O, 'side');
+    if (O.tail) { G('cape'); drawTail(cv, P, O, 'side'); G('torso'); }
+    if (O.cape) { G('cape'); drawCape(cv, P, O, 'side'); G('torso'); }
     if (O.wings) drawWings(cv, P, O, 'side');
     if (O.pack) drawPack(cv, P, O, 'side');
     drawR26(cv, P, O, 'side');
     head();
     cv.part();
+    G('hair');
     drawHair(cv, H, 'behind', 'side', hairStyle, hairM, hairO);
+    G('head');
     body();
     legs([P.legs[1]]);
-    if (O.skirt && !O.skirt.over) drawSkirt(cv, P, O);
+    if (O.skirt && !O.skirt.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     drawTorsoSide(cv, P, O);
-    if (O.skirt?.over) drawSkirt(cv, P, O);
+    if (O.skirt?.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     if (O.apron) drawApron(cv, P, O);
     if (O.belt) drawBelt(cv, P, O);
     drawR26(cv, P, O, 'over');
@@ -635,10 +677,12 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     if (B) face26(cv, H, B, 'side', 'face');
     if (O.glasses) drawGlasses(cv, P, H);
     cv.part();
+    G('hair');
     drawHair(cv, H, 'head', 'side', hairStyle, hairM, hairO);
+    G('head');
     if (B) face26(cv, H, B, 'side', 'top');
     if (over) faceOver(cv, H, B, 'side');
-    if (HD) drawHeadgear(cv, P, H, HD, 'side');
+    if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); drawHeadgear(cv, P, H, HD, 'side'); G('head'); }
     if (B) face26(cv, H, B, 'side', 'over');
     body();
     arm(near);
@@ -646,9 +690,11 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     if (O.usekh) drawCollar(cv, P, O);
   }
   cv.xf(null);
+  if (mo) cv.warp = null;
   const img = cv.finish({ outline: res >= 8 ? 2 : 1, cast: 0.8 });
   // オーラ・いなずま・ホログラム（えの まわりの すきまに うすく。りんかくは つけない）
-  if (B?.aura || B?.spark || B?.holo) drawAura(img, B, f, dir);
+  if (B?.aura || B?.spark || B?.holo) drawAura(img, B, mo ? (mo.t < 0.5 ? 0 : 1) : f, dir);
+  if (mo) { img.mg = cv.mg; img.grip = mo.grip; }
   return img;
 }
 
