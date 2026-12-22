@@ -389,3 +389,24 @@ export function jqPartyLv(chars, min = JQ_BASE_LV) {
   if (!lv.length) return min;
   return Math.max(min, Math.round(lv.reduce((s, x) => s + x, 0) / lv.length));
 }
+
+// ───────────── 道を ふさぐ 魔物（jq_<系統>_road。第135回）─────────────
+// もとの 魔物は Lv4〜142 と ばらばら なので、強さは 魔物の 表に よらず、パーティーの 平均Lv L と 人数 n だけで きめる（技と 弱点は もとの まま）。
+//   めやす（tools/sim-job-quests.mjs の ROAD=1）: 店の 装備の 4人・完全オートで 30〜60びょう・ほとんど 負けない・少しは HP が へる
+//   もらえる 経験値・お金は 前と 同じ（rewardK は 先に かけた scaleEnemy の まま。Lv を 上げても ふえない）
+//   hp … 1体の HP・dmg … ダメージの 倍率（[Lv, HP, 倍率]。あいだは まっすぐ つなぐ）
+export const JQ_ROAD = { k: [[58, 900, 0.5], [80, 2000, 1], [100, 2800, 1.2], [130, 3900, 1.4], [150, 4300, 1.6], [180, 4800, 1.9]], atk: 250, def: 110, agi: 110, people: { hp: [0.18, 0.45, 0.76, 1, 1.2], atk: [0.25, 0.5, 0.85, 1, 1.05] } };
+//   hpK … その 戦いだけの HP の 倍率（enc.roadHp。仲間を 呼ぶ・弱点を つかれやすい 魔物を 30〜60びょうに そろえる）
+export function jqRoadMod(L, n, hpK = 1) {
+  const at = (j) => { const k = JQ_ROAD.k, x = Math.max(k[0][0], Math.min(k[k.length - 1][0], L)); const t = Math.max(1, k.findIndex(([l]) => l >= x)); const [a, b] = [k[t - 1], k[t]]; return a[j] + (b[j] - a[j]) * ((x - a[0]) / (b[0] - a[0])); };
+  const c = jqLvK(L), R = JQ_ROAD, hp = at(1), dmg = at(2), i = Math.max(1, Math.min(5, n)) - 1;
+  return (m) => {
+    m.maxHp = m.hp = Math.max(1, Math.round(hp * hpK * R.people.hp[i]));
+    m.atk = Math.round(R.atk + c.atkAdd);
+    m.dfn = Math.round(R.def * c.def);
+    m.agi = Math.round(R.agi * c.agi);
+    m.dmgK = dmg * R.people.atk[i];
+    m.lv = Math.round(L);
+    return m;
+  };
+}

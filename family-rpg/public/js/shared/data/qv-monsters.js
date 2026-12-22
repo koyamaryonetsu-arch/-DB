@@ -10,7 +10,7 @@
 //   人数 … 家族・家族の 仲間・酒場の 仲間・ゲスト（魔物の 仲間は 半人ぶん）。tools/sim-quests-v2.mjs で どの 人数も 5わり いじょうに した
 // ・ふつうの 戦いには 出ない（出現表に 入れない）。図鑑の 数にも 入れない（Object.keys に 出さない … 下の さいご）
 
-import { tierMon } from './qv-tiers.js';
+import { tierMon, tierName } from './qv-tiers.js';
 import { QV_ITEM } from './qv-items.js';
 
 const BOSS_STATUS = { sleep: 0, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
@@ -135,7 +135,7 @@ function makeTier(id, t, s) {
   const have = new Set(m.actions.map((a) => a.id));
   const actions = [...m.actions, ...s.add.filter((a) => !have.has(a)).map(addAction)];
   const out = {
-    ...m, lv: s.lv, hp: s.hp, str: s.str, def: s.def, agi: s.agi, mag: s.mag, mp: 9999,
+    ...m, name: `${m.name}（${tierName(t)}）`, short: `${m.short}（${tierName(t)}）`, lv: s.lv, hp: s.hp, str: s.str, def: s.def, agi: s.agi, mag: s.mag, mp: 9999,
     exp: Math.round(m.exp * s.k), gold: Math.round(m.gold * s.k),
     turns: s.turns, speed: s.speed, dmgK: s.dmgK, actions,
     // 人数の 表: もとの 表を 上の 段ほど 1（4人と 同じ）に 近づける（少ない 人数でも 上の 段は 手ごわい）

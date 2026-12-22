@@ -20,6 +20,7 @@ import { isShopForge, maxPlus, rebirthOf } from '../public/js/shared/data/forge.
 import { isShopGear } from '../public/js/shared/data/items-rare.js';
 import { upgradeId } from '../public/js/shared/data/items-forge.js';
 import { canEquip } from '../public/js/shared/stats.js';
+import { STORY_STEPS } from '../public/js/shared/data/story.js';
 
 export const GEAR_SLOTS = ['weapon', 'armor', 'shield', 'head', 'acc'];
 
@@ -138,3 +139,25 @@ export function wearKit(c, kit, lv = c.level) {
   if (K.tr) c.jobs[c.job] = { ...c.jobs[c.job], lv: 10 + 5 * K.tr, b: 9999, tr: K.tr };
   return assertRealEquip(c);
 }
+
+// ───────────── 物語の 仲間の 応援（スピカ）─────────────
+// 第3部の 星の子（しるし c9_child）と 会った あとは、どの 戦いにも スピカの 応援が つく（shared/battle-c9a.js の setupC9a。
+//   ほのかな光の 回復 ＋ 物語の ごほうび … ながれ星〈c11_act1。敵の 最大HPの 2.5%〉・名前をよぶ声・ふたりの光・八つの音のうた など）。
+//   手配・職業クエストの 道具も、その Lv の ころまでに 立つ 物語の しるしを リーダーが 持つ ことに して はかる（前は 応援が なかった）
+const STEP_LV = [['c9_child', 96], ['c9_act1', 98], ['c9_act2', 101], ['c9_act3', 103], ['c9_act4', 105], ['c10_act1', 109], ['c10_act2', 114], ['c10_act3', 117], ['c10_act4', 119], ['c11_act1', 121], ['c11_act2', 123], ['c11_act3', 125], ['c11_act4', 127], ['c12_act4', 136]];
+// 第3部 第2章の 音の ごほうび（STORY_STEPS に ない しるし）
+const NOTE_LV = [['c10_note_re', 109], ['c10_note_fa', 109], ['c10_note_so', 114], ['c10_note_la', 114], ['c10_note_si', 117], ['c10_note_do', 119]];
+const HELP = new Map();
+export function storyFlagsAt(lv) {
+  const last = STEP_LV.filter(([, l]) => l <= lv).pop()?.[0];
+  if (!last) return new Set();
+  const key = `${last}|${NOTE_LV.filter(([, l]) => l <= lv).length}`;
+  if (!HELP.has(key)) {
+    const i = STORY_STEPS.indexOf(last);
+    if (i < 0) throw new Error(`物語の しるし: ${last}`);
+    HELP.set(key, new Set([...STORY_STEPS.slice(0, i + 1), ...NOTE_LV.filter(([, l]) => l <= lv).map(([f]) => f)]));
+  }
+  return HELP.get(key);
+}
+// Battle に わたす hooks（HELP=0 … 応援 なしで くらべる）
+export const storyHooks = (lv) => { const f = process.env.HELP === '0' ? new Set() : storyFlagsAt(lv); return { leaderFlag: (id) => f.has(id) }; };

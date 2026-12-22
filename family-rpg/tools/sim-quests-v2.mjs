@@ -6,7 +6,7 @@
 //   人数（戦いの 人数で 強さを 合わせる … data/quests-v2.js の scaleByPeople。魔物の 仲間は 半人ぶん）:
 //     ひとりだけ・人2人・人3人・人4人・人5人・1人＋魔物の 仲間3（半人ぶん × 3 → 3人ぶん）。4人・5人は 合わせる 前と 同じ
 //   めやす（docs/plan-r135-review.md）: 基本 店50〜70%・★70〜90%／上級 ★60〜75%／超級 ★45〜60%／伝説 準備65〜80%／幻 準備45〜60%
-import { kitChar, GEAR_KITS } from './gear-kits.mjs';
+import { kitChar, GEAR_KITS, storyHooks } from './gear-kits.mjs';
 import { monsterChar } from './sim-monster-party.mjs';
 import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -60,7 +60,7 @@ export function qvRun(id, key, seed, lv = null, kit = 'shop') {
   const b = new Battle({
     rng: makeRng(seed),
     allies: party.map((c) => ({ char: c, kind: c.species ? 'monster' : 'support', auto: true, tactics: c.tactics || 'balanced' })),
-    enemies: groupOf(s.enc), boss: !!enc.boss, canFlee: false,
+    enemies: groupOf(s.enc), boss: !!enc.boss, canFlee: false, hooks: storyHooks(lv ?? s.lv),
     enemyMod: enc.enemyLv ? (m) => scaleEnemy(m, enc.enemyLv, enc.enemyPow) : null,
   });
   const n = scaleByPeople(b);
