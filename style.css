@@ -3218,3 +3218,5 @@ body.user-privileged .form-row.src-row-cust { border-left-color: #bbf7d0 !import
 .status-next li { display: flex; justify-content: space-between; gap: 14px; padding: 2px 0; border-bottom: 1px solid #f1f5f9; }
 .status-next li b { white-space: nowrap; color: #1d4ed8; }
 .status-next .sn-foot { margin-top: 6px; }
+.di-calbtn { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+.di-calbtn:hover { background: #dbeafe; }

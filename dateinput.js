@@ -4,7 +4,7 @@
  *  ・見せ方は「2026/1/9（金）」（0 を付けない・曜日つき）
  *  ・年を省いた時（1/9・0109・109）は「今日以降で一番近い日」。過去の日は年まで打つ
  *  使い方:
- *   - <input class="smart-date"> … 打った文字を離れた時に「2026/1/9（金）」に直す。右に 📅 を付ける（一覧のセルの中で直す狭い欄は 📅 なし・打つだけ）
+ *   - <input class="smart-date"> … 打った文字を離れた時に「2026/1/9（金）」に直す。右に 📅 を付ける（一覧のセルの中で直す狭い欄は、欄の下に「📅 カレンダー」を出す。2026-12-22）
  *   - <input type="date"> … 値（YYYY-MM-DD）はそのまま。前に打てる欄を出し、日付の欄は 📅 だけにする
  *   - window.DATEIN.parse(文字) → 'YYYY-MM-DD' / ''（空）/ null（日付でない）、window.DATEIN.fmt('YYYY-MM-DD') → '2026/1/9（金）'
  */
@@ -190,7 +190,7 @@
     const tidy = () => { if (el.value.trim() === '調整中') return; const iso = parse(el.value); if (iso) VALUE.set.call(el, fmt(iso)); };
     el.addEventListener('blur', tidy);
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) tidy(); });
-    // 一覧のセルの中で直す欄（とても狭い）は 📅 を付けない（押すと欄から離れて閉じてしまう）。打つだけ。📅 は ✎ の編集パネルで
+    // 一覧のセルの中で直す欄（とても狭い）は、横に 📅 を付けない。欄の下に「📅 カレンダー」を出す（showAdj）
     if (el.readOnly || el.disabled || el.classList.contains('inline-edit')) return;
     const p = pickerFor((iso) => {
       VALUE.set.call(el, iso ? fmt(iso) : '');
@@ -237,6 +237,7 @@
   //   押すと欄に「調整中」が入る（数字しか打てない欄なので、打たずに選ぶ）。一覧の中で直している時は、そのまま決まる
   const ADJ = '調整中';
   let ADJ_BOX = null, ADJ_EL = null, ADJ_TIMER = 0;
+  const isInlineDate = (el) => el.classList.contains('inline-edit') && el.classList.contains('smart-date');
   function hideAdj() { if (ADJ_BOX) ADJ_BOX.style.display = 'none'; ADJ_EL = null; if (ADJ_TIMER) { clearInterval(ADJ_TIMER); ADJ_TIMER = 0; } }
   function showAdj(el) {
     if (el.readOnly || el.disabled) return;
@@ -249,6 +250,14 @@
         const b = e.target.closest('button'); if (!b) return;
         const t = ADJ_EL; if (!t || !t.isConnected) { hideAdj(); return; }
         hideAdj();
+        if (b.dataset.cal) {   // 📅 カレンダー（一覧の中で直す欄）: 選んだらそのまま決まる。選ばずに閉じたら、欄は開いたまま（打てる）
+          openCal(t, parse(t.value) || '', (iso) => {
+            if (!t.isConnected) return;
+            VALUE.set.call(t, iso ? fmt(iso) : ''); t.classList.remove('invalid'); fire(t, 'input'); fire(t, 'change'); t.blur();
+          });
+          t.addEventListener('blur', closeCal, { once: true });   // 打って Enter・Tab で決めた時、カレンダーも閉じる
+          return;
+        }
         if (b.dataset.same) {   // 開始日と同日（2026-12-14）: 作業開始日と同じ日を入れる
           VALUE.set.call(t, b.dataset.same); t.classList.remove('invalid'); fire(t, 'input'); fire(t, 'change');
           if (t.classList.contains('inline-edit')) t.blur(); else t.focus();
@@ -263,7 +272,7 @@
       });
       document.body.appendChild(ADJ_BOX);
     }
-    ADJ_BOX.innerHTML = (el.dataset.adj ? '<button type="button" class="di-adj">🕓 調整中</button>' : '') +
+    ADJ_BOX.innerHTML = (isInlineDate(el) ? '<button type="button" class="di-adj di-calbtn" data-cal="1">📅 カレンダー</button>' : '') + (el.dataset.adj ? '<button type="button" class="di-adj">🕓 調整中</button>' : '') +
       (el.dataset.redo ? `<button type="button" class="di-adj di-redo" data-redo="${el.dataset.redo}">🔁 ${el.dataset.redo}</button>` : '') +
       (sameOf(el) ? `<button type="button" class="di-adj di-same" data-same="${sameOf(el)}">📌 開始日と同日</button>` : '');
     ADJ_EL = el; ADJ_BOX.style.display = 'block';
@@ -285,7 +294,7 @@
     ADJ_BOX.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 120)) + 'px';
     ADJ_BOX.style.top = (r.bottom + 2) + 'px';
   }
-  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj], input[data-redo], input[data-same], input[data-sameval]')) showAdj(t); else hideAdj(); });
+  document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input[data-adj], input[data-redo], input[data-same], input[data-sameval], input.inline-edit.smart-date')) showAdj(t); else hideAdj(); });
   document.addEventListener('focusout', (e) => { if (e.target === ADJ_EL) setTimeout(() => { if (document.activeElement !== ADJ_EL) hideAdj(); }, 0); });
   window.addEventListener('scroll', placeAdj, true);   // 画面が動いたら、欄の下に付いていく
   window.addEventListener('resize', placeAdj);
