@@ -73,8 +73,15 @@ export function unitMarks(a) {
   out.push(...r88mMarks(a));
   out.push(...kiMarks(a));
   out.push(...stateMarks(a));
-  return out;
+  return firstMarks(out);
 }
+
+// 第135回 F2: 次の 行動に かかわる 大事な 札（前触れ・ため・反撃）を 先に ならべる（敵の 足もとは 入る ぶん だけ で、のこりは「…」に なる ため）
+const FIRST = ['tg', 'chg', 'cn'];
+const firstMarks = (list) => {
+  const rank = (m) => { const i = FIRST.indexOf(m.cls); return i < 0 ? FIRST.length : i; };
+  return list.map((m, i) => ({ m, i })).sort((x, y) => rank(x.m) - rank(y.m) || x.i - y.i).map((x) => x.m);
+};
 
 // 仲間の まどの じょうたいの 行（client/battle.js の renderStatus）
 export function fillStatusRow(box, a) {
@@ -114,7 +121,9 @@ export function drawEnemyMarks(x, m, c, bottom, { below = 0, rows: maxRows = 2 }
   const h = 8, gap = 1.5;
   const widths = marks.map((k) => Math.ceil(x.measureText(k.text).width) + 3);
   // 1行に 入る ぶんだけ（すがたの はば ＋ すこし）で 2行まで。入らない ときは「…」
-  const room = Math.max(m.w + 10, 34);
+  //   第135回 F2: 大事な 札（前触れ・ため）は 2つ まで、小さな 敵でも 1行に 入る はばを とる
+  const need2 = marks.slice(0, 2).every((k) => FIRST.includes(k.cls)) && marks.length > 1 ? widths[0] + gap + widths[1] : 0;
+  const room = Math.max(m.w + 10, 34, need2);
   const rows = [[]];
   let used = 0, shown = 0;
   for (let i = 0; i < marks.length; i++) {

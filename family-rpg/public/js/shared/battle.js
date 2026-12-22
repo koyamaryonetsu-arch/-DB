@@ -142,7 +142,7 @@ import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE
 // 第134回 B1: 何回も 当たる 攻撃の 文を 1体ずつ まとめる
 import { hitMark, takeHitLead, mergeHits, shiftHits } from './battle-hits.js';
 // 第134回 B1: 次の 行動に 効く 状態（分身・力ため など）の 文と 札
-import { stateR134Pub, chargeLine, chargeUsedLine, isBunshinName } from './battle-state-r134.js';
+import { stateR134Pub, chargeLine, chargeUsedLine, calcPhysCharge, chantIsSpell, chantWord, isBunshinName } from './battle-state-r134.js';
 
 // 第31回: きずなゲージ・きずな技（ミナデイン）は なくなった（ミナデインは 合体技に。data/dual.js の dt_minadein）
 // 合体技の 2人の 強さの 合わせかた（dualProxy）: 強い ほうの 強さ ＋ 弱い ほうの この わりあい
@@ -1457,7 +1457,7 @@ export class Battle {
         const chgWas = c.charge || 1;
         c.charge = Math.max(c.charge || 1, eff.mult);
         // 第134回 B1: 次の 攻撃が 何倍か（battle-state-r134.js）
-        chargeLine(c, chgWas, ev);
+        chargeLine(c, chgWas, ev, eff.mult);
         // 残業: 体をけずって 力を ためる
         if (eff.hpCost && c.hp > 1) {
           const d = Math.min(c.hp - 1, Math.max(1, Math.round(c.maxHp * eff.hpCost)));
@@ -1815,9 +1815,10 @@ export class Battle {
         ev.warn = true;
         // となえる 呪文（よみがえりの呪文）: つぎの 番までに 最大HPの eff.chant ぶんの ダメージで とぎれる（damage）
         if (eff.chant) {
-          c.chant = { need: Math.max(1, Math.round(c.maxHp * eff.chant)), dmg: 0 };
+          c.chant = { need: Math.max(1, Math.round(c.maxHp * eff.chant)), dmg: 0, spell: chantIsSpell(ABILITIES[eff.next]) };
           ev.fx.chant = true;
-          ev.lines.push(`（${c.name}に大きなダメージを与えれば、呪文を止められそうだ…！）`);
+          ev.fx.chantSpell = c.chant.spell; // 第135回 F2: 呪文では ない 技（投球 など）は「技」
+          ev.lines.push(`（${c.name}に大きなダメージを与えれば、${chantWord(c.chant.spell)}を止められそうだ…！）`);
           ev.upd.push(c);
         }
         // このターンの のこりの こうどうは とりやめ（みんなが そなえる じかんを つくる）。
@@ -1940,7 +1941,9 @@ export class Battle {
       if (!t?.alive || (!gear && t.stance?.kind !== 'counter') || !a?.alive || t.status.sleep || t.status.paralyze || t.status.okashi || c10Stuck(t)) continue;
       ev.lines.push(`${t.name}の反撃！`);
       ev.counter = (ev.counter || []).concat({ actor: t.id, target: a.id });
-      const res = this.calcPhys(t, a, gear ? { mult: gear } : { mult: t.stance.mult, ignoreDef: t.stance.ignoreDef });
+      // 第135回 F2: 反撃で ためた 力を 使った 文。反撃した 人も 画面に 知らせる（外れた 時も。battle-state-r134.js）
+      const res = calcPhysCharge(this, t, a, gear ? { mult: gear } : { mult: t.stance.mult, ignoreDef: t.stance.ignoreDef }, ev);
+      if (!ev.upd.includes(t)) ev.upd.push(t);
       if (res.miss) {
         ev.lines.push(`${a.buffs?.eva?.bunshin ? '分身だった！' : ''}${a.name}はひらりと身をかわした！`); // 第134回 B1
         ev.results = ev.results || [];
@@ -2199,9 +2202,11 @@ export class Battle {
     if (t.chant && t.hp > 0) {
       t.chant.dmg += dmg;
       if (t.chant.dmg >= t.chant.need) {
+        const spell = t.chant.spell;
         t.chant = null;
         t.telegraph = null;
-        ev.lines.push(`${t.name}の呪文がとぎれた！`);
+        ev.lines.push(spell ? `${t.name}の呪文がとぎれた！` : `${t.name}の技が止まった！`);
+        ev.chantSpell = spell;
         ev.chantBreak = t.id;
       }
     }
@@ -2681,7 +2686,7 @@ export class Battle {
     const skPen = jobPower(c.penChar, cmd.skill);
     ev.fx = { type: 'ability', anim: 'mahouken', actor: c.id, targets: [t.id], side: 'ally', element: sp.effect.element };
     const skEff = { ...sk.effect, element: sp.effect.element };
-    const res = this.calcPhys(c, t, skEff, skPen, sp.effect.element);
+    const res = calcPhysCharge(this, c, t, skEff, ev, skPen, sp.effect.element);
     if (res.miss) {
       ev.lines.push(`ミス！${t.name}は素早く身をかわした！`);
     } else {
@@ -2996,6 +3001,7 @@ export function pub(c) {
     regen: c.regen ? leftOf(c.regen) : undefined,
     // 呪文を となえて いる（よみがえりの呪文）: とぎれるまでの ダメージの たまりぐあい（0〜1）
     chant: c.chant ? Math.min(1, Math.round((c.chant.dmg / c.chant.need) * 100) / 100) : null,
+    chantSpell: !!c.chant?.spell,
     // まぼろしの 分身の いる たたかいの 本物（足もとに 小さな 影。battle-ch4.js）
     shade: !!c.shade,
     // 砂に もぐっている（ねらえない）: 1 … もぐった / 2 … 砂が もり上がった（つぎの 番に とび出す）。battle-ch4.js

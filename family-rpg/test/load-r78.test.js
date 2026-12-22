@@ -11,7 +11,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stampImports, stampHtml, stampable } from '../server/stamp.js';
-import { createStatic, pickEncoding, fingerprint, IMMUTABLE, buildPack, listPackFiles } from '../server/static.js';
+import { createStatic, pickEncoding, fingerprint, IMMUTABLE, buildPack, listPackFiles, slimSource } from '../server/static.js';
 import { contentHash } from '../server/stamp.js';
 import { kizunaBoot } from '../server/boot-loader.js';
 import vm from 'node:vm';
@@ -176,8 +176,8 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     assert.equal(main.headers['content-encoding'], 'gzip');
     const mainSrc = unzip(main);
     assert.match(mainSrc, new RegExp(`from '\\./client/net\\.js\\?v=${v}'`));
-    // 中みは もとの ファイルに ?v= を つけた だけ
-    assert.equal(mainSrc.replaceAll(`?v=${v}`, ''), fs.readFileSync(path.join(ROOT, 'public', 'js', 'main.js'), 'utf8'));
+    // 中みは もとの ファイル（コメントだけの 行と 字下げを 取った もの。第135回 server/slim.js）に ?v= を つけた だけ
+    assert.equal(mainSrc.replaceAll(`?v=${v}`, ''), readPub('js/main.js'));
     // ?v= が ちがう 版（更新の 直後の 古い ページ）: 今の 中みを 返すが とっておかせない
     const old = await raw(`${srv.base}/js/main.js?v=oldversion1`, br);
     assert.equal(old.status, 200);
@@ -217,7 +217,7 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     assert.equal(man.headers['content-encoding'], 'br');
     const m = JSON.parse(unzip(man));
     assert.equal(m.v, v);
-    assert.equal(m.files['js/main.js'], contentHash(fs.readFileSync(path.join(ROOT, 'public', 'js', 'main.js'))));
+    assert.equal(m.files['js/main.js'], contentHash(readPub('js/main.js')));
     const pk = await raw(`${srv.base}/pack.json?v=${v}`, br);
     assert.equal(pk.status, 200);
     assert.match(pk.headers['content-encoding'], /^(br|gzip)$/, 'br が まだ なら gzip');
@@ -227,7 +227,7 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     const p = JSON.parse(unzip(pk));
     assert.equal(p.v, v);
     assert.deepEqual(Object.keys(p.files), Object.keys(m.files));
-    assert.equal(p.files['js/main.js'][1], fs.readFileSync(path.join(ROOT, 'public', 'js', 'main.js'), 'utf8'));
+    assert.equal(p.files['js/main.js'][1], readPub('js/main.js'));
     assert.equal((await raw(`${srv.base}/pack.json?v=${v}`, { ...br, 'If-None-Match': pk.headers.etag })).status, 304);
     // ちがう 版を たのむ → 今の 版の 目録（とっておかせない）。SW は v が ちがうので 使わない
     const manOld = await raw(`${srv.base}/pack-manifest.json?v=old1`, br);
@@ -298,14 +298,14 @@ function fakeServer(root, v, { files = null } = {}) {
     const rel = url.pathname.slice(1);
     if (rel === 'pack-manifest.json') return new Response(JSON.stringify(manifest));
     if (rel === 'pack.json') return new Response(JSON.stringify(pack));
-    const text = files?.[rel] ?? fs.readFileSync(path.join(root, rel), 'utf8');
+    const text = files?.[rel] ?? slimSource(root, rel);
     return new Response(stampable(rel) ? stampImports(text, url.searchParams.get('v')) : text);
   };
   return { fetchImpl, calls, manifest, pack };
 }
 const PUB = path.join(ROOT, 'public');
 const at = (rel, v) => ({ url: `https://kizuna.example.ts.net/${rel}?v=${v}`, method: 'GET', mode: 'cors' });
-const readPub = (rel) => fs.readFileSync(path.join(PUB, rel), 'utf8');
+const readPub = (rel) => slimSource(PUB, rel); // 送る 中み（第135回。server/slim.js）
 
 test('sw.js の 中の stampImports・ハッシュは 家族サーバー（server/stamp.js）と 同じ', async () => {
   const { t } = loadSw({ fetchImpl: () => Promise.reject(new Error('no')) });
@@ -333,7 +333,7 @@ test('パック: 目録の ハッシュと 中みが 合う・全部の JS と C
   assert.deepEqual(rels, listPackFiles(PUB));
   let size = 0;
   for (const rel of rels) {
-    const buf = fs.readFileSync(path.join(PUB, rel));
+    const buf = Buffer.from(readPub(rel));
     size += buf.length;
     assert.equal(manifest.files[rel], contentHash(buf), rel);
     assert.equal(pack.files[rel][0], manifest.files[rel]);

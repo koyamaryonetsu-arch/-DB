@@ -37,6 +37,7 @@ import { weatherMult } from './battle-weather.js';
 import { BUFF_ACTS } from './buff-acts.js';
 import { mpCost } from './stats.js';
 import { ryuSetOf, ryuMp } from './battle-r85b.js';
+import { calcPhysCharge } from './battle-state-r134.js'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 export const R86A_JOBS = ['yokai_bridge', 'ryujin_kenshi'];
 // かばって 受けた ダメージの うち ためる わりあい・ためられる 上限（最大HPの 何倍）・1体に のせられる 上限（自分の 物理の 何倍）
@@ -162,7 +163,7 @@ function burst(b, c, g, ev) {
   ev.lines.push(tame > 0 ? `${c.name}の${g.name}！受け止めた力を、大きな風にして返した！` : `${c.name}の${g.name}！きずなの風が、敵を包み込む！`);
   ev.r86aBurst = { by: c.id, targets: foes.map((f) => f.id), tame };
   for (const f of foes) {
-    const res = b.calcPhys(c, f, { mult: g.swing }, g.pow, 'wind');
+    const res = calcPhysCharge(b, c, f, { mult: g.swing }, ev, g.pow, 'wind');
     if (res.miss) {
       ev.results = ev.results || [];
       ev.results.push({ id: f.id, miss: true });

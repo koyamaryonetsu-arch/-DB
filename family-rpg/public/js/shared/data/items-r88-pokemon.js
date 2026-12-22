@@ -25,7 +25,7 @@ const GEAR = {
   // ───── サトシ ─────
   r88_pk_cap: { ...head('fu3'), ...P, name: 'サトシのぼうし', fx: [{ k: 'agi', v: 4 }], desc: 'はがきを1000まい出して当てた、100こだけの特別なぼうし。素早さが上がる。' },
   r88_pk_glove: { ...acc('fu3'), ...P, name: 'サトシの手袋', bonus: { str: 8, agi: 4 }, desc: '緑色の、指の出る手袋。力が上がる。' },
-  r88_pk_zring: { ...acc('mei'), ...P, name: 'Zリング', bonus: { str: 6, mag: 6 }, use: { ability: 'r88u_pk_z' }, desc: '手首につける、不思議な石の腕輪。使うと、全力の力をためて、次の攻撃がとても強くなる。' },
+  r88_pk_zring: { ...acc('mei'), ...P, name: 'Zリング', bonus: { str: 6, mag: 6 }, use: { ability: 'r88u_pk_z' }, desc: '手首につける、不思議な石の腕輪。使うと、全力の力をためて、次の一撃がとても強くなる。' },
   // ───── ボール（生まれ変わる）─────
   r88_pk_ball: { ...weapon('boomerang', 'fu3'), ...P, name: 'からのモンスターボール', befriend: 1.3, look: 'ball', desc: '赤と白の、空っぽのボール。普通の攻撃が敵全体に届く。倒した魔物が、仲間になりやすい。' },
   r88_pk_superball: { ...weapon('boomerang', 'mei'), ...P, name: 'スーパーボール', befriend: 1.6, fx: [{ k: 'crit', v: 4 }], look: 'ball', desc: '青いもようのボール。会心が出やすい。倒した魔物が、もっと仲間になりやすい。' },

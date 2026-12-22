@@ -19,6 +19,7 @@
 //   r88mNote（damage の さいご）・r88mResolve（行動の おわり）・r88mPub（pub）
 // ai.js から よぶ: r88mPlan（オート。敵の 大技の 前ぶれが ある 時に ときどき 使う）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
+import { calcPhysCharge } from './battle-state-r134.js'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 // 地: 重ねても 下げない 下限（もとの ダメージの 何倍）
 export const R88M_FLOOR = 0.25;
@@ -113,7 +114,7 @@ export function r88mResolve(b, ev) {
     ev.lines.push(`${t.name}のカラミティエンド！手刀で反撃した！`);
     ev.r88mHands = (ev.r88mHands || []).concat({ by: t.id, on: a.id });
     ev.upd.push(t);
-    const res = b.calcPhys(t, a, { mult: s?.hand ?? 1.3 }, 1, 'phys');
+    const res = calcPhysCharge(b, t, a, { mult: s?.hand ?? 1.3 }, ev, 1, 'phys');
     ev.results = ev.results || [];
     if (res.miss) {
       ev.lines.push(`${a.name}は、ひらりと身をかわした！`);

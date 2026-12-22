@@ -6,7 +6,7 @@ import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { PLACES } from '../public/js/shared/maps/overworld.js';
 import { gainExp, expForLevel, computeStats, newCharacter, newMonsterCompanion, addItem, MAX_LEVEL, CATCH_UP_MULT } from '../public/js/shared/stats.js';
-import { GROW_MULT, GROW_SLOW_FROM, STORY_MARGIN, levelExpMult, storyTopLv, expGain, expCatchingUp, enemyCatchLv, battleCatchLv } from '../public/js/shared/data/exp-slow.js';
+import { GROW_MULT, GROW_SLOW_FROM, STORY_MARGIN, levelExpMult, catchUpMult, CATCH_FADE, storyTopLv, expGain, expCatchingUp, enemyCatchLv, battleCatchLv } from '../public/js/shared/data/exp-slow.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ENCOUNTER_TABLES } from '../public/js/shared/data/encounters.js';
 import { ensureSdTable, sdEnemyLv, sdPower, registerSdVariants } from '../public/js/shared/data/secret.js';
@@ -82,15 +82,15 @@ test('第133回 G1: 物語の 追いつき … 敵の いちばん 高い レベ
   assert.equal(expGain(c, 10000), Math.round(10000 * levelExpMult(130)));
   assert.equal(expGain(c, 10000, 90), Math.round(10000 * levelExpMult(130)));
   assert.equal(expGain(c, 10000, 130), Math.round(10000 * levelExpMult(130)));
-  // 強い 敵 … へらない（今と 同じ）
-  assert.equal(expCatchingUp(c, 131), true);
-  assert.equal(expGain(c, 10000, 131), 10000);
+  // 強い 敵（5つ 上から）… へらない（今と 同じ）。1〜4つ 上は あいだ（第135回 F2。test/exp-catchup-r135.test.js）
+  assert.equal(expCatchingUp(c, 130 + CATCH_FADE), true);
+  assert.equal(expGain(c, 10000, 130 + CATCH_FADE), 10000);
   // 追いつきの レベルは 物語の 上限 ＋3 まで（ひみつのダンジョンの 深い 階で 倍率が なく ならない）
   assert.equal(STORY_MARGIN, 3);
   const hi = at(top + STORY_MARGIN);
   assert.equal(expCatchingUp(hi, 999), false);
   assert.equal(expGain(hi, 10000, 999), Math.round(10000 * levelExpMult(top + STORY_MARGIN)));
-  assert.equal(expGain(at(top + STORY_MARGIN - 1), 10000, 999), 10000);
+  assert.equal(expGain(at(top + STORY_MARGIN - CATCH_FADE), 10000, 999), 10000);
   // 0・マイナス・へんな 値
   assert.equal(expGain(c, 0, 200), 0);
   assert.equal(expGain(c, -5), 0);
@@ -108,16 +108,16 @@ test('第133回 G1: gainExp … 入る 所 ぜんぶで かかる（戦いの �
   const b = at(120);
   gainExp(b, 10000, { catchLv: 125 });
   assert.equal(b.exp - expForLevel(120), 10000);
-  // 物語の ボス（Lv146）の 前に Lv130 → 146 まで 上げる 経験値は 今と 同じ（敵が Lv146 の 所）
+  // 追いつきの レベル（Lv149）の 5つ 下（Lv144）を こえるまでは、上げる 経験値は 今と 同じ
   const c = at(130);
   let n = 0;
-  while (c.level < 146 && n < 10000) { gainExp(c, 12000, { catchLv: 146 }); n++; }
-  assert.equal(c.level, 146);
-  assert.equal(n, Math.ceil((expForLevel(146) - expForLevel(130)) / 12000));
+  while (c.level < 145 && n < 10000) { gainExp(c, 12000, { catchLv: 149 }); n++; }
+  assert.equal(c.level, 145);
+  assert.equal(n, Math.ceil((expForLevel(145) - expForLevel(130)) / 12000));
   // 追いついたら へる（同じ 敵でも）
   const e0 = c.exp;
-  gainExp(c, 12000, { catchLv: 146 });
-  assert.equal(c.exp - e0, Math.round(12000 * levelExpMult(146)));
+  gainExp(c, 12000, { catchLv: 145 });
+  assert.equal(c.exp - e0, Math.round(12000 * levelExpMult(145)));
   // 倍率は もらう 時の レベルで 1回だけ（Lv99 で 大きく もらうと その まま）
   const d = at(99);
   gainExp(d, expForLevel(101) - d.exp);
@@ -148,7 +148,7 @@ test('第133回 G1: 魔物の 仲間 … 同じ 倍率。配合の 追いつき�
   growCompanion(t, 5000, 0, 60);
   assert.equal(t.exp - t0, Math.round(5000 * levelExpMult(140)));
   const u = at(140);
-  growCompanion(u, 5000, 0, 141);
+  growCompanion(u, 5000, 0, 145);
   assert.equal(u.exp - expForLevel(140), 5000);
 });
 

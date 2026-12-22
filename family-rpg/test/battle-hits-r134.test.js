@@ -182,11 +182,11 @@ test('R134: 数の ポップは 同じ 相手の 2回目から ずらして 出�
 });
 
 // ───────────── 状態の 札と 文 ─────────────
-test('R134: 力ため（気を高める・テンションバーン）は「次の攻撃が◯倍になる！」・使うと「ためた力を解き放った！」', () => {
+test('R134: 力ため（気を高める・テンションバーン）は「次の一撃の力が◯倍になる！」・使うと「ためた力を解き放った！」', () => {
   const b = setup({ jobs: ['battlemaster'] });
   const me = b.allies[0];
   const ev = useAb(b, me, 'bm_tension', me.id);
-  assert.ok(ev.lines.includes(`${me.name}の次の攻撃が3倍になる！`), ev.lines.join(' / '));
+  assert.ok(ev.lines.includes(`${me.name}の次の一撃の力が3倍になる！`), ev.lines.join(' / '));
   assert.equal(pub(me).chargeX, 3);
   const ev2 = useAb(b, me, 'bm_tension', me.id);
   assert.ok(ev2.lines.includes(`${me.name}の力は、もうたまっている！`), ev2.lines.join(' / '));
@@ -266,7 +266,8 @@ test('R134: 影分身（日の火影）は 札「分身×4」・使った あと
 test('R134: 敵の 反撃の構え・前ぶれ（職業クエストの ボス など）・バリア・剣気・二重呪文・先読みの 札', () => {
   const e = { side: 'enemy', alive: true, stance: 'counter', telegraph: true, chant: null };
   assert.deepEqual(stateMarks(e).map((m) => m.text), ['反撃', '前触れ']);
-  assert.deepEqual(stateMarks({ ...e, stance: null, chant: 0.3 }).map((m) => m.text), ['呪文']);
+  assert.deepEqual(stateMarks({ ...e, stance: null, chant: 0.3, chantSpell: true }).map((m) => m.text), ['呪文']);
+  assert.deepEqual(stateMarks({ ...e, stance: null, chant: 0.3, chantSpell: false }).map((m) => m.text), ['前触れ'], '呪文では ない 技（第135回）');
   assert.deepEqual(stateMarks({ side: 'ally', alive: true, stance: 'counter' }).map((m) => m.text), ['反撃'], '味方の かわしてける・見切りの構え');
   assert.deepEqual(stateMarks({ side: 'ally', alive: true, stance: 'hiryu' }), [], 'ほかの 構えは それぞれの 札');
   assert.deepEqual(stateMarks({ side: 'ally', alive: true, barrierN: 120, kenkiN: 3, twinN: 2 }).map((m) => m.text), ['バリア120', '剣気3', '二重2']);
@@ -303,7 +304,7 @@ test('R134: 卵が かえる 歩数は 2倍（新しく 手に 入れた 卵か�
 
 test('R134: 新しい 文は 子どもにも 読める 字（まぜ書き・むずかしすぎる 漢字 なし）', () => {
   for (const s of [
-    'ユウの次の攻撃が3倍になる！', 'ユウの力は、もうたまっている！', 'ユウは、ためた力を解き放った！',
+    'ユウの次の一撃の力が3倍になる！', 'ユウの力は、もうたまっている！', 'ユウは、ためた力を解き放った！',
     'ユウは分身で、攻撃をかわしやすくなった！', 'ユウの分身が、さらに増えた！', 'ユウの分身が消えた！', '分身だった！ユウはひらりと身をかわした！',
     'ミス！分身だった！スライムは素早く身をかわした！', '（影分身は、あと2回一緒に戦える）', '会心の一撃が2回！', 'つうこんの一撃が3回！', '魔力が2回暴走した！',
     hitSummary({ name: 'スライム', side: 'enemy', n: 3, hit: 2, sum: 60 }), hitSummary({ name: 'ユウ', side: 'ally', n: 3, hit: 1, sum: 7 }),
