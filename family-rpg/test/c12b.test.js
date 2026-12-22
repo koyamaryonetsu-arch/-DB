@@ -147,7 +147,7 @@ async function untilWin(bot, battle, flag, go, { mode0 = 'know', max = 6, fought
     if (won) return res;
     await tickN(bot.world, 40);
     await playReal(bot, o);
-    if (BOSS_HINTS[battle]?.length) assert.ok(said(bot, BOSS_HINTS[battle][0].slice(0, 6), v0), `${battle}: ノクトの ヒント`);
+    if (BOSS_HINTS[battle]?.length) assert.ok(said(bot, BOSS_HINTS[battle][Math.min(k, BOSS_HINTS[battle].length - 1)].slice(0, 6), v0), `${battle}: ノクトの ヒント`);
   }
   return res;
 }
