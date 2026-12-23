@@ -6,7 +6,7 @@ export function workerJob(j) {
 }
 
 // うらで 読まれた ときだけ はたらく（テストは ふつうに 読む）
-if (typeof WorkerGlobalScope !== 'undefined') {
+if (globalThis.WorkerGlobalScope) {
   self.onmessage = (e) => {
     const r = workerJob(e.data);
     self.postMessage(r, r.f ? [r.f.rgba.buffer] : []);
