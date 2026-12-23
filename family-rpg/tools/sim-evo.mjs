@@ -1,4 +1,4 @@
-// 第139回 M1: 進化した 仲間（data/monsters-evo.js）の 強さを、今の A・S ランクの 仲間と くらべる
+// 第139回 M1: 進化した 仲間（data/monsters-evo.js）・配合だけの 8しゅ（data/monsters-breed8.js。breed8）の 強さを、今の A・S ランクの 仲間と くらべる
 // つかいかた: node tools/sim-evo.mjs [1ボスの 回数] [しゅぞく,しゅぞく|all|pow]
 //   人2人（勇者・大神官）＋ しらべる 魔物 1ぴき ＋ 相ぼう 1ぴき（MATE。ない 時は ヴァルドラゴン）で、
 //   職業クエストの ボス（パーティーの Lv に 合わせて 強く なる。tools/sim-job-quests.mjs と 同じ）4つと 完全オートで 戦う
@@ -15,6 +15,7 @@ import { fullHeal, monsterPower } from '../public/js/shared/stats.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { MONSTER_FRIENDS, rankOf } from '../public/js/shared/data/companions.js';
 import { MONSTERS_EVO } from '../public/js/shared/data/monsters-evo.js';
+import { MONSTERS_BREED8 } from '../public/js/shared/data/monsters-breed8.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { jqBattleMod, jqPartyLv } from '../public/js/shared/data/jq-monsters.js';
 
@@ -27,7 +28,7 @@ const MATE = process.env.MATE || 'great_dragon', KIT = process.env.KIT || 'shop'
 const HARD = { 60: [3, 3.6], 100: [1.45, 1.2], 130: [1.9, 1.33] };
 const hard = (lv) => [Number(process.env.HPK || HARD[lv]?.[0] || 1.5), Number(process.env.ATKK || HARD[lv]?.[1] || 1.2)];
 const groupOf = (enc) => FIXED_ENCOUNTERS[enc].group.flatMap(([sp, n]) => Array(n).fill(sp));
-export const refs = (rank) => Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp] && !MONSTERS_EVO[sp] && rankOf(sp, MONSTERS) === rank);
+export const refs = (rank) => Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp] && !MONSTERS_EVO[sp] && !MONSTERS_BREED8[sp] && rankOf(sp, MONSTERS) === rank);
 
 const humanMemo = new Map();
 function human(job, lv) {
@@ -74,9 +75,9 @@ if (process.argv[1]?.endsWith('sim-evo.mjs')) {
     for (const r of ['A', 'S']) {
       for (const lv of LVS) { const v = refs(r).map((sp) => pow(sp, lv)).sort((a, b) => a - b); console.log(`${r} Lv${lv}: ${v[0]}〜${v.at(-1)}（まん中 ${v[v.length >> 1]}）`); }
     }
-    for (const sp of Object.keys(MONSTERS_EVO)) console.log(MONSTERS[sp].name, rankOf(sp, MONSTERS), LVS.map((lv) => pow(sp, lv)).join(' / '));
+    for (const sp of [...Object.keys(MONSTERS_EVO), ...Object.keys(MONSTERS_BREED8)]) console.log(MONSTERS[sp].name, rankOf(sp, MONSTERS), LVS.map((lv) => pow(sp, lv)).join(' / '));
   } else {
-    const list = WHAT === 'all' ? [...Object.keys(MONSTERS_EVO), ...refs('S')] : WHAT === 'A' || WHAT === 'S' ? refs(WHAT) : WHAT === 'evo' ? Object.keys(MONSTERS_EVO) : WHAT.split(',');
+    const list = WHAT === 'all' ? [...Object.keys(MONSTERS_EVO), ...refs('S')] : WHAT === 'A' || WHAT === 'S' ? refs(WHAT) : WHAT === 'evo' ? Object.keys(MONSTERS_EVO) : WHAT === 'breed8' ? Object.keys(MONSTERS_BREED8) : WHAT.split(',');
     for (const sp of list) {
       const out = [], uses = {};
       for (const lv of LVS) { const r = rate(sp, lv, N, process.env.USES ? uses : null); out.push(`Lv${lv} ${String(Math.round(r.win * 100)).padStart(3)}% ${r.sec.toFixed(0)}秒 残${(r.left * 100).toFixed(0)}%${TAC === 'best' ? `(${{ aggressive: 'ガ', variety: 'い', heal: '命' }[r.tac]})` : ''}`); }

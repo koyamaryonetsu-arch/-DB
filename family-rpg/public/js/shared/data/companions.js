@@ -75,6 +75,8 @@ import { FRIENDS_DQM, RECIPES_DQM, MATERIAL_RECIPES_DQM } from './companions-dqm
 import { FRIENDS_PRIZE } from './monsters-prize.js';
 // 第139回 M1: はじめの 仲間の 進化 12しゅ（monsters-evo.js）
 import { FRIENDS_EVO, EVOLVE_EVO } from './monsters-evo.js';
+// 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
+import { FRIENDS_BREED8, RECIPES_BREED8 } from './monsters-breed8.js';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
 import { MIX_TABLE, mixKey } from './breed-mix.js';
 
@@ -411,6 +413,8 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_DQM);
 Object.assign(MONSTER_FRIENDS, FRIENDS_PRIZE);
 // 第139回 M1: はじめの 仲間の 進化 12しゅ（Lv50・Lv100。monsters-evo.js）。もとの 6ぴきには evolve だけ 足す
 Object.assign(MONSTER_FRIENDS, FRIENDS_EVO);
+// 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
+Object.assign(MONSTER_FRIENDS, FRIENDS_BREED8);
 for (const [sp, ev] of Object.entries(EVOLVE_EVO)) MONSTER_FRIENDS[sp].evolve = ev;
 // しゅぞくごとの 装備の うわがき（上の GEAR）
 for (const [sp, g] of Object.entries(GEAR)) if (MONSTER_FRIENDS[sp]) MONSTER_FRIENDS[sp].gear = { ...g, ...(MONSTER_FRIENDS[sp].gear || {}) };
@@ -569,6 +573,8 @@ export const BREED_RECIPES = [
   ...RECIPES_DQM,
   // あたらしい 仲間モンスター（monsters-r23.js）
   ...RECIPES_R23,
+  // 第139回 M1: 配合だけで 会える 8しゅ（どちらの 親も Lv50 いじょう。monsters-breed8.js）
+  ...RECIPES_BREED8,
   ...RECIPES_R35,
 ];
 // 第44回: ミュウ（進化した ポケモン 2ひき ＋ ふしぎないでんし）
@@ -796,14 +802,15 @@ export function recipeHint(child, MONSTERS) {
 }
 
 // 酒場の うわさ: まだ 見たことがない 配合だけの 魔物の ヒント（弱い じゅんに n こ）
+//   第139回 M1: 両方の 親（しゅぞくで きまる 組み合わせ）を もう 知って いる 子が ほかに あれば、もう 1つ（強い 魔物の 会い方も うわさに 出る）
 export function breedRumors(c, MONSTERS, n = 3) {
   const know = bestiaryKnow(c);
-  return Object.keys(MONSTER_FRIENDS)
+  const list = Object.keys(MONSTER_FRIENDS)
     .filter((sp) => MONSTER_FRIENDS[sp].breedOnly && MONSTERS[sp] && know(sp) === 0 && !EVOLVE_FROM[sp])
-    .sort((x, y) => MONSTERS[x].lv - MONSTERS[y].lv)
-    .slice(0, n)
-    .map((sp) => recipeHint(sp, MONSTERS))
-    .filter(Boolean);
+    .sort((x, y) => MONSTERS[x].lv - MONSTERS[y].lv);
+  const top = list.slice(0, n);
+  const near = RECIPES_BREED8.find((r) => list.includes(r.child) && !top.includes(r.child) && know(r.a) > 0 && know(r.b) > 0);
+  return [...top, ...(near ? [near.child] : [])].map((sp) => recipeHint(sp, MONSTERS)).filter(Boolean);
 }
 
 // ずかんの ならび: ふつうの まもの（つよさじゅん）→ はいごう だけの まもの（つよさじゅん）→ ボス（client/ui/menu.js）

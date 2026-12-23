@@ -116,6 +116,8 @@ import { POKEMON_ABILITIES } from './abilities-pokemon.js';
 import { DQM_ABILITIES } from './abilities-dqm.js';
 // 第139回 M1: 進化した 仲間の 自分だけの 技 30（monsters-evo.js）
 import { EVO_ABILITIES } from './monsters-evo.js';
+// 第139回 M1: 配合だけで 会える 8しゅの 自分だけの 技 24（monsters-breed8.js）
+import { BREED8_ABILITIES } from './monsters-breed8.js';
 // 第51回 W: 気象予報士 → お天気キャスター → 天候をあやつる者の 技（abilities-weather.js）
 import { WEATHER_ABILITIES } from './abilities-weather.js';
 // 第51回 C3 の 幻の職業（宇宙一のおかん・はかいと創造の神・夢のスタジアム鉄道・天候の神）の 技（abilities-phantom-c.js）
@@ -832,6 +834,8 @@ Object.assign(ABILITIES, POKEMON_ABILITIES);
 Object.assign(ABILITIES, DQM_ABILITIES);
 // 第139回 M1: 進化した 仲間の 自分だけの 技（monsters-evo.js）
 Object.assign(ABILITIES, EVO_ABILITIES);
+// 第139回 M1: 配合だけで 会える 8しゅの 自分だけの 技（monsters-breed8.js）
+Object.assign(ABILITIES, BREED8_ABILITIES);
 // 第51回 W の 天気の 職業（abilities-weather.js）
 Object.assign(ABILITIES, WEATHER_ABILITIES);
 // 第51回 C3 の 幻の職業の 技（abilities-phantom-c.js）

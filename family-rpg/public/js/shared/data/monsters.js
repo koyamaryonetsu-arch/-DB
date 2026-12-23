@@ -91,6 +91,8 @@ import { MONSTERS_DQM } from './monsters-dqm.js';
 import { MONSTERS_PRIZE } from './monsters-prize.js';
 // 第139回 M1: はじめの 仲間の 進化 12しゅ（monsters-evo.js）
 import { MONSTERS_EVO } from './monsters-evo.js';
+// 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
+import { MONSTERS_BREED8 } from './monsters-breed8.js';
 // 第47回: 水の 属性（きまりで つける。data/water.js）
 import { applyWater } from './water.js';
 // 第110回 T班: 第3部の ボス 25戦の 数字（新しい 物さし。boss-r110.js）
@@ -421,6 +423,8 @@ Object.assign(MONSTERS, MONSTERS_DQM);
 Object.assign(MONSTERS, MONSTERS_PRIZE);
 // 第139回 M1: はじめの 仲間の 進化 12しゅ（進化で 生まれる。monsters-evo.js）
 Object.assign(MONSTERS, MONSTERS_EVO);
+// 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
+Object.assign(MONSTERS, MONSTERS_BREED8);
 // 第47回: 水の 効きぐあい（resist.water）を きまりで つける。いちばん さいごに（数えない 形の 魔物も ふくめる。色ちがいは もとを うけつぐ）
 applyWater(MONSTERS);
 // 第110回 T班: 第3部の ボス 25戦の 数字を かさねる（新しい 物さし。boss-r110.js）
