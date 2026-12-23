@@ -122,13 +122,16 @@ test('出る 所: 章の クリアの 後だけ・その 地方の 歩ける マ
 });
 
 // ───────────── しかけ・戦い ─────────────
-const NEXT = { nushi_ginga: 'chant', nushi_okami: 'tele', nushi_kame: 'stance', nushi_sakura: 'chant', nushi_kagami: 'reflect' };
+const TRICK = ['telegraph', 'reflect', 'stance', 'burrow'];
+const NEXT = { nushi_ginga: 'chant', nushi_okami: 'tele', nushi_kame: 'stance', nushi_sakura: 'chant', nushi_kagami: 'reflect', nushi_tori: 'tele', nushi_kujira: 'burrow', nushi_robo: 'tele', nushi_ryu: 'chant', nushi_futago: 'tele' };
 test('しかけ: 1ぴき 1つ。前ぶれが ある（ためる・止められる 技・反撃・はね返し）。敵も 自分だけの 技を 3つ いじょう 使う', () => {
   for (const [sp, kind] of Object.entries(NEXT)) {
-    const w = MONSTERS[nushiFoe(sp)], acts = w.actions.map((a) => a.id), trick = acts.filter((id) => id.startsWith('mnu_') && ['telegraph', 'reflect', 'stance'].some((k) => partsOf(ABILITIES[id]).some((p) => p.type === k)));
+    const w = MONSTERS[nushiFoe(sp)], acts = w.actions.map((a) => a.id), trick = acts.filter((id) => id.startsWith('mnu_') && TRICK.some((k) => partsOf(ABILITIES[id]).some((p) => p.type === k)));
     assert.equal(trick.length, 1, `${sp} ${trick}`);
-    const e = partsOf(ABILITIES[trick[0]]).find((p) => ['telegraph', 'reflect', 'stance'].includes(p.type));
+    let e = partsOf(ABILITIES[trick[0]]).find((p) => TRICK.includes(p.type));
     assert.equal(e.type === 'telegraph' ? (e.chant ? 'chant' : 'tele') : e.type, kind, sp);
+    // つづく 前ぶれ（3・2・1 など）は さいごの 技まで たどる
+    while (ABILITIES[e.next]?.effect.type === 'telegraph') e = ABILITIES[e.next].effect;
     if (e.next) assert.ok(ABILITIES[e.next] && (ABILITIES[e.next].fxAs || OWN[e.next]), e.next);
     const mine = new Set([...acts, e.next].map((id) => ABILITIES[id]?.fxAs || id).filter((id) => OWN[id]));
     assert.ok(mine.size >= 2, `${sp}: ${[...mine]}`);

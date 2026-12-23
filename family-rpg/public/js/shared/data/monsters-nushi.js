@@ -17,7 +17,7 @@ const ST = { sleep: 0.4, poison: 0.4, confuse: 0.4, paralyze: 0.5 };
 export const MONSTERS_NUSHI = {
   nushi_ginga: mon({
     name: '銀河ぷるりん', lv: 115, hp: 3000, mp: 600, str: 330, def: 330, agi: 280, mag: 400,
-    race: 'slime', size: 'l', hit: 'magic', art: 'pururin', artScale: 2.0, tint: { hueTo: 262, sat: 1.1, light: 0.78 },
+    race: 'slime', size: 'l', hit: 'magic', art: 'pururin', artScale: 2.5, tint: { hueTo: 262, sat: 1.1, light: 0.78 },
     resist: { ...ST, light: 0.6, dark: 0.6 },
     desc: '体の中で、小さな銀河がゆっくり回っているぷるりん。耳をあてると、遠い星の歌が聞こえる。',
   }),
@@ -35,7 +35,7 @@ export const MONSTERS_NUSHI = {
   }),
   nushi_sakura: mon({
     name: '千年桜の主', lv: 135, hp: 3300, mp: 640, str: 260, def: 360, agi: 200, mag: 380,
-    race: 'plant', size: 'xl', hit: 'magic', art: 'elder_treant', artScale: 1.0, tint: { hueTo: 335, sat: 0.75, light: 1.2 },
+    race: 'plant', size: 'xl', hit: 'magic', art: 'elder_treant', box: [88, 94], tint: { hueTo: 335, sat: 0.75, light: 1.2 },
     resist: { ...ST, fire: 1.3, ice: 0.8, wind: 0.7 },
     desc: '花びらの衣をまとった、桜の大木のおじいさん。千年分の春を覚えていて、昔話を始めると朝になる。',
   }),
@@ -44,6 +44,36 @@ export const MONSTERS_NUSHI = {
     race: 'demon', size: 'l', hit: 'slash', art: 'mirror_knight', artScale: 1.5, tint: { hueTo: 280, sat: 0.9, light: 0.8 },
     resist: { ...ST, light: 0.5, dark: 0.5, blast: 1.3 },
     desc: '割れた鏡のよろいを着た魔王。映った顔が、みんなちがうことを考えているので、一人でも会議ができる。',
+  }),
+  nushi_tori: mon({
+    name: '虹の大鳥', lv: 150, hp: 3200, mp: 620, str: 300, def: 340, agi: 400, mag: 420,
+    race: 'spirit', size: 'xl', hit: 'magic', art: 'phoenix', box: [96, 84], tint: { hueTo: 190, sat: 0.8, light: 1.2 },
+    resist: { ...ST, wind: 0.4, light: 0.6, dark: 1.3 },
+    desc: '尾が七色の光の帯になっている大きな鳥。雨上がりの虹は、この鳥が空を一回りしたあと。',
+  }),
+  nushi_kujira: mon({
+    name: '星の骨くじら', lv: 158, hp: 4400, mp: 520, str: 440, def: 420, agi: 160, mag: 500,
+    race: 'undead', size: 'xl', hit: 'bash', art: 'sand_whale', box: [104, 70], tint: { hueTo: 232, sat: 0.5, light: 1.15 },
+    resist: { ...ST, dark: 0.4, ice: 0.7, light: 1.3 },
+    desc: '骨の間に星空がつまっているくじら。海だと思って泳いでいたら、いつのまにか空だった。気にしていない。',
+  }),
+  nushi_robo: mon({
+    name: 'キズナオー', lv: 165, hp: 3900, mp: 260, str: 600, def: 560, agi: 220, mag: 200,
+    race: 'material', size: 'xl', hit: 'bash', art: 'c12c_guard', box: [80, 96], tint: { hueTo: 210, sat: 1.3, light: 1.1 },
+    resist: { ...ST, poison: 0, fire: 0.7, ice: 0.7, bolt: 1.3 },
+    desc: '消防車、電車、飛行機、ショベルカー、船。5つの乗り物が合体した巨人。だれが頭になるかは、毎朝じゃんけんで決める。',
+  }),
+  nushi_ryu: mon({
+    name: '星渡りの竜', lv: 172, hp: 3400, mp: 900, str: 380, def: 400, agi: 330, mag: 640,
+    race: 'dragon', size: 'xl', hit: 'magic', art: 'water_dragon', box: [104, 86], tint: { hueTo: 238, sat: 0.9, light: 0.75 },
+    resist: { ...ST, light: 0.5, dark: 0.7, ice: 1.3 },
+    desc: '夜空の色をした、細長い竜。流れ星のひげが光った時に願い事を言うと、「ふむ」と返事をしてくれる。',
+  }),
+  nushi_futago: mon({
+    name: '白夜と極夜', lv: 180, hp: 3700, mp: 480, str: 480, def: 400, agi: 420, mag: 480,
+    race: 'dragon', size: 'xl', hit: 'bite', art: 'thunder_dragon', box: [100, 92], tint: { hueTo: 250, sat: 0.4, light: 1.1 },
+    resist: { ...ST, light: 0.6, dark: 0.6, bolt: 1.3 },
+    desc: '白い竜が白夜で、黒い竜が極夜。明けない昼としずまない月を取り合って千年けんか中だが、ねる時はくっついている。',
   }),
 };
 
@@ -55,6 +85,13 @@ export const NUSHI = [
   { id: 'kame', sp: 'nushi_kame', map: 'c12b_sea', zone: 't12b_sea', area: [18, 0, 36, 30], need: 'c12_act2', lv: 128, glow: '#6af0c0', item: 'nu_mark_kame', land: '大うずの消えた、広い海', bg: 'c12b_ocean_night' },
   { id: 'sakura', sp: 'nushi_sakura', map: 'kumoi', zone: 't5_kumoi', area: [28, 10, 12, 28], need: 'c12_act4', lv: 135, glow: '#ffa8d0', item: 'nu_mark_sakura', land: '雲の下の、クモイ地方', bg: 'kumoi_night' },
   { id: 'kagami', sp: 'nushi_kagami', map: 'c13b_field', zone: 't13b_road', area: [18, 0, 40, 40], need: 'c13_act2', lv: 142, glow: '#c0e8ff', item: 'nu_mark_kagami', land: '明かりの国へ続く、北の暗い道', bg: 'c13b_road_night' },
+  // 後の 5ひきは、ぜんぶ 今の 物語の さいご（四つの王の約束）の クリアの 後だけ
+  { id: 'tori', sp: 'nushi_tori', map: 'c13a_road', zone: 't13a_road', area: [4, 10, 34, 24], need: 'c13_act4', lv: 150, glow: '#ff9ad8', item: 'nu_mark_tori', land: '実りの国へ続く、麦の道', bg: 'c13a_road_night' },
+  { id: 'kujira', sp: 'nushi_kujira', map: 'c11_sea', zone: 't11a_sea', area: [2, 38, 38, 46], need: 'c13_act4', lv: 158, glow: '#9ad0ff', item: 'nu_mark_kujira', land: '島がうかぶ、星の海', bg: 'c11a_deck_night' },
+  { id: 'robo', sp: 'nushi_robo', map: 'south', zone: 's_pdesert', area: [66, 66, 72, 30], need: 'c13_act4', lv: 165, glow: '#ffb04a', item: 'nu_mark_robo', land: 'コガネ地方の、東の砂漠', bg: 'desert_night' },
+  { id: 'ryu', sp: 'nushi_ryu', map: 'c13c_field', zone: 't13c_road', area: [20, 18, 38, 20], need: 'c13_act4', lv: 172, glow: '#8aa0ff', item: 'nu_mark_ryu', land: '魔法の国へ続く、西の山道', bg: 'c13c_road_night' },
+  // 千年前: 時の砂時計で いつでも 行ける（シロガネ地方の 地上 ⇔ 千年前）
+  { id: 'futago', sp: 'nushi_futago', map: 'c7i_snow', zone: 't7_snow', area: [6, 48, 44, 18], need: 'c13_act4', lv: 180, glow: '#ffffff', item: 'nu_mark_futago', land: '千年前のシロガネの雪原', bg: 'snowfield_night' },
 ];
 export const NUSHI_BY_ID = Object.fromEntries(NUSHI.map((n) => [n.id, n]));
 export const NUSHI_BY_SP = Object.fromEntries(NUSHI.map((n) => [n.sp, n]));
@@ -66,13 +103,18 @@ export const nushiEnc = (n) => `nushi_${n.id}`;
 export const nushiFlag = (n) => `nu_${n.id}`;
 
 // ───────────── しるし（大事な物）─────────────
-const RACE = { ginga: 'スライム系', okami: 'けもの系', kame: 'けもの系', sakura: '植物系', kagami: '悪魔系' };
+const RACE = { ginga: 'スライム系', okami: 'けもの系', kame: 'けもの系', sakura: '植物系', kagami: '悪魔系', tori: '精霊系', kujira: 'ゾンビ系', robo: '物質系', ryu: 'ドラゴン系', futago: 'ドラゴン系' };
 const MARK = {
   ginga: ['銀河のしるし', 'ぎんがのしるし', '小さな銀河が、中でくるくる回る玉'],
   okami: ['欠けた月のしるし', 'かけたつきのしるし', '大きな歯形の付いた、月のかけら'],
   kame: ['島のしるし', 'しまのしるし', '木が1本だけ生えた、てのひらにのる島'],
   sakura: ['千年桜のしるし', 'せんねんざくらのしるし', 'いつまでもかれない、桜の小枝'],
   kagami: ['鏡のしるし', 'かがみのしるし', '自分だけ、少しおくれて動く小さな鏡'],
+  tori: ['虹のしるし', 'にじのしるし', '見る向きで色が変わる、大きな羽'],
+  kujira: ['星くじらのしるし', 'ほしくじらのしるし', 'のぞくと星空が見える、小さな骨の輪'],
+  robo: ['きずなのしるし', 'きずなのしるし', '5つの乗り物の絵がかいてある、丸いバッジ'],
+  ryu: ['流れ星のしるし', 'ながれぼしのしるし', 'まだ少し温かい、流れ星の竜のひげ'],
+  futago: ['昼と夜のしるし', 'ひるとよるのしるし', '白いうろこと黒いうろこが、くるくる回る輪'],
 };
 export const NUSHI_ITEMS = Object.fromEntries(NUSHI.map((n) => [n.item, {
   name: MARK[n.id][0], type: 'key',
@@ -120,6 +162,41 @@ export const FRIENDS_NUSHI = {
     learn: [[1, 'nu_kagami_1'], [8, 'manusa'], [20, 'm_trick_light'], [35, 'mahoton'], [50, 'nu_kagami_2'], [65, 'm_arcane_burst'], [80, 'sg_mahyado'], [95, 'nu_kagami_3'], [120, 'nu_kagami_4']],
     gear: { weapons: ['sword', 'staff'], armor: ['cloth', 'heavy'], shield: true, head: 'helm' },
     note: '鏡の主。みんなの前に立って攻撃を跳ね返し、いくつもの顔で敵を弱らせる。',
+  }),
+  nushi_tori: SS({
+    names: ['ナナイロ', 'レイン', 'にじまる', 'アーチ'], hint: hint('tori'),
+    growth: { hp: 1.3, mp: 1.25, str: 0.8, def: 1.15, agi: 1.42, mag: 1.28, heal: 1.25 },
+    learn: [[1, 'nu_tori_1'], [8, 'bagima'], [20, 'behoimi'], [35, 'piorimu'], [50, 'nu_tori_2'], [65, 'behomara'], [80, 'sg_bagikurosu'], [95, 'nu_tori_3'], [120, 'nu_tori_4']],
+    gear: { weapons: ['fan', 'staff'], armor: ['cloth', 'robe'], shield: false, head: false },
+    note: '虹をかける鳥の主。七色の光で、みんなをまとめて強くする。',
+  }),
+  nushi_kujira: SS({
+    names: ['ホシクジ', 'ボーン', 'うみぼし', 'ざぶーん'], hint: hint('kujira'),
+    growth: { hp: 1.8, mp: 1.2, str: 1.25, def: 1.2, agi: 0.65, mag: 1.55, heal: 0.5 },
+    learn: [[1, 'nu_kujira_1'], [8, 'm_soul_chill'], [20, 'm_stomp'], [35, 'm_king_press'], [50, 'nu_kujira_2'], [65, 'm_wraith_mist'], [80, 'sg_mahyado'], [95, 'nu_kujira_3'], [120, 'nu_kujira_4']],
+    gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
+    note: '夜空を泳ぐくじらの主。動きはゆっくりでも、一度動けば敵全体を丸ごと巻きこむ。',
+  }),
+  nushi_robo: SS({
+    names: ['キズナン', 'ゴーゴー', 'ガッタイ', 'ハタラキ'], hint: hint('robo'),
+    growth: { hp: 1.6, mp: 0.75, str: 1.75, def: 1.6, agi: 0.9, mag: 0.6, heal: 0.6 },
+    learn: [[1, 'nu_robo_1'], [8, 'kabau'], [20, 'm_harden'], [35, 'm_stomp'], [50, 'nu_robo_2'], [65, 'm_gold_punch'], [80, 'gd_wall'], [95, 'nu_robo_3'], [120, 'nu_robo_4']],
+    gear: { weapons: ['hammer', 'axe'], armor: ['heavy'], shield: true, head: 'helm' },
+    note: '5つの乗り物が合体したロボの主。みんなの前に立ち、力をためて大きな一発をたたきこむ。',
+  }),
+  nushi_ryu: SS({
+    names: ['ナガレ', 'ミルキー', 'セイガ', 'ひげぼし'], hint: hint('ryu'),
+    growth: { hp: 1.3, mp: 1.6, str: 0.85, def: 1.15, agi: 1.2, mag: 1.85, heal: 0.6 },
+    learn: [[1, 'nu_ryu_1'], [8, 'hyadaruko'], [20, 'mk_raiden'], [35, 'iora'], [50, 'nu_ryu_2'], [65, 'merazoma'], [80, 'sg_mahyado'], [95, 'nu_ryu_3'], [120, 'nu_ryu_4']],
+    gear: { weapons: ['staff'], armor: ['cloth', 'robe'], shield: false, head: false },
+    note: '星と星の間を渡る竜の主。だれよりも強い呪文で、夜空の星を呼ぶ。',
+  }),
+  nushi_futago: SS({
+    names: ['ビャクヤ', 'オセロ', 'アサトヨ', 'モノクロ'], hint: hint('futago'),
+    growth: { hp: 1.4, mp: 1.1, str: 1.4, def: 1.1, agi: 1.55, mag: 1.35, heal: 0.6 },
+    learn: [[1, 'nu_futago_1'], [8, 'm_dragon_claw'], [20, 'm_blaze'], [35, 'dq_dark_breath'], [50, 'nu_futago_2'], [65, 'm_jade_flare'], [80, 'dk_ikari'], [95, 'nu_futago_3'], [120, 'nu_futago_4']],
+    gear: { weapons: ['claw', 'sword'], armor: ['cloth', 'heavy'], shield: false, head: false },
+    note: '白と黒の、双子の竜の主。1回の力は少し弱いけれど、代わりばんこに2回動く。',
   }),
 };
 
@@ -252,6 +329,132 @@ export const NUSHI_ABILITIES = {
     cast: '気がつくと、前も後ろも鏡…。{a}の部屋へようこそ！', anim: 'blast2',
   },
 
+  // ───── 虹の大鳥: みんなを 強くする（虹）─────
+  nu_tori_1: {
+    name: '七色の羽かざり', kana: 'なないろのはねかざり', kind: 'monster', mp: 4, target: 'ally', role: 'sup',
+    effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.2, dur: 30 },
+    desc: '虹色の羽を1本、頭にさしてあげる。仲間1人の攻撃力とかしこさを上げる。',
+    cast: '{a}が、虹色の羽を1本、そっとさしてくれた。', anim: 'heal_dance',
+  },
+  nu_tori_2: {
+    name: '虹の羽ばたき', kana: 'にじのはばたき', kind: 'monster', mp: 15, target: 'enemies',
+    effect: { type: 'magic', element: 'light', base: [72, 86], thr: 55, status: { status: 'blind', chance: 0.3, turns: [2, 3] } },
+    desc: '大きなつばさで、七色の風を起こす。敵全体に光のダメージ。目がちかちかすることもある。',
+    cast: '{a}が、大きくひと羽ばたき。七色の風が、ごうっと吹いた！', anim: 'wind_petal',
+  },
+  nu_tori_3: {
+    name: '雨上がりの歌', kana: 'あめあがりのうた', kind: 'monster', mp: 22, target: 'allies', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'cure', statuses: ['poison', 'sleep', 'paralyze', 'confuse', 'silence', 'blind'] }, { type: 'buff', stats: ['def', 'agi'], mult: 1.3, dur: 45 }, { type: 'regen', base: [30, 36], thr: 60, dur: 35 }] },
+    desc: '雨を上がらせる歌を歌う。仲間全員の悪い状態を治し、守備力と素早さを上げる。HPも少しずつ回復する。',
+    cast: '{a}が歌うと、雨雲がすうっと消えて、お日様が顔を出した！', anim: 'heal_dance',
+  },
+  nu_tori_4: {
+    name: '七色の大空', kana: 'なないろのおおぞら', kind: 'monster', mp: 38, target: 'allies', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'mag', 'def', 'agi'], mult: 1.35, dur: 50 }, { type: 'heal', base: [90, 110], thr: 75 }] },
+    desc: '空いっぱいに、大きな虹をかける。仲間全員の攻撃力・かしこさ・守備力・素早さを大きく上げ、HPも回復する。',
+    cast: '{a}が、空の端から端まで飛んだ。\nその後ろに…見たこともない、大きな虹！！', anim: 'kizuna_wall',
+  },
+  // ───── 星の骨くじら: 全体に 大きい（星の 海）─────
+  nu_kujira_1: {
+    name: '星くずしおふき', kana: 'ほしくずしおふき', kind: 'monster', mp: 4, target: 'enemies',
+    effect: { type: 'magic', element: 'dark', base: [11, 15], thr: 10 },
+    desc: '頭の上から、星くずをぷしゅーっと吹き上げる。敵全体に闇の小さなダメージ。',
+    cast: 'ぷしゅーっ！{a}の頭から、星くずが吹き上がった！', anim: 'big_wave',
+  },
+  nu_kujira_2: {
+    name: '夜空の大波', kana: 'よぞらのおおなみ', kind: 'monster', mp: 16, target: 'enemies',
+    effect: { type: 'magic', element: 'ice', base: [78, 92], thr: 55, debuff: { stat: 'agi', mult: 0.8, dur: 25, chance: 0.5 } },
+    desc: '骨の尾で夜空をたたいて、星の波を起こす。敵全体に氷のダメージ。素早さを下げることもある。',
+    cast: '{a}の尾が、夜空をばしゃんとたたいた！\n空が…波打った！？', anim: 'big_wave',
+  },
+  nu_kujira_3: {
+    name: '丸ごとひとのみ', kana: 'まるごとひとのみ', kind: 'monster', mp: 24, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'dark', base: [140, 160], thr: 78 }, { type: 'status', status: 'confuse', chance: 0.35, turns: [1, 3], quiet: true }] },
+    desc: '大きな口で丸ごと飲み込み、おなかの星空でくるくる回して、吐き出す。敵全体に闇の大ダメージ。混乱させることもある。',
+    cast: '{a}が、あーーんと大きな口を開けた…！', anim: 'void',
+  },
+  nu_kujira_4: {
+    name: '星海大ジャンプ', kana: 'せいかいだいじゃんぷ', kind: 'monster', mp: 38, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'void', base: [196, 222], thr: 85 }, { type: 'debuff', stat: 'atk', mult: 0.8, dur: 30, chance: 0.6 }] },
+    desc: '星の海から高くはねて、銀河のしぶきと一緒に落ちる。敵全体に、どんな敵にも効く大ダメージ。攻撃力を下げることもある。',
+    cast: '{a}が、星の海の底から、高く、高くはねた！！', anim: 'blast2',
+  },
+  // ───── キズナオー: ためて 大きい・かばう（5つの 乗り物）─────
+  nu_robo_1: {
+    name: 'びよよんパンチ', kana: 'びよよんぱんち', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'phys', mult: 1.3 },
+    desc: '腕のばねが、びよよーんと伸びる。敵1体にダメージ。',
+    cast: '{a}の腕が、びよよーーんと伸びた！', anim: 'smash',
+  },
+  nu_robo_2: {
+    name: 'みんなの大きな盾', kana: 'みんなのおおきなたて', kind: 'monster', mp: 12, target: 'self', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'cover', target: 'self', all: true, defMult: 1.5 }, { type: 'buff', stat: 'def', mult: 1.4, dur: 40 }] },
+    desc: 'ショベルと船を合わせた、大きな盾を構える。自分の守備力を上げて、仲間全員への攻撃を代わりに受ける。',
+    cast: '{a}「ミンナ、ウシロニ、カクレテ！」\nガシャン！大きな盾ができた。', anim: 'charge',
+  },
+  nu_robo_3: {
+    name: 'エンジン全開', kana: 'えんじんぜんかい', kind: 'monster', mp: 14, target: 'self', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.5 }, { type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 45 }] },
+    desc: '5つのエンジンを、一度に回す。次の攻撃の力が2.5倍になり、自分の攻撃力と素早さも上がる。',
+    cast: 'ブルン、ブルン、ブオオーーン！！\n{a}の5つのエンジンが、全部回った！', anim: 'warcry',
+  },
+  nu_robo_4: {
+    name: '五台大合体', kana: 'ごだいだいがったい', kind: 'monster', mp: 32, target: 'enemy',
+    effect: { type: 'phys', mult: 2.7, ignoreDef: 0.25 },
+    desc: '消防車、電車、飛行機、ショベルカー、船、全員集合！合体して、必殺の一発。敵1体に、とても大きなダメージ。',
+    cast: '「消防車！」「電車！」「飛行機！」「ショベルカー！」「船！」\n五台、大合体！！{a}、参上！', anim: 'gigabreak',
+  },
+  // ───── 星渡りの竜: 呪文（流れ星）─────
+  nu_ryu_1: {
+    name: '流れ星のひげ', kana: 'ながれぼしのひげ', kind: 'monster', mp: 4, target: 'enemy', spellLike: true,
+    effect: { type: 'magic', element: 'light', base: [22, 28], thr: 12 },
+    desc: 'ひげをぴんとはじいて、小さな流れ星を飛ばす。敵1体に光のダメージ。',
+    cast: '{a}がひげをはじくと、小さな流れ星が飛んだ！', anim: 'holy',
+  },
+  nu_ryu_2: {
+    name: '願い事を三回', kana: 'ねがいごとをさんかい', kind: 'monster', mp: 8, target: 'self', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'mag', mult: 1.5, dur: 55 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 55 }] },
+    desc: '流れ星が消える前に、早口で願い事を三回言う。自分のかしこさがとても上がり、素早さも上がる。',
+    cast: '{a}「星よ星よ星よ、力を力を力を！」\n…間に合った！', anim: 'charge',
+  },
+  nu_ryu_3: {
+    name: '隕石投げ', kana: 'いんせきなげ', kind: 'monster', mp: 26, target: 'enemy', spellLike: true,
+    effect: { type: 'magic', element: 'blast', base: [240, 266], thr: 85 },
+    desc: '落ちてきた隕石を尾で受け止めて、思い切り投げつける。敵1体に爆発の大ダメージ。',
+    cast: '空から、真っ赤な隕石が落ちてきた！\n{a}は、尾でひょいと受け止めて…投げた！', anim: 'blast2',
+  },
+  nu_ryu_4: {
+    name: '星渡り大流星群', kana: 'ほしわたりだいりゅうせいぐん', kind: 'monster', mp: 42, target: 'enemies', spellLike: true,
+    effect: { type: 'magic', element: 'light', base: [206, 234], thr: 88 },
+    desc: '夜空を丸く一回りして、数え切れない流れ星を呼ぶ。敵全体に光の大ダメージ。',
+    cast: '{a}が、夜空を大きく一回りした。\n一つ、二つ、三つ…星が、全部、流れ始めた！！', anim: 'blast2',
+  },
+  // ───── 白夜と極夜: 2回 動く（弱めの 2回）─────
+  nu_futago_1: {
+    name: '白黒ガブガブ', kana: 'しろくろがぶがぶ', kind: 'monster', mp: 3, target: 'enemy',
+    effect: { type: 'phys', mult: 0.62, hits: 2, atbAfter: 20 },
+    desc: '白い竜がかぷり、黒い竜がかぷり。敵1体に2回ダメージ。次の番が、少し早く来る。',
+    cast: '{a}「お先に！」「次、ぼく！」\n白い竜がガブリ！黒い竜もガブリ！', anim: 'slash_heavy',
+  },
+  nu_futago_2: {
+    name: '白い息と黒い息', kana: 'しろいいきとくろいいき', kind: 'monster', mp: 16, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [40, 48], thr: 55 }, { type: 'magic', element: 'dark', base: [40, 48], thr: 55 }] },
+    desc: '白い光の息と、黒い闇の息を順番にはく。敵全体に、光と闇の2回のダメージ。',
+    cast: '{a}が、大きく息を吸った。\n白い竜がふうーーっ！黒い竜もふうーーっ！', anim: 'void',
+  },
+  nu_futago_3: {
+    name: '昼と夜の交代', kana: 'ひるとよるのこうたい', kind: 'monster', mp: 14, target: 'self', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'mag', 'agi'], mult: 1.3, dur: 50 }, { type: 'atbSet', value: 100, msg: '{t}は、もう一度すぐに動ける！' }] },
+    desc: '片方が休んで、片方が前に出る。自分の攻撃力・かしこさ・素早さが上がり、すぐにもう一度動ける。',
+    cast: '{a}「つかれた。交代。」「よしきた！」\n白い竜と黒い竜が、ぱっと入れ替わった！', anim: 'warcry',
+  },
+  nu_futago_4: {
+    name: '太陽と月の輪', kana: 'たいようとつきのわ', kind: 'monster', mp: 38, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [94, 108], thr: 85 }, { type: 'magic', element: 'dark', base: [94, 108], thr: 85 }, { type: 'atbSet', target: 'self', value: 30, msg: '{t}は、まだ動けそうだ！' }] },
+    desc: '2ひきが空で輪になって、太陽と月を重ねる。敵全体に、光と闇の2回の大ダメージ。次の番も、少し早く来る。',
+    cast: '{a}が、空でくるりと輪になった。\nこの時だけは…けんかをしない！！', anim: 'blast2',
+  },
+
   // ───────────── 敵の 時だけの 技（しかけの 前ぶれ など）。fxAs … 絵を 借りる 技（skfx-m3.js）─────────────
   mnu_ginga_tame: {
     name: '銀河が回り始めた', kind: 'monster', mp: 0, target: 'self',
@@ -298,6 +501,71 @@ export const NUSHI_ABILITIES = {
     effect: { type: 'reflect', kind: 'glow' }, cast: '{a}のよろいの鏡が、一斉にかがやき出した…！', anim: 'charge',
     desc: '次の番まで、呪文を跳ね返す。武器や、呪文ではない技で攻めよう。',
   },
+  mnu_tori_ame: {
+    name: '雨を呼ぶ', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mnu_tori_niji', windup: 25 }, cast: 'ぽつ、ぽつ…{a}が鳴くと、雨がふり始めた。\n（雨が上がると、虹で強くなってしまう！今のうちに備えよう）', anim: 'charge',
+    desc: '次の番に虹がかかって、力が上がる。強くなった力は、打ち消す技で消せる。',
+  },
+  mnu_tori_niji: {
+    name: '七色の虹', kind: 'monster', mp: 0, target: 'self', fxAs: 'nu_tori_4',
+    effect: { type: 'buff', stats: ['atk', 'mag'], mult: 1.5, dur: 26 }, cast: '雨が上がって、大きな虹がかかった！\n{a}の羽が、七色に光り出す…！', anim: 'charge',
+    desc: '虹の光で、攻撃力とかしこさが大きく上がる。打ち消す技で消すか、守りながら時間がたつのを待とう。',
+  },
+  mnu_kujira_moguru: {
+    name: '夜空にもぐる', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'burrow', next: 'mnu_kujira_nomu', warnLines: ['頭の上の星が、ぐらりとゆれた…！（来る！身を守ろう！）'] }, cast: '{a}は、夜空の深い所へ、ざぶんともぐった…！', anim: 'burrow',
+    desc: '次の番まで、ねらえない。もどってくる時に「丸ごとひとのみ」。',
+  },
+  mnu_kujira_nomu: {
+    name: '丸ごとひとのみ', kind: 'monster', mp: 0, target: 'enemies', fxAs: 'nu_kujira_3',
+    effect: { type: 'magic', element: 'dark', base: [138, 156], thr: 78 }, cast: 'ざばあっ！{a}が、大きな口を開けて飛び出した！！', anim: 'void',
+    desc: '夜空の底から飛び出して、みんなを飲み込む大ダメージ。身を守れば、たえられる。',
+  },
+  mnu_robo_3: {
+    name: 'カウントダウン', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mnu_robo_2' }, cast: '{a}「ガッタイ、スルヨ。」\n消防車と電車が、走ってきた！「サン！」', anim: 'charge',
+    desc: '3、2、1と数えた後に「五台大合体」。その間は攻撃してこないので、回復と守りの準備をしよう。',
+  },
+  mnu_robo_2: {
+    name: 'カウントダウン', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mnu_robo_1' }, cast: '飛行機とショベルカーが、やってきた！\n{a}「ニィ！」', anim: 'charge',
+    desc: '「五台大合体」まで、あと2つ。',
+  },
+  mnu_robo_1: {
+    name: 'カウントダウン', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mnu_robo_go' }, cast: '最後に、船がやってきた！\n{a}「イチ！」（次が来る！身を守ろう！）', anim: 'charge',
+    desc: '次の番に「五台大合体」。身を守ろう。',
+  },
+  mnu_robo_go: {
+    name: '五台大合体', kind: 'monster', mp: 0, target: 'enemies', fxAs: 'nu_robo_4',
+    effect: { type: 'phys', mult: 1.4 }, cast: '「消防車！」「電車！」「飛行機！」「ショベルカー！」「船！」\n五台、大合体！！{a}の必殺の一発！', anim: 'gigabreak',
+    desc: '合体した大きな力で、みんなに大ダメージ。身を守れば、たえられる。',
+  },
+  mnu_ryu_uta: {
+    name: '星を呼ぶ呪文', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mnu_ryu_ochiru', chant: 0.05, windup: 40 }, cast: '{a}が、夜空に向かって呪文を唱え始めた…！\n星が、1つずつ、またたきを止める。', anim: 'charge',
+    desc: '次の番に「星渡り大流星群」。大きなダメージを与えるか、呪文を封じると止まる。',
+  },
+  mnu_ryu_ochiru: {
+    name: '星渡り大流星群', kind: 'monster', mp: 0, target: 'enemies', fxAs: 'nu_ryu_4', spellLike: true,
+    effect: { type: 'magic', element: 'light', base: [170, 190], thr: 88 }, cast: '{a}の呪文が完成した！\n星が…全部、落ちてくる！！', anim: 'blast2',
+    desc: '夜空の星を全部落とす呪文。みんなに、とても大きなダメージ。',
+  },
+  mnu_futago_wa: {
+    name: '輪になって回る', kind: 'monster', mp: 0, target: 'self',
+    effect: { type: 'telegraph', next: 'mnu_futago_hiru', windup: 30 }, cast: '白い竜と黒い竜が、輪になって回り始めた…！\n（白い光と黒い闇が、続けて2回来る！）', anim: 'charge',
+    desc: '次の番に白い光、その次の番に黒い闇。2回続けて身を守ろう。',
+  },
+  mnu_futago_hiru: {
+    name: '白夜の光', kind: 'monster', mp: 0, target: 'enemies', fxAs: 'nu_futago_2',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'light', base: [84, 96], thr: 85 }, { type: 'telegraph', next: 'mnu_futago_yoru' }] }, cast: '白い竜が、明けない昼の光を放った！\n（黒い竜も、息を吸い込んでいる…！）', anim: 'holy',
+    desc: '白い光で、みんなに大きなダメージ。次は、黒い闇が来る。',
+  },
+  mnu_futago_yoru: {
+    name: '極夜の闇', kind: 'monster', mp: 0, target: 'enemies', fxAs: 'nu_futago_4',
+    effect: { type: 'magic', element: 'dark', base: [104, 118], thr: 85 }, cast: '黒い竜が、明けない夜の闇を放った！', anim: 'void',
+    desc: '黒い闇で、みんなに大ダメージ。白い光を受けた後なので、回復もしておこう。',
+  },
 };
 
 // ───────────── 戦う 相手の すがた（数えない 形）─────────────
@@ -323,7 +591,7 @@ const FOE_K = 1.18; // 戦う 時は 少し 大きい（細かい 絵 MON_FINE[�
 const foe = (sp, o) => {
   const m = MONSTERS_NUSHI[sp];
   return {
-    ...m, breedOnly: undefined, boss: true, size: 'xl', mp: 9999, drops: { common: ['seed_hp', 4], rare: ['seed_hp', 32] }, soft: { from: 0.6, k: 0.4, top: 0.9 }, artScale: Math.round((m.artScale || 1) * FOE_K * 100) / 100, fineAs: sp, fineK: FOE_K, nushi: true,
+    ...m, breedOnly: undefined, boss: true, size: 'xl', mp: 9999, drops: { common: ['seed_hp', 4], rare: ['seed_hp', 32] }, soft: { from: 0.6, k: 0.4, top: 0.9 }, artScale: Math.round((m.artScale || 1) * FOE_K * 100) / 100, box: m.box?.map((v) => Math.round(v * FOE_K)), fineAs: sp, fineK: FOE_K, nushi: true,
     ...o, resist: { ...m.resist, ...BOSS_ST, ...(o.resist || {}) },
   };
 };
@@ -352,6 +620,31 @@ export const MONSTERS_NUSHI_FOE = {
     lv: 142, hp: 42000, str: 1000, def: 480, agi: 260, mag: 1000, exp: 90000, gold: 12000, turns: 2, speed: 1.35, dmgK: 5.7, human: [0.55, 0.73, 0.88, 1.1],
     drops: { common: ['seed_mag', 4] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_kagami_1' }, NR('nu_kagami_3', 1), NR('nu_kagami_4', 1), { w: 2, id: 'mnu_kagami_hikari', cond: ['t:noReflect', 'notRecent:mnu_kagami_hikari'] }],
+  }),
+  nushi_tori_w: foe('nushi_tori', {
+    lv: 150, hp: 42000, str: 1000, def: 480, agi: 330, mag: 1050, exp: 100000, gold: 13000, turns: 2, speed: 1.35, dmgK: 5.2, human: [0.42, 0.62, 0.76, 0.92],
+    drops: { common: ['seed_agi', 4] },
+    actions: [{ w: 4, id: 'attack' }, NR('nu_tori_2', 3), NR('mnu_tori_ame', 2)],
+  }),
+  nushi_kujira_w: foe('nushi_kujira', {
+    lv: 158, hp: 42000, str: 1050, def: 520, agi: 200, mag: 1100, exp: 110000, gold: 14000, turns: 2, speed: 1.3, dmgK: 6.2, human: [0.5, 0.72, 0.86, 1.1],
+    drops: { common: ['seed_hp', 4] },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_kujira_1' }, NR('nu_kujira_2'), NR('mnu_kujira_moguru')],
+  }),
+  nushi_robo_w: foe('nushi_robo', {
+    lv: 165, hp: 42000, str: 1150, def: 600, agi: 240, mag: 900, exp: 120000, gold: 15000, turns: 2, speed: 1.35, dmgK: 4.4, human: [0.4, 0.6, 0.75, 0.85],
+    drops: { common: ['seed_str', 4] },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_robo_1' }, NR('mnu_robo_3')],
+  }),
+  nushi_ryu_w: foe('nushi_ryu', {
+    lv: 172, hp: 42000, str: 1100, def: 520, agi: 320, mag: 1250, exp: 135000, gold: 17000, turns: 2, speed: 1.4, dmgK: 8.4, human: [0.35, 0.45, 0.5, 0.53], resist: { silence: 0.5 },
+    drops: { common: ['seed_mag', 4] },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_ryu_1' }, NR('nu_ryu_3', 1), NR('mnu_ryu_uta')],
+  }),
+  nushi_futago_w: foe('nushi_futago', {
+    lv: 180, hp: 42000, str: 1200, def: 560, agi: 360, mag: 1200, exp: 150000, gold: 20000, turns: 2, speed: 1.45, dmgK: 5.3, human: [0.4, 0.6, 0.75, 0.87],
+    drops: { common: ['seed_str', 4] },
+    actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_futago_1' }, NR('nu_futago_2'), NR('mnu_futago_wa')],
   }),
 };
 export function addNushiHidden(table) {

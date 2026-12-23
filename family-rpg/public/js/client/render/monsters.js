@@ -897,7 +897,8 @@ function artOf(sp) {
   const base = md?.art && MONSTER_ART[md.art];
   if (!base) return { def: MONSTER_ART.pururin };
   const k = md.artScale || 1;
-  return { def: { ...base, size: base.size.map((v) => Math.round(v * k)) }, tint: md.tint, fine: 1 };
+  // （box … 見た目の 大きさを じかに きめる［はば, 高さ］。もとの 絵と たてよこの わりあいが ちがう 幻の主）
+  return { def: { ...base, size: md.box || base.size.map((v) => Math.round(v * k)) }, tint: md.tint, fine: 1 };
 }
 
 // 細かく 描いた ボスか（え の こまかさが ふつうの 何ばいか。1 … ふつう）。client/battle.js が がめんの こまかさを 上げる

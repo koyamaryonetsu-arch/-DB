@@ -1,5 +1,5 @@
 // 第139回 M1（3回目）: 幻の主（data/monsters-nushi.js）の 自分だけの 技の えんしゅつ（絵だけ。しくみは skfx-m1.js・skfx-m2.js・skfx-k1.js と おなじ）
-// ・主ごとに 1つの 景色（銀河・月夜・島の 海・桜の 山・鏡の 間）。Lv120 の 技は 景色 ぜんたいが うごく
+// ・主ごとに 1つの 景色（銀河・月夜・島の 海・桜の 山・鏡の 間・虹の 空・星の 海・乗り物の 基地・流れ星の 夜・白夜と 極夜）。Lv120 の 技は 景色 ぜんたいが うごく
 // ・敵が 使う 時（c.foe）も 出る: 的（c.T）は 味方の いる 下の はし、出どころ（from()）は 戦って いる 主の 体。主役の 絵は 出さない（本人が もう 画面に いる ので。B が かかない）
 //   敵の 時だけの 技（mnu_〜。fxAs）は 同じ 絵を 使う
 // ・目に 安全に: 画面 いっぱいの 白い 光は 出さない。明るさの 上がり下がりは 1つの 技で 1回ずつ
@@ -11,7 +11,7 @@ import { fire, shape } from './axfx-o12-kit.js';
 import { slashAt } from './skfx-k1-foe.js';
 import './skfx-k2-moves.js';
 import './skfx-m3-props.js';
-import { B } from './skfx-m1-body.js';
+import { B, hasBody } from './skfx-m1-body.js';
 import { withStar } from './skfx-m1.js';
 import { NUSHI_ABILITIES } from '../../shared/data/monsters-nushi.js';
 
@@ -22,6 +22,10 @@ const mark = (x, t, c) => { if (c.row.o) over(x, t, c, c.row.o, { at: end(c) + 6
 const heal = (x, t, c, o = {}) => allies(x, t, c, { icon: c.row.i, ic: c.row.ic, rise: c.row.rise, rc: c.row.rc, ...o });
 const pop = (t, a, d = 200) => Math.max(0.001, back(seg(t, a, a + d)));
 const from = (c, x, y) => (c.foe ? [c.F.x, c.F.y] : [x, y]); // 出どころ: 味方の 時は 主役の 絵の 所・敵の 時は その 魔物
+const RAIN = ['#ff5a6a', '#ff9a3a', '#ffe04a', '#5ad86a', '#4ab8ff', '#5a6aff', '#b05aff'], VC = ['#f0342a', '#2ab8a0', '#5ab0ff', '#ffc81a', '#3a5ad0']; // 虹の 七色・5つの 乗り物の 色
+const bodyOn = (c) => hasBody(c); // 細かい 絵が ある（ふたごの竜は 1まいの 絵なので、小物の 2ひきを 出さない）
+// 右むきに 出す（小物は 右むき・細かい 絵は 左むき なので、うらがえす）
+const BR = (x, c, name, cx, cy, size, o = {}) => B(x, c, name, cx, cy, size, hasBody(c) ? { ...o, sx: -(o.sx ?? 1), sy: o.sy ?? 1 } : o);
 const NEB = ['#ff6ac8', '#6a9aff', '#5ae8d8', '#b07aff', '#ffd86a'];
 const petals = (x, t, n, a, o = {}) => { for (let i = 0; i < n; i++) { const v = (t / (o.ms || 1500) + hash(i * 3)) % 1, px = ((hash(i * 7) * 300 + v * (o.wind ?? 70)) % 290) - 16 + sin(v * 9 + i) * 8, py = lerp(-10, 150, v); P(x, 'm3hana', px, py, 6 + hash(i) * 6, { a: a * sin(v * PI) ** 0.5, r: v * 9 + i, sx: 0.35 + Math.abs(cos(t / 160 + i)) * 0.65 }); } };
 // 月を かじる 口（上と 下の あご）。k 0 あく → 1 とじる
@@ -108,7 +112,7 @@ export const M3 = {
   // ───────────── 島ガメ ─────────────
   // 前足で ぐいーっ。波が ざぶん ざぶん
   nu_kame_1: ['push', 'blue', { bg: 'm3shima', mini: true, h: 500, r: 22, bits: 'sweat' }, {
-    u(x, t, c) { bg(x, t, c); B(x, c, 'm3kame', 46 + easeOut(seg(t, 80, 240)) * 7, 64, 80 * pop(t, 0), { t, a: fin(t, c) }); },
+    u(x, t, c) { bg(x, t, c); BR(x, c, 'm3kame', 46 + easeOut(seg(t, 80, 240)) * 7, 64, 80 * pop(t, 0), { t, a: fin(t, c) }); },
     f(x, t, c) { const f = fin(t, c), [ax, ay] = from(c, 60, 84); for (let k = 0; k < 3; k++) { const u = seg(t, 150 + k * 100, c.hit + 260 + k * 100); if (u <= 0 || u >= 1) continue; if (c.foe) { const S = 40 + easeIn(u) * 110; for (let i = -2; i < 3; i++) P(x, 'm3nami', ax + i * S * 0.5, lerp(ay, 128, easeIn(u)), S * 0.6, { a: sin(u * PI) ** 0.5 * f, sx: i < 0 ? -1 : 1 }); } else P(x, 'm3nami', lerp(ax, 262, u), ay + 6 + k * 9 - sin(u * PI) * 9, 34 + sin(u * PI) * 26, { a: Math.min(1, u * 6, (1 - u) * 5) * f }); } impact(x, t, c, imp(c)); },
   }],
   // こうらの 森の 木陰。はっぱの 間から 光。みんなで ひとやすみ
@@ -196,6 +200,190 @@ export const M3 = {
       impact(x, t, c, imp(c)); const s = t - c.hit; if (s > 0 && s < 560) { const v = seg(s, 0, 560); for (let i = 0; i < 26; i++) { const b = hash(i * 3) * TAU, d = 20 + easeOut(v) * (60 + hash(i * 7) * 120); P(x, 'm3kakera', p.x + cos(b) * d, lerp(p.y, 70, 0.4) + sin(b) * d * 0.62 + v * v * 50, 12 + hash(i) * 19, { a: (1 - v) * f, r: b * 3 + v * 6, c: ['#c0ecff', '#e0c8ff', '#ffd0f0'][i % 3] }); } for (let i = 0; i < 9; i++) { const b = i / 9 * TAU + 0.3, L = easeOut(seg(s, 0, 130)) * (60 + hash(i) * 70); line(x, `M${p.x} ${p.y}L${p.x + cos(b + 0.12) * L * 0.5} ${p.y + sin(b + 0.12) * L * 0.36}L${p.x + cos(b) * L} ${p.y + sin(b) * L * 0.7}`, '#ffffff', 1.5, (1 - v) * 0.9); } } mark(x, t, c);
     },
   }],
+  // ───────────── 虹の大鳥 ─────────────
+  // 羽が 1本、ひらひら 落ちて、頭に そっと ささる
+  nu_tori_1: ['featherpin', 'pink', { bg: 'm3tori', mini: true, h: 520, i: 'bigstar', ic: '#ffe06a', rise: 'star', rc: '#ffffff' }, {
+    u(x, t, c) { bg(x, t, c); B(x, c, 'm3tori', 128, 56 + sin(t / 220) * 2, 84 * pop(t, 0), { t, a: fin(t, c) }); },
+    f(x, t, c) {
+      const f = fin(t, c), [ax, ay] = from(c, 150, 46); heal(x, t, c); c.A.forEach((p, i) => { const v = seg(t, 120 + i * 40, c.hit + i * 50), sw = (1 - v) * 26, px = lerp(ax, p.x + 9, v) + sin(v * 9 + i) * sw, py = lerp(ay, p.y - 20, easeInOut(v)); if (v <= 0) return; glow(x, px, py, 16, RAIN[Math.floor(t / 90 + i) % 7], 0.6 * f); P(x, 'm3hane', px, py, 27, { a: f, r: v < 1 ? cos(v * 9 + i) * 1.1 * (1 - v * 0.6) : 0.42 }); if (v >= 1) tw(x, px + 3, py - 10, 10 * (1 - seg(t, c.hit, c.hit + 380)), '#ffffff', f, t / 300); });
+    },
+  }],
+  // 大きく ひと羽ばたき。七色の 風の 帯が、うねりながら 敵へ
+  nu_tori_2: ['rainwind', 'cyan', { bg: 'm3tori', h: 520, len: 1300, r: 34, bits: 'm3hane', o: ['spiral'], oc: '#ffd0f0', ospin: true }, {
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c), w = seg(t, 100, 420); B(x, c, 'm3tori', 128, 52 - sin(w * PI) * 9, 98 * pop(t, 0), { t, a: f, sx: 1 - sin(w * TAU) * 0.24, sy: 1 + sin(w * TAU) * 0.1 }); },
+    f(x, t, c) {
+      const f = fin(t, c), [ax, ay] = from(c, 128, 44), w = c.all && !c.foe ? 78 : 40; RAIN.forEach((col, i) => { const k = i - 3, u = seg(t, 200 + i * 22, c.hit + 60 + i * 22), v = seg(t, c.hit + 90 + i * 22, c.len - 160); if (u <= 0 || v >= 1) return; const pts = []; for (let j = 0; j <= 18; j++) { const q = lerp(v, u, j / 18), z = sin(q * PI); pts.push([lerp(ax, c.C.x + k * w * 0.32, q) + k * 17 * z + sin(q * 8 + t / 110 + i) * 7 * z, lerp(ay, c.C.y + 26, q) + cos(q * 7 + t / 130 + i * 0.7) * 6 * z - z * 12]); } ribbon(x, pts, 13, [col, '#ffffff', '#ffffff'], f * 0.92, { prof: (q) => 0.35 + sin(q * PI) * 0.65 }); });
+      scatter(t, 260, 760, 12, ax, ay, { v: 190, up: 0, g: 190, seed: 9 }, (px, py, v, i, r) => P(x, 'm3hane', px, py, 13, { a: (1 - v) * f, r })); impact(x, t, c, imp(c)); mark(x, t, c);
+    },
+  }],
+  // 雨 → 雲が わかれて お日様 → しずくが ぜんぶ 光に かわる
+  nu_tori_3: ['aftersong', 'gold', { bg: 'm3tori', h: 600, len: 1400, i: 'note', ic: '#ffd84a', rise: 'sweat', rc: '#bff0ff' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c), o = easeInOut(seg(t, 240, 640)), [cx, cy] = from(c, 128, 62); fill(x, 'R-10 -10 276 170 0', '#3a4a7a', (1 - o) * 0.5 * seg(t, 0, 120)); glow(x, 128, 18, 60 + o * 34, '#fff0a0', o * f * 0.8); rays(x, 128, 14, 150 * o, '#fff6c8', o * f * 0.5, { r: t / 2600, n: 16 });
+      for (let i = 0; i < 10; i++) { const s = i % 2 ? 1 : -1, k = i >> 1, px = 128 + s * (12 + k * 26 + o * 120), py = 18 + (k % 3) * 11; mist(x, px, py, 26, '#8a94b8', (1 - o * 0.9) * seg(t, 0, 140), i); mist(x, px - 6, py - 5, 18, '#d8def0', (1 - o * 0.9) * seg(t, 0, 140), i + 1); }
+      B(x, c, 'm3tori', cx, cy + sin(t / 200) * 2, 88 * pop(t, 60), { t, a: f }); for (let i = 0; i < 4; i++) { const u = (t / 900 + i / 4) % 1, a = sin(u * PI) * f; P(x, 'note', cx + (i % 2 ? 1 : -1) * (20 + u * 44), cy - 12 - u * 34 + sin(u * 9) * 5, 15, { a, c: RAIN[i * 2], r: sin(u * 8) * 0.3 }); }
+    },
+    f(x, t, c) {
+      const f = fin(t, c), o = seg(t, 380, 680); for (let i = 0; i < 44; i++) { const v = (t / 420 + hash(i * 3)) % 1, px = hash(i * 7) * 270 - 6 - v * 12, py = lerp(-14, 150, v); if (o < 1) line(x, `M${px} ${py}L${px - 2.6} ${py + 10}`, i % 4 ? '#c8ecff' : '#ffffff', 1.1, 0.75 * (1 - o) * seg(t, 0, 90)); }
+      for (let i = 0; i < 20; i++) { const u = seg(t, 440 + hash(i) * 260, 1050 + hash(i) * 260), px = 14 + hash(i * 3) * 228, py = lerp(126, 40 + hash(i * 5) * 50, easeOut(u)); if (u > 0 && u < 1) tw(x, px, py, 5 + hash(i) * 7, RAIN[i % 7], sin(u * PI) * f, u * 3); } heal(x, t, c);
+    },
+  }],
+  // 空の はしから はしまで 飛ぶ。その うしろに 大きな 虹。七色の 光が みんなに 流れこむ
+  nu_tori_4: ['bigrainbow', 'pink', { bg: 'm3tori', ba: 0.95, h: 640, len: 1400, i: 'crown', ic: '#ffe06a', rise: 'm3hane' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c), u = easeInOut(seg(t, 60, 620)), a0 = PI * 1.02, a1 = lerp(a0, TAU - 0.02, u), R = 118, cy = 128, w = 6.6; if (u > 0) { glow(x, 128, 60, 110, '#fff0c0', 0.5 * f * u); RAIN.forEach((col, i) => { x.save(); x.globalAlpha = f * 0.96; x.strokeStyle = col; x.lineWidth = w + 0.6; x.beginPath(); x.arc(128, cy, R - i * w, a0, a1); x.stroke(); x.restore(); }); x.save(); x.globalAlpha = f * 0.45; x.strokeStyle = '#ffffff'; x.lineWidth = 1.6; x.beginPath(); x.arc(128, cy, R + 1.6, a0, a1); x.stroke(); x.beginPath(); x.arc(128, cy, R - w * 3.4, a0, a1); x.stroke(); x.restore(); }
+      for (let i = 0; i < 16; i++) { const b = a0 + (a1 - a0) * hash(i * 3), q = R - hash(i * 7) * w * 6, z = sin(t / 160 + i * 2); if (z > 0) tw(x, 128 + cos(b) * q, cy + sin(b) * q, 7 * z, '#ffffff', f * u * z, t / 400 + i); }
+      const b = a1, q = R - w * 3, k = seg(t, 640, 860); B(x, c, 'm3tori', lerp(128 + cos(b) * q, 128, easeInOut(k)), lerp(cy + sin(b) * q, 74, easeInOut(k)), lerp(58, 90, k) * pop(t, 0), { t, a: f, r: k < 1 ? (b - PI * 1.5) * 0.4 * (1 - k) : 0, sx: (1 + sin(t / 60) * 0.08 * (1 - k)) * (hasBody(c) && k < 0.5 ? -1 : 1), sy: 1 });
+    },
+    f(x, t, c) {
+      const f = fin(t, c); c.A.forEach((p, i) => RAIN.forEach((col, j) => { const u = seg(t, 430 + i * 50 + j * 24, 760 + i * 50 + j * 24), v = seg(t, 760 + i * 50, 1160 + i * 50); if (u <= 0 || v >= 1) return; const b = PI + PI * (0.2 + 0.6 * (i + 0.5) / c.A.length), sx = 128 + cos(b) * (118 - j * 6.6), sy = 128 + sin(b) * (118 - j * 6.6), pts = []; for (let k = 0; k <= 8; k++) { const e = lerp(v, u, k / 8); pts.push([lerp(sx, p.x + (j - 3) * 4, e) + sin(e * PI) * (j - 3) * 3, lerp(sy, p.y + 12, e)]); } ribbon(x, pts, 7, [col, col, '#ffffff'], f * 0.85); })); heal(x, t, c, { at: c.hit + 60 }); scatter(t, 640, 760, 14, 128, 40, { v: 170, up: 30, g: 120, seed: 4 }, (px, py, v, i, r) => P(x, 'm3hane', px, py, 15, { a: (1 - v) * f, r }));
+    },
+  }],
+
+  // ───────────── 星の骨くじら ─────────────
+  // 頭から ぷしゅーっ。星くずの しおが 弧を かいて ふって くる
+  nu_kujira_1: ['starspout', 'blueflame', { bg: 'm3kujira', mini: true, h: 540, r: 22, bits: 'star', bc: '#c8e8ff' }, {
+    u(x, t, c) { bg(x, t, c); const q = seg(t, 90, 200) - seg(t, 200, 330); BR(x, c, 'm3kujira', 48, 66 + sin(t / 230) * 2, 86 * pop(t, 0), { t, a: fin(t, c), sx: 1 + q * 0.12, sy: 1 - q * 0.14 }); },
+    f(x, t, c) {
+      const f = fin(t, c), [ax, ay] = from(c, 62, 46); for (let i = 0; i < 46; i++) { const h = 180 + hash(i * 3) * 260, u = seg(t, h, h + 420), g = c.T[i % c.T.length]; if (u <= 0 || u >= 1) continue; const e = u, ex = g.x + (hash(i * 7) - 0.5) * 36, px = lerp(ax, ex, e ** 1.3), py = lerp(ay, g.y + 8, e) - sin(e * PI) * (c.foe ? 46 : 56); tw(x, px, py, 4 + hash(i) * 7, i % 4 ? ['#8ad8ff', '#c8a8ff', '#ffffff'][i % 3] : '#ffe9a0', Math.min(1, (1 - u) * 4) * f, u * 5 + i); if (i % 6 === 0) P(x, 'star', px, py, 10, { r: u * 7, a: f, c: '#fff2b0' }); } const v = seg(t, 160, 560); if (v > 0 && v < 1) for (const k of [-1, 0, 1]) fill(x, `M${ax - 2.4} ${ay}Q${ax + k * 5} ${ay - 20} ${ax + k * 12} ${ay - 34 * sin(v * PI) - 6}Q${ax + k * 9} ${ay - 14} ${ax + 2.4} ${ay}Z`, '#d8ecff', sin(v * PI) * 0.75); impact(x, t, c, imp(c));
+    },
+  }],
+  // 空の 水めんから 大きな 尾びれ → ばしゃん。空が 波うつ
+  nu_kujira_2: ['tailslap', 'blueflame', { bg: 'm3kujira', h: 580, len: 1360, r: 34, bits: 'star', bc: '#d8e8ff', o: ['downarrow'], oc: '#8ad8ff' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c), [cx] = from(c, 128, 70), up = back(seg(t, 40, 280)), sl = easeIn(seg(t, 380, c.hit - 60)), gone = seg(t, c.hit + 40, c.hit + 300), base = c.foe ? 74 : 98; if (up > 0.02 && gone < 1) { x.save(); x.beginPath(); x.rect(-10, -20, 280, base + 20); x.clip(); P(x, 'm3shippo', cx, base - 40 * up + sl * 34, 92, { a: 1 - gone, sy: Math.max(0.12, 1 - sl * 0.72), sx: 1 + sl * 0.24 }); x.restore(); for (let i = 0; i < 6; i++) mist(x, cx + (i - 2.5) * 8, base + 2, 8, '#8a9aff', 0.7 * (1 - gone), i); }
+      for (let i = 0; i < 5; i++) { const u = seg(t, c.hit - 60 + i * 90, c.hit + 620 + i * 90); if (u > 0 && u < 1) for (const [col, w] of [['#8ab8ff', 0], ['#ffffff', 3]]) ring(x, cx, base - 6, Math.max(1, 12 + easeOut(u) * 130 - w), col, (1 - u) * 0.8 * f, { sy: 0.42 }); }
+    },
+    f(x, t, c) {
+      const f = fin(t, c), [cx] = from(c, 128, 70), n = c.foe ? 5 : 6; for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2, u = seg(t, c.hit - 100 + Math.abs(k) * 30, c.hit + 420 + Math.abs(k) * 40); if (u <= 0 || u >= 1) continue; P(x, 'm3nagoshi', cx + k * (26 + u * 34), lerp(104, 126, u) - sin(u * PI) * 20, 44 + sin(u * PI) * 34, { a: Math.min(1, u * 6, (1 - u) * 4) * f, sx: k < 0 ? -1 : 1 }); } scatter(t, c.hit - 60, 700, 26, cx, 92, { v: 230, up: 150, g: 330, seed: 8 }, (px, py, v, i, r) => (i % 4 ? tw(x, px, py, 9 * (1 - v), i % 3 ? '#b8d8ff' : '#ffe9a0', 1 - v, r) : P(x, 'star', px, py, 11, { a: 1 - v, r, c: '#fff2b0' }))); impact(x, t, c, imp(c)); mark(x, t, c);
+    },
+  }],
+  // 口が どんどん 近づいて、ぱくん。中は 星空。くるくる 回って、ぺっ
+  nu_kujira_3: ['gulp', 'dark', { bg: 'm3kujira', ba: 0.95, h: 650, len: 1400, r: 40, bits: 'star', bc: '#d8c8ff', o: ['spiral'], oc: '#d8b0ff', ospin: true }, {
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c); BR(x, c, 'm3kujira', lerp(20, 104, easeInOut(seg(t, 0, 240))), 60, 96 * pop(t, 0), { t, a: 1 - seg(t, 200, 270) }); B(x, c, 'm3kujira', 128, 58, 92 * pop(t, 760, 260), { a: seg(t, 760, 860) * f }); },
+    f(x, t, c) {
+      const f = fin(t, c), p = c.C, g = easeIn(seg(t, 200, 430)), o = seg(t, c.hit - 40, c.hit + 160), S = lerp(26, 330, g) * (1 - o * 0.9), [ax, ay] = from(c, 128, 56), cx = lerp(ax, 128, g), cy = lerp(ay, 74, g); if (t > 200 && o < 1) { P(x, 'm3kuchi', lerp(cx, p.x, o), lerp(cy, p.y, o), S, { a: seg(t, 200, 260) * (1 - o) }); if (g >= 1) { x.save(); x.beginPath(); x.ellipse(128, 76, 122, 104, 0, 0, TAU); x.clip(); fill(x, 'R-10 -10 276 170 0', '#0c0a34', (1 - o) * 0.6); x.save(); x.translate(128, 76); x.scale(1, 0.62); P(x, 'm3uzu', 0, 0, 210, { r: t / 160, a: 1 - o }); x.restore(); for (let i = 0; i < 12; i++) { const b = i / 12 * TAU + t / 130, q = 26 + (i % 3) * 24; P(x, i % 3 ? 'star' : 'm3hoshi', 128 + cos(b) * q * 1.3, 76 + sin(b) * q * 0.7, 12, { a: 1 - o, r: b * 2, c: '#ffe9a0' }); } x.restore(); } }
+      if (o > 0) for (let i = 0; i < 3; i++) ring(x, p.x, p.y, 8 + easeOut(seg(t, c.hit + i * 60, c.hit + 460 + i * 60)) * 84, i % 2 ? '#8ad8ff' : '#d0a8ff', (1 - seg(t, c.hit + i * 60, c.hit + 460 + i * 60)) * f, { sy: 0.6 }); impact(x, t, c, imp(c)); mark(x, t, c);
+    },
+  }],
+  // 星の 海から 大ジャンプ。月を かすめて、銀河の しぶきと 落ちる
+  nu_kujira_4: ['breach', 'blueflame', { bg: 'm3kujira', ba: 0.95, h: 650, len: 1400, r: 50, bits: 'm3hoshi', dust: '#a8b8ff', o: ['downarrow'], oc: '#ff9ab8' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c, 320); glow(x, 176, 40, 46, '#d8d0ff', 0.7 * f); P(x, 'm3tsuki', 176, 40, 56 * pop(t, 0), { a: f }); const u = seg(t, 100, c.hit), e = u, S = 128, x0 = c.foe ? c.F.x : 18, px = lerp(x0, c.C.x, e), py = lerp(c.foe ? c.F.y : 128, c.foe ? 128 : 92, e) - sin(e * PI) * (c.foe ? 60 : 78), tr = []; for (let k = 12; k >= 0; k--) { const q = Math.max(0, e - k * 0.035); tr.push([lerp(x0, c.C.x, q), lerp(c.foe ? c.F.y : 128, c.foe ? 128 : 92, q) - sin(q * PI) * (c.foe ? 60 : 78)]); } if (u > 0 && u < 1) { ribbon(x, tr, 58, ['#3a3ad8', '#8ab8ff', '#e8e0ff'], 0.45, { prof: (q) => q }); for (let i = 0; i < 16; i++) { const [a, b] = tr[Math.floor(hash(i) * 12)]; tw(x, a + (hash(i * 3) - 0.5) * 44, b + (hash(i * 7) - 0.5) * 40, 6 + hash(i) * 6, i % 3 ? '#c8e0ff' : '#ffe9a0', 0.9, t / 200 + i); } BR(x, c, 'm3kujira', px, py, S, { t, r: lerp(-0.75, 0.85, e) }); }
+      const w = seg(t, 60, 420); if (w > 0 && w < 1 && !c.foe) for (let i = -2; i < 3; i++) P(x, 'm3nagoshi', 24 + i * 15, 116 - sin(w * PI) * 20, 40, { a: sin(w * PI), sx: i < 0 ? -1 : 1 });
+    },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c, 320), v = seg(t, c.hit, c.hit + 620); if (v > 0) { const h = sin(Math.min(1, v * 1.02) * PI) ** 0.6; for (let i = 0; i < 9; i++) { const k = i - 4, H = (118 - Math.abs(k) * 17) * h, px = p.x + k * (13 + v * 11), by = 142; fill(x, `M${px - 9} ${by}Q${px - 6} ${by - H * 0.6} ${px + k * 3} ${by - H}Q${px + 7} ${by - H * 0.5} ${px + 9} ${by}Z`, ['#5a6aff', '#8ac8ff', '#c8b0ff'][i % 3], (1 - v) * 0.72); fill(x, `M${px - 4} ${by}Q${px - 2} ${by - H * 0.5} ${px + k * 2} ${by - H * 0.82}Q${px + 3} ${by - H * 0.4} ${px + 4} ${by}Z`, '#f0f4ff', (1 - v) * 0.7); } x.save(); x.translate(p.x, 126); x.scale(1, 0.3); P(x, 'm3uzu', 0, 0, 60 + easeOut(v) * 220, { a: (1 - v) * 0.95, r: -t / 260 }); x.restore(); for (let i = 0; i < 3; i++) ring(x, p.x, 126, 14 + easeOut(seg(v, i * 0.12, 0.8 + i * 0.1)) * 130, '#b8c8ff', (1 - seg(v, i * 0.12, 0.8 + i * 0.1)) * 0.9, { sy: 0.3 }); }
+      impact(x, t, c, imp(c)); scatter(t, c.hit, 780, 34, p.x, 120, { v: 270, up: 210, g: 380, seed: 12 }, (px, py, q, i, r) => (i % 5 ? tw(x, px, py, 11 * (1 - q), i % 3 ? '#b8e0ff' : '#ffd8ff', 1 - q, r) : P(x, 'm3hoshi', px, py, 15, { a: 1 - q, r }))); mark(x, t, c); void f;
+    },
+  }],
+
+  // ───────────── キズナオー ─────────────
+  // うでの ばねが びよよーーん → ぽかん → びよんと もどる
+  nu_robo_1: ['springpunch', 'orange', { bg: 'm3robo', mini: true, h: 420, r: 30, bits: 'gear', bc: '#d8e0f0' }, {
+    u(x, t, c) { bg(x, t, c); const q = seg(t, 60, 220) - seg(t, 220, 320); B(x, c, 'm3robo', 44 - q * 6, 62, 84 * pop(t, 0), { t, a: fin(t, c), r: -q * 0.12 }); },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c), [ax, ay] = from(c, 60, 64), go = easeIn(seg(t, 230, c.hit)), bk0 = seg(t, c.hit + 90, c.hit + 420), k = go - easeInOut(bk0), w = sin(bk0 * PI * 5) * (1 - bk0) * 9; if (k > 0.01) { const ex = lerp(ax, p.x, k), ey = lerp(ay, p.y, k), n = 13, dx = ex - ax, dy = ey - ay, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L; let d = `M${ax} ${ay}`; for (let i = 1; i < n; i++) { const u = i / n, z = (i % 2 ? 1 : -1) * 7.6; d += `L${ax + dx * u + nx * (z + w * sin(u * PI))} ${ay + dy * u + ny * (z + w * sin(u * PI))}`; } d += `L${ex} ${ey}`; line(x, d, '#3a4468', 4.6, f); line(x, d, '#dce6fa', 2.6, f); P(x, 'm3guu', ex, ey, 40 * (1 + go * 0.2), { a: f, r: Math.atan2(dy, dx) }); if (go < 1) for (let i = 0; i < 4; i++) line(x, `M${ex - dx * 0.1 - i * 6} ${ey - 14 + i * 9}L${ex - dx * 0.24 - i * 6} ${ey - dy * 0.14 - 14 + i * 9}`, '#ffffff', 1.4, 0.7); }
+      impact(x, t, c, imp(c)); const s = seg(t, c.hit, c.hit + 420); if (s > 0 && s < 1) P(x, 'bigstar', p.x + 22 + s * 12, p.y - 22 - s * 14, 20 * sin(s * PI), { c: '#ffe06a', r: s * 3 });
+    },
+  }],
+  // ショベルが 上から・船が 下から、ガシャン。大きな 盾が できる
+  nu_robo_2: ['bigshield', 'gold', { bg: 'm3robo', h: 520, len: 1300, i: 'shield', rise: 'gear', rc: '#ffe06a' }, {
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c), [cx, cy] = from(c, 128, 58); B(x, c, 'm3robo', cx, cy, 98 * pop(t, 0), { t, a: f }); if (t > c.hit - 60) rays(x, cx, cy + 16, 100, '#ffe9a0', 0.4 * f * seg(t, c.hit - 60, c.hit + 120), { r: t / 2200, n: 16 }); },
+    f(x, t, c) {
+      const f = fin(t, c), [cx, cy0] = from(c, 128, 58), cy = cy0 + (c.foe ? 6 : 34), h = c.hit - 60, k = easeIn(seg(t, 160, h)), z = seg(t, h, h + 260), S = c.foe ? 70 : 82; if (t < h) { P(x, 'm3shoberu', lerp(cx - 120, cx - 10, k), lerp(cy - 60, cy - 14, k), 50, { a: seg(t, 140, 200), r: lerp(-0.5, 0, k) }); P(x, 'm3fune', lerp(cx + 120, cx + 10, k), lerp(cy + 40, cy + 16, k), 50, { a: seg(t, 140, 200), r: lerp(0.4, 0, k), sx: -1 }); } else { P(x, 'm3tate', cx, cy, S * (1 + sin(z * PI) * 0.16), { a: f }); const v = seg(t, h + 240, h + 620); if (v > 0 && v < 1) line(x, `M${cx - S * 0.5 + v * S} ${cy - S * 0.44}L${cx - S * 0.72 + v * S} ${cy + S * 0.36}`, '#ffffff', 7, sin(v * PI) * 0.6); for (let i = 0; i < 2; i++) ring(x, cx, cy, S * 0.4 + easeOut(seg(t, h + i * 90, h + 480 + i * 90)) * 74, i ? '#8ac8ff' : '#ffe06a', (1 - seg(t, h + i * 90, h + 480 + i * 90)) * f, { sy: 0.7 }); }
+      scatter(t, h, 460, 16, cx, cy, { v: 230, up: 40, g: 300, seed: 5 }, (px, py, v, i, r) => (i % 3 ? tw(x, px, py, 9 * (1 - v), '#ffe9a0', 1 - v, r) : P(x, 'gear', px, py, 10, { a: 1 - v, r, c: '#d8e0f0' }))); if (!c.foe) heal(x, t, c);
+    },
+  }],
+  // 5つの エンジンが 1つずつ ブルン。さいごに ブオオーン
+  nu_robo_3: ['fiveengines', 'orange', { bg: 'm3robo', h: 640, len: 1400, i: 'bigstar', ic: '#ffb03a', rise: 'bigstar', rc: '#ffd84a' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c), [cx, cy] = from(c, 128, 60), all = seg(t, 520, 660), sh = all > 0 && t < 1050 ? sin(t / 13) * 1.1 : 0; if (all > 0) { glow(x, cx, cy, 74, '#ffb03a', all * f * 0.6); rays(x, cx, cy, 112, '#ffe9a0', all * f * 0.5, { r: t / 1500, n: 20 }); } B(x, c, 'm3robo', cx + sh, cy, 96 * pop(t, 0), { t, a: f });
+      VC.forEach((col, i) => { const b = -PI / 2 + (i - 2) * 0.72, s0 = 70 + i * 92, e = pop(t, s0, 160), on = t > s0 + 60, px = cx + cos(b) * (c.foe ? 50 : 82), py = cy + 20 + sin(b) * (c.foe ? 40 : 52), j = on ? sin(t / 16 + i * 2) * 1.4 : 0; if (t < s0) return; if (on) glow(x, px, py, 22, col, 0.7 * f); P(x, 'm3enjin', px, py + j, 32 * e, { a: f, c: col }); for (let k = 0; k < 2; k++) { const v = ((t - s0) / 380 + k / 2) % 1; if (on) mist(x, px + (k ? 9 : -9) * (1 + v), py - 15 - v * 15, 5 + v * 7, '#f0f0f8', (1 - v) * 0.8 * f, i + k); } if (on) line(x, `M${px} ${py}L${lerp(px, cx, seg(t, s0 + 60, s0 + 200))} ${lerp(py, cy, seg(t, s0 + 60, s0 + 200))}`, col, 3, 0.7 * f); });
+    },
+    f(x, t, c) { const f = fin(t, c); c.A.forEach((p, i) => { const q = seg(t, 540, 700) * f; fire(x, p.x, p.y + 17, 46, 50 * q, t, q * 0.75, { seed: i, cols: ['#e84a1a', '#ff9a2a', '#ffe06a', '#ffffff'] }); }); heal(x, t, c); },
+  }],
+  // 消防車・電車・飛行機・ショベルカー・船が つぎつぎに 走って くる → 合体 → キズナオー 参上 → 必殺の 一発（5台を ちゃんと 見せる ため、ほかの 技より 少し 長い）
+  nu_robo_4: ['gattai', 'gold', { bg: 'm3robo', ba: 0.96, h: 940, len: 1780, r: 54, bits: 'gear', bc: '#ffe06a', dust: '#fff0d8' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c, 320), [cx, cy] = c.foe ? [c.F.x, c.F.y] : [128, 62], J = 560, z = seg(t, J - 40, J + 200);
+      [['m3shoubou', -46, 112, 14, 116, 0, 44], ['m3densha', 300, 122, 236, 124, 70, 48], ['m3hikouki', -40, 14, 52, 34, 140, 50], ['m3shoberu', 304, 100, 214, 78, 210, 46], ['m3fune', 128, 176, 128, 128, 280, 50]].forEach(([n, x0, y0, x1, y1, s0, S], i) => { const gx = cx + [0, 0, 0, 34, -34][i], gy = cy + [-2, 34, -30, 0, 2][i]; const u = easeOut(seg(t, s0, s0 + 210)), v = easeIn(seg(t, 420, J)), fl = i === 1 || i === 3 ? -1 : 1; if (t < s0 || v >= 1) return; const mx = i === 0 ? 40 : x1, px = lerp(lerp(x0, mx, u), gx, v), py = lerp(lerp(y0, y1, u), gy, v) + (v ? 0 : Math.abs(sin(t / 45 + i)) * -1.6); glow(x, px, py, 24, VC[i], 0.55); if (u < 1 && i !== 2) for (let k = 0; k < 3; k++) mist(x, px - fl * (20 + k * 8), py + 14, 6 + k * 2, '#fff4e0', 0.7 * (1 - u), k); const pw = 1 - v * 0.5; if (v > 0) line(x, `M${lerp(lerp(x0, mx, u), gx, Math.max(0, v - 0.3))} ${lerp(y1, gy, Math.max(0, v - 0.3))}L${px} ${py}`, VC[i], 6, 0.6); P(x, n, px, py, S * pw * back(Math.min(1, seg(t, s0, s0 + 160) + 0.2)), { sx: fl, r: v * 0.5 * fl }); });
+      if (t > J - 40) { glow(x, cx, cy, 86, '#ffe9a0', f * 0.55 * Math.min(1, z * 2)); VC.forEach((col, i) => { const b = -PI / 2 + i / 5 * TAU + t / 2400; fill(x, `M${cx} ${cy}L${cx + cos(b - 0.2) * 190} ${cy + sin(b - 0.2) * 190}L${cx + cos(b + 0.2) * 190} ${cy + sin(b + 0.2) * 190}Z`, col, 0.34 * f * z); }); const d = easeIn(seg(t, 800, c.hit)), r = easeInOut(seg(t, c.hit + 130, c.hit + 380)), k = d - r; B(x, c, 'm3robo', lerp(cx, c.C.x, k * 0.3), lerp(cy, c.C.y - 22, k * 0.6), (112 + k * 20) * pop(t, J - 30, 240), { t, a: f }); for (let i = 0; i < 5; i++) { const u = seg(t, J + i * 26, J + 330 + i * 26), b = i / 5 * TAU - 0.4; if (u > 0 && u < 1) P(x, 'gear', cx + cos(b) * (20 + u * 86), cy + sin(b) * (16 + u * 56), 15, { a: 1 - u, r: u * 8, c: VC[i] }); } }
+    },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c, 320), [ax, ay] = c.foe ? [c.F.x, c.F.y] : [128, 62], g = seg(t, 660, 780); if (g > 0 && g < 1) { tw(x, ax - 5, ay - 34, 26 * sin(g * PI), '#aef6ff', 1, g * 1.4); tw(x, ax + 6, ay - 34, 20 * sin(g * PI), '#ffffff', 1, -g * 1.2); } const u = easeIn(seg(t, 800, c.hit)), v = seg(t, c.hit, c.hit + 480); if (u > 0 && v < 0.5) { const px = lerp(ax + 16, p.x, u), py = lerp(ay + 4, p.y, u); VC.forEach((col, i) => ribbon(x, [0, 0.25, 0.5, 0.75, 1].map((q) => [lerp(ax + 16, px, q) + cos(i * 1.26) * 13 * sin(q * PI), lerp(ay + 4, py, q) + sin(i * 1.26 + t / 60) * 13 * sin(q * PI)]), 9, [col, col, '#ffffff'], 0.85 * (1 - v * 2), { prof: (q) => q })); P(x, 'm3guu', px, py, 40 + u * 34, { r: Math.atan2(p.y - ay, p.x - ax || 1), a: 1 - v * 2 }); }
+      if (v > 0 && v < 1) { VC.forEach((col, i) => { const b = -PI / 2 + i / 5 * TAU, q = easeOut(v) * 96; fill(x, `M${p.x + cos(b - 0.34) * q * 0.34} ${p.y + sin(b - 0.34) * q * 0.3}L${p.x + cos(b) * q} ${p.y + sin(b) * q * 0.86}L${p.x + cos(b + 0.34) * q * 0.34} ${p.y + sin(b + 0.34) * q * 0.3}Z`, col, (1 - v) * 0.85); ring(x, p.x, p.y, Math.max(1, easeOut(v) * (108 - i * 12)), col, (1 - v) * 0.9, { sy: 0.8 }); }); } impact(x, t, c, imp(c)); scatter(t, c.hit, 760, 26, p.x, p.y, { v: 270, up: 130, g: 360, seed: 7 }, (px, py, q, i, r) => P(x, i % 3 ? 'star' : 'bigstar', px, py, 10 + hash(i) * 8, { a: 1 - q ** 2, r, c: VC[i % 5] })); void f;
+    },
+  }],
+
+  // ───────────── 星渡りの竜 ─────────────
+  // ひげを ぴん。先の 星が ひげを すべって 飛ぶ
+  nu_ryu_1: ['whisker', 'gold', { bg: 'm3ryu', mini: true, h: 440, r: 28, bits: 'star' }, {
+    u(x, t, c) { bg(x, t, c); const q = seg(t, 90, 210) - seg(t, 210, 300); BR(x, c, 'm3ryukao', 42, 62, 80 * pop(t, 0), { t, a: fin(t, c), r: -q * 0.22 }); },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c), [ax, ay] = from(c, 74, 56), u = easeIn(seg(t, 220, c.hit)), v = seg(t, c.hit, c.hit + 300), at = (q) => [lerp(ax, p.x, q), lerp(ay, p.y, q) - sin(q * PI) * 40]; if (t > 80 && t < 420) { const w = seg(t, 80, 200) - seg(t, 200, 300); line(x, `M${ax - 10} ${ay + 6}Q${ax + 14 - w * 16} ${ay + 10 - w * 24} ${ax + 26 - w * 36} ${ay - 8 - w * 18}`, '#d8e0ff', 2, f * (1 - seg(t, 320, 420))); } if (u > 0 && v < 1) { const tr = []; for (let k = 10; k >= 0; k--) tr.push(at(Math.max(0, u - k * 0.045))); if (u < 1) ribbon(x, tr, 15, COL.gold, 0.85, { prof: (q) => q }); const [px, py] = at(u); glow(x, px, py, 22, '#ffe06a', 0.8 * (1 - v)); P(x, 'm3hoshi', px, py, 25, { r: u * 11, a: 1 - v }); } impact(x, t, c, imp(c));
+    },
+  }],
+  // 流れ星が ゆっくり よこぎる 間に、たんざくが 1・2・3まい。間に合った！
+  nu_ryu_2: ['threewishes', 'purple', { bg: 'm3ryu', h: 640, len: 1400, i: 'crystal', ic: '#c8a8ff', rise: 'star', rc: '#ffe9a0' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c), [cx, cy] = from(c, 128, 66), u = seg(t, 30, 660), px = lerp(-10, 262, u), py = lerp(6, 30, u) - sin(u * PI) * 6; if (u > 0 && u < 1) { ribbon(x, Array.from({ length: 9 }, (_, k) => [px - (8 - k) * 9, py - (8 - k) * 0.8]), 10, COL.gold, 0.85, { prof: (q) => q }); glow(x, px, py, 22, '#ffe9a0', 0.8); P(x, 'm3hoshi', px, py, 24, { r: t / 120 }); } B(x, c, 'm3ryu', cx, cy, 92 * pop(t, 0), { t, a: f });
+      for (let i = 0; i < 3; i++) { const s0 = 130 + i * 150, e = pop(t, s0, 170), qx = cx + (i - 1) * (c.foe ? 46 : 62), qy = cy - (i === 1 ? (c.foe ? 44 : -34) : 6), g = easeIn(seg(t, c.hit - 10 + i * 20, c.hit + 200 + i * 20)), a = f * (1 - g), tx = c.A[0].x, ty = c.A[0].y; if (t < s0 || a <= 0) continue; glow(x, lerp(qx, tx, g), lerp(qy, ty, g), 25, ['#ff8ac8', '#7ad8ff', '#ffe06a'][i], a * 0.65); P(x, 'm3tanzaku', lerp(qx, tx, g), lerp(qy, ty, g), 46 * e * (1 - g * 0.5), { a, c: ['#ff8ac8', '#4ab8f0', '#f0b83a'][i], r: sin(t / 190 + i) * 0.13 + g * 3 }); const w = seg(t, s0, s0 + 280); if (w < 1) ring(x, qx, qy, 8 + w * 26, '#ffffff', 1 - w); }
+    },
+    f(x, t, c) { const f = fin(t, c); c.A.forEach((p) => { for (let i = 0; i < 12; i++) { const b = i / 12 * TAU + t / 420, u = seg(t, c.hit, c.hit + 240) * f; tw(x, p.x + cos(b) * 34, p.y + 2 + sin(b) * 13, 8, i % 3 ? '#c8b0ff' : '#ffe9a0', u, t / 200 + i); } }); heal(x, t, c); },
+  }],
+  // 空から いん石 → 尾で キャッチ → ぐるんと 回して 投げる → ドカン
+  nu_ryu_3: ['meteorthrow', 'fire', { bg: 'm3ryu', ba: 0.95, h: 650, len: 1400, r: 50, bits: 'rock', bc: '#c8785a', dust: '#ffb88a' }, {
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c), sw = easeInOut(seg(t, 300, 500)); BR(x, c, 'm3ryu', 48, 62, 90 * pop(t, 0), { t, a: f, r: sin(sw * PI) * -0.34 }); fill(x, 'R-10 -10 276 170 0', '#ff6a2a', 0.13 * seg(t, 60, 260) * (1 - seg(t, 700, 1000))); },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c), [bx, by] = from(c, 84, 84), S = 40, dn = easeIn(seg(t, 50, 280)), sp = easeInOut(seg(t, 290, 500)), go = easeIn(seg(t, 500, c.hit)); let ix, iy; if (go > 0) { ix = lerp(bx + 12, p.x, go); iy = lerp(by - 26, p.y, go) - sin(go * PI) * 12; } else if (sp > 0) { const b = 0.6 + sp * TAU; ix = bx + cos(b) * 27 - (cos(0.6) * 27 - 6) * (1 - sp); iy = by - 8 + sin(b) * 22; } else { ix = lerp(230, bx + 6, dn); iy = lerp(-34, by + 4, dn); } if (t < c.hit) { if (dn < 1 || go > 0) { const [ox, oy] = go > 0 ? [bx + 12, by - 26] : [230, -34], k = go > 0 ? go : dn; ribbon(x, [0, 0.33, 0.66, 1].map((q) => [lerp(lerp(ox, ix, Math.max(0, k - 0.4)), ix, q), lerp(lerp(oy, iy, Math.max(0, k - 0.4)), iy, q)]), 34, COL.fire, 0.8, { prof: (q) => q }); } glow(x, ix, iy, 38, '#ff7a2a', 0.75); if (dn >= 1 && go < 0.12) P(x, 'm3shippo2', bx, by - 6, 58, { r: sp * TAU, a: 1 - go * 8 }); P(x, 'm3inseki', ix, iy, S + go * 26, { r: t / 90 }); const w = seg(t, 280, 520); if (w > 0 && w < 1) ring(x, bx, by, 10 + w * 36, '#ffd8a0', 1 - w); }
+      const v = seg(t, c.hit, c.hit + 620); if (v > 0) for (let i = 0; i < 13; i++) { const b = i / 13 * TAU, q = 10 + easeOut(v) * (40 + hash(i) * 26); mist(x, p.x + cos(b) * q * 1.2, p.y + sin(b) * q * 0.8 - v * 16, 13 + v * 13, i % 3 ? '#ff9a4a' : '#6a3a4a', (1 - v) * 0.85, i); } impact(x, t, c, imp(c)); scatter(t, c.hit, 720, 18, p.x, p.y, { v: 260, up: 150, g: 420, seed: 3 }, (px, py, q, i, r) => P(x, 'm3inseki', px, py, 10 + hash(i) * 11, { a: 1 - q ** 2, r })); void f;
+    },
+  }],
+  // 竜が 空を ひと回り → その 輪の 中から、数えきれない 流れ星
+  nu_ryu_4: ['meteorstorm', 'purple', { bg: 'm3ryu', ba: 0.96, h: 650, len: 1400, r: 46, bits: 'star', dust: '#c8c8ff' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c, 320), u = easeInOut(seg(t, 40, 460)), cx = 128, cy = 44, RX = 92, RY = 30, a0 = PI * 0.75, a1 = a0 + u * TAU, pts = []; for (let k = 0; k <= 26; k++) { const b = lerp(Math.max(a0, a1 - 5.4), a1, k / 26); pts.push([cx + cos(b) * RX, cy + sin(b) * RY]); } if (u > 0) { const o = seg(t, 380, 560) * f; x.save(); x.translate(cx, cy); x.scale(1, 0.33); glow(x, 0, 0, 96, '#8a7aff', o * 0.8); P(x, 'm3uzu', 0, 0, 170, { a: o * 0.8, r: t / 700 }); x.restore(); ribbon(x, pts, 21, ['#0c0c3a', '#2a2a9a', '#6a7aff'], f * (1 - seg(t, 900, 1200)), { prof: (q) => 0.24 + q * 0.76, over: true }); for (let i = 0; i < 24; i++) { const [a, b] = pts[Math.floor(hash(i * 3) * 26)]; tw(x, a + (hash(i) - 0.5) * 9, b + (hash(i * 7) - 0.5) * 8, 4 + hash(i) * 5, i % 4 ? '#ffffff' : '#ffe9a0', f * (1 - seg(t, 900, 1200)), t / 300 + i); } }
+      const [hx, hy] = pts[26], k = easeInOut(seg(t, 470, 700)); B(x, c, 'm3ryukao', lerp(hx, 128, k), lerp(hy, 56, k), lerp(46, 84, k) * pop(t, 0), { t, a: f, sx: (k > 0.5 || sin(a1) < 0 ? 1 : -1) * (hasBody(c) && k <= 0.5 ? -1 : 1), sy: 1, r: k < 1 ? 0.12 * cos(a1) * (1 - k) : 0 });
+    },
+    f(x, t, c) {
+      const f = fin(t, c, 260); for (let i = 0; i < 46; i++) { const s0 = 400 + hash(i * 3) * 640, u = seg(t, s0, s0 + 300), T = c.T[i % c.T.length], big = i % 7 === 0, ex = i % 3 ? T.x + (hash(i * 7) - 0.5) * 74 : hash(i * 11) * 256, ey = i % 3 ? T.y + 14 + hash(i * 5) * 16 : 96 + hash(i * 5) * 44, sx = 128 + (ex - 128) * 0.45 - 44, sy = 26 + hash(i) * 24; if (u <= 0) continue; if (u < 1) { const e = easeIn(u), px = lerp(sx, ex, e), py = lerp(sy, ey, e), q = Math.max(0, e - 0.34); const cc = ['#ffe9a0', '#a8d8ff', '#e0b8ff'][i % 3]; line(x, `M${lerp(sx, ex, q)} ${lerp(sy, ey, q)}L${px} ${py}`, cc, big ? 5 : 2.6, 0.55); line(x, `M${lerp(sx, ex, q + (e - q) * 0.4)} ${lerp(sy, ey, q + (e - q) * 0.4)}L${px} ${py}`, '#ffffff', big ? 2.4 : 1.2, 0.9); P(x, 'star', px, py, (big ? 19 : 11) * (0.5 + e * 0.5), { c: cc, r: u * 6 }); } else { const v = seg(t, s0 + 300, s0 + 520); if (v < 1) { ring(x, ex, ey, 3 + v * (big ? 26 : 14), '#fff2b0', (1 - v) * f, { sy: 0.4 }); tw(x, ex, ey - 2, (big ? 15 : 9) * (1 - v), '#ffffff', (1 - v) * f, v); } } } impact(x, t, c, imp(c));
+    },
+  }],
+
+  // ───────────── 白夜と極夜 ─────────────
+  // 白が 左から ガブリ、黒が 右から ガブリ
+  nu_futago_1: ['turnbite', 'white', { bg: 'm3futago', mini: true, h: 380, r: 27, bits: 'star', bc: '#d8e0ff' }, {
+    u(x, t, c) { bg(x, t, c); const e = pop(t, 0), f = fin(t, c), k = seg(t, 150, c.hit), k2 = seg(t, 330, c.hit + 200); B(x, c, null, 128, 56, 84 * e, { t, a: f }); if (!c.foe && !bodyOn(c)) { P(x, 'm3shiro', 46, 58, 66 * e, { a: f * (1 - k * 0.8 + seg(t, c.hit + 260, c.hit + 420) * 0.8) }); P(x, 'm3kuro', 210, 58, 66 * e, { a: f * (1 - k2 * 0.8 + seg(t, c.hit + 400, c.hit + 560) * 0.8), sx: -1 }); } },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c); for (const [n, s, h, col] of [['m3shiro', -1, c.hit, '#ffffff'], ['m3kuro', 1, c.hit + 200, '#8a6aff']]) { const u = easeIn(seg(t, h - 190, h)), v = seg(t, h + 40, h + 260); if (u <= 0 || v >= 1) continue; const [ax, ay] = from(c, 128 + s * 84, 56), px = lerp(ax, p.x + s * 12, u) + s * v * 34, py = lerp(ay, p.y - 6, u) - v * 12; ribbon(x, [0, 0.33, 0.66, 1].map((q) => [lerp(ax, px, q), lerp(ay, py, q) + sin(q * PI) * -9]), 22, [col, col, '#ffffff'], (1 - v) * 0.5, { prof: (q) => q }); P(x, n, px, py, 46 + u * 12, { sx: -s, a: 1 - v }); const w = seg(t, h - 20, h + 140); for (const q of [-1, 1]) for (let i = -1; i < 2; i++) fill(x, `M${p.x + i * 11 - 4} ${p.y + q * lerp(30, 5, w)}L${p.x + i * 11 + 4} ${p.y + q * lerp(30, 5, w)}L${p.x + i * 11} ${p.y + q * (lerp(30, 5, w) - 13)}Z`, s < 0 ? '#ffffff' : '#c8b0ff', (1 - v) * w); } impact(x, t, c, imp(c)); void f;
+    },
+  }],
+  // 白い 息と 黒い 息が、ねじり合いながら 進む
+  nu_futago_2: ['twinbreath', 'white', { bg: 'm3futago', h: 520, len: 1300, r: 34, bits: 'shard', bc: '#d0d0ff' }, {
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c), e = pop(t, 0), q = sin(seg(t, 60, 300) * PI); B(x, c, null, 128, 54, 96 * e, { t, a: f }); if (!c.foe && !bodyOn(c)) { P(x, 'm3shiro', 50 - q * 7, 50, 74 * e, { a: f, r: -q * 0.18 }); P(x, 'm3kuro', 206 + q * 7, 50, 74 * e, { a: f, sx: -1, r: q * 0.18 }); } },
+    f(x, t, c) {
+      const f = fin(t, c), p = c.C; for (const [s, col, h] of [[-1, ['#ffd86a', '#fff6d8', '#ffffff'], 0], [1, ['#2a1060', '#7a4ae0', '#d8c0ff'], 60]]) { const [ax, ay] = from(c, 128 + s * 54, 50), u = easeOut(seg(t, 260 + h, c.hit + h)), v = seg(t, c.hit + 260 + h, c.hit + 520 + h); if (u <= 0 || v >= 1) continue; const pts = []; for (let k = 0; k <= 22; k++) { const q = lerp(v, u, k / 22); pts.push([lerp(ax, p.x, q) + sin(q * 11 - t / 70) * 15 * s * sin(q * PI), lerp(ay, p.y + 8, q) + cos(q * 11 - t / 70) * 6 * s]); } ribbon(x, pts, 27, col, f * 0.9, { prof: (q) => 0.3 + q * 0.7, ...(s > 0 ? { over: true } : {}) }); for (let k = 0; k < 9; k++) { const [a, b] = pts[Math.floor(hash(k * 3 + s) * 22)]; tw(x, a + (hash(k) - 0.5) * 22, b + (hash(k * 5) - 0.5) * 22, 8, s < 0 ? '#fff2b0' : '#c8a8ff', f * 0.9, t / 160 + k); } } impact(x, t, c, imp(c)); if (c.all) c.T.forEach((q, i) => { const w = seg(t, c.hit + 40 + i * 30, c.hit + 460 + i * 30); if (w > 0 && w < 1) { ring(x, q.x - 5, q.y, 6 + w * 30, '#fff2b0', 1 - w); ring(x, q.x + 5, q.y, 6 + w * 30, '#9a6aff', 1 - w); } });
+    },
+  }],
+  // 大きな 昼と夜の 盤が ぐるんと 半回転。白と 黒が 入れかわる
+  nu_futago_3: ['dayturn', 'purple', { bg: 'm3futago', h: 580, len: 1360, i: 'bigstar', ic: '#ffffff', rise: 'star', rc: '#ffe06a' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c), e = pop(t, 0, 260), [cx, cy] = from(c, 128, 60), k = back(seg(t, 230, 640)), r = k * PI, R = (c.foe ? 46 : 52) * e; x.save(); x.translate(cx, cy); glow(x, 0, 0, R * 1.5, '#e8e0ff', 0.6 * f); x.rotate(r); x.globalAlpha = f * 0.95; const half = (a0, a1, col) => { x.fillStyle = col; x.beginPath(); x.arc(0, 0, Math.max(0.1, R), a0, a1); x.closePath(); x.fill(); }; half(PI / 2, PI * 1.5, '#aee0ff'); half(-PI / 2, PI / 2, '#1c1850'); x.globalAlpha = 1; for (let i = 0; i < 12; i++) { const b = i / 12 * TAU; line(x, `M${cos(b) * R * 0.88} ${sin(b) * R * 0.88}L${cos(b) * R} ${sin(b) * R}`, '#ffe9a0', i % 3 ? 1.2 : 2.6, f); } line(x, `E0 0 ${R} ${R}`, '#ffd86a', 2.6, f); for (let i = 0; i < 7; i++) tw(x, R * (0.24 + hash(i) * 0.5), (hash(i * 3) - 0.5) * R * 1.2, 5, '#ffffff', f, i); for (const [n, s] of [['m3taiyou', -1], ['m3tsuki', 1]]) { x.save(); x.translate(s * R * 0.52, 0); x.rotate(-r); P(x, n, 0, 0, R * 0.6, { a: f }); x.restore(); } x.restore();
+      if (!c.foe) { const S = 62 * e; if (bodyOn(c)) B(x, c, null, 128, 60, 92 * pop(t, 480, 240), { t, a: f * seg(t, 480, 600) }); else for (const [n, a0] of [['m3shiro', PI], ['m3kuro', 0]]) { const b = a0 + r, px = cx + cos(b) * 86, py = cy + 6 + sin(b) * 26; P(x, n, px, py, S * (1 + sin(b) * 0.16), { a: f, sx: cos(b) < 0 ? 1 : -1 }); } }
+    },
+    f(x, t, c) { const f = fin(t, c); c.A.forEach((p) => { for (const s of [-1, 1]) { const pts = []; for (let k = 0; k <= 14; k++) { const q = k / 14, b = q * 5 + t / 170 + (s > 0 ? PI : 0); pts.push([p.x + cos(b) * 19, p.y + 18 - q * 52 * seg(t, c.hit - 100, c.hit + 220)]); } ribbon(x, pts, 7, s < 0 ? ['#ffd86a', '#fff6d8', '#ffffff'] : ['#5a2ad0', '#a88aff', '#f0e0ff'], f * seg(t, c.hit - 100, c.hit + 60) * 0.85); } }); heal(x, t, c); },
+  }],
+  // 2ひきが 輪に なる → 輪の 中で 太陽と 月が かさなる → 白と 黒の 光の 柱
+  nu_futago_4: ['eclipsering', 'purple', { bg: 'm3futago', ba: 0.96, h: 650, len: 1400, r: 50, bits: 'star', bc: '#e8d8ff', dust: '#d8d0f0' }, {
+    u(x, t, c) {
+      bg(x, t, c); const f = fin(t, c, 320), [cx, cy] = c.foe ? [c.F.x, c.F.y] : [128, 50], e = pop(t, 0, 260), m = easeInOut(seg(t, 160, 520)), ec = seg(t, 480, 600) * f; fill(x, 'R-10 -10 276 170 0', '#0c0828', ec * 0.6); if (ec > 0) { glow(x, cx, cy, 78, '#ffe0a0', ec * 0.75); rays(x, cx, cy, 128, '#fff0d0', ec * 0.6, { r: t / 1700, n: 22 }); } const d = lerp(74, 0, m); P(x, 'm3taiyou', cx - d, cy, 46 * e, { a: f, r: t / 900 }); P(x, 'm3tsuki', cx + d, cy, 37 * e, { a: f * (1 - ec * 0.96) }); if (ec > 0) { fill(x, `E${cx} ${cy} 15.4 15.4`, '#0a0620', ec); line(x, `E${cx} ${cy} 16 16`, '#fff2c0', 1.8, ec); }
+      B(x, c, 'm3wa', cx, cy, 104 * e, { t, a: f, r: bodyOn(c) ? 0 : t / 420 }); if (c.foe) for (let i = 0; i < 2; i++) { const b = t / 300 + i * PI; ribbon(x, Array.from({ length: 9 }, (_, k) => [cx + cos(b - (8 - k) * 0.24) * 48, cy + sin(b - (8 - k) * 0.24) * 40]), 12, i ? ['#2a1060', '#6a4ad0', '#c8b0ff'] : ['#ffd86a', '#fff6d8', '#ffffff'], f * 0.85, { prof: (q) => q }); }
+    },
+    f(x, t, c) {
+      const p = c.C, f = fin(t, c, 320), [cx, cy] = c.foe ? [c.F.x, c.F.y] : [128, 50], u = easeIn(seg(t, 540, c.hit)), v = seg(t, c.hit + 260, c.hit + 560), W2 = c.all && !c.foe ? 62 : 34, by = 150; if (u > 0 && v < 1) for (const [s, col, core] of [[-1, '#ffe9a0', '#ffffff'], [1, '#3a1a90', '#9a70ff']]) { const w = W2 * (0.3 + u * 0.7) * (1 - v), y1 = lerp(cy, by, u); fill(x, `M${cx} ${cy}L${cx + s * 7} ${cy}L${p.x + s * w} ${y1}L${p.x} ${y1}Z`, col, 0.72 * (1 - v)); fill(x, `M${cx + s} ${cy}L${cx + s * 4} ${cy}L${p.x + s * w * 0.6} ${y1}L${p.x + s * w * 0.14} ${y1}Z`, core, 0.62 * (1 - v)); } for (let i = 0; i < 4; i++) { const q = seg(t, c.hit + i * 70, c.hit + 520 + i * 70); if (q > 0 && q < 1) ring(x, p.x, p.y + 12, 10 + easeOut(q) * 104, i % 2 ? '#8a5aff' : '#fff0b0', (1 - q) * 0.95, { sy: 0.42 }); } impact(x, t, c, imp(c)); for (let i = 0; i < 18; i++) { const q = seg(t, c.hit + hash(i) * 200, c.hit + 520 + hash(i) * 200); if (q > 0 && q < 1) P(x, i % 2 ? 'star' : 'm3kajiri', p.x + (hash(i * 3) - 0.5) * W2 * 2.6, lerp(p.y + 22, p.y - 60, easeOut(q)), 12, { a: sin(q * PI) * f, r: q * 6, c: '#fff2b0' }); }
+    },
+  }],
 };
 
 // 技 → [しゅぞくID, 主役の 体の 部分]（docs/plan-r139-new-monsters.md の 8 と 同じ）
@@ -205,8 +393,13 @@ export const M3_STAR = {
   nu_kame_1: ['nushi_kame', '前足'], nu_kame_2: ['nushi_kame', 'こうらの森'], nu_kame_3: ['nushi_kame', '全身（島ごと飛び上がる）'], nu_kame_4: ['nushi_kame', 'こうらの島（滝・森）'],
   nu_sakura_1: ['nushi_sakura', '衣の花びら1枚'], nu_sakura_2: ['nushi_sakura', '枝のうで'], nu_sakura_3: ['nushi_sakura', '顔（優しく起こす）とつぼみ'], nu_sakura_4: ['nushi_sakura', '頭の枝と花（冬の木から満開へ）'],
   nu_kagami_1: ['nushi_kagami', 'よろいの鏡のかけら'], nu_kagami_2: ['nushi_kagami', '呼び出す大きな鏡'], nu_kagami_3: ['nushi_kagami', '鏡に映るいくつもの顔'], nu_kagami_4: ['nushi_kagami', '全身と、映った分身'],
+  nu_tori_1: ['nushi_tori', '虹色の羽1本'], nu_tori_2: ['nushi_tori', '大きなつばさ'], nu_tori_3: ['nushi_tori', '顔（歌う）と、頭の羽'], nu_tori_4: ['nushi_tori', '全身（飛ぶ姿）と、虹の尾'],
+  nu_kujira_1: ['nushi_kujira', '頭の上の、しおをふく所'], nu_kujira_2: ['nushi_kujira', '骨の尾びれ'], nu_kujira_3: ['nushi_kujira', '正面の大きな口と、中の星空'], nu_kujira_4: ['nushi_kujira', '全身（飛び上がる）'],
+  nu_robo_1: ['nushi_robo', 'ばねでのびるうで'], nu_robo_2: ['nushi_robo', 'ショベルと船のうでが合わさった大きな盾'], nu_robo_3: ['nushi_robo', '5色のエンジン'], nu_robo_4: ['nushi_robo', '5つの乗り物（胸＝消防車・足＝電車・背中とかぶと＝飛行機・右うで＝ショベルカー・左うで＝船）'],
+  nu_ryu_1: ['nushi_ryu', 'ひげの先の流れ星'], nu_ryu_2: ['nushi_ryu', '全身と、3枚の短冊'], nu_ryu_3: ['nushi_ryu', '丸く巻いた尾'], nu_ryu_4: ['nushi_ryu', '全身（輪をえがく）と、顔'],
+  nu_futago_1: ['nushi_futago', '白い竜と黒い竜の、口'], nu_futago_2: ['nushi_futago', '白い竜と黒い竜の、口（息）'], nu_futago_3: ['nushi_futago', '昼と夜の盤と、入れかわる2ひき'], nu_futago_4: ['nushi_futago', '輪になった全身と、真ん中の太陽と月'],
 };
-const HEAVY = { nu_ginga_4: 'blast', nu_okami_4: 'drive', nu_kame_3: 'drop', nu_kagami_4: 'blast' };
+const HEAVY = { nu_ginga_4: 'blast', nu_okami_4: 'drive', nu_kame_3: 'drop', nu_kagami_4: 'blast', nu_kujira_4: 'drop', nu_robo_4: 'drive', nu_ryu_3: 'blast', nu_ryu_4: 'blast', nu_futago_4: 'blast' };
 const DEF = new Map();
 for (const [id, [move, col, row, M]] of Object.entries(M3)) DEF.set(id, { id, move: HEAVY[id] || move, kind: move, col, row: { len: row.mini ? 1080 : 1340, ...row }, lg: !row.mini, legend: !row.mini, M: withStar(M, M3_STAR[id][0]) });
 export const m3Def = (id) => (typeof id === 'string' && (DEF.get(id) || DEF.get(NUSHI_ABILITIES[id]?.fxAs))) || null;
