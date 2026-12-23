@@ -169,6 +169,15 @@ export class HeroCache {
     return g;
   }
 
+  // 乗り物の 絵に かさねる 走る コマ（忍び走り など）。その コマが まだなら たのんで null。
+  // 'dash' … 絵は 'run' と おなじ。2.5D は 走る コマを テクスチャへ うつすと 絵の もとを すてるので、べつに 持つ
+  dash(look, job, ek, dir, i) {
+    const P = this.person(look, job, ek, dir), s = this.strip(P, dir, 'dash');
+    P.used = s.used = now();
+    s.at = i;
+    return s.frames[i];
+  }
+
   // 乗り物・竜に 乗る ときの 姿勢（f: これまでの 2コマの 番号）。まだ なければ null（よぶ がわが これまでの 絵を 出す）
   pose(look, job, ek, dir, f) {
     const P = this.person(look, job, ek, dir);
@@ -195,8 +204,8 @@ export class HeroCache {
     const k = `${P.who}|${dir}|${act}`;
     let s = this.strips.get(k);
     if (!s) {
-      const n = frameCount(act, dir);
-      s = { k, P, dir, act, n, frames: new Array(n).fill(null), asked: new Set(), bad: new Set(), left: n, bytes: 0, used: 0, at: 0 };
+      const as = act === 'dash' ? 'run' : act, n = frameCount(as, dir);
+      s = { k, P, dir, act, as, n, frames: new Array(n).fill(null), asked: new Set(), bad: new Set(), left: n, bytes: 0, used: 0, at: 0 };
       this.strips.set(k, s);
     }
     return s;
@@ -300,7 +309,7 @@ export class HeroCache {
 
   pickFrame(s) {
     // いま 出したい コマから 前へ とびとびに
-    const n = s.n, base = FRAMES[s.act];
+    const n = s.n, base = FRAMES[s.as];
     for (const o of ORDER) {
       const i = o >= base ? o : (o + (s.at < base ? s.at : 0)) % base;
       if (i < n && !s.frames[i] && !s.asked.has(i) && !s.bad.has(i)) return { s, i };
@@ -311,7 +320,7 @@ export class HeroCache {
   jobOf({ s, i, mount, mon }) {
     if (mount) return { mount };
     if (mon) return { mon }; // 魔物（mon-fine-cache.js）
-    return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.act, i, res: this.res };
+    return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.as, i, res: this.res };
   }
 
   put(j, f) {
@@ -321,7 +330,7 @@ export class HeroCache {
     // すてた すじ・こまかさが かわった あとに とどいた
     if (this.strips.get(s.k) !== s || f.res !== this.res || s.frames[i]) return;
     s.frames[i] = new HeroFrame(f);
-    if (s.act !== 'pose') this.fresh.push(s.frames[i]); // 乗る 姿勢は 乗り物の 絵に かさねる だけ
+    if (s.act !== 'pose' && s.act !== 'dash') this.fresh.push(s.frames[i]); // 乗る 姿勢は 乗り物の 絵に かさねる だけ
     if (this.fresh.length > 600) this.fresh.splice(0, 300); // 2D では 送らない
     s.left--;
     const b = f.w * f.h * 4;
