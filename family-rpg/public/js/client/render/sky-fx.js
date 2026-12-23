@@ -21,40 +21,29 @@ const LEVELS = ['rain', 'storm', 'fog', 'wind', 'snow', 'sand', 'cover', 'wet', 
 
 // つぶの 数: 画面の 広さ（せかいの ドット）と きかいの 速さ（q）で きめる
 export const QUALITY = [1, 0.6, 0.32];
-export const RAIN_MAX = 150, LEAF_MAX = 18;
-export function rainCount(vw, vh, q = 1) { return Math.round(Math.min(RAIN_MAX, (vw * vh) / 290) * q); }
+export const RAIN_MAX = 200, LEAF_MAX = 18;
+export function rainCount(vw, vh, q = 1) { return Math.round(Math.min(RAIN_MAX, (vw * vh) / 215) * q); }
 
 const PUDDLE_TILES = new Set([T.DIRT, T.STONE_PATH, T.PLAZA, T.BRIDGE_H, T.BRIDGE_V, T.PIER].filter((t) => t !== undefined && t !== T.BRIDGE_H && t !== T.BRIDGE_V && t !== T.PIER));
 const GRASS_TILES = new Set([T.GRASS, T.TALLGRASS, T.FLOWERS, T.TOWN_FLOWERS]);
 const WET_TILES = new Set([T.WATER, T.DEEP, T.CANAL_WATER]);
-export const puddleAt = (m, x, y) => PUDDLE_TILES.has(m.tiles[y * m.w + x]) && hash2(x, y, 143) < 0.17;
+// 道の 上の 物（街灯・立て札 など）の 足もとも、まわりが 道なら 道と おなじに ぬれる
+const PROPS = new Set([T.LAMP, T.SIGN, T.STATUE, T.BARREL, T.CRATE, T.POT, T.WELL, T.FENCE]);
+const paved = (m, x, y) => PUDDLE_TILES.has(m.tiles[y * m.w + x]);
+export const pavedAt = (m, x, y) => paved(m, x, y) || (PROPS.has(m.tiles[y * m.w + x]) && paved(m, x - 1, y) + paved(m, x + 1, y) + (y > 0 && paved(m, x, y - 1)) + (y < m.h - 1 && paved(m, x, y + 1)) >= 2);
+export const puddleAt = (m, x, y) => paved(m, x, y) && hash2(x, y, 143) < 0.1;
+// 水たまりの 大きさ・ずれ・形（場所で きまる）
+//   となりが 道で ない 所（草・花だんの きわ）は、はみ出さない 小さい 水たまりに
+export const puddleShape = (x, y, m) => {
+  const h = hash2(x, y, 7), h2 = hash2(x, y, 29), wide = !m || (paved(m, x - 1, y) && paved(m, x + 1, y)), s = wide ? 0.6 + h2 * h2 * 0.95 : 0.46 + h2 * 0.12;
+  return { n: Math.floor(h * PUDDLE_KINDS), s, dx: wide ? (h - 0.5) * 0.3 : 0, dy: (h2 - 0.5) * 0.3 };
+};
 
 // ───── 絵の もと（1回だけ 作る）─────
 let sprites = null;
 function art() {
   if (sprites) return sprites;
   sprites = {};
-  // 水たまり（白で 作って 空の 色を かける）
-  sprites.puddle = [0, 1, 2].map((n) => {
-    const c = makeCanvas(64, 40), x = ctxOf(c);
-    for (const [k, a] of [[1, 0.5], [0.9, 0.75]]) {
-      x.fillStyle = `rgba(255,255,255,${a})`;
-      x.beginPath();
-      for (let i = 0; i <= 40; i++) {
-        const th = (i / 40) * Math.PI * 2;
-        const r = k * (0.78 + 0.1 * Math.sin(th * 2 + n * 2) + 0.09 * Math.sin(th * 3 + n));
-        const px = 32 + Math.cos(th) * 30 * r, py = 20 + Math.sin(th) * 17 * r;
-        if (i) x.lineTo(px, py); else x.moveTo(px, py);
-      }
-      x.fill();
-    }
-    // 空が うつる 光（白い すじ）
-    sprites[`shine${n}`] = makeCanvas(64, 40);
-    const h = ctxOf(sprites[`shine${n}`]);
-    h.strokeStyle = 'rgba(255,255,255,0.8)'; h.lineWidth = 2.6; h.lineCap = 'round';
-    h.beginPath(); h.ellipse(32, 20, 17, 8.5, 0, 3.5, 4.9); h.stroke(); h.beginPath(); h.ellipse(32, 20, 17, 8.5, 0, 0.5, 0.95); h.stroke();
-    return c;
-  });
   // ふわっとした 丸（霧・雲の かげ・光）
   const c = makeCanvas(64, 64), x = ctxOf(c);
   const g = x.createRadialGradient(32, 32, 2, 32, 32, 32);
@@ -62,8 +51,46 @@ function art() {
   x.fillStyle = g; x.fillRect(0, 0, 64, 64);
   sprites.soft = c;
   sprites.shade = tint(c, '#1b2648');
-  sprites.bow = bowCanvas();
+  sprites.bow = bowCanvas(0.72);
+  sprites.bowFar = bowCanvas(0.12); // フィールド（地面に 近い ほど うすい）
   return sprites;
+}
+// 水たまり: まわりの ぬれた 地面（ぼんやり 暗い）→ 平らな 水面に うつる 空（うすく）→ 上の ふちは 地面の かげ・下の ふちは 細い 光 → 横の 光の すじ
+//   （上が 明るく 下が 暗いと 石に 見えるので、逆に する。形は いくつかの 丸を つないだ 平たい もの）
+//   n … 形（0〜2）/ rgb … 空の 色
+export const PUDDLE_KINDS = 3, PUD_W = 128, PUD_H = 64;
+const PUD_SHAPES = [
+  [[48, 30, 34, 14], [82, 36, 32, 13], [66, 26, 26, 12]],
+  [[40, 36, 28, 12], [74, 28, 38, 15], [98, 36, 18, 9]],
+  [[60, 34, 44, 13], [44, 25, 22, 10], [90, 28, 22, 11]],
+];
+export function puddleCanvas(n, rgb, night = 0) {
+  const c = makeCanvas(PUD_W, PUD_H), x = ctxOf(c), S = PUD_SHAPES[n % PUD_SHAPES.length];
+  const blob = (g, oy = 0) => { x.beginPath(); for (const [px, py, rx, ry] of S) { x.moveTo(px + rx + g, py + oy); x.ellipse(px, py + oy, rx + g, ry + g * 0.7, 0, 0, Math.PI * 2); } };
+  for (const [g, a] of [[8, 0.07], [5, 0.09], [2.5, 0.12]]) { blob(g); x.fillStyle = `rgba(24,26,38,${a})`; x.fill(); }
+  // 水面
+  const lift = rgb.map((v) => Math.min(255, v + 30));
+  const g = x.createLinearGradient(0, 10, 0, 52);
+  g.addColorStop(0, `rgba(${rgb.map((v) => Math.round(v * 0.72))},0.62)`); g.addColorStop(0.35, `rgba(${rgb},0.56)`); g.addColorStop(1, `rgba(${lift},0.66)`);
+  blob(0); x.fillStyle = g; x.fill();
+  x.save();
+  blob(0); x.clip();
+  // うつる 空の 横すじ（ゆらぎ）
+  x.lineCap = 'round';
+  const line = (px, py, w, a, t) => { x.strokeStyle = `rgba(255,255,255,${a * (1 - night * 0.55)})`; x.lineWidth = t; x.beginPath(); x.moveTo(px, py); x.lineTo(px + w, py); x.stroke(); };
+  line(46 + n * 6, 25, 34, 0.8, 1.6);
+  line(32 + n * 9, 34, 20, 0.5, 1.3);
+  if (n !== 1) line(72, 39, 22, 0.42, 1.2);
+  x.restore();
+  // 下の ふちの 光（上の ふちは 水面の 上の ほうが 暗い）
+  x.save();
+  x.beginPath(); x.rect(0, 34, PUD_W, PUD_H); x.clip();
+  x.globalCompositeOperation = 'source-atop';
+  const low = PUD_SHAPES[n].reduce((m, q) => (q[1] + q[3] > m[1] + m[3] ? q : m));
+  x.strokeStyle = `rgba(255,255,255,${0.4 * (1 - night * 0.5)})`; x.lineWidth = 1.1;
+  x.beginPath(); x.ellipse(low[0], low[1], low[2] - 1, low[3] - 1, 0, 0.5, 2.6); x.stroke();
+  x.restore();
+  return c;
 }
 function tint(c, color) {
   const o = makeCanvas(c.width, c.height), x = ctxOf(o);
@@ -76,7 +103,8 @@ function tint(c, color) {
 // 虹（半円。外が 赤・中が むらさき。はしは やわらかく）
 export const BOW_COLORS = [[255, 96, 96], [255, 168, 80], [255, 236, 110], [120, 224, 130], [110, 196, 255], [120, 130, 250], [190, 120, 240]];
 export const BOW_W = 512, BOW_H = 262;
-function bowCanvas() {
+// fade … ここ（上から の わりあい）から 下へ うすく
+function bowCanvas(fade) {
   const c = makeCanvas(BOW_W, BOW_H), x = ctxOf(c);
   const cx = BOW_W / 2, cy = BOW_H, R = BOW_W / 2 - 6, th = 46;
   const g = x.createRadialGradient(cx, cy, R - th, cx, cy, R);
@@ -87,11 +115,11 @@ function bowCanvas() {
   x.fillStyle = g;
   x.fillRect(0, 0, BOW_W, BOW_H);
   // はしは すうっと 消える
-  const e = x.createLinearGradient(0, BOW_H * 0.72, 0, BOW_H);
+  const e = x.createLinearGradient(0, BOW_H * fade, 0, BOW_H);
   e.addColorStop(0, 'rgba(0,0,0,0)'); e.addColorStop(1, 'rgba(0,0,0,1)');
   x.globalCompositeOperation = 'destination-out';
   x.fillStyle = e;
-  x.fillRect(0, BOW_H * 0.72, BOW_W, BOW_H);
+  x.fillRect(0, BOW_H * fade, BOW_W, BOW_H);
   return c;
 }
 export const bowArt = () => art().bow;
@@ -249,7 +277,7 @@ export class SkyFx {
   // 水たまりの 色（空の 色）
   waterColor() {
     const n = this.night(), c = this.lv.cover;
-    return mix3(mix3([134, 200, 255], [122, 182, 236], c), [58, 84, 168], n);
+    return mix3(mix3([140, 200, 250], [178, 194, 212], Math.min(1, c * 1.7)), [58, 74, 132], n);
   }
 
   // ───────────── 地面（人の 下。2D）─────────────
@@ -258,19 +286,35 @@ export class SkyFx {
     if (!s) return;
     const m = this.field.map, A = art();
     if (l.wet > 0.02) {
-      const key = this.waterColor().map((v) => v >> 3 << 3).join(',');
-      if (this.pudKey !== key) { this.pudKey = key; this.pud = A.puddle.map((c) => tint(c, `rgb(${key})`)); }
-      ctx.globalAlpha = 0.85 * l.wet * s;
+      // ぬれた 道（石だたみ・土）: 少し 暗く、ところどころに うすい つや
+      const wet = l.wet * s, edge = [];
+      ctx.fillStyle = `rgba(22,28,48,${(0.17 * wet).toFixed(3)})`;
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (pavedAt(m, x, y)) { ctx.fillRect(x * TS - camX, y * TS - camY, TS, TS); if (hash2(x, y, 57) < 0.42) edge.push(x, y); }
+      ctx.fillStyle = `rgba(226,238,255,${(0.17 * wet).toFixed(3)})`;
+      for (let i = 0; i < edge.length; i += 2) { const h = hash2(edge[i], edge[i + 1], 58); ctx.fillRect(edge[i] * TS + 2 + h * 5 - camX, edge[i + 1] * TS + 2 + h * 11 - camY, 5 + h * 4, 0.7); }
+      this.puddleArt();
+      ctx.globalAlpha = wet;
+      const im = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = true;
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         if (!puddleAt(m, x, y)) continue;
-        const n = Math.floor(hash2(x, y, 7) * 3);
-        ctx.drawImage(this.pud[n], x * TS - 1 - camX, y * TS + 2 - camY, 18, 12);
-        ctx.drawImage(A[`shine${n}`], x * TS - 1 - camX, y * TS + 2 - camY, 18, 12);
+        const q = puddleShape(x, y, m), w = 25 * q.s, h = 12.5 * q.s;
+        ctx.drawImage(this.pud[q.n], (x + 0.5 + q.dx) * TS - w / 2 - camX, (y + 0.5 + q.dy) * TS - h / 2 - camY, w, h);
       }
+      ctx.imageSmoothingEnabled = im;
       ctx.globalAlpha = 1;
     }
     if (l.bow > 0.01) this.drawBow(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), 0.3);
     if (l.rain > 0.05) this.ripples(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), 1);
+  }
+
+  // 水たまりの 絵（空の 色が かわった 時だけ 作りなおす）。かわったら true
+  puddleArt() {
+    const rgb = this.waterColor().map((v) => (v >> 3) << 3), key = rgb.join(',');
+    if (this.pudKey === key) return false;
+    this.pudKey = key;
+    this.pud = Array.from({ length: PUDDLE_KINDS }, (_, n) => puddleCanvas(n, rgb, this.night()));
+    return true;
   }
 
   // 雨の 波紋（人の いない ところ）。make だけ 使う … 2.5D は render/sky-3d.js が 地面に かく
@@ -279,12 +323,14 @@ export class SkyFx {
     for (const r of this.rings) r.t += sec * 2.2;
     this.rings = this.rings.filter((r) => r.t < 1);
     for (let i = this.rings.length; i < n && Math.random() < 0.4; i++) {
-      const x = f.me.x + rnd(-9, 9), y = f.me.y + rnd(-8, 7);
+      let x = f.me.x + rnd(-9, 9), y = f.me.y + rnd(-8, 7);
+      // 半分は 水たまりの 中に
+      if (i % 2) for (let k = 0; k < 14; k++) { const a = Math.floor(f.me.x + rnd(-9, 9)), b = Math.floor(f.me.y + rnd(-8, 7)); if (a >= 0 && b >= 0 && a < m.w && b < m.h && puddleAt(m, a, b)) { const q = puddleShape(a, b, m); x = a + 0.5 + q.dx + rnd(-0.22, 0.22) * q.s; y = b + 0.5 + q.dy + rnd(-0.12, 0.12) * q.s; break; } }
       const tx = Math.floor(x), ty = Math.floor(y);
       if (tx < 0 || ty < 0 || tx >= m.w || ty >= m.h) continue;
       const id = m.tiles[ty * m.w + tx], wet = WET_TILES.has(id);
       if (!wet && !PUDDLE_TILES.has(id) && !(GRASS_TILES.has(id) && Math.random() < 0.3) && Math.random() < 0.7) continue;
-      this.rings.push({ x, y, t: 0, r: wet || puddleAt(m, tx, ty) ? 0.36 : 0.22 });
+      this.rings.push({ x, y, t: 0, r: wet ? 0.36 : puddleAt(m, tx, ty) ? 0.2 : 0.17 });
     }
   }
   ripples(ctx, P, w) {
@@ -304,15 +350,15 @@ export class SkyFx {
     const f = this.field, vw = f.vw, vh = f.vh, s = this.spot || this.lastSpot;
     if (this.spot) this.lastSpot = this.spot;
     // 遠い 時は 画面の 上の ほうに 大きな 橋（ふもとの ある 側へ かたむける）、近い 時は はしが 光の 所へ おりる
-    const W = Math.min(vw * 1.12, vh * 1.7), H = W * (BOW_H / BOW_W), band = W * 0.05;
+    const W = Math.min(vw * 1.16, vh * 1.7), H = Math.min(W * (BOW_H / BOW_W), vh * 0.4), band = W * 0.05;
     const dx = s ? s.x + 0.5 - f.me.x : 0, far = !s || Math.hypot(dx, s.y - f.me.y) > 20;
     const side = dx <= 0 ? 1 : -1; // 1 … ひだりの はしが ふもと
-    let fx = side > 0 ? vw * 0.02 : vw * 0.98, fy = Math.max(vh * 0.4, H + vh * 0.05);
+    let fx = side > 0 ? vw * 0.02 : vw * 0.98, fy = H + vh * 0.015; // 空の 高い 所に
     if (!far) { const p = P(s.x + 0.5, s.y + 0.6); fx = p.x; fy = p.y; }
     ctx.globalAlpha = alpha * this.lv.bow * this.show;
     const im = ctx.imageSmoothingEnabled;
     ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(bowArt(), side > 0 ? fx - band : fx + band - W, fy - H, W, H);
+    ctx.drawImage(art().bowFar, side > 0 ? fx - band : fx + band - W, fy - H, W, H);
     ctx.imageSmoothingEnabled = im;
     ctx.globalAlpha = 1;
   }
@@ -387,7 +433,7 @@ export class SkyFx {
       L.globalAlpha = 1;
     }
     if (soft) ctx.drawImage(this.layer, 0, 0, this.layer.width * SOFT, this.layer.height * SOFT);
-    if (!flat && l.bow > 0.01) this.drawBow(ctx, P, 0.5);
+    if (!flat && l.bow > 0.01) this.drawBow(ctx, P, 0.35);
     if (l.snow > 0.02) this.snowAir(ctx, l.snow * s, sec, dcx, dcy, night);
     if (l.sand > 0.02) this.dustAir(ctx, l.sand * s, sec, dcx, dcy, night);
     if (l.wind > 0.02) this.windAir(ctx, P, l.wind * s, sec, dcx, dcy, night);
@@ -411,7 +457,7 @@ export class SkyFx {
     while (this.drops.length < n) this.drops.push({ x: rnd(-10, vw + 10), y: rnd(-20, vh), z: Math.random() < 0.35 ? 1 : 0.62, v: rnd(0.9, 1.15) });
     if (this.drops.length > n) this.drops.length = n;
     const show = Math.round(n * clamp(a * 1.25)), slant = -0.16 - this.lv.storm * 0.12;
-    for (const [z, w, al] of [[0.62, 0.7, 0.42], [1, 1.05, 0.62]]) {
+    for (const [z, w, al] of [[0.62, 0.45, 0.42], [1, 0.68, 0.58]]) {
       ctx.strokeStyle = `rgba(${night > 0.5 ? '170,192,238' : '226,238,255'},${(al * Math.min(1, a + 0.2)).toFixed(2)})`;
       ctx.lineWidth = w;
       ctx.beginPath();

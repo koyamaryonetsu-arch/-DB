@@ -1,30 +1,18 @@
 // 第143回: 2.5D の 地面の 天気（水たまり・雨の 波紋）。人の 絵の 下に なる ように、地面に ねかせた 絵を まとめて かく
-// 量と 場所は render/sky-fx.js（2D と 同じ）。かく 回数は 2回だけ（InstancedMesh）
+// 量と 場所は render/sky-fx.js（2D と 同じ）。かく 回数は 5回だけ（InstancedMesh）
 import * as THREE from '../../../vendor/three.min.js';
-import { hash2 } from '../../shared/rng.js';
 import { makeCanvas, ctxOf } from './pixel.js';
-import { puddleAt } from './sky-fx.js';
+import { puddleAt, puddleShape, pavedAt, PUDDLE_KINDS } from './sky-fx.js';
 
-const PUDDLES = 90, RINGS = 34, R = 12;
+const PUDDLES = 40, WET = 460, RINGS = 34, R = 12;
 const ADD = 2; // THREE.AdditiveBlending
 
-function puddleTex() {
+// ぬれた 道（少し 暗い ＋ うすい つや）
+function wetTex() {
   const c = makeCanvas(64, 64), x = ctxOf(c);
-  for (const [k, a] of [[1, 0.55], [0.88, 1]]) {
-    x.fillStyle = `rgba(255,255,255,${a})`;
-    x.beginPath();
-    for (let i = 0; i <= 48; i++) {
-      const th = (i / 48) * Math.PI * 2, r = k * (0.78 + 0.1 * Math.sin(th * 2 + 1) + 0.09 * Math.sin(th * 3));
-      const px = 32 + Math.cos(th) * 30 * r, py = 32 + Math.sin(th) * 30 * r;
-      if (i) x.lineTo(px, py); else x.moveTo(px, py);
-    }
-    x.fill();
-  }
-  // 光る すじ（空が うつって いる 感じ。色は 下で かけるので、下地は 少し 暗く して おく）
-  x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(0, 0, 64, 64); x.globalCompositeOperation = 'source-over'; x.lineCap = 'round';
-  x.strokeStyle = 'rgba(255,255,255,0.9)';
-  x.lineWidth = 3;
-  x.beginPath(); x.arc(32, 32, 17, 3.5, 4.9); x.stroke(); x.beginPath(); x.arc(32, 32, 17, 0.5, 0.95); x.stroke();
+  x.fillStyle = 'rgba(22,28,48,0.2)'; x.fillRect(0, 0, 64, 64);
+  x.lineCap = 'round';
+  for (const [px, py, w, a] of [[10, 14, 20, 0.34], [36, 33, 16, 0.22], [16, 50, 24, 0.26]]) { x.strokeStyle = `rgba(226,238,255,${a})`; x.lineWidth = 2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + w, py); x.stroke(); }
   return new THREE.CanvasTexture(c);
 }
 function ringTex() {
@@ -54,38 +42,50 @@ export class Sky3D {
       this.scene.add(mesh);
       return mesh;
     };
-    this.pud = add(puddleTex(), PUDDLES, {});
+    this.wet = add(wetTex(), WET, {});
+    this.pud = Array.from({ length: PUDDLE_KINDS }, () => add(null, PUDDLES, {}));
     this.ring = add(ringTex(), RINGS, { blending: ADD, fog: false });
-    this.pud.renderOrder = 1;
-    this.ring.renderOrder = 2;
+    this.wet.renderOrder = 1;
+    for (const p of this.pud) p.renderOrder = 2;
+    this.ring.renderOrder = 3;
   }
 
   // r3d … Field3D（地面の 高さ）/ fx … SkyFx
   update(r3d, fx) {
     const l = fx.lv, on = fx.show > 0 && (l.wet > 0.02 || l.rain > 0.05);
-    if (!on) { if (this.pud) this.pud.visible = this.ring.visible = false; return; }
+    if (!on) { if (this.pud) for (const q of this.all()) q.visible = false; return; }
     if (!this.pud) this.make();
     const f = r3d.field, m = f.map;
-    const cx = Math.floor(f.me.x), cy = Math.floor(f.me.y), key = `${f.mapId}|${cx}|${cy}`;
-    this.pud.visible = l.wet > 0.02;
-    if (this.pud.visible) {
+    const cx = Math.floor(f.me.x), cy = Math.floor(f.me.y), key = `${f.mapId}|${cx}|${cy}`, wet = l.wet > 0.02;
+    this.wet.visible = wet;
+    for (const p of this.pud) p.visible = wet;
+    if (wet) {
       if (this.key !== key) {
         this.key = key;
-        let n = 0;
-        for (let y = Math.max(0, cy - R - 3); y <= Math.min(m.h - 1, cy + R - 2) && n < PUDDLES; y++) for (let x = Math.max(0, cx - R - 3); x <= Math.min(m.w - 1, cx + R + 3) && n < PUDDLES; x++) {
+        const n = this.pud.map(() => 0);
+        let w = 0;
+        for (let y = Math.max(0, cy - R - 3); y <= Math.min(m.h - 1, cy + R - 2); y++) for (let x = Math.max(0, cx - R - 3); x <= Math.min(m.w - 1, cx + R + 3); x++) {
+          if (!pavedAt(m, x, y)) continue;
+          const h = r3d.floorAt(x + 0.5, y + 0.5);
+          if (w < WET) this.wet.setMatrixAt(w++, this.m.makeTranslation(x + 0.5, h + 0.01, y + 0.5));
           if (!puddleAt(m, x, y)) continue;
-          const h = hash2(x, y, 7), s = 0.92 + h * 0.3;
-          this.m.makeRotationY(h * 6.28);
-          this.m.scale({ x: s, y: 1, z: s * 0.8 });
-          this.m.setPosition(x + 0.5, r3d.floorAt(x + 0.5, y + 0.5) + 0.012, y + 0.5);
-          this.pud.setMatrixAt(n++, this.m);
+          const q = puddleShape(x, y, m);
+          if (n[q.n] >= PUDDLES) continue;
+          this.pud[q.n].setMatrixAt(n[q.n]++, this.m.makeScale(1.7 * q.s, 1, 0.95 * q.s).setPosition(x + 0.5 + q.dx, h + 0.016 + n[q.n] * 1e-4, y + 0.5 + q.dy));
         }
-        this.pud.count = n;
-        this.pud.instanceMatrix.needsUpdate = true;
+        this.wet.count = w;
+        this.wet.instanceMatrix.needsUpdate = true;
+        this.pud.forEach((p, i) => { p.count = n[i]; p.instanceMatrix.needsUpdate = true; });
       }
-      const [r, g, b] = fx.waterColor();
-      this.pud.material.color.setRGB((r / 255) ** 2.2, (g / 255) ** 2.2, (b / 255) ** 2.2);
-      this.pud.material.opacity = 0.85 * l.wet * fx.show;
+      if (fx.puddleArt() || !this.pud[0].material.map) this.pud.forEach((p, i) => {
+        const mat = p.material, first = !mat.map;
+        mat.map?.dispose();
+        mat.map = new THREE.CanvasTexture(fx.pud[i]);
+        mat.map.colorSpace = THREE.SRGBColorSpace;
+        if (first) mat.needsUpdate = true;
+      });
+      this.wet.material.opacity = l.wet * fx.show;
+      for (const p of this.pud) p.material.opacity = l.wet * fx.show;
     }
     this.ring.visible = l.rain > 0.05;
     if (this.ring.visible) {
@@ -110,8 +110,9 @@ export class Sky3D {
   }
 
   dispose() {
-    for (const m of [this.pud, this.ring]) if (m) { this.scene.remove(m); m.material.map?.dispose(); m.material.dispose(); m.dispose?.(); }
+    for (const m of this.pud ? this.all() : []) { this.scene.remove(m); m.material.map?.dispose(); m.material.dispose(); m.dispose?.(); }
     this.geo?.dispose();
-    this.pud = this.ring = null;
+    this.pud = this.ring = this.wet = null;
   }
+  all() { return [this.wet, ...this.pud, this.ring]; }
 }
