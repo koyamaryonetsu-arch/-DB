@@ -12,8 +12,9 @@ import { MECHS } from './mon-fine-mech.js';
 import { MISC } from './mon-fine-misc.js';
 import { SET2 } from './mon-fine-set2.js';
 import { D1 } from './mon-fine-d1.js';
+import { D1B } from './mon-fine-d1b.js';
 
-export const MON_FINE = { ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2, ...D1 };
+export const MON_FINE = { ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2, ...D1, ...D1B };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 
 export const IDLE = 6; // 立つ 1まわり

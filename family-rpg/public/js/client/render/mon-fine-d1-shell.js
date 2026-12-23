@@ -78,7 +78,7 @@ const nightVenom = (g, S) => { const p = S.t; if (S.idle) g.ell(-13, -58 + p * 1
 
 // ───────────── カニ（まえむき） ─────────────
 // o: m, m2, half（こうら）, sph, shell(cv, U, S, id), eye:{x, y, r, base:[x, y], iris, lid}, arm:[かた, ひじ, 手くび], armR, claw（pincer の くみ）, rot, legs:[[ねもと, ひざ, さき, 太さ]], face, back, front, hopY
-function crab(o) {
+export function crab(o) {
   return (cv, S) => {
     const h = -Math.min(...o.half.map((p) => p[1])), U = stand(S, h, { fwd: 5, low: 3.4, sq: 0.2, b: 1.1, ...o.move }), st = S.hit, op = S.wind ? 1 : st > 0.5 ? 0 : (o.open ?? 0.3) + S.sway2 * 0.12;
     o.back?.(cv, S);

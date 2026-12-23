@@ -7,7 +7,7 @@ import { rope } from './mon-fine-d1-wing.js';
 const KE = M6(['#1e1634', '#2e2450', '#463868', '#5e4e86', '#8674b0', '#c4b4e6'], '#120c22'), KEF = M6(['#181028', '#241a3e', '#362a54', '#4a3c6c', '#6a5a90', '#a090c4'], '#0e081a'), KEM = M6(['#7a6aa0', '#a494c6', '#cabcE4', '#e2d8f4', '#f6f2ff', '#ffffff'], '#3a2c5a'), REDC = M6(['#6a1218', '#981e24', '#c83636', '#e65a52', '#f89a88', '#ffdcd0'], '#3e0a10'), STUD = M6(['#8a8070', '#b8ae9a', '#e4dcc8', '#f8f4e8', '#ffffff', '#ffffff'], '#4a4238'), BNOSE = M6(['#0c0812', '#161020', '#241c30', '#3a304a', '#70648a', '#d8d0f0']);
 function pup(cv, T, S, o) {
   const s = T.s, P = (l) => T.all(l), open = Math.max(S.open, o.open || 0), back = S.hurt * 3 + S.down * 4;
-  for (const d of [-1, 1]) { const e = (d < 0 ? S.ear : S.ear2) * 1.4, id = cv.part({ ol: 'line' }); cv.poly(shape(P([[d * 4, -10], [d * 9, -14.6 + back * 0.4], [d * (15.4 + back * 0.8), -18 + e + back], [d * 16.6, -9 + back * 0.4], [d * 13, -2]]), 3), o.m, { n: 'sphere' }); cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(shape(P([[d * 8, -10.4], [d * 10.4, -13 + back * 0.4], [d * (14.4 + back * 0.6), -15.6 + e + back], [d * 15, -8.6 + back * 0.4], [d * 12, -5]]), 3), M6(['#5a3a6a', '#7a5088', '#a070a8', '#c498c8', '#e4c4e6', '#ffffff'], '#30203e'), { n: [0.1, 0.1] }); }
+  for (const d of [-1, 1]) { const e = (d < 0 ? S.ear : S.ear2) * 1.4, id = cv.part({ ol: 'line' }); cv.poly(shape(P([[d * 4, -9], [d * 7.4, -15.4 + back * 0.3], [d * 12, -17 + back * 0.4], [d * 16.4, -12 + back * 0.5], [d * 14, -2]]), 3), o.m, { n: 'sphere' }); void id; /* 先が 前へ たれる 犬の 耳 */ cv.part({ ol: 'line' }); cv.poly(P([[d * 6.4, -14.4 + back * 0.3], [d * 8.6, -18.4 + back * 0.4], [d * 11.6, -20.4 + back * 0.4], [d * 14.6, -19 + back * 0.5], [d * 17.4, -14.4 + back * 0.5], [d * (20.6 + back * 0.4), -5.6 - e * 0.8 + back * 0.6], [d * 15.6, -8.6 - e * 0.5 + back * 0.4], [d * 11, -11.4 + back * 0.3]]), o.ear || o.m, { n: 'sphere', bias: 0.06 }); }
   const id = cv.part({ ol: 'line' }), c = T([-1, -2]); cv.poly(tufted(shape(P(mirror([[0, -13], [8, -12], [13.4, -6], [14, 1.4], [10.6, 8], [5, 12], [0, 13]])), 5), (x, y, nx) => (Math.abs(nx) > 0.6 && y > c[1] ? 1.7 * s : 0.2), 3.4 * s), o.m, { n: 'sphere', sph: [c[0], c[1], 16 * s, 15 * s] });
   furs(cv, [id], T, [[-3, -10], [0, -11], [3, -10], [-10, 2], [10, 2], [-9, 5], [9, 5]], { a: 1.57, l: 2.4, d: 0.2 });
   // 口もと
@@ -39,9 +39,9 @@ const kero = side({
     },
     paint(cv, T, S) {
       const k = S.sway * 0.05, h = S.hit, w = S.wind;
-      pup(cv, at(...T([-21 - h * 3 + w * 2, 3 + S.sway2 * 0.6]), T.rot - 0.12 + k, 0.76), S, { m: KE, lid: 0.3, tilt: 0.42, brow: 1.4, fang: [-1, 1], smirk: 0, look: [0.5, 0], open: 0.2 });
-      pup(cv, at(...T([22 - h * 1 - w * 1, 4 - S.sway2 * 0.6]), T.rot + 0.12 - k, 0.76), S, { m: KE, lid: 0.34, tilt: 0.04, fang: [1], smirk: 1.2, look: [-0.6, 0] });
-      pup(cv, at(...T([0, 0]), T.rot, 1), S, { m: KE, lid: 0.18, tilt: 0.24, brow: 0.7, fang: [-1, 1] });
+      const ear = KEF; pup(cv, at(...T([-21 - h * 3 + w * 2, 3 + S.sway2 * 0.6]), T.rot - 0.12 + k, 0.76), S, { m: KE, ear, lid: 0.3, tilt: 0.42, brow: 1.4, fang: [-1, 1], smirk: 0, look: [0.5, 0], open: 0.2 });
+      pup(cv, at(...T([22 - h * 1 - w * 1, 4 - S.sway2 * 0.6]), T.rot + 0.12 - k, 0.76), S, { m: KE, ear, lid: 0.34, tilt: 0.04, fang: [1], smirk: 1.2, look: [-0.6, 0] });
+      pup(cv, at(...T([0, 0]), T.rot, 1), S, { m: KE, ear, lid: 0.18, tilt: 0.24, brow: 0.7, fang: [-1, 1] });
     },
   },
 });
