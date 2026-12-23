@@ -25,6 +25,7 @@ import {
   TEAM_MAX, whereLabel, normTeam, sortStrong, presetTeam, initialTeam, placeInSlot, removeAt, moveUp,
   rankState, rankName, familyRows, teamStats, avgLevel,
 } from './monarena-team.js';
+import { gearSync, gearItems, gearHint, gearAct, gearMon, gearTag } from './monarena-gear.js'; // 第142回 E: 闘技場だけの 貸し出し装備
 
 // C班（その場の 対戦）など、受付の はじめの えらびしを 足す ところ。
 //   { value, label, hint, show?: (ctx) => bool, run: async (ctx) => 'started' | void }
@@ -118,7 +119,7 @@ const statLine = (m) => `HP${n0(m.hp)}　攻${n0(m.atk)}　守${n0(m.def)}　速
 
 // 一覧の 1行（名前・レベル・強さ）
 function monHtml(m, no = null) {
-  return `<span class="mona-t"><span class="nm">${no !== null ? `<span class="mona-no">${no}</span>` : ''}${esc(m.name)}<span class="muted small">　Lv${n0(m.level)}</span></span>`
+  return `<span class="mona-t"><span class="nm">${no !== null ? `<span class="mona-no">${no}</span>` : ''}${esc(m.name)}<span class="muted small">　Lv${n0(m.level)}</span>${gearTag(m)}</span>`
     + `<span class="mona-st">${esc(statLine(m))}</span></span>`;
 }
 
@@ -226,6 +227,7 @@ const RULES = [
   'ここで戦うのは、きみが育てた魔物だけ。\n人は、戦いには出ないよ。',
   '魔物は4ひきまで。ふだんと同じように、その魔物の作戦で動く。\n作戦が「命令させろ」なら、きみがコマンドを選ぶんだ。',
   'パーティーの魔物でも、馬車の魔物でも、預かり所の魔物でも出られるよ。\n戦う前に、いつでもチームを選びなおせる。',
+  '持っている装備は、闘技場の間だけ、魔物に貸し出せるよ。\nほかの仲間が装備している物でも大丈夫。本当の装備は、そのまま変わらない。',
 ];
 
 // ───────────── 受付の 画面 ─────────────
@@ -453,7 +455,8 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
       note = keys.length ? '選ぶと、このチームになる。' : v === 'p:reg' ? 'まだ、チームを登録していない。' : '前回のチームは、まだない。';
     } else if (v.startsWith('slot:')) {
       note = team[+v.slice(5)] ? '選ぶと、この魔物を入れ替えたり、外したり、順番を変えたりできる。' : '選ぶと、ここに入れる魔物を選べる。';
-    } else if (v === 'ok') {
+    } else if (v.startsWith('g:')) note = gearHint(v);
+    else if (v === 'ok') {
       note = team.length ? (purpose === 'reg' ? `この${team.length}ひきを登録する。` : `この${team.length}ひきで戦う！`) : 'まず、魔物を1ぴき以上入れてね。';
     }
     const s = teamStats(keys, mons);
@@ -463,6 +466,8 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
     return box;
   };
   while (!ct.closed) {
+    await gearSync(ctx, team);
+    if (ct.closed) return null;
     const by = new Map(mons.map((m) => [m.key, m]));
     const items = [{ header: true, label: `${title}（${team.length}／${TEAM_MAX}ひき）` }];
     for (let i = 0; i < TEAM_MAX; i++) {
@@ -470,6 +475,7 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
       if (m) items.push({ value: `slot:${i}`, face: face(m), html: monHtml(m, i + 1), right: whereLabel(m.where), cls: 'mona-mon' });
       else items.push({ value: `slot:${i}`, label: `${i + 1}　あき（魔物を入れる）`, cls: 'mona-empty', disabled: i > team.length || team.length >= mons.length });
     }
+    items.push(...gearItems(ctx, team));
     items.push({ header: true, label: '1回で選ぶ' });
     for (const [k, n] of PRESETS) {
       const t = presetTeam(k, st);
@@ -488,6 +494,12 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
     if (ct.closed || !it) return null;
     const v = String(it.value);
     if (v === 'ok') return [...team];
+    if (v.startsWith('g:')) {
+      await gearAct(ctx, team, v);
+      cur = v;
+      if (v === 'g:each') said = '';
+      continue;
+    }
     if (v.startsWith('p:')) {
       const t = presetTeam(v.slice(2), st);
       if (!t.length) continue;
@@ -521,6 +533,7 @@ async function chooseMon(ctx, team, i) {
   const cur = team[i];
   const items = [];
   if (cur) {
+    items.push({ value: '@gear', label: '装備を選ぶ（貸し出し）' });
     items.push({ value: '@up', label: '↑ 1つ前にする', disabled: i === 0 });
     items.push({ value: '@rm', label: 'チームからはずす' });
     items.push({ header: true, label: '入れ替える魔物（強い順）' });
@@ -537,7 +550,7 @@ async function chooseMon(ctx, team, i) {
     const m = by.get(x?.value);
     if (m) return monInfo(m, team);
     const box = el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: 'チーム' }), teamCards(team, mons, i));
-    box.append(el('div', { class: 'mona-note small', text: x?.value === '@up' ? `${by.get(cur)?.name || ''}を、1つ前にする。` : x?.value === '@rm' ? `${by.get(cur)?.name || ''}を、チームからはずす。` : '' }));
+    box.append(el('div', { class: 'mona-note small', text: x?.value === '@gear' ? gearHint('g:each') : x?.value === '@up' ? `${by.get(cur)?.name || ''}を、1つ前にする。` : x?.value === '@rm' ? `${by.get(cur)?.name || ''}を、チームからはずす。` : '' }));
     return box;
   };
   await ct.say(cur ? `${by.get(cur)?.name || ''}を、どうする？` : `${i + 1}ばんめに入れる魔物を選んでね。`);
@@ -548,6 +561,7 @@ async function chooseMon(ctx, team, i) {
   ct.info(info(items[start]));
   const it = await ct.pick(items, { start, onMove: (x) => ct.info(info(x)) });
   if (ct.closed || !it) return null;
+  if (it.value === '@gear') return gearMon(ctx, team, cur).then(() => null);
   if (it.value === '@up') return moveUp(team, i);
   if (it.value === '@rm') return removeAt(team, i);
   return placeInSlot(team, i, it.value);

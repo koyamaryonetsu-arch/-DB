@@ -19,6 +19,7 @@ import { TACTICS, isTactic } from '../ai.js';
 import { MONSTERS } from '../data/monsters.js';
 import { MONARENA_OPEN_FLAG, setMonArena, monArenaRecord, noteLiveResult, monLiveMedalId } from '../data/monarena.js';
 import { monEntries, pickTeam } from './monarena.js';
+import { monDress } from '../monarena-gear.js'; // 第142回 E: 闘技場だけの 貸し出し装備
 import { battleTactics } from './tactics.js';
 import { RESULT_MAX_MS } from './battles.js';
 
@@ -321,8 +322,8 @@ function makeLive(world, m, sa, sb) {
   const lv = m.even ? MON_EVEN_LV : null;
   const setA = sa.char.battleSettings || {}, setB = sb.char.battleSettings || {};
   const na = normBattleSettings(setA), nb = normBattleSettings(setB);
-  const fa = ta.entries.map((e) => ({ key: e.key, real: e.char, ch: monFighterChar(e.char, { level: lv }) }));
-  const fb = tb.entries.map((e) => ({ key: e.key, real: e.char, ch: monFighterChar(e.char, { level: lv }) }));
+  const fa = monDress(sa.char, ta.entries).map((e) => ({ key: e.key, real: e.real, ch: monFighterChar(e.char, { level: lv }) }));
+  const fb = monDress(sb.char, tb.entries).map((e) => ({ key: e.key, real: e.real, ch: monFighterChar(e.char, { level: lv }) }));
   const b = new MonLiveBattle({
     id: 'ml' + (seq++),
     rng: world.rng,
