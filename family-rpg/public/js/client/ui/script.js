@@ -5,6 +5,7 @@ import { ListMenu, askText } from './dom.js';
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
+import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { npcSprite } from '../field.js';
 import { reportError } from '../errlog.js';
 // 第76回: お仕事いらい板の 大きな はり紙

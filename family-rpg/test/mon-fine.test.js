@@ -99,3 +99,14 @@ test('おそい きかい・まだの 間は null（これまでの 絵）', () 
   m.tooSlow();
   assert.equal(m.battleOn(4), false);
 });
+
+test('こまかい 魔物の どうぐを つかう ファイルは、読みこみの 行も ある（ぬけると その 場面が 止まる）', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const root = new URL('../public/js/client/', import.meta.url);
+  const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.js'));
+  for (const name of ['monInto', 'MONS', 'monPut', 'monWhite', 'monFrameAt', 'monsterBox', 'monsterDrawn']) {
+    const use = files.filter((f) => new RegExp(`\\b${name}\\b`).test(readFileSync(new URL(f, root), 'utf8')));
+    assert.ok(use.length > 1, name);
+    for (const f of use) assert.match(readFileSync(new URL(f, root), 'utf8'), new RegExp(`import .*\\b${name}\\b|(const|let|function) ${name}\\b`), `${f}: ${name}`);
+  }
+});
