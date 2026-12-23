@@ -977,15 +977,17 @@ function drawBody(p, dir, f, o) {
     p.vline(cx, 24, 41, '#7a4a22'); p.vline(cx + 1, 24, 41, '#5a3a18');
     p.rect(cx - 1, 22, 3, 2, '#9a6232');
   }
-  if (o.spear) {
-    const sx = dir === 'side' ? 6 : 27;
-    p.vline(sx, 8, 41, '#7a4a22'); p.vline(sx + 1, 8, 41, '#5a3a18');
-    p.tag = 'blade';
-    p.rect(sx, 2, 2, 6, '#d8dce8'); p.vline(sx, 2, 7, '#ffffff'); p.set(sx, 0, '#ffffff'); p.set(sx, 1, '#d8dce8'); p.set(sx + 1, 1, '#d8dce8');
-    p.tag = 'gold';
-    p.hline(sx - 1, sx + 2, 8, '#c8a040');
-    p.tag = 'cloth';
-  }
+  if (o.spear && dir !== 'up') drawSpear(p, dir);
+}
+// やり（兵士 など）。うしろむきは からだの むこう（かおの ほう）に 立てる ので、さきに かいて うで・あたまで かくす
+function drawSpear(p, dir) {
+  const sx = dir === 'down' ? 27 : dir === 'up' ? 4 : 6;
+  p.vline(sx, 8, 41, '#7a4a22'); p.vline(sx + 1, 8, 41, '#5a3a18');
+  p.tag = 'blade';
+  p.rect(sx, 2, 2, 6, '#d8dce8'); p.vline(sx, 2, 7, '#ffffff'); p.set(sx, 0, '#ffffff'); p.set(sx, 1, '#d8dce8'); p.set(sx + 1, 1, '#d8dce8');
+  p.tag = 'gold';
+  p.hline(sx - 1, sx + 2, 8, '#c8a040');
+  p.tag = 'cloth';
 }
 
 // ───── ぶき・たて ─────
@@ -1000,7 +1002,7 @@ function drawGear(p, dir, f, o) {
       p.rect(ax - 4, 24, 6, 8, sh.main); p.vline(ax - 4, 24, 31, sh.rim); p.hline(ax - 4, ax + 1, 31, sh.rim); p.hline(ax - 4, ax + 1, 24, sh.rim);
       p.vline(ax - 3, 25, 30, mainL); p.tag = 'gold'; p.rect(ax - 2, 26, 2, 3, sh.boss);
     } else {
-      const x = dir === 'down' ? 1 : 24, y = 24 + (dir === 'down' ? la : ra);
+      const x = dir === 'down' ? 1 : 22, y = 24 + (dir === 'down' ? la : ra);
       p.rect(x, y, 7, 9, sh.main);
       p.hline(x, x + 6, y, sh.rim); p.hline(x, x + 6, y + 8, sh.rim); p.vline(x, y, y + 8, sh.rim); p.vline(x + 6, y, y + 8, sh.rim);
       if (dir === 'down') {
@@ -1069,7 +1071,7 @@ function drawGear(p, dir, f, o) {
     return;
   }
   // まえ・うしろ: がめんの みぎがわの て
-  const hx = dir === 'down' ? 25 : 5;
+  const hx = dir === 'down' ? 25 : w.cat === 'spear' || w.cat === 'staff' ? 4 : 6;
   const hy = 31 + (dir === 'down' ? ra : la);
   switch (w.cat) {
     case 'sword':
@@ -1878,13 +1880,19 @@ export function paintHuman(dir, f, o) {
     // マント（まえ・よこ むきは からだの うしろ）
     if (o.cape && vdir !== 'up') drawCape(p, vdir, f, o);
     if (o.wings && vdir !== 'up') drawWings(p, vdir, f, o);
+    // うしろむき: やり・ぶき・盾は からだの むこうに もつ（さきに かく）
+    if (vdir === 'up') {
+      if (o.spear) { drawSpear(p, vdir); p.tag = 'cloth'; }
+      drawGear(p, vdir, f, o);
+      p.tag = 'cloth';
+    }
     drawBody(p, vdir, f, o);
     if (o.cape && vdir === 'up') drawCape(p, vdir, f, o);
     if (o.wings && vdir === 'up') drawWings(p, vdir, f, o);
     drawHead(p, vdir, f, o);
     if (o.mask) drawMask(p, vdir);
     if (o.glasses) drawGlasses(p, vdir);
-    drawGear(p, vdir, f, o);
+    if (vdir !== 'up') drawGear(p, vdir, f, o);
     if (o.rose) drawRose(p, vdir, f, o);
     drawHat(p, vdir, f, o);
     q = scale2x(p);
