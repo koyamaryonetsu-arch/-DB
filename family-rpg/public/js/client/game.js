@@ -493,6 +493,11 @@ export class Game {
         this.refreshObjective();
         this.menu.refresh();
         break;
+      case 'pmap': { // 第142回 M: いっしょに 冒険して いる 家族が 別の 地図へ 行った（地図の 緑の しるし）
+        const mate = this.party?.members?.find((x) => x.sid === m.sid);
+        if (mate) mate.map = m.map;
+        break;
+      }
       case 'players':
         this.players = m.players;
         break;

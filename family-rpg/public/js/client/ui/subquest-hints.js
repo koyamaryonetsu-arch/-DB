@@ -1,11 +1,10 @@
 // 第50回 N4: 困っている人（まだ 受けていない たのまれごと。shared/data/subquest-hints.js）
-//   ・クエストの 画面に「困っている人」の 一らん（場所と 人と ひとこと）。「クエスト」を えらぶと 1人ずつ 見られて、地図に 黄色の しるし
+//   ・クエストの 画面に「困っている人」の 一らん（場所と 人と ひとこと）。「クエスト」を えらぶと 1人ずつ 見られて、地図の「！」が 光って、遠くても ふちに 矢印
 //   ・新しく 困っている人が 出たら 知らせ（1回だけ）。クエストの 画面を 見るまで メニューに ●
 import { el, toast } from './dom.js';
 import { availableSubQuests, newAsks, askLine, askJobNote, askToastText, setAskPin, askPin } from '../../shared/data/subquest-hints.js';
 
 const CSS = `
-.qdot.ask { background: #ffd84a; }
 .ask-row .l { white-space: normal; }
 .ask-row .ap { color: var(--muted); font-size: 0.85em; margin-right: 0.3em; }
 .ask-list .ah { color: var(--muted); font-size: 0.9em; margin: 0 0 0.25em 1.2em; white-space: pre-line; }
@@ -51,7 +50,7 @@ export function askSection(g) {
     box.append(el('div', { class: 'ah', text: `${q.hint}${askJobNote(q, c) ? `\n${askJobNote(q, c)}` : ''}` }));
   }
   const more = shown.length - PREVIEW_MAX;
-  box.append(el('div', { class: 'small muted', text: `${more > 0 ? `ほかに${more}人。` : ''}「クエスト」を選ぶと、全部の人が見られて、会いに行く人に地図の黄色のしるしをつけられる。` }));
+  box.append(el('div', { class: 'small muted', text: `${more > 0 ? `ほかに${more}人。` : ''}「クエスト」を選ぶと、全部の人が見られて、会いに行く人を地図で光らせられる。（近くの人は、いつも黄色の「！」で出ている）` }));
   return box;
 }
 
@@ -77,7 +76,7 @@ export function askView(menu) {
     detail.innerHTML = '';
     if (!q) return;
     const job = askJobNote(q, c);
-    detail.append(el('div', { text: `${askLine(q)}\n${q.hint}${job ? `\n${job}` : ''}\n${askPin() === q.id ? '（地図に黄色のしるしがついている。もう一度選ぶと消す）' : '（選ぶと、地図に黄色のしるしをつける）'}` }));
+    detail.append(el('div', { text: `${askLine(q)}\n${q.hint}${job ? `\n${job}` : ''}\n${askPin() === q.id ? '（地図で、黄色の「！」が光っている。もう一度選ぶと消す）' : '（選ぶと、地図で黄色の「！」が光る。遠くても、矢印が出る）'}` }));
   };
   const m = menu.mkSub({
     items: rows,
@@ -87,11 +86,11 @@ export function askView(menu) {
       if (!q) return;
       const on = askPin() !== q.id;
       setAskPin(on ? q.id : null);
-      toast(on ? `${q.place}の、${q.who}に、地図のしるしをつけた` : 'しるしを消した');
+      toast(on ? `${q.place}の、${q.who}のところを、地図で光らせた` : '光らせるのをやめた');
       menu.redraw();
     },
   });
-  box.append(el('div', { class: 'small gold', text: '困っている人（選ぶと、地図に黄色のしるし）' }), m.root, detail);
+  box.append(el('div', { class: 'small gold', text: '困っている人（選ぶと、地図の「！」が光る）' }), m.root, detail);
   return box;
 }
 

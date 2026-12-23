@@ -863,6 +863,11 @@ export class GameWorld {
     noteSecretMove(this, s, mapId);
     // 第88回 G3班: まぼろしの回廊へ 入る 時、とびらの 光を 持ち物に 合わせる（world/rivals-r88.js）
     rivalHallEnter(this, s, mapId);
+    // 第142回 M: 家族の 地図の「緑の しるし」（いっしょに 冒険して いる 人が どの 地図に いるか。地図が かわった 時だけの 短い 知らせ）
+    if (s.map !== mapId) {
+      const p = partyOf(this, s);
+      if (p?.members.length > 1) for (const sid of p.members) if (sid !== s.id) this.send(this.sessions.get(sid), { t: 'pmap', sid: s.id, map: mapId });
+    }
     s.map = mapId;
     s.x = x;
     s.y = y;
