@@ -8934,7 +8934,7 @@
     const privileged = isPrivileged(currentUser);
     document.body.classList.toggle('user-privileged', privileged);
     document.body.classList.toggle('user-toho', !privileged);
-    const appTitleText = privileged ? 'シネマ案件管理' : (customerCompany(currentUser) + ' 案件管理');
+    const appTitleText = privileged ? '空調サポートリスト' : (customerCompany(currentUser) + ' 空調サポートリスト');
     $('appTitle').textContent = appTitleText;
     document.title = appTitleText;   // ブラウザのタブ名も合わせる
     renderRPersonBar();

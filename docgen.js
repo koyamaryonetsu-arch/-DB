@@ -727,7 +727,7 @@
       const t = totals();
       const traders = partners.filter((p) => p.kind === 'trader'), pts = partners.filter((p) => p.kind !== 'trader');
       d.body.innerHTML = `
-        <p class="ms-note">原価は案件アプリに無いので、支払先（商社・協力会社）ごとに支払う金額を入れてください。商社は「A 空調資材費」、協力会社は「B 空調外注費」を最初に選びます（変えられます）。工事番号・発注・支払の欄は空けて作ります。</p>
+        <p class="ms-note">原価は空調サポートリストに無いので、支払先（商社・協力会社）ごとに支払う金額を入れてください。商社は「A 空調資材費」、協力会社は「B 空調外注費」を最初に選びます（変えられます）。工事番号・発注・支払の欄は空けて作ります。</p>
         <div class="dg-grid">
           <label><span>註文先</span><input class="tm-input" data-b="orderer" list="dgH_b_orderer" value="${esc(B.orderer)}"></label>
           <label><span>現場名</span><input class="tm-input" data-b="site" list="dgH_b_site" value="${esc(B.site)}"></label>
