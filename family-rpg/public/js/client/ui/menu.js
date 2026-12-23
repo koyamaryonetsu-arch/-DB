@@ -7,7 +7,7 @@ import { r88Short } from '../../shared/gear-r88-view.js';
 // 第88回 G2班: 形を かえる 武器（鋼金暗器。shared/gear-r88.js）
 import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js';
 import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js';
-import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, baseItemId, WEAPON_CAT_NAMES } from '../../shared/data/items.js';
+import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js';
 // 第106回: コントローラーの 操作を そろえた 時の CSS（道具の 場所の タブ など）
 import './r106-css.js';
 // 第107回: 覚えた技の 見方の タブ・ひらめき技の 色分け（docs/plan-r107-grid.md）
@@ -23,9 +23,8 @@ import { jobLabel } from '../../shared/job-label.js';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
 import { nowBonusBox } from './job-bonus-view.js';
 import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, waitOn } from '../../shared/battle.js';
-import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref, gotOldPref, setGotOldPref, gotLabel, lookSortPref, setLookSortPref } from '../prefs.js';
-import { byGot, gotRank } from '../../shared/got-order.js'; // 第144回: 本当の 入手順
-import { sortGearList, SORT_NAMES, LOOK_SORTS } from '../../shared/gear-sort.js';
+import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gotOldPref, setGotOldPref, gotLabel } from '../prefs.js';
+import { byGot } from '../../shared/got-order.js'; // 第144回: 本当の 入手順
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js';
 import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js';
 import { HIRAMEKI } from '../../shared/data/hirameki.js';
@@ -53,11 +52,10 @@ import { FAV_MAX, FAV_GROUPS, favApply, favFull, favFullText, favGroup, favCount
 // 第120回 R10: お気に入りの「お任せの並びにもどす」（r120-css.js）
 import { FAV_AUTO_LABEL, FAV_AUTO_INFO } from './r120-css.js';
 import '../battle-buffs.js';
-import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js';
-import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js';
-import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js';
+import { abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearDetailHtml } from './info.js';
+import { bestEquipPlan, bestTeamOrder } from '../../shared/equip-plan.js';
+import { shownEquip } from '../../shared/look-equip.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
-import { heroPreview, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
@@ -75,8 +73,7 @@ import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js';
 import { eggRows, eggDetail, openEgg } from './eggs.js';
 import { rareNameHtml } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
-import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js';
-import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js';
+import { openGear, askBox } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
@@ -122,7 +119,6 @@ import { missionsPreview, openMissions, prefetchMissions } from './missions.js';
 import { drawC11cMini } from '../c11c-view.js';
 
 // 見た目装備の せつめい
-const LOOK_HELP = '見た目だけを、持っている装備に変える（強さは変わらない）\n職業で装備できない物も選べる。「装備なし」も選べる';
 
 // 呪文・技の タブ（左右で じゅんに かわる）
 // 第69回: 今使える（フィールドで 使える 技。えらぶと すぐ 使う）を「回復」と「回復以外」（ルーラ・リレミトが 上）に わけた
@@ -374,6 +370,7 @@ export class FieldMenu {
   refresh() {
     if (!this.root) return;
     this.updateHead();
+    this.gearView?.(); // 第144回: 装備の 画面（ui/gear-screen.js）
     // みぎの 見本を かきなおすのは、ひだりの メニューを えらんでいる ときだけ
     // （装備・強さ・仲間の 中の 画面や、えらぶ まどが 出ている ときに、自分の 見本に かわって しまわないように）
     if (this.current && this.menu?.active) this.preview(this.current);
@@ -438,7 +435,7 @@ export class FieldMenu {
       case 'talk': this.main.append(el('div', { class: 'muted', text: '仲間と話す。次にどこへ行けばいいか、仲間がヒントをくれる。' })); break;
       case 'fullheal': this.main.append(el('div', { class: 'muted', text: 'みんなのHPを満タンにする。\n「呪文で」…回復の呪文を、MPのむだが少ない順に使う。\n「道具で」…薬草などを、むだが少ない順に使う。' })); break;
       case 'skills': this.main.append(el('div', { class: 'muted', text: '覚えた呪文・技を見る。\n回復やルーラなど、ここで使える技は「今使える」からすぐ使える。お気に入りの並びも決められる。' })); break;
-      case 'equip': this.main.append(this.equipView(false)); break;
+      case 'equip': this.main.append(this.equipView()); break;
       case 'status': this.main.append(this.statusView()); break;
       case 'party': this.main.append(this.partyView(false)); break;
       case 'tactics': this.main.append(this.tacticsView(false)); break;
@@ -544,8 +541,14 @@ export class FieldMenu {
           setTimeout(() => this.redraw(), done ? 250 : 0);
           return;
         }
-        this.pushView(() => (it.value === '__all' ? this.allStatusView(true)
-          : next === 'skills' ? this.skillsView(true, it.value) : next === 'equip' ? this.equipView(true, it.value) : this.statusView(it.value, true)));
+        // 装備は 絵の 札の 大きい 画面（ui/gear-screen.js）。もどると この 一覧の 同じ 人へ
+        if (next === 'equip') {
+          this.sub.blur();
+          await openGear(this, it.value);
+          this.redraw();
+          return;
+        }
+        this.pushView(() => (it.value === '__all' ? this.allStatusView(true) : next === 'skills' ? this.skillsView(true, it.value) : this.statusView(it.value, true)));
       },
     });
     box.append(el('div', { class: 'small gold', text: title }), m.root);
@@ -570,7 +573,13 @@ export class FieldMenu {
     switch (v) {
       case 'items': return this.focusSub(this.itemsList(true));
       case 'skills': return this.focusSub(this.skillsView(true));
-      case 'equip': return this.openView(() => this.equipView(true));
+      case 'equip':
+        this.menu.blur();
+        return openGear(this).then(() => {
+          if (!this.root) return;
+          this.menu.focus();
+          this.preview('equip');
+        });
       case 'party': return this.openView(() => this.partyView(true));
       case 'tactics': return this.openView(() => this.tacticsView(true));
       case 'vehicle': return this.openView(() => vehicleMenuView(this, true));
@@ -886,7 +895,7 @@ export class FieldMenu {
   menuCall(msg, keep = null) {
     const g = this.game;
     const cover = el('div', { class: 'modal-back', style: { zIndex: 6, background: 'transparent' } });
-    const hold = { onNav: () => {}, pad: true };
+    const hold = { onNav: () => {}, pad: !this.popupOpen }; // 装備の 画面の 間は 十字キーを 出さない（ちらつかせない）
     document.getElementById('ui').append(cover);
     g.input.push(hold);
     return new Promise((resolve) => {
@@ -1692,11 +1701,11 @@ export class FieldMenu {
   }
 
   // ───── そうび ─────
-  equipView(active, who = 'self') {
+  // 右の 見本（読む だけ）。えらぶ 画面は 絵の 札の 大きい 画面（第144回。ui/gear-screen.js の openGear）
+  equipView() {
     const g = this.game;
-    const c = this.charOf(who) || g.me;
+    const c = g.me;
     const box = el('div');
-    const detail = el('div', { class: 'detail' });
     const st = computeStats(c);
     const stats = el('div', { class: 'small', text: `攻撃 ${st.atk}　守備 ${st.dfn}　素早さ ${st.agi}　魔力 ${st.mag}　回復 ${st.heal}` });
     const mons = this.myMates().filter((x) => x.species).map((x) => ({ name: x.name, species: x.species }));
@@ -1716,52 +1725,15 @@ export class FieldMenu {
     if (c.companion) box.append(el('div', { class: 'gold small', text: `${c.name}の装備` }));
     // 魔物の 装備できる 物（リストの 下に。リストが 画面から はみ出さない ように）
     const gear = c.species ? el('div', { class: 'small muted', text: `装備できる物: ${gearText(c.species)}` }) : null;
-    if (!active) {
-      for (const it of items) box.append(el('div', { text: it.label }));
-      box.append(stats, ...(gear ? [gear] : []));
-      return box;
-    }
-    const m = this.mkSub({
-      items,
-      onMove: (it) => {
-        if (it.value === '__best') detail.textContent = '袋の中から、攻撃力・守備力が一番上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
-        else if (it.value === '__look') detail.textContent = LOOK_HELP;
-        else if (it.value === '__shape') detail.textContent = '武器の形を変える。その職業が持てる形だけ選べる（鍛えた回数・わくの効果はそのまま）';
-        else {
-          const eid = c.equip?.[it.value];
-          // 第64回 ⑥c: れん金で つけた 効果（data/gear-fx.js）
-          const fl = eid ? fxListOf(c, eid) : [];
-          detail.textContent = eid ? `E ${ITEMS[eid].name}（装備している）${fl.length ? `\nわくの効果：${fl.map((x) => fxText(x.k, x.v)).join('・')}` : ''}\n${itemDetail(eid, mons, c)}` : '';
-        }
-      },
-      onSelect: async (it) => {
-        const slot = it.value;
-        if (slot === '__look') return this.pushView(() => this.lookView(who));
-        if (slot === '__shape') {
-          this.sub.blur();
-          const done = await this.shapeAsk(c, who);
-          setTimeout(() => this.redraw(), done ? 250 : 0);
-          return;
-        }
-        if (slot === '__best') {
-          // いきなり 変えずに「何が 何に 変わるか」を 見せてから えらぶ
-          this.sub.blur();
-          const done = await this.bestEquipAsk(who);
-          setTimeout(() => this.redraw(), done ? 250 : 0);
-          return;
-        }
-        this.sub.blur();
-        const changed = await this.pickGear(c, who, slot);
-        // おなじ 部位に カーソルを おいた まま つくりなおす
-        setTimeout(() => this.redraw(), changed ? 200 : 0);
-      },
-    });
-    box.append(m.root, stats, ...(gear ? [gear] : []), detail);
+    for (const it of items) box.append(el('div', { text: it.label }));
+    box.append(stats, ...(gear ? [gear] : []));
     return box;
   }
 
   // 第88回 G2班: 形を かえる 武器の 形を えらぶ（持てない 形は えらべない）。かえたら true
-  async shapeAsk(c, who) {
+  // host … 装備の 画面から（その 上に まどを 出す。ui/gear-screen.js の askBox）
+  async shapeAsk(c, who, host = null) {
+    const ask = host ? (...a) => askBox(host, ...a) : (...a) => this.pick(...a);
     const src = shapeSource(c, this.game.me);
     if (!src) return false;
     const cur = ITEMS[src];
@@ -1776,227 +1748,9 @@ export class FieldMenu {
     });
     rows.push({ label: 'やめる', value: null });
     const note = { text: worn ? `今：${cur.name}` : `袋の${cur.name}を、選んだ形にして装備する`, cls: 'muted' };
-    const pick = await this.pick(`${cur.name.split('・')[0]}の形を変える`, rows, { note });
+    const pick = await ask(`${cur.name.split('・')[0]}の形を変える`, rows, { note });
     if (!pick) return false;
     const r = await this.menuCall({ t: 'menu', action: 'shapeShift', who, to: pick });
-    return !!r?.ok;
-  }
-
-  // 1つの 部位を えらぶ まど。出すのは その 人が 装備できる 物だけ（ふくろの 物と、ほかの 仲間が 装備している 物。shared/equip-plan.js の gearChoices）。
-  // ならびは「入手順」（ふくろの じゅん）か「強さ順」（みんなさいきょう装備と おなじ くらべかた。いちばん 上が さいきょう装備で えらぶ 物）。
-  // 上の ボタンか 左右で 切りかえ（この 端末に おぼえる）。「外す」「やめる」は いつも 下。
-  // 仲間が 装備している 物を えらぶと「装備を入れかえる？」→ はい で 入れかえ（サーバーの swapEquip）。
-  // 1つの 物を 2行で: 名前 ／ 変わる 強さ（上がる ものも 下がる ものも。いつも おなじ じゅん）。変えたら true
-  async pickGear(c, who, slot) {
-    const g = this.game;
-    const cur = c.equip?.[slot] || null;
-    const before = computeStats(c);
-    const changes = (id) => statChanges(before, computeStats({ ...c, equip: { ...(c.equip || {}), [slot]: id } }));
-    // 第64回: 1行に 装備 そのものの 強さ（白）と 今の 装備との 差（色）。強い 上から 3つに「おすすめ」
-    const own = (id) => gearOwnStats(c, slot, id);
-    // 第76回: きたえた・れん金の 物は 強さの よこに「もと+68」（きたえる 前の 強さ。shared/gear-base.js）。
-    // 今は 弱いが もとの 強さが 今の 装備より 上の 物に「もとが強い」（きたえると 強く なるかも）
-    const row = (nameHtml, tag, id, rec = false, baseUp = false) => `<span class="eq-nm">${nameHtml}${tag ? `<span class="tag eq-tag">${esc(tag)}</span>` : ''}${rec ? '<span class="tag eq-rec">おすすめ</span>' : ''}${baseUp ? '<span class="tag eq-baseup">もとが強い</span>' : ''}</span><span class="eq-sc">${gearRowHtml(own(id), changes(id), id && hasBoost(c, id) ? gearOwnBase(c, slot, id) : null)}</span>`;
-    // 自分と 仲間（パーティー・馬車）が 装備している 物も 候補（入れかえ）
-    const others = this.teamChars().filter((m) => m.key !== who);
-    const nameOf = (key) => others.find((m) => m.key === key)?.char.name || '';
-    const choices = gearChoices(c, slot, g.me, others);
-    // おすすめ: 今の 装備より 強い 物の 上から 3つ（ふくろの 物だけ。同じ 物は 1つと 数える）
-    const curScore = gearScore(c, slot, cur);
-    const recs = new Set(sortGearChoices(choices, 'power').filter((x) => !x.from && x.id !== cur && x.score > curScore).slice(0, 3).map((x) => x.id));
-    const baseUp = new Set(choices.filter((x) => x.id !== cur && x.score <= curScore && baseStronger(c, slot, cur, x.id)).map((x) => x.id));
-    let mode = gearSortPref();
-    const rank = gotRank(g.me);
-    const rows = () => {
-      const opts = sortGearChoices(choices, mode, { rank, old: gotOldPref() }).map((x) => (x.from
-        ? { html: row(rareNameHtml(x.id), `${nameOf(x.from)}が装備中`, x.id, false, baseUp.has(x.id)), value: `swap:${x.from}`, cls: 'eq-opt eq-swap' }
-        : { html: row(rareNameHtml(x.id), x.n > 1 ? `×${x.n}` : '', x.id, recs.has(x.id), baseUp.has(x.id)), value: x.id, cls: 'eq-opt' }));
-      if (!opts.length) opts.push({ header: true, label: '装備できる物を持っていない', cls: 'eq-none' });
-      if (cur) opts.push({ html: row(esc('外す'), '', null), value: '__off', cls: 'eq-opt' });
-      opts.push({ label: 'やめる', value: null });
-      return opts;
-    };
-    // 入手順・強さ順の 切りかえ（候補が 2つ いじょうの とき。切りかえたら カーソルは いちばん 上）
-    const keys = Object.keys(GEAR_SORTS);
-    let chips = null;
-    const setMode = (k, m) => {
-      if (!GEAR_SORTS[k] || (k === mode && k !== 'got')) return;
-      if (k === mode) setGotOldPref(!gotOldPref()); // 第144回: 入手順を もう一度 選ぶと 逆
-      mode = k;
-      setGearSortPref(k);
-      this.sfx('cursor');
-      for (const b of chips?.querySelectorAll('.btn') || []) {
-        b.classList.toggle('on', b.dataset.k === mode);
-        b.textContent = b.dataset.k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[b.dataset.k];
-      }
-      m.setItems(rows(), false);
-      m.root.scrollTop = 0;
-      // 第106回: くらべる まども カーソルの 物に（前は 切りかえる 前の 物の まま だった）
-      onMove(m.current);
-    };
-    const head = choices.length > 1 ? (m) => (chips = el('div', { class: 'tabs sort-tabs gear-sort' },
-      el('span', { class: 'small muted', text: '並び' }),
-      ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, m); } })),
-      // 左右の キー（スマホは ウインドウの 十字キー）でも 切りかえられる
-      // 第106回: コントローラーは L・R（左右は 1画面）
-      g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切り替え' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切り替え' }) : null)) : null;
-    const onSide = head ? (d, m) => setMode(keys[(keys.indexOf(mode) + d + keys.length) % keys.length], m) : null;
-    // 第64回: くらべる まど（今の 装備 → えらんでいる 物。どちらも 装備 そのものの 強さ）
-    // 第76回: 大きな まどに（よこ画面は 右・たて画面は 下）。今の 強さと もとの 強さ・同じだけ きたえると（client/ui/equip-compare.js）
-    // 第106回: コントローラーの 時は 右スティックの 上下で スクロール（preview）・L2・R2 で らん（両方・今だけ・もとだけ。EQC_VIEWS）
-    const foot = el('div', { class: 'eq-compare', 'data-preview': '' });
-    let eqcView = 0;
-    let lastIt = null;
-    const onMove = (it) => {
-      lastIt = it;
-      const v = it?.value;
-      const id = typeof v === 'string' && v.startsWith('swap:') ? others.find((x) => `swap:${x.key}` === v)?.char.equip?.[slot] : v === '__off' ? null : v;
-      const top = foot.scrollTop;
-      foot.innerHTML = equipCompareHtml(c, slot, cur, v === null || v === undefined ? undefined : v === '__off' ? null : id && ITEMS[id] ? id : undefined, EQC_VIEWS[eqcView][0]);
-      if (g.input.pad?.on) foot.insertAdjacentHTML('beforeend', `<div class="eqc-view">L2・R2：らん（${EQC_VIEWS.map(([, n], i) => (i === eqcView ? `<b>${n}</b>` : n)).join('・')}）／右スティック：上下</div>`);
-      foot.scrollTop = top;
-    };
-    const onWide = (d) => {
-      eqcView = (eqcView + d + EQC_VIEWS.length) % EQC_VIEWS.length;
-      this.sfx('cursor');
-      onMove(lastIt);
-    };
-    // スマホ（タッチ）は 1回目の タップで くらべる まどに 出して、もう一度で 装備（くらべてから 決められる）
-    const touch = !!g.input.touch;
-    const title = `${c.companion ? c.name + 'の' : ''}${SLOT_NAMES[slot]}を選ぶ（今：${cur ? ITEMS[cur].name : 'なし'}）`;
-    const pick = await this.pick(title, rows(), { wide: true, big: true, tapConfirm: touch, list: true, note: touch ? { text: 'タップで比べる・もう一度タップで装備', cls: 'info' } : null, cls: 'eq-pick', head, onSide, onTab: onSide, onWide, preview: foot, onMove, foot });
-    if (!pick) return false;
-    if (pick === '__off') {
-      g.net.send({ t: 'menu', action: 'unequip', slot, who });
-      return true;
-    }
-    if (pick.startsWith('swap:')) {
-      const m = others.find((x) => `swap:${x.key}` === pick);
-      const id = m?.char.equip?.[slot];
-      if (!id) return false;
-      // 相手は 自分の 今の 装備を 受けとる（装備できない ときは ふくろへ）
-      const back = !!cur && canEquipChar(m.char, cur);
-      const body = el('div', { class: 'eq-swap-body' },
-        el('div', { text: `${c.name}：${cur ? ITEMS[cur].name : 'なし'} → ${ITEMS[id].name}` }),
-        el('div', { text: `${m.char.name}：${ITEMS[id].name} → ${back ? ITEMS[cur].name : 'なし'}` }),
-        ...(cur && !back ? [el('div', { class: 'muted small', text: `（${ITEMS[cur].name}は${m.char.name}には装備できないので、袋にしまう）` })] : []));
-      const ok = await this.pick(`${m.char.name}が装備している。\n装備を入れ替える？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
-      if (ok !== 'yes') return false;
-      g.net.send({ t: 'menu', action: 'swapEquip', slot, who, from: m.key });
-      return true;
-    }
-    g.net.send({ t: 'menu', action: 'equip', id: pick, who });
-    return true;
-  }
-
-  // ───── 見た目装備（強さは かわらない。shared/look-equip.js）─────
-  // 部位ごとに「今の装備と同じ」「装備なし」「持っている 装備」から えらぶ。上に 見本（まえ・よこ）
-  lookView(who = 'self') {
-    const g = this.game;
-    const c = this.charOf(who) || g.me;
-    const box = el('div', { class: 'look-view' });
-    box.append(el('div', { class: 'gold small', text: `${c.name}の見た目装備` }), this.lookPreview(c, shownEquip(c)));
-    const items = LOOK_SLOTS.map((sl) => ({ html: `<span class="muted">${SLOT_NAMES[sl]}：</span>${esc(this.lookName(c, sl))}`, value: sl }));
-    items.push({ label: '全部今の装備と同じにする', value: '__reset', disabled: !c.lookEquip });
-    const detail = el('div', { class: 'detail', text: LOOK_HELP });
-    const m = this.mkSub({
-      items,
-      onMove: (it) => { detail.textContent = it.value === '__reset' ? '見た目を、全部本当の装備と同じにもどす' : LOOK_HELP; },
-      onSelect: async (it) => {
-        this.sub.blur();
-        if (it.value === '__reset') await this.menuCall({ t: 'menu', action: 'lookEquip', who, slot: 'all', id: null });
-        else await this.pickLook(c, who, it.value);
-        // おなじ 行に カーソルを おいた まま つくりなおす（新しい 見た目は 返事の 前に とどいている）
-        this.redraw();
-      },
-    });
-    box.append(m.root, detail);
-    return box;
-  }
-
-  // 見た目装備の 部位の 今の ようす（「今の装備と同じ（鉄の剣）」「装備なし」「はがねの剣」）
-  lookName(c, slot) {
-    const v = c.lookEquip?.[slot];
-    if (v === LOOK_NONE) return '装備なし';
-    if (v && ITEMS[v]?.type === slot) return ITEMS[v].name;
-    const real = c.equip?.[slot];
-    return `今の装備と同じ（${real ? ITEMS[real].name : 'なし'}）`;
-  }
-
-  // 見本（まえ と よこ）。eq … 見せる 装備
-  lookPreview(c, eq, cls = '') {
-    const live = this.lookLive || (this.lookLive = heroPreview(64));
-    const row = el('div', { class: `look-pv ${cls}` });
-    for (const dir of ['down', 'left']) {
-      const cv = el('canvas', { class: 'look-big hero-cv', width: PREVIEW_W, height: PREVIEW_H });
-      const x = cv.getContext('2d');
-      x.imageSmoothingEnabled = false;
-      const draw = () => { x.clearRect(0, 0, PREVIEW_W, PREVIEW_H); live.draw(x, { look: c.look, job: c.job, eq, dir }); };
-      draw();
-      row.append(cv);
-      // 立って 息を する・まばたき（画面から きえたら とめる）
-      const timer = setInterval(() => { if (cv.isConnected) draw(); else clearInterval(timer); }, 60);
-    }
-    return row;
-  }
-
-  // 1つの 部位の 見た目を えらぶ まど。カーソルを うごかすと 見本が かわる。かえたら true
-  //   えらべる 物は 持っている 物（ふくろ と、自分・仲間が 装備している 物）。職業の きまりは 関係ない
-  async pickLook(c, who, slot) {
-    const g = this.game;
-    const ids = lookChoices(slot, g.me, this.teamChars().map((m) => m.char));
-    const v0 = c.lookEquip?.[slot];
-    const cur = v0 === LOOK_NONE ? LOOK_NONE : v0 && ITEMS[v0]?.type === slot ? v0 : 'same';
-    const real = c.equip?.[slot];
-    const mark = (v) => (v === cur ? '<span class="tag eq-tag">今</span>' : '');
-    // 第144回: ならびかえ（入手順・レア度順・種類順・あいうえお順。上の ボタン・左右・L・R。もう一度 おすと 逆）
-    let mode = LOOK_SORTS.includes(lookSortPref()) ? lookSortPref() : 'got';
-    let rev = false;
-    const rank = gotRank(g.me, baseItemId);
-    const rows = () => [
-      { html: `<span class="eq-nm">今の装備と同じ<span class="muted small">（${esc(real ? ITEMS[real].name : 'なし')}）</span>${mark('same')}</span>`, value: 'same', cls: 'look-opt' },
-      { html: `<span class="eq-nm">装備なし${mark(LOOK_NONE)}</span>`, value: LOOK_NONE, cls: 'look-opt' },
-      ...(ids.length ? [] : [{ header: true, label: `${SLOT_NAMES[slot]}を持っていない`, cls: 'eq-none' }]),
-      ...sortGearList(ids, mode, { rank, rev: mode === 'got' ? gotOldPref() : rev }).map((id) => ({ html: `<span class="eq-nm">${rareNameHtml(id)}${mark(id)}</span>`, value: id, cls: 'look-opt' })),
-      { label: 'やめる', value: null },
-    ];
-    const eqFor = (v) => shownEquip({ equip: c.equip || {}, lookEquip: { ...(c.lookEquip || {}), [slot]: v === 'same' ? undefined : v } });
-    const pv = el('div', { class: 'look-pv-box' });
-    const show = (v) => {
-      pv.innerHTML = '';
-      pv.append(this.lookPreview(c, eqFor(v), 'small'));
-    };
-    show(cur);
-    const label = (k) => (k !== mode ? SORT_NAMES[k] : k === 'got' ? gotLabel(SORT_NAMES[k]) : `${SORT_NAMES[k]} ${rev ? '▲' : '▼'}`);
-    const chips = el('div', { class: 'tabs sort-tabs look-sort' });
-    const setMode = (k, m, side = false) => {
-      if (k === mode && !side) {
-        if (k === 'got') setGotOldPref(!gotOldPref());
-        else rev = !rev;
-      } else rev = false;
-      mode = k;
-      setLookSortPref(k);
-      this.sfx('cursor');
-      for (const b of chips.querySelectorAll('.btn')) {
-        b.classList.toggle('on', b.dataset.k === mode);
-        b.textContent = label(b.dataset.k);
-      }
-      m.setItems(rows(), false);
-      m.root.scrollTop = 0;
-      show(m.current?.value || cur);
-    };
-    const head = (m) => {
-      if (ids.length < 2) return pv;
-      chips.append(...LOOK_SORTS.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: label(k), onclick: (e) => { e.stopPropagation(); setMode(k, m); } })));
-      return el('div', {}, pv, chips);
-    };
-    const onSide = ids.length < 2 ? null : (d, m) => setMode(LOOK_SORTS[(LOOK_SORTS.indexOf(mode) + d + LOOK_SORTS.length) % LOOK_SORTS.length], m, true);
-    const pick = await this.pick(`${c.companion ? c.name + 'の' : ''}${SLOT_NAMES[slot]}の見た目を選ぶ`, rows(), {
-      wide: true, cls: 'look-pick', start: cur, head, list: true, onSide, onTab: onSide,
-      onMove: (it) => { if (it.value) show(it.value); },
-    });
-    if (!pick || pick === cur) return false;
-    const r = await this.menuCall({ t: 'menu', action: 'lookEquip', who, slot, id: pick === 'same' ? null : pick });
     return !!r?.ok;
   }
 
@@ -2014,13 +1768,14 @@ export class FieldMenu {
   }
 
   // さいきょう装備: 何が 何に 変わるかを 見せてから「これにする／変えない」（shared/equip-plan.js）。変えたら true
-  async bestEquipAsk(who) {
+  async bestEquipAsk(who, host = null) {
     const g = this.game;
+    const ask = host ? (...a) => askBox(host, ...a) : (...a) => this.pick(...a);
     const all = who === 'all';
     const team = all ? this.bestTeam() : [{ key: who, char: this.charOf(who) || g.me }];
     const plan = bestEquipPlan(team, g.me);
     if (!plan.length) {
-      await this.pick(all ? 'みんな、もういちばん強い装備をしている。\n（変わる物はない）' : `${team[0].char.name}は、もういちばん強い装備をしている。\n（変わる物はない）`, [{ label: 'もどる', value: null }]);
+      await ask(all ? 'みんな、もういちばん強い装備をしている。\n（変わる物はない）' : `${team[0].char.name}は、もういちばん強い装備をしている。\n（変わる物はない）`, [{ label: 'もどる', value: null }]);
       return false;
     }
     const body = el('div', { class: 'bp-body scroll' });
@@ -2035,10 +1790,11 @@ export class FieldMenu {
       sec.append(el('div', { class: 'bp-st', html: statChangesHtml(statChanges(p.before, p.after)) }));
       body.append(sec);
     }
-    const ok = await this.pick(all ? 'みんなをさいきょう装備にすると、こう変わる' : `${team[0].char.name}をさいきょう装備にすると、こう変わる`,
+    const ok = await ask(all ? 'みんなをさいきょう装備にすると、こう変わる' : `${team[0].char.name}をさいきょう装備にすると、こう変わる`,
       [{ label: 'これにする', value: 'ok' }, { label: '変えない', value: null }], { wide: true, cls: 'bp-pop', body });
     if (ok !== 'ok') return false;
-    g.net.send({ t: 'menu', action: 'bestEquip', who });
+    if (host) await this.menuCall({ t: 'menu', action: 'bestEquip', who });
+    else g.net.send({ t: 'menu', action: 'bestEquip', who });
     return true;
   }
 

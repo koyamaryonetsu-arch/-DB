@@ -156,7 +156,8 @@ export class ListMenu {
         },
       });
       const lab = el('span', { class: 'l' });
-      if (it.html) lab.innerHTML = it.html;
+      if (it.node) lab.append(it.node()); // 第144回: 絵の 札（ui/gear-screen.js）
+      else if (it.html) lab.innerHTML = it.html;
       else lab.textContent = it.label;
       if (it.face) {
         lab.classList.add('wf');
