@@ -1,7 +1,6 @@
 // こまかい 剣・短剣・オノ・やり（res 8）。形の 名前は shared/data/gear-looks.js、色・長さは hero-gear.js の weaponOf
 //   道具ばこは hero-fine-arms.js。K.blade の list: [u, まんなか, ＋の はば, －の はば]
-import { armsKit, bladeMats, fitM, metal, tone, cloth6, gem6, blade6, fineMat, crystal, darkSteel, gloss, matte, FUR, BLACK, WHITE, glow, mixC, mirror, bez, FX_COL } from './hero-fine-arms.js';
-import { metalRamp } from './hero-outfit.js';
+import { bladeMats, fitM, metal, tone, cloth6, gem6, blade6, fineMat, crystal, darkSteel, gloss, matte, FUR, BLACK, WHITE, glow, mixC, mirror, bez, FX_COL } from './hero-fine-arms.js';
 
 const N = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 const OV = (list, k) => list.map(([u, v]) => [u, v * k]);
@@ -200,7 +199,6 @@ const SW = {
       const id = K.shape(p, g, 'bevel', { bw: 0.5 }); both((d) => K.on(id, [[1.35, 0.85 * d], [1.85, 0.85 * d], [1.85, 1.45 * d], [1.35, 1.45 * d]], BLACK()));
     }
     K.disc(1.7, 0, 0.5, 0.62, W.tsuba === 'flower' ? gem6('#ff6aa8') : has(W) ? gem6(K.acc) : tone('bronze'), { ol: 'soft' });
-    void e;
     K.glint([[L - 0.8, b(0.95)], [L * 0.55, -0.3], [L * 0.75, b(0.75) - 0.5]], hot ? '#ff9a5a' : K.gl);
   },
   // 玉の剣: 大きな 玉を つばに だいた 剣
@@ -245,7 +243,6 @@ const SW = {
     const fur = FUR();
     for (const [u, v, r] of [[1.5, -1.7, 0.95], [1.5, 1.7, 0.95], [2.7, -1.3, 0.95], [2.7, 1.3, 0.95], [1.6, 0, 1.1], [3.2, 0, 0.95]]) K.disc(u, v, r, r, fur, { ol: 'soft', bulge: 0.8, seg: 12 });
     for (const [u, v] of [[3.6, 0.7], [3.9, -0.4], [3.2, 1.9], [3.0, -2.0], [0.8, 2.1], [0.8, -2.1]]) K.shape([[u - 0.9, v - 0.45], [u + 0.5, v], [u - 0.9, v + 0.45]], fur, [-0.2, -0.3], { ol: 'none' });
-    void cv;
     K.glint([[L - 1, cu(0.93) * e], [L * 0.55, 1.8 * e], [L * 0.7, 1.4 * e]]);
   },
   // 黒い 十字の 大刀: 黒い 鋼の は・金の ふちの 十字の つば
@@ -268,7 +265,7 @@ const SW = {
   dai(K, L, W) {
     const g = tone('gold'), wm = tone('silver');
     hilt(K, 2.2, '#24409a', 'cord', g, 1.05, '#3a8aff');
-    const ids = K.blade([[2.8, 0, 1.5, 1.5], [4.4, 0, 2.0, 2.0], [L * 0.6, 0, 1.85, 1.85], [L - 2.4, 0, 1.85, 1.85], [L + 0.7, 0, 0, 0]], plain(metal(W.mk === 'gold' ? 'steel' : W.mk || 'steel')), { fuller: 0.34, sheen: [0.4, 0.58], ew: 0.18 });
+    const ids = K.blade([[2.8, 0, 1.5, 1.5], [4.4, 0, 2.0, 2.0], [L * 0.6, 0, 1.85, 1.85], [L - 2.4, 0, 1.85, 1.85], [L + 0.7, 0, 0, 0]], plain(metal('steel')), { fuller: 0.34, sheen: [0.4, 0.58], ew: 0.18 });
     both((d) => K.cut([[4.8, 1.05 * d], [L - 2.8, 0.98 * d]], 0.12, 0.36, ids));
     both((d) => {
       const id = K.shape(OV([[2.9, 1.0], [3.4, 2.6], [2.6, 4.0], [3.2, 5.6], [1.2, 4.6], [0.2, 5.6], [-0.2, 4.0], [-1.4, 4.2], [-0.2, 2.2], [1.3, 0.9]], d), wm, 'bevel', { bw: 0.5 });
@@ -284,7 +281,7 @@ const SW = {
   shinma(K, L, W) {
     const g = tone('gold');
     hilt(K, 2.6, '#7a1c2a', 'wire', g, 1.0, K.acc);
-    const ids = K.blade([[3.6, 0, 1.4, 1.4], [L * 0.55, 0, 1.42, 1.42], [L - 2.2, 0, 1.35, 1.35], [L + 0.7, 0, 0, 0]], steelOf({ ...W, mk: W.mk === 'gold' ? 'silver' : W.mk }, 'silver'), { fuller: 0.26, sheen: [0.4, 0.6] });
+    const ids = K.blade([[3.6, 0, 1.4, 1.4], [L * 0.55, 0, 1.42, 1.42], [L - 2.2, 0, 1.35, 1.35], [L + 0.7, 0, 0, 0]], plain(tone('silver')), { fuller: 0.26, sheen: [0.4, 0.6] });
     both((d) => { K.shape(OV([[2.0, 1.4], [0.9, 2.7], [-0.6, 3.6], [-2.0, 5.4], [0.6, 4.6], [2.2, 3.2], [2.8, 1.8]], d), g); K.cut(OV([[1.9, 2.2], [0.2, 3.7]], d), 0.13, -0.42); K.shape(OV([[2.8, 1.6], [2.6, 3.2], [3.8, 2.0]], d), g); });
     const h = K.shape(mirror([[1.0, -1.3], [1.7, -2.3], [3.0, -2.3], [4.2, -1.9], [5.4, -2.0], [5.0, -1.2], [4.4, -0.7], [4.6, 0]]), g, 'bevel', { bw: 0.6 });
     both((d) => { K.cut(OV([[3.0, 1.1], [4.8, 1.5]], d), 0.13, -0.5, [h]); K.disc(2.9, 1.25 * d, 0.46, 0.4, gem6('#ff3a2a'), { ol: 'soft' }); });
@@ -297,7 +294,7 @@ const SW = {
   roto(K, L, W) {
     const g = tone('gold');
     hilt(K, 2.2, '#1e3cae', 'cord', g, 1.05, '#e8202a');
-    const ids = K.blade([[3.0, 0, 1.3, 1.3], [4.4, 0, 1.65, 1.65], [L * 0.6, 0, 1.5, 1.5], [L - 2.3, 0, 1.45, 1.45], [L + 0.7, 0, 0, 0]], W.ryu ? { edge: tone('silver'), core: metal('ryuma') } : plain(metal(W.mk === 'gold' ? 'steel' : 'silver')), { fuller: 0.26, sheen: [0.4, 0.6] });
+    const ids = K.blade([[3.0, 0, 1.3, 1.3], [4.4, 0, 1.65, 1.65], [L * 0.6, 0, 1.5, 1.5], [L - 2.3, 0, 1.45, 1.45], [L + 0.7, 0, 0, 0]], W.ryu ? { edge: tone('silver'), core: metal('ryuma') } : plain(tone('silver')), { fuller: 0.26, sheen: [0.4, 0.6] });
     both((d) => K.wing(2.0, 0.8, W.ryu ? [[0.4, 4.6, 0.9], [2.2, 5.6, 0.86], [4.4, 5.0, 0.8]] : [[0.2, 3.9, 0.62], [1.4, 5.2, 0.7], [2.9, 5.5, 0.72], [4.2, 4.4, 0.62]], d, g, { bend: -0.1 }));
     K.shape(mirror([[1.0, -1.3], [2.8, -1.7], [3.8, -0.9], [5.4, 0]]), g);
     K.cut([[3.4, 0], [5.0, 0]], 0.13, -0.4);
@@ -347,5 +344,5 @@ const SW = {
 };
 
 export const FINE_SWORDS = SW;
-export { N, OV, both, has, fire, plain, steelOf, hilt, metalRamp };
+export { N, OV, both, has, fire, plain, hilt };
 

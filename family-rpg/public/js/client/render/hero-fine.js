@@ -7,7 +7,8 @@ import { drawFineFace, fineGlasses, EXPRESSIONS } from './hero-fine-face.js';
 import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js';
 import * as cloth from './hero-fine-cloth.js';
 import { fineWeapon } from './hero-fine-arsenal.js';
-import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js';
+import { fineSword, hasFineSword } from './hero-fine-gear.js';
+import { fineShieldOf } from './hero-fine-shields.js';
 
 export { FineCanvas, FINE_RES, EXPRESSIONS };
 
@@ -53,7 +54,8 @@ export function fineKit(cv, a) {
   if (W) K.weapon = fineWeapon(W); // 上の 品（★4・★5・ランク7から）と、はじめの 剣に ない 形
   if (!K.weapon) delete K.weapon;
   if (W && !K.weapon && hasFineSword(W)) K.sword = fineSword;
-  if (SH && hasFineShield(SH)) K.shield = fineShield;
+  const shield = SH && fineShieldOf(SH);
+  if (shield) K.shield = shield;
   cv.fine = K;
   return K;
 }

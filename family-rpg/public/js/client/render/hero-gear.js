@@ -267,7 +267,7 @@ export function weaponOf(id) {
     if (ll) L.len = ll + Math.min(0.8, Math.max(0, rank - 4) * 0.15);
     else delete L.len;
   }
-  return { id: b.id, cat, rank, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), ...L, look, fx: L.fx || fxOf(b.it.name) };
+  return { id: b.id, name: b.it.name, cat, rank, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), ...L, look, fx: L.fx || fxOf(b.it.name) };
 }
 
 // ぶきを もつ むき（ど）。まえ: がめんの ひだりの て / うしろ: みぎの て / よこ: まえへ
@@ -1329,7 +1329,7 @@ export function shieldOf(id) {
   if (!b || b.it.type !== 'shield') return null;
   const base = SHIELD_LOOK[b.id] || guessShield(b.it);
   const look = lookOfShield(b.it);
-  const S = { rank: b.it.rank || 1, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), fx: fxOf(b.it.name), ...base, look };
+  const S = { name: b.it.name, rank: b.it.rank || 1, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), fx: fxOf(b.it.name), ...base, look };
   if (base.kind !== look) Object.assign(S, shieldLookSpec(look, b.it, base));
   return S;
 }
@@ -1383,11 +1383,12 @@ export function drawShield(cv, P, A, S) {
   let cx = (ex + wx) / 2, cy = (ey + wy) / 2 + 0.6;
   const sx = P.side ? 0.78 : 1;
   if (P.back) { cx = 16 + A.s * ((S.big ? 6.2 : 5.9) - (P.slim ? 1 : 0)); cy = 28.2; } else if (!P.side) cx += A.s * 0.9; // うしろむき: からだの まえに かまえた 盾の、そとの はし
-  if (S.kind === 'case') return briefcase(cv, P, A);
-  if (S.kind === 'plaque') return plaque(cv, P, A, S, cx, cy, sx);
+  if (S.kind === 'case' && !cv.fine?.shield) return briefcase(cv, P, A);
+  if (S.kind === 'plaque' && !cv.fine?.shield) return plaque(cv, P, A, S, cx, cy, sx);
   if (cv.fine?.shield) {
     // こまかい 盾（res 8。hero-fine-gear.js）
     const back = P.back || (P.side && !A.near), r = cv.fine.shield(cv, P, A, S, cx, cy, sx);
+    if (!r) return; // ★の かざりも 中で かいた（hero-fine-shields.js）
     if (back) shieldBackOrnate(cv, S, r.pts, cx, cy, sx, P); else shieldOrnate(cv, S, r.id, r.pts, cx, cy, sx, P);
     return;
   }

@@ -1,5 +1,5 @@
 // こまかい 短剣・オノ・やり・バット・ブーメラン・ツメ（res 8）。道具ばこは hero-fine-arms.js
-import { armsKit, fitM, bladeMats, metal, tone, cloth6, gem6, blade6, fineMat, crystal, darkSteel, gloss, matte, FUR, BLACK, WHITE, glow, mixC, mirror, bez, FX_COL } from './hero-fine-arms.js';
+import { fitM, bladeMats, metal, tone, cloth6, gem6, blade6, fineMat, crystal, darkSteel, gloss, matte, FUR, BLACK, WHITE, glow, mirror, bez, FX_COL } from './hero-fine-arms.js';
 import { N, OV, both, has, fire, plain, hilt } from './hero-fine-weapons.js';
 
 const PI = Math.PI;
@@ -145,7 +145,6 @@ const AX = {
     haft(K, L, W, '#5a3424', -4);
     const ids = axeHead(K, W, OV([[L - 2.8, 0.5], [L - 4.0, 2.0], [L - 7.6, 4.2], [L - 6.0, 6.0], [L - 3.0, 7.0], [L - 0.2, 6.4], [L + 1.6, 4.6], [L + 1.0, 1.4], [L - 0.2, 0.5]], o), OV([[L - 6.8, 4.2], [L - 5.0, 4.8], [L - 3.0, 5.5], [L - 0.8, 5.0], [L + 0.8, 3.4], [L + 1.6, 4.6], [L - 0.2, 6.4], [L - 3.0, 7.0], [L - 6.0, 6.0], [L - 7.6, 4.2]], o), M, { inner: 5 });
     for (const q of [2.0, 3.2]) K.disc(L - 1.6, q * o, 0.3, 0.3, BLACK(), { ol: 'none' });
-    void ids;
     K.shape(OV([[L - 2.8, -1.4], [L + 0.2, -1.4], [L + 0.2, 1.2], [L - 2.8, 1.2]], o), fitM(W, 'iron'));
     K.shape(OV([[L - 2.2, -1.3], [L - 1.3, -3.4], [L - 0.5, -1.3]], o), M.edge);
     K.tassel(L - 3.2, -0.6 * o, 4.2, '#c8303a', -0.6 * o);
@@ -255,10 +254,9 @@ function wrench(K, L, W, pipe) {
   const o = K.o, st = metal('steel'), top = has(W), hdl = pipe ? gloss(top ? '#1e7a5a' : '#c8282e') : st, g = top ? tone('gold') : metal('iron');
   const h = K.shape([[-3.6, -0.7], [-3.2, -1.05], [L - 2.4, -0.78], [L - 2.4, 0.78], [-3.2, 1.05], [-3.6, 0.7]], hdl, 'bevel', { bw: 0.4 });
   K.cut([[-2.0, 0], [L - 3, 0]], 0.26, -0.34, [h]); K.disc(-2.7, 0, 0.36, 0.42, BLACK(), { ol: 'none' });
-  const j = K.shape(OV(pipe ? [[L - 3.0, -1.1], [L - 0.8, -1.1], [L - 0.8, 3.2], [L - 2.0, 3.2], [L - 2.1, 1.1], [L - 3.0, 1.1]] : [[L - 3.2, -1.4], [L - 1.8, -2.7], [L + 1.4, -2.8], [L + 1.8, -1.6], [L + 1.2, -0.7], [L - 0.6, -0.7], [L - 0.7, 0.7], [L - 3.2, 1.2]], o), st, 'bevel', { bw: 0.55 });
+  K.shape(OV(pipe ? [[L - 3.0, -1.1], [L - 0.8, -1.1], [L - 0.8, 3.2], [L - 2.0, 3.2], [L - 2.1, 1.1], [L - 3.0, 1.1]] : [[L - 3.2, -1.4], [L - 1.8, -2.7], [L + 1.4, -2.8], [L + 1.8, -1.6], [L + 1.2, -0.7], [L - 0.6, -0.7], [L - 0.7, 0.7], [L - 3.2, 1.2]], o), st, 'bevel', { bw: 0.55 });
   const k = K.shape(OV(pipe ? [[L - 1.0, -0.7], [L + 2.0, -0.9], [L + 2.4, 3.4], [L + 1.0, 3.7], [L + 0.8, 0.8], [L - 1.0, 0.8]] : [[L - 2.2, 0.7], [L + 1.2, 0.7], [L + 1.4, 2.0], [L - 2.2, 2.2]], o), st, 'bevel', { bw: 0.5 });
   for (let i = 0; i < 4; i++) K.cut(OV(pipe ? [[L + 0.8, 1.3 + i * 0.6], [L + 1.3, 1.5 + i * 0.6]] : [[L - 0.2 + i * 0.36, 0.7], [L - 0.2 + i * 0.36, 1.1]], o), 0.11, -0.6, [k]);
-  void j;
   const n = K.shape(OV(pipe ? [[L - 0.6, -1.4], [L + 0.5, -1.4], [L + 0.5, 1.4], [L - 0.6, 1.4]] : [[L - 3.0, 1.1], [L - 1.4, 1.1], [L - 1.4, 2.5], [L - 3.0, 2.5]], o), g, 'bevel', { bw: 0.3 });
   for (let i = 0; i < 4; i++) K.cut(OV(pipe ? [[L - 0.5, -1 + i * 0.62], [L + 0.4, -1 + i * 0.62]] : [[L - 2.7 + i * 0.36, 1.2], [L - 2.7 + i * 0.36, 2.4]], o), 0.1, -0.5, [n]);
   if (top) K.crest(L - 3.6, 0, 0.72);
@@ -366,7 +364,7 @@ const SP = {
     const p = OV([[L - 1.8, 0.6], [L - 1.4, 5.0], [L - 2.0, 9.0 + wv], [L - 4.0, 7.4 + wv], [L - 6.2, 8.8 + wv * 1.4], [L - 6.6, 4.6], [L - 6.4, 0.6]], o), id = K.shape(p, cloth6(c), 'row', { cx: 0.4 });
     for (const v of [2.8, 5.4]) { K.cut(OV([[L - 1.8, v], [L - 4, v + 0.5], [L - 6.4, v - 0.1]], o), 0.3, -0.3, [id]); K.cut(OV([[L - 1.8, v + 0.7], [L - 4, v + 1.2], [L - 6.4, v + 0.6]], o), 0.24, 0.26, [id]); }
     if (race) for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { if ((i + j) & 1) continue; const u = L - 1.8 - j * 1.55, v = 0.7 + i * 1.8; K.on(id, OV([[u, v], [u, v + 1.8], [u - 1.55, v + 1.8], [u - 1.55, v]], o), BLACK(), [0, 0]); } else { K.ink(OV([[L - 2.2, 0.6], [L - 1.9, 5], [L - 2.4, 8.4 + wv]], o), 0.22, g, id); K.ink(OV([[L - 6.0, 0.6], [L - 6.2, 4.6], [L - 5.8, 8.2 + wv]], o), 0.22, g, id); K.crest(L - 4.1, 3.7 * o, 1.35); }
-    const ids = K.blade([[L - 0.8, 0, 0.7, 0.7], [L + 1.0, 0, 1.5, 1.5], [L + 5.8, 0, 0, 0]], steelOf({ ...W, mk: 'silver' }), { fuller: 0.16 }); K.band(L - 1.1, 1.15, 0.9, g); K.gem(L + 0.2, 0, 0.55); void ids;
+    K.blade([[L - 0.8, 0, 0.7, 0.7], [L + 1.0, 0, 1.5, 1.5], [L + 5.8, 0, 0, 0]], steelOf({ ...W, mk: 'silver' }), { fuller: 0.16 }); K.band(L - 1.1, 1.15, 0.9, g); K.gem(L + 0.2, 0, 0.55);
     K.glint([[L + 4.4, 0.2], [L - 4, 4 * o]]);
   },
   // ぼう: うるしの ぼう・金の 両はし・きずなの 結び
@@ -432,7 +430,7 @@ function spikeClub(K, L, W, sp) {
   const top = has(W) || (W.rank || 0) >= 7, m = sp && top ? darkSteel('#383048') : matte(W.c || '#7a5030'), g = fitM(W, 'iron');
   if (sp) both((d) => { for (const [u, w] of [[L * 0.48, 1.4], [L * 0.7, 1.9], [L - 1.6, 2.2]]) K.shape(OV([[u - 0.8, w - 0.3], [u, w + 1.5], [u + 0.8, w - 0.3]], d), g, 'bevel', { bw: 0.5, bs: 1 }); });
   const ids = batBody(K, L, m, 1.3);
-  if (!sp) { for (const [u, v, r] of [[L * 0.5, 0.9, 0.62], [L - 2, -1.4, 0.7], [L - 0.7, 1.1, 0.55], [L * 0.72, -1, 0.5]]) { K.disc(u, v, r, r * 0.9, m, { ol: 'soft', clip: ids }); K.cut([[u - r * 0.5, v], [u + r * 0.4, v + 0.1]], 0.11, -0.5); } for (const v of [-0.4, 0.5]) K.cut([[L * 0.35, v * 0.6], [L * 0.6, v], [L - 1, v * 1.3]], 0.13, -0.36, ids); } else { for (const u of [L * 0.58, L * 0.84]) { const q = K.on(ids, [[u - 0.5, -3], [u + 0.5, -3], [u + 0.5, 3], [u - 0.5, 3]], g, [-0.1, -0.2], { ol: 'soft' }); void q; } for (const [u, v] of [[L * 0.71, 0.1], [L * 0.46, 0], [L - 0.7, 0]]) K.disc(u, v, 0.62, 0.62, g, { ol: 'line' }); }
+  if (!sp) { for (const [u, v, r] of [[L * 0.5, 0.9, 0.62], [L - 2, -1.4, 0.7], [L - 0.7, 1.1, 0.55], [L * 0.72, -1, 0.5]]) { K.disc(u, v, r, r * 0.9, m, { ol: 'soft', clip: ids }); K.cut([[u - r * 0.5, v], [u + r * 0.4, v + 0.1]], 0.11, -0.5); } for (const v of [-0.4, 0.5]) K.cut([[L * 0.35, v * 0.6], [L * 0.6, v], [L - 1, v * 1.3]], 0.13, -0.36, ids); } else { for (const u of [L * 0.58, L * 0.84]) { K.on(ids, [[u - 0.5, -3], [u + 0.5, -3], [u + 0.5, 3], [u - 0.5, 3]], g, [-0.1, -0.2], { ol: 'soft' }); } for (const [u, v] of [[L * 0.71, 0.1], [L * 0.46, 0], [L - 0.7, 0]]) K.disc(u, v, 0.62, 0.62, g, { ol: 'line' }); }
   K.grip(-2.6, 2.4, 0.78, top ? '#6a1c2e' : '#3a2a22', 'leather'); K.pommel(-2.9, 1.05, g, has(W) ? K.acc : null);
   if (has(W)) K.gem(L * 0.84, 0, 0.7); K.fxEdge(ids, [[L * 0.4, 0.8 * K.lit], [L - 1, 1.6 * K.lit]]);
   K.glint([[L - 1, 1.4 * K.lit], [L * 0.7, 2.6]]);
@@ -453,14 +451,14 @@ const BM = {
     const M = steelOf(W, 'steel'), g = fitM(W), C = 4.2, R = 5.0;
     for (let i = 0; i < 4; i++) {
       const a = PI + (i * PI) / 2, x = Math.cos(a), y = Math.sin(a), P = (r, t) => [C + x * r - y * t, y * r + x * t], id = K.shape([P(0.4, -0.9), P(1.6, -1.5), P(R, 0.4), P(2.4, 1.0), P(0.4, 0.9)], M.edge, [0, 0]);
-      const li = -(K.F.c * -y + 0) >= 0; void li; K.on(id, [P(0.4, 0), P(R, 0.4), P(1.6, -1.5), P(0.4, -0.9)], M.edge, [-0.3, -0.42]); K.on(id, [P(0.4, 0), P(R, 0.4), P(2.4, 1.0), P(0.4, 0.9)], M.edge, [0.3, 0.32]); K.cut([P(0.8, 0), P(R - 0.6, 0.35)], 0.13, -0.4, [id, id + 1, id + 2]);
+      K.on(id, [P(0.4, 0), P(R, 0.4), P(1.6, -1.5), P(0.4, -0.9)], M.edge, [-0.3, -0.42]); K.on(id, [P(0.4, 0), P(R, 0.4), P(2.4, 1.0), P(0.4, 0.9)], M.edge, [0.3, 0.32]); K.cut([P(0.8, 0), P(R - 0.6, 0.35)], 0.13, -0.4, [id, id + 1, id + 2]);
       if (M.core || W.fx && FX_COL[W.fx] && W.fx !== 'shine') K.ink([P(1.2, 0), P(3.4, 0.2)], 0.2, W.fx && FX_COL[W.fx] && W.fx !== 'shine' ? glow(FX_COL[W.fx]) : tone('gold'), [id, id + 1, id + 2]);
     }
     K.disc(C, 0, 1.55, 1.55, g, { bulge: 0.75 }); K.gem(C, 0, 0.8, K.acc, { bezel: false }); K.glint([[C + 3.8, 0.4], [C, 3.6], [C, -3.6]]);
   },
   star(K, L, W) {
-    const m = W.mk && W.mk !== 'gold' ? steelOf(W).edge : tone('gold'), C = 3.8; const id = K.star(C, 0, 4.4, m, { rot: PI, inner: 0.44 });
-    for (let i = 0; i < 5; i++) { const a = PI + (i / 5) * PI * 2; K.disc(C + Math.cos(a) * 3.0, Math.sin(a) * 3.0, 0.34, 0.34, gem6(i & 1 ? '#5ab8ff' : '#ff6a8a'), { ol: 'soft' }); } void id;
+    const m = W.mk && W.mk !== 'gold' ? steelOf(W).edge : tone('gold'), C = 3.8; K.star(C, 0, 4.4, m, { rot: PI, inner: 0.44 });
+    for (let i = 0; i < 5; i++) { const a = PI + (i / 5) * PI * 2; K.disc(C + Math.cos(a) * 3.0, Math.sin(a) * 3.0, 0.34, 0.34, gem6(i & 1 ? '#5ab8ff' : '#ff6a8a'), { ol: 'soft' }); }
     K.gem(C, 0, 1.0, W.gemc || '#ff5a7a', { m: tone('silver') }); K.glint([[C + 2.6, 1.6], [C - 0.6, 3.4], [C + 1.2, -2.8]]);
   },
   crescent(K, L, W) {
@@ -549,4 +547,3 @@ const CL = {
 export const LOOKS2 = {
   dagger: [DG, 1.3, 'dagger'], axe: [AX, 1.12, 'axe'], spear: [SP, 1.06, 'spear'], bat: [BT, 1.12, 'bat'], boomerang: [BM, 1.12, 'boomerang'], claw: [CL, 1.12, 'claw'],
 };
-export { DG, AX, BT, cur, steelOf };

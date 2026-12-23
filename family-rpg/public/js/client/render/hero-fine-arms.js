@@ -40,12 +40,23 @@ export function bladeMats(W, def = 'iron') {
 // つば・金具の 材料（★4 から 金）
 export const fitM = (W, low = 'bronze') => (stars(W) >= 4 || W.mk === 'gold' || (W.rank || 0) >= 7 ? tone('gold') : metal(W.mk === 'bronze' ? 'bronze' : low));
 
+// 名前の ことば → 七宝（ほうろう）・うるしの 色。ない ときは 品ごとに 赤・青・緑・むらさき
+const INK = [[/むらさき|魔|夢/, '#6a34b4'], [/かげ|影|夜|暗/, '#2c2a58'], [/水|潮|青|川|海|波/, '#1f62b8'], [/火|炎|カード|ごちそう|太陽/, '#b8242e'], [/木|森|草|葉|根|守/, '#1f7a4c'], [/氷|雪|つらら/, '#3a8ed0'], [/金|王|いただき|歯車/, '#a8202e']];
+const POOL = ['#b8242e', '#1f58b0', '#1f7a4c', '#5a34a4'];
+export function inkOf(S) {
+  const n = S.name || '';
+  for (const [re, c] of INK) if (re.test(n)) return c;
+  let h = 0; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+  return POOL[h % POOL.length];
+}
+
 const lerp = (a, b, t) => a + (b - a) * t;
 export const mirror = (half) => half.concat(half.slice().reverse().filter(([, v]) => Math.abs(v) > 1e-6).map(([u, v]) => [u, -v]));
 
 // z: ぶんまわしの 大きさ（上の 武器ほど 堂々と）
-export function armsKit(cv, F, W, o, z = 1) {
-  const asp = cv.T ? cv.T.sx / cv.T.sy : 1;
+// q: みための はば（1 = 縦と おなじ わりあい）
+export function armsKit(cv, F, W, o, z = 1, q = 1) {
+  const asp = (cv.T ? cv.T.sx / cv.T.sy : 1) / q;
   const { c, s } = F, [hx, hy] = F.T(0, 0);
   const at = (u, v) => [hx + ((u * c - v * s) * z) / asp, hy + (u * s + v * c) * z];
   const Q = (list) => list.map(([u, v]) => at(u, v));
@@ -171,7 +182,7 @@ export function armsKit(cv, F, W, o, z = 1) {
     for (let i = 0; i < n; i++) {
       const p = list[(f + i * 2) % list.length]; if (i && list.length < 3) break;
       const [x, y] = at(p[0], p[1]), X = cv.X(x), Y = cv.Y(y), big = i === 0;
-      if (X < 4 || Y < 4 || X > cv.w - 5 || Y > cv.h - 5) continue;
+      if (X < 7 || Y < 7 || X > cv.w - 8 || Y > cv.h - 8) continue; // りんかくの ぶんも あけて、えの はしに さわらない
       cv.part({ ol: 'none', cast: false });
       for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0, 0]]) cv.px(X + a, Y + b, '#ffffff');
       if (big) for (const [a, b] of [[2, 0], [-2, 0], [0, 2], [0, -2], [0, -3], [0, 3]]) cv.px(X + a, Y + b, col);
