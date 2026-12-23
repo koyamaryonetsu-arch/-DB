@@ -291,6 +291,7 @@ export function backHand(W, s) {
   return [16 + s * dx, y];
 }
 function holdAngle(P, cat) {
+  if (P.icon !== undefined) return P.icon * D; // 札の 絵（weaponIcon）
   if (P.back && P.backHold) return (HOLD_BACK[cat] || HOLD_BACK.sword)[2] * D;
   const view = P.side ? 'side' : 'front';
   let a = HOLD[view][cat] ?? HOLD[view].sword;
@@ -309,7 +310,7 @@ const SHAPE_GROUP = {
   pillow: 'fan', selfie: 'staff', pad: 'boomerang', bokken: 'sword', monkey: 'axe', keyboard: 'axe', pipewrench: 'axe', darkfeather: 'staff',
   slipper: 'fan', wand33: 'light',
 };
-const groupOf = (W) => SHAPE_GROUP[W.shape] || W.cat || 'sword';
+export const groupOf = (W) => SHAPE_GROUP[W.shape] || W.cat || 'sword';
 
 // きょくの ざひょう（a: ぶきの むき、b: よこ）→ がめん
 function frame(hx, hy, ang) {
@@ -398,11 +399,16 @@ const NEW_DRAW = {
   fan: drawFanLook, bat: drawBatLook, boomerang: drawBoomerangLook,
 };
 
+// 札の 絵（gear-icon-paint.js）: 手や からだなしで、武器だけを deg の むきに かく
+export function weaponIcon(cv, W, deg) {
+  const g = groupOf(W), hand = [16, 21];
+  drawWeaponNow(cv, { dir: 'down', f: 0, fem: false, side: false, back: false, facing: 0, icon: deg, X: (u) => 16 + u }, { s: -1, near: true, right: true, sh: [17, 15], el: [16.6, 18], wr: [16.2, 20], hand }, W, g);
+}
 function drawWeaponNow(cv, P, A, W0, g) {
   // あるく コマ（ゆれる ふさ・★の きらめきの 場所）
   const W = { ...W0, f: P.f || 0 };
   // こまかい 武器（res 8。hero-fine-weapons.js・hero-fine-weapons2.js）
-  if (cv.fine?.weapon) return cv.fine.weapon(cv, { P, A, W, o: P.side ? P.facing : P.back ? 1 : -1, hold: (k, t) => frame(...A.hand, holdAngle(P, k || g) + (P.side ? -P.facing * t[1] : P.back ? t[2] : t[0]) * D) });
+  if (cv.fine?.weapon) return cv.fine.weapon(cv, { P, A, W, o: P.side ? P.facing : P.back ? 1 : -1, hold: (k, t) => frame(...A.hand, holdAngle(P, k || g) + (P.icon !== undefined ? 0 : P.side ? -P.facing * t[1] : P.back ? t[2] : t[0]) * D) });
   if (drawR88bLook(cv, P, A, W, (k) => frame(...A.hand, holdAngle(P, k)), P.side ? P.facing : (P.back ? 1 : -1))) return;
   if (g === 'claw') {
     if (isNewLook(W)) return drawClawLook(cv, frame(...A.hand, holdAngle(P, 'claw')), W);
@@ -1336,7 +1342,7 @@ export function shieldOf(id) {
   if (!b || b.it.type !== 'shield') return null;
   const base = SHIELD_LOOK[b.id] || guessShield(b.it);
   const look = lookOfShield(b.it);
-  const S = { name: b.it.name, rank: b.it.rank || 1, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), fx: fxOf(b.it.name), ...base, look };
+  const S = { id: b.id, name: b.it.name, rank: b.it.rank || 1, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), fx: fxOf(b.it.name), ...base, look };
   if (base.kind !== look) Object.assign(S, shieldLookSpec(look, b.it, base));
   return S;
 }

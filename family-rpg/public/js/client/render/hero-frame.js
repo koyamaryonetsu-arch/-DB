@@ -5,9 +5,11 @@ import { MARGIN } from './hero-motion.js';
 import { motionAt } from './hero-pace.js';
 import { paintMount } from './vehicle-fine.js';
 import { paintMon } from './mon-fine.js';
+import { paintGear } from './gear-icon-paint.js';
 
 export function paintFrame(j) {
   if (j.mount) return paintMount(j.mount); // 生き物の 乗り物（render/vehicle-fine.js）
+  if (j.gear) return paintGear(j.gear.id, j.gear.size) || { w: 1, h: 1, res: 8, rgba: new Uint8ClampedArray(4), none: true }; // そうびの 札の 絵（render/gear-icon.js）
   if (j.mon) return paintMon(j.mon); // 魔物（render/mon-fine.js）
   if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));
   return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i)));

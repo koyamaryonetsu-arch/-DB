@@ -32,7 +32,7 @@ export function fineSword(cv, F, W) {
   // 柄（革ひもの まき）
   cv.part({ ol: 'line' });
   let id = cv.cur;
-  cv.poly(Q([[g0, -0.56], [1.5, -0.56], [1.5, 0.56], [g0, 0.56]]), kat ? cloth6(W.wrap || '#3a3450') : tone('leather'), { n: [-0.1, -0.2] });
+  cv.poly(Q([[g0, -0.56], [1.5, -0.56], [1.5, 0.56], [g0, 0.56]]), kat ? cloth6(W.wrap || '#3a3450') : W.dyeGrip ? cloth6(W.dyeGrip) : tone('leather'), { n: [-0.1, -0.2] });
   for (let i = g0 + 0.3; i < 1.5; i += 0.62) {
     cv.crease(Q([[i, -0.6], [i + 0.35, 0.6]]), 0.13, kat ? 0.5 : -0.5, { parts: [id] });
     if (kat) cv.crease(Q([[i, 0.6], [i + 0.35, -0.6]]), 0.13, 0.5, { parts: [id] });

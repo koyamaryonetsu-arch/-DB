@@ -359,7 +359,7 @@ const SP = {
   },
   // 旗の やり: 号令の 旗
   pennant(K, L, W) {
-    const o = K.o, g = tone('gold'), wv = (W.f || 0) ? 0.5 : -0.4, race = !has(W), c = race ? '#f4f4f8' : '#2c4cb0';
+    const o = K.o, g = tone('gold'), wv = (W.f || 0) ? 0.5 : -0.4, race = !has(W), c = race ? '#f4f4f8' : W.dyeBody || '#2c4cb0';
     pole(K, L, W, race ? '#c8ccd8' : '#4a2430', true);
     const p = OV([[L - 1.8, 0.6], [L - 1.4, 5.0], [L - 2.0, 9.0 + wv], [L - 4.0, 7.4 + wv], [L - 6.2, 8.8 + wv * 1.4], [L - 6.6, 4.6], [L - 6.4, 0.6]], o), id = K.shape(p, cloth6(c), 'row', { cx: 0.4 });
     for (const v of [2.8, 5.4]) { K.cut(OV([[L - 1.8, v], [L - 4, v + 0.5], [L - 6.4, v - 0.1]], o), 0.3, -0.3, [id]); K.cut(OV([[L - 1.8, v + 0.7], [L - 4, v + 1.2], [L - 6.4, v + 0.6]], o), 0.24, 0.26, [id]); }
@@ -413,10 +413,10 @@ const BT = {
     for (const t of [0.42, 0.62, 0.82]) { K.cut([[L * t, -1], [L * t, 1]], 0.16, -0.5, [id]); K.cut([[L * t + 0.35, -1], [L * t + 0.35, 1]], 0.12, 0.4, [id]); }
     K.grip(-3.6, 1.4, 1.02, '#f0ead8', 'leather'); K.disc(1.7, 0, 0.6, 2.0, has(W) ? g : matte('#8a4a2a')); K.tube([[1.8, 1.1 * K.lit], [L + 0.6, 0.9 * K.lit]], 0.13, WHITE(), { ol: 'soft' }); K.band(L * 0.66, 1.15, 0.8, g); K.shape(mirror([[L - 0.6, -1.15], [L + 1.0, -0.9], [L + 1.3, 0]]), matte('#f0ead8')); if (has(W)) K.gem(L * 0.66, 0, 0.5); K.glint([[L * 0.5, 0.6 * K.lit]]);
   },
-  mbat(K, L, W) { const c = W.fx === 'dark' || /tsuki/.test(W.id || '') ? '#3a3a7a' : null, ids = batBody(K, L, c ? gloss(c) : metal('steel')), a = has(W) ? tone('gold') : gloss('#2a62c8'); K.on(ids, [[L * 0.52, -3], [L * 0.6, -3], [L * 0.6, 3], [L * 0.52, 3]], a, [-0.15, -0.25]); K.on(ids, [[L * 0.64, -3], [L * 0.67, -3], [L * 0.67, 3], [L * 0.64, 3]], a, [-0.15, -0.25]); K.grip(-2.4, 2.4, 0.74, has(W) ? '#8a1c2a' : '#24243a', 'cord'); K.pommel(-2.6, 1.0, metal('iron')); if (W.fx === 'bolt') K.ink([[L * 0.7, 1], [L * 0.8, -0.8], [L * 0.86, 0.7], [L, -0.6]], 0.2, glow('#ffe46a'), ids); if (has(W)) K.star(L - 2, 0, 1.15, tone('gold'), { ol: 'soft' }); K.glint([[L - 0.8, 1 * K.lit], [L * 0.45, 0.6 * K.lit]]); },
+  mbat(K, L, W) { const c = W.fx === 'dark' || /tsuki/.test(W.id || '') ? '#3a3a7a' : null, ids = batBody(K, L, c ? gloss(c) : metal('steel')), a = W.dyeBody ? gloss(W.dyeBody) : has(W) ? tone('gold') : gloss('#2a62c8'); K.on(ids, [[L * 0.52, -3], [L * 0.6, -3], [L * 0.6, 3], [L * 0.52, 3]], a, [-0.15, -0.25]); K.on(ids, [[L * 0.64, -3], [L * 0.67, -3], [L * 0.67, 3], [L * 0.64, 3]], a, [-0.15, -0.25]); K.grip(-2.4, 2.4, 0.74, has(W) ? '#8a1c2a' : '#24243a', 'cord'); K.pommel(-2.6, 1.0, metal('iron')); if (W.fx === 'bolt') K.ink([[L * 0.7, 1], [L * 0.8, -0.8], [L * 0.86, 0.7], [L, -0.6]], 0.2, glow('#ffe46a'), ids); if (has(W)) K.star(L - 2, 0, 1.15, tone('gold'), { ol: 'soft' }); K.glint([[L - 0.8, 1 * K.lit], [L * 0.45, 0.6 * K.lit]]); },
   // 金の バット: 大きな 星・赤い おび・つばさの 彫り
   gbat(K, L, W) {
-    const pink = W.mk === 'dark', ids = batBody(K, L, pink ? darkSteel() : tone('gold'), 1.14); const r = gloss('#b8202e');
+    const pink = W.mk === 'dark', ids = batBody(K, L, pink ? darkSteel() : tone('gold'), 1.14); const r = gloss(W.dyeBody || '#b8202e');
     K.on(ids, [[L * 0.42, -3], [L * 0.52, -3], [L * 0.52, 3], [L * 0.42, 3]], r, [-0.12, -0.2]); for (const t of [0.41, 0.53]) K.ink([[L * t, -2.2], [L * t, 2.2]], 0.16, WHITE(), ids);
     K.star(L - 2.0, 0, 1.5, WHITE(), { ol: 'soft' }); K.gem(L - 2.0, 0, 0.52, K.acc, { bezel: false }); both((d) => { for (const [a, b] of [[0.6, 1.5], [0.66, 1.2], [0.72, 0.9]]) K.cut([[L * 0.56, 0.3 * d], [L * a, b * 0.8 * d]], 0.12, -0.46, ids); });
     K.grip(-2.6, 2.5, 0.76, '#8a1c2a', 'cord'); K.pommel(-2.9, 1.15, tone('gold'), K.acc); K.band(2.7, 0.95, 0.6, tone('gold'));
@@ -469,10 +469,10 @@ const BM = {
   },
   // つばさ: 羽を 重ねた 刃
   wing(K, L, W) {
-    const o = K.o, g = fitM(W), M = steelOf(W, 'silver'), f = W.mk === 'gold' ? WHITE() : W.mk ? M.edge : W.c ? blade6(W.c) : WHITE(), f2 = W.mk === 'gold' ? tone('gold') : W.fx && FX_COL[W.fx] && W.fx !== 'shine' ? blade6(FX_COL[W.fx]) : M.core || M.edge;
+    const o = K.o, g = fitM(W), M = steelOf(W, 'silver'), dy = W.dyeBody ? blade6(W.dyeBody) : null, f = W.mk === 'gold' ? WHITE() : W.mk ? M.edge : W.c ? blade6(W.c) : WHITE(), f2 = dy ? dy : W.mk === 'gold' ? tone('gold') : W.fx && FX_COL[W.fx] && W.fx !== 'shine' ? blade6(FX_COL[W.fx]) : M.core || M.edge;
     K.shape(OV([[-2.2, -0.6], [2, -1.0], [5.6, -0.2], [5.8, 1.4], [3, 1.4], [-2.2, 0.7]], o), g);
     for (const [u, v, w, k] of [[3.4, 4.0, 0.7, 1], [5.0, 5.0, 0.76, 0], [6.8, 5.4, 0.82, 1], [8.4, 5.0, 0.86, 0]]) K.feather(4.0, 0.4 * o, u, v * o, w, k ? f2 : f, { bend: 0.1 * o });
-    const lead = K.shape(OV([[2.2, -1.1], [6.0, -1.0], [9.6, 1.6], [10.4, 4.6], [8.6, 2.6], [5.6, 1.2], [3, 0.8]], o), W.mk === 'gold' ? tone('gold') : f, 'bevel', { bw: 0.6 }); K.cut(OV([[3.4, -0.2], [6, 0.1], [9.2, 2.2]], o), 0.13, -0.4, [lead]);
+    const lead = K.shape(OV([[2.2, -1.1], [6.0, -1.0], [9.6, 1.6], [10.4, 4.6], [8.6, 2.6], [5.6, 1.2], [3, 0.8]], o), dy || (W.mk === 'gold' ? tone('gold') : f), 'bevel', { bw: 0.6 }); K.cut(OV([[3.4, -0.2], [6, 0.1], [9.2, 2.2]], o), 0.13, -0.4, [lead]);
     K.grip(-2.0, 1.6, 0.74, '#2a4a8a', 'cord'); K.gem(4.0, 0.1 * o, 0.92, K.acc, { m: g }); K.glint([[8.8, 1.6 * o], [6, 4 * o], [5, -0.4 * o]]);
   },
   bone(K, L, W) { const o = K.o, m = WHITE(), p = OV([[-1.8, 0], [5.6, -0.2], [2.8, 6.2]], o); for (const [u, v] of [[-2.3, -0.7], [-2.3, 0.7], [2.0, 6.6], [3.4, 6.9]]) K.disc(u, v * o, 0.85, 0.85, m); K.tube([p[0], [2, -0.1 * o], p[1], [4.6, 2.6 * o], p[2]], [0.7, 0.8, 1.05, 0.8, 0.7], m, { ol: 'soft' }); const id = cur(K); K.cut(OV([[0.6, 0.3], [2.4, 0.2]], o), 0.12, -0.4, [id]); K.cut(OV([[4.9, 1.6], [4.3, 2.8]], o), 0.12, -0.4, [id]); K.grip(-1.4, 1.2, 0.78, '#8a3a2a', 'cord'); K.gem(5.2, 0.1 * o, 0.7); K.glint([[5.8, -0.4 * o], [3, 5.4 * o]]); },

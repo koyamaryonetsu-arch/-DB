@@ -497,9 +497,10 @@ const NO_KIT = {};
 // res 8 は こまかい 部品（hero-fine.js）。motion.expr: 表情（hero-fine-face.js の EXPRESSIONS。res 8 だけ）
 // motion: { act, t, blink }（hero-motion.js）。ない ときは これまでと まったく おなじ 絵
 // room: 止まった 絵（res 8）の まわりの よはく（hero-motion.js の MARGIN）。背の 高い 髪・ぼうしが 切れない
-export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room = null) {
+// wear: { cv } … 着る物だけを かく（人・ぶき・ぼうしは かかない。よろいの 札の 絵 gear-icon-paint.js）
+export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room = null, wear = null) {
   const fine = res === FINE_RES;
-  const cv = fine ? new FineCanvas(motion ? marginOf(motion.act) : room || undefined) : motion ? new MotionCanvas(res, marginOf(motion.act)) : new HeroCanvas(res);
+  const cv = wear ? wear.cv : fine ? new FineCanvas(motion ? marginOf(motion.act) : room || undefined) : motion ? new MotionCanvas(res, marginOf(motion.act)) : new HeroCanvas(res);
   const JB0 = jobBody(job);
   const Lk = JB0?.skin && R26_SKIN[JB0.skin] ? jobSkin(looksOf(look), JB0.skin) : looksOf(look);
   const fem = Lk.body === 1;
@@ -631,6 +632,20 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     }
   };
 
+  if (wear) {
+    body();
+    if (O.wings) wings('behind');
+    if (O.cape) cape('behind');
+    legs(P.legs);
+    torso(drawTorsoFront);
+    deco('over');
+    neckwear();
+    for (const A of P.arms) armIn(A, {});
+    for (const A of P.arms) if (O.pauldron) pauldron(A);
+    if (O.usekh) drawCollar(cv, P, O);
+    deco('neck');
+    return { P, O, K, Lk };
+  }
   if (view === 'front') {
     body();
     if (O.wings) wings('behind');
