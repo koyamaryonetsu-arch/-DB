@@ -162,7 +162,7 @@ export function evolveScriptStep(world, s, op, key, to) {
   afterChange(world, s);
   tellParty(world, s, `${c.name}の${r.oldName}が${MONSTERS[to].name}に進化した！`);
   return [
-    ['monReady', to, 1500], ['sfx', 'sparkle'], ['flash'], ['showMon', to], ['sfx', 'join'],
+    ['monReady', to, 9000], ['sfx', 'sparkle'], ['flash'], ['showMon', to], ['sfx', 'join'],
     ['say', null, `おめでとう！\n${r.oldName}は${MONSTERS[to].name}に進化した！${stowText(r.stowed)}`],
     ...learnSteps(r),
   ];

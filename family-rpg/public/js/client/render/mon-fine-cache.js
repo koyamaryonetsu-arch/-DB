@@ -1,7 +1,9 @@
 // 魔物の こまかい 絵を おぼえる ところ（戦い・フィールド・ついてくる 仲間・図鑑・酒場 など。どこも ここから 出す）
 //   ・かくのは 画面の うら（hero-worker.js。hero-cache.js の 列に ならぶ）。まだの 間は null → よぶ がわが これまでの 絵（monsters.js）を 出す
 //   ・戦い: もとの 大きさ。立つ 1まい目が できたら 切りかえ、のこりの コマは 手が あいた 時に。まだの コマは 立つ 絵で かわり
-//   ・フィールド・かお: うらで ちぢめて から うけとる（大きい 絵は のこさない）
+//   ・フィールド: 1しゅ ＝ 立つ 6コマの くみ（FieldSets）。きかいの メモリで きめた 広さに 入る くみだけ かき、1回 入った くみは 画面に いる 間 すてない。
+//     入りきらない しゅぞくは これまでの 絵に きめる（第139回 V10: 14MB で すてては かき直す くり返し → 絵が 行ったり来たり・うらが 休まない、を 直した）
+//   ・かお・図鑑: フィールドとは べつの 場所（図鑑を いくら めくっても フィールドの 絵は のこる）。たのんだ じゅんばんの 先頭に 入る（PRI）
 //   ・おそい きかい（絵を 4 に した・戦いで 重かった）では 出さない
 import { MON_FINE, monBox, IDLE, F, FRAMES } from './mon-fine.js';
 import { makeCanvas, flipCanvas } from './pixel.js';
@@ -12,6 +14,11 @@ import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js';
 
 const REST = [2, 4, 1, 3, 5, F.blink, F.hit, F.hurt, F.wind, F.back, F.down]; // のこりの コマの じゅん（立つ → 攻撃 など）
 const low = () => (globalThis.navigator?.deviceMemory || 8) <= 2;
+// 先に かく・うけとる じゅん: 戦い → メニュー・進化の 大きい 絵 → かお → 仲間・ボス → まわりの 魔物
+const PRI = { battle: 4, still: 3, face: 2, mate: 1 };
+const MB = 1048576;
+// フィールドの くみを おく 広さ（MB）。きかいの メモリ: 2GB まで・4GB まで（わからない きかい〈iPhone など〉も）・それより 多い
+export const fieldCap = (mem) => (mem && mem <= 2 ? 10 : !mem || mem <= 4 ? 24 : 34);
 // 重い きかいの しるし { n … つづけて 重かった 戦いの 数, at … 3回 つづいた 時 }。at から 1日は これまでの 絵
 //   第138回 V9: 前の しるし（1回で 3日）は この 版で 1度 けす
 const SLOW_KEY = 'kizuna_mon_heavy', OLD_KEY = 'kizuna_mon_slow', SLOW_MS = 86400000, SLOW_N = 3;
@@ -61,8 +68,64 @@ function toCanvas(f) {
   return c;
 }
 
+const dropCv = (c) => { c.dropTex?.(); c.flipped?.dropTex?.(); c.flip3?.dropTex?.(); };
+// フィールドの 立つ 6コマの くみ。広さ cap の 中で、画面に いる しゅぞくから 入れる
+//   ・入れて もらった くみは、使って いる 間は すてない（あけるのは しばらく 使って いない くみだけ）＝ 新しい 絵 → これまでの 絵 には もどらない
+//   ・入らない くみは 絵を たのまない（null → これまでの 絵の まま）
+//   ・まわりの 魔物が ぜんぶ 使わない ように、仲間・ボスの 分を のこす（keep）
+//   ・時間は「フィールドを かいて いた 時間」で 数える（戦い・メニューの 間に 古く ならない）
+const OLD_MS = 3000, LONG_MS = 20000, SPARE = 14 * MB;
+export class FieldSets {
+  constructor(cap, drop) {
+    this.cap = cap;
+    this.keep = Math.min(cap * 0.4, 5 * MB);
+    this.m = new Map();
+    this.bytes = 0;
+    this.mates = 0; // そのうち 仲間・ボス
+    this.clk = 0;
+    this.drop = drop; // すてる 時（まだの 仕事を とりけす）
+  }
+  now(t) { this.clk += Math.min(100, Math.max(0, t - (this.last ?? t))); this.last = t; return this.clk; }
+  // くみを もらう（まだ 入れて いなければ null）
+  get(k, need, mate, make) {
+    let s = this.m.get(k);
+    if (!s) { s = { ...make(), k, need, inn: false, again: 0 }; this.m.set(k, s); this.sweep(); }
+    s.used = this.clk;
+    if (!s.inn) {
+      if (this.clk < s.again) return null;
+      if (!this.room(need, mate)) { s.again = this.clk + 500; return null; }
+      s.inn = true;
+      this.bytes += need;
+      s.mate = !!mate;
+      if (mate) this.mates += need;
+    }
+    return s;
+  }
+  room(need, mate) {
+    const ok = (gone = 0, goneMate = 0) => { const m = this.mates - goneMate; return this.bytes - gone + need + (mate ? 0 : Math.max(0, this.keep - m)) <= this.cap; };
+    if (ok()) return true;
+    const old = [...this.m.values()].filter((s) => s.inn && this.clk - s.used > OLD_MS).sort((a, b) => a.used - b.used);
+    const sum = (l) => l.reduce((n, s) => n + s.need, 0);
+    if (!ok(sum(old), sum(old.filter((s) => s.mate)))) return false; // すてても 入らない: なにも すてない
+    for (const s of old) { this.del(s); if (ok()) break; }
+    return true;
+  }
+  del(s) {
+    this.m.delete(s.k);
+    if (!s.inn) return;
+    s.inn = false;
+    this.bytes -= s.need;
+    if (s.mate) this.mates -= s.need;
+    this.drop(s);
+  }
+  // ずっと 前の くみ（ほかの 地図 など）: たくさん ある 時だけ かえす
+  sweep() {
+    for (const s of [...this.m.values()]) if (this.clk - s.used > LONG_MS && (!s.inn || this.bytes > SPARE)) this.del(s);
+  }
+}
+
 export class MonCache {
-  constructor() {
+  constructor({ mem = globalThis.navigator?.deviceMemory } = {}) {
     try { localStorage.removeItem(OLD_KEY); } catch { /* */ }
     this.lite = false; // 重い 戦い: のこりの コマは もう かかない（ある コマで）
     this.heroes = null;
@@ -71,7 +134,10 @@ export class MonCache {
     this.asked = new Set();
     this.bad = new Set();
     this.wait = new Map(); // かお など: できたら よぶ
-    this.came = []; // とどいて、まだ うけとって いない 絵
+    this.came = []; // とどいて、まだ うけとって いない 絵 { pri, run }
+    this.fights = 0; // うらに たのんで いる 戦いの 絵の 数
+    this.faces = new CanvasLru(low() ? 3 : 8); // 一らんの かお
+    this.fld = new FieldSets(fieldCap(mem) * MB, (s) => this.dropSet(s));
     this.stills = new CanvasLru(low() ? 6 : 12); // 図鑑 など（もとの 大きさ）
   }
   attach(heroes) { this.heroes = heroes; }
@@ -92,32 +158,47 @@ export class MonCache {
 
   // ───── たのむ ─────
   // bmp … 戦いの 絵（ImageBitmap で うけとる）。画面の がわの 仕事（キャンバスに うつす）は take で 1コマに 1まいずつ
-  ask(k, mon, lru, first, done) {
+  ask(k, mon, lru, first, done, pri = 0) {
     if (this.asked.has(k) || this.bad.has(k) || !this.heroes) return;
     this.asked.add(k);
-    const h = this.heroes;
-    (first ? h.extra : h.later).push({
-      mon,
-      done: (r) => {
-        if (!r) { this.asked.delete(k); this.bad.add(k); return; }
-        this.came.push(() => {
-          this.asked.delete(k);
-          const c = toCanvas(r);
-          c.mon = true;
-          lru.set(k, c);
-          done?.(c);
-        });
-        this.later();
-      },
+    const fight = lru === this.big;
+    if (fight) this.fights++;
+    this.push({ k, mon, pri }, first, (r) => {
+      if (fight) this.fights--;
+      if (!r) { this.asked.delete(k); this.bad.add(k); this.failed(k); return null; }
+      return () => {
+        this.asked.delete(k);
+        const c = toCanvas(r);
+        c.mon = true;
+        lru.set(k, c);
+        done?.(c);
+      };
     });
+  }
+  // 仕事の 列に 入れる。大事な 物（pri）ほど 前へ。got(絵 か null) → うけとる 時に する こと
+  push(j, first, got) {
+    const h = this.heroes, l = first ? h.extra : h.later;
+    j.done = (r) => {
+      const run = got(r);
+      if (!run) return;
+      const at = this.came.findIndex((q) => q.pri < j.pri);
+      this.came.splice(at < 0 ? this.came.length : at, 0, { pri: j.pri, run });
+      this.later();
+    };
+    this.lineUp(l, j);
     h.tick();
   }
+  // おなじ pri は たのんだ じゅん。ただし 大きい 絵（図鑑 など）は 今 えらんだ 物が 先。乗り物の「いま 乗って いる」（now）より 前には 入らない
+  lineUp(l, j) {
+    const at = l.findIndex((q) => !q.now && ((q.pri || 0) < j.pri || (j.pri === PRI.still && q.pri === j.pri)));
+    l.splice(at < 0 ? l.length : at, 0, j);
+  }
   // とどいた 絵を 1まい うけとる（1コマに 1回: 戦いの draw・フィールドは タイマー）
-  take() { this.came.shift()?.(); this.tookAt = performance.now(); this.feed(); }
+  take() { this.came.shift()?.run(); this.tookAt = performance.now(); this.feed(); }
   // のこりの コマ: 前の 1まいが おわって、しばらく あけてから つぎを たのむ
   feed() {
     const t = performance.now();
-    if (this.lite || !this.slowly?.length || this.asked.size || t < (this.feedAt || 0)) return;
+    if (this.lite || !this.slowly?.length || this.fights || t < (this.feedAt || 0)) return;
     this.feedAt = t + 48;
     const [o, f] = this.slowly.shift();
     this.ask0(o, f, false);
@@ -151,7 +232,7 @@ export class MonCache {
     const k = this.bk(o, f);
     if (this.big.m.has(k)) return;
     const B = monBox(o.art), W = this.wOf(o);
-    this.ask(k, { art: o.art, f, tint: o.tint, W, H: Math.round((W * B.h) / B.w), res: (W * B.res) / B.w / o.k, bmp: true }, this.big, first);
+    this.ask(k, { art: o.art, f, tint: o.tint, W, H: Math.round((W * B.h) / B.w), res: (W * B.res) / B.w / o.k, bmp: true }, this.big, first, null, PRI.battle);
   }
   // f … ほしい コマ。1まい目が まだなら null
   battle(sp, f) {
@@ -177,74 +258,137 @@ export class MonCache {
   // 立つ 絵が できたか（細かい 絵の ない 魔物・かけなかった 絵は まつ ひつようが ない）
   ready(sp) { const o = fineOf(sp); if (!o) return true; const k = this.bk(o, 0); return this.big.m.has(k) || this.bad.has(k); }
 
-  // ───── フィールド・ついてくる 仲間 ─────
+  // ───── ちいさい 絵 ─────
   // lim … いちばん 長い 辺（ドット）。monsterCanvas の small と おなじ 大きさに。scale … ボスの すがた（そのままの 大きさの ばい）
-  small(sp, i, lim, { flip = false, scale = 0, first = true, done } = {}) {
-    const o = fineOf(sp);
-    if (!o) return null;
-    const A = MON_FINE[o.art], B = monBox(o.art), [px, pt] = A.pad || [0, 0], [w, h] = A.size;
+  dims(o, lim, scale) {
+    const A = MON_FINE[o.art], B = monBox(o.art), [px] = A.pad || [0, 0], [w, h] = A.size;
     const k = scale || Math.min(1, lim / Math.max(w, h) / o.k) * o.k;
     const W = Math.min(B.w, Math.round((w + 2 + px * 2) * k * 8)), H = Math.round(W * B.h / B.w);
-    const key = `${o.key}|${i}|${W}`, c = this.mini.get(key);
-    if (!c) { this.ask(key, { art: o.art, f: i, tint: o.tint, W, H, res: W / ((w + 2 + px * 2) * k) }, this.mini, first, done); return null; }
-    void pt;
-    c.sw = (w + 2) * k; // かげの はば
-    if (!flip) return c;
-    if (!c.flipped) {
-      const q = flipCanvas(c); q.res = c.res; q.sw = c.sw; c.flipped = q;
-      const drop = c.dropTex;
-      Object.defineProperty(c, 'dropTex', { configurable: true, writable: true, value: () => { drop?.(); q.dropTex?.(); } });
-    }
+    return { W, H, res: W / ((w + 2 + px * 2) * k), sw: (w + 2) * k }; // sw … かげの はば
+  }
+  // 1コマだけ（カジノ・すごろくの こま・技の 主役）
+  small(sp, i, lim, { scale = 0, first = true, done } = {}) {
+    const o = fineOf(sp);
+    if (!o) return null;
+    const d = this.dims(o, lim, scale), key = `${o.key}|${i}|${d.W}`, c = this.mini.get(key);
+    if (!c) { this.ask(key, { art: o.art, f: i, tint: o.tint, W: d.W, H: d.H, res: d.res }, this.mini, first, done); return null; }
+    c.sw = d.sw;
+    return c;
+  }
+
+  // ───── フィールド・ついてくる 仲間 ─────
+  // いまの コマ（ずらし seed）。mate … 仲間・ボス（場所を のこして ある）。only … この コマだけ（ねむって いる ボス など）
+  //   へんじ null … まだ・場所が ない（これまでの 絵で）。ぜんぶの コマが そろうまでは 1まい目で 止めて おく
+  field(sp, lim, time, { flip = false, seed = 0, scale = 0, mate = false, only = -1 } = {}) {
+    const o = fineOf(sp);
+    if (!o) return null;
+    this.fld.now(performance.now());
+    const kk = `${o.key}|${lim}|${scale}`;
+    const d = (this.dim ||= new Map()).get(kk) || this.dim.set(kk, this.dims(o, lim, scale)).get(kk);
+    const list = only < 0 ? IDLES : [only];
+    const s = this.fld.get(`${o.key}|${d.W}|${only}`, d.W * d.H * 4 * list.length, mate, () => ({ o, d, list, frames: [], left: list.length }));
+    if (!s) return null;
+    if (!s.sent && this.heroes) this.sendSet(s, mate);
+    const c = (s.left ? null : s.frames[Math.floor(time / 170 + seed) % list.length]) || s.frames[0];
+    if (!c || !flip) return c || null;
+    if (!c.flipped) { const q = flipCanvas(c); q.res = c.res; q.sw = c.sw; c.flipped = q; }
     return c.flipped;
   }
-  // いまの コマ（ずらし seed）。まだの コマは ある コマで
-  smallNow(sp, lim, time, o = {}) {
-    const f = Math.floor(time / 170 + (o.seed || 0)) % IDLE;
-    return this.small(sp, f, lim, { ...o, first: false }) || this.small(sp, 0, lim, o);
+  sendSet(s, mate) {
+    s.sent = true;
+    s.list.forEach((f, i) => this.push({ set: s, pri: mate ? PRI.mate : 0, mon: { art: s.o.art, f, tint: s.o.tint, W: s.d.W, H: s.d.H, res: s.d.res } }, !i, (r) => () => {
+      if (!r || !s.inn) return; // かけなかった・もう いらない
+      const c = toCanvas(r);
+      c.mon = true;
+      c.sw = s.d.sw;
+      s.frames[i] = c;
+      s.left--;
+    }));
+  }
+  dropSet(s) {
+    for (const c of s.frames) if (c) dropCv(c);
+    s.frames = [];
+    const h = this.heroes;
+    if (h && s.left) for (const l of [h.extra, h.later]) for (let i = l.length; i--;) if (l[i].set === s) l.splice(i, 1);
   }
 
   // ───── メニュー ─────
-  // 1まいの 絵が できたら fn(canvas)（もう あれば すぐ）
-  still(sp, fn) {
+  // できたら fn(canvas)（もう あれば すぐ）。alive() … まだ 画面に ある（図鑑を めくって もう ない 物は かかない）
+  want(k, mon, lru, pri, fn, alive) {
+    const c = lru.get(k);
+    if (c) { fn(c); return; }
+    if (this.bad.has(k)) return;
+    this.prune();
+    if (!this.wait.has(k)) this.wait.set(k, []);
+    this.wait.get(k).push({ fn, alive, seen: false });
+    if (this.asked.has(k)) { // まだ 列に いる: 今 ほしい 物なので 前へ
+      const l = this.heroes.extra, i = l.findIndex((j) => j.k === k);
+      if (i >= 0) this.lineUp(l, l.splice(i, 1)[0]);
+    } else this.ask(k, mon, lru, true, (cv) => this.give(k, cv), pri);
+    this.pump();
+  }
+  give(k, c) {
+    const l = this.wait.get(k);
+    this.wait.delete(k);
+    for (const w of l || []) try { w.fn(c); } catch { /* まどは もう とじた */ }
+  }
+  failed(k) { this.wait.delete(k); }
+  // もう 画面に ない 物の 仕事を やめる
+  prune() {
+    const h = this.heroes;
+    if (!h || !this.wait.size) return;
+    for (const [k, l] of this.wait) {
+      for (const w of l) if (w.alive && !w.seen) w.seen = w.alive();
+      if (!l.every((w) => w.alive && w.seen && !w.alive())) continue;
+      const i = h.extra.findIndex((j) => j.k === k);
+      if (i < 0) continue; // もう かいて いる
+      h.extra.splice(i, 1);
+      this.asked.delete(k);
+      this.wait.delete(k);
+    }
+  }
+  // フィールドが 止まって いる 画面でも うらを うごかす
+  pump() {
+    if (this.pumping) return;
+    const go = () => {
+      this.prune();
+      this.pumping = 0;
+      if (!this.wait.size || !this.heroes) return;
+      this.heroes.tick();
+      this.pumping = setTimeout(go, 30);
+      this.pumping.unref?.(); // テスト（Node）を 止めない
+    };
+    this.pumping = setTimeout(go, 16);
+  }
+  // 1まいの 大きい 絵
+  still(sp, fn, alive) {
     if (!this.uiOn()) return;
     const o = fineOf(sp);
-    if (!o) return;
-    const k = `${o.key}|0`, c = this.stills.get(k);
-    if (c) { fn(c); return; }
-    this.ask(k, { art: o.art, f: 0, tint: o.tint }, this.stills, true);
-    if (!this.wait.has(k)) this.wait.set(k, []);
-    this.wait.get(k).push(fn);
-    this.pump(k);
-  }
-  pump(k) {
-    const go = () => {
-      const c = this.stills.get(k), l = this.wait.get(k);
-      if (!l) return;
-      if (c) { this.wait.delete(k); for (const fn of l) try { fn(c); } catch { /* まどは もう とじた */ } } else if (this.bad.has(k)) this.wait.delete(k);
-      else { this.heroes.tick(); setTimeout(go, 40); }
-    };
-    if (this.wait.get(k).length === 1) setTimeout(go, 16);
+    if (o) this.want(`${o.key}|0`, { art: o.art, f: 0, tint: o.tint }, this.stills, PRI.still, fn, alive);
   }
   // かお（いちばん 長い 辺 lim）
   face(sp, lim, fn) {
     if (!this.uiOn()) return;
-    let n = 0;
-    const go = () => { const c = this.small(sp, 0, lim); if (c) fn(c); else if (fineOf(sp) && n++ < 400) { this.heroes.tick(); setTimeout(go, 50); } };
-    go();
+    const o = fineOf(sp);
+    if (!o) return;
+    const d = this.dims(o, lim, 0);
+    this.want(`${o.key}|0|${d.W}`, { art: o.art, f: 0, tint: o.tint, W: d.W, H: d.H, res: d.res }, this.faces, PRI.face, (c) => { c.sw = d.sw; fn(c); });
   }
 }
+const IDLES = [0, 1, 2, 3, 4, 5];
 export const MONS = new MonCache();
 export { FRAMES };
 
 // メニューの キャンバス: これまでの 絵を かいた あと、こまかい 絵が できたら かきなおす。draw(src) … 絵を かく
 // 第139回 M1: メニュー・台本の 大きい 絵を 先に かく。ms … できるまで 待つ 長さ（なければ 待たない）。へんじ: 待つ 時だけ Promise（できた か 時間切れで おわる）
+const READY_MAX = 9000;
 export function monReady(sp, ms = 0) {
   if (!ms) { MONS.still(sp, () => {}); return null; }
   return new Promise((ok) => {
     const o = fineOf(sp);
     if (!o || !MONS.uiOn() || MONS.bad.has(`${o.key}|0`)) { ok(); return; }
-    const t = setTimeout(ok, Math.min(1500, ms));
+    const t = setTimeout(ok, Math.min(READY_MAX, ms));
     MONS.still(sp, () => { clearTimeout(t); ok(); });
   });
 }
-export function monInto(sp, c, draw) { MONS.still(sp, (src) => { draw(src); c.style.imageRendering = 'auto'; }); return c; }
+export function monInto(sp, c, draw) { MONS.still(sp, (src) => { draw(src); c.style.imageRendering = 'auto'; }, () => c.isConnected !== false); return c; }
