@@ -1879,7 +1879,7 @@ export class BattleScene {
     if (ev.combo >= 2 && !ev.dual) this.banner(`れんけい ${ev.combo}！`, 'combo');
     if (anim === 'minadein') g.audio.sfx('bolt');
     // 大技（第48回）の 音は render/axfx.js が ためる とき・はなつ ときに ならす
-    const sfxId = axT ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
+    const sfxId = axT || ev.c14aSong ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
     // K1 の 絵に かわった 技: 当たる 時間が おくれた ぶんだけ 音も あとに
     const sfxLate = k1T && enemyPts.length && sfxId ? Math.max(0, k1T.hitAt - (r27Hit(anim, ev.ability) ?? HIT_DELAY[anim] ?? 0)) / tempo : 0;
     if (sfxLate > 30) setTimeout(() => { if (!this.destroyed) g.audio.sfx(sfxId); }, sfxLate);

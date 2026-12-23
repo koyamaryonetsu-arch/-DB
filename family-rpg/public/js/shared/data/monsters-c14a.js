@@ -48,8 +48,8 @@ export const C14A_MEDAL = { [C14A_RAT]: 'boss_c14a_rat', [C14A_PIPER]: 'boss_c14
 //   dmgK … ボスの ダメージの 倍率（battle.js の damage。人数の 表 few・bare・solo）・spdK … 人数で かわる 速さ
 const RAT = (o) => ({
   kind: 'rat', call: { first: 2, every: 3, wait: 300, n: 2, max: 4, hp: 0.07, cheer: 1.2 },
-  few: { hp: [0.8, 0.8, 0.9, 1, 1.2], atk: [1, 0.9, 0.95, 1, 1] },
-  bare: { hp: [0.5, 0.72], atk: [0.85, 1] },
+  few: { hp: [0.8, 0.8, 0.9, 1, 1.1], atk: [1, 0.9, 0.95, 1, 1] },
+  bare: { hp: [0.3, 0.64], atk: [0.8, 0.95] },
   solo: { hp: 0.48, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
@@ -62,14 +62,14 @@ const RAT_RES = { ...BOSS_STATUS, fire: 1.2, ice: 1.0, wind: 1.0, blast: 1.0, bo
 //   song … 曲を 吹く（first・every … 上と おなじ・wait … 吹いて いる 間 つぎの 番まで のびる ゲージ ＝ そなえる ための 間・
 //     march … 行進の 力〈物理。みんな〉・guardCut … 守った 人の わりあい・sleep … 子守歌で ねむる 番の 数・dance … 踊りで 仲間を なぐる 力〈物理。1人〉）
 const PIPER = (o) => ({
-  kind: 'piper', song: { first: 2, every: 3, wait: 420, march: 0.62, guardCut: 0.35, sleep: [2, 3], dance: 0.55 },
-  few: { hp: [0.9, 0.8, 0.9, 1, 1.25], atk: [1, 0.9, 0.95, 1, 1] },
-  bare: { hp: [0.6, 0.8], atk: [1, 1] },
-  solo: { hp: 0.5, atk: 1 },
+  kind: 'piper', song: { first: 2, every: 3, wait: 420, march: 0.62, guardCut: 0.35, sleep: [2, 3], dance: 0.44 },
+  few: { hp: [0.9, 0.8, 0.9, 1, 1.15], atk: [1, 0.9, 0.95, 1, 1] },
+  bare: { hp: [0.52, 0.76], atk: [1, 1] },
+  solo: { hp: 0.42, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
 });
-const PIPER_DMGK = { k: 1.1, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.85], solo: 0.8 };
+const PIPER_DMGK = { k: 1.1, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.85], solo: 0.7 };
 const PIPER_SPDK = { solo: 0.5 };
 const PIPER_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 0.8, blast: 1.0, bolt: 1.2, light: 1.0, dark: 1.0 };
 
@@ -135,7 +135,7 @@ export const MONSTERS_C14A = {
   // ── 幕の ボス: 笛吹きフエフキン（屋根うら。Lv149）──
   // 笛のひと突き（1人）・はね回る音ぷ（1人）・つむじ風の調べ（みんな）・調子っぱずれ（みんな）／ とくべつ … 曲を 吹き始める（前ぶれ）→ その 曲
   [C14A_PIPER]: {
-    name: PIPER_NAME, short: PIPER_SHORT, lv: 149, hp: 28000, mp: 9999, str: 2480, def: 470, agi: 310, mag: 1460, exp: 204000, gold: 60000,
+    name: PIPER_NAME, short: PIPER_SHORT, lv: 149, hp: 25000, mp: 9999, str: 2480, def: 470, agi: 310, mag: 1460, exp: 204000, gold: 60000,
     race: 'human', size: 'xl', boss: true, turns: 1, speed: 6.8, hit: 'magic', art: 'c13a_grincho', box: [84, 108], tint: { hueTo: 300, sat: 0.6, light: 1.0 },
     dmgK: PIPER_DMGK, spdK: PIPER_SPDK,
     drops: { bonus: ['c14a_flute_shard', 'star_iron'], medal: C14A_MEDAL[C14A_PIPER] }, resist: PIPER_RES,

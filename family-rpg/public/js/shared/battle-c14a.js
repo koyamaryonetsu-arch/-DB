@@ -261,7 +261,9 @@ function callPups(b, c, ev) {
   st.warn = false;
   st.calls++;
   const up = pupsUp(b);
-  const n = Math.min(cf.call.n, cf.call.max - up.length);
+  // 2人（いか）の パーティーは 1ぴきずつ
+  const few = peopleOf10(b) <= 2 && b.allies.length <= 3;
+  const n = Math.min(few ? 1 : cf.call.n, (few ? 2 : cf.call.max) - up.length);
   if (n <= 0) {
     st.cheers++;
     for (const e of up) e.buffs.atk = { mult: cf.call.cheer, left: 4 };
