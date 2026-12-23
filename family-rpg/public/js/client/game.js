@@ -30,6 +30,7 @@ import { C10bHud } from './c10b-view.js';
 import { C10cHud } from './c10c-view.js';
 import { HuntButton } from './ui/sources.js';
 import { reportError } from './errlog.js';
+import { frameSeen } from './frame-meter.js';
 // 第51回 B: 家族のけいじ板（ui/family-board.js）
 import { onBoardMsg, boardOnEnter } from './ui/family-board.js';
 // 第67回 C班: モンスター闘技場の その場の 対戦（申しこみの まど・受付の 選びしにも 足す）
@@ -143,6 +144,7 @@ export class Game {
     let last = performance.now();
     const loop = (t) => {
       const dt = Math.min(50, t - last);
+      frameSeen(t - last);
       last = t;
       try {
         this.frame(dt);

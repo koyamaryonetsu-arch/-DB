@@ -204,7 +204,7 @@ test('第44回 ポケモンの 技: battle.js・battlefx.js・audio.js に つ�
   const b = src('../public/js/client/battle.js');
   assert.match(b, /Object\.assign\(HIT_DELAY, PK_HIT\)/);
   assert.match(b, /\.\.\.PK_SFX/);
-  assert.match(b, /PK_ALLY_FX\[anim\]/);
+  assert.match(readFileSync(new URL('../public/js/client/battle-allyfx.js', import.meta.url), 'utf8'), /PK_ALLY_FX\[anim\]/);
   // 敵が みんなに つかう ときも、みんなの いちに ポケモンの 技を 出す
   assert.match(b, /PK_ANIMS\.has\(anim\)/);
   assert.match(src('../public/js/client/audio.js'), /SFX_PK\[id\]\(this, T\)/);
