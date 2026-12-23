@@ -14,6 +14,10 @@ export const AX_TIME_O12 = {
   ox_o12_triple: { tier: 'legend', charge: C('generic', 180), hit: 820, len: 1880 },
   ox_o12_souri: { tier: 'legend', charge: C('star', 200), hit: 1000, len: 1800 },
   ox_o12_game: { tier: 'legend', charge: C('tech', 160), hit: 700, len: 1980 },
+  ox_o12_hiryu: { tier: 'legend', charge: C('dragon', 200), hit: 940, len: 1800 },
+  ox_o12_poke: { tier: 'legend', charge: C('tech', 160), hit: 940, len: 1760 },
+  ox_o12_gekka: { tier: 'legend', charge: C('tech', 140), hit: 660, len: 2000 },
+  ox_o12_kaichou: { tier: 'legend', charge: C('generic', 180), hit: 980, len: 1820 },
 };
 
 export const AX_SKILLS_O12 = {
@@ -24,5 +28,9 @@ export const AX_SKILLS_O12 = {
   triple_face_sig: 'ox_o12_triple',
   souri_sig: 'ox_o12_souri',
   game_god_sig: 'ox_o12_game',
+  hiryu_master_sig: 'ox_o12_hiryu',
+  poke_master_sig: 'ox_o12_poke',
+  gekka_sig: 'ox_o12_gekka',
+  kaichou_sig: 'ox_o12_kaichou',
 };
 export const AX_FAMILIES_O12 = {};

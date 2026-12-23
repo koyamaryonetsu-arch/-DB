@@ -421,3 +421,19 @@ export function crawl(road, u0, u1, amp, waves, ph, n = 26) {
   }
   return out;
 }
+
+// うずの すじ（よこから 見た らせん）。cx … まん中、y0 → y1、半径は 下 r0・上 r1
+export function helix(x, cx, y0, y1, r0, r1, t, o = {}) {
+  const { n = 3, turns = 1.6, speed = 120, w = 6, cols = ['#1a5ae0', '#4ab8ff', '#e8faff'], a = 1, seed = 0, back: bk = 0 } = o;
+  for (let k = 0; k < n; k++) {
+    // 前（手前）と 後ろに 分けて かく
+    let run = [];
+    const flush = () => { if (run.length > 2) ribbon(x, run, w, cols, a * (bk ? 0.5 : 0.95), { over: true, prof: (u) => sin(clamp01(u) * PI) ** 0.6 }); run = []; };
+    for (let i = 0; i <= 42; i++) {
+      const u = i / 42, b = u * turns * TAU + k * TAU / n + t / speed + seed, r = lerp(r0, r1, u);
+      if ((sin(b) < 0) === !!bk) run.push([cx + cos(b) * r + sin(u * 5 + t / 200) * 2, lerp(y0, y1, u) + sin(b) * r * 0.24]);
+      else flush();
+    }
+    flush();
+  }
+}

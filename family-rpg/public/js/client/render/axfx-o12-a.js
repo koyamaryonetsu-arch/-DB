@@ -2,7 +2,7 @@
 import {
   W, H, TAU, PI, sin, cos, seg, env, back, clamp01, lerp, easeOut, easeIn, easeInOut, hash, rgba,
   spr, put, shape, fill, line, starD, glow, rays, flare, ring, smoke, ribbon, along, curve,
-  backdrop, skyFill, stars, ground, scene, hits, bless, scatter, dragon, crawl,
+  backdrop, skyFill, stars, ground, scene, hits, bless, scatter, dragon, crawl, helix,
 } from './axfx-o12-kit.js';
 
 // ═════════════ ひみつ道具大行進 ═════════════
@@ -284,21 +284,6 @@ const stormSky = (g) => {
   ground(g, 92, '#2a5a5a', '#0a1a2a');
   for (let i = 0; i < 90; i++) { const px = hash(i * 3) * W, py = 96 + hash(i * 9) * 46; g.strokeStyle = i % 2 ? '#4a8a7a' : '#1a3a4a'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 5, py - 3); g.stroke(); }
 };
-// うずの すじ（よこから 見た らせん）。cx … まん中、y0 → y1、半径は 下 r0・上 r1
-function helix(x, cx, y0, y1, r0, r1, t, o = {}) {
-  const { n = 3, turns = 1.6, speed = 120, w = 6, cols = ['#1a5ae0', '#4ab8ff', '#e8faff'], a = 1, seed = 0, back: bk = 0 } = o;
-  for (let k = 0; k < n; k++) {
-    // 前（手前）と 後ろに 分けて かく
-    let run = [];
-    const flush = () => { if (run.length > 2) ribbon(x, run, w, cols, a * (bk ? 0.5 : 0.95), { over: true, prof: (u) => sin(clamp01(u) * PI) ** 0.6 }); run = []; };
-    for (let i = 0; i <= 42; i++) {
-      const u = i / 42, b = u * turns * TAU + k * TAU / n + t / speed + seed, r = lerp(r0, r1, u);
-      if ((sin(b) < 0) === !!bk) run.push([cx + cos(b) * r + sin(u * 5 + t / 200) * 2, lerp(y0, y1, u) + sin(b) * r * 0.24]);
-      else flush();
-    }
-    flush();
-  }
-}
 
 const bakuryu = {
   calm: true,
