@@ -114,7 +114,7 @@ const CSS = `
 }
 @media (min-width: 900px) and (min-height: 600px) {
   .gs .menu.gp-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .gs .menu.gp-grid .item { height: 136px; } .gt-nm { font-size: 0.72em; } .gt-nm.long { font-size: 0.64em; }
-  .gs-pick { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.92fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 0.7fr) minmax(0, 1fr) auto auto; } .gp-info, .gs.look .gp-info { font-size: 0.92em; }
+  .gs-pick { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.92fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 0.7fr) minmax(0, 1fr) auto auto; } .gp-info, .gs.look .gp-info { font-size: 0.8em; }
   .gs-face img { width: 46px; height: 46px; } .gs .menu .item.gs-face .l { width: 60px; } .gs-face .fn { width: 60px; }
 }
 `;
