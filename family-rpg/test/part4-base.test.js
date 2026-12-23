@@ -2,6 +2,7 @@
 // 名前の 約束・幕が 開くまで（PART4_C12A_OPEN が false）は 何も かわらない・開いた 時の 目標の 文・しおりの「第4部 第1章」・
 // 店の ランク 17・ゲストの 上限 129・第4部の 曲の わく・地方 7 の 魔物の わく・tools/sim-ch12.mjs
 // 第4部 第1章 第1幕 B班: 戦いと 魔物の データ（下の 2つの テストで 見る）
+import { C14A_SHOP_ADD, C14A_SHOP_TOOLS } from '../public/js/shared/data/items-c14a.js';
 import { MONSTERS_C12A, C12A_MINIONS } from '../public/js/shared/data/monsters-c12a.js';
 // 第4部 第1章 第2幕 B班（ふつうの 魔物 6・ヌルリと ニュルリ・ウズーラと 首飾り）
 import { MONSTERS_C12B, C12B_MINIONS } from '../public/js/shared/data/monsters-c12b.js';
@@ -17,6 +18,7 @@ import { MONSTERS_C13B, C13B_MINIONS } from '../public/js/shared/data/monsters-c
 import { MONSTERS_C13C, C13C_MINIONS } from '../public/js/shared/data/monsters-c13c.js';
 // 第4部 第2章 第4幕 B班（ふつうの 魔物 6・ポケット団 さいごの 挑戦・ほしがりの影）
 import { MONSTERS_C13D, C13D_MINIONS } from '../public/js/shared/data/monsters-c13d.js';
+import { MONSTERS_C14A, C14A_MINIONS } from '../public/js/shared/data/monsters-c14a.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -130,7 +132,9 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第126回 A班: 第2章 第3幕の マップ
     'c13c_field', 'c13c_peak', 'c13c_tower_1', 'c13c_tower_2', 'c13c_tower_3', 'c13c_tower_4', 'c13c_tower_top', 'c13c_town', 'c13c_village',
     // 第127回 A班: 第2章 第4幕の マップ
-    'c13d_lake', 'c13d_tower_1', 'c13d_tower_2', 'c13d_tower_3', 'c13d_tower_top'].sort());
+    'c13d_lake', 'c13d_tower_1', 'c13d_tower_2', 'c13d_tower_3', 'c13d_tower_top',
+    // 第140回 A班: 第3章 第1幕の マップ
+    'c14a_road', 'c14a_store_1', 'c14a_store_2', 'c14a_store_3', 'c14a_town'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
     // 第4部 第2章 第1幕 B班
     'c13a_snack', 'c13a_grincho',
@@ -139,8 +143,12 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第4部 第2章 第3幕 B班
     'c13c_monkeys', 'c13c_witch',
     // 第4部 第2章 第4幕 B班
-    'c13d_pocket', 'c13d_shadow']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D)]);
+    'c13d_pocket', 'c13d_shadow',
+    // 第4部 第3章 第1幕 B班
+    'c14a_bigrat', 'c14a_piper',
+    // 第4部 第3章 第1幕 A班: おみやげ集めの 風の国
+    'c14a_gift_wind']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D), ...Object.keys(MONSTERS_C14A)]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -211,9 +219,11 @@ test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）�
 // ───────────── 店の ランク 17 ─────────────
 test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10 に まるめる（ガチャの 写し・鍛冶屋・物語の 店）', () => {
   assert.equal(C12A_SHOP_RANK, 17);
-  assert.equal(SHOP_RANK_TOP, 17);
+  assert.equal(SHOP_RANK_TOP, 18, '第4部 第3章で もう 1段');
   assert.equal(C12A_SHOP_OPEN, C12A.start);
   assert.equal(STORY_SHOP_RANK_OPEN[17], 'c12a_start');
+  assert.equal(STORY_SHOP_RANK_OPEN[18], 'c14a_start');
+  assert.ok(SHOP_RANK_K[18].lo > SHOP_RANK_K[17].hi && SHOP_RANK_K[18].hi < 2.6);
   assert.deepEqual([1, 9, 10, 11, 16, 17, 99, 0].map(equipRankOfShop), [1, 9, 10, 10, 10, 10, 10, 1]);
   assert.ok(SHOP_RANK_K[17].lo > SHOP_RANK_K[16].hi && SHOP_RANK_K[17].lo <= SHOP_RANK_K[17].mid && SHOP_RANK_K[17].mid <= SHOP_RANK_K[17].hi);
   assert.ok(SHOP_RANK_K[17].lo > 2.46, '第3部 クリアの 店（2.44〜2.46）より 上');
@@ -224,6 +234,7 @@ test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10
   assert.equal(storyShopRank({ flags: flagsOf(...UPTO('c10_start')) }), 15);
   assert.equal(storyShopRank({ flags: flagsOf(...UPTO(C11D.act4)) }), 16, '第3部 クリア');
   assert.equal(storyShopRank({ flags: flagsOf(...UPTO('c12a_start')) }), 17, '第4部 第1章');
+  assert.equal(storyShopRank({ flags: { ...flagsOf(...UPTO('c12a_start')), c14a_start: true } }), 18, '第4部 第3章');
   // ガチャの 写し: 店の ランク 17 でも 写しの ランクは 10 まで（今の 写しの 品が ある）
   const c = { flags: flagsOf(...UPTO('c12a_start')) };
   assert.equal(shopRankNow(c), 17);
@@ -251,8 +262,15 @@ test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10
   const shop = { items: ['herb'], more: [{ show: { all: [C12A_SHOP_OPEN] }, items: [anyRank10] }] };
   assert.deepEqual(shopItems(shop, (f) => !!flagsOf(...UPTO(C11D.act4))[f]), ['herb']);
   assert.deepEqual(shopItems(shop, (f) => !!flagsOf(...UPTO('c12a_start'))[f]), ['herb', anyRank10]);
+  // 第140回 A班: 四つの 国の 武具屋に、第3章が 始まったら（c14a_start）ランク 18 の 品
+  const KINGDOM_ARMS = ['c12c_city_arms', 'c13a_town_arms', 'c13b_town_arms', 'c13c_town_arms'];
+  for (const id of KINGDOM_ARMS) {
+    assert.ok(!shopItems(SHOPS[id], (f) => /^c1[0-3]/.test(f)).includes(C14A_SHOP_ADD[0]), `${id}: 第3章の 前は まだ`);
+    assert.ok(C14A_SHOP_ADD.every((x) => shopItems(SHOPS[id], (f) => f === 'c14a_start').includes(x)), `${id}: c14a_start から`);
+  }
+  assert.ok([...C14A_SHOP_ADD, ...C14A_SHOP_TOOLS].every((x) => SHOPS.c14a_stall.items.includes(x)), 'ポケット屋');
   // 第120回 A班: 第4部の 品が ならぶ 店は カモメ港と くぼ地の 武具屋 だけ（c12a_start から）
-  for (const [id, s] of Object.entries(SHOPS)) if ((s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f)))) assert.ok(['port_arms', 'c10d_crater'].includes(id), `${id}: 第4部の 品`);
+  for (const [id, s] of Object.entries(SHOPS)) if ((s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f)))) assert.ok(['port_arms', 'c10d_crater', ...KINGDOM_ARMS].includes(id), `${id}: 第4部の 品`);
   for (const id of ['port_arms', 'c10d_crater']) {
     assert.ok(!shopItems(SHOPS[id], (f) => !!flagsOf(...UPTO(C11D.act4))[f]).some((x) => x.startsWith('c12as_')), `${id}: 第3部 クリアでは まだ`);
     assert.ok(shopItems(SHOPS[id], (f) => !!flagsOf(...UPTO('c12a_start'))[f]).some((x) => x.startsWith('c12as_')), `${id}: c12a_start から`);
@@ -303,12 +321,13 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
     delete MONSTERS[sp];
   }
   // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS, ...C14A_MINIONS]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
-  // 第4部 第2章 第1幕 B班: 第2章の 出現表（PART4_C2_TABLES）が できたので、さいごの 章わけは 第2章
-  assert.equal(BANDS.at(-1), PART4_C2_TABLES.length ? '第4部 第2章' : PART4_C1_TABLES.length ? '第4部 第1章' : '第3部 第3章');
+  // 第4部 第2章 第1幕 B班: 第2章の 出現表（PART4_C2_TABLES）が できたので、さいごの 章わけは 第2章（第140回: 第3章が できたので 第3章）
+  assert.equal(BANDS.at(-1), '第4部 第3章');
+  assert.ok(BANDS.includes('第4部 第2章') && PART4_C2_TABLES.length);
   assert.ok(ALL_BANDS.includes('第4部 第2章'));
 });
 

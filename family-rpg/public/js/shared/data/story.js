@@ -38,6 +38,8 @@ import { CH11_STEPS, applyCh11 } from './story-c11.js';
 import { CH12_STEPS, applyCh12 } from './story-c12.js';
 // 第124回 A班: 第4部 第2章「四つの王国」（story-c13.js。maps/c13a-flags.js の PART4_C13A_OPEN が false の 間は 何も かわらない）
 import { CH13_STEPS, applyCh13 } from './story-c13.js';
+// 第140回 A班: 第4部 第3章「わけあう日」（story-c14.js。maps/c14a-flags.js の PART4_C14A_OPEN が false の 間は 何も かわらない）
+import { CH14_STEPS, applyCh14 } from './story-c14.js';
 import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js';
 import { SD_SCRIPTS } from './story-secret.js';
 import { CASINO_SCRIPTS } from './story-casino.js';
@@ -80,6 +82,7 @@ export const STORY_STEPS = [
   ...CH11_STEPS,
   ...CH12_STEPS,
   ...CH13_STEPS,
+  ...CH14_STEPS,
 ];
 
 // パーティー全員で みる ストーリーイベント
@@ -687,6 +690,8 @@ applyCh11(SCRIPTS, STORY_SCRIPTS);
 applyCh12(SCRIPTS, STORY_SCRIPTS);
 // 第4部 第2章（story-c13.js）: 第1幕「食べ物の国」（PART4_C13A_OPEN が false の 間は 始まらない）
 applyCh13(SCRIPTS, STORY_SCRIPTS);
+// 第4部 第3章（story-c14.js）: 第1幕「霧の向こう」（PART4_C14A_OPEN が false の 間は 始まらない）
+applyCh14(SCRIPTS, STORY_SCRIPTS);
 
 // 第35回: かくし要素の ヒント（町の 人の さいごに 1行。secret-hints.js）
 applyTownHints(SCRIPTS);

@@ -1117,6 +1117,12 @@ export class Field {
     return (this.game.sky?.darkness() || 0) * 0.5;
   }
 
+  // 夜に 光る 場所（map.nightGlow = [{ x, y, r, flag }]。flag … たってから。第140回 A班: 谷の村の 食卓の ランプ）
+  glowAt(x, y) {
+    const g = this.map.nightGlow?.find((q) => q.x === x && q.y === y);
+    return g && (!g.flag || this.hasFlag(g.flag)) ? g.r || 1 : 0;
+  }
+
   // ───────────── かく ─────────────
   // 2D が おそい きかいでは がめんの こまかさを 2 に もどす（150コマの うち 3/4 が 28ms より おそい とき）
   watchSpeed() {
@@ -1287,7 +1293,7 @@ export class Field {
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const id = m.tiles[y * m.w + x];
         // 町の あかり・家の 入り口から もれる 光
-        const rr = NIGHT_GLOW[id];
+        const rr = NIGHT_GLOW[id] || this.glowAt(x, y);
         if (rr) {
           const R = rr * 40;
           const g = ctx.createRadialGradient(x * TS + 8 - camX, y * TS + 6 - camY, 1, x * TS + 8 - camX, y * TS + 6 - camY, R);
@@ -1458,9 +1464,9 @@ export class Field {
       const y0 = Math.max(0, Math.floor(this.me.y - 14)), y1 = Math.min(m.h - 1, Math.floor(this.me.y + 20));
       for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
         const id = m.tiles[yy * m.w + xx];
-        const rr = NIGHT_GLOW[id];
+        const rr = NIGHT_GLOW[id] || this.glowAt(xx, yy);
         if (rr) {
-          const p = P(xx + 0.5, yy + 0.7, id === T.DOOR ? 0.6 : 1);
+          const p = P(xx + 0.5, yy + 0.7, id === T.DOOR ? 0.6 : NIGHT_GLOW[id] ? 1 : 0.45);
           const r = 2.6 * rr * p.k;
           const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
           g.addColorStop(0, `rgba(255, 214, 130, ${na * (rr < 1 ? 0.7 : 1.4)})`);

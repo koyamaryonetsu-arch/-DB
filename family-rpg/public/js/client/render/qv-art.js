@@ -67,6 +67,36 @@ export function addQvVehicleArt(ART, kit) {
   });
   // 家族の 三人乗り自転車（みどりの 大きな 自転車）
   ART.qv_family_bike = bikeArt({ kind: 'mamachari', color: '#3ab86a' });
+  // 大なべの ふたの そり（第140回 A班）: まるい 銀の ふた・まるまった 木の そり足・うしろに おたまの さお と ランプ
+  const S1 = '#c8d4e4', S2 = '#8a98b4', S3 = '#f4f8ff', W1 = '#a8683a', W2 = '#6e4022', CU = '#d8884a', LT = '#ffd86a';
+  const BOB = [0, -1, 0], H = 58, SW = 58, FW = 46;
+  const lid = (p, cx, g, rx) => {
+    p.ellipse(cx, g + 3, rx - 3, 5, S2); p.ellipse(cx, g + 1, rx, 5, CU); p.ellipse(cx, g, rx, 5, S1); p.ellipse(cx, g - 0.4, rx - 3, 3.6, S3); p.ellipse(cx + 1, g + 0.4, rx - 4, 3.2, S1);
+  };
+  const ladle = (p, x, y0, g) => { p.vline(x, y0 + 5, g, W1); p.vline(x + 1, y0 + 5, g, W2); p.ellipse(x + 0.5, y0 + 2, 5, 4, S2); p.ellipse(x, y0 + 1, 4, 3, S1); p.set(x - 2, y0, S3); };
+  ART.qv_dish_sled = {
+    frames: 3,
+    size: (view) => (view === 'side' ? [SW, H] : [FW, H]),
+    rider: (view, f) => ({ x: (view === 'side' ? 26 : FW / 2) - 16, y: H - 12 + BOB[f] - 31, crop: 33, frame: 0 }),
+    paint(p, view, f, layer) {
+      const g = H - 11 + BOB[f];
+      if (view === 'side') {
+        if (layer === 'back') { ladle(p, 50, 14 + BOB[f], g); p.rect(44, 21 + BOB[f], 5, 6, '#4a3a2a'); p.rect(45, 22 + BOB[f], 3, 4, LT); return lid(p, 28, g, 24); }
+        for (const x of [14, 40]) { p.vline(x, g + 4, H - 3, W1); p.vline(x + 1, g + 4, H - 3, W2); }
+        p.hline(6, 50, H - 2, W1); p.hline(6, 50, H - 1, W2); // そり足（前が くるり）
+        p.ellipse(5, H - 6, 4, 4, W1); p.ellipse(5.4, H - 6, 2.2, 2.2, W2); p.set(5, H - 6, LT);
+        for (let x = 6; x < 50; x += 5) p.set(x, g + 2, '#4a8ac8'); // ふちの 青い もよう
+        return undefined;
+      }
+      if (layer === 'back') { if (view === 'front') ladle(p, 33, 12 + BOB[f], g); return lid(p, FW / 2, g, 20); }
+      for (const x of [9, FW - 11]) { p.rect(x, g + 4, 3, H - g - 4, W1); p.vline(x + 2, g + 4, H - 1, W2); if (view === 'front') p.ellipse(x + 1, H - 6, 3, 4, W1); }
+      if (view === 'back') { ladle(p, 33, 12 + BOB[f], g); p.rect(37, 20 + BOB[f], 5, 6, '#4a3a2a'); p.rect(38, 21 + BOB[f], 3, 4, LT); }
+      return undefined;
+    },
+    fx(p, view, f) { const x = view === 'side' ? 46 : view === 'back' ? 39 : 0; if (x) for (const [dx, dy] of [[-4, 0], [4, 0], [0, -5], [0, 5]]) p.set(x + dx, 24 + dy + BOB[f], rgba(LT, f ? 0.7 : 0.4)); },
+    fxUnder: false,
+    shadowScale: 1.5,
+  };
 }
 
 // ───────────── 手配の 魔物（光る・少し 大きい）─────────────

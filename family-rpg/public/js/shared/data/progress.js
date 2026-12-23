@@ -16,6 +16,7 @@ import { CH10_PROGRESS } from './story-c10.js';
 import { CH11_PROGRESS } from './story-c11.js';
 import { CH12_PROGRESS } from './story-c12.js';
 import { CH13_PROGRESS } from './story-c13.js';
+import { CH14_PROGRESS } from './story-c14.js';
 // 第125回 A班: 国が ふえた 時の 前の 国の 目標の 文（data/c13-kingdoms.js）
 import { kingdomsStaleObjective } from './c13-kingdoms.js';
 
@@ -62,6 +63,8 @@ const PROGRESS = [
   ...CH12_PROGRESS,
   // 第4部 第2章（story-c13.js。国の 幕が 開いて いる 時だけ。第124回 A班）
   ...CH13_PROGRESS,
+  // 第4部 第3章（story-c14.js。幕が 開いて いる 時だけ。第140回 A班）
+  ...CH14_PROGRESS,
 ];
 
 // 今の 版に ある 目標の 文

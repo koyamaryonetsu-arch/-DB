@@ -183,6 +183,18 @@ export const T = {
   C13D_PED_WATER: 959, C13D_PED_FOOD: 960, C13D_PED_LIGHT: 961, C13D_PED_WIND: 962, C13D_STAIR_SHUT: 963, C13D_DECO_WATER: 964, C13D_DECO_FOOD: 965,
   C13D_DECO_LIGHT: 966, C13D_DECO_WIND: 967, C13D_DOOR_SHUT: 968, C13D_ROUND_FLOOR: 969, C13D_ROUND_WALL: 970, C13D_TABLE: 971, C13D_WINDOW: 972, C13D_RUG: 973,
   C13D_TABLE_NE: 974, C13D_TABLE_SW: 975, C13D_TABLE_SE: 976,
+  // 第4部 第3章 第1幕「霧の向こう」（第140回 C。981〜1029。わくは 981〜1040。maps/c14a*.js・render/tiles-c14a.js）
+  C14A_MIST: 981, C14A_MIST_THIN: 982, C14A_GRASS: 983, C14A_TALLGRASS: 984, C14A_ROAD: 985, C14A_FLOWER: 986, C14A_CLIFF: 987,
+  C14A_MARKER: 988, C14A_PED: 989, C14A_PED_WATER: 990, C14A_PED_BREAD: 991, C14A_PED_LAMP: 992, C14A_PED_WIND: 993, C14A_PAVE: 994,
+  C14A_PAVE_MARK: 995, C14A_HOUSE: 996, C14A_HOUSE_WIN: 997, C14A_HOUSE_DOOR: 998, C14A_WOOD: 999, C14A_TABLE_L: 1000, C14A_TABLE: 1001,
+  C14A_TABLE_R: 1002, C14A_TABLE_WET: 1003, C14A_TABLE_SHARE: 1004, C14A_BENCH: 1005, C14A_PLATES: 1006, C14A_CUPBOARD: 1007, C14A_FLOWERBED: 1008,
+  C14A_WELL: 1009, C14A_LINE: 1010, C14A_BIG_NW: 1011, C14A_BIG_NE: 1012, C14A_BIG_SW: 1013, C14A_BIG_SE: 1014, C14A_STORE_FLOOR: 1015,
+  C14A_STORE_WALL: 1016, C14A_STORE_HOLE: 1017, C14A_CRATE: 1018, C14A_CRATES: 1019, C14A_SACK: 1020, C14A_BARREL: 1021, C14A_STRAW: 1022,
+  C14A_BEAM: 1023, C14A_ATTIC: 1024, C14A_MOON: 1025, C14A_MOONWIN: 1026, C14A_SCALE: 1027, C14A_SCALE_ON: 1028, C14A_GATE: 1029,
+  // 第4部 第3章 第1幕の A班の 物（第140回 A班。1041〜1060。C班の わく〈981〜1040〉に ない 物だけ。render/tiles-c14ax.js）
+  C14AX_TABLE_LAMP: 1041, C14AX_TABLE_USED: 1042, C14AX_TABLE_BOWL: 1043, C14AX_POST4: 1044, C14AX_SEAT: 1045, C14AX_WASH: 1046, C14AX_STOOL: 1047,
+  C14AX_APRON: 1048, C14AX_LOOM: 1049, C14AX_MIRROR: 1050, C14AX_HEIGHT: 1051, C14AX_TOYS: 1052, C14AX_UMBRELLA: 1053, C14AX_BELL: 1054,
+  C14AX_LETTERS: 1055, C14AX_STORE_OUT: 1056,
 };
 
 export const TILE_INFO = {};
@@ -1064,6 +1076,73 @@ def(T.C13D_TABLE_SW, 'c13d_table_sw', { solid: true, talkThrough: true, mapColor
 def(T.C13D_TABLE_SE, 'c13d_table_se', { solid: true, talkThrough: true, mapColor: '#8a5a3a' }); // 机の 右下
 def(T.C13D_WINDOW, 'c13d_window', { solid: true, talkThrough: true, mapColor: '#9ad0f0' }); // 円い 部屋の 窓（湖が 見える）
 def(T.C13D_RUG, 'c13d_rug', { mapColor: '#a85a8a' }); // 四つの 色の じゅうたん
+// 第4部 第3章 第1幕「霧の向こう」（第140回 C。981〜1040）
+def(T.C14A_MIST, 'c14a_mist', { solid: true, anim: true, mapColor: '#dfe4f0' }); // 谷の 白い 霧（通れない。2コマ）
+def(T.C14A_MIST_THIN, 'c14a_mist_thin', { anim: true, mapColor: '#cfd6e2' }); // うすい 霧の 地面（歩ける。2コマ）
+def(T.C14A_GRASS, 'c14a_grass', { mapColor: '#8fae7c' }); // 谷の 草（うすい みどり）
+def(T.C14A_TALLGRASS, 'c14a_tallgrass', { mapColor: '#a8a870' }); // のびた 草（まいて いない 麦。歩ける）
+def(T.C14A_ROAD, 'c14a_road', { mapColor: '#b8b0a0' }); // 古い 石の 道
+def(T.C14A_FLOWER, 'c14a_flower', { mapColor: '#9cb884' }); // 谷の 白い 花
+def(T.C14A_CLIFF, 'c14a_cliff', { solid: true, mapColor: '#7a7c84' }); // 谷の 岩の かべ
+def(T.C14A_MARKER, 'c14a_marker', { solid: true, talkThrough: true, mapColor: '#9a98a0' }); // 道しるべの 石（お皿の しるし）
+def(T.C14A_PED, 'c14a_ped', { solid: true, talkThrough: true, mapColor: '#a8a8b4' }); // 霧の 前の 石の 台（から）
+def(T.C14A_PED_WATER, 'c14a_ped_water', { solid: true, talkThrough: true, mapColor: '#6ab8f0' }); // みなもとの水を のせた 台
+def(T.C14A_PED_BREAD, 'c14a_ped_bread', { solid: true, talkThrough: true, mapColor: '#e0a85a' }); // 焼きたての 大きな パンを のせた 台
+def(T.C14A_PED_LAMP, 'c14a_ped_lamp', { solid: true, talkThrough: true, anim: true, mapColor: '#f8d870' }); // 消えないランプを のせた 台（2コマ）
+def(T.C14A_PED_WIND, 'c14a_ped_wind', { solid: true, talkThrough: true, anim: true, mapColor: '#8ae0c8' }); // よく回る 風車を のせた 台（2コマ）
+def(T.C14A_PAVE, 'c14a_pave', { mapColor: '#dcd2bc' }); // 村の 石だたみ（きれいに はいて ある）
+def(T.C14A_PAVE_MARK, 'c14a_pave_mark', { mapColor: '#dcc8a0' }); // 石だたみの もよう（四つの 国の 色）
+def(T.C14A_HOUSE, 'c14a_house', { solid: true, mapColor: '#f0e6d0' }); // 空き家の かべ（白い しっくいと 木）
+def(T.C14A_HOUSE_WIN, 'c14a_house_win', { solid: true, talkThrough: true, mapColor: '#c8dce8' }); // 空き家の まど（カーテン）
+def(T.C14A_HOUSE_DOOR, 'c14a_house_door', { solid: true, talkThrough: true, mapColor: '#9a6a40' }); // 空き家の とびら（閉まって いる）
+def(T.C14A_WOOD, 'c14a_wood', { mapColor: '#c09060' }); // 家の 中の 木の ゆか
+def(T.C14A_TABLE_L, 'c14a_table_l', { solid: true, talkThrough: true, mapColor: '#f4ecdc' }); // 長い 食卓の 左はし
+def(T.C14A_TABLE, 'c14a_table', { solid: true, talkThrough: true, mapColor: '#f4ecdc' }); // 長い 食卓（お皿が ならぶ。4しゅ）
+def(T.C14A_TABLE_R, 'c14a_table_r', { solid: true, talkThrough: true, mapColor: '#f4ecdc' }); // 長い 食卓の 右はし
+def(T.C14A_TABLE_WET, 'c14a_table_wet', { solid: true, talkThrough: true, anim: true, mapColor: '#cfe8f8' }); // 食卓の、1まいだけ ぬれた お皿（2コマ）
+def(T.C14A_TABLE_SHARE, 'c14a_table_share', { solid: true, talkThrough: true, anim: true, mapColor: '#f0c878' }); // 食卓に、半分この パンと あたたかい スープ（2コマ）
+def(T.C14A_BENCH, 'c14a_bench', { solid: true, mapColor: '#a87848' }); // 長い いす
+def(T.C14A_PLATES, 'c14a_plates', { solid: true, talkThrough: true, mapColor: '#eef2fa' }); // つんだ お皿の 山
+def(T.C14A_CUPBOARD, 'c14a_cupboard', { solid: true, talkThrough: true, mapColor: '#a87848' }); // お皿の たな
+def(T.C14A_FLOWERBED, 'c14a_flowerbed', { solid: true, talkThrough: true, mapColor: '#e88aa8' }); // 手入れの された 花だん
+def(T.C14A_WELL, 'c14a_well', { solid: true, talkThrough: true, mapColor: '#8a94a8' }); // 屋根の ある 井戸
+def(T.C14A_LINE, 'c14a_line', { solid: true, talkThrough: true, mapColor: '#ffffff' }); // ほして ある ふきん
+def(T.C14A_BIG_NW, 'c14a_big_nw', { solid: true, talkThrough: true, mapColor: '#c8c2b4' }); // 大皿の 空の 台（2×2 の 左上）
+def(T.C14A_BIG_NE, 'c14a_big_ne', { solid: true, talkThrough: true, mapColor: '#c8c2b4' }); // 大皿の 台の 右上
+def(T.C14A_BIG_SW, 'c14a_big_sw', { solid: true, talkThrough: true, mapColor: '#c8c2b4' }); // 大皿の 台の 左下（日付の 板）
+def(T.C14A_BIG_SE, 'c14a_big_se', { solid: true, talkThrough: true, mapColor: '#c8c2b4' }); // 大皿の 台の 右下
+def(T.C14A_STORE_FLOOR, 'c14a_store_floor', { mapColor: '#8a6a4a' }); // 大倉の 板の ゆか
+def(T.C14A_STORE_WALL, 'c14a_store_wall', { solid: true, mapColor: '#5a4434' }); // 大倉の かべ（はしらと 板）
+def(T.C14A_STORE_HOLE, 'c14a_store_hole', { solid: true, talkThrough: true, mapColor: '#3a2a20' }); // 大倉の かべの ネズミの あな
+def(T.C14A_CRATE, 'c14a_crate', { solid: true, talkThrough: true, mapColor: '#b08850' }); // ふたの 開いた 空の 木箱
+def(T.C14A_CRATES, 'c14a_crates', { solid: true, mapColor: '#a07840' }); // 高く つんだ 木箱
+def(T.C14A_SACK, 'c14a_sack', { solid: true, talkThrough: true, mapColor: '#c8a870' }); // つぶれた 麦ぶくろ
+def(T.C14A_BARREL, 'c14a_barrel', { solid: true, talkThrough: true, mapColor: '#9a6a3c' }); // 空の たる
+def(T.C14A_STRAW, 'c14a_straw', { mapColor: '#b09860' }); // ちらばった わら
+def(T.C14A_BEAM, 'c14a_beam', { solid: true, mapColor: '#4a3424' }); // 屋根うらの はり
+def(T.C14A_ATTIC, 'c14a_attic', { mapColor: '#6a5444' }); // 屋根うらの ゆか
+def(T.C14A_MOON, 'c14a_moon', { anim: true, mapColor: '#a8b4e0' }); // 屋根うらの 月明かりの ゆか（2コマ）
+def(T.C14A_MOONWIN, 'c14a_moonwin', { solid: true, talkThrough: true, mapColor: '#c8d8ff' }); // 屋根うらの 丸い まど（月が 見える）
+def(T.C14A_SCALE, 'c14a_scale', { solid: true, talkThrough: true, mapColor: '#9a8a6a' }); // 物を のせる 台（から）
+def(T.C14A_SCALE_ON, 'c14a_scale_on', { solid: true, talkThrough: true, mapColor: '#c8a860' }); // 物を のせた 台
+def(T.C14A_GATE, 'c14a_gate', { solid: true, mapColor: '#6a4a30' }); // 大倉の 閉じた とびら
+// 第4部 第3章 第1幕の A班の 物（第140回 A班。絵は render/tiles-c14ax.js）
+def(T.C14AX_TABLE_LAMP, 'c14ax_table_lamp', { solid: true, talkThrough: true, anim: true, mapColor: '#f8e0a0' }); // 食卓の ランプ（消えない。2コマ）
+def(T.C14AX_TABLE_USED, 'c14ax_table_used', { solid: true, talkThrough: true, mapColor: '#d8c090' }); // 食べた あとの 食卓（よごれた お皿）
+def(T.C14AX_TABLE_BOWL, 'c14ax_table_bowl', { solid: true, talkThrough: true, mapColor: '#d8c8a8' }); // ふた付きの おわんの 席
+def(T.C14AX_POST4, 'c14ax_post4', { solid: true, talkThrough: true, mapColor: '#8a6a42' }); // 四つの 腕の 道しるべ
+def(T.C14AX_SEAT, 'c14ax_seat', { solid: true, talkThrough: true, mapColor: '#b0aa9c' }); // 石の いす
+def(T.C14AX_WASH, 'c14ax_wash', { solid: true, talkThrough: true, mapColor: '#8ac0d8' }); // 洗い場
+def(T.C14AX_STOOL, 'c14ax_stool', { solid: true, talkThrough: true, mapColor: '#a87848' }); // 小さな ふみ台
+def(T.C14AX_APRON, 'c14ax_apron', { solid: true, talkThrough: true, mapColor: '#e0c8b0' }); // エプロンの かべ
+def(T.C14AX_LOOM, 'c14ax_loom', { solid: true, talkThrough: true, mapColor: '#a88860' }); // はた織り
+def(T.C14AX_MIRROR, 'c14ax_mirror', { solid: true, talkThrough: true, mapColor: '#b8d8e0' }); // かがみ
+def(T.C14AX_HEIGHT, 'c14ax_height', { solid: true, talkThrough: true, mapColor: '#a07848' }); // 背くらべの 柱
+def(T.C14AX_TOYS, 'c14ax_toys', { solid: true, talkThrough: true, mapColor: '#d89050' }); // おもちゃ箱
+def(T.C14AX_UMBRELLA, 'c14ax_umbrella', { solid: true, talkThrough: true, mapColor: '#6888b0' }); // かさ立て
+def(T.C14AX_BELL, 'c14ax_bell', { solid: true, talkThrough: true, mapColor: '#d8b040' }); // 小さな かね（ごはんだよ）
+def(T.C14AX_LETTERS, 'c14ax_letters', { solid: true, talkThrough: true, mapColor: '#c06048' }); // 手紙の 箱
+def(T.C14AX_STORE_OUT, 'c14ax_store_out', { solid: true, mapColor: '#8a7050' }); // 外から 見た 大倉
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

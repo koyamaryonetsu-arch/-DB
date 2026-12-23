@@ -554,7 +554,8 @@ const STORY_NEAR = 16;
 export function runScript(world, s, scriptId, opts = {}) {
   const fn = SCRIPTS[scriptId];
   if (!fn) return false;
-  const story = STORY_SCRIPTS.has(scriptId) || opts.story;
+  // 第140回 A班: fn.storyIf … その 時だけ みんなで 見る 場面（ふだんは ふつうの 町の 人。第4部 第3章 第1幕の おみやげの お願い）
+  const story = STORY_SCRIPTS.has(scriptId) || opts.story || !!fn.storyIf?.(scriptCtx(s, world.hostOf?.(s) || s, world));
   const p = story ? partyOf(world, s) : null;
   // パーティーでは、リーダー（さそった 人）の ストーリーを みんなで すすめる
   let init = s;

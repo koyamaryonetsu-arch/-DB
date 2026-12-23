@@ -345,5 +345,45 @@ const tiny_planet = {
   fx(g, v, S, l) { const cx = 30; if (l === 'under') { g.ell(cx, 69.6, 13, 1.4, '#1a1440', 0.24, true); g.ell(cx, 52, 24, 19.4, '#8ac8ff', 0.3, true); return; } for (let i = 0; i < 4; i++) { const p = (S.t + i / 4) % 1, a = i * 1.6 + 0.4; g.ell(cx + Math.cos(a) * (12 + p * 8), 66 + p * 5, 0.9 * (1 - p) + 0.3, 0.8 * (1 - p) + 0.3, '#8a7a9a', 0.9 * (1 - p)); } sparkles(g, S, [[4, 40, 2.2], [56, 44, 2, 0.35], [8, 64, 1.8, 0.65], [52, 62, 2, 0.85], [2, 14, 1.8, 0.2], [57, 18, 1.8, 0.5]], ['#ffffff', '#fff0a0', '#c0e4ff']); },
 };
 
-export const FLOATS = { carpet: carpetA, gold_carpet: goldCarpet, rainbow_carpet: rainbowCarpet, medal_carpet: medalCarpet, cloud, gold_cloud: goldCloud, comet_cloud: cometCloud, typhoon_eye: typhoon, book, flying_card, lotus, broom, shooting_star, crescent, silk_hat, magic_disc, tiny_planet };
+// ───────────── 大なべの ふたの そり（第140回 A班）: みがいた 銀の ふた・銅の ふち・まるまった 木の そり足・うしろに おたまの さお と ランプ ─────────────
+const lidM = fineMat({ r: ['#46526e', '#7484a2', '#aab8d0', '#d6e0f0', '#f6faff', '#ffffff'], th: [-0.3, 0.02, 0.36, 0.66, 0.88], ln: '#28304a' });
+const copM = fineMat({ r: ['#5a240c', '#94461c', '#cc7434', '#eca05c', '#ffd2a0', '#ffffff'], th: [-0.3, 0.02, 0.42, 0.76, 0.92], ln: '#3a180a' });
+const runM = wood, glassY = gem6('#ffcf5a'), enam = cloth6('#3a7ac0');
+const zY = (S) => -0.5 + wave(S.t, 0) * 0.45;
+// おたま（さおの 上に まるい さじ。x … さおの いち、y0 … さじの 上、y1 … 根もと）
+const ladleS = (cv, x, y0, y1) => { rod(cv, curve([[x, y1], [x + 0.6, (y0 + y1) / 2], [x, y0 + 7]], 6), 0.95, runM); rod(cv, [[x, y0 + 9.6], [x, y0 + 6]], 1.3, copM); cv.part({ ol: 'line' }); cv.poly(shape([[x - 5.4, y0 + 1.6], [x - 4.6, y0 + 5], [x - 2, y0 + 7.4], [x + 2, y0 + 7.4], [x + 4.6, y0 + 5], [x + 5.4, y0 + 1.6]], 4), lidM, { n: 'sphere' }); ball(cv, x, y0 + 1.6, 5.4, 2, lidM, { bulge: 0.4 }); ball(cv, x, y0 + 1.8, 4.2, 1.3, black, { ol: 'none' }); };
+const lampS = (cv, x, y, sw) => { rod(cv, [[x - sw * 0.5, y - 3.6], [x, y - 1.4]], 0.3, black); plate(cv, rr(x - 2.3, y - 1.4, 4.6, 1.2, 0.5), copM, { bw: 0.4 }); plate(cv, rr(x - 1.9, y - 0.2, 3.8, 4.2, 0.7), glassY, { bw: 0.6 }); for (const d of [-1.9, 0, 1.9]) rod(cv, [[x + d, y - 0.2], [x + d, y + 4]], 0.22, black, { ol: 'none' }); plate(cv, rr(x - 2.4, y + 3.9, 4.8, 1.2, 0.5), copM, { bw: 0.4 }); };
+const lidS = (cv, cx, cy, rx) => {
+  cv.part({ ol: 'line' }); cv.poly(shape([[cx - rx * 0.86, cy + 1.6], [cx - rx * 0.5, cy + 4.6], [cx, cy + 5.6], [cx + rx * 0.5, cy + 4.6], [cx + rx * 0.86, cy + 1.6]], 4), lidM, { n: 'sphere', bias: -0.16 });
+  ball(cv, cx, cy + 1, rx, 5.4, copM, { bias: -0.1 }); const id = ball(cv, cx, cy, rx - 0.6, 5, lidM, { bulge: 0.5 });
+  const E = (k, a) => [cx + Math.cos(a) * (rx - 0.6) * k, cy + Math.sin(a) * 5 * k], ring = (k, w, m) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(Array.from({ length: 41 }, (_, i) => E(k, (i / 40) * TAU)), w, m, { n: [-0.1, -0.2] }); };
+  ring(0.9, 0.34, enam); ring(0.62, 0.18, chrome);
+  for (let i = 0; i < 18; i++) { const p = E(0.78, (i / 18) * TAU + 0.1); cv.part({ ol: 'none', clip: id, cast: false }); cv.poly([[p[0] - 1, p[1]], [p[0], p[1] - 0.5], [p[0] + 1, p[1]], [p[0], p[1] + 0.5]], i % 3 ? enam : copM, { n: [-0.1, -0.2] }); }
+};
+const runner = (cv, x0, x1, y, r = 1) => rod(cv, curve([[x1 + 2, y - 0.6], [x1, y], [(x0 + x1) / 2, y], [x0 + 5, y], [x0 + 0.6, y - 2.2], [x0 - 0.6, y - 6], [x0 + 2.4, y - 8.6], [x0 + 5, y - 6.6], [x0 + 3.6, y - 4.6]], 5), r, runM);
+const qv_dish_sled = {
+  dim: [96, 96], hopY: (S) => zY(S) + 0.4, crop: () => 33,
+  paint(cv, v, l, S) {
+    const sw = wave(S.t, 0.2) * 1.1, y = 46.6;
+    if (v === 'side') {
+      const cx = 28;
+      if (l === 'back') { runner(cv, 6, 50, 55.4, 0.8); cv.home(0, zY(S)); ladleS(cv, 50.6, 12, y + 1); lampS(cv, 45.2 + sw * 0.4, 23, sw); rod(cv, curve([[50.4, 18.4], [47.6, 18.2], [45.2 + sw * 0.1, 20]], 4), 0.4, copM); lidS(cv, cx, y, 25); return; }
+      for (const x of [15, 40]) { rod(cv, [[x, y + 5.2], [x - 0.6, 56]], 1, runM); ball(cv, x, y + 5.4, 1.4, 1.1, copM, { ol: 'soft' }); }
+      runner(cv, 3, 52, 56.8); ball(cv, 7.2, 51, 0.8, 0.8, copM, { ol: 'soft' });
+      cv.home(0, zY(S)); rod(cv, curve([[4.6, 49.4], [7, 44.6], [13, 41.4], [18.6, 39]], 5), 0.42, cloth6('#c03a48')); // 前の たづな
+      return;
+    }
+    const cx = 23, fr = v === 'front';
+    if (l === 'back') { cv.home(0, zY(S)); if (fr) { ladleS(cv, cx + 11, 10, y); rod(cv, curve([[cx + 11.4, 17], [cx + 14.4, 16.8], [cx + 16.4 + sw * 0.1, 19]], 4), 0.4, copM); lampS(cv, cx + 16.4 + sw * 0.4, 22, sw); } lidS(cv, cx, y, 20.4); return; }
+    for (const d of [-1, 1]) { const x = cx + d * 12.4; if (fr) { rod(cv, [[x, y + 5], [x, 56.6]], 1.1, runM); rod(cv, curve([[x, 56.8], [x + d * 0.4, 52.6], [x, 49.4]], 4), 1.7, runM); ball(cv, x, 49.4, 2, 1.8, runM); ball(cv, x, 49.4, 0.8, 0.7, copM, { ol: 'soft' }); } else { rod(cv, [[x, y + 5], [x, 56.6]], 1.2, runM); plate(cv, rr(x - 1.5, 54.8, 3, 2.6, 0.6), copM, { bw: 0.5 }); } }
+    cv.home(0, zY(S)); if (fr) rod(cv, curve([[cx - 12, 47.6], [cx - 6, 44.4], [cx, 43.4], [cx + 6, 44.4], [cx + 12, 47.6]], 5), 0.42, cloth6('#c03a48')); else { ladleS(cv, cx + 11, 10, y + 2); rod(cv, curve([[cx + 11.4, 17], [cx + 14.4, 16.8], [cx + 16.4 + sw * 0.1, 19]], 4), 0.4, copM); lampS(cv, cx + 16.4 + sw * 0.4, 22, sw); }
+  },
+  fx(g, v, S, l) {
+    const cx = v === 'side' ? 28 : 23; if (l === 'under') { g.ell(cx, 57, v === 'side' ? 26 : 17, 1.4, '#1a1440', 0.22, true); return; }
+    const w = 0.55 + wave(S.t, 0.3) * 0.12; if (v === 'side') glowDot(g, 45.2, 25 + zY(S), 8, '#ffe08a', w); else if (v === 'back') glowDot(g, cx + 16.4, 24 + zY(S), 8, '#ffe08a', w); else glowDot(g, cx + 16.4, 24 + zY(S), 5, '#ffe08a', w * 0.8);
+    const q = S.t, a = 1.6 * Math.sin(q * Math.PI); g.star(cx - 14 + q * 24, 45.4 + zY(S), Math.max(0.1, a), '#ffffff');
+  },
+};
+
+export const FLOATS = { qv_dish_sled, carpet: carpetA, gold_carpet: goldCarpet, rainbow_carpet: rainbowCarpet, medal_carpet: medalCarpet, cloud, gold_cloud: goldCloud, comet_cloud: cometCloud, typhoon_eye: typhoon, book, flying_card, lotus, broom, shooting_star, crescent, silk_hat, magic_disc, tiny_planet };
 void [rubber, cream, chrome, gold, steel, inside, leather, crest, text, Glow, cloudBank];

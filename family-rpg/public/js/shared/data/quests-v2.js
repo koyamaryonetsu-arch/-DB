@@ -25,6 +25,8 @@ import { C13B, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js';
 import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flags.js';
 // 第4部 第2章 第4幕「四つの王の約束」の 出会いクエスト（第127回 A班。幕が 開いて 場面 0 を 見た あと … c13d_start）
 import { C13D } from '../maps/c13d-flags.js';
+// 第4部 第3章 第1幕「霧の向こう」の 出会いクエスト（第140回 A班。お皿の 持ち主さがし・家族の 職業の いらい 2つ）
+import { C14A } from '../maps/c14a-flags.js';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;
@@ -57,6 +59,7 @@ export const bitCount = (b) => [1, 2, 4].filter((k) => b & k).length;
 //   need … 物語の すすみ / night … true 夜だけ・false 昼だけ / roots … 職業の 系統（パーティーの だれか）/
 //   race … 連れて いる 魔物の 種族（パーティーの 魔物の 仲間）/ fam … 家族の 人数（いじょう）/ lv … リーダーの レベル（いじょう）/
 //   item … 持って いる 物
+//   wait … （第140回 A班）この フラグから、出会う 前でも その 人が 町で「！」で 待って いる（条件が そろわなくても 話を 聞ける。need と 同じ か 先の フラグ）
 //   npc … 待って いる 人（maps/quests-v2.js）/ spot … その 人の 場所 / sprite … 人の 絵
 export const QV_MEET = [
   {
@@ -94,6 +97,29 @@ export const QV_MEET = [
     who: '町の子どもモモ', npc: 'qv_a5_host', sprite: 'girl', spot: [20, 20],
     cond: '小学生の系統の人がパーティーにいて、昼にハーベスタに入る（第4部第2章第4幕が始まったあと）',
     reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 3000, title: '子ども会議の議長' },
+  },
+  // 第140回 A班: 第4部 第3章 第1幕（谷の 村に 入ると、ニャンジが 来る。4つの 国を 回って、お年よりに 会う）
+  {
+    id: 'a6', part: 4, name: 'お皿の持ち主探し', place: 'c14a_town', map: 'c14a_town', town: '谷の村ナカツ',
+    need: C14A.child, wait: C14A.child,
+    who: '荷物運びのニャンジ', npc: 'qv_a6_host', sprite: 'c12a_nyanji', spot: [28, 10],
+    cond: '谷の村で、オワンに会ったあと、もう一度村に入る（第4部第3章第1幕）',
+    reward: { vehicle: 'qv_dish_sled', items: [[QV_ITEM.jobSeed, 3]], gold: 8000, title: 'お皿の届け人' },
+  },
+  // 家族の 職業の いらい（風の国 … 小学校の先生・明かりの国 … 設備屋）
+  {
+    id: 'a7', part: 4, name: 'ウィンデルの、飛んだお弁当', place: 'c13c_town', map: 'c13c_town', town: 'ウィンデル',
+    need: C14A.start, wait: C14A.start, night: false, roots: ['elem_teacher'], job: '小学校の先生',
+    who: '遠足の子ハヤテ', npc: 'qv_a7_host', sprite: 'boy', spot: [13, 24],
+    cond: '小学校の先生の系統の人がパーティーにいて、昼にウィンデルに入る（第4部第3章第1幕が始まったあと）',
+    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '遠足の先生' },
+  },
+  {
+    id: 'a8', part: 4, name: 'ランプールの、消える幻灯会', place: 'c13b_town', map: 'c13b_town', town: 'ランプール',
+    need: C14A.start, wait: C14A.start, roots: ['setsubiya'], job: '設備屋',
+    who: '幻灯師のウツシ', npc: 'qv_a8_host', sprite: 'oldman', spot: [28, 23],
+    cond: '設備屋の系統の人がパーティーにいて、ランプールに入る（第4部第3章第1幕が始まったあと）',
+    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '幻灯会の名技術者' },
   },
 ];
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
@@ -292,6 +318,9 @@ export function meetText(q, c) {
     case 'a3': return p <= 2 ? `島の材料を集めよう ${bitCount(b)}/3` : 'キラにお弁当を作ろう（料理人の出番）';
     case 'a4': return p <= 2 ? '広場の司会の人に話そう' : p === 3 ? `水おけを運ぶ人を手伝おう ${bitCount(b)}/3` : '司会の人に話そう（最後の出し物）';
     case 'a5': return p <= 2 && bitCount(b) < 3 ? `町の子どもを集めよう ${bitCount(b)}/3` : 'モモと、子ども会議を開こう（小学生の出番）';
+    case 'a6': return bitCount(b) >= 3 ? '谷の村のニャンジに知らせよう' : `お皿の持ち主を探そう ${bitCount(b)}/3（${[[1, '水の都のナミ'], [2, 'ハーベスタのムギ'], [4, b & 8 ? 'ウィンデルのフウ' : 'ランプールのヒカリ']].filter(([k]) => !(b & k)).map(([, t]) => t).join('・')}）`;
+    case 'a7': return bitCount(b) < 3 ? `飛んだお弁当を探そう ${bitCount(b)}/3` : 'ハヤテと、お昼にしよう（小学校の先生の出番）';
+    case 'a8': return bitCount(b) < 3 ? `幻灯機と、空気の通り道を調べよう ${bitCount(b)}/3` : '幻灯師のウツシに知らせよう（設備屋の出番）';
     default: return '';
   }
 }
@@ -337,6 +366,10 @@ export function qvSubQuests(c) {
     if (q.id === 'a2') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a2_snow${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a3') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a3_item${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a5') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a5_kid${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
+    // 第140回 A班: のこって いる 所へ（a6 の 3まいめは、ヒカリの 話の あと フウへ）
+    if (q.id === 'a6') out.push(bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: !(b & 1) ? 'qv_a6_nami' : !(b & 2) ? 'qv_a6_mugi' : b & 8 ? 'qv_a6_fuu' : 'qv_a6_hikari', ready: false });
+    if (q.id === 'a7') out.push(bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a7_box${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
+    if (q.id === 'a8') out.push(bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a8_spot${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a4') out.push(p === 3 && bitCount(b) < 3 ? { ...base, who: 'qv_a4_mc', find: `qv_a4_pail${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false } : { ...base, who: 'qv_a4_mc', ready: true });
   }
   for (const w of QV_WANTED) {

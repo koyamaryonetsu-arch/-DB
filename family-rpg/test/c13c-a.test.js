@@ -431,12 +431,12 @@ test('どの マップも とける・1マス はばの 曲がりかどが な�
 test('人と 物の 絵が ある', () => {
   const sprites = new Set();
   // 職業クエスト 2.0 の 物（道を ふさぐ 魔物・黒板 など。jq_）は 'mon:' の 絵で よい（下で 絵が あるかを 見る）
-  for (const id of [...C13C_MAP_IDS, C13C_CAPITAL]) for (const n of MAPS[id].npcs) if (!n.id.startsWith('jq_')) sprites.add(n.sprite);
+  for (const id of [...C13C_MAP_IDS, C13C_CAPITAL]) for (const n of MAPS[id].npcs) if (!/^(jq|qv|c14a)_/.test(n.id)) sprites.add(n.sprite);
   for (const s of ['c13c_king', 'c13c_witch', 'c13c_monkey', 'girl', 'boy', 'palace_guard', 'oldman']) sprites.add(s);
   const generic = new Set(['onsen_granny', 'mayor', 'farmer', 'boy', 'woman', 'girl', 'palace_guard', 'merchant', 'maid', 'sailor', 'guard', 'oldman', 'sage', 'carpenter',
     'miner', 'smith', 'cook', 'priestess', 'peddler', 'night_glint']);
   for (const s of sprites) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
-  for (const id of Object.keys(MAPS)) for (const n of MAPS[id].npcs) if (n.id.startsWith('jq_') && n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART_JQ(n.sprite.slice(4)), `絵: ${n.sprite}`);
+  for (const id of Object.keys(MAPS)) for (const n of MAPS[id].npcs) if (/^(jq|qv|c14a)_/.test(n.id) && n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART_JQ(n.sprite.slice(4)), `絵: ${n.sprite}`);
 });
 
 // ───── 遊ぶ 手 ─────

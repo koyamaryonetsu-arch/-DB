@@ -78,6 +78,8 @@ import { attachC13b } from './c13b.js';
 import { attachC13c } from './c13c.js';
 // 第127回 A班: 第4部 第2章 第4幕「四つの王の約束」（maps/c13d.js）
 import { attachC13d } from './c13d.js';
+// 第140回 A班: 第4部 第3章 第1幕「霧の向こう」（maps/c14a.js）
+import { attachC14a } from './c14a.js';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -426,6 +428,8 @@ function buildMaps() {
   attachC13c(maps);
   // 第4部 第2章 第4幕: まんなかの 湖・話し合いの 島・四つ角の 塔・塔の 上の 円い 部屋・水の 都の 南の 門（maps/c13d.js。3つの 国の あと）
   attachC13d(maps);
+  // 第4部 第3章 第1幕: 谷の 道・谷の 村・空っぽの 大倉・湖の 南の 岸の 石の 台・おみやげの 国の 人（maps/c14a.js。第2章の あと）
+  attachC14a(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）
