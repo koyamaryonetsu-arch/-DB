@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { MON_FINE, FRAMES, IDLE, F, monState, monBox, paintMon } from '../public/js/client/render/mon-fine.js';
 import { fineOf, MonCache } from '../public/js/client/render/mon-fine-cache.js';
 import { monFrameAt } from '../public/js/client/battle-mon.js';
-import { MONSTER_ART } from '../public/js/client/render/monsters.js';
+import { MONSTER_ART, monsterSize } from '../public/js/client/render/monsters.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ensureVariantId, variantId } from '../public/js/shared/data/variants.js';
 import { HeroCache } from '../public/js/client/render/hero-cache.js';
@@ -18,7 +18,7 @@ test('どの 絵も 今の 絵と おなじ わく（大きさが かわって �
   for (const id of ids) {
     const A = MON_FINE[id];
     assert.ok(MONSTERS[id], id);
-    assert.deepEqual(A.size, MONSTER_ART[id].size, id);
+    assert.deepEqual(A.size, MONSTER_ART[id]?.size || monsterSize(id), id); // 進化した 仲間は 親の 絵の 大きさ × artScale
     assert.ok(['dash', 'bite', 'swing', 'cast'].includes(A.kind), id);
     const B = monBox(id);
     assert.ok(B.h <= 1024, `${id} たかさ`); // hero-fine-canvas.js の poly の しごとば
