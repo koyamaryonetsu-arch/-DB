@@ -1,7 +1,6 @@
-# きずなの紋章: 「ひとりで遊ぶサイト」を GitHub Pages に おく
-# 公開先: https://koyamaryonetsu-arch.github.io/-DB/kizuna/
-# gh-pages ブランチの kizuna/ フォルダだけを 入れかえる（ほかの フォルダ・ほかの ゲームは そのまま）
-# family-rpg を かえて push すると、テストを してから 自動で サイトが 新しくなる
+# きずなの紋章: push の たびに テストを する。
+# 「ひとりで遊ぶサイト」（GitHub Pages の kizuna/）は 家族が 使わないので やめた（2026-12-23）。
+# のこって いたら 消す（gh-pages ブランチの ほかの フォルダは さわらない）
 name: kizuna-site
 
 on:
@@ -20,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,9 +29,11 @@ jobs:
       - name: Test
         working-directory: family-rpg
         run: npm test
-      - name: Build site
-        run: node family-rpg/tools/build-site.mjs _site "$GITHUB_SHA" "$(git log -1 --format=%cI)"
-      - name: Deploy to gh-pages/kizuna
+
+  remove-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove the old public site from gh-pages/kizuna
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -40,24 +41,16 @@ jobs:
           REPO="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # GitHub がわの 一時的な エラー（403 など）で 止まらない ように、取りこみも やり直す
+          rc=0
+          git ls-remote --exit-code --heads "$REPO" gh-pages > /dev/null || rc=$?
+          if [ "$rc" = 2 ]; then echo "no gh-pages"; exit 0; fi
+          if [ "$rc" != 0 ]; then exit 1; fi
           for i in 1 2 3 4 5; do
             rm -rf pages
-            rc=0
-            git ls-remote --exit-code --heads "$REPO" gh-pages > /dev/null || rc=$?
-            if [ "$rc" = 0 ]; then
-              if ! git clone --depth 1 --branch gh-pages "$REPO" pages; then sleep 15; continue; fi
-            elif [ "$rc" = 2 ]; then
-              git init -b gh-pages pages
-            else
-              sleep 15; continue
-            fi
-            rm -rf pages/kizuna
-            cp -r _site pages/kizuna
-            touch pages/.nojekyll
-            git -C pages add -A
-            if git -C pages diff --cached --quiet; then echo "no changes"; exit 0; fi
-            git -C pages commit -q -m "kizuna: ${GITHUB_SHA::7}"
+            if ! git clone --depth 1 --branch gh-pages "$REPO" pages; then sleep 15; continue; fi
+            if [ ! -d pages/kizuna ]; then echo "already removed"; exit 0; fi
+            git -C pages rm -r -q kizuna
+            git -C pages commit -q -m "Remove the kizuna site (family server only)"
             if git -C pages push "$REPO" HEAD:gh-pages; then exit 0; fi
             sleep 5
           done
