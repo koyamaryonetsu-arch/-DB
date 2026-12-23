@@ -208,7 +208,8 @@ export function playR84aFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
       return true;
     }
     case 'r84a_cheer': {
-      fx.shock(me.x, me.y, { r0: 8, r1: 90, color: '#ffb05a', w: 3, delay: 0, life: 560, sy: 0.5 });
+      const mx = targets.reduce((s, t) => s + t.x, 0) / targets.length;
+      fx.shock(mx, me.y, { r0: 8, r1: targets.length > 1 ? 120 : 90, color: '#ffb05a', w: 3, delay: 0, life: 560, sy: targets.length > 1 ? 0.22 : 0.5 });
       for (const t of targets) fx.arrows(t.x, t.y - 6, '#ffb05a', true, 2, 260);
       return true;
     }

@@ -422,6 +422,7 @@ export function hitStyle(fx, ab, actor) {
   if (magic && ELEM_HIT[fx.element || e.element]) return ELEM_HIT[fx.element || e.element];
   if (e.type === 'status' || e.type === 'debuff' || e.type === 'drainMp') return 'powder';
   switch (anim) {
+    case 'b8h_erupt': case 'c8w_gigafire': return ELEM_HIT.fire;
     case 'bite': return 'bite';
     case 'slash_heavy': case 'slash_fast': case 'slash_multi': case 'cross_slash': case 'gigabreak': return 'slash';
     case 'dark_slash': return 'dark';

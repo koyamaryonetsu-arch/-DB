@@ -5,6 +5,7 @@
 // ・3年B組（夕日の 背景・「人」の 2画・ハートの 波・出席簿・ふきだし・家・卒業証書の 筒）
 // ・どれも 1つの つぶで 大きな 絵を かく（つぶを 何百も つかわない）。毎フレーム グラデーションを 作らない（softGlow の キャッシュ）
 // ・画面の 文字は カタカナ・ひらがな・記号・ローマ字だけ（漢字なし）
+import { skyLit } from './flashguard.js';
 import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js';
 // 第72回: 竜の紋章・ロトの紋章の かたち
 import { drawDragonCrest, drawRotoCrest, crestSimple } from './crest-shapes.js';
@@ -776,7 +777,7 @@ export const AX_G4_FINE = {
       // storm: 雷雲の 空
       bands(['#06061a', '#0c0e28', '#141838', '#1a2048', '#202850', '#141838']);
       const fl = hash(Math.floor(p.age / 90) * 3.7 + (p.seed || 0));
-      if (fl < 0.22) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = a * 0.25; x.fillStyle = '#c8d8ff'; x.fillRect(-8, -8, W + 16, H + 16); }
+      if (skyLit(p, fx, fl < 0.22)) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = a * 0.25; x.fillStyle = '#c8d8ff'; x.fillRect(-8, -8, W + 16, H + 16); }
     }
     x.restore();
   },

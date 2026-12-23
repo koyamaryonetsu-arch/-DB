@@ -6,6 +6,7 @@
 // c8k_shapes（ふしぎな形の魔法）は さんかく・しかく・まるの 光（とくべつな つぶ c8cshape）が とんでいく。
 // でっかくなあれ・ほうき・ヒップドロップ・ギガ・ギガほのおは がめんの まん中に 大きく（client/battle-c8c.js の C8C_SCREEN_ANIMS）
 // 第2部 第8章 第4幕 の 魔物・時の門番フリーゾン・心の ためし・ソリトゥス（battlefx-c8r.js）
+import { playE2Boss } from './battlefx-r137e.js';
 import { playC8rFx, C8R_FINE } from './battlefx-c8r.js';
 
 const FIRE = ['#ff8a2a', '#ffe06a', '#e0301a', '#ffffff'];
@@ -333,20 +334,7 @@ export function playC8cFx(fx, anim, targets, element, opts = {}, W = 256, H = 14
       for (const t of targets) fx.arrows(t.x, t.y - 8, '#e0b0ff', false, 3, 200);
       return true;
     // ギガほのお: 大きな 火の 海が 橋の 上を おしよせる
-    case 'c8w_gigafire': {
-      const c = opts.from || { x: W * 0.5, y: H * 0.3 };
-      fx.tintAt('rgba(120,20,0,0.65)', 2200);
-      fx.vignette?.('#e0301a', 1700, 0.6);
-      fx.converge(c.x, c.y, { colors: FIRE, n: 24, r: 50, life: 600 });
-      for (let i = 0; i < 20; i++) fx.drop(W * (i / 20), 0, { color: FIRE[i % 3], vx: (i % 5 - 2) * 10, vy: 90, g: 220, size: 2.4, delay: 600 + i * 30, life: 800 });
-      for (const [i, t] of targets.entries()) {
-        fx.pillar(t.x, t.y + 6, '#ff4a2a', { w: 18, h: 60, life: 700, delay: 900 + i * 60, edge: '#ffe06a' });
-        fx.impact(t.x, t.y, { r: 28, color: '#ffe06a', delay: 960 + i * 60 });
-      }
-      fx.flashAt(200, 'rgba(255,210,140,0.55)', 900);
-      fx.hitStop(260, 980, 2.8);
-      return true;
-    }
+    case 'c8w_gigafire': return playE2Boss(fx, anim, targets, opts); // 第137回: battlefx-r137e.js
     // 第8章 第4幕（battlefx-c8r.js）
     default:
       return playC8rFx(fx, anim, targets, element, opts, W, H);

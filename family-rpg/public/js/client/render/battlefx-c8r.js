@@ -5,6 +5,7 @@
 // c8s_promise（千年の約束）は 4つの 紋章（とくべつな つぶ c8rcrest）が まわって 1つの 光の 柱に なる。
 // 大玉・最終形態・くらい心の あらし・星の なみだ・時の くずれ・千年の約束・大風・影の 大剣は がめんの まん中に 大きく（client/battle-c8r.js の C8R_SCREEN_ANIMS）
 // 第3部 第1章 第1幕（battlefx-c9a.js）
+import { playE2Boss } from './battlefx-r137e.js';
 import { playC9aFx, C9A_FINE } from './battlefx-c9a.js';
 
 const SAND = ['#f0d070', '#fff4c0', '#c89a4a', '#ffffff'];
@@ -138,17 +139,7 @@ export function playC8rFx(fx, anim, targets, element, opts = {}, W = 256, H = 14
       return true;
     }
     // さいごの すがた: まぶしい 光の 柱と 白い しんじゅの つぶ
-    case 'c8g_final': {
-      const c = first || mid;
-      fx.tintAt('rgba(30,0,50,0.65)', 2200);
-      fx.vignette?.('#d8a8f0', 1700, 0.5);
-      fx.converge(c.x, c.y - 10, { colors: FZL, n: 30, r: 70, life: 800 });
-      fx.pillar(c.x, c.y + 20, '#f4f0f8', { w: 56, h: 150, life: 1200, delay: 700, edge: '#d8a8f0' });
-      fx.burst(c.x, c.y - 20, FZL, 34, 130, { delay: 1000 });
-      fx.flashAt(240, 'rgba(255,255,255,0.75)', 1000);
-      fx.hitStop(260, 1000, 3);
-      return true;
-    }
+    case 'c8g_final': return playE2Boss(fx, anim, targets, opts); // 第137回: battlefx-r137e.js
     case 'c8g_leave': {
       const c = first || mid;
       fx.swirl(c.x, c.y - 10, ['#d8a8f0', '#ffffff', '#9a4ac8'], { n: 18, rad: 30, h: 50, life: 1000, size: 2 });

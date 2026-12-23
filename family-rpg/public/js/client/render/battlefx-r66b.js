@@ -400,8 +400,10 @@ export function playR66bFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
     // ───── 五つ星シェフ ─────
     case 'r66b_dish': {
       // 銀の ふたが ひらいて、湯気と 金の 星（みかた）
-      fx.add({ kind: 'r66bCloche', x: tx, y: Math.max(26, ty - 30), s: 1, open: 220, life: 760 });
-      for (let k = 0; k < 3; k++) fx.puff(tx + (k - 1) * 6, Math.max(20, ty - 36), { color: '#ffffff', vy: -26, r0: 3, r1: 9, life: 600, alpha: 0.5, delay: 360 + k * 60 });
+      // 味方の 列（opts.party）の みんなに: 列の まん中の あいだに 低く（敵の 絵に かさねない）
+      const cy = opts.party && all ? ty + 2 : Math.max(26, ty - 30);
+      fx.add({ kind: 'r66bCloche', x: tx, y: cy, s: 1, open: 220, life: 760 });
+      for (let k = 0; k < 3; k++) fx.puff(tx + (k - 1) * 6, cy - 6, { color: '#ffffff', vy: -26, r0: 3, r1: 9, life: 600, alpha: 0.5, delay: 360 + k * 60 });
       for (const [i, t] of targets.entries()) {
         fx.add({ kind: 'r66bStar', x: t.x, y: t.y - 14, r: 4, rise: 20, life: 600, delay: 400 + i * 60 });
         fx.glow(t.x, t.y, { color: '#c8ffd8', r: 24, delay: 420 + i * 60, life: 420 });

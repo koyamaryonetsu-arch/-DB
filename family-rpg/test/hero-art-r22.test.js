@@ -10,6 +10,7 @@ import { weaponOf, headOf, isLongSide } from '../public/js/client/render/hero-ge
 import { lookToOpts } from '../public/js/client/render/chars.js';
 import { weaponLook, playWeapon } from '../public/js/client/render/weaponfx.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { JOB_FINE, playJobFx } from '../public/js/client/render/battlefx-jobs.js';
 import { JOB2_FINE, JOB2_SFX, PARTY_ANIMS, playJob2Fx } from '../public/js/client/render/battlefx-jobs2.js';
 import { JOB3_FINE, JOB3_SFX, PARTY_ANIMS3, playJob3Fx } from '../public/js/client/render/battlefx-jobs3.js';
@@ -341,7 +342,9 @@ test('第22回の 技の エフェクト: 音・みかたの 技の リスト・
   }
   // battle.js が みかたの 技を がめんの したに だし、音を ならす
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
-  assert.match(battle, /PARTY_ANIMS3\.has\(anim\)/);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS3) assert.ok(isPartyAnim(a), a);
   assert.match(battle, /\.\.\.JOB3_SFX/);
 });
 

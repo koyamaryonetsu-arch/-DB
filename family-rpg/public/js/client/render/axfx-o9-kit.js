@@ -12,6 +12,7 @@
 // ・o9Rainbow … にじ（7色の 弧が のびる）。x・y・r
 // ・o9Zabuton … ざぶとん（正座）。keys・size
 // どれも ふちどり つき。毎フレーム グラデーションを 作らない（softGlow の キャッシュ）
+import { skyLit } from './flashguard.js';
 import { softGlow, disc, clamp01, lerp, easeOut, hash } from './axkit.js';
 import { kf, envOf } from './axfx-o4-kit.js';
 
@@ -76,7 +77,7 @@ export const O9_GEARS = Object.keys(GEAR);
 
 export const AX_O9_KIT_FINE = {
   // 一しゅんの うすい 空（a … 0.35 まで）
-  o9Sky(x, p) {
+  o9Sky(x, p, t, fx) {
     const a = envOf(p, 120, 240) * Math.min(0.35, p.a ?? 0.3);
     if (a <= 0.005) return;
     const W = 256, H = 144;
@@ -92,7 +93,7 @@ export const AX_O9_KIT_FINE = {
       x.globalAlpha = Math.min(1, a * 2.6);
       for (let i = 0; i < 30; i++) { x.fillStyle = i % 5 ? '#ffffff' : '#ffe08a'; const sx = hash(i * 3.3) * W, sy = hash(i * 5.9) * H * (p.v === 'stadium' ? 0.45 : 1); const tw = 0.6 + 0.6 * Math.sin(p.age / 110 + i); x.fillRect(sx, sy, tw + 0.4, tw + 0.4); }
     } else if (p.v === 'thunder') {
-      const fl = Math.sin(p.age / 37) > 0.7 ? 1 : 0;
+      const fl = skyLit(p, fx, Math.sin(p.age / 37) > 0.7);
       if (fl) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = Math.min(1, a * 0.8); x.fillStyle = '#e8e0ff'; x.fillRect(-8, -8, W + 16, H + 16); }
     }
     x.restore();
