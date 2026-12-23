@@ -8,7 +8,9 @@ import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js';
 import './hero-fine-hair-job.js'; // 職業 せんようの 髪を たす
 import * as cloth from './hero-fine-cloth.js';
 import { regalKit, regalBody, regalOn } from './hero-fine-regal.js';
-import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js';
+import { fineWeapon } from './hero-fine-arsenal.js';
+import { fineSword, hasFineSword } from './hero-fine-gear.js';
+import { fineShieldOf } from './hero-fine-shields.js';
 
 import { wearKit, hatExtra } from './hero-fine-wear.js';
 import { hasFineProp, fineProp, hasFineMarks, fineMarks, cardFace } from './hero-fine-wear-props.js';
@@ -67,8 +69,11 @@ export function fineKit(cv, a) {
   if (hasFineMarks(B) && !O.handMark && !O.handCrest40) K.marks = (A, P) => fineMarks(cv, A, P, B);
   if (!regalOn(a)) wearKit(cv, K, { job: a.job, O, fem, skin: base.skin }); // 道着・はかま・背広・作業服など（hero-fine-wear.js）
   // ── ぶき・盾（hero-gear.js が cv.fine を みて よぶ） ──
-  if (W && hasFineSword(W)) K.sword = fineSword;
-  if (SH && hasFineShield(SH)) K.shield = fineShield;
+  if (W) K.weapon = fineWeapon(W); // 上の 品（★4・★5・ランク7から）と、はじめの 剣に ない 形
+  if (!K.weapon) delete K.weapon;
+  if (W && !K.weapon && hasFineSword(W)) K.sword = fineSword;
+  const shield = SH && fineShieldOf(SH);
+  if (shield) K.shield = shield;
   cv.fine = K;
   return K;
 }

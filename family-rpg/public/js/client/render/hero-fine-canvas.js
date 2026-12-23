@@ -114,6 +114,17 @@ export class FineCanvas extends MotionCanvas {
     this.fine = null; // 部品の くみ（hero-fine.js の fineKit）
     this.glazes = [];
   }
+  // ぶきの 大きさを はかる ための ためしがき（hero-gear.js の fitScale）
+  probe(pad) {
+    const t = new FineCanvas({ l: pad, t: pad, b: 0 });
+    t.fine = this.fine;
+    return t;
+  }
+  // ぶきが つかって よい まわりの よはく（マス）。ox・oy: えの よはく、x・y: その うち ぶきに つかう ぶん（どの うごきでも おなじ 大きさに なる）
+  room() {
+    const { l, t } = this.mg;
+    return { ox: l, oy: t, x: Math.min(l, 4), y: Math.min(t, 5) };
+  }
   // rigid の もようは あたまに ついて うごく だけ（毛先の ゆれで すじが ちらつかない ように）
   wtex(tex, x, y) {
     if (!tex.rigid) return super.wtex(tex, x, y);

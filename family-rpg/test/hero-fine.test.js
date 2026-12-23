@@ -52,12 +52,12 @@ test('職業 せんようの 髪も こまかい 絵。自分の 顔を もつ �
   assert.ok(!paintHero({}, 'hanakappa', undefined, 'down', 0, 8).parts.includes('face'));
 });
 
-test('剣と 盾: はじめの ほうの 形は こまかい 絵、ほかの 形は 今の 絵', () => {
+test('剣と 盾: はじめの ほうの 形は こまかい 絵、上の 品と ほかの 形は hero-fine-weapons の 絵', () => {
   const p = (weapon, shield) => paintHero({}, 'warrior', { weapon, shield }, 'down', 0, 8).parts;
   for (const w of ['wood_sword', 'bronze_sword', 'iron_sword', 'steel_sword', 'silver_sword', 'katana', 'bronze_knife', 'silver_dagger']) assert.ok(p(w, null).includes('sword'), w);
-  for (const w of ['oak_staff', 'iron_axe', 'flame_sword']) assert.ok(!p(w, null).includes('sword'), w);
+  for (const w of ['oak_staff', 'iron_axe', 'flame_sword']) assert.ok(!p(w, null).includes('sword') && p(w, null).includes('weapon'), w);
   for (const s of ['leather_shield', 'iron_shield', 'silver_shield', 'steel_shield', 'scale_shield']) assert.ok(p(null, s).includes('shield'), s);
-  for (const s of ['shell_shield', 'briefcase']) assert.ok(!p(null, s).includes('shield'), s);
+  for (const s of ['shell_shield', 'briefcase']) assert.ok(p(null, s).includes('shield'), s);
 });
 
 test('後ろ姿では、剣と 盾は 体の むこう（まんなかの 体の 上に かからない）', () => {

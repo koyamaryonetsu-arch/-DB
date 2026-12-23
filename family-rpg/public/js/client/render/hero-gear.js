@@ -267,7 +267,7 @@ export function weaponOf(id) {
     if (ll) L.len = ll + Math.min(0.8, Math.max(0, rank - 4) * 0.15);
     else delete L.len;
   }
-  return { id: b.id, cat, rank, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), ...L, look, fx: L.fx || fxOf(b.it.name) };
+  return { id: b.id, name: b.it.name, cat, rank, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), ...L, look, fx: L.fx || fxOf(b.it.name) };
 }
 
 // ぶきを もつ むき（ど）。まえ: がめんの ひだりの て / うしろ: みぎの て / よこ: まえへ
@@ -328,8 +328,9 @@ export function drawWeapon(cv, P, A, W, phase) {
   // 大きな ぶきが えの はしから はみ出す ときは、にぎりを まんなかに すこし 小さく かく
   const [hx, hy] = A.hand;
   const T = cv.T;
-  const key = `${W.id}|${W.plus ? 1 : 0}|${P.side ? P.facing : P.back ? 'b' : 'f'}|${hx.toFixed(2)},${hy.toFixed(2)}|${cv.res}|${T ? `${T.sx},${T.ax}` : '-'}`;
-  const s = fitScale(cv, key, draw, hx, hy);
+  const wide = cv.fine?.weapon ? cv.room() : null; // こまかい 武器: まわりの よはくの ぶん、大きく かける
+  const key = `${wide ? `F${wide.x},${wide.y}|` : ''}${W.id}|${W.plus ? 1 : 0}|${P.side ? P.facing : P.back ? 'b' : 'f'}|${hx.toFixed(2)},${hy.toFixed(2)}|${cv.res}|${T ? `${T.sx},${T.ax}` : '-'}`;
+  const s = fitScale(cv, key, draw, hx, hy, wide);
   if (s >= 1) { draw(cv); return; }
   cv.zoom(s, hx, hy);
   draw(cv);
@@ -339,10 +340,11 @@ export function drawWeapon(cv, P, A, W, phase) {
 // ためしに よこと うえに ひろい えに かいて、はみ出す ぶんだけ ちいさく する ばいりつ（おぼえておく）
 const FIT = new Map();
 const FIT_PAD = 12;
-function fitScale(cv, key, draw, hx, hy) {
+// wide: こまかい 武器（res 8）で つかえる よはく（マス）
+function fitScale(cv, key, draw, hx, hy, wide = null) {
   let s = FIT.get(key);
   if (s !== undefined) return s;
-  const t = new HeroCanvas(cv.res, 32 + FIT_PAD * 2, 42 + FIT_PAD);
+  const t = wide ? cv.probe(FIT_PAD) : new HeroCanvas(cv.res, 32 + FIT_PAD * 2, 42 + FIT_PAD);
   t.trial = true; // ★の きらめきは 大きさに 入れない（hero-gear-looks.js の glint）
   t.T = cv.T;
   t.ox = FIT_PAD;
@@ -353,10 +355,13 @@ function fitScale(cv, key, draw, hx, hy) {
   if (b) {
     const k = cv.k, pad = FIT_PAD * k;
     const ol = (cv.res >= 8 ? 2 : 1) + 1; // りんかくの ぶんと、すきま 1ドット
-    const gx = cv.tx(hx) * k, gy = cv.ty(hy) * k;
-    const x0 = b.x0 - pad, x1 = b.x1 + 1 - pad, y0 = b.y0 - pad;
+    const mx = wide ? wide.ox * k : 0, my = wide ? wide.oy * k : 0; // えの 左上から もとの 32×42 の 左上まで
+    const ex = wide ? Math.max(0, wide.ox - wide.x) * k : 0, ey = wide ? Math.max(0, wide.oy - wide.y) * k : 0; // つかわない よはく
+    const gx = cv.tx(hx) * k - ex, gy = cv.ty(hy) * k - ey;
+    const x0 = b.x0 - pad + mx - ex, x1 = b.x1 + 1 - pad + mx - ex, y0 = b.y0 - pad + my - ey;
+    const cw = cv.w - ex * 2;
     if (x0 < ol && gx > ol) s = Math.min(s, (gx - ol) / (gx - x0));
-    if (x1 > cv.w - ol && gx < cv.w - ol) s = Math.min(s, (cv.w - ol - gx) / (x1 - gx));
+    if (x1 > cw - ol && gx < cw - ol) s = Math.min(s, (cw - ol - gx) / (x1 - gx));
     if (y0 < ol && gy > ol) s = Math.min(s, (gy - ol) / (gy - y0));
     if (s < 1) s = Math.max(0.55, s * 0.97);
   }
@@ -389,6 +394,8 @@ const NEW_DRAW = {
 function drawWeaponNow(cv, P, A, W0, g) {
   // あるく コマ（ゆれる ふさ・★の きらめきの 場所）
   const W = { ...W0, f: P.f || 0 };
+  // こまかい 武器（res 8。hero-fine-weapons.js・hero-fine-weapons2.js）
+  if (cv.fine?.weapon) return cv.fine.weapon(cv, { P, A, W, o: P.side ? P.facing : P.back ? 1 : -1, hold: (k, t) => frame(...A.hand, holdAngle(P, k || g) + (P.side ? -P.facing * t[1] : P.back ? t[2] : t[0]) * D) });
   if (drawR88bLook(cv, P, A, W, (k) => frame(...A.hand, holdAngle(P, k)), P.side ? P.facing : (P.back ? 1 : -1))) return;
   if (g === 'claw') {
     if (isNewLook(W)) return drawClawLook(cv, frame(...A.hand, holdAngle(P, 'claw')), W);
@@ -1322,7 +1329,7 @@ export function shieldOf(id) {
   if (!b || b.it.type !== 'shield') return null;
   const base = SHIELD_LOOK[b.id] || guessShield(b.it);
   const look = lookOfShield(b.it);
-  const S = { rank: b.it.rank || 1, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), fx: fxOf(b.it.name), ...base, look };
+  const S = { name: b.it.name, rank: b.it.rank || 1, star: !!b.it.star, plus: b.plus, stars: gearStarsOf(b.it), fx: fxOf(b.it.name), ...base, look };
   if (base.kind !== look) Object.assign(S, shieldLookSpec(look, b.it, base));
   return S;
 }
@@ -1376,11 +1383,12 @@ export function drawShield(cv, P, A, S) {
   let cx = (ex + wx) / 2, cy = (ey + wy) / 2 + 0.6;
   const sx = P.side ? 0.78 : 1;
   if (P.back) { cx = 16 + A.s * ((S.big ? 6.2 : 5.9) - (P.slim ? 1 : 0)); cy = 28.2; } else if (!P.side) cx += A.s * 0.9; // うしろむき: からだの まえに かまえた 盾の、そとの はし
-  if (S.kind === 'case') return briefcase(cv, P, A);
-  if (S.kind === 'plaque') return plaque(cv, P, A, S, cx, cy, sx);
+  if (S.kind === 'case' && !cv.fine?.shield) return briefcase(cv, P, A);
+  if (S.kind === 'plaque' && !cv.fine?.shield) return plaque(cv, P, A, S, cx, cy, sx);
   if (cv.fine?.shield) {
     // こまかい 盾（res 8。hero-fine-gear.js）
     const back = P.back || (P.side && !A.near), r = cv.fine.shield(cv, P, A, S, cx, cy, sx);
+    if (!r) return; // ★の かざりも 中で かいた（hero-fine-shields.js）
     if (back) shieldBackOrnate(cv, S, r.pts, cx, cy, sx, P); else shieldOrnate(cv, S, r.id, r.pts, cx, cy, sx, P);
     return;
   }

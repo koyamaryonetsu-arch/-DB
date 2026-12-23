@@ -484,7 +484,7 @@ const SOFT_HAT = new Set(['headband', 'wizard', 'ribbon', 'fruitbow', 'bandana',
 const warmed = new Set();
 function warmFit(cv, P0, A0, W, phase) {
   const key = `${W.id}|${W.plus ? 1 : 0}|${P0.side ? P0.facing : P0.back ? 'b' : 'f'}|${A0.hand}|${cv.res}|${cv.T ? `${cv.T.sx},${cv.T.ax}` : ''}|${phase}|${P0.backHold ? 1 : 0}`;
-  if (warmed.has(key)) return;
+  if (cv.fine?.weapon || warmed.has(key)) return; // こまかい 武器は fitScale が よはくの ぶんも 考えて はかる
   warmed.add(key);
   const c = new HeroCanvas(cv.res);
   c.T = cv.T;
