@@ -5,13 +5,13 @@
 
 
 
-import { AX_G4_DAI } from './axfx-g4-dai.js?v=bcf5f347c9f8';
-import { AX_G4_LOTO } from './axfx-g4-loto.js?v=bcf5f347c9f8';
-import { AX_G4_MARIO } from './axfx-g4-mario.js?v=bcf5f347c9f8';
-import { AX_G4_3B } from './axfx-g4-3b.js?v=bcf5f347c9f8';
-import { AX_G4_FINE as FINE } from './axfx-g4-fine.js?v=bcf5f347c9f8';
-import { rnd } from './axkit.js?v=bcf5f347c9f8';
-import { AX_BUDGET } from '../../shared/ax-time.js?v=bcf5f347c9f8';
+import { AX_G4_DAI } from './axfx-g4-dai.js?v=9cac4326539a';
+import { AX_G4_LOTO } from './axfx-g4-loto.js?v=9cac4326539a';
+import { AX_G4_MARIO } from './axfx-g4-mario.js?v=9cac4326539a';
+import { AX_G4_3B } from './axfx-g4-3b.js?v=9cac4326539a';
+import { AX_G4_FINE as FINE } from './axfx-g4-fine.js?v=9cac4326539a';
+import { rnd } from './axkit.js?v=9cac4326539a';
+import { AX_BUDGET } from '../../shared/ax-time.js?v=9cac4326539a';
 
 
 const TRIM = ['spark', 'twinkle', 'puff', 'drop', 'bubble', 'petal', 'axShape', 'converge'];

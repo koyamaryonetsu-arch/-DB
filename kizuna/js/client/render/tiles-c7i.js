@@ -3,10 +3,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
-import { prand } from './pixel.js?v=bcf5f347c9f8';
+import { T } from '../../shared/tiles.js?v=9cac4326539a';
+import { prand } from './pixel.js?v=9cac4326539a';
 
-import { C8A_PAINTERS, C8A_FRAMES, C8A_SPEED, C8A_FLOOR_H, c8aBlockSpec, C8A_PROPS, C8A_PROPS_KEEP, C8A_THEMES } from './tiles-c8a.js?v=bcf5f347c9f8';
+import { C8A_PAINTERS, C8A_FRAMES, C8A_SPEED, C8A_FLOOR_H, c8aBlockSpec, C8A_PROPS, C8A_PROPS_KEEP, C8A_THEMES } from './tiles-c8a.js?v=9cac4326539a';
 
 const SN = { d: '#b8c8dc', b: '#e8eef8', l: '#ffffff' }; // 雪
 const TH = { d: '#140a18', b: '#2a1a2e', l: '#4a2e50', t: '#6a4a70' }; // 黒い いばら

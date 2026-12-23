@@ -8,8 +8,8 @@
 
 
 
-import { rnd, clamp01, lerp, easeOut, easeInOut, softGlow, disc } from './axkit.js?v=bcf5f347c9f8';
-import { prop as g3prop, text as g3text, hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, capLife } from './axfx-g3-kit.js?v=bcf5f347c9f8';
+import { rnd, clamp01, lerp, easeOut, easeInOut, softGlow, disc } from './axkit.js?v=9cac4326539a';
+import { prop as g3prop, text as g3text, hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, capLife } from './axfx-g3-kit.js?v=9cac4326539a';
 
 export { hitBurst, blast, glitter, rich, per, line, ribbon, arcPts, capLife, g3prop, g3text };
 

@@ -12,31 +12,31 @@
 
 
 
-import { mat, ramp, TH, mixC, HeroCanvas } from './hero-raster.js?v=bcf5f347c9f8';
+import { mat, ramp, TH, mixC, HeroCanvas } from './hero-raster.js?v=9cac4326539a';
 
-import { drawR27, drawProp27 } from './hero-r27.js?v=bcf5f347c9f8';
+import { drawR27, drawProp27 } from './hero-r27.js?v=9cac4326539a';
 
-import { outfit29, drawR29, face29 } from './hero-r29.js?v=bcf5f347c9f8';
+import { outfit29, drawR29, face29 } from './hero-r29.js?v=9cac4326539a';
 
-import { outfit33, body33, drawR33, face33, drawHat33, drawProp33 } from './hero-r33.js?v=bcf5f347c9f8';
+import { outfit33, body33, drawR33, face33, drawHat33, drawProp33 } from './hero-r33.js?v=9cac4326539a';
 
-import { outfit40, face40, drawProp40 } from './hero-r40.js?v=bcf5f347c9f8';
+import { outfit40, face40, drawProp40 } from './hero-r40.js?v=9cac4326539a';
 
-import { outfit41b } from './hero-r41b.js?v=bcf5f347c9f8';
+import { outfit41b } from './hero-r41b.js?v=9cac4326539a';
 
-import { outfit41a, drawR41a, drawProp41a } from './hero-r41a.js?v=bcf5f347c9f8';
+import { outfit41a, drawR41a, drawProp41a } from './hero-r41a.js?v=9cac4326539a';
 
-import { outfit43j, drawR43j, face43j, drawHat43j, drawProp43j } from './hero-r43j.js?v=bcf5f347c9f8';
+import { outfit43j, drawR43j, face43j, drawHat43j, drawProp43j } from './hero-r43j.js?v=9cac4326539a';
 
-import { outfit66b, drawR66b, drawProp66b } from './hero-r66b.js?v=bcf5f347c9f8';
+import { outfit66b, drawR66b, drawProp66b } from './hero-r66b.js?v=9cac4326539a';
 
-import { outfit79, drawR79, drawProp79 } from './hero-r79.js?v=bcf5f347c9f8';
+import { outfit79, drawR79, drawProp79 } from './hero-r79.js?v=9cac4326539a';
 
-import { drawProp83a } from './hero-r83a.js?v=bcf5f347c9f8';
+import { drawProp83a } from './hero-r83a.js?v=9cac4326539a';
 
-import { drawProp86b } from './hero-r86b.js?v=bcf5f347c9f8';
+import { drawProp86b } from './hero-r86b.js?v=9cac4326539a';
 
-import { outfit82, drawR82 } from './hero-r82a.js?v=bcf5f347c9f8';
+import { outfit82, drawR82 } from './hero-r82a.js?v=9cac4326539a';
 
 
 const cl = (c, o = {}) => mat({ r: ramp(c, 4, o), th: o.th || TH.cloth });

@@ -1070,11 +1070,13 @@ each((x, y, d) => fx.glow(x, y, { color: '#38d8ff', r: 26, delay: d, life: 600 }
 return true;
 }
 case 'hirune': { // ひるね: 大きな まくらと ナイトキャップ、ふわふわの Zzz と はなちょうちん
+
+const hx = opts.party ? Math.max(46, Math.min(W - 104, targets[0].x)) : W / 2;
 fx.tintAt('rgba(120, 140, 220, 0.16)', 1300);
-fx.add({ kind: 'pillow3', x: W / 2 - 8, y: H - 12, life: 1450 });
-fx.add({ kind: 'cap3', x: W / 2 + 14, y: H - 22, y0: H - 66, drop: 160, s: 1.2, c: CAP_COL[0], life: 1400 });
-fx.add({ kind: 'snot3', x: W / 2 + 34, y: H - 34, life: 1350, delay: 150 });
-for (let k = 0; k < 4; k++) fx.add({ kind: 'zbub3', x: W / 2 + 38 + k * 18, y: H - 46 - k * 14, vx: 8, vy: -14, s: 0.9 + k * 0.22, ph: k, life: 1000, delay: 120 + k * 170 });
+fx.add({ kind: 'pillow3', x: hx - 8, y: H - 12, life: 1450 });
+fx.add({ kind: 'cap3', x: hx + 14, y: H - 22, y0: H - 66, drop: 160, s: 1.2, c: CAP_COL[0], life: 1400 });
+fx.add({ kind: 'snot3', x: hx + 34, y: H - 34, life: 1350, delay: 150 });
+for (let k = 0; k < 4; k++) fx.add({ kind: 'zbub3', x: hx + 38 + k * 18, y: H - 46 - k * 14, vx: 8, vy: -14, s: 0.9 + k * 0.22, ph: k, life: 1000, delay: 120 + k * 170 });
 each((x, y, d) => {
 fx.glow(x, y, { color: '#a8b8ff', r: 26, delay: d, life: 600 });
 fx.add({ kind: 'zzz3', x: x - 14, y: y - 8, vx: -6, vy: -16, s: 0.9, life: 900, delay: d + 200 });

@@ -3,9 +3,9 @@
 
 
 
-import { npc } from './npc.js?v=bcf5f347c9f8';
-import { PLACES } from './overworld.js?v=bcf5f347c9f8';
-import { PAST_ID } from './past.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=9cac4326539a';
+import { PLACES } from './overworld.js?v=9cac4326539a';
+import { PAST_ID } from './past.js?v=9cac4326539a';
 
 
 export const TC = {

@@ -31,14 +31,14 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js?v=bcf5f347c9f8';
-import { TANOMU, LAY, CARD_IDS, FIX, ROCKET } from './data/abilities-c11c.js?v=bcf5f347c9f8';
-import { C11C_B as C11C } from './maps/c11c-flags.js?v=bcf5f347c9f8';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js?v=9cac4326539a';
+import { TANOMU, LAY, CARD_IDS, FIX, ROCKET } from './data/abilities-c11c.js?v=9cac4326539a';
+import { C11C_B as C11C } from './maps/c11c-flags.js?v=9cac4326539a';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=9cac4326539a';
 
 export { TANOMU, LAY, CARD_IDS, FIX, ROCKET };
 export const AUTO_EVERY = 3;

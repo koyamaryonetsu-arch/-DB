@@ -2,13 +2,13 @@
 
 
 
-import { ITEMS } from '../../shared/data/items.js?v=bcf5f347c9f8';
-import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=bcf5f347c9f8';
-import { gearCompare, forgeLabel } from '../../shared/gear-base.js?v=bcf5f347c9f8';
-import { esc } from './dom.js?v=bcf5f347c9f8';
-import { rareNameHtml } from './rarity.js?v=bcf5f347c9f8';
+import { ITEMS } from '../../shared/data/items.js?v=9cac4326539a';
+import { fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=9cac4326539a';
+import { gearCompare, forgeLabel } from '../../shared/gear-base.js?v=9cac4326539a';
+import { esc } from './dom.js?v=9cac4326539a';
+import { rareNameHtml } from './rarity.js?v=9cac4326539a';
 
-import { r88Short, setLine } from '../../shared/gear-r88-view.js?v=bcf5f347c9f8';
+import { r88Short, setLine } from '../../shared/gear-r88-view.js?v=9cac4326539a';
 
 const signed = (v) => (v > 0 ? `+${v}` : `${v}`);
 const arrow = (d) => (d > 0 ? `<span class="eqc-d up">↑${d}</span>` : d < 0 ? `<span class="eqc-d down">↓${-d}</span>` : '<span class="eqc-d same">＝</span>');

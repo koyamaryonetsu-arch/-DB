@@ -5,8 +5,8 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=bcf5f347c9f8';
-import { C9C_PYR_MAPS, C9C_MAP } from './c9c-flags.js?v=bcf5f347c9f8';
+import { T, TILE_INFO } from '../tiles.js?v=9cac4326539a';
+import { C9C_PYR_MAPS, C9C_MAP } from './c9c-flags.js?v=9cac4326539a';
 
 export const FLIP_FLAG = '@flip'; // その 人の 向きが さかさ（world.js の hasFlagFn・client/field.js の hasFlag）
 export const isPyrC = (mapId) => C9C_PYR_MAPS.includes(mapId);

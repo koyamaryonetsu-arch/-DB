@@ -13,11 +13,11 @@
 
 
 
-import { ITEMS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
-import { UPGRADE_TYPES, upgradeId, lbId, LB_MAX } from './data/items-forge.js?v=bcf5f347c9f8';
-import { maxPlus, rebirthOf } from './data/forge.js?v=bcf5f347c9f8';
-import { computeStats } from './stats.js?v=bcf5f347c9f8';
-import { gearScore } from './equip-plan.js?v=bcf5f347c9f8';
+import { ITEMS, baseItemId } from './data/items.js?v=9cac4326539a';
+import { UPGRADE_TYPES, upgradeId, lbId, LB_MAX } from './data/items-forge.js?v=9cac4326539a';
+import { maxPlus, rebirthOf } from './data/forge.js?v=9cac4326539a';
+import { computeStats } from './stats.js?v=9cac4326539a';
+import { gearScore } from './equip-plan.js?v=9cac4326539a';
 
 
 export const GEAR_STAT_LABELS = [['atk', '攻撃力'], ['dfn', '守備力'], ['agi', '素早さ'], ['mag', '攻撃魔力'], ['heal', '回復魔力'], ['maxHp', '最大HP'], ['maxMp', '最大MP']];

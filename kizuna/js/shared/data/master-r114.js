@@ -9,9 +9,9 @@
 
 export const MASTER_K = 1.2;
 
-import { SKILLS_R117 } from './skills-r117.js?v=bcf5f347c9f8';
+import { SKILLS_R117 } from './skills-r117.js?v=9cac4326539a';
 
-import { kiNote } from './ki-r119.js?v=bcf5f347c9f8';
+import { kiNote } from './ki-r119.js?v=9cac4326539a';
 
 
 export const TYPE_WORDS = {

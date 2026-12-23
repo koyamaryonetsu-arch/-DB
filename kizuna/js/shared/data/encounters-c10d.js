@@ -6,10 +6,10 @@
 
 
 
-import { C10D_SHARD, C10D_SHARD_W, C10D_SHARD_M, C10D_SHARD_S, C10D_MIRARE, C10D_COPY } from './monsters-c10d.js?v=bcf5f347c9f8';
-import { C10D_BATTLE_B as C10D_BATTLE, C10D_TRACKS_B as C10D_TRACKS } from '../maps/c10d-flags.js?v=bcf5f347c9f8';
+import { C10D_SHARD, C10D_SHARD_W, C10D_SHARD_M, C10D_SHARD_S, C10D_MIRARE, C10D_COPY } from './monsters-c10d.js?v=9cac4326539a';
+import { C10D_BATTLE_B as C10D_BATTLE, C10D_TRACKS_B as C10D_TRACKS } from '../maps/c10d-flags.js?v=9cac4326539a';
 
-import './boss-hints-c10d.js?v=bcf5f347c9f8';
+import './boss-hints-c10d.js?v=9cac4326539a';
 
 const GATE = (group) => ({ group, bg: 'c10d_stair', bgm: C10D_TRACKS.gate, canFlee: false, boss: true });
 export const FIXED_C10D = {

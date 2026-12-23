@@ -7,12 +7,12 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { REGEN_BASE } from './buff-acts.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { REGEN_BASE } from './buff-acts.js?v=9cac4326539a';
 
-import { genkiTotal } from './battle-genki.js?v=bcf5f347c9f8';
+import { genkiTotal } from './battle-genki.js?v=9cac4326539a';
 
-import { powScaleOf } from './pow-scale.js?v=bcf5f347c9f8';
+import { powScaleOf } from './pow-scale.js?v=9cac4326539a';
 
 
 

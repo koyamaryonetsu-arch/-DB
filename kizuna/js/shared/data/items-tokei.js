@@ -81,7 +81,7 @@ export const TOWER_TREASURE_FLOORS = {
 export const TOKEI_DROPS = { carillon: ['p6t_bell_charm', 'p6t_bell_axe'] };
 
 
-export { TOKEI_TREASURE_HIGH, C6_CLEAR_WEAPONS, c6ClearPick, TOKEI6_DROPS } from './items-tokei6.js?v=bcf5f347c9f8';
+export { TOKEI_TREASURE_HIGH, C6_CLEAR_WEAPONS, c6ClearPick, TOKEI6_DROPS } from './items-tokei6.js?v=9cac4326539a';
 
 
 export const TOKEI_ITEM_KANA = {

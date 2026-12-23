@@ -10,7 +10,7 @@ export const COIN_MAX = 9999999; // 持てる コインの 数（第60回: 99999
 export const COIN_BUY_MAX = 999999; // 1回に 買える 数（第60回: 9999 → 99万9999）
 export const COIN_PACKS = [10, 100, 1000, 10000, 100000];
 
-import { PRIZES_R50, MEDAL_REWARDS_R50 } from './prizes-r50.js?v=bcf5f347c9f8';
+import { PRIZES_R50, MEDAL_REWARDS_R50 } from './prizes-r50.js?v=9cac4326539a';
 
 
 export function coinsOf(c) {

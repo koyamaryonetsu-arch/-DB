@@ -8,15 +8,15 @@
 
 
 
-import { K5, KUMOI_POS, KUMOI_ROADS, KUMOI_VANES } from '../maps/kumoi.js?v=bcf5f347c9f8';
+import { K5, KUMOI_POS, KUMOI_ROADS, KUMOI_VANES } from '../maps/kumoi.js?v=9cac4326539a';
 import {
 K6, HOSHIYOMI_POS, PRACTICE_ORDER, PRACTICE_FLAGS, PRACTICE_DONE, PRACTICE_PRIZE,
-} from '../maps/hoshiyomi.js?v=bcf5f347c9f8';
+} from '../maps/hoshiyomi.js?v=9cac4326539a';
 import {
 MEMORY_FLOORS, MEMORY_POS, MEMORY_REST, MEMORY_BOSS, MF, LAMP, MSHARD, MEMORY_SHARD_FLAGS, memoryShardCount, memoryShardsAll,
 memoryMapId, memoryArrive,
-} from '../maps/memory.js?v=bcf5f347c9f8';
-import { innSteps } from './inn.js?v=bcf5f347c9f8';
+} from '../maps/memory.js?v=9cac4326539a';
+import { innSteps } from './inn.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

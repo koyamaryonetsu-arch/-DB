@@ -1,19 +1,19 @@
 
-import { el, bar, askText, ListMenu } from './dom.js?v=bcf5f347c9f8';
-import { computeStats } from '../../shared/stats.js?v=bcf5f347c9f8';
-import { JOBS } from '../../shared/data/jobs.js?v=bcf5f347c9f8';
-import { jobShort } from '../../shared/job-label.js?v=bcf5f347c9f8';
-import { hasUnreadNews } from '../../shared/data/news.js?v=bcf5f347c9f8';
-import { renderMiniMap, openWorldMap } from './menu.js?v=bcf5f347c9f8';
-import { makeCanvas } from '../render/pixel.js?v=bcf5f347c9f8';
-import { ClockBadge } from './clock.js?v=bcf5f347c9f8';
+import { el, bar, askText, ListMenu } from './dom.js?v=9cac4326539a';
+import { computeStats } from '../../shared/stats.js?v=9cac4326539a';
+import { JOBS } from '../../shared/data/jobs.js?v=9cac4326539a';
+import { jobShort } from '../../shared/job-label.js?v=9cac4326539a';
+import { hasUnreadNews } from '../../shared/data/news.js?v=9cac4326539a';
+import { renderMiniMap, openWorldMap } from './menu.js?v=9cac4326539a';
+import { makeCanvas } from '../render/pixel.js?v=9cac4326539a';
+import { ClockBadge } from './clock.js?v=9cac4326539a';
 
-import { AskWatcher } from './subquest-hints.js?v=bcf5f347c9f8';
-import { hasNewAsk } from '../../shared/data/subquest-hints.js?v=bcf5f347c9f8';
-import { powderLabel } from '../../shared/data/friend-powder.js?v=bcf5f347c9f8';
-import { auraLabel } from '../../shared/data/abilities-field27.js?v=bcf5f347c9f8';
-import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js?v=bcf5f347c9f8';
-import { openStampEditor } from './stamps.js?v=bcf5f347c9f8';
+import { AskWatcher } from './subquest-hints.js?v=9cac4326539a';
+import { hasNewAsk } from '../../shared/data/subquest-hints.js?v=9cac4326539a';
+import { powderLabel } from '../../shared/data/friend-powder.js?v=9cac4326539a';
+import { auraLabel } from '../../shared/data/abilities-field27.js?v=9cac4326539a';
+import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js?v=9cac4326539a';
+import { openStampEditor } from './stamps.js?v=9cac4326539a';
 
 
 export const STAMPS = DEFAULT_STAMPS;

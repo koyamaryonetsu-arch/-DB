@@ -1,8 +1,8 @@
 
 
 
-import { rnd } from './axkit.js?v=bcf5f347c9f8';
-import { add, obj, bg, darken, ground, per, solo } from './axfx-g4-kit.js?v=bcf5f347c9f8';
+import { rnd } from './axkit.js?v=9cac4326539a';
+import { add, obj, bg, darken, ground, per, solo } from './axfx-g4-kit.js?v=9cac4326539a';
 
 const SUN = ['#ffb050', '#ffd070', '#fff2c0', '#ff8a3a'];
 const KIDS = ['#2a1a2a', '#1a2030', '#2a1820', '#1a1a28'];

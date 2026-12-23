@@ -3,10 +3,10 @@
 
 
 
-import { C10C_COLONEL, C10C_ALGOL } from './monsters-c10c.js?v=bcf5f347c9f8';
-import { C10C_BATTLE_B as C10C_BATTLE, C10C_TRACKS_B as C10C_TRACKS } from '../maps/c10c-flags.js?v=bcf5f347c9f8';
+import { C10C_COLONEL, C10C_ALGOL } from './monsters-c10c.js?v=9cac4326539a';
+import { C10C_BATTLE_B as C10C_BATTLE, C10C_TRACKS_B as C10C_TRACKS } from '../maps/c10c-flags.js?v=9cac4326539a';
 
-import './boss-hints-c10c.js?v=bcf5f347c9f8';
+import './boss-hints-c10c.js?v=9cac4326539a';
 
 export const ENCOUNTERS_C10C = {
 t10c_isles: [

@@ -18,7 +18,7 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=bcf5f347c9f8';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=9cac4326539a';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -400,8 +400,10 @@ return true;
 
 case 'r66b_dish': {
 
-fx.add({ kind: 'r66bCloche', x: tx, y: Math.max(26, ty - 30), s: 1, open: 220, life: 760 });
-for (let k = 0; k < 3; k++) fx.puff(tx + (k - 1) * 6, Math.max(20, ty - 36), { color: '#ffffff', vy: -26, r0: 3, r1: 9, life: 600, alpha: 0.5, delay: 360 + k * 60 });
+
+const cy = opts.party && all ? ty + 2 : Math.max(26, ty - 30);
+fx.add({ kind: 'r66bCloche', x: tx, y: cy, s: 1, open: 220, life: 760 });
+for (let k = 0; k < 3; k++) fx.puff(tx + (k - 1) * 6, cy - 6, { color: '#ffffff', vy: -26, r0: 3, r1: 9, life: 600, alpha: 0.5, delay: 360 + k * 60 });
 for (const [i, t] of targets.entries()) {
 fx.add({ kind: 'r66bStar', x: t.x, y: t.y - 14, r: 4, rise: 20, life: 600, delay: 400 + i * 60 });
 fx.glow(t.x, t.y, { color: '#c8ffd8', r: 24, delay: 420 + i * 60, life: 420 });

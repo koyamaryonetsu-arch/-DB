@@ -4,7 +4,7 @@
 
 
 
-import { weapon, armor, shield, acc, priceUp } from './items-r88-kit.js?v=bcf5f347c9f8';
+import { weapon, armor, shield, acc, priceUp } from './items-r88-kit.js?v=9cac4326539a';
 
 const R = { work: 'rekka' };
 

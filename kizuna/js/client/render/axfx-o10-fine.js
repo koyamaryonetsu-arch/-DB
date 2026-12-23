@@ -8,7 +8,8 @@
 
 
 
-import { softGlow, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js?v=bcf5f347c9f8';
+import { skyLit } from './flashguard.js?v=9cac4326539a';
+import { softGlow, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js?v=9cac4326539a';
 
 const TAU = Math.PI * 2;
 const OUT = '#26304a';
@@ -414,7 +415,7 @@ const v = p.v;
 if (v === 'storm') {
 bands(['#141828', '#1e2438', '#2a3048', '#363c54', '#2a3048']);
 
-if (Math.floor(p.age / 110) % 5 === 2) { x.globalAlpha = a * 0.9; x.fillStyle = '#e8ecff'; x.fillRect(-8, -8, W + 16, H * 0.5); }
+if (skyLit(p, fx, Math.floor(p.age / 110) % 5 === 2)) { x.globalAlpha = a * 0.9; x.fillStyle = '#e8ecff'; x.fillRect(-8, -8, W + 16, H * 0.5); }
 } else if (v === 'rain') {
 bands(['#3a4658', '#4a5668', '#5a6678', '#6a7688']);
 } else if (v === 'sun') {

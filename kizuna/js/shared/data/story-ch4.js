@@ -16,26 +16,26 @@
 
 
 
-import { NORTH_PLACES } from '../maps/north.js?v=bcf5f347c9f8';
-import { SOUTH_PLACES, SOUTH_POS, LANDING_BEACH, STORM_Y, STORM_GAP_X, SAFARA_POS } from '../maps/south.js?v=bcf5f347c9f8';
+import { NORTH_PLACES } from '../maps/north.js?v=9cac4326539a';
+import { SOUTH_PLACES, SOUTH_POS, LANDING_BEACH, STORM_Y, STORM_GAP_X, SAFARA_POS } from '../maps/south.js?v=9cac4326539a';
 import {
 CANAL_DOOR, CANAL_LEVERS, SONG_FLAGS, PALACE_CANAL_STAIRS,
 PYR_BUTTONS, PYR_DOOR_FLAG, PYR_LEVERS, PYR_CRACK_FLAG, GOLD_SWORD_FLAG, PYR_POTS, PYR_FALL, PYR_STAIRS, PYR4_POS, DUNA_LOOKOUTS,
-} from '../maps/ch4.js?v=bcf5f347c9f8';
-import { PYRAMID_POS } from '../maps/south.js?v=bcf5f347c9f8';
-import { sunSide, clockHour, isNoonFrac } from '../world/clock.js?v=bcf5f347c9f8';
-import { SEA_W, SEA_H } from '../maps/sea.js?v=bcf5f347c9f8';
-import { innSteps } from './inn.js?v=bcf5f347c9f8';
-import { C4_LEAD_OBJECTIVE } from './sky.js?v=bcf5f347c9f8';
-import { C3_OBJ } from './story-ch3.js?v=bcf5f347c9f8';
+} from '../maps/ch4.js?v=9cac4326539a';
+import { PYRAMID_POS } from '../maps/south.js?v=9cac4326539a';
+import { sunSide, clockHour, isNoonFrac } from '../world/clock.js?v=9cac4326539a';
+import { SEA_W, SEA_H } from '../maps/sea.js?v=9cac4326539a';
+import { innSteps } from './inn.js?v=9cac4326539a';
+import { C4_LEAD_OBJECTIVE } from './sky.js?v=9cac4326539a';
+import { C3_OBJ } from './story-ch3.js?v=9cac4326539a';
 
-import { fighterTalk } from './story-arena.js?v=bcf5f347c9f8';
+import { fighterTalk } from './story-arena.js?v=9cac4326539a';
 
-import { DUNA_STEPS, DUNA_OBJ, DUNA_STORY_SCRIPTS, DUNA_SCRIPTS, DUNA_TARGETS, DUNA_TALK, DUNA_PROGRESS } from './story-ch4-duna.js?v=bcf5f347c9f8';
+import { DUNA_STEPS, DUNA_OBJ, DUNA_STORY_SCRIPTS, DUNA_SCRIPTS, DUNA_TARGETS, DUNA_TALK, DUNA_PROGRESS } from './story-ch4-duna.js?v=9cac4326539a';
 
 import {
 TEMPLE_STEPS, TEMPLE_OBJ, TEMPLE_STORY_SCRIPTS, TEMPLE_SCRIPTS, TEMPLE_TOWN_LINES, TEMPLE_TARGETS, TEMPLE_TALK, TEMPLE_PROGRESS,
-} from './story-ch4-temple.js?v=bcf5f347c9f8';
+} from './story-ch4-temple.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

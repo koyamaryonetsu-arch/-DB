@@ -4,9 +4,9 @@
 
 
 
-import { mat, ramp, TH, mixC, HeroCanvas } from './hero-raster.js?v=bcf5f347c9f8';
-import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=bcf5f347c9f8';
-import { R88C_STAFF, drawStaffR88c } from './hero-gear-looks-r88c.js?v=bcf5f347c9f8'; // 第88回 絵C班の つえ
+import { mat, ramp, TH, mixC, HeroCanvas } from './hero-raster.js?v=9cac4326539a';
+import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=9cac4326539a';
+import { R88C_STAFF, drawStaffR88c } from './hero-gear-looks-r88c.js?v=9cac4326539a'; // 第88回 絵C班の つえ
 
 const D = Math.PI / 180;
 export const FX_COL = { fire: '#ff8a3a', bolt: '#ffe46a', star: '#9ad8ff', poison: '#b07ae0', wind: '#7af0c0', ice: '#9ae6ff', dark: '#8a4ae0', holy: '#fff0a0', shine: '#fff6b0' };

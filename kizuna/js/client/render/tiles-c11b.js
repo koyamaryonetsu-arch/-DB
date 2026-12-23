@@ -9,8 +9,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
-import { prand } from './pixel.js?v=bcf5f347c9f8';
+import { T } from '../../shared/tiles.js?v=9cac4326539a';
+import { prand } from './pixel.js?v=9cac4326539a';
 
 const GOLD = { d: '#a8801e', b: '#e8c040', l: '#ffe070', hl: '#fff8c8' };
 const SILVER = { d: '#8a86b8', b: '#b8b4d8', l: '#e0dcf8', hl: '#ffffff' };

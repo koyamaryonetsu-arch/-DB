@@ -3,7 +3,7 @@
 
 
 
-import { ARENA_OPEN_FLAG, ARENA_LEGEND_RANK, rankCleared, bestRank, rankLabel } from './arena.js?v=bcf5f347c9f8';
+import { ARENA_OPEN_FLAG, ARENA_LEGEND_RANK, rankCleared, bestRank, rankLabel } from './arena.js?v=9cac4326539a';
 
 export const ARENA_HOOKS = {};
 const call = (k) => [['call', (run) => ARENA_HOOKS[k]?.(run)]];

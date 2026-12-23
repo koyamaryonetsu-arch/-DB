@@ -10,8 +10,8 @@
 
 
 
-import { npc } from './npc.js?v=bcf5f347c9f8';
-import { openSpot } from './labyrinth.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=9cac4326539a';
+import { openSpot } from './labyrinth.js?v=9cac4326539a';
 
 
 

@@ -1,8 +1,8 @@
 
 
 
-import { rnd } from './axkit.js?v=bcf5f347c9f8';
-import { fireTrail, add, obj, text, arrow, UP, line, steam, bg, twister, fly, toss, hands, ground, above, pick, per, solo, partyTop, hitFx, tierShake, allyGlow } from './axfx-o5-kit.js?v=bcf5f347c9f8';
+import { rnd } from './axkit.js?v=9cac4326539a';
+import { fireTrail, add, obj, text, arrow, UP, line, steam, bg, twister, fly, toss, hands, ground, above, pick, per, solo, partyTop, hitFx, tierShake, allyGlow } from './axfx-o5-kit.js?v=9cac4326539a';
 
 const VEG = ['#ff8a2a', '#5ac840', '#e8302a', '#ffe040', '#ffffff'];
 const FIRE = ['#ff4a1a', '#ffa020', '#fff27a'];

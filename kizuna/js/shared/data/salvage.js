@@ -3,9 +3,9 @@
 
 
 
-import { ITEMS } from './items.js?v=bcf5f347c9f8';
-import { RECIPES, upgradeMat } from './forge.js?v=bcf5f347c9f8';
-import { isShopGear } from './items-rare.js?v=bcf5f347c9f8';
+import { ITEMS } from './items.js?v=9cac4326539a';
+import { RECIPES, upgradeMat } from './forge.js?v=9cac4326539a';
+import { isShopGear } from './items-rare.js?v=9cac4326539a';
 
 const EQUIP_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
 const RECIPE_OF = new Map(RECIPES.map((r) => [r.id, r]));

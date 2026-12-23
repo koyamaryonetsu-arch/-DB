@@ -9,7 +9,7 @@
 
 
 
-import { C8CD_OPEN, IMO8, IMO8_VOICES, IMO8_STEPS, BUB8, BUB8_PARTS, BUB8_STEPS } from '../maps/c8cd-side.js?v=bcf5f347c9f8';
+import { C8CD_OPEN, IMO8, IMO8_VOICES, IMO8_STEPS, BUB8, BUB8_PARTS, BUB8_STEPS } from '../maps/c8cd-side.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

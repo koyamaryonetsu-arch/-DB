@@ -1,9 +1,9 @@
 
 
 
-import { el } from './dom.js?v=bcf5f347c9f8';
-import { NEWS, newsReadOf, newsDate } from '../../shared/data/news.js?v=bcf5f347c9f8';
-import './r35-css.js?v=bcf5f347c9f8';
+import { el } from './dom.js?v=9cac4326539a';
+import { NEWS, newsReadOf, newsDate } from '../../shared/data/news.js?v=9cac4326539a';
+import './r35-css.js?v=9cac4326539a';
 
 
 export function newsView(menu, active) {

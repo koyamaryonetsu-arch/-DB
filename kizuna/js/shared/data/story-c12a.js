@@ -10,18 +10,18 @@
 
 
 
-import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS, C12A_SHOP_OPEN } from '../maps/c12a-flags.js?v=bcf5f347c9f8';
+import { C12A, C12A_PARTS, C12A_POCKET, C12A_ACT0, C12A_TRACKS, C12A_SHOP_OPEN } from '../maps/c12a-flags.js?v=9cac4326539a';
 import {
 C12A_MAP, C12A_MARK, C12A_COTTON, C12A_BATTLE, C12A_BOSS_MON, C12A_GANG, C12A_GANG_NAMES, C12A_ORCA_NAME, C12A_GAMON_NAME, C12A_ELDER_NAME,
 C12A_SEA, C12A_HILL, C12A_CITY, SHIP_NAME_DEFAULT, SHIP_NAME_MAX, SHIP_NAME_KEY,
-} from '../maps/c12a-names.js?v=bcf5f347c9f8';
-import { HOUSE_POS, SEA_POS12A, FOREST_POS, WRECK_POS, ISLE_POS, CITY_POS12A, HILL_POS12A, WOODS_POS12A, DESERT_POS12A } from '../maps/c12a-rows.js?v=bcf5f347c9f8';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=bcf5f347c9f8';
-import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js?v=bcf5f347c9f8';
-import { MONSTERS } from './monsters.js?v=bcf5f347c9f8';
-import { mergeBossHints } from './boss-hints.js?v=bcf5f347c9f8';
-import { SHOPS } from './shops.js?v=bcf5f347c9f8';
-import { C12A_KAMOME_ADD, C12A_CRATER_ADD } from './items-c12a.js?v=bcf5f347c9f8';
+} from '../maps/c12a-names.js?v=9cac4326539a';
+import { HOUSE_POS, SEA_POS12A, FOREST_POS, WRECK_POS, ISLE_POS, CITY_POS12A, HILL_POS12A, WOODS_POS12A, DESERT_POS12A } from '../maps/c12a-rows.js?v=9cac4326539a';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=9cac4326539a';
+import { C11D_QUEEN_TITLE } from '../maps/c11d-flags.js?v=9cac4326539a';
+import { MONSTERS } from './monsters.js?v=9cac4326539a';
+import { mergeBossHints } from './boss-hints.js?v=9cac4326539a';
+import { SHOPS } from './shops.js?v=9cac4326539a';
+import { C12A_KAMOME_ADD, C12A_CRATER_ADD } from './items-c12a.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

@@ -4,7 +4,7 @@
 
 
 
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
 
 const TAIL = 'gaia_tail', BODY = 'gaia_body', HEAD = 'gaia_eater';
 const ORDER = [TAIL, BODY, HEAD];

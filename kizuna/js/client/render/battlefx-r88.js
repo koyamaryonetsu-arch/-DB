@@ -9,7 +9,7 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=bcf5f347c9f8';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=9cac4326539a';
 const BOLT = ['#ffffff', '#fff6b0', '#ffd23a', '#c890ff'];
 const LIGHT = ['#ffffff', '#fffbe0', '#ffe680', '#ffd23a'];
 const WIND = ['#ffffff', '#e8fff0', '#9ef0c0', '#4ad890'];

@@ -2,9 +2,9 @@
 
 
 
-import { obj as o4, txt, rings, boom, blessing, arrows, N, org } from './axfx-o4-kit.js?v=bcf5f347c9f8';
-import { obj as o5, fly, toss } from './axfx-o5-kit.js?v=bcf5f347c9f8';
-import { sky, galaxy, bubble, zabuton, party } from './axfx-o9-kit.js?v=bcf5f347c9f8';
+import { obj as o4, txt, rings, boom, blessing, arrows, N, org } from './axfx-o4-kit.js?v=9cac4326539a';
+import { obj as o5, fly, toss } from './axfx-o5-kit.js?v=9cac4326539a';
+import { sky, galaxy, bubble, zabuton, party } from './axfx-o9-kit.js?v=9cac4326539a';
 
 const GOLD = ['#ffffff', '#fff6b0', '#ffd23a', '#ffb020'];
 const PINK = ['#ffffff', '#ffc8dc', '#ff7aa8'];

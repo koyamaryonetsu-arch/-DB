@@ -9,17 +9,17 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=bcf5f347c9f8';
-import { hash2 } from '../rng.js?v=bcf5f347c9f8';
-import { npc } from './npc.js?v=bcf5f347c9f8';
-import { parseRows16, wideTiles } from './past.js?v=bcf5f347c9f8';
-import { KUMOI_ISLES, KUMOI_ROADS, KUMOI_JUNCTIONS, KUMOI_POS, KUMOI_TOWN, STAR_TOWN } from './kumoi.js?v=bcf5f347c9f8';
-import { EARTH_OUT } from './earth.js?v=bcf5f347c9f8';
-import { VILLAGE_ROWS, VILLAGE_SPOTS, VILLAGE_ROOFS } from './c7s-village-rows.js?v=bcf5f347c9f8';
+import { T, TILE_INFO } from '../tiles.js?v=9cac4326539a';
+import { hash2 } from '../rng.js?v=9cac4326539a';
+import { npc } from './npc.js?v=9cac4326539a';
+import { parseRows16, wideTiles } from './past.js?v=9cac4326539a';
+import { KUMOI_ISLES, KUMOI_ROADS, KUMOI_JUNCTIONS, KUMOI_POS, KUMOI_TOWN, STAR_TOWN } from './kumoi.js?v=9cac4326539a';
+import { EARTH_OUT } from './earth.js?v=9cac4326539a';
+import { VILLAGE_ROWS, VILLAGE_SPOTS, VILLAGE_ROOFS } from './c7s-village-rows.js?v=9cac4326539a';
 import {
 C7S, ARRIVE7S, C7S_SEA, PRESENT_SEA, VILLAGE, LIGHT_WALL, LIGHT_DOOR, REEF_ZONE, REEF_SHIP, LETTER7S, LETTER7S_SIDE, WIN7S,
-} from './c7s-flags.js?v=bcf5f347c9f8';
-import { c7slArrive } from './c7s-light.js?v=bcf5f347c9f8';
+} from './c7s-flags.js?v=9cac4326539a';
+import { c7slArrive } from './c7s-light.js?v=9cac4326539a';
 
 export const C7S_SEA_NAME = '千年前のクモイの海';
 const V = (x, y) => ({ x: VILLAGE.x + x, y: VILLAGE.y + y });

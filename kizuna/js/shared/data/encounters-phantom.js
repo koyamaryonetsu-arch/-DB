@@ -4,7 +4,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=bcf5f347c9f8';
+import { registerVariant } from './variants.js?v=9cac4326539a';
 
 
 export const PHANTOM_VARIANTS = [registerVariant('mill_keeper', 'dark'), registerVariant('blackflame_knight', 'shadow'), registerVariant('shade_serpent', 'dark')];

@@ -7,7 +7,7 @@
 
 
 
-import { playC7iFx, C7I_FINE } from './battlefx-c7i.js?v=bcf5f347c9f8';
+import { playC7iFx, C7I_FINE } from './battlefx-c7i.js?v=9cac4326539a';
 
 const WATER = ['#7ad8e8', '#bff4ff', '#2a8aa8', '#ffffff'];
 const FIRE = ['#ff8a2a', '#ffe060', '#ff4a2a', '#ffffff'];

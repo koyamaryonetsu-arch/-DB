@@ -8,8 +8,8 @@
 
 
 
-import { el, ListMenu, toast } from './ui/dom.js?v=bcf5f347c9f8';
-import { TACTICS } from '../shared/ai.js?v=bcf5f347c9f8';
+import { el, ListMenu, toast } from './ui/dom.js?v=9cac4326539a';
+import { TACTICS } from '../shared/ai.js?v=9cac4326539a';
 
 
 export const TACTICS_CMD = Object.freeze({ label: '作戦', value: 'tactics', cls: 'k-tac', title: '作戦を変える（ターンは使わない）' });

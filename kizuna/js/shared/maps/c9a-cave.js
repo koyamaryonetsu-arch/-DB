@@ -4,12 +4,12 @@
 
 
 
-import { T } from '../tiles.js?v=bcf5f347c9f8';
-import { parseRows16 } from './past.js?v=bcf5f347c9f8';
-import { lightInfo } from './c9a-light.js?v=bcf5f347c9f8';
-import { CAVE_ROWS, B4_TRIAL } from './c9a-rows.js?v=bcf5f347c9f8';
-import { c9aChest } from '../data/items-c9a.js?v=bcf5f347c9f8';
-import { C9A, C9A_MAP, c9aCaveId, C9A_CAVE_FLOORS, C9A_SECRETS, C9A_ROPE, c9aSeen, C9A_TABLE, C9A_CHEST_IDS, C9A_TRACKS } from './c9a-flags.js?v=bcf5f347c9f8';
+import { T } from '../tiles.js?v=9cac4326539a';
+import { parseRows16 } from './past.js?v=9cac4326539a';
+import { lightInfo } from './c9a-light.js?v=9cac4326539a';
+import { CAVE_ROWS, B4_TRIAL } from './c9a-rows.js?v=9cac4326539a';
+import { c9aChest } from '../data/items-c9a.js?v=9cac4326539a';
+import { C9A, C9A_MAP, c9aCaveId, C9A_CAVE_FLOORS, C9A_SECRETS, C9A_ROPE, c9aSeen, C9A_TABLE, C9A_CHEST_IDS, C9A_TRACKS } from './c9a-flags.js?v=9cac4326539a';
 
 
 export const WELL9A = { x: 26, y: 106 };

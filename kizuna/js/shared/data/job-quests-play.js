@@ -5,16 +5,16 @@
 
 
 
-import { S, N } from './fq-common.js?v=bcf5f347c9f8';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=bcf5f347c9f8';
+import { S, N } from './fq-common.js?v=9cac4326539a';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=9cac4326539a';
 import {
 F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot, at, put, go, fly, rm, look, turn, W, later, hide, unhide, stageOn, stageOff, cast, uncast, hop, takeJob, nowJob,
-} from './jq-kit.js?v=bcf5f347c9f8';
+} from './jq-kit.js?v=9cac4326539a';
 import {
 MAG_MIRRORS, MAG_SEAL, MAG_LAMP, magFlag, magBeam, MON_BOX, MON_CELLS, MON_STONES, monFlag, monStones, monSlide, MON_HOLES, monHoleFlag,
 PER_GUESTS, PER_MOUND_OK, PER_MOUNDS, perFlag, BIZ_PARCELS, BIZ_PEOPLE, BIZ_HANDS, BIZ_MELT, BIZ_CRATES, bizCarry, bizGiven, bizCrate,
 KISHOU_SPOTS, KISHOU_CLOUD, kishouTry, KISHOU_PERCH, kishouPerch,
-} from './jq-puzzles.js?v=bcf5f347c9f8';
+} from './jq-puzzles.js?v=9cac4326539a';
 
 const mid = (x, y, dx = 0, dy = 0) => ({ x: x + 0.5 + dx, y: y + 0.5 + dy });
 const up = (p, lift) => ({ ...p, lift });

@@ -17,7 +17,7 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=bcf5f347c9f8';
+import { mat, ramp, TH } from './hero-raster.js?v=9cac4326539a';
 
 export const R86B_JOBS = ['tenkaichi_king', 'chaos_gunshi'];
 

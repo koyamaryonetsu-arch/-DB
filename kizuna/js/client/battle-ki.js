@@ -2,7 +2,7 @@
 
 
 
-import { KI_MAX } from '../shared/data/ki-r119.js?v=bcf5f347c9f8';
+import { KI_MAX } from '../shared/data/ki-r119.js?v=9cac4326539a';
 
 const CSS = `
 .b-mem .sts .bm.ki { color: #ffd23a; background: rgba(120, 80, 0, 0.35); font-weight: bold; letter-spacing: -0.05em; }

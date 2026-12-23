@@ -19,7 +19,7 @@
 
 
 
-import { drawDragonCrest, crestSimple } from './crest-shapes.js?v=bcf5f347c9f8';
+import { drawDragonCrest, crestSimple } from './crest-shapes.js?v=9cac4326539a';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);

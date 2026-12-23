@@ -1,8 +1,8 @@
 
 
 
-import { spr, txt, cloud, night, frame, smell, trace, spot, glitter, along, org, gnd, q, EASE } from './axfx-g6-lib.js?v=bcf5f347c9f8';
-import { rnd, angleOf } from './axkit.js?v=bcf5f347c9f8';
+import { spr, txt, cloud, night, frame, smell, trace, spot, glitter, along, org, gnd, q, EASE } from './axfx-g6-lib.js?v=9cac4326539a';
+import { rnd, angleOf } from './axkit.js?v=9cac4326539a';
 
 const PURPLE = '#a050e0', PURPLE2 = '#e0b8ff';
 const dizzy = (c, t, delay, life) => spr(c.fx, 'stars', { x: t.x, y: t.y - 20 * c.sz, delay, life, fin: 60, fout: 140 });

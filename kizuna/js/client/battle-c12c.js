@@ -3,12 +3,12 @@
 
 
 
-import { C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, BUBBLE_NAME, WAIDAM_NAME, WAIDAM_COLORS } from '../shared/data/monsters-c12c.js?v=bcf5f347c9f8';
-import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=bcf5f347c9f8';
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
-import { heroCanvas } from './render/hero.js?v=bcf5f347c9f8';
-import { equipKey } from './render/chars.js?v=bcf5f347c9f8';
-import { makeCanvas, ctxOf } from './render/pixel.js?v=bcf5f347c9f8';
+import { C12C_BUBBLEBOY, C12C_BALL, C12C_WAIDAM, BUBBLE_NAME, WAIDAM_NAME, WAIDAM_COLORS } from '../shared/data/monsters-c12c.js?v=9cac4326539a';
+import { ELEMENT_NAMES } from '../shared/data/abilities.js?v=9cac4326539a';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
+import { heroCanvas } from './render/hero.js?v=9cac4326539a';
+import { equipKey } from './render/chars.js?v=9cac4326539a';
+import { makeCanvas, ctxOf } from './render/pixel.js?v=9cac4326539a';
 
 
 export const WAIDAM_ART = ['c12c_waidam', 'c12c_waidam_blue', 'c12c_waidam_yellow'];

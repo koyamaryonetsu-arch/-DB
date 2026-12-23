@@ -6,8 +6,8 @@
 
 
 
-import { C9B, C9B_PILLARS, C9B_PILLAR_RADIUS, C9B_SPICA_LIGHT } from './c9b-flags.js?v=bcf5f347c9f8';
-import { UNDER_POS, UNDER_W, UNDER_H } from './c9b-rows.js?v=bcf5f347c9f8';
+import { C9B, C9B_PILLARS, C9B_PILLAR_RADIUS, C9B_SPICA_LIGHT } from './c9b-flags.js?v=9cac4326539a';
+import { UNDER_POS, UNDER_W, UNDER_H } from './c9b-rows.js?v=9cac4326539a';
 
 export const LIGHT_SPICA9B = C9B_SPICA_LIGHT; // スピカの 光（4マス）
 export const LIGHT_PILLAR9B = C9B_PILLAR_RADIUS; // ともった 柱（9マス）

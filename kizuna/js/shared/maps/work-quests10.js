@@ -14,9 +14,9 @@
 
 
 
-import { npc } from './npc.js?v=bcf5f347c9f8';
-import { C9C, C9C_MAP } from './c9c-flags.js?v=bcf5f347c9f8';
-import { C9D } from './c9d-flags.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=9cac4326539a';
+import { C9C, C9C_MAP } from './c9c-flags.js?v=9cac4326539a';
+import { C9D } from './c9d-flags.js?v=9cac4326539a';
 
 
 

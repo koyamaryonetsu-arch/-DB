@@ -1,8 +1,8 @@
 
 
 
-import { mat, matInfo, mixC, mixI, ramp, toHex, hex, OUTLINE } from './hero-raster.js?v=bcf5f347c9f8';
-import { MotionCanvas } from './hero-motion.js?v=bcf5f347c9f8';
+import { mat, matInfo, mixC, mixI, ramp, toHex, hex, OUTLINE } from './hero-raster.js?v=9cac4326539a';
+import { MotionCanvas } from './hero-motion.js?v=9cac4326539a';
 
 export const FINE_RES = 8;
 const LX = -0.48, LY = -0.62, LZ = 0.62;
@@ -113,6 +113,17 @@ constructor(mg = { l: 0, t: 0, b: 0 }) {
 super(FINE_RES, mg);
 this.fine = null; // 部品の くみ（hero-fine.js の fineKit）
 this.glazes = [];
+}
+
+probe(pad) {
+const t = new FineCanvas({ l: pad, t: pad, b: 0 });
+t.fine = this.fine;
+return t;
+}
+
+room() {
+const { l, t } = this.mg;
+return { ox: l, oy: t, x: Math.min(l, 4), y: Math.min(t, 5) };
 }
 
 wtex(tex, x, y) {

@@ -8,7 +8,7 @@
 
 
 
-import { sheet, drawClock, CLOCKS } from './tokei-rows.js?v=bcf5f347c9f8';
+import { sheet, drawClock, CLOCKS } from './tokei-rows.js?v=9cac4326539a';
 
 export const TH_W = 40, TH_H = 28;
 export const TH6_W = 42, TH6_H = 27; // 今の 星の塔 6階と おなじ

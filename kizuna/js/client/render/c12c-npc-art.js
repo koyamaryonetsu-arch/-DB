@@ -2,7 +2,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 export const C12C_NPC_LOOKS = {
 c12c_mio: { hair: '#3a6ac8', hairStyle: 'twin', skin: 0, outfit: 'dress', cloth: '#5ab8e8', female: true, small: true },

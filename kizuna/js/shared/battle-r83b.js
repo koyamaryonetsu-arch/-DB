@@ -20,9 +20,9 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=bcf5f347c9f8';
+import { JOBS } from './data/jobs.js?v=9cac4326539a';
 
-import { CUT_FLOOR } from './battle-r83a.js?v=bcf5f347c9f8';
+import { CUT_FLOOR } from './battle-r83a.js?v=9cac4326539a';
 
 export const ONI_STEP = 0.15;
 export const ONI_DRAIN = 0.06;

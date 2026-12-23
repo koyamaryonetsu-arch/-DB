@@ -6,8 +6,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
-import { prand } from './pixel.js?v=bcf5f347c9f8';
+import { T } from '../../shared/tiles.js?v=9cac4326539a';
+import { prand } from './pixel.js?v=9cac4326539a';
 
 
 const RT = { d: '#3e2814', b: '#6a4626', m: '#8a5e34', l: '#a87a48', hl: '#c89a62' };

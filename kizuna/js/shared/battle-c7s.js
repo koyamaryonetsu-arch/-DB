@@ -19,18 +19,18 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { C7_REEF, C7_LIGHT } from './data/monsters-c7s.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { C7_REEF, C7_LIGHT } from './data/monsters-c7s.js?v=9cac4326539a';
 
-import { atbRate } from './battle.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
-import { AUTO_GUARD } from './battle-ch6.js?v=bcf5f347c9f8';
-import { TRAP_KINDS, REACH } from './battle-earth.js?v=bcf5f347c9f8';
+import { atbRate } from './battle.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
+import { AUTO_GUARD } from './battle-ch6.js?v=9cac4326539a';
+import { TRAP_KINDS, REACH } from './battle-earth.js?v=9cac4326539a';
 
-import { bondTeams, breakTeam } from './battle-nocto.js?v=bcf5f347c9f8';
+import { bondTeams, breakTeam } from './battle-nocto.js?v=9cac4326539a';
 
-import { setupC7i, c7iTurnStart, c7iEffect, c7iPlan, c7iPub, c7iDamage, c7iKill } from './battle-c7i.js?v=bcf5f347c9f8';
+import { setupC7i, c7iTurnStart, c7iEffect, c7iPlan, c7iPub, c7iDamage, c7iKill } from './battle-c7i.js?v=9cac4326539a';
 
 export { C7_REEF, C7_LIGHT };
 export const BROADSIDE = 'm7r_broadside';

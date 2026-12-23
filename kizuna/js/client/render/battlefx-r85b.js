@@ -19,7 +19,7 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=bcf5f347c9f8';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=9cac4326539a';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const ease = (t) => t * t * (3 - 2 * t);

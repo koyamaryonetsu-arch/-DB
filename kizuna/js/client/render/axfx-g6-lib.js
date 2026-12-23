@@ -6,7 +6,7 @@
 
 
 
-import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash, rnd } from './axkit.js?v=bcf5f347c9f8';
+import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash, rnd } from './axkit.js?v=9cac4326539a';
 
 const TAU = Math.PI * 2;
 const backOut = (t) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };

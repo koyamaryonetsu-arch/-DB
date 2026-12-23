@@ -6,8 +6,8 @@
 
 
 
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=bcf5f347c9f8';
-import { ITEMS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=9cac4326539a';
+import { ITEMS, baseItemId } from './data/items.js?v=9cac4326539a';
 
 
 export function magNow(c) {

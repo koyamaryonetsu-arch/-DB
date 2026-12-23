@@ -6,9 +6,9 @@
 
 
 
-import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=bcf5f347c9f8';
-import { SONG } from '../shared/data/abilities-c9d.js?v=bcf5f347c9f8';
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { C9D_MU, C9D_MUMU } from '../shared/data/monsters-c9d.js?v=9cac4326539a';
+import { SONG } from '../shared/data/abilities-c9d.js?v=9cac4326539a';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
 
 
 export const C9D_OWN_TELE = [C9D_MU, C9D_MUMU];

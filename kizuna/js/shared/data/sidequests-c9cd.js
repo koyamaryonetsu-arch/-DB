@@ -13,8 +13,8 @@
 
 
 
-import { C9D_MU_NAME, C9D_MUMU_NAME, C9D } from '../maps/c9d-flags.js?v=bcf5f347c9f8';
-import { TOY9, BALL9, BALL9_WATA } from '../maps/c9cd-side.js?v=bcf5f347c9f8';
+import { C9D_MU_NAME, C9D_MUMU_NAME, C9D } from '../maps/c9d-flags.js?v=9cac4326539a';
+import { TOY9, BALL9, BALL9_WATA } from '../maps/c9cd-side.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

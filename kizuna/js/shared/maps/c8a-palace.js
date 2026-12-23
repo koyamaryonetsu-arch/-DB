@@ -11,16 +11,16 @@
 
 
 
-import { T } from '../tiles.js?v=bcf5f347c9f8';
-import { npc } from './npc.js?v=bcf5f347c9f8';
-import { parseRows16 } from './past.js?v=bcf5f347c9f8';
-import { C8A_ROWS, C8A_W, C8A_H } from './c8a-palace-rows.js?v=bcf5f347c9f8';
+import { T } from '../tiles.js?v=9cac4326539a';
+import { npc } from './npc.js?v=9cac4326539a';
+import { parseRows16 } from './past.js?v=9cac4326539a';
+import { C8A_ROWS, C8A_W, C8A_H } from './c8a-palace-rows.js?v=9cac4326539a';
 import {
 C8, PF8, MIRROR8, LETTER8, LETTER8_PALACE, NADIA4, VOICE7, WIN8, KING8, C7_FIELD_ID, SOUTH_ID, STAIR8,
 c8aMapId, C8A_FLOORS, C8A_NOW_FLOORS, C8A_REST, C8A_BOSS_FLOOR, C8A_PET_FLOOR,
-} from './c8a-flags.js?v=bcf5f347c9f8';
+} from './c8a-flags.js?v=9cac4326539a';
 
-import { C8A_TREASURE } from '../data/items-c8a.js?v=bcf5f347c9f8';
+import { C8A_TREASURE } from '../data/items-c8a.js?v=9cac4326539a';
 
 export { c8aMapId, C8A_FLOORS, C8A_NOW_FLOORS, C8A_REST, C8A_BOSS_FLOOR, C8A_W, C8A_H };
 export const C8A_PAST_MAPS = Array.from({ length: C8A_FLOORS }, (_, i) => c8aMapId(i + 1));

@@ -3,9 +3,9 @@
 
 
 
-import { BREED_MIN_LEVEL, RANKS, breedCandidates, breedCandMemo, breedPlus, bestiaryKnow, SPECIAL_KINDS } from './data/companions.js?v=bcf5f347c9f8';
-import { breedTrend, breedTrendMemo } from './breed-calc.js?v=bcf5f347c9f8';
-import { colorMon } from './data/variants.js?v=bcf5f347c9f8';
+import { BREED_MIN_LEVEL, RANKS, breedCandidates, breedCandMemo, breedPlus, bestiaryKnow, SPECIAL_KINDS } from './data/companions.js?v=9cac4326539a';
+import { breedTrend, breedTrendMemo } from './breed-calc.js?v=9cac4326539a';
+import { colorMon } from './data/variants.js?v=9cac4326539a';
 
 
 const KIND_ORDER = { four: 0, material: 1, special: 2, recipe: 3, same: 4, mix: 5, parent: 6, family: 7 };

@@ -1,8 +1,8 @@
 
 
 
-import { PAST_SHOP_WEAPONS, PAST_SHOP_ARMOR, PAST_SHOP_TOOLS } from './items-past.js?v=bcf5f347c9f8';
-import { addR81Shops } from './items-r81.js?v=bcf5f347c9f8';
+import { PAST_SHOP_WEAPONS, PAST_SHOP_ARMOR, PAST_SHOP_TOOLS } from './items-past.js?v=9cac4326539a';
+import { addR81Shops } from './items-r81.js?v=9cac4326539a';
 
 export const SHOPS_C7 = {
 c7_weapon: {

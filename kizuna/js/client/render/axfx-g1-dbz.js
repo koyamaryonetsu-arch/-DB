@@ -1,7 +1,7 @@
 
 
-import { org, selfAt, N, darken, bg, ball, kbeam, dome, mark, prop, fist, boom, path, ghost, hakaiFilm, dragon, disk, monkey, wind, fan, TAU, hash, lerp, clamp01 } from './axfx-g1-lib.js?v=bcf5f347c9f8';
-import { softGlow, disc } from './axkit.js?v=bcf5f347c9f8';
+import { org, selfAt, N, darken, bg, ball, kbeam, dome, mark, prop, fist, boom, path, ghost, hakaiFilm, dragon, disk, monkey, wind, fan, TAU, hash, lerp, clamp01 } from './axfx-g1-lib.js?v=9cac4326539a';
+import { softGlow, disc } from './axkit.js?v=9cac4326539a';
 
 
 const BLUE = { main: '#3aa8ff', glow: '#a8e4ff', core: '#ffffff', list: ['#ffffff', '#a8e4ff', '#3aa8ff'] };

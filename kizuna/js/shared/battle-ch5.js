@@ -13,35 +13,35 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { abilityFor } from './ability-label.js?v=bcf5f347c9f8';
-import { ITEMS } from './data/items.js?v=bcf5f347c9f8';
-import { mpCost, jobPower } from './stats.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { abilityFor } from './ability-label.js?v=9cac4326539a';
+import { ITEMS } from './data/items.js?v=9cac4326539a';
+import { mpCost, jobPower } from './stats.js?v=9cac4326539a';
 
-import { atbRate } from './battle.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
+import { atbRate } from './battle.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
 
-import { gaiaEffect, gaiaCond, gaiaKill, gaiaPlan, gaiaPub } from './battle-gaia.js?v=bcf5f347c9f8';
+import { gaiaEffect, gaiaCond, gaiaKill, gaiaPlan, gaiaPub } from './battle-gaia.js?v=9cac4326539a';
 
-import { noctoCond, noctoEffect, noctoCheck, noctoKill, noctoPlan, noctoPub } from './battle-nocto.js?v=bcf5f347c9f8';
+import { noctoCond, noctoEffect, noctoCheck, noctoKill, noctoPlan, noctoPub } from './battle-nocto.js?v=9cac4326539a';
 
-import { earthCond, earthEffect, earthKill, earthPlan, earthPub, earthTurnStart } from './battle-earth.js?v=bcf5f347c9f8';
+import { earthCond, earthEffect, earthKill, earthPlan, earthPub, earthTurnStart } from './battle-earth.js?v=9cac4326539a';
 
-import { finalCond, finalEffect, finalCheck, finalKill, finalPlan, finalPub, finalTurnStart } from './battle-final.js?v=bcf5f347c9f8';
+import { finalCond, finalEffect, finalCheck, finalKill, finalPlan, finalPub, finalTurnStart } from './battle-final.js?v=9cac4326539a';
 
-import { phantomCond, phantomEffect, phantomPlan, phantomPub, phantomTurnStart } from './battle-phantom.js?v=bcf5f347c9f8';
+import { phantomCond, phantomEffect, phantomPlan, phantomPub, phantomTurnStart } from './battle-phantom.js?v=9cac4326539a';
 
-import { ch6Cond, ch6Effect, ch6Plan, ch6Pub, ch6TurnStart } from './battle-ch6.js?v=bcf5f347c9f8';
+import { ch6Cond, ch6Effect, ch6Plan, ch6Pub, ch6TurnStart } from './battle-ch6.js?v=9cac4326539a';
 
-import { tokei6Kill } from './battle-tokei6.js?v=bcf5f347c9f8';
+import { tokei6Kill } from './battle-tokei6.js?v=9cac4326539a';
 
-import { c7Kill } from './battle-c7.js?v=bcf5f347c9f8';
+import { c7Kill } from './battle-c7.js?v=9cac4326539a';
 
-import { arenaCond, arenaEffect } from './battle-arena.js?v=bcf5f347c9f8';
+import { arenaCond, arenaEffect } from './battle-arena.js?v=9cac4326539a';
 
-import { phantomAEffect, phantomATurnStart } from './battle-phantom-a.js?v=bcf5f347c9f8';
-import { calcPhysCharge } from './battle-state-r134.js?v=bcf5f347c9f8'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
+import { phantomAEffect, phantomATurnStart } from './battle-phantom-a.js?v=9cac4326539a';
+import { calcPhysCharge } from './battle-state-r134.js?v=9cac4326539a'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 export const ARGOS = 'argos';
 export const JUDGE = 'm_argos_judge';

@@ -13,22 +13,22 @@
 
 
 
-import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=bcf5f347c9f8';
-import { C11D_OBJ } from './story-c11d.js?v=bcf5f347c9f8';
+import { PART4_C12A_OPEN, C12A_ACT0, C12A_LINE, C12A_GAMON, PART4_TITLE, C12_CHAPTER_TITLE, C12A_ACT_TITLE } from '../maps/c12a-flags.js?v=9cac4326539a';
+import { C11D_OBJ } from './story-c11d.js?v=9cac4326539a';
 
-import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=bcf5f347c9f8';
+import { applyCh12a, CH12A_PROGRESS, CH12A_OBJECTIVE_TARGETS, CH12A_OBJECTIVE_TALK, C12A_OBJ } from './story-c12a.js?v=9cac4326539a';
 
-import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=bcf5f347c9f8';
-import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=bcf5f347c9f8';
+import { PART4_C12B_OPEN, C12B_LINE } from '../maps/c12b-flags.js?v=9cac4326539a';
+import { applyCh12b, c12bTitleSteps, CH12B_PROGRESS, CH12B_OBJECTIVE_TARGETS, CH12B_OBJECTIVE_TALK, C12B_OBJ } from './story-c12b.js?v=9cac4326539a';
 
-import { PART4_C12C_OPEN, C12C_LINE } from '../maps/c12c-flags.js?v=bcf5f347c9f8';
-import { applyCh12c, c12cTitleSteps, CH12C_PROGRESS, CH12C_OBJECTIVE_TARGETS, CH12C_OBJECTIVE_TALK, C12C_OBJ } from './story-c12c.js?v=bcf5f347c9f8';
+import { PART4_C12C_OPEN, C12C_LINE } from '../maps/c12c-flags.js?v=9cac4326539a';
+import { applyCh12c, c12cTitleSteps, CH12C_PROGRESS, CH12C_OBJECTIVE_TARGETS, CH12C_OBJECTIVE_TALK, C12C_OBJ } from './story-c12c.js?v=9cac4326539a';
 
-import { PART4_C12D_OPEN, C12D_LINE } from '../maps/c12d-flags.js?v=bcf5f347c9f8';
-import { applyCh12d, c12dTitleSteps, CH12D_PROGRESS, CH12D_OBJECTIVE_TARGETS, CH12D_OBJECTIVE_TALK, C12D_OBJ } from './story-c12d.js?v=bcf5f347c9f8';
+import { PART4_C12D_OPEN, C12D_LINE } from '../maps/c12d-flags.js?v=9cac4326539a';
+import { applyCh12d, c12dTitleSteps, CH12D_PROGRESS, CH12D_OBJECTIVE_TARGETS, CH12D_OBJECTIVE_TALK, C12D_OBJ } from './story-c12d.js?v=9cac4326539a';
 
-import { anyKingdomOpen, kingdomsObjective } from './c13-kingdoms.js?v=bcf5f347c9f8';
-import { C13_KINGDOMS } from '../maps/c13-flags.js?v=bcf5f347c9f8';
+import { anyKingdomOpen, kingdomsObjective } from './c13-kingdoms.js?v=9cac4326539a';
+import { C13_KINGDOMS } from '../maps/c13-flags.js?v=9cac4326539a';
 
 
 

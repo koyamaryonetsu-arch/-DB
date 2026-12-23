@@ -4,10 +4,10 @@
 
 
 
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE } from './monsters-c10b.js?v=bcf5f347c9f8';
-import { C10B_BATTLE_B as C10B_BATTLE, C10B_TRACKS_B as C10B_TRACKS } from '../maps/c10b-flags.js?v=bcf5f347c9f8';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE } from './monsters-c10b.js?v=9cac4326539a';
+import { C10B_BATTLE_B as C10B_BATTLE, C10B_TRACKS_B as C10B_TRACKS } from '../maps/c10b-flags.js?v=9cac4326539a';
 
-import './boss-hints-c10b.js?v=bcf5f347c9f8';
+import './boss-hints-c10b.js?v=9cac4326539a';
 
 export const ENCOUNTERS_C10B = {
 t10b_blue_wet: [

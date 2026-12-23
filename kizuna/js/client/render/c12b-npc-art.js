@@ -4,7 +4,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 export const C12B_NPC_LOOKS = {
 c12b_toma: { hair: 5, hairStyle: 'short', skin: 1, outfit: 'robe', robeMain: '#2a4a6a', robeTrim: '#e8e0c0', beard: true, hat: 'cap', hatColor: '#2a3a5a', cane: true },

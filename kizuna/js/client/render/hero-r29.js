@@ -14,8 +14,8 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=bcf5f347c9f8';
-import { EYE_V } from './hero-face.js?v=bcf5f347c9f8';
+import { mat, ramp, TH } from './hero-raster.js?v=9cac4326539a';
+import { EYE_V } from './hero-face.js?v=9cac4326539a';
 
 const cl = (c, o = {}) => mat({ r: ramp(c, 4, o), th: o.th || TH.cloth });
 

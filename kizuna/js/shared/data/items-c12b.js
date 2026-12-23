@@ -10,7 +10,7 @@
 
 
 
-import { C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS } from './items-c12a.js?v=bcf5f347c9f8';
+import { C12A_SHOP_WEAPONS, C12A_SHOP_ARMOR, C12A_SHOP_TOOLS } from './items-c12a.js?v=9cac4326539a';
 
 
 export const C12B_PORT_ARMS = [...C12A_SHOP_WEAPONS, ...C12A_SHOP_ARMOR];

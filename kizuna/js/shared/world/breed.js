@@ -1,26 +1,26 @@
 
 
 
-import { MONSTERS } from '../data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from '../data/abilities.js?v=bcf5f347c9f8';
-import { ITEMS, SLOTS } from '../data/items.js?v=bcf5f347c9f8';
-import { MONSTER_FRIENDS, BREED_MIN_LEVEL, BREED_INHERIT_MAX, BREED_INHERIT_TOTAL, breedOutcome, bestiaryKnow, RANKS } from '../data/companions.js?v=bcf5f347c9f8';
-import { ougiLearn } from '../data/abilities-ougi.js?v=bcf5f347c9f8';
-import { computeStats, learnedAbilities, newMonsterCompanion, addItem, removeItem, itemCount } from '../stats.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from '../data/abilities.js?v=9cac4326539a';
+import { ITEMS, SLOTS } from '../data/items.js?v=9cac4326539a';
+import { MONSTER_FRIENDS, BREED_MIN_LEVEL, BREED_INHERIT_MAX, BREED_INHERIT_TOTAL, breedOutcome, bestiaryKnow, RANKS } from '../data/companions.js?v=9cac4326539a';
+import { ougiLearn } from '../data/abilities-ougi.js?v=9cac4326539a';
+import { computeStats, learnedAbilities, newMonsterCompanion, addItem, removeItem, itemCount } from '../stats.js?v=9cac4326539a';
 
-import { catchUpLevel } from '../stats.js?v=bcf5f347c9f8';
+import { catchUpLevel } from '../stats.js?v=9cac4326539a';
 
-import { hasKeyItem } from '../stats.js?v=bcf5f347c9f8';
-import { inheritBonus, breedForecast, makeLineage } from '../breed-calc.js?v=bcf5f347c9f8';
-import { ensureCompanions, companionOf, putInParty, afterRosterChange } from './party.js?v=bcf5f347c9f8';
+import { hasKeyItem } from '../stats.js?v=9cac4326539a';
+import { inheritBonus, breedForecast, makeLineage } from '../breed-calc.js?v=9cac4326539a';
+import { ensureCompanions, companionOf, putInParty, afterRosterChange } from './party.js?v=9cac4326539a';
 
-import { breedEntry, storedOf } from './party.js?v=bcf5f347c9f8';
+import { breedEntry, storedOf } from './party.js?v=9cac4326539a';
 
-import { VARIANT_KINDS, colorKinds } from '../data/variants.js?v=bcf5f347c9f8';
-import { COLOR_STONE } from '../data/breed-mix.js?v=bcf5f347c9f8';
+import { VARIANT_KINDS, colorKinds } from '../data/variants.js?v=9cac4326539a';
+import { COLOR_STONE } from '../data/breed-mix.js?v=9cac4326539a';
 
-import { MATERIAL_RECIPES } from '../data/companions.js?v=bcf5f347c9f8';
-import { breedParents, breedMatrix, breedMatrixJob, kidList, kidSummary, kidPairs } from '../breed-finder.js?v=bcf5f347c9f8';
+import { MATERIAL_RECIPES } from '../data/companions.js?v=9cac4326539a';
+import { breedParents, breedMatrix, breedMatrixJob, kidList, kidSummary, kidPairs } from '../breed-finder.js?v=9cac4326539a';
 
 
 

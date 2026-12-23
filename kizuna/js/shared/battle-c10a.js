@@ -21,13 +21,13 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js?v=bcf5f347c9f8';
-import { C10A_B as C10A } from './maps/c10a-flags.js?v=bcf5f347c9f8';
-import { TERU } from './data/abilities-c9b.js?v=bcf5f347c9f8';
-import { SONG } from './data/abilities-c9d.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js?v=9cac4326539a';
+import { C10A_B as C10A } from './maps/c10a-flags.js?v=9cac4326539a';
+import { TERU } from './data/abilities-c9b.js?v=9cac4326539a';
+import { SONG } from './data/abilities-c9d.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
 
 export const DRILLUP = 'm10t_drillup';
 export const DRILL = 'm10t_drill';

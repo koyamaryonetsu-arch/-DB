@@ -2,7 +2,7 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=bcf5f347c9f8';
+import { MAPS } from '../maps/index.js?v=9cac4326539a';
 
 
 export const CURSE_SPAWN = 2;

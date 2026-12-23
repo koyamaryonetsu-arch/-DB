@@ -4,7 +4,7 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=bcf5f347c9f8';
+import { MONSTERS } from './monsters.js?v=9cac4326539a';
 
 export const CURVE_KEYS = ['hp', 'str', 'def', 'mag', 'agi', 'exp', 'gold'];
 const MAX_LV = 150;

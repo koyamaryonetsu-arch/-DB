@@ -6,10 +6,11 @@
 
 
 
-import { RYU } from '../shared/data/abilities-r85b.js?v=bcf5f347c9f8';
-import { ABILITIES } from '../shared/data/abilities.js?v=bcf5f347c9f8';
-import { ryuSetOf, ryuMp } from '../shared/battle-r85b.js?v=bcf5f347c9f8';
-import { BW, BH } from './render/battlefx.js?v=bcf5f347c9f8';
+import { partyPt } from './battle-partyfx.js?v=9cac4326539a';
+import { RYU } from '../shared/data/abilities-r85b.js?v=9cac4326539a';
+import { ABILITIES } from '../shared/data/abilities.js?v=9cac4326539a';
+import { ryuSetOf, ryuMp } from '../shared/battle-r85b.js?v=9cac4326539a';
+import { BW, BH } from './render/battlefx.js?v=9cac4326539a';
 
 const CSS = `
 .menu .ryu-dot { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 50% 50% 50% 0; margin-right: 0.35em; vertical-align: -0.05em; border: 2px solid var(--ryu2, #fff); transform: rotate(-45deg); }
@@ -82,7 +83,8 @@ if (u?.r85bRui && ev.r85bRyu?.includes('rui')) view.glowStatus(u.id, RYU.rui.col
 
 if (ev.r85bRyu?.length) {
 const twin = !!ABILITIES[ev.ability]?.effect?.twin;
-view.fx.play(twin ? 'enjutsushi_sig' : 'r85b_call', [{ x: BW / 2, y: BH * 0.62 }], 'fire', { fromAlly: true });
+const me = view.c.get(ev.id);
+view.fx.play(twin ? 'enjutsushi_sig' : 'r85b_call', [me?.side === 'ally' ? partyPt(view, me) : { x: BW / 2, y: BH - 22 }], 'fire', { fromAlly: true });
 }
 const fx2 = ev.r85bTwin;
 if (!fx2?.anim) return;
@@ -91,7 +93,7 @@ const foes = ids.map((id) => view.c.get(id)).filter((c) => c && c.side === 'enem
 view.fx.at(Math.max(260, (hitDelay || 0) - 120), () => {
 if (view.destroyed) return;
 const pts = foes.map((c) => view.center(c)).filter(Boolean);
-view.fx.play(fx2.anim, pts.length ? pts : [{ x: BW / 2, y: BH * 0.62 }], 'fire', { fromAlly: true });
+view.fx.play(fx2.anim, pts.length ? pts : view.allies().map((t) => partyPt(view, t)), 'fire', { fromAlly: true });
 view.banner(`${RYU[ev.r85bRyu?.[1]]?.name || '火竜'}もやってきた！`, 'combo');
 view.game.audio.sfx('fire');
 });

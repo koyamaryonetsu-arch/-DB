@@ -7,7 +7,7 @@
 
 
 
-import { dragonArt } from './vehicle-r85b.js?v=bcf5f347c9f8';
+import { dragonArt } from './vehicle-r85b.js?v=9cac4326539a';
 
 const ID = 'hachiryu_hokage';
 

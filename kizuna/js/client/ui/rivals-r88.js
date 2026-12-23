@@ -3,10 +3,10 @@
 
 
 
-import { el, ListMenu, esc } from './dom.js?v=bcf5f347c9f8';
-import { backIndex } from '../../shared/choice-back.js?v=bcf5f347c9f8';
-import { rareNameHtml } from './rarity.js?v=bcf5f347c9f8';
-import { boardIconURL } from '../render/boards.js?v=bcf5f347c9f8';
+import { el, ListMenu, esc } from './dom.js?v=9cac4326539a';
+import { backIndex } from '../../shared/choice-back.js?v=9cac4326539a';
+import { rareNameHtml } from './rarity.js?v=9cac4326539a';
+import { boardIconURL } from '../render/boards.js?v=9cac4326539a';
 
 const STATE_TEXT = { won: '○勝った', next: 'つぎの相手', lock: 'まだ', need: 'じょうけん' }; // G15班: need … じょうけんが たりない（竜王のひ孫）
 

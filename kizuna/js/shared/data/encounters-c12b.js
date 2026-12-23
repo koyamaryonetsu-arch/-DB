@@ -3,10 +3,10 @@
 
 
 
-import { C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK } from './monsters-c12b.js?v=bcf5f347c9f8';
-import { C12B_BATTLE_B as C12B_BATTLE, C12B_TABLE_B as C12B_TABLE, C12B_TRACKS_B as C12B_TRACKS, C12B_BG_B as C12B_BG } from '../maps/c12b-flags.js?v=bcf5f347c9f8';
+import { C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK } from './monsters-c12b.js?v=9cac4326539a';
+import { C12B_BATTLE_B as C12B_BATTLE, C12B_TABLE_B as C12B_TABLE, C12B_TRACKS_B as C12B_TRACKS, C12B_BG_B as C12B_BG } from '../maps/c12b-flags.js?v=9cac4326539a';
 
-import './boss-hints-c12b.js?v=bcf5f347c9f8';
+import './boss-hints-c12b.js?v=9cac4326539a';
 
 export const ENCOUNTERS_C12B = {
 [C12B_TABLE.sea]: [

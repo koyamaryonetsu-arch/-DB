@@ -2,16 +2,16 @@
 
 
 
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=bcf5f347c9f8';
-import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=bcf5f347c9f8';
-import { comboAllowed, weaponOk } from '../shared/stats.js?v=bcf5f347c9f8';
-import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=bcf5f347c9f8';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=9cac4326539a';
+import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=9cac4326539a';
+import { comboAllowed, weaponOk } from '../shared/stats.js?v=9cac4326539a';
+import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=9cac4326539a';
 
-import { dualFor } from '../shared/ability-label.js?v=bcf5f347c9f8';
-import { faceURL } from './field.js?v=bcf5f347c9f8';
-import { targetText } from './ui/info.js?v=bcf5f347c9f8';
-import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=bcf5f347c9f8';
-import { BW, BH } from './render/battlefx.js?v=bcf5f347c9f8';
+import { dualFor } from '../shared/ability-label.js?v=9cac4326539a';
+import { faceURL } from './field.js?v=9cac4326539a';
+import { targetText } from './ui/info.js?v=9cac4326539a';
+import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=9cac4326539a';
+import { BW, BH } from './render/battlefx.js?v=9cac4326539a';
 
 const SECRET = '効果は？？？（一度使うと分かる）';
 
@@ -221,13 +221,11 @@ const ids = d.m || [d.a, d.b];
 const people = ids.map((id) => v.c.get(id)).map((x) => ({ name: x?.name || '', face: x ? faceURL({ look: x.look, job: x.job, eq: x.eq, mon: x.mon }) : '' }));
 const tempo = v.fxSpeed || 1;
 const n = ids.length;
-const ms = playDualCutin(v.stage, { id: d.id, name: d.name, people, tempo, el });
+const ms = playDualCutin(v.stage, { id: d.id, name: d.name, people, tempo, el, lit: () => tempo < 1.4 && v.fx.guard.ask('#ffffff', 0) }); // 速い 設定では 名前の 白い 光は やわらかく（すぐ あとに とどめの 光が 来る）
 const au = v.game.audio;
 au.sfx('dual');
 if (n >= 3) setTimeout(() => au.sfx('bond'), 260 / tempo);
 setTimeout(() => au.sfx(n >= 4 ? 'thunder' : 'smash'), (ms * 0.4));
-v.fx.flash = 200;
-v.fx.flashColor = '#ffffff';
 setTimeout(() => v.shake?.(320 + 80 * n, 4 + 2 * n), ms * 0.4);
 for (const id of ids) v.glowStatus(id, '#ffd66b');
 
@@ -235,7 +233,8 @@ setTimeout(() => {
 if (v.destroyed) return;
 const targets = (ev.fx?.targets || []).map((id) => v.c.get(id)).filter(Boolean);
 const foes = targets.filter((x) => x.side === 'enemy').map((x) => v.center(x)).filter(Boolean);
-const pts = foes.length ? foes : [{ x: BW / 2, y: BH * 0.62 }];
+const mates = targets.filter((x) => x.side === 'ally').map((x) => v.allyPt(x));
+const pts = foes.length ? foes : mates.length ? mates : [{ x: BW / 2, y: BH - 22 }];
 playDualFinale(v.fx, d.id, pts, n, BW, BH);
 const fin = { bolt: 'bolt', nova: 'blast', storm: 'wind', cross: 'crit', beam: 'blast', quake: 'smash', heal: 'heal', stage: 'buff', laugh: 'hirameki', siren: 'warn', spot: 'hirameki', gadgets: 'item', coins: 'coin', meteor: 'blast', matoi: 'crit' };
 au.sfx(fin[dualFxOf(d.id).finale] || (foes.length ? 'blast' : 'heal'));

@@ -6,7 +6,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 export const C11B_NPC_LOOKS = {
 c11b_folkF1: { hair: '#f0f0ff', hairStyle: 'long', skin: 0, outfit: 'robe', robeMain: '#e8e8ff', robeTrim: '#b8c0f0', female: true },

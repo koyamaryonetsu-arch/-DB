@@ -10,19 +10,19 @@
 
 
 
-import { C12D, C12D_ACT0, C12D_TRACKS, C12D_BATTLE, C12D_ACT_TITLE, C12_END_TITLE, C12D_NECKLACE } from '../maps/c12d-flags.js?v=bcf5f347c9f8';
+import { C12D, C12D_ACT0, C12D_TRACKS, C12D_BATTLE, C12D_ACT_TITLE, C12_END_TITLE, C12D_NECKLACE } from '../maps/c12d-flags.js?v=9cac4326539a';
 import {
 C12D_MAP, C12D_MARK, C12D_DRAGON_SHORT, C12D_BOSS_MON, C12D_CAPITAL, C12D_FIELD, C12D_PROMISE_ITEM, C12D_MESSENGER,
-} from '../maps/c12d-names.js?v=bcf5f347c9f8';
-import { OLDROOM_POS12D, CASTLE_STAIRS12D, PLAZA12D, PLAZA_SPOT12D, PROMISE_STONE12D, FIELD_CAVE12D, MT_POS12D, LAKE_POS12D } from '../maps/c12d-rows.js?v=bcf5f347c9f8';
-import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=bcf5f347c9f8';
-import { C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_GRANNY } from '../maps/c12c-names.js?v=bcf5f347c9f8';
-import { C12A_GANG, C12A_GANG_NAMES } from '../maps/c12a-names.js?v=bcf5f347c9f8';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=bcf5f347c9f8';
-import { MONSTERS } from './monsters.js?v=bcf5f347c9f8';
-import { ITEMS } from './items.js?v=bcf5f347c9f8';
-import { addItem, ownsItem } from '../stats.js?v=bcf5f347c9f8';
-import { mergeBossHints } from './boss-hints.js?v=bcf5f347c9f8';
+} from '../maps/c12d-names.js?v=9cac4326539a';
+import { OLDROOM_POS12D, CASTLE_STAIRS12D, PLAZA12D, PLAZA_SPOT12D, PROMISE_STONE12D, FIELD_CAVE12D, MT_POS12D, LAKE_POS12D } from '../maps/c12d-rows.js?v=9cac4326539a';
+import { CAPITAL_POS12C } from '../maps/c12c-rows.js?v=9cac4326539a';
+import { C12C_MIO, C12C_KING, C12C_DOCTOR_SHORT, C12C_GRANNY } from '../maps/c12c-names.js?v=9cac4326539a';
+import { C12A_GANG, C12A_GANG_NAMES } from '../maps/c12a-names.js?v=9cac4326539a';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=9cac4326539a';
+import { MONSTERS } from './monsters.js?v=9cac4326539a';
+import { ITEMS } from './items.js?v=9cac4326539a';
+import { addItem, ownsItem } from '../stats.js?v=9cac4326539a';
+import { mergeBossHints } from './boss-hints.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

@@ -8,29 +8,29 @@
 
 
 
-import { C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_SOLITUS, C8_WIND, C8_SHADOW } from '../shared/data/monsters-c8r.js?v=bcf5f347c9f8';
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_SOLITUS, C8_WIND, C8_SHADOW } from '../shared/data/monsters-c8r.js?v=9cac4326539a';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
 
-import { C9A_OWN_TELE, c9aSprite, c9aDraw, c9aPresent, c9aCmdItems, c9aCmdPick } from './battle-c9a.js?v=bcf5f347c9f8';
-import { C9B_OWN_TELE } from './battle-c9b.js?v=bcf5f347c9f8';
-import { C9C_OWN_TELE } from './battle-c9c.js?v=bcf5f347c9f8';
-import { C9D_OWN_TELE } from './battle-c9d.js?v=bcf5f347c9f8';
+import { C9A_OWN_TELE, c9aSprite, c9aDraw, c9aPresent, c9aCmdItems, c9aCmdPick } from './battle-c9a.js?v=9cac4326539a';
+import { C9B_OWN_TELE } from './battle-c9b.js?v=9cac4326539a';
+import { C9C_OWN_TELE } from './battle-c9c.js?v=9cac4326539a';
+import { C9D_OWN_TELE } from './battle-c9d.js?v=9cac4326539a';
 
-import { C10A_OWN_TELE } from './battle-c10a.js?v=bcf5f347c9f8';
+import { C10A_OWN_TELE } from './battle-c10a.js?v=9cac4326539a';
 
-import { C10B_OWN_TELE } from './battle-c10b.js?v=bcf5f347c9f8';
+import { C10B_OWN_TELE } from './battle-c10b.js?v=9cac4326539a';
 
-import { C10C_OWN_TELE } from './battle-c10c.js?v=bcf5f347c9f8';
+import { C10C_OWN_TELE } from './battle-c10c.js?v=9cac4326539a';
 
-import { C10D_OWN_TELE } from './battle-c10d.js?v=bcf5f347c9f8';
+import { C10D_OWN_TELE } from './battle-c10d.js?v=9cac4326539a';
 
-import { C11A_OWN_TELE } from './battle-c11a.js?v=bcf5f347c9f8';
+import { C11A_OWN_TELE } from './battle-c11a.js?v=9cac4326539a';
 
-import { C11B_OWN_TELE } from './battle-c11b.js?v=bcf5f347c9f8';
+import { C11B_OWN_TELE } from './battle-c11b.js?v=9cac4326539a';
 
-import { C11C_OWN_TELE } from './battle-c11c.js?v=bcf5f347c9f8';
+import { C11C_OWN_TELE } from './battle-c11c.js?v=9cac4326539a';
 
-import { C11D_OWN_TELE } from './battle-c11d.js?v=bcf5f347c9f8';
+import { C11D_OWN_TELE } from './battle-c11d.js?v=9cac4326539a';
 
 
 

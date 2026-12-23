@@ -9,11 +9,11 @@
 
 
 
-import { T, parseRows, TILE_INFO, LEGEND } from '../tiles.js?v=bcf5f347c9f8';
-import { fbm, hash2 } from '../rng.js?v=bcf5f347c9f8';
-import { npc } from './npc.js?v=bcf5f347c9f8';
-import { PLACES, BRIDGE_Y, LAKE, riverXAt } from './overworld.js?v=bcf5f347c9f8';
-import { PAST_TREASURE } from '../data/items-past.js?v=bcf5f347c9f8';
+import { T, parseRows, TILE_INFO, LEGEND } from '../tiles.js?v=9cac4326539a';
+import { fbm, hash2 } from '../rng.js?v=9cac4326539a';
+import { npc } from './npc.js?v=9cac4326539a';
+import { PLACES, BRIDGE_Y, LAKE, riverXAt } from './overworld.js?v=9cac4326539a';
+import { PAST_TREASURE } from '../data/items-past.js?v=9cac4326539a';
 
 
 

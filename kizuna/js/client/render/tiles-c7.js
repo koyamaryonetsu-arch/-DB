@@ -4,10 +4,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
-import { prand } from './pixel.js?v=bcf5f347c9f8';
+import { T } from '../../shared/tiles.js?v=9cac4326539a';
+import { prand } from './pixel.js?v=9cac4326539a';
 
-import { C7S_PAINTERS, C7S_FRAMES, C7S_SPEED, C7S_FLOOR_H, c7sBlockSpec, C7S_PROPS, C7S_PROPS_KEEP, C7S_THEMES } from './tiles-c7s.js?v=bcf5f347c9f8';
+import { C7S_PAINTERS, C7S_FRAMES, C7S_SPEED, C7S_FLOOR_H, c7sBlockSpec, C7S_PROPS, C7S_PROPS_KEEP, C7S_THEMES } from './tiles-c7s.js?v=9cac4326539a';
 
 const WA = { d: '#1e5a6a', b: '#2e7e8e', l: '#5ab0b8', w: '#d8f4f0' }; // みどりがかった 水
 const ST = { d: '#5a6458', b: '#8a9486', l: '#b4bcae', hl: '#dce2d4', ln: '#454c42' }; // みどりの 石

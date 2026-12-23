@@ -1,122 +1,122 @@
 
-import { HAND_NAMES, handPref, nextHand } from './hand.js?v=bcf5f347c9f8';
-import { layoutEditor, loadLayout, saveLayout } from './layout.js?v=bcf5f347c9f8';
-import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=bcf5f347c9f8';
+import { HAND_NAMES, handPref, nextHand } from './hand.js?v=9cac4326539a';
+import { layoutEditor, loadLayout, saveLayout } from './layout.js?v=9cac4326539a';
+import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js?v=9cac4326539a';
 
-import { r88Short } from '../../shared/gear-r88-view.js?v=bcf5f347c9f8';
+import { r88Short } from '../../shared/gear-r88-view.js?v=9cac4326539a';
 
-import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js?v=bcf5f347c9f8';
-import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js?v=bcf5f347c9f8';
-import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=bcf5f347c9f8';
+import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js?v=9cac4326539a';
+import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js?v=9cac4326539a';
+import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js?v=9cac4326539a';
 
-import './r106-css.js?v=bcf5f347c9f8';
+import './r106-css.js?v=9cac4326539a';
 
-import './r107-css.js?v=bcf5f347c9f8';
+import './r107-css.js?v=9cac4326539a';
 
-import './r114-css.js?v=bcf5f347c9f8';
-import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js?v=bcf5f347c9f8';
-import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js?v=bcf5f347c9f8';
+import './r114-css.js?v=9cac4326539a';
+import { hiraRow, HIRA_LEGEND_HTML } from './hira-view.js?v=9cac4326539a';
+import { ABILITIES, ELEMENT_NAMES, ELEMENT_ORDER, abilityRole } from '../../shared/data/abilities.js?v=9cac4326539a';
 
-import { abilityFor, dualForView } from '../../shared/ability-label.js?v=bcf5f347c9f8';
+import { abilityFor, dualForView } from '../../shared/ability-label.js?v=9cac4326539a';
 
-import { jobLabel } from '../../shared/job-label.js?v=bcf5f347c9f8';
+import { jobLabel } from '../../shared/job-label.js?v=9cac4326539a';
 
-import { nowBonusBox } from './job-bonus-view.js?v=bcf5f347c9f8';
-import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, waitOn } from '../../shared/battle.js?v=bcf5f347c9f8';
-import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js?v=bcf5f347c9f8';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=bcf5f347c9f8';
-import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js?v=bcf5f347c9f8';
-import { HIRAMEKI } from '../../shared/data/hirameki.js?v=bcf5f347c9f8';
-import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualMateNames, dualMateText } from '../../shared/data/dual.js?v=bcf5f347c9f8';
-import { addDualCss } from '../render/dualfx.js?v=bcf5f347c9f8';
-import { MONSTERS } from '../../shared/data/monsters.js?v=bcf5f347c9f8';
+import { nowBonusBox } from './job-bonus-view.js?v=9cac4326539a';
+import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, waitOn } from '../../shared/battle.js?v=9cac4326539a';
+import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js?v=9cac4326539a';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=9cac4326539a';
+import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js?v=9cac4326539a';
+import { HIRAMEKI } from '../../shared/data/hirameki.js?v=9cac4326539a';
+import { DUAL_TECHS, DUAL_ORDER, dualKnown, dualRelated, dualMateNames, dualMateText } from '../../shared/data/dual.js?v=9cac4326539a';
+import { addDualCss } from '../render/dualfx.js?v=9cac4326539a';
+import { MONSTERS } from '../../shared/data/monsters.js?v=9cac4326539a';
 
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=bcf5f347c9f8';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=bcf5f347c9f8';
-import { monsterDrops } from '../../shared/data/loot.js?v=bcf5f347c9f8';
-import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js?v=bcf5f347c9f8';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=9cac4326539a';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=9cac4326539a';
+import { monsterDrops } from '../../shared/data/loot.js?v=9cac4326539a';
+import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js?v=9cac4326539a';
 
-import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js?v=bcf5f347c9f8';
-import { TACTICS, tacticsItemHtml } from '../../shared/ai.js?v=bcf5f347c9f8';
-import { PLACES } from '../../shared/maps/overworld.js?v=bcf5f347c9f8';
-import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js?v=bcf5f347c9f8';
-import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js?v=bcf5f347c9f8';
-import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js?v=bcf5f347c9f8';
-import { T, TILE_INFO } from '../../shared/tiles.js?v=bcf5f347c9f8';
-import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js?v=bcf5f347c9f8';
+import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js?v=9cac4326539a';
+import { TACTICS, tacticsItemHtml } from '../../shared/ai.js?v=9cac4326539a';
+import { PLACES } from '../../shared/maps/overworld.js?v=9cac4326539a';
+import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js?v=9cac4326539a';
+import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js?v=9cac4326539a';
+import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js?v=9cac4326539a';
+import { T, TILE_INFO } from '../../shared/tiles.js?v=9cac4326539a';
+import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js?v=9cac4326539a';
 
 
-import { cmdOffList, offList } from '../../shared/cmd-off.js?v=bcf5f347c9f8';
-import { FAV_MAX, FAV_GROUPS, favApply, favFull, favFullText, favGroup, favCount, favAutoOrder, favIsAuto } from '../../shared/favorites.js?v=bcf5f347c9f8';
+import { cmdOffList, offList } from '../../shared/cmd-off.js?v=9cac4326539a';
+import { FAV_MAX, FAV_GROUPS, favApply, favFull, favFullText, favGroup, favCount, favAutoOrder, favIsAuto } from '../../shared/favorites.js?v=9cac4326539a';
 
-import { FAV_AUTO_LABEL, FAV_AUTO_INFO } from './r120-css.js?v=bcf5f347c9f8';
-import '../battle-buffs.js?v=bcf5f347c9f8';
-import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js?v=bcf5f347c9f8';
-import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js?v=bcf5f347c9f8';
-import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js?v=bcf5f347c9f8';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=bcf5f347c9f8';
-import { heroPreview, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js?v=bcf5f347c9f8';
-import { monsterCanvas } from '../render/monsters.js?v=bcf5f347c9f8';
-import { mapIconCanvas, boardIconURL } from '../render/boards.js?v=bcf5f347c9f8';
-import { medalItemRow, walletView } from './casino.js?v=bcf5f347c9f8';
-import { compareTeam, whoItems } from './counter.js?v=bcf5f347c9f8';
-import { faceURL } from '../field.js?v=bcf5f347c9f8';
-import { partyRows } from './hud.js?v=bcf5f347c9f8';
-import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js?v=bcf5f347c9f8';
-import { jqSubQuests } from '../../shared/data/job-quests.js?v=bcf5f347c9f8';
-import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js?v=bcf5f347c9f8';
-import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js?v=bcf5f347c9f8';
-import { memberTalk, talkFor } from '../../shared/data/party-talk.js?v=bcf5f347c9f8';
-import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js?v=bcf5f347c9f8';
+import { FAV_AUTO_LABEL, FAV_AUTO_INFO } from './r120-css.js?v=9cac4326539a';
+import '../battle-buffs.js?v=9cac4326539a';
+import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges, statChangesHtml, gearOwnStats, gearRowHtml, gearDetailHtml } from './info.js?v=9cac4326539a';
+import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js?v=9cac4326539a';
+import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js?v=9cac4326539a';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=9cac4326539a';
+import { heroPreview, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js?v=9cac4326539a';
+import { monsterCanvas } from '../render/monsters.js?v=9cac4326539a';
+import { mapIconCanvas, boardIconURL } from '../render/boards.js?v=9cac4326539a';
+import { medalItemRow, walletView } from './casino.js?v=9cac4326539a';
+import { compareTeam, whoItems } from './counter.js?v=9cac4326539a';
+import { faceURL } from '../field.js?v=9cac4326539a';
+import { partyRows } from './hud.js?v=9cac4326539a';
+import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js?v=9cac4326539a';
+import { jqSubQuests } from '../../shared/data/job-quests.js?v=9cac4326539a';
+import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js?v=9cac4326539a';
+import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js?v=9cac4326539a';
+import { memberTalk, talkFor } from '../../shared/data/party-talk.js?v=9cac4326539a';
+import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js?v=9cac4326539a';
 
-import { eggRows, eggDetail, openEgg } from './eggs.js?v=bcf5f347c9f8';
-import { rareNameHtml } from './rarity.js?v=bcf5f347c9f8';
+import { eggRows, eggDetail, openEgg } from './eggs.js?v=9cac4326539a';
+import { rareNameHtml } from './rarity.js?v=9cac4326539a';
 
-import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js?v=bcf5f347c9f8';
-import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js?v=bcf5f347c9f8';
-import { themeHex } from '../render/themes.js?v=bcf5f347c9f8';
-import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js?v=bcf5f347c9f8';
-import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js?v=bcf5f347c9f8';
-import { readErrLog, errLogText, clearErrLog } from '../errlog.js?v=bcf5f347c9f8';
-import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldskills.js?v=bcf5f347c9f8';
+import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js?v=9cac4326539a';
+import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js?v=9cac4326539a';
+import { themeHex } from '../render/themes.js?v=9cac4326539a';
+import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js?v=9cac4326539a';
+import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js?v=9cac4326539a';
+import { readErrLog, errLogText, clearErrLog } from '../errlog.js?v=9cac4326539a';
+import { fieldUsableAbilities, splitFieldAbilities } from '../../shared/fieldskills.js?v=9cac4326539a';
 
-import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js?v=bcf5f347c9f8';
+import { sortByStdPower, favSection, mergeSectionOrder, moveInGrid } from '../../shared/skill-sort.js?v=9cac4326539a';
 
-import { LEARN_SECS, learnedKindTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js?v=bcf5f347c9f8';
-import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js?v=bcf5f347c9f8';
-import './r69-css.js?v=bcf5f347c9f8';
+import { LEARN_SECS, learnedKindTabs, pickLearnTab, nextLearnTab } from '../../shared/skill-view.js?v=9cac4326539a';
+import { MENU_VIEWS, SIMPLE_NOTE, menuSimple, menuViewOf, simpleLearnGroups } from '../../shared/menu-view.js?v=9cac4326539a';
+import './r69-css.js?v=9cac4326539a';
 
-import './r111-css.js?v=bcf5f347c9f8';
-import { bindForgeViewer } from './forge.js?v=bcf5f347c9f8';
-import './r35-css.js?v=bcf5f347c9f8';
-import { newsView } from './news.js?v=bcf5f347c9f8';
+import './r111-css.js?v=9cac4326539a';
+import { bindForgeViewer } from './forge.js?v=9cac4326539a';
+import './r35-css.js?v=9cac4326539a';
+import { newsView } from './news.js?v=9cac4326539a';
 
-import { openSoundTest } from './soundtest.js?v=bcf5f347c9f8';
+import { openSoundTest } from './soundtest.js?v=9cac4326539a';
 
-import { askSection, askView } from './subquest-hints.js?v=bcf5f347c9f8';
+import { askSection, askView } from './subquest-hints.js?v=9cac4326539a';
 
-import { qvSection, qvView } from './quests-v2.js?v=bcf5f347c9f8';
-import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js?v=bcf5f347c9f8';
-import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js?v=bcf5f347c9f8';
-import { hasUnreadNews } from '../../shared/data/news.js?v=bcf5f347c9f8';
-import { vehicleMenuView } from './vehicles.js?v=bcf5f347c9f8';
+import { qvSection, qvView } from './quests-v2.js?v=9cac4326539a';
+import { qvHasList, QV_PREP_NAMES } from '../../shared/data/quests-v2.js?v=9cac4326539a';
+import { hasNewAsk, availableSubQuests } from '../../shared/data/subquest-hints.js?v=9cac4326539a';
+import { hasUnreadNews } from '../../shared/data/news.js?v=9cac4326539a';
+import { vehicleMenuView } from './vehicles.js?v=9cac4326539a';
 
-import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js?v=bcf5f347c9f8';
+import { jobLevelText, trialStatusBox, trialQuestBox } from './job-trials.js?v=9cac4326539a';
 
-import { canGift, giftFlow } from './gift.js?v=bcf5f347c9f8';
+import { canGift, giftFlow } from './gift.js?v=9cac4326539a';
 
-import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js?v=bcf5f347c9f8';
-import { openStampEditor } from './stamps.js?v=bcf5f347c9f8';
+import { quickItemOf, quickUseOf, quickList, quickLabel, QUICK_PADS, quickPadOf, quickPadName } from '../../shared/data/quick-item.js?v=9cac4326539a';
+import { openStampEditor } from './stamps.js?v=9cac4326539a';
 
-import { familyBoardView, hasBoardUnread } from './family-board.js?v=bcf5f347c9f8';
+import { familyBoardView, hasBoardUnread } from './family-board.js?v=9cac4326539a';
 
-import { phantomBookView } from './phantom-book.js?v=bcf5f347c9f8';
+import { phantomBookView } from './phantom-book.js?v=9cac4326539a';
 
-import { shioriPreview, openShiori } from './shiori.js?v=bcf5f347c9f8';
+import { shioriPreview, openShiori } from './shiori.js?v=9cac4326539a';
 
-import { missionsPreview, openMissions, prefetchMissions } from './missions.js?v=bcf5f347c9f8';
+import { missionsPreview, openMissions, prefetchMissions } from './missions.js?v=9cac4326539a';
 
-import { drawC11cMini } from '../c11c-view.js?v=bcf5f347c9f8';
+import { drawC11cMini } from '../c11c-view.js?v=9cac4326539a';
 
 
 const LOOK_HELP = '見た目だけを、持っている装備に変える（強さは変わらない）\n職業で装備できない物も選べる。「装備なし」も選べる';

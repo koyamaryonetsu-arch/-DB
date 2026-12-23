@@ -20,7 +20,7 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=bcf5f347c9f8';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=9cac4326539a';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -208,7 +208,8 @@ fx.arrows(me.x, me.y - 6, '#9ad8ff', true, 3, 260);
 return true;
 }
 case 'r84a_cheer': {
-fx.shock(me.x, me.y, { r0: 8, r1: 90, color: '#ffb05a', w: 3, delay: 0, life: 560, sy: 0.5 });
+const mx = targets.reduce((s, t) => s + t.x, 0) / targets.length;
+fx.shock(mx, me.y, { r0: 8, r1: targets.length > 1 ? 120 : 90, color: '#ffb05a', w: 3, delay: 0, life: 560, sy: targets.length > 1 ? 0.22 : 0.5 });
 for (const t of targets) fx.arrows(t.x, t.y - 6, '#ffb05a', true, 2, 260);
 return true;
 }

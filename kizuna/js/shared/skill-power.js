@@ -3,12 +3,12 @@
 
 
 
-import { abilityFor } from './ability-label.js?v=bcf5f347c9f8';
-import { computeStats, jobPower } from './stats.js?v=bcf5f347c9f8';
+import { abilityFor } from './ability-label.js?v=9cac4326539a';
+import { computeStats, jobPower } from './stats.js?v=9cac4326539a';
 
-import { genkiTotal } from './battle-genki.js?v=bcf5f347c9f8';
+import { genkiTotal } from './battle-genki.js?v=9cac4326539a';
 
-import { powScaleOf } from './pow-scale.js?v=bcf5f347c9f8';
+import { powScaleOf } from './pow-scale.js?v=9cac4326539a';
 
 
 export const fmtMult = (x) => (x < 0.995 ? (Math.round(x * 100) / 100).toString() : (Math.round(x * 10) / 10).toFixed(1));

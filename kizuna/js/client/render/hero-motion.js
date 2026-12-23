@@ -5,7 +5,7 @@
 
 
 
-import { HeroCanvas } from './hero-raster.js?v=bcf5f347c9f8';
+import { HeroCanvas } from './hero-raster.js?v=9cac4326539a';
 
 const TAU = Math.PI * 2;
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);

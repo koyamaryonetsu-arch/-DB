@@ -7,9 +7,9 @@
 
 
 
-import { C13_KINGDOMS, C13_ACT0, C13_KINGDOM_COUNT } from '../maps/c13-flags.js?v=bcf5f347c9f8';
+import { C13_KINGDOMS, C13_ACT0, C13_KINGDOM_COUNT } from '../maps/c13-flags.js?v=9cac4326539a';
 
-import { PART4_C13D_OPEN, C13D_GO_OBJ, C13D } from '../maps/c13d-flags.js?v=bcf5f347c9f8';
+import { PART4_C13D_OPEN, C13D_GO_OBJ, C13D } from '../maps/c13d-flags.js?v=9cac4326539a';
 
 export const C13_GO_HEAD = '四つの王国をめぐろう';
 

@@ -6,9 +6,9 @@
 
 
 
-import { fit, spark, snowflake } from './ch3-draw.js?v=bcf5f347c9f8';
+import { fit, spark, snowflake } from './ch3-draw.js?v=9cac4326539a';
 
-import { addC8aArt } from './c8a-art.js?v=bcf5f347c9f8';
+import { addC8aArt } from './c8a-art.js?v=9cac4326539a';
 
 const EYE = ['#ffffff', '#1a1026'];
 

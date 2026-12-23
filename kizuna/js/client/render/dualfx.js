@@ -8,7 +8,7 @@
 
 
 
-import { AX_DUAL_CUT_MS } from '../../shared/ax-time.js?v=bcf5f347c9f8';
+import { AX_DUAL_CUT_MS } from '../../shared/ax-time.js?v=9cac4326539a';
 
 
 export const DUAL_FX = {
@@ -130,7 +130,9 @@ st.textContent = `
 .dfx.n4 .dfx-title small { color: #ffd66b; }
 .dfx-word { position: absolute; right: 4%; top: 4%; font-size: var(--fs-big, 1.3em); font-weight: bold; color: #fff; transform: rotate(8deg);
   text-shadow: 2px 2px 0 #000, 0 0 10px var(--c1); animation: dfx-word calc(var(--t) * .45) cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--t) * .55); }
-.dfx-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: dfx-flash .35s ease-out forwards; animation-delay: calc(var(--t) * .38); }
+.dfx-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.dfx-flash.lit { animation: dfx-flash .35s ease-out forwards; }
+.dfx-flash.soft { animation: dfx-soft .45s ease-in-out forwards; }
 .dfx-st { position: absolute; width: .7em; height: .7em; background: var(--c2); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   animation: dfx-tw .6s ease-in-out 4 alternate both; animation-delay: var(--d); opacity: 0; }
 .dfx-out { animation: dfx-out .3s ease-in forwards; }
@@ -141,6 +143,7 @@ st.textContent = `
 @keyframes dfx-slam { from { transform: translateX(-50%) scale(2.6); opacity: 0; } 60% { opacity: 1; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
 @keyframes dfx-word { from { transform: rotate(8deg) scale(.2); opacity: 0; } to { transform: rotate(8deg) scale(1); opacity: 1; } }
 @keyframes dfx-flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes dfx-soft { 0% { opacity: 0; } 30% { opacity: .12; } 100% { opacity: 0; } }
 @keyframes dfx-tw { from { transform: scale(.3) rotate(0deg); opacity: 0; } to { transform: scale(1.2) rotate(45deg); opacity: 1; } }
 @keyframes dfx-out { to { opacity: 0; } }
 #battle .b-cmd .menu:has(> .item.k-dualopt) { grid-template-columns: minmax(0, 1fr); }
@@ -154,7 +157,8 @@ document.head.append(st);
 
 
 
-export function playDualCutin(stage, { id, name, people, tempo = 1, el }) {
+
+export function playDualCutin(stage, { id, name, people, tempo = 1, el, lit = null }) {
 addCss();
 const n = Math.max(2, Math.min(4, people.length));
 const fx = dualFxOf(id);
@@ -172,7 +176,8 @@ return box;
 }));
 root.append(el('div', { class: 'dfx-bg' }), el('div', { class: 'dfx-rays' }));
 if (n >= 3) root.append(el('div', { class: 'dfx-band2' }), el('div', { class: 'dfx-band2 b' }));
-root.append(el('div', { class: 'dfx-band' }), row, el('div', { class: 'dfx-flash' }),
+const white = el('div', { class: 'dfx-flash' });
+root.append(el('div', { class: 'dfx-band' }), row, white,
 el('div', { class: 'dfx-title' }, el('small', { text: label }), el('b', { text: name })));
 if (fx.word) root.append(el('div', { class: 'dfx-word', text: fx.word }));
 
@@ -186,6 +191,7 @@ root.append(s);
 }
 }
 stage.append(root);
+setTimeout(() => white.classList.add(!lit || lit() ? 'lit' : 'soft'), (ms + 400 / tempo) * 0.38);
 setTimeout(() => root.classList.add('dfx-out'), ms + 100 / tempo);
 setTimeout(() => root.remove(), ms + 450 / tempo);
 return ms;

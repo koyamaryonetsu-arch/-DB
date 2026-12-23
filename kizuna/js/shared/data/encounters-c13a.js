@@ -4,10 +4,10 @@
 
 
 
-import { C13A_PACK, C13A_MOG, C13A_PERO, C13A_GRINCHO } from './monsters-c13a.js?v=bcf5f347c9f8';
-import { C13A_BATTLE_B as C13A_BATTLE, C13A_TABLE_B as C13A_TABLE, C13A_TRACKS_B as C13A_TRACKS, C13A_BG_B as C13A_BG } from '../maps/c13a-flags.js?v=bcf5f347c9f8';
+import { C13A_PACK, C13A_MOG, C13A_PERO, C13A_GRINCHO } from './monsters-c13a.js?v=9cac4326539a';
+import { C13A_BATTLE_B as C13A_BATTLE, C13A_TABLE_B as C13A_TABLE, C13A_TRACKS_B as C13A_TRACKS, C13A_BG_B as C13A_BG } from '../maps/c13a-flags.js?v=9cac4326539a';
 
-import './boss-hints-c13a.js?v=bcf5f347c9f8';
+import './boss-hints-c13a.js?v=9cac4326539a';
 
 export const ENCOUNTERS_C13A = {
 [C13A_TABLE.road]: [

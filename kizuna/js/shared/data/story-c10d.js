@@ -12,20 +12,20 @@
 import {
 C10D, C10D_ACT3, C10D_GATES, C10D_WELLS, C10D_BLESS, C10D_BLESS_NAMES, C10D_PED, C10D_MAP, C10D_BATTLE, C10D_GATE_BATTLES,
 C10D_BOSS_MON, C10D_MON, C10D_MIRROR_NAME, C10D_MIRROR_SHORT, C10D_TRACKS, NOTE_DO,
-} from '../maps/c10d-flags.js?v=bcf5f347c9f8';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=bcf5f347c9f8';
-import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=bcf5f347c9f8';
-import { C9D_TRACKS } from '../maps/c9d-flags.js?v=bcf5f347c9f8';
+} from '../maps/c10d-flags.js?v=9cac4326539a';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=9cac4326539a';
+import { ALGOL, ALGOL_NAME } from '../maps/c9c-flags.js?v=9cac4326539a';
+import { C9D_TRACKS } from '../maps/c9d-flags.js?v=9cac4326539a';
 import {
 STAIR1_POS, STAIR2_POS, STAIR3_POS, SUMMIT_POS, TOWER1_GOLD10D, TOP_SKYSTAIR10D, HILL_SPOT10D, HILL_BRIDGE10D, HILL_STATUES10D,
 PED_DO10D, PED8_10D,
-} from '../maps/c10d-rows.js?v=bcf5f347c9f8';
-import { PEDESTALS9C } from '../maps/c9c.js?v=bcf5f347c9f8';
-import { MONSTERS } from './monsters.js?v=bcf5f347c9f8';
-import { mergeBossHints } from './boss-hints.js?v=bcf5f347c9f8';
-import { SHOPS } from './shops.js?v=bcf5f347c9f8';
-import { C10D_SHOP_ADD } from './items-c10d.js?v=bcf5f347c9f8';
-import { SHOP10C_CRATER } from './story-c10c.js?v=bcf5f347c9f8';
+} from '../maps/c10d-rows.js?v=9cac4326539a';
+import { PEDESTALS9C } from '../maps/c9c.js?v=9cac4326539a';
+import { MONSTERS } from './monsters.js?v=9cac4326539a';
+import { mergeBossHints } from './boss-hints.js?v=9cac4326539a';
+import { SHOPS } from './shops.js?v=9cac4326539a';
+import { C10D_SHOP_ADD } from './items-c10d.js?v=9cac4326539a';
+import { SHOP10C_CRATER } from './story-c10c.js?v=9cac4326539a';
 
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);

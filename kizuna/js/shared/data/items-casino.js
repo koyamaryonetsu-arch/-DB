@@ -1,8 +1,8 @@
 
 
 
-import { ITEMS_CASINO_R37, CASINO_R37_KANA } from './items-casino-r37.js?v=bcf5f347c9f8';
-import { ITEMS_SUGOROKU_R50, SUGOROKU_R50_KANA } from './items-sugoroku-r50.js?v=bcf5f347c9f8';
+import { ITEMS_CASINO_R37, CASINO_R37_KANA } from './items-casino-r37.js?v=9cac4326539a';
+import { ITEMS_SUGOROKU_R50, SUGOROKU_R50_KANA } from './items-sugoroku-r50.js?v=9cac4326539a';
 
 export const ITEMS_CASINO = {
 

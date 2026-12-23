@@ -8,10 +8,10 @@
 
 
 
-import { DUNA_POS, CASTLE_PLATES, CASTLE_GATE_FLAG, SANDSEA_POS } from '../maps/duna.js?v=bcf5f347c9f8';
-import { GUESTS } from './shops.js?v=bcf5f347c9f8';
-import { CH4_GUESTS } from './items-ch4.js?v=bcf5f347c9f8';
-import { innSteps } from './inn.js?v=bcf5f347c9f8';
+import { DUNA_POS, CASTLE_PLATES, CASTLE_GATE_FLAG, SANDSEA_POS } from '../maps/duna.js?v=9cac4326539a';
+import { GUESTS } from './shops.js?v=9cac4326539a';
+import { CH4_GUESTS } from './items-ch4.js?v=9cac4326539a';
+import { innSteps } from './inn.js?v=9cac4326539a';
 
 
 Object.assign(GUESTS, CH4_GUESTS);

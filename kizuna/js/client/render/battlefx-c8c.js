@@ -6,7 +6,8 @@
 
 
 
-import { playC8rFx, C8R_FINE } from './battlefx-c8r.js?v=bcf5f347c9f8';
+import { playE2Boss } from './battlefx-r137e.js?v=9cac4326539a';
+import { playC8rFx, C8R_FINE } from './battlefx-c8r.js?v=9cac4326539a';
 
 const FIRE = ['#ff8a2a', '#ffe06a', '#e0301a', '#ffffff'];
 const MAGIC = ['#ff7ae0', '#9ae6ff', '#fff6a0', '#ffffff'];
@@ -333,20 +334,7 @@ fx.shock(W / 2, H * 0.35, { r0: 10, r1: 150, color: '#9a4ae0', w: 4, life: 700 }
 for (const t of targets) fx.arrows(t.x, t.y - 8, '#e0b0ff', false, 3, 200);
 return true;
 
-case 'c8w_gigafire': {
-const c = opts.from || { x: W * 0.5, y: H * 0.3 };
-fx.tintAt('rgba(120,20,0,0.65)', 2200);
-fx.vignette?.('#e0301a', 1700, 0.6);
-fx.converge(c.x, c.y, { colors: FIRE, n: 24, r: 50, life: 600 });
-for (let i = 0; i < 20; i++) fx.drop(W * (i / 20), 0, { color: FIRE[i % 3], vx: (i % 5 - 2) * 10, vy: 90, g: 220, size: 2.4, delay: 600 + i * 30, life: 800 });
-for (const [i, t] of targets.entries()) {
-fx.pillar(t.x, t.y + 6, '#ff4a2a', { w: 18, h: 60, life: 700, delay: 900 + i * 60, edge: '#ffe06a' });
-fx.impact(t.x, t.y, { r: 28, color: '#ffe06a', delay: 960 + i * 60 });
-}
-fx.flashAt(200, 'rgba(255,210,140,0.55)', 900);
-fx.hitStop(260, 980, 2.8);
-return true;
-}
+case 'c8w_gigafire': return playE2Boss(fx, anim, targets, opts); // 第137回: battlefx-r137e.js
 
 default:
 return playC8rFx(fx, anim, targets, element, opts, W, H);

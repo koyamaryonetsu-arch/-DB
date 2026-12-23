@@ -3,7 +3,7 @@
 
 
 
-import { playTokei6Fx } from './battlefx-tokei6.js?v=bcf5f347c9f8';
+import { playTokei6Fx } from './battlefx-tokei6.js?v=9cac4326539a';
 
 const BRASS = ['#d8a040', '#f0d080', '#8a6a3a', '#ffffff'];
 const IRON = ['#7a8090', '#c8ccd8', '#4a4e5a'];

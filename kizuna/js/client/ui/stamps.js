@@ -2,10 +2,10 @@
 
 
 
-import { el, ListMenu, askText, confirmBox } from './dom.js?v=bcf5f347c9f8';
+import { el, ListMenu, askText, confirmBox } from './dom.js?v=9cac4326539a';
 import {
 STAMP_SLOTS, STAMP_LEN, stampPresetsOf, DEFAULT_STAMPS, stampsOf, cleanStampText, putStamp, dropStamp, moveStamp,
-} from '../../shared/data/stamps.js?v=bcf5f347c9f8';
+} from '../../shared/data/stamps.js?v=9cac4326539a';
 
 const Z = 8; // メニューの えらぶ まど（4・5）より 前、たしかめる まど（20）より うしろ
 

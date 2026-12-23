@@ -2,7 +2,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 export const C13D_NPC_LOOKS = {};
 

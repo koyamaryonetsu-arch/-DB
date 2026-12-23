@@ -10,7 +10,7 @@
 
 
 
-import { PERK_TEXT } from './items-r31.js?v=bcf5f347c9f8';
+import { PERK_TEXT } from './items-r31.js?v=9cac4326539a';
 
 export const PURSE_ID = 'r81_purse';
 export const VAULT_ID = 'r81_vault';

@@ -4,8 +4,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
-import { prand } from './pixel.js?v=bcf5f347c9f8';
+import { T } from '../../shared/tiles.js?v=9cac4326539a';
+import { prand } from './pixel.js?v=9cac4326539a';
 
 const PEARL = { d: '#c89aa0', b: '#f0c8c0', l: '#fbe4dc', hl: '#fff6f0' };
 function shellFloor(p, v) {

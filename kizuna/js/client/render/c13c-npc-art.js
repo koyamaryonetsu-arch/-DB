@@ -2,7 +2,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 export const C13C_NPC_LOOKS = {
 c13c_king: { hair: '#e8e8f0', hairStyle: 'short', skin: 0, outfit: 'robe', robeMain: '#4a8ac8', robeTrim: '#f4f0e0', beard: true, hat: 'crown' },

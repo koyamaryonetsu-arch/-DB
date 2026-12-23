@@ -7,8 +7,8 @@
 
 
 
-import { C10R_TAMAGON, C10G_MOLD } from '../shared/data/monsters-c10a.js?v=bcf5f347c9f8';
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { C10R_TAMAGON, C10G_MOLD } from '../shared/data/monsters-c10a.js?v=9cac4326539a';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
 
 
 export const C10A_OWN_TELE = [C10R_TAMAGON, C10G_MOLD];

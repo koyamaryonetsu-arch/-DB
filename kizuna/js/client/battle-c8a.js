@@ -9,11 +9,11 @@
 
 
 
-import { C8_PET, C8_JAFAR } from '../shared/data/monsters-c8a.js?v=bcf5f347c9f8';
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
-import { el } from './ui/dom.js?v=bcf5f347c9f8';
+import { C8_PET, C8_JAFAR } from '../shared/data/monsters-c8a.js?v=9cac4326539a';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
+import { el } from './ui/dom.js?v=9cac4326539a';
 
-import { C8B_OWN_TELE, c8bSprite, c8bDraw, c8bPresent } from './battle-c8b.js?v=bcf5f347c9f8';
+import { C8B_OWN_TELE, c8bSprite, c8bDraw, c8bPresent } from './battle-c8b.js?v=9cac4326539a';
 
 
 export const C8A_OWN_TELE = [C8_PET, C8_JAFAR, ...C8B_OWN_TELE];

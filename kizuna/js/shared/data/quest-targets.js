@@ -4,28 +4,28 @@
 
 
 
-import { MAPS, condOk } from '../maps/index.js?v=bcf5f347c9f8';
-import { T } from '../tiles.js?v=bcf5f347c9f8';
-import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js?v=bcf5f347c9f8';
-import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js?v=bcf5f347c9f8';
-import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js?v=bcf5f347c9f8';
-import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js?v=bcf5f347c9f8';
-import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js?v=bcf5f347c9f8';
-import { CH6_OBJECTIVE_TARGETS } from './story-ch6.js?v=bcf5f347c9f8';
-import { CH7_OBJECTIVE_TARGETS } from './story-c7.js?v=bcf5f347c9f8';
-import { CH8_OBJECTIVE_TARGETS } from './story-c8.js?v=bcf5f347c9f8';
-import { CH9_OBJECTIVE_TARGETS } from './story-c9.js?v=bcf5f347c9f8';
-import { CH10_OBJECTIVE_TARGETS } from './story-c10.js?v=bcf5f347c9f8';
-import { CH11_OBJECTIVE_TARGETS } from './story-c11.js?v=bcf5f347c9f8';
-import { CH12_OBJECTIVE_TARGETS } from './story-c12.js?v=bcf5f347c9f8';
-import { CH13_OBJECTIVE_TARGETS } from './story-c13.js?v=bcf5f347c9f8';
+import { MAPS, condOk } from '../maps/index.js?v=9cac4326539a';
+import { T } from '../tiles.js?v=9cac4326539a';
+import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js?v=9cac4326539a';
+import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js?v=9cac4326539a';
+import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js?v=9cac4326539a';
+import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js?v=9cac4326539a';
+import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js?v=9cac4326539a';
+import { CH6_OBJECTIVE_TARGETS } from './story-ch6.js?v=9cac4326539a';
+import { CH7_OBJECTIVE_TARGETS } from './story-c7.js?v=9cac4326539a';
+import { CH8_OBJECTIVE_TARGETS } from './story-c8.js?v=9cac4326539a';
+import { CH9_OBJECTIVE_TARGETS } from './story-c9.js?v=9cac4326539a';
+import { CH10_OBJECTIVE_TARGETS } from './story-c10.js?v=9cac4326539a';
+import { CH11_OBJECTIVE_TARGETS } from './story-c11.js?v=9cac4326539a';
+import { CH12_OBJECTIVE_TARGETS } from './story-c12.js?v=9cac4326539a';
+import { CH13_OBJECTIVE_TARGETS } from './story-c13.js?v=9cac4326539a';
 
-import { c13bSubQuests } from './story-c13b.js?v=bcf5f347c9f8';
+import { c13bSubQuests } from './story-c13b.js?v=9cac4326539a';
 
-import { c13cSubQuests } from './story-c13c.js?v=bcf5f347c9f8';
-import { labSubQuests } from './sidequests.js?v=bcf5f347c9f8';
+import { c13cSubQuests } from './story-c13c.js?v=9cac4326539a';
+import { labSubQuests } from './sidequests.js?v=9cac4326539a';
 
-import { askPinQuest } from './subquest-hints.js?v=bcf5f347c9f8';
+import { askPinQuest } from './subquest-hints.js?v=9cac4326539a';
 
 export const OBJECTIVE_TARGETS = {
 'ホシミばあちゃんの家（村の南東）へ行こう': [{ npc: 'elder' }],

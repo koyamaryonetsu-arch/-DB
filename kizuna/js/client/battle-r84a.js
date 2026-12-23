@@ -4,7 +4,7 @@
 
 
 
-import { reiOf, reiNeed } from '../shared/battle-r84a.js?v=bcf5f347c9f8';
+import { reiOf, reiNeed } from '../shared/battle-r84a.js?v=9cac4326539a';
 
 const CSS = `
 .b-mem .sts .bm.rei { color: #8ad8ff; background: rgba(20, 40, 80, 0.6); font-weight: bold; }

@@ -2,8 +2,8 @@
 
 
 
-import { rnd, lerp } from './axkit.js?v=bcf5f347c9f8';
-import { darken, bg, blow, icon, train } from './axfx-g2-kit.js?v=bcf5f347c9f8';
+import { rnd, lerp } from './axkit.js?v=9cac4326539a';
+import { darken, bg, blow, icon, train } from './axfx-g2-kit.js?v=9cac4326539a';
 
 const CAR = 30; // 1両の 長さ（s=1）
 const REDS = ['#ffffff', '#ff6a5a', '#ffd23a'];

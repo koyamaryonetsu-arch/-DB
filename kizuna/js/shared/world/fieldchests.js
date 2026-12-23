@@ -2,12 +2,12 @@
 
 
 
-import { MAPS, isBlocked } from '../maps/index.js?v=bcf5f347c9f8';
-import { T } from '../tiles.js?v=bcf5f347c9f8';
-import { ITEMS } from '../data/items.js?v=bcf5f347c9f8';
-import { addItem } from '../stats.js?v=bcf5f347c9f8';
-import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=bcf5f347c9f8';
-import { chestMemo } from '../data/secret-hints.js?v=bcf5f347c9f8';
+import { MAPS, isBlocked } from '../maps/index.js?v=9cac4326539a';
+import { T } from '../tiles.js?v=9cac4326539a';
+import { ITEMS } from '../data/items.js?v=9cac4326539a';
+import { addItem } from '../stats.js?v=9cac4326539a';
+import { FIELD_CHEST_COUNT, FIELD_CHEST_RESPAWN_MS, FIELD_CHEST_LIFE_MS, fieldChestLoot } from '../data/fieldchests.js?v=9cac4326539a';
+import { chestMemo } from '../data/secret-hints.js?v=9cac4326539a';
 
 const GROUND = new Set([T.GRASS, T.FLOWERS, T.TALLGRASS, T.FOREST_FLOOR, T.SAND, T.HILL, T.DIRT, T.SNOW, T.DEEP_SNOW, T.ASH, T.DESERT]);
 const SPACING = 10; // ほかの 宝箱との あいだ（マス）

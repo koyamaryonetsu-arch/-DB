@@ -15,7 +15,7 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=bcf5f347c9f8';
+import { MONSTERS } from './monsters.js?v=9cac4326539a';
 
 export const GROW_SLOW_FROM = 100;
 

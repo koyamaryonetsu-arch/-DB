@@ -2,7 +2,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 const HAIR = '#2a3a5a', HAIRL = '#4a5a8a', SKIN = '#f0d0b0', SKIND = '#d8b090', ROBE = '#e8f6fc', ROBET = '#2a8ac8', VEIL = '#f4fbff';
 const WATER = '#4aa8e0', WATERL = '#6ac0f0', WATERH = '#b8e8ff', WATERD = '#3a90c8';

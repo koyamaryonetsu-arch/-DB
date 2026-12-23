@@ -6,7 +6,7 @@
 
 
 
-import { C9D_SPICA_LIGHT, C9D_APART_LIGHT, C9D_FORK_SECONDS } from './c9d-flags.js?v=bcf5f347c9f8';
+import { C9D_SPICA_LIGHT, C9D_APART_LIGHT, C9D_FORK_SECONDS } from './c9d-flags.js?v=9cac4326539a';
 
 export const FORK_MS9D = C9D_FORK_SECONDS * 1000; // 音さで 鳴らした 石が 鳴る 時間
 export const LAMP_MS9D = 30000; // 向こうの 道の ランプが 光る 時間

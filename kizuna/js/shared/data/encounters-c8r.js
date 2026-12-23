@@ -5,7 +5,7 @@
 
 
 
-import { C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_TRIAL_GUARD, C8_TRIAL_DUEL, C8_SOLITUS, C8_WIND, C8_PUFF, C8_SHADOW } from './monsters-c8r.js?v=bcf5f347c9f8';
+import { C8_GATE1, C8_GATE2, C8_GATEKEEPER, C8_TRIAL_GUARD, C8_TRIAL_DUEL, C8_SOLITUS, C8_WIND, C8_PUFF, C8_SHADOW } from './monsters-c8r.js?v=9cac4326539a';
 
 export const ENCOUNTERS_C8R = {
 t8r_wing: [

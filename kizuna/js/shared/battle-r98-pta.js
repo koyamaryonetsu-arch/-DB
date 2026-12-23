@@ -3,7 +3,7 @@
 
 
 
-import { oniPct } from './battle-r83b.js?v=bcf5f347c9f8';
+import { oniPct } from './battle-r83b.js?v=9cac4326539a';
 
 
 export const PTA_AI = { tate: 0.6, shikaru: 0.5, bentou: 0.6, onite: 0.7, sig: 0.5, genkotsu: 0.95, many: 0.3 };

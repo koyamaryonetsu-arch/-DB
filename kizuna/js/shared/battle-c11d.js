@@ -34,20 +34,20 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=bcf5f347c9f8';
-import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=bcf5f347c9f8';
-import { C11D_B as C11D } from './maps/c11d-flags.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js?v=9cac4326539a';
+import { HOLD, EIGHT, ROBE, BACK_HIT, STRIKE, MEASURE, SHINE, NAMES, SCENE, EIGHT_AFTER, EIGHT_SONG_NAME } from './data/abilities-c11d.js?v=9cac4326539a';
+import { C11D_B as C11D } from './maps/c11d-flags.js?v=9cac4326539a';
 
-import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=bcf5f347c9f8';
-import { NARASU } from './data/abilities-c10d.js?v=bcf5f347c9f8';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=bcf5f347c9f8';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=bcf5f347c9f8';
-import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=bcf5f347c9f8';
-import { TRAP_KINDS } from './battle-earth.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=bcf5f347c9f8';
+import { C11D_EIGHT_SCENE } from './data/story-c11d.js?v=9cac4326539a';
+import { NARASU } from './data/abilities-c10d.js?v=9cac4326539a';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=9cac4326539a';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=9cac4326539a';
+import { COLOR_N, colorName, colorLabel, noteName } from './battle-c10d.js?v=9cac4326539a';
+import { TRAP_KINDS } from './battle-earth.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=9cac4326539a';
 
 export { HOLD, EIGHT, ROBE, STRIKE, MEASURE, SHINE, NAMES, SCENE, NARASU, YOBIKAKE };
 

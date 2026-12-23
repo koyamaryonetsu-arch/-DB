@@ -4,12 +4,12 @@
 
 
 
-import { buildC9aCaves, C9A_CAVE_IDS } from './c9a-cave.js?v=bcf5f347c9f8';
-import { buildC9aForest, buildC9aCrater } from './c9a-forest.js?v=bcf5f347c9f8';
-import { attachC9aField } from './c9a-field.js?v=bcf5f347c9f8';
-import { C9A, C9A_MAP, C9A_MAP_IDS } from './c9a-flags.js?v=bcf5f347c9f8';
-import { CRATER, CRATER_POS } from './c9a-rows.js?v=bcf5f347c9f8';
-import { SEA_PLACES } from './ch2.js?v=bcf5f347c9f8';
+import { buildC9aCaves, C9A_CAVE_IDS } from './c9a-cave.js?v=9cac4326539a';
+import { buildC9aForest, buildC9aCrater } from './c9a-forest.js?v=9cac4326539a';
+import { attachC9aField } from './c9a-field.js?v=9cac4326539a';
+import { C9A, C9A_MAP, C9A_MAP_IDS } from './c9a-flags.js?v=9cac4326539a';
+import { CRATER, CRATER_POS } from './c9a-rows.js?v=9cac4326539a';
+import { SEA_PLACES } from './ch2.js?v=9cac4326539a';
 
 
 export const CH9A_MAPS = [...C9A_MAP_IDS];

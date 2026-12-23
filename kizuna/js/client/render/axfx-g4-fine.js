@@ -5,9 +5,10 @@
 
 
 
-import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js?v=bcf5f347c9f8';
+import { skyLit } from './flashguard.js?v=9cac4326539a';
+import { softGlow, disc, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js?v=9cac4326539a';
 
-import { drawDragonCrest, drawRotoCrest, crestSimple } from './crest-shapes.js?v=bcf5f347c9f8';
+import { drawDragonCrest, drawRotoCrest, crestSimple } from './crest-shapes.js?v=9cac4326539a';
 
 const TAU = Math.PI * 2;
 
@@ -776,7 +777,7 @@ softGlow(x, cx, cy, 80, p.v === 'gold' ? '#fff0a0' : '#ffffff', a * 0.7);
 
 bands(['#06061a', '#0c0e28', '#141838', '#1a2048', '#202850', '#141838']);
 const fl = hash(Math.floor(p.age / 90) * 3.7 + (p.seed || 0));
-if (fl < 0.22) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = a * 0.25; x.fillStyle = '#c8d8ff'; x.fillRect(-8, -8, W + 16, H + 16); }
+if (skyLit(p, fx, fl < 0.22)) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = a * 0.25; x.fillStyle = '#c8d8ff'; x.fillRect(-8, -8, W + 16, H + 16); }
 }
 x.restore();
 },

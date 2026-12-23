@@ -30,15 +30,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=bcf5f347c9f8';
-import { TOKEI_NAGE } from './data/abilities-c11a.js?v=bcf5f347c9f8';
-import { C11A_B as C11A } from './maps/c11a-flags.js?v=bcf5f347c9f8';
-import { SONG } from './data/abilities-c9d.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
-import { atbRate } from './battle.js?v=bcf5f347c9f8';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { C11A_STARS, C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN, SHARK_NAME, CAPTAIN_SHORT } from './data/monsters-c11a.js?v=9cac4326539a';
+import { TOKEI_NAGE } from './data/abilities-c11a.js?v=9cac4326539a';
+import { C11A_B as C11A } from './maps/c11a-flags.js?v=9cac4326539a';
+import { SONG } from './data/abilities-c9d.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
+import { atbRate } from './battle.js?v=9cac4326539a';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=9cac4326539a';
 
 export { TOKEI_NAGE };
 export const FANG = 'm11b_fang';

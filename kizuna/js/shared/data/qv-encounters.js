@@ -4,7 +4,7 @@
 
 
 
-import { QV_TIER_TOP, tierEnc, tierMon } from './qv-tiers.js?v=bcf5f347c9f8';
+import { QV_TIER_TOP, tierEnc, tierMon } from './qv-tiers.js?v=9cac4326539a';
 
 export const FIXED_QV = {
 qv_w1: { group: [['qv_w_deer', 1, 1]], bg: 'snowforest', bgm: 'boss', canFlee: true, boss: true },

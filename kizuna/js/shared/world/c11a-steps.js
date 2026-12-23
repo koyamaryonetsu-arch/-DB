@@ -12,11 +12,11 @@
 
 
 
-import { MAPS, canStand, standSpot } from '../maps/index.js?v=bcf5f347c9f8';
-import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js?v=bcf5f347c9f8';
-import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js?v=bcf5f347c9f8';
-import { SCRIPTS } from '../data/story.js?v=bcf5f347c9f8';
-import { ScriptRun, scriptCtx, runSteps } from './scripts.js?v=bcf5f347c9f8';
+import { MAPS, canStand, standSpot } from '../maps/index.js?v=9cac4326539a';
+import { C11A_HELP_START, C11A_HELP_LINE } from '../maps/c11a-flags.js?v=9cac4326539a';
+import { CON_DIRS, lineFrom11a, landOf11a, movesFrom11a, fullMask11a, solveFrom11a, solve11a, lineCells11a } from '../data/constellations-c11a.js?v=9cac4326539a';
+import { SCRIPTS } from '../data/story.js?v=9cac4326539a';
+import { ScriptRun, scriptCtx, runSteps } from './scripts.js?v=9cac4326539a';
 
 const SP = 'スピカ';
 const RIDE_SPEED = 3.4; // うかんで 進む はやさ（マス/びょう）

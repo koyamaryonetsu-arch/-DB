@@ -1,67 +1,68 @@
 
-import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=bcf5f347c9f8';
-import { T, TILE_INFO } from '../shared/tiles.js?v=bcf5f347c9f8';
-import { PLACES } from '../shared/maps/overworld.js?v=bcf5f347c9f8';
-import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=bcf5f347c9f8';
-import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=bcf5f347c9f8';
-import { heroCanvas, heroLookKey } from './render/hero.js?v=bcf5f347c9f8';
+import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=9cac4326539a';
+import { T, TILE_INFO } from '../shared/tiles.js?v=9cac4326539a';
+import { PLACES } from '../shared/maps/overworld.js?v=9cac4326539a';
+import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=9cac4326539a';
+import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=9cac4326539a';
+import { heroCanvas, heroLookKey } from './render/hero.js?v=9cac4326539a';
 
-import { HeroCache } from './render/hero-cache.js?v=bcf5f347c9f8';
-import { heroFace } from './render/hero-preview.js?v=bcf5f347c9f8';
-import { shownEquip } from '../shared/look-equip.js?v=bcf5f347c9f8';
-import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=bcf5f347c9f8';
+import { HeroCache } from './render/hero-cache.js?v=9cac4326539a';
+import { heroFace } from './render/hero-preview.js?v=9cac4326539a';
+import { shownEquip } from '../shared/look-equip.js?v=9cac4326539a';
+import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=9cac4326539a';
 
-import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=bcf5f347c9f8';
-import { MONSTERS } from '../shared/data/monsters.js?v=bcf5f347c9f8';
+import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=9cac4326539a';
+import { MONSTERS } from '../shared/data/monsters.js?v=9cac4326539a';
 
-import { colorMon } from '../shared/data/variants.js?v=bcf5f347c9f8';
-import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js?v=bcf5f347c9f8';
-import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=bcf5f347c9f8';
-import { chestVanishes } from '../shared/data/fieldchests.js?v=bcf5f347c9f8';
-import { boardCanvas } from './render/boards.js?v=bcf5f347c9f8';
-import { el } from './ui/dom.js?v=bcf5f347c9f8';
-import { syncTreasureGates } from './ui/treasure.js?v=bcf5f347c9f8';
-import { skyNpcSprite } from './render/sky-art.js?v=bcf5f347c9f8';
-import { wagonDraws } from './render/wagon.js?v=bcf5f347c9f8';
-import { drawTreasureGlow } from './render/treasure-glow.js?v=bcf5f347c9f8';
-import { Weather } from './render/weather.js?v=bcf5f347c9f8';
-import { flySpeed } from '../shared/data/sky.js?v=bcf5f347c9f8';
-import { timeFlag } from '../shared/world/clock.js?v=bcf5f347c9f8';
-import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=bcf5f347c9f8';
-import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=bcf5f347c9f8';
-import { huntMatch } from './ui/sources.js?v=bcf5f347c9f8';
+import { colorMon } from '../shared/data/variants.js?v=9cac4326539a';
+import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js?v=9cac4326539a';
+import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=9cac4326539a';
+import { chestVanishes } from '../shared/data/fieldchests.js?v=9cac4326539a';
+import { boardCanvas } from './render/boards.js?v=9cac4326539a';
+import { el } from './ui/dom.js?v=9cac4326539a';
+import { syncTreasureGates } from './ui/treasure.js?v=9cac4326539a';
+import { skyNpcSprite } from './render/sky-art.js?v=9cac4326539a';
+import { wagonDraws } from './render/wagon.js?v=9cac4326539a';
+import { drawTreasureGlow } from './render/treasure-glow.js?v=9cac4326539a';
+import { Weather } from './render/weather.js?v=9cac4326539a';
+import { flySpeed } from '../shared/data/sky.js?v=9cac4326539a';
+import { timeFlag } from '../shared/world/clock.js?v=9cac4326539a';
+import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=9cac4326539a';
+import { MountCache, hasFine } from './render/vehicle-fine-cache.js?v=9cac4326539a';
+import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=9cac4326539a';
+import { huntMatch } from './ui/sources.js?v=9cac4326539a';
 
-import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=bcf5f347c9f8';
+import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=9cac4326539a';
 
-import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=bcf5f347c9f8';
-import { C9A } from '../shared/maps/c9a-flags.js?v=bcf5f347c9f8';
+import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=9cac4326539a';
+import { C9A } from '../shared/maps/c9a-flags.js?v=9cac4326539a';
 
-import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=bcf5f347c9f8';
+import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=9cac4326539a';
 
-import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=bcf5f347c9f8';
+import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=9cac4326539a';
 
-import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=bcf5f347c9f8';
+import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=9cac4326539a';
 
-import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=bcf5f347c9f8';
+import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=9cac4326539a';
 
-import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=bcf5f347c9f8';
+import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=9cac4326539a';
 
-import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=bcf5f347c9f8';
+import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=9cac4326539a';
 
-import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=bcf5f347c9f8';
+import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=9cac4326539a';
 
-import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=bcf5f347c9f8';
-import { paintStarShip } from './render/c11a-npc-art.js?v=bcf5f347c9f8';
+import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=9cac4326539a';
+import { paintStarShip } from './render/c11a-npc-art.js?v=9cac4326539a';
 
-import { paintFamilyShip } from './render/c12b-npc-art.js?v=bcf5f347c9f8';
+import { paintFamilyShip } from './render/c12b-npc-art.js?v=9cac4326539a';
 
-import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=bcf5f347c9f8';
+import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=9cac4326539a';
 
-import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=bcf5f347c9f8';
+import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=9cac4326539a';
 
-import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=bcf5f347c9f8';
+import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=9cac4326539a';
 
-import { walkStep, nudgeStep } from './walk.js?v=bcf5f347c9f8';
+import { walkStep, nudgeStep } from './walk.js?v=9cac4326539a';
 
 const huntTints = new WeakMap();
 
@@ -252,6 +253,7 @@ this.time = 0;
 this.r3d = null;
 this.view = '2d';
 this.heroes = new HeroCache();
+this.mounts = new MountCache(this.heroes);
 
 this.slide = null;
 this.riding = null;
@@ -288,7 +290,7 @@ const cv = document.getElementById('field3d');
 if (mode === '3d' && Field.webgl2() && cv) {
 if (!this.r3d) {
 try {
-const { Field3D } = await import('./render/field3d.js?v=bcf5f347c9f8');
+const { Field3D } = await import('./render/field3d.js?v=9cac4326539a');
 this.r3d = new Field3D(this, cv);
 } catch (e) {
 console.warn('2.5Dにできませんでした', e);
@@ -1560,7 +1562,10 @@ return Math.floor(this.time / 520) % 2;
 
 
 personSprite(key, look, job, dir, moving, eq) {
-if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
+if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) {
+this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
+this.mounts.want(chosenVehicle(this.game.me));
+}
 return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
 }
 
@@ -1619,7 +1624,16 @@ return make('', (d, f) => playerSprite(look, job, d, f, eq));
 }
 
 
+fineRide(id, look, job, eq, dir) {
+if (this.heroes.res !== 8 || !hasFine(id)) return null;
+if (!look) return this.mounts.ride(id, '', null, dir, this.time); // だれも 乗って いない
+return this.withRider(look, job, eq, dir, (tag, riderOf) => tag && this.mounts.ride(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`, riderOf, dir, this.time)) || null;
+}
+
+
 vehicleSprite(id, look, job, eq, dir) {
+const fine = this.fineRide(id, look, job, eq, dir || 'down');
+if (fine) return fine;
 const f = Math.floor(this.time / 120) % vehicleFrames(id);
 const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`;
 return this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => vehicleCanvas(id, key + tag, riderOf, dir || 'down', f));
@@ -1660,8 +1674,9 @@ const px = Math.round(x * TS - w / 2 - camX);
 const py = Math.round(y * TS - h + 3 - camY);
 
 if (shadow) {
+const sw = c.sw || w;
 this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
-this.ctx.fillRect(px + 4, py + h - 3, w - 8, 2);
+this.ctx.fillRect(Math.round(px + (w - sw) / 2) + 4, py + h - 3, sw - 8, 2);
 }
 this.drawFine(c, px, py, w, h);
 }

@@ -13,8 +13,8 @@
 
 
 
-import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=bcf5f347c9f8';
-import { jobLabel } from '../job-label.js?v=bcf5f347c9f8';
+import { JOBS, JOB_MAX_LEVEL, JOB_TOP_LEVEL } from './jobs.js?v=9cac4326539a';
+import { jobLabel } from '../job-label.js?v=9cac4326539a';
 
 export const TRIAL_MIN_TIER = 2;
 
@@ -277,7 +277,7 @@ yokai_bridge: '守った思いは、力になる。仲間はおまえの風だ�
 ryujin_kenshi: '雷と炎、どちらも大切にする者が竜に選ばれる。',
 });
 
-import { kizunaMap } from './kizuna.js?v=bcf5f347c9f8';
+import { kizunaMap } from './kizuna.js?v=9cac4326539a';
 Object.assign(TRIAL_WORDS, kizunaMap('trial'));
 export const TRIAL_WORDS_MASC = {
 sailor_moon: '月夜のしんしは、いつでも仲間を守るために現れるのだ。',

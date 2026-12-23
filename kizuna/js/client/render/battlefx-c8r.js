@@ -5,7 +5,8 @@
 
 
 
-import { playC9aFx, C9A_FINE } from './battlefx-c9a.js?v=bcf5f347c9f8';
+import { playE2Boss } from './battlefx-r137e.js?v=9cac4326539a';
+import { playC9aFx, C9A_FINE } from './battlefx-c9a.js?v=9cac4326539a';
 
 const SAND = ['#f0d070', '#fff4c0', '#c89a4a', '#ffffff'];
 const SOUL = ['#b06af0', '#e0c0ff', '#6a2aa8', '#ffffff'];
@@ -138,17 +139,7 @@ fx.glow(c.x, c.y - 40, { color: '#fff6a0', r: 26, life: 600, alpha: 0.5 });
 return true;
 }
 
-case 'c8g_final': {
-const c = first || mid;
-fx.tintAt('rgba(30,0,50,0.65)', 2200);
-fx.vignette?.('#d8a8f0', 1700, 0.5);
-fx.converge(c.x, c.y - 10, { colors: FZL, n: 30, r: 70, life: 800 });
-fx.pillar(c.x, c.y + 20, '#f4f0f8', { w: 56, h: 150, life: 1200, delay: 700, edge: '#d8a8f0' });
-fx.burst(c.x, c.y - 20, FZL, 34, 130, { delay: 1000 });
-fx.flashAt(240, 'rgba(255,255,255,0.75)', 1000);
-fx.hitStop(260, 1000, 3);
-return true;
-}
+case 'c8g_final': return playE2Boss(fx, anim, targets, opts); // 第137回: battlefx-r137e.js
 case 'c8g_leave': {
 const c = first || mid;
 fx.swirl(c.x, c.y - 10, ['#d8a8f0', '#ffffff', '#9a4ac8'], { n: 18, rad: 30, h: 50, life: 1000, size: 2 });

@@ -1,111 +1,113 @@
 
-import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js?v=bcf5f347c9f8';
-import { weaponLook, playWeapon, playReach } from './weaponfx.js?v=bcf5f347c9f8';
-import { nightBg, drawNightSky } from './night-art.js?v=bcf5f347c9f8';
-import { playJobFx, JOB_FINE } from './battlefx-jobs.js?v=bcf5f347c9f8';
-import { playJob2Fx, JOB2_FINE } from './battlefx-jobs2.js?v=bcf5f347c9f8';
-import { playJob3Fx, JOB3_FINE } from './battlefx-jobs3.js?v=bcf5f347c9f8';
-import { playJob4Fx, JOB4_FINE } from './battlefx-jobs4.js?v=bcf5f347c9f8';
+import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js?v=9cac4326539a';
+import { FlashGuard, FLASH_GAP, tintStep } from './flashguard.js?v=9cac4326539a';
+import { drawPillar, R137E_FINE, parseCol } from './battlefx-r137e.js?v=9cac4326539a';
+import { weaponLook, playWeapon, playReach } from './weaponfx.js?v=9cac4326539a';
+import { nightBg, drawNightSky } from './night-art.js?v=9cac4326539a';
+import { playJobFx, JOB_FINE } from './battlefx-jobs.js?v=9cac4326539a';
+import { playJob2Fx, JOB2_FINE } from './battlefx-jobs2.js?v=9cac4326539a';
+import { playJob3Fx, JOB3_FINE } from './battlefx-jobs3.js?v=9cac4326539a';
+import { playJob4Fx, JOB4_FINE } from './battlefx-jobs4.js?v=9cac4326539a';
 
-import { playJob5Fx, JOB5_FINE } from './battlefx-jobs5.js?v=bcf5f347c9f8';
+import { playJob5Fx, JOB5_FINE } from './battlefx-jobs5.js?v=9cac4326539a';
 
-import { playJob6Fx, JOB6_FINE } from './battlefx-jobs6.js?v=bcf5f347c9f8';
+import { playJob6Fx, JOB6_FINE } from './battlefx-jobs6.js?v=9cac4326539a';
 
-import { playJob7Fx, JOB7_FINE } from './battlefx-jobs7.js?v=bcf5f347c9f8';
+import { playJob7Fx, JOB7_FINE } from './battlefx-jobs7.js?v=9cac4326539a';
 
-import { playJob8Fx, JOB8_FINE } from './battlefx-jobs8.js?v=bcf5f347c9f8';
+import { playJob8Fx, JOB8_FINE } from './battlefx-jobs8.js?v=9cac4326539a';
 
-import { playR41bFx, R41B_FINE } from './battlefx-r41b.js?v=bcf5f347c9f8';
+import { playR41bFx, R41B_FINE } from './battlefx-r41b.js?v=9cac4326539a';
 
-import { playR41aFx, R41A_FINE } from './battlefx-r41a.js?v=bcf5f347c9f8';
+import { playR41aFx, R41A_FINE } from './battlefx-r41a.js?v=9cac4326539a';
 
-import { playR43jFx, R43J_FINE } from './battlefx-r43j.js?v=bcf5f347c9f8';
+import { playR43jFx, R43J_FINE } from './battlefx-r43j.js?v=9cac4326539a';
 
-import { playR66bFx, R66B_FINE } from './battlefx-r66b.js?v=bcf5f347c9f8';
+import { playR66bFx, R66B_FINE } from './battlefx-r66b.js?v=9cac4326539a';
 
-import { playR66aFx, R66A_FINE } from './battlefx-r66a.js?v=bcf5f347c9f8';
+import { playR66aFx, R66A_FINE } from './battlefx-r66a.js?v=9cac4326539a';
 
-import { playR66cFx, R66C_FINE } from './battlefx-r66c.js?v=bcf5f347c9f8';
+import { playR66cFx, R66C_FINE } from './battlefx-r66c.js?v=9cac4326539a';
 
-import { playR66dFx, R66D_FINE } from './battlefx-r66d.js?v=bcf5f347c9f8';
+import { playR66dFx, R66D_FINE } from './battlefx-r66d.js?v=9cac4326539a';
 
-import { playR66e1Fx, R66E1_FINE } from './battlefx-r66e1.js?v=bcf5f347c9f8';
+import { playR66e1Fx, R66E1_FINE } from './battlefx-r66e1.js?v=9cac4326539a';
 
-import { playR66e2Fx, R66E2_FINE } from './battlefx-r66e2.js?v=bcf5f347c9f8';
+import { playR66e2Fx, R66E2_FINE } from './battlefx-r66e2.js?v=9cac4326539a';
 
-import { playR82aFx, R82A_FINE } from './battlefx-r82a.js?v=bcf5f347c9f8';
+import { playR82aFx, R82A_FINE } from './battlefx-r82a.js?v=9cac4326539a';
 
-import { playR82bFx, R82B_FINE } from './battlefx-r82b.js?v=bcf5f347c9f8';
+import { playR82bFx, R82B_FINE } from './battlefx-r82b.js?v=9cac4326539a';
 
-import { playR83bFx, R83B_FINE } from './battlefx-r83b.js?v=bcf5f347c9f8';
+import { playR83bFx, R83B_FINE } from './battlefx-r83b.js?v=9cac4326539a';
 
-import { playR83aFx, R83A_FINE } from './battlefx-r83a.js?v=bcf5f347c9f8';
+import { playR83aFx, R83A_FINE } from './battlefx-r83a.js?v=9cac4326539a';
 
-import { playR84bFx, R84B_FINE } from './battlefx-r84b.js?v=bcf5f347c9f8';
+import { playR84bFx, R84B_FINE } from './battlefx-r84b.js?v=9cac4326539a';
 
-import { playR84aFx, R84A_FINE } from './battlefx-r84a.js?v=bcf5f347c9f8';
+import { playR84aFx, R84A_FINE } from './battlefx-r84a.js?v=9cac4326539a';
 
-import { playR85bFx, R85B_FINE } from './battlefx-r85b.js?v=bcf5f347c9f8';
+import { playR85bFx, R85B_FINE } from './battlefx-r85b.js?v=9cac4326539a';
 
-import { playR85aFx, R85A_FINE } from './battlefx-r85a.js?v=bcf5f347c9f8';
+import { playR85aFx, R85A_FINE } from './battlefx-r85a.js?v=9cac4326539a';
 
-import { playR86bFx, R86B_FINE } from './battlefx-r86b.js?v=bcf5f347c9f8';
+import { playR86bFx, R86B_FINE } from './battlefx-r86b.js?v=9cac4326539a';
 
-import { playR86aFx } from './battlefx-r86a.js?v=bcf5f347c9f8';
+import { playR86aFx } from './battlefx-r86a.js?v=9cac4326539a';
 
-import { playKizunaFx } from './kizuna-art.js?v=bcf5f347c9f8';
+import { playKizunaFx } from './kizuna-art.js?v=9cac4326539a';
 
-import { playR88Fx } from './battlefx-r88.js?v=bcf5f347c9f8';
+import { playR88Fx } from './battlefx-r88.js?v=9cac4326539a';
 
-import { playR88mFx } from './battlefx-r88m.js?v=bcf5f347c9f8';
+import { playR88mFx } from './battlefx-r88m.js?v=9cac4326539a';
 
-import { playPokemonFx, PK_FINE } from './battlefx-pokemon.js?v=bcf5f347c9f8';
+import { playPokemonFx, PK_FINE } from './battlefx-pokemon.js?v=9cac4326539a';
 
-import { playDqmFx, DQ_FINE } from './battlefx-dqm.js?v=bcf5f347c9f8';
+import { playDqmFx, DQ_FINE } from './battlefx-dqm.js?v=9cac4326539a';
 
-import { playAxFx } from './axfx.js?v=bcf5f347c9f8';
-import { AX_FINE } from './axkit.js?v=bcf5f347c9f8';
-import { drawPalaceHall, drawPalaceFloor } from './ch4-palace-bg.js?v=bcf5f347c9f8';
+import { playAxFx } from './axfx.js?v=9cac4326539a';
+import { AX_FINE } from './axkit.js?v=9cac4326539a';
+import { drawPalaceHall, drawPalaceFloor } from './ch4-palace-bg.js?v=9cac4326539a';
 
-import { drawCastleHall, drawCastleFloor, drawSandSea } from './ch4-duna-bg.js?v=bcf5f347c9f8';
-import { playCh4Fx } from './battlefx-ch4.js?v=bcf5f347c9f8';
+import { drawCastleHall, drawCastleFloor, drawSandSea } from './ch4-duna-bg.js?v=9cac4326539a';
+import { playCh4Fx } from './battlefx-ch4.js?v=9cac4326539a';
 
-import { playR27Fx, R27_FINE } from './battlefx-r27.js?v=bcf5f347c9f8';
+import { playR27Fx, R27_FINE } from './battlefx-r27.js?v=9cac4326539a';
 
-import { TOKEI6_FINE } from './battlefx-tokei6.js?v=bcf5f347c9f8';
+import { TOKEI6_FINE } from './battlefx-tokei6.js?v=9cac4326539a';
 
-import { C7_FINE } from './battlefx-c7.js?v=bcf5f347c9f8';
+import { C7_FINE } from './battlefx-c7.js?v=9cac4326539a';
 
-import { TEMPLE_BG, TEMPLE_DECOS, drawTempleBg, drawTempleFloorBg } from './ch4-temple-bg.js?v=bcf5f347c9f8';
-import { SECRET_BG } from './secret-art.js?v=bcf5f347c9f8';
+import { TEMPLE_BG, TEMPLE_DECOS, drawTempleBg, drawTempleFloorBg } from './ch4-temple-bg.js?v=9cac4326539a';
+import { SECRET_BG } from './secret-art.js?v=9cac4326539a';
 
-import { TOWER_BG, TOWER_DECOS, drawTowerBg, drawTowerFloorBg } from './ch5-tower-bg.js?v=bcf5f347c9f8';
+import { TOWER_BG, TOWER_DECOS, drawTowerBg, drawTowerFloorBg } from './ch5-tower-bg.js?v=9cac4326539a';
 
-import { KUMOI_BG, KUMOI_DECOS, drawKumoiBg, drawKumoiFloorBg } from './ch5-kumoi-bg.js?v=bcf5f347c9f8';
+import { KUMOI_BG, KUMOI_DECOS, drawKumoiBg, drawKumoiFloorBg } from './ch5-kumoi-bg.js?v=9cac4326539a';
 
-import { HOSHIYOMI_BG, HOSHIYOMI_DECOS, drawHoshiyomiBg, drawHoshiyomiFloorBg } from './ch5-hoshiyomi-bg.js?v=bcf5f347c9f8';
+import { HOSHIYOMI_BG, HOSHIYOMI_DECOS, drawHoshiyomiBg, drawHoshiyomiFloorBg } from './ch5-hoshiyomi-bg.js?v=9cac4326539a';
 
-import { EARTH_BG, EARTH_DECOS, drawEarthBg, drawEarthFloorBg } from './ch5-earth-bg.js?v=bcf5f347c9f8';
+import { EARTH_BG, EARTH_DECOS, drawEarthBg, drawEarthFloorBg } from './ch5-earth-bg.js?v=9cac4326539a';
 
-import { ARENA_BG, ARENA_DECOS, drawArenaBg, drawArenaFloorBg } from './arena-art.js?v=bcf5f347c9f8';
+import { ARENA_BG, ARENA_DECOS, drawArenaBg, drawArenaFloorBg } from './arena-art.js?v=9cac4326539a';
 
-import { FINAL_BG, FINAL_DECOS, drawFinalBg, drawFinalFloorBg } from './ch5-final-bg.js?v=bcf5f347c9f8';
+import { FINAL_BG, FINAL_DECOS, drawFinalBg, drawFinalFloorBg } from './ch5-final-bg.js?v=9cac4326539a';
 
-import { PHANTOM_BG, PHANTOM_DECOS, drawPhantomBg, drawPhantomFloorBg } from './ch5-phantom-bg.js?v=bcf5f347c9f8';
+import { PHANTOM_BG, PHANTOM_DECOS, drawPhantomBg, drawPhantomFloorBg } from './ch5-phantom-bg.js?v=9cac4326539a';
 
-import { PAST_BG, PAST_DECOS, drawPastBg, drawPastFloorBg } from './ch6-past-bg.js?v=bcf5f347c9f8';
+import { PAST_BG, PAST_DECOS, drawPastBg, drawPastFloorBg } from './ch6-past-bg.js?v=9cac4326539a';
 
-import { ROAD_BG, ROAD_DECOS, drawRoadBg, drawRoadFloorBg } from './ch6-road-bg.js?v=bcf5f347c9f8';
+import { ROAD_BG, ROAD_DECOS, drawRoadBg, drawRoadFloorBg } from './ch6-road-bg.js?v=9cac4326539a';
 
-import { TOKEI_BG, TOKEI_DECOS, drawTokeiBg, drawTokeiFloorBg } from './ch6-tokei-bg.js?v=bcf5f347c9f8';
+import { TOKEI_BG, TOKEI_DECOS, drawTokeiBg, drawTokeiFloorBg } from './ch6-tokei-bg.js?v=9cac4326539a';
 
-import { C8B_BG, C8B_DECOS, drawC8bBg, drawC8bFloorBg } from './c8b-bg.js?v=bcf5f347c9f8';
+import { C8B_BG, C8B_DECOS, drawC8bBg, drawC8bFloorBg } from './c8b-bg.js?v=9cac4326539a';
 
-import { C8C_BG, C8C_DECOS, drawC8cBg, drawC8cFloorBg } from './c8c-bg.js?v=bcf5f347c9f8';
+import { C8C_BG, C8C_DECOS, drawC8cBg, drawC8cFloorBg } from './c8c-bg.js?v=9cac4326539a';
 
-import { C8R_BG, C8R_DECOS, drawC8rBg, drawC8rFloorBg } from './c8r-bg.js?v=bcf5f347c9f8';
+import { C8R_BG, C8R_DECOS, drawC8rBg, drawC8rFloorBg } from './c8r-bg.js?v=9cac4326539a';
 
-import { C9A_BG, C9A_DECOS, drawC9aBg, drawC9aFloorBg } from './c9a-bg.js?v=bcf5f347c9f8';
+import { C9A_BG, C9A_DECOS, drawC9aBg, drawC9aFloorBg } from './c9a-bg.js?v=9cac4326539a';
 
 export const BW = 256;
 export const BH = 144;
@@ -1354,6 +1356,7 @@ Object.assign(FINE, DQ_FINE);
 Object.assign(FINE, TOKEI6_FINE);
 Object.assign(FINE, C7_FINE);
 Object.assign(FINE, AX_FINE);
+Object.assign(FINE, R137E_FINE);
 
 export class Effects {
 constructor() {
@@ -1361,7 +1364,11 @@ this.parts = [];
 this.bolts = [];
 this.flash = 0;
 this.flashColor = '#fff';
+
+this.guard = new FlashGuard();
 this.tint = null;
+this.tintNow = null;
+this.tintHold = 0;
 this.shakeT = 0;
 this.shakeAmp = 1;
 this.vig = null;
@@ -2079,6 +2086,22 @@ flashAt(ms, color, delay = 0) {
 this.add({ kind: 'flash', x: 0, y: 0, color, life: 1, delay, dur: ms });
 }
 
+
+flashNow(ms, color = '#ffffff') {
+if (!(ms > 0)) return false;
+
+const tempo = this.tempo || 1;
+const yields = this.parts.some((q) => q.kind === 'flash' && !q.done && q.delay > 0 && q.dur > ms * 1.05 && q.delay / (tempo * (q.ts || 1)) < FLASH_GAP);
+if (yields) { this.guard.soften(color, ms); return false; }
+if (!this.guard.ask(color, ms)) return false;
+
+if (this.guard.now > this.guard.last) return true;
+this.flash = Math.max(this.flash, Math.min(ms, 320)); // 長く まっ白に しない
+this.flashColor = color;
+return true;
+}
+
+
 tintAt(color, ms) {
 this.tint = { color, life: ms, age: 0 };
 }
@@ -2090,6 +2113,8 @@ this.add({ kind: 'shake', x: 0, y: 0, color: '#000', life: 1, delay, dur: ms, am
 }
 
 update(dt) {
+const real = dt;
+this.guard.tick(real); // 見張りは 本当の 時間で
 dt *= this.tempo || 1;
 const dt1 = dt;
 for (const p of this.parts) {
@@ -2140,8 +2165,7 @@ continue;
 }
 if (p.kind === 'flash' && p.age >= 0 && !p.done) {
 p.done = true;
-this.flash = Math.max(this.flash, p.dur);
-this.flashColor = p.color;
+this.flashNow(p.dur, p.color);
 continue;
 }
 if (p.kind === 'shake' && !p.done) {
@@ -2181,6 +2205,12 @@ if (this.tint) {
 this.tint.age += dt;
 if (this.tint.age > this.tint.life) this.tint = null;
 }
+
+
+if (this.tint) this.tintHold = (this.tempo || 1) >= 1.5 ? 260 : 0;
+else if (this.tintHold > 0) this.tintHold -= real;
+const hold = !this.tint && this.tintHold > 0 && this.tintNow;
+if (!hold) this.tintNow = tintStep(this.tintNow, this.tint && parseCol(this.tint.color), real);
 if (this.vig) {
 this.vig.age += dt;
 if (this.vig.age > this.vig.life) this.vig = null;
@@ -2190,8 +2220,10 @@ if (this.vig.age > this.vig.life) this.vig = null;
 
 get shakeOffset() {
 if (this.shakeT <= 0) return { x: 0, y: 0 };
-const k = Math.min(1, this.shakeT / 120) * (this.shakeAmp || 1);
-return { x: (Math.random() - 0.5) * 6 * k, y: (Math.random() - 0.5) * 4 * k };
+
+const k = Math.min(1, this.shakeT / 160) * Math.min(1.6, this.shakeAmp || 1);
+const t = this.guard.now / 1000;
+return { x: (Math.sin(t * 57) * 0.7 + Math.sin(t * 91 + 1) * 0.3) * 2.6 * k, y: (Math.sin(t * 71 + 2) * 0.7 + Math.sin(t * 103) * 0.3) * 1.7 * k };
 }
 
 get busy() {
@@ -2200,8 +2232,9 @@ return this.parts.length > 0 || this.bolts.length > 0;
 
 
 drawOverlay(x) {
-if (this.tint) {
-x.fillStyle = this.tint.color;
+if (this.tintNow) {
+const [r, g, b, a] = this.tintNow;
+x.fillStyle = `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${a.toFixed(3)})`;
 x.fillRect(-8, -8, BW + 16, BH + 16);
 }
 if (this.vig) {
@@ -2214,6 +2247,13 @@ gr.addColorStop(0, `rgba(${r},${g},${b},0)`);
 gr.addColorStop(1, `rgba(${r},${g},${b},${(v.a * k).toFixed(3)})`);
 x.fillStyle = gr;
 x.fillRect(-8, -8, BW + 16, BH + 16);
+}
+const soft = this.guard.softA;
+if (soft > 0) {
+x.globalAlpha = soft;
+x.fillStyle = this.guard.soft.color;
+x.fillRect(-8, -8, BW + 16, BH + 16);
+x.globalAlpha = 1;
 }
 if (this.flash > 0) {
 x.globalAlpha = Math.min(0.8, this.flash / 200);
@@ -2309,17 +2349,7 @@ x.fillStyle = '#ffffff';
 x.fillRect(Math.round(p.x - 1), Math.round(p.y - 1), 2, 2);
 break;
 }
-case 'pillar': {
-const g = Math.min(1, t * 4);
-const h = p.h * g;
-x.globalAlpha = Math.max(0, 1 - Math.max(0, t - 0.5) * 2);
-x.fillStyle = p.color;
-x.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - h), p.w, Math.round(h));
-x.fillStyle = p.edge;
-x.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - h), 1, Math.round(h));
-x.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - h), p.w, 1);
-break;
-}
+case 'pillar': drawPillar(x, p, t); break; // ふちが ぼけた 光の 柱（render/battlefx-r137e.js）
 case 'orb': {
 const r = p.r * Math.min(1, t * 2.5);
 x.globalAlpha = Math.max(0, 0.9 * (1 - t));

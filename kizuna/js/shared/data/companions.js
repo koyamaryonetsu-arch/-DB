@@ -10,71 +10,71 @@
 
 
 
-import { FRIENDS_CH2 } from './companions-ch2.js?v=bcf5f347c9f8';
-import { FRIENDS_RARE } from './monsters-rare.js?v=bcf5f347c9f8';
-import { FRIENDS_CH3 } from './companions-ch3.js?v=bcf5f347c9f8';
-import { FRIENDS_R23, RECIPES_R23 } from './monsters-r23.js?v=bcf5f347c9f8';
-import { FRIENDS_CH4 } from './companions-ch4.js?v=bcf5f347c9f8';
-import { FRIENDS_CH5 } from './companions-ch5.js?v=bcf5f347c9f8';
-import { FRIENDS_KUMOI } from './companions-kumoi.js?v=bcf5f347c9f8';
-import { FRIENDS_HOSHIYOMI } from './companions-hoshiyomi.js?v=bcf5f347c9f8';
-import { FRIENDS_EARTH } from './companions-earth.js?v=bcf5f347c9f8';
-import { FRIENDS_PHANTOM } from './companions-phantom.js?v=bcf5f347c9f8';
-import { FRIENDS_PAST } from './companions-past.js?v=bcf5f347c9f8';
-import { FRIENDS_ROAD } from './companions-road.js?v=bcf5f347c9f8';
-import { FRIENDS_TOKEI } from './companions-tokei.js?v=bcf5f347c9f8';
-import { FRIENDS_TOKEI6 } from './companions-tokei6.js?v=bcf5f347c9f8';
-import { FRIENDS_C7 } from './companions-c7.js?v=bcf5f347c9f8';
-import { FRIENDS_C7S } from './companions-c7s.js?v=bcf5f347c9f8';
-import { FRIENDS_C7I } from './companions-c7i.js?v=bcf5f347c9f8';
-import { FRIENDS_C8A } from './companions-c8a.js?v=bcf5f347c9f8';
-import { FRIENDS_C8B } from './companions-c8b.js?v=bcf5f347c9f8';
-import { FRIENDS_C8C } from './companions-c8c.js?v=bcf5f347c9f8';
-import { FRIENDS_C8R } from './companions-c8r.js?v=bcf5f347c9f8';
-import { FRIENDS_C9A } from './companions-c9a.js?v=bcf5f347c9f8';
-import { FRIENDS_C9B } from './companions-c9b.js?v=bcf5f347c9f8';
-import { FRIENDS_C9C } from './companions-c9c.js?v=bcf5f347c9f8';
-import { FRIENDS_C9D } from './companions-c9d.js?v=bcf5f347c9f8';
-import { FRIENDS_C10A } from './companions-c10a.js?v=bcf5f347c9f8';
+import { FRIENDS_CH2 } from './companions-ch2.js?v=9cac4326539a';
+import { FRIENDS_RARE } from './monsters-rare.js?v=9cac4326539a';
+import { FRIENDS_CH3 } from './companions-ch3.js?v=9cac4326539a';
+import { FRIENDS_R23, RECIPES_R23 } from './monsters-r23.js?v=9cac4326539a';
+import { FRIENDS_CH4 } from './companions-ch4.js?v=9cac4326539a';
+import { FRIENDS_CH5 } from './companions-ch5.js?v=9cac4326539a';
+import { FRIENDS_KUMOI } from './companions-kumoi.js?v=9cac4326539a';
+import { FRIENDS_HOSHIYOMI } from './companions-hoshiyomi.js?v=9cac4326539a';
+import { FRIENDS_EARTH } from './companions-earth.js?v=9cac4326539a';
+import { FRIENDS_PHANTOM } from './companions-phantom.js?v=9cac4326539a';
+import { FRIENDS_PAST } from './companions-past.js?v=9cac4326539a';
+import { FRIENDS_ROAD } from './companions-road.js?v=9cac4326539a';
+import { FRIENDS_TOKEI } from './companions-tokei.js?v=9cac4326539a';
+import { FRIENDS_TOKEI6 } from './companions-tokei6.js?v=9cac4326539a';
+import { FRIENDS_C7 } from './companions-c7.js?v=9cac4326539a';
+import { FRIENDS_C7S } from './companions-c7s.js?v=9cac4326539a';
+import { FRIENDS_C7I } from './companions-c7i.js?v=9cac4326539a';
+import { FRIENDS_C8A } from './companions-c8a.js?v=9cac4326539a';
+import { FRIENDS_C8B } from './companions-c8b.js?v=9cac4326539a';
+import { FRIENDS_C8C } from './companions-c8c.js?v=9cac4326539a';
+import { FRIENDS_C8R } from './companions-c8r.js?v=9cac4326539a';
+import { FRIENDS_C9A } from './companions-c9a.js?v=9cac4326539a';
+import { FRIENDS_C9B } from './companions-c9b.js?v=9cac4326539a';
+import { FRIENDS_C9C } from './companions-c9c.js?v=9cac4326539a';
+import { FRIENDS_C9D } from './companions-c9d.js?v=9cac4326539a';
+import { FRIENDS_C10A } from './companions-c10a.js?v=9cac4326539a';
 
-import { FRIENDS_C10B } from './companions-c10b.js?v=bcf5f347c9f8';
+import { FRIENDS_C10B } from './companions-c10b.js?v=9cac4326539a';
 
-import { FRIENDS_C10C } from './companions-c10c.js?v=bcf5f347c9f8';
+import { FRIENDS_C10C } from './companions-c10c.js?v=9cac4326539a';
 
-import { FRIENDS_C11A } from './companions-c11a.js?v=bcf5f347c9f8';
+import { FRIENDS_C11A } from './companions-c11a.js?v=9cac4326539a';
 
-import { FRIENDS_C11B } from './companions-c11b.js?v=bcf5f347c9f8';
+import { FRIENDS_C11B } from './companions-c11b.js?v=9cac4326539a';
 
-import { FRIENDS_C11C } from './companions-c11c.js?v=bcf5f347c9f8';
+import { FRIENDS_C11C } from './companions-c11c.js?v=9cac4326539a';
 
-import { FRIENDS_C11D } from './companions-c11d.js?v=bcf5f347c9f8';
+import { FRIENDS_C11D } from './companions-c11d.js?v=9cac4326539a';
 
-import { FRIENDS_C12A } from './companions-c12a.js?v=bcf5f347c9f8';
+import { FRIENDS_C12A } from './companions-c12a.js?v=9cac4326539a';
 
-import { FRIENDS_C12B } from './companions-c12b.js?v=bcf5f347c9f8';
+import { FRIENDS_C12B } from './companions-c12b.js?v=9cac4326539a';
 
-import { FRIENDS_C12C } from './companions-c12c.js?v=bcf5f347c9f8';
+import { FRIENDS_C12C } from './companions-c12c.js?v=9cac4326539a';
 
-import { FRIENDS_C12D } from './companions-c12d.js?v=bcf5f347c9f8';
+import { FRIENDS_C12D } from './companions-c12d.js?v=9cac4326539a';
 
-import { FRIENDS_C13A } from './companions-c13a.js?v=bcf5f347c9f8';
+import { FRIENDS_C13A } from './companions-c13a.js?v=9cac4326539a';
 
-import { FRIENDS_C13B } from './companions-c13b.js?v=bcf5f347c9f8';
+import { FRIENDS_C13B } from './companions-c13b.js?v=9cac4326539a';
 
-import { FRIENDS_C13C } from './companions-c13c.js?v=bcf5f347c9f8';
+import { FRIENDS_C13C } from './companions-c13c.js?v=9cac4326539a';
 
-import { FRIENDS_C13D } from './companions-c13d.js?v=bcf5f347c9f8';
-import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js?v=bcf5f347c9f8';
+import { FRIENDS_C13D } from './companions-c13d.js?v=9cac4326539a';
+import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js?v=9cac4326539a';
 
-import { MONSTER_RANKS } from './monster-ranks.js?v=bcf5f347c9f8';
+import { MONSTER_RANKS } from './monster-ranks.js?v=9cac4326539a';
 
-import { FRIENDS_POKEMON, RECIPES_POKEMON, MATERIAL_RECIPES_POKEMON } from './companions-pokemon.js?v=bcf5f347c9f8';
+import { FRIENDS_POKEMON, RECIPES_POKEMON, MATERIAL_RECIPES_POKEMON } from './companions-pokemon.js?v=9cac4326539a';
 
-import { FRIENDS_DQM, RECIPES_DQM, MATERIAL_RECIPES_DQM } from './companions-dqm.js?v=bcf5f347c9f8';
+import { FRIENDS_DQM, RECIPES_DQM, MATERIAL_RECIPES_DQM } from './companions-dqm.js?v=9cac4326539a';
 
-import { FRIENDS_PRIZE } from './monsters-prize.js?v=bcf5f347c9f8';
+import { FRIENDS_PRIZE } from './monsters-prize.js?v=9cac4326539a';
 
-import { MIX_TABLE, mixKey } from './breed-mix.js?v=bcf5f347c9f8';
+import { MIX_TABLE, mixKey } from './breed-mix.js?v=9cac4326539a';
 
 export const MONSTER_FRIENDS = {
 pururin: {

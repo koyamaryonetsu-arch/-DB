@@ -1,7 +1,7 @@
 
 
 
-import { wrap, fill, pop, arrows, healGlow, mpDrops, confetti, mark, srcOf, bend, rnd, lerp } from './axfx-o6-kit.js?v=bcf5f347c9f8';
+import { wrap, fill, pop, arrows, healGlow, mpDrops, confetti, mark, srcOf, bend, rnd, lerp } from './axfx-o6-kit.js?v=9cac4326539a';
 
 const W = '#ffffff', GOLD = '#ffd23a', YEL = '#ffe040', PINK = '#ff7ad8', HOT = '#ff3a9a', RED = '#ff2a3a', SKY = '#7ae0ff', GRN = '#7dffb0', BLUE = '#4a8aff', CYAN = '#3ad8ff';
 const RAIN = ['#ff5a5a', '#ffa03a', '#ffe040', '#5ad870', '#4ab8ff', '#a85aff'];

@@ -3,8 +3,8 @@
 
 
 
-import { MAPS, tileAt, PLACES, SEA_PLACES } from '../maps/index.js?v=bcf5f347c9f8';
-import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { MAPS, tileAt, PLACES, SEA_PLACES } from '../maps/index.js?v=9cac4326539a';
+import { T } from '../tiles.js?v=9cac4326539a';
 
 
 const DIRS = ['東', '南東', '南', '南西', '西', '北西', '北', '北東'];

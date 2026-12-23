@@ -2,13 +2,13 @@
 
 
 
-import { el, toast, ListMenu } from './ui/dom.js?v=bcf5f347c9f8';
-import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=bcf5f347c9f8';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=bcf5f347c9f8';
-import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=bcf5f347c9f8';
-import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=bcf5f347c9f8';
-import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=bcf5f347c9f8';
-import { equipKey } from './render/chars.js?v=bcf5f347c9f8';
+import { el, toast, ListMenu } from './ui/dom.js?v=9cac4326539a';
+import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=9cac4326539a';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=9cac4326539a';
+import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=9cac4326539a';
+import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=9cac4326539a';
+import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=9cac4326539a';
+import { equipKey } from './render/chars.js?v=9cac4326539a';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）
@@ -22,10 +22,10 @@ const ease = (t) => 1 - (1 - t) * (1 - t);
 
 
 const MOUNTS = {
-bird: { only: birdCanvas, ride: birdRideCanvas, flap: 170, big: BIG, shadow: 13, anchor: 14, anchorOnly: 16, shadowScale: 2.4 },
-dragon: { only: dragonCanvas, ride: dragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
+bird: { fine: 'sky_bird', only: birdCanvas, ride: birdRideCanvas, flap: 170, big: BIG, shadow: 13, anchor: 14, anchorOnly: 16, shadowScale: 2.4 },
+dragon: { fine: 'sky_dragon', only: dragonCanvas, ride: dragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
 
-star_dragon: { only: starDragonCanvas, ride: starDragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
+star_dragon: { fine: 'star_dragon', only: starDragonCanvas, ride: starDragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
 };
 
 const ACTOR_MOUNT = { sky_bird: 'bird', sky_dragon: 'dragon', star_dragon: 'star_dragon' };
@@ -329,8 +329,13 @@ return moved;
 lift(time) { return CRUISE + Math.sin(time / 320) * 0.08; }
 
 riderCanvas(look, job, dir, frame, eq, mount = 'bird') {
+const fine = this.game.field.fineRide(MOUNTS[mount].fine, look, job, eq, dir);
+if (fine) return fine;
 return this.game.field.withRider(look, job, eq, dir, (tag, riderOf) => MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf(dir, frame), dir, frame));
 }
+
+
+onlyCanvas(M, dir, frame, field = this.game.field) { return field.fineRide?.(M.fine, null, null, null, dir || 'down') || M.only(dir, frame); }
 
 
 
@@ -390,7 +395,7 @@ ctx.globalAlpha = 1;
 if (ps.bird) {
 shadow(ps.bird.x, ps.bird.y, ps.bird.lift);
 if (ps.walk) field.drawPlayerOnFoot(o, camX, camY, look, job, mine, eq);
-put(M.only(ps.bird.dir, frame), ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
+put(this.onlyCanvas(M, ps.bird.dir, frame, field), ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
 return true;
 }
 shadow(o.x, o.y, ps.lift);
@@ -420,14 +425,14 @@ const ps = this.pose(field.me, true, field.time);
 if (!ps?.bird) return;
 const M = MOUNTS[this.mountOf(field.me, true)];
 const frame = Math.floor(field.time / M.flap) % 2;
-out.push({ key: 'sky:bird', canvas: M.only(ps.bird.dir, frame), x: ps.bird.x, y: ps.bird.y, lift: ps.bird.lift, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true, alpha: ps.bird.alpha ?? 1 });
+out.push({ key: 'sky:bird', canvas: this.onlyCanvas(M, ps.bird.dir, frame, field), x: ps.bird.x, y: ps.bird.y, lift: ps.bird.lift, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true, alpha: ps.bird.alpha ?? 1 });
 }
 
 
 drawActor2D(field, a, camX, camY) {
 const M = MOUNTS[ACTOR_MOUNT[a.sprite]];
 if (!M) return false;
-const c = M.only(a.dir, Math.floor(field.time / M.flap) % 2);
+const c = this.onlyCanvas(M, a.dir, Math.floor(field.time / M.flap) % 2, field);
 const r = c.res || 1;
 const w = (c.width / r) * M.big, h = (c.height / r) * M.big;
 const ctx = field.ctx;
@@ -442,7 +447,7 @@ return true;
 actor3d(a, field) {
 const M = MOUNTS[ACTOR_MOUNT[a.sprite]];
 if (!M) return null;
-return { key: 'a:' + a.id, canvas: M.only(a.dir, Math.floor(field.time / M.flap) % 2), x: a.x, y: a.y, lift: ACTOR_LIFT, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true };
+return { key: 'a:' + a.id, canvas: this.onlyCanvas(M, a.dir, Math.floor(field.time / M.flap) % 2, field), x: a.x, y: a.y, lift: ACTOR_LIFT, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true };
 }
 
 

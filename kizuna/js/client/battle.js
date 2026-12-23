@@ -1,213 +1,216 @@
 
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=bcf5f347c9f8';
-import { favApply, favFullText } from '../shared/favorites.js?v=bcf5f347c9f8';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=9cac4326539a';
+import { favApply, favFullText } from '../shared/favorites.js?v=9cac4326539a';
 
-import { favBattleSecs, favBattleTabs, favBattleItems, favBattleStart, favBattleHooks, favSortStart } from './battle-fav.js?v=bcf5f347c9f8';
-import { FAV_SORT_LABEL } from './ui/r120-css.js?v=bcf5f347c9f8';
+import { favBattleSecs, favBattleTabs, favBattleItems, favBattleStart, favBattleHooks, favSortStart } from './battle-fav.js?v=9cac4326539a';
+import { FAV_SORT_LABEL } from './ui/r120-css.js?v=9cac4326539a';
 
-import { skillListShown, skillListHidden } from './battle-r131.js?v=bcf5f347c9f8';
-import { ABILITIES, ELEMENT_NAMES, abilityRole } from '../shared/data/abilities.js?v=bcf5f347c9f8';
+import { skillListShown, skillListHidden } from './battle-r131.js?v=9cac4326539a';
+import { ABILITIES, ELEMENT_NAMES, abilityRole } from '../shared/data/abilities.js?v=9cac4326539a';
 
-import { abilityFor, abilityLabel } from '../shared/ability-label.js?v=bcf5f347c9f8';
-import { ITEMS } from '../shared/data/items.js?v=bcf5f347c9f8';
-import { JOBS } from '../shared/data/jobs.js?v=bcf5f347c9f8';
-import { jobShort } from '../shared/job-label.js?v=bcf5f347c9f8';
-import { MONSTERS } from '../shared/data/monsters.js?v=bcf5f347c9f8';
+import { abilityFor, abilityLabel } from '../shared/ability-label.js?v=9cac4326539a';
+import { ITEMS } from '../shared/data/items.js?v=9cac4326539a';
+import { JOBS } from '../shared/data/jobs.js?v=9cac4326539a';
+import { jobShort } from '../shared/job-label.js?v=9cac4326539a';
+import { MONSTERS } from '../shared/data/monsters.js?v=9cac4326539a';
 
-import { ensureVariantId } from '../shared/data/variants.js?v=bcf5f347c9f8';
-import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js?v=bcf5f347c9f8';
-import { PACE, someoneChoosing } from '../shared/battle-pace.js?v=bcf5f347c9f8';
-import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from '../shared/battle.js?v=bcf5f347c9f8';
+import { ensureVariantId } from '../shared/data/variants.js?v=9cac4326539a';
+import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js?v=9cac4326539a';
+import { PACE, someoneChoosing } from '../shared/battle-pace.js?v=9cac4326539a';
+import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from '../shared/battle.js?v=9cac4326539a';
 
-import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js?v=bcf5f347c9f8';
-import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js?v=bcf5f347c9f8';
-import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js?v=bcf5f347c9f8';
-import { TACTICS, tacticsItemHtml } from '../shared/ai.js?v=bcf5f347c9f8';
-import { faceURL } from './field.js?v=bcf5f347c9f8';
-import { monsterCanvas, monsterFine } from './render/monsters.js?v=bcf5f347c9f8';
-import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js?v=bcf5f347c9f8';
-import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js?v=bcf5f347c9f8';
-import { PARTY_ANIMS, JOB2_SFX } from './render/battlefx-jobs2.js?v=bcf5f347c9f8';
-import { PARTY_ANIMS3, JOB3_SFX } from './render/battlefx-jobs3.js?v=bcf5f347c9f8';
-import { SIG4, JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js?v=bcf5f347c9f8';
+import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js?v=9cac4326539a';
+import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js?v=9cac4326539a';
+import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js?v=9cac4326539a';
+import { TACTICS, tacticsItemHtml } from '../shared/ai.js?v=9cac4326539a';
+import { faceURL } from './field.js?v=9cac4326539a';
+import { monsterCanvas, monsterFine } from './render/monsters.js?v=9cac4326539a';
+import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js?v=9cac4326539a';
+import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js?v=9cac4326539a';
+import { JOB2_SFX } from './render/battlefx-jobs2.js?v=9cac4326539a';
 
-import { r27Anim, r27Hit, r27Sfx, playAllyR27 } from './render/battlefx-r27.js?v=bcf5f347c9f8';
-import { JOB5_SFX } from './render/battlefx-jobs5.js?v=bcf5f347c9f8';
-import { JOB6_SFX } from './render/battlefx-jobs6.js?v=bcf5f347c9f8';
+import { hitWhite, BLINK_AREA } from './render/flashguard.js?v=9cac4326539a';
+import { playPartyFx, partyPt, isPartyAnim, RELAY_GAP } from './battle-partyfx.js?v=9cac4326539a';
+import { JOB3_SFX } from './render/battlefx-jobs3.js?v=9cac4326539a';
+import { JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js?v=9cac4326539a';
 
-import { JOB7_SFX, JOB7_HIT, PARTY_ANIMS7 } from './render/battlefx-jobs7.js?v=bcf5f347c9f8';
+import { r27Anim, r27Hit, r27Sfx, playAllyR27 } from './render/battlefx-r27.js?v=9cac4326539a';
+import { JOB5_SFX } from './render/battlefx-jobs5.js?v=9cac4326539a';
+import { JOB6_SFX } from './render/battlefx-jobs6.js?v=9cac4326539a';
 
-import { JOB8_SFX, JOB8_HIT, PARTY_ANIMS8 } from './render/battlefx-jobs8.js?v=bcf5f347c9f8';
+import { JOB7_SFX, JOB7_HIT } from './render/battlefx-jobs7.js?v=9cac4326539a';
 
-import { R41B_SFX, R41B_HIT, PARTY_ANIMS_R41B } from './render/battlefx-r41b.js?v=bcf5f347c9f8';
+import { JOB8_SFX, JOB8_HIT } from './render/battlefx-jobs8.js?v=9cac4326539a';
 
-import { R41A_SFX, R41A_HIT, PARTY_ANIMS_R41A } from './render/battlefx-r41a.js?v=bcf5f347c9f8';
+import { R41B_SFX, R41B_HIT } from './render/battlefx-r41b.js?v=9cac4326539a';
 
-import { R43J_SFX, R43J_HIT, PARTY_ANIMS_R43J } from './render/battlefx-r43j.js?v=bcf5f347c9f8';
+import { R41A_SFX, R41A_HIT } from './render/battlefx-r41a.js?v=9cac4326539a';
 
-import { R66B_SFX, R66B_HIT } from './render/battlefx-r66b.js?v=bcf5f347c9f8';
+import { R43J_SFX, R43J_HIT } from './render/battlefx-r43j.js?v=9cac4326539a';
 
-import { R66A_SFX, R66A_HIT } from './render/battlefx-r66a.js?v=bcf5f347c9f8';
+import { R66B_SFX, R66B_HIT } from './render/battlefx-r66b.js?v=9cac4326539a';
 
-import { R66C_SFX, R66C_HIT, PARTY_ANIMS_R66C } from './render/battlefx-r66c.js?v=bcf5f347c9f8';
+import { R66A_SFX, R66A_HIT } from './render/battlefx-r66a.js?v=9cac4326539a';
 
-import { R66D_SFX, R66D_HIT } from './render/battlefx-r66d.js?v=bcf5f347c9f8';
+import { R66C_SFX, R66C_HIT } from './render/battlefx-r66c.js?v=9cac4326539a';
 
-import { R66E1_SFX, R66E1_HIT } from './render/battlefx-r66e1.js?v=bcf5f347c9f8';
+import { R66D_SFX, R66D_HIT } from './render/battlefx-r66d.js?v=9cac4326539a';
 
-import { R66E2_SFX, R66E2_HIT, PARTY_ANIMS_R66E2 } from './render/battlefx-r66e2.js?v=bcf5f347c9f8';
+import { R66E1_SFX, R66E1_HIT } from './render/battlefx-r66e1.js?v=9cac4326539a';
 
-import { R82A_SFX, R82A_HIT } from './render/battlefx-r82a.js?v=bcf5f347c9f8';
-import { r82aPresent } from './battle-r82a.js?v=bcf5f347c9f8';
+import { R66E2_SFX, R66E2_HIT } from './render/battlefx-r66e2.js?v=9cac4326539a';
 
-import { R82B_SFX, R82B_HIT } from './render/battlefx-r82b.js?v=bcf5f347c9f8';
-import { tamaMenu } from './battle-r82b.js?v=bcf5f347c9f8';
+import { R82A_SFX, R82A_HIT } from './render/battlefx-r82a.js?v=9cac4326539a';
+import { r82aPresent } from './battle-r82a.js?v=9cac4326539a';
 
-import { R83B_SFX, R83B_HIT } from './render/battlefx-r83b.js?v=bcf5f347c9f8';
-import { r83bPresent } from './battle-r83b.js?v=bcf5f347c9f8';
+import { R82B_SFX, R82B_HIT } from './render/battlefx-r82b.js?v=9cac4326539a';
+import { tamaMenu } from './battle-r82b.js?v=9cac4326539a';
 
-import { R83A_SFX, R83A_HIT } from './render/battlefx-r83a.js?v=bcf5f347c9f8';
-import { sakusenMenu } from './battle-r83a.js?v=bcf5f347c9f8';
+import { R83B_SFX, R83B_HIT } from './render/battlefx-r83b.js?v=9cac4326539a';
+import { r83bPresent } from './battle-r83b.js?v=9cac4326539a';
 
-import { R84B_SFX, R84B_HIT } from './render/battlefx-r84b.js?v=bcf5f347c9f8';
-import { formMenu, r84bPresent } from './battle-r84b.js?v=bcf5f347c9f8';
+import { R83A_SFX, R83A_HIT } from './render/battlefx-r83a.js?v=9cac4326539a';
+import { sakusenMenu } from './battle-r83a.js?v=9cac4326539a';
 
-import { R84A_SFX, R84A_HIT, setReiShots } from './render/battlefx-r84a.js?v=bcf5f347c9f8';
-import { reiTag, reiBlock } from './battle-r84a.js?v=bcf5f347c9f8';
+import { R84B_SFX, R84B_HIT } from './render/battlefx-r84b.js?v=9cac4326539a';
+import { formMenu, r84bPresent } from './battle-r84b.js?v=9cac4326539a';
 
-import { R85B_SFX, R85B_HIT } from './render/battlefx-r85b.js?v=bcf5f347c9f8';
-import { ryuMenu, r85bPresent } from './battle-r85b.js?v=bcf5f347c9f8';
+import { R84A_SFX, R84A_HIT, setReiShots } from './render/battlefx-r84a.js?v=9cac4326539a';
+import { reiTag, reiBlock } from './battle-r84a.js?v=9cac4326539a';
 
+import { R85B_SFX, R85B_HIT } from './render/battlefx-r85b.js?v=9cac4326539a';
+import { ryuMenu, r85bPresent } from './battle-r85b.js?v=9cac4326539a';
 
-import { R85A_SFX, R85A_HIT } from './render/battlefx-r85a.js?v=bcf5f347c9f8';
-import { r85aRow, r85aPresent } from './battle-r85a.js?v=bcf5f347c9f8';
 
-import { R86B_SFX, R86B_HIT } from './render/battlefx-r86b.js?v=bcf5f347c9f8';
-import { r86bPresent } from './battle-r86b.js?v=bcf5f347c9f8';
+import { R85A_SFX, R85A_HIT } from './render/battlefx-r85a.js?v=9cac4326539a';
+import { r85aRow, r85aPresent } from './battle-r85a.js?v=9cac4326539a';
 
-import { R86A_SFX, R86A_HIT } from './render/battlefx-r86a.js?v=bcf5f347c9f8';
+import { R86B_SFX, R86B_HIT } from './render/battlefx-r86b.js?v=9cac4326539a';
+import { r86bPresent } from './battle-r86b.js?v=9cac4326539a';
 
-import { KIZUNA_SFX, KIZUNA_HIT } from './render/kizuna-art.js?v=bcf5f347c9f8';
+import { R86A_SFX, R86A_HIT } from './render/battlefx-r86a.js?v=9cac4326539a';
 
-import { R88_SFX, R88_HIT } from './render/battlefx-r88.js?v=bcf5f347c9f8';
-import { r86aPresent } from './battle-r86a.js?v=bcf5f347c9f8';
+import { KIZUNA_SFX, KIZUNA_HIT } from './render/kizuna-art.js?v=9cac4326539a';
 
-import { R88M_SFX, R88M_HIT } from './render/battlefx-r88m.js?v=bcf5f347c9f8';
-import { r88mPresent } from './battle-r88m.js?v=bcf5f347c9f8';
+import { R88_SFX, R88_HIT } from './render/battlefx-r88.js?v=9cac4326539a';
+import { r86aPresent } from './battle-r86a.js?v=9cac4326539a';
 
-import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.js?v=bcf5f347c9f8';
-import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js?v=bcf5f347c9f8';
+import { R88M_SFX, R88M_HIT } from './render/battlefx-r88m.js?v=9cac4326539a';
+import { r88mPresent } from './battle-r88m.js?v=9cac4326539a';
 
-import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js?v=bcf5f347c9f8';
+import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.js?v=9cac4326539a';
+import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js?v=9cac4326539a';
 
-import { AX_HIRA_PRE_MS } from '../shared/ax-time.js?v=bcf5f347c9f8';
-import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js?v=bcf5f347c9f8';
-import { targetTag } from './ui/info.js?v=bcf5f347c9f8';
+import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js?v=9cac4326539a';
 
-import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js?v=bcf5f347c9f8';
-import { chantWord } from '../shared/battle-state-r134.js?v=bcf5f347c9f8';
+import { AX_HIRA_PRE_MS } from '../shared/ax-time.js?v=9cac4326539a';
+import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js?v=9cac4326539a';
+import { targetTag } from './ui/info.js?v=9cac4326539a';
 
-import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, HIT_POP_GAP } from './battle-hitpop.js?v=bcf5f347c9f8';
-import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js?v=bcf5f347c9f8';
+import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js?v=9cac4326539a';
+import { chantWord } from '../shared/battle-state-r134.js?v=9cac4326539a';
 
-import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js?v=bcf5f347c9f8';
+import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, HIT_POP_GAP } from './battle-hitpop.js?v=9cac4326539a';
+import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js?v=9cac4326539a';
 
-import { sortByStdPower } from '../shared/skill-sort.js?v=bcf5f347c9f8';
+import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js?v=9cac4326539a';
 
-import { wkToken, MARK_NAMES, ATK_KEY } from '../shared/skill-identity.js?v=bcf5f347c9f8';
+import { sortByStdPower } from '../shared/skill-sort.js?v=9cac4326539a';
 
-import { wkMarkOf, wkPreviewKey, wkPreviewMarks, drawWkTag, stageBlocks, WK_TAG_H } from './battle-wk.js?v=bcf5f347c9f8';
-import './ui/r69-css.js?v=bcf5f347c9f8';
+import { wkToken, MARK_NAMES, ATK_KEY } from '../shared/skill-identity.js?v=9cac4326539a';
 
-import './ui/r111-css.js?v=bcf5f347c9f8';
-import './ui/r35-css.js?v=bcf5f347c9f8';
+import { wkMarkOf, wkPreviewKey, wkPreviewMarks, drawWkTag, stageBlocks, WK_TAG_H } from './battle-wk.js?v=9cac4326539a';
+import './ui/r69-css.js?v=9cac4326539a';
 
-import './ui/r114-css.js?v=bcf5f347c9f8';
-import { bindBattlePad, battlePadMenu, TACTICS_CMD, tacticsToast } from './battle-pad.js?v=bcf5f347c9f8';
-import { battleWagon, battleSwapMenu, applyBattleSwap, wagonSwapFx } from './ui/wagon.js?v=bcf5f347c9f8';
-import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js?v=bcf5f347c9f8';
-import { ResultSheet } from './ui/result.js?v=bcf5f347c9f8';
-import { paintRare } from './ui/rarity.js?v=bcf5f347c9f8';
+import './ui/r111-css.js?v=9cac4326539a';
+import './ui/r35-css.js?v=9cac4326539a';
 
-import { CH4_ALLY_FX, ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js?v=bcf5f347c9f8';
+import './ui/r114-css.js?v=9cac4326539a';
+import { bindBattlePad, battlePadMenu, TACTICS_CMD, tacticsToast } from './battle-pad.js?v=9cac4326539a';
+import { battleWagon, battleSwapMenu, applyBattleSwap, wagonSwapFx } from './ui/wagon.js?v=9cac4326539a';
+import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js?v=9cac4326539a';
+import { ResultSheet } from './ui/result.js?v=9cac4326539a';
+import { paintRare } from './ui/rarity.js?v=9cac4326539a';
 
-import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js?v=bcf5f347c9f8';
+import { CH4_ALLY_FX, ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js?v=9cac4326539a';
 
-import { towerDraw, TOWER_SFX } from './battle-ch5.js?v=bcf5f347c9f8';
+import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js?v=9cac4326539a';
 
-import { gaiaSprite, GAIA_SFX } from './battle-gaia.js?v=bcf5f347c9f8';
+import { towerDraw, TOWER_SFX } from './battle-ch5.js?v=9cac4326539a';
 
-import { noctoSprite, NOCTO_SFX } from './battle-nocto.js?v=bcf5f347c9f8';
+import { gaiaSprite, GAIA_SFX } from './battle-gaia.js?v=9cac4326539a';
 
-import { EARTH_SFX, earthReachItem, earthReachPick, REACH_INFO } from './battle-earth.js?v=bcf5f347c9f8';
+import { noctoSprite, NOCTO_SFX } from './battle-nocto.js?v=9cac4326539a';
 
-import { FINAL_SFX, FINAL_HIT, FINAL_OWN_TELE, finalCmdItems, finalCmdPick } from './battle-final.js?v=bcf5f347c9f8';
+import { EARTH_SFX, earthReachItem, earthReachPick, REACH_INFO } from './battle-earth.js?v=9cac4326539a';
 
-import { c8rCmdItems, c8rCmdPick, C8R_SFX } from './battle-c8r.js?v=bcf5f347c9f8';
+import { FINAL_SFX, FINAL_HIT, FINAL_OWN_TELE, finalCmdItems, finalCmdPick } from './battle-final.js?v=9cac4326539a';
 
-import { c9aStart, c9aStatus, C9A_SFX } from './battle-c9a.js?v=bcf5f347c9f8';
+import { c8rCmdItems, c8rCmdPick, C8R_SFX } from './battle-c8r.js?v=9cac4326539a';
 
-import { C9B_SFX } from './battle-c9b.js?v=bcf5f347c9f8';
+import { c9aStart, c9aStatus, C9A_SFX } from './battle-c9a.js?v=9cac4326539a';
 
-import { C9C_SFX } from './battle-c9c.js?v=bcf5f347c9f8';
+import { C9B_SFX } from './battle-c9b.js?v=9cac4326539a';
 
-import { C9D_SFX } from './battle-c9d.js?v=bcf5f347c9f8';
+import { C9C_SFX } from './battle-c9c.js?v=9cac4326539a';
 
-import { C10A_SFX } from './battle-c10a.js?v=bcf5f347c9f8';
+import { C9D_SFX } from './battle-c9d.js?v=9cac4326539a';
 
-import { C10B_SFX } from './battle-c10b.js?v=bcf5f347c9f8';
+import { C10A_SFX } from './battle-c10a.js?v=9cac4326539a';
 
-import { C10C_SFX } from './battle-c10c.js?v=bcf5f347c9f8';
+import { C10B_SFX } from './battle-c10b.js?v=9cac4326539a';
 
-import { C10D_SFX } from './battle-c10d.js?v=bcf5f347c9f8';
+import { C10C_SFX } from './battle-c10c.js?v=9cac4326539a';
 
-import { C11A_SFX } from './battle-c11a.js?v=bcf5f347c9f8';
+import { C10D_SFX } from './battle-c10d.js?v=9cac4326539a';
 
-import { C11B_SFX } from './battle-c11b.js?v=bcf5f347c9f8';
+import { C11A_SFX } from './battle-c11a.js?v=9cac4326539a';
 
-import { C11C_SFX } from './battle-c11c.js?v=bcf5f347c9f8';
+import { C11B_SFX } from './battle-c11b.js?v=9cac4326539a';
 
-import { C11D_SFX } from './battle-c11d.js?v=bcf5f347c9f8';
+import { C11C_SFX } from './battle-c11c.js?v=9cac4326539a';
 
-import { C12A_SFX } from './battle-c12a.js?v=bcf5f347c9f8';
+import { C11D_SFX } from './battle-c11d.js?v=9cac4326539a';
 
-import { C12B_SFX } from './battle-c12b.js?v=bcf5f347c9f8';
+import { C12A_SFX } from './battle-c12a.js?v=9cac4326539a';
 
-import { C12C_SFX } from './battle-c12c.js?v=bcf5f347c9f8';
+import { C12B_SFX } from './battle-c12b.js?v=9cac4326539a';
 
-import { C12D_SFX } from './battle-c12d.js?v=bcf5f347c9f8';
+import { C12C_SFX } from './battle-c12c.js?v=9cac4326539a';
 
-import { C13A_SFX } from './battle-c13a.js?v=bcf5f347c9f8';
+import { C12D_SFX } from './battle-c12d.js?v=9cac4326539a';
 
-import { C13B_SFX, c13bBurrowArt } from './battle-c13b.js?v=bcf5f347c9f8';
+import { C13A_SFX } from './battle-c13a.js?v=9cac4326539a';
 
-import { C13C_SFX } from './battle-c13c.js?v=bcf5f347c9f8';
+import { C13B_SFX, c13bBurrowArt } from './battle-c13b.js?v=9cac4326539a';
 
-import { C13D_SFX } from './battle-c13d.js?v=bcf5f347c9f8';
+import { C13C_SFX } from './battle-c13c.js?v=9cac4326539a';
 
-import { PHANTOM_SFX } from './battle-phantom.js?v=bcf5f347c9f8';
+import { C13D_SFX } from './battle-c13d.js?v=9cac4326539a';
 
-import { CH6_SFX, CH6_OWN_TELE } from './battle-ch6.js?v=bcf5f347c9f8';
+import { PHANTOM_SFX } from './battle-phantom.js?v=9cac4326539a';
 
-import { ROAD_SFX } from './battle-road.js?v=bcf5f347c9f8';
+import { CH6_SFX, CH6_OWN_TELE } from './battle-ch6.js?v=9cac4326539a';
 
-import { TOKEI_SFX } from './battle-tokei.js?v=bcf5f347c9f8';
+import { ROAD_SFX } from './battle-road.js?v=9cac4326539a';
 
-import { TOKEI6_SFX, tokei6Sprite } from './battle-tokei6.js?v=bcf5f347c9f8';
+import { TOKEI_SFX } from './battle-tokei.js?v=9cac4326539a';
 
-import { c7iSprite, C7I_SFX } from './battle-c7i.js?v=bcf5f347c9f8';
+import { TOKEI6_SFX, tokei6Sprite } from './battle-tokei6.js?v=9cac4326539a';
 
-import { C8A_SFX } from './battle-c8a.js?v=bcf5f347c9f8';
+import { c7iSprite, C7I_SFX } from './battle-c7i.js?v=9cac4326539a';
 
-import { C8B_SFX } from './battle-c8b.js?v=bcf5f347c9f8';
+import { C8A_SFX } from './battle-c8a.js?v=9cac4326539a';
 
-import { C8C_SFX } from './battle-c8c.js?v=bcf5f347c9f8';
+import { C8B_SFX } from './battle-c8b.js?v=9cac4326539a';
 
-import { C7_SFX } from './battle-c7.js?v=bcf5f347c9f8';
+import { C8C_SFX } from './battle-c8c.js?v=9cac4326539a';
 
-import { C7S_SFX } from './battle-c7s.js?v=bcf5f347c9f8';
+import { C7_SFX } from './battle-c7.js?v=9cac4326539a';
 
-import { talkBind, talkUnbind, talkSnap, talkDoneEv, talkStart, talkUpdate, talkBusy } from './battle-talk.js?v=bcf5f347c9f8';
+import { C7S_SFX } from './battle-c7s.js?v=9cac4326539a';
+
+import { talkBind, talkUnbind, talkSnap, talkDoneEv, talkStart, talkUpdate, talkBusy } from './battle-talk.js?v=9cac4326539a';
 
 
 let battleRes = BRES;
@@ -1762,12 +1765,13 @@ if (fx.type === 'dual' && anim && !enemyPts.length && !axT) this.fx.play(anim, [
 
 
 else if (fromAlly && axT && !enemyPts.length) {
-const pts = allyTargets.length ? allyTargets.map((t) => this.allyPt(t)) : [{ x: BW / 2, y: BH * 0.62 }];
-if (allyTargets.length || axIsParty(anim)) this.fx.play(anim, pts, fx.element, { crit, fromAlly: true, ability: ev.ability, from: actor?.side === 'ally' ? this.allyPt(actor) : undefined, ...axOpts });
+const pts = allyTargets.length ? allyTargets.map((t) => partyPt(this, t)) : [{ x: BW / 2, y: BH - 22 }];
+if (allyTargets.length || axIsParty(anim)) this.fx.play(anim, pts, fx.element, { crit, fromAlly: true, ability: ev.ability, from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, ...axOpts });
 hitDelay = axT.hitAt;
-} else if (fromAlly && (PARTY_ANIMS.has(anim) || PARTY_ANIMS3.has(anim) || PARTY_ANIMS7.has(anim) || PARTY_ANIMS8.has(anim) || PARTY_ANIMS_R41B.has(anim) || PARTY_ANIMS_R41A.has(anim) || PARTY_ANIMS_R43J.has(anim) || PARTY_ANIMS_R66C.has(anim) || SIG4.has(anim)) && !enemyPts.length) this.fx.play(anim, [{ x: BW / 2, y: BH * 0.62 }], fx.element, { fromAlly: true });
+} else if (fromAlly && isPartyAnim(anim) && !enemyPts.length) {
 
-if (fromAlly && !axT && PARTY_ANIMS_R66E2.has(anim) && !enemyPts.length) this.fx.play(anim, [{ x: BW / 2, y: BH * 0.62 }], fx.element, { fromAlly: true });
+playPartyFx(this, anim, allyTargets, fx.element, allyFxKind(anim, fx, ab), { from: actor?.side === 'ally' ? partyPt(this, actor) : undefined });
+}
 
 if (anim && anim !== 'none' && allyTargets.length) {
 const kind = allyFxKind(anim, fx, ab);
@@ -1803,8 +1807,8 @@ const r = (ev.results || []).find((x) => x.id === t.id);
 if (!r?.miss) closeUp(this.fx, this.allyPt(t), style, (r?.dmg || 0) / (t.maxHp || 1), d + i * 60, col);
 });
 }
-allyTargets.forEach((t, i) => this.allyFx(t.id, kind, (d + (allyTargets.length > 1 ? i * 60 : 0)) / tempo));
-if (fromAlly && !pkHit && fx.type !== 'dual' && !SIG4.has(anim) && !PARTY_ANIMS.has(anim) && !PARTY_ANIMS3.has(anim) && !PARTY_ANIMS7.has(anim) && !PARTY_ANIMS8.has(anim) && !PARTY_ANIMS_R41B.has(anim) && !PARTY_ANIMS_R41A.has(anim) && !PARTY_ANIMS_R43J.has(anim) && !PARTY_ANIMS_R66C.has(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => this.allyPt(t)), { ability: ev.ability, element: fx.element, from: actor && this.allyPt(actor) });
+allyTargets.forEach((t, i) => this.allyFx(t.id, kind, (d + (allyTargets.length > 1 ? i * (fromAlly ? RELAY_GAP : 60) : 0)) / tempo));
+if (fromAlly && !pkHit && fx.type !== 'dual' && !isPartyAnim(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => partyPt(this, t)), { ability: ev.ability, element: fx.element, from: actor && partyPt(this, actor) });
 if (!hitDelay) hitDelay = d;
 }
 
@@ -1938,8 +1942,8 @@ this.fx.vignette('#ff2020', 460, Math.min(0.55, 0.2 + worst * 0.8));
 }
 if (hurtAlly && actor?.side === 'enemy' && (actor.boss || bigHurt || (ev.results || []).some((r) => r.crit))) {
 this.shake(bigHurt || actor.boss ? 380 : 300, 4 + worst * 8);
-this.fx.flash = 80;
-this.fx.flashColor = '#ff5a5a';
+
+this.fx.guard.soften('#ff5a5a', 160);
 }
 for (const c of this.c.values()) {
 if (c.side === 'enemy' && !c.alive && !c.dead && (!only || c.id === only)) {
@@ -2084,8 +2088,7 @@ if (a.side === 'ally' && !ev.dual) this.glowStatus(a.id, ev.hirameki ? '#fff6b0'
 hiramekiFx(ev) {
 const h = ev.hirameki;
 this.game.audio.sfx('hirameki');
-this.fx.flash = 220;
-this.fx.flashColor = '#fff6b0';
+this.fx.flashNow(220, '#fff6b0');
 const s = this.statusBoxes.get(h.actor);
 if (s) {
 const bulb = el('div', { class: 'bulb', html: BULB_SVG });
@@ -2396,12 +2399,14 @@ x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
 const snap = (v) => Math.round(v * R) / R;
 this.layout = this.computeLayout();
 const wkMarks = this.wkPrevMarks();
+
+const calm = this.layout.reduce((s, m) => s + (m.c.flash > 0 || m.c.dead > 0 ? m.w * m.h : 0), 0) > BW * BH * BLINK_AREA;
 for (const m of this.layout) {
 const c = m.c;
 let dx = 0, dy = Math.round(Math.sin(this.time / 300 + (c.slot || 0)) * 1);
 if (c.flash > 0) dx = Math.round(Math.sin(c.flash / 20) * 2);
 const alpha = c.dead > 0 ? Math.max(0, 1 - (c.dead - 1)) : 1;
-if (c.dead > 0 && c.dead < 1.2 && !c.vanished && Math.floor(this.time / 60) % 2) continue;
+if (c.dead > 0 && c.dead < 1.2 && !c.vanished && !calm && Math.floor(this.time / 60) % 2) continue;
 const base = c.appear > 0 ? 1 - c.appear : c.dead > 1 ? alpha : 1;
 x.globalAlpha = base;
 
@@ -2454,8 +2459,13 @@ x.drawImage(white(m.img, '#ffffff'), m.x + m.w / 2 + dx - P.dx + G.dx - gw / 2, 
 }
 }
 x.globalAlpha = base;
-const img = c.flash > 0 && Math.floor(c.flash / 60) % 2 === 0 ? white(m.img) : m.img;
-x.drawImage(img, px, py, w, h);
+const wa = hitWhite(this.fx.guard, c, calm);
+if (wa < 1) x.drawImage(m.img, px, py, w, h);
+if (wa > 0) {
+x.globalAlpha = wa * base;
+x.drawImage(white(m.img), px, py, w, h);
+x.globalAlpha = base;
+}
 if (P && P.white > 0) {
 x.globalAlpha = P.white * base;
 x.drawImage(white(m.img), px, py, w, h);

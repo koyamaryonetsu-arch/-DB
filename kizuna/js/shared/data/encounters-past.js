@@ -5,7 +5,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=bcf5f347c9f8';
+import { registerVariant } from './variants.js?v=9cac4326539a';
 
 
 export const PAST_VARIANTS = [registerVariant('toki_hare', 'gold'), registerVariant('gear_beetle', 'red'), registerVariant('chrono_knight', 'dark'), registerVariant('clock_spider', 'shadow')];

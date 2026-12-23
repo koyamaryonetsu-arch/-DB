@@ -8,10 +8,10 @@
 
 
 
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from '../shared/data/monsters-c10b.js?v=bcf5f347c9f8';
-import { MIZUOTO } from '../shared/data/abilities-c10b.js?v=bcf5f347c9f8';
-import { OWL_POS } from '../shared/battle-c10b.js?v=bcf5f347c9f8';
-import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from '../shared/data/monsters-c10b.js?v=9cac4326539a';
+import { MIZUOTO } from '../shared/data/abilities-c10b.js?v=9cac4326539a';
+import { OWL_POS } from '../shared/battle-c10b.js?v=9cac4326539a';
+import { monsterCanvas } from './render/monsters.js?v=9cac4326539a';
 
 
 export const C10B_OWN_TELE = [C10B_GECKO, C10B_OWL, C10B_OWL_FAKE];

@@ -2,42 +2,42 @@
 
 
 
-import { HeroCanvas, mat, ramp, TH, mixC, rgbaCanvas } from './hero-raster.js?v=bcf5f347c9f8';
-import { faceFront, faceSide, faceMarks, faceOver } from './hero-face.js?v=bcf5f347c9f8';
-import { drawHair } from './hero-hair.js?v=bcf5f347c9f8';
-import { outfitOf, jobBody, drawTorsoFront, drawTorsoBack, drawTorsoSide, drawSkirt, drawCape, drawPauldron, drawBelt, drawNeckwear, drawPack, drawApron, drawWings, drawTail, drawCollar } from './hero-outfit.js?v=bcf5f347c9f8';
-import { drawAura } from './hero-aura.js?v=bcf5f347c9f8';
+import { HeroCanvas, mat, ramp, TH, mixC, rgbaCanvas } from './hero-raster.js?v=9cac4326539a';
+import { faceFront, faceSide, faceMarks, faceOver } from './hero-face.js?v=9cac4326539a';
+import { drawHair } from './hero-hair.js?v=9cac4326539a';
+import { outfitOf, jobBody, wearsJob, drawTorsoFront, drawTorsoBack, drawTorsoSide, drawSkirt, drawCape, drawPauldron, drawBelt, drawNeckwear, drawPack, drawApron, drawWings, drawTail, drawCollar } from './hero-outfit.js?v=9cac4326539a';
+import { drawAura } from './hero-aura.js?v=9cac4326539a';
 
-import { R26_HAIR, R26_SKIN, drawR26, face26, drawProp26 } from './hero-r26.js?v=bcf5f347c9f8';
+import { R26_HAIR, R26_SKIN, drawR26, face26, drawProp26 } from './hero-r26.js?v=9cac4326539a';
 
-import { R29_HAIR } from './hero-r29.js?v=bcf5f347c9f8';
+import { R29_HAIR } from './hero-r29.js?v=9cac4326539a';
 
-import { R33_HAIR, handMark33 } from './hero-r33.js?v=bcf5f347c9f8';
+import { R33_HAIR, handMark33 } from './hero-r33.js?v=9cac4326539a';
 
-import { R40_HAIR, handMark40 } from './hero-r40.js?v=bcf5f347c9f8';
+import { R40_HAIR, handMark40 } from './hero-r40.js?v=9cac4326539a';
 
-import { R41B_HAIR } from './hero-r41b.js?v=bcf5f347c9f8';
+import { R41B_HAIR } from './hero-r41b.js?v=9cac4326539a';
 
-import { R43J_HAIR } from './hero-r43j.js?v=bcf5f347c9f8';
+import { R43J_HAIR } from './hero-r43j.js?v=9cac4326539a';
 
-import { R66E2_HAIR } from './hero-r66e2.js?v=bcf5f347c9f8';
+import { R66E2_HAIR } from './hero-r66e2.js?v=9cac4326539a';
 
-import { R79_HAIR, handMark79 } from './hero-r79.js?v=bcf5f347c9f8';
+import { R79_HAIR, handMark79 } from './hero-r79.js?v=9cac4326539a';
 
-import { R82A_HAIR } from './hero-r82a.js?v=bcf5f347c9f8';
+import { R82A_HAIR } from './hero-r82a.js?v=9cac4326539a';
 
-import { handMark83 } from './hero-r83b.js?v=bcf5f347c9f8';
+import { handMark83 } from './hero-r83b.js?v=9cac4326539a';
 
-import { koteMark85 } from './hero-r85b.js?v=bcf5f347c9f8';
+import { koteMark85 } from './hero-r85b.js?v=9cac4326539a';
 
-import { koteMark86 } from './hero-r86a.js?v=bcf5f347c9f8';
-import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js?v=bcf5f347c9f8';
+import { koteMark86 } from './hero-r86a.js?v=9cac4326539a';
+import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js?v=9cac4326539a';
 
-import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js?v=bcf5f347c9f8';
+import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js?v=9cac4326539a';
 
-import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js?v=bcf5f347c9f8';
-import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js?v=bcf5f347c9f8';
-import { STARTER_EQUIP } from '../../shared/stats.js?v=bcf5f347c9f8';
+import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js?v=9cac4326539a';
+import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js?v=9cac4326539a';
+import { STARTER_EQUIP } from '../../shared/stats.js?v=9cac4326539a';
 
 
 export function parseEquip(eq, job) {
@@ -484,7 +484,7 @@ const SOFT_HAT = new Set(['headband', 'wizard', 'ribbon', 'fruitbow', 'bandana',
 const warmed = new Set();
 function warmFit(cv, P0, A0, W, phase) {
 const key = `${W.id}|${W.plus ? 1 : 0}|${P0.side ? P0.facing : P0.back ? 'b' : 'f'}|${A0.hand}|${cv.res}|${cv.T ? `${cv.T.sx},${cv.T.ax}` : ''}|${phase}|${P0.backHold ? 1 : 0}`;
-if (warmed.has(key)) return;
+if (cv.fine?.weapon || warmed.has(key)) return; // こまかい 武器は fitScale が よはくの ぶんも 考えて はかる
 warmed.add(key);
 const c = new HeroCanvas(cv.res);
 c.T = cv.T;
@@ -520,7 +520,7 @@ facing: P.facing || 1, facing0: P.side ? P.facing : 1, side: P.side,
 X: P.side ? (u) => P.head.x + u * P.facing : (u) => P.head.x + u,
 };
 
-const B = O.body || null;
+let B = O.body || null;
 const JH = B?.hcol ? jobHair(B.hcol) : null;
 
 const hairStyle = HD?.hides === 'all' ? 'none' : B?.hair || Lk.style;
@@ -528,11 +528,19 @@ const hairM = JH ? JH.hair : Lk.hair;
 const hairO = { hat, stubble: Lk.stubble, tie: O.tie || '#e04a6a' };
 const faceO = { face: Lk.face, fem, iris: B?.iris || Lk.iris, skinBase: Lk.skinBase, skinD: Lk.skinD, browCol: B?.noBrow ? null : JH ? JH.brow : Lk.brow, grin: !!B?.grin, tired: !!B?.tired, fire: !!B?.fire, blink: mo ? mo.blink : 0 };
 
-const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo }) : NO_KIT;
-const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
+const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo, job, worn: wearsJob(eq.armor), ownHat: !eq.head && wearsJob(eq.armor) }) : NO_KIT;
+if (K.body) B = K.body;
+const hatted = HD || K.hat;
+const deco = (where) => { if (K.deco) K.deco(P, where); else drawR26(cv, P, O, where); };
+const pauldron = (A) => { if (K.pauldron) K.pauldron(P, A); else drawPauldron(cv, P, A, O); };
+const wings = (where) => { if (K.wings) K.wings(P, where); else drawWings(cv, P, O, where); };
+const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); if (K.marks) K.marks(A, P); else handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
+const hatG = () => (HD && SOFT_HAT.has(HD.kind) && (!K.hat || K.softHat) ? 'hat' : 'head');
 const armIn = (A, o) => { if (K.arm) K.arm(A, P, !!o.sleeveOnly); else { cv.part(); armShape(cv, A, P, O, { hand: false, ...o }); } };
 const cape = (where) => { if (K.cape) K.cape(P, where); else drawCape(cv, P, O, where); };
 const hair = (layer, v) => { if (K.hair) K.hair(H, layer, v); else drawHair(cv, H, layer, v, hairStyle, hairM, hairO); };
+const cardOr = (v) => { if (K.cardFace) K.cardFace(H, v); else face26(cv, H, B, v, 'over'); };
+const neckwear = () => { if (K.neckwear) K.neckwear(P); else drawNeckwear(cv, P, O); };
 const hatOn = (v) => { if (K.hat) K.hat(H, v); else drawHeadgear(cv, P, H, HD, v); };
 
 const over = B && (B.sweat || B.earring);
@@ -550,7 +558,7 @@ drawWeapon(cv, P0, rest(A), W, phase);
 G('torso');
 };
 const shield = (A) => { G('shield', A); drawShield(cv, P0, rest(A), SH); G('torso'); };
-const prop = (A) => { G('weapon', A); drawProp26(cv, P0, rest(A), O); G('torso'); };
+const prop = (A) => { G('weapon', A); if (K.prop) K.prop(P0, rest(A)); else drawProp26(cv, P0, rest(A), O); G('torso'); };
 
 
 
@@ -563,7 +571,7 @@ G('head');
 };
 const arm = (A) => {
 armIn(A, {});
-if (O.pauldron) drawPauldron(cv, P, A, O);
+if (O.pauldron) pauldron(A);
 if (A === weaponArm && W) weapon(A, 'grip');
 if (A === shieldArm && !SH) prop(A);
 hands1(A, A === weaponArm && !!W);
@@ -575,7 +583,7 @@ for (const L of list) { if (K.leg) K.leg(G, L, P); else { G('leg'); cv.part(); l
 G('torso');
 };
 const torso = (draw) => {
-if (K.torso) { K.torso(P); return; }
+if (K.torso) { K.torso(P, G); return; }
 if (O.skirt && !O.skirt.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
 draw(cv, P, O);
 if (O.skirt?.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
@@ -623,12 +631,13 @@ else if (SH) shield(A);
 
 if (view === 'front') {
 body();
-if (O.wings) drawWings(cv, P, O, 'behind');
+if (O.wings) wings('behind');
 if (O.tail) { G('cape'); drawTail(cv, P, O, 'behind'); G('torso'); }
 if (O.cape) { G('cape'); cape('behind'); G('torso'); }
 if (O.pack) drawPack(cv, P, O, 'behind');
-drawR26(cv, P, O, 'behind');
+deco('behind');
 head();
+if (K.halo) K.halo(P, H);
 cv.part();
 G('hair');
 hair('behind', 'front');
@@ -636,16 +645,16 @@ G('head');
 body();
 legs(P.legs);
 torso(drawTorsoFront);
-drawR26(cv, P, O, 'over');
+deco('over');
 if (K.neck) K.neck(P); else neckShape(cv, P, O);
-drawNeckwear(cv, P, O);
+neckwear();
 if (O.pack) drawPack(cv, P, O, 'straps');
 for (const A of P.arms) {
 armIn(A, {});
 }
-for (const A of P.arms) if (O.pauldron) drawPauldron(cv, P, A, O);
+for (const A of P.arms) if (O.pauldron) pauldron(A);
 if (O.usekh) drawCollar(cv, P, O);
-drawR26(cv, P, O, 'neck');
+deco('neck');
 head();
 if (K.headFront) K.headFront(P, H); else headFront(cv, P, O);
 if (K.face) K.face(H); else if (!B?.hana) faceFront(cv, H, faceO);
@@ -659,8 +668,8 @@ G('head');
 if (K.brow) K.brow(H);
 if (B) face26(cv, H, B, 'front', 'top');
 if (over) faceOver(cv, H, B, 'front');
-if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('front'); G('head'); }
-if (B) face26(cv, H, B, 'front', 'over');
+if (hatted) { G(hatG()); hatOn('front'); G('head'); }
+if (B) cardOr('front');
 body();
 hands();
 } else if (view === 'back') {
@@ -668,17 +677,17 @@ body();
 farHands();
 legs(P.legs);
 torso(drawTorsoBack);
-drawR26(cv, P, O, 'over');
+deco('over');
 if (O.tail) { G('cape'); drawTail(cv, P, O, 'back'); G('torso'); }
 for (const A of P.arms) {
 armIn(A, { sleeveOnly: held.includes(A) && !(A === shieldArm && SH?.kind === 'case') });
 }
 if (O.cape) { G('cape'); cape('back'); G('torso'); }
-if (O.wings) drawWings(cv, P, O, 'back');
-for (const A of P.arms) if (O.pauldron) drawPauldron(cv, P, A, O);
-drawR26(cv, P, O, 'backTop');
+if (O.wings) wings('back');
+for (const A of P.arms) if (O.pauldron) pauldron(A);
+deco('backTop');
 if (K.neck) K.neck(P); else neckShape(cv, P, O);
-drawNeckwear(cv, P, O);
+neckwear();
 if (O.usekh) drawCollar(cv, P, O);
 if (O.pack) drawPack(cv, P, O, 'back');
 head();
@@ -690,23 +699,24 @@ G('head');
 if (B) faceMarks(cv, H, B, 'back');
 if (B) face26(cv, H, B, 'back', 'top');
 if (over) faceOver(cv, H, B, 'back');
-if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('back'); G('head'); }
-if (B) face26(cv, H, B, 'back', 'over');
+if (hatted) { G(hatG()); hatOn('back'); G('head'); }
+if (B) cardOr('back');
 body();
 
 for (const A of P.arms) if (!held.includes(A)) hands1(A, false);
 } else {
 const far = P.arms[0], near = P.arms[1];
 body();
-if (O.wings) drawWings(cv, P, O, 'far');
+if (O.wings) wings('far');
 arm(far);
 legs([P.legs[0]]);
 if (O.tail) { G('cape'); drawTail(cv, P, O, 'side'); G('torso'); }
 if (O.cape) { G('cape'); cape('side'); G('torso'); }
-if (O.wings) drawWings(cv, P, O, 'side');
+if (O.wings) wings('side');
 if (O.pack) drawPack(cv, P, O, 'side');
-drawR26(cv, P, O, 'side');
+deco('side');
 head();
+if (K.halo) K.halo(P, H);
 cv.part();
 G('hair');
 hair('behind', 'side');
@@ -714,12 +724,12 @@ G('head');
 body();
 legs([P.legs[1]]);
 torso(drawTorsoSide);
-drawR26(cv, P, O, 'over');
+deco('over');
 if (K.neck) K.neck(P); else neckShape(cv, P, O);
 if (K.mantle) K.mantle(P);
-drawNeckwear(cv, P, O);
+neckwear();
 if (O.pack) drawPack(cv, P, O, 'sideStrap');
-drawR26(cv, P, O, 'neck');
+deco('neck');
 head();
 if (K.headSide) K.headSide(P, H); else headSide(cv, P, O);
 if (K.face) K.face(H); else if (!B?.hana) faceSide(cv, H, faceO);
@@ -733,13 +743,14 @@ G('head');
 if (K.brow) K.brow(H);
 if (B) face26(cv, H, B, 'side', 'top');
 if (over) faceOver(cv, H, B, 'side');
-if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('side'); G('head'); }
-if (B) face26(cv, H, B, 'side', 'over');
+if (hatted) { G(hatG()); hatOn('side'); G('head'); }
+if (B) cardOr('side');
 body();
 arm(near);
 
 if (O.usekh) drawCollar(cv, P, O);
 }
+if (K.shine) { body(); K.shine(P); }
 cv.xf(null);
 if (mo) cv.warp = null;
 const img = cv.finish({ outline: res >= 8 ? 2 : 1, cast: 0.8 });

@@ -3,7 +3,7 @@
 
 
 
-import { ITEMS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
+import { ITEMS, baseItemId } from './data/items.js?v=9cac4326539a';
 
 const accOf = (a) => (a?.side === 'ally' ? ITEMS[baseItemId(a.acc)] : null);
 const touch = (ev, a) => { if (!ev.upd.includes(a)) ev.upd.push(a); };

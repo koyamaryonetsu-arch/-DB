@@ -20,14 +20,14 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { ANSWER, FLIP } from './data/abilities-c9c.js?v=bcf5f347c9f8';
-import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=bcf5f347c9f8';
-import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { ANSWER, FLIP } from './data/abilities-c9c.js?v=9cac4326539a';
+import { EASY, HARD, riddleText, answerText } from './data/riddles-c9c.js?v=9cac4326539a';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from './data/monsters-c9c.js?v=9cac4326539a';
 
-import { pickPeople } from './battle-c9a.js?v=bcf5f347c9f8';
-import { someoneChooses } from './battle-c10a.js?v=bcf5f347c9f8';
+import { pickPeople } from './battle-c9a.js?v=9cac4326539a';
+import { someoneChooses } from './battle-c10a.js?v=9cac4326539a';
 
 export { ANSWER, FLIP };
 export const RIDDLE = 'm9z_riddle';

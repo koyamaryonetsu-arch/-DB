@@ -1,7 +1,7 @@
 
 
-import { pal, rnd } from './axkit.js?v=bcf5f347c9f8';
-import { add, obj, bg, darken, hands, ground, per } from './axfx-g4-kit.js?v=bcf5f347c9f8';
+import { pal, rnd } from './axkit.js?v=9cac4326539a';
+import { add, obj, bg, darken, hands, ground, per } from './axfx-g4-kit.js?v=9cac4326539a';
 
 const FIRE = pal('fire');
 

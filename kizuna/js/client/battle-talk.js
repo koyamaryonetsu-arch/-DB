@@ -9,8 +9,8 @@
 
 
 
-import { el } from './ui/dom.js?v=bcf5f347c9f8';
-import { talkLinesOf, talkLineMs } from '../shared/battle-talk.js?v=bcf5f347c9f8';
+import { el } from './ui/dom.js?v=9cac4326539a';
+import { talkLinesOf, talkLineMs } from '../shared/battle-talk.js?v=9cac4326539a';
 
 
 const TAP_GUARD_MS = 180;

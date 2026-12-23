@@ -6,10 +6,10 @@
 
 
 
-import { HeroPace, NEUTRAL, FRAMES, frameCount } from './hero-pace.js?v=bcf5f347c9f8';
-import { heroLookKey } from './hero.js?v=bcf5f347c9f8';
-import { equipKey } from './chars.js?v=bcf5f347c9f8';
-import { paintFrame } from './hero-frame.js?v=bcf5f347c9f8';
+import { HeroPace, NEUTRAL, FRAMES, frameCount } from './hero-pace.js?v=9cac4326539a';
+import { heroLookKey } from './hero.js?v=9cac4326539a';
+import { equipKey } from './chars.js?v=9cac4326539a';
+import { paintFrame } from './hero-frame.js?v=9cac4326539a';
 
 
 
@@ -84,6 +84,8 @@ this.worker = null;
 this.workerState = 'none'; // none → loading → ready（しばらく 仕事が ない → rest） / dead
 this.jobs = new Map(); // うらに たのんで いる コマ
 this.jobId = 0;
+this.extra = []; // 乗り物の 絵（render/vehicle-fine-cache.js）: いま いる もの
+this.later = []; // 手が あいたら
 this.free = 0; // 画面の がわで つぎに かいて よい 時こく
 this.fine = false;
 this.mode = heroResMode();
@@ -229,8 +231,8 @@ return fr ? pick(fr, i) : null;
 
 
 tick() {
-if (!this.people.size) return;
-if (this.workerState === 'none' || (this.workerState === 'rest' && this.next())) this.startWorker();
+if (!this.people.size && !this.extra.length && !this.later.length) return;
+if (this.workerState === 'none' || (this.workerState === 'rest' && (this.extra.length || this.later.length || this.nextHero()))) this.startWorker();
 if (this.workerState === 'rest') return;
 if (this.workerState === 'loading') {
 
@@ -271,8 +273,9 @@ for (const [k, P] of this.people) if (t - P.used > ms) this.people.delete(k);
 return n;
 }
 
+next() { return this.extra.shift() || this.nextHero() || this.later.shift() || null; }
 
-next() {
+nextHero() {
 const t = now();
 let best = null, left = 0;
 for (const s of this.strips.values()) {
@@ -305,9 +308,14 @@ if (i < n && !s.frames[i] && !s.asked.has(i) && !s.bad.has(i)) return { s, i };
 return null;
 }
 
-jobOf({ s, i }) { return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.act, i, res: this.res }; }
+jobOf({ s, i, mount }) {
+if (mount) return { mount };
+return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.act, i, res: this.res };
+}
 
-put({ s, i }, f) {
+put(j, f) {
+if (j.mount) { j.done(f); return; }
+const { s, i } = j;
 s.asked.delete(i);
 
 if (this.strips.get(s.k) !== s || f.res !== this.res || s.frames[i]) return;
@@ -322,7 +330,11 @@ this.stat.painted++;
 if (this.bytes > this.cap) this.evict();
 }
 
-fail({ s, i }) { s.asked.delete(i); s.bad.add(i); s.left--; }
+fail(j) {
+if (j.mount) { j.done(null); return; }
+const { s, i } = j;
+s.asked.delete(i); s.bad.add(i); s.left--;
+}
 
 evict() {
 const t = now();
@@ -344,7 +356,7 @@ this.stat.evicted++;
 clear() {
 for (const s of [...this.strips.values()]) this.drop(s);
 this.people.clear();
-this.jobs.clear();
+for (const [k, j] of this.jobs) if (!j.mount) this.jobs.delete(k);
 this.fresh.length = 0;
 this.bytes = 0;
 }
@@ -376,13 +388,13 @@ killWorker() {
 try { this.worker?.terminate(); } catch { /* */ }
 this.worker = null;
 this.workerState = 'dead';
-for (const j of this.jobs.values()) j.s.asked.delete(j.i);
+for (const j of this.jobs.values()) if (j.mount) this.extra.push(j); else j.s.asked.delete(j.i);
 this.jobs.clear();
 }
 ask(j) {
 const id = ++this.jobId;
 j.at = now();
-j.s.asked.add(j.i);
+if (j.s) j.s.asked.add(j.i);
 this.jobs.set(id, j);
 this.worker.postMessage({ id, ...this.jobOf(j) });
 }

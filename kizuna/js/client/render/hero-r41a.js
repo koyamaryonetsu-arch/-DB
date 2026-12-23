@@ -16,7 +16,7 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=bcf5f347c9f8';
+import { mat, ramp, TH } from './hero-raster.js?v=9cac4326539a';
 
 export const R41A_JOBS = ['keikyu_president', 'hall_of_fame'];
 

@@ -2,7 +2,7 @@
 
 
 
-import { atbRate } from './battle.js?v=bcf5f347c9f8';
+import { atbRate } from './battle.js?v=9cac4326539a';
 
 export const LAB_BIG = 'm_old_flare';
 

@@ -7,11 +7,11 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=bcf5f347c9f8';
-import { STARSIGHT } from '../maps/hoshimichi.js?v=bcf5f347c9f8';
-import { hasKeyItem } from '../stats.js?v=bcf5f347c9f8';
-import { ScriptRun } from './scripts.js?v=bcf5f347c9f8';
-import { partyOf } from './party.js?v=bcf5f347c9f8';
+import { MAPS } from '../maps/index.js?v=9cac4326539a';
+import { STARSIGHT } from '../maps/hoshimichi.js?v=9cac4326539a';
+import { hasKeyItem } from '../stats.js?v=9cac4326539a';
+import { ScriptRun } from './scripts.js?v=9cac4326539a';
+import { partyOf } from './party.js?v=9cac4326539a';
 
 export const STAR_ITEM = 'c6s_star_reading';
 export const STAR_STEPS = 40;

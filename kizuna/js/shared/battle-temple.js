@@ -14,14 +14,14 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=9cac4326539a';
 
-import { SONG_FLAGS } from './maps/ch4.js?v=bcf5f347c9f8';
-import { decideAlly } from './ai.js?v=bcf5f347c9f8';
+import { SONG_FLAGS } from './maps/ch4.js?v=9cac4326539a';
+import { decideAlly } from './ai.js?v=9cac4326539a';
 
-import { atbRate, pub } from './battle.js?v=bcf5f347c9f8';
-import { mirageSync } from './battle-ch4.js?v=bcf5f347c9f8';
+import { atbRate, pub } from './battle.js?v=9cac4326539a';
+import { mirageSync } from './battle-ch4.js?v=9cac4326539a';
 
 export const UTSUSHIMI = 'utsushimi';
 export const PRISON = 'water_prison';

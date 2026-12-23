@@ -13,8 +13,8 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=bcf5f347c9f8';
-import { C9D_SONG } from './audio-c9d.js?v=bcf5f347c9f8';
+import { C9A_TOOLS } from './audio-c9a.js?v=9cac4326539a';
+import { C9D_SONG } from './audio-c9d.js?v=9cac4326539a';
 
 const { FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 

@@ -2,15 +2,15 @@
 
 
 
-import { kuuchouPlan } from './battle-r98-kuuchou.js?v=bcf5f347c9f8';
-import { hokagePlan } from './battle-r98-hokage.js?v=bcf5f347c9f8';
-import { hyakkiPlan } from './battle-r98-hyakki.js?v=bcf5f347c9f8';
-import { kengouPlan } from './battle-r98-kengou.js?v=bcf5f347c9f8';
-import { saishouPlan } from './battle-r98-saishou.js?v=bcf5f347c9f8';
-import { ptaPlan } from './battle-r98-pta.js?v=bcf5f347c9f8';
-import { keijiPlan } from './battle-r98-keiji.js?v=bcf5f347c9f8';
-import { otenkiPlan } from './battle-r98-otenki.js?v=bcf5f347c9f8';
-import { toukaPlan } from './battle-r98-touka.js?v=bcf5f347c9f8';
+import { kuuchouPlan } from './battle-r98-kuuchou.js?v=9cac4326539a';
+import { hokagePlan } from './battle-r98-hokage.js?v=9cac4326539a';
+import { hyakkiPlan } from './battle-r98-hyakki.js?v=9cac4326539a';
+import { kengouPlan } from './battle-r98-kengou.js?v=9cac4326539a';
+import { saishouPlan } from './battle-r98-saishou.js?v=9cac4326539a';
+import { ptaPlan } from './battle-r98-pta.js?v=9cac4326539a';
+import { keijiPlan } from './battle-r98-keiji.js?v=9cac4326539a';
+import { otenkiPlan } from './battle-r98-otenki.js?v=9cac4326539a';
+import { toukaPlan } from './battle-r98-touka.js?v=9cac4326539a';
 
 const PLANS = [
 kuuchouPlan, // 熱と風の空調マスター

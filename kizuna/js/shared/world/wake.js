@@ -5,12 +5,12 @@
 
 
 
-import { MAPS, SEA_PLACES } from '../maps/index.js?v=bcf5f347c9f8';
-import { PLACES } from '../maps/overworld.js?v=bcf5f347c9f8';
-import { PAST_PLACES } from '../data/past-places.js?v=bcf5f347c9f8';
-import { ruraShown } from '../data/rura-places.js?v=bcf5f347c9f8';
-import { warpDest } from './services.js?v=bcf5f347c9f8';
-import { pastLanding } from './travel.js?v=bcf5f347c9f8';
+import { MAPS, SEA_PLACES } from '../maps/index.js?v=9cac4326539a';
+import { PLACES } from '../maps/overworld.js?v=9cac4326539a';
+import { PAST_PLACES } from '../data/past-places.js?v=9cac4326539a';
+import { ruraShown } from '../data/rura-places.js?v=9cac4326539a';
+import { warpDest } from './services.js?v=9cac4326539a';
+import { pastLanding } from './travel.js?v=9cac4326539a';
 
 
 const NOT_TOWN = new Set(['shrine', 'medal', 'c12d_lake', 'c13d_lake']);

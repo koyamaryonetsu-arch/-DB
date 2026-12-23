@@ -4,14 +4,14 @@
 
 
 
-import { el } from './dom.js?v=bcf5f347c9f8';
-import { jobLabel } from '../../shared/job-label.js?v=bcf5f347c9f8';
-import { JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=bcf5f347c9f8';
-import { jobLevelCap, jobTopCap, trialJob, TRIALS } from '../../shared/data/job-trials.js?v=bcf5f347c9f8';
+import { el } from './dom.js?v=9cac4326539a';
+import { jobLabel } from '../../shared/job-label.js?v=9cac4326539a';
+import { JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js?v=9cac4326539a';
+import { jobLevelCap, jobTopCap, trialJob, TRIALS } from '../../shared/data/job-trials.js?v=9cac4326539a';
 import {
 growthOf, jobBonus, nextGrant, masterShare, bonusName, fmtBonus, fmtBonusList, capOf, HIDDEN, GROW_STATS, HIDDEN_KEYS,
 TIER_RATE, TRIAL_RATE_UP, masterRate, rateIn, breakCount, breakText, rateNote,
-} from '../../shared/job-bonus.js?v=bcf5f347c9f8';
+} from '../../shared/job-bonus.js?v=9cac4326539a';
 
 const CSS = `
 .jbv { margin: 0.5em 0; padding: 0.35em 0.5em; border: 1px dashed var(--muted, #888); border-radius: 6px; }

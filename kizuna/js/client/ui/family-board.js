@@ -2,8 +2,8 @@
 
 
 
-import { el, esc, toast } from './dom.js?v=bcf5f347c9f8';
-import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=bcf5f347c9f8';
+import { el, esc, toast } from './dom.js?v=9cac4326539a';
+import { boardRows, boardUnread, boardWhen } from '../../shared/world/family-board.js?v=9cac4326539a';
 
 export const BOARD_TOAST = '家族の掲示板に、\n新しい知らせがあります';
 const TOAST_GAP = 8000;

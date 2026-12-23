@@ -3,7 +3,7 @@
 
 
 
-import { el } from './dom.js?v=bcf5f347c9f8';
+import { el } from './dom.js?v=9cac4326539a';
 
 const DUR = { tiny: 700, small: 1100, big: 2100, jackpot: 2600 };
 const COINS = { tiny: 0, small: 16, big: 46, jackpot: 90 };

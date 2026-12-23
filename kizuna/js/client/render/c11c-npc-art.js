@@ -6,7 +6,7 @@
 
 
 
-import { Painter } from './pixel.js?v=bcf5f347c9f8';
+import { Painter } from './pixel.js?v=9cac4326539a';
 
 
 function mark(p, x, y, kind, c) {

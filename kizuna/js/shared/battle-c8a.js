@@ -23,16 +23,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
-import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
-import { C8_PET, C8_JAFAR, C8_STAFF, C8_LAMP, COBRA_ACTIONS, GENIE_ACTIONS } from './data/monsters-c8a.js?v=bcf5f347c9f8';
-import { BUFF_ACTS } from './buff-acts.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=9cac4326539a';
+import { ABILITIES } from './data/abilities.js?v=9cac4326539a';
+import { C8_PET, C8_JAFAR, C8_STAFF, C8_LAMP, COBRA_ACTIONS, GENIE_ACTIONS } from './data/monsters-c8a.js?v=9cac4326539a';
+import { BUFF_ACTS } from './buff-acts.js?v=9cac4326539a';
 
-import { atbRate, pub } from './battle.js?v=bcf5f347c9f8';
-import { canUse } from './ai.js?v=bcf5f347c9f8';
-import { AUTO_GUARD } from './battle-ch6.js?v=bcf5f347c9f8';
+import { atbRate, pub } from './battle.js?v=9cac4326539a';
+import { canUse } from './ai.js?v=9cac4326539a';
+import { AUTO_GUARD } from './battle-ch6.js?v=9cac4326539a';
 
-import { setupC8b, c8bTurnStart, c8bEffect, c8bPlan, c8bPub, c8bDamage, c8bKill } from './battle-c8b.js?v=bcf5f347c9f8';
+import { setupC8b, c8bTurnStart, c8bEffect, c8bPlan, c8bPub, c8bDamage, c8bKill } from './battle-c8b.js?v=9cac4326539a';
 
 export { C8_PET, C8_JAFAR, C8_STAFF, C8_LAMP };
 export const ECHO = 'm8p_echo';

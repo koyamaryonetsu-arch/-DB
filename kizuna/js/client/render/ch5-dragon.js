@@ -1,8 +1,8 @@
 
 
-import { makeCanvas, ctxOf } from './pixel.js?v=bcf5f347c9f8';
-import { CanvasLru } from './rider.js?v=bcf5f347c9f8';
-import { dragonCanvas, dragonRide, DRAGON_W, DRAGON_H, DRAGON_RIDE_TOP } from './dragon-art.js?v=bcf5f347c9f8';
+import { makeCanvas, ctxOf } from './pixel.js?v=9cac4326539a';
+import { CanvasLru } from './rider.js?v=9cac4326539a';
+import { dragonCanvas, dragonRide, DRAGON_W, DRAGON_H, DRAGON_RIDE_TOP } from './dragon-art.js?v=9cac4326539a';
 
 
 const R = 4;

@@ -1,5 +1,5 @@
 
-import { MONSTERS } from '../../shared/data/monsters.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../../shared/data/monsters.js?v=9cac4326539a';
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const easeOut = (t) => 1 - (1 - t) * (1 - t) * (1 - t);
@@ -422,6 +422,7 @@ const magic = e.type === 'magic';
 if (magic && ELEM_HIT[fx.element || e.element]) return ELEM_HIT[fx.element || e.element];
 if (e.type === 'status' || e.type === 'debuff' || e.type === 'drainMp') return 'powder';
 switch (anim) {
+case 'b8h_erupt': case 'c8w_gigafire': return ELEM_HIT.fire;
 case 'bite': return 'bite';
 case 'slash_heavy': case 'slash_fast': case 'slash_multi': case 'cross_slash': case 'gigabreak': return 'slash';
 case 'dark_slash': return 'dark';

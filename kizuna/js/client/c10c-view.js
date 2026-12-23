@@ -4,8 +4,8 @@
 
 
 
-import { C10C_BRIDGE_COLORS, C10C_BRIDGE_MAX } from '../shared/maps/c10c-flags.js?v=bcf5f347c9f8';
-import { el } from './ui/dom.js?v=bcf5f347c9f8';
+import { C10C_BRIDGE_COLORS, C10C_BRIDGE_MAX } from '../shared/maps/c10c-flags.js?v=9cac4326539a';
+import { el } from './ui/dom.js?v=9cac4326539a';
 
 
 export function noteC10cSnap(field, d) {

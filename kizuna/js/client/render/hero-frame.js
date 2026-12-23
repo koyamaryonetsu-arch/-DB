@@ -1,10 +1,12 @@
 
 
-import { paintHero } from './hero.js?v=bcf5f347c9f8';
-import { MARGIN } from './hero-motion.js?v=bcf5f347c9f8';
-import { motionAt } from './hero-pace.js?v=bcf5f347c9f8';
+import { paintHero } from './hero.js?v=9cac4326539a';
+import { MARGIN } from './hero-motion.js?v=9cac4326539a';
+import { motionAt } from './hero-pace.js?v=9cac4326539a';
+import { paintMount } from './vehicle-fine.js?v=9cac4326539a';
 
 export function paintFrame(j) {
+if (j.mount) return paintMount(j.mount); // 生き物の 乗り物（render/vehicle-fine.js）
 if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));
 return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i)));
 }

@@ -9,7 +9,7 @@
 
 
 
-import { C8RD_OPEN, LAST9, LAST9_KIDS, LAST9_STEPS } from '../maps/c8rd-side.js?v=bcf5f347c9f8';
+import { C8RD_OPEN, LAST9, LAST9_KIDS, LAST9_STEPS } from '../maps/c8rd-side.js?v=9cac4326539a';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

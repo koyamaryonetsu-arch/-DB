@@ -2,10 +2,10 @@
 
 
 
-import { paintHero, heroRoomy, heroLookKey } from './hero.js?v=bcf5f347c9f8';
-import { MARGIN } from './hero-motion.js?v=bcf5f347c9f8';
-import { rgbaCanvas } from './hero-raster.js?v=bcf5f347c9f8';
-import { HeroPace, motionAt } from './hero-pace.js?v=bcf5f347c9f8';
+import { paintHero, heroRoomy, heroLookKey } from './hero.js?v=9cac4326539a';
+import { MARGIN } from './hero-motion.js?v=9cac4326539a';
+import { rgbaCanvas } from './hero-raster.js?v=9cac4326539a';
+import { HeroPace, motionAt } from './hero-pace.js?v=9cac4326539a';
 
 export const PREVIEW_W = (32 + MARGIN.l * 2) * 4, PREVIEW_H = (42 + MARGIN.t + MARGIN.b) * 4;
 export const PREVIEW_AT = { x: MARGIN.l * 4, y: MARGIN.t * 4 }; // わくの 左上
