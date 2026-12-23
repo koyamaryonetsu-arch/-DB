@@ -165,6 +165,6 @@ export function wings(cv, P, C, where, mo) {
     const j = T(3.0, -1.0); jewel(cv, j[0], j[1], 0.62, 0.7, C.gem, null, C.trim);
   };
   if (P.side) { const far = where === 'far'; one((u, v) => [P.X(-1.6 - u * (far ? 0.66 : 0.8)), 24.2 + v - (far ? 1.2 : 0)]); return; }
-  const b = where === 'back' ? 0.9 : 1.6;
-  for (const s of [-1, 1]) one((u, v) => [16 + s * (b + u * 0.98), 24.4 + v]);
+  const b = where === 'back' ? 0.9 : 1.6, z = K.small ? 0.84 : cv.mg.l ? 0.98 : 0.82; // 止まった 絵は よはくが ないので すこし たたむ
+  for (const s of [-1, 1]) one((u, v) => [16 + s * (b + u * z), 24.4 + v]);
 }

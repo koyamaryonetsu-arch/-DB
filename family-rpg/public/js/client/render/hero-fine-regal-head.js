@@ -77,7 +77,7 @@ export function diadem(cv, H, view, C) {
 export function halo(cv, P, H, C) {
   const cx = H.X(P.side ? -2.4 : 0), cy = H.y - 2.4, r = 10.4, q = P.side ? 0.5 : 1;
   for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2 + Math.PI / 12, big = i % 2, r1 = big ? 3.0 : 1.8, s = Math.sin(a), c = Math.cos(a);
+    const a = (i / 12) * Math.PI * 2 + Math.PI / 12, big = i % 2, r1 = (big ? 3.0 : 1.8) * (cv.mg.l ? 1 : 0.6), s = Math.sin(a), c = Math.cos(a);
     if (s > 0.55) continue;
     cv.part({ ol: 'line', cast: false });
     cv.poly([[cx + (c * r - s * 0.8) * q, cy + s * r + c * 0.8], [cx + c * (r + r1) * q, cy + s * (r + r1)], [cx + (c * r + s * 0.8) * q, cy + s * r - c * 0.8]], C.trim, { n: 'bevel', bw: 0.4, bs: 0.8 });
@@ -91,7 +91,7 @@ export function helm(cv, H, view, C) {
   const K = C.head, side = view === 'side', back = view === 'back', m = C.plate, tr = C.trim;
   const sph = { n: 'sphere', sph: [H.X(side ? 0.6 : -1.4), H.y - 3.4, 9.8, 9.8], cx: 0.95 };
   const wing = (s) => {
-    const S = (q) => at(H, q.map(([a, b]) => (side ? [1.0 - a, b] : [s * (7.6 + a), b])));
+    const S = (q) => at(H, q.map(([a, b]) => (side ? [1.0 - a, b] : [s * (7.6 + a * (cv.mg.l ? 1 : 0.72)), b])));
     if (K.side === 'horn') { cv.part({ ol: 'line' }); const h = S(side ? [[0.2, -3.4], [4.6, -5.6], [5.4, -11.4]] : [[-0.6, -3.4], [4.8, -5.0], [3.4, -11.8]]); const id = cv.cur; cv.lock(...h, 1.7, 0.18, C.horn); const c = bez(...h, 10); for (const i of [1, 3, 5, 7]) cv.crease([[c[i][0] - 1.6, c[i][1] + 0.5], [c[i][0] + 1.6, c[i][1] - 0.3]], 0.15, -0.5, { parts: [id] }); return; }
     if (K.side !== 'wing') return;
     for (const [a, b, c, d, r] of K.small ? [[0.4, -3.8, 1.8, -9.6, 1.05], [0.8, -2.8, 3.2, -7.0, 1.0]] : [[0.4, -4.4, 2.0, -12.0, 1.0], [0.8, -3.6, 4.2, -10.0, 1.05], [1.0, -2.6, 5.4, -7.2, 1.0], [0.8, -1.4, 5.2, -4.2, 0.9]]) {
@@ -176,6 +176,7 @@ export function wizard(cv, H, view, C) {
 }
 // 船長の 大帽子（三方に そり上がる つば・羽かざり・小さな 冠の ふち）
 export function captain(cv, H, view, C) {
+  if (!cv.mg.l) { const X = H.X, f = view === 'side' ? 0.95 : 0.9; H = { ...H, X: (u) => X(u * f) }; } // よはくの ない 絵では すこし せまく
   const K = C.head, side = view === 'side', back = view === 'back', m = K.m, tr = C.trim;
   // 羽かざり
   const s = back ? -1 : 1;

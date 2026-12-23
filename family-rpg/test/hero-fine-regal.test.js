@@ -67,3 +67,12 @@ test('段の 差: マントの 広さは 超級 < 伝説 < 幻（後ろ姿の �
   const m = [1, 2, 3, 4].map(mean);
   assert.ok(m[0] < m[1] && m[1] < m[2] && m[2] < m[3], m.join());
 });
+
+test('よはくの ない 止まった 絵（128×168）でも、つばさ・帽子・光の 輪が よこの はしに つかない', () => {
+  for (const j of all) for (const body of [0, 1]) for (const d of DIRS) {
+    const im = paintHero({ body }, j, {}, d, 0, 8);
+    let n = 0;
+    for (let y = 0; y < im.h; y++) n += (im.rgba[y * im.w * 4 + 3] === 255 ? 1 : 0) + (im.rgba[(y * im.w + im.w - 1) * 4 + 3] === 255 ? 1 : 0);
+    assert.equal(n, 0, `${j} ${body} ${d}`);
+  }
+});
