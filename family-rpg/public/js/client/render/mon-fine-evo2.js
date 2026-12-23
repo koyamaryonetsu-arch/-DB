@@ -11,7 +11,7 @@ const CAP = M6(['#6e1220', '#a01c2a', '#cc3036', '#e64c46', '#fa8068', '#ffd0b8'
 const CREAM = M6(['#a07c5c', '#c8a47c', '#e8cca0', '#f8e6c4', '#fff6e2', '#ffffff'], '#5c4030', [-0.46, -0.12, 0.22, 0.66, 0.94]), DOTW = M6(['#c4b0a4', '#dccec0', '#f2e8dc', '#fffaf2', '#ffffff', '#ffffff'], '#7a4a40'), GILL = M6(['#6a4634', '#8e6446', '#b48a62', '#d0aa80', '#e4c8a0', '#f8e6c8'], '#3e2820'), FOOT = M6(['#5a4636', '#7c644c', '#a08868', '#bca688', '#d8c8ac', '#f4ead4'], '#362820'), BAND = M6(['#7a1420', '#a82430', '#d43c36', '#ee5a44', '#ff9474', '#ffd8c0'], '#480c18'), TRIM = M6(['#c0955c', '#dcb67c', '#f4d8a4', '#fff0c8', '#fffbe6', '#ffffff'], '#7a4a30');
 const PUP = '#3a1418';
 // こぶし（まえから みた げんこつ）: p … まんなか、r … 大きさ、a … かたむき、d … 親指の むき、from … ひじ（赤い 手首の 帯を まく）
-function fist(cv, p, r, a, d, from, o = {}) {
+export function fist(cv, p, r, a, d, from, o = {}) {
   const T = at(p[0], p[1], a, r / 10), F = (l) => T.all(l.map(([x, y, c]) => [x * d, y, c])), m = o.m || CREAM;
   if (from) { const q = Math.atan2(from[1] - p[1], from[0] - p[0]), V = (l, n) => [p[0] + Math.cos(q) * l - Math.sin(q) * n, p[1] + Math.sin(q) * l + Math.cos(q) * n], w = r * (o.cuff || 0.66), L = r * 0.86; cv.part({ ol: 'line', cast: true }); cv.poly(shape([V(L - 2, -w), V(L + r * 0.36, -w * 1.08), V(L + r * 0.62, -w * 0.8), V(L + r * 0.62, w * 0.8), V(L + r * 0.36, w * 1.08), V(L - 2, w)], 3), BAND, { n: 'sphere' }); if (o.star) star(cv, V(L + r * 0.26, 0), r * 0.3, gold, { ol: 'soft', rot: q }); }
   const id = cv.part({ ol: 'line', cast: true }), c = T([-2, -3]); cv.poly(shape(F([[-10.4, -5], [-6, -7.6], [5.6, -7.8], [10.4, -5], [11.4, 1], [9.6, 6.4], [4, 8.4], [-5, 8.6], [-10, 6], [-11.4, 0]]), 4), m, { n: 'sphere', sph: [c[0], c[1], 13 * T.s, 11.4 * T.s], bias: -0.08 });
@@ -26,22 +26,23 @@ function fist(cv, p, r, a, d, from, o = {}) {
   return T;
 }
 // かさ: げんこつの ように 4つの こぶが ならぶ。H … 頭の ざひょう（(0,0) … かさの つけ根）。w・h … 大きさ
+export const EVEN = [[-1, -0.02], [-1.02, -0.34], [-0.9, -0.62], [-0.66, -0.84], [-0.36, -0.97], [0, -1.02], [0.36, -0.97], [0.66, -0.84], [0.9, -0.62], [1.02, -0.34], [1, -0.02], [0.62, 0.12], [0, 0.17], [-0.62, 0.12]];
 const KNOB = [[-1, -0.02], [-1.03, -0.3], [-0.93, -0.6], [-0.72, -0.8], [-0.5, -0.78, 1], [-0.42, -0.95], [-0.2, -1.05], [0, -0.96, 1], [0.2, -1.05], [0.42, -0.95], [0.5, -0.78, 1], [0.72, -0.8], [0.93, -0.6], [1.03, -0.3], [1, -0.02], [0.62, 0.12], [0, 0.17], [-0.62, 0.12]];
-function cap(cv, H, w, h, m, o = {}) {
+export function cap(cv, H, w, h, m, o = {}) {
   const g = cv.part({ ol: 'line' }), gy = o.gill || 7; cv.poly(shape(H.all([[-w * 0.94, -1], [-w * 0.5, gy - 1.8], [0, gy], [w * 0.5, gy - 1.8], [w * 0.94, -1], [0, -5]]), 4), GILL, { n: [0.1, 0.5] }); for (let i = -7; i <= 7; i++) cv.crease(H.all([[i * w * 0.055, 0.6], [i * w * 0.118, gy - 0.4 - Math.abs(i) * 0.75]]), 0.4, -0.34, { parts: [g] });
-  const id = cv.part({ ol: 'line', cast: true }), c = H([-w * 0.12, -h * 0.4]), top = KNOB.map(([x, y, q]) => [x * w, y * h, q]);
+  const id = cv.part({ ol: 'line', cast: true }), c = H([-w * 0.12, -h * 0.4]), top = (o.top || KNOB).map(([x, y, q]) => [x * w, y * h, q]);
   cv.poly(crisp(top.map(([x, y, q]) => [...H([x, y]), q]), 5), m, { n: 'sphere', sph: [c[0], c[1], w * 1.08, h * 1.02] });
   const G = glow(cv, id); for (const [x, y, a] of [[-0.76, -0.6, -0.7], [-0.27, -0.88, -0.2], [0.18, -0.9, 0.1]]) G(H([x * w, y * h]), w * 0.12, h * 0.07, '#ffffff', 0.55, a);
   // こぶの さかい
-  for (const [x, y, x1, y1, x2, y2] of [[-0.5, -0.79, -0.5, -0.6, -0.56, -0.4], [0, -0.97, 0.01, -0.8, 0, -0.66], [0.5, -0.79, 0.5, -0.6, 0.56, -0.4]]) { const P = curve(H.all([[x * w, y * h], [x1 * w, y1 * h], [x2 * w, y2 * h]]), 5); cv.crease(P, 0.8, -0.34, { parts: [id] }); cv.crease(P.map(([X, Y]) => [X + 1.5, Y]), 0.6, 0.2, { parts: [id] }); }
+  if (!o.top) for (const [x, y, x1, y1, x2, y2] of [[-0.5, -0.79, -0.5, -0.6, -0.56, -0.4], [0, -0.97, 0.01, -0.8, 0, -0.66], [0.5, -0.79, 0.5, -0.6, 0.56, -0.4]]) { const P = curve(H.all([[x * w, y * h], [x1 * w, y1 * h], [x2 * w, y2 * h]]), 5); cv.crease(P, 0.8, -0.34, { parts: [id] }); cv.crease(P.map(([X, Y]) => [X + 1.5, Y]), 0.6, 0.2, { parts: [id] }); }
   return id;
 }
 // 水玉（かさの まるみに そって つぶれる）
-const spots = (cv, H, id, l, m = DOTW) => { for (const [x, y, rx, ry, r = 0] of l) { const p = H([x, y]); cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(p[0], p[1], rx, ry, m, { rot: r, bulge: 0.5 }); } };
+export const spots = (cv, H, id, l, m = DOTW) => { for (const [x, y, rx, ry, r = 0] of l) { const p = H([x, y]); cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(p[0], p[1], rx, ry, m, { rot: r, bulge: 0.5 }); } };
 // ふちの 波の 帯
-function hem(cv, H, id, w, y, n, a, m, th = 1) { const up = [], dn = []; for (let i = 0; i <= n * 6; i++) { const u = -1 + (2 * i) / (n * 6), q = y(u); up.push([u * w, q - a * Math.abs(Math.sin((i / 6) * Math.PI)) * (1 - Math.abs(u) * 0.4)]); dn.unshift([u * w, q + 9]); } const b = cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(H.all([...up, ...dn]), m, { n: 'sphere', cy: 0.4 }); void th; return b; }
+export function hem(cv, H, id, w, y, n, a, m, th = 1) { const up = [], dn = []; for (let i = 0; i <= n * 6; i++) { const u = -1 + (2 * i) / (n * 6), q = y(u); up.push([u * w, q - a * Math.abs(Math.sin((i / 6) * Math.PI)) * (1 - Math.abs(u) * 0.4)]); dn.unshift([u * w, q + 9]); } const b = cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(H.all([...up, ...dn]), m, { n: 'sphere', cy: 0.4 }); void th; return b; }
 // 顔: つり目・への字の 口
-function mushFace(cv, S, H, o = {}) {
+export function mushFace(cv, S, H, o = {}) {
   const x = o.x || 6, y = o.y || 8, w = o.w || 3.7, h = o.h || 4.6, big = S.wind || S.hit;
   for (const d of [-1, 1]) {
     const p = H([d * x, y]); if (S.hurt && !S.shut) { cv.part({ ol: 'none', cast: false }); ouch(cv, p[0], p[1], w * 0.8, d, PUP, 3); continue; }
@@ -81,7 +82,7 @@ const genkotsuFx = (g, S) => { twinkle([[-34, -72, 2.4, 0.2, '#ffe9a8'], [36, -6
 
 
 // ───── キノコ大王: 二重の 大きな かさに 金の かんむり。太い まゆと ひげ、毛皮の マント、足もとに 小さな キノコの 兵隊
-const MANT = M6(['#3a0c3a', '#561450', '#7a1f66', '#9c357e', '#c4649e', '#f4b8d8'], '#22061f'), FURW = M6(['#a89cb0', '#cfc6d4', '#efe9ee', '#fffcf8', '#ffffff', '#ffffff'], '#5c4c60'), MUST = M6(['#5e3218', '#824a24', '#a8683a', '#c68a54', '#e2b480', '#fae0b8'], '#38200e'), RUBY = M6(['#7a0a22', '#b01630', '#e8304a', '#ff6474', '#ffaab0', '#ffffff'], '#48061a');
+const MANT = M6(['#3a0c3a', '#561450', '#7a1f66', '#9c357e', '#c4649e', '#f4b8d8'], '#22061f'), FURW = M6(['#a89cb0', '#cfc6d4', '#efe9ee', '#fffcf8', '#ffffff', '#ffffff'], '#5c4c60'), HIGE = M6(['#8e92ae', '#b4b8cc', '#d8dae4', '#f2f2f4', '#ffffff', '#ffffff'], '#4c4a64', [-0.5, -0.16, 0.14, 0.5, 0.9]), NUT = M6(['#5e3218', '#824a24', '#a8683a', '#c68a54', '#e2b480', '#fae0b8'], '#38200e'), LEAFG = M6(['#24441c', '#366626', '#4f8c34', '#76b848', '#a8dc6c', '#e8f8b8'], '#182c14'), RUBY = M6(['#7a0a22', '#b01630', '#e8304a', '#ff6474', '#ffaab0', '#ffffff'], '#48061a');
 // 小さな 兵隊（旗つきの やり）: hop … はねる
 function trooper(cv, x, k, S, ph, d) {
   const j = Math.abs(Math.sin((S.t + ph) * Math.PI)) * 1.6 + S.hit * 5 - S.down * 0, T = at(x, -0.4 - j * (S.down ? 0 : 1) - S.down * 1.6, S.down * 0.2 * d + S.hit * 0.1 * -d, k);
@@ -91,7 +92,13 @@ function trooper(cv, x, k, S, ph, d) {
   for (const e of [-1, 1]) { const p = T([e * 2.1, -6.6]); if (S.shut || S.hurt) ink(cv, [[p[0] - 1.1, p[1]], [p[0] + 1.1, p[1]]], PUP, 2); else { dot(cv, p[0], p[1], 0.95, 1.4, PUP); dot(cv, p[0] - 0.3, p[1] - 0.5, 0.35, 0.4, '#ffffff'); } blush(cv, ...T([e * 3.7, -4.6]), 1, 0.6, '#ff7a68', 0.6); } ink(cv, S.hit ? [T([-1, -4]), T([1, -4])] : curve([T([-0.9, -4.4]), T([0, -3.9]), T([0.9, -4.4])], 3), PUP, S.hit ? 4 : 2);
   const H = at(...T([0, -10.4]), T.rot, k), id = cv.part({ ol: 'line', cast: true }), c = H([-1, -4]); cv.poly(crisp(KNOB.map(([a, b, q]) => [...H([a * 9, b * 10]), q]), 3), CAP, { n: 'sphere', sph: [c[0], c[1], 10 * k, 10 * k] }); hem(cv, H, id, 9.2, (u) => 0.4 - 1.8 * u * u, 5, 1.7, TRIM); spots(cv, H, id, [[-5.6, -4.8, 1.4 * k, 1.5 * k], [5.6, -4.8, 1.3 * k, 1.5 * k], [0, -7.4, 1.6 * k, 1.1 * k]]);
 }
-const daiouPaint = scaled(1.3, (cv, S) => {
+// どんぐりの とめぐ（は 2まい つき）
+function acorn(cv, p, k) {
+  for (const d of [-1, 1]) { const id = cv.part({ ol: 'line', cast: true }), V = (x, y) => [p[0] + d * x * k, p[1] + y * k]; cv.poly(shape([V(1, -1.4), V(4.6, -4.8), V(9.6, -4.2), V(12, -0.4), V(8, 2), V(3.4, 1.6)], 4), LEAFG, { n: 'sphere' }); cv.crease([V(2, -0.6), V(6.4, -1.6), V(10.6, -0.8)], 0.4, -0.3, { parts: [id] }); }
+  const V = (x, y) => [p[0] + x * k, p[1] + y * k]; cv.part({ ol: 'line', cast: true }); cv.poly(crisp([[...V(-4.6, -1.6), 1], [...V(4.6, -1.6), 1], V(4.4, 2.6), [...V(0, 7, 1), 1], V(-4.4, 2.6)], 4), NUT, { n: 'sphere' }); cv.glaze(...V(-1.8, 1.6), 0.9 * k, 1.8 * k, '#ffffff', 0.6, { parts: [cv.cur] });
+  const c = cv.part({ ol: 'line', cast: true }); cv.poly(shape([V(-5.6, -1.2), V(-4.6, -4.4), V(0, -6), V(4.6, -4.4), V(5.6, -1.2), V(0, -0.4)], 4), gold, { n: 'sphere' }); for (const x of [-3, 0, 3]) cv.crease([V(x - 1.2, -4.6), V(x + 0.6, -1.2)], 0.3, -0.3, { parts: [c] }); cv.part({ ol: 'line' }); cv.stroke([V(0, -5.6), V(0.8, -8)], 0.9 * k, NUT);
+}
+const daiouPaint = scaled(1.3 * 0.86, (cv, S) => {
   const U = stand(S, 74, { fwd: 5, b: 1.2, low: 5, sq: 0.27 }), sw = S.swing, dn = S.down, w = S.sway * 1.4;
   // マント
   { const id = cv.part({ ol: 'line' }); cv.poly(crisp([U(-13, -48), U(13, -48), U(25, -36), U(32 + w, -14), [...U(36 + w, -2), 1], U(28 + w, -4), [...U(22 + w, -1), 1], U(14, -4), U(0, -2), U(-14, -4), [...U(-22 + w, -1), 1], U(-28 + w, -4), [...U(-36 + w, -2), 1], U(-32 + w, -14), U(-25, -36)], 4), MANT, { n: 'sphere', cy: 0.6 }); for (const d of [-1, 1]) for (const q of [0, 1]) cv.crease(curve([U(d * (14 + q * 5), -40), U(d * (21 + q * 5), -20), U(d * (21 + q * 7) + w, -5)], 4), 0.8, -0.24, { parts: [id] }); for (const d of [-1, 1]) { const P = curve([U(d * 25, -36), U(d * 32 + w, -14), U(d * 35.4 + w, -3)], 6); cv.part({ ol: 'line' }); P.forEach(([x, y], i) => { if (i % 2 === 0) cv.ell(x, y, 2.6, 2.5, FURW, { bulge: 0.8 }); }); } }
@@ -102,12 +109,14 @@ const daiouPaint = scaled(1.3, (cv, S) => {
   for (const d of [-1, 1]) { const x = d * (8.6 + dn * 3 + S.wind); cv.part({ ol: 'line' }); cv.poly(shape([[x - 8, -1.6], [x - 6.8, -6.6], [x, -8.8], [x + 6.8, -6.6], [x + 8, -1.6], [x + 5, 0], [x - 5, 0]], 4), FOOT, { n: 'sphere' }); }
   // 軸（どっしり）
   const id = cv.part({ ol: 'line', cast: true }), c = U(-3, -24); cv.poly(shape(mirror([[0, -52], [12.4, -51], [13, -38], [17, -20], [14, -6.4], [0, -4.4]]).map((p) => U(...p)), 4), CREAM, { n: 'sphere', sph: [c[0], c[1], 19, 26] }); for (const [x, y] of [[-11, -10], [11.4, -10], [-5, -7.6], [5.6, -7.6]]) cv.crease([U(x, y - 1), U(x * 1.05, y + 3)], 0.4, -0.22, { parts: [id] });
-  { const p = U(0, -13); cv.part({ ol: 'soft', clip: id, cast: false }); cv.stroke(curve([U(-19, -16), p, U(19, -16)], 4), 2.7, BAND); for (const x of [-10, 10]) { cv.part({ ol: 'soft', cast: false }); cv.ell(...U(x, -14.2), 1.4, 1.4, gold); } cv.part({ ol: 'line', cast: true }); cv.ell(p[0], p[1], 5, 4.8, gold); star(cv, p, 3.6, RUBY, { ol: 'soft' }); }
+  { const p = U(0, -13); cv.part({ ol: 'soft', clip: id, cast: false }); cv.stroke(curve([U(-19, -16), p, U(19, -16)], 4), 2.7, BAND); for (const x of [-10, 10]) { cv.part({ ol: 'soft', cast: false }); cv.ell(...U(x, -14.2), 1.4, 1.4, gold); } acorn(cv, [p[0], p[1] + 0.6], 1); }
   left();
   const H = at(...U(0, -46), S.sway * 0.016 + S.hurt * 0.1 - S.hit * 0.07 + S.wind * 0.07, 1);
-  mushFace(cv, S, H, { y: 11.4, x: 6.4, w: 3.9, h: 4.4, my: 11.4, mw: 2.8, bt: [2.2, 2.1, 0.7], bm: MUST });
-  // ひげ（左右に はねる）
-  for (const d of [-1, 1]) { const q = S.breath * 0.5 + S.open * -1; lock(cv, H([d * 0.6, 18.4]), H([d * 6, 21 + q]), H([d * 9, 26 + q]), 2.5, MUST, { ol: 'line', tip: 0.12 }); const P = curve(H.all([[d * 0.2, 17.6], [d * 6, 16.6 + q], [d * 12, 19.4 + q], [d * 16.4, 17.6 + q], [d * 16, 14 + q]]), 5), n = P.length - 1; cv.part({ ol: 'line', cast: true }); cv.stroke(P, P.map((_, i) => 0.5 + 2.5 * Math.sin(Math.PI * Math.min(1, (i / n) * 0.72 + 0.28))), MUST); }
+  mushFace(cv, S, H, { y: 11.4, x: 6.4, w: 3.9, h: 4.4, my: 11.4, mw: 2.8, bt: [0.01, 0.01, 0.01], bm: HIGE });
+  if (!S.shut) for (const d of [-1, 1]) { const b = S.wind || S.hit ? 1 : 0, P = curve(H.all([[d * 1.4, 8.4 + b], [d * 5.6, 6 - b * 0.4], [d * 10.6, 5.4 - b], [d * 14.4, 8.4 + S.breath * 0.4]]), 5), n = P.length - 1, id = cv.part({ ol: 'line', cast: true }); cv.stroke(P, P.map((_, i) => 0.7 + 1.9 * Math.sin(Math.PI * Math.min(1, (i / n) * 0.8 + 0.14))), HIGE); for (const i of [4, 8, 11]) cv.crease([P[i], [P[i][0] + d * 1.6, P[i][1] + 1.4]], 0.34, -0.26, { parts: [id] }); }
+  // ひげ（森の 長老の ような 白い ひげ。むねまで たれる）
+  { const q = S.breath * 0.5 - S.open, w2 = S.sway * 0.9; const bd = cv.part({ ol: 'line', cast: true }); cv.poly(crisp([[-9.4, 17], [0, 16], [9.4, 17], [10.6, 21 + q * 0.5], [8.6, 25.4 + q, 1], [6.4, 24.8 + q], [3.8 + w2 * 0.6, 28.6 + q, 1], [2, 27.4 + q], [w2, 31.4 + q, 1], [-2, 27.4 + q], [-3.8 + w2 * 0.6, 28.6 + q, 1], [-6.4, 24.8 + q], [-8.6, 25.4 + q, 1], [-10.6, 21 + q * 0.5]].map(([x, y, c]) => [...H([x, y]), c]), 4), HIGE, { n: 'sphere', cy: 0.6 }); for (const x of [-5.6, -2, 2, 5.6]) cv.crease(curve(H.all([[x * 0.8, 19.6], [x, 23], [x * 0.9 + w2 * 0.6, 26.4 - Math.abs(x) * 0.3 + q]]), 4), 0.45, -0.26, { parts: [bd] });
+    for (const d of [-1, 1]) { const P = curve(H.all([[d * 0.2, 17.4], [d * 6, 16.6 + q], [d * 11.6, 19.4 + q], [d * 15, 24.4 + q], [d * 17.4 + w2 * 0.6, 27.4 + q]]), 5), n = P.length - 1, id = cv.part({ ol: 'line', cast: true }); cv.stroke(P, P.map((_, i) => 0.6 + 2.6 * Math.sin(Math.PI * Math.min(1, (i / n) * 0.8 + 0.18))), HIGE); cv.crease(P.slice(3, -4).map(([x, y]) => [x + d * 0.3, y + 0.8]), 0.4, -0.2, { parts: [id] }); } }
   // かさ（下の 段 → 上の 段）
   const k = cap(cv, H, 35, 27 - S.wind + S.breath * 0.5, CAPD, { gill: 6.4 });
   hem(cv, H, k, 35.4, (u) => 1.8 - 5.4 * u * u, 10, 4.6, TRIM);
@@ -267,7 +276,7 @@ const kenseiFx = (g, S) => {
 
 export const EVO2 = {
   genkotsu_kinoko: { size: [42, 45], u: 2, pad: [6, 5], kind: 'swing', paint: genkotsuPaint, over: genkotsuFx },
-  kinoko_daiou: { size: [60, 64], u: 2, pad: [6, 6], kind: 'swing', paint: daiouPaint, over: daiouFx },
+  kinoko_daiou: { size: [60, 64], u: 1.72, pad: [6, 6], kind: 'swing', paint: daiouPaint, over: scaledFx(0.86, daiouFx) },
   gaikotsu_kengou: { size: [41, 51], u: 2, pad: [9, 4], kind: 'swing', paint: kengouPaint, over: kengouFx },
   meifu_kensei: { size: [54, 66], u: 1.7, pad: [8, 6], kind: 'swing', paint: kenseiPaint, under: scaledFx(0.85, kenseiUnder), over: scaledFx(0.85, kenseiFx) },
 };
