@@ -140,7 +140,8 @@ test('予約で 2つ ならんだ ミナデインは、あとの 方が「1度�
   const o2 = b.dualOptionsFor(h2).find((x) => x.id === MINA);
   assert.ok(o2, 'まだ 出て いない 間は 予約 できる');
   assert.ok(b.command(h2.id, cmdOf(o2, b.enemies[0].id), 's1').ok);
-  const evs = runUntil(b, (e) => e.t === 'act' && e.id === h2.id, 120000);
+  // 第138回: 2人の どちらが 先に 出すかは 番の 来た 順で かわるので、「1度だけ」の 文が 出るまで 見る
+  const evs = runUntil(b, (e) => (e.lines || []).some((l) => l.includes(REASON)), 120000);
   const duals = evs.filter((e) => e.t === 'act' && e.dual?.id === MINA);
   assert.equal(duals.length, 1, 'ミナデインは 1回だけ');
   const late = evs.filter((e) => (e.lines || []).some((l) => l.includes(REASON)));

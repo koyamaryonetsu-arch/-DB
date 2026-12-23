@@ -13,7 +13,7 @@
 //      宝の地図の 主だけは、同じ 時間に 動く 回数の まま、番を 味方と 同じくらいの 間に ならす（bossTurns）
 //
 // かんたんに: tempo ＝ M × e^{ cap × tanh( power × ln(自分/M) ÷ cap ) } × luck（へいきんが M に なる ように ならす）
-export const TEMPO = { power: 0.6, cap: 0.08, luck: 0.012, head: 17.5, bossLuck: 6, spread: 70, room: 92, bossMin: 0.97, bossActs: 0.955 };
+export const TEMPO = { power: 0.6, cap: 0.08, luck: 0.012, head: 17.5, bossLuck: 6, spread: 70, bossSpread: 40, room: 92, bossMin: 0.97, bossActs: 0.935 };
 
 // 差を 縮めた 倍率（x … 自分の 速さ ÷ へいきんの 速さ）
 export function squeeze(x) {
@@ -73,21 +73,24 @@ export function turnActs(c) {
 
 // はじめの ゲージ: 速い 人が 前。はばは、3巡めまで「2回 つづけて」に ならない 広さまで
 //   （速さの 差が r 倍の 2人は、ゲージの 差が 100 − 300 ×（r − 1）より 小さければ、3巡めまで ぬかれない）
+//   bossSpread … ボスの 戦いの はば（広いほど 回復が 間に合って 勝ちやすい。勝率が 前と 同じに なる ように はかった）
 //   mid … みんなの まん中の ゲージ。[人, ゲージ] の ならび
 export function startGauges(b, mid) {
   const list = b.combatants.filter((c) => c.tempo > 0 && !c.actEach).sort((x, y) => y.tempo - x.tempo);
   const n = list.length;
   if (n < 2) return list.map((c) => [c, mid]);
-  const wide = Math.max(0, Math.min(TEMPO.spread, TEMPO.room - 300 * (list[0].tempo / list[n - 1].tempo - 1)));
+  const wide = Math.max(0, Math.min(bossFight(b) ? TEMPO.bossSpread : TEMPO.spread, TEMPO.room - 300 * (list[0].tempo / list[n - 1].tempo - 1)));
   const low = Math.max(0, mid - wide / 2);
   return list.map((c, i) => [c, low + wide * (n - 1 - i) / (n - 1)]);
 }
 
 // この きざみで ゲージが いっぱいに なる 人が 2人 いじょう なら、本当に 早く いっぱいに なる 人から（rate … ゲージの 速さ）
+//   ボスの 戦いの 敵は 前と 同じ: 同時なら 味方が 先（先に ならんだ ボスが、ならんで いる 味方を 倒して つづけて 動く ことが ない ように）
 export function readyFirst(list, dt, rate) {
   let n = 0;
   for (const c of list) if (c.alive && !c.fled && !c.ready && !c.queued && c.atb + rate(c) * dt >= 100) n++;
   if (n < 2) return list;
   const left = new Map(list.map((c) => [c, (100 - c.atb) / Math.max(1e-9, rate(c))]));
-  return [...list].sort((a, b) => left.get(a) - left.get(b));
+  const foe = (c) => (c.side === 'enemy' && (c.actEach || !(c.tempo > 0)) ? 1 : 0);
+  return [...list].sort((a, b) => foe(a) - foe(b) || left.get(a) - left.get(b));
 }
