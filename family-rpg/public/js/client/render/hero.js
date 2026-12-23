@@ -31,7 +31,7 @@ import { handMark83 } from './hero-r83b.js';
 import { koteMark85 } from './hero-r85b.js';
 // 第86回 A班: 竜神の剣士の 左右の こて（右 ＝ 赤い 炎・左 ＝ 青い 雷。hero-r86a.js）
 import { koteMark86 } from './hero-r86a.js';
-import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide } from './hero-gear.js';
+import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js';
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 
@@ -272,7 +272,14 @@ function armShape(cv, A, P, O, { hand = true, sleeveOnly = false } = {}) {
   // そでの もよう（チェック・ラメ。はだの ところには つけない）
   const tx = S.tex ? S.tex(cv.k) : null;
   cv.cap(A.sh[0], A.sh[1], r0 * (S.puff || 1), A.el[0], A.el[1], r1 * Math.min(wide, 1.15), S.upper, { tex: tx });
-  if (sleeveOnly) return;
+  if (sleeveOnly) {
+    // うしろむきで まえに かまえた うで: ひじから さきは からだの むこう。二のうでの かざりだけ かく
+    const at = (t) => [A.sh[0] + (A.el[0] - A.sh[0]) * t, A.sh[1] + (A.el[1] - A.sh[1]) * t];
+    if (S.lines) sideLines(cv, [A.sh, A.el], A.s, S.lineN || 1, r1, S.lines, sid);
+    if (S.rings) { cv.part({ ol: 'soft' }); cv.cap(...at(0.4), r0 * 1.1, ...at(0.62), r1 * 1.12, S.rings, { cap: false, n: [0, -0.1] }); }
+    if (S.armband && !A.right) { cv.part({ ol: 'soft' }); cv.cap(...at(0.38), r0 * 1.06, ...at(0.72), r1 * 1.08, S.armband, { cap: false }); }
+    return;
+  }
   cv.cap(A.el[0], A.el[1], r1 * Math.min(wide, 1.2), A.wr[0], A.wr[1], r2 * wide, S.lower, { tex: S.lower === S.upper ? tx : null });
   const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   // ライン（ジャージ・ネオン・ユニフォーム）: そでぐちの てまえまで
@@ -527,6 +534,32 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     }
   };
 
+  // うしろむき: ぶき・盾・もちものを もつ 手は からだの まえ（むこうがわ）に ある。
+  // だから、その うでの さき・手・もちものは いちばん はじめに かいて、からだ・うで・マント・かみで かくす
+  const held = view !== 'back' ? [] : P.arms.filter((A) => (A === weaponArm ? W : SH || O.body?.prop));
+  for (const A of held) {
+    const fw = P.f === (A.s > 0 ? 0 : 1) ? -0.3 : 0.3; // あるくと すこし 上下
+    // かばんは さげたまま（からだの よこ）
+    if (A === shieldArm && SH?.kind === 'case') continue;
+    const h = A === weaponArm ? backHand(W, A.s) : [16 + A.s * (SH ? 4.4 : 6.2), SH ? 27.8 : 27.0];
+    A.hand = [h[0], h[1] + fw];
+    A.el = [A.sh[0] + A.s * 0.75, 26.0 + fw * 0.4];
+    A.wr = [A.el[0] + (A.hand[0] - A.el[0]) * 0.72, A.el[1] + (A.hand[1] - A.el[1]) * 0.72];
+  }
+  P.backHold = view === 'back' && !!W;
+  P.slim = !O.cape; // マントが ない: からだが ほそいので、盾を うちがわへ
+  const farHands = () => {
+    for (const A of held) {
+      cv.part();
+      armShape(cv, A, P, O, { hand: false });
+      if (A === weaponArm) drawWeapon(cv, P, A, W, 'grip');
+      else if (!SH) drawProp26(cv, P, A, O);
+      handShape(cv, A, P, O);
+      if (A === weaponArm) drawWeapon(cv, P, A, W, 'over');
+      else if (SH) drawShield(cv, P, A, SH);
+    }
+  };
+
   if (view === 'front') {
     body();
     if (O.wings) drawWings(cv, P, O, 'behind');
@@ -571,6 +604,7 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     hands();
   } else if (view === 'back') {
     body();
+    farHands();
     legs(P.legs);
     if (O.skirt && !O.skirt.over) drawSkirt(cv, P, O);
     drawTorsoBack(cv, P, O);
@@ -581,7 +615,7 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     if (O.tail) drawTail(cv, P, O, 'back');
     for (const A of P.arms) {
       cv.part();
-      armShape(cv, A, P, O, { hand: false });
+      armShape(cv, A, P, O, { hand: false, sleeveOnly: held.includes(A) && !(A === shieldArm && SH?.kind === 'case') });
     }
     if (O.cape) drawCape(cv, P, O, 'back');
     if (O.wings) drawWings(cv, P, O, 'back');
@@ -601,7 +635,8 @@ export function paintHero(look, job, equip, dir, f, res = 4) {
     if (HD) drawHeadgear(cv, P, H, HD, 'back');
     if (B) face26(cv, H, B, 'back', 'over');
     body();
-    hands();
+    // なにも もって いない 手だけ 手まえに
+    for (const A of P.arms) if (!held.includes(A)) handShape(cv, A, P, O);
   } else {
     const far = P.arms[0], near = P.arms[1];
     body();
