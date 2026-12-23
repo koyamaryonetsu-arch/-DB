@@ -104,6 +104,8 @@ import { c11cFlag, c11cInteract, stepC11c, tickC11c, c11cOnPlay, c11cSnap, c11cA
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（7色の 音の 台。1〜3階は 前の 幕の しくみの まま。world/c11d-steps.js）
 import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js';
 import { bossHintCheck } from './boss-hints.js';
+// 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
+import { packSelf, noteAll } from '../slim-self.js';
 
 export const PROTOCOL_VERSION = 1;
 const SPARKLE_RESPAWN_MS = 20 * 60 * 1000;
@@ -327,6 +329,7 @@ export class GameWorld {
 
   send(s, msg) {
     if (!s || !s.conn) return;
+    if (msg.t === 'enter') noteAll(s.conn, msg.char); // 全部 送る → おぼえなおす（slim-self.js）
     try {
       s.conn.send(msg);
     } catch (e) {
@@ -386,6 +389,10 @@ export class GameWorld {
       case 'fly': return onFly(this, s, msg); // 風の大鳥（travel.js）
       // 動けなく なった 人の 立てなおし（client の rescue）
       case 'resync': return this.resync(s);
+      // 軽い 'self' が 読めなかった（ふつうは おきない）: 全部 送りなおす
+      case 'selfAll':
+        if (s.conn) s.conn.sentMates = null;
+        return this.sendSelf(s);
       // クライアントで おきた エラー（ふぐあいの きろく）
       case 'clientError': return this.onClientError(s, msg);
       case 'joinBattle': {
@@ -408,6 +415,7 @@ export class GameWorld {
       return;
     }
     s.authed = true;
+    if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
       t: 'welcome', v: PROTOCOL_VERSION, offline: this.offline, family: this.familyName,
       chars: this.charList(), board: this.data.board || [], serverTime: this.now(),
@@ -1229,7 +1237,7 @@ export class GameWorld {
   sendSelf(s) {
     if (!s?.char) return;
     s.level = s.char.level;
-    this.send(s, { t: 'self', char: s.char });
+    this.send(s, { t: 'self', char: packSelf(s.conn, s.char) });
   }
 
   // ───────────── チャット ─────────────

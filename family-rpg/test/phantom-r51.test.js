@@ -29,7 +29,6 @@ const { GameWorld } = await import('../public/js/shared/world/world.js');
 const { startFieldBattle } = await import('../public/js/shared/world/battles.js');
 const { recruitNpc, partyOf, addMonsterEntry, noteSeen } = await import('../public/js/shared/world/party.js');
 const { afterRosterChange } = await import('../public/js/shared/world/party.js');
-const { ROSTER_MAX } = await import('../public/js/shared/data/companions.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { ITEMS } = await import('../public/js/shared/data/items.js');
 const { STORY_STEPS } = await import('../public/js/shared/data/story.js');
@@ -424,7 +423,7 @@ test('引っ越しコード: 仲間 40人と 記録 いっぱいでも LINE の 
   for (let i = 0; i < 80; i++) c.chests['chest' + i] = true;
   for (const id of ['npc_gard', 'npc_mina', 'npc_rin', 'npc_tina', 'npc_luca']) recruitNpc(world, bot.s, id, { join: false });
   for (const sp of Object.keys(MONSTERS)) {
-    if (c.companions.length >= ROSTER_MAX) break;
+    if (c.companions.length >= 40) break; // 100人の 時は test/roster-100-r137.test.js
     addMonsterEntry(c, sp, 40);
   }
   assert.equal(c.companions.length, 40);

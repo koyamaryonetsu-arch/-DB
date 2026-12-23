@@ -1,9 +1,9 @@
 // 配合の 計算（第35回）: 能力の 受けつぎ・生まれる 前の めやす・血統
 // サーバー（world/breed.js）と 酒場の 画面（client/ui/services.js）で 同じ 計算を する
 //   親 x は { species, level, plus, bonus, seeds, lineage, name }（サーバーは キャラ、画面は 酒場の 一覧〈world/party.js の companionInfo〉）
-import { computeStats, STAT_KEYS, MAX_LEVEL } from './stats.js';
+import { computeStats, monsterPower, STAT_KEYS, MAX_LEVEL } from './stats.js';
 import { MONSTERS } from './data/monsters.js';
-import { monsterLevelCap, rankIdx } from './data/companions.js';
+import { monsterLevelCap, rankIdx, LV_CAP_BASE, LV_CAP_RANK } from './data/companions.js';
 
 // 能力の 受けつぎ: 両親の 今の 能力（装備を はずした もの）の 3/10ずつ（第43回 A で 1/4 → 3/10。くり返しても 2.5倍で 止まる）
 export const INHERIT_RATE = 0.3;
@@ -57,21 +57,31 @@ function forecastCore(A, B, sa, sb, bonus, child, plus) {
 
 // 第70回: めやすの ↑→↓ だけ（breedForecast と 同じ 計算。たくさんの 組を 見る ときは memo に 親の 能力・受けつぐ 能力を 覚えて おく）
 //   memo … breedTrendMemo() で つくる（同じ 親の 中身が かわったら 作りなおす）
-export const breedTrendMemo = () => ({ stats: new Map(), bonus: new Map() });
+export const breedTrendMemo = () => ({ stats: new Map(), bonus: new Map(), rank: new Map() });
 //   low … 子の ランクが 高いほうの 親より 下だと もう わかって いる 時（いつも ↓ なので、能力を 計算しない。第135回 F4班）
 export function breedTrend(A, B, child, plus, memo = breedTrendMemo(), low = false) {
   if (low) return 'down';
+  // 第137回 T: 親は 能力と 強さの めやすを 覚えて おく・子は 強さの めやすだけ 計算する（仲間 100 ＋ 預かり 200 で 計算が 重かった）
   const st = (x) => {
     let v = memo.stats.get(x);
-    if (!v) memo.stats.set(x, (v = bareStats(x)));
+    if (!v) {
+      const s = bareStats(x);
+      memo.stats.set(x, (v = { s, p: powerScore(s) }));
+    }
     return v;
   };
   const sa = st(A), sb = st(B);
   let row = memo.bonus.get(A);
   if (!row) memo.bonus.set(A, (row = new Map()));
   let bonus = row.get(B);
-  if (!bonus) row.set(B, (bonus = bonusOf(sa, sb)));
-  return forecastCore(A, B, sa, sb, bonus, child, plus).trend;
+  if (!bonus) row.set(B, (bonus = bonusOf(sa.s, sb.s)));
+  // ここからは forecastCore と 同じ 計算（trend だけ）
+  let rank = memo.rank.get(child);
+  if (rank === undefined) memo.rank.set(child, (rank = rankIdx(child, MONSTERS)));
+  if (rank < Math.max(sa.r ??= rankIdx(A.species, MONSTERS), sb.r ??= rankIdx(B.species, MONSTERS))) return 'down';
+  const cap = Math.max(1, Math.min(MAX_LEVEL, LV_CAP_BASE + LV_CAP_RANK * rank + Math.floor(plus || 0)));
+  const ratio = monsterPower(child, Math.max(1, Math.min(cap, Math.max(A.level || 1, B.level || 1))), plus, bonus) / Math.max(1, Math.max(sa.p, sb.p));
+  return ratio <= 0.95 ? 'down' : ratio >= 1.05 ? 'up' : 'same';
 }
 
 export const TREND_MARK = { up: '↑', same: '→', down: '↓' };

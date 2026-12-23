@@ -41,7 +41,7 @@ export function sayFarewell(world, s, key) {
   return farewellText(companionRelease(world, s, String(key || '')));
 }
 
-// 配合して あけられるか（Lv10いじょうの 魔物が 2ひき。1ぴきは 仲間〈40〉の 中。あずかり中の 魔物も 親に なれる）
+// 配合して あけられるか（Lv10いじょうの 魔物が 2ひき。1ぴきは 仲間の 中。あずかり中の 魔物も 親に なれる）
 //   あずかり中の 親から 生まれた 子は あずかり所に 入る（world/breed.js）ので、仲間の 魔物を 1ぴき 使えば 1つ あく
 export function canBreedRoom(c) {
   ensureStorage(ensureCompanions(c));

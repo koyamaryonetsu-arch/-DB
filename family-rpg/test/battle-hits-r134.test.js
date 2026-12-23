@@ -7,7 +7,7 @@ import { newCharacter, fullHeal } from '../public/js/shared/stats.js';
 import { JOBS, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { hitMark, hitLead, takeHitLead, mergeHits, hitSummary, shiftHits } from '../public/js/shared/battle-hits.js';
+import { hitMark, hitLead, takeHitLead, mergeHits, hitSummary, shiftHits, maxHits, hitPopGap } from '../public/js/shared/battle-hits.js';
 import { stateR134Pub } from '../public/js/shared/battle-state-r134.js';
 import { stateMarks } from '../public/js/client/battle-state-r134.js';
 import { unitMarks } from '../public/js/client/battle-buffs.js';

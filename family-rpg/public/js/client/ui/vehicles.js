@@ -11,7 +11,7 @@ import { HeroCache } from '../render/hero-cache.js';
 import { heroLookKey } from '../render/hero.js';
 import { equipKey } from '../render/chars.js';
 import { playerSprite } from '../field.js';
-import { heroPreview, heroStill } from '../render/hero-preview.js';
+import { heroPreview, heroStill, heroRunStill } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
 import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js';
 
@@ -62,7 +62,9 @@ export function vehiclePreview(game) {
     // こまかい 絵が まだの 間（0.6秒まで）は 前の 絵の まま
     let c = null;
     if (id && hasFine(id)) {
-      c = mounts.ride(id, `pv:${key}`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, now);
+      const of = (d, f) => heroStill(me.look, me.job, eq, d, f);
+      of.run = (d, i) => heroRunStill(me.look, me.job, eq, d, i);
+      c = mounts.ride(id, `pv:${key}`, of, dir, now);
       heroes.tick();
       if (!c && now - since < 600) return;
     }

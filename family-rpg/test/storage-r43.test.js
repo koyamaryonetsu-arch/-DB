@@ -457,16 +457,16 @@ test('引っ越しコード: 預かり所の 魔物も のる（KIZUNA-2 も 3 �
     assert.ok(r.ok, r.reason);
     assert.deepEqual(r.char.storage.map((e) => [e.key, e.species, e.char.level, e.char.name]), want);
   }
-  // 仲間 40 ＋ あずかり所 60（大きい）: KIZUNA-3 でも もどる
+  // 仲間・あずかり所 いっぱい（大きい）: KIZUNA-3 でも もどる（第137回 T: 仲間 100 だと KIZUNA-4）
   fill(c, ROSTER_MAX);
   const base = c.companions.find((e) => e.kind === 'monster');
   while (c.storage.length < STORAGE_MAX) {
     const k = `m${500 + c.storage.length}`;
     c.storage.push({ key: k, kind: 'monster', species: base.species, char: { ...JSON.parse(JSON.stringify(base.char)), id: `${c.id}:${k}` } });
   }
-  // 前の 版の 形（KIZUNA-3）も、今の KIZUNA-6（第121回 R11。第78回の KIZUNA-5 を みじかく した 物）も
+  // 前の 版の 形（KIZUNA-3・4）も、今の KIZUNA-6（第121回 R11。第78回の KIZUNA-5 を みじかく した 物）も
   const old = exportCodeV4(c);
-  assert.ok(old.startsWith('KIZUNA-3-'), `${old.slice(0, 10)} ${old.length}`);
+  assert.ok(/^KIZUNA-[34]-/.test(old), `${old.slice(0, 10)} ${old.length}`);
   const code = exportCode(c);
   assert.ok(code.startsWith('KIZUNA-6-') && code.length < LINE_MAX, `${code.slice(0, 10)} ${code.length}`);
   for (const x of [old, code]) {
