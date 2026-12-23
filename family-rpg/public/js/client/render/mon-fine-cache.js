@@ -45,6 +45,7 @@ export function fineOf(sp) {
   const m = MONSTERS[sp] || MONSTERS_JQ[sp];
   if (MON_FINE_OFF.has(sp)) return null;
   if (has(sp)) o = { art: sp, tint: null, k: 1 };
+  else if (m?.fineAs && has(m.fineAs)) o = { art: m.fineAs, tint: null, k: m.fineK || 1 }; // 第139回 M1: 幻の主の 戦う すがた（仲間の すがたの 絵を 少し 大きく）
   else if (m?.art && has(m.art)) o = { art: m.art, tint: m.tint || null, k: m.artScale || 1 };
   else o = twinOf(sp);
   if (o) { o.key = o.art + (o.tint ? JSON.stringify(o.tint) : ''); memo.set(sp, o); }

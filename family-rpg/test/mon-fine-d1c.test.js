@@ -13,7 +13,7 @@ const ids = Object.keys(D1C), base = ids.filter((id) => !id.includes('~'));
 test('のこりの 魔物が ぜんぶ とうろくされ、親の 絵を つかう 魔物も こまかく なる', () => {
   assert.equal(base.length, 29);
   for (const id of ids) assert.equal(fineOf(id)?.art, id);
-  for (const [sp, art] of Object.entries({ kogane_gitsune: 'dark_wolf', dodeka_killer: 'killer', tm_killer_x: 'killer', tm_lava_genie: 'lamp_genie', ar_genie: 'lamp_genie', ss_shadow_king: 'shadow_king', ss_sky_giant: 'sky_giant', c7_gate_b: 'c7_gate', himawari_cannon: 'rose_queen' })) { const o = fineOf(sp); assert.equal(o?.art, art, sp); assert.ok(o.tint || sp.startsWith('ss_'), sp); }
+  for (const [sp, art] of Object.entries({ dodeka_killer: 'killer', tm_killer_x: 'killer', tm_lava_genie: 'lamp_genie', ar_genie: 'lamp_genie', ss_shadow_king: 'shadow_king', ss_sky_giant: 'sky_giant', c7_gate_b: 'c7_gate' })) { const o = fineOf(sp); assert.equal(o?.art, art, sp); assert.ok(o.tint || sp.startsWith('ss_'), sp); }
   // のろいだま … たましいすい（まだ これまでの 絵）と べつの うちの 絵
   assert.equal(fineOf('curse_lump').tint, null);
   for (const sp of ['soul_eater', 'nocto_shadow', 'c8_solitus', 'faceless_shade']) assert.equal(fineOf(sp), null, sp);

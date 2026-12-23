@@ -77,6 +77,7 @@ import { FRIENDS_PRIZE } from './monsters-prize.js';
 import { FRIENDS_EVO, EVOLVE_EVO } from './monsters-evo.js';
 // 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
 import { FRIENDS_BREED8, RECIPES_BREED8 } from './monsters-breed8.js';
+import { FRIENDS_NUSHI, MATERIAL_RECIPES_NUSHI, NUSHI } from './monsters-nushi.js';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
 import { MIX_TABLE, mixKey } from './breed-mix.js';
 
@@ -415,6 +416,7 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_PRIZE);
 Object.assign(MONSTER_FRIENDS, FRIENDS_EVO);
 // 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_BREED8);
+Object.assign(MONSTER_FRIENDS, FRIENDS_NUSHI);
 for (const [sp, ev] of Object.entries(EVOLVE_EVO)) MONSTER_FRIENDS[sp].evolve = ev;
 // しゅぞくごとの 装備の うわがき（上の GEAR）
 for (const [sp, g] of Object.entries(GEAR)) if (MONSTER_FRIENDS[sp]) MONSTER_FRIENDS[sp].gear = { ...g, ...(MONSTER_FRIENDS[sp].gear || {}) };
@@ -581,6 +583,7 @@ export const BREED_RECIPES = [
 MATERIAL_RECIPES.push(...MATERIAL_RECIPES_POKEMON);
 // 第45回: こよみのせいれい（せいれい系 2ひき ＋ 四季のこよみ）・竜王のまご（ドラゴン系 2ひき ＋ 竜王のしるし）
 MATERIAL_RECIPES.push(...MATERIAL_RECIPES_DQM);
+MATERIAL_RECIPES.push(...MATERIAL_RECIPES_NUSHI);
 export { MATERIAL_RECIPES, FOUR_RECIPES };
 
 function specMatch(spec, sp, MONSTERS) {
@@ -810,7 +813,9 @@ export function breedRumors(c, MONSTERS, n = 3) {
     .sort((x, y) => MONSTERS[x].lv - MONSTERS[y].lv);
   const top = list.slice(0, n);
   const near = RECIPES_BREED8.find((r) => list.includes(r.child) && !top.includes(r.child) && know(r.a) > 0 && know(r.b) > 0);
-  return [...top, ...(near ? [near.child] : [])].map((sp) => recipeHint(sp, MONSTERS)).filter(Boolean);
+  // 第139回 M1（3回目）: 幻の主（会える ように なって いて、まだ 仲間の すがたを 知らない 物を 1つ）
+  const lord = NUSHI.find((n) => c?.flags?.[n.need] && MONSTERS[n.sp] && know(n.sp) < 2 && !top.includes(n.sp));
+  return [...top, ...(near ? [near.child] : []), ...(lord ? [lord.sp] : [])].map((sp) => recipeHint(sp, MONSTERS)).filter(Boolean);
 }
 
 // ずかんの ならび: ふつうの まもの（つよさじゅん）→ はいごう だけの まもの（つよさじゅん）→ ボス（client/ui/menu.js）

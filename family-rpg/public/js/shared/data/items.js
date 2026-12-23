@@ -414,6 +414,7 @@ import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js'; Object.assig
 import { JQ_ITEMS, JQ_ITEM_KANA } from './jq-items.js'; Object.assign(ITEMS, JQ_ITEMS);
 // 第44回（ポケモン P1）: 進化の 石・かわらずのいし・ふしぎないでんし（items-pokemon.js）
 import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js'; Object.assign(ITEMS, POKEMON_ITEMS);
+import { NUSHI_ITEMS, NUSHI_ITEM_KANA } from './monsters-nushi.js'; Object.assign(ITEMS, NUSHI_ITEMS); // 第139回 M1: 幻の主の しるし
 // 第45回（ドラクエふう D1）: 四季のこよみ・竜王のしるし（素材配合の 大事な物。items-dqm.js）
 import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js'; Object.assign(ITEMS, DQM_ITEMS);
 // 第53回 D: 色の石（配合で 色ちがいの 子。breed-mix.js）
@@ -575,6 +576,7 @@ Object.assign(ITEM_KANA, ALCHEMY_KANA);
 Object.assign(ITEM_KANA, R33_ITEM_KANA);
 Object.assign(ITEM_KANA, FAMILY_ITEM_KANA);
 Object.assign(ITEM_KANA, POKEMON_ITEM_KANA);
+Object.assign(ITEM_KANA, NUSHI_ITEM_KANA);
 Object.assign(ITEM_KANA, DQM_ITEM_KANA);
 Object.assign(ITEM_KANA, MIX_ITEM_KANA);
 Object.assign(ITEM_KANA, PRIZE_R50_KANA);

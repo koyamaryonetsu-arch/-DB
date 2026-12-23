@@ -93,6 +93,7 @@ import { MONSTERS_PRIZE } from './monsters-prize.js';
 import { MONSTERS_EVO } from './monsters-evo.js';
 // 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
 import { MONSTERS_BREED8 } from './monsters-breed8.js';
+import { MONSTERS_NUSHI, addNushiHidden } from './monsters-nushi.js';
 // 第47回: 水の 属性（きまりで つける。data/water.js）
 import { applyWater } from './water.js';
 // 第110回 T班: 第3部の ボス 25戦の 数字（新しい 物さし。boss-r110.js）
@@ -425,6 +426,9 @@ Object.assign(MONSTERS, MONSTERS_PRIZE);
 Object.assign(MONSTERS, MONSTERS_EVO);
 // 第139回 M1: 配合だけで 会える 8しゅ（monsters-breed8.js）
 Object.assign(MONSTERS, MONSTERS_BREED8);
+// 第139回 M1: 幻の主（仲間の すがた）と、戦う 相手の すがた（数えない 形）
+Object.assign(MONSTERS, MONSTERS_NUSHI);
+addNushiHidden(MONSTERS);
 // 第47回: 水の 効きぐあい（resist.water）を きまりで つける。いちばん さいごに（数えない 形の 魔物も ふくめる。色ちがいは もとを うけつぐ）
 applyWater(MONSTERS);
 // 第110回 T班: 第3部の ボス 25戦の 数字を かさねる（新しい 物さし。boss-r110.js）
