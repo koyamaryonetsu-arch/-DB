@@ -308,13 +308,14 @@ export class HeroCache {
     return null;
   }
 
-  jobOf({ s, i, mount }) {
+  jobOf({ s, i, mount, mon }) {
     if (mount) return { mount };
+    if (mon) return { mon }; // 魔物（mon-fine-cache.js）
     return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.act, i, res: this.res };
   }
 
   put(j, f) {
-    if (j.mount) { j.done(f); return; }
+    if (j.done) { j.done(f); return; }
     const { s, i } = j;
     s.asked.delete(i);
     // すてた すじ・こまかさが かわった あとに とどいた
@@ -331,7 +332,7 @@ export class HeroCache {
   }
   // かけない コマ（まちがい）は とばす: 近い コマが 出る
   fail(j) {
-    if (j.mount) { j.done(null); return; }
+    if (j.done) { j.done(null); return; }
     const { s, i } = j;
     s.asked.delete(i); s.bad.add(i); s.left--;
   }
@@ -356,7 +357,7 @@ export class HeroCache {
   clear() {
     for (const s of [...this.strips.values()]) this.drop(s);
     this.people.clear();
-    for (const [k, j] of this.jobs) if (!j.mount) this.jobs.delete(k);
+    for (const [k, j] of this.jobs) if (!j.done) this.jobs.delete(k);
     this.fresh.length = 0;
     this.bytes = 0;
   }
@@ -388,7 +389,7 @@ export class HeroCache {
     try { this.worker?.terminate(); } catch { /* */ }
     this.worker = null;
     this.workerState = 'dead';
-    for (const j of this.jobs.values()) if (j.mount) this.extra.push(j); else j.s.asked.delete(j.i);
+    for (const j of this.jobs.values()) if (j.done) this.extra.push(j); else j.s.asked.delete(j.i);
     this.jobs.clear();
   }
   ask(j) {

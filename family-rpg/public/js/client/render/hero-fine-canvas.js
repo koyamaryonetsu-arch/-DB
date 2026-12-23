@@ -107,7 +107,7 @@ function refine(id) {
 // ───────────── キャンバス ─────────────
 const swap = (c) => ((c & 255) << 16) | (c & 0xff00) | ((c >> 16) & 255); // 0xRRGGBB → RGBA の ならび（下の けたが 赤）
 // poly の しごとば（つかいまわす）。1だんの まじわりは 32 まで
-const BX = new Float64Array(2048), BY = new Float64Array(2048), ROWW = 32, ROWX = new Float64Array(512 * ROWW), ROWN = new Int32Array(512), TOUCH = new Int32Array(8192);
+const BX = new Float64Array(2048), BY = new Float64Array(2048), ROWW = 32, ROWX = new Float64Array(1024 * ROWW), ROWN = new Int32Array(1024), TOUCH = new Int32Array(8192);
 export class FineCanvas extends MotionCanvas {
   constructor(mg = { l: 0, t: 0, b: 0 }) {
     super(FINE_RES, mg);

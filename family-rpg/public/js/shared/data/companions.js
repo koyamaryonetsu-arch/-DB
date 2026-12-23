@@ -111,7 +111,7 @@ export const MONSTER_FRIENDS = {
     rate: 1 / 14, names: ['ベス', 'ほのか', 'あかぷる', 'ベスたろう'],
     growth: { hp: 0.95, mp: 1.2, str: 0.8, def: 0.9, agi: 1.0, mag: 1.25, heal: 1.0 },
     learn: [[1, 'mera'], [4, 'hoimi'], [8, 'gira'], [12, 'merami'], [17, 'begirama'], [23, 'merazoma']],
-    note: '炎の呪文が得意な赤いぷるりん。',
+    note: '炎の呪文が得意な夕焼け色のぷるりん。',
   },
   frog: {
     rate: 1 / 16, names: ['ケロッタ', 'ゲコすけ', 'どくみ', 'ケロまる'],
@@ -190,7 +190,7 @@ export const MONSTER_FRIENDS = {
     growth: { hp: 0.7, mp: 1.0, str: 0.9, def: 2.0, agi: 1.8, mag: 1.0, heal: 1.0 },
     learn: [[1, 'mera'], [3, 'hoimi'], [6, 'piorimu'], [10, 'merami'], [15, 'io'], [20, 'behoimi'], [25, 'iora']],
     resist: { sleep: 0.5, poison: 0.5, confuse: 0.5 },
-    note: 'めったに仲間にならない銀色のぷるりん。とても固くて素早い！',
+    note: 'めったに仲間にならない真珠色のぷるりん。とても固くて素早い！',
   },
 };
 

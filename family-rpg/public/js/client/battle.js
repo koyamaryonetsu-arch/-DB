@@ -25,6 +25,9 @@ import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, 
 import { TACTICS, tacticsItemHtml } from '../shared/ai.js';
 import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine } from './render/monsters.js';
+// 第138回: こまかい 魔物（render/mon-fine-cache.js・battle-mon.js）
+import { MONS } from './render/mon-fine-cache.js';
+import { monFrameAt, monPut, monWhite } from './battle-mon.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
 import { k1Def, playK1, k1Time } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
@@ -224,6 +227,7 @@ const FINE_RES_MAX = 6;
 
 const whiteCache = new WeakMap();
 function white(img, color = '#ffffff') {
+  if (img.mon) return monWhite(img, color);
   let m = whiteCache.get(img);
   if (!m) { m = {}; whiteCache.set(img, m); }
   if (!m[color]) m[color] = whiteCopy(img, color);
@@ -547,6 +551,7 @@ export class BattleScene {
 
   // ───────────── がめんを つくる ─────────────
   build() {
+    if (MONS.on() && !MONS.slow()) MONS.warm(this.enemies().map((c) => c.species)); // こまかい 絵を 先に たのむ
     const root = document.getElementById('battle');
     root.innerHTML = '';
     root.hidden = false;
@@ -2154,7 +2159,7 @@ export class BattleScene {
   checkQuality(dt) {
     this.avgDt = this.avgDt ? this.avgDt * 0.9 + dt * 0.1 : 16;
     if (this.res > 1 && this.time > 2500 && this.time - (this.resAt || 0) > 1500 && this.avgDt > 38) {
-      if (this.res > battleRes) this.fineOff = true;
+      if (this.res > battleRes) { this.fineOff = true; if (this.monOn) MONS.tooSlow(); }
       else battleRes = this.res - 1;
       this.res = battleRes;
       this.resAt = this.time;
@@ -2356,7 +2361,7 @@ export class BattleScene {
 
   // 第65回: 細かく 描いた ボス（monsterFine が 1より 大きい）が いる 間の がめんの こまかさ
   fineRes() {
-    const fine = !this.fineOff && this.enemies().some((c) => !(c.dead >= 2) && monsterFine(c.species) > 1);
+    const fine = !this.fineOff && this.enemies().some((c) => !(c.dead >= 2) && (monsterFine(c.species) > 1 || (this.monOn && MONS.has(c.species))));
     const want = fine ? Math.max(battleRes, Math.min(FINE_RES_MAX, battleRes * 2)) : battleRes;
     if (want === this.res) return;
     this.res = want;
@@ -2379,24 +2384,29 @@ export class BattleScene {
     const sprites = list.map((c) => {
       const frame = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
       // 鏡のうつし身（パーティーの 人の 絵）・水のろう（中の 人）は battle-temple.js
-      const img = templeSprite(c, frame) || gaiaSprite(c, frame) || noctoSprite(c, frame) || tokei6Sprite(c) || c7iSprite(c, frame) || monsterCanvas(c.species, frame);
-      const r = img.res || 1;
-      return { c, img, iw: img.width / r, ih: img.height / r };
+      const own = templeSprite(c, frame) || gaiaSprite(c, frame) || noctoSprite(c, frame) || tokei6Sprite(c) || c7iSprite(c, frame);
+      const old = own || monsterCanvas(c.species, frame);
+      const r = old.res || 1;
+      // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）
+      const img = (!own && this.monOn && MONS.battle(c.species, monFrameAt(c, this.time))) || old;
+      return { c, img, iw: old.width / r, ih: old.height / r, over: img.mon ? MONS.over(c.species) : null };
     });
     let scale = 1;
     const totalW = () => sprites.reduce((s, x) => s + x.iw * scale + 6, 0);
     while (totalW() > BW - 12 && scale > 0.55) scale -= 0.05;
     let x = (BW - totalW()) / 2 + 3;
     const baseY = 124;
-    return sprites.map(({ c, img, iw, ih }) => {
+    return sprites.map(({ c, img, iw, ih, over }) => {
       const w = iw * scale, h = ih * scale;
-      const out = { c, img, x, y: baseY - h, w, h };
+      const out = { c, img, x, y: baseY - h, w, h, over };
       x += w + 6;
       return out;
     });
   }
 
   draw() {
+    this.monOn = !this.fineOff && MONS.battleOn((this.canvas.clientWidth || 0) * (globalThis.devicePixelRatio || 1) / BW);
+    if (this.monOn) MONS.heroes.tick();
     // 細かく 描いた ボスが いる 間は こまかさを 2ばいに（いなく なったら もどす。キャンバスの 大きさが かわるので さいしょに）
     this.fineRes();
     const x = this.ctx;
@@ -2426,6 +2436,7 @@ export class BattleScene {
     const calm = this.layout.reduce((s, m) => s + (m.c.flash > 0 || m.c.dead > 0 ? m.w * m.h : 0), 0) > BW * BH * BLINK_AREA;
     for (const m of this.layout) {
       const c = m.c;
+      const put = (img, X, Y, W, H) => monPut(x, img, m.over, X, Y, W, H);
       let dx = 0, dy = Math.round(Math.sin(this.time / 300 + (c.slot || 0)) * 1);
       if (c.flash > 0) dx = Math.round(Math.sin(c.flash / 20) * 2);
       const alpha = c.dead > 0 ? Math.max(0, 1 - (c.dead - 1)) : 1;
@@ -2447,14 +2458,14 @@ export class BattleScene {
       if (c.telegraph && c.alive) {
         const pulse = 0.4 + Math.sin(this.time / 90) * 0.3;
         x.globalAlpha = pulse;
-        x.drawImage(white(m.img, c.chant !== null && c.chant !== undefined ? '#b07aff' : '#ff3a3a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
+        put(white(m.img, c.chant !== null && c.chant !== undefined ? '#b07aff' : '#ff3a3a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
         x.globalAlpha = base;
       }
       // 反撃の構え: だいだいいろに ひかる（物理で こうげきすると 反撃される）
       if (c.stance && c.alive) {
         const pulse = 0.45 + Math.sin(this.time / 140) * 0.25;
         x.globalAlpha = pulse * base;
-        x.drawImage(white(m.img, '#ffa22a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
+        put(white(m.img, '#ffa22a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
         x.globalAlpha = base;
       }
       // こうどうちゅうの すがた（とびこむ・ためる・はく など。あしもとを きじゅんに のびちぢみ）
@@ -2470,7 +2481,7 @@ export class BattleScene {
         x.drawImage(glowSprite(P.aura), px + w / 2 - r, py + h / 2 - r, r * 2, r * 2);
         x.globalCompositeOperation = 'source-over';
         x.globalAlpha = P.auraA * 0.8 * base;
-        x.drawImage(white(m.img, P.aura), px - 1.5, py - 1.5, w + 3, h + 3);
+        put(white(m.img, P.aura), px - 1.5, py - 1.5, w + 3, h + 3);
       }
       if (P && P.ghost) {
         // ざんぞう
@@ -2478,20 +2489,20 @@ export class BattleScene {
           const G = actPose(c.act, c.act.age - lag);
           const gw = m.w * G.sx, gh = m.h * G.sy;
           x.globalAlpha = ga * base;
-          x.drawImage(white(m.img, '#ffffff'), m.x + m.w / 2 + dx - P.dx + G.dx - gw / 2, m.y + m.h + dy - P.dy + G.dy - gh, gw, gh);
+          put(white(m.img, '#ffffff'), m.x + m.w / 2 + dx - P.dx + G.dx - gw / 2, m.y + m.h + dy - P.dy + G.dy - gh, gw, gh);
         }
       }
       x.globalAlpha = base;
       const wa = hitWhite(this.fx.guard, c, calm);
-      if (wa < 1) x.drawImage(m.img, px, py, w, h);
+      if (wa < 1) put(m.img, px, py, w, h);
       if (wa > 0) {
         x.globalAlpha = wa * base;
-        x.drawImage(white(m.img), px, py, w, h);
+        put(white(m.img), px, py, w, h);
         x.globalAlpha = base;
       }
       if (P && P.white > 0) {
         x.globalAlpha = P.white * base;
-        x.drawImage(white(m.img), px, py, w, h);
+        put(white(m.img), px, py, w, h);
       }
       // 水の衣・光（呪文を はね返す）・大波の 前ぶれ（battle-temple.js）
       templeDraw(this, x, m, c, px, py, w, h, base, white);
@@ -2500,14 +2511,14 @@ export class BattleScene {
       // まぼろしの 分身が 消える: むらさきに ゆらいで うすく なる
       if (c.vanished && c.dead > 0) {
         x.globalAlpha = 0.7 * base;
-        x.drawImage(white(m.img, '#c8a0ff'), px + Math.sin(this.time / 40) * 1.5, py, w, h);
+        put(white(m.img, '#c8a0ff'), px + Math.sin(this.time / 40) * 1.5, py, w, h);
       }
       // ねらい（グループの ときは その グループ みんなに ▼。すこし しろく ひかる）
       const tg = this.targeting;
       const aimed = tg?.side === 'enemy' && c.alive && (tg.mode === 'group' ? !!this.hoverGroup && c.species === this.hoverGroup : this.hover === c.id);
       if (aimed) {
         x.globalAlpha = (0.16 + 0.12 * Math.sin(this.time / 110)) * base;
-        x.drawImage(white(m.img), px, py, w, h);
+        put(white(m.img), px, py, w, h);
       }
       x.imageSmoothingEnabled = false;
       x.globalAlpha = 1;
@@ -2679,6 +2690,7 @@ export class BattleScene {
 
   destroy() {
     this.destroyed = true;
+    MONS.trim(); // こまかい 魔物の 絵: さいきんの ものだけ のこす
     this.game.sceneAudio?.battleEnd();
     this.unbindPad?.();
     talkUnbind(this);

@@ -290,14 +290,18 @@ export class ScriptPlayer {
     const src = sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
     if (!src) return;
     const c = document.createElement('canvas');
-    c.width = src.width;
-    c.height = src.height;
-    c.getContext('2d').drawImage(src, 0, 0);
-    // こまかい え（res 4）も 見た目の 大きさで
-    const r = src.res || 1, w = src.width / r, h = src.height / r;
-    const k = Math.max(2, Math.min(5, Math.floor(160 / Math.max(w, h))));
-    c.style.width = `${w * k}px`;
-    c.style.height = `${h * k}px`;
+    // こまかい え（res 4・8）も 見た目の 大きさで
+    const k = Math.max(2, Math.min(5, Math.floor((160 * (src.res || 1)) / Math.max(src.width, src.height))));
+    const paint = (im) => {
+      const r = im.res || 1;
+      c.width = im.width;
+      c.height = im.height;
+      c.getContext('2d').drawImage(im, 0, 0);
+      c.style.width = `${(im.width / r) * k}px`;
+      c.style.height = `${(im.height / r) * k}px`;
+    };
+    paint(src);
+    if (!sp.startsWith('npc:')) monInto(sp, c, paint);
     this.monBox = el('div', { class: 'win mon-pop' }, c);
     document.getElementById('ui').append(this.monBox);
   }

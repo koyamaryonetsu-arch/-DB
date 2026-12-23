@@ -26,6 +26,7 @@ import { breedForecast, breedTrend, breedTrendMemo, TREND_MARK } from '../../sha
 import { TACTICS } from '../../shared/ai.js';
 import { itemDetail, gearText } from './info.js';
 import { followerSprite, faceURL, faceLater } from '../field.js';
+import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { heroStill } from '../render/hero-preview.js';
 import { shopUI, churchUI } from './shop.js';
 import { bankUI } from './bank.js';
@@ -1031,16 +1032,20 @@ function tavernUI(game, data) {
     });
     // 生まれる 子の え（hidden … まだ 図鑑に のっていない 子は かげ だけ。ui/menu.js の 図鑑と おなじ いろ）
     const childImg = (sp, hidden, attrs) => {
-      const cv = followerSprite({ mon: sp }, 'down', 0);
-      const img = el('canvas', { width: cv.width, height: cv.height, ...attrs });
-      const x = img.getContext('2d');
-      x.drawImage(cv, 0, 0);
-      if (hidden) {
-        x.globalCompositeOperation = 'source-in';
-        x.fillStyle = '#2a2440';
-        x.fillRect(0, 0, img.width, img.height);
-      }
-      return img;
+      const img = el('canvas', attrs);
+      const draw = (cv) => {
+        img.width = cv.width;
+        img.height = cv.height;
+        const x = img.getContext('2d');
+        x.drawImage(cv, 0, 0);
+        if (hidden) {
+          x.globalCompositeOperation = 'source-in';
+          x.fillStyle = '#2a2440';
+          x.fillRect(0, 0, img.width, img.height);
+        }
+      };
+      draw(followerSprite({ mon: sp }, 'down', 0));
+      return monInto(sp, img, draw);
     };
     const childLabel = (pv) => (pv.unseen ? '？？？' : MONSTERS[pv.child]?.name || '');
     // 生まれる 子の みほん（おすすめの 子。サーバーの breedPreview と おなじ 計算: data/companions.js の breedOutcome・shared/breed-calc.js）
