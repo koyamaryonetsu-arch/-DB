@@ -389,7 +389,7 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
     for (const m of sessions) m.busy = null; // だいほんの あいだは busy='script' だが たたかいに きりかえる
     const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
       // より道 2.0: 手配の 魔物は 戦いの 人数で 強さを 合わせる（魔物の 表の people。data/quests-v2.js）
-      setup: (b) => { if (enc.sureFlee) b.sureFlee = true; if (enc.nushi) nushiScale(b); scaleByPeople(b); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
+      setup: (b) => { if (enc.sureFlee) b.sureFlee = true; if (enc.nushi) nushiScale(b); scaleByPeople(b, undefined, enc.people); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
     // より道 2.0: リーダーが 持って いる 先回りの 品（その ボスが 1回 弱まる。b.prep）
     applyPrep(ctx.battle, encId, (id) => hasKeyItem(world.sessions.get(party.leader)?.char || initiator.char, id));
     ctx.resolve = resolve;

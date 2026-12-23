@@ -11,9 +11,9 @@ export const FIXED_QV = {
   qv_w2: { group: [['qv_w_bird', 1, 1]], bg: 'desert', bgm: 'boss', canFlee: true, boss: true },
   qv_w3: { group: [['qv_w_frog', 1, 1]], bg: 'c12c_valley', bgm: 'boss', canFlee: true, boss: true },
   qv_w4: { group: [['qv_w_crab', 1, 1]], bg: 'c12d_lake', bgm: 'boss', canFlee: true, boss: true },
-  // 第140回 A班: 第4部 第3章 第1幕の いらい（お弁当を つかんだ カラス・けむり出しの コウモリ）。負けても その 場で やり直せる
-  qv_a7_crow: { group: [['c13c_crow', 2, 2]], bg: 'c13c_road', bgm: 'battle', canFlee: false, loseOk: true },
-  qv_a8_bat: { group: [['c13b_bat', 3, 3]], bg: 'c13b_castle', bgm: 'battle', canFlee: false, loseOk: true },
+  // 第140回 A班: 第4部 第3章 第1幕の いらい（お弁当を つかんだ カラス・けむり出しの コウモリ）。負けても その 場で やり直せる。people … ひとりでも 勝てる ように 人数で 合わせる（encounters-c14a-gift.js と 同じ）
+  qv_a7_crow: { group: [['c13c_crow', 2, 2]], bg: 'c13c_road', bgm: 'battle', canFlee: false, loseOk: true, people: { hp: [0.4, 0.8, 0.9, 1, 1], atk: [0.6, 0.9, 1, 1, 1], spd: [0.85, 1, 1, 1, 1] } },
+  qv_a8_bat: { group: [['c13b_bat', 3, 3]], bg: 'c13b_castle', bgm: 'battle', canFlee: false, loseOk: true, people: { hp: [0.3, 0.7, 0.85, 1, 1], atk: [0.6, 0.9, 1, 1, 1], spd: [0.85, 1, 1, 1, 1] } },
   qv_a1_bug: { group: [['gear_beetle', 2, 2]], bg: 'beach', bgm: 'battle', canFlee: false, enemyLv: 56, enemyPow: 0.55 },
 };
 

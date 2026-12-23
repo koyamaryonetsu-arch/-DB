@@ -428,7 +428,7 @@ function answer(bot, map) {
     orig(m);
   };
 }
-const RIGHT = () => ({ '空気を、どこからぬく？': [0, 2, 1], 出す: [0, 1, 0, 1, 1, 1, 1, 1, 0], '何て話す？': [0, 1], 'どれを、もらっていく？': [0, 1, 2], 'パンを、どうする？': [1] });
+const RIGHT = () => ({ '空気を、どこからぬく？': [0, 1, 0], 出す: [0, 1, 0, 1, 1, 1, 1, 1, 0], '何て話す？': [0, 0], 'どれを、もらっていく？': [0, 0, 0], 'パンを、どうする？': [1] });
 const GIVER_MAP = Object.fromEntries(C14A_GIFT_KEYS.map((k) => [k, C14A_PLACES[k]]));
 async function clues(bot, k, o) {
   const pre = { water: 'w', bread: 'b', lamp: 'l' }[k];
@@ -464,6 +464,17 @@ test('おみやげ集め: 得意な 人が いなくても、町を 回れば �
   assert.ok(Object.values(C14A_ASK).flat().every((f) => !c.flags[f]));
   // もらった あとは ふつうの 町の 人（みんなで 見る 場面に しない）
   assert.ok(!SCRIPTS.c13a_baker.storyIf(ctx(c.flags)) && SCRIPTS.c13a_baker.storyIf(ctx(flagsOf(...UP14(C14A.start)))));
+});
+
+test('おみやげ集め: 字を 読まずに いつも 一番 上を えらんでも、終わる（まちがえた 答えは へる・パンは 3回 しくじると いっしょに 待って くれる）', async () => {
+  const world = fixedWorld(14003);
+  const { bot, c } = await player(world, 'ソラ', C14A.start, 'warrior', [...C14A_ASK.water, ...C14A_ASK.bread, ...C14A_ASK.lamp, C14A_ASK.wind[0], C14A_ASK.wind[1]]);
+  bot.choice = 0;
+  for (const k of ['water', 'bread', 'lamp', 'wind']) {
+    await talkTo(bot, GIVER_MAP[k], GIFT_GIVER[k], 0, { fought: [] });
+    assert.ok(c.flags[C14A_GIFT[k]], k);
+  }
+  assert.ok(said(bot, 'よし、一緒に見よう。') && c.flags[C14A.gifts]);
 });
 
 test('おみやげ集め: 得意な 人（設備屋・料理人・小学校の先生・会社員の 系統）が いれば その場で・自分の やり方', async () => {
