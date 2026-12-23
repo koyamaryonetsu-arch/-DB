@@ -3,7 +3,8 @@
 import { finish } from './axfx-o4-kit.js';
 import { AX_O12_KIT_FINE } from './axfx-o12-kit.js';
 import { AX_O12_A } from './axfx-o12-a.js';
+import { AX_O12_B } from './axfx-o12-b.js';
 
 // calm: true の 技（構えだけで 敵に 当たらない）は、命中の 火花を 足さない
-export const AX_O12 = Object.fromEntries(Object.entries({ ...AX_O12_A }).map(([k, d]) => [k, d.calm ? d : finish(d)]));
+export const AX_O12 = Object.fromEntries(Object.entries({ ...AX_O12_A, ...AX_O12_B }).map(([k, d]) => [k, d.calm ? d : finish(d)]));
 export const AX_O12_FINE = { ...AX_O12_KIT_FINE };

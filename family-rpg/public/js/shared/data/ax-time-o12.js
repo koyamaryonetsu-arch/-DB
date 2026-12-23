@@ -9,11 +9,20 @@ export const AX_TIME_O12 = {
   // 構えの 時は 敵に 当たらない（返す 時は _ret。client/battle-r82a.js）
   ox_o12_bakuryu: { tier: 'legend', charge: C('sword', 200), hit: 900, len: 1600 },
   ox_o12_bakuryu_ret: { tier: 'legend', charge: false, hit: 820, len: 1700 },
+  ox_o12_guard: { tier: 'legend', charge: C('holy', 200), hit: 940, len: 1740 },
+  // 当たる 回数（3回・4回）の 数は 200ms おきに 出る（battle-hitpop.js）ので、わざも 200ms おきに 当てる
+  ox_o12_triple: { tier: 'legend', charge: C('generic', 180), hit: 820, len: 1880 },
+  ox_o12_souri: { tier: 'legend', charge: C('star', 200), hit: 1000, len: 1800 },
+  ox_o12_game: { tier: 'legend', charge: C('tech', 160), hit: 700, len: 1980 },
 };
 
 export const AX_SKILLS_O12 = {
   nobu_dora_sig: 'ox_o12_nobu',
   saiki_sig: 'ox_o12_saiki',
   bakuryuha_sig: 'ox_o12_bakuryu',
+  guard_god_sig: 'ox_o12_guard',
+  triple_face_sig: 'ox_o12_triple',
+  souri_sig: 'ox_o12_souri',
+  game_god_sig: 'ox_o12_game',
 };
 export const AX_FAMILIES_O12 = {};
