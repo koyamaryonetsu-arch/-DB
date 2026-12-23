@@ -384,7 +384,7 @@ function cmGmailQuotaHitToday_() {
   catch (e) { return false; }
 }
 // 前に送れずに残った通知メールの下書きを消す（通知メール・案内メールの文の目印があるものだけ。普段の下書きは消さない）
-var CM_DRAFT_MARKS_ = ['このメールにそのままご返信ください（案件の記録に残ります）', 'これは通知メールのテストの送信です', 'これは初動報告のテストの送信です', '案件管理アプリのアカウントをご用意しました'];
+var CM_DRAFT_MARKS_ = ['このメールにそのままご返信ください（案件の記録に残ります）', 'これは通知メールのテストの送信です', 'これは初動報告のテストの送信です', '空調サポートリスト」のアカウントをご用意しました', '案件管理アプリのアカウントをご用意しました'];
 function cmCleanupDrafts_() {
   var n = 0;
   try {
@@ -554,7 +554,7 @@ function cmAccountGuideBody_(row) {
     (th ? (co || '') + ' ' + place : (co || '')) + ' ご担当者様',
     '',
     'いつもお世話になっております。菱熱工業株式会社です。',
-    '空調などの設備の案件の進み具合をご覧いただける「案件管理アプリ」のアカウントをご用意しました。',
+    '空調などの設備の案件の進み具合をご覧いただける「空調サポートリスト」のアカウントをご用意しました。',
     '',
     '■ アプリの URL',
     CASE_MAIL_APP_URL + '/',
@@ -575,7 +575,7 @@ function sendAccountGuides_(settings) {
   try { rows = cmGet_('account_mail_queue?sent_at=is.null&select=id,email,theater,company&order=created_at.asc&limit=30'); } catch (e) { return; }   // 表が無い（SETUP_ACCOUNT_INVITE.sql の前）
   rows.forEach(function (r) {
     if (!cmValidEmail_(r.email)) { cmReq_('patch', 'account_mail_queue?id=eq.' + cmEnc_(r.id), { sent_at: new Date().toISOString(), note: 'アドレスの形が違う' }, 'return=minimal'); return; }
-    var subject = '【菱熱工業】案件管理アプリのご案内';
+    var subject = '【菱熱工業】空調サポートリストのご案内';
     var sent = cmSend_(String(r.email).toLowerCase(), subject, cmAccountGuideBody_(r), { name: CASE_MAIL_SENDER_NAME }, settings);
     cmReq_('patch', 'account_mail_queue?id=eq.' + cmEnc_(r.id), { sent_at: new Date().toISOString(), note: '送った（' + (sent.via || 'gmail') + '）' }, 'return=minimal');
     Logger.log('ログインの案内メールを送った: ' + r.email);
