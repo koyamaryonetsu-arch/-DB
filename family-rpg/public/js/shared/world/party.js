@@ -466,7 +466,8 @@ export function befriendChance(c, species, mult = 1) {
 export function noteSeen(c, species) {
   if (!c) return;
   c.bestiary = c.bestiary || {};
-  for (const sp of species.map(dexSpecies)) {
+  for (const sp0 of species) {
+    const sp = dexSpecies(sp0);
     if (!MONSTERS[sp]) continue;
     const b = c.bestiary[sp] || (c.bestiary[sp] = {});
     b.seen = (b.seen || 0) + 1;
