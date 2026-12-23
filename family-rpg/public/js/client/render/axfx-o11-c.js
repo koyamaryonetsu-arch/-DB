@@ -39,7 +39,7 @@ export const O11_C = {
       back(c, 'hashi', { life: 1000, fin: 120, fout: 320 });
       ['hito_kid', 'yk_kitsune', 'yk_oni', 'yk_neko', 'hito_dad', 'yk_kappa'].forEach((n, i) => sprite(c, n, { keys: [[0, -40, 70 + (i % 3) * 22, 1], [H - 60 - i * 40, m.x - 20, m.y - 14 + (i % 3) * 14, 1.15, 0.2, 1, 'in'], [H + 200 - i * 30, 300, 40 + (i % 3) * 24, 1.2, 0.5, 1, 'lin']], delay: i * 46, life: H + 210, fin: 60, fout: 90, ghost: 3, ghostMs: 40, ghostCol: '#fff0d8', bob: 4, ph: i }));
       for (let i = 0; i < 5; i++) stream(c, bez(-30, m.y - 44 + i * 18, m.x - 30, m.y - 60 + i * 26, 290, m.y - 40 + i * 14), { cols: [i % 2 ? '#ff8a6a' : '#e8b0ff', '#ffe8d0', '#ffffff'], w: 8, grow: 300, tail: 200, life: 480, delay: H - 250 + i * 34, a: 0.85, ease: 'in' });
-      bloom(c, m.x, m.y, H, '#ffd8b0'); quakeFx(c, m.x, 126, { col: '#ffe0c0', delay: H, h: 22 });
+      bloom(c, m.x, m.y, H, '#e89a70', 110); quakeFx(c, m.x, 126, { col: '#ffe0c0', delay: H, h: 22 });
       c.each((t, i, d) => { hitFx(c, t, H + d, { r: 26, cols: ['#ffffff', '#ffe8c0', '#ff8a5a'], heavy: i === 0 }); cut(c, t.x - 56, t.y + 30, t.x + 56, t.y - 34, { w: 9, bow: 14, col: '#ffb08a', ink: '#8a2a3a', delay: H + d - 30, life: 420 }); });
     },
   },
@@ -96,7 +96,7 @@ export const O11_C = {
       dragon(c, 'wind', [[m.x - w, 170], ...coil(m.x, 126, -40, w * 0.8, w, 1.5, Math.PI * 0.8, 0.3)], { w: 15, len: 200, travel: 860, life: 900, delay: 60, exit: true, ease: 'io', glow: '#5affb8', fin: 60 });
       for (let s = 0; s < 2; s++) { const t = c.targets[s % c.n]; sprite(c, 'reidan', { keys: [[0, m.x + (s ? 90 : -90), 150, 0.4], [H - 40 + s * 130, t.x, t.y, 0.95, 4, 1, 'in']], life: H - 20 + s * 130, fin: 20, fout: 20, glow: '#3a9aff', glowR: 28, ghost: 5, ghostMs: 20 }); hitFx(c, t, H + s * 130, { r: 22, cols: ['#ffffff', '#c8f0ff', '#3a8aff'], heavy: s === 0 }); }
       c.each((t, i, d) => { hitFx(c, t, H + d + 60, { r: 22, cols: ['#ffffff', '#d0ffe8', '#3ad8a0'] }); k.debris(t.x, footY(t), { n: 4, up: 190, delay: H + d, colors: ['#e8e0cc', '#b8a890'] }); });
-      bloom(c, m.x, m.y, H, '#a8ffe0'); quakeFx(c, m.x, 126, { col: '#c8ffe8', delay: H - 60, h: 20 });
+      bloom(c, m.x, m.y, H, '#70d8b0', 120); quakeFx(c, m.x, 126, { col: '#c8ffe8', delay: H - 60, h: 20 });
     },
   },
   // 雨ふり飛竜昇天破: 大雨 → 水の 竜が 敵を まきこんで 天へ のぼる 大竜巻 → 雨つぶの やり 4本 → 雲が われて 虹
