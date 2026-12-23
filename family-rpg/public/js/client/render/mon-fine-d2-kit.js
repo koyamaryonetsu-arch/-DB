@@ -121,4 +121,6 @@ export const seam = (cv, pts, r, m) => { cv.part({ ol: 'none', cast: false }); c
 // きらめき・たましいの 光
 export const sparks = (l, col = '#fff6c0') => (g, S) => { for (const [x, y, r, p, c] of l) g.star(x, y, r * (0.2 + 0.85 * Math.sin(((S.t + p) % 1) * Math.PI)), c || col); };
 export const ghostMotes = (l, c) => (g, S) => { for (const [x, y, p] of l) { const k = (S.t + p) % 1; g.ell(x + Math.sin(k * TAU) * 1.4, y - k * 7, 1.5, 1.5, c, 0.75 * Math.sin(k * Math.PI), true); g.ell(x + Math.sin(k * TAU) * 1.4, y - k * 7, 0.7, 0.7, '#ffffff', 0.9 * Math.sin(k * Math.PI)); } };
+// うずまく 風: [x, y, ながさ, ずれ, 大きさ]
+export const winds = (l, c = '#d8fff4') => (g, S) => { for (const [x, y, L, p, k = 1] of l) { const t = (S.t + p) % 1, a = 0.75 * Math.sin(t * Math.PI), X = x - t * 8 * k; g.line(curve([[X + L, y + 1], [X + L * 0.5, y], [X + 5 * k, y - 0.6 * k], [X, y - 4 * k], [X + 2.4 * k, y - 8 * k], [X + 6.6 * k, y - 7.4 * k], [X + 7 * k, y - 4 * k], [X + 4.4 * k, y - 3.4 * k]], 5), c, a, 2); } };
 export { M6, tone, shape, curve, at, ink, dot, starPts, tufted, mix, clamp, INK, TAU };

@@ -2,7 +2,7 @@
 import { gem6, mirror, arc, lock, fang, brow, blush, mouthIn, tongue } from './mon-fine-kit.js';
 import { gear } from './mon-fine-mech.js';
 import { human, eyeOf } from './mon-fine-rig2.js';
-import { M6, shape, curve, at, ink, dot, starPts, tufted, mix, TAU, gold, silver, bronze, iron, wood, DARK, body, scaled, scaledFx, box, slab, lump, ball, limb, rivet, crack, sheen, WHITE, lamps, folds, blade, all, swing3, facet, seam, sparks, fist } from './mon-fine-d2-kit.js';
+import { M6, shape, curve, at, ink, dot, starPts, tufted, mix, TAU, gold, silver, bronze, iron, wood, DARK, body, scaled, scaledFx, box, slab, lump, ball, limb, rivet, crack, sheen, WHITE, lamps, folds, blade, all, swing3, facet, seam, sparks, winds, fist } from './mon-fine-d2-kit.js';
 
 const BR = M6(['#4c3012', '#7c541e', '#ac7e32', '#cda04c', '#ecca7e', '#fff4cc'], '#2a1a0a'), BRD = M6(['#382208', '#5c3e14', '#866022', '#a87e34', '#c8a052', '#ecd090'], '#20140a'), GM = M6(['#1c1e28', '#343846', '#535868', '#767b8d', '#a2a8ba', '#e4e8f4'], '#10111a'), GMD = M6(['#12141c', '#20232e', '#343844', '#4c515f', '#6c7282', '#a4aaba'], '#0a0b10'), CYAN = ['#1c8ab4', '#74e8ff', '#ffffff'];
 // ───── からくりの守り手: たるの ような 真ちゅうの 体、おなかに 歯車、あたまの ねじまき、ひとつ目の レンズ
@@ -130,14 +130,14 @@ const stormSoldier = human({
     slab(cv, H.all([[-1.4, -9.6], [1.4, -9.6], [1.4, 5], [0, 8], [-1.4, 5]]), NVD, { r: 0.5, bw: 0.9 }); for (const d of [-1, 1]) for (const y of [6.4, 8.8]) crack(cv, h, H.all([[d * 3, y], [d * 6.6, y - 0.8]]), 0.4, 0.5); limb(cv, curve(H.all([[-10.8, -4.6], [0, -3], [10.8, -4.6]]), 5), 0.9, SKYP); sheen(cv, h, H.all([[-7.4, -5.6], [-4.6, -9.4]]), SKYP, 0.9);
   },
 });
-const windFx = (g, S) => { for (const [x, y, L, p] of [[-34, -52, 13, 0], [-30, -30, 11, 0.5], [22, -14, 10, 0.75]]) { const k = (S.t + p) % 1, a = 0.75 * Math.sin(k * Math.PI), X = x - k * 6; g.line(curve([[X + L, y], [X + 3, y - 1], [X, y - 3], [X + 2.6, y - 4.6], [X + 4, y - 3]], 4), '#d8fff4', a, 2); } };
+const windFx = winds([[-36, -44, 15, 0], [-33, -26, 13, 0.5], [20, -8, 13, 0.75]]);
 
 // ───── ゆきだるまん: 赤い バケツの ぼうし、みどりの えりまき、ほうき。にこにこ
 const SNW = M6(['#7e94bc', '#a8bcdc', '#cfdcf0', '#edf3fc', '#ffffff', '#ffffff'], '#3c4c74', [-0.42, -0.14, 0.14, 0.44, 0.9]), PAIL = M6(['#5c0e18', '#8e1a22', '#c42a2e', '#e4483e', '#ff8a74', '#ffd8c8'], '#360812'), KNIT = M6(['#0e4428', '#1a6238', '#2c8a50', '#44ae6a', '#80d898', '#d4ffd8'], '#08301c'), TWIG = M6(['#32200f', '#523820', '#765334', '#94704a', '#b89468', '#e0c49a'], '#1c1208'), STRAW = M6(['#6a4a14', '#966e24', '#c49a40', '#deba5e', '#f4da8c', '#fff6cc'], '#3c280a'), COAL = '#241f30';
 function snowman(cv, S) {
   const by = -S.breath * 0.6 + S.wind * 2.4 + S.hurt * 1 + S.down * 5, sq = 1 + S.breath * 0.012 - S.wind * 0.03 - S.down * 0.12, lx = S.hurt * 2.6 - S.hit * 1.6, U = (x, y) => [x + lx * -y / 60, y * sq + (y < -30 ? by * 0.4 : 0)], H = at(...U(0, -57), S.sway * 0.045 + S.hurt * 0.12 - S.wind * 0.08 + S.hit * 0.1 + S.down * 0.22, 1);
   // ほうき（がめんの 右）
-  const [hx, hy, R] = swing3(S, [28, -50, -0.02], [27, -62, -0.32], [22, -48, 0.86]), h = U(hx, hy), T = at(h[0], h[1], R);
+  const [hx, hy, R] = swing3(S, [28, -50, -0.02], [27, -62, -0.32], [22, -48, 0.86]), h = U(hx, hy - S.down * 9), T = at(h[0], h[1], R);
   const broom = () => { limb(cv, T.all([[-1, -27], [0.4, 26]]), 1.7, STRAW); for (const y of [-20, -8, 8]) cv.crease(T.all([[-2, y], [2, y - 1]]), 0.4, -0.4, { parts: [cv.cur] }); const b = lump(cv, T.all([[-3, 18], [3.6, 18], [6.4, 32], [7.4, 45], [3, 46.4], [0, 45], [-4, 46.6], [-7.6, 45], [-6, 31]]), STRAW, { k: 2 }); for (const x of [-4.6, -2.2, 0.2, 2.6, 5]) crack(cv, b, T.all([[x * 0.5, 24], [x, 34], [x * 1.16, 45]]), 0.42, 0.45); cv.part({ ol: 'line' }); cv.stroke(T.all([[-3.6, 21], [4, 21]]), 1.7, PAIL); ball(cv, T([0.4, 21]), 1.6, 1.6, gold, { cast: false }); };
   const twig = (d, e, q, fs) => { const s = U(d * 19, -38); limb(cv, curve([s, e, q], 5), [2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.6, 1.5, 1.4, 1.3, 1.2].slice(0, curve([s, e, q], 5).length).concat(Array(20).fill(1.2)).slice(0, curve([s, e, q], 5).length), TWIG); const j = cv.cur; crack(cv, j, [[e[0] - 1, e[1] - 1], [e[0] + 1, e[1] + 1]], 0.4); for (const [a, L] of fs) limb(cv, [q, [q[0] + Math.cos(a) * L, q[1] + Math.sin(a) * L]], [1.2, 0.6], TWIG); limb(cv, [e, [e[0] + d * 1, e[1] + 6.4]], [1.2, 0.6], TWIG); };
   if (S.swing <= 0) { broom(); twig(1, U(24.6, -45), h, [[-0.5, 4], [0.4, 4.4], [-2.6, 4]]); }
