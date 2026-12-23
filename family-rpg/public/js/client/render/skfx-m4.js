@@ -60,7 +60,7 @@ export const M4 = {
   m14_ms_hide: ['peekmist', 'white', { bg: 'm4tani', h: 620, len: 1380, r: 34, bits: 'm4kona', o: ['spiral'], oc: '#d8ecff', ospin: true }, {
     u(x, t, c) { bg(x, t, c); const f = fin(t, c); B(x, c, 'm4kiri', 128, 64, 70 * pop(t, 0), { t, a: (1 - seg(t, 150, 300)) + seg(t, c.hit - 40, c.hit + 60) * f }); },
     f(x, t, c) {
-      const f = fin(t, c, 360), k = seg(t, 90, 380) * (1 - seg(t, c.hit + 60, c.hit + 460)); for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1, px = 128 + s * lerp(180, hash(i * 3) * 116, easeOut(seg(t, 60 + hash(i) * 160, 460))) + sin(t / 400 + i) * 6, py = 26 + hash(i * 7) * 112; mist(x, px, py, 25 + hash(i) * 12, i % 3 ? '#f4faff' : '#c8dcf4', k * 0.8, i); }
+      const f = fin(t, c, 360), k = seg(t, 90, 380) * (1 - seg(t, c.hit + 60, c.hit + 460)); for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1, px = 128 + s * lerp(180, hash(i * 3) * 116, easeOut(seg(t, 60 + hash(i) * 160, 460))) + sin(t / 400 + i) * 6, py = 26 + hash(i * 7) * 112; mist(x, px, py, 32 + hash(i) * 12, i % 3 ? '#f4faff' : '#c8dcf4', k * 0.8, i); }
       [[74, 60, 330], [180, 48, 410], [124, 92, 490]].forEach(([ex, ey, s0]) => { const q = seg(t, s0, s0 + 60) * (1 - seg(t, s0 + 130, s0 + 190)); if (q > 0) for (const s of [-1, 1]) { fill(x, `E${ex + s * 6} ${ey} 3.4 ${4.2 * q}`, '#3a4a7a', q); fill(x, `E${ex + s * 6 - 1} ${ey - 1.4} 1 1.2`, '#ffffff', q); } });
       for (let i = 0; i < 3; i++) { const v = seg(t, c.hit - 40 + i * 70, c.hit + 440 + i * 70); if (v > 0 && v < 1) ring(x, c.C.x, c.C.y, 10 + easeOut(v) * 110, '#d8f0ff', (1 - v) * 0.9, { sy: 0.5 }); } impact(x, t, c, imp(c)); mark(x, t, c); void f;
     },

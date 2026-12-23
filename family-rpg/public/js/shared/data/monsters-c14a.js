@@ -150,7 +150,7 @@ export const MONSTERS_C14A = {
 export const C14A_HIDDEN = {
   [C14A_PUP]: {
     name: '子ネズミ', lv: 148, hp: 2000, mp: 999, str: 1500, def: 360, agi: 320, mag: 800, exp: 0, gold: 0,
-    race: 'beast', size: 's', boss: false, turns: 1, speed: 1.8, hit: 'bite', noBefriend: true, hidden: true, art: 'c14a_mouse', tint: { hueTo: 32, sat: 0.55, light: 1.18 },
+    race: 'beast', size: 's', boss: false, turns: 1, speed: 1.8, hit: 'bite', noBefriend: true, hidden: true, art: 'c14a_mouse',
     dmgK: { k: 0.8, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.85], solo: 0.6 }, spdK: { solo: 0.5 },
     drops: {}, resist: { fire: 1.0, ice: 1.3, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.5 },
     actions: [{ w: 3, id: 'm14g_nibble' }, { w: 1, id: 'attack' }],

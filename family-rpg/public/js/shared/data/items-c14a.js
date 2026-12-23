@@ -39,7 +39,8 @@ const WEAPONS = {
   c14as_axe: { ...W('axe', WK.mid), name: '朝霧のオノ', price: 69100, bonus: { hp: 14 }, desc: 'まき割りにも使える、大きなオノ。HPが少し上がる。' },
   c14as_claw: { ...W('claw', WK.hi), name: '朝霧のツメ', price: 67600, bonus: { agi: 8 }, desc: '霧のように、音を立てないツメ。素早さが少し上がる。' },
   c14as_whip: { ...W('whip', WK.hi), name: '朝霧のムチ', price: 65800, bonus: { agi: 4 }, desc: '谷のつるを、朝つゆでしめらせて編んだムチ。素早さが少し上がる。' },
-  c14as_staff: { ...W('staff', WK.hi), name: '朝霧のつえ', price: 64400, bonus: { mag: 16, heal: 14 }, desc: '先に、霧のしずくのような玉がついたつえ。魔力と回復の力が少し上がる。' },
+  // つえは 数が 小さく、hi だと まるめて 職業の ★5（77）と 同じに なるので lo（76）
+  c14as_staff: { ...W('staff', WK.lo), name: '朝霧のつえ', price: 64400, bonus: { mag: 16, heal: 14 }, desc: '先に、霧のしずくのような玉がついたつえ。魔力と回復の力が少し上がる。' },
 };
 const ARMOR = {
   c14as_mail: { ...A('heavy', SK.lo), name: '朝霧のよろい', price: 71300, bonus: { hp: 38 }, desc: '霧の色にみがいた、鉄のよろい。HPが少し上がる。' },
