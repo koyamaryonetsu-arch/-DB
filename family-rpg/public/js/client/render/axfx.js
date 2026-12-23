@@ -307,3 +307,6 @@ import { AX_O9, AX_O9_FINE } from './axfx-o9.js';
 useAxGroup('o9', AX_O9, AX_O9_FINE);
 useAxGroup('o7', AX_O7, AX_O7_FINE);
 useAxGroup('o8', AX_O8, AX_O8_FINE);
+// 第137回 G: 伝説の職業（22）の いちばん 強い 技
+import { AX_O12, AX_O12_FINE } from './axfx-o12.js';
+useAxGroup('o12', AX_O12, AX_O12_FINE);

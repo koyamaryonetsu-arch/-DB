@@ -27,6 +27,7 @@ import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine } from './render/monsters.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
+import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { PARTY_ANIMS, JOB2_SFX } from './render/battlefx-jobs2.js';
 import { PARTY_ANIMS3, JOB3_SFX } from './render/battlefx-jobs3.js';
 import { SIG4, JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js';
@@ -2396,6 +2397,7 @@ export class BattleScene {
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
     const wkMarks = this.wkPrevMarks();
+    drawUnder(this.fx, x);
     for (const m of this.layout) {
       const c = m.c;
       let dx = 0, dy = Math.round(Math.sin(this.time / 300 + (c.slot || 0)) * 1);

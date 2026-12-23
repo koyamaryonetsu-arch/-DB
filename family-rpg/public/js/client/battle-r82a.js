@@ -73,7 +73,8 @@ export function r82aPresent(view, ev, hitDelay = 0) {
     if (view.destroyed) return;
     view.banner('ばくりゅうは！', 'combo');
     const pts = [...ids].map((id) => view.c.get(id)).filter(Boolean).map((c) => view.center(c)).filter(Boolean);
-    view.fx.play('r82a_bakuryu', pts, 'wind', { fromAlly: true, from: by ? view.allyPt(by) : undefined });
+    // 第137回 G: 大ようの 返しは 金と 青の 竜（axfx-o12-a.js。当たる 時間は 同じ 820ms）
+    view.fx.play(by?.job === 'bakuryuha' ? 'ox_o12_bakuryu_ret' : 'r82a_bakuryu', pts, 'wind', { fromAlly: true, from: by ? view.allyPt(by) : undefined });
     g.audio.sfx('wind');
   });
   view.fx.at(start + 820, () => {
