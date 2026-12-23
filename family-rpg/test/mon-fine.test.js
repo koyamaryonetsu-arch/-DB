@@ -11,9 +11,9 @@ import { HeroCache } from '../public/js/client/render/hero-cache.js';
 import { workerJob } from '../public/js/client/render/hero-worker.js';
 
 const ids = Object.keys(MON_FINE);
-// 幻の主（第139回）: 後の 5ひきは 魔物の データが まだ 無い。前の 2ひきは データの わくが これから 大きく なる（あたらしい わくで 描いて ある）。どちらも きめた わくと くらべ、データが そろったら ほかの 魔物と おなじ たしかめに なる
-const NUSHI = { nushi_ginga: [75, 70], nushi_sakura: [88, 94], nushi_tori: [96, 84], nushi_kujira: [104, 70], nushi_robo: [80, 96], nushi_ryu: [104, 86], nushi_futago: [100, 92] }, BEFORE = { nushi_ginga: '60,56', nushi_sakura: '60,64' };
-const waiting = (id) => (!MONSTERS[id] || BEFORE[id] === String(monsterSize(id))) && NUSHI[id];
+// 第140回 C: 第4部 第3章 第1幕の 絵は 魔物の データ（B班）より 先に 入る。きめた わくと くらべ、データが 入ったら ほかの 魔物と おなじ たしかめに なる
+const C14A = { c14a_plate: [36, 32], c14a_mist: [36, 34], c14a_sack: [36, 34], c14a_mouse: [36, 34], c14a_spoon: [34, 38], c14a_barrel: [38, 36], c14a_bigrat: [72, 62], c14a_piper: [56, 84] };
+const waiting = (id) => !MONSTERS[id.replace(/~\w+$/, '')] && C14A[id.replace(/~\w+$/, '')];
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
 test('どの 絵も 今の 絵と おなじ わく（大きさが かわって 見えない）で、攻撃の かたちが きまって いる', () => {

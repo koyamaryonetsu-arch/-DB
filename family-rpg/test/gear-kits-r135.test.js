@@ -9,6 +9,7 @@ import { ALL_JOBS } from '../public/js/shared/data/jobs.js';
 import { isShopForge, maxPlus } from '../public/js/shared/data/forge.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import '../public/js/shared/data/story.js'; // 物語で 開く 店・ふえる 品ぞろえ
+import { C14A_SHOP_ADD } from '../public/js/shared/data/items-c14a.js';
 import { canEquip } from '../public/js/shared/stats.js';
 import { GEAR_KITS, GEAR_SLOTS, STAR_PICK, SHOP_ACTS, assertRealEquip, gearScore, isRealGear, kitGear, shopGearAt, shopIdsAt, shopUpToAct, starGearAt, starIdsAt } from '../tools/gear-kits.mjs';
 import { jobChar } from '../tools/sim-jobs.mjs';
@@ -17,6 +18,8 @@ import { shopUpToAct as powerShop } from '../tools/power-table.mjs';
 
 // 本当に どこかの 店の 棚に ある 品（はじめの 品ぞろえ ＋ 物語で ふえる 品）
 const SOLD = new Set(Object.values(SHOPS).flatMap((sh) => [...(sh.items || []), ...(sh.more || []).flatMap((m) => m.items || [])]));
+// 第140回 B班: 第4部 第3章の 店の 品（朝霧の 品）は、A班が 店に ならべる まで ここで 数える（ならべたら この 1行は いらない）
+for (const id of C14A_SHOP_ADD) SOLD.add(id);
 const LVS = [58, 70, 80, 100, 120, 130, 131, 150, 180];
 
 test('作れない 装備: 店の 品の ＋1〜・限界突破・鍛えられる 回数より 上は「作れない」。着せると 止まる', () => {

@@ -1,9 +1,9 @@
 // 第4部 第3章 第1幕「霧の向こう」の 魔物・中ボス・幕の ボス（B: 戦い。docs/plan-part4.md の 16-3）
 // monsters.js（MONSTERS）・loot.js（MAT_DROPS）が まぜる。ここは ほかの データを 読まない（じゅんかんを さける）
-// 姿の 絵は C班（MONSTER_ART・MON_FINE に この id で 入れると、下の かりの 絵〈art・box・tint〉は 使われない）。ボスの しかけは shared/battle-c14a.js
+// 姿の 絵は C班（client/render/mon-fine-c14a.js・-boss.js）。子ネズミだけ つられネズミの 絵の 色ちがい。ボスの しかけは shared/battle-c14a.js
 //
 // 出現表（encounters-c14a.js）: t14a_road（谷の道。Lv147）・t14a_store（空っぽの大倉。Lv148）
-// ふつうの 魔物 6しゅ（どれも 仲間に なる。region: 7。box … 見た目の 大きさ［はば, 高さ］）
+// ふつうの 魔物 6しゅ（どれも 仲間に なる。region: 7）
 //   道 … おさらくん・きりわらべ ／ 大倉 … からぶくろ・つられネズミ・おさじ兵・ころがりダル
 //
 // ・中ボス「大ネズミのガブロク」（大倉の とちゅう。Lv148。笛の 音に つられて いる だけの、食いしんぼう）
@@ -77,14 +77,14 @@ export const MONSTERS_C14A = {
   // ── 谷の道（霧の 晴れた 所。Lv147）──
   c14a_plate: {
     name: 'おさらくん', lv: 147, hp: 5160, mp: 200, str: 780, def: 580, agi: 300, mag: 460, exp: 13620, gold: 4620,
-    race: 'material', size: 's', hit: 'smash', region: 7, art: 'gear_beetle', box: [44, 40], tint: { hueTo: 205, sat: 0.2, light: 1.4 },
+    race: 'material', size: 's', hit: 'smash', region: 7,
     resist: { fire: 0.9, ice: 1.0, wind: 1.0, blast: 1.3, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.6 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm14_pl_spin' }, { w: 2, id: 'm14_pl_shine', cond: 'notRecent:m14_pl_shine' }, { w: 1, id: 'attack' }],
     desc: '食卓から、ころころ転がってきたお皿の魔物。上に何か乗せてもらうのを、ずっと待っている。爆発がよく効く。',
   },
   c14a_mist: {
     name: 'きりわらべ', lv: 147, hp: 5020, mp: 280, str: 700, def: 470, agi: 340, mag: 590, exp: 13660, gold: 4640,
-    race: 'spirit', size: 's', hit: 'magic', region: 7, art: 'snow_wisp', box: [44, 48], tint: { hueTo: 210, sat: 0.35, light: 1.25 },
+    race: 'spirit', size: 's', hit: 'magic', region: 7,
     resist: { fire: 1.3, ice: 0.5, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.2, sleep: 0.4, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm14_ms_touch' }, { w: 2, id: 'm14_ms_hide', cond: 'notRecent:m14_ms_hide' }, { w: 1, id: 'attack' }],
     desc: '谷の霧から生まれた、いたずら好きな子。かくれんぼが得意だが、くしゃみで見つかる。炎がよく効く。',
@@ -93,28 +93,28 @@ export const MONSTERS_C14A = {
   // ── 空っぽの大倉（1〜3階。Lv148）──
   c14a_sack: {
     name: 'からぶくろ', lv: 148, hp: 5380, mp: 160, str: 820, def: 500, agi: 250, mag: 480, exp: 13780, gold: 4680,
-    race: 'undead', size: 'm', hit: 'smash', region: 7, art: 'mimic', box: [50, 54], tint: { hueTo: 38, sat: 0.6, light: 1.1 },
+    race: 'undead', size: 'm', hit: 'smash', region: 7,
     resist: { fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 0.7, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_hp', 160] },
     actions: [{ w: 3, id: 'm14_sk_suck' }, { w: 2, id: 'm14_sk_puff', cond: 'notRecent:m14_sk_puff' }, { w: 1, id: 'attack' }],
     desc: '中身がなくなって、おなかをすかせた麦の袋。口を開けて、何でも吸い込もうとする。炎がよく効く。',
   },
   c14a_mouse: {
     name: 'つられネズミ', lv: 148, hp: 4980, mp: 180, str: 800, def: 460, agi: 380, mag: 420, exp: 13720, gold: 4660,
-    race: 'beast', size: 's', hit: 'bite', region: 7, art: 'hinezumi', box: [48, 42], tint: { hueTo: 25, sat: 0.35, light: 1.0 },
+    race: 'beast', size: 's', hit: 'bite', region: 7,
     resist: { fire: 1.0, ice: 1.3, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.6, sleep: 0.6, confuse: 0.7 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm14_mo_parade' }, { w: 2, id: 'm14_mo_dance', cond: 'notRecent:m14_mo_dance' }, { w: 1, id: 'attack' }],
     desc: '遠くの笛の音に、足が勝手に動いてしまうネズミ。止まりたいのに、列からはなれられない。氷がよく効く。',
   },
   c14a_spoon: {
     name: 'おさじ兵', lv: 148, hp: 5240, mp: 220, str: 840, def: 560, agi: 280, mag: 500, exp: 13840, gold: 4700,
-    race: 'plant', size: 'm', hit: 'smash', region: 7, art: 'tsurara_sou', box: [42, 60], tint: { hueTo: 32, sat: 0.7, light: 0.95 },
+    race: 'plant', size: 'm', hit: 'smash', region: 7,
     resist: { fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.4, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm14_sp_scoop' }, { w: 2, id: 'm14_sp_soup', cond: 'notRecent:m14_sp_soup' }, { w: 1, id: 'attack' }],
     desc: '大なべをかきまぜていた、木のおさじの兵隊。今日も列を作って、いない料理人を待つ。炎がよく効く。',
   },
   c14a_barrel: {
     name: 'ころがりダル', lv: 148, hp: 5460, mp: 140, str: 850, def: 610, agi: 230, mag: 460, exp: 13880, gold: 4720,
-    race: 'material', size: 'm', hit: 'bash', region: 7, art: 'cog_roller', box: [56, 54], tint: { hueTo: 28, sat: 0.7, light: 0.9 },
+    race: 'material', size: 'm', hit: 'bash', region: 7,
     resist: { fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0, sleep: 0.3, confuse: 0.4 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm14_br_roll' }, { w: 2, id: 'm14_br_pop', cond: 'notRecent:m14_br_pop' }, { w: 1, id: 'attack' }],
     desc: '坂を見ると、転がらずにいられない樽。止まり方は、だれにも教わっていない。雷がよく効く。',
@@ -124,7 +124,7 @@ export const MONSTERS_C14A = {
   // がぶりつき（1人）・しっぽのムチ（1人）・大きなげっぷ（みんな）・木箱ころがし（みんな）／ とくべつ … 耳を すませる（前ぶれ）→ 子ネズミを 呼ぶ
   [C14A_RAT]: {
     name: RAT_NAME, short: RAT_SHORT, lv: 148, hp: 27000, mp: 9999, str: 2420, def: 480, agi: 290, mag: 1420, exp: 104000, gold: 37500,
-    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 5.1, hit: 'bite', art: 'hinezumi', box: [112, 96], tint: { hueTo: 270, sat: 0.3, light: 0.8 },
+    race: 'beast', size: 'xl', boss: true, turns: 1, speed: 5.1, hit: 'bite',
     dmgK: RAT_DMGK, spdK: RAT_SPDK,
     drops: { bonus: ['star_iron', 'beast_fang'], medal: C14A_MEDAL[C14A_RAT] }, resist: RAT_RES,
     c14a: RAT({ role: 'rat' }),
@@ -136,7 +136,7 @@ export const MONSTERS_C14A = {
   // 笛のひと突き（1人）・はね回る音ぷ（1人）・つむじ風の調べ（みんな）・調子っぱずれ（みんな）／ とくべつ … 曲を 吹き始める（前ぶれ）→ その 曲
   [C14A_PIPER]: {
     name: PIPER_NAME, short: PIPER_SHORT, lv: 149, hp: 25000, mp: 9999, str: 2480, def: 470, agi: 310, mag: 1460, exp: 204000, gold: 60000,
-    race: 'human', size: 'xl', boss: true, turns: 1, speed: 6.8, hit: 'magic', art: 'c13a_grincho', box: [84, 108], tint: { hueTo: 300, sat: 0.6, light: 1.0 },
+    race: 'human', size: 'xl', boss: true, turns: 1, speed: 6.8, hit: 'magic',
     dmgK: PIPER_DMGK, spdK: PIPER_SPDK,
     drops: { bonus: ['c14a_flute_shard', 'star_iron'], medal: C14A_MEDAL[C14A_PIPER] }, resist: PIPER_RES,
     c14a: PIPER({ role: 'piper' }),
@@ -150,7 +150,7 @@ export const MONSTERS_C14A = {
 export const C14A_HIDDEN = {
   [C14A_PUP]: {
     name: '子ネズミ', lv: 148, hp: 2000, mp: 999, str: 1500, def: 360, agi: 320, mag: 800, exp: 0, gold: 0,
-    race: 'beast', size: 's', boss: false, turns: 1, speed: 1.8, hit: 'bite', noBefriend: true, hidden: true, art: 'hinezumi', box: [36, 32], tint: { hueTo: 25, sat: 0.35, light: 1.0 },
+    race: 'beast', size: 's', boss: false, turns: 1, speed: 1.8, hit: 'bite', noBefriend: true, hidden: true, art: 'c14a_mouse', tint: { hueTo: 32, sat: 0.55, light: 1.18 },
     dmgK: { k: 0.8, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.85], solo: 0.6 }, spdK: { solo: 0.5 },
     drops: {}, resist: { fire: 1.0, ice: 1.3, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.5 },
     actions: [{ w: 3, id: 'm14g_nibble' }, { w: 1, id: 'attack' }],

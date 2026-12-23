@@ -240,8 +240,10 @@ export function battleBgSpec(id) {
 
 export function battleBackground(id) {
   const d = battleBgSpec(id) || BG.grass;
-  const c = makeCanvas(BW, BH);
+  // hi … こまかく かく 背景（第140回 c14a-bg.js）。battle.js が 画面の 大きさに のばす
+  const hi = d.hi || 1, c = makeCanvas(BW * hi, BH * hi);
   const x = ctxOf(c);
+  if (hi > 1) x.scale(hi, hi);
   const hor = 78;
   // そら（だんだん）
   const bands = d.sky;

@@ -38,7 +38,7 @@ import { C13B_BG, C13B_DECOS, drawC13bBg, drawC13bFloorBg } from './c13b-bg.js';
 import { C13C_BG, C13C_DECOS, drawC13cBg, drawC13cFloorBg } from './c13c-bg.js';
 // 第4部 第2章 第4幕（湖・塔の 中・塔の 上の 円い 部屋。c13d-bg.js）
 import { C13D_BG, C13D_DECOS, drawC13dBg, drawC13dFloorBg } from './c13d-bg.js';
-// 第4部 第3章 第1幕（霧の 谷の 道・大倉・屋根うら。c14a-bg.js）
+// 第4部 第3章 第1幕（谷の 道・大倉・屋根うら。c14a-bg.js）
 import { C14A_BG, C14A_DECOS, drawC14aBg, drawC14aFloorBg } from './c14a-bg.js';
 
 const BW = 256, BH = 144;

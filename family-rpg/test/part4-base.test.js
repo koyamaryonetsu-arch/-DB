@@ -313,8 +313,9 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
-  // 第4部 第2章 第1幕 B班: 第2章の 出現表（PART4_C2_TABLES）が できたので、さいごの 章わけは 第2章
-  assert.equal(BANDS.at(-1), PART4_C2_TABLES.length ? '第4部 第2章' : PART4_C1_TABLES.length ? '第4部 第1章' : '第3部 第3章');
+  // 第4部 第2章 第1幕 B班: 第2章の 出現表（PART4_C2_TABLES）が できたので、さいごの 章わけは 第2章（第140回: 第3章が できたので 第3章）
+  assert.equal(BANDS.at(-1), '第4部 第3章');
+  assert.ok(BANDS.includes('第4部 第2章') && PART4_C2_TABLES.length);
   assert.ok(ALL_BANDS.includes('第4部 第2章'));
 });
 
