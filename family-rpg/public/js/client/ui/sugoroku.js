@@ -13,12 +13,13 @@ import { padNav } from './padnav.js';
 import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js';
 import { celebrate, stopFx } from './casino-fx.js';
 import { boardIconURL } from '../render/boards.js';
-import { iconURL, symbolURL } from '../render/casino.js';
-import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js';
+import { iconURL } from '../render/casino.js';
+import { SgBoardView, SQ_LOOK, DRAGON } from '../render/sugoroku.js';
+import { squareURL, chestURL } from '../render/sugoroku-icons.js';
+import { itemArtURL } from '../render/sugoroku-items.js';
+import { cardsOf, showCards, hideBox, bigSlot, openChests, showFoes, goalBoard, CARD_CSS } from './sugoroku-cards.js';
 import { sgSound } from '../sfx-sugoroku.js';
-import { rareNameHtml } from './rarity.js';
-import { monsterCanvas } from '../render/monsters.js';
-import { miniInto } from '../render/mon-mini.js';
+import { MONS } from '../render/mon-fine-cache.js';
 import { playerSprite } from '../field.js';
 import { heroStill } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
@@ -182,11 +183,16 @@ function boardInfo(b) {
   return helpBox(lines);
 }
 
+// マスの 絵と 名前の 表（遊び方の 右の わく）
+const LEGEND = ['start', 'goal', 'gold', 'item', 'chest', 'inn', 'trap', 'event', 'fwd', 'back', 'bonus', 'gift', 'cheer', 'battle', 'boss', 'wheel', 'hunt', 'warp', 'switch', 'dice', 'merchant', 'shop', 'slot', 'vault', 'hole', 'ladder', 'star', 'dragon', 'sand', 'none'];
+const legend = () => el('div', { class: 'sg-legend' }, ...LEGEND.map((t) => el('span', {}, el('span', { class: 'sg-lgi', style: `background-color:${SQ_LOOK[t].c}` }, el('img', { src: squareURL(t), alt: '' })), SQ_NAME[t])));
+
 async function howTo(ct) {
+  ct.info(legend());
   const lines = [
     'すごろくは、さいころをふって、自分のこまを進めるあそびです。\nゴールにつくと、大きな景品がもらえます！',
     'さいころをふれる回数には、限りがあります。\nなくなると、そこでおしまい。それまでに手に入れた物は持って帰れます。',
-    'マスには、ゴールド・道具・宿屋・わな・前へ／後ろへ・？？？などがあります。\n？？？は、止まった時のおたのしみ！',
+    'マスの絵と名前は、この表のとおり。\nゴールド・道具・宿屋・わな・前へ／後ろへ・？？？などがあります。\n？？？は、止まった時のおたのしみ！',
     '宝の地図をたくさんクリアすると、大きなすごろくが現れます。\n分かれ道・戦い・ワープ・スイッチ・ボス・宝部屋・お店…\n上のすごろくほど、しかけもいっぱい！',
     'ボーナスチャンス・ルーレット・宝探し・すごろく商人・\n魔物のお土産・家族の応援・落とし穴の下の地下の道…\n楽しいマスもたくさん！ゴールの景品もすごいですよ。',
     'うごいているときに画面をタップするか、Aボタンをおすと、\nはや送りできます。',
@@ -238,7 +244,8 @@ function boardScreen(game, info) {
   return new Promise((resolve) => {
     const B = BOARD_BY_ID[info.run.board];
     const sh = casinoShell(game, { title: B.name, cls: 'sugoroku-panel' });
-    sh.setCoins(info.coins ?? coinsOf(game.me));
+    let coinsNow = info.coins ?? coinsOf(game.me);
+    sh.setCoins(coinsNow);
     let run = info.run;
     let busy = false;
     let closed = false;
@@ -261,12 +268,15 @@ function boardScreen(game, info) {
     const eq = shownEquip(me);
     const view = new SgBoardView(cv, B, { sprite: (dir, f) => ((window.devicePixelRatio || 1) >= 2 ? heroStill(me.look, me.job, eq, dir, f) : playerSprite(me.look, me.job, dir, f, eq)) });
     view.setRun(run, { snap: true });
+    // この 盤に 出る 魔物の こまかい 絵を、うらで 先に かいて おく（ボス・竜 → 戦いの 相手 → おみやげ）
+    const soon = [...(B.bosses || []).flatMap((x) => x.group.map(([sp]) => sp)), ...(B.sq.some((s) => s.t === 'dragon') ? [DRAGON] : []), ...(B.battles || []).flatMap((g) => g.map(([sp]) => sp)), ...(B.giftMons || [])];
+    const early = setTimeout(() => { if (!closed && MONS.on()) for (const sp of new Set(soon)) MONS.small(sp, 0, 40, { first: false }); }, 400);
 
     // 盤を タップ: 光っている マス（分かれ道・竜の背）を 選ぶ・ほかの マスは 説明
     cv.addEventListener('click', (e) => {
       const r = cv.getBoundingClientRect();
       // うごいて いる ときは 早おくり
-      if (busy) { view.speed = 3; msgDone?.(); return; }
+      if (busy) { hurry(); return; }
       const s = view.squareAt(e.clientX - r.left, e.clientY - r.top);
       if (!s) return;
       const k = view.hl.indexOf(s.i);
@@ -274,6 +284,7 @@ function boardScreen(game, info) {
       if (!msgDone) setMsg(`${SQ_NAME[s.t]}のマス: ${squareText(B, s)}`);
     });
 
+    const hurry = () => { view.speed = 3; msgDone?.(); };
     const setMsg = (t) => { msgText.textContent = t; msgMore.hidden = true; };
     // ことば（A・B・タップで すすむ。ms で じどう）
     const say = (t, ms = 2600) => new Promise((res) => {
@@ -310,9 +321,11 @@ function boardScreen(game, info) {
 
     const btn = (text, act, cls = '', disabled = false) => el('button', { class: `btn ${cls}`, text, disabled, onclick: () => { if (!busy) act(); } });
 
+    let foes = null; // 戦いの マスの 相手（盤の 上）
     const renderControls = () => {
       controls.innerHTML = '';
       view.hl = [];
+      if (foes && run?.pending?.kind !== 'battle') { hideBox(foes); foes = null; }
       const add = (...b) => controls.append(...b);
       // おわった あとは けっか（extra）を のこす
       if (summary) {
@@ -335,7 +348,7 @@ function boardScreen(game, info) {
             const n = run.dice?.[d] || 0;
             if (!n) continue;
             const b = el('button', { class: `btn sg-die ${d}`, onclick: () => { if (busy) return; if (d === 'double') roll('double'); else { picking = d; renderControls(); } } },
-              el('img', { src: dieURL(d === 'double' ? 2 : d === 'gold' ? 6 : 3, d === 'gold'), alt: '' }), `${DICE[d].name} ×${n}`);
+              el('img', { src: itemArtURL(d === 'gold' ? '$golddie' : `$${d}`), alt: '' }), `${DICE[d].name} ×${n}`);
             add(b);
           }
           add(btn(view.mode === 'all' ? 'こまを見る' : 'ぜんたいを見る', () => { view.mode = view.mode === 'all' ? 'follow' : 'all'; renderControls(); }, 'sg-small'));
@@ -346,14 +359,17 @@ function boardScreen(game, info) {
         p.options.forEach((to, k) => {
           const s = B.sq[to];
           const lab = `${k + 1}. ${p.kind === 'branch' ? DIR(B, p.at, to) : '竜で'} ${SQ_NAME[s.t]}${p.kind === 'branch' ? 'の道' : 'のマスへ'}`;
-          add(btn(lab, () => choose(k), 'sg-opt'));
+          const b = btn(lab, () => choose(k), 'sg-opt');
+          b.prepend(el('span', { class: 'sg-lgi', style: `background-color:${SQ_LOOK[s.t].c}` }, el('img', { src: squareURL(s.t, s.n || 0), alt: '' })));
+          add(b);
         });
       } else if (p.kind === 'vault' || p.kind === 'hunt') {
-        for (let k = 0; k < (p.n || 3); k++) add(el('button', { class: `btn sg-box ${p.kind}`, style: `animation-delay: ${k * 0.15}s`, onclick: () => { if (!busy) pickBox(k); } }, el('span', { class: 'sg-boxart', text: '宝' }), `宝箱${k + 1}`));
+        for (let k = 0; k < (p.n || 3); k++) add(el('button', { class: `btn sg-box ${p.kind}`, style: `animation-delay: ${k * 0.15}s`, onclick: () => { if (!busy) pickBox(k); } }, el('img', { class: 'sg-boxart', src: chestURL(0), alt: '' }), `宝箱${k + 1}`));
       } else if (p.kind === 'shop') {
         p.items.forEach((it, k) => {
           const ok = (game.me.gold || 0) >= it.price;
           const b = btn(`${ITEMS[it.id]?.name || it.id} ${fmt(it.price)}G${it.was ? `（もとは${fmt(it.was)}G）` : ''}`, () => buy(k), `sg-opt ${ok ? '' : 'dis'} ${it.was ? 'sale' : ''}`);
+          b.prepend(el('img', { class: 'sg-itart', src: itemArtURL(it.id), alt: '' }));
           b.addEventListener('focus', () => showItem(it.id));
           b.addEventListener('mouseenter', () => showItem(it.id));
           add(b);
@@ -361,12 +377,7 @@ function boardScreen(game, info) {
         add(btn('買わない', () => buy(-1), 'sg-small'));
         extra.append(el('div', { class: 'small muted', text: `所持金 ${fmt(game.me.gold)}G` }));
       } else if (p.kind === 'battle') {
-        const box = el('div', { class: 'sg-mons' });
-        for (const sp of p.mons || []) {
-          const c = monsterCanvas(sp, 0, 40);
-          if (c) { const img = el('img', { class: 'sg-mon', alt: MONSTERS[sp]?.name || '' }); img.src = c.toDataURL(); miniInto(sp, 40, (m) => { try { img.src = m.toDataURL(); img.classList.add('fine'); } catch { /* これまでの 絵の まま */ } }); box.append(img); }
-        }
-        extra.append(box);
+        if (!foes) foes = showFoes(wrap, p.mons || [], p.boss !== null && p.boss !== undefined ? p.name || 'ボス' : '');
         add(btn(p.boss !== null && p.boss !== undefined ? 'ボスと戦う！' : '戦う！', () => fight(), 'primary cs-big'));
       }
       refreshNav();
@@ -388,7 +399,7 @@ function boardScreen(game, info) {
       // うごく 音は つぎの jump で ならす
       warp: [null, null], sg_fall: [null, null], sg_ladder: [null, null],
     };
-    const sfx = (name) => {
+    const sfx = (name, opt = {}) => {
       if (!name) return;
       // 第50回 N5: 当たりは コインの 雨と 光も（casino-fx.js）。ゴールは 盤の 花火（view.celebrate）だけ
       if (name === 'fanfare') {
@@ -402,12 +413,24 @@ function boardScreen(game, info) {
       else if (name === 'win') celebrate(game, { level: 'small', sound: false });
       const [snd, fx] = SAY_FX[name] || [name, null];
       if (snd) sgs(snd);
-      if (fx) view.burst(fx);
+      if (fx) view.burst(fx, opt);
     };
     const JUMP_SND = { fall: 'sg_fall', climb: 'sg_ladder', dragon: 'sg_warp', warp: 'sg_warp' };
 
     // サーバーの できごとを じゅんに 見せる
+    let stage = null; // 盤の 上の スロット・宝箱
+    let goal = null; // ゴールの 景品
+    // 手に入れた 分を すぐ 札に 足す（さいごに サーバーの ようすで そろう）
+    const gain = (cards) => {
+      if (!run || !cards.length) return;
+      for (const c of cards) {
+        if (c.id === '$gold') run = { ...run, gold: (run.gold || 0) + c.n };
+        else if (c.id === '$coin') { run = { ...run, coins: (run.coins || 0) + c.n }; coinsNow += c.n; sh.setCoins(coinsNow); } else if (c.id === '$roll') { run = { ...run, rolls: run.rolls + c.n }; view.setRun(run); } else if (c.id[0] !== '$') run = { ...run, got: [...run.got.filter(([id]) => id !== c.id), [c.id, (run.got.find(([id]) => id === c.id)?.[1] || 0) + c.n]] };
+      }
+      renderHud();
+    };
     const playOps = async (ops = []) => {
+      let cut = 0;
       for (const op of ops) {
         if (closed) return;
         switch (op.op) {
@@ -431,15 +454,19 @@ function boardScreen(game, info) {
             view.burst('switch');
             break;
           case 'slot':
-            await showSlot(op.reels);
+            hideBox(stage);
+            stage = await bigSlot(wrap, op.reels, { speed: () => view.speed, stop: () => game.audio.sfx('reel'), closed: () => closed });
             break;
           case 'wheel':
-            await view.spinWheel(WHEEL.map((w) => w.g), op.pick, sgs);
+            await view.spinWheel(WHEEL.map((w) => w.k), op.pick, sgs);
             break;
           case 'vault':
           case 'hunt':
-            showVault(op);
-            if (op.op === 'hunt') view.burst(op.hit ? 'chest' : 'buzz');
+            extra.innerHTML = '';
+            hideBox(stage);
+            stage = await openChests(wrap, op.boxes, op.picked, B, { speed: () => view.speed, sound: () => sgs(op.hit === 0 ? 'buzz' : 'sg_chest') });
+            cut = 520; // ふるえた 分は つぎの 文から ひく
+            if (op.hit === 0) view.burst('buzz');
             break;
           case 'gift':
             view.burst('gift', { sp: op.sp });
@@ -447,74 +474,31 @@ function boardScreen(game, info) {
           case 'cheer':
             view.burst('cheer', { name: op.name });
             break;
-          case 'say':
-            sfx(op.sfx);
-            // ゴールの あとは 景品の カードを 先に 見せて、ことばは 少し 早く
-            if (op.sfx === 'fanfare') {
-              const over = ops.find((o) => o.op === 'over');
-              if (over?.reveal) showReveal(over);
-            }
-            await say(op.text, revealEl ? 1700 : 2600);
+          case 'say': {
+            // ゴールの あとは、景品を 1つずつ 大きく（文と いっしょに すすむ）
+            if (op.sfx === 'fanfare') goal = goalBoard(wrap, { first: !!ops.find((o) => o.op === 'over')?.first });
+            const cards = cardsOf(op.text, B);
+            const g = cards.find((c) => c.id === '$gold');
+            sfx(stage?.classList.contains('sgx') && op.sfx === 'buzz' ? null : op.sfx, g ? { text: `+${g.name}` } : {});
+            gain(cards);
+            let box = null;
+            if (goal && op.sfx !== 'fanfare') {
+              goal.add(cards, op.sfx === 'jackpot' ? (/初めて/.test(op.text) ? '初めて！' : /星のかけら/.test(op.text) ? '星のおまけ' : '大景品') : '');
+              if (cards.length) sgs('sg_reveal');
+            } else if (!stage?.classList.contains('sgx')) box = showCards(wrap, cards, { low: stage ? true : view.tokenHigh() });
+            await say(op.text, (goal ? 1700 : 2600) - cut);
+            cut = 0;
+            hideBox(box);
+            hideBox(stage);
+            stage = null;
             break;
+          }
           case 'over':
             summary = op;
             break;
           default:
         }
       }
-    };
-
-    // ゴールの 景品（カードが 1まいずつ ぽんと 出る）
-    let revealEl = null;
-    const TAG = { first: '初めて！', big: '大景品', extra: 'おまけ', stars: '星のおまけ' };
-    const showReveal = (over) => {
-      revealEl?.remove();
-      const list = el('div', { class: 'sg-rv-list' });
-      revealEl = el('div', { class: 'sg-reveal', onclick: () => { revealEl?.classList.add('out'); } },
-        el('div', { class: 'sg-rv-title', text: over.first ? '初めてのゴール！' : 'ゴールの景品' }), list);
-      // まず 花火と「ゴール！」を 見せてから
-      const box = revealEl;
-      setTimeout(() => { if (!closed && revealEl === box) wrap.append(box); }, 1500);
-      (over.reveal || []).forEach((x, k) => {
-        setTimeout(() => {
-          if (closed || !revealEl) return;
-          let card;
-          if (x.gold !== undefined) {
-            card = el('div', { class: 'sg-rv-card gold' }, el('span', { class: 'sg-rv-tag', text: '景品' }),
-              el('span', { class: 'sg-rv-name', text: `${fmt(x.gold)}G${x.coins ? `＋コイン${fmt(x.coins)}枚` : ''}` }));
-          } else {
-            card = el('div', { class: `sg-rv-card ${x.tag || ''}` }, el('span', { class: 'sg-rv-tag', text: TAG[x.tag] || '' }),
-              el('span', { class: 'sg-rv-name', html: `${rareNameHtml(x.id)}${x.n > 1 ? ` ×${x.n}` : ''}` }));
-          }
-          list.append(card);
-          sgs('sg_reveal');
-        }, 2100 + k * 520);
-      });
-    };
-
-    const showSlot = async (reels) => {
-      extra.innerHTML = '';
-      const syms = ['seven', 'bar', 'star', 'bell', 'cherry'];
-      const imgs = reels.map(() => el('img', { class: 'sg-slotsym', alt: '' }));
-      extra.append(el('div', { class: 'sg-slot' }, ...imgs));
-      for (let k = 0; k < 3; k++) {
-        const t0 = performance.now();
-        while (performance.now() - t0 < 380) {
-          for (let j = k; j < 3; j++) imgs[j].src = symbolURL(syms[Math.floor(Math.random() * syms.length)]);
-          await wait(60);
-        }
-        imgs[k].src = symbolURL(reels[k]);
-        game.audio.sfx('reel');
-      }
-      await wait(300);
-    };
-
-    const showVault = (op) => {
-      extra.innerHTML = '';
-      const box = el('div', { class: 'sg-vault' });
-      op.boxes.forEach((name, k) => box.append(el('div', { class: `sg-vbox ${k === op.picked ? 'on' : ''} ${name === 'からっぽ' ? 'empty' : ''}`, style: `animation-delay: ${k === op.picked ? 0 : 0.35 + k * 0.12}s` },
-        el('span', { class: 'sg-boxart open', text: name === 'からっぽ' ? '空' : '宝' }), el('span', { text: name }))));
-      extra.append(box);
     };
 
     // へんじを うけとって 見せる
@@ -529,7 +513,9 @@ function boardScreen(game, info) {
       if (closed) return;
       run = r.sg ?? null;
       view.setRun(run, { snap: true });
-      sh.setCoins(r.coins ?? coinsOf(game.me));
+      coinsNow = r.coins ?? coinsOf(game.me);
+      sh.setCoins(coinsNow);
+      goal?.done();
       if (!run && summary) showSummary();
     };
 
@@ -559,7 +545,10 @@ function boardScreen(game, info) {
         sgs('sg_battle');
       }
       if (p.kind === 'branch') setMsg('分かれ道だ！\nどちらへ進む？（光っているマスをタップしてもよい）');
-      else if (p.kind === 'dragon') setMsg('竜の背！\nどこへ連れていってもらう？');
+      else if (p.kind === 'dragon') { // 行き先が ぜんぶ 見える ように
+        if (view.mode !== 'all') { view.mode = 'all'; view.back = 'follow'; }
+        setMsg('竜の背！\nどこへ連れていってもらう？');
+      }
       else if (p.kind === 'vault') setMsg('宝部屋！\n3つの宝箱から、1つだけ選んで開けよう。');
       else if (p.kind === 'hunt') setMsg('宝探し！\nお宝が入っているのは、どの箱かな？');
       else if (p.kind === 'shop') setMsg(p.sale ? 'すごろく商人！\nどれでも半額。ゴールドで買える。' : 'お店のマス！\nすごろくの中だけの品。ゴールドで買える。');
@@ -571,7 +560,10 @@ function boardScreen(game, info) {
       setMsg('えいっ！');
       return act({ action: 'sgRoll', die, ...(n ? { n } : {}) });
     };
-    const choose = (i) => act({ action: 'sgChoose', i });
+    const choose = (i) => {
+      if (view.back) { view.mode = view.back; view.back = null; }
+      return act({ action: 'sgChoose', i });
+    };
     const pickBox = (i) => act({ action: 'sgPick', i });
     const buy = (i) => act({ action: 'sgShop', i });
     const quit = async () => {
@@ -598,7 +590,7 @@ function boardScreen(game, info) {
       const why = { goal: 'ゴール！', rolls: 'さいころがなくなった', lose: '力尽きた', quit: 'とちゅうでやめた' }[s.reason] || '';
       L.push(el('div', { class: 'gold sg-sumhead', text: `結果: ${why}` }));
       L.push(el('div', { text: `ゴールド +${fmt(s.gold)}G${s.coins ? `／コイン +${fmt(s.coins)}枚` : ''}` }));
-      for (const [id, n] of s.got || []) L.push(el('div', { class: s.prizes?.includes(id) ? 'gold' : '', text: `${ITEMS[id]?.name || id}${n > 1 ? ` ×${n}` : ''}` }));
+      for (const [id, n] of s.got || []) L.push(el('div', { class: `sg-sumit ${s.prizes?.includes(id) ? 'gold' : ''}` }, el('img', { class: 'sg-itart', src: itemArtURL(id), alt: '' }), `${ITEMS[id]?.name || id}${n > 1 ? ` ×${n}` : ''}`));
       extra.append(el('div', { class: 'sg-sum scroll' }, ...L));
       setMsg(s.reason === 'goal' ? 'おめでとう！\n景品は袋に入れておいたよ。' : 'おつかれさま！\n手に入れた物は、袋に入っているよ。');
       renderHud();
@@ -617,7 +609,7 @@ function boardScreen(game, info) {
       onNav: (a) => {
         if (msgDone && (a === 'a' || a === 'b')) { msgDone(); return; }
         // うごいて いる ときの A は 早おくり
-        if (busy) { if (a === 'a') view.speed = 3; return; }
+        if (busy) { if (a === 'a') hurry(); return; }
         nav.onNav(a);
       },
     };
@@ -626,6 +618,7 @@ function boardScreen(game, info) {
     const finish = (why) => {
       if (closed) return;
       closed = true;
+      clearTimeout(early);
       view.destroy();
       stopFx();
       game.input.pop(h);
@@ -649,7 +642,12 @@ function boardScreen(game, info) {
       info.startOps = null;
       if (startOps.length) await playOps(startOps);
       else if (!after.length) await say(run.turn ? `${B.name}の続きから！\n残り${run.rolls}回。` : `${B.name}、スタート！`, 1600);
-      for (const a of after) await say(a);
+      for (const a of after) {
+        const box = showCards(wrap, cardsOf(a, B), { low: view.tokenHigh() });
+        if (/を倒した/.test(a)) { view.burst('jackpot'); sgs('sg_fanfare'); } else if (box) sgs('sg_coins');
+        await say(a);
+        hideBox(box);
+      }
       busy = false;
       sh.lock(false);
       renderHud();
@@ -671,7 +669,7 @@ function ensureSgStyle() {
   st.textContent = `
 .cs-body.sg-body { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .sg-boardbox { padding: 4px; min-height: 0; display: flex; }
-.sg-wrap { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: hidden; border-radius: 4px; }
+.sg-wrap { container-type: size; position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: hidden; border-radius: 4px; }
 .sg-canvas { position: absolute; left: 0; top: 0; display: block; touch-action: manipulation; }
 .sg-side { display: flex; flex-direction: column; gap: 0.4em; min-height: 0; overflow-y: auto; }
 .sg-hud { display: flex; flex-wrap: wrap; gap: 0.3em; }
@@ -689,52 +687,32 @@ function ensureSgStyle() {
 .sg-die img { width: 1.5em; height: 1.5em; }
 .sg-die.gold { border-color: #ffd84a; color: #ffe89a; }
 .sg-num { min-width: 2.8em; }
-.sg-opt { flex: 1 1 100%; text-align: left; }
+.sg-opt { flex: 1 1 100%; display: flex; align-items: center; text-align: left; line-height: 1.25; }
 .sg-opt.dis { opacity: 0.6; }
 .sg-small { font-size: var(--fs-small); }
 .sg-box { display: inline-flex; flex-direction: column; align-items: center; min-width: 5em; }
-.sg-boxart { display: inline-block; width: 1.9em; height: 1.6em; line-height: 1.6em; text-align: center; background: #9a6020; border: 2px solid #ffd84a; border-radius: 4px; color: #fff; }
-.sg-vault { display: flex; gap: 0.4em; justify-content: center; }
-.sg-vbox { flex: 1 1 0; min-width: 0; max-width: 9em; display: flex; flex-direction: column; align-items: center; gap: 0.2em; font-size: var(--fs-small); opacity: 0.55; text-align: center; line-height: 1.25; }
-.sg-vbox span { word-break: keep-all; overflow-wrap: anywhere; }
-.sg-vbox.on { opacity: 1; color: var(--accent); }
-.sg-slot { display: flex; gap: 0.4em; justify-content: center; }
-.sg-slotsym { width: 48px; height: 48px; image-rendering: pixelated; background: #f4f2fa; border-radius: 4px; }
-.sg-mons { display: flex; gap: 0.4em; justify-content: center; flex-wrap: wrap; }
-.sg-mon { height: 56px; image-rendering: pixelated; }
-.sg-mon.fine { height: 62px; image-rendering: auto; }
+.sg-boxart { width: 3.4em; height: 3.4em; margin: -0.3em 0 -0.2em; }
+.sg-itart { width: 1.9em; height: 1.9em; margin: -0.35em 0.35em -0.35em -0.15em; vertical-align: middle; }
+.sg-sumit { display: flex; align-items: center; }
+.sg-sumit .sg-itart { margin: 0 0.3em 0 0; }
+.sg-lgi { display: inline-flex; flex: none; width: 1.9em; height: 1.9em; margin-right: 0.4em; border-radius: 0.4em; vertical-align: middle; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+.sg-lgi img { width: 100%; height: 100%; }
+.sg-opt .sg-lgi { margin-top: -0.35em; margin-bottom: -0.35em; }
+.sg-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.4em, 1fr)); gap: 0.35em 0.5em; font-size: var(--fs-small); }
+.sg-legend > span { display: flex; align-items: center; white-space: nowrap; }
 .sg-sum { max-height: 30vh; overflow-y: auto; font-size: var(--fs-small); line-height: 1.5; }
 .sg-sumhead { font-size: 1.05em; }
 .sg-tk { color: #ffe89a; }
 .sg-chip.bonus { background: #e04a9a; color: #fff6a0; animation: sg-blink 0.6s ease-in-out infinite alternate; }
 @keyframes sg-blink { from { filter: brightness(1); } to { filter: brightness(1.35); } }
-.sg-box { animation: sg-wobble 1.2s ease-in-out infinite; }
-.sg-box.hunt .sg-boxart { background: #7a4a1a; }
+.sg-box:not(:disabled) { animation: sg-wobble 1.2s ease-in-out infinite; }
 @keyframes sg-wobble { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-6deg); } 84% { transform: rotate(6deg); } 92% { transform: rotate(-3deg); } }
-.sg-vbox { animation: sg-vpop 0.35s ease-out backwards; }
-@keyframes sg-vpop { from { opacity: 0; transform: scale(0.4) translateY(8px); } }
-.sg-vbox.empty .sg-boxart { background: #4a4a52; border-color: #8a8a92; }
-.sg-vbox.on { opacity: 1; transform: scale(1.18); }
-.sg-vbox.on .sg-boxart { box-shadow: 0 0 10px 3px rgba(255,230,120,0.8); }
-@keyframes sg-pop { from { opacity: 0; transform: scale(0.4) translateY(8px); } to { opacity: 1; transform: none; } }
 .sg-opt.sale { border-color: #ff8ab0; }
-.sg-reveal { position: absolute; left: 8%; right: 8%; top: 18%; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.35em;
-  padding: 0.6em 0.5em; border-radius: 10px; background: radial-gradient(ellipse at center, rgba(60,30,90,0.92), rgba(20,10,40,0.9));
-  border: 2px solid #ffe070; box-shadow: 0 0 24px rgba(255,220,100,0.55); animation: sg-pop 0.4s ease-out both; cursor: pointer; }
-.sg-reveal.out { animation: sg-out 0.3s ease-in both; pointer-events: none; }
-@keyframes sg-out { to { opacity: 0; transform: scale(0.9); } }
-.sg-rv-title { color: #ffe84a; font-size: 1.15em; text-shadow: 0 2px 0 #8a2a08; }
-.sg-rv-list { display: flex; flex-direction: column; gap: 0.3em; width: 100%; max-height: 52vh; overflow-y: auto; }
-.sg-rv-card { display: flex; align-items: center; gap: 0.5em; padding: 0.3em 0.5em; border-radius: 6px; background: rgba(255,255,255,0.1); animation: sg-card 0.45s cubic-bezier(.2,1.6,.4,1) both; }
-.sg-rv-card.first { background: rgba(255,120,180,0.22); }
-.sg-rv-card.big { background: rgba(255,216,74,0.22); }
-.sg-rv-card.gold .sg-rv-name { color: #ffe84a; }
-@keyframes sg-card { from { opacity: 0; transform: scale(0.3) rotate(-8deg); } to { opacity: 1; transform: none; } }
-.sg-rv-tag { flex: 0 0 auto; font-size: 0.75em; padding: 0.05em 0.45em; border-radius: 1em; background: #ffe070; color: #3a2208; }
-.sg-rv-card.first .sg-rv-tag { background: #ff8ab0; }
-.sg-rv-card.extra .sg-rv-tag, .sg-rv-card.stars .sg-rv-tag { background: #8ae8ff; }
-.sg-rv-name { flex: 1 1 auto; text-align: left; }
 .sugoroku-panel .btn.pad-focus { outline: 3px solid #fff; outline-offset: 1px; }
+@media (min-aspect-ratio: 1/1) and (min-height: 521px) {
+  .sugoroku-panel { width: min(96vw, 1320px); height: calc(100% - 12px - 2vh - var(--safe-t) - var(--safe-b)); }
+  .cs-body.sg-body { grid-template-columns: minmax(0, 1fr) minmax(290px, 26vw); }
+}
 @media (max-aspect-ratio: 1/1) {
   .cs-body.sg-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 236px; }
   .cs-body.sg-body > .sg-side { align-self: end; min-height: 236px; max-height: 54vh; z-index: 2; }
@@ -750,6 +728,6 @@ function ensureSgStyle() {
   .sg-hud { gap: 0.2em; }
   .sg-chip { font-size: 0.75em; }
 }
-`;
+${CARD_CSS}`;
   document.head.append(st);
 }

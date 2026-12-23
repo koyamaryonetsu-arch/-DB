@@ -1,5 +1,8 @@
 // 第50回 D2: すごろくの えんしゅつ（3Dの さいころ・つぶつぶ・ルーレット・花火）
 //   render/sugoroku.js の SgBoardView が つかう。ここは 絵を かくだけ（さいころの 目は サーバーが きめる）
+import { squareArt } from './sugoroku-icons.js';
+import { itemArt } from './sugoroku-items.js';
+
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 
 // ───────────── 3Dの さいころ ─────────────
@@ -166,7 +169,7 @@ function drawSpark(ctx, p, x, y, sz, k) {
       break;
     case 'ring':
       ctx.strokeStyle = p.color;
-      ctx.lineWidth = Math.max(1.5, sz * 0.18 * (1 - k));
+      ctx.lineWidth = Math.max(1.5, sz * (p.screen ? 0.06 : 0.18) * (1 - k));
       ctx.beginPath(); ctx.arc(x, y, sz * (0.2 + k), 0, Math.PI * 2); ctx.stroke();
       break;
     case 'swirl': {
@@ -207,6 +210,10 @@ function drawSpark(ctx, p, x, y, sz, k) {
       ctx.lineJoin = 'round';
       ctx.lineWidth = Math.max(3, sz * pop * 0.16);
       ctx.strokeStyle = p.stroke || '#2a1408';
+      { // 画面の はしで 切れない ように
+        const half = ctx.measureText(p.text).width / 2 + 6, W = ctx.canvas.clientWidth || 9999;
+        x = Math.max(half, Math.min(W - half, x));
+      }
       ctx.strokeText(p.text, x, y);
       ctx.fillStyle = p.color;
       ctx.fillText(p.text, x, y);
@@ -253,38 +260,19 @@ function drawSpark(ctx, p, x, y, sz, k) {
   }
 }
 
-// 宝箱（open 0 → 1 で ふたが 開く）
+// 宝箱（open 0 → 1 で ふたが 開く。下の まんなかが x, y）
 export function chestArt(ctx, x, y, sz, open = 0) {
-  const w = sz * 1.5, h = sz * 0.9;
-  if (open > 0.4) {
-    const g = ctx.createRadialGradient(x, y - h, 0, x, y - h, sz * 1.6);
-    g.addColorStop(0, `rgba(255,240,150,${0.8 * open})`);
-    g.addColorStop(1, 'rgba(255,240,150,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(x - sz * 1.6, y - h - sz * 1.6, sz * 3.2, sz * 3.2);
-  }
-  ctx.fillStyle = '#8a4a14';
-  ctx.fillRect(x - w / 2, y - h, w, h);
-  ctx.fillStyle = '#ffd84a';
-  ctx.fillRect(x - w / 2, y - h * 0.62, w, h * 0.14);
-  ctx.fillRect(x - w * 0.08, y - h * 0.75, w * 0.16, h * 0.4);
-  ctx.strokeStyle = '#3a1a08';
-  ctx.lineWidth = Math.max(1, sz * 0.06);
-  ctx.strokeRect(x - w / 2, y - h, w, h);
-  // ふた（開くと 上へ たおれる）
-  ctx.save();
-  ctx.translate(x, y - h);
-  ctx.scale(1, 1 - open * 1.6);
-  ctx.fillStyle = '#a85a1a';
-  ctx.beginPath();
-  ctx.moveTo(-w / 2, 0); ctx.lineTo(-w / 2, -h * 0.35); ctx.quadraticCurveTo(0, -h * 0.75, w / 2, -h * 0.35); ctx.lineTo(w / 2, 0); ctx.closePath();
-  ctx.fill(); ctx.stroke();
-  ctx.restore();
+  const w = sz * 2.1, im = squareArt(open > 0.4 ? 'chestOpen' : 'chest', w * 2);
+  const hop = open > 0 && open < 1 ? Math.sin(open * Math.PI) * sz * 0.2 : 0;
+  if (im) ctx.drawImage(im, x - w / 2, y - w * 0.86 - hop, w, w);
 }
 
 // ───────────── ルーレット ─────────────
-const WHEEL_COL = ['#e8b818', '#3a9a5a', '#2a8ad8', '#d85a8a', '#d87a20', '#9a6020', '#7a5ab8', '#e83a3a'];
-// segs … わくの 文字 / ang … 回った 角度（0 で わく0 が 上）/ hi … 光らせる わく
+const WHEEL_COL = ['#f0c02a', '#46b06a', '#3a9be8', '#ee7aa6', '#f0923a', '#a8703a', '#8f74d6', '#ee4a52'];
+// わくの 絵（マスの 絵と おなじ）
+const WHEEL_ART = { gold: ['sq', 'gold'], item: ['sq', 'item'], fwd: ['sq', 'fwd', 3], back: ['sq', 'back', 2], roll: ['it', '$roll'], coins: ['it', '$coin'], chest: ['sq', 'chest'], jackpot: ['sq', 'star'] };
+const wheelIcon = (k, px) => { const a = WHEEL_ART[k]; return !a ? null : a[0] === 'sq' ? squareArt(a[1], px * 2, a[2] || 0) : itemArt(a[1], 128); };
+// segs … わくの しゅるい（data/sugoroku.js の WHEEL の k） / ang … 回った 角度（0 で わく0 が 上）/ hi … 光らせる わく
 export function drawWheel(ctx, cx, cy, r, segs, ang, hi = -1, now = 0) {
   const n = segs.length;
   const step = (Math.PI * 2) / n;
@@ -296,7 +284,7 @@ export function drawWheel(ctx, cx, cy, r, segs, ang, hi = -1, now = 0) {
   ctx.beginPath(); ctx.arc(cx, cy, r * 1.08, 0, Math.PI * 2); ctx.fill();
   for (let i = 0; i < 16; i++) {
     const t = (i / 16) * Math.PI * 2;
-    const on = (Math.floor(now / 120) + i) % 2 === 0;
+    const on = (Math.floor(now / 260) + i) % 2 === 0;
     ctx.fillStyle = on ? '#fff6a0' : '#a87a30';
     ctx.beginPath(); ctx.arc(cx + Math.cos(t) * r * 1.04, cy + Math.sin(t) * r * 1.04, r * 0.035, 0, Math.PI * 2); ctx.fill();
   }
@@ -308,8 +296,8 @@ export function drawWheel(ctx, cx, cy, r, segs, ang, hi = -1, now = 0) {
     ctx.closePath();
     ctx.fillStyle = WHEEL_COL[i % WHEEL_COL.length];
     ctx.fill();
-    if (i === hi && Math.floor(now / 110) % 2 === 0) {
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    if (i === hi && Math.floor(now / 200) % 2 === 0) {
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
       ctx.fill();
     }
     ctx.strokeStyle = '#fff6e0';
@@ -321,15 +309,8 @@ export function drawWheel(ctx, cx, cy, r, segs, ang, hi = -1, now = 0) {
     ctx.rotate(a0 + step / 2);
     ctx.translate(r * 0.66, 0);
     ctx.rotate(Math.PI / 2);
-    const t = segs[i];
-    ctx.font = `${Math.round(r * (t.length >= 3 ? 0.13 : t.length === 2 ? 0.17 : 0.24))}px ${FONT}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineWidth = Math.max(2, r * 0.03);
-    ctx.strokeStyle = 'rgba(40,20,10,0.8)';
-    ctx.strokeText(t, 0, 0);
-    ctx.fillStyle = '#fff';
-    ctx.fillText(t, 0, 0);
+    const im = wheelIcon(segs[i], r * 0.5);
+    if (im) ctx.drawImage(im, -r * 0.215, -r * 0.215, r * 0.43, r * 0.43);
     ctx.restore();
   }
   // まん中
