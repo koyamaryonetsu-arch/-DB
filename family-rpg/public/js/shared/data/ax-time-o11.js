@@ -22,6 +22,16 @@ export const AX_TIME_O11 = {
   ox_o11_amefuri: { tier: 'legend', charge: G(240), hit: 900, len: 1940, stagger: 40 },
   ox_o11_taikyoku: { tier: 'legend', charge: M(240), hit: 1100, len: 1940, stagger: 40 },
   ox_o11_pta: { tier: 'legend', charge: G(220), hit: 900, len: 1960, stagger: 40 },
+  // ── 伝説
+  ox_o11_oni_saidai: { tier: 'legend', charge: G(200), hit: 820, len: 1600, stagger: 40 },
+  ox_o11_chou_reigan: { tier: 'legend', charge: G(200), hit: 560, len: 1680, stagger: 40 },
+  ox_o11_daibakushou: { tier: 'legend', charge: G(200), hit: 820, len: 1620, stagger: 40 },
+  ox_o11_hikari_yami: { tier: 'legend', charge: W(200), hit: 820, len: 1700, stagger: 40 },
+  ox_o11_white_hoshi: { tier: 'legend', charge: H(200), hit: 840, len: 1660, stagger: 40 },
+  ox_o11_pakkaan: { tier: 'legend', charge: G(200), hit: 880, len: 1660, stagger: 40 },
+  ox_o11_amanogawa: { tier: 'legend', charge: G(200), hit: 800, len: 1660, stagger: 40 },
+  ox_o11_ryu_nanatsu: { tier: 'legend', charge: W(200), hit: 480, len: 1720, stagger: 40 },
+  ox_o11_fuushin: { tier: 'legend', charge: G(200), hit: 820, len: 1580, party: true },
   // 構えの 技の やり返し（技では なく、戦いの 画面が よぶ。battle-r86a.js・battle-r84b.js）
   ox_o11_kizuna_kaze: { tier: 'super', charge: false, hit: 620, len: 1300, stagger: 40 },
   ox_o11_reitornado: { tier: 'super', charge: false, hit: 420, len: 1300, stagger: 40 },
@@ -31,6 +41,8 @@ export const AX_SKILLS_O11 = {
   hyakki_taishou_sig: 'ox_o11_hyakki', kuni_saishou_sig: 'ox_o11_kaigi', tenka_kengou_sig: 'ox_o11_nanatsudama',
   ryujin_kenshi_sig: 'ox_o11_futae_ryu', hachiryu_hokage_sig: 'ox_o11_hachiryu', touka_madoushi_sig: 'ox_o11_tobira', kuuchou_master_sig: 'ox_o11_zenkan',
   yokai_bridge_sig: 'ox_o11_kizuna', motoyan_keiji_sig: 'ox_o11_taiho', tenkaichi_king_sig: 'ox_o11_shoutenha', otenki_shihan_sig: 'ox_o11_amefuri', chaos_gunshi_sig: 'ox_o11_taikyoku', pta_kaichou_sig: 'ox_o11_pta',
+  jigoku_sensei_sig: 'ox_o11_oni_saidai', makai_prince_sig: 'ox_o11_chou_reigan', oogosho_sig: 'ox_o11_daibakushou', kenshin_sig: 'ox_o11_hikari_yami', hatarakikata_sig: 'ox_o11_white_hoshi', kappa_king_sig: 'ox_o11_pakkaan',
+  hikeshi_god_sig: 'ox_o11_amanogawa', ryujin_samurai_sig: 'ox_o11_ryu_nanatsu', hoshin_gunshi_sig: 'ox_o11_fuushin',
 };
 
 export const AX_FAMILIES_O11 = {};

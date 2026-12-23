@@ -301,7 +301,7 @@ export const back = (c, v, o = {}) => put(c, 'o11Back', { v, x: 128, y: 72, life
 export const fanFx = (c, x, y, o = {}) => put(c, o.behind ? 'o11BFan' : 'o11Fan', { x, y, ...o, ...(o.behind ? { back: true } : {}) });
 export const bglow = (c, x, y, r, color, o = {}) => put(c, 'o11BGlow', { x, y, r, color, back: true, ...o });
 export const cut = (c, x0, y0, x1, y1, o = {}) => put(c, 'o11Cut', { x: x1, y: y1, x0, y0, x1, y1, w: 5, col: '#8ad8ff', life: 380, ...o });
-export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, cols, life: 760, ...o, a: (o.a ?? 1) * (0.4 + 0.6 * calm(c)) });
+export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, cols, life: 760, ...o, a: (o.a ?? 1) * (0.35 + 0.65 * calm(c)) });
 export const quakeFx = (c, x, y, o = {}) => put(c, 'o11Quake', { x, y, r: 130, life: 460, seed: rnd(0, 99), ...o });
 export function stream(c, ctrl, o = {}) { const C = curve(ctrl); const e = ctrl[ctrl.length - 1]; put(c, o.behind ? 'o11BStream' : 'o11Stream', { C, x: e[0], y: e[1], w: 9, cols: ['#3a8ae8', '#8ad8ff', '#ffffff'], life: 700, ...o, ...(o.behind ? { back: true } : {}) }); return C; }
 export function dragon(c, pal, ctrl, o = {}) { const C = curve(ctrl); const len = o.len ?? 90; put(c, o.behind ? 'o11BDragon' : 'o11Dragon', { pal, C, len, w: 9, d0: 0, d1: C.total + (o.exit ? len + 30 : 0), travel: 700, life: 900, x: ctrl[0][0], y: ctrl[0][1], ...o, ...(o.behind ? { back: true } : {}) }); return C; }
@@ -309,7 +309,7 @@ export function dragon(c, pal, ctrl, o = {}) { const C = curve(ctrl); const len 
 export const bez = (x0, y0, cx, cy, x1, y1, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]; });
 // 大きな 当たりの 時の やわらかい 光（全面の 白い 光の かわり。目に やさしい。続けて 光る 時は render/flashguard.js に きいて うすく する）
 // 速い 設定では 光と 光の 間が つまるので、大きな 光を うすく する
-const calm = (c) => (c.fx.tempo > 1.4 ? 0.5 : 1);
+const calm = (c) => (c.fx.tempo > 1.4 ? 0.12 : 1);
 export const bloom = (c, x, y, delay, color = '#fff4d8', r = 170) => { bglow(c, x, y, r, color, { delay, life: 460, fin: 60, fout: 380, a: 0.58 * calm(c), ask: true }); c.fx.glow(x, y, { color, r: r * 0.55, delay, life: 300, alpha: 0.6 * calm(c) }); };
 // もこもこの 爆発（fire・smoke・white・dark・pink・aqua … axfx-o11-art-base.js の puff_〜）
 export function puffs(c, x, y, o = {}) {
