@@ -209,7 +209,7 @@ export function buildRoom(map, up) {
   // すごろく場: 大きな さいころ 2つ（かべの 前に うかんで ゆっくり 回る）
   const dice = [];
   if (style === 'hall') {
-    for (const [i, [x, z]] of [[3.1, 1.15], [w - 3.1, 1.15]].entries()) {
+    for (const [i, [x, z]] of [[3.1, 1.95], [w - 3.1, 1.95]].entries()) {
       const hue = i ? 'red' : 'white', o = new THREE.Group(), s = 0.52;
       const N = [[[1, 0, 0], 3], [[-1, 0, 0], 4], [[0, 1, 0], 1], [[0, -1, 0], 6], [[0, 0, 1], 5], [[0, 0, -1], 2]];
       const dp = new Pack(512), g = new Geo();
@@ -222,7 +222,7 @@ export function buildRoom(map, up) {
       const m = g.mesh(mat({ map: tex(dp.c, textures) }));
       geos.push(m.geometry);
       m.rotation.set(0.5, 0.4 + i, 0.25);
-      o.add(m); o.position.set(x, 1.5, z);
+      o.add(m); o.position.set(x, 1.9, z);
       group.add(o);
       dice.push({ o, i });
     }
@@ -236,7 +236,7 @@ export function buildRoom(map, up) {
       bulbs[0].visible = k === 0; bulbs[1].visible = k === 1;
       if (lampGlow) lampGlow.material.opacity = 0.46 + 0.07 * Math.sin(t / 640);
       if (slotGlow) slotGlow.material.opacity = 0.34 + 0.12 * Math.sin(t / 900);
-      for (const { o, i } of dice) { o.rotation.y = t * 0.0006 * (i ? -1 : 1); o.position.y = 1.5 + 0.08 * Math.sin(t / 900 + i * 2); }
+      for (const { o, i } of dice) { o.rotation.y = t * 0.0006 * (i ? -1 : 1); o.position.y = 1.9 + 0.08 * Math.sin(t / 900 + i * 2); }
     },
     dispose() {
       for (const g of geos) g.dispose();

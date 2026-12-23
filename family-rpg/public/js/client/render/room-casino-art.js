@@ -384,7 +384,7 @@ function pips(x, cx, cy, r, n, col) {
   for (const [a, b] of PIPS[n]) {
     const s = n === 1 ? r * 0.3 : r * 0.17;
     x.fillStyle = 'rgba(0, 0, 0, 0.25)'; x.beginPath(); x.arc(cx + a * r * 0.5, cy + b * r * 0.5 - 1, s, 0, 7); x.fill();
-    x.fillStyle = n === 1 ? '#d02a3c' : col; x.beginPath(); x.arc(cx + a * r * 0.5, cy + b * r * 0.5, s, 0, 7); x.fill();
+    x.fillStyle = n === 1 && col !== '#ffffff' ? '#d02a3c' : col; x.beginPath(); x.arc(cx + a * r * 0.5, cy + b * r * 0.5, s, 0, 7); x.fill();
   }
 }
 // 立体の さいころの 1つの 面
