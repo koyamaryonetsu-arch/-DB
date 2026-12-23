@@ -11,7 +11,11 @@ import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js';
 
 const REST = [2, 4, 1, 3, 5, F.blink, F.hit, F.hurt, F.wind, F.back, F.down]; // のこりの コマの じゅん（立つ → 攻撃 など）
 const low = () => (globalThis.navigator?.deviceMemory || 8) <= 2;
-const SLOW_KEY = 'kizuna_mon_slow', SLOW_MS = 3 * 86400000;
+// 重い きかいの しるし { n … つづけて 重かった 戦いの 数, at … 3回 つづいた 時 }。at から 1日は これまでの 絵
+//   第138回 V9: 前の しるし（1回で 3日）は この 版で 1度 けす
+const SLOW_KEY = 'kizuna_mon_heavy', OLD_KEY = 'kizuna_mon_slow', SLOW_MS = 86400000, SLOW_N = 3;
+let slowMem = null; // 保存の できない ブラウザ（プライベート など）では この 間だけ おぼえる
+const readSlow = () => { try { const o = JSON.parse(localStorage.getItem(SLOW_KEY)); return { n: Number(o?.n) || 0, at: Number(o?.at) || 0 }; } catch { return slowMem || { n: 0, at: 0 }; } };
 
 // 1ぴきごとに 切る 表: ここに 書いた 絵は これまでの 絵の まま（色ちがい・親の 絵を つかう 魔物も いっしょに もどる）
 //   例: new Set(['clockwork_knight', 'killer_karakuri', 'thunder_imp'])（キラーからくりは monsters-dqm.js の 説明文「6本の足・おうぎの刃」も もどす）
@@ -42,6 +46,8 @@ function toCanvas(f) {
 
 export class MonCache {
   constructor() {
+    try { localStorage.removeItem(OLD_KEY); } catch { /* */ }
+    this.lite = false; // 重い 戦い: のこりの コマは もう かかない（ある コマで）
     this.heroes = null;
     this.big = new CanvasLru(low() ? 20 : 40);
     this.mini = new CanvasLru(low() ? 6 : 14);
@@ -54,8 +60,13 @@ export class MonCache {
   attach(heroes) { this.heroes = heroes; }
 
   // ───── 出して よいか ─────
-  slow() { try { return Date.now() - Number(localStorage.getItem(SLOW_KEY) || 0) < SLOW_MS; } catch { return !!this.wasSlow; } }
-  tooSlow() { this.wasSlow = true; try { localStorage.setItem(SLOW_KEY, String(Date.now())); } catch { /* */ } }
+  slow() { const { at } = readSlow(), d = Date.now() - at; return at > 0 && d >= 0 && d < SLOW_MS; }
+  // 戦いが おわった。heavy … 細かさを 下げても 重くて、これまでの 絵に した。3回 つづいたら 1日 しるしを のこす。軽い 戦いが あれば 数えなおし
+  fought(heavy) {
+    const n = heavy ? readSlow().n + 1 : 0, o = n >= SLOW_N ? { n: 0, at: Date.now() } : { n, at: 0 };
+    slowMem = o;
+    try { if (o.n || o.at) localStorage.setItem(SLOW_KEY, JSON.stringify(o)); else localStorage.removeItem(SLOW_KEY); } catch { /* */ }
+  }
   on() { const h = this.heroes; return !!h && h.mode !== 4 && h.fineAllowed(); }
   // 戦いの 画面: せかいの 1ドットが 画面で px 画素
   battleOn(px) { return this.on() && px >= 3.2 && !this.slow(); }
@@ -89,7 +100,7 @@ export class MonCache {
   // のこりの コマ: 前の 1まいが おわって、しばらく あけてから つぎを たのむ
   feed() {
     const t = performance.now();
-    if (!this.slowly?.length || this.asked.size || t < (this.feedAt || 0)) return;
+    if (this.lite || !this.slowly?.length || this.asked.size || t < (this.feedAt || 0)) return;
     this.feedAt = t + 48;
     const [o, f] = this.slowly.shift();
     this.ask0(o, f, false);
@@ -109,6 +120,7 @@ export class MonCache {
   //   scale … 画面で 1ドットが 何画素か。その 大きさまで うらで ちぢめて うけとる（毎コマ ちぢめない・メモリも へる）
   warm(list, px) {
     this.px = px;
+    this.lite = false;
     const os = [...new Map(list.map(fineOf).filter(Boolean).map((o) => [o.key, o])).values()];
     for (const o of os) this.ask0(o, 0, true);
     this.slowly = []; // のこりは、すきまに 1まいずつ（feed。いっきに かくと 画面の がわと 計算の 力を とりあう）
@@ -131,7 +143,7 @@ export class MonCache {
     if (!f) return base;
     const c = this.big.get(this.bk(o, f));
     if (c) return c;
-    if (!this.slowly?.some(([q, g]) => q.key === o.key && g === f)) (this.slowly ||= []).push([o, f]);
+    if (!this.lite && !this.slowly?.some(([q, g]) => q.key === o.key && g === f)) (this.slowly ||= []).push([o, f]);
     if (f < IDLE) for (let d = 1; d < IDLE; d++) { const q = this.big.get(this.bk(o, (f - d + IDLE) % IDLE)); if (q) return q; }
     return base;
   }

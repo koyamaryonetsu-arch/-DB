@@ -1,7 +1,7 @@
 // 生き物の 乗り物の こまかい 絵を おぼえて、人を のせる（フィールドの 2D・2.5D・乗り物屋の 見本）
 //   ・乗り物だけの 絵（人より うしろ・まえ の 2まい）は 画面の うらで かく（hero-cache.js の request に ならぶ）。家族で おなじ 乗り物なら 1つを 使い回す
 //   ・まだの コマは 近い コマ、1つも ない ときは null（よぶ がわが これまでの 絵を 出す）
-import { FINE, RUN, hasFine, stateOf, fineSeat, fineFrameAt, sizeOf } from './vehicle-fine.js';
+import { FINE, RUN, hasFine as known, stateOf, fineSeat, fineFrameAt, sizeOf, val } from './vehicle-fine.js';
 import { VEHICLE_ART, viewOf, sampleRider } from './vehicle-art.js';
 import { makeCanvas, flipCanvas } from './pixel.js';
 import { riderPart, drawRider, CanvasLru } from './rider.js';
@@ -9,7 +9,17 @@ import { riderPart, drawRider, CanvasLru } from './rider.js';
 import { ARM_KEYS } from './vehicle-fine-aura.js';
 import { clothRamp } from './hero-fine-canvas.js';
 
-export { hasFine };
+// えがく 時に まちがいが 出た 絵: その 乗り物だけ これまでの 絵に もどす（画面 ぜんたいの 描画を 止めない）
+const broken = new Set();
+export const hasFine = (id) => known(id) && !broken.has(id);
+export const isBroken = (id) => broken.has(id);
+function guard(id, fn) {
+  try { return fn(); } catch (e) {
+    broken.add(id);
+    console.error('[kizuna] 乗り物の 絵', id, e);
+    return null;
+  }
+}
 
 const ORDER = [0, 3, 1, 4, 2, 5, 6, 7];
 const low = () => (globalThis.navigator?.deviceMemory || 8) <= 2;
@@ -76,8 +86,8 @@ export class MountCache {
     return null;
   }
   // 人を のせた 絵。riderOf(dir, コマ) … 人の 絵（res 8）。null なら 乗り物だけ
-  ride(id, key, riderOf, dir, time) {
-    if (!hasFine(id)) return null;
+  ride(id, key, riderOf, dir, time) { return hasFine(id) ? guard(id, () => this.draw(id, key, riderOf, dir, time)) : null; }
+  draw(id, key, riderOf, dir, time) {
     let f = fineFrameAt(id, time);
     const view = viewOf(dir);
     if (view === 'back' && (f === 6 || f === 7)) f -= 4;
@@ -92,7 +102,7 @@ export class MountCache {
     const [m, g] = n;
     if (g !== f) { const h = this.rides.get(k + g); if (h) return h; }
     // 走る 術: 人の 走る コマが まだの 間は 乗る 姿勢で 出して、おぼえない
-    if (FINE[id].run && riderOf?.run && !riderOf.run(dir, runStep(g, FINE[id]))) { const w = this.rides.get(k + 'w' + g); return w || this.rides.set(k + 'w' + g, compose(id, m, (d, q) => riderOf(d, q), dir, view, g)); }
+    if (FINE[id].run && riderOf?.run && !riderOf.run(dir, runStep(g, FINE[id]))) { const w = this.rides.get(k + 'w' + g); if (w) return w; const c = compose(id, m, (d, q) => riderOf(d, q), dir, view, g); return c && this.rides.set(k + 'w' + g, c); }
     const c = compose(id, m, riderOf, dir, view, g);
     return c && this.rides.set(k + g, c);
   }
@@ -111,7 +121,7 @@ function tintArm(c, { skin, cloth }) {
 }
 
 const D = 4; // 1マスの ドット
-const runStep = (f, F) => Math.floor(((f % RUN) / RUN) * 8 + (F.runAt || 0)) % 8; // 乗り物の 6コマ → 走る 8コマ
+const runStep = (f, F) => Math.floor(((f % RUN) / RUN) * 8 + (val(F.runAt) || 0)) % 8; // 乗り物の 6コマ → 走る 8コマ
 function compose(id, m, riderOf, dir, view, f) {
   const F = FINE[id], A = VEHICLE_ART[id], S = stateOf(f);
   const [w, h] = sizeOf(id, view, A);
@@ -127,7 +137,8 @@ function compose(id, m, riderOf, dir, view, f) {
   for (const c of [m.lo, m.hi, m.arm]) if (c) grow(c.x, c.y, c.x + c.width);
   if (part) { const px = flip ? 32 - part.x - part.w : part.x; grow(Math.floor((R.x + px) * D), Math.floor((R.y + part.y) * D), Math.ceil((R.x + px + part.w) * D)); }
   if (F.lean && view === 'side') grow(l - 30, t - 20, r + 12);
-  if (F.ghosts) { const G = F.ghosts(view); grow(l, t - Math.max(0, ...G.map((q) => -q[1])) * D, r + Math.max(0, ...G.map((q) => q[0])) * D * 0.6); }
+  const lean = view === 'side' ? Number(val(F.lean, S)) || 0 : 0, ghosts = val(F.ghosts, view) || [], roof = val(F.roof, view);
+  if (ghosts.length) { const G = ghosts; grow(l, t - Math.max(0, ...G.map((q) => -q[1])) * D, r + Math.max(0, ...G.map((q) => q[0])) * D * 0.6); }
   const pad = Math.max(-l, r - w * D) + 1;
   t -= 1;
   const c = makeCanvas(w * D + pad * 2, h * D - t);
@@ -138,14 +149,14 @@ function compose(id, m, riderOf, dir, view, f) {
   if (m.lo) x.drawImage(m.lo, m.lo.x, m.lo.y);
   if (part) {
     x.save();
-    if (F.roof !== undefined) { x.beginPath(); x.rect(-pad, F.roof * D, c.width, c.height); x.clip(); } // やねの 上に 髪が つきでない
+    if (roof !== undefined) { x.beginPath(); x.rect(-pad, roof * D, c.width, c.height); x.clip(); } // やねの 上に 髪が つきでない
     // 窓の ある 乗り物: 人は 窓の 中だけに 見える
-    const win = F.win?.(view, S);
-    if (win) { x.beginPath(); for (const W of win) { W.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](a * D, b * D)); x.closePath(); } x.clip(); }
+    const win = val(F.win, view, S);
+    if (Array.isArray(win)) { x.beginPath(); for (const W of win) { W.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](a * D, b * D)); x.closePath(); } x.clip(); }
     x.scale(2, 2); // drawRider は res 4 の ものさし
-    const X = Math.round(R.x * D) / 2, Y = Math.round(R.y * D) / 2, rows = Math.min(42, F.crop?.(view) ?? R.crop ?? 42, h - R.y), lean = view === 'side' ? F.lean?.(S) || 0 : 0;
+    const X = Math.round(R.x * D) / 2, Y = Math.round(R.y * D) / 2, rows = Math.min(42, val(F.crop, view) ?? R.crop ?? 42, h - R.y);
     if (lean) { x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.translate(X + 32, Y + 60); x.rotate(lean); x.translate(-X - 32, -Y - 60); } // まえに かたむく
-    for (const [gx, gy, a] of F.ghosts?.(view) || []) { x.globalAlpha = a; drawRider(x, rider, X + gx * 2, Y + gy * 2, rows, flip); x.globalAlpha = 1; } // 残像
+    for (const [gx, gy, a] of ghosts) { x.globalAlpha = a; drawRider(x, rider, X + gx * 2, Y + gy * 2, rows, flip); x.globalAlpha = 1; } // 残像
     drawRider(x, rider, X, Y, rows, flip);
     x.restore();
   }

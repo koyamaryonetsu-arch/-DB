@@ -96,7 +96,7 @@ test('おそい きかい・まだの 間は null（これまでの 絵）', () 
   assert.equal(m.on(), false);
   h.mode = 'auto';
   assert.equal(m.battleOn(2), false);
-  m.tooSlow();
+  for (let i = 0; i < 3; i++) m.fought(true);
   assert.equal(m.battleOn(4), false);
 });
 

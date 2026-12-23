@@ -28,6 +28,8 @@ import { monsterCanvas, monsterFine, monsterBox, monsterDrawn } from './render/m
 // 第138回: こまかい 魔物（render/mon-fine-cache.js・battle-mon.js）
 import { MONS } from './render/mon-fine-cache.js';
 import { monFrameAt, monPut, monWhite } from './battle-mon.js';
+import { allyFxKind } from './battle-allyfx.js'; // 味方の らんの しるし
+import { heavyLimit } from './frame-meter.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
 import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
@@ -104,10 +106,10 @@ import { r86aPresent } from './battle-r86a.js';
 import { R88M_SFX, R88M_HIT } from './render/battlefx-r88m.js';
 import { r88mPresent } from './battle-r88m.js';
 // 第44回の ポケモンの 技（味方の ポケモンが 敵に・敵の ポケモンが みんなに）
-import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.js';
-import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js';
+import { PK_ANIMS, PK_SFX, PK_HIT } from './render/battlefx-pokemon.js';
+import { DQ_ANIMS, DQ_SFX, DQ_HIT } from './render/battlefx-dqm.js';
 // 第48回の 大技エンジン（ためる → はなつ。render/axfx.js）: 時間は axTiming、ダメージの 数は はなって あたった ときに
-import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js';
+import { axTiming, axHoldMs, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js';
 // 第137回: 大技の うしろの 絵（敵の うしろの 背景・竜。render/axfx-back.js）
 import { drawAxBack } from './render/axfx-back.js';
 // 大技の 前に 見せる ひらめきの 時間（サーバーの 待ち時間と おなじ 数。shared/ax-time.js）
@@ -141,7 +143,7 @@ import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js';
 import { ResultSheet } from './ui/result.js';
 import { paintRare } from './ui/rarity.js';
 // 第4章の しかけ（月の鏡・まぼろしの 分身・魔神のランプ・ボスの 大技）
-import { CH4_ALLY_FX, ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js';
+import { ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（鏡のうつし身・水のろうの 絵・水の衣・光・大波・水の守りの歌）
 import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js';
 // 第5章 Step 2 の 星の番人アルゴス（見通しの目。battle-ch5.js）
@@ -279,40 +281,6 @@ const ELEM_COLORS = {
   blast: ['#ffffff', '#ffd66b', '#ff8a2a'], dark: ['#8a5ac8', '#3a2a5a', '#c8a8f0'], light: ['#ffffff', '#fff6b0', '#ffd66b'],
   bolt: ['#ffffff', '#fff6b0', '#9ad8ff'], water: ['#2f7bff', '#a8d0ff', '#e8f4ff'],
 };
-
-// みかたの まどに だす えんしゅつの しゅるい
-function allyFxKind(anim, fx, ab) {
-  const eff = ab?.effect;
-  if (eff) {
-    if (eff.type === 'heal' || eff.type === 'cure') return 'heal';
-    if (eff.type === 'revive') return 'revive';
-    if (eff.type === 'buff') return 'up';
-    if (eff.type === 'debuff') return 'down';
-    if (eff.type === 'cover') return 'shield';
-    if (eff.type === 'charge') return 'charge';
-    if (eff.type === 'status') return eff.status === 'sleep' ? 'sleep' : eff.status === 'poison' ? 'poison' : 'dark';
-  }
-  if (CH4_ALLY_FX[anim]) return CH4_ALLY_FX[anim];
-  if (PK_ALLY_FX[anim]) return PK_ALLY_FX[anim];
-  if (DQ_ALLY_FX[anim]) return DQ_ALLY_FX[anim];
-  if (axAllyFx(anim)) return axAllyFx(anim);
-  const el = fx.element;
-  if (/^bolt|gigabreak|dragon_beam/.test(anim) || el === 'bolt') return 'bolt';
-  if (anim === 'dark_slash') return 'dark';
-  if (/^fire|blast|meteor|summon/.test(anim) || el === 'fire') return 'fire';
-  if (/^ice/.test(anim) || el === 'ice' || el === 'water') return 'ice';
-  if (/^wind/.test(anim) || el === 'wind') return 'wind';
-  if (anim === 'dark1' || el === 'dark' || anim === 'void') return 'dark';
-  if (anim === 'sleep') return 'sleep';
-  if (anim === 'quake') return 'quake';
-  if (anim === 'stage' || anim === 'dance' || anim === 'hearts') return 'up';
-  if (/^heal|revive/.test(anim)) return anim === 'revive' ? 'revive' : 'heal';
-  if (anim === 'buff' || anim === 'warcry') return 'up';
-  if (anim === 'debuff') return 'down';
-  if (anim === 'guard') return 'shield';
-  if (anim === 'charge') return 'charge';
-  return 'claw';
-}
 
 const ANIM_SFX = {
   fire1: 'fire', fire2: 'fire', fire3: 'fire', fire_wave: 'fire', fire_tornado: 'fire', ice1: 'ice', ice2: 'ice', wind1: 'wind', wind2: 'wind',
@@ -1672,7 +1640,7 @@ export class BattleScene {
     // 技ごとの ちがい（男の子の 版・合体技）・2回目（ため 半分）・的の かずは サーバーと おなじ（axEventOpts）
     ev.axOpts = ev.axAnim ? axEventOpts(ev) : null;
     ev.axHold = ev.axAnim ? axHoldMs(ev.axAnim, { tempo: this.fxTempo(), ...ev.axOpts, targets: ev.axOpts.n, crit: (ev.results || []).some((r) => r.crit) }) : 0;
-    if (ev.t === 'act') this.plate(ev);
+    if (ev.t === 'act') { this.hush(); this.prevAx = !!ev.axAnim; this.plate(ev); }
     // 合体技を 使ったら、自分の キャラは 効果が わかる（サーバーでも おぼえる）
     if (ev.dual?.id && (ev.dual.m || [ev.dual.a, ev.dual.b]).some((id) => this.mine.includes(id))) {
       const me = this.game.me;
@@ -1982,7 +1950,8 @@ export class BattleScene {
       for (const p of pops.totals) {
         const t = this.c.get(p.id);
         if (!t) continue;
-        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * hitPopGap(p.n) + 260) / tempo);
+        const turn = this.turnNo;
+        setTimeout(() => { if (!this.destroyed && this.turnNo === turn) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * hitPopGap(p.n) + 260) / tempo);
       }
       // 味方が 大きな ダメージを 受けた（HPの 2わりいじょう・つうこん・ボス）: 画面が ゆれて 赤く 光る
       const bigHurt = (ev.results || []).some((r) => r.dmg > 0 && this.c.get(r.id)?.side === 'ally' && r.dmg >= (this.c.get(r.id).maxHp || 1) * 0.2);
@@ -2185,10 +2154,12 @@ export class BattleScene {
   // 細かく 描いた ボスの ために 上げて いる ときは、まず それを やめる（battleRes は そのまま）
   checkQuality(dt) {
     this.avgDt = this.avgDt ? this.avgDt * 0.9 + dt * 0.1 : 16;
-    if (this.res > 1 && this.time > 2500 && this.time - (this.resAt || 0) > 1500 && this.avgDt > 38) {
-      if (this.res > battleRes) { this.fineOff = true; if (this.monOn) MONS.tooSlow(); }
+    if (this.res > 1 && this.time > 2500 && this.time - (this.resAt || 0) > 1500 && this.avgDt > 38 && this.avgDt > heavyLimit()) {
+      // 第138回 V9: こまかい 魔物は すぐに 消さない。1だんめ … 画面の 細かさを ふつうに・のこりの コマを かかない、2だんめ … この 戦いだけ これまでの 絵
+      if (this.monOn && this.fineOff) { this.monOff = true; this.monHeavy = true; }
+      else if (this.res > battleRes) { this.fineOff = true; if (this.monOn) MONS.lite = true; }
       else battleRes = this.res - 1;
-      this.res = battleRes;
+      this.res = this.monOn && !this.monOff ? this.monRes() : battleRes;
       this.resAt = this.time;
       this.avgDt = 16;
       this.canvas.width = BW * this.res;
@@ -2272,6 +2243,13 @@ export class BattleScene {
   }
 
   // みかたの まどの うえの えんしゅつ（ひっかき・ほのお・こおり・かいふく・↑↓ など）
+  // 第138回 V9: 次の 人の 番が 来た。前の 技の「合計」と 大技の 絵の のこり（PERFECT! など）を 早く おわらせる（重なると 読めない）
+  hush() {
+    this.turnNo = (this.turnNo || 0) + 1;
+    for (const e of this.root?.querySelectorAll?.('.dmg.total') || []) e.classList.add('bye');
+    if (this.prevAx) this.fx.rush();
+  }
+
   allyFx(id, kind, delay = 0) {
     const run = () => {
       if (this.destroyed) return;
@@ -2395,12 +2373,13 @@ export class BattleScene {
     this.monOn = !this.fineOff && MONS.battleOn(this.devPx || 0) && this.enemies().some((c) => MONS.has(c.species));
     this.monAll = false;
     if (!this.monOn) return;
+    this.monUsed = true;
     const list = this.enemies(), widths = list.map((c) => monsterBox(c.species)[0] + 6);
     let k = 1;
     while (widths.reduce((s, w) => s + (w - 6) * k + 6, 0) > BW - 12 && k > 0.55) k -= 0.05;
     MONS.warm(list.map((c) => c.species), this.monRes() * k);
   }
-  monRes() { return Math.max(BRES, Math.min(FINE_RES_MAX, this.devPx || FINE_RES_MAX)); }
+  monRes() { return this.fineOff ? BRES : Math.max(BRES, Math.min(FINE_RES_MAX, this.devPx || FINE_RES_MAX)); }
 
   // 第65回: 細かく 描いた ボス（monsterFine が 1より 大きい）が いる 間の がめんの こまかさ
   fineRes() {
@@ -2464,7 +2443,7 @@ export class BattleScene {
   }
 
   draw() {
-    if (this.monOn && this.fineOff) this.monOn = false;
+    if (this.monOn && this.monOff) this.monOn = false;
     if (this.monOn) { MONS.take(); MONS.heroes.tick(); }
     // 細かく 描いた ボスが いる 間は こまかさを 2ばいに（いなく なったら もどす。キャンバスの 大きさが かわるので さいしょに）
     this.fineRes();
@@ -2752,6 +2731,7 @@ export class BattleScene {
 
   destroy() {
     this.destroyed = true;
+    if (this.monUsed && this.time > 4000) MONS.fought(!!this.monHeavy);
     MONS.trim(); // こまかい 魔物の 絵: さいきんの ものだけ のこす
     this.game.sceneAudio?.battleEnd();
     this.unbindPad?.();

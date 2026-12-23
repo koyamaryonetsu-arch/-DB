@@ -28,7 +28,7 @@ import { Weather } from './render/weather.js';
 import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
-import { MountCache, hasFine } from './render/vehicle-fine-cache.js';
+import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { MONS } from './render/mon-fine-cache.js';
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
@@ -1676,7 +1676,7 @@ export class Field {
   //   key … 人の 場所の 名前、make … こまかい 絵か null
   holdRide(key, id, make, foot = null) {
     const c = make();
-    if (!key || this.heroes.res !== 8) return c;
+    if (!key || this.heroes.res !== 8 || (!c && isBroken(id))) return c;
     const m = this.rideLast || (this.rideLast = new Map()), t = performance.now();
     let w = m.get(key);
     if (!w || w.id !== id || t - w.seen > 400) {

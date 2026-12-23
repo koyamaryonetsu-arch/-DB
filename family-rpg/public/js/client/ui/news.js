@@ -21,12 +21,15 @@ export function newsView(menu, active) {
     box.append(el('div', { class: 'muted', text: fresh.length ? `新しいお知らせが${fresh.length}こあります。\n${fresh.slice(0, 3).map((n) => `・${n.title}`).join('\n')}` : 'ゲームの新しいしくみや、アップデートのお知らせを見る。' }));
     return box;
   }
+  let m = null;
   const show = (it) => {
     const n = NEWS.find((x) => x.id === it?.value);
     detail.innerHTML = '';
     if (n) detail.append(el('div', { class: 'nb-date', text: `${newsDate(n)}　${n.title}` }), el('div', { text: n.text }));
+    // 文の 長さで 一覧の 高さが かわる: えらんだ 行が かくれないように
+    m?.scrollToSel();
   };
-  const m = menu.mkSub({ items: rows, onMove: (it) => show(it), onSelect: (it) => show(it) });
+  m = menu.mkSub({ items: rows, onMove: (it) => show(it), onSelect: (it) => show(it) });
   box.append(m.root, detail);
   // 読んだ ことに する（サーバーに 記録。キャラごと）
   const fresh = NEWS.filter((n) => !read.has(n.id)).map((n) => n.id);
