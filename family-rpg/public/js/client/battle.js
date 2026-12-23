@@ -34,7 +34,7 @@ import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
 import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
 import { warmBodies } from './render/skfx-m1-body.js';
-import { skDef } from './render/skfx-k2.js'; // 第137回 K2: 幻と 伝説の のこり（k2 → k1 の 順に さがす）
+import { skDef, foeDef } from './render/skfx-k2.js'; // 第137回 K2: 幻と 伝説の のこり（k2 → k1 の 順に さがす）
 import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { JOB2_SFX } from './render/battlefx-jobs2.js';
 // 味方に かける 技の えんしゅつを 味方の 欄に（battle-partyfx.js）
@@ -1724,6 +1724,17 @@ export class BattleScene {
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
     const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
+    // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
+    const foeK = !k1 && ev.t === 'act' && actor?.side === 'enemy' && ev.ability && !ev.axAnim && MONSTERS[actor.species]?.nushi ? foeDef(ev.ability) : null;
+    const foeAt = foeK && this.center(actor);
+    if (foeAt) {
+      const per = new Map(), hurt = allyTargets.length > 0;
+      for (const r of ev.results || []) per.set(r.id, (per.get(r.id) || 0) + 1);
+      k1T = playK1(this.fx, foeK, {
+        foe: true, user: actor.species.replace(/_w$/, ''), from: foeAt, foes: hurt ? allyTargets.map((t) => partyPt(this, t)) : [], allies: hurt ? [] : [foeAt], crit,
+        pops: Math.max(1, ...per.values()), dmg: hurt, dur: ev.dur, tempo,
+      });
+    }
     if (k1) {
       const per = new Map();
       for (const r of ev.results || []) if (r.dmg > 0 || r.miss || r.dmg === 0) per.set(r.id, (per.get(r.id) || 0) + 1);
@@ -1786,7 +1797,7 @@ export class BattleScene {
     if (anim && anim !== 'none' && allyTargets.length) {
       const kind = allyFxKind(anim, fx, ab);
       let d = lead;
-      if (!fromAlly && SPELL_ANIMS.has(anim) && !/^wind/.test(anim) && actor) {
+      if (!fromAlly && !k1T && SPELL_ANIMS.has(anim) && !/^wind/.test(anim) && actor) {
         const from = this.center(actor);
         if (from) {
           this.fx.proj(this.allyPt(allyTargets[0]).x, BH + 8, ELEM_COLORS[fx.element] || ELEM_COLORS.dark, { from, travel: 240, delay: lead, size: 4.5 });
@@ -1809,7 +1820,7 @@ export class BattleScene {
       }
       // てきの こうげきが こちらに あたる（がめんの てまえに 大きく）
       if (axT && fromAlly) d = Math.max(d, axT.hitAt);
-      if (actor?.side === 'enemy' && !pkHit) {
+      if (actor?.side === 'enemy' && !pkHit && !k1T) {
         const style = hitStyle(fx, ab, actor);
         const col = actColor('shimmy', fx, ab);
         allyTargets.forEach((t, i) => {

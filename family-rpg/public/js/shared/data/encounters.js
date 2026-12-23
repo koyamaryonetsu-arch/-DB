@@ -11,6 +11,7 @@ import { ENCOUNTERS_LAB, FIXED_LAB, ZONE_BG_LAB } from './encounters-lab.js';
 import { FIXED_FAMILY } from './encounters-family.js';
 // より道 2.0: 手配の 魔物・出会いクエストの 戦い（qv-encounters.js）
 import { FIXED_QV } from './qv-encounters.js';
+import { FIXED_NUSHI } from './monsters-nushi.js';
 // 職業クエスト 2.0: 道を ふさぐ 魔物・クエストだけの ボス（jq-encounters.js）
 import { FIXED_JQ } from './jq-encounters.js';
 import { ENCOUNTERS_CH5, FIXED_CH5, ZONE_BG_CH5 } from './encounters-ch5.js';
@@ -171,6 +172,7 @@ Object.assign(FIXED_ENCOUNTERS, FIXED_LAB);
 Object.assign(FIXED_ENCOUNTERS, FIXED_FAMILY);
 // より道 2.0（qv-encounters.js）
 Object.assign(FIXED_ENCOUNTERS, FIXED_QV);
+Object.assign(FIXED_ENCOUNTERS, FIXED_NUSHI); // 第139回 M1: 幻の主
 // 職業クエスト 2.0（jq-encounters.js）
 Object.assign(FIXED_ENCOUNTERS, FIXED_JQ);
 Object.assign(ZONE_BG, ZONE_BG_LAB);

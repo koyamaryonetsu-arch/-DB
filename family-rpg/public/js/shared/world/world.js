@@ -18,6 +18,7 @@ import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob 
 import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js';
 // より道 2.0（攻めの クエスト）: 町に 入ると 出会い・手配の 魔物（world/quests-v2.js）
 import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js';
+import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
@@ -936,6 +937,7 @@ export class GameWorld {
     const zone = MAPS[s.map].zoneAt(Math.floor(s.x), Math.floor(s.y));
     if (zone.startsWith('safe')) return;
     // より道 2.0: 手配の 魔物（パーティーの みんなで 戦う。world/quests-v2.js）
+    if (sym.nu) { nushiTouch(this, s, sym); return; } // 第139回 M1: 夜の 幻の主（world/nushi.js）
     if (sym.qv) { qvTouch(this, s, sym); return; }
     startFieldBattle(this, s, sym);
   }
@@ -1324,6 +1326,8 @@ export class GameWorld {
       tickFieldChests(this, ms, dt, players);
       // より道 2.0: 手配の 魔物（受けて いる 人が いる 間だけ 1体。world/quests-v2.js）
       qvTick(this, ms, players, dt);
+      // 第139回 M1: 夜の 地方に まれに 出る 幻の主（world/nushi.js）
+      nushiTick(this, ms, players, dt);
     }
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
@@ -1359,7 +1363,7 @@ export class GameWorld {
           const c11b = c11bSnap(this, p); // 第102回 A班: おもてと うらの 助け（ホタルが 光らせる 所）
           const c11c = c11cSnap(this, p); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
           const c11d = c11dSnap(this, p); // 第104回 A班: 音の 間（鳴らした 数・次の 台・じゅんが 光る）
-          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: qvSyms(this, p, p.night ? syms.night : syms.day), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}) });
+          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}) });
         }
       }
     }

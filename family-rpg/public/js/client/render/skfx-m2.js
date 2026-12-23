@@ -10,7 +10,7 @@ import { fire, shape } from './axfx-o12-kit.js';
 import { boltAt } from './skfx-k1-foe.js';
 import './skfx-k2-moves.js';
 import './skfx-m2-props.js';
-import { B } from './skfx-m1-body.js';
+import { B, hasBody } from './skfx-m1-body.js';
 import { withStar } from './skfx-m1.js';
 
 const fin = (t, c, d = 260) => 1 - seg(t, c.len - d, c.len - 20);
@@ -181,8 +181,8 @@ export const M2 = {
   bd_tokkyuu: ['express', 'blueflame', { bg: 'm2tekkyo', h: 520, len: 1240, r: 28, bits: 'shard', bc: '#9ae8ff' }, {
     u(x, t, c) { bg(x, t, c); const f = fin(t, c); for (let i = 0; i < 16; i++) { const v = (t / 240 + hash(i)) % 1; line(x, `M${276 - v * 330} ${8 + i * 6}L${276 - v * 330 + 46} ${8 + i * 6}`, '#c8dcff', 1.2, 0.35 * f); } },
     f(x, t, c) {
-      const f = fin(t, c), u = seg(t, 90, 900), hx = lerp(-46, 470, u * u * 0.35 + u * 0.65), y = 84 + sin(t / 34) * 0.8; for (let i = 3; i > 0; i--) { const q = hx - i * 74; if (q > -50 && q < 300) P(x, 'm2kyaku', q + 4, y + 3, 78, { a: f, r: sin(t / 40 + i) * 0.012 }); } if (hx < 320) { ribbon(x, [[hx - 20, y - 6], [hx + 60, y - 8], [hx + 110, y - 6]], 30, [COL.blueflame[0], COL.blueflame[1], null], f * 0.35, { prof: (v) => 0.2 + v * 0.8 }); B(x, c, 'm2kikan', hx, y, 86, { a: f, f: 0 }); fire(x, hx - 30, y + 27, 34, 20, t, f, { seed: 2, cols: ['#0a3ad8', '#3a9aff', '#a8ecff', '#ffffff'] }); }
-      for (let i = 0; i < 14; i++) { const t0 = 120 + i * 50, v = seg(t, t0, t0 + 620); if (v <= 0 || v >= 1) continue; const u0 = seg(t0, 90, 900), px = lerp(-46, 470, u0 * u0 * 0.35 + u0 * 0.65) + 8; mist(x, px - v * 26, y - 36 - v * 22, 8 + v * 16, '#dfeeff', (1 - v) * f * 0.8, i); }
+      const f = fin(t, c), u = seg(t, 90, 900), hx = lerp(-46, 470, u * u * 0.35 + u * 0.65), y = 84 + sin(t / 34) * 0.8, own = hasBody(c); x.save(); if (own) { x.translate(256, 0); x.scale(-1, 1); } /* 姿の 絵は 左むき: 右から 左へ 走る */ for (let i = 3; i > 0; i--) { const q = hx - i * 74; if (q > -50 && q < 300) P(x, 'm2kyaku', q + 4, y + 3, 78, { a: f, r: sin(t / 40 + i) * 0.012 }); } if (hx < 320) { ribbon(x, [[hx - 20, y - 6], [hx + 60, y - 8], [hx + 110, y - 6]], 30, [COL.blueflame[0], COL.blueflame[1], null], f * 0.35, { prof: (v) => 0.2 + v * 0.8 }); B(x, c, 'm2kikan', hx, y, 86, { a: f, f: 0, sx: own ? -1 : 1 }); fire(x, hx - 30, y + 27, 34, 20, t, f, { seed: 2, cols: ['#0a3ad8', '#3a9aff', '#a8ecff', '#ffffff'] }); }
+      for (let i = 0; i < 14; i++) { const t0 = 120 + i * 50, v = seg(t, t0, t0 + 620); if (v <= 0 || v >= 1) continue; const u0 = seg(t0, 90, 900), px = lerp(-46, 470, u0 * u0 * 0.35 + u0 * 0.65) + 8; mist(x, px - v * 26, y - 36 - v * 22, 8 + v * 16, '#dfeeff', (1 - v) * f * 0.8, i); } x.restore();
       impact(x, t, c, imp(c)); c.T.forEach((p, i) => { const s = t - c.hit - i * 36; for (let k = 0; k < 3; k++) { const v = seg(s, k * 30, 260 + k * 30); if (v > 0 && v < 1) line(x, `M${p.x - 20 + v * 40} ${p.y - 12 + k * 11}L${p.x + 14 + v * 60} ${p.y - 12 + k * 11}`, '#dff6ff', 2.2, 1 - v); } });
     },
   }],
