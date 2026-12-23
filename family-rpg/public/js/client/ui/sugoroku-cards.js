@@ -220,7 +220,7 @@ export const CARD_CSS = `
 .sgx-in { position: absolute; left: 50%; top: 22%; width: 66%; transform: translate(-50%, 30%) scale(0.2); opacity: 0; transition: transform 0.34s cubic-bezier(.2, 1.6, .4, 1), opacity 0.12s; z-index: 1; }
 .sgx-in .sgc-art { width: 100%; }
 .sgx-one.open .sgx-in { opacity: 1; transform: translate(-50%, -62%) scale(1); }
-.sgx-name { position: relative; z-index: 1; margin-top: -0.7em; padding: 0.1em 0.6em; border-radius: 1em; background: rgba(28, 14, 58, 0.94); border: 2px solid #8f86b4; font-size: clamp(12px, 3.6cqmin, 18px); line-height: 1.3; text-align: center; word-break: keep-all; overflow-wrap: anywhere; opacity: 0; transition: opacity 0.15s; }
+.sgx-name { position: relative; z-index: 1; margin-top: -0.7em; padding: 0.1em 0.4em; border-radius: 1em; background: rgba(28, 14, 58, 0.94); border: 2px solid #8f86b4; font-size: clamp(11px, 3.2cqmin, 18px); line-height: 1.3; text-align: center; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; opacity: 0; transition: opacity 0.15s; }
 .sgx-one.open .sgx-name { opacity: 1; }
 .sgx-one.on { z-index: 1; transform: scale(1.08); }
 .sgx-one.on .sgx-name { border-color: #ffd76a; color: #ffe25a; }
