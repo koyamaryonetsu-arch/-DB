@@ -13,7 +13,7 @@
 //   ・家族の 対戦 … 両方 満タン。経験値・お金は なし（記録だけ）
 //   ・負けても お金は へらない・ゲームオーバーに ならない（もとの 仲間の HP は へらない）
 //   ・おわりは battles.js の battleTick が ctx.finish（finishMon）を よぶ
-import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js';
+import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monRankFight, MON_EVEN_LV } from '../battle-monarena.js';
 import { normBattleSettings, waitOn } from '../battle.js';
 import {
   MONARENA_RANKS, MONARENA_TEAM_MAX, MONARENA_OPEN_FLAG, MON_EXP_RATE, monRankInfo, monRankOpen, monRankCleared, monChampOf, monChampName,
@@ -26,6 +26,7 @@ import { addItem, itemCount, removeItem } from '../stats.js';
 import { rewardExp, scaleExp, difficultyOf } from '../data/difficulty.js';
 import { expGain, battleCatchLv } from '../data/exp-slow.js';
 import { ensureCompanions, ensureStorage, growCompanion, noteSeen } from './party.js';
+import { monDress, monGearRows, monGearAction } from '../monarena-gear.js'; // 第142回 E: 闘技場だけの 貸し出し装備
 import { growthSummary } from './growth.js';
 import { mineOf, RESULT_MAX_MS } from './battles.js';
 import { runSteps } from './scripts.js';
@@ -73,7 +74,8 @@ export function refreshRegSnap(c) {
   if (!a.reg.length && !a.regSnap.length) return false;
   const mine = new Map(monEntries(c).map((x) => [x.e.key, x.e]));
   const keys = a.reg.length ? a.reg : a.regSnap.map((x) => x.key);
-  const snap = keys.map((k) => (mine.has(k) ? monSnapshot(mine.get(k)) : a.regSnap.find((x) => x.key === k) || null)).filter(Boolean);
+  const worn = new Map(monDress(c, keys.filter((k) => mine.has(k)).map((k) => mine.get(k))).map((e) => [e.key, e]));
+  const snap = keys.map((k) => (worn.has(k) ? monSnapshot(worn.get(k)) : a.regSnap.find((x) => x.key === k) || null)).filter(Boolean);
   setMonArena(c, { regSnap: snap });
   return true;
 }
@@ -98,8 +100,9 @@ export function monArenaStatus(world, s) {
   });
   const entries = monEntries(c);
   const has = new Set(entries.map((x) => x.e.key));
+  const row = monGearRows(c);
   const monsters = entries.map(({ e, where }) => ({
-    key: e.key, name: e.char.name, species: e.char.species, level: e.char.level || 1, ...monStatRow(e.char), where,
+    key: e.key, name: e.char.name, species: e.char.species, level: e.char.level || 1, ...row(e), where,
     color: e.char.color || undefined, plus: e.char.plus || 0, tactics: e.char.tactics || 'balanced',
   }));
   const me = s.charId || c.id;
@@ -136,8 +139,16 @@ export function monArenaAction(world, s, msg, reply) {
     case 'register': {
       const t = pickTeam(c, msg.team);
       if (!t.ok) return no(t.reason);
-      setMonArena(c, { reg: t.keys, regSnap: t.entries.map(monSnapshot).filter(Boolean), regAt: world.now() });
+      setMonArena(c, { reg: t.keys, regSnap: monDress(c, t.entries).map(monSnapshot).filter(Boolean), regAt: world.now() });
       return reply(true, '登録チームにしたよ！\n家族がいつでも、このチームと戦えるようになった', st());
+    }
+    // 第142回 E: 貸し出し装備を 見る・選ぶ・いつもの 装備に もどす（本当の 装備・持ち物は 動かさない）
+    case 'gear': case 'setGear': case 'resetGear': {
+      const t = pickTeam(c, msg.team);
+      if (!t.ok) return no(t.reason);
+      const r = monGearAction(c, t.entries, msg);
+      refreshRegSnap(c);
+      return reply(r.ok, r.text, { gear: r.gear });
     }
     case 'rank': {
       if (!c.flags?.[MONARENA_OPEN_FLAG]) return no('まだ魔物が仲間になっていないみたい');
@@ -244,7 +255,7 @@ export async function rankRun(run, s, R, keys) {
     return 'none';
   }
   // 戦いの 前に 闘技場が HP・MPを 満タンに（写し。3連戦の 間は 回復しない）
-  const fighters = t.entries.map((e) => ({ key: e.key, real: e.char, ch: monFighterChar(e.char) }));
+  const fighters = monDress(c, t.entries).map((e) => ({ key: e.key, real: e.real, ch: monFighterChar(e.char) }));
   run.batch.push(
     say(MONARENA_CALLER, `さあ、${partName(R)}の挑戦者、\n${c.name}の魔物たちの入場だ！`),
     say(null, '（受付の人が、魔物たちのHPとMPを満タンにしてくれた）'),
@@ -330,7 +341,7 @@ export async function familyRun(run, s, oppId, keys, even) {
     return 'none';
   }
   const lv = even ? MON_EVEN_LV : null;
-  const fighters = t.entries.map((e) => ({ key: e.key, real: e.char, ch: monFighterChar(e.char, { level: lv }) }));
+  const fighters = monDress(c, t.entries).map((e) => ({ key: e.key, real: e.real, ch: monFighterChar(e.char, { level: lv }) }));
   const foes = snaps.map((x) => ({ char: snapChar(x, oppId, { level: lv }), owner: oppId })).filter((x) => x.char);
   run.batch.push(
     say(MONARENA_CALLER, `さあ、家族の対戦だ！\n${c.name}の魔物たちと、${opp.name}の登録チームの勝負！`),
@@ -464,7 +475,7 @@ export function finishMon(world, ctx) {
       // レベルが 上がったら 強さを 計算しなおす（HP・MPは 今の まま）
       if (ups.length) {
         const { hp, mp, status } = f.ch;
-        f.ch = monFighterChar(f.real, { heal: false });
+        f.ch = monFighterChar({ ...f.real, equip: f.ch.equip }, { heal: false }); // 装備は 闘技場の 物の まま
         Object.assign(f.ch, { hp, mp, status });
       }
     }
