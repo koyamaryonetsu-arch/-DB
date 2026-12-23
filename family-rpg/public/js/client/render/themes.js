@@ -25,6 +25,9 @@ for (const id of [T.SNOW, T.SNOW_PATH, T.DEEP_SNOW, T.SNOW_PINE, T.SNOW_ROCK, T.
   T.RAIL, T.LEVER, T.LEVER_ON, T.PLATE, T.PLATE_ON, T.BRAZIER, T.BRAZIER_LIT, T.HOT_SPRING, T.SNOW_WALL, T.FLAME_WALL, T.ASH,
   T.MINE_BEAM, T.ICE_WALL, T.DRAGON_GATE, T.CHASM, T.RAIL_BRIDGE, T.RAIL_STOP, T.ASH_ROCK]) PART_OF_TILE[id] = 'none';
 for (const name of ['snow_top', 'snow_side', 'ice_top', 'ice_side', 'ash_top', 'ashrock_side', 'beam_side', 'gate_side', 'flame_side', 'snowrock_side']) PART_OF_EXTRA[name] = 'none';
+// 第142回 T: 宝の地図の 階段（どの 地方でも 同じ 金色・青い 灰色）
+for (const id of [T.TM_STAIRS_NEW, T.TM_STAIRS_DONE]) PART_OF_TILE[id] = 'none';
+for (const name of ['tm_new_top', 'tm_new_side', 'tm_new_step', 'tm_done_top', 'tm_done_side', 'tm_done_step']) PART_OF_EXTRA[name] = 'none';
 // 第4章の タイル（砂ばく・砂丘・砂岩・ヤシ・サボテン・日干しれんが・砂嵐・古井戸）も もとの 色の まま
 for (const id of [T.DESERT, T.DUNE, T.SANDSTONE, T.PALM, T.CACTUS, T.ADOBE, T.SANDSTORM, T.WELL_HOLE]) PART_OF_TILE[id] = 'none';
 for (const name of ['sandstone_top', 'sandstone_side', 'adobe_side', 'wall_top_adobe', 'dune_top']) PART_OF_EXTRA[name] = 'none';

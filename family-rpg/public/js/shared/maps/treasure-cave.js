@@ -666,6 +666,14 @@ function makeLayout(seed, lv, floor, floors, theme, hidden = false) {
   return { w, h, tiles: t, up, arrive, down, downArrive, hall, boss, exitGate, chests, bossChests, hiddenChest, walkable, shape };
 }
 
+// 第142回 T: 主を たおした あと、その 人が まだ 開けて いない 宝箱（卵は べつに 数える）の 数。chests … c.chests
+export function caveLeft(chests, rec) {
+  const out = { chests: 0, eggs: 0 };
+  const { floors } = caveInfo(rec.seed, rec.lv);
+  for (let f = 1; f <= floors; f++) for (const ch of buildTreasureFloor(floorMapId(rec, f))?.chests || []) if (!chests?.[ch.id]) out[ch.egg ? 'eggs' : 'chests']++;
+  return out;
+}
+
 // ───────────── マップ（MAPS に 入れる 形）─────────────
 export function buildTreasureFloor(id) {
   const p = parseFloorId(id);

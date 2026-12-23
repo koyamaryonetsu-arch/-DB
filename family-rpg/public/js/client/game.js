@@ -1,4 +1,5 @@
 // ゲーム ぜんたいの しんこう
+import { updateTreasureAsk } from './ui/treasure.js';
 import { applyHand } from './ui/hand.js';
 import { bindLayout } from './ui/layout.js';
 import { Input } from './input.js';
@@ -222,6 +223,7 @@ export class Game {
     this.input.update();
     this.input.prune();
     const inField = this.state === 'field';
+    updateTreasureAsk(this); // 第142回 T: クリアした 宝の地図を どうするか 聞く（ui/treasure.js）
     const touchEl = document.getElementById('touch');
     this.updatePad();
     const hideTouch = !(inField && this.input.touch && !this.menuOpen) || this.padShown;

@@ -24,6 +24,7 @@ import { syncTreasureGates } from './ui/treasure.js';
 import { skyNpcSprite } from './render/sky-art.js';
 import { wagonDraws } from './render/wagon.js';
 import { drawTreasureGlow } from './render/treasure-glow.js';
+import { drawStairShine, tmFlagCanvas } from './render/tiles-tmap.js'; // 第142回 T: 宝の地図の 階段
 import { Weather } from './render/weather.js';
 import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
@@ -1205,9 +1206,11 @@ export class Field {
       if (sp.x < x0 - 2 || sp.x > x1 + 2 || sp.y < y0 - 1 || sp.y > y1 + 4) continue;
       drawTreasureGlow(ctx, sp.x * TS + 8 - camX, sp.y * TS + 11 - camY, t, 1);
     }
+    for (const g of this.tmStairs(T.TM_STAIRS_NEW)) if (this.inSight(g.x, g.y, 1)) drawStairShine(ctx, g.x * TS + 8 - camX, g.y * TS + 8 - camY, t, 1);
     // ものを y の じゅんに ならべて かく
     const objs = [];
     const hasF = (f) => this.hasFlag(f);
+    for (const g of this.tmStairs(T.TM_STAIRS_DONE)) objs.push({ y: g.y + 0.1, draw: () => ctx.drawImage(tmFlagCanvas(), g.x * TS + 10 - camX, g.y * TS - 12 - camY) });
     for (const ch of m.chests) {
       if (!condOk(ch.show, hasF) || this.chestGone(ch)) continue;
       const ca = c9cChestAlpha(this, ch); // 第92回 A班: 天じょうの 宝箱・ゆかの 宝箱
@@ -1369,6 +1372,11 @@ export class Field {
       if (Math.abs(sp.x - this.me.x) > 26 || Math.abs(sp.y - this.me.y) > 26) continue;
       const p = P(sp.x + 0.5, sp.y + 0.55, 0.02);
       drawTreasureGlow(ctx, p.x, p.y, t, Math.max(0.6, p.k / 16));
+    }
+    for (const g of this.tmStairs(T.TM_STAIRS_NEW)) {
+      if (Math.abs(g.x - this.me.x) > 26 || Math.abs(g.y - this.me.y) > 26) continue;
+      const p = P(g.x + 0.5, g.y + 0.5, 0.02);
+      drawStairShine(ctx, p.x, p.y, t, Math.max(0.6, p.k / 16));
     }
     // なかまの しるし（たたかいちゅう・つうしんまち）
     const myParty = this.game.party?.id;
@@ -1917,6 +1925,11 @@ export class Field {
     const list = helper ? g.worldTreasure : (g.me?.treasureMaps || []).filter((tm) => !tm.found);
     const id = this.mapId;
     return list.filter((tm) => tm.map === id);
+  }
+
+  // 見つけた 宝の洞窟の 階段（この マップの もの。id … まだ〈TM_STAIRS_NEW〉か クリア済み〈TM_STAIRS_DONE〉）
+  tmStairs(id) {
+    return (this.map?.gates || []).filter((g) => g.tm && g.open === id && this.gateFlag(g.flag));
   }
 
   // まだ ひろって いない（光っている）きらきら

@@ -70,7 +70,7 @@ import { jqSubQuests } from '../../shared/data/job-quests.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
 import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js';
 import { memberTalk, talkFor } from '../../shared/data/party-talk.js';
-import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js';
+import { treasureRows, treasureDetail, openTreasureMap, drawTreasureDots, treasureLegend } from './treasure.js';
 // 第117回 T班: 魔物の 卵（ui/eggs.js）
 import { eggRows, eggDetail, openEgg } from './eggs.js';
 import { rareNameHtml } from './rarity.js';
@@ -2949,6 +2949,7 @@ export function renderMiniMap(game, canvas, full = false) {
     if (px + ic.width < 0 || py + ic.height < 0 || px > canvas.width || py > canvas.height) continue;
     ctx.drawImage(ic, px, py);
   }
+  drawTreasureDots(game, ctx, canvas, x0, y0, pxPer, full); // 第142回 T: 見つけた 宝の洞窟（階段の 形。まだ・クリア済み）
   drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full);
   if (m.c11c) drawC11cMini(game, ctx, x0, y0, pxPer, full); // 第103回 A班: アルゴルが 今 いる 台
   for (const o of f.others.values()) dot(o.x, o.y, o.partyId === game.party?.id ? '#ffd66b' : '#8fd0ff', full ? 3 : 2);
@@ -3107,7 +3108,7 @@ export function openWorldMap(game) {
     dif.mainMarks ? el('span', { class: 'lg' }, el('i', { class: 'qdot qmain' }), '次の行き先') : null,
     dif.subMarks ? el('span', { class: 'lg' }, el('i', { class: 'qdot sub' }), 'たのまれごと') : null,
     dif.subMarks ? el('span', { class: 'lg' }, el('i', { class: 'qdot ready' }), '報告できる') : null) : null;
-  box.append(...[head, cv, qlg, mapLegend(game)].filter(Boolean), el('div', { class: 'small muted', text: `赤い点: 自分　黄色: パーティー　青: 家族　（${game.input.touch ? 'タップで閉じる' : 'B/Xで閉じる'}）` }));
+  box.append(...[head, cv, qlg, treasureLegend(game), mapLegend(game)].filter(Boolean), el('div', { class: 'small muted', text: `赤い点: 自分　黄色: パーティー　青: 家族　（${game.input.touch ? 'タップで閉じる' : 'B/Xで閉じる'}）` }));
   document.getElementById('ui').append(back, box);
   renderMiniMap(game, cv, true);
   const iv = setInterval(() => renderMiniMap(game, cv, true), 400);
