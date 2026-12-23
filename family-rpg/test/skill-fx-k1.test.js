@@ -89,5 +89,5 @@ test('K1: ぜんぶの 技が、敵 1・3・5体、味方 1・4人、速い・�
 test('K1: 絵の 中の 字は ひらがな・カタカナ・記号だけ。battle.js は 味方の 技の 時だけ 使う', () => {
   const read = (p) => readFileSync(new URL(`../public/js/client/${p}`, import.meta.url), 'utf8');
   for (const f of ['props', 'kit', 'party', 'foe', 'table']) assert.deepEqual(kanjiProblems(read(`render/skfx-k1-${f}.js`), f), []);
-  assert.match(read('battle.js'), /const k1 = fromAlly && ev\.t === 'act' && fx\.type === 'ability' && !ev\.axAnim \? k1Def\(ev\.ability\) : null;/);
+  assert.match(read('battle.js'), /const k1 = ev\.t === 'act' && \(fx\.type === 'ability' \? fromAlly : fx\.type === 'stance' && actor\?\.side === 'ally'\) && !ev\.axAnim \? skDef\(ev\.ability, ev\.sub\) : null;/);
 });

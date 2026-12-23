@@ -27,7 +27,8 @@ import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine } from './render/monsters.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
-import { k1Def, playK1, k1Time } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
+import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
+import { skDef } from './render/skfx-k2.js'; // 第137回 K2: 幻と 伝説の のこり（k2 → k1 の 順に さがす）
 import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { JOB2_SFX } from './render/battlefx-jobs2.js';
 // 味方に かける 技の えんしゅつを 味方の 欄に（battle-partyfx.js）
@@ -1729,13 +1730,13 @@ export class BattleScene {
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
-    const k1 = fromAlly && ev.t === 'act' && fx.type === 'ability' && !ev.axAnim ? k1Def(ev.ability) : null;
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
     if (k1) {
       const per = new Map();
       for (const r of ev.results || []) if (r.dmg > 0 || r.miss || r.dmg === 0) per.set(r.id, (per.get(r.id) || 0) + 1);
       k1T = playK1(this.fx, k1, {
-        foes: enemyPts, allies: allyTargets.map((t) => partyPt(this, t)), from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, crit,
+        me: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, foes: enemyPts, allies: allyTargets.map((t) => partyPt(this, t)), from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, crit,
         pops: Math.max(1, ...per.values()), dmg: (ev.results || []).some((r) => r.dmg >= 0), dur: ev.dur, tempo, big: (this.layout || []).some((m) => m.h > 84 && !m.c.dead),
       });
     }

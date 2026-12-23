@@ -33,14 +33,14 @@ export function k1Time(def, o = {}) {
 
 // 出す。o: { foes … 敵の いち, allies … 味方の いち, from … 使った 人の いち, pops, dmg（ダメージが ある か）, dur, tempo, W, H, big（大きな ボス） }
 export function playK1(fx, def, o = {}) {
-  const M = PARTY[def.move] || FOE[def.move];
+  const M = def.M || PARTY[def.move] || FOE[def.move]; // def.M … K2（skfx-k2.js）が つくった 動き
   if (!M) return null;
   const T = k1Time(def, o), W = 256, H = 144;
   const F = o.from || { x: 46, y: H - 22 }, foes = (o.foes || []).filter((p) => Number.isFinite(p?.x + p?.y)), al = (o.allies || []).filter((p) => Number.isFinite(p?.x + p?.y));
   const mid = foes.length ? { x: foes.reduce((s, p) => s + p.x, 0) / foes.length, y: foes.reduce((s, p) => s + p.y, 0) / foes.length } : { x: W / 2, y: 78 };
   const c = {
     row: def.row, lg: def.lg, col: COL[def.col], T: foes.length ? foes : [mid], A: al.length ? al : [F], F, C: mid, all: foes.length > 1,
-    hit: T.hit, len: T.len, pops: T.pops, dmg: o.dmg !== false, sz: (foes.length > 1 ? 0.85 : 1) * (def.lg ? 1.12 : 0.96) * (o.crit ? 1.1 : 1),
+    hit: T.hit, len: T.len, pops: T.pops, dmg: o.dmg !== false, me: o.me || null, sz: (foes.length > 1 ? 0.85 : 1) * (def.lg ? 1.12 : 0.96) * (o.crit ? 1.1 : 1),
     // 主役の 小物の いち（大きな ボスが いる ときは 左上に よける）
     hx: o.big ? 48 : W / 2, hy: o.big ? 56 : 50,
   };
