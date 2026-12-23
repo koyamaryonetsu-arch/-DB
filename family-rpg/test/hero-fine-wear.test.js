@@ -33,7 +33,7 @@ test('ある 職業だけ 書く（まちがった id が ない）', () => { fo
 test('よろいに かえると 服は よろいの 絵。髪と 手の しるしは のこる', () => {
   for (const j of ['kuuchou_master', 'sword_saint', 'souri', 'ss3', 'jigoku_sensei']) for (const armor of ['iron_armor', 'wizard_robe', 'suit']) {
     const p = paintHero({}, j, { armor }, 'down', 0, 8).parts;
-    for (const k of ['torso', 'leg', 'arm', 'deco']) assert.ok(!p.includes(k), `${j} ${armor} ${k}`);
+    assert.ok(p.includes('gear') && !paintHero({}, j, { armor: 'cloth' }, 'down', 0, 8).parts.includes('gear'), `${j} ${armor}`);
     assert.ok(p.includes('hair'));
   }
   assert.ok(paintHero({}, 'kuuchou_master', { armor: 'iron_armor' }, 'down', 0, 8).parts.includes('marks'));

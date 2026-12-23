@@ -528,7 +528,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const hairO = { hat, stubble: Lk.stubble, tie: O.tie || '#e04a6a' };
   const faceO = { face: Lk.face, fem, iris: B?.iris || Lk.iris, skinBase: Lk.skinBase, skinD: Lk.skinD, browCol: B?.noBrow ? null : JH ? JH.brow : Lk.brow, grin: !!B?.grin, tired: !!B?.tired, fire: !!B?.fire, blink: mo ? mo.blink : 0 };
   // こまかい 部品（K.xx が あれば それを、なければ 今の 部品を かく）
-  const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo, job, worn: wearsJob(eq.armor), ownHat: !eq.head && wearsJob(eq.armor) }) : NO_KIT;
+  const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo, job, eq, worn: wearsJob(eq.armor), ownHat: !eq.head && wearsJob(eq.armor) }) : NO_KIT;
   if (K.body) B = K.body;
   const hatted = HD || K.hat;
   const deco = (where) => { if (K.deco) K.deco(P, where); else drawR26(cv, P, O, where); };
@@ -552,6 +552,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const P0 = mo ? mo.P0 : P;
   const rest = mo ? mo.restArm : (A) => A;
   const weapon = (A, phase) => {
+    if (mo && (P.side || P.back) && K.weapon && !mo.reach) { cv.warp = null; cv.setOff(0, 0); mo.reach = drawWeapon(cv, P0, rest(A), W, 'reach') || []; }
     G('weapon', A);
     if (mo) warmFit(cv, P0, rest(A), W, phase);
     drawWeapon(cv, P0, rest(A), W, phase);
@@ -690,6 +691,9 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     neckwear();
     if (O.usekh) drawCollar(cv, P, O);
     if (O.pack) drawPack(cv, P, O, 'back');
+    // なにも もって いない 手だけ 手まえに（こまかい 絵は 長い 髪が 手の 上に かかる）
+    const bare = () => { for (const A of P.arms) if (!held.includes(A)) hands1(A, false); };
+    if (fine) bare();
     head();
     if (K.headBack) K.headBack(P, H); else headBack(cv, P, O);
     cv.part();
@@ -702,8 +706,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (hatted) { G(hatG()); hatOn('back'); G('head'); }
     if (B) cardOr('back');
     body();
-    // なにも もって いない 手だけ 手まえに
-    for (const A of P.arms) if (!held.includes(A)) hands1(A, false);
+    if (!fine) bare();
   } else {
     const far = P.arms[0], near = P.arms[1];
     body();

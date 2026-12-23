@@ -28,7 +28,7 @@ export { cloth6, gem6, tone, bez, arc, lerp, DEG };
 const poly = (n, r0, r1, a0 = -90) => Array.from({ length: n * 2 }, (_, i) => { const a = (a0 + (i * 180) / n) * DEG, r = i % 2 ? r1 : r0; return [Math.cos(a) * r, Math.sin(a) * r]; });
 // ───────────── しるし（この ゲームの 紋章）。大きさ 1 の 形を かさねる。m: 金など  g: まんなかの 宝石 ─────────────
 // F: 点の 形  R: わ [半けい, 太さ]  D: まる [x, y, r]（宝石）
-const SHAPES = {
+export const SHAPES = {
   // きずなの 星: 5つの 光と、つなぐ わ
   star: { R: [[0.78, 0.13]], F: [poly(5, 1.12, 0.42)], D: [[0, 0.02, 0.3]] },
   // 夜明け: のぼる 日と 光の すじ

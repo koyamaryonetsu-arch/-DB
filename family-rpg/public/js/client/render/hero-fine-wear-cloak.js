@@ -28,7 +28,7 @@ function hemPattern(cv, hem, id, kind, h, C) {
         if (pts.length < 3) continue;
         const a = pts[0], b = pts[pts.length - 1];
         cv.part({ ol: t ? 'none' : 'soft', clip: id, cast: false });
-        cv.poly([[a[0] - (half ? 0 : 0.8), yAt(a[0]) + 1.2], ...pts, [b[0] + 0.8, yAt(b[0]) + 1.2]], (half ? IC : C.hot ? FH : FL)[t], { cx: 0.4, cy: 0.3 });
+        cv.poly([[a[0] - (half ? 0 : 0.8), yAt(a[0]) + 1.2], ...pts, [b[0] + 0.8, yAt(b[0]) + 1.2]], (half || C.cold ? IC : C.hot ? FH : FL)[t], { cx: 0.4, cy: 0.3 });
       }
     }
     return;

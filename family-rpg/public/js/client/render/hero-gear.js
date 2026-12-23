@@ -320,9 +320,10 @@ function frame(hx, hy, ang) {
 
 // ───────────── ぶきを かく ─────────────
 // phase: 'grip'（ての まえ に かく ほんたい）/ 'over'（ての うえ）/ 'behind'
-export function drawWeapon(cv, P, A, W, phase) {
+// phase 'reach': かかずに、手から まえの がわの ふちまでの 点（マス）だけ かえす（よこむきで 歩く・走る とき、先が えの はしで 切れない ように。hero-motion.js）
+export function drawWeapon(cv, P, A, W, phase0) {
   if (!W) return;
-  const g = groupOf(W);
+  const g = groupOf(W), phase = phase0 === 'reach' ? (g === 'claw' ? 'over' : 'grip') : phase0;
   if (phase !== (g === 'claw' ? 'over' : 'grip')) return;
   const draw = (c) => drawWeaponNow(c, P, A, W, g);
   // 大きな ぶきが えの はしから はみ出す ときは、にぎりを まんなかに すこし 小さく かく
@@ -331,6 +332,7 @@ export function drawWeapon(cv, P, A, W, phase) {
   const wide = cv.fine?.weapon ? cv.room() : null; // こまかい 武器: まわりの よはくの ぶん、大きく かける
   const key = `${wide ? `F${wide.x},${wide.y}|` : ''}${W.id}|${W.plus ? 1 : 0}|${P.side ? P.facing : P.back ? 'b' : 'f'}|${hx.toFixed(2)},${hy.toFixed(2)}|${cv.res}|${T ? `${T.sx},${T.ax}` : '-'}`;
   const s = fitScale(cv, key, draw, hx, hy, wide);
+  if (phase0 === 'reach') return REACH.get(key);
   if (s >= 1) { draw(cv); return; }
   cv.zoom(s, hx, hy);
   draw(cv);
@@ -338,7 +340,7 @@ export function drawWeapon(cv, P, A, W, phase) {
 }
 
 // ためしに よこと うえに ひろい えに かいて、はみ出す ぶんだけ ちいさく する ばいりつ（おぼえておく）
-const FIT = new Map();
+const FIT = new Map(), REACH = new Map();
 const FIT_PAD = 12;
 // wide: こまかい 武器（res 8）で つかえる よはく（マス）
 function fitScale(cv, key, draw, hx, hy, wide = null) {
@@ -364,6 +366,11 @@ function fitScale(cv, key, draw, hx, hy, wide = null) {
     if (x1 > cw - ol && gx < cw - ol) s = Math.min(s, (cw - ol - gx) / (x1 - gx));
     if (y0 < ol && gy > ol) s = Math.min(s, (gy - ol) / (gy - y0));
     if (s < 1) s = Math.max(0.55, s * 0.97);
+  }
+  if (wide && b) { // まえの がわの ふち（2ドットごと）
+    const k = cv.k, hx0 = (cv.tx(hx) - wide.ox + FIT_PAD) * k, hy0 = (cv.ty(hy) - wide.oy + FIT_PAD) * k, left = b.x0 + b.x1 < hx0 * 2, pts = [];
+    for (let y = b.y0; y <= b.y1; y += 2) { let x = left ? b.x0 : b.x1; while (x >= b.x0 && x <= b.x1 && t.m[y * t.w + x] < 0) x += left ? 1 : -1; if (x >= b.x0 && x <= b.x1) pts.push([((x - hx0) / k) * s, ((y - hy0) / k) * s]); }
+    REACH.set(key, pts);
   }
   FIT.set(key, s);
   return s;
