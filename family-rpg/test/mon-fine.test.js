@@ -11,14 +11,17 @@ import { HeroCache } from '../public/js/client/render/hero-cache.js';
 import { workerJob } from '../public/js/client/render/hero-worker.js';
 
 const ids = Object.keys(MON_FINE);
+// 幻の主（第139回）: 魔物の データが まだ 無い あいだは、設計の わくと くらべる。データが 入ったら ほかの 魔物と おなじ たしかめに なる
+const NUSHI = { nushi_ginga: [75, 70], nushi_okami: [87, 73], nushi_kame: [95, 82], nushi_sakura: [88, 94], nushi_kagami: [69, 90], nushi_tori: [96, 84], nushi_kujira: [104, 70], nushi_robo: [80, 96], nushi_ryu: [104, 86], nushi_futago: [100, 92] };
+const waiting = (id) => !MONSTERS[id] && NUSHI[id];
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
 test('どの 絵も 今の 絵と おなじ わく（大きさが かわって 見えない）で、攻撃の かたちが きまって いる', () => {
   assert.ok(ids.length >= 41, String(ids.length));
   for (const id of ids) {
     const A = MON_FINE[id];
-    assert.ok(MONSTERS[id] || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
-    assert.deepEqual(A.size, MONSTER_ART[id]?.size || monsterSize(id), id); // 進化した 仲間は 親の 絵の 大きさ × artScale
+    assert.ok(MONSTERS[id] || waiting(id) || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
+    assert.deepEqual(A.size, waiting(id) || MONSTER_ART[id]?.size || monsterSize(id), id); // 進化した 仲間は 親の 絵の 大きさ × artScale
     assert.ok(['dash', 'bite', 'swing', 'cast'].includes(A.kind), id);
     const B = monBox(id);
     assert.ok(B.h <= 1024, `${id} たかさ`); // hero-fine-canvas.js の poly の しごとば
