@@ -51,6 +51,7 @@ const CSS = `
 .mona-card .nm { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mona-card .lv { color: var(--accent); }
 .mona-card .st { color: var(--muted); white-space: nowrap; }
+.mona-card .st.more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.5em; max-width: 100%; }
 .mona-note { margin-top: 0.35em; white-space: pre-line; }
 .mona-vs { margin-bottom: 0.35em; padding: 0.2em 0.4em; border-radius: 6px; background: rgba(255, 138, 106, 0.1); border: 1px solid rgba(255, 138, 106, 0.35); }
 .mona-vs .who { color: #ff8a6a; font-weight: bold; }
@@ -122,7 +123,7 @@ function teamCards(keys, mons, focus = -1) {
       el('span', { class: 'nm', text: m.name }),
       el('span', { class: 'lv', text: `Lv${n0(m.level)}` }),
       el('span', { class: 'st', text: `HP${n0(m.hp)}` }),
-      el('span', { class: 'st more', text: `攻${n0(m.atk)}　守${n0(m.def)}` })));
+      el('span', { class: 'st more' }, el('span', { text: `攻${n0(m.atk)}` }), el('span', { text: `守${n0(m.def)}` }))));
   }
   return box;
 }
@@ -159,7 +160,7 @@ const HELLO = {
   reg: 'チームを登録する？\nそれとも、ほかのご用？',
 };
 const MAIN_HINT = {
-  rank: 'ランクFからSまで。1つのランクは、休みなしの3連戦。\n勝ち抜くと、ごほうびがもらえる。物語が進むと、上のランクが開く。',
+  rank: '「始まりの部」から順に挑戦しよう。1つの部は、休みなしの3連戦。\n勝ち抜くと、ごほうびがもらえる。物語が進むと、上の部が開く。',
   family: '家族が登録した4ひきと戦う。\n相手の魔物は、作戦で動く（相手が遊んでいない時でも戦える）。\n強さは「そのままの強さ」か「レベルをそろえる」から選べる。',
   reg: '自分の4ひきを登録しておくと、家族がいつでも、そのチームと戦える。\n登録は何回でもやり直せる。',
   live: '家族と2人で闘技場に来て、その場で申し込んで戦う。\nおたがいにコマンドを選んで戦えるよ。\n（今、準備をしているところ）',
@@ -187,7 +188,7 @@ function mainInfo(ctx, it) {
   const ranks = st.ranks || [];
   const won = ranks.filter((r) => r.cleared).length;
   box.append(
-    el('div', { class: 'bank-row' }, el('span', { text: '勝ち抜いたランク' }), el('span', { class: 'gold', text: `${won}／${ranks.length}` })),
+    el('div', { class: 'bank-row' }, el('span', { text: '勝ち抜いた部' }), el('span', { class: 'gold', text: `${won}／${ranks.length}` })),
     el('div', { class: 'bank-row' }, el('span', { text: '戦える魔物' }), el('span', { text: `${(st.monsters || []).length}ひき` })),
   );
   const v = it?.value;
@@ -272,7 +273,7 @@ function rankInfo(r) {
   const s = rankState(r);
   const box = el('div', { class: 'ct-item' });
   box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: rankName(r) }),
-    el('span', { class: `mona-rank-st ${s}`, text: s === 'locked' ? 'まだ開いていない' : s === 'cleared' ? '★勝ち抜いた' : 'ちょうせんできる' })));
+    el('span', { class: `mona-rank-st ${s}`, text: s === 'locked' ? 'まだ開いていない' : s === 'cleared' ? '★勝ち抜いた' : '挑戦できる' })));
   if (r.lv) box.append(el('div', { class: 'bank-row' }, el('span', { text: '目安のレベル' }), el('span', { class: 'gold', text: `Lv${r.lv}くらい` })));
   box.append(el('div', { class: 'bank-row' }, el('span', { text: '戦い方' }), el('span', { text: '休みなしの3連戦' })));
   if (r.hint) box.append(el('div', { class: 'mona-note small', text: s === 'locked' ? `ヒント: ${r.hint}` : r.hint }));
@@ -289,7 +290,7 @@ async function rankFlow(ctx) {
   let idx = st.ranks.findIndex((r) => rankState(r) === 'open');
   if (idx < 0) idx = Math.max(0, st.ranks.map(rankState).lastIndexOf('cleared'));
   while (!ct.closed) {
-    await ct.say('どのランクにちょうせんする？');
+    await ct.say('どの部に挑戦する？');
     const items = st.ranks.map((r, i) => {
       const s = rankState(r);
       return { value: i, label: rankName(r), right: s === 'open' ? (r.lv ? `Lv${r.lv}くらい` : '') : RANK_RIGHT[s], rightCls: s, cls: `mona-rank ${s}` };

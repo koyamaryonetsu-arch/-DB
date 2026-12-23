@@ -16,7 +16,7 @@
 import { MonArenaBattle, monFighterChar, monAllyInit, monSnapshot, snapChar, monStatRow, monRankFight, MON_EVEN_LV } from '../battle-monarena.js';
 import { normBattleSettings, waitOn } from '../battle.js';
 import {
-  MONARENA_RANKS, MONARENA_TEAM_MAX, MONARENA_OPEN_FLAG, MON_EXP_RATE, monRankInfo, monRankLabel, monRankOpen, monRankCleared, monChampOf, monChampName,
+  MONARENA_RANKS, MONARENA_TEAM_MAX, MONARENA_OPEN_FLAG, MON_EXP_RATE, monRankInfo, monRankOpen, monRankCleared, monChampOf, monChampName,
   monArenaRecord, setMonArena, noteMonClear, noteFamResult, monFirstMedalId, monFamMedalId, nextMonRepeatMedal,
 } from '../data/monarena.js';
 import { scaledRewardBonus } from '../data/treasure.js';
@@ -78,6 +78,9 @@ export function refreshRegSnap(c) {
   return true;
 }
 
+// ことばに 出す 名前は、受付の 一覧と おなじ「始まりの部」の 形
+const partName = (R) => `「${R.title}」`;
+
 // ───────────── 窓口の じょうほう ─────────────
 export function monArenaStatus(world, s) {
   const c = s.char;
@@ -86,7 +89,7 @@ export function monArenaStatus(world, s) {
   const rec = monArenaRecord(c);
   const ranks = MONARENA_RANKS.map((R, i) => {
     const o = monRankOpen(R.rank, flag, c);
-    const lock = o.ok ? '' : o.why === 'prev' ? `${monRankLabel(MONARENA_RANKS[i - 1].rank)}を勝ち抜くと、出られる` : R.lock || '（物語を進めると、開く）';
+    const lock = o.ok ? '' : o.why === 'prev' ? `${partName(MONARENA_RANKS[i - 1])}を勝ち抜くと、出られる` : R.lock || '（物語を進めると、開く）';
     return {
       rank: R.rank, name: R.title, open: o.ok, cleared: monRankCleared(c, R.rank), lv: R.lv, hint: R.hint,
       // おまけ: 王者の 魔物・伝説の部・出られない わけ・勝ちぬいた 回数
@@ -146,7 +149,7 @@ export function monArenaAction(world, s, msg, reply) {
       if (!t.ok) return no(t.reason);
       if (!canStart(world, s)) return no('今は戦えないよ');
       setMonArena(c, { team: t.keys });
-      reply(true, `${monRankLabel(R.rank)}に挑戦！`, st());
+      reply(true, `${partName(R)}に挑戦！`, st());
       startMonRun(world, s, (run) => rankRun(run, s, R, t.keys));
       return;
     }
@@ -243,14 +246,14 @@ export async function rankRun(run, s, R, keys) {
   // 戦いの 前に 闘技場が HP・MPを 満タンに（写し。3連戦の 間は 回復しない）
   const fighters = t.entries.map((e) => ({ key: e.key, real: e.char, ch: monFighterChar(e.char) }));
   run.batch.push(
-    say(MONARENA_CALLER, `さあ、${monRankLabel(R.rank)}「${R.title}」の挑戦者、\n${c.name}の魔物たちの入場だ！`),
+    say(MONARENA_CALLER, `さあ、${partName(R)}の挑戦者、\n${c.name}の魔物たちの入場だ！`),
     say(null, '（受付の人が、魔物たちのHPとMPを満タンにしてくれた）'),
     ['sfx', 'encounter'],
   );
   for (let i = 0; i < 3; i++) {
     if (i < 2) run.batch.push(say(MONARENA_CALLER, i === 0 ? '第1戦、始め！' : '第2戦！休むひまはないぞ！'));
     else {
-      run.batch.push(say(MONARENA_CALLER, `いよいよ第3戦！\n${monRankLabel(R.rank)}の王者、${monChampName(R)}の登場だ！`));
+      run.batch.push(say(MONARENA_CALLER, `いよいよ第3戦！\n${partName(R)}の王者、${monChampName(R)}の登場だ！`));
       run.batch.push(['showMon', monChampOf(R)]);
     }
     if (!(await flushOk(run))) return 'abort';
@@ -259,18 +262,18 @@ export async function rankRun(run, s, R, keys) {
     if (res !== 'win') {
       run.batch.push(...(res === 'lose'
         ? [
-          say(MONARENA_CLERK, `おつかれさん！\n${monRankLabel(R.rank)}は、第${i + 1}戦で力尽きてしまったな。`),
+          say(MONARENA_CLERK, `おつかれさん！\n${partName(R)}は、第${i + 1}戦で力尽きてしまったな。`),
           say(null, '受付の人が、魔物たちの手当てをしてくれた。\n（お金はへっていない）'),
-          say(MONARENA_CLERK, `${R.hint}\nまたちょうせんしな！`),
+          say(MONARENA_CLERK, `${R.hint}\nまた挑戦しな！`),
         ]
-        : [say(MONARENA_CLERK, '戦いが止まったようだ…。\nまたちょうせんしな！')]));
+        : [say(MONARENA_CLERK, '戦いが止まったようだ…。\nまた挑戦しな！')]));
       await flushOk(run);
       refreshRegSnap(c);
       return res;
     }
     if (i < 2) run.batch.push(say(null, `第${i + 1}戦に勝った！\n（HPとMPは、回復しないまま…次の戦いへ！）`));
   }
-  run.batch.push(['sfx', 'win'], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${monRankLabel(R.rank)}、勝ち抜きだ！！`));
+  run.batch.push(['sfx', 'win'], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${partName(R)}、勝ち抜きだ！！`));
   run.batch.push(...monClearRewards(w, s, R));
   run.batch.push(say(MONARENA_CLERK, monClearText(R.rank)));
   refreshRegSnap(c);
