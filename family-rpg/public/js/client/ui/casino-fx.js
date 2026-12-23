@@ -1,16 +1,25 @@
 // 第50回 N5: カジノの 当たりの 演出（スロット・ルーレット・ポーカー・すごろく場で つかう）
 //   celebrate(game, { level, title, sub }) … 画面の 上に コインの 雨・光・大きな 文字を 出す
-//     level: 'tiny'（光るだけ）・'small'（当たり！ 約1びょう）・'big'（大当たり！ 約2びょう）・'jackpot'（約2.6びょう）
+//     level: 'tiny'（光るだけ）・'small'（当たり！ 約1びょう）・'big'（大当たり！ 約2びょう）・'mega'（超大当たり！）・'jackpot'（いちばん 上だけの 金色。約2.6びょう）
 //     at: 文を 出す 所（省くと まどの 文の らん .cs-msg）。その らんの 上に ぴったり 出して、出ている 間は 下の 文を かくす
 //         → 題が ボタン・絵・おなじ 文に かさならない（第141回）。らんが ない まどでは 画面の まん中より すこし 上
 //   タップを じゃましない（pointer-events: none）。つぎの 勝負を はじめると stopFx() で すぐ 消える
 //   casinoSfx(game, id) … カジノだけの 音（audio.js の tone・noise で その場で 作る）
 import { el } from './dom.js';
 
-const DUR = { tiny: 700, small: 1100, big: 2100, jackpot: 2600 };
-const COINS = { tiny: 0, small: 16, big: 46, jackpot: 90 };
+const DUR = { tiny: 700, small: 1100, big: 2100, mega: 2600, jackpot: 2600 };
+const COINS = { tiny: 0, small: 14, big: 44, mega: 72, jackpot: 96 };
 let cur = null;
 
+// 第141回: 当たりの 段は 倍率だけで きまる（スロット・ポーカー・ルーレット・ダブルアップ とも おなじ）
+//   ×3〜 … small / ×9〜 … big / ×30〜 … mega / ×100〜 … jackpot（7が3つ・ファイブカード・ロイヤルストレートフラッシュ だけ）
+export function winTier(mult) {
+  if (mult >= 100) return 'jackpot';
+  if (mult >= 30) return 'mega';
+  if (mult >= 9 - 1e-9) return 'big';
+  if (mult > 1) return 'small';
+  return 'tiny';
+}
 // 当たりの 大きさ（かけた 数の 何倍 もどったか）→ level
 export function winLevel(ratio, { big = 4, jackpot = 20 } = {}) {
   if (ratio >= jackpot) return 'jackpot';
@@ -34,8 +43,10 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
   const calm = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   const cv = el('canvas', { class: 'cfx-cv' });
   const layer = el('div', { class: `cfx cfx-${level}`, 'aria-hidden': 'true' });
-  if (level === 'big' || level === 'jackpot') layer.append(el('div', { class: 'cfx-flash' }));
-  if (level === 'jackpot') layer.append(el('div', { class: 'cfx-rays' }));
+  const top = level === 'jackpot', huge = top || level === 'mega';
+  if (top) layer.append(el('div', { class: 'cfx-veil' })); // まわりを 暗くして 金色を 目立たせる
+  if (huge) layer.append(el('div', { class: 'cfx-rays' }));
+  if (level === 'big' || huge) layer.append(el('div', { class: 'cfx-flash' }));
   layer.append(cv);
   const banner = title ? el('div', { class: 'cfx-banner' }, el('div', { class: 'cfx-title', text: title }), sub ? el('div', { class: 'cfx-sub', text: sub }) : '') : null;
   if (banner) layer.append(banner);
@@ -44,6 +55,12 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
   const panel = ui.querySelector('.casino-panel');
   const said = banner ? at || panel?.querySelector('.cs-msg:not(.sg-msg)') : null;
   if (said) placeBanner(layer, banner, said, title, sub);
+  // 光の まん中は 台の 絵（スロット・カード・円ばん）。ない まどでは 画面の まん中より すこし 上
+  const pic = panel?.querySelector('.cs-reels, .pk-cards, .rl-wheel');
+  if (pic) {
+    const a = pic.getBoundingClientRect(), b = layer.getBoundingClientRect();
+    if (a.width && b.width) { layer.style.setProperty('--cfx-x', `${((a.left + a.width / 2 - b.left) / b.width) * 100}%`); layer.style.setProperty('--cfx-y', `${((a.top + a.height / 2 - b.top) / b.height) * 100}%`); }
+  }
   const lightCls = level === 'tiny' ? '' : `cfx-lights-${level}`;
   if (panel && lightCls) panel.classList.add(lightCls);
   if (sound) playWinSound(game, level);
@@ -56,7 +73,13 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
   const sz = Math.max(14, Math.min(28, Math.round(Math.min(w, h) / 22)));
   const ps = [];
   for (let i = 0; i < n; i++) {
-    const burst = level === 'jackpot' && i % 3 === 0; // 大当たりは まん中から はじける ぶんも
+    // 大きな 当たりは 左右の 下から ふきあがる ぶんも（いちばん 上は 金と 赤の 紙ふぶき つき）
+    if (huge && i % 2 === 0) {
+      const left = i % 4 === 0, up = 0.75 + Math.random() * 0.5;
+      ps.push({ x: left ? -sz : w + sz, y: h * 0.86, vx: (left ? 1 : -1) * w * (0.00022 + Math.random() * 0.00034), vy: -up * Math.sqrt(h) * 0.036, t0: Math.random() * dur * 0.45, spin: Math.random() * 6, vs: 0.01 + Math.random() * 0.02, s: sz * (0.8 + Math.random() * 0.5) });
+      continue;
+    }
+    const burst = top && i % 3 === 0; // まん中から はじける ぶんも
     const a = Math.random() * Math.PI * 2;
     const sp = 0.35 + Math.random() * 0.55;
     ps.push(burst
@@ -64,11 +87,14 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
       : { x: Math.random() * w, y: -sz - Math.random() * h * 0.5, vx: (Math.random() - 0.5) * 0.08, vy: 0.18 + Math.random() * 0.22, t0: Math.random() * dur * 0.35, spin: Math.random() * 6, vs: 0.006 + Math.random() * 0.012, s: sz * (0.7 + Math.random() * 0.6) });
   }
   const spark = Array.from({ length: n ? Math.round(n / 3) : 0 }, () => ({ x: Math.random() * w, y: Math.random() * h * 0.8, t0: Math.random() * dur * 0.8, s: 2 + Math.random() * 3 }));
+  const conf = top && !calm ? Array.from({ length: 60 }, (_, i) => ({ x: Math.random() * w, y: -20 - Math.random() * h * 0.7, vx: (Math.random() - 0.5) * 0.05, vy: 0.2 + Math.random() * 0.2, a: Math.random() * 6, k: 0.004 + Math.random() * 0.006, c: ['#ffd84a', '#fff2b0', '#ff5a72', '#ffb02a'][i % 4], s: 6 + Math.random() * 6 })) : [];
   const sprite = coinSprite();
   const t0 = performance.now();
-  let raf = 0;
+  let raf = 0, placed = 0;
   const frame = (now) => {
     const t = now - t0;
+    // このあと ボタンが かわって らんが うごいても、題は ついて いく
+    if (said && now - placed > 120) { placed = now; placeBanner(layer, banner, said, title, sub); }
     ctx.clearRect(0, 0, w, h);
     const fade = Math.min(1, Math.max(0, (dur - t) / 350));
     ctx.globalAlpha = fade;
@@ -80,6 +106,13 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
       if (y > h + p.s) continue;
       const sx = Math.abs(Math.cos(p.spin + tt * p.vs)); // くるくる まわる（よこはばが かわる）
       ctx.drawImage(sprite, x - (p.s * sx) / 2, y - p.s / 2, Math.max(1, p.s * sx), p.s);
+    }
+    for (const f of conf) {
+      const y = f.y + f.vy * t;
+      if (y < -20 || y > h + 20) continue;
+      ctx.fillStyle = f.c;
+      const sw = f.s * Math.abs(Math.cos(f.a + t * f.k)) + 1;
+      ctx.fillRect(f.x + f.vx * t + Math.sin(f.a + t * 0.002) * 14 - sw / 2, y, sw, f.s * 0.62);
     }
     // キラキラ
     ctx.fillStyle = '#fff8d0';
@@ -151,6 +184,10 @@ function coinSprite() {
 function playWinSound(game, level) {
   if (level === 'jackpot') {
     game.audio.play('jackpot');
+    casinoSfx(game, 'seven');
+    casinoSfx(game, 'shower');
+  } else if (level === 'mega') {
+    casinoSfx(game, 'fanfare');
     casinoSfx(game, 'shower');
   } else if (level === 'big') casinoSfx(game, 'fanfare');
   else if (level === 'small') game.audio.sfx('win');
@@ -168,6 +205,22 @@ export function casinoSfx(game, id) {
       [1047, 1319, 1568].forEach((f) => T(f, 0.55, { vol: 0.05, delay: 0.3, type: 'square' }));
       T(262, 0.6, { vol: 0.14, delay: 0.3, type: 'triangle' });
       [2093, 2637, 3136, 2637, 3136, 4186].forEach((f, i) => T(f, 0.12, { vol: 0.035, delay: 0.5 + i * 0.07, type: 'sine' }));
+      break;
+    // いちばん 上だけの 音: ドーン → 高い 所まで かけ上がる 鈴
+    case 'seven':
+      T(55, 0.9, { vol: 0.26, type: 'sine', slide: 38 });
+      a.noise(0.5, { vol: 0.1, type: 'lowpass', from: 900, to: 200 });
+      [523, 659, 784, 1047, 1319, 1568, 2093, 2637, 3136].forEach((f, i) => T(f, 0.5, { vol: 0.045, delay: 0.12 + i * 0.075, type: 'triangle' }));
+      [2093, 2637, 3136, 4186].forEach((f) => T(f, 1.1, { vol: 0.022, delay: 0.95, type: 'sine' }));
+      break;
+    // カチ…（リールや 玉が 回る 小さい 音）
+    case 'tick':
+      T(1250 + Math.random() * 160, 0.018, { vol: 0.02, type: 'triangle' });
+      break;
+    // はずれ（ポン…ポン。やわらかく 下がる 2つの 音）
+    case 'lose':
+      T(330, 0.16, { vol: 0.06, type: 'sine' });
+      T(262, 0.26, { vol: 0.055, delay: 0.14, type: 'sine', slide: 240 });
       break;
     // ジャラジャラ（コインが ふる）
     case 'shower':
@@ -204,13 +257,18 @@ function ensureFxStyle() {
   st.textContent = `
 #ui > .cfx { position: absolute; inset: 0; z-index: 90; pointer-events: none !important; overflow: hidden; }
 .cfx-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cfx-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 250, 220, 0.95), rgba(255, 216, 74, 0.45) 45%, rgba(255, 216, 74, 0) 75%);
-  animation: cfx-flash 0.55s ease-out forwards; }
-@keyframes cfx-flash { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
-.cfx-rays { position: absolute; left: 50%; top: 42%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; opacity: 0.35;
-  background: repeating-conic-gradient(rgba(255, 230, 120, 0.55) 0deg 8deg, rgba(255, 230, 120, 0) 8deg 20deg);
+.cfx { --cfx-x: 50%; --cfx-y: 42%; }
+.cfx-flash { position: absolute; inset: 0; background: radial-gradient(circle at var(--cfx-x) var(--cfx-y), rgba(255, 246, 200, 0.8), rgba(255, 206, 74, 0.32) 40%, rgba(255, 206, 74, 0) 70%);
+  animation: cfx-flash 0.7s ease-out forwards; }
+@keyframes cfx-flash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+.cfx-veil { position: absolute; inset: 0; background: radial-gradient(ellipse at var(--cfx-x) var(--cfx-y), rgba(40, 14, 0, 0) 26%, rgba(30, 8, 20, 0.66) 78%); animation: cfx-veil var(--cfx-dur) ease-out forwards; }
+@keyframes cfx-veil { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+.cfx-rays { position: absolute; left: var(--cfx-x); top: var(--cfx-y); width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax; opacity: 0;
+  background: repeating-conic-gradient(rgba(150, 190, 255, 0.5) 0deg 6deg, rgba(150, 190, 255, 0) 6deg 14deg, rgba(255, 150, 220, 0.5) 14deg 20deg, rgba(255, 150, 220, 0) 20deg 30deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 4%, #000 12%, transparent 46%); mask-image: radial-gradient(circle, transparent 4%, #000 12%, transparent 46%);
   animation: cfx-rays var(--cfx-dur) linear forwards; }
-@keyframes cfx-rays { 0% { transform: rotate(0) scale(0.3); opacity: 0; } 15% { opacity: 0.4; } 80% { opacity: 0.35; } 100% { transform: rotate(70deg) scale(1); opacity: 0; } }
+.cfx-jackpot .cfx-rays { background: repeating-conic-gradient(rgba(255, 226, 110, 0.85) 0deg 7deg, rgba(255, 190, 40, 0) 7deg 18deg); -webkit-mask-image: radial-gradient(circle, transparent 5%, #000 15%, transparent 62%); mask-image: radial-gradient(circle, transparent 5%, #000 15%, transparent 62%); }
+@keyframes cfx-rays { 0% { transform: rotate(0) scale(0.3); opacity: 0; } 15% { opacity: 0.5; } 80% { opacity: 0.42; } 100% { transform: rotate(60deg) scale(1); opacity: 0; } }
 .cfx-banner { position: absolute; left: 0; right: 0; top: 34%; display: flex; flex-direction: column; align-items: center; gap: 0.2em; text-align: center;
   animation: cfx-banner var(--cfx-dur) cubic-bezier(.2, 1.4, .4, 1) forwards; }
 .cfx-banner.at { right: auto; justify-content: center; gap: 0.12em; }
@@ -219,16 +277,27 @@ function ensureFxStyle() {
   text-shadow: 0 0 6px #ff9a1a, 0 0 18px #ff6a00, 3px 3px 0 #6a1a00, -2px -2px 0 #6a1a00, 2px -2px 0 #6a1a00, -2px 2px 0 #6a1a00; }
 .cfx-sub { font-size: clamp(15px, 3.6vmin, 28px); color: #fff; padding: 0.1em 0.8em; border-radius: 1em; background: rgba(40, 10, 50, 0.75); border: 2px solid #ffd84a; white-space: nowrap; }
 .cfx-small .cfx-title { font-size: clamp(24px, 6.5vmin, 52px); }
-.cfx-jackpot .cfx-title { animation: cfx-rainbow 0.45s steps(1) infinite; font-size: clamp(32px, 10.5vmin, 90px); }
-@keyframes cfx-rainbow { 0% { color: #fff3a8; } 25% { color: #ffb0e0; } 50% { color: #b0f4ff; } 75% { color: #c8ffb0; } }
+.cfx-small .cfx-title { color: #ffffff; text-shadow: 0 0 6px #4ac07a, 2px 2px 0 #14583a, -2px -2px 0 #14583a, 2px -2px 0 #14583a, -2px 2px 0 #14583a; }
+.cfx-small .cfx-sub { border-color: #6ad89a; }
+.cfx-mega .cfx-title { animation: cfx-hue 1.6s ease-in-out infinite; font-size: clamp(30px, 10vmin, 84px); text-shadow: 0 0 6px #ff5ab0, 0 0 20px #8a3aff, 3px 3px 0 #4a0a5a, -2px -2px 0 #4a0a5a, 2px -2px 0 #4a0a5a, -2px 2px 0 #4a0a5a; }
+.cfx-mega .cfx-sub { border-color: #ff9ae0; }
+@keyframes cfx-hue { 0%, 100% { color: #fff3a8; } 33% { color: #ffc0e8; } 66% { color: #c0f4ff; } }
+/* 一番上: 金の文字に光が流れる */
+.cfx-jackpot .cfx-title { font-size: clamp(32px, 10.5vmin, 90px); color: transparent; text-shadow: none;
+  background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%) 120% 0 / 220% 100% no-repeat, linear-gradient(#fffbe0 12%, #ffd84a 48%, #ff9a1a 82%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 0; filter: drop-shadow(0 0 1px #5a1a00) drop-shadow(0 2px 0 #5a1a00) drop-shadow(2px 0 0 #5a1a00) drop-shadow(-2px 0 0 #5a1a00) drop-shadow(0 0 10px rgba(255, 180, 40, 0.9));
+  animation: cfx-shine 1.3s linear 2; }
+.cfx-jackpot .cfx-sub { background: linear-gradient(#ffe88a, #f0b030); color: #4a1a00; border-color: #fff6c8; font-weight: bold; }
+@keyframes cfx-shine { from { background-position: 120% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
 @keyframes cfx-banner { 0% { transform: scale(0.2); opacity: 0; } 14% { transform: scale(1.12); opacity: 1; } 22% { transform: scale(1); } 82% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.06) translateY(-12px); opacity: 0; } }
-.casino-panel.cfx-lights-small { animation: cfx-glow 0.3s steps(2) 3; }
-.casino-panel.cfx-lights-big { animation: cfx-glow 0.24s steps(2) 8; }
-.casino-panel.cfx-lights-jackpot { animation: cfx-glow-j 0.36s steps(3) 7; }
-@keyframes cfx-glow { 0% { box-shadow: 0 0 0 3px #ffd84a, 0 0 22px 6px rgba(255, 216, 74, 0.8); } 100% { box-shadow: 0 0 0 3px #ff5a7a, 0 0 22px 6px rgba(255, 90, 122, 0.6); } }
-@keyframes cfx-glow-j { 0% { box-shadow: 0 0 0 4px #ffd84a, 0 0 30px 10px rgba(255, 216, 74, 0.9); } 33% { box-shadow: 0 0 0 4px #5ae0ff, 0 0 30px 10px rgba(90, 224, 255, 0.8); }
-  66% { box-shadow: 0 0 0 4px #ff5ad8, 0 0 30px 10px rgba(255, 90, 216, 0.8); } }
-@media (prefers-reduced-motion: reduce) { .cfx-rays { display: none; } .cfx-jackpot .cfx-title { animation: none; } }
+.casino-panel.cfx-lights-small { box-shadow: 0 0 0 3px #6ad89a, 0 0 18px 4px rgba(106, 216, 154, 0.6); }
+.casino-panel.cfx-lights-big { animation: cfx-glow 0.7s ease-in-out infinite alternate; }
+.casino-panel.cfx-lights-mega { animation: cfx-glow-m 1.1s ease-in-out infinite; }
+.casino-panel.cfx-lights-jackpot { animation: cfx-glow-j 0.8s ease-in-out infinite alternate; }
+@keyframes cfx-glow { from { box-shadow: 0 0 0 3px #ffd84a, 0 0 16px 4px rgba(255, 216, 74, 0.55); } to { box-shadow: 0 0 0 3px #ffb03a, 0 0 28px 9px rgba(255, 176, 58, 0.85); } }
+@keyframes cfx-glow-m { 0%, 100% { box-shadow: 0 0 0 4px #ff7ad0, 0 0 28px 8px rgba(255, 122, 208, 0.8); } 50% { box-shadow: 0 0 0 4px #7ac8ff, 0 0 28px 8px rgba(122, 200, 255, 0.8); } }
+@keyframes cfx-glow-j { from { box-shadow: 0 0 0 5px #ffd84a, 0 0 30px 10px rgba(255, 200, 60, 0.8); } to { box-shadow: 0 0 0 5px #fff2b0, 0 0 46px 18px rgba(255, 220, 110, 0.95); } }
+@media (prefers-reduced-motion: reduce) { .cfx-rays { display: none; } .cfx-jackpot .cfx-title, .cfx-mega .cfx-title { animation: none; } }
 `;
   document.head.append(st);
 }
