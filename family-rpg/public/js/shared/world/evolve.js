@@ -103,7 +103,7 @@ export function evolveAskSteps(e) {
     ['showMon', ch.species],
     ['sfx', 'sparkle'],
     ['say', null, `…おや？\n${ch.name}の様子が…！`],
-    ...(evolveLosesRecipe(ch.species, ch.evolveTo) ? [['say', null, `（${MONSTERS[ch.species].name}にしかできない、特別な配合がある。\n進化すると、その配合の親にはなれなくなる）`]] : []),
+    ...(evolveLosesRecipe(ch.species, ch.evolveTo) ? [['say', null, `（${MONSTERS[ch.species].name}にしかできない、特別な配合がある。\n進化すると、その配合の親になれなくなる）`]] : []),
     ['choice', `${ch.name}をどうする？`, ['みまもる', 'とめる'], [
       [['evolve', e.key, ch.evolveTo]],
       [['evolveStop', e.key]],

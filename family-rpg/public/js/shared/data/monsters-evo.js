@@ -184,8 +184,8 @@ export const FRIENDS_EVO = {
     note: '刀の達人のがいこつ。会心の一撃が出やすく、相手の攻撃を受け流して切り返す。Lv100で、もう一度進化する。',
   }),
   meifu_kensei: P({
-    rank: 'S', names: N_HONE, crit: 0.05,
-    growth: { hp: 1.2, mp: 0.9, str: 1.4, def: 1.25, agi: 1.1, mag: 0.7, heal: 0.65 },
+    rank: 'S', names: N_HONE, crit: 0.04,
+    growth: { hp: 1.15, mp: 0.9, str: 1.35, def: 1.25, agi: 1.08, mag: 0.7, heal: 0.65 },
     learn: [...HONE, [75, 'ev_muon'], [90, 'ev_sanzu'], [120, 'ev_kensei']],
     note: '死者の国の剣の達人。必ず会心になる一太刀を持つ。守りのかたい敵にも強い。',
   }),
@@ -211,7 +211,7 @@ export const FRIENDS_EVO = {
   }),
   fubuki_hime: P({
     rank: 'S', names: N_YUKI,
-    growth: { hp: 1.15, mp: 1.4, str: 0.8, def: 1.1, agi: 1.3, mag: 1.55, heal: 1.1 },
+    growth: { hp: 1.2, mp: 1.4, str: 0.75, def: 1.15, agi: 1.3, mag: 1.55, heal: 1.1 },
     learn: [...YUKI, [75, 'ev_shiroi_toiki'], [90, 'ev_fubuki_miya'], [120, 'ev_ginsekai']],
     note: 'ふぶきの姫。敵の攻撃力・素早さ・守備力を、次々に下げる。強い相手ほど、この子の出番。',
   }),
@@ -346,7 +346,7 @@ export const EVO_ABILITIES = {
   },
   ev_kensei: {
     name: '剣聖の極み', kana: 'けんせいのきわみ', kind: 'monster', mp: 28, target: 'enemy',
-    effect: { type: 'phys', mult: 0.65, hits: 5, critBonus: 0.2 },
+    effect: { type: 'phys', mult: 0.55, hits: 5, critBonus: 0.2 },
     desc: '剣の道の、一番奥の技。敵1体を、五つの太刀筋で続けて切る。どの一太刀も会心になりやすい。',
     cast: '{a}は、ゆっくりと目を開いた…。剣聖の極み！', anim: 'slash_multi',
   },
@@ -360,7 +360,7 @@ export const EVO_ABILITIES = {
   },
   ev_hinowa: {
     name: '火の輪くぐり', kana: 'ひのわくぐり', kind: 'monster', mp: 14, target: 'enemies',
-    effect: { type: 'magic', element: 'fire', base: [95, 118], thr: 65 },
+    effect: { type: 'magic', element: 'fire', base: [110, 135], thr: 65 },
     desc: '大きな火の輪をくぐり抜けて、炎をまとったまま飛び込む。敵全体に炎のダメージ。',
     cast: '「それっ！」{a}は、火の輪をくぐって飛び込んだ！', anim: 'fire_tornado',
   },
@@ -392,19 +392,19 @@ export const EVO_ABILITIES = {
   },
   ev_tsurara: {
     name: 'つららの髪飾り', kana: 'つららのかみかざり', kind: 'monster', spellLike: true, mp: 12, target: 'enemy',
-    effect: { type: 'magic', element: 'ice', base: [150, 180], thr: 75, status: { status: 'paralyze', chance: 0.25, turns: [1, 2] } },
+    effect: { type: 'magic', element: 'ice', base: [165, 195], thr: 75, status: { status: 'paralyze', chance: 0.25, turns: [1, 2] } },
     desc: '髪からぬいたつららを、するどく投げる。敵1体に氷の大ダメージ。凍って動けなくなることもある。',
     cast: '{a}は、つららの髪飾りをすっとぬいた！', anim: 'ice2',
   },
   ev_shiroi_toiki: {
     name: '白い吐息', kana: 'しろいといき', kind: 'monster', mp: 18, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [60, 75], thr: 70, breath: true }, { type: 'debuff', stat: 'atk', mult: 0.75, dur: 30, chance: 0.8 }, { type: 'debuff', stat: 'agi', mult: 0.8, dur: 30, chance: 0.6 }] },
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [75, 90], thr: 70, breath: true }, { type: 'debuff', stat: 'atk', mult: 0.75, dur: 30, chance: 0.8 }, { type: 'debuff', stat: 'agi', mult: 0.8, dur: 30, chance: 0.6 }] },
     desc: '真っ白な息を、ふうっとふきかける。敵全体に氷のダメージ。攻撃力が大きく下がり、素早さも下がりやすい。',
     cast: '{a}は、真っ白な息を、ふうっとふきかけた…。', anim: 'ice2',
   },
   ev_fubuki_miya: {
     name: 'ふぶきの宮', kana: 'ふぶきのみや', kind: 'monster', spellLike: true, mp: 28, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [120, 145], thr: 80 }, { type: 'buff', target: 'allies', stat: 'def', mult: 1.2, dur: 40 }] },
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'ice', base: [130, 155], thr: 80 }, { type: 'buff', target: 'allies', stat: 'def', mult: 1.2, dur: 40 }] },
     desc: '雪と氷のお宮を建てる。吹雪が敵全体に氷の大ダメージを与え、お宮のかべが仲間全員の守備力を上げる。',
     cast: '雪がうずまいて、大きなお宮になった！{a}の、ふぶきの宮！', anim: 'blizzard',
   },
@@ -413,7 +413,7 @@ export const EVO_ABILITIES = {
     effect: {
       type: 'multi',
       parts: [
-        { type: 'magic', element: 'ice', base: [155, 180], thr: 80 },
+        { type: 'magic', element: 'ice', base: [165, 190], thr: 80 },
         { type: 'debuff', stat: 'def', mult: 0.75, dur: 30, chance: 0.8 },
         { type: 'atbSet', sub: 35, chance: 0.5, msg: '{t}は、かちんと凍って止まった！', failMsg: '{t}は、氷をはらいのけた！' },
       ],

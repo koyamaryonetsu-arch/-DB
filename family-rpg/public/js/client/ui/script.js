@@ -5,7 +5,7 @@ import { ListMenu, askText } from './dom.js';
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
-import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
+import { monInto, fineOf } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { npcSprite } from '../field.js';
 import { reportError } from '../errlog.js';
 // 第76回: お仕事いらい板の 大きな はり紙
@@ -293,8 +293,8 @@ export class ScriptPlayer {
     const c = document.createElement('canvas');
     // こまかい え（res 4・8）も 見た目の 大きさで
     const k = Math.max(2, Math.min(5, Math.floor((160 * (src.res || 1)) / Math.max(src.width, src.height))));
-    const paint = (im) => {
-      const r = im.res || 1;
+    const paint = (im, z = 1) => {
+      const r = (im.res || 1) / z;
       c.width = im.width;
       c.height = im.height;
       c.getContext('2d').drawImage(im, 0, 0);
@@ -302,7 +302,8 @@ export class ScriptPlayer {
       c.style.height = `${(im.height / r) * k}px`;
     };
     paint(src);
-    if (!sp.startsWith('npc:')) monInto(sp, c, paint);
+    // 第139回 M1: ほかの 魔物の 絵を 大きく して いる 魔物（artScale。進化した すがた など）は、こまかい 絵も 同じ ばいで
+    if (!sp.startsWith('npc:')) monInto(sp, c, (im) => paint(im, fineOf(sp)?.k || 1));
     this.monBox = el('div', { class: 'win mon-pop' }, c);
     document.getElementById('ui').append(this.monBox);
   }

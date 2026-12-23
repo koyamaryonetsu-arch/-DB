@@ -350,7 +350,7 @@ export const M1_STAR = {
   ev_haneyasume: ['hane_pururin', '背中の白い羽（大きく広がる）'], ev_fuwafuwa: ['hane_pururin', '羽（じゅうたんになる1まいの羽根）'],
   ev_tenshi_shizuku: ['pururin_tenshi', '頭の光の輪としずく'], ev_hikarinowa: ['pururin_tenshi', '頭の光の輪（投げて、もどる）'], ev_shukufuku: ['pururin_tenshi', '全身（羽と光の輪。空からおりる）'],
   ev_mochitsuki: ['tsukimi_usagi', 'きね（両手）'], ev_tsuki_jump: ['tsukimi_usagi', '後ろ足'], ev_kine_midare: ['jugoya_usagi', 'きね'], ev_mangetsu: ['jugoya_usagi', 'きねと満月'], ev_utage: ['jugoya_usagi', '満月・月見だんご・すすき'],
-  ev_genkotsu: ['genkotsu_kinoko', '右の大きなげんこつ'], ev_houshi: ['genkotsu_kinoko', '赤い水玉のかさ（粉が出る）'], ev_daiou_genkotsu: ['kinoko_daiou', '特大のげんこつ'], ev_kinoko_koushin: ['kinoko_daiou', '旗を持ったキノコの兵隊'], ev_mori_ichigeki: ['kinoko_daiou', '右のげんこつ（森の木の力）'],
+  ev_genkotsu: ['genkotsu_kinoko', '右の大きなげんこつ'], ev_houshi: ['genkotsu_kinoko', '波の帯と星の紋のかさ（粉が出る）'], ev_daiou_genkotsu: ['kinoko_daiou', '特大のげんこつ'], ev_kinoko_koushin: ['kinoko_daiou', '旗を持ったキノコの兵隊'], ev_mori_ichigeki: ['kinoko_daiou', '右のげんこつ（森の木の力）'],
   ev_iai: ['gaikotsu_kengou', '刀と骨の手'], ev_hone_kamae: ['gaikotsu_kengou', '骨の体（残像）と刀'], ev_muon: ['meifu_kensei', '刀（音のない一本の線）'], ev_sanzu: ['meifu_kensei', '青白い舟'], ev_kensei: ['meifu_kensei', '青く光る目と刀'],
   ev_hi_taiko: ['homura_wakashu', '炎の紋の大太鼓と2本のばち'], ev_hinowa: ['homura_wakashu', '炎の体（火の輪をくぐる）'], ev_shutsujin: ['homura_taishou', '炎の紋の大うちわ'], ev_taika: ['homura_taishou', '大うちわ（横に一ふり）'], ev_homura_matsuri: ['homura_taishou', '炎のみこし'],
   ev_konayuki: ['yuki_musume', '着物の長いそで'], ev_tsurara: ['yuki_musume', 'つららの髪飾り'], ev_shiroi_toiki: ['fubuki_hime', '口（白い息）と横顔'], ev_fubuki_miya: ['fubuki_hime', '雪のお宮'], ev_ginsekai: ['fubuki_hime', '大きな雪の結晶と全身'],
