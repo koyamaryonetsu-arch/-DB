@@ -461,3 +461,14 @@ test('文字: 絵の 中の 字は ひらがな・カタカナ・記号だけ。
   assert.ok(RANKS.includes('S'));
   assert.equal(Object.keys(FRIENDS_EVO).length, 12);
 });
+
+test('進化した 仲間・配合だけの 仲間・幻の主は、宝の地図の 強さの めやす（tm-curve）に 入らない', async () => {
+  const { CURVE_SKIP, CURVE_LV_MAX } = await import('../public/js/shared/data/tm-curve.js');
+  const files = ['monsters-evo.js', 'monsters-breed8.js', 'monsters-nushi.js'];
+  for (const f of files) {
+    const mod = await import(`../public/js/shared/data/${f}`);
+    const table = Object.values(mod).find((v) => v && typeof v === 'object' && Object.values(v)[0]?.race && Object.values(v)[0]?.hp);
+    assert.ok(table, f);
+    for (const [id, m] of Object.entries(table)) assert.ok(m.lv > CURVE_LV_MAX || CURVE_SKIP.has(id), `${id} Lv${m.lv}`);
+  }
+});

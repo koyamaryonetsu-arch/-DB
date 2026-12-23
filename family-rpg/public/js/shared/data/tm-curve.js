@@ -15,7 +15,8 @@ const MAX_LV = 150;
 export const CURVE_LV_MAX = 83;
 // 第80回 C: 第8章 第2幕の Lv83 の 魔物（ケロベロス・ホネギョ）も 入れない（Lv83 の まん中が かわって、第74回に 合わせた
 //   主が Lv38〜45 で 1わり くらい 弱く〈勝ちやすく ではなく 負けやすく〉なっていた。Lv38 86% → 73%・Lv45 87% → 69%）
-export const CURVE_SKIP = new Set(['kerberos', 'bone_fish']);
+// 第139回: 進化で 生まれる 仲間（Lv50）も 入れない（Lv48〜54 の まん中が 最大 1わり かわって いた）
+export const CURVE_SKIP = new Set(['kerberos', 'bone_fish', 'hane_pururin', 'tsukimi_usagi', 'genkotsu_kinoko', 'gaikotsu_kengou', 'homura_wakashu', 'yuki_musume']);
 let table = null;
 
 // めやすに 使う 魔物（ボス・宝の洞窟の 主・メタルの ような とくべつな 魔物は 入れない）
