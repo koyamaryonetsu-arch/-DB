@@ -404,3 +404,11 @@ test('文字: 絵の 中の 字は ひらがな・カタカナ・記号だけ。
   for (const x of NUSHI) for (const w of [MONSTERS[x.sp].name, x.land, ITEMS[x.item].name]) assert.ok(!n.text.includes(w), w);
   assert.equal(Object.keys(FRIENDS_NUSHI).length, Object.keys(MONSTERS_NUSHI_FOE).length);
 });
+
+test('幻の主（Lv180まで）が いても、物語の 追いつきの 上限は 上がらない・主は 強くした 魔物と 同じ あつかい', async () => {
+  const { storyTopLv, enemyCatchLv } = await import('../public/js/shared/data/exp-slow.js');
+  const top = Math.max(...Object.entries(MONSTERS).filter(([id, m]) => !m.boss && !/^(tm|nushi)_/.test(id)).map(([, m]) => m.lv || 0));
+  assert.equal(storyTopLv(), top);
+  assert.ok(top < 150, String(top));
+  assert.equal(enemyCatchLv({ species: 'nushi_futago_w', lv: 180 }), top);
+});

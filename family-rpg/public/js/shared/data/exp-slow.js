@@ -54,12 +54,14 @@ export function levelExpMult(level) {
   return last[1];
 }
 
-// 物語の 魔物の いちばん 高い レベル（ボス・宝の洞窟の 主を のぞく。新しい 章の 魔物が ふえると 自動で 上がる）
+// 物語の 魔物の いちばん 高い レベル（ボス・宝の洞窟の 主・幻の主を のぞく。新しい 章の 魔物が ふえると 自動で 上がる）
 let topCache = 0;
+// 物語の 外の 強敵（宝の洞窟の 主・夜の 幻の主）。Lv180 の 主が いても 追いつきの 上限は 上がらない（第139回）
+const OUTSIDE = /^(tm|nushi)_/;
 export function storyTopLv() {
   if (!topCache) {
     for (const [id, m] of Object.entries(MONSTERS)) {
-      if (!m || m.boss || id.startsWith('tm_')) continue;
+      if (!m || m.boss || OUTSIDE.test(id)) continue;
       if (Number.isFinite(m.lv) && m.lv > topCache) topCache = m.lv;
     }
   }
@@ -108,7 +110,7 @@ export function enemyCatchLv(c) {
   if (!Number.isFinite(lv) || lv <= 0) return 0;
   const base = MONSTERS[c.species]?.lv;
   // 強くした（rewardK）・レベルを かえた 魔物は 物語の 魔物と しない（ひみつのダンジョンで 階と 同じ レベルの 魔物も）
-  const story = Number.isFinite(base) && Math.abs(lv - base) < 0.01 && !c.rewardK && !c.rewardExpK && !String(c.species).startsWith('tm_');
+  const story = Number.isFinite(base) && Math.abs(lv - base) < 0.01 && !c.rewardK && !c.rewardExpK && !OUTSIDE.test(String(c.species));
   return story ? lv + STORY_MARGIN : Math.min(lv, storyTopLv());
 }
 
