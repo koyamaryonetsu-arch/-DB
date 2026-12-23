@@ -118,22 +118,32 @@ export class HeroCache {
   // コマ落ちを 見はる（フィールドの 1フレームごと）。重い と わかったら true（よぶ がわが resize する）。
   // まず 画素比を もどし、それでも 重ければ 絵を 4 に する
   watch(dt) {
-    if (this.mode !== 'auto' || this.slow >= 2) return false;
+    if (this.mode !== 'auto' || this.slow >= 2 || this.steady) return false;
     // 読みこみの すぐ あと は 数えない
     if ((this.wait = (this.wait ?? 180) - 1) > 0) return false;
     this.wn = (this.wn || 0) + 1;
     if (dt > 24) this.ws = (this.ws || 0) + 1;
+    if (dt > 31 && dt < 36) this.w30 = (this.w30 || 0) + 1;
     if (this.wn < 150) return false;
     const bad = (this.ws || 0) > 90;
-    this.wn = this.ws = 0;
+    const locked = (this.w30 || 0) > 130;
+    this.wn = this.ws = this.w30 = 0;
     if (!bad) return false;
+    if (locked && this.locked && this.slow === 1) {
+      // 画素比を もどしても ぴったり 30コマの まま: 省電力で 1秒 30コマに きめられて いる。絵の せいでは ないので もとに もどす
+      this.slow = 0;
+      this.steady = true;
+      try { localStorage.removeItem(SLOW_KEY); } catch { /* */ }
+      return true;
+    }
+    this.locked = locked;
     this.slow = this.slow < 1 && this.sharper !== false ? 1 : 2;
     this.wait = 180;
     try { localStorage.setItem(SLOW_KEY, `${this.slow}:${Date.now()}`); } catch { /* */ }
     return true;
   }
   // 場所が かわった: しばらく コマ落ちを 数えない
-  settle() { this.wait = 180; this.wn = this.ws = 0; }
+  settle() { this.wait = 180; this.wn = this.ws = this.w30 = 0; }
 
   // ───── 絵を 出す ─────
   // key: 人の 場所の 名前（うごきを ずらす ため）  moving: false | true | 'run'  time: ゲームの 時計
