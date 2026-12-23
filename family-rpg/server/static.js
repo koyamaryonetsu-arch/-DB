@@ -234,7 +234,7 @@ export function slimSource(root, rel, memo = null) {
   return text;
 }
 
-// パックを 作る（家族サーバーと tools/build-site.mjs で 同じ もの）
+// パックを 作る
 export function buildPack(root, v, memo = null) {
   const manifest = { v, size: 0, files: {} };
   const pack = { v, files: {} };

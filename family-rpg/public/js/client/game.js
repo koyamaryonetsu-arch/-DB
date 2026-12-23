@@ -171,7 +171,7 @@ export class Game {
     }
   }
 
-  // 家族サーバーに つながらない（PCが 止まった など）: ひとりで遊ぶサイトを 案内する
+  // 家族サーバーに つながらない（PCが 止まった など）: 案内を 出す
   onNetStatus(st) {
     if (st === 'ok') {
       clearTimeout(this.downTimer);
@@ -185,7 +185,7 @@ export class Game {
     this.watchDown();
   }
 
-  // 家族サーバーに つながらない まま しばらく たったら、ひとりで遊ぶサイトへの 案内を 出す
+  // 家族サーバーに つながらない まま しばらく たったら、案内を 出す
   // （ゲームの 中では 長めに 待つ。スマホの 画面が 消えていた 間は 数えない）
   watchDown() {
     clearTimeout(this.downTimer);

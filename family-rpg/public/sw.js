@@ -1,14 +1,8 @@
 // 家族サーバーの ページを 開いた 時に、家の PC（家族サーバー）が 動いていなかったら、
-// ブラウザの「開けません」の かわりに「ひとりで遊ぶサイト」への 案内を 出す。
+// ブラウザの「開けません」の かわりに、どこを 見れば よいかの 案内を 出す。
 // ・ページを 開く 時（ナビゲーション）は 見るだけで、決して しまわない（古い ページが 出る ことは ない）
 // ・版つきの JS・CSS（?v=）だけ、中みの ハッシュで しまって 速く 返す（下の「パック」。加速だけ）
 // ・https（Tailscale Funnel）や この PC（localhost）で 開いた 時だけ 動く（ブラウザの きまり）
-const DEFAULT_SITE = 'https://koyamaryonetsu-arch.github.io/-DB/kizuna/';
-
-function siteUrl() {
-  const s = new URL(self.location.href).searchParams.get('site') || '';
-  return /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : DEFAULT_SITE;
-}
 
 // どこで 止まっているか（client/downreason.js と おなじ 考え方）
 // ・通信エラー … 家の PC まで とどいていない（電源・スリープ・Tailscale）。この PC（localhost）では 家族サーバーが 止まっている
@@ -30,7 +24,7 @@ function fetchNav(req, tries) {
   );
 }
 
-// ひとりで遊ぶサイト（sw.js?nav=off）では、家族サーバーの 案内は 出さない
+// ?nav=off で 登録した 時は、家族サーバーの 案内は 出さない
 const navOff = () => new URL(self.location.href).searchParams.get('nav') === 'off';
 
 self.addEventListener('fetch', (e) => {
@@ -71,7 +65,7 @@ self.addEventListener('message', (e) => {
 // ───────────── パック（はじめの 読みこみを 速く する。加速だけ） ─────────────
 // ・版ごとに「その 版の 全部の 中み」を 1つに まとめて Cache Storage に しまう（1回で 読める）
 // ・中みは ハッシュで 見分ける。版が かわっても、中みが 同じ ファイルは 取りに 行かない
-// ・しまうのは ?v= を つける 前の 中み。返す 時に ?v=<版> を つける（家族サーバー・サイトと 同じ つけかた）
+// ・しまうのは ?v= を つける 前の 中み。返す 時に ?v=<版> を つける（家族サーバーと 同じ つけかた）
 // ・ハッシュが 合わない ものは 使わない（ふつうに ネットから 読む）
 // ・index.html と ページを 開く 時（ナビゲーション）は 決して しまわない
 // ・のこすのは 今の 版と 直前の 版だけ（古い ものは そうじ）
@@ -323,7 +317,6 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 // kind: 'pc'（家の PC まで とどかない）/ 'server'（PC には とどくが 家族サーバーが 動いていない）
 function downPage(kind = 'pc') {
-  const site = esc(siteUrl());
   const what = kind === 'server'
     ? `<div class="gold">家族サーバーが動いていません</div>
   <p>家のPCにはつながりましたが、家族サーバー（黒い画面）が動いていません。</p>
@@ -368,13 +361,10 @@ function downPage(kind = 'pc') {
 <div class="win">
   <div class="logo">きずなの紋章</div>
   ${what}
-  <p>PCが使えない時は、一人で遊ぶサイトで遊べます（後で家族サーバーに合わせられます）。</p>
   <div class="row">
-    <a class="btn primary" href="${site}">📱 一人で遊ぶサイトへ</a>
-    <button class="btn" onclick="location.reload()">もう一度つなぐ</button>
+    <button class="btn primary" onclick="location.reload()">もう一度つなぐ</button>
   </div>
   <div class="small" id="note">家族サーバーが動いたら、自動でつながります</div>
-  <div class="small">${site}</div>
 </div>
 <script>
   // 家族サーバーが動いたら、ゲームのページにもどる

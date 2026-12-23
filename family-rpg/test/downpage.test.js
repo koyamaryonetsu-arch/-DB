@@ -20,7 +20,7 @@ async function swNavigate({ host = 'kizuna.taile0000.ts.net', result, results })
   const handlers = {};
   const sandbox = {
     self: {
-      location: new URL(`https://${host}/sw.js?site=${encodeURIComponent('https://example.github.io/kizuna/')}`),
+      location: new URL(`https://${host}/sw.js`),
       addEventListener: (ev, fn) => { handlers[ev] = fn; },
       skipWaiting() {},
       clients: { claim: () => Promise.resolve() },
@@ -49,7 +49,8 @@ test('止まっている 時の ページ: 家の PC まで 届かない（通�
   assert.match(pc.text, /login\.tailscale\.com\/admin\/machines/);
   // 開いている アドレス（PC の 名前を かえると アドレスも かわる）
   assert.match(pc.text, /このページのアドレス（kizuna\.taile0000\.ts\.net）/);
-  assert.match(pc.text, /example\.github\.io\/kizuna/, '一人で遊ぶサイトへの ボタン');
+  assert.match(pc.text, /もう一度つなぐ/);
+  assert.doesNotMatch(pc.text, /一人で遊ぶ|github/, 'やめた サイトへの ボタンは ない');
   // PC には とどいたが、家族サーバーが 止まっている（Tailscale が 502 を 返す）
   for (const status of [502, 503, 504]) {
     const sv = await swNavigate({ result: new Response('', { status }) });
