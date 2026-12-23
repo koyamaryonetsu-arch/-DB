@@ -18,7 +18,7 @@ export const MONSTERS_RARE = {
     resist: { bolt: 1.2, fire: 0.8, sleep: 0.5 },
     drops: { common: ['jelly', 3], rare: ['stardust_sword', 64] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_bounce_slash' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: 'ぷるりんにまたがった小さな騎士。ぷるりんと息を合わせ、はずむように切りかかってくる。',
+    desc: 'かぶとをかぶり、剣と丸いたてを持った、騎士のぷるりん。はずむように切りかかってくる。',
   },
   clockwork_knight: {
     name: 'からくり騎士', lv: 15, hp: 150, str: 56, def: 54, agi: 22, mag: 20, exp: 92, gold: 64,
@@ -68,7 +68,7 @@ export const FRIENDS_RARE = {
     growth: { hp: 1.1, mp: 0.95, str: 1.15, def: 1.2, agi: 1.05, mag: 0.85, heal: 1.1 },
     learn: [[1, 'm_bounce_slash'], [3, 'hoimi'], [6, 'sukara'], [9, 'daichi'], [12, 'behoimi'], [16, 'm_jelly_spin'], [20, 'pl_grandcross'], [25, 'sg_behoma'], [30, 'pl_judgment']],
     gear: { weapons: ['sword', 'spear', 'dagger'], armor: ['cloth', 'heavy'], shield: true, head: 'helm' },
-    note: 'ぷるりんにまたがった小さな騎士。剣・たて・かぶと・重いよろいを装備でき、回復の呪文も覚える。剣を持つと大地斬が使える。',
+    note: 'かぶとをかぶった騎士のぷるりん。剣・たて・かぶと・重いよろいを装備でき、回復の呪文も覚える。剣を持つと大地斬が使える。',
   },
   clockwork_knight: {
     rate: 1 / 32, names: ['カラクリ', 'ギアン', 'ゼンマイ', 'メカまる'],

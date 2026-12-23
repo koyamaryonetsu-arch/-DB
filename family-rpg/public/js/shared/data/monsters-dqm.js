@@ -62,7 +62,7 @@ export const MONSTERS_DQM = {
     name: 'キラーからくり', lv: 42, hp: 560, mp: 40, str: 160, def: 140, agi: 90, mag: 20, turns: 2,
     race: 'material', size: 'm', hit: 'slash', resist: { bolt: 1.4, poison: 0, sleep: 0, confuse: 0.3, ice: 0.8 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'dq_killer_slash' }, { w: 1, id: 'dq_killer_arrow' }],
-    desc: '古い王国が作った、戦いのためのからくり兵。4本の足で走り、剣と弓で、1回に2度攻撃してくる。',
+    desc: '古い王国が作った、戦いのためのからくり兵。6本の足で走り、おうぎの刃と弓で、1回に2度攻撃してくる。',
   }),
   hitokui_box: mon({
     name: 'ひとくい箱', lv: 34, hp: 380, mp: 40, str: 130, def: 100, agi: 70, mag: 40,

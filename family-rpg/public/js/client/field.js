@@ -29,6 +29,8 @@ import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine } from './render/vehicle-fine-cache.js';
+// 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
+import { MONS } from './render/mon-fine-cache.js';
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -159,10 +161,17 @@ export function trailAt(o, want) {
   return o.trail.length ? o.trail[o.trail.length - 1] : { x: o.x, y: o.y, dir: o.dir };
 }
 
+// 第138回: こまかい 魔物の いまの コマ（ない・まだ・おそい きかいは null → これまでの 2コマの 絵）
+const monSmall = (sp, lim, flip = false, seed = 0) => (MONS.heroes?.res === 8 ? MONS.smallNow(sp, lim, performance.now(), { flip, seed }) : null);
+// 地図の 上の 大きな すがた（ボス・洞窟の 主）
+const monBig = (kind, k) => (kind.startsWith('mon:') && MONS.heroes?.res === 8 ? MONS.smallNow(kind.slice(4), 0, performance.now(), { scale: k }) : null);
+
 export function followerSprite(f, dir, frame) {
   if (f.spica) return npcSprite('c9a_spica', dir, frame); // 第90回 A班: 星の子（フィールドだけの 連れ）
   if (f.algol) return npcSprite('algol', dir, frame); // 第103回 A班: アルゴル（はかりの 回ろうで いっしょに 歩く）
   if (f.mon) {
+    const g = monSmall(f.mon, FOLLOW_MAX, dir === 'right');
+    if (g) return g;
     const c = monsterCanvas(f.mon, frame, FOLLOW_MAX);
     if (dir !== 'right') return c;
     let fc = monFlip.get(c);
@@ -186,10 +195,21 @@ export function faceURL(f) {
     const fine = !f.mon && (globalThis.devicePixelRatio || 1) >= 2;
     const c = fine ? heroFace(f.look, f.job, equipKey(f.eq, f.job)) : followerSprite(f, 'down', 0);
     try { u = c.toDataURL(); } catch { u = ''; }
+    if (f.mon) fineFace(f.mon, k, u);
     if (fine && u) u += '#hero';
     faceCache.set(k, u);
   }
   return u;
+}
+// 魔物の かお: こまかい 絵が できたら、おぼえと 画面に 出て いる 絵を さしかえる
+function fineFace(sp, k, old) {
+  MONS.face(sp, FOLLOW_MAX, (c) => {
+    let u = '';
+    try { u = `${c.toDataURL()}#hero`; } catch { return; }
+    if (faceCache.get(k) === u) return;
+    faceCache.set(k, u);
+    if (old) for (const im of document.querySelectorAll('img')) if (im.src === old) im.src = u;
+  });
 }
 export function npcSprite(kind, dir, frame) {
   // 大鳥・夜の 人（render/sky-art.js）
@@ -197,6 +217,8 @@ export function npcSprite(kind, dir, frame) {
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
   if (kind.startsWith('mon:')) {
+    const g = monSmall(kind.slice(4), 20, dir === 'right');
+    if (g) return g;
     const c = monsterCanvas(kind.slice(4), frame, true);
     if (dir !== 'right') return c;
     let fc = monFlip.get(c);
@@ -258,6 +280,7 @@ export class Field {
     this.view = '2d';
     this.heroes = new HeroCache();
     this.mounts = new MountCache(this.heroes);
+    MONS.attach(this.heroes);
     // 氷の 上を すべっている（{ dx, dy, tx, ty }）・トロッコに のっている
     this.slide = null;
     this.riding = null;
@@ -1480,7 +1503,8 @@ export class Field {
       // 大きな とくべつな え（第6章の 星の木・テント・番兵・星くいのよる鳥 など）は bigNpcCanvas に ないので、ふつうの え の 大きさで
       const bigC = n.big ? bigNpcCanvas(n.sprite, Math.floor(this.time / 600) % 2) : null;
       if (bigC) {
-        const k = bigScale(n.sprite);
+        const k = bigScale(n.sprite), g = monBig(n.sprite, k);
+        if (g) { out.push({ key: 'n:' + n.id, canvas: g, x: s.x, y: s.y, scale: 1, anchor: 6, shadowScale: 3 }); continue; }
         out.push({ key: 'n:' + n.id, canvas: bigC, x: s.x, y: s.y, scale: k, anchor: 6 / k, shadowScale: 3 });
         continue;
       }
@@ -1497,7 +1521,7 @@ export class Field {
       out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
     }
     for (const s of this.syms.values()) {
-      const c0 = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+      const c0 = this.huntTint(s, monSmall(s.sp, 20, false, s.id.length % 5) || monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
       const c = s.w ? wantedCanvas(c0, s.w) : c0;
       const fly = isFlying(s.sp);
       out.push({ key: 's:' + s.id, canvas: c, x: s.x, y: s.y, flip: s.dir === 'right', anchor: 2, lift: fly ? 0.35 + Math.sin(this.time / 200) * 0.12 : 0 });
@@ -1793,8 +1817,8 @@ export class Field {
     const bigC = n.big ? bigNpcCanvas(n.sprite, Math.floor(this.time / 600) % 2) : null;
     // 大きな とくべつな え（第6章。render/ch6-art.js）は bigNpcCanvas に ないので、下の ふつうの え の 大きさで かく
     if (bigC) {
-      const c = bigC;
-      const k = bigScale(n.sprite) / (c.res || 1);
+      const g = monBig(n.sprite, bigScale(n.sprite)), c = g || bigC;
+      const k = (g ? 1 : bigScale(n.sprite)) / (c.res || 1);
       const w = Math.round(c.width * k), h = Math.round(c.height * k);
       this.drawFine(c, Math.round(s.x * TS - w / 2 - camX), Math.round(s.y * TS - h + 6 - camY), w, h);
       return;
@@ -1835,7 +1859,7 @@ export class Field {
   }
 
   drawSym(s, camX, camY) {
-    const c0 = this.huntTint(s, monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+    const c0 = this.huntTint(s, monSmall(s.sp, 20, false, s.id.length % 5) || monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
     // より道 2.0: 手配の 魔物は 光って 少し 大きい（s.w … 光の 色。render/qv-art.js）
     const c = s.w ? wantedCanvas(c0, s.w) : c0;
     const bob = isFlying(s.sp) ? Math.round(Math.sin(this.time / 200) * 2) - 4 : 0;
