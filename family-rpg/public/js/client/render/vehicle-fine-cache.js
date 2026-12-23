@@ -31,9 +31,11 @@ export class MountCache {
     this.asked = new Map(); // たのんで いる コマ → { idle, job }
     this.warm = new Set();
   }
-  ask(id, view, f, idle = false) {
+  // now … 乗って いるのに 1まいも ない: まっさきに（hero-cache.js の next）
+  ask(id, view, f, idle = false, now = false) {
     const k = `${id}|${view}|${f}`;
     const a = this.asked.get(k);
+    if (a && now) this.first(a.job);
     if (a) {
       // さきがきの 列に いる ものが いま いる: まえへ
       if (a.idle && !idle) { const i = this.heroes.later.indexOf(a.job); if (i >= 0) { this.heroes.later.splice(i, 1); this.heroes.extra.push(a.job); } a.idle = false; }
@@ -44,6 +46,12 @@ export class MountCache {
     if (this.bad?.has(k)) return;
     this.asked.set(k, { idle, job });
     (idle ? this.heroes.later : this.heroes.extra).push(job);
+    if (now) this.first(job);
+  }
+  first(job) {
+    if (job.now) return;
+    job.now = true;
+    for (const l of [this.heroes.later, this.heroes.extra]) { const i = l.indexOf(job); if (i >= 0) { l.splice(i, 1); this.heroes.extra.unshift(job); return; } }
   }
   frames(id, view) { return view === 'back' ? ORDER.slice(0, RUN) : ORDER; }
   // えらんで いる 乗り物: 手が あいた 時に 3つの むきを さきに かいて おく（走りだした 時に すぐ 出る）
@@ -71,9 +79,10 @@ export class MountCache {
     const k = `${id}|${key}|${dir}|`;
     const hit = this.rides.get(k + f);
     if (hit) return hit;
+    const n = this.near(id, view, f);
+    if (!n) this.ask(id, view, stateOf(f).f, false, true);
     for (const q of this.frames(id, view)) this.ask(id, view, q);
     if (f >= 8) this.ask(id, view, f);
-    const n = this.near(id, view, f);
     if (!n) return null;
     const [m, g] = n;
     if (g !== f) { const h = this.rides.get(k + g); if (h) return h; }
