@@ -7,8 +7,8 @@ import { fineOf } from '../public/js/client/render/mon-fine-cache.js';
 
 const ids = Object.keys(D2);
 
-test('63びきが 登録されて いて、有名な 作品に 近い 1ぴきは 今の 絵の まま', () => {
-  assert.equal(ids.length, 63);
+test('92ひきが 登録されて いて、有名な 作品に 近い 1ぴきは 今の 絵の まま', () => {
+  assert.equal(ids.length, 92);
   for (const id of ids) assert.ok(hasMonFine(id), id);
   assert.equal(fineOf('sky_guard'), null);
 });
