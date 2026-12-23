@@ -155,6 +155,7 @@ export function buildCasinoMaps() {
   const slot = (id, x, script) => npc(id, 'スロットマシン', [x, 1], 'slot', script);
   maps.casino = {
     id: 'casino', name: 'カモメ港のカジノ', kind: 'dungeon', bgm: 'casino', dark: false, indoor: true,
+    theme: 'casino', room: 'casino', // 第141回: 色（themes.js）と 2.5D の こまかい へや（render/room-casino.js）
     w: c.w, h: c.h, tiles: c.tiles, gates: [],
     npcs: [
       // スロット（左は 1枚から、右は 10枚から）
@@ -189,6 +190,7 @@ export function buildCasinoMaps() {
   const sg = parseRows(SUGOROKU_ROWS);
   maps.sugoroku_hall = {
     id: 'sugoroku_hall', name: 'すごろく場', kind: 'dungeon', bgm: 'casino', dark: false, indoor: true,
+    theme: 'casino_hall', room: 'hall',
     w: sg.w, h: sg.h, tiles: sg.tiles, gates: [],
     npcs: [
       npc('sg_clerk', 'すごろく場の受付', [7.5, 1], 'casino_clerk', 'sugoroku_desk'),

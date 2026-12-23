@@ -1,4 +1,5 @@
 // マップの タイル（16×16 ドット）を プログラムで かく
+import { TMAP_PAINTERS } from './tiles-tmap.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { hash2 } from '../../shared/rng.js';
 import { Painter, shade, prand } from './pixel.js';
@@ -513,6 +514,8 @@ Object.assign(painters, EARTH_PAINTERS);
 Object.assign(painters, CASTLE_PAINTERS);
 // 第5章 Step 9「星のない広間」（render/tiles-top.js）
 Object.assign(painters, TOP_PAINTERS);
+// 第142回 T: 宝の地図の 階段（render/tiles-tmap.js）
+Object.assign(painters, TMAP_PAINTERS);
 // 第6章 Step 1・2「時の砂時計」（render/tiles-ch6.js）
 Object.assign(painters, CH6_PAINTERS);
 // ピラミッドの 中の かがり火は 金色の 台（mask 4。tiles-ch4.js の ch4Mask）
