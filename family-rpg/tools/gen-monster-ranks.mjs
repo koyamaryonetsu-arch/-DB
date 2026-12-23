@@ -66,11 +66,15 @@ import { ENCOUNTERS_C13B } from '../public/js/shared/data/encounters-c13b.js';
 import { ENCOUNTERS_C13C } from '../public/js/shared/data/encounters-c13c.js';
 // 第4部 第2章 第4幕 B班（まんなかの湖・四つ角の塔）
 import { ENCOUNTERS_C13D } from '../public/js/shared/data/encounters-c13d.js';
+// 第4部 第3章 第1幕 B班（谷の道・空っぽの大倉）
+import { ENCOUNTERS_C14A } from '../public/js/shared/data/encounters-c14a.js';
 import { MONSTER_FRIENDS, JOIN_TIERS, joinTier, RANKS } from '../public/js/shared/data/companions.js';
 // 第120回 Z班: 第4部 第1章の 出現表（第4部 第1章 第1幕 B班が ENCOUNTERS_C12A を 足した）
 export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12C, ENCOUNTERS_C12D];
 // 第4部 第2章 第1幕 B班: 第4部 第2章の 出現表（四つの王国。幕を 足す ときは ここに 足す）
 export const PART4_C2_TABLES = [ENCOUNTERS_C13A, ENCOUNTERS_C13B, ENCOUNTERS_C13C, ENCOUNTERS_C13D];
+// 第4部 第3章 第1幕 B班: 第4部 第3章の 出現表（わけあう日。幕を 足す ときは ここに 足す）
+export const PART4_C3_TABLES = [ENCOUNTERS_C14A];
 
 // 章の まとまり（どの 章の 出現表か。テストの「どの 章にも F〜C」にも 使う）
 const CHAPTER_SRC = [
@@ -93,6 +97,8 @@ const CHAPTER_SRC = [
   ['第4部 第1章', PART4_C1_TABLES],
   // 第4部 第2章（四つの王国。第1幕 ハーベスタへの 道・大食料庫・森の 洞窟）
   ['第4部 第2章', PART4_C2_TABLES],
+  // 第4部 第3章（わけあう日。第1幕 谷の道・空っぽの大倉）
+  ['第4部 第3章', PART4_C3_TABLES],
 ];
 // 章の まとまりの 名前（出現表が まだ ない 章は 出さない ＝ test/monsters-r43a.test.js の「どの 章にも F〜C」に まだ 入らない）
 export const BANDS = ['第1・2章', ...CHAPTER_SRC.filter(([, list]) => list.length).map(([band]) => band)];

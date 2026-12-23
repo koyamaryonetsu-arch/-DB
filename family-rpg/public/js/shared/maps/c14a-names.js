@@ -1,12 +1,14 @@
 // 第4部 第3章 第1幕「霧の向こう」の A班（世界と 物語）の 名前（第140回 A班）
 // ※ ネタバレ注意（docs/plan-part4.md の 16）。maps/c14a-flags.js（幕の 線・戦い・曲・題）に ない、A班の マップ・宝箱・小さな しるし
-// ほかの ファイルを 読まない（maps・data・world・client・tools・test の どこからでも 読める）
+// c14a-flags.js の ほかは 読まない（maps・data・world・client・tools・test の どこからでも 読める）
 // ※ フラグ・id は 幕が 開いた あと セーブに のこるので かえない
 //
 // 遊ぶ 流れ（くわしくは data/story-c14a.js）:
 //   0 湖の 南の 岸（霧の 前の 石の 台・題の 画面。c14a_start）→ 1 四つの 国の おみやげ集め（すきな じゅん。c14a_g_*・c14a_gifts）
 //   → 2 台に のせると 霧が 晴れる（c14a_open）→ 谷の 道 → だれも いない 村 → 3 ひとりの 子（c14a_child）
 //   → 4 空っぽの 大倉 1〜3階（台に 物を のせると とびら・中ボス c14a_rat）→ 5 屋根うら（ボス c14a_piper）→ 6 夜の 食卓（c14_act1）
+
+import { C14A_SHOWMON } from './c14a-flags.js';
 
 // ───── マップの ID ─────
 export const C14A_MAP = {
@@ -49,9 +51,9 @@ export const C14A_GIFT_SHORT = { water: '水', bread: 'パン', lamp: 'ランプ
 export const C14A_PLATES = 412; // 食卓の お皿の 数（台本の 文と 合わせる）
 
 // ───── 人・魔物の 絵（C班。ない 間は client/render/c14a-npc-art.js の かり）─────
-export const C14A_ART = { child: 'c14a_owan', rat: 'c14ax_bigrat', piper: 'c14a_piper_npc' };
+export const C14A_ART = { child: 'c14a_owan', rat: 'mon:c14a_bigrat', piper: 'c14a_piper_npc' };
 // 台本の showMon で 出す 魔物の id（B班・C班の 物が ある 時だけ 出す）
-export const C14A_BOSS_MON = { rat: 'c14a_bigrat', piper: 'c14a_piper' };
+export const C14A_BOSS_MON = C14A_SHOWMON;
 
 // ───── おみやげの お願いの 人・しらべる 所（だいほんは data/story-c14a-gifts.js）─────
 export const C14A_SPRING_WOMAN = '水くみ番のイズミ';

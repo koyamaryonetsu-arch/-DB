@@ -13,10 +13,10 @@ import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js';
+import { C14A_SHOP_ADD, C14A_SHOP_TOOLS } from '../data/items-c14a.js';
 import { LAKE_POS13D } from './c13d-rows.js';
 import { C13D_GANG_NAMES, C13D_GANG_ART } from './c13d-names.js';
-import { C14A, C14A_NEED, C14A_GIFT, C14A_TRACKS, C14A_TABLE } from './c14a-flags.js';
+import { C14A, C14A_NEED, C14A_GIFT, C14A_TRACKS, C14A_TABLE, C14A_SHOP_OPEN } from './c14a-flags.js';
 import {
   C14A_MAP, C14A_MAP_IDS, C14A_STORE_MAPS, C14A_LAKE, C14A_KEY, C14A_MARK, C14A_ASK, C14A_ART, C14A_PLACES,
   C14A_ROAD_NAME, C14A_TOWN_NAME, C14A_STORE_NAME, C14A_CHILD, C14A_RAT, C14A_RAT_FULL, C14A_PIPER_FULL, C14A_SPRING_WOMAN, C14A_LAMPKID,
@@ -66,12 +66,14 @@ function putChests(m, rows) {
   cells14a(rows, 'c').forEach((p, i) => { if (ids[i]) m.chests.push(chestOf(ids[i], m.id, p.x, p.y)); });
 }
 
-// ───── 店（ポケット団の 屋台。ランク 18 の 下じき）─────
-// ★ B班の ランク 18 の 品（data/items-c14a.js の C14A_STALL_ARMS・C14A_STALL_TOOLS）が できたら、ここの 2つを さしかえる（今は ランク 17 の 品）
-const STALL_ARMS = [...C13A_TOWN_ARMS];
-const STALL_TOOLS = [...C13A_TOWN_TOOLS];
+// ───── 店（ポケット団の 屋台。ランク 18 の 品 … data/items-c14a.js）─────
 if (!SHOPS.c14a_stall) {
-  SHOPS.c14a_stall = { name: 'ポケット屋', kind: 'general', keeper: C13D_GANG_NAMES.boss, hello: '四つの国の、いい物ばかりよ！\n…ちゃんと、買ってきた物だからね。', items: [...STALL_ARMS, ...STALL_TOOLS] };
+  SHOPS.c14a_stall = { name: 'ポケット屋', kind: 'general', keeper: C13D_GANG_NAMES.boss, hello: '四つの国の、いい物ばかりよ！\n…ちゃんと、買ってきた物だからね。', items: [...C14A_SHOP_ADD, ...C14A_SHOP_TOOLS] };
+}
+// 四つの 国の 武具屋にも、第3章が 始まったら ならぶ（谷へ 行く 前に そろえられる）
+for (const id of ['c12c_city_arms', 'c13a_town_arms', 'c13b_town_arms', 'c13c_town_arms']) {
+  const shop = SHOPS[id];
+  if (shop && !(shop.more || []).some((e) => e.show?.all?.[0] === C14A_SHOP_OPEN)) (shop.more ||= []).push({ show: { all: [C14A_SHOP_OPEN] }, items: [...C14A_SHOP_ADD], hello: 'いらっしゃい！\n霧の谷へ行くなら、朝霧の品は、どうだい？' });
 }
 
 const tableOr = (t, safe) => (ENCOUNTER_TABLES[t] ? t : safe);
@@ -86,6 +88,8 @@ const base = (id, name, kind, t, extra) => ({
   npcs: [], chests: [], signs: [], warps: [], triggers: [], actions: [], sparkles: [], roofs: [], links: [], labels: [],
   areaName: () => name, spawnCounts: {}, noExplore: true, c9dShowAll: true, zoneAt: () => 'safe:c14a', dark: false, ...extra,
 });
+// 谷の まわりは 海で なく 霧（2.5D … 雲の海の タイル・2D … 白っぽい 色）
+const FOG_AROUND = { outside: 'cloud', bg2d: '#dfe6f2', sky3d: { bg: '#e6ecf6' } };
 const at = (rows) => (x, y) => rows[y]?.[x];
 const finish = (m) => { m.gateAt = new Map(m.gates.map((g) => [g.y * m.w + g.x, g])); };
 const act = (m, x, y, script, show) => m.actions.push({ x, y, script, ...(show ? { show } : {}) });
@@ -96,7 +100,7 @@ const ROAD_WALK = new Set(['.', ',', '"', '=', 'c', '~']);
 function buildRoad() {
   const rows = ROAD_ROWS14A;
   const t = parseRows16(rows, ROAD_LEGEND);
-  const m = base(C14A_MAP.road, C14A_ROAD_NAME, 'field', t, { bgm: C14A_TRACKS.road, ground: T.C14A_GRASS });
+  const m = base(C14A_MAP.road, C14A_ROAD_NAME, 'field', t, { bgm: C14A_TRACKS.road, ground: T.C14A_GRASS, ...FOG_AROUND });
   const P = ROAD_POS14A;
   for (const p of P.north) warp(m, p, C14A_LAKE, { x: LAKE_POS14A.back.x + (p.x - P.north[0].x), y: LAKE_POS14A.back.y }, 'up');
   for (const p of P.south) warp(m, p, C14A_MAP.town, { x: TOWN_POS14A.arrive.x + (p.x - P.south[0].x), y: TOWN_POS14A.arrive.y }, 'down');
@@ -128,7 +132,7 @@ function buildTown() {
   const P = TOWN_POS14A;
   // 大皿の 台（2×2）
   for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) t.tiles[(P.big.y + y) * t.w + P.big.x + x] = BIG[y][x];
-  const m = base(C14A_MAP.town, C14A_TOWN_NAME, 'town', t, { bgm: C14A_TRACKS.town, ground: T.C14A_GRASS });
+  const m = base(C14A_MAP.town, C14A_TOWN_NAME, 'town', t, { bgm: C14A_TRACKS.town, ground: T.C14A_GRASS, ...FOG_AROUND });
   for (const p of P.north) warp(m, p, C14A_MAP.road, { x: ROAD_POS14A.townBack.x + Math.min(1, p.x - P.north[0].x), y: ROAD_POS14A.townBack.y }, 'up');
   for (const p of P.storeDoor) {
     m.gates.push({ x: p.x, y: p.y, open: T.DOOR, flag: C14A.child });
@@ -148,6 +152,7 @@ function buildTown() {
   act(m, P.wet.x, P.wet.y, 'c14a_wet');
   m.gates.push({ x: P.lamp.x, y: P.lamp.y, open: T.C14AX_TABLE_LAMP, flag: C14A.child });
   act(m, P.lamp.x, P.lamp.y, 'c14a_lampseat');
+  m.nightGlow = [{ ...P.lamp, r: 1.2, flag: C14A.child }]; // 夜の 食卓で、ともる
   m.gates.push({ x: P.bowl.x, y: P.bowl.y, open: T.C14AX_TABLE_BOWL, flag: C14A.act1 });
   act(m, P.bowl.x, P.bowl.y, 'c14a_bowl');
   // 大皿の 台・谷の おくの 霧

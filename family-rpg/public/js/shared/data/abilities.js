@@ -83,6 +83,8 @@ import { C13B_ABILITIES } from './abilities-c13b.js';
 import { C13C_ABILITIES } from './abilities-c13c.js';
 // 第4部 第2章 第4幕（B班。abilities-c13d.js）
 import { C13D_ABILITIES } from './abilities-c13d.js';
+// 第4部 第3章 第1幕（B班。abilities-c14a.js）
+import { C14A_ABILITIES } from './abilities-c14a.js';
 // 手配の 魔物の 上の 段（上級〜幻）が 足す 技（abilities-qv.js。H 係）
 import { QV_TIER_ABILITIES } from './abilities-qv.js';
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -799,6 +801,8 @@ Object.assign(ABILITIES, C13B_ABILITIES);
 Object.assign(ABILITIES, C13C_ABILITIES);
 // 第4部 第2章 第4幕 の 魔物・ポケット団の 道具・ほしがりの影（abilities-c13d.js）
 Object.assign(ABILITIES, C13D_ABILITIES);
+// 第4部 第3章 第1幕 の 魔物・ガブロク・フエフキン（abilities-c14a.js）
+Object.assign(ABILITIES, C14A_ABILITIES);
 // 手配の 魔物の 上の 段の 技（abilities-qv.js）
 Object.assign(ABILITIES, QV_TIER_ABILITIES);
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）

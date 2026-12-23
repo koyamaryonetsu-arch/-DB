@@ -48,14 +48,17 @@ export const C14A_MON_PREFIX = 'c14a_';
 export const C14A_BATTLE = { rat: 'c14a_bigrat', piper: 'c14a_piper' };
 //   gift … 風の国の おみやげの、少し 強めの 魔物（今 ある 風の国の 魔物。負けても やり直せる。data/encounters-c14a-gift.js）
 export const C14A_GIFT_BATTLE = 'c14a_gift_wind';
-// 魔物の 出る 表（B班。ない 間は 魔物が 出ない ＝ 'safe:wait'）
+// 台本の showMon で 出す 絵
+export const C14A_SHOWMON = { rat: 'c14a_bigrat', piper: 'c14a_piper' };
+// 魔物の 出る 表（B班。data/encounters-c14a.js）
 export const C14A_TABLE = { road: 't14a_road', store: 't14a_store' };
 
 // ───── すすめ Lv（16-0）─────
 export const C14A_LV = { road: 147, store: 148, rat: 148, piper: 149 };
 
-// ───── 店の ランク（15-0。第3章は 18。品は B班 … data/items-c14a.js の C14A_STALL_ARMS・C14A_STALL_TOOLS。ない 間は ランク 17 の 品）─────
+// ───── 店の ランク（15-0。第3章は 18。品は B班 … data/items-c14a.js の C14A_SHOP_WEAPONS・C14A_SHOP_ARMOR・C14A_SHOP_TOOLS）─────
 export const C14A_SHOP_RANK = 18;
+export const C14A_SHOP_OPEN = C14A.start; // ほかの 町の 店に 足す 時の しるし
 
 // ───── 戦いの 背景（C班。client/render/c14a-bg.js）─────
 export const C14A_BG = { road: 'c14a_road', store: 'c14a_store', attic: 'c14a_attic' };

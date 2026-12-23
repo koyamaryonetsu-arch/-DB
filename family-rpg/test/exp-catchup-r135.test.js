@@ -14,9 +14,10 @@ test('第135回 F2: 追いつきの 倍率 … 5つ 下までは 1・近づく�
     if (lv + CATCH_FADE <= storyTopLv() + STORY_MARGIN) assert.equal(at(CATCH_FADE), 1, `Lv${lv}`);
     assert.equal(at(0), m);
     assert.equal(at(-20), m);
+    // 第140回: 第4部 第3章で storyTopLv が 148 に なり、Lv150 の さいごの 1つが 2.43倍（表の 倍率が 小さい ほど 大きい）→ 2.5倍 まで
     for (let gap = 1; gap <= CATCH_FADE; gap++) {
       assert.ok(at(gap) >= at(gap - 1), `Lv${lv} 差${gap}: 近いほど 少ない`);
-      assert.ok(at(gap) <= at(gap - 1) * 2.4, `Lv${lv} 差${gap}: 1つで 2.4倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
+      assert.ok(at(gap) <= at(gap - 1) * 2.5, `Lv${lv} 差${gap}: 1つで 2.5倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
     }
   }
   // Lv99 いか・戦い いがい（追いつき なし）は 今までと 同じ

@@ -30,7 +30,6 @@ import { jobLine } from '../public/js/shared/data/fq-common.js';
 import { objectiveFromFlags, repairObjective, KNOWN_OBJECTIVES } from '../public/js/shared/data/progress.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { BOSS_RETRY, BOSS_HINT_WHO, BOSS_HINTS } from '../public/js/shared/data/boss-hints.js';
-import { installC14aStub } from '../public/js/shared/data/c14a-stub.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
@@ -47,7 +46,6 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { UPTO, flagsOf, said, addPlayer, place, stepOn, talkTo, walkTo, touch, play, fixedWorld } from './c9a-play.js';
 import { tickN } from './helpers.js';
 
-installC14aStub();
 const ctx = (flags, extra = {}) => ({ c: { name: 'ソラ' }, name: 'ソラ', night: false, flag: (f) => !!flags[f], has: () => false, count: () => 0, partyChars: () => [{ name: 'ソラ', job: 'warrior' }], quest: () => 0, ...extra });
 const hasOf = (list) => (f) => list.includes(f);
 // 第1章・第2章 クリア ＋ 幕の 中の 線（どれも STORY_STEPS には ない）

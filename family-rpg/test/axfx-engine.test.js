@@ -391,7 +391,7 @@ test('第48回: battle.js・battlefx.js の つなぎ（え だけ。ダメー�
   assert.match(b, /PK_ANIMS\.has\(anim\) \|\| DQ_ANIMS\.has\(anim\) \|\| !!axT/, '敵が みんなに');
   assert.match(src('../public/js/client/battle-allyfx.js'), /if \(axAllyFx\(anim\)\) return axAllyFx\(anim\);/);
   assert.match(b, /axHp\.set\(c\.id, \[oldHp, c\.hp\]\); c\.hp = oldHp;/, 'ためて いる 間の HPは まえの まま');
-  assert.match(b, /const sfxId = axT \? null :/);
+  assert.match(b, /const sfxId = axT(?: \|\| ev\.c14aSong)? \? null :/);
   // ATB（ゲージ）は サーバーの 'g' で きまる まま
   assert.match(b, /case 'g':\n\s+for \(const \[id, v\] of Object\.entries\(ev\.g\)\) \{\n\s+const c = this\.c\.get\(id\);\n\s+if \(c\) c\.atb = v;/);
 });

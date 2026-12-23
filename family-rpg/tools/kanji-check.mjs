@@ -912,6 +912,10 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c13d.js', 'public/js/shared/data/abilities-c13d.js',
     'public/js/shared/data/encounters-c13d.js', 'public/js/shared/data/companions-c13d.js', 'public/js/shared/data/items-c13d.js', 'public/js/shared/data/boss-hints-c13d.js',
     'public/js/shared/battle-c13d.js', 'public/js/client/battle-c13d.js', 'public/js/client/render/c13d-art.js', 'public/js/client/render/c13d-bg.js', 'public/js/client/render/battlefx-c13d.js',
+    // 第4部 第3章 第1幕 B班（魔物 6・大ネズミのガブロク・笛吹きフエフキン・店の ランク 18・ヒント・背景・技の 絵）
+    'public/js/shared/data/monsters-c14a.js', 'public/js/shared/data/abilities-c14a.js',
+    'public/js/shared/data/encounters-c14a.js', 'public/js/shared/data/companions-c14a.js', 'public/js/shared/data/items-c14a.js', 'public/js/shared/data/boss-hints-c14a.js',
+    'public/js/shared/battle-c14a.js', 'public/js/client/battle-c14a.js', 'public/js/client/render/c14a-bg.js', 'public/js/client/render/skfx-m4.js', 'public/js/client/render/skfx-m4-props.js',
     // 第118回 R3 の メニューの CSS（client/ui/r118-css.js）・神殿の 段（shared/job-tier-view.js）は 第119回 R5・R6 で なくした
     // 第120回 Z班: 第4部の 下じき（名前の 約束・章の まとめ・店の ランク）
     'public/js/shared/maps/c12a-flags.js', 'public/js/shared/data/story-c12.js', 'public/js/shared/data/shop-rank.js',

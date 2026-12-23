@@ -1726,7 +1726,7 @@ export class BattleScene {
     const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
-    const foeK = !k1 && ev.t === 'act' && actor?.side === 'enemy' && ev.ability && !ev.axAnim && MONSTERS[actor.species]?.nushi ? foeDef(ev.ability) : null;
+    const foeK = !k1 && ev.t === 'act' && actor?.side === 'enemy' && ev.ability && !ev.axAnim ? foeDef(ev.fxAs || ev.ability, !!MONSTERS[actor.species]?.nushi) : null;
     const foeAt = foeK && this.center(actor);
     if (foeAt) {
       const per = new Map(), hurt = allyTargets.length > 0;
@@ -1879,7 +1879,7 @@ export class BattleScene {
     if (ev.combo >= 2 && !ev.dual) this.banner(`れんけい ${ev.combo}！`, 'combo');
     if (anim === 'minadein') g.audio.sfx('bolt');
     // 大技（第48回）の 音は render/axfx.js が ためる とき・はなつ ときに ならす
-    const sfxId = axT ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
+    const sfxId = axT || ev.c14aSong ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
     // K1 の 絵に かわった 技: 当たる 時間が おくれた ぶんだけ 音も あとに
     const sfxLate = k1T && enemyPts.length && sfxId ? Math.max(0, k1T.hitAt - (r27Hit(anim, ev.ability) ?? HIT_DELAY[anim] ?? 0)) / tempo : 0;
     if (sfxLate > 30) setTimeout(() => { if (!this.destroyed) g.audio.sfx(sfxId); }, sfxLate);
