@@ -13,7 +13,7 @@
 //   addMonFoe(battle, char, { controller, auto, tactics, owner, name }) … 敵の がわに 1ぴき 入れる（controller を わたすと その 人が コマンドを えらぶ）
 //   monSnapshot(entry) / snapChar(snap, ownerId) … 登録チームの 写し（もちぬしが 遊んで いなくても 戦える）
 import { shiftHits } from './battle-hits.js';
-import { Battle, allyFromCharacter, enemyFixedScale, agiFactor, effAgi, ATB, attackReach, reachFalloff } from './battle.js';
+import { Battle, allyFromCharacter, enemyFixedScale, attackReach, reachFalloff } from './battle.js';
 import { decideAlly, isTactic, normTactic } from './ai.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
@@ -71,8 +71,7 @@ export function addMonFoe(b, char, { controller = null, auto = true, owner = nul
   });
   c.id = 'e' + (b.nextId++);
   c.slot = b.combatants.filter((x) => x.side === 'enemy').length;
-  c.atb = b.rng.float(0, 35) + Math.max(0, Math.min(ATB.headMax, ATB.head * (agiFactor(effAgi(c)) - 0.8)));
-  if (c.atb >= 100) c.atb = 99.9;
+  c.atb = b.rng.float(0, 35); // 戦いの はじめに ならべた 時は、あとで みんな いっしょに 決めなおす（initAtb）
   b.combatants.push(c);
   return c;
 }
@@ -120,6 +119,7 @@ export class MonArenaBattle extends Battle {
       }
       addMonFoe(this, f.char, { ...f, name });
     }
+    if (foes.length) this.initAtb(); // 第138回: 敵の がわも 入れて、速さと はじめの ゲージを 決めなおす（battle-tempo.js）
   }
 
   onReady(c) {

@@ -2056,7 +2056,7 @@ export class FieldMenu {
     }
     // 素早さの 差は すこしだけ（shared/battle.js の ATB）。第135回 F4班:「約◯秒ごとに順番が来る」は、技の 動きや 待ち時間で
     //   本当の 戦いと 大きく ちがうので 書かない
-    const speedNote = el('div', { class: 'detail', text: `素早さが高いほど、戦いで早く順番が来る\n素早さの差は少しだけ（3倍ちがっても約1.2倍）。ピオリムなどは約1.25倍` });
+    const speedNote = el('div', { class: 'detail', text: '素早さが高い人から、先に動く\n強化の技がなければ、行動の回数はほとんど同じ（一番速い人でも、約7回に1回、1回多く動けるくらい）。ピオリムなどの効き目は約1.25倍' });
     box.append(speedNote);
     // 第50回 C: コントローラーの 上下で 画面を スクロール
     return active ? this.readOnly(box) : box;
