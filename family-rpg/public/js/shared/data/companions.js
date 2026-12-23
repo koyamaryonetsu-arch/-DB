@@ -853,6 +853,20 @@ export function evolveTargets(sp) {
 // 進化した すがた → 進化の 前の すがた
 export const EVOLVE_FROM = {};
 for (const sp of Object.keys(MONSTER_FRIENDS)) for (const to of evolveTargets(sp)) EVOLVE_FROM[to] = sp;
+// 第139回 M1: 進化の 前の 技 … 進化しても、前の すがたで 覚えて いた 技を 忘れない（イーブイの 体当たり・ピオリム など、進化の 先の 表に ない 技を 同じ レベルで 足す）
+(function keepOldMoves() {
+  const walk = (sp) => {
+    for (const to of evolveTargets(sp)) {
+      const f = MONSTER_FRIENDS[to];
+      if (!f) continue;
+      const at = new Map(f.learn.map(([l, id]) => [id, l]));
+      const add = MONSTER_FRIENDS[sp].learn.filter(([l, id]) => !(at.get(id) <= l));
+      if (add.length) f.learn = [...f.learn.filter(([, id]) => !add.some((x) => x[1] === id)), ...add].sort((a, b) => a[0] - b[0]);
+      walk(to);
+    }
+  };
+  for (const sp of Object.keys(MONSTER_FRIENDS)) if (!EVOLVE_FROM[sp]) walk(sp);
+}());
 // レベルで 進化する 先（まだ その レベルで ない・かわらずのいしを 装備している ときは null）
 export function levelEvolveTo(ch) {
   const ev = MONSTER_FRIENDS[ch?.species]?.evolve;

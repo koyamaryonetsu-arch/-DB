@@ -7,7 +7,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { MONSTERS_EVO, FRIENDS_EVO, EVOLVE_EVO, EVO_ABILITIES } from '../public/js/shared/data/monsters-evo.js';
 import {
-  MONSTER_FRIENDS, RANKS, rankOf, familyPool, mixPool, breedCandidates, bestiaryOrder, breedRumors, recipeHint, evolveNote, evolveLosesRecipe, EVOLVE_FROM, gearOf, monsterLevelCap, RACE_NAMES,
+  MONSTER_FRIENDS, RANKS, rankOf, familyPool, mixPool, breedCandidates, bestiaryOrder, breedRumors, recipeHint, evolveNote, evolveTargets, evolveLosesRecipe, EVOLVE_FROM, gearOf, monsterLevelCap, RACE_NAMES,
 } from '../public/js/shared/data/companions.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { OUGI_ABILITIES } from '../public/js/shared/data/abilities-ougi.js';
@@ -30,6 +30,7 @@ import { M1, M1_STAR, m1Def, m1Ids } from '../public/js/client/render/skfx-m1.js
 import { PROPS } from '../public/js/client/render/skfx-k1-props.js';
 import { BG, COL } from '../public/js/client/render/skfx-k1-kit.js';
 import { monsterSize } from '../public/js/client/render/monsters.js';
+import { MONS, monReady, fineOf } from '../public/js/client/render/mon-fine-cache.js';
 import { Bot } from './helpers.js';
 
 const LINES = [
@@ -86,7 +87,7 @@ test('強さ: のびかたは もとより 下がらない。合計・powerScore
   }
 });
 
-test('技: A は 2つ・S は 3つ（ぜんぶで 30）。1つは Lv95〜120。共通の 4つを 決まりで 入れない。もとの 技も 覚えている', () => {
+test('技: A は 2つ・S は 3つ（ぜんぶで 30）。1つは Lv95〜120。もとの 技も ぜんぶ 覚えている（もとに ない 共通の 技は 足さない）', () => {
   assert.equal(Object.keys(EVO_ABILITIES).length, 30);
   const used = new Set();
   for (const [base, a, s] of LINES) {
@@ -100,9 +101,8 @@ test('技: A は 2つ・S は 3つ（ぜんぶで 30）。1つは Lv95〜120。�
       assert.deepEqual(lvs, [...lvs].sort((x, y) => x - y), sp);
       assert.equal(new Set(ids).size, ids.length, sp);
       for (const id of ids) assert.ok(ABILITIES[id], id);
-      for (const id of ['m_tackle', 'sukara', 'baikiruto']) assert.ok(!ids.includes(id), `${sp} ${id}`);
-      assert.equal(ids.includes('hoimi'), base === 'pururin', sp);
-      for (const [, id] of MONSTER_FRIENDS[base].learn) if (!['m_tackle', 'sukara'].includes(id)) assert.ok(ids.includes(id), `${sp}: もとの 技 ${id}`);
+      const base0 = MONSTER_FRIENDS[base].learn.map((x) => x[1]);
+      for (const id of ['m_tackle', 'sukara', 'hoimi', 'baikiruto']) assert.equal(ids.includes(id), base0.includes(id), `${sp} ${id}`);
       assert.ok(lvs.at(-1) >= 95, sp);
     }
   }
@@ -211,6 +211,56 @@ test('進化: Lv50 で たずねる → みまもる。＋・受けついだ 物
   assert.ok(learnedAbilities(ch).includes('ev_shukufuku'));
 });
 
+test('進化で へる 物は ない: ポケモン（レベル・石）も はじめの 仲間も、どの レベルでも 前の 技を ぜんぶ 覚えて いる。＋・受けつぎ・種・色も 残る', () => {
+  let n = 0;
+  for (const from of Object.keys(MONSTER_FRIENDS)) for (const to of evolveTargets(from)) {
+    n++;
+    for (const L of [1, 10, 18, 25, 30, 50, 75, 100, 130, 180]) {
+      const ch = newMonsterCompanion({ id: 'x', name: 'ポチ', species: from, level: L });
+      Object.assign(ch, { plus: 9, bonus: { hp: 11, str: 4 }, inherit: ['behomara', 'kabau'], seeds: { agi: 2 }, lineage: { p: ['wolf', 'frog'], g: [null, null] }, ranked: 1 });
+      const before = learnedAbilities(ch), keep = JSON.stringify([ch.name, ch.level, ch.exp, ch.plus, ch.bonus, ch.inherit, ch.seeds, ch.lineage, ch.ranked]);
+      const c = { bestiary: {}, items: [] }, r = evolveEntry(c, { key: 'm1', kind: 'monster', species: from, char: ch }, to);
+      assert.ok(r.ok);
+      const after = learnedAbilities(ch);
+      for (const id of before) assert.ok(after.includes(id), `${MONSTERS[from].name} → ${MONSTERS[to].name} Lv${L}: ${ABILITIES[id].name} を 忘れた`);
+      assert.equal(JSON.stringify([ch.name, ch.level, ch.exp, ch.plus, ch.bonus, ch.inherit, ch.seeds, ch.lineage, ch.ranked]), keep);
+      assert.ok(monsterLevelCap(ch, MONSTERS, MAX_LEVEL) >= monsterLevelCap({ ...ch, species: from }, MONSTERS, MAX_LEVEL));
+    }
+    const lvs = MONSTER_FRIENDS[to].learn.map((x) => x[0]), ids = MONSTER_FRIENDS[to].learn.map((x) => x[1]);
+    assert.deepEqual(lvs, [...lvs].sort((x, y) => x - y), to);
+    assert.equal(new Set(ids).size, ids.length, to);
+  }
+  assert.ok(n >= 23);
+});
+
+test('進化の 画面: 次の すがたの 細かい 絵を「みまもる」の 前から たのみ、できてから（長くても 1.5びょう）見せる', async () => {
+  const ask = evolveAskSteps({ key: 'm1', char: { species: 'pururin', name: 'ぷる', evolveTo: 'hane_pururin' } });
+  const i = ask.findIndex((s) => s[0] === 'monReady' && s[1] === 'hane_pururin' && !s[2]);
+  assert.ok(i >= 0 && i < ask.findIndex((s) => s[0] === 'choice'));
+  const src = readFileSync(new URL('../public/js/shared/world/evolve.js', import.meta.url), 'utf8');
+  assert.match(src, /\['monReady', to, 1500\], \['sfx', 'sparkle'\], \['flash'\], \['showMon', to\]/);
+  // 絵を かく 人（hero-worker）が いない・できない 時も 止まらない
+  const t = Date.now();
+  await monReady('pururin', 1500);
+  assert.ok(Date.now() - t < 1600);
+  assert.equal(monReady('pururin'), null, '待たない');
+  // かいて いる 途中 → できたら すぐ・できなければ 時間切れ
+  const heroes = { mode: 8, fineAllowed: () => true, extra: [], later: [], tick() {} }, was = globalThis.devicePixelRatio;
+  globalThis.devicePixelRatio = 3;
+  const doc = globalThis.document;
+  globalThis.document ||= { createElement: () => ({ width: 0, height: 0, getContext: () => ({ putImageData() {}, createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) }) }) };
+  try {
+    MONS.attach(heroes);
+    const t1 = Date.now();
+    await monReady('wolf', 200);
+    assert.ok(Date.now() - t1 >= 190, '間に合わない 時は 時間切れ');
+    MONS.stills.set(`${fineOf('wolf').key}|0`, { width: 1, height: 1 });
+    const t2 = Date.now();
+    await monReady('wolf', 1500);
+    assert.ok(Date.now() - t2 < 300, 'もう できて いれば すぐ');
+  } finally { MONS.attach(null); globalThis.devicePixelRatio = was; if (!doc) delete globalThis.document; }
+});
+
 test('とめる: いつまでも 今の ままで いられる（強さも 技も かわらない）。次に レベルが 上がったら また たずねる', { timeout: 60000 }, async () => {
   const { world, bot } = await solo(1392);
   const e = join(world, bot, 'skeleton', 49);
@@ -274,7 +324,7 @@ test('配合の お知らせ: しゅぞくで きまる 組み合わせの あ�
   const lose = (sp) => evolveLosesRecipe(sp, MONSTER_FRIENDS[sp].evolve.to);
   assert.deepEqual(Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTER_FRIENDS[sp].evolve && lose(sp)).sort(), ['fire_imp', 'pururin', 'skeleton', 'snow_wisp']);
   const ask = evolveAskSteps({ key: 'm1', char: { species: 'pikachu', name: 'ピカ', evolveTo: 'raichu' } });
-  assert.deepEqual(ask.map((s) => s[0]), ['showMon', 'sfx', 'say', 'choice', 'showMon']);
+  assert.deepEqual(ask.map((s) => s[0]), ['monReady', 'showMon', 'monReady', 'sfx', 'say', 'choice', 'showMon']);
 });
 
 // ───────────── 今の セーブ ─────────────
@@ -321,6 +371,39 @@ test('戦い: 30の 技が ぜんぶ 使えて、せつめいの とおりに �
   }
 });
 
+test('骨の構え: 敵が なぐる → 受け流して 反撃（本当の 戦いの 流れ）。次の 番で とける。呪文・ねむりでは 反撃しない', () => {
+  const act = (b, c, cmd) => { b.queue.length = 0; b.lock = 0; b.enqueue(c, cmd); const n = b.log?.length; void n; for (let i = 0; i < 400 && b.queue.length; i++) b.tick(50); };
+  const run = (how) => {
+    const evs = [];
+    const mk = (i, s) => ({ char: newMonsterCompanion({ id: `m${i}`, name: `なかま${i}`, species: s, level: 100 }), kind: 'monster', auto: false, controller: 'x', tactics: 'balanced' });
+    const b = new Battle({ rng: makeRng(how === 'hit' ? 3 : 5), allies: [mk(1, 'gaikotsu_kengou')], enemies: ['golem'], canFlee: false });
+    const own0 = b.execute?.bind(b);
+    void own0;
+    const me = b.allies[0], foe = b.enemies[0];
+    foe.hp = foe.maxHp = 5000; foe.atk = 300; foe.mp = 99;
+    const pf = b.perform.bind(b);
+    b.perform = (c, cmd, ev) => { evs.push(ev); return pf(c, cmd, ev); };
+    act(b, me, { type: 'ability', id: 'ev_hone_kamae' });
+    assert.equal(me.stance?.kind, 'counter');
+    assert.ok(me.buffs.def && me.buffs.eva);
+    if (how === 'sleep') me.status.sleep = { turns: 3 };
+    me.buffs.eva.add = 0; // よけた 時は 反撃しない（ここでは かならず 当てる）
+    foe.atb = 0;
+    evs.length = 0;
+    let tries = 0;
+    do { act(b, foe, how === 'magic' ? { type: 'ability', id: 'merami', target: me.id } : { type: 'attack', target: me.id }); tries++; } while (how === 'hit' && !evs.at(-1)?.counter && tries < 6 && me.stance);
+    return { me, foe, ev: evs.find((e) => e.counter) || evs.at(-1), b };
+  };
+  const { me, foe, ev, b } = run('hit');
+  assert.ok(ev.counter?.some((k) => k.actor === me.id && k.target === foe.id), JSON.stringify(ev.lines));
+  assert.ok(ev.lines.some((l) => /の反撃！/.test(l)), ev.lines.join('/'));
+  assert.ok(foe.hp < 5000, '敵に ダメージ');
+  assert.ok(me.hp < me.maxHp, '味方も 当たって いる');
+  act(b, me, { type: 'attack', target: foe.id });
+  assert.equal(me.stance, null, '次の 番で 構えは おわり');
+  for (const how of ['magic', 'sleep']) { const q = run(how); assert.equal(q.foe.hp, 5000, how); assert.ok(!q.ev?.counter); }
+});
+
 // ───────────── 技の 絵 ─────────────
 const ALLY = /^(self|ally|allies|deadAlly|deadAllies)$/;
 test('M1 の 絵: 30の 技に 1つずつ ちがう 動き。色・背景・小物が ある。K1・K2 と かさならない。主役の 一覧も 30', () => {
@@ -336,7 +419,7 @@ test('M1 の 絵: 30の 技に 1つずつ ちがう 動き。色・背景・小�
     if (!COL[d.col]) bad.push(`${id}: 色 ${d.col}`);
     if (!BG[r.bg]) bad.push(`${id}: 背景 ${r.bg}`);
     for (const k of ['i', 'o', 'bits', 'rise']) for (const n of [].concat(r[k] ?? [])) if (!PROPS[n]) bad.push(`${id}: 小物 ${n}`);
-    for (const m of `${d.M.u}${d.M.f}`.matchAll(/P\(x, '(\w+)'/g)) if (!PROPS[m[1]]) bad.push(`${id}: 小物 ${m[1]}`);
+    for (const m of `${M1[id][3].u}${M1[id][3].f}`.matchAll(/[PB]\((?:x|x, c), '(\w+)'/g)) if (!PROPS[m[1]]) bad.push(`${id}: 小物 ${m[1]}`);
     if (!own(M1_STAR[id][0]).some((y) => y[1] === id)) bad.push(`${id}: ${M1_STAR[id][0]} は 覚えない`);
     const T = k1Time(d);
     if (!(T.len >= 800 && T.len <= 1400 && T.hit >= 300 && T.hit <= 650)) bad.push(`${id}: ${T.hit} ${T.len}`);

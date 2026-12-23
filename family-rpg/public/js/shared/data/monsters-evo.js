@@ -9,8 +9,8 @@
 // ・やせいには いない（breedOnly・rate 0）。系統配合・まぜ配合の 子にも ならない（recipeOnly）。
 //   会い方は 進化と、同じ しゅぞくの 新生配合だけ（ポケモンの 進化の すがたと 同じ）
 // ・系統（race）は もとの 魔物と 同じ（奥義・系統配合が かわらない ように。火こぞうの 系統は 精霊）
-// ・自分だけの 技（ev_〜）は A が Lv50・70、S が Lv75・90・120。もとの 魔物の 技も つづけて 覚えている
-//   （ぷるりんの 体当たり・スカラだけは 入れない。どの 魔物も 同じに なる 共通の 技〈体当たり・スカラ・ホイミ・バイキルト〉は 決まりで 入れず、ホイミだけ 治す 役の ぷるりんの 家族に 残す）
+// ・自分だけの 技（ev_〜）は A が Lv50・70、S が Lv75・90・120。もとの 魔物の 技は ぜんぶ つづけて 覚えている
+//   （進化で 技は へらない。companions.js の「進化の 前の 技」が ぜんぶの 進化を そろえる）
 // ・名前の 一覧（names）は もとの 魔物と 同じ … 進化しても 名前が かわらない（しゅぞくの 名前の ままの 子だけ 新しい 名前に）
 // ・絵: 絵の 係が MONSTER_ART・MON_FINE に しゅぞくIDで 登録すると それを 使う。それまでは もとの 魔物の 絵（art・artScale・tint）
 // ・技の 絵は render/skfx-m1.js（主役の 体の 部分・持ち物の 一覧も そこに ある）
@@ -124,7 +124,7 @@ export const EVOLVE_EVO = {
 // ───────────── 仲間に なった とき ─────────────
 const P = (o) => ({ rate: 0, breedOnly: true, recipeOnly: true, ...o });
 // A の すがたの 技（S の すがたも 覚えている）
-const PURU = [[1, 'hoimi'], [5, 'mera'], [10, 'kiariku'], [15, 'behoimi'], [20, 'merami'], [26, 'behomara'], [35, 'zao'], [50, 'ev_haneyasume'], [70, 'ev_fuwafuwa']];
+const PURU = [[1, 'm_tackle'], [3, 'hoimi'], [7, 'mera'], [10, 'kiariku'], [11, 'sukara'], [15, 'behoimi'], [20, 'merami'], [26, 'behomara'], [35, 'zao'], [50, 'ev_haneyasume'], [70, 'ev_fuwafuwa']];
 const USA = [[1, 'm_horn'], [4, 'mikawashi'], [8, 'piorimu'], [12, 'kamaitachi'], [17, 'mawashigeri'], [22, 'issen'], [35, 'gh_shinsoku'], [50, 'ev_mochitsuki'], [70, 'ev_tsuki_jump']];
 const KINO = [[1, 'seiken'], [3, 'm_sleep_powder'], [7, 'kiarii'], [11, 'bakuretsu'], [16, 'kiaitame'], [22, 'hyakuretsu'], [35, 'm_stomp'], [50, 'ev_genkotsu'], [70, 'ev_houshi']];
 const HONE = [[1, 'm_swing'], [5, 'chikaratame'], [10, 'm_glare'], [15, 'mawashigeri'], [21, 'tamashii'], [35, 'tsurugimai'], [50, 'ev_iai'], [70, 'ev_hone_kamae']];

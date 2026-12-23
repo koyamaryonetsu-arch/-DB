@@ -100,7 +100,10 @@ export function capEvolve(c, asked) {
 export function evolveAskSteps(e) {
   const ch = e.char;
   return [
+    // 第139回 M1: 進化した すがたの 細かい 絵を 先に かいて おく（まだ 見せない。画面の がわだけの 仕事）
+    ['monReady', ch.species, 800],
     ['showMon', ch.species],
+    ['monReady', ch.evolveTo],
     ['sfx', 'sparkle'],
     ['say', null, `…おや？\n${ch.name}の様子が…！`],
     ...(evolveLosesRecipe(ch.species, ch.evolveTo) ? [['say', null, `（${MONSTERS[ch.species].name}にしかできない、特別な配合がある。\n進化すると、その配合の親になれなくなる）`]] : []),
@@ -159,7 +162,7 @@ export function evolveScriptStep(world, s, op, key, to) {
   afterChange(world, s);
   tellParty(world, s, `${c.name}の${r.oldName}が${MONSTERS[to].name}に進化した！`);
   return [
-    ['sfx', 'sparkle'], ['flash'], ['showMon', to], ['sfx', 'join'],
+    ['monReady', to, 1500], ['sfx', 'sparkle'], ['flash'], ['showMon', to], ['sfx', 'join'],
     ['say', null, `おめでとう！\n${r.oldName}は${MONSTERS[to].name}に進化した！${stowText(r.stowed)}`],
     ...learnSteps(r),
   ];

@@ -5,7 +5,7 @@ import { ListMenu, askText } from './dom.js';
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
-import { monInto, fineOf } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
+import { monInto, monReady, fineOf } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { npcSprite } from '../field.js';
 import { reportError } from '../errlog.js';
 // 第76回: お仕事いらい板の 大きな はり紙
@@ -224,6 +224,9 @@ export class ScriptPlayer {
         return null;
       case 'chestOpen':
         return null;
+      // 第139回 M1: ['monReady', しゅぞく, ms] … 細かい 絵を 先に かく。ms が あれば できるまで 待つ（長くても ms。できなければ 今までどおり 出す）
+      case 'monReady':
+        return monReady(a[0], a[1]);
       case 'showMon':
         this.showMon(a[0]);
         return null;

@@ -206,4 +206,14 @@ export const MONS = new MonCache();
 export { FRAMES };
 
 // メニューの キャンバス: これまでの 絵を かいた あと、こまかい 絵が できたら かきなおす。draw(src) … 絵を かく
+// 第139回 M1: メニュー・台本の 大きい 絵を 先に かく。ms … できるまで 待つ 長さ（なければ 待たない）。へんじ: 待つ 時だけ Promise（できた か 時間切れで おわる）
+export function monReady(sp, ms = 0) {
+  if (!ms) { MONS.still(sp, () => {}); return null; }
+  return new Promise((ok) => {
+    const o = fineOf(sp);
+    if (!o || !MONS.uiOn() || MONS.bad.has(`${o.key}|0`)) { ok(); return; }
+    const t = setTimeout(ok, Math.min(1500, ms));
+    MONS.still(sp, () => { clearTimeout(t); ok(); });
+  });
+}
 export function monInto(sp, c, draw) { MONS.still(sp, (src) => { draw(src); c.style.imageRendering = 'auto'; }); return c; }

@@ -31,6 +31,7 @@ import { monFrameAt, monPut, monWhite } from './battle-mon.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
 import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
+import { warmBodies } from './render/skfx-m1-body.js';
 import { skDef } from './render/skfx-k2.js'; // 第137回 K2: 幻と 伝説の のこり（k2 → k1 の 順に さがす）
 import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { JOB2_SFX } from './render/battlefx-jobs2.js';
@@ -2399,6 +2400,7 @@ export class BattleScene {
     let k = 1;
     while (widths.reduce((s, w) => s + (w - 6) * k + 6, 0) > BW - 12 && k > 0.55) k -= 0.05;
     MONS.warm(list.map((c) => c.species), this.monRes() * k);
+    warmBodies(this.allies().map((c) => c.species)); // 第139回 M1: 自分だけの 技の 主役（render/skfx-m1-body.js）
   }
   monRes() { return Math.max(BRES, Math.min(FINE_RES_MAX, this.devPx || FINE_RES_MAX)); }
 
