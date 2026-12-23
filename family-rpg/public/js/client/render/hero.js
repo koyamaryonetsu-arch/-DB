@@ -32,13 +32,10 @@ import { koteMark85 } from './hero-r85b.js';
 // 第86回 A班: 竜神の剣士の 左右の こて（右 ＝ 赤い 炎・左 ＝ 青い 雷。hero-r86a.js）
 import { koteMark86 } from './hero-r86a.js';
 import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js';
-<<<<<<< HEAD
 // なめらかな うごき（見本。7つめの 引数 motion を わたした ときだけ）
 import { MotionCanvas, startMotion, marginOf } from './hero-motion.js';
 // こまかい 部品（res 8 の とき。登録された 部品だけ さしかえる。hero-fine.js）
 import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js';
-=======
->>>>>>> claude/elegant-bell-al2f1w
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 
@@ -623,32 +620,6 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
     }
   };
 
-  // うしろむき: ぶき・盾・もちものを もつ 手は からだの まえ（むこうがわ）に ある。
-  // だから、その うでの さき・手・もちものは いちばん はじめに かいて、からだ・うで・マント・かみで かくす
-  const held = view !== 'back' ? [] : P.arms.filter((A) => (A === weaponArm ? W : SH || O.body?.prop));
-  for (const A of held) {
-    const fw = P.f === (A.s > 0 ? 0 : 1) ? -0.3 : 0.3; // あるくと すこし 上下
-    // かばんは さげたまま（からだの よこ）
-    if (A === shieldArm && SH?.kind === 'case') continue;
-    const h = A === weaponArm ? backHand(W, A.s) : [16 + A.s * (SH ? 4.4 : 6.2), SH ? 27.8 : 27.0];
-    A.hand = [h[0], h[1] + fw];
-    A.el = [A.sh[0] + A.s * 0.75, 26.0 + fw * 0.4];
-    A.wr = [A.el[0] + (A.hand[0] - A.el[0]) * 0.72, A.el[1] + (A.hand[1] - A.el[1]) * 0.72];
-  }
-  P.backHold = view === 'back' && !!W;
-  P.slim = !O.cape; // マントが ない: からだが ほそいので、盾を うちがわへ
-  const farHands = () => {
-    for (const A of held) {
-      cv.part();
-      armShape(cv, A, P, O, { hand: false });
-      if (A === weaponArm) drawWeapon(cv, P, A, W, 'grip');
-      else if (!SH) drawProp26(cv, P, A, O);
-      handShape(cv, A, P, O);
-      if (A === weaponArm) drawWeapon(cv, P, A, W, 'over');
-      else if (SH) drawShield(cv, P, A, SH);
-    }
-  };
-
   if (view === 'front') {
     body();
     if (O.wings) drawWings(cv, P, O, 'behind');
@@ -699,12 +670,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
     drawR26(cv, P, O, 'over');
     if (O.tail) { G('cape'); drawTail(cv, P, O, 'back'); G('torso'); }
     for (const A of P.arms) {
-<<<<<<< HEAD
       armIn(A, { sleeveOnly: held.includes(A) && !(A === shieldArm && SH?.kind === 'case') });
-=======
-      cv.part();
-      armShape(cv, A, P, O, { hand: false, sleeveOnly: held.includes(A) && !(A === shieldArm && SH?.kind === 'case') });
->>>>>>> claude/elegant-bell-al2f1w
     }
     if (O.cape) { G('cape'); cape('back'); G('torso'); }
     if (O.wings) drawWings(cv, P, O, 'back');
@@ -727,11 +693,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
     if (B) face26(cv, H, B, 'back', 'over');
     body();
     // なにも もって いない 手だけ 手まえに
-<<<<<<< HEAD
     for (const A of P.arms) if (!held.includes(A)) hands1(A, false);
-=======
-    for (const A of P.arms) if (!held.includes(A)) handShape(cv, A, P, O);
->>>>>>> claude/elegant-bell-al2f1w
   } else {
     const far = P.arms[0], near = P.arms[1];
     body();
