@@ -32,6 +32,7 @@ import { monFrameAt, monPut, monWhite } from './battle-mon.js';
 import { allyFxKind } from './battle-allyfx.js'; // 味方の らんの しるし
 import { heavyLimit } from './frame-meter.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
+import { skyLines } from '../shared/battle-sky.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
 import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
 import { warmBodies } from './render/skfx-m1-body.js';
@@ -460,7 +461,8 @@ export class BattleScene {
     const names = this.enemyNames();
     if (msg.resume) this.say(['つなぎ直した！戦いの続きだ！']);
     else if (msg.joined) this.say([`${names}との戦いにかけつけた！`]);
-    else this.say([msg.preemptive === 'ally' ? '魔物はまだこちらに気づいていない！' : msg.preemptive === 'enemy' ? '魔物たちがいきなりおそいかかってきた！' : `${names}が現れた！`]);
+    else this.say([msg.preemptive === 'ally' ? '魔物はまだこちらに気づいていない！' : msg.preemptive === 'enemy' ? '魔物たちがいきなりおそいかかってきた！' : `${names}が現れた！`, ...skyLines(msg.snap, this.game.lastSky)]);
+    if (!msg.resume) this.game.lastSky = msg.snap.sky || null; // 第143回: 天気の 文（shared/battle-sky.js）
     // はじまった ときに もう 番が きている 自分の キャラ（つなぎ直し・かけつけ など）
     for (const id of this.mine) {
       const c = this.c.get(id);

@@ -123,6 +123,8 @@ export class GameWorld {
     this.offline = !!opts.offline;
     // 第105回: 戦いの 会話は 読み終わるまで 待つ（server/main.js・client/offline.js が true。テストの 世界は 待たない）
     this.talkWait = !!opts.talkWait;
+    // 第143回: 天気の うれしい 事・戦いへの 効き目（world/weather.js。家族が 遊ぶ 世界だけ。時こくで かわるので テストの 世界は はじめ なし）
+    this.weatherOn = !!opts.weather;
     this.checkPassword = opts.checkPassword || (() => true);
     this.familyName = opts.familyName || 'わが家';
     this.now = opts.now || (() => Date.now());
