@@ -190,7 +190,8 @@ export const biggestChar = (seed = 78) => build('big', seed);
 // 見はりの「一番 大きな セーブ」の 上限（第83回〜: 4通の 90% ＝ 36000文字）。
 //   H 係: 預かり所を 60 → 200ぴきに した（docs/plan-job-quests-v2.md の 3「たくさん 預けた 人は 2通 いじょうに 分かれる。今の しくみの まま」）。
 //   1ぴき 25文字 ほど ふえるので、ふえた 140ぴきぶん（1ぴき 30文字の よゆう）を 足す。分ける 数は 自動（splitCode）で 何通でも もどせる
-export const BIG_CODE_MAX = 36000 + (STORAGE_MAX - 60) * 30;
+//   第137回 T: 仲間 40 → 100 で ふえた 60人ぶん（1人 35文字 ほど）も 足す
+export const BIG_CODE_MAX = 36000 + (STORAGE_MAX - 60) * 30 + (ROSTER_MAX - 40) * 40;
 export const BIG_PARTS_MAX = Math.ceil(BIG_CODE_MAX / 10000);
 
 // 第90回 T3班: 見はりが 使う「ふつうの セーブ」（たね 41）は、ある 日の 第4章の 人の セーブを そのまま 取って おいた 物（下の ファイル）。

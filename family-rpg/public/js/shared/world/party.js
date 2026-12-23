@@ -63,7 +63,7 @@ export function companionOf(c, key) {
 }
 
 // 魔物あずかり所（第43回 C。world/storage.js）
-//   c.storage … あずけた 魔物（仲間と 同じ 形 { key, kind: 'monster', species, char }）。200 まで（H 係で 60 → 200）。仲間の 40 とは 別に 数える
+//   c.storage … あずけた 魔物（仲間と 同じ 形 { key, kind: 'monster', species, char }）。200 まで（H 係で 60 → 200）。仲間の 数とは 別に 数える
 //   あずけた 魔物は 戦わない・育たない。酒場の 配合の 親には なれる（world/breed.js の breedEntry）
 //   古い セーブには ない（空の ならびに する）
 export const STORAGE_MAX = 200;

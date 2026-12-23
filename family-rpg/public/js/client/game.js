@@ -37,6 +37,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第117回 T班: 第75回・第89回の 宝の地図が いっぱいの ときに どれを 捨てるか 聞く まど（'tmAsk'）は なくした（持てる 地図は 99まい）
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
+import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
 
 export class Game {
   constructor(net) {
@@ -421,6 +422,11 @@ export class Game {
 
   // ───────────── メッセージ ─────────────
   async onMessage(m) {
+    if (m.t === 'self') {
+      const char = unpackSelf(m.char, this.me);
+      if (!char) return this.net.send({ t: 'selfAll' });
+      m.char = char;
+    }
     for (const w of [...this.waiters]) w(m);
     switch (m.t) {
       case '_open':

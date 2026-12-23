@@ -1,5 +1,5 @@
 // 魔物預かり所 60 → 200（H 係。docs/plan-job-quests-v2.md の 3 と「H 実装メモ」）
-//   1. 200ぴきまで（仲間 40 は そのまま）・あいさつの 数・いっぱいの 時
+//   1. 200ぴきまで（仲間の 数とは 別）・あいさつの 数・いっぱいの 時
 //   2. 一覧の ならびかえ（預けた順・種族順・ランク順・レベル順）・さがす（名前の 一部。ひらがな・カタカナ・種類の 名前）・ページ（20ぴきずつ）
 //   3. 引っこしコード: 預けた 200ぴきも もどる（大きい 時は 今の しくみで 何通かに 分かれる）・ふつうの セーブは 1通（7000字）の まま
 import { test } from 'node:test';
@@ -33,9 +33,9 @@ async function solo(seed = 71) {
 }
 const SP = ['pururin', 'wolf', 'frog', 'goblin', 'bat', 'mushroom'].filter((sp) => MONSTERS[sp]);
 
-test('預かり所は 200ぴきまで（仲間 40 は そのまま）・あいさつも 200・いっぱいなら あずけられない', async () => {
+test('預かり所は 200ぴきまで（仲間の 数とは 別）・あいさつも 200・いっぱいなら あずけられない', async () => {
   assert.equal(STORAGE_MAX, 200);
-  assert.equal(ROSTER_MAX, 40);
+  assert.equal(ROSTER_MAX, 100);
   const { world, bot, c } = await solo();
   const info = storageInfo(world, bot.s);
   assert.equal(info.storageMax, 200);

@@ -1,5 +1,5 @@
 // 第27回 D: 仲間・馬車・帰る 魔法・ひみつのダンジョン
-//   1. 仲間は 40ひきまで（酒場の ならび・家族の 酒場・配合・引っこしコード・データ合わせ）
+//   1. 仲間は 100ひきまで（第137回 T で 40 → 100）（酒場の ならび・家族の 酒場・配合・引っこしコード・データ合わせ）
 //   2. 馬車の 経験値（フィールドは 戦った 仲間と 同じ・馬車が 入れない 所は 半分）
 //   3. リレミト・トヘロス・マモノヨセ・魔物よせの笛（効き目・使えない 所・家族）
 //   4. ひみつのダンジョンの 記録と とちゅうから 始める（ひとり・家族）・古い セーブ
@@ -108,32 +108,32 @@ async function winNow(world, bot, ctx) {
 }
 const sym = (group, table = 'outskirts') => ({ id: 'r27' + Math.random(), sp: group[0], group, zone: table, table, busy: false });
 
-// ───────────── 1. 仲間は 40ひきまで ─────────────
-test('仲間の 上限: 40ひき（酒場の 知らせ・家族の 酒場・配合は へらない・データ合わせ）', async () => {
-  assert.equal(ROSTER_MAX, 40);
+// ───────────── 1. 仲間は 100ひきまで ─────────────
+test('仲間の 上限: 100ひき（酒場の 知らせ・家族の 酒場・配合は へらない・データ合わせ）', async () => {
+  assert.equal(ROSTER_MAX, 100);
   const { world, bot, c } = await solo(1);
   c.flags.monster_bond = true;
-  for (let i = 0; i < 39; i++) assert.ok(addMonsterEntry(c, i % 2 ? 'pururin' : 'wolf', 1 + (i % 7)).ok);
-  assert.equal(c.companions.length, 39);
-  assert.ok(addMonsterEntry(c, 'pururin', 1).ok, '40ひきめ');
+  for (let i = 0; i < ROSTER_MAX - 1; i++) assert.ok(addMonsterEntry(c, i % 2 ? 'pururin' : 'wolf', 1 + (i % 7)).ok);
+  assert.equal(c.companions.length, ROSTER_MAX - 1);
+  assert.ok(addMonsterEntry(c, 'pururin', 1).ok, '100ひきめ');
   const full = addMonsterEntry(c, 'pururin', 1);
   assert.equal(full.ok, false);
-  assert.ok(full.full && /40ひきまで/.test(full.reason), full.reason);
-  // 家族の 酒場（recruit-share.js）: 40ひきの 人には 入らない・39ひきの 人には 入る
+  assert.ok(full.full && /100ひきまで/.test(full.reason), full.reason);
+  // 家族の 酒場（recruit-share.js）: 100ひきの 人には 入らない・99ひきの 人には 入る
   const other = { id: 'o1', name: 'ママ', level: 5, companions: [] };
   world.data.characters.o1 = repairChar(other);
-  for (let i = 0; i < 39; i++) addMonsterEntry(other, 'pururin', 1);
+  for (let i = 0; i < ROSTER_MAX - 1; i++) addMonsterEntry(other, 'pururin', 1);
   let sh = shareBefriend(world, bot.s, 'wolf', 1, ['o1']);
   assert.deepEqual(sh.got, ['ママ']);
   sh = shareBefriend(world, bot.s, 'wolf', 1, ['o1']);
-  assert.deepEqual(sh.full, ['ママ'], '40ひきで いっぱい');
+  assert.deepEqual(sh.full, ['ママ'], '100ひきで いっぱい');
   // 配合: 2ひきが 1ぴきに（いっぱいでも 配合できる）
   const lv10 = c.companions.filter((e) => e.kind === 'monster').slice(0, 2);
   for (const e of lv10) { e.char.level = 20; e.char.exp = expForLevel(20); }
   const br = breedMonsters(world, bot.s, { a: lv10[0].key, b: lv10[1].key, name: 'ハイゴ' });
   assert.ok(br.ok, br.reason);
-  assert.equal(c.companions.length, 39);
-  // データ合わせ: 両方で ふえた 仲間は のこす（40ひきを こえても 消さない。ふやせるのは 40より 少なく なってから）
+  assert.equal(c.companions.length, ROSTER_MAX - 1);
+  // データ合わせ: 両方で ふえた 仲間は のこす（100ひきを こえても 消さない。ふやせるのは 100より 少なく なってから）
   const base = JSON.parse(JSON.stringify(c));
   const a = JSON.parse(JSON.stringify(c));
   const t = JSON.parse(JSON.stringify(c));
@@ -142,7 +142,7 @@ test('仲間の 上限: 40ひき（酒場の 知らせ・家族の 酒場・配�
   a.lastPlayed = 10;
   t.lastPlayed = 20;
   const m = mergeChars(base, a, t);
-  assert.equal(m.companions.length, 41);
+  assert.equal(m.companions.length, ROSTER_MAX + 1);
 });
 
 test('酒場の 並び: 仲間に なった順・種類順（人が 先・図鑑の 順・レベルの 高い 順）・レベル順', () => {
@@ -165,7 +165,7 @@ test('酒場の 並び: 仲間に なった順・種類順（人が 先・図鑑
   assert.equal(list[0].key, 'a', 'もとの ならびは かえない');
 });
 
-test('引っ越しコード: 仲間 40人（いっぱい）でも LINE で 1回（KIZUNA-3）。読むと もとどおり', async () => {
+test('引っ越しコード: 仲間 40人でも LINE で 1回（KIZUNA-3）。読むと もとどおり', async () => {
   const { world, bot, c } = await solo(2);
   c.flags.monster_bond = true;
   for (const f of STORY_STEPS) c.flags[f] = true;
@@ -175,7 +175,7 @@ test('引っ越しコード: 仲間 40人（いっぱい）でも LINE で 1回�
   for (let i = 0; i < 80; i++) c.chests['chest' + i] = true;
   for (const id of ['npc_gard', 'npc_mina', 'npc_rin', 'npc_tina', 'npc_luca']) recruitNpc(world, bot.s, id, { join: false });
   for (const sp of Object.keys(MONSTERS)) {
-    if (c.companions.length >= ROSTER_MAX) break;
+    if (c.companions.length >= 40) break; // 100人の 時は test/roster-100-r137.test.js
     addMonsterEntry(c, sp, 40);
   }
   assert.equal(c.companions.length, 40);

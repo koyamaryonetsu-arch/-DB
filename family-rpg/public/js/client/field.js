@@ -173,8 +173,11 @@ export function followerSprite(f, dir, frame) {
 
 // メニューなどに だす かお（えの データURL）
 const faceCache = new Map();
+const faceKey = (f) => (f.mon ? `m:${f.mon}` : `h:${heroLookKey(f.look)}:${f.job}:${equipKey(f.eq, f.job)}`);
+// 第137回 T: 長い 一覧（仲間 100・配合の 親 300）の かお。もう 描いて あれば URL、まだなら 「見える 所に 来たら 描く」関数（ui/dom.js の ListMenu）
+export const faceLater = (f) => faceCache.get(faceKey(f)) || (() => faceURL(f));
 export function faceURL(f) {
-  const k = f.mon ? `m:${f.mon}` : `h:${heroLookKey(f.look)}:${f.job}:${equipKey(f.eq, f.job)}`;
+  const k = faceKey(f);
   let u = faceCache.get(k);
   if (!u) {
     // スマホ（画素比 2 以上）は こまかい 絵（第136回）。小さい 見出しでも 目と 髪が はっきり 見える。
