@@ -7,8 +7,8 @@ import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, 
 import { heroPreview, heroStill, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
 import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js';
+import { pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer } from '../links.js';
+import { goFamilyServer, changeServer, syncOnServer, familyServerUp } from './syncui.js';
 import { shownEquip } from '../../shared/look-equip.js';
 
 function clearUI() {
@@ -62,7 +62,7 @@ export function saveWhere(game) {
   return { short: 'このブラウザのセーブ', long: '一人で遊ぶモード（このブラウザにセーブ）', place: 'このブラウザ（一人で遊ぶモード）' };
 }
 
-// いまの 版（ひとりで遊ぶサイト・家族サーバー）
+// いまの 版
 function versionLine(game) {
   const d = new Date(globalThis.KIZUNA_VERSION?.date || game.net.version || '');
   if (Number.isNaN(d.getTime())) return null;
@@ -88,7 +88,7 @@ export function showTitle(game) {
   crest.className = 'crest';
   const mode = saveWhere(game).long;
   const start = el('button', { class: 'bigbtn sel', text: '▶ 始める' });
-  // ひとりで遊ぶサイト: 家族サーバーを 知っていれば、そちらへも 1タップで（この スマホの データも 持っていく）
+  // ひとりモード: 家族サーバーを 知っていれば、そちらへも 1タップで（この スマホの データも 持っていく）
   const home = game.net.mode !== 'server' && familyServer() && !game.net.local?.cloud?.inViewer
     ? el('button', { class: 'bigbtn home-btn', text: '家族サーバーで遊ぶ', onclick: () => { game.audio.unlock(); goFamilyServer(game); } })
     : null;
@@ -189,7 +189,6 @@ export function showSelect(game, chars) {
   const choose = (c) => {
     cleanup();
     game.audio.sfx('confirm');
-    notePlayed(game, c.id);
     game.net.send({ t: 'play', id: c.id });
   };
   // 第35回: 十字キーで カードの 下の ボタン（引っこしコード・キャラを消す など）にも 行ける（ui/padnav.js）
@@ -206,12 +205,12 @@ export function showSelect(game, chars) {
   game.input.push(h);
   const cleanup = () => game.input.pop(h);
   // 「連れていく」リンクで 開いた ときは、ここで 聞く。
-  // 家族サーバーでは、スマホの データを 合わせてから（とどいて いなければ ときどき 取りに 行く）
+  // 家族サーバーでは、リンクで とどいた データを 合わせてから
   setTimeout(async () => {
     if (game.net.mode === 'server' && !game.syncing) {
       game.syncing = true;
       try {
-        if (!(await syncOnServer(game))) await maybeRoundTrip(game);
+        await syncOnServer(game);
       } finally {
         game.syncing = false;
       }
@@ -229,26 +228,20 @@ export function showSelect(game, chars) {
   };
 }
 
-// 家族サーバー ⇄ ひとりで遊ぶサイト（データを 合わせる）
+// ひとりモード: 家族サーバーへ 行く（家族サーバーの 画面では 何も 出さない）
 function syncButtons(game, cleanup) {
-  if (game.net.local?.cloud?.inViewer) return [];
+  if (game.net.mode === 'server' || game.net.local?.cloud?.inViewer) return [];
   // 行かなかった（やめた）ときは「だれで遊ぶ？」に もどる
   const go = (fn) => async () => {
     cleanup();
     if (!(await fn(game))) showSelect(game, game.chars || []);
   };
-  if (game.net.mode === 'server') {
-    return [
-      el('button', { class: 'btn', text: '📱 一人で遊ぶサイトへ', onclick: go(goSite) }),
-      el('button', { class: 'btn', text: '🔄 スマホと合わせる', onclick: go(roundTrip) }),
-    ];
-  }
   const out = [el('button', { class: 'btn primary', text: '家族サーバーで遊ぶ', onclick: go(goFamilyServer) })];
   if (familyServer()) out.push(el('button', { class: 'btn', text: 'アドレス', 'aria-label': '家族サーバーのアドレスを変える', onclick: () => changeServer(game) }));
   return out;
 }
 
-// ───────────── 行き来の リンク（ひとりで遊ぶサイト ⇄ 家族サーバー） ─────────────
+// ───────────── 連れてくる リンク（#kizuna=…） ─────────────
 function goTo(game, url) {
   // claude.ai の 中では 新しい タブ、それ以外は この タブで 開く（ポップアップを ブロックされない）
   if (game.net.local?.cloud?.inViewer) window.open(url, '_blank', 'noopener');
@@ -378,12 +371,7 @@ export function showTransfer(game, chars) {
       el('div', { class: 'detail', text: 'れい: 家族サーバーの電源がないときに、スマホの「一人で遊ぶモード」で進めたキャラを、後で家族サーバーに連れてくる。\n書き出したあとは、連れていった先で続きを遊んでね（両方で遊ぶと、後で進んだほうのデータになります）。' }),
       el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
         el('button', { class: 'btn primary', text: '① キャラを書き出す', disabled: !chars.length, onclick: pickExport }),
-        el('button', { class: 'btn primary', text: '② コードから連れてくる', onclick: importView })),
-      game.net.mode === 'server'
-        ? el('div', { class: 'col', style: { gap: '0.3em' } },
-          el('div', { class: 'small', text: 'PCがついていない時も、スマホだけで遊べる「一人で遊ぶサイト」があります。ここから開くと、この家族サーバーのアドレスを覚えるので、後で1タップで連れてこられます。' }),
-          el('div', { class: 'row' }, el('button', { class: 'btn', text: '📱 一人で遊ぶサイトを開く', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { server: siteServerAddress(game.net) })) })))
-        : null);
+        el('button', { class: 'btn primary', text: '② コードから連れてくる', onclick: importView })));
   };
 
   const pickExport = () => {
@@ -450,11 +438,9 @@ export function showTransfer(game, chars) {
       all.ta.style.display = 'none';
       codeRows.push(all.ta, el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, all.btn, fileButton(game, r), el('button', { class: 'btn', text: '← もどる', onclick: top })));
     }
-    // 1タップで 連れていく（リンクで 開くと、むこうで「連れてきますか？」と 聞かれる）
+    // ひとりモード: 1タップで 家族サーバーへ 連れていく（リンクで 開くと、むこうで「連れてきますか？」と 聞かれる）
     const jump = [];
-    if (game.net.mode === 'server') {
-      jump.push(el('button', { class: 'btn primary', text: '📱 一人で遊ぶサイトへ連れていく', onclick: () => goTo(game, linkToSite(game.net.site || DEFAULT_SITE, { code: r.code, server: siteServerAddress(game.net) })) }));
-    } else {
+    if (game.net.mode !== 'server') {
       const toServer = async () => {
         let server = familyServer();
         if (!server) {
@@ -477,8 +463,8 @@ export function showTransfer(game, chars) {
     body.append(
       el('div', { class: 'gold', text: `${r.name}の引っ越しコード` }),
       el('div', { class: 'small', text: '連れていく先の「だれで遊ぶ？」→「引っ越しコード」→「② コードから連れてくる」で、このコードをはりつけてください。' }),
-      el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, ...jump),
-      el('div', { class: 'small muted', text: game.net.mode === 'server' ? '同じスマホなら、このボタンだけでOK（一人で遊ぶサイトが開いて、連れていくか聞かれます）。' : '家に帰ってPCがついていれば、このボタンだけでOK（家族サーバーが開いて、連れていくか聞かれます）。' }),
+      jump.length ? el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } }, ...jump) : '',
+      jump.length ? el('div', { class: 'small muted', text: '家に帰ってPCがついていれば、このボタンだけでOK（家族サーバーが開いて、連れていくか聞かれます）。' }) : '',
       ...codeRows,
       hint,
       el('div', { class: 'detail', text: `コードの長さ: ${r.code.length}文字。${send}\n全部コピーしてね（途中で切れると読めません）。「ファイルで出す」でとっておくと、もしものときのバックアップにもなります。` }));

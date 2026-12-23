@@ -13,11 +13,11 @@ async function boot() {
   // 「読みこみ中」を 消す（index.html）。始まった しるし（index.html の 小さな script が 見る。第109回）
   document.getElementById('boot')?.remove();
   window.kizunaStarted = true;
-  // ひとりで遊ぶサイト: 家族サーバーから とどいた データを 合わせる（#sync=…）
+  // ひとりモード: 家族サーバーから とどいた データを 合わせる（#sync=…）
   if (net.mode !== 'server') {
     syncOnSite(game).catch((e) => console.error(e)).finally(() => confirmAskedServer(game));
   }
-  // 読みこみ直しの しるしを 消す（ひとりで遊ぶサイトを 新しくした 直後の ため）
+  // 読みこみ直しの しるしを 消す（新しい 版に なった 直後の ため）
   try { sessionStorage.removeItem('kizuna_reload'); } catch { /* */ }
 }
 

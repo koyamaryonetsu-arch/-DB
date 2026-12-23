@@ -1,36 +1,14 @@
-// 家族サーバー ⇄ ひとりで遊ぶサイトを 行き来する ときに、キャラの データを 合わせる（画面の がわ）
+// 家族サーバーと、スマホだけの ひとりモード（offline.js）の キャラの データを 合わせる（画面の がわ）
 //
-// ・サイト →「🏠 家族サーバーで遊ぶ」… この スマホで 進んだ キャラを 持っていって 家族サーバーで 合わせる
-// ・家族サーバー →「📱 ひとりで遊ぶサイトへ」… この スマホで 遊んだ キャラを サイトに 持っていく
-// ・家族サーバーを 開いた とき … ときどき サイトへ ちょっと 行って、スマホの データを 持って もどってくる
-//   （家族サーバーで 遊ぶ まえに、ひとりで 進めた ぶんが かならず 家族サーバーに 入る）
+// ・家族サーバー: 「#sync=…」の リンクで とどいた データを、合言葉の あとで 合わせる（syncOnServer）
+// ・ひとりモード: 「家族サーバーで遊ぶ」で、この スマホで 進んだ キャラを 持っていく
 // どちらで 遊んだ ぶんも なくならない ように、合わせかたは shared/world/sync.js・merge.js
-import { padNav } from './padnav.js';
+// （ひとりで遊ぶサイト（GitHub Pages）は やめたので、家族サーバーから サイトへ 行く 動きは ない）
 import { el, toast, confirmBox, askText } from './dom.js';
 import { downReason, DOWN_TEXT } from '../downreason.js';
 import {
-  DEFAULT_SITE, familyServer, setFamilyServer, normalizeServer, serverAddress, siteServerAddress, isHomeAddress, takeAskServer,
-  pendingSync, clearPendingSync, syncLink, mineIds, rememberMine,
+  familyServer, setFamilyServer, normalizeServer, isHomeAddress, takeAskServer, pendingSync, clearPendingSync, syncLink,
 } from '../links.js';
-
-const LINKED_KEY = 'kizuna_site_linked';
-const TRIP_KEY = 'kizuna_trip_at';
-const TRIP_GAP = 20 * 60 * 1000;
-
-const store = {
-  get(k) {
-    try {
-      return localStorage.getItem(k) || '';
-    } catch {
-      return '';
-    }
-  },
-  set(k, v) {
-    try {
-      localStorage.setItem(k, v);
-    } catch { /* */ }
-  },
-};
 
 // サーバー（家族サーバー・この ブラウザ）に たのんで、返事を まつ
 export function request(game, msg, want, ms = 15000) {
@@ -68,18 +46,6 @@ function overlay(text, fallback) {
   return cover;
 }
 
-const standalone = () => {
-  try {
-    return !!navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-  } catch {
-    return false;
-  }
-};
-
-function siteBase(game) {
-  return String(game.net.site || DEFAULT_SITE).split('#')[0];
-}
-
 function showLines(lines, ms = 7000) {
   if (lines?.length) toast(lines.join('\n'), ms);
 }
@@ -100,7 +66,7 @@ export async function familyServerUp(url = familyServer()) {
   }
 }
 
-// 家族サーバーの ページで、サーバーに つながらない ときの あんない（ひとりで遊ぶサイトへ）
+// 家族サーバーの ページで、サーバーに つながらない ときの あんない
 export function showServerDown(game, on) {
   const old = document.querySelector('.server-down');
   if (!on) {
@@ -108,24 +74,21 @@ export function showServerDown(game, on) {
     return;
   }
   if (old) return;
-  const site = siteBase(game);
   // どこで 止まっているか（家の PC まで とどかない／PC には とどくが 家族サーバーが 動いていない）は、しらべてから 書きかえる
   const why = el('div', { class: 'small', text: DOWN_TEXT.unknown });
   const box = el('div', { class: 'win server-down col' },
     el('div', { class: 'gold', text: '家族サーバーにつながりません' }),
     why,
-    el('div', { class: 'small', text: 'PCが使えない時は、一人で遊ぶサイトで遊べます（後で家族サーバーに合わせられます）。' }),
     el('div', { class: 'row', style: { gap: '0.5em', flexWrap: 'wrap' } },
-      el('a', { class: 'btn primary', href: site, text: '📱 一人で遊ぶサイトへ' }),
-      el('button', { class: 'btn', text: 'もう一度つなぐ', onclick: () => location.reload() })),
-    el('div', { class: 'small muted', text: site }));
+      el('button', { class: 'btn primary', text: 'もう一度つなぐ', onclick: () => location.reload() })),
+    el('div', { class: 'small muted', text: '家族サーバーが動いたら、自動でつながります' }));
   document.getElementById('app').append(box);
   downReason().then((r) => {
     if (box.isConnected) why.textContent = DOWN_TEXT[r] || DOWN_TEXT.unknown;
   });
 }
 
-// ─────────── ひとりで遊ぶサイトの がわ ───────────
+// ─────────── ひとりモードの がわ ───────────
 
 // 家族サーバーから とどいた データを 合わせる（back が あれば、この スマホの データを 持って もどる）
 export async function syncOnSite(game) {
@@ -205,16 +168,13 @@ export async function confirmAskedServer(game) {
 
 // ─────────── 家族サーバーの がわ ───────────
 
-// サイトから とどいた データを 合わせる（ログインの あと）
+// リンクで とどいた データを 合わせる（ログインの あと）
 export async function syncOnServer(game) {
   const p = pendingSync();
   if (!p) return false;
   clearPendingSync();
-  store.set(LINKED_KEY, '1');
-  store.set(TRIP_KEY, String(Date.now()));
   if (!p.text) return true;
   const r = await request(game, { t: 'syncIn', text: p.text }, 'syncResult', 20000);
-  rememberMine((r.results || []).filter((x) => x.id && !['bad', 'full', 'deleted'].includes(x.mode)).map((x) => x.id));
   if (r.ok === false) toast(r.text || '合わせられませんでした', 6000);
   else {
     game.audio.sfx('join');
@@ -222,91 +182,4 @@ export async function syncOnServer(game) {
     showLines([...lines, '（家族サーバーに保存しました）']);
   }
   return true;
-}
-
-// 家族サーバーを 開いた とき: ひとりで遊ぶサイトの データを 取りに 行く（ときどき・自動）
-export async function maybeRoundTrip(game) {
-  if (game.net.mode !== 'server' || game.tripChecked) return false;
-  game.tripChecked = true;
-  if (!store.get(LINKED_KEY) || standalone()) return false;
-  if (Date.now() - (Number(store.get(TRIP_KEY)) || 0) < TRIP_GAP) return false;
-  // サイトに つながるか（インターネットが なければ 行かない）
-  try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 2500);
-    // 中みは 読まない（no-cors）。とどけば OK
-    await fetch(`${siteBase(game)}version.json`, { cache: 'no-store', mode: 'no-cors', signal: ctrl.signal });
-    clearTimeout(t);
-  } catch {
-    return false;
-  }
-  if (document.querySelector('.modal-back, .transfer-panel, .create') || game.state !== 'select') return false;
-  return roundTrip(game);
-}
-
-// サイトへ ちょっと 行って、スマホの データを 持って もどる（家族サーバーの キャラも スマホに 保存）
-export async function roundTrip(game) {
-  store.set(TRIP_KEY, String(Date.now()));
-  overlay('このスマホの「一人で遊ぶサイト」のデータを取りに行きます。すぐにもどります…');
-  const ids = mineIds();
-  const out = ids.length ? await request(game, { t: 'syncOut', ids }, 'syncPayload', 20000) : { text: '' };
-  location.assign(syncLink(siteBase(game), { text: out.text || '', back: serverAddress(game.net) }));
-  return true;
-}
-
-// 「📱 ひとりで遊ぶサイトへ」: この スマホで 遊んだ キャラを 持っていく
-export async function goSite(game) {
-  store.set(LINKED_KEY, '1');
-  let ids = mineIds();
-  if (!ids.length) {
-    // どの キャラか わからない ときは 聞く
-    const pick = await pickChars(game);
-    if (!pick) return false;
-    ids = rememberMine(pick);
-  }
-  overlay('このスマホで遊んだキャラを持って、一人で遊ぶサイトへ行きます…');
-  const out = await request(game, { t: 'syncOut', ids }, 'syncPayload', 20000);
-  location.assign(syncLink(siteBase(game), { text: out.text || '', server: siteServerAddress(game.net) }));
-  return true;
-}
-
-function pickChars(game) {
-  const chars = game.chars || [];
-  if (!chars.length) return Promise.resolve([]);
-  return new Promise((resolve) => {
-    const back = el('div', { class: 'modal-back' });
-    const box = el('div', { class: 'win col', style: { maxWidth: 'min(92vw, 520px)', gap: '0.5em' } },
-      el('div', { class: 'gold', text: 'どのキャラをスマホに持っていく？' }));
-    const picked = new Set();
-    const row = el('div', { class: 'row', style: { flexWrap: 'wrap', gap: '0.4em' } });
-    for (const c of chars) {
-      const b = el('button', { class: 'btn', text: `${c.name}（Lv${c.level}）` });
-      b.addEventListener('click', () => {
-        if (picked.has(c.id)) picked.delete(c.id);
-        else picked.add(c.id);
-        b.classList.toggle('sel', picked.has(c.id));
-      });
-      row.append(b);
-    }
-    const done = (v) => {
-      back.remove();
-      game.input.pop(h);
-      resolve(v);
-    };
-    // 第35回: 十字キーと A でも えらべる（ui/padnav.js）
-    const h = padNav(box, { sound: (x) => game.audio.sfx(x), onB: () => done(null) });
-    game.input.push(h);
-    box.append(row,
-      el('div', { class: 'small muted', text: '選んだキャラが、このスマホの「一人で遊ぶサイト」にも保存されます。' }),
-      el('div', { class: 'row', style: { gap: '0.5em' } },
-        el('button', { class: 'btn primary', text: '持っていく', onclick: () => done([...picked]) }),
-        el('button', { class: 'btn', text: 'やめる', onclick: () => done(null) })));
-    back.append(box);
-    document.getElementById('ui').append(back);
-  });
-}
-
-// 家族サーバーで キャラを えらんだ: この スマホの キャラと して おぼえる
-export function notePlayed(game, id) {
-  if (game.net.mode === 'server') rememberMine([id]);
 }

@@ -223,10 +223,9 @@ test('コントローラー: 転職の だれ・戦いの メニュー・大鳥�
   assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(\);/);
   assert.match(src('js/client/ui/menu.js'), /onY: \(\) => \{\n\s+const keys = Object\.keys\(ITEM_SORTS\);/, '道具: Y で 並べかえ');
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'y' && this\.onY\) return this\.onY\(this\.current, this\.idx\);/);
-  // タップ しか できなかった 画面に padNav（タイトル・キャラえらび・キャラを 作る・引っこしコード・スマホに 持っていく キャラ）
+  // タップ しか できなかった 画面に padNav（タイトル・キャラえらび・キャラを 作る・引っこしコード）
   const t = src('js/client/ui/title.js');
   assert.equal((t.match(/padNav\(/g) || []).length, 4);
-  assert.match(src('js/client/ui/syncui.js'), /padNav\(box, /);
 });
 
 // ───────────── 7. 仲間の 動き ─────────────

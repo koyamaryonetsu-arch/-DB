@@ -1,8 +1,8 @@
-// 版つきの 読みこみ（家族サーバーと ひとりで遊ぶサイトの 両方で 使う）
+// 版つきの 読みこみ（server/static.js が 使う）
 // ・JS の import と index.html の 読みこみに ?v=<版> を つける
 //   → ?v= つきの ファイルは ブラウザに 1年 とっておいてもらえる（2回目からは 通信 0回）
 //   → 版が かわれば アドレスも かわるので、古い ファイルと 新しい ファイルが まざらない
-// ・ファイルの 中みは かえない（送る 時・サイトを 作る 時に つける）
+// ・ファイルの 中みは かえない（送る 時に つける）
 import crypto from 'node:crypto';
 import { kizunaBoot } from './boot-loader.js';
 
@@ -25,7 +25,7 @@ export function stampHtml(html, v, date, opts = {}) {
   const cfg = { v, sw: opts.sw ?? 'sw.js', pack: !!opts.pack };
   const loader = String(kizunaBoot).replace(/^\s*\/\/.*$\n?/gm, '');
   const boot = `<script>
-  // サイトの 版（タイトル画面に 出す）
+  // ゲームの 版（タイトル画面に 出す）
   window.KIZUNA_VERSION = ${JSON.stringify({ v, date })};
   // 新しい 版に なった 直後など、読みこみに しっぱいしたら 1回だけ 読みこみ直す
   function kizunaBootFail() {

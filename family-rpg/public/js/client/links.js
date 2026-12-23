@@ -1,22 +1,18 @@
-// ひとりで遊ぶサイト（Webサイト）と 家族サーバーを 行き来する リンク
+// キャラや データを 持ってくる リンク（家族サーバー・ひとりモード）
 //
-//   https://…/#kizuna=<引っこしコード>&server=<家族サーバーの アドレス>
 //   http://192.168.…:3000/#kizuna=<引っこしコード>
 // を 開くと、ログインの あとで「〇〇を連れてきますか？」と 聞く。
-// server= は ひとりで遊ぶサイトが おぼえておく（つぎから「家族サーバーへ連れていく」ボタンが つかえる）。
+// server=<家族サーバーの アドレス> は ひとりモードが おぼえておく（「家族サーバーへ連れていく」ボタン）。
 //
 // データを 合わせる リンク（sync.js・ui/syncui.js）
 //   家族サーバー: http://…/#sync=<キャラの データ>            … 合わせて 保存する
-//   サイト:       https://…/#sync=<データ>&back=<家族サーバー>  … 合わせたら、このスマホの データを 持って もどる
+//   ひとりモード: …/#sync=<データ>&back=<家族サーバー>          … 合わせたら、この スマホの データを 持って もどる
 
-// ひとりで遊ぶサイト（GitHub Pages。家族サーバーの config.json の siteUrl で かえられる）
-export const DEFAULT_SITE = 'https://koyamaryonetsu-arch.github.io/-DB/kizuna/';
 const SERVER_KEY = 'kizuna_family_server';
 const PENDING_KEY = 'kizuna_pending_import';
 const SYNC_KEY = 'kizuna_pending_sync';
 const BACK_KEY = 'kizuna_sync_back';
 const ASK_SERVER_KEY = 'kizuna_ask_server';
-const MINE_KEY = 'kizuna_mine';
 
 // ページを 開いた ときに よぶ。リンクの 中みを しまって、アドレスバーからは 消す
 export function readLinkHash(loc = globalThis.location, hist = globalThis.history) {
@@ -99,24 +95,6 @@ export function syncLink(base, { text = '', back = '', server = '' } = {}) {
   return `${b}${b.endsWith('/') ? '' : '/'}#${parts.join('&')}`;
 }
 
-// この スマホで 遊んだ キャラ（家族サーバーの 画面で おぼえる）
-export function mineIds() {
-  try {
-    const a = JSON.parse(localStorage.getItem(MINE_KEY) || '[]');
-    return Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(0, 12) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function rememberMine(ids) {
-  const list = [...new Set([...(ids || []).filter((x) => typeof x === 'string'), ...mineIds()])].slice(0, 12);
-  try {
-    localStorage.setItem(MINE_KEY, JSON.stringify(list));
-  } catch { /* */ }
-  return list;
-}
-
 export function pendingImport() {
   try {
     return sessionStorage.getItem(PENDING_KEY) || '';
@@ -162,30 +140,7 @@ export function setFamilyServer(text) {
   return s;
 }
 
-// 家族サーバーへ（ひとりで遊ぶサイトから）
+// 家族サーバーへ（ひとりモードから）
 export function linkToFamilyServer(server, code) {
   return `${normalizeServer(server)}/#kizuna=${encodeURIComponent(code)}`;
-}
-
-// ひとりで遊ぶサイトへ（家族サーバーから）。server … 家族サーバーの アドレス（おぼえてもらう）
-export function linkToSite(site, { code = '', server = '' } = {}) {
-  const base = String(site || DEFAULT_SITE).split('#')[0];
-  const parts = [];
-  if (code) parts.push(`kizuna=${encodeURIComponent(code)}`);
-  if (server) parts.push(`server=${encodeURIComponent(server)}`);
-  return parts.length ? `${base}#${parts.join('&')}` : base;
-}
-
-// この 家族サーバーを、ほかの スマホから 開く アドレス
-export function serverAddress(net, loc = globalThis.location) {
-  const here = loc?.origin || '';
-  const local = /^https?:\/\/(localhost|127\.|\[::1\])/i.test(here);
-  if (!local && here) return here;
-  return (net?.urls || [])[0] || here;
-}
-
-// ひとりで遊ぶサイトに 覚えてもらう 家族サーバーの アドレス
-// 外出先からも 開ける https の アドレス（Tailscale Funnel）が あれば そちら（家でも 外でも 開ける・動いているか サイトで 分かる）
-export function siteServerAddress(net, loc = globalThis.location) {
-  return net?.public || serverAddress(net, loc);
 }
