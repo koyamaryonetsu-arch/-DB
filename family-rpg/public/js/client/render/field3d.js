@@ -167,7 +167,7 @@ function kindOf(id) {
 
 const texCache = new WeakMap();
 const flipCache = new WeakMap();
-const ghostCache = new WeakMap();
+const LINEAR = 1006; // THREE.LinearFilter
 const GREATER_DEPTH = 6; // THREE.GreaterDepth: うしろに かくれた ところ だけ かく
 
 export class Field3D {
@@ -184,7 +184,6 @@ export class Field3D {
     this.field = field;
     this.canvas = canvas;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 1, 300);
@@ -197,7 +196,7 @@ export class Field3D {
     this.time = 0;
     this.lost = false;
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; });
-    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.mapId = null; });
+    canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.mapId = null; field.heroes.clear(); });
     this.shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.26, depthWrite: false });
     const sg = new THREE.CircleGeometry(0.3, 10);
     sg.rotateX(-Math.PI / 2);
@@ -221,9 +220,14 @@ export class Field3D {
   // がめんの おおきさ: みじかい ほうの へんに 12〜14マス みえるように カメラの きょりを きめる
   resize() {
     const w = innerWidth, h = innerHeight;
+    // 人の 絵が こまかい（res 8）とき: 画素比 2 の 画面では 1ドットが 約4画素しか なく 見えないので、3 まで 上げる。
+    // 重い きかいでは 2 に もどす（hero-cache.js の watch）
+    const ratio = this.field.heroes.pixelRatio(w, h);
+    if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     const halfV = Math.max((12 / 2) / this.camera.aspect, (14 * SIN) / 2);
+    this.field.heroes.setDotPx((h / (2 * halfV)) * ratio / 16);
     this.dist = halfV / Math.tan((FOV / 2) * Math.PI / 180);
     this.camera.updateProjectionMatrix();
     this.W = w;
@@ -239,6 +243,7 @@ export class Field3D {
   }
 
   tex(canvas) {
+    if (canvas.ax !== undefined) return this.heroTex(canvas);
     let t = texCache.get(canvas);
     if (!t) {
       t = new THREE.CanvasTexture(canvas);
@@ -250,6 +255,24 @@ export class Field3D {
       t.colorSpace = THREE.SRGBColorSpace;
       texCache.set(canvas, t);
     }
+    return t;
+  }
+
+  // 人の なめらかな コマ（hero-cache.js）: 画素の ならびから じかに テクスチャへ。送ったら もとは すてる。
+  // すてる のは hero-cache.js（HeroFrame.dispose）
+  heroTex(f) {
+    if (f.tex) return f.tex;
+    const t = new THREE.CanvasTexture({ data: f.rgba, width: f.width, height: f.height });
+    t.isDataTexture = true; // キャンバスでは なく 画素の ならび（vendor の three には DataTexture を 入れて いない）
+    t.flipY = true;
+    t.colorSpace = THREE.SRGBColorSpace;
+    // res 8 は 画面で 0.5〜0.8ばいに ちぢむ: となりの ドットと まぜる（ミップマップは 半分の 絵が まざって ぼける）
+    t.magFilter = f.res >= 8 ? LINEAR : THREE.NearestFilter;
+    t.minFilter = LINEAR;
+    t.generateMipmaps = false;
+    t.onUpdate = () => { t.onUpdate = null; t.image = { data: null, width: f.width, height: f.height }; f.rgba = null; };
+    t.needsUpdate = true;
+    f.tex = t;
     return t;
   }
 
@@ -1030,7 +1053,8 @@ export class Field3D {
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
       sp.scale.set(lw * k / 16, lh * k / 16, 1);
-      sp.center.set(0.5, (e.anchor ?? 3) / lh);
+      if (canvas.ax !== undefined) sp.center.set(canvas.ax / lw, 1 - canvas.ay / lh);
+      else sp.center.set(0.5, (e.anchor ?? 3) / lh);
       // あしもと → カメラの ほうへ すこし ちかづける（がめんの いちは かわらない）
       const base = this.tmp.set(e.x, this.floorAt(e.x, e.y) + (e.lift || 0), e.y);
       const dir = this.camera.position.clone().sub(base).normalize();
@@ -1044,14 +1068,13 @@ export class Field3D {
         let gs = this.sprites.get(gk);
         if (!gs) {
           gs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.5, transparent: true, opacity: 0.55, depthWrite: false, depthFunc: GREATER_DEPTH, fog: false }));
+          flatColor(gs.material, e.ghost);
           gs.renderOrder = 10;
           this.sprites.set(gk, gs);
           this.scene.add(gs);
         }
-        let gc = ghostCache.get(canvas);
-        if (!gc) { gc = whiteCopy(canvas, e.ghost); ghostCache.set(canvas, gc); }
-        const gm = this.tex(gc);
-        if (gs.material.map !== gm) gs.material.map = gm;
+        // おなじ テクスチャを 1色に ぬる（絵の うつしは つくらない）
+        if (gs.material.map !== map) gs.material.map = map;
         gs.scale.copy(sp.scale);
         gs.center.copy(sp.center);
         gs.position.copy(sp.position);
@@ -1092,6 +1115,15 @@ export class Field3D {
     const a = this.project(x, y), b = this.project(x + 1, y);
     return Math.hypot(b.x - a.x, b.y - a.y);
   }
+}
+
+// 絵の かたちだけ つかって 1色に ぬる（かべの うしろの シルエット）
+function flatColor(mat, color) {
+  mat.color.set(color);
+  mat.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = diffuse;');
+  };
+  mat.customProgramCacheKey = () => 'kizuna-flat';
 }
 
 // ───────────── かたち づくり ─────────────

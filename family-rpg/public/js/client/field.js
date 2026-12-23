@@ -5,6 +5,8 @@ import { PLACES } from '../shared/maps/overworld.js';
 import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
 import { heroCanvas, heroLookKey } from './render/hero.js';
+// 第136回: 人の なめらかな うごき（8コマ・息・まばたき）と 絵の こまかさ
+import { HeroCache } from './render/hero-cache.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js';
 // より道 2.0: 手配の 魔物の 光・待って いる 人の「！」（render/qv-art.js）
@@ -72,6 +74,8 @@ const FLOW_SPEED = 4.2; // 流れる 砂に 流される はやさ（マス/び�
 // 人・モンスターの え は res 4 なので、2D では がめんも 4ばいに する（がめんが おおきすぎる とき・2.5D の ときは 2）
 const RES_LO = 2, RES_HI = 4;
 const RES_HI_MAX_PX = 2.4e6; // これより おおきい がめんは 4ばいに しない（おそく なるので）
+// 人の 絵を res 8 で 出す とき（render/hero-cache.js）は、がめんの ほんとうの 画素に そろえる（スマホなら 6ばい）
+const RES_FINE_MAX = 8, RES_FINE_MAX_PX = 3.2e6;
 
 const spriteCache = new Map();
 function charSprite(key, opts, dir, frame) {
@@ -242,6 +246,7 @@ export class Field {
     this.time = 0;
     this.r3d = null;
     this.view = '2d';
+    this.heroes = new HeroCache();
     // 氷の 上を すべっている（{ dx, dy, tx, ty }）・トロッコに のっている
     this.slide = null;
     this.riding = null;
@@ -291,6 +296,7 @@ export class Field {
       this.r3d.dispose();
       this.r3d = null;
     }
+    if (this.view !== mode) this.heroes.clear(); // 2D と 2.5D で 絵の しまい方が ちがう
     this.view = mode;
     this.resize();
     if (cv) cv.hidden = mode !== '3d';
@@ -311,6 +317,16 @@ export class Field {
     const dpr = window.devicePixelRatio || 1;
     const hi = this.view !== '3d' && !this.resCap && this.scale * dpr >= 3 && this.vw * this.vh * RES_HI * RES_HI <= RES_HI_MAX_PX;
     this.res = hi ? RES_HI : RES_LO;
+    if (this.view !== '3d') {
+      if (hi && this.heroes.fineAllowed()) {
+        for (let r = Math.min(RES_FINE_MAX, Math.floor(this.scale * dpr)); r > RES_HI; r--) {
+          if (this.vw * this.vh * r * r > RES_FINE_MAX_PX) continue;
+          this.res = r;
+          break;
+        }
+      }
+      this.heroes.setDotPx(this.res);
+    }
     this.canvas.width = this.vw * this.res;
     this.canvas.height = this.vh * this.res;
     this.ctx = ctxOf(this.canvas);
@@ -343,6 +359,7 @@ export class Field {
       this.actors.clear();
       for (const n of this.map.npcs) this.npcState.set(n.id, { x: n.x + 0.5, y: n.y + 0.5, dir: n.dir, t: Math.random() * 2000, hx: n.x + 0.5, hy: n.y + 0.5, moving: false });
       this.loadExplored();
+      this.heroes.settle();
     }
     this.lastArea = null;
     this.snapCamera();
@@ -1063,6 +1080,8 @@ export class Field {
   // ───────────── かく ─────────────
   // 2D が おそい きかいでは がめんの こまかさを 2 に もどす（150コマの うち 3/4 が 28ms より おそい とき）
   watchSpeed() {
+    // こまかい がめん（人の 絵 res 8）で おそい → まず 4 に もどす
+    if (this.heroes.watch(this.lastDt || 0)) return this.resize();
     if (this.res !== RES_HI) return;
     this.speedN = (this.speedN || 0) + 1;
     if ((this.lastDt || 0) > 28) this.slowN = (this.slowN || 0) + 1;
@@ -1086,6 +1105,7 @@ export class Field {
     noteC11bStage(this); // 第102回 A班: 曲の sideStage
     noteC11cStage(this); // 第103回 A班: 曲の pairStage
     noteC11dStage(this); // 第104回 A班: 曲の towerStage
+    this.heroes.tick();
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1163,14 +1183,14 @@ export class Field {
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         const tp = this.trailPos(o, i + 1);
-        if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(followerSprite(f, tp.dir, this.walkFrame(o.moving)), tp.x, tp.y, camX, camY) });
+        if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), tp.x, tp.y, camX, camY) });
       });
     }
     // じぶんの なかま（酒場の なかま・モンスター・ゲスト）
     const fl = this.stageView || this.myVehicle() ? [] : this.myFollowers(); // 乗り物に 乗っている 間は みんなで 乗っている（第37回）
     fl.forEach((f, i) => {
       const tp = this.trailPos(this.me, i + 1);
-      if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(followerSprite(f, tp.dir, this.walkFrame(this.myStep)), tp.x, tp.y, camX, camY) });
+      if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(this.followSprite('mf:' + i, f, tp.dir, this.myStep), tp.x, tp.y, camX, camY) });
     });
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
@@ -1265,6 +1285,7 @@ export class Field {
   // ───────────── 2.5D で かく ─────────────
   render3d() {
     const m = this.map;
+    if (this.heroes.watch(this.lastDt || 0)) this.r3d.resize();
     this.r3d.render(this.lastDt || 16);
     // うえに かさねる 2D（くらやみ・よる・きらきら・しるし）
     const ctx = this.ctx;
@@ -1478,14 +1499,14 @@ export class Field {
       const oVeh = !oShip && this.otherVehicle(o);
       const oc = oShip ? shipSprite(o.dir || 'down', this.shipFrame(), this.map.ship)
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir)
-          : playerSprite(o.look, o.job, o.dir || 'down', this.walkFrame(o.moving), o.eq);
+          : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
       out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
         const tp = this.trailPos(o, i + 1);
-        if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: followerSprite(f, tp.dir, this.walkFrame(o.moving)), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
+        if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
       });
     }
     const myVeh = this.myVehicle();
@@ -1497,7 +1518,7 @@ export class Field {
     if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
     (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
       const tp = this.trailPos(this.me, i + 1);
-      if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: followerSprite(f, tp.dir, this.walkFrame(this.myStep)), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
+      if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: this.followSprite('mf:' + i, f, tp.dir, this.myStep), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
@@ -1510,7 +1531,7 @@ export class Field {
       const ship = this.isOnWater(this.me.x, this.me.y);
       const mc = ship ? shipSprite(this.me.dir || 'down', this.shipFrame(), this.map.ship)
         : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir)
-          : playerSprite(this.game.me.look, this.game.me.job, this.me.dir || 'down', this.walkFrame(this.myStep), shownEquip(this.game.me));
+          : this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
       if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
       out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
       // トロッコに のっている（第3章）
@@ -1530,6 +1551,19 @@ export class Field {
     return Math.floor(this.time / 520) % 2;
   }
 
+  // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
+  // まだ かけて いない 間は これまでの 2コマの 絵
+  personSprite(key, look, job, dir, moving, eq) {
+    return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
+  }
+
+  // ついてくる なかま: 人は なめらかに。モンスター・星の子・アルゴルは これまでの 2コマ
+  followSprite(key, f, dir, moving) {
+    if (f.mon || f.spica || f.algol) return followerSprite(f, dir, this.walkFrame(moving));
+    return this.personSprite(key, f.look, f.job, dir, moving, f.eq);
+  }
+
+  // 2コマの 絵の コマ（町の 人・魔物・馬車 など）
   walkFrame(moving) {
     return Math.floor(this.time / (moving ? (moving === 'run' ? 110 : 170) : 420)) % 2;
   }
@@ -1590,6 +1624,17 @@ export class Field {
 
   drawAt(c, x, y, camX, camY, shadow = true) {
     if (!c) return;
+    // 人の なめらかな コマ（render/hero-cache.js）: まわりを 切りとって あるので、足もと（ax・ay）で おく
+    if (c.ax !== undefined) {
+      const x0 = Math.round(x * TS - 8 - camX), y0 = Math.round(y * TS - camY);
+      if (shadow) {
+        this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        this.ctx.fillRect(x0 + 4, y0, 8, 2);
+      }
+      const cv = c.canvas();
+      if (cv) this.drawFine(cv, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
+      return;
+    }
     // こまかい え（res 4 など）は 見た目の 大きさで おく
     const r = c.res || 1;
     const w = c.width / r, h = c.height / r;
@@ -1606,7 +1651,9 @@ export class Field {
   // がめんより こまかい え は なめらかに ちぢめる（ドットが ぬけて ギザギザに ならないように）
   drawFine(c, x, y, w, h) {
     const ctx = this.ctx;
-    const soft = (c.res || 1) > this.res;
+    // （がめんの ほうが こまかくて わりきれない 時も。人の 絵を こまかく 出す 6ばい の がめんの 魔物・町の 人）
+    const r = c.res || 1;
+    const soft = r > this.res || (r > 2 && this.res % r !== 0);
     if (soft) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; }
     ctx.drawImage(c, x, y, w, h);
     if (soft) ctx.imageSmoothingEnabled = false;
@@ -1624,7 +1671,7 @@ export class Field {
     const veh = !ship && (mine ? this.myVehicle() : this.otherVehicle(o));
     const c = ship ? shipSprite(o.dir || 'down', this.shipFrame(), this.map.ship)
       : veh ? this.vehicleSprite(veh, look, job, eq, o.dir)
-        : playerSprite(look, job, o.dir || 'down', this.walkFrame(mine ? this.myStep : o.moving), eq);
+        : this.personSprite(mine ? 'me' : 'p:' + o.sid, look, job, o.dir || 'down', mine ? this.myStep : o.moving, eq);
     const ctx = this.ctx;
     const myParty = this.game.party?.id;
     // なかまが たたかっている: あしもとに ひかる わ（ちかづくと さんか できる）
