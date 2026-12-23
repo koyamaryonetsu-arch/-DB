@@ -17,7 +17,7 @@ test('どの 絵も 今の 絵と おなじ わく（大きさが かわって �
   assert.ok(ids.length >= 41, String(ids.length));
   for (const id of ids) {
     const A = MON_FINE[id];
-    assert.ok(MONSTERS[id] || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
+    assert.ok(MONSTERS[id.replace(/~\w+$|_mad$/, '')] || Object.values(MONSTERS).some((m) => m.art === id) || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
     assert.deepEqual(A.size, MONSTER_ART[id]?.size || monsterSize(id), id); // 進化した 仲間は 親の 絵の 大きさ × artScale
     assert.ok(['dash', 'bite', 'swing', 'cast'].includes(A.kind), id);
     const B = monBox(id);

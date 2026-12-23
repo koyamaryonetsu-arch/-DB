@@ -18,6 +18,7 @@ import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js';
 import { sgSound } from '../sfx-sugoroku.js';
 import { rareNameHtml } from './rarity.js';
 import { monsterCanvas } from '../render/monsters.js';
+import { miniInto } from '../render/mon-mini.js';
 import { playerSprite } from '../field.js';
 import { heroStill } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
@@ -363,7 +364,7 @@ function boardScreen(game, info) {
         const box = el('div', { class: 'sg-mons' });
         for (const sp of p.mons || []) {
           const c = monsterCanvas(sp, 0, 40);
-          if (c) { const img = el('img', { class: 'sg-mon', alt: MONSTERS[sp]?.name || '' }); img.src = c.toDataURL(); box.append(img); }
+          if (c) { const img = el('img', { class: 'sg-mon', alt: MONSTERS[sp]?.name || '' }); img.src = c.toDataURL(); miniInto(sp, 40, (m) => { try { img.src = m.toDataURL(); img.classList.add('fine'); } catch { /* これまでの 絵の まま */ } }); box.append(img); }
         }
         extra.append(box);
         add(btn(p.boss !== null && p.boss !== undefined ? 'ボスと戦う！' : '戦う！', () => fight(), 'primary cs-big'));
@@ -699,6 +700,7 @@ function ensureSgStyle() {
 .sg-slotsym { width: 48px; height: 48px; image-rendering: pixelated; background: #f4f2fa; border-radius: 4px; }
 .sg-mons { display: flex; gap: 0.4em; justify-content: center; flex-wrap: wrap; }
 .sg-mon { height: 56px; image-rendering: pixelated; }
+.sg-mon.fine { height: 62px; image-rendering: auto; }
 .sg-sum { max-height: 30vh; overflow-y: auto; font-size: var(--fs-small); line-height: 1.5; }
 .sg-sumhead { font-size: 1.05em; }
 .sg-tk { color: #ffe89a; }

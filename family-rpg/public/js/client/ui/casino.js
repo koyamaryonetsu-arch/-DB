@@ -5,7 +5,7 @@ import { el } from './dom.js';
 import { Counter, itemInfo } from './counter.js';
 import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
-import { symbolCanvas, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js';
+import { putSymbol, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js';
 import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js';
 import { ITEMS } from '../../shared/data/items.js';
 import { itemCount } from '../../shared/stats.js';
@@ -291,8 +291,11 @@ function slotUI(game, data) {
     let fxLevel = null;
     sh.setCoins(coins);
 
-    const cv = el('canvas', { class: 'cs-reels', width: RW, height: RH });
+    // スマホ（画素比 2 以上）は 2ばいの こまかさで（ぷるりんの こまかい 絵が つぶれない ように。第139回 D1）
+    const rk = (globalThis.devicePixelRatio || 1) >= 2 ? 2 : 1;
+    const cv = el('canvas', { class: 'cs-reels', width: RW * rk, height: RH * rk });
     const ctx = cv.getContext('2d');
+    ctx.scale(rk, rk);
     ctx.imageSmoothingEnabled = false;
     const msg = el('div', { class: 'cs-msg', text: 'かけるコインを選んで、スタート！' });
     const betBtns = bets.map((b) => el('button', { class: 'btn cs-bet', text: `${b}枚`, onclick: () => setBet(b) }));
@@ -555,16 +558,16 @@ function drawReels(ctx, reels, now, fx = {}) {
       const sx = x0 + (CELL_W - 64) / 2, sy = Math.round(y0 + CELL_H + dy + (CELL_H - 64) / 2);
       if (fast) {
         ctx.globalAlpha = 0.3;
-        ctx.drawImage(symbolCanvas(sym), sx, sy - 18);
-        ctx.drawImage(symbolCanvas(sym), sx, sy + 18);
+        putSymbol(ctx, sym, sx, sy - 18);
+        putSymbol(ctx, sym, sx, sy + 18);
         ctx.globalAlpha = 0.55;
-        ctx.drawImage(symbolCanvas(sym), sx, sy);
+        putSymbol(ctx, sym, sx, sy);
         ctx.globalAlpha = 1;
       } else if (winCells[i] && Math.abs(dy) < 1 && big) {
         // 大当たりは 目が ドクンと 大きく
         const sc = 1 + 0.12 * pulse;
-        ctx.drawImage(symbolCanvas(sym), x0 + CELL_W / 2 - 32 * sc, y0 + CELL_H * 1.5 - 32 * sc, 64 * sc, 64 * sc);
-      } else ctx.drawImage(symbolCanvas(sym), sx, sy);
+        putSymbol(ctx, sym, x0 + CELL_W / 2 - 32 * sc, y0 + CELL_H * 1.5 - 32 * sc, 64 * sc);
+      } else putSymbol(ctx, sym, sx, sy);
     }
     // 回っている 間の 光の すじ
     if (fast) {
@@ -662,9 +665,12 @@ function pokerUI(game, data) {
     });
     const drawCard = (i, card) => {
       const { c } = cardEls[i];
+      const im = cardCanvas(card);
+      if (c.width !== im.width) { c.width = im.width; c.height = im.height; } // ジョーカーの こまかい 絵は 3ばい
       const x = c.getContext('2d');
       x.clearRect(0, 0, c.width, c.height);
-      x.drawImage(cardCanvas(card), 0, 0);
+      x.drawImage(im, 0, 0);
+      c.style.imageRendering = im.fine ? 'auto' : '';
     };
     const flip = async (i, card) => {
       const b = cardEls[i].box;

@@ -29,6 +29,7 @@ import { EVO1 } from './mon-fine-evo.js';
 import { EVO2 } from './mon-fine-evo2.js';
 import { EVO3 } from './mon-fine-evo3.js';
 import { D1BOSS } from './mon-fine-d1boss.js';
+import { D1C } from './mon-fine-d1c.js';
 import { BD1 } from './mon-fine-bd.js';
 import { BD2 } from './mon-fine-bd2.js';
 
@@ -43,6 +44,7 @@ export const MON_FINE = {
   ...BD1, ...BD2, // 第139回 配合だけの 8ひき
   ...EVO1, ...EVO2, ...EVO3, // 第139回 進化した 仲間
   ...D1BOSS, // 第139回 第1部・第2部の ボス
+  ...D1C, // 第139回 のこりの 魔物
 };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 

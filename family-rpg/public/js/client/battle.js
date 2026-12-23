@@ -151,6 +151,7 @@ import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temp
 import { towerDraw, TOWER_SFX } from './battle-ch5.js';
 // 第5章 Step 4 の ガイアイーター（部位の え・音。battle-gaia.js）
 import { battleArt, GAIA_SFX } from './battle-gaia.js';
+import { monState, monNames, monNext } from './battle-mon-state.js';
 // 第5章 Step 5 の ノクトの影（まねた 人の 影を かさねた え。battle-nocto.js）
 import { noctoSprite, NOCTO_SFX } from './battle-nocto.js';
 // 第5章 Step 6・7 の ノクト（1回目）と 大地の神殿の 魔物（音・コマンド「手をのばす」。battle-earth.js）
@@ -2390,7 +2391,8 @@ export class BattleScene {
     const list = this.enemies(), widths = list.map((c) => monsterBox(battleArt(c.species))[0] + 6);
     let k = 1;
     while (widths.reduce((s, w) => s + (w - 6) * k + 6, 0) > BW - 12 && k > 0.55) k -= 0.05;
-    MONS.warm(list.map((c) => battleArt(c.species)), this.monRes() * k);
+    MONS.warm(monNames(list), this.monRes() * k);
+    MONS.also(monNext(list));
   }
   monRes() { return this.fineOff ? BRES : Math.max(BRES, Math.min(FINE_RES_MAX, this.devPx || FINE_RES_MAX)); }
 
@@ -2427,12 +2429,17 @@ export class BattleScene {
   computeLayout() {
     this.drewOld = false;
     const list = this.enemies().filter((c) => !(c.dead >= 2));
-    if (this.monOn && !this.monAll) this.monAll = list.every((c) => MONS.ready(battleArt(c.species)));
+    if (this.monOn && !this.monAll) this.monAll = monNames(list).every((sp) => MONS.ready(sp));
     // え の 大きさは res（こまかさ）で わって ほんとうの 大きさに
     const sprites = list.map((c) => {
       const frame0 = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
       // 鏡のうつし身（パーティーの 人の 絵）・水のろう（中の 人）は battle-temple.js
-      const own = templeSprite(c, frame0) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);
+      // 絵が かわって いる 魔物（まくの 色・おこった・デカ〜）の こまかい 絵（battle-mon-state.js）。まだの 間は ふだんの こまかい 絵
+      const st = this.monOn ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
+      if (big) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: big, iw: w0 * st.k, ih: h0 * st.k, over: MONS.over(st.sp) }; }
+      if (st && !this.monAll && this.time < 700) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: null, iw: w0 * st.k, ih: h0 * st.k, over: null }; }
+      const own = templeSprite(c, frame0, this.time) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);
+      if (own?.fineAs) { const [w0, h0] = monsterBox(own.fineAs); return { c, img: own, iw: w0, ih: h0, over: MONS.over(own.fineAs) }; }
       if (own) return { c, img: own, iw: own.width / (own.res || 1), ih: own.height / (own.res || 1), over: null };
       const sp = battleArt(c.species), [iw, ih] = monsterBox(sp);
       // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）

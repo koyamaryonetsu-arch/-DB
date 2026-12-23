@@ -763,6 +763,7 @@ function tavernUI(game, data) {
       const pv = e.species ? followerSprite({ mon: colorMon(e.species, e.color) }, 'down', 0) : heroStill(e.look, e.job, shownEquip(e));
       const img = el('canvas', { width: pv.width, height: pv.height, class: e.species ? 'tv-face' : 'tv-face hero hero-cv' });
       img.getContext('2d').drawImage(pv, 0, 0);
+      if (e.species) monInto(colorMon(e.species, e.color), img, (cv) => { img.width = cv.width; img.height = cv.height; img.getContext('2d').drawImage(cv, 0, 0); });
       main.append(img, el('h3', { text: `${e.name}${e.plus ? ` ＋${e.plus}` : ''}` }), el('div', { class: 'small gold', text: e.sec === 'recruit' ? `${who(e)}（仲間になるとこのレベル）` : who(e) }));
       // 第67回: 強さ（HP・MP・攻撃力・守備力・力 など）
       if (e.maxHp) main.append(statBox(e));
