@@ -232,6 +232,15 @@ export const TRACK_NAMES = {
   c13_council: '王たちの円卓',
   c13_shadow: '届かない手',
   c13_ch2_end: '一つになる歌',
+  // 第4部 F班: 第4部 第3章 第1幕（audio-c14a.js。ボス・村・谷の子の 名前・この あとの 話は 出さない）
+  c14_title: '霧が晴れるころ',
+  c14_valley: '霧の中の細い道',
+  c14_town: '空いた席のワルツ',
+  c14_store: 'きしむ床と遠い笛',
+  c14_piper: 'つい足が動く笛',
+  c14_share: 'わけあう日の歌',
+  c14_share_flute: 'わけあう日の歌（笛）',
+  c14_share_festa: 'わけあう日の歌（みんなで）',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

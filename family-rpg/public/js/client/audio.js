@@ -41,6 +41,9 @@ import { C13A_TRACKS } from './audio-c13a.js';
 import { C13B_TRACKS } from './audio-c13b.js';
 import { C13C_TRACKS } from './audio-c13c.js';
 import { C13D_TRACKS } from './audio-c13d.js';
+import { C14A_TRACKS } from './audio-c14a.js';
+// 第4部 第3章 第1幕: 笛ふきの ボス戦の 前ぶれの 合図（sfx-c14a.js）
+import { SFX_C14A } from './sfx-c14a.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -876,6 +879,8 @@ export class GameAudio {
         else if (SFX_DQ[id]) SFX_DQ[id](this, T);
         // 第48回の 大技の 音（sfx-ax.js。ax_c_〜 … ためる、ax_beam など … はなつ）
         else if (SFX_AX[id]) SFX_AX[id](this, T);
+        // 第4部 第3章 第1幕の 笛の 合図（sfx-c14a.js）
+        else if (SFX_C14A[id]) SFX_C14A[id](this, T);
     }
   }
 }
@@ -940,6 +945,8 @@ overlayTracks(TRACKS, C13B_TRACKS);
 overlayTracks(TRACKS, C13C_TRACKS);
 // 第4部 F班: 第4部 第2章 第4幕「四つの王の約束」の 曲（audio-c13d.js。新しい id だけ）
 overlayTracks(TRACKS, C13D_TRACKS);
+// 第4部 F班: 第4部 第3章 第1幕「霧の向こう」の 曲（audio-c14a.js。新しい id だけ）
+overlayTracks(TRACKS, C14A_TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
