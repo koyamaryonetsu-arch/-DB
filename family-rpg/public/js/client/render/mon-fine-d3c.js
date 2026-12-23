@@ -1,7 +1,7 @@
 // こまかい 魔物 その3 の つづき: 時の ゆがみ・こけ・くらげ・うみの いきもの・けむり（どうぐは mon-fine-d3.js）
 import { M6, tone, gem6, shape, at, curve, mirror, lock, ink, dot, arc, ouch, blush, claw, mouthIn, mix, fang, starPts } from './mon-fine-kit.js';
 import { eyeOf } from './mon-fine-rig2.js';
-import { gold, soft, crisp, pose, glow, smile, maw, eyes, star, twinkle, rise, fadeOut, pool, petal } from './mon-fine-d3.js';
+import { gold, soft, crisp, pose, glow, smile, maw, eyes, star, twinkle, rise, fadeOut, pool, petal, scaled, scaledFx } from './mon-fine-d3.js';
 
 const silver = tone('silver'), steel = tone('steel'), bronze = tone('bronze');
 // 時計の 針: 目もりの かず n、p … まんなか、r … 半径
@@ -41,7 +41,7 @@ function kokedama(cv, S) {
   eyes(cv, S, H, 9.4, -1, 10.4, 12.4, { iris: ['#1c4a24', '#3a8c3c', '#a8ec80'], lid: 0.02, rim: '#0e2a18', white: '#ffffff', pr: 0.56 });
   for (const d of [-1, 1]) blush(cv, ...H([d * 16.4, 7.6]), 3.6, 2, '#ff5a78', 0.75); if (S.hurt) smile(cv, H([0, 10]), 3, '#0e2a18', 4, -1); else maw(cv, H, 0, 7, 4.6, 4 + S.open * 3.4);
   // ふた葉
-  const T0 = H([0, -27]); cv.part({ ol: 'line' }); cv.stroke([T0, H([0.4, -33])], 1.8, MOSS2); for (const [d, a, L] of [[-1, -1.02, 15], [1, 0.98, 15.6]]) petal(cv, at(...H([d * 0.8, -33]), a + roll + (f * 0.09 + S.ear * 0.05) * d - S.hurt * 0.3 * d, 1), 6, L, M6(['#1c5a28', '#2e8034', '#4aa840', '#74cc54', '#b0ec84', '#f0ffd0'], '#123c1c'), { sharp: true }); cv.part({ ol: 'line', cast: false }); cv.ell(...H([0, -28.6]), 3.6, 2.8, GLOWM);
+  const ty = (1 - U.sy) * 28, T0 = H([0, -27 + ty]); cv.part({ ol: 'line' }); cv.stroke([T0, H([0.4, -33 + ty])], 1.8, MOSS2); for (const [d, a, L] of [[-1, -1.02, 15], [1, 0.98, 15.6]]) petal(cv, at(...H([d * 0.8, -33 + ty]), a + roll + (f * 0.09 + S.ear * 0.05) * d - S.hurt * 0.3 * d, 1), 6, L, M6(['#1c5a28', '#2e8034', '#4aa840', '#74cc54', '#b0ec84', '#f0ffd0'], '#123c1c'), { sharp: true }); cv.part({ ol: 'line', cast: false }); cv.ell(...H([0, -28.6 + ty]), 3.6, 2.8, GLOWM);
 }
 const kokeFx = (g, S) => { for (const [x, y] of [[-28, -30], [28, -29], [-11, -10], [12, -9]]) g.ell(x, y, 6 + S.breath, 6 + S.breath, '#d4ff70', 0.16, true); rise(g, S, [[-30, -36, 0], [31, -40, 0.4], [12, -60, 0.7]], ['#d4ff9c', '#b4f474'], 14, 1.1); if (S.hit) for (let i = 0; i < 5; i++) g.line(curve([[30 + i * 2, -48 + i * 9], [38, -47 + i * 9]], 3), '#e8ffd0', 0.7, 3); };
 
@@ -132,7 +132,7 @@ function zenmaiFern(cv, S) {
   // ねもとの 葉
   const leaf = (x, a, L, wd, m) => { const T = at(x, -3, a), id = petal(cv, T, wd, L, m, { sharp: true }); for (const k of [0.26, 0.42, 0.58, 0.74]) for (const e of [-1, 1]) cv.crease(T.all([[0, -L * k + 1.4], [e * wd * 0.8, -L * k - wd * 0.3]]), 0.36, -0.22, { parts: [id] }); };
   leaf(-4, -1.12, 33, 7, ZD); leaf(4, 1.12, 33, 7, ZD);
-  { cv.part({ ol: 'line' }); cv.stroke([U(0, -28), [0, -4]], [5.4, 6], ZD); }
+  { cv.part({ ol: 'line' }); cv.stroke([U(0, -28), [0, -7]], [5.4, 6], ZD); }
   const L = U(-32 - hit * 10 + w * 5 + f, -82 + hit * 34 + w * 10 + S.down * 16), R = U(32 - w * 2 + g + hit * 1, -82 + w * 6 - hit * 6 + S.down * 16), C = U(f * 1.8 - hit * 3, -91 + w * 9 - S.ear * 1.2 + S.down * 6);
   fern(cv, U(0, -48), U(-1.4 + f * 0.4, -62), C, 16, 1, S, ZG, ZD, 4);
   for (const [x, y, d] of [[-5, -61, -1], [5.4, -56, 1]]) { const p = U(x, y); for (let i = 0; i < 5; i++) { const a = i * 1.257; cv.part({ ol: 'line', cast: false }); cv.ell(p[0] + d * 1.6 + Math.cos(a) * 1.9, p[1] + Math.sin(a) * 1.9, 1.7, 1.5, M6(['#b88a70', '#d8ac8c', '#f0ceb0', '#fce6d0', '#fff8ee', '#ffffff'], '#6a4636')); } cv.part({ ol: 'none', cast: false }); cv.ell(p[0] + d * 1.6, p[1], 1.2, 1.2, gold); }
@@ -173,7 +173,7 @@ const smokeFx = (g, S) => { for (const [x, y, p, r] of [[-28, -96, 0, 2.2], [14,
 // ───── ホネギョ: ホネだけで およぐ 魚。青く 光る 目、ぎざぎざの 歯、ひれも ホネ
 const BN = M6(['#5e5448', '#8a7e6a', '#b6aa92', '#dcd2ba', '#f4eedc', '#ffffff'], '#2e2622', [-0.44, -0.12, 0.2, 0.56, 0.88]), DARKB = M6(['#0c0e18', '#141826', '#1e2436', '#2a3248', '#3c4662', '#5c6a90'], '#080a12');
 function boneFish(cv, S) {
-  const f = S.sway, g = S.sway2, dn = S.down, X = -S.hit * 9 + S.wind * 5 + S.hurt * 5, Y = -S.breath * 1.6 + S.wind * 1 - S.hit * 1.6 + S.hurt * 1.6 + dn * 1, rot = S.wind * 0.08 - S.hit * 0.05 + S.hurt * 0.1, B = at(X, -26 + Y, rot, 1), sw = (x) => Math.sin((S.t * 6.283) - (x + 10) * 0.06) * 0.09 * Math.max(0, x + 8), K = (x, y) => B([x, y + 26 + sw(x)]);
+  const f = S.sway, g = S.sway2, dn = S.down, X = -S.hit * 9 + S.wind * 5 + S.hurt * 5, Y = -S.breath * 1.6 + S.wind * 1 - S.hit * 6 + S.hurt * 1.6 + dn * 1, rot = S.wind * 0.08 - S.hit * 0.05 + S.hurt * 0.1, B = at(X, -26 + Y, rot, 1), sw = (x) => Math.sin((S.t * 6.283) - (x + 10) * 0.06) * 0.09 * Math.max(0, x + 8), K = (x, y) => B([x, y + 26 + sw(x)]);
   // おびれ（ホネの おうぎ）
   { const c = K(35, -24), id = cv.part({ ol: 'line' }); cv.poly(crisp([K(33, -26), K(40, -31), K(48, -40), K(47.4, -32, 1), K(44, -25), K(47.4, -17, 1), K(48, -8), K(40, -17), K(33, -22)].map((p, i) => [...p, i === 2 || i === 6 ? 1 : 0]), 3), BN, { n: 'sphere' }); for (const [x, y] of [[46, -36], [45, -30], [45, -19], [46, -12]]) cv.crease([c, K(x, y)], 0.5, -0.36, { parts: [id] }); }
   // せぼね・あばら
@@ -221,9 +221,9 @@ const tobiFx = (g, S) => { for (const [x, y, p, r] of [[-34, -4, 0, 2.6], [-26, 
 const SQ = soft(['#5a1030', '#7e1c3e', '#a82e50', '#cc4866', '#ec7e90', '#ffdcdc'], '#3a081e'), SQL = soft(['#a03850', '#c45468', '#e07c88', '#f4a4aa', '#ffd0d0', '#ffffff'], '#6a1c34'), SUCK = M6(['#a86a70', '#cc9490', '#ecc0b4', '#fce2d4', '#fff6ee', '#ffffff'], '#6a2c3c'), LGT = soft(['#c8942c', '#e8bc48', '#fcdc78', '#fff0ac', '#fffbdc', '#ffffff'], '#8a5c14');
 function giantSquid(cv, S) {
   const f = S.sway, g = S.sway2, dn = S.down, by = -S.breath * 1 + S.wind * 4 - S.hit * 3 + S.hurt * 2 + dn * 24, lean = S.wind * 5 - S.hit * 7 + S.hurt * 6 + dn * 5, U = (x, y) => [x + lean * Math.max(0, -y / 128) + f * 1.6 * Math.max(0, (-y - 60) / 68), y + by * Math.min(1, Math.max(0, (-y - 6) / 26))];
-  pool(cv, S, 69, 17, false);
+  pool(cv, S, 64, 17, false);
   // うで: pts, 太さ, きゅうばんの がわ
-  const arm = (pts, r0, r1, side, o = {}) => { const P = curve(pts, 9), n = P.length - 1, R = (i) => r0 + (r1 - r0) * (i / n) ** 0.9, id = cv.part({ ol: 'line', cast: !o.back, root: !!o.root }); cv.stroke(P, P.map((_, i) => R(i)), SQ, { bias: o.back ? -0.16 : 0 }); if (side) for (let i = 4; i < n - 1; i += 3) { const a = P[i - 1], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L * side, ny = (b[0] - a[0]) / L * side, q = [P[i][0] + nx * R(i) * 0.56, P[i][1] + ny * R(i) * 0.56], k = R(i) * 0.4; cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(q[0], q[1], k, k, SUCK); cv.part({ ol: 'none', cast: false, clip: cv.cur }); cv.ell(q[0], q[1], k * 0.45, k * 0.45, SQL, { bias: -0.3 }); } for (let i = 3; i < n - 2; i += 4) { const a = P[i - 1], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; cv.crease([P[i], [P[i][0] + (b[1] - a[1]) / L * R(i) * (side || 1), P[i][1] - (b[0] - a[0]) / L * R(i) * (side || 1)]], 0.6, -0.16, { parts: [id] }); } return P[n]; };
+  const arm = (pts, r0, r1, side, o = {}) => { const P = curve(pts, 5), n = P.length - 1, R = (i) => r0 + (r1 - r0) * (i / n) ** 0.9, id = cv.part({ ol: 'line', cast: !o.back, root: !!o.root }); cv.stroke(P, P.map((_, i) => R(i)), SQ, { bias: o.back ? -0.16 : 0 }); if (side) for (let i = 2; i < n; i += 1.6) { const j = Math.floor(i), a = P[j], b = P[Math.min(n, j + 1)], u = i - j, c = [mix(a[0], b[0], u), mix(a[1], b[1], u)]; if (j >= n) break; const aa = P[j - 1], L = Math.hypot(b[0] - aa[0], b[1] - aa[1]) || 1, nx = -(b[1] - aa[1]) / L * side, ny = (b[0] - aa[0]) / L * side, q = [c[0] + nx * R(i) * 0.56, c[1] + ny * R(i) * 0.56], k = R(i) * 0.4; cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(q[0], q[1], k, k, SUCK); cv.part({ ol: 'none', cast: false, clip: cv.cur }); cv.ell(q[0], q[1], k * 0.45, k * 0.45, SQL, { bias: -0.3 }); } for (let i = 2; i < n - 1; i += 2) { const a = P[i - 1], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; cv.crease([P[i], [P[i][0] + (b[1] - a[1]) / L * R(i) * (side || 1), P[i][1] - (b[0] - a[0]) / L * R(i) * (side || 1)]], 0.6, -0.16, { parts: [id] }); } return P[n]; };
   for (const d of [-1, 1]) arm([U(d * 14, -44), U(d * 34, -42), [d * 47 + g, -30], [d * 58 + g * 1.4, -34 - S.wind * 5], [d * 63 + g * 2, -46 - S.wind * 7]], 8, 3, -d, { back: true });
   // どう・ひれ
   for (const d of [-1, 1]) { const w = (d < 0 ? f : g) * 1.8, id = cv.part({ ol: 'line' }); cv.poly(crisp([U(d * 4, -126), U(d * 18, -118 + w * 0.4), [...U(d * 43 + w * 0.3, -98 + w), 1], U(d * 36, -88 + w * 0.6), U(d * 22, -82), U(d * 10, -90)], 5), SQL, { n: 'sphere' }); for (const [x, y] of [[36, -99], [34, -92], [24, -86]]) cv.crease(curve([U(d * 10, -110), U(d * (x * 0.6 + 4), y - 6), U(d * x, y + w * 0.6)], 5), 0.6, -0.2, { parts: [id] }); }
@@ -232,13 +232,13 @@ function giantSquid(cv, S) {
   G(U(-13, -100), 3, 13, '#ffd8dc', 0.55, 0.4); G(U(-20, -76), 2.2, 8, '#ffffff', 0.35, 0.1); for (const d of [-1, 1]) cv.crease(curve([U(d * 6, -120), U(d * 21, -96), U(d * 24, -70)], 5), 0.8, -0.14, { parts: [id] });
   // 顔
   const H = at(...U(0, -58), S.hurt * 0.08, 1);
-  for (const d of [-1, 1]) { const p = H([d * 14.6, 0]); cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], 11.6, 12, LGT, { n: [0.1, 0.3], bias: -0.24 }); eyeOf(cv, S, p, 18.4, 19.6, d, { iris: ['#c47810', '#f8b42c', '#fff094'], white: null, lid: S.wind || S.hit ? 0.2 : 0.12, tilt: 0.14, pupil: 'round', pr: 0.56, rim: '#2c0818' }); cv.part({ ol: 'line' }); cv.poly(shape(H.all([[d * 2, -6], [d * 9, -13], [d * 20, -17], [d * 28, -14], [d * 25, -10.4], [d * 14, -9.6], [d * 5, -3]]), 4), SQ, { n: 'sphere', bias: 0.04 }); }
+  for (const d of [-1, 1]) { const p = H([d * 14.6, 0]); cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], 11.6, 12, S.shut ? SQ : LGT, S.shut ? { bias: 0.05 } : { n: [0.1, 0.3], bias: -0.24 }); eyeOf(cv, S, p, 18.4, 19.6, d, { iris: ['#c47810', '#f8b42c', '#fff094'], white: null, lid: S.wind || S.hit ? 0.2 : 0.12, tilt: 0.14, pupil: 'round', pr: 0.56, rim: '#2c0818' }); cv.part({ ol: 'line' }); cv.poly(shape(H.all([[d * 2, -6], [d * 9, -13], [d * 20, -17], [d * 28, -14], [d * 25, -10.4], [d * 14, -9.6], [d * 5, -3]]), 4), SQ, { n: 'sphere', bias: 0.04 }); }
   if (S.open > 0.25) maw(cv, H, 0, 12, 6.4, 7, { fang: 2 }); else { cv.part({ ol: 'line', cast: false }); cv.poly(shape(H.all([[-5, 13.6], [0, 11.6], [5, 13.6], [0, 16]]), 4), M6(['#2a0614', '#3e0c20', '#54142c', '#6e1e3a', '#8e304e', '#b85070']), { n: [0, 0.2] }); }
   // まえの うで
-  for (const d of [-1, 1]) { const q = d < 0 ? S.hit * 10 : 0; arm([U(d * 8, -40), [d * 11, -28 + by * 0.4], [d * 15 + f, -17], [d * 18 + f, -10]], 8, 6.4, d, { root: true }); arm([U(d * 19, -44), U(d * 31, -34 - q), [d * 38 - q + f, -20 - q], [d * 47 - q * 1.6 + f, -13 - q * 0.6], [d * 55 - q * 1.6 + f, -20 - q * 2 - S.wind * 6]], 8.4, 3, d, { root: true }); }
+  for (const d of [-1, 1]) { const q = d < 0 ? S.hit * 10 : 0; arm([U(d * 8, -40), [d * 11, -28 + by * 0.4], [d * 15 + f, -17], [d * 18 + f, -10]], 8, 6.4, d, { root: true }); arm([U(d * 20, -40), U(d * 31, -33 - q), [d * 38 - q + f, -20 - q], [d * 47 - q * 1.6 + f, -13 - q * 0.6], [d * 55 - q * 1.6 + f, -20 - q * 2 - S.wind * 6]], 8.4, 3, d, { root: true }); }
   // 光の 玉を かかえる うで
-  { const o = [58 - S.raise * 3 + lean * 0.3, -57 - S.breath - S.wind * 6 - S.hit * 4 + dn * 26]; cv.part({ ol: 'line' }); cv.ell(o[0], o[1], 9.4, 9.4, LGT); cv.glaze(o[0] - 3, o[1] - 3.4, 3, 2.2, '#ffffff', 1, { parts: [cv.cur], rot: -0.6 }); star(cv, [o[0] + 0.6, o[1] + 0.8], 4.4, M6(['#e0a030', '#f4bc48', '#fcd470', '#ffe8a0', '#fff8d0', '#ffffff'], '#b87c20'), { ol: 'soft' }); arm([U(20, -50), U(33, -58), [mix(o[0], 34, 0.5), o[1] + 17], [o[0] + 4, o[1] + 12], [o[0] + 11.6, o[1] + 3], [o[0] + 9.4, o[1] - 6]], 7, 2.2, -1); }
-  pool(cv, S, 70, 13, true); for (const [x, y, r] of [[-25, -14.6, 2], [30, -15, 2.4], [-52, -13.6, 1.7]]) bubble(cv, x, y - S.breath, r);
+  { const o = [58 - S.raise * 3 + lean * 0.3, -57 - S.breath - S.wind * 6 - S.hit * 4 + dn * 26]; cv.part({ ol: 'line' }); cv.ell(o[0], o[1], 9.4, 9.4, LGT); cv.glaze(o[0] - 3, o[1] - 3.4, 3, 2.2, '#ffffff', 1, { parts: [cv.cur], rot: -0.6 }); star(cv, [o[0] + 0.6, o[1] + 0.8], 4.4, M6(['#e0a030', '#f4bc48', '#fcd470', '#ffe8a0', '#fff8d0', '#ffffff'], '#b87c20'), { ol: 'soft' }); arm([U(23, -45), U(35, -54), [mix(o[0], 34, 0.5), o[1] + 17], [o[0] + 4, o[1] + 12], [o[0] + 11.6, o[1] + 3], [o[0] + 9.4, o[1] - 6]], 7, 2.2, -1); }
+  pool(cv, S, 65, 13, true); for (const [x, y, r] of [[-25, -14.6, 2], [30, -15, 2.4], [-52, -13.6, 1.7]]) bubble(cv, x, y - S.breath, r);
 }
 const squidFx = (g, S) => { const x = 58, y = -57 - S.breath - S.wind * 6 - S.hit * 4 + S.down * 26; for (const [r, a] of [[20, 0.12], [15, 0.2]]) g.ell(x, y, r + S.breath, r + S.breath, '#fff0a0', a + S.raise * 0.2, true); for (let i = 0; i < 4; i++) { const a = i * 1.571 + 0.4 + S.t * 1.57; g.star(x + Math.cos(a) * 15 * 0.8, y + Math.sin(a) * 15, 2.4, '#fffbdc'); } if (S.hit) for (let i = 0; i < 12; i++) g.ell(-50 + Math.sin(i * 1.7) * 14, -12 - (i * 5) % 34, 2.6, 2.6, i % 2 ? '#a4dcff' : '#ffffff', 0.8); };
 
@@ -280,9 +280,9 @@ const sjFx = (g, S) => { g.ell(0, -64, 48, 34, '#a8dcff', 0.08, true); for (cons
 // ───── 空とびエイ: 雲の 海を およぐ エイ。大きな つばさ、白い はら、しっぽに 金の いなずま
 const RY = soft(['#152c60', '#204480', '#3262a4', '#4a80c4', '#7eaee6', '#e0f0ff'], '#0c1a3e'), RYB = M6(['#9cb0d4', '#c0d0ea', '#dfe9f8', '#f5f9ff', '#ffffff', '#ffffff'], '#3c5486'), RYT = M6(['#0e1838', '#16244e', '#223668', '#324c88', '#5270b4', '#a0bcec'], '#080e24');
 function skyRay(cv, S) {
-  const f = S.sway, g = S.sway2, dn = S.down, X = -S.hit * 7 + S.wind * 4 + S.hurt * 4, Y = -S.breath * 1.6 + S.wind * 4 - S.hit * 4 + S.hurt * 2 + dn * 9, U = (x, y) => [x + X, y + Y], fl = S.flap * 6 + S.wind * 10 - S.hit * 9 - dn * -14, W = (x, y) => U(x * (1 - Math.abs(fl) * 0.002), y - fl * (Math.abs(x) / 62) ** 1.7 + 1.5);
+  const f = S.sway, g = S.sway2, dn = S.down, X = -S.hit * 7 + S.wind * 4 + S.hurt * 4, Y = -S.breath * 1.6 + S.wind * 4 - S.hit * 4 + S.hurt * 2 + dn * 4 - 1.6, U = (x, y) => [x + X, y + Y], fl = S.flap * 6 + S.wind * 10 - S.hit * 9 - dn * -14, W = (x, y) => U(x * (1 - Math.abs(fl) * 0.002), y - fl * (Math.abs(x) / 62) ** 1.7 + 1.5);
   // しっぽ
-  { const P = curve([U(4, -24), U(11, -13), U(24, -7 + f), [40 + X * 0.6 + f, -7.4 + g * 1.4]], 8), n = P.length - 1; cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 3.8 - (i / n) * 2.4), RYT); for (let i = 5; i < n - 2; i += 4) cv.crease([[P[i][0] - 1, P[i][1] - 2], [P[i][0] + 1, P[i][1] + 2]], 0.4, 0.3, { parts: [cv.cur] }); const e = P[n], T = at(e[0], e[1], 0.1 + g * 0.08); cv.part({ ol: 'line' }); cv.poly(T.all([[-2, -1], [5, -10], [6.4, -4], [12, -8], [7.6, 1.4], [13.6, 1], [3, 9], [4.6, 2.6], [-1, 3]]), M6(['#a86a10', '#dc9c1c', '#ffcc30', '#ffe468', '#fff6ac', '#ffffff'], '#6a400c'), { n: 'bevel', bw: 1.5 }); }
+  { const P = curve([U(4, -24), U(11, -13), U(24, -7 + f), [40 + X * 0.6 + f, -9.4 + g * 1.2]], 8), n = P.length - 1; cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 3.8 - (i / n) * 2.4), RYT); for (let i = 5; i < n - 2; i += 4) cv.crease([[P[i][0] - 1, P[i][1] - 2], [P[i][0] + 1, P[i][1] + 2]], 0.4, 0.3, { parts: [cv.cur] }); const e = P[n], T = at(e[0], e[1], 0.1 + g * 0.08); cv.part({ ol: 'line' }); cv.poly(T.all([[-2, -1], [5, -10], [6.4, -4], [12, -8], [7.6, 1.4], [13.6, 1], [3, 9], [4.6, 2.6], [-1, 3]]), M6(['#a86a10', '#dc9c1c', '#ffcc30', '#ffe468', '#fff6ac', '#ffffff'], '#6a400c'), { n: 'bevel', bw: 1.5 }); }
   // つばさ
   for (const d of [-1, 1]) {
     const id = cv.part({ ol: 'line' }), c = W(d * 26, -40); cv.poly(crisp([[d * 4, -51], [d * 16, -52], [d * 32, -54], [d * 48, -57], [d * 63, -61, 1], [d * 58, -49], [d * 50, -38], [d * 42, -31, 1], [d * 34, -30], [d * 25, -24, 1], [d * 15, -24], [d * 5, -21]].map(([x, y, k]) => [...W(x, y), k]), 5), RY, { n: 'sphere', sph: [c[0] - 4, c[1] - 1, 40, 22] });
@@ -333,7 +333,7 @@ export const D3C = {
   lamp_smoke: { size: [46, 54], u: 2, pad: [6, 7], kind: 'cast', paint: lampSmoke, over: smokeFx },
   bone_fish: { size: [48, 36], u: 2, pad: [9, 6], kind: 'bite', paint: boneFish, over: boneFx },
   tobiuo: { size: [38, 28], u: 2, pad: [7, 8], kind: 'dash', paint: tobiuo, over: tobiFx },
-  giant_squid: { size: [100, 92], u: 1.4, pad: [5, 5], kind: 'swing', paint: giantSquid, over: squidFx },
+  giant_squid: { size: [100, 92], u: 1.26, pad: [4, 5], kind: 'swing', paint: scaled(0.9, giantSquid), over: scaledFx(0.9, squidFx) },
   chibi_treant: { size: [32, 38], u: 2, pad: [6, 6], kind: 'cast', paint: chibiTreant, over: treantFx },
   star_jelly: { size: [48, 44], u: 2, pad: [6, 5], kind: 'cast', paint: starJelly, over: sjFx },
   sky_ray: { size: [64, 40], u: 2, pad: [9, 5], kind: 'cast', paint: skyRay, over: rayFx },

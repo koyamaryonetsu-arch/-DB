@@ -138,7 +138,7 @@ const stormFx = (g, S) => { const c = ['#eed6a4', '#d6b67e', '#fff2c8']; for (le
 // ───── まどわしの鏡: むらさきの わくの 手鏡。こうもりの つばさ、鏡の 中で にやりと 笑う 顔
 const FRM = soft(['#34185c', '#4e2684', '#6e3cac', '#9058d0', '#ba88ee', '#f0dcff'], '#200c3c', [-0.4, -0.06, 0.3, 0.66, 0.9]), GLS = soft(['#4c7cac', '#6c9ec8', '#90c0e0', '#b4dcf2', '#dcf4ff', '#ffffff'], '#305478'), WB = M6(['#1c0e30', '#2a1644', '#3c2060', '#502e7c', '#6c469c', '#a07cd0'], '#12081f');
 function trickMirror(cv, S) {
-  const U0 = pose(S, { h: 60, fly: 1.3, go: 9, fall: 0, sq: 0.4 }), r = S.sway * 0.05 + S.wind * 0.22 - S.hit * 0.2 + S.hurt * 0.16 + S.down * 0.36, c0 = U0(0, -37), T = at(c0[0], c0[1], r, 1), U = (x, y) => T([x, y + 37]);
+  const U0 = pose(S, { h: 60, fly: 1.3, go: 9, fall: -4, sq: 0.4 }), r = S.sway * 0.05 + S.wind * 0.22 - S.hit * 0.2 + S.hurt * 0.16 + S.down * 0.36, c0 = U0(0, -37), T = at(c0[0], c0[1], r, 1), U = (x, y) => T([x, y + 37]);
   for (const d of [-1, 1]) imps(cv, U, S, d, { x: 17, X: 40, y: -36, h: 15, web: WB, bone: FRM });
   // え
   cv.part({ ol: 'line' }); cv.poly(shape([U(-3, -20), U(3, -20), U(2.6, -12), U(3.6, -6), U(2, -3), U(-2, -3), U(-3.6, -6), U(-2.6, -12)], 3), FRM, { n: 'sphere' }); for (const y of [-15.6, -12.6, -9.6]) cv.crease([U(-3.4, y + 0.8), U(3.4, y - 0.8)], 0.5, -0.3, { parts: [cv.cur] });

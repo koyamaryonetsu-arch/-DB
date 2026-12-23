@@ -1,5 +1,5 @@
 // こまかい 魔物 その3: せいれい・ゆうれい・炎・水・植物・海の いきもの
-//   どれも これまでの 絵の 形・色・持ちもの・表情を まもり、ざいしつと うごきを こまかく した もの。はんぶんは mon-fine-d3b.js
+//   どれも これまでの 絵の 形・色・持ちもの・表情を まもり、ざいしつと うごきを こまかく した もの。つづきは mon-fine-d3b.js・-d3c.js
 import { M6, tone, fineMat, mixC, gem6, shape, at, curve, mirror, lock, eye, ink, dot, starPts, arc, ouch, blush, claw, mouthIn, tongue, mix, fang, wing, batWing, MonGlow, INK } from './mon-fine-kit.js';
 import { beastHead, tube } from './mon-fine-rig.js';
 import { serpent, eyeOf } from './mon-fine-rig2.js';
@@ -30,7 +30,7 @@ export function crisp(pts, n = 5) {
 // 体の うごき: h … たかさ、fly … うく（たてに ゆれる）、sq … つぶれぐあい、fall … たおれた 時に おちる
 export function pose(S, { h = 80, fly = 0, sq = 1, go = 7, fall = 0 } = {}) {
   const dn = S.down, sy = 1 + (S.breath * 0.014 - S.wind * 0.08 + S.hit * 0.04 - S.hurt * 0.05) * sq - dn * (fly ? 0.12 : 0.3), sx = 1 + (1 - sy) * 0.45;
-  const lean = S.wind * 4.5 - S.hit * go + S.hurt * 5 + dn * 4, lift = fly * (-S.breath * 1.3 + S.wind * 2 - S.hit * 2.4 + S.hurt * 1.4) + dn * fall;
+  const lean = S.wind * 4.5 - S.hit * go + S.hurt * 5 + dn * 4, lift = fly * (-1.4 - S.breath * 1.2 + S.wind * 1.4 - S.hit * 2.2 + S.hurt * 1) + dn * fall;
   const U = (x, y) => [x * sx + lean * Math.max(0, -y / h), y * sy + lift];
   U.sx = sx; U.sy = sy; U.lift = lift;
   U.all = (l) => l.map(([x, y, c]) => [...U(x, y), c]);
@@ -52,6 +52,9 @@ export const star = (cv, p, r, m, o = {}) => { cv.part({ ol: o.ol || 'line', cas
 export const twinkle = (list, col = '#ffffff') => (g, S) => { for (const [x, y, r, p, c] of list) g.star(x, y, r * (0.3 + 0.8 * Math.sin(((S.t + p) % 1) * Math.PI)), c || col, 0.95); };
 // しずく・火の こ: したから うえへ のぼって きえる
 export const rise = (g, S, list, col, h = 14, r = 1.6) => { for (const [x, y, p, k = 1] of list) { const q = (S.t + p) % 1; g.ell(x + Math.sin((q + p) * 6.28) * 1.6, y - q * h, r * k * (1 - q * 0.6), r * k * (1 - q * 0.6), Array.isArray(col) ? col[(p * 10 | 0) % col.length] : col, 0.9 * (1 - q * q)); } };
+// 大きい 魔物: おなじ 絵を k ばいで かく（わくの u も k ばいに して、重さを おさえる）
+export const scaled = (k, paint) => (cv, S) => { cv.zoom(k, 0, 0); paint(cv, S); };
+export const scaledFx = (k, fx) => (g, S) => fx({ ell: (x, y, rx, ry, ...a) => g.ell(x * k, y * k, rx * k, ry * k, ...a), star: (x, y, r, ...a) => g.star(x * k, y * k, r * k, ...a), line: (l, ...a) => g.line(l.map(([x, y]) => [x * k, y * k]), ...a), bolt: (l, ...a) => g.bolt(l.map(([x, y]) => [x * k, y * k]), ...a) }, S);
 // すそが うすく きえる（ゆうれい）: over の 中で よぶ。y0（ここまで はっきり）→ y1（いちばん うすい a）
 export function fadeOut(g, y0, y1, a) {
   g.onto = (img, over) => {
@@ -169,7 +172,7 @@ const impFx = (g, S) => { g.ell(0, -8, 19, 11, '#ffb040', 0.16 + 0.05 * S.breath
 // ───── 水の精: いやしの 水の 精。頭から ながれる 2すじの 水、手に みどりの 玉、しずく形の 体
 const AQ = soft(['#123f86', '#1e62ae', '#3286cc', '#54aae8', '#8cd0f8', '#ecfbff'], '#0c2a5e'), AQL = soft(['#1e66b0', '#3a8cd2', '#60b0ea', '#8ed2fa', '#c6f0ff', '#ffffff'], '#123e78'), AQG = gem6('#48d8b8');
 function waterSpirit(cv, S) {
-  const U = pose(S, { h: 96, fly: 1.2, go: 7, fall: 6 }), w = S.sway, w2 = S.sway2, rz = S.raise, dn = S.down;
+  const U = pose(S, { h: 96, fly: 1.2, go: 7, fall: 2 }), w = S.sway, w2 = S.sway2, rz = S.raise, dn = S.down;
   const hand = (d) => U(d * (45 - rz * 9 - S.wind * 3), -57 - rz * 20 + S.wind * 4 + w * 1.6 * d + dn * 16);
   // かみの 水（うしろへ ながれる 帯）
   for (const d of [-1, 1]) {
@@ -245,7 +248,7 @@ const spray = (g, S) => { if (S.hit) for (let i = 0; i < 9; i++) g.ell(-46 + i *
 // ───── かみなりぐも: はいいろの かみなり雲。ふきげんな 顔、下に 金の いなずま
 const GRY = soft(['#383c58', '#525874', '#6e7490', '#8c92ac', '#b4bad0', '#eceffc'], '#262a44'), VOLTB = M6(['#a86a10', '#dc9c1c', '#ffcc30', '#ffe468', '#fff6ac', '#ffffff'], '#6a400c');
 function thunderPuff(cv, S) {
-  const U = pose(S, { h: 68, fly: 1.1, go: 7, fall: 2 }), b = S.breath * 0.5, sh = (S.wind ? 1 : 0) * 0.8;
+  const U = pose(S, { h: 68, fly: 1.1, go: 7, fall: 0 }), b = S.breath * 0.5, sh = (S.wind ? 1 : 0) * 0.8;
   { const w = S.sway * 1.6, T = at(...U(-3, -15), w * 0.03, 1), L = S.hit * 2; for (const [x, k] of [[13, 0.62], [-14, 0.5]]) { const Q = at(...T([x, 0]), x > 0 ? -0.24 : 0.24, k); zig(cv, Q.all([[-3, -4], [4, -4], [2, 3], [6, 3], [-3, 14], [-1, 6], [-5, 6]]), VOLTB); } zig(cv, T.all([[-3.4, -6], [6, -6], [3, 3], [8.4, 3], [-5, 15 + L], [-1.6, 6.6], [-7, 6.6]]), VOLTB, { bw: 1.5 }); }
   const l = [[-27, -41, 13], [26, -41, 14], [-12, -54, 13], [9, -54, 14], [-16, -30, 13], [17, -30, 13], [1, -24, 14], [0, -40, 20]].map(([x, y, r], i) => [...U(x + sh * (i % 2 ? 1 : -1), y), r + b * (i % 2 ? 1 : -0.6)]);
   const id = cv.part({ ol: 'line' }), c = U(-2, -42), ids = [id]; for (const [x, y, r] of l) cv.ell(x, y, r, r * 0.92, GRY);
@@ -302,7 +305,7 @@ const WHT = soft(['#9c8c98', '#c0b2b4', '#dcd2cc', '#f2ece4', '#fffdf8', '#fffff
 // 小さな こうもりの はね
 export function imps(cv, U, S, d, o) { const f = S.flap * 3.4 + S.wind * 4 - S.hit * 4 - S.down * -7, q = (x, y) => U(d * x, y + f * (x - o.x) / 20); return batWing(cv, q(o.x, o.y), q(mix(o.x, o.X, 0.4), o.y - o.h * 0.5), q(mix(o.x, o.X, 0.62), o.y - o.h), [q(o.X, o.y - o.h * 0.52), q(o.X - 2.4, o.y + o.h * 0.42), q(mix(o.x, o.X, 0.45), o.y + o.h * 0.34)], { web: o.web, bone: o.bone, end: q(o.x, o.y + o.h * 0.3), dip: 0.2, bias: d > 0 ? -0.05 : 0 }); }
 function gazerEye(cv, S) {
-  const U = pose(S, { h: 64, fly: 1.3, go: 8, fall: 8 }), w = S.sway;
+  const U = pose(S, { h: 64, fly: 1.3, go: 8, fall: 0 }), w = S.sway;
   for (const d of [-1, 1]) imps(cv, U, S, d, { x: 16, X: 38, y: -36, h: 19, web: PWEB, bone: PUR });
   for (const [x, e, p] of [[-8, -6, 1], [8, 9, -1], [0, 2, 1]]) { const P = curve([U(x, -16), U(x * 1.1 + w * p, -9), U(e + w * 1.6 * p, -3), U(e + 3 + w * 2.4 * p, -0.6 - S.ear)], 6), n = P.length - 1; cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 2.7 - (i / n) * 1.6), PUR); for (let i = 3; i < n - 2; i += 3) cv.crease([[P[i][0] - 2, P[i][1]], [P[i][0] + 2, P[i][1] - 0.6]], 0.36, -0.3, { parts: [cv.cur] }); }
   const id = cv.part({ ol: 'line', cast: true }), c = U(0, -33), k = 1 + S.breath * 0.012; cv.ell(c[0], c[1], 19.4 * k, 19 * k * (1 - S.wind * 0.05), WHT);
@@ -316,7 +319,7 @@ function gazerEye(cv, S) {
     }
   }
   // まぶた（上から かぶさる。山がたの ふち）
-  const L = S.shut ? 1 : S.wind || S.hit ? 0.34 : 0.16, y1 = mix(-46, -24, L), E = Math.sqrt(Math.max(0, 1 - ((y1 + 6 + 33) / 19.6) ** 2)) * 19.8, ld = cv.part({ ol: 'line', cast: true }), top = []; for (let i = 0; i <= 14; i++) { const x = -E + (2 * E) * i / 14; top.push(U(x, -33 - Math.sqrt(Math.max(0, 1 - (x / 20) ** 2)) * 20)); }
+  const L = S.shut ? 1 : S.wind || S.hit ? 0.34 : 0.16, y1 = mix(-46, -34, L), E = Math.sqrt(Math.max(0, 1 - ((y1 + 6 + 33) / 19.6) ** 2)) * 19.8, ld = cv.part({ ol: 'line', cast: true }), dg = Math.asin(Math.max(-1, Math.min(1, (y1 + 39) / 20))) * 57.3, top = arc(0, -33, 20, 20, 180 - dg, 360 + dg, 20).map(([x, y]) => U(x, y));
   cv.poly([...top, U(E, y1 + 6), ...curve([U(E * 0.96, y1 + 7), U(E * 0.5, y1 + (S.shut ? 9 : 1.6)), U(0, y1 + (S.shut ? 10 : -3)), U(-E * 0.5, y1 + (S.shut ? 9 : 1.6)), U(-E * 0.96, y1 + 7)], 5)], PUR, { n: 'sphere', sph: [c[0] - 1, c[1], 22, 22] });
   for (const x of [-0.5, 0, 0.5]) cv.crease(curve([U(x * E - 5, -45), U(x * E, -46.6 + Math.abs(x) * 6), U(x * E + 5, -45)], 4), 0.4, -0.2, { parts: [ld] }); for (const x of [-10, 0, 10]) lock(cv, U(x, -50.6 + Math.abs(x) * 0.26), U(x * 1.1, -54), U(x * 1.36 + w * 0.6, -58 - (x ? 0 : 2)), 2, PUR, { ol: 'line', tip: 0.2, root: false });
 }
@@ -326,21 +329,21 @@ const gazeFx = (g, S) => { twinkle([[-30, -60, 2.8, 0.1, '#ffe8a0'], [31, -58, 2
 const DS = M6(['#0c2430', '#163c4a', '#225464', '#347080', '#5c9cac', '#b8e8f0'], '#08161e'), DSB = M6(['#50746c', '#7c9e90', '#a4c2ac', '#c8dec8', '#eaf8e8', '#ffffff'], '#28443e'), CYF = M6(['#1c6a84', '#2c92ac', '#50bcd0', '#88e0ec', '#c8fbff', '#ffffff'], '#103e50');
 const wide = (cv, id, P, r, k = [-0.5, 0, 0.5]) => { for (let i = 1; i < P.length - 1; i++) for (const q of k) { const a = P[i - 1], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L, j = i % 2 ? 0.25 : 0, p = [P[i][0] + nx * r * (q + j), P[i][1] + ny * r * (q + j)], g = r * 0.2; cv.crease([[p[0] + nx * g - ny * g, p[1] + ny * g + nx * g], [p[0] + ny * g * 0.6, p[1] - nx * g * 0.6], [p[0] - nx * g - ny * g, p[1] - ny * g + nx * g]], 0.36, -0.2, { parts: [id] }); } };
 const shadeSerpent = serpent({
-  pts: [[-40, -100], [-30, -93], [-20, -80], [-10, -66], [-2, -54]], rs: [9.4, 10.6, 12, 13.6, 14.4], m: DS, belly: DSB, bellyW: 0.34, bellyTo: 0.95, wave: 1.4,
+  pts: [[-36, -103], [-28, -96], [-19, -82], [-10, -66], [-2, -54]], rs: [9.4, 10.6, 12, 13.6, 14.4], m: DS, belly: DSB, bellyW: 0.34, bellyTo: 0.95, wave: 1.4, n: 5,
   back(cv, S) {
     pool(cv, S, 69, 13, false);
     const dn = S.down, sq = 1 - dn * 0.24 + S.breath * 0.01;
     { const w = S.sway * 1.6, P = curve([[50, -14], [62, -20], [64 + w, -32], [57 + w * 1.6, -42]], 6), n = P.length - 1; cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 6.6 - (i / n) * 5), DS); const e = P[n]; cv.part({ ol: 'line' }); cv.poly(crisp([[e[0] + 2, e[1] + 4], [e[0] - 9, e[1] - 2, 1], [e[0] - 3, e[1] - 4], [e[0] - 3 + w, e[1] - 14, 1], [e[0] + 3, e[1] - 5], [e[0] + 9, e[1] - 6, 1], [e[0] + 4, e[1] + 3]], 3), CYF, { n: 'sphere' }); }
     for (const [y, rx, ry, r, x0] of [[-23, 48, 8, 13.4, 1], [-40, 40, 7, 12.4, 3], [-55, 28, 5.6, 11, 4]]) {
-      const Y = y * sq - dn * 6, x = x0 + S.sway * (-y / 60) * 0.8; const back = arc(x, Y, rx, ry, 180, 360, 14), front = arc(x, Y, rx, ry, -14, 194, 20);
+      const Y = y * sq - dn * 6, x = x0 + S.sway * (-y / 60) * 0.8; const back = arc(x, Y, rx, ry, 190, 350, 7), front = arc(x, Y, rx, ry, -14, 194, 11);
       cv.part({ ol: 'line' }); cv.stroke(back, r * 0.9, DS, { bias: -0.2 });
-      cv.part({ ol: 'line', cast: true }); const id = cv.cur, N = front.length - 1; cv.stroke(front, r, DS); wide(cv, id, arc(x, Y, rx, ry, 0, 180, Math.round(rx / 2.6)), r, [-0.74, -0.34, 0.06]);
-      const F = arc(x, Y, rx, ry, 12, 168, 20); cv.part({ ol: 'soft', clip: id, cast: false }); const b = cv.cur; cv.poly([...F.map(([a, q], i) => [a, q + r * (0.34 + 0.4 * (1 - Math.sin(Math.PI * i / 20)))]), ...F.slice().reverse().map(([a, q]) => [a, q + r * 1.2])], DSB, { n: [-0.05, 0.3] }); for (let i = 1; i < 20; i++) cv.crease([[F[i][0], F[i][1] + r * 0.2], [F[i][0] - (i - 10) * 0.1, F[i][1] + r * 1.1]], 0.45, -0.34, { parts: [b] }); void N;
+      cv.part({ ol: 'line', cast: true }); const id = cv.cur; cv.stroke(front, r, DS); wide(cv, id, arc(x, Y, rx, ry, 0, 180, Math.round(rx / 2.6)), r, [-0.74, -0.34, 0.06]);
+      const F = arc(x, Y, rx, ry, 12, 168, 20); cv.part({ ol: 'soft', clip: id, cast: false }); const b = cv.cur; cv.poly([...F.map(([a, q], i) => [a, q + r * (0.34 + 0.4 * (1 - Math.sin(Math.PI * i / 20)))]), ...F.slice().reverse().map(([a, q]) => [a, q + r * 1.2])], DSB, { n: [-0.05, 0.3] }); for (let i = 1; i < 20; i++) cv.crease([[F[i][0], F[i][1] + r * 0.2], [F[i][0] - (i - 10) * 0.1, F[i][1] + r * 1.1]], 0.45, -0.34, { parts: [b] });
     }
   },
   spine: { m: CYF, at: [0.16, 0.36, 0.56, 0.76], L: 17, r: 4 },
-  head: { x: -7, y: -2, s: 1.24, rot: 0.04, paint(cv, T, S) {
-    { const k = 6 + S.open * 6 + S.sway * 1.4, P = curve(T.all([[-14, 3.6], [-20, 3.6 + S.sway], [-20 - k * 0.6, 5]]), 4); cv.part({ ol: 'line', cast: false }); cv.stroke(P, 0.9, tongue); for (const d of [-1, 1]) lock(cv, P[P.length - 1], T([-22 - k * 0.6, 5 + d]), T([-25 - k * 0.6, 4.6 + d * 3]), 0.8, tongue, { ol: 'line', tip: 0.4 }); }
+  head: { x: -5, y: -3, s: 1.42, rot: 0.04, paint(cv, T, S) {
+    { const k = 5 + S.open * 2.4 - S.hit * 3 + S.sway * 1.4, P = curve(T.all([[-14, 3.6], [-20, 3.6 + S.sway], [-20 - k * 0.6, 5]]), 4); cv.part({ ol: 'line', cast: false }); cv.stroke(P, 0.9, tongue); for (const d of [-1, 1]) lock(cv, P[P.length - 1], T([-22 - k * 0.6, 5 + d]), T([-25 - k * 0.6 + S.hit * 1.4, 4.6 + d * 3]), 0.8, tongue, { ol: 'line', tip: 0.4 }); }
     for (const [x, y, tx, ty] of [[6, -6, 19, -14], [9, -1, 22, -3], [8, 4, 19, 8]]) lock(cv, T([x, y]), T([mix(x, tx, 0.5), ty * 0.8]), T([tx, ty + S.ear * 1.4]), 2.8, CYF, { ol: 'line', tip: 0.14, root: false });
     beastHead(cv, T, S, { m: DS, muz: DS, jaw: DSB, snout: 8, ear: null, nose: null, top: [[-16.6, 3], [-17.4, -0.6], [-14, -4.6], [-7, -7.6], [0, -9.8], [7, -8.8], [12.6, -4], [13, 2.6], [8, 7.4], [0, 8.2], [-7, 5.4], [-12, 4.8]], iris: ['#b0720c', '#ffc42e', '#fff4a0'], lid: 0.24, tilt: 0.16, ew: 7, eh: 7, marks(c, t, id) { for (const [x, y] of [[2, -6.4], [6, -4.6], [10, -2.6], [5, -0.6], [9, 1.6], [4, 3.4], [8, 5], [0, 5.4], [-7, -5.4]]) c.crease(t.all([[x - 1.6, y - 0.7], [x, y + 0.8], [x + 1.6, y - 0.7]]), 0.36, -0.22, { parts: [id] }); const p = t([-14.6, -1.6]); c.part({ ol: 'none', cast: false }); dot(c, p[0], p[1], 1.1, 0.8, '#08161e', -0.4); } });
   } },
@@ -351,9 +354,9 @@ const swirl = (g, S) => { if (S.hit) for (let i = 0; i < 10; i++) g.ell(-64 + Ma
 // ───── かねの精: 金の かねに すむ 小さな 精。白い つばさ・星の かざり・ねむそうな にこにこ顔
 const BELL = soft(['#6a3c0c', '#9c641a', '#d09428', '#f0be40', '#ffe07c', '#fffce0'], '#44240a', [-0.4, -0.06, 0.3, 0.66, 0.9]), WNG = M6(['#7494c4', '#9cbce4', '#c4e0fa', '#e4f4ff', '#ffffff', '#ffffff'], '#486498'), BFACE = M6(['#d89c84', '#f0c0a4', '#fcdcc4', '#ffeede', '#fffaf2', '#ffffff'], '#7a4630', [-0.6, -0.3, 0, 0.5, 0.9]);
 function bellSprite(cv, S) {
-  const U = pose(S, { h: 80, fly: 1.1, sq: 0.5, go: 6, fall: 4 }), t = U(0, -72), T0 = at(t[0], t[1], S.sway * 0.05 + S.wind * 0.2 - S.hit * 0.26 + S.hurt * 0.16 + S.down * 0.3, 1), T = (x, y) => T0([x, y + 72]), A = (l) => l.map(([x, y]) => T(x, y));
+  const U = pose(S, { h: 80, fly: 1.1, sq: 0.5, go: 6, fall: -5 }), t = U(0, -72), T0 = at(t[0], t[1], S.sway * 0.05 + S.wind * 0.2 - S.hit * 0.26 + S.hurt * 0.16 + S.down * 0.3, 1), T = (x, y) => T0([x, y + 72]), A = (l) => l.map(([x, y]) => T(x, y));
   for (const d of [-1, 1]) wing(cv, T(d * 12, -44), -0.72 - S.flap * 0.26 - S.wind * 0.3 + S.hit * 0.4 + S.down, 27, d, { m: WNG, n: 6, sweep: 1.25, bias: d > 0 ? -0.05 : 0.02 });
-  { const w = S.sway * -2.4 + S.hit * 5 - S.wind * 4, P = [T(w * 0.4, -14), T(w, -5)]; cv.part({ ol: 'line' }); cv.stroke(P, 1.6, tone('bronze')); cv.part({ ol: 'line' }); cv.ell(...P[1], 4.6, 4.4, tone('bronze')); }
+  { const w = S.sway * -2.4 + S.hit * 5 - S.wind * 4, P = [T(w * 0.4, -14), T(w, -6 - S.hurt * 1.4)]; cv.part({ ol: 'line' }); cv.stroke(P, 1.6, tone('bronze')); cv.part({ ol: 'line' }); cv.ell(...P[1], 4.6, 4.4, tone('bronze')); }
   { cv.part({ ol: 'line' }); cv.poly(shape(A([[-26, -11], [-20, -14.6], [0, -16], [20, -14.6], [26, -11], [20, -7.6], [0, -6.6], [-20, -7.6]]), 4), M6(['#2a1408', '#44240c', '#5e3610', '#7c4c16', '#a06a24', '#d0a050']), { n: [0.1, 0.4] }); }
   cv.part({ ol: 'line' }); cv.stroke(A([[0, -68], [0, -74]]), 2.4, tone('bronze')); star(cv, T(0, -78.6 + S.ear * -0.4), 5.4, gold);
   const id = cv.part({ ol: 'line', cast: true }), c = T(-2, -40), G = glow(cv, id);
@@ -368,7 +371,7 @@ function bellSprite(cv, S) {
 const bellFx = (g, S) => { twinkle([[-24, -70, 2.6, 0], [27, -28, 2.4, 0.5], [18, -76, 2, 0.75]], '#fff0a0')(g, S); const ring = (r, a) => { for (const d of [-1, 1]) g.line(arc(0, -36, r, r * 0.86, d > 0 ? -34 : 146, d > 0 ? 34 : 214, 16), '#fff2a8', a, 3); }; if (S.raise > 0.3) { ring(34, 0.8 * S.raise); if (S.hit === 1) ring(39, 0.6); } };
 
 export const D3A = {
-  sand_worm: { size: [66, 62], u: 2, pad: [4, 4], kind: 'bite', paint: sandWorm, over: wormFx },
+  sand_worm: { size: [66, 62], u: 2, pad: [5, 7], kind: 'bite', paint: sandWorm, over: wormFx },
   snow_wisp: { size: [30, 38], u: 2, pad: [5, 4], kind: 'cast', paint: snowWisp, over: snowFx },
   fire_imp: { size: [30, 34], u: 2, pad: [6, 8], kind: 'dash', paint: fireImp, over: impFx },
   water_spirit: { size: [52, 48], u: 2, pad: [6, 6], kind: 'cast', paint: waterSpirit, over: waterFx },
@@ -377,7 +380,7 @@ export const D3A = {
   mirage_flower: { size: [42, 50], u: 2, pad: [6, 5], kind: 'cast', paint: mirageFlower, over: flowerFx },
   shadow_flame: { size: [30, 36], u: 2, pad: [5, 5], kind: 'cast', paint: shadowFlame, over: shadeFx },
   gazer_eye: { size: [38, 32], u: 2, pad: [6, 7], kind: 'cast', paint: gazerEye, over: gazeFx },
-  shade_serpent: { size: [70, 60], u: 2, pad: [9, 4], kind: 'bite', paint: shadeSerpent, over: swirl },
+  shade_serpent: { size: [70, 60], u: 1.6, pad: [12, 4], kind: 'bite', paint: scaled(0.8, shadeSerpent), over: scaledFx(0.8, swirl) },
   bell_sprite: { size: [34, 40], u: 2, pad: [7, 6], kind: 'cast', paint: bellSprite, over: bellFx },
 };
 void beastHead; void tube; void serpent; void SNOUT; void ouch; void dot; void arc; void eye;
