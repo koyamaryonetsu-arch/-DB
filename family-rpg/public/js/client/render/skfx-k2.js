@@ -9,6 +9,7 @@ import { k1Def } from './skfx-k1.js';
 import { FOE2, PARTY2, meAt } from './skfx-k2-moves.js';
 import { K2_LEGEND, K2_PHANTOM } from './skfx-k2-table.js';
 import { ABILITIES } from '../../shared/data/abilities.js';
+import { m1Def } from './skfx-m1.js'; // 第139回 M1: 進化した 仲間の 技（ev_〜）
 
 const end = (c) => c.hit + (c.pops - 1) * 200;
 const fin = (t, c, d = 240) => 1 - seg(t, c.len - d, c.len - 10);
@@ -64,4 +65,4 @@ for (const [ph, T] of [[false, K2_LEGEND], [true, K2_PHANTOM]]) for (const [id, 
 for (const id of ['hyk_y_kappa', 'hyk_y_inu', 'hyk_y_ishi']) SUB.set(`hyk_yobu|${ABILITIES[id]?.name}`, id);
 export const k2Def = (id, sub) => (typeof id === 'string' && DEF.get((sub && SUB.get(`${id}|${sub}`)) || id)) || null;
 export const k2Ids = () => [...DEF.keys()];
-export const skDef = (id, sub) => k2Def(id, sub) || k1Def(id);
+export const skDef = (id, sub) => k2Def(id, sub) || k1Def(id) || m1Def(id);

@@ -20,7 +20,7 @@ import { GUESTS } from '../data/shops.js';
 import { unstickAll } from './hazards.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
-import { pendingEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js';
+import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js';
 
 let runSeq = 1;
 
@@ -127,7 +127,7 @@ export class ScriptRun {
   finish() {
     this.world.runs.delete(this.id);
     // 第44回: 台本が おわったら、進化を まっている 仲間が いないか 見る（world.js の tick。checkEvolve）
-    if (!this.aborted) for (const m of this.everyone) m.evoCheck = true;
+    if (!this.aborted) for (const m of this.everyone) m.evoCheck ||= true;
     // リーダーの ものがたりが すすんだら、なかまの 画面の 世界（人・橋 など）も あわせる
     const p = partyOf(this.world, this.owner);
     if (p && p.members.length > 1) this.world.sendParty(p);
@@ -597,9 +597,10 @@ export function runScript(world, s, scriptId, opts = {}) {
 }
 
 // 第44回: 進化を まっている 仲間が いれば「…おや？」の 台本を その 人だけに 出す（world.js の tick から。ひまな ときだけ）
-export function checkEvolve(world, s) {
+//   afterBattle … 戦いの あと（第139回 M1: レベルが 上限の 仲間も、1回の 遊びで 1回だけ たずねる）
+export function checkEvolve(world, s, afterBattle = false) {
   if (!s || !world.sessions.has(s.id) || !s.inWorld || s.busy || s.away) return false;
-  const e = pendingEvolve(s.char);
+  const e = pendingEvolve(s.char) || (afterBattle ? capEvolve(s.char, s.evoAsked ||= new Set()) : null);
   if (!e) return false;
   runSteps(world, s, evolveAskSteps(e));
   return true;
