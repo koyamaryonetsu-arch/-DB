@@ -91,8 +91,8 @@ const finish = (m) => { m.gateAt = new Map(m.gates.map((g) => [g.y * m.w + g.x, 
 const act = (m, x, y, script, show) => m.actions.push({ x, y, script, ...(show ? { show } : {}) });
 
 // ───── 谷の 道（フィールド）─────
-const ROAD_LEGEND = { M: T.C14A_CLIFF, F: T.C14A_MIST, '.': T.C14A_GRASS, ',': T.C14A_FLOWER, '"': T.C14A_TALLGRASS, '=': T.C14A_ROAD, m: T.C14A_MARKER, p: T.C14AX_POST4, b: T.C14AX_SEAT, c: T.C14A_GRASS };
-const ROAD_WALK = new Set(['.', ',', '"', '=', 'c']);
+const ROAD_LEGEND = { M: T.C14A_CLIFF, F: T.C14A_MIST, '~': T.C14A_MIST_THIN, '.': T.C14A_GRASS, ',': T.C14A_FLOWER, '"': T.C14A_TALLGRASS, '=': T.C14A_ROAD, m: T.C14A_MARKER, p: T.C14AX_POST4, b: T.C14AX_SEAT, c: T.C14A_GRASS };
+const ROAD_WALK = new Set(['.', ',', '"', '=', 'c', '~']);
 function buildRoad() {
   const rows = ROAD_ROWS14A;
   const t = parseRows16(rows, ROAD_LEGEND);

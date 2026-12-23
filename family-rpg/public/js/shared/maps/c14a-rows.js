@@ -23,7 +23,7 @@ export const LAKE_POS14A = {
 };
 
 // ───── 谷の 道（40×44。北 … 湖の 南の 岸 / 南 … 谷の 村）─────
-// M 岩の かべ / F 白い 霧（入れない）/ . 草 / , 花 / " のびた 麦 / = 古い 石の 道 / m 石の 道しるべ（しらべる）/ p 四つの うでの 道しるべ / b 四つ ならんだ 石の いす / c 宝箱
+// M 岩の かべ / F 白い 霧（入れない）/ ~ うすい 霧（歩ける）/ . 草 / , 花 / " のびた 麦 / = 古い 石の 道 / m 石の 道しるべ（しらべる）/ p 四つの うでの 道しるべ / b 四つ ならんだ 石の いす / c 宝箱
 export const ROAD14A = { w: 40, h: 44 };
 export const ROAD_POS14A = {
   arrive: { x: 19, y: 2 }, // 湖から 来て 着く 所
@@ -57,15 +57,17 @@ export const ROAD_ROWS14A = (() => {
   roadLine([[19, 1], [19, 8], [11, 8], [11, 21], [18, 21], [18, 25], [27, 25], [27, 34], [19, 34], [19, 41]].map(([x, y]) => [x, y]));
   // 出入り口
   put(g, [[19, 0], [20, 0], [19, 43], [20, 43]], '=');
-  // 霧（谷の ふちは ぐるりと 白い 霧。その 外は 岩の かべ）
-  const near = (x, y) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const c = g[y + dy]?.[x + dx]; if (c && c !== 'M' && c !== 'F') return true; } return false; };
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'M' && (near(x, y) || (x * 7 + y * 13) % 5 === 0)) g[y][x] = 'F';
+  // 霧（谷の ふちは 白い 霧の 海）
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'M') g[y][x] = 'F';
   // 花と 草（南へ 行くほど 花が ふえる）
   for (let y = 3; y < H - 1; y++) for (let x = 2; x < W - 2; x++) {
     if (g[y][x] !== '.') continue;
     const h = (x * 37 + y * 101 + x * y * 13) % 97;
     if (h < 5 + Math.floor(y / 2)) g[y][x] = ','; else if (h > 88) g[y][x] = '"';
   }
+  // 霧の きわは、足もとに うすい 霧（歩ける）
+  const fog = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => g[y + dy]?.[x + dx] === 'F');
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (g[y][x] !== 'F' && g[y][x] !== 'M' && g[y][x] !== '=' && fog(x, y)) g[y][x] = '~';
   const P = ROAD_POS14A;
   put(g, P.miles.map((p) => [p.x, p.y]), 'm');
   put(g, [[P.post.x, P.post.y]], 'p');
