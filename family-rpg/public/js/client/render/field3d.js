@@ -29,6 +29,8 @@ import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVe
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
 import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js';
 // 第78回: 階段・くさりの 立体・手前の かべを ひくく（render/mark3d.js。▲▼ の 目じるしは 第82回で やめた）
+// 第141回: カジノと すごろく場の こまかい へや（map.room の ある マップだけ）
+import { buildRoom, roomHides } from './room-casino.js';
 import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js';
 
 const PITCH = 55 * Math.PI / 180;
@@ -233,6 +235,7 @@ export class Field3D {
     this.camera.updateProjectionMatrix();
     this.W = w;
     this.H = h;
+    this.hold = 1e9; // 大きさが かわったら すぐ かく（キャンバスが 消えるため）
     this.updateFog();
   }
 
@@ -292,6 +295,8 @@ export class Field3D {
     }
     for (const t of this.static.waterFrames || []) t.dispose();
     for (const t of this.static.liquidFrames || []) t.dispose();
+    this.room?.dispose();
+    this.room = null;
     this.static = null;
     this.storm = null;
   }
@@ -499,7 +504,7 @@ export class Field3D {
           const sideName = SIDE_OF[id] || (troughNear(x, y) ? 'canal_side' : dungeon ? 'cave_side' : 'shore_side');
           sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
           if (id === T.C8C_CHAIN) climbs.push([x, y]);
-          else if (PROP_TILES.has(id)) {
+          else if (PROP_TILES.has(id) && !roomHides(map, id)) {
             const c = propCanvas(id);
             if (c) this.addProp(props, map.theme ? themedCanvas(c, map.theme, partOfProp(id, map.theme)) : c, x + 0.5, y + 0.78, id);
           } else if (id === T.TREE) trees.push([x, y]);
@@ -874,6 +879,8 @@ export class Field3D {
       materials.push(sm);
       group.add(new THREE.Mesh(toGeometry(sea), sm));
     }
+    this.room = buildRoom(map, UP);
+    if (this.room) group.add(this.room.group);
     this.scene.add(group);
     this.static = { group, materials, waterFrames: frames, liquidFrames };
     // 空と きりの 色（マップの sky3d で かえられる。雪の 地方は 白っぽい）
@@ -937,6 +944,13 @@ export class Field3D {
     const f = this.field;
     const m = f.map;
     if (!m || this.lost) return;
+    // 第141回: カジノ・すごろくの まどが 開いて いる 間、うしろの へやは 1びょうに 7回だけ かく（まどの 中の 動きに 力を まわす）
+    if (this.room && this.mapId === f.mapId && document.querySelector('#ui > .casino-panel')) {
+      this.hold = (this.hold ?? 0) + dt;
+      if (this.hold < (document.querySelector('#ui > .rl-stage') ? 1e8 : 140)) return; // 大きな 円ばんの 間は 止めて おく
+      dt = Math.min(200, this.hold);
+    }
+    this.hold = 0;
     this.time += dt;
     // levels の ある とびら（第4章 Step 7 の 水の 高さ）は、どの フラグも 見る。時間で かわる 炎の 柱（TIMED_FLAGS）は 見ない
     const sig = m.gates.map((g) => (g.tm ? `t${g.x},${g.y},${g.open}` : g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('');
@@ -993,6 +1007,7 @@ export class Field3D {
       b.walls.scale.y = inside ? 0.28 : 1;
       if (inside) this.inside = r;
     }
+    this.room?.update(this.time);
     // みずの うごき
     if (this.waterMat) {
       const fr = this.static.waterFrames[Math.floor(this.time / 420) % 3];

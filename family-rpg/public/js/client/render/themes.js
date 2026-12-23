@@ -64,7 +64,10 @@ for (const id of CH6_KEEP_COLOR) PART_OF_TILE[id] = 'none';
 // mask … 地下水路の え で かいた たいまつ・レバー・かいだん など（mask の CANAL_CTX）も 色を かえない
 // 王家のピラミッドの 石の 文字ばん（かんばんの mask 4）も もとの 色の まま
 // theme … その テーマだけ 色の かえかたを かえる タイル（第5章 Step 8 の 水の階の 流れる ゆか。render/tiles-castle.js の THEME_PARTS）
-export const partOfTile = (id, mask = 0, theme = null) => (theme && THEME_PARTS[theme]?.[id]) || ((mask & CANAL_CTX && CANAL_CTX_TILES.has(id)) || (id === T.SIGN && mask & 4) ? 'none' : PART_OF_TILE[id] || 'floor');
+// 第141回: カジノの テーマでは ゆか（石だたみ・花だん）と かべ だけ 色を かえる
+const CASINO_FLOOR = new Set([T.FLOOR_STONE, T.TOWN_FLOWERS, T.STAIRS_DOWN, T.STAIRS_UP]);
+const casinoPart = (id, theme) => (theme === 'casino' || theme === 'casino_hall' ? (id === T.WALL_STONE || id === T.DOOR ? 'wall' : CASINO_FLOOR.has(id) ? 'floor' : 'none') : null);
+export const partOfTile = (id, mask = 0, theme = null) => casinoPart(id, theme) || (theme && THEME_PARTS[theme]?.[id]) || ((mask & CANAL_CTX && CANAL_CTX_TILES.has(id)) || (id === T.SIGN && mask & 4) ? 'none' : PART_OF_TILE[id] || 'floor');
 export const partOfExtra = (name) => PART_OF_EXTRA[name] || 'floor';
 // 2.5D の たてた もの（レバー など）。地下水路では 2D と おなじ ように レバーの 色を かえない
 export const partOfProp = (id, theme) => (theme === 'canal' || TK_PROPS_KEEP.has(id) ? partOfTile(id) : 'floor');
@@ -241,7 +244,20 @@ const TM_MACHINE = {
   gem: G([0, '#6a4a10'], [0.5, '#e0b040'], [1, '#fff4c8']),
   flame: null,
 };
-const THEMES = { ice: ICE, lava: LAVA, tm_bolt: TM_BOLT, tm_wind: TM_WIND, tm_light: TM_LIGHT, tm_machine: TM_MACHINE, sand: SAND, canal: CANAL, pyramid: PYRAMID, castle: CASTLE, temple: TEMPLE, ruins: RUINS, ruins_deep: RUINS_DEEP, ...SECRET, ...TOWER_THEMES, ...KUMOI_THEMES, ...MEMORY_THEMES, ...EARTH_THEMES, ...TOP_THEMES, ...CASTLE_THEMES, ...CH6_THEMES };
+// 第141回: カジノ（こい むらさきの 織物・赤い かべ。じゅうたんは 赤い まま）と すごろく場（夜空の 青）
+const CASINO = {
+  casino: {
+    floor: G([0, '#140a20'], [0.3, '#2a1440'], [0.6, '#3e2058'], [0.8, '#5a3478'], [1, '#c8a0e0']),
+    wall: G([0, '#1c0810'], [0.3, '#5a1630'], [0.6, '#8e2a48'], [1, '#f0c0a0']),
+    water: G([0, '#0a2030'], [0.5, '#3a7ab0'], [1, '#e8f6ff']), gem: G([0, '#3a1a50'], [0.5, '#8a5ab0'], [1, '#f0e0ff']), flame: null, keepCarpet: true,
+  },
+  casino_hall: {
+    floor: G([0, '#081626'], [0.3, '#12304c'], [0.6, '#1e4668'], [0.8, '#346a90'], [1, '#c0e4f8']),
+    wall: G([0, '#0a1830'], [0.3, '#1e4a74'], [0.6, '#3a74a4'], [1, '#e0f0ff']),
+    water: G([0, '#0a2030'], [0.5, '#3a7ab0'], [1, '#e8f6ff']), gem: G([0, '#1a2a50'], [0.5, '#5a8ac0'], [1, '#e0f0ff']), flame: null, keepCarpet: true,
+  },
+};
+const THEMES = { ...CASINO, ice: ICE, lava: LAVA, tm_bolt: TM_BOLT, tm_wind: TM_WIND, tm_light: TM_LIGHT, tm_machine: TM_MACHINE, sand: SAND, canal: CANAL, pyramid: PYRAMID, castle: CASTLE, temple: TEMPLE, ruins: RUINS, ruins_deep: RUINS_DEEP, ...SECRET, ...TOWER_THEMES, ...KUMOI_THEMES, ...MEMORY_THEMES, ...EARTH_THEMES, ...TOP_THEMES, ...CASTLE_THEMES, ...CH6_THEMES };
 
 // 1つの 色を かえる
 export function themeRgb(r, g, b, theme, part) {
