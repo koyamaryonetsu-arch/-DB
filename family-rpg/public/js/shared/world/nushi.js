@@ -47,6 +47,11 @@ const runAlive = (world, rid) => !!rid && (world.runs.has(rid) || [...world.batt
 export function nushiTick(world, ms, players, dt) {
   const list = BY_MAP[ms.id];
   if (!list) return;
+  // 歩いたか（行ったり来たり でも 数える。毎回 見る）
+  for (const p of players) {
+    if (!p.busy && p.nuX !== undefined && (p.nuX !== p.x || p.nuY !== p.y)) p.nuGo = true;
+    p.nuX = p.x; p.nuY = p.y;
+  }
   ms.nuT = (ms.nuT || 0) + dt;
   if (ms.nuT < NUSHI_TICK_MS) return;
   const step = ms.nuT;
@@ -68,17 +73,13 @@ export function nushiTick(world, ms, players, dt) {
     // 歩いた 時間（立って いる だけ・戦いの 間は 数えない）。家族で いても 1人ぶん
     const st = ((ms.nuWalk ||= {})[n.id] ||= { t: 0, need: 0 });
     if (!st.need) st.need = world.rng.int(NUSHI_WAIT[0], NUSHI_WAIT[1]);
-    let walked = false;
-    for (const p of here) {
-      const at = `${Math.floor(p.x * 4)},${Math.floor(p.y * 4)}`;
-      if (!p.busy && p.nuAt !== undefined && p.nuAt !== at) walked = true;
-      p.nuAt = at;
-    }
+    const walked = here.some((p) => p.nuGo);
     if (!walked) continue;
     st.t += step;
     if (st.t < st.need) continue;
     if (spawnNushi(world, ms, n, here)) ms.nuWalk[n.id] = { t: 0, need: 0 };
   }
+  for (const p of players) p.nuGo = false;
 }
 
 // p から 歩いて 行ける マス（max 歩まで）。[x, y, 歩数]

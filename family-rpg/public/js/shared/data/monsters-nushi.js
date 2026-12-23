@@ -349,7 +349,7 @@ export const MONSTERS_NUSHI_FOE = {
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'mnu_sakura_ne' }, NR('nu_sakura_2', 3), { w: 2, id: 'mnu_sakura_tame', cond: ['hpBelow:0.8', 'notRecent:mnu_sakura_tame'] }],
   }),
   nushi_kagami_w: foe('nushi_kagami', {
-    lv: 142, hp: 42000, str: 1000, def: 480, agi: 260, mag: 1000, exp: 90000, gold: 12000, turns: 2, speed: 1.35, dmgK: 5.7, human: [0.55, 0.73, 0.88, 1.04],
+    lv: 142, hp: 42000, str: 1000, def: 480, agi: 260, mag: 1000, exp: 90000, gold: 12000, turns: 2, speed: 1.35, dmgK: 5.7, human: [0.55, 0.73, 0.88, 1.1],
     drops: { common: ['seed_mag', 4] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_kagami_1' }, NR('nu_kagami_3', 1), NR('nu_kagami_4', 1), { w: 2, id: 'mnu_kagami_hikari', cond: ['t:noReflect', 'notRecent:mnu_kagami_hikari'] }],
   }),
