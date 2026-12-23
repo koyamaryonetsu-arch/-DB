@@ -528,11 +528,13 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const hairO = { hat, stubble: Lk.stubble, tie: O.tie || '#e04a6a' };
   const faceO = { face: Lk.face, fem, iris: B?.iris || Lk.iris, skinBase: Lk.skinBase, skinD: Lk.skinD, browCol: B?.noBrow ? null : JH ? JH.brow : Lk.brow, grin: !!B?.grin, tired: !!B?.tired, fire: !!B?.fire, blink: mo ? mo.blink : 0 };
   // こまかい 部品（K.xx が あれば それを、なければ 今の 部品を かく）
-  const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo }) : NO_KIT;
-  const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
+  const K = fine ? fineKit(cv, { job, Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo }) : NO_KIT;
+  const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); if (K.marks) K.marks(A, P); else handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
   const armIn = (A, o) => { if (K.arm) K.arm(A, P, !!o.sleeveOnly); else { cv.part(); armShape(cv, A, P, O, { hand: false, ...o }); } };
   const cape = (where) => { if (K.cape) K.cape(P, where); else drawCape(cv, P, O, where); };
   const hair = (layer, v) => { if (K.hair) K.hair(H, layer, v); else drawHair(cv, H, layer, v, hairStyle, hairM, hairO); };
+  const deco = (layer) => { if (K.deco) K.deco(P, layer); else drawR26(cv, P, O, layer); };
+  const neckwear = () => { if (K.neckwear) K.neckwear(P); else drawNeckwear(cv, P, O); };
   const hatOn = (v) => { if (K.hat) K.hat(H, v); else drawHeadgear(cv, P, H, HD, v); };
   // かみの うえに かく もの（あせ・イヤリング）
   const over = B && (B.sweat || B.earring);
@@ -550,7 +552,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     G('torso');
   };
   const shield = (A) => { G('shield', A); drawShield(cv, P0, rest(A), SH); G('torso'); };
-  const prop = (A) => { G('weapon', A); drawProp26(cv, P0, rest(A), O); G('torso'); };
+  const prop = (A) => { G('weapon', A); if (K.prop) K.prop(P0, rest(A)); else drawProp26(cv, P0, rest(A), O); G('torso'); };
 
   // からだは よこに すこし ふとく、あたまは すこし 大きく（ほかの 人と ならんでも 小さく 見えないように）
   // ちびキャラ（はなかっぱ）: からだを あしもとに むかって ちぢめ、あたまを 大きく して したに ずらす
@@ -575,7 +577,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     G('torso');
   };
   const torso = (draw) => {
-    if (K.torso) { K.torso(P); return; }
+    if (K.torso) { K.torso(P, G); return; }
     if (O.skirt && !O.skirt.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     draw(cv, P, O);
     if (O.skirt?.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
@@ -627,7 +629,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (O.tail) { G('cape'); drawTail(cv, P, O, 'behind'); G('torso'); }
     if (O.cape) { G('cape'); cape('behind'); G('torso'); }
     if (O.pack) drawPack(cv, P, O, 'behind');
-    drawR26(cv, P, O, 'behind');
+    deco('behind');
     head();
     cv.part();
     G('hair');
@@ -636,16 +638,16 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     body();
     legs(P.legs);
     torso(drawTorsoFront);
-    drawR26(cv, P, O, 'over');
+    deco('over');
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
-    drawNeckwear(cv, P, O);
+    neckwear();
     if (O.pack) drawPack(cv, P, O, 'straps');
     for (const A of P.arms) {
       armIn(A, {});
     }
     for (const A of P.arms) if (O.pauldron) drawPauldron(cv, P, A, O);
     if (O.usekh) drawCollar(cv, P, O);
-    drawR26(cv, P, O, 'neck');
+    deco('neck');
     head();
     if (K.headFront) K.headFront(P, H); else headFront(cv, P, O);
     if (K.face) K.face(H); else if (!B?.hana) faceFront(cv, H, faceO);
@@ -668,7 +670,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     farHands();
     legs(P.legs);
     torso(drawTorsoBack);
-    drawR26(cv, P, O, 'over');
+    deco('over');
     if (O.tail) { G('cape'); drawTail(cv, P, O, 'back'); G('torso'); }
     for (const A of P.arms) {
       armIn(A, { sleeveOnly: held.includes(A) && !(A === shieldArm && SH?.kind === 'case') });
@@ -676,9 +678,9 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (O.cape) { G('cape'); cape('back'); G('torso'); }
     if (O.wings) drawWings(cv, P, O, 'back');
     for (const A of P.arms) if (O.pauldron) drawPauldron(cv, P, A, O);
-    drawR26(cv, P, O, 'backTop');
+    deco('backTop');
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
-    drawNeckwear(cv, P, O);
+    neckwear();
     if (O.usekh) drawCollar(cv, P, O);
     if (O.pack) drawPack(cv, P, O, 'back');
     head();
@@ -705,7 +707,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (O.cape) { G('cape'); cape('side'); G('torso'); }
     if (O.wings) drawWings(cv, P, O, 'side');
     if (O.pack) drawPack(cv, P, O, 'side');
-    drawR26(cv, P, O, 'side');
+    deco('side');
     head();
     cv.part();
     G('hair');
@@ -714,12 +716,12 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     body();
     legs([P.legs[1]]);
     torso(drawTorsoSide);
-    drawR26(cv, P, O, 'over');
+    deco('over');
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
     if (K.mantle) K.mantle(P);
-    drawNeckwear(cv, P, O);
+    neckwear();
     if (O.pack) drawPack(cv, P, O, 'sideStrap');
-    drawR26(cv, P, O, 'neck');
+    deco('neck');
     head();
     if (K.headSide) K.headSide(P, H); else headSide(cv, P, O);
     if (K.face) K.face(H); else if (!B?.hana) faceSide(cv, H, faceO);

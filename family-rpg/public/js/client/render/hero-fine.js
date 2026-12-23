@@ -5,8 +5,13 @@ import { FineCanvas, FINE_RES, skin6, skinRamp, hairMat } from './hero-fine-canv
 import * as body from './hero-fine-body.js';
 import { drawFineFace, fineGlasses, EXPRESSIONS } from './hero-fine-face.js';
 import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js';
+import './hero-fine-hair-job.js'; // 職業 せんようの 髪を たす
 import * as cloth from './hero-fine-cloth.js';
 import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js';
+
+import { wearKit, hatExtra } from './hero-fine-wear.js';
+import { hasFineProp, fineProp, hasFineMarks, fineMarks } from './hero-fine-wear-props.js';
+import { drawFineHat, hasFineHat } from './hero-fine-wear-hats.js';
 
 export { FineCanvas, FINE_RES, EXPRESSIONS };
 
@@ -48,6 +53,10 @@ export function fineKit(cv, a) {
     K.cape = (P, where) => bob(P, () => cloth.cape(cv, P, C, where));
   }
   if (HD?.kind === 'circlet') K.hat = (H, view) => cloth.circlet(cv, H, view, HD);
+  if (hasFineHat(HD) || (HD && hatExtra(a.job).cowl)) K.hat = (H, view) => drawFineHat(cv, H, view, HD, a.hairStyle === 'bald' || a.hairStyle === 'buzz' || a.hairStyle === 'none' ? { ...hatExtra(a.job), low: 0.92 } : hatExtra(a.job)); // hero-fine-wear-hats.js
+  if (hasFineProp(B?.prop)) K.prop = (P, A) => fineProp(cv, P, A, B); // hero-fine-wear-props.js
+  if (hasFineMarks(B) && !O.handMark && !O.handCrest40) K.marks = (A, P) => fineMarks(cv, A, P, B);
+  wearKit(cv, K, { job: a.job, O, fem, skin: base.skin }); // 道着・はかま・背広・作業服など（hero-fine-wear.js）
   // ── ぶき・盾（hero-gear.js が cv.fine を みて よぶ） ──
   if (W && hasFineSword(W)) K.sword = fineSword;
   if (SH && hasFineShield(SH)) K.shield = fineShield;

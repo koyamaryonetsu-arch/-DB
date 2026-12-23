@@ -47,9 +47,9 @@ test('勇者の 服は 職業の 服の ときだけ。よろいに かえると
   }
 });
 
-test('職業 せんようの 髪・自分の 顔を もつ 職業は 今の 部品の まま', () => {
-  assert.ok(!paintHero({}, 'super_saiyan', undefined, 'down', 0, 8).parts.includes('hair'));
-  assert.ok(!paintHero({}, 'okan', undefined, 'down', 0, 8).parts.includes('hair'));
+test('職業 せんようの 髪も こまかい 絵。自分の 顔を もつ 職業は 今の 部品の まま', () => {
+  assert.ok(paintHero({}, 'super_saiyan', undefined, 'down', 0, 8).parts.includes('hair'));
+  assert.ok(paintHero({}, 'okan', undefined, 'down', 0, 8).parts.includes('hair'));
   assert.ok(!paintHero({}, 'hanakappa', undefined, 'down', 0, 8).parts.includes('face'));
 });
 

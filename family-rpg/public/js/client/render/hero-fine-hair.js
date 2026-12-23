@@ -743,3 +743,5 @@ export function drawFineHair(cv, H, layer, view, style, M, o) {
   if (layer === 'behind') (view === 'front' ? S.behind : view === 'side' ? S.sideBehind : null)?.(c);
   else S[view](c);
 }
+// 職業 せんようの 髪（hero-fine-hair-job.js）が つかう どうぐ
+export { ST, FR, FRS, LONG, LEAF, mir, both, fit, flow, rigid, sway, lockAt, tuft, band, cr, lines, capPart, capFront, capBack, capSide, backLines, whorl, fringe, fringeSide, locksShort, spikeLine, puffs, bunBall, plait, cord, tail, tiedBack, HEAD_S };
