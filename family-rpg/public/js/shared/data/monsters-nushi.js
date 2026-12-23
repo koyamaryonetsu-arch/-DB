@@ -186,7 +186,7 @@ export const FRIENDS_NUSHI = {
   }),
   nushi_ryu: SS({
     names: ['ナガレ', 'ミルキー', 'セイガ', 'ひげぼし'], hint: hint('ryu'),
-    growth: { hp: 1.6, mp: 1.3, str: 0.8, def: 1.25, agi: 1.2, mag: 1.85, heal: 0.5 },
+    growth: { hp: 1.5, mp: 1.3, str: 1.0, def: 1.2, agi: 1.2, mag: 1.83, heal: 0.5 },
     learn: [[1, 'nu_ryu_1'], [8, 'hyadaruko'], [20, 'iora'], [35, 'merazoma'], [50, 'nu_ryu_2'], [65, 'mk_raiden'], [80, 'sg_mahyado'], [95, 'nu_ryu_3'], [120, 'nu_ryu_4']],
     gear: { weapons: ['staff'], armor: ['cloth', 'robe'], shield: false, head: false },
     note: '星と星の間を渡る竜の主。だれよりも強い呪文で、夜空の星を呼ぶ。',
@@ -413,8 +413,8 @@ export const NUSHI_ABILITIES = {
   },
   nu_ryu_2: {
     name: '願い事を三回', kana: 'ねがいごとをさんかい', kind: 'monster', mp: 8, target: 'self', role: 'sup',
-    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'mag', mult: 1.5, dur: 55 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 55 }] },
-    desc: '流れ星が消える前に、早口で願い事を三回言う。自分のかしこさがとても上がり、素早さも上がる。',
+    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'mag', mult: 1.5, dur: 55 }, { type: 'buff', stat: 'agi', mult: 1.2, dur: 55 }, { type: 'atbSet', value: 70, msg: '{t}は早口なので、次の番も早い！' }] },
+    desc: '流れ星が消える前に、早口で願い事を三回言う。自分のかしこさがとても上がり、素早さも上がる。次の番も早く来る。',
     cast: '{a}「星よ星よ星よ、力を力を力を！」\n…間に合った！', anim: 'charge',
   },
   nu_ryu_3: {
