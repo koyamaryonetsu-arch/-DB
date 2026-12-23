@@ -243,6 +243,8 @@ export function playAxFx(fx, anim, targets, element, opts = {}, W = 256, H = 144
     else sfx(id);
   };
   withTs(fx, T.ts, () => {
+    // 第137回: 細かい 絵を ためる 間に 1まいずつ 用意する（axfx-o11-kit.js の warmUp）
+    if (d.warm) d.warm(fx, (f) => makeCtx(f, anim, R, T, actor, pts, element, opts, W, H), T.charge);
     if (T.charge > 0) {
       const c = R.charge;
       playCharge(fx, actor, { kind: c.kind, tier: R.tier, ms: T.charge, color: c.color, color2: c.color2, power: c.power, foe: !fromAlly, n });
@@ -307,3 +309,6 @@ import { AX_O9, AX_O9_FINE } from './axfx-o9.js';
 useAxGroup('o9', AX_O9, AX_O9_FINE);
 useAxGroup('o7', AX_O7, AX_O7_FINE);
 useAxGroup('o8', AX_O8, AX_O8_FINE);
+// 第137回 F: 幻・伝説の いちばん 強い 技（o11）
+import { AX_O11, AX_O11_FINE } from './axfx-o11.js';
+useAxGroup('o11', AX_O11, AX_O11_FINE);

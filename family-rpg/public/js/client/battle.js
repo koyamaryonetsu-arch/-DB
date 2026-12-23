@@ -99,6 +99,8 @@ import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.
 import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js';
 // 第48回の 大技エンジン（ためる → はなつ。render/axfx.js）: 時間は axTiming、ダメージの 数は はなって あたった ときに
 import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js';
+// 第137回: 大技の うしろの 絵（敵の うしろの 背景・竜。render/axfx-back.js）
+import { drawAxBack } from './render/axfx-back.js';
 // 大技の 前に 見せる ひらめきの 時間（サーバーの 待ち時間と おなじ 数。shared/ax-time.js）
 import { AX_HIRA_PRE_MS } from '../shared/ax-time.js';
 import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js';
@@ -2393,6 +2395,7 @@ export class BattleScene {
     x.setTransform(1, 0, 0, 1, Math.round(so.x * R), Math.round(so.y * R));
     x.drawImage(this.bgHi, 0, 0);
     x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
+    drawAxBack(x, this.fx);
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
     const wkMarks = this.wkPrevMarks();
