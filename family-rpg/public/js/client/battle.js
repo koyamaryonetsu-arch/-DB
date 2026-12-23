@@ -2395,8 +2395,8 @@ export class BattleScene {
   // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
   oldSprite(c, frame) {
     const sp = c.species;
-    // こまかい 絵が すぐ とどきそうな 間は まつ。とどくまでは 1コマ目だけ
-    if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 220) return null; frame = 0; }
+    // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
+    if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
     if (monsterDrawn(sp, frame)) return monsterCanvas(sp, frame);
     if (this.drewOld) return monsterDrawn(sp, 1 - frame) ? monsterCanvas(sp, 1 - frame) : null;
     this.drewOld = true;
@@ -2415,8 +2415,11 @@ export class BattleScene {
       if (own) return { c, img: own, iw: own.width / (own.res || 1), ih: own.height / (own.res || 1), over: null };
       const [iw, ih] = monsterBox(c.species);
       // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）
-      const fine = this.monAll ? MONS.battle(c.species, monFrameAt(c, this.time)) : null;
-      return fine ? { c, img: fine, iw, ih, over: MONS.over(c.species) } : { c, img: this.oldSprite(c, frame0), iw, ih, over: null };
+      const fine = this.monAll || (this.monOn && !c.oldPic) ? MONS.battle(c.species, monFrameAt(c, this.time)) : null;
+      if (fine) return { c, img: fine, iw, ih, over: MONS.over(c.species) };
+      const img = this.oldSprite(c, frame0);
+      if (img) c.oldPic = true;
+      return { c, img, iw, ih, over: null };
     });
     let scale = 1;
     const totalW = () => sprites.reduce((s, x) => s + x.iw * scale + 6, 0);

@@ -85,7 +85,15 @@ export class MonCache {
     h.tick();
   }
   // とどいた 絵を 1まい うけとる（1コマに 1回: 戦いの draw・フィールドは タイマー）
-  take() { this.came.shift()?.(); this.tookAt = performance.now(); }
+  take() { this.came.shift()?.(); this.tookAt = performance.now(); this.feed(); }
+  // のこりの コマ: 前の 1まいが おわって、しばらく あけてから つぎを たのむ
+  feed() {
+    const t = performance.now();
+    if (!this.slowly?.length || this.asked.size || t < (this.feedAt || 0)) return;
+    this.feedAt = t + 48;
+    const [o, f] = this.slowly.shift();
+    this.ask0(o, f, false);
+  }
   // だれも take を よばない とき（メニュー・フィールド）は 自分で
   later() {
     if (this.timer || !this.came.length) return;
@@ -103,7 +111,8 @@ export class MonCache {
     this.px = px;
     const os = [...new Map(list.map(fineOf).filter(Boolean).map((o) => [o.key, o])).values()];
     for (const o of os) this.ask0(o, 0, true);
-    for (const f of REST) for (const o of os) this.ask0(o, f, false);
+    this.slowly = []; // のこりは、すきまに 1まいずつ（feed。いっきに かくと 画面の がわと 計算の 力を とりあう）
+    for (const f of REST) for (const o of os) this.slowly.push([o, f]);
   }
   bk(o, f) { return `${o.key}|${f}|${this.wOf(o)}`; }
   wOf(o) { const B = monBox(o.art); return Math.min(B.w, Math.ceil((B.w / B.res) * o.k * (this.px || 8))); }
@@ -122,7 +131,7 @@ export class MonCache {
     if (!f) return base;
     const c = this.big.get(this.bk(o, f));
     if (c) return c;
-    if (!this.asked.has(this.bk(o, f))) for (const q of REST) this.ask0(o, q, false);
+    if (!this.slowly?.some(([q, g]) => q.key === o.key && g === f)) (this.slowly ||= []).push([o, f]);
     if (f < IDLE) for (let d = 1; d < IDLE; d++) { const q = this.big.get(this.bk(o, (f - d + IDLE) % IDLE)); if (q) return q; }
     return base;
   }
@@ -133,7 +142,7 @@ export class MonCache {
   }
   has(sp) { return !!fineOf(sp); }
   // 戦いの あと: おおきい 絵は さいきんの ものだけ のこす
-  trim(mb = 24) { const l = this.big, cap = l.cap; for (const [k, c] of l.m) { if (l.bytes <= Math.min(cap, mb * 1048576)) break; l.m.delete(k); l.bytes -= c.width * c.height * 4; c.dropTex?.(); } }
+  trim(mb = 24) { this.slowly = null; const l = this.big, cap = l.cap; for (const [k, c] of l.m) { if (l.bytes <= Math.min(cap, mb * 1048576)) break; l.m.delete(k); l.bytes -= c.width * c.height * 4; c.dropTex?.(); } }
   // 立つ 絵が できたか（細かい 絵の ない 魔物・かけなかった 絵は まつ ひつようが ない）
   ready(sp) { const o = fineOf(sp); if (!o) return true; const k = this.bk(o, 0); return this.big.m.has(k) || this.bad.has(k); }
 
