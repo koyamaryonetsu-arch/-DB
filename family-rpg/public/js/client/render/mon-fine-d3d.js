@@ -59,7 +59,7 @@ const YS = soft(['#a4701c', '#cc9428', '#ecb83c', '#ffdc5c', '#fff09c', '#fffff0
 // ───── ほしつなぎ: 光の 糸と 金の 針で 星を つなぐ、まじめな 小さな 星
 const THR = M6(['#6c94b8', '#94bcd8', '#bce0f4', '#dcf4ff', '#ffffff', '#ffffff'], '#3c6488');
 function starLinker(cv, S) {
-  const U = pose(S, { h: 88, fly: 1.3, go: 8, fall: 6 }), f = S.sway, g = S.sway2, T = at(...U(-4, -45), f * 0.04 + S.wind * 0.12 - S.hit * 0.12 + S.hurt * 0.14 + S.down * 0.2, 1);
+  const U = pose(S, { h: 88, fly: 1.3, go: 8, fall: 0 }), f = S.sway, g = S.sway2, T = at(...U(-4, -45), f * 0.04 + S.wind * 0.12 - S.hit * 0.12 + S.hurt * 0.14 + S.down * 0.2, 1);
   // 糸: 針 → ぐるりと まわって 小さな 星へ
   const n0 = U(28 + S.raise * 6, -31 - S.raise * 26 + g), P = curve([[n0[0] + 5, n0[1] + 6], U(38 + g, -24), U(37 + f, -11), U(25 + g, -6), U(10 + f, -7)], 7), n = P.length - 1;
   cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 1.7 - (i / n) * 0.5), THR); for (const [i, r, a] of [[Math.round(n * 0.42), 4, 0.2], [n, 5, -0.2]]) star(cv, P[i], r, YSP, { rot: a + f * 0.1, q: 0.5 });
@@ -72,7 +72,7 @@ function starLinker(cv, S) {
 const linkFx = (g, S) => { twinkle([[-32, -78, 3, 0], [34, -76, 3.6, 0.4], [-38, -20, 2.4, 0.7]], '#fff6c0')(g, S); if (S.raise > 0.4) { const P = [[-34, -80], [-12, -90], [14, -84], [36, -70], [40, -46]]; g.line(P, '#dcf4ff', 0.9 * S.raise, 2); for (const [x, y] of P) g.star(x, y, 4 * S.raise, '#fff2a0'); } };
 // ───── きらぼし: 流れ星の かけらの 元気な 星。にじいろの しっぽを ひいて ななめに とぶ
 function kiraStar(cv, S) {
-  const U = pose(S, { h: 60, fly: 1.2, go: 8, fall: 3 }), f = S.sway, g = S.sway2, T = at(...U(5, -32), 0.06 + f * 0.05 - S.hit * 0.3 + S.wind * 0.2 + S.hurt * 0.16 + S.down * 0.24, 1);
+  const U = pose(S, { h: 60, fly: 1.2, go: 8, fall: -5 }), f = S.sway, g = S.sway2, T = at(...U(5, -32), 0.06 + f * 0.05 - S.hit * 0.3 + S.wind * 0.2 + S.hurt * 0.16 + S.down * 0.24, 1);
   // にじの しっぽ（3すじ）
   for (const [k, c, w] of [[-1, M6(['#c85c8c', '#e480ac', '#fca8cc', '#ffcce0', '#ffeaf2', '#ffffff'], '#7c2c54'), 5.4], [1, M6(['#4c94c8', '#6cb4e4', '#98d4f8', '#c4ecff', '#e8faff', '#ffffff'], '#245c88'), 5.4], [0, M6(['#d8a03c', '#f0c054', '#ffdc7c', '#fff0ac', '#fffbdc', '#ffffff'], '#7c5418'), 5]]) { const a = T([-10 + k * 3.4, 12 + k * 4.6]), e = U(-37 + k * 2 + g * 0.6, -3.4 + k * 1.4 - S.ear * 0.6), P = curve([a, [mix(a[0], e[0], 0.5) - 2 + k * 2 + f, mix(a[1], e[1], 0.5) + 2 + k * 3], [e[0], Math.min(e[1], -2)]], 6), n = P.length - 1, id = cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => w * (1 - i / n) ** 0.8 + 0.5), c); cv.crease(P.slice(1, -1).map(([x, y]) => [x - 0.6, y - 1]), 0.5, 0.2, { parts: [id] }); }
   const id = starBody(cv, T, 30.6, YSK, { puff: S.breath * 0.014, q: 0.54 }), G = glow(cv, id); G(T([-6, -13]), 5.6, 3, '#ffffff', 0.85, -0.5); G(T([1, 14]), 10, 4, '#fff29c', 0.45);
@@ -111,7 +111,7 @@ const rewindFx = (g, S) => { fadeOut(g, -34, -1, 0.42); if (S.raise > 0.3) for (
 // ───── はっぱミノムシ: 大きな 葉を まいて 根から ぶらさがる。ちいさな 顔だけ のぞく。ゆらゆら ゆれて ぶつかる
 const BG = M6(['#1c5024', '#2c7030', '#42923e', '#5cae50', '#8cd078', '#e0fcc0'], '#123418'), BG2 = M6(['#2c6c2c', '#40903a', '#5cb04c', '#80cc66', '#b0e890', '#f4ffdc'], '#1a4420'), BGD = M6(['#5c5424', '#7c7234', '#a09448', '#c0b464', '#dcd48c', '#fbf6c8'], '#383214'), BSK = M6(['#c08468', '#e0ac88', '#f8d4ac', '#ffe6c8', '#fff6e6', '#ffffff'], '#6c4030', [-0.6, -0.3, 0, 0.5, 0.9]);
 function leafBag(cv, S) {
-  const f = S.sway, sw = f * 0.05 + S.wind * 0.2 - S.hit * 0.3 + S.hurt * 0.18, T0 = at(0, -99, sw, 1), dn = S.down, T = (x, y) => { const p = T0([x, y + 99]); return [p[0], p[1] + dn * 12 * (y > -90 ? 1 : 0)]; }, A = (l) => l.map(([x, y, k]) => [...T(x, y), k]);
+  const f = S.sway, sw = f * 0.05 + S.wind * 0.2 - S.hit * 0.3 + S.hurt * 0.18, T0 = at(0, -99, sw, 1), dn = S.down, T = (x, y) => { const p = T0([x, y + 99]); return [p[0], p[1] + dn * 2 * (y > -90 ? 1 : 0)]; }, A = (l) => l.map(([x, y, k]) => [...T(x, y), k]);
   // えだ（根）
   { const id = cv.part({ ol: 'line' }); cv.poly(shape([[-44, -102.6], [-30, -104.6], [-8, -103.4], [12, -105], [32, -103.4], [44, -101], [43, -95], [28, -96.4], [8, -95], [-12, -96.6], [-30, -95.4], [-44, -96.4]], 4), wood, { n: 'sphere', cx: 0.4, cy: 0.9 }); for (const [a, b, y] of [[-38, -14, -100], [-6, 20, -101], [16, 38, -98.6]]) cv.crease(curve([[a, y], [(a + b) / 2, y - 1], [b, y]], 4), 0.5, -0.3, { parts: [id] }); for (const [x, L, d] of [[-34, 9, -1], [30, 11, 1]]) { cv.part({ ol: 'line', root: true }); cv.stroke(curve([[x, -96], [x + d * 1.6, -96 + L * 0.5], [x + d * 0.6 + f * 0.4, -96 + L]], 4), [2, 1.8, 1.6, 1.4, 1.2, 1, 0.8, 0.7, 0.6], wood); } petal(cv, at(-26, -103, -0.5 + f * 0.03), 3.6, 0.1 + 0, BG); }
   { const P = curve([[0, -97], T(1.6, -92), T(-0.6, -86)], 5); cv.part({ ol: 'line' }); cv.stroke(P, 2.2, wood); cv.part({ ol: 'line' }); cv.stroke(arc(0, -98, 3.4, 5, 20, 160, 6), 1.4, wood); }

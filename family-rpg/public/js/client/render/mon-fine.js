@@ -20,13 +20,14 @@ import { D3D } from './mon-fine-d3d.js';
 import { D3E } from './mon-fine-d3e.js';
 import { D3F } from './mon-fine-d3f.js';
 import { D3G } from './mon-fine-d3g.js';
+import { D3H } from './mon-fine-d3h.js';
 
 export const MON_FINE = {
   ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
   ...D1, // 第139回 けもの・鳥・虫・竜
   ...D2, // 第139回 人の形・よろい・ゴーレム
   ...D3A, ...D3B, ...D3C, // 第139回 せいれい・ゆうれい・植物・海
-  ...D3D, ...D3E, ...D3F, ...D3G, // 第139回 せいれい・植物・海の 2回目
+  ...D3D, ...D3E, ...D3F, ...D3G, ...D3H, // 第139回 せいれい・植物・海の 2回目
 };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 

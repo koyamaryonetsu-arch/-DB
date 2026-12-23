@@ -46,7 +46,7 @@ const wjFx = (g, S) => { for (const [y, r] of [[-30, 36], [-14, 30], [-46, 42]])
 // ───── 砂時計サソリ: しっぽの 先が 砂時計。砂色と こげ茶の よろい、大きな はさみ
 const SCO = M6(['#6a4422', '#966430', '#c08a48', '#dcaa64', '#f4cc92', '#fff4d8'], '#3c2612', [-0.48, -0.16, 0.18, 0.6, 0.9]), SCD = M6(['#3c2616', '#583a20', '#785430', '#966e42', '#b88e5c', '#e8c490'], '#22150c'), GLS = soft(['#6c9cb4', '#90bccc', '#b8dce6', '#dcf4f8', '#ffffff', '#ffffff'], '#38586c');
 function glassScorpion(cv, S) {
-  const dn = S.down, f = S.sway, g = S.sway2, X = -S.hit * 6 + S.wind * 5 + S.hurt * 5, Y = -S.breath * 0.7 + S.wind * 2.4 + S.hurt * 1.4 + dn * 9, U = (x, y) => [x + X, y + Y];
+  const dn = S.down, f = S.sway, g = S.sway2, X = -S.hit * 6 + S.wind * 5 + S.hurt * 5, Y = -S.breath * 0.7 + S.wind * 2.4 + S.hurt * 1.4 + dn * 5, U = (x, y) => [x + X, y + Y];
   const legs = (far) => { for (const [x, e] of far ? [[-14, -22], [-3, -7], [9, 9], [20, 24]] : [[-18, -31], [-6, -13], [7, 5], [19, 22]]) { const a = U(x, -26), k = U(mix(x, e, 0.6) + (e < 0 ? -4 : 4), -31 - (far ? 3 : 0)), ft = [e + (e < -10 ? -4 : 3) - (e < -20 ? S.hit * 5 : 0), -1.4 - (far ? 2.6 : 0)]; cv.part({ ol: 'line' }); cv.stroke([a, k], [3, 2.6], SCD, { bias: far ? -0.14 : 0 }); cv.part({ ol: 'line' }); lock(cv, k, [mix(k[0], ft[0], 0.5) + (e < 0 ? -2 : 2), mix(k[1], ft[1], 0.5)], ft, 2.4, SCD, { ol: 'line', tip: 0.26, root: false, bias: far ? -0.14 : 0 }); } };
   // しっぽ: こし → うえ → 砂時計
   const st = S.hit, tail = curve([U(40, -32), U(51, -40 + g * 0.6), U(54 - st * 6, -55), U(48 - st * 16, -69 - S.wind * 2), U(35 - st * 30, -75 + st * 4 - S.wind * 3), U(24 - st * 40, -72 + st * 12)], 6), N = tail.length - 1;
