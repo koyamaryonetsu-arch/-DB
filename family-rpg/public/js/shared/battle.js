@@ -18,7 +18,8 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
+import { TEMPO, syncTempo, readyFirst, startGauges, turnActs } from './battle-tempo.js';
+import { actLock, fullLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -258,7 +259,8 @@ export function jbMpRegen(c) {
 //   ゲージが たまる 時間 = base ÷（すばやさの 倍率 × ピオリムなどの 倍率）
 //   すばやさの 倍率 = (すばやさ ÷ ref) の power じょう（すばやさ 30 で 1）
 //   ピオリムなどは すばやさとは べつに 倍率で かける（buff: 1.35 → 約1.25倍、0.7 → 約0.8倍）
-//   head: たたかいの はじめの ゲージ（素早い 人は すこしだけ 先に 動きやすい）
+//   第138回: 戦いの 中では、みんなの へいきんの 速さを もとに 差だけを 縮める（いちばん 速い 人と 遅い 人で 約1.17倍 まで。battle-tempo.js）
+//   head: たたかいの はじめの ゲージ（みんなの へいきんが 速い 戦いほど 少し 早く 始まる）
 //   boss: ボスの ゲージの 速さ（ボスは 2回 動いたり 強い 技が あるので すこし ゆっくり。monsters の speed で うわがき できる）
 export const ATB = { base: 3300, ref: 30, power: 0.17, buff: 0.72, head: 20, headMax: 12, boss: 0.7 };
 
@@ -268,6 +270,11 @@ export function agiFactor(agi) {
 
 // すばやさ いがいの はやさの 倍率（ピオリム・ボスの とくべつな 速さ など）
 export function speedMult(c) {
+  // 第110回 P班: 職業レベルの ボーナスの 行動ゲージの はやさ（job-bonus.js）
+  return liveMult(c) * (1 + (c?.jb?.speed || 0));
+}
+// 職業ボーナス いがい（戦いの とちゅうで かわる 物。差を 縮めない）
+function liveMult(c) {
   let m = c?.speed || 1;
   if (c?.buffs?.agi) m *= 1 + (c.buffs.agi.mult - 1) * ATB.buff;
   if (c?.debuffs?.agi) m *= 1 - (1 - c.debuffs.agi.mult) * ATB.buff;
@@ -277,8 +284,6 @@ export function speedMult(c) {
   m *= r83aSpeed(c);
   // 第84回 B班: 水の すがた（battle-r84b.js）
   m *= r84bSpeed(c);
-  // 第110回 P班: 職業レベルの ボーナスの 行動ゲージの はやさ（job-bonus.js）
-  m *= 1 + (c?.jb?.speed || 0);
   return m;
 }
 
@@ -288,9 +293,13 @@ export function fillTime(agi, mult = 1) {
 }
 
 // 1ミリびょうで たまる ゲージ（100で まんたん）
+//   c.tempo … 戦いの みんなと ならした 速さ（battle-tempo.js。ない 時・ボスは もとの 速さ）
 export function atbRate(c) {
-  return 100 / fillTime(c.agi, speedMult(c));
+  return c.tempo > 0 ? 100 * c.tempo * liveMult(c) / ATB.base : 100 / fillTime(c.agi, speedMult(c));
 }
+// もとの 速さ（素早さ × 職業ボーナス）
+const baseTempo = (c) => agiFactor(c.agi) * (1 + (c.jb?.speed || 0));
+const headOf = (f) => clamp(ATB.head * (f - 0.8), 0, ATB.headMax);
 
 // つよさの 画面の「約〇びょうごとに 順番が 来る」（戦いの 速さの 設定も かける）
 export function turnSeconds(agi, battleSpeed = DEFAULT_BATTLE_SPEED) {
@@ -466,13 +475,16 @@ export class Battle {
   }
 
   initAtb() {
-    for (const c of this.combatants) {
-      // はじめの ゲージ: 運しだい ＋ 素早い 人は すこしだけ 先に
-      c.atb = this.rng.float(0, 35) + clamp(ATB.head * (agiFactor(effAgi(c)) - 0.8), 0, ATB.headMax);
+    // 第138回: 素早い 人から 順に 番が 来る。運は 速さの ほうに 少しだけ（battle-tempo.js）
+    const luck = this.combatants.map((c) => { const r = this.rng.float(-1, 1); c.tluck = r * TEMPO.luck; return r; });
+    syncTempo(this, baseTempo);
+    const start = new Map(startGauges(this, TEMPO.head + headOf(this.tempoMean || 1)));
+    this.combatants.forEach((c, i) => {
+      c.atb = start.get(c) ?? TEMPO.head + headOf(agiFactor(effAgi(c))) + luck[i] * TEMPO.bossLuck;
       if (this.preemptive === 'ally' && c.side === 'ally') c.atb = 100;
       if (this.preemptive === 'enemy' && c.side === 'enemy') c.atb = 100;
       if (c.atb >= 100) c.atb = 99.9;
-    }
+    });
   }
 
   // 馬車に もどった 人（fled）は のぞく
@@ -606,7 +618,8 @@ export class Battle {
     // ゲージ
     // 第135回 F5: 止まらない 戦い（家族の 戦い など）で 選んで いる 人は、次の ゲージが たまる（battle-pace.js）
     const live = ms > 0 && liveFight(this);
-    for (const c of this.combatants) {
+    syncTempo(this, baseTempo);
+    for (const c of readyFirst(this.combatants, dt, atbRate)) {
       if (live && c.ready && c.alive && !c.fled && !c.queued) keepGauge(this, c, dt, ms, atbRate(c));
       // 合体技の よやくで まっている 人は ゲージが すすまない（ダメージで みだれて ためなおしている 間は すすむ。battle-dual.js）
       if (!c.alive || c.fled || c.ready || c.queued || (c.waitDual && !c.waitDual.slow) || c.dualHold) continue;
@@ -631,7 +644,7 @@ export class Battle {
   }
 
   onReady(c) {
-    const acts = foeActs(this, c); // この 番に 動く 回数（職業クエストの ボスは、さいしょの 味方の 番までは 1回。battle-pace.js）
+    const acts = c.actEach ? turnActs(c) : foeActs(this, c); // この 番に 動く 回数（職業クエストの ボスは、さいしょの 味方の 番までは 1回。battle-pace.js）
     foeTurn(this, c);
     // ねむり・まひ・水のろう・地われ（のみこまれ）・おかし（battle-c9d.js）は じゅんばんが とばされる
     if (c.status.sleep || c.status.paralyze || c.status.prison || c.status.rift || c.status.okashi || c10Stuck(c)) {
@@ -931,10 +944,11 @@ export class Battle {
     if (!ev.upd.includes(c)) ev.upd.push(c);
     ev.upd = [...new Set(ev.upd)].map((x) => (x.id ? pub(x) : x));
     // 第48回の 大技: ためて はなつ 時間だけ ev.extraLock を のばす（2回目は ため 半分。ev.fx.ax で クライアントに つたえる）
-    this.axMark(c, ev);
-    const full = this.pace(450, 380, ev.lines.length, 900) + (ev.extraLock || 0) / this.speed;
+    // 第138回: 同じ 形の 文を まとめて、大技は 絵の 間に 文を すすめる（battle-pace.js の fullLock）
+    const plan = this.axMark(c, ev);
+    const full = fullLock(this, c, ev, plan);
     // 第135回 F5: 軽い 行動（ふつうの 攻撃・ミス・小さい 呪文や 回復）の 後の 間は 短く（battle-pace.js）
-    this.lock = actLock(this, c, ev, full);
+    this.lock = plan ? full : actLock(this, c, ev, full);
     ev.dur = this.lock;
     delete ev.extraLock;
     delete ev.atbAfter;
@@ -2490,8 +2504,11 @@ export class Battle {
     const n = ev.comboCount || 1;
     if (n >= 2) {
       ev.combo = n;
-      ev.lines.splice(1, 0, `れんけい${n}！`);
-      shiftHits(ev, 1, 1); // 第134回 B1: 何回も 当たった 文の しるしも ずらす（battle-hits.js）
+      // 1つの 技で 2回 ダメージの 部品が ある ときも 1行だけ（第138回 V9）
+      if (!ev.lines.includes(`れんけい${n}！`)) {
+        ev.lines.splice(1, 0, `れんけい${n}！`);
+        shiftHits(ev, 1, 1); // 第134回 B1: 何回も 当たった 文の しるしも ずらす（battle-hits.js）
+      }
     }
     this.combo = { count: n, actor: c.id, element: element || 'phys', time: this.time };
   }

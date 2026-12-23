@@ -152,7 +152,7 @@ export function axEventAnim(ev) {
 // 大技の 技ごとの ちがいを さがす キー（男の子の 版 'id@masc'・合体技 'dt_〜'）と オプション（battle.js が play と axTiming に わたす）
 export function axEventOpts(ev) {
   const fx = ev?.fx || {};
-  return { ability: fx.axKey || ev?.ability || ev?.dual?.id || undefined, repeat: !!fx.axRepeat, dual: fx.type === 'dual' || !!ev?.dual, n: Math.max(1, (fx.targets || []).length) };
+  return { ability: fx.axKey || ev?.ability || ev?.dual?.id || undefined, repeat: !!fx.axRepeat, dual: fx.type === 'dual' || !!ev?.dual, ...(ev?.sub ? { sub: ev.sub } : {}), n: Math.max(1, (fx.targets || []).length) };
 }
 // 敵が ためる ときの すがた（enemyfx.js の うごき 'buff' を ためる 時間 だけ）。へんじ: 0（まつ 時間は ためる ほうで）
 export function axEnemyPose(actor, anim, o = {}) {
@@ -200,7 +200,7 @@ function makeCtx(fx, anim, R, T, actor, pts, element, opts, W, H) {
   const key = typeof opts.ability === 'string' ? opts.ability : '';
   const ctx = {
     fx, k: bindKit(fx), anim, tier: R.tier, T: TIER_K[R.tier], power: TIER_K[R.tier] * (crit ? 1.15 : 1),
-    vars: R.vars, ability: key ? key.replace(/@masc$/, '') : null, masc: key.endsWith('@masc') || !!opts.masc, crit,
+    vars: R.vars, ability: key ? key.replace(/@masc$/, '') : null, masc: key.endsWith('@masc') || !!opts.masc, crit, sub: opts.sub || null, allyPts: opts.allyPts || null, who: opts.who || null, // who … 使った 人（いまの すがたの 絵を 出す 技だけが 見る）
     repeat: !!opts.repeat, dual: !!opts.dual, party: !!d.party, toParty: !fromAlly && !!opts.toParty,
     from: actor, targets: pts, t: pts[0], center, n, all,
     element: element || R.element || null, pal: P,
@@ -243,6 +243,8 @@ export function playAxFx(fx, anim, targets, element, opts = {}, W = 256, H = 144
     else sfx(id);
   };
   withTs(fx, T.ts, () => {
+    // 第137回: 細かい 絵を ためる 間に 1まいずつ 用意する（axfx-o11-kit.js の warmUp）
+    if (d.warm) d.warm(fx, (f) => makeCtx(f, anim, R, T, actor, pts, element, opts, W, H), T.charge);
     if (T.charge > 0) {
       const c = R.charge;
       playCharge(fx, actor, { kind: c.kind, tier: R.tier, ms: T.charge, color: c.color, color2: c.color2, power: c.power, foe: !fromAlly, n });
@@ -307,6 +309,9 @@ import { AX_O9, AX_O9_FINE } from './axfx-o9.js';
 useAxGroup('o9', AX_O9, AX_O9_FINE);
 useAxGroup('o7', AX_O7, AX_O7_FINE);
 useAxGroup('o8', AX_O8, AX_O8_FINE);
+// 第137回 F: 幻・伝説の いちばん 強い 技（o11）
+import { AX_O11, AX_O11_FINE } from './axfx-o11.js';
+useAxGroup('o11', AX_O11, AX_O11_FINE);
 // 第137回 G: 伝説の職業（22）の いちばん 強い 技
 import { AX_O12, AX_O12_FINE } from './axfx-o12.js';
 useAxGroup('o12', AX_O12, AX_O12_FINE);

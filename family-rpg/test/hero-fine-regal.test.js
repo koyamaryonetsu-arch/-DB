@@ -77,3 +77,12 @@ test('よはくの ない 止まった 絵（128×168）でも、つばさ・帽
     assert.equal(n, 0, `${j} ${body} ${d}`);
   }
 });
+
+test('新しい 姿の 職業は、えらんだ 髪型・髪の 色が でる（よろいを きても）。はじめの 職業の 服は えらんだ 色に なる', () => {
+  for (const j of ['sailor_soldier', 'sailor_moon', 'snow_queen', 'nika', 'rosetta', 'lina', 'taikobo']) for (const eq of [{}, { armor: 'iron_armor' }]) {
+    const f = (style, hcol) => paintHero({ body: 1, style, hcol }, j, eq, 'up', 0, 8);
+    assert.ok(!same(f('long', 'black'), f('bob', 'black')), `${j} 髪型`);
+    assert.ok(!same(f('long', 'black'), f('long', 'pink')), `${j} 髪の 色`);
+  }
+  for (const j of ['priest', 'mage', 'performer']) assert.ok(!same(paintHero({ color: 1 }, j, {}, 'down', 0, 8), paintHero({ color: 4 }, j, {}, 'down', 0, 8)), j);
+});

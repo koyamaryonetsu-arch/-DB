@@ -16,6 +16,7 @@ import { request } from './shop.js';
 import { faceURL } from '../field.js';
 import { boardIconURL } from '../render/boards.js';
 import { monsterCanvas } from '../render/monsters.js';
+import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { MONSTERS } from '../../shared/data/monsters.js';
 import {
   TEAM_MAX, whereLabel, normTeam, sortStrong, presetTeam, initialTeam, placeInSlot, removeAt, moveUp,
@@ -76,8 +77,7 @@ async function svc(game, msg) {
 // ───────────── 絵と 数字 ─────────────
 function monPic(sp, px = 48) {
   const c = document.createElement('canvas');
-  try {
-    const src = monsterCanvas(sp, 0);
+  const paint = (src) => {
     c.width = src.width;
     c.height = src.height;
     c.getContext('2d').drawImage(src, 0, 0);
@@ -85,6 +85,10 @@ function monPic(sp, px = 48) {
     const k = px / Math.max(w, h);
     c.style.width = `${Math.round(w * k)}px`;
     c.style.height = `${Math.round(h * k)}px`;
+  };
+  try {
+    paint(monsterCanvas(sp, 0));
+    monInto(sp, c, paint);
   } catch {
     c.width = c.height = 1;
   }

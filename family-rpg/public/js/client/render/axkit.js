@@ -6,6 +6,7 @@
 // ・へんじ（return）は「あたる 時間（ms）」。つぎの えんしゅつを その 時間に あわせて ならべられる
 // つかいかたは docs/plan-r48-fx-engine.md の「エンジンの使い方」。
 import { makeCanvas, hexToRgb } from './pixel.js';
+import { putGlow } from './bigglow.js';
 // 第72回: 竜の紋章の かたち（ためる オーラ crest）
 import { drawDragonCrest, crestSimple } from './crest-shapes.js';
 
@@ -89,7 +90,7 @@ export function softGlow(x, cx, cy, r, color, a = 1, dense = false) {
   if (!(r > 0) || !(a > 0) || !Number.isFinite(cx) || !Number.isFinite(cy)) return;
   x.globalAlpha = Math.min(1, a);
   const s = glowSprite(color, dense);
-  if (s) { x.drawImage(s, cx - r, cy - r, r * 2, r * 2); return; }
+  if (s) { putGlow(x, s, color, dense, cx, cy, r); return; }
   const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
   g.addColorStop(0, color);
   g.addColorStop(1, 'rgba(0,0,0,0)');

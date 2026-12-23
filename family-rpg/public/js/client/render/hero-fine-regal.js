@@ -2,11 +2,15 @@
 //   形・色・しるしは この ゲームの ために かんがえた もの（職業の 名まえの もとに なった 作品の 服は うつさない）
 //   LOOKS: 職業 → みため。type: 'plate' | 'robe'（gown: ドレス、open: 長い 上着）。部品は hero-fine-regal-*.js
 //   色の 名まえ: main おもて  sub 下の 段  panel まえの 布  metal 板  p2 2まいめの 板  under 板の 下  trim ふち  cuff そでぐち・こて
+import { wearsJob } from './hero-outfit.js';
 import { metalOf, silk6, fur6, gem6, cloth6, glint } from './hero-fine-regal-kit.js';
 import * as armor from './hero-fine-regal-armor.js';
 import * as robe from './hero-fine-regal-robe.js';
 import * as cp from './hero-fine-regal-cape.js';
 import { HEADS, halo } from './hero-fine-regal-head.js';
+import { HEADS2 } from './hero-fine-regal-new.js';
+
+const HEAD = { ...HEADS, ...HEADS2 };
 
 const L = (type, tier, o) => ({ type, tier, ...o });
 export const LOOKS = {
@@ -57,7 +61,7 @@ export const LOOKS = {
   // 星くずの 魔道士: あい鼠と だいだい
   doramata: L('robe', 3, { open: true, main: '#4a3560', panel: null, lapel: '#d0702c', trim: 'gold', gem: '#5ae0ff', emb: 'spark', band: 'dia', sash: '#2a2038', cuff: '#d0702c', slim: true, boot: '#5a3a2a', legs: '#2a2038', metal: '#d8843c', p2: '#4a3560', pad: { kind: 'dome', size: 1.0 }, cape: { m: '#33244a', in: '#d0702c', hem: 'jag', w: 7.9, len: 38.2, band: null, emb: 'spark', emR: 3.4, collar: 'high' }, head: { kind: 'diadem', side: 'none' } }),
   // おかしの 国の ドレス
-  new_kawaii: L('robe', 3, { gown: true, main: '#f88ac0', sub: '#b8f0dc', panel: '#fff6fa', lapel: '#ffd0e6', trim: '#fff2c8', gem: '#ff5a9a', gem2: '#8ae0ff', emb: 'heart', band: 'dot', sash: '#c88af0', cuff: '#fff6fa', sleeve: '#f7d4ae', skinSleeve: true, puff: true, boot: '#ffd0e6', legs: '#fff6fa', head: null }),
+  new_kawaii: L('robe', 3, { gown: true, main: '#f88ac0', sub: '#b8f0dc', panel: '#fff6fa', lapel: '#ffd0e6', trim: '#fff2c8', gem: '#ff5a9a', gem2: '#8ae0ff', emb: 'heart', band: 'dot', sash: '#c88af0', cuff: '#fff6fa', sleeve: '#f7d4ae', skinSleeve: true, puff: true, boot: '#ffd0e6', legs: '#fff6fa', head: { kind: 'bow', m: '#ff6ab0' } }),
   // ───── 超級（同じ 部品。マントは ひかえめ・光の 色は なし。職業の 色は 今の 絵に あわせる） ─────
   dragon_knight: L('plate', 2, { metal: '#3f9a5e', p2: '#2c6e48', under: '#22342e', tab: '#1c5a3a', trim: 'gold', gem: '#ffb84a', horn: '#e6e0cc', emb: 'dragon', scale: true, pad: { kind: 'spike', size: 0.94 }, cape: { m: '#1c5a3a', in: '#12302a', hem: 'wing', w: 7.4, len: 37.4, band: null, emb: 'dragon', emR: 2.6, collar: 'roll' }, head: { kind: 'helm', side: 'horn', crest: '#c8402e' } }),
   guardian: L('plate', 2, { metal: 'steel', p2: '#5a6a8a', under: '#3a3a4a', tab: '#5a6a8a', trim: 'silver', gem: '#6ab8ff', emb: 'shield', pad: { kind: 'dome', size: 1.1 }, head: { kind: 'helm', side: 'none', crest: '#c83a3a' } }),
@@ -73,9 +77,9 @@ export const LOOKS = {
   // 歌姫: 桃色と 星
   star_diva: L('robe', 2, { gown: true, main: '#f491bb', sub: '#fff2c0', panel: '#fffbe8', lapel: '#ffc8dc', trim: 'gold', gem: '#ff5a9a', gem2: '#ffe07a', emb: 'star', band: 'dia', hem: '#e0689c', sash: '#e0689c', cuff: '#fffbe8', sleeve: '#f491bb', puff: true, stars: true, boot: '#ffd8e6', legs: '#fff2f6', head: { kind: 'crown', peak: 'leaf', h: 2.6 } }),
   // 夜の 羽: 黒紫と 銀
-  datenshi: L('robe', 2, { main: '#33244c', sub: '#1c1230', panel: '#5a3474', lapel: '#1c1230', trim: '#c4c6de', gem: '#c060ff', emb: 'twin', band: null, sash: '#1c1230', cuff: '#1c1230', inn: '#5a3474', boot: '#3a2e52', legs: '#241a38', wings: { m: '#3a2c54', m2: '#251a3a', tip: '#8a4ac8', small: true }, head: null }),
+  datenshi: L('robe', 2, { main: '#33244c', sub: '#1c1230', panel: '#5a3474', lapel: '#1c1230', trim: '#c4c6de', gem: '#c060ff', emb: 'twin', band: null, sash: '#1c1230', cuff: '#1c1230', inn: '#5a3474', boot: '#3a2e52', legs: '#241a38', wings: { m: '#3a2c54', m2: '#251a3a', tip: '#8a4ac8', small: true }, p2: '#6a5a88', head: { kind: 'brokenRing' } }),
   // くだものの ステージ衣装
-  fruit_idol: L('robe', 2, { gown: true, main: '#ff7ab8', sub: '#fff4a8', panel: '#ffffff', lapel: '#ffffff', trim: '#fff0c0', gem: '#ff4a6a', gem2: '#7ae07a', emb: 'heart', band: 'dot', hem: '#ff9ccb', sash: '#ffffff', cuff: '#ffffff', skinSleeve: true, sleeve: '#f7d4ae', puff: true, boot: '#ffffff', legs: '#fff6fa', head: null }),
+  fruit_idol: L('robe', 2, { gown: true, main: '#ff7ab8', sub: '#fff4a8', panel: '#ffffff', lapel: '#ffffff', trim: '#fff0c0', gem: '#ff4a6a', gem2: '#7ae07a', emb: 'heart', band: 'dot', hem: '#ff9ccb', sash: '#ffffff', cuff: '#ffffff', skinSleeve: true, sleeve: '#f7d4ae', puff: true, boot: '#ffffff', legs: '#fff6fa', head: { kind: 'bow', m: '#ff7ab8' } }),
   // 念の 力: すみれ色の 長い 上着・銀の ふち
   psychicer: L('robe', 2, { open: true, main: '#5a34b4', panel: null, shirt: '#2e1a5c', lapel: '#3c2284', trim: 'silver', gem: '#e07aff', emb: 'orbit', band: null, sash: '#2e1a5c', cuff: '#3c2284', slim: true, boot: '#4a3a7a', legs: '#2e1a5c', cape: { m: '#cdbcf6', in: '#5a34b4', hem: 'split', w: 7.0, len: 36.4, band: null, bg: null, emb: 'orbit', emR: 2.6, collar: 'high' }, head: null }),
   // ───── 上級（飾りは 線と 小さな 宝石だけ。マントは ないか 短い） ─────
@@ -92,15 +96,39 @@ export const LOOKS = {
   sennin_doshi: L('robe', 1, { main: '#3f9a7a', panel: '#f0ecdc', lapel: '#f0ecdc', trim: '#2c6a56', gem: '#ffb84a', emb: 'swirl', band: null, sash: '#b8743a', cuff: '#f0ecdc', inn: '#2c6a56', boot: '#5a4a3a', legs: '#2c5a4c', head: { kind: 'bandana', m: '#f0ecdc', band: '#d8cca8' } }),
   // 旅の 魔道士: だいだいと こげ茶
   tabi_madoshi: L('robe', 1, { open: true, short: true, main: '#d87430', panel: null, shirt: '#f4e4c4', lapel: '#8a4a20', trim: 'gold', gem: '#5ad0ff', emb: null, band: null, sash: '#5a3a22', cuff: '#8a4a20', slim: true, boot: '#5a3a22', legs: '#4e4030', cape: { m: '#5a3a22', in: '#36220f', hem: 'jag', w: 6.6, len: 35.2, band: null, emb: 'spark', emR: 2.1, emY: 28.8, collar: 'roll' }, head: { kind: 'bandana', m: '#e8bc4a', band: '#e8bc4a', headband: true } }),
+  // ───── この ゲームだけの 新しい 姿（RENEW: 髪も 顔の しるしも えらんだ とおり） ─────
+  // 月の 系統「月影の 舞剣士」: すみれ夜と 月の 金。短い スカートか 上着の 騎士服
+  sailor_soldier: L('robe', 1, { short: true, main: '#4e3d80', panel: '#d9cdec', lapel: '#352861', trim: '#d8b45c', gem: '#ffc86a', emb: 'moon', band: null, sash: '#352861', cuff: '#d9cdec', slim: true, boot: '#6a5796', legs: '#2b2148', head: { kind: 'diadem', side: 'none' }, masc: { open: true, panel: null, shirt: '#d9cdec' } }),
+  sailor_moon: L('robe', 2, { short: true, main: '#2c5a6e', sub: '#e8dcb4', panel: '#efe6c8', lapel: '#1b3b4c', trim: 'gold', gem: '#ffb84a', emb: 'moon', band: 'dia', sash: '#1b3b4c', cuff: '#efe6c8', slim: true, boot: '#d8c48a', legs: '#1b3b4c', metal: '#d9b868', p2: '#2c5a6e', pad: { kind: 'flare', size: 0.8 }, cape: { m: '#1f3f58', in: '#e2b85e', hem: 'split', w: 6.9, len: 36.8, band: null, emb: 'moon', emR: 2.8, collar: 'roll' }, head: { kind: 'diadem', side: 'none', front: 'plate' }, masc: { open: true, sub: null, panel: null, shirt: '#efe6c8' } }),
+  // 雪の 系統「氷華の 女王・王」: 銀ねずと すみれ・毛皮の えり・結晶の 冠
+  snow_queen: L('robe', 2, { gown: true, main: '#6f7fae', sub: '#f0f3fa', panel: '#f4f6fc', lapel: '#4c5786', trim: '#dfe6f4', gem: '#b48af0', gem2: '#d6e6ff', emb: 'flake', band: 'dia', sash: '#4c5786', cuff: '#eef1fa', sleeve: '#6f7fae', boot: '#c9d2e8', legs: '#4c5786', cape: { m: '#4a4478', in: '#cfd6ec', hem: 'scallop', w: 7.4, len: 38, band: 'dia', emb: 'flake', emR: 2.9, fur: '#fbfcff' }, head: { kind: 'diadem', side: 'crystal' }, masc: { gown: false, open: true, panel: null, shirt: '#f0f3fa', slim: true } }),
+  // 太陽の 系統「夜明けの 踊り手」: サフランと 青みどり・日の かんむり
+  nika: L('robe', 3, { open: true, main: '#e39a32', panel: null, shirt: '#8c3a3a', chest: 'skin', lapel: '#1f7f80', trim: 'gold', gem: '#ff7a3a', emb: 'dawn', band: 'fang', hem: '#1f7f80', sash: '#a83a44', cuff: '#1f7f80', slim: true, boot: '#a8643a', legs: '#f3e2ba', cape: { m: '#c4553a', in: '#f4c860', hem: 'split', w: 8.0, len: 38.7, band: null, emb: 'dawn', emR: 3.6, collar: 'roll' }, head: { kind: 'sunfan', pm: '#f0a040' } }),
+  // 灯台の 系統「星の 海の 灯台守」: 深い 藍と ともしび色
+  rosetta: L('robe', 3, { gown: true, main: '#2b3a78', sub: '#f1cf86', panel: '#f8eccb', lapel: '#1a2452', trim: 'gold', gem: '#ffb03a', gem2: '#fff0b0', emb: 'beacon', band: 'wave', sash: '#8a3f5e', cuff: '#f8eccb', sleeve: '#2b3a78', puff: true, stars: true, boot: '#d8b878', legs: '#1a2452', cape: { m: '#1b2250', in: '#c98a4a', hem: 'smooth', w: 8.1, len: 38.9, band: 'wave', emb: 'beacon', emR: 3.4, collar: 'high', stars: true }, head: { kind: 'crown', h: 3.6 }, masc: { gown: false, open: true, puff: false, panel: null, shirt: '#f8eccb', slim: true, legs: '#4a4a6a', p2: '#2b3a78', pad: { kind: 'epaulet', size: 0.94 } } }),
+  // 旅の 魔道士の 2段め: ぶどう色と 銅
+  lina: L('robe', 2, { open: true, short: true, main: '#87405e', panel: null, shirt: '#f2e2c8', lapel: '#4d2a4a', trim: 'bronze', gem: '#6ae0c0', emb: 'spark', band: 'dia', hem: '#4d2a4a', sash: '#4d6a5a', cuff: '#4d2a4a', slim: true, boot: '#6a4632', legs: '#4a4252', cape: { m: '#46607a', in: '#87405e', hem: 'jag', w: 7.0, len: 36.6, band: null, emb: 'spark', emR: 2.8, collar: 'high' }, head: { kind: 'diadem', side: 'none' } }),
+  // 竿の 系統「川べの 軍師」: 青ねずと 生成り・あみがさ
+  fishing_doshi: L('robe', 0, { main: '#6f93a8', panel: '#efe7d2', lapel: '#efe7d2', trim: '#4a6a7c', gem: '#e87a4a', emb: null, band: null, sash: '#a8623c', cuff: '#efe7d2', inn: '#4a6a7c', boot: '#7a5a3c', legs: '#5a7080', head: { kind: 'sedge', m: '#d9b468', in: '#7a5a2c', band: '#a8623c' } }),
+  taikobo: L('robe', 2, { main: '#4f7488', sub: '#2f4a58', panel: '#f1e9d6', lapel: '#2f4a58', trim: 'gold', gem: '#ff8a4a', emb: 'float', band: 'wave', hem: '#2f4a58', sash: '#b4532f', cuff: '#2f4a58', inn: '#243a46', boot: '#5a4a3a', legs: '#2f4a58', cape: { m: '#b4532f', in: '#4f7488', hem: 'smooth', w: 7.0, len: 37.2, band: 'wave', emb: 'float', emR: 2.8, collar: 'roll' }, head: { kind: 'sedge', m: '#e0bd72', in: '#7a5a2c', band: '#b4532f' } }),
+  // ───── はじめの 職業（布と 光だけ。cloth: えらんだ 服の 色） ─────
+  priest: L('robe', 0, { main: '#f2eee4', panel: 'cloth', lapel: 'cloth', trim: '#c9a45a', gem: '#7ac0ff', emb: null, band: null, sash: 'cloth', cuff: 'cloth', inn: '#8a8478', boot: '#8a6a48', legs: '#b8b0a0', head: null }),
+  mage: L('robe', 0, { main: 'cloth', panel: '#f0e4c0', lapel: '#e2b04a', trim: '#e2b04a', gem: '#ffd84a', emb: null, band: null, sash: '#8a5a34', cuff: '#e2b04a', inn: '#3a3048', boot: '#6a4a34', legs: '#4a4058', stars: true, head: null }),
+  performer: L('robe', 0, { open: true, short: true, main: 'cloth', half: '#e8b848', panel: null, shirt: '#fbf4e4', lapel: '#e8b848', trim: '#e8c878', gem: '#ff7a5a', emb: null, band: null, sash: '#a8503c', cuff: '#fbf4e4', slim: true, boot: '#a8703a', legs: '#6a5a78', head: { kind: 'jesterHat', m: 'cloth', in: '#e8b848', band: '#fbf4e4' } }),
+  jester: L('robe', 0, { open: true, short: true, main: '#9a4ad0', half: '#f0b83c', panel: null, shirt: '#fff4e4', lapel: '#5ab888', trim: '#f0d080', gem: '#ff6a8a', emb: null, band: null, sash: '#5ab888', cuff: '#fff4e4', slim: true, boot: '#e0a030', legs: '#6a2e98', head: { kind: 'jesterHat', big: true, m: '#9a4ad0', in: '#f0b83c', band: '#5ab888' } }),
+  idol: L('robe', 0, { gown: true, short: true, main: '#ff7ab8', sub: '#ffffff', panel: '#fff6fa', lapel: '#ffd0e6', trim: '#fff2f8', gem: '#ffd84a', emb: null, band: null, sash: '#e0559a', cuff: '#ffffff', skinSleeve: true, sleeve: '#f7d4ae', puff: true, boot: '#ffffff', legs: '#ffe6f0', head: { kind: 'bow', m: '#ffffff' } }),
+  alchemist: L('robe', 0, { main: '#6f4a32', panel: '#e6d4ae', lapel: '#4a3222', trim: '#c08a48', gem: '#6ad8c0', emb: null, band: null, sash: '#3f6a62', cuff: '#4a3222', inn: '#38261a', boot: '#4a3626', legs: '#4a4036', head: null }),
 };
 
 const memo = new Map();
-const COL = new Set(['main', 'sub', 'panel', 'lapel', 'sash', 'cuff', 'inn', 'under', 'tab', 'sleeve', 'shirt']);
-function make(job, fem) {
-  const key = `${job}${fem ? 1 : 0}`;
+const COL = new Set(['main', 'sub', 'panel', 'lapel', 'sash', 'cuff', 'inn', 'under', 'tab', 'sleeve', 'shirt', 'half']);
+const useCloth = (o, c) => (o === 'cloth' ? c : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, useCloth(v, c)])) : o);
+const CLOTHED = new Set(['priest', 'mage', 'performer']); // 服の 色えらびが きく 職業
+function make(job, fem, cloth) {
+  const dye = CLOTHED.has(job), key = `${job}${fem ? 1 : 0}${dye ? cloth : ''}`;
   let C = memo.get(key);
   if (C) return C;
-  const S0 = LOOKS[job], S = !fem && S0.masc ? { ...S0, ...S0.masc } : S0;
+  const S0 = dye ? useCloth(LOOKS[job], cloth) : LOOKS[job], S = !fem && S0.masc ? { ...S0, ...S0.masc } : S0;
   C = { ...S, fem };
   for (const k of COL) if (S[k]) C[k] = silk6(S[k]);
   C.trim = metalOf(S.trim);
@@ -123,7 +151,21 @@ function make(job, fem) {
 // 職業の 服を きている ときだけ（よろい・ぼうしを かえたら 今の 部品）。a.worn: 職業の 服  a.ownHat: ぼうしも 職業の もの
 // 髪も この ゲームの 物に する 職業: 髪型は えらんだ もの（色は 職業の 色）。額の しるし・顔の きずも つけない
 const OWN_HAIR = new Set(['super_hero', 'galaxy_queen', 'pirate_king', 'neo_queen', 'ryumajin', 'truth_gate', 'sennen_mage', 'touka_madoushi', 'fifth_spirit']);
+// 髪の 色も えらんだ とおり・よろいを きても 元の 人物の しるしを 出さない 職業 → のこす もの（目の 色・オーラ・もちもの）
+const RENEW = {
+  sailor_soldier: { iris: '#7a5ac0' }, sailor_moon: { iris: '#2a7a90', prop: 'staff79', orb79: '#ffd884' },
+  snow_queen: { iris: '#6a7ac8', aura: 'snow41b' }, nika: { iris: '#c8701a', aura: 'gold' },
+  rosetta: { iris: '#c88a2a', aura: 'spirit41b', prop: 'staff79', orb79: '#ffc860' },
+  lina: { iris: '#4a7a9a' }, taikobo: { iris: '#3a6a7a', prop: 'rod83' },
+};
 export function regalBody(a) {
+  const R = RENEW[a.job];
+  if (R) {
+    a.hairStyle = a.Lk.style; a.hairM = a.Lk.hair;
+    a.faceO = { ...a.faceO, iris: R.iris || a.Lk.iris, browCol: a.Lk.brow, grin: false, tired: false, fire: false };
+    a.B = R; a.O.body = R;
+    return R;
+  }
   if (!a.worn || !OWN_HAIR.has(a.job)) return null;
   a.hairStyle = a.Lk.style;
   a.faceO = { ...a.faceO, grin: false };
@@ -139,9 +181,9 @@ export function regalCape(cv, { main, inner, trim = 'gold', gem = '#ff5a4a', fem
 export const regalOn = (a) => !!LOOKS[a.job] && !!a.worn;
 export function regalKit(cv, a, K, skin) {
   if (!LOOKS[a.job] || !(a.worn || a.ownHat)) return;
-  const C = { ...make(a.job, a.fem), skin }, { O, mo } = a;
+  const C = { ...make(a.job, a.fem, a.O.clothC), skin }, { O, mo } = a;
   if (C.skinSleeve) C.sleeve = skin;
-  if (a.ownHat && C.head) K.hat = (H, view) => HEADS[C.head.kind](cv, H, view, C);
+  if (a.ownHat && C.head) K.hat = (H, view) => HEAD[C.head.kind](cv, H, view, C);
   if (!a.worn) return;
   const bob = (P, fn) => { const b = P.side ? P.bob || 0 : 0; cv.oy += b; fn(); cv.oy -= b; };
   if (C.type === 'plate') {
@@ -163,7 +205,7 @@ export function regalKit(cv, a, K, skin) {
   O.pauldron = C.pad || null;
   if (C.pad) K.pauldron = (P, A) => armor.pauldron(cv, P, A, C);
   if (O.body?.kote86 || O.body?.kote85) O.body = { ...O.body, kote86: null, kote85: null }; // こては この 服の 板で かく
-  if (OWN_HAIR.has(a.job)) { O.handMark = null; O.handCrest40 = null; O.sleeveR = null; }
+  if (OWN_HAIR.has(a.job) || RENEW[a.job]) { O.handMark = null; O.handCrest40 = null; O.sleeveR = null; }
   O.usekh = null; O.tail = null; O.glasses = false; O.torso = { kind: 'regal' };
   if (C.type === 'plate') O.glove = C.plate; else if (C.slim || C.gown) O.glove = C.skinSleeve ? null : C.cuff;
   // 今の 服の つけたし（羽織・日輪・えり など）の かわり
@@ -177,4 +219,11 @@ export function regalKit(cv, a, K, skin) {
     S.forEach(([x, y], i) => { const v = Math.sin((t + i * 0.37) * Math.PI * 2); if (v > 0.25) glint(cv, x, y, v > 0.75 ? 3 : 2, on); });
   });
   if (C.halo) K.halo = (P, H) => halo(cv, P, H, C);
+}
+// 頭の 物が かわる 職業の、髪の つぶしかた（hero.js の headOf の かわり。絵は K.hat が かく）
+const HIDES = { sedge: 'top', jesterHat: 'top' };
+export function regalHat(job, eq) {
+  const S = LOOKS[job];
+  if (!S || eq.head || !wearsJob(eq.armor) || !(RENEW[job] || S.tier === 0)) return null;
+  return { kind: 'regal', hides: HIDES[S.head?.kind] || 'band' };
 }

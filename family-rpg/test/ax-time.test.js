@@ -325,10 +325,10 @@ test('第48回 G0: クライアントの つなぎ（ax が 一番 さき・合�
   assert.match(b, /hitDelay = axT\.hitAt;/);
   assert.match(b, /AX_HIRA_PRE_MS : 0\) \/ this\.fxSpeed/);
   const fx = src('../public/js/client/render/battlefx.js');
-  assert.match(fx, /const dt = p\.ts \? dt1 \* p\.ts : dt1;/, 'おそい 設定の しぼり（つぶごと）');
+  assert.match(fx, /const dt = \(p\.ts \? dt1 \* p\.ts : dt1\) \* \(p\.rush \|\| 1\);/, 'おそい 設定の しぼり（つぶごと）');
   const sh = src('../public/js/shared/battle.js');
   assert.match(sh, /import \{ axMarkEvent \} from '\.\/ax-time\.js';/);
-  assert.match(sh, /this\.axMark\(c, ev\);\n\s+const full = this\.pace\(450, 380, ev\.lines\.length, 900\) \+ \(ev\.extraLock \|\| 0\) \/ this\.speed;/);
+  assert.match(sh, /const plan = this\.axMark\(c, ev\);\n\s+const full = fullLock\(this, c, ev, plan\);/);
   // 時間の 表は canvas・DOM を つかわない（サーバーが 読む）
   const t = src('../public/js/shared/ax-time.js');
   assert.ok(!/document|canvas|window\./.test(t.replace(/\/\/.*$/gm, '')));

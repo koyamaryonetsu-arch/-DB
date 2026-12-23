@@ -543,7 +543,8 @@ function measureUp(b, c, ev) {
   // 次の 女王の 番の はじめに 輪の のこりが 1 へる ので、のこり 1 の 輪は はかりの 前に ほどける
   const r = ringOf(b, t.id);
   const soft = c11dConf(C11D_QUEEN, b).measure.sweep === false;
-  ev.lines.push(`${QUEEN_SHORT}が、光のはかりを、高くかかげた…！`, soft
+  // 技の 文（はじめに 行を からに する）に けされない ように、行動の さいごに
+  post(ev).push(`${QUEEN_SHORT}が、光のはかりを、高くかかげた…！`, soft
     ? (r && r.left > 1 ? `（はかられるのは${t.name}。手をつないでいるから、こらえられる！）` : `（はかられるのは${t.name}！だれかと「手をつなぐ」と、こらえられる！）`)
     : st.lock > 1
     ? `（はかられるのは${t.name}。でも、八つの音の輪がある！はかりは、きかない）`

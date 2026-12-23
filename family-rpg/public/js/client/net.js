@@ -60,6 +60,8 @@ export class Net {
   }
 
   send(msg) {
+    // 第137回 T: 'self' を 軽い 形（shared/slim-self.js）で うけとれる 画面だと 知らせる
+    if (msg.t === 'hello') msg = { ...msg, slim: 1 };
     if (this.mode === 'offline') {
       this.local?.send(msg);
       return;

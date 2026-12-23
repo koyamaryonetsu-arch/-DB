@@ -4,6 +4,7 @@
 //   arenaWall … 王者のかべ（家族サーバーでは 家族みんな、ひとりの サイトでは 自分の キャラたち）
 import { el, ListMenu } from './dom.js';
 import { monsterCanvas } from '../render/monsters.js';
+import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 
 const CSS = `
 .arena-panel { display: flex; flex-direction: column; max-height: calc(100% - var(--safe-t) - 16px); }
@@ -54,15 +55,18 @@ function addCss() {
 
 // 魔物の すがた（大きさは 見た目で そろえる。px … いちばん 長い 辺）
 function monPic(sp, px = 64, frame = 0) {
-  const src = monsterCanvas(sp, frame);
   const c = document.createElement('canvas');
-  c.width = src.width;
-  c.height = src.height;
-  c.getContext('2d').drawImage(src, 0, 0);
-  const r = src.res || 1, w = src.width / r, h = src.height / r;
-  const k = px / Math.max(w, h);
-  c.style.width = `${Math.round(w * k)}px`;
-  c.style.height = `${Math.round(h * k)}px`;
+  const paint = (src) => {
+    c.width = src.width;
+    c.height = src.height;
+    c.getContext('2d').drawImage(src, 0, 0);
+    const r = src.res || 1, w = src.width / r, h = src.height / r;
+    const k = px / Math.max(w, h);
+    c.style.width = `${Math.round(w * k)}px`;
+    c.style.height = `${Math.round(h * k)}px`;
+  };
+  paint(monsterCanvas(sp, frame));
+  monInto(sp, c, paint);
   return c;
 }
 const picSize = () => (typeof window !== 'undefined' && window.innerHeight < 500 ? 44 : 62);

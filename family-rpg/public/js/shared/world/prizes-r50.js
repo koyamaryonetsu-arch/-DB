@@ -194,7 +194,7 @@ export function usePrizeItem(world, s, id, target, reply) {
 }
 
 // ───────────── めずらしい 魔物を 仲間に（よびぶえ）─────────────
-// 仲間に 空きが あれば 酒場（パーティー・馬車に 空きが あれば そこ）。仲間が いっぱい（40）なら 魔物あずかり所。どちらも いっぱいなら だめ
+// 仲間に 空きが あれば 酒場（パーティー・馬車に 空きが あれば そこ）。仲間が いっぱい（ROSTER_MAX）なら 魔物あずかり所。どちらも いっぱいなら だめ
 // レベル1 で 来る。主人公の レベルの 3/4 までは 経験値 3倍（配合の 子と おなじ 追いつき）
 export function grantPrizeMonster(world, s, species) {
   const c = ensureStorage(ensureCompanions(s.char));

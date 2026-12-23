@@ -5,7 +5,10 @@
 const CSS = `
 .dmg.mh { font-size: calc(var(--fs) * 1.25); animation-duration: 0.8s; }
 .dmg.mh.crit { font-size: calc(var(--fs) * 1.6); }
+.b-plate.two { white-space: normal; border-radius: 12px; line-height: 1.15; }
+.b-plate.two .who { white-space: nowrap; flex: none; max-width: 40%; }
 .dmg.total { color: #ffe066; font-size: calc(var(--fs) * 1.3); }
+.dmg.total.bye { visibility: hidden; transition: visibility 0s 90ms; }
 `;
 if (typeof document !== 'undefined' && !document.getElementById('r134-hitpop-css')) {
   const s = document.createElement('style');
@@ -14,7 +17,8 @@ if (typeof document !== 'undefined' && !document.getElementById('r134-hitpop-css
   document.head.append(s);
 }
 
-export const HIT_POP_GAP = 200;
+// ずらす 間（多く 当たる 技は つめる。サーバーの 待ち時間と 同じ 数）
+export { HIT_POP_GAP, hitPopGap } from '../shared/battle-hits.js';
 
 // results … ev.results。only … その 相手だけ（ムチ・ブーメラン）
 // へんじ: nth … Map（result → 同じ 相手の 何回目か。0 から）・totals … [{ id, n, sum }]（2回 いじょう 当たった 相手）・multi … 2回 いじょうの 相手の id・count … 相手ごとの 回数
@@ -51,6 +55,26 @@ export function totalPopOffset(side = 'enemy') {
 
 // 第135回 F5: 行動の 間が みじかく なったので、前の 行動の 数が まだ 見えて いる 相手に 次の 数が 出る 時は、右・左・まん中の じゅんに ずらす（重なると 読めない）
 //   t … 相手（popAt・popN を おぼえる）、now … ミリびょう
+// 第138回: 技の 名前の 札が 右上の「オート」ボタンに 重ならない ように: 左へ よせる → 字を 小さく（8わりまで）→ それでも 長ければ 2行
+//   box … ボタンの まとまり（.b-tools）
+const PLATE_MIN = 0.8;
+export function plateFit(w, stageW, right) {
+  const max = right - 10; // 左の はしから 4、ボタンまで 6
+  if (stageW / 2 + w / 2 <= right - 6) return { k: 1 };
+  const k = Math.min(1, max / w);
+  return { k: Math.max(PLATE_MIN, k), max, left: 4 + Math.min(w * Math.max(PLATE_MIN, k), max) / 2, two: k < PLATE_MIN };
+}
+export function fitPlate(e, stage, box) {
+  if (!box?.getBoundingClientRect || !e.offsetWidth) return;
+  const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect();
+  // ボタンが 札の 高さに ない（横の 画面の 下 など）
+  if (!(b.width > 0) || b.top - s.top > 44 || b.left < s.left + s.width / 2) return;
+  const f = plateFit(e.offsetWidth, s.width, b.left - s.left);
+  if (f.k === 1 && !f.max) return;
+  Object.assign(e.style, { left: `${f.left}px`, maxWidth: `${f.max}px`, fontSize: f.k < 1 ? `calc(${getComputedStyle(e).fontSize} * ${f.k.toFixed(3)})` : '' });
+  if (f.two) { e.classList.add('two'); e.style.left = `${4 + e.offsetWidth / 2}px`; }
+}
+
 export const POP_SHOW = 1000;
 export function nextPopOffset(t, now, text = '') {
   t.popN = now - (t.popAt ?? -1e9) < POP_SHOW ? ((t.popN || 0) + 1) % 3 : 0;

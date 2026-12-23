@@ -24,6 +24,21 @@ export function heroStill(look, job, eq, dir = 'down', f = 0) {
   return c;
 }
 
+// 走る コマ（乗り物屋の 見本の 忍び走り・桜の風・人力車）
+const runs = new Map();
+export function heroRunStill(look, job, eq, dir, i) {
+  const k = `${heroLookKey(look)}|${job}|${typeof eq === 'string' ? eq : JSON.stringify(eq ?? null)}|${dir}${i}`;
+  let c = runs.get(k);
+  if (!c) {
+    const img = paintHero(look, job, eq, dir, 0, 8, motionAt('run', i));
+    c = rgbaCanvas(img);
+    c.mg = img.mg;
+    if (runs.size >= 32) runs.delete(runs.keys().next().value);
+    runs.set(k, c);
+  }
+  return c;
+}
+
 export function heroPreview(max = 48) {
   const pace = new HeroPace();
   const m = new Map(); // あたらしく つかった じゅん

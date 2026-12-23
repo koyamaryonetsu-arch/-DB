@@ -1,7 +1,7 @@
 // 第135回 F2: はじめての 読みこみを 軽く する（server/slim.js … コメントだけの 行と 字下げを 取って 送る）
 //   ・取る 前と 後で、全部の モジュールが 読めて 同じ 物を 出す（文字列・関数の 中みも）
 //   ・ことばの ならび（文字列・テンプレート・正規表現の 中みも）が まったく 同じ
-//   ・家族サーバーと ひとりで遊ぶサイト（tools/build-site.mjs）の 両方に 効く
+//   ・1つずつの ファイルと パックの 両方に 効く
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,7 +12,6 @@ import { fileURLToPath } from 'node:url';
 import { slim, slimJs, slimCss, slimmable } from '../server/slim.js';
 import { createStatic, buildPack, listPackFiles } from '../server/static.js';
 import { stampImports, stampable, contentHash } from '../server/stamp.js';
-import { buildSite } from '../tools/build-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
@@ -203,28 +202,18 @@ test('第135回: 取る 前と 後で 全部の モジュールが 読めて、�
   }
 });
 
-test('第135回: 家族サーバーの 1つずつの ファイル・パック・ひとりで遊ぶサイトが 同じ 中み（ハッシュも 合う）。もとの ファイルは かえない', { timeout: 120000 }, () => {
+test('第135回: 家族サーバーの 1つずつの ファイルと パックが 同じ 中み（ハッシュも 合う）。もとの ファイルは かえない', { timeout: 120000 }, () => {
   const before = contentHash(read('js/client/battle.js'));
   const { manifest, pack } = buildPack(PUB, 'v1');
   const st = createStatic({ root: PUB, sha: 'abc123', date: '' });
   const v = st.version(true);
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-r135s-'));
-  try {
-    buildSite(out, 'site1', '2026-12-22T00:00:00Z');
-    const sitePack = JSON.parse(fs.readFileSync(path.join(out, 'pack.json'), 'utf8'));
-    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, 'pack-manifest.json'), 'utf8')).files, manifest.files);
-    for (const rel of FILES) {
-      const text = slim(rel, read(rel));
-      assert.equal(manifest.files[rel], contentHash(Buffer.from(text)), rel);
-      assert.equal(pack.files[rel][1], text, rel);
-      assert.equal(sitePack.files[rel][1], text, rel);
-      const file = path.join(PUB, rel);
-      const want = (ver) => (stampable(rel) ? stampImports(text, ver) : text);
-      assert.equal(st.entry(file, rel, fs.statSync(file), v).body.toString('utf8'), want(v), rel);
-      assert.equal(fs.readFileSync(path.join(out, rel), 'utf8'), want('site1'), rel);
-    }
-  } finally {
-    fs.rmSync(out, { recursive: true, force: true });
+  for (const rel of FILES) {
+    const text = slim(rel, read(rel));
+    assert.equal(manifest.files[rel], contentHash(Buffer.from(text)), rel);
+    assert.equal(pack.files[rel][1], text, rel);
+    const file = path.join(PUB, rel);
+    const want = stampable(rel) ? stampImports(text, v) : text;
+    assert.equal(st.entry(file, rel, fs.statSync(file), v).body.toString('utf8'), want, rel);
   }
   assert.equal(contentHash(read('js/client/battle.js')), before);
   // 外の ライブラリ・Service Worker は さわらない

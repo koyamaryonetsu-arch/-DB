@@ -389,7 +389,7 @@ test('第48回: battle.js・battlefx.js の つなぎ（え だけ。ダメー�
   assert.match(b, /ev\.axHold \? ev\.axHold \+ 200 : 0/, '名前の ふだは あたる まで');
   assert.match(b, /axEnemyPose\(actor, ev\.axAnim/);
   assert.match(b, /PK_ANIMS\.has\(anim\) \|\| DQ_ANIMS\.has\(anim\) \|\| !!axT/, '敵が みんなに');
-  assert.match(b, /if \(axAllyFx\(anim\)\) return axAllyFx\(anim\);/);
+  assert.match(src('../public/js/client/battle-allyfx.js'), /if \(axAllyFx\(anim\)\) return axAllyFx\(anim\);/);
   assert.match(b, /axHp\.set\(c\.id, \[oldHp, c\.hp\]\); c\.hp = oldHp;/, 'ためて いる 間の HPは まえの まま');
   assert.match(b, /const sfxId = axT \? null :/);
   // ATB（ゲージ）は サーバーの 'g' で きまる まま
@@ -403,9 +403,9 @@ test('第48回: 戦いの 中み（shared/）は 変わらない', () => {
     const s = readFileSync(f, 'utf8');
     assert.ok(!/from '[^']*(axfx|axkit|axcharge|ax-demo)/.test(s) && !s.includes('ax_demo'), `${f} が 大技エンジンを 見ている`);
   }
-  // 行動の 時間（lock）の けいさんは そのまま
+  // 行動の 時間（lock）は 第138回から battle-pace.js の fullLock（test/battle-big-r138.test.js）
   const sh = src('../public/js/shared/battle.js');
-  assert.match(sh, /this\.axMark\(c, ev\);\n\s+const full = this\.pace\(450, 380, ev\.lines\.length, 900\) \+ \(ev\.extraLock \|\| 0\) \/ this\.speed;/);
+  assert.match(sh, /const plan = this\.axMark\(c, ev\);\n\s+const full = fullLock\(this, c, ev, plan\);/);
   // おためしの 技は どの 技にも つないで いない
   const data = readdirSync(new URL('../public/js/shared/data/', import.meta.url)).map((n) => readFileSync(new URL(`../public/js/shared/data/${n}`, import.meta.url), 'utf8')).join('\n');
   assert.ok(!data.includes('ax_demo_'), 'ax_demo_ は データに ない');

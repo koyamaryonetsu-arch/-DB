@@ -24,9 +24,16 @@ import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js';
 import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js';
 import { TACTICS, tacticsItemHtml } from '../shared/ai.js';
 import { faceURL } from './field.js';
-import { monsterCanvas, monsterFine } from './render/monsters.js';
+import { monsterCanvas, monsterFine, monsterBox, monsterDrawn } from './render/monsters.js';
+// 第138回: こまかい 魔物（render/mon-fine-cache.js・battle-mon.js）
+import { MONS } from './render/mon-fine-cache.js';
+import { monFrameAt, monPut, monWhite } from './battle-mon.js';
+import { allyFxKind } from './battle-allyfx.js'; // 味方の らんの しるし
+import { heavyLimit } from './frame-meter.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
+import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
+import { skDef } from './render/skfx-k2.js'; // 第137回 K2: 幻と 伝説の のこり（k2 → k1 の 順に さがす）
 import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { JOB2_SFX } from './render/battlefx-jobs2.js';
 // 味方に かける 技の えんしゅつを 味方の 欄に（battle-partyfx.js）
@@ -99,10 +106,12 @@ import { r86aPresent } from './battle-r86a.js';
 import { R88M_SFX, R88M_HIT } from './render/battlefx-r88m.js';
 import { r88mPresent } from './battle-r88m.js';
 // 第44回の ポケモンの 技（味方の ポケモンが 敵に・敵の ポケモンが みんなに）
-import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.js';
-import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js';
+import { PK_ANIMS, PK_SFX, PK_HIT } from './render/battlefx-pokemon.js';
+import { DQ_ANIMS, DQ_SFX, DQ_HIT } from './render/battlefx-dqm.js';
 // 第48回の 大技エンジン（ためる → はなつ。render/axfx.js）: 時間は axTiming、ダメージの 数は はなって あたった ときに
-import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js';
+import { axTiming, axHoldMs, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js';
+// 第137回: 大技の うしろの 絵（敵の うしろの 背景・竜。render/axfx-back.js）
+import { drawAxBack } from './render/axfx-back.js';
 // 大技の 前に 見せる ひらめきの 時間（サーバーの 待ち時間と おなじ 数。shared/ax-time.js）
 import { AX_HIRA_PRE_MS } from '../shared/ax-time.js';
 import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js';
@@ -111,7 +120,8 @@ import { targetTag } from './ui/info.js';
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
 import { chantWord } from '../shared/battle-state-r134.js';
 // 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
-import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, HIT_POP_GAP } from './battle-hitpop.js';
+import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, hitPopGap, fitPlate } from './battle-hitpop.js';
+import { leadLines } from '../shared/battle-hits.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
@@ -133,7 +143,7 @@ import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js';
 import { ResultSheet } from './ui/result.js';
 import { paintRare } from './ui/rarity.js';
 // 第4章の しかけ（月の鏡・まぼろしの 分身・魔神のランプ・ボスの 大技）
-import { CH4_ALLY_FX, ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js';
+import { ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（鏡のうつし身・水のろうの 絵・水の衣・光・大波・水の守りの歌）
 import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js';
 // 第5章 Step 2 の 星の番人アルゴス（見通しの目。battle-ch5.js）
@@ -221,6 +231,7 @@ const FINE_RES_MAX = 6;
 
 const whiteCache = new WeakMap();
 function white(img, color = '#ffffff') {
+  if (img.mon) return monWhite(img, color);
   let m = whiteCache.get(img);
   if (!m) { m = {}; whiteCache.set(img, m); }
   if (!m[color]) m[color] = whiteCopy(img, color);
@@ -270,40 +281,6 @@ const ELEM_COLORS = {
   blast: ['#ffffff', '#ffd66b', '#ff8a2a'], dark: ['#8a5ac8', '#3a2a5a', '#c8a8f0'], light: ['#ffffff', '#fff6b0', '#ffd66b'],
   bolt: ['#ffffff', '#fff6b0', '#9ad8ff'], water: ['#2f7bff', '#a8d0ff', '#e8f4ff'],
 };
-
-// みかたの まどに だす えんしゅつの しゅるい
-function allyFxKind(anim, fx, ab) {
-  const eff = ab?.effect;
-  if (eff) {
-    if (eff.type === 'heal' || eff.type === 'cure') return 'heal';
-    if (eff.type === 'revive') return 'revive';
-    if (eff.type === 'buff') return 'up';
-    if (eff.type === 'debuff') return 'down';
-    if (eff.type === 'cover') return 'shield';
-    if (eff.type === 'charge') return 'charge';
-    if (eff.type === 'status') return eff.status === 'sleep' ? 'sleep' : eff.status === 'poison' ? 'poison' : 'dark';
-  }
-  if (CH4_ALLY_FX[anim]) return CH4_ALLY_FX[anim];
-  if (PK_ALLY_FX[anim]) return PK_ALLY_FX[anim];
-  if (DQ_ALLY_FX[anim]) return DQ_ALLY_FX[anim];
-  if (axAllyFx(anim)) return axAllyFx(anim);
-  const el = fx.element;
-  if (/^bolt|gigabreak|dragon_beam/.test(anim) || el === 'bolt') return 'bolt';
-  if (anim === 'dark_slash') return 'dark';
-  if (/^fire|blast|meteor|summon/.test(anim) || el === 'fire') return 'fire';
-  if (/^ice/.test(anim) || el === 'ice' || el === 'water') return 'ice';
-  if (/^wind/.test(anim) || el === 'wind') return 'wind';
-  if (anim === 'dark1' || el === 'dark' || anim === 'void') return 'dark';
-  if (anim === 'sleep') return 'sleep';
-  if (anim === 'quake') return 'quake';
-  if (anim === 'stage' || anim === 'dance' || anim === 'hearts') return 'up';
-  if (/^heal|revive/.test(anim)) return anim === 'revive' ? 'revive' : 'heal';
-  if (anim === 'buff' || anim === 'warcry') return 'up';
-  if (anim === 'debuff') return 'down';
-  if (anim === 'guard') return 'shield';
-  if (anim === 'charge') return 'charge';
-  return 'claw';
-}
 
 const ANIM_SFX = {
   fire1: 'fire', fire2: 'fire', fire3: 'fire', fire_wave: 'fire', fire_tornado: 'fire', ice1: 'ice', ice2: 'ice', wind1: 'wind', wind2: 'wind',
@@ -592,6 +569,7 @@ export class BattleScene {
     this.renderCmdIdle();
     this.updateAutoBtn();
     this.resizeCanvas();
+    this.monStart();
     // コマンドの なまえの 大きさも あわせなおす（ListMenu の fit）
     this.onResize = () => { this.resizeCanvas(); this.menu?.fitText && this.menu.fit(); };
     addEventListener('resize', this.onResize);
@@ -617,6 +595,7 @@ export class BattleScene {
     this.canvas.style.width = `${Math.round(BW * k)}px`;
     this.canvas.style.height = `${Math.round(BH * k)}px`;
     this.cssK = k;
+    this.devPx = Math.round(Math.round(BW * k) * dpr) / BW; // せかいの 1ドットが 本当の 何画素か
   }
 
   // 馬車に もどった 人（fled・benched）と、まだ 出てきて いない 人（pending）は のぞく。まどは 場所（slot）の じゅん
@@ -695,8 +674,10 @@ export class BattleScene {
   }
 
   // ───────────── メッセージ ─────────────
-  say(lines, dur = 1200) {
+  // lead・hitAt（第138回）… はじめの lead 行の あと、のこり（ダメージ など）は 画面の 数が 出る 時（sayHit）に いっしょに 出す。hitAt … その 時間の めやす（ms）
+  say(lines, dur = 1200, lead = lines.length, hitAt = 0) {
     this.msgEl.innerHTML = '';
+    this.msgRest = null;
     this.msgEl.classList.remove('info');
     const els = lines.map((l) => el('div', { class: 'ln', text: l }));
     const per = Math.max(90, Math.min(260 / this.textSpeed, (dur * 0.8) / Math.max(1, lines.length)));
@@ -704,10 +685,24 @@ export class BattleScene {
     els.forEach((e, i) => {
       if (i) e.style.display = 'none';
       this.msgEl.append(e);
-      if (i) setTimeout(() => { e.style.display = ''; }, i * per);
+      if (i && i < lead) setTimeout(() => { e.style.display = ''; }, i * Math.min(per, hitAt > 0 ? hitAt / lead : per));
     });
+    if (lead < els.length) {
+      const rest = els.slice(lead);
+      const step = Math.max(90, Math.min(260 / this.textSpeed, (dur * 0.8 - hitAt) / rest.length));
+      const go = this.msgRest = () => {
+        if (this.msgRest !== go) return;
+        this.msgRest = null;
+        els.slice(0, lead).forEach((e) => { e.style.display = ''; });
+        rest.forEach((e, i) => (i ? setTimeout(() => { e.style.display = ''; }, i * step) : (e.style.display = '')));
+      };
+      setTimeout(go, hitAt + 700); // 数が 出なかった 時も 読める
+    }
     while (this.msgEl.children.length > 7) this.msgEl.firstChild.remove();
   }
+
+  // 数が 出た: のこりの 文を 出しはじめる
+  sayHit() { this.msgRest?.(); }
 
   skipMsg() {
     for (const e of this.msgEl.children) e.style.display = '';
@@ -1645,7 +1640,7 @@ export class BattleScene {
     // 技ごとの ちがい（男の子の 版・合体技）・2回目（ため 半分）・的の かずは サーバーと おなじ（axEventOpts）
     ev.axOpts = ev.axAnim ? axEventOpts(ev) : null;
     ev.axHold = ev.axAnim ? axHoldMs(ev.axAnim, { tempo: this.fxTempo(), ...ev.axOpts, targets: ev.axOpts.n, crit: (ev.results || []).some((r) => r.crit) }) : 0;
-    if (ev.t === 'act') this.plate(ev);
+    if (ev.t === 'act') { this.hush(); this.prevAx = !!ev.axAnim; this.plate(ev); }
     // 合体技を 使ったら、自分の キャラは 効果が わかる（サーバーでも おぼえる）
     if (ev.dual?.id && (ev.dual.m || [ev.dual.a, ev.dual.b]).some((id) => this.mine.includes(id))) {
       const me = this.game.me;
@@ -1654,11 +1649,11 @@ export class BattleScene {
     // 合体技・ひらめきは さきに 大きく 見せてから
     const pre = ev.dual ? dualPre(ev, this.fxSpeed) : (ev.hirameki ? AX_HIRA_PRE_MS : 0) / this.fxSpeed;
     if (pre) {
-      this.say((ev.lines || []).slice(0, ev.dual ? 2 : 1), 500);
+      this.say((ev.lines || []).slice(0, Math.max(1, Math.min(ev.dual ? 2 : 1, leadLines(ev.lines, ev.dual?.name || ev.name)))), 500);
       if (ev.dual) this.dualFx(ev);
       else this.hiramekiFx(ev);
       if (ev.axHold) ev.axHold += pre;
-      setTimeout(() => { if (!this.destroyed) this.presentBody(ev); }, pre);
+      setTimeout(() => { if (!this.destroyed) this.presentBody(ev, pre); }, pre);
       return;
     }
     this.presentBody(ev);
@@ -1676,7 +1671,7 @@ export class BattleScene {
     return !!ev?.talk && this.talkWait;
   }
 
-  presentBody(ev) {
+  presentBody(ev, pre = 0) {
     const g = this.game;
     const wasTele = !!this.c.get(ev.id)?.telegraph;
     // 第48回の 大技: ためて いる 間は 味方の HPの 数を まえの まま（あたった ときに かわる。たおれた 人は すぐ）
@@ -1694,7 +1689,7 @@ export class BattleScene {
       } else this.c.set(u.id, { ...u, flash: 0, dead: 0, lunge: 0 });
     }
     for (const j of ev.joined || []) if (!this.c.has(j.id)) this.c.set(j.id, { ...j, flash: 0, dead: 0, lunge: 0, appear: 1 });
-    if (!this.isTalk(ev)) this.say(ev.lines || [], ev.dur || 1000);
+    // 文は さいごに（当たる 時間 hitDelay が わかってから。下の saying）
     // 行動の はじめの じわじわ回復（第38回 C）: 回復した 人に みどりの 数
     for (const r of ev.regenHeal || []) {
       const t = this.c.get(r.id);
@@ -1725,13 +1720,24 @@ export class BattleScene {
     const ab = ev.ability ? ABILITIES[ev.ability] : null;
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
+    // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
+    let k1T = null;
+    if (k1) {
+      const per = new Map();
+      for (const r of ev.results || []) if (r.dmg > 0 || r.miss || r.dmg === 0) per.set(r.id, (per.get(r.id) || 0) + 1);
+      k1T = playK1(this.fx, k1, {
+        me: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, foes: enemyPts, allies: allyTargets.map((t) => partyPt(this, t)), from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, crit,
+        pops: Math.max(1, ...per.values()), dmg: (ev.results || []).some((r) => r.dmg >= 0), dur: ev.dur, tempo, big: (this.layout || []).some((m) => m.h > 84 && !m.c.dead),
+      });
+    }
     // こうどうした てきが うごく（こうげき・じゅもん・ブレス…）。lead: みかたに とどく じかん
     // 大技（第48回）を ためる 敵は ためる すがた（まつ 時間は ためる ほうに ふくまれる）
     // 時間は サーバーと おなじ 数（shared/ax-time.js）。hitAt … エフェクトの 時計で あたる 時間（おそい 設定の しぼり こみ）
     const axT = ev.axAnim ? axTiming(ev.axAnim, { tempo, ...ev.axOpts, targets: ev.axOpts.n, crit }) : null;
     const lead = actor && actor.side === 'enemy' && ev.t === 'act' ? (axT?.charge ? axEnemyPose(actor, ev.axAnim, ev.axOpts) : this.enemyAct(actor, fx, ab, allyTargets, wasTele)) : 0;
     // 大技の えに わたす もの（技の キー・2回目・合体技・的の かず・音。actorImg は 第49回から つかわない）
-    const axOpts = ev.axAnim ? { ...ev.axOpts, sfx: (id) => { if (!this.destroyed) g.audio.sfx(id); }, actorImg: actor?.side === 'enemy' ? (this.layout || []).find((m) => m.c === actor)?.img || null : null } : {};
+    const axOpts = ev.axAnim ? { ...ev.axOpts, who: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, allyPts: this.allies().map((a) => this.allyPt(a)).filter(Boolean), sfx: (id) => { if (!this.destroyed) g.audio.sfx(id); }, actorImg: actor?.side === 'enemy' ? (this.layout || []).find((m) => m.c === actor)?.img || null : null } : {};
     // 味方が ためて いる 間は その 人の まども 光る
     if (axT?.charge && actor?.side === 'ally') {
       // 気（ki）は 黄色い オーラと おなじ 色（第49回）
@@ -1750,6 +1756,8 @@ export class BattleScene {
       perHit = new Map(hitTs.map((t, i) => [t.id, times[i]]));
       hitDelay = Math.min(...times);
       g.audio.sfx(fx.weapon === 'boomerang' ? 'wind' : 'card');
+    } else if (k1T) {
+      if (enemyPts.length) hitDelay = k1T.hitAt;
     } else if (anim && anim !== 'none' && enemyPts.length) {
       if (fx.type === 'attack' && fromAlly) {
         // ぶきごとの エフェクト（あたる じかんが かえってくる）
@@ -1769,7 +1777,7 @@ export class BattleScene {
       const pts = allyTargets.length ? allyTargets.map((t) => partyPt(this, t)) : [{ x: BW / 2, y: BH - 22 }];
       if (allyTargets.length || axIsParty(anim)) this.fx.play(anim, pts, fx.element, { crit, fromAlly: true, ability: ev.ability, from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, ...axOpts });
       hitDelay = axT.hitAt;
-    } else if (fromAlly && isPartyAnim(anim) && !enemyPts.length) {
+    } else if (!k1T && fromAlly && isPartyAnim(anim) && !enemyPts.length) {
       // 第137回: 敵の 体の 上では なく、味方の 欄の いちに（battle-partyfx.js）
       playPartyFx(this, anim, allyTargets, fx.element, allyFxKind(anim, fx, ab), { from: actor?.side === 'ally' ? partyPt(this, actor) : undefined });
     }
@@ -1808,8 +1816,9 @@ export class BattleScene {
           if (!r?.miss) closeUp(this.fx, this.allyPt(t), style, (r?.dmg || 0) / (t.maxHp || 1), d + i * 60, col);
         });
       }
+      if (k1T) d = Math.max(d, k1T.hitAt);
       allyTargets.forEach((t, i) => this.allyFx(t.id, kind, (d + (allyTargets.length > 1 ? i * (fromAlly ? RELAY_GAP : 60) : 0)) / tempo));
-      if (fromAlly && !pkHit && fx.type !== 'dual' && !isPartyAnim(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => partyPt(this, t)), { ability: ev.ability, element: fx.element, from: actor && partyPt(this, actor) });
+      if (!k1T && fromAlly && !pkHit && fx.type !== 'dual' && !isPartyAnim(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => partyPt(this, t)), { ability: ev.ability, element: fx.element, from: actor && partyPt(this, actor) });
       if (!hitDelay) hitDelay = d;
     }
     // じゅもんを となえた みかたは すこし ひかる
@@ -1858,16 +1867,26 @@ export class BattleScene {
     if (anim === 'minadein') g.audio.sfx('bolt');
     // 大技（第48回）の 音は render/axfx.js が ためる とき・はなつ ときに ならす
     const sfxId = axT ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
-    if (anim && sfxId) g.audio.sfx(sfxId);
+    // K1 の 絵に かわった 技: 当たる 時間が おくれた ぶんだけ 音も あとに
+    const sfxLate = k1T && enemyPts.length && sfxId ? Math.max(0, k1T.hitAt - (r27Hit(anim, ev.ability) ?? HIT_DELAY[anim] ?? 0)) / tempo : 0;
+    if (sfxLate > 30) setTimeout(() => { if (!this.destroyed) g.audio.sfx(sfxId); }, sfxLate);
+    else if (anim && sfxId) g.audio.sfx(sfxId);
     else if (fx.type === 'ability' && fromAlly && !axT) g.audio.sfx('spell');
-    if (fx.anim === 'quake') {
+    if (fx.anim === 'quake' && !k1T) {
       const q = () => { if (!this.destroyed) this.shake(500, 7); };
       if (lead) setTimeout(q, lead / tempo);
       else q();
     }
+    // 文: ダメージ などの 行は、画面に 数が 出る 時に（前は 0.5〜1びょう 早かった）
+    if (!this.isTalk(ev)) {
+      const lines = ev.lines || [], at = (perHit ? Math.min(...perHit.values()) : hitDelay) / tempo;
+      if (at > 60 && ev.t === 'act') this.say(lines, (ev.dur || 1000) - (pre || 0), leadLines(lines, ev.dual?.name || ev.name), at);
+      else this.say(lines, ev.dur || 1000);
+    }
     // けっか（じゅもんは あたった ときに）。only: その 敵の ぶん だけ（ムチ・ブーメラン）
     const apply = (only = null) => {
       if (this.destroyed) return;
+      this.sayHit();
       let hurtAlly = false;
       // 大技で まっていた 味方の HPの 数（その あいだに つぎの 行動で かわって いたら そのまま）
       if (axHp?.size) {
@@ -1897,7 +1916,7 @@ export class BattleScene {
               this.floatNum(t, 'ミス', `miss${mh}`, k);
               g.audio.sfx('miss');
             }
-          }, (k * HIT_POP_GAP) / tempo);
+          }, (k * hitPopGap(pops.count.get(r.id))) / tempo);
           continue;
         }
         // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 種類に 当てた）
@@ -1931,7 +1950,8 @@ export class BattleScene {
       for (const p of pops.totals) {
         const t = this.c.get(p.id);
         if (!t) continue;
-        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * HIT_POP_GAP + 260) / tempo);
+        const turn = this.turnNo;
+        setTimeout(() => { if (!this.destroyed && this.turnNo === turn) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * hitPopGap(p.n) + 260) / tempo);
       }
       // 味方が 大きな ダメージを 受けた（HPの 2わりいじょう・つうこん・ボス）: 画面が ゆれて 赤く 光る
       const bigHurt = (ev.results || []).some((r) => r.dmg > 0 && this.c.get(r.id)?.side === 'ally' && r.dmg >= (this.c.get(r.id).maxHp || 1) * 0.2);
@@ -1951,7 +1971,7 @@ export class BattleScene {
           // 第134回 B1: 何回も 当たって 倒れた 敵は、さいごの 数が 出てから 消える
           const n = pops.count.get(c.id) || 0;
           const die = () => { if (this.destroyed || c.dead) return; c.dead = 1; g.audio.sfx(c.vanished ? 'sparkle' : 'defeat'); };
-          if (n >= 2) setTimeout(die, ((n - 1) * HIT_POP_GAP) / tempo);
+          if (n >= 2) setTimeout(die, ((n - 1) * hitPopGap(n)) / tempo);
           else die();
         }
       }
@@ -2079,6 +2099,7 @@ export class BattleScene {
     this.plateEl?.remove();
     const e = el('div', { class: `b-plate ${cls}` }, el('span', { class: 'who', text: who }), ai ? el('span', { class: 'ai', text: 'オート' }) : null, el('span', { class: 'what', text: what }));
     this.stage.append(e);
+    fitPlate(e, this.stage, this.stage.querySelector?.('.b-tools'));
     this.plateEl = e;
     clearTimeout(this.plateT);
     this.plateT = setTimeout(() => e.remove(), Math.max(1400, (ev.dur || 900) * 0.9, ev.axHold ? ev.axHold + 200 : 0));
@@ -2133,10 +2154,12 @@ export class BattleScene {
   // 細かく 描いた ボスの ために 上げて いる ときは、まず それを やめる（battleRes は そのまま）
   checkQuality(dt) {
     this.avgDt = this.avgDt ? this.avgDt * 0.9 + dt * 0.1 : 16;
-    if (this.res > 1 && this.time > 2500 && this.time - (this.resAt || 0) > 1500 && this.avgDt > 38) {
-      if (this.res > battleRes) this.fineOff = true;
+    if (this.res > 1 && this.time > 2500 && this.time - (this.resAt || 0) > 1500 && this.avgDt > 38 && this.avgDt > heavyLimit()) {
+      // 第138回 V9: こまかい 魔物は すぐに 消さない。1だんめ … 画面の 細かさを ふつうに・のこりの コマを かかない、2だんめ … この 戦いだけ これまでの 絵
+      if (this.monOn && this.fineOff) { this.monOff = true; this.monHeavy = true; }
+      else if (this.res > battleRes) { this.fineOff = true; if (this.monOn) MONS.lite = true; }
       else battleRes = this.res - 1;
-      this.res = battleRes;
+      this.res = this.monOn && !this.monOff ? this.monRes() : battleRes;
       this.resAt = this.time;
       this.avgDt = 16;
       this.canvas.width = BW * this.res;
@@ -2180,8 +2203,11 @@ export class BattleScene {
       this.floatEl.append(e);
       // となりの 敵の 数と 重ならない だんに（battle-hitpop.js の clearPop）
       if (cls !== 'weak') {
-        const w = e.offsetWidth, x = Math.max(w / 2, Math.min(sr.width - w / 2, px + ox));
-        const dy = clearPop(this.livePops || (this.livePops = []), { id: t.id, x, y: py + oy, w, h: e.offsetHeight * 0.8 }, performance.now(), { own: k === 'total', top: 0, bottom: sr.height });
+        const w = e.offsetWidth, h = e.offsetHeight, x = Math.max(w / 2, Math.min(sr.width - w / 2, px + ox));
+        // 第138回: 下の 帯（星の子の光 など）に かくれない（前は「合計」の 下の 半分が かくれた）
+        const bottom = Math.min(sr.height, r.top - sr.top + (this.hudMarkBottom() + 1) / BH * r.height);
+        const y = Math.min(py + oy, bottom - h * 0.5);
+        const dy = y - (py + oy) + clearPop(this.livePops || (this.livePops = []), { id: t.id, x, y, w, h: h * 0.8 }, performance.now(), { own: k === 'total', top: 0, bottom });
         if (dy) e.style.top = `${py + oy + dy}px`;
         if (x !== px + ox) e.style.left = `${x}px`; // 画面の はしで 切れない
       }
@@ -2217,6 +2243,13 @@ export class BattleScene {
   }
 
   // みかたの まどの うえの えんしゅつ（ひっかき・ほのお・こおり・かいふく・↑↓ など）
+  // 第138回 V9: 次の 人の 番が 来た。前の 技の「合計」と 大技の 絵の のこり（PERFECT! など）を 早く おわらせる（重なると 読めない）
+  hush() {
+    this.turnNo = (this.turnNo || 0) + 1;
+    for (const e of this.root?.querySelectorAll?.('.dmg.total') || []) e.classList.add('bye');
+    if (this.prevAx) this.fx.rush();
+  }
+
   allyFx(id, kind, delay = 0) {
     const run = () => {
       if (this.destroyed) return;
@@ -2334,14 +2367,28 @@ export class BattleScene {
     this.draw();
   }
 
+  // 第138回: こまかい 魔物を 出すか、画面の 細かさを きめて、絵を 先に たのむ（戦いの 始まり）
+  //   細かさは スマホの 本当の 画素数に（6ばいで かいて ちぢめると、線が ぬけて 重い）
+  monStart() {
+    this.monOn = !this.fineOff && MONS.battleOn(this.devPx || 0) && this.enemies().some((c) => MONS.has(c.species));
+    this.monAll = false;
+    if (!this.monOn) return;
+    this.monUsed = true;
+    const list = this.enemies(), widths = list.map((c) => monsterBox(c.species)[0] + 6);
+    let k = 1;
+    while (widths.reduce((s, w) => s + (w - 6) * k + 6, 0) > BW - 12 && k > 0.55) k -= 0.05;
+    MONS.warm(list.map((c) => c.species), this.monRes() * k);
+  }
+  monRes() { return this.fineOff ? BRES : Math.max(BRES, Math.min(FINE_RES_MAX, this.devPx || FINE_RES_MAX)); }
+
   // 第65回: 細かく 描いた ボス（monsterFine が 1より 大きい）が いる 間の がめんの こまかさ
   fineRes() {
     const fine = !this.fineOff && this.enemies().some((c) => !(c.dead >= 2) && monsterFine(c.species) > 1);
-    const want = fine ? Math.max(battleRes, Math.min(FINE_RES_MAX, battleRes * 2)) : battleRes;
+    const want = fine ? Math.max(battleRes, Math.min(FINE_RES_MAX, battleRes * 2)) : this.monOn ? this.monRes() : battleRes;
     if (want === this.res) return;
     this.res = want;
-    this.canvas.width = BW * want;
-    this.canvas.height = BH * want;
+    this.canvas.width = Math.round(BW * want);
+    this.canvas.height = Math.round(BH * want);
   }
 
   // サーバーの「ウェイトモードで 止まっている」と おなじ かんがえかた
@@ -2353,30 +2400,51 @@ export class BattleScene {
     return false;
   }
 
+  // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
+  oldSprite(c, frame) {
+    const sp = c.species;
+    // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
+    if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
+    if (monsterDrawn(sp, frame)) return monsterCanvas(sp, frame);
+    if (this.drewOld) return monsterDrawn(sp, 1 - frame) ? monsterCanvas(sp, 1 - frame) : null;
+    this.drewOld = true;
+    return monsterCanvas(sp, frame);
+  }
+
   computeLayout() {
+    this.drewOld = false;
     const list = this.enemies().filter((c) => !(c.dead >= 2));
+    if (this.monOn && !this.monAll) this.monAll = list.every((c) => MONS.ready(c.species));
     // え の 大きさは res（こまかさ）で わって ほんとうの 大きさに
     const sprites = list.map((c) => {
-      const frame = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
+      const frame0 = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
       // 鏡のうつし身（パーティーの 人の 絵）・水のろう（中の 人）は battle-temple.js
-      const img = templeSprite(c, frame) || gaiaSprite(c, frame) || noctoSprite(c, frame) || tokei6Sprite(c) || c7iSprite(c, frame) || monsterCanvas(c.species, frame);
-      const r = img.res || 1;
-      return { c, img, iw: img.width / r, ih: img.height / r };
+      const own = templeSprite(c, frame0) || gaiaSprite(c, frame0) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);
+      if (own) return { c, img: own, iw: own.width / (own.res || 1), ih: own.height / (own.res || 1), over: null };
+      const [iw, ih] = monsterBox(c.species);
+      // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）
+      const fine = this.monAll || (this.monOn && !c.oldPic) ? MONS.battle(c.species, monFrameAt(c, this.time)) : null;
+      if (fine) return { c, img: fine, iw, ih, over: MONS.over(c.species) };
+      const img = this.oldSprite(c, frame0);
+      if (img) c.oldPic = true;
+      return { c, img, iw, ih, over: null };
     });
     let scale = 1;
     const totalW = () => sprites.reduce((s, x) => s + x.iw * scale + 6, 0);
     while (totalW() > BW - 12 && scale > 0.55) scale -= 0.05;
     let x = (BW - totalW()) / 2 + 3;
     const baseY = 124;
-    return sprites.map(({ c, img, iw, ih }) => {
+    return sprites.map(({ c, img, iw, ih, over }) => {
       const w = iw * scale, h = ih * scale;
-      const out = { c, img, x, y: baseY - h, w, h };
+      const out = { c, img, x, y: baseY - h, w, h, over };
       x += w + 6;
       return out;
     });
   }
 
   draw() {
+    if (this.monOn && this.monOff) this.monOn = false;
+    if (this.monOn) { MONS.take(); MONS.heroes.tick(); }
     // 細かく 描いた ボスが いる 間は こまかさを 2ばいに（いなく なったら もどす。キャンバスの 大きさが かわるので さいしょに）
     this.fineRes();
     const x = this.ctx;
@@ -2389,14 +2457,17 @@ export class BattleScene {
     // なかみは BW×BH の まま、res ばい（ふつうは BRES）の こまかさで かく
     const R = this.res;
     // はいけいは こまかさに あわせて 1かいだけ 大きく しておく（まいかい のばすと おもい）
-    if (!this.bgHi || this.bgHi.width !== BW * R) {
-      this.bgHi = makeCanvas(BW * R, BH * R);
+    if (!this.bgHi || this.bgHi.width !== Math.round(BW * R)) {
+      this.bgHi = makeCanvas(Math.round(BW * R), Math.round(BH * R));
       const bx = ctxOf(this.bgHi);
-      bx.drawImage(this.bg, 0, 0, BW * R, BH * R);
+      bx.drawImage(this.bg, 0, 0, this.bgHi.width, this.bgHi.height);
     }
     x.setTransform(1, 0, 0, 1, Math.round(so.x * R), Math.round(so.y * R));
-    x.drawImage(this.bgHi, 0, 0);
+    // 第138回: 大技の 背景が 前の コマで ぜんぶ おおって いたら、下に かくれる 背景は かかない（軽く する）
+    if (!this.fx.covered || so.x || so.y) x.drawImage(this.bgHi, 0, 0);
+    this.fx.covered = false;
     x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
+    drawAxBack(x, this.fx);
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
     const wkMarks = this.wkPrevMarks();
@@ -2404,7 +2475,9 @@ export class BattleScene {
     // 大きな 敵・ならんだ 群れ: 当たった 時に 何回も チカチカ させない（目に やさしく。render/flashguard.js）
     const calm = this.layout.reduce((s, m) => s + (m.c.flash > 0 || m.c.dead > 0 ? m.w * m.h : 0), 0) > BW * BH * BLINK_AREA;
     for (const m of this.layout) {
+      if (!m.img) continue;
       const c = m.c;
+      const put = (img, X, Y, W, H) => monPut(x, img, m.over, X, Y, W, H);
       let dx = 0, dy = Math.round(Math.sin(this.time / 300 + (c.slot || 0)) * 1);
       if (c.flash > 0) dx = Math.round(Math.sin(c.flash / 20) * 2);
       const alpha = c.dead > 0 ? Math.max(0, 1 - (c.dead - 1)) : 1;
@@ -2420,20 +2493,20 @@ export class BattleScene {
         continue;
       }
       // がめんより こまかい え は なめらかに ちぢめる（ドットが ぬけないように）
-      x.imageSmoothingEnabled = (m.img.res || 1) > x.getTransform().a * 1.01;
+      { const r = m.img.res || 1; x.imageSmoothingEnabled = m.img.mon || r > R * 1.01 || (R !== Math.round(R) && r > 1); }
       x.imageSmoothingQuality = 'high';
       // ためこみ中の ボスは あかく ひかる（呪文を となえている ときは むらさき）
       if (c.telegraph && c.alive) {
         const pulse = 0.4 + Math.sin(this.time / 90) * 0.3;
         x.globalAlpha = pulse;
-        x.drawImage(white(m.img, c.chant !== null && c.chant !== undefined ? '#b07aff' : '#ff3a3a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
+        put(white(m.img, c.chant !== null && c.chant !== undefined ? '#b07aff' : '#ff3a3a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
         x.globalAlpha = base;
       }
       // 反撃の構え: だいだいいろに ひかる（物理で こうげきすると 反撃される）
       if (c.stance && c.alive) {
         const pulse = 0.45 + Math.sin(this.time / 140) * 0.25;
         x.globalAlpha = pulse * base;
-        x.drawImage(white(m.img, '#ffa22a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
+        put(white(m.img, '#ffa22a'), snap(m.x + dx) - 2, snap(m.y + dy) - 2, m.w + 4, m.h + 4);
         x.globalAlpha = base;
       }
       // こうどうちゅうの すがた（とびこむ・ためる・はく など。あしもとを きじゅんに のびちぢみ）
@@ -2449,7 +2522,7 @@ export class BattleScene {
         x.drawImage(glowSprite(P.aura), px + w / 2 - r, py + h / 2 - r, r * 2, r * 2);
         x.globalCompositeOperation = 'source-over';
         x.globalAlpha = P.auraA * 0.8 * base;
-        x.drawImage(white(m.img, P.aura), px - 1.5, py - 1.5, w + 3, h + 3);
+        put(white(m.img, P.aura), px - 1.5, py - 1.5, w + 3, h + 3);
       }
       if (P && P.ghost) {
         // ざんぞう
@@ -2457,20 +2530,20 @@ export class BattleScene {
           const G = actPose(c.act, c.act.age - lag);
           const gw = m.w * G.sx, gh = m.h * G.sy;
           x.globalAlpha = ga * base;
-          x.drawImage(white(m.img, '#ffffff'), m.x + m.w / 2 + dx - P.dx + G.dx - gw / 2, m.y + m.h + dy - P.dy + G.dy - gh, gw, gh);
+          put(white(m.img, '#ffffff'), m.x + m.w / 2 + dx - P.dx + G.dx - gw / 2, m.y + m.h + dy - P.dy + G.dy - gh, gw, gh);
         }
       }
       x.globalAlpha = base;
       const wa = hitWhite(this.fx.guard, c, calm);
-      if (wa < 1) x.drawImage(m.img, px, py, w, h);
+      if (wa < 1) put(m.img, px, py, w, h);
       if (wa > 0) {
         x.globalAlpha = wa * base;
-        x.drawImage(white(m.img), px, py, w, h);
+        put(white(m.img), px, py, w, h);
         x.globalAlpha = base;
       }
       if (P && P.white > 0) {
         x.globalAlpha = P.white * base;
-        x.drawImage(white(m.img), px, py, w, h);
+        put(white(m.img), px, py, w, h);
       }
       // 水の衣・光（呪文を はね返す）・大波の 前ぶれ（battle-temple.js）
       templeDraw(this, x, m, c, px, py, w, h, base, white);
@@ -2479,14 +2552,14 @@ export class BattleScene {
       // まぼろしの 分身が 消える: むらさきに ゆらいで うすく なる
       if (c.vanished && c.dead > 0) {
         x.globalAlpha = 0.7 * base;
-        x.drawImage(white(m.img, '#c8a0ff'), px + Math.sin(this.time / 40) * 1.5, py, w, h);
+        put(white(m.img, '#c8a0ff'), px + Math.sin(this.time / 40) * 1.5, py, w, h);
       }
       // ねらい（グループの ときは その グループ みんなに ▼。すこし しろく ひかる）
       const tg = this.targeting;
       const aimed = tg?.side === 'enemy' && c.alive && (tg.mode === 'group' ? !!this.hoverGroup && c.species === this.hoverGroup : this.hover === c.id);
       if (aimed) {
         x.globalAlpha = (0.16 + 0.12 * Math.sin(this.time / 110)) * base;
-        x.drawImage(white(m.img), px, py, w, h);
+        put(white(m.img), px, py, w, h);
       }
       x.imageSmoothingEnabled = false;
       x.globalAlpha = 1;
@@ -2658,6 +2731,8 @@ export class BattleScene {
 
   destroy() {
     this.destroyed = true;
+    if (this.monUsed && this.time > 4000) MONS.fought(!!this.monHeavy);
+    MONS.trim(); // こまかい 魔物の 絵: さいきんの ものだけ のこす
     this.game.sceneAudio?.battleEnd();
     this.unbindPad?.();
     talkUnbind(this);

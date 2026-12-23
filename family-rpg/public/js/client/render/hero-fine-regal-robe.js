@@ -102,8 +102,8 @@ const hemLine = (w, y, n = 8, amp = 0.45) => Array.from({ length: n + 1 }, (_, i
 // すその かざり（band: null は 金の 線だけ ＝ 上級の 服）
 const hb = (cv, h, id, C, up, n) => { if (C.band) return hemBand(cv, h, id, C.trim, up, { n, motif: C.band, g: C.gem, bg: C.hemM }); edge(cv, h.map(([x, y]) => [x, y - 0.35]), id, C.trim, 0.36); };
 export function robeFront(cv, P, C) {
-  const f = C.fem, back = P.back, X = (u) => 16 + u, q = f ? 0.88 : 1, w = C.gown ? 8.3 : (C.short ? 6.4 : C.tier > 1 ? 7.2 : 6.6) * (f ? 0.95 : 1), wt = 4.6 * q, oy = C.short ? 34.4 : HY;
-  skirtGroup(cv, 28.4, HY);
+  const f = C.fem, back = P.back, X = (u) => 16 + u, q = f ? 0.88 : 1, w = C.gown && !C.short ? 8.3 : (C.short ? 6.4 : C.tier > 1 ? 7.2 : 6.6) * (f ? 0.95 : 1), wt = 4.6 * q, oy = C.short ? 34.4 : HY;
+  skirtGroup(cv, 28.4, C.short ? 34.4 : HY);
   if (C.open && !back) {
     // 長い 上着: 左右の すそ だけ（あしが 見える）。おくの うら地 → おもて
     cv.part({ ol: 'line' });
@@ -111,7 +111,7 @@ export function robeFront(cv, P, C) {
     for (const s of [-1, 1]) {
       cv.part({ ol: 'line' });
       const id = cv.cur, p = [[X(s * 1.5), 28.4], [X(s * wt * 1.05), 28.2], [X(s * w * 0.94), C.short ? 31.6 : 34], [X(s * w * 1.06), oy - 1.2], [X(s * w * 0.72), oy - 0.2], [X(s * w * 0.46), oy - 0.9], [X(s * 2.5), C.short ? 31 : 33]];
-      cv.poly(p, C.main, { cx: 0.8, cy: 0.25 });
+      cv.poly(p, s > 0 && C.half ? C.half : C.main, { cx: 0.8, cy: 0.25 });
       for (const u of [0.5, 0.78]) { const e = [[X(s * wt * u), 29.6], [X(s * w * (u + 0.12)), oy]]; cv.crease(e, 0.28, -0.46, { parts: [id] }); cv.crease(e.map(([x, y]) => [x - 0.55, y]), 0.24, 0.24, { parts: [id] }); }
       const h = [p[5], p[4], p[3]]; hb(cv, s > 0 ? h : h.slice().reverse(), id, C, 1.9, 2);
       edge(cv, [p[0], p[6], p[5]], id, C.trim, 0.36);
@@ -120,14 +120,14 @@ export function robeFront(cv, P, C) {
     // 下の 段（すそが すこし 長く 見える）
     if (C.sub && !C.open) {
       cv.part({ ol: 'line' });
-      const id = cv.cur, h = hemLine(w * 0.94, HY + 0.7, 10, 0.4);
-      cv.poly([[X(-4.6), 32], [X(4.6), 32], ...h.slice().reverse()], C.sub, { cx: 0.8, cy: 0.2 });
-      pleats(cv, id, [-0.8, -0.45, 0, 0.45, 0.8], 4, 32, w * 0.94, HY + 0.7);
+      const id = cv.cur, h = hemLine(w * 0.94, oy + 0.7, 10, 0.4);
+      cv.poly([[X(-4.6), oy - 6], [X(4.6), oy - 6], ...h.slice().reverse()], C.sub, { cx: 0.8, cy: 0.2 });
+      pleats(cv, id, [-0.8, -0.45, 0, 0.45, 0.8], 4, oy - 6, w * 0.94, oy + 0.7);
       edge(cv, h.map(([x, y]) => [x, y - 0.3]), id, C.trim, 0.22);
     }
     cv.part({ ol: 'line' });
-    const id = cv.cur, hy = C.open ? oy : C.sub ? HY - 0.9 : HY, h = hemLine(w, hy);
-    cv.poly([[X(-wt), 28], [X(wt), 28], [X(w * (C.gown ? 0.92 : 0.8)), C.gown ? 31.6 : C.short ? 31 : 32], [X(w), hy - 1.5], ...h.slice().reverse(), [X(-w), hy - 1.5], [X(-w * (C.gown ? 0.92 : 0.8)), C.gown ? 31.6 : C.short ? 31 : 32]], C.main, { cx: 0.82, cy: 0.22 });
+    const id = cv.cur, hy = C.open || (C.short && !C.sub) ? oy : C.sub ? oy - 0.9 : HY, h = hemLine(w, hy);
+    cv.poly([[X(-wt), 28], [X(wt), 28], [X(w * (C.gown ? 0.92 : 0.8)), C.short ? 31 : C.gown ? 31.6 : 32], [X(w), hy - 1.5], ...h.slice().reverse(), [X(-w), hy - 1.5], [X(-w * (C.gown ? 0.92 : 0.8)), C.short ? 31 : C.gown ? 31.6 : 32]], C.main, { cx: 0.82, cy: 0.22 });
     pleats(cv, id, back ? [-0.84, -0.5, -0.16, 0.2, 0.54, 0.86] : [-0.86, -0.6, 0.6, 0.86], wt * 0.8, 29.6, w, hy);
     hb(cv, h, id, C, 2.1, 8);
     if (!back && C.panel) {
@@ -148,6 +148,7 @@ export function robeFront(cv, P, C) {
   const id = cv.cur;
   const R = f ? [[4.5, 20.9], [5.5, 22.3], [4.9, 24.6], [4.05, 27.6], [4.2, 29]] : [[5.1, 20.9], [6.2, 22.3], [5.6, 24.6], [4.75, 28], [4.9, 29]];
   cv.poly([...R.map(([u, v]) => [X(u), v]), ...R.map(([u, v]) => [X(-u), v]).reverse()], C.main, { cx: 0.8, cy: 0.35 });
+  if (C.half) { cv.part({ ol: 'soft', clip: id, cast: false }); const r = back ? -1 : 1; cv.poly([[16, 20], [X(r * 8), 20], [X(r * 8), 30], [16, 30]], C.half, { n: [0.06, -0.06] }); }
   if (!back) {
     for (const s of [-1, 1]) { fold(cv, bez([X(s * 4.9 * q), 24.8], [X(s * 3.6), 26.6], [X(s * 2.0), 27.8], 5), id, 0.36); fold(cv, [[X(s * 3.9), 26.8], [X(s * 3.3), 28.2]], id, 0.28); }
     // まえの 合わせ
@@ -188,8 +189,8 @@ export function robeFront(cv, P, C) {
   }
 }
 export function robeSide(cv, P, C) {
-  const X = P.X, f = C.fem, z = f ? 0.92 : 1, w = C.gown ? 1.0 : 0, oy = C.short ? 34.4 : HY;
-  skirtGroup(cv, 28.4, HY);
+  const X = P.X, f = C.fem, z = f ? 0.92 : 1, w = C.gown && !C.short ? 1.0 : 0, oy = C.short ? 34.4 : HY;
+  skirtGroup(cv, 28.4, C.short ? 34.4 : HY);
   const skirt = (m, hy, k) => {
     cv.part({ ol: 'line' });
     const id = cv.cur, h = [[-5.6 - w, -0.4], [-4.0 - w, 0.3], [-1.8, 0], [0.4, 0.35], [2.6, 0], [4.6 + w, -0.4]].map(([u, v]) => [X(u * k), hy + v]);
@@ -207,12 +208,12 @@ export function robeSide(cv, P, C) {
     const h = [p[5], p[4], p[3]]; hb(cv, h[0][0] < h[2][0] ? h : h.reverse(), id, C, 1.9, 3);
     edge(cv, [p[1], p[2], p[3]], id, C.trim, 0.34);
   } else {
-    if (C.sub) { const [id, h] = skirt(C.sub, HY + 0.7, 0.96); edge(cv, h.map(([x, y]) => [x, y - 0.3]), id, C.trim, 0.22); }
-    const [id, h] = skirt(C.main, C.sub ? HY - 0.9 : HY, 1);
+    if (C.sub) { const [id, h] = skirt(C.sub, oy + 0.7, 0.96); edge(cv, h.map(([x, y]) => [x, y - 0.3]), id, C.trim, 0.22); }
+    const [id, h] = skirt(C.main, C.sub ? oy - 0.9 : oy, 1);
     hb(cv, h, id, C, 2.1, 5);
     if (C.panel) {
       cv.part({ ol: 'line', clip: id });
-      const t = cv.cur, hy = C.sub ? HY - 0.9 : HY;
+      const t = cv.cur, hy = C.sub ? oy - 0.9 : oy;
       cv.poly([[X(1.7), 28.2], [X(4), 28.2], [X(6.5), 32], [X(6.5), hy + 0.6], [X(2.9), hy + 0.6]], C.panel, { cx: 0.5 });
       edge(cv, [[X(1.8), 28.2], [X(3.0), hy + 0.5]], t, C.trim, 0.36);
       edge(cv, [[X(2.8), hy - 0.2], [X(6), hy - 0.5]], t, C.trim, 0.24);

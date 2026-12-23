@@ -1,15 +1,13 @@
 // 第109回: テレビ（古いブラウザ）で「読みこみ中…」から 進まない 時の わけを 見える ように する（docs/plan-r109-tv.md）
 //   1. public/check.html … ブラウザで ゲームに いる 物が そろって いるかを 調べる ページ（ES5 だけ）
 //   2. public/index.html … 始まらない 時に わけと check.html への リンクを 出す 小さな script（ES5 だけ）
-//   3. 公開サイト（tools/build-site.mjs）と 家族サーバー（server/static.js）で check.html が 出る
+//   3. 家族サーバー（server/static.js）で check.html が 出る
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildSite } from '../tools/build-site.mjs';
 import { stampHtml } from '../server/stamp.js';
 import { createStatic } from '../server/static.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
@@ -169,7 +167,7 @@ test('第109回 index.html: 小さな script は ES5・module より 前・nomod
   assert.match(html, /unhandledrejection/);
   // 始まった しるし（main.js）
   assert.match(read('public/js/main.js'), /getElementById\('boot'\)\?\.remove\(\);\n\s*window\.kizunaStarted = true;/);
-  // 家族サーバー・公開サイトの 版入れ（stampHtml）の あとも のこる
+  // 家族サーバーの 版入れ（stampHtml）の あとも のこる
   const stamped = stampHtml(html, 'V1', '2026-01-01');
   assert.match(stamped, /kizunaBootReport = report/);
   assert.ok(stamped.indexOf('kizunaBootReport = report') < stamped.indexOf("'js/main.js?v=' + c.v"));
@@ -217,19 +215,6 @@ test('第109回 index.html: 見張りの script を にせの ページで 動�
   const c = run({ startAt: 99 });
   c.win.kizunaBootReport('このブラウザは古いため、遊べません', true);
   assert.match(c.body.kids[0].innerHTML, /このブラウザは古いため、遊べません/);
-});
-
-test('第109回 公開サイト（build-site）の 出力に check.html が ある（中みは そのまま）', () => {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'kz-r109-site-'));
-  try {
-    buildSite(out, 'r109test', '2026-12-02T00:00:00Z');
-    assert.ok(fs.existsSync(path.join(out, 'check.html')));
-    assert.equal(fs.readFileSync(path.join(out, 'check.html'), 'utf8'), read('public/check.html'));
-    // index.html にも 見はりの script が のこる
-    assert.match(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), /kizunaBootReport = report/);
-  } finally {
-    fs.rmSync(out, { recursive: true, force: true });
-  }
 });
 
 test('第109回 家族サーバーの ファイルの 出し方で check.html が 出る（合言葉 なし）', async () => {

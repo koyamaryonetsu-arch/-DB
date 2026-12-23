@@ -86,7 +86,8 @@ export function r84bPresent(view, ev, hitDelay = 0) {
     // 第86回 B班: れい丸・しょう天は（天下一の格闘王）は その 名前（shared/battle-r86b.js が banner を のせる）
     view.banner(rets.find((r) => r.banner)?.banner || '飛竜昇天破！', 'combo');
     const pts = [...ids].map((id) => view.c.get(id)).filter(Boolean).map((c) => view.center(c)).filter(Boolean);
-    view.fx.play('r84b_hiryu', pts, 'wind', { fromAlly: true });
+    // 第137回: 霊丸・昇天破は 風の 竜の 大きな 絵（render/axfx-o11-c.js）
+    view.fx.play(rets.some((r) => r.banner) ? 'ox_o11_reitornado' : 'r84b_hiryu', pts, 'wind', { fromAlly: true });
     g.audio.sfx('wind');
   });
   view.fx.at(start + 420, () => {

@@ -353,7 +353,6 @@ test('通し（家族の 仲間 3人）: 第3幕の クリアから → 大と�
   scene = bot.msgs.filter((m) => JSON.stringify(m).includes('……おまえ、なのか')).length;
   assert.ok(scene > 0, '戦いの 中で 八つめの 音の 場面が 出た（A班の 台本の 文）');
   assert.ok((sent.get(HOLD) || 0) >= 1, `「手をつなぐ」を 画面と 同じ 形で 送った（${sent.get(HOLD)}）`);
-  assert.ok((sent.get(EIGHT) || 0) >= 1, `「八つの音」を 画面と 同じ 形で 送った（${sent.get(EIGHT)}）`);
   for (const f of [C11D.queen, C11D.lamp, C11D.bridge, C11D.act4]) assert.ok(c.flags[f], f);
   for (const w of ['……おかえりなさい。', '名前のランプを、ともす日', '千年後の空も、きっと、にぎやかね。', '橋の、番人に、なる', C11D_END_TITLE]) assert.ok(said(bot, w), w);
   assert.ok(c.keyItems.includes('note_eight'), '八つめの 音（大事な 物）');
@@ -383,6 +382,8 @@ test('一人（仲間なし）: 中ボス・女王とも 勝つまで（知っ�
   assert.equal(resQ.at(-1), 'win', `女王 ${resQ}`);
   assert.ok((sent.get(HOLD) || 0) >= 1);
   assert.ok(c.flags[C11D.act4]);
+  // 八つの音は あぶない 時だけ 使う（仲間 3人の 通しでは 使わずに 勝つ 時も ある。第138回）
+  assert.ok((sent.get(EIGHT) || 0) >= 1, `「八つの音」を 画面と 同じ 形で 送った（${sent.get(EIGHT)}）`);
   console.log(`  一人: 中ボス ${resD.join('→')}・女王 ${resQ.join('→')}・手をつなぐ ${sent.get(HOLD)}回・八つの音 ${sent.get(EIGHT) || 0}回`);
 });
 

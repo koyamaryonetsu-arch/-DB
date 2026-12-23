@@ -35,14 +35,14 @@ test('本物の 世界: Lv170 の 人が 戦うと Lv170 の 強さ', async () =
   assert.ok(b.enemies.every((e) => e.lv === 170 && e.maxHp > 800), b.enemies.map((e) => `Lv${e.lv} HP${e.maxHp}`).join());
 });
 
-test('強さ（sim）: 店の 装備の 4人・完全オートで だいたい 30〜60びょう・負けない・少しは へる', () => {
+test('強さ（sim）: 店の 装備の 4人・完全オートで だいたい 25〜60びょう（第138回: 大技の 後の 待ちが 短く なった 分 少し 短い）・負けない・少しは へる', () => {
   let sec = 0, hp = 0, n = 0;
   for (const [id, lv] of [['war', 58], ['war', 150], ['mag', 100], ['pri', 180], ['pol', 80], ['kid', 100], ['cook', 120], ['ball', 140], ['okan', 131], ['kishou', 165]]) {
     const r = jqBatch(id, 'p4', 6, lv, 'shop', true);
     assert.equal(r.win, 1, `${id} Lv${lv}`);
-    assert.ok(r.sec >= 18 && r.sec <= 90, `${id} Lv${lv}: ${r.sec}秒`);
+    assert.ok(r.sec >= 13 && r.sec <= 90, `${id} Lv${lv}: ${r.sec}秒`);
     sec += r.sec; hp += r.hp; n++;
   }
-  assert.ok(sec / n >= 28 && sec / n <= 62, `平均 ${sec / n}秒`);
+  assert.ok(sec / n >= 22 && sec / n <= 62, `平均 ${sec / n}秒`);
   assert.ok(hp / n >= 0.6 && hp / n <= 0.95, `HP残 ${hp / n}`);
 });

@@ -28,7 +28,8 @@ test('道具: 人 1人ずつ べつの 手（本物と 同じ）・legacy は �
 });
 
 test('本物の 流れ: 1人＋家族の 仲間3 で たいさと 戦える（画面と 同じ 形の コマンドが 跳ね返されない）', { timeout: 300000 }, async () => {
-  const r = await realRun('colonel', 'k1fam', 9090);
+  // 第138回: たね 9090 → 9091 → 9094（番の 順と 待ちが かわり、9090・9091 は しくみの コマンドを 使う 前に 勝つ。9092〜9096 の 4つは 使う）
+  const r = await realRun('colonel', 'k1fam', 9094);
   assert.ok(['win', 'lose'].includes(r.outcome), r.outcome);
   assert.equal(r.rej, 0, 'はねかえされた コマンド');
   assert.equal(r.allies.length, 4);

@@ -140,8 +140,10 @@ export function glow(x, cx, cy, r, color, a = 1, add = true) {
 }
 // まわりへ のびる 光の すじ（n本。太さは ばらばら）
 export function rays(x, cx, cy, r, color, a, o = {}) {
+  // under(g) … すじの 下に いっしょに かいて おく 光（まん中が 0,0・半径 64）
   const n = o.n || 18, seed = o.seed || 1;
-  const c = spr(`ray|${color}|${n}|${seed}`, 128, 128, (g) => {
+  const c = spr(`ray|${color}|${n}|${seed}${o.under ? '|u' : ''}`, 128, 128, (g) => {
+    if (o.under) { o.under(g); g.globalAlpha = 1; g.globalCompositeOperation = 'lighter'; }
     const gr = g.createRadialGradient(0, 0, 4, 0, 0, 64);
     gr.addColorStop(0, rgba(color, 0.95)); gr.addColorStop(0.45, rgba(color, 0.42)); gr.addColorStop(1, rgba(color, 0));
     g.fillStyle = gr;
@@ -260,6 +262,7 @@ export function backdrop(x, key, a, paint, o = {}) {
   x.globalAlpha = Math.min(1, a);
   x.imageSmoothingEnabled = false;
   x.drawImage(c, -8, -8, W + 16, H + 16);
+  if (a >= 1 && under) under.covered = true;
   x.restore();
 }
 export function skyFill(g, stops, y0 = -8, y1 = H + 8) {
@@ -303,6 +306,7 @@ export function guarded(fx, c, play) {
 export function scene(fx, life, draw, o = {}) {
   fx.add({ light, kind: 'o12Scene', x: W / 2, y: H / 2, life, draw, delay: o.delay || 0, under: !!o.under, top: !!o.top });
 }
+let under = null; // 敵の うしろを かいて いる 間の fx（battle.js の covered）
 function paintScene(x, p) {
   LK = p.light?.k ?? 1;
   x.save();
@@ -320,7 +324,9 @@ export const AX_O12_KIT_FINE = {
 // client/battle.js: 敵を かく 前に よぶ
 export function drawUnder(fx, x) {
   fx.o12Under = true;
+  under = fx;
   for (const p of fx.parts) if (p.under && p.kind === 'o12Scene' && !(p.delay > 0)) paintScene(x, p);
+  under = null;
 }
 
 // ───────────── よく つかう しあげ ─────────────
@@ -362,7 +368,9 @@ export function scatter(t, at, ms, n, cx, cy, o, draw) {
 
 // ───────────── 竜（この ゲームの 竜。色 P で かえる） ─────────────
 // P: { key, c からだ, belly はら, mane たてがみ, horn つの, eye 目, line りんかく, glow まわりの 光 }
-export const dragonHead = (P) => spr(`dh|${P.key}`, 84, 64, (g) => {
+const DH = { w: 79, h: 56, x: -2, y: -3 }; // 絵の 大きさと まん中の ずれ
+export const dragonHead = (P) => spr(`dh|${P.key}`, DH.w, DH.h, (g) => {
+  g.translate(-DH.x, -DH.y);
   const ln = P.line || mixHex(P.c, '#0a0418', 0.75), o = { lw: 1.1, e: 1.5, line: ln };
   // たてがみ（後ろへ なびく）
   for (const [d, k] of [['M-4 -9Q-22 -20 -38 -14Q-30 -11 -26 -7Q-36 -6 -41 1Q-31 0 -25 3Q-34 7 -37 14Q-26 10 -18 11Q-24 17 -23 23Q-14 16 -6 12Z', 0], ['M-2 -8Q-16 -14 -27 -10Q-20 -7 -18 -4Q-26 -2 -28 3Q-20 2 -15 5Q-20 9 -20 14Q-12 10 -4 9Z', 0.35]]) shape(g, d, mixHex(P.mane, '#ffffff', k), o);
@@ -420,7 +428,8 @@ export function dragon(x, pts, w, P, o = {}) {
   x.stroke();
   x.restore();
   if (P.glow) glow(x, head[0], head[1], w * 2.6, P.glow, a * 0.7);
-  put(x, dragonHead(P), head[0] + cos(ha) * w * 0.5, head[1] + sin(ha) * w * 0.5, { s: (w / 17) * (o.s ?? 1), r: up < 0 ? ha + PI : ha, sx: up, a });
+  const hs = (w / 17) * (o.s ?? 1), hr = up < 0 ? ha + PI : ha, ox = DH.x * hs * up, oy = DH.y * hs;
+  put(x, dragonHead(P), head[0] + cos(ha) * w * 0.5 + cos(hr) * ox - sin(hr) * oy, head[1] + sin(ha) * w * 0.5 + sin(hr) * ox + cos(hr) * oy, { s: hs, r: hr, sx: up, a });
 }
 // 道の u0〜u1 だけを とり出し、うねらせる（竜が 道を 進む）
 export function crawl(road, u0, u1, amp, waves, ph, n = 26) {

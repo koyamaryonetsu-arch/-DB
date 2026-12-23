@@ -10,6 +10,7 @@ import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
 import { prizeIconURL } from '../render/prize-icons.js';
 import { monsterCanvas } from '../render/monsters.js';
+import { MONS } from '../render/mon-fine-cache.js';
 import { ITEMS } from '../../shared/data/items.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js';
@@ -83,7 +84,7 @@ export function prizeInfo(game, id) {
     let src = '';
     try { src = monsterCanvas(eff.species, 0).toDataURL(); } catch { /* 絵が ない ときは 名前だけ */ }
     box.append(el('div', { class: 'pz-mon' },
-      src ? el('img', { class: 'pz-mon-img', src, alt: '' }) : null,
+      src ? monImg(eff.species, el('img', { class: 'pz-mon-img', src, alt: '' })) : null,
       el('div', { class: 'pz-mon-tx' },
         el('div', { class: 'gold', text: `${m.name}（${RACE_NAMES[m.race] || ''}・ランク${rankOf(eff.species, MONSTERS)}）` }),
         el('div', { class: 'detail', text: f?.note || m.desc || '' }),
@@ -101,6 +102,8 @@ export function prizeInfo(game, id) {
 
 // ───────────── こうかんの えんしゅつ（きらきら ＋ ファンファーレ）─────────────
 // 魔物・高い 品（コイン1万枚・星のかけら30個 いじょう）は 大当たりの 曲
+// 第138回: こまかい 魔物の 絵が できたら さしかえる
+const monImg = (sp, img) => { MONS.still(sp, (c) => { try { img.src = `${c.toDataURL()}#hero`; } catch { /* これまでの 絵の まま */ } }); return img; };
 export function prizeFx(game, id, { big = false } = {}) {
   ensurePrizeStyle();
   const it = ITEMS[id];
@@ -113,7 +116,7 @@ export function prizeFx(game, id, { big = false } = {}) {
   }
   let pic = el('img', { class: 'pz-fx-ico', src: prizeIconURL(PRIZE_CATS[cat]?.cls), alt: '' });
   if (it.effect?.type === 'prizeMonster') {
-    try { pic = el('img', { class: 'pz-fx-mon', src: monsterCanvas(it.effect.species, 0).toDataURL(), alt: '' }); } catch { /* 絵が ない */ }
+    try { pic = monImg(it.effect.species, el('img', { class: 'pz-fx-mon', src: monsterCanvas(it.effect.species, 0).toDataURL(), alt: '' })); } catch { /* 絵が ない */ }
   }
   const stars = [];
   for (let i = 0; i < 14; i++) {

@@ -76,7 +76,7 @@ test('画面: 水の しるしの 色（氷と ちがう 青）・戦いの 色�
   const sig = Object.values(ELEMENT_FX).map((v) => v.colors[1].toLowerCase());
   assert.equal(new Set(sig).size, sig.length);
   assert.match(src('js/client/battle.js'), /water: \['#[0-9a-f]{6}'/, '味方の 窓の 色');
-  assert.match(src('js/client/battle.js'), /el === 'water'\) return 'ice'/, '味方の 窓の 形（氷と おなじ 水しぶき）');
+  assert.match(src('js/client/battle-allyfx.js'), /el === 'water'\) return 'ice'/, '味方の 窓の 形（氷と おなじ 水しぶき）');
   assert.match(src('js/client/render/enemyfx.js'), /ELEM_COL = \{[^}]*water: '#/);
   assert.match(src('js/client/render/enemyfx.js'), /ELEM_HIT = \{[^}]*water: '/);
   assert.match(src('js/client/render/battlefx.js'), /\n {2}water: \['#/);

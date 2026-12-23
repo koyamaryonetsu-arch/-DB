@@ -223,6 +223,25 @@ function monsterCompanionStats(char) {
   return r;
 }
 
+// 第137回 T: 配合の さがし表の ための 近道（shared/breed-calc.js の breedTrend）。装備・種・色の ない 魔物の「強さの めやす」だけを、
+//   入れ物を 作らずに 計算する。powerScore(computeStats({ species, level, plus, bonus })) と まったく 同じ 数
+//   （式は 上の monsterCompanionStats と かならず そろえる。test/roster-100-r137.test.js が くらべて いる）
+const growMemo = new Map(); // しゅぞく → { g: のびかた, r: ランクの 強さ }
+const baseMemo = new Map(); // レベル → baseStats
+export function monsterPower(species, level, plusN, bonus) {
+  let f = growMemo.get(species);
+  if (!f) growMemo.set(species, (f = { g: MONSTER_FRIENDS[species]?.growth || {}, r: RANK_MULT[rankIdx(species, MONSTERS)] ?? 1 }));
+  let b = baseMemo.get(level);
+  if (!b) baseMemo.set(level, (b = baseStats(level)));
+  const { g } = f, plus = 1 + Math.min(99, plusN || 0) * 0.01;
+  const grow = (1 + Math.min(MON_GROW_MAX, MON_GROW * (Math.max(1, level || 1) - 1))) * f.r;
+  const at = (k, lo) => Math.max(lo, Math.round(b[k] * (g[k] ?? 1) * plus * grow + (bonus?.[k] || 0)));
+  const nat = monsterNatural(level, grow);
+  const hp = at('hp', 1), mp = at('mp', 0), str = at('str', 0), def = at('def', 0), agi = at('agi', 1);
+  const mag = at('mag', 0) + Math.round(nat.mag * (g.mag ?? 1)), heal = at('heal', 0) + Math.round(nat.heal * (g.heal ?? 1));
+  return hp / 3 + mp / 6 + str + def + agi + mag + heal;
+}
+
 // なかまの モンスターが おぼえている わざ
 export function monsterAbilities(char) {
   const f = MONSTER_FRIENDS[char.species];

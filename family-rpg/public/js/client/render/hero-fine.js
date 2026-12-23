@@ -26,6 +26,7 @@ const OLD_FACE = (B) => !!B?.hana;
 // a: { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr, mo }
 export function fineKit(cv, a) {
   const own = regalBody(a);
+  if (a.job === 'kappa' && a.hairStyle === 'bob') a.hairStyle = 'short'; // お皿の まわりに 短い 髪だけ（顔・こうらが 見える）
   hatHides(a); // そうびの かぶり物に あわせて 髪を つぶす・つぶさない
   const { Lk, B, O, HD, fem, faceO, W, SH } = a;
   const base = { fem, skin: skin6(Lk.skinR) };

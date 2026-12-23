@@ -22,10 +22,11 @@ import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js';
 import { MIX_RUMOR } from '../../shared/data/breed-mix.js';
 import { ougiLearn } from '../../shared/data/abilities-ougi.js';
 import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js';
-import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js';
+import { breedForecast, breedTrend, breedTrendMemo, TREND_MARK } from '../../shared/breed-calc.js';
 import { TACTICS } from '../../shared/ai.js';
 import { itemDetail, gearText } from './info.js';
-import { followerSprite, faceURL } from '../field.js';
+import { followerSprite, faceURL, faceLater } from '../field.js';
+import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { heroStill } from '../render/hero-preview.js';
 import { shopUI, churchUI } from './shop.js';
 import { bankUI } from './bank.js';
@@ -395,7 +396,7 @@ function tavernUI(game, data) {
     s.body.append(side, main);
     let info = data;
     const sfx = (x) => game.audio.sfx(x);
-    const face = (e) => faceURL({ look: e.look, job: e.job, eq: shownEquip(e), mon: colorMon(e.species, e.color) });
+    const face = (e) => faceLater({ look: e.look, job: e.job, eq: shownEquip(e), mon: colorMon(e.species, e.color) });
     const who = (e) => (e.species ? `${MONSTERS[e.species]?.name || ''} Lv${e.level}` : `${jobLabel(e.job, e)} Lv${e.level}`);
     const plusTag = (e) => (e.plus ? `<span class="plus">+${e.plus}</span>` : '');
     const ARRANGE_KEY = '#arrange';
@@ -496,9 +497,9 @@ function tavernUI(game, data) {
     };
     // 2ひきめの 一覧の みほん（えらぶ 前に 見える）: 生まれる 子・ランク・めやす（↑→↓。弱く なる 時は 赤い 字）
     //   o … おすすめの 子（data/companions.js の breedOutcome）、f … めやす（shared/breed-calc.js の breedForecast）
-    const pairInfo = (A, X, pick = null) => {
+    const pairInfo = (A, X, pick = null, fast = null) => {
       const o = breedOutcome(A, X, MONSTERS, game.me, pick);
-      return { o, f: breedForecast(A, X, o.child, o.plus), can: o.items.some((it) => SPECIAL_KINDS.slice(0, 2).includes(it.kind)) };
+      return { o, f: fast ? { trend: breedTrend(A, X, o.child, o.plus, fast) } : breedForecast(A, X, o.child, o.plus), can: o.items.some((it) => SPECIAL_KINDS.slice(0, 2).includes(it.kind)) };
     };
     const TREND_CLS = { up: 'good', same: '', down: 'danger' };
     const breedItems = () => {
@@ -512,6 +513,7 @@ function tavernUI(game, data) {
       if (room) out.unshift({ header: true, label: `${room.name}がまっている（配合すると1ぴきあく）` });
       if (ready().length < 2) out.push({ label: `レベル${BREED_MIN_LEVEL}以上のモンスターが2ひき必要だよ`, value: null, disabled: true });
       const rows = [], can = [];
+      const memo = breedTrendMemo(); // 一覧は ↑→↓ だけ（第137回 T: 300ぴきでも 早く）
       for (const e of all) {
         const low = e.level < BREED_MIN_LEVEL;
         const isA = e.key === parentA;
@@ -528,7 +530,7 @@ function tavernUI(game, data) {
           continue;
         }
         if (A && !isA && !low) {
-          const { o, f, can: sp } = pairInfo(A, e);
+          const { o, f, can: sp } = pairInfo(A, e, null, memo);
           row.html += ` <span class="small ${f.trend === 'down' ? 'danger' : 'muted'}">→${o.unseen ? '？？？' : esc(MONSTERS[o.child]?.name || '')}</span>`;
           row.right = `${o.rank}${TREND_MARK[f.trend]}`;
           row.rightCls = TREND_CLS[f.trend];
@@ -558,7 +560,7 @@ function tavernUI(game, data) {
       for (const k of f.kids) {
         out.push({
           // 第71回: 子の 絵を 大きめに（find-kid。見た ことが ない 子は かげ）
-          face: artFace(kidArt(k)), value: `kid:${k.sp}`, cls: 'find-kid',
+          face: artLater(kidArt(k)), value: `kid:${k.sp}`, cls: 'find-kid',
           html: `${esc(kidName(k))} <span class="muted small">ランク${k.rank}</span>${k.unseen ? '<span class="tag good">NEW</span>' : ''}${kindTag(k.kind)}${itemTag(k.item)}${k.lowOnly ? '<span class="tag warn">ランク↓</span>' : ''}`,
           right: `${k.count}組`, rightCls: k.special ? 'good' : '',
         });
@@ -1030,16 +1032,20 @@ function tavernUI(game, data) {
     });
     // 生まれる 子の え（hidden … まだ 図鑑に のっていない 子は かげ だけ。ui/menu.js の 図鑑と おなじ いろ）
     const childImg = (sp, hidden, attrs) => {
-      const cv = followerSprite({ mon: sp }, 'down', 0);
-      const img = el('canvas', { width: cv.width, height: cv.height, ...attrs });
-      const x = img.getContext('2d');
-      x.drawImage(cv, 0, 0);
-      if (hidden) {
-        x.globalCompositeOperation = 'source-in';
-        x.fillStyle = '#2a2440';
-        x.fillRect(0, 0, img.width, img.height);
-      }
-      return img;
+      const img = el('canvas', attrs);
+      const draw = (cv) => {
+        img.width = cv.width;
+        img.height = cv.height;
+        const x = img.getContext('2d');
+        x.drawImage(cv, 0, 0);
+        if (hidden) {
+          x.globalCompositeOperation = 'source-in';
+          x.fillStyle = '#2a2440';
+          x.fillRect(0, 0, img.width, img.height);
+        }
+      };
+      draw(followerSprite({ mon: sp }, 'down', 0));
+      return monInto(sp, img, draw);
     };
     const childLabel = (pv) => (pv.unseen ? '？？？' : MONSTERS[pv.child]?.name || '');
     // 生まれる 子の みほん（おすすめの 子。サーバーの breedPreview と おなじ 計算: data/companions.js の breedOutcome・shared/breed-calc.js）
@@ -1069,6 +1075,7 @@ function tavernUI(game, data) {
     };
     // 第71回: さがし表の 絵（shared/breed-finder.js の kidArt・parentArt → 絵の URL。おなじ 絵は 1回だけ つくる）
     const artFace = (a) => (a ? childFace(a.mon, a.hidden) : '');
+    const artLater = (a) => (a ? (a.hidden ? faceCache.get(a.mon) || (() => childFace(a.mon, true)) : faceLater({ mon: a.mon })) : '');
     const pickChild = (pv) => {
       const note = el('div', { class: 'small good', style: { minHeight: '1.3em' } });
       const say = (ch) => { note.textContent = ch ? `${KIND_TEXT[ch.kind] || ''}${ch.item ? `（${ITEMS[ch.item]?.name || ''}がなくなる）` : ''}` : ''; };

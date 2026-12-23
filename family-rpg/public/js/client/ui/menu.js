@@ -61,6 +61,7 @@ import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
 import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
+import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { partyRows } from './hud.js';
 import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
 import { jqSubQuests } from '../../shared/data/job-quests.js';
@@ -2056,7 +2057,7 @@ export class FieldMenu {
     }
     // 素早さの 差は すこしだけ（shared/battle.js の ATB）。第135回 F4班:「約◯秒ごとに順番が来る」は、技の 動きや 待ち時間で
     //   本当の 戦いと 大きく ちがうので 書かない
-    const speedNote = el('div', { class: 'detail', text: `素早さが高いほど、戦いで早く順番が来る\n素早さの差は少しだけ（3倍ちがっても約1.2倍）。ピオリムなどは約1.25倍` });
+    const speedNote = el('div', { class: 'detail', text: '素早さが高い人から、先に動く\n強化の技がなければ、行動の回数はほとんど同じ（一番速い人でも、約7回に1回、1回多く動けるくらい）。ピオリムなどの効き目は約1.25倍' });
     box.append(speedNote);
     // 第50回 C: コントローラーの 上下で 画面を スクロール
     return active ? this.readOnly(box) : box;
@@ -2233,16 +2234,20 @@ export class FieldMenu {
       const M = MONSTERS[sp];
       if (!M) return;
       const s = st(sp);
-      const src = monsterCanvas(sp, 0);
-      const cv = makeCanvas(src.width, src.height);
-      const x = ctxOf(cv);
-      x.drawImage(src, 0, 0);
-      if (!s.seen) {
+      const cv = makeCanvas(1, 1);
+      const paint = (src) => {
+        cv.width = src.width;
+        cv.height = src.height;
+        const x = ctxOf(cv);
+        x.drawImage(src, 0, 0);
+        if (s.seen) return;
         // まだ であって いない: かげだけ
         x.globalCompositeOperation = 'source-in';
         x.fillStyle = '#2a2440';
         x.fillRect(0, 0, cv.width, cv.height);
-      }
+      };
+      paint(monsterCanvas(sp, 0));
+      monInto(sp, cv, paint);
       cv.className = 'zukan-mon';
       detail.append(cv);
       if (!s.seen) {

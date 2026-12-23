@@ -10,7 +10,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { Battle } from '../public/js/shared/battle.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ENCOUNTER_TABLES } from '../public/js/shared/data/encounters.js';
-import { MONSTER_FRIENDS, joinTier, familyPool } from '../public/js/shared/data/companions.js';
+import { MONSTER_FRIENDS, joinTier, familyPool, ROSTER_MAX } from '../public/js/shared/data/companions.js';
 import { FRIENDS_CH4 } from '../public/js/shared/data/companions-ch4.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { SHOPS, shopItems } from '../public/js/shared/data/shops.js';
@@ -197,7 +197,7 @@ test('仲間が いっぱいの とき: なりたがったら、だれかと さ
   const { world, bot, c } = await solo(41);
   c.flags.monster_bond = true;
   const { addMonsterEntry } = await import('../public/js/shared/world/party.js');
-  for (let i = 0; i < 50; i++) addMonsterEntry(c, 'pururin', 1); // 仲間は 40ひきまで（ROSTER_MAX）
+  for (let i = 0; i < ROSTER_MAX + 10; i++) addMonsterEntry(c, 'pururin', 1); // 仲間は 100ひきまで（ROSTER_MAX）
   const chance = world.rng.chance.bind(world.rng);
   world.rng.chance = (p) => (p > 0 && p <= 0.5 && Math.abs(p - 1 / 10) < 1e-9 ? true : chance(p));
   await win(world, bot, startFieldBattle(world, bot.s, sym(['pururin'])));

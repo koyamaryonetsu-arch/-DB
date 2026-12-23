@@ -9,7 +9,6 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { clientAddress, isPublicAddress, isFromInternet, inCidr, strongEnough, LoginGuard } from '../server/guard.js';
 import { findFunnelUrl } from '../server/funnel.js';
-import { siteServerAddress } from '../public/js/client/links.js';
 import { freePort } from './helpers.js';
 
 test('守り: だれから の アクセスか（Funnel を 通った ときだけ X-Forwarded-For を 信じる）', () => {
@@ -270,9 +269,4 @@ test('守り: 外出先からの アドレス（https）は 合言葉が じゅ�
       await srv.stop();
     }
   }
-  // サイトに 覚えてもらう アドレス: https の アドレスが あれば そちら、なければ 家の アドレス
-  const home = { origin: 'http://192.168.1.23:3000' };
-  assert.equal(siteServerAddress({ public: FUN, urls: ['http://192.168.1.23:3000'] }, home), FUN);
-  assert.equal(siteServerAddress({ public: '', urls: ['http://192.168.1.23:3000'] }, home), 'http://192.168.1.23:3000');
-  assert.equal(siteServerAddress({ public: '', urls: ['http://192.168.1.23:3000'] }, { origin: 'http://localhost:3000' }), 'http://192.168.1.23:3000');
 });

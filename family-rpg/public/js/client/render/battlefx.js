@@ -1,5 +1,6 @@
 // たたかいの はいけいと エフェクト
 import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js';
+import { putGlow } from './bigglow.js';
 import { FlashGuard, FLASH_GAP, tintStep } from './flashguard.js';
 import { drawPillar, R137E_FINE, parseCol } from './battlefx-r137e.js';
 import { weaponLook, playWeapon, playReach } from './weaponfx.js';
@@ -1021,7 +1022,7 @@ const FINE = {
   glow(x, p, t) {
     const r = p.r * (1 - p.grow + p.grow * easeOut(clamp01(t * 2.5)));
     x.globalAlpha = p.a * Math.pow(1 - t, 1.4);
-    x.drawImage(glowSprite(p.color), p.x - r, p.y - r, r * 2, r * 2);
+    putGlow(x, glowSprite(p.color), p.color, false, p.x, p.y, r);
   },
   puff(x, p, t) {
     const r = p.r0 + (p.r1 - p.r0) * easeOut(t);
@@ -2112,6 +2113,9 @@ export class Effects {
     this.add({ kind: 'shake', x: 0, y: 0, color: '#000', life: 1, delay, dur: ms, amp });
   }
 
+  // 大技の 絵の のこりを 4ばいの 速さで おわらせる（次の 人の 番。client/battle.js の hush）。音・数を 出す よびだし（call）は そのまま
+  rush() { for (const p of this.parts) if (p.kind !== 'call') p.rush = 4; }
+
   update(dt) {
     const real = dt;
     this.guard.tick(real); // 見張りは 本当の 時間で
@@ -2119,7 +2123,7 @@ export class Effects {
     const dt1 = dt;
     for (const p of this.parts) {
       // 第48回の 大技: おそい 設定でも 0.85 の 速さ（p.ts。render/axfx.js の withTs）
-      const dt = p.ts ? dt1 * p.ts : dt1;
+      const dt = (p.ts ? dt1 * p.ts : dt1) * (p.rush || 1);
       if (p.delay > 0) { p.delay -= dt; continue; }
       p.age += dt;
       if (p.kind === 'proj') {

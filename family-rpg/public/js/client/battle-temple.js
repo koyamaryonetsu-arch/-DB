@@ -6,6 +6,7 @@
 // ・バナー（はね返された・鏡写し・水の衣が はじけた・大波・水のろう）と、水の守りの歌の しるし
 import { heroCanvas } from './render/hero.js';
 import { monsterCanvas } from './render/monsters.js';
+import { monPut } from './battle-mon.js';
 import { equipKey } from './render/chars.js';
 import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js';
 import { el } from './ui/dom.js';
@@ -115,7 +116,7 @@ export function templeDraw(scene, x, m, c, px, py, w, h, base, white) {
   const T = scene.time;
   if (c.veil) {
     x.globalAlpha = base * (0.24 + Math.sin(T / 260) * 0.08);
-    x.drawImage(white(m.img, '#5ab8e8'), px - 2, py - 2, w + 4, h + 4);
+    monPut(x, white(m.img, '#5ab8e8'), m.over, px - 2, py - 2, w + 4, h + 4);
     x.globalAlpha = base * 0.7;
     x.strokeStyle = '#bfe6ff';
     x.lineWidth = 0.8;
@@ -138,7 +139,7 @@ export function templeDraw(scene, x, m, c, px, py, w, h, base, white) {
   }
   if (c.reflect) {
     x.globalAlpha = base * (0.35 + Math.sin(T / 120) * 0.25);
-    x.drawImage(white(m.img, '#ffffff'), px - 2, py - 2, w + 4, h + 4);
+    monPut(x, white(m.img, '#ffffff'), m.over, px - 2, py - 2, w + 4, h + 4);
     // 頭の 上の ◇（光る 鏡の しるし）
     x.globalAlpha = base;
     const sx = Math.round(px + w / 2), sy = Math.round(py - 6 + Math.sin(T / 160) * 1.5);

@@ -3,6 +3,8 @@
 // ・使う 人・向き・うごきの 分だけ、画面の うら（hero-worker.js）で かく。うらが 使えない きかいでは、
 //   画面の がわで 1フレームに 1まいまで・全体の 時間の 1/5 までに 区切って かく
 // ・まだ ない 間は 同じ 人の 近い コマを 出す。それも なければ null（よぶ がわが これまでの 2コマの 絵を 出す）
+// ・第138回: 着がえ・転職の すぐ あとは、着がえる 前の すがた（同じ 向き・うごき）を 出して おく。新しい すがたの いまの 向きの 1まいを
+//   まっさきに かいて きりかえる。つぎに ほかの 3つの 向きの 1まいずつ（はじめて 向いた 時に これまでの 粗い 絵が ちらっと 出ない）
 // ・いま 使って いる 人の ほかの 向き・うごきも、手が あいて いれば さきに かいて おく（曲がった 時に すぐ 出る）
 // ・メモリの 上限を こえたら、長く 使って いない「すじ」（人・向き・うごきの 1そろい）から すてる。
 //   2.5D の テクスチャ・2D の キャンバスも いっしょに すてる
@@ -21,6 +23,8 @@ const FINE_MAX_PX = 3.4e6; // 2.5D を こまかく（画素比 3 まで）か�
 
 const MB = 1024 * 1024;
 const REST_AFTER = 45000;
+const TURN_HOLD = 700; // はじめて 向く 方向の 1まいが かけるまで、いま 出て いる コマの まま に する 時間の 上限
+const OLD_HOLD = 15000; // 着がえる 前の すがたを 出して おく 時間の 上限
 const now = () => performance.now();
 
 export function heroResMode() {
@@ -37,6 +41,7 @@ class HeroFrame {
     this.width = f.w;
     this.height = f.h;
     this.res = f.res;
+    this.gone = false; // すてた
     this.ax = f.ax;
     this.ay = f.ay;
     this.rgba = f.rgba;
@@ -60,6 +65,8 @@ class HeroFrame {
     this.tex?.dispose();
     if (this.cv) this.cv.width = this.cv.height = 0;
     this.tex = this.cv = this.rgba = null;
+    this.gone = true;
+    this.strip = null;
   }
 }
 
@@ -68,12 +75,15 @@ const ACTS = ['walk', 'idle', 'run'];
 const RIDE_ACTS = ['walk', 'pose', 'idle', 'run']; // 乗り物を もって いる 人
 // コマを かく じゅんばん: 早く ぜんたいが そろって 見える ように とびとびに
 const ORDER = [0, 4, 2, 6, 1, 5, 3, 7, 8, 9];
+const TURN_FRAME = Math.floor(NEUTRAL.walk[0] * FRAMES.walk);
 
 export class HeroCache {
   constructor(opt = {}) {
     this.pace = new HeroPace();
     this.strips = new Map();
     this.people = new Map();
+    this.last = new Map(); // 人の 場所の 名前 → さいごに 出した すがた { who, lk, f, t, miss }
+    this.urgent = null; // いま 画面に いるのに 1まいも ない（つぎに かく）
     this.bytes = 0;
     this.fresh = []; // まだ 画面の きおく（テクスチャ）に うつして いない コマ
     const mem = globalThis.navigator?.deviceMemory;
@@ -152,7 +162,40 @@ export class HeroCache {
   // key: 人の 場所の 名前（うごきを ずらす ため）  moving: false | true | 'run'  time: ゲームの 時計
   sprite(key, look, job, dir, moving, eq, time) {
     const p = this.pace.step(key, moving, time);
-    return this.frame(look, job, equipKey(eq, job), dir, p.act, p.i);
+    const f = this.frame(look, job, equipKey(eq, job), dir, p.act, p.i);
+    return this.keepLook(key, look, f, dir, p.act, p.i);
+  }
+
+  // f が まだ ない（null）時の かわり: 着がえる 前の すがた → いま 出て いる コマ。どちらも なければ null
+  keepLook(key, look, f, dir, act, i) {
+    const t = now(), who = this.askWho, lk = heroLookKey(look);
+    let w = this.last.get(key);
+    if (f) {
+      if (!w) {
+        if (this.last.size > 120) for (const [k, o] of this.last) if (t - o.t > 60000) this.last.delete(k);
+        this.last.set(key, w = {});
+      }
+      w.who = who; w.lk = lk; w.f = f; w.t = t; w.miss = 0;
+      return f;
+    }
+    if (!w || (key !== 'me' && t - w.t > 5000 && !w.miss)) return null;
+    // 仲間の ならびが かわった（ちがう 人）時は 使わない。自分・ほかの 家族の 場所は いつも 同じ 人
+    if (w.lk !== lk && key !== 'me' && !key.startsWith('p:')) return null;
+    w.miss ||= t;
+    if (!w.f.gone) w.f.strip.kept = t; // 出して いる 物は すてない
+    if (w.who === who) return !w.f.gone && t - w.miss < TURN_HOLD ? w.f : null;
+    if (t - w.miss > OLD_HOLD) return null;
+    const g = this.old(w.who, dir, act, i) || (w.f.gone ? null : w.f);
+    if (g) w.f = g;
+    return g;
+  }
+  // 着がえる 前の すがたの コマ（新しく かかない。すてない ように しるしだけ つける）
+  old(who, dir, act, i) {
+    const P = this.people.get(who);
+    if (!P) return null;
+    const t = P.used = now();
+    for (const a of ACTS) { const s = this.strips.get(`${who}|${dir}|${a}`); if (s) s.kept = t; }
+    return this.near(P, this.strips.get(`${who}|${dir}|${act}`), dir, act, i);
   }
 
   frame(look, job, ek, dir, act, i) {
@@ -162,11 +205,21 @@ export class HeroCache {
     const s = this.strip(P, dir, act);
     s.used = t;
     s.at = i;
+    this.askWho = P.who;
     const f = s.frames[i];
     if (f) return f;
     const g = this.near(P, s, dir, act, i);
-    if (g) this.stat.near++; else this.stat.miss++;
+    if (g) this.stat.near++; else { this.stat.miss++; this.hurry(s); }
     return g;
+  }
+
+  // 乗り物の 絵に かさねる 走る コマ（忍び走り など）。その コマが まだなら たのんで null。
+  // 'dash' … 絵は 'run' と おなじ。2.5D は 走る コマを テクスチャへ うつすと 絵の もとを すてるので、べつに 持つ
+  dash(look, job, ek, dir, i) {
+    const P = this.person(look, job, ek, dir), s = this.strip(P, dir, 'dash');
+    P.used = s.used = now();
+    s.at = i;
+    return s.frames[i];
   }
 
   // 乗り物・竜に 乗る ときの 姿勢（f: これまでの 2コマの 番号）。まだ なければ null（よぶ がわが これまでの 絵を 出す）
@@ -176,8 +229,11 @@ export class HeroCache {
     P.used = s.used = now();
     this.ride(P);
     s.at = f;
+    if (!s.frames[f]) this.hurry(s);
     return s.frames[f];
   }
+  // まっさきに かく（いま 画面に いるのに 出す 絵が ない）
+  hurry(s) { if (s.asked.size < 1 || s.act === 'pose') this.urgent = s; }
   // 乗り物を もって いる 人: 乗る 絵も さきに かいて おく
   ride(P) { if (!P.ride) { P.ride = true; P.pre = 0; } }
 
@@ -185,9 +241,10 @@ export class HeroCache {
     const who = `${heroLookKey(look)}:${job}:${ek}`;
     let P = this.people.get(who);
     if (!P) {
-      P = { who, look: { ...look }, job, ek, used: now(), dir0: DIRS.indexOf(dir), pre: 0 };
+      P = { who, look: { ...look }, job, ek, used: now(), dir0: DIRS.indexOf(dir), pre: 0, turn: 0 };
       this.people.set(who, P);
     }
+    P.live = now(); // 着がえる 前の すがた として だけ 出て いる 人（old）は かき足さない
     return P;
   }
 
@@ -195,8 +252,8 @@ export class HeroCache {
     const k = `${P.who}|${dir}|${act}`;
     let s = this.strips.get(k);
     if (!s) {
-      const n = frameCount(act, dir);
-      s = { k, P, dir, act, n, frames: new Array(n).fill(null), asked: new Set(), bad: new Set(), left: n, bytes: 0, used: 0, at: 0 };
+      const as = act === 'dash' ? 'run' : act, n = frameCount(as, dir);
+      s = { k, P, dir, act, as, n, frames: new Array(n).fill(null), asked: new Set(), bad: new Set(), left: n, bytes: 0, used: 0, at: 0 };
       this.strips.set(k, s);
     }
     return s;
@@ -206,7 +263,7 @@ export class HeroCache {
   near(P, s, dir, act, i) {
     const n = FRAMES[act];
     if (i >= n) i = 0; // まばたき: 目を あけた コマ
-    if (s.frames[i]) return s.frames[i];
+    if (s?.frames[i]) return s.frames[i];
     const pick = (fr, at) => {
       for (let d = 0; d <= n / 2; d++) {
         const f = fr[(at + d) % n] || fr[(at - d + n) % n];
@@ -214,7 +271,7 @@ export class HeroCache {
       }
       return null;
     };
-    const own = pick(s.frames, i);
+    const own = s && pick(s.frames, i);
     if (own) return own;
     const other = (a) => this.strips.get(`${P.who}|${dir}|${a}`)?.frames;
     if (act === 'idle') {
@@ -273,10 +330,32 @@ export class HeroCache {
     return n;
   }
 
-  next() { return this.extra.shift() || this.nextHero() || this.later.shift() || null; }
+  // now … 乗って いるのに 乗り物の 絵が 1まいも ない（vehicle-fine-cache.js）
+  next() { return (this.extra[0]?.now && this.extra.shift()) || this.nextUrgent() || this.extra.shift() || this.nextHero() || this.later.shift() || null; }
+  nextUrgent() {
+    const s = this.urgent;
+    this.urgent = null;
+    return s && this.strips.get(s.k) === s && now() - s.used < 400 ? this.pickFrame(s) : null;
+  }
+  // いま いる 人の ほかの 向きの 1まい（足の そろった 歩き: 立つ・歩く・走る どの かわりにも なる）
+  nextTurn(t) {
+    if (this.bytes > this.cap * 0.85) return null;
+    for (const P of this.people.values()) {
+      while (P.turn < 4 && t - P.live < 400) {
+        const dir = DIRS[(P.dir0 + P.turn++) % 4];
+        if (ACTS.some((a) => { const s = this.strips.get(`${P.who}|${dir}|${a}`); return s && (s.asked.size || s.left < s.n); })) continue;
+        const s = this.strip(P, dir, 'walk');
+        if (!s.used) s.used = t;
+        return { s, i: TURN_FRAME };
+      }
+    }
+    return null;
+  }
   // つぎに かく コマ: いま 出したい すじ（少ない ものから）→ いま いる 人の ほかの 向き・うごき
   nextHero() {
     const t = now();
+    const turn = this.nextTurn(t);
+    if (turn) return turn;
     let best = null, left = 0;
     for (const s of this.strips.values()) {
       const todo = s.left - s.asked.size;
@@ -288,7 +367,7 @@ export class HeroCache {
     if (this.bytes > this.cap * 0.85) return null;
     for (;;) {
       let P = null;
-      for (const q of this.people.values()) if (q.pre < (q.ride ? 16 : 12) && t - q.used < 1500 && (!P || q.pre < P.pre)) P = q;
+      for (const q of this.people.values()) if (q.pre < (q.ride ? 16 : 12) && t - q.live < 1500 && (!P || q.pre < P.pre)) P = q;
       if (!P) return null;
       const s = this.strip(P, DIRS[(P.dir0 + P.pre) % 4], (P.ride ? RIDE_ACTS : ACTS)[P.pre >> 2]);
       if (!s.used) s.used = t;
@@ -300,7 +379,7 @@ export class HeroCache {
 
   pickFrame(s) {
     // いま 出したい コマから 前へ とびとびに
-    const n = s.n, base = FRAMES[s.act];
+    const n = s.n, base = FRAMES[s.as];
     for (const o of ORDER) {
       const i = o >= base ? o : (o + (s.at < base ? s.at : 0)) % base;
       if (i < n && !s.frames[i] && !s.asked.has(i) && !s.bad.has(i)) return { s, i };
@@ -308,19 +387,21 @@ export class HeroCache {
     return null;
   }
 
-  jobOf({ s, i, mount }) {
+  jobOf({ s, i, mount, mon }) {
     if (mount) return { mount };
-    return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.act, i, res: this.res };
+    if (mon) return { mon }; // 魔物（mon-fine-cache.js）
+    return { look: s.P.look, job: s.P.job, ek: s.P.ek, dir: s.dir, act: s.as, i, res: this.res };
   }
 
   put(j, f) {
-    if (j.mount) { j.done(f); return; }
+    if (j.done) { j.done(f); return; }
     const { s, i } = j;
     s.asked.delete(i);
     // すてた すじ・こまかさが かわった あとに とどいた
     if (this.strips.get(s.k) !== s || f.res !== this.res || s.frames[i]) return;
     s.frames[i] = new HeroFrame(f);
-    if (s.act !== 'pose') this.fresh.push(s.frames[i]); // 乗る 姿勢は 乗り物の 絵に かさねる だけ
+    s.frames[i].strip = s;
+    if (s.act !== 'pose' && s.act !== 'dash') this.fresh.push(s.frames[i]); // 乗る 姿勢は 乗り物の 絵に かさねる だけ
     if (this.fresh.length > 600) this.fresh.splice(0, 300); // 2D では 送らない
     s.left--;
     const b = f.w * f.h * 4;
@@ -331,7 +412,7 @@ export class HeroCache {
   }
   // かけない コマ（まちがい）は とばす: 近い コマが 出る
   fail(j) {
-    if (j.mount) { j.done(null); return; }
+    if (j.done) { j.done(null); return; }
     const { s, i } = j;
     s.asked.delete(i); s.bad.add(i); s.left--;
   }
@@ -340,7 +421,7 @@ export class HeroCache {
     const t = now();
     // まず いま 画面に いない すがた。それでも おおければ 長く 使って いない すじ
     this.dropGone(t, 1000);
-    const old = [...this.strips.values()].filter((s) => t - s.used > 1000 && s.bytes).sort((a, b) => a.used - b.used);
+    const old = [...this.strips.values()].filter((s) => t - s.used > 1000 && t - (s.kept || 0) > 1000 && s.bytes).sort((a, b) => a.used - b.used);
     for (const s of old) {
       if (this.bytes <= this.cap * 0.8) break;
       this.drop(s);
@@ -356,7 +437,9 @@ export class HeroCache {
   clear() {
     for (const s of [...this.strips.values()]) this.drop(s);
     this.people.clear();
-    for (const [k, j] of this.jobs) if (!j.mount) this.jobs.delete(k);
+    this.last.clear();
+    this.urgent = null;
+    for (const [k, j] of this.jobs) if (!j.done) this.jobs.delete(k);
     this.fresh.length = 0;
     this.bytes = 0;
   }
@@ -388,7 +471,7 @@ export class HeroCache {
     try { this.worker?.terminate(); } catch { /* */ }
     this.worker = null;
     this.workerState = 'dead';
-    for (const j of this.jobs.values()) if (j.mount) this.extra.push(j); else j.s.asked.delete(j.i);
+    for (const j of this.jobs.values()) if (j.done) this.extra.push(j); else j.s.asked.delete(j.i);
     this.jobs.clear();
   }
   ask(j) {

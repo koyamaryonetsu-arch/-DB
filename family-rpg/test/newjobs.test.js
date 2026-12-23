@@ -168,6 +168,7 @@ test('とうるい: 敵の 持ち物を ぬすむ（1体に 1回）', () => {
   const hooks = { steal: () => '薬草' };
   const b = battle(hero('ballplayer', 'wood_bat'), ['pururin', 'pururin'], { hooks, lucky: true });
   const t = b.enemies[0];
+  t.hp = t.maxHp = 9999; // 2回目までに なかまが 倒さない ように
   const ev = act(b, { type: 'ability', id: 'bb_tourui', target: t.id });
   assert.ok(ev.lines.includes('ヒナは薬草をぬすんだ！'), ev.lines.join(' / '));
   const ev2 = act(b, { type: 'ability', id: 'bb_tourui', target: t.id });

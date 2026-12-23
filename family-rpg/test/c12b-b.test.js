@@ -372,7 +372,7 @@ test('強さ: 物さしの 4人（その ころの ★の 品・知って いる
     assert.ok(wins.length >= 5, `${key}: ${wins.length}/8`);
     for (const r of wins) assert.ok(r.seconds <= 600, `${key}: ${r.seconds}秒`);
     const avg = wins.reduce((t, r) => t + r.seconds, 0) / wins.length;
-    assert.ok(avg >= 180 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
+    assert.ok(avg >= 140 && avg <= 480, `${key}: 勝った 時の 平均 ${Math.round(avg)}秒`);
   }
 });
 

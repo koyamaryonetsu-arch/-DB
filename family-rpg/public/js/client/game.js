@@ -30,6 +30,7 @@ import { C10bHud } from './c10b-view.js';
 import { C10cHud } from './c10c-view.js';
 import { HuntButton } from './ui/sources.js';
 import { reportError } from './errlog.js';
+import { frameSeen } from './frame-meter.js';
 // 第51回 B: 家族のけいじ板（ui/family-board.js）
 import { onBoardMsg, boardOnEnter } from './ui/family-board.js';
 // 第67回 C班: モンスター闘技場の その場の 対戦（申しこみの まど・受付の 選びしにも 足す）
@@ -37,6 +38,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第117回 T班: 第75回・第89回の 宝の地図が いっぱいの ときに どれを 捨てるか 聞く まど（'tmAsk'）は なくした（持てる 地図は 99まい）
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
+import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
 
 export class Game {
   constructor(net) {
@@ -142,6 +144,7 @@ export class Game {
     let last = performance.now();
     const loop = (t) => {
       const dt = Math.min(50, t - last);
+      frameSeen(t - last);
       last = t;
       try {
         this.frame(dt);
@@ -171,7 +174,7 @@ export class Game {
     }
   }
 
-  // 家族サーバーに つながらない（PCが 止まった など）: ひとりで遊ぶサイトを 案内する
+  // 家族サーバーに つながらない（PCが 止まった など）: 案内を 出す
   onNetStatus(st) {
     if (st === 'ok') {
       clearTimeout(this.downTimer);
@@ -185,7 +188,7 @@ export class Game {
     this.watchDown();
   }
 
-  // 家族サーバーに つながらない まま しばらく たったら、ひとりで遊ぶサイトへの 案内を 出す
+  // 家族サーバーに つながらない まま しばらく たったら、案内を 出す
   // （ゲームの 中では 長めに 待つ。スマホの 画面が 消えていた 間は 数えない）
   watchDown() {
     clearTimeout(this.downTimer);
@@ -421,6 +424,11 @@ export class Game {
 
   // ───────────── メッセージ ─────────────
   async onMessage(m) {
+    if (m.t === 'self') {
+      const char = unpackSelf(m.char, this.me);
+      if (!char) return this.net.send({ t: 'selfAll' });
+      m.char = char;
+    }
     for (const w of [...this.waiters]) w(m);
     switch (m.t) {
       case '_open':
