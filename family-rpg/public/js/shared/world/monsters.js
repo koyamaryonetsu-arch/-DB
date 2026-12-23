@@ -291,7 +291,7 @@ function canStand(map, x, y, zone) {
 export function symbolSnapshot(ms, night = false) {
   const out = [];
   for (const s of ms.symbols.values()) {
-    if (s.busy || !symbolVisible(s, night)) continue;
+    if ((s.busy && !s.nuTalk) || !symbolVisible(s, night)) continue; // nuTalk … 幻の主に 話しかけて いる 間（world/nushi.js）は 見えた まま
     // 第64回 ⑥a: いっしょに いる 群れの 魔物（すがたと ちがう 魔物が いる ときだけ。フィールドで さがす 魔物を 赤く 光らせる）
     const gs = Array.isArray(s.group) ? [...new Set(s.group.map((g) => (Array.isArray(g) ? g[0] : g)).filter((g) => g && g !== s.sp))] : [];
     // より道 2.0: 手配の 魔物（w … 光の 色。画面が 少し 大きく 光らせる。world/quests-v2.js）

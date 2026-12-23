@@ -4,6 +4,7 @@
 //     受けなくても 出る（章の クリアの 後 だけ）・夜に その 場所を 歩いて いると まれに 出る・ふれると「戦う／はなれる」
 // ・会いやすさ: その わくの 中を 夜に 歩いた 時間を ためて（nuWalk。夜が 明けても、のこる）、きめた 時間（NUSHI_WAIT の 間で くじ）に なったら
 //     近くに 出る。1日の 夜は 5分なので、3晩（15分）歩けば 1回は 会える。出た 時は「ただならぬ気配がする…」の お知らせ
+// ・「離れる」を えらんだ・逃げた 後は、その 人が 主から 離れるまで（または REST_MS）もう たずねない（rest・restTick）。話して いる 間も 主は 地図に 見える（sym.nuTalk）
 // ・しばらく だれも 近よらないと 消える（また 歩いた 時間を ためる）。朝に なっても 消える
 // ・戦い: にげられる（かならず。encounters の sureFlee）。いっしょに いる 家族は みんなで（とちゅうから 入った 人も）
 // ・勝つと、まだ もって いない 人 みんなに「しるし」を 1つ（char.flags の nu_<id>）。2回目からは ふつうの 落とし物・経験値だけ
@@ -24,6 +25,9 @@ export const NUSHI_WAIT = [60 * 1000, 9 * 60 * 1000];
 // 出てから、だれも 近く（NEAR マス）に いない 時間が これだけ つづくと 消える
 export const NUSHI_STAY_MS = 100 * 1000;
 const NEAR = 12;
+// 離れた 後: 主から これだけ（マス）離れて、自分も 動いたら、また 会える
+export const REST_MS = 60 * 1000;
+const REST_FAR = 3;
 
 const BY_MAP = {};
 for (const n of NUSHI) (BY_MAP[n.map] = BY_MAP[n.map] || []).push(n);
@@ -52,6 +56,7 @@ export function nushiTick(world, ms, players, dt) {
     if (!p.busy && p.nuX !== undefined && (p.nuX !== p.x || p.nuY !== p.y)) p.nuGo = true;
     p.nuX = p.x; p.nuY = p.y;
   }
+  for (const n of list) restTick(ms.symbols.get(nushiSym(n)), players, dt);
   ms.nuT = (ms.nuT || 0) + dt;
   if (ms.nuT < NUSHI_TICK_MS) return;
   const step = ms.nuT;
@@ -62,7 +67,7 @@ export function nushiTick(world, ms, players, dt) {
     if (sym) {
       if (sym.busy) {
         // 戦いが おわった（にげた・はなれた・負けた）: また うごく
-        if (!runAlive(world, sym.nuRun)) { sym.busy = false; sym.stun = 6000; sym.nuRun = null; sym.nuLone = 0; }
+        if (!runAlive(world, sym.nuRun)) { sym.busy = sym.nuTalk = false; sym.stun = 6000; sym.nuRun = null; sym.nuLone = 0; }
         continue;
       }
       const near = here.some((p) => Math.hypot(p.x - sym.x, p.y - sym.y) < NEAR);
@@ -122,6 +127,21 @@ export function spawnNushi(world, ms, n, here = []) {
   return sym;
 }
 
+// 「離れる」・逃げた・負けた: この 主は、この 人たちに しばらく 声を かけない
+function rest(run, n) {
+  const sym = mapState(run.world, n.map).symbols.get(nushiSym(n));
+  if (!sym) return;
+  for (const m of run.everyone) (sym.nuRest ||= new Map()).set(m.id, { t: REST_MS, x: m.x, y: m.y });
+}
+function restTick(sym, players, dt) {
+  if (!sym?.nuRest || sym.busy) return;
+  for (const [sid, r] of sym.nuRest) {
+    const p = players.find((q) => q.id === sid);
+    r.t -= dt;
+    if (!p || r.t <= 0 || (Math.hypot(p.x - sym.x, p.y - sym.y) > REST_FAR && Math.hypot(p.x - r.x, p.y - r.y) > 1)) sym.nuRest.delete(sid);
+  }
+}
+
 // その 人に 送る 魔物（主は、章を クリア して いる 人だけに 見える）
 export function nushiSyms(world, p, syms) {
   if (!syms.some((x) => NUSHI_BY_SYM[x.id])) return syms;
@@ -131,7 +151,7 @@ export function nushiSyms(world, p, syms) {
 // ふれた（world.js の onTouch）: ひとこと → 戦う／はなれる
 export function nushiTouch(world, s, sym) {
   const n = NUSHI_BY_SYM[sym.id];
-  if (!n || sym.busy || !nushiOpen(world, s, n)) return false;
+  if (!n || sym.busy || sym.nuRest?.has(s.id) || !nushiOpen(world, s, n)) return false;
   const parts = [s];
   for (const sid of partyOf(world, s)?.members || []) {
     const m = world.sessions.get(sid);
@@ -139,7 +159,7 @@ export function nushiTouch(world, s, sym) {
   }
   const run = new ScriptRun(world, s, parts, nushiSteps(n), { scriptId: `nushi_${n.id}`, owner: s });
   run.start();
-  sym.busy = true;
+  sym.busy = sym.nuTalk = true;
   sym.nuRun = s.runId || run.id || null;
   return true;
 }
@@ -160,7 +180,7 @@ export function nushiSteps(n) {
     ['say', null, `夜の闇の中に、${f.name}がいる。\n（とても強そうだ。めやすは、Lv${f.lv}くらい）`],
     ['choice', `${f.name}と戦う？`, ['戦う', '離れる'], [
       [['call', (run) => fight(run, n)]],
-      [['say', null, 'そっと、その場を離れた。'], ['call', (run) => { for (const m of run.everyone) m.invuln = Math.max(m.invuln || 0, 5000); }]],
+      [['say', null, 'そっと、その場を離れた。'], ['call', (run) => { for (const m of run.everyone) m.invuln = Math.max(m.invuln || 0, 5000); rest(run, n); }]],
     ]],
   ];
 }
@@ -169,9 +189,11 @@ async function fight(run, n) {
   const r = await run.flush();
   if (r?.aborted) return run.abort();
   let b = null;
+  const at = mapState(world, n.map).symbols.get(nushiSym(n));
+  if (at) at.nuTalk = false; // 戦いの 間は ほかの 人からも 見えない（ふつうの 魔物と おなじ）
   const res = await startFixedBattle(world, run.init, run.everyone, nushiEnc(n), { setup: (x) => { b = x; } });
   run.lastBattle = res;
-  if (res !== 'win') return run.abort();
+  if (res !== 'win') { rest(run, n); return run.abort(); }
   mapState(world, n.map).symbols.delete(nushiSym(n));
   // いっしょに 戦った 人 みんな（とちゅうから 入った 人も）
   const who = new Set(run.everyone);
