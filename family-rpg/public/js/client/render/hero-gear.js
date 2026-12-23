@@ -406,6 +406,8 @@ function drawWeaponNow(cv, P, A, W0, g) {
   const [hx, hy] = A.hand;
   const F = frame(hx, hy, ang);
   const outward = P.side ? P.facing : (P.back ? 1 : -1); // そとがわ（b の ＋ / －）
+  // こまかい 剣（res 8。hero-fine-gear.js）。★の かざりは おなじ
+  if (cv.fine?.sword) return oldOrnate(cv, F, W, cv.fine.sword(cv, F, W), outward);
   if (isNewLook(W) && drawR88aLook(cv, F, W, outward)) return;
   if (isNewLook(W)) return NEW_DRAW[W.cat](cv, F, W, outward);
   const id = drawOldShape(cv, P, F, W, outward);
@@ -1376,6 +1378,12 @@ export function drawShield(cv, P, A, S) {
   if (P.back) { cx = 16 + A.s * ((S.big ? 6.2 : 5.9) - (P.slim ? 1 : 0)); cy = 28.2; } else if (!P.side) cx += A.s * 0.9; // うしろむき: からだの まえに かまえた 盾の、そとの はし
   if (S.kind === 'case') return briefcase(cv, P, A);
   if (S.kind === 'plaque') return plaque(cv, P, A, S, cx, cy, sx);
+  if (cv.fine?.shield) {
+    // こまかい 盾（res 8。hero-fine-gear.js）
+    const back = P.back || (P.side && !A.near), r = cv.fine.shield(cv, P, A, S, cx, cy, sx);
+    if (back) shieldBackOrnate(cv, S, r.pts, cx, cy, sx, P); else shieldOrnate(cv, S, r.id, r.pts, cx, cy, sx, P);
+    return;
+  }
   const pts = shieldOutline(S.kind, z).map(([u, v]) => [cx + u * sx, cy + v]);
   // よこむきの おく: たての うら（うしろむきでは hero.js が からだの むこうに かくので、ふちと うらの はしだけ 見える）
   if (P.back || (P.side && !A.near)) {

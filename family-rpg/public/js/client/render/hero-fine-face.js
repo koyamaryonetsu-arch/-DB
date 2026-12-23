@@ -1,4 +1,4 @@
-// 主人公の こまかい かお（見本。res 8 せんよう）
+// 主人公の こまかい かお（res 8 せんよう）
 //   目の 形（FACES の 6つ）と 表情（EXPRESSIONS の 6つ）を べつべつの 部品に して、くみあわせて つかう
 //   表情は「まゆ・目の あけかた・口・ほお」だけを かえる。目の 形そのものは 顔の ものを そのまま つかう
 import { mixC } from './hero-raster.js';
@@ -201,10 +201,18 @@ const X_SIDE = {
   pain: { a: ['.....kKK', '..kKKKK.', 'KKKKk...', '..kKKKK.', '.....kKK'], hi: [], closed: true },
 };
 
-export function finePal(iris) {
+// skin: はだの 6だんかい  fire: もえる 目（ひかりが 黄色・あかるい 所が オレンジ）
+const pals = new Map();
+export function finePal(iris, skin, fire) {
+  const key = iris + skin[1] + (fire ? 1 : 0);
+  let v = pals.get(key);
+  if (!v) { v = makePal(iris, skin); if (fire) Object.assign(v, { J: '#ff9a2a', L: '#ffd23a', W: '#fff27a' }); pals.set(key, v); }
+  return v;
+}
+function makePal(iris, skin) {
   return {
-    K: '#1c1428', k: mixC('#5a3a46', '#a8705c', 0.25), S: '#fbf6f6', s: '#cdbfd2',
-    D: mixC(iris, '#150e28', 0.62), I: mixC(iris, '#1c1440', 0.15), J: mixC(iris, '#b8a8ff', 0.34), L: mixC(iris, '#e6dcff', 0.62), P: '#130c22', W: '#ffffff',
+    K: '#1c1428', k: mixC(skin[0], '#3a2030', 0.38), S: '#fbf6f6', s: '#cdbfd2',
+    D: mixC(iris, '#150e28', 0.55), I: mixC(iris, '#1c1440', 0.06), J: mixC(iris, '#ffffff', 0.3), L: mixC(iris, '#ffffff', 0.6), P: '#130c22', W: '#ffffff',
   };
 }
 
@@ -245,7 +253,7 @@ function wide(e, side) {
     for (let x = 0; x < W; x++) {
       const d = Math.hypot((x - (side ? (W - 1) / 2 : cx)) / (W / 2), (y - cy) / (Hh / 2));
       const p = Math.hypot((x - cx) / (W * 0.27), (y - cy - 0.4) / (Hh * 0.27));
-      r += d > 1.02 ? '.' : d > 0.78 ? (y < cy ? 'K' : 'k') : p < 0.6 ? 'P' : p < 1.05 ? (y < cy ? 'D' : 'J') : 'S';
+      r += d > 1.02 ? '.' : d > 0.78 ? (y < cy ? 'K' : 'k') : p < 0.8 ? 'P' : p < 1.12 ? (y < cy ? 'D' : 'I') : 'S';
     }
     out.push(r);
   }
@@ -284,6 +292,8 @@ const MOUTH = {
   calm: ['.m....m.', '..MMMM..', '...mm...'],
   brave: ['MMMMMMMMMMMM', 'MWWWWWWWWWWM', '.MRRRRRRRRM.', '.MRRTTTTRRM.', '..MRTTTTRM..', '...MMMMMM...'],
 };
+// 大きな わらい顔（はが 見える。ニカ）
+const GRIN = ['MM..........MM', '.MWWWWWWWWWWM.', '.MWWWWWWWWWWM.', '..MRRRRRRRRM..', '...MMTTTTMM...', '.....MMMM.....'];
 const MOUTH_X = {
   laugh: ['MMMMMMMMMMMMMM', 'MWWWWWWWWWWWWM', '.MRRRRRRRRRRM.', '.MRRRRRRRRRRM.', '..MRRTTTTRRM..', '...MTTTTTTM...', '....MMMMMM....'],
   surprise: ['..MMMM..', '.MRRRRM.', 'MRRRRRRM', 'MRRRRRRM', 'MRRTTRRM', '.MTTTTM.', '..MMMM..'],
@@ -302,24 +312,40 @@ const MOUTH_SX = {
 
 // face: FACES の id  expr: EXPRESSIONS の id  b: まばたき
 // layer: 'face'（かみの した） / 'brow'（まゆ。まえがみの すきまから 見える ように、かみの うえに かく）
-export function drawFineFace(cv, H, layer, { face = 'std', expr = 'normal', b = 0, iris = '#4a3a7a', skin, brow = '#2a1e34' }) {
-  const side = !!H.facing0;
-  const pal = finePal(iris);
+// fem: まつげ・くちびる・ほお  tired: おもい まぶたと くま  fire: もえる 目  grin: ニカッと わらう  brow: null なら まゆ なし
+export function drawFineFace(cv, H, layer, { face = 'std', expr = 'normal', b = 0, iris = '#4a3a7a', skin, brow = '#2a1e34', fem = false, tired = false, fire = false, grin = false }) {
+  if (layer === 'brow' && !brow) return;
+  const side = !!H.side;
+  const pal = finePal(iris, skin, fire);
   const x0 = expr !== 'normal';
-  const e = eyeFor(face, expr, b, side);
+  let e = eyeFor(face, expr, b, side);
+  if (tired && !e.closed && !b && !x0) e = { a: lids(e.a, 2, 3), hi: e.hi.map(([x, y, w, h], i) => (i ? [x, y, w, h] : [x, y + 2, w, Math.max(1, h - 1)])), closed: false };
   const w = e.a[0].length, h = e.a.length;
-  const line = mixC('#7a2e34', '#a8484e', 0.4);
+  const deep = parseInt(skin[3].slice(1, 3), 16) < 0xc0; // こい はだ: 口の 線も こく（見える ように）
+  const line = deep ? (fem ? '#701c34' : '#4a1a22') : fem ? '#a83a4c' : mixC(mixC('#7a2e34', '#a8484e', 0.4), skin[0], 0.2);
   const mp = { M: line, m: mixC(line, skin[3], 0.5), R: '#7a2030', T: '#e87a7e', W: '#ffffff' };
-  const br0 = BROW[face] || BROW.std, bx = BROW_X[expr];
+  const br0 = fire && !x0 ? [4, -2, -1, 3] : BROW[face] || BROW.std, bx = BROW_X[expr];
   // 表情の まゆは、顔の まゆに たす（つりまゆの 人が 悲しむと、すこしだけ 下がる）
-  const br = bx ? [bx[0] + br0[0] * 0.4, bx[1] + br0[1] * 0.4, bx[2] || br0[2], br0[3] + bx[3]] : br0;
+  let br = bx ? [bx[0] + br0[0] * 0.4, bx[1] + br0[1] * 0.4, bx[2] || br0[2], br0[3] + bx[3]] : br0;
+  if (fem && br[3] > 1) br = [br[0] - 0.5, br[1], br[2] - 0.3, br[3] - 0.6]; // すこし ほそい まゆ
   const LW = expr === 'laugh' || (face === 'smile' && !x0);
   const cy = cv.Y(H.y + 1.65) + (LW ? 1 : 0);
   cv.part({ ol: 'none', cast: false });
   // ── ほお ──
-  const rosy = expr === 'laugh' ? 0.5 : expr === 'angry' ? 0.42 : face === 'round' || face === 'smile' ? 0.42 : 0.26;
+  const rosy = expr === 'laugh' ? 0.5 : expr === 'angry' ? 0.42 : face === 'round' || face === 'smile' ? 0.42 : fem ? 0.4 : 0.26;
+  const kuma = mixC(skin[1], '#5a3a72', 0.4);
   const eye = (ox, flip) => {
-    cv.stamp(ox, cy - (h >> 1), e.a, pal, flip);
+    const top = cy - (h >> 1);
+    if (tired) for (let i = 1; i < w - 1; i++) { cv.px(ox + i, top + h, kuma); if (i > 2 && i < w - 3) cv.px(ox + i, top + h + 1, mixC(kuma, skin[3], 0.5)); }
+    cv.stamp(ox, top, e.a, pal, flip);
+    if (fem && b < 2 && expr !== 'sad') {
+      // まつげ: 目じりの うえに はねる 3ドット（まえは 目じりが そと、よこは うしろ）
+      const outL = side ? false : true, row = e.a.findIndex((r) => r[outL ? 0 : w - 1] === 'K' || r[outL ? 1 : w - 2] === 'K');
+      if (row >= 0) {
+        const at = (d, y) => { const q = outL ? -d : w - 1 + d; cv.px(ox + (flip ? w - 1 - q : q), top + y, pal.K); };
+        at(0, row); at(1, row); at(1, row - 1); at(2, row - 1); at(2, row - 2);
+      }
+    }
     for (const [x1, y, a, c] of e.hi) {
       // よこがおの はんてん: ひとみも はんたいがわに うつる
       const x = side && flip ? w - x1 - a - 1 : x1;
@@ -357,7 +383,7 @@ export function drawFineFace(cv, H, layer, { face = 'std', expr = 'normal', b = 
     // はな
     const nx = cv.X(H.x), ny = cv.Y(H.y + 3.35);
     cv.px(nx, ny, skin[2]); cv.px(nx + 1, ny, skin[1]); cv.px(nx, ny + 1, skin[1]); cv.px(nx - 1, ny + 1, skin[2]); cv.px(nx - 1, ny - 1, skin[5]);
-    const m = (x0 && MOUTH_X[expr]) || MOUTH[face] || MOUTH.std;
+    const m = grin && !x0 ? GRIN : (x0 && MOUTH_X[expr]) || MOUTH[face] || MOUTH.std;
     cv.stamp(nx - (m[0].length >> 1), cv.Y(H.y + 4.75) - (m.length > 4 ? 1 : 0), m, mp);
     return;
   }
@@ -367,9 +393,28 @@ export function drawFineFace(cv, H, layer, { face = 'std', expr = 'normal', b = 
   eye(F < 0 ? ex - (w >> 1) : ex - Math.ceil(w / 2) + 1, F > 0);
   if (expr === 'sad') tear(cv, cv.X(H.X(H.rx - 2.2)), cy + (h >> 1) - 1);
   if (expr === 'pain') tear(cv, cv.X(H.X(H.rx - 3.6)), cy + 1);
-  const m = (x0 && MOUTH_SX[expr]) || MOUTH_S[face] || MOUTH_S.std;
+  const m = grin && !x0 ? MOUTH_SX.laugh : (x0 && MOUTH_SX[expr]) || MOUTH_S[face] || MOUTH_S.std;
   const mx = cv.X(H.X(H.rx - 0.28));
   cv.stamp(F < 0 ? mx : mx - m[0].length + 1, cv.Y(H.y + 4.7) - (m.length > 3 ? 1 : 0), m, mp, F > 0);
+}
+// めがね（部長・社長など）。まるみの ある ほそい わくと、レンズの ひかり
+export function fineGlasses(cv, H, c = '#2a2438') {
+  const side = !!H.side, cy = cv.Y(H.y + 1.65), lit = mixC(c, '#b8b4d8', 0.5);
+  cv.part({ ol: 'none', cast: false });
+  const lens = (x, w, h) => {
+    for (let i = -w + 2; i <= w - 2; i++) { cv.px(x + i, cy - h, c); cv.px(x + i, cy - h + 1, i < 0 ? lit : c); cv.px(x + i, cy + h, c); }
+    for (let j = -h + 2; j <= h - 2; j++) { cv.px(x - w, cy + j, c); cv.px(x + w, cy + j, c); }
+    for (const [i, j] of [[-w + 1, -h + 1], [w - 1, -h + 1], [-w + 1, h - 1], [w - 1, h - 1]]) cv.px(x + i, cy + j, c);
+    for (let i = 0; i < 4; i++) cv.px(x - w + 2 + i, cy - h + 5 - i, '#eaf6ff');
+  };
+  if (side) {
+    const F = H.facing, x = cv.X(H.X(H.rx - 1.75));
+    lens(x, 6, 7);
+    for (const d of [2, 3]) cv.line(x - F * 6, cy - d, cv.X(H.X(-0.6)), cy - 3, c);
+    return;
+  }
+  for (const s of [-1, 1]) { const x = cv.X(H.x + s * 2.98); lens(x, 9, 7); cv.line(x + s * 9, cy - 2, cv.X(H.x + s * 7.0), cy - 3, c); }
+  for (const d of [2, 3]) cv.line(cv.X(H.x) - 5, cy - d, cv.X(H.x) + 5, cy - d, c);
 }
 function tear(cv, x, y) {
   cv.stamp(x - 1, y, ['.T.', 'TWT', 'TTC', '.C.'], { T: '#9adcff', W: '#ffffff', C: '#5aa8e0' });

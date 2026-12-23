@@ -41,6 +41,7 @@ function inspect(img) {
       if (a === 0) continue;
       n++;
       if (y === 0 || x === 0 || x === w - 1) edge = true;
+      if (img.res === 8 && a === 185) continue; // こまかい 絵の 外の りんかく（2ドットめは すける。hero-fine-canvas.js）
       if (a < 255) { semi++; continue; }
       const c = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2];
       cols.add(c);
@@ -54,7 +55,7 @@ function checkImg(img, what) {
   const r = inspect(img);
   assert.ok(r.n > img.w * img.h * 0.12, `${what} が かけている`);
   assert.ok(!r.edge, `${what} が ふちに さわる`);
-  assert.ok(r.colors <= 120, `${what} の いろが おおすぎる（${r.colors}）`);
+  assert.ok(r.colors <= (img.res === 8 ? 240 : 120), `${what} の いろが おおすぎる（${r.colors}）`);
   assert.ok(r.rimOut >= 0.45, `${what} の りんかくが たりない（${r.rimOut.toFixed(2)}）`);
   assert.equal(r.semi, 0, `${what} に すける ピクセル`);
   return r;
