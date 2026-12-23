@@ -5,7 +5,7 @@ import { crystal } from './mon-fine-beast.js';
 
 const gold = tone('gold');
 // 竜の よこ顔（ひたいの かど・もりあがった はなの あな）と、ほおの ひれ
-const SNOUT = [[-19.4, 3.4], [-21, -0.4], [-19.6, -4.6], [-15.6, -5.6], [-11.4, -3.4], [-7, -5.4], [-5, -9.6], [0, -12], [6, -11.6], [11, -7.6], [12.8, -0.6], [10.6, 6.6], [4.8, 9.6], [-1.6, 7.6], [-6, 5], [-13, 4.8]];
+export const SNOUT = [[-19.4, 3.4], [-21, -0.4], [-19.6, -4.6], [-15.6, -5.6], [-11.4, -3.4], [-7, -5.4], [-5, -9.6], [0, -12], [6, -11.6], [11, -7.6], [12.8, -0.6], [10.6, 6.6], [4.8, 9.6], [-1.6, 7.6], [-6, 5], [-13, 4.8]];
 const nostril = (cv, T, id, c) => { const p = T([-17.8, -2.4]); cv.part({ ol: 'none', cast: false }); dot(cv, p[0], p[1], 1.5 * T.s, 0.8 * T.s, c, -0.5); cv.crease(T.all([[-20, -3], [-17.6, -4.6], [-15, -3]]), 0.5 * T.s, 0.3, { parts: [id] }); cv.crease(T.all([[-8, -4.6], [-11.6, -1.6], [-15, 0]]), 0.6 * T.s, -0.22, { parts: [id] }); };
 function sideFin(cv, T, S, web, bone) { const e = S.ear * 1.6 + S.hurt * 3, tips = [[25, -8 + e], [27, 1 + e], [21, 9 + e]]; cv.part({ ol: 'line', cast: true }); cv.poly(T.all([[7, -5], tips[0], [19, -2 + e], tips[1], [17, 5 + e], tips[2], [7, 6]]), web, { n: 'sphere', cx: 0.6 }); for (const t of tips) { cv.part({ ol: 'soft', cast: false }); lock(cv, T([7, 0]), T([15, t[1] * 0.5]), T(t), 1.5 * T.s, bone, { tip: 0.3, ol: 'soft' }); } }
 // せなかの とげの ならび
