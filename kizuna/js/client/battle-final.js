@@ -6,8 +6,8 @@
 
 
 
-import { el } from './ui/dom.js?v=920969a41edb';
-import { battleBackground } from './render/battlefx.js?v=920969a41edb';
+import { el } from './ui/dom.js?v=bcf5f347c9f8';
+import { battleBackground } from './render/battlefx.js?v=bcf5f347c9f8';
 
 const N2 = 'nocto_2';
 const SL = 'solitus';

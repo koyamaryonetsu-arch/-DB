@@ -5,7 +5,7 @@
 
 
 
-import { mix } from './pixel.js?v=920969a41edb';
+import { mix } from './pixel.js?v=bcf5f347c9f8';
 
 const BW = 256, BH = 144;
 

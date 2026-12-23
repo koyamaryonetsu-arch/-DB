@@ -8,9 +8,9 @@
 
 
 
-import { fit, spark, bez, flame } from './ch3-draw.js?v=920969a41edb';
+import { fit, spark, bez, flame } from './ch3-draw.js?v=bcf5f347c9f8';
 
-import { addC8rArt } from './c8r-art.js?v=920969a41edb';
+import { addC8rArt } from './c8r-art.js?v=bcf5f347c9f8';
 
 const EYE = ['#ffffff', '#1a1026'];
 

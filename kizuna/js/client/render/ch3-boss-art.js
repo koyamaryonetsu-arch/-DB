@@ -1,7 +1,7 @@
 
 
 
-import { fit, spark, flame, bez, taper } from './ch3-draw.js?v=920969a41edb';
+import { fit, spark, flame, bez, taper } from './ch3-draw.js?v=bcf5f347c9f8';
 
 
 

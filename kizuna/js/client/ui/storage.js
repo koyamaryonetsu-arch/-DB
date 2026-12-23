@@ -5,18 +5,18 @@
 
 
 
-import { el, esc, askText } from './dom.js?v=920969a41edb';
-import { Counter } from './counter.js?v=920969a41edb';
-import { request } from './shop.js?v=920969a41edb';
-import { faceURL } from '../field.js?v=920969a41edb';
-import { boardIconURL } from '../render/boards.js?v=920969a41edb';
-import { MONSTERS } from '../../shared/data/monsters.js?v=920969a41edb';
+import { el, esc, askText } from './dom.js?v=bcf5f347c9f8';
+import { Counter } from './counter.js?v=bcf5f347c9f8';
+import { request } from './shop.js?v=bcf5f347c9f8';
+import { faceURL } from '../field.js?v=bcf5f347c9f8';
+import { boardIconURL } from '../render/boards.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../../shared/data/monsters.js?v=bcf5f347c9f8';
 
-import { statBox, skillLine } from './mon-stats.js?v=920969a41edb';
-import { colorMon } from '../../shared/data/variants.js?v=920969a41edb';
-import { RANKS } from '../../shared/data/companions.js?v=920969a41edb';
-import { storageView, storageSortName, nextStorageSort, rankOfSp } from '../../shared/storage-view.js?v=920969a41edb';
-import { storageSortPref, setStorageSortPref } from '../prefs.js?v=920969a41edb';
+import { statBox, skillLine } from './mon-stats.js?v=bcf5f347c9f8';
+import { colorMon } from '../../shared/data/variants.js?v=bcf5f347c9f8';
+import { RANKS } from '../../shared/data/companions.js?v=bcf5f347c9f8';
+import { storageView, storageSortName, nextStorageSort, rankOfSp } from '../../shared/storage-view.js?v=bcf5f347c9f8';
+import { storageSortPref, setStorageSortPref } from '../prefs.js?v=bcf5f347c9f8';
 
 const AGAIN = 'ほかにもご用はある？';
 

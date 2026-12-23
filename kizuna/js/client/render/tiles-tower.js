@@ -6,8 +6,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=920969a41edb';
-import { prand, shade } from './pixel.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
+import { prand, shade } from './pixel.js?v=bcf5f347c9f8';
 
 
 const ST = { base: '#6e7488', light: '#8e94aa', dark: '#525870', line: '#424760' };

@@ -6,12 +6,12 @@
 
 
 
-import { TILE_INFO, T } from '../shared/tiles.js?v=920969a41edb';
-import { effectiveTile } from '../shared/maps/index.js?v=920969a41edb';
-import { C10B_WATER_NAMES, C10B_WATER_START, C10B_NOISE_MAX, C10B_ALERT_NEAR } from '../shared/maps/c10b-flags.js?v=920969a41edb';
-import { watchedCells10b, activeOwls10b, owlDir10b } from '../shared/maps/c10b-sneak.js?v=920969a41edb';
-import { TS } from './render/tiles.js?v=920969a41edb';
-import { el } from './ui/dom.js?v=920969a41edb';
+import { TILE_INFO, T } from '../shared/tiles.js?v=bcf5f347c9f8';
+import { effectiveTile } from '../shared/maps/index.js?v=bcf5f347c9f8';
+import { C10B_WATER_NAMES, C10B_WATER_START, C10B_NOISE_MAX, C10B_ALERT_NEAR } from '../shared/maps/c10b-flags.js?v=bcf5f347c9f8';
+import { watchedCells10b, activeOwls10b, owlDir10b } from '../shared/maps/c10b-sneak.js?v=bcf5f347c9f8';
+import { TS } from './render/tiles.js?v=bcf5f347c9f8';
+import { el } from './ui/dom.js?v=bcf5f347c9f8';
 
 
 export function noteC10bSnap(field, d) {

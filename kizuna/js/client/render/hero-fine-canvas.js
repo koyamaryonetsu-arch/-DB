@@ -1,8 +1,8 @@
 
 
 
-import { mat, matInfo, mixC, mixI, ramp, toHex, hex, OUTLINE } from './hero-raster.js?v=920969a41edb';
-import { MotionCanvas } from './hero-motion.js?v=920969a41edb';
+import { mat, matInfo, mixC, mixI, ramp, toHex, hex, OUTLINE } from './hero-raster.js?v=bcf5f347c9f8';
+import { MotionCanvas } from './hero-motion.js?v=bcf5f347c9f8';
 
 export const FINE_RES = 8;
 const LX = -0.48, LY = -0.62, LZ = 0.62;

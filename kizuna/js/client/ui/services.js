@@ -1,59 +1,59 @@
 
-import { statBox, skillLine } from './mon-stats.js?v=920969a41edb';
-import './r135-f4-css.js?v=920969a41edb';
-import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=920969a41edb';
+import { statBox, skillLine } from './mon-stats.js?v=bcf5f347c9f8';
+import './r135-f4-css.js?v=bcf5f347c9f8';
+import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js?v=bcf5f347c9f8';
 
-import './r106-css.js?v=920969a41edb';
-import { ITEMS } from '../../shared/data/items.js?v=920969a41edb';
-import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=920969a41edb';
-import { ABILITIES } from '../../shared/data/abilities.js?v=920969a41edb';
-import { abilityFor } from '../../shared/ability-label.js?v=920969a41edb';
-import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=920969a41edb';
-import { salonUI } from './salon.js?v=920969a41edb';
-import { vehicleShopUI } from './vehicles.js?v=920969a41edb';
-import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=920969a41edb';
-import { TRIALS } from '../../shared/data/job-trials.js?v=920969a41edb';
+import './r106-css.js?v=bcf5f347c9f8';
+import { ITEMS } from '../../shared/data/items.js?v=bcf5f347c9f8';
+import { SUPER_ORDER, LEGEND_ORDER, TIER_ORDERS, TIER_NAMES, JOB_MAX_LEVEL, JOB_TOP_LEVEL, jobReqText, jobReqSets, jobBodyOk, BODY_NAMES, superMasteredCount } from '../../shared/data/jobs.js?v=bcf5f347c9f8';
+import { ABILITIES } from '../../shared/data/abilities.js?v=bcf5f347c9f8';
+import { abilityFor } from '../../shared/ability-label.js?v=bcf5f347c9f8';
+import { jobFor, jobLabel, jobHint } from '../../shared/job-label.js?v=bcf5f347c9f8';
+import { salonUI } from './salon.js?v=bcf5f347c9f8';
+import { vehicleShopUI } from './vehicles.js?v=bcf5f347c9f8';
+import { itemCount, learnedAbilities, jobUnlocked, jobProgress, jobKnown, jobMastered, canEquip } from '../../shared/stats.js?v=bcf5f347c9f8';
+import { TRIALS } from '../../shared/data/job-trials.js?v=bcf5f347c9f8';
 
-import { bonusBox } from './job-bonus-view.js?v=920969a41edb';
-import { MONSTERS } from '../../shared/data/monsters.js?v=920969a41edb';
+import { bonusBox } from './job-bonus-view.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../../shared/data/monsters.js?v=bcf5f347c9f8';
 
-import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=920969a41edb';
+import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js?v=bcf5f347c9f8';
 
-import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=920969a41edb';
-import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=920969a41edb';
-import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=920969a41edb';
-import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=920969a41edb';
-import { TACTICS } from '../../shared/ai.js?v=920969a41edb';
-import { itemDetail, gearText } from './info.js?v=920969a41edb';
-import { followerSprite, faceURL } from '../field.js?v=920969a41edb';
-import { heroStill } from '../render/hero-preview.js?v=920969a41edb';
-import { shopUI, churchUI } from './shop.js?v=920969a41edb';
-import { bankUI } from './bank.js?v=920969a41edb';
-import { forgeUI } from './forge.js?v=920969a41edb';
-import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=920969a41edb';
-import { casinoUI } from './casino.js?v=920969a41edb';
+import { MIX_RUMOR } from '../../shared/data/breed-mix.js?v=bcf5f347c9f8';
+import { ougiLearn } from '../../shared/data/abilities-ougi.js?v=bcf5f347c9f8';
+import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors, rankOf, monsterLevelCap, SPECIAL_KINDS } from '../../shared/data/companions.js?v=bcf5f347c9f8';
+import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js?v=bcf5f347c9f8';
+import { TACTICS } from '../../shared/ai.js?v=bcf5f347c9f8';
+import { itemDetail, gearText } from './info.js?v=bcf5f347c9f8';
+import { followerSprite, faceURL } from '../field.js?v=bcf5f347c9f8';
+import { heroStill } from '../render/hero-preview.js?v=bcf5f347c9f8';
+import { shopUI, churchUI } from './shop.js?v=bcf5f347c9f8';
+import { bankUI } from './bank.js?v=bcf5f347c9f8';
+import { forgeUI } from './forge.js?v=bcf5f347c9f8';
+import { tavernWagonItems, tavernWagonOpts, tavernWagonAct, tavernPlace, arrangeUI } from './wagon.js?v=bcf5f347c9f8';
+import { casinoUI } from './casino.js?v=bcf5f347c9f8';
 
-import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=920969a41edb';
-import { sdBoardUI } from './secret.js?v=920969a41edb';
+import { starTradeRows, prizeInfo, prizeFx, useHint } from './prizes.js?v=bcf5f347c9f8';
+import { sdBoardUI } from './secret.js?v=bcf5f347c9f8';
 
-import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=920969a41edb';
+import { arenaCardUI, arenaBoutUI, arenaWallUI } from './arena.js?v=bcf5f347c9f8';
 
-import { monArenaUI } from './monarena.js?v=920969a41edb';
+import { monArenaUI } from './monarena.js?v=bcf5f347c9f8';
 
-import { gachaUI } from './gacha-r88.js?v=920969a41edb';
-import { shownEquip } from '../../shared/look-equip.js?v=920969a41edb';
-import { jobAskText } from '../../shared/data/job-talk.js?v=920969a41edb';
-import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=920969a41edb';
-import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=920969a41edb';
+import { gachaUI } from './gacha-r88.js?v=bcf5f347c9f8';
+import { shownEquip } from '../../shared/look-equip.js?v=bcf5f347c9f8';
+import { jobAskText } from '../../shared/data/job-talk.js?v=bcf5f347c9f8';
+import { sortRoster, rosterSortName, nextRosterSort } from '../../shared/roster-sort.js?v=bcf5f347c9f8';
+import { rosterSortPref, setRosterSortPref } from '../prefs.js?v=bcf5f347c9f8';
 
-import { storageUI } from './storage.js?v=920969a41edb';
-import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=920969a41edb';
+import { storageUI } from './storage.js?v=bcf5f347c9f8';
+import { canBreedRoom, canStore } from '../../shared/world/farewell.js?v=bcf5f347c9f8';
 
-import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=920969a41edb';
+import { PHANTOM_JOBS, condNow, bigNum, phantomRumors } from '../../shared/data/phantom.js?v=bcf5f347c9f8';
 
-import { WHERE_LABEL } from './monarena-team.js?v=920969a41edb';
+import { WHERE_LABEL } from './monarena-team.js?v=bcf5f347c9f8';
 
-import { kidArt, parentArt } from '../../shared/breed-finder.js?v=920969a41edb';
+import { kidArt, parentArt } from '../../shared/breed-finder.js?v=bcf5f347c9f8';
 
 export function openServiceUI(game, kind, data) {
 switch (kind) {

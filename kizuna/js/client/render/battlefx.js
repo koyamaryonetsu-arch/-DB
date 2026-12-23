@@ -1,111 +1,111 @@
 
-import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js?v=920969a41edb';
-import { weaponLook, playWeapon, playReach } from './weaponfx.js?v=920969a41edb';
-import { nightBg, drawNightSky } from './night-art.js?v=920969a41edb';
-import { playJobFx, JOB_FINE } from './battlefx-jobs.js?v=920969a41edb';
-import { playJob2Fx, JOB2_FINE } from './battlefx-jobs2.js?v=920969a41edb';
-import { playJob3Fx, JOB3_FINE } from './battlefx-jobs3.js?v=920969a41edb';
-import { playJob4Fx, JOB4_FINE } from './battlefx-jobs4.js?v=920969a41edb';
+import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js?v=bcf5f347c9f8';
+import { weaponLook, playWeapon, playReach } from './weaponfx.js?v=bcf5f347c9f8';
+import { nightBg, drawNightSky } from './night-art.js?v=bcf5f347c9f8';
+import { playJobFx, JOB_FINE } from './battlefx-jobs.js?v=bcf5f347c9f8';
+import { playJob2Fx, JOB2_FINE } from './battlefx-jobs2.js?v=bcf5f347c9f8';
+import { playJob3Fx, JOB3_FINE } from './battlefx-jobs3.js?v=bcf5f347c9f8';
+import { playJob4Fx, JOB4_FINE } from './battlefx-jobs4.js?v=bcf5f347c9f8';
 
-import { playJob5Fx, JOB5_FINE } from './battlefx-jobs5.js?v=920969a41edb';
+import { playJob5Fx, JOB5_FINE } from './battlefx-jobs5.js?v=bcf5f347c9f8';
 
-import { playJob6Fx, JOB6_FINE } from './battlefx-jobs6.js?v=920969a41edb';
+import { playJob6Fx, JOB6_FINE } from './battlefx-jobs6.js?v=bcf5f347c9f8';
 
-import { playJob7Fx, JOB7_FINE } from './battlefx-jobs7.js?v=920969a41edb';
+import { playJob7Fx, JOB7_FINE } from './battlefx-jobs7.js?v=bcf5f347c9f8';
 
-import { playJob8Fx, JOB8_FINE } from './battlefx-jobs8.js?v=920969a41edb';
+import { playJob8Fx, JOB8_FINE } from './battlefx-jobs8.js?v=bcf5f347c9f8';
 
-import { playR41bFx, R41B_FINE } from './battlefx-r41b.js?v=920969a41edb';
+import { playR41bFx, R41B_FINE } from './battlefx-r41b.js?v=bcf5f347c9f8';
 
-import { playR41aFx, R41A_FINE } from './battlefx-r41a.js?v=920969a41edb';
+import { playR41aFx, R41A_FINE } from './battlefx-r41a.js?v=bcf5f347c9f8';
 
-import { playR43jFx, R43J_FINE } from './battlefx-r43j.js?v=920969a41edb';
+import { playR43jFx, R43J_FINE } from './battlefx-r43j.js?v=bcf5f347c9f8';
 
-import { playR66bFx, R66B_FINE } from './battlefx-r66b.js?v=920969a41edb';
+import { playR66bFx, R66B_FINE } from './battlefx-r66b.js?v=bcf5f347c9f8';
 
-import { playR66aFx, R66A_FINE } from './battlefx-r66a.js?v=920969a41edb';
+import { playR66aFx, R66A_FINE } from './battlefx-r66a.js?v=bcf5f347c9f8';
 
-import { playR66cFx, R66C_FINE } from './battlefx-r66c.js?v=920969a41edb';
+import { playR66cFx, R66C_FINE } from './battlefx-r66c.js?v=bcf5f347c9f8';
 
-import { playR66dFx, R66D_FINE } from './battlefx-r66d.js?v=920969a41edb';
+import { playR66dFx, R66D_FINE } from './battlefx-r66d.js?v=bcf5f347c9f8';
 
-import { playR66e1Fx, R66E1_FINE } from './battlefx-r66e1.js?v=920969a41edb';
+import { playR66e1Fx, R66E1_FINE } from './battlefx-r66e1.js?v=bcf5f347c9f8';
 
-import { playR66e2Fx, R66E2_FINE } from './battlefx-r66e2.js?v=920969a41edb';
+import { playR66e2Fx, R66E2_FINE } from './battlefx-r66e2.js?v=bcf5f347c9f8';
 
-import { playR82aFx, R82A_FINE } from './battlefx-r82a.js?v=920969a41edb';
+import { playR82aFx, R82A_FINE } from './battlefx-r82a.js?v=bcf5f347c9f8';
 
-import { playR82bFx, R82B_FINE } from './battlefx-r82b.js?v=920969a41edb';
+import { playR82bFx, R82B_FINE } from './battlefx-r82b.js?v=bcf5f347c9f8';
 
-import { playR83bFx, R83B_FINE } from './battlefx-r83b.js?v=920969a41edb';
+import { playR83bFx, R83B_FINE } from './battlefx-r83b.js?v=bcf5f347c9f8';
 
-import { playR83aFx, R83A_FINE } from './battlefx-r83a.js?v=920969a41edb';
+import { playR83aFx, R83A_FINE } from './battlefx-r83a.js?v=bcf5f347c9f8';
 
-import { playR84bFx, R84B_FINE } from './battlefx-r84b.js?v=920969a41edb';
+import { playR84bFx, R84B_FINE } from './battlefx-r84b.js?v=bcf5f347c9f8';
 
-import { playR84aFx, R84A_FINE } from './battlefx-r84a.js?v=920969a41edb';
+import { playR84aFx, R84A_FINE } from './battlefx-r84a.js?v=bcf5f347c9f8';
 
-import { playR85bFx, R85B_FINE } from './battlefx-r85b.js?v=920969a41edb';
+import { playR85bFx, R85B_FINE } from './battlefx-r85b.js?v=bcf5f347c9f8';
 
-import { playR85aFx, R85A_FINE } from './battlefx-r85a.js?v=920969a41edb';
+import { playR85aFx, R85A_FINE } from './battlefx-r85a.js?v=bcf5f347c9f8';
 
-import { playR86bFx, R86B_FINE } from './battlefx-r86b.js?v=920969a41edb';
+import { playR86bFx, R86B_FINE } from './battlefx-r86b.js?v=bcf5f347c9f8';
 
-import { playR86aFx } from './battlefx-r86a.js?v=920969a41edb';
+import { playR86aFx } from './battlefx-r86a.js?v=bcf5f347c9f8';
 
-import { playKizunaFx } from './kizuna-art.js?v=920969a41edb';
+import { playKizunaFx } from './kizuna-art.js?v=bcf5f347c9f8';
 
-import { playR88Fx } from './battlefx-r88.js?v=920969a41edb';
+import { playR88Fx } from './battlefx-r88.js?v=bcf5f347c9f8';
 
-import { playR88mFx } from './battlefx-r88m.js?v=920969a41edb';
+import { playR88mFx } from './battlefx-r88m.js?v=bcf5f347c9f8';
 
-import { playPokemonFx, PK_FINE } from './battlefx-pokemon.js?v=920969a41edb';
+import { playPokemonFx, PK_FINE } from './battlefx-pokemon.js?v=bcf5f347c9f8';
 
-import { playDqmFx, DQ_FINE } from './battlefx-dqm.js?v=920969a41edb';
+import { playDqmFx, DQ_FINE } from './battlefx-dqm.js?v=bcf5f347c9f8';
 
-import { playAxFx } from './axfx.js?v=920969a41edb';
-import { AX_FINE } from './axkit.js?v=920969a41edb';
-import { drawPalaceHall, drawPalaceFloor } from './ch4-palace-bg.js?v=920969a41edb';
+import { playAxFx } from './axfx.js?v=bcf5f347c9f8';
+import { AX_FINE } from './axkit.js?v=bcf5f347c9f8';
+import { drawPalaceHall, drawPalaceFloor } from './ch4-palace-bg.js?v=bcf5f347c9f8';
 
-import { drawCastleHall, drawCastleFloor, drawSandSea } from './ch4-duna-bg.js?v=920969a41edb';
-import { playCh4Fx } from './battlefx-ch4.js?v=920969a41edb';
+import { drawCastleHall, drawCastleFloor, drawSandSea } from './ch4-duna-bg.js?v=bcf5f347c9f8';
+import { playCh4Fx } from './battlefx-ch4.js?v=bcf5f347c9f8';
 
-import { playR27Fx, R27_FINE } from './battlefx-r27.js?v=920969a41edb';
+import { playR27Fx, R27_FINE } from './battlefx-r27.js?v=bcf5f347c9f8';
 
-import { TOKEI6_FINE } from './battlefx-tokei6.js?v=920969a41edb';
+import { TOKEI6_FINE } from './battlefx-tokei6.js?v=bcf5f347c9f8';
 
-import { C7_FINE } from './battlefx-c7.js?v=920969a41edb';
+import { C7_FINE } from './battlefx-c7.js?v=bcf5f347c9f8';
 
-import { TEMPLE_BG, TEMPLE_DECOS, drawTempleBg, drawTempleFloorBg } from './ch4-temple-bg.js?v=920969a41edb';
-import { SECRET_BG } from './secret-art.js?v=920969a41edb';
+import { TEMPLE_BG, TEMPLE_DECOS, drawTempleBg, drawTempleFloorBg } from './ch4-temple-bg.js?v=bcf5f347c9f8';
+import { SECRET_BG } from './secret-art.js?v=bcf5f347c9f8';
 
-import { TOWER_BG, TOWER_DECOS, drawTowerBg, drawTowerFloorBg } from './ch5-tower-bg.js?v=920969a41edb';
+import { TOWER_BG, TOWER_DECOS, drawTowerBg, drawTowerFloorBg } from './ch5-tower-bg.js?v=bcf5f347c9f8';
 
-import { KUMOI_BG, KUMOI_DECOS, drawKumoiBg, drawKumoiFloorBg } from './ch5-kumoi-bg.js?v=920969a41edb';
+import { KUMOI_BG, KUMOI_DECOS, drawKumoiBg, drawKumoiFloorBg } from './ch5-kumoi-bg.js?v=bcf5f347c9f8';
 
-import { HOSHIYOMI_BG, HOSHIYOMI_DECOS, drawHoshiyomiBg, drawHoshiyomiFloorBg } from './ch5-hoshiyomi-bg.js?v=920969a41edb';
+import { HOSHIYOMI_BG, HOSHIYOMI_DECOS, drawHoshiyomiBg, drawHoshiyomiFloorBg } from './ch5-hoshiyomi-bg.js?v=bcf5f347c9f8';
 
-import { EARTH_BG, EARTH_DECOS, drawEarthBg, drawEarthFloorBg } from './ch5-earth-bg.js?v=920969a41edb';
+import { EARTH_BG, EARTH_DECOS, drawEarthBg, drawEarthFloorBg } from './ch5-earth-bg.js?v=bcf5f347c9f8';
 
-import { ARENA_BG, ARENA_DECOS, drawArenaBg, drawArenaFloorBg } from './arena-art.js?v=920969a41edb';
+import { ARENA_BG, ARENA_DECOS, drawArenaBg, drawArenaFloorBg } from './arena-art.js?v=bcf5f347c9f8';
 
-import { FINAL_BG, FINAL_DECOS, drawFinalBg, drawFinalFloorBg } from './ch5-final-bg.js?v=920969a41edb';
+import { FINAL_BG, FINAL_DECOS, drawFinalBg, drawFinalFloorBg } from './ch5-final-bg.js?v=bcf5f347c9f8';
 
-import { PHANTOM_BG, PHANTOM_DECOS, drawPhantomBg, drawPhantomFloorBg } from './ch5-phantom-bg.js?v=920969a41edb';
+import { PHANTOM_BG, PHANTOM_DECOS, drawPhantomBg, drawPhantomFloorBg } from './ch5-phantom-bg.js?v=bcf5f347c9f8';
 
-import { PAST_BG, PAST_DECOS, drawPastBg, drawPastFloorBg } from './ch6-past-bg.js?v=920969a41edb';
+import { PAST_BG, PAST_DECOS, drawPastBg, drawPastFloorBg } from './ch6-past-bg.js?v=bcf5f347c9f8';
 
-import { ROAD_BG, ROAD_DECOS, drawRoadBg, drawRoadFloorBg } from './ch6-road-bg.js?v=920969a41edb';
+import { ROAD_BG, ROAD_DECOS, drawRoadBg, drawRoadFloorBg } from './ch6-road-bg.js?v=bcf5f347c9f8';
 
-import { TOKEI_BG, TOKEI_DECOS, drawTokeiBg, drawTokeiFloorBg } from './ch6-tokei-bg.js?v=920969a41edb';
+import { TOKEI_BG, TOKEI_DECOS, drawTokeiBg, drawTokeiFloorBg } from './ch6-tokei-bg.js?v=bcf5f347c9f8';
 
-import { C8B_BG, C8B_DECOS, drawC8bBg, drawC8bFloorBg } from './c8b-bg.js?v=920969a41edb';
+import { C8B_BG, C8B_DECOS, drawC8bBg, drawC8bFloorBg } from './c8b-bg.js?v=bcf5f347c9f8';
 
-import { C8C_BG, C8C_DECOS, drawC8cBg, drawC8cFloorBg } from './c8c-bg.js?v=920969a41edb';
+import { C8C_BG, C8C_DECOS, drawC8cBg, drawC8cFloorBg } from './c8c-bg.js?v=bcf5f347c9f8';
 
-import { C8R_BG, C8R_DECOS, drawC8rBg, drawC8rFloorBg } from './c8r-bg.js?v=920969a41edb';
+import { C8R_BG, C8R_DECOS, drawC8rBg, drawC8rFloorBg } from './c8r-bg.js?v=bcf5f347c9f8';
 
-import { C9A_BG, C9A_DECOS, drawC9aBg, drawC9aFloorBg } from './c9a-bg.js?v=920969a41edb';
+import { C9A_BG, C9A_DECOS, drawC9aBg, drawC9aFloorBg } from './c9a-bg.js?v=bcf5f347c9f8';
 
 export const BW = 256;
 export const BH = 144;

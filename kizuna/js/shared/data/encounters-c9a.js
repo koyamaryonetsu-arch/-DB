@@ -6,10 +6,10 @@
 
 
 
-import { C9A_SUITORU, C9A_HOSHIMORI, C9A_NOZZLE } from './monsters-c9a.js?v=920969a41edb';
-import { C9A_BATTLE, C9A_TRACKS } from '../maps/c9a-flags.js?v=920969a41edb';
+import { C9A_SUITORU, C9A_HOSHIMORI, C9A_NOZZLE } from './monsters-c9a.js?v=bcf5f347c9f8';
+import { C9A_BATTLE, C9A_TRACKS } from '../maps/c9a-flags.js?v=bcf5f347c9f8';
 
-import './boss-hints-c9a.js?v=920969a41edb';
+import './boss-hints-c9a.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_C9A = {
 t9a_forest: [

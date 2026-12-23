@@ -1,9 +1,9 @@
 
 
 
-import { ITEMS } from './data/items.js?v=920969a41edb';
-import { JOBS } from './data/jobs.js?v=920969a41edb';
-import { computeStats, canEquipChar, addItem, removeItem } from './stats.js?v=920969a41edb';
+import { ITEMS } from './data/items.js?v=bcf5f347c9f8';
+import { JOBS } from './data/jobs.js?v=bcf5f347c9f8';
+import { computeStats, canEquipChar, addItem, removeItem } from './stats.js?v=bcf5f347c9f8';
 
 export const BEST_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 

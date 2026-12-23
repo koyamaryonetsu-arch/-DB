@@ -10,10 +10,10 @@
 
 
 
-import { npc } from './npc.js?v=920969a41edb';
-import { openSpot } from './labyrinth.js?v=920969a41edb';
-import { C9B, C9B_MAP } from './c9b-flags.js?v=920969a41edb';
-import { attachWorkQuests9 } from './work-quests9.js?v=920969a41edb';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { openSpot } from './labyrinth.js?v=bcf5f347c9f8';
+import { C9B, C9B_MAP } from './c9b-flags.js?v=bcf5f347c9f8';
+import { attachWorkQuests9 } from './work-quests9.js?v=bcf5f347c9f8';
 
 
 export const C9BD_OPEN = C9B.act2;

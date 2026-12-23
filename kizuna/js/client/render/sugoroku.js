@@ -7,11 +7,11 @@
 
 
 
-import { monsterCanvas } from './monsters.js?v=920969a41edb';
-import { riderPart } from './rider.js?v=920969a41edb';
-import { nextOptions } from '../../shared/data/sugoroku.js?v=920969a41edb';
-import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=920969a41edb';
-import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=920969a41edb';
+import { monsterCanvas } from './monsters.js?v=bcf5f347c9f8';
+import { riderPart } from './rider.js?v=bcf5f347c9f8';
+import { nextOptions } from '../../shared/data/sugoroku.js?v=bcf5f347c9f8';
+import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=bcf5f347c9f8';
+import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=bcf5f347c9f8';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 

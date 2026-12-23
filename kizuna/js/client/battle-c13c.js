@@ -6,11 +6,11 @@
 
 
 
-import { C13C_MONKEY, C13C_WITCH, C13C_WITCH_FALL, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND as CARRY_KIND } from '../shared/data/monsters-c13c.js?v=920969a41edb';
-import { BOOTS, BOOTS_NAME } from '../shared/data/items-c13c.js?v=920969a41edb';
-import { ITEMS } from '../shared/data/items.js?v=920969a41edb';
-import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
-import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js?v=920969a41edb';
+import { C13C_MONKEY, C13C_WITCH, C13C_WITCH_FALL, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND as CARRY_KIND } from '../shared/data/monsters-c13c.js?v=bcf5f347c9f8';
+import { BOOTS, BOOTS_NAME } from '../shared/data/items-c13c.js?v=bcf5f347c9f8';
+import { ITEMS } from '../shared/data/items.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js?v=bcf5f347c9f8';
 
 export const FALL_ART = C13C_WITCH_FALL;
 

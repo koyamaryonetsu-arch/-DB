@@ -1,12 +1,12 @@
 
 
 
-import { FineCanvas, FINE_RES, skin6, skinRamp, hairMat } from './hero-fine-canvas.js?v=920969a41edb';
-import * as body from './hero-fine-body.js?v=920969a41edb';
-import { drawFineFace, fineGlasses, EXPRESSIONS } from './hero-fine-face.js?v=920969a41edb';
-import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js?v=920969a41edb';
-import * as cloth from './hero-fine-cloth.js?v=920969a41edb';
-import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js?v=920969a41edb';
+import { FineCanvas, FINE_RES, skin6, skinRamp, hairMat } from './hero-fine-canvas.js?v=bcf5f347c9f8';
+import * as body from './hero-fine-body.js?v=bcf5f347c9f8';
+import { drawFineFace, fineGlasses, EXPRESSIONS } from './hero-fine-face.js?v=bcf5f347c9f8';
+import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js?v=bcf5f347c9f8';
+import * as cloth from './hero-fine-cloth.js?v=bcf5f347c9f8';
+import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js?v=bcf5f347c9f8';
 
 export { FineCanvas, FINE_RES, EXPRESSIONS };
 

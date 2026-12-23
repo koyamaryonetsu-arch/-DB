@@ -9,23 +9,23 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=920969a41edb';
-import { addItem } from '../stats.js?v=920969a41edb';
+import { ITEMS } from '../data/items.js?v=bcf5f347c9f8';
+import { addItem } from '../stats.js?v=bcf5f347c9f8';
 import {
 COIN_PRICE, COIN_MAX, COIN_BUY_MAX, COIN_PACKS, coinsOf, SLOT_BETS, REELS, slotLine, slotPay,
 POKER_BETS, JOKER, DOUBLE_MAX, evalPoker, doubleOutcome, PRIZES, prizesFor, MEDAL_REWARDS,
 medalsFound, medalsGiven, medalsHeld, medalRewardOpen,
-} from '../data/casino.js?v=920969a41edb';
+} from '../data/casino.js?v=bcf5f347c9f8';
 
-import { casinoPrizeShelf, prizeBlock, prizeHave, medalRewardRows, medalFresh } from './prizes-r50.js?v=920969a41edb';
-import { MEDAL_SPOTS, MEDAL_SPOT_BY_ID, medalSparkleId } from '../maps/casino.js?v=920969a41edb';
-import { MAPS, tileAt, condOk } from '../maps/index.js?v=920969a41edb';
-import { T } from '../tiles.js?v=920969a41edb';
+import { casinoPrizeShelf, prizeBlock, prizeHave, medalRewardRows, medalFresh } from './prizes-r50.js?v=bcf5f347c9f8';
+import { MEDAL_SPOTS, MEDAL_SPOT_BY_ID, medalSparkleId } from '../maps/casino.js?v=bcf5f347c9f8';
+import { MAPS, tileAt, condOk } from '../maps/index.js?v=bcf5f347c9f8';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
 
-import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, normBets, roulettePayout } from '../data/roulette.js?v=920969a41edb';
-import { tierInfo } from '../data/casino-tier.js?v=920969a41edb';
-import { sugorokuInfo, sugorokuAction } from './sugoroku.js?v=920969a41edb';
-import { SUGOROKU_MAP } from '../data/sugoroku.js?v=920969a41edb';
+import { ROULETTE_CHIPS, ROULETTE_MAX_TOTAL, normBets, roulettePayout } from '../data/roulette.js?v=bcf5f347c9f8';
+import { tierInfo } from '../data/casino-tier.js?v=bcf5f347c9f8';
+import { sugorokuInfo, sugorokuAction } from './sugoroku.js?v=bcf5f347c9f8';
+import { SUGOROKU_MAP } from '../data/sugoroku.js?v=bcf5f347c9f8';
 
 
 export const MEDAL_TAKEN_AT = 9e15;

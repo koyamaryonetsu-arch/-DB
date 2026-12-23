@@ -1,44 +1,44 @@
 
 
 
-import { makeCanvas, ctxOf, pixelize, shade, painterFrom, scale2x, outline2, volumeShade } from './pixel.js?v=920969a41edb';
-import { MONSTERS } from '../../shared/data/monsters.js?v=920969a41edb';
-import { tintCanvas } from './themes.js?v=920969a41edb';
-import { addNightArt } from './night-art.js?v=920969a41edb';
-import { addRareArt } from './rare-art.js?v=920969a41edb';
-import { addCh3Art } from './ch3-art.js?v=920969a41edb';
-import { addCh4Art } from './ch4-art.js?v=920969a41edb';
-import { addFamilyArt } from './family-art.js?v=920969a41edb';
+import { makeCanvas, ctxOf, pixelize, shade, painterFrom, scale2x, outline2, volumeShade } from './pixel.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../../shared/data/monsters.js?v=bcf5f347c9f8';
+import { tintCanvas } from './themes.js?v=bcf5f347c9f8';
+import { addNightArt } from './night-art.js?v=bcf5f347c9f8';
+import { addRareArt } from './rare-art.js?v=bcf5f347c9f8';
+import { addCh3Art } from './ch3-art.js?v=bcf5f347c9f8';
+import { addCh4Art } from './ch4-art.js?v=bcf5f347c9f8';
+import { addFamilyArt } from './family-art.js?v=bcf5f347c9f8';
 
-import { addQvArt } from './qv-art.js?v=920969a41edb';
+import { addQvArt } from './qv-art.js?v=bcf5f347c9f8';
 
 
-import { addJqArt } from './jq-art.js?v=920969a41edb';
-import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js?v=920969a41edb';
-import { addR23Art } from './r23-art.js?v=920969a41edb';
-import { addCh5Art } from './ch5-tower-art.js?v=920969a41edb';
-import { addKumoiArt } from './ch5-kumoi-mon-art.js?v=920969a41edb';
-import { addHoshiyomiArt } from './ch5-hoshiyomi-mon-art.js?v=920969a41edb';
-import { addEarthArt } from './ch5-earth-mon-art.js?v=920969a41edb';
-import { addPhantomArt } from './ch5-phantom-art.js?v=920969a41edb';
+import { addJqArt } from './jq-art.js?v=bcf5f347c9f8';
+import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js?v=bcf5f347c9f8';
+import { addR23Art } from './r23-art.js?v=bcf5f347c9f8';
+import { addCh5Art } from './ch5-tower-art.js?v=bcf5f347c9f8';
+import { addKumoiArt } from './ch5-kumoi-mon-art.js?v=bcf5f347c9f8';
+import { addHoshiyomiArt } from './ch5-hoshiyomi-mon-art.js?v=bcf5f347c9f8';
+import { addEarthArt } from './ch5-earth-mon-art.js?v=bcf5f347c9f8';
+import { addPhantomArt } from './ch5-phantom-art.js?v=bcf5f347c9f8';
 
-import { addArenaArt } from './arena-art.js?v=920969a41edb';
+import { addArenaArt } from './arena-art.js?v=bcf5f347c9f8';
 
-import { addFinalArt } from './ch5-final-mon-art.js?v=920969a41edb';
+import { addFinalArt } from './ch5-final-mon-art.js?v=bcf5f347c9f8';
 
-import { addPastArt } from './ch6-past-art.js?v=920969a41edb';
+import { addPastArt } from './ch6-past-art.js?v=bcf5f347c9f8';
 
-import { addRoadArt } from './ch6-road-art.js?v=920969a41edb';
+import { addRoadArt } from './ch6-road-art.js?v=bcf5f347c9f8';
 
-import { addTokeiArt } from './ch6-tokei-art.js?v=920969a41edb';
+import { addTokeiArt } from './ch6-tokei-art.js?v=bcf5f347c9f8';
 
-import { addTokei6Art } from './ch6-tokei6-art.js?v=920969a41edb';
+import { addTokei6Art } from './ch6-tokei6-art.js?v=bcf5f347c9f8';
 
-import { addC7Art } from './c7-art.js?v=920969a41edb';
+import { addC7Art } from './c7-art.js?v=bcf5f347c9f8';
 
-import { addPokemonArt } from './pokemon-art.js?v=920969a41edb';
+import { addPokemonArt } from './pokemon-art.js?v=bcf5f347c9f8';
 
-import { addDqmArt } from './dqm-art.js?v=920969a41edb';
+import { addDqmArt } from './dqm-art.js?v=bcf5f347c9f8';
 
 export const MRES = 4; // できあがりの こまかさ（せかいの 1ドットを 4×4 で かく）
 const OUT = '#130d24';

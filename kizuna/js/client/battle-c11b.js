@@ -6,11 +6,11 @@
 
 
 
-import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, OBORO_SHORT, KEEPER_SHORT } from '../shared/data/monsters-c11b.js?v=920969a41edb';
-import { YOBIKAKE } from '../shared/data/abilities-c11b.js?v=920969a41edb';
-import { C11B_TRACKS_B as C11B_TRACKS, C11B_CMD_B } from '../shared/maps/c11b-flags.js?v=920969a41edb';
-import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
-import { playC11bCall } from './render/battlefx-c11b.js?v=920969a41edb';
+import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, OBORO_SHORT, KEEPER_SHORT } from '../shared/data/monsters-c11b.js?v=bcf5f347c9f8';
+import { YOBIKAKE } from '../shared/data/abilities-c11b.js?v=bcf5f347c9f8';
+import { C11B_TRACKS_B as C11B_TRACKS, C11B_CMD_B } from '../shared/maps/c11b-flags.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { playC11bCall } from './render/battlefx-c11b.js?v=bcf5f347c9f8';
 
 export const C11B_CMD = C11B_CMD_B;
 

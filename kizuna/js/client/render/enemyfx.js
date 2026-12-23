@@ -1,5 +1,5 @@
 
-import { MONSTERS } from '../../shared/data/monsters.js?v=920969a41edb';
+import { MONSTERS } from '../../shared/data/monsters.js?v=bcf5f347c9f8';
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const easeOut = (t) => 1 - (1 - t) * (1 - t) * (1 - t);

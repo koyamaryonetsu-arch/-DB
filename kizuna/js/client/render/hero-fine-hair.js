@@ -2,7 +2,7 @@
 
 
 
-import { bez, curve, arc, cloth6, DEG } from './hero-fine-canvas.js?v=920969a41edb';
+import { bez, curve, arc, cloth6, DEG } from './hero-fine-canvas.js?v=bcf5f347c9f8';
 
 const HEAD_S = 1.25;
 const mir = (l) => l.map(([u, v]) => [-u, v]);

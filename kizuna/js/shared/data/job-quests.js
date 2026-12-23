@@ -9,8 +9,8 @@
 
 
 
-import { jobLineNames, lineMember } from './fq-common.js?v=920969a41edb';
-import { QV_ITEM } from './qv-items.js?v=920969a41edb';
+import { jobLineNames, lineMember } from './fq-common.js?v=bcf5f347c9f8';
+import { QV_ITEM } from './qv-items.js?v=bcf5f347c9f8';
 
 export const JQ_OPEN = 'c5_clear';
 

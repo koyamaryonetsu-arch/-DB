@@ -12,9 +12,9 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { DUAL_TECHS, groupJobs } from './data/dual.js?v=920969a41edb';
-import { isMasc } from './job-label.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { DUAL_TECHS, groupJobs } from './data/dual.js?v=bcf5f347c9f8';
+import { isMasc } from './job-label.js?v=bcf5f347c9f8';
 
 
 

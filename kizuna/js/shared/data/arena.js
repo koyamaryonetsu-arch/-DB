@@ -9,7 +9,7 @@
 
 
 
-import { SOUTH_PLACES } from '../maps/south.js?v=920969a41edb';
+import { SOUTH_PLACES } from '../maps/south.js?v=bcf5f347c9f8';
 
 
 export const ARENA_OPEN_FLAG = 'c4_clear';

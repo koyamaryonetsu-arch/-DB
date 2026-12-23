@@ -1,8 +1,8 @@
 
 
 
-import { txt, line, bg, boom, blessing, arrows, N, org } from './axfx-o4-kit.js?v=920969a41edb';
-import { sky, galaxy, erase, gear, party, O9_GEARS } from './axfx-o9-kit.js?v=920969a41edb';
+import { txt, line, bg, boom, blessing, arrows, N, org } from './axfx-o4-kit.js?v=bcf5f347c9f8';
+import { sky, galaxy, erase, gear, party, O9_GEARS } from './axfx-o9-kit.js?v=bcf5f347c9f8';
 
 const VOID = ['#ffffff', '#e8d8ff', '#b48aff', '#5a2a8a'];
 const MAKE = ['#ffffff', '#fff6b0', '#ffd23a', '#5ac8ff'];

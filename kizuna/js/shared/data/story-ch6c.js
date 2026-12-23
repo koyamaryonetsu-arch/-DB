@@ -7,15 +7,15 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=920969a41edb';
-import { PAST_ID } from '../maps/past.js?v=920969a41edb';
-import { C6B } from '../maps/hoshimichi.js?v=920969a41edb';
+import { MAPS } from '../maps/index.js?v=bcf5f347c9f8';
+import { PAST_ID } from '../maps/past.js?v=bcf5f347c9f8';
+import { C6B } from '../maps/hoshimichi.js?v=bcf5f347c9f8';
 import {
 C6C, BELL_NEWS, MURAL6, TF, HOUR, TURN3, OPEN5, WAIT5, TBOSS, TK_POS, TK_OUT, TK_FLOORS, TK_LINK, TK_BOSS_FLOOR, LINK_TOWER,
 MURAL_NEW_AT, VANE_AT, CLOCKS, handCells, hourOf, hourWord, tkMapId,
-} from '../maps/tokei.js?v=920969a41edb';
-import { unstickAll } from '../world/hazards.js?v=920969a41edb';
-import { partyOf } from '../world/party.js?v=920969a41edb';
+} from '../maps/tokei.js?v=bcf5f347c9f8';
+import { unstickAll } from '../world/hazards.js?v=bcf5f347c9f8';
+import { partyOf } from '../world/party.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

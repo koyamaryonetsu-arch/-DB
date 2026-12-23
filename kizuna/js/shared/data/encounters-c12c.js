@@ -3,10 +3,10 @@
 
 
 
-import { C12C_BUBBLEBOY, C12C_WAIDAM } from './monsters-c12c.js?v=920969a41edb';
-import { C12C_BATTLE_B as C12C_BATTLE, C12C_TABLE_B as C12C_TABLE, C12C_TRACKS_B as C12C_TRACKS, C12C_BG_B as C12C_BG } from '../maps/c12c-flags.js?v=920969a41edb';
+import { C12C_BUBBLEBOY, C12C_WAIDAM } from './monsters-c12c.js?v=bcf5f347c9f8';
+import { C12C_BATTLE_B as C12C_BATTLE, C12C_TABLE_B as C12C_TABLE, C12C_TRACKS_B as C12C_TRACKS, C12C_BG_B as C12C_BG } from '../maps/c12c-flags.js?v=bcf5f347c9f8';
 
-import './boss-hints-c12c.js?v=920969a41edb';
+import './boss-hints-c12c.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_C12C = {
 [C12C_TABLE.field]: [

@@ -7,9 +7,9 @@
 
 
 
-import { npc } from './npc.js?v=920969a41edb';
-import { C13A } from './c13a-flags.js?v=920969a41edb';
-import { C13A_MAP } from './c13a-names.js?v=920969a41edb';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { C13A } from './c13a-flags.js?v=bcf5f347c9f8';
+import { C13A_MAP } from './c13a-names.js?v=bcf5f347c9f8';
 
 
 export const WQ15_OPEN = { wfield: C13A.start, tally: C13A.king, oven: C13A.start };

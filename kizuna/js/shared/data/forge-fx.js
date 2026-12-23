@@ -10,27 +10,27 @@
 
 
 
-import { ITEMS } from './items.js?v=920969a41edb';
-import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js?v=920969a41edb';
-import { UPGRADE_TYPES } from './items-forge.js?v=920969a41edb';
+import { ITEMS } from './items.js?v=bcf5f347c9f8';
+import { GEAR_FX, fxBlock, fxStars, baseOf } from './gear-fx.js?v=bcf5f347c9f8';
+import { UPGRADE_TYPES } from './items-forge.js?v=bcf5f347c9f8';
 
-import { C12A_FX_MATS } from './items-c12a.js?v=920969a41edb';
+import { C12A_FX_MATS } from './items-c12a.js?v=bcf5f347c9f8';
 
-import { C12B_FX_MATS } from './items-c12b.js?v=920969a41edb';
+import { C12B_FX_MATS } from './items-c12b.js?v=bcf5f347c9f8';
 
-import { C12C_FX_MATS } from './items-c12c.js?v=920969a41edb';
+import { C12C_FX_MATS } from './items-c12c.js?v=bcf5f347c9f8';
 
-import { C12D_FX_MATS } from './items-c12d.js?v=920969a41edb';
+import { C12D_FX_MATS } from './items-c12d.js?v=bcf5f347c9f8';
 
-import { C13A_FX_MATS } from './items-c13a.js?v=920969a41edb';
+import { C13A_FX_MATS } from './items-c13a.js?v=bcf5f347c9f8';
 
-import { C13B_FX_MATS } from './items-c13b.js?v=920969a41edb';
+import { C13B_FX_MATS } from './items-c13b.js?v=bcf5f347c9f8';
 
-import { C13C_FX_MATS } from './items-c13c.js?v=920969a41edb';
+import { C13C_FX_MATS } from './items-c13c.js?v=bcf5f347c9f8';
 
-import { C13D_FX_MATS } from './items-c13d.js?v=920969a41edb';
+import { C13D_FX_MATS } from './items-c13d.js?v=bcf5f347c9f8';
 
-import { QV_FX_MATS } from './qv-items.js?v=920969a41edb';
+import { QV_FX_MATS } from './qv-items.js?v=bcf5f347c9f8';
 
 
 export const FX_SLOT_PLUS = [3, 5];

@@ -3,84 +3,84 @@
 
 
 
-import { ABILITIES } from '../shared/data/abilities.js?v=920969a41edb';
-import { ITEMS } from '../shared/data/items.js?v=920969a41edb';
-import { BW, BH } from './render/battlefx.js?v=920969a41edb';
+import { ABILITIES } from '../shared/data/abilities.js?v=bcf5f347c9f8';
+import { ITEMS } from '../shared/data/items.js?v=bcf5f347c9f8';
+import { BW, BH } from './render/battlefx.js?v=bcf5f347c9f8';
 
-import { TEMPLE_SCREEN_ANIMS, TEMPLE_ALLY_FX, templePresent } from './battle-temple.js?v=920969a41edb';
+import { TEMPLE_SCREEN_ANIMS, TEMPLE_ALLY_FX, templePresent } from './battle-temple.js?v=bcf5f347c9f8';
 
-import { TOWER_SCREEN_ANIMS, TOWER_ALLY_FX, towerPresent } from './battle-ch5.js?v=920969a41edb';
+import { TOWER_SCREEN_ANIMS, TOWER_ALLY_FX, towerPresent } from './battle-ch5.js?v=bcf5f347c9f8';
 
-import { GAIA_SCREEN_ANIMS, GAIA_ALLY_FX } from './battle-gaia.js?v=920969a41edb';
+import { GAIA_SCREEN_ANIMS, GAIA_ALLY_FX } from './battle-gaia.js?v=bcf5f347c9f8';
 
-import { NOCTO_SCREEN_ANIMS, NOCTO_ALLY_FX } from './battle-nocto.js?v=920969a41edb';
+import { NOCTO_SCREEN_ANIMS, NOCTO_ALLY_FX } from './battle-nocto.js?v=bcf5f347c9f8';
 
-import { EARTH_SCREEN_ANIMS, EARTH_ALLY_FX } from './battle-earth.js?v=920969a41edb';
+import { EARTH_SCREEN_ANIMS, EARTH_ALLY_FX } from './battle-earth.js?v=bcf5f347c9f8';
 
-import { FINAL_SCREEN_ANIMS, FINAL_ALLY_FX } from './battle-final.js?v=920969a41edb';
+import { FINAL_SCREEN_ANIMS, FINAL_ALLY_FX } from './battle-final.js?v=bcf5f347c9f8';
 
-import { PHANTOM_SCREEN_ANIMS, PHANTOM_ALLY_FX } from './battle-phantom.js?v=920969a41edb';
+import { PHANTOM_SCREEN_ANIMS, PHANTOM_ALLY_FX } from './battle-phantom.js?v=bcf5f347c9f8';
 
-import { CH6_SCREEN_ANIMS, CH6_ALLY_FX } from './battle-ch6.js?v=920969a41edb';
+import { CH6_SCREEN_ANIMS, CH6_ALLY_FX } from './battle-ch6.js?v=bcf5f347c9f8';
 
-import { ROAD_SCREEN_ANIMS, ROAD_ALLY_FX } from './battle-road.js?v=920969a41edb';
+import { ROAD_SCREEN_ANIMS, ROAD_ALLY_FX } from './battle-road.js?v=bcf5f347c9f8';
 
-import { TOKEI_SCREEN_ANIMS, TOKEI_ALLY_FX } from './battle-tokei.js?v=920969a41edb';
-import { TOKEI6_SCREEN_ANIMS, TOKEI6_ALLY_FX } from './battle-tokei6.js?v=920969a41edb';
+import { TOKEI_SCREEN_ANIMS, TOKEI_ALLY_FX } from './battle-tokei.js?v=bcf5f347c9f8';
+import { TOKEI6_SCREEN_ANIMS, TOKEI6_ALLY_FX } from './battle-tokei6.js?v=bcf5f347c9f8';
 
-import { C7_SCREEN_ANIMS, C7_ALLY_FX } from './battle-c7.js?v=920969a41edb';
+import { C7_SCREEN_ANIMS, C7_ALLY_FX } from './battle-c7.js?v=bcf5f347c9f8';
 
-import { C7S_SCREEN_ANIMS, C7S_ALLY_FX } from './battle-c7s.js?v=920969a41edb';
+import { C7S_SCREEN_ANIMS, C7S_ALLY_FX } from './battle-c7s.js?v=bcf5f347c9f8';
 
-import { C7I_SCREEN_ANIMS, C7I_ALLY_FX } from './battle-c7i.js?v=920969a41edb';
+import { C7I_SCREEN_ANIMS, C7I_ALLY_FX } from './battle-c7i.js?v=bcf5f347c9f8';
 
-import { C8A_SCREEN_ANIMS, C8A_ALLY_FX } from './battle-c8a.js?v=920969a41edb';
+import { C8A_SCREEN_ANIMS, C8A_ALLY_FX } from './battle-c8a.js?v=bcf5f347c9f8';
 
-import { C8B_SCREEN_ANIMS, C8B_ALLY_FX } from './battle-c8b.js?v=920969a41edb';
+import { C8B_SCREEN_ANIMS, C8B_ALLY_FX } from './battle-c8b.js?v=bcf5f347c9f8';
 
-import { C8C_SCREEN_ANIMS, C8C_ALLY_FX } from './battle-c8c.js?v=920969a41edb';
+import { C8C_SCREEN_ANIMS, C8C_ALLY_FX } from './battle-c8c.js?v=bcf5f347c9f8';
 
-import { C8R_SCREEN_ANIMS, C8R_ALLY_FX } from './battle-c8r.js?v=920969a41edb';
+import { C8R_SCREEN_ANIMS, C8R_ALLY_FX } from './battle-c8r.js?v=bcf5f347c9f8';
 
-import { C9A_SCREEN_ANIMS, C9A_ALLY_FX } from './battle-c9a.js?v=920969a41edb';
+import { C9A_SCREEN_ANIMS, C9A_ALLY_FX } from './battle-c9a.js?v=bcf5f347c9f8';
 
-import { C9B_SCREEN_ANIMS, C9B_ALLY_FX } from './battle-c9b.js?v=920969a41edb';
+import { C9B_SCREEN_ANIMS, C9B_ALLY_FX } from './battle-c9b.js?v=bcf5f347c9f8';
 
-import { C9C_SCREEN_ANIMS, C9C_ALLY_FX } from './battle-c9c.js?v=920969a41edb';
+import { C9C_SCREEN_ANIMS, C9C_ALLY_FX } from './battle-c9c.js?v=bcf5f347c9f8';
 
-import { C9D_SCREEN_ANIMS, C9D_ALLY_FX } from './battle-c9d.js?v=920969a41edb';
+import { C9D_SCREEN_ANIMS, C9D_ALLY_FX } from './battle-c9d.js?v=bcf5f347c9f8';
 
-import { C10A_SCREEN_ANIMS, C10A_ALLY_FX } from './battle-c10a.js?v=920969a41edb';
+import { C10A_SCREEN_ANIMS, C10A_ALLY_FX } from './battle-c10a.js?v=bcf5f347c9f8';
 
-import { C10B_SCREEN_ANIMS, C10B_ALLY_FX } from './battle-c10b.js?v=920969a41edb';
+import { C10B_SCREEN_ANIMS, C10B_ALLY_FX } from './battle-c10b.js?v=bcf5f347c9f8';
 
-import { C10C_SCREEN_ANIMS, C10C_ALLY_FX } from './battle-c10c.js?v=920969a41edb';
+import { C10C_SCREEN_ANIMS, C10C_ALLY_FX } from './battle-c10c.js?v=bcf5f347c9f8';
 
-import { C10D_SCREEN_ANIMS, C10D_ALLY_FX } from './battle-c10d.js?v=920969a41edb';
+import { C10D_SCREEN_ANIMS, C10D_ALLY_FX } from './battle-c10d.js?v=bcf5f347c9f8';
 
-import { C11A_SCREEN_ANIMS, C11A_ALLY_FX } from './battle-c11a.js?v=920969a41edb';
+import { C11A_SCREEN_ANIMS, C11A_ALLY_FX } from './battle-c11a.js?v=bcf5f347c9f8';
 
-import { C11B_SCREEN_ANIMS, C11B_ALLY_FX } from './battle-c11b.js?v=920969a41edb';
+import { C11B_SCREEN_ANIMS, C11B_ALLY_FX } from './battle-c11b.js?v=bcf5f347c9f8';
 
-import { C11C_SCREEN_ANIMS, C11C_ALLY_FX } from './battle-c11c.js?v=920969a41edb';
+import { C11C_SCREEN_ANIMS, C11C_ALLY_FX } from './battle-c11c.js?v=bcf5f347c9f8';
 
-import { C11D_SCREEN_ANIMS, C11D_ALLY_FX } from './battle-c11d.js?v=920969a41edb';
+import { C11D_SCREEN_ANIMS, C11D_ALLY_FX } from './battle-c11d.js?v=bcf5f347c9f8';
 
-import { C12A_SCREEN_ANIMS, C12A_ALLY_FX } from './battle-c12a.js?v=920969a41edb';
+import { C12A_SCREEN_ANIMS, C12A_ALLY_FX } from './battle-c12a.js?v=bcf5f347c9f8';
 
-import { C12B_SCREEN_ANIMS, C12B_ALLY_FX } from './battle-c12b.js?v=920969a41edb';
+import { C12B_SCREEN_ANIMS, C12B_ALLY_FX } from './battle-c12b.js?v=bcf5f347c9f8';
 
-import { C12C_SCREEN_ANIMS, C12C_ALLY_FX } from './battle-c12c.js?v=920969a41edb';
+import { C12C_SCREEN_ANIMS, C12C_ALLY_FX } from './battle-c12c.js?v=bcf5f347c9f8';
 
-import { C12D_SCREEN_ANIMS, C12D_ALLY_FX } from './battle-c12d.js?v=920969a41edb';
+import { C12D_SCREEN_ANIMS, C12D_ALLY_FX } from './battle-c12d.js?v=bcf5f347c9f8';
 
-import { C13A_SCREEN_ANIMS, C13A_ALLY_FX } from './battle-c13a.js?v=920969a41edb';
+import { C13A_SCREEN_ANIMS, C13A_ALLY_FX } from './battle-c13a.js?v=bcf5f347c9f8';
 
-import { C13B_SCREEN_ANIMS, C13B_ALLY_FX, c13bItemEntries, c13bItemPick, DAWN_ID, DAWN_INFO } from './battle-c13b.js?v=920969a41edb';
+import { C13B_SCREEN_ANIMS, C13B_ALLY_FX, c13bItemEntries, c13bItemPick, DAWN_ID, DAWN_INFO } from './battle-c13b.js?v=bcf5f347c9f8';
 
-import { C13C_SCREEN_ANIMS, C13C_ALLY_FX, c13cItemEntries, c13cItemPick, BOOTS_ID, BOOTS_INFO } from './battle-c13c.js?v=920969a41edb';
+import { C13C_SCREEN_ANIMS, C13C_ALLY_FX, c13cItemEntries, c13cItemPick, BOOTS_ID, BOOTS_INFO } from './battle-c13c.js?v=bcf5f347c9f8';
 
-import { C13D_SCREEN_ANIMS, C13D_ALLY_FX } from './battle-c13d.js?v=920969a41edb';
+import { C13D_SCREEN_ANIMS, C13D_ALLY_FX } from './battle-c13d.js?v=bcf5f347c9f8';
 
 export const MIRROR_ID = 'moon_mirror';
 const MIRROR_INFO = '月の光で、まぼろしの分身を全て消す。本物は、まぶしくて1回動けなくなる。\n使うと、光がもどるまで少し時間がかかる。';

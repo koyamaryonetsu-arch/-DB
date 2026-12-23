@@ -2,9 +2,9 @@
 
 
 
-import { playTempleFx } from './battlefx-temple.js?v=920969a41edb';
+import { playTempleFx } from './battlefx-temple.js?v=bcf5f347c9f8';
 
-import { playTowerFx } from './battlefx-ch5.js?v=920969a41edb';
+import { playTowerFx } from './battlefx-ch5.js?v=bcf5f347c9f8';
 
 const SAND = ['#e8c88a', '#c8a060', '#fff0c8', '#a07a44'];
 const MIRAGE = ['#d8b0ff', '#8a4ac8', '#ffffff'];

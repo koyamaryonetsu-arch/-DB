@@ -5,25 +5,25 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { parseRows16 } from './past.js?v=920969a41edb';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=920969a41edb';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=920969a41edb';
-import { swapMedalId } from '../data/chest-swap.js?v=920969a41edb';
-import { SEA_PLACES } from './ch2.js?v=920969a41edb';
-import { SHOPS } from '../data/shops.js?v=920969a41edb';
-import { C13C_TOWN_ARMS, C13C_TOWN_TOOLS } from '../data/items-c13c.js?v=920969a41edb';
-import { attachWorkQuests17, WQ17 } from './work-quests17.js?v=920969a41edb';
-import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { parseRows16 } from './past.js?v=bcf5f347c9f8';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=bcf5f347c9f8';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=bcf5f347c9f8';
+import { swapMedalId } from '../data/chest-swap.js?v=bcf5f347c9f8';
+import { SEA_PLACES } from './ch2.js?v=bcf5f347c9f8';
+import { SHOPS } from '../data/shops.js?v=bcf5f347c9f8';
+import { C13C_TOWN_ARMS, C13C_TOWN_TOOLS } from '../data/items-c13c.js?v=bcf5f347c9f8';
+import { attachWorkQuests17, WQ17 } from './work-quests17.js?v=bcf5f347c9f8';
+import { PART4_C13C_OPEN, C13C, C13C_ACT0, C13C_TRACKS, C13C_TABLE, C13C_BOSS_ART } from './c13c-flags.js?v=bcf5f347c9f8';
 import {
 C13C_MAP, C13C_MAP_IDS, C13C_TOWER_MAPS, C13C_MARK, C13C_CAPITAL, C13C_KING, C13C_BOSS, C13C_MONKEYS, C13C_ELDER,
 C13C_TOWN_NAME, C13C_FIELD_NAME, C13C_VILLAGE_NAME, C13C_PEAK_NAME, C13C_WILDS_NAME, C13C_TOWER_NAME, C13C_TOP_NAME, C13C_BOOTS_NAME,
-} from './c13c-names.js?v=920969a41edb';
+} from './c13c-names.js?v=bcf5f347c9f8';
 import {
 CAPITAL_WEST13C, CAPITAL_BACK13C, CAPITAL_GUARD13C, FIELD_ROWS13C, FIELD_POS13C, TOWN_BLOCK13C, VILLAGE_BLOCK13C, WILDS_BLOCK13C, PEAK_BLOCK13C,
 TOWN_ROWS13C, TOWN_POS13C, VILLAGE_ROWS13C, VILLAGE_POS13C, PEAK_ROWS13C, PEAK_POS13C, TOWER_ROWS13C, TOWER_POS13C, TOP_ROWS13C, TOP_POS13C,
-} from './c13c-rows.js?v=920969a41edb';
+} from './c13c-rows.js?v=bcf5f347c9f8';
 
 export const CH13C_MAPS = [...C13C_MAP_IDS];
 

@@ -5,9 +5,9 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=920969a41edb';
-import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=920969a41edb';
-import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=920969a41edb';
+import { mat, ramp, TH } from './hero-raster.js?v=bcf5f347c9f8';
+import { metal, cloth, leather, gem, glow } from './hero-outfit.js?v=bcf5f347c9f8';
+import { ornate, sparkleList, FX_COL } from './hero-gear-looks.js?v=bcf5f347c9f8';
 
 
 

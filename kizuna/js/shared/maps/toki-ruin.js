@@ -9,11 +9,11 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { RUIN_ROWS, RUIN_W, RUIN_H, BOSS_ROWS } from './toki-ruin-rows.js?v=920969a41edb';
-import { PAST_POS, RUIN_ARRIVE, parseRows16 } from './past.js?v=920969a41edb';
-import { PAST_TREASURE, PAST_RUIN_FLOORS } from '../data/items-past.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { RUIN_ROWS, RUIN_W, RUIN_H, BOSS_ROWS } from './toki-ruin-rows.js?v=bcf5f347c9f8';
+import { PAST_POS, RUIN_ARRIVE, parseRows16 } from './past.js?v=bcf5f347c9f8';
+import { PAST_TREASURE, PAST_RUIN_FLOORS } from '../data/items-past.js?v=bcf5f347c9f8';
 
 export const RUIN_FLOORS = 7;
 export const RUIN_REST = 4;

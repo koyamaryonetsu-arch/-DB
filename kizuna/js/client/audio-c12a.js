@@ -19,7 +19,7 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=920969a41edb';
+import { C9A_TOOLS } from './audio-c9a.js?v=bcf5f347c9f8';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

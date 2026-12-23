@@ -4,9 +4,9 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { PLACES } from './overworld.js?v=920969a41edb';
+import { T, parseRows } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { PLACES } from './overworld.js?v=bcf5f347c9f8';
 
 export const MONARENA_MAP = 'monarena';
 export const MONARENA_NAME = 'モンスター闘技場';

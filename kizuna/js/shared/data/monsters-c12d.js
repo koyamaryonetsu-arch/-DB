@@ -19,7 +19,7 @@
 
 
 
-import { MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME } from './monsters-c12a.js?v=920969a41edb';
+import { MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME } from './monsters-c12a.js?v=bcf5f347c9f8';
 
 export { MUSA_NAME, KOJI_NAME, NYANJI_NAME, POCKET_NAME };
 

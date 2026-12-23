@@ -5,7 +5,7 @@
 
 
 
-import { ITEMS } from './items.js?v=920969a41edb';
+import { ITEMS } from './items.js?v=bcf5f347c9f8';
 
 
 export function quickUseOf(id) {

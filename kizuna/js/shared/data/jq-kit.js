@@ -1,9 +1,9 @@
 
 
-import { N } from './fq-common.js?v=920969a41edb';
-import { medalSteps } from './story-lab.js?v=920969a41edb';
-import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=920969a41edb';
-import { JQ_ENTRIES, JQ_AT } from '../maps/job-quests.js?v=920969a41edb';
+import { N } from './fq-common.js?v=bcf5f347c9f8';
+import { medalSteps } from './story-lab.js?v=bcf5f347c9f8';
+import { jqf, jqStage, jqNeedText, jqCluesDone, JQ_CLUES } from './job-quests.js?v=bcf5f347c9f8';
+import { JQ_ENTRIES, JQ_AT } from '../maps/job-quests.js?v=bcf5f347c9f8';
 
 export const F = jqf;
 export const stageOf = (x, q) => jqStage((k) => x.flag(k), q);

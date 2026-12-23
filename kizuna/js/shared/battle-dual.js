@@ -10,24 +10,24 @@
 
 
 
-import { takeKeep } from './battle-pace.js?v=920969a41edb';
-import { tierMods, DUAL_TIER, SUPPORT_TYPES } from './skill-tier.js?v=920969a41edb';
+import { takeKeep } from './battle-pace.js?v=bcf5f347c9f8';
+import { tierMods, DUAL_TIER, SUPPORT_TYPES } from './skill-tier.js?v=bcf5f347c9f8';
 
-import { masterOrig } from './data/master-r114.js?v=920969a41edb';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=920969a41edb';
-import { DUAL_TECHS, dualOptions, partnerNow, dualOnceReason } from './data/dual.js?v=920969a41edb';
-import { weaponOk, comboAllowed, jobPower } from './stats.js?v=920969a41edb';
+import { masterOrig } from './data/master-r114.js?v=bcf5f347c9f8';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=bcf5f347c9f8';
+import { DUAL_TECHS, dualOptions, partnerNow, dualOnceReason } from './data/dual.js?v=bcf5f347c9f8';
+import { weaponOk, comboAllowed, jobPower } from './stats.js?v=bcf5f347c9f8';
 
-import { deduceElement } from './data/abilities-jobs6.js?v=920969a41edb';
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { deduceElement } from './data/abilities-jobs6.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
 
-import { dualFor } from './ability-label.js?v=920969a41edb';
+import { dualFor } from './ability-label.js?v=bcf5f347c9f8';
 
-import { reiNeed, reiDualMult } from './battle-r84a.js?v=920969a41edb';
+import { reiNeed, reiDualMult } from './battle-r84a.js?v=bcf5f347c9f8';
 
-import { bigDualMult } from './battle-r85a.js?v=920969a41edb';
+import { bigDualMult } from './battle-r85a.js?v=bcf5f347c9f8';
 
-import { powScaleDual } from './pow-scale.js?v=920969a41edb';
+import { powScaleDual } from './pow-scale.js?v=bcf5f347c9f8';
 
 
 

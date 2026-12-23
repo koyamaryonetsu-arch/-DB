@@ -13,50 +13,50 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { TERU } from './data/abilities-c9b.js?v=920969a41edb';
-import { C9B_DEDEDON, C9B_DISH_IDS, DISH_NAME } from './data/monsters-c9b.js?v=920969a41edb';
-import { C9B_ACT1, C9B_BOXES } from './maps/c9b-flags.js?v=920969a41edb';
-import { canUse } from './ai.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { TERU } from './data/abilities-c9b.js?v=bcf5f347c9f8';
+import { C9B_DEDEDON, C9B_DISH_IDS, DISH_NAME } from './data/monsters-c9b.js?v=bcf5f347c9f8';
+import { C9B_ACT1, C9B_BOXES } from './maps/c9b-flags.js?v=bcf5f347c9f8';
+import { canUse } from './ai.js?v=bcf5f347c9f8';
 
-import { pickPeople } from './battle-c9a.js?v=920969a41edb';
+import { pickPeople } from './battle-c9a.js?v=bcf5f347c9f8';
 
-import { setupC9c, c9cTurnStart, c9cEffect, c9cDamage, c9cKill, c9cPlan, c9cPub, c9cBusy, c9cTell } from './battle-c9c.js?v=920969a41edb';
+import { setupC9c, c9cTurnStart, c9cEffect, c9cDamage, c9cKill, c9cPlan, c9cPub, c9cBusy, c9cTell } from './battle-c9c.js?v=bcf5f347c9f8';
 
-import { c9dTele, setupC9d, addSong, songPub, c9dGlow, c9dTurnStart, c9dEffect, c9dDamage, c9dKill, c9dPlan, c9dPub, c9dBusy } from './battle-c9d.js?v=920969a41edb';
+import { c9dTele, setupC9d, addSong, songPub, c9dGlow, c9dTurnStart, c9dEffect, c9dDamage, c9dKill, c9dPlan, c9dPub, c9dBusy } from './battle-c9d.js?v=bcf5f347c9f8';
 
-import { setupC10a, c10TeruMax, c10aTurnStart, c10aEffect, c10aDamage, c10aPlan, c10aPub, c10aBusy, c10aTell, someoneChooses } from './battle-c10a.js?v=920969a41edb';
+import { setupC10a, c10TeruMax, c10aTurnStart, c10aEffect, c10aDamage, c10aPlan, c10aPub, c10aBusy, c10aTell, someoneChooses } from './battle-c10a.js?v=bcf5f347c9f8';
 
-import { setupC10b, c10TeruFull, c10bTurnStart, c10bEffect, c10bDamage, c10bKill, c10bPlan, c10bPub, c10bBusy, c10bTell } from './battle-c10b.js?v=920969a41edb';
+import { setupC10b, c10TeruFull, c10bTurnStart, c10bEffect, c10bDamage, c10bKill, c10bPlan, c10bPub, c10bBusy, c10bTell } from './battle-c10b.js?v=bcf5f347c9f8';
 
-import { setupC10c, c10TeruLit, c10cTurnStart, c10cEffect, c10cDamage, c10cPlan, c10cPub, c10cBusy, c10cTell } from './battle-c10c.js?v=920969a41edb';
+import { setupC10c, c10TeruLit, c10cTurnStart, c10cEffect, c10cDamage, c10cPlan, c10cPub, c10cBusy, c10cTell } from './battle-c10c.js?v=bcf5f347c9f8';
 
-import { setupC10d, c10dTurnStart, c10dEffect, c10dDamage, c10dPlan, c10dPub, c10dBusy, c10dTell } from './battle-c10d.js?v=920969a41edb';
+import { setupC10d, c10dTurnStart, c10dEffect, c10dDamage, c10dPlan, c10dPub, c10dBusy, c10dTell } from './battle-c10d.js?v=bcf5f347c9f8';
 
-import { setupC11a, setStarDamage, c11aTurnStart, c11aEffect, c11aDamage, c11aPlan, c11aPub, c11aBusy, c11aTell } from './battle-c11a.js?v=920969a41edb';
+import { setupC11a, setStarDamage, c11aTurnStart, c11aEffect, c11aDamage, c11aPlan, c11aPub, c11aBusy, c11aTell } from './battle-c11a.js?v=bcf5f347c9f8';
 
-import { setupC11b, c11bTurnStart, c11bEffect, c11bDamage, c11bPlan, c11bPub, c11bBusy, c11bTell } from './battle-c11b.js?v=920969a41edb';
+import { setupC11b, c11bTurnStart, c11bEffect, c11bDamage, c11bPlan, c11bPub, c11bBusy, c11bTell } from './battle-c11b.js?v=bcf5f347c9f8';
 
-import { setupC11c, c11cTurnStart, c11cEffect, c11cDamage, c11cPlan, c11cPub, c11cBusy, c11cTell } from './battle-c11c.js?v=920969a41edb';
+import { setupC11c, c11cTurnStart, c11cEffect, c11cDamage, c11cPlan, c11cPub, c11cBusy, c11cTell } from './battle-c11c.js?v=bcf5f347c9f8';
 
-import { setupC11d, c11dTurnStart, c11dEffect, c11dDamage, c11dPlan, c11dPub, c11dBusy, c11dTell } from './battle-c11d.js?v=920969a41edb';
+import { setupC11d, c11dTurnStart, c11dEffect, c11dDamage, c11dPlan, c11dPub, c11dBusy, c11dTell } from './battle-c11d.js?v=bcf5f347c9f8';
 
-import { setupC12a, c12aTurnStart, c12aEffect, c12aDamage, c12aPlan, c12aPub, c12aBusy, c12aTell } from './battle-c12a.js?v=920969a41edb';
+import { setupC12a, c12aTurnStart, c12aEffect, c12aDamage, c12aPlan, c12aPub, c12aBusy, c12aTell } from './battle-c12a.js?v=bcf5f347c9f8';
 
-import { setupC12b, c12bTurnStart, c12bEffect, c12bDamage, c12bPlan, c12bPub, c12bBusy, c12bTell } from './battle-c12b.js?v=920969a41edb';
+import { setupC12b, c12bTurnStart, c12bEffect, c12bDamage, c12bPlan, c12bPub, c12bBusy, c12bTell } from './battle-c12b.js?v=bcf5f347c9f8';
 
-import { setupC12c, c12cTurnStart, c12cEffect, c12cDamage, c12cPlan, c12cPub, c12cBusy, c12cTell } from './battle-c12c.js?v=920969a41edb';
+import { setupC12c, c12cTurnStart, c12cEffect, c12cDamage, c12cPlan, c12cPub, c12cBusy, c12cTell } from './battle-c12c.js?v=bcf5f347c9f8';
 
-import { setupC12d, c12dTurnStart, c12dEffect, c12dDamage, c12dPlan, c12dPub, c12dBusy, c12dTell } from './battle-c12d.js?v=920969a41edb';
+import { setupC12d, c12dTurnStart, c12dEffect, c12dDamage, c12dPlan, c12dPub, c12dBusy, c12dTell } from './battle-c12d.js?v=bcf5f347c9f8';
 
-import { setupC13a, c13aTurnStart, c13aEffect, c13aDamage, c13aPlan, c13aPub, c13aBusy, c13aTell } from './battle-c13a.js?v=920969a41edb';
+import { setupC13a, c13aTurnStart, c13aEffect, c13aDamage, c13aPlan, c13aPub, c13aBusy, c13aTell } from './battle-c13a.js?v=bcf5f347c9f8';
 
-import { setupC13b, c13bTurnStart, c13bEffect, c13bDamage, c13bPlan, c13bPub, c13bBusy, c13bTell } from './battle-c13b.js?v=920969a41edb';
+import { setupC13b, c13bTurnStart, c13bEffect, c13bDamage, c13bPlan, c13bPub, c13bBusy, c13bTell } from './battle-c13b.js?v=bcf5f347c9f8';
 
-import { setupC13c, c13cTurnStart, c13cEffect, c13cDamage, c13cPlan, c13cPub, c13cBusy, c13cTell } from './battle-c13c.js?v=920969a41edb';
+import { setupC13c, c13cTurnStart, c13cEffect, c13cDamage, c13cPlan, c13cPub, c13cBusy, c13cTell } from './battle-c13c.js?v=bcf5f347c9f8';
 
-import { setupC13d, c13dTurnStart, c13dEffect, c13dDamage, c13dPlan, c13dPub, c13dBusy, c13dTell } from './battle-c13d.js?v=920969a41edb';
+import { setupC13d, c13dTurnStart, c13dEffect, c13dDamage, c13dPlan, c13dPub, c13dBusy, c13dTell } from './battle-c13d.js?v=bcf5f347c9f8';
 
 export { TERU };
 export const WATCH = 'm9k_watch';

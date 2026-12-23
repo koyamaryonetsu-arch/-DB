@@ -1,8 +1,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=920969a41edb';
-import { makeCanvas, ctxOf, prand } from './pixel.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
+import { makeCanvas, ctxOf, prand } from './pixel.js?v=bcf5f347c9f8';
 
 const SEA = {
 base: '#d4a050', deep: '#bc8640', trough: '#a8743a', crest: '#ecc272', foam: '#f8dc9c', glint: '#fff2cc',

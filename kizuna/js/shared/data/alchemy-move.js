@@ -5,8 +5,8 @@
 
 
 
-import { ITEMS, sellPrice } from './items.js?v=920969a41edb';
-import { RECIPES as ALCH_RECIPES, TIER_FLAG, POT_FLAG, MERGE_RECIPE } from './alchemy.js?v=920969a41edb';
+import { ITEMS, sellPrice } from './items.js?v=bcf5f347c9f8';
+import { RECIPES as ALCH_RECIPES, TIER_FLAG, POT_FLAG, MERGE_RECIPE } from './alchemy.js?v=bcf5f347c9f8';
 
 
 export const SHOP_ITEMS = { jou_herb: 40, toku_herb: 90, panacea: 150 };

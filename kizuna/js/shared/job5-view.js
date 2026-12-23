@@ -1,11 +1,11 @@
 
 
 
-import { ITEMS, baseItemId } from './data/items.js?v=920969a41edb';
-import { TIER_NAMES } from './data/jobs.js?v=920969a41edb';
-import { fxText, fxShort } from './data/gear-fx.js?v=920969a41edb';
-import { innateFx } from './gear-r88.js?v=920969a41edb';
-import { jobLabel } from './job-label.js?v=920969a41edb';
+import { ITEMS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
+import { TIER_NAMES } from './data/jobs.js?v=bcf5f347c9f8';
+import { fxText, fxShort } from './data/gear-fx.js?v=bcf5f347c9f8';
+import { innateFx } from './gear-r88.js?v=bcf5f347c9f8';
+import { jobLabel } from './job-label.js?v=bcf5f347c9f8';
 
 const job5It = (id) => {
 const it = ITEMS[baseItemId(id)];

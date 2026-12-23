@@ -3,8 +3,8 @@
 
 
 
-import { C13C_PROMISE_ITEM } from '../maps/c13c-names.js?v=920969a41edb';
-import { C13C_BOOTS_ITEM } from '../maps/c13c-flags.js?v=920969a41edb';
+import { C13C_PROMISE_ITEM } from '../maps/c13c-names.js?v=bcf5f347c9f8';
+import { C13C_BOOTS_ITEM } from '../maps/c13c-flags.js?v=bcf5f347c9f8';
 
 export const ITEMS_C13C_KEY = {
 [C13C_PROMISE_ITEM]: {

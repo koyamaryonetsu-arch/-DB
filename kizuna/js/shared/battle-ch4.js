@@ -15,16 +15,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ITEMS } from './data/items.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { DUAL_TECHS } from './data/dual.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ITEMS } from './data/items.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { DUAL_TECHS } from './data/dual.js?v=bcf5f347c9f8';
 
-import { atbRate } from './battle.js?v=920969a41edb';
+import { atbRate } from './battle.js?v=bcf5f347c9f8';
 
-import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=920969a41edb';
+import { c13bItemCheck, c13bUseItem } from './battle-c13b.js?v=bcf5f347c9f8';
 
-import { c13cItemCheck, c13cUseItem } from './battle-c13c.js?v=920969a41edb';
+import { c13cItemCheck, c13cUseItem } from './battle-c13c.js?v=bcf5f347c9f8';
 
 export const MIRROR_ID = 'moon_mirror';
 const LETTERS = 'ABCDEFGH';

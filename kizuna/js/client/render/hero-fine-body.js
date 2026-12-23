@@ -1,5 +1,5 @@
 
-import { bez } from './hero-fine-canvas.js?v=920969a41edb';
+import { bez } from './hero-fine-canvas.js?v=bcf5f347c9f8';
 
 function headPts(H, fem) {
 const out = [], chin = fem ? 0.3 : 0.27;

@@ -23,12 +23,12 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=920969a41edb';
-import { SEA_MOTIF } from './audio-c12a.js?v=920969a41edb';
-import { SOURCE_MOTIF, DRAGON_MOTIF } from './audio-c12d.js?v=920969a41edb';
-import { HARVEST_MOTIF, LONELY_MOTIF } from './audio-c13a.js?v=920969a41edb';
-import { LAMP_MOTIF, NIGHT_MOTIF } from './audio-c13b.js?v=920969a41edb';
-import { WIND_MOTIF, WIND_MINOR } from './audio-c13c.js?v=920969a41edb';
+import { C9A_TOOLS } from './audio-c9a.js?v=bcf5f347c9f8';
+import { SEA_MOTIF } from './audio-c12a.js?v=bcf5f347c9f8';
+import { SOURCE_MOTIF, DRAGON_MOTIF } from './audio-c12d.js?v=bcf5f347c9f8';
+import { HARVEST_MOTIF, LONELY_MOTIF } from './audio-c13a.js?v=bcf5f347c9f8';
+import { LAMP_MOTIF, NIGHT_MOTIF } from './audio-c13b.js?v=bcf5f347c9f8';
+import { WIND_MOTIF, WIND_MINOR } from './audio-c13c.js?v=bcf5f347c9f8';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

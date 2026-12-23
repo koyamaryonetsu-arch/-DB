@@ -4,7 +4,7 @@
 
 
 
-import { Painter } from './pixel.js?v=920969a41edb';
+import { Painter } from './pixel.js?v=bcf5f347c9f8';
 
 export const C9B_NPC_LOOKS = {
 c9b_armorer: { hair: 2, hairStyle: 'short', skin: 2, outfit: 'vest', cloth: '#7a4a2a', beard: true },

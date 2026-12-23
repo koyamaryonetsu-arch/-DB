@@ -5,10 +5,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=920969a41edb';
-import { prand } from './pixel.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
+import { prand } from './pixel.js?v=bcf5f347c9f8';
 
-import { C8C_PAINTERS, C8C_FRAMES, C8C_SPEED, C8C_FLOOR_H, c8cBlockSpec, C8C_PROPS, C8C_PROPS_KEEP, C8C_THEMES } from './tiles-c8c.js?v=920969a41edb';
+import { C8C_PAINTERS, C8C_FRAMES, C8C_SPEED, C8C_FLOOR_H, c8cBlockSpec, C8C_PROPS, C8C_PROPS_KEEP, C8C_THEMES } from './tiles-c8c.js?v=bcf5f347c9f8';
 
 const ST = { d: '#14243a', b: '#2a4262', l: '#4a6a90', hl: '#7a9ac0', ln: '#0c1828' }; // 海の 底の 神殿の 石
 const BF = { d: '#1a5aa8', b: '#3aa8f0', l: '#8ae0ff', w: '#e8fcff' }; // 青い 火

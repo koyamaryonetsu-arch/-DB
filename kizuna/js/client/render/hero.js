@@ -2,42 +2,42 @@
 
 
 
-import { HeroCanvas, mat, ramp, TH, mixC, rgbaCanvas } from './hero-raster.js?v=920969a41edb';
-import { faceFront, faceSide, faceMarks, faceOver } from './hero-face.js?v=920969a41edb';
-import { drawHair } from './hero-hair.js?v=920969a41edb';
-import { outfitOf, jobBody, drawTorsoFront, drawTorsoBack, drawTorsoSide, drawSkirt, drawCape, drawPauldron, drawBelt, drawNeckwear, drawPack, drawApron, drawWings, drawTail, drawCollar } from './hero-outfit.js?v=920969a41edb';
-import { drawAura } from './hero-aura.js?v=920969a41edb';
+import { HeroCanvas, mat, ramp, TH, mixC, rgbaCanvas } from './hero-raster.js?v=bcf5f347c9f8';
+import { faceFront, faceSide, faceMarks, faceOver } from './hero-face.js?v=bcf5f347c9f8';
+import { drawHair } from './hero-hair.js?v=bcf5f347c9f8';
+import { outfitOf, jobBody, drawTorsoFront, drawTorsoBack, drawTorsoSide, drawSkirt, drawCape, drawPauldron, drawBelt, drawNeckwear, drawPack, drawApron, drawWings, drawTail, drawCollar } from './hero-outfit.js?v=bcf5f347c9f8';
+import { drawAura } from './hero-aura.js?v=bcf5f347c9f8';
 
-import { R26_HAIR, R26_SKIN, drawR26, face26, drawProp26 } from './hero-r26.js?v=920969a41edb';
+import { R26_HAIR, R26_SKIN, drawR26, face26, drawProp26 } from './hero-r26.js?v=bcf5f347c9f8';
 
-import { R29_HAIR } from './hero-r29.js?v=920969a41edb';
+import { R29_HAIR } from './hero-r29.js?v=bcf5f347c9f8';
 
-import { R33_HAIR, handMark33 } from './hero-r33.js?v=920969a41edb';
+import { R33_HAIR, handMark33 } from './hero-r33.js?v=bcf5f347c9f8';
 
-import { R40_HAIR, handMark40 } from './hero-r40.js?v=920969a41edb';
+import { R40_HAIR, handMark40 } from './hero-r40.js?v=bcf5f347c9f8';
 
-import { R41B_HAIR } from './hero-r41b.js?v=920969a41edb';
+import { R41B_HAIR } from './hero-r41b.js?v=bcf5f347c9f8';
 
-import { R43J_HAIR } from './hero-r43j.js?v=920969a41edb';
+import { R43J_HAIR } from './hero-r43j.js?v=bcf5f347c9f8';
 
-import { R66E2_HAIR } from './hero-r66e2.js?v=920969a41edb';
+import { R66E2_HAIR } from './hero-r66e2.js?v=bcf5f347c9f8';
 
-import { R79_HAIR, handMark79 } from './hero-r79.js?v=920969a41edb';
+import { R79_HAIR, handMark79 } from './hero-r79.js?v=bcf5f347c9f8';
 
-import { R82A_HAIR } from './hero-r82a.js?v=920969a41edb';
+import { R82A_HAIR } from './hero-r82a.js?v=bcf5f347c9f8';
 
-import { handMark83 } from './hero-r83b.js?v=920969a41edb';
+import { handMark83 } from './hero-r83b.js?v=bcf5f347c9f8';
 
-import { koteMark85 } from './hero-r85b.js?v=920969a41edb';
+import { koteMark85 } from './hero-r85b.js?v=bcf5f347c9f8';
 
-import { koteMark86 } from './hero-r86a.js?v=920969a41edb';
-import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js?v=920969a41edb';
+import { koteMark86 } from './hero-r86a.js?v=bcf5f347c9f8';
+import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js?v=bcf5f347c9f8';
 
-import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js?v=920969a41edb';
+import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js?v=bcf5f347c9f8';
 
-import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js?v=920969a41edb';
-import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js?v=920969a41edb';
-import { STARTER_EQUIP } from '../../shared/stats.js?v=920969a41edb';
+import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js?v=bcf5f347c9f8';
+import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js?v=bcf5f347c9f8';
+import { STARTER_EQUIP } from '../../shared/stats.js?v=bcf5f347c9f8';
 
 
 export function parseEquip(eq, job) {

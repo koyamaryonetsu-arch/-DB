@@ -15,7 +15,7 @@
 
 
 
-import { C13D_BRACELET_B } from '../maps/c13d-flags.js?v=920969a41edb';
+import { C13D_BRACELET_B } from '../maps/c13d-flags.js?v=bcf5f347c9f8';
 
 
 export const C13D_BRACELET = C13D_BRACELET_B;

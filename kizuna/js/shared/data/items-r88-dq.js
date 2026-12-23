@@ -9,7 +9,7 @@
 
 
 
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=920969a41edb';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=bcf5f347c9f8';
 
 const Q = { work: 'dq' };
 const R = { work: 'dq', set: 'roto' };

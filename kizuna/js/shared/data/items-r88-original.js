@@ -9,7 +9,7 @@
 
 
 
-import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=920969a41edb';
+import { weapon, armor, head, acc, priceUp } from './items-r88-kit.js?v=bcf5f347c9f8';
 
 const O = { work: 'original' };
 

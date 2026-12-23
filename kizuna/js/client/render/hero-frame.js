@@ -1,8 +1,8 @@
 
 
-import { paintHero } from './hero.js?v=920969a41edb';
-import { MARGIN } from './hero-motion.js?v=920969a41edb';
-import { motionAt } from './hero-pace.js?v=920969a41edb';
+import { paintHero } from './hero.js?v=bcf5f347c9f8';
+import { MARGIN } from './hero-motion.js?v=bcf5f347c9f8';
+import { motionAt } from './hero-pace.js?v=bcf5f347c9f8';
 
 export function paintFrame(j) {
 if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));

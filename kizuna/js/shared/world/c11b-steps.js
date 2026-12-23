@@ -10,13 +10,13 @@
 
 
 
-import { MAPS, isBlocked } from '../maps/index.js?v=920969a41edb';
-import { T } from '../tiles.js?v=920969a41edb';
-import { C11B_PAIRS, C11B_HELP_STEPS, C11B } from '../maps/c11b-flags.js?v=920969a41edb';
-import { C11B_SECTIONS } from '../maps/c11b-rows.js?v=920969a41edb';
-import { partyOf } from './party.js?v=920969a41edb';
-import { unstickAll, nearestFree } from './hazards.js?v=920969a41edb';
-import { runSteps } from './scripts.js?v=920969a41edb';
+import { MAPS, isBlocked } from '../maps/index.js?v=bcf5f347c9f8';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { C11B_PAIRS, C11B_HELP_STEPS, C11B } from '../maps/c11b-flags.js?v=bcf5f347c9f8';
+import { C11B_SECTIONS } from '../maps/c11b-rows.js?v=bcf5f347c9f8';
+import { partyOf } from './party.js?v=bcf5f347c9f8';
+import { unstickAll, nearestFree } from './hazards.js?v=bcf5f347c9f8';
+import { runSteps } from './scripts.js?v=bcf5f347c9f8';
 
 const SIDE_NAME = ['おもて', 'うら'];
 const tileOf = (s) => [Math.floor(s.x), Math.floor(s.y)];

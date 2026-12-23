@@ -9,13 +9,13 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { CASTLE_ROWS, CASTLE_W, CASTLE_H, CASTLE_OX, CASTLE_OY } from './castle-rows.js?v=920969a41edb';
-import { KUMOI_POS } from './kumoi.js?v=920969a41edb';
-import { K7 } from './earth.js?v=920969a41edb';
-import { CASTLE_TREASURE } from '../data/items-castle.js?v=920969a41edb';
-import { CASTLE_TOP_ARRIVE } from './castle-top.js?v=920969a41edb';
+import { T, parseRows } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { CASTLE_ROWS, CASTLE_W, CASTLE_H, CASTLE_OX, CASTLE_OY } from './castle-rows.js?v=bcf5f347c9f8';
+import { KUMOI_POS } from './kumoi.js?v=bcf5f347c9f8';
+import { K7 } from './earth.js?v=bcf5f347c9f8';
+import { CASTLE_TREASURE } from '../data/items-castle.js?v=bcf5f347c9f8';
+import { CASTLE_TOP_ARRIVE } from './castle-top.js?v=bcf5f347c9f8';
 
 
 

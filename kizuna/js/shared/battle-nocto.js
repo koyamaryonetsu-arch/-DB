@@ -12,13 +12,13 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { NOCTO } from './data/monsters-hoshiyomi.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { NOCTO } from './data/monsters-hoshiyomi.js?v=bcf5f347c9f8';
 
-import { atbRate } from './battle.js?v=920969a41edb';
-import { mirrorSkillOk, mirrorDecide } from './battle-temple.js?v=920969a41edb';
-import { canUse } from './ai.js?v=920969a41edb';
+import { atbRate } from './battle.js?v=bcf5f347c9f8';
+import { mirrorSkillOk, mirrorDecide } from './battle-temple.js?v=bcf5f347c9f8';
+import { canUse } from './ai.js?v=bcf5f347c9f8';
 
 export { NOCTO };
 export const MIMIC = 'm_ns_mimic';

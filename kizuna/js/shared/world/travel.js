@@ -13,19 +13,19 @@
 
 
 
-import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=920969a41edb';
-import { PLACES } from '../maps/overworld.js?v=920969a41edb';
-import { SEA_PLACES } from '../maps/ch2.js?v=920969a41edb';
-import { ABILITIES } from '../data/abilities.js?v=920969a41edb';
-import { ITEMS } from '../data/items.js?v=920969a41edb';
-import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=920969a41edb';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=920969a41edb';
-import { runScript } from './scripts.js?v=920969a41edb';
-import { partyOf } from './party.js?v=920969a41edb';
-import { warpDest } from './services.js?v=920969a41edb';
-import { advanceClock, clockOwner } from './clock.js?v=920969a41edb';
-import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=920969a41edb';
-import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=920969a41edb';
+import { MAPS, isBlocked, onWater, condOk } from '../maps/index.js?v=bcf5f347c9f8';
+import { PLACES } from '../maps/overworld.js?v=bcf5f347c9f8';
+import { SEA_PLACES } from '../maps/ch2.js?v=bcf5f347c9f8';
+import { ABILITIES } from '../data/abilities.js?v=bcf5f347c9f8';
+import { ITEMS } from '../data/items.js?v=bcf5f347c9f8';
+import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js?v=bcf5f347c9f8';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js?v=bcf5f347c9f8';
+import { runScript } from './scripts.js?v=bcf5f347c9f8';
+import { partyOf } from './party.js?v=bcf5f347c9f8';
+import { warpDest } from './services.js?v=bcf5f347c9f8';
+import { advanceClock, clockOwner } from './clock.js?v=bcf5f347c9f8';
+import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js?v=bcf5f347c9f8';
+import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js?v=bcf5f347c9f8';
 
 const FOLLOW_RANGE = 12;
 

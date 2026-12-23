@@ -1,57 +1,57 @@
 
-import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=920969a41edb';
+import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=bcf5f347c9f8';
 
-import { deduceElement } from './data/abilities-jobs6.js?v=920969a41edb';
-import { mpCost, jobPower, weaponOk, comboAllowed } from './stats.js?v=920969a41edb';
-import { skillMods } from './skill-tier.js?v=920969a41edb';
+import { deduceElement } from './data/abilities-jobs6.js?v=bcf5f347c9f8';
+import { mpCost, jobPower, weaponOk, comboAllowed } from './stats.js?v=bcf5f347c9f8';
+import { skillMods } from './skill-tier.js?v=bcf5f347c9f8';
 
-import { powScaleFor } from './pow-scale.js?v=920969a41edb';
+import { powScaleFor } from './pow-scale.js?v=bcf5f347c9f8';
 
-import { mirageAction, mirrorPlan } from './battle-ch4.js?v=920969a41edb';
+import { mirageAction, mirrorPlan } from './battle-ch4.js?v=bcf5f347c9f8';
 
-import { burrowSurface, burrowPlan } from './battle-ch4.js?v=920969a41edb';
+import { burrowSurface, burrowPlan } from './battle-ch4.js?v=bcf5f347c9f8';
 
-import { templeAction, templeCond, templePlan, templeAdjust, veilBolt, waveIgnored } from './battle-temple.js?v=920969a41edb';
-import { labPlan, labIgnored } from './battle-lab.js?v=920969a41edb';
+import { templeAction, templeCond, templePlan, templeAdjust, veilBolt, waveIgnored } from './battle-temple.js?v=bcf5f347c9f8';
+import { labPlan, labIgnored } from './battle-lab.js?v=bcf5f347c9f8';
 
-import { towerCond, towerPlan } from './battle-ch5.js?v=920969a41edb';
+import { towerCond, towerPlan } from './battle-ch5.js?v=bcf5f347c9f8';
 
-import { noctoAction } from './battle-nocto.js?v=920969a41edb';
+import { noctoAction } from './battle-nocto.js?v=bcf5f347c9f8';
 
-import { earthAction, reachPlan } from './battle-earth.js?v=920969a41edb';
+import { earthAction, reachPlan } from './battle-earth.js?v=bcf5f347c9f8';
 
-import { finalAction } from './battle-final.js?v=920969a41edb';
+import { finalAction } from './battle-final.js?v=bcf5f347c9f8';
 
-import { arenaPlan, arenaAdjust } from './battle-arena.js?v=920969a41edb';
+import { arenaPlan, arenaAdjust } from './battle-arena.js?v=bcf5f347c9f8';
 
-import { tokeiQuiet } from './battle-tokei.js?v=920969a41edb';
+import { tokeiQuiet } from './battle-tokei.js?v=bcf5f347c9f8';
 
-import { r82aPlan } from './battle-r82a.js?v=920969a41edb';
+import { r82aPlan } from './battle-r82a.js?v=bcf5f347c9f8';
 
-import { r82bPlan, tamaBlock } from './battle-r82b.js?v=920969a41edb';
+import { r82bPlan, tamaBlock } from './battle-r82b.js?v=bcf5f347c9f8';
 
-import { r83bPlan, r83bSeal } from './battle-r83b.js?v=920969a41edb';
+import { r83bPlan, r83bSeal } from './battle-r83b.js?v=bcf5f347c9f8';
 
-import { r83aPlan } from './battle-r83a.js?v=920969a41edb';
+import { r83aPlan } from './battle-r83a.js?v=bcf5f347c9f8';
 
-import { r84bPlan } from './battle-r84b.js?v=920969a41edb';
+import { r84bPlan } from './battle-r84b.js?v=bcf5f347c9f8';
 
-import { r84aPlan, r84aAdjust, reiOk } from './battle-r84a.js?v=920969a41edb';
+import { r84aPlan, r84aAdjust, reiOk } from './battle-r84a.js?v=bcf5f347c9f8';
 
-import { r85bPlan } from './battle-r85b.js?v=920969a41edb';
+import { r85bPlan } from './battle-r85b.js?v=bcf5f347c9f8';
 
-import { r85aPlan, r85aLocked } from './battle-r85a.js?v=920969a41edb';
+import { r85aPlan, r85aLocked } from './battle-r85a.js?v=bcf5f347c9f8';
 
-import { r86bPlan } from './battle-r86b.js?v=920969a41edb';
+import { r86bPlan } from './battle-r86b.js?v=bcf5f347c9f8';
 
-import { r86aPlan } from './battle-r86a.js?v=920969a41edb';
+import { r86aPlan } from './battle-r86a.js?v=bcf5f347c9f8';
 
-import { kizunaPlan } from './battle-kizuna.js?v=920969a41edb';
+import { kizunaPlan } from './battle-kizuna.js?v=bcf5f347c9f8';
 
-import { r88mPlan } from './battle-r88m.js?v=920969a41edb';
+import { r88mPlan } from './battle-r88m.js?v=bcf5f347c9f8';
 
-import { BOSS_HINTS } from './data/boss-hints.js?v=920969a41edb';
-import { FIXED_ENCOUNTERS } from './data/encounters.js?v=920969a41edb';
+import { BOSS_HINTS } from './data/boss-hints.js?v=bcf5f347c9f8';
+import { FIXED_ENCOUNTERS } from './data/encounters.js?v=bcf5f347c9f8';
 
 
 

@@ -2,7 +2,7 @@
 
 
 
-import { fit, spark, bez, taper } from './ch3-draw.js?v=920969a41edb';
+import { fit, spark, bez, taper } from './ch3-draw.js?v=bcf5f347c9f8';
 
 
 const AS = {

@@ -17,12 +17,12 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { C12A_ELDER, ELDER_NAME, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, MUSA_NAME, KOJI_NAME, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from './data/monsters-c12a.js?v=920969a41edb';
-import { NANORI, REST } from './data/abilities-c12a.js?v=920969a41edb';
-import { pickPeople } from './battle-c9a.js?v=920969a41edb';
-import { peopleOf10 } from './battle-c10a.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { C12A_ELDER, ELDER_NAME, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, MUSA_NAME, KOJI_NAME, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from './data/monsters-c12a.js?v=bcf5f347c9f8';
+import { NANORI, REST } from './data/abilities-c12a.js?v=bcf5f347c9f8';
+import { pickPeople } from './battle-c9a.js?v=bcf5f347c9f8';
+import { peopleOf10 } from './battle-c10a.js?v=bcf5f347c9f8';
 
 export { NANORI, REST };
 

@@ -8,22 +8,22 @@
 
 
 
-import { PAST_ID } from '../maps/past.js?v=920969a41edb';
-import { TK_OUT, TF, tkMapId, CLOCKS } from '../maps/tokei.js?v=920969a41edb';
+import { PAST_ID } from '../maps/past.js?v=bcf5f347c9f8';
+import { TK_OUT, TF, tkMapId, CLOCKS } from '../maps/tokei.js?v=bcf5f347c9f8';
 import {
 C6D, HOLD8, HAVE8, WEIGHT8, LOCK8, ZBOSS, ZSEEN, TOPSEEN, TROOM, TOP_CHEST, TH_POS, LINK6_TOWER, TOP_ID,
-} from '../maps/tokei-high.js?v=920969a41edb';
-import { C6C_OBJ, ELDER_LATE, handSteps } from './story-ch6c.js?v=920969a41edb';
-import { ITEMS } from './items.js?v=920969a41edb';
-import { VEHICLES } from './vehicles.js?v=920969a41edb';
-import { NPC_SUPPORTS } from './shops.js?v=920969a41edb';
-import { MINAMO_GUEST } from './companions-past.js?v=920969a41edb';
-import { addItem, canEquipChar } from '../stats.js?v=920969a41edb';
-import { CH6D_SIDE_STORY, applyCh6dSide } from './sidequests-ch6d.js?v=920969a41edb';
+} from '../maps/tokei-high.js?v=bcf5f347c9f8';
+import { C6C_OBJ, ELDER_LATE, handSteps } from './story-ch6c.js?v=bcf5f347c9f8';
+import { ITEMS } from './items.js?v=bcf5f347c9f8';
+import { VEHICLES } from './vehicles.js?v=bcf5f347c9f8';
+import { NPC_SUPPORTS } from './shops.js?v=bcf5f347c9f8';
+import { MINAMO_GUEST } from './companions-past.js?v=bcf5f347c9f8';
+import { addItem, canEquipChar } from '../stats.js?v=bcf5f347c9f8';
+import { CH6D_SIDE_STORY, applyCh6dSide } from './sidequests-ch6d.js?v=bcf5f347c9f8';
 
-import { C6_CLEAR_WEAPONS } from './items-tokei.js?v=920969a41edb';
+import { C6_CLEAR_WEAPONS } from './items-tokei.js?v=bcf5f347c9f8';
 
-import { dayKeyOf } from './encounters-tokei6.js?v=920969a41edb';
+import { dayKeyOf } from './encounters-tokei6.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

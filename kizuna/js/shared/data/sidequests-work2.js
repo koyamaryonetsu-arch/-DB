@@ -14,11 +14,11 @@
 
 
 
-import { medalSteps } from './story-lab.js?v=920969a41edb';
-import { S, N, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=920969a41edb';
+import { medalSteps } from './story-lab.js?v=bcf5f347c9f8';
+import { S, N, proOf, need, vehicleSteps, cnt, firstMissing } from './fq-common.js?v=bcf5f347c9f8';
 import {
 WQ2, WQ2_OPEN, WX_SIGNS, STUDY_KIDS, STUDY_LOOKS, STUDY_PLANS, ROCK_VOICES, CIRCUS_LOOKS, CIRCUS_CARE, OWARAI_VOICES, OWARAI_BOKE, GAME_VOICES, GAME_FIX,
-} from '../maps/work-quests2.js?v=920969a41edb';
+} from '../maps/work-quests2.js?v=bcf5f347c9f8';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;

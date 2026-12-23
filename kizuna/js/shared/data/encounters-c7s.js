@@ -5,7 +5,7 @@
 
 
 
-import { C7_REEF, C7_LIGHT } from './monsters-c7s.js?v=920969a41edb';
+import { C7_REEF, C7_LIGHT } from './monsters-c7s.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_C7S = {
 t7_sea: [

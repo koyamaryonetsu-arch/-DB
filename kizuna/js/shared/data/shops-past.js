@@ -1,7 +1,7 @@
 
 
 
-import { PAST_SHOP_WEAPONS, PAST_SHOP_ARMOR, PAST_SHOP_TOOLS } from './items-past.js?v=920969a41edb';
+import { PAST_SHOP_WEAPONS, PAST_SHOP_ARMOR, PAST_SHOP_TOOLS } from './items-past.js?v=bcf5f347c9f8';
 
 export const SHOPS_PAST = {
 past_weapon: {

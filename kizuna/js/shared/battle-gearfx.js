@@ -7,17 +7,17 @@
 
 
 
-import { hitLead } from './battle-hits.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { ITEMS } from './data/items.js?v=920969a41edb';
-import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=920969a41edb';
+import { hitLead } from './battle-hits.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { ITEMS } from './data/items.js?v=bcf5f347c9f8';
+import { gearFxTotals, gearUses, fxPower } from './data/gear-fx.js?v=bcf5f347c9f8';
 
-import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=920969a41edb';
-import { r88dqAtkMult } from './battle-r88-dq.js?v=920969a41edb'; // 第88回 G15班
+import { r88Actor, orbMods, onceBlock, useHpCost, useAbilityOf, useWet } from './battle-r88.js?v=bcf5f347c9f8';
+import { r88dqAtkMult } from './battle-r88-dq.js?v=bcf5f347c9f8'; // 第88回 G15班
 
-import { r88AfterUse } from './battle-r88.js?v=920969a41edb';
+import { r88AfterUse } from './battle-r88.js?v=bcf5f347c9f8';
 
-import { r88g19AfterUse } from './battle-r88-g19.js?v=920969a41edb';
+import { r88g19AfterUse } from './battle-r88-g19.js?v=bcf5f347c9f8';
 
 export const GEAR_USE_PREFIX = 'gear:';
 

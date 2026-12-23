@@ -4,7 +4,7 @@
 
 
 
-import { Painter } from './pixel.js?v=920969a41edb';
+import { Painter } from './pixel.js?v=bcf5f347c9f8';
 
 function paintTamagon(dir, f) {
 const p = new Painter(24, 24);

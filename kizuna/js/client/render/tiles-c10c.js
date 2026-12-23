@@ -6,9 +6,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=920969a41edb';
-import { prand } from './pixel.js?v=920969a41edb';
-import { THEME_PARTS } from './tiles-castle.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
+import { prand } from './pixel.js?v=bcf5f347c9f8';
+import { THEME_PARTS } from './tiles-castle.js?v=bcf5f347c9f8';
 
 const GR = { d: '#4a7a3a', b: '#7ab05a', l: '#9ac87a', hl: '#d0f0a8' }; // 小島の 草
 const RU = { d: '#7a7090', b: '#b8b0c8', l: '#d0c8dc', hl: '#f0ecf8' }; // いせきの 石

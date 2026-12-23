@@ -8,9 +8,9 @@
 
 
 
-import { G1_FINE } from './axfx-g1-lib.js?v=920969a41edb';
-import { AX_G1_DBZ, G1_DBZ_FINE } from './axfx-g1-dbz.js?v=920969a41edb';
-import { AX_G1_DORA, G1_DORA_FINE } from './axfx-g1-dora.js?v=920969a41edb';
+import { G1_FINE } from './axfx-g1-lib.js?v=bcf5f347c9f8';
+import { AX_G1_DBZ, G1_DBZ_FINE } from './axfx-g1-dbz.js?v=bcf5f347c9f8';
+import { AX_G1_DORA, G1_DORA_FINE } from './axfx-g1-dora.js?v=bcf5f347c9f8';
 
 function guard(def) {
 const play = def.play;

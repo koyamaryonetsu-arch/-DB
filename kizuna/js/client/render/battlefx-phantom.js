@@ -3,7 +3,7 @@
 
 
 
-import { ELEMENT_FX } from './battlefx-r27.js?v=920969a41edb';
+import { ELEMENT_FX } from './battlefx-r27.js?v=bcf5f347c9f8';
 
 const WIND = ELEMENT_FX.wind?.colors || ['#c8f0e0', '#8ad8c0', '#ffffff'];
 const BOLT = ['#fff070', '#ffd040', '#ffffff'];

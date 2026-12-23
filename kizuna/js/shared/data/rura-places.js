@@ -8,9 +8,9 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=920969a41edb';
-import { PLACES } from '../maps/overworld.js?v=920969a41edb';
-import { SEA_PLACES } from '../maps/ch2.js?v=920969a41edb';
+import { MAPS } from '../maps/index.js?v=bcf5f347c9f8';
+import { PLACES } from '../maps/overworld.js?v=bcf5f347c9f8';
+import { SEA_PLACES } from '../maps/ch2.js?v=bcf5f347c9f8';
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
 

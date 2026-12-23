@@ -6,10 +6,10 @@
 
 
 
-import { HeroPace, NEUTRAL, FRAMES, frameCount } from './hero-pace.js?v=920969a41edb';
-import { heroLookKey } from './hero.js?v=920969a41edb';
-import { equipKey } from './chars.js?v=920969a41edb';
-import { paintFrame } from './hero-frame.js?v=920969a41edb';
+import { HeroPace, NEUTRAL, FRAMES, frameCount } from './hero-pace.js?v=bcf5f347c9f8';
+import { heroLookKey } from './hero.js?v=bcf5f347c9f8';
+import { equipKey } from './chars.js?v=bcf5f347c9f8';
+import { paintFrame } from './hero-frame.js?v=bcf5f347c9f8';
 
 
 

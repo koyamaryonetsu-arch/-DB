@@ -2,19 +2,19 @@
 
 
 
-import { attachC7Field, C7_FIELD_MAPS } from './c7-field.js?v=920969a41edb';
-import { buildC7TempleMaps, C7T_MAPS } from './c7-temple.js?v=920969a41edb';
+import { attachC7Field, C7_FIELD_MAPS } from './c7-field.js?v=bcf5f347c9f8';
+import { buildC7TempleMaps, C7T_MAPS } from './c7-temple.js?v=bcf5f347c9f8';
 
-import { attachC7sSea, C7S_SEA_MAPS } from './c7s-sea.js?v=920969a41edb';
-import { buildC7sLightMaps, C7SL_MAPS } from './c7s-light.js?v=920969a41edb';
+import { attachC7sSea, C7S_SEA_MAPS } from './c7s-sea.js?v=bcf5f347c9f8';
+import { buildC7sLightMaps, C7SL_MAPS } from './c7s-light.js?v=bcf5f347c9f8';
 
-import { attachC7iSnow, C7I_SNOW_MAPS } from './c7i-snow.js?v=920969a41edb';
-import { buildC7iCastleMaps, C7IC_MAPS } from './c7i-castle.js?v=920969a41edb';
-import { attachC8dSide } from './c8d-side.js?v=920969a41edb';
-import { attachC8bdSide } from './c8bd-side.js?v=920969a41edb';
-import { attachC8cdSide } from './c8cd-side.js?v=920969a41edb';
-import { attachC8rdSide } from './c8rd-side.js?v=920969a41edb';
-import { attachC9adSide } from './c9ad-side.js?v=920969a41edb';
+import { attachC7iSnow, C7I_SNOW_MAPS } from './c7i-snow.js?v=bcf5f347c9f8';
+import { buildC7iCastleMaps, C7IC_MAPS } from './c7i-castle.js?v=bcf5f347c9f8';
+import { attachC8dSide } from './c8d-side.js?v=bcf5f347c9f8';
+import { attachC8bdSide } from './c8bd-side.js?v=bcf5f347c9f8';
+import { attachC8cdSide } from './c8cd-side.js?v=bcf5f347c9f8';
+import { attachC8rdSide } from './c8rd-side.js?v=bcf5f347c9f8';
+import { attachC9adSide } from './c9ad-side.js?v=bcf5f347c9f8';
 
 
 export const CH7_MAPS = [...C7_FIELD_MAPS, ...C7T_MAPS];

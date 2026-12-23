@@ -3,8 +3,8 @@
 
 
 
-import { C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK, UZURA_NAME, EELS_NAME } from '../shared/data/monsters-c12b.js?v=920969a41edb';
-import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK, UZURA_NAME, EELS_NAME } from '../shared/data/monsters-c12b.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
 
 
 export const UZURA_BIG_ART = 'c12b_uzura_big';

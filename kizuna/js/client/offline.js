@@ -1,8 +1,8 @@
 
 
-import { GameWorld } from '../shared/world/world.js?v=920969a41edb';
-import { pruneEntries } from '../shared/world/sync.js?v=920969a41edb';
-import { openCloud, adoptCloud } from './cloudsave.js?v=920969a41edb';
+import { GameWorld } from '../shared/world/world.js?v=bcf5f347c9f8';
+import { pruneEntries } from '../shared/world/sync.js?v=bcf5f347c9f8';
+import { openCloud, adoptCloud } from './cloudsave.js?v=bcf5f347c9f8';
 
 const KEY = 'kizuna_offline_save_v1';
 const SYNC_KEY = 'kizuna_sync_v1';

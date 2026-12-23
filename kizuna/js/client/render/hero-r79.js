@@ -29,7 +29,7 @@
 
 
 
-import { mat, ramp, TH, mixC } from './hero-raster.js?v=920969a41edb';
+import { mat, ramp, TH, mixC } from './hero-raster.js?v=bcf5f347c9f8';
 
 export const R79_JOBS = ['pirate_king', 'super_hero', 'sun_hokage', 'facility_ai', 'detective_king', 'galaxy_queen',
 'grand_magus', 'sword_saint', 'cosmic_okan', 'chaos_creator', 'dream_stadium', 'weather_god'];

@@ -14,14 +14,14 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { ZEN_GEARS } from './data/monsters-tokei6.js?v=920969a41edb';
-import { RION_GUEST } from './data/companions-tokei.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { ZEN_GEARS } from './data/monsters-tokei6.js?v=bcf5f347c9f8';
+import { RION_GUEST } from './data/companions-tokei.js?v=bcf5f347c9f8';
 
-import { atbRate, pub } from './battle.js?v=920969a41edb';
-import { canUse } from './ai.js?v=920969a41edb';
-import { applyTimes } from './battle-road.js?v=920969a41edb';
+import { atbRate, pub } from './battle.js?v=bcf5f347c9f8';
+import { canUse } from './ai.js?v=bcf5f347c9f8';
+import { applyTimes } from './battle-road.js?v=bcf5f347c9f8';
 
 export const COLLAPSE = 'm6z_zm_collapse';
 

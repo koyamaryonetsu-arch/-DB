@@ -5,10 +5,10 @@
 
 
 
-import { C11A_CAPTAIN, C11A_STARS, CAPTAIN_SHORT } from '../shared/data/monsters-c11a.js?v=920969a41edb';
-import { TOKEI_NAGE } from '../shared/data/abilities-c11a.js?v=920969a41edb';
-import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
-import { playC11aBite, playC11aClock } from './render/battlefx-c11a.js?v=920969a41edb';
+import { C11A_CAPTAIN, C11A_STARS, CAPTAIN_SHORT } from '../shared/data/monsters-c11a.js?v=bcf5f347c9f8';
+import { TOKEI_NAGE } from '../shared/data/abilities-c11a.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
+import { playC11aBite, playC11aClock } from './render/battlefx-c11a.js?v=bcf5f347c9f8';
 
 
 export const C11A_OWN_TELE = [C11A_CAPTAIN, ...C11A_STARS];

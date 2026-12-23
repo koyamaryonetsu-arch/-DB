@@ -5,25 +5,25 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { parseRows16 } from './past.js?v=920969a41edb';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=920969a41edb';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=920969a41edb';
-import { swapMedalId } from '../data/chest-swap.js?v=920969a41edb';
-import { SEA_PLACES } from './ch2.js?v=920969a41edb';
-import { SHOPS } from '../data/shops.js?v=920969a41edb';
-import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js?v=920969a41edb';
-import { attachWorkQuests15, WQ15 } from './work-quests15.js?v=920969a41edb';
-import { PART4_C13A_OPEN, C13A, C13A_ACT0, C13A_TRACKS, C13A_TABLE, C13A_BOSS_ART } from './c13a-flags.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { parseRows16 } from './past.js?v=bcf5f347c9f8';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=bcf5f347c9f8';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=bcf5f347c9f8';
+import { swapMedalId } from '../data/chest-swap.js?v=bcf5f347c9f8';
+import { SEA_PLACES } from './ch2.js?v=bcf5f347c9f8';
+import { SHOPS } from '../data/shops.js?v=bcf5f347c9f8';
+import { C13A_TOWN_ARMS, C13A_TOWN_TOOLS } from '../data/items-c13a.js?v=bcf5f347c9f8';
+import { attachWorkQuests15, WQ15 } from './work-quests15.js?v=bcf5f347c9f8';
+import { PART4_C13A_OPEN, C13A, C13A_ACT0, C13A_TRACKS, C13A_TABLE, C13A_BOSS_ART } from './c13a-flags.js?v=bcf5f347c9f8';
 import {
 C13A_MAP, C13A_MAP_IDS, C13A_STORE_MAPS, C13A_MARK, C13A_CAPITAL, C13A_KING, C13A_BOSS, C13A_SNACK_NAME, C13A_HOST, C13A_CHIEF,
 C13A_TOWN_NAME, C13A_ROAD_NAME, C13A_VILLAGE_NAME, C13A_STORE_NAME, C13A_FOREST_NAME, C13A_CAVE_NAME,
-} from './c13a-names.js?v=920969a41edb';
+} from './c13a-names.js?v=bcf5f347c9f8';
 import {
 CAPITAL_EAST13A, CAPITAL_BACK13A, CAPITAL_GUARD13A, ROAD_ROWS13A, ROAD_POS13A, TOWN_BLOCK13A, VILLAGE_BLOCK13A, TOWN_ROWS13A, TOWN_POS13A,
 VILLAGE_ROWS13A, VILLAGE_POS13A, STORE_ROWS13A, STORE_POS13A, CAVE_ROWS13A, CAVE_POS13A,
-} from './c13a-rows.js?v=920969a41edb';
+} from './c13a-rows.js?v=bcf5f347c9f8';
 
 export const CH13A_MAPS = [...C13A_MAP_IDS];
 

@@ -3,13 +3,13 @@
 
 
 
-import { TACTICS, isTactic } from '../ai.js?v=920969a41edb';
-import { partyOf, companionOf, ensureCompanions } from './party.js?v=920969a41edb';
+import { TACTICS, isTactic } from '../ai.js?v=bcf5f347c9f8';
+import { partyOf, companionOf, ensureCompanions } from './party.js?v=bcf5f347c9f8';
 
-import { ABILITIES } from '../data/abilities.js?v=920969a41edb';
-import { learnedAbilities } from '../stats.js?v=920969a41edb';
-import { abilityLabel } from '../ability-label.js?v=920969a41edb';
-import { offList, setOffList, toggleOffList, sameNameOff } from '../cmd-off.js?v=920969a41edb';
+import { ABILITIES } from '../data/abilities.js?v=bcf5f347c9f8';
+import { learnedAbilities } from '../stats.js?v=bcf5f347c9f8';
+import { abilityLabel } from '../ability-label.js?v=bcf5f347c9f8';
+import { offList, setOffList, toggleOffList, sameNameOff } from '../cmd-off.js?v=bcf5f347c9f8';
 
 export function battleTactics(world, s, ctx, msg) {
 const b = ctx.battle;

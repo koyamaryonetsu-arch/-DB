@@ -1,9 +1,9 @@
 
 
 
-import { confirmBox } from './dom.js?v=920969a41edb';
-import { ITEMS } from '../../shared/data/items.js?v=920969a41edb';
-import { itemCount } from '../../shared/stats.js?v=920969a41edb';
+import { confirmBox } from './dom.js?v=bcf5f347c9f8';
+import { ITEMS } from '../../shared/data/items.js?v=bcf5f347c9f8';
+import { itemCount } from '../../shared/stats.js?v=bcf5f347c9f8';
 
 
 export function canGift(g, id) {

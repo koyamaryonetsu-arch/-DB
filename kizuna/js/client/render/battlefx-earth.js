@@ -4,13 +4,13 @@
 
 
 
-import { ELEMENT_FX } from './battlefx-r27.js?v=920969a41edb';
+import { ELEMENT_FX } from './battlefx-r27.js?v=bcf5f347c9f8';
 
-import { playFinalFx } from './battlefx-final.js?v=920969a41edb';
+import { playFinalFx } from './battlefx-final.js?v=bcf5f347c9f8';
 
-import { playPhantomFx } from './battlefx-phantom.js?v=920969a41edb';
+import { playPhantomFx } from './battlefx-phantom.js?v=bcf5f347c9f8';
 
-import { playCh6Fx } from './battlefx-ch6.js?v=920969a41edb';
+import { playCh6Fx } from './battlefx-ch6.js?v=bcf5f347c9f8';
 
 const BLAST = ELEMENT_FX.blast?.colors || ['#ffd060', '#ff8a30', '#ffffff'];
 const BARK = ['#5a4228', '#8a6a44', '#b08a5a'];

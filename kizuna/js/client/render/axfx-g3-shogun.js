@@ -3,7 +3,7 @@
 
 
 
-import { ribbon, line, bg, prop, text, embers, arcPts, per, hitBurst, blast, glitter, rich } from './axfx-g3-kit.js?v=920969a41edb';
+import { ribbon, line, bg, prop, text, embers, arcPts, per, hitBurst, blast, glitter, rich } from './axfx-g3-kit.js?v=bcf5f347c9f8';
 
 const WHITE = ['#ffffff', '#e8f4ff', '#bfe4ff'];
 const GOLD = ['#ffffff', '#fff0a0', '#ffd23a'];

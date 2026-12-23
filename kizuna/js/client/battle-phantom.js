@@ -5,7 +5,7 @@
 
 
 
-import { whiteCopy } from './render/pixel.js?v=920969a41edb';
+import { whiteCopy } from './render/pixel.js?v=bcf5f347c9f8';
 
 const STORM = 'phantom_storm';
 const IGNIA = 'phantom_ignia';

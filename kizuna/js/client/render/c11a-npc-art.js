@@ -6,7 +6,7 @@
 
 
 
-import { Painter } from './pixel.js?v=920969a41edb';
+import { Painter } from './pixel.js?v=bcf5f347c9f8';
 
 export const C11A_NPC_LOOKS = {
 c11a_yoi: { hair: '#d8d8f0', hairStyle: 'bun', skin: 0, outfit: 'robe', robeMain: '#6a6a9a', robeTrim: '#c8c0f0', female: true, hat: 'cowl', hatColor: '#8a88b8' },

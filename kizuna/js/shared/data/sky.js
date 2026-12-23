@@ -2,11 +2,11 @@
 
 
 
-import { OW_W, OW_H } from '../maps/overworld.js?v=920969a41edb';
-import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js?v=920969a41edb';
-import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js?v=920969a41edb';
-import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js?v=920969a41edb';
-import { KUMOI_W, KUMOI_H, KUMOI_SKY, KUMOI_SKY2, KUMOI_ARRIVE } from '../maps/kumoi.js?v=920969a41edb';
+import { OW_W, OW_H } from '../maps/overworld.js?v=bcf5f347c9f8';
+import { SEA_W, SEA_H, PORT, SEA_POS } from '../maps/sea.js?v=bcf5f347c9f8';
+import { NORTH_W, NORTH_H, NORTH_LANDING, NORTH_ARRIVE } from '../maps/north.js?v=bcf5f347c9f8';
+import { SOUTH_W, SOUTH_H, SOUTH_LANDING, SOUTH_ARRIVE, SOUTH_SKY_ZAID } from '../maps/south.js?v=bcf5f347c9f8';
+import { KUMOI_W, KUMOI_H, KUMOI_SKY, KUMOI_SKY2, KUMOI_ARRIVE } from '../maps/kumoi.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

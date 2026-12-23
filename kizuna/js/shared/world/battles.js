@@ -1,61 +1,61 @@
 
-import { Battle, normBattleSettings, waitOn } from '../battle.js?v=920969a41edb';
-import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js?v=920969a41edb';
-import { POWDER, powderLeft } from '../data/friend-powder.js?v=920969a41edb';
-import { MONSTERS } from '../data/monsters.js?v=920969a41edb';
-import { ITEMS } from '../data/items.js?v=920969a41edb';
-import { pkExpMult, pkGoldMult, ballBefriendMult } from '../gear-r88-pokemon.js?v=920969a41edb'; // 第88回 G16班: がくしゅうそうち・おまもりこばん・ボール
-import { abilityLabel } from '../ability-label.js?v=920969a41edb';
-import { JOBS } from '../data/jobs.js?v=920969a41edb';
-import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js?v=920969a41edb';
-import { expGain, battleCatchLv } from '../data/exp-slow.js?v=920969a41edb';
-import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal, hasKeyItem } from '../stats.js?v=920969a41edb';
+import { Battle, normBattleSettings, waitOn } from '../battle.js?v=bcf5f347c9f8';
+import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js?v=bcf5f347c9f8';
+import { POWDER, powderLeft } from '../data/friend-powder.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../data/monsters.js?v=bcf5f347c9f8';
+import { ITEMS } from '../data/items.js?v=bcf5f347c9f8';
+import { pkExpMult, pkGoldMult, ballBefriendMult } from '../gear-r88-pokemon.js?v=bcf5f347c9f8'; // 第88回 G16班: がくしゅうそうち・おまもりこばん・ボール
+import { abilityLabel } from '../ability-label.js?v=bcf5f347c9f8';
+import { JOBS } from '../data/jobs.js?v=bcf5f347c9f8';
+import { FIXED_ENCOUNTERS, ZONE_BG } from '../data/encounters.js?v=bcf5f347c9f8';
+import { expGain, battleCatchLv } from '../data/exp-slow.js?v=bcf5f347c9f8';
+import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal, hasKeyItem } from '../stats.js?v=bcf5f347c9f8';
 
-import { applyPrep, scaleByPeople, tierRepeatExp, peopleCount } from '../data/quests-v2.js?v=920969a41edb';
+import { applyPrep, scaleByPeople, tierRepeatExp, peopleCount } from '../data/quests-v2.js?v=bcf5f347c9f8';
 
-import { jqBattleMod, jqRoadMod, jqPartyLv } from '../data/jq-monsters.js?v=920969a41edb';
+import { jqBattleMod, jqRoadMod, jqPartyLv } from '../data/jq-monsters.js?v=bcf5f347c9f8';
 
-import { jobLevelCap } from '../data/job-trials.js?v=920969a41edb';
-import { befriendShare } from './recruit-share.js?v=920969a41edb';
-import { GUESTS } from '../data/shops.js?v=920969a41edb';
-import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js?v=920969a41edb';
-import { partyOf, creditSupportOwner, growCompanion, rollBefriend, befriendChance, befriendLevel, noteSeen, noteTried, noteDrop, selfPosOf, PARTY_MAX } from './party.js?v=920969a41edb';
-import { rollDrops, stealPick } from '../data/loot.js?v=920969a41edb';
-import { MAPS } from '../maps/index.js?v=920969a41edb';
-import { scaleEnemy, scaledRewardBonus } from '../data/treasure.js?v=920969a41edb';
-import { treasureAfterBattle } from './treasure.js?v=920969a41edb';
-import { wipeGoldLoss, bankGold } from './bank.js?v=920969a41edb';
-import { lureOn, lureGroup } from './field27.js?v=920969a41edb';
-import { wagonShare, wagonBattleSwap } from './wagon.js?v=920969a41edb';
-import { growthSummary } from './growth.js?v=920969a41edb';
-import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js?v=920969a41edb';
-import { wipeShare } from '../data/items-r81.js?v=920969a41edb';
-import { battleTactics, battleAutoOff } from './tactics.js?v=920969a41edb';
+import { jobLevelCap } from '../data/job-trials.js?v=bcf5f347c9f8';
+import { befriendShare } from './recruit-share.js?v=bcf5f347c9f8';
+import { GUESTS } from '../data/shops.js?v=bcf5f347c9f8';
+import { guestForBattle, scaleGuestActor, guestAfterBattle } from '../guest-rule.js?v=bcf5f347c9f8';
+import { partyOf, creditSupportOwner, growCompanion, rollBefriend, befriendChance, befriendLevel, noteSeen, noteTried, noteDrop, selfPosOf, PARTY_MAX } from './party.js?v=bcf5f347c9f8';
+import { rollDrops, stealPick } from '../data/loot.js?v=bcf5f347c9f8';
+import { MAPS } from '../maps/index.js?v=bcf5f347c9f8';
+import { scaleEnemy, scaledRewardBonus } from '../data/treasure.js?v=bcf5f347c9f8';
+import { treasureAfterBattle } from './treasure.js?v=bcf5f347c9f8';
+import { wipeGoldLoss, bankGold } from './bank.js?v=bcf5f347c9f8';
+import { lureOn, lureGroup } from './field27.js?v=bcf5f347c9f8';
+import { wagonShare, wagonBattleSwap } from './wagon.js?v=bcf5f347c9f8';
+import { growthSummary } from './growth.js?v=bcf5f347c9f8';
+import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js?v=bcf5f347c9f8';
+import { wipeShare } from '../data/items-r81.js?v=bcf5f347c9f8';
+import { battleTactics, battleAutoOff } from './tactics.js?v=bcf5f347c9f8';
 
-import { isNightFor } from './clock.js?v=920969a41edb';
+import { isNightFor } from './clock.js?v=bcf5f347c9f8';
 
-import { MONSTER_FRIENDS } from '../data/companions.js?v=920969a41edb';
+import { MONSTER_FRIENDS } from '../data/companions.js?v=bcf5f347c9f8';
 
-import { boardHirameki, boardDual } from './family-board.js?v=920969a41edb';
+import { boardHirameki, boardDual } from './family-board.js?v=bcf5f347c9f8';
 
-import { addFeats, phantomAfterBattle } from './phantom.js?v=920969a41edb';
+import { addFeats, phantomAfterBattle } from './phantom.js?v=bcf5f347c9f8';
 
-import { tokiPhantomAfter } from './tokei-phantom.js?v=920969a41edb';
+import { tokiPhantomAfter } from './tokei-phantom.js?v=bcf5f347c9f8';
 
-import { missionBattle, missionFriend } from './missions.js?v=920969a41edb';
+import { missionBattle, missionFriend } from './missions.js?v=bcf5f347c9f8';
 
-import { bossHintAfter } from './boss-hints.js?v=920969a41edb';
+import { bossHintAfter } from './boss-hints.js?v=bcf5f347c9f8';
 
-import { JOIN_NEAR, JOIN_LAG } from '../join-rule.js?v=920969a41edb';
-import { c9aMossWin } from './c9a-steps.js?v=920969a41edb';
+import { JOIN_NEAR, JOIN_LAG } from '../join-rule.js?v=bcf5f347c9f8';
+import { c9aMossWin } from './c9a-steps.js?v=bcf5f347c9f8';
 
-import { addWkHits } from '../skill-identity.js?v=920969a41edb';
+import { addWkHits } from '../skill-identity.js?v=bcf5f347c9f8';
 
-import { spicaHelpHidden9d } from './c9d-steps.js?v=920969a41edb';
+import { spicaHelpHidden9d } from './c9d-steps.js?v=bcf5f347c9f8';
 
-import { takePower10d } from './c10d-steps.js?v=920969a41edb';
+import { takePower10d } from './c10d-steps.js?v=bcf5f347c9f8';
 
-import { favLearned } from '../favorites.js?v=920969a41edb';
+import { favLearned } from '../favorites.js?v=bcf5f347c9f8';
 
 let battleSeq = 1;
 

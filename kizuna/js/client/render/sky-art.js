@@ -1,11 +1,11 @@
 
 
 
-import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=920969a41edb';
-import { paintHuman, npcOpts, CW, CH } from './chars.js?v=920969a41edb';
-import { drawRider, CanvasLru } from './rider.js?v=920969a41edb';
-import { dragonCanvas } from './dragon-art.js?v=920969a41edb';
-import { starDragonCanvas } from './ch5-dragon.js?v=920969a41edb';
+import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=bcf5f347c9f8';
+import { paintHuman, npcOpts, CW, CH } from './chars.js?v=bcf5f347c9f8';
+import { drawRider, CanvasLru } from './rider.js?v=bcf5f347c9f8';
+import { dragonCanvas } from './dragon-art.js?v=bcf5f347c9f8';
+import { starDragonCanvas } from './ch5-dragon.js?v=bcf5f347c9f8';
 
 const OUT = '#1b1330';
 export const BIRD_W = 44;

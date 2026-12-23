@@ -29,10 +29,10 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=bcf5f347c9f8';
 
-import { atbRate } from './battle.js?v=920969a41edb';
+import { atbRate } from './battle.js?v=bcf5f347c9f8';
 
 
 export const ARENA_BIG = new Set(['m_ar1_bomb', 'm_ar2_combo', 'm_ar5_finish', 'm_ar7_rainbow', 'm_ar8_combo', 'm_ar9_fire_blast', 'm_ar9_ice_blast', 'm_ar10_combo', 'm_ar11_blizzard', 'm_ar12_maelstrom', 'm_ar13_storm']);

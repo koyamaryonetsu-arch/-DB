@@ -14,15 +14,15 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { parseRows16 } from './past.js?v=920969a41edb';
-import { C7IC_ROWS, C7IC_W, C7IC_H } from './c7i-castle-rows.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { parseRows16 } from './past.js?v=bcf5f347c9f8';
+import { C7IC_ROWS, C7IC_W, C7IC_H } from './c7i-castle-rows.js?v=bcf5f347c9f8';
 import {
 CF7, LETTER7I, LETTER7I_CASTLE, WIN7I, DRAGON7I, SHADOW7, C7I_SNOW, CASTLE_OUT, c7icMapId, C7IC_FLOORS, C7IC_NOW_FLOORS, C7IC_REST, C7IC_BOSS_FLOOR,
-} from './c7i-flags.js?v=920969a41edb';
+} from './c7i-flags.js?v=bcf5f347c9f8';
 
-import { C7I_TREASURE } from '../data/items-c7i.js?v=920969a41edb';
+import { C7I_TREASURE } from '../data/items-c7i.js?v=bcf5f347c9f8';
 
 export { c7icMapId, C7IC_FLOORS, C7IC_NOW_FLOORS, C7IC_REST, C7IC_BOSS_FLOOR };
 export const C7IC_PAST_MAPS = Array.from({ length: C7IC_FLOORS }, (_, i) => c7icMapId(i + 1));

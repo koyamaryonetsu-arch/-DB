@@ -2,8 +2,8 @@
 
 
 
-import { el, ListMenu } from './dom.js?v=920969a41edb';
-import { monsterCanvas } from '../render/monsters.js?v=920969a41edb';
+import { el, ListMenu } from './dom.js?v=bcf5f347c9f8';
+import { monsterCanvas } from '../render/monsters.js?v=bcf5f347c9f8';
 
 const CSS = `
 .arena-panel { display: flex; flex-direction: column; max-height: calc(100% - var(--safe-t) - 16px); }

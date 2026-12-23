@@ -1,6 +1,6 @@
 
-import { mixC, mat, TH } from './hero-raster.js?v=920969a41edb';
-import { blinkArt } from './hero-motion.js?v=920969a41edb';
+import { mixC, mat, TH } from './hero-raster.js?v=bcf5f347c9f8';
+import { blinkArt } from './hero-motion.js?v=bcf5f347c9f8';
 
 
 

@@ -12,7 +12,7 @@
 
 
 
-import { ITEMS, baseItemId } from './data/items.js?v=920969a41edb';
+import { ITEMS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
 
 export const LOOK_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 export const LOOK_NONE = 'none';

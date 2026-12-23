@@ -1,8 +1,8 @@
 
 
 
-import { spark } from './ch3-draw.js?v=920969a41edb';
-import { POL_PRINTS } from '../../shared/data/jq-puzzles.js?v=920969a41edb';
+import { spark } from './ch3-draw.js?v=bcf5f347c9f8';
+import { POL_PRINTS } from '../../shared/data/jq-puzzles.js?v=bcf5f347c9f8';
 
 const K = '#1a1026', W = '#ffffff';
 const P = { p: '#f4ecd4', pd: '#cfc0a0', ink: '#5a4a3a', y: '#f2c14e', yl: '#fff0a8', yd: '#c88a2a', r: '#e04a3a', rd: '#9a2a2a', rl: '#ff9a8a', b: '#3a7ad8', bd: '#24508e', bl: '#8ac0ff', g: '#4ac86a', gd: '#2a8a4a', n: '#a8743a', nd: '#6a4420', nl: '#d4a060', s: '#9aa0b0', sd: '#5a6078', sl: '#d8dce8', v: '#7a4ac8', vl: '#b48aff', vd: '#3a1f6a', o: '#f28a2a', k: '#ff8ab8' };

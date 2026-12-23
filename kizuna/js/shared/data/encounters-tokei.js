@@ -3,7 +3,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=920969a41edb';
+import { registerVariant } from './variants.js?v=bcf5f347c9f8';
 
 
 export const TOKEI_VARIANTS = [

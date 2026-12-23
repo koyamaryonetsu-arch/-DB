@@ -2,7 +2,7 @@
 
 
 
-import { KUMOI_NPC_LOOKS } from './ch5-kumoi-art.js?v=920969a41edb';
+import { KUMOI_NPC_LOOKS } from './ch5-kumoi-art.js?v=bcf5f347c9f8';
 
 const { wingSize: _small, ...PIPI } = KUMOI_NPC_LOOKS.pipi;
 export const TOP_NPC_LOOKS = {

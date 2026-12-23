@@ -22,9 +22,9 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=920969a41edb';
-import { C9C_TOOLS } from './audio-c9c.js?v=920969a41edb';
-import { C9D_SONG } from './audio-c9d.js?v=920969a41edb';
+import { C9A_TOOLS } from './audio-c9a.js?v=bcf5f347c9f8';
+import { C9C_TOOLS } from './audio-c9c.js?v=bcf5f347c9f8';
+import { C9D_SONG } from './audio-c9d.js?v=bcf5f347c9f8';
 
 const { SHARP, FLAT, bassLine, comp, arp, pad, drums, rest, bars, oldView } = C9A_TOOLS;
 const { mirror } = C9C_TOOLS;

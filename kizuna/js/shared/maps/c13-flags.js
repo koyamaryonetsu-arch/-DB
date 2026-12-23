@@ -4,11 +4,11 @@
 
 
 
-import { PART4_C13A_OPEN, C13A_ACT0, C13A, C13A_KINGDOM, C13A_ACT_TITLE, C13_CHAPTER_TITLE } from './c13a-flags.js?v=920969a41edb';
+import { PART4_C13A_OPEN, C13A_ACT0, C13A, C13A_KINGDOM, C13A_ACT_TITLE, C13_CHAPTER_TITLE } from './c13a-flags.js?v=bcf5f347c9f8';
 
-import { PART4_C13B_OPEN, C13B, C13B_KINGDOM, C13B_ACT_TITLE } from './c13b-flags.js?v=920969a41edb';
+import { PART4_C13B_OPEN, C13B, C13B_KINGDOM, C13B_ACT_TITLE } from './c13b-flags.js?v=bcf5f347c9f8';
 
-import { PART4_C13C_OPEN, C13C, C13C_KINGDOM, C13C_ACT_TITLE } from './c13c-flags.js?v=920969a41edb';
+import { PART4_C13C_OPEN, C13C, C13C_KINGDOM, C13C_ACT_TITLE } from './c13c-flags.js?v=bcf5f347c9f8';
 
 
 export const C13_CHAPTER = 13; // 中の 番号（しおりの 表示は「第4部 第2章」）

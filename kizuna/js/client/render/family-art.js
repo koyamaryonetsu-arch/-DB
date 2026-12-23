@@ -6,8 +6,8 @@
 
 
 
-import { spark } from './ch3-draw.js?v=920969a41edb';
-import { WORK_NPC_LOOKS, addWorkArt, addWorkVehicleArt } from './work-art.js?v=920969a41edb';
+import { spark } from './ch3-draw.js?v=bcf5f347c9f8';
+import { WORK_NPC_LOOKS, addWorkArt, addWorkVehicleArt } from './work-art.js?v=bcf5f347c9f8';
 
 
 export const FAMILY_NPC_LOOKS = {

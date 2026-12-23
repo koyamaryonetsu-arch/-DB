@@ -4,14 +4,14 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=920969a41edb';
-import { workName } from '../data/works.js?v=920969a41edb';
-import { addItem, removeItem } from '../stats.js?v=920969a41edb';
+import { ITEMS } from '../data/items.js?v=bcf5f347c9f8';
+import { workName } from '../data/works.js?v=bcf5f347c9f8';
+import { addItem, removeItem } from '../stats.js?v=bcf5f347c9f8';
 import {
 DB_PLACES, dbChestId, dbChestScript, SHENRON, DRAGON_BALLS, ballsHeld, ballsAll, hasRadar, radarAreas,
 wishWaitLeft, wishWaitDays, wishWorks, wishItems, grantWish, WISH_WAIT_DAYS,
-} from '../data/shenron-r88.js?v=920969a41edb';
-import { gachaOwned } from '../data/gacha-r88.js?v=920969a41edb';
+} from '../data/shenron-r88.js?v=bcf5f347c9f8';
+import { gachaOwned } from '../data/gacha-r88.js?v=bcf5f347c9f8';
 
 const SHENRON_NAME = 'シェンロン';
 const note = (t) => ['say', null, t];

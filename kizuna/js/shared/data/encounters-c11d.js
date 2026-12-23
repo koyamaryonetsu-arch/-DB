@@ -5,10 +5,10 @@
 
 
 
-import { C11D_MIRROR, C11D_MOON, C11D_QUEEN } from './monsters-c11d.js?v=920969a41edb';
-import { C11D_BATTLE_B as C11D_BATTLE, C11D_TRACKS_B as C11D_TRACKS } from '../maps/c11d-flags.js?v=920969a41edb';
+import { C11D_MIRROR, C11D_MOON, C11D_QUEEN } from './monsters-c11d.js?v=bcf5f347c9f8';
+import { C11D_BATTLE_B as C11D_BATTLE, C11D_TRACKS_B as C11D_TRACKS } from '../maps/c11d-flags.js?v=bcf5f347c9f8';
 
-import './boss-hints-c11d.js?v=920969a41edb';
+import './boss-hints-c11d.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_C11D = {
 t11d_tower1: [

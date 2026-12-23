@@ -6,10 +6,10 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { PLACES } from './overworld.js?v=920969a41edb';
-import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js?v=920969a41edb';
-import { workName } from '../data/works.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { PLACES } from './overworld.js?v=bcf5f347c9f8';
+import { RIVAL_DOORS, doorFlag } from '../data/rivals-r88.js?v=bcf5f347c9f8';
+import { workName } from '../data/works.js?v=bcf5f347c9f8';
 
 export const HALL_ID = 'rival_hall';
 export const HALL_NAME = 'まぼろしの回廊';

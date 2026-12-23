@@ -1,7 +1,7 @@
 
 
-import { spr, txt, cloud, night, frame, curtain, spot, glitter, along, org, gnd, q, EASE } from './axfx-g6-lib.js?v=920969a41edb';
-import { rnd, angleOf } from './axkit.js?v=920969a41edb';
+import { spr, txt, cloud, night, frame, curtain, spot, glitter, along, org, gnd, q, EASE } from './axfx-g6-lib.js?v=bcf5f347c9f8';
+import { rnd, angleOf } from './axkit.js?v=bcf5f347c9f8';
 
 const SUIT = ['h', 's', 'd', 'c'];
 

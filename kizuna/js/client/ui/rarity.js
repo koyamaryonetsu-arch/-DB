@@ -4,9 +4,9 @@
 
 
 
-import { ITEMS } from '../../shared/data/items.js?v=920969a41edb';
-import { rarityOf, starsOf } from '../../shared/data/rare-loot.js?v=920969a41edb';
-import { esc } from './dom.js?v=920969a41edb';
+import { ITEMS } from '../../shared/data/items.js?v=bcf5f347c9f8';
+import { rarityOf, starsOf } from '../../shared/data/rare-loot.js?v=bcf5f347c9f8';
+import { esc } from './dom.js?v=bcf5f347c9f8';
 
 export const starText = (n) => '★'.repeat(Math.max(0, n || 0));
 const span = (r, s, nameHtml) => `<span class="rar r${r}">${nameHtml}<span class="rs">${starText(s)}</span></span>`;

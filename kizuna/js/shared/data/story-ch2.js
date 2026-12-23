@@ -1,9 +1,9 @@
 
 
 
-import { POS } from '../maps/index.js?v=920969a41edb';
-import { SEA_POS } from '../maps/sea.js?v=920969a41edb';
-import { innSteps } from './inn.js?v=920969a41edb';
+import { POS } from '../maps/index.js?v=bcf5f347c9f8';
+import { SEA_POS } from '../maps/sea.js?v=bcf5f347c9f8';
+import { innSteps } from './inn.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

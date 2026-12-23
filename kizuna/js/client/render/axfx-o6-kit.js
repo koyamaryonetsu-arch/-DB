@@ -3,8 +3,8 @@
 
 
 
-import { softGlow, disc, rnd, lerp, clamp01, easeOut, easeIn, mixHex } from './axkit.js?v=920969a41edb';
-import { AX_BUDGET_ORIG, AX_DUAL_PARTS_ORIG } from '../../shared/ax-time.js?v=920969a41edb';
+import { softGlow, disc, rnd, lerp, clamp01, easeOut, easeIn, mixHex } from './axkit.js?v=bcf5f347c9f8';
+import { AX_BUDGET_ORIG, AX_DUAL_PARTS_ORIG } from '../../shared/ax-time.js?v=bcf5f347c9f8';
 
 const TAU = Math.PI * 2;
 export const env = (p, fin = 120, fout = 200) => clamp01(p.age / Math.max(1, fin)) * clamp01((p.life - p.age) / Math.max(1, fout));

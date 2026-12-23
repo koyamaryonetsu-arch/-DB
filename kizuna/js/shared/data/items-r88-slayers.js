@@ -2,7 +2,7 @@
 
 
 
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=920969a41edb';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=bcf5f347c9f8';
 
 const S = { work: 'slayers' };
 const IM = { work: 'slayers', set: 'igai_maou' };

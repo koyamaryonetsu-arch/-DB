@@ -1,7 +1,7 @@
 
-import { el, toast } from './dom.js?v=920969a41edb';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=920969a41edb';
-import { phaseOf, darkness, PHASE_NAMES, clockHour } from '../../shared/world/clock.js?v=920969a41edb';
+import { el, toast } from './dom.js?v=bcf5f347c9f8';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=bcf5f347c9f8';
+import { phaseOf, darkness, PHASE_NAMES, clockHour } from '../../shared/world/clock.js?v=bcf5f347c9f8';
 
 const S = 22;
 const mixHex = (a, b, t) => {

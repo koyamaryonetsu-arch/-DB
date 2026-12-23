@@ -14,11 +14,11 @@
 
 
 
-import { MAPS, isBlocked } from '../maps/index.js?v=920969a41edb';
-import { C11C, C11C_HELP_STEPS, C11C_TRIO, C11C_ALGOL_NAME, C11C_FLOOR_FLAGS } from '../maps/c11c-flags.js?v=920969a41edb';
-import { c11cMapFlag, pedAt11c, laneAt11c, cardFrozen11c, C11C_COLOR_NAME } from '../maps/c11c.js?v=920969a41edb';
-import { nearestFree } from './hazards.js?v=920969a41edb';
-import { runSteps } from './scripts.js?v=920969a41edb';
+import { MAPS, isBlocked } from '../maps/index.js?v=bcf5f347c9f8';
+import { C11C, C11C_HELP_STEPS, C11C_TRIO, C11C_ALGOL_NAME, C11C_FLOOR_FLAGS } from '../maps/c11c-flags.js?v=bcf5f347c9f8';
+import { c11cMapFlag, pedAt11c, laneAt11c, cardFrozen11c, C11C_COLOR_NAME } from '../maps/c11c.js?v=bcf5f347c9f8';
+import { nearestFree } from './hazards.js?v=bcf5f347c9f8';
+import { runSteps } from './scripts.js?v=bcf5f347c9f8';
 
 const partyKey = (s) => s?.partyId || s?.id;
 const tileOf = (s) => [Math.floor(s.x), Math.floor(s.y)];

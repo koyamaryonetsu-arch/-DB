@@ -7,7 +7,7 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
 
 const ids = (x) => (Array.isArray(x) ? x.filter((id) => typeof id === 'string') : []);
 

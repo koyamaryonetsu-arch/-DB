@@ -12,13 +12,13 @@
 
 
 
-import { npc } from './npc.js?v=920969a41edb';
-import { openSpot } from './labyrinth.js?v=920969a41edb';
-import { C9B_MAP } from './c9b-flags.js?v=920969a41edb';
-import { C9C, C9C_MAP } from './c9c-flags.js?v=920969a41edb';
-import { C9D } from './c9d-flags.js?v=920969a41edb';
-import { C9A_MAP } from './c9a-flags.js?v=920969a41edb';
-import { attachWorkQuests10 } from './work-quests10.js?v=920969a41edb';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { openSpot } from './labyrinth.js?v=bcf5f347c9f8';
+import { C9B_MAP } from './c9b-flags.js?v=bcf5f347c9f8';
+import { C9C, C9C_MAP } from './c9c-flags.js?v=bcf5f347c9f8';
+import { C9D } from './c9d-flags.js?v=bcf5f347c9f8';
+import { C9A_MAP } from './c9a-flags.js?v=bcf5f347c9f8';
+import { attachWorkQuests10 } from './work-quests10.js?v=bcf5f347c9f8';
 
 
 

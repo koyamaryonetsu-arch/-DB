@@ -5,9 +5,9 @@
 
 
 
-import { ABILITIES } from '../shared/data/abilities.js?v=920969a41edb';
-import { MONSTERS } from '../shared/data/monsters.js?v=920969a41edb';
-import { ATK_KEY, MARK_NAMES, skillMark, attackMark, wkSet, wkKnown } from '../shared/skill-identity.js?v=920969a41edb';
+import { ABILITIES } from '../shared/data/abilities.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../shared/data/monsters.js?v=bcf5f347c9f8';
+import { ATK_KEY, MARK_NAMES, skillMark, attackMark, wkSet, wkKnown } from '../shared/skill-identity.js?v=bcf5f347c9f8';
 
 
 const FOE_TARGETS = new Set(['enemy', 'group', 'enemies']);

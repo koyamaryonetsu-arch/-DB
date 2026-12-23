@@ -4,7 +4,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=920969a41edb';
+import { registerVariant } from './variants.js?v=bcf5f347c9f8';
 
 
 export const ROAD_VARIANTS = [registerVariant('dust_mole', 'gold'), registerVariant('star_wolf', 'shadow'), registerVariant('dust_drake', 'dark')];

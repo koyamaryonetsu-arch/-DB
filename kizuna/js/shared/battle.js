@@ -7,149 +7,149 @@
 
 
 
-import { makeRng } from './rng.js?v=920969a41edb';
+import { makeRng } from './rng.js?v=bcf5f347c9f8';
 
-import { colorMon } from './data/variants.js?v=920969a41edb';
-import { ABILITIES, ELEMENT_ORDER, ELEMENT_NAMES } from './data/abilities.js?v=920969a41edb';
+import { colorMon } from './data/variants.js?v=bcf5f347c9f8';
+import { ABILITIES, ELEMENT_ORDER, ELEMENT_NAMES } from './data/abilities.js?v=bcf5f347c9f8';
 
-import { favCap } from './favorites.js?v=920969a41edb';
+import { favCap } from './favorites.js?v=bcf5f347c9f8';
 
-import { deduceElement } from './data/abilities-jobs6.js?v=920969a41edb';
-import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js?v=920969a41edb';
-import { hiraSoonOf } from './hira-soon.js?v=920969a41edb';
+import { deduceElement } from './data/abilities-jobs6.js?v=bcf5f347c9f8';
+import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js?v=bcf5f347c9f8';
+import { hiraSoonOf } from './hira-soon.js?v=bcf5f347c9f8';
 
-import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js?v=920969a41edb';
-import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js?v=920969a41edb';
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js?v=bcf5f347c9f8';
+import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
 
-import { eraOn, eraScale } from './data/era-r110.js?v=920969a41edb';
-import { ITEMS } from './data/items.js?v=920969a41edb';
-import { JOBS } from './data/jobs.js?v=920969a41edb';
-import { computeStats, learnedAbilities, jobPower, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js?v=920969a41edb';
+import { eraOn, eraScale } from './data/era-r110.js?v=bcf5f347c9f8';
+import { ITEMS } from './data/items.js?v=bcf5f347c9f8';
+import { JOBS } from './data/jobs.js?v=bcf5f347c9f8';
+import { computeStats, learnedAbilities, jobPower, mpCost, weaponOk, comboAllowed, hiraAllowed, battleAbilityOk } from './stats.js?v=bcf5f347c9f8';
 
-import { SPELL_CRIT_MULT } from './job-bonus.js?v=920969a41edb';
-import { decideMonster, decideAlly, normTactic } from './ai.js?v=920969a41edb';
-import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js?v=920969a41edb';
+import { SPELL_CRIT_MULT } from './job-bonus.js?v=bcf5f347c9f8';
+import { decideMonster, decideAlly, normTactic } from './ai.js?v=bcf5f347c9f8';
+import { ENEMY_RATES, strengthenEnemy } from './data/difficulty.js?v=bcf5f347c9f8';
 
-import { setupMirage, mirageHit, mirageVanish, mirageDown, mirageSync, mirageRemake, ch4ItemCheck, ch4UseItem, mirrorSnap } from './battle-ch4.js?v=920969a41edb';
-import { gearFxActor, gearAfterAttack, gearRegen, gearCounterNote, gearUseCheck, gearUse, attackMods, atkWkOf } from './battle-gearfx.js?v=920969a41edb';
+import { setupMirage, mirageHit, mirageVanish, mirageDown, mirageSync, mirageRemake, ch4ItemCheck, ch4UseItem, mirrorSnap } from './battle-ch4.js?v=bcf5f347c9f8';
+import { gearFxActor, gearAfterAttack, gearRegen, gearCounterNote, gearUseCheck, gearUse, attackMods, atkWkOf } from './battle-gearfx.js?v=bcf5f347c9f8';
 
-import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-r88.js?v=920969a41edb';
+import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-r88.js?v=bcf5f347c9f8';
 
-import { r88Endure, r88BattleStart, r88ActEnd, r88StatusBlock } from './battle-r88.js?v=920969a41edb';
+import { r88Endure, r88BattleStart, r88ActEnd, r88StatusBlock } from './battle-r88.js?v=bcf5f347c9f8';
 
-import { burrowStart, burrowWarn, burrowBlock, hiddenFrom } from './battle-ch4.js?v=920969a41edb';
-import { shownEquipKey } from './look-equip.js?v=920969a41edb';
+import { burrowStart, burrowWarn, burrowBlock, hiddenFrom } from './battle-ch4.js?v=bcf5f347c9f8';
+import { shownEquipKey } from './look-equip.js?v=bcf5f347c9f8';
 
-import { setupTemple, templeTurnStart, prisonTurn, reflectSpell, templeEffect, templeEst, templeDamage, templeKill, templePub, templeSnap } from './battle-temple.js?v=920969a41edb';
+import { setupTemple, templeTurnStart, prisonTurn, reflectSpell, templeEffect, templeEst, templeDamage, templeKill, templePub, templeSnap } from './battle-temple.js?v=bcf5f347c9f8';
 
-import { towerTurnStart, foreseeCheck, towerEffect, towerKill, towerPub } from './battle-ch5.js?v=920969a41edb';
+import { towerTurnStart, foreseeCheck, towerEffect, towerKill, towerPub } from './battle-ch5.js?v=bcf5f347c9f8';
 
-import { setupGaia, gaiaDamage } from './battle-gaia.js?v=920969a41edb';
+import { setupGaia, gaiaDamage } from './battle-gaia.js?v=bcf5f347c9f8';
 
-import { setupNocto, noctoDamage } from './battle-nocto.js?v=920969a41edb';
+import { setupNocto, noctoDamage } from './battle-nocto.js?v=bcf5f347c9f8';
 
-import { setupEarth, earthDamage, earthStop, riftTurn, reachOk, reach } from './battle-earth.js?v=920969a41edb';
+import { setupEarth, earthDamage, earthStop, riftTurn, reachOk, reach } from './battle-earth.js?v=bcf5f347c9f8';
 
-import { setupFinal, finalDamage, finalPhase, finalCmdOk, finalCmd, aloneBlock } from './battle-final.js?v=920969a41edb';
+import { setupFinal, finalDamage, finalPhase, finalCmdOk, finalCmd, aloneBlock } from './battle-final.js?v=bcf5f347c9f8';
 
-import { setupPhantom, phantomDamage, phantomEst } from './battle-phantom.js?v=920969a41edb';
+import { setupPhantom, phantomDamage, phantomEst } from './battle-phantom.js?v=bcf5f347c9f8';
 
-import { setupCh6, ch6Damage } from './battle-ch6.js?v=920969a41edb';
+import { setupCh6, ch6Damage } from './battle-ch6.js?v=bcf5f347c9f8';
 
-import { tokei6Phase } from './battle-tokei6.js?v=920969a41edb';
+import { tokei6Phase } from './battle-tokei6.js?v=bcf5f347c9f8';
 
-import { classmateMult } from './battle-r33.js?v=920969a41edb';
+import { classmateMult } from './battle-r33.js?v=bcf5f347c9f8';
 
-import { phantomCEffect, phantomCDamage } from './battle-phantom-c.js?v=920969a41edb';
-import { weatherMult, weatherTick, weatherSnap, skillWeather } from './battle-weather.js?v=920969a41edb';
+import { phantomCEffect, phantomCDamage } from './battle-phantom-c.js?v=bcf5f347c9f8';
+import { weatherMult, weatherTick, weatherSnap, skillWeather } from './battle-weather.js?v=bcf5f347c9f8';
 
-import { goldGuard, r66cTurnStart } from './battle-r66c.js?v=920969a41edb';
+import { goldGuard, r66cTurnStart } from './battle-r66c.js?v=bcf5f347c9f8';
 
-import { setupArena, arenaDamage } from './battle-arena.js?v=920969a41edb';
+import { setupArena, arenaDamage } from './battle-arena.js?v=bcf5f347c9f8';
 
-import { abilityFor, isMasc, dualMasc } from './ability-label.js?v=920969a41edb';
+import { abilityFor, isMasc, dualMasc } from './ability-label.js?v=bcf5f347c9f8';
 
-import { axMarkEvent } from './ax-time.js?v=920969a41edb';
-import { DUAL_TECHS } from './data/dual.js?v=920969a41edb';
+import { axMarkEvent } from './ax-time.js?v=bcf5f347c9f8';
+import { DUAL_TECHS } from './data/dual.js?v=bcf5f347c9f8';
 
-import { BUFF_ACTS, renewLeft, leftOf, REGEN_SKILL, REGEN_BASE } from './buff-acts.js?v=920969a41edb';
-export { BUFF_ACTS } from './buff-acts.js?v=920969a41edb';
-import { bossDmgRate } from './data/boss-r38.js?v=920969a41edb';
+import { BUFF_ACTS, renewLeft, leftOf, REGEN_SKILL, REGEN_BASE } from './buff-acts.js?v=bcf5f347c9f8';
+export { BUFF_ACTS } from './buff-acts.js?v=bcf5f347c9f8';
+import { bossDmgRate } from './data/boss-r38.js?v=bcf5f347c9f8';
 
-import { skillMods, evMods } from './skill-tier.js?v=920969a41edb';
+import { skillMods, evMods } from './skill-tier.js?v=bcf5f347c9f8';
 
-import { abilityTags, newFeat, BIG_HIT } from './data/phantom.js?v=920969a41edb';
+import { abilityTags, newFeat, BIG_HIT } from './data/phantom.js?v=bcf5f347c9f8';
 
-import { phantomAPhys } from './battle-phantom-a.js?v=920969a41edb';
+import { phantomAPhys } from './battle-phantom-a.js?v=bcf5f347c9f8';
 
-import { kiAbility, kiPub } from './battle-ki.js?v=920969a41edb';
+import { kiAbility, kiPub } from './battle-ki.js?v=bcf5f347c9f8';
 
-import { r51bEffect, r51bPerform, r51bAfterCast, barrierDamage, kenkiCrit, kenkiMult, kenkiGain, r51bPub } from './battle-r51b.js?v=920969a41edb';
+import { r51bEffect, r51bPerform, r51bAfterCast, barrierDamage, kenkiCrit, kenkiMult, kenkiGain, r51bPub } from './battle-r51b.js?v=bcf5f347c9f8';
 
-import { r66aMonPal } from './battle-r66a.js?v=920969a41edb';
+import { r66aMonPal } from './battle-r66a.js?v=bcf5f347c9f8';
 
-import { genkiAct } from './battle-genki.js?v=920969a41edb';
+import { genkiAct } from './battle-genki.js?v=bcf5f347c9f8';
 
-import { r66e2Effect, cardPtMult } from './battle-r66e2.js?v=920969a41edb';
+import { r66e2Effect, cardPtMult } from './battle-r66e2.js?v=bcf5f347c9f8';
 
-import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub, tamaBlock } from './battle-r82b.js?v=920969a41edb';
-import { sameNameOff, offList } from './cmd-off.js?v=920969a41edb';
+import { r82bPhys, r82bEffect, r82bTurnStart, r82bElement, r82bDamage, r82bPub, tamaBlock } from './battle-r82b.js?v=bcf5f347c9f8';
+import { sameNameOff, offList } from './cmd-off.js?v=bcf5f347c9f8';
 
-import { r82aTurnStart, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js?v=920969a41edb';
+import { r82aTurnStart, r82aEffect, r82aPhysMult, r82aDamage, r82aResolve, r82aPub } from './battle-r82a.js?v=bcf5f347c9f8';
 
-import { r83bTurnStart, r83bCover, r83bEffect, r83bPhysMult, r83bMagicMult, r83bDamage, r83bShieldCut, r83bPub } from './battle-r83b.js?v=920969a41edb';
+import { r83bTurnStart, r83bCover, r83bEffect, r83bPhysMult, r83bMagicMult, r83bDamage, r83bShieldCut, r83bPub } from './battle-r83b.js?v=bcf5f347c9f8';
 
-import { r83aEffect, r83aTurnStart, r83aDamage, r83aBuffBlock, r83aSpeed, r83aPub } from './battle-r83a.js?v=920969a41edb';
+import { r83aEffect, r83aTurnStart, r83aDamage, r83aBuffBlock, r83aSpeed, r83aPub } from './battle-r83a.js?v=bcf5f347c9f8';
 
-import { r84bTurnStart, r84bPhys, r84bEffect, r84bPhysMult, r84bEva, r84bSpeed, r84bDamage, r84bResolve, r84bPub, r84bTaunt } from './battle-r84b.js?v=920969a41edb';
+import { r84bTurnStart, r84bPhys, r84bEffect, r84bPhysMult, r84bEva, r84bSpeed, r84bDamage, r84bResolve, r84bPub, r84bTaunt } from './battle-r84b.js?v=bcf5f347c9f8';
 
-import { r84aPhys, r84aPhysMult, r84aEffect, r84aTurnStart, r84aRise, r84aPub, reiOk, reiReason } from './battle-r84a.js?v=920969a41edb';
+import { r84aPhys, r84aPhysMult, r84aEffect, r84aTurnStart, r84aRise, r84aPub, reiOk, reiReason } from './battle-r84a.js?v=bcf5f347c9f8';
 
-import { r85bTurnStart, r85bEffect, r85bEva, r85bDamage, r85bCut, r85bFloor, r85bPub } from './battle-r85b.js?v=920969a41edb';
+import { r85bTurnStart, r85bEffect, r85bEva, r85bDamage, r85bCut, r85bFloor, r85bPub } from './battle-r85b.js?v=bcf5f347c9f8';
 
-import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage, r85aPub, LOCK_REASON as R85A_LOCK } from './battle-r85a.js?v=920969a41edb';
+import { r85aLocked, r85aMagic, r85aEffect, r85aTurnStart, r85aAfter, r85aDamage, r85aPub, LOCK_REASON as R85A_LOCK } from './battle-r85a.js?v=bcf5f347c9f8';
 
-import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js?v=920969a41edb';
+import { c9aAfter, c9aPub, c9aSnap, c9aHealMul } from './battle-c9a.js?v=bcf5f347c9f8';
 
-import { c9bEva } from './battle-c9b.js?v=920969a41edb';
+import { c9bEva } from './battle-c9b.js?v=bcf5f347c9f8';
 
-import { c9dTaken, c9dIncap } from './battle-c9d.js?v=920969a41edb';
+import { c9dTaken, c9dIncap } from './battle-c9d.js?v=bcf5f347c9f8';
 
-import { c10Stuck, c10aIncap, c10aTaken, c10aHealTo } from './battle-c10a.js?v=920969a41edb';
+import { c10Stuck, c10aIncap, c10aTaken, c10aHealTo } from './battle-c10a.js?v=bcf5f347c9f8';
 
-import { tellHold } from './battle-tell.js?v=920969a41edb';
-import { isTalkEvent, talkBegin, talkAfter, talkHold, talkRead, talkJoin } from './battle-talk.js?v=920969a41edb';
+import { tellHold } from './battle-tell.js?v=bcf5f347c9f8';
+import { isTalkEvent, talkBegin, talkAfter, talkHold, talkRead, talkJoin } from './battle-talk.js?v=bcf5f347c9f8';
 
-import { r86bEffect, r86bMagic, r86bResolve, r86bPub } from './battle-r86b.js?v=920969a41edb';
+import { r86bEffect, r86bMagic, r86bResolve, r86bPub } from './battle-r86b.js?v=bcf5f347c9f8';
 
-import { r86aTurnStart, r86aCover, r86aEffect, r86aPhys, r86aElement, r86aPhysMult, r86aDamage, r86aMark, r86aCut, r86aStore, r86aResolve, r86aPub } from './battle-r86a.js?v=920969a41edb';
+import { r86aTurnStart, r86aCover, r86aEffect, r86aPhys, r86aElement, r86aPhysMult, r86aDamage, r86aMark, r86aCut, r86aStore, r86aResolve, r86aPub } from './battle-r86a.js?v=bcf5f347c9f8';
 
-import { rivalSigEffect } from './battle-rival-fx-r88.js?v=920969a41edb';
+import { rivalSigEffect } from './battle-rival-fx-r88.js?v=bcf5f347c9f8';
 
-import { r88mTurnStart, r88mEffect, r88mMark, r88mCut, r88mNote, r88mResolve, r88mPub } from './battle-r88m.js?v=920969a41edb';
+import { r88mTurnStart, r88mEffect, r88mMark, r88mCut, r88mNote, r88mResolve, r88mPub } from './battle-r88m.js?v=bcf5f347c9f8';
 
-import { r88dqEffect, r88MirrorSpell, r88dqAcc, r88dqAfterAttack } from './battle-r88-dq.js?v=920969a41edb';
+import { r88dqEffect, r88MirrorSpell, r88dqAcc, r88dqAfterAttack } from './battle-r88-dq.js?v=bcf5f347c9f8';
 
-import { r88frEffect, applyPairSets } from './battle-r88-fr.js?v=920969a41edb';
+import { r88frEffect, applyPairSets } from './battle-r88-fr.js?v=bcf5f347c9f8';
 
-import { r88pkActEnd } from './battle-r88-pokemon.js?v=920969a41edb';
+import { r88pkActEnd } from './battle-r88-pokemon.js?v=bcf5f347c9f8';
 
-import { r88DodgeTake } from './battle-r88-g19.js?v=920969a41edb';
+import { r88DodgeTake } from './battle-r88-g19.js?v=bcf5f347c9f8';
 
-import { powScaleFor } from './pow-scale.js?v=920969a41edb';
+import { powScaleFor } from './pow-scale.js?v=bcf5f347c9f8';
 
-import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js?v=920969a41edb';
+import { typeMult, sceneMult, capScene, skillMark, wkToken, ATK_KEY, LUCK_CHANCE } from './skill-identity.js?v=bcf5f347c9f8';
 
-import { hitMark, takeHitLead, mergeHits, shiftHits } from './battle-hits.js?v=920969a41edb';
+import { hitMark, takeHitLead, mergeHits, shiftHits } from './battle-hits.js?v=bcf5f347c9f8';
 
-import { stateR134Pub, chargeLine, chargeUsedLine, calcPhysCharge, chantIsSpell, chantWord, isBunshinName } from './battle-state-r134.js?v=920969a41edb';
+import { stateR134Pub, chargeLine, chargeUsedLine, calcPhysCharge, chantIsSpell, chantWord, isBunshinName } from './battle-state-r134.js?v=bcf5f347c9f8';
 
 
 
 export const DUAL_MIX = 0.5;
 
-export { DUAL_POWER, DUAL_ASK_MS } from './battle-dual.js?v=920969a41edb';
+export { DUAL_POWER, DUAL_ASK_MS } from './battle-dual.js?v=bcf5f347c9f8';
 const COMBO_WINDOW = 6000;
 const LETTERS = 'ABCDEFGH';
 

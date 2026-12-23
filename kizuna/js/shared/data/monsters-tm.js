@@ -5,7 +5,7 @@
 
 
 
-import { MONSTERS_TM2 } from './monsters-tm2.js?v=920969a41edb';
+import { MONSTERS_TM2 } from './monsters-tm2.js?v=bcf5f347c9f8';
 
 const BOSS_STATUS = { sleep: 0.1, poison: 0.3, confuse: 0.1, blind: 0.3, silence: 0.2, paralyze: 0.1 };
 

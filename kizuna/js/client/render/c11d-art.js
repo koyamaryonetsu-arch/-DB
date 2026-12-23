@@ -6,8 +6,8 @@
 
 
 
-import { fit, spark } from './ch3-draw.js?v=920969a41edb';
-import { C11D_DUO_ART } from '../../shared/data/monsters-c11d.js?v=920969a41edb';
+import { fit, spark } from './ch3-draw.js?v=bcf5f347c9f8';
+import { C11D_DUO_ART } from '../../shared/data/monsters-c11d.js?v=bcf5f347c9f8';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

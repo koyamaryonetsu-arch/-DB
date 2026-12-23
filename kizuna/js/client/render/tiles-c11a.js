@@ -6,8 +6,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=920969a41edb';
-import { prand } from './pixel.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=bcf5f347c9f8';
+import { prand } from './pixel.js?v=bcf5f347c9f8';
 
 const NAVY = { d: '#0c1030', b: '#1a2260', l: '#2a3478', hl: '#4a5aa8' };
 const STONE = { d: '#4a4878', b: '#7a76a8', l: '#9a96c8', hl: '#c8c4f0' };

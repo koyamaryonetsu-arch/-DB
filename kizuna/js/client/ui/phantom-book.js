@@ -1,9 +1,9 @@
 
 
 
-import { el } from './dom.js?v=920969a41edb';
-import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=920969a41edb';
-import { JOB_HINTS } from '../../shared/data/jobs.js?v=920969a41edb';
+import { el } from './dom.js?v=bcf5f347c9f8';
+import { phantomBook, bigNum, PHANTOM_JOBS } from '../../shared/data/phantom.js?v=bcf5f347c9f8';
+import { JOB_HINTS } from '../../shared/data/jobs.js?v=bcf5f347c9f8';
 
 const CSS = `
 .pb-view .pb-row .l { white-space: normal; }

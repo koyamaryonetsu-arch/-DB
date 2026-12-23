@@ -4,7 +4,7 @@
 
 
 
-import { TOKI_PHANTOM_BASES, tokiPhantomId, ZENMAI, RION_SPARS } from './monsters-tokei6.js?v=920969a41edb';
+import { TOKI_PHANTOM_BASES, tokiPhantomId, ZENMAI, RION_SPARS } from './monsters-tokei6.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_TOKEI6 = {
 t6_tower_high: [

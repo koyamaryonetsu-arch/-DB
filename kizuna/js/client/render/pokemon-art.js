@@ -3,7 +3,7 @@
 
 
 
-import { fit, flame, taper, bez, spark } from './ch3-draw.js?v=920969a41edb';
+import { fit, flame, taper, bez, spark } from './ch3-draw.js?v=bcf5f347c9f8';
 
 const W = '#ffffff', K = '#1a1010';
 const pal = (P) => [...new Set(Object.values(P).map((c) => c.toLowerCase()))];

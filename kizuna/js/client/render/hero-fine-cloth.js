@@ -1,7 +1,7 @@
 
 
-import { bez, lerp, arc, fold, stitch, trim, tone, cloth6, gem6 } from './hero-fine-canvas.js?v=920969a41edb';
-import { mixC } from './hero-raster.js?v=920969a41edb';
+import { bez, lerp, arc, fold, stitch, trim, tone, cloth6, gem6 } from './hero-fine-canvas.js?v=bcf5f347c9f8';
+import { mixC } from './hero-raster.js?v=bcf5f347c9f8';
 
 const gold = () => tone('gold'), leather = () => tone('leather'), tan = () => tone('tan'), pants = () => tone('pants');
 export function clothKit(main, cloak, fem) {

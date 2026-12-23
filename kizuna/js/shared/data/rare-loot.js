@@ -4,9 +4,9 @@
 
 
 
-import { ITEMS, baseItemId } from './items.js?v=920969a41edb';
-import { MONSTERS } from './monsters.js?v=920969a41edb';
-import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=920969a41edb';
+import { ITEMS, baseItemId } from './items.js?v=bcf5f347c9f8';
+import { MONSTERS } from './monsters.js?v=bcf5f347c9f8';
+import { RARITY_OVERRIDE, defaultRarity, starsFor, isShopGear } from './items-rare.js?v=bcf5f347c9f8';
 
 export const RARITY_MAX = 5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

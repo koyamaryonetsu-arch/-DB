@@ -7,9 +7,9 @@
 
 
 
-import { npc } from './npc.js?v=920969a41edb';
-import { openSpot } from './labyrinth.js?v=920969a41edb';
-import { KINGDOM } from './c7-flags.js?v=920969a41edb';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { openSpot } from './labyrinth.js?v=bcf5f347c9f8';
+import { KINGDOM } from './c7-flags.js?v=bcf5f347c9f8';
 
 
 

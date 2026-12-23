@@ -4,10 +4,10 @@
 
 
 
-import { C13B_FRANKEN, C13B_DRACUL } from './monsters-c13b.js?v=920969a41edb';
-import { C13B_BATTLE_B as C13B_BATTLE, C13B_TABLE_B as C13B_TABLE, C13B_TRACKS_B as C13B_TRACKS, C13B_BG_B as C13B_BG } from '../maps/c13b-flags.js?v=920969a41edb';
+import { C13B_FRANKEN, C13B_DRACUL } from './monsters-c13b.js?v=bcf5f347c9f8';
+import { C13B_BATTLE_B as C13B_BATTLE, C13B_TABLE_B as C13B_TABLE, C13B_TRACKS_B as C13B_TRACKS, C13B_BG_B as C13B_BG } from '../maps/c13b-flags.js?v=bcf5f347c9f8';
 
-import './boss-hints-c13b.js?v=920969a41edb';
+import './boss-hints-c13b.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_C13B = {
 [C13B_TABLE.road]: [

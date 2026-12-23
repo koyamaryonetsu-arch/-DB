@@ -1,37 +1,37 @@
 
-import { gearFxStats } from './data/gear-fx.js?v=920969a41edb';
-import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=920969a41edb';
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=920969a41edb';
-import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=920969a41edb';
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=920969a41edb';
-import { ougiLearn } from './data/abilities-ougi.js?v=920969a41edb';
+import { gearFxStats } from './data/gear-fx.js?v=bcf5f347c9f8';
+import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js?v=bcf5f347c9f8';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
+import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js?v=bcf5f347c9f8';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { MONSTER_FRIENDS, monsterNatural, gearOf, monsterLevelCap } from './data/companions.js?v=bcf5f347c9f8';
+import { ougiLearn } from './data/abilities-ougi.js?v=bcf5f347c9f8';
 
-import { rankIdx } from './data/companions.js?v=920969a41edb';
+import { rankIdx } from './data/companions.js?v=bcf5f347c9f8';
 
-import { levelEvolveTo } from './data/companions.js?v=920969a41edb';
+import { levelEvolveTo } from './data/companions.js?v=bcf5f347c9f8';
 
-import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=920969a41edb';
-import { COLOR_STAT_RATE } from './data/breed-mix.js?v=920969a41edb';
-import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=920969a41edb';
-import { cleanLook } from './data/looks.js?v=920969a41edb';
-import { SKILL_UPS } from './data/skill-ups.js?v=920969a41edb';
-import { jobLabel } from './job-label.js?v=920969a41edb';
+import { VARIANT_KINDS, kindOk, colorResist } from './data/variants.js?v=bcf5f347c9f8';
+import { COLOR_STAT_RATE } from './data/breed-mix.js?v=bcf5f347c9f8';
+import { HIRAMEKI, hiraRatio } from './data/hirameki.js?v=bcf5f347c9f8';
+import { cleanLook } from './data/looks.js?v=bcf5f347c9f8';
+import { SKILL_UPS } from './data/skill-ups.js?v=bcf5f347c9f8';
+import { jobLabel } from './job-label.js?v=bcf5f347c9f8';
 
-import { autoQuick } from './data/quick-item.js?v=920969a41edb';
+import { autoQuick } from './data/quick-item.js?v=bcf5f347c9f8';
 
-import { tierMp } from './skill-tier.js?v=920969a41edb';
+import { tierMp } from './skill-tier.js?v=bcf5f347c9f8';
 
-import { jobLevelCap } from './data/job-trials.js?v=920969a41edb';
+import { jobLevelCap } from './data/job-trials.js?v=bcf5f347c9f8';
 
-import { jobBonus, hiddenBonus, GROW_STATS, trialPower, breakCount } from './job-bonus.js?v=920969a41edb';
+import { jobBonus, hiddenBonus, GROW_STATS, trialPower, breakCount } from './job-bonus.js?v=bcf5f347c9f8';
 
-import { phantomCondsMet } from './data/phantom.js?v=920969a41edb';
+import { phantomCondsMet } from './data/phantom.js?v=bcf5f347c9f8';
 
-import { expGain } from './data/exp-slow.js?v=920969a41edb';
+import { expGain } from './data/exp-slow.js?v=bcf5f347c9f8';
 
-import { favSwitchJob, favLearned, favRecommend, favStatMod } from './favorites.js?v=920969a41edb';
-import { skillStdPower } from './skill-sort.js?v=920969a41edb';
+import { favSwitchJob, favLearned, favRecommend, favStatMod } from './favorites.js?v=bcf5f347c9f8';
+import { skillStdPower } from './skill-sort.js?v=bcf5f347c9f8';
 
 
 

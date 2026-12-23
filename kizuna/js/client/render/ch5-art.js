@@ -1,9 +1,9 @@
 
 
 
-import { Painter } from './pixel.js?v=920969a41edb';
+import { Painter } from './pixel.js?v=bcf5f347c9f8';
 
-import { paintEarthSpecial } from './ch5-earth-art.js?v=920969a41edb';
+import { paintEarthSpecial } from './ch5-earth-art.js?v=bcf5f347c9f8';
 
 const STONE = '#8a8ea8', STONE_L = '#b0b4c8', STONE_D = '#5e6280', STONE_DD = '#3e4260', LINE = '#4a4e6a';
 const SKY_D = '#1a2050', STAR = '#ffffff', STAR_Y = '#fff4b0', GOLD = '#e8c050', CLOUD = '#e8ecf8', CLOUD_D = '#b8c0d8';

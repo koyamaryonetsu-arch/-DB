@@ -6,7 +6,7 @@
 
 
 
-import { Painter } from './pixel.js?v=920969a41edb';
+import { Painter } from './pixel.js?v=bcf5f347c9f8';
 
 const BR = { d: '#5a3e18', b: '#a07a30', l: '#d8b050', hl: '#f8e090' };
 const ST = { dd: '#2e2418', d: '#4a3c2c', b: '#6e5a44', l: '#8e7a62', ln: '#3a2e22' };

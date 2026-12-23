@@ -19,9 +19,9 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { mpCost } from './stats.js?v=920969a41edb';
+import { JOBS } from './data/jobs.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { mpCost } from './stats.js?v=bcf5f347c9f8';
 
 export const YOUKAI_AT = 0.3;
 export const YOUKAI_OFF = 0.5;

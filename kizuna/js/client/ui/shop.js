@@ -5,12 +5,12 @@
 
 
 
-import { toast } from './dom.js?v=920969a41edb';
-import { rareNameHtml } from './rarity.js?v=920969a41edb';
-import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=920969a41edb';
-import { ITEMS, sellPrice } from '../../shared/data/items.js?v=920969a41edb';
-import { itemCount } from '../../shared/stats.js?v=920969a41edb';
-import { boardIconURL } from '../render/boards.js?v=920969a41edb';
+import { toast } from './dom.js?v=bcf5f347c9f8';
+import { rareNameHtml } from './rarity.js?v=bcf5f347c9f8';
+import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js?v=bcf5f347c9f8';
+import { ITEMS, sellPrice } from '../../shared/data/items.js?v=bcf5f347c9f8';
+import { itemCount } from '../../shared/stats.js?v=bcf5f347c9f8';
+import { boardIconURL } from '../render/boards.js?v=bcf5f347c9f8';
 
 
 export function request(game, msg, ms = 6000) {

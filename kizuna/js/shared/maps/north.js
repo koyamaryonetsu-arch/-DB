@@ -5,9 +5,9 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=920969a41edb';
-import { fbm, hash2 } from '../rng.js?v=920969a41edb';
-import { VILLAGE3_ROWS, KANATOKO_ROWS, YUNOHA_ROWS, TEMPLE_ROWS } from './north-rows.js?v=920969a41edb';
+import { T, parseRows } from '../tiles.js?v=bcf5f347c9f8';
+import { fbm, hash2 } from '../rng.js?v=bcf5f347c9f8';
+import { VILLAGE3_ROWS, KANATOKO_ROWS, YUNOHA_ROWS, TEMPLE_ROWS } from './north-rows.js?v=bcf5f347c9f8';
 
 export const NORTH_W = 132;
 export const NORTH_H = 108;

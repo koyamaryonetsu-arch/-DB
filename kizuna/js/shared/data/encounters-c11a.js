@@ -5,10 +5,10 @@
 
 
 
-import { C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN } from './monsters-c11a.js?v=920969a41edb';
-import { C11A_BATTLE_B as C11A_BATTLE, C11A_TRACKS_B as C11A_TRACKS } from '../maps/c11a-flags.js?v=920969a41edb';
+import { C11A_HEAD, C11A_CHEST, C11A_TAIL, C11A_CAPTAIN } from './monsters-c11a.js?v=bcf5f347c9f8';
+import { C11A_BATTLE_B as C11A_BATTLE, C11A_TRACKS_B as C11A_TRACKS } from '../maps/c11a-flags.js?v=bcf5f347c9f8';
 
-import './boss-hints-c11a.js?v=920969a41edb';
+import './boss-hints-c11a.js?v=bcf5f347c9f8';
 
 export const ENCOUNTERS_C11A = {
 t11a_sea: [

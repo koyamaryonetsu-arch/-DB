@@ -10,15 +10,15 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { grid, room, stamp } from './fq-kit.js?v=920969a41edb';
+import { T, TILE_INFO } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { grid, room, stamp } from './fq-kit.js?v=bcf5f347c9f8';
 
-import { attachWorkQuests } from './work-quests.js?v=920969a41edb';
-import { PLACES } from './overworld.js?v=920969a41edb';
-import { NORTH_PLACES } from './north.js?v=920969a41edb';
-import { SOUTH_PLACES } from './south.js?v=920969a41edb';
-import { openSpot } from './labyrinth.js?v=920969a41edb';
+import { attachWorkQuests } from './work-quests.js?v=bcf5f347c9f8';
+import { PLACES } from './overworld.js?v=bcf5f347c9f8';
+import { NORTH_PLACES } from './north.js?v=bcf5f347c9f8';
+import { SOUTH_PLACES } from './south.js?v=bcf5f347c9f8';
+import { openSpot } from './labyrinth.js?v=bcf5f347c9f8';
 
 
 export const FQ_OPEN = 'c5_clear'; // 第1部クリアで たのみたい 人が 立つ

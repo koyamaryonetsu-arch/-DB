@@ -3,8 +3,8 @@
 
 
 
-import { C12D_ROBO, C12D_GABRYU, C12D_GABRYU_SLEEP, GABRYU_NAME, POCKET_NAME } from '../shared/data/monsters-c12d.js?v=920969a41edb';
-import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { C12D_ROBO, C12D_GABRYU, C12D_GABRYU_SLEEP, GABRYU_NAME, POCKET_NAME } from '../shared/data/monsters-c12d.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
 
 export const SLEEP_ART = C12D_GABRYU_SLEEP;
 

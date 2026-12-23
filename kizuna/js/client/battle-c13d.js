@@ -4,8 +4,8 @@
 
 
 
-import { C13D_TRIO, C13D_SHADOW, C13D_SHADOW_FLEE, SHADOW_NAME, POCKET_NAME } from '../shared/data/monsters-c13d.js?v=920969a41edb';
-import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { C13D_TRIO, C13D_SHADOW, C13D_SHADOW_FLEE, SHADOW_NAME, POCKET_NAME } from '../shared/data/monsters-c13d.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './render/monsters.js?v=bcf5f347c9f8';
 
 export const FLEE_ART = C13D_SHADOW_FLEE;
 

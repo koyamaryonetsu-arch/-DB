@@ -7,7 +7,7 @@
 
 
 
-import { ITEMS, baseItemId } from './data/items.js?v=920969a41edb';
+import { ITEMS, baseItemId } from './data/items.js?v=bcf5f347c9f8';
 
 
 export const MIRROR_MULT = 1;

@@ -4,9 +4,9 @@
 
 
 
-import { lavaStageOfGap } from '../shared/maps/c10a-flags.js?v=920969a41edb';
-import { TS } from './render/tiles.js?v=920969a41edb';
-import { el } from './ui/dom.js?v=920969a41edb';
+import { lavaStageOfGap } from '../shared/maps/c10a-flags.js?v=bcf5f347c9f8';
+import { TS } from './render/tiles.js?v=bcf5f347c9f8';
+import { el } from './ui/dom.js?v=bcf5f347c9f8';
 
 
 export function noteC10aSnap(field, d) {

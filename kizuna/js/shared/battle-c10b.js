@@ -25,15 +25,15 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=920969a41edb';
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { DUAL_TECHS } from './data/dual.js?v=920969a41edb';
-import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from './data/monsters-c10b.js?v=920969a41edb';
-import { MIZUOTO } from './data/abilities-c10b.js?v=920969a41edb';
-import { C10B_B as C10B } from './maps/c10b-flags.js?v=920969a41edb';
-import { TERU } from './data/abilities-c9b.js?v=920969a41edb';
-import { canUse } from './ai.js?v=920969a41edb';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=bcf5f347c9f8';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { DUAL_TECHS } from './data/dual.js?v=bcf5f347c9f8';
+import { C10B_GECKO, C10B_OWL, C10B_OWL_FAKE, OWL_NAME } from './data/monsters-c10b.js?v=bcf5f347c9f8';
+import { MIZUOTO } from './data/abilities-c10b.js?v=bcf5f347c9f8';
+import { C10B_B as C10B } from './maps/c10b-flags.js?v=bcf5f347c9f8';
+import { TERU } from './data/abilities-c9b.js?v=bcf5f347c9f8';
+import { canUse } from './ai.js?v=bcf5f347c9f8';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=bcf5f347c9f8';
 
 export { MIZUOTO };
 export const STORM = 'm10x_storm';

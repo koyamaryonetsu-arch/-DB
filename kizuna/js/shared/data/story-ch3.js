@@ -2,10 +2,10 @@
 
 
 
-import { NORTH_PLACES } from '../maps/north.js?v=920969a41edb';
-import { CART_RIDES, WISDOM_ORDER, WISDOM_FLAGS, BOND_PLATES, TRIAL_FLAGS, VOLCANO_LEVERS } from '../maps/ch3.js?v=920969a41edb';
-import { innSteps } from './inn.js?v=920969a41edb';
-import { C4_LEAD_OBJECTIVE } from './sky.js?v=920969a41edb';
+import { NORTH_PLACES } from '../maps/north.js?v=bcf5f347c9f8';
+import { CART_RIDES, WISDOM_ORDER, WISDOM_FLAGS, BOND_PLATES, TRIAL_FLAGS, VOLCANO_LEVERS } from '../maps/ch3.js?v=bcf5f347c9f8';
+import { innSteps } from './inn.js?v=bcf5f347c9f8';
+import { C4_LEAD_OBJECTIVE } from './sky.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

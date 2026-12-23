@@ -1,23 +1,23 @@
 
 
-import { CH1_CLEAR_OBJECTIVE } from './story.js?v=920969a41edb';
-import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=920969a41edb';
-import { OBJECTIVE_TARGETS } from './quest-targets.js?v=920969a41edb';
-import { OBJECTIVE_TALK } from './party-talk.js?v=920969a41edb';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=920969a41edb';
-import { CH3_PROGRESS } from './story-ch3.js?v=920969a41edb';
-import { CH4_PROGRESS } from './story-ch4.js?v=920969a41edb';
-import { CH5_PROGRESS } from './story-ch5.js?v=920969a41edb';
-import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=920969a41edb';
-import { CH7_PROGRESS } from './story-c7.js?v=920969a41edb';
-import { CH8_PROGRESS } from './story-c8.js?v=920969a41edb';
-import { CH9_PROGRESS } from './story-c9.js?v=920969a41edb';
-import { CH10_PROGRESS } from './story-c10.js?v=920969a41edb';
-import { CH11_PROGRESS } from './story-c11.js?v=920969a41edb';
-import { CH12_PROGRESS } from './story-c12.js?v=920969a41edb';
-import { CH13_PROGRESS } from './story-c13.js?v=920969a41edb';
+import { CH1_CLEAR_OBJECTIVE } from './story.js?v=bcf5f347c9f8';
+import { SKY_FLAG, SKY_HINT_OBJECTIVE, SKY_OBJECTIVE } from './sky.js?v=bcf5f347c9f8';
+import { OBJECTIVE_TARGETS } from './quest-targets.js?v=bcf5f347c9f8';
+import { OBJECTIVE_TALK } from './party-talk.js?v=bcf5f347c9f8';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=bcf5f347c9f8';
+import { CH3_PROGRESS } from './story-ch3.js?v=bcf5f347c9f8';
+import { CH4_PROGRESS } from './story-ch4.js?v=bcf5f347c9f8';
+import { CH5_PROGRESS } from './story-ch5.js?v=bcf5f347c9f8';
+import { CH6_PROGRESS, ch6StaleObjective } from './story-ch6.js?v=bcf5f347c9f8';
+import { CH7_PROGRESS } from './story-c7.js?v=bcf5f347c9f8';
+import { CH8_PROGRESS } from './story-c8.js?v=bcf5f347c9f8';
+import { CH9_PROGRESS } from './story-c9.js?v=bcf5f347c9f8';
+import { CH10_PROGRESS } from './story-c10.js?v=bcf5f347c9f8';
+import { CH11_PROGRESS } from './story-c11.js?v=bcf5f347c9f8';
+import { CH12_PROGRESS } from './story-c12.js?v=bcf5f347c9f8';
+import { CH13_PROGRESS } from './story-c13.js?v=bcf5f347c9f8';
 
-import { kingdomsStaleObjective } from './c13-kingdoms.js?v=920969a41edb';
+import { kingdomsStaleObjective } from './c13-kingdoms.js?v=bcf5f347c9f8';
 
 
 const PROGRESS = [

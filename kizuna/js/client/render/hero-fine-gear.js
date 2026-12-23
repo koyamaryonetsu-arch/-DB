@@ -1,9 +1,9 @@
 
 
-import { bez, fold, stitch, trim, tone, cloth6, gem6, blade6, metal6, fineMat } from './hero-fine-canvas.js?v=920969a41edb';
-import { ramp } from './hero-raster.js?v=920969a41edb';
-import { metalRamp } from './hero-outfit.js?v=920969a41edb';
-import { crest } from './hero-fine-cloth.js?v=920969a41edb';
+import { bez, fold, stitch, trim, tone, cloth6, gem6, blade6, metal6, fineMat } from './hero-fine-canvas.js?v=bcf5f347c9f8';
+import { ramp } from './hero-raster.js?v=bcf5f347c9f8';
+import { metalRamp } from './hero-outfit.js?v=bcf5f347c9f8';
+import { crest } from './hero-fine-cloth.js?v=bcf5f347c9f8';
 
 const BODY_SX = 1.2; // からだの よこ 1.2ばいを うちけす（むきで 太さが かわらない ように）
 const metal = (k) => metal6(k, metalRamp(k));

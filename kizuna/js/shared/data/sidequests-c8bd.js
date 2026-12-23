@@ -8,7 +8,7 @@
 
 
 
-import { C8BD_OPEN, TURTLE8, TURTLE8_VOICES, TURTLE8_STEPS, HIDE8, HIDE8_FOUND } from '../maps/c8bd-side.js?v=920969a41edb';
+import { C8BD_OPEN, TURTLE8, TURTLE8_VOICES, TURTLE8_STEPS, HIDE8, HIDE8_FOUND } from '../maps/c8bd-side.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

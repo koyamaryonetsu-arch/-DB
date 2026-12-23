@@ -4,11 +4,11 @@
 
 
 
-import { CH6_SIDE_ITEMS, CH6_SIDE_KANA } from './items-ch6-side.js?v=920969a41edb';
+import { CH6_SIDE_ITEMS, CH6_SIDE_KANA } from './items-ch6-side.js?v=bcf5f347c9f8';
 
-import { CH6C_ITEMS, CH6C_KANA } from './items-ch6c.js?v=920969a41edb';
+import { CH6C_ITEMS, CH6C_KANA } from './items-ch6c.js?v=bcf5f347c9f8';
 
-import { C7_KEY_ITEMS, C7_KEY_KANA } from './items-c7-key.js?v=920969a41edb';
+import { C7_KEY_ITEMS, C7_KEY_KANA } from './items-c7-key.js?v=bcf5f347c9f8';
 export const CH6_KEY_ITEMS = {
 toki_glass: {
 name: '時の砂時計', type: 'key', hourglass: true,

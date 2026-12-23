@@ -20,8 +20,8 @@
 
 
 
-import { computeStats, baseStats } from './stats.js?v=920969a41edb';
-import { makeNpcSupportChar } from './world/party.js?v=920969a41edb';
+import { computeStats, baseStats } from './stats.js?v=bcf5f347c9f8';
+import { makeNpcSupportChar } from './world/party.js?v=bcf5f347c9f8';
 
 export const GUEST_RATIO = 0.94;
 export const GUEST_BAND = [0.90, 0.97];

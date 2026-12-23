@@ -2,11 +2,11 @@
 
 
 
-import { MAPS, isBlocked, effectiveTile } from '../maps/index.js?v=920969a41edb';
-import { TILE_INFO } from '../tiles.js?v=920969a41edb';
-import { computeStats } from '../stats.js?v=920969a41edb';
-import { partyOf } from './party.js?v=920969a41edb';
-import { wagonChars } from './wagon.js?v=920969a41edb';
+import { MAPS, isBlocked, effectiveTile } from '../maps/index.js?v=bcf5f347c9f8';
+import { TILE_INFO } from '../tiles.js?v=bcf5f347c9f8';
+import { computeStats } from '../stats.js?v=bcf5f347c9f8';
+import { partyOf } from './party.js?v=bcf5f347c9f8';
+import { wagonChars } from './wagon.js?v=bcf5f347c9f8';
 
 export const HEAT_GUARD = 'c3_heatguard';
 

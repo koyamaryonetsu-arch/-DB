@@ -1,83 +1,83 @@
 
-import { clearWake } from './wake.js?v=920969a41edb';
-import { markNewsRead } from '../data/news.js?v=920969a41edb';
+import { clearWake } from './wake.js?v=bcf5f347c9f8';
+import { markNewsRead } from '../data/news.js?v=bcf5f347c9f8';
 
-import { markAsks } from '../data/subquest-hints.js?v=920969a41edb';
-import { setStamps } from '../data/stamps.js?v=920969a41edb';
-import { SHOPS, revivePrice, CURE_PRICE, shopItems, shopHello } from '../data/shops.js?v=920969a41edb';
-import { normDifficulty } from '../data/difficulty.js?v=920969a41edb';
-import { ITEMS, sellPrice, SLOTS, SLOT_NAMES } from '../data/items.js?v=920969a41edb';
-import { JOBS, ALL_JOBS, jobReqText, BODY_NAMES } from '../data/jobs.js?v=920969a41edb';
-import { ABILITIES } from '../data/abilities.js?v=920969a41edb';
-import { abilityFor, abilityLabel, isMasc } from '../ability-label.js?v=920969a41edb';
-import { jobLabel } from '../job-label.js?v=920969a41edb';
-import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js?v=920969a41edb';
+import { markAsks } from '../data/subquest-hints.js?v=bcf5f347c9f8';
+import { setStamps } from '../data/stamps.js?v=bcf5f347c9f8';
+import { SHOPS, revivePrice, CURE_PRICE, shopItems, shopHello } from '../data/shops.js?v=bcf5f347c9f8';
+import { normDifficulty } from '../data/difficulty.js?v=bcf5f347c9f8';
+import { ITEMS, sellPrice, SLOTS, SLOT_NAMES } from '../data/items.js?v=bcf5f347c9f8';
+import { JOBS, ALL_JOBS, jobReqText, BODY_NAMES } from '../data/jobs.js?v=bcf5f347c9f8';
+import { ABILITIES } from '../data/abilities.js?v=bcf5f347c9f8';
+import { abilityFor, abilityLabel, isMasc } from '../ability-label.js?v=bcf5f347c9f8';
+import { jobLabel } from '../job-label.js?v=bcf5f347c9f8';
+import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js?v=bcf5f347c9f8';
 
-import { skillMods } from '../skill-tier.js?v=920969a41edb';
+import { skillMods } from '../skill-tier.js?v=bcf5f347c9f8';
 
-import { powScaleOf } from '../pow-scale.js?v=920969a41edb';
-import { TACTICS, isTactic } from '../ai.js?v=920969a41edb';
-import { offList, setOffList, toggleOffList } from '../cmd-off.js?v=920969a41edb';
-import { FAV_MAX, favApply, favCount, favFullText } from '../favorites.js?v=920969a41edb';
-import { setMenuView } from '../menu-view.js?v=920969a41edb';
-import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js?v=920969a41edb';
-import { salonInfo, salonAction } from './salon.js?v=920969a41edb';
-import { breedMonsters, breedPreview, breedFinderLater, stopBreedFinder } from './breed.js?v=920969a41edb';
-import { farewellText } from './farewell.js?v=920969a41edb';
+import { powScaleOf } from '../pow-scale.js?v=bcf5f347c9f8';
+import { TACTICS, isTactic } from '../ai.js?v=bcf5f347c9f8';
+import { offList, setOffList, toggleOffList } from '../cmd-off.js?v=bcf5f347c9f8';
+import { FAV_MAX, favApply, favCount, favFullText } from '../favorites.js?v=bcf5f347c9f8';
+import { setMenuView } from '../menu-view.js?v=bcf5f347c9f8';
+import { tavernInfo, recruitNpc, companionJoin, companionWait, companionRelease, companionRename, companionOf, ensureCompanions, partyOf, setPartyOrder } from './party.js?v=bcf5f347c9f8';
+import { salonInfo, salonAction } from './salon.js?v=bcf5f347c9f8';
+import { breedMonsters, breedPreview, breedFinderLater, stopBreedFinder } from './breed.js?v=bcf5f347c9f8';
+import { farewellText } from './farewell.js?v=bcf5f347c9f8';
 
-import { storageInfo, storageAction, depositMonster, storeText } from './storage.js?v=920969a41edb';
-import { MONSTERS } from '../data/monsters.js?v=920969a41edb';
-import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js?v=920969a41edb';
-import { PLACES } from '../maps/overworld.js?v=920969a41edb';
-import { POS, SEA_PLACES, MAPS } from '../maps/index.js?v=920969a41edb';
-import { ruraCastOk } from '../data/rura-places.js?v=920969a41edb';
-import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js?v=920969a41edb';
-import { PAST_PLACES } from '../data/past-places.js?v=920969a41edb';
+import { storageInfo, storageAction, depositMonster, storeText } from './storage.js?v=bcf5f347c9f8';
+import { MONSTERS } from '../data/monsters.js?v=bcf5f347c9f8';
+import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js?v=bcf5f347c9f8';
+import { PLACES } from '../maps/overworld.js?v=bcf5f347c9f8';
+import { POS, SEA_PLACES, MAPS } from '../maps/index.js?v=bcf5f347c9f8';
+import { ruraCastOk } from '../data/rura-places.js?v=bcf5f347c9f8';
+import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js?v=bcf5f347c9f8';
+import { PAST_PLACES } from '../data/past-places.js?v=bcf5f347c9f8';
 
-import { useTimeGlass } from './time-glass-use.js?v=920969a41edb';
+import { useTimeGlass } from './time-glass-use.js?v=bcf5f347c9f8';
 
-import { useStarSight } from './star-sight.js?v=920969a41edb';
+import { useStarSight } from './star-sight.js?v=bcf5f347c9f8';
 
-import { useBookmark } from './tokei-use.js?v=920969a41edb';
-import { bankInfo, bankAction } from './bank.js?v=920969a41edb';
-import { forgeInfo, forgeAction } from './forge.js?v=920969a41edb';
-import { alchemyAction } from './alchemy.js?v=920969a41edb';
-import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js?v=920969a41edb';
-import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js?v=920969a41edb';
-import { casinoOpen, casinoAction } from './casino.js?v=920969a41edb';
-import { useEscapeItem, noEscapeText } from './escape.js?v=920969a41edb';
-import { usePowder } from './powder.js?v=920969a41edb';
-import { bestEquipPlan, bestTeamOrder } from '../equip-plan.js?v=920969a41edb';
+import { useBookmark } from './tokei-use.js?v=bcf5f347c9f8';
+import { bankInfo, bankAction } from './bank.js?v=bcf5f347c9f8';
+import { forgeInfo, forgeAction } from './forge.js?v=bcf5f347c9f8';
+import { alchemyAction } from './alchemy.js?v=bcf5f347c9f8';
+import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js?v=bcf5f347c9f8';
+import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js?v=bcf5f347c9f8';
+import { casinoOpen, casinoAction } from './casino.js?v=bcf5f347c9f8';
+import { useEscapeItem, noEscapeText } from './escape.js?v=bcf5f347c9f8';
+import { usePowder } from './powder.js?v=bcf5f347c9f8';
+import { bestEquipPlan, bestTeamOrder } from '../equip-plan.js?v=bcf5f347c9f8';
 
-import { shiftShape } from '../gear-r88.js?v=920969a41edb';
-import { setLookEquip } from '../look-equip.js?v=920969a41edb';
-import { jobDoneText } from '../data/job-talk.js?v=920969a41edb';
-import { vehicleShopInfo, vehicleShopAction, vehicleMenuAction } from './vehicles.js?v=920969a41edb';
+import { shiftShape } from '../gear-r88.js?v=bcf5f347c9f8';
+import { setLookEquip } from '../look-equip.js?v=bcf5f347c9f8';
+import { jobDoneText } from '../data/job-talk.js?v=bcf5f347c9f8';
+import { vehicleShopInfo, vehicleShopAction, vehicleMenuAction } from './vehicles.js?v=bcf5f347c9f8';
 
-import { useEvoStone } from './evolve.js?v=920969a41edb';
+import { useEvoStone } from './evolve.js?v=bcf5f347c9f8';
 
-import { giftTargets, giveItem } from './gift.js?v=920969a41edb';
+import { giftTargets, giveItem } from './gift.js?v=bcf5f347c9f8';
 
-import { quickItemOf, quickUseOf, setQuickItem, setQuickPad } from '../data/quick-item.js?v=920969a41edb';
+import { quickItemOf, quickUseOf, setQuickItem, setQuickPad } from '../data/quick-item.js?v=bcf5f347c9f8';
 
-import { starTradeInfo, starTradeAction, usePrizeItem, PRIZE_USE } from './prizes-r50.js?v=920969a41edb';
+import { starTradeInfo, starTradeAction, usePrizeItem, PRIZE_USE } from './prizes-r50.js?v=bcf5f347c9f8';
 
-import { boardJobChange } from './family-board.js?v=920969a41edb';
+import { boardJobChange } from './family-board.js?v=bcf5f347c9f8';
 
-import { PHANTOM_JOBS } from '../data/phantom.js?v=920969a41edb';
-import { phantomGot, phantomPeople } from './phantom.js?v=920969a41edb';
+import { PHANTOM_JOBS } from '../data/phantom.js?v=bcf5f347c9f8';
+import { phantomGot, phantomPeople } from './phantom.js?v=bcf5f347c9f8';
 
-import { monArenaAction } from './monarena.js?v=920969a41edb';
+import { monArenaAction } from './monarena.js?v=bcf5f347c9f8';
 
-import { monLiveAction } from './monarena-live.js?v=920969a41edb';
+import { monLiveAction } from './monarena-live.js?v=bcf5f347c9f8';
 
-import { gachaAction } from './gacha-r88.js?v=920969a41edb';
+import { gachaAction } from './gacha-r88.js?v=bcf5f347c9f8';
 
-import { c9dCallMenu } from './c9d-steps.js?v=920969a41edb';
+import { c9dCallMenu } from './c9d-steps.js?v=bcf5f347c9f8';
 
-import { runningHere10a } from './c10a-steps.js?v=920969a41edb';
+import { runningHere10a } from './c10a-steps.js?v=bcf5f347c9f8';
 
-import { qvMenu } from './quests-v2.js?v=920969a41edb';
+import { qvMenu } from './quests-v2.js?v=bcf5f347c9f8';
 
 export function openService(world, s, kind, arg) {
 switch (kind) {

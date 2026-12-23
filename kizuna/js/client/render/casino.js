@@ -1,8 +1,8 @@
 
 
-import { Painter, scale2x, makeCanvas, ctxOf } from './pixel.js?v=920969a41edb';
-import { monsterCanvas } from './monsters.js?v=920969a41edb';
-import { JOKER, cardSuit, cardRank } from '../../shared/data/casino.js?v=920969a41edb';
+import { Painter, scale2x, makeCanvas, ctxOf } from './pixel.js?v=bcf5f347c9f8';
+import { monsterCanvas } from './monsters.js?v=bcf5f347c9f8';
+import { JOKER, cardSuit, cardRank } from '../../shared/data/casino.js?v=bcf5f347c9f8';
 
 const OUT = '#1b1330';
 

@@ -8,28 +8,28 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=920969a41edb';
-import { PLACES } from '../maps/overworld.js?v=920969a41edb';
+import { MAPS } from '../maps/index.js?v=bcf5f347c9f8';
+import { PLACES } from '../maps/overworld.js?v=bcf5f347c9f8';
 import {
 C6, HOSHIYO_FLAG, DEW_FLAG, PLANT_FLAG, END_A6, CHIEF_FLAG, PAST_ID, PAST_POS, SPRING, HAMLET,
-} from '../maps/past.js?v=920969a41edb';
-import { SHRINE_POS, SF, SAND_FLAG, shrineArrive, shrineMapId } from '../maps/toki-shrine.js?v=920969a41edb';
+} from '../maps/past.js?v=bcf5f347c9f8';
+import { SHRINE_POS, SF, SAND_FLAG, shrineArrive, shrineMapId } from '../maps/toki-shrine.js?v=bcf5f347c9f8';
 import {
 RUIN_POS, RUIN_OBJS, RF, LEVER_FLAG, OPEN7, BOSS_SEEN, objIndex, objOn, ruinMapId, RUIN_BOSS_ID, RUIN_FLOORS, RUIN_REST,
-} from '../maps/toki-ruin.js?v=920969a41edb';
-import { flipSand, shiftSteps } from '../world/time-glass.js?v=920969a41edb';
-import { isNightFor, advanceClock } from '../world/clock.js?v=920969a41edb';
-import { unstickAll } from '../world/hazards.js?v=920969a41edb';
-import { partyOf } from '../world/party.js?v=920969a41edb';
-import { TOP_OBJ } from './story-castle-top.js?v=920969a41edb';
+} from '../maps/toki-ruin.js?v=bcf5f347c9f8';
+import { flipSand, shiftSteps } from '../world/time-glass.js?v=bcf5f347c9f8';
+import { isNightFor, advanceClock } from '../world/clock.js?v=bcf5f347c9f8';
+import { unstickAll } from '../world/hazards.js?v=bcf5f347c9f8';
+import { partyOf } from '../world/party.js?v=bcf5f347c9f8';
+import { TOP_OBJ } from './story-castle-top.js?v=bcf5f347c9f8';
 
 import {
 CH6B_STEPS, C6B_OBJ, CH6B_OBJECTIVE_TARGETS, CH6B_OBJECTIVE_TALK, CH6B_PROGRESS, applyCh6b, elderCh6b, ch6StaleObjective,
-} from './story-ch6b.js?v=920969a41edb';
+} from './story-ch6b.js?v=bcf5f347c9f8';
 
-import { CH6C_STEPS, CH6C_OBJECTIVE_TARGETS, CH6C_OBJECTIVE_TALK, CH6C_PROGRESS, applyCh6c } from './story-ch6c.js?v=920969a41edb';
+import { CH6C_STEPS, CH6C_OBJECTIVE_TARGETS, CH6C_OBJECTIVE_TALK, CH6C_PROGRESS, applyCh6c } from './story-ch6c.js?v=bcf5f347c9f8';
 
-import { CH6D_STEPS, CH6D_OBJECTIVE_TARGETS, CH6D_OBJECTIVE_TALK, CH6D_PROGRESS, applyCh6d } from './story-ch6d.js?v=920969a41edb';
+import { CH6D_STEPS, CH6D_OBJECTIVE_TARGETS, CH6D_OBJECTIVE_TALK, CH6D_PROGRESS, applyCh6d } from './story-ch6d.js?v=bcf5f347c9f8';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

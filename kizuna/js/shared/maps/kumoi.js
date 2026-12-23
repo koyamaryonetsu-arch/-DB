@@ -17,12 +17,12 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { hash2, fbm } from '../rng.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { SEA_PLACES } from './ch2.js?v=920969a41edb';
-import { buildRuinMaps, RUIN_OUT } from './sink-ruin.js?v=920969a41edb';
-import { EARTH_OUT, HANONO_GATHER_NPCS, K7 } from './earth.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { hash2, fbm } from '../rng.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { SEA_PLACES } from './ch2.js?v=bcf5f347c9f8';
+import { buildRuinMaps, RUIN_OUT } from './sink-ruin.js?v=bcf5f347c9f8';
+import { EARTH_OUT, HANONO_GATHER_NPCS, K7 } from './earth.js?v=bcf5f347c9f8';
 
 
 

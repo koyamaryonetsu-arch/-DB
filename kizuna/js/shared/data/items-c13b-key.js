@@ -2,8 +2,8 @@
 
 
 
-import { C13B_PROMISE_ITEM } from '../maps/c13b-names.js?v=920969a41edb';
-import { C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=920969a41edb';
+import { C13B_PROMISE_ITEM } from '../maps/c13b-names.js?v=bcf5f347c9f8';
+import { C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=bcf5f347c9f8';
 
 export const ITEMS_C13B_KEY = {
 [C13B_PROMISE_ITEM]: {

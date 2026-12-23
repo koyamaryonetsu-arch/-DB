@@ -1,7 +1,7 @@
 
 
 
-import { mixC } from './hero-raster.js?v=920969a41edb';
+import { mixC } from './hero-raster.js?v=bcf5f347c9f8';
 
 export const EXPRESSIONS = [
 { id: 'normal', name: 'ふつう' },

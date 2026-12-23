@@ -6,13 +6,13 @@
 
 
 
-import { T } from '../tiles.js?v=920969a41edb';
-import { npc } from './npc.js?v=920969a41edb';
-import { lightInfo } from './c9a-light.js?v=920969a41edb';
-import { UNDER_POS, UNDER_W, UNDER_H, UNDER_DECOR, HALL_POS, SHAFT_POS } from './c9b-rows.js?v=920969a41edb';
-import { LAMPS9B } from './c9b-light.js?v=920969a41edb';
-import { c9bChest } from '../data/items-c9b.js?v=920969a41edb';
-import { C9B, C9B_MAP, C9B_PILLARS, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS, C9B_MOSS_STEPS } from './c9b-flags.js?v=920969a41edb';
+import { T } from '../tiles.js?v=bcf5f347c9f8';
+import { npc } from './npc.js?v=bcf5f347c9f8';
+import { lightInfo } from './c9a-light.js?v=bcf5f347c9f8';
+import { UNDER_POS, UNDER_W, UNDER_H, UNDER_DECOR, HALL_POS, SHAFT_POS } from './c9b-rows.js?v=bcf5f347c9f8';
+import { LAMPS9B } from './c9b-light.js?v=bcf5f347c9f8';
+import { c9bChest } from '../data/items-c9b.js?v=bcf5f347c9f8';
+import { C9B, C9B_MAP, C9B_PILLARS, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS, C9B_MOSS_STEPS } from './c9b-flags.js?v=bcf5f347c9f8';
 
 const W = UNDER_W, H = UNDER_H;
 const P = UNDER_POS;

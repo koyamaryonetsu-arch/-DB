@@ -5,12 +5,12 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=920969a41edb';
-import { ITEMS } from './data/items.js?v=920969a41edb';
-import { learnedAbilities, mpCost, comboAllowed, weaponOk } from './stats.js?v=920969a41edb';
-import { spellSealed } from './battle.js?v=920969a41edb';
-import { effectTab } from './skill-tabs.js?v=920969a41edb';
-import { sortByStdPower } from './skill-sort.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=bcf5f347c9f8';
+import { ITEMS } from './data/items.js?v=bcf5f347c9f8';
+import { learnedAbilities, mpCost, comboAllowed, weaponOk } from './stats.js?v=bcf5f347c9f8';
+import { spellSealed } from './battle.js?v=bcf5f347c9f8';
+import { effectTab } from './skill-tabs.js?v=bcf5f347c9f8';
+import { sortByStdPower } from './skill-sort.js?v=bcf5f347c9f8';
 
 
 
