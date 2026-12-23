@@ -12,10 +12,15 @@ export const AX_TIME_O11 = {
   ox_o11_hyakki: { tier: 'legend', charge: G(240), hit: 960, len: 1920, stagger: 40 },
   ox_o11_kaigi: { tier: 'legend', charge: H(240), hit: 1000, len: 1920, stagger: 40 },
   ox_o11_nanatsudama: { tier: 'legend', charge: W(220), hit: 480, len: 1980, stagger: 40 },
+  ox_o11_futae_ryu: { tier: 'legend', charge: W(240), hit: 860, len: 1920, stagger: 40 },
+  ox_o11_hachiryu: { tier: 'legend', charge: G(220), hit: 860, len: 1940, stagger: 40 },
+  ox_o11_tobira: { tier: 'legend', charge: M(240), hit: 1060, len: 1920, stagger: 40 },
+  ox_o11_zenkan: { tier: 'legend', charge: G(220), hit: 900, len: 1960, stagger: 40 },
 };
 
 export const AX_SKILLS_O11 = {
   hyakki_taishou_sig: 'ox_o11_hyakki', kuni_saishou_sig: 'ox_o11_kaigi', tenka_kengou_sig: 'ox_o11_nanatsudama',
+  ryujin_kenshi_sig: 'ox_o11_futae_ryu', hachiryu_hokage_sig: 'ox_o11_hachiryu', touka_madoushi_sig: 'ox_o11_tobira', kuuchou_master_sig: 'ox_o11_zenkan',
 };
 
 export const AX_FAMILIES_O11 = {};

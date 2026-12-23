@@ -8,8 +8,11 @@ import './axfx-o11-art-base.js';
 import './axfx-o11-art-yokai.js';
 import './axfx-o11-art-dragon.js';
 import './axfx-o11-art-scene1.js';
+import './axfx-o11-art-scene2.js';
 import './axfx-o11-art-prop1.js';
+import './axfx-o11-art-hero.js';
 import { O11_A } from './axfx-o11-a.js';
+import { O11_B } from './axfx-o11-b.js';
 
-export const AX_O11 = Object.fromEntries(Object.entries({ ...O11_A }).map(([k, d]) => [k, { ...finish(d), warm: (fx, mk, ms) => warmUp(d.play, fx, mk, ms) }]));
+export const AX_O11 = Object.fromEntries(Object.entries({ ...O11_A, ...O11_B }).map(([k, d]) => [k, { ...finish(d), warm: (fx, mk, ms) => warmUp(d.play, fx, mk, ms) }]));
 export const AX_O11_FINE = O11_FINE;

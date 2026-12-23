@@ -302,6 +302,10 @@ export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, c
 export const quakeFx = (c, x, y, o = {}) => put(c, 'o11Quake', { x, y, r: 130, life: 460, seed: rnd(0, 99), ...o });
 export function stream(c, ctrl, o = {}) { const C = curve(ctrl); const e = ctrl[ctrl.length - 1]; put(c, o.behind ? 'o11BStream' : 'o11Stream', { C, x: e[0], y: e[1], w: 9, cols: ['#3a8ae8', '#8ad8ff', '#ffffff'], life: 700, ...o, ...(o.behind ? { back: true } : {}) }); return C; }
 export function dragon(c, pal, ctrl, o = {}) { const C = curve(ctrl); const len = o.len ?? 90; put(c, o.behind ? 'o11BDragon' : 'o11Dragon', { pal, C, len, w: 9, d0: 0, d1: C.total + (o.exit ? len + 30 : 0), travel: 700, life: 900, x: ctrl[0][0], y: ctrl[0][1], ...o, ...(o.behind ? { back: true } : {}) }); return C; }
+// まるく まがる 道（2次の 曲線を 8つの 点に）
+export const bez = (x0, y0, cx, cy, x1, y1, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]; });
+// 大きな 当たりの 時の やわらかい 光（全面の 白い 光の かわり。目に やさしい）
+export const bloom = (c, x, y, delay, color = '#fff4d8', r = 170) => { bglow(c, x, y, r, color, { delay, life: 460, fin: 60, fout: 380, a: 0.85 }); c.fx.glow(x, y, { color, r: r * 0.55, delay, life: 300, alpha: 0.6 }); };
 // もこもこの 爆発（fire・smoke・white・dark・pink・aqua … axfx-o11-art-base.js の puff_〜）
 export function puffs(c, x, y, o = {}) {
   const { v = 'fire', n = 7, r = 26, s = 1, delay = 0, life = 620, rise = 14, gap = 22, sy = 0.7 } = o;
@@ -310,12 +314,13 @@ export function puffs(c, x, y, o = {}) {
 export const nOf = (c, n) => (c.n > 1 ? Math.max(2, Math.round((n * 1.7) / c.n)) : n);
 // 敵の 足もと
 export const footY = (t) => (t.foot ? t.foot : Math.min(126, t.y + (t.h || 32) / 2));
+const burstOf = (col) => { const [r, g, b] = hex(col); const m = Math.max(r, g, b), n = Math.min(r, g, b); if (m - n < 30) return 'burst_white'; if (r === m) return b > g + 30 ? 'burst_pink' : g > 150 ? 'burst' : 'burst_red'; if (g === m) return 'burst_green'; return r > g ? 'burst_violet' : 'burst_blue'; };
 // あたり（白い 光・火花・わ）。どの 技も さいごは これ＋ 自分の 絵
 export function hitFx(c, t, delay, o = {}) {
   const { r = 20, cols = ['#ffffff', '#fff6b0', '#ffd23a'], heavy = false, n = 16 } = o, { k, fx } = c;
   fx.glow(t.x, t.y, { color: cols[2] || cols[1], r: r * 2.2 * c.sz, delay, life: 340, alpha: 0.85 });
   fx.impact(t.x, t.y, { r: r * c.sz, color: cols[0], delay });
-  sprite(c, 'burst', { keys: [[0, t.x, t.y, 0.4], [80, t.x, t.y, r / 12 * c.sz, 0.2, 1, 'out'], [230, t.x, t.y, r / 11 * c.sz, 0.3]], life: 240, fin: 10, fout: 150, delay });
+  sprite(c, burstOf(cols[2] || cols[1]), { keys: [[0, t.x, t.y, 0.4], [80, t.x, t.y, r / 12 * c.sz, 0.2, 1, 'out'], [230, t.x, t.y, r / 11 * c.sz, 0.3]], life: 240, fin: 10, fout: 150, delay });
   fx.sparks(t.x, t.y, { colors: cols, n: nOf(c, n), speed: heavy ? 190 : 140, delay, life: 460, len: 7, g: 70 });
   k.shockwave(t.x, t.y, { r0: r * 0.4, r1: r * 2.7, color: cols[1], w: heavy ? 2.6 : 1.8, delay: delay + 10, life: 360 });
   if (heavy) fx.hitStop(260, delay, 2.2);

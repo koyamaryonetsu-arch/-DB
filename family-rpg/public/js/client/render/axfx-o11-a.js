@@ -1,5 +1,5 @@
 // 第137回 F（o11）: 幻の 大技 その1（百鬼夜行・国を動かす大会議・七つ玉のひらめき）。c の 時間は はなつ しゅんかんが 0
-import { sprite, back, cut, dome, fanFx, bglow, stream, puffs, quakeFx, hitFx, toParty, nOf, footY, hash, rnd, lerp, TAU } from './axfx-o11-kit.js';
+import { sprite, back, cut, dome, fanFx, bglow, stream, puffs, quakeFx, hitFx, toParty, nOf, footY, hash, rnd, lerp, TAU, bloom } from './axfx-o11-kit.js';
 import { txt } from './axfx-o4-kit.js';
 import { BALLS, BALL } from './axfx-o11-art-prop1.js';
 
@@ -53,7 +53,7 @@ export const O11_A = {
       sprite(c, 'gavel', { keys: [[0, 224, -50, 1.7, 0.9], [170, 204, 20, 1.9, 1.15, 1, 'out'], [270, 200, 10, 1.95, 1.25], [380, m.x + 18, m.y - 4, 2.1, 0, 1, 'in'], [470, m.x + 22, m.y - 20, 2.05, 0.1, 1, 'out'], [640, 250, -70, 1.9, 0.8, 1, 'in']], delay: H - 380, life: 650, fin: 40, fout: 40, ghost: 2, ghostCol: '#ffe08a' });
       dome(c, m.x, 126, c.all ? 128 : 84, ['#ffb02a', '#ffe27a', '#ffffff'], { delay: H, life: 380, fout: 260, a: 0.75 });
       quakeFx(c, m.x, 126, { col: '#ffd870', delay: H, h: 20, r: 150 });
-      fx.flashAt(90, '#fff2c0', H);
+      bloom(c, m.x, m.y, H, '#ffe08a');
       txt(c, 'ドドン!!', m.x, 46, { size: 25, color: '#fff27a', ink: '#8a1a1a', delay: H, life: 420, rot: -0.06 });
       c.each((t, i, d) => { hitFx(c, t, H + d, { r: 21, heavy: i === 0, n: 14 }); sprite(c, 'seal', { keys: [[0, t.x + 12, t.y + 12, 3, -0.5, 0], [110, t.x + 12, t.y + 12, 0.92, -0.22, 1, 'in'], [150, t.x + 12, t.y + 12, 1.02, -0.22], [600, t.x + 12, t.y + 12, 1, -0.22]], delay: H + 300 + d * 2, life: 600, fin: 30, fout: 260 }); });
       // 書類が まう
@@ -95,7 +95,7 @@ export const O11_A = {
       const E = H + 6 * G, t = T[6 % T.length];
       sprite(c, 'katana', { keys: [[0, -30, t.y + 12, 2.4, -0.12], [120, c.W + 40, t.y - 12, 2.6, -0.04, 1, 'in']], delay: E - 120, life: 130, fin: 10, fout: 20, ghost: 5, ghostMs: 12, ghostCol: '#fff6b0', glow: '#ffe08a' });
       cut(c, -24, m.y + 14, c.W + 24, m.y - 16, { w: 15, bow: -7, col: '#ffe27a', ink: '#2a3a9a', delay: E - 70, sweep: 100, hold: 130, life: 560 });
-      fx.flashAt(80, '#fff8e0', E);
+      bloom(c, m.x, m.y, E, '#fff0b0', 190);
       c.each((q) => { hitFx(c, q, E, { r: 25, heavy: true, n: 18 }); });
       BALLS.forEach((b, i) => { const a = i / 7 * TAU - 1.57; k.shapes(m.x + Math.cos(a) * 26, m.y + Math.sin(a) * 20, { shape: 'twinkle', n: 3, colors: [BALL[b][0], '#ffffff'], speed: 90, ang: a, spread: 0.4, size: 4, delay: E + 20, life: 460 }); });
     },

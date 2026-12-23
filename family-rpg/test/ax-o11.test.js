@@ -14,7 +14,7 @@ import { AX_BACK, drawAxBack } from '../public/js/client/render/axfx-back.js';
 import { O11_ART, O11_SCENES } from '../public/js/client/render/axfx-o11-kit.js';
 import { SFX_AX_O11 } from '../public/js/client/sfx-ax-o11.js';
 
-const PH = { hyakki_taishou_sig: 'yako', kuni_saishou_sig: 'hall', tenka_kengou_sig: 'tengaku' };
+const PH = { hyakki_taishou_sig: 'yako', kuni_saishou_sig: 'hall', tenka_kengou_sig: 'tengaku', ryujin_kenshi_sig: 'raien', hachiryu_hokage_sig: 'hinosato', touka_madoushi_sig: 'tobira', kuuchou_master_sig: 'kikai' };
 function firstParts(key, pts) {
   const fx = new Effects(), anim = AX_SKILLS_O11[key].anim || AX_SKILLS_O11[key];
   fx.play(anim, pts, null, { fromAlly: true, from: { x: 99, y: 122 }, ability: key, n: pts.length });

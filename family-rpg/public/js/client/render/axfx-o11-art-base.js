@@ -13,9 +13,9 @@ for (const [k, [hi, mid, low, dk]] of Object.entries(PUFF)) {
   }, 3);
 }
 // 当たりの ぎざぎざの 光
-art('burst', 44, 44, (x) => {
+for (const [k, a, b, d] of [['burst', '#ff9a1a', '#ffd83a', '#ffffff'], ['burst_red', '#d8142a', '#ff7a2a', '#fff6c8'], ['burst_blue', '#1a5ae0', '#6ad8ff', '#ffffff'], ['burst_violet', '#5a1ab8', '#c08aff', '#ffffff'], ['burst_green', '#0a8a5a', '#7af0a0', '#ffffff'], ['burst_pink', '#d02a8a', '#ff9ad0', '#ffffff'], ['burst_white', '#a8b8e0', '#e8f0ff', '#ffffff']]) art(k, 44, 44, (x) => {
   const J = (n, r, q, s) => poly(Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * TAU, z = i % 2 ? r * q : r * (0.72 + hash(i + s) * 0.4); return [Math.cos(a) * z, Math.sin(a) * z]; }));
-  F(x, J(14, 19, 0.5, 1), '#ff9a1a'); F(x, J(13, 16, 0.5, 5), '#ffd83a'); F(x, J(12, 12.5, 0.5, 9), '#ffffff');
+  F(x, J(14, 19, 0.5, 1), a); F(x, J(13, 16, 0.5, 5), b); F(x, J(12, 12.5, 0.5, 9), d);
 }, 3);
 // 雲（雷雲・白い 雲）
 const cloud = (x, a, b, c) => { const B = [[-26, 3, 9], [-14, -3, 12], [2, -7, 14], [17, -2, 12], [28, 4, 8], [-4, 5, 12], [12, 6, 11], [-18, 6, 9]]; x.fillStyle = c; B.forEach(([p, q, r]) => { x.beginPath(); x.arc(p, q + 1.4, r + 0.7, 0, TAU); x.fill(); }); x.fillStyle = b; B.forEach(([p, q, r]) => { x.beginPath(); x.arc(p, q, r, 0, TAU); x.fill(); }); x.fillStyle = a; B.forEach(([p, q, r]) => { x.beginPath(); x.arc(p - r * 0.15, q - r * 0.25, r * 0.7, 0, TAU); x.fill(); }); };
@@ -34,3 +34,6 @@ art('sakura', 9, 9, (x) => { S(x, P('M0 -4 Q4 -1 1 3.6 L0 2.6 L-1 3.6 Q-4 -1 0 -
 art('crest', 30, 32, (x) => { crest(x, 0, -1, 12); }, 5);
 art('crest_light', 30, 32, (x) => { glowA(x, 0, 0, 14, '#ffe08a', 0.6); crest(x, 0, -1, 11, '#ffe9a0', { soft: true }); }, 4);
 art('star', 16, 16, (x) => { S(x, starP(0, 0.4, 7), '#ffd83a', { d: 1.2, lw: 0.8 }); }, 4);
+art('leaf_g', 12, 8, (x) => { S(x, P('M-5 0 Q-1 -4 5 0 Q-1 4 -5 0 Z'), '#6ae07a', { d: 0.7, lw: 0.6 }); L(x, P('M-5 0 L4 0'), '#1a7a4a', 0.5); }, 4);
+// 氷の つらら（上むき）
+art('icicle', 14, 34, (x) => { S(x, P('M0 -16 L5 4 L4 14 L-4 14 L-5 3 Z'), '#8ae4ff', { g: [-16, 14], hi: '#ffffff', lo: '#3a9ae0', d: 1, lw: 0.9 }); F(x, P('M0 -14 L0.6 13 L-3.4 13 L-4 3 Z'), 'rgba(255,255,255,0.65)'); L(x, P('M0.4 -12 L1 13'), 'rgba(40,110,190,0.55)', 0.7); }, 4);
