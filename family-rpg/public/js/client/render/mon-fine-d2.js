@@ -7,6 +7,8 @@ import { D2C } from './mon-fine-d2c.js';
 import { D2D } from './mon-fine-d2d.js';
 import { D2E } from './mon-fine-d2e.js';
 import { D2F } from './mon-fine-d2f.js';
+import { D2G } from './mon-fine-d2g.js';
+import { D2H } from './mon-fine-d2h.js';
 import { gear } from './mon-fine-mech.js';
 import { M6, shape, curve, at, ink, dot, starPts, mix, TAU, gold, silver, bronze, iron, DARK, body, scaled, scaledFx, box, slab, lump, ball, limb, rivet, crack, pits, grain, moss, sheen, WHITE, lamps, fist, folds, blade, all, sparks, ghostMotes } from './mon-fine-d2-kit.js';
 
@@ -162,7 +164,7 @@ const castleArmor = human({
 });
 
 export const D2 = {
-  ...D2B, ...D2C, ...D2D, ...D2E, ...D2F,
+  ...D2B, ...D2C, ...D2D, ...D2E, ...D2F, ...D2G, ...D2H,
   clock_golem: { size: [64, 72], u: 1.6, pad: [4, 8], kind: 'swing', paint: scaled(clockGolem, 0.8), over: scaledFx(sparks([[-30, -112, 3, 0, '#ffffff'], [24, -60, 2.6, 0.5, '#ffffff'], [58, -132, 3, 0.7, '#ffffff']]), 0.8) },
   c9a_ishinoko: { size: [34, 40], u: 2, pad: [3, 2], kind: 'dash', paint: ishinoko, over: sparks([[-22, -62, 2.4, 0.2], [22, -70, 3, 0.7], [8, -20, 2.4, 0.45]]) },
   castle_armor: { size: [44, 58], u: 2, pad: [9, 4], kind: 'swing', paint: castleArmor, over: ghostMotes([[-17, -92, 0], [18, -98, 0.5], [21, -30, 0.3], [-21, -34, 0.75]], '#5cf0dc') },

@@ -5,7 +5,7 @@ import { eyeOf } from './mon-fine-rig2.js';
 import { MOL, MOLD, MOLL, PNK, COAT } from './mon-fine-d2d.js';
 import { M6, shape, curve, at, ink, dot, starPts, tufted, mix, TAU, gold, silver, bronze, iron, DARK, body, scaled, scaledFx, box, slab, lump, ball, limb, rivet, crack, pits, grain, moss, sheen, WHITE, lamps, folds, blade, all, swing3, facet, sparks, fist, goggle, cheeks } from './mon-fine-d2-kit.js';
 
-const RED = M6(['#661218', '#9c2024', '#d63a38', '#ea5a50', '#ff968a', '#ffdcd4'], '#360810'), YEL = M6(['#8a5a10', '#bc8a1c', '#eebc34', '#fcd650', '#ffec9c', '#fffbe4'], '#4e300a'), TIN = M6(['#4a5064', '#727a92', '#a2abc2', '#c4ccde', '#e8edf7', '#ffffff'], '#262a3a', [-0.36, -0.02, 0.34, 0.66, 0.9]), BLU = M6(['#16265c', '#22408c', '#3460bc', '#4c80dc', '#84aef4', '#d8e8ff'], '#0c1638'), NVY = M6(['#0e1430', '#182248', '#263466', '#364a88', '#5870b4', '#a4baea'], '#080c1e');
+export const RED = M6(['#661218', '#9c2024', '#d63a38', '#ea5a50', '#ff968a', '#ffdcd4'], '#360810'), YEL = M6(['#8a5a10', '#bc8a1c', '#eebc34', '#fcd650', '#ffec9c', '#fffbe4'], '#4e300a'), TIN = M6(['#4a5064', '#727a92', '#a2abc2', '#c4ccde', '#e8edf7', '#ffffff'], '#262a3a', [-0.36, -0.02, 0.34, 0.66, 0.9]), BLU = M6(['#16265c', '#22408c', '#3460bc', '#4c80dc', '#84aef4', '#d8e8ff'], '#0c1638'), NVY = M6(['#0e1430', '#182248', '#263466', '#364a88', '#5870b4', '#a4baea'], '#080c1e');
 
 // ───── もぐら兵（なべ）: 大きな なべを かぶり、おたまを ふりあげる 食いしんぼうの 料理係。にこにこ
 const POT = M6(['#1a1c24', '#2e313c', '#4a4e5b', '#626776', '#888e9f', '#d0d5e2'], '#12141a', [-0.36, -0.02, 0.36, 0.7, 0.92]);
