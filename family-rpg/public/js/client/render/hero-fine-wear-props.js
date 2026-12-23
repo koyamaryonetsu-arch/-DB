@@ -153,6 +153,28 @@ export function fineProp(cv, P, A, B) {
   PROP[B.prop](cv, x, y, P.side ? P.facing : A.s || 1, B);
 }
 
+// ───────────── カードマンの 顔の カード（つやの ある 板・金の IC・星の しるし） ─────────────
+export function cardFace(cv, H, view, lv) {
+  const Q = (l) => l.map(([u, v]) => [H.X(u), H.y + v]), fr = satin6('#1a1622'), rim = lv > 2 ? gold() : lv > 1 ? silver() : white6(), m = cloth6('#e0182e');
+  if (view === 'back') { for (const s of [-1, 1]) { cv.part({ ol: 'line' }); cv.stroke(Q([[s * 8.4, 0.9], [s * 7.0, 1.2]]), 0.36, fr, { lw: 0.8 }); } return; }
+  const side = view === 'side', R = H.rx;
+  cv.part({ ol: 'line' });
+  if (side) cv.stroke(Q([[R - 2.0, 1.0], [-0.6, 0.6], [-1.8, 1.0]]), 0.42, fr, { lw: 0.8 }); else for (const s of [-1, 1]) cv.stroke(Q([[s * 4.6, 1.0], [s * 7.3, 0.8]]), 0.42, fr, { lw: 0.8 });
+  cv.part({ ol: 'line' });
+  const o = side ? [[R - 2.8, -1.1], [R + 0.8, -1.4], [R + 1.4, 1.2], [R + 0.8, 3.9], [R - 2.8, 3.8]] : [[-4.8, -1.0], [0, -1.5], [4.8, -1.0], [5.1, 1.4], [4.8, 3.7], [0, 4.1], [-4.8, 3.7], [-5.1, 1.4]];
+  cv.poly(Q(o), rim, { n: 'bevel', bw: 0.4, bs: 0.7 });
+  const cu = side ? R - 0.8 : 0;
+  cv.part({ ol: 'soft' });
+  const id = cv.cur;
+  cv.poly(Q(o.map(([u, v]) => [cu + (u - cu) * 0.9, 1.35 + (v - 1.35) * 0.84])), m, { n: 'row', cx: 0.85, cy: 0.35 });
+  const Z = side ? 0.42 : 1, at = (u, v) => [cu + u * Z, v];
+  cv.part({ ol: 'soft', clip: id }); cv.poly(Q([at(-3.6, -0.1), at(-1.7, -0.25), at(-1.7, 1.25), at(-3.6, 1.35)]), gold(), { n: 'bevel', bw: 0.3 });
+  const st = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.72 : 1.6; st.push(at(1.7 + Math.cos(a) * r, 0.75 + Math.sin(a) * r)); }
+  cv.part({ ol: 'soft', clip: id }); cv.poly(Q(st), lv > 2 ? gold() : white6(), { n: 'bevel', bw: 0.35 });
+  cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(Q([at(-3.8, 2.7), at(3.8, 2.7)]), 0.22, white6(), { n: [-0.1, -0.2] });
+  for (const [u, w, a] of [[-0.6, 0.55, 0.4], [0.5, 0.22, 0.3]]) cv.glaze(H.X(cu + u * Z), H.y + 1.2, w * Z, 2.6, '#ffffff', a, { parts: [id], rot: 0.5 });
+}
+
 // ───────────── 手の しるし ─────────────
 export const hasFineMarks = (B) => !!B && (!!B.kote85 || !!B.hand83) && !B.kote86 && !B.hand79;
 export function fineMarks(cv, A, P, B) {

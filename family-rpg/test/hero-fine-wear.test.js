@@ -66,6 +66,26 @@ test('くろい 服も くろい かたまりに ならない（まえ姿の 体
   }
 });
 
-test('はじめの 職業・ほかの 係の 職業の 服には かからない', () => {
-  for (const j of ['warrior', 'mage', 'salaryman', 'monk', 'loto_hero', 'weather_god']) assert.ok(!paintHero({}, j, undefined, 'down', 0, 8).parts.includes('deco'), j);
+test('よろい・ローブの 職業の 服には かからない', () => {
+  for (const j of ['mage', 'priest', 'paladin', 'loto_hero', 'weather_god']) assert.ok(!paintHero({}, j, undefined, 'down', 0, 8).parts.includes('deco'), j);
+});
+
+test('超級・上級・はじめの 職業: 男女・4方向・歩く 時も かける', () => {
+  const low = WEAR_JOBS.filter((j) => JOBS[j].tier < 3);
+  assert.ok(low.length >= 80, String(low.length));
+  low.forEach((j, i) => { for (const body of [0, 1]) for (const d of DIRS) {
+    const p = paintHero({ body, style: HAIR_STYLES[i % 18].id }, j, undefined, d, 0, 8, { act: 'walk', t: (i % 8) / 8 }).parts;
+    if (!paintHero({ body }, j, { armor: 'cloth' }, d, 0, 8).parts.includes('torso')) continue; // 女の子だけ ドレス など、べつの 服の 職業
+    for (const k of ['leg', 'arm', 'deco']) assert.ok(p.includes(k), `${j} ${body} ${d} ${k}`);
+  } });
+});
+
+test('服の 色えらびが きく 職業は、えらんだ 色が のこらない（つづけて かいても 色ごとに ちがう）', () => {
+  const key = (im) => Buffer.from(im.rgba.buffer).toString('base64');
+  for (const j of ['warrior', 'monk', 'parttimer']) assert.equal(new Set([0, 1, 2, 3, 0].map((color) => key(paintHero({ color }, j, { armor: 'cloth' }, 'down', 0, 8)))).size, 4, j);
+});
+
+test('強さの 段: せなかの 金の 点は、はじめ・上級より 伝説・幻の ほうが 多い', () => {
+  const goldN = (j) => { const im = paintHero({ style: 'short', hcol: 'black' }, j, { armor: 'cloth' }, 'up', 0, 8); let n = 0; for (let y = 84; y < 164; y++) for (let x = 30; x < 98; x++) { const [r, g, b, a] = at(im, x, y); if (a === 255 && r > 200 && g > 140 && g < 230 && b < 130) n++; } return n; };
+  for (const [lo, hi] of [['salaryman', 'kaichou'], ['bucho', 'souri'], ['railman', 'keikyu_president'], ['okan', 'cosmic_okan'], ['samurai', 'tenka_kengou']]) assert.ok(goldN(hi) > goldN(lo) + 40, `${lo} ${goldN(lo)} ${hi} ${goldN(hi)}`);
 });

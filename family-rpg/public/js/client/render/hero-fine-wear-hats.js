@@ -32,6 +32,8 @@ function medal(cv, H, k, u, v, r, sx, m = gold(), in_ = null, gm = null) {
   if (in_) { cv.part({ ol: 'soft' }); cv.ell(H.X(u), H.y + v, r * 0.72 * sx, r * 0.72, in_, { bulge: 0.5 }); }
   glyph(cv, H, k, u, v, r * 0.62, gm || m, sx, in_ ? 'none' : 'soft');
 }
+// 点を とおる みちに はばを つける（つの。さきで とがる）
+function curveW(p, w) { const q = [], n = 12; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; q.push([0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k])); } const L = [], R = []; q.forEach(([x, y], i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(n, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, r = w * (0.5 + 0.6 * Math.sin(Math.min(1, (i / n) * 1.2) * Math.PI)) * (i === n ? 0.05 : 1) * 0.8; L.push([x - (dy / l) * r, y + (dx / l) * r]); R.push([x + (dy / l) * r, y - (dx / l) * r]); }); return [...L, ...R.reverse()]; }
 const gleam = (cv, H, id, u, v, rx, ry, a = 0.7, rot = -0.4) => { cv.glaze(H.X(u), H.y + v, rx, ry, '#ffffff', a, { parts: [id], rot }); };
 
 // ── はちまき・額当て ──
@@ -61,6 +63,63 @@ function band(cv, H, view, m, tm, o = {}) {
   return id;
 }
 const HAT = {
+  // ── 武者の かぶと（すじ・しころ・くわがた） ──
+  kabuto(cv, H, view, G) {
+    const Q = S(H), side = view === 'side', back = view === 'back', m = satin6('#2a2430'), rd = cloth6('#a02a2c'), lc = cloth6('#f0e6d0');
+    for (let r = 2; r >= 0; r--) {
+      const v0 = -2.8 + r * 1.7, v1 = v0 + 2.2, w0 = 8.6 + r * 0.9, w1 = 9.6 + r * 0.9;
+      cv.part({ ol: 'line' });
+      const id = cv.cur;
+      if (side) cv.poly(Q([[-1.2 - r * 0.4, v0], [-w0 + 0.2, v0], [-w1, v1], [-2.2 - r * 0.5, v1 + 0.2]]), rd, { cx: 0.7, cy: 0.5 }); else if (back) cv.poly(Q([[-w0, v0], [w0, v0], [w1, v1], [0, v1 + 0.5], [-w1, v1]]), rd, { cx: 0.8, cy: 0.5 });
+      else for (const s of [-1, 1]) { if (s > 0) cv.part({ ol: 'line' }); const i2 = cv.cur; cv.poly(Q([[s * 6.6, v0], [s * w0, v0], [s * w1, v1], [s * 7.2, v1 + 0.2]]), rd, { cx: 0.7, cy: 0.5 }); trim(cv, Q([[s * 6.4, v1 - 0.2], [s * w1, v1 - 0.4]]), i2, lc, 0.24); }
+      if (side || back) trim(cv, Q(side ? [[-w1 - 0.2, v1 - 0.4], [-2, v1 - 0.2]] : [[-w1, v1 - 0.4], [0, v1 + 0.1], [w1, v1 - 0.4]]), id, lc, 0.24);
+    }
+    cv.part({ ol: 'line' });
+    const id = cv.cur;
+    if (side) cv.poly(Q([[6.4, -2.5], ...arc(-0.6, -1.8, 7.9, 8.4, -20, -188, 18), [-8.4, -2.2]]), m, sph(H, true)); else cv.poly(Q([[-8.2, -2.0], ...arc(0, -1.8, 8.1, 8.4, 180, 360, 20), [8.2, -2.0]]), m, sph(H, false));
+    for (const u of side ? [-5.4, -2.6, 0.4, 3.4] : [-5.8, -3.0, 0, 3.0, 5.8]) { const p = Q(bez([side ? -0.6 : 0, -10.0], [u * 0.9, -7.4], [u * 1.15, -2.4], 7)); cv.crease(p, 0.15, -0.4, { parts: [id] }); cv.crease(p.map(([a, b]) => [a - 0.36, b]), 0.14, 0.4, { parts: [id] }); }
+    cv.part({ ol: 'line' }); cv.ell(H.X(side ? -0.6 : 0), H.y - 10.0, 1.1, 0.7, gold(), { bulge: 0.9 });
+    // まびさし・ふきかえし
+    cv.part({ ol: 'line' });
+    const b = cv.cur;
+    if (side) cv.poly(Q([[6.0, -3.4], [8.8, -3.0], [9.6, -1.6], [5.4, -1.8]]), m, { cx: 0.6, cy: 0.8 }); else cv.poly(Q([[-8.4, -3.0], [0, -3.8], [8.4, -3.0], [8.7, -1.6], [0, -1.5], [-8.7, -1.6]]), m, { cx: 0.85, cy: 0.8 });
+    trim(cv, Q(side ? [[9.5, -1.9], [5.4, -2.1]] : [[-8.7, -1.9], [0, -1.8], [8.7, -1.9]]), b, gold(), 0.2);
+    if (back) return;
+    for (const s of side ? [1] : [-1, 1]) { cv.part({ ol: 'line' }); cv.poly(Q(side ? [[2.6, -3.0], [4.6, -4.4], [5.4, -2.6], [3.4, -1.0]] : [[s * 7.2, -3.2], [s * 9.6, -4.4], [s * 10.2, -2.0], [s * 7.8, -0.8]]), rd, { n: 'bevel', bw: 0.45 }); }
+    // くわがた（金の 大きな つの）と 前だて
+    for (const s of side ? [1] : [-1, 1]) {
+      const p = side ? curveW([[5.6, -4.0], [8.4, -6.8], [8.2, -11.0], [6.6, -13.6]], 1.15) : curveW([[s * 0.9, -4.0], [s * 5.0, -5.6], [s * 7.4, -9.4], [s * 6.6, -13.8]], 1.25);
+      cv.part({ ol: 'line' }); cv.poly(Q(p), gold(), { n: 'bevel', bw: 0.5, bs: 0.85 });
+    }
+    medal(cv, H, 'star', side ? 6.0 : 0, -4.4, 1.7, side ? 0.6 : 1, gold(), cloth6('#a02a2c'));
+  },
+  // ── こどもの 黄色い 帽子 ──
+  kidhat(cv, H, view, G) {
+    const Q = S(H), side = view === 'side', m = cloth6(G.c || '#f6cf2e'), bd = cloth6(mixC(G.c || '#f6cf2e', '#c06a10', 0.4));
+    cv.part({ ol: 'line' });
+    const id = cv.cur;
+    if (side) cv.poly(Q([[6.4, -2.6], ...arc(-0.4, -2.2, 7.1, 7.9, -20, -190, 16), [-7.7, -2.6]]), m, sph(H, true)); else cv.poly(Q([[-7.7, -2.4], ...arc(0, -2.2, 7.7, 7.9, 180, 360, 18), [7.7, -2.4]]), m, sph(H, false));
+    for (const u of side ? [-4, 0, 3.6] : [-4.4, 0, 4.4]) cv.crease(Q(bez([side ? -0.4 : 0, -9.8], [u, -7.6], [u * 1.2, -3.6], 6)), 0.15, -0.34, { parts: [id] });
+    gleam(cv, H, id, side ? -2.6 : -3.8, -7.0, 1.5, 0.6, 0.4);
+    trim(cv, Q(side ? [[7, -3.3], [-8, -3.3]] : [[-8, -3.3], [0, -3.6], [8, -3.3]]), id, bd, 0.5);
+    cv.part({ ol: 'line' });
+    const b = cv.cur;
+    if (side) cv.poly(Q([[10.4, -3.0], [9.6, -1.7], [0, -1.4], [-9.8, -1.8], [-10.6, -3.0], [0, -3.2]]), m, { cx: 0.8, cy: 0.8 }); else cv.poly(Q([[-10.6, -2.8], ...arc(0, -3.0, 10.4, 1.0, 185, 355, 10), [10.6, -2.8], [10.0, -1.6], ...arc(0, -1.9, 10.0, 1.5, 355, 185, 10), [-10.0, -1.6]].filter(([, v]) => v < 0)), m, { cx: 0.85, cy: 0.8 });
+    trim(cv, Q(side ? [[10, -1.9], [0, -1.65], [-10, -2.0]] : [[-10.2, -1.9], [10.2, -1.9]]), b, bd, 0.12);
+    if (!side && view !== 'back') glyph(cv, H, 'star', 0, -6.2, 1.2, white6(), 1, 'soft');
+  },
+  // ── うしろむきの キャップ ──
+  revcap(cv, H, view, G) {
+    const Q = S(H), side = view === 'side', back = view === 'back', c = G.c || '#24242e', m = lumOf(c) < 70 ? dark6(c) : cloth6(c);
+    cv.part({ ol: 'line' });
+    const id = cv.cur;
+    if (side) cv.poly(Q([[6.2, -2.5], ...arc(-0.6, -1.4, 8.0, 8.2, -20, -186, 16), [-8.4, -1.4], [-4.0, -2.0]]), m, sph(H, true)); else cv.poly(Q([[-8.2, -1.2], ...arc(0, -1.4, 8.2, 8.3, 180, 360, 18), [8.2, -1.2], [5.6, -2.2], ...(back ? [[0, -2.4]] : arc(0, -2.2, 2.4, 2.4, 360, 180, 8)), [-5.6, -2.2]]), m, sph(H, false));
+    for (const l of side ? [[[-0.8, -9.6], [3.2, -7.4], [4.4, -2.6]], [[-0.8, -9.6], [-3.6, -7.0], [-4.6, -1.8]]] : [[[0, -9.6], [-3.8, -7.4], [-4.8, -2.2]], [[0, -9.6], [3.8, -7.4], [4.8, -2.2]]]) { const p = Q(bez(...l, 6)); cv.crease(p, 0.15, -0.46, { parts: [id] }); cv.crease(p.map(([a, b]) => [a - 0.36, b]), 0.13, 0.3, { parts: [id] }); }
+    cv.part({ ol: 'soft' }); cv.ell(H.X(side ? -0.8 : 0), H.y - 9.6, 0.8, 0.5, m, { bulge: 0.9 });
+    if (view === 'front') { trim(cv, Q([[-2.6, -2.5], [2.6, -2.5]]), id, m, 0.3); cv.part({ ol: 'soft' }); cv.poly(Q([[-2.6, -3.0], [2.6, -3.0], [2.6, -2.0], [-2.6, -2.0]]), m, { cx: 0.6 }); cv.part({ ol: 'none' }); cv.ell(H.X(0), H.y - 2.5, 0.5, 0.42, silver(), { bulge: 0.8 }); return; }
+    cv.part({ ol: 'line' });
+    if (side) cv.poly(Q([[-5.4, -3.0], [-9.4, -2.8], [-11.2, -1.6], [-10.6, -0.9], [-5.2, -1.4]]), m, { cx: 0.6, cy: 0.8 }); else cv.poly(Q([[-6.9, -2.7], [0, -3.3], [6.9, -2.7], [8.0, -1.0], [0, -0.2], [-8.0, -1.0]]), m, { cx: 0.8, cy: 0.85 });
+  },
   headband(cv, H, view, G, x) {
     band(cv, H, view, cloth6(G.c || '#d9534f'), x.trim ? gold() : null);
     if (x.mark && view !== 'back') medal(cv, H, x.mark, view === 'side' ? 6.1 : 0, view === 'side' ? -2.9 : -3.3, 1.35, view === 'side' ? 0.55 : 1, gold(), cloth6(x.markC || '#c8202c'));
@@ -145,23 +204,23 @@ const HAT = {
       cv.part({ ol: 'soft' }); cv.poly(Q([[0, -8.2], [1.1, -6.8], [0, -5.4], [-1.1, -6.8]].map(([a, b]) => [u + a * q, b])), gem6(G.markC || '#3a9ae0'), { n: 'bevel', bw: 0.5 });
     } else { cv.part({ ol: 'soft' }); cv.poly(Q([[-0.6, -8.4], [0.6, -8.4], [0.6, -7.2], [1.8, -7.2], [1.8, -6.0], [0.6, -6.0], [0.6, -4.9], [-0.6, -4.9], [-0.6, -6.0], [-1.8, -6.0], [-1.8, -7.2], [-0.6, -7.2]].map(([a, b]) => [u + a * q, b])), cloth6(G.cross || '#2aa04a'), { n: [-0.2, -0.3] }); }
   },
-  visor(cv, H, view, G) {
+  visor(cv, H, view, G, x) {
     const Q = S(H), side = view === 'side', c = G.c || '#2a62c8', bm = cloth6(mixC(c, '#ffffff', 0.12)), m = shell(c);
-    if (!G.big) return false;
+    const tm = x.plain ? white6() : gold(), z = G.big ? 1 : 0.9;
     cv.part({ ol: 'line' });
     const id = cv.cur;
     if (side) cv.poly(Q([[6.9, -4.2], [6.8, -2.3], [-7.8, -1.8], [-7.9, -3.7]]), bm, { cx: 0.7, cy: 0.5 });
     else cv.poly(Q([[-8.2, -4.2], ...arc(0, -2.7, 8.2, 1.4, 190, 350, 10), [8.2, -4.2], [8.3, -2.3], ...arc(0, -1.1, 8.3, 1.4, 350, 190, 10), [-8.3, -2.3]]), bm, { cx: 0.85, cy: 0.4 });
-    trim(cv, Q(side ? [[7, -3.9], [-8, -3.4]] : arc(0, -2.45, 8.2, 1.4, 188, 352, 12)), id, gold(), 0.2);
-    trim(cv, Q(side ? [[7, -2.6], [-8, -2.1]] : arc(0, -1.35, 8.3, 1.4, 188, 352, 12)), id, gold(), 0.2);
-    if (view === 'back') { cv.part({ ol: 'line' }); cv.poly(Q([[-1.4, -3.9], [1.4, -3.9], [1.2, -2.3], [-1.2, -2.3]]), gold(), { n: 'bevel', bw: 0.4 }); return; }
+    trim(cv, Q(side ? [[7, -3.9], [-8, -3.4]] : arc(0, -2.45, 8.2, 1.4, 188, 352, 12)), id, tm, 0.2);
+    trim(cv, Q(side ? [[7, -2.6], [-8, -2.1]] : arc(0, -1.35, 8.3, 1.4, 188, 352, 12)), id, tm, 0.2);
+    if (view === 'back') { cv.part({ ol: 'line' }); cv.poly(Q([[-1.4, -3.9], [1.4, -3.9], [1.2, -2.3], [-1.2, -2.3]]), x.plain ? bm : gold(), { n: 'bevel', bw: 0.4 }); return; }
     cv.part({ ol: 'line' });
     const b = cv.cur;
-    if (side) { cv.poly(Q([[5.6, -3.9], [9.4, -3.6], [11.8, -2.1], [11.4, -0.8], [5.4, -1.7]]), m, { cx: 0.6, cy: 0.8 }); trim(cv, Q([[11.7, -1.0], [5.3, -1.95]]), b, gold(), 0.26); gleam(cv, H, b, 8.0, -2.9, 1.7, 0.34, 0.85, H.facing * 0.2); } else {
-      cv.poly(Q([[-7.6, -3.0], [-3.6, -3.5], [3.6, -3.5], [7.6, -3.0], [9.7, -1.5], [6.0, -0.2], [0, 0.15], [-6.0, -0.2], [-9.7, -1.5]]), m, { cx: 0.8, cy: 0.8 });
-      trim(cv, Q([[-9.6, -1.35], [-6.0, -0.35], [0, 0.0], [6.0, -0.35], [9.6, -1.35]]), b, gold(), 0.28);
+    if (side) { cv.poly(Q([[5.6, -3.9], [9.4, -3.6], [11.8, -2.1], [11.4, -0.8], [5.4, -1.7]]), m, { cx: 0.6, cy: 0.8 }); trim(cv, Q([[11.7, -1.0], [5.3, -1.95]]), b, tm, 0.26); gleam(cv, H, b, 8.0, -2.9, 1.7, 0.34, 0.85, H.facing * 0.2); } else {
+      cv.poly(Q([[-7.6, -3.0], [-3.6, -3.5], [3.6, -3.5], [7.6, -3.0], [9.7, -1.5], [6.0, -0.2], [0, 0.15], [-6.0, -0.2], [-9.7, -1.5]].map(([a, d]) => [a * z, d - (z < 1 ? 0.35 : 0)])), m, { cx: 0.8, cy: 0.8 });
+      trim(cv, Q([[-9.6, -1.35], [-6.0, -0.35], [0, 0.0], [6.0, -0.35], [9.6, -1.35]].map(([a, d]) => [a * z, d - (z < 1 ? 0.35 : 0)])), b, tm, 0.28);
       gleam(cv, H, b, -4.2, -2.1, 2.7, 0.5, 0.85, 0.06); gleam(cv, H, b, 4.6, -1.7, 1.2, 0.34, 0.5, 0);
-      glyph(cv, H, 'star', 0, -3.9, 1.5, gold(), 1, 'line');
+      if (!x.plain) glyph(cv, H, 'star', 0, -3.9, 1.5, gold(), 1, 'line');
     }
   },
   // ── 帽子（中おれ・シルクハット） ──
@@ -179,37 +238,37 @@ const HAT = {
   },
   // ── 制帽（たかく そった 前・金の かざり） ──
   conductor(cv, H, view, G, x) {
-    const Q = S(H), side = view === 'side', back = view === 'back', c = G.c || '#1f2f5a', m = fab(c), bm = G.band ? gold() : gold();
+    const Q = S(H), side = view === 'side', back = view === 'back', c = G.c || '#1f2f5a', m = fab(c), p0 = x.plain, bc = p0 && G.band && lumOf(G.band) > 40 ? cloth6(G.band) : satin6('#1a1622'), bm = p0 && G.band && lumOf(G.band) < 40 ? satin6('#3a3850') : gold();
     cv.part({ ol: 'line' });
     const id = cv.cur;
     if (side) cv.poly(Q([[6.7, -3.6], [8.6, -9.4], [5.4, -10.6], [-1.6, -9.6], [-8.6, -8.2], [-9.4, -6.6], [-8.2, -3.2]]), m, { n: 'sphere', sph: [H.X(0), H.y - 7.6, 9.6, 6.4], cx: 0.9 });
     else cv.poly(Q([[-8.1, -3.2], [-9.7, -7.0], [-8.4, -9.0], [-4.0, back ? -9.2 : -10.4], [0, back ? -9.4 : -11.0], [4.0, back ? -9.2 : -10.4], [8.4, -9.0], [9.7, -7.0], [8.1, -3.2]]), m, { n: 'sphere', sph: [H.X(-1.0), H.y - 7.6, 10.4, 6.6], cx: 0.9 });
     // うえの まるい ふち（パイピング）と しわ
-    trim(cv, Q(side ? [[8.4, -8.8], [2.0, -8.4], [-9.2, -6.9]] : [[-9.6, -7.0], [-4.6, -8.2], [0, -8.6], [4.6, -8.2], [9.6, -7.0]]), id, gold(), 0.17);
+    if (!p0) trim(cv, Q(side ? [[8.4, -8.8], [2.0, -8.4], [-9.2, -6.9]] : [[-9.6, -7.0], [-4.6, -8.2], [0, -8.6], [4.6, -8.2], [9.6, -7.0]]), id, gold(), 0.17);
     cv.crease(Q(side ? [[5.4, -8.4], [4.6, -5]] : [[-5.0, -8.0], [-4.4, -5]]), 0.2, -0.36, { parts: [id] });
     if (!side) cv.crease(Q([[5.0, -8.0], [4.4, -5]]), 0.2, -0.36, { parts: [id] });
     // おび（黒の つや ＋ 金の 2本線）
     cv.part({ ol: 'line' });
     const b = cv.cur;
-    if (side) cv.poly(Q([[6.9, -5.4], [6.7, -2.9], [-8.2, -2.5], [-8.5, -5.0]]), satin6('#1a1622'), { cx: 0.7, cy: 0.5 });
-    else cv.poly(Q([[-8.4, -5.2], [0, -5.7], [8.4, -5.2], [8.3, -2.7], [0, -3.1], [-8.3, -2.7]]), satin6('#1a1622'), { cx: 0.85, cy: 0.5 });
-    for (const d of [0.4, 2.0]) trim(cv, Q(side ? [[7, -5.4 + d], [-8.6, -5.0 + d]] : [[-8.5, -5.2 + d], [0, -5.7 + d], [8.5, -5.2 + d]]), b, bm, 0.26);
+    if (side) cv.poly(Q([[6.9, -5.4], [6.7, -2.9], [-8.2, -2.5], [-8.5, -5.0]]), bc, { cx: 0.7, cy: 0.5 });
+    else cv.poly(Q([[-8.4, -5.2], [0, -5.7], [8.4, -5.2], [8.3, -2.7], [0, -3.1], [-8.3, -2.7]]), bc, { cx: 0.85, cy: 0.5 });
+    for (const d of p0 ? [2.0] : [0.4, 2.0]) trim(cv, Q(side ? [[7, -5.4 + d], [-8.6, -5.0 + d]] : [[-8.5, -5.2 + d], [0, -5.7 + d], [8.5, -5.2 + d]]), b, bm, 0.26);
     if (back) return;
     // つば（エナメル・金の ふち）
     cv.part({ ol: 'line' });
     const p = cv.cur;
     if (side) cv.poly(Q([[5.8, -3.3], [9.0, -3.0], [11.0, -1.3], [9.8, -0.9], [5.6, -2.0]]), satin6('#14101c'), { cx: 0.6, cy: 0.8 });
     else cv.poly(Q([[-7.2, -3.2], [0, -3.7], [7.2, -3.2], [8.3, -1.4], [4.8, -0.6], [0, -0.35], [-4.8, -0.6], [-8.3, -1.4]]), satin6('#14101c'), { cx: 0.8, cy: 0.85 });
-    trim(cv, Q(side ? [[10.8, -1.1], [5.6, -2.2]] : [[-8.2, -1.3], [-4.8, -0.75], [0, -0.5], [4.8, -0.75], [8.2, -1.3]]), p, gold(), 0.2);
+    trim(cv, Q(side ? [[10.8, -1.1], [5.6, -2.2]] : [[-8.2, -1.3], [-4.8, -0.75], [0, -0.5], [4.8, -0.75], [8.2, -1.3]]), p, p0 ? satin6('#3a3850') : gold(), 0.2);
     gleam(cv, H, p, side ? 7.6 : -3.4, -2.2, side ? 1.2 : 2.2, 0.34, 0.7, 0);
     const u = side ? 6.6 : 0, sx = side ? 0.6 : 1;
     // 金の はねの かざりと 星
-    if (!side) for (const s of [-1, 1]) { cv.part({ ol: 'line' }); const w = cv.cur; cv.poly(Q([[s * 1.0, -6.4], [s * 2.6, -7.6], [s * 4.6, -8.0], [s * 4.0, -7.2], [s * 4.4, -6.8], [s * 3.4, -6.4], [s * 3.6, -5.9], [s * 1.2, -5.6]]), gold(), { n: 'bevel', bw: 0.4 }); void w; }
-    medal(cv, H, x.mark || 'star', u, -6.6, 1.7, sx, gold(), cloth6(x.markC || '#c8202c'));
+    if (!side && x.lv > 2) for (const s of [-1, 1]) { cv.part({ ol: 'line' }); const w = cv.cur; cv.poly(Q([[s * 1.0, -6.4], [s * 2.6, -7.6], [s * 4.6, -8.0], [s * 4.0, -7.2], [s * 4.4, -6.8], [s * 3.4, -6.4], [s * 3.6, -5.9], [s * 1.2, -5.6]]), gold(), { n: 'bevel', bw: 0.4 }); void w; }
+    if (p0) medal(cv, H, 'star', u, -6.9, 1.35, sx, gold()); else medal(cv, H, x.mark || 'star', u, -6.6, 1.7, sx, gold(), cloth6(x.markC || '#c8202c'));
   },
   // ── 野球帽 ──
   bbcap(cv, H, view, G, x) {
-    const Q = S(H), side = view === 'side', back = view === 'back', m = cloth6(G.c || '#2a3a8a'), tm = x.trim === 'white' ? white6() : gold();
+    const Q = S(H), side = view === 'side', back = view === 'back', m = cloth6(G.c || '#2a3a8a'), tm = x.plain || x.trim === 'white' ? white6() : gold();
     cv.part({ ol: 'line' });
     const id = cv.cur;
     if (side) cv.poly(Q([[6.4, -2.3], ...arc(-0.6, -1.4, 8.0, 8.2, -20, -186, 16), [-8.4, -1.2], [-4.0, -1.8]]), m, sph(H, true));
@@ -228,11 +287,11 @@ const HAT = {
     cv.crease(Q(side ? [[5.4, -2.3], [10.2, -1.7]] : [[-6.6, -1.8], [0, -2.3], [6.6, -1.8]]), 0.12, -0.36, { parts: [b] });
     const u = side ? 4.6 : 0, sx = side ? 0.62 : 1;
     if (x.panel) { cv.part({ ol: 'soft', clip: id }); cv.poly(Q(side ? [[7.6, -2.6], [7.0, -7.6], [3.6, -8.0], [3.0, -2.6]] : [[-3.9, -2.6], [-3.0, -8.0], [0, -8.8], [3.0, -8.0], [3.9, -2.6]]), white6(), { cx: 0.6, cy: 0.4 }); }
-    glyph(cv, H, x.mark || 'star', u, -5.6, 2.0, x.markC ? cloth6(x.markC) : gold(), sx, 'line');
+    if (x.plain) glyph(cv, H, 'star', u, -5.4, 1.6, white6(), sx, 'soft'); else glyph(cv, H, x.mark || 'star', u, -5.6, 2.0, x.markC ? cloth6(x.markC) : gold(), sx, 'line');
   },
   // ── コック帽（ひだの ある つつ・もこもこ・金の おび・5つの 星） ──
   toque(cv, H, view, G, x) {
-    if ((G.h || 0) < 2) return false;
+    if ((G.h || 0) < 2) return toqueLow(cv, H, view, G);
     const Q = S(H), side = view === 'side', m = white6('#fffdf6', '#9a92bc'), cx = side ? -0.6 : 0;
     cv.part({ ol: 'line' });
     const t = cv.cur;
@@ -265,12 +324,14 @@ const HAT = {
     const id = cv.cur;
     if (side) cv.poly(Q([[6.5, -2.3], ...arc(-0.6, -1.8, 8.0, 8.4, -18, -190, 18), [-8.6, -2.0]]), m, sph(H, true));
     else cv.poly(Q([[-8.4, -1.9], ...arc(0, -1.8, 8.2, 8.4, 180, 360, 20), [8.4, -1.9]]), m, sph(H, false));
-    // とさか（あかい いた）
+    // とさか（あかい いた。はじめの ほうの 職業は すじ だけ）
+    if (!x.plain) {
     cv.part({ ol: 'line' });
     const c = cv.cur;
     if (side) cv.poly(Q([...arc(-0.6, -1.8, 9.0, 9.8, -34, -160, 14), ...arc(-0.6, -1.8, 7.4, 7.6, -160, -34, 14)]), cloth6('#d8202c'), { cx: 0.8, cy: 0.7 });
     else cv.poly(Q([[-1.0, -10.9], [0, -11.6], [1.0, -10.9], [1.3, -4], [-1.3, -4]]), cloth6('#d8202c'), { cx: 0.8, cy: 0.2 });
     trim(cv, Q(side ? arc(-0.6, -1.8, 7.5, 7.75, -160, -34, 14) : [[0, -11.4], [0, -4]]), c, gold(), 0.2);
+    } else { const p = Q(side ? arc(-0.6, -1.8, 7.6, 7.9, -34, -160, 14) : [[0, -10.2], [0, -3]]); cv.crease(p.map(([a, b]) => [a + 0.4, b]), 0.18, -0.4, { parts: [id] }); cv.crease(p, 0.2, 0.36, { parts: [id] }); }
     gleam(cv, H, id, side ? -3.4 : -4.6, -6.6, 1.7, 0.8, 0.8, side ? -0.3 : -0.7);
     if (back) return;
     // バイザー（すきとおった 板を 上げた ところ）と つば
@@ -278,23 +339,23 @@ const HAT = {
     const b = cv.cur;
     if (side) cv.poly(Q([[5.8, -3.6], [9.2, -3.4], [10.9, -2.0], [10.4, -1.2], [5.6, -1.7]]), m, { cx: 0.6, cy: 0.8 });
     else cv.poly(Q([[-7.4, -3.0], [0, -3.8], [7.4, -3.0], [8.5, -1.4], [4.4, -0.8], [0, -0.7], [-4.4, -0.8], [-8.5, -1.4]]), m, { cx: 0.8, cy: 0.85 });
-    trim(cv, Q(side ? [[10.8, -1.5], [5.6, -2.0]] : [[-8.4, -1.4], [-4.4, -0.95], [0, -0.85], [4.4, -0.95], [8.4, -1.4]]), b, cloth6('#d8202c'), 0.22);
-    medal(cv, H, 'flame', side ? 5.3 : 0, -5.7, 2.0, side ? 0.6 : 1, gold(), cloth6('#d8202c'), cloth6('#ffd23a'));
-    void x;
+    trim(cv, Q(side ? [[10.8, -1.5], [5.6, -2.0]] : [[-8.4, -1.4], [-4.4, -0.95], [0, -0.85], [4.4, -0.95], [8.4, -1.4]]), b, x.plain ? m : cloth6('#d8202c'), 0.22);
+    medal(cv, H, 'flame', side ? 5.3 : 0, -5.7, x.plain ? 1.5 : 2.0, side ? 0.6 : 1, gold(), cloth6(x.plain ? '#e8702a' : '#d8202c'), cloth6('#ffd23a'));
   },
   // ── ヘッドセット・ゲーミング ヘッドホン ──
-  headset(cv, H, view, G, x) { phones(cv, H, view, shell(G.c || '#2a2a36'), gold(), glow6('#7ae4ff'), glow6('#7ae4ff'), 1.0, silver(), x.low); },
-  gameset(cv, H, view, G, x) { phones(cv, H, view, G.c && lumOf(G.c) > 200 ? shell(G.c) : shell(G.c || '#1c1c26'), gold(), glow6(G.neon === '#ffffff' ? '#ffb03a' : G.neon || '#ff48d8'), glow6(G.neon2 || G.neon || '#38e8ff'), 1.3, dark6('#26223a'), x.low); },
+  headset(cv, H, view, G, x) { phones(cv, H, view, shell(G.c || '#2a2a36'), x.lv > 2 ? gold() : silver(), glow6('#7ae4ff'), glow6('#7ae4ff'), 1.0, silver(), x.low); },
+  gameset(cv, H, view, G, x) { phones(cv, H, view, G.c && lumOf(G.c) > 200 ? shell(G.c) : shell(G.c || '#1c1c26'), x.lv > 2 ? gold() : dark6('#5a5874'), glow6(G.neon === '#ffffff' ? '#ffb03a' : G.neon || '#ff48d8'), glow6(G.neon2 || G.neon || '#38e8ff'), 1.3, dark6('#26223a'), x.low); },
   // ── ふくめん（黒い カードの 男） ──
   cowl(cv, H, view, G, x) {
     if (!x.cowl) return false;
-    const Q = S(H), side = view === 'side', back = view === 'back', m = dark6(G.c || '#26222e', '#a0a8f0');
+    const Q = S(H), side = view === 'side', back = view === 'back', p0 = x.cowl === 2, m = lumOf(G.c || '#26222e') < 70 ? dark6(G.c || '#26222e', '#a0a8f0') : cloth6(G.c);
     cv.part({ ol: 'line' });
     const id = cv.cur;
     if (side) cv.poly(Q([[6.6, -3.4], ...arc(-0.8, -1.0, 8.3, 8.6, -26, -190, 18), [-8.6, 3.6], [-7.4, 6.6], [-3.4, 7.4], [-0.6, 6.6], [0.4, 3.0], [2.6, -1.0], [5.0, -2.2]]), m, sph(H, true, -2.4));
     else if (back) cv.poly(Q([[-8.4, 5.8], ...arc(0, -1.2, 8.6, 8.8, 180, 360, 20), [8.4, 5.8], [5, 7.4], [0, 7.9], [-5, 7.4]]), m, sph(H, false, -2.4));
     else cv.poly(Q([[-8.0, 5.4], ...arc(0, -1.2, 8.6, 8.8, 180, 360, 20), [8.0, 5.4], [6.7, 5.8], [6.9, 2.0], [6.4, -1.4], [3.4, -2.6], [0, -1.6], [-3.4, -2.6], [-6.4, -1.4], [-6.9, 2.0], [-6.7, 5.8]]), m, sph(H, false, -2.4));
-    trim(cv, Q(side ? [[6.6, -3.2], [5.0, -2.0], [2.7, -0.8], [0.5, 3.0], [-0.5, 6.6]] : back ? [[-8.2, 5.6], [-5, 7.1], [0, 7.6], [5, 7.1], [8.2, 5.6]] : [[-6.6, 5.8], [-6.85, 2.0], [-6.35, -1.55], [-3.4, -2.8], [0, -1.8], [3.4, -2.8], [6.35, -1.55], [6.85, 2.0], [6.6, 5.8]]), id, gold(), 0.3);
+    trim(cv, Q(side ? [[6.6, -3.2], [5.0, -2.0], [2.7, -0.8], [0.5, 3.0], [-0.5, 6.6]] : back ? [[-8.2, 5.6], [-5, 7.1], [0, 7.6], [5, 7.1], [8.2, 5.6]] : [[-6.6, 5.8], [-6.85, 2.0], [-6.35, -1.55], [-3.4, -2.8], [0, -1.8], [3.4, -2.8], [6.35, -1.55], [6.85, 2.0], [6.6, 5.8]]), id, p0 ? m : gold(), 0.3);
+    if (p0) { cv.crease(Q(side ? arc(-0.8, -1.0, 8.0, 8.3, -60, -170, 12) : [[0.2, -9.6], [0, back ? 7.4 : -3.4]]), 0.18, -0.4, { parts: [id] }); for (const l of side ? [[[3.0, -6.4], [-2.4, -4.0], [-6.8, 1.4]]] : [[[-3.0, -8.4], [-6.4, -5.0], [-7.6, 1.4]], [[3.0, -8.4], [6.4, -5.0], [7.6, 1.4]]]) cv.crease(Q(bez(...l, 7)), 0.2, -0.34, { parts: [id] }); gleam(cv, H, id, side ? -3.0 : -4.4, -6.4, 1.5, 0.6, 0.16, -0.6); return; }
     // まんなかの 金の すじ・ひたいの しるし
     cv.part({ ol: 'soft', clip: id });
     if (side) cv.stroke(Q(arc(-0.8, -1.0, 8.0, 8.3, -40, -180, 14)), 0.44, gold(), { lw: 0.7 });
@@ -303,6 +364,16 @@ const HAT = {
     if (!back) glyph(cv, H, 'star', side ? 5.6 : 0, -5.0, 1.7, gold(), side ? 0.6 : 1, 'line');
   },
 };
+// ひくい コック帽（ふっくらした ぬの。h: 0 ひらたい / 1 ふつう）
+function toqueLow(cv, H, view, G) {
+  const Q = S(H), side = view === 'side', m = white6('#fffdf8', '#9a94bc'), h = G.h || 0, t = h ? -6.0 : -4.8, cx = side ? -0.6 : 0, w = side ? 8.3 : 8.9;
+  cv.part({ ol: 'line' });
+  const b = cv.cur;
+  cv.poly(Q(side ? [[6.8, -2.2], [6.5, t], [-7.8, t], [-7.9, -2.0]] : [[-7.5, -1.9], [0, -2.4], [7.5, -1.9], [7.7, t], [-7.7, t]]), m, { cx: 0.86, cy: 0.2 });
+  for (let u = -6; u <= 6; u += 2) cv.crease(Q([[cx + u, t + 0.4], [cx + u * 0.97, -2.6]]), 0.14, -0.3, { parts: [b] });
+  const lob = h ? [[-4.6, 3.9], [4.6, 3.9], [0, 4.5]] : [[-4.4, 4.6], [4.4, 4.6], [0, 5.2]];
+  for (const [u, r] of lob) { cv.part({ ol: 'soft', lc: '#8a84ac' }); const c = cv.cur; cv.ell(H.X(cx + u * (w / 8.9)), H.y + t - (h ? 1.9 : 1.2) - (u ? 0 : 0.5), r, h ? 3.0 : 2.5, m, { bulge: 0.75, bias: 0.05 }); cv.crease(Q([[cx + u - 0.6, t - 3.4], [cx + u - 0.2, t - 0.4]]), 0.15, -0.26, { parts: [c] }); }
+}
 function brim(cv, H, view, G, k, x) {
   const Q = S(H), side = view === 'side', c = G.c || '#17171d', white = lumOf(c) > 200, m = white ? white6('#fdfcff', '#8a90c0') : lumOf(c) < 60 ? satin6(c) : cloth6(c), bm = G.band ? (lumOf(G.band) < 60 ? satin6(G.band) : cloth6(G.band)) : satin6('#3a3a46');
   const silk = k === 'silk', tm = x.plain ? (white ? silver() : satin6('#4a4a5c')) : silk || !white ? gold() : silver();
@@ -378,7 +449,7 @@ function visor(cv, H, view, two) {
   // よこの とめ具
   for (const s of [-1, 1]) { cv.part({ ol: 'line' }); cv.ell(H.X(s * 7.7), H.y + 0.6, 0.8, 1.35, dark6('#22305a'), { bulge: 0.8 }); cv.part({ ol: 'none', cast: false }); cv.ell(H.X(s * 7.7), H.y + 0.6, 0.3, 0.42, glow6(s < 0 ? c1 : c2), { n: [0, 0] }); }
 }
-export const hasFineHat = (G) => !!G && (G.kind === 'combo79' ? G.parts.every((g) => HAT[g.kind] && g.kind !== 'cowl') : !!HAT[G.kind] && !(G.kind === 'cowl') && !(G.kind === 'visor' && !G.big) && !(G.kind === 'toque' && (G.h || 0) < 2));
+export const hasFineHat = (G) => !!G && (G.kind === 'combo79' ? G.parts.every((g) => HAT[g.kind] && g.kind !== 'cowl') : !!HAT[G.kind] && !(G.kind === 'cowl'));
 export function drawFineHat(cv, H, view, G, x = {}) {
   if (G.kind === 'combo79') { for (const g of G.parts) HAT[g.kind](cv, g.dy ? { ...H, X: H.X, y: H.y - g.dy } : H, view, { ...G, ...g }, x); return; }
   HAT[G.kind](cv, H, view, G, x);

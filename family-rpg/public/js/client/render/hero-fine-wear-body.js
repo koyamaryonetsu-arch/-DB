@@ -51,8 +51,17 @@ export function leg(cv, G, L, P, C) {
   const id = cv.cur;
   const bare = C.bareLeg; // はだの あし（スカートの 下）
   const m = bare ? C.tights || C.skin : C.pants, w = bare ? [1.8, 1.45, 1.2] : W;
-  cv.cap(L.hip[0], L.hip[1], w[0] * z, L.knee[0], L.knee[1], w[1] * z, m);
-  cv.cap(L.knee[0], L.knee[1], w[1] * z, L.ankle[0], L.ankle[1], w[2] * z, m);
+  const tx = !bare && C.pantsTex ? { tex: C.pantsTex(cv.k) } : {};
+  cv.cap(L.hip[0], L.hip[1], w[0] * z, L.knee[0], L.knee[1], w[1] * z, m, tx);
+  cv.cap(L.knee[0], L.knee[1], w[1] * z, L.ankle[0], L.ankle[1], w[2] * z, m, tx);
+  if (C.shorts) {
+    // 半ズボン（ももの うえだけ。すそに おりかえし）
+    const q = lerp(L.hip, L.knee, C.shorts);
+    cv.part({ ol: 'line' });
+    const h = cv.cur;
+    cv.cap(L.hip[0], L.hip[1], 2.05 * z, q[0], q[1], 2.05 * z, C.pants, { cap1: false, ...(C.pantsTex ? { tex: C.pantsTex(cv.k) } : {}) });
+    trim(cv, [[q[0] - 2.2, q[1] - 0.3], [q[0] + 2.2, q[1] - 0.3]], h, C.pants, 0.2);
+  }
   if (!bare) {
     const n = K === 'gi' || K === 'loose' ? 1 : 0;
     fold(cv, [[L.knee[0] - 1.5, L.knee[1] - 1.0], [L.knee[0] + 0.8 * d, L.knee[1] - 0.55]], id, 0.3);
@@ -105,8 +114,9 @@ export function arm(cv, A, P, C, upper = false) {
   const m = C.sleeve || C.m, r0 = 1.72 * z, r1 = 1.5 * z, r2 = 1.32 * z;
   cv.part();
   const id = cv.cur;
-  cv.cap(A.sh[0], A.sh[1], r0, A.el[0], A.el[1], r1, m);
-  if (!upper) cv.cap(A.el[0], A.el[1], r1, A.wr[0], A.wr[1], r2, m);
+  const tx = C.armTex ? { tex: C.armTex(cv.k) } : {};
+  cv.cap(A.sh[0], A.sh[1], r0, A.el[0], A.el[1], r1, m, tx);
+  if (!upper) cv.cap(A.el[0], A.el[1], r1, A.wr[0], A.wr[1], r2, m, tx);
   const n = P.side ? P.facing : -(A.s || 1);
   fold(cv, [[A.el[0] + 1.3 * n * z, A.el[1] - 0.6], [A.el[0] - 0.7 * n * z, A.el[1] - 0.05]], id, 0.4);
   if (!upper) fold(cv, [[A.el[0] + 1.3 * n * z, A.el[1] + 0.35], [A.el[0] - 0.3 * n * z, A.el[1] + 0.6]], id, 0.3);
@@ -124,6 +134,7 @@ export function arm(cv, A, P, C, upper = false) {
     cv.cap(a[0], a[1], r0 * 1.1, b[0], b[1], r1 * 1.12, C.armBand[0], { cap: false });
     trim(cv, ringAt(a, b, 0.5, 2), cv.cur, C.armBand[1], 0.18);
   }
+  if (C.wrapArm && !A.right) { const a = lerp(A.sh, A.el, 0.5), b = lerp(A.sh, A.el, 0.92); cv.part({ ol: 'line' }); cv.cap(a[0], a[1], r0 * 1.1, b[0], b[1], r1 * 1.14, C.wrapArm, { cap: false }); }
   if (C.epaulet && !(P.side && !A.near)) {
     // かたの かざり（金の ふち・ふさ）
     const x = A.sh[0] + (P.side ? 0 : A.s * 0.35), y = A.sh[1] - 1.0;
@@ -439,6 +450,7 @@ function suit(cv, P, C, G) {
   const id = base(cv, P, C, { hem: long ? 29.6 : 31.9, flare: 0.35 });
   const lp = C.lapel, bt = C.btn || silver();
   if (C.lame) for (const [u, v] of P.side ? [[-1.4, 24], [0.6, 26.6], [-1.0, 30]] : [[-3.6, 25.4], [3.8, 26.2], [-2.8, 30.4], [4.2, 30.0], [-4.4, 23.0], [2.6, 29.0]]) glint(cv, P.side ? P.X(u) : 16 + u, v, 1, '#fff2b0');
+  if (C.pleatM) skirtG(G, 28.6, 34.2, () => pleatSkirt(cv, P, C));
   if (C.pencil && f && !long) skirtG(G, 28.6, 34.6, () => {
     cv.part({ ol: 'line' });
     const s = cv.cur;
@@ -458,6 +470,7 @@ function suit(cv, P, C, G) {
     if (st.lapLine) trim(cv, [[X(0.3), 22.2], [X(1.1), 23.3], [X(0.8), 24.0], [X(1.7), 25.2], [X(2.8), 27.1]], l, st.lapLine, 0.13);
     cv.crease([[X(-0.6), 29.0], [X(0.8), 29.2]], 0.16, -0.5, { parts: [id] });
     button(cv, X(2.5), 28.2, bt, 0.36);
+    if (C.strap) { cv.part({ ol: 'soft' }); cv.stroke([[X(1.4), 21.4], [X(2.9), 26.6]], 0.24, C.strap, { n: [0, -0.2] }); cv.part({ ol: 'line' }); cv.poly([[X(2.3), 26.6], [X(3.3), 26.6], [X(3.4), 29.0], [X(2.4), 29.0]], white6(), { n: [0, -0.1] }); }
     coatTail(cv, P, C, G, long);
     return;
   }
@@ -483,7 +496,12 @@ function suit(cv, P, C, G) {
   // シャツの えり
   for (const s of [-1, 1]) { cv.part({ ol: 'line' }); cv.poly([[16 + s * 0.1, 21.6], [16 + s * 0.9, 20.5], [16 + s * 2.1, 20.5], [16 + s * 1.35, 22.7]], C.shirt, { n: [s * 0.2, -0.3] }); }
   if (C.bow) bow(cv, 16, 22.3, C.bow);
-  else if (C.tie) {
+  else if (C.tie && C.loose) {
+    // ゆるめた ネクタイ（えりもとが あいて、むすびめが 下がる）
+    throat(cv, C, 22.9, 1.15);
+    cv.part({ ol: 'line' }); cv.poly([[15.5, 24.0], [16.6, 23.8], [17.3, 26.6], [16.5, 27.8], [15.5, 26.8]], C.tie, { cx: 0.6, cy: 0.2 });
+    cv.part({ ol: 'line' }); cv.poly([[15.2, 22.9], [16.7, 22.8], [16.6, 24.1], [15.5, 24.2]], C.tie, { n: 'sphere', cx: 0.7, bias: 0.06 });
+  } else if (C.tie) {
     cv.part({ ol: 'line' });
     const t = cv.cur;
     cv.poly([[15.55, 22.5], [16.45, 22.5], [16.95, 25.6], [16, 27.0], [15.05, 25.6]], C.tie, { cx: 0.6, cy: 0.2 });
@@ -508,7 +526,29 @@ function suit(cv, P, C, G) {
   if (C.pocket) { cv.part({ ol: 'soft' }); cv.poly([[18.7, 24.1], [19.3, 23.4], [19.8, 24.0], [20.3, 23.5], [20.4, 24.6], [18.8, 24.7]], C.pocket, { n: 'bevel', bw: 0.25 }); }
   if (T.pin || st.chest) mark(cv, 12.7, 22.7, st.chest ? 1.0 : 0.62, st.chest || 'star', gold());
   if (T.medal) medal(cv, 16, 26.2, up(T.medal));
+  if (C.strap) lanyard(cv, C.strap);
+  if (C.rumple) for (const l of [[[12.0, 29.2], [13.6, 30.0], [14.8, 29.6]], [[20.4, 25.6], [19.0, 26.6], [18.0, 26.4]], [[19.8, 30.4], [18.4, 30.0], [17.4, 30.8]], [[11.8, 25.2], [13.2, 26.0], [13.9, 25.6]]]) fold(cv, bez(...l), id, 0.42);
   coatTail(cv, P, C, G, long);
+}
+// 首から さげる 名札
+export function lanyard(cv, m, y = 27.0) {
+  for (const s of [-1, 1]) { cv.part({ ol: 'soft' }); cv.stroke([[16 + s * 1.9, 21.6], [16 + s * 0.2, y - 0.3]], 0.24, m, { n: [s * 0.2, -0.2] }); }
+  cv.part({ ol: 'line' });
+  const c = cv.cur;
+  cv.poly([[14.85, y - 0.2], [17.15, y - 0.2], [17.15, y + 2.6], [14.85, y + 2.6]], white6(), { n: 'bevel', bw: 0.25, bs: 0.4 });
+  cv.part({ ol: 'none', clip: c, cast: false }); cv.poly([[14.7, y - 0.3], [17.3, y - 0.3], [17.3, y + 0.55], [14.7, y + 0.55]], m, { n: [0, -0.2] });
+  cv.part({ ol: 'none', clip: c, cast: false }); cv.poly([[15.15, y + 0.95], [15.95, y + 0.95], [15.95, y + 2.0], [15.15, y + 2.0]], cloth6('#8a9cc8'), { n: [0, 0] });
+  cv.part({ ol: 'none', clip: c, cast: false }); for (const v of [1.15, 1.75]) cv.stroke([[16.25, y + v], [16.85, y + v]], 0.12, cloth6('#7a7a94'), { n: [0, 0] });
+}
+// ひだスカート（学生服）
+export function pleatSkirt(cv, P, C, o = {}) {
+  const m = C.pleatM, y0 = 29.0, y1 = o.y1 || 34.0, X = P.X, tx = C.pleatTex ? C.pleatTex(cv.k) : null;
+  cv.part({ ol: 'line' });
+  const id = cv.cur, us = [-6.9, -5.2, -3.4, -1.2, 1.2, 3.4, 5.2, 6.9], at = P.side ? (u) => X(u * 0.66) : (u) => 16 + u * (C.fem ? 0.94 : 1);
+  const hem = us.map((u, i) => [at(u), y1 - (i % 2 ? 0 : 0.28)]);
+  cv.poly([[at(-4.5), y0], [at(4.5), y0], [at(5.8), 31.2], ...hem.slice().reverse(), [at(-5.8), 31.2]], m, { cx: 0.84, cy: 0.2, tex: tx });
+  for (const u of us.slice(1, -1)) { const p = [[at(u * 0.7), y0 + 0.8], [at(u), y1]]; cv.crease(p, 0.2, -0.42, { parts: [id] }); cv.crease(p.map(([x, y]) => [x - 0.42, y]), 0.18, 0.24, { parts: [id] }); }
+  if (C.pleatTrim) trim(cv, hem.map(([x, y]) => [x, y - 0.5]), id, C.pleatTrim, 0.2);
 }
 function bow(cv, x, y, m) {
   for (const s of [-1, 1]) { cv.part({ ol: 'line' }); const b = cv.cur; cv.poly([[x, y - 0.1], [x + s * 1.7, y - 0.95], [x + s * 1.9, y + 0.1], [x + s * 1.6, y + 1.05], [x, y + 0.25]], m, { cx: 0.6, cy: 0.5 }); cv.crease([[x + s * 0.5, y], [x + s * 1.4, y - 0.2]], 0.13, -0.4, { parts: [b] }); }
@@ -586,6 +626,7 @@ function coat(cv, P, C, G) {
   } else if (st.mon && !C.O.cape) st.monDraw(cv, 16, 24.8, 2.6, id);
   coatTail(cv, P, C, G, true);
   belt(cv, P, C, { m: C.beltM, buckle: C.beltB });
+  if (C.chain && !P.back) { const X = P.X; cv.part({ ol: 'none' }); cv.stroke(P.side ? bez([X(2.4), 29], [X(1.4), 31.4], [X(-0.4), 29.2]) : bez([17.0, 29.2], [18.8, 32.2], [20.4, 29.2]), 0.22, silver(), { n: [-0.1, -0.4] }); }
 }
 // ── 作業服（施設管理・空調・消防） ──
 function work(cv, P, C, G) {
@@ -618,6 +659,7 @@ function work(cv, P, C, G) {
       if (!C.apron && !C.tie) { cv.part({ ol: 'soft', clip: id }); cv.stroke([[16, 21.6], [16, 31.4]], 0.3, T.zip ? silver() : C.m, { n: [-0.1, -0.2] }); cv.crease([[16.4, 22], [16.4, 31]], 0.12, -0.5, { parts: [id] }); }
       for (const s of [-1, 1]) { if (C.pocketLine && !C.apron) { cv.part({ ol: 'soft', clip: id }); cv.poly([[16 + s * 1.6, 29.0], [16 + s * 4.2, 28.8], [16 + s * 4.3, 29.5], [16 + s * 1.6, 29.7]], yk, { n: [0, -0.3] }); } }
       if (T.fire) mark(cv, 12.7, 23.4, 1.1, 'flame', gold());
+      if (T.tag && !C.apron) { cv.part({ ol: 'line' }); cv.poly([[17.4, 23.0], [20.0, 23.0], [20.0, 24.6], [17.4, 24.6]], white6(), { n: 'bevel', bw: 0.2, bs: 0.4 }); cv.part({ ol: 'none' }); cv.stroke([[17.8, 23.9], [19.6, 23.9]], 0.14, cloth6('#3aa060'), { n: [0, 0] }); }
       if (T.mark && !C.apron) chip(cv, C.fem ? 13.0 : 12.7, 23.3, 1.0, C, st);
     } else if (st.mon && !O.cape) st.monDraw(cv, 16, 25.0, 2.6, id);
     void y;
@@ -637,7 +679,7 @@ function chip(cv, x, y, r, C, st) {
 }
 // 薬の エプロン（施設管理者AI。むねに ひかる しるし）
 function tabard(cv, P, C, G) {
-  const m = C.apron, gm = C.glowM;
+  const m = C.apron, gm = C.glowM || C.apronD;
   skirtG(G, 28, 36.6, () => {
     cv.part({ ol: 'line' });
     const id = cv.cur, X = P.X;
@@ -651,7 +693,7 @@ function tabard(cv, P, C, G) {
     trim(cv, [[13.2, 22.7], [18.8, 22.7]], id, gm, 0.18);
     for (const s of [-1, 1]) { cv.part({ ol: 'line' }); cv.stroke([[16 + s * 2.7, 22.6], [16 + s * 3.4, 20.8]], 0.42, m, { n: [s * 0.1, -0.2] }); }
     cv.part({ ol: 'none', cast: false });
-    cv.poly([[15.62, 23.6], [16.38, 23.6], [16.38, 24.7], [17.3, 24.7], [17.3, 25.6], [16.38, 25.6], [16.38, 26.7], [15.62, 26.7], [15.62, 25.6], [14.7, 25.6], [14.7, 24.7], [15.62, 24.7]], glow6('#d8fbff'), { n: [0, 0] });
+    cv.poly([[15.62, 23.6], [16.38, 23.6], [16.38, 24.7], [17.3, 24.7], [17.3, 25.6], [16.38, 25.6], [16.38, 26.7], [15.62, 26.7], [15.62, 25.6], [14.7, 25.6], [14.7, 24.7], [15.62, 24.7]], C.glowM ? glow6('#d8fbff') : white6(), { n: [0, 0] });
   });
 }
 // 道具ベルト（工具・メーター）
@@ -728,18 +770,19 @@ function baseball(cv, P, C) {
   belt(cv, P, C, { m: C.beltM, buckle: gold(), y: 28.2, h: 1.2 });
 }
 // ── おかん（カーディガン・白い エプロン・ハートの ポケット） ──
+const dotTex = (k) => { const s = Math.round(k * 1.5); return (ix, iy) => { const r = Math.floor(iy / s), u = ((ix + (r & 1 ? s >> 1 : 0)) % s) - s / 2, v = (iy % s) - s / 2; return u * u + v * v < s * s * 0.055 ? 1.1 : 0; }; };
 function okan(cv, P, C, G) {
   const { O, st } = C, f = C.fem;
   if (O.skirt) skirtG(G, 28.6, 36.4, () => {
     cv.part({ ol: 'line' });
-    const id = cv.cur, m = up(O.skirt.m), X = P.X;
+    const id = cv.cur, m = up(O.skirt.m), X = P.X, edge2 = C.plain ? m : gold();
     if (P.side) cv.poly([[X(-2.8), 28.4], [X(2.7), 28.4], [X(4.2), 36.0], [X(-4.8), 36.4]], m, { cx: 0.84, cy: 0.2 });
     else cv.poly([[11.8, 28.4], [20.2, 28.4], [22.6, 36.0], [16, 36.6], [9.4, 36.0]], m, { cx: 0.85, cy: 0.2 });
     for (const u of [-3, 0, 3]) pleat(cv, id, P.side ? [[X(u * 0.6), 29.4], [X(u * 0.85), 33], [X(u), 36.2]] : [[16 + u * 0.8, 29.4], [16 + u * 1.1, 33], [16 + u * 1.4, 36.4]], 0.34);
-    trim(cv, P.side ? [[X(-5), 36.0], [X(4.4), 35.6]] : [[9, 35.6], [16, 36.2], [23, 35.6]], id, gold(), 0.2);
+    trim(cv, P.side ? [[X(-5), 36.0], [X(4.4), 35.6]] : [[9, 35.6], [16, 36.2], [23, 35.6]], id, edge2, 0.2);
   });
   const id = base(cv, P, C, { hem: 31.6, flare: 0.4 }), ap = up(O.apron.m), X = P.X;
-  const edge = C.trimM || gold();
+  const edge = C.trimM || gold(), dots = C.dots ? dotTex(cv.k) : null;
   if (P.side) trim(cv, bez([X(1.4), 20.8], [X(2.4), 23], [X(2.7), 28]), id, edge, 0.24);
   if (P.back) {
     trim(cv, [[10, 31.3], [22, 31.3]], id, edge, 0.2);
@@ -756,12 +799,12 @@ function okan(cv, P, C, G) {
     cv.part({ ol: 'line' });
     const a = cv.cur;
     if (P.side) {
-      cv.poly([[X(1.2), 22.4], [X(2.7), 22.8], [X(2.7), 28], [X(4.2), 34.8], [X(2.4), 35.6], [X(0.4), 35.0], [X(-0.6), 34.8], [X(0.2), 28]], ap, { cx: 0.7, cy: 0.2 });
+      cv.poly([[X(1.2), 22.4], [X(2.7), 22.8], [X(2.7), 28], [X(4.2), 34.8], [X(2.4), 35.6], [X(0.4), 35.0], [X(-0.6), 34.8], [X(0.2), 28]], ap, { cx: 0.7, cy: 0.2, tex: dots });
       pleat(cv, a, [[X(1.4), 29.4], [X(1.6), 32], [X(1.9), 35.2]], 0.32);
       trim(cv, [[X(-0.7), 34.4], [X(0.4), 34.6], [X(2.4), 35.2], [X(4.3), 34.4]], a, edge, 0.24);
     } else {
       const hem = [[22.0, 34.4], [20.6, 35.5], [18.9, 35.1], [17.4, 35.9], [16, 35.4], [14.6, 35.9], [13.1, 35.1], [11.4, 35.5], [10.0, 34.4]];
-      cv.poly([[13.3, 22.8], [18.7, 22.8], [19.0, 26.4], [20.3, 28.0], ...hem, [11.7, 28.0], [13.0, 26.4]], ap, { cx: 0.82, cy: 0.2 });
+      cv.poly([[13.3, 22.8], [18.7, 22.8], [19.0, 26.4], [20.3, 28.0], ...hem, [11.7, 28.0], [13.0, 26.4]], ap, { cx: 0.82, cy: 0.2, tex: dots });
       for (const [u, v] of [[-2.7, -3.9], [2.7, 3.9]]) pleat(cv, a, bez([16 + u, 29.2], [16 + (u + v) / 2, 32], [16 + v, 35.0]), 0.34);
       trim(cv, hem.map(([x, y]) => [x, y - 0.42]), a, edge, 0.24);
       trim(cv, [[13.2, 23.1], [18.8, 23.1]], a, edge, 0.2);
@@ -772,8 +815,7 @@ function okan(cv, P, C, G) {
       cv.poly([[13.6, 30.4], [18.4, 30.4], [18.2, 33.2], [16, 33.8], [13.8, 33.2]], ap, { n: 'bevel', bw: 0.35, bs: 0.5 });
       trim(cv, [[13.4, 30.75], [18.6, 30.75]], p, edge, 0.2);
       mark(cv, 16, 32.2, 0.85, 'heart', gem6('#f03a5a'), { ol: 'soft' });
-      mark(cv, 16, 25.4, 1.35, st.chest || 'heart', st.chestM || gem6('#f03a5a'));
-      glint(cv, 15.5, 24.8, 0);
+      if (!C.plain) { mark(cv, 16, 25.4, 1.35, st.chest || 'heart', st.chestM || gem6('#f03a5a')); glint(cv, 15.5, 24.8, 0); }
     }
   });
   if (!P.side) { cv.part({ ol: 'line' }); const b = cv.cur; cv.poly([[16 - (f ? 4.1 : 4.7), 27.7], [16 + (f ? 4.1 : 4.7), 27.7], [16 + (f ? 4.3 : 4.9), 28.9], [16 - (f ? 4.3 : 4.9), 28.9]], ap, { cx: 0.8, cy: 0.5 }); trim(cv, [[10, 28.0], [22, 28.0]], b, edge, 0.14); }
@@ -786,11 +828,12 @@ function chef(cv, P, C, G) {
     const d = cv.cur;
     cv.poly([[12.4, 20.4], [19.4, 20.4], [19.6, 23.4], [18.2, 29], [13.2, 29], [12.4, 23.4]], C.m, { cx: 0.6, cy: 0.2, bias: 0.04 });
     trim(cv, [[19.3, 20.6], [19.5, 23.4], [18.1, 29]], d, g, 0.17);
-    if (C.scarf) { cv.part({ ol: 'line' }); const e = cv.cur; cv.poly([[17.4, 21.0], [20.0, 20.8], [20.3, 23.6], [18.6, 25.0]], C.scarf, { n: [-0.1, -0.1] }); trim(cv, [[17.5, 21.1], [18.65, 24.9], [20.3, 23.6]], e, g, 0.16); }
+    if (C.scarf && !C.plain) { cv.part({ ol: 'line' }); const e = cv.cur; cv.poly([[17.4, 21.0], [20.0, 20.8], [20.3, 23.6], [18.6, 25.0]], C.scarf, { n: [-0.1, -0.1] }); trim(cv, [[17.5, 21.1], [18.65, 24.9], [20.3, 23.6]], e, g, 0.16); }
     for (const y of [23.4, 25.2, 27.0]) for (const s of [-1, 1]) button(cv, 16 + s * 1.9 - 0.1, y, g, 0.42);
   } else if (P.side) { cv.part({ ol: 'none', clip: id }); cv.stroke(bez([X(1.6), 21], [X(2.0), 24], [X(1.7), 29]), 0.17, g, { n: [0, -0.3] }); button(cv, X(2.4), 24, g, 0.36); button(cv, X(2.3), 26, g, 0.36); }
   if (st.mon && P.back) st.monDraw(cv, 16, 24.6, 2.4, id);
-  const y1 = 37.8;
+  const y1 = C.apronLen || 37.8;
+  if (C.pleatM) skirtG(G, 28.6, 34, () => pleatSkirt(cv, P, C, { y1: 34.6 }));
   skirtG(G, 28, y1, () => {
     cv.part({ ol: 'line' });
     const a = cv.cur;
@@ -801,10 +844,12 @@ function chef(cv, P, C, G) {
       cv.poly([[11.3, 28], [20.7, 28], ...hem], ap, { cx: 0.84, cy: 0.16 });
       for (const [u, v] of [[-2.4, -3.6], [0.3, 0.4], [2.8, 4.0]]) pleat(cv, a, bez([16 + u, 29.6], [16 + (u + v) / 2, 33.4], [16 + v, y1]), 0.34);
       trim(cv, hem.map(([x, y]) => [x, y - 0.45]), a, g, 0.26);
+      if (C.towel) { cv.part({ ol: 'line' }); const w = cv.cur; cv.poly([[19.0, 29.2], [20.9, 29.2], [21.4, 33.6], [19.2, 33.8]], C.towel, { cx: 0.7, cy: 0.2 }); trim(cv, [[19, 32.8], [21.5, 32.6]], w, white6(), 0.2); }
+      if (C.berry) { cv.part({ ol: 'line' }); mark(cv, 13.2, 32.6, 0.95, 'heart', cloth6('#e8304a')); cv.part({ ol: 'soft' }); cv.ell(13.2, 31.8, 0.6, 0.3, cloth6('#3aa04a'), { bulge: 0.6 }); }
       if (st.stars) for (let i = 5 - st.stars >> 1; i < 5 - (5 - st.stars >> 1); i++) { const u = (i - 2) * 1.75; cv.part({ ol: 'soft' }); cv.poly(starPts(16 + u, 34.6 + Math.abs(i - 2) * -0.28, 0.82), gold(), { n: 'bevel', bw: 0.25 }); }
     }
   });
-  obi(cv, P, C, G, { m: C.obi || ap, y: 27.5, h: 1.5, trim: g, len: 4.2, kx: 2.2 });
+  obi(cv, P, C, G, { m: C.obi || ap, y: 27.5, h: 1.5, trim: C.plain ? null : g, len: 4.2, kx: 2.2 });
 }
 // ── パーカー・ユニフォーム（配信者・ゲームの神） ──
 function hoodie(cv, P, C) {
@@ -910,11 +955,13 @@ function tights(cv, P, C) {
       cv.poly([[13.9, 22.8], [18.1, 22.8], [18.1, 25.8], [13.9, 25.8]], C.cardM || gold(), { n: 'bevel', bw: 0.4 });
       cv.part({ ol: 'soft', clip: c }); cv.poly([[14.4, 23.3], [15.4, 23.3], [15.4, 24.2], [14.4, 24.2]], silver(), { n: 'bevel', bw: 0.2 });
       mark(cv, 17.1, 24.4, 0.75, 'star', cloth6('#c8202c'), { ol: 'soft' });
-      glint(cv, 14.4, 23.0, 1);
+      if (!C.plain) glint(cv, 14.4, 23.0, 1);
     }
   }
   belt(cv, P, C, { m: C.beltM, buckle: gold(), y: 28.0, big: true, gem: gem6('#e83848') });
   void st;
 }
 export const TORSO = { gi, hakama, suit, coat, work, gakuran, jump26: jump, baseball, okan, chef, hoodie, esports, shirt, vest, stage, tights26: tights };
-export { arc, SKIN_LINE, bow, tail, pleat, at16 };
+export { arc, SKIN_LINE, bow, tail, pleat, at16, base, throat, skirtG, shoe, shaft, ringAt, medal };
+// 上級・はじめの 職業の 服（hero-fine-wear-low.js）は ここに たす
+export const addTorso = (o) => Object.assign(TORSO, o);

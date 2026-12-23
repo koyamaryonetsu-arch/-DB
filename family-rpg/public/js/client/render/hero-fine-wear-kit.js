@@ -38,6 +38,7 @@ export function fab(c) {
 }
 // 今の 部品の ざいしつ → こまかい ざいしつ（色は おなじ）
 export function up(id) {
+  if (id === null || id === undefined) return null;
   return once('u' + id, () => {
     const M = matInfo(id);
     if (M.emit || M.cols.length < 4) return id;
@@ -85,6 +86,7 @@ const G = {
   fan: (x, y, r) => [0, 90, 180, 270].map((d) => { const a = ((d - 60) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [[0.1, -0.05], [0.42, -0.5], [0.86, -0.42], [0.98, 0.02], [0.6, 0.16]].map(([u, v]) => [x + (u * c - v * s) * r * sx, y + (u * s + v * c) * r]); }),
   moon: (x, y, r) => [[...arcN(x, y, r, -50, 230), ...arcN(x + 0.1 * r, y - 0.36 * r, r * 0.76, 215, -35)]],
   wave: (x, y, r) => [[...arcN(x, y, r, 0, 180), [x - r * sx, y], [x - 0.5 * r * sx, y - 0.5 * r], [x + 0.06 * r * sx, y - 0.1 * r], [x + 0.1 * r * sx, y - 0.62 * r], [x + 0.62 * r * sx, y - 0.66 * r], [x + 0.84 * r * sx, y - 0.2 * r]]],
+  play: (x, y, r) => [[[-0.7, -0.9], [0.95, 0], [-0.7, 0.9]].map(([u, v]) => [x + u * r * sx, y + v * r])],
   dia: (x, y, r) => [[[0, -1], [0.72, 0], [0, 1], [-0.72, 0]].map(([u, v]) => [x + u * r * sx, y + v * r])],
 };
 function arcN(x, y, r, a0, a1, n = 14) { const o = []; for (let i = 0; i <= n; i++) { const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; o.push([x + Math.cos(a) * r * sx, y + Math.sin(a) * r]); } return o; }

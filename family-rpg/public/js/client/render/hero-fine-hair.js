@@ -18,6 +18,18 @@ function kit(cv, H, view, M, o) {
   return c;
 }
 const rigid = (f) => { f.rigid = true; return f; };
+// おなじ もよう（すじ・あたまの ひかり）を なんども 計算しない ように、点ごとの 答えを おぼえる（24まいまで。1まい 約130KB）
+const MEMO = new Map(), MW = 168, MH = 200;
+function remember(key, f) {
+  let t = MEMO.get(key);
+  if (t) MEMO.delete(key); else { t = new Float32Array(MW * MH).fill(NaN); if (MEMO.size > 23) MEMO.delete(MEMO.keys().next().value); }
+  MEMO.set(key, t);
+  return rigid((ix, iy) => {
+    if (ix < 0 || iy < 0 || ix >= MW || iy >= MH) return f(ix, iy);
+    const i = iy * MW + ix, v = t[i];
+    return v === v ? v : (t[i] = f(ix, iy));
+  });
+}
 // つむじから 流れる すじ と、天使の わ（光の おび。すじで ギザギザに きる）
 //   band: 光の おびの 高さ（null: なし）  f: すじの こまかさ
 function flow(c, { band = -6.0, band2 = null, f = 26, amp = 0.1, base = -0.15, ox = null, oy = 8.6 } = {}) {
@@ -26,7 +38,7 @@ function flow(c, { band = -6.0, band2 = null, f = 26, amp = 0.1, base = -0.15, o
   const lit = side ? -F * 0.05 : -0.05;
   const o = ox ?? (side ? -0.6 : view === 'back' ? 0.2 : -0.3);
   const bn = hat ? null : band;
-  return rigid((ix, iy) => {
+  return remember(`f${k},${x0},${y0},${F},${side},${bn},${band2},${f},${amp},${base},${o},${oy}`, (ix, iy) => {
     const v = (iy / k - y0) / HEAD_S, u = ((ix / k - x0) / HEAD_S) * F;
     const a = Math.atan2(u - o, v + oy);
     const near = v + oy < 2.4 ? Math.max(0, (v + oy) / 2.4) : 1; // つむじの そばは すじが つまるので うすく
@@ -78,7 +90,7 @@ function lockAt(c, path, r, w, o = {}) {
 // たてに まるい たばにも、あたま ぜんたいの ひかりを まぜる（ねもとは あたまと おなじ あかるさ、下へ いくほど うすく）
 function headLight(c) {
   const { cv, H, side } = c, k = cv.k, F = side ? H.facing : 1, su = side ? -1.12 * F : -1.4;
-  return rigid((ix, iy) => {
+  return remember(`h${k},${H.x},${H.y},${F},${side}`, (ix, iy) => {
     const v = (iy / k - H.y) / HEAD_S, u = (ix / k - H.x) / HEAD_S;
     let nx = ((u - su) / 9.2) * 0.95, ny = Math.min(0.42, ((v + 2.6) / 9.2) * 0.95);
     const l = nx * nx + ny * ny;

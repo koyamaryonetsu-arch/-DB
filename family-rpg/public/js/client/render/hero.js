@@ -534,6 +534,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const cape = (where) => { if (K.cape) K.cape(P, where); else drawCape(cv, P, O, where); };
   const hair = (layer, v) => { if (K.hair) K.hair(H, layer, v); else drawHair(cv, H, layer, v, hairStyle, hairM, hairO); };
   const deco = (layer) => { if (K.deco) K.deco(P, layer); else drawR26(cv, P, O, layer); };
+  const cardOr = (v) => { if (K.cardFace) K.cardFace(H, v); else face26(cv, H, B, v, 'over'); };
   const neckwear = () => { if (K.neckwear) K.neckwear(P); else drawNeckwear(cv, P, O); };
   const hatOn = (v) => { if (K.hat) K.hat(H, v); else drawHeadgear(cv, P, H, HD, v); };
   // かみの うえに かく もの（あせ・イヤリング）
@@ -662,7 +663,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (B) face26(cv, H, B, 'front', 'top');
     if (over) faceOver(cv, H, B, 'front');
     if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('front'); G('head'); }
-    if (B) face26(cv, H, B, 'front', 'over');
+    if (B) cardOr('front');
     body();
     hands();
   } else if (view === 'back') {
@@ -693,7 +694,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (B) face26(cv, H, B, 'back', 'top');
     if (over) faceOver(cv, H, B, 'back');
     if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('back'); G('head'); }
-    if (B) face26(cv, H, B, 'back', 'over');
+    if (B) cardOr('back');
     body();
     // なにも もって いない 手だけ 手まえに
     for (const A of P.arms) if (!held.includes(A)) hands1(A, false);
@@ -736,7 +737,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (B) face26(cv, H, B, 'side', 'top');
     if (over) faceOver(cv, H, B, 'side');
     if (HD) { G(SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('side'); G('head'); }
-    if (B) face26(cv, H, B, 'side', 'over');
+    if (B) cardOr('side');
     body();
     arm(near);
     // 金の えりは かたの うえに のる（てまえの うでより まえ）

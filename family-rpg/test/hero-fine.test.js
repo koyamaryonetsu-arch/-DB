@@ -43,7 +43,6 @@ test('勇者の 服は 職業の 服の ときだけ。よろいに かえると
       assert.ok(p.includes('hair') && p.includes('face'));
     }
     assert.ok(paintHero({ body }, 'hero', { armor: 'cloth' }, 'down', 0, 8).parts.includes('torso'));
-    assert.ok(!paintHero({ body }, 'warrior', {}, 'down', 0, 8).parts.includes('torso'));
   }
 });
 
