@@ -152,7 +152,7 @@ export function axEventAnim(ev) {
 // 大技の 技ごとの ちがいを さがす キー（男の子の 版 'id@masc'・合体技 'dt_〜'）と オプション（battle.js が play と axTiming に わたす）
 export function axEventOpts(ev) {
   const fx = ev?.fx || {};
-  return { ability: fx.axKey || ev?.ability || ev?.dual?.id || undefined, repeat: !!fx.axRepeat, dual: fx.type === 'dual' || !!ev?.dual, sub: ev?.sub || undefined, n: Math.max(1, (fx.targets || []).length) };
+  return { ability: fx.axKey || ev?.ability || ev?.dual?.id || undefined, repeat: !!fx.axRepeat, dual: fx.type === 'dual' || !!ev?.dual, ...(ev?.sub ? { sub: ev.sub } : {}), n: Math.max(1, (fx.targets || []).length) };
 }
 // 敵が ためる ときの すがた（enemyfx.js の うごき 'buff' を ためる 時間 だけ）。へんじ: 0（まつ 時間は ためる ほうで）
 export function axEnemyPose(actor, anim, o = {}) {

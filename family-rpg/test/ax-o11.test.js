@@ -30,14 +30,22 @@ test('第137回 o11: 表と え が そろう（共通の 調べ）', () => {
   assert.equal(Object.keys(AX_TIME_O11).length, r.anims.length);
 });
 
+// とくに 弱かった 技 6つ（短い 版）
+const SHORT = new Set(['msj_enzetsu', 'ot_inazuma', 'kg_futatachi', 'ky_kakuho', 'og_bakushou', 'hi_hwk_rocket']);
+const SIGS = Object.keys(AX_SKILLS_O11).filter((k) => !SHORT.has(k));
+
 test('第137回 o11: どれも その 職業の いちばん 強い 技（Lv10）で、長さは 1.6〜2.2びょう。幻は 伝説より 長い', () => {
-  for (const key of Object.keys(AX_SKILLS_O11)) {
+  assert.equal(SIGS.length, 22);
+  assert.equal(Object.keys(PH).length, 13);
+  for (const key of SIGS) {
     const j = JOBS[ABILITIES[key].job];
     assert.ok(j.learn.some(([lv, id]) => lv === 10 && id === key), key);
     const T = axPlan(AX_SKILLS_O11[key].anim || AX_SKILLS_O11[key], { key });
     assert.ok(T.total >= 1600 && T.total <= 2200, `${key} ${T.total}`);
     if (PH[key]) assert.ok(T.total >= 2050, `${key} ${T.total}`); else assert.ok(T.total <= 2000, `${key} ${T.total}`);
   }
+  // 短い 版は いちばん 強い 技より ずっと 短い（たたかいが 長く ならない）
+  for (const key of SHORT) assert.ok(axPlan(AX_SKILLS_O11[key], { key }).total <= 1300, key);
 });
 
 test('第137回 o11: 背景が 変わり、つかう 絵が ぜんぶ ある', () => {
@@ -47,7 +55,7 @@ test('第137回 o11: 背景が 変わり、つかう 絵が ぜんぶ ある', (
     if (PH[key]) assert.ok(b.some((p) => p.v === PH[key]), key);
     for (const p of b) assert.ok(O11_SCENES.has(p.v), p.v);
     const im = ps.filter((p) => p.img);
-    assert.ok(ps.filter((p) => /^o11/.test(p.kind)).length >= 10, `${key}: 主役の 絵`);
+    assert.ok(ps.filter((p) => /^o11/.test(p.kind)).length >= (SHORT.has(key) ? 5 : 10), `${key}: 主役の 絵`);
     for (const p of im) assert.ok(O11_ART.has(p.img), `${key} ${p.img}`);
     for (const p of ps.filter((q) => q.pal && q.C)) for (const k of ['head', 'body', 'tail', 'leg']) assert.ok(O11_ART.has(`dr_${p.pal}_${k}`), `${p.pal} ${k}`);
     // 画面 ぜんたいの 光は 1つの 技で 2回まで
@@ -63,6 +71,14 @@ test('第137回 o11: うしろの 絵は 敵より 先に かく（battle.js の
   const x = new Proxy({}, { get: (t, k) => (k in t ? t[k] : (...a) => { calls.push(k); return a; }), set: (t, k, v) => { t[k] = v; return true; } });
   drawAxBack(x, { parts: [{ kind: 'o11Spr', age: 1, life: 9 }] });
   assert.equal(calls.length, 0, 'back で ない つぶは かかない');
+});
+
+test('第137回 o11: 幻の 13わざ だけ、虹と 金の ふち・紋章の わ・金の 星の 仕上げが つく（伝説より 上に 見える）', () => {
+  for (const key of SIGS) {
+    const ps = firstParts(key, THREE), n = (k) => ps.filter((p) => p.kind === k).length;
+    assert.equal(n('o11Edge'), PH[key] ? 1 : 0, key);
+    assert.equal(n('o11Ring'), PH[key] ? 1 : 0, key);
+  }
 });
 
 test('第137回 o11: 音は ax_o11_〜・1つ 0.8びょう まで', () => {

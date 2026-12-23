@@ -50,7 +50,7 @@ export const O11_A = {
       P6.forEach(([n, px, i]) => { const y = i > 1 ? 121 : 110, s = i > 1 ? 1.3 : 1.45, d = 60 + i * 95; sprite(c, n, { keys: [[0, px, 176, s], [170, px, y - 5, s, 0, 1, 'out'], [250, px, y, s], [H + 240, px, y, s], [H + 460, px, 182, s, 0, 1, 'in']], flip: px > 128, delay: d, life: H + 460 - d + 200, sway: 0.03, swayMs: 120, ph: i }); });
       if (c.fromAlly) ['サンセイ!', 'サンセイ!', 'ハイ!'].forEach((s, i) => txt(c, s, [46, 208, 72][i], [58, 54, 80][i], { size: 11, color: '#ffffff', ink: '#8a1a2a', delay: 240 + i * 130, life: 420, rot: [-0.12, 0.1, -0.06][i] }));
       // 木づち: 右上から ふりおろす
-      sprite(c, 'gavel', { keys: [[0, 224, -50, 1.7, 0.9], [170, 204, 20, 1.9, 1.15, 1, 'out'], [270, 200, 10, 1.95, 1.25], [380, m.x + 18, m.y - 4, 2.1, 0, 1, 'in'], [470, m.x + 22, m.y - 20, 2.05, 0.1, 1, 'out'], [640, 250, -70, 1.9, 0.8, 1, 'in']], delay: H - 380, life: 650, fin: 40, fout: 40, ghost: 2, ghostCol: '#ffe08a' });
+      sprite(c, 'gavel', { z: fx.tempo > 1.4 ? 0.72 : 1, keys: [[0, 224, -50, 1.7, 0.9], [170, 204, 20, 1.9, 1.15, 1, 'out'], [270, 200, 10, 1.95, 1.25], [380, m.x + 18, m.y - 4, 2.1, 0, 1, 'in'], [470, m.x + 22, m.y - 20, 2.05, 0.1, 1, 'out'], [640, 250, -70, 1.9, 0.8, 1, 'in']], delay: H - 380, life: 650, fin: 40, fout: 40, ghost: 2, ghostCol: '#ffe08a' });
       dome(c, m.x, 126, c.all ? 128 : 84, ['#ffb02a', '#ffe27a', '#ffffff'], { delay: H, life: 380, fout: 260, a: 0.75 });
       quakeFx(c, m.x, 126, { col: '#ffd870', delay: H, h: 20, r: 150 });
       bloom(c, m.x, m.y, H, '#ffe08a');
@@ -94,7 +94,7 @@ export const O11_A = {
       // さいごの 一太刀
       const E = H + 6 * G, t = T[6 % T.length];
       sprite(c, 'katana', { keys: [[0, -30, t.y + 12, 2.4, -0.12], [120, c.W + 40, t.y - 12, 2.6, -0.04, 1, 'in']], delay: E - 120, life: 130, fin: 10, fout: 20, ghost: 5, ghostMs: 12, ghostCol: '#fff6b0', glow: '#ffe08a' });
-      cut(c, -24, m.y + 14, c.W + 24, m.y - 16, { w: fx.tempo > 1.4 ? 8 : 15, bow: -7, col: '#ffe27a', ink: '#2a3a9a', delay: E - 70, sweep: 100, hold: 130, life: 560 });
+      cut(c, -24, m.y + 14, c.W + 24, m.y - 16, { w: fx.tempo > 1.4 ? 8 : 15, bow: -7, col: '#ffe27a', ink: fx.tempo > 1.4 ? null : '#2a3a9a', delay: E - 70, sweep: 100, hold: 130, life: 560 });
       bloom(c, m.x, m.y, E, '#fff0b0', fx.tempo > 1.4 ? 80 : 190);
       c.each((q) => { hitFx(c, q, E, { r: 25, heavy: true, n: 18 }); });
       BALLS.forEach((b, i) => { const a = i / 7 * TAU - 1.57; k.shapes(m.x + Math.cos(a) * 26, m.y + Math.sin(a) * 20, { shape: 'twinkle', n: 3, colors: [BALL[b][0], '#ffffff'], speed: 90, ang: a, spread: 0.4, size: 4, delay: E + 20, life: 460 }); });

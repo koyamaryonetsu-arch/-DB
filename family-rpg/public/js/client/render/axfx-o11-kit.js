@@ -198,7 +198,7 @@ function drawDragon(x, p) {
   const w = p.w, len = p.len;
   const H = onCurve(p.C, D);
   p.x = H[0]; p.y = H[1];
-  if (p.glow) { x.globalCompositeOperation = 'lighter'; for (let s = 0; s < len; s += w * 3) { const q = onCurve(p.C, D - s); if (q[0] > -20 && q[0] < 276 && q[1] > -20 && q[1] < 164) softGlow(x, q[0], q[1], w * 1.9, p.glow, e * 0.34); } }
+  if (p.glow) { x.globalCompositeOperation = 'lighter'; for (let s = 0; s < len; s += w * 3) { const q = onCurve(p.C, D - s); if (q[0] > -20 && q[0] < 276 && q[1] > -20 && q[1] < 164) softGlow(x, q[0], q[1], w * 1.5, p.glow, e * 0.42); } }
   if (!body) return;
   x.globalCompositeOperation = p.add ? 'lighter' : 'source-over';
   const step = w * 0.5, sw = (s) => Math.sin(s / (w * 1.9) - p.age / 95) * (p.amp ?? w * 0.22) * clamp01(s / (w * 2));
@@ -279,8 +279,10 @@ function fan(x, p, a) {
   x.beginPath(); for (let i = 0; i < n; i++) { const b = rot + (i / n) * TAU, h = (TAU / n) * 0.24 * (0.7 + hash(i) * 0.8); x.moveTo(p.x, p.y); x.lineTo(p.x + Math.cos(b - h) * r, p.y + Math.sin(b - h) * r); x.lineTo(p.x + Math.cos(b + h) * r, p.y + Math.sin(b + h) * r); x.closePath(); } x.fill();
 }
 Object.assign(O11_FINE, useBack({
-  o11Back(x, p) {
+  o11Back(x, p, t, fx) {
     const e = backEnv(p); if (e <= 0.004) return;
+    // 同じ 背景が もう しっかり 出て いる（ためる 間の ぶん と 重なる 所）→ 2かい かかない
+    if (fx?.parts && fx.parts.some((q) => q !== p && q.kind === 'o11Back' && q.v === p.v && !(q.delay > 0) && (backEnv(q) > e || (backEnv(q) === e && fx.parts.indexOf(q) < fx.parts.indexOf(p))) && backEnv(q) > 0.98)) return;
     const c = scn(p.v), A = SCN.get(p.v);
     // のばさずに そのまま うつす（軽い）
     if (c) { x.globalAlpha = e * (p.a ?? 1); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, 256, 144); if (c.width) { x.drawImage(c, 0, 0, 3, 432, -4, 0, 4, 144); x.drawImage(c, 765, 0, 3, 432, 256, 0, 4, 144); } x.imageSmoothingEnabled = true; }
@@ -293,6 +295,36 @@ Object.assign(O11_FINE, useBack({
   o11BFan(x, p) { const a = envf(p, 160, 260) * (p.a ?? 0.35); if (a > 0.01) fan(x, p, a); },
   o11BGlow(x, p, t, fx) { if (p.ask && p.lit === undefined) p.lit = fx?.guard ? fx.guard.take() : true; const a = envf(p, 160, 260) * (p.a ?? 0.6) * (p.lit === false ? 0.2 : 1); if (a > 0.01) { x.globalCompositeOperation = 'lighter'; softGlow(x, p.x, p.y, p.r * (1 + 0.06 * Math.sin(p.age / 90)), p.color, a); } },
 }));
+
+// ── 幻の 仕上げ（幻の 職業の 大技だけ）: 虹と 金の ふち・足もとの 紋章の わ
+art('gen_ring', 220, 220, (x) => {
+  const C = (r, w, a = 1) => { x.globalAlpha = a; L(x, el(0, 0, r), '#ffc23a', w); };
+  C(106, 2.4); C(100, 0.9, 0.8); C(78, 1.6); C(74, 0.7, 0.7); C(44, 1.4, 0.9); x.globalAlpha = 1;
+  for (let i = 0; i < 24; i++) at(x, 0, 0, 1, () => { if (i % 3 === 0) F(x, starP(0, -89, 8), '#ffd05a'); else L(x, P('M-4 -86 L4 -86 M-4 -90 L4 -90 M0 -94 L0 -83'), '#ffb52a', 1.4); }, i * TAU / 24);
+  for (const r of [0, TAU / 10]) L(x, starP(0, 0, 73, 0.382, 5, r), r ? 'rgba(255,180,60,0.6)' : '#ffc84a', r ? 1 : 1.8); for (let i = 0; i < 12; i++) at(x, 0, 0, 1, () => F(x, P('M0 -58 L3 -52 L0 -46 L-3 -52 Z'), '#ffb52a'), i * TAU / 12);
+}, 2);
+// ふちの 虹と 金の かざり（まん中は あいて いる）
+art('gen_edge', 256, 144, (x) => {
+  x.translate(-128, -72);
+  const g = x.createLinearGradient(0, 0, 256, 144); ['#ffd84a', '#ff8ab8', '#b88aff', '#6ac8ff', '#7af0b0', '#ffe27a', '#ffb04a'].forEach((c, i) => g.addColorStop(i / 6, c));
+  for (let i = 0; i < 9; i++) { x.globalAlpha = 0.34 * (1 - i / 9) ** 2; x.strokeStyle = g; x.lineWidth = 2; x.strokeRect(i * 1.6 + 1, i * 1.6 + 1, 254 - i * 3.2, 142 - i * 3.2); }
+  x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = 1.5; x.strokeRect(0.9, 0.9, 254.2, 142.2);
+  for (const [a, b, sx, sy] of [[0, 144, 1, -1], [256, 144, -1, -1], [0, 0, 1, 1], [256, 0, -1, 1]]) { x.save(); x.translate(a, b); x.scale(sx, sy); const q = P('M2 26 Q3 9 9 5 Q15 2 30 2 M2 18 Q9 17 11 11 Q17 9 20 2 M5 24 Q12 25 13 19 M24 5 Q25 12 19 13'); L(x, q, 'rgba(90,40,10,0.7)', 2.6); L(x, q, '#ffe08a', 1.4); S(x, starP(8, 8, 5), '#ffd83a', { d: 0.8, lw: 0.8 }); x.restore(); }
+}, 3);
+O11_FINE.o11Edge = (x, p) => {
+  const e = envf(p, 260, 360) * (p.a ?? 1), c = e > 0.01 && spr('gen_edge'); if (!c) return;
+  // ふちだけ うつす（まん中は とうめいなので かかない）
+  x.globalAlpha = e * (0.82 + 0.18 * Math.sin(p.age / 130)); const R3 = 3; x.imageSmoothingEnabled = false; for (const [a, b, w, h] of [[0, 0, 32, 28], [224, 0, 32, 28], [0, 116, 32, 28], [224, 116, 32, 28], [32, 0, 192, 12], [32, 132, 192, 12], [0, 28, 12, 88], [244, 28, 12, 88]]) x.drawImage(c, a * R3, b * R3, w * R3, h * R3, a, b, w, h);
+  x.imageSmoothingEnabled = true;
+  // ふちを 走る 光
+  x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const u = (p.age / 1500 + i / 4) % 1 * 800, q = u < 256 ? [u, 1] : u < 400 ? [255, u - 256] : u < 656 ? [656 - u, 143] : [1, 800 - u]; softGlow(x, q[0], q[1], 13, i % 2 ? '#fff6c8' : '#ffd8f0', e * 0.9); }
+};
+O11_FINE.o11Ring = () => {};
+AX_BACK.o11Ring = (x, p) => {
+  const e = envf(p, 200, 420) * (p.a ?? 0.8), c = e > 0.01 && spr('gen_ring'); if (!c) return;
+  const k = easeOut(clamp01(p.age / 300)), k2 = 1 + clamp01((p.age - p.hit) / 300) * 0.35;
+  for (const [s, dir, a] of [[1, 1, 1], [0.5, -1.7, 0.85]]) { x.save(); x.translate(p.x, p.y); x.scale(1, 0.27); x.rotate(dir * p.age / 900); x.globalAlpha = e * a; const w = 220 * p.s * s * (0.3 + 0.7 * k) * k2; x.drawImage(c, -w / 2, -w / 2, w, w); x.restore(); }
+};
 
 // 光の 絵（64ドット）を 大きく のばしても なめらかに
 for (const T of [O11_FINE, AX_BACK]) for (const k of Object.keys(T)) if (k.startsWith('o11')) { const f = T[k]; T[k] = (x, p, t, fx) => { x.imageSmoothingEnabled = true; f(x, p, t, fx); x.imageSmoothingEnabled = false; }; }
@@ -312,7 +344,7 @@ export function dragon(c, pal, ctrl, o = {}) { const C = curve(ctrl); const len 
 export const bez = (x0, y0, cx, cy, x1, y1, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]; });
 // 大きな 当たりの 時の やわらかい 光（全面の 白い 光の かわり。目に やさしい。続けて 光る 時は render/flashguard.js に きいて うすく する）
 // 速い 設定では 光と 光の 間が つまるので、大きな 光を うすく する
-const calm = (c) => (c.fx.tempo > 1.4 ? 0.12 : 1);
+export const calm = (c) => (c.fx.tempo > 1.4 ? 0.12 : 1);
 export const bloom = (c, x, y, delay, color = '#fff4d8', r = 170) => { bglow(c, x, y, r, color, { delay, life: 460, fin: 60, fout: 380, a: 0.58 * calm(c), ask: true }); c.fx.glow(x, y, { color, r: r * 0.55, delay, life: 300, alpha: 0.6 * calm(c) }); };
 // もこもこの 爆発（fire・smoke・white・dark・pink・aqua … axfx-o11-art-base.js の puff_〜）
 export function puffs(c, x, y, o = {}) {
@@ -320,18 +352,26 @@ export function puffs(c, x, y, o = {}) {
   for (let i = 0; i < n; i++) { const a = rnd(0, TAU), q = Math.sqrt(hash(i * 3.7 + 1)) * r, px = x + Math.cos(a) * q, py = y + Math.sin(a) * q * sy, z = s * rnd(0.7, 1.25); sprite(c, `puff_${v}`, { behind: o.behind, keys: [[0, lerp(x, px, 0.3), lerp(y, py, 0.3), z * 0.25], [150, px, py, z, 0, 1, 'out'], [life, px + (px - x) * 0.25, py - rise, z * 1.2, 0.4, 1, 'lin']], life, fin: 20, fout: life * 0.55, delay: delay + i * gap, ph: i }); }
 }
 export const nOf = (c, n) => (c.n > 1 ? Math.max(2, Math.round((n * 1.7) / c.n)) : n);
+// 幻の 仕上げを のせる（H … いちばん 大きな 当たり）: はじめから ふちが 虹と 金に 光り、当たりの 前に 紋章の わが ひろがり、当たりで 金の 星が 画面 いっぱいに、あとに 金の 光が ふる
+export function phantom(c, H, o = {}) {
+  const x = o.x ?? 128, y = 123, cols = o.cols || ['#ffffff', '#ffe8a0', '#ffd23a'], quiet = c.fx.tempo > 1.4;
+  put(c, 'o11Edge', { x: 128, y: 72, life: c.len });
+  put(c, 'o11Ring', { x, y, s: c.all || c.party ? 1.12 : 0.92, hit: 340, delay: Math.max(0, H - 340), life: Math.min(c.len - H + 330, 1000), back: true, a: quiet ? 0.5 : 0.85 });
+  for (let i = 0; i < 14; i++) { const a = -Math.PI * (0.03 + i / 14 * 0.96), r = 104 + hash(i * 3) * 50, z = 0.55 + hash(i) * 0.5; sprite(c, i % 5 === 2 ? 'crest' : 'star', { keys: [[0, x, 96, 0.2, 0], [330, x + Math.cos(a) * r, 98 + Math.sin(a) * r * 0.66, z * (i % 5 === 2 ? 0.7 : 1.1), 4 * (i % 2 ? 1 : -1), 1, 'out'], [800, x + Math.cos(a) * r * 1.12, 122 + Math.sin(a) * r * 0.5, z * 0.8, 7 * (i % 2 ? 1 : -1), 1, 'in']], delay: H + 10 + (i % 4) * 14, life: Math.min(740, c.len - H - 40), fin: 20, fout: 320 }); }
+  for (let i = 0; i < 12; i++) c.fx.twinkle(10 + hash(i + 7) * 236, 14 + hash(i + 2) * 84, { color: cols[i % 3], size: 5 + hash(i) * 5, delay: H + 160 + i * 34, life: 420, vy: 26 });
+}
 // 敵の 足もと
 export const footY = (t) => (t.foot ? t.foot : Math.min(126, t.y + (t.h || 32) / 2));
 const burstOf = (col) => { const [r, g, b] = hex(col); const m = Math.max(r, g, b), n = Math.min(r, g, b); if (m - n < 30) return 'burst_white'; if (r === m) return b > g + 30 ? 'burst_pink' : g > 150 ? 'burst' : 'burst_red'; if (g === m) return 'burst_green'; return r > g ? 'burst_violet' : 'burst_blue'; };
 // あたり（白い 光・火花・わ）。どの 技も さいごは これ＋ 自分の 絵
 export function hitFx(c, t, delay, o = {}) {
   const { r = 20, cols = ['#ffffff', '#fff6b0', '#ffd23a'], heavy = false, n = 16 } = o, { k, fx } = c;
-  fx.glow(t.x, t.y, { color: cols[2] || cols[1], r: r * 2.2 * c.sz, delay, life: 340, alpha: 0.85 });
+  fx.glow(t.x, t.y, { color: cols[2] || cols[1], r: r * (calm(c) < 1 ? 1.3 : 2.2) * c.sz, delay, life: 340, alpha: calm(c) < 1 ? 0.5 : 0.85 });
   fx.impact(t.x, t.y, { r: r * c.sz, color: cols[0], delay });
   sprite(c, burstOf(cols[2] || cols[1]), { keys: [[0, t.x, t.y, 0.4], [80, t.x, t.y, r / 12 * c.sz, 0.2, 1, 'out'], [230, t.x, t.y, r / 11 * c.sz, 0.3]], life: 240, fin: 10, fout: 150, delay });
   fx.sparks(t.x, t.y, { colors: cols, n: nOf(c, n), speed: heavy ? 190 : 140, delay, life: 460, len: 7, g: 70 });
   k.shockwave(t.x, t.y, { r0: r * 0.4, r1: r * 2.7, color: cols[1], w: heavy ? 2.6 : 1.8, delay: delay + 10, life: 360 });
-  if (heavy) fx.hitStop(260, delay, 2.2);
+  if (heavy) fx.hitStop(260, delay, calm(c) < 1 ? 0.8 : 2.2);
 }
 // 味方の らんへ 光が わたる（画面の 下の はし。いる 人の 所だけ）
 export const partyXs = (c) => (c.allyPts?.length ? c.allyPts.map((p) => p.x) : [0, 1, 2, 3].map((i) => c.W / 2 + (i - 1.5) * 58));

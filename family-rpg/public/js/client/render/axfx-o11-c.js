@@ -73,7 +73,7 @@ export const O11_C = {
     play(fx, c) {
       const { k } = c, H = c.hit;
       back(c, 'butai');
-      for (let i = 0; i < 4; i++) stream(c, coil(128, 132, 14, 104 - i * 10, 40, 1.6, i * 1.57), { behind: i < 2, cols: ['#1f9a7a', '#8af0c8', '#ffffff'], w: 5, grow: 620, tail: 190, life: 900, fout: 240, delay: 40 + i * 90, ease: 'io', a: 0.75 });
+      for (let i = 0; i < 3; i++) stream(c, coil(128, 132, 14, 104 - i * 10, 40, 1.6, i * 2.1), { behind: i < 2, cols: ['#1f9a7a', '#8af0c8', '#ffffff'], w: 5, grow: 620, tail: 190, life: 900, fout: 240, delay: 40 + i * 90, ease: 'io', a: 0.75 });
       // 竜が まきつく → 正面で とまって ほえる
       dragon(c, 'wind', [[-40, 120], [60, 132], [200, 126], [226, 88], [120, 66], [34, 74], [60, 36], [140, 26], [196, 44], [172, 66]], { behind: true, w: 17, len: 330, travel: H + 40, life: c.len - 80, d1: 560, ease: 'io', glow: '#5affb8', fout: 320, amp: 3 });
       // 霊丸 2つ
@@ -136,7 +136,7 @@ export const O11_C = {
       k.speedLines(m.x, m.y, { color: '#e8d0ff', n: 26, r0: 24, r1: 200, delay: H - 120, life: 300 });
       const E = H + 80;
       dome(c, m.x, 128, c.all ? 146 : 112, ['#6a2ae0', '#c89aff', '#ffffff'], { delay: E, life: 460, fout: 340, sy: 0.75 });
-      puffs(c, m.x, 98, { behind: true, v: 'dark', n: 10, r: 104, s: 1.5, sy: 0.4, delay: E, life: 740, rise: 34 }); puffs(c, m.x, 104, { behind: true, v: 'gold', n: 7, r: 84, s: 1.1, sy: 0.4, delay: E + 60, life: 640, rise: 28 });
+      puffs(c, m.x, 98, { behind: true, v: 'dark', n: 7, r: 104, s: 1.5, sy: 0.4, delay: E, life: 740, rise: 34 }); puffs(c, m.x, 104, { behind: true, v: 'gold', n: 5, r: 84, s: 1.1, sy: 0.4, delay: E + 60, life: 640, rise: 28 });
       bloom(c, m.x, 90, E, '#e0b0ff', 200); quakeFx(c, m.x, 126, { col: '#ffe08a', delay: E, h: 28, r: 160 });
       k.shockwave(m.x, m.y, { r0: 10, r1: 200, color: '#ffe08a', w: 4, delay: E, n: 2, gap: 120, life: 560 });
       c.each((t, i, d) => hitFx(c, t, H + d, { r: 26, cols: ['#ffffff', '#ffe8a0', '#a05aff'], heavy: i === 0, n: 18 }));

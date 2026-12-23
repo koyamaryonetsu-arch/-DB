@@ -34,4 +34,9 @@ export const SFX_AX_O11 = {
   ax_o11_amanogawa: (a, T) => { taiko(T, 0); taiko(T, 0.14); kira(T, 0.2, 0.05); a.noise(0.45, { vol: 0.35, type: 'bandpass', from: 500, to: 2600, q: 0.6, delay: 0.35 }); },
   ax_o11_ryujinken: (a, T) => { roar(a, T, 0, 0.12); for (let i = 0; i < 3; i++) zan(a, 0.42 + i * 0.1, 0.24); },
   ax_o11_fuushin: (a, T) => { taiko(T, 0.3, 0.2); taiko(T, 0.42, 0.2); taiko(T, 0.54, 0.2); arp(T, [659, 784, 880, 1047, 1175, 1319], 0.07, { vol: 0.05, type: 'triangle', dur: 0.24, delay: 0.1 }); a.noise(0.3, { vol: 0.2, type: 'bandpass', from: 700, to: 2600, q: 1, delay: 0.1 }); },
+  // ── 短い 版
+  ax_o11_kakato: (a, T) => { T(1600, 0.2, { vol: 0.05, type: 'saw', slide: 400, delay: 0.2 }); a.noise(0.06, { vol: 0.45, type: 'highpass', from: 2500, to: 2500, delay: 0.4 }); a.noise(0.34, { vol: 0.4, from: 900, to: 40, delay: 0.44 }); },
+  ax_o11_ninotachi: (a) => { zan(a, 0.3, 0.32); zan(a, 0.5, 0.4); },
+  ax_o11_kakuho: (a, T) => { for (let i = 0; i < 2; i++) T(i % 2 ? 1040 : 780, 0.2, { vol: 0.06, type: 'square', slide: i % 2 ? 780 : 1040, delay: i * 0.2 }); don(a, T, 0.4, 0.45); },
+  ax_o11_rocket: (a, T) => { a.noise(0.5, { vol: 0.35, type: 'bandpass', from: 200, to: 2400, q: 0.7 }); T(110, 0.45, { vol: 0.12, type: 'saw', slide: 520 }); don(a, T, 0.44, 0.45); },
 };

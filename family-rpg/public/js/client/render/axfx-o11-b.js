@@ -67,7 +67,7 @@ export const O11_B = {
       for (let i = 0; i < 8; i++) {
         const s = i % 2 ? 1 : -1, r = Math.floor(i / 2), t = c.targets[i % c.n], bx = m.x + s * (44 + r * 24), d0 = 250 + i * 46, hitAt = H - 40 + i * 62;
         // のぼる（敵の うしろ）→ おりて くる（手前）
-        dragon(c, pals[i], [[bx, 160], [bx + s * 14, 110], [bx - s * 8, 60], [bx + s * 10, 10], [bx, -60]], { behind: true, w: 8.5, len: 88, travel: hitAt - d0 - 120, life: hitAt - d0 - 100, delay: d0, d1: 300, ease: 'in', glow: gl[pals[i]], fin: 60, fout: 60 });
+        if (i < 6) dragon(c, pals[i], [[bx, 160], [bx + s * 14, 110], [bx - s * 8, 60], [bx + s * 10, 10], [bx, -60]], { behind: true, w: 8.5, len: 88, travel: hitAt - d0 - 120, life: hitAt - d0 - 100, delay: d0, d1: 300, ease: 'in', glow: gl[pals[i]], fin: 60, fout: 60 });
         dragon(c, pals[i], [[m.x + s * (60 + r * 30), -50], [m.x + s * (74 + r * 22), 16], [m.x + s * (40 + r * 10), 60], [t.x, t.y], [t.x - s * 20, t.y + 90]], { w: 12, len: 130, travel: 520, life: 560, delay: hitAt - 300, d1: 330, ease: 'lin', glow: gl[pals[i]], fin: 30, fout: 80 });
         fx.sparks(t.x, t.y, { colors: ['#ffffff', gl[pals[i]]], n: 6, speed: 150, delay: hitAt, life: 380, len: 8 });
         if (i % 2 === 0) puffs(c, t.x, t.y, { v: 'fire', n: 3, r: 18, s: 0.8, delay: hitAt, life: 420, gap: 10 });
@@ -95,8 +95,9 @@ export const O11_B = {
       k.bolt(gx - 40, 8, gx - 60, 118, { w: 1.8, color: '#ffd8e8', glow: '#ff3a5a', delay: 460, life: 260 }); k.bolt(gx + 40, 8, gx + 64, 118, { w: 1.8, color: '#ffd8e8', glow: '#ff3a5a', delay: 620, life: 260 });
       // 赤い 光の 川が とびらから 敵へ
       c.each((t, i, d) => k.beam(gx, gy + 4, t.x, t.y, { w: c.all ? 11 : 17, color: '#ff4a3a', glow: '#ff2a4a', core: '#fff0d0', delay: H - 150 + d, life: 420, burst: false }));
+      fx.glow(gx, gy + 6, { color: '#ff5a4a', r: 96, delay: H - 170, life: 420, alpha: 0.7 }); fx.glow(gx, gy + 6, { color: '#fff4d8', r: 56, delay: H - 150, life: 360, alpha: 1 });
       dome(c, m.x, 128, c.all ? 142 : 104, ['#d8122a', '#ff7a2a', '#fff4d0'], { delay: H, life: 440, fout: 330, sy: 0.72 });
-      puffs(c, m.x, 100, { v: 'red', n: 11, r: 100, s: 1.5, sy: 0.4, delay: H + 10, life: 760, rise: 34, behind: true }); puffs(c, m.x, 116, { v: 'fire', n: 6, r: 88, s: 0.8, sy: 0.15, delay: H + 60, life: 480, rise: 18 });
+      puffs(c, m.x, 100, { v: 'red', n: 9, r: 100, s: 1.45, sy: 0.4, delay: H + 10, life: 760, rise: 34, behind: true }); puffs(c, m.x, 116, { v: 'fire', n: 4, r: 88, s: 0.8, sy: 0.15, delay: H + 60, life: 480, rise: 18 });
       quakeFx(c, m.x, 126, { col: '#ff9a7a', delay: H, h: 28, r: 160 });
       k.speedLines(gx, gy, { color: '#ffd0c0', n: 24, r0: 30, r1: 200, delay: H - 60, life: 340 });
       bloom(c, m.x, 90, H, '#ff8a6a', 200); k.shockwave(m.x, m.y, { r0: 20, r1: 190, color: '#ff8a7a', w: 4, delay: H + 20, n: 2, gap: 130, life: 520 });
