@@ -34,6 +34,8 @@ import { AX_TIME_O7, AX_SKILLS_O7, AX_FAMILIES_O7 } from './data/ax-time-o7.js';
 import { AX_TIME_O8, AX_SKILLS_O8, AX_FAMILIES_O8 } from './data/ax-time-o8.js';
 // 第137回 F: 幻・伝説の いちばん 強い 技（o11）
 import { AX_TIME_O11, AX_SKILLS_O11, AX_FAMILIES_O11 } from './data/ax-time-o11.js';
+// 第137回 G: 伝説の職業（22）の いちばん 強い 技
+import { AX_TIME_O12, AX_SKILLS_O12, AX_FAMILIES_O12 } from './data/ax-time-o12.js';
 
 // 段階（B 基本・A 上級・S 超級・L 伝説）
 export const AX_TIERS = ['basic', 'advanced', 'super', 'legend'];
@@ -96,7 +98,7 @@ export const AX_LOCK_BASE = 1000;
 // 大技の 前に 見せる もの（クライアントと おなじ 数）: 合体技の カットイン（人数ごと）・ひらめきの 電球
 export const AX_DUAL_CUT_MS = { 2: 1000, 3: 1300, 4: 1600 };
 export const AX_HIRA_PRE_MS = 700;
-export const AX_GROUP_IDS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8', 'o9', 'o10', 'o11'];
+export const AX_GROUP_IDS = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8', 'o9', 'o10', 'o11', 'o12'];
 // anim の なまえ: アニメの 大技（g1〜g6）は ax_〜、もとからの 技（o1〜o6。第49回）は ox_〜
 export const AX_ANIM_RE = /^(ax|ox)_[a-z0-9_]+$/;
 export const axIsAxName = (anim) => typeof anim === 'string' && /^(ax|ox)_/.test(anim);
@@ -174,6 +176,7 @@ axAddTimes('o9', AX_TIME_O9, AX_SKILLS_O9, AX_FAMILIES_O9);
 axAddTimes('o7', AX_TIME_O7, AX_SKILLS_O7, AX_FAMILIES_O7);
 axAddTimes('o8', AX_TIME_O8, AX_SKILLS_O8, AX_FAMILIES_O8);
 axAddTimes('o11', AX_TIME_O11, AX_SKILLS_O11, AX_FAMILIES_O11);
+axAddTimes('o12', AX_TIME_O12, AX_SKILLS_O12, AX_FAMILIES_O12);
 
 export const axTimeOf = (anim) => (typeof anim === 'string' && AX_TIME[anim]) || null;
 export const axGroupOf = (anim) => OWNER[anim] || null;

@@ -312,3 +312,6 @@ useAxGroup('o8', AX_O8, AX_O8_FINE);
 // 第137回 F: 幻・伝説の いちばん 強い 技（o11）
 import { AX_O11, AX_O11_FINE } from './axfx-o11.js';
 useAxGroup('o11', AX_O11, AX_O11_FINE);
+// 第137回 G: 伝説の職業（22）の いちばん 強い 技
+import { AX_O12, AX_O12_FINE } from './axfx-o12.js';
+useAxGroup('o12', AX_O12, AX_O12_FINE);
