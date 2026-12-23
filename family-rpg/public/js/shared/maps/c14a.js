@@ -88,15 +88,15 @@ const base = (id, name, kind, t, extra) => ({
   npcs: [], chests: [], signs: [], warps: [], triggers: [], actions: [], sparkles: [], roofs: [], links: [], labels: [],
   areaName: () => name, spawnCounts: {}, noExplore: true, c9dShowAll: true, zoneAt: () => 'safe:c14a', dark: false, ...extra,
 });
-// 谷の まわりは 海で なく 霧（2.5D … 雲の海の タイル・2D … 白っぽい 色）
-const FOG_AROUND = { outside: 'cloud', bg2d: '#dfe6f2', sky3d: { bg: '#e6ecf6' } };
+// 谷の まわりは 海で なく、足もとに ひろがる 霧（え は client/render/fog-sea.js。外の 遠くも 霧）
+const FOG_AROUND = { outside: 'cloud', bg2d: '#e9eef8', sky3d: { bg: '#e9eef8', fog: 0xe4ebf6 }, fogSea: { tiles: [T.C14A_MIST] } };
 const at = (rows) => (x, y) => rows[y]?.[x];
 const finish = (m) => { m.gateAt = new Map(m.gates.map((g) => [g.y * m.w + g.x, g])); };
 const act = (m, x, y, script, show) => m.actions.push({ x, y, script, ...(show ? { show } : {}) });
 
 // ───── 谷の 道（フィールド）─────
-const ROAD_LEGEND = { M: T.C14A_CLIFF, F: T.C14A_MIST, '~': T.C14A_MIST_THIN, '.': T.C14A_GRASS, ',': T.C14A_FLOWER, '"': T.C14A_TALLGRASS, '=': T.C14A_ROAD, m: T.C14A_MARKER, p: T.C14AX_POST4, b: T.C14AX_SEAT, c: T.C14A_GRASS };
-const ROAD_WALK = new Set(['.', ',', '"', '=', 'c', '~']);
+const ROAD_LEGEND = { M: T.C14A_CLIFF, F: T.C14A_MIST, '.': T.C14A_GRASS, ',': T.C14A_FLOWER, '"': T.C14A_TALLGRASS, '=': T.C14A_ROAD, m: T.C14A_MARKER, p: T.C14AX_POST4, b: T.C14AX_SEAT, c: T.C14A_GRASS };
+const ROAD_WALK = new Set(['.', ',', '"', '=', 'c']);
 function buildRoad() {
   const rows = ROAD_ROWS14A;
   const t = parseRows16(rows, ROAD_LEGEND);
@@ -108,6 +108,7 @@ function buildRoad() {
   P.miles.forEach((p, i) => act(m, p.x, p.y, `c14a_mile${i + 1}`));
   act(m, P.post.x, P.post.y, 'c14a_post');
   for (const p of P.bench) act(m, p.x, p.y, 'c14a_bench');
+  m.fogSea = { ...m.fogSea, clear: [...P.bench, ...P.miles, P.post] };
   // 魔物（出入り口・石の いすの まわりは 出ない）
   const quiet = [P.arrive, ...P.north, ...P.south, P.townBack];
   m.zoneAt = (x, y) => (ROAD_WALK.has(at(rows)(x, y)) && !near(quiet, x, y, 3) && !near(P.bench, x, y, 2) ? tableOr(C14A_TABLE.road, 'safe:wait') : 'safe:c14a');

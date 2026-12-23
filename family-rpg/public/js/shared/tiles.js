@@ -1077,7 +1077,7 @@ def(T.C13D_TABLE_SE, 'c13d_table_se', { solid: true, talkThrough: true, mapColor
 def(T.C13D_WINDOW, 'c13d_window', { solid: true, talkThrough: true, mapColor: '#9ad0f0' }); // 円い 部屋の 窓（湖が 見える）
 def(T.C13D_RUG, 'c13d_rug', { mapColor: '#a85a8a' }); // 四つの 色の じゅうたん
 // 第4部 第3章 第1幕「霧の向こう」（第140回 C。981〜1040）
-def(T.C14A_MIST, 'c14a_mist', { solid: true, anim: true, mapColor: '#dfe4f0' }); // 谷の 白い 霧（通れない。2コマ）
+def(T.C14A_MIST, 'c14a_mist', { solid: true, mapColor: '#dfe4f0' }); // 谷の 白い 霧（通れない。え は render/fog-sea.js が マップの 形に 合わせて かく … map.fogSea）
 def(T.C14A_MIST_THIN, 'c14a_mist_thin', { anim: true, mapColor: '#cfd6e2' }); // うすい 霧の 地面（歩ける。2コマ）
 def(T.C14A_GRASS, 'c14a_grass', { mapColor: '#8fae7c' }); // 谷の 草（うすい みどり）
 def(T.C14A_TALLGRASS, 'c14a_tallgrass', { mapColor: '#a8a870' }); // のびた 草（まいて いない 麦。歩ける）
