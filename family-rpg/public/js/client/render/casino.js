@@ -157,7 +157,7 @@ export function symbolCanvas(id) {
     const k = Math.min(56 / src.width, 56 / src.height);
     const w = Math.round(src.width * k), h = Math.round(src.height * k);
     x.drawImage(src, Math.round((64 - w) / 2), Math.round((64 - h) / 2) + 2, w, h);
-    finer(symCache, id, 64, 64, (y, m) => putMini(y, m, 32, 34, 58));
+    finer(symCache, id, 64, 64, (y, m) => putMini(y, m, 32, 32, 64));
   } else {
     const art = SYMBOL_ART[id];
     const p = new Painter(16, 16);
