@@ -58,7 +58,7 @@ export function rouletteUI(game, data) {
     // ───── 円ばん ─────
     const cv = el('canvas', { class: 'rl-wheel', width: W, height: W });
     const ctx = cv.getContext('2d');
-    const msg = el('div', { class: 'cs-msg rl-msg', text: 'チップを選んで、かけたい所をタップ！\nいくつでもかけられるよ。' });
+    const msg = el('div', { class: 'cs-msg rl-msg', text: 'チップを選んで、\nかけたい所をタップ！\nいくつでもかけられるよ。' });
     const histEl = el('div', { class: 'rl-hist' });
     const wrap = el('div', { class: 'rl-wheelwrap' }, cv, histEl);
     const totalEl = el('div', { class: 'rl-total' });
@@ -67,7 +67,7 @@ export function rouletteUI(game, data) {
     const undoBtn = el('button', { class: 'btn rl-small', text: '一つもどす', onclick: () => undoBet() });
     const clearBtn = el('button', { class: 'btn rl-small', text: '全部もどす', onclick: () => clearBets() });
     const againBtn = el('button', { class: 'btn rl-small', text: 'まえと同じ', onclick: () => sameAgain() });
-    const help = el('div', { class: 'detail rl-help', text: `数字は36倍・数と数の間は18倍・4つの数の角は9倍・赤／黒・きすう／ぐうすう・1〜18／19〜36は2倍・12ずつは3倍。\n0が出ると、0の数字いがいは、外れ。1回に${fmt(maxTotal)}枚までかけられる。` + (game.input.touch ? '' : '\n十字キー: 選ぶ／Z: チップをおく・決定／X: 閉じる') });
+    const help = el('div', { class: 'detail rl-help', text: `数字は36倍・数と数の間は18倍・4つの数の角は9倍・12ずつは3倍・ほかは2倍。\n0が出ると、0の数字いがいは外れ。1回に${fmt(maxTotal)}枚まで。` + (game.input.touch ? '' : '\n十字キー: 選ぶ／Z: チップをおく・決定／X: 閉じる') });
     // 「間・角にかける」は 表の あいている 所（よこ: 0 の 下・たて: 0 の 右）
     const midBtn = el('button', { class: 'rl-midbtn', 'aria-label': '間・角にかける', onclick: () => setMid(!midMode) }, el('span', { text: '間・角に' }), el('span', { text: 'かける' }));
     const wheelBox = el('div', { class: 'win rl-left' },
@@ -128,13 +128,14 @@ export function rouletteUI(game, data) {
     };
     const setMid = (on) => {
       if (spinning) return;
+      stopFx();
       midMode = on;
       table.classList.toggle('mid', on);
       for (const z of zones) z.b.classList.toggle('no-pad', !on);
       if (!on) cover([]);
       layoutZones();
       game.audio.sfx('cursor');
-      msg.textContent = on ? '数と数の間（18倍）や、\n4つの数の角（9倍）をタップ！' : 'チップを選んで、かけたい所をタップ！\nいくつでもかけられるよ。';
+      msg.textContent = on ? '数と数の間（18倍）や、\n4つの数の角（9倍）をタップ！' : 'チップを選んで、\nかけたい所をタップ！\nいくつでもかけられるよ。';
       render();
     };
     const tableBox = el('div', { class: 'win rl-right' }, table, help);
@@ -172,6 +173,7 @@ export function rouletteUI(game, data) {
     };
     const place = (key) => {
       if (spinning) return;
+      stopFx();
       if (hit !== null) { hit = null; hitKeys = []; }
       const t = total();
       if (!bets[key] && Object.keys(bets).length >= ROULETTE_MAX_SPOTS) {
@@ -213,6 +215,7 @@ export function rouletteUI(game, data) {
     };
     const sameAgain = () => {
       if (!last) return;
+      stopFx();
       const need = Object.values(last).reduce((a, x) => a + x, 0);
       if (need > coins) {
         game.audio.sfx('buzz');
@@ -304,7 +307,7 @@ export function rouletteUI(game, data) {
         const level = winLevel(res.win / res.bet, { big: 4, jackpot: 20 });
         anim.win = level === 'tiny' ? 1 : level === 'small' ? 2 : 3;
         const title = { tiny: '', small: '当たり！', big: '大当たり！', jackpot: 'ジャックポット！' }[level];
-        celebrate(game, { level, title, sub: `${res.n}（${col}）コイン${fmt(res.win)}枚！` });
+        celebrate(game, { level, title, sub: `${res.n}（${col}）コイン${fmt(res.win)}枚`, at: msg });
         countUp(sh, coins, res.coins, () => game.audio.sfx('coin'));
       } else {
         msg.textContent = `${res.n}（${col}）…\nざんねん、外れ。`;
@@ -638,12 +641,13 @@ function ensureRouletteStyle() {
   .rl-left { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto auto auto auto; align-items: center; overflow: visible; }
   .rl-wheelwrap { grid-row: 1 / span 3; width: 100%; max-width: 190px; justify-self: center; }
   .rl-msg { grid-column: 2; font-size: 0.85em; min-height: 3.6em; }
-  .rl-chips { grid-column: 2; }
+  .rl-chips { grid-column: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25em; width: 100%; }
+  .rl-chips > span { display: none; }
   .rl-acts { grid-column: 2; }
   .rl-acts2 { grid-column: 1 / span 2; }
-  .rl-chips .rl-chip { min-width: 2.9em; padding-left: 0.3em; padding-right: 0.3em; }
+  .rl-chips .rl-chip { min-width: 0; padding-left: 0; padding-right: 0; font-size: 0.8em; letter-spacing: -0.03em; white-space: nowrap; }
   .rl-spin.cs-big { min-width: 5em; min-height: 46px; }
-  .rl-table { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(13, minmax(30px, 1fr)); min-height: 0; }
+  .rl-table { flex: 1 0 auto; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(13, minmax(30px, 1fr)); min-height: 0; }
   .rl-cell { grid-row: var(--vr) / span var(--vrs); grid-column: var(--vc) / span var(--vcs); }
   .rl-midbtn { grid-row: 1; grid-column: 5; writing-mode: horizontal-tb; flex-direction: column; line-height: 1.2; font-size: 0.72em; }
   .rl-midbtn span { display: block; }

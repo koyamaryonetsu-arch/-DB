@@ -51,6 +51,22 @@ export const SLOT_PAYS = [
   { id: 'cherry1', line: ['cherry', null, null], mult: 1, name: 'チェリーが1つ（コインがもどる）' },
 ];
 
+// 第141回: 窓を 開いた ときの リールの 位置（まだ 回していないのに そろって 見えない ように する）
+//   見えている 3つの 行の どれも 当たりに ならず、横に 3つ おなじ 絵がらも ならばない 所を えらぶ
+export function openStops(reels = REELS, pays = SLOT_PAYS) {
+  const pos = reels.map((strip, i) => (i * 7 + 3) % strip.length);
+  const at = (i, d) => reels[i][(((pos[i] + d) % reels[i].length) + reels[i].length) % reels[i].length];
+  const bad = () => [-1, 0, 1].some((d) => {
+    const row = reels.map((_, i) => at(i, d));
+    return row.every((x) => x === row[0]) || pays.some((p) => p.line.every((sym, i) => sym === null || sym === row[i]));
+  });
+  for (let k = 0; k < reels[0].length * reels[1].length && bad(); k++) {
+    pos[0] = (pos[0] + 1) % reels[0].length;
+    if (pos[0] === 3) pos[1] = (pos[1] + 1) % reels[1].length;
+  }
+  return pos;
+}
+
 // まん中の 列の 目 → 役（なければ null）
 export function slotPay(line) {
   for (const p of SLOT_PAYS) {
