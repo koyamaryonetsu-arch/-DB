@@ -9,9 +9,9 @@ import { SUGOROKU_STAIRS, SUGOROKU_HALL_STAIRS } from '../public/js/shared/maps/
 import { MAPS } from '../public/js/shared/maps/index.js';
 
 test('第57回: スロットの 当たりは 役の 表から 形を 探す（サーバーの 当たりに line が ない）', () => {
-  const js = readFileSync(new URL('../public/js/client/ui/casino.js', import.meta.url), 'utf8');
+  const js = readFileSync(new URL('../public/js/client/render/slot-machine.js', import.meta.url), 'utf8'); // 第141回: 台の 絵は ここへ
   assert.ok(!/fx\.pay\.line\.map/.test(js), 'fx.pay.line を そのまま 使わない');
-  assert.match(js, /SLOT_PAYS\.find\(\(x\) => x\.id === fx\.pay\.id\)/);
+  assert.match(js, /SLOT_PAYS\.find\(\(p\) => p\.id === fx\.pay\.id\)/);
   const srv = readFileSync(new URL('../public/js/shared/world/casino.js', import.meta.url), 'utf8');
   assert.match(srv, /pay: pay \? \{ id: pay\.id, name: pay\.name, mult: pay\.mult \}/, 'サーバーの 形は id・name・mult');
 });

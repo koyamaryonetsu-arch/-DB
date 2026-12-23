@@ -5,7 +5,6 @@ import { el, toast, confirmBox } from './dom.js';
 import { qvScreen, qvTitles } from '../../shared/data/quests-v2.js';
 
 const CSS = `
-.qdot.qv { background: #ff9a3a; }
 .qv-list .qh { color: var(--muted); font-size: 0.9em; margin: 0 0 0.25em 1.2em; white-space: pre-line; }
 .qv-list .qg { color: var(--muted); font-size: 0.85em; margin-top: 0.3em; }
 .qv-view .detail { white-space: pre-line; line-height: 1.6; }
@@ -32,11 +31,11 @@ export function qvSection(g) {
     for (const q of list) row(q);
   };
   group('受けている', sc.active, (q) => {
-    box.append(el('div', { class: 'kv' }, el('span', {}, el('i', { class: 'qdot qv' }), q.name)));
+    box.append(el('div', { class: 'kv' }, el('span', {}, el('i', { class: 'qdot sub' }), q.name)));
     box.append(el('div', { class: 'qh', text: q.text }));
   });
   group('見つけた（後で）', sc.found, (q) => {
-    box.append(el('div', { class: 'kv' }, el('span', { class: 'muted', text: q.name })));
+    box.append(el('div', { class: 'kv' }, el('span', { class: 'muted' }, el('i', { class: 'qdot ask' }), q.name)));
     box.append(el('div', { class: 'qh', text: q.text }));
   });
   group('おわった', sc.done, (q) => box.append(el('div', { class: 'kv' }, el('span', { class: 'muted', text: q.name }), el('span', { class: 'good', text: `称号「${q.title}」` }))));

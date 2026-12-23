@@ -11,7 +11,8 @@ import { faceURL } from '../field.js';
 import { rareNameHtml } from './rarity.js';
 import { itemDetail, gearText, statChanges, statChangesHtml, gearOwnStats, gearRowHtml } from './info.js';
 import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js';
-import { gearSortPref, setGearSortPref } from '../prefs.js';
+import { gearSortPref, setGearSortPref, gotOldPref, setGotOldPref, gotLabel } from '../prefs.js';
+import { gotRank } from '../../shared/got-order.js';
 import { ITEMS, SLOTS, SLOT_NAMES } from '../../shared/data/items.js';
 import { fxListOf, fxShort } from '../../shared/data/gear-fx.js';
 import { r88Short } from '../../shared/gear-r88-view.js';
@@ -286,10 +287,11 @@ async function pickLoan(ctx, team, key, slot) {
   const curScore = gearScore(c, slot, cur);
   const recs = new Set(sortGearChoices(choices, 'power').filter((x) => !x.from && x.score > curScore).slice(0, 3).map((x) => x.id));
   let mode = gearSortPref();
+  const rank = gotRank(g.me);
   const rows = () => {
     const opts = [];
     if (cur !== usual) opts.push({ html: row(usual ? rareNameHtml(usual) : esc('なし'), t('いつもの装備'), usual), value: USUAL, cls: 'eq-opt' });
-    for (const x of sortGearChoices(choices, mode)) {
+    for (const x of sortGearChoices(choices, mode, { rank, old: gotOldPref() })) {
       const up = x.score <= curScore && baseStronger(c, slot, cur, x.id);
       const tags = (x.from ? t(`${nameOf(x.from)}が使う`) : (x.tag ? t(x.tag === '預かり所' ? x.tag : `${x.tag}の物`) : '') + (x.n > 1 ? t(`×${x.n}`) : ''))
         + (recs.has(x.id) ? t('おすすめ', 'eq-rec') : '') + (up ? t('もとが強い', 'eq-baseup') : '');
@@ -304,18 +306,22 @@ async function pickLoan(ctx, team, key, slot) {
   const keys = Object.keys(GEAR_SORTS);
   let chips = null;
   const setMode = (k, menu) => {
-    if (!GEAR_SORTS[k] || k === mode) return;
+    if (!GEAR_SORTS[k] || (k === mode && k !== 'got')) return;
+    if (k === mode) setGotOldPref(!gotOldPref()); // もう一度 選ぶと 逆
     mode = k;
     setGearSortPref(k);
     g.audio?.sfx('cursor');
-    for (const b of chips?.querySelectorAll('.btn') || []) b.classList.toggle('on', b.dataset.k === mode);
+    for (const b of chips?.querySelectorAll('.btn') || []) {
+      b.classList.toggle('on', b.dataset.k === mode);
+      b.textContent = b.dataset.k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[b.dataset.k];
+    }
     menu.setItems(rows(), false);
     menu.root.scrollTop = 0;
     onMove(menu.current);
   };
   const head = choices.length > 1 ? (menu) => (chips = el('div', { class: 'tabs sort-tabs gear-sort' },
     el('span', { class: 'small muted', text: '並び' }),
-    ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, menu); } })),
+    ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, menu); } })),
     g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切り替え' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切り替え' }) : null)) : null;
   const onSide = head ? (d, menu) => setMode(keys[(keys.indexOf(mode) + d + keys.length) % keys.length], menu) : null;
   const foot = el('div', { class: 'eq-compare', 'data-preview': '' });

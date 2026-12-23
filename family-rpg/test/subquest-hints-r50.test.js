@@ -203,7 +203,7 @@ test('画面: クエストの 画面に「困っている人」・メニュー�
   assert.match(menu, /box\.append\(askSection\(this\.game\)\);/);
   assert.match(menu, /it\.value === 'quest' && hasNewAsk\(g\.me\)/);
   assert.match(menu, /case 'quest':\n\s+if \(availableSubQuests\(g\.me\)\.length\) this\.openView\(/);
-  assert.match(menu, /ask: '#ffd84a'/);
+  assert.match(src('client/render/map-marks.js'), /ask: '#ffd21a'/);
   const hud = src('client/ui/hud.js');
   assert.match(hud, /if \(hasNewAsk\(this\.game\.me\)\) this\.btns\.firstChild\?\.classList\.add\('has-new'\);/);
   assert.match(hud, /this\.ask\.update\(\);/);

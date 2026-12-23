@@ -7,11 +7,12 @@ import { setStamps } from '../data/stamps.js';
 import { SHOPS, revivePrice, CURE_PRICE, shopItems, shopHello } from '../data/shops.js';
 import { normDifficulty } from '../data/difficulty.js';
 import { ITEMS, sellPrice, SLOTS, SLOT_NAMES } from '../data/items.js';
+import { renameGot } from '../got-order.js';
 import { JOBS, ALL_JOBS, jobReqText, BODY_NAMES } from '../data/jobs.js';
 import { ABILITIES } from '../data/abilities.js';
 import { abilityFor, abilityLabel, isMasc } from '../ability-label.js';
 import { jobLabel } from '../job-label.js';
-import { addItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js';
+import { addItem, returnItem, removeItem, itemCount, canEquipChar, changeJob, computeStats, learnedAbilities, mpCost, jobPower, fullHeal } from '../stats.js';
 // 第50回 D4: 上の 職業の 技ほど 回復が 多い（フィールドでも おなじ。skill-tier.js）
 import { skillMods } from '../skill-tier.js';
 // 第87回 A班: 回復の 魔力の 伸び（戦いの 中の 味方と おなじ。頭打ちの あとも 3分の 1 で のびる。pow-scale.js）
@@ -268,7 +269,7 @@ export function serviceAction(world, s, msg) {
       if (firstTime && who === c && JOBS[msg.job].tier === 4) phantomGot(world, who, msg.job);
       // なかまが はずした そうびは ふくろへ
       if (who !== c) {
-        for (const e of who.items || []) addItem(c, e.id, e.n);
+        for (const e of who.items || []) returnItem(c, e.id, e.n);
         who.items = [];
       }
       const removed = r.removed.map((id) => ITEMS[id]?.name).filter(Boolean);
@@ -426,7 +427,7 @@ export function equipItem(c, id, bag = c) {
   if (itemCount(bag, id) < 1) return false;
   const old = c.equip[slot];
   removeItem(bag, id, 1);
-  if (old) addItem(bag, old, 1);
+  if (old) returnItem(bag, old, 1);
   c.equip[slot] = id;
   const st = computeStats(c);
   c.hp = Math.min(c.hp, st.maxHp);
@@ -466,7 +467,7 @@ export function menuAction(world, s, msg) {
       const id = who.equip[msg.slot];
       if (!id) return reply(false, '');
       who.equip[msg.slot] = null;
-      addItem(c, id, 1);
+      returnItem(c, id, 1);
       const st = computeStats(who);
       who.hp = Math.min(who.hp, st.maxHp);
       who.mp = Math.min(who.mp, st.maxMp);
@@ -476,7 +477,7 @@ export function menuAction(world, s, msg) {
     case 'shapeShift': {
       const who = ownChar(s, msg.who);
       if (!who || typeof msg.to !== 'string') return reply(false, '');
-      const r = shiftShape(who, c, msg.to, { canEquip: canEquipChar, addItem, removeItem, equip: equipItem });
+      const r = shiftShape(who, c, msg.to, { canEquip: canEquipChar, addItem: returnItem, removeItem, equip: equipItem, renamed: (a, b) => renameGot(c, a, b, itemCount(c, a) > 0) });
       return reply(r.ok, r.text);
     }
     // 仲間（自分も）が 装備している 物と 入れかえる（メニューの 装備。client/ui/menu.js の pickGear）
@@ -496,7 +497,7 @@ export function menuAction(world, s, msg) {
       if (mine) {
         if (canEquipChar(from, mine)) from.equip[slot] = mine;
         else {
-          addItem(c, mine, 1);
+          returnItem(c, mine, 1);
           note = `\n（${ITEMS[mine].name}は${from.name}には装備できないので、袋にしまった）`;
         }
       }

@@ -5,6 +5,9 @@
 // 画面（client/ui/treasure.js）で 使う。サーバーの きまりには かかわらない
 import { MAPS, tileAt, PLACES, SEA_PLACES } from '../maps/index.js';
 import { T } from '../tiles.js';
+import { TM_REGION } from './treasure-regions.js';
+import { ruraPlaceTable, ruraShown } from './rura-places.js';
+import { PAST_PLACES, pastWarpTowns } from './past-places.js';
 
 // 8つの 方角（x は 右が +、y は 下が +）
 const DIRS = ['東', '南東', '南', '南西', '西', '北西', '北', '北東'];
@@ -21,6 +24,9 @@ export function stepsText(d) {
 
 // ───────────── 目じるし ─────────────
 // { name, x, y, area? }（area … その 名前の 場所の まん中。ほる 場所が その 中なら「〇〇の中」と いう）
+// 第142回 T: 物語の 先の 場所の 名前は 目じるしに 使わない（まだ 知らない 人の ネタバレを ふせぐ）。入り口の 先の マップ・場所の 名前
+const LATER_MAPS = /^(c8a_palace|c8b_temple|c8c_fort|c9|c10|c11|c12a_|castle_1f|earth_1f)/;
+const LATER_AREAS = /影の城|雲から出てきた|^根の島$/;
 const markCache = {};
 export function landmarks(mapId) {
   if (markCache[mapId]) return markCache[mapId];
@@ -43,7 +49,7 @@ export function landmarks(mapId) {
   for (const w of m.warps || []) {
     const to = MAPS[w.to?.map];
     const name = String(to?.name || '').split('　')[0];
-    if (!name || w.noMark || inTown(w.x, w.y) || out.some((o) => o.name === name)) continue;
+    if (!name || w.noMark || LATER_MAPS.test(w.to.map) || inTown(w.x, w.y) || out.some((o) => o.name === name || o.name === `${name}の入り口`)) continue;
     out.push({ name: `${name}の入り口`, x: w.x + 0.5, y: w.y + 0.5 });
   }
   // 名前の ある 小さめの 場所（湖・沼・森・島。マップの 大部分を しめる 場所と、ほとんど 海の 場所は のぞく）
@@ -61,7 +67,7 @@ export function landmarks(mapId) {
     }
     const total = m.w * m.h;
     for (const [name, s] of sum) {
-      if (!name || s.n > total * 0.12 || s.sea > s.n * 0.6 || out.some((o) => o.name === name)) continue;
+      if (!name || LATER_AREAS.test(name) || s.n > total * 0.12 || s.sea > s.n * 0.6 || out.some((o) => o.name === name)) continue;
       out.push({ name, x: s.x / s.n, y: s.y / s.n, area: true });
     }
   }
@@ -101,17 +107,28 @@ function markLine(mapId, o, x, y) {
 
 // ───────────── まわりの 地形 ─────────────
 const FEATURES = [
-  { name: '森', tiles: [T.TREE, T.PINE] },
-  { name: '水べ', tiles: [T.WATER, T.DEEP] },
-  { name: '岩山', tiles: [T.MOUNTAIN, T.ROCK, T.CLIFF] },
+  { name: '森', tiles: [T.TREE, T.PINE, T.SNOW_PINE] },
+  { name: '水べ', tiles: [T.WATER, T.DEEP, T.CANAL_WATER] },
+  { name: '岩山', tiles: [T.MOUNTAIN, T.ROCK, T.CLIFF, T.SNOW_ROCK, T.ASH_ROCK, T.SANDSTONE, T.C14A_CLIFF] },
   { name: '沼', tiles: [T.SWAMP] },
   { name: '花畑', tiles: [T.FLOWERS] },
   { name: '草むら', tiles: [T.TALLGRASS] },
   { name: '砂地', tiles: [T.SAND] },
   { name: '丘', tiles: [T.HILL] },
   { name: '橋', tiles: [T.BRIDGE_H, T.BRIDGE_V] },
+  // 第142回 T: 新しい 地方の 地形
+  { name: '雪の道', tiles: [T.SNOW_PATH] },
+  { name: '氷', tiles: [T.ICE] },
+  { name: '溶岩', tiles: [T.LAVA] },
+  { name: '大きな砂丘', tiles: [T.DUNE] },
+  { name: 'サボテン', tiles: [T.CACTUS] },
+  { name: '砂の海', tiles: [T.SAND_SEA] },
+  { name: '雲の海', tiles: [T.CLOUD_SEA] },
+  { name: '麦畑', tiles: [T.C13A_WHEAT] },
+  { name: '濃い霧', tiles: [T.C14A_MIST] },
 ];
-const GROUND = { [T.GRASS]: '草原', [T.FLOWERS]: '花畑', [T.TALLGRASS]: '草のしげみ', [T.SAND]: '砂地', [T.HILL]: '丘の上', [T.FOREST_FLOOR]: '森の中' };
+const GROUND = { [T.GRASS]: '草原', [T.FLOWERS]: '花畑', [T.TALLGRASS]: '草のしげみ', [T.SAND]: '砂地', [T.HILL]: '丘の上', [T.FOREST_FLOOR]: '森の中',
+  [T.SNOW]: '雪原', [T.DEEP_SNOW]: '深い雪の中', [T.ASH]: '火山の灰の上', [T.DESERT]: '砂漠', [T.C14A_GRASS]: '谷の草原', [T.C14A_TALLGRASS]: '谷の草のしげみ', [T.C14A_FLOWER]: '白い花畑' };
 
 // まわり 3マスの 目立つ 地形（多い じゅんに 2つまで）と、ほる 場所の 地面
 export function terrainAround(mapId, x, y) {
@@ -175,4 +192,32 @@ export function tmPlaceShort(tm) {
   const dx = tm.x + 0.5 - o.x, dy = tm.y + 0.5 - o.y;
   if (o.area && m.areaName?.(tm.x, tm.y) === o.name) return `${m.name}・${o.name}の中`;
   return Math.hypot(dx, dy) < 2.5 ? `${m.name}・${o.name}のそば` : `${m.name}・${o.name}の${dirName(dx, dy)}`;
+}
+
+// ───────────── 行き方（第142回 T）─────────────
+// 地図の 場所に いちばん 近い ルーラの 行き先（行った ことの ある 所。地方の 中の 町・地方から 入れる 町）
+export function nearRura(tm, c) {
+  const m = MAPS[tm.map], region = TM_REGION[tm.map];
+  if (!m || !region) return null;
+  const at = [];
+  if (m.past) {
+    for (const id of pastWarpTowns(c)) if (PAST_PLACES[id].map === tm.map) at.push({ id, name: PAST_PLACES[id].name, x: PAST_PLACES[id].rect[0], y: PAST_PLACES[id].rect[1] });
+  } else {
+    for (const [id, p] of Object.entries(ruraPlaceTable())) {
+      if (!ruraShown(id, c?.visited, c?.flags)) continue;
+      const map = p.map || 'overworld';
+      if (map === tm.map) at.push({ id, name: p.name, x: p.x, y: p.y });
+      else for (const w of m.warps || []) if (w.to?.map === map) at.push({ id, name: p.name, x: w.x, y: w.y });
+      if (region.rura === id) at.push({ id, name: p.name, x: region.start[0], y: region.start[1] });
+    }
+  }
+  const d = (o) => Math.hypot(o.x - tm.x, o.y - tm.y);
+  return at.sort((a, b) => d(a) - d(b))[0] || null;
+}
+// 行き方の 1行（ほかの 地図に いる ときだけ）
+export function howToGoLine(tm, c, mapId) {
+  if (mapId === tm.map) return '';
+  const o = nearRura(tm, c);
+  if (MAPS[tm.map]?.past) return `時の砂時計で、千年前へ行こう。${o ? `「${o.name}」が近い。` : ''}`;
+  return o ? `ルーラや帰り道の羽なら、「${o.name}」が近い。` : '';
 }

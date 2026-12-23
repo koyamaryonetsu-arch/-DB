@@ -23,6 +23,7 @@
 //   中みの JSON（slimChar6）が 少し みじかい（図鑑・きらきら・品・使わない 技）。分ける 時は KIZUNA-6-P1/2-…
 //   KIZUNA-5（KIZUNA-5-P… も）は ずっと 読める
 // 第137回 T: 仲間 100（ROSTER_MAX）でも 形は KIZUNA-6 の まま（1ひき 35文字ほど。いっぱいだと 2通に 分かれる ことが ある）
+import { slimGot, unslimGot } from '../got-order.js';
 import { repairChar, upgradeSave, SAVE_VERSION } from './save.js';
 import { dropGoneFamily } from '../data/wagon.js';
 import { packFeats, unpackFeats } from './phantom.js';
@@ -497,6 +498,7 @@ export function slimChar6(char) {
     else if (k === 'kills' && hasBest) out[k] = slimKills4(char.kills, [[0, ...Object.keys(char.bestiary)]]) || v;
     else if (k === 'sparkles') out[k] = slimSparkles6(v);
     else if (k === 'items') out[k] = slimItems6(v);
+    else if (k === 'got') out[k] = slimGot(char); // 第144回: 入手順
     else if (k === 'bank' && isPlain(v)) out[k] = { ...v, items: slimItems6(v.items) };
     else if (k === 'companions' || k === 'storage') out[k] = eachEntry(v, slimOff6);
     else out[k] = v;
@@ -513,7 +515,9 @@ export function unslimChar6(char) {
   if (isPlain(char.bank)) char.bank.items = unslimItems6(char.bank.items);
   unslimOff6(char);
   for (const e of [...(Array.isArray(char.companions) ? char.companions : []), ...(Array.isArray(char.storage) ? char.storage : [])]) unslimOff6(e?.char);
-  return unslimChar5(char);
+  const c = unslimChar5(char);
+  if (Array.isArray(c?.got)) c.got = unslimGot(c);
+  return c;
 }
 
 const utf8 = (s) => new TextEncoder().encode(s);
