@@ -103,6 +103,8 @@ import { PK_ANIMS, PK_SFX, PK_HIT, PK_ALLY_FX } from './render/battlefx-pokemon.
 import { DQ_ANIMS, DQ_SFX, DQ_HIT, DQ_ALLY_FX } from './render/battlefx-dqm.js';
 // 第48回の 大技エンジン（ためる → はなつ。render/axfx.js）: 時間は axTiming、ダメージの 数は はなって あたった ときに
 import { axTiming, axHoldMs, axAllyFx, axIsParty, axEventAnim, axEventOpts, axEnemyPose, axDef } from './render/axfx.js';
+// 第137回: 大技の うしろの 絵（敵の うしろの 背景・竜。render/axfx-back.js）
+import { drawAxBack } from './render/axfx-back.js';
 // 大技の 前に 見せる ひらめきの 時間（サーバーの 待ち時間と おなじ 数。shared/ax-time.js）
 import { AX_HIRA_PRE_MS } from '../shared/ax-time.js';
 import { enemyActKind, startEnemyAct, actPose, actColor, hitStyle, closeUp } from './render/enemyfx.js';
@@ -1731,7 +1733,7 @@ export class BattleScene {
     const axT = ev.axAnim ? axTiming(ev.axAnim, { tempo, ...ev.axOpts, targets: ev.axOpts.n, crit }) : null;
     const lead = actor && actor.side === 'enemy' && ev.t === 'act' ? (axT?.charge ? axEnemyPose(actor, ev.axAnim, ev.axOpts) : this.enemyAct(actor, fx, ab, allyTargets, wasTele)) : 0;
     // 大技の えに わたす もの（技の キー・2回目・合体技・的の かず・音。actorImg は 第49回から つかわない）
-    const axOpts = ev.axAnim ? { ...ev.axOpts, sfx: (id) => { if (!this.destroyed) g.audio.sfx(id); }, actorImg: actor?.side === 'enemy' ? (this.layout || []).find((m) => m.c === actor)?.img || null : null } : {};
+    const axOpts = ev.axAnim ? { ...ev.axOpts, who: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, allyPts: this.allies().map((a) => this.allyPt(a)).filter(Boolean), sfx: (id) => { if (!this.destroyed) g.audio.sfx(id); }, actorImg: actor?.side === 'enemy' ? (this.layout || []).find((m) => m.c === actor)?.img || null : null } : {};
     // 味方が ためて いる 間は その 人の まども 光る
     if (axT?.charge && actor?.side === 'ally') {
       // 気（ki）は 黄色い オーラと おなじ 色（第49回）
@@ -2397,6 +2399,7 @@ export class BattleScene {
     x.setTransform(1, 0, 0, 1, Math.round(so.x * R), Math.round(so.y * R));
     x.drawImage(this.bgHi, 0, 0);
     x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
+    drawAxBack(x, this.fx);
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
     const wkMarks = this.wkPrevMarks();

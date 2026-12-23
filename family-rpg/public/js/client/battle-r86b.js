@@ -13,11 +13,7 @@ export function r86bPresent(view, ev, hitDelay = 0) {
   if (ev.r86bGiga) view.banner(`太極・ギガ・スレイブ！（MP${ev.r86bGiga.used}）`, 'combo');
   const R = ev.r86bReiHiryu;
   if (R) {
-    // 竜巻（r84bPresent。見出しも「れい丸・しょう天は！」）に かさねて、れい丸の 青い 光の 玉
-    view.fx.at((hitDelay || 0) + 460, () => {
-      if (view.destroyed) return;
-      const pts = (R.targets || []).map((id) => view.c.get(id)).filter(Boolean).map((c) => view.center(c)).filter(Boolean);
-      if (pts.length) view.fx.play('r86b_reitornado', pts, 'wind', { fromAlly: true, rei: R.shots });
-    });
+    // 竜巻と 霊丸の 玉は 1つの 大きな 絵（第137回。battle-r84b.js が ox_o11_reitornado を よぶ）
+    for (const id of new Set((ev.r84bHiryuRet || []).map((r) => r.by))) view.glowStatus(id, REI_COLOR);
   }
 }
