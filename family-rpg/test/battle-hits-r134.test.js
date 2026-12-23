@@ -7,7 +7,7 @@ import { newCharacter, fullHeal } from '../public/js/shared/stats.js';
 import { JOBS, jobBattlesForLevel } from '../public/js/shared/data/jobs.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { hitMark, hitLead, takeHitLead, mergeHits, hitSummary, shiftHits } from '../public/js/shared/battle-hits.js';
+import { hitMark, hitLead, takeHitLead, mergeHits, hitSummary, shiftHits, maxHits, hitPopGap } from '../public/js/shared/battle-hits.js';
 import { stateR134Pub } from '../public/js/shared/battle-state-r134.js';
 import { stateMarks } from '../public/js/client/battle-state-r134.js';
 import { unitMarks } from '../public/js/client/battle-buffs.js';
@@ -147,7 +147,7 @@ test('R134: れんけい！の 行が 前に 入っても まとまる・行が 
   assert.deepEqual(ch.lines, ['ユウの攻撃！', 'ユウの追撃！', 'スライムに2回当たって、合計14のダメージ！']);
 });
 
-test('R134: 行動の 時間（lock）は まとめる 前の 行の 数の まま（数の ポップを ずらして 出す 時間）', () => {
+test('R134・R138: 行動の 時間（lock）は、数の ポップを ずらして 出しおわって「合計」を 読む まで まつ（行の 数だけ のびない）', () => {
   const b = setup();
   const me = b.allies[0];
   // ならびに じかに 入れる（覚えて いるか などの たしかめは ほかの テスト）
@@ -156,7 +156,9 @@ test('R134: 行動の 時間（lock）は まとめる 前の 行の 数の ま�
   for (let i = 0; i < 400 && !ev; i++) ev = b.tick(50).find((e) => e.t === 'act' && e.id === me.id) || null;
   assert.ok(ev);
   assert.ok(ev.lines.some((l) => l.includes('回当たって')) || ev.hirameki, ev.lines.join(' / '));
-  assert.ok(ev.dur >= b.pace(450, 380, ev.results.length + 1, 900) - 1, `dur ${ev.dur}`);
+  const n = maxHits(ev.results);
+  assert.ok(n > 1 && ev.dur >= ((n - 1) * hitPopGap(n) + 760) / b.speed, `dur ${ev.dur}`);
+  assert.ok(ev.dur < b.pace(450, 380, ev.results.length + 1, 900));
 });
 
 // ───────────── 数の ポップ ─────────────

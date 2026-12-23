@@ -9,6 +9,7 @@ import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/s
 import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js';
 import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js';
 import { equipKey } from './render/chars.js';
+import { shownEquip } from '../shared/look-equip.js';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）
@@ -16,6 +17,7 @@ const HIGH = 7; // 空の たかい ところ（よぶ・かえる えんしゅ�
 const BIG = 1.3; // 大鳥は 大きく かく
 const ACTOR_LIFT = 1.1; // イベントの 大鳥の たかさ
 const TS = 16;
+const WAIT = 'wait'; // こまかい 絵を まって いる（riderCanvas・callCanvas）
 const ease = (t) => 1 - (1 - t) * (1 - t);
 
 // のりもの の え（大鳥フウラ・星の竜アステル）
@@ -328,13 +330,20 @@ export class SkyClient {
   // ───────────── え ─────────────
   lift(time) { return CRUISE + Math.sin(time / 320) * 0.08; }
 
-  riderCanvas(look, job, dir, frame, eq, mount = 'bird') {
-    const fine = this.game.field.fineRide(MOUNTS[mount].fine, look, job, eq, dir);
+  // who … 人の 場所の 名前。こまかい 絵が まだの 間は いま 出て いる 絵、なければ WAIT（まだ 乗って いない すがた で かく。field.js の holdRide）
+  riderCanvas(look, job, dir, frame, eq, mount = 'bird', who = null) {
+    const id = MOUNTS[mount].fine, make = () => this.game.field.fineRide(id, look, job, eq, dir);
+    const fine = who ? this.game.field.holdRide(`${who}:sky`, id, make, () => WAIT) : make();
     if (fine) return fine;
     return this.game.field.withRider(look, job, eq, dir, (tag, riderOf) => MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf(dir, frame), dir, frame));
   }
 
   // のりもの だけの え
+  // よぶ ときの 鳥（竜）: こまかい 絵が まだの 間は WAIT（まだ 見えない）。乗る 絵も いまの うちに たのんで おく
+  callCanvas(M, bird, frame, field, look, job, eq, dir) {
+    if (this.anim?.kind === 'call' && look) field.fineRide(M.fine, look, job, eq, dir);
+    return field.holdRide('me:call', M.fine, () => field.fineRide(M.fine, null, null, null, bird.dir), () => WAIT) || M.only(bird.dir, frame);
+  }
   onlyCanvas(M, dir, frame, field = this.game.field) { return field.fineRide?.(M.fine, null, null, null, dir || 'down') || M.only(dir, frame); }
 
   // のりもの（星の竜に のせて もらった 人 … フラグ c3_dragon … は 竜。ほかは 大鳥フウラ）
@@ -393,13 +402,16 @@ export class SkyClient {
       ctx.globalAlpha = 1;
     };
     if (ps.bird) {
-      shadow(ps.bird.x, ps.bird.y, ps.bird.lift);
+      const b = this.callCanvas(M, ps.bird, frame, field, look, job, eq, o.dir || 'down');
+      if (b !== WAIT) shadow(ps.bird.x, ps.bird.y, ps.bird.lift);
       if (ps.walk) field.drawPlayerOnFoot(o, camX, camY, look, job, mine, eq);
-      put(this.onlyCanvas(M, ps.bird.dir, frame, field), ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
+      if (b !== WAIT) put(b, ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
       return true;
     }
+    const c = this.riderCanvas(look, job, o.dir || 'down', frame, eq, mount, mine ? 'me' : 'p:' + o.sid);
+    if (c === WAIT) return false;
     shadow(o.x, o.y, ps.lift);
-    put(this.riderCanvas(look, job, o.dir || 'down', frame, eq, mount), o.x, o.y, ps.lift);
+    put(c, o.x, o.y, ps.lift);
     return true;
   }
 
@@ -414,7 +426,8 @@ export class SkyClient {
     if (ps.bird) {
       if (ps.walk) return false; // 人は ふつうに（鳥は extra3d で）
     }
-    const c = this.riderCanvas(look, job, o.dir || 'down', frame, eq, mount);
+    const c = this.riderCanvas(look, job, o.dir || 'down', frame, eq, mount, key);
+    if (c === WAIT) return false;
     out.push({ key: key + ':sky', canvas: c, x: o.x, y: o.y, lift: ps.lift, anchor: M.anchor, scale: M.big, shadowScale: M.shadowScale, air: true, ghost: mine ? '#9fd6ff' : null });
     return true;
   }
@@ -425,7 +438,9 @@ export class SkyClient {
     if (!ps?.bird) return;
     const M = MOUNTS[this.mountOf(field.me, true)];
     const frame = Math.floor(field.time / M.flap) % 2;
-    out.push({ key: 'sky:bird', canvas: this.onlyCanvas(M, ps.bird.dir, frame, field), x: ps.bird.x, y: ps.bird.y, lift: ps.bird.lift, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true, alpha: ps.bird.alpha ?? 1 });
+    const me = this.game.me, c = this.callCanvas(M, ps.bird, frame, field, me?.look, me?.job, me && shownEquip(me), field.me.dir || 'down');
+    if (c === WAIT) return;
+    out.push({ key: 'sky:bird', canvas: c, x: ps.bird.x, y: ps.bird.y, lift: ps.bird.lift, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true, alpha: ps.bird.alpha ?? 1 });
   }
 
   // イベントの 役者の 大鳥（風のさいだん）・星の竜: 空に うかべて かく

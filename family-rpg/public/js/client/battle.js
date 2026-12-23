@@ -115,7 +115,8 @@ import { targetTag } from './ui/info.js';
 import { fillStatusRow, drawEnemyMarks } from './battle-buffs.js';
 import { chantWord } from '../shared/battle-state-r134.js';
 // 第134回 B1: 何回も 当たった 時の 数の ずらし・合計（battle-hitpop.js）
-import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, HIT_POP_GAP } from './battle-hitpop.js';
+import { hitPops, hitPopOffset, totalPopOffset, nextPopOffset, clearPop, hitPopGap, fitPlate } from './battle-hitpop.js';
+import { leadLines } from '../shared/battle-hits.js';
 import { battleSkillText, battleItemText, favHint, favKeyHint, autoKeyHint, AUTO_OFF_TAG, AUTO_OFF_TITLE, AUTO_OFF_BTN, AUTO_ON_BTN } from './ui/skillinfo.js';
 // 第35回: 技えらびの タブ（効果ごと）
 import { skillTabs, abilityElements, battleStartTab, otherStartTab, OTHER_PAGE_LABEL } from '../shared/skill-tabs.js';
@@ -699,8 +700,10 @@ export class BattleScene {
   }
 
   // ───────────── メッセージ ─────────────
-  say(lines, dur = 1200) {
+  // lead・hitAt（第138回）… はじめの lead 行の あと、のこり（ダメージ など）は 画面の 数が 出る 時（sayHit）に いっしょに 出す。hitAt … その 時間の めやす（ms）
+  say(lines, dur = 1200, lead = lines.length, hitAt = 0) {
     this.msgEl.innerHTML = '';
+    this.msgRest = null;
     this.msgEl.classList.remove('info');
     const els = lines.map((l) => el('div', { class: 'ln', text: l }));
     const per = Math.max(90, Math.min(260 / this.textSpeed, (dur * 0.8) / Math.max(1, lines.length)));
@@ -708,10 +711,24 @@ export class BattleScene {
     els.forEach((e, i) => {
       if (i) e.style.display = 'none';
       this.msgEl.append(e);
-      if (i) setTimeout(() => { e.style.display = ''; }, i * per);
+      if (i && i < lead) setTimeout(() => { e.style.display = ''; }, i * Math.min(per, hitAt > 0 ? hitAt / lead : per));
     });
+    if (lead < els.length) {
+      const rest = els.slice(lead);
+      const step = Math.max(90, Math.min(260 / this.textSpeed, (dur * 0.8 - hitAt) / rest.length));
+      const go = this.msgRest = () => {
+        if (this.msgRest !== go) return;
+        this.msgRest = null;
+        els.slice(0, lead).forEach((e) => { e.style.display = ''; });
+        rest.forEach((e, i) => (i ? setTimeout(() => { e.style.display = ''; }, i * step) : (e.style.display = '')));
+      };
+      setTimeout(go, hitAt + 700); // 数が 出なかった 時も 読める
+    }
     while (this.msgEl.children.length > 7) this.msgEl.firstChild.remove();
   }
+
+  // 数が 出た: のこりの 文を 出しはじめる
+  sayHit() { this.msgRest?.(); }
 
   skipMsg() {
     for (const e of this.msgEl.children) e.style.display = '';
@@ -1658,11 +1675,11 @@ export class BattleScene {
     // 合体技・ひらめきは さきに 大きく 見せてから
     const pre = ev.dual ? dualPre(ev, this.fxSpeed) : (ev.hirameki ? AX_HIRA_PRE_MS : 0) / this.fxSpeed;
     if (pre) {
-      this.say((ev.lines || []).slice(0, ev.dual ? 2 : 1), 500);
+      this.say((ev.lines || []).slice(0, Math.max(1, Math.min(ev.dual ? 2 : 1, leadLines(ev.lines, ev.dual?.name || ev.name)))), 500);
       if (ev.dual) this.dualFx(ev);
       else this.hiramekiFx(ev);
       if (ev.axHold) ev.axHold += pre;
-      setTimeout(() => { if (!this.destroyed) this.presentBody(ev); }, pre);
+      setTimeout(() => { if (!this.destroyed) this.presentBody(ev, pre); }, pre);
       return;
     }
     this.presentBody(ev);
@@ -1680,7 +1697,7 @@ export class BattleScene {
     return !!ev?.talk && this.talkWait;
   }
 
-  presentBody(ev) {
+  presentBody(ev, pre = 0) {
     const g = this.game;
     const wasTele = !!this.c.get(ev.id)?.telegraph;
     // 第48回の 大技: ためて いる 間は 味方の HPの 数を まえの まま（あたった ときに かわる。たおれた 人は すぐ）
@@ -1698,7 +1715,7 @@ export class BattleScene {
       } else this.c.set(u.id, { ...u, flash: 0, dead: 0, lunge: 0 });
     }
     for (const j of ev.joined || []) if (!this.c.has(j.id)) this.c.set(j.id, { ...j, flash: 0, dead: 0, lunge: 0, appear: 1 });
-    if (!this.isTalk(ev)) this.say(ev.lines || [], ev.dur || 1000);
+    // 文は さいごに（当たる 時間 hitDelay が わかってから。下の saying）
     // 行動の はじめの じわじわ回復（第38回 C）: 回復した 人に みどりの 数
     for (const r of ev.regenHeal || []) {
       const t = this.c.get(r.id);
@@ -1886,9 +1903,16 @@ export class BattleScene {
       if (lead) setTimeout(q, lead / tempo);
       else q();
     }
+    // 文: ダメージ などの 行は、画面に 数が 出る 時に（前は 0.5〜1びょう 早かった）
+    if (!this.isTalk(ev)) {
+      const lines = ev.lines || [], at = (perHit ? Math.min(...perHit.values()) : hitDelay) / tempo;
+      if (at > 60 && ev.t === 'act') this.say(lines, (ev.dur || 1000) - (pre || 0), leadLines(lines, ev.dual?.name || ev.name), at);
+      else this.say(lines, ev.dur || 1000);
+    }
     // けっか（じゅもんは あたった ときに）。only: その 敵の ぶん だけ（ムチ・ブーメラン）
     const apply = (only = null) => {
       if (this.destroyed) return;
+      this.sayHit();
       let hurtAlly = false;
       // 大技で まっていた 味方の HPの 数（その あいだに つぎの 行動で かわって いたら そのまま）
       if (axHp?.size) {
@@ -1918,7 +1942,7 @@ export class BattleScene {
               this.floatNum(t, 'ミス', `miss${mh}`, k);
               g.audio.sfx('miss');
             }
-          }, (k * HIT_POP_GAP) / tempo);
+          }, (k * hitPopGap(pops.count.get(r.id))) / tempo);
           continue;
         }
         // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 種類に 当てた）
@@ -1952,7 +1976,7 @@ export class BattleScene {
       for (const p of pops.totals) {
         const t = this.c.get(p.id);
         if (!t) continue;
-        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * HIT_POP_GAP + 260) / tempo);
+        setTimeout(() => { if (!this.destroyed) this.floatNum(t, `合計${p.sum}`, 'total', 'total'); }, ((p.n - 1) * hitPopGap(p.n) + 260) / tempo);
       }
       // 味方が 大きな ダメージを 受けた（HPの 2わりいじょう・つうこん・ボス）: 画面が ゆれて 赤く 光る
       const bigHurt = (ev.results || []).some((r) => r.dmg > 0 && this.c.get(r.id)?.side === 'ally' && r.dmg >= (this.c.get(r.id).maxHp || 1) * 0.2);
@@ -1972,7 +1996,7 @@ export class BattleScene {
           // 第134回 B1: 何回も 当たって 倒れた 敵は、さいごの 数が 出てから 消える
           const n = pops.count.get(c.id) || 0;
           const die = () => { if (this.destroyed || c.dead) return; c.dead = 1; g.audio.sfx(c.vanished ? 'sparkle' : 'defeat'); };
-          if (n >= 2) setTimeout(die, ((n - 1) * HIT_POP_GAP) / tempo);
+          if (n >= 2) setTimeout(die, ((n - 1) * hitPopGap(n)) / tempo);
           else die();
         }
       }
@@ -2100,6 +2124,7 @@ export class BattleScene {
     this.plateEl?.remove();
     const e = el('div', { class: `b-plate ${cls}` }, el('span', { class: 'who', text: who }), ai ? el('span', { class: 'ai', text: 'オート' }) : null, el('span', { class: 'what', text: what }));
     this.stage.append(e);
+    fitPlate(e, this.stage, this.stage.querySelector?.('.b-tools'));
     this.plateEl = e;
     clearTimeout(this.plateT);
     this.plateT = setTimeout(() => e.remove(), Math.max(1400, (ev.dur || 900) * 0.9, ev.axHold ? ev.axHold + 200 : 0));
@@ -2201,8 +2226,11 @@ export class BattleScene {
       this.floatEl.append(e);
       // となりの 敵の 数と 重ならない だんに（battle-hitpop.js の clearPop）
       if (cls !== 'weak') {
-        const w = e.offsetWidth, x = Math.max(w / 2, Math.min(sr.width - w / 2, px + ox));
-        const dy = clearPop(this.livePops || (this.livePops = []), { id: t.id, x, y: py + oy, w, h: e.offsetHeight * 0.8 }, performance.now(), { own: k === 'total', top: 0, bottom: sr.height });
+        const w = e.offsetWidth, h = e.offsetHeight, x = Math.max(w / 2, Math.min(sr.width - w / 2, px + ox));
+        // 第138回: 下の 帯（星の子の光 など）に かくれない（前は「合計」の 下の 半分が かくれた）
+        const bottom = Math.min(sr.height, r.top - sr.top + (this.hudMarkBottom() + 1) / BH * r.height);
+        const y = Math.min(py + oy, bottom - h * 0.5);
+        const dy = y - (py + oy) + clearPop(this.livePops || (this.livePops = []), { id: t.id, x, y, w, h: h * 0.8 }, performance.now(), { own: k === 'total', top: 0, bottom });
         if (dy) e.style.top = `${py + oy + dy}px`;
         if (x !== px + ox) e.style.left = `${x}px`; // 画面の はしで 切れない
       }
@@ -2416,7 +2444,9 @@ export class BattleScene {
       bx.drawImage(this.bg, 0, 0, BW * R, BH * R);
     }
     x.setTransform(1, 0, 0, 1, Math.round(so.x * R), Math.round(so.y * R));
-    x.drawImage(this.bgHi, 0, 0);
+    // 第138回: 大技の 背景が 前の コマで ぜんぶ おおって いたら、下に かくれる 背景は かかない（軽く する）
+    if (!this.fx.covered || so.x || so.y) x.drawImage(this.bgHi, 0, 0);
+    this.fx.covered = false;
     x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
     drawAxBack(x, this.fx);
     const snap = (v) => Math.round(v * R) / R;

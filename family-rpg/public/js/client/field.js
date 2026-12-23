@@ -71,6 +71,7 @@ const RUN = 1.35; // はしると この ばい（はやすぎない ように�
 const SHIP = 1.25; // 船は すこし はやい
 const ICE_SPEED = 7.2; // 氷の 上を すべる はやさ（マス/びょう）
 const CART_SPEED = 7.5; // トロッコの はやさ（マス/びょう）
+const RIDE_HOLD = 1200; // 乗り物の こまかい 絵が まだの 間、かわりの 絵を 出して おく 時間（ms。holdRide）
 const FLOW_SPEED = 4.2; // 流れる 砂に 流される はやさ（マス/びょう。行き先が 目で おえる ように 歩くより ゆっくり）
 // がめんの こまかさ（せかいの 1ドットを なんドットで かくか）
 // 人・モンスターの え は res 4 なので、2D では がめんも 4ばいに する（がめんが おおきすぎる とき・2.5D の ときは 2）
@@ -1508,8 +1509,8 @@ export class Field {
       const mate = o.partyId === this.game.party?.id;
       const oShip = this.isOnWater(o.x, o.y);
       const oVeh = !oShip && this.otherVehicle(o);
-      const oc = oShip ? this.shipCanvas(o.dir || 'down')
-        : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir)
+      const oc = oShip ? this.shipCanvas(o.dir || 'down', undefined, 'p:' + o.sid, () => this.heroes.sprite('p:' + o.sid, o.look, o.job, o.dir || 'down', false, o.eq, this.time))
+        : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir, 'p:' + o.sid, o.moving)
           : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
       out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
@@ -1540,8 +1541,8 @@ export class Field {
     if (!hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
     if (!hideMe && this.game.me) {
       const ship = this.isOnWater(this.me.x, this.me.y);
-      const mc = ship ? this.shipCanvas(this.me.dir || 'down')
-        : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir)
+      const mc = ship ? this.shipCanvas(this.me.dir || 'down', undefined, 'me', () => this.heroes.sprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', false, shownEquip(this.game.me), this.time))
+        : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir, 'me', this.myStep)
           : this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
       if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
       out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
@@ -1562,8 +1563,9 @@ export class Field {
     return Math.floor(this.time / 520) % 2;
   }
   // 船の 絵: こまかい 絵（render/vehicle-fine-ship.js）。res 4 の 画面・まだ かけて いない 間は これまでの 絵
-  shipCanvas(dir, kind = this.map.ship || 'ship') {
-    return this.mountOnly(kind, dir, this.time) || shipSprite(dir, this.shipFrame(), kind === 'ship' ? null : kind);
+  // who・foot … 乗った すぐ あと・はじめて 向く 方向（holdRide）
+  shipCanvas(dir, kind = this.map.ship || 'ship', who = null, foot = null) {
+    return this.holdRide(who && `${who}:ship`, kind, () => this.mountOnly(kind, dir, this.time), foot) || shipSprite(dir, this.shipFrame(), kind === 'ship' ? null : kind);
   }
   // だれも 乗って いない 乗り物だけの こまかい 絵（船・馬車）。なければ null
   mountOnly(id, dir, time) {
@@ -1645,9 +1647,30 @@ export class Field {
     return this.withRider(look, job, eq, dir, (tag, riderOf) => tag && this.mounts.ride(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`, riderOf, dir, this.time)) || null;
   }
 
-  // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）
-  vehicleSprite(id, look, job, eq, dir) {
-    const fine = this.fineRide(id, look, job, eq, dir || 'down');
+  // 第138回: 乗り物の こまかい 絵（人・乗り物）が まだの 間の かわり。これまでの 粗い 絵を ちらっと 出さない
+  //   いま 出て いる 乗った 絵（おなじ 乗り物・大鳥）→ foot（乗る 前の 走る すがた）。どちらも RIDE_HOLD まで。なければ null
+  //   key … 人の 場所の 名前、make … こまかい 絵か null
+  holdRide(key, id, make, foot = null) {
+    const c = make();
+    if (!key || this.heroes.res !== 8) return c;
+    const m = this.rideLast || (this.rideLast = new Map()), t = performance.now();
+    let w = m.get(key);
+    if (!w || w.id !== id || t - w.seen > 400) {
+      if (m.size > 80) m.clear();
+      m.set(key, w = { id, c: null, miss: 0 });
+    }
+    w.seen = t;
+    if (c) { w.c = c; w.miss = 0; return c; }
+    w.miss ||= t;
+    if (t - w.miss > RIDE_HOLD) return null;
+    return w.c || foot?.() || null;
+  }
+
+  // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）。who・moving … holdRide（乗った すぐ あと）
+  vehicleSprite(id, look, job, eq, dir, who = null, moving = 'run') {
+    const fine = this.holdRide(who, id, () => this.fineRide(id, look, job, eq, dir || 'down')
+      || (hasFine(id) ? null : this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => tag && vehicleCanvas(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf, dir || 'down', Math.floor(this.time / 120) % vehicleFrames(id)))),
+    () => this.heroes.sprite(who, look, job, dir || 'down', moving, eq, this.time));
     if (fine) return fine;
     const f = Math.floor(this.time / 120) % vehicleFrames(id);
     const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`;
@@ -1717,9 +1740,10 @@ export class Field {
   drawPlayerOnFoot(o, camX, camY, look, job, mine = false, eq = undefined) {
     const ship = this.isOnWater(o.x, o.y);
     const veh = !ship && (mine ? this.myVehicle() : this.otherVehicle(o));
-    const c = ship ? this.shipCanvas(o.dir || 'down')
-      : veh ? this.vehicleSprite(veh, look, job, eq, o.dir)
-        : this.personSprite(mine ? 'me' : 'p:' + o.sid, look, job, o.dir || 'down', mine ? this.myStep : o.moving, eq);
+    const who = mine ? 'me' : 'p:' + o.sid;
+    const c = ship ? this.shipCanvas(o.dir || 'down', undefined, who, () => this.heroes.sprite(who, look, job, o.dir || 'down', false, eq, this.time))
+      : veh ? this.vehicleSprite(veh, look, job, eq, o.dir, who, mine ? this.myStep : o.moving)
+        : this.personSprite(who, look, job, o.dir || 'down', mine ? this.myStep : o.moving, eq);
     const ctx = this.ctx;
     const myParty = this.game.party?.id;
     // なかまが たたかっている: あしもとに ひかる わ（ちかづくと さんか できる）

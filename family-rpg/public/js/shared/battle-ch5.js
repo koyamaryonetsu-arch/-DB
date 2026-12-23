@@ -141,7 +141,7 @@ function foreseeStart(b, c, ev) {
     picks.push(t);
   }
   if (!picks.length) {
-    ev.lines.push('しかし、だれのことも見通背中った。');
+    ev.lines.push('しかし、だれのことも見通せなかった。');
     return;
   }
   const A = shortName(c);

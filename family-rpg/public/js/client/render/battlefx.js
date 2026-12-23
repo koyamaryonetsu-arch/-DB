@@ -1,5 +1,6 @@
 // たたかいの はいけいと エフェクト
 import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js';
+import { putGlow } from './bigglow.js';
 import { FlashGuard, FLASH_GAP, tintStep } from './flashguard.js';
 import { drawPillar, R137E_FINE, parseCol } from './battlefx-r137e.js';
 import { weaponLook, playWeapon, playReach } from './weaponfx.js';
@@ -1021,7 +1022,7 @@ const FINE = {
   glow(x, p, t) {
     const r = p.r * (1 - p.grow + p.grow * easeOut(clamp01(t * 2.5)));
     x.globalAlpha = p.a * Math.pow(1 - t, 1.4);
-    x.drawImage(glowSprite(p.color), p.x - r, p.y - r, r * 2, r * 2);
+    putGlow(x, glowSprite(p.color), p.color, false, p.x, p.y, r);
   },
   puff(x, p, t) {
     const r = p.r0 + (p.r1 - p.r0) * easeOut(t);

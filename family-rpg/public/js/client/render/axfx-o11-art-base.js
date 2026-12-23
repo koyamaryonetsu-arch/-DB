@@ -1,5 +1,5 @@
 // 第137回 F（o11）: どの 技も つかう 小さな 絵（もこもこの 爆発・ぎざぎざの 光・雲・人だま・紙・木の葉）
-import { art, S, F, L, el, P, poly, starP, alpha, lite, shade, rgrad, vgrad, glowA, TAU, hash, crest, INK, clip } from './axfx-o11-kit.js';
+import { art, O11_ART, S, F, L, el, P, poly, starP, alpha, lite, shade, rgrad, vgrad, glowA, TAU, hash, crest, INK, clip } from './axfx-o11-kit.js';
 
 // もこもこ（光の あたる 左上が 明るい 玉の かたまり）
 const PUFF = { fire: ['#fff2a0', '#ffb02a', '#f0561a', '#8a1c18'], smoke: ['#e8e0ea', '#a89cb8', '#6c5f86', '#3c3258'], white: ['#ffffff', '#eef4ff', '#c0cdec', '#7a88b8'], dark: ['#b88af0', '#6a2fb0', '#34105e', '#12061f'], pink: ['#fff0fa', '#ffb8dc', '#f070b0', '#a02a70'], aqua: ['#f2ffff', '#a8ecff', '#3aa8e8', '#1a4a9a'], green: ['#f6ffe0', '#b8f08a', '#4ab85a', '#1a6a4a'], gold: ['#ffffff', '#fff0a0', '#ffc02a', '#b86a10'], red: ['#ffd8c0', '#ff5a3a', '#c81428', '#4a0618'] };
@@ -11,6 +11,7 @@ for (const [k, [hi, mid, low, dk]] of Object.entries(PUFF)) {
     x.fillStyle = mid; for (const [a, b, r] of B) { x.beginPath(); x.arc(a - r * 0.18, b - r * 0.2, r * 0.8, 0, TAU); x.fill(); }
     x.fillStyle = hi; for (const [a, b, r] of B) { x.beginPath(); x.arc(a - r * 0.3, b - r * 0.34, r * 0.46, 0, TAU); x.fill(); }
   }, 3);
+  O11_ART.get(`puff_${k}`).round = true; // 回さない（axfx-o11-kit.js の drawSpr）
 }
 // 当たりの ぎざぎざの 光
 for (const [k, a, b, d] of [['burst', '#ff9a1a', '#ffd83a', '#ffffff'], ['burst_red', '#d8142a', '#ff7a2a', '#fff6c8'], ['burst_blue', '#1a5ae0', '#6ad8ff', '#ffffff'], ['burst_violet', '#5a1ab8', '#c08aff', '#ffffff'], ['burst_green', '#0a8a5a', '#7af0a0', '#ffffff'], ['burst_pink', '#d02a8a', '#ff9ad0', '#ffffff'], ['burst_white', '#a8b8e0', '#e8f0ff', '#ffffff']]) art(k, 44, 44, (x) => {

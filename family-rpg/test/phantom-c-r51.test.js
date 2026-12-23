@@ -217,7 +217,9 @@ test('第51回 C3: まっさらに消す は 弱った 敵を 消す（ボス・
 test('第51回 C3: 装備つくりかえ は 仲間 1人に 1つ、新しい 装備で 何かの 力が 上がる', () => {
   const b = setup(['chaos_creator', 'warrior', 'priest']);
   const ev = act(b, b.allies[0], { type: 'ability', id: 'cc_tsukurikae' });
-  assert.equal(ev.lines.filter((l) => l.includes('作り替えられた')).length, 3, ev.lines.join('/'));
+  // 同じ 物に かわった 人は 1行に まとまる（第138回。battle-hits.js の tidyLines）
+  const made = ev.lines.filter((l) => l.includes('作り替えられた')).join('/');
+  for (const a of b.allies) assert.ok(made.includes(a.name), ev.lines.join('/'));
   assert.equal(ev.regear.length, 3);
   for (const a of b.allies) {
     const r = ev.regear.find((x) => x.id === a.id);
