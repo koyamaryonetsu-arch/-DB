@@ -32,6 +32,8 @@ import { D1BOSS } from './mon-fine-d1boss.js';
 import { D1C } from './mon-fine-d1c.js';
 import { BD1 } from './mon-fine-bd.js';
 import { BD2 } from './mon-fine-bd2.js';
+import { C14A } from './mon-fine-c14a.js';
+import { C14A_BOSS } from './mon-fine-c14a-boss.js';
 import { NUSHI1 } from './mon-fine-nushi.js';
 import { NUSHI_BEAST } from './mon-fine-nushi-beast.js';
 import { NUSHI_KING } from './mon-fine-nushi-king.js';
@@ -47,6 +49,7 @@ export const MON_FINE = {
   ...D1B, // 第139回 けもの・鳥・虫・竜（2回目）
   ...D3D, ...D3E, ...D3F, ...D3G, ...D3H, // 第139回 せいれい・植物・海の 2回目
   ...D3I, ...D3J, ...D3K, // 第139回 はじめから 会う 魔物（3回目）
+  ...C14A, ...C14A_BOSS, // 第140回 第4部 第3章 第1幕
   ...NUSHI1, ...NUSHI_BEAST, ...NUSHI_KING, ...NUSHI_SKY, ...NUSHI_DRAGON, ...NUSHI_ROBO, // 第139回 幻の主
   ...BD1, ...BD2, // 第139回 配合だけの 8ひき
   ...EVO1, ...EVO2, ...EVO3, // 第139回 進化した 仲間

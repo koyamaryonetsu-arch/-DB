@@ -22,7 +22,7 @@ import {
   C14A_ROAD_NAME, C14A_TOWN_NAME, C14A_STORE_NAME, C14A_CHILD, C14A_RAT, C14A_RAT_FULL, C14A_PIPER_FULL, C14A_SPRING_WOMAN, C14A_LAMPKID,
 } from './c14a-names.js';
 import {
-  LAKE_POS14A, ROAD_ROWS14A, ROAD_POS14A, TOWN_ROWS14A, TOWN_POS14A, TABLES14A, HOUSE_POS14A, STORE_ROWS14A, STORE_POS14A,
+  LAKE_POS14A, ROAD_ROWS14A, ROAD_POS14A, TOWN_ROWS14A, TOWN_POS14A, TABLES14A, HOUSE_POS14A, seatIndex14a, STORE_ROWS14A, STORE_POS14A,
 } from './c14a-rows.js';
 
 export const CH14A_MAPS = [...C14A_MAP_IDS];
@@ -136,25 +136,20 @@ function buildTown() {
     warp(m, p, C14A_MAP.store1, STORE_POS14A[0].arrive, 'up', AFTER_CHILD);
   }
   putChests(m, rows);
-  // 長い 食卓（3マスごとに ちがう 文 … data/story-c14a.js の TABLE_TALK。いすの 方からも しらべられる）
+  // 長い 食卓（席の かたまりごとに ちがう 文 … data/story-c14a.js の TABLE_TALK。いすの 方から しらべる）
   const special = new Set([P.wet, P.lamp, P.bowl].map((p) => p.y * m.w + p.x));
-  TABLES14A.forEach((tb, row) => {
-    for (let x = tb.x0; x <= tb.x1; x++) {
-      const id = `c14a_table${row * 6 + Math.min(5, Math.floor((x - tb.x0) / 3)) + 1}`;
-      for (const y of [tb.y - 1, tb.y, tb.y + 1]) if (!special.has(y * m.w + x) && (y === tb.y || at(rows)(x, y) === 'i')) act(m, x, y, id);
-      // 夜の 食卓の あと: いちばん 南の 食卓の お皿は、よごれた まま
-      if (row === 2 && !special.has(tb.y * m.w + x) && x > tb.x0 + 2 && x < tb.x1 - 2) m.gates.push({ x, y: tb.y, open: T.C14AX_TABLE_USED, flag: C14A.act1 });
-    }
-  });
+  for (const tb of TABLES14A) for (let x = tb.x0; x <= tb.x1; x++) {
+    for (const y of [tb.y - 1, tb.y, tb.y + 1]) if (!special.has(y * m.w + x) && (y === tb.y || at(rows)(x, y) === 'i')) act(m, x, y, x === P.bowl.x && Math.abs(y - P.bowl.y) === 1 ? 'c14a_bowl' : `c14a_table${seatIndex14a(x, y) + 1}`);
+    // 夜の 食卓の あと: 南の 食卓の お皿は、よごれた まま
+    if (tb.y === P.wet.y && !special.has(tb.y * m.w + x) && x > tb.x0 + 1 && x < tb.x1 - 1) m.gates.push({ x, y: tb.y, open: T.C14AX_TABLE_USED, flag: C14A.act1 });
+  }
   // ぬれた お皿 → 半分この パンと スープ（場面 3 の あと）
   m.gates.push({ x: P.wet.x, y: P.wet.y, open: T.C14A_TABLE_SHARE, flag: C14A.child });
   act(m, P.wet.x, P.wet.y, 'c14a_wet');
   m.gates.push({ x: P.lamp.x, y: P.lamp.y, open: T.C14AX_TABLE_LAMP, flag: C14A.child });
-  act(m, P.lamp.x, P.lamp.y, 'c14a_table15', { not: [C14A.child] });
-  act(m, P.lamp.x, P.lamp.y, 'c14a_lampseat', AFTER_CHILD);
+  act(m, P.lamp.x, P.lamp.y, 'c14a_lampseat');
   m.gates.push({ x: P.bowl.x, y: P.bowl.y, open: T.C14AX_TABLE_BOWL, flag: C14A.act1 });
-  act(m, P.bowl.x, P.bowl.y, 'c14a_table17', { not: [C14A.act1] });
-  act(m, P.bowl.x, P.bowl.y, 'c14a_bowl', AFTER);
+  act(m, P.bowl.x, P.bowl.y, 'c14a_bowl');
   // 大皿の 台・谷の おくの 霧
   for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) act(m, P.big.x + x, P.big.y + y, 'c14a_big');
   for (const p of P.mist) act(m, p.x, p.y, 'c14a_deep');
@@ -168,18 +163,18 @@ function buildTown() {
   inHouse('kids', [[1, 1, 'kidbed'], [2, 1, 'kidbed'], [6, 1, 'height'], [6, 4, 'toys'], [1, 4, 'blocks']]);
   inHouse('book', [[1, 1, 'book'], [2, 1, 'book'], [6, 1, 'desk'], [3, 0, 'picture'], [5, 0, 'calendar'], [1, 4, 'shelf']]);
   inHouse('inn', [[1, 1, 'c14a_bed'], [2, 1, 'c14a_bed'], [5, 1, 'c14a_bed'], [6, 1, 'c14a_bed'], [6, 4, 'umbrella']]);
-  inHouse('wash', [[1, 1, 'basin'], [2, 1, 'soap'], [1, 2, 'stool'], [5, 1, 'cupboard'], [6, 1, 'cupboard']]);
+  inHouse('wash', [[1, 1, 'basin'], [2, 1, 'basin'], [6, 4, 'soap'], [1, 2, 'stool'], [5, 1, 'cupboard'], [6, 1, 'cupboard']]);
   inHouse('cloth', [[1, 0, 'apron'], [2, 0, 'apron'], [3, 0, 'apron'], [6, 1, 'loom'], [6, 4, 'mirror']]);
   // 戸の わきの かべ（かぎが ない）
   for (const h of Object.values(H)) act(m, h.x + 2, h.y + 5, 'c14a_x_door');
   // 人（ひとりの 子に 会うまでは、だれも いない）
-  const owan = npc('c14a_owan', C14A_CHILD, [P.child.x, P.child.y], C14A_ART.child, 'c14a_owan', { dir: 'up', show: CHILD_HERE });
+  const owan = npc('c14a_owan', C14A_CHILD, [P.child.x, P.child.y], C14A_ART.child, 'c14a_owan', { dir: 'down', show: CHILD_HERE });
   owan.deco = true; // 足もとの 影を かかない（client/field.js）
   m.npcs.push(owan);
-  m.npcs.push(npc('c14a_apronseat', 'たたんだエプロン', [P.child.x, P.child.y], 'c14ax_apron', 'c14a_apronseat', { dir: 'down', show: AFTER }));
+  m.npcs.push(npc('c14a_apronseat', 'たたんだエプロン', [P.seat.x, P.seat.y], 'c14ax_apron', 'c14a_apronseat', { dir: 'down', show: AFTER }));
   m.npcs.push(npc('c14a_ratman', C14A_RAT, [P.rat.x, P.rat.y], C14A_ART.rat, 'c14a_ratman', { dir: 'left', show: { all: [C14A.rat] } }));
-  for (const [k, id] of [['boss', 'c14a_musa'], ['mate', 'c14a_koji'], ['cat', 'c14a_nyan']]) {
-    m.npcs.push(npc(id, C13D_GANG_NAMES[k], [P.gang[k].x, P.gang[k].y], C13D_GANG_ART[k], id, { dir: k === 'cat' ? 'up' : 'down', show: AFTER_CHILD }));
+  for (const [k, id] of [['boss', 'c14a_musa'], ['mate', 'c14a_koji']]) {
+    m.npcs.push(npc(id, C13D_GANG_NAMES[k], [P.gang[k].x, P.gang[k].y], C13D_GANG_ART[k], id, { dir: 'down', show: AFTER_CHILD }));
   }
   m.roofs = P.roofs.map(([x, y, w, h, color]) => ({ x, y, w, h, color }));
   // 場面 2 の つづき（はじめて 入った 時）・場面 6 の つづき（ボスの あと 切れた 時）
@@ -291,6 +286,6 @@ export function attachC14a(maps) {
   attachLake(maps);
   attachGifts(maps);
   // ルーラの 行き先（谷の 村 … 霧が 晴れた あと）
-  SEA_PLACES[C14A_MAP.town] = { name: C14A_TOWN_NAME, map: C14A_MAP.town, x: TOWN_POS14A.arrive.x + 1, y: TOWN_POS14A.arrive.y + 2, rect: [0, 0, 44, 44], need: C14A.open };
+  SEA_PLACES[C14A_MAP.town] = { name: C14A_TOWN_NAME, map: C14A_MAP.town, x: TOWN_POS14A.arrive.x + 1, y: TOWN_POS14A.arrive.y + 1, rect: [0, 0, 44, 42], need: C14A.open };
 }
 export { C14A_MAP };

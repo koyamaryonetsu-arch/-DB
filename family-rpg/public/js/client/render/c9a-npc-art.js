@@ -47,6 +47,7 @@ import { paintC14aSpecial, C14A_SPECIALS } from './c14a-npc-art.js';
 // 第140回 A班: 第4部 第3章 第1幕の A班の 分（render/c14a-npc-x.js）
 import { paintC14axSpecial, C14AX_SPECIALS } from './c14a-npc-x.js';
 
+
 export const C9A_NPC_LOOKS = {
   c9a_gard: { hair: 3, hairStyle: 'short', skin: 1, outfit: 'armor', cloth: '#7a5a3a' },
   c9a_mina: { hair: 1, hairStyle: 'long', skin: 0, outfit: 'robe', robeMain: '#f4f2fa', robeTrim: '#3f7fd0', female: true, hat: 'cowl', hatColor: '#f4f2fa' },

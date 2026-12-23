@@ -2480,6 +2480,7 @@ export class BattleScene {
     if (!this.bgHi || this.bgHi.width !== Math.round(BW * R)) {
       this.bgHi = makeCanvas(Math.round(BW * R), Math.round(BH * R));
       const bx = ctxOf(this.bgHi);
+      if (this.bg.width > BW) { bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high'; } // こまかい 背景（第140回）
       bx.drawImage(this.bg, 0, 0, this.bgHi.width, this.bgHi.height);
     }
     x.setTransform(1, 0, 0, 1, Math.round(so.x * R), Math.round(so.y * R));

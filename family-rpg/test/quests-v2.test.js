@@ -36,6 +36,7 @@ import { repairChar } from '../public/js/shared/world/save.js';
 import { exportCode } from '../public/js/shared/world/transfer.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
+import { C9A_SPECIALS } from '../public/js/client/render/c9a-npc-art.js';
 import { VEHICLE_ART } from '../public/js/client/render/vehicle-art.js';
 import { checkFile } from '../tools/kanji-check.mjs';
 import { setup as setup0, play, place, talkTo, npcAnywhere, said, CLEAR } from './fq-helpers.js';
@@ -96,10 +97,10 @@ const day = (world, bot) => { advanceClock(world, bot.s, 'morning'); assert.ok(!
 const takeQ = (c, id) => { c.flags[qvFlag.met(id)] = true; c.flags[qvFlag.on(id)] = true; c.quests = { ...(c.quests || {}), [qvKey(id)]: QV_TAKEN }; };
 
 // ───────────── 1. 表・人・だいほん・絵 ─────────────
-test('表: 出会い 5つ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
+test('表: 出会い 8つ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
   // 第127回 A班: 第4部 第2章 第4幕の 出会い（ハーベスタ）が うしろに ふえた
-  assert.deepEqual(QV_MEET.map((q) => q.part), [1, 2, 3, 4, 4]);
-  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 5);
+  assert.deepEqual(QV_MEET.map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4]); // 第140回 A班: 第3章 第1幕の a6〜a8
+  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8);
   for (const q of QV_MEET) {
     const [map] = placeRect(q.place);
     assert.equal(map, q.map, q.id);
@@ -140,7 +141,7 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     assert.ok(!isBlocked(MAPS[map], Math.floor(n.x), Math.floor(n.y), () => false) || n.solid, `${id} の 場所`);
     assert.ok(SCRIPTS[n.script] && QV_SCRIPTS[n.script], `${id} の だいほん`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
-    else assert.ok(npcOpts(n.sprite), `${id} の みため`);
+    else assert.ok(npcOpts(n.sprite) || C9A_SPECIALS.includes(n.sprite), `${id} の みため`);
     assert.equal(condOk(n.show, () => false), false, `${id} は はじめは 出ない`);
     // ほかの 人と かさならない
     for (const o of MAPS[map].npcs) if (o !== n && o.solid !== false && n.solid !== false && condOk(o.show, () => true)) assert.ok(Math.floor(o.x) !== Math.floor(n.x) || Math.floor(o.y) !== Math.floor(n.y), `${id} と ${o.id}`);
@@ -149,9 +150,9 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     const { map, n } = npcAnywhere(q.npc);
     assert.equal(placeAt(map, Math.floor(n.x), Math.floor(n.y)), q.place, `${q.id}: 町の 中`);
     assert.ok(n.bang, `${q.id}: 「！」`);
-    const has = (f) => f === qvFlag.met(q.id);
+    const has = (f) => f === qvFlag.met(q.id) || f === q.wait;
     assert.ok(condOk(n.show, has) && condOk(n.bang, has), `${q.id}: あとで → 町で「！」`);
-    const on = (f) => [qvFlag.met(q.id), qvFlag.on(q.id)].includes(f);
+    const on = (f) => [qvFlag.met(q.id), qvFlag.on(q.id), q.wait].includes(f);
     assert.ok(condOk(n.show, on) && !condOk(n.bang, on), `${q.id}: 受けたら「！」は 消える`);
   }
   for (const id of QV_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
@@ -395,6 +396,77 @@ async function nearSym(bot, w) {
   bot.s.invuln = 0;
   return sym;
 }
+test('A6 お皿の持ち主探し（第140回 A班）: 谷の村に 入ると 来る・「！」でも 待つ・三枚は どの じゅんでも・ヒカリの 話の あとで フウ・ごほうび・いつでも やめられる', async () => {
+  const { bot, c } = await setup(231, { flags: ['c13_act4', 'c14a_start', 'c14a_open', 'c14a_seen'] });
+  const host = npcAnywhere('qv_a6_host').n, has = (f) => !!c.flags[f];
+  assert.ok(!condOk(host.show, has), '子に 会う 前は まだ');
+  c.flags.c14a_child = true;
+  assert.ok(condOk(host.show, has) && condOk(host.bang, has), '会う 前でも「！」で 待って いる');
+  // お年よりは、受ける 前は いない
+  for (const id of ['nami', 'mugi', 'hikari', 'fuu']) assert.ok(!condOk(npcAnywhere(`qv_a6_${id}`).n.show, has), id);
+  // 谷の 道から 歩いて 入る（村は 地図 ぜんぶが 町の わく）
+  const w = MAPS.c14a_road.warps.find((e) => e.to.map === 'c14a_town');
+  await place(bot, 'c14a_road', w.x, w.y - 1 > 0 && !isBlocked(MAPS.c14a_road, w.x, w.y - 1, () => true) ? w.y - 1 : w.y + 1);
+  const from = bot.msgs.length;
+  bot.send({ t: 'move', x: w.x + 0.5, y: w.y + 0.5, dir: 'down', moving: true, seq: bot.s.posSeq });
+  await play(bot);
+  bot.s.invuln = 0;
+  bot.send({ t: 'move', x: bot.s.x, y: bot.s.y + 1, dir: 'down', moving: true, seq: bot.s.posSeq });
+  await play(bot);
+  const msgs = bot.msgs.slice(from);
+  assert.ok(met(msgs) && said(msgs, /名前入りのお皿/) && c.flags.qa6s, '向こうから 来て 受けた');
+  // フウは、ヒカリの 話を 聞くまで
+  assert.ok(said(await talkTo(bot, 'qv_a6_fuu'), /まず、ヒカリちゃんに/) && !((c.quests.qa6b || 0) & 4));
+  assert.equal(qvSubQuests(c).find((q) => q.id === 'a6' || /お皿/.test(q.name))?.find, 'qv_a6_nami');
+  assert.ok(said(await talkTo(bot, 'qv_a6_hikari'), /半分ずつ使ったの/));
+  assert.ok(said(await talkTo(bot, 'qv_a6_fuu'), /今から行く/));
+  assert.ok(said(await talkTo(bot, 'qv_a6_mugi'), /この歯形/));
+  // とちゅうで やめても、のこりは そのまま
+  bot.send({ t: 'menu', action: 'qv', op: 'quit', id: 'a6' });
+  await play(bot);
+  assert.ok(!c.flags.qa6s);
+  await talkTo(bot, 'qv_a6_host', [0]);
+  assert.ok(c.flags.qa6s && said(await talkTo(bot, 'qv_a6_host'), /あと1枚/));
+  assert.ok(said(await talkTo(bot, 'qv_a6_nami'), /走って帰ったの/));
+  const gold = c.gold, end = await talkTo(bot, 'qv_a6_host');
+  assert.ok(said(end, /また行くから/) && c.flags.qa6d && c.gold - gold === 8000);
+  assert.ok(c.vehicles.includes('qv_dish_sled') && itemCount(c, 'qv_job_seed') === 3 && qvTitles(c).includes('お皿の届け人'));
+  // そのあと、ヒカリと フウは いっしょに いる
+  assert.ok(condOk(npcAnywhere('qv_a6_fuu2').n.show, has) && !condOk(npcAnywhere('qv_a6_fuu').n.show, has));
+  assert.ok(said(await talkTo(bot, 'qv_a6_fuu2'), /五十年分/));
+  await talkTo(bot, 'qv_a6_host');
+  assert.equal(c.gold - gold, 8000, 'ごほうびは 1回だけ');
+});
+
+test('A7 飛んだお弁当（小学校の先生）・A8 消える幻灯会（設備屋）: 向こうから 来る・系統が いない 時も 話は 聞ける・まちがえても やり直せる・負けても やり直せる', async () => {
+  const F = ['c13_act4', 'c14a_start'];
+  for (const [seed, id, root, spots, place14, wrong, right, re] of [
+    [232, 'a7', 'elem_teacher', ['qv_a7_box3', 'qv_a7_box1', 'qv_a7_box2'], 'c13c_town', [1, 2], 0, /一番、ごうかだ/],
+    [233, 'a8', 'setsubiya', ['qv_a8_spot3', 'qv_a8_spot2', 'qv_a8_spot1'], 'c13b_town', [0, 2], 1, /こわれていたんじゃ、なかった/],
+  ]) {
+    const q = QA[id], { bot, c } = await setup(seed, { job: root, flags: F });
+    const msgs = await enter(bot, place14, 0);
+    assert.ok(met(msgs) && c.flags[qvFlag.on(id)], `${id}: 来る`);
+    for (const sp of spots) await talkTo(bot, sp);
+    assert.equal(c.quests[qvKey(id, 'b')], 7, `${id}: 三つ`);
+    // その 系統の 人が いない → 話だけ
+    c.job = 'warrior';
+    await talkTo(bot, q.npc);
+    assert.ok(!c.flags[qvFlag.done(id)]);
+    c.job = root;
+    const gold = c.gold, end = await talkTo(bot, q.npc, [...wrong, right]);
+    assert.ok(c.flags[qvFlag.done(id)] && said(end, re), `${id}: おわった`);
+    assert.equal(c.gold - gold, 5000);
+    assert.ok(qvTitles(c).includes(q.reward.title) && itemCount(c, 'qv_job_seed') === 2);
+    // その 系統で なくても、「！」の 人の 話は 聞ける（自分からは 来ない）
+    const o = await setup(seed + 10, { job: 'warrior', flags: F });
+    assert.ok(!met(await enter(o.bot, place14)), `${id}: 自分からは 来ない`);
+    await talkTo(o.bot, q.npc, [0]);
+    assert.ok(o.c.flags[qvFlag.on(id)], `${id}: 話せば 受けられる`);
+    assert.ok(FIXED_ENCOUNTERS[id === 'a7' ? 'qv_a7_crow' : 'qv_a8_bat'].loseOk);
+  }
+});
+
 test('手配: 手配書で 受ける → 光る 名前つきの 魔物が 1体 → ふれて たおす → ごほうび（1回だけ）・また さがせる・やめる', async () => {
   const { world, bot, c } = await setup(212, { job: 'warrior' });
   day(world, bot);
@@ -621,5 +693,5 @@ test('前の セーブ: クエストの きろくが ない キャラでも こ�
   const after = exportCode(c).length;
   assert.ok(after - before < 200, `ふえた 長さ ${after - before}文字`);
   const back = repairChar(JSON.parse(JSON.stringify(c)));
-  assert.equal(qvScreen(back).done.length, 9); // 第127回 A班: 出会い 5つ ＋ 手配 4体
+  assert.equal(qvScreen(back).done.length, 12); // 第140回 A班: 出会い 8つ ＋ 手配 4体
 });

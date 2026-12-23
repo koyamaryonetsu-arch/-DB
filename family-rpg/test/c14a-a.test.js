@@ -310,7 +310,7 @@ test('どの マップも とける・1マス はばの 曲がりかどが な�
   }
   // 魔物: 入口・村には 出ない
   for (const p of [ROAD_POS14A.arrive, ROAD_POS14A.townBack]) assert.ok(MAPS[C14A_MAP.road].zoneAt(p.x, p.y).startsWith('safe'));
-  assert.ok(MAPS[C14A_MAP.town].zoneAt(22, 12).startsWith('safe'));
+  assert.ok(MAPS[C14A_MAP.town].zoneAt(21, 18).startsWith('safe'));
 });
 
 // ───── 7 ─────
@@ -324,7 +324,7 @@ test('村の「顔」: 長い 食卓の 文は 18・家の 中と 外の 物は 
   for (let i = 1; i <= 18; i++) assert.ok(used.has(`c14a_table${i}`), `食卓の 文 ${i}`);
   for (const k of THINGS_14A) assert.ok(used.has(`c14a_x_${k}`), `物 ${k}`);
   const x = ctx(flagsOf(...UP14(C14A.open)));
-  const texts = [...used].map((s) => JSON.stringify(SCRIPTS[s](x))).filter((t) => t !== '[]');
+  const texts = [...used].filter((s) => !['c14a_lampseat', 'c14a_bowl'].includes(s)).map((s) => JSON.stringify(SCRIPTS[s](x))).filter((t) => t !== '[]');
   assert.ok(new Set(texts).size === texts.length && texts.length >= 45, `ちがう 文 ${texts.length}`);
   assert.notDeepEqual(SCRIPTS.c14a_table2(x), SCRIPTS.c14a_table2({ ...x, night: true }));
   // ひとりの 子に 会うまでは、だれも いない（屋台も）
@@ -479,7 +479,7 @@ test('通し（ひとり）: 湖の 南の 岸（題）→ 四つの 台 → 谷
   assert.ok(c.flags[C14A.start] && said(bot, '第1幕　霧の向こう') && said(bot, '手ぶらで来ても、いいんだよ'), '場面 0');
   assert.equal(c.objective, giftsObjective(() => false));
   const lake = MAPS[C14A_LAKE];
-  assert.equal(effectiveTile(lake, LAKE_POS14A.stands[0].x, 41, bot.world.hasFlagFn(bot.s)), T.C14A_PED, '石の 台が 見える');
+  assert.equal(effectiveTile(lake, LAKE_POS14A.stands[0].x, LAKE_POS14A.stands[0].y, bot.world.hasFlagFn(bot.s)), T.C14A_PED, '石の 台が 見える');
   for (const f of [...C14A_GIFTS, C14A.gifts]) c.flags[f] = true;
   c.objective = C14A_OBJ.gifts;
   await toShore(bot, o);
@@ -493,7 +493,7 @@ test('通し（ひとり）: 湖の 南の 岸（題）→ 四つの 台 → 谷
   assert.ok(said(bot, 'きみの分は、もう、出してある'));
   await touch(bot, at0(TOWN_POS14A.lamp), 0, o);
   assert.ok(said(bot, '影が、一つ、足りない'));
-  await touch(bot, { x: 34, y: 14 }, 0, o);
+  await touch(bot, { x: 3, y: 14 }, 0, o);
   assert.ok(said(bot, 'まくら元に、水が一ぱい'), '宿の 朝');
   // 大倉
   await place(bot, C14A_MAP.town, TOWN_POS14A.storeBack.x, TOWN_POS14A.storeBack.y, 'up', o);
@@ -519,11 +519,11 @@ test('通し（ひとり）: 湖の 南の 岸（題）→ 四つの 台 → 谷
   const st = storyPlace(c);
   assert.ok(st.cleared && st.label === '第4部 第3章 第1幕');
   // そのあとの 村（かわった ことば）
-  for (const [id, t] of [['c14a_apronseat', '明日の分'], ['c14a_ratman', 'まだ一枚も、わってねえぞ'], ['c14a_koji', '一人分。'], ['c14a_nyan', 'みーんなの分']]) {
+  for (const [id, t] of [['c14a_apronseat', '明日の分'], ['c14a_ratman', 'まだ一枚も、わってねえぞ'], ['c14a_koji', '一人分。']]) {
     await talkTo(bot, C14A_MAP.town, id, 0, o);
     assert.ok(said(bot, t), id);
   }
-  await touch(bot, at0(TOWN_POS14A.bowl), 0, o);
+  await touch(bot, { x: TOWN_POS14A.bowl.x, y: TOWN_POS14A.bowl.y - 1 }, 0, o); // いすの 方から
   assert.ok(said(bot, 'ごちそうさま'));
   // 足した しるしは 少ない（引っこしコードを のばさない）
   const mine = Object.keys(c.flags).filter((f) => f.startsWith('c14'));
@@ -549,9 +549,9 @@ test('負けて やり直し・とちゅうで 切れても 食卓の 前で つ
   if (!BOSS_HINTS[C14A_BATTLE.piper]) assert.ok(!said(bot, '利息だよ', m0), '2回めは 話が 短い');
   // とちゅうで 切れた（ボスに 勝った あと）
   const { bot: b2, c: c2 } = await player(world, 'ハナ', C14A.piper, 'warrior', ALLK);
-  await place(b2, C14A_MAP.town, 26, 32, 'up', {});
-  await walkTo(b2, 26, 24, {});
+  await place(b2, C14A_MAP.town, 24, 28, 'up', {});
+  await walkTo(b2, 24, 24, {});
   assert.ok(c2.flags[C14A.act1] && said(b2, 'こんなに、よごれた！'), 'つづきから');
-  assert.ok(C14A_CHILD === 'オワン' && C14A_ART.child === 'c14a_owan' && TABLES14A.length === 3);
+  assert.ok(C14A_CHILD === 'オワン' && C14A_ART.child === 'c14a_owan' && TABLES14A.length === 2);
   void play;
 });

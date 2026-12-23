@@ -8,6 +8,9 @@ import { npc } from './npc.js';
 import { openSpot } from './labyrinth.js';
 import { QV_MEET, qvFlag } from '../data/quests-v2.js';
 
+// 第140回 A班: wait の ある 出会いは、その フラグから「！」で 待って いる（出会う 前でも）
+const here = (q) => (q.wait ? { all: [q.wait] } : met(q.id));
+const waiting = (q) => (q.wait ? { all: [q.wait], not: [qvFlag.on(q.id), qvFlag.done(q.id)] } : bang(q.id));
 const met = (id) => ({ all: [qvFlag.met(id)] });
 const on = (id) => ({ all: [qvFlag.on(id)] });
 // 「！」… 出会って まだ 受けて いない（あとで・やめた）
@@ -35,6 +38,21 @@ export const QV_NPCS = [
   ['c13a_town', 'qv_a5_kid1', 'かくれんぼの子', 'boy', 'qv_a5_kid1', 6, 14, { show: on('a5') }],
   ['c13a_town', 'qv_a5_kid2', 'おままごとの子', 'girl', 'qv_a5_kid2', 32, 16, { show: on('a5') }],
   ['c13a_town', 'qv_a5_kid3', '虫とりの子', 'boy', 'qv_a5_kid3', 14, 27, { show: on('a5') }],
+  // A6. 谷の 村の お皿の 持ち主（四つの 国の お年より。受けて いる 間。ヒカリと フウは おわった あと ランプールで いっしょに いる）
+  ['c12c_capital', 'qv_a6_nami', '編み物のナミばあさん', 'onsen_granny', 'qv_a6_nami', 9, 25, { show: on('a6') }],
+  ['c13a_town', 'qv_a6_mugi', 'ひなたのムギじいさん', 'oldman', 'qv_a6_mugi', 16, 28, { show: on('a6') }],
+  ['c13b_town', 'qv_a6_hikari', '窓辺のヒカリばあさん', 'onsen_granny', 'qv_a6_hikari', 30, 25, { show: on('a6') }],
+  ['c13c_town', 'qv_a6_fuu', '元パン屋のフウじいさん', 'oldman', 'qv_a6_fuu', 24, 25, { show: on('a6') }],
+  ['c13b_town', 'qv_a6_hikari2', 'ヒカリばあさん', 'onsen_granny', 'qv_a6_pair', 30, 25, { show: { all: [qvFlag.done('a6')] } }],
+  ['c13b_town', 'qv_a6_fuu2', 'フウじいさん', 'oldman', 'qv_a6_pair', 31, 25, { show: { all: [qvFlag.done('a6')] } }],
+  // A7. ウィンデル: 飛んだ お弁当 3つ（木の 上・花の 中・カラス）
+  ['c13c_town', 'qv_a7_box1', '木にひっかかったお弁当', 'mon:c9ad_glint', 'qv_a7_box1', 2, 24, { show: on('a7'), solid: false }],
+  ['c13c_town', 'qv_a7_box2', '草の中のお弁当', 'mon:c9ad_glint', 'qv_a7_box2', 36, 15, { show: on('a7'), solid: false }],
+  ['c13c_town', 'qv_a7_box3', 'お弁当をつかんだカラス', 'mon:c13c_crow', 'qv_a7_box3', 22, 29, { show: on('a7') }],
+  // A8. ランプール: 幻灯機・空気の 筒・けむり出し
+  ['c13b_town', 'qv_a8_spot1', '熱い幻灯機', 'mon:c9ad_glint', 'qv_a8_spot1', 27, 24, { show: on('a8'), solid: false }],
+  ['c13b_town', 'qv_a8_spot2', '空気の筒の口', 'mon:c9ad_glint', 'qv_a8_spot2', 22, 27, { show: on('a8'), solid: false }],
+  ['c13b_town', 'qv_a8_spot3', '劇場のうらのけむり出し', 'mon:c9ad_glint', 'qv_a8_spot3', 31, 28, { show: on('a8'), solid: false }],
   // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
   ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
   ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],
@@ -47,8 +65,8 @@ export function attachQuestsV2(maps) {
     const m = maps[q.map];
     if (!m) continue;
     const [x, y] = openSpot(m, q.spot[0], q.spot[1]);
-    const n = npc(q.npc, q.who, [x, y], q.sprite, q.npc, { dir: 'down', show: met(q.id) });
-    n.bang = bang(q.id);
+    const n = npc(q.npc, q.who, [x, y], q.sprite, q.npc, { dir: 'down', show: here(q) });
+    n.bang = waiting(q);
     m.npcs.push(n);
   }
   for (const [mid, id, name, sprite, script, dx, dy, o] of QV_NPCS) {
