@@ -27,6 +27,7 @@ import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine } from './render/monsters.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
+import { k1Def, playK1, k1Time } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
 import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { JOB2_SFX } from './render/battlefx-jobs2.js';
 // 味方に かける 技の えんしゅつを 味方の 欄に（battle-partyfx.js）
@@ -1727,6 +1728,17 @@ export class BattleScene {
     const ab = ev.ability ? ABILITIES[ev.ability] : null;
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
+    // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
+    const k1 = fromAlly && ev.t === 'act' && fx.type === 'ability' && !ev.axAnim ? k1Def(ev.ability) : null;
+    let k1T = null;
+    if (k1) {
+      const per = new Map();
+      for (const r of ev.results || []) if (r.dmg > 0 || r.miss || r.dmg === 0) per.set(r.id, (per.get(r.id) || 0) + 1);
+      k1T = playK1(this.fx, k1, {
+        foes: enemyPts, allies: allyTargets.map((t) => partyPt(this, t)), from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, crit,
+        pops: Math.max(1, ...per.values()), dmg: (ev.results || []).some((r) => r.dmg >= 0), dur: ev.dur, tempo, big: (this.layout || []).some((m) => m.h > 84 && !m.c.dead),
+      });
+    }
     // こうどうした てきが うごく（こうげき・じゅもん・ブレス…）。lead: みかたに とどく じかん
     // 大技（第48回）を ためる 敵は ためる すがた（まつ 時間は ためる ほうに ふくまれる）
     // 時間は サーバーと おなじ 数（shared/ax-time.js）。hitAt … エフェクトの 時計で あたる 時間（おそい 設定の しぼり こみ）
@@ -1752,6 +1764,8 @@ export class BattleScene {
       perHit = new Map(hitTs.map((t, i) => [t.id, times[i]]));
       hitDelay = Math.min(...times);
       g.audio.sfx(fx.weapon === 'boomerang' ? 'wind' : 'card');
+    } else if (k1T) {
+      if (enemyPts.length) hitDelay = k1T.hitAt;
     } else if (anim && anim !== 'none' && enemyPts.length) {
       if (fx.type === 'attack' && fromAlly) {
         // ぶきごとの エフェクト（あたる じかんが かえってくる）
@@ -1771,7 +1785,7 @@ export class BattleScene {
       const pts = allyTargets.length ? allyTargets.map((t) => partyPt(this, t)) : [{ x: BW / 2, y: BH - 22 }];
       if (allyTargets.length || axIsParty(anim)) this.fx.play(anim, pts, fx.element, { crit, fromAlly: true, ability: ev.ability, from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, ...axOpts });
       hitDelay = axT.hitAt;
-    } else if (fromAlly && isPartyAnim(anim) && !enemyPts.length) {
+    } else if (!k1T && fromAlly && isPartyAnim(anim) && !enemyPts.length) {
       // 第137回: 敵の 体の 上では なく、味方の 欄の いちに（battle-partyfx.js）
       playPartyFx(this, anim, allyTargets, fx.element, allyFxKind(anim, fx, ab), { from: actor?.side === 'ally' ? partyPt(this, actor) : undefined });
     }
@@ -1810,8 +1824,9 @@ export class BattleScene {
           if (!r?.miss) closeUp(this.fx, this.allyPt(t), style, (r?.dmg || 0) / (t.maxHp || 1), d + i * 60, col);
         });
       }
+      if (k1T) d = Math.max(d, k1T.hitAt);
       allyTargets.forEach((t, i) => this.allyFx(t.id, kind, (d + (allyTargets.length > 1 ? i * (fromAlly ? RELAY_GAP : 60) : 0)) / tempo));
-      if (fromAlly && !pkHit && fx.type !== 'dual' && !isPartyAnim(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => partyPt(this, t)), { ability: ev.ability, element: fx.element, from: actor && partyPt(this, actor) });
+      if (!k1T && fromAlly && !pkHit && fx.type !== 'dual' && !isPartyAnim(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => partyPt(this, t)), { ability: ev.ability, element: fx.element, from: actor && partyPt(this, actor) });
       if (!hitDelay) hitDelay = d;
     }
     // じゅもんを となえた みかたは すこし ひかる
@@ -1860,9 +1875,12 @@ export class BattleScene {
     if (anim === 'minadein') g.audio.sfx('bolt');
     // 大技（第48回）の 音は render/axfx.js が ためる とき・はなつ ときに ならす
     const sfxId = axT ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
-    if (anim && sfxId) g.audio.sfx(sfxId);
+    // K1 の 絵に かわった 技: 当たる 時間が おくれた ぶんだけ 音も あとに
+    const sfxLate = k1T && enemyPts.length && sfxId ? Math.max(0, k1T.hitAt - (r27Hit(anim, ev.ability) ?? HIT_DELAY[anim] ?? 0)) / tempo : 0;
+    if (sfxLate > 30) setTimeout(() => { if (!this.destroyed) g.audio.sfx(sfxId); }, sfxLate);
+    else if (anim && sfxId) g.audio.sfx(sfxId);
     else if (fx.type === 'ability' && fromAlly && !axT) g.audio.sfx('spell');
-    if (fx.anim === 'quake') {
+    if (fx.anim === 'quake' && !k1T) {
       const q = () => { if (!this.destroyed) this.shake(500, 7); };
       if (lead) setTimeout(q, lead / tempo);
       else q();
