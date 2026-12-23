@@ -1,6 +1,6 @@
 // 石・からくり・よろいの 魔物の どうぐ（mon-fine-d2*.js が つかう）
 //   ざひょう … 今の 絵の 1ドット = 2マス（どの 大きさの 魔物も おなじ）。大きい 魔物は scaled() で まるごと 縮めて 重さを おさえる
-import { M6, tone, shape, curve, at, ink, dot, starPts, tufted, mix, clamp, INK, TAU, ouch } from './mon-fine-kit.js';
+import { M6, tone, shape, curve, at, ink, dot, starPts, tufted, mix, clamp, INK, TAU, ouch, blush } from './mon-fine-kit.js';
 
 export const gold = tone('gold'), steel = tone('steel'), silver = tone('silver'), bronze = tone('bronze'), iron = tone('iron'), wood = tone('wood'), leather = tone('leather');
 export const DARK = M6(['#06060e', '#0c0c18', '#141424', '#1e2034', '#2c3048', '#464c6a']);
@@ -123,4 +123,17 @@ export const sparks = (l, col = '#fff6c0') => (g, S) => { for (const [x, y, r, p
 export const ghostMotes = (l, c) => (g, S) => { for (const [x, y, p] of l) { const k = (S.t + p) % 1; g.ell(x + Math.sin(k * TAU) * 1.4, y - k * 7, 1.5, 1.5, c, 0.75 * Math.sin(k * Math.PI), true); g.ell(x + Math.sin(k * TAU) * 1.4, y - k * 7, 0.7, 0.7, '#ffffff', 0.9 * Math.sin(k * Math.PI)); } };
 // うずまく 風: [x, y, ながさ, ずれ, 大きさ]
 export const winds = (l, c = '#d8fff4') => (g, S) => { for (const [x, y, L, p, k = 1] of l) { const t = (S.t + p) % 1, a = 0.75 * Math.sin(t * Math.PI), X = x - t * 8 * k; g.line(curve([[X + L, y + 1], [X + L * 0.5, y], [X + 5 * k, y - 0.6 * k], [X, y - 4 * k], [X + 2.4 * k, y - 8 * k], [X + 6.6 * k, y - 7.4 * k], [X + 7 * k, y - 4 * k], [X + 4.4 * k, y - 3.4 * k]], 5), c, a, 2); } };
+// まるい 白い 目（前の 絵の ぱっちり目）: o: rx, ry, iris（ひとみの 色）, low（したの 光）, look [x, y], pr（ひとみの 大きさ）, lid（上まぶた 0〜1）, skin（まぶたの ざいしつ）, rim
+const EYEW = M6(['#a29cb4', '#cfcada', '#eeecf4', '#ffffff', '#ffffff', '#ffffff'], '#2a1c2c');
+export function goggle(cv, S, p, d, o) {
+  const rx = o.rx, ry = o.ry, rim = o.rim || '#241626';
+  if (S.shut) { ink(cv, curve([[p[0] - rx * 0.8, p[1]], [p[0], p[1] + ry * (o.smile ? -0.4 : 0.34)], [p[0] + rx * 0.8, p[1]]], 5), rim, 3); return; }
+  if (S.hurt) { cv.part({ ol: 'none', cast: false }); ouch(cv, p[0], p[1], rx * 0.72, d, rim, 3); return; }
+  const id = ball(cv, p, rx, ry, o.white || EYEW, { cast: false }), l = o.look || [0, 0], q = [p[0] + l[0] * rx * 0.34, p[1] + l[1] * ry * 0.34], k = o.pr ?? 0.56;
+  const inside = (x, y, a, b, c) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.ell(x, y, a, b, M6([c, c, c, c, c, c]), { bulge: 0.01 }); };
+  inside(q[0], q[1], rx * k, ry * k, o.iris || '#241626'); inside(q[0], q[1] + ry * k * 0.5, rx * k * 0.62, ry * k * 0.36, o.low || '#6a4a5c');
+  if (o.lid || S.wind || S.hit) { const h = Math.max(o.lid || 0, S.wind || S.hit ? 0.2 : 0), t = (o.tilt ?? 0.2) * (S.wind || S.hit ? 1.5 : 1); if (o.skin) { cv.part({ ol: 'soft', clip: id, cast: false }); const y = p[1] - ry + ry * 2 * h; cv.poly([[p[0] - rx * 1.3, p[1] - ry * 1.4], [p[0] + rx * 1.3, p[1] - ry * 1.4], [p[0] + rx * 1.3, y - d * t * ry], [p[0] - rx * 1.3, y + d * t * ry]], o.skin, { n: [-0.1, -0.2] }); } }
+  dot(cv, q[0] - rx * k * 0.36, q[1] - ry * k * 0.4, rx * k * 0.42, ry * k * 0.42, '#ffffff'); dot(cv, q[0] + rx * k * 0.4, q[1] + ry * k * 0.34, 0.5, 0.5, '#ffffff');
+}
+export const cheeks = (cv, P, x, y, r = 2.8, col = '#ff8a9a', a = 0.6) => { for (const d of [-1, 1]) blush(cv, ...P([d * x, y]), r, r * 0.68, col, a); };
 export { M6, tone, shape, curve, at, ink, dot, starPts, tufted, mix, clamp, INK, TAU };
