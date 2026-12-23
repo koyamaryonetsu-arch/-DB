@@ -19,13 +19,13 @@ const TS = 16;
 const ease = (t) => 1 - (1 - t) * (1 - t);
 
 // のりもの の え（大鳥フウラ・星の竜アステル）
-// only … のりもの だけの え、ride … 人を のせた え、flap … はばたきの はやさ（ミリびょう）
+// fine … こまかい え（render/vehicle-fine-sky.js。res 8 の 画面）、only … のりもの だけの え、ride … 人を のせた え、flap … はばたきの はやさ（ミリびょう）
 // big … 大きさ、shadow … 2D の かげの はば、anchor・anchorOnly・shadowScale … 2.5D の たてた え
 const MOUNTS = {
-  bird: { only: birdCanvas, ride: birdRideCanvas, flap: 170, big: BIG, shadow: 13, anchor: 14, anchorOnly: 16, shadowScale: 2.4 },
-  dragon: { only: dragonCanvas, ride: dragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
+  bird: { fine: 'sky_bird', only: birdCanvas, ride: birdRideCanvas, flap: 170, big: BIG, shadow: 13, anchor: 14, anchorOnly: 16, shadowScale: 2.4 },
+  dragon: { fine: 'sky_dragon', only: dragonCanvas, ride: dragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
   // 第5章: 星の羽を えた 竜（c5_wings。render/ch5-dragon.js）
-  star_dragon: { only: starDragonCanvas, ride: starDragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
+  star_dragon: { fine: 'star_dragon', only: starDragonCanvas, ride: starDragonRideCanvas, flap: 240, big: 1.15, shadow: 17, anchor: 17, anchorOnly: 19, shadowScale: 3 },
 };
 // イベントの 役者（'sky_bird' … 大鳥、'sky_dragon' … 星の竜、'star_dragon' … 星の羽の 竜）
 const ACTOR_MOUNT = { sky_bird: 'bird', sky_dragon: 'dragon', star_dragon: 'star_dragon' };
@@ -329,8 +329,13 @@ export class SkyClient {
   lift(time) { return CRUISE + Math.sin(time / 320) * 0.08; }
 
   riderCanvas(look, job, dir, frame, eq, mount = 'bird') {
+    const fine = this.game.field.fineRide(MOUNTS[mount].fine, look, job, eq, dir);
+    if (fine) return fine;
     return this.game.field.withRider(look, job, eq, dir, (tag, riderOf) => MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf(dir, frame), dir, frame));
   }
+
+  // のりもの だけの え
+  onlyCanvas(M, dir, frame, field = this.game.field) { return field.fineRide?.(M.fine, null, null, null, dir || 'down') || M.only(dir, frame); }
 
   // のりもの（星の竜に のせて もらった 人 … フラグ c3_dragon … は 竜。ほかは 大鳥フウラ）
   // じぶん は キャラの フラグ。ほかの 人 は サーバーの いちの じょうほう（mt）
@@ -390,7 +395,7 @@ export class SkyClient {
     if (ps.bird) {
       shadow(ps.bird.x, ps.bird.y, ps.bird.lift);
       if (ps.walk) field.drawPlayerOnFoot(o, camX, camY, look, job, mine, eq);
-      put(M.only(ps.bird.dir, frame), ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
+      put(this.onlyCanvas(M, ps.bird.dir, frame, field), ps.bird.x, ps.bird.y, ps.bird.lift, ps.bird.alpha ?? 1);
       return true;
     }
     shadow(o.x, o.y, ps.lift);
@@ -420,14 +425,14 @@ export class SkyClient {
     if (!ps?.bird) return;
     const M = MOUNTS[this.mountOf(field.me, true)];
     const frame = Math.floor(field.time / M.flap) % 2;
-    out.push({ key: 'sky:bird', canvas: M.only(ps.bird.dir, frame), x: ps.bird.x, y: ps.bird.y, lift: ps.bird.lift, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true, alpha: ps.bird.alpha ?? 1 });
+    out.push({ key: 'sky:bird', canvas: this.onlyCanvas(M, ps.bird.dir, frame, field), x: ps.bird.x, y: ps.bird.y, lift: ps.bird.lift, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true, alpha: ps.bird.alpha ?? 1 });
   }
 
   // イベントの 役者の 大鳥（風のさいだん）・星の竜: 空に うかべて かく
   drawActor2D(field, a, camX, camY) {
     const M = MOUNTS[ACTOR_MOUNT[a.sprite]];
     if (!M) return false;
-    const c = M.only(a.dir, Math.floor(field.time / M.flap) % 2);
+    const c = this.onlyCanvas(M, a.dir, Math.floor(field.time / M.flap) % 2, field);
     const r = c.res || 1;
     const w = (c.width / r) * M.big, h = (c.height / r) * M.big;
     const ctx = field.ctx;
@@ -442,7 +447,7 @@ export class SkyClient {
   actor3d(a, field) {
     const M = MOUNTS[ACTOR_MOUNT[a.sprite]];
     if (!M) return null;
-    return { key: 'a:' + a.id, canvas: M.only(a.dir, Math.floor(field.time / M.flap) % 2), x: a.x, y: a.y, lift: ACTOR_LIFT, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true };
+    return { key: 'a:' + a.id, canvas: this.onlyCanvas(M, a.dir, Math.floor(field.time / M.flap) % 2, field), x: a.x, y: a.y, lift: ACTOR_LIFT, anchor: M.anchorOnly, scale: M.big, shadowScale: M.shadowScale * 0.92, air: true };
   }
 
   // じぶんの なかま（酒場の なかま など）は 鳥の 上

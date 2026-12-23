@@ -28,6 +28,7 @@ import { Weather } from './render/weather.js';
 import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
+import { MountCache, hasFine } from './render/vehicle-fine-cache.js';
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -252,6 +253,7 @@ export class Field {
     this.r3d = null;
     this.view = '2d';
     this.heroes = new HeroCache();
+    this.mounts = new MountCache(this.heroes);
     // 氷の 上を すべっている（{ dx, dy, tx, ty }）・トロッコに のっている
     this.slide = null;
     this.riding = null;
@@ -1560,7 +1562,10 @@ export class Field {
   // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
   // まだ かけて いない 間は これまでの 2コマの 絵
   personSprite(key, look, job, dir, moving, eq) {
-    if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
+    if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) {
+      this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
+      this.mounts.want(chosenVehicle(this.game.me));
+    }
     return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
   }
 
@@ -1618,8 +1623,17 @@ export class Field {
     return make('', (d, f) => playerSprite(look, job, d, f, eq));
   }
 
+  // 生き物の 乗り物・大鳥・竜の こまかい 絵（render/vehicle-fine.js）。res 4 の 画面・まだ ない 間は null（これまでの 絵）
+  fineRide(id, look, job, eq, dir) {
+    if (this.heroes.res !== 8 || !hasFine(id)) return null;
+    if (!look) return this.mounts.ride(id, '', null, dir, this.time); // だれも 乗って いない
+    return this.withRider(look, job, eq, dir, (tag, riderOf) => tag && this.mounts.ride(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`, riderOf, dir, this.time)) || null;
+  }
+
   // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）
   vehicleSprite(id, look, job, eq, dir) {
+    const fine = this.fineRide(id, look, job, eq, dir || 'down');
+    if (fine) return fine;
     const f = Math.floor(this.time / 120) % vehicleFrames(id);
     const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`;
     return this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => vehicleCanvas(id, key + tag, riderOf, dir || 'down', f));
@@ -1658,10 +1672,11 @@ export class Field {
     const w = c.width / r, h = c.height / r;
     const px = Math.round(x * TS - w / 2 - camX);
     const py = Math.round(y * TS - h + 3 - camY);
-    // かげ
+    // かげ（sw … こまかい 乗り物の、はみ出す つばさなどを のぞいた はば）
     if (shadow) {
+      const sw = c.sw || w;
       this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      this.ctx.fillRect(px + 4, py + h - 3, w - 8, 2);
+      this.ctx.fillRect(Math.round(px + (w - sw) / 2) + 4, py + h - 3, sw - 8, 2);
     }
     this.drawFine(c, px, py, w, h);
   }

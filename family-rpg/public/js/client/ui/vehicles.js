@@ -6,6 +6,8 @@ import { Counter } from './counter.js';
 import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
 import { vehicleCanvas } from '../render/vehicle-art.js';
+import { MountCache, hasFine } from '../render/vehicle-fine-cache.js';
+import { HeroCache } from '../render/hero-cache.js';
 import { heroLookKey } from '../render/hero.js';
 import { equipKey } from '../render/chars.js';
 import { playerSprite } from '../field.js';
@@ -22,7 +24,7 @@ function styles() {
   styled = true;
   document.head.append(el('style', { id: 'vehicle-css', text: `
 .veh-pv { display: flex; flex-direction: column; align-items: center; gap: 0.3em; }
-.veh-pv canvas { width: 100%; max-width: 200px; image-rendering: pixelated; background: linear-gradient(#3d6b3a 0 70%, #335a31 70%); border-radius: 6px; }
+.veh-pv canvas { width: 100%; max-width: 200px; background: linear-gradient(#3d6b3a 0 70%, #335a31 70%); border-radius: 6px; }
 .veh-pv .nm { color: #ffd66b; }
 .veh-pv .ds { white-space: pre-wrap; font-size: var(--fs-small); }
 .veh-pv .nt { white-space: pre-wrap; font-size: var(--fs-small); color: #a8a6c0; }
@@ -37,45 +39,61 @@ function styles() {
 // 見本（自分が 乗って くるくる 回る。id が null なら 歩く すがた）
 export function vehiclePreview(game) {
   styles();
-  const cv = el('canvas', { width: 240, height: 150 });
+  // 240×150 の ものさしで かく（キャンバスは 2ばい: こまかい 絵が つぶれない）
+  const W = 240, H = 150;
+  const cv = el('canvas', { width: W * 2, height: H * 2 });
   const nm = el('div', { class: 'nm' });
   const ds = el('div', { class: 'ds' });
   const nt = el('div', { class: 'nt', text: RIDE_NOTE });
   const box = el('div', { class: 'veh-pv' }, cv, nm, ds, nt);
   let id = null, t = 0;
   const live = heroPreview(40);
+  // 生き物の 乗り物の こまかい 絵（フィールドと おなじ おぼえがき）
+  const heroes = game.field?.heroes || new HeroCache(), mounts = game.field?.mounts || new MountCache(heroes);
+  let since = 0;
   const draw = () => {
     const me = game.me;
     if (!me) return;
     const eq = shownEquip(me);
     const dir = DIRS[Math.floor(t / 14) % 4];
     const x = cv.getContext('2d');
-    x.clearRect(0, 0, cv.width, cv.height);
-    x.imageSmoothingEnabled = false;
+    const now = t * 60;
     const key = `${heroLookKey(me.look)}:${me.job}:${equipKey(eq, me.job)}`;
-    const c = id ? vehicleCanvas(id, `${key}:8`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, Math.floor((t * 60) / 140) % 3)
+    // こまかい 絵が まだの 間（0.6秒まで）は 前の 絵の まま
+    let c = null;
+    if (id && hasFine(id)) {
+      c = mounts.ride(id, `pv:${key}`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, now);
+      heroes.tick();
+      if (!c && now - since < 600) return;
+    }
+    x.setTransform(2, 0, 0, 2, 0, 0);
+    x.clearRect(0, 0, W, H);
+    c ||= id ? vehicleCanvas(id, `${key}:8`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, Math.floor((t * 60) / 140) % 3)
       : playerSprite(me.look, me.job, dir, 0, eq);
     if (!c) return;
     // res 4 の 絵を 1せかいドット＝3がめんドット で（はみ出す 時は ちぢめる）
     let k = 3 / (c.res || 4);
-    k = Math.min(k, (cv.width - 8) / c.width, (cv.height - 8) / c.height);
+    k = Math.min(k, (W - 8) / c.width, (H - 8) / c.height);
     const w = c.width * k, h = c.height * k;
     x.fillStyle = 'rgba(0,0,0,0.28)';
     x.beginPath();
-    x.ellipse(cv.width / 2, cv.height - 14, Math.max(14, w * 0.36), 5, 0, 0, Math.PI * 2);
+    x.ellipse(W / 2, H - 14, Math.max(14, w * 0.36), 5, 0, 0, Math.PI * 2);
     x.fill();
     if (!id) {
       // のらない: 自分の 足で 歩く（なめらかに）
-      live.draw(x, { look: me.look, job: me.job, eq, dir, moving: true, res: 4, k, x: Math.round((cv.width - w) / 2), y: Math.round(cv.height - 12 - h + 4.5) });
+      live.draw(x, { look: me.look, job: me.job, eq, dir, moving: true, res: 4, k, x: Math.round((W - w) / 2), y: Math.round(H - 12 - h + 4.5) });
       return;
     }
-    x.drawImage(c, Math.round((cv.width - w) / 2), Math.round(cv.height - 12 - h + 3 * 3 / 2), Math.round(w), Math.round(h));
+    x.imageSmoothingEnabled = c.res >= 8;
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(c, Math.round((W - w) / 2), Math.round(H - 12 - h + 3 * 3 / 2), Math.round(w), Math.round(h));
   };
   const timer = setInterval(() => { t++; draw(); }, 60);
   return {
     box,
     set(v) {
       id = v && VEHICLES[v] ? v : null;
+      since = t * 60;
       nm.textContent = id ? VEHICLES[id].name : '乗らない';
       ds.textContent = id ? VEHICLES[id].desc : 'いつものように、自分の足で走る。';
       draw();

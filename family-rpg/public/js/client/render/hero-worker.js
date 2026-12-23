@@ -9,7 +9,7 @@ export function workerJob(j) {
 if (globalThis.WorkerGlobalScope) {
   self.onmessage = (e) => {
     const r = workerJob(e.data);
-    self.postMessage(r, r.f ? [r.f.rgba.buffer] : []);
+    self.postMessage(r, r.f ? r.f.bufs || [r.f.rgba.buffer] : []);
   };
   self.postMessage({ ready: true });
 }

@@ -3,8 +3,10 @@
 import { paintHero } from './hero.js';
 import { MARGIN } from './hero-motion.js';
 import { motionAt } from './hero-pace.js';
+import { paintMount } from './vehicle-fine.js';
 
 export function paintFrame(j) {
+  if (j.mount) return paintMount(j.mount); // 生き物の 乗り物（render/vehicle-fine.js）
   if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));
   return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i)));
 }
