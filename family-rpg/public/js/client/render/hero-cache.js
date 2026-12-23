@@ -20,6 +20,7 @@ const SLOW_DAYS = 3; // 重かった きかいは この 日数の あと また
 const FINE_MAX_PX = 3.4e6; // 2.5D を こまかく（画素比 3 まで）かく 画面の 大きさの 上限
 
 const MB = 1024 * 1024;
+const REST_AFTER = 45000;
 const now = () => performance.now();
 
 export function heroResMode() {
@@ -78,14 +79,15 @@ export class HeroCache {
     this.paint = opt.paint || paintFrame;
     this.makeWorker = opt.makeWorker || heroWorker;
     this.worker = null;
-    this.workerState = 'none'; // none → loading → ready / dead
+    this.workerState = 'none'; // none → loading → ready（しばらく 仕事が ない → rest） / dead
     this.jobs = new Map(); // うらに たのんで いる コマ
     this.jobId = 0;
     this.free = 0; // 画面の がわで つぎに かいて よい 時こく
     this.fine = false;
+    this.mode = heroResMode();
     this.slow = this.wasSlow();
     this.stat = { painted: 0, evicted: 0, near: 0, miss: 0 };
-    this.res = heroResMode() === 8 ? 8 : 4;
+    this.res = this.mode === 8 ? 8 : 4;
   }
 
   // ───── こまかさ ─────
@@ -93,8 +95,7 @@ export class HeroCache {
     try { return Date.now() - Number(localStorage.getItem(SLOW_KEY) || 0) < SLOW_DAYS * 86400000; } catch { return false; }
   }
   fineAllowed() {
-    const m = heroResMode();
-    return m === 8 || (m === 'auto' && !this.slow);
+    return this.mode === 8 || (this.mode === 'auto' && !this.slow);
   }
   // 2.5D の 画素比（これまでは 2 まで。こまかい 絵が 見える ように 3 まで）
   pixelRatio(w, h, dpr = globalThis.devicePixelRatio || 1) {
@@ -103,7 +104,7 @@ export class HeroCache {
   }
   // 画面の 大きさが きまった: せかいの 1ドットが 画面で 何ドットか
   setDotPx(px) {
-    const m = heroResMode();
+    const m = this.mode;
     const res = m === 4 || m === 8 ? m : this.fineAllowed() && px >= FINE_FROM ? 8 : 4;
     if (res === this.res) return;
     this.res = res;
@@ -111,7 +112,7 @@ export class HeroCache {
   }
   // コマ落ちを 見はる（フィールドの 1フレームごと）。重い と わかったら true（よぶ がわが resize する）
   watch(dt) {
-    if (!this.fineAllowed() || heroResMode() !== 'auto') return false;
+    if (this.mode !== 'auto' || this.slow) return false;
     // 読みこみの すぐ あと は 数えない
     if ((this.wait = (this.wait ?? 180) - 1) > 0) return false;
     this.wn = (this.wn || 0) + 1;
@@ -194,7 +195,8 @@ export class HeroCache {
   // ───── かく（1フレームに 1回 よぶ） ─────
   tick() {
     if (!this.people.size) return;
-    if (this.workerState === 'none') this.startWorker();
+    if (this.workerState === 'none' || (this.workerState === 'rest' && this.next())) this.startWorker();
+    if (this.workerState === 'rest') return;
     if (this.workerState === 'loading') {
       // うらの じゅんびが おそすぎる ときは 画面の がわで
       if (now() - this.workerAt > 12000) this.killWorker();
@@ -207,7 +209,14 @@ export class HeroCache {
         this.ask(j);
       }
       const old = this.jobs.values().next().value;
-      if (old && now() - old.at > 15000) this.killWorker();
+      if (old) {
+        this.lastJob = now();
+        if (now() - old.at > 15000) this.killWorker();
+      } else if (now() - this.lastJob > REST_AFTER) {
+        // ぜんぶ そろって しばらく たった: うらの メモリ（約40MB）を かえす。また いる ときに 立てなおす
+        this.killWorker();
+        this.workerState = 'rest';
+      }
       return;
     }
     const t = now();
@@ -321,7 +330,7 @@ export class HeroCache {
     this.worker.postMessage({ id, ...this.jobOf(j) });
   }
   onMsg(m) {
-    if (m.ready) { this.workerState = 'ready'; this.tick(); return; }
+    if (m.ready) { this.workerState = 'ready'; this.lastJob = now(); this.tick(); return; }
     const j = this.jobs.get(m.id);
     this.jobs.delete(m.id);
     if (j) { if (m.f) this.put(j, m.f); else this.fail(j); }

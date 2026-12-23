@@ -166,6 +166,30 @@ test('うら（Worker）: 2まいずつ たのむ。こわれたら 画面の �
   assert.equal(log[0].res, 8);
 });
 
+test('うら（Worker）: しばらく 仕事が なければ やすませ、新しい 人が 来たら 立てなおす', () => {
+  const made = [];
+  const { c } = fake({ makeWorker: () => { const w = { postMessage(m) { this.q.push(m); }, q: [], terminate() { this.dead = true; } }; made.push(w); return w; } });
+  const real = performance.now.bind(performance);
+  let shift = 0;
+  performance.now = () => real() + shift;
+  try {
+    show(c); c.tick();
+    const w = made[0];
+    w.onmessage({ data: { ready: true } });
+    for (let n = 0; n < 300 && w.q.length; n++) { const m = w.q.shift(); show(c); w.onmessage({ data: { id: m.id, f: { w: 2, h: 2, res: 4, ax: 1, ay: 1, rgba: new Uint8ClampedArray(16) } } }); }
+    assert.equal(c.jobs.size, 0);
+    show(c); c.tick();
+    assert.ok(!w.dead);
+    shift += 60000;
+    show(c); c.tick(); c.tick();
+    assert.ok(w.dead);
+    assert.equal(made.length, 1);
+    assert.ok(show(c), 'かいた 絵は のこる');
+    show(c, 0, 'down', 'walk', { ...LOOK, hcol: 'red' }); c.tick();
+    assert.equal(made.length, 2);
+  } finally { performance.now = real; }
+});
+
 test('絵の こまかさ: 見わけられる 画面だけ 8。コマ落ちが つづいたら 4 に もどす', () => {
   const { c } = fake();
   assert.equal(c.pixelRatio(390, 664, 3), 3);

@@ -115,7 +115,13 @@ test('client の 中に、文書からの 相対パスで JS を 読む 所が �
       assert.match(m[1], /^['"]\.{1,2}\//, `${path.relative(ROOT, f)}: import(${m[1]})`);
     }
     assert.doesNotMatch(src, /fetch\(\s*['"`]js\//, path.relative(ROOT, f));
-    assert.doesNotMatch(src, /new (Shared)?Worker\(/, path.relative(ROOT, f));
+    // Worker は 自分の ファイルと 同じ 版（?v=）を つけて 読む 時だけ（第136回: 人の 絵を うらで かく hero-worker.js）
+    for (const m of src.matchAll(/new (?:Shared)?Worker\((.*)$/gm)) {
+      const w = /^new URL\(`(\.{1,2}\/[\w/-]+\.js)\$\{here\.search\}`, here\)/.exec(m[1]);
+      assert.ok(w, `${path.relative(ROOT, f)}: ${m[0]}`);
+      assert.match(src, /const here = new URL\(import\.meta\.url\);/);
+      assert.ok(fs.existsSync(path.join(path.dirname(f), w[1])), w[1]);
+    }
   }
 });
 
