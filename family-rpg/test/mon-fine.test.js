@@ -57,7 +57,7 @@ test('色ちがい・親の 絵を つかう 魔物も こまかく なり、色
   const v = variantId('pururin', 'dark');
   ensureVariantId(v);
   assert.equal(fineOf(v)?.art, 'pururin');
-  assert.equal(fineOf('goblin'), null);
+  assert.equal(fineOf('sky_guard'), null);
 });
 
 test('ぷるりんの 体を つかう 魔物は、ぜんぶ こまかい 絵（粗い 絵が まざらない）', () => {
