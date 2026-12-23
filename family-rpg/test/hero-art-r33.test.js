@@ -278,7 +278,7 @@ test('第33回 男の子の 美少女戦士・セーラームーン: 絵（フ�
       assert.notEqual(key(ba), key(wa), `${job} res${res} よろいでも 仮面と バラ`);
     }
     // 男の子は 金の おだんごに ならない（えらんだ 茶色の かみ）。女の子の セーラームーンは 金の かみ
-    assert.ok(countPx(paintHero(boy, job, undefined, 'up', 0, 8), gold) < 100, `${job} 男の子の 髪`);
+    assert.ok(countPx(paintHero(boy, job, undefined, 'up', 0, 4), gold) < 25, `${job} 男の子の 髪`);
   }
   assert.ok(countPx(paintHero(girl, 'sailor_moon', undefined, 'up', 0, 4), gold) > 150, '女の子の セーラームーンは 金の 髪');
   // 美少女戦士と セーラームーン（男の子）は ちがう え
