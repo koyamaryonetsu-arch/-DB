@@ -234,6 +234,7 @@ export class Field3D {
     this.camera.updateProjectionMatrix();
     this.W = w;
     this.H = h;
+    this.hold = 1e9; // 大きさが かわったら すぐ かく（キャンバスが 消えるため）
     this.updateFog();
   }
 
@@ -937,6 +938,13 @@ export class Field3D {
     const f = this.field;
     const m = f.map;
     if (!m || this.lost) return;
+    // 第141回: カジノ・すごろくの まどが 開いて いる 間、うしろの へやは 1びょうに 7回だけ かく（まどの 中の 動きに 力を まわす）
+    if (this.room && this.mapId === f.mapId && document.querySelector('#ui > .casino-panel')) {
+      this.hold = (this.hold ?? 0) + dt;
+      if (this.hold < (document.querySelector('#ui > .rl-stage') ? 1e8 : 140)) return; // 大きな 円ばんの 間は 止めて おく
+      dt = Math.min(200, this.hold);
+    }
+    this.hold = 0;
     this.time += dt;
     // levels の ある とびら（第4章 Step 7 の 水の 高さ）は、どの フラグも 見る。時間で かわる 炎の 柱（TIMED_FLAGS）は 見ない
     const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('');

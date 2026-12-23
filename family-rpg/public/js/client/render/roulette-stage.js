@@ -10,7 +10,7 @@ import { W, STEP, WIDX, LAMP_R, POCKET, frame, plate, turret, gloss, litLamps, p
 const C = W / 2, TAU = Math.PI * 2;
 // 高さ（ドット。ふちが いちばん 高く、ポケットが いちばん ひくい）
 const H = { base: -34, pocket: -17, num0: -7, num1: -5, lip: 9, rim: 15, cone0: -8, cone1: 3, arm: 15, hub: 22 };
-const CAP = 46; // 下の 文の ぶん（CSS ピクセル）
+const CAP = 56; // 下の 文の ぶん（CSS ピクセル）
 
 // ── 時間の きまり（はじめから おわりまで 3.8びょう）──
 export const SPIN = { in: 500, land: 2950, out: 3400, end: 3800, skip: 320 };
@@ -43,6 +43,7 @@ export class WheelStage {
     this.x = this.cv.getContext('2d');
     this.dts = [];
     this.pats = new Map();
+    this.ox = this.oy = 0; // かきためる 絵の 左上
     this.up = null; // ふち（動かない ところ）を かきためた 絵
     this.resize();
   }
@@ -54,7 +55,7 @@ export class WheelStage {
     const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight;
     if (w === this.w && h === this.h) return;
     this.w = w; this.h = h;
-    const max = this.lite ? 1.3e6 : 2.6e6, dpr = Math.min(globalThis.devicePixelRatio || 1, 3, Math.sqrt(max / (w * h)));
+    const max = this.lite ? 0.7e6 : 2.6e6, dpr = Math.min(globalThis.devicePixelRatio || 1, 3, Math.sqrt(max / (w * h)));
     this.dpr = Math.max(1, dpr);
     this.cv.width = Math.round(w * this.dpr); this.cv.height = Math.round(h * this.dpr);
     this.tilt = (w > h ? 50 : 43) * Math.PI / 180; // たてなが の 画面は すこし 上から（大きく 見える）
@@ -83,10 +84,10 @@ export class WheelStage {
   // 高さ h の めんに 座標を あわせる（rot だけ 回す）
   plane(h, rot = 0, x = this.x) {
     const d = this.dpr, s = this.s * d;
-    x.setTransform(s, 0, 0, s * this.c, this.cx * d, (this.cy - this.s * h * this.sn) * d);
+    x.setTransform(s, 0, 0, s * this.c, this.cx * d - this.ox, (this.cy - this.s * h * this.sn) * d - this.oy);
     if (rot) x.rotate(rot);
   }
-  flat(x = this.x) { x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); }
+  flat(x = this.x) { x.setTransform(this.dpr, 0, 0, this.dpr, -this.ox, -this.oy); }
   // わ（r0〜r1）を 高さ h に はる
   slice(img, r0, r1, h, rot, x = this.x) {
     this.plane(h, rot, x);
@@ -110,29 +111,36 @@ export class WheelStage {
     this.resize();
     if (dt < 200) this.dts.push(dt);
     this.cam(e);
-    const { x, k } = this;
-    this.flat(); x.clearRect(0, 0, this.w, this.h);
+    const { x } = this, still = e === 1;
+    // 消すのは 前の コマで かいた 所だけ
+    const box = still ? this.up.box : [0, 0, this.cv.width, this.cv.height];
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(...(this.wasStill ? box : [0, 0, this.cv.width, this.cv.height]));
+    this.wasStill = still;
     this.veil.style.opacity = e; this.cap.style.opacity = Math.max(0, e * 1.6 - 0.6);
-    const still = e === 1;
-    if (still) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.low, 0, 0); } else this.under(x);
+    if (still) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.low, box[0], box[1]); } else this.under(x);
     this.inside(a, now);
-    if (still) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.track, 0, 0); } else this.track(x);
+    if (still) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.track, box[0], box[1]); } else this.track(x);
     const out = this.ball(a);
     if (out.r > 107) this.drawBall(a, out);
-    if (still) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.rim, 0, 0); } else this.rim(x);
+    if (still) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.rim, box[0], box[1]); } else this.rim(x);
     this.lamps(a, now);
     this.number(a, now);
     return this.x;
   }
 
-  // 動かない ところは、立体に なりきった 形を 1回だけ かいて はりつける
+  // 動かない ところは、立体に なりきった 形を 1回だけ かいて はりつける。
   // 動き出す まえに かいて おく（とちゅうで 引っかからない ように）
   makeRim() {
     this.cam(1);
-    const layer = (f) => { const [c, x] = cv(this.cv.width, this.cv.height); f(x); return c; };
+    // 円ばんの まわりだけの 大きさ（画面 ぜんぶの 大きさには しない → 軽い）
+    const d = this.dpr, s = this.big, x0 = Math.max(0, Math.floor((this.cx - 186 * s) * d)), x1 = Math.min(this.cv.width, Math.ceil((this.cx + 186 * s) * d));
+    const y0 = Math.max(0, Math.floor((this.cy - (164 * this.c + 30 * this.sn) * s) * d)), y1 = Math.min(this.cv.height, Math.ceil((this.cy + (190 * this.c + 44 * this.sn) * s) * d));
+    this.ox = x0; this.oy = y0;
+    const layer = (f) => { const [c, x] = cv(x1 - x0, y1 - y0); f(x); return c; };
     const old = this.pats; this.pats = new Map();
-    this.up = { low: layer((x) => this.under(x)), track: layer((x) => this.track(x)), rim: layer((x) => this.rim(x)) };
+    this.up = { box: [x0, y0, x1 - x0, y1 - y0], low: layer((x) => this.under(x)), track: layer((x) => this.track(x)), rim: layer((x) => this.rim(x)), gloss: layer((x) => this.light(x)) };
     this.pats = old;
+    this.ox = this.oy = 0;
   }
 
   // 下の かげ・外がわの かべ（木の 胴）
@@ -165,7 +173,7 @@ export class WheelStage {
     this.frets(w, -1);
     if (B.r <= 107 && Math.sin(B.a) < 0) this.drawBall(a, B);
     // まん中の 木の 山（外から 中へ すこしずつ 高く）
-    const N = this.lite ? 8 : 18;
+    const N = this.lite ? 7 : 13;
     for (let i = 0; i < N; i++) { const u = i / (N - 1), r = 90 - u * 62; this.slice(P, 0, r, H.cone0 + (H.cone1 - H.cone0) * Math.sin(u * Math.PI / 2), w); }
     this.shine(now);
     this.tower(w);
@@ -176,32 +184,39 @@ export class WheelStage {
     this.band(125, (H.num0 + H.num1) / 2, H.num1 + 1, '#c88c2c', true);
     // 自分が かけた 数
     if (e > 0.02) {
-      const p = 0.72 + 0.28 * Math.sin(now / 260);
-      this.plane((H.num0 + H.num1) / 2, w);
-      const box = (m) => { x.beginPath(); x.arc(0, 0, 124, m - STEP / 2 + 0.012, m + STEP / 2 - 0.012); x.arc(0, 0, 107.6, m + STEP / 2 - 0.012, m - STEP / 2 + 0.012, true); x.closePath(); };
-      // かけて いない 数は すこし 暗く → かけた 数が うかび上がる
-      x.globalAlpha = e * 0.46; x.fillStyle = '#06020c';
-      for (const n of WHEEL) if (!this.nums.has(n)) { box(WIDX[n] * STEP - Math.PI / 2); x.fill(); }
-      for (const [n, v] of this.nums) {
-        const m = WIDX[n] * STEP - Math.PI / 2;
-        x.globalAlpha = e * p;
-        box(m);
-        if (v >= 1) { x.lineWidth = 7; x.strokeStyle = 'rgba(255, 210, 70, 0.45)'; x.stroke(); }
-        x.lineWidth = v >= 1 ? 3 : 2; x.strokeStyle = v >= 1 ? '#fff6b0' : '#ffd84a'; x.stroke();
-      }
+      const B2 = this.bets || (this.bets = this.makeBets()), h = (H.num0 + H.num1) / 2;
+      x.globalAlpha = e * 0.46; this.slice(B2.dim, 106, 126, h, w);
+      x.globalAlpha = e * (0.72 + 0.28 * Math.sin(now / 260)); this.slice(B2.lit, 102, 130, h, w);
       x.globalAlpha = 1;
     }
     if (a.pop) this.glow(w + WIDX[a.pop.n] * STEP - Math.PI / 2, 107, 124, (H.num0 + H.num1) / 2, now);
     // 上からの 光（小さい 円ばんと 同じ）と、立体の かげ
-    this.plane(H.num1); x.drawImage(gloss(k), -C, -C, W, W);
-    this.shade(125, H.num1, 0.34);
+    if (this.up?.gloss && e === 1) { x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(this.up.gloss, this.up.box[0], this.up.box[1]); } else this.light(x);
   }
 
+  // かけた 数の しるし（1回だけ かく）。dim: かけて いない 数を 暗く / lit: かけた 数の 光る ふち
+  makeBets() {
+    const make = (f) => { const [c, x] = cv(W * this.k, W * this.k); x.scale(this.k, this.k); x.translate(C, C); f(x); return c; };
+    const box = (x, n) => { const m = WIDX[n] * STEP - Math.PI / 2; x.beginPath(); x.arc(0, 0, 124, m - STEP / 2 + 0.012, m + STEP / 2 - 0.012); x.arc(0, 0, 107.6, m + STEP / 2 - 0.012, m - STEP / 2 + 0.012, true); x.closePath(); };
+    return {
+      dim: make((x) => { x.fillStyle = '#06020c'; for (const n of WHEEL) if (!this.nums.has(n)) { box(x, n); x.fill(); } }),
+      lit: make((x) => {
+        for (const [n, v] of this.nums) {
+          box(x, n);
+          if (v >= 1) { x.lineWidth = 7; x.strokeStyle = 'rgba(255, 210, 70, 0.45)'; x.stroke(); }
+          x.lineWidth = v >= 1 ? 3 : 2; x.strokeStyle = v >= 1 ? '#fff6b0' : '#ffd84a'; x.stroke();
+        }
+      }),
+    };
+  }
+
+  light(x) { this.plane(H.num1, 0, x); x.drawImage(gloss(this.k), -C, -C, W, W); this.shade(125, H.num1, 0.34, x); }
+
   // 手前を すこし 暗く・むこうを 明るく
-  shade(r, h, v) {
-    const { x, e } = this;
+  shade(r, h, v, x = this.x) {
+    const { e } = this;
     if (e <= 0) return;
-    this.plane(h);
+    this.plane(h, 0, x);
     x.fillStyle = lin(x, 0, -r, 0, r, `rgba(255, 236, 190, ${0.16 * e})`, 'rgba(0, 0, 0, 0)', `rgba(10, 2, 0, ${v * e})`);
     x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill();
   }
@@ -244,12 +259,12 @@ export class WheelStage {
     const { x, k, e, s } = this, T = turret(k);
     if (e > 0.02) {
       const g = this.dark || (this.dark = this.makeDark(T));
-      this.plane(H.cone1); x.globalAlpha = 0.5 * e; x.drawImage(g.shadow, -C + 3, -C + 5, W, W); x.globalAlpha = 1;
+      this.plane(H.cone1); x.globalAlpha = 0.5 * e; this.mid(g.shadow, 3, 5); x.globalAlpha = 1;
       const N = this.lite ? 3 : 6;
       this.band(21, H.cone1 - 4, H.arm, lin(x, this.cx - 21 * s, 0, this.cx + 21 * s, 0, '#6a4010', '#e8b848', '#fff4bc', '#c88c2c', '#5a3408'), false);
-      for (let i = 0; i < N; i++) { this.plane(H.arm - 5 + (5 * i) / N, w); x.drawImage(g.side, -C, -C, W, W); }
+      for (let i = 0; i < N; i++) { this.plane(H.arm - 5 + (5 * i) / N, w); this.mid(g.side); }
     }
-    this.plane(H.arm, w); x.drawImage(T, -C, -C, W, W);
+    this.plane(H.arm, w); this.mid(T);
     if (e > 0.02) {
       // 塔の てっぺん（金の 玉）
       this.band(12, H.arm, H.hub, lin(x, this.cx - 12 * s, 0, this.cx + 12 * s, 0, '#6a4010', '#e8b848', '#fff4bc', '#c88c2c', '#5a3408'), false);
@@ -258,6 +273,8 @@ export class WheelStage {
       x.globalAlpha = e; circ(x, r + 1.2 * s, '#6a4010', px, py - r * 0.7); x.fillStyle = rad(x, px, py - r * 0.7, 0.5, r, '#fffdf0', '#ffd860', '#b0741c'); x.beginPath(); x.arc(px, py - r * 0.7, r, 0, TAU); x.fill(); circ(x, r * 0.24, '#ffffff', px - r * 0.34, py - r * 1.1); x.globalAlpha = 1;
     }
   }
+  // まん中（半径 52）だけ はる
+  mid(c, dx = 0, dy = 0) { const k = this.k, r = 52; this.x.drawImage(c, (C - r) * k, (C - r) * k, r * 2 * k, r * 2 * k, dx - r, dy - r, r * 2, r * 2); }
   makeDark(T) {
     const tint = (col) => { const [c, x] = cv(W * this.k, W * this.k); x.drawImage(T, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return c; };
     return { side: tint('#8a5a18'), shadow: tint('#000000') };
