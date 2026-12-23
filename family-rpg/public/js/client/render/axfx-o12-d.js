@@ -18,7 +18,7 @@ const BLOOM = [
 const bloom = (i) => spr(`smB${i}`, 38, 38, BLOOM[i], 5);
 const stem = (i) => spr(`smT${i}`, 30, 62, (g) => { line(g, `M0 30Q${i % 2 ? 6 : -6} 6 0 -30`, '#14501e', 3.6); line(g, `M0 30Q${i % 2 ? 6 : -6} 6 0 -30`, '#4ab84a', 2.2); shape(g, 'M0 14Q-14 12 -14 0Q-4 0 0 14Z', '#4ac05a', { lw: 0.6 }); shape(g, 'M0 6Q14 4 13 -9Q3 -8 0 6Z', '#6ad86a', { lw: 0.6 }); }, 4);
 // 空いっぱいの 花（5色の 花びら）
-const hugePetal = (i, k) => spr(`smH${i}${k}`, 84, 52, (g) => { shape(g, 'M-40 0Q-20 -24 14 -24Q38 -22 40 -7Q36 0 40 7Q38 22 14 24Q-20 24 -40 0Z', mixHex(FIVE[i], '#ffffff', k ? 0.3 : 0), { hi: mixHex(FIVE[i], '#ffffff', 0.75), lo: mixHex(FIVE[i], '#3a0a5a', 0.35), lw: 1, e: 2.2, h: 1 }); for (const y of [-10, 0, 10]) line(g, `M-26 ${y * 0.3}Q4 ${y * 1.1} 30 ${y}`, '#ffffff', 1, 0.45); }, 3.4);
+const hugePetal = (i, k) => spr(`smH${i}${k}`, 84, 52, (g) => { shape(g, 'M-40 0Q-20 -24 14 -24Q38 -22 40 -7Q36 0 40 7Q38 22 14 24Q-20 24 -40 0Z', mixHex(FIVE[i], '#ffffff', k ? 0.3 : 0), { hi: mixHex(FIVE[i], '#ffffff', 0.75), lo: mixHex(FIVE[i], '#3a0a5a', 0.35), lw: 1, e: 2.2, h: 1 }); for (const y of [-10, 0, 10]) line(g, `M-26 ${y * 0.3}Q4 ${y * 1.1} 30 ${y}`, '#ffffff', 1, 0.45); }, 2.8);
 
 const smap = {
   charge: { color: '#ffd86a', color2: '#ffffff' }, sfx: 'ax_o12_smap', allyFx: 'light', pal: 'light', rich: FIVE,
@@ -36,7 +36,7 @@ const smap = {
       // 5色の スポットライト
       xs.forEach((bx, i) => {
         const u = seg(t, up(i), up(i) + 160) * a; if (u <= 0) return;
-        put(x, spr(`smL${i}`, 70, 124, (g) => { const gr = g.createLinearGradient(0, -62, 0, 62); gr.addColorStop(0, rgba(FIVE[i], 0.75)); gr.addColorStop(1, rgba(FIVE[i], 0.12)); g.fillStyle = gr; g.beginPath(); g.moveTo(-3, -62); g.lineTo(3, -62); g.lineTo(27, 58); g.lineTo(-27, 58); g.closePath(); g.fill(); g.save(); g.translate(0, 57); g.scale(1, 0.18); glow(g, 0, 0, 32, FIVE[i], 0.9); g.restore(); }, 2.5), bx, 46, { a: u * (0.85 + 0.15 * sin(t / 70 + i)), r: sin(t / 330 + i * 1.3) * 0.07, add: true });
+        put(x, spr(`smL${i}`, 70, 124, (g) => { const gr = g.createLinearGradient(0, -62, 0, 62); gr.addColorStop(0, rgba(FIVE[i], 0.75)); gr.addColorStop(1, rgba(FIVE[i], 0.12)); g.fillStyle = gr; g.beginPath(); g.moveTo(-3, -62); g.lineTo(3, -62); g.lineTo(27, 58); g.lineTo(-27, 58); g.closePath(); g.fill(); g.save(); g.translate(0, 57); g.scale(1, 0.18); glow(g, 0, 0, 32, FIVE[i], 0.9); g.restore(); }, 2.5), bx, 46, { a: u * (0.85 + 0.15 * sin(t / 70 + i)), r: sin(t / 330 + i * 1.3) * 0.07 });
       });
       // 大きな 花（1色ずつ 花びらが ひらく）
       const gone = seg(h, 30, 420), cy = lerp(52, C.y - 14, easeIn(seg(t, hit - 120, hit)));

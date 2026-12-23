@@ -22,6 +22,10 @@ export const AX_TIME_O12 = {
   ox_o12_black: { tier: 'legend', charge: C('tech', 160), hit: 940, len: 1780 },
   ox_o12_ano: { tier: 'legend', charge: C('generic', 180), hit: 1000, len: 1800 },
   ox_o12_dora: { tier: 'legend', charge: C('magic', 200), hit: 1080, len: 1900 },
+  ox_o12_rosetta: { tier: 'legend', charge: C('star', 180), hit: 1020, len: 1840 },
+  ox_o12_sennen: { tier: 'legend', charge: C('magic', 200), hit: 1040, len: 1860 },
+  ox_o12_kawaii: { tier: 'legend', charge: C('idol', 180), hit: 1000, len: 1800 },
+  ox_o12_chef: { tier: 'legend', charge: C('generic', 160), hit: 1040, len: 1820 },
 };
 
 export const AX_SKILLS_O12 = {
@@ -40,5 +44,9 @@ export const AX_SKILLS_O12 = {
   black_cardman_sig: 'ox_o12_black',
   ano_kata_sig: 'ox_o12_ano',
   doramata_sig: 'ox_o12_dora',
+  rosetta_sig: 'ox_o12_rosetta',
+  sennen_mage_sig: 'ox_o12_sennen',
+  new_kawaii_sig: 'ox_o12_kawaii',
+  five_star_chef_sig: 'ox_o12_chef',
 };
 export const AX_FAMILIES_O12 = {};
