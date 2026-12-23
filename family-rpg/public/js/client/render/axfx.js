@@ -200,7 +200,7 @@ function makeCtx(fx, anim, R, T, actor, pts, element, opts, W, H) {
   const key = typeof opts.ability === 'string' ? opts.ability : '';
   const ctx = {
     fx, k: bindKit(fx), anim, tier: R.tier, T: TIER_K[R.tier], power: TIER_K[R.tier] * (crit ? 1.15 : 1),
-    vars: R.vars, ability: key ? key.replace(/@masc$/, '') : null, masc: key.endsWith('@masc') || !!opts.masc, crit, sub: opts.sub || null,
+    vars: R.vars, ability: key ? key.replace(/@masc$/, '') : null, masc: key.endsWith('@masc') || !!opts.masc, crit, sub: opts.sub || null, allyPts: opts.allyPts || null,
     repeat: !!opts.repeat, dual: !!opts.dual, party: !!d.party, toParty: !fromAlly && !!opts.toParty,
     from: actor, targets: pts, t: pts[0], center, n, all,
     element: element || R.element || null, pal: P,

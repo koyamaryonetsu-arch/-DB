@@ -119,6 +119,9 @@ export function warmUp(play, fx, mk, ms) {
   }
   const gap = Math.max(4, Math.min(16, (ms || 200) / (jobs.length + 1)));
   jobs.forEach((fn, i) => fx.at(8 + i * gap, fn));
+  // 背景は ためる 間に もう 変わりはじめる（続けて 大技が 出ても、明るい 野原に もどって また 暗く ならない。目に やさしい）
+  const b = rec.find((p) => p.kind === 'o11Back' && !(p.delay > 0));
+  if (b && ms > 60) { const live = fx.parts.some((p) => p.kind === 'o11Back' && p.v === b.v && !(p.delay > 0)), n = store.has(`@${b.v}`) ? 0 : [].concat(SCN.get(b.v).paint).length, d = n ? 8 + n * gap : 1; fx.add({ ...b, delay: d, fin: live ? 40 : 130, fout: 60, life: Math.max(120, ms - d + (b.fin ?? 200) + 60) }); }
 }
 
 // なめらかな 線（Catmull-Rom）
@@ -301,7 +304,7 @@ export const back = (c, v, o = {}) => put(c, 'o11Back', { v, x: 128, y: 72, life
 export const fanFx = (c, x, y, o = {}) => put(c, o.behind ? 'o11BFan' : 'o11Fan', { x, y, ...o, ...(o.behind ? { back: true } : {}) });
 export const bglow = (c, x, y, r, color, o = {}) => put(c, 'o11BGlow', { x, y, r, color, back: true, ...o });
 export const cut = (c, x0, y0, x1, y1, o = {}) => put(c, 'o11Cut', { x: x1, y: y1, x0, y0, x1, y1, w: 5, col: '#8ad8ff', life: 380, ...o });
-export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, cols, life: 760, ...o, a: (o.a ?? 1) * (0.35 + 0.65 * calm(c)) });
+export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, cols, life: 760, ...o, a: (o.a ?? 1) * (0.15 + 0.85 * calm(c)) });
 export const quakeFx = (c, x, y, o = {}) => put(c, 'o11Quake', { x, y, r: 130, life: 460, seed: rnd(0, 99), ...o });
 export function stream(c, ctrl, o = {}) { const C = curve(ctrl); const e = ctrl[ctrl.length - 1]; put(c, o.behind ? 'o11BStream' : 'o11Stream', { C, x: e[0], y: e[1], w: 9, cols: ['#3a8ae8', '#8ad8ff', '#ffffff'], life: 700, ...o, ...(o.behind ? { back: true } : {}) }); return C; }
 export function dragon(c, pal, ctrl, o = {}) { const C = curve(ctrl); const len = o.len ?? 90; put(c, o.behind ? 'o11BDragon' : 'o11Dragon', { pal, C, len, w: 9, d0: 0, d1: C.total + (o.exit ? len + 30 : 0), travel: 700, life: 900, x: ctrl[0][0], y: ctrl[0][1], ...o, ...(o.behind ? { back: true } : {}) }); return C; }
@@ -330,8 +333,8 @@ export function hitFx(c, t, delay, o = {}) {
   k.shockwave(t.x, t.y, { r0: r * 0.4, r1: r * 2.7, color: cols[1], w: heavy ? 2.6 : 1.8, delay: delay + 10, life: 360 });
   if (heavy) fx.hitStop(260, delay, 2.2);
 }
-// 味方の らんへ 光が わたる（画面の 下の はし 4か所へ）
-export const partyXs = (c) => [0, 1, 2, 3].map((i) => c.W / 2 + (i - 1.5) * 58);
+// 味方の らんへ 光が わたる（画面の 下の はし。いる 人の 所だけ）
+export const partyXs = (c) => (c.allyPts?.length ? c.allyPts.map((p) => p.x) : [0, 1, 2, 3].map((i) => c.W / 2 + (i - 1.5) * 58));
 export function toParty(c, delay, cols = ['#ffffff', '#fff6b0', '#7dffb0'], o = {}) {
   if (!c.fromAlly) return;
   partyXs(c).forEach((px, i) => {

@@ -20,7 +20,7 @@ export const O11_C = {
       ['yk_oni', 'yk_chochin', 'yk_kasa', 'yk_neko', 'yk_kappa'].forEach((n, q) => walk(n, 4 - q, -1));
       sprite(c, 'rail', { behind: true, x: 128, y: 78, life: c.len, fin: 200, fout: 360 });
       // まん中で 手を つなぐ → 紋章
-      fanFx(c, 128, 44, { behind: true, color: '#fff0b0', a: 0.3, n: 14, r: 210, delay: H - 180, life: 900 });
+      fanFx(c, 128, 44, { behind: true, color: '#fff0b0', a: fx.tempo > 1.4 ? 0.12 : 0.3, n: 14, r: 210, delay: H - 180, life: 900 });
       bglow(c, 128, 58, 60, '#ffe8a0', { delay: H - 220, life: 760 });
       sprite(c, 'crest', { behind: true, keys: [[0, 128, 56, 0.1], [220, 128, 40, 1.7, 0, 1, 'back'], [560, 128, 38, 1.8], [760, 128, 20, 2.2, 0, 0, 'in']], delay: H - 200, life: 770, glow: '#ffe08a', glowA: 0.8 });
       for (let i = 0; i < 10; i++) { const a = -Math.PI * (0.08 + i * 0.093), kind = i % 2 ? 'sakura' : 'leaf'; sprite(c, kind, { keys: [[0, 128, 52, 0.6], [320, 128 + Math.cos(a) * 80, 52 + Math.sin(a) * 34, 1.7, 3, 1, 'out'], [1000, 128 + Math.cos(a) * 112, 130, 1.4, 8]], delay: H - 60 + i * 12, life: 900, fout: 300, sway: 0.5, ph: i }); }
@@ -115,7 +115,7 @@ export const O11_C = {
       for (let q = 0; q < 4; q++) { const t = c.targets[(q * 2 + 1) % c.n], d = H + 200 + q * 170; sprite(c, 'mizuyari', { keys: [[0, t.x + 46, -40, 0.9, 0.42], [130, t.x, t.y, 1.2, 0.42, 1, 'in']], delay: d - 130, life: 150, fin: 10, fout: 20, ghost: 4, ghostMs: 14 }); k.splash(t.x, t.y + 6, { n: 6, delay: d }); k.shockwave(t.x, t.y, { r0: 4, r1: 36, color: '#c8f4ff', w: 2.2, delay: d, life: 300 }); }
       // 虹
       sprite(c, 'niji', { behind: true, x: 128, y: 74, delay: H + 420, life: c.len - H - 440, fin: 160, fout: 240, a: 0.85, wipe: 380, wipeDir: 'x' });
-      fanFx(c, 128, -10, { behind: true, color: '#fff6d0', a: 0.3, n: 12, r: 220, delay: H + 420, life: c.len - H - 440 });
+      if (!(fx.tempo > 1.4)) fanFx(c, 128, -10, { behind: true, color: '#fff6d0', a: 0.3, n: 12, r: 220, delay: H + 420, life: c.len - H - 440 });
     },
   },
   // 太極・ギガ・スレイブ: 太極の 宇宙 → 白い 竜と 黒い 竜が まわって 大きな 太極に → ちぢんで 金の ふちの 黒い 星 → おちて すいこみ → 金と むらさきの 大爆発
