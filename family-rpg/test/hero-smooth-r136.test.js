@@ -203,17 +203,23 @@ test('絵の こまかさ: 見わけられる 画面だけ 8。コマ落ちが �
   assert.equal(c.pixelRatio(390, 664, 3), 3);
   assert.equal(c.pixelRatio(390, 664, 1), 1);
   assert.equal(c.pixelRatio(1920, 1080, 2), 2, '大きい 画面は これまでの まま');
-  c.setDotPx(4.06); assert.equal(c.res, 4);
+  c.setDotPx(2.03); assert.equal(c.res, 4, '小さく しか うつらない 画面');
+  c.setDotPx(4.06); assert.equal(c.res, 8);
   c.setDotPx(6.1); assert.equal(c.res, 8);
+  c.pixelRatio(390, 664, 3);
   c.settle();
   for (let i = 0; i < 179; i++) assert.equal(c.watch(50), false, '読みこみの すぐ あとは 数えない');
   let hit = 0;
   for (let i = 0; i < 1000; i++) hit += c.watch(17) ? 1 : 0;
   assert.equal(hit, 0);
-  for (let i = 0; i < 400 && !hit; i++) hit += c.watch(34) ? 1 : 0;
-  assert.equal(hit, 1);
+  const slow = (n) => { let h = 0; for (let i = 0; i < n && !h; i++) h = c.watch(34) ? 1 : 0; return h; };
+  assert.equal(slow(400), 1, '1つめ: 画素比だけ もどす');
+  assert.equal(c.pixelRatio(390, 664, 3), 2);
+  c.setDotPx(4.06); assert.equal(c.res, 8);
+  assert.equal(slow(400), 1, '2つめ: 絵も 4 に（動きは なめらかな まま）');
   assert.equal(c.pixelRatio(390, 664, 3), 2);
   c.setDotPx(4.06); assert.equal(c.res, 4);
+  assert.equal(slow(2000), 0);
 });
 
 test('フィールド: 人だけ なめらかに。モンスターの 仲間・乗り物は 2コマの まま', () => {

@@ -175,8 +175,12 @@ export function faceURL(f) {
   const k = f.mon ? `m:${f.mon}` : `h:${heroLookKey(f.look)}:${f.job}:${equipKey(f.eq, f.job)}`;
   let u = faceCache.get(k);
   if (!u) {
-    const c = followerSprite(f, 'down', 0);
+    // スマホ（画素比 2 以上）は こまかい 絵（第136回）。小さい 見出しでも 目と 髪が はっきり 見える。
+    // 画素比 1 の PC では 30ドットくらいに つぶれるので これまでの 絵。#hero … style.css で なめらかに ちぢめる しるし
+    const fine = !f.mon && (globalThis.devicePixelRatio || 1) >= 2;
+    const c = fine ? heroCanvas(f.look, f.job, equipKey(f.eq, f.job), 'down', 0, 8) : followerSprite(f, 'down', 0);
     try { u = c.toDataURL(); } catch { u = ''; }
+    if (fine && u) u += '#hero';
     faceCache.set(k, u);
   }
   return u;
@@ -318,7 +322,8 @@ export class Field {
     const hi = this.view !== '3d' && !this.resCap && this.scale * dpr >= 3 && this.vw * this.vh * RES_HI * RES_HI <= RES_HI_MAX_PX;
     this.res = hi ? RES_HI : RES_LO;
     if (this.view !== '3d') {
-      if (hi && this.heroes.fineAllowed()) {
+      this.heroes.sharper = this.scale * dpr > RES_HI;
+      if (hi && this.heroes.sharpAllowed()) {
         for (let r = Math.min(RES_FINE_MAX, Math.floor(this.scale * dpr)); r > RES_HI; r--) {
           if (this.vw * this.vh * r * r > RES_FINE_MAX_PX) continue;
           this.res = r;

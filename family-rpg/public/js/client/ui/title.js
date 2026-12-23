@@ -4,8 +4,7 @@ import { el, ListMenu, toast, askText, confirmBox } from './dom.js';
 import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js';
 import { jobLabel, jobFor } from '../../shared/job-label.js';
 import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js';
-import { heroPreview } from '../render/hero-preview.js';
-import { playerSprite } from '../field.js';
+import { heroPreview, heroStill } from '../render/hero-preview.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
 import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js';
 import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js';
@@ -160,7 +159,7 @@ export function showSelect(game, chars) {
   list.append(grid);
   const items = [];
   for (const c of chars) {
-    const sp = playerSprite(c.look, c.job, 'down', 0, shownEquip(c));
+    const sp = heroStill(c.look, c.job, shownEquip(c));
     const cv = makeCanvas(sp.width, sp.height);
     ctxOf(cv).drawImage(sp, 0, 0);
     const card = el('button', { class: 'win charcard' }, cv, el('div', {},

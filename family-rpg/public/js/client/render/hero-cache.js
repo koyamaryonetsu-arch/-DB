@@ -14,7 +14,7 @@ import { paintFrame } from './hero-frame.js';
 // ───────────── 絵の こまかさ（ここ 1か所で えらぶ） ─────────────
 // 'auto' … 画面で 見わけられる 時だけ 8（重い きかいでは 4 に もどす） / 4・8 … いつも その こまかさ
 export const HERO_RES = 'auto';
-const FINE_FROM = 4.8; // せかいの 1ドットが 画面で 何ドットに なるか: これ以上なら 8 の 絵の 細かさが 見える
+const FINE_FROM = 3.2; // せかいの 1ドットが 画面で 何画素に なるか: これ以上なら 8 の 絵の ほうが きれいに 見える（約4画素の PC でも 目と 髪が はっきり する）
 const SLOW_KEY = 'kizuna_hero_slow';
 const SLOW_DAYS = 3; // 重かった きかいは この 日数の あと また ためす
 const FINE_MAX_PX = 3.4e6; // 2.5D を こまかく（画素比 3 まで）かく 画面の 大きさの 上限
@@ -86,24 +86,28 @@ export class HeroCache {
     this.free = 0; // 画面の がわで つぎに かいて よい 時こく
     this.fine = false;
     this.mode = heroResMode();
-    this.slow = this.wasSlow();
+    this.slow = this.wasSlow(); // 0 … ふつう / 1 … 画素比を 2 に / 2 … 絵も 4 に（なめらかな 動きは そのまま）
     this.stat = { painted: 0, evicted: 0, near: 0, miss: 0 };
     this.res = this.mode === 8 ? 8 : 4;
   }
 
   // ───── こまかさ ─────
   wasSlow() {
-    try { return Date.now() - Number(localStorage.getItem(SLOW_KEY) || 0) < SLOW_DAYS * 86400000; } catch { return false; }
+    try {
+      const [lv, at] = String(localStorage.getItem(SLOW_KEY) || '').split(':').map(Number);
+      return lv && Date.now() - at < SLOW_DAYS * 86400000 ? lv : 0;
+    } catch { return 0; }
   }
-  fineAllowed() {
-    return this.mode === 8 || (this.mode === 'auto' && !this.slow);
-  }
+  // 絵を 8 に して よい / 画面も こまかく（画素比 3 まで）して よい
+  fineAllowed() { return this.mode === 8 || (this.mode === 'auto' && this.slow < 2); }
+  sharpAllowed() { return this.mode === 8 || (this.mode === 'auto' && this.slow < 1); }
   // 2.5D の 画素比（これまでは 2 まで。こまかい 絵が 見える ように 3 まで）
   pixelRatio(w, h, dpr = globalThis.devicePixelRatio || 1) {
     const lo = Math.min(2, dpr);
-    return this.fineAllowed() ? Math.max(lo, Math.min(3, dpr, Math.sqrt(FINE_MAX_PX / (w * h)))) : lo;
+    this.sharper = dpr > 2;
+    return this.sharpAllowed() ? Math.max(lo, Math.min(3, dpr, Math.sqrt(FINE_MAX_PX / (w * h)))) : lo;
   }
-  // 画面の 大きさが きまった: せかいの 1ドットが 画面で 何ドットか
+  // 画面の 大きさが きまった: せかいの 1ドットが 画面で 何画素か
   setDotPx(px) {
     const m = this.mode;
     const res = m === 4 || m === 8 ? m : this.fineAllowed() && px >= FINE_FROM ? 8 : 4;
@@ -111,9 +115,10 @@ export class HeroCache {
     this.res = res;
     this.clear();
   }
-  // コマ落ちを 見はる（フィールドの 1フレームごと）。重い と わかったら true（よぶ がわが resize する）
+  // コマ落ちを 見はる（フィールドの 1フレームごと）。重い と わかったら true（よぶ がわが resize する）。
+  // まず 画素比を もどし、それでも 重ければ 絵を 4 に する
   watch(dt) {
-    if (this.mode !== 'auto' || this.slow) return false;
+    if (this.mode !== 'auto' || this.slow >= 2) return false;
     // 読みこみの すぐ あと は 数えない
     if ((this.wait = (this.wait ?? 180) - 1) > 0) return false;
     this.wn = (this.wn || 0) + 1;
@@ -122,8 +127,9 @@ export class HeroCache {
     const bad = (this.ws || 0) > 90;
     this.wn = this.ws = 0;
     if (!bad) return false;
-    this.slow = true;
-    try { localStorage.setItem(SLOW_KEY, String(Date.now())); } catch { /* */ }
+    this.slow = this.slow < 1 && this.sharper !== false ? 1 : 2;
+    this.wait = 180;
+    try { localStorage.setItem(SLOW_KEY, `${this.slow}:${Date.now()}`); } catch { /* */ }
     return true;
   }
   // 場所が かわった: しばらく コマ落ちを 数えない

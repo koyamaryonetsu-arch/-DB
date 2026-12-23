@@ -1,9 +1,23 @@
 // 大きな 見本（キャラ作り・美容室・見た目装備・乗り物屋）: 息を して、まばたきを して 立つ（または 歩く）
 //   const pv = heroPreview();  pv.draw(ctx, { look, job, eq, dir })
 // 32×42 の 絵（res 8 なら 128×168）の わくに あわせて かく。わくの 外へ ゆれた 分は 切れる
-import { paintHero, heroLookKey } from './hero.js';
+import { paintHero, heroCanvas, heroLookKey } from './hero.js';
 import { rgbaCanvas } from './hero-raster.js';
 import { HeroPace, motionAt } from './hero-pace.js';
+
+// 止まった 見本（キャラえらび・酒場・転職）: res 8 の 128×168。あたらしい ものだけ のこす
+const stills = new Map();
+export function heroStill(look, job, eq, dir = 'down') {
+  const k = `${heroLookKey(look)}|${job}|${typeof eq === 'string' ? eq : JSON.stringify(eq ?? null)}|${dir}`;
+  let c = stills.get(k);
+  if (c) stills.delete(k);
+  else {
+    c = heroCanvas(look, job, eq, dir, 0, 8);
+    if (stills.size >= 24) stills.delete(stills.keys().next().value);
+  }
+  stills.set(k, c);
+  return c;
+}
 
 export function heroPreview(max = 48) {
   const pace = new HeroPace();

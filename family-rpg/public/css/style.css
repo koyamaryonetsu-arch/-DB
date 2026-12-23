@@ -690,7 +690,7 @@ body.touch .textin { font-size: max(16px, 1em); }
 
 .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); gap: 0.6em; }
 .charcard { display: flex; gap: 0.7em; align-items: center; padding: 0.5em 0.7em; text-align: left; cursor: pointer; }
-.charcard canvas { width: 64px; height: 84px; image-rendering: pixelated; flex: none; }
+.charcard canvas { width: 64px; height: 84px; image-rendering: auto; flex: none; } /* 128×168 を ちぢめる（第136回） */
 .charcard.sel { border-color: var(--accent); }
 .charcard .meta { font-size: var(--fs-small); color: var(--muted); line-height: 1.35; }
 
@@ -728,16 +728,16 @@ body.touch .textin { font-size: max(16px, 1em); }
 .salon-pv { display: flex; align-items: flex-end; justify-content: center; gap: 0.7em; }
 .salon-col { display: flex; flex-direction: column; align-items: center; gap: 0.1em; }
 .salon-big { width: 128px; height: 168px; image-rendering: pixelated; }
-.salon-now { width: 48px; height: 63px; }
+.salon-now { width: 48px; height: 63px; image-rendering: auto; }
 .salon-names { font-size: var(--fs-small); align-self: stretch; line-height: 1.35; }
 .salon-sw { display: inline-block; width: 0.95em; height: 0.95em; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.8); margin-right: 0.4em; vertical-align: -0.12em; }
 @media (max-width: 700px) {
   .salon-panel .ct-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: none; }
-  .salon-big { width: 112px; height: 147px; }
+  .salon-big { width: 112px; height: 147px; image-rendering: auto; }
   .salon-now { width: 40px; height: 52px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .salon-big { width: 88px; height: 115px; }
+  .salon-big { width: 88px; height: 115px; image-rendering: auto; }
   .salon-now { width: 36px; height: 47px; }
   .salon-note { display: none; }
 }
@@ -828,6 +828,8 @@ body.touch .textin { font-size: max(16px, 1em); }
 .down { color: var(--danger); }
 
 img.face { image-rendering: pixelated; }
+/* 人の こまかい 顔の 絵（field.js の faceURL）は なめらかに ちぢめる（第136回） */
+img[src$="#hero"] { image-rendering: auto !important; }
 .party-row .face { height: 1.8em; width: auto; vertical-align: middle; margin-right: 0.35em; }
 .party-row > span:first-child { display: flex; align-items: center; }
 .party-row .ord { display: inline-block; min-width: 1.3em; color: var(--muted); font-size: 0.85em; }
@@ -849,7 +851,7 @@ img.face { image-rendering: pixelated; }
 .zukan-mon { float: right; height: 5em; width: auto; image-rendering: pixelated; margin: 0 0 0.3em 0.5em; }
 .plus { color: var(--accent); font-size: 0.85em; margin-left: 0.15em; }
 .tv-face { float: right; height: 3.6em; width: auto; image-rendering: pixelated; margin: 0 0 0.3em 0.5em; }
-.tv-face.hero { width: 64px; height: 84px; }
+.tv-face.hero { width: 64px; height: 84px; image-rendering: auto; }
 /* 第67回: 酒場・配合の 強さ（ui/services.js の statBox・parentsBox） */
 .tv-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.8em; margin: 0.2em 0 0.3em; font-size: 0.9em; }
 .tv-stats .kv { display: flex; justify-content: space-between; gap: 0.4em; border-bottom: 1px dotted rgba(255, 255, 255, 0.15); }
@@ -1889,7 +1891,7 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
 .menu .item.best-all { color: var(--accent); }
 /* 見た目装備（menu.js の lookView・pickLook）: まえ と よこ の 見本。えらぶ まどでは カーソルの 物に かわる */
 .look-pv { display: flex; justify-content: center; align-items: flex-end; gap: 1.2em; margin: 0.2em 0 0.4em; }
-.look-pv .look-big { width: 96px; height: 126px; image-rendering: pixelated; }
+.look-pv .look-big { width: 96px; height: 126px; image-rendering: auto; }
 .look-pv.small .look-big { width: 64px; height: 84px; }
 .look-pick .look-pv-box { flex: none; }
 .look-pick .menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }

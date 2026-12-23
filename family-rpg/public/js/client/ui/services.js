@@ -25,7 +25,8 @@ import { MONSTER_FRIENDS, BREED_MIN_LEVEL, RACE_NAMES, breedOutcome, breedRumors
 import { breedForecast, TREND_MARK } from '../../shared/breed-calc.js';
 import { TACTICS } from '../../shared/ai.js';
 import { itemDetail, gearText } from './info.js';
-import { playerSprite, followerSprite, faceURL } from '../field.js';
+import { followerSprite, faceURL } from '../field.js';
+import { heroStill } from '../render/hero-preview.js';
 import { shopUI, churchUI } from './shop.js';
 import { bankUI } from './bank.js';
 import { forgeUI } from './forge.js';
@@ -299,8 +300,8 @@ function jobUI(game) {
       // その 職業で そうびできない ものは はずした すがた（転職した あとの みため）
       // 見た目装備は 職業に 関係なく そのまま（shared/look-equip.js）
       const eq = shownEquip({ equip: Object.fromEntries(Object.entries(c.equip || {}).map(([k, v]) => [k, v && canEquip(j, v) ? v : null])), lookEquip: c.lookEquip });
-      const pv = playerSprite(c.look, j, 'down', 0, eq);
-      const img = el('canvas', { width: pv.width, height: pv.height, style: { width: '64px', height: '84px', imageRendering: 'pixelated', float: 'right', opacity: open ? '1' : '0.45' } });
+      const pv = heroStill(c.look, j, eq);
+      const img = el('canvas', { width: pv.width, height: pv.height, style: { width: '64px', height: '84px', imageRendering: 'auto', float: 'right', opacity: open ? '1' : '0.45' } });
       img.getContext('2d').drawImage(pv, 0, 0);
       main.append(img, el('h3', { text: `${job.name}（${job.kana}）` }), el('div', { class: 'small gold', text: TIER_NAMES[job.tier || 0] }), el('div', { class: 'detail', text: job.desc }));
       // なる ための じょうけん・しゅぎょうの すすみぐあい
@@ -757,7 +758,7 @@ function tavernUI(game, data) {
           : `仲間を連れていくと一緒に戦ってくれる。\n連れていけるのは3人まで。待っている仲間とはいつでも入れ替えられる（待っている間の装備は袋にもどる）。\n別れた人間の仲間は、後でまたさそえる（レベル1から）。${info.wagon ? `\n馬車には${info.wagon.max}人まで乗れる（装備はそのまま。戦わなくても経験値をもらえる。洞窟や塔の中では半分）。家族のキャラも乗れる。\nパーティーがいっぱいの時は、連れていく仲間は馬車に乗る。` : ''}` }));
         return;
       }
-      const pv = e.species ? followerSprite({ mon: colorMon(e.species, e.color) }, 'down', 0) : playerSprite(e.look, e.job, 'down', 0, shownEquip(e));
+      const pv = e.species ? followerSprite({ mon: colorMon(e.species, e.color) }, 'down', 0) : heroStill(e.look, e.job, shownEquip(e));
       const img = el('canvas', { width: pv.width, height: pv.height, class: e.species ? 'tv-face' : 'tv-face hero' });
       img.getContext('2d').drawImage(pv, 0, 0);
       main.append(img, el('h3', { text: `${e.name}${e.plus ? ` ＋${e.plus}` : ''}` }), el('div', { class: 'small gold', text: e.sec === 'recruit' ? `${who(e)}（仲間になるとこのレベル）` : who(e) }));
