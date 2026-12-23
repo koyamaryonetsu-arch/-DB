@@ -11,7 +11,7 @@ import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJ
 import { jobBattlesForLevel, JOBS } from '../data/jobs.js';
 import { NPC_SUPPORTS, GUESTS } from '../data/shops.js';
 import { MONSTERS } from '../data/monsters.js';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS, evolveNote } from '../data/companions.js';
 import { SLOTS, ITEMS } from '../data/items.js';
 import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js';
 import { wagonState, wagonTavernInfo } from './wagon.js';
@@ -176,6 +176,12 @@ export function npcStartLevel(c, story = false) {
   return story ? Math.max(1, c.level - 1) : TAVERN_JOIN_LEVEL;
 }
 
+// 仲間の 魔物の せつめい（第139回 M1: 進化する しゅぞくで、せつめいに 進化の ことばが まだ ない 時は「Lv50で進化する。」を 足す）
+function monsterNote(sp) {
+  const note = MONSTER_FRIENDS[sp]?.note || '', evo = evolveNote(sp);
+  return evo && !note.includes('進化') ? `${note}${evo}。` : note;
+}
+
 export function companionInfo(e, activeKeys, partyKeys) {
   const ch = e.char;
   const st = computeStats(ch);
@@ -186,7 +192,7 @@ export function companionInfo(e, activeKeys, partyKeys) {
     // 第67回: 強さ（酒場で 入れかえ・配合の 相手を 決める ため。家族が ねがった）
     st: { str: st.str, def: st.def, agi: st.agi, mag: st.mag, heal: st.heal, atk: st.atk, dfn: st.dfn },
     inParty: partyKeys.includes(e.key), active: activeKeys.has(e.key),
-    desc: def?.desc || MONSTER_FRIENDS[e.species]?.note || '',
+    desc: def?.desc || monsterNote(e.species),
     plus: ch.plus || 0, abilities: e.kind === 'monster' ? learnedAbilities(ch) : undefined, parents: ch.parents || null,
     // 配合の めやす・血統（shared/breed-calc.js。第35回）
     ...(e.kind === 'monster' ? { bonus: ch.bonus || null, seeds: ch.seeds || null, lineage: ch.lineage || null, ranked: ch.ranked || 0 } : {}),

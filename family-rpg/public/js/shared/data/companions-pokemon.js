@@ -178,6 +178,7 @@ export const FIRE_KIN = {
   any: [
     'fire_imp', 'hinezumi', 'fire_hound', 'ember_bird', 'ember_wolf', 'magma_slime', 'lava_lizard', 'lamp', 'wisp_lamp', 'chibi_dragon',
     'phoenix', 'shadow_flame', 'candle_ghost', 'lamp_genie', 'blackflame_knight', 'charmander', 'charmeleon', 'charizard', 'flareon',
+    'homura_wakashu', 'homura_taishou', // 第139回 M1: 火こぞうの 進化
   ],
 };
 export const WATER_KIN = {

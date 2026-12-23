@@ -1288,8 +1288,9 @@ export class GameWorld {
       if (s.invuln > 0) s.invuln -= dt;
       // 第44回: 戦いの けっかを 読みおわった・台本が おわった あと（ひまな とき）に、進化を まっている 仲間を たずねる（world/evolve.js）
       if (s.evoCheck && !s.busy && !s.away && !(s.reading && s.invuln > 0)) {
+        const afterBattle = s.evoCheck === 'battle';
         s.evoCheck = false;
-        checkEvolve(this, s);
+        checkEvolve(this, s, afterBattle);
       }
       // 第80回 E班: ボスに 負けた あと（いのりの場所で 目を 覚まして、けっかを 読みおわった あと）に ヒント（world/boss-hints.js）
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);

@@ -2276,6 +2276,8 @@ export class FieldMenu {
       if (colors.length) join.append(el('span', { class: 'good', text: `★色違い：${colors.map((k) => VARIANT_KINDS[k].prefix).join('・')}` }));
       const notes = [
         tier && hint ? `配合でも生まれる（${hint}）` : '',
+        // 第139回 M1: やせいの 魔物の 進化（ぷるりん など 6ぴき。何に なるかは 言わない）
+        tier && evolveNote(sp) ? `仲間にすると、${evolveNote(sp)}` : '',
         // 森の主の あとの 夢（魔物の心）より 前
         tier && !c.flags?.monster_bond ? '今はまだ、魔物は仲間にならないようだ…' : '',
       ].filter(Boolean);

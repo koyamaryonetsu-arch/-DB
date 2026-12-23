@@ -89,6 +89,8 @@ import { MONSTERS_POKEMON } from './monsters-pokemon.js';
 import { MONSTERS_DQM } from './monsters-dqm.js';
 // 第50回 D3: 景品で しか 会えない 魔物（monsters-prize.js）
 import { MONSTERS_PRIZE } from './monsters-prize.js';
+// 第139回 M1: はじめの 仲間の 進化 12しゅ（monsters-evo.js）
+import { MONSTERS_EVO } from './monsters-evo.js';
 // 第47回: 水の 属性（きまりで つける。data/water.js）
 import { applyWater } from './water.js';
 // 第110回 T班: 第3部の ボス 25戦の 数字（新しい 物さし。boss-r110.js）
@@ -417,6 +419,8 @@ Object.assign(MONSTERS, MONSTERS_POKEMON);
 Object.assign(MONSTERS, MONSTERS_DQM);
 // 第50回 D3: 景品の よびぶえで 仲間に なる 魔物 6しゅ（monsters-prize.js）
 Object.assign(MONSTERS, MONSTERS_PRIZE);
+// 第139回 M1: はじめの 仲間の 進化 12しゅ（進化で 生まれる。monsters-evo.js）
+Object.assign(MONSTERS, MONSTERS_EVO);
 // 第47回: 水の 効きぐあい（resist.water）を きまりで つける。いちばん さいごに（数えない 形の 魔物も ふくめる。色ちがいは もとを うけつぐ）
 applyWater(MONSTERS);
 // 第110回 T班: 第3部の ボス 25戦の 数字を かさねる（新しい 物さし。boss-r110.js）

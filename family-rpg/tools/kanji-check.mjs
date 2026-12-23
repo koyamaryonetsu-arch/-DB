@@ -339,6 +339,8 @@ export function gameFiles() {
     // 第50回 D3: 景品を 豪華に（カジノ・小さなメダル・星のかけら）
     'public/js/shared/data/prizes-r50.js', 'public/js/shared/data/items-prize-r50.js', 'public/js/shared/data/vehicles-prize.js',
     'public/js/shared/data/monsters-prize.js', 'public/js/shared/world/prizes-r50.js', 'public/js/client/ui/prizes.js',
+    // 第139回 M1: はじめの 仲間の 進化 12しゅ
+    'public/js/shared/data/monsters-evo.js',
     // たたかいの けっかの まど（ボタンで 1行ずつ）
     'public/js/client/ui/result.js',
     // 第3章「星の竜がねむる山」

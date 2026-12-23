@@ -73,6 +73,8 @@ import { FRIENDS_POKEMON, RECIPES_POKEMON, MATERIAL_RECIPES_POKEMON } from './co
 import { FRIENDS_DQM, RECIPES_DQM, MATERIAL_RECIPES_DQM } from './companions-dqm.js';
 // 第50回 D3: 景品で しか 会えない 魔物（monsters-prize.js）
 import { FRIENDS_PRIZE } from './monsters-prize.js';
+// 第139回 M1: はじめの 仲間の 進化 12しゅ（monsters-evo.js）
+import { FRIENDS_EVO, EVOLVE_EVO } from './monsters-evo.js';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
 import { MIX_TABLE, mixKey } from './breed-mix.js';
 
@@ -407,6 +409,9 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_POKEMON);
 Object.assign(MONSTER_FRIENDS, FRIENDS_DQM);
 // 第50回 D3: 景品の よびぶえで 仲間に なる 魔物（monsters-prize.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_PRIZE);
+// 第139回 M1: はじめの 仲間の 進化 12しゅ（Lv50・Lv100。monsters-evo.js）。もとの 6ぴきには evolve だけ 足す
+Object.assign(MONSTER_FRIENDS, FRIENDS_EVO);
+for (const [sp, ev] of Object.entries(EVOLVE_EVO)) MONSTER_FRIENDS[sp].evolve = ev;
 // しゅぞくごとの 装備の うわがき（上の GEAR）
 for (const [sp, g] of Object.entries(GEAR)) if (MONSTER_FRIENDS[sp]) MONSTER_FRIENDS[sp].gear = { ...g, ...(MONSTER_FRIENDS[sp].gear || {}) };
 
@@ -806,7 +811,11 @@ export function breedRumors(c, MONSTERS, n = 3) {
 export function bestiaryOrder(MONSTERS) {
   const all = Object.keys(MONSTERS);
   const byLv = (a, b) => (MONSTERS[a].lv || 0) - (MONSTERS[b].lv || 0);
-  const normal = all.filter((sp) => !MONSTERS[sp].boss && !MONSTERS[sp].breedOnly).sort(byLv);
+  // 第139回 M1: やせいの 魔物の 進化も すぐ うしろに（ぷるりん → はねぷるりん → ぷるりん天使）
+  const evoLine = (sp) => evolveTargets(sp).filter((to) => MONSTERS[to]).flatMap((to) => [to, ...evoLine(to)]);
+  const wild = all.filter((sp) => !MONSTERS[sp].boss && !MONSTERS[sp].breedOnly).sort(byLv);
+  const normal = wild.flatMap((sp) => [sp, ...evoLine(sp)]);
+  const placed = new Set(normal);
   const breed = [];
   const line = (sp) => {
     if (breed.includes(sp) || !MONSTERS[sp]) return;
@@ -816,7 +825,7 @@ export function bestiaryOrder(MONSTERS) {
     for (const nx of BESTIARY_NEXT[sp] || []) line(nx);
   };
   for (const sp of all.filter((x) => MONSTERS[x].breedOnly && !EVOLVE_FROM[x] && !bestiaryAfter(x)).sort(byLv)) line(sp);
-  for (const sp of all) if (MONSTERS[sp].breedOnly && !breed.includes(sp)) breed.push(sp);
+  for (const sp of all) if (MONSTERS[sp].breedOnly && !placed.has(sp) && !breed.includes(sp)) breed.push(sp);
   return [...normal, ...breed, ...all.filter((sp) => MONSTERS[sp].boss)];
 }
 
@@ -850,6 +859,11 @@ export function levelEvolveTo(ch) {
   if (!ev?.to || !MONSTER_FRIENDS[ev.to] || !((ch.level || 0) >= ev.lv)) return null;
   if (Object.values(ch.equip || {}).includes(EVERSTONE)) return null;
   return ev.to;
+}
+// 第139回 M1: 進化すると 親に なれなく なる 配合が あるか（しゅぞくで きまる 組み合わせ・4体配合。進化した すがたでは 作れない 物）。進化の 前の ことばで 知らせる
+export function evolveLosesRecipe(sp, to) {
+  const needs = (spec) => (typeof spec === 'string' ? spec === sp : Array.isArray(spec?.any) && spec.any.includes(sp) && !spec.any.includes(to));
+  return BREED_RECIPES.some((r) => needs(r.a) || needs(r.b)) || MATERIAL_RECIPES.some((r) => needs(r.a) || needs(r.b)) || FOUR_RECIPES.some((r) => r.all === sp);
 }
 // 石で 進化する 先（その 石で 進化しない ときは null）
 export function stoneEvolveTo(sp, itemId) {

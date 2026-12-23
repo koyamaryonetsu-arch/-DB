@@ -757,7 +757,7 @@ function finishBattle(world, ctx) {
     busyAfter(world, m, ctx);
     m.battleId = null;
     // 第44回: レベルが 上がって 進化を まっている 仲間は、けっかを 読みおわった あとで たずねる（world.js の tick・world/evolve.js）
-    m.evoCheck = true;
+    m.evoCheck = outcome === 'win' ? 'battle' : true; // 第139回 M1: 勝った あとは 上限の 仲間も（world/scripts.js の checkEvolve）
     const r = perSession[m.id] || { lines: [] };
     // けっかの まどを 読んでいる あいだは むてき（読みおわると AFTER_RESULT_MS だけ のこる）
     m.reading = r.lines.length > 0;
