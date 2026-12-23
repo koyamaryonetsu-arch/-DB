@@ -223,9 +223,9 @@ export const PARTY2 = {
   dragons: {
     u(x, t, c) {
       bg(x, t, c); const f = fin(t, c, 300), n = c.row.n || 2, D = c.row.dcs || [['#f0502a', '#ffe0a0', '#ff9a2a'], ['#ffc82a', '#fff6d0', '#fff2a0']]; if (c.row.p) hero(x, t, c, c.row.p, { c: c.row.pc, y: 58, s: c.row.s || 58 });
-      for (let i = 0; i < n; i++) { const d = D[i % D.length], road = [], ph = i / n * TAU; for (let k = 0; k <= 60; k++) { const v = k / 60, b = ph + v * TAU * (n > 4 ? 0.7 : 1.25) * (i % 2 && n < 4 ? -1 : 1); road.push([128 + cos(b) * lerp(n > 4 ? 112 : 88, n > 4 ? 78 : 26, v), lerp(140, n > 4 ? 26 : 12, v) + sin(b) * 14]); } const u = easeOut(seg(t, 20 + i * 26, c.hit + 160)), pts = crawl(road, clamp01(u - 0.55), Math.min(1, u), 3, 2, -t / 120, 22); dragon(x, pts, c.row.w || (n > 4 ? 7.5 : 12), { key: `k2${d[0]}`, c: d[0], belly: d[1], mane: d[2], horn: '#fff2c0', eye: '#ffffff', glow: d[2] }, { a: f }); }
+      for (let i = 0; i < n; i++) { const d = D[i % D.length], road = [], ph = i / n * TAU; for (let k = 0; k <= 60; k++) { const v = k / 60, b = ph + v * TAU * (n > 4 ? 0.7 : 1.25) * (i % 2 && n < 4 ? -1 : 1); road.push([128 + cos(b) * lerp(n > 4 ? 112 : 88, n > 4 ? 78 : 26, v), lerp(140, n > 4 ? 26 : 12, v) + sin(b) * 14]); } const u = easeOut(seg(t, 20 + i * 26, c.hit + 160)) * (n > 4 ? 1 : 0.7 + seg(t, c.hit, c.len) * 0.08), pts = crawl(road, clamp01(u - 0.55), Math.min(1, u), n > 4 ? 6 : 4, 2, -t / 120, n > 4 ? 14 : 22); dragon(x, pts, c.row.w || (n > 4 ? 7.5 : 12), { key: `k2${d[0]}`, c: d[0], belly: d[1], mane: d[2], horn: '#fff2c0', eye: '#ffffff', glow: d[2] }, { a: f }); }
     },
-    f(x, t, c) { allies(x, t, c, row(c)); if (c.row.fire) for (let i = 0; i < 9; i++) fire(x, 14 + i * 29, 148, 34, 26 * seg(t, 100 + i * 20, 320 + i * 20) * fin(t, c), t, fin(t, c) * 0.85, { seed: i }); },
+    f(x, t, c) { allies(x, t, c, row(c)); if (c.row.fire) for (let i = 0; i < 5; i++) fire(x, 26 + i * 51, 150, 56, 30 * seg(t, 100 + i * 20, 320 + i * 20) * fin(t, c), t, fin(t, c) * 0.85, { seed: i }); },
   },
   // 風が ふきぬける: 悪い 空気を 吹きとばす
   breeze: {

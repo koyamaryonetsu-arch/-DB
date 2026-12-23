@@ -40,7 +40,7 @@ export const K2_LEGEND = {
   kd_s_bara: ['storm', 'red', { bg: 'green', q: ['rose', 'petal'], qc: [undefined, '#ff5a6a'], hb: 'rose', hs: 78, s: 20 }],
   kd_s_tougarashi: ['flame', 'fire', { bg: 'fire', hb: 'pepper', hs: 78 }],
   kd_s_sakura: ['storm', 'pink', { bg: 'sakura', q: ['flower1', 'petal'], hb: 'flower1', hs: 78, s: 18 }],
-  kd_s_ninniku: ['drop', 'white', { bg: 'dohyo', p: 'garlic', s: 92, bits: 'star' }],
+  kd_s_ninniku: ['drop', 'gold', { bg: 'dohyo', p: 'garlic', s: 92, bits: 'star', r: 24 }],
   // 火消しの神
   hi_matoi_kaiten: ['spin', 'red', { bg: 'yako', p: 'matoi', s: 92, fix: 1, turns: 2, up: 8, bits: 'star' }],
   hg_matoi: ['speech', 'red', { bg: 'yako', p: 'matoi', q: 'lantern', i: 'matoi' }],
@@ -50,7 +50,7 @@ export const K2_LEGEND = {
   hg_iyashi: ['rain', 'cyan', { bg: 'water', p: 'sweat', q: ['sweat', 'sweat', 'orb'], i: 'heart', ic: '#8af0d0' }],
   hg_suiryu: ['water', 'blue', { bg: 'storm', style: 'cannon', also: ['dragon', { dc: 'k2sui', dcol: '#2a7af0' }], r: 36 }],
   // 竜神けんのサムライ
-  hi_ryujin_kourin: ['beam', 'gold', { bg: 'night', sky: 1, w: 28, bits: 'star', also: ['dragon', { dc: 'k2kin', dcol: '#ffc82a' }] }],
+  hi_ryujin_kourin: ['beam', 'gold', { bg: 'gold', sky: 1, w: 22, bits: 'star', also: ['dragon', { dc: 'k2kin', dcol: '#ffc82a' }] }],
   hi_tora_men: ['drive', 'orange', { bg: 'storm', p: 'tiger', s: 78, r: 40, bits: 'star' }],
   ry_tachi: ['slash', 'gold', { bg: 'night', blade: 'katana', gem: '#ffe88a', L: 160, fat: 1.7, ang: [-0.75], x: 1, r: 34, bits: 'star' }],
   ry_kyodai: ['grow', 'gold', { bg: 'gold', p: 'kabuto', q: 'tama', qc: '#ffd23a', i: 'bang' }],
@@ -87,13 +87,13 @@ export const K2_PHANTOM = {
   hi_sanju: ['triple', 'gold', { bg: 'dark', r: 32 }],
   hi_senbon: ['fanblades', 'white', { bg: 'sakura', p: 'katana', r: 30, bits: 'petal' }],
   // 人と妖怪の架け橋
-  hi_shiroinu: ['bite', 'wind', { bg: 'wind', p: 'inu', r: 40, dust: '#e8fff4' }],
+  hi_shiroinu: ['bite', 'wind', { bg: 'storm', p: 'inu', s: 84, r: 25 }],
   kb_kaze: ['slash', 'wind', { bg: 'wind', blade: 'bigsword', wave: 1, wn: 4, q: 'leaf', bits: 'leaf', r: 34 }],
   kb_kabau: ['wall', 'gold', { bg: 'yako', p: 'hashi', tile: 'shield', solid: 1, i: 'shield' }],
   kb_onizume: ['claw', 'red', { bg: 'yako', p: 'onihand', r: 38 }],
   kb_chikai: ['orbit', 'orange', { bg: 'yako', p: 'hashi', q: ['lantern', 'heart', 'karakasa'], i: 'shield' }],
   kb_rengeki: ['claw', 'red', { bg: 'yako', q: ['onihand', 'hand'], qc: [undefined, '#e8f4ff'], cols: ['red', 'wind'], r: 34 }],
-  kb_kaeshi: ['storm', 'wind', { bg: 'storm', q: ['leaf', 'shard'], qc: [undefined, '#a0ffd8'], hb: 'hashi', hs: 62, r: 36 }],
+  kb_kaeshi: ['storm', 'wind', { bg: 'wind', q: ['leaf', 'shard'], qc: [undefined, '#a0ffd8'], hb: 'hashi', hs: 62, r: 36 }],
   // 熱と風の空調マスター
   hi_ondosa: ['clash', 'white', { bg: 'tech', q: ['sun', 'snow'], r: 42, bits: 'shard' }],
   km_yochou: ['dome', 'cyan', { bg: 'tech', p: 'wrench', i: 'shield' }],
