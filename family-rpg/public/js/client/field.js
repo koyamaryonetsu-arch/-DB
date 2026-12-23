@@ -1485,12 +1485,12 @@ export class Field {
       }
       const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
       if (n.sprite === 'ship') {
-        out.push({ key: 'n:' + n.id, canvas: npcSprite('ship', s.dir, this.shipFrame()), x: s.x, y: s.y, ...SHIP3D });
+        out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'ship'), x: s.x, y: s.y, ...SHIP3D });
         continue;
       }
       // 砂の船（第4章の すなかぜ号）: さんばしの 先の 砂の 海に うかべる
       if (n.sprite === 'sand_ship') {
-        out.push({ key: 'n:' + n.id, canvas: npcSprite('sand_ship', s.dir, this.shipFrame()), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
+        out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'sand_ship'), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
       out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
@@ -1508,7 +1508,7 @@ export class Field {
       const mate = o.partyId === this.game.party?.id;
       const oShip = this.isOnWater(o.x, o.y);
       const oVeh = !oShip && this.otherVehicle(o);
-      const oc = oShip ? shipSprite(o.dir || 'down', this.shipFrame(), this.map.ship)
+      const oc = oShip ? this.shipCanvas(o.dir || 'down')
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir)
           : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
@@ -1540,7 +1540,7 @@ export class Field {
     if (!hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
     if (!hideMe && this.game.me) {
       const ship = this.isOnWater(this.me.x, this.me.y);
-      const mc = ship ? shipSprite(this.me.dir || 'down', this.shipFrame(), this.map.ship)
+      const mc = ship ? this.shipCanvas(this.me.dir || 'down')
         : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir)
           : this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
       if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
@@ -1560,6 +1560,14 @@ export class Field {
   // 船は ゆっくり ゆれる
   shipFrame() {
     return Math.floor(this.time / 520) % 2;
+  }
+  // 船の 絵: こまかい 絵（render/vehicle-fine-ship.js）。res 4 の 画面・まだ かけて いない 間は これまでの 絵
+  shipCanvas(dir, kind = this.map.ship || 'ship') {
+    return this.mountOnly(kind, dir, this.time) || shipSprite(dir, this.shipFrame(), kind === 'ship' ? null : kind);
+  }
+  // だれも 乗って いない 乗り物だけの こまかい 絵（船・馬車）。なければ null
+  mountOnly(id, dir, time) {
+    return this.heroes.res === 8 && hasFine(id) ? this.mounts.ride(id, '', null, dir, time) : null;
   }
 
   // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
@@ -1621,7 +1629,11 @@ export class Field {
     if (this.heroes.res === 8) {
       const ek = equipKey(eq, job);
       const need = [[dir, 0], [dir, 1], ['down', 0]].map(([d, f]) => this.heroes.pose(look, job, ek, d, f));
-      if (need.every(Boolean)) return make(':8', (d, f) => this.heroes.pose(look, job, ek, d, f % 2));
+      if (need.every(Boolean)) {
+        const of = (d, f) => this.heroes.pose(look, job, ek, d, f % 2);
+        of.run = (d, i) => this.heroes.dash(look, job, ek, d, i); // 走る 術（忍び走り など）
+        return make(':8', of);
+      }
     }
     return make('', (d, f) => playerSprite(look, job, d, f, eq));
   }
@@ -1705,7 +1717,7 @@ export class Field {
   drawPlayerOnFoot(o, camX, camY, look, job, mine = false, eq = undefined) {
     const ship = this.isOnWater(o.x, o.y);
     const veh = !ship && (mine ? this.myVehicle() : this.otherVehicle(o));
-    const c = ship ? shipSprite(o.dir || 'down', this.shipFrame(), this.map.ship)
+    const c = ship ? this.shipCanvas(o.dir || 'down')
       : veh ? this.vehicleSprite(veh, look, job, eq, o.dir)
         : this.personSprite(mine ? 'me' : 'p:' + o.sid, look, job, o.dir || 'down', mine ? this.myStep : o.moving, eq);
     const ctx = this.ctx;
@@ -1764,11 +1776,11 @@ export class Field {
       return;
     }
     if (n.sprite === 'ship') {
-      this.drawAt(npcSprite('ship', s.dir, this.shipFrame()), s.x, s.y + 0.2, camX, camY, false);
+      this.drawAt(this.shipCanvas(s.dir, 'ship'), s.x, s.y + 0.2, camX, camY, false);
       return;
     }
     if (n.sprite === 'sand_ship') {
-      this.drawAt(npcSprite('sand_ship', s.dir, this.shipFrame()), s.x, s.y + SAND_SHIP_DY, camX, camY, false);
+      this.drawAt(this.shipCanvas(s.dir, 'sand_ship'), s.x, s.y + SAND_SHIP_DY, camX, camY, false);
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;

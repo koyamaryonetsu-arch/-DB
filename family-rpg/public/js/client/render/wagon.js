@@ -284,7 +284,7 @@ export function wagonDraws(field) {
     holder.wagonF = holder.wagonF || new WagonFollower();
     const pos = holder.wagonF.update(field, o, n, dt);
     if (!pos || hide) return;
-    out.push({ key, canvas: wagonSprite(pos.dir, holder.wagonF.moving ? field.walkFrame(true) : 0), x: pos.x, y: pos.y, side: pos.dir === 'left' || pos.dir === 'right' });
+    out.push({ key, canvas: field.mountOnly?.('wagon', pos.dir, holder.wagonF.moving ? field.time : 0) || wagonSprite(pos.dir, holder.wagonF.moving ? field.walkFrame(true) : 0), x: pos.x, y: pos.y, side: pos.dir === 'left' || pos.dir === 'right' });
   };
   const p = g.party;
   if (g.me?.wagon && (!p || p.leader === g.sid) && !field.hideMe) add('wg:me', field, field.me, field.myFollowers().length, !!field.myVehicle?.());
