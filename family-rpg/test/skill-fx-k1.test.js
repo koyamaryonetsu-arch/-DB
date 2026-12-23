@@ -14,7 +14,7 @@ import { BG, COL } from '../public/js/client/render/skfx-k1-kit.js';
 import { ABILITIES } from '../public/js/shared/data/abilities.js';
 import { axSkill } from '../public/js/shared/ax-time.js';
 
-const HIT_POP_GAP = Number(readFileSync(new URL('../public/js/client/battle-hitpop.js', import.meta.url), 'utf8').match(/HIT_POP_GAP = (\d+)/)[1]);
+const HIT_POP_GAP = Number(readFileSync(new URL('../public/js/shared/battle-hits.js', import.meta.url), 'utf8').match(/HIT_POP_GAP = (\d+)/)[1]);
 const ALLY = /^(self|ally|allies|deadAlly|deadAllies)$/;
 
 test('K1: 表の 技・動き・色・背景・小物が ぜんぶ ある。大技の しくみと かさならない', () => {
