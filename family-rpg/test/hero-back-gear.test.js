@@ -46,9 +46,9 @@ test('うしろむきの ぶきと 盾は、せなかと あたまの まえに 
     const k = res / 2, w = 32 * k;
     for (const weapon of ['steel_sword', 'iron_spear', 'battle_axe', 'iron_claw', 'oak_staff']) {
       const a = new Uint32Array(paint({ weapon, shield: 'iron_shield' }, 'up', 0, res).rgba.buffer), b = new Uint32Array(paint({}, 'up', 0, res).rgba.buffer);
-      // あたま（横 8〜24 マス）と、うでの うちがわの せなか（横 12〜20 マス、すそ まで）は、なにも もたない ときと 同じ
+      // あたま（横 8〜24 マス。あごの よこは 11〜21）と、うでの うちがわの せなか（横 12〜20 マス、すそ まで）は、なにも もたない ときと 同じ
       for (let y = 4 * k; y < 31 * k; y++) {
-        const [x0, x1] = y < 21 * k ? [9, 23] : [12, 20];
+        const [x0, x1] = y < 18 * k ? [9, 23] : y < 21 * k ? [11, 21] : [12, 20];
         for (let x = x0 * k; x < x1 * k; x++) assert.equal(a[y * w + x], b[y * w + x], `${weapon} res${res} (${x / k}, ${y / k})`);
       }
     }

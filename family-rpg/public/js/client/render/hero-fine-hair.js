@@ -13,10 +13,11 @@ function kit(cv, H, view, M, o) {
   const S = (q) => q.map(([u, v]) => [H.X(u), H.y + v]);
   const su = side ? 0 : -1.4;
   const sph = { n: 'sphere', sph: [H.X(su) - (side ? 1.4 : 0), H.y - 2.6, H.rx + 2.0, H.ry + 2.2], cx: 0.95, nyMax: 0.42 };
-  const c = { cv, H, view, side, hat, M, m: M.id, S, sph, tie: o.tie, stubble: o.stubble };
+  const c = { cv, H, view, side, hat, M, m: M.id, S, sph, tie: o.tie, stubble: o.stubble, mo: o.mo };
   c.light = headLight(c);
   return c;
 }
+const rigid = (f) => { f.rigid = true; return f; };
 // つむじから 流れる すじ と、天使の わ（光の おび。すじで ギザギザに きる）
 //   band: 光の おびの 高さ（null: なし）  f: すじの こまかさ
 function flow(c, { band = -6.0, band2 = null, f = 26, amp = 0.1, base = -0.15, ox = null, oy = 8.6 } = {}) {
@@ -25,7 +26,7 @@ function flow(c, { band = -6.0, band2 = null, f = 26, amp = 0.1, base = -0.15, o
   const lit = side ? -F * 0.05 : -0.05;
   const o = ox ?? (side ? -0.6 : view === 'back' ? 0.2 : -0.3);
   const bn = hat ? null : band;
-  return (ix, iy) => {
+  return rigid((ix, iy) => {
     const v = (iy / k - y0) / HEAD_S, u = ((ix / k - x0) / HEAD_S) * F;
     const a = Math.atan2(u - o, v + oy);
     const near = v + oy < 2.4 ? Math.max(0, (v + oy) / 2.4) : 1; // つむじの そばは すじが つまるので うすく
@@ -34,14 +35,32 @@ function flow(c, { band = -6.0, band2 = null, f = 26, amp = 0.1, base = -0.15, o
     if (bn !== null) { const q = u + 1.6, b = Math.abs(v - bn - 0.042 * q * q); if (b < (0.95 + st * 0.6) * (1 - q * q * 0.026)) r += 0.4 + lit * u; }
     if (band2 !== null && Math.abs(v - band2 - 0.02 * u * u) < 0.55 + st * 0.35) r += 0.18;
     return r;
-  };
+  });
 }
 // たば（みちに そった はば）。w(t): 0〜1 の ところの はば
 const LEAF = (t) => (t < 0.35 ? 0.82 + 0.5 * t : (1 - Math.pow((t - 0.35) / 0.65, 1.7)) * 0.995);
 const LONG = (t) => (t < 0.2 ? 0.8 + t : t < 0.62 ? 1 : 1 - Math.pow((t - 0.62) / 0.38, 1.8));
 const BLUNT = (t) => (t < 0.2 ? 0.85 + 0.75 * t : 1);
 const INWARD = (t) => (t < 0.75 ? 0.85 + t * 0.2 : 1 - Math.pow((t - 0.75) / 0.25, 2.4) * 0.72);
+// ながい かみ（しっぽ・三つ編み・ロング）は、ねもとから さきへ おくれて なみうつ（動きの とき だけ。hero-motion.js の ゆれに たす）
+//   v0: ねもとの 高さ。さきほど 大きく・おそく ゆれる
+function sway(c, v0, draw) {
+  const { cv, H, mo } = c, w0 = cv.warp;
+  if (!mo || !w0) { draw(); return; }
+  const A = mo.run ? 1.5 : mo.step ? 1.0 : 0.55, n = mo.step && mo.side ? 2 : 1, d = mo.side ? -H.facing : 1, y0 = H.y + v0 * HEAD_S;
+  cv.warp = (X, Y) => {
+    const a = w0(X, Y), q = Math.max(0, Math.min(1.1, (Y - y0) / 18));
+    return [a[0] + d * A * q * Math.sqrt(q) * Math.sin(Math.PI * 2 * n * mo.t - q * 2.6 - 0.5), a[1]];
+  };
+  draw();
+  cv.warp = w0;
+}
 function lockAt(c, path, r, w, o = {}) {
+  if (c.mo && !o.still && path[path.length - 1][1] > 6.5) {
+    let id = 0;
+    sway(c, path[0][1], () => { id = lockAt(c, path, r, w, { ...o, still: true }); });
+    return id;
+  }
   const { cv, S, sph } = c, L = [], R = [], n = path.length - 1;
   path.forEach((p, i) => {
     const a = path[Math.max(0, i - 1)], b = path[Math.min(n, i + 1)];
@@ -59,14 +78,14 @@ function lockAt(c, path, r, w, o = {}) {
 // たてに まるい たばにも、あたま ぜんたいの ひかりを まぜる（ねもとは あたまと おなじ あかるさ、下へ いくほど うすく）
 function headLight(c) {
   const { cv, H, side } = c, k = cv.k, F = side ? H.facing : 1, su = side ? -1.12 * F : -1.4;
-  return (ix, iy) => {
+  return rigid((ix, iy) => {
     const v = (iy / k - H.y) / HEAD_S, u = (ix / k - H.x) / HEAD_S;
     let nx = ((u - su) / 9.2) * 0.95, ny = Math.min(0.42, ((v + 2.6) / 9.2) * 0.95);
     const l = nx * nx + ny * ny;
     if (l > 0.98) { const q = 0.99 / Math.sqrt(l); nx *= q; ny *= q; }
     const w = v < -1 ? 1 : v > 6 ? 0.3 : 1 - ((v + 1) / 7) * 0.7;
     return (nx * -0.48 + ny * -0.62 + Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)) * 0.62 - 0.6) * w;
-  };
+  });
 }
 const tuft = (c, p0, p1, p2, r, o = {}) => lockAt(c, bez(p0, p1, p2, 8), r, LEAF, o);
 // ながい かみの たば（たてに まるみ）
@@ -78,7 +97,7 @@ const lines = (c, id, list, d = -0.34) => { for (const [a, b, p] of list) { cr(c
 // ───────────── あたまの まる ─────────────
 const CAP = [[0, -9.15], [2.8, -8.88], [5.2, -7.95], [7.0, -6.45], [8.1, -4.35], [8.35, -2.0]];
 // 帽子の 下は ひとまわり 小さく（はみ出さない）
-const fit = (c, pts) => (c.hat ? pts.map(([u, v]) => [u * 0.93, v < -2 ? -2 + (v + 2) * 0.86 : v]) : pts);
+const fit = (c, pts) => (c.hat ? pts.map(([u, v]) => [u * 0.93, v < -2 ? -2 + (v + 2) * 0.62 : v]) : pts);
 const capAt = (z, n = 6) => CAP.slice(0, n).map(([u, v]) => [u * z, v * (z < 1 ? 0.97 : 1)]);
 function capPart(c, pts, tex, nyMax = 0.42, root = false) {
   c.cv.part({ ol: 'line', root });
@@ -381,30 +400,34 @@ function tiedSide(c, kind, to = [-6.8, -4.4]) {
   fringeSide(c, kind, tex);
 }
 // しっぽ: うしろの たば 2本 ＋ まえの 太い たば（すそが わかれる）
+// 帽子の ときは むすぶ ところを 帽子の 下へ さげる
+const DROP = 3.8;
+const low = (c, v) => (c.hat ? v + DROP : v);
 function tail(c, p, r, bias = 0) {
+  if (c.hat) p = p.map(([u, v], i) => [u, v + DROP * (1 - i / (p.length - 1))]);
   const off = (d, l) => p.map(([u, v], i) => [u + d * Math.min(1, i / 1.5), i === p.length - 1 ? v + l : v]);
   band(c, off(r * 0.45, -1.4), r * 0.75, { bias: bias - 0.16, out: 1 });
   band(c, off(-r * 0.5, -0.7), r * 0.78, { bias: bias - 0.04, out: 1 });
   band(c, off(0, 0), r * 0.86, { bias: bias + 0.03, out: 1 });
 }
 ST.pony = {
-  behind(c) { tail(c, [[7.0, -6.4], [10.0, -5.4], [10.6, -0.4], [9.6, 4.0], [8.2, 7.4]], 1.7, -0.08); },
+  behind(c) { tail(c, [[6.8, -6.4], [9.4, -5.4], [9.8, -0.4], [9.1, 4.0], [8.0, 7.6]], 1.6, -0.08); },
   front(c) {
     const tex = flow(c);
     locksShort(c, 3.4);
     capFront(c, { tex, z: 0.99 });
     fringe(c, 'part', tex);
-    if (!c.hat) cord(c, 7.7, -6.3, 0.95, 0.8);
+    cord(c, 7.7, low(c, -6.3), 0.95, 0.8);
   },
   back(c) {
     tiedBack(c, [0, -4.0]);
     tail(c, [[0, -4.2], [0.6, 0.6], [0.4, 6.0], [-0.2, 10.2], [0.5, 13.8]], 2.5);
-    ribbon(c, 0, -4.4, 1.45);
+    ribbon(c, 0, low(c, -4.4), 1.45);
   },
   side(c) {
-    tail(c, [[-6.4, -5.0], [-10.0, -6.0], [-11.0, 0.0], [-10.4, 5.6], [-8.8, 11.0]], 1.95);
+    tail(c, [[-6.4, -5.0], [-9.4, -5.8], [-10.1, 0.0], [-9.6, 5.6], [-8.4, 11.0]], 1.8);
     tiedSide(c, 'part');
-    ribbon(c, -7.5, -4.8, 1.25);
+    ribbon(c, -7.5, low(c, -4.8), 1.25);
   },
 };
 const twinTails = (c) => { for (const s of [-1, 1]) tail(c, [[s * 6.8, -5.4], [s * 9.2, -4.6], [s * 9.8, 1.0], [s * 9.4, 7.0], [s * 8.7, 12.4]], 1.65, s > 0 ? -0.06 : 0); };
@@ -415,7 +438,7 @@ ST.twin = {
     locksShort(c, 3.6);
     capFront(c, { tex, z: 0.99 });
     fringe(c, 'soft', tex);
-    for (const s of [-1, 1]) ribbon(c, s * 7.7, -5.4, 1.15);
+    for (const s of [-1, 1]) ribbon(c, s * 7.7, low(c, -5.4), 1.15);
   },
   back(c) {
     twinTails(c);
@@ -423,13 +446,13 @@ ST.twin = {
     // まんなかの わけめから 左右の むすびめへ
     c.cv.crease(c.S([[0, c.hat ? -7 : -8.8], [0.15, -2.0], [0, 5.2]]), 0.2, -0.6, { parts: [id] });
     for (const s of [-1, 1]) for (const v of [-7.0, -3.6, -0.2, 3.0]) cr(c, id, [s * 0.4, v], [s * 4.4, v * 0.8 - 1.4], [s * 7.0, -5.0], -0.32);
-    for (const s of [-1, 1]) { tuft(c, [s * 3.0, 3.6], [s * 3.8, 5.0], [s * 3.0, 6.4], 0.75, { bias: -0.12, out: 1 }); ribbon(c, s * 7.6, -5.4, 1.15); }
+    for (const s of [-1, 1]) { tuft(c, [s * 3.0, 3.6], [s * 3.8, 5.0], [s * 3.0, 6.4], 0.75, { bias: -0.12, out: 1 }); ribbon(c, s * 7.6, low(c, -5.4), 1.15); }
   },
   sideBehind(c) { tail(c, [[-4.4, -6.0], [-7.2, -4.6], [-8.0, 1.0], [-7.4, 6.0], [-6.4, 10.4]], 1.5, -0.14); },
   side(c) {
     tiedSide(c, 'soft', [-5.2, -5.6]);
-    tail(c, [[-5.2, -5.6], [-8.0, -4.4], [-8.9, 1.4], [-8.4, 7.0], [-7.4, 12.0]], 1.8);
-    ribbon(c, -5.4, -5.8, 1.2);
+    tail(c, [[c.hat ? -7.0 : -5.2, -5.6], [-8.0, -4.4], [-8.9, 1.4], [-8.4, 7.0], [-7.4, 12.0]], 1.8);
+    ribbon(c, c.hat ? -7.2 : -5.4, low(c, -5.8), 1.2);
   },
 };
 // ── おだんご ──
@@ -463,7 +486,8 @@ ST.bun = {
   },
 };
 // ── 三つ編み ──
-function plait(c, pts, r = 1.5) {
+function plait(c, pts, r = 1.5) { sway(c, pts[0][1], () => plaitNow(c, pts, r)); }
+function plaitNow(c, pts, r) {
   const seg = bez(...pts, 7);
   seg.forEach(([u, v], i) => {
     const q = r * (1 - i * 0.045), s = i % 2 ? 1 : -1;
@@ -474,7 +498,7 @@ function plait(c, pts, r = 1.5) {
     c.cv.crease(c.S([[u - s * q * 0.7, v - q * 0.4], [u + s * q * 0.6, v + q * 0.35]]), 0.14, 0.24, { parts: [id] });
   });
   const [eu, ev] = seg[seg.length - 1];
-  for (const d of [-0.5, 0.5, 0]) tuft(c, [eu + d * 0.6, ev + 0.8], [eu + d * 1.6, ev + 2.0], [eu + d * 1.1, ev + 3.6 - Math.abs(d)], 0.75, { out: 1 });
+  for (const d of [-0.5, 0.5, 0]) tuft(c, [eu + d * 0.6, ev + 0.8], [eu + d * 1.6, ev + 2.0], [eu + d * 1.1, ev + 3.6 - Math.abs(d)], 0.75, { out: 1, still: true });
   cord(c, eu, ev + 1.0, 1.05, 0.7);
 }
 ST.braid = {
@@ -635,7 +659,7 @@ function shaved(c) {
     ? [[5.4, -4.2], [3.6, -6.8], [0.0, -7.9], [-4.0, -7.0], [-6.8, -4.4], [-7.5, -0.6], [-6.4, 3.4], [-3.4, 3.0], [-1.6, -0.2], [0.6, 1.8], [2.0, -1.0], [4.6, -3.0]]
     : both([...r, ...(c.view === 'back' ? [[6.4, 3.0], [3.6, 4.4], [0, 4.8]] : [[6.6, 1.8], [6.0, -1.6], [4.6, -3.8], [0, -4.4]])]);
   c.cv.part({ ol: 'soft' });
-  c.cv.poly(c.S(pts), c.stubble, { ...c.sph, cx: 0.85, nyMax: 9 });
+  c.cv.poly(c.S(fit(c, pts)), c.stubble, { ...c.sph, cx: 0.85, nyMax: 9 });
 }
 ST.mohawk = {
   front(c) {
@@ -694,7 +718,7 @@ ST.afro = {
 const BUZZ = [[0, -7.7], [3.0, -7.5], [5.4, -6.8], [6.9, -5.4], [7.5, -3.4]];
 function buzz(c, pts) {
   c.cv.part({ ol: 'soft' });
-  c.cv.poly(c.S(pts), c.stubble, { ...c.sph, cx: 0.85, nyMax: 9 });
+  c.cv.poly(c.S(fit(c, pts)), c.stubble, { ...c.sph, cx: 0.85, nyMax: 9 });
 }
 ST.buzz = {
   front(c) { const r = [...BUZZ, [7.6, -1.0], [7.3, 1.4], [6.5, 0.6], [6.1, -1.6], [5.0, -3.0], [2.6, -3.7]]; buzz(c, curve([...r, [0, -3.5], ...mir(r.slice(1)).reverse()], 2, true)); },

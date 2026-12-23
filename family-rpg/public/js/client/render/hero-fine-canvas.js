@@ -106,11 +106,19 @@ function refine(id) {
 
 // ───────────── キャンバス ─────────────
 const swap = (c) => ((c & 255) << 16) | (c & 0xff00) | ((c >> 16) & 255); // 0xRRGGBB → RGBA の ならび（下の けたが 赤）
+// poly の しごとば（つかいまわす）。1だんの まじわりは 32 まで
+const BX = new Float64Array(2048), BY = new Float64Array(2048), ROWW = 32, ROWX = new Float64Array(512 * ROWW), ROWN = new Int32Array(512), TOUCH = new Int32Array(8192);
 export class FineCanvas extends MotionCanvas {
   constructor(mg = { l: 0, t: 0, b: 0 }) {
     super(FINE_RES, mg);
     this.fine = null; // 部品の くみ（hero-fine.js の fineKit）
     this.glazes = [];
+  }
+  // rigid の もようは あたまに ついて うごく だけ（毛先の ゆれで すじが ちらつかない ように）
+  wtex(tex, x, y) {
+    if (!tex.rigid) return super.wtex(tex, x, y);
+    const dx = Math.round(this.ox * this.k), dy = Math.round(this.oy * this.k);
+    return dx || dy ? (ix, iy) => tex(ix - dx, iy - dy) : tex;
   }
   // うえの よはく（motion）が ある ときは、とげ・ぼうしの さきを あまり ちぢめない
   ty(y) {
@@ -144,6 +152,182 @@ export class FineCanvas extends MotionCanvas {
     this.spc[i] = nx * HX + ny * HY + nz * HZ;
     this.pt[i] = this.cur;
     this.fix[i] = -1;
+  }
+  // たかっけい（hero-raster.js の poly と おなじ 絵を、はやく かく）
+  poly(pts, m, o = {}) {
+    const { w, h, k, T } = this;
+    let tex = o.tex, sph = o.sph;
+    if (tex) tex = this.wtex(tex, pts[0][0], pts[0][1]);
+    if (this.warp) { if (sph) { const c = this.wp(sph); sph = [c[0], c[1], sph[2], sph[3]]; } pts = this.wpts(pts, true, 2.2); }
+    const n = pts.length, X = BX, Y = BY;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (let i = 0; i < n; i++) {
+      const x = X[i] = this.tx(pts[i][0]) * k, y = Y[i] = this.ty(pts[i][1]) * k;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    const y0 = Math.max(0, Math.floor(minY)), y1 = Math.min(h - 1, Math.ceil(maxY));
+    for (let y = y0; y <= y1; y++) ROWN[y] = 0;
+    // へんごとに、よこの だんとの まじわりを 入れる（だんの なかは ひだり → みぎ の じゅん）
+    for (let i = 0, j = n - 1; i < n; j = i++) {
+      const yi = Y[i], yj = Y[j];
+      if (yi === yj) continue;
+      const a = Math.max(y0, Math.ceil(Math.min(yi, yj) - 0.5)), b = Math.min(y1, Math.ceil(Math.max(yi, yj) - 0.5) - 1), s = (X[j] - X[i]) / (yj - yi);
+      for (let y = a; y <= b; y++) {
+        const x = X[i] + (y + 0.5 - yi) * s, c = ROWN[y], z = y * ROWW;
+        if (c >= ROWW) continue;
+        let q = c - 1;
+        while (q >= 0 && ROWX[z + q] > x) { ROWX[z + q + 1] = ROWX[z + q]; q--; }
+        ROWX[z + q + 1] = x;
+        ROWN[y] = c + 1;
+      }
+    }
+    const mode = o.n || 'row', bias = o.bias || 0, nyMax = o.nyMax ?? 9, curX = o.cx ?? 0.85, curY = o.cy ?? 0.3, cyS = o.cy ?? curX;
+    const kind = Array.isArray(mode) ? 0 : mode === 'row' ? 1 : mode === 'sphere' ? 2 : mode === 'bevel' ? 3 : 4;
+    const fx = kind === 0 ? mode[0] : 0, fy = kind === 0 ? mode[1] : 0;
+    const midY = (minY + maxY) / 2, hy = Math.max(1, (maxY - minY) / 2), midX = (minX + maxX) / 2, hx = Math.max(1, (maxX - minX) / 2);
+    const sx = sph ? this.tx(sph[0]) * k : midX, sy = sph ? this.ty(sph[1]) * k : midY, sw = sph ? sph[2] * (T ? T.sx : 1) * k : hx, sh = sph ? sph[3] * (T ? T.sy : 1) * k : hy;
+    const cv = sph ? curX : cyS;
+    const bw = this.tr(o.bw ?? 1) * k, bs = o.bs ?? 0.75;
+    let E = null;
+    if (kind === 3) {
+      let area = 0;
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n; area += X[i] * Y[j] - X[j] * Y[i]; }
+      const sg = area > 0 ? 1 : -1;
+      E = [];
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n, ex = X[j] - X[i], ey = Y[j] - Y[i], L = Math.hypot(ex, ey) || 1;
+        E.push({ ax: X[i], ay: Y[i], ex, ey, L2: L * L, nx: (ey / L) * sg, ny: (-ex / L) * sg, t: Math.min(Y[i], Y[j]) - bw, b: Math.max(Y[i], Y[j]) + bw, l: Math.min(X[i], X[j]) - bw, r: Math.max(X[i], X[j]) + bw });
+      }
+    }
+    const { m: Mm, lum, spc, pt, fix, cur, clipSet } = this;
+    let near = E;
+    for (let y = y0; y <= y1; y++) {
+      const c = ROWN[y], z = y * ROWW, py = y + 0.5;
+      if (kind === 3) near = E.filter((e) => py > e.t && py < e.b);
+      let ny0 = kind === 0 ? fy : kind === 1 ? ((py - midY) / hy) * curY : kind === 2 ? ((py - sy) / sh) * cv : 0;
+      if (kind === 2 && ny0 > nyMax) ny0 = nyMax;
+      for (let s = 0; s + 1 < c; s += 2) {
+        const xa = ROWX[z + s], xb = ROWX[z + s + 1];
+        const ia = Math.max(0, Math.ceil(xa - 0.5)), ib = Math.min(w - 1, Math.floor(xb - 0.5));
+        const rm = (xa + xb) / 2, rh = Math.max(0.5, (xb - xa) / 2);
+        for (let x = ia; x <= ib; x++) {
+          const i = y * w + x;
+          if (clipSet && !clipSet.has(pt[i])) continue;
+          let nx = fx, ny = ny0;
+          if (kind === 1) nx = ((x + 0.5 - rm) / rh) * curX;
+          else if (kind === 2) nx = ((x + 0.5 - sx) / sw) * curX;
+          else if (kind === 3) {
+            const px = x + 0.5;
+            let best = bw * bw, e = null;
+            for (let q = 0; q < near.length; q++) {
+              const g = near[q];
+              if (px < g.l || px > g.r) continue;
+              let t = ((px - g.ax) * g.ex + (py - g.ay) * g.ey) / g.L2;
+              t = t < 0 ? 0 : t > 1 ? 1 : t;
+              const dx = px - g.ax - g.ex * t, dy = py - g.ay - g.ey * t, d = dx * dx + dy * dy;
+              if (d < best) { best = d; e = g; }
+            }
+            nx = ny = 0;
+            if (e) { const f = (1 - Math.sqrt(best) / bw) * bs; nx = e.nx * f; ny = e.ny * f; }
+            if (o.tilt) { nx += o.tilt[0]; ny += o.tilt[1]; }
+          }
+          let l2 = nx * nx + ny * ny;
+          const rim = nx * 0.62 + ny * 0.6;
+          if (l2 > 1) { const q = 1 / Math.sqrt(l2); nx *= q; ny *= q; l2 = 1; }
+          const nz = Math.sqrt(1 - l2);
+          Mm[i] = m;
+          lum[i] = nx * LX + ny * LY + nz * LZ + bias + (tex ? tex(x, y) : 0) + (rim > 0.62 ? (rim - 0.62) * 1.5 : 0);
+          spc[i] = nx * HX + ny * HY + nz * HZ;
+          pt[i] = cur;
+          fix[i] = -1;
+        }
+      }
+    }
+  }
+  // すじ（hero-raster.js の crease と おなじ）
+  crease(pts, r, delta, o = {}) {
+    const { w, h, k, m, fix, pt, lum, mark } = this;
+    if (this.warp) pts = this.wpts(pts, false, 2.2);
+    const only = o.parts || null, one = only && only.length === 1 ? only[0] : -1;
+    const rr = Math.max(0.5, this.tr(r) * k), r2 = rr * rr;
+    const n = pts.length;
+    for (let i = 0; i < n; i++) { BX[i] = this.tx(pts[i][0]) * k; BY[i] = this.ty(pts[i][1]) * k; }
+    let c = 0;
+    for (let s = 0; s + 1 < n; s++) {
+      const ax = BX[s], ay = BY[s], ex = BX[s + 1] - ax, ey = BY[s + 1] - ay, L2 = ex * ex + ey * ey || 1e-6;
+      const ya = Math.max(0, Math.floor(Math.min(ay, ay + ey) - rr)), yb = Math.min(h - 1, Math.ceil(Math.max(ay, ay + ey) + rr));
+      for (let y = ya; y <= yb; y++) {
+        const py = y + 0.5;
+        // この だんに とどく ところ だけ
+        let t0 = 0, t1 = 1;
+        if (Math.abs(ey) > 1e-3) { const p = (py - rr - ay) / ey, q = (py + rr - ay) / ey; t0 = Math.max(0, Math.min(p, q)); t1 = Math.min(1, Math.max(p, q)); if (t0 > t1) continue; }
+        const x0 = ax + ex * t0, x1 = ax + ex * t1;
+        const xa = Math.max(0, Math.floor(Math.min(x0, x1) - rr)), xb = Math.min(w - 1, Math.ceil(Math.max(x0, x1) + rr));
+        for (let x = xa; x <= xb; x++) {
+          const i = y * w + x;
+          if (one >= 0 ? pt[i] !== one : only && !only.includes(pt[i])) continue;
+          if (mark[i] || m[i] < 0 || fix[i] >= 0) continue;
+          let t = ((x + 0.5 - ax) * ex + (py - ay) * ey) / L2;
+          t = t < 0 ? 0 : t > 1 ? 1 : t;
+          const qx = x + 0.5 - ax - ex * t, qy = py - ay - ey * t;
+          if (qx * qx + qy * qy > r2) continue;
+          mark[i] = 1;
+          TOUCH[c++] = i;
+          lum[i] += delta;
+        }
+      }
+    }
+    while (c) mark[TOUCH[--c]] = 0;
+  }
+  // ふさ・つつ（hero-raster.js の stroke と おなじ）
+  stroke(pts, rs, m, o = {}) {
+    const { w, h, k, T } = this;
+    let tex = o.tex, sph = o.sph;
+    if (tex) tex = this.wtex(tex, pts[0][0], pts[0][1]);
+    if (this.warp) { if (sph) { const c = this.wp(sph); sph = [c[0], c[1], sph[2], sph[3]]; } pts = this.wpts(pts, false, 99); }
+    const n = pts.length, G = [];
+    let yT = Infinity, yB = -Infinity;
+    for (let i = 0; i < n; i++) {
+      const r = Array.isArray(rs) ? rs[i] : rs, [yd, q] = this.squashSpan(pts[i][1], r);
+      BX[i] = this.tx(pts[i][0]) * k; BY[i] = yd * k;
+      const R = Math.max(0.5, this.tr(r) * q * k);
+      if (i) { const g = G[i - 1]; g.ex = BX[i] - g.ax; g.ey = BY[i] - g.ay; g.L2 = g.ex * g.ex + g.ey * g.ey || 1e-6; g.dr = R - g.ra; const M = Math.max(g.ra, R); g.t = Math.min(g.ay, BY[i]) - M; g.b = Math.max(g.ay, BY[i]) + M; g.l = Math.min(g.ax, BX[i]) - M; g.r = Math.max(g.ax, BX[i]) + M; }
+      if (i < n - 1) G.push({ ax: BX[i], ay: BY[i], ra: R, first: i === 0 && o.cap0 === false, last: i === n - 2 && o.cap1 === false, ex: 0, ey: 0, L2: 0, dr: 0, t: 0, b: 0, l: 0, r: 0 });
+      yT = Math.min(yT, BY[i] - R); yB = Math.max(yB, BY[i] + R);
+    }
+    const mode = o.n, fixed = Array.isArray(mode), bias = o.bias || 0;
+    const lw = o.lw ?? (sph ? 0.55 : 0.95), sw = o.sw ?? 0.8;
+    const sx = sph ? this.tx(sph[0]) * k : 0, sy = sph ? this.ty(sph[1]) * k : 0, sX = sph ? sph[2] * (T ? T.sx : 1) * k : 1, sY = sph ? sph[3] * (T ? T.sy : 1) * k : 1;
+    const y1 = Math.min(h - 1, Math.ceil(yB));
+    for (let y = Math.max(0, Math.floor(yT)); y <= y1; y++) {
+      const py = y + 0.5;
+      let xa = Infinity, xb = -Infinity;
+      for (const g of G) if ((g.on = py >= g.t && py <= g.b)) { if (g.l < xa) xa = g.l; if (g.r > xb) xb = g.r; }
+      xa = Math.max(0, Math.floor(xa)); xb = Math.min(w - 1, Math.ceil(xb));
+      for (let x = xa; x <= xb; x++) {
+        const px = x + 0.5;
+        let best = 2, bnx = 0, bny = 0;
+        for (let q = 0; q < G.length; q++) {
+          const g = G[q];
+          if (!g.on || px < g.l || px > g.r) continue;
+          let t = ((px - g.ax) * g.ex + (py - g.ay) * g.ey) / g.L2;
+          if (t < 0) { if (g.first) continue; t = 0; }
+          if (t > 1) { if (g.last) continue; t = 1; }
+          const r = g.ra + g.dr * t, dx = px - g.ax - g.ex * t, dy = py - g.ay - g.ey * t, d = Math.sqrt(dx * dx + dy * dy) / r;
+          if (d < best) { best = d; bnx = dx / r; bny = dy / r; }
+        }
+        if (best > 1) continue;
+        let nx, ny;
+        if (fixed) { nx = mode[0]; ny = mode[1]; } else {
+          nx = bnx * lw; ny = bny * lw;
+          if (sph) { nx += ((px - sx) / sX) * sw; ny += ((py - sy) / sY) * sw; }
+        }
+        this.plot(x, y, m, nx, ny, bias + (tex ? tex(x, y) : 0));
+      }
+    }
   }
   // うすい いろを かさねる（ほお・つや。しあげの あとで まぜる）。だえんの なかほど こい
   glaze(cx, cy, rx, ry, col, a = 0.4, o = {}) {
@@ -281,7 +465,8 @@ export function curve(pts, n = 4, close = false) {
     const a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
     for (let j = 0; j < n; j++) {
       const t = j / n, t2 = t * t, t3 = t2 * t;
-      out.push([0, 1].map((q) => 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t2 + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t3)));
+      const wa = -0.5 * t + t2 - 0.5 * t3, wb = 1 - 2.5 * t2 + 1.5 * t3, wc = 0.5 * t + 2 * t2 - 1.5 * t3, wd = -0.5 * t2 + 0.5 * t3;
+      out.push([a[0] * wa + b[0] * wb + c[0] * wc + d[0] * wd, a[1] * wa + b[1] * wb + c[1] * wc + d[1] * wd]);
     }
   }
   if (!close) out.push(pts[N - 1]);

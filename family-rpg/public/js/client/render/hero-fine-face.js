@@ -253,7 +253,7 @@ function wide(e, side) {
     for (let x = 0; x < W; x++) {
       const d = Math.hypot((x - (side ? (W - 1) / 2 : cx)) / (W / 2), (y - cy) / (Hh / 2));
       const p = Math.hypot((x - cx) / (W * 0.27), (y - cy - 0.4) / (Hh * 0.27));
-      r += d > 1.02 ? '.' : d > 0.78 ? (y < cy ? 'K' : 'k') : p < 0.6 ? 'P' : p < 1.05 ? (y < cy ? 'D' : 'J') : 'S';
+      r += d > 1.02 ? '.' : d > 0.78 ? (y < cy ? 'K' : 'k') : p < 0.8 ? 'P' : p < 1.12 ? (y < cy ? 'D' : 'I') : 'S';
     }
     out.push(r);
   }
@@ -321,7 +321,8 @@ export function drawFineFace(cv, H, layer, { face = 'std', expr = 'normal', b = 
   let e = eyeFor(face, expr, b, side);
   if (tired && !e.closed && !b && !x0) e = { a: lids(e.a, 2, 3), hi: e.hi.map(([x, y, w, h], i) => (i ? [x, y, w, h] : [x, y + 2, w, Math.max(1, h - 1)])), closed: false };
   const w = e.a[0].length, h = e.a.length;
-  const line = fem ? '#a83a4c' : mixC(mixC('#7a2e34', '#a8484e', 0.4), skin[0], 0.2);
+  const deep = parseInt(skin[3].slice(1, 3), 16) < 0xc0; // こい はだ: 口の 線も こく（見える ように）
+  const line = deep ? (fem ? '#701c34' : '#4a1a22') : fem ? '#a83a4c' : mixC(mixC('#7a2e34', '#a8484e', 0.4), skin[0], 0.2);
   const mp = { M: line, m: mixC(line, skin[3], 0.5), R: '#7a2030', T: '#e87a7e', W: '#ffffff' };
   const br0 = fire && !x0 ? [4, -2, -1, 3] : BROW[face] || BROW.std, bx = BROW_X[expr];
   // 表情の まゆは、顔の まゆに たす（つりまゆの 人が 悲しむと、すこしだけ 下がる）
@@ -337,7 +338,7 @@ export function drawFineFace(cv, H, layer, { face = 'std', expr = 'normal', b = 
     const top = cy - (h >> 1);
     if (tired) for (let i = 1; i < w - 1; i++) { cv.px(ox + i, top + h, kuma); if (i > 2 && i < w - 3) cv.px(ox + i, top + h + 1, mixC(kuma, skin[3], 0.5)); }
     cv.stamp(ox, top, e.a, pal, flip);
-    if (fem && b < 2) {
+    if (fem && b < 2 && expr !== 'sad') {
       // まつげ: 目じりの うえに はねる 3ドット（まえは 目じりが そと、よこは うしろ）
       const outL = side ? false : true, row = e.a.findIndex((r) => r[outL ? 0 : w - 1] === 'K' || r[outL ? 1 : w - 2] === 'K');
       if (row >= 0) {
@@ -401,19 +402,19 @@ export function fineGlasses(cv, H, c = '#2a2438') {
   const side = !!H.side, cy = cv.Y(H.y + 1.65), lit = mixC(c, '#b8b4d8', 0.5);
   cv.part({ ol: 'none', cast: false });
   const lens = (x, w, h) => {
-    for (let i = -w + 2; i <= w - 2; i++) { cv.px(x + i, cy - h, i < 0 ? lit : c); cv.px(x + i, cy + h, c); }
+    for (let i = -w + 2; i <= w - 2; i++) { cv.px(x + i, cy - h, c); cv.px(x + i, cy - h + 1, i < 0 ? lit : c); cv.px(x + i, cy + h, c); }
     for (let j = -h + 2; j <= h - 2; j++) { cv.px(x - w, cy + j, c); cv.px(x + w, cy + j, c); }
     for (const [i, j] of [[-w + 1, -h + 1], [w - 1, -h + 1], [-w + 1, h - 1], [w - 1, h - 1]]) cv.px(x + i, cy + j, c);
     for (let i = 0; i < 4; i++) cv.px(x - w + 2 + i, cy - h + 5 - i, '#eaf6ff');
   };
   if (side) {
     const F = H.facing, x = cv.X(H.X(H.rx - 1.75));
-    lens(x, 6, 8);
-    cv.line(x - F * 6, cy - 2, cv.X(H.X(-0.6)), cy - 3, c);
+    lens(x, 6, 7);
+    for (const d of [2, 3]) cv.line(x - F * 6, cy - d, cv.X(H.X(-0.6)), cy - 3, c);
     return;
   }
-  for (const s of [-1, 1]) { const x = cv.X(H.x + s * 2.98); lens(x, 9, 8); cv.line(x + s * 9, cy - 2, cv.X(H.x + s * 7.0), cy - 3, c); }
-  cv.line(cv.X(H.x) - 5, cy - 2, cv.X(H.x) + 5, cy - 2, c);
+  for (const s of [-1, 1]) { const x = cv.X(H.x + s * 2.98); lens(x, 9, 7); cv.line(x + s * 9, cy - 2, cv.X(H.x + s * 7.0), cy - 3, c); }
+  for (const d of [2, 3]) cv.line(cv.X(H.x) - 5, cy - d, cv.X(H.x) + 5, cy - d, c);
 }
 function tear(cv, x, y) {
   cv.stamp(x - 1, y, ['.T.', 'TWT', 'TTC', '.C.'], { T: '#9adcff', W: '#ffffff', C: '#5aa8e0' });

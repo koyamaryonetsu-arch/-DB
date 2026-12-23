@@ -527,7 +527,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
   const hairO = { hat, stubble: Lk.stubble, tie: O.tie || '#e04a6a' };
   const faceO = { face: Lk.face, fem, iris: B?.iris || Lk.iris, skinBase: Lk.skinBase, skinD: Lk.skinD, browCol: B?.noBrow ? null : JH ? JH.brow : Lk.brow, grin: !!B?.grin, tired: !!B?.tired, fire: !!B?.fire, blink: mo ? mo.blink : 0 };
   // こまかい 部品（K.xx が あれば それを、なければ 今の 部品を かく）
-  const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr }) : NO_KIT;
+  const K = fine ? fineKit(cv, { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr: motion?.expr, mo }) : NO_KIT;
   const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
   const armIn = (A, o) => { if (K.arm) K.arm(A, P, !!o.sleeveOnly); else { cv.part(); armShape(cv, A, P, O, { hand: false, ...o }); } };
   const cape = (where) => { if (K.cape) K.cape(P, where); else drawCape(cv, P, O, where); };
@@ -744,6 +744,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
   const img = cv.finish({ outline: res >= 8 ? 2 : 1, cast: 0.8 });
   // オーラ・いなずま・ホログラム（えの まわりの すきまに うすく。りんかくは つけない）
   if (B?.aura || B?.spark || B?.holo) drawAura(img, B, mo ? (mo.t < 0.5 ? 0 : 1) : f, dir);
+  if (fine) img.parts = Object.keys(K); // つかった こまかい 部品（しらべる とき 用）
   if (mo) { img.mg = cv.mg; img.grip = mo.grip; }
   return img;
 }

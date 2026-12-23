@@ -13,7 +13,7 @@ export { FineCanvas, FINE_RES, EXPRESSIONS };
 // 今の 顔の ままに する 職業の からだ（hero-*.js の B）。目・口の かわりに 自分の 絵を かく もの
 const OLD_FACE = (B) => !!B?.hana;
 
-// a: { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr }
+// a: { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr, mo }
 export function fineKit(cv, a) {
   const { Lk, B, O, HD, fem, faceO, W, SH } = a;
   const base = { fem, skin: skin6(Lk.skinR) };
@@ -33,7 +33,7 @@ export function fineKit(cv, a) {
   }
   // ── かみ（えらべる 18種。職業 せんようの かみは 今の 絵） ──
   if (hasFineHair(a.hairStyle)) {
-    const M = hairMat(a.hairM), o = { hat: a.hairO.hat, stubble: a.hairO.stubble, tie: tieMat(a.hairO.tie) };
+    const M = hairMat(a.hairM), o = { hat: a.hairO.hat, stubble: a.hairO.stubble, tie: tieMat(a.hairO.tie), mo: a.mo };
     K.hair = (H, layer, view) => drawFineHair(cv, H, layer, view, a.hairStyle, M, o);
   }
   // ── 勇者の 服（職業の 服を きている とき だけ。よろいに かえたら 今の 部品） ──
