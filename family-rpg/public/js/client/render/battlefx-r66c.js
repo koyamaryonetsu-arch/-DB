@@ -516,7 +516,7 @@ export function playR66cFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
     case 'r66c_clock': {
       // 時計の はりが くるっと 定時（敵にも みかたにも）
       const foe = !opts.fromAlly;
-      fx.add({ kind: 'r66cClock', x: tx, y: Math.max(22, ty - 34), s: 1, spin: 320, life: 760 });
+      fx.add({ kind: 'r66cClock', x: tx, y: opts.party && all ? ty : Math.max(22, ty - 34), s: 1, spin: 320, life: 760 });
       each((t, i, d) => {
         if (foe) hitMark(t, 360 + d, '#8af0b0', 18);
         else fx.arrows(t.x, t.y, '#8af0b0', true, 3, 360 + d);
@@ -526,7 +526,7 @@ export function playR66cFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
     }
     case 'r66c_home': {
       // 家の まどに あかり・緑の きらきら（みかた）
-      fx.add({ kind: 'r66cHouse', x: tx, y: Math.max(26, ty - 36), s: 1, lit: 260, life: 1000 });
+      fx.add({ kind: 'r66cHouse', x: tx, y: opts.party && all ? ty : Math.max(26, ty - 36), s: 1, lit: 260, life: 1000 });
       for (const [i, t] of targets.entries()) {
         fx.glow(t.x, t.y, { color: '#c8ffd8', r: 24, delay: 320 + i * 60, life: 460 });
         for (let k = 0; k < 4; k++) fx.twinkle(t.x + rnd(-12, 12), t.y + rnd(-10, 10), { color: k % 2 ? '#8af0b0' : '#ffffff', size: 4, delay: 360 + i * 60 + k * 40, life: 320 });

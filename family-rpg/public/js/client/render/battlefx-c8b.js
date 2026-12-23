@@ -6,6 +6,7 @@
 // b8h_contract（たましいのけいやく）は まき物（とくべつな つぶ c8bscroll）が ねらった 人の 上で ひらく。
 // 大がったい・ひとりばけばけ・けいやく・たましい・おこった・大ふん火は がめんの まん中に 大きく（client/battle-c8b.js の C8B_SCREEN_ANIMS）
 // 第2部 第8章 第3幕 の 魔物・マジカメック・初代大魔王クッパード（battlefx-c8c.js）
+import { playE2Boss } from './battlefx-r137e.js';
 import { playC8cFx, C8C_FINE } from './battlefx-c8c.js';
 
 const BLUE = ['#4ab8ff', '#bfefff', '#2a6ad8', '#ffffff'];
@@ -352,20 +353,7 @@ export function playC8bFx(fx, anim, targets, element, opts = {}, W = 256, H = 14
       for (const t of targets) fx.arrows(t.x, t.y - 8, '#ffb06a', false, 3, 200);
       return true;
     // よみの大ふん火: かみの 炎が 天井まで ふき上がり、炎の 雨が みんなへ
-    case 'b8h_erupt': {
-      const c = opts.from || { x: W * 0.5, y: H * 0.3 };
-      fx.tintAt('rgba(90,10,0,0.6)', 2000);
-      fx.vignette?.('#e0301a', 1600, 0.55);
-      fx.pillar(c.x, c.y + 10, '#ff4a2a', { w: 40, h: 140, life: 1000, edge: '#ffe06a' });
-      for (let i = 0; i < 18; i++) fx.drop(Math.random() * W, 0, { color: RED[i % 3], vx: (Math.random() - 0.5) * 40, vy: 80, g: 200, size: 2, delay: 500 + i * 40, life: 800 });
-      for (const [i, t] of targets.entries()) {
-        fx.burst(t.x, t.y - 6, RED, 16, 80, { delay: 900 + i * 80 });
-        fx.impact(t.x, t.y, { r: 26, color: '#ffe06a', delay: 940 + i * 80 });
-      }
-      fx.flashAt(160, 'rgba(255,200,120,0.5)', 900);
-      fx.hitStop(240, 960, 2.6);
-      return true;
-    }
+    case 'b8h_erupt': return playE2Boss(fx, anim, targets, opts); // 第137回: battlefx-r137e.js
     case 'b8h_cool':
       for (const t of targets) {
         fx.burst(t.x, t.y - 30, ['#9ae6ff', '#e6fbff', '#ffffff'], 14, 50);

@@ -1,5 +1,7 @@
 // たたかいの はいけいと エフェクト
 import { makeCanvas, ctxOf, hexToRgb, mix } from './pixel.js';
+import { FlashGuard, FLASH_GAP, tintStep } from './flashguard.js';
+import { drawPillar, R137E_FINE, parseCol } from './battlefx-r137e.js';
 import { weaponLook, playWeapon, playReach } from './weaponfx.js';
 import { nightBg, drawNightSky } from './night-art.js';
 import { playJobFx, JOB_FINE } from './battlefx-jobs.js';
@@ -1354,6 +1356,7 @@ Object.assign(FINE, DQ_FINE);
 Object.assign(FINE, TOKEI6_FINE);
 Object.assign(FINE, C7_FINE);
 Object.assign(FINE, AX_FINE);
+Object.assign(FINE, R137E_FINE);
 
 export class Effects {
   constructor() {
@@ -1361,7 +1364,11 @@ export class Effects {
     this.bolts = [];
     this.flash = 0;
     this.flashColor = '#fff';
+    // 画面全体の 光の 見張り（1秒に 2回まで。render/flashguard.js）
+    this.guard = new FlashGuard();
     this.tint = null;
+    this.tintNow = null;
+    this.tintHold = 0;
     this.shakeT = 0;
     this.shakeAmp = 1;
     this.vig = null;
@@ -2079,6 +2086,22 @@ export class Effects {
     this.add({ kind: 'flash', x: 0, y: 0, color, life: 1, delay, dur: ms });
   }
 
+  // いま すぐ 画面全体を 光らせる（見張りが だめと いったら やわらかい 光に なる）
+  flashNow(ms, color = '#ffffff') {
+    if (!(ms > 0)) return false;
+    // もうすぐ もっと 大きな 光が 来る なら、そちらに ゆずる
+    const tempo = this.tempo || 1;
+    const yields = this.parts.some((q) => q.kind === 'flash' && !q.done && q.delay > 0 && q.dur > ms * 1.05 && q.delay / (tempo * (q.ts || 1)) < FLASH_GAP);
+    if (yields) { this.guard.soften(color, ms); return false; }
+    if (!this.guard.ask(color, ms)) return false;
+    // 光って すぐ あと（FLASH_JOIN の 中）に きた 光は、もう一度 明るく しない
+    if (this.guard.now > this.guard.last) return true;
+    this.flash = Math.max(this.flash, Math.min(ms, 320)); // 長く まっ白に しない
+    this.flashColor = color;
+    return true;
+  }
+
+  // 画面の 色（かわる ときは なめらかに。TINT_IN・TINT_OUT）
   tintAt(color, ms) {
     this.tint = { color, life: ms, age: 0 };
   }
@@ -2090,6 +2113,8 @@ export class Effects {
   }
 
   update(dt) {
+    const real = dt;
+    this.guard.tick(real); // 見張りは 本当の 時間で
     dt *= this.tempo || 1;
     const dt1 = dt;
     for (const p of this.parts) {
@@ -2140,8 +2165,7 @@ export class Effects {
       }
       if (p.kind === 'flash' && p.age >= 0 && !p.done) {
         p.done = true;
-        this.flash = Math.max(this.flash, p.dur);
-        this.flashColor = p.color;
+        this.flashNow(p.dur, p.color);
         continue;
       }
       if (p.kind === 'shake' && !p.done) {
@@ -2181,6 +2205,12 @@ export class Effects {
       this.tint.age += dt;
       if (this.tint.age > this.tint.life) this.tint = null;
     }
+    // いま 見えて いる 色を、つぎの 色（なければ とうめい）へ なめらかに（本当の 時間で）。パッと 暗く・明るく しない
+    // 速い 設定では 少し のこす（つぎの 技の 色へ そのまま つながり、暗い→明るい→暗い を くり返さない）
+    if (this.tint) this.tintHold = (this.tempo || 1) >= 1.5 ? 260 : 0;
+    else if (this.tintHold > 0) this.tintHold -= real;
+    const hold = !this.tint && this.tintHold > 0 && this.tintNow;
+    if (!hold) this.tintNow = tintStep(this.tintNow, this.tint && parseCol(this.tint.color), real);
     if (this.vig) {
       this.vig.age += dt;
       if (this.vig.age > this.vig.life) this.vig = null;
@@ -2190,8 +2220,10 @@ export class Effects {
   // ゆれの ずれ（がめんに つかう。こまかく かくので はんぱな かずも OK）
   get shakeOffset() {
     if (this.shakeT <= 0) return { x: 0, y: 0 };
-    const k = Math.min(1, this.shakeT / 120) * (this.shakeAmp || 1);
-    return { x: (Math.random() - 0.5) * 6 * k, y: (Math.random() - 0.5) * 4 * k };
+    // 毎コマ でたらめに とばさず、なめらかに ゆらす（明るい 絵が 細かく チラつかない ように。大きさにも 上限）
+    const k = Math.min(1, this.shakeT / 160) * Math.min(1.6, this.shakeAmp || 1);
+    const t = this.guard.now / 1000;
+    return { x: (Math.sin(t * 57) * 0.7 + Math.sin(t * 91 + 1) * 0.3) * 2.6 * k, y: (Math.sin(t * 71 + 2) * 0.7 + Math.sin(t * 103) * 0.3) * 1.7 * k };
   }
 
   get busy() {
@@ -2200,8 +2232,9 @@ export class Effects {
 
   // がめん ぜんたいの いろ（つぶより したに かく: こうげきの えが かくれない ように）
   drawOverlay(x) {
-    if (this.tint) {
-      x.fillStyle = this.tint.color;
+    if (this.tintNow) {
+      const [r, g, b, a] = this.tintNow;
+      x.fillStyle = `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${a.toFixed(3)})`;
       x.fillRect(-8, -8, BW + 16, BH + 16);
     }
     if (this.vig) {
@@ -2214,6 +2247,13 @@ export class Effects {
       gr.addColorStop(1, `rgba(${r},${g},${b},${(v.a * k).toFixed(3)})`);
       x.fillStyle = gr;
       x.fillRect(-8, -8, BW + 16, BH + 16);
+    }
+    const soft = this.guard.softA;
+    if (soft > 0) {
+      x.globalAlpha = soft;
+      x.fillStyle = this.guard.soft.color;
+      x.fillRect(-8, -8, BW + 16, BH + 16);
+      x.globalAlpha = 1;
     }
     if (this.flash > 0) {
       x.globalAlpha = Math.min(0.8, this.flash / 200);
@@ -2309,17 +2349,7 @@ export class Effects {
           x.fillRect(Math.round(p.x - 1), Math.round(p.y - 1), 2, 2);
           break;
         }
-        case 'pillar': {
-          const g = Math.min(1, t * 4);
-          const h = p.h * g;
-          x.globalAlpha = Math.max(0, 1 - Math.max(0, t - 0.5) * 2);
-          x.fillStyle = p.color;
-          x.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - h), p.w, Math.round(h));
-          x.fillStyle = p.edge;
-          x.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - h), 1, Math.round(h));
-          x.fillRect(Math.round(p.x - p.w / 2), Math.round(p.y - h), p.w, 1);
-          break;
-        }
+        case 'pillar': drawPillar(x, p, t); break; // ふちが ぼけた 光の 柱（render/battlefx-r137e.js）
         case 'orb': {
           const r = p.r * Math.min(1, t * 2.5);
           x.globalAlpha = Math.max(0, 0.9 * (1 - t));

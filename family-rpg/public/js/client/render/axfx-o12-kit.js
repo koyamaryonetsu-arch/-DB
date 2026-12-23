@@ -135,7 +135,7 @@ export function glow(x, cx, cy, r, color, a = 1, add = true) {
   if (!(a > 0.004) || !(r > 0)) return;
   x.save();
   if (add) x.globalCompositeOperation = 'lighter';
-  softGlow(x, cx, cy, r, color, a);
+  softGlow(x, cx, cy, r, color, r > 34 ? a * LK : a);
   x.restore();
 }
 // まわりへ のびる 光の すじ（n本。太さは ばらばら）
@@ -150,7 +150,7 @@ export function rays(x, cx, cy, r, color, a, o = {}) {
       g.beginPath(); g.moveTo(0, 0); g.lineTo(cos(b - w) * L, sin(b - w) * L); g.lineTo(cos(b + w) * L, sin(b + w) * L); g.closePath(); g.fill();
     }
   }, 3);
-  put(x, c, cx, cy, { w: r * 2, h: r * 2, sy: o.sy, r: o.r || 0, a, add: o.add ?? true });
+  put(x, c, cx, cy, { w: r * 2, h: r * 2, sy: o.sy, r: o.r || 0, a: r > 60 ? a * LK : a, add: o.add ?? true });
 }
 // とがった 光の 花（当たった しゅんかん）。色の 重なった 星形
 export function flare(x, cx, cy, r, color, core, a, o = {}) {
@@ -291,10 +291,20 @@ export function ground(g, hor, far, near, o = {}) {
 }
 
 // ───────────── 場面 ─────────────
+// 画面全体の 光の 見張り（flashguard.js）: 当たる しゅんかんに「光って いい？」と きき、だめなら（前の 光から 近い）大きな 光を うすく する
+let LK = 1; // いま かいて いる 場面の 光の こさ
+let light = null;
+export function guarded(fx, c, play) {
+  const own = { k: 1 };
+  light = own;
+  try { play(fx, c); } finally { light = null; }
+  fx.at(Math.max(1, c.hit - 8), () => { if (fx.guard && !fx.guard.take()) own.k = 0.4; });
+}
 export function scene(fx, life, draw, o = {}) {
-  fx.add({ kind: 'o12Scene', x: W / 2, y: H / 2, life, draw, delay: o.delay || 0, under: !!o.under, top: !!o.top });
+  fx.add({ light, kind: 'o12Scene', x: W / 2, y: H / 2, life, draw, delay: o.delay || 0, under: !!o.under, top: !!o.top });
 }
 function paintScene(x, p) {
+  LK = p.light?.k ?? 1;
   x.save();
   x.globalAlpha = 1;
   x.globalCompositeOperation = 'source-over';

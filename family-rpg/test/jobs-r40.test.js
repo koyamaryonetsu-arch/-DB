@@ -27,6 +27,7 @@ import { masc33 } from '../public/js/client/render/hero-r33.js';
 import { R40_JOBS, R40_OUTFIT, R40_BODY, R40_OLD_LOOK, R40_MASC } from '../public/js/client/render/hero-r40.js';
 import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { R40_ANIMS, R40_SIGS, PARTY_ANIMS8, JOB8_HIT, JOB8_SFX, JOB8_FINE, playJob8Fx } from '../public/js/client/render/battlefx-jobs8.js';
 import { JOB7_FINE } from '../public/js/client/render/battlefx-jobs7.js';
 import { SFX_R26 } from '../public/js/client/sfx-r26.js';
@@ -410,7 +411,9 @@ test('第40回の えんしゅつ: 看板の 技・技の えんしゅつは 全
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /\.\.\.JOB8_SFX/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, JOB8_HIT\)/);
-  assert.equal(battle.split('PARTY_ANIMS8.has(anim)').length - 1, 2);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS8) assert.ok(isPartyAnim(a), a);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playJob8Fx\(this, anim/);
   assert.match(src, /JOB8_FINE/);

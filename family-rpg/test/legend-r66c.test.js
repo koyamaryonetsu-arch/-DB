@@ -28,6 +28,7 @@ import { headOf } from '../public/js/client/render/hero-gear.js';
 import { R66C_JOBS, R66C_OUTFIT, R66C_BODY, R66C_HAT, R66C_OLD_LOOK } from '../public/js/client/render/hero-r66c.js';
 import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { R66C_ANIMS, R66C_SIGS, PARTY_ANIMS_R66C, R66C_HIT, R66C_SFX, R66C_FINE, playR66cFx } from '../public/js/client/render/battlefx-r66c.js';
 import { SFX_R26 } from '../public/js/client/sfx-r26.js';
 import { SFX_R33 } from '../public/js/client/sfx-r33.js';
@@ -466,7 +467,9 @@ test('第66回 C班の えんしゅつ: 看板の 技・技の えんしゅつ�
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /Object\.assign\(ANIM_SFX, R66C_SFX\)/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, R66C_HIT\)/);
-  assert.equal(battle.split('PARTY_ANIMS_R66C.has(anim)').length - 1, 2);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS_R66C) assert.ok(isPartyAnim(a), a);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playR66cFx\(this, anim/);
   assert.match(src, /R66C_FINE/);

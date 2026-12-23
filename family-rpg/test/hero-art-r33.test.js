@@ -14,6 +14,7 @@ import { HAIR_STYLE_IDS } from '../public/js/client/render/hero-hair.js';
 import { R33_JOBS, R33_OUTFIT, R33_BODY, R33_HAT, R33_BODY_HAT, R33_OLD_LOOK, R33_HAIR, R33_MASC, masc33 } from '../public/js/client/render/hero-r33.js';
 import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { JOB_FINE, playJobFx } from '../public/js/client/render/battlefx-jobs.js';
 import { JOB2_FINE, playJob2Fx } from '../public/js/client/render/battlefx-jobs2.js';
 import { JOB3_FINE, playJob3Fx } from '../public/js/client/render/battlefx-jobs3.js';
@@ -427,7 +428,9 @@ test('第33回の えんしゅつ: 音・battle.js と battlefx.js の つなぎ
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /\.\.\.JOB7_SFX/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, JOB7_HIT\)/);
-  assert.equal(battle.split('PARTY_ANIMS7.has(anim)').length - 1, 2, 'みかたの えんしゅつ（がめんの 下に 出す・R27 の えんしゅつを 重ねない）');
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS7) assert.ok(isPartyAnim(a), a);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playJob7Fx\(this, anim/);
   assert.match(src, /JOB7_FINE/);

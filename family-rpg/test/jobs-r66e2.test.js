@@ -33,6 +33,7 @@ import { masc33 } from '../public/js/client/render/hero-r33.js';
 import { R66E2_JOBS, R66E2_OUTFIT, R66E2_BODY, R66E2_HAT, R66E2_OLD_LOOK, R66E2_HAIR } from '../public/js/client/render/hero-r66e2.js';
 import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { R66E2_ANIMS, R66E2_SIGS, PARTY_ANIMS_R66E2, R66E2_HIT, R66E2_SFX, R66E2_FINE, playR66e2Fx } from '../public/js/client/render/battlefx-r66e2.js';
 import { R43J_FINE } from '../public/js/client/render/battlefx-r43j.js';
 import { SFX_R26 } from '../public/js/client/sfx-r26.js';
@@ -517,7 +518,9 @@ test('第66回 E2 の えんしゅつ: 看板の 技・技の えんしゅつは
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /Object\.assign\(ANIM_SFX, R66E2_SFX\)/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, R66E2_HIT\)/);
-  assert.match(battle, /PARTY_ANIMS_R66E2\.has\(anim\)/);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS_R66E2) assert.ok(isPartyAnim(a), a);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playR66e2Fx\(this, anim/);
   assert.match(src, /R66E2_FINE/);
