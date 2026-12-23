@@ -1,0 +1,247 @@
+// 第142回 Q: サブクエストの「その場で 遊ぶ」しくみ（トロッコ・流れ星・だるまさんがころんだ・卵はこび など）
+//
+//   ・クエストを 受けて いる 人（家族で 遊ぶ 時は リーダー）の だれかが その マップに いる 間だけ、場面（g）が 1つ ある。
+//     だれも いなく なったら 2びょうで わすれる（戻ると、また はじめから。すすみの しるしは c.quests に ある 分だけ のこる）
+//     → とちゅうで 切れても・抜けても・家族が 別の 町へ 行っても、うごけなく なる 物は ない
+//   ・物の 絵は マップに 置かない（snap の qs で 送る。client/qv-scene-view.js が 2D・2.5D の どちらにも 出す）
+//   ・遊んで いる 間（g.live）は、まわりの 魔物は 見えない・ふれない
+//   ・場面の 中み（SCENES）は qv-scenes-a.js・qv-scenes-b.js。形:
+//       { area（広い マップの わく）, init(g, k), tick(g, dt, k), objs(g), hud(g), use(g, s, p, k) … しらべた（true で 使った）, cmd(g, name, run, k) … 待って いる 人から, hide(g) … その 間 かくす 人, perHud … 帯が 人ごとに ちがう }
+//     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
+import { MAPS, isBlocked } from '../maps/index.js';
+import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
+import { QV_HOOKS, rewardSteps } from '../data/quests-v2-scripts.js';
+import { ScriptRun } from './scripts.js';
+import { partyOf } from './party.js';
+import { jobLine, inLine } from '../data/fq-common.js';
+
+export const SCENES = {};
+const byMap = new Map();
+export function addScenes(list) {
+  for (const [id, d] of Object.entries(list)) {
+    d.id = id;
+    SCENES[id] = d;
+    const map = QV_MEET_BY_ID[id]?.map;
+    if (!map) continue;
+    d.map = map;
+    if (!byMap.has(map)) byMap.set(map, []);
+    byMap.get(map).push(d);
+  }
+}
+const GONE_MS = 2000; // だれも いなく なってから わすれる まで
+const FX_KEEP = 8;
+
+const ownerOf = (world, s) => world.hostOf(s) || s;
+const gamesOf = (world) => (world.qvScenes ||= new Map());
+const keyOf = (char, id) => `${char.id}:${id}`;
+// その 人の 冒険で、いま その クエストの 場面が いるか（受けて いる・「もう 一度 遊ぶ」）
+const wants = (os, id) => !!os?.char && (!!os.char.flags?.[qvFlag.on(id)] || os.qvAgain === id);
+
+export function sceneOf(world, s) {
+  const list = byMap.get(s?.map);
+  if (!list || !s.char) return null;
+  const os = ownerOf(world, s);
+  for (const d of list) {
+    const g = world.qvScenes?.get(keyOf(os.char, d.id));
+    if (g && inside(d, s)) return g;
+  }
+  return null;
+}
+// 広い フィールドの 物は、その わくの 中と まわり だけ（遠くの 人に 送らない）
+const inside = (d, s) => {
+  const r = d.area;
+  return !r || (s.x >= r[0] - 6 && s.y >= r[1] - 6 && s.x < r[0] + r[2] + 6 && s.y < r[1] + r[3] + 6);
+};
+
+function kit(world, g) {
+  const k = {
+    world, g,
+    now: () => g.t,
+    rng: world.rng,
+    char: () => g.os.char,
+    parts: [],
+    // 画面の 上の 帯に 短い 文（ms の 間）
+    say(text, ms = 2600) { g.line = text; g.lineT = ms; },
+    sfx(name) { g.fxn = (g.fxn || 0) + 1; g.fx.push([g.fxn, name]); if (g.fx.length > FX_KEEP) g.fx.shift(); },
+    tone(f, d = 0.4) { k.sfx(`tone:${Math.round(f)}:${d}`); },
+    // その 所に ふきだし（'！' など）
+    pop(x, y, text, ms = 900) { g.pops.push({ x, y, text, t: ms }); },
+    near(x, y, r = 0.9, list = k.parts) {
+      let best = null, bd = r;
+      for (const s of list) { const d = Math.hypot(s.x - x, s.y - y); if (d <= bd) { best = s; bd = d; } }
+      return best;
+    },
+    bits: () => qvBits(g.os.char, g.id),
+    addBit(b) { setQv(g.os.char, qvKey(g.id, 'b'), qvBits(g.os.char, g.id) | b); k.sync(); },
+    setBits(b) { setQv(g.os.char, qvKey(g.id, 'b'), b); k.sync(); },
+    step: () => qvStep(g.os.char, g.id),
+    setStep(n) { setQv(g.os.char, qvKey(g.id), n); k.sync(); },
+    get: (sub) => g.os.char.quests?.[qvKey(g.id, sub)],
+    put_: (sub, v) => { setQv(g.os.char, qvKey(g.id, sub), v); world.markDirty(); },
+    sync() {
+      world.sendSelf(g.os);
+      const p = partyOf(world, g.os);
+      if (p && p.members.length > 1) world.sendParty(p);
+      world.markDirty();
+    },
+    // 1人だけの 台本（宝箱に 話した など）
+    run: (steps, s) => startRun(world, g, steps, s, [s]),
+    // みんなで 見る 台本
+    //   すぐ では なく、みんなの 手が あいてから（待って いる 人と 話し終わった 人も いっしょに 見る）。いつも true
+    all(steps, s = null) { g.queue = steps; g.lead = s || g.lead; g.wait = 0; return true; },
+    // おわり: みんなで 見る 場面 → ごほうび（もう 一度 遊んだ 時は ごほうび なし）
+    finish(steps, after = []) {
+      const q = QV_MEET_BY_ID[g.id];
+      g.over = true;
+      g.live = false;
+      const again = !g.os.char.flags?.[qvFlag.on(g.id)];
+      g.ending = [...steps, ...(again ? [['sfx', 'sparkle'], ['say', null, '（楽しく遊んだ！）']] : [...rewardSteps(q), ...after]), ['call', () => { g.os.qvAgain = null; g.dead = true; }]];
+      return true;
+    },
+    // 同じ マップの 中で 動かす（だるまさんがころんだの 最初の 線 など）
+    put(s, x, y, dir = 'up') { world.placeSession(s, g.map, x, y, dir, true); },
+    free: (x, y) => { const m = MAPS[g.map]; return x > 0 && y > 0 && x < m.w - 1 && y < m.h - 1 && !isBlocked(m, x, y, world.hasFlagFn(g.os)) && !m.warpAt?.has(y * m.w + x) && !m.chestAt?.has(y * m.w + x); },
+    // いっしょに いる 人（家族・仲間）に、その 系統の 人・その 種族の 魔物が いるか
+    line: (...roots) => chars(world, g).find((c) => inLine(c, roots)) || null,
+    nowLine: (...roots) => chars(world, g).find((c) => !c.species && jobLine(roots).has(c.job)) || null,
+    avgLv: () => { const l = chars(world, g).filter((c) => !c.species).map((c) => c.level || 1); return l.reduce((a, b) => a + b, 0) / Math.max(1, l.length); },
+    race: (...rs) => { const set = racesOf(chars(world, g)); return rs.some((r) => set.has(r)); },
+  };
+  return k;
+}
+function chars(world, g) {
+  const out = [];
+  const p = partyOf(world, g.os);
+  for (const sid of p?.members || [g.os.id]) { const c = world.sessions.get(sid)?.char; if (c) out.push(c); }
+  for (const x of p?.supports || []) if (x?.char) out.push(x.char);
+  return out;
+}
+function startRun(world, g, steps, s, only) {
+  const free = g.people.filter((m) => !m.busy && !m.away && m.inWorld && m.map === g.map);
+  const init = s && !s.busy ? s : !only && free.includes(g.lead) ? g.lead : free.includes(g.os) ? g.os : free[0];
+  if (!init || init.busy) return false;
+  const parts = only || [init, ...free.filter((m) => m !== init)];
+  new ScriptRun(world, init, parts, steps, { scriptId: `qvs_${g.id}`, owner: ownerOf(world, init) }).start();
+  return true;
+}
+
+// ───────────── world.js から ─────────────
+// tick（マップごとの 人の 表 players: Map）
+export function sceneTick(world, players, dt) {
+  for (const [map, defs] of byMap) {
+    for (const s of players.get(map) || []) {
+      if (!s.char || s.flying) continue;
+      const os = ownerOf(world, s);
+      for (const d of defs) {
+        if (!wants(os, d.id) || !inside(d, s)) continue;
+        const key = keyOf(os.char, d.id);
+        const all = gamesOf(world);
+        let g = all.get(key);
+        if (!g || g.os !== os) {
+          g = { id: d.id, key, map, os, d, t: 0, idle: 0, fx: [], fxn: 0, pops: [], people: [], live: false, st: {} };
+          g.k = kit(world, g);
+          all.set(key, g);
+          d.init?.(g, g.k);
+        }
+        if (g.seen !== world.qvTickN) { g.people = []; g.seen = world.qvTickN; }
+        g.people.push(s);
+      }
+    }
+  }
+  if (!world.qvScenes?.size) { world.qvTickN = (world.qvTickN || 0) + 1; return; }
+  for (const g of [...world.qvScenes.values()]) {
+    const here = g.seen === world.qvTickN;
+    if (!here) g.people = [];
+    if (g.dead || !world.sessions.has(g.os.id) || !wants(g.os, g.id)) { world.qvScenes.delete(g.key); continue; }
+    g.idle = here ? 0 : g.idle + dt;
+    if (g.idle > GONE_MS) { if (g.os.qvAgain === g.id) g.os.qvAgain = null; world.qvScenes.delete(g.key); continue; }
+    try { step(world, g, dt); } catch (e) {
+      console.error('scene error', g.id, e);
+      world.qvScenes.delete(g.key);
+    }
+  }
+  world.qvTickN = (world.qvTickN || 0) + 1;
+}
+function step(world, g, dt) {
+  const k = g.k;
+  k.parts = g.people.filter((s) => !s.busy && !s.away && !s.battleId);
+  if (g.ending) {
+    // 文を 読んで いる 人が いる 間は まつ（みんなで 見る）
+    if (g.people.length && g.people.every((s) => s.away || (!s.busy && !s.battleId)) && startRun(world, g, g.ending, null, null)) { g.ending = null; g.idle2 = 0; }
+    return;
+  }
+  // さいごの 場面が とちゅうで 切れた（見て いる 人が 抜けた）: 場面を 作り直して、もう 一度 できる ように
+  if (g.over) {
+    g.idle2 = g.people.some((s) => s.busy) ? 0 : (g.idle2 || 0) + dt;
+    if (g.idle2 > 1500) world.qvScenes.delete(g.key);
+    return;
+  }
+  if (g.queue) {
+    // みんなの 手が あくまで（長くても 3びょう。戦い・別の 話の 中の 人は まって いられない）
+    g.wait = (g.wait || 0) + dt;
+    const busy = g.people.some((s) => !s.away && (s.busy || s.battleId));
+    if ((!busy || g.wait > 3000) && startRun(world, g, g.queue, null, null)) g.queue = null;
+    return;
+  }
+  if (!k.parts.length) return;
+  if (g.live) for (const s of g.people) s.invuln = Math.max(s.invuln || 0, 400);
+  g.t += dt;
+  if (g.lineT > 0) { g.lineT -= dt; if (g.lineT <= 0) g.line = null; }
+  for (const p of g.pops) p.t -= dt;
+  g.pops = g.pops.filter((p) => p.t > 0);
+  g.d.tick?.(g, dt, k);
+}
+// しらべた（world.js の onInteract の はじめ）。使ったら true
+const AHEAD = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+export function sceneUse(world, s) {
+  const g = sceneOf(world, s);
+  if (!g || g.over || !g.d.use) return false;
+  const [dx, dy] = AHEAD[s.dir] || [0, 0];
+  g.k.parts = g.people.filter((m) => !m.busy && !m.away && !m.battleId);
+  return !!g.d.use(g, s, { x: s.x + dx * 0.8, y: s.y - 0.1 + dy * 0.8 }, g.k);
+}
+// いちばん 近い 物（向いて いる 所か、足もと）
+export function pick(list, s, p, r = 0.95) {
+  let best = null, bd = r;
+  for (const o of list) {
+    const d = Math.min(Math.hypot(o.x - p.x, o.y - p.y), Math.hypot(o.x - s.x, o.y - s.y) + 0.15);
+    if (d < bd) { best = o; bd = d; }
+  }
+  return best;
+}
+// snap に のせる 分（その 人の 場面。なければ null）
+//   o … 物 [id, 絵, x, y, 向き, 高さ, 大きさ, だれの 頭の 上（sid）]・h … 上の 帯・x … 音・p … ふきだし
+// おわった あとの かざり（マップごと。[その 人の 冒険の キャラ] → snap の qs と 同じ 形。星読みの里の 星座）
+export const DECOR = {};
+const r2 = (v) => Math.round(v * 100) / 100;
+export function sceneSnap(world, s) {
+  const g = sceneOf(world, s);
+  if (!g || g.dead) return DECOR[s.map] ? DECOR[s.map](ownerOf(world, s).char) : null;
+  if (g.snapAt !== world.qvTickN || g.d.perHud) {
+    g.snapAt = world.qvTickN;
+    const h = g.d.hud?.(g, g.k, s) || {}; // perHud … 人ごとに ちがう 帯（卵の 温かさ など）
+    const hide = g.d.hide?.(g) || [];
+    g.snap = {
+      id: g.id,
+      o: (g.d.objs?.(g, g.k) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0]),
+      ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
+      ...(h.t || g.line ? { h: { ...h, ...(g.line ? { l: g.line } : {}) } } : {}),
+      ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
+      ...(g.fx.length ? { x: g.fx } : {}),
+      ...(g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
+    };
+  }
+  return g.snap;
+}
+// 遊んで いる 間は 魔物を 出さない（world.js の snap）
+export const sceneLive = (world, s) => !!sceneOf(world, s)?.live;
+
+// 待って いる 人の 台本から（['call', run => QV_HOOKS.scene(run, id, 'start')]）。場面が ない 時は 作られるまで すこし まつ
+QV_HOOKS.scene = (run, id, cmd) => {
+  const world = run.world;
+  const os = ownerOf(world, run.init);
+  const g = world.qvScenes?.get(keyOf(os.char, id));
+  if (g && !g.over) { g.lead = run.init; g.d.cmd?.(g, cmd, run, g.k); }
+};
+// もう 一度 遊ぶ（おわった あと）。つぎの tick で 場面が できる
+QV_HOOKS.again = (run, id) => { ownerOf(run.world, run.init).qvAgain = id; };

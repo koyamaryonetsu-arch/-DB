@@ -18,6 +18,9 @@ import { newCharacter, computeStats, addItem, fullHeal, migrateJobs, fixBodyJob 
 import { mapState, spawnSymbols, moveSymbols, symbolSnapshot, symbolVisible } from './monsters.js';
 // より道 2.0（攻めの クエスト）: 町に 入ると 出会い・手配の 魔物（world/quests-v2.js）
 import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js';
+import { sceneTick, sceneUse, sceneSnap, sceneLive } from './qv-scenes.js';
+import './qv-scenes-a.js';
+import './qv-scenes-b.js';
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
@@ -945,6 +948,7 @@ export class GameWorld {
   // ───────────── しらべる・はなす ─────────────
   onInteract(s, msg) {
     if (s.busy || s.flying) return;
+    if (sceneUse(this, s)) return; // 第142回 Q: サブクエストの 物（world/qv-scenes.js）
     const map = MAPS[s.map];
     // 人・宝箱が 出ているかは 世界の フラグで（手伝っている ときは リーダーの 世界）
     const hasFlag = this.hasFlagFn(s);
@@ -1329,6 +1333,8 @@ export class GameWorld {
       // 第139回 M1: 夜の 地方に まれに 出る 幻の主（world/nushi.js）
       nushiTick(this, ms, players, dt);
     }
+    // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
+    sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
     // いちを おくる（10かい/びょう）
@@ -1363,7 +1369,8 @@ export class GameWorld {
           const c11b = c11bSnap(this, p); // 第102回 A班: おもてと うらの 助け（ホタルが 光らせる 所）
           const c11c = c11cSnap(this, p); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
           const c11d = c11dSnap(this, p); // 第104回 A班: 音の 間（鳴らした 数・次の 台・じゅんが 光る）
-          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}) });
+          const qs = sceneSnap(this, p); // 第142回 Q: サブクエストの その場で 遊ぶ 場面（物・上の 帯・音）
+          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}) });
         }
       }
     }

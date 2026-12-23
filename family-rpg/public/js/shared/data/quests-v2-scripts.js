@@ -13,9 +13,13 @@ import { MONSTERS } from './monsters.js';
 import { colorMon, VARIANT_KINDS } from './variants.js';
 import { QV_VEHICLES } from './qv-items.js';
 import {
-  QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
+  QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_NEVER, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
   QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierSkipped, tierLv, TIER_SKIP_LV, wantedEnc, wantedTierReward,
 } from './quests-v2.js';
+
+// 第142回 Q: サブクエスト 12この せりふと だいほん
+import { QB_TALK, QB_ASK } from './quests-b-talk.js';
+import { qbScripts } from './quests-b-scripts.js';
 
 // 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w) /
 //   tierFriend(run, w, t) … 強さの 段の ごほうびの 色ちがいの 仲間（H 係）
@@ -140,6 +144,23 @@ const MEET_TALK = {
     later: ['そうか…。\nわしは、ここで、ふうふう、しとるよ。', '（気が向いたら、「！」のウツシに話しかけよう）'],
   },
 };
+Object.assign(MEET_TALK, QB_TALK);
+// 今回は やめておく（自分からは もう 来ない。「！」で 待って いる 人に 話すと いつでも 受けられる）
+export const neverSteps = (q) => [
+  ['flag', qvFlag.met(q.id)],
+  ['call', (run) => { setQv(owner(run), qvKey(q.id, 'z'), QV_NEVER); run.world.markDirty(); }],
+  ['sync'],
+];
+// たずねる（12こは「やる・後で・今回はやめておく」。前の 物は「はい・あとで」）
+export const askSteps = (q) => {
+  const T = MEET_TALK[q.id];
+  if (!T.never) return ['choice', T.q, ['はい', 'あとで'], [[...acceptSteps(q), ...S(q.who, ...T.yes)], [...laterSteps(q), ...S(q.who, ...T.later)]]];
+  return ['choice', T.q, QB_ASK, [
+    [...acceptSteps(q), ...S(q.who, ...T.yes)],
+    [...laterSteps(q), ...S(q.who, ...T.later), ...N(`（気が向いたら、「！」の${q.who}に話しかけよう）`)],
+    [...neverSteps(q), ...S(q.who, ...T.never)],
+  ]];
+};
 export function meetSteps(q, pos) {
   const T = MEET_TALK[q.id];
   return [
@@ -150,10 +171,7 @@ export function meetSteps(q, pos) {
     ['face', 'qv_meet', pos.face],
     ['face', 'me', pos.me],
     ...S(q.who, ...T.ask),
-    ['choice', T.q, ['はい', 'あとで'], [
-      [...acceptSteps(q), ...S(q.who, ...T.yes)],
-      [...laterSteps(q), ...S(q.who, ...T.later)],
-    ]],
+    askSteps(q),
     ['remove', 'qv_meet'],
     ...(q.wait ? [['hideNpc', q.npc, false]] : []),
     dirty,
@@ -690,6 +708,7 @@ export const QV_SCRIPTS = {
   qv_a6_host: a6Host, qv_a6_nami: a6Nami, qv_a6_mugi: a6Mugi, qv_a6_hikari: a6Hikari, qv_a6_fuu: a6Fuu, qv_a6_pair: a6Pair,
   qv_a7_host: a7Host, qv_a7_box1: a7Box1, qv_a7_box2: a7Box2, qv_a7_box3: a7Box3,
   qv_a8_host: a8Host, qv_a8_spot1: a8Spot1, qv_a8_spot2: a8Spot2, qv_a8_spot3: a8Spot3,
+  ...qbScripts({ QV_HOOKS, askSteps, acceptSteps, talk: MEET_TALK }),
   qv_board: (x) => qvBoard(x),
   // しおさいの港の 手配書の 係（大陸の 町は 人の 絵だけ）
   qv_board2: (x) => qvBoard(x, S('手配書の係ハリガミ', 'ここには、海の向こうの手配書も、こっちの大陸の手配書も集まるんだ。', 'どれ、見ていくかい？')),

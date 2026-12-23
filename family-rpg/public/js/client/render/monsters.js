@@ -11,6 +11,7 @@ import { addCh4Art } from './ch4-art.js';
 import { addFamilyArt } from './family-art.js';
 // より道 2.0: 手配書の 板・雪の やま（qv-art.js）
 import { addQvArt } from './qv-art.js';
+import { addQbArt } from './qb-art.js'; // 第142回 Q
 // 職業クエスト 2.0: クエストだけの ボス（もとの 魔物の 絵の 色がえ。'mon:<id>' の NPC でも 同じ 色で 見える）
 // 第135回 F3: 職業クエストの 場面の 物（jq-art.js）
 import { addJqArt } from './jq-art.js';
@@ -867,6 +868,7 @@ addPhantomArt(MONSTER_ART);
 addFamilyArt(MONSTER_ART);
 // より道 2.0（攻めの クエスト）の 物（qv-art.js）
 addQvArt(MONSTER_ART);
+addQbArt(MONSTER_ART);
 addPastArt(MONSTER_ART);
 addRoadArt(MONSTER_ART);
 addTokeiArt(MONSTER_ART);

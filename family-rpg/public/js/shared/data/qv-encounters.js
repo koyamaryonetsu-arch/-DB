@@ -14,6 +14,9 @@ export const FIXED_QV = {
   // 第140回 A班: 第4部 第3章 第1幕の いらい（お弁当を つかんだ カラス・けむり出しの コウモリ）。負けても その 場で やり直せる
   qv_a7_crow: { group: [['c13c_crow', 2, 2]], bg: 'c13c_road', bgm: 'battle', canFlee: false, loseOk: true },
   qv_a8_bat: { group: [['c13b_bat', 3, 3]], bg: 'c13b_castle', bgm: 'battle', canFlee: false, loseOk: true },
+  // 第142回 Q: しゃべる宝箱の にせ物（強さは いっしょに 戦う 人の Lv に 合わせる。負けても その 場で やり直せる）
+  qv_b1_box: { group: [['mimic', 1, 1]], bg: 'cave', bgm: 'battle', canFlee: false, loseOk: true, enemyLv: 12, enemyPow: 0.6 },
+  qv_b1_box2: { group: [['mimic', 1, 1]], bg: 'cave', bgm: 'battle', canFlee: false, loseOk: true, enemyLv: 56, enemyPow: 0.55, roadLv: 58 }, // Lv50 から
   qv_a1_bug: { group: [['gear_beetle', 2, 2]], bg: 'beach', bgm: 'battle', canFlee: false, enemyLv: 56, enemyPow: 0.55 },
 };
 

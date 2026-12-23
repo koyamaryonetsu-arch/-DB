@@ -67,5 +67,10 @@ export const QV_VEHICLES = {
   qv_lamp_car: { name: '灯台のランプカー', price: 9000, jobs: [], gift: true, desc: 'カモメ港の灯台守の孫がくれた、小さな灯台の形の車。てっぺんのランプが、くるくる回る。' },
   qv_family_bike: { name: '家族の三人乗り自転車', price: 8000, jobs: [], gift: true, desc: '水の都の家族自慢大会のごほうび。前と真ん中と後ろに、3人で乗れる自転車。' },
   // 第140回 A班: お皿の 持ち主さがし（第4部 第3章 第1幕）
+  // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト（data/quests-b.js）
+  qv_kinoko_car: { name: 'きのこの合唱カー', price: 9000, jobs: [], gift: true, desc: 'きのこ合唱団の団長がくれた、赤いかさの車。走ると、かさの上で、音ぷがはねる。' },
+  qv_drill_sled: { name: 'モグラのドリルそり', price: 9000, jobs: [], gift: true, desc: 'モグラ盗賊ホリゾウがくれた、先にドリルの付いたそり。何もほらずに、くるくる回る。' },
+  qv_star_sled: { name: '流れ星のそり', price: 9000, jobs: [], gift: true, desc: 'つかまえた流れ星が引っ張ってくれる、夜の色のそり。星は、今日もごきげん。' },
+  qv_mini_cart: { name: 'ちびトロッコ', price: 9000, jobs: [], gift: true, desc: 'カナトコの見習い鉱夫リクが、止め方を習ったトロッコ。わらが、少し残っている。' },
   qv_dish_sled: { name: '大なべのふたのそり', price: 9000, jobs: [], gift: true, desc: 'お皿の持ち主を探したお礼に、ニャンジがくれた、ぴかぴかのそり。後ろの大きなおたまに、ランプがゆれる。' },
 };

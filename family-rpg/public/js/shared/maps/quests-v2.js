@@ -7,6 +7,7 @@
 import { npc } from './npc.js';
 import { openSpot } from './labyrinth.js';
 import { QV_MEET, qvFlag } from '../data/quests-v2.js';
+import { QB_EXTRA } from '../data/quests-b.js'; // 第142回 Q: おわった あとの 町と 洞窟
 
 // 第140回 A班: wait の ある 出会いは、その フラグから「！」で 待って いる（出会う 前でも）
 const here = (q) => (q.wait ? { all: [q.wait] } : met(q.id));
@@ -76,6 +77,11 @@ export function attachQuestsV2(maps) {
     const [x, y] = fixed ? [dx, dy] : openSpot(m, dx, dy);
     m.npcs.push(npc(id, name, [x, y], sprite, script, { dir: 'down', ...opts }));
   }
+  for (const e of QB_EXTRA) {
+    const m = maps[e.map];
+    if (!m) continue;
+    m.npcs.push(npc(e.id, e.name, openSpot(m, e.x, e.y), e.sprite, e.id, { dir: 'down', show: e.show, ...(e.soft ? { solid: false } : {}) }));
+  }
   return maps;
 }
-export const QV_NPC_IDS = [...QV_MEET.map((q) => q.npc), ...QV_NPCS.map((r) => r[1])];
+export const QV_NPC_IDS = [...QV_MEET.map((q) => q.npc), ...QV_NPCS.map((r) => r[1]), ...QB_EXTRA.map((e) => e.id)];

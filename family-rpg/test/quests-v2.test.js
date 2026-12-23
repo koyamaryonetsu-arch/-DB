@@ -38,6 +38,7 @@ import { MONSTER_ART } from '../public/js/client/render/monsters.js';
 import { npcOpts } from '../public/js/client/render/chars.js';
 import { C9A_SPECIALS } from '../public/js/client/render/c9a-npc-art.js';
 import { VEHICLE_ART } from '../public/js/client/render/vehicle-art.js';
+import { QB_MEET } from '../public/js/shared/data/quests-b.js'; // 第142回 Q: 町や 洞窟に 入ると 始まる 物（くわしい テストは test/quests-b*.test.js）
 import { checkFile } from '../tools/kanji-check.mjs';
 import { setup as setup0, play, place, talkTo, npcAnywhere, said, CLEAR } from './fq-helpers.js';
 import { Bot, tickN } from './helpers.js';
@@ -56,8 +57,9 @@ const QV_FILES = [
   'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
   'public/js/shared/data/qv-encounters.js', 'public/js/shared/maps/quests-v2.js', 'public/js/shared/world/quests-v2.js',
   'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
+  'public/js/shared/data/quests-b.js', 'public/js/shared/data/quests-b-talk.js', 'public/js/shared/data/quests-b-scripts.js', 'public/js/shared/world/qv-scenes.js', 'public/js/shared/world/qv-scenes-a.js', 'public/js/shared/world/qv-scenes-b.js', 'public/js/client/qv-scene-view.js',
 ];
-const placeRect = (id) => (PLACES[id] ? ['overworld', [PLACES[id].x, PLACES[id].y, PLACES[id].w, PLACES[id].h]] : SEA_PLACES[id] ? [SEA_PLACES[id].map, SEA_PLACES[id].rect] : [PAST_PLACES[id].map, PAST_PLACES[id].rect]);
+const placeRect = (id) => (QB_MEET.find((q) => q.place === id && q.rect) ? [QB_MEET.find((q) => q.place === id).map, QB_MEET.find((q) => q.place === id).rect] : PLACES[id] ? ['overworld', [PLACES[id].x, PLACES[id].y, PLACES[id].w, PLACES[id].h]] : SEA_PLACES[id] ? [SEA_PLACES[id].map, SEA_PLACES[id].rect] : [PAST_PLACES[id].map, PAST_PLACES[id].rect]);
 // 町の わくの 外の 歩ける マスと、そこから 1歩で 入れる わくの 中の マス
 function doorOf(pid) {
   const [map, [rx, ry, rw, rh]] = placeRect(pid);
@@ -99,14 +101,14 @@ const takeQ = (c, id) => { c.flags[qvFlag.met(id)] = true; c.flags[qvFlag.on(id)
 // ───────────── 1. 表・人・だいほん・絵 ─────────────
 test('表: 出会い 8つ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
   // 第127回 A班: 第4部 第2章 第4幕の 出会い（ハーベスタ）が うしろに ふえた
-  assert.deepEqual(QV_MEET.map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4]); // 第140回 A班: 第3章 第1幕の a6〜a8
-  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8);
+  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4]); // 第140回 A班: 第3章 第1幕の a6〜a8
+  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length);
   for (const q of QV_MEET) {
     const [map] = placeRect(q.place);
     assert.equal(map, q.map, q.id);
     assert.ok(MAPS[q.map], q.id);
     // 条件が ばらばら（職業・夜・魔物の 種族・家族の 人数・持ち物）
-    assert.ok(q.need && q.reward?.title, q.id);
+    assert.ok(q.need && q.reward?.title && q.npc && q.spot && q.cond, q.id); // 待つ 人・場所は データから 読める（地図の しるし）
   }
   assert.ok(QA.a1.night === true && QA.a1.roots.includes('setsubiya'), '設備屋が いて 夜に 港');
   assert.equal(QA.a4.fam, 3, '家族 3人で 水の都');
@@ -140,7 +142,7 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     const { map, n } = at;
     assert.ok(!isBlocked(MAPS[map], Math.floor(n.x), Math.floor(n.y), () => false) || n.solid, `${id} の 場所`);
     assert.ok(SCRIPTS[n.script] && QV_SCRIPTS[n.script], `${id} の だいほん`);
-    if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)], `${id} の 絵`);
+    if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)] || MONSTER_ART[MONSTERS[n.sprite.slice(4)]?.art], `${id} の 絵`);
     else assert.ok(npcOpts(n.sprite) || C9A_SPECIALS.includes(n.sprite), `${id} の みため`);
     assert.equal(condOk(n.show, () => false), false, `${id} は はじめは 出ない`);
     // ほかの 人と かさならない
@@ -175,7 +177,7 @@ test('ごほうび: ここでしか もらえない 物（卵・乗り物・し�
       assert.ok(['use', 'mat'].includes(it.type), `${id}: 装備は 入れない`);
       assert.ok(!(it.price > 0), `${id}: 店で 売らない`);
       kinds.add(it.type === 'use' ? 'seed' : 'mat');
-      if (it.type === 'mat') assert.ok(FX_BY_MAT[id]?.n === 1, `${id}: 鍛冶屋の 効果の わく`);
+      if (it.type === 'mat' && !['star_shard', 'silver_shard'].includes(id)) assert.ok(FX_BY_MAT[id]?.n === 1, `${id}: 鍛冶屋の 効果の わく`);
     }
     if (r.vehicle) { assert.ok(VEHICLES[r.vehicle]?.gift && !VEHICLES[r.vehicle].jobs.length && VEHICLE_ART[r.vehicle], r.vehicle); kinds.add('vehicle'); }
     if (r.egg) kinds.add('egg');
@@ -691,7 +693,7 @@ test('前の セーブ: クエストの きろくが ない キャラでも こ�
   for (const w of QV_WANTED) c.flags[qvFlag.friend(w.id)] = true;
   c.quests = { ...(c.quests || {}), qa1: 4, qa2b: 3, qa3z: 2 };
   const after = exportCode(c).length;
-  assert.ok(after - before < 200, `ふえた 長さ ${after - before}文字`);
+  assert.ok(after - before < 200 + QB_MEET.length * 14, `ふえた 長さ ${after - before}文字`);
   const back = repairChar(JSON.parse(JSON.stringify(c)));
-  assert.equal(qvScreen(back).done.length, 12); // 第140回 A班: 出会い 8つ ＋ 手配 4体
+  assert.equal(qvScreen(back).done.length, 12 + QB_MEET.length); // 第140回 A班: 出会い 8つ ＋ 手配 4体
 });

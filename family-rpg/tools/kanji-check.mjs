@@ -831,6 +831,9 @@ export function gameFiles() {
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
     'public/js/shared/data/qv-encounters.js', 'public/js/shared/maps/quests-v2.js', 'public/js/shared/world/quests-v2.js', 'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
+    // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（docs/plan-r142-quests.md）
+    'public/js/shared/data/quests-b.js', 'public/js/shared/data/quests-b-talk.js', 'public/js/shared/data/quests-b-scripts.js', 'public/js/shared/world/qv-scenes.js', 'public/js/shared/world/qv-scenes-a.js', 'public/js/shared/world/qv-scenes-b.js',
+    'public/js/client/qv-scene-view.js',
     // 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1。J1 の 6こ）
     'public/js/shared/data/job-quests.js', 'public/js/shared/data/job-quests-scripts.js', 'public/js/shared/data/jq-items.js', 'public/js/shared/data/jq-monsters.js',
     'public/js/shared/data/jq-encounters.js', 'public/js/shared/maps/job-quests.js',
