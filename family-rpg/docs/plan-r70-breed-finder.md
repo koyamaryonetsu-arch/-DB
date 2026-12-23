@@ -18,6 +18,9 @@
   子の しるし（`kind`）は いちばん めずらしい 配合（4体 → 素材 → 特定 → …）。
 - はやさ: `breed-calc.js` に `breedTrend(A, B, child, plus, memo)`（`breedForecast` と 同じ ↑→↓。親の 能力・受けつぐ 能力を 覚える）。
   40ひき（780組）で 0.13秒、100ひき（4950組）で 0.6秒くらい。
+- 第137回 T（仲間の上限 40 → 100）: 親 300ひき（4万4千組）でも 計算 1秒ほど（前の 計算なら 5秒）。子の 強さの めやすは `monsterPower`（stats.js。
+  `powerScore(computeStats())` と まったく 同じ 数）、候補は `breedCandMemo` で 覚える、組は 数 1つで もつ（`Kid`。`pairs` は 読む たびに 作る）。
+  画面の 長い 一覧の 顔は 見える 所に 来た 時に 描く（field.js の `faceLater`・dom.js の ListMenu）。
 
 ## 2. サーバー（world/breed.js の breedFinder・world/services.js）
 

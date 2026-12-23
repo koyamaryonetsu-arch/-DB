@@ -9,7 +9,9 @@ import { colorMon } from './data/variants.js';
 
 // 配合の しゅるいの つよさ（小さいほど めずらしい。子の 一覧の しるしに 使う）
 const KIND_ORDER = { four: 0, material: 1, special: 2, recipe: 3, same: 4, mix: 5, parent: 6, family: 7 };
+const KIND_NAME = Object.keys(KIND_ORDER);
 const TREND_ORDER = { up: 0, same: 1, down: 2 };
+const TREND_NAME = Object.keys(TREND_ORDER);
 // 親が いる ところ（パーティーに いる 親は 下に。旅立つと こまる ので）
 const WHERE_ORDER = { storage: 0, tavern: 1, wagon: 2, party: 3 };
 
@@ -32,14 +34,44 @@ export function breedParents(c) {
 const busy = (P) => WHERE_ORDER[P.where] || 0;
 //   第135回 F4班: 上の じゅんを 1つの 数に する（小さいほど 先。くらべるのが 速い。n … 親の 数・i と j … 親の ならび）
 //   ＋は 0〜99（breedPlus）・いる ところは 0〜3 なので、けたは まざらない
-function pairOrd(low, trend, plus, A, B, i, j, n) {
+//   第137回 T: 仲間 100 ＋ 預かり 200 だと 組が 66万こ に なる（1こずつ 入れ物を 作ると 100MB いじょう。スマホの ひとりモードで 重い）ので、
+//     組は この 数 1つで もつ。下の けたに 配合の しゅるい（8）と 使う 品（512。0 … なし）も 入れて、見る 時だけ もとの 形に もどす（pairOf）
+//     いちばん 大きくて 600×32×300×300×4096 ＝ 7兆（正しく もてる 数〈9007兆〉より ずっと 小さい）
+const ITEM_N = 512;
+const LOW = KIND_NAME.length * ITEM_N;
+function pairCode(low, trend, plus, A, B, i, j, n, kind, item) {
   const x = busy(A), y = busy(B);
-  return ((((low ? 3 : 0) + TREND_ORDER[trend]) * 100 + (99 - plus)) * 32 + Math.max(x, y) * 8 + x + y) * n * n + i * n + j;
+  return ((((((low ? 3 : 0) + TREND_ORDER[trend]) * 100 + (99 - plus)) * 32 + Math.max(x, y) * 8 + x + y) * n * n + i * n + j) * LOW)
+    + KIND_ORDER[kind] * ITEM_N + item;
+}
+function pairOf(code, parents, items) {
+  const n = parents.length;
+  const lowPart = code % LOW, rest = (code - lowPart) / LOW;
+  const ij = rest % (n * n), top = Math.floor((rest - ij) / (n * n) / 32);
+  const t = Math.floor(top / 100);
+  return {
+    a: parents[Math.floor(ij / n)].key, b: parents[ij % n].key, kind: KIND_NAME[Math.floor(lowPart / ITEM_N)], low: t >= 3,
+    item: items[lowPart % ITEM_N], plus: 99 - (top % 100), trend: TREND_NAME[t >= 3 ? t - 3 : t],
+  };
+}
+// 1つの 子（codes … 組の 数の ならび〈よい じゅん。Float64Array〉・upN … ランクが 下がらない 組の 数〈いつも 前の 方〉）
+class Kid {
+  constructor(k, codes, parents, items) {
+    Object.assign(this, { sp: k.sp, rank: k.rank, know: k.know, codes, upN: codes.length });
+    Object.defineProperty(this, 'src', { value: { parents, items } });
+    // ランクが 下がる 組の はじまり（二分探索。数は 小さい じゅん）
+    const from = 3 * 100 * 32 * parents.length ** 2 * LOW;
+    let lo = 0, hi = codes.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (codes[m] < from) lo = m + 1; else hi = m; }
+    this.upN = lo;
+  }
+  slice(from, to) { return Array.from(this.codes.subarray(from, to), (x) => pairOf(x, this.src.parents, this.src.items)); }
+  get pairs() { return this.slice(0, this.codes.length); }
 }
 
 // さがし表（parents … breedParents の 形。MONSTERS … data/monsters.js。c … 図鑑と ふくろを もつ キャラ）
 //   room … 配合して あける モード（あずかり中 どうしの 組は 仲間が あかないので 入れない）
-//   かえす もの: { kids: Map(しゅぞく → { sp, rank, know, pairs: [{ a, b, kind, low, item, plus, trend }] }), pairs: 組の 数 }
+//   かえす もの: { kids: Map(しゅぞく → Kid { sp, rank, know, pairs: [{ a, b, kind, low, item, plus, trend }]〈よむ たびに 作る〉 }), pairs: 組の 数 }
 //   pairs の a・b は 親の key（a が parents で 先の 方）。どちらを 1ぴきめに しても 同じ（breedCandidates）
 //   trend（↑→↓）は shared/breed-calc.js の breedForecast と 同じ（breedTrend。親ごと・組ごとの 能力は 覚えて おく）
 export function breedMatrix(parents, MONSTERS, c = null, opts = {}) {
@@ -79,6 +111,7 @@ function* matrixSteps(parents, MONSTERS, c, { room = false } = {}) {
   const know = bestiaryKnow(c);
   const kids = new Map();
   const memo = breedTrendMemo(), cmemo = breedCandMemo();
+  const items = [null], itemNo = new Map([[null, 0]]);
   const n = parents.length;
   let pairs = 0;
   for (let i = 0; i < parents.length; i++) {
@@ -90,19 +123,19 @@ function* matrixSteps(parents, MONSTERS, c, { room = false } = {}) {
       const cand = breedCandidates(A, B, MONSTERS, c, cmemo);
       for (const it of cand.items) {
         let k = kids.get(it.sp);
-        if (!k) kids.set(it.sp, (k = { sp: it.sp, rank: it.rank, know: know(it.sp), pairs: [], ord: [] }));
+        if (!k) kids.set(it.sp, (k = { sp: it.sp, rank: it.rank, know: know(it.sp), codes: [] }));
         const plus = breedPlus(A, B, it.kind === 'same');
         const low = it.rank < cand.hi;
         const trend = breedTrend(A, B, it.sp, plus, memo, low);
-        k.ord.push(pairOrd(low, trend, plus, A, B, i, j, n));
-        k.pairs.push({ a: A.key, b: B.key, kind: it.kind, low, item: it.item || null, plus, trend });
+        const item = it.item || null;
+        if (!itemNo.has(item)) itemNo.set(item, items.push(item) - 1);
+        k.codes.push(pairCode(low, trend, plus, A, B, i, j, n, it.kind, itemNo.get(item)));
       }
     }
   }
   for (const k of kids.values()) {
     yield;
-    const at = k.ord.map((_, x) => x).sort((x, y) => k.ord[x] - k.ord[y]);
-    kids.set(k.sp, { sp: k.sp, rank: k.rank, know: k.know, pairs: at.map((x) => k.pairs[x]) });
+    kids.set(k.sp, new Kid(k, Float64Array.from(k.codes).sort(), parents, items));
   }
   return { kids, pairs };
 }
@@ -110,15 +143,19 @@ function* matrixSteps(parents, MONSTERS, c, { room = false } = {}) {
 // 子の 一覧の 1行（showLow … ランクが 下がる 組も 数える）
 //   kind・item … いちばん めずらしい 配合（4体・素材・特定配合 など）。best … いちばん よい 組（＋・↑→↓）
 export function kidSummary(k, MONSTERS, showLow = false) {
-  const up = k.pairs.filter((p) => !p.low);
-  const use = up.length && !showLow ? up : k.pairs;
-  let rare = use[0];
-  for (const p of use) if (KIND_ORDER[p.kind] < KIND_ORDER[rare.kind]) rare = p;
+  const count = k.upN && !showLow ? k.upN : k.codes.length;
+  // いちばん めずらしい 配合の、いちばん よい 組
+  let at = 0, best = KIND_NAME.length;
+  for (let x = 0; x < count && best > 0; x++) {
+    const o = Math.floor((k.codes[x] % LOW) / ITEM_N);
+    if (o < best) { best = o; at = x; }
+  }
+  const [rare] = k.slice(at, at + 1), [top] = k.slice(0, 1);
   return {
     sp: k.sp, name: MONSTERS[k.sp]?.name || k.sp, rank: RANKS[k.rank], ri: k.rank, know: k.know, unseen: k.know === 0,
     kind: rare.kind, special: SPECIAL_KINDS.includes(rare.kind), item: rare.item || null,
-    count: use.length, lowCount: k.pairs.length - up.length, lowOnly: !up.length,
-    best: { plus: use[0].plus, trend: use[0].trend },
+    count, lowCount: k.codes.length - k.upN, lowOnly: !k.upN,
+    best: { plus: top.plus, trend: top.trend },
   };
 }
 
@@ -135,11 +172,9 @@ export function kidList(kids, MONSTERS, showLow = false) {
 }
 
 // その 子が 生まれる 組（よい じゅん）。showLow で ないと、ランクが 下がらない 組が ある ときは 下がる 組を のぞく
-export function kidPairs(k, showLow = false) {
-  if (!k) return [];
-  const up = k.pairs.filter((p) => !p.low);
-  return up.length && !showLow ? up : k.pairs;
-}
+//   max … はじめの 何組だけ（数は kidPairCount）
+export const kidPairCount = (k, showLow = false) => (!k ? 0 : k.upN && !showLow ? k.upN : k.codes.length);
+export const kidPairs = (k, showLow = false, max = Infinity) => (k ? k.slice(0, Math.min(max, kidPairCount(k, showLow))) : []);
 
 // 第71回: さがし表の 絵（家族の ねがい「名前だけじゃなく、イラストも 見せて」。client/ui/services.js）
 //   子 … { mon, hidden }。図鑑で まだ 見た ことが ない 子は かげ（名前も ？？？。いつもの きまり）

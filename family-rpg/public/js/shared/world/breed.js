@@ -20,7 +20,7 @@ import { VARIANT_KINDS, colorKinds } from '../data/variants.js';
 import { COLOR_STONE } from '../data/breed-mix.js';
 // 第70回: 作れる 魔物から 選ぶ（shared/breed-finder.js）
 import { MATERIAL_RECIPES } from '../data/companions.js';
-import { breedParents, breedMatrix, breedMatrixJob, kidList, kidSummary, kidPairs } from '../breed-finder.js';
+import { breedParents, breedMatrix, breedMatrixJob, kidList, kidSummary, kidPairs, kidPairCount } from '../breed-finder.js';
 
 // おやから うけつげる わざ（第43回 B: 親ごとに 4つずつ・あわせて 8つ。docs/plan-monsters.md の 2-4）
 //   { a: [親A の 技], b: [親B の 技] }。両方の 親が 知っている 技は a に だけ 入れる（1つと 数える。b の あいた ぶんは ほかの 技から えらべる）
@@ -223,8 +223,7 @@ function finderAnswer({ c, parents, memo }, { child = null, low = false }) {
   if (child) {
     const k = m.kids.get(child);
     if (!k) return { ...out, ok: false, reason: 'その魔物は今の仲間からは生まれない' };
-    const all = kidPairs(k, low);
-    return { ...out, child: kidSummary(k, MONSTERS, low), pairs: all.slice(0, PAIR_MAX).map((p) => ({ ...p })), more: Math.max(0, all.length - PAIR_MAX) };
+    return { ...out, child: kidSummary(k, MONSTERS, low), pairs: kidPairs(k, low, PAIR_MAX), more: Math.max(0, kidPairCount(k, low) - PAIR_MAX) };
   }
   const kids = kidList(m.kids, MONSTERS, low);
   const hidden = low ? 0 : kidList(m.kids, MONSTERS, true).length - kids.length;

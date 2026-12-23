@@ -22,6 +22,7 @@
 // 第121回 R11: KIZUNA-6（今 出すのは これだけ）。入れ物・ちぢめる しくみ・下じきは KIZUNA-5 と 同じで、
 //   中みの JSON（slimChar6）が 少し みじかい（図鑑・きらきら・品・使わない 技）。分ける 時は KIZUNA-6-P1/2-…
 //   KIZUNA-5（KIZUNA-5-P… も）は ずっと 読める
+// 第137回 T: 仲間 100（ROSTER_MAX）でも 形は KIZUNA-6 の まま（1ひき 35文字ほど。いっぱいだと 2通に 分かれる ことが ある）
 import { repairChar, upgradeSave, SAVE_VERSION } from './save.js';
 import { dropGoneFamily } from '../data/wagon.js';
 import { packFeats, unpackFeats } from './phantom.js';

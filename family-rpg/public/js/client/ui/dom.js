@@ -29,6 +29,27 @@ export function esc(s) {
 // ───────────── えらぶ メニュー ─────────────
 // items: [{label, right, disabled, value, cls, title, header}]  header: えらべない みだし
 // back: タッチでも もどれるように リストの うえに だす ボタンの もじ（null で なし）
+// 第137回 T: 顔（item.face）が 関数の 行は、見える 所の 近くに 来た 時に 描く（仲間 100・配合の 親 300 の 一覧を 早く 開く）。
+//   1回 描いた 絵は item に おぼえる（ならびなおして 描きなおしても ちらつかない）
+let seenBy = null;
+function faceWhenSeen(img, it) {
+  const draw = () => {
+    if (typeof it.face === 'function') it.face = it.face();
+    img.src = it.face;
+  };
+  if (typeof IntersectionObserver !== 'function') return draw();
+  seenBy ||= new IntersectionObserver((list) => {
+    for (const x of list) {
+      // 一覧から 消えた（作りなおした）行は わすれる
+      if (!x.isIntersecting && x.target.isConnected) continue;
+      seenBy.unobserve(x.target);
+      if (x.isIntersecting) x.target.drawFace();
+    }
+  }, { rootMargin: '300px 0px' });
+  img.drawFace = draw;
+  seenBy.observe(img);
+}
+
 export class ListMenu {
   // press: えらんだ ボタンを この ミリ秒 光らせてから すすむ（どれを おしたか わかるように）
   // start: はじめに カーソルを おく ばんごう（まえに えらんだ ところ など）
@@ -139,7 +160,10 @@ export class ListMenu {
       else lab.textContent = it.label;
       if (it.face) {
         lab.classList.add('wf');
-        lab.prepend(el('img', { class: 'face', src: it.face, alt: '' }));
+        const img = el('img', { class: 'face', alt: '' });
+        if (typeof it.face === 'function') faceWhenSeen(img, it);
+        else img.src = it.face;
+        lab.prepend(img);
       }
       li.append(lab);
       if (it.right !== undefined && it.right !== null && it.right !== '') li.append(el('span', { class: `r ${it.rightCls || ''}`, text: it.right }));

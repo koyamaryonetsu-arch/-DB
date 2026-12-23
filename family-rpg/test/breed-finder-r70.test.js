@@ -321,7 +321,7 @@ test('第71回: 探し表の 絵: 子は 絵（見た ことが ない 子は �
   assert.ok(ps.some((p) => p.color === 'gold' && parentArt(p).mon === colorMon('pururin', 'gold')), '色違いの 親');
   // 画面: 子の 行は 大きめの 絵（find-kid）・組の 行は 親の 絵（pface）・みほんは 大きく（find-pv）
   const src = readFileSync(new URL('../public/js/client/ui/services.js', import.meta.url), 'utf8');
-  assert.match(src, /face: artFace\(kidArt\(k\)\), value: `kid:\$\{k\.sp\}`, cls: 'find-kid'/);
+  assert.match(src, /face: artLater\(kidArt\(k\)\), value: `kid:\$\{k\.sp\}`, cls: 'find-kid'/);
   assert.match(src, /artFace\(parentArt\(parOf\(key\)\)\)/);
   assert.match(src, /class="pface"/);
   assert.equal((src.match(/breed-pv find-pv/g) || []).length, 2);
