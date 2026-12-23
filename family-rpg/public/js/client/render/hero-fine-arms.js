@@ -44,6 +44,7 @@ export const fitM = (W, low = 'bronze') => (stars(W) >= 4 || W.mk === 'gold' || 
 const INK = [[/むらさき|魔|夢/, '#6a34b4'], [/かげ|影|夜|暗/, '#2c2a58'], [/水|潮|青|川|海|波/, '#1f62b8'], [/火|炎|カード|ごちそう|太陽/, '#b8242e'], [/木|森|草|葉|根|守/, '#1f7a4c'], [/氷|雪|つらら/, '#3a8ed0'], [/金|王|いただき|歯車/, '#a8202e']];
 const POOL = ['#b8242e', '#1f58b0', '#1f7a4c', '#5a34a4'];
 export function inkOf(S) {
+  if (S.ink) return S.ink; // 見分けの 色（hero-fine-marks.js）
   const n = S.name || '';
   for (const [re, c] of INK) if (re.test(n)) return c;
   let h = 0; for (let i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
@@ -115,6 +116,7 @@ export function armsKit(cv, F, W, o, z = 1, q = 1) {
   // ── 柄 ──
   // にぎり: 革ひも（leather）・ひしがたの 糸まき（cord）・はりがね（wire）
   K.grip = (u0, u1, w, col, kind = 'leather') => {
+    if (W.dyeGrip) col = W.dyeGrip;
     cv.part({ ol: 'line' }); const id = cv.cur;
     const m = kind === 'cord' ? cloth6(col) : matte(col);
     cv.stroke(Q([[u0, 0], [u1, 0]]), w * z, m, { cap0: false, cap1: false });
@@ -129,6 +131,8 @@ export function armsKit(cv, F, W, o, z = 1, q = 1) {
   K.band = (u, w, len, m) => { const id = K.shape([[u - len / 2, -w], [u + len / 2, -w], [u + len / 2, w], [u - len / 2, w]], m, [-0.1, -0.2], { ol: 'line' }); K.on(id, [[u - len / 2, 0.15 * w * lit], [u + len / 2, 0.15 * w * lit], [u + len / 2, w * lit], [u - len / 2, w * lit]], m, [-0.32, -0.5]); K.cut([[u - len / 2, -w * lit * 0.7], [u + len / 2, -w * lit * 0.7]], 0.2, -0.36, [id]); return id; };
   // 長い 柄: 木（木目）・うるし・金ぞく。rings: 金の わの 場所
   K.shaft = (u0, u1, w, m, op = {}) => {
+    if (cv.icon && u0 < -7 && W.shape !== 'standmic') { if (op.rings) op = { ...op, rings: op.rings.map((r) => (r < -6.4 ? -6.4 : r)) }; u0 = -7; } // 札の 絵: 長い 柄は 手もとを みじかく（先の かざりが 大きく 見える）
+    if (W.dyeShaft) m = op.grain ? matte(W.dyeShaft) : gloss(W.dyeShaft);
     cv.part({ ol: 'line' }); const id = cv.cur;
     cv.stroke(Q([[u0, 0], [u1, 0]]), op.w1 ? [w * z, op.w1 * z] : w * z, m, { cap0: !!op.cap, cap1: false });
     if (op.grain) for (let i = u0 + 0.6, k = 0; i < u1 - 1; i += 2.6, k++) cv.crease(Q([[i, (k & 1 ? 0.3 : -0.28) * w], [i + 1.9, (k & 1 ? 0.12 : -0.42) * w]]), 0.11, -0.32, { parts: [id] });

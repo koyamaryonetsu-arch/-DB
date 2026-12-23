@@ -224,7 +224,7 @@ const FN = {
   },
   // ほのおの おうぎ: 火の 羽が ならぶ
   phoenix(K, L, W) {
-    const R = L + 1.0, g = tone('gold'), F = fire(), w = fxC(W) && W.fx !== 'fire' ? FX_COL[W.fx] : null, base = w ? blade6(w) : F, n = 9;
+    const R = L + 1.0, g = tone('gold'), F = fire(), w = W.dyeFan || (fxC(W) && W.fx !== 'fire' ? FX_COL[W.fx] : null), base = w ? blade6(w) : F, n = 9;
     fanHandle(K, gloss('#7a1c24'), g); K.tassel(-2.4, 0.5 * K.o, 4.2, '#ff8a2a', 0.4 * K.o);
     for (let i = 0; i < n; i++) { const t = (-64 + (128 * i) / (n - 1)), P = (d, r) => [1.6 + Math.cos((t + d) * D) * r, Math.sin((t + d) * D) * r], id = K.shape([[1.5, 0], P(-8, R * 0.7), P(-6, R * 0.95), P(4, R + (i & 1 ? 0.6 : 2.0)), P(8, R * 0.9), P(9, R * 0.66)], base, [0.12, 0.16]); K.on(id, [[1.6, 0], P(-4, R * 0.6), P(1.5, R * (i & 1 ? 0.92 : 1.02)), P(5, R * 0.6)], base, [-0.18, -0.26]); K.on(id, [P(-2.4, R * 0.36), P(0, R * 0.8), P(3, R * 0.36)], glow(w ? '#ffffff' : '#ffe68a'), [0.2, 0.2]); }
     K.shape(N(9, (t) => [1.4 + Math.cos((-78 + 156 * t) * D) * 2.9, Math.sin((-78 + 156 * t) * D) * 2.9]).concat([[1.0, 0]]), g, 'bevel', { bw: 0.6 }); both((d) => K.cut(OV([[1.8, 0.6], [2.8, 2.4]], d), 0.12, -0.44)); K.gem(2.2, 0, 0.9, w ? K.acc : '#ff4a2a'); K.glint([[R + 1, 1], [R * 0.7, 4.8], [R * 0.7, -4.6]], '#ffe08a');

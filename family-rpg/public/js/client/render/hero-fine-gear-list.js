@@ -378,7 +378,7 @@ c8rt_last_hat wizard a=#3c2c74 b=#7c5cc4 t=gold g=#8ae0ff e=clock
 c10ds_hat hat a=#8c2c3c b=#e8b84c t=gold g=#ff8a5a d=note feather=#ffe0a0
 p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=none c=#7c7464 sh=block tex=stone
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
-c9cs_hat wizard a=#3c3c80 b=#ffd86a t=gold g=#ffe06a e=star bend=1
+c9cs_hat wizard a=#6a3c8c b=#ffd86a t=gold g=#ffe06a e=star bend=1
 pz_star_crown crown t=gold g=#6ac8ff g2=#ffe06a peak=star e=star
 c8bl_shell_crown crown t=gold pm=#f8dcd0 g=#5affe0 g2=#ffffff peak=shell e=shell
 c8at_palace_turban turban a=#f8f0e0 b=#2c3c94 t=gold g=#3ae0d0 big=1 plume=#ffffff
@@ -449,7 +449,7 @@ r88_mr_crown crown t=gold g=#ff4a6a g2=#4a9cff peak=spire e=heart h=3.4
 r88_mr_cappy cap a=#c83434 b=#ffffff t=gold d=star high=1
 r88_pk_hachimaki band a=#c83c3c b=#f4f2f8 t=silver e=0
 r88_pk_megane glasses a=#c84c8c g=#d8ecff
-r88_sf_mask mask a=#f4ecdc b=#c88c5c up=1
+r88_sf_mask mask a=#e8b48c b=#5a3c2c up=1
 r88_sf_horns horns a=#2c2834 t=gold small=1
 r88_or_kabuto helm k=#5c5474 p2=#2c2438 t=silver g=#c08aff e=spark top=blade side=wing c=#a89cc8
 r88_hk_hana pin a=#ff7ab0 b=#ffe06a leaf=#4ca04c big=1
@@ -484,7 +484,7 @@ r88_db_suushin hat a=#c83c34 b=#f0c04c t=gold g=#ffa03a d=ball br=0 soft=1
 r88_db_halo halo a=#ffe06a
 r88_op_pink hat a=#f07ca8 b=#c04c7c t=silver g=#ffffff d=spark tall=1
 r88_op_sogeking mask a=#e8b83c b=#4c7cc8 eyes=1
-r88_cn_megane glasses a=#2c2834 g=#e0f4ff
+r88_cn_megane glasses a=#34508c g=#8adcff
 r88_cn_cap cap a=#2c4c8c b=#e8c83c t=silver d=star back=1
 r88_dr_ishikoro hat a=#a8a4a0 b=#7c7874 t=iron g=#c8c4c0 d=0 br=0 soft=1
 r88_dr_megane glasses a=#2c2834 g=#ffffff
@@ -492,12 +492,12 @@ r88_dr_ribbon ribbon a=#d8303c
 r88_sm_goggle glasses a=#4c8cd8 g=#5ab8ff wide=1
 r88_sm_mask fedora a=#24202c b=#f4f2f8 t=silver tall=1 maskw=1
 r88_hg_mask mask a=#2c2834 b=#e8e4ec up=1
-r88_fz_tiara tiara t=gold g=#6ac8ff side=leaf
+r88_fz_tiara tiara t=silver g=#6ac8ff side=leaf
 r88_fz_horn horns a=#b08c60 t=bronze antler=1
 r88_da_crown crown t=gold g=#ff4a4a g2=#4ac86a peak=spire e=dragon h=3.2
 r88_da_mieru glasses a=#b08c3c g=#b8ffe0
 r88_hp_specs glasses a=#e85ca0 g=#8af0ff
-r88_hp_glasses glasses a=#2c2834 g=#f0f8ff
+r88_hp_glasses glasses a=#3a3440 g=#ffe8a0
 r88_mr_cap cap a=#d8303c b=#ffffff t=gold d=heart
 r88_mr_lcap cap a=#3c9c4c b=#ffffff t=gold d=leaf
 r88_mr_propeller propeller a=#d84c3c b=#fff4e0 t=gold
@@ -506,8 +506,8 @@ r88_sf_hairpin pin a=#f0c03c b=#fff0a8 leaf=#c89020
 r88_sf_cap hat a=#4c5c44 b=#2c3428 t=gold g=#ffd84a d=star peak=1
 r88_hk_tsubomi pin a=#8cc858 b=#f4a8c8 leaf=#4ca04c bud=1
 r88_hk_megane glasses a=#a8482c g=#ffffff
-r88_sk_papa glasses a=#54402c g=#e8f0ff
-r88_sk_hachimaki band a=#e84c2c b=#ffffff t=silver e=0
+r88_sk_papa glasses a=#6a7460 g=#d8e8d0
+r88_sk_hachimaki band a=#f0802c b=#ffffff t=silver e=0
 silver_helm helm k=silver p2=#a8b4d0 t=gold g=#4a9aff e=0 top=ridge side=wing
 turban turban a=#f4f0e6 b=#c8b890 t=bronze g=#8a90a4
 sleeping_ribbon ribbon a=#a88cd8 b=#ffd8f0
