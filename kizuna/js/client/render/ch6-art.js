@@ -4,13 +4,13 @@
 
 
 
-import { Painter } from './pixel.js?v=d0c8a3112ff6';
+import { Painter } from './pixel.js?v=fa5bfdad8296';
 
-import { ROAD_NPC_LOOKS, paintRoadSpecial, ROAD_SPECIALS } from './ch6-road-npc-art.js?v=d0c8a3112ff6';
+import { ROAD_NPC_LOOKS, paintRoadSpecial, ROAD_SPECIALS } from './ch6-road-npc-art.js?v=fa5bfdad8296';
 
-import { paintTokeiSpecial, TOKEI_SPECIALS } from './ch6-tokei-npc-art.js?v=d0c8a3112ff6';
+import { paintTokeiSpecial, TOKEI_SPECIALS } from './ch6-tokei-npc-art.js?v=fa5bfdad8296';
 
-import { C7_NPC_LOOKS, paintC7Special, C7_SPECIALS } from './c7-npc-art.js?v=d0c8a3112ff6';
+import { C7_NPC_LOOKS, paintC7Special, C7_SPECIALS } from './c7-npc-art.js?v=fa5bfdad8296';
 
 const GRAY = { hair: '#9a9aa2', skin: '#c4c6cc', cloth: '#8a8c94', trim: '#b4b6bc' };
 const person = (o) => o;

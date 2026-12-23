@@ -3,8 +3,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { prand, shade } from './pixel.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { prand, shade } from './pixel.js?v=fa5bfdad8296';
 
 const R = {
 stone: '#c8b08a', stoneL: '#e0caa0', stoneD: '#a8906a', line: '#8a7452', dust: '#d8c49c',

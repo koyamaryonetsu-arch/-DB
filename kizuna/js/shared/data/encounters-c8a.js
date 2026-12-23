@@ -6,7 +6,7 @@
 
 
 
-import { C8_PET, C8_JAFAR, C8_STAFF } from './monsters-c8a.js?v=d0c8a3112ff6';
+import { C8_PET, C8_JAFAR, C8_STAFF } from './monsters-c8a.js?v=fa5bfdad8296';
 
 export const ENCOUNTERS_C8A = {
 t8a_palace: [

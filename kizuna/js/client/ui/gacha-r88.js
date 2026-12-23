@@ -1,10 +1,10 @@
 
 
 
-import { el } from './dom.js?v=d0c8a3112ff6';
-import { Counter, itemInfo } from './counter.js?v=d0c8a3112ff6';
-import { request } from './shop.js?v=d0c8a3112ff6';
-import { rareNameHtml } from './rarity.js?v=d0c8a3112ff6';
+import { el } from './dom.js?v=fa5bfdad8296';
+import { Counter, itemInfo } from './counter.js?v=fa5bfdad8296';
+import { request } from './shop.js?v=fa5bfdad8296';
+import { rareNameHtml } from './rarity.js?v=fa5bfdad8296';
 
 const CSS = `
 .gacha-panel .gc-sum { display: flex; flex-direction: column; gap: 0.35em; }

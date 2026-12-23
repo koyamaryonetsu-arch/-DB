@@ -13,16 +13,16 @@
 
 
 
-import { T } from '../tiles.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { parseRows16 } from './past.js?v=d0c8a3112ff6';
-import { C8C_ROWS, C8C_W, C8C_H, linkOf, C8C_DEVICE_KIND } from './c8c-fort-rows.js?v=d0c8a3112ff6';
+import { T } from '../tiles.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { parseRows16 } from './past.js?v=fa5bfdad8296';
+import { C8C_ROWS, C8C_W, C8C_H, linkOf, C8C_DEVICE_KIND } from './c8c-fort-rows.js?v=fa5bfdad8296';
 import {
 C8C, PF8C, DEV8C, ROOT8C, LETTER8C, LETTER8C_FORT, POCO8C, VOICE8C, WIN8C, CALM8C, CAGE8C, PAST_FIELD_ID, NOW_FIELD_ID, ENTRANCE8C,
 c8cMapId, C8C_FLOORS, C8C_NOW_FLOORS, C8C_REST, C8C_BOSS_FLOOR, C8C_KAMEK_FLOOR,
-} from './c8c-flags.js?v=d0c8a3112ff6';
+} from './c8c-flags.js?v=fa5bfdad8296';
 
-import * as ITEMS8C from '../data/items-c8c.js?v=d0c8a3112ff6';
+import * as ITEMS8C from '../data/items-c8c.js?v=fa5bfdad8296';
 
 export { c8cMapId, C8C_FLOORS, C8C_NOW_FLOORS, C8C_REST, C8C_BOSS_FLOOR, C8C_W, C8C_H };
 export const C8C_PAST_MAPS = Array.from({ length: C8C_FLOORS }, (_, i) => c8cMapId(i + 1));

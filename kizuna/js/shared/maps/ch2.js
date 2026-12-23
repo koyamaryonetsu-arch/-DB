@@ -1,8 +1,8 @@
 
-import { T, parseRows } from '../tiles.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { buildSea, makeSeaZone, seaAreaName, seaSparkles, SEA_POS, PORT, ISLES, ISLETS } from './sea.js?v=d0c8a3112ff6';
-import { SEA_CAVE_ROWS, TOWER_1F_ROWS, TOWER_2F_ROWS, TOWER_3F_ROWS } from './ch2-rows.js?v=d0c8a3112ff6';
+import { T, parseRows } from '../tiles.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { buildSea, makeSeaZone, seaAreaName, seaSparkles, SEA_POS, PORT, ISLES, ISLETS } from './sea.js?v=fa5bfdad8296';
+import { SEA_CAVE_ROWS, TOWER_1F_ROWS, TOWER_2F_ROWS, TOWER_3F_ROWS } from './ch2-rows.js?v=fa5bfdad8296';
 
 const P = (x, y) => [PORT.x + x, PORT.y + y];
 

@@ -17,7 +17,7 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=d0c8a3112ff6';
+import { mat, ramp, TH } from './hero-raster.js?v=fa5bfdad8296';
 
 export const R66B_JOBS = ['new_kawaii', 'smap', 'oogosho', 'five_star_chef'];
 

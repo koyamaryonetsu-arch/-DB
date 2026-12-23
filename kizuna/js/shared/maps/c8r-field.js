@@ -2,10 +2,10 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { C8R, HALL_ID, NOW_FIELD_ID } from './c8r-flags.js?v=d0c8a3112ff6';
-import { HALL_POS } from './c8r-hall.js?v=d0c8a3112ff6';
+import { T, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { C8R, HALL_ID, NOW_FIELD_ID } from './c8r-flags.js?v=fa5bfdad8296';
+import { HALL_POS } from './c8r-hall.js?v=fa5bfdad8296';
 
 
 export const HALL_ENTER8R = { map: HALL_ID, x: HALL_POS.enter.x + 0.5, y: HALL_POS.enter.y + 0.5, dir: 'up' };

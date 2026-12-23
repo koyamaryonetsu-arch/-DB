@@ -7,9 +7,9 @@
 
 
 
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { C13C } from './c13c-flags.js?v=d0c8a3112ff6';
-import { C13C_MAP } from './c13c-names.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { C13C } from './c13c-flags.js?v=fa5bfdad8296';
+import { C13C_MAP } from './c13c-names.js?v=fa5bfdad8296';
 
 
 export const WQ17_OPEN = { wvane: C13C.start, wbread: C13C.act3, wstone: C13C.start };

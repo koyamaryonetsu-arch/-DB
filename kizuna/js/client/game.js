@@ -1,42 +1,42 @@
 
-import { applyHand } from './ui/hand.js?v=d0c8a3112ff6';
-import { bindLayout } from './ui/layout.js?v=d0c8a3112ff6';
-import { Input } from './input.js?v=d0c8a3112ff6';
-import { GameAudio, _TRACKS } from './audio.js?v=d0c8a3112ff6';
+import { applyHand } from './ui/hand.js?v=fa5bfdad8296';
+import { bindLayout } from './ui/layout.js?v=fa5bfdad8296';
+import { Input } from './input.js?v=fa5bfdad8296';
+import { GameAudio, _TRACKS } from './audio.js?v=fa5bfdad8296';
 
-import { SceneAudio } from './audio-scene.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../shared/data/monsters.js?v=d0c8a3112ff6';
-import { Field } from './field.js?v=d0c8a3112ff6';
-import { Hud, STAMPS } from './ui/hud.js?v=d0c8a3112ff6';
-import { FieldMenu, openWorldMap } from './ui/menu.js?v=d0c8a3112ff6';
-import { ScriptPlayer, wait } from './ui/script.js?v=d0c8a3112ff6';
-import { BattleScene } from './battle.js?v=d0c8a3112ff6';
-import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js?v=d0c8a3112ff6';
-import { showServerDown } from './ui/syncui.js?v=d0c8a3112ff6';
-import { toast, confirmBox, el } from './ui/dom.js?v=d0c8a3112ff6';
-import { MAPS } from '../shared/maps/index.js?v=d0c8a3112ff6';
-import { applyBattlePrefs, applyUiFont } from './prefs.js?v=d0c8a3112ff6';
-import { SkyClient } from './sky.js?v=d0c8a3112ff6';
+import { SceneAudio } from './audio-scene.js?v=fa5bfdad8296';
+import { MONSTERS } from '../shared/data/monsters.js?v=fa5bfdad8296';
+import { Field } from './field.js?v=fa5bfdad8296';
+import { Hud, STAMPS } from './ui/hud.js?v=fa5bfdad8296';
+import { FieldMenu, openWorldMap } from './ui/menu.js?v=fa5bfdad8296';
+import { ScriptPlayer, wait } from './ui/script.js?v=fa5bfdad8296';
+import { BattleScene } from './battle.js?v=fa5bfdad8296';
+import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js?v=fa5bfdad8296';
+import { showServerDown } from './ui/syncui.js?v=fa5bfdad8296';
+import { toast, confirmBox, el } from './ui/dom.js?v=fa5bfdad8296';
+import { MAPS } from '../shared/maps/index.js?v=fa5bfdad8296';
+import { applyBattlePrefs, applyUiFont } from './prefs.js?v=fa5bfdad8296';
+import { SkyClient } from './sky.js?v=fa5bfdad8296';
 
-import { QuickButton } from './ui/quick-item.js?v=d0c8a3112ff6';
+import { QuickButton } from './ui/quick-item.js?v=fa5bfdad8296';
 
-import { FollowButton } from './ui/follow-btn.js?v=d0c8a3112ff6';
+import { FollowButton } from './ui/follow-btn.js?v=fa5bfdad8296';
 
-import { C9dCallButton } from './c9d-view.js?v=d0c8a3112ff6';
+import { C9dCallButton } from './c9d-view.js?v=fa5bfdad8296';
 
-import { C10aLavaHud } from './c10a-view.js?v=d0c8a3112ff6';
+import { C10aLavaHud } from './c10a-view.js?v=fa5bfdad8296';
 
-import { C10bHud } from './c10b-view.js?v=d0c8a3112ff6';
-import { C10cHud } from './c10c-view.js?v=d0c8a3112ff6';
-import { HuntButton } from './ui/sources.js?v=d0c8a3112ff6';
-import { reportError } from './errlog.js?v=d0c8a3112ff6';
+import { C10bHud } from './c10b-view.js?v=fa5bfdad8296';
+import { C10cHud } from './c10c-view.js?v=fa5bfdad8296';
+import { HuntButton } from './ui/sources.js?v=fa5bfdad8296';
+import { reportError } from './errlog.js?v=fa5bfdad8296';
 
-import { onBoardMsg, boardOnEnter } from './ui/family-board.js?v=d0c8a3112ff6';
+import { onBoardMsg, boardOnEnter } from './ui/family-board.js?v=fa5bfdad8296';
 
-import { onMonLive } from './ui/monarena-live.js?v=d0c8a3112ff6';
+import { onMonLive } from './ui/monarena-live.js?v=fa5bfdad8296';
 
 
-import { JoinButton } from './ui/join-btn.js?v=d0c8a3112ff6';
+import { JoinButton } from './ui/join-btn.js?v=fa5bfdad8296';
 
 export class Game {
 constructor(net) {
@@ -856,7 +856,7 @@ toast(`${log.helper}の冒険を${log.count}回手伝って\n経験値${log.exp}
 if (this.net.mode === 'offline' && !this.saveWarned) {
 this.saveWarned = true;
 const cloud = this.net.local?.cloud;
-import('./offline.js?v=d0c8a3112ff6').then(({ offlineStorage }) => {
+import('./offline.js?v=fa5bfdad8296').then(({ offlineStorage }) => {
 offlineStorage.load();
 if (cloud?.state === 'on') return;
 if (!offlineStorage.ok) toast('このブラウザではセーブができないかもしれません', 5000);

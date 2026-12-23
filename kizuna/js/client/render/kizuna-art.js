@@ -6,16 +6,16 @@
 
 
 
-import { PARTY_ANIMS } from './battlefx-jobs2.js?v=d0c8a3112ff6';
-import { KUUCHOU_ART } from './kizuna-kuuchou.js?v=d0c8a3112ff6';
-import { HOKAGE_ART } from './kizuna-hokage.js?v=d0c8a3112ff6';
-import { HYAKKI_ART } from './kizuna-hyakki.js?v=d0c8a3112ff6';
-import { KENGOU_ART } from './kizuna-kengou.js?v=d0c8a3112ff6';
-import { SAISHOU_ART } from './kizuna-saishou.js?v=d0c8a3112ff6';
-import { PTA_ART } from './kizuna-pta.js?v=d0c8a3112ff6';
-import { KEIJI_ART } from './kizuna-keiji.js?v=d0c8a3112ff6';
-import { OTENKI_ART } from './kizuna-otenki.js?v=d0c8a3112ff6';
-import { TOUKA_ART } from './kizuna-touka.js?v=d0c8a3112ff6';
+import { PARTY_ANIMS } from './battlefx-jobs2.js?v=fa5bfdad8296';
+import { KUUCHOU_ART } from './kizuna-kuuchou.js?v=fa5bfdad8296';
+import { HOKAGE_ART } from './kizuna-hokage.js?v=fa5bfdad8296';
+import { HYAKKI_ART } from './kizuna-hyakki.js?v=fa5bfdad8296';
+import { KENGOU_ART } from './kizuna-kengou.js?v=fa5bfdad8296';
+import { SAISHOU_ART } from './kizuna-saishou.js?v=fa5bfdad8296';
+import { PTA_ART } from './kizuna-pta.js?v=fa5bfdad8296';
+import { KEIJI_ART } from './kizuna-keiji.js?v=fa5bfdad8296';
+import { OTENKI_ART } from './kizuna-otenki.js?v=fa5bfdad8296';
+import { TOUKA_ART } from './kizuna-touka.js?v=fa5bfdad8296';
 
 export const KIZUNA_ART = [
 KUUCHOU_ART, // 熱と風の空調マスター

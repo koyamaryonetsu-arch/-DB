@@ -6,12 +6,12 @@
 
 
 
-import { T, parseRows, TILE_INFO } from '../tiles.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { PLACES } from './overworld.js?v=d0c8a3112ff6';
-import { NORTH_PLACES } from './north.js?v=d0c8a3112ff6';
-import { PORT } from './sea.js?v=d0c8a3112ff6';
-import { MEDAL_SPOT_BY_ID } from './casino.js?v=d0c8a3112ff6';
+import { T, parseRows, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { PLACES } from './overworld.js?v=fa5bfdad8296';
+import { NORTH_PLACES } from './north.js?v=fa5bfdad8296';
+import { PORT } from './sea.js?v=fa5bfdad8296';
+import { MEDAL_SPOT_BY_ID } from './casino.js?v=fa5bfdad8296';
 
 
 export const LAB_OPEN_FLAG = 'c4_clear'; // 古代都市の 門が 出てくる（第4章クリア）

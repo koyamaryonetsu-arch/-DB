@@ -6,7 +6,7 @@
 
 
 
-import { C8_PAIN, C8_PANIC, C8_HADES } from './monsters-c8b.js?v=d0c8a3112ff6';
+import { C8_PAIN, C8_PANIC, C8_HADES } from './monsters-c8b.js?v=fa5bfdad8296';
 
 export const ENCOUNTERS_C8B = {
 t8b_temple: [

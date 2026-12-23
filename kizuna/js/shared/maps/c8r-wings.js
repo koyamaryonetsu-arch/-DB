@@ -4,16 +4,16 @@
 
 
 
-import { T } from '../tiles.js?v=d0c8a3112ff6';
-import { buildFloor, floorPos } from './c8r-floor.js?v=d0c8a3112ff6';
+import { T } from '../tiles.js?v=fa5bfdad8296';
+import { buildFloor, floorPos } from './c8r-floor.js?v=fa5bfdad8296';
 import {
 MOON1, MOON1_LINKS, MOON2, MOON2_LINKS, FIRE1, FIRE2, FIRE2_CHASE, FIRE2_CATCH, IRON1, IRON1_KINDS, IRON2, IRON2_KINDS, ICE1, ICE2,
 LAST1, LAST1_LINKS, LAST2, LAST2_KINDS, LAST3, C8R_W, C8R_H,
-} from './c8r-rows.js?v=d0c8a3112ff6';
-import { WINGS, WING_NAME, WING_MARK, HALL_ID, CORE_ID, CHASE8R, wingMapId, lastMapId, floorKey } from './c8r-flags.js?v=d0c8a3112ff6';
+} from './c8r-rows.js?v=fa5bfdad8296';
+import { WINGS, WING_NAME, WING_MARK, HALL_ID, CORE_ID, CHASE8R, wingMapId, lastMapId, floorKey } from './c8r-flags.js?v=fa5bfdad8296';
 
-import { c8rChest } from '../data/items-c8r.js?v=d0c8a3112ff6';
-import { TRIAL_SEEN8R } from './c8r-flags.js?v=d0c8a3112ff6';
+import { c8rChest } from '../data/items-c8r.js?v=fa5bfdad8296';
+import { TRIAL_SEEN8R } from './c8r-flags.js?v=fa5bfdad8296';
 
 
 export const FRAG8R = {

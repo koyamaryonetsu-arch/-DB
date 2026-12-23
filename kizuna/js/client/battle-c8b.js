@@ -8,11 +8,11 @@
 
 
 
-import { C8_PAIN, C8_PANIC, C8_HADES } from '../shared/data/monsters-c8b.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
-import { el } from './ui/dom.js?v=d0c8a3112ff6';
+import { C8_PAIN, C8_PANIC, C8_HADES } from '../shared/data/monsters-c8b.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
+import { el } from './ui/dom.js?v=fa5bfdad8296';
 
-import { C8C_OWN_TELE, c8cSprite, c8cDraw, c8cPresent } from './battle-c8c.js?v=d0c8a3112ff6';
+import { C8C_OWN_TELE, c8cSprite, c8cDraw, c8cPresent } from './battle-c8c.js?v=fa5bfdad8296';
 
 
 export const C8B_OWN_TELE = [C8_PAIN, C8_PANIC, C8_HADES, ...C8C_OWN_TELE];

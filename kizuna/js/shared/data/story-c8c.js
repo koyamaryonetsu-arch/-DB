@@ -10,16 +10,16 @@
 
 
 
-import { C8B } from '../maps/c8b-flags.js?v=d0c8a3112ff6';
+import { C8B } from '../maps/c8b-flags.js?v=fa5bfdad8296';
 import {
 C8C, ARRIVE8C, ENTRY8C, PF8C, POCO8C, VOICE8C, WIN8C, CALM8C, CAGE8C, DEV8C, ROOT8C, LETTER8C, LETTER8C_FORT, POCO_LETTER8C, PAST_FIELD_ID, NOW_FIELD_ID, c8cMapId,
-} from '../maps/c8c-flags.js?v=d0c8a3112ff6';
-import { C8C_POS, deviceKind, linkedBy } from '../maps/c8c-fort.js?v=d0c8a3112ff6';
-import { C8C_FIELD_POS } from '../maps/c8c-field.js?v=d0c8a3112ff6';
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
-import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
-import { applyC8cSide, letterReward8c } from './sidequests-c8c.js?v=d0c8a3112ff6';
+} from '../maps/c8c-flags.js?v=fa5bfdad8296';
+import { C8C_POS, deviceKind, linkedBy } from '../maps/c8c-fort.js?v=fa5bfdad8296';
+import { C8C_FIELD_POS } from '../maps/c8c-field.js?v=fa5bfdad8296';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=fa5bfdad8296';
+import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
+import { applyC8cSide, letterReward8c } from './sidequests-c8c.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

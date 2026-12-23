@@ -2,16 +2,16 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { Painter, prand, shade } from './pixel.js?v=d0c8a3112ff6';
-import { CANAL_PAINTERS, CANAL_FRAMES, CANAL_SPEED, CANAL_WALLS, canalMask } from './tiles-canal.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { Painter, prand, shade } from './pixel.js?v=fa5bfdad8296';
+import { CANAL_PAINTERS, CANAL_FRAMES, CANAL_SPEED, CANAL_WALLS, canalMask } from './tiles-canal.js?v=fa5bfdad8296';
 
-import { pyramidMask } from './tiles-pyramid.js?v=d0c8a3112ff6';
+import { pyramidMask } from './tiles-pyramid.js?v=fa5bfdad8296';
 
-import { DUNA_PAINTERS, DUNA_FRAMES, DUNA_SPEED, dunaMask } from './tiles-duna.js?v=d0c8a3112ff6';
+import { DUNA_PAINTERS, DUNA_FRAMES, DUNA_SPEED, dunaMask } from './tiles-duna.js?v=fa5bfdad8296';
 
-import { TEMPLE_PAINTERS, TEMPLE_FRAMES, TEMPLE_SPEED, templeMask } from './tiles-temple.js?v=d0c8a3112ff6';
-import { LAB_PAINTERS, LAB_FRAMES, LAB_SPEED, LAB_WALLS, labMask } from './tiles-lab.js?v=d0c8a3112ff6';
+import { TEMPLE_PAINTERS, TEMPLE_FRAMES, TEMPLE_SPEED, templeMask } from './tiles-temple.js?v=fa5bfdad8296';
+import { LAB_PAINTERS, LAB_FRAMES, LAB_SPEED, LAB_WALLS, labMask } from './tiles-lab.js?v=fa5bfdad8296';
 
 const TAU = Math.PI * 2;
 

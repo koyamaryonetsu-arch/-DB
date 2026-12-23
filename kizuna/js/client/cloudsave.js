@@ -6,7 +6,7 @@
 
 
 
-import { SAVE_VERSION, upgradeSave } from '../shared/world/save.js?v=d0c8a3112ff6';
+import { SAVE_VERSION, upgradeSave } from '../shared/world/save.js?v=fa5bfdad8296';
 
 const OPEN_TIMEOUT = 9000;
 const LOAD_TIMEOUT = 15000;

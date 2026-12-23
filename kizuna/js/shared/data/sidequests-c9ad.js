@@ -10,7 +10,7 @@
 
 
 
-import { C9AD_OPEN, LOST9, LOST9_FOUND, LOST9_BACK } from '../maps/c9ad-side.js?v=d0c8a3112ff6';
+import { C9AD_OPEN, LOST9, LOST9_FOUND, LOST9_BACK } from '../maps/c9ad-side.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

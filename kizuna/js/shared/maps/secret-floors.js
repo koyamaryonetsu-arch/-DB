@@ -8,12 +8,12 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=d0c8a3112ff6';
-import { makeRng, hash2 } from '../rng.js?v=d0c8a3112ff6';
-import { layoutFloor } from './treasure-cave.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
-import { SD_THEME, sdCraftsmanHere, SD_CRAFTSMAN } from '../data/secret-themes.js?v=d0c8a3112ff6';
+import { T, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
+import { makeRng, hash2 } from '../rng.js?v=fa5bfdad8296';
+import { layoutFloor } from './treasure-cave.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { MONSTERS } from '../data/monsters.js?v=fa5bfdad8296';
+import { SD_THEME, sdCraftsmanHere, SD_CRAFTSMAN } from '../data/secret-themes.js?v=fa5bfdad8296';
 
 const D4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const FLOOR = T.CAVE_FLOOR, WALL = T.CAVE_WALL;

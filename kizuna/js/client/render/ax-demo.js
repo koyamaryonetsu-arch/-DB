@@ -3,7 +3,7 @@
 
 
 
-import { pal } from './axkit.js?v=d0c8a3112ff6';
+import { pal } from './axkit.js?v=fa5bfdad8296';
 
 const KI = pal('ki');
 

@@ -7,9 +7,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { prand } from './pixel.js?v=d0c8a3112ff6';
-import { THEME_PARTS } from './tiles-castle.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { prand } from './pixel.js?v=fa5bfdad8296';
+import { THEME_PARTS } from './tiles-castle.js?v=fa5bfdad8296';
 
 const GR = { d: '#16121e', b: '#241e30', l: '#342c44', hl: '#4a405e' }; // 大地の下の 土
 const RK = { d: '#08070c', b: '#14121c', l: '#22202e', hl: '#363248' }; // 岩

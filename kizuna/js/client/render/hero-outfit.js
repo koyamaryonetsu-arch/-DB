@@ -1,66 +1,66 @@
 
 
 
-import { mat, ramp, TH, mixC, HeroCanvas } from './hero-raster.js?v=d0c8a3112ff6';
-import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
+import { mat, ramp, TH, mixC, HeroCanvas } from './hero-raster.js?v=fa5bfdad8296';
+import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
 
-import { R26_OUTFIT, R26_BODY, outfit26, body26, capeFlame, robotTail } from './hero-r26.js?v=d0c8a3112ff6';
+import { R26_OUTFIT, R26_BODY, outfit26, body26, capeFlame, robotTail } from './hero-r26.js?v=fa5bfdad8296';
 
-import { R27_OUTFIT, R27_BODY } from './hero-r27.js?v=d0c8a3112ff6';
+import { R27_OUTFIT, R27_BODY } from './hero-r27.js?v=fa5bfdad8296';
 
-import { R29_OUTFIT, R29_BODY } from './hero-r29.js?v=d0c8a3112ff6';
+import { R29_OUTFIT, R29_BODY } from './hero-r29.js?v=fa5bfdad8296';
 
-import { R33_OUTFIT, R33_BODY, R33_ARMOR_LOOK, masc33 } from './hero-r33.js?v=d0c8a3112ff6';
+import { R33_OUTFIT, R33_BODY, R33_ARMOR_LOOK, masc33 } from './hero-r33.js?v=fa5bfdad8296';
 
-import { R40_OUTFIT, R40_BODY, body40 } from './hero-r40.js?v=d0c8a3112ff6';
+import { R40_OUTFIT, R40_BODY, body40 } from './hero-r40.js?v=fa5bfdad8296';
 
-import { ROTO_SIL, ROTO_PARTS, ROTO_GEM } from './crest-shapes.js?v=d0c8a3112ff6';
+import { ROTO_SIL, ROTO_PARTS, ROTO_GEM } from './crest-shapes.js?v=fa5bfdad8296';
 
-import { R41B_OUTFIT, R41B_BODY } from './hero-r41b.js?v=d0c8a3112ff6';
+import { R41B_OUTFIT, R41B_BODY } from './hero-r41b.js?v=fa5bfdad8296';
 
-import { R41A_OUTFIT, R41A_BODY } from './hero-r41a.js?v=d0c8a3112ff6';
+import { R41A_OUTFIT, R41A_BODY } from './hero-r41a.js?v=fa5bfdad8296';
 
-import { R43J_OUTFIT, R43J_BODY } from './hero-r43j.js?v=d0c8a3112ff6';
+import { R43J_OUTFIT, R43J_BODY } from './hero-r43j.js?v=fa5bfdad8296';
 
-import { WEATHER_OUTFIT, WEATHER_BODY } from './hero-weather.js?v=d0c8a3112ff6';
+import { WEATHER_OUTFIT, WEATHER_BODY } from './hero-weather.js?v=fa5bfdad8296';
 
-import { R66B_OUTFIT, R66B_BODY } from './hero-r66b.js?v=d0c8a3112ff6';
+import { R66B_OUTFIT, R66B_BODY } from './hero-r66b.js?v=fa5bfdad8296';
 
-import { R66A_OUTFIT, R66A_BODY } from './hero-r66a.js?v=d0c8a3112ff6';
+import { R66A_OUTFIT, R66A_BODY } from './hero-r66a.js?v=fa5bfdad8296';
 
-import { R66C_OUTFIT, R66C_BODY } from './hero-r66c.js?v=d0c8a3112ff6';
+import { R66C_OUTFIT, R66C_BODY } from './hero-r66c.js?v=fa5bfdad8296';
 
-import { R66D_OUTFIT, R66D_BODY } from './hero-r66d.js?v=d0c8a3112ff6';
+import { R66D_OUTFIT, R66D_BODY } from './hero-r66d.js?v=fa5bfdad8296';
 
-import { R66E1_OUTFIT, R66E1_BODY } from './hero-r66e1.js?v=d0c8a3112ff6';
+import { R66E1_OUTFIT, R66E1_BODY } from './hero-r66e1.js?v=fa5bfdad8296';
 
-import { R66E2_OUTFIT, R66E2_BODY } from './hero-r66e2.js?v=d0c8a3112ff6';
+import { R66E2_OUTFIT, R66E2_BODY } from './hero-r66e2.js?v=fa5bfdad8296';
 
-import { R79_OUTFIT, R79_BODY } from './hero-r79.js?v=d0c8a3112ff6';
+import { R79_OUTFIT, R79_BODY } from './hero-r79.js?v=fa5bfdad8296';
 
-import { R82A_OUTFIT, R82A_BODY } from './hero-r82a.js?v=d0c8a3112ff6';
+import { R82A_OUTFIT, R82A_BODY } from './hero-r82a.js?v=fa5bfdad8296';
 
-import { R82B_OUTFIT, R82B_BODY } from './hero-r82b.js?v=d0c8a3112ff6';
+import { R82B_OUTFIT, R82B_BODY } from './hero-r82b.js?v=fa5bfdad8296';
 
-import { R83B_OUTFIT, R83B_BODY } from './hero-r83b.js?v=d0c8a3112ff6';
+import { R83B_OUTFIT, R83B_BODY } from './hero-r83b.js?v=fa5bfdad8296';
 
-import { R83A_OUTFIT, R83A_BODY } from './hero-r83a.js?v=d0c8a3112ff6';
+import { R83A_OUTFIT, R83A_BODY } from './hero-r83a.js?v=fa5bfdad8296';
 
-import { R84B_OUTFIT, R84B_BODY } from './hero-r84b.js?v=d0c8a3112ff6';
+import { R84B_OUTFIT, R84B_BODY } from './hero-r84b.js?v=fa5bfdad8296';
 
-import { R84A_OUTFIT, R84A_BODY } from './hero-r84a.js?v=d0c8a3112ff6';
+import { R84A_OUTFIT, R84A_BODY } from './hero-r84a.js?v=fa5bfdad8296';
 
-import { R85B_OUTFIT, R85B_BODY } from './hero-r85b.js?v=d0c8a3112ff6';
+import { R85B_OUTFIT, R85B_BODY } from './hero-r85b.js?v=fa5bfdad8296';
 
-import { R85A_OUTFIT, R85A_BODY, outfit85a } from './hero-r85a.js?v=d0c8a3112ff6';
+import { R85A_OUTFIT, R85A_BODY, outfit85a } from './hero-r85a.js?v=fa5bfdad8296';
 
-import { R86B_OUTFIT, R86B_BODY, outfit86b } from './hero-r86b.js?v=d0c8a3112ff6';
+import { R86B_OUTFIT, R86B_BODY, outfit86b } from './hero-r86b.js?v=fa5bfdad8296';
 
-import { R86A_OUTFIT, R86A_BODY } from './hero-r86a.js?v=d0c8a3112ff6';
+import { R86A_OUTFIT, R86A_BODY } from './hero-r86a.js?v=fa5bfdad8296';
 
-import { KIZUNA_OUTFIT, KIZUNA_BODY, KIZUNA_EMBLEM } from './kizuna-art.js?v=d0c8a3112ff6';
+import { KIZUNA_OUTFIT, KIZUNA_BODY, KIZUNA_EMBLEM } from './kizuna-art.js?v=fa5bfdad8296';
 
-import { PRIZE_ARMOR_LOOK } from './prize-looks.js?v=d0c8a3112ff6';
+import { PRIZE_ARMOR_LOOK } from './prize-looks.js?v=fa5bfdad8296';
 
 
 const METALS = {

@@ -4,10 +4,10 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
-import { computeStats } from '../stats.js?v=d0c8a3112ff6';
-import { partyOf } from './party.js?v=d0c8a3112ff6';
-import { wagonChars } from './wagon.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
+import { computeStats } from '../stats.js?v=fa5bfdad8296';
+import { partyOf } from './party.js?v=fa5bfdad8296';
+import { wagonChars } from './wagon.js?v=fa5bfdad8296';
 
 
 export function rockDamage(maxHp, rate) {

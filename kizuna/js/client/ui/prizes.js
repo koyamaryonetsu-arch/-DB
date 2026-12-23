@@ -4,20 +4,20 @@
 
 
 
-import { el, esc } from './dom.js?v=d0c8a3112ff6';
-import { itemInfo, compareTeam } from './counter.js?v=d0c8a3112ff6';
-import { request } from './shop.js?v=d0c8a3112ff6';
-import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
-import { prizeIconURL } from '../render/prize-icons.js?v=d0c8a3112ff6';
-import { monsterCanvas } from '../render/monsters.js?v=d0c8a3112ff6';
-import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d0c8a3112ff6';
-import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=d0c8a3112ff6';
-import { VEHICLES } from '../../shared/data/vehicles.js?v=d0c8a3112ff6';
-import { itemCount } from '../../shared/stats.js?v=d0c8a3112ff6';
-import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=d0c8a3112ff6';
-import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=d0c8a3112ff6';
-import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=d0c8a3112ff6';
+import { el, esc } from './dom.js?v=fa5bfdad8296';
+import { itemInfo, compareTeam } from './counter.js?v=fa5bfdad8296';
+import { request } from './shop.js?v=fa5bfdad8296';
+import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
+import { prizeIconURL } from '../render/prize-icons.js?v=fa5bfdad8296';
+import { monsterCanvas } from '../render/monsters.js?v=fa5bfdad8296';
+import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
+import { MONSTERS } from '../../shared/data/monsters.js?v=fa5bfdad8296';
+import { MONSTER_FRIENDS, RACE_NAMES, rankOf } from '../../shared/data/companions.js?v=fa5bfdad8296';
+import { VEHICLES } from '../../shared/data/vehicles.js?v=fa5bfdad8296';
+import { itemCount } from '../../shared/stats.js?v=fa5bfdad8296';
+import { coinsOf, medalsHeld, medalsGiven } from '../../shared/data/casino.js?v=fa5bfdad8296';
+import { PRIZE_CATS, prizeCatOf } from '../../shared/data/prizes-r50.js?v=fa5bfdad8296';
+import { CasinoCounter, fmt, sendClose, ensureStyle } from './casino.js?v=fa5bfdad8296';
 
 const itemsText = (items) => items.map(([id, n]) => `${ITEMS[id]?.name || id}${n > 1 ? `×${n}` : ''}`).join('と');
 const CAT_ORDER = ['gear', 'look', 'tool', 'monster'];

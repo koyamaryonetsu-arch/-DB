@@ -1,64 +1,64 @@
 
-import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=d0c8a3112ff6';
-import { T, TILE_INFO } from '../shared/tiles.js?v=d0c8a3112ff6';
-import { PLACES } from '../shared/maps/overworld.js?v=d0c8a3112ff6';
-import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=d0c8a3112ff6';
-import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=d0c8a3112ff6';
-import { heroCanvas, heroLookKey } from './render/hero.js?v=d0c8a3112ff6';
-import { shownEquip } from '../shared/look-equip.js?v=d0c8a3112ff6';
-import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=d0c8a3112ff6';
+import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=fa5bfdad8296';
+import { T, TILE_INFO } from '../shared/tiles.js?v=fa5bfdad8296';
+import { PLACES } from '../shared/maps/overworld.js?v=fa5bfdad8296';
+import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=fa5bfdad8296';
+import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=fa5bfdad8296';
+import { heroCanvas, heroLookKey } from './render/hero.js?v=fa5bfdad8296';
+import { shownEquip } from '../shared/look-equip.js?v=fa5bfdad8296';
+import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=fa5bfdad8296';
 
-import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../shared/data/monsters.js?v=d0c8a3112ff6';
+import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=fa5bfdad8296';
+import { MONSTERS } from '../shared/data/monsters.js?v=fa5bfdad8296';
 
-import { colorMon } from '../shared/data/variants.js?v=d0c8a3112ff6';
-import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js?v=d0c8a3112ff6';
-import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=d0c8a3112ff6';
-import { chestVanishes } from '../shared/data/fieldchests.js?v=d0c8a3112ff6';
-import { boardCanvas } from './render/boards.js?v=d0c8a3112ff6';
-import { el } from './ui/dom.js?v=d0c8a3112ff6';
-import { syncTreasureGates } from './ui/treasure.js?v=d0c8a3112ff6';
-import { skyNpcSprite } from './render/sky-art.js?v=d0c8a3112ff6';
-import { wagonDraws } from './render/wagon.js?v=d0c8a3112ff6';
-import { drawTreasureGlow } from './render/treasure-glow.js?v=d0c8a3112ff6';
-import { Weather } from './render/weather.js?v=d0c8a3112ff6';
-import { flySpeed } from '../shared/data/sky.js?v=d0c8a3112ff6';
-import { timeFlag } from '../shared/world/clock.js?v=d0c8a3112ff6';
-import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=d0c8a3112ff6';
-import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=d0c8a3112ff6';
-import { huntMatch } from './ui/sources.js?v=d0c8a3112ff6';
+import { colorMon } from '../shared/data/variants.js?v=fa5bfdad8296';
+import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js?v=fa5bfdad8296';
+import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=fa5bfdad8296';
+import { chestVanishes } from '../shared/data/fieldchests.js?v=fa5bfdad8296';
+import { boardCanvas } from './render/boards.js?v=fa5bfdad8296';
+import { el } from './ui/dom.js?v=fa5bfdad8296';
+import { syncTreasureGates } from './ui/treasure.js?v=fa5bfdad8296';
+import { skyNpcSprite } from './render/sky-art.js?v=fa5bfdad8296';
+import { wagonDraws } from './render/wagon.js?v=fa5bfdad8296';
+import { drawTreasureGlow } from './render/treasure-glow.js?v=fa5bfdad8296';
+import { Weather } from './render/weather.js?v=fa5bfdad8296';
+import { flySpeed } from '../shared/data/sky.js?v=fa5bfdad8296';
+import { timeFlag } from '../shared/world/clock.js?v=fa5bfdad8296';
+import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=fa5bfdad8296';
+import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=fa5bfdad8296';
+import { huntMatch } from './ui/sources.js?v=fa5bfdad8296';
 
-import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=d0c8a3112ff6';
+import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=fa5bfdad8296';
 
-import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=d0c8a3112ff6';
-import { C9A } from '../shared/maps/c9a-flags.js?v=d0c8a3112ff6';
+import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=fa5bfdad8296';
+import { C9A } from '../shared/maps/c9a-flags.js?v=fa5bfdad8296';
 
-import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=d0c8a3112ff6';
+import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=fa5bfdad8296';
 
-import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=d0c8a3112ff6';
+import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=fa5bfdad8296';
 
-import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=d0c8a3112ff6';
+import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=fa5bfdad8296';
 
-import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=d0c8a3112ff6';
+import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=fa5bfdad8296';
 
-import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=d0c8a3112ff6';
+import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=fa5bfdad8296';
 
-import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=d0c8a3112ff6';
+import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=fa5bfdad8296';
 
-import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=d0c8a3112ff6';
+import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=fa5bfdad8296';
 
-import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=d0c8a3112ff6';
-import { paintStarShip } from './render/c11a-npc-art.js?v=d0c8a3112ff6';
+import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=fa5bfdad8296';
+import { paintStarShip } from './render/c11a-npc-art.js?v=fa5bfdad8296';
 
-import { paintFamilyShip } from './render/c12b-npc-art.js?v=d0c8a3112ff6';
+import { paintFamilyShip } from './render/c12b-npc-art.js?v=fa5bfdad8296';
 
-import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=d0c8a3112ff6';
+import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=fa5bfdad8296';
 
-import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=d0c8a3112ff6';
+import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=fa5bfdad8296';
 
-import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=d0c8a3112ff6';
+import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=fa5bfdad8296';
 
-import { walkStep, nudgeStep } from './walk.js?v=d0c8a3112ff6';
+import { walkStep, nudgeStep } from './walk.js?v=fa5bfdad8296';
 
 const huntTints = new WeakMap();
 
@@ -278,7 +278,7 @@ const cv = document.getElementById('field3d');
 if (mode === '3d' && Field.webgl2() && cv) {
 if (!this.r3d) {
 try {
-const { Field3D } = await import('./render/field3d.js?v=d0c8a3112ff6');
+const { Field3D } = await import('./render/field3d.js?v=fa5bfdad8296');
 this.r3d = new Field3D(this, cv);
 } catch (e) {
 console.warn('2.5Dにできませんでした', e);

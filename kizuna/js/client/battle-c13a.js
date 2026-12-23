@@ -2,8 +2,8 @@
 
 
 
-import { C13A_GRINCHO, C13A_GRINCHO_SIT, GRINCHO_NAME, SNACK_NAME } from '../shared/data/monsters-c13a.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
+import { C13A_GRINCHO, C13A_GRINCHO_SIT, GRINCHO_NAME, SNACK_NAME } from '../shared/data/monsters-c13a.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
 
 export const SIT_ART = C13A_GRINCHO_SIT;
 

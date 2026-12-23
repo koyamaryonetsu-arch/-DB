@@ -21,16 +21,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { C8_PAIN, C8_PANIC, C8_HADES, HADES_BLUE, HADES_RED, RED_ACTIONS } from './data/monsters-c8b.js?v=d0c8a3112ff6';
-import { BUFF_ACTS } from './buff-acts.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { C8_PAIN, C8_PANIC, C8_HADES, HADES_BLUE, HADES_RED, RED_ACTIONS } from './data/monsters-c8b.js?v=fa5bfdad8296';
+import { BUFF_ACTS } from './buff-acts.js?v=fa5bfdad8296';
 
-import { atbRate } from './battle.js?v=d0c8a3112ff6';
-import { canUse } from './ai.js?v=d0c8a3112ff6';
-import { AUTO_GUARD } from './battle-ch6.js?v=d0c8a3112ff6';
+import { atbRate } from './battle.js?v=fa5bfdad8296';
+import { canUse } from './ai.js?v=fa5bfdad8296';
+import { AUTO_GUARD } from './battle-ch6.js?v=fa5bfdad8296';
 
-import { setupC8c, c8cTurnStart, c8cEffect, c8cPlan, c8cPub, c8cDamage, c8cKill } from './battle-c8c.js?v=d0c8a3112ff6';
+import { setupC8c, c8cTurnStart, c8cEffect, c8cPlan, c8cPub, c8cDamage, c8cKill } from './battle-c8c.js?v=fa5bfdad8296';
 
 export { C8_PAIN, C8_PANIC, C8_HADES };
 export const FUSE = 'm8i_fuse';

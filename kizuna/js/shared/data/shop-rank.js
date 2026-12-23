@@ -10,9 +10,9 @@
 
 
 
-import { RANK_MAX } from './items.js?v=d0c8a3112ff6';
-import { RECIPE_OPEN } from './forge.js?v=d0c8a3112ff6';
-import { C12A_SHOP_OPEN, C12A_SHOP_RANK } from '../maps/c12a-flags.js?v=d0c8a3112ff6';
+import { RANK_MAX } from './items.js?v=fa5bfdad8296';
+import { RECIPE_OPEN } from './forge.js?v=fa5bfdad8296';
+import { C12A_SHOP_OPEN, C12A_SHOP_RANK } from '../maps/c12a-flags.js?v=fa5bfdad8296';
 
 
 export const SHOP_RANK_TOP = C12A_SHOP_RANK;

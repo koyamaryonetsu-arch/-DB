@@ -1,54 +1,54 @@
 
 
-import { mat, ramp, TH, mixC, mixI, hex, HeroCanvas } from './hero-raster.js?v=d0c8a3112ff6';
-import { metal, metalRamp, cloth, leather, gem, glow, neon, metalOfName, baseItem, fruitIcon, ownArmor } from './hero-outfit.js?v=d0c8a3112ff6';
-import { R26_HAT, R26_BODY_HAT, drawHat26 } from './hero-r26.js?v=d0c8a3112ff6';
+import { mat, ramp, TH, mixC, mixI, hex, HeroCanvas } from './hero-raster.js?v=fa5bfdad8296';
+import { metal, metalRamp, cloth, leather, gem, glow, neon, metalOfName, baseItem, fruitIcon, ownArmor } from './hero-outfit.js?v=fa5bfdad8296';
+import { R26_HAT, R26_BODY_HAT, drawHat26 } from './hero-r26.js?v=fa5bfdad8296';
 
-import { R33_HAT, R33_BODY_HAT, R33_WEAPON_LOOK, R33_HEAD_LOOK, drawWand33, masc33 } from './hero-r33.js?v=d0c8a3112ff6';
+import { R33_HAT, R33_BODY_HAT, R33_WEAPON_LOOK, R33_HEAD_LOOK, drawWand33, masc33 } from './hero-r33.js?v=fa5bfdad8296';
 
-import { R41A_HAT } from './hero-r41a.js?v=d0c8a3112ff6';
+import { R41A_HAT } from './hero-r41a.js?v=fa5bfdad8296';
 
-import { R66E2_HAT } from './hero-r66e2.js?v=d0c8a3112ff6';
+import { R66E2_HAT } from './hero-r66e2.js?v=fa5bfdad8296';
 
-import { R82B_HAT } from './hero-r82b.js?v=d0c8a3112ff6';
+import { R82B_HAT } from './hero-r82b.js?v=fa5bfdad8296';
 
-import { R83A_HAT } from './hero-r83a.js?v=d0c8a3112ff6';
+import { R83A_HAT } from './hero-r83a.js?v=fa5bfdad8296';
 
-import { R84A_HAT } from './hero-r84a.js?v=d0c8a3112ff6';
+import { R84A_HAT } from './hero-r84a.js?v=fa5bfdad8296';
 
-import { R85A_HAT } from './hero-r85a.js?v=d0c8a3112ff6';
+import { R85A_HAT } from './hero-r85a.js?v=fa5bfdad8296';
 
-import { R86B_HAT } from './hero-r86b.js?v=d0c8a3112ff6';
+import { R86B_HAT } from './hero-r86b.js?v=fa5bfdad8296';
 
-import { R43J_HAT } from './hero-r43j.js?v=d0c8a3112ff6';
+import { R43J_HAT } from './hero-r43j.js?v=fa5bfdad8296';
 
-import { R66B_HAT } from './hero-r66b.js?v=d0c8a3112ff6';
+import { R66B_HAT } from './hero-r66b.js?v=fa5bfdad8296';
 
-import { R66A_HAT } from './hero-r66a.js?v=d0c8a3112ff6';
+import { R66A_HAT } from './hero-r66a.js?v=fa5bfdad8296';
 
-import { R66C_HAT } from './hero-r66c.js?v=d0c8a3112ff6';
+import { R66C_HAT } from './hero-r66c.js?v=fa5bfdad8296';
 
-import { R66D_HAT, R66D_BODY_HAT } from './hero-r66d.js?v=d0c8a3112ff6';
+import { R66D_HAT, R66D_BODY_HAT } from './hero-r66d.js?v=fa5bfdad8296';
 
-import { R79_HAT } from './hero-r79.js?v=d0c8a3112ff6';
+import { R79_HAT } from './hero-r79.js?v=fa5bfdad8296';
 
-import { R86A_HAT } from './hero-r86a.js?v=d0c8a3112ff6';
+import { R86A_HAT } from './hero-r86a.js?v=fa5bfdad8296';
 
-import { KIZUNA_HAT } from './kizuna-art.js?v=d0c8a3112ff6';
+import { KIZUNA_HAT } from './kizuna-art.js?v=fa5bfdad8296';
 
-import { R66E1_HAT } from './hero-r66e1.js?v=d0c8a3112ff6';
+import { R66E1_HAT } from './hero-r66e1.js?v=fa5bfdad8296';
 
 const D = Math.PI / 180;
 
-import { lookOfWeapon, lookOfShield, validWeaponLook, TOOL_LOOKS, WEAPON_LOOKS, SHIELD_LOOKS, gearStarsOf } from '../../shared/data/gear-looks.js?v=d0c8a3112ff6';
+import { lookOfWeapon, lookOfShield, validWeaponLook, TOOL_LOOKS, WEAPON_LOOKS, SHIELD_LOOKS, gearStarsOf } from '../../shared/data/gear-looks.js?v=fa5bfdad8296';
 import {
 drawSwordLook, drawDaggerLook, drawAxeLook, drawSpearLook, drawClawLook, drawWhipLook, drawStaffLook, drawFanLook, drawBatLook, drawBoomerangLook,
 ornate, shieldOutline2, shieldFace2, shieldOrnate, shieldBackOrnate, shieldTint,
-} from './hero-gear-looks.js?v=d0c8a3112ff6';
+} from './hero-gear-looks.js?v=fa5bfdad8296';
 
-import { R88A_WEAPON_LOOK, R88A_LEN, R88A_SWORD, R88A_AXE, drawR88aLook, katanaR88a } from './hero-gear-looks-r88a.js?v=d0c8a3112ff6';
-import { R88B_WEAPON_LOOK, drawR88bLook } from './hero-gear-looks-r88b.js?v=d0c8a3112ff6';
-import { R88C_WEAPON_LOOK, R88C_STAFF, R88C_STAFF_LEN } from './hero-gear-looks-r88c.js?v=d0c8a3112ff6';
+import { R88A_WEAPON_LOOK, R88A_LEN, R88A_SWORD, R88A_AXE, drawR88aLook, katanaR88a } from './hero-gear-looks-r88a.js?v=fa5bfdad8296';
+import { R88B_WEAPON_LOOK, drawR88bLook } from './hero-gear-looks-r88b.js?v=fa5bfdad8296';
+import { R88C_WEAPON_LOOK, R88C_STAFF, R88C_STAFF_LEN } from './hero-gear-looks-r88c.js?v=fa5bfdad8296';
 export { WEAPON_LOOKS, SHIELD_LOOKS };
 
 export const gearStars = (id) => { const b = baseItem(id); return b ? gearStarsOf(b.it) : 0; };
@@ -278,7 +278,20 @@ front: { sword: -110, dagger: -116, axe: -98, spear: -100, staff: -100, bat: -11
 side: { sword: -128, dagger: -132, axe: -118, spear: -114, staff: -113, bat: -124, fan: -130, flag: -114, pen: -130, light: -126, claw: 80, whip: 0, boomerang: -128, pan: -124 },
 };
 const LONG = new Set(['spear', 'staff', 'flag']);
+
+
+const HOLD_BACK = {
+sword: [2.6, 26.8, -47], dagger: [4.6, 25.6, -34], axe: [2.4, 27.4, -58], spear: [6.0, 26.6, -70], staff: [5.6, 26.8, -72], bat: [2.6, 26.8, -50], fan: [4.6, 26.2, -44],
+flag: [5.8, 26.8, -72], pen: [2.8, 26.8, -46], light: [4.2, 26.4, -38], claw: [5.0, 27.2, -8], whip: [4.0, 27.4, 0], boomerang: [3.8, 26.6, -40], pan: [2.8, 27.0, -52],
+};
+const backHold = (W) => HOLD_BACK[groupOf(W)] || HOLD_BACK.sword;
+
+export function backHand(W, s) {
+const [dx, y] = backHold(W);
+return [16 + s * dx, y];
+}
 function holdAngle(P, cat) {
+if (P.back && P.backHold) return (HOLD_BACK[cat] || HOLD_BACK.sword)[2] * D;
 const view = P.side ? 'side' : 'front';
 let a = HOLD[view][cat] ?? HOLD[view].sword;
 if (P.side) {
@@ -1360,7 +1373,7 @@ const [ex, ey] = A.el, [wx, wy] = A.wr;
 
 let cx = (ex + wx) / 2, cy = (ey + wy) / 2 + 0.6;
 const sx = P.side ? 0.78 : 1;
-if (!P.side) cx += A.s * 0.9;
+if (P.back) { cx = 16 + A.s * ((S.big ? 6.2 : 5.9) - (P.slim ? 1 : 0)); cy = 28.2; } else if (!P.side) cx += A.s * 0.9; // うしろむき: からだの まえに かまえた 盾の、そとの はし
 if (S.kind === 'case') return briefcase(cv, P, A);
 if (S.kind === 'plaque') return plaque(cv, P, A, S, cx, cy, sx);
 const pts = shieldOutline(S.kind, z).map(([u, v]) => [cx + u * sx, cy + v]);

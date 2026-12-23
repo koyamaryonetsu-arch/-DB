@@ -2,7 +2,7 @@
 
 
 
-import { isBlocked, slidesAt } from './index.js?v=d0c8a3112ff6';
+import { isBlocked, slidesAt } from './index.js?v=fa5bfdad8296';
 
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 

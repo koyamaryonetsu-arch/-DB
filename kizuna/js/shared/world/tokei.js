@@ -5,9 +5,9 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
 
-import { stepGear } from './tokei-gear.js?v=d0c8a3112ff6';
+import { stepGear } from './tokei-gear.js?v=fa5bfdad8296';
 
 export const STOP_TEXT = {
 start: (n) => `止まった部屋だ。\n魔物も水も、時が止まって、ぴくりとも動かない。\n（止まりが切れるまで、あと${n}歩くらい）`,

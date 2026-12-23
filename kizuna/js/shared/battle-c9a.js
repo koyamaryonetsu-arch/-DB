@@ -20,48 +20,48 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { SHARE } from './data/abilities-c9a.js?v=d0c8a3112ff6';
-import { C9A_NOZZLE } from './data/monsters-c9a.js?v=d0c8a3112ff6';
-import { C9A } from './maps/c9a-flags.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { SHARE } from './data/abilities-c9a.js?v=fa5bfdad8296';
+import { C9A_NOZZLE } from './data/monsters-c9a.js?v=fa5bfdad8296';
+import { C9A } from './maps/c9a-flags.js?v=fa5bfdad8296';
 
-import { pub, atbRate } from './battle.js?v=d0c8a3112ff6';
-import { canUse } from './ai.js?v=d0c8a3112ff6';
+import { pub, atbRate } from './battle.js?v=fa5bfdad8296';
+import { canUse } from './ai.js?v=fa5bfdad8296';
 
-import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js?v=d0c8a3112ff6';
+import { setupC9b, addTeru, teruPub, c9bGlow, c9bTurnStart, c9bEffect, c9bDamage, c9bKill, c9bPlan, c9bPub, c9bTell } from './battle-c9b.js?v=fa5bfdad8296';
 
-import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js?v=d0c8a3112ff6';
+import { c10aAfter, c10GlowHeal, c10aAllyPub, someoneChooses } from './battle-c10a.js?v=fa5bfdad8296';
 
-import { c10bAfter } from './battle-c10b.js?v=d0c8a3112ff6';
+import { c10bAfter } from './battle-c10b.js?v=fa5bfdad8296';
 
-import { c10cAfter, c10cAllyPub } from './battle-c10c.js?v=d0c8a3112ff6';
+import { c10cAfter, c10cAllyPub } from './battle-c10c.js?v=fa5bfdad8296';
 
-import { c10dAfter, c10dAllyPub, c10GlowStart } from './battle-c10d.js?v=d0c8a3112ff6';
+import { c10dAfter, c10dAllyPub, c10GlowStart } from './battle-c10d.js?v=fa5bfdad8296';
 
-import { c11aAfter, c11aAllyPub, c11GlowStar } from './battle-c11a.js?v=d0c8a3112ff6';
+import { c11aAfter, c11aAllyPub, c11GlowStar } from './battle-c11a.js?v=fa5bfdad8296';
 
-import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js?v=d0c8a3112ff6';
+import { c11bAfter, c11bAllyPub, c11bGlowCall } from './battle-c11b.js?v=fa5bfdad8296';
 
-import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js?v=d0c8a3112ff6';
+import { c11cAfter, c11cAllyPub, c11cGlowTwin } from './battle-c11c.js?v=fa5bfdad8296';
 
-import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js?v=d0c8a3112ff6';
+import { c11dAfter, c11dAllyPub, c11dGlowRing, c11dGlowEight } from './battle-c11d.js?v=fa5bfdad8296';
 
-import { c12aAfter } from './battle-c12a.js?v=d0c8a3112ff6';
+import { c12aAfter } from './battle-c12a.js?v=fa5bfdad8296';
 
-import { c12bAfter } from './battle-c12b.js?v=d0c8a3112ff6';
+import { c12bAfter } from './battle-c12b.js?v=fa5bfdad8296';
 
-import { c12cAfter } from './battle-c12c.js?v=d0c8a3112ff6';
+import { c12cAfter } from './battle-c12c.js?v=fa5bfdad8296';
 
-import { c12dAfter } from './battle-c12d.js?v=d0c8a3112ff6';
+import { c12dAfter } from './battle-c12d.js?v=fa5bfdad8296';
 
-import { c13aAfter } from './battle-c13a.js?v=d0c8a3112ff6';
+import { c13aAfter } from './battle-c13a.js?v=fa5bfdad8296';
 
-import { c13bAfter } from './battle-c13b.js?v=d0c8a3112ff6';
+import { c13bAfter } from './battle-c13b.js?v=fa5bfdad8296';
 
-import { c13cAfter } from './battle-c13c.js?v=d0c8a3112ff6';
+import { c13cAfter } from './battle-c13c.js?v=fa5bfdad8296';
 
-import { c13dAfter } from './battle-c13d.js?v=d0c8a3112ff6';
+import { c13dAfter } from './battle-c13d.js?v=fa5bfdad8296';
 
 export { SHARE };
 export const AIM = 'm9t_aim';

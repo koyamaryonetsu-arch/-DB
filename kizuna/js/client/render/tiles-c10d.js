@@ -4,9 +4,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { prand } from './pixel.js?v=d0c8a3112ff6';
-import { THEME_PARTS } from './tiles-castle.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { prand } from './pixel.js?v=fa5bfdad8296';
+import { THEME_PARTS } from './tiles-castle.js?v=fa5bfdad8296';
 
 const GOLD = { d: '#a8801e', b: '#e8c040', l: '#ffe070', hl: '#fff8c8' };
 const STONE = { d: '#6a6490', b: '#a8a0c8', l: '#c8c0e0', hl: '#eae6f8' };

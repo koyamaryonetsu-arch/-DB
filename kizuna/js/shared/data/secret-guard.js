@@ -8,7 +8,7 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
 
 export const SD_GUARD_FROM = 40; // ここから 強く する 階
 export const SD_GUARD_POW_DEFAULT = 1.3;

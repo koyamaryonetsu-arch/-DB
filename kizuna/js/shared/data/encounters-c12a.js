@@ -5,10 +5,10 @@
 
 
 
-import { C12A_ELDER, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG } from './monsters-c12a.js?v=d0c8a3112ff6';
-import { C12A_BATTLE_B as C12A_BATTLE, C12A_TRACKS_B as C12A_TRACKS, C12A_BG_B as C12A_BG } from '../maps/c12a-flags.js?v=d0c8a3112ff6';
+import { C12A_ELDER, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG } from './monsters-c12a.js?v=fa5bfdad8296';
+import { C12A_BATTLE_B as C12A_BATTLE, C12A_TRACKS_B as C12A_TRACKS, C12A_BG_B as C12A_BG } from '../maps/c12a-flags.js?v=fa5bfdad8296';
 
-import './boss-hints-c12a.js?v=d0c8a3112ff6';
+import './boss-hints-c12a.js?v=fa5bfdad8296';
 
 export const ENCOUNTERS_C12A = {
 t12a_forest: [

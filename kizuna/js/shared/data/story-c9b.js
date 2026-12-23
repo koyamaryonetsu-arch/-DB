@@ -14,17 +14,17 @@
 
 import {
 C9B, C9B_PILLARS, c9bPillar, C9B_BOXES, C9B_MAP, C9B_BATTLE, C9B_GUARDS, C9B_BOSS_MON, C9B_KING_NAME, UNDER_RAFT, C9B_TRACKS,
-} from '../maps/c9b-flags.js?v=d0c8a3112ff6';
-import { SPICA_NAME, STAR_FORK, C9A } from '../maps/c9a-flags.js?v=d0c8a3112ff6';
-import { UNDER_POS, HALL_POS, SHAFT_POS } from '../maps/c9b-rows.js?v=d0c8a3112ff6';
-import { FOLK9B } from '../maps/c9b-under.js?v=d0c8a3112ff6';
-import { MINE_STAIRS9B, MINER9B, c9bGuardFlag, C9B_SHAFT_SEEN } from '../maps/c9b.js?v=d0c8a3112ff6';
-import { FIXED_ENCOUNTERS } from './encounters.js?v=d0c8a3112ff6';
-import { SHOPS } from './shops.js?v=d0c8a3112ff6';
-import { C7_SHOP_TOOLS } from './items-c7.js?v=d0c8a3112ff6';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=d0c8a3112ff6';
-import { innSteps } from './inn.js?v=d0c8a3112ff6';
-import { mergeBossHints } from './boss-hints.js?v=d0c8a3112ff6';
+} from '../maps/c9b-flags.js?v=fa5bfdad8296';
+import { SPICA_NAME, STAR_FORK, C9A } from '../maps/c9a-flags.js?v=fa5bfdad8296';
+import { UNDER_POS, HALL_POS, SHAFT_POS } from '../maps/c9b-rows.js?v=fa5bfdad8296';
+import { FOLK9B } from '../maps/c9b-under.js?v=fa5bfdad8296';
+import { MINE_STAIRS9B, MINER9B, c9bGuardFlag, C9B_SHAFT_SEEN } from '../maps/c9b.js?v=fa5bfdad8296';
+import { FIXED_ENCOUNTERS } from './encounters.js?v=fa5bfdad8296';
+import { SHOPS } from './shops.js?v=fa5bfdad8296';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=fa5bfdad8296';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=fa5bfdad8296';
+import { innSteps } from './inn.js?v=fa5bfdad8296';
+import { mergeBossHints } from './boss-hints.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

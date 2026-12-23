@@ -1,6 +1,6 @@
 
 
-import { obj, word, strip, arrows, strike, picks, UP, rnd, GOLD, HEAL, MP, src, papers, healAt } from './axfx-o3-lib.js?v=d0c8a3112ff6';
+import { obj, word, strip, arrows, strike, picks, UP, rnd, GOLD, HEAL, MP, src, papers, healAt } from './axfx-o3-lib.js?v=fa5bfdad8296';
 
 export const AX_O3_KAISHA = {
 

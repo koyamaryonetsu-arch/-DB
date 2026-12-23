@@ -4,8 +4,8 @@
 
 
 
-import { PHANTOM_TAGS, FEAT_STATS, PHANTOM_JOBS, newFeat, phantomSeen, phantomReady, phantomName, phantomCondText, phantomBook } from '../data/phantom.js?v=d0c8a3112ff6';
-import { JOBS, PHANTOM_ORDER } from '../data/jobs.js?v=d0c8a3112ff6';
+import { PHANTOM_TAGS, FEAT_STATS, PHANTOM_JOBS, newFeat, phantomSeen, phantomReady, phantomName, phantomCondText, phantomBook } from '../data/phantom.js?v=fa5bfdad8296';
+import { JOBS, PHANTOM_ORDER } from '../data/jobs.js?v=fa5bfdad8296';
 
 const CAP = 1e15;
 const int = (v) => (Number.isFinite(v) && v > 0 ? Math.min(CAP, Math.floor(v)) : 0);

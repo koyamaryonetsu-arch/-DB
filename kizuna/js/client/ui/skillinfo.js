@@ -3,23 +3,23 @@
 
 
 
-import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=d0c8a3112ff6';
-import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=d0c8a3112ff6';
-import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
-import { JOBS } from '../../shared/data/jobs.js?v=d0c8a3112ff6';
-import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=d0c8a3112ff6';
-import { mpCost, jobPower, comboAllowed } from '../../shared/stats.js?v=d0c8a3112ff6';
-import { targetText, itemDetail } from './info.js?v=d0c8a3112ff6';
+import { ABILITIES, abilityTypeText, abilityRole } from '../../shared/data/abilities.js?v=fa5bfdad8296';
+import { abilityFor, abilityLabel } from '../../shared/ability-label.js?v=fa5bfdad8296';
+import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
+import { JOBS } from '../../shared/data/jobs.js?v=fa5bfdad8296';
+import { SKILL_UPS } from '../../shared/data/skill-ups.js?v=fa5bfdad8296';
+import { mpCost, jobPower, comboAllowed } from '../../shared/stats.js?v=fa5bfdad8296';
+import { targetText, itemDetail } from './info.js?v=fa5bfdad8296';
 
-import { REGEN_BASE, REGEN_SKILL } from '../../shared/buff-acts.js?v=d0c8a3112ff6';
+import { REGEN_BASE, REGEN_SKILL } from '../../shared/buff-acts.js?v=fa5bfdad8296';
 
-import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=d0c8a3112ff6';
+import { powStats, powMults, partPower, partPowerText } from '../../shared/skill-power.js?v=fa5bfdad8296';
 export { powStats };
 
-import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=d0c8a3112ff6';
-import { stackMult } from '../../shared/battle.js?v=d0c8a3112ff6';
+import { skillMods, TIER_MODS } from '../../shared/skill-tier.js?v=fa5bfdad8296';
+import { stackMult } from '../../shared/battle.js?v=fa5bfdad8296';
 
-import { kiSkill, KI_MAX } from '../../shared/data/ki-r119.js?v=d0c8a3112ff6';
+import { kiSkill, KI_MAX } from '../../shared/data/ki-r119.js?v=fa5bfdad8296';
 
 const STAT = { atk: '攻撃力', def: '守備力', agi: '素早さ', mag: '魔力', heal: '回復魔力', eva: 'かわしやすさ', dfn: '守備力', hit: '命中' };
 const STATUS = { sleep: 'ねむり', paralyze: 'マヒ', confuse: '混乱', blind: 'まぼろし', silence: '呪文ふうじ', poison: '毒', stop: '動けない' };

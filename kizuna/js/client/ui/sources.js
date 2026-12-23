@@ -2,11 +2,11 @@
 
 
 
-import { el, esc, toast } from './dom.js?v=d0c8a3112ff6';
-import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d0c8a3112ff6';
-import { itemCount } from '../../shared/stats.js?v=d0c8a3112ff6';
-import { itemSources, sourceText } from '../../shared/item-sources.js?v=d0c8a3112ff6';
+import { el, esc, toast } from './dom.js?v=fa5bfdad8296';
+import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
+import { MONSTERS } from '../../shared/data/monsters.js?v=fa5bfdad8296';
+import { itemCount } from '../../shared/stats.js?v=fa5bfdad8296';
+import { itemSources, sourceText } from '../../shared/item-sources.js?v=fa5bfdad8296';
 
 const nameOf = (id) => ITEMS[id]?.name || id;
 const seenBy = (c) => (sp) => !!c?.bestiary?.[sp];

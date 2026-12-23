@@ -2,7 +2,7 @@
 
 
 
-import { shade } from './pixel.js?v=d0c8a3112ff6';
+import { shade } from './pixel.js?v=fa5bfdad8296';
 
 export const KUMOI_NPC_LOOKS = {
 sorane: { hair: 5, hairStyle: 'long', skin: 0, outfit: 'robe', robeMain: '#f0f4fc', robeTrim: '#5aa0d8', female: true, hat: 'circlet', hatGem: '#8ad0f8', wings: '#ffffff' },

@@ -1,8 +1,8 @@
 
 
 
-import { rnd, lerp } from './axkit.js?v=d0c8a3112ff6';
-import { darken, bg, blow, icon, arm, text } from './axfx-g2-kit.js?v=d0c8a3112ff6';
+import { rnd, lerp } from './axkit.js?v=fa5bfdad8296';
+import { darken, bg, blow, icon, arm, text } from './axfx-g2-kit.js?v=fa5bfdad8296';
 
 const SKIN = ['#ffffff', '#ffe0c0', '#ffb070'];
 const WHITE = ['#ffffff', '#fff6d0', '#e8e0ff'];

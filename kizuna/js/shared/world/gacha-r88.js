@@ -6,22 +6,22 @@
 
 
 
-import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=d0c8a3112ff6';
-import { WORKS, workName } from '../data/works.js?v=d0c8a3112ff6';
-import { addItem, removeItem, itemCount } from '../stats.js?v=d0c8a3112ff6';
-import { trialsCleared } from '../data/job-trials.js?v=d0c8a3112ff6';
+import { ITEMS, SLOTS, baseItemId } from '../data/items.js?v=fa5bfdad8296';
+import { WORKS, workName } from '../data/works.js?v=fa5bfdad8296';
+import { addItem, removeItem, itemCount } from '../stats.js?v=fa5bfdad8296';
+import { trialsCleared } from '../data/job-trials.js?v=fa5bfdad8296';
 import {
 GACHA_PRICE, GACHA_PITY, GACHA_MEI_RATE, gachaWorks, gachaPool, gachaLeft, gachaPity, gachaOwned, rollGacha,
 ORB_PLACES, orbChestId, SEVEN_ORBS, RYUJIN_ORB, trialGiftOf, trialGiftFlag,
-} from '../data/gacha-r88.js?v=d0c8a3112ff6';
+} from '../data/gacha-r88.js?v=fa5bfdad8296';
 
-import { SHENRON_SCRIPTS } from './shenron-r88.js?v=d0c8a3112ff6';
+import { SHENRON_SCRIPTS } from './shenron-r88.js?v=fa5bfdad8296';
 
-import { copyIdFor } from '../data/gacha-copy.js?v=d0c8a3112ff6';
+import { copyIdFor } from '../data/gacha-copy.js?v=fa5bfdad8296';
 
-import { GRAIL_SCRIPTS } from './grail-r88.js?v=d0c8a3112ff6';
+import { GRAIL_SCRIPTS } from './grail-r88.js?v=fa5bfdad8296';
 
-import { FROZEN_SCRIPTS } from './frozen-r88.js?v=d0c8a3112ff6';
+import { FROZEN_SCRIPTS } from './frozen-r88.js?v=fa5bfdad8296';
 
 const GOLD_MAX = 9999999;
 

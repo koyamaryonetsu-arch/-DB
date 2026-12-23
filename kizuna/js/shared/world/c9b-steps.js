@@ -4,11 +4,11 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
-import { brightCells9b, mapCells9b, pillarStage } from '../maps/c9b-light.js?v=d0c8a3112ff6';
-import { C9B_MAP } from '../maps/c9b-flags.js?v=d0c8a3112ff6';
-import { c9aLitAt } from './c9a-steps.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
+import { MONSTERS } from '../data/monsters.js?v=fa5bfdad8296';
+import { brightCells9b, mapCells9b, pillarStage } from '../maps/c9b-light.js?v=fa5bfdad8296';
+import { C9B_MAP } from '../maps/c9b-flags.js?v=fa5bfdad8296';
+import { c9aLitAt } from './c9a-steps.js?v=fa5bfdad8296';
 
 
 function flagSets(world, mapId) {

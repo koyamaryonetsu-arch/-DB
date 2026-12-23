@@ -4,8 +4,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { prand } from './pixel.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { prand } from './pixel.js?v=fa5bfdad8296';
 
 const FL = { b: '#1c1828', l: '#26203a', d: '#120f1c', ln: '#0c0a14', ghost: '#3a3450', ghost2: '#2e2a40' };
 const AL = { d: '#0e0b16', b: '#221c30', m: '#2e2640', l: '#3e3456', hl: '#4e4468' };

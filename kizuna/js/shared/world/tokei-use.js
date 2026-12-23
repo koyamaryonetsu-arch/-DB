@@ -3,14 +3,14 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
-import { BM } from '../maps/tokei.js?v=d0c8a3112ff6';
-import { hasKeyItem } from '../stats.js?v=d0c8a3112ff6';
-import { ScriptRun } from './scripts.js?v=d0c8a3112ff6';
-import { partyOf } from './party.js?v=d0c8a3112ff6';
-import { TK_HINTS, BOOKMARK } from '../data/story-ch6c.js?v=d0c8a3112ff6';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
+import { BM } from '../maps/tokei.js?v=fa5bfdad8296';
+import { hasKeyItem } from '../stats.js?v=fa5bfdad8296';
+import { ScriptRun } from './scripts.js?v=fa5bfdad8296';
+import { partyOf } from './party.js?v=fa5bfdad8296';
+import { TK_HINTS, BOOKMARK } from '../data/story-ch6c.js?v=fa5bfdad8296';
 
-import { TK6_HINTS } from '../data/story-ch6d.js?v=d0c8a3112ff6';
+import { TK6_HINTS } from '../data/story-ch6d.js?v=fa5bfdad8296';
 
 const HINTS = { ...TK_HINTS, ...TK6_HINTS };
 

@@ -3,7 +3,7 @@
 
 
 
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=d0c8a3112ff6';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=fa5bfdad8296';
 
 const I = { work: 'inuyasha' };
 const K = { work: 'inuyasha', set: 'shikon_kakera' };

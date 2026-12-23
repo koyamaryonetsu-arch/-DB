@@ -4,10 +4,10 @@
 
 
 
-import { buildC8rFloors, C8R_WING_MAPS, C8R_LAST_MAPS } from './c8r-wings.js?v=d0c8a3112ff6';
-import { buildHall, buildCore } from './c8r-hall.js?v=d0c8a3112ff6';
-import { attachC8rField, RIFT8R_OUT } from './c8r-field.js?v=d0c8a3112ff6';
-import { HALL_ID, CORE_ID } from './c8r-flags.js?v=d0c8a3112ff6';
+import { buildC8rFloors, C8R_WING_MAPS, C8R_LAST_MAPS } from './c8r-wings.js?v=fa5bfdad8296';
+import { buildHall, buildCore } from './c8r-hall.js?v=fa5bfdad8296';
+import { attachC8rField, RIFT8R_OUT } from './c8r-field.js?v=fa5bfdad8296';
+import { HALL_ID, CORE_ID } from './c8r-flags.js?v=fa5bfdad8296';
 
 
 export const C8R_MAPS = [HALL_ID, ...C8R_WING_MAPS, ...C8R_LAST_MAPS, CORE_ID];

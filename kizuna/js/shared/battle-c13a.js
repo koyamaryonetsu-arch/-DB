@@ -23,13 +23,13 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { PACK_NAME, MOG_NAME, PERO_NAME, SNACK_NAME, GRINCHO_NAME } from './data/monsters-c13a.js?v=d0c8a3112ff6';
-import { REACH, EAT, LIFT, THROW } from './data/abilities-c13a.js?v=d0c8a3112ff6';
-import { canUse } from './ai.js?v=d0c8a3112ff6';
-import { pickPeople } from './battle-c9a.js?v=d0c8a3112ff6';
-import { peopleOf10 } from './battle-c10a.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { PACK_NAME, MOG_NAME, PERO_NAME, SNACK_NAME, GRINCHO_NAME } from './data/monsters-c13a.js?v=fa5bfdad8296';
+import { REACH, EAT, LIFT, THROW } from './data/abilities-c13a.js?v=fa5bfdad8296';
+import { canUse } from './ai.js?v=fa5bfdad8296';
+import { pickPeople } from './battle-c9a.js?v=fa5bfdad8296';
+import { peopleOf10 } from './battle-c10a.js?v=fa5bfdad8296';
 
 export { REACH, EAT, LIFT, THROW };
 

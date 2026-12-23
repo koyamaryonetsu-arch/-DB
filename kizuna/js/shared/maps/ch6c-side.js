@@ -3,8 +3,8 @@
 
 
 
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { PLACES } from './overworld.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { PLACES } from './overworld.js?v=fa5bfdad8296';
 
 
 export const ORN = {

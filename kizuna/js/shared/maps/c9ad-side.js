@@ -8,9 +8,9 @@
 
 
 
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { openSpot } from './labyrinth.js?v=d0c8a3112ff6';
-import { C9A } from './c9a-flags.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { openSpot } from './labyrinth.js?v=fa5bfdad8296';
+import { C9A } from './c9a-flags.js?v=fa5bfdad8296';
 
 
 export const C9AD_OPEN = C9A.starfall;

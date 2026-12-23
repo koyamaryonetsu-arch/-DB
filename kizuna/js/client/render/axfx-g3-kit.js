@@ -7,7 +7,7 @@
 
 
 
-import { rnd, clamp01, lerp, easeOut, easeIn, easeInOut, hash, softGlow, disc } from './axkit.js?v=d0c8a3112ff6';
+import { rnd, clamp01, lerp, easeOut, easeIn, easeInOut, hash, softGlow, disc } from './axkit.js?v=fa5bfdad8296';
 
 const TAU = Math.PI * 2;
 const W0 = 256, H0 = 144;

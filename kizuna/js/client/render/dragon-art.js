@@ -2,11 +2,11 @@
 
 
 
-import { makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=d0c8a3112ff6';
-import { paintVector } from './monsters.js?v=d0c8a3112ff6';
-import { SD } from './ch3-boss-art.js?v=d0c8a3112ff6';
-import { fit, spark, bez, taper, flipX } from './ch3-draw.js?v=d0c8a3112ff6';
-import { CW } from './chars.js?v=d0c8a3112ff6';
+import { makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=fa5bfdad8296';
+import { paintVector } from './monsters.js?v=fa5bfdad8296';
+import { SD } from './ch3-boss-art.js?v=fa5bfdad8296';
+import { fit, spark, bez, taper, flipX } from './ch3-draw.js?v=fa5bfdad8296';
+import { CW } from './chars.js?v=fa5bfdad8296';
 
 export const DRAGON_W = 60;
 export const DRAGON_H = 40;

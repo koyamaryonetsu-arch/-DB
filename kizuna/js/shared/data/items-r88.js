@@ -5,51 +5,51 @@
 
 
 
-import { REBIRTH } from './items-alchemy.js?v=d0c8a3112ff6';
-import { ITEMS_R88_YAIBA, R88_YAIBA_KANA, R88_REBIRTH_YAIBA } from './items-r88-yaiba.js?v=d0c8a3112ff6';
-import { ITEMS_R88_HOUSHIN, R88_HOUSHIN_KANA, R88_REBIRTH_HOUSHIN } from './items-r88-houshin.js?v=d0c8a3112ff6';
+import { REBIRTH } from './items-alchemy.js?v=fa5bfdad8296';
+import { ITEMS_R88_YAIBA, R88_YAIBA_KANA, R88_REBIRTH_YAIBA } from './items-r88-yaiba.js?v=fa5bfdad8296';
+import { ITEMS_R88_HOUSHIN, R88_HOUSHIN_KANA, R88_REBIRTH_HOUSHIN } from './items-r88-houshin.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_SLAYERS, R88_SLAYERS_KANA, R88_REBIRTH_SLAYERS } from './items-r88-slayers.js?v=d0c8a3112ff6';
-import { ITEMS_R88_REKKA, R88_REKKA_KANA, R88_REBIRTH_REKKA } from './items-r88-rekka.js?v=d0c8a3112ff6';
+import { ITEMS_R88_SLAYERS, R88_SLAYERS_KANA, R88_REBIRTH_SLAYERS } from './items-r88-slayers.js?v=fa5bfdad8296';
+import { ITEMS_R88_REKKA, R88_REKKA_KANA, R88_REBIRTH_REKKA } from './items-r88-rekka.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_INUYASHA, R88_INUYASHA_KANA, R88_REBIRTH_INUYASHA } from './items-r88-inuyasha.js?v=d0c8a3112ff6';
-import { ITEMS_R88_YUHAKU, R88_YUHAKU_KANA, R88_REBIRTH_YUHAKU } from './items-r88-yuhaku.js?v=d0c8a3112ff6';
+import { ITEMS_R88_INUYASHA, R88_INUYASHA_KANA, R88_REBIRTH_INUYASHA } from './items-r88-inuyasha.js?v=fa5bfdad8296';
+import { ITEMS_R88_YUHAKU, R88_YUHAKU_KANA, R88_REBIRTH_YUHAKU } from './items-r88-yuhaku.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_RANMA, R88_RANMA_KANA, R88_REBIRTH_RANMA } from './items-r88-ranma.js?v=d0c8a3112ff6';
-import { ITEMS_R88_NUBE, R88_NUBE_KANA, R88_REBIRTH_NUBE } from './items-r88-nube.js?v=d0c8a3112ff6';
+import { ITEMS_R88_RANMA, R88_RANMA_KANA, R88_REBIRTH_RANMA } from './items-r88-ranma.js?v=fa5bfdad8296';
+import { ITEMS_R88_NUBE, R88_NUBE_KANA, R88_REBIRTH_NUBE } from './items-r88-nube.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_NARUTO, R88_NARUTO_KANA, R88_REBIRTH_NARUTO, R88_TAG_NARUTO } from './items-r88-naruto.js?v=d0c8a3112ff6';
-import { ITEMS_R88_KIMETSU, R88_KIMETSU_KANA, R88_REBIRTH_KIMETSU, R88_TAG_KIMETSU } from './items-r88-kimetsu.js?v=d0c8a3112ff6';
+import { ITEMS_R88_NARUTO, R88_NARUTO_KANA, R88_REBIRTH_NARUTO, R88_TAG_NARUTO } from './items-r88-naruto.js?v=fa5bfdad8296';
+import { ITEMS_R88_KIMETSU, R88_KIMETSU_KANA, R88_REBIRTH_KIMETSU, R88_TAG_KIMETSU } from './items-r88-kimetsu.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_DRAGONBALL, R88_DRAGONBALL_KANA, R88_REBIRTH_DRAGONBALL, R88_TAG_DRAGONBALL } from './items-r88-dragonball.js?v=d0c8a3112ff6';
-import { ITEMS_R88_ONEPIECE, R88_ONEPIECE_KANA, R88_REBIRTH_ONEPIECE, R88_TAG_ONEPIECE } from './items-r88-onepiece.js?v=d0c8a3112ff6';
+import { ITEMS_R88_DRAGONBALL, R88_DRAGONBALL_KANA, R88_REBIRTH_DRAGONBALL, R88_TAG_DRAGONBALL } from './items-r88-dragonball.js?v=fa5bfdad8296';
+import { ITEMS_R88_ONEPIECE, R88_ONEPIECE_KANA, R88_REBIRTH_ONEPIECE, R88_TAG_ONEPIECE } from './items-r88-onepiece.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_KENSHIN, R88_KENSHIN_KANA, R88_REBIRTH_KENSHIN, R88_TAG_KENSHIN } from './items-r88-kenshin.js?v=d0c8a3112ff6';
-import { ITEMS_R88_CONAN, R88_CONAN_KANA, R88_REBIRTH_CONAN, R88_TAG_CONAN } from './items-r88-conan.js?v=d0c8a3112ff6';
-import { ITEMS_R88_KAITO, R88_KAITO_KANA, R88_REBIRTH_KAITO, R88_TAG_KAITO } from './items-r88-kaito.js?v=d0c8a3112ff6';
+import { ITEMS_R88_KENSHIN, R88_KENSHIN_KANA, R88_REBIRTH_KENSHIN, R88_TAG_KENSHIN } from './items-r88-kenshin.js?v=fa5bfdad8296';
+import { ITEMS_R88_CONAN, R88_CONAN_KANA, R88_REBIRTH_CONAN, R88_TAG_CONAN } from './items-r88-conan.js?v=fa5bfdad8296';
+import { ITEMS_R88_KAITO, R88_KAITO_KANA, R88_REBIRTH_KAITO, R88_TAG_KAITO } from './items-r88-kaito.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_DORAEMON, R88_DORAEMON_KANA, R88_REBIRTH_DORAEMON, R88_TAG_DORAEMON } from './items-r88-doraemon.js?v=d0c8a3112ff6';
-import { ITEMS_R88_SAILORMOON, R88_SAILORMOON_KANA, R88_REBIRTH_SAILORMOON, R88_TAG_SAILORMOON } from './items-r88-sailormoon.js?v=d0c8a3112ff6';
+import { ITEMS_R88_DORAEMON, R88_DORAEMON_KANA, R88_REBIRTH_DORAEMON, R88_TAG_DORAEMON } from './items-r88-doraemon.js?v=fa5bfdad8296';
+import { ITEMS_R88_SAILORMOON, R88_SAILORMOON_KANA, R88_REBIRTH_SAILORMOON, R88_TAG_SAILORMOON } from './items-r88-sailormoon.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_HAGAREN, R88_HAGAREN_KANA, R88_REBIRTH_HAGAREN, R88_TAG_HAGAREN } from './items-r88-hagaren.js?v=d0c8a3112ff6';
-import { ITEMS_R88_FROZEN, R88_FROZEN_KANA, R88_REBIRTH_FROZEN, R88_TAG_FROZEN } from './items-r88-frozen.js?v=d0c8a3112ff6';
+import { ITEMS_R88_HAGAREN, R88_HAGAREN_KANA, R88_REBIRTH_HAGAREN, R88_TAG_HAGAREN } from './items-r88-hagaren.js?v=fa5bfdad8296';
+import { ITEMS_R88_FROZEN, R88_FROZEN_KANA, R88_REBIRTH_FROZEN, R88_TAG_FROZEN } from './items-r88-frozen.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_DAI, R88_DAI_KANA, R88_REBIRTH_DAI, R88_TAG_DAI } from './items-r88-dai.js?v=d0c8a3112ff6';
-import { ITEMS_R88_DQ, R88_DQ_KANA, R88_REBIRTH_DQ, R88_TAG_DQ, R88_SETTAG_DQ } from './items-r88-dq.js?v=d0c8a3112ff6';
+import { ITEMS_R88_DAI, R88_DAI_KANA, R88_REBIRTH_DAI, R88_TAG_DAI } from './items-r88-dai.js?v=fa5bfdad8296';
+import { ITEMS_R88_DQ, R88_DQ_KANA, R88_REBIRTH_DQ, R88_TAG_DQ, R88_SETTAG_DQ } from './items-r88-dq.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_HARRYPOTTER, R88_HARRYPOTTER_KANA, R88_REBIRTH_HARRYPOTTER, R88_TAG_HARRYPOTTER, R88_TAG_SET_HARRYPOTTER } from './items-r88-harrypotter.js?v=d0c8a3112ff6';
-import { ITEMS_R88_MARIO, R88_MARIO_KANA, R88_REBIRTH_MARIO } from './items-r88-mario.js?v=d0c8a3112ff6';
+import { ITEMS_R88_HARRYPOTTER, R88_HARRYPOTTER_KANA, R88_REBIRTH_HARRYPOTTER, R88_TAG_HARRYPOTTER, R88_TAG_SET_HARRYPOTTER } from './items-r88-harrypotter.js?v=fa5bfdad8296';
+import { ITEMS_R88_MARIO, R88_MARIO_KANA, R88_REBIRTH_MARIO } from './items-r88-mario.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_POKEMON, R88_POKEMON_KANA, R88_REBIRTH_POKEMON, R88_TAG_POKEMON } from './items-r88-pokemon.js?v=d0c8a3112ff6';
+import { ITEMS_R88_POKEMON, R88_POKEMON_KANA, R88_REBIRTH_POKEMON, R88_TAG_POKEMON } from './items-r88-pokemon.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_SPYFAMILY, R88_SPYFAMILY_KANA, R88_REBIRTH_SPYFAMILY } from './items-r88-spyfamily.js?v=d0c8a3112ff6';
-import { ITEMS_R88_ORIGINAL, R88_ORIGINAL_KANA, R88_REBIRTH_ORIGINAL } from './items-r88-original.js?v=d0c8a3112ff6';
+import { ITEMS_R88_SPYFAMILY, R88_SPYFAMILY_KANA, R88_REBIRTH_SPYFAMILY } from './items-r88-spyfamily.js?v=fa5bfdad8296';
+import { ITEMS_R88_ORIGINAL, R88_ORIGINAL_KANA, R88_REBIRTH_ORIGINAL } from './items-r88-original.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_KIDS, R88_KIDS_KANA, R88_REBIRTH_KIDS, R88_TAG_KIDS } from './items-r88-kids.js?v=d0c8a3112ff6';
-import { ITEMS_R88_JIDAI, R88_JIDAI_KANA, R88_REBIRTH_JIDAI, R88_TAG_JIDAI } from './items-r88-jidai.js?v=d0c8a3112ff6';
+import { ITEMS_R88_KIDS, R88_KIDS_KANA, R88_REBIRTH_KIDS, R88_TAG_KIDS } from './items-r88-kids.js?v=fa5bfdad8296';
+import { ITEMS_R88_JIDAI, R88_JIDAI_KANA, R88_REBIRTH_JIDAI, R88_TAG_JIDAI } from './items-r88-jidai.js?v=fa5bfdad8296';
 
-import { ITEMS_R88_FRIEREN, R88_FRIEREN_KANA, R88_REBIRTH_FRIEREN, R88_TAG_FRIEREN } from './items-r88-frieren.js?v=d0c8a3112ff6';
-import { ITEMS_R88_SAIKI, R88_SAIKI_KANA, R88_REBIRTH_SAIKI, R88_TAG_SAIKI } from './items-r88-saiki.js?v=d0c8a3112ff6';
+import { ITEMS_R88_FRIEREN, R88_FRIEREN_KANA, R88_REBIRTH_FRIEREN, R88_TAG_FRIEREN } from './items-r88-frieren.js?v=fa5bfdad8296';
+import { ITEMS_R88_SAIKI, R88_SAIKI_KANA, R88_REBIRTH_SAIKI, R88_TAG_SAIKI } from './items-r88-saiki.js?v=fa5bfdad8296';
 
 const R88_PARTS = [
 { items: ITEMS_R88_YAIBA, kana: R88_YAIBA_KANA, rebirth: R88_REBIRTH_YAIBA },

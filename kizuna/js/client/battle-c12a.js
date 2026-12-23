@@ -2,8 +2,8 @@
 
 
 
-import { C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from '../shared/data/monsters-c12a.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
+import { C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from '../shared/data/monsters-c12a.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
 
 
 export const C12A_SCREEN_ANIMS = ['c12e_stomp', 'c12a_echo', 'c12a_sand', 'c12a_fluff', 'c12a_moon', 'c12p_petal', 'c12n_bomb', 'c12o_ink', 'c12o_wave'];

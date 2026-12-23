@@ -9,8 +9,8 @@
 
 
 
-import { MAPS, tileAt, isBlocked, condOk, npcCovers } from '../maps/index.js?v=d0c8a3112ff6';
-import { T } from '../tiles.js?v=d0c8a3112ff6';
+import { MAPS, tileAt, isBlocked, condOk, npcCovers } from '../maps/index.js?v=fa5bfdad8296';
+import { T } from '../tiles.js?v=fa5bfdad8296';
 
 const PAIR_REACH = 2.6;
 const BACK_REACH = 3.2;

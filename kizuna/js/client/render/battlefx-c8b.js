@@ -6,7 +6,7 @@
 
 
 
-import { playC8cFx, C8C_FINE } from './battlefx-c8c.js?v=d0c8a3112ff6';
+import { playC8cFx, C8C_FINE } from './battlefx-c8c.js?v=fa5bfdad8296';
 
 const BLUE = ['#4ab8ff', '#bfefff', '#2a6ad8', '#ffffff'];
 const RED = ['#ff8a2a', '#ffe06a', '#e0301a', '#ffffff'];

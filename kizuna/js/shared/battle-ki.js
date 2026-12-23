@@ -6,8 +6,8 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { KI_MAX, KI_RATE, kiBoosted, kiMult } from './data/ki-r119.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { KI_MAX, KI_RATE, kiBoosted, kiMult } from './data/ki-r119.js?v=fa5bfdad8296';
 
 const partsOf = (e) => (e?.type === 'multi' ? e.parts || [] : [e || {}]);
 let chargeIds = null;

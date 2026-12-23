@@ -7,10 +7,10 @@
 
 
 
-import { C10C_COLONEL, C10C_ALGOL } from '../shared/data/monsters-c10c.js?v=d0c8a3112ff6';
-import { UTSURU } from '../shared/data/abilities-c10c.js?v=d0c8a3112ff6';
-import { STONE_NAMES } from '../shared/battle-c10c.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
+import { C10C_COLONEL, C10C_ALGOL } from '../shared/data/monsters-c10c.js?v=fa5bfdad8296';
+import { UTSURU } from '../shared/data/abilities-c10c.js?v=fa5bfdad8296';
+import { STONE_NAMES } from '../shared/battle-c10c.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
 
 
 export const C10C_OWN_TELE = [C10C_COLONEL, C10C_ALGOL];

@@ -9,10 +9,10 @@
 
 
 
-import { C8_KAMEK, C8_BOWSER } from '../shared/data/monsters-c8c.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
+import { C8_KAMEK, C8_BOWSER } from '../shared/data/monsters-c8c.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
 
-import { C8R_OWN_TELE, c8rSprite, c8rDraw, c8rPresent } from './battle-c8r.js?v=d0c8a3112ff6';
+import { C8R_OWN_TELE, c8rSprite, c8rDraw, c8rPresent } from './battle-c8r.js?v=fa5bfdad8296';
 
 
 export const C8C_OWN_TELE = [C8_KAMEK, C8_BOWSER, ...C8R_OWN_TELE];

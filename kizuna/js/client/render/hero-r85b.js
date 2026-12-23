@@ -11,7 +11,7 @@
 
 
 
-import { mat, TH } from './hero-raster.js?v=d0c8a3112ff6';
+import { mat, TH } from './hero-raster.js?v=fa5bfdad8296';
 
 export const R85B_JOBS = ['enjutsushi', 'rekka'];
 

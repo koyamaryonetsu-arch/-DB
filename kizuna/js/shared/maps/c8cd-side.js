@@ -8,9 +8,9 @@
 
 
 
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { openSpot } from './labyrinth.js?v=d0c8a3112ff6';
-import { PAST_ID, HAMLET, SPRING } from './past.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { openSpot } from './labyrinth.js?v=fa5bfdad8296';
+import { PAST_ID, HAMLET, SPRING } from './past.js?v=fa5bfdad8296';
 
 
 

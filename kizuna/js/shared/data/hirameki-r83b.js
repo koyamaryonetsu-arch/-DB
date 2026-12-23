@@ -6,7 +6,7 @@
 
 
 
-import { GHOST } from './abilities-r83b.js?v=d0c8a3112ff6';
+import { GHOST } from './abilities-r83b.js?v=fa5bfdad8296';
 
 const sk = (job, o) => ({ kind: 'skill', job, hirameki: true, ...o });
 

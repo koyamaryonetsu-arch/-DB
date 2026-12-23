@@ -6,10 +6,10 @@
 
 
 
-import { C10R_TAMAGON, C10G_MOLD } from './monsters-c10a.js?v=d0c8a3112ff6';
-import { C10A_BATTLE, C10A_TRACKS } from '../maps/c10a-flags.js?v=d0c8a3112ff6';
+import { C10R_TAMAGON, C10G_MOLD } from './monsters-c10a.js?v=fa5bfdad8296';
+import { C10A_BATTLE, C10A_TRACKS } from '../maps/c10a-flags.js?v=fa5bfdad8296';
 
-import './boss-hints-c10a.js?v=d0c8a3112ff6';
+import './boss-hints-c10a.js?v=fa5bfdad8296';
 
 export const ENCOUNTERS_C10A = {
 t10r_1: [

@@ -11,11 +11,11 @@
 
 
 
-import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=d0c8a3112ff6';
-import { rewardSteps } from './sidequests-work2.js?v=d0c8a3112ff6';
+import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=fa5bfdad8296';
+import { rewardSteps } from './sidequests-work2.js?v=fa5bfdad8296';
 import {
 WQ4, WQ4_OPEN, SPA_VOICES, SPA_STEPS, ESP_VOICES, ESP_STEPS, DIG_VOICES, DIG_STEPS,
-} from '../maps/work-quests4.js?v=d0c8a3112ff6';
+} from '../maps/work-quests4.js?v=fa5bfdad8296';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;

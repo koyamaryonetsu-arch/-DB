@@ -4,7 +4,7 @@
 
 
 
-import { JOBS, SCHOOL_JOBS } from './data/jobs.js?v=d0c8a3112ff6';
+import { JOBS, SCHOOL_JOBS } from './data/jobs.js?v=fa5bfdad8296';
 
 export const CLASSMATES_MAX = 3;
 

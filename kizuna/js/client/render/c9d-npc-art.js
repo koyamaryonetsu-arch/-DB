@@ -5,7 +5,7 @@
 
 
 
-import { Painter } from './pixel.js?v=d0c8a3112ff6';
+import { Painter } from './pixel.js?v=fa5bfdad8296';
 
 const MU = { d: '#6a4a9a', b: '#a888d8', l: '#c8b0f0', hl: '#eee0ff', cap: '#4a5ac8', capD: '#3a4aa8' };
 

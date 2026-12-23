@@ -1,8 +1,8 @@
 
-import { Net } from './client/net.js?v=d0c8a3112ff6';
-import { Game } from './client/game.js?v=d0c8a3112ff6';
-import { readLinkHash } from './client/links.js?v=d0c8a3112ff6';
-import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=d0c8a3112ff6';
+import { Net } from './client/net.js?v=fa5bfdad8296';
+import { Game } from './client/game.js?v=fa5bfdad8296';
+import { readLinkHash } from './client/links.js?v=fa5bfdad8296';
+import { syncOnSite, confirmAskedServer } from './client/ui/syncui.js?v=fa5bfdad8296';
 
 async function boot() {
 

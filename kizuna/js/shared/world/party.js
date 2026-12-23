@@ -5,17 +5,17 @@
 
 
 
-import { offList } from '../cmd-off.js?v=d0c8a3112ff6';
-import { expGain } from '../data/exp-slow.js?v=d0c8a3112ff6';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=d0c8a3112ff6';
-import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=d0c8a3112ff6';
-import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../data/monsters.js?v=d0c8a3112ff6';
-import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=d0c8a3112ff6';
-import { SLOTS, ITEMS } from '../data/items.js?v=d0c8a3112ff6';
-import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=d0c8a3112ff6';
-import { wagonState, wagonTavernInfo } from './wagon.js?v=d0c8a3112ff6';
-import { difficultyOf } from '../data/difficulty.js?v=d0c8a3112ff6';
+import { offList } from '../cmd-off.js?v=fa5bfdad8296';
+import { expGain } from '../data/exp-slow.js?v=fa5bfdad8296';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js?v=fa5bfdad8296';
+import { jobBattlesForLevel, JOBS } from '../data/jobs.js?v=fa5bfdad8296';
+import { NPC_SUPPORTS, GUESTS } from '../data/shops.js?v=fa5bfdad8296';
+import { MONSTERS } from '../data/monsters.js?v=fa5bfdad8296';
+import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS } from '../data/companions.js?v=fa5bfdad8296';
+import { SLOTS, ITEMS } from '../data/items.js?v=fa5bfdad8296';
+import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js?v=fa5bfdad8296';
+import { wagonState, wagonTavernInfo } from './wagon.js?v=fa5bfdad8296';
+import { difficultyOf } from '../data/difficulty.js?v=fa5bfdad8296';
 
 
 export const PARTY_MAX = 5;

@@ -15,9 +15,9 @@
 
 
 
-import { ABILITIES, abilityRole } from './data/abilities.js?v=d0c8a3112ff6';
-import { JOBS } from './data/jobs.js?v=d0c8a3112ff6';
-import { BUFF_ACTS } from './buff-acts.js?v=d0c8a3112ff6';
+import { ABILITIES, abilityRole } from './data/abilities.js?v=fa5bfdad8296';
+import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
+import { BUFF_ACTS } from './buff-acts.js?v=fa5bfdad8296';
 
 export const TIER_MODS = [
 { mpMul: 1, acts: BUFF_ACTS, stages: 1, healMul: 1 },

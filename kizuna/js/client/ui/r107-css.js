@@ -1,6 +1,6 @@
 
 
-import { HIRA_CSS } from './hira-view.js?v=d0c8a3112ff6';
+import { HIRA_CSS } from './hira-view.js?v=fa5bfdad8296';
 
 const CSS = `
 .skills-view .sk-head > .tabs .btn { white-space: nowrap; }

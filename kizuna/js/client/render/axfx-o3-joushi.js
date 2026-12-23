@@ -1,6 +1,6 @@
 
 
-import { obj, word, strip, arrows, strike, picks, backdrop, UP, rnd, GOLD, HEAL, MP, src, papers, healAt, confetti } from './axfx-o3-lib.js?v=d0c8a3112ff6';
+import { obj, word, strip, arrows, strike, picks, backdrop, UP, rnd, GOLD, HEAL, MP, src, papers, healAt, confetti } from './axfx-o3-lib.js?v=fa5bfdad8296';
 
 const RED = '#e8202a';
 const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);

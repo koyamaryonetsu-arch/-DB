@@ -6,14 +6,14 @@
 
 
 
-import { lightCenters } from '../shared/maps/c9a-light.js?v=d0c8a3112ff6';
-import { songStage9 } from '../shared/maps/c9d-flags.js?v=d0c8a3112ff6';
+import { lightCenters } from '../shared/maps/c9a-light.js?v=fa5bfdad8296';
+import { songStage9 } from '../shared/maps/c9d-flags.js?v=fa5bfdad8296';
 import {
 stoneById9d, stoneFront9d, laneCenters9d, apartStage9d, LIGHT_SPICA9D,
-} from '../shared/maps/c9d-lane.js?v=d0c8a3112ff6';
-import { TS } from './render/tiles.js?v=d0c8a3112ff6';
-import { ctxOf } from './render/pixel.js?v=d0c8a3112ff6';
-import { el } from './ui/dom.js?v=d0c8a3112ff6';
+} from '../shared/maps/c9d-lane.js?v=fa5bfdad8296';
+import { TS } from './render/tiles.js?v=fa5bfdad8296';
+import { ctxOf } from './render/pixel.js?v=fa5bfdad8296';
+import { el } from './ui/dom.js?v=fa5bfdad8296';
 
 const DARK = 'rgba(2, 2, 8, 0.97)';
 

@@ -5,7 +5,7 @@
 
 
 
-import { playC7Fx } from './battlefx-c7.js?v=d0c8a3112ff6';
+import { playC7Fx } from './battlefx-c7.js?v=fa5bfdad8296';
 
 const BRASS = ['#d8a040', '#f0d080', '#8a6a3a', '#ffffff'];
 const SHADOW = ['#6a3ab8', '#b088ff', '#2a1440', '#f0d080'];

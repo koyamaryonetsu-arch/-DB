@@ -4,7 +4,7 @@
 
 
 
-import { spark } from './ch3-draw.js?v=d0c8a3112ff6';
+import { spark } from './ch3-draw.js?v=fa5bfdad8296';
 
 
 export const WORK6_NPC_LOOKS = {

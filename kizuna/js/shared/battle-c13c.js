@@ -29,19 +29,19 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { MONKEY_NAME, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND } from './data/monsters-c13c.js?v=d0c8a3112ff6';
-import { GRAB, CARRY, SPIN, TORNADO, STOP } from './data/abilities-c13c.js?v=d0c8a3112ff6';
-import { BOOTS, BOOTS_NAME } from './data/items-c13c.js?v=d0c8a3112ff6';
-import { ITEMS } from './data/items.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { MONKEY_NAME, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND } from './data/monsters-c13c.js?v=fa5bfdad8296';
+import { GRAB, CARRY, SPIN, TORNADO, STOP } from './data/abilities-c13c.js?v=fa5bfdad8296';
+import { BOOTS, BOOTS_NAME } from './data/items-c13c.js?v=fa5bfdad8296';
+import { ITEMS } from './data/items.js?v=fa5bfdad8296';
 
-import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=d0c8a3112ff6';
-import { canUse } from './ai.js?v=d0c8a3112ff6';
-import { pickPeople } from './battle-c9a.js?v=d0c8a3112ff6';
-import { peopleOf10 } from './battle-c10a.js?v=d0c8a3112ff6';
+import { QV_PREP, prepReady, prepUse } from './data/quests-v2.js?v=fa5bfdad8296';
+import { canUse } from './ai.js?v=fa5bfdad8296';
+import { pickPeople } from './battle-c9a.js?v=fa5bfdad8296';
+import { peopleOf10 } from './battle-c10a.js?v=fa5bfdad8296';
 
-import { TRAP_KINDS, NO_REACH } from './battle-earth.js?v=d0c8a3112ff6';
+import { TRAP_KINDS, NO_REACH } from './battle-earth.js?v=fa5bfdad8296';
 
 export { GRAB, CARRY, SPIN, TORNADO, STOP, BOOTS };
 export const CARRY_KIND = C13C_CARRY_KIND;

@@ -1,7 +1,7 @@
 
 
 
-import { fit, bez, taper, flame } from './ch3-draw.js?v=d0c8a3112ff6';
+import { fit, bez, taper, flame } from './ch3-draw.js?v=fa5bfdad8296';
 
 
 function wraps(g, x0, x1, y0, y1, n, c, lw = 0.8, tilt = 0.02) {

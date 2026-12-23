@@ -11,8 +11,8 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
-import { itemCount, addItem, removeItem } from '../stats.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=fa5bfdad8296';
+import { itemCount, addItem, removeItem } from '../stats.js?v=fa5bfdad8296';
 
 export const GIFT_STACK_MAX = 99;
 const NEWS_MAX = 10; // recruit-share.js の TAVERN_NEWS_MAX と 同じ

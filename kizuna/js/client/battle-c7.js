@@ -4,9 +4,9 @@
 
 
 
-import { C7_GATE, C7_GATE_B, C7_TEMPLE } from '../shared/data/monsters-c7.js?v=d0c8a3112ff6';
+import { C7_GATE, C7_GATE_B, C7_TEMPLE } from '../shared/data/monsters-c7.js?v=fa5bfdad8296';
 
-import { C7S_OWN_TELE, c7sDraw, c7sPresent } from './battle-c7s.js?v=d0c8a3112ff6';
+import { C7S_OWN_TELE, c7sDraw, c7sPresent } from './battle-c7s.js?v=fa5bfdad8296';
 
 
 export const C7_OWN_TELE = [C7_GATE, C7_GATE_B, C7_TEMPLE, ...C7S_OWN_TELE];

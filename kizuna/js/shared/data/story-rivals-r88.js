@@ -1,7 +1,7 @@
 
 
 
-import { RIVAL_DOORS } from './rivals-r88.js?v=d0c8a3112ff6';
+import { RIVAL_DOORS } from './rivals-r88.js?v=fa5bfdad8296';
 
 export const RIVAL_HOOKS = {};
 

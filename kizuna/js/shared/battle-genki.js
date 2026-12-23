@@ -10,7 +10,7 @@
 
 
 
-import { raceMult } from './skill-identity.js?v=d0c8a3112ff6';
+import { raceMult } from './skill-identity.js?v=fa5bfdad8296';
 
 export const GENKI = { rate: 0.1, foeCap: 0.4 };
 

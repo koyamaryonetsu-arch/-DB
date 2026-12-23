@@ -4,12 +4,12 @@
 
 
 
-import { GEAR_SETS } from './data/gear-sets.js?v=d0c8a3112ff6';
-import { fxPower, GEAR_FX } from './data/gear-fx.js?v=d0c8a3112ff6';
-import { reachOf, orbOf, wornSetIds, powerTier, addTier } from './gear-r88.js?v=d0c8a3112ff6';
-import { ITEMS, baseItemId } from './data/items.js?v=d0c8a3112ff6';
+import { GEAR_SETS } from './data/gear-sets.js?v=fa5bfdad8296';
+import { fxPower, GEAR_FX } from './data/gear-fx.js?v=fa5bfdad8296';
+import { reachOf, orbOf, wornSetIds, powerTier, addTier } from './gear-r88.js?v=fa5bfdad8296';
+import { ITEMS, baseItemId } from './data/items.js?v=fa5bfdad8296';
 
-import { BEANS } from './data/items-r88-harrypotter.js?v=d0c8a3112ff6';
+import { BEANS } from './data/items-r88-harrypotter.js?v=fa5bfdad8296';
 
 
 export function r88Actor(char) {

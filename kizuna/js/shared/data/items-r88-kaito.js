@@ -4,7 +4,7 @@
 
 
 
-import { weapon, armor, acc, priceUp } from './items-r88-kit.js?v=d0c8a3112ff6';
+import { weapon, armor, acc, priceUp } from './items-r88-kit.js?v=fa5bfdad8296';
 
 const T = { work: 'kaito' };
 

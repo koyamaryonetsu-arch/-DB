@@ -7,24 +7,24 @@
 
 
 
-import { C9A_SUITORU, C9A_HOSHIMORI, C9A_NOZZLE } from '../shared/data/monsters-c9a.js?v=d0c8a3112ff6';
-import { SHARE } from '../shared/data/abilities-c9a.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
+import { C9A_SUITORU, C9A_HOSHIMORI, C9A_NOZZLE } from '../shared/data/monsters-c9a.js?v=fa5bfdad8296';
+import { SHARE } from '../shared/data/abilities-c9a.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
 
 
-import { c9bHud, c9bSprite, c9bDraw, c9bPresent, c9bCmdItems, c9bCmdPick } from './battle-c9b.js?v=d0c8a3112ff6';
+import { c9bHud, c9bSprite, c9bDraw, c9bPresent, c9bCmdItems, c9bCmdPick } from './battle-c9b.js?v=fa5bfdad8296';
 
-import { c9dStatus } from './battle-c9d.js?v=d0c8a3112ff6';
+import { c9dStatus } from './battle-c9d.js?v=fa5bfdad8296';
 
-import { c11aStatus } from './battle-c11a.js?v=d0c8a3112ff6';
+import { c11aStatus } from './battle-c11a.js?v=fa5bfdad8296';
 
-import { c11bStatus } from './battle-c11b.js?v=d0c8a3112ff6';
+import { c11bStatus } from './battle-c11b.js?v=fa5bfdad8296';
 
-import { c11cStatus } from './battle-c11c.js?v=d0c8a3112ff6';
+import { c11cStatus } from './battle-c11c.js?v=fa5bfdad8296';
 
-import { c11dStatus } from './battle-c11d.js?v=d0c8a3112ff6';
+import { c11dStatus } from './battle-c11d.js?v=fa5bfdad8296';
 
-import { c10aStatus } from './battle-c10a.js?v=d0c8a3112ff6';
+import { c10aStatus } from './battle-c10a.js?v=fa5bfdad8296';
 
 
 export const C9A_OWN_TELE = [C9A_SUITORU, C9A_HOSHIMORI];

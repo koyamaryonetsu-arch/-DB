@@ -2,66 +2,66 @@
 
 
 
-import { Painter, shade, mix, scale2x, outline2, rimShade } from './pixel.js?v=d0c8a3112ff6';
-import { ITEMS, baseItemId, lookBaseId } from '../../shared/data/items.js?v=d0c8a3112ff6';
-import { STARTER_EQUIP } from '../../shared/stats.js?v=d0c8a3112ff6';
-import { paintMiraPrison, paintWaterStar } from './temple-chars.js?v=d0c8a3112ff6';
-import { LAB_NPC_LOOKS } from './lab-art.js?v=d0c8a3112ff6';
-import { paintCh5Special } from './ch5-art.js?v=d0c8a3112ff6';
-import { KUMOI_NPC_LOOKS, drawWings } from './ch5-kumoi-art.js?v=d0c8a3112ff6';
-import { HOSHIYOMI_NPC_LOOKS } from './ch5-hoshiyomi-art.js?v=d0c8a3112ff6';
-import { TOP_NPC_LOOKS } from './ch5-top-art.js?v=d0c8a3112ff6';
-import { FAMILY_NPC_LOOKS } from './family-art.js?v=d0c8a3112ff6';
-import { CH6_NPC_LOOKS, paintCh6Special } from './ch6-art.js?v=d0c8a3112ff6';
+import { Painter, shade, mix, scale2x, outline2, rimShade } from './pixel.js?v=fa5bfdad8296';
+import { ITEMS, baseItemId, lookBaseId } from '../../shared/data/items.js?v=fa5bfdad8296';
+import { STARTER_EQUIP } from '../../shared/stats.js?v=fa5bfdad8296';
+import { paintMiraPrison, paintWaterStar } from './temple-chars.js?v=fa5bfdad8296';
+import { LAB_NPC_LOOKS } from './lab-art.js?v=fa5bfdad8296';
+import { paintCh5Special } from './ch5-art.js?v=fa5bfdad8296';
+import { KUMOI_NPC_LOOKS, drawWings } from './ch5-kumoi-art.js?v=fa5bfdad8296';
+import { HOSHIYOMI_NPC_LOOKS } from './ch5-hoshiyomi-art.js?v=fa5bfdad8296';
+import { TOP_NPC_LOOKS } from './ch5-top-art.js?v=fa5bfdad8296';
+import { FAMILY_NPC_LOOKS } from './family-art.js?v=fa5bfdad8296';
+import { CH6_NPC_LOOKS, paintCh6Special } from './ch6-art.js?v=fa5bfdad8296';
 
-import { paintGachaSpecial } from './gacha-art.js?v=d0c8a3112ff6';
-import { paintSdDoor, paintSdDoorClosed, paintSdBoard, paintSdChest, SD_OUTLINE } from './secret-art.js?v=d0c8a3112ff6';
-import { R26_OLD_LOOK } from './hero-r26.js?v=d0c8a3112ff6';
-import { R27_OLD_LOOK } from './hero-r27.js?v=d0c8a3112ff6';
-import { R29_OLD_LOOK } from './hero-r29.js?v=d0c8a3112ff6';
-import { R33_OLD_LOOK, masc33 } from './hero-r33.js?v=d0c8a3112ff6';
-import { R40_OLD_LOOK } from './hero-r40.js?v=d0c8a3112ff6';
-import { R41B_OLD_LOOK } from './hero-r41b.js?v=d0c8a3112ff6';
-import { R41A_OLD_LOOK } from './hero-r41a.js?v=d0c8a3112ff6';
-import { R43J_OLD_LOOK } from './hero-r43j.js?v=d0c8a3112ff6';
+import { paintGachaSpecial } from './gacha-art.js?v=fa5bfdad8296';
+import { paintSdDoor, paintSdDoorClosed, paintSdBoard, paintSdChest, SD_OUTLINE } from './secret-art.js?v=fa5bfdad8296';
+import { R26_OLD_LOOK } from './hero-r26.js?v=fa5bfdad8296';
+import { R27_OLD_LOOK } from './hero-r27.js?v=fa5bfdad8296';
+import { R29_OLD_LOOK } from './hero-r29.js?v=fa5bfdad8296';
+import { R33_OLD_LOOK, masc33 } from './hero-r33.js?v=fa5bfdad8296';
+import { R40_OLD_LOOK } from './hero-r40.js?v=fa5bfdad8296';
+import { R41B_OLD_LOOK } from './hero-r41b.js?v=fa5bfdad8296';
+import { R41A_OLD_LOOK } from './hero-r41a.js?v=fa5bfdad8296';
+import { R43J_OLD_LOOK } from './hero-r43j.js?v=fa5bfdad8296';
 
-import { WEATHER_OLD_LOOK } from './hero-weather.js?v=d0c8a3112ff6';
+import { WEATHER_OLD_LOOK } from './hero-weather.js?v=fa5bfdad8296';
 
-import { R66B_OLD_LOOK } from './hero-r66b.js?v=d0c8a3112ff6';
+import { R66B_OLD_LOOK } from './hero-r66b.js?v=fa5bfdad8296';
 
-import { R66A_OLD_LOOK } from './hero-r66a.js?v=d0c8a3112ff6';
+import { R66A_OLD_LOOK } from './hero-r66a.js?v=fa5bfdad8296';
 
-import { R66C_OLD_LOOK } from './hero-r66c.js?v=d0c8a3112ff6';
+import { R66C_OLD_LOOK } from './hero-r66c.js?v=fa5bfdad8296';
 
-import { R66D_OLD_LOOK } from './hero-r66d.js?v=d0c8a3112ff6';
+import { R66D_OLD_LOOK } from './hero-r66d.js?v=fa5bfdad8296';
 
-import { R66E1_OLD_LOOK } from './hero-r66e1.js?v=d0c8a3112ff6';
+import { R66E1_OLD_LOOK } from './hero-r66e1.js?v=fa5bfdad8296';
 
-import { R66E2_OLD_LOOK } from './hero-r66e2.js?v=d0c8a3112ff6';
+import { R66E2_OLD_LOOK } from './hero-r66e2.js?v=fa5bfdad8296';
 
-import { R82B_OLD_LOOK } from './hero-r82b.js?v=d0c8a3112ff6';
+import { R82B_OLD_LOOK } from './hero-r82b.js?v=fa5bfdad8296';
 
-import { R79_OLD_LOOK } from './hero-r79.js?v=d0c8a3112ff6';
+import { R79_OLD_LOOK } from './hero-r79.js?v=fa5bfdad8296';
 
-import { R82A_OLD_LOOK } from './hero-r82a.js?v=d0c8a3112ff6';
+import { R82A_OLD_LOOK } from './hero-r82a.js?v=fa5bfdad8296';
 
-import { R83B_OLD_LOOK } from './hero-r83b.js?v=d0c8a3112ff6';
+import { R83B_OLD_LOOK } from './hero-r83b.js?v=fa5bfdad8296';
 
-import { R83A_OLD_LOOK } from './hero-r83a.js?v=d0c8a3112ff6';
+import { R83A_OLD_LOOK } from './hero-r83a.js?v=fa5bfdad8296';
 
-import { R84B_OLD_LOOK } from './hero-r84b.js?v=d0c8a3112ff6';
+import { R84B_OLD_LOOK } from './hero-r84b.js?v=fa5bfdad8296';
 
-import { R84A_OLD_LOOK } from './hero-r84a.js?v=d0c8a3112ff6';
+import { R84A_OLD_LOOK } from './hero-r84a.js?v=fa5bfdad8296';
 
-import { R85B_OLD_LOOK } from './hero-r85b.js?v=d0c8a3112ff6';
+import { R85B_OLD_LOOK } from './hero-r85b.js?v=fa5bfdad8296';
 
-import { R85A_OLD_LOOK } from './hero-r85a.js?v=d0c8a3112ff6';
+import { R85A_OLD_LOOK } from './hero-r85a.js?v=fa5bfdad8296';
 
-import { R86B_OLD_LOOK } from './hero-r86b.js?v=d0c8a3112ff6';
+import { R86B_OLD_LOOK } from './hero-r86b.js?v=fa5bfdad8296';
 
-import { R86A_OLD_LOOK } from './hero-r86a.js?v=d0c8a3112ff6';
+import { R86A_OLD_LOOK } from './hero-r86a.js?v=fa5bfdad8296';
 
-import { KIZUNA_OLD_LOOK } from './kizuna-art.js?v=d0c8a3112ff6';
+import { KIZUNA_OLD_LOOK } from './kizuna-art.js?v=fa5bfdad8296';
 
 export const CW = 16;
 export const CH = 21;
@@ -977,15 +977,17 @@ const cx = dir === 'side' ? 4 : 27;
 p.vline(cx, 24, 41, '#7a4a22'); p.vline(cx + 1, 24, 41, '#5a3a18');
 p.rect(cx - 1, 22, 3, 2, '#9a6232');
 }
-if (o.spear) {
-const sx = dir === 'side' ? 6 : 27;
+if (o.spear && dir !== 'up') drawSpear(p, dir);
+}
+
+function drawSpear(p, dir) {
+const sx = dir === 'down' ? 27 : dir === 'up' ? 4 : 6;
 p.vline(sx, 8, 41, '#7a4a22'); p.vline(sx + 1, 8, 41, '#5a3a18');
 p.tag = 'blade';
 p.rect(sx, 2, 2, 6, '#d8dce8'); p.vline(sx, 2, 7, '#ffffff'); p.set(sx, 0, '#ffffff'); p.set(sx, 1, '#d8dce8'); p.set(sx + 1, 1, '#d8dce8');
 p.tag = 'gold';
 p.hline(sx - 1, sx + 2, 8, '#c8a040');
 p.tag = 'cloth';
-}
 }
 
 
@@ -1000,7 +1002,7 @@ const ax = f === 0 ? 12 : 16;
 p.rect(ax - 4, 24, 6, 8, sh.main); p.vline(ax - 4, 24, 31, sh.rim); p.hline(ax - 4, ax + 1, 31, sh.rim); p.hline(ax - 4, ax + 1, 24, sh.rim);
 p.vline(ax - 3, 25, 30, mainL); p.tag = 'gold'; p.rect(ax - 2, 26, 2, 3, sh.boss);
 } else {
-const x = dir === 'down' ? 1 : 24, y = 24 + (dir === 'down' ? la : ra);
+const x = dir === 'down' ? 1 : 22, y = 24 + (dir === 'down' ? la : ra);
 p.rect(x, y, 7, 9, sh.main);
 p.hline(x, x + 6, y, sh.rim); p.hline(x, x + 6, y + 8, sh.rim); p.vline(x, y, y + 8, sh.rim); p.vline(x + 6, y, y + 8, sh.rim);
 if (dir === 'down') {
@@ -1069,7 +1071,7 @@ default:
 return;
 }
 
-const hx = dir === 'down' ? 25 : 5;
+const hx = dir === 'down' ? 25 : w.cat === 'spear' || w.cat === 'staff' ? 4 : 6;
 const hy = 31 + (dir === 'down' ? ra : la);
 switch (w.cat) {
 case 'sword':
@@ -1878,13 +1880,19 @@ outline2(q, '#6a3a8a', 0);
 
 if (o.cape && vdir !== 'up') drawCape(p, vdir, f, o);
 if (o.wings && vdir !== 'up') drawWings(p, vdir, f, o);
+
+if (vdir === 'up') {
+if (o.spear) { drawSpear(p, vdir); p.tag = 'cloth'; }
+drawGear(p, vdir, f, o);
+p.tag = 'cloth';
+}
 drawBody(p, vdir, f, o);
 if (o.cape && vdir === 'up') drawCape(p, vdir, f, o);
 if (o.wings && vdir === 'up') drawWings(p, vdir, f, o);
 drawHead(p, vdir, f, o);
 if (o.mask) drawMask(p, vdir);
 if (o.glasses) drawGlasses(p, vdir);
-drawGear(p, vdir, f, o);
+if (vdir !== 'up') drawGear(p, vdir, f, o);
 if (o.rose) drawRose(p, vdir, f, o);
 drawHat(p, vdir, f, o);
 q = scale2x(p);

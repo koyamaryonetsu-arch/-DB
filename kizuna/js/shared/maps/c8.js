@@ -11,14 +11,14 @@
 
 
 
-import { buildC8aPalaceMaps, C8A_MAPS } from './c8a-palace.js?v=d0c8a3112ff6';
-import { attachC8aField } from './c8a-field.js?v=d0c8a3112ff6';
-import { buildC8bTempleMaps, C8B_MAPS } from './c8b-temple.js?v=d0c8a3112ff6';
-import { attachC8bSea } from './c8b-sea.js?v=d0c8a3112ff6';
-import { buildC8cFortMaps, C8C_MAPS } from './c8c-fort.js?v=d0c8a3112ff6';
-import { attachC8cField } from './c8c-field.js?v=d0c8a3112ff6';
+import { buildC8aPalaceMaps, C8A_MAPS } from './c8a-palace.js?v=fa5bfdad8296';
+import { attachC8aField } from './c8a-field.js?v=fa5bfdad8296';
+import { buildC8bTempleMaps, C8B_MAPS } from './c8b-temple.js?v=fa5bfdad8296';
+import { attachC8bSea } from './c8b-sea.js?v=fa5bfdad8296';
+import { buildC8cFortMaps, C8C_MAPS } from './c8c-fort.js?v=fa5bfdad8296';
+import { attachC8cField } from './c8c-field.js?v=fa5bfdad8296';
 
-import { attachC8r, C8R_MAPS } from './c8r.js?v=d0c8a3112ff6';
+import { attachC8r, C8R_MAPS } from './c8r.js?v=fa5bfdad8296';
 
 
 export const CH8A_MAPS = [...C8A_MAPS];

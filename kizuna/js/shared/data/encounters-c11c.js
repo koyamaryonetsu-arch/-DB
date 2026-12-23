@@ -5,10 +5,10 @@
 
 
 
-import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_ACE, C11C_GUARD } from './monsters-c11c.js?v=d0c8a3112ff6';
-import { C11C_BATTLE_B as C11C_BATTLE, C11C_TRACKS_B as C11C_TRACKS } from '../maps/c11c-flags.js?v=d0c8a3112ff6';
+import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_ACE, C11C_GUARD } from './monsters-c11c.js?v=fa5bfdad8296';
+import { C11C_BATTLE_B as C11C_BATTLE, C11C_TRACKS_B as C11C_TRACKS } from '../maps/c11c-flags.js?v=fa5bfdad8296';
 
-import './boss-hints-c11c.js?v=d0c8a3112ff6';
+import './boss-hints-c11c.js?v=fa5bfdad8296';
 
 export const ENCOUNTERS_C11C = {
 t11c_hall1: [

@@ -5,9 +5,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { prand } from './pixel.js?v=d0c8a3112ff6';
-import { THEME_PARTS } from './tiles-castle.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { prand } from './pixel.js?v=fa5bfdad8296';
+import { THEME_PARTS } from './tiles-castle.js?v=fa5bfdad8296';
 
 const RD = { d: '#2a1a16', b: '#4a3430', l: '#6a5048', hl: '#8a6a5a' };
 const WL = { d: '#140806', b: '#2a1612', l: '#3e2018', hl: '#5a3020' };

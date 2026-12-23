@@ -312,7 +312,7 @@ ryujin_kenshi: ['bolt', 'light', 'master'], // 竜神の剣士（雷の 玉・�
 });
 
 
-import { kizunaMap } from './kizuna.js?v=d0c8a3112ff6';
+import { kizunaMap } from './kizuna.js?v=fa5bfdad8296';
 Object.assign(JOB_TAGS, kizunaMap('tags'));
 
 

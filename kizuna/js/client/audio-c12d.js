@@ -16,8 +16,8 @@
 
 
 
-import { C9A_TOOLS } from './audio-c9a.js?v=d0c8a3112ff6';
-import { SEA_MOTIF } from './audio-c12a.js?v=d0c8a3112ff6';
+import { C9A_TOOLS } from './audio-c9a.js?v=fa5bfdad8296';
+import { SEA_MOTIF } from './audio-c12a.js?v=fa5bfdad8296';
 
 const { SHARP, FLAT, bassLine, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const F = { sp: FLAT };

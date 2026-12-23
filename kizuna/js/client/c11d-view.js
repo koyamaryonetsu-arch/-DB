@@ -4,9 +4,9 @@
 
 
 
-import { C11D_SONG_ORDER } from '../shared/maps/c11d-flags.js?v=d0c8a3112ff6';
-import { PAD_COLORS11D } from './render/tiles-c11d.js?v=d0c8a3112ff6';
-import { TS } from './render/tiles.js?v=d0c8a3112ff6';
+import { C11D_SONG_ORDER } from '../shared/maps/c11d-flags.js?v=fa5bfdad8296';
+import { PAD_COLORS11D } from './render/tiles-c11d.js?v=fa5bfdad8296';
+import { TS } from './render/tiles.js?v=fa5bfdad8296';
 
 
 const PAD_HZ = [587.3, 1046.5, 659.3, 698.5, 784.0, 880.0, 987.8];

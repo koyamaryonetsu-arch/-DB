@@ -11,17 +11,17 @@
 
 
 
-import { C13B, C13B_ACT0, C13B_TRACKS, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=d0c8a3112ff6';
-import { C13A } from '../maps/c13a-flags.js?v=d0c8a3112ff6';
+import { C13B, C13B_ACT0, C13B_TRACKS, C13B_BATTLE, C13B_DAWN_ITEM } from '../maps/c13b-flags.js?v=fa5bfdad8296';
+import { C13A } from '../maps/c13a-flags.js?v=fa5bfdad8296';
 import {
 C13B_MAP, C13B_MARK, C13B_QUEEN, C13B_BOSS_SHORT, C13B_GATEKEEPER_SHORT, C13B_GRANNY, C13B_BOSS_MON, C13B_CAPITAL, C13B_PROMISE_ITEM, C13B_DAWN_NAME,
-} from '../maps/c13b-names.js?v=d0c8a3112ff6';
-import { CAPITAL_NORTH13B, FIELD_POS13B, TOWN_POS13B, VILLAGE_POS13B, CLIFF_POS13B, CASTLE_POS13B, TOWER_POS13B } from '../maps/c13b-rows.js?v=d0c8a3112ff6';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d0c8a3112ff6';
-import { kingdomsObjective } from './c13-kingdoms.js?v=d0c8a3112ff6';
-import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
-import { mergeBossHints } from './boss-hints.js?v=d0c8a3112ff6';
-import { innSteps } from './inn.js?v=d0c8a3112ff6';
+} from '../maps/c13b-names.js?v=fa5bfdad8296';
+import { CAPITAL_NORTH13B, FIELD_POS13B, TOWN_POS13B, VILLAGE_POS13B, CLIFF_POS13B, CASTLE_POS13B, TOWER_POS13B } from '../maps/c13b-rows.js?v=fa5bfdad8296';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=fa5bfdad8296';
+import { kingdomsObjective } from './c13-kingdoms.js?v=fa5bfdad8296';
+import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
+import { mergeBossHints } from './boss-hints.js?v=fa5bfdad8296';
+import { innSteps } from './inn.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

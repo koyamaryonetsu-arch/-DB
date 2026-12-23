@@ -4,7 +4,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=d0c8a3112ff6';
+import { registerVariant } from './variants.js?v=fa5bfdad8296';
 
 
 export const EARTH_VARIANTS = [registerVariant('sky_guard', 'dark'), registerVariant('earth_pillbug', 'red'), registerVariant('root_sprite', 'gold')];

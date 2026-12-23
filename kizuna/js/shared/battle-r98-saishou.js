@@ -3,7 +3,7 @@
 
 
 
-import { activePlan } from './battle-r83a.js?v=d0c8a3112ff6';
+import { activePlan } from './battle-r83a.js?v=fa5bfdad8296';
 
 
 export const SAISHOU_AI = { sig: 0.55, kaigi: 0.35, ten: 0.85, many: 0.15, seme: 1 };

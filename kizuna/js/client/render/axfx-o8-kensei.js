@@ -1,7 +1,7 @@
 
 
 
-import { prop, text, hands, above, per, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=d0c8a3112ff6';
+import { prop, text, hands, above, per, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=fa5bfdad8296';
 
 const BLADE = '#eef4ff', STEEL = '#9ab8e8', GOLD = '#ffd23a', W = '#ffffff', SAKURA = ['#f7a1c4', '#ffd0e4', '#ffffff'], AQUA = '#8ad8ff';
 

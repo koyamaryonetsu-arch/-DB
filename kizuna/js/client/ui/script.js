@@ -1,24 +1,24 @@
 
-import { el } from './dom.js?v=d0c8a3112ff6';
-import { paintRare } from './rarity.js?v=d0c8a3112ff6';
-import { ListMenu, askText } from './dom.js?v=d0c8a3112ff6';
-import { backAction } from '../../shared/choice-back.js?v=d0c8a3112ff6';
-import { openServiceUI } from './services.js?v=d0c8a3112ff6';
-import { monsterCanvas } from '../render/monsters.js?v=d0c8a3112ff6';
-import { npcSprite } from '../field.js?v=d0c8a3112ff6';
-import { reportError } from '../errlog.js?v=d0c8a3112ff6';
+import { el } from './dom.js?v=fa5bfdad8296';
+import { paintRare } from './rarity.js?v=fa5bfdad8296';
+import { ListMenu, askText } from './dom.js?v=fa5bfdad8296';
+import { backAction } from '../../shared/choice-back.js?v=fa5bfdad8296';
+import { openServiceUI } from './services.js?v=fa5bfdad8296';
+import { monsterCanvas } from '../render/monsters.js?v=fa5bfdad8296';
+import { npcSprite } from '../field.js?v=fa5bfdad8296';
+import { reportError } from '../errlog.js?v=fa5bfdad8296';
 
-import { paperPop } from './paper-pop.js?v=d0c8a3112ff6';
+import { paperPop } from './paper-pop.js?v=fa5bfdad8296';
 
-import { rivalPop } from './rivals-r88.js?v=d0c8a3112ff6';
+import { rivalPop } from './rivals-r88.js?v=fa5bfdad8296';
 
-import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=d0c8a3112ff6';
+import { timeShiftFx, clearTimeShift } from '../time-shift.js?v=fa5bfdad8296';
 
-import { eggCanvas } from './eggs.js?v=d0c8a3112ff6';
+import { eggCanvas } from './eggs.js?v=fa5bfdad8296';
 
-import { ensureVariantId } from '../../shared/data/variants.js?v=d0c8a3112ff6';
+import { ensureVariantId } from '../../shared/data/variants.js?v=fa5bfdad8296';
 
-import { setWide10a } from '../c10a-view.js?v=d0c8a3112ff6';
+import { setWide10a } from '../c10a-view.js?v=fa5bfdad8296';
 
 const TYPE_MS = 28;
 

@@ -5,7 +5,7 @@
 
 
 
-import { Painter } from './pixel.js?v=d0c8a3112ff6';
+import { Painter } from './pixel.js?v=fa5bfdad8296';
 
 
 function paintQueen(dir, f) {

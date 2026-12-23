@@ -13,15 +13,15 @@
 
 
 
-import { TOP, END_A, END_B, FONT_FLAG, TOP_POS, CASTLE_TOP_ID } from '../maps/castle-top.js?v=d0c8a3112ff6';
-import { memoryShardsAll } from '../maps/memory.js?v=d0c8a3112ff6';
-import { LETTER_FLAG } from '../maps/earth.js?v=d0c8a3112ff6';
-import { HANONO_POS, KUMOI_POS } from '../maps/kumoi.js?v=d0c8a3112ff6';
-import { PLACES } from '../maps/overworld.js?v=d0c8a3112ff6';
-import { FEST_DECO } from '../maps/tower.js?v=d0c8a3112ff6';
-import { NPC_SUPPORTS } from './shops.js?v=d0c8a3112ff6';
-import { isNightFor, advanceClock } from '../world/clock.js?v=d0c8a3112ff6';
-import { NOCTO_COMPANION } from './companions-castle.js?v=d0c8a3112ff6';
+import { TOP, END_A, END_B, FONT_FLAG, TOP_POS, CASTLE_TOP_ID } from '../maps/castle-top.js?v=fa5bfdad8296';
+import { memoryShardsAll } from '../maps/memory.js?v=fa5bfdad8296';
+import { LETTER_FLAG } from '../maps/earth.js?v=fa5bfdad8296';
+import { HANONO_POS, KUMOI_POS } from '../maps/kumoi.js?v=fa5bfdad8296';
+import { PLACES } from '../maps/overworld.js?v=fa5bfdad8296';
+import { FEST_DECO } from '../maps/tower.js?v=fa5bfdad8296';
+import { NPC_SUPPORTS } from './shops.js?v=fa5bfdad8296';
+import { isNightFor, advanceClock } from '../world/clock.js?v=fa5bfdad8296';
+import { NOCTO_COMPANION } from './companions-castle.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

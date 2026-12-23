@@ -14,18 +14,18 @@
 
 import {
 C9C, C9C_ACT2, C9C_MAP, C9C_BATTLE, C9C_BOSS_MON, C9C_RIDDLE_NAME, C9C_MECHA_NAME, C9C_TRACKS, NOTE_MI, ALGOL_NAME, C9C_SONG_REVERSED,
-} from '../maps/c9c-flags.js?v=d0c8a3112ff6';
-import { SPICA_NAME } from '../maps/c9a-flags.js?v=d0c8a3112ff6';
-import { UNDER_RAFT } from '../maps/c9b-flags.js?v=d0c8a3112ff6';
-import { UNDER_POS } from '../maps/c9b-rows.js?v=d0c8a3112ff6';
-import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=d0c8a3112ff6';
-import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=d0c8a3112ff6';
-import { TRIO9A } from './story-c9a.js?v=d0c8a3112ff6';
-import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
-import { SHOPS } from './shops.js?v=d0c8a3112ff6';
-import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=d0c8a3112ff6';
-import { C9C_SHOP_ADD } from './items-c9c.js?v=d0c8a3112ff6';
-import { mergeBossHints } from './boss-hints.js?v=d0c8a3112ff6';
+} from '../maps/c9c-flags.js?v=fa5bfdad8296';
+import { SPICA_NAME } from '../maps/c9a-flags.js?v=fa5bfdad8296';
+import { UNDER_RAFT } from '../maps/c9b-flags.js?v=fa5bfdad8296';
+import { UNDER_POS } from '../maps/c9b-rows.js?v=fa5bfdad8296';
+import { RIVER_POS, PYR_C_POS } from '../maps/c9c-rows.js?v=fa5bfdad8296';
+import { C9C_SEEN, C9C_BUTTONS, C9C_BUTTON_FLAGS, PEDESTALS9C, PED_MI, PYR_B1_STAIRS9C } from '../maps/c9c.js?v=fa5bfdad8296';
+import { TRIO9A } from './story-c9a.js?v=fa5bfdad8296';
+import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
+import { SHOPS } from './shops.js?v=fa5bfdad8296';
+import { C9B_SHOP_WEAPONS, C9B_SHOP_ARMOR } from './items-c9b.js?v=fa5bfdad8296';
+import { C9C_SHOP_ADD } from './items-c9c.js?v=fa5bfdad8296';
+import { mergeBossHints } from './boss-hints.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

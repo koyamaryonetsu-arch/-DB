@@ -17,145 +17,145 @@
 
 
 
-import { ADV_ABILITIES } from './abilities-adv.js?v=d0c8a3112ff6';
-import { CH2_ABILITIES } from './abilities-ch2.js?v=d0c8a3112ff6';
-import { JOB_ABILITIES } from './abilities-jobs.js?v=d0c8a3112ff6';
-import { HIRA_ABILITIES } from './hirameki.js?v=d0c8a3112ff6';
-import { TRAVEL_ABILITIES } from './sky.js?v=d0c8a3112ff6';
-import { RARE_ABILITIES } from './monsters-rare.js?v=d0c8a3112ff6';
-import { R23_ABILITIES } from './monsters-r23.js?v=d0c8a3112ff6';
-import { JOB2_ABILITIES } from './abilities-jobs2.js?v=d0c8a3112ff6';
-import { CH3_ABILITIES } from './abilities-ch3.js?v=d0c8a3112ff6';
-import { CH4_ABILITIES } from './abilities-ch4.js?v=d0c8a3112ff6';
-import { TEMPLE_ABILITIES } from './abilities-temple.js?v=d0c8a3112ff6';
-import { LAB_ABILITIES } from './abilities-lab.js?v=d0c8a3112ff6';
+import { ADV_ABILITIES } from './abilities-adv.js?v=fa5bfdad8296';
+import { CH2_ABILITIES } from './abilities-ch2.js?v=fa5bfdad8296';
+import { JOB_ABILITIES } from './abilities-jobs.js?v=fa5bfdad8296';
+import { HIRA_ABILITIES } from './hirameki.js?v=fa5bfdad8296';
+import { TRAVEL_ABILITIES } from './sky.js?v=fa5bfdad8296';
+import { RARE_ABILITIES } from './monsters-rare.js?v=fa5bfdad8296';
+import { R23_ABILITIES } from './monsters-r23.js?v=fa5bfdad8296';
+import { JOB2_ABILITIES } from './abilities-jobs2.js?v=fa5bfdad8296';
+import { CH3_ABILITIES } from './abilities-ch3.js?v=fa5bfdad8296';
+import { CH4_ABILITIES } from './abilities-ch4.js?v=fa5bfdad8296';
+import { TEMPLE_ABILITIES } from './abilities-temple.js?v=fa5bfdad8296';
+import { LAB_ABILITIES } from './abilities-lab.js?v=fa5bfdad8296';
 
-import { ARENA_ABILITIES } from './abilities-arena.js?v=d0c8a3112ff6';
-import { TOWER_ABILITIES } from './abilities-tower.js?v=d0c8a3112ff6';
-import { KUMOI_ABILITIES } from './abilities-kumoi.js?v=d0c8a3112ff6';
-import { HOSHIYOMI_ABILITIES } from './abilities-hoshiyomi.js?v=d0c8a3112ff6';
-import { EARTH_ABILITIES } from './abilities-earth.js?v=d0c8a3112ff6';
-import { FINAL_ABILITIES } from './abilities-final.js?v=d0c8a3112ff6';
-import { PHANTOM_ABILITIES } from './abilities-phantom.js?v=d0c8a3112ff6';
-import { PAST_ABILITIES } from './abilities-past.js?v=d0c8a3112ff6';
-import { ROAD_ABILITIES } from './abilities-road.js?v=d0c8a3112ff6';
-import { TOKEI_ABILITIES } from './abilities-tokei.js?v=d0c8a3112ff6';
-import { TOKEI6_ABILITIES, addZenBy } from './abilities-tokei6.js?v=d0c8a3112ff6';
-import { C7_ABILITIES } from './abilities-c7.js?v=d0c8a3112ff6';
-import { C7S_ABILITIES } from './abilities-c7s.js?v=d0c8a3112ff6';
-import { C7I_ABILITIES } from './abilities-c7i.js?v=d0c8a3112ff6';
-import { C8A_ABILITIES } from './abilities-c8a.js?v=d0c8a3112ff6';
-import { C8B_ABILITIES } from './abilities-c8b.js?v=d0c8a3112ff6';
-import { C8C_ABILITIES } from './abilities-c8c.js?v=d0c8a3112ff6';
-import { C8R_ABILITIES } from './abilities-c8r.js?v=d0c8a3112ff6';
-import { C9A_ABILITIES } from './abilities-c9a.js?v=d0c8a3112ff6';
-import { C9B_ABILITIES } from './abilities-c9b.js?v=d0c8a3112ff6';
-import { C9C_ABILITIES } from './abilities-c9c.js?v=d0c8a3112ff6';
-import { C9D_ABILITIES } from './abilities-c9d.js?v=d0c8a3112ff6';
-import { C10A_ABILITIES } from './abilities-c10a.js?v=d0c8a3112ff6';
+import { ARENA_ABILITIES } from './abilities-arena.js?v=fa5bfdad8296';
+import { TOWER_ABILITIES } from './abilities-tower.js?v=fa5bfdad8296';
+import { KUMOI_ABILITIES } from './abilities-kumoi.js?v=fa5bfdad8296';
+import { HOSHIYOMI_ABILITIES } from './abilities-hoshiyomi.js?v=fa5bfdad8296';
+import { EARTH_ABILITIES } from './abilities-earth.js?v=fa5bfdad8296';
+import { FINAL_ABILITIES } from './abilities-final.js?v=fa5bfdad8296';
+import { PHANTOM_ABILITIES } from './abilities-phantom.js?v=fa5bfdad8296';
+import { PAST_ABILITIES } from './abilities-past.js?v=fa5bfdad8296';
+import { ROAD_ABILITIES } from './abilities-road.js?v=fa5bfdad8296';
+import { TOKEI_ABILITIES } from './abilities-tokei.js?v=fa5bfdad8296';
+import { TOKEI6_ABILITIES, addZenBy } from './abilities-tokei6.js?v=fa5bfdad8296';
+import { C7_ABILITIES } from './abilities-c7.js?v=fa5bfdad8296';
+import { C7S_ABILITIES } from './abilities-c7s.js?v=fa5bfdad8296';
+import { C7I_ABILITIES } from './abilities-c7i.js?v=fa5bfdad8296';
+import { C8A_ABILITIES } from './abilities-c8a.js?v=fa5bfdad8296';
+import { C8B_ABILITIES } from './abilities-c8b.js?v=fa5bfdad8296';
+import { C8C_ABILITIES } from './abilities-c8c.js?v=fa5bfdad8296';
+import { C8R_ABILITIES } from './abilities-c8r.js?v=fa5bfdad8296';
+import { C9A_ABILITIES } from './abilities-c9a.js?v=fa5bfdad8296';
+import { C9B_ABILITIES } from './abilities-c9b.js?v=fa5bfdad8296';
+import { C9C_ABILITIES } from './abilities-c9c.js?v=fa5bfdad8296';
+import { C9D_ABILITIES } from './abilities-c9d.js?v=fa5bfdad8296';
+import { C10A_ABILITIES } from './abilities-c10a.js?v=fa5bfdad8296';
 
-import { C10B_ABILITIES } from './abilities-c10b.js?v=d0c8a3112ff6';
+import { C10B_ABILITIES } from './abilities-c10b.js?v=fa5bfdad8296';
 
-import { C10C_ABILITIES } from './abilities-c10c.js?v=d0c8a3112ff6';
+import { C10C_ABILITIES } from './abilities-c10c.js?v=fa5bfdad8296';
 
-import { C10D_ABILITIES } from './abilities-c10d.js?v=d0c8a3112ff6';
+import { C10D_ABILITIES } from './abilities-c10d.js?v=fa5bfdad8296';
 
-import { C11A_ABILITIES } from './abilities-c11a.js?v=d0c8a3112ff6';
+import { C11A_ABILITIES } from './abilities-c11a.js?v=fa5bfdad8296';
 
-import { C11B_ABILITIES } from './abilities-c11b.js?v=d0c8a3112ff6';
+import { C11B_ABILITIES } from './abilities-c11b.js?v=fa5bfdad8296';
 
-import { C11C_ABILITIES } from './abilities-c11c.js?v=d0c8a3112ff6';
+import { C11C_ABILITIES } from './abilities-c11c.js?v=fa5bfdad8296';
 
-import { C11D_ABILITIES } from './abilities-c11d.js?v=d0c8a3112ff6';
+import { C11D_ABILITIES } from './abilities-c11d.js?v=fa5bfdad8296';
 
-import { C12A_ABILITIES } from './abilities-c12a.js?v=d0c8a3112ff6';
+import { C12A_ABILITIES } from './abilities-c12a.js?v=fa5bfdad8296';
 
-import { C12B_ABILITIES } from './abilities-c12b.js?v=d0c8a3112ff6';
+import { C12B_ABILITIES } from './abilities-c12b.js?v=fa5bfdad8296';
 
-import { C12C_ABILITIES } from './abilities-c12c.js?v=d0c8a3112ff6';
+import { C12C_ABILITIES } from './abilities-c12c.js?v=fa5bfdad8296';
 
-import { C12D_ABILITIES } from './abilities-c12d.js?v=d0c8a3112ff6';
+import { C12D_ABILITIES } from './abilities-c12d.js?v=fa5bfdad8296';
 
-import { C13A_ABILITIES } from './abilities-c13a.js?v=d0c8a3112ff6';
+import { C13A_ABILITIES } from './abilities-c13a.js?v=fa5bfdad8296';
 
-import { C13B_ABILITIES } from './abilities-c13b.js?v=d0c8a3112ff6';
+import { C13B_ABILITIES } from './abilities-c13b.js?v=fa5bfdad8296';
 
-import { C13C_ABILITIES } from './abilities-c13c.js?v=d0c8a3112ff6';
+import { C13C_ABILITIES } from './abilities-c13c.js?v=fa5bfdad8296';
 
-import { C13D_ABILITIES } from './abilities-c13d.js?v=d0c8a3112ff6';
+import { C13D_ABILITIES } from './abilities-c13d.js?v=fa5bfdad8296';
 
-import { QV_TIER_ABILITIES } from './abilities-qv.js?v=d0c8a3112ff6';
+import { QV_TIER_ABILITIES } from './abilities-qv.js?v=fa5bfdad8296';
 
-import { JQ_ABILITIES } from './abilities-jq.js?v=d0c8a3112ff6';
-import { JOB3_ABILITIES } from './abilities-jobs3.js?v=d0c8a3112ff6';
-import { JOB4_ABILITIES } from './abilities-jobs4.js?v=d0c8a3112ff6';
+import { JQ_ABILITIES } from './abilities-jq.js?v=fa5bfdad8296';
+import { JOB3_ABILITIES } from './abilities-jobs3.js?v=fa5bfdad8296';
+import { JOB4_ABILITIES } from './abilities-jobs4.js?v=fa5bfdad8296';
 
-import { JOB5_ABILITIES } from './abilities-jobs5.js?v=d0c8a3112ff6';
+import { JOB5_ABILITIES } from './abilities-jobs5.js?v=fa5bfdad8296';
 
-import { JOB6_ABILITIES } from './abilities-jobs6.js?v=d0c8a3112ff6';
-import { FIELD27_ABILITIES } from './abilities-field27.js?v=d0c8a3112ff6';
+import { JOB6_ABILITIES } from './abilities-jobs6.js?v=fa5bfdad8296';
+import { FIELD27_ABILITIES } from './abilities-field27.js?v=fa5bfdad8296';
 
-import { JOB7_ABILITIES } from './abilities-jobs7.js?v=d0c8a3112ff6';
+import { JOB7_ABILITIES } from './abilities-jobs7.js?v=fa5bfdad8296';
 
-import { JOB8_ABILITIES } from './abilities-jobs8.js?v=d0c8a3112ff6';
+import { JOB8_ABILITIES } from './abilities-jobs8.js?v=fa5bfdad8296';
 
-import { JOB9_ABILITIES } from './abilities-jobs9.js?v=d0c8a3112ff6';
+import { JOB9_ABILITIES } from './abilities-jobs9.js?v=fa5bfdad8296';
 
-import { JOB10_ABILITIES } from './abilities-jobs10.js?v=d0c8a3112ff6';
+import { JOB10_ABILITIES } from './abilities-jobs10.js?v=fa5bfdad8296';
 
-import { R41B_ABILITIES } from './abilities-r41b.js?v=d0c8a3112ff6';
+import { R41B_ABILITIES } from './abilities-r41b.js?v=fa5bfdad8296';
 
-import { R41A_ABILITIES } from './abilities-r41a.js?v=d0c8a3112ff6';
+import { R41A_ABILITIES } from './abilities-r41a.js?v=fa5bfdad8296';
 
-import { OUGI_ABILITIES } from './abilities-ougi.js?v=d0c8a3112ff6';
+import { OUGI_ABILITIES } from './abilities-ougi.js?v=fa5bfdad8296';
 
-import { R43J_ABILITIES } from './abilities-r43j.js?v=d0c8a3112ff6';
+import { R43J_ABILITIES } from './abilities-r43j.js?v=fa5bfdad8296';
 
-import { POKEMON_ABILITIES } from './abilities-pokemon.js?v=d0c8a3112ff6';
+import { POKEMON_ABILITIES } from './abilities-pokemon.js?v=fa5bfdad8296';
 
-import { DQM_ABILITIES } from './abilities-dqm.js?v=d0c8a3112ff6';
+import { DQM_ABILITIES } from './abilities-dqm.js?v=fa5bfdad8296';
 
-import { WEATHER_ABILITIES } from './abilities-weather.js?v=d0c8a3112ff6';
+import { WEATHER_ABILITIES } from './abilities-weather.js?v=fa5bfdad8296';
 
-import { PHANTOM_ABILITIES_C } from './abilities-phantom-c.js?v=d0c8a3112ff6';
+import { PHANTOM_ABILITIES_C } from './abilities-phantom-c.js?v=fa5bfdad8296';
 
-import { PHANTOM_ABILITIES_A } from './abilities-phantom-a.js?v=d0c8a3112ff6';
+import { PHANTOM_ABILITIES_A } from './abilities-phantom-a.js?v=fa5bfdad8296';
 
-import { PHANTOM_ABILITIES_B } from './abilities-phantom-b.js?v=d0c8a3112ff6';
+import { PHANTOM_ABILITIES_B } from './abilities-phantom-b.js?v=fa5bfdad8296';
 
-import { R66B_ABILITIES } from './abilities-r66b.js?v=d0c8a3112ff6';
+import { R66B_ABILITIES } from './abilities-r66b.js?v=fa5bfdad8296';
 
-import { R66A_ABILITIES } from './abilities-r66a.js?v=d0c8a3112ff6';
+import { R66A_ABILITIES } from './abilities-r66a.js?v=fa5bfdad8296';
 
-import { R66C_ABILITIES } from './abilities-r66c.js?v=d0c8a3112ff6';
+import { R66C_ABILITIES } from './abilities-r66c.js?v=fa5bfdad8296';
 
-import { R66D_ABILITIES } from './abilities-r66d.js?v=d0c8a3112ff6';
+import { R66D_ABILITIES } from './abilities-r66d.js?v=fa5bfdad8296';
 
-import { R66E1_ABILITIES } from './abilities-r66e1.js?v=d0c8a3112ff6';
+import { R66E1_ABILITIES } from './abilities-r66e1.js?v=fa5bfdad8296';
 
-import { R66E2_ABILITIES } from './abilities-r66e2.js?v=d0c8a3112ff6';
+import { R66E2_ABILITIES } from './abilities-r66e2.js?v=fa5bfdad8296';
 
-import { R82A_ABILITIES } from './abilities-r82a.js?v=d0c8a3112ff6';
+import { R82A_ABILITIES } from './abilities-r82a.js?v=fa5bfdad8296';
 
-import { R82B_ABILITIES } from './abilities-r82b.js?v=d0c8a3112ff6';
+import { R82B_ABILITIES } from './abilities-r82b.js?v=fa5bfdad8296';
 
-import { R83B_ABILITIES } from './abilities-r83b.js?v=d0c8a3112ff6';
+import { R83B_ABILITIES } from './abilities-r83b.js?v=fa5bfdad8296';
 
-import { R83A_ABILITIES } from './abilities-r83a.js?v=d0c8a3112ff6';
+import { R83A_ABILITIES } from './abilities-r83a.js?v=fa5bfdad8296';
 
-import { R84B_ABILITIES } from './abilities-r84b.js?v=d0c8a3112ff6';
+import { R84B_ABILITIES } from './abilities-r84b.js?v=fa5bfdad8296';
 
-import { R84A_ABILITIES } from './abilities-r84a.js?v=d0c8a3112ff6';
+import { R84A_ABILITIES } from './abilities-r84a.js?v=fa5bfdad8296';
 
-import { R85B_ABILITIES } from './abilities-r85b.js?v=d0c8a3112ff6';
+import { R85B_ABILITIES } from './abilities-r85b.js?v=fa5bfdad8296';
 
-import { R85A_ABILITIES } from './abilities-r85a.js?v=d0c8a3112ff6';
+import { R85A_ABILITIES } from './abilities-r85a.js?v=fa5bfdad8296';
 
-import { R86B_ABILITIES } from './abilities-r86b.js?v=d0c8a3112ff6';
+import { R86B_ABILITIES } from './abilities-r86b.js?v=fa5bfdad8296';
 
-import { R86A_ABILITIES } from './abilities-r86a.js?v=d0c8a3112ff6';
+import { R86A_ABILITIES } from './abilities-r86a.js?v=fa5bfdad8296';
 
-import { KIZUNA_ABILITIES } from './kizuna.js?v=d0c8a3112ff6';
+import { KIZUNA_ABILITIES } from './kizuna.js?v=fa5bfdad8296';
 
 export const ABILITIES = {
 
@@ -870,19 +870,19 @@ Object.assign(ABILITIES, R86A_ABILITIES);
 
 Object.assign(ABILITIES, KIZUNA_ABILITIES);
 
-import { R88_ABILITIES } from './abilities-r88.js?v=d0c8a3112ff6';
+import { R88_ABILITIES } from './abilities-r88.js?v=fa5bfdad8296';
 Object.assign(ABILITIES, R88_ABILITIES);
 
-import { rivalAbilities } from './rivals-r88.js?v=d0c8a3112ff6';
+import { rivalAbilities } from './rivals-r88.js?v=fa5bfdad8296';
 Object.assign(ABILITIES, rivalAbilities());
 
-import { applyBossR110Abilities } from './boss-r110.js?v=d0c8a3112ff6';
+import { applyBossR110Abilities } from './boss-r110.js?v=fa5bfdad8296';
 applyBossR110Abilities(ABILITIES);
 
-import { applyMasterR114 } from './master-r114.js?v=d0c8a3112ff6';
+import { applyMasterR114 } from './master-r114.js?v=fa5bfdad8296';
 applyMasterR114(ABILITIES);
 
-import { applyKiNotes } from './ki-r119.js?v=d0c8a3112ff6';
+import { applyKiNotes } from './ki-r119.js?v=fa5bfdad8296';
 applyKiNotes(ABILITIES);
 
 

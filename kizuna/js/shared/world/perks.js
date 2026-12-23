@@ -2,13 +2,13 @@
 
 
 
-import { ITEMS, baseItemId } from '../data/items.js?v=d0c8a3112ff6';
-import { HAT_EXP_MULT, SHOE_STEPS, SHOE_MP } from '../data/items-r31.js?v=d0c8a3112ff6';
-import { WIPE_DIV } from '../data/items-r81.js?v=d0c8a3112ff6';
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
-import { computeStats } from '../stats.js?v=d0c8a3112ff6';
-import { partyOf } from './party.js?v=d0c8a3112ff6';
-import { wagonEntries, wagonHere } from './wagon.js?v=d0c8a3112ff6';
+import { ITEMS, baseItemId } from '../data/items.js?v=fa5bfdad8296';
+import { HAT_EXP_MULT, SHOE_STEPS, SHOE_MP } from '../data/items-r31.js?v=fa5bfdad8296';
+import { WIPE_DIV } from '../data/items-r81.js?v=fa5bfdad8296';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
+import { computeStats } from '../stats.js?v=fa5bfdad8296';
+import { partyOf } from './party.js?v=fa5bfdad8296';
+import { wagonEntries, wagonHere } from './wagon.js?v=fa5bfdad8296';
 
 
 export function hasPerk(ch, perk) {

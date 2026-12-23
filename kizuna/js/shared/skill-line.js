@@ -14,9 +14,9 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { JOBS, jobAncestry } from './data/jobs.js?v=d0c8a3112ff6';
-import { skillStdPower } from './skill-sort.js?v=d0c8a3112ff6';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { JOBS, jobAncestry } from './data/jobs.js?v=fa5bfdad8296';
+import { skillStdPower } from './skill-sort.js?v=fa5bfdad8296';
 
 
 const SIZE_KEYS = new Set(['base', 'mult', 'acc', 'thr', 'critBonus', 'dur', 'chance', 'hpRatio', 'add', 'hits', 'turns']);

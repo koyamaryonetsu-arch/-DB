@@ -6,10 +6,10 @@
 
 
 
-import { C7_REEF, C7_LIGHT } from '../shared/data/monsters-c7s.js?v=d0c8a3112ff6';
-import { TRAP_LABEL } from './battle-earth.js?v=d0c8a3112ff6';
+import { C7_REEF, C7_LIGHT } from '../shared/data/monsters-c7s.js?v=fa5bfdad8296';
+import { TRAP_LABEL } from './battle-earth.js?v=fa5bfdad8296';
 
-import { C7I_OWN_TELE, c7iDraw, c7iPresent } from './battle-c7i.js?v=d0c8a3112ff6';
+import { C7I_OWN_TELE, c7iDraw, c7iPresent } from './battle-c7i.js?v=fa5bfdad8296';
 
 
 TRAP_LABEL.plank = '板の上';

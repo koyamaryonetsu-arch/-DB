@@ -7,7 +7,7 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=d0c8a3112ff6';
+import { mat, ramp, TH } from './hero-raster.js?v=fa5bfdad8296';
 
 const GOLD = ['#5a3210', '#9c5e1a', '#d69a2e', '#f6d26c', '#fff6cc'];
 const gold = () => mat({ r: GOLD, th: TH.metal, spec: 0.958, sc: '#ffffff' });

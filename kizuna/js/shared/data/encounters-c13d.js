@@ -4,10 +4,10 @@
 
 
 
-import { C13D_TRIO, C13D_SHADOW } from './monsters-c13d.js?v=d0c8a3112ff6';
-import { C13D_BATTLE_B as C13D_BATTLE, C13D_TABLE_B as C13D_TABLE, C13D_TRACKS_B as C13D_TRACKS, C13D_BG_B as C13D_BG } from '../maps/c13d-flags.js?v=d0c8a3112ff6';
+import { C13D_TRIO, C13D_SHADOW } from './monsters-c13d.js?v=fa5bfdad8296';
+import { C13D_BATTLE_B as C13D_BATTLE, C13D_TABLE_B as C13D_TABLE, C13D_TRACKS_B as C13D_TRACKS, C13D_BG_B as C13D_BG } from '../maps/c13d-flags.js?v=fa5bfdad8296';
 
-import './boss-hints-c13d.js?v=d0c8a3112ff6';
+import './boss-hints-c13d.js?v=fa5bfdad8296';
 
 export const ENCOUNTERS_C13D = {
 [C13D_TABLE.lake]: [

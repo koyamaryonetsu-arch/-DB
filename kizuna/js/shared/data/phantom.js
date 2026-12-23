@@ -36,10 +36,10 @@
 
 
 
-import { ABILITIES, abilityRole } from './abilities.js?v=d0c8a3112ff6';
-import { JOBS, JOB_MAX_LEVEL, PHANTOM_ORDER, JOB_HINTS } from './jobs.js?v=d0c8a3112ff6';
-import { jobLabel } from '../job-label.js?v=d0c8a3112ff6';
-import { kizunaMap } from './kizuna.js?v=d0c8a3112ff6';
+import { ABILITIES, abilityRole } from './abilities.js?v=fa5bfdad8296';
+import { JOBS, JOB_MAX_LEVEL, PHANTOM_ORDER, JOB_HINTS } from './jobs.js?v=fa5bfdad8296';
+import { jobLabel } from '../job-label.js?v=fa5bfdad8296';
+import { kizunaMap } from './kizuna.js?v=fa5bfdad8296';
 
 export const PHANTOM_TAGS = ['gomu', 'thunderSpell', 'kame', 'hinokami', 'ninjutsu', 'support', 'deduce', 'healSpell', 'attackSpell',
 'sword', 'debuff', 'train', 'pitch', 'sun', 'rain', 'thunder',

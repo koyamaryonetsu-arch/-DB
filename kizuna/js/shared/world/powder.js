@@ -1,9 +1,9 @@
 
 
-import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
-import { POWDER, powderLeft } from '../data/friend-powder.js?v=d0c8a3112ff6';
-import { itemCount, removeItem } from '../stats.js?v=d0c8a3112ff6';
-import { MAPS } from '../maps/index.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=fa5bfdad8296';
+import { POWDER, powderLeft } from '../data/friend-powder.js?v=fa5bfdad8296';
+import { itemCount, removeItem } from '../stats.js?v=fa5bfdad8296';
+import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
 
 export function usePowder(world, s, c, id, reply) {
 const it = ITEMS[id];

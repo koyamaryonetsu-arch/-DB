@@ -18,14 +18,14 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=d0c8a3112ff6';
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
+import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
 import {
 C12B_NURURI, C12B_NYURURI, C12B_UZURA, C12B_NECK, NURURI_NAME, NYURURI_NAME, UZURA_NAME, NECK_NAME, UZURA_BIG_ACTIONS,
-} from './data/monsters-c12b.js?v=d0c8a3112ff6';
-import { STEAL, GLOW } from './data/abilities-c12b.js?v=d0c8a3112ff6';
-import { pickPeople } from './battle-c9a.js?v=d0c8a3112ff6';
-import { peopleOf10 } from './battle-c10a.js?v=d0c8a3112ff6';
+} from './data/monsters-c12b.js?v=fa5bfdad8296';
+import { STEAL, GLOW } from './data/abilities-c12b.js?v=fa5bfdad8296';
+import { pickPeople } from './battle-c9a.js?v=fa5bfdad8296';
+import { peopleOf10 } from './battle-c10a.js?v=fa5bfdad8296';
 
 export { STEAL, GLOW };
 

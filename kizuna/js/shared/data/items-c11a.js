@@ -17,7 +17,7 @@
 
 
 
-import { C7_SHOP_TOOLS } from './items-c7.js?v=d0c8a3112ff6';
+import { C7_SHOP_TOOLS } from './items-c7.js?v=fa5bfdad8296';
 
 
 const CLOTH = [0, 5, 10, 14, 17, 22, 27, 33, 39, 46, 54];

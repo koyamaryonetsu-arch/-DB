@@ -5,11 +5,11 @@
 
 
 
-import { C8C, LETTER8C, LETTER8C_SIDE } from '../maps/c8c-flags.js?v=d0c8a3112ff6';
-import { LETTER8C_ASKERS, LETTER8C_PLACES, LETTER8C_NOW_PLACES } from '../maps/c8c-field.js?v=d0c8a3112ff6';
-import { ITEMS } from './items.js?v=d0c8a3112ff6';
+import { C8C, LETTER8C, LETTER8C_SIDE } from '../maps/c8c-flags.js?v=fa5bfdad8296';
+import { LETTER8C_ASKERS, LETTER8C_PLACES, LETTER8C_NOW_PLACES } from '../maps/c8c-field.js?v=fa5bfdad8296';
+import { ITEMS } from './items.js?v=fa5bfdad8296';
 
-import { C8C_LETTER_REWARDS } from './items-c8c.js?v=d0c8a3112ff6';
+import { C8C_LETTER_REWARDS } from './items-c8c.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

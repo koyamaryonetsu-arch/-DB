@@ -10,10 +10,10 @@
 
 
 
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=d0c8a3112ff6';
-import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=d0c8a3112ff6';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=fa5bfdad8296';
+import { GEAR_SETS, tierRule } from './data/gear-sets.js?v=fa5bfdad8296';
 
-import { RIVAL_BY_ID } from './data/rivals-r88.js?v=d0c8a3112ff6';
+import { RIVAL_BY_ID } from './data/rivals-r88.js?v=fa5bfdad8296';
 
 export const WEATHER_JOBS = new Set(['kishou', 'otenki_caster', 'tenkou_tsukai', 'weather_god']);
 

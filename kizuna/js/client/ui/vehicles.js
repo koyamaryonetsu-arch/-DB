@@ -1,16 +1,16 @@
 
 
 
-import { el, esc } from './dom.js?v=d0c8a3112ff6';
-import { Counter } from './counter.js?v=d0c8a3112ff6';
-import { request } from './shop.js?v=d0c8a3112ff6';
-import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
-import { vehicleCanvas } from '../render/vehicle-art.js?v=d0c8a3112ff6';
-import { heroLookKey } from '../render/hero.js?v=d0c8a3112ff6';
-import { equipKey } from '../render/chars.js?v=d0c8a3112ff6';
-import { playerSprite } from '../field.js?v=d0c8a3112ff6';
-import { shownEquip } from '../../shared/look-equip.js?v=d0c8a3112ff6';
-import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=d0c8a3112ff6';
+import { el, esc } from './dom.js?v=fa5bfdad8296';
+import { Counter } from './counter.js?v=fa5bfdad8296';
+import { request } from './shop.js?v=fa5bfdad8296';
+import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
+import { vehicleCanvas } from '../render/vehicle-art.js?v=fa5bfdad8296';
+import { heroLookKey } from '../render/hero.js?v=fa5bfdad8296';
+import { equipKey } from '../render/chars.js?v=fa5bfdad8296';
+import { playerSprite } from '../field.js?v=fa5bfdad8296';
+import { shownEquip } from '../../shared/look-equip.js?v=fa5bfdad8296';
+import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=fa5bfdad8296';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間も一緒に乗っている。';

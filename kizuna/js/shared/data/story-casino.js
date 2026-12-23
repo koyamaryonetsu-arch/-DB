@@ -1,8 +1,8 @@
 
 
-import { medalsFound, medalsHeld, COIN_PRICE } from './casino.js?v=d0c8a3112ff6';
-import { tierInfo, TIER_AT } from './casino-tier.js?v=d0c8a3112ff6';
-import { SG_HOOKS, BOARDS, TICKET_COINS, MEDAL_TICKETS } from './sugoroku.js?v=d0c8a3112ff6';
+import { medalsFound, medalsHeld, COIN_PRICE } from './casino.js?v=fa5bfdad8296';
+import { tierInfo, TIER_AT } from './casino-tier.js?v=fa5bfdad8296';
+import { SG_HOOKS, BOARDS, TICKET_COINS, MEDAL_TICKETS } from './sugoroku.js?v=fa5bfdad8296';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 

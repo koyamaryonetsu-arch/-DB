@@ -1,7 +1,7 @@
 
-import { Painter, makeCanvas, ctxOf } from './pixel.js?v=d0c8a3112ff6';
+import { Painter, makeCanvas, ctxOf } from './pixel.js?v=fa5bfdad8296';
 
-import { R88_BOARD_ICONS, R88_BOARD_COLORS } from './boards-r88.js?v=d0c8a3112ff6';
+import { R88_BOARD_ICONS, R88_BOARD_COLORS } from './boards-r88.js?v=fa5bfdad8296';
 
 
 const ICONS = {

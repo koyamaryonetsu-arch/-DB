@@ -11,7 +11,7 @@
 
 
 
-import { COMPANION_SLOTS } from './companions.js?v=d0c8a3112ff6';
+import { COMPANION_SLOTS } from './companions.js?v=fa5bfdad8296';
 
 
 export const WAGON_SLOTS = 4;

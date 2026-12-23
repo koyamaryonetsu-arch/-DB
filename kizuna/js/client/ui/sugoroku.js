@@ -6,25 +6,25 @@
 
 
 
-import { el } from './dom.js?v=d0c8a3112ff6';
-import { itemInfo } from './counter.js?v=d0c8a3112ff6';
-import { request } from './shop.js?v=d0c8a3112ff6';
-import { padNav } from './padnav.js?v=d0c8a3112ff6';
-import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js?v=d0c8a3112ff6';
-import { celebrate, stopFx } from './casino-fx.js?v=d0c8a3112ff6';
-import { boardIconURL } from '../render/boards.js?v=d0c8a3112ff6';
-import { iconURL, symbolURL } from '../render/casino.js?v=d0c8a3112ff6';
-import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js?v=d0c8a3112ff6';
-import { sgSound } from '../sfx-sugoroku.js?v=d0c8a3112ff6';
-import { rareNameHtml } from './rarity.js?v=d0c8a3112ff6';
-import { monsterCanvas } from '../render/monsters.js?v=d0c8a3112ff6';
-import { playerSprite } from '../field.js?v=d0c8a3112ff6';
-import { shownEquip } from '../../shared/look-equip.js?v=d0c8a3112ff6';
-import { ITEMS } from '../../shared/data/items.js?v=d0c8a3112ff6';
-import { MONSTERS } from '../../shared/data/monsters.js?v=d0c8a3112ff6';
-import { itemCount } from '../../shared/stats.js?v=d0c8a3112ff6';
-import { coinsOf, medalsHeld } from '../../shared/data/casino.js?v=d0c8a3112ff6';
-import { BOARD_BY_ID, DICE, TICKET_ITEM, SQ_NAME, squareText, WHEEL } from '../../shared/data/sugoroku.js?v=d0c8a3112ff6';
+import { el } from './dom.js?v=fa5bfdad8296';
+import { itemInfo } from './counter.js?v=fa5bfdad8296';
+import { request } from './shop.js?v=fa5bfdad8296';
+import { padNav } from './padnav.js?v=fa5bfdad8296';
+import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js?v=fa5bfdad8296';
+import { celebrate, stopFx } from './casino-fx.js?v=fa5bfdad8296';
+import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
+import { iconURL, symbolURL } from '../render/casino.js?v=fa5bfdad8296';
+import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js?v=fa5bfdad8296';
+import { sgSound } from '../sfx-sugoroku.js?v=fa5bfdad8296';
+import { rareNameHtml } from './rarity.js?v=fa5bfdad8296';
+import { monsterCanvas } from '../render/monsters.js?v=fa5bfdad8296';
+import { playerSprite } from '../field.js?v=fa5bfdad8296';
+import { shownEquip } from '../../shared/look-equip.js?v=fa5bfdad8296';
+import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
+import { MONSTERS } from '../../shared/data/monsters.js?v=fa5bfdad8296';
+import { itemCount } from '../../shared/stats.js?v=fa5bfdad8296';
+import { coinsOf, medalsHeld } from '../../shared/data/casino.js?v=fa5bfdad8296';
+import { BOARD_BY_ID, DICE, TICKET_ITEM, SQ_NAME, squareText, WHEEL } from '../../shared/data/sugoroku.js?v=fa5bfdad8296';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const DIR = (b, from, to) => {

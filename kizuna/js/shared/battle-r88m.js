@@ -19,7 +19,7 @@
 
 
 
-import { calcPhysCharge } from './battle-state-r134.js?v=d0c8a3112ff6'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
+import { calcPhysCharge } from './battle-state-r134.js?v=fa5bfdad8296'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 
 export const R88M_FLOOR = 0.25;

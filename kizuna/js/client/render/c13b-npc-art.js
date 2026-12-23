@@ -2,7 +2,7 @@
 
 
 
-import { Painter } from './pixel.js?v=d0c8a3112ff6';
+import { Painter } from './pixel.js?v=fa5bfdad8296';
 
 export const C13B_NPC_LOOKS = {
 c13b_queen: { hair: '#f0d070', hairStyle: 'long', skin: 0, outfit: 'dress', cloth: '#f4e6a8', female: true, hat: 'tiara', hatGem: '#ffd040' },

@@ -1,8 +1,8 @@
 
 
 
-import { txt, boom, blessing, arrows, N } from './axfx-o4-kit.js?v=d0c8a3112ff6';
-import { sky, rain, sun, cloud, rainbow, party, skyY } from './axfx-o9-kit.js?v=d0c8a3112ff6';
+import { txt, boom, blessing, arrows, N } from './axfx-o4-kit.js?v=fa5bfdad8296';
+import { sky, rain, sun, cloud, rainbow, party, skyY } from './axfx-o9-kit.js?v=fa5bfdad8296';
 
 const SUN = ['#ffffff', '#fff6b0', '#ffd23a', '#ff8a1a'];
 const WATER = ['#ffffff', '#bfe0ff', '#4aa8ff', '#2f7bff'];

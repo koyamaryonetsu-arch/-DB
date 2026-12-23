@@ -5,9 +5,9 @@
 
 
 
-import { C9C_NAZOKAKE, C9C_HIKKURI } from '../shared/data/monsters-c9c.js?v=d0c8a3112ff6';
-import { ANSWER, FLIP } from '../shared/data/abilities-c9c.js?v=d0c8a3112ff6';
-import { monsterCanvas } from './render/monsters.js?v=d0c8a3112ff6';
+import { C9C_NAZOKAKE, C9C_HIKKURI } from '../shared/data/monsters-c9c.js?v=fa5bfdad8296';
+import { ANSWER, FLIP } from '../shared/data/abilities-c9c.js?v=fa5bfdad8296';
+import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
 
 
 export const C9C_OWN_TELE = [C9C_NAZOKAKE, C9C_HIKKURI];

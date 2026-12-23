@@ -9,12 +9,12 @@
 
 
 
-import { S, N } from './fq-common.js?v=d0c8a3112ff6';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=d0c8a3112ff6';
+import { S, N } from './fq-common.js?v=fa5bfdad8296';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=fa5bfdad8296';
 import {
 F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot,
 at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob, bossCome,
-} from './jq-kit.js?v=d0c8a3112ff6';
+} from './jq-kit.js?v=fa5bfdad8296';
 
 
 const leftOf = (x, q, names) => q.clues.map((c, i) => (!x.flag(F(q, c.k)) ? names[i] : null)).filter(Boolean);

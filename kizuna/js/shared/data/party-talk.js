@@ -5,20 +5,20 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=d0c8a3112ff6';
-import { C3_LEAD_OBJECTIVE } from './sky.js?v=d0c8a3112ff6';
-import { CH3_OBJECTIVE_TALK } from './story-ch3.js?v=d0c8a3112ff6';
-import { CH4_OBJECTIVE_TALK } from './story-ch4.js?v=d0c8a3112ff6';
-import { CH5_OBJECTIVE_TALK } from './story-ch5.js?v=d0c8a3112ff6';
-import { CH6_OBJECTIVE_TALK } from './story-ch6.js?v=d0c8a3112ff6';
-import { CH7_OBJECTIVE_TALK } from './story-c7.js?v=d0c8a3112ff6';
-import { CH8_OBJECTIVE_TALK } from './story-c8.js?v=d0c8a3112ff6';
-import { CH9_OBJECTIVE_TALK } from './story-c9.js?v=d0c8a3112ff6';
-import { CH10_OBJECTIVE_TALK } from './story-c10.js?v=d0c8a3112ff6';
-import { CH11_OBJECTIVE_TALK } from './story-c11.js?v=d0c8a3112ff6';
-import { CH12_OBJECTIVE_TALK } from './story-c12.js?v=d0c8a3112ff6';
-import { CH13_OBJECTIVE_TALK } from './story-c13.js?v=d0c8a3112ff6';
-import { nextPartyHint } from './secret-hints.js?v=d0c8a3112ff6';
+import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
+import { C3_LEAD_OBJECTIVE } from './sky.js?v=fa5bfdad8296';
+import { CH3_OBJECTIVE_TALK } from './story-ch3.js?v=fa5bfdad8296';
+import { CH4_OBJECTIVE_TALK } from './story-ch4.js?v=fa5bfdad8296';
+import { CH5_OBJECTIVE_TALK } from './story-ch5.js?v=fa5bfdad8296';
+import { CH6_OBJECTIVE_TALK } from './story-ch6.js?v=fa5bfdad8296';
+import { CH7_OBJECTIVE_TALK } from './story-c7.js?v=fa5bfdad8296';
+import { CH8_OBJECTIVE_TALK } from './story-c8.js?v=fa5bfdad8296';
+import { CH9_OBJECTIVE_TALK } from './story-c9.js?v=fa5bfdad8296';
+import { CH10_OBJECTIVE_TALK } from './story-c10.js?v=fa5bfdad8296';
+import { CH11_OBJECTIVE_TALK } from './story-c11.js?v=fa5bfdad8296';
+import { CH12_OBJECTIVE_TALK } from './story-c12.js?v=fa5bfdad8296';
+import { CH13_OBJECTIVE_TALK } from './story-c13.js?v=fa5bfdad8296';
+import { nextPartyHint } from './secret-hints.js?v=fa5bfdad8296';
 
 
 export const TALK_STYLE = {

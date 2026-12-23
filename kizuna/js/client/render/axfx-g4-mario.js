@@ -1,8 +1,8 @@
 
 
 
-import { rnd } from './axkit.js?v=d0c8a3112ff6';
-import { add, obj, darken, ground, per, solo } from './axfx-g4-kit.js?v=d0c8a3112ff6';
+import { rnd } from './axkit.js?v=fa5bfdad8296';
+import { add, obj, darken, ground, per, solo } from './axfx-g4-kit.js?v=fa5bfdad8296';
 
 const STAR = ['#ffe066', '#ffffff', '#ffd23a'];
 const RAINBOW = ['#ff5a5a', '#ffb03a', '#ffe066', '#5ae07a', '#5ab8ff', '#b07aff'];

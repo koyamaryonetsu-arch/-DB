@@ -4,10 +4,10 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=d0c8a3112ff6';
-import { addItem } from '../stats.js?v=d0c8a3112ff6';
-import { ownedIds } from '../gear-r88.js?v=d0c8a3112ff6';
-import { TALISMANS, HOLY_GRAIL } from '../data/items-r88-sailormoon.js?v=d0c8a3112ff6';
+import { ITEMS } from '../data/items.js?v=fa5bfdad8296';
+import { addItem } from '../stats.js?v=fa5bfdad8296';
+import { ownedIds } from '../gear-r88.js?v=fa5bfdad8296';
+import { TALISMANS, HOLY_GRAIL } from '../data/items-r88-sailormoon.js?v=fa5bfdad8296';
 
 export const talismansOf = (c) => {
 const own = ownedIds(c);

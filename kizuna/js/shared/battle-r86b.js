@@ -23,13 +23,13 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=d0c8a3112ff6';
-import { ABILITIES } from './data/abilities.js?v=d0c8a3112ff6';
-import { mpCost, weaponOk } from './stats.js?v=d0c8a3112ff6';
-import { reiLeft, reiMax } from './battle-r84a.js?v=d0c8a3112ff6';
-import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js?v=d0c8a3112ff6';
-import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js?v=d0c8a3112ff6';
-import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js?v=d0c8a3112ff6';
+import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
+import { mpCost, weaponOk } from './stats.js?v=fa5bfdad8296';
+import { reiLeft, reiMax } from './battle-r84a.js?v=fa5bfdad8296';
+import { boostCount, hiryuMult, HIRYU_MP_BACK } from './battle-r84b.js?v=fa5bfdad8296';
+import { activePlan, r83aDispel, normalBuffs } from './battle-r83a.js?v=fa5bfdad8296';
+import { chanting, CHANT_LEFT, HAYAKUCHI_ATB, GIGA_PER, GIGA_BOSS, GIGA_CAP, ENEMY_BIG } from './battle-r85a.js?v=fa5bfdad8296';
 
 export const R86B_JOBS = ['tenkaichi_king', 'chaos_gunshi'];
 

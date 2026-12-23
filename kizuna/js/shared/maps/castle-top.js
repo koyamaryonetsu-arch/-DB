@@ -8,9 +8,9 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { FEST_DECO } from './tower.js?v=d0c8a3112ff6';
+import { T, parseRows } from '../tiles.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { FEST_DECO } from './tower.js?v=fa5bfdad8296';
 
 
 

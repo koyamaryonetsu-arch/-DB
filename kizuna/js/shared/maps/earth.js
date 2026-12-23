@@ -8,10 +8,10 @@
 
 
 
-import { T, parseRows } from '../tiles.js?v=d0c8a3112ff6';
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { EARTH_ROWS, EARTH_W, EARTH_H, EARTH_OX, EARTH_OY } from './earth-rows.js?v=d0c8a3112ff6';
-import { EARTH_TREASURE } from '../data/items-earth.js?v=d0c8a3112ff6';
+import { T, parseRows } from '../tiles.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { EARTH_ROWS, EARTH_W, EARTH_H, EARTH_OX, EARTH_OY } from './earth-rows.js?v=fa5bfdad8296';
+import { EARTH_TREASURE } from '../data/items-earth.js?v=fa5bfdad8296';
 
 
 

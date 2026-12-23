@@ -1,7 +1,7 @@
 
 
-import { spr, trace, frame, night, glitter, along, org, gnd, q, EASE } from './axfx-g6-lib.js?v=d0c8a3112ff6';
-import { rnd, angleOf } from './axkit.js?v=d0c8a3112ff6';
+import { spr, trace, frame, night, glitter, along, org, gnd, q, EASE } from './axfx-g6-lib.js?v=fa5bfdad8296';
+import { rnd, angleOf } from './axkit.js?v=fa5bfdad8296';
 
 
 function wand(c, o, tip, delay = 0, life = 420, flick = 0.5) {

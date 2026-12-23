@@ -1,7 +1,7 @@
 
 
-import { T } from '../../shared/tiles.js?v=d0c8a3112ff6';
-import { prand, shade } from './pixel.js?v=d0c8a3112ff6';
+import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
+import { prand, shade } from './pixel.js?v=fa5bfdad8296';
 
 const SN = { base: '#eef2fa', dot: '#dce4f2', lit: '#ffffff', blue: '#c4d2ea', deep: '#a8b8d6' };
 const ICE = { base: '#a6d8f2', lit: '#e6f8ff', dark: '#84bce0', crack: '#6aa4d0' };

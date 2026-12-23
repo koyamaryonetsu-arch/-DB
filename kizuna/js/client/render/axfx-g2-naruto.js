@@ -1,7 +1,7 @@
 
 
-import { rnd, lerp } from './axkit.js?v=d0c8a3112ff6';
-import { darken, bg, pop, ninja, blow, icon } from './axfx-g2-kit.js?v=d0c8a3112ff6';
+import { rnd, lerp } from './axkit.js?v=fa5bfdad8296';
+import { darken, bg, pop, ninja, blow, icon } from './axfx-g2-kit.js?v=fa5bfdad8296';
 
 const BLUE = { deep: '#1a4ad8', mid: '#3a8cff', light: '#9ad8ff', core: '#ffffff' };
 const RCOL = [BLUE.deep, BLUE.mid, BLUE.light, BLUE.core];

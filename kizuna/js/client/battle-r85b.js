@@ -6,10 +6,10 @@
 
 
 
-import { RYU } from '../shared/data/abilities-r85b.js?v=d0c8a3112ff6';
-import { ABILITIES } from '../shared/data/abilities.js?v=d0c8a3112ff6';
-import { ryuSetOf, ryuMp } from '../shared/battle-r85b.js?v=d0c8a3112ff6';
-import { BW, BH } from './render/battlefx.js?v=d0c8a3112ff6';
+import { RYU } from '../shared/data/abilities-r85b.js?v=fa5bfdad8296';
+import { ABILITIES } from '../shared/data/abilities.js?v=fa5bfdad8296';
+import { ryuSetOf, ryuMp } from '../shared/battle-r85b.js?v=fa5bfdad8296';
+import { BW, BH } from './render/battlefx.js?v=fa5bfdad8296';
 
 const CSS = `
 .menu .ryu-dot { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 50% 50% 50% 0; margin-right: 0.35em; vertical-align: -0.05em; border: 2px solid var(--ryu2, #fff); transform: rotate(-45deg); }

@@ -3,8 +3,8 @@
 
 
 
-import { chanting } from './battle-r85a.js?v=d0c8a3112ff6';
-import { mpCost } from './stats.js?v=d0c8a3112ff6';
+import { chanting } from './battle-r85a.js?v=fa5bfdad8296';
+import { mpCost } from './stats.js?v=fa5bfdad8296';
 
 
 export const TOUKA_AI = { touka: 0.35, hp: 0.6, many: 0.16, blade: 0.6 };

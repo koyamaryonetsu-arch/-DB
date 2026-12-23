@@ -2,8 +2,8 @@
 
 
 
-import { inStickZone as stickZone } from './ui/hand.js?v=d0c8a3112ff6';
-import { homeStickLayout, floatStickLayout, stickSideOf } from './ui/layout.js?v=d0c8a3112ff6';
+import { inStickZone as stickZone } from './ui/hand.js?v=fa5bfdad8296';
+import { homeStickLayout, floatStickLayout, stickSideOf } from './ui/layout.js?v=fa5bfdad8296';
 
 const KEYMAP = {
 ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',

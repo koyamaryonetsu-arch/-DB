@@ -9,9 +9,9 @@
 
 
 
-import { npc } from './npc.js?v=d0c8a3112ff6';
-import { C12A } from './c12a-flags.js?v=d0c8a3112ff6';
-import { C12A_MAP, C12A_SEA } from './c12a-names.js?v=d0c8a3112ff6';
+import { npc } from './npc.js?v=fa5bfdad8296';
+import { C12A } from './c12a-flags.js?v=fa5bfdad8296';
+import { C12A_MAP, C12A_SEA } from './c12a-names.js?v=fa5bfdad8296';
 
 
 export const WQ11_OPEN = C12A.orca;
