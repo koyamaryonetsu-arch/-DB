@@ -1,5 +1,5 @@
 // 第137回 F（o11）: 伝説の 大技（鬼の手・最大出力 / 超・霊丸 / 日本中が大爆笑 / 光と闇の大剣神斬 / ホワイトきぎょうの星 / 大王の大パッカーン / 天の川大放水 / 竜神けん・七つ玉 / 封神計画）
-import { sprite, back, cut, dome, fanFx, bglow, stream, dragon, puffs, quakeFx, hitFx, toParty, nOf, footY, hash, rnd, lerp, TAU, bez, bloom, partyXs } from './axfx-o11-kit.js';
+import { put, meArt, sprite, back, cut, dome, fanFx, bglow, stream, dragon, puffs, quakeFx, hitFx, toParty, nOf, footY, hash, rnd, lerp, TAU, bez, bloom, partyXs } from './axfx-o11-kit.js';
 import { coil } from './axfx-o11-c.js';
 import { BALLS, BALL } from './axfx-o11-art-prop1.js';
 import { txt } from './axfx-o4-kit.js';
@@ -108,28 +108,31 @@ export const O11_D = {
       toParty(c, H + 300, ['#ffffff', '#fff6b0', '#7af0b0'], { x: m.x, y: m.y - 20 });
     },
   },
-  // 大王の大パッカーン: かっぱの 池 → 大王が ザバーンと あらわれる → 頭の 花が くるくる かわる → さいごに さいた 花が 大きく パッカーン！（c.sub の 花）
+  // 大王の大パッカーン: 竹林の 池 → 使った 人が 水しぶきと いっしょに 大きく あらわれる（いまの すがたの まま）→ うしろで 赤い つぼみが ふくらむ → 画面 いっぱいの 赤い 花が パッカーン！ → 水と 花びら
+  // c.sub（その 時の 花）は、当たった あとの 小さい 花と けむりの 色だけ
   ox_o11_pakkaan: {
-    charge: { color: '#7ae08a', color2: '#ffb0d8' }, sfx: 'ax_o11_pakkaan', allyFx: 'quake', rich: ['#ffffff', '#c8ffb0', '#ff9ad0'],
+    charge: { color: '#7ae08a', color2: '#ff6a7a' }, sfx: 'ax_o11_pakkaan', allyFx: 'quake', rich: ['#ffffff', '#ffd0b0', '#ff3a4a'],
     play(fx, c) {
-      const { k } = c, m = mid(c), H = c.hit;
+      const { k } = c, m = mid(c), H = c.hit, X = 128, me = meArt(c), FY = me ? 58 : 66;
       back(c, 'ike');
-      const F4 = ['fl_bara', 'fl_tougarashi', 'fl_sakura', 'fl_ninniku'], at4 = ['バラ', 'トウガラシ', 'さくら', 'ニンニク'].findIndex((s) => (c.sub || '').includes(s)), w = at4 >= 0 ? at4 : Math.floor(Math.random() * 4);
-      const LOOK = [['#ff3a4a', '#ffd0c8', 'red'], ['#ff6a1a', '#fff0a0', 'fire'], ['#ff8ac0', '#ffe8f4', 'pink'], ['#c8a0e8', '#ffffff', 'white']][w], X = 128, Y = 76, FY = 33;
-      sprite(c, 'kappa_oh', { behind: true, keys: [[0, X, 190, 0.86], [220, X, Y - 5, 0.9, 0, 1, 'out'], [300, X, Y, 0.88], [H - 140, X, Y], [H - 60, X, Y + 6, 0.92, 0, 1, 'out'], [H, X, Y - 4, 0.95, 0, 1, 'in'], [H + 400, X, Y, 0.88]], delay: 40, life: c.len - 100, fin: 40, fout: 320, sway: 0.02, swayMs: 110 });
-      k.splash(70, 112, { n: 10, power: 1.3, delay: 110 }); k.splash(186, 112, { n: 10, power: 1.3, delay: 130 });
-      // 花の ルーレット（頭の 上）
-      const T0 = 280, n = 4, sp = (H - 330 - T0) / n; for (let i = 0; i < n; i++) sprite(c, F4[(w + 4 - (n - i) % 4) % 4], { behind: true, keys: [[0, X, FY, 0.5, -0.6], [60, X, FY, 0.92, 0, 1, 'out'], [sp, X, FY, 0.86, 0.5]], delay: T0 + i * sp, life: sp + 10, fin: 10, fout: 20 });
-      sprite(c, F4[w], { behind: true, keys: [[0, X, FY, 0.4, -1], [140, X, FY, 1.3, 0, 1, 'back'], [330, X, FY, 1.4, 0.2]], delay: H - 330, life: 340, fin: 10, fout: 20, glow: LOOK[0], glowR: 34 });
-      // 花が とびだして 大きく さく
-      sprite(c, F4[w], { keys: [[0, X, FY, 1.4, 0.2], [170, m.x, m.y - 8, 2.2, 3, 1, 'in'], [300, m.x, m.y - 10, 3.2, 3.7, 1, 'out'], [560, m.x, m.y - 10, 3.5, 4.1, 0, 'in']], delay: H - 170, life: 560, fin: 10, fout: 120, ghost: 3, ghostMs: 22 });
-      txt(c, 'パッカーン!!', m.x, 44, { size: 24, color: '#fff27a', ink: '#0a6a3a', delay: H, life: 480, rot: -0.06 });
-      bloom(c, m.x, m.y, H, LOOK[1]); quakeFx(c, m.x, 126, { col: LOOK[1], delay: H, h: 22 }); fx.hitStop(240, H, 2);
-      c.each((t, i, d) => hitFx(c, t, H + d, { r: 24, cols: ['#ffffff', LOOK[1], LOOK[0]], heavy: i === 0 }));
-      puffs(c, m.x, 104, { behind: true, v: LOOK[2], n: 9, r: 98, s: 1.2, sy: 0.35, delay: H + 10, life: 640, rise: 28 });
+      const F4 = ['fl_bara', 'fl_tougarashi', 'fl_sakura', 'fl_ninniku'], at4 = ['バラ', 'トウガラシ', 'さくら', 'ニンニク'].findIndex((s) => (c.sub || '').includes(s)), w = at4 >= 0 ? at4 : 0;
+      const LOOK = [['#ff3a4a', '#ffd0c8', 'red'], ['#ff6a1a', '#fff0a0', 'fire'], ['#ff8ac0', '#ffe8f4', 'pink'], ['#c8a0e8', '#ffffff', 'white']][w];
+      // 水が 左右から まん中へ あつまって 立ちのぼる
+      for (const s of [-1, 1]) for (let i = 0; i < 3; i++) stream(c, [[X + s * 150, 128 - i * 5], [X + s * 90, 116 - i * 9], [X + s * (46 - i * 6), 124 - i * 7], [X + s * (34 + i * 5), 78 - i * 14], [X + s * (52 + i * 9), 26 - i * 12], [X + s * (66 + i * 12), -22]], { behind: true, cols: ['#1a8ac8', '#7ae8f0', '#ffffff'], w: 11 - i * 2, grow: 360, fall: 260, life: 760, fout: 220, delay: 90 + i * 70, ease: 'io', a: 0.9, flow: 240, lines: 4 });
+      k.splash(X - 26, 114, { n: 12, power: 1.5, delay: 130 }); k.splash(X + 26, 114, { n: 12, power: 1.5, delay: 150 });
+      // 赤い つぼみ → 画面 いっぱいの 花（敵の うしろ）
+      bglow(c, X, FY, 70, '#ff5a5a', { delay: 260, life: H - 200 });
+      put(c, 'o11BHana', { img: 'hana_petal', core: 'hana_core', back: true, x: X, y: FY + 4, r: 74, open: 620, delay: 240, life: H - 240 + 20, fout: 20, rot: 0.2 });
+      put(c, 'o11BHana', { img: 'hana_petal', core: 'hana_core', back: true, x: X, y: 66, r: 136, open: 300, delay: H - 120, life: c.len - H + 60, fin: 30, fout: 280, n: 10 });
+      if (me) sprite(c, me, { behind: true, keys: [[0, X, 176, 3.2], [210, X, 60, 3.9, 0, 1, 'out'], [290, X, 66, 3.8], [H - 190, X, 66, 3.8], [H - 80, X, 71, 3.7, 0, 1, 'out'], [H + 10, X, 50, 4.3, 0, 1, 'back'], [H + 260, X, 56, 4.1], [H + 420, X, 60, 4]], delay: 60, life: c.len - 110, fin: 40, fout: 260, glow: '#fff6d8', glowR: 15, glowA: 0.45 });
+      // 手前へ 花びらが はじける
+      for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + 0.2, r = 150 + hash(i) * 30; sprite(c, 'hana_petal', { keys: [[0, m.x, m.y - 6, 0.25, a + 1.57], [300, m.x + Math.cos(a) * r * 0.62, m.y - 6 + Math.sin(a) * r * 0.44, 0.62, a + 1.9, 1, 'out'], [620, m.x + Math.cos(a) * r, m.y + 16 + Math.sin(a) * r * 0.6, 0.5, a + 3]], delay: H - 10, life: 600, fin: 10, fout: 260 }); }
+      txt(c, 'パッカーン!!', m.x, 40, { size: 25, color: '#fff27a', ink: '#8a0a2a', delay: H, life: 480, rot: -0.06 });
+      bloom(c, m.x, m.y, H, '#ffb0a0'); quakeFx(c, m.x, 126, { col: '#ffd0c0', delay: H, h: 22 }); fx.hitStop(240, H, 2);
+      c.each((t, i, d) => { hitFx(c, t, H + d, { r: 24, cols: ['#ffffff', LOOK[1], LOOK[0]], heavy: i === 0 }); k.splash(t.x, footY(t), { n: nOf(c, 12), power: 1.4, delay: H + d + 30 }); });
+      puffs(c, m.x, 116, { v: 'aqua', n: 6, r: 96, s: 0.8, sy: 0.12, delay: H, life: 440, rise: 18 });
       if (w === 1) c.each((t, i, d) => k.flames(t.x, footY(t) + 2, { w: 42, h: 42, n: 6, delay: H + d + 40, life: 560 }));
-      else k.petals(m.x, m.y - 16, { n: 20, colors: w === 0 ? ['#e8243a', '#ff6a6a', '#ffb0a8'] : w === 2 ? ['#ffb0d8', '#ffd8ec', '#ffffff'] : ['#ffffff', '#f0e0ff', '#d8f0b0'], spread: 90, rise: 110, delay: H + 20, life: 660 });
-      for (let i = 0; i < 6; i++) sprite(c, F4[w], { keys: [[0, m.x, m.y, 0.2], [440, m.x + Math.cos(i * 1.05) * 100, m.y - 6 + Math.sin(i * 1.05) * 46, 0.5, 5, 1, 'out'], [640, m.x + Math.cos(i * 1.05) * 108, m.y + 10 + Math.sin(i * 1.05) * 48, 0.45, 6]], delay: H + 40, life: 620, fout: 260 });
+      for (let i = 0; i < 6; i++) sprite(c, F4[w], { keys: [[0, m.x, m.y, 0.2], [440, m.x + Math.cos(i * 1.05) * 100, m.y - 6 + Math.sin(i * 1.05) * 46, 0.45, 5, 1, 'out'], [640, m.x + Math.cos(i * 1.05) * 108, m.y + 10 + Math.sin(i * 1.05) * 48, 0.4, 6]], delay: H + 60, life: 600, fout: 260 });
     },
   },
   // 天の川大放水: 江戸の 夜と 天の川 → 大きな まといが くるくる 回る → 天の川の 水が 星と いっしょに おちて くる → 大しぶき → 味方へ めぐみの 水

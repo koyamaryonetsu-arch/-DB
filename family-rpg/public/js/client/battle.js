@@ -1733,7 +1733,7 @@ export class BattleScene {
     const axT = ev.axAnim ? axTiming(ev.axAnim, { tempo, ...ev.axOpts, targets: ev.axOpts.n, crit }) : null;
     const lead = actor && actor.side === 'enemy' && ev.t === 'act' ? (axT?.charge ? axEnemyPose(actor, ev.axAnim, ev.axOpts) : this.enemyAct(actor, fx, ab, allyTargets, wasTele)) : 0;
     // 大技の えに わたす もの（技の キー・2回目・合体技・的の かず・音。actorImg は 第49回から つかわない）
-    const axOpts = ev.axAnim ? { ...ev.axOpts, allyPts: this.allies().map((a) => this.allyPt(a)).filter(Boolean), sfx: (id) => { if (!this.destroyed) g.audio.sfx(id); }, actorImg: actor?.side === 'enemy' ? (this.layout || []).find((m) => m.c === actor)?.img || null : null } : {};
+    const axOpts = ev.axAnim ? { ...ev.axOpts, who: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, allyPts: this.allies().map((a) => this.allyPt(a)).filter(Boolean), sfx: (id) => { if (!this.destroyed) g.audio.sfx(id); }, actorImg: actor?.side === 'enemy' ? (this.layout || []).find((m) => m.c === actor)?.img || null : null } : {};
     // 味方が ためて いる 間は その 人の まども 光る
     if (axT?.charge && actor?.side === 'ally') {
       // 気（ki）は 黄色い オーラと おなじ 色（第49回）

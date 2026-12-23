@@ -7,6 +7,8 @@
 import { softGlow, disc, clamp01, lerp, easeOut, easeInOut, rnd, hash } from './axkit.js';
 import { AX_BACK, useBack, backEnv } from './axfx-back.js';
 import { kf } from './axfx-o4-kit.js';
+import { heroRoomy, heroLookKey } from './hero.js';
+import { equipKey } from './chars.js';
 
 export { softGlow, disc, clamp01, lerp, easeOut, easeInOut, rnd, hash, kf };
 export const TAU = Math.PI * 2;
@@ -82,6 +84,14 @@ export function spr(name) {
   const A = ART.get(name);
   if (!A) return null;
   return keep(name, () => { const c = canvas(A.w * A.res, A.h * A.res), x = c.getContext('2d'); x.scale(A.res, A.res); x.translate(A.w / 2, A.h / 2); A.paint(x); return c; });
+}
+// 使った 人の いまの すがた（その 人の 見た目・職業・装備の、ゲームの 絵 そのまま）を 大きく 出す 時の 絵の なまえ。人で なければ null
+export function meArt(c) {
+  const w = c.who;
+  if (!w || !w.job) return null;
+  const look = w.look || {}, ek = equipKey(w.eq || undefined, w.job), name = `me|${heroLookKey(look)}|${w.job}|${ek}`;
+  if (!ART.has(name)) { for (const k of ART.keys()) if (k.startsWith('me|')) ART.delete(k); art(name, 21, 25, (x) => { const h = heroRoomy(look, w.job, ek, 'down', 0); x.drawImage(h, -10.5, -12.5, 21, 25); }, 8); }
+  return name;
 }
 // 1色で そめた うつし（かげ・ひかり）
 export function sil(name, color) {
@@ -217,7 +227,21 @@ function drawDragon(x, p) {
   for (let i = S.length - 1; i >= 0; i--) { const s = S[i], t = th(s); if (leg && (i === a || i === b)) put(leg, s, t * 2, t * 2.7, 0); put(body, s, t * 0.95, t * 1.62); }
   if (head) put(head, -w * 0.55, w * 3.4, w * 3.12);
 }
+// 花が ひらく: 花びら 1まいの 絵（img。ねもとが 下の まん中）を 3かさねの 輪に。p: { x, y, r, open, img, n, rot, core }
+function drawHana(x, p) {
+  const e = envf(p, 40, 200), A = ART.get(p.img), img = spr(p.img);
+  if (e <= 0.004 || !img) return;
+  x.globalCompositeOperation = 'source-over';
+  const k = p.r / A.h;
+  for (let g = 0; g < 3; g++) {
+    const n = [p.n || 9, 8, 6][g], u = clamp01((p.age - (2 - g) * 0.12 * p.open) / (p.open * 0.76)), b = 1 + 1.9 * Math.pow(u - 1, 3) + 0.9 * Math.pow(u - 1, 2), z = [1, 0.74, 0.48][g] * k * (0.12 + 0.88 * b);
+    x.globalAlpha = e * (p.a ?? 1);
+    for (let i = 0; i < n; i++) { x.save(); x.translate(p.x, p.y); x.rotate((i + g * 0.5) / n * TAU + (p.rot || 0) + (1 - u) * 0.9 + p.age / 4200); x.scale(z * (0.55 + 0.45 * u), z); x.drawImage(img, -A.w / 2, -A.h, A.w, A.h); x.restore(); }
+  }
+  if (p.core) { const c = spr(p.core), C = ART.get(p.core), q = clamp01(p.age / p.open - 0.3) * p.r / 60; if (c && q > 0) stamp(x, c, C.w, C.h, p.x, p.y, q, p.age / 1600, e * (p.a ?? 1)); }
+}
 export const O11_FINE = {
+  o11Hana(x, p) { drawHana(x, p); },
   o11Spr(x, p) { drawSpr(x, p); },
   o11Dragon(x, p) { drawDragon(x, p); },
   // 筆で はらった ような 斬り（x0,y0 → x1,y1。bow … ふくらみ、w … 太さ、col・core）。sweep で のびて、のこって、細く 消える
@@ -290,6 +314,7 @@ Object.assign(O11_FINE, useBack({
   },
   // 敵の うしろを とおる 絵・光・竜
   o11BSpr(x, p) { drawSpr(x, p); },
+  o11BHana(x, p) { drawHana(x, p); },
   o11BDragon(x, p) { drawDragon(x, p); },
   o11BStream(x, p) { O11_FINE.o11Stream(x, p); },
   o11BFan(x, p) { const a = envf(p, 160, 260) * (p.a ?? 0.35); if (a > 0.01) fan(x, p, a); },
@@ -330,7 +355,7 @@ AX_BACK.o11Ring = (x, p) => {
 for (const T of [O11_FINE, AX_BACK]) for (const k of Object.keys(T)) if (k.startsWith('o11')) { const f = T[k]; T[k] = (x, p, t, fx) => { x.imageSmoothingEnabled = true; f(x, p, t, fx); x.imageSmoothingEnabled = false; }; }
 
 // ───────────── 足しかた ─────────────
-const put = (c, kind, o) => { c.fx.add({ kind, x: o.keys ? o.keys[0][1] : o.x ?? c.center.x, y: o.keys ? o.keys[0][2] : o.y ?? c.center.y, life: o.life ?? 600, ...o }); };
+export const put = (c, kind, o) => { c.fx.add({ kind, x: o.keys ? o.keys[0][1] : o.x ?? c.center.x, y: o.keys ? o.keys[0][2] : o.y ?? c.center.y, life: o.life ?? 600, ...o }); };
 export const sprite = (c, img, o) => put(c, o.behind ? 'o11BSpr' : 'o11Spr', { img, ...o, ...(o.behind ? { back: true } : {}) });
 export const back = (c, v, o = {}) => put(c, 'o11Back', { v, x: 128, y: 72, life: c.len, fin: 200, fout: 360, back: true, ...o });
 export const fanFx = (c, x, y, o = {}) => put(c, o.behind ? 'o11BFan' : 'o11Fan', { x, y, ...o, ...(o.behind ? { back: true } : {}) });
