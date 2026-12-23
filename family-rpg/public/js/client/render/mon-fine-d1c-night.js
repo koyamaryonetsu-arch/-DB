@@ -133,7 +133,7 @@ const devilFx = (g, S) => { if (S.hit) for (const [x, y, r] of [[-30, -34, 4], [
 const LG = soft(['#7c74b0', '#a49cd2', '#c8c2ea', '#e4e0f8', '#f8f6ff', '#ffffff'], '#443c74', [-0.5, -0.14, 0.24, 0.62, 0.92]), LI = M6(['#14141c', '#22222e', '#36364a', '#525268', '#7c7c94', '#b8b8cc'], '#0b0b12', [-0.36, 0, 0.34, 0.66, 0.92]), LGL = M6(['#0c3838', '#124848', '#1a5a5a', '#247070', '#389090', '#80d0c8'], '#0a2828'), OF = [soft(['#0a7a68', '#129c84', '#20c4a4', '#3ae8c4', '#80ffe0', '#dcfff6'], '#085448'), soft(['#5ae8cc', '#84f6de', '#acffec', '#ccfff4', '#ecfffb', '#ffffff'], '#1aa890'), soft(['#c8fff0', '#dcfff6', '#ecfffa', '#ffffff', '#ffffff', '#ffffff'], '#7ae8d0')];
 const oni = (cv, x, y, L, w, k) => flame(cv, [x, y], -Math.PI / 2, L, w, k, OF);
 function lanternGhost(cv, S) {
-  const U = hover(S, { b: 1.4, drop: 3, dive: 2, fwd: 6 }), P = norm(36, 42, (x, y) => { const p = U(x, y); return [p[0], Math.min(-0.8, p[1])]; }), w = S.sway * 1.6, G0 = P(0.42, 0.42);
+  const U = hover(S, { b: 1.4, drop: 1.4, dive: 2, fwd: 6 }), P = norm(36, 42, (x, y) => { const p = U(x, y); return [p[0], Math.min(-2.4, p[1])]; }), w = S.sway * 1.6, G0 = P(0.42, 0.42);
   // しっぽ → 体（1つの りんかく）
   const T = at(G0[0], G0[1], S.hurt * 0.1 - S.hit * 0.06, 1), id = lump(cv, crisp([...T.all([[0, -20.4], [10, -18.4], [17, -10.6], [18.6, 0], [16.4, 12]]), ...P.a([[0.62, 0.68]]), [P(0.52, 0.84)[0] + w * 0.4, P(0.52, 0.84)[1]], [P(0.36, 0.955)[0] + w * 0.8, P(0.36, 0.955)[1]], [P(0.18, 0.95)[0] + w, P(0.18, 0.95)[1]], [P(0.075, 0.84)[0] + w * 1.2, P(0.075, 0.84)[1], 1], [P(0.2, 0.865)[0] + w, P(0.2, 0.865)[1]], [P(0.27, 0.8)[0] + w * 0.6, P(0.27, 0.8)[1]], P(0.25, 0.7), ...T.all([[-15, 13], [-18.6, 1], [-17, -10.6], [-10, -18.4]])].map((p) => p), 5), LG, { raw: true, sph: [G0[0] - 3, G0[1] - 2, 23, 27] }), G = glow(cv, id);
   G(T([-8.4, -12.4]), 5, 2.6, '#ffffff', 0.9, -0.5); G(T([-13.4, -5]), 1.4, 3, '#ffffff', 0.7, 0.2); G([G0[0] + 13, G0[1] + 9], 6, 10, '#3ae8c4', 0.26, 0.3);
@@ -150,7 +150,7 @@ function lanternGhost(cv, S) {
   // ランタン（手に さがって ゆれる）
   const hp = P(0.67 + S.raise * 0.04, 0.5 - S.raise * 0.2), A = at(hp[0] + 1.4, hp[1] + 0.6, -S.sway * 0.12 + S.hurt * 0.3 + S.hit * -0.2, 1), X = 6.4;
   limb(cv, A.all([[0, 0], [X * 0.4, 3], [X, 5.6]]), 0.9, LI); { const c = A([X, 5.6]); limb(cv, curve([[c[0] - 3.2, c[1] + 3.4], [c[0] - 2.8, c[1] - 1], [c[0], c[1] - 2.4], [c[0] + 2.8, c[1] - 1], [c[0] + 3.2, c[1] + 3.4]], 5), 0.9, LI); }
-  const L = (l) => A.all(l.map(([x, y]) => [X + x, y]));
+  const L = (l) => A.all(l.map(([x, y]) => [X + x, y])).map(([x, y]) => [x, Math.min(-1.6, y)]);
   { const g = slab(cv, L([[-7.4, 14], [7.4, 14], [7.8, 33], [-7.8, 33]]), LGL, { r: 1, bw: 1.6 }); cv.glaze(...A([X, 27]), 8, 9, '#3affc8', 0.5, { parts: [g] }); const q = A([X, 32]); oni(cv, q[0], q[1], 14 + S.breath * 1.4 + S.hit * 3, 9.4, S.sway2); cv.glaze(...A([X - 4.6, 20]), 1.2, 5, '#dcfff6', 0.6, { parts: [g], rot: 0.1 }); }
   for (const x of [-7.6, 0, 7.6]) limb(cv, L([[x, 13.4], [x * 1.03, 33]]), x ? 1.1 : 0.8, LI, { cast: false });
   slab(cv, L([[-3, 6], [3, 6], [10, 12.6], [10, 14.8], [-10, 14.8], [-10, 12.6]]), LI, { r: 1.4, bw: 2 }); sheen(cv, cv.cur, L([[-3, 7.4], [-7.6, 12]]), M6(['#6a6a80', '#7c7c94', '#9c9cb2', '#b8b8cc', '#dcdcea', '#ffffff']), 0.8); ball(cv, A([X, 5.6]), 2, 1.6, LI);

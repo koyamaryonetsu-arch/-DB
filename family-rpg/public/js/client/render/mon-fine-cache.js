@@ -6,6 +6,7 @@
 import { MON_FINE, monBox, IDLE, F, FRAMES } from './mon-fine.js';
 import { makeCanvas, flipCanvas } from './pixel.js';
 import { CanvasLru } from './rider.js';
+import { MONSTER_ART } from './monsters.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js';
 
@@ -28,6 +29,15 @@ const memo = new Map();
 const STAND = { treant: ['dark_treant'], squid_boss: ['giant_squid'], storm_general: ['storm_general'], treant_calm: ['dark_treant', { hue: 60, sat: 1.3, light: 1.15 }], goldoon_sleep: ['goldoon', { sat: 0.3, light: 0.8 }, true] };
 export const standKind = (kind) => (Object.hasOwn(STAND, kind) ? kind : null);
 export const standShut = (kind) => !!STAND[kind]?.[2];
+// これまでの 絵の 色ちがい（第3部の 章の 絵: { ...ART.ice_bat, tint } など）: 親に こまかい 絵が あれば、おなじ 色がえ・大きさで つかう
+const twins = new Map(), TWIN_TINT = { c10b_iceowl: { hueTo: 195, sat: 0.75, light: 1.28 } }; // つららフクロウ: こまかい 絵は もとが 明るいので ひかえめに
+function twinOf(name) {
+  const d = MONSTER_ART[name];
+  if (!d?.tint) return null;
+  if (!twins.has(name)) twins.set(name, Object.keys(MON_FINE).find((b) => MONSTER_ART[b]?.draw === d.draw && !MONSTER_ART[b].tint) || null);
+  const b = twins.get(name);
+  return b && has(b) ? { art: b, tint: TWIN_TINT[name] || d.tint, k: d.size[0] / MONSTER_ART[b].size[0] } : null;
+}
 export function fineOf(sp) {
   let o = memo.get(sp);
   if (o) return o;
@@ -36,6 +46,7 @@ export function fineOf(sp) {
   if (MON_FINE_OFF.has(sp)) return null;
   if (has(sp)) o = { art: sp, tint: null, k: 1 };
   else if (m?.art && has(m.art)) o = { art: m.art, tint: m.tint || null, k: m.artScale || 1 };
+  else o = twinOf(sp);
   if (o) { o.key = o.art + (o.tint ? JSON.stringify(o.tint) : ''); memo.set(sp, o); }
   return o || null; // ない ときは おぼえない（色ちがいは あとから とうろくされる）
 }
@@ -131,6 +142,8 @@ export class MonCache {
     this.slowly = []; // のこりは、すきまに 1まいずつ（feed。いっきに かくと 画面の がわと 計算の 力を とりあう）
     for (const f of REST) for (const o of os) this.slowly.push([o, f]);
   }
+  // とちゅうで 出る かもしれない 絵: 1まい目だけ 手が あいた 時に
+  also(list) { for (const o of list.map(fineOf)) if (o) this.slowly?.push([o, 0]); }
   bk(o, f) { return `${o.key}|${f}|${this.wOf(o)}`; }
   wOf(o) { const B = monBox(o.art); return Math.min(B.w, Math.ceil((B.w / B.res) * o.k * (this.px || 8))); }
   ask0(o, f, first) {

@@ -6,8 +6,8 @@
 // ・歯車: 上に 弱点の しるし（氷の 結晶・雷・光の 星）
 // ・リオンの けいこ: 人の 絵（リオンの 見た目。tokei6Sprite）
 // ・バナー: しかけが かわった・2だんめ・針が 10時／11時・歯車を こわした・大ほうかい・歯車が また 回り出した
-import { heroCanvas } from './render/hero.js';
-import { equipKey } from './render/chars.js';
+import { personArt } from './battle-mon-state.js';
+import { MONS } from './render/mon-fine-cache.js';
 import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js';
 
 export const kindOf = (c) => c?.kindAs || c?.base || c?.species;
@@ -31,17 +31,14 @@ export const TOKEI6_SFX = {
 };
 
 // ───────────── リオンの けいこ: 人の 絵（client/battle.js の computeLayout）─────────────
-const HERO_RES = 10;
-const SHOW_RES = 4;
 const cache = new Map();
 export function tokei6Sprite(c) {
   if (!c?.person || !c.look) return null;
   const job = c.job || 'sword_master';
-  const key = `${JSON.stringify(c.look)}|${job}`;
+  const key = `${JSON.stringify(c.look)}|${job}|${MONS.on()}`;
   let img = cache.get(key);
   if (!img) {
-    img = heroCanvas(c.look, job, equipKey(undefined, job), 'down', 0, HERO_RES);
-    img.res = SHOW_RES;
+    img = personArt({ look: c.look, job });
     cache.set(key, img);
   }
   return img;
