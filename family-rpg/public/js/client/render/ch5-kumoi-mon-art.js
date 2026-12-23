@@ -1,7 +1,7 @@
 // 第5章 Step 3・4（B）「クモイ地方」と「しずみゆく島の古い神殿」の 魔物と ガイアイーターの え（shared/data/monsters-kumoi.js）
 // render/monsters.js が addKumoiArt を よぶ。かきかたは ch5-tower-art.js と おなじ（g … w・h の わりあいで かく。f … 0 か 1 の コマ）
 // ガイアイーター: gaia_eater … 体ぜんぶ（図鑑・台本の showMon('gaia_eater')）。戦いでは 部位ごとの え
-//   gaia_tail（しっぽ・左）・gaia_body（体・まん中）・gaia_head（頭・右。client/battle-gaia.js の gaiaSprite）。
+//   gaia_tail（しっぽ・左）・gaia_body（体・まん中）・gaia_head（頭・右。client/battle-gaia.js の battleArt）。
 //   3つを 左から ならべると 1ぴきの 大ムカデに 見える（ふしの つなぎめが まどの はしに かかる）
 import { fit, bez, taper, spark } from './ch3-draw.js';
 

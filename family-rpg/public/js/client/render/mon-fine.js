@@ -17,6 +17,7 @@ import { D3A } from './mon-fine-d3.js';
 import { D3B } from './mon-fine-d3b.js';
 import { D3C } from './mon-fine-d3c.js';
 import { D1B } from './mon-fine-d1b.js';
+import { D1BOSS } from './mon-fine-d1boss.js';
 
 export const MON_FINE = {
   ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
@@ -24,6 +25,7 @@ export const MON_FINE = {
   ...D2, // 第139回 人の形・よろい・ゴーレム
   ...D3A, ...D3B, ...D3C, // 第139回 せいれい・ゆうれい・植物・海
   ...D1B, // 第139回 けもの・鳥・虫・竜（2回目）
+  ...D1BOSS, // 第139回 第1部・第2部の ボス
 };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 

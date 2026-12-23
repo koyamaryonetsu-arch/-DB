@@ -20,9 +20,14 @@ const has = (a) => Object.hasOwn(MON_FINE, a) && !MON_FINE_OFF.has(a);
 
 // 魔物 → こまかい 絵の 名前・色がえ・大きさの ばい（宝の洞窟の 主・色ちがい・職業クエストの ボスは 親の 絵から）
 const memo = new Map();
+// 地図に 立つ ボスの 名前（render/monsters.js の bigNpcCanvas）→ 絵・色がえ。shut … 目を とじた 絵だけ（ねむって いる）
+const STAND = { treant: ['dark_treant'], squid_boss: ['giant_squid'], storm_general: ['storm_general'], treant_calm: ['dark_treant', { hue: 60, sat: 1.3, light: 1.15 }], goldoon_sleep: ['goldoon', { sat: 0.3, light: 0.8 }, true] };
+export const standKind = (kind) => (Object.hasOwn(STAND, kind) ? kind : null);
+export const standShut = (kind) => !!STAND[kind]?.[2];
 export function fineOf(sp) {
   let o = memo.get(sp);
   if (o) return o;
+  if (Object.hasOwn(STAND, sp)) { const [art, tint = null] = STAND[sp]; if (!has(art)) return null; o = { art, tint, k: 1 }; o.key = art + (tint ? JSON.stringify(tint) : ''); memo.set(sp, o); return o; }
   const m = MONSTERS[sp] || MONSTERS_JQ[sp];
   if (MON_FINE_OFF.has(sp)) return null;
   if (has(sp)) o = { art: sp, tint: null, k: 1 };

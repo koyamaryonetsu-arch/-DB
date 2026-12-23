@@ -17,7 +17,7 @@ test('どの 絵も 今の 絵と おなじ わく（大きさが かわって �
   assert.ok(ids.length >= 41, String(ids.length));
   for (const id of ids) {
     const A = MON_FINE[id];
-    assert.ok(MONSTERS[id], id);
+    assert.ok(MONSTERS[id] || { gaia_head: MONSTERS.ss_gaia, zen_gear: MONSTERS.zen_gear_fire }[id]?.art === id, id); // ガイアの 頭・ゼンマイの 歯車は art の 名前だけ
     assert.deepEqual(A.size, MONSTER_ART[id].size, id);
     assert.ok(['dash', 'bite', 'swing', 'cast'].includes(A.kind), id);
     const B = monBox(id);
@@ -29,12 +29,12 @@ test('どの 絵も 今の 絵と おなじ わく（大きさが かわって �
 for (const part of [0, 1, 2, 3]) {
   test(`どの コマも 絵が あり、わくの はしで 切れない（${part + 1}/4）`, () => {
     for (const id of ids.filter((_, i) => i % 4 === part)) {
-      const B = monBox(id), seen = [];
+      const B = monBox(id), seen = [], solid = MONSTER_ART[id].phantom ? 200 : 255; // まぼろしは 体も すこし すけて いる
       for (let f = 0; f < FRAMES; f++) {
         const m = paintMon({ art: id, f });
         assert.equal(m.w, B.w); assert.equal(m.h, B.h);
         let n = 0, edge = 0;
-        for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.rgba[(y * m.w + x) * 4 + 3] === 255) { n++; if (!x || !y || x === m.w - 1) edge++; }
+        for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.rgba[(y * m.w + x) * 4 + 3] >= solid) { n++; if (!x || !y || x === m.w - 1) edge++; }
         assert.ok(n > m.w * m.h * 0.08, `${id} ${f} からっぽ`);
         assert.equal(edge, 0, `${id} コマ ${f} が わくで 切れて いる`);
         seen.push(m);

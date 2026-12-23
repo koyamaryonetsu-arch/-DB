@@ -30,7 +30,7 @@ import { timeFlag } from '../shared/world/clock.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
-import { MONS } from './render/mon-fine-cache.js';
+import { MONS, standKind, standShut } from './render/mon-fine-cache.js';
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -164,7 +164,11 @@ export function trailAt(o, want) {
 // 第138回: こまかい 魔物の いまの コマ（ない・まだ・おそい きかいは null → これまでの 2コマの 絵）
 const monSmall = (sp, lim, flip = false, seed = 0) => (MONS.heroes?.res === 8 ? MONS.smallNow(sp, lim, performance.now(), { flip, seed }) : null);
 // 地図の 上の 大きな すがた（ボス・洞窟の 主）
-const monBig = (kind, k) => (kind.startsWith('mon:') && MONS.heroes?.res === 8 ? MONS.smallNow(kind.slice(4), 0, performance.now(), { scale: k }) : null);
+const monBig = (kind, k) => {
+  const sp = kind.startsWith('mon:') ? kind.slice(4) : standKind(kind);
+  if (!sp || MONS.heroes?.res !== 8) return null;
+  return standShut(sp) ? MONS.small(sp, 6, 0, { scale: k }) : MONS.smallNow(sp, 0, performance.now(), { scale: k });
+};
 
 export function followerSprite(f, dir, frame) {
   if (f.spica) return npcSprite('c9a_spica', dir, frame); // 第90回 A班: 星の子（フィールドだけの 連れ）
