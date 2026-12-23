@@ -27,7 +27,7 @@ const soulFx = (g, S) => { g.ell(0, -34, 36, 40, '#58b0ff', 0.1 + 0.03 * S.breat
 // ───── ランプの精: 古い ランプに 宿った 炎の 精。びっくり顔。星くずランプの精は 流れ星の 青い 光と すいしょうの ランプ
 const LF = soft(['#a83410', '#d0501a', '#f06c1c', '#ff8c2c', '#ffb454', '#ffeec0'], '#702008'), LF2 = soft(['#e8961c', '#f8b42c', '#ffd054', '#ffe07c', '#fff0b0', '#ffffff'], '#b0601c'), BR = soft(['#6a4210', '#94661c', '#c08c2e', '#e2b448', '#f8dc84', '#fffbe0'], '#44280a', [-0.4, -0.06, 0.3, 0.66, 0.9]);
 const SL = soft(['#0c5088', '#1470ac', '#2494d0', '#3cb8ec', '#74dcfc', '#e4fbff'], '#0a3c64'), SL2 = soft(['#3c9ccc', '#58b6e0', '#78ccee', '#9cdef6', '#c8f4ff', '#ffffff'], '#247ca8'), SB = soft(['#1c5070', '#2e7898', '#4a9cbc', '#6cbcd8', '#aae0f0', '#ffffff'], '#123850', [-0.4, -0.06, 0.3, 0.66, 0.9]);
-const lampOf = (o) => (cv, S) => {
+export const lampOf = (o) => (cv, S) => {
   const U = pose(S, { h: 72, sq: 0.7, go: 6 }), f = S.sway, g = S.sway2, fr = -S.hit * 4 + S.wind * 2 + S.hurt * 2, V = (l) => l.map(([x, y, c]) => { const p = U(x, y), k = Math.max(0, (-y - 30) / 40); return [p[0] + f * 2.2 * k + fr * k, p[1], c]; });
   // とって
   { const P = curve([U(-18, -16), U(-26, -21), U(-29, -14), U(-25, -7), U(-17, -8)], 6), n = P.length - 1; cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 1.7 + 0.8 * Math.sin(Math.PI * i / n)), o.b); cv.part({ ol: 'line', cast: false }); cv.ell(...U(-26.4, -21.6), 2.4, 2.4, o.b2); }

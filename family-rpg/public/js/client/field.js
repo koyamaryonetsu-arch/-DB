@@ -231,7 +231,7 @@ export function npcSprite(kind, dir, frame) {
   }
   // 'monv:ID' … さかさまの 魔物（ひっくり返った ボス。台本の 役者だけ。第135回 F6）
   if (kind.startsWith('monv:')) {
-    const c = monsterCanvas(kind.slice(5), 0, true);
+    const c = (MONS.heroes?.res === 8 && MONS.small(kind.slice(5), 0, 20)) || monsterCanvas(kind.slice(5), 0, true);
     let fc = monFlipV.get(c);
     if (!fc) { fc = flipCanvasV(c); monFlipV.set(c, fc); }
     return fc;
