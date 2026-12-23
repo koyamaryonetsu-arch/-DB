@@ -22,26 +22,27 @@ export function cape(cv, P, C, where, run = false) {
   const K = C.cape;
   if (where === 'side') return side(cv, P, C, K, run);
   const w = ((K.w || 7.6) + (C.tier > 3 ? 1.1 : C.tier > 2 ? 0.7 : 0.3)) * (C.fem ? 0.94 : 1), len = K.len || 38.8;
+  const y1 = Math.min(28, len - 8), y2 = len - 5.3; // はばの ひろがる 高さ
   const hem = hemPts(K.hem, w, len).map(([u, v]) => [16 + u, v]);
   if (where !== 'back') {
     // まえから 見える うら地
     if (K.collar === 'high') highCollar(cv, C, K, false);
     cv.part({ ol: 'line' });
     const id = cv.cur;
-    cv.poly([[10.2, 20.8], [21.8, 20.8], [16 + w * 0.79, 28], [16 + w * 0.93, 33.5], [16 + w, len - 2], ...hem.slice().reverse(), [16 - w, len - 2], [16 - w * 0.93, 33.5], [16 - w * 0.79, 28]], K.in, { cx: 0.5, cy: 0.1, bias: -0.1 });
+    cv.poly([[10.2, 20.8], [21.8, 20.8], [16 + w * 0.79, y1], [16 + w * 0.93, y2], [16 + w, len - 2], ...hem.slice().reverse(), [16 - w, len - 2], [16 - w * 0.93, y2], [16 - w * 0.79, y1]], K.in, { cx: 0.5, cy: 0.1, bias: -0.1 });
     for (const q of [-0.9, -0.68, -0.3, 0.3, 0.68, 0.9]) { const p = [[16 + q * w * 0.76, 25], [16 + q * w, len + 0.6]]; cv.crease(p, 0.28, -0.42, { parts: [id] }); cv.crease(p.map(([x, y]) => [x - 0.5, y]), 0.2, 0.26, { parts: [id] }); }
-    for (const s of [-1, 1]) { cv.part({ ol: 'none', clip: id }); cv.stroke([[16 + s * (w * 0.68), 23], [16 + s * (w * 0.79 - 0.1), 28], [16 + s * (w * 0.93 - 0.2), 33.5], [16 + s * (w - 0.3), len]], 0.55, s > 0 && K.m2 ? K.m2 : K.m, { n: [s * 0.3, -0.1] }); }
+    for (const s of [-1, 1]) { cv.part({ ol: 'none', clip: id }); cv.stroke([[16 + s * (w * 0.68), 23], [16 + s * (w * 0.79 - 0.1), y1], [16 + s * (w * 0.93 - 0.2), y2], [16 + s * (w - 0.3), len]], 0.55, s > 0 && K.m2 ? K.m2 : K.m, { n: [s * 0.3, -0.1] }); }
     edge(cv, hem.map(([x, y]) => [x, y - 0.3]), id, C.trim, 0.26);
     return;
   }
   cv.part({ ol: 'line' });
-  const id = cv.cur, top = [[10.0, 20.7], [22.0, 20.7], [22.9, 23.4], [16 + w * 0.8, 28], [16 + w * 0.93, 33.5], [16 + w, len - 2]], left = [[16 - w, len - 2], [16 - w * 0.93, 33.5], [16 - w * 0.8, 28], [9.1, 23.4]];
+  const id = cv.cur, top = [[10.0, 20.7], [22.0, 20.7], [22.9, 23.4], [16 + w * 0.8, y1], [16 + w * 0.93, y2], [16 + w, len - 2]], left = [[16 - w, len - 2], [16 - w * 0.93, y2], [16 - w * 0.8, y1], [9.1, 23.4]];
   cv.poly([...top, ...hem.slice().reverse(), ...left], K.m, { cx: 0.74, cy: 0.25 });
   const all = [id];
   if (K.m2) { cv.part({ ol: 'soft', clip: id, cast: false }); all.push(cv.cur); cv.poly([[16, 20], [23.4, 20], [16 + w + 0.6, 28], [16 + w + 0.6, len + 2], [16.4, len + 2], [15.7, 32], [16.3, 26]], K.m2, { n: [0.08, -0.06] }); }
   // ひだ: ふかい 谷・あかるい 山・そのわきの うすい かげ
   FOLD.forEach((q, i) => {
-    const p = bez([16 + q * 4.6, 23.0], [16 + q * w * 0.78, 29], [16 + q * w, len + 0.8], 6), d = [0.46, 0.56, 0.44, 0.58, 0.46, 0.52][i];
+    const p = bez([16 + q * 4.6, 23.0], [16 + q * w * 0.78, y1 + 1], [16 + q * w, len + 0.8], 6), d = [0.46, 0.56, 0.44, 0.58, 0.46, 0.52][i];
     cv.crease(p, 0.36, -d, { parts: all });
     cv.crease(p.map(([a, b]) => [a - 0.74, b]), 0.32, d * 0.52, { parts: all });
     cv.crease(p.slice(2).map(([a, b]) => [a + 0.5, b]), 0.26, -d * 0.36, { parts: all });

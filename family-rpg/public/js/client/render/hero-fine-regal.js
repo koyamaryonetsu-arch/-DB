@@ -1,4 +1,4 @@
-// 上の 職業の 服（res 8）: 幻（tier 4）・伝説（tier 3）の よろい・ローブ・ドレス・マント・冠
+// 上の 職業の 服（res 8）: 幻（tier 4）・伝説（3）・超級（2）・上級（1）の よろい・ローブ・ドレス・マント・冠
 //   形・色・しるしは この ゲームの ために かんがえた もの（職業の 名まえの もとに なった 作品の 服は うつさない）
 //   LOOKS: 職業 → みため。type: 'plate' | 'robe'（gown: ドレス、open: 長い 上着）。部品は hero-fine-regal-*.js
 //   色の 名まえ: main おもて  sub 下の 段  panel まえの 布  metal 板  p2 2まいめの 板  under 板の 下  trim ふち  cuff そでぐち・こて
@@ -58,29 +58,44 @@ export const LOOKS = {
   doramata: L('robe', 3, { open: true, main: '#4a3560', panel: null, lapel: '#d0702c', trim: 'gold', gem: '#5ae0ff', emb: 'spark', band: 'dia', sash: '#2a2038', cuff: '#d0702c', slim: true, boot: '#5a3a2a', legs: '#2a2038', metal: '#d8843c', p2: '#4a3560', pad: { kind: 'dome', size: 1.0 }, cape: { m: '#33244a', in: '#d0702c', hem: 'jag', w: 7.9, len: 38.2, band: null, emb: 'spark', emR: 3.4, collar: 'high' }, head: { kind: 'diadem', side: 'none' } }),
   // おかしの 国の ドレス
   new_kawaii: L('robe', 3, { gown: true, main: '#f88ac0', sub: '#b8f0dc', panel: '#fff6fa', lapel: '#ffd0e6', trim: '#fff2c8', gem: '#ff5a9a', gem2: '#8ae0ff', emb: 'heart', band: 'dot', sash: '#c88af0', cuff: '#fff6fa', sleeve: '#f7d4ae', skinSleeve: true, puff: true, boot: '#ffd0e6', legs: '#fff6fa', head: null }),
-  // ───── 超級（同じ 部品。マントは ひかえめ・光の 色は なし） ─────
-  // 竜の 騎士: 青緑の うろこ・骨の とげ
-  dragon_knight: L('plate', 2, { metal: '#3f9a5e', p2: '#2c6e48', under: '#22342e', tab: '#1c5a3a', trim: 'gold', gem: '#ffb84a', horn: '#e6e0cc', emb: 'dragon', scale: true, pad: { kind: 'spike', size: 0.94 }, cape: { m: '#1c5a3a', in: '#12302a', hem: 'wing', w: 7.4, len: 37.4, band: null, emb: 'dragon', emR: 2.6, collar: 'roll' }, head: null }),
-  // 大だてを もつ 守り手: 鋼と こげ茶
-  guardian: L('plate', 2, { metal: 'steel', p2: '#5a6a8a', under: '#3a3a4a', tab: '#6a4a2e', trim: 'bronze', gem: '#6ab8ff', emb: 'shield', pad: { kind: 'dome', size: 1.1 }, head: null }),
-  // 剣の 達人: 銀と 紺
-  sword_master: L('plate', 2, { metal: 'silver', p2: '#3a4a9a', under: '#28305e', tab: '#3a4a9a', trim: 'gold', gem: '#5aa8ff', emb: 'spark', pad: { kind: 'flare', size: 0.86 }, cape: { m: '#2a3a7a', in: '#141c40', hem: 'split', w: 7.2, len: 37.2, band: null, emb: 'spark', emR: 2.6, collar: 'roll' }, head: null }),
-  // 魔剣士: 黒紫の 板と すみれの 布
-  magic_swordsman: L('plate', 2, { metal: '#5a4a78', p2: '#3a2450', under: '#241a34', tab: '#6a2a8a', trim: 'bronze', gem: '#d07aff', emb: 'twin', pad: { kind: 'dome', size: 0.92 }, cape: { m: '#4a2068', in: '#1c1028', hem: 'jag', w: 7.2, len: 37.2, band: null, emb: 'twin', emR: 2.6, collar: 'roll' }, head: null }),
-  // 大魔道士: 深緑の 衣
-  archmage: L('robe', 2, { main: '#24584a', sub: '#3a7a5a', panel: '#3f9a6a', lapel: '#183e34', trim: 'gold', gem: '#6affb0', emb: 'spark', band: 'dia', sash: '#183e34', cuff: '#183e34', inn: '#143028', boot: '#3a3430', legs: '#1c2a26', cape: { m: '#173a30', in: '#2f7a5c', hem: 'smooth', w: 7.3, len: 37.6, band: 'dia', emb: 'spark', emR: 2.6, collar: 'roll' }, head: null }),
-  // 大神官: 白と 金
-  high_priest: L('robe', 2, { main: '#faf4e4', sub: '#c8963c', panel: '#e8c468', lapel: '#e8c468', trim: 'gold', gem: '#5ab8ff', emb: 'sky', band: 'leaf', sash: '#a87a2c', cuff: '#e8c468', inn: '#b88a3c', boot: '#e8e0cc', legs: '#c8b890', capelet: true, cape: { m: '#f4e8c8', in: '#c8983c', hem: 'smooth', w: 7.3, len: 37.6, band: 'leaf', emb: 'sky', emR: 2.6, bg: '#b8842c', collar: 'roll' }, head: null }),
-  // 大賢者: 藍と 銀
-  daikenja: L('robe', 2, { main: '#2c3488', sub: '#4a54b0', panel: '#e4e8f4', lapel: '#1c2260', trim: '#a8bce8', gem: '#8ad8ff', emb: 'orbit', band: 'dia', sash: '#1c2260', cuff: '#1c2260', inn: '#1c2260', boot: '#3a3a5a', legs: '#24284a', stars: true, cape: { m: '#eceef8', in: '#2c3488', hem: 'smooth', w: 7.4, len: 37.8, band: 'dia', emb: 'orbit', emR: 2.7, bg: '#2c3488', collar: 'roll' }, head: null }),
-  // 天地雷鳴士: 青と 若草の 衣
-  summoner: L('robe', 2, { main: '#2a5e92', sub: '#4a8ec0', panel: '#d8f0f4', lapel: '#1c4470', trim: '#7ac4e8', gem: '#8affd0', emb: 'swirl', band: 'wave', sash: '#1c4470', cuff: '#8ac8e8', inn: '#1c4470', boot: '#38485c', legs: '#24405a', head: null }),
-  // 天候を 操る 者: 空色の 衣
-  tenkou_tsukai: L('robe', 2, { main: '#dcecfa', sub: '#6ab0ec', panel: '#4a96dc', lapel: '#6ab0ec', trim: 'gold', gem: '#ffd04a', emb: 'sky', band: 'wave', sash: '#3a78b8', cuff: '#6ab0ec', inn: '#3a78b8', boot: '#c8d8ec', legs: '#88a8cc', cape: { m: '#4a96dc', in: '#dcecfa', hem: 'scallop', w: 7.3, len: 37.6, band: null, emb: 'sky', emR: 2.6, collar: 'roll' }, head: null }),
+  // ───── 超級（同じ 部品。マントは ひかえめ・光の 色は なし。職業の 色は 今の 絵に あわせる） ─────
+  dragon_knight: L('plate', 2, { metal: '#3f9a5e', p2: '#2c6e48', under: '#22342e', tab: '#1c5a3a', trim: 'gold', gem: '#ffb84a', horn: '#e6e0cc', emb: 'dragon', scale: true, pad: { kind: 'spike', size: 0.94 }, cape: { m: '#1c5a3a', in: '#12302a', hem: 'wing', w: 7.4, len: 37.4, band: null, emb: 'dragon', emR: 2.6, collar: 'roll' }, head: { kind: 'helm', side: 'horn', crest: '#c8402e' } }),
+  guardian: L('plate', 2, { metal: 'steel', p2: '#5a6a8a', under: '#3a3a4a', tab: '#5a6a8a', trim: 'silver', gem: '#6ab8ff', emb: 'shield', pad: { kind: 'dome', size: 1.1 }, head: { kind: 'helm', side: 'none', crest: '#c83a3a' } }),
+  sword_master: L('plate', 2, { metal: 'steel', p2: '#3a4a9a', under: '#28305e', tab: '#3a4a9a', trim: 'gold', gem: '#5aa8ff', emb: 'spark', pad: { kind: 'flare', size: 0.86 }, cape: { m: '#2a3a7a', in: '#141c40', hem: 'split', w: 7.2, len: 37.2, band: null, emb: 'spark', emR: 2.6, collar: 'roll' }, head: { kind: 'diadem', side: 'none', tm: 'silver' } }),
+  magic_swordsman: L('plate', 2, { metal: '#6a5488', p2: '#3a2450', under: '#241a34', tab: '#6a2a8a', trim: 'bronze', gem: '#d07aff', emb: 'twin', pad: { kind: 'dome', size: 0.92 }, cape: { m: '#4a2068', in: '#1c1028', hem: 'jag', w: 7.2, len: 37.2, band: null, emb: 'twin', emR: 2.6, collar: 'roll' }, head: { kind: 'cowl', m: '#42205a' } }),
+  archmage: L('robe', 2, { main: '#24584a', sub: '#3a7a5a', panel: '#3f9a6a', lapel: '#183e34', trim: 'gold', gem: '#6affb0', emb: 'spark', band: 'dia', sash: '#183e34', cuff: '#183e34', inn: '#143028', boot: '#3a3430', legs: '#1c2a26', cape: { m: '#173a30', in: '#2f7a5c', hem: 'smooth', w: 7.3, len: 37.6, band: 'dia', emb: 'spark', emR: 2.6, collar: 'roll' }, head: { kind: 'wizard', plain: true, m: '#24584a', in: '#143028', band: '#3f9a6a' } }),
+  high_priest: L('robe', 2, { main: '#fbf6e6', sub: '#c8963c', panel: '#e8c468', lapel: '#e8c468', trim: 'gold', gem: '#5ab8ff', emb: 'sky', band: 'leaf', hem: '#c8963c', sash: '#a87a2c', cuff: '#e8c468', inn: '#b88a3c', boot: '#e8e0cc', legs: '#c8b890', cape: { m: '#d8a034', in: '#faf0d8', hem: 'smooth', w: 7.3, len: 37.6, band: 'leaf', emb: 'sky', emR: 2.6, bg: '#8a5a1c', collar: 'roll' }, head: { kind: 'mitre', m: '#f8f4ea' } }),
+  daikenja: L('robe', 2, { main: '#2c3488', sub: '#4a54b0', panel: '#e4e8f4', lapel: '#1c2260', trim: '#a8bce8', gem: '#8ad8ff', emb: 'orbit', band: 'dia', sash: '#1c2260', cuff: '#1c2260', inn: '#1c2260', boot: '#3a3a5a', legs: '#24284a', stars: true, cape: { m: '#eceef8', in: '#2c3488', hem: 'smooth', w: 7.4, len: 37.8, band: 'dia', emb: 'orbit', emR: 2.7, bg: '#2c3488', collar: 'roll' }, head: { kind: 'wizard', m: '#2c3488', in: '#1c2260', band: '#dfe4f4' } }),
+  summoner: L('robe', 2, { main: '#2a5e92', sub: '#4a8ec0', panel: '#d8f0f4', lapel: '#1c4470', trim: '#7ac4e8', gem: '#8affd0', emb: 'swirl', band: 'wave', sash: '#1c4470', cuff: '#1c4470', inn: '#1c4470', boot: '#38485c', legs: '#24405a', head: { kind: 'cowl', m: '#2a5e92' } }),
+  tenkou_tsukai: L('robe', 2, { main: '#34328a', sub: '#24225e', panel: '#eef4ff', lapel: '#24225e', trim: 'gold', gem: '#7ad8ff', emb: 'sky', band: 'wave', sash: '#24225e', cuff: '#24225e', inn: '#1c1a4c', boot: '#4a4a7a', legs: '#24225e', cape: { m: '#e8f2ff', in: '#34328a', hem: 'scallop', w: 7.3, len: 37.6, band: 'wave', bg: '#34328a', emb: 'sky', emR: 2.6, collar: 'roll' }, head: null }),
+  // 獣使いの 長: こはく色の 上着・毛皮の えり
+  monster_master: L('robe', 2, { open: true, short: true, main: '#c8903a', panel: null, shirt: '#f0e4c8', lapel: '#8a5a24', trim: 'bronze', gem: '#5ae08a', emb: 'leaf', band: 'fang', sash: '#3fa35a', cuff: '#8a5a24', slim: true, sleeve: '#f4ecd8', boot: '#6a4224', legs: '#5a4632', cape: { m: '#8a5a24', in: '#5a3a1c', hem: 'jag', w: 6.6, len: 34.6, band: null, emb: 'leaf', emR: 2.4, emY: 28.8, fur: '#e8d8b0' }, head: { kind: 'bandana', m: '#c8903a', band: '#8a5a24', jewel: true } }),
+  // 歌姫: 桃色と 星
+  star_diva: L('robe', 2, { gown: true, main: '#f491bb', sub: '#fff2c0', panel: '#fffbe8', lapel: '#ffc8dc', trim: 'gold', gem: '#ff5a9a', gem2: '#ffe07a', emb: 'star', band: 'dia', hem: '#e0689c', sash: '#e0689c', cuff: '#fffbe8', sleeve: '#f491bb', puff: true, stars: true, boot: '#ffd8e6', legs: '#fff2f6', head: { kind: 'crown', peak: 'leaf', h: 2.6 } }),
+  // 夜の 羽: 黒紫と 銀
+  datenshi: L('robe', 2, { main: '#33244c', sub: '#1c1230', panel: '#5a3474', lapel: '#1c1230', trim: '#c4c6de', gem: '#c060ff', emb: 'twin', band: null, sash: '#1c1230', cuff: '#1c1230', inn: '#5a3474', boot: '#3a2e52', legs: '#241a38', wings: { m: '#3a2c54', m2: '#251a3a', tip: '#8a4ac8', small: true }, head: null }),
+  // くだものの ステージ衣装
+  fruit_idol: L('robe', 2, { gown: true, main: '#ff7ab8', sub: '#fff4a8', panel: '#ffffff', lapel: '#ffffff', trim: '#fff0c0', gem: '#ff4a6a', gem2: '#7ae07a', emb: 'heart', band: 'dot', hem: '#ff9ccb', sash: '#ffffff', cuff: '#ffffff', skinSleeve: true, sleeve: '#f7d4ae', puff: true, boot: '#ffffff', legs: '#fff6fa', head: null }),
+  // 念の 力: すみれ色の 長い 上着・銀の ふち
+  psychicer: L('robe', 2, { open: true, main: '#5a34b4', panel: null, shirt: '#2e1a5c', lapel: '#3c2284', trim: 'silver', gem: '#e07aff', emb: 'orbit', band: null, sash: '#2e1a5c', cuff: '#3c2284', slim: true, boot: '#4a3a7a', legs: '#2e1a5c', cape: { m: '#cdbcf6', in: '#5a34b4', hem: 'split', w: 7.0, len: 36.4, band: null, bg: null, emb: 'orbit', emR: 2.6, collar: 'high' }, head: null }),
+  // ───── 上級（飾りは 線と 小さな 宝石だけ。マントは ないか 短い） ─────
+  paladin: L('plate', 1, { lite: true, metal: 'silver', p2: '#c4cee4', under: '#2f62a8', tab: '#3f7fd0', trim: 'gold', gem: '#4a9aff', emb: 'shield', pad: { kind: 'dome', size: 0.92 }, head: { kind: 'helm', side: 'wing', small: true, crest: '#3f7fd0', wc: '#e8bc50' } }),
+  magic_knight: L('plate', 1, { lite: true, metal: '#aab0c8', p2: '#9a78cc', under: '#4a3470', tab: '#8a5ac8', trim: 'gold', gem: '#ffd84a', emb: 'spark', pad: { kind: 'dome', size: 0.8 }, head: { kind: 'bandana', m: '#e8b840', band: '#c8902a' } }),
+  battlemaster: L('robe', 1, { open: true, short: true, main: '#c83a3a', panel: null, shirt: '#2d2330', lapel: '#2d2330', trim: 'bronze', gem: '#ffb84a', emb: null, band: null, sash: '#2d2330', cuff: '#2d2330', slim: true, boot: '#3a2c34', legs: '#9a2c30', metal: '#8a8498', p2: '#6a6478', pad: { kind: 'dome', size: 0.78 }, lite: true, head: { kind: 'bandana', m: '#2d2330', band: '#2d2330', headband: true } }),
+  pirate: L('robe', 1, { open: true, short: true, main: '#2a8aa8', panel: null, shirt: '#f6f0e0', lapel: '#1e6680', trim: 'gold', gem: '#ff5a4a', emb: null, band: null, sash: '#c83a3a', cuff: '#1e6680', slim: true, sleeve: '#f6f0e0', boot: '#5a3a24', legs: '#4a4058', head: { kind: 'bandana', m: '#c83a3a', band: '#a02a2e' } }),
+  tamer: L('robe', 1, { open: true, short: true, main: '#8a6a3a', panel: null, shirt: '#e0d0a8', lapel: '#6a4e28', trim: 'bronze', gem: '#ffb04a', emb: null, band: null, sash: '#5a3c20', cuff: '#6a4e28', slim: true, boot: '#5a3c22', legs: '#5a4a34', cape: { m: '#5a7a3a', in: '#38502a', hem: 'jag', w: 6.2, len: 33.4, band: null, emb: null, fur: '#b89a68' }, head: { kind: 'bandana', m: '#3fa35a', band: '#2e7c44' } }),
+  sage: L('robe', 1, { main: '#3a9a56', panel: '#f0eef6', lapel: '#2c7a44', trim: '#e6ecf0', gem: '#ffd84a', emb: 'leaf', band: null, sash: '#2c7a44', cuff: '#2c7a44', inn: '#1f5a34', boot: '#5a4a34', legs: '#2c5a3c', stars: false, head: { kind: 'wizard', plain: true, m: '#3a9a56', in: '#1f5a34', band: '#e6e6f0' } }),
+  fortune: L('robe', 1, { main: '#54328a', panel: '#7a4ab0', lapel: '#3c2268', trim: 'gold', gem: '#ff8ad0', emb: 'orbit', band: null, sash: '#3c2268', cuff: '#3c2268', inn: '#2c184e', boot: '#4a3a5a', legs: '#3c2268', stars: true, head: { kind: 'cowl', m: '#54328a' } }),
+  // 舞台の 上着と 羽の 帽子
+  superstar: L('robe', 1, { open: true, short: true, main: '#e46fa8', panel: null, shirt: '#fff6fa', lapel: '#f2c84a', trim: 'gold', gem: '#ffe07a', emb: null, band: null, sash: '#8a3a3a', cuff: '#fff0f6', slim: true, boot: '#e0b040', legs: '#a8447e', p2: '#e46fa8', pad: { kind: 'epaulet', size: 0.8 }, head: { kind: 'captain', small: true, m: '#8a3a3a', plume: '#fbf8f0' } }),
+  // 山の 道士
+  sennin_doshi: L('robe', 1, { main: '#3f9a7a', panel: '#f0ecdc', lapel: '#f0ecdc', trim: '#2c6a56', gem: '#ffb84a', emb: 'swirl', band: null, sash: '#b8743a', cuff: '#f0ecdc', inn: '#2c6a56', boot: '#5a4a3a', legs: '#2c5a4c', head: { kind: 'bandana', m: '#f0ecdc', band: '#d8cca8' } }),
+  // 旅の 魔道士: だいだいと こげ茶
+  tabi_madoshi: L('robe', 1, { open: true, short: true, main: '#d87430', panel: null, shirt: '#f4e4c4', lapel: '#8a4a20', trim: 'gold', gem: '#5ad0ff', emb: null, band: null, sash: '#5a3a22', cuff: '#8a4a20', slim: true, boot: '#5a3a22', legs: '#4e4030', cape: { m: '#5a3a22', in: '#36220f', hem: 'jag', w: 6.6, len: 35.2, band: null, emb: 'spark', emR: 2.1, emY: 28.8, collar: 'roll' }, head: { kind: 'bandana', m: '#e8bc4a', band: '#e8bc4a', headband: true } }),
 };
 
 const memo = new Map();
-const COL = new Set(['main', 'sub', 'panel', 'lapel', 'sash', 'cuff', 'inn', 'under', 'tab', 'sleeve']);
+const COL = new Set(['main', 'sub', 'panel', 'lapel', 'sash', 'cuff', 'inn', 'under', 'tab', 'sleeve', 'shirt']);
 function make(job, fem) {
   const key = `${job}${fem ? 1 : 0}`;
   let C = memo.get(key);
@@ -92,7 +107,7 @@ function make(job, fem) {
   C.plate = metalOf(S.metal || S.trim);
   C.p2 = metalOf(S.p2 || S.trim);
   C.gem = gem6(S.gem); C.gem2 = gem6(S.gem2 || S.gem);
-  C.horn = fur6(S.horn || '#d8c8b0');
+  C.wc = S.head?.wc ? metalOf(S.head.wc) : null; C.horn = fur6(S.horn || '#d8c8b0');
   C.boot = metalOf(S.boot || '#5a4030'); C.legs = cloth6(S.legs || '#4a4058');
   C.inn = silk6(S.inn || S.legs || '#2a2038');
   if (S.pad?.right) C.pad = { ...S.pad, right: metalOf(S.pad.right) };
@@ -101,7 +116,7 @@ function make(job, fem) {
   if (S.type === 'plate' && !S.tab) C.tab = C.under;
   if (S.cape) C.cape = { ...S.cape, m: silk6(S.cape.m), in: silk6(S.cape.in), m2: S.cape.m2 ? silk6(S.cape.m2) : null, bg: S.cape.bg ? silk6(S.cape.bg) : null, fur: S.cape.fur ? fur6(S.cape.fur) : null };
   if (S.wings) C.wings = { ...S.wings, m: silk6(S.wings.m), m2: silk6(S.wings.m2) };
-  if (S.head) C.head = { ...S.head, m: S.head.m ? silk6(S.head.m) : null, in: S.head.in ? silk6(S.head.in) : null, band: S.head.band ? silk6(S.head.band) : null, plume: S.head.plume ? fur6(S.head.plume) : null, pm: S.head.pm ? metalOf(S.head.pm) : null, crest: C.crest };
+  if (S.head) C.head = { ...S.head, m: C.wc || (S.head.m ? silk6(S.head.m) : null), in: S.head.in ? silk6(S.head.in) : null, band: S.head.band ? silk6(S.head.band) : null, plume: S.head.plume ? fur6(S.head.plume) : null, pm: S.head.pm ? metalOf(S.head.pm) : null, crest: C.crest, tm: S.head.tm ? metalOf(S.head.tm) : null };
   memo.set(key, C);
   return C;
 }

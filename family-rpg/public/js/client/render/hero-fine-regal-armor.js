@@ -108,6 +108,7 @@ export function plateFront(cv, P, C) {
     edge(cv, [[X(s * 6.9 * q), 32.5], [X(s * 5.0 * q), 34.45], [X(s * 2.4), 33.1]], t2, C.trim, 0.34);
     if (C.scale) scales(cv, X(s * 4.2) - 2.6, X(s * 4.2) + 2.6, 30.2, 33.6, t2);
     else cv.crease([[X(s * 3.4), 29.4], [X(s * 4.7), 34.0]], 0.18, 0.4, { parts: [t2] });
+    if (C.lite) continue;
     cv.part({ ol: 'line' });
     const t1 = cv.cur;
     cv.poly([[X(s * 1.4), 28.6], [X(s * 5.1 * q), 28.4], [X(s * 6.3 * q), 30.7], [X(s * 4.6 * q), 31.9], [X(s * 2.2), 31.2]], C.p2, { n: 'row', cx: 0.8, cy: 0.5 });
@@ -121,7 +122,7 @@ export function plateFront(cv, P, C) {
   fold(cv, [[X(-0.9), 30.2], [X(-1.1), 34.2]], tb, 0.3);
   fold(cv, [[X(1.0), 30.2], [X(1.2), 34.2]], tb, 0.3);
   edge(cv, [[X(-1.85), 28.8], [X(-2.15), 34.1], [X(0), 35.85], [X(2.15), 34.1], [X(1.85), 28.8]], tb, C.trim, 0.3);
-  if (!back) emblem(cv, 'spark', 16, 32.6, 0.95, C.trim, C.gem, { clip: tb, flat: true });
+  if (!back && !C.lite) emblem(cv, 'spark', 16, 32.6, 0.95, C.trim, C.gem, { clip: tb, flat: true });
   // 胸当て
   cv.part({ ol: 'line' });
   const id = cv.cur;
@@ -141,7 +142,7 @@ export function plateFront(cv, P, C) {
     // 金の えりぐり → V
     edge(cv, bez([X(-5.5 * q), 21.6], [X(-3.2), 24.6], [X(0), 25.2], 7), id, C.trim, 0.34);
     edge(cv, bez([X(5.5 * q), 21.6], [X(3.2), 24.6], [X(0), 25.2], 7), id, C.trim, 0.34);
-    emblem(cv, C.emb, 16, 24.7, C.tier > 3 ? 2.05 : 1.8, C.trim, C.gem);
+    emblem(cv, C.emb, 16, 24.7, C.tier > 3 ? 2.05 : C.tier > 1 ? 1.8 : 1.45, C.trim, C.gem);
   } else {
     cv.crease([[16, 21.4], [16, 28.6]], 0.22, -0.5, { parts: [id] });
     for (const s of [-1, 1]) cv.crease(bez([X(s * 5), 23.0], [X(s * 2.6), 25.4], [X(s * 0.6), 25.0], 5), 0.18, -0.4, { parts: [id] });
@@ -163,7 +164,7 @@ export function plateSide(cv, P, C) {
   cv.part({ ol: 'line' });
   cv.poly([[X(-3.0), 28], [X(2.8), 28], [X(3.0), 32], [X(-3.3), 32]], C.under, { cx: 0.8 });
   // 草ずり
-  for (const [v, m, h] of [[0, C.plate, 34.2], [1, C.p2, 31.8]]) {
+  for (const [v, m, h] of C.lite ? [[0, C.plate, 33.8]] : [[0, C.plate, 34.2], [1, C.p2, 31.8]]) {
     cv.part({ ol: 'line' });
     const t = cv.cur, o = v ? -0.35 : 0;
     cv.poly([[X(-3.1), 28.7], [X(2.9), 28.7], [X(3.9 + o), h - 1.6], [X(2.2), h - 0.4], [X(-0.2), h], [X(-2.7), h - 0.4], [X(-4.3 - o), h - 1.6]], m, { cx: 0.82, cy: 0.4 });
@@ -252,7 +253,7 @@ export function pauldron(cv, P, A, C) {
     return;
   }
   // かさねた 板: 下から 上へ
-  const n = K.lames ?? 2;
+  const n = K.lames ?? (C.lite ? 1 : 2);
   for (let i = n; i > 0; i--) {
     cv.part({ ol: 'line' });
     const id = cv.cur, ex = cx + (side ? 0 : s * 0.32 * i), ey = cy + 1.15 * i * z;
@@ -271,5 +272,5 @@ export function pauldron(cv, P, A, C) {
       cv.lock([cx + a * s * z, cy + b * z], [cx + (a * 0.45 + c * 0.55) * s * z, cy + ((b + d) / 2) * z], [cx + c * s * z, cy + d * z], 0.85 * z, 0.12, C.horn);
     }
   }
-  if (K.kind === 'dome' || K.kind === 'wing') jewel(cv, cx + (side ? 0 : s * 0.3), cy + 0.25, 0.66, 0.7, C.gem, null, tr);
+  if (!C.lite && (K.kind === 'dome' || K.kind === 'wing')) jewel(cv, cx + (side ? 0 : s * 0.3), cy + 0.25, 0.66, 0.7, C.gem, null, tr);
 }

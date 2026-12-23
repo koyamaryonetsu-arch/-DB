@@ -32,7 +32,7 @@ test('よろいを かえると 今の 服に、ぼうしを かえると 今の
   }
 });
 
-test('幻と 伝説の 職業どうしの 後ろ姿は ぜんぶ ちがう', () => {
+test('職業どうしの 後ろ姿は ぜんぶ ちがう', () => {
   const seen = new Set(all.map((j) => Buffer.from(paintHero({}, j, {}, 'up', 0, 8).rgba.buffer).toString('base64')));
   assert.equal(seen.size, all.length);
 });
@@ -59,4 +59,11 @@ test('幻の きらめきは 動きの なかで かわる（伝説には ない
     const [a, b] = f(j);
     assert.ok(!same(a, b), j);
   }
+});
+
+test('段の 差: マントの 広さは 超級 < 伝説 < 幻（後ろ姿の かげの 面積の 平均）', () => {
+  const area = (j) => { const im = paintHero({ style: 'bald' }, j, {}, 'up', 0, 8); let n = 0; for (let y = 96; y < 164; y++) for (let x = 0; x < im.w; x++) n += (im.rgba[(y * im.w + x) * 4 + 3] === 255) ? 1 : 0; return n; };
+  const mean = (t) => { const l = all.filter((j) => LOOKS[j].tier === t && LOOKS[j].cape && !LOOKS[j].wings); return l.reduce((a, j) => a + area(j), 0) / l.length; };
+  const m = [1, 2, 3, 4].map(mean);
+  assert.ok(m[0] < m[1] && m[1] < m[2] && m[2] < m[3], m.join());
 });
