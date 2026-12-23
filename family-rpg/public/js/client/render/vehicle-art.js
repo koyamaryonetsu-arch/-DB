@@ -1725,7 +1725,7 @@ function stretchArms(p, view, f, rx, ry, skin, sleeve) {
 }
 
 // 人の 絵から はだの いろ・服の いろを とる（ゴムの ロケットの うで）
-function sampleRider(rider) {
+export function sampleRider(rider) {
   try {
     const p = riderPart(rider);
     const x = p.c.getContext('2d');

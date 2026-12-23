@@ -8,8 +8,23 @@ import { BEASTS } from './vehicle-fine-beast.js';
 import { DRAGONS } from './vehicle-fine-dragon.js';
 import { BIRDS } from './vehicle-fine-bird.js';
 import { SKY } from './vehicle-fine-sky.js';
+// 機械・道具・術の 乗り物（どうぐ … vehicle-fine-machine.js）
+import { CARS } from './vehicle-fine-car.js';
+import { TRAINS } from './vehicle-fine-rail.js';
+import { CYCLES } from './vehicle-fine-cycle.js';
+import { CARTS } from './vehicle-fine-cart.js';
+import { WAGONS } from './vehicle-fine-wagon.js';
+import { FLOATS } from './vehicle-fine-float.js';
+import { AURAS } from './vehicle-fine-aura.js';
+import { GRANDS } from './vehicle-fine-grand.js';
+import { SHIPS } from './vehicle-fine-ship.js';
 
-export const FINE = { ...HORSES, ...BEASTS, ...DRAGONS, ...BIRDS, ...SKY };
+const OWN = new Set([HORSES, BEASTS, DRAGONS, BIRDS, SKY].flatMap((k) => Object.keys(k))), BLINKS = new Set(['feast_cart', 'rensei_gochisou', 'netsukikyu']);
+export const FINE = { ...HORSES, ...BEASTS, ...DRAGONS, ...BIRDS, ...SKY, ...CARS, ...TRAINS, ...CYCLES, ...CARTS, ...WAGONS, ...FLOATS, ...AURAS, ...GRANDS };
+// 顔が なくて まばたきの コマが いらない もの（画面の うらの しごとを へらす）
+for (const id of Object.keys(FINE)) if (!OWN.has(id) && !BLINKS.has(id)) FINE[id].noBlink = true;
+Object.assign(FINE, SHIPS);
+export const sizeOf = (id, view, A) => { const s = FINE[id].size; return typeof s === 'function' ? s(view) : s || A.size(view); };
 export const RUN = 6; // 走る 1まわりの コマ。6・7 … まばたき（2・3コマめの かわり）、8〜13 … とくべつな うごき（alt の ある 乗り物）
 export const hasFine = (id) => Object.hasOwn(FINE, id);
 
@@ -21,12 +36,14 @@ export function stateOf(f) {
 // ゲームの 時計 → コマ（72ms ごと。3秒に 1回 まばたき）
 export function fineFrameAt(id, time) {
   const A = FINE[id], ms = A.ms || 72, k = Math.floor(time / ms), f = k % RUN, n = Math.floor(k / RUN), every = Math.max(3, Math.round(3000 / (ms * RUN)));
+  if (A.noBlink) return f;
   if (A.alt && n % 24 >= 21) return 8 + f;
   return n % every === 2 && (f === 2 || f === 3) ? f + 4 : f;
 }
 // 人の わくの 左上（マス）。r0 … 今の 乗り物の 0コマめの いち（vehicle-art.js の rider）。座る ところは かえない
 export function fineSeat(id, view, S, r0) {
   const A = FINE[id];
+  if (A.noRider) return { x: 0, y: 0, frame: 0 };
   if (A.seat) { const [x, y] = A.seat(view); return { x, y, crop: A.crop, frame: 0 }; }
   return { ...r0, y: r0.y + (A.hopY ? A.hopY(S) : A.calm ? 0 : S.bob) };
 }
@@ -46,15 +63,18 @@ export function paintFineLayer(id, view, f, layer) {
 }
 // 1コマ: 人より うしろ（lo）と まえ（hi）。まわりを 切りとる。x・y … 乗り物の 絵の 左上から（ドット）
 export function paintMount({ id, view, f }) {
-  const A = FINE[id], S = stateOf(f), out = { bufs: [] };
+  const A = FINE[id], S = stateOf(f), out = { bufs: [], texts: [] };
   for (const [k, layer, fx] of [['lo', 'back', 'under'], ['hi', 'front', 'over']]) {
     const cv = new VehCanvas(A.dim, A.off?.(view));
+    cv.texts = [];
     A.paint(cv, view, layer, S);
+    for (const [x, y, w, h] of cv.texts) out.texts.push([x - VX * 4, y - VY * 4, w, h]);
     let img = cv.finish({ cast: 0.6 });
     if (A.fx) { const g = new Glow(A.dim, A.off?.(view)); A.fx(g, view, S, fx); img = g.onto(img, k === 'hi'); }
     out[k] = crop(img);
     if (out[k]) out.bufs.push(out[k].rgba.buffer);
   }
+  if (A.arm) { const cv = new VehCanvas(A.dim, A.off?.(view)); A.arm(cv, view, S); out.arm = crop(cv.finish({ cast: 0.6 })); if (out.arm) out.bufs.push(out.arm.rgba.buffer); }
   return out;
 }
 function crop({ w, h, rgba }) {
