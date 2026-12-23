@@ -293,9 +293,10 @@ test('状態異常を かける 率・かからない 率', () => {
 });
 
 test('行動ゲージの はやさ', () => {
-  const { a } = battleOf('monk', { speed: 0 });
+  const { b, a } = battleOf('monk', { speed: 0 });
   const r0 = atbRate(a);
   a.jb.speed = 0.1;
+  b.initAtb(); // 第138回: 速さは 戦いの みんなと ならして 決める（battle-tempo.js。1人なら ボーナスは そのまま）
   assert.ok(Math.abs(atbRate(a) / r0 - 1.1) < 1e-9);
 });
 
