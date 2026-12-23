@@ -23,12 +23,13 @@ test('職業の 服の とき: 足・うで・からだ・マントが こまか
   }
 });
 
-test('よろいを かえると 今の 服に、ぼうしを かえると 今の ぼうしに もどる', () => {
+test('よろいを かえると よろいの 絵に、ぼうしを かえると その ぼうしに なる（職業の マント・光の 輪・きらめきは 出ない）', () => {
   for (const j of all) {
     const a = paintHero({}, j, { armor: 'iron_armor' }, 'down', 0, 8).parts;
-    for (const k of ['leg', 'arm', 'torso', 'cape', 'hat', 'pauldron', 'wings']) assert.ok(!a.includes(k), `${j} ${k}`);
+    assert.ok(a.includes('gear'), j);
+    for (const k of ['cape', 'hat', 'wings', 'halo', 'shine']) assert.ok(!a.includes(k), `${j} ${k}`);
     const h = paintHero({}, j, { head: 'iron_helm' }, 'down', 0, 8).parts;
-    assert.ok(!h.includes('hat') && h.includes('torso'), j);
+    assert.ok(h.includes('gearHat') && h.includes('torso') && !h.includes('gear'), j);
   }
 });
 

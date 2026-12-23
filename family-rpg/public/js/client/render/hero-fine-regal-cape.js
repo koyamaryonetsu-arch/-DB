@@ -12,6 +12,8 @@ function hemPts(kind, w, y) {
     return out;
   }
   if (kind === 'split') { for (const [u, v] of [[-1, 0.5], [-0.72, 0.9], [-0.4, 0.2], [-0.14, -1.6], [0, -5.0], [0.14, -1.6], [0.4, 0.2], [0.72, 0.9], [1, 0.5]]) out.push([u * w, y + v]); return out; }
+  if (kind === 'wave') { for (let i = 0; i <= 16; i++) { const u = -w + (i * w) / 8; out.push([u, y + Math.sin((i / 16) * Math.PI * 5 + 0.6) * 0.95 - (i % 16 ? 0 : 0.4)]); } return out; } // なみうつ すそ
+  if (kind === 'fringe') { for (let i = 0; i <= 24; i++) { const u = -w + (i * w) / 12; out.push([u, y + (i % 2 ? 0.85 : -0.35)]); } return out; } // ふさ
   if (kind === 'scallop') { for (let i = 0; i < 6; i++) { const a = -w + (i * w) / 3, p = bez([a, y - 0.5], [a + w / 6, y + 1.5], [a + w / 3, y - 0.5], 4); out.push(...(i ? p.slice(1) : p)); } return out; }
   for (let i = 0; i <= 8; i++) { const u = -w + (i * w) / 4; out.push([u, y + (i % 2 ? 0.5 : 0) - (Math.abs(i - 4) === 4 ? 0.3 : 0)]); }
   return out;

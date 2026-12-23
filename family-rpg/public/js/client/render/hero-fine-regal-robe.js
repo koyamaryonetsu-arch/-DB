@@ -138,7 +138,7 @@ export function robeFront(cv, P, C) {
       fold(cv, [[X(-0.9), 31], [X(-1.5), hy]], t, 0.32); fold(cv, [[X(0.95), 31], [X(1.6), hy]], t, 0.32);
       edge(cv, [[X(-1.8), 28.4], [X(-pw + 0.1), hy - 0.2]], t, C.trim, 0.36); edge(cv, [[X(1.8), 28.4], [X(pw - 0.1), hy - 0.2]], t, C.trim, 0.36);
       edge(cv, [[X(-pw), hy - 0.5], [X(-pw * 0.5), hy + 0.05], [X(0), hy - 0.25], [X(pw * 0.5), hy + 0.05], [X(pw), hy - 0.5]], t, C.trim, 0.26);
-      if (C.tier > 1) emblem(cv, C.emb, 16, 34.9, 1.25, C.trim, C.gem, { clip: t, flat: true });
+      if (C.tier > 1 && C.emb) emblem(cv, C.emb, 16, 34.9, 1.25, C.trim, C.gem, { clip: t, flat: true });
     }
     if (C.stars) for (const [u, y] of [[-4.4, 31.6], [-5.4, 34.6], [4.6, 32.6], [5.6, 35.2], [-3.8, 35.4], [3.9, 30.4]]) { cv.part({ ol: 'none', clip: id, cast: false }); const x = cv.X(X(u)), Y = cv.Y(y); for (const [a, b, c] of [[0, 0, '#ffffff'], [1, 0, '#ffe9a0'], [-1, 0, '#ffe9a0'], [0, 1, '#ffe9a0'], [0, -1, '#ffe9a0']]) cv.px(x + a, Y + b, c); }
   }
