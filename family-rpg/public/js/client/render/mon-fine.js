@@ -13,8 +13,9 @@ import { MISC } from './mon-fine-misc.js';
 import { SET2 } from './mon-fine-set2.js';
 import { D3A } from './mon-fine-d3.js';
 import { D3B } from './mon-fine-d3b.js';
+import { D3C } from './mon-fine-d3c.js';
 
-export const MON_FINE = { ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2, ...D3A, ...D3B };
+export const MON_FINE = { ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2, ...D3A, ...D3B, ...D3C };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 
 export const IDLE = 6; // 立つ 1まわり
