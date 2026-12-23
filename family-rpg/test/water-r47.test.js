@@ -224,6 +224,8 @@ const BOSS_CHANGED = {
   tm_deep_dragon: 0.5, tm_crab_king: 0.5, tm_sea_queen: 0.5, tm_old_treant: 0.75, tm_poison_flower: 0.75, tm_forest_king: 0.75,
   // 職業クエスト 2.0（J1）: 雪山の暴れ大将（イエティの 色がえ・氷）・魔導書の炎おばけ（ろうそくおばけの 色がえ・炎）
   jq_b_yeti: 0.75, jq_b_candle: 1.25,
+  // 第139回 M1: 夜の 幻の主（海の 島ガメは 強い・桜の 大木は 植物・キズナオーは 機械）
+  nushi_kame_w: 0.5, nushi_sakura_w: 0.75, nushi_robo_w: 1.25,
 };
 
 test('ボス: 水の 弱点は 1.25まで・もとからの 一番の 弱点を 越えない・作戦の 属性は 水より 効く', () => {

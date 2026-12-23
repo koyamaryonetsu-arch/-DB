@@ -70,7 +70,7 @@ const OPS = {
   fade: ['fade', 'out'], flash: ['flash'], shake: ['shake'], night: ['night', true], clock: ['clock', 5], bgm: ['bgm', null], sfx: ['sfx', 'item'], wait: ['wait', 1500],
   actor: A, move: ['move', 'a', [[5, 1], [5, 9, 2]]], face: ['face', 'a', 'up'], remove: ['remove', 'zz'], chapter: ['chapter', '第1章', '旅立ち'], roll: ['roll', { lines: [['t', 'あ']], end: '完' }],
   timeShift: ['timeShift', 'in', null, 'past'], teleport: ['teleport', 'overworld', 3, 4, 'up', [['s2', 3, 4, 1]]], objective: ['objective', 'つぎへ'], guestHide: ['guestHide', true], hideNpc: ['hideNpc', 'n1'],
-  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], crest: ['crest'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
+  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
   c10Wide: ['c10Wide', false], look: ['look', 7, 8],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });

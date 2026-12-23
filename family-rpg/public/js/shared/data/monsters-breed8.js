@@ -24,7 +24,7 @@ export const MONSTERS_BREED8 = {
   kogane_gitsune: mon({
     name: 'こがねぎつね', lv: 92, hp: 2150, mp: 360, str: 300, def: 230, agi: 320, mag: 410,
     race: 'beast', size: 'l', hit: 'bite', art: 'dark_wolf', artScale: 1.35, tint: { hueTo: 42, sat: 1.35, light: 1.35 },
-    resist: { fire: 0.2, ice: 1.2, water: 1.3, confuse: 0.1, dark: 0.8 },
+    resist: { fire: 0.2, ice: 1.2, confuse: 0.1, dark: 0.8 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'bd_kokonotsu' }, { w: 1, id: 'bd_kitsunebi' }],
     desc: '金色の毛の大きなきつね。九本の尾の先に火がともる。人をからかうのが大好きだが、うそはつかない。',
   }),
@@ -52,14 +52,14 @@ export const MONSTERS_BREED8 = {
   yurei_ressha: mon({
     name: '幽霊列車', lv: 100, hp: 2700, mp: 200, str: 450, def: 300, agi: 340, mag: 200,
     race: 'undead', size: 'l', hit: 'smash', art: 'minecart_ghost', artScale: 1.7, tint: { hueTo: 215, sat: 0.9, light: 0.95 },
-    resist: { dark: 0.3, light: 1.4, fire: 0.7, poison: 0, sleep: 0, water: 1.2 },
+    resist: { dark: 0.3, light: 1.4, fire: 0.7, poison: 0, sleep: 0 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'bd_kiteki' }, { w: 1, id: 'bd_tokkyuu' }],
     desc: '青い火で走る、古い機関車のおばけ。夜の霧の中から汽笛が聞こえたら、もう通り過ぎた後だ。',
   }),
   okashi_shiro: mon({
     name: 'お菓子の城', lv: 102, hp: 3200, mp: 250, str: 290, def: 450, agi: 110, mag: 190,
     race: 'material', size: 'l', hit: 'smash', art: 'gold_golem', artScale: 1.35, tint: { hueTo: 335, sat: 0.75, light: 1.3 },
-    resist: { fire: 1.3, water: 1.2, blast: 0.7, bolt: 0.7, poison: 0, sleep: 0.3 },
+    resist: { fire: 1.3, blast: 0.7, bolt: 0.7, poison: 0, sleep: 0.3 },
     actions: [{ w: 3, id: 'attack' }, { w: 1, id: 'bd_biscuit', cond: 'notRecent:bd_biscuit' }, { w: 1, id: 'bd_oyatsu', cond: 'allyHurt' }],
     desc: 'ビスケットのかべにクリームの屋根の、歩くお城。おなかがすいた子には、そっと窓からおやつをくれる。',
   }),
@@ -203,7 +203,7 @@ export const BREED8_ABILITIES = {
   bd_nikkou: {
     name: 'お日様チャージ', kana: 'おひさまちゃーじ', kind: 'monster', mp: 8, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [110, 130], thr: 60 }, { type: 'charge', mult: 2.5 }] },
-    desc: '花をいっぱいに開いて、お日様の光を浴びる。自分のHPを回復して、次の攻撃が2.5倍になる。',
+    desc: 'お日様の光を浴びる。自分のHPを回復して、次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: '{a}は、お日様の方を向いて、花をいっぱいに開いた！', anim: 'charge',
   },
   bd_taihou: {

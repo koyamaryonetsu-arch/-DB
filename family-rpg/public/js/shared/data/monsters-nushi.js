@@ -30,7 +30,7 @@ export const MONSTERS_NUSHI = {
   nushi_kame: mon({
     name: '島ガメ', lv: 128, hp: 4200, mp: 260, str: 420, def: 620, agi: 110, mag: 220,
     race: 'beast', size: 'xl', hit: 'bash', art: 'c10r_turtle', artScale: 1.7, tint: { hueTo: 128, sat: 0.7, light: 1.15 },
-    resist: { ...ST, water: 0.4, fire: 0.8, bolt: 1.3 },
+    resist: { ...ST, fire: 0.8, bolt: 1.3 },
     desc: 'こうらの上に、森と滝のある島がのっているカメ。千年に1回だけ泳ぐ向きを変えるので、地図が合わなくなる。',
   }),
   nushi_sakura: mon({
@@ -165,7 +165,7 @@ export const FRIENDS_NUSHI = {
   }),
   nushi_tori: SS({
     names: ['ナナイロ', 'レイン', 'にじまる', 'アーチ'], hint: hint('tori'),
-    growth: { hp: 1.3, mp: 1.25, str: 0.8, def: 1.15, agi: 1.42, mag: 1.28, heal: 1.25 },
+    growth: { hp: 1.38, mp: 1.15, str: 0.8, def: 1.14, agi: 1.4, mag: 1.24, heal: 1.25 },
     learn: [[1, 'nu_tori_1'], [8, 'bagima'], [20, 'behoimi'], [35, 'piorimu'], [50, 'nu_tori_2'], [65, 'behomara'], [80, 'sg_bagikurosu'], [95, 'nu_tori_3'], [120, 'nu_tori_4']],
     gear: { weapons: ['fan', 'staff'], armor: ['cloth', 'robe'], shield: false, head: false },
     note: '虹をかける鳥の主。七色の光で、みんなをまとめて強くする。',
@@ -186,8 +186,8 @@ export const FRIENDS_NUSHI = {
   }),
   nushi_ryu: SS({
     names: ['ナガレ', 'ミルキー', 'セイガ', 'ひげぼし'], hint: hint('ryu'),
-    growth: { hp: 1.3, mp: 1.6, str: 0.85, def: 1.15, agi: 1.2, mag: 1.85, heal: 0.6 },
-    learn: [[1, 'nu_ryu_1'], [8, 'hyadaruko'], [20, 'mk_raiden'], [35, 'iora'], [50, 'nu_ryu_2'], [65, 'merazoma'], [80, 'sg_mahyado'], [95, 'nu_ryu_3'], [120, 'nu_ryu_4']],
+    growth: { hp: 1.6, mp: 1.3, str: 0.8, def: 1.25, agi: 1.2, mag: 1.85, heal: 0.5 },
+    learn: [[1, 'nu_ryu_1'], [8, 'hyadaruko'], [20, 'iora'], [35, 'merazoma'], [50, 'nu_ryu_2'], [65, 'mk_raiden'], [80, 'sg_mahyado'], [95, 'nu_ryu_3'], [120, 'nu_ryu_4']],
     gear: { weapons: ['staff'], armor: ['cloth', 'robe'], shield: false, head: false },
     note: '星と星の間を渡る竜の主。だれよりも強い呪文で、夜空の星を呼ぶ。',
   }),
@@ -244,7 +244,7 @@ export const NUSHI_ABILITIES = {
   nu_okami_3: {
     name: '満月の遠ぼえ', kana: 'まんげつのとおぼえ', kind: 'monster', mp: 14, target: 'self',
     effect: { type: 'multi', parts: [{ type: 'buff', stats: ['atk', 'agi'], mult: 1.4, dur: 50 }, { type: 'charge', mult: 1.8 }] },
-    desc: '満月に向かって、長くほえる。自分の攻撃力と素早さが上がり、次の攻撃も強くなる。',
+    desc: '満月にほえる。自分の攻撃力と素早さが上がり、次の一撃の力が1.8倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: '{a}が、満月に向かってほえた！\nワオオオーーン…！', anim: 'warcry',
   },
   nu_okami_4: {
@@ -359,13 +359,13 @@ export const NUSHI_ABILITIES = {
     name: '星くずしおふき', kana: 'ほしくずしおふき', kind: 'monster', mp: 4, target: 'enemies',
     effect: { type: 'magic', element: 'dark', base: [11, 15], thr: 10 },
     desc: '頭の上から、星くずをぷしゅーっと吹き上げる。敵全体に闇の小さなダメージ。',
-    cast: 'ぷしゅーっ！{a}の頭から、星くずが吹き上がった！', anim: 'big_wave',
+    cast: 'ぷしゅーっ！{a}の頭から、星くずが吹き上がった！', anim: 'void',
   },
   nu_kujira_2: {
     name: '夜空の大波', kana: 'よぞらのおおなみ', kind: 'monster', mp: 16, target: 'enemies',
     effect: { type: 'magic', element: 'ice', base: [78, 92], thr: 55, debuff: { stat: 'agi', mult: 0.8, dur: 25, chance: 0.5 } },
     desc: '骨の尾で夜空をたたいて、星の波を起こす。敵全体に氷のダメージ。素早さを下げることもある。',
-    cast: '{a}の尾が、夜空をばしゃんとたたいた！\n空が…波打った！？', anim: 'big_wave',
+    cast: '{a}の尾が、夜空をばしゃんとたたいた！\n空が…波打った！？', anim: 'ice1',
   },
   nu_kujira_3: {
     name: '丸ごとひとのみ', kana: 'まるごとひとのみ', kind: 'monster', mp: 24, target: 'enemies',
@@ -395,7 +395,7 @@ export const NUSHI_ABILITIES = {
   nu_robo_3: {
     name: 'エンジン全開', kana: 'えんじんぜんかい', kind: 'monster', mp: 14, target: 'self', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'charge', mult: 2.5 }, { type: 'buff', stats: ['atk', 'agi'], mult: 1.3, dur: 45 }] },
-    desc: '5つのエンジンを、一度に回す。次の攻撃の力が2.5倍になり、自分の攻撃力と素早さも上がる。',
+    desc: '5つのエンジンを回す。自分の攻撃力と素早さが上がり、次の一撃の力が2.5倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: 'ブルン、ブルン、ブオオーーン！！\n{a}の5つのエンジンが、全部回った！', anim: 'warcry',
   },
   nu_robo_4: {
@@ -632,17 +632,17 @@ export const MONSTERS_NUSHI_FOE = {
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_kujira_1' }, NR('nu_kujira_2'), NR('mnu_kujira_moguru')],
   }),
   nushi_robo_w: foe('nushi_robo', {
-    lv: 165, hp: 42000, str: 1150, def: 600, agi: 240, mag: 900, exp: 120000, gold: 15000, turns: 2, speed: 1.35, dmgK: 4.4, human: [0.4, 0.6, 0.75, 0.85],
+    lv: 165, hp: 42000, str: 1150, def: 600, agi: 240, mag: 900, exp: 120000, gold: 15000, turns: 2, speed: 1.35, dmgK: 4.7, human: [0.55, 0.67, 0.7, 0.74],
     drops: { common: ['seed_str', 4] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_robo_1' }, NR('mnu_robo_3')],
   }),
   nushi_ryu_w: foe('nushi_ryu', {
-    lv: 172, hp: 42000, str: 1100, def: 520, agi: 320, mag: 1250, exp: 135000, gold: 17000, turns: 2, speed: 1.4, dmgK: 8.4, human: [0.35, 0.45, 0.5, 0.53], resist: { silence: 0.5 },
+    lv: 172, hp: 42000, str: 1100, def: 520, agi: 320, mag: 1250, exp: 135000, gold: 17000, turns: 2, speed: 1.4, dmgK: 8.6, human: [0.15, 0.31, 0.34, 0.32], resist: { silence: 0.5 },
     drops: { common: ['seed_mag', 4] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_ryu_1' }, NR('nu_ryu_3', 1), NR('mnu_ryu_uta')],
   }),
   nushi_futago_w: foe('nushi_futago', {
-    lv: 180, hp: 42000, str: 1200, def: 560, agi: 360, mag: 1200, exp: 150000, gold: 20000, turns: 2, speed: 1.45, dmgK: 5.3, human: [0.4, 0.6, 0.75, 0.87],
+    lv: 180, hp: 42000, str: 1200, def: 560, agi: 360, mag: 1200, exp: 150000, gold: 20000, turns: 2, speed: 1.45, dmgK: 5.3, human: [0.38, 0.55, 0.62, 0.86],
     drops: { common: ['seed_str', 4] },
     actions: [{ w: 3, id: 'attack' }, { w: 3, id: 'nu_futago_1' }, NR('nu_futago_2'), NR('mnu_futago_wa')],
   }),

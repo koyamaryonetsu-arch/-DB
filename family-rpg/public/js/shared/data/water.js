@@ -55,6 +55,8 @@ export const WATER_SEA = [
   'c12d_slime', 'c12d_crab', 'c12d_fish',
   // 第4部 第2章 第4幕 B班（monsters-c13d.js）: まんなかの湖の 魔物（しずくぷるりん・ぬしヘビ）
   'c13d_jelly', 'c13d_serpent',
+  // 第139回 M1（monsters-nushi.js）: 海を 泳ぐ 島の カメ（仲間の すがた・戦う すがた）
+  'nushi_kame', 'nushi_kame_w',
 ];
 
 // 3. 炎の 魔物。きまり: 炎が 0.5いか で 氷が 1.2いじょう（この ゲームの 炎の 魔物は みんな 氷に 弱い）。
@@ -81,6 +83,8 @@ export const WATER_ROCK = [
   'c12d_golem',
   // 第4部 第2章 第4幕 B班（monsters-c13d.js）: 塔の 四つ角の 石の 番人
   'c13d_gargoyle',
+  // 第139回 M1（monsters-breed8.js）: ビスケットの かべの 城（ぬれると 少し やわらかく なる）
+  'okashi_shiro',
 ];
 
 // 6. からくり・機械・鉄の 体（さびる。いちばんの 弱点は 今までの 雷）→ 1.25
@@ -91,6 +95,8 @@ export const WATER_MACHINE = [
   'buriki_koopa', 'dodeka_killer',
   // 第4部 第1章 第3幕 B班（monsters-c12c.js）: ワイダムの ダムの 機械
   'c12c_guard', 'c12c_beetle', 'c12c_spider',
+  // 第139回 M1（monsters-breed8.js・monsters-nushi.js）: 幽霊列車・合体した 乗り物の 巨人（仲間の すがた・戦う すがた）
+  'yurei_ressha', 'nushi_robo', 'nushi_robo_w',
 ];
 
 const ELEMS7 = ['fire', 'ice', 'wind', 'blast', 'bolt', 'light', 'dark'];

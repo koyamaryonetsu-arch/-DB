@@ -83,14 +83,14 @@ export const MONSTERS_EVO = {
   homura_wakashu: mon({
     name: 'ほむら若衆', lv: 50, hp: 850, mp: 170, str: 170, def: 120, agi: 150, mag: 190,
     race: 'spirit', size: 'm', hit: 'smash', art: 'fire_imp', artScale: 1.35, tint: { hueTo: 18, sat: 1.2, light: 1.0 },
-    resist: { fire: 0.2, ice: 1.4, water: 1.4, sleep: 0.6 },
+    resist: { fire: 0.2, ice: 1.4, sleep: 0.6 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_hinowa' }, { w: 1, id: 'ev_hi_taiko', cond: 'notRecent:ev_hi_taiko' }],
     desc: 'お祭りが大好きな、炎の若者。はっぴを着て太鼓を打ち鳴らすと、だれでも元気がわいてくる。',
   }),
   homura_taishou: mon({
     name: 'ほむら大将', lv: 100, hp: 2600, mp: 400, str: 390, def: 280, agi: 250, mag: 430,
     race: 'spirit', size: 'l', hit: 'slash', art: 'fire_imp', artScale: 1.9, tint: { hueTo: 5, sat: 1.35, light: 0.95 },
-    resist: { fire: 0.1, ice: 1.2, water: 1.3, sleep: 0.3, confuse: 0.5 },
+    resist: { fire: 0.1, ice: 1.2, sleep: 0.3, confuse: 0.5 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_taika' }, { w: 1, id: 'ev_shutsujin', cond: 'notRecent:ev_shutsujin' }],
     desc: '炎の仲間をまとめる大将。大きな火のうちわを一ふりすると、みんなの心に火がともる。',
   }),
@@ -98,14 +98,14 @@ export const MONSTERS_EVO = {
   yuki_musume: mon({
     name: 'ゆきむすめ', lv: 50, hp: 780, mp: 190, str: 120, def: 120, agi: 150, mag: 200,
     race: 'spirit', size: 'm', hit: 'magic', art: 'snow_wisp', artScale: 1.3, tint: { hueTo: 205, sat: 0.9, light: 1.1 },
-    resist: { ice: 0, fire: 1.4, water: 0.7, sleep: 0.3 },
+    resist: { ice: 0, fire: 1.4, sleep: 0.3 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_tsurara' }, { w: 1, id: 'ev_konayuki', cond: 'notRecent:ev_konayuki' }],
     desc: 'つららの髪飾りをつけた、雪の精霊のむすめ。おどると粉雪がまって、足元がすべりやすくなる。',
   }),
   fubuki_hime: mon({
     name: 'ふぶき姫', lv: 100, hp: 2400, mp: 450, str: 280, def: 270, agi: 250, mag: 460,
     race: 'spirit', size: 'l', hit: 'magic', art: 'snow_wisp', artScale: 1.8, tint: { hueTo: 214, sat: 0.95, light: 1.06 },
-    resist: { ice: 0, fire: 1.3, water: 0.5, wind: 0.8, sleep: 0.2, confuse: 0.5 },
+    resist: { ice: 0, fire: 1.3, wind: 0.8, sleep: 0.2, confuse: 0.5 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_fubuki_miya' }, { w: 1, id: 'ev_shiroi_toiki', cond: 'notRecent:ev_shiroi_toiki' }],
     desc: '雪のお宮に住む、ふぶきの姫。白い息をふうっとふくと、見渡す限りが銀色の世界になる。',
   }),
@@ -297,7 +297,7 @@ export const EVO_ABILITIES = {
   ev_houshi: {
     name: 'ほうしの霧', kana: 'ほうしのきり', kind: 'monster', mp: 10, target: 'enemies', role: 'sup',
     effect: { type: 'multi', parts: [{ type: 'status', status: 'blind', chance: 0.45, turns: [2, 3], quiet: true }, { type: 'charge', target: 'self', mult: 2.2 }] },
-    desc: 'かさから粉をまいて、きりにかくれる。敵全体の攻撃が外れやすくなることがある。その間に力をためて、次の攻撃が2.2倍になる。',
+    desc: '粉をまいて、敵全体の攻撃を外れやすくすることがある。次の一撃の力が2.2倍になる（何回も当たる技や全体の技は、最初の1回だけ。呪文には効かない）。',
     cast: '{a}は、かさをゆすって粉をまいた！辺りがきりに包まれる…！', anim: 'sleep',
   },
   ev_daiou_genkotsu: {

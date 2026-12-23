@@ -214,7 +214,7 @@ test('第135回 F2: 止められる 前触れ … 呪文では ない 技（投�
     const e = b.enemies[0];
     const ev = { t: 'act', id: e.id, lines: [], upd: [], fx: null };
     b.applyAbility(e, a, { target: e.id }, ev, 1);
-    const spell = id === 'm_anku_chant';
+    const spell = ['m_anku_chant', 'mnu_ryu_uta'].includes(id); // となえる 呪文（よみがえりの呪文・星渡りの竜の 星を呼ぶ呪文）
     seen[spell ? 'spell' : 'skill'].push(id);
     assert.ok(ev.lines.includes(`（${e.name}に大きなダメージを与えれば、${spell ? '呪文' : '技'}を止められそうだ…！）`), `${id}: ${ev.lines.join(' / ')}`);
     assert.equal(ev.fx.chantSpell, spell);
@@ -227,6 +227,6 @@ test('第135回 F2: 止められる 前触れ … 呪文では ない 技（投�
     assert.equal(unitMarks(pub(e)).length, 0);
     for (const l of [...ev.lines, ...ev2.lines]) assert.deepEqual(checkText(l), [], l);
   }
-  assert.equal(seen.spell.length, 1);
+  assert.equal(seen.spell.length, 2);
   assert.ok(seen.skill.includes('mjq_ball_windup') && seen.skill.includes('mjq_jest_shuffle_charge') && seen.skill.length >= 6);
 });

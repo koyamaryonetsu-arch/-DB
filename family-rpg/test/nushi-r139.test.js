@@ -19,8 +19,9 @@ import { learnedAbilities, monsterPower, newMonsterCompanion, expForLevel, hasKe
 import { skillStdPower } from '../public/js/shared/skill-sort.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { mapState } from '../public/js/shared/world/monsters.js';
-import { nushiTick, nushiTiles, nushiReach, nushiSyms, spawnNushi, NUSHI_WAIT, NUSHI_STAY_MS } from '../public/js/shared/world/nushi.js';
+import { nushiOpen, nushiTick, nushiTiles, nushiReach, nushiSyms, spawnNushi, NUSHI_WAIT, NUSHI_STAY_MS } from '../public/js/shared/world/nushi.js';
 import { DAY_MS, NIGHT_FROM } from '../public/js/shared/world/clock.js';
+import { glassCheck, timeArea } from '../public/js/shared/world/time-glass.js';
 import { exportCode, parseCode } from '../public/js/shared/world/transfer.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
 import { Battle } from '../public/js/shared/battle.js';
@@ -42,6 +43,8 @@ const SP = Object.keys(MONSTERS_NUSHI);
 const OWN = Object.fromEntries(Object.entries(NUSHI_ABILITIES).filter(([id]) => id.startsWith('nu_')));
 const own = (sp) => MONSTER_FRIENDS[sp].learn.filter(([, id]) => OWN[id]);
 const partsOf = (a) => a.effect.parts || [a.effect];
+// 絵の 係（mon-fine-nushi*.js）と きめた 見た目の 大きさ
+const BOX = { nushi_ginga: [75, 70], nushi_sakura: [88, 94], nushi_tori: [96, 84], nushi_kujira: [104, 70], nushi_robo: [80, 96], nushi_ryu: [104, 86], nushi_futago: [100, 92] };
 const lv = (species, level = 60) => ({ species, level, plus: 0 });
 
 // ───────────── データ ─────────────
@@ -53,6 +56,7 @@ test('主: ランク SS・名前 8字まで・自分だけの 技は Lv1・50・
     const m = MONSTERS[sp], f = MONSTER_FRIENDS[sp], w = MONSTERS[nushiFoe(sp)];
     assert.equal(rankOf(sp, MONSTERS), 'SS');
     assert.ok(m.name.length <= 8 && m.desc.length >= 20 && m.desc.length <= 70 && f.note.length <= 80, sp);
+    if (BOX[sp]) assert.deepEqual(monsterSize(sp), BOX[sp], `${sp}: 絵の 係と きめた わく`);
     assert.ok(monsterSize(sp).every((v) => v > 0) && monsterSize(nushiFoe(sp)).every((v) => v <= 128), `${sp} ${monsterSize(nushiFoe(sp))}`);
     assert.deepEqual(own(sp).map(([l]) => l), [1, 50, 95, 120], sp);
     for (const [, id] of own(sp)) { assert.ok(!seen.has(id)); seen.add(id); assert.ok(id.startsWith(`nu_${sp.slice(6)}_`), id); }
@@ -159,6 +163,11 @@ test('戦い: 仲間の 技・敵の 技が ぜんぶ 使えて はたらく。�
     if (id === 'mnu_sakura_saku') assert.ok(Math.abs((me.hp - hp) / me.maxHp - 0.06) < 0.005, '最大HPの 6%');
     if (id === 'mnu_kagami_hikari') assert.ok(me.reflect);
     if (id === 'mnu_kame_kora') assert.ok(me.stance && me.buffs.def);
+    if (id === 'mnu_tori_niji') assert.ok(me.buffs.atk?.mult === 1.5 && me.buffs.mag?.mult === 1.5);
+    if (id === 'mnu_kujira_moguru') assert.ok(me.burrow && me.telegraph === 'mnu_kujira_nomu', 'もぐって いる 間は ねらえない');
+    if (id === 'mnu_futago_hiru') assert.equal(me.telegraph, 'mnu_futago_yoru', '白い 光の つぎは 黒い 闇');
+    if (id === 'nu_robo_3') assert.equal(me.charge, 2.5);
+    if (id === 'nu_futago_3') assert.equal(ev.atbAfter, 100, 'すぐ もう一度 動ける');
     if (ps[0].type === 'telegraph') assert.equal(me.telegraph, ps[0].next);
   }
 });
@@ -288,6 +297,57 @@ test('本当の 戦い: 戦うを えらぶと 主と 戦う（人数で 強さ�
   assert.ok(!ms.symbols.get(nushiSym(n)));
 });
 
+test('千年前の シロガネ: 物語が おわった あとも、時の砂時計で いつでも 今 ⇔ 千年前を 行き来できる（夜も 来る）', async () => {
+  const { world, c, s } = await solo(1410), n = NUSHI.find((x) => x.id === 'futago'), now = MAPS[n.map].timePair;
+  // さいごまで クリアした 人（物語の フラグが ぜんぶ 立って いる）
+  for (const m of [n.map, now]) for (const list of ['npcs', 'triggers', 'actions', 'gates']) for (const o of MAPS[m][list] || []) for (const f of [o.flag, ...(o.show?.all || []), ...(o.show?.not || [])]) if (typeof f === 'string') c.flags[f] = true;
+  c.flags[n.need] = true;
+  c.keyItems = [...new Set([...(c.keyItems || []), 'toki_glass'])];
+  assert.ok(!ITEMS.toki_glass.breedUse && ITEMS.toki_glass.type === 'key');
+  const [hx, hy] = MAPS[now].timeHome, go = nushiTiles(n).filter(([x, y]) => { s.map = now; s.x = x + 0.5; s.y = y + 0.5; return glassCheck(world, s).ok; });
+  assert.ok(go.length > 200, `今の 雪原から ${go.length}マスで 千年前へ`);
+  Object.assign(s, { map: now, x: hx + 0.5, y: hy + 0.5 });
+  night(world);
+  s.map = n.map; [s.x, s.y] = go[0].map((v) => v + 0.5);
+  assert.ok(nushiOpen(world, s, n) && glassCheck(world, s).ok, '帰りも');
+  assert.ok(timeArea(MAPS[n.map])[go[0][1] * MAPS[n.map].w + go[0][0]], '里から 歩いて 行ける');
+});
+
+test('通し: 10ぴきの 主 → 夜に 会って 戦う → しるし → 酒場で 配合（同じ 系統の S 2ひき）→ 仲間・図鑑。しるしは なくなり、2回目は もらえない', { timeout: 110000 }, async () => {
+  const { world, bot, c, s } = await solo(1420);
+  c.flags.monster_bond = true;
+  for (const n of NUSHI) c.flags[n.need] = true;
+  const kids = [];
+  for (const n of NUSHI) {
+    const race = MONSTERS[n.sp].race, S = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp]?.race === race && rankOf(sp, MONSTERS) === 'S').slice(0, 2);
+    c.hp = 9999;
+    const { ms } = await meetIt(world, bot, n, 0);
+    assert.ok(await until(bot, () => world.battles.size > 0), `${n.id}: 戦い`);
+    const b = [...world.battles.values()].at(-1).battle, e = b.enemies[0], pf = b.perform.bind(b);
+    assert.ok(e.species === nushiFoe(n.sp) && b.sureFlee, n.id);
+    e.hp = 1; e.telegraph = null;
+    b.perform = (x, cmd, ev) => { for (const q of b.allies) q.hp = q.maxHp; return x === e ? undefined : pf(x, cmd, ev); };
+    await bot.settle();
+    assert.ok(hasKeyItem(c, n.item) && c.flags[nushiFlag(n)], `${n.id}: しるし`);
+    assert.ok(!ms.symbols.get(nushiSym(n)), n.id);
+    assert.ok(c.bestiary[n.sp]?.seen > 0 && !(c.bestiary[n.sp].friend > 0), `${n.id}: 図鑑に「見た」`);
+    const [A, B] = S.map((sp, i) => { c.companions = c.companions.filter((x) => x.key !== `t${i}`); const en = { key: `t${i}`, kind: 'monster', species: sp, char: newMonsterCompanion({ id: `${c.id}:t${i}`, species: sp, level: 60 }) }; c.companions.push(en); return en; });
+    bot.send({ t: 'svc', kind: 'tavern', action: 'breed', a: A.key, b: B.key, child: n.sp });
+    const r = bot.msgs.filter((m) => m.t === 'svcRes').pop();
+    assert.ok(r?.ok, `${n.id}: ${r?.text}`);
+    const kid = [...c.companions, ...(c.storage || [])].find((x) => x.species === n.sp);
+    assert.ok(kid && learnedAbilities(kid.char).includes(own(n.sp)[0][1]), n.id);
+    assert.ok(!hasKeyItem(c, n.item), `${n.id}: しるしは なくなる`);
+    assert.ok(c.bestiary[n.sp].bred === 1 && c.bestiary[n.sp].friend === 1, `${n.id}: 図鑑`);
+    kids.push(kid);
+    c.companions = c.companions.filter((x) => x !== kid);
+  }
+  assert.equal(new Set(kids.map((k) => k.species)).size, 10);
+  c.companions.push(kids[9]);
+  const back = parseCode(exportCode(c));
+  assert.ok(back.ok && NUSHI.every((n) => back.char.flags[nushiFlag(n)] && back.char.bestiary[n.sp].bred === 1), '引っ越しコード');
+});
+
 // ───────────── 技の 絵 ─────────────
 const ALLY = /^(self|ally|allies|deadAlly|deadAllies)$/;
 test('M3 の 絵: 1つずつ ちがう 動き・主ごとに 1つの 景色。ほかの 表と かさならない。敵の 技（mnu_〜）も 絵が ある', () => {
@@ -306,7 +366,9 @@ test('M3 の 絵: 1つずつ ちがう 動き・主ごとに 1つの 景色。�
     for (const m of `${M3[id][3].u}${M3[id][3].f}`.matchAll(/[PB]\((?:x|x, c), '(\w+)'/g)) if (!PROPS[m[1]]) bad.push(`${id}: 小物 ${m[1]}`);
     if (!first) { bad.push(`${id}: ${sp} は 覚えない`); continue; }
     const T = k1Time(d);
-    if (!(T.len >= 800 && T.len <= (first[0] === 1 ? 1100 : 1400) && T.hit >= 300 && T.hit <= 650)) bad.push(`${id}: ${T.hit} ${T.len}`);
+    // 五台大合体 だけは、5つの 乗り物を ちゃんと 見せる ため 少し 長い
+    const long = id === 'nu_robo_4';
+    if (!(T.len >= 800 && T.len <= (first[0] === 1 ? 1100 : long ? 1850 : 1400) && T.hit >= 300 && T.hit <= (long ? 1000 : 650))) bad.push(`${id}: ${T.hit} ${T.len}`);
   }
   for (const [id, a] of Object.entries(NUSHI_ABILITIES)) if (a.fxAs && (!OWN[a.fxAs] || foeDef(id) !== m3Def(a.fxAs))) bad.push(`${id}: ${a.fxAs}`);
   assert.deepEqual(bad, []);
