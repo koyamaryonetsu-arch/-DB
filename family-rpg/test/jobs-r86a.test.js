@@ -545,12 +545,12 @@ test('第86回 A 絵: 2つの 職業（男女・4つの 向き・ちがう え�
   assert.equal(R86A_OUTFIT.yokai_bridge.main, '#d0202c', '赤い 着物');
   assert.ok(jobBody('ryujin_kenshi').kote86);
   for (const a of ['kizuna86', 'raien86']) assert.ok(AURA86A[a].cols && AURA86A[a].cols2, a);
-  // こての ある え と ない え は ちがう
+  // こての ある え と ない え は ちがう（細かい 絵では よろいの 小手に かわった。第137回）
   const save = { ...R86A_BODY.ryujin_kenshi };
   delete R86A_BODY.ryujin_kenshi.kote86;
-  const a = key(paintHero({ body: 0, style: 'short' }, 'ryujin_kenshi', undefined, 'down', 0, 8));
+  const a = key(paintHero({ body: 0, style: 'short' }, 'ryujin_kenshi', undefined, 'down', 0, 4));
   Object.assign(R86A_BODY.ryujin_kenshi, save);
-  assert.notEqual(a, key(paintHero({ body: 0, style: 'short' }, 'ryujin_kenshi', undefined, 'down', 0, 8)));
+  assert.notEqual(a, key(paintHero({ body: 0, style: 'short' }, 'ryujin_kenshi', undefined, 'down', 0, 4)));
 });
 
 test('第86回 A 乗り物: 大きな白い犬・雷と炎の二ひきの竜（4方向・3コマ・こうか・竜は 横に 長い）', () => {

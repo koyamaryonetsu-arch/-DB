@@ -135,6 +135,8 @@ export function regalCape(cv, { main, inner, trim = 'gold', gem = '#ff5a4a', fem
   const C = { fem, tier, trim: metalOf(trim), gem: gem6(gem), cape: { hem: 'smooth', band: 'dia', w: 7.6, ...o, m: silk6(main), in: silk6(inner), fur: o.fur ? fur6(o.fur) : null, m2: null, bg: null } };
   return { cape: (P, where) => cp.cape(cv, P, C, where, !!mo?.run), front: (P) => cp.capeFront(cv, P, C) };
 }
+// この 職業の 服を ここで かくか（かく 時は 係 B の 服 hero-fine-wear.js を かさねない）
+export const regalOn = (a) => !!LOOKS[a.job] && !!a.worn;
 export function regalKit(cv, a, K, skin) {
   if (!LOOKS[a.job] || !(a.worn || a.ownHat)) return;
   const C = { ...make(a.job, a.fem), skin }, { O, mo } = a;

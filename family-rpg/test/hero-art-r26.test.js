@@ -357,14 +357,16 @@ const rgbAt = (img, x, y) => { const i = (y * img.w + x) * 4; return [img.rgba[i
 
 test('楽天カードマン: 黒い ふちの メガネの まえに 赤い カード（よろいを きても 残る。よこからも 見える）', () => {
   assert.ok(jobBody('rakuten_cardman').cardGlasses);
-  // カードの 赤（#e8102e の あたり）
-  const card = (r, g, b) => Math.abs(r - 232) < 16 && g < 40 && Math.abs(b - 46) < 18;
+  // カードの 赤（第137回から こまかい 絵: 赤の だんかい・金の IC・白い 星・ななめの ひかり）
+  const card = (r, g, b) => r > 150 && g < 110 && b < 130 && r - g > 90;
   for (const eq of [undefined, ',iron_armor,,', 'iron_sword,iron_armor,iron_shield,iron_helm']) {
     for (const body of [0, 1]) {
       const img = paintHero({ body, style: 'long', hcol: 'brown' }, 'rakuten_cardman', eq, 'down', 0, 8);
-      // 目の たかさ: まんなかは カード、その よこは 黒い ふち
-      for (const x of [52, 64, 76]) assert.ok(card(...rgbAt(img, x, 63)), `${eq} ${body} カード x${x} ${rgbAt(img, x, 63)}`);
-      for (const x of [40, 88]) assert.ok(rgbAt(img, x, 64).every((v) => v < 80), `${eq} ${body} メガネの ふち x${x} ${rgbAt(img, x, 64)}`);
+      // 目の たかさ: まんなかは カード（目は かくれる）、その よこに 黒い つる
+      let red = 0, bl = 0, br = 0;
+      for (let y = 56; y < 72; y++) { for (let x = 46; x < 82; x++) if (card(...rgbAt(img, x, y))) red++; for (let d = 34; d < 44; d++) { if (rgbAt(img, d, y).every((v) => v < 80)) bl++; if (rgbAt(img, 127 - d, y).every((v) => v < 80)) br++; } }
+      assert.ok(red > 16 * 36 * 0.4, `${eq} ${body} カード ${red}`);
+      assert.ok(bl > 8 && br > 8, `${eq} ${body} メガネの つる ${bl} ${br}`);
       for (const dir of ['left', 'right']) {
         const s = paintHero({ body, style: 'long', hcol: 'brown' }, 'rakuten_cardman', eq, dir, 0, 8);
         assert.ok(countPx(s, card, 50, 80) > 40, `${eq} ${body} ${dir} 横の カード`);
@@ -373,7 +375,9 @@ test('楽天カードマン: 黒い ふちの メガネの まえに 赤い カ�
   }
   // ほかの 職業には ない
   const w = paintHero({ body: 0, style: 'short', hcol: 'black' }, 'warrior', ',iron_armor,,', 'down', 0, 8);
-  assert.ok(!card(...rgbAt(w, 64, 63)));
+  let wr = 0;
+  for (let y = 56; y < 72; y++) for (let x = 46; x < 82; x++) if (card(...rgbAt(w, x, y))) wr++;
+  assert.ok(wr < 40, `戦士 ${wr}`);
 });
 
 test('はなかっぱ: 明るい 黄緑・大きな 黒い 目と ピンクの ほお・頭の 大きな 花（筋肉ニンニクは ニンニクの 花）。カッパとは ちがう', () => {

@@ -534,10 +534,13 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const deco = (where) => { if (K.deco) K.deco(P, where); else drawR26(cv, P, O, where); };
   const pauldron = (A) => { if (K.pauldron) K.pauldron(P, A); else drawPauldron(cv, P, A, O); };
   const wings = (where) => { if (K.wings) K.wings(P, where); else drawWings(cv, P, O, where); };
-  const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
+  const hands1 = (A, grip) => { if (K.hand) { K.hand(A, P, grip); if (K.marks) K.marks(A, P); else handMarks(cv, A, P, O); } else handShape(cv, A, P, O); };
+  const hatG = () => (HD && SOFT_HAT.has(HD.kind) && (!K.hat || K.softHat) ? 'hat' : 'head');
   const armIn = (A, o) => { if (K.arm) K.arm(A, P, !!o.sleeveOnly); else { cv.part(); armShape(cv, A, P, O, { hand: false, ...o }); } };
   const cape = (where) => { if (K.cape) K.cape(P, where); else drawCape(cv, P, O, where); };
   const hair = (layer, v) => { if (K.hair) K.hair(H, layer, v); else drawHair(cv, H, layer, v, hairStyle, hairM, hairO); };
+  const cardOr = (v) => { if (K.cardFace) K.cardFace(H, v); else face26(cv, H, B, v, 'over'); };
+  const neckwear = () => { if (K.neckwear) K.neckwear(P); else drawNeckwear(cv, P, O); };
   const hatOn = (v) => { if (K.hat) K.hat(H, v); else drawHeadgear(cv, P, H, HD, v); };
   // かみの うえに かく もの（あせ・イヤリング）
   const over = B && (B.sweat || B.earring);
@@ -555,7 +558,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     G('torso');
   };
   const shield = (A) => { G('shield', A); drawShield(cv, P0, rest(A), SH); G('torso'); };
-  const prop = (A) => { G('weapon', A); drawProp26(cv, P0, rest(A), O); G('torso'); };
+  const prop = (A) => { G('weapon', A); if (K.prop) K.prop(P0, rest(A)); else drawProp26(cv, P0, rest(A), O); G('torso'); };
 
   // からだは よこに すこし ふとく、あたまは すこし 大きく（ほかの 人と ならんでも 小さく 見えないように）
   // ちびキャラ（はなかっぱ）: からだを あしもとに むかって ちぢめ、あたまを 大きく して したに ずらす
@@ -580,7 +583,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     G('torso');
   };
   const torso = (draw) => {
-    if (K.torso) { K.torso(P); return; }
+    if (K.torso) { K.torso(P, G); return; }
     if (O.skirt && !O.skirt.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
     draw(cv, P, O);
     if (O.skirt?.over) { G('skirt', null, O.skirt); drawSkirt(cv, P, O); G('torso'); }
@@ -644,7 +647,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     torso(drawTorsoFront);
     deco('over');
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
-    drawNeckwear(cv, P, O);
+    neckwear();
     if (O.pack) drawPack(cv, P, O, 'straps');
     for (const A of P.arms) {
       armIn(A, {});
@@ -665,8 +668,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (K.brow) K.brow(H);
     if (B) face26(cv, H, B, 'front', 'top');
     if (over) faceOver(cv, H, B, 'front');
-    if (hatted) { G(!K.hat && SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('front'); G('head'); }
-    if (B) face26(cv, H, B, 'front', 'over');
+    if (hatted) { G(hatG()); hatOn('front'); G('head'); }
+    if (B) cardOr('front');
     body();
     hands();
   } else if (view === 'back') {
@@ -684,7 +687,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     for (const A of P.arms) if (O.pauldron) pauldron(A);
     deco('backTop');
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
-    drawNeckwear(cv, P, O);
+    neckwear();
     if (O.usekh) drawCollar(cv, P, O);
     if (O.pack) drawPack(cv, P, O, 'back');
     head();
@@ -696,8 +699,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (B) faceMarks(cv, H, B, 'back');
     if (B) face26(cv, H, B, 'back', 'top');
     if (over) faceOver(cv, H, B, 'back');
-    if (hatted) { G(!K.hat && SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('back'); G('head'); }
-    if (B) face26(cv, H, B, 'back', 'over');
+    if (hatted) { G(hatG()); hatOn('back'); G('head'); }
+    if (B) cardOr('back');
     body();
     // なにも もって いない 手だけ 手まえに
     for (const A of P.arms) if (!held.includes(A)) hands1(A, false);
@@ -724,7 +727,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     deco('over');
     if (K.neck) K.neck(P); else neckShape(cv, P, O);
     if (K.mantle) K.mantle(P);
-    drawNeckwear(cv, P, O);
+    neckwear();
     if (O.pack) drawPack(cv, P, O, 'sideStrap');
     deco('neck');
     head();
@@ -740,8 +743,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
     if (K.brow) K.brow(H);
     if (B) face26(cv, H, B, 'side', 'top');
     if (over) faceOver(cv, H, B, 'side');
-    if (hatted) { G(!K.hat && SOFT_HAT.has(HD.kind) ? 'hat' : 'head'); hatOn('side'); G('head'); }
-    if (B) face26(cv, H, B, 'side', 'over');
+    if (hatted) { G(hatG()); hatOn('side'); G('head'); }
+    if (B) cardOr('side');
     body();
     arm(near);
     // 金の えりは かたの うえに のる（てまえの うでより まえ）
