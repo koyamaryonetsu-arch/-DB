@@ -65,10 +65,13 @@ import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { partyRows } from './hud.js';
-import { questMarks, questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
+import { questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
+// 第142回 M: 地図の しるし（4色・形。出す 物は quest-eyes.js・絵は render/map-marks.js）
+import { marksFor, familyMarks } from '../quest-eyes.js';
+import { drawMark, drawEdgeMark, joinAsks, spreadMarks, MARK_TEXT, MARK_SIZE } from '../render/map-marks.js';
 import { jqSubQuests } from '../../shared/data/job-quests.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
-import { difficultyOf, visibleMarks, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js';
+import { difficultyOf, EXP_RATES, EXP_RATE_NAMES, EXP_RATE_NOTES, ENEMY_RATES, ENEMY_RATE_NAMES, ENEMY_RATE_NOTES } from '../../shared/data/difficulty.js';
 import { memberTalk, talkFor } from '../../shared/data/party-talk.js';
 import { treasureRows, treasureDetail, openTreasureMap, drawTreasureDots, treasureLegend } from './treasure.js';
 // 第117回 T班: 魔物の 卵（ui/eggs.js）
@@ -227,7 +230,7 @@ export function questNow(all, leaderName = null, max = 0, more = null) {
     box.append(el('div', { class: 'qn' },
       el('div', { class: 'qn-name' }, el('i', { class: `qdot ${q.ready ? 'ready' : 'sub'}` }), q.name, ...(max && where ? [el('span', { class: 'small muted', text: `（${where}）` })] : [])),
       el('div', { class: 'qn-next', text: `次：${q.text}` }),
-      ...(where && !max ? [el('div', { class: 'small muted', text: `行き先：${where}（地図の${q.ready ? '緑' : '水色'}のしるし）` })] : [])));
+      ...(where && !max ? [el('div', { class: 'small muted', text: `行き先：${where}（地図の青の${q.ready ? '「✓」' : '丸'}）` })] : [])));
   }
   const rest = all.length - list.length;
   if (more && all.length > 1) {
@@ -445,7 +448,7 @@ export class FieldMenu {
       case 'vehicle': this.main.append(vehicleMenuView(this, false)); break;
       case 'zukan': this.main.append(this.zukanView(false)); break;
       case 'phantom': this.main.append(phantomBookView(this, false)); break;
-      case 'map': this.main.append(el('div', { class: 'muted', text: '探検した場所の地図を見る。（Mキーでも開ける）\n次の行き先はピンク、たのまれごとは水色、報告できるときは緑のしるし。\n困っている人（クエストで選んだ人）は黄色のしるし。' })); break;
+      case 'map': this.main.append(el('div', { class: 'muted', text: '探検した場所の地図を見る。（Mキーでも開ける）' }), markLegend(difficultyOf(this.game.me), { fam: true, col: true })); break;
       case 'quest':
         this.main.append(this.questView());
         // 第50回 N4: 困っている人を 見たら ● を けす
@@ -2613,8 +2616,8 @@ export class FieldMenu {
     }
     box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), c.objective || '（特になし）'));
     const tgt = difficultyOf(c).mainMarks && OBJECTIVE_TARGETS[c.objective || ''];
-    if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図のピンクのしるし）` }));
-    // たのまれごと（報告する 人は 地図に 水色・報告できる ときは みどり）
+    if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図の赤いひし形）` }));
+    // たのまれごと（報告する 人は 地図に 青の 丸・報告できる ときは ✓）
     const f = (k) => !!c.flags[k];
     // より道 2.0 の 物（qv・先回りの 品）は 下の べつの まとまり（ui/quests-v2.js）
     const active = subQuests(c).filter((q) => !q.qv && !QV_PREP_NAMES.has(q.name));
@@ -2897,24 +2900,12 @@ const MAP_COLORS = {
   [T.PIER]: '#a8733e', [T.WHIRLPOOL]: '#9a8ad8',
 };
 
-export function renderMiniMap(game, canvas, full = false) {
-  const f = game.field;
-  const m = f.map;
-  if (!m) return;
-  const ctx = ctxOf(canvas);
-  const pxPer = full ? Math.max(2, Math.min(5, Math.floor(Math.min(innerWidth * 0.86 / m.w, innerHeight * 0.72 / m.h)))) : 2;
-  let x0 = 0, y0 = 0, w = m.w, h = m.h;
-  if (!full) {
-    w = Math.floor(canvas.width / pxPer);
-    h = Math.floor(canvas.height / pxPer);
-    x0 = Math.floor(f.me.x - w / 2);
-    y0 = Math.floor(f.me.y - h / 2);
-  } else {
-    canvas.width = m.w * pxPer;
-    canvas.height = m.h * pxPer;
-  }
+// 地図の 地面（1マス 1ドットの 絵。行った ことの ある 所 だけ）
+function paintGround(f, m, cv, x0, y0, w, h) {
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = ctxOf(cv);
   ctx.fillStyle = '#0a0b1e';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, w, h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const mx = x0 + x, my = y0 + y;
@@ -2922,46 +2913,92 @@ export function renderMiniMap(game, canvas, full = false) {
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
       ctx.fillStyle = themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
-      ctx.fillRect(x * pxPer, y * pxPer, pxPer, pxPer);
+      ctx.fillRect(x, y, 1, 1);
     }
   }
-  const dot = (x, y, c, r = 2) => {
-    ctx.fillStyle = '#000';
-    ctx.fillRect((x - x0) * pxPer - r - 1, (y - y0) * pxPer - r - 1, r * 2 + 2, r * 2 + 2);
-    ctx.fillStyle = c;
-    ctx.fillRect((x - x0) * pxPer - r, (y - y0) * pxPer - r, r * 2, r * 2);
-  };
-  // ばしょの なまえ（行ったことが ある ところ だけ）
-  const labels = m.id === 'overworld' ? Object.values(PLACES) : m.labels || [];
-  if (full) {
-    for (const p of labels) {
-      if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
-      ctx.fillStyle = '#fff';
-      ctx.font = canvasFont(Math.max(10, pxPer * 4), p.name);
-      ctx.fillText(p.name, Math.max(2, (p.x - x0) * pxPer), Math.max(12, (p.y - y0) * pxPer - 3));
-    }
+  return cv;
+}
+
+// 小さい 地図（84×84 の 絵として かく）・大きい 地図（full）
+//   第142回 M: 画面の こまかさ（devicePixelRatio）で かく。しるしの 形（ひし形・✓・！・人）が スマホでも くっきり
+const MINI = 84, MINI_PX = 2;
+let miniGround = null;
+export function renderMiniMap(game, canvas, full = false) {
+  const f = game.field;
+  const m = f.map;
+  if (!m) return;
+  const dpr = Math.max(1, Math.min(3, globalThis.devicePixelRatio || 1));
+  let x0 = 0, y0 = 0, W = MINI, H = MINI, pxPer = MINI_PX, k, ground;
+  if (!full) {
+    const css = Math.max(90, Math.min(170, 0.18 * Math.min(innerWidth, innerHeight))); // css/style.css の .hud-map canvas と 同じ
+    k = css * dpr / MINI;
+    const n = MINI / MINI_PX;
+    x0 = Math.floor(f.me.x - n / 2);
+    y0 = Math.floor(f.me.y - n / 2);
+    ground = miniGround = paintGround(f, m, miniGround || makeCanvas(n, n), x0, y0, n, n);
+  } else {
+    // 画面に ちょうど 入る 大きさ（css の max-width・max-height）。せまい 町の 地図は 大きく
+    const box = canvas.isConnected ? getComputedStyle(canvas) : null;
+    pxPer = Math.min(12, (parseFloat(box?.maxWidth) || innerWidth * 0.86) / m.w, Math.min(canvas.maxH || 9999, parseFloat(box?.maxHeight) || innerHeight * 0.72) / m.h);
+    W = m.w * pxPer;
+    H = m.h * pxPer;
+    k = dpr;
+    canvas.style.width = `${W}px`;
+    canvas.style.height = `${H}px`;
+    // 地面は 2秒ごとに かき直す（しるしだけ こまめに）
+    const g = canvas.ground;
+    if (!g || g.id !== m.id || performance.now() - g.at > 2000) canvas.ground = { id: m.id, at: performance.now(), cv: paintGround(f, m, g?.cv || makeCanvas(m.w, m.h), 0, 0, m.w, m.h) };
+    ground = canvas.ground.cv;
   }
-  // お店の しるし（行ったことが ある ところ だけ）
+  const cw = Math.round(W * k), ch = Math.round(H * k);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+  const ctx = ctxOf(canvas);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(ground, 0, 0, cw, ch);
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  // お店の しるし（行ったことが ある ところ だけ）。しるしより 目立たない ように、小さく うすく
+  const is = full ? Math.max(8, Math.min(13, pxPer * 2.6)) : 7;
+  ctx.imageSmoothingEnabled = true;
+  ctx.globalAlpha = full ? 0.72 : 0.6;
   for (const b of m.boards || []) {
     if (!f.isExplored(b.x, b.y)) continue;
-    const ic = mapIconCanvas(b.kind);
-    const px = Math.round((b.x + 0.5 - x0) * pxPer - ic.width / 2), py = Math.round((b.y + 0.5 - y0) * pxPer - ic.height / 2);
-    if (px + ic.width < 0 || py + ic.height < 0 || px > canvas.width || py > canvas.height) continue;
-    ctx.drawImage(ic, px, py);
+    const px = (b.x + 0.5 - x0) * pxPer - is / 2, py = (b.y + 0.5 - y0) * pxPer - is / 2;
+    if (px + is < 0 || py + is < 0 || px > W || py > H) continue;
+    ctx.drawImage(mapIconCanvas(b.kind), px, py, is, is);
   }
-  drawTreasureDots(game, ctx, canvas, x0, y0, pxPer, full); // 第142回 T: 見つけた 宝の洞窟（階段の 形。まだ・クリア済み）
-  drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full);
+  ctx.globalAlpha = 1;
+  ctx.imageSmoothingEnabled = false;
+  // ばしょの なまえ（行ったことが ある ところ だけ）
+  const taken = [];
+  if (full) {
+    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
+      if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
+      const size = Math.max(10, Math.min(15, pxPer * 3.6));
+      ctx.font = canvasFont(size, p.name);
+      const w = ctx.measureText(p.name).width;
+      const x = Math.max(2, Math.min(W - w - 2, p.x * pxPer)), y = Math.max(size + 1, p.y * pxPer - 3);
+      mapText(ctx, p.name, x, y, '#ffffff');
+      taken.push([x, y - size, w, size + 2]);
+    }
+  }
+  drawTreasureDots(game, ctx, { width: W, height: H }, x0, y0, pxPer, full); // 第142回 T: 見つけた 宝の洞窟（階段の 形。まだ・クリア済み）
   if (m.c11c) drawC11cMini(game, ctx, x0, y0, pxPer, full); // 第103回 A班: アルゴルが 今 いる 台
-  for (const o of f.others.values()) dot(o.x, o.y, o.partyId === game.party?.id ? '#ffd66b' : '#8fd0ff', full ? 3 : 2);
-  const blink = Math.floor(performance.now() / 300) % 2;
-  dot(f.me.x, f.me.y, blink ? '#ff5a5a' : '#ffffff', full ? 3 : 2);
+  drawQuestMarks(game, ctx, { width: W, height: H }, x0, y0, pxPer, full, taken);
+}
+function mapText(ctx, text, x, y, col) {
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(8, 8, 20, 0.9)';
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = col;
+  ctx.fillText(text, x, y);
 }
 
 // 仲間会話（はなす）: 仲間が 1人ずつ 今の 目標の ヒントを 話す。さいごに 行き先の 方角
 const DIR8 = ['東', '南東', '南', '南西', '西', '北西', '北', '北東'];
 export function questDirection(game) {
   const f = game.field;
-  const m = visibleMarks(game.me, questMarks(game.me, f.mapId, currentObjective(game))).find((x) => x.kind === 'main');
+  const m = marksFor(game).marks.find((x) => x.kind === 'main');
   // 第108回: 地図の 出入り口では 行けない 時（別の 地方・雲の上・ルーラ）
   if (!m) {
     const hop = difficultyOf(game.me).mainMarks ? questHop(game.me, f.mapId, currentObjective(game)) : null;
@@ -2993,9 +3030,9 @@ export async function partyTalk(game) {
   g.script.closeDialog();
 }
 
-// 目標の しるし: ピンク＝次の 行き先、水色＝たのまれごと、みどり＝報告できる。
-// 小さい 地図の 外に ある ときは ふちに 矢じるし
-const QUEST_COLORS = { main: '#ff5fd2', sub: '#5fd8ff', subReady: '#7dff8a', ask: '#ffd84a' }; // ask … 困っている人（第50回 N4）
+// 地図の しるし（第142回 M。色と 形は render/map-marks.js・何を 出すかは quest-eyes.js）
+//   赤の ひし形＝次の 行き先、青の 丸＝受けて いる 物（✓ … 報告できる）、黄色の「！」＝これから 受けられる 物、緑の 人＝いっしょの 家族、白い 矢印＝自分
+// 小さい 地図の 外に ある ときは ふちに 矢印（メイン 1つ・受けて いる 物の 近い 2つ・家族・自分で えらんだ 人）。「！」は 絵の 中に 入った 時だけ
 export function currentObjective(game) {
   return game.visitingLeader?.() ? game.party?.objective : game.me?.objective;
 }
@@ -3008,79 +3045,104 @@ export function clearOfClock(px, py, canvas) {
   if (!underClock(px, py, canvas, size)) return [px, py];
   return px <= canvas.height - py ? [px, canvas.height - size] : [size, py];
 }
-function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full) {
-  // ゲームの 難しさで 出さない しるしは かかない
-  const marks = visibleMarks(game.me, questMarks(game.me, game.field.mapId, currentObjective(game)));
-  const t = performance.now();
-  const pulse = 0.5 + 0.5 * Math.sin(t / 220);
-  // 下から メインが いちばん うえに なるように
-  marks.sort((a, b) => (b.kind === 'main') - (a.kind === 'main'));
-  for (const m of marks.reverse()) {
-    const col = QUEST_COLORS[m.kind];
-    let px = (m.x + 0.5 - x0) * pxPer, py = (m.y + 0.5 - y0) * pxPer;
-    const r = full ? Math.max(5, pxPer * 1.6) : 4;
-    // 第135回 F4班: 小さい 地図の 左下は 昼・夜の 時計（.hud-clock）の 下なので、そこの しるしも 矢じるしに する
-    const out = px < r || py < r || px > canvas.width - r || py > canvas.height - r || (!full && underClock(px, py, canvas, CLOCK_COVER));
-    // 第108回: 大きな 地図では、はしの 出入り口（地図の いちばん はしの マス）の しるしも 絵の 中に 入れて かく（前は かかなかった）
-    if (out && full && px >= -pxPer && py >= -pxPer && px <= canvas.width + pxPer && py <= canvas.height + pxPer) {
-      px = Math.max(r + 1, Math.min(canvas.width - r - 1, px));
-      py = Math.max(r + 1, Math.min(canvas.height - r - 1, py));
-    } else if (out) {
-      if (full) continue;
-      // ふちの 矢じるし（中心から その 向きへ）
-      const cx = canvas.width / 2, cy = canvas.height / 2;
-      const ang = Math.atan2(py - cy, px - cx);
-      const k = Math.min((cx - 5) / Math.max(1e-6, Math.abs(Math.cos(ang))), (cy - 5) / Math.max(1e-6, Math.abs(Math.sin(ang))));
-      [px, py] = clearOfClock(cx + Math.cos(ang) * k, cy + Math.sin(ang) * k, canvas);
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(ang);
-      ctx.fillStyle = '#000';
-      ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-4, -5); ctx.lineTo(-4, 5); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.moveTo(4.5, 0); ctx.lineTo(-3, -3.5); ctx.lineTo(-3, 3.5); ctx.closePath(); ctx.fill();
-      ctx.restore();
+const MARK_RANK = { main: 0, subReady: 1, sub: 2, fam: 3, ask: 4 };
+function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
+  const f = game.field;
+  const { width: W, height: H } = canvas;
+  const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 480);
+  const R = full ? Math.max(5.6, Math.min(8.5, pxPer * 1.7)) : 4.1;
+  const at = (x, y) => ({ px: (x - x0) * pxPer, py: (y - y0) * pxPer });
+  const me = at(f.me.x, f.me.y - 0.3);
+  const items = [];
+  for (const m of marksFor(game).marks) {
+    // 人は、今 立って いる 所に（歩いて いる 人も）
+    const s = m.npc && f.npcState.get(m.npc);
+    items.push({ ...m, ...(s ? at(s.x, s.y - 0.3) : at(m.x + 0.5, m.y + 0.5)) });
+  }
+  let near = 0;
+  for (const p of familyMarks(game)) {
+    if (p.x === undefined) continue;
+    const q = at(p.x, p.via ? p.y : p.y - 0.3);
+    if (!p.mate) {
+      if (q.px > 0 && q.py > 0 && q.px < W && q.py < H) drawMark(ctx, 'other', q.px, q.py, R);
       continue;
     }
-    ctx.save();
-    ctx.translate(px, py);
-    if (m.kind === 'main') {
-      // ひし形（ドラクエの 目的地の ように 光る）
-      ctx.globalAlpha = 0.35 + 0.4 * pulse;
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.arc(0, 0, r * (1.5 + 0.5 * pulse), 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#000';
-      ctx.beginPath(); ctx.moveTo(0, -r - 1.5); ctx.lineTo(r + 1.5, 0); ctx.lineTo(0, r + 1.5); ctx.lineTo(-r - 1.5, 0); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r, 0); ctx.lineTo(0, r); ctx.lineTo(-r, 0); ctx.closePath(); ctx.fill();
-    } else {
-      ctx.fillStyle = '#000';
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.85 + 1.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2); ctx.fill();
-      if (full && m.kind === 'subReady') {
-        ctx.fillStyle = '#000';
-        ctx.font = canvasFont(Math.max(9, r * 1.5), '!');
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('!', 0, 0.5);
-      }
+    // すぐ そばの 家族は、自分の 矢印に かくれない ように 少し 外へ
+    const dx = q.px - me.px, dy = q.py - me.py, d = Math.hypot(dx, dy), min = R * 2.1;
+    if (d < min) {
+      const a = d > 0.5 ? Math.atan2(dy, dx) : (near * 2 * Math.PI) / 5 - Math.PI / 2;
+      q.px = me.px + Math.cos(a) * min;
+      q.py = me.py + Math.sin(a) * min;
+      near++;
     }
-    ctx.restore();
-    if (full) {
-      let label = m.via ? `${m.label}（この先）` : m.label;
-      ctx.font = canvasFont(Math.max(10, pxPer * 3.4), label);
-      // 第108回: 小さな 地図で 字が 入りきらない 時は「（この先）」を はぶく（「赤の」「緑の」が 切れない ように 左から かく）
-      if (ctx.measureText(label).width > canvas.width - 4) label = m.label;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#000';
-      ctx.fillStyle = col;
-      const tx = Math.max(2, Math.min(canvas.width - ctx.measureText(label).width - 2, px + r + 3));
-      const ty = Math.max(12, py - r - 2);
-      ctx.strokeText(label, tx, ty);
-      ctx.fillText(label, tx, ty);
-    }
+    items.push({ kind: 'fam', label: p.name, via: p.via, ...q });
+  }
+  items.sort((a, b) => MARK_RANK[a.kind] - MARK_RANK[b.kind]);
+  const r = R * 1.1;
+  let shown = [];
+  const outs = [];
+  for (const m of items) {
+    // 第135回 F4班: 小さい 地図の 左下は 昼・夜の 時計（.hud-clock）の 下なので、そこの しるしも 矢印に する
+    const out = m.px < r || m.py < r || m.px > W - r || m.py > H - r || (!full && underClock(m.px, m.py, canvas, CLOCK_COVER));
+    if (!out) shown.push(m);
+    // 第108回: 大きな 地図では、はしの 出入り口（地図の いちばん はしの マス）の しるしも 絵の 中に
+    else if (full) shown.push({ ...m, px: Math.max(r + 1, Math.min(W - r - 1, m.px)), py: Math.max(r + 1, Math.min(H - r - 1, m.py)) });
+    else outs.push(m);
+  }
+  // 重なる 時は「！2」に まとめる・少し ずらす。上から メイン → 青 → 緑 → 黄色 に なる ように 後ろから かく
+  shown = spreadMarks(joinAsks(shown, R * 1.8), R, W, H, me);
+  if (outs.length) drawEdges(ctx, outs, canvas, pulse, shown);
+  for (const m of [...shown].reverse()) drawMark(ctx, m.kind, m.px, m.py, R, { n: m.n, pulse, pin: m.pin });
+  drawMark(ctx, 'me', me.px, me.py, R, { dir: f.me.dir });
+  if (full) drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken);
+}
+// ふちの 矢印（小さい 地図）
+function drawEdges(ctx, outs, canvas, pulse, shown) {
+  const cx = canvas.width / 2, cy = canvas.height / 2, r = 3.1, pad = 9;
+  const far = (m) => Math.hypot(m.px - cx, m.py - cy);
+  const nearest = (list, n) => list.sort((a, b) => far(a) - far(b)).slice(0, n);
+  const picks = [
+    ...nearest(outs.filter((m) => m.kind === 'main'), 1),
+    ...nearest(outs.filter((m) => m.kind === 'sub' || m.kind === 'subReady'), 2),
+    ...outs.filter((m) => m.kind === 'fam'),
+    ...outs.filter((m) => m.kind === 'ask' && m.pin),
+  ];
+  const done = shown.map((m) => [m.px, m.py]);
+  for (const m of picks) {
+    const ang = Math.atan2(m.py - cy, m.px - cx);
+    const spot = (a) => {
+      const k = Math.min((cx - pad) / Math.max(1e-6, Math.abs(Math.cos(a))), (cy - pad) / Math.max(1e-6, Math.abs(Math.sin(a))));
+      return clearOfClock(cx + Math.cos(a) * k, cy + Math.sin(a) * k, canvas);
+    };
+    // 同じ 向きに いくつか ある 時は、ふちに そって ずらす
+    let p = spot(ang);
+    for (let i = 1; i < 9 && done.some(([x, y]) => Math.hypot(x - p[0], y - p[1]) < r * 3); i++) p = spot(ang + Math.ceil(i / 2) * 0.27 * (i % 2 ? 1 : -1));
+    done.push(p);
+    drawEdgeMark(ctx, m.kind, p[0], p[1], r, ang, { pulse: pulse * 0.6 });
+  }
+}
+// 大きい 地図の しるしの 名前。ほかの 字や しるしに 重なる 時は、別の がわへ。どこにも 入らない「！」や 青は 字だけ はぶく
+function drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken) {
+  const size = Math.max(10, Math.min(14, pxPer * 3));
+  const boxes = [...taken, [me.px - R, me.py - R, R * 2, R * 2]];
+  for (const m of shown) { const q = R * (MARK_SIZE[m.kind] || 1) * (m.n > 1 && m.kind === 'ask' ? 1.5 : 1); boxes.push([m.px - q, m.py - R, q * 2, R * 2]); }
+  // e … すきま（はじめは ほかの しるしから 少し はなして さがす。どの しるしの 名前か 分かる ように）
+  const hit = (b, e = 0) => boxes.some((o) => b[0] - e < o[0] + o[2] && o[0] < b[0] + b[2] + e && b[1] < o[1] + o[3] && o[1] < b[1] + b[3]);
+  for (const m of shown) {
+    const more = m.n > 1 && !(m.kind === 'ask' && m.via) ? ` ほか${m.n - 1}` : '';
+    let label = m.via && m.kind !== 'ask' ? `${m.label}${more}（この先）` : `${m.label}${more}`;
+    ctx.font = canvasFont(size, label);
+    // 第108回: 小さな 地図で 字が 入りきらない 時は「（この先）」を はぶく
+    if (ctx.measureText(label).width > W - 4) label = m.label;
+    const w = ctx.measureText(label).width, g = R * 1.6;
+    const clampX = (x) => Math.max(2, Math.min(W - w - 2, x));
+    const spots = [[m.px + g, m.py - size / 2], [m.px - g - w, m.py - size / 2], [clampX(m.px - w / 2), m.py - R * 1.4 - size], [clampX(m.px - w / 2), m.py + R * 1.4], [clampX(m.px + g * 0.6), m.py - R * 1.3 - size], [clampX(m.px + g * 0.6), m.py + R * 1.2]];
+    const inside = spots.map(([x, y]) => [x, y, w, size + 1]).filter((q) => q[0] >= 1 && q[1] >= 1 && q[0] + w <= W - 1 && q[1] + size <= H - 1);
+    const b = inside.find((q) => !hit(q, R * 0.55)) || inside.find((q) => !hit(q))
+      || (m.kind === 'main' || m.kind === 'fam' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
+    if (!b) continue;
+    boxes.push(b);
+    mapText(ctx, label, b[0], b[1] + size * 0.88, MARK_TEXT[m.kind]);
   }
 }
 
@@ -3095,6 +3157,17 @@ function mapLegend(game) {
   return box;
 }
 
+// しるしの せつめい（地図の 下・メニューの「地図」）。絵は css/style.css の .qdot（地図の しるしと 同じ 色と 形）
+function markLegend(dif, { fam = false, other = false, col = false } = {}) {
+  const lg = (cls, text) => el('span', { class: 'lg' }, el('i', { class: `qdot ${cls}` }), text);
+  return el('div', { class: `map-legend marks${col ? ' col' : ' small'}` },
+    ...(dif.mainMarks ? [lg('qmain', '次の行き先')] : []),
+    ...(dif.subMarks ? [lg('sub', '受けているクエスト'), lg('ready', '報告できる'), lg('ask', '受けられるクエスト')] : []),
+    ...(fam ? [lg('fam', '一緒の家族')] : []),
+    lg('me', '自分'),
+    ...(other ? [lg('other', 'ほかの家族')] : []));
+}
+
 export function openWorldMap(game) {
   if (document.querySelector('.worldmap')) return;
   const back = el('div', { class: 'modal-back' });
@@ -3104,14 +3177,17 @@ export function openWorldMap(game) {
     el('button', { class: 'btn closebtn', text: '✕ 閉じる', 'aria-label': '地図を閉じる' }));
   // しるしの せつめい（ゲームの 難しさで 出さない しるしは のせない）
   const dif = difficultyOf(game.me);
-  const qlg = dif.mainMarks || dif.subMarks ? el('div', { class: 'map-legend small' },
-    dif.mainMarks ? el('span', { class: 'lg' }, el('i', { class: 'qdot qmain' }), '次の行き先') : null,
-    dif.subMarks ? el('span', { class: 'lg' }, el('i', { class: 'qdot sub' }), 'たのまれごと') : null,
-    dif.subMarks ? el('span', { class: 'lg' }, el('i', { class: 'qdot ready' }), '報告できる') : null) : null;
-  box.append(...[head, cv, qlg, treasureLegend(game), mapLegend(game)].filter(Boolean), el('div', { class: 'small muted', text: `赤い点: 自分　黄色: パーティー　青: 家族　（${game.input.touch ? 'タップで閉じる' : 'B/Xで閉じる'}）` }));
+  const fams = familyMarks(game), mates = fams.filter((p) => p.mate);
+  const qlg = markLegend(dif, { fam: mates.length > 0, other: fams.some((p) => !p.mate) });
+  // 別の 地図に いる 家族は、名前と 場所も（緑の しるしは そこへの 出入り口。歩いて 行けない 所の 人は しるしが ない）
+  const away = mates.filter((p) => p.map).map((p) => el('div', { class: 'fam-at' }, el('i', { class: 'qdot fam' }), `${p.name}は、今「${MAPS[p.map]?.name || 'どこか'}」にいる`));
+  box.append(...[head, cv, qlg, ...away, treasureLegend(game), mapLegend(game)].filter(Boolean), el('div', { class: 'small muted', text: game.input.touch ? '（タップで閉じる）' : '（B/Xで閉じる）' }));
   document.getElementById('ui').append(back, box);
   renderMiniMap(game, cv, true);
-  const iv = setInterval(() => renderMiniMap(game, cv, true), 400);
+  // せつめいが 長くて まどに 入りきらない 時は、その 分 地図を ひくく（横むきの スマホは 地図の 右に せつめい … css）
+  const over = box.scrollHeight - box.clientHeight;
+  if (over > 0 && getComputedStyle(box).display === 'flex') { cv.maxH = Math.max(200, cv.offsetHeight - over - 2); renderMiniMap(game, cv, true); }
+  const iv = setInterval(() => renderMiniMap(game, cv, true), 200);
   const h = { el: box, onNav: (a) => { if (a === 'b' || a === 'a' || a === 'map') close(); } };
   const close = () => {
     clearInterval(iv);

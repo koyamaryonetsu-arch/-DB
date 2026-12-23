@@ -129,8 +129,24 @@ export function liveTargets(c, specs) {
   return left.length ? left : specs;
 }
 
+// 第142回 M: その 人が 立つ 所 ぜんぶ（同じ id の 人が いくつかの 地図に いる 時も。n … 人の データ。出る 条件 show を 見る ため）
+let npcAll = null;
+export function npcSpots(id) {
+  if (!npcAll) {
+    npcAll = new Map();
+    for (const m of Object.values(MAPS)) for (const n of m.npcs || []) {
+      if (!npcAll.has(n.id)) npcAll.set(n.id, []);
+      npcAll.get(n.id).push({ map: m.id, x: Math.floor(n.x), y: Math.floor(n.y), n });
+    }
+  }
+  return npcAll.get(id) || [];
+}
+
 function resolve(spec) {
-  if (spec.npc) return npcPos(spec.npc);
+  if (spec.npc) {
+    const p = npcPos(spec.npc);
+    return p && { ...p, npc: spec.npc };
+  }
   return MAPS[spec.map] ? { map: spec.map, x: spec.x, y: spec.y } : null;
 }
 
@@ -189,6 +205,38 @@ function mapLinks() {
     linksFrom.get(l.from).push(l);
   }
   return links;
+}
+
+// 第142回 M: この 地図から 入れる 町・洞窟・家（その 奥も）と、その 入り口。もどり値: Map(地図の id → { x, y })
+//   ・フィールドから 別の フィールド（別の 地方）へは 出ない。小さい 村の 地図（duna・hoshiyomi など）は 町と みる
+//   ・町・村へは この 地図から じかに 入る 時だけ（洞窟を ぬけた 先の 町は「中」では ない）・洞窟や 家から 外（フィールド・町）へは もどらない
+const VILLAGE_MAX = 3600; // これより せまい フィールドの 地図は 村（60×60 マス）
+export function innerExits(mapId, has = () => true) {
+  mapLinks();
+  const start = MAPS[mapId];
+  const out = new Map();
+  if (!start) return out;
+  const area = (m) => m.w * m.h;
+  const open = start.kind === 'field';
+  const q = [mapId];
+  for (let h = 0; h < q.length; h++) {
+    for (const l of linksFrom.get(q[h]) || []) {
+      const m = MAPS[l.to];
+      if (!m || l.to === mapId || out.has(l.to) || (l.show && !condOk(l.show, has))) continue;
+      if (m.kind === 'field' || m.kind === 'town') {
+        if (h > 0 || !open || (m.kind === 'field' && (area(m) > VILLAGE_MAX || area(m) >= area(start)))) continue;
+      }
+      out.set(l.to, h ? out.get(q[h]) : { x: l.x, y: l.y });
+      q.push(l.to);
+    }
+  }
+  return out;
+}
+
+// 第142回 M: 別の 地図に いる 家族の ほうへ（地図の 上の 出入り口。歩いて 行けない 時は null）
+export function exitToward(c, from, to) {
+  const s = MAPS[from] && MAPS[to] ? firstStep(from, to, routeHas(c)) : null;
+  return s && !s.how ? { x: s.x, y: s.y } : null;
 }
 
 // いまの マップから 行き先の マップへ 行く ための 最初の 出口（has … その 人の フラグ。まだ ない 出入り口は 通らない）
@@ -261,11 +309,13 @@ export function objectiveLines(objective) {
   });
 }
 
-// このマップに 出す しるし: kind は 'main'（次の 行き先）/ 'sub'（たのまれごと）/ 'subReady'（報告できる）
-// via … 別の マップに ある ときの 出口（とちゅうの 道しるべ）
+// このマップに 出す しるし（色と 形は client/render/map-marks.js。第142回 M で 4色に した）
+//   kind … 'main'（次の 行き先。赤）/ 'sub'（受けて いる たのまれごと。青）/ 'subReady'（報告できる。青に ✓）/ 'ask'（これから 受けられる。黄色の「！」）
+//   via … 別の マップに ある ときの 出口（とちゅうの 道しるべ）/ npc … この 地図に いる その 人（頭の 上の しるし）/ n … 同じ 所に いくつ
+//   subs … 受けて いる たのまれごとの 一らん（ふつうは その 人の もの。家族を 手伝って いる 時は リーダーの もの）
 // 道を さがす 時の フラグ（'@' で 始まる もの … 夜・水の 高さ など その 場で かわる もの … は「いつか 通れる」と みる）
 const routeHas = (c) => (f) => (typeof f === 'string' && f[0] === '@') || !!c?.flags?.[f];
-export function questMarks(c, mapId, objective = c?.objective) {
+export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(c || {})) {
   const out = [];
   const has = routeHas(c);
   const add = (specs, kind, label) => {
@@ -273,7 +323,7 @@ export function questMarks(c, mapId, objective = c?.objective) {
     if (!spots.length) return;
     const here = spots.filter((p) => p.map === mapId);
     if (here.length) {
-      for (const p of here) out.push({ x: p.x, y: p.y, kind, label, via: false });
+      for (const p of here) out.push({ x: p.x, y: p.y, kind, label, via: false, ...(p.npc ? { npc: p.npc } : {}) });
       return;
     }
     // 第108回: 行ける 行き先の うち、さいしょの もの（行き先の じゅんが 先の もの）への 出口
@@ -286,24 +336,34 @@ export function questMarks(c, mapId, objective = c?.objective) {
     }
   };
   for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs), 'main', label);
-  for (const q of subQuests(c || {})) {
-    if (q.find) add([{ npc: q.find }], 'sub', q.name);
-    // より道 2.0: 手配の 魔物の さいごに 見た 所（{ map, x, y }。data/quests-v2.js）
-    if (q.at) add([q.at], 'sub', q.name);
-    add([{ npc: q.who }], q.ready ? 'subReady' : 'sub', q.name);
+  for (const q of subs) {
+    // 第142回 M: 1つの たのまれごとに しるしは 1つ（さがす 物・手配の 魔物の さいごに 見た 所 → なければ 報告する 人）。前は さがす 物と たのんだ 人の 両方
+    const find = !q.ready && [q.find && { npc: q.find }, q.at].filter((x) => x && resolve(x));
+    if (find && find.length) for (const x of find) add([x], 'sub', q.name);
+    else add([{ npc: q.who }], q.ready ? 'subReady' : 'sub', q.name);
   }
-  // 第50回 N4: 困っている人（黄色。クエストの 画面で えらんだ 1人）
+  // 第50回 N4: 困っている人（クエストの 画面で えらんだ 1人）
   const ask = askPinQuest(c);
-  if (ask) add([{ npc: ask.npc }], 'ask', ask.who);
-  // おなじ 場所は 1つに（メイン → 報告できる → たのまれごと → 困っている人 の じゅん）
-  const rank = { main: 0, subReady: 1, sub: 2, ask: 3 };
+  if (ask) {
+    const i = out.length;
+    add([{ npc: ask.npc }], 'ask', ask.who);
+    for (const m of out.slice(i)) m.pin = true; // 自分で えらんだ しるし（たのまれごとの しるしを 出さない 設定でも 出す）
+  }
+  return mergeMarks(out);
+}
+
+// おなじ 場所の おなじ 色は 1つに（n … いくつ）。ちがう 色は のこす（画面で 少し ずらす … map-marks.js）
+//   青は 報告できる 物が 先。第108回: 2行の 目標で 赤と 緑が 同じ 出口を 通る 時は「次の行き先」（片方の 色の 名前に しない）
+export function mergeMarks(list) {
   const seen = new Map();
-  for (const m of out) {
-    const k = `${m.x},${m.y}`;
+  for (const m of list) {
+    const k = `${m.x},${m.y},${m.kind === 'subReady' ? 'sub' : m.kind}`;
     const was = seen.get(k);
-    // 第108回: 2行の 目標で 赤と 緑が 同じ 出口を 通る 時は「次の行き先」（片方の 色の 名前に しない）
-    if (was && was.kind === 'main' && m.kind === 'main' && was.label !== m.label) { seen.set(k, { ...was, label: '次の行き先' }); continue; }
-    if (!was || rank[m.kind] < rank[was.kind]) seen.set(k, m);
+    if (!was) { seen.set(k, m); continue; }
+    if (m.kind === 'main') { if (was.label !== m.label) seen.set(k, { ...was, label: '次の行き先' }); continue; }
+    if (m.kind !== 'ask' && was.label === m.label) continue;
+    const top = was.kind !== 'subReady' && m.kind === 'subReady' ? m : was;
+    seen.set(k, { ...top, npc: was.npc || m.npc, n: (was.n || 1) + (m.n || 1), ...(was.pin || m.pin ? { pin: true } : {}) });
   }
   return [...seen.values()];
 }

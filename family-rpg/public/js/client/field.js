@@ -10,8 +10,11 @@ import { HeroCache } from './render/hero-cache.js';
 import { heroFace } from './render/hero-preview.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js';
-// より道 2.0: 手配の 魔物の 光・待って いる 人の「！」（render/qv-art.js）
-import { wantedCanvas, bangCanvas } from './render/qv-art.js';
+// より道 2.0: 手配の 魔物の 光（render/qv-art.js）
+import { wantedCanvas } from './render/qv-art.js';
+// 第142回 M: 人の 頭の 上の しるし（地図と 同じ 色と 形）
+import { headMark } from './render/map-marks.js';
+import { marksFor } from './quest-eyes.js';
 import { MONSTERS } from '../shared/data/monsters.js';
 // 第53回 D: 色ちがいの 仲間の 絵
 import { colorMon } from '../shared/data/variants.js';
@@ -1552,7 +1555,10 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'sand_ship'), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
-      out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
+      const nc = npcSprite(n.sprite, s.dir, frame);
+      const hm = this.headOf(n);
+      if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
+      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
     }
     for (const s of this.syms.values()) {
       if (!this.inSight(s.x, s.y)) continue;
@@ -1867,13 +1873,24 @@ export class Field {
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
-    this.drawAt(this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), s.x, s.y - (n.lift || 0), camX, camY, !n.deco);
+    const c = npcSprite(n.sprite, s.dir, frame);
+    this.drawAt(c, s.x, s.y - (n.lift || 0), camX, camY, !n.deco);
+    const hm = this.headOf(n);
+    if (hm) {
+      const k = headMark(hm), w = k.width / k.res;
+      this.drawFine(k, Math.round(s.x * TS - w / 2 - camX), Math.round((s.y - (n.lift || 0) - this.headBob()) * TS - c.height / (c.res || 1) - w + 4 - camY), w, w);
+    }
   }
 
-  // より道 2.0: 「あとで」で 待って いる 人の 頭の 上に「！」（n.bang … 出す 条件。maps/quests-v2.js）
-  bangOf(n, c) {
-    return n.bang && condOk(n.bang, (f) => this.hasFlag(f)) ? bangCanvas(c) : c;
+  // 第142回 M: 人（と しらべる 物）の 頭の 上の しるし。地図と 同じ 色と 形（赤の ひし形・青の 丸・青の ✓・黄色の「！」）
+  //   場面の 間は 出さない。「あとで」で 待って いる 人の「！」（n.bang … 出す 条件。maps/quests-v2.js）は、しるしを 出さない 設定でも 出す（前から）
+  headOf(n) {
+    if (this.stageView || this.game.script?.running) return null;
+    return marksFor(this.game).heads.get(n.id) || (n.bang && condOk(n.bang, (f) => this.hasFlag(f)) ? 'ask' : null);
   }
+
+  // 少し 上下に ゆれる（マスの 大きさで）
+  headBob() { return 0.05 + 0.05 * Math.sin(this.time / 260); }
 
   // 第64回 ⑥a: さがしている 魔物（素材の 入手先で えらんだ。ui/sources.js）は 赤く 点めつ
   huntTint(s, c) {

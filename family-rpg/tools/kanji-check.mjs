@@ -623,7 +623,7 @@ export function gameFiles() {
     // 第90回 Z班: 第3部の 下じき（章の まとめ・名前の 約束。かりの c9a-stub.js は A・B を 合わせた 時に 消した）
     'public/js/shared/data/story-c9.js', 'public/js/shared/maps/c9a-flags.js',
     // 第50回 N4: 困っている人（まだ 受けていない たのまれごとの お知らせ）
-    'public/js/shared/data/subquest-hints.js', 'public/js/client/ui/subquest-hints.js', 'public/js/client/ui/casino-fx.js',
+    'public/js/shared/data/subquest-hints.js', 'public/js/client/ui/subquest-hints.js', 'public/js/shared/data/quest-offers.js', 'public/js/client/quest-eyes.js', 'public/js/client/render/map-marks.js', 'public/js/client/ui/casino-fx.js',
     // 第51回 B: 家族のけいじ板
     'public/js/shared/world/family-board.js', 'public/js/client/ui/family-board.js',
     // 第51回 F: 幻の職業の 条件・記録・幻の書
