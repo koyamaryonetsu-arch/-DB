@@ -289,7 +289,7 @@ function ensureFxStyle() {
   animation: cfx-shine 1.3s linear 2; }
 .cfx-jackpot .cfx-sub { background: linear-gradient(#ffe88a, #f0b030); color: #4a1a00; border-color: #fff6c8; font-weight: bold; }
 @keyframes cfx-shine { from { background-position: 120% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
-@keyframes cfx-banner { 0% { transform: scale(0.2); opacity: 0; } 14% { transform: scale(1.12); opacity: 1; } 22% { transform: scale(1); } 82% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.06) translateY(-12px); opacity: 0; } }
+@keyframes cfx-banner { 0% { transform: scale(0.2); opacity: 0; } 14% { transform: scale(1.12); opacity: 1; } 22% { transform: scale(1); } 100% { transform: scale(1); opacity: 1; } }
 .casino-panel.cfx-lights-small { box-shadow: 0 0 0 3px #6ad89a, 0 0 18px 4px rgba(106, 216, 154, 0.6); }
 .casino-panel.cfx-lights-big { animation: cfx-glow 0.7s ease-in-out infinite alternate; }
 .casino-panel.cfx-lights-mega { animation: cfx-glow-m 1.1s ease-in-out infinite; }
