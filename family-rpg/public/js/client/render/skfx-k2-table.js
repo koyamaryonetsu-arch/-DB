@@ -51,7 +51,7 @@ export const K2_LEGEND = {
   hg_suiryu: ['water', 'blue', { bg: 'storm', style: 'cannon', also: ['dragon', { dc: 'k2sui', dcol: '#2a7af0' }], r: 36 }],
   // 竜神けんのサムライ
   hi_ryujin_kourin: ['beam', 'gold', { bg: 'night', sky: 1, w: 28, bits: 'star', also: ['dragon', { dc: 'k2kin', dcol: '#ffc82a' }] }],
-  hi_tora_men: ['drive', 'orange', { bg: 'storm', p: 'tiger', s: 92, r: 40, bits: 'star' }],
+  hi_tora_men: ['drive', 'orange', { bg: 'storm', p: 'tiger', s: 78, r: 40, bits: 'star' }],
   ry_tachi: ['slash', 'gold', { bg: 'night', blade: 'katana', gem: '#ffe88a', L: 160, fat: 1.7, ang: [-0.75], x: 1, r: 34, bits: 'star' }],
   ry_kyodai: ['grow', 'gold', { bg: 'gold', p: 'kabuto', q: 'tama', qc: '#ffd23a', i: 'bang' }],
   ry_tamashii: ['aura', 'fire', { bg: 'fire', p: 'kabuto', q: 'star', i: 'bang', ic: '#ff6a3a' }],

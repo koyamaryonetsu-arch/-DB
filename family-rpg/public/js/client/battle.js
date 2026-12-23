@@ -1730,7 +1730,7 @@ export class BattleScene {
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
-    const k1 = fromAlly && ev.t === 'act' && (fx.type === 'ability' || fx.type === 'stance') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
     if (k1) {
       const per = new Map();

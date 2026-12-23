@@ -177,7 +177,7 @@ export const FOE2 = {
   },
   // 大きな つめが 5本の すじで ひきさく（pops 回・左右 かわるがわる）
   claw: {
-    u(x, t, c) { bg(x, t, c); const e = easeOut(seg(t, 40, 260)), a = fin(t, c) * (1 - seg(t, c.hit - 120, c.hit)); if (a > 0) { glow(x, 128, 46, 60, c.col[0], a * 0.8); P(x, Q(c, 0), 128, 46 + (1 - e) * 40, 84 * e, { a: a * 0.9, c: QC(c, 0) }); } },
+    u(x, t, c) { bg(x, t, c); const e = easeOut(seg(t, 40, 260)), a = fin(t, c) * (1 - seg(t, c.hit - 120, c.hit)); if (a > 0) { glow(x, c.hx, 46, 60, c.col[0], a * 0.8); P(x, Q(c, 0), c.hx, 46 + (1 - e) * 40, 84 * e, { a: a * 0.9, c: QC(c, 0) }); } },
     f(x, t, c) {
       for (let k = 0; k < c.pops; k++) c.T.forEach((p, i) => {
         const h = c.hit + k * 200 + i * 34, s = t - h, sd = k % 2 ? -1 : 1, u = seg(t, h - 160, h + 50), a = sin(clamp01(u) * PI) ** 0.5, S = 58 * (c.all ? 0.8 : 1), K = c.row.cols ? COL[c.row.cols[k % c.row.cols.length]] : c.col;
@@ -188,6 +188,9 @@ export const FOE2 = {
     },
   },
 };
+
+// 大きな ボスが いる 時は、まん中の 人の 絵を 左へ よせる
+const shy = (fn, dx) => (x, t, c) => { bg(x, t, c); const big = c.hx < 100; if (big) { x.save(); x.translate(dx, 0); } fn(x, t, c); if (big) x.restore(); };
 
 // ───────────── 味方に ─────────────
 export const PARTY2 = {
@@ -201,19 +204,19 @@ export const PARTY2 = {
   },
   // 使った 人が ぐんぐん 大きく なる
   grow: {
-    u(x, t, c) {
-      bg(x, t, c); const f = fin(t, c), G = [0.36, 0.62, 1], st = t < 230 ? 0 : t < 420 ? 1 : 2, T0 = [40, 230, 420][st], z = lerp(st ? G[st - 1] : 0.1, G[st], back(seg(t, T0, T0 + 150))), h = 104 * z, py = 126 - h * 0.46; rays(x, 128, py, 120, c.col[1], f * 0.8, { n: 20, r: t / 1300 }); glow(x, 128, py, h * 0.7, c.col[1], f * 0.8); if (!meAt(x, c, 128, py, h, { a: f })) P(x, c.row.p, 128, py, h * 0.8, { a: f, c: c.row.pc });
+    u: shy((x, t, c) => {
+      const f = fin(t, c), G = [0.36, 0.62, 1], st = t < 230 ? 0 : t < 420 ? 1 : 2, T0 = [40, 230, 420][st], z = lerp(st ? G[st - 1] : 0.1, G[st], back(seg(t, T0, T0 + 150))), h = 104 * z, py = 126 - h * 0.46; rays(x, 128, py, 120, c.col[1], f * 0.8, { n: 20, r: t / 1300 }); glow(x, 128, py, h * 0.7, c.col[1], f * 0.8); if (!meAt(x, c, 128, py, h, { a: f })) P(x, c.row.p, 128, py, h * 0.8, { a: f, c: c.row.pc });
       for (let k = 0; k < 3; k++) { const s = t - [40, 230, 420][k]; if (s > 0 && s < 380) ring(x, 128, 124, 14 + s / 3, c.col[1], 1 - s / 380, { sy: 0.24 }); }
-    },
+    }, -78),
     f(x, t, c) { const f = fin(t, c), u = easeIn(seg(t, 0, 200)); if (u < 1) P(x, c.row.q || 'tama', lerp(c.A[0].x, 128, u), lerp(c.A[0].y - 20, 90, u), 26, { c: c.row.qc, r: t / 80 }); allies(x, t, c, row(c)); if (t > 420) for (let i = 0; i < 10; i++) { const v = ((t - 420) / 520 + hash(i)) % 1; smoke(x, 128 + (i - 4.5) * 17, 128 - v * 8, 6 + v * 7, '#fff0d0', sin(v * PI) * 0.6 * f, i); } },
   },
   // 頭から 水と お湯: 左の 半分は 水、右の 半分は お湯（使った 人の すがたを はさんで）
   douse: {
-    u(x, t, c) {
-      bg(x, t, c); const f = fin(t, c), e = back(seg(t, 40, 260)); for (const s of [0, 1]) { const sp = spr(`k2half|${s ? 'orange' : 'blue'}`, 128, 100, (g) => { const gr = g.createLinearGradient(s ? 64 : -64, 0, s ? -64 : 64, 0); gr.addColorStop(0, rgba(COL[s ? 'orange' : 'blue'][0], 0.85)); gr.addColorStop(1, rgba(COL[s ? 'orange' : 'blue'][0], 0)); g.fillStyle = gr; g.fillRect(-64, -50, 128, 100); }, 1); put(x, sp, s ? 192 : 64, 50, { a: f * 0.75 }); }
+    u: shy((x, t, c) => {
+      const f = fin(t, c), e = back(seg(t, 40, 260)); if (c.hx > 100) for (const s of [0, 1]) { const sp = spr(`k2half|${s ? 'orange' : 'blue'}`, 128, 100, (g) => { const gr = g.createLinearGradient(s ? 64 : -64, 0, s ? -64 : 64, 0); gr.addColorStop(0, rgba(COL[s ? 'orange' : 'blue'][0], 0.85)); gr.addColorStop(1, rgba(COL[s ? 'orange' : 'blue'][0], 0)); g.fillStyle = gr; g.fillRect(-64, -50, 128, 100); }, 1); put(x, sp, s ? 192 : 64, 50, { a: f * 0.75 }); }
       const til = easeInOut(seg(t, 200, 360)); glow(x, 128, 70, 44, '#ffffff', f * 0.6); meAt(x, c, 128, 80, 82 * e, { a: f });
       for (const s of [0, 1]) { const bx = s ? 182 : 74, by = 26 + (1 - e) * -30, sd = s ? -1 : 1, d = seg(t, 300, 440) * (1 - seg(t, c.len - 420, c.len - 260)); if (d > 0) { ribbon(x, curve([bx + sd * 16, by + 4], [bx + sd * 32, by + 4], [128 - sd * 10, by + 24], [128 - sd * 12, 116], 14).slice(0, Math.max(2, Math.ceil(d * 15))), 14, COL[s ? 'orange' : 'blue'], f * d, { prof: () => 1, over: true }); for (let i = 0; i < 7; i++) { const v = ((t / 360) + i / 7) % 1; P(x, 'sweat', 128 - sd * (12 + v * 34), 112 - sin(v * PI) * 22, 8, { a: (1 - v) * d * f }); } } P(x, c.row.q[s], bx, by, 46, { a: f, r: sd * til * 1.15, sx: s ? -1 : 1 }); } for (let i = 0; i < 5; i++) { const v = ((t / 700) + i / 5) % 1; if (t > 380) mist(x, 148 + i * 9, 100 - v * 50, 9 + v * 8, '#ffffff', sin(v * PI) * 0.6 * f, i); }
-    },
+    }, -74),
     f(x, t, c) { allies(x, t, c, row(c)); },
   },
   // 竜が うずを まいて 立ちのぼる（n ひき。dcs … 色）
@@ -236,7 +239,7 @@ export const PARTY2 = {
   },
   // 重い マントを ぬぎすてる: 空へ とんで、地面に ズシーン → 体から 光
   cape: {
-    u(x, t, c) { bg(x, t, c); const f = fin(t, c), p = 128; meAt(x, c, p - 26, 80, 86, { a: f * seg(t, 20, 160) }); glow(x, p - 26, 80, 50, c.col[1], f * seg(t, c.hit, c.hit + 160)); const u = seg(t, 160, c.hit - 40), s = t - c.hit + 40, px = lerp(p - 26, 190, easeOut(u)), py = u < 1 ? lerp(84, 106, u) - sin(u * PI) * 74 : 108; if (s > 0 && s < 420) { ring(x, 190, 124, 10 + s / 4, '#fff0d0', 1 - s / 420, { sy: 0.26 }); for (let i = 0; i < 9; i++) line(x, `M190 124L${190 + cos(i * 0.7) * 24} ${124 + sin(i * 0.7) * 6}L${190 + cos(i * 0.7 + 0.1) * 48} ${124 + sin(i * 0.7 + 0.1) * 12}`, '#2a1a30', 2, 1 - s / 420); } P(x, 'cape', px, py, 62, { a: f, r: u < 1 ? u * 5.6 : -0.5, sy: s > 0 ? 0.7 : 1 }); if (s > 0) for (let i = 0; i < 8; i++) { const v = s / 520; if (v < 1) smoke(x, 190 + (i - 3.5) * 13 * (1 + v), 126 - v * 10, 7 + v * 8, '#e8d8c0', (1 - v) * 0.8, i); } },
+    u: shy((x, t, c) => { const f = fin(t, c), p = 128, L = c.hx < 100 ? 286 : 190; meAt(x, c, p - 26, 80, 86, { a: f * seg(t, 20, 160) }); glow(x, p - 26, 80, 50, c.col[1], f * seg(t, c.hit, c.hit + 160)); const u = seg(t, 160, c.hit - 40), s = t - c.hit + 40, px = lerp(p - 26, L, easeOut(u)), py = u < 1 ? lerp(84, 106, u) - sin(u * PI) * 74 : 108; if (s > 0 && s < 420) { ring(x, L, 124, 10 + s / 4, '#fff0d0', 1 - s / 420, { sy: 0.26 }); for (let i = 0; i < 9; i++) line(x, `M${L} 124L${L + cos(i * 0.7) * 24} ${124 + sin(i * 0.7) * 6}L${L + cos(i * 0.7 + 0.1) * 48} ${124 + sin(i * 0.7 + 0.1) * 12}`, '#2a1a30', 2, 1 - s / 420); } P(x, 'cape', px, py, 62, { a: f, r: u < 1 ? u * 5.6 : -0.5, sy: s > 0 ? 0.7 : 1 }); if (s > 0) for (let i = 0; i < 8; i++) { const v = s / 520; if (v < 1) smoke(x, L + (i - 3.5) * 13 * (1 + v), 126 - v * 10, 7 + v * 8, '#e8d8c0', (1 - v) * 0.8, i); } }, -66),
     f(x, t, c) { const f = fin(t, c), p = c.A[0], a = seg(t, c.hit, c.hit + 160) * f; fire(x, p.x, p.y + 22, 46, 58 * a, t, a * 0.6, { cols: [c.col[0], c.col[1], c.col[1], c.col[2]] }); allies(x, t, c, row(c)); },
   },
   // ほうき星が 長い しっぽを ひいて 仲間の 上を 通る

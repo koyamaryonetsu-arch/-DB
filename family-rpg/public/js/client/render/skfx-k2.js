@@ -52,7 +52,7 @@ const wrap = (def, ph) => {
     u(x, t, c) {
       c.foe = isFoe; if (M0.u) M0.u(x, t, c); if (ph) DECO.u(x, t, c);
       if (def.row.hb) heroProp(x, t, c, def.row.hb, { c: def.row.hc, s: def.row.hs || 62, y: def.row.hy || 42, x: def.row.hx });
-      if (def.row.me) for (let i = 0; i < def.row.me; i++) { const k = def.row.me === 1 ? 0 : i - 1; meAt(x, c, 128 + k * 62, 66 + Math.abs(k) * 6 - back(seg(t, 40 + i * 60, 240 + i * 60)) * 6, 74 - Math.abs(k) * 10, { a: seg(t, 40 + i * 60, 180 + i * 60) * fin(t, c) }); }
+      if (def.row.me) for (let i = 0; i < def.row.me; i++) { const k = def.row.me === 1 ? 0 : i - 1; meAt(x, c, (def.row.me === 1 && c.hx < 100 ? 50 : 128) + k * 62, 66 + Math.abs(k) * 6 - back(seg(t, 40 + i * 60, 240 + i * 60)) * 6, 74 - Math.abs(k) * 10, { a: seg(t, 40 + i * 60, 180 + i * 60) * fin(t, c) }); }
       if (A?.u) A.u(x, t, sub(c));
     },
     f(x, t, c) { c.foe = isFoe; if (A?.f) A.f(x, t, sub(c)); M0.f(x, t, c); if (ph) DECO.f(x, t, c); },
