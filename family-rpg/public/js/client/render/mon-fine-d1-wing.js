@@ -81,12 +81,12 @@ const stormFx = (g, S) => { const k = S.f % 3; g.bolt([[[-34, -98], [-39, -91], 
 
 // ───── コウモリ（まえむき。体と 顔が 1つ） ─────────────
 // o: m, m2, web, bone, wing, wingX, half（からだの りんかく）, ear:[pts, 内]×, face(cv, U, H, S, id), feet, y0
-function bat(o) {
+export function bat(o) {
   return (cv, S) => {
     const U = hover(S, { b: 1.6, drop: o.drop ?? 7, dive: -2, fwd: 0 });
     for (const d of [-1, 1]) { const r = membrane(cv, U, S, d, o.wing, { web: o.web, bone: o.bone, claw: o.claw, flap: 5, windUp: -4, fall: 15, ...o.wingO }); o.wingX?.(cv, r.W, S, r.id, d); }
     o.under?.(cv, U, S);
-    for (const d of [-1, 1]) { const e = (d < 0 ? S.ear : S.ear2) * 1.6 + S.hurt * 4 + S.down * 5, q = (l) => l.map(([x, y]) => { const k = Math.max(0, (o.earY - y) / 14); return U(d * (x + e * k * 0.5), y + e * k * 0.7); }), i = cv.part({ ol: 'line' }); cv.poly(shape(q(o.ear), 3), o.m, { n: 'sphere' }); cv.part({ ol: 'soft', clip: i, cast: false }); cv.poly(shape(q(o.earIn), 3), o.earM, { n: [0.15, 0.1] }); }
+    for (const d of [-1, 1]) { const e = (d < 0 ? S.ear : S.ear2) * 1.6 + S.hurt * 4 + S.down * 5, q = (l) => l.map(([x, y]) => { const k = Math.max(0, (o.earY - y) / 14); return U(d * (x + e * k * 0.5), y + e * k * 0.7); }), i = cv.part({ ol: 'line' }); cv.poly(shape(q(o.ear), 3), o.m, { n: 'sphere' }); cv.part({ ol: 'soft', clip: i, cast: false }); cv.poly(shape(q(o.earIn), 3), o.earM, { n: [0.15, 0.1] }); if (o.ribs) { for (const [a, b] of [[[8, -44], [13.4, -45.6]], [[8.6, -48], [14, -49.4]], [[8, -40.4], [12.4, -41.6]]]) cv.crease(q([a, b]), 0.36, -0.3, { parts: [cv.cur] }); cv.part({ ol: 'soft', cast: false }); cv.poly(shape(q([[4, -38], [5, -43.6], [7.4, -46], [8, -40], [7.6, -36]]), 3), o.m, { n: 'sphere' }); } }
     const id = cv.part({ ol: 'line' }), c = U(-1, o.cy - 1), P = shape(mirror(o.half).map((p) => U(...p)), 5); cv.poly(o.amp ? tufted(P, o.amp, 3) : P, o.m, { n: 'sphere', sph: [c[0], c[1], ...o.sph] });
     o.face(cv, U, S, id);
   };
@@ -98,7 +98,7 @@ const iceBat = bat({
   m: IB, web: IWEB, bone: IBONE, claw: ICI, cy: -31, sph: [15, 17], amp: 0.5, earY: -36,
   wing: [[8, -32], [13, -39], [21, -49], [35, -52], [31, -36], [25, -28], [16, -24], [9, -22]], wingO: { dip: 0.12, cs: 1 },
   wingX(cv, W) { for (const [x, y, L, w] of [[33, -44, 9, 1.9], [30.4, -36, 10, 2.1], [27, -31, 8, 1.7], [24, -28, 10, 2.1], [19.6, -26, 7.6, 1.8], [15.4, -24.4, 7, 1.7]]) icicle(cv, W(x, y), L, w); for (const [x, y] of [[29, -47], [24, -40], [18, -36]]) { const p = W(x, y); starAt(cv, p, 1.3, { m: IBONE, q: 0.3 }); } },
-  ear: [[2.4, -40], [4.6, -46], [10.6, -54.4], [12.4, -43], [11, -33]], earIn: [[5, -40], [6.8, -45], [10, -50.6], [10.6, -42], [9, -37]], earM: IEAR,
+  ear: [[2, -39], [3.4, -46], [9, -53], [15.4, -58], [15.6, -48], [12.6, -33]], earIn: [[5, -39], [6.4, -45], [10.4, -50.6], [14, -54.6], [13.8, -47], [10.8, -37]], ribs: true, earM: IEAR,
   half: [[0, -43.4], [6, -42.6], [11, -37], [11.4, -29], [8, -21], [4, -15.4], [0, -13]],
   under(cv, U, S) { icicle(cv, U(0, -15), 11 - S.down * 3, 2.8); for (const d of [-1, 1]) { icicle(cv, U(d * 4.6, -16), 6.4, 2, d * -0.2); } },
   face(cv, U, S, id) {
