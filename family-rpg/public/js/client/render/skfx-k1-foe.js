@@ -180,9 +180,9 @@ export const FOE = {
     f(x, t, c) {
       const st = c.row.style, E = end(c), a = 1 - seg(t, c.hit + 330, c.hit + 520);
       if (st === 'swirl') { for (let i = 0; i < 3; i++) { const u = seg(t, 60 + i * 70, 420 + i * 70); if (u > 0) ribbon(x, curve([c.F.x, c.F.y], [30 - i * 20, 60], [230 + i * 10, 60 - i * 12], [c.C.x, c.C.y + 20], 24).slice(0, Math.max(2, Math.floor(u * 25))), 13, c.col, a, { over: true }); } FOE.storm.go(x, t, c, 0); }
-      else { const w = (st === 'cannon' ? 46 : 24) * (0.94 + sin(t / 22) * 0.08), go = seg(t, c.hit - 200, c.hit - 10), F = [c.F.x + 14, c.F.y - 14], L = st === 'cannon' ? [W + 40, c.C.y - 4] : [c.C.x, c.C.y];
+      else { const w = (st === 'cannon' ? 46 : 34) * (0.94 + sin(t / 22) * 0.08), go = seg(t, c.hit - 200, c.hit - 10), F = [c.F.x + 14, c.F.y - 14], L = st === 'cannon' ? [W + 40, c.C.y - 4] : [c.C.x, c.C.y];
         const pts = curve(F, [lerp(F[0], L[0], 0.3), F[1] - 34], [lerp(F[0], L[0], 0.66), L[1] - 14], L, 20).slice(0, Math.max(2, Math.ceil(go * 21))); if (go > 0 && a > 0) { ribbon(x, pts, w * 1.35, [rgba(c.col[0], 1), null, null], a, { over: true, prof: (u) => 0.45 + u * 0.55 }); ribbon(x, pts, w, c.col, a, { over: true, prof: (u) => 0.45 + u * 0.55 }); for (let i = 0; i < 26; i++) { const v = (t / 230 + hash(i * 3)) % 1, q = pts[Math.min(pts.length - 1, Math.floor(v * pts.length))]; fill(x, `E${q[0] + (hash(i) - 0.5) * w * 1.3} ${q[1] + (hash(i * 7) - 0.5) * w * 1.3} ${1 + hash(i) * 2} ${1 + hash(i) * 2}`, '#ffffff', a * 0.85); } }
-        if (c.row.p) P(x, c.row.p, c.F.x + (st === 'cannon' ? 4 : 0), c.F.y - 4, st === 'cannon' ? 58 : 30, { a: Math.min(1, t / 120) * a, r: st === 'cannon' ? 0 : -0.6 });
+        if (c.row.p) P(x, c.row.p, c.F.x + (st === 'cannon' ? 4 : 0), c.F.y - 4, st === 'cannon' ? 58 : 38, { a: Math.min(1, t / 120) * a, r: st === 'cannon' ? 0 : -0.7 });
         if (go >= 1) for (const p of c.T) for (let i = 0; i < (c.all ? 9 : 18); i++) { const u = ((t + i * 53) / 380) % 1, b = -PI * (0.1 + hash(i * 3) * 0.8); P(x, 'sweat', p.x + cos(b) * u * 50, p.y + sin(b) * u * 44 + u * u * 40, 7 + hash(i) * 5, { a: (1 - u) * a, r: b + PI / 2 }); } }
       impact(x, t, c, imp(c)); void E; after(x, t, c);
     },
@@ -252,7 +252,7 @@ export const FOE = {
   murk: {
     u(x, t, c) { bg(x, t, c); if (c.row.p) hero(x, t, c, c.row.p, { c: c.row.pc, y: 38, light: true }); if (c.row.eyes) { const f = fin(t, c), u = seg(t, 160, 380) * f; for (const s of [-1, 1]) { glow(x, 128 + s * 34, 40, 22, c.col[1], u); fill(x, `M${128 + s * 14} 44Q${128 + s * 34} ${28 - 6 * u} ${128 + s * 58} 32Q${128 + s * 38} 50 ${128 + s * 14} 44Z`, '#ff3a5a', u); fill(x, `E${128 + s * 36} 38 2 5`, '#1a0410', u); } } },
     f(x, t, c) {
-      c.T.forEach((p, i) => { for (let k = 0; k < 13; k++) { const s = t - k * 24 - i * 40, u = s / (c.len - 260); if (u <= 0 || u >= 1) continue; const b = k * 2.4 + u * 2.6, r = lerp(60, 16, easeOut(clamp01(u * 2))) * c.sz; mist(x, p.x + cos(b) * r, p.y + 8 + sin(b) * r * 0.5 - u * 14, (16 + hash(k) * 8) * c.sz, k % 3 ? c.row.sm || '#2a1c40' : mixHex(c.row.sm || '#2a1c40', c.col[1], 0.55), sin(u * PI) * (0.8 - seg(t, c.hit, c.hit + 200) * 0.36), k); } });
+      c.T.forEach((p, i) => { for (let k = 0; k < (c.all ? 6 : 9); k++) { const s = t - k * 44 - i * 40, u = s / (c.len - 260); if (u <= 0 || u >= 1) continue; const b = k * 2.4 + u * 2.6, r = lerp(60, 16, easeOut(clamp01(u * 2))) * c.sz; mist(x, p.x + cos(b) * r, p.y + 8 + sin(b) * r * 0.5 - u * 14, (18 + hash(k) * 9) * c.sz, k % 3 ? c.row.sm || '#2a1c40' : mixHex(c.row.sm || '#2a1c40', c.col[1], 0.55), sin(u * PI) * (0.8 - seg(t, c.hit, c.hit + 200) * 0.36), k); } });
       if (c.row.q) for (let i = 0; i < 14; i++) { const u = (t / 900 + hash(i * 3)) % 1, g = c.T[i % c.T.length]; P(x, Q(c, i), g.x + sin(u * 7 + i) * 30, g.y + 22 - u * 60, 13, { a: sin(u * PI) * fin(t, c), c: QC(c, i), r: u * 5 }); }
       if (c.dmg) impact(x, t, c, imp(c)); after(x, t, c); if (!c.dmg && c.row.o == null) over(x, t, c, ['crack']);
     },

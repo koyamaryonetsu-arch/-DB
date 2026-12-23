@@ -27,7 +27,7 @@ export const PARTY = {
   rain: {
     u(x, t, c) {
       bg(x, t, c); if (c.row.p) hero(x, t, c, c.row.p, { c: c.row.pc, y: c.hy - 8 });
-      const n = c.lg ? 46 : 28;
+      const n = c.lg ? 36 : 26;
       for (let i = 0; i < n; i++) { const t0 = hash(i * 3.3) * (c.len - 640), u = (t - t0) / 560; if (u <= 0 || u >= 1) continue; const px = hash(i * 7.7) * 270 - 7 + sin(u * 7 + i) * 6, py = lerp(-14, 126, u ** 1.25); if (i % 3 === 0) ribbon(x, [[px, py - 26], [px, py - 12], [px, py]], 3.4, [c.col[0], c.col[1], c.col[2]], 0.55); P(x, Q(c, i), px, py, (c.lg ? 14 : 12) + hash(i) * 6, { r: t / 170 * (i % 2 ? 1 : -1) + i, c: QC(c, i), sx: c.row.flip ? 0.35 + Math.abs(cos(t / 90 + i)) * 0.65 : 1, a: Math.min(1, u * 5) }); }
     },
     f(x, t, c) {
@@ -53,9 +53,9 @@ export const PARTY = {
     u(x, t, c) {
       bg(x, t, c); const f = fin(t, c), o = easeInOut(seg(t, 60, 460));
       const cols = ['#ff5aa8', '#ffd23a', '#4ab8ff', '#6ae87a', '#c07aff'];
-      cols.forEach((k, i) => { const x0 = 28 + i * 50, b = sin(t / 260 + i * 1.7) * 0.34, a = seg(t, 160 + i * 50, 320 + i * 50) * f * 0.55; if (a <= 0) return; const s = spr(`k1spot|${k}`, 60, 130, (g) => { const gr = g.createLinearGradient(0, -65, 0, 65); gr.addColorStop(0, rgba(k, 0.95)); gr.addColorStop(1, rgba(k, 0.08)); g.fillStyle = gr; g.beginPath(); g.moveTo(-3, -65); g.lineTo(3, -65); g.lineTo(28, 65); g.lineTo(-28, 65); g.closePath(); g.fill(); }, 2); x.save(); x.translate(x0, -8); x.rotate(b); put(x, s, 0, 64, { a, add: true }); x.restore(); });
+      cols.forEach((k, i) => { if (i === 2) return; const x0 = 28 + i * 50, b = sin(t / 260 + i * 1.7) * 0.34, a = seg(t, 160 + i * 50, 320 + i * 50) * f * 0.55; if (a <= 0) return; const s = spr(`k1spot|${k}`, 60, 130, (g) => { const gr = g.createLinearGradient(0, -65, 0, 65); gr.addColorStop(0, rgba(k, 0.95)); gr.addColorStop(1, rgba(k, 0.08)); g.fillStyle = gr; g.beginPath(); g.moveTo(-3, -65); g.lineTo(3, -65); g.lineTo(28, 65); g.lineTo(-28, 65); g.closePath(); g.fill(); }, 2); x.save(); x.translate(x0, -8); x.rotate(b); put(x, s, 0, 64, { a, add: true }); x.restore(); });
       hero(x, t, c, c.row.p, { t0: 200, c: c.row.pc });
-      if (o < 1 || f < 1) for (const s of [-1, 1]) { const cur = spr('k1curt', 140, 160, (g) => { const gr = g.createLinearGradient(-70, 0, 70, 0); for (let i = 0; i <= 14; i++) gr.addColorStop(i / 14, i % 2 ? '#ff4a6a' : '#8a0a2a'); g.fillStyle = gr; g.fillRect(-70, -80, 140, 160); g.fillStyle = '#ffd23a'; g.fillRect(-70, 68, 140, 4); for (let i = 0; i < 20; i++) { g.beginPath(); g.arc(-67 + i * 7, 75, 3, 0, TAU); g.fill(); } }, 2); put(x, cur, 128 + s * (66 + o * 116), 70, { a: Math.min(1, t / 90) * (o < 1 ? 1 : 0), sx: s }); }
+      if (o < 1 || f < 1) for (const s of [-1, 1]) { const cur = spr('k1curt', 140, 160, (g) => { const gr = g.createLinearGradient(-70, 0, 70, 0); for (let i = 0; i <= 14; i++) gr.addColorStop(i / 14, i % 2 ? '#d8304e' : '#9a1030'); g.fillStyle = gr; g.fillRect(-70, -80, 140, 160); g.fillStyle = '#ffd23a'; g.fillRect(-70, 68, 140, 4); for (let i = 0; i < 20; i++) { g.beginPath(); g.arc(-67 + i * 7, 75, 3, 0, TAU); g.fill(); } }, 2); put(x, cur, 128 + s * (66 + o * 116), 70, { a: Math.min(1, t / 90) * (o < 1 ? 1 : 0), sx: s }); }
     },
     f(x, t, c) {
       const f = fin(t, c), a = seg(t, 100, 260) * f, cols = ['#ff5aa8', '#ffd23a', '#4ab8ff', '#6ae87a', '#c07aff'];
@@ -88,7 +88,7 @@ export const PARTY = {
       else for (let r = solid ? 0 : 2; r >= 0; r--) for (let i = 0; i < cols; i++) {
         const px = (i + (r % 2) * 0.5) * (solid ? 31 : 23.5) + (solid ? 3 : -4), py = solid ? 130 : 132 - r * 18.6, d = Math.abs(px - 128) * 1.3 + r * 60, u = seg(t, 40 + d, 240 + d); if (u <= 0) continue;
         const b = back(u), sh = sin(clamp01((t - c.hit - px * 1.1) / 200) * PI);
-        P(x, k, px, py + (solid ? (1 - easeOut(u)) * 44 : 0), s * (solid ? 1 : b), { a: f * (solid ? 0.96 : 0.62 + sh * 0.38), c: c.row.tc }); if (sh > 0.02) glow(x, px, py, 18, c.col[2], sh * 0.6 * f);
+        P(x, k, px, py + (solid ? (1 - easeOut(u)) * 44 : 0), s * (solid ? 1 : b), { a: f * (solid ? 0.96 : 0.62 + sh * 0.38), c: c.row.tc }); if (sh > 0.3) glow(x, px, py, 18, c.col[2], sh * 0.6 * f);
       }
       allies(x, t, c, row(c));
       const w = seg(t, c.hit, c.hit + 420); if (w > 0 && w < 1) { ribbon(x, [[w * 300 - 60, 150], [w * 300 - 34, 118], [w * 300 - 8, 84]], 18, [c.col[1], c.col[2], '#ffffff'], sin(w * PI) * 0.8); }
@@ -112,11 +112,15 @@ export const PARTY = {
     u(x, t, c) {
       bg(x, t, c); const f = fin(t, c), o = back(seg(t, 40, 420)), cl = easeInOut(seg(t, c.hit, c.hit + 260)) * 0.35; if (o <= 0) return;
       glow(x, 128, 66, 90, c.col[2], f * 0.7); rays(x, 128, 60, 120, c.col[1], f * 0.5, { r: t / 1800 });
-      for (const s of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) {
-        const b = (-0.5 + i * 0.19 + r * 0.12) * o + cl, L = (98 - r * 26 - i * 3.6) * o; if (L < 6) continue;
-        const px = 128 + s * (8 + cos(b) * L * 0.6), py = 58 + sin(b) * L * 0.6;
-        put(x, spr(`k1wing|${r}`, 84, 22, (g) => shape(g, 'M-40 1Q-24 -10 12 -9Q34 -8 41 0Q30 9 8 8Q-20 8 -40 1Z', r === 2 ? '#ffffff' : r ? '#f0f6ff' : '#dce8ff', { hi: '#ffffff', lo: '#a8c0f0', line: '#6a86c8', lw: 0.7, e: 1.6 }), 3), px, py, { s: L / 62, r: s > 0 ? b : -b, sx: s, a: f });
-      }
+      // つばさ 1まいを 1つの 絵に（はね 27まい）。ひらく・つつむ のは 回す・のばす だけ（軽い）
+      const w = spr('k1wingAll', 130, 150, (g) => {
+        for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) {
+          const q = -0.5 + i * 0.19 + r * 0.12, L = 98 - r * 26 - i * 3.6;
+          g.save(); g.translate(-64 + 8 + cos(q) * L * 0.6, -16 + sin(q) * L * 0.6); g.rotate(q); g.scale(L / 62, L / 62);
+          shape(g, 'M-40 1Q-24 -10 12 -9Q34 -8 41 0Q30 9 8 8Q-20 8 -40 1Z', r === 2 ? '#ffffff' : r ? '#f4f8ff' : '#e4eeff', { hi: '#ffffff', lo: '#b4c8f4', line: '#6a86c8', lw: 0.7, e: 1.6 }); g.restore();
+        }
+      }, 3);
+      for (const s of [-1, 1]) { x.save(); x.translate(128, 58); x.scale(s, 1); x.rotate((1 - o) * 0.9 + cl); put(x, w, 64 * (0.3 + 0.7 * o), 16, { sx: 0.3 + 0.7 * o, sy: 0.6 + 0.4 * o, a: f }); x.restore(); }
       hero(x, t, c, c.row.p, { y: 56, s: 46, c: c.row.pc, light: false });
     },
     f(x, t, c) { const f = fin(t, c); for (let i = 0; i < 18; i++) { const u = (t - 260 - i * 34) / 620; if (u <= 0 || u >= 1) continue; P(x, 'feather', hash(i * 5) * W + sin(u * 6 + i) * 12, lerp(66, 138, u), 13, { a: sin(u * PI) * f, r: sin(u * 5 + i) * 0.9 }); } allies(x, t, c, row(c)); },
@@ -185,7 +189,7 @@ export const PARTY = {
       c.A.forEach((p, i) => {
         const T = t - i * 50, spd = 105, st = Math.floor(clamp01(T / (c.hit + 160)) * 6), u = (T % spd) / spd, pos = [0, 30, -16, 52, 14, 34, 0];
         for (let k = 0; k < 4; k++) { const j = st - k; if (j < 0) continue; const px = p.x + pos[j] * (c.A.length > 1 ? 0.45 : 1.3); man(px, p.y - 2, 1, f * (k ? 0.5 / k : 0.9) * (T > c.hit + 160 ? (k ? 0 : 1 - seg(T, c.hit + 260, c.hit + 520)) : 1), c.col[k ? 1 : 0]); if (!k && T < c.hit + 160) { if (warp) { ribbon(x, [[px, p.y + 24], [px, p.y - 10], [px, p.y - 56]], 20 * (1 - u), c.col, 1 - u); ring(x, px, p.y + 14, 6 + u * 26, c.col[1], 1 - u, { sy: 0.3 }); } } }
-        if (!warp) for (let k = 0; k < 9; k++) { const v = (T - 60 - k * 26) / 640; if (v <= 0 || v >= 1) continue; const b = k / 9 * TAU; mist(x, p.x + cos(b) * (8 + v * 26), p.y + 6 + sin(b) * (4 + v * 9) - v * 16, 11 + v * 12, c.row.sm || '#e8ecff', sin(v * PI), k); }
+        if (!warp) for (let k = 0; k < 7; k++) { const v = (T - 60 - k * 26) / 640; if (v <= 0 || v >= 1) continue; const b = k / 9 * TAU; mist(x, p.x + cos(b) * (8 + v * 26), p.y + 6 + sin(b) * (4 + v * 9) - v * 16, 11 + v * 12, c.row.sm || '#e8ecff', sin(v * PI), k); }
       });
       allies(x, t, c, row(c));
     },

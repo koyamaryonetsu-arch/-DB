@@ -75,7 +75,7 @@ export const K1_LEGEND = {
   kch_group: ['swarm', 'orange', { bg: 'office', q: 'worker', qc: ['#2a3a6a', '#6a2a3a', '#2a6a4a', '#5a4a2a'], run: 1, s: 30, noflip: 1 }],
   // あの方
   hi_ano_wana: ['trap', 'dark', { bg: 'dark', o: ['hourglass'], bits: 'shard', bc: '#a87af0' }],
-  hi_ano_kemuri: ['murk', 'dark', { bg: 'dark', sm: '#1e1430', o: ['crack', 'quest'] }],
+  hi_ano_kemuri: ['murk', 'dark', { bg: 'dark', sm: '#34245a', o: ['crack', 'quest'] }],
   ano_karasu: ['swarm', 'dark', { bg: 'dark', q: 'crow', flap: 1, s: 25, n: 34, bits: 'feather', bc: '#3a3050' }],
   ano_kusuri: ['pour', 'dark', { bg: 'dark', p: 'potion', o: ['downarrow', 'downarrow'], oc: '#b06aff' }],
   ano_shirei: ['speech', 'red', { bg: 'dark', p: 'phone', pc: '#5a1030', q: ['sunglass', 'bang'], qc: [undefined, '#ff3a4a'], i: 'bang', ic: '#ff3a4a' }],
@@ -180,7 +180,7 @@ export const K1_SUPER = {
   kz_step: ['vanish', 'blue', { bg: 'office', p: 'glove', i: 'bang' }],
   // ハイパーレスキュー
   hi_rescue_ladder: ['slash', 'orange', { bg: 'office', blade: 'ladder', L: 150, fat: 1.5, ang: [-0.35], dust: '#d8d0c0' }],
-  hr_jet: ['water', 'blue', { bg: 'water', style: 'jet' }],
+  hr_jet: ['water', 'blue', { bg: 'water', style: 'jet', p: 'nozzle' }],
   hr_kabau: ['wall', 'orange', { bg: 'office', p: 'rescue', tile: 'rescue', solid: 1, i: 'shield' }],
   hr_kyushutsu: ['aura', 'gold', { bg: 'holy', p: 'helmet', q: 'feather', i: 'heart' }],
   hr_teate: ['serve', 'green', { bg: 'holy', p: 'fastaid' }],

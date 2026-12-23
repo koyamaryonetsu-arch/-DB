@@ -77,7 +77,7 @@ export function curtain(x, cx, base, w, h, col, a) {
 }
 // やわらかい けむり・きり（石に 見えない ように ふちを ぼかす）
 export function mist(x, cx, cy, r, col, a, seed = 0) {
-  const v = Math.floor(Math.abs(seed)) % 3, s = spr(`k1mist|${col}|${v}`, 60, 60, (g) => { const hi = mixHex(col, '#ffffff', 0.2); for (let i = 0; i < 11; i++) { const b = i * 2.4 + v, d = i ? 6 + hash(i + v * 7) * 11 : 0, q = 9 + hash(i * 3 + v) * 7, gr = g.createRadialGradient(cos(b) * d, sin(b) * d, 0, cos(b) * d, sin(b) * d, q); gr.addColorStop(0, rgba(i % 3 ? col : hi, 0.72)); gr.addColorStop(0.55, rgba(i % 3 ? col : hi, 0.42)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(-30, -30, 60, 60); } }, 2);
+  const v = Math.floor(Math.abs(seed)) % 3, s = spr(`k1mist|${col}|${v}`, 60, 60, (g) => { const hi = mixHex(col, '#ffffff', 0.2); for (let i = 0; i < 11; i++) { const b = i * 2.4 + v, d = i ? 6 + hash(i + v * 7) * 11 : 0, q = 9 + hash(i * 3 + v) * 7, gr = g.createRadialGradient(cos(b) * d, sin(b) * d, 0, cos(b) * d, sin(b) * d, q); gr.addColorStop(0, rgba(i % 3 ? col : hi, 0.72)); gr.addColorStop(0.55, rgba(i % 3 ? col : hi, 0.42)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(-30, -30, 60, 60); } }, 1.2);
   put(x, s, cx, cy, { w: r * 2.6, h: r * 2.6, a, r: seed * 1.7 });
 }
 // 味方に 渡る 光（左の 人から 順に）。icon … 頭の 上に 出る 小物、cols … 色の 組
