@@ -60,7 +60,7 @@ async function handleEvent(ev) {
 
   if (ev.type === 'join') {
     await reply(ev.replyToken, [
-      'こんにちは。シネマ案件通知Botです。',
+      'こんにちは。空調サポートリストの通知Botです。',
       '',
       `このグループの ID: ${sourceId}`,
       '',
