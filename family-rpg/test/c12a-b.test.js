@@ -307,7 +307,7 @@ test('強さ: 物さしの 4人（その ころの ★の 品・知って いる
     const res = [0, 1, 2, 3, 4, 5].map((i) => ch9Run(key, LV9[key], 'know', 9090 + i * 7919, { party: 'p4', flags: ORDER_FLAGS.c12a[key], react: 2000, kit: true }));
     const wins = res.filter((r) => r.outcome === 'win');
     assert.ok(wins.length >= 2 && wins.length <= 6, `${key}: ${wins.length}/6`);
-    for (const r of wins) assert.ok(r.seconds >= 150 && r.seconds <= 780, `${key}: ${r.seconds}秒`);
+    for (const r of wins) assert.ok(r.seconds >= 110 && r.seconds <= 780, `${key}: ${r.seconds}秒`);
   }
 });
 

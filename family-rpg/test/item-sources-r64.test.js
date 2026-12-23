@@ -40,7 +40,7 @@ test('第64回: フィールドの 魔物に 群れの 魔物（gs）・探す �
   assert.deepEqual(out.find((s) => s.id === 'a').gs, ['pururin']);
   assert.equal(out.find((s) => s.id === 'b').gs, undefined, '1しゅるいだけの 時は 送らない');
   const src = readFileSync(new URL('../public/js/client/field.js', import.meta.url), 'utf8');
-  assert.match(src, /huntTint\(s, monsterCanvas/);
+  assert.match(src, /huntTint\(s, .*monsterCanvas\(s\.sp/);
   const forge = readFileSync(new URL('../public/js/client/ui/forge.js', import.meta.url), 'utf8');
   // 第117回 G1班: 効果の わく（錬金がまの 画面は なくした）
   assert.equal((forge.match(/sourcesFlow\(game, ct, lack\.mats\)/g) || []).length, 3, '作る・鍛える・効果');
