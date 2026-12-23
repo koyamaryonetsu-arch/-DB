@@ -2,6 +2,8 @@
 // 3つの 国の クリア → 水の 都の 王の 間（題の 画面。c13d_start）→ 南の 門 → まんなかの 湖 → 船 → 話し合いの 島（c13d_island）
 //   → 四つ角の 塔 1〜3階（しるしの 台・中ボス c13d_pocket）→ 塔の 上の 円い 部屋（話し合い・ボス c13d_shadow）→ 湖の 南の 岸（空っぽの 谷・c13_act4）
 // 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（本当に 戦う 通しは test/c13d.test.js。2だんめ）
+import { c13dAct4Objective } from '../public/js/shared/data/story-c13.js';
+import { C14A_GO_OBJ } from '../public/js/shared/maps/c14a-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
@@ -71,7 +73,7 @@ let opened = false;
 function openAct() {
   if (opened) return;
   opened = true;
-  applyCh13d(SCRIPTS, STORY_SCRIPTS, { title: c13dTitleSteps, open: true });
+  applyCh13d(SCRIPTS, STORY_SCRIPTS, { title: c13dTitleSteps, open: true, act4Obj: c13dAct4Objective() });
 }
 async function act0Player(world, name, upto = null, job, extra = []) {
   openAct();
@@ -220,8 +222,8 @@ test('台本の きまり: カイ・第1部と 第2部の ひみつを 書かな
   assert.ok(s0.includes('第2章　四つの王国') && s0.includes('第4幕　四つの王の約束') && s0.includes(`"${C13D.start}"`));
   assert.deepEqual(c13dScripts(c13dTitleSteps, true).c13d_start_event(ctx(flagsOf(...UPTO(C13D_ACT0), C13A.act1, C13B.act2))), [], '2つの 国では 始まらない');
   // さいごの 場面: 第2章 完・目標・しるしの 台に のせても しるしは なくならない
-  const s5 = JSON.stringify(c13dScripts(c13dTitleSteps, true).c13d_valley_event(ctx(flagsOf(...UP13(C13D.shadow)))));
-  assert.ok(s5.includes(C13_END_TITLE) && s5.includes(`"${C13D.act4}"`) && s5.includes(C13D_END_OBJ));
+  const s5 = JSON.stringify(c13dScripts(c13dTitleSteps, true, {}, c13dAct4Objective()).c13d_valley_event(ctx(flagsOf(...UP13(C13D.shadow)))));
+  assert.ok(s5.includes(C13_END_TITLE) && s5.includes(`"${C13D.act4}"`) && s5.includes(C14A_GO_OBJ) && !s5.includes(C13D_END_OBJ), '第3章へ つながる');
   assert.ok(!/\["item","promise_/.test(all) && !all.includes('"take"'), 'しるしは わたさない・とらない');
   // ヒントは ノクト・スピカは ゲスト（台本の 中で 仲間に 入らない）
   assert.ok(!all.includes('"guest"') && !all.includes('joinParty'), 'スピカは ゲストの まま');
@@ -288,11 +290,14 @@ test('目標: 3つの 国の あとは「水の都の、ミズハ王に会いに
   assert.ok(kingdomsStaleObjective({ objective: C13D_GO_OBJ, flags: flagsOf(...UP13(C13D.island)) }, OPEN_LIST, true));
   assert.ok(!kingdomsStaleObjective({ objective: C13D_OBJ.island, flags: flagsOf(...UP13(C13D.island)) }, OPEN_LIST, true), '第4幕の 文は さわらない');
   // すすみぐあいから（開いた 形の 表。うしろの 方が 先）
-  const T13 = ch13Tables(OPEN_LIST, true);
+  const T13 = ch13Tables(OPEN_LIST, true, false); // 第3章が 閉じた 形（開いた 形は 下と c14a-a.test.js）
   const prog = (flags) => { const c = { flags: flagsOf(...flags) }; for (let i = T13.progress.length - 1; i >= 0; i--) { const [k, t] = T13.progress[i]; if (typeof k === 'function' ? k(c) : c.flags[k]) return t; } return null; };
   assert.equal(prog([...UPTO(C13D_ACT0), ...ALL3]), C13D_GO_OBJ);
   for (const f of C13D_LINE) assert.equal(prog(UP13(f)), objective13d(hasOf(UP13(f))), f);
   assert.equal(prog(UP13(C13D.act4)), C13D_END_OBJ);
+  // 今（第140回。第3章が 開いた）: 第2章 クリアの あとは 湖の 南の 岸へ
+  assert.equal(objectiveFromFlags({ flags: flagsOf(...UP13(C13D.act4)) }), C14A_GO_OBJ);
+  for (const f of C13D_LINE.slice(0, -1)) assert.equal(objectiveFromFlags({ flags: flagsOf(...UP13(f)) }), objective13d(hasOf(UP13(f))), f);
   // 行き先・ひとこと
   for (const t of C13D_OBJ_ALL) {
     const specs = T13.targets[t];
@@ -477,7 +482,7 @@ test('通し（ひとり）: 王の 間（題の 画面）→ 南の 門 → 湖
   assert.ok(fought.includes(C13D_BATTLE.shadow) && c.flags[C13D.shadow] && said(bot, '五十年前') && said(bot, 'ほしがりの影'), '場面 3〜4');
   assert.ok(c.flags[C13D.act4] && said(bot, '空っぽの谷') && said(bot, C13_END_TITLE), '場面 5');
   assert.equal(bot.s.map, C13D_MAP.lake, 'さいごは 湖の 南の 岸');
-  assert.equal(c.objective, C13D_END_OBJ);
+  assert.equal(c.objective, C14A_GO_OBJ, '第3章の 目標へ');
   for (const id of Object.values(C13D_SIGN_ITEMS)) assert.ok(!c.keyItems.includes(id) || ITEMS[id], 'しるしは へらない');
   if (ITEMS[C13D_BRACELET]) assert.ok((c.inventory || []).some((it) => (it.id || it) === C13D_BRACELET) || JSON.stringify(c).includes(C13D_BRACELET), '四つの約束の腕輪');
   // しおり: 第4部 第2章（クリア）

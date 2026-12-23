@@ -2,6 +2,7 @@
 // 第2章 クリア → 湖の 南の 岸（題の 画面。c14a_start）→ 四つの 国の おみやげ（すきな じゅん・得意な 人／町を 回る・家族で 分かれて）→ 霧が 晴れる（c14a_open）
 //   → 谷の 道 → だれも いない 村 → ぬれた お皿（c14a_child）→ 大倉 1〜3階（台・中ボス c14a_rat）→ 屋根うら（ボス c14a_piper）→ 夜の 食卓（c14_act1）
 // 戦いの 中みは B班。ここでは 決まった 戦いを テストの 中で すぐ 勝たせる（本当に 戦う 通しは 2だんめ）
+import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -44,7 +45,7 @@ import { C14A_TRACKS as AUDIO_C14A } from '../public/js/client/audio-c14a.js';
 import { C13A_TRACKS as AUDIO_C13A } from '../public/js/client/audio-c13a.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 import { UPTO, flagsOf, said, addPlayer, place, stepOn, talkTo, walkTo, touch, play, fixedWorld } from './c9a-play.js';
-import { tickN } from './helpers.js';
+import { Bot, tickN } from './helpers.js';
 
 const ctx = (flags, extra = {}) => ({ c: { name: 'ソラ' }, name: 'ソラ', night: false, flag: (f) => !!flags[f], has: () => false, count: () => 0, partyChars: () => [{ name: 'ソラ', job: 'warrior' }], quest: () => 0, ...extra });
 const hasOf = (list) => (f) => list.includes(f);
@@ -53,18 +54,20 @@ const CH2 = [...C13_KINGDOMS.map((k) => k.start), ...C13D_NEED, ...C13D_LINE];
 const UP14 = (f) => [...UPTO(C13D_ACT0), ...CH2, ...C14A_LINE.slice(0, C14A_LINE.indexOf(f) + 1), ...(C14A_LINE.indexOf(f) >= 1 ? C14A_GIFTS : [])];
 const FILES = ['maps/c14a-flags.js', 'maps/c14a-names.js', 'maps/c14a-rows.js', 'maps/c14a.js', 'data/story-c14.js', 'data/story-c14a.js', 'data/story-c14a-gifts.js', 'data/encounters-c14a-gift.js'].map((f) => `public/js/shared/${f}`)
   .concat(['public/js/client/render/tiles-c14ax.js', 'public/js/client/render/c14a-npc-x.js']);
-let opened = false;
-function openAct() {
-  if (opened) return;
-  opened = true;
-  applyCh14a(SCRIPTS, STORY_SCRIPTS, { title: c14aTitleSteps, open: true });
-}
 async function player(world, name, upto = null, job = 'warrior', extra = []) {
-  openAct();
   const P = await addPlayer(world, name, C13D_ACT0, [...CH2, ...(upto ? UP14(upto) : []), ...extra], job);
   P.c.objective = upto ? objective14a((f) => !!P.c.flags[f]) : C14A_GO_OBJ;
   return P;
 }
+async function join(world, L, M) { // L の 組に M が 入る（近くに いる こと）
+  L.send({ t: 'party', action: 'invite', sid: M.s.id });
+  await tickN(world, 2); L.flushQueue(); M.flushQueue();
+  M.send({ t: 'party', action: 'accept', from: L.s.id });
+  await tickN(world, 2); L.flushQueue(); M.flushQueue();
+  assert.ok([...world.parties.values()].some((q) => q.members.length === 2 && q.leader === L.s.id), '2人の 組');
+}
+const C13D_TOP_MAP = 'c13d_tower_top';
+const openCell = (m) => { for (let y = Math.floor(m.h / 2); y < m.h; y++) for (let x = Math.floor(m.w / 2); x < m.w; x++) if (!isBlocked(m, x, y, () => true) && !m.warpAt.has(y * m.w + x) && !m.triggers.some((t) => x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h)) return { x, y }; return null; };
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const npcBlock = (m, x, y, has) => m.npcs.some((n) => n.solid && condOk(n.show, has) && (n.big ? Math.abs(x + 0.5 - n.x) < 1.5 && y <= Math.floor(n.y) && y >= Math.floor(n.y) - 1 : Math.floor(n.x) === x && Math.floor(n.y) === y));
 function reach(m, starts, has) {
@@ -94,7 +97,7 @@ const nextTo = (r, m, p) => D4.some(([dx, dy]) => r.seen.has((p.y + dy) * m.w + 
 
 // ───── 1 ─────
 test('下じき: 第3章 ＝ c14・始まりは 第2章 クリア・一本の 線に 入れない・しおり「第4部 第3章」・題', () => {
-  assert.equal(PART4_C14A_OPEN, false, '1だんめ: 幕は 閉じた まま');
+  assert.equal(PART4_C14A_OPEN, true, '幕は 開いて いる');
   assert.ok(C14_CHAPTER === 14 && C14_TITLE_TEXT === 'わけあう日' && C14_CHAPTER_TITLE === C14_TITLE_TEXT && C14A_ACT_TITLE === '霧の向こう');
   assert.deepEqual(C14A_TITLE, { chapter: '第3章　わけあう日', act: '第1幕　霧の向こう', end: '第1幕　霧の向こう' });
   assert.equal(C14A_NEED, C13D.act4);
@@ -171,7 +174,6 @@ test('名前の 約束: マップ・決まった 戦い・出現表・曲・宝�
 
 // 台本を ぜんぶ 集める（いろいろな すすみぐあいで）
 function allText() {
-  openAct();
   const S = c14aScripts(c14aTitleSteps, true);
   const out = [];
   const pros = Object.values(GIFT_ROOTS).map((r) => r[0]);
@@ -198,20 +200,12 @@ test('台本の きまり: ひみつ・もとの 作品の 名前を 書かな�
 });
 
 // ───── 4 ─────
-test('閉じた 幕: 第2章を クリアしても 何も かわらない・足した 物は フラグで だけ 出る・今の 町の 人の ことばは 前の まま', () => {
+test('幕の 前: 閉じた 形の 台本は 何も しない・第2章を クリアした だけでは 足した 物は まだ 出ない・今の 町の 人の ことばは 前の まま', () => {
   const a = flagsOf(...UPTO(C13D_ACT0), ...CH2);
   const closed = c14aScripts(c14aTitleSteps, false, Object.fromEntries(['c12c_king', ...GIFT_WRAPPED].map((k) => [k, () => [['say', k, '前の ことば']]])));
   assert.deepEqual(closed.c14a_start_event(ctx(a)), []);
   assert.deepEqual(closed.c14a_fog_event(ctx({ ...a, [C14A.start]: true, ...flagsOf(...C14A_GIFTS) })), []);
   for (const k of ['c12c_king', ...GIFT_WRAPPED]) assert.deepEqual(closed[k](ctx({ ...a, [C14A.start]: true })), [['say', k, '前の ことば']], k);
-  if (!PART4_C14A_OPEN) {
-    assert.equal(c13dAct4Objective(), C13D_END_OBJ);
-    assert.equal(objectiveFromFlags({ flags: a }), C13D_END_OBJ);
-    const c = { objective: C13D_END_OBJ, flags: a };
-    assert.ok(!repairObjective(c) && c.objective === C13D_END_OBJ);
-    assert.deepEqual(CH14_PROGRESS, []);
-    for (const t of C14A_OBJ_ALL) assert.ok(!KNOWN_OBJECTIVES.has(t), t);
-  }
   const lake = MAPS[C14A_LAKE], h = (f) => !!a[f];
   for (const p of LAKE_POS14A.stands) assert.equal(effectiveTile(lake, p.x, p.y, h), T.GRASS, '石の 台は まだ 見えない');
   for (const p of LAKE_POS14A.path) assert.equal(effectiveTile(lake, p.x, p.y, h), T.C13D_MIST, '霧の まま');
@@ -224,7 +218,9 @@ test('閉じた 幕: 第2章を クリアしても 何も かわらない・足�
 test('目標: 開くと「空っぽの谷へ（続きは…）」が なおる・おみやげの 残り 15とおり・行き先と ひとこと', () => {
   const T13 = ch13Tables(C13_KINGDOMS.map((k) => ({ ...k, open: true })), true, true);
   const T14 = ch14Tables(true);
-  assert.equal(c13dAct4Objective(true), C14A_GO_OBJ);
+  assert.ok(c13dAct4Objective(true) === C14A_GO_OBJ && c13dAct4Objective() === C14A_GO_OBJ && c13dAct4Objective(false) === C13D_END_OBJ);
+  assert.deepEqual(ch14Tables().progress.map(([, t]) => t), T14.progress.map(([, t]) => t), '本体も 開いた 形');
+  assert.ok(C14A_OBJ_ALL.every((t) => KNOWN_OBJECTIVES.has(t)) && !KNOWN_OBJECTIVES.has(C13D_END_OBJ), '前の 文は 本体でも 知らない 文');
   assert.ok(!T13.progress.some(([, t]) => t === C13D_END_OBJ) && !T13.targets[C13D_END_OBJ] && !T13.talk[C13D_END_OBJ], '前の 文は 知らない 文に なる（repairObjective が なおす）');
   assert.deepEqual(ch14Tables(false), { progress: [], targets: {}, talk: {} });
   const P = [...T13.progress, ...T14.progress];
@@ -255,6 +251,77 @@ test('目標: 開くと「空っぽの谷へ（続きは…）」が なおる�
     }
     for (const k of ['self', 'bold', 'kind', 'kid']) assert.ok([...(T14.talk[t]?.[k] || '')].length >= 9, `${t} ${k} は 9字 いじょう`);
   }
+});
+
+// ───── 5の2（開いた あと・だれが どこに いても）─────
+async function relogin(world, P) { // 閉じて、開き直す
+  world.leaveWorld(P.bot.s);
+  const bot = new Bot(world, P.bot.name);
+  await bot.login();
+  bot.send({ t: 'play', id: P.c.id });
+  await bot.settle();
+  bot.s.repelUntil = 1e15;
+  return bot;
+}
+test('開いた あとの 目標: 前の 章の とちゅうの 人は かわらない・待って いた 人は どこに いても なおる・仲間だけ 先に 進んだ 人は 自分の 物語の まま', async () => {
+  // 1 前の 章を 終えて いない 人（第1部 〜 第4部 第2章の どこでも）
+  const ALL = [...UPTO(C13D_ACT0), ...CH2];
+  const mine = new Set([...C14A_OBJ_ALL, C14A_GO_OBJ]);
+  for (let n = 1; n < ALL.length; n++) {
+    const c = { flags: flagsOf(...ALL.slice(0, n)) };
+    if (c.flags[C14A_NEED]) continue;
+    const t = objectiveFromFlags(c);
+    assert.ok(!mine.has(t), `${ALL[n - 1]}: ${t}`);
+    c.objective = t;
+    repairObjective(c);
+    assert.equal(c.objective, t, ALL[n - 1]);
+  }
+  // 2 終えて「空っぽの谷へ（続きはアップデートで！）」で 待って いた 人: どの マップで やめて いても、開き直すと 次の 目標
+  const world = fixedWorld(14050);
+  for (const [name, map, x, y] of [['ソラ', C14A_LAKE, 27, 38], ['ハナ', C13D_TOP_MAP, null], ['リク', 'c13c_town', null], ['ユイ', 'overworld', null]]) {
+    const P = await player(world, name, null, 'warrior', [SKY_FLAG]);
+    P.c.objective = C13D_END_OBJ;
+    const m = MAPS[map], at = x ? { x, y } : openCell(m);
+    await place(P.bot, map, at.x, at.y, 'down', {});
+    P.c.objective = C13D_END_OBJ;
+    const b = await relogin(world, P);
+    assert.ok(P.c.objective === C14A_GO_OBJ || (map === C14A_LAKE && P.c.flags[C14A.start]), `${map}: ${P.c.objective}`);
+    assert.ok(P.c.flags[C14A_NEED] && storyPlace(P.c).chapterClear, '第2章 クリアの まま');
+    assert.equal(b.s.map, map);
+  }
+  // 3 リーダーだけ 先に 進んだ（いっしょに 歩いて 谷の 村まで 来た 人）
+  const A = await player(world, 'パパ', C14A.child, 'warrior', [SKY_FLAG]);
+  const B = await addPlayer(world, 'ママ', C13D_ACT0, [...CH2.slice(0, -2), SKY_FLAG]); // 第2章の とちゅう
+  const mineB = B.c.objective, flagsB = Object.keys(B.c.flags).filter((f) => f.startsWith('c1')).sort();
+  assert.ok(!mine.has(mineB), mineB);
+  await place(B.bot, C14A_LAKE, 27, 38, 'down', {});
+  await place(A.bot, C14A_LAKE, 28, 38, 'down', {});
+  await join(world, A.bot, B.bot);
+  await place(A.bot, C14A_MAP.town, 20, 24, 'up', { bots: [B.bot] });
+  await place(B.bot, C14A_MAP.town, 21, 24, 'up', { bots: [A.bot] });
+  await walkTo(A.bot, 22, 30, { bots: [B.bot] });
+  assert.equal(A.c.objective, C14A_OBJ.child);
+  B.bot.send({ t: 'party', action: 'leave' });
+  await tickN(world, 3); A.bot.flushQueue(); B.bot.flushQueue();
+  assert.equal(B.c.objective, mineB, 'ぬけても 自分の 目標');
+  assert.deepEqual(Object.keys(B.c.flags).filter((f) => f.startsWith('c1')).sort(), flagsB, '自分の 物語は 進まない');
+  // ひとりに なっても 帰れる（谷の 村 → 道 → 湖の 北がわ）・第3章の 場面は 始まらない
+  const own = (f) => !!B.c.flags[f];
+  for (const [id, from, to] of [[C14A_MAP.town, { x: 21, y: 24 }, TOWN_POS14A.north[0]], [C14A_MAP.road, ROAD_POS14A.townBack, ROAD_POS14A.north[0]], [C14A_LAKE, LAKE_POS14A.back, LAKE_POS13D.view]]) assert.ok(seenAt(reach(MAPS[id], [from], own), MAPS[id], to), `${id} から 帰れる`);
+  assert.equal(B.bot.s.map, C14A_LAKE, '自分の 冒険の 場所へ もどる（組に 入る 前の 所）');
+  await walkTo(B.bot, LAKE_POS13D.view.x, LAKE_POS13D.view.y, {});
+  await walkTo(B.bot, LAKE_POS13D.view.x + 1, LAKE_POS13D.view.y, {}); // 場面 0 の マス
+  assert.ok(!B.c.flags[C14A.child] && !B.c.flags[C14A.start]);
+  const b2 = await relogin(world, B);
+  assert.equal(B.c.objective, mineB, '開き直しても');
+  // 4 先に 進んだ 人が、前の 章の リーダーの 組に 入って、ぬけた
+  await place(A.bot, C14A_LAKE, 27, 38, 'down', {});
+  await place(b2, C14A_LAKE, 28, 38, 'down', {});
+  await join(world, b2, A.bot);
+  A.bot.send({ t: 'party', action: 'leave' });
+  await tickN(world, 3);
+  await relogin(world, A);
+  assert.equal(A.c.objective, C14A_OBJ.child, '先に 進んだ 人の 目標も そのまま');
 });
 
 // ───── 6 ─────
@@ -313,7 +380,6 @@ test('どの マップも とける・1マス はばの 曲がりかどが な�
 
 // ───── 7 ─────
 test('村の「顔」: 長い 食卓の 文は 18・家の 中と 外の 物は 20いじょう・どれも 台本が あって 文が ちがう・夜は かわる・はじめは だれも いない', () => {
-  openAct();
   const m = MAPS[C14A_MAP.town];
   assert.equal(new Set(TABLE_TALK_14A).size, 18);
   assert.ok(THINGS_14A.length >= 20, `${THINGS_14A.length}`);
