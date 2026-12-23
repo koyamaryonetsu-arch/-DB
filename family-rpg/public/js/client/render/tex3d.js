@@ -2,6 +2,7 @@
 // ・タイルの え を 1まいに ならべた「アトラス」
 // ・かべの よこ・うえ、やま、はし など 3D だけで つかう え
 // ・つぼ・さく・かんばん など たてて みせる「もの」の え（せなかは とうめい）
+import { TMAP_EXTRA } from './tiles-tmap.js';
 import { T } from '../../shared/tiles.js';
 import { tileCanvas } from './tiles.js';
 import { Painter, prand, makeCanvas, ctxOf, shade } from './pixel.js';
@@ -73,6 +74,7 @@ function noise(p, base, dots, seed, n = 10) {
 
 // 3D だけの え（16×16）
 const EXTRA = {
+  ...TMAP_EXTRA, // 第142回 T: 宝の地図の 階段
   rock_top: (p, v) => noise(p, C.rock, [C.rockD, C.rockL], v * 7 + 1, 14),
   snow_top: (p, v) => { noise(p, C.snow, [C.snowD, '#ffffff'], v * 5 + 2, 10); p.set(3, 12, C.rockL); p.set(11, 4, C.rockL); },
   rock_side: (p, v) => {

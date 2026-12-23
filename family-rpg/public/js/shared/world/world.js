@@ -42,7 +42,7 @@ import { CH1_CLEAR_OBJECTIVE } from '../data/story.js';
 import { upgradeSave, repairChar } from './save.js';
 import { exportCode, parseCode, importChar } from './transfer.js';
 import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js';
-import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js';
+import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates, noteTreasureMove, treasureOnPlay, checkTreasureNote } from './treasure.js';
 import { isNightFor, timeFlag, fracFor } from './clock.js';
 import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js';
 import { walkSteps } from './perks.js';
@@ -565,6 +565,7 @@ export class GameWorld {
     s.y = pos.y;
     s.dir = pos.dir || 'down';
     s.inWorld = true;
+    treasureOnPlay(this, s, c.pos); // 第142回 T: 宝の地図を ほかの 地方へ 移す（1回だけ）・洞窟の 中で 終わった 人
     // 第92回 A班: さかさのピラミッドで 場所と 向きが 食いちがったら、さいごに ふんだ 台へ（world/c9c-steps.js）
     c9cOnPlay(this, s);
     // 第95回 A班: 水鏡の うら・氷の 下の 道で 回線が 切れて もどった → 階の 入口・部屋の 入口（world/c10b-steps.js）
@@ -851,6 +852,7 @@ export class GameWorld {
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
+    noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
     notePyramidMove(this, s, mapId);
     // 第92回 A班: さかさのピラミッドの 向きは 階を かわると ふつうに もどる（world/c9c-steps.js）
@@ -1298,6 +1300,7 @@ export class GameWorld {
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
       // 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
       if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
+      if (s.char?.tmNote) checkTreasureNote(this, s); // 第142回 T: 宝の地図の 場所を 移した 知らせ
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);
       // さそわれて 来ていた 人が ひとりに なった → 自分の 冒険の 場所へ
