@@ -68,9 +68,8 @@ test('くろい 服も くろい かたまりに ならない（まえ姿の 体
 });
 
 test('よろい・ローブの 職業の 服には かからない', () => {
-  for (const j of ['mage', 'priest']) assert.ok(!paintHero({}, j, undefined, 'down', 0, 8).parts.includes('deco'), j);
   // 係 A の 服の 職業は hero-fine-regal.js が かく（wearKit は よばれない）
-  for (const job of ['paladin', 'loto_hero', 'weather_god']) assert.ok(regalOn({ job, worn: true }), job);
+  for (const job of ['mage', 'priest', 'paladin', 'loto_hero', 'weather_god']) assert.ok(regalOn({ job, worn: true }), job);
 });
 
 test('超級・上級・はじめの 職業: 男女・4方向・歩く 時も かける', () => {
