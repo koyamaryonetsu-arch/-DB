@@ -5,7 +5,7 @@ import { el, esc } from './dom.js';
 import { Counter } from './counter.js';
 import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
-import { previewCache } from '../render/hero.js';
+import { heroPreview } from '../render/hero-preview.js';
 import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js';
 import { shownEquip } from '../../shared/look-equip.js';
 
@@ -30,25 +30,22 @@ function previewBox(game) {
       el('div', { class: 'salon-col' }, el('div', { class: 'small muted', text: '今' }), now),
       el('div', { class: 'salon-col main' }, el('div', { class: 'small gold', text: '変えたあと' }), big)),
     label, fee, note);
-  const cache = previewCache(24);
-  const sprite = (look, dir, f) => {
-    const me = game.me;
-    const eq = me.equip ? { ...shownEquip(me), head: null } : undefined;
-    return cache(look, me.job, eq, dir, f, 8);
-  };
+  const live = heroPreview(96);
   let t = 0;
   const S = { draft: null, current: null };
   const draw = () => {
     if (!S.draft) return;
-    const dir = DIRS[Math.floor(t / 4) % 4], f = t % 2;
+    const dir = DIRS[Math.floor(t / 26) % 4];
+    const me = game.me;
+    const eq = me.equip ? { ...shownEquip(me), head: null } : undefined;
     for (const [cv, look] of [[big, S.draft], [now, S.current]]) {
       const x = cv.getContext('2d');
       x.clearRect(0, 0, cv.width, cv.height);
       x.imageSmoothingEnabled = false;
-      x.drawImage(sprite(look, cv === big ? dir : 'down', f), 0, 0);
+      live.draw(x, { look, job: me.job, eq, dir: cv === big ? dir : 'down', key: cv === big ? 'after' : 'now' });
     }
   };
-  const timer = setInterval(() => { t++; draw(); }, 320);
+  const timer = setInterval(() => { t++; draw(); }, 50);
   return {
     box,
     set(draft, current) {

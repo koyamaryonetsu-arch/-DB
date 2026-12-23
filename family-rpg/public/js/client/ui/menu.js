@@ -55,7 +55,7 @@ import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges
 import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js';
 import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
-import { previewCache } from '../render/hero.js';
+import { heroPreview } from '../render/hero-preview.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
@@ -1912,15 +1912,17 @@ export class FieldMenu {
 
   // 見本（まえ と よこ）。eq … 見せる 装備
   lookPreview(c, eq, cls = '') {
-    const cache = this.lookCache || (this.lookCache = previewCache(24));
+    const live = this.lookLive || (this.lookLive = heroPreview(64));
     const row = el('div', { class: `look-pv ${cls}` });
     for (const dir of ['down', 'left']) {
-      const sp = cache(c.look, c.job, eq, dir, 0, 8);
-      const cv = el('canvas', { class: 'look-big', width: sp.width, height: sp.height });
+      const cv = el('canvas', { class: 'look-big', width: 128, height: 168 });
       const x = cv.getContext('2d');
       x.imageSmoothingEnabled = false;
-      x.drawImage(sp, 0, 0);
+      const draw = () => { x.clearRect(0, 0, 128, 168); live.draw(x, { look: c.look, job: c.job, eq, dir }); };
+      draw();
       row.append(cv);
+      // 立って 息を する・まばたき（画面から きえたら とめる）
+      const timer = setInterval(() => { if (cv.isConnected) draw(); else clearInterval(timer); }, 60);
     }
     return row;
   }

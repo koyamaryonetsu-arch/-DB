@@ -9,6 +9,7 @@ import { vehicleCanvas } from '../render/vehicle-art.js';
 import { heroLookKey } from '../render/hero.js';
 import { equipKey } from '../render/chars.js';
 import { playerSprite } from '../field.js';
+import { heroPreview } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
 import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js';
 
@@ -42,17 +43,18 @@ export function vehiclePreview(game) {
   const nt = el('div', { class: 'nt', text: RIDE_NOTE });
   const box = el('div', { class: 'veh-pv' }, cv, nm, ds, nt);
   let id = null, t = 0;
+  const live = heroPreview(40);
   const draw = () => {
     const me = game.me;
     if (!me) return;
     const eq = shownEquip(me);
-    const dir = DIRS[Math.floor(t / 6) % 4];
+    const dir = DIRS[Math.floor(t / 14) % 4];
     const x = cv.getContext('2d');
     x.clearRect(0, 0, cv.width, cv.height);
     x.imageSmoothingEnabled = false;
     const key = `${heroLookKey(me.look)}:${me.job}:${equipKey(eq, me.job)}`;
-    const c = id ? vehicleCanvas(id, key, (d, f) => playerSprite(me.look, me.job, d, f, eq), dir, t % 3)
-      : playerSprite(me.look, me.job, dir, t % 2, eq);
+    const c = id ? vehicleCanvas(id, key, (d, f) => playerSprite(me.look, me.job, d, f, eq), dir, Math.floor((t * 60) / 140) % 3)
+      : playerSprite(me.look, me.job, dir, 0, eq);
     if (!c) return;
     // res 4 の 絵を 1せかいドット＝3がめんドット で（はみ出す 時は ちぢめる）
     let k = 3 / (c.res || 4);
@@ -62,9 +64,14 @@ export function vehiclePreview(game) {
     x.beginPath();
     x.ellipse(cv.width / 2, cv.height - 14, Math.max(14, w * 0.36), 5, 0, 0, Math.PI * 2);
     x.fill();
+    if (!id) {
+      // のらない: 自分の 足で 歩く（なめらかに）
+      live.draw(x, { look: me.look, job: me.job, eq, dir, moving: true, res: 4, k, x: Math.round((cv.width - w) / 2), y: Math.round(cv.height - 12 - h + 4.5) });
+      return;
+    }
     x.drawImage(c, Math.round((cv.width - w) / 2), Math.round(cv.height - 12 - h + 3 * 3 / 2), Math.round(w), Math.round(h));
   };
-  const timer = setInterval(() => { t++; draw(); }, 140);
+  const timer = setInterval(() => { t++; draw(); }, 60);
   return {
     box,
     set(v) {
