@@ -16,13 +16,15 @@ const GIGA_K = 1.8; // battle-c8c.js と おなじ
 export function monState(c) {
   if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return fineOf(sp) ? { sp, k: 1 } : null; }
   if (c.mad12b && c.alive) { const sp = `${c.species}_mad`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  // 第4部 第3章 第1幕: 笛吹きフエフキンの 曲ごとの 構え「c14a_piper~march」・〜lull・〜dance
+  if (c.song14 && c.alive) { const sp = `${c.species}~${c.song14}`; return fineOf(sp) ? { sp, k: 1 } : null; }
   if (c.giga && fineOf(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }
 // 先に たのむ 絵の 名前。人の 絵に なる 敵（鏡のうつし身）は なし
 export const monNames = (list) => list.filter((c) => !c.mirror && !(c.person && c.look)).map((c) => monState(c)?.sp || battleArt(c.species));
 // とちゅうで 出る 物（水のろう・おこった うつぼ）: 1まい目だけ 先に
-export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : [])))];
+export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : c.c14aKind === 'piper' ? ['march', 'lull', 'dance'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : [])))];
 
 // 人（look・職業・見た目装備）の こまかい 絵（正面）。魔物の 仲間は こまかい 魔物の 絵。出せない 時は これまでの 絵
 const OLD_RES = 10, SHOW = 4;

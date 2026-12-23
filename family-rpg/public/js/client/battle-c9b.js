@@ -45,6 +45,8 @@ import { c13bSprite, c13bDraw, c13bPresent, c13bNoteDawn } from './battle-c13b.j
 import { c13cSprite, c13cDraw, c13cPresent, c13cNoteBoots } from './battle-c13c.js';
 // 第4部 第2章 第4幕: ポケット団・ほしがりの影（battle-c13d.js。C13D_SCREEN_ANIMS・C13D_ALLY_FX・C13D_SFX は client/battle-ch4・battle.js）
 import { c13dSprite, c13dDraw, c13dPresent } from './battle-c13d.js';
+// 第4部 第3章 第1幕: ガブロク・フエフキン（battle-c14a.js。技の 絵は render/skfx-m4.js）
+import { c14aDraw, c14aPresent } from './battle-c14a.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -245,6 +247,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c13cDraw(scene, x, m, c, px, py, w, h, base);
   // 第4部 第2章 第4幕: 道具を 持った 人・手を のばした 影と 取りもどす ゲージの しるし（battle-c13d.js）
   c13dDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第3章 第1幕: 耳を すませた ガブロク・今 吹いて いる 曲の しるし（battle-c14a.js）
+  c14aDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -360,6 +364,8 @@ export function c9bPresent(scene, ev) {
   c13cPresent(scene, ev);
   // 第4部 第2章 第4幕（battle-c13d.js）
   c13dPresent(scene, ev);
+  // 第4部 第3章 第1幕（battle-c14a.js）
+  c14aPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────

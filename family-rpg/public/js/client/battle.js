@@ -1726,7 +1726,7 @@ export class BattleScene {
     const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
-    const foeK = !k1 && ev.t === 'act' && actor?.side === 'enemy' && ev.ability && !ev.axAnim && MONSTERS[actor.species]?.nushi ? foeDef(ev.ability) : null;
+    const foeK = !k1 && ev.t === 'act' && actor?.side === 'enemy' && ev.ability && !ev.axAnim ? foeDef(ev.fxAs || ev.ability, !!MONSTERS[actor.species]?.nushi) : null;
     const foeAt = foeK && this.center(actor);
     if (foeAt) {
       const per = new Map(), hurt = allyTargets.length > 0;

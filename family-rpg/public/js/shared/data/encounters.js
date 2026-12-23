@@ -66,6 +66,8 @@ import { ENCOUNTERS_C13B, FIXED_C13B, ZONE_BG_C13B } from './encounters-c13b.js'
 import { ENCOUNTERS_C13C, FIXED_C13C, ZONE_BG_C13C } from './encounters-c13c.js';
 // 第4部 第2章 第4幕（B班。encounters-c13d.js）
 import { ENCOUNTERS_C13D, FIXED_C13D, ZONE_BG_C13D } from './encounters-c13d.js';
+// 第4部 第3章 第1幕（B班。encounters-c14a.js）
+import { ENCOUNTERS_C14A, FIXED_C14A, ZONE_BG_C14A } from './encounters-c14a.js';
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -324,6 +326,10 @@ Object.assign(ZONE_BG, ZONE_BG_C13C);
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C13D);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C13D);
 Object.assign(ZONE_BG, ZONE_BG_C13D);
+// 第4部 第3章 第1幕「霧の向こう」の 魔物・ガブロク・フエフキン（encounters-c14a.js）
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C14A);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C14A);
+Object.assign(ZONE_BG, ZONE_BG_C14A);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

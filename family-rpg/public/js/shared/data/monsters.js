@@ -78,6 +78,8 @@ import { MONSTERS_C13B, addC13bHidden } from './monsters-c13b.js';
 import { MONSTERS_C13C, addC13cHidden } from './monsters-c13c.js';
 // 第4部 第2章 第4幕「四つの王の約束」（B班。monsters-c13d.js）
 import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js';
+// 第4部 第3章 第1幕「霧の向こう」（B班。monsters-c14a.js）
+import { MONSTERS_C14A, addC14aHidden } from './monsters-c14a.js';
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
 // 職業クエスト 2.0: クエストだけの ボス 6体（数えない 形。jq-monsters.js）
@@ -404,6 +406,9 @@ addC13cHidden(MONSTERS);
 // 第4部 第2章 第4幕「四つの王の約束」の 魔物・ポケット団・ほしがりの影（monsters-c13d.js。湖へ にげる えは 数えない 形）
 Object.assign(MONSTERS, MONSTERS_C13D);
 addC13dHidden(MONSTERS);
+// 第4部 第3章 第1幕「霧の向こう」の 魔物・ガブロク・フエフキン（monsters-c14a.js。ガブロクが 呼ぶ 子ネズミは 数えない 形）
+Object.assign(MONSTERS, MONSTERS_C14A);
+addC14aHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
 addQvHidden(MONSTERS);
 // 職業クエスト 2.0: クエストだけの ボス（数えない 形。jq-monsters.js）
