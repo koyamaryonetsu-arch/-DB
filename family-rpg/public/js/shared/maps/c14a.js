@@ -91,12 +91,12 @@ const finish = (m) => { m.gateAt = new Map(m.gates.map((g) => [g.y * m.w + g.x, 
 const act = (m, x, y, script, show) => m.actions.push({ x, y, script, ...(show ? { show } : {}) });
 
 // ───── 谷の 道（フィールド）─────
-const ROAD_LEGEND = { M: T.MOUNTAIN, F: T.C13D_MIST, '.': T.GRASS, ',': T.FLOWERS, '"': T.TALLGRASS, '=': T.DIRT, m: T.C14A_MILE, p: T.C14A_POST4, b: T.C14A_BENCH, c: T.GRASS };
+const ROAD_LEGEND = { M: T.C14A_CLIFF, F: T.C14A_MIST, '.': T.C14A_GRASS, ',': T.C14A_FLOWER, '"': T.C14A_TALLGRASS, '=': T.C14A_ROAD, m: T.C14A_MARKER, p: T.C14AX_POST4, b: T.C14AX_SEAT, c: T.C14A_GRASS };
 const ROAD_WALK = new Set(['.', ',', '"', '=', 'c']);
 function buildRoad() {
   const rows = ROAD_ROWS14A;
   const t = parseRows16(rows, ROAD_LEGEND);
-  const m = base(C14A_MAP.road, C14A_ROAD_NAME, 'field', t, { bgm: C14A_TRACKS.road, ground: T.GRASS });
+  const m = base(C14A_MAP.road, C14A_ROAD_NAME, 'field', t, { bgm: C14A_TRACKS.road, ground: T.C14A_GRASS });
   const P = ROAD_POS14A;
   for (const p of P.north) warp(m, p, C14A_LAKE, { x: LAKE_POS14A.back.x + (p.x - P.north[0].x), y: LAKE_POS14A.back.y }, 'up');
   for (const p of P.south) warp(m, p, C14A_MAP.town, { x: TOWN_POS14A.arrive.x + (p.x - P.south[0].x), y: TOWN_POS14A.arrive.y }, 'down');
@@ -112,11 +112,12 @@ function buildRoad() {
 }
 
 // ───── 谷の 村 ─────
-const BIG = [[T.C14A_BIG_00, T.C14A_BIG_10, T.C14A_BIG_20], [T.C14A_BIG_01, T.C14A_BIG_11, T.C14A_BIG_21], [T.C14A_BIG_02, T.C14A_BIG_12, T.C14A_BIG_22]];
+const BIG = [[T.C14A_BIG_NW, T.C14A_BIG_NE], [T.C14A_BIG_SW, T.C14A_BIG_SE]];
 const TOWN_LEGEND = {
-  n: T.C14A_TABLE, N: T.C14A_TABLE_WET, i: T.CHAIR, G: T.C14A_BIG_11, F: T.C13D_MIST, P: T.C14A_HEIGHT, x: T.C14A_TOYS, u: T.C14A_UMBRELLA,
-  z: T.C14A_WASH, y: T.C14A_STOOL, j: T.C14A_CLOTH, a: T.C14A_APRON, v: T.C14A_LOOM, q: T.C14A_MIRROR, e: T.C14A_BELL, g: T.C14A_LETTERS, s: T.SIGN,
-  K: T.C14A_STORE_OUT, d: T.C14A_DOOR, A: T.C13A_STALL, c: T.GRASS,
+  '.': T.C14A_GRASS, ',': T.C14A_FLOWER, '=': T.C14A_ROAD, ':': T.C14A_PAVE, '@': T.C14A_PAVE_MARK, W: T.C14A_HOUSE, X: T.C14A_HOUSE_WIN, _: T.C14A_WOOD, D: T.DOOR,
+  '<': T.C14A_TABLE_L, '-': T.C14A_TABLE, '>': T.C14A_TABLE_R, N: T.C14A_TABLE_WET, i: T.C14A_BENCH, G: T.C14A_BIG_NW, F: T.C14A_MIST,
+  S: T.C14A_CUPBOARD, h: T.C14A_PLATES, j: T.C14A_LINE, '*': T.C14A_FLOWERBED, w: T.C14A_WELL, s: T.SIGN, b: T.C14A_CRATES, K: T.C14AX_STORE_OUT, d: T.C14A_GATE, A: T.C13A_STALL,
+  P: T.C14AX_HEIGHT, x: T.C14AX_TOYS, u: T.C14AX_UMBRELLA, z: T.C14AX_WASH, y: T.C14AX_STOOL, a: T.C14AX_APRON, v: T.C14AX_LOOM, q: T.C14AX_MIRROR, e: T.C14AX_BELL, g: T.C14AX_LETTERS, c: T.C14A_GRASS,
 };
 const CHILD_HERE = { all: [C14A.child], not: [C14A.act1] };
 const AFTER_CHILD = { all: [C14A.child] };
@@ -125,11 +126,9 @@ function buildTown() {
   const rows = TOWN_ROWS14A;
   const t = parseRows16(rows, TOWN_LEGEND);
   const P = TOWN_POS14A;
-  // 大皿の 台（3×3）
-  for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) t.tiles[(P.big.y + y) * t.w + P.big.x + x] = BIG[y][x];
-  // 大倉の 前の 荷物（屋台の 木箱）
-  for (const q of cells14a(rows, 'x')) if (q.y > 30) t.tiles[q.y * t.w + q.x] = T.C14A_BOX;
-  const m = base(C14A_MAP.town, C14A_TOWN_NAME, 'town', t, { bgm: C14A_TRACKS.town, ground: T.GRASS });
+  // 大皿の 台（2×2）
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) t.tiles[(P.big.y + y) * t.w + P.big.x + x] = BIG[y][x];
+  const m = base(C14A_MAP.town, C14A_TOWN_NAME, 'town', t, { bgm: C14A_TRACKS.town, ground: T.C14A_GRASS });
   for (const p of P.north) warp(m, p, C14A_MAP.road, { x: ROAD_POS14A.townBack.x + Math.min(1, p.x - P.north[0].x), y: ROAD_POS14A.townBack.y }, 'up');
   for (const p of P.storeDoor) {
     m.gates.push({ x: p.x, y: p.y, open: T.DOOR, flag: C14A.child });
@@ -137,43 +136,47 @@ function buildTown() {
     warp(m, p, C14A_MAP.store1, STORE_POS14A[0].arrive, 'up', AFTER_CHILD);
   }
   putChests(m, rows);
-  // 長い 食卓（2マスごとに ちがう 文 … data/story-c14a.js の TABLE_TALK）
+  // 長い 食卓（3マスごとに ちがう 文 … data/story-c14a.js の TABLE_TALK。いすの 方からも しらべられる）
   const special = new Set([P.wet, P.lamp, P.bowl].map((p) => p.y * m.w + p.x));
-  for (const tb of TABLES14A) for (let y = tb.y0; y <= tb.y1; y++) for (let x = tb.x0; x <= tb.x1; x++) {
-    if (special.has(y * m.w + x)) continue;
-    const i = (tb.x0 > 20 ? 9 : 0) + Math.min(8, Math.floor((y - tb.y0) / 2));
-    act(m, x, y, `c14a_table${i + 1}`);
-    // 夜の 食卓の あと: 南の 席の お皿は、よごれた まま
-    if (y >= 20) m.gates.push({ x, y, open: T.C14A_TABLE_USED, flag: C14A.act1 });
-  }
-  m.gates.push({ x: P.wet.x, y: P.wet.y, open: T.C14A_TABLE, flag: C14A.child });
+  TABLES14A.forEach((tb, row) => {
+    for (let x = tb.x0; x <= tb.x1; x++) {
+      const id = `c14a_table${row * 6 + Math.min(5, Math.floor((x - tb.x0) / 3)) + 1}`;
+      for (const y of [tb.y - 1, tb.y, tb.y + 1]) if (!special.has(y * m.w + x) && (y === tb.y || at(rows)(x, y) === 'i')) act(m, x, y, id);
+      // 夜の 食卓の あと: いちばん 南の 食卓の お皿は、よごれた まま
+      if (row === 2 && !special.has(tb.y * m.w + x) && x > tb.x0 + 2 && x < tb.x1 - 2) m.gates.push({ x, y: tb.y, open: T.C14AX_TABLE_USED, flag: C14A.act1 });
+    }
+  });
+  // ぬれた お皿 → 半分この パンと スープ（場面 3 の あと）
+  m.gates.push({ x: P.wet.x, y: P.wet.y, open: T.C14A_TABLE_SHARE, flag: C14A.child });
   act(m, P.wet.x, P.wet.y, 'c14a_wet');
-  m.gates.push({ x: P.lamp.x, y: P.lamp.y, open: T.C14A_TABLE_LAMP, flag: C14A.child });
-  act(m, P.lamp.x, P.lamp.y, 'c14a_table8', { not: [C14A.child] });
+  m.gates.push({ x: P.lamp.x, y: P.lamp.y, open: T.C14AX_TABLE_LAMP, flag: C14A.child });
+  act(m, P.lamp.x, P.lamp.y, 'c14a_table15', { not: [C14A.child] });
   act(m, P.lamp.x, P.lamp.y, 'c14a_lampseat', AFTER_CHILD);
-  m.gates.push({ x: P.bowl.x, y: P.bowl.y, open: T.C14A_TABLE_BOWL, flag: C14A.act1 });
-  act(m, P.bowl.x, P.bowl.y, 'c14a_table18', { not: [C14A.act1] });
+  m.gates.push({ x: P.bowl.x, y: P.bowl.y, open: T.C14AX_TABLE_BOWL, flag: C14A.act1 });
+  act(m, P.bowl.x, P.bowl.y, 'c14a_table17', { not: [C14A.act1] });
   act(m, P.bowl.x, P.bowl.y, 'c14a_bowl', AFTER);
   // 大皿の 台・谷の おくの 霧
-  for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) act(m, P.big.x + x, P.big.y + y, 'c14a_big');
-  for (const p of P.mist) for (const y of [41, 42]) act(m, p.x, y, 'c14a_deep');
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) act(m, P.big.x + x, P.big.y + y, 'c14a_big');
+  for (const p of P.mist) act(m, p.x, p.y, 'c14a_deep');
   // 外の 物
-  for (const [ch, k] of [['w', 'well'], ['g', 'letters'], ['s', 'sign']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, `c14a_x_${k}`);
+  for (const [ch, k] of [['w', 'well'], ['g', 'letters'], ['s', 'sign'], ['j', 'cloth'], ['*', 'flower'], ['h', 'stack'], ['X', 'window']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, `c14a_x_${k}`);
   for (const q of cells14a(rows, 'e')) act(m, q.x, q.y, 'c14a_bell');
   // 家の 中の 物（家ごと）
   const H = HOUSE_POS14A;
   const inHouse = (id, list) => { for (const [dx, dy, s] of list) act(m, H[id].x + dx, H[id].y + dy, s.startsWith('c14a_') ? s : `c14a_x_${s}`); };
-  inHouse('pot', [[1, 1, 'stove'], [2, 1, 'pots'], [3, 1, 'pots'], [6, 1, 'jars'], [1, 4, 'soap2']].filter((r) => r[2] !== 'soap2'));
+  inHouse('pot', [[1, 1, 'stove'], [2, 1, 'pots'], [3, 1, 'pots'], [6, 1, 'jars']]);
   inHouse('kids', [[1, 1, 'kidbed'], [2, 1, 'kidbed'], [6, 1, 'height'], [6, 4, 'toys'], [1, 4, 'blocks']]);
   inHouse('book', [[1, 1, 'book'], [2, 1, 'book'], [6, 1, 'desk'], [3, 0, 'picture'], [5, 0, 'calendar'], [1, 4, 'shelf']]);
   inHouse('inn', [[1, 1, 'c14a_bed'], [2, 1, 'c14a_bed'], [5, 1, 'c14a_bed'], [6, 1, 'c14a_bed'], [6, 4, 'umbrella']]);
-  inHouse('wash', [[1, 1, 'basin'], [2, 1, 'basin'], [1, 2, 'stool'], [5, 1, 'cloth'], [6, 1, 'cloth'], [1, 4, 'soap']]);
-  inHouse('cloth', [[1, 1, 'apron'], [2, 1, 'apron'], [3, 1, 'apron'], [6, 1, 'loom'], [6, 4, 'mirror']]);
+  inHouse('wash', [[1, 1, 'basin'], [2, 1, 'soap'], [1, 2, 'stool'], [5, 1, 'cupboard'], [6, 1, 'cupboard']]);
+  inHouse('cloth', [[1, 0, 'apron'], [2, 0, 'apron'], [3, 0, 'apron'], [6, 1, 'loom'], [6, 4, 'mirror']]);
   // 戸の わきの かべ（かぎが ない）
   for (const h of Object.values(H)) act(m, h.x + 2, h.y + 5, 'c14a_x_door');
   // 人（ひとりの 子に 会うまでは、だれも いない）
-  m.npcs.push(npc('c14a_owan', C14A_CHILD, [P.child.x, P.child.y], C14A_ART.child, 'c14a_owan', { dir: 'right', show: CHILD_HERE }));
-  m.npcs.push(npc('c14a_apronseat', 'たたんだエプロン', [P.child.x, P.child.y], 'c14a_apron', 'c14a_apronseat', { dir: 'down', show: AFTER }));
+  const owan = npc('c14a_owan', C14A_CHILD, [P.child.x, P.child.y], C14A_ART.child, 'c14a_owan', { dir: 'up', show: CHILD_HERE });
+  owan.deco = true; // 足もとの 影を かかない（client/field.js）
+  m.npcs.push(owan);
+  m.npcs.push(npc('c14a_apronseat', 'たたんだエプロン', [P.child.x, P.child.y], 'c14ax_apron', 'c14a_apronseat', { dir: 'down', show: AFTER }));
   m.npcs.push(npc('c14a_ratman', C14A_RAT, [P.rat.x, P.rat.y], C14A_ART.rat, 'c14a_ratman', { dir: 'left', show: { all: [C14A.rat] } }));
   for (const [k, id] of [['boss', 'c14a_musa'], ['mate', 'c14a_koji'], ['cat', 'c14a_nyan']]) {
     m.npcs.push(npc(id, C13D_GANG_NAMES[k], [P.gang[k].x, P.gang[k].y], C13D_GANG_ART[k], id, { dir: k === 'cat' ? 'up' : 'down', show: AFTER_CHILD }));
@@ -187,8 +190,8 @@ function buildTown() {
 
 // ───── 空っぽの 大倉（1〜3階）─────
 const STORE_LEGEND = {
-  '#': T.C14A_STORE_WALL, '.': T.C14A_STORE_FLOOR, c: T.C14A_STORE_FLOOR, x: T.C14A_BOX, P: T.C14A_KEYSTAND, D: T.C14A_DOOR,
-  '<': T.STAIRS_UP, '>': T.STAIRS_DOWN, E: T.DOOR, r: T.C14A_RATWALL, '^': T.C14A_ATTIC_WALL, _: T.C14A_ATTIC_FLOOR, p: T.PILLAR, w: T.C14A_ATTIC_WINDOW,
+  '#': T.C14A_STORE_WALL, '.': T.C14A_STORE_FLOOR, c: T.C14A_STORE_FLOOR, s: T.C14A_STRAW, x: T.C14A_CRATE, X: T.C14A_CRATES, b: T.C14A_SACK, o: T.C14A_BARREL, P: T.C14A_SCALE, D: T.C14A_GATE,
+  '<': T.STAIRS_UP, '>': T.STAIRS_DOWN, E: T.DOOR, r: T.C14A_STORE_HOLE, '^': T.C14A_STORE_WALL, _: T.C14A_ATTIC, m: T.C14A_MOON, p: T.C14A_BEAM, w: T.C14A_MOONWIN,
 };
 const STORE_FLOORS = ['1階　木箱の間', '2階　ネズミの道', '3階　屋根裏'];
 export function C14A_STORE_MAP(n) { return C14A_STORE_MAPS[n - 1]; }
@@ -205,14 +208,15 @@ function buildStore(n) {
   putChests(m, STORE_ROWS14A[n - 1]);
   // 台に のせる 物（きらりと 光る）・台・とびら
   m.npcs.push(npc(`c14a_glint${n}`, 'きらりと光る物', [P.item.x, P.item.y], 'mon:c9ad_glint', `c14a_item${n}`, { dir: 'down', solid: false, show: { not: [K.has] } }));
-  m.gates.push({ x: P.stand.x, y: P.stand.y, open: T.C14A_KEYSTAND_ON, flag: K.on });
+  m.gates.push({ x: P.stand.x, y: P.stand.y, open: T.C14A_SCALE_ON, flag: K.on });
   act(m, P.stand.x, P.stand.y, `c14a_put${n}`);
   for (const d of P.door) {
     m.gates.push({ x: d.x, y: d.y, open: T.DOOR, flag: K.on });
     act(m, d.x, d.y, 'c14a_gate', { not: [K.on] });
   }
   // から の 木箱（しらべる。ならびの じゅんに ちがう 文）・屋根うらの 窓
-  cells14a(rows, 'x').forEach((q) => act(m, q.x, q.y, `c14a_box${((q.x * 3 + q.y * 5 + n) % 5) + 1}`));
+  for (const ch of ['x', 'X']) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, `c14a_box${((q.x * 3 + q.y * 5 + n) % 5) + 1}`);
+  for (const [ch, id] of [['b', 'c14a_sack_look'], ['o', 'c14a_barrel_look'], ['r', 'c14a_hole']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, id);
   for (const q of cells14a(rows, 'w')) act(m, q.x, q.y, 'c14a_attic');
   // 中ボス・ボス
   if (n === 2) {
@@ -226,19 +230,21 @@ function buildStore(n) {
   // 魔物（階段・台・とびら・場面の まわりは 出ない）
   const quiet = [...P.up, ...P.down, ...(P.out || []), P.arrive, P.back, P.stand, P.item, ...P.door];
   const inScene = n === 2 ? (x) => x >= P.scene.x - 1 : n === 3 ? (x, y) => y <= 12 : () => false;
-  m.zoneAt = (x, y) => (['.', '_'].includes(at(rows)(x, y)) && !inScene(x, y) && !near(quiet, x, y, 2) ? tableOr(C14A_TABLE.store, 'safe:wait') : 'safe:c14a');
+  m.zoneAt = (x, y) => (['.', '_', 's'].includes(at(rows)(x, y)) && !inScene(x, y) && !near(quiet, x, y, 2) ? tableOr(C14A_TABLE.store, 'safe:wait') : 'safe:c14a');
   if (ENCOUNTER_TABLES[C14A_TABLE.store]) m.spawnCounts = { [C14A_TABLE.store]: 3 };
   return m;
 }
 
 // ───── 今の マップに 足す 物 ─────
 // まんなかの 湖の 南の 岸（石の 台・晴れた 道・場面 0 と 2 の マス）
+const PED_TILE = { water: T.C14A_PED_WATER, bread: T.C14A_PED_BREAD, lamp: T.C14A_PED_LAMP, wind: T.C14A_PED_WIND };
 function attachLake(maps) {
   const m = maps[C14A_LAKE];
   if (!m) return;
   const L = LAKE_POS14A, V = LAKE_POS13D.view;
   for (const p of L.stands) {
-    m.gates.push({ x: p.x, y: p.y, open: T.C14A_STAND, flag: C14A.start });
+    // から の 台（場面 0 の あと）→ おみやげを のせた 台（場面 2 の 間だけ。C14A_MARK.put）
+    m.gates.push({ x: p.x, y: p.y, levels: [[C14A_MARK.put, PED_TILE[p.k]], [C14A.start, T.C14A_PED]], closed: T.GRASS });
     act(m, p.x, p.y, 'c14a_stand', { all: [C14A.start] });
   }
   for (const p of L.path) m.gates.push({ x: p.x, y: p.y, open: T.DIRT, flag: C14A.open });

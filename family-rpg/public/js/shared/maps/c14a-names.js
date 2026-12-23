@@ -33,7 +33,7 @@ export const C14A_KEY = [
   { has: 'c14a_k3', on: 'c14a_p3', item: 'ふた付きのおわん' }, // 3階
 ];
 export const C14A_DOOR_FLAGS = C14A_KEY.map((k) => k.on);
-export const C14A_MARK = { seen: 'c14a_seen' }; // だれも いない 村を はじめて 見た（場面 2 の つづき）
+export const C14A_MARK = { seen: 'c14a_seen', put: 'c14a_put' }; // だれも いない 村を はじめて 見た（場面 2 の つづき）・台に おみやげを のせて いる 間（場面 2 の 間だけ。すぐ 消える）
 
 // ───── 名前（16。台本・ヒントは ここを 読む）─────
 export const C14A_ROAD_NAME = '霧の谷の道';
@@ -49,7 +49,7 @@ export const C14A_GIFT_SHORT = { water: '水', bread: 'パン', lamp: 'ランプ
 export const C14A_PLATES = 412; // 食卓の お皿の 数（台本の 文と 合わせる）
 
 // ───── 人・魔物の 絵（C班。ない 間は client/render/c14a-npc-art.js の かり）─────
-export const C14A_ART = { child: 'c14a_owan', rat: 'c14a_bigrat', piper: 'c14a_piper_npc' };
+export const C14A_ART = { child: 'c14a_owan', rat: 'c14ax_bigrat', piper: 'c14a_piper_npc' };
 // 台本の showMon で 出す 魔物の id（B班・C班の 物が ある 時だけ 出す）
 export const C14A_BOSS_MON = { rat: 'c14a_bigrat', piper: 'c14a_piper' };
 

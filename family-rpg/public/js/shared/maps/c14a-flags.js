@@ -68,6 +68,8 @@ export const C14A_TRACKS = {
   town: 'c14_town', // 谷の 村
   store: 'c14_store', // 空っぽの 大倉（c14a_store_1〜3 で 深さ）
   piper: 'c14_piper', // ボス（フエフキン）
-  share: 'c14_share', // わけあう日の うた（場面 5 の さいご・場面 6）
+  rat: 'c13_nibble', // 中ボス（今 ある 曲。第2章 第1幕の 食いしんぼうの 曲。B班）
+  flute: 'c14_share_flute', // 笛 1本の わけあう日の うた（場面 5。1回だけ 鳴って 終わる）
+  share: 'c14_share', // わけあう日の うた（場面 6 の 夜の 食卓）。にぎやかな 形 c14_share_festa は 第4幕まで 使わない
 };
 export const C14A_TRACK_IDS = [...new Set(Object.values(C14A_TRACKS))];

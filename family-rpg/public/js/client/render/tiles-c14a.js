@@ -1,232 +1,125 @@
-// 第4部 第3章 第1幕「霧の向こう」の タイル（16×16 ドット）。render/tiles-c9a.js が まぜる（第140回 A班。かりの 絵 … C班の 絵が できたら さしかえる）
-// ※ ネタバレ注意（docs/plan-part4.md の 16）
-// ・湖の 南の 岸: 小さな 石の 台（981）
-// ・谷の 村: 長い 食卓（982〜986。お皿・ぬれた お皿・ランプ・よごれた お皿・ふた付きの おわん）/ 大皿の 台（987〜995。3×3）/ 家と 外の 物（999〜1009）/ 大倉の 外（1010）
-// ・谷の 道: 道しるべ（996・997）・石の いす（998）
-// ・大倉: ゆか・かべ・木箱・台・とびら・かじった 板かべ・屋根うら（1011〜1020）
-// どれも テーマで 色を かえない
+// 第4部 第3章 第1幕「霧の向こう」の タイル（16×16 ドット）。render/tiles-c9a.js が まぜる（第140回 C。981〜1029。わくは 〜1040）
+// ※ ネタバレ注意（docs/plan-part4.md の 15・16）
+// ・谷の 道: 白い 霧（かべ・うすい 地面。2コマ）・うすい みどりの 草・のびた 麦・古い 石の 道・白い 花・岩の かべ・道しるべ・霧の 前の 石の 台（から・水・パン・ランプ・風車）
+// ・谷の 村: はいて ある 石だたみ・空き家（かべ・まど・とびら）・長い 食卓（左はし・まん中 4しゅ・右はし・ぬれた 1まい・半分この パンと スープ）・長い いす・
+//   お皿の 山・たな・花だん・井戸・ほした ふきん・大皿の 空の 台（2×2）
+// ・大倉: 板の ゆか・かべ・ネズミの あな・空の 木箱・つんだ 木箱・つぶれた 麦ぶくろ・空の たる・わら・はり・屋根うらの ゆか・月明かり・丸い まど・物を のせる 台・閉じた とびら
+// どれも テーマで 色を かえない。(p, v, f, m) … m: 0 平らな 絵（2D）・1 上の 面・2 手前の 面（2.5D の c14aBlockSpec）
 import { T } from '../../shared/tiles.js';
-import { prand } from './pixel.js';
+import { prand, mix, shade } from './pixel.js';
 
-export const ANIM_FRAMES14A = 2;
-const WD = { dd: '#4a2e1a', d: '#6a4526', b: '#96683a', l: '#c08c54', hl: '#e0b47c' };
-const PL = { d: '#b8b4c0', b: '#f4f2ee', l: '#ffffff', r: '#8ab0d8' };
-const ST = { d: '#76705e', b: '#a49c88', l: '#cac2ac', hl: '#e6e0cc', moss: '#7a9a5a', mossD: '#5a7a42' };
-const FL = { b: '#b88a58', ln: '#96683a', l: '#cea474' };
-function woodFloor(p, v) {
-  p.rect(0, 0, 16, 16, FL.b);
-  for (const y of [3, 7, 11, 15]) p.hline(0, 15, y, FL.ln);
-  p.vline(v % 2 ? 5 : 11, 0, 2, FL.ln); p.vline(v % 2 ? 12 : 3, 4, 6, FL.ln); p.vline(v % 2 ? 4 : 9, 8, 10, FL.ln); p.vline(v % 2 ? 10 : 6, 12, 14, FL.ln);
+const KC = { water: '#4a9ae0', food: '#e0a83a', light: '#f8e070', wind: '#6ad8b8' }, FOUR = Object.values(KC);
+const fill = (p, c) => p.rect(0, 0, 16, 16, c);
+const R = (v, k = 1) => prand(v * 97 + k * 31 + 7);
+const speck = (p, r, n, cs, y0 = 0, y1 = 16) => { for (let i = 0; i < n; i++) p.set(Math.floor(r() * 16), y0 + Math.floor(r() * (y1 - y0)), cs[i % cs.length]); };
+// ───── 谷の 道 ─────
+const GR = ['#a3bd8c', '#94b07e', '#84a26f', '#b8ce9f', '#6f8d5f'];
+function grass(p, v) { const r = R(v, 1); fill(p, GR[0]); speck(p, r, 16, [GR[1], GR[1], GR[3]]); for (let i = 0; i < 4; i++) { const x = 1 + Math.floor(r() * 14), y = 3 + Math.floor(r() * 12); p.set(x, y, GR[2]); p.set(x, y - 1, GR[1]); p.set(x + 1, y - 2, GR[3]); p.set(x - 1, y - 1, GR[1]); } }
+function tall(p, v, f = 0) { grass(p, v); const r = R(v, 2); for (let i = 0; i < 9; i++) { const x = 1 + Math.floor(r() * 14), y = 8 + Math.floor(r() * 7), h = 5 + Math.floor(r() * 3), l = i % 2 ? 1 : 0; p.vline(x, y - h, y, i % 3 ? '#b9ab66' : '#9c9858'); p.set(x + l, y - h - 1, '#e2cd86'); p.set(x + l, y - h, '#d3ba6c'); p.set(x - 1 + l, y - h + 1, '#e2cd86'); } void f; }
+function flower(p, v) { grass(p, v); const r = R(v, 3); for (let i = 0; i < 4; i++) { const x = 2 + Math.floor(r() * 12), y = 3 + Math.floor(r() * 11); p.set(x, y + 1, GR[4]); p.set(x, y + 2, GR[2]); for (const [a, b] of [[0, -1], [1, 0], [-1, 0], [0, 1]]) p.set(x + a, y + b, i % 3 === 2 ? '#cfe0ff' : '#ffffff'); p.set(x, y, '#f2c94c'); } }
+const SN = ['#c4bcac', '#b3aa99', '#d6cfc0', '#9a9181', '#8a8274'];
+function road(p, v) { // 古い 石の 道（すきまに 草）
+  fill(p, SN[3]); const r = R(v, 4), o = v % 2 ? 3 : 0; for (const [x, y, w, h] of [[0 - o, 0, 7, 5], [8 - o, 0, 8, 5], [17 - o, 0, 6, 5], [-4 + o, 6, 8, 4], [5 + o, 6, 6, 4], [12 + o, 6, 8, 4], [0 - o, 11, 8, 5], [9 - o, 11, 6, 5], [16 - o, 11, 5, 5]]) { const c = [SN[0], SN[1], SN[0], SN[2]][Math.floor(r() * 4)]; p.rect(x, y, w, h, c); p.hline(x, x + w - 1, y, mix(c, '#ffffff', 0.28)); p.hline(x + 1, x + w - 1, y + h - 1, shade(c, -0.12)); }
+  for (const [x, y] of [[7, 3], [3, 10], [12, 5], [8, 13]]) if (r() < 0.55) { p.set(x, y, GR[1]); p.set(x, y - 1, GR[0]); } if (v === 2) { p.set(3, 2, SN[4]); p.set(4, 3, SN[4]); p.set(4, 4, SN[4]); } }
+function mistWall(p, v, f = 0, m = 0) { const top = m === 1; for (let y = 0; y < 16; y++) p.hline(0, 15, y, mix(top ? '#eef2fb' : '#cdd5e6', '#f6f9ff', top ? 0.5 : 1 - y / 15)); const r = R(v, 5); for (let i = 0; i < 6; i++) { const x = Math.floor(r() * 16) + (f % 2 ? 2 : 0), y = 2 + Math.floor(r() * 12), w = 3 + r() * 3, h = 1.6 + r() * 1.2; for (const o of [0, -16, 16]) { p.ellipse(x + o + 0.5, y + 1.5, w, h, top ? '#e4eaf6' : '#dbe2f0'); p.ellipse(x + o + 0.5, y + 0.5, w * 0.9, h, '#fbfcff'); } } }
+function mistThin(p, v, f = 0) { grass(p, v); for (let i = 0; i < p.px.length; i++) p.px[i] = mix(p.px[i], '#eef2fa', 0.42); const r = R(v, 6); for (let i = 0; i < 2; i++) { const x = Math.floor(r() * 14) + (f % 2 ? 2 : 0), y = 3 + Math.floor(r() * 10), c = '#dfe6f0'; for (const o of [0, -16]) { p.hline(x + o + 1, x + o + 5, y, c); p.hline(x + o, x + o + 7, y + 1, '#eaf0f8'); p.hline(x + o + 2, x + o + 6, y + 2, c); } } }
+const CL = ['#8b8d98', '#777984', '#a3a5b0', '#5f616c', '#bfc1ca'];
+function cliff(p, v, f, m = 0) { const r = R(v, 7); if (m === 1) { grass(p, v); return; } fill(p, CL[0]); for (let i = 0; i < 5; i++) { const x = Math.floor(r() * 12) - 1, y = Math.floor(r() * 12), w = 4 + Math.floor(r() * 5), h = 3 + Math.floor(r() * 3), c = i % 2 ? CL[1] : CL[0]; p.rect(x, y, w, h, c); p.hline(x, x + w - 1, y, CL[2]); p.set(x, y, CL[4]); p.hline(x, x + w - 1, y + h - 1, CL[3]); p.vline(x + w - 1, y + 1, y + h - 1, CL[3]); } p.hline(0, 15, 0, GR[1]); for (let x = 0; x < 16; x += 2) p.vline(x, 1, 1 + ((x * 7 + v) % 3), GR[x % 4 ? 0 : 1]); }
+// ───── 谷の 村 ─────
+const PV = ['#e6ddc8', '#dacfb6', '#f2ebda', '#c4b89c'];
+function pave(p, v) { fill(p, PV[0]); for (const y of [0, 8]) { p.hline(0, 15, y + 7, PV[3]); p.hline(0, 15, y, PV[2]); } const a = v % 2 ? 5 : 10, b = v % 2 ? 12 : 3; p.vline(a, 0, 7, PV[3]); p.vline(b, 8, 15, PV[3]); const r = R(v, 8); if (v % 4 === 1) p.rect(a + 1, 1, 15 - a, 6, PV[1]); if (v % 4 === 2) p.rect(0, 9, b, 6, PV[1]); speck(p, r, 5, [PV[1], PV[2]]); }
+function paveMark(p, v) { pave(p, v); p.ellipse(8, 8, 6.4, 6.4, PV[3]); p.ellipse(8, 8, 5.6, 5.6, PV[2]); FOUR.forEach((c, i) => { const [x, y] = [[4, 4], [9, 4], [4, 9], [9, 9]][i]; p.rect(x, y, 3, 3, c); p.set(x, y, mix(c, '#ffffff', 0.5)); }); p.vline(8, 3, 12, PV[2]); p.hline(3, 12, 8, PV[2]); }
+const WL = ['#f6efdf', '#e8dcc4', '#fffaf0'], TB = ['#8a5e3a', '#6b4428', '#a97a4e'];
+function houseWall(p, v) { fill(p, WL[0]); const r = R(v, 9); speck(p, r, 8, [WL[1], WL[2]]); p.rect(0, 0, 16, 2, TB[0]); p.hline(0, 15, 0, TB[2]); p.hline(0, 15, 2, WL[1]); p.rect(0, 13, 16, 3, '#b0a89a'); p.hline(0, 15, 13, '#cac3b6'); for (let x = v % 2 ? 3 : 7; x < 16; x += 8) p.vline(x, 14, 15, '#8f8779'); if (v % 2 === 0) { p.rect(0, 2, 2, 11, TB[0]); p.vline(0, 2, 12, TB[2]); p.vline(2, 3, 12, WL[1]); } if (v === 3) for (let i = 0; i < 10; i++) { p.set(3 + i, 3 + i, TB[0]); p.set(4 + i, 3 + i, TB[1]); } }
+function houseWin(p, v) { houseWall(p, 1); p.rect(3, 3, 10, 9, TB[1]); p.rect(4, 4, 8, 7, '#8fb8d4'); p.rect(4, 4, 8, 2, '#b8d8ec'); p.vline(8, 4, 10, TB[0]); p.hline(4, 11, 7, TB[0]); for (const [x, d] of [[4, 1], [11, -1]]) { p.vline(x, 4, 10, '#ffffff'); p.vline(x + d, 4, 8, '#f0ecf4'); p.set(x + d * 2, 4, '#ffffff'); } p.hline(2, 13, 12, TB[2]); p.hline(3, 12, 13, TB[1]); const c = FOUR[v % 4]; for (const x of [4, 7, 10]) { p.set(x, 11, c); p.set(x + 1, 11, mix(c, '#ffffff', 0.5)); p.set(x, 12, '#5a8a4a'); } }
+function houseDoor(p) { houseWall(p, 1); p.rect(2, 1, 12, 15, TB[1]); p.rect(3, 2, 10, 14, '#b07c4c'); for (const x of [5, 8, 11]) p.vline(x, 2, 15, '#94643a'); p.vline(3, 2, 15, '#c8945e'); p.hline(3, 12, 5, '#7c5432'); p.hline(3, 12, 12, '#7c5432'); p.ellipse(8, 7.4, 3, 3, '#6a9a54'); p.ellipse(8, 7.4, 1.5, 1.5, '#b07c4c'); for (const [x, y, c] of [[6, 5, '#f4d060'], [9, 6, '#f08a9a'], [6, 9, '#ffffff'], [9, 9, '#f4d060']]) p.set(x, y, c); p.set(11, 10, '#f2c94c'); p.set(11, 11, '#a87a1c'); }
+function wood(p, v) { fill(p, '#c89a68'); for (let y = 0; y < 16; y += 4) { p.hline(0, 15, y, '#dbb283'); p.hline(0, 15, y + 3, '#a87c4e'); p.vline((v * 5 + y * 3) % 16, y, y + 3, '#a87c4e'); } }
+// お皿（上から）: c … もよう
+const DISH = { // 1まいずつ 手で うった 形（w … 白・c … もようの 色・s … かげ・i … くぼみ）
+  big: ['..www..', '.wcccw.', 'wciiicw', 'wciwicw', 'wciiicw', 'swcccws', '.sssss.'], plain: ['..www..', '.wwwww.', 'wwiiiww', 'wwiwiww', 'wwiiiww', 'swwwwws', '.sssss.'],
+  bowl: ['.......', '..ccc..', '.cwwwc.', '.cwbwc.', '.cwwwc.', '.sccc s', '..sss..'], small: ['.......', '..www..', '.wwcww.', '.wcicw.', '.wwcww.', '..www..', '..sss..'],
+};
+const dish = (p, x, y, c, k = 'big', b = '#e8d2a0') => p.stamp(x, y, DISH[k], { w: '#ffffff', c: c || '#cfd8ea', i: '#edf1f9', s: '#7d9fb6', b });
+const CLO = ['#c3dbe9', '#a9c7d9', '#dcedf6', '#86a9bf'], RUN = ['#fbf3de', '#e9d9b4'];
+function tableTop(p, v, end = 0) { // end … -1 左はし・1 右はし。青い 布に、麦の もようの 白い 帯
+  fill(p, CLO[0]); p.hline(0, 15, 0, CLO[2]); p.hline(0, 15, 15, CLO[1]); p.rect(0, 7, 16, 2, RUN[0]); for (let x = 1; x < 16; x += 4) { p.set(x, 7, '#e0a840'); p.set(x + 1, 8, '#e0a840'); p.set(x + 2, 7, RUN[1]); }
+  const c = ['#4f86d4', '#e09a34', '#46a880', '#d8607a'][v % 4], q = (y) => { switch (v % 4) { case 0: dish(p, 0, y, c); dish(p, 8, y, c); break; case 1: dish(p, 0, y, c); dish(p, 8, y, c, 'bowl', '#f6f0dc'); break; case 2: dish(p, 0, y, c, 'small'); dish(p, 8, y, null, 'plain'); break; default: dish(p, 1, y, c); p.vline(9, y + 1, y + 5, '#b98a50'); p.set(9, y + 1, '#dcb47c'); p.vline(11, y + 1, y + 5, '#8f9ab0'); p.set(11, y + 1, '#ffffff'); p.rect(13, y + 2, 2, 3, '#ffffff'); p.set(14, y + 4, '#cfd8ea'); } }; q(0); q(9);
+  if (end) { const x = end < 0 ? 0 : 15; p.vline(x, 0, 15, CLO[1]); }
 }
-function stone(p, v) {
-  p.rect(0, 0, 16, 16, '#c8bfa8');
-  for (const y of [0, 8]) p.hline(0, 15, y, '#aea48c');
-  p.vline(v % 2 ? 5 : 10, 0, 7, '#aea48c'); p.vline(v % 2 ? 12 : 3, 8, 15, '#aea48c');
-  if (v % 5 === 1) p.set(7, 4, '#ddd6c2');
-}
-// 食卓の 板（白い 布の はし）
-function cloth(p) {
-  p.rect(0, 0, 16, 16, '#f6eede');
-  p.vline(0, 0, 15, '#d8ccb4'); p.vline(15, 0, 15, '#d8ccb4');
-  p.hline(0, 15, 15, '#e6dcc6');
-  for (let y = 2; y < 16; y += 5) p.set(1, y, '#c8a878');
-}
-function plate(p, x, y, r, o = {}) {
-  p.ellipse(x, y + 0.6, r + 0.4, r * 0.86 + 0.4, '#c4b89c');
-  p.ellipse(x, y, r, r * 0.86, PL.b);
-  p.ellipse(x, y, r - 1.2, (r - 1.2) * 0.86, o.in || '#e4e2e0');
-  p.ellipse(x, y, r - 2, (r - 2) * 0.86, o.in2 || PL.l);
-  if (o.ring) { p.set(Math.round(x - r + 1), y, o.ring); p.set(Math.round(x + r - 1), y, o.ring); p.set(x, Math.round(y - r + 2), o.ring); }
-  p.set(Math.round(x - 1), Math.round(y - 1), '#ffffff');
-}
-const RINGS = ['#5a9ae0', '#e0a83a', '#e86a5a', '#6ab88a', null, '#b080d0'];
-function table(p, v) {
-  cloth(p);
-  plate(p, 8, 8, 4.6, { ring: RINGS[v % 6] });
-  // スプーン・はし
-  if (v % 3 === 0) { p.vline(14, 5, 11, '#b8b4c0'); p.set(14, 4, '#d8d4e0'); } else if (v % 3 === 1) { p.vline(13, 4, 11, WD.b); p.vline(14, 4, 11, WD.l); }
-  if (v % 7 === 3) { p.vline(3, 1, 4, '#5a9a4a'); p.set(3, 0, '#f08cb0'); p.set(2, 1, '#f08cb0'); p.set(4, 1, '#f08cb0'); } // 花
-}
-function tableWet(p, f) {
-  cloth(p);
-  plate(p, 8, 8, 5, { in: '#c8dcf0', in2: '#e8f4ff' });
-  p.set(6, 6, '#ffffff'); p.set(10, 9, '#8ac0f0'); p.set(9, 5, '#a8d4f8');
-  p.set(12, 12 + (f % 2), '#6ab0f0'); p.set(12, 13 + (f % 2), '#8ac8ff'); // しずく
-  if (f % 2) { p.set(4, 3, '#ffffff'); p.set(3, 4, '#ffffff'); p.set(5, 4, '#ffffff'); }
-}
-function lampOn(p, f) {
-  p.rect(6, 11, 5, 2, '#5a4a3a'); p.rect(5, 12, 7, 1, '#3a2e24');
-  p.rect(6, 4, 5, 7, f % 2 ? '#ffe89a' : '#ffdc78'); p.rect(7, 5, 3, 5, '#fff8d8');
-  p.hline(5, 11, 3, '#5a4a3a'); p.hline(7, 9, 2, '#5a4a3a'); p.set(8, 1, '#8a7a5a');
-}
-function tableLamp(p, f) { cloth(p); p.ellipse(8, 9, 7, 6, f % 2 ? '#fff0b8' : '#fce8a8'); lampOn(p, f); }
-function tableUsed(p, v) {
-  cloth(p);
-  plate(p, 8, 8, 4.6, { in: '#e8c890', in2: '#f0dcb4' });
-  p.set(7, 8, '#b06a3a'); p.set(9, 7, '#c88a4a'); p.set(3 + (v % 9), 13, '#c89a5a'); p.set(12, 3 + (v % 4), '#d8b078'); // パンくず
-  p.hline(9, 13, 12, '#b8b4c0');
-}
-function tableBowl(p) {
-  cloth(p);
-  p.ellipse(8, 10, 5, 3.4, '#8a3a2a'); p.rect(4, 7, 9, 3, '#a84a34'); p.ellipse(8, 6.6, 4.8, 2.4, '#c86a48'); p.rect(7, 3, 3, 2, '#e08a60');
-  p.rect(5, 13, 7, 2, '#fbf6e8'); p.hline(6, 10, 14, '#7a6a5a'); // 札
-}
-// 大皿の 台（3×3 で 1つの 円。qx・qy … 左上から 何マスめか）
-function big(p, v, qx, qy) {
-  stone(p, v);
-  const cx = 24 - 16 * qx, cy = 24 - 16 * qy;
-  p.ellipse(cx, cy + 1.5, 23.4, 21.6, '#6e6856');
-  p.ellipse(cx, cy, 23, 21, ST.b); p.ellipse(cx, cy, 21.4, 19.4, ST.l); p.ellipse(cx, cy, 18.4, 16.4, ST.b); p.ellipse(cx, cy, 17.2, 15.2, '#d8d0ba');
-  // 何かが のって いた あと（少し 白い 円）と 四つの 色の しるし
-  p.ellipse(cx, cy, 11.5, 10, '#e8e2d0'); p.ellipse(cx, cy, 10, 8.6, '#d8d0ba');
-  for (const [dx, dy, c] of [[0, -18, '#5a9ae0'], [19, 0, '#e0a83a'], [0, 18, '#f0dc70'], [-19, 0, '#6ad8b8']]) p.ellipse(cx + dx, cy + dy, 1.5, 1.4, c);
-  const r = prand(v * 3 + qx + qy * 3);
-  for (let i = 0; i < 3; i++) p.set(Math.floor(r() * 16), Math.floor(r() * 16), '#b8b09a');
-}
-function standStone(p, item) {
-  p.ellipse(8, 14, 6, 1.6, '#4a5a34');
-  p.rect(4, 7, 8, 7, ST.b); p.vline(4, 7, 13, ST.d); p.vline(11, 8, 13, ST.d); p.ellipse(8, 7, 5.6, 2.2, ST.l); p.ellipse(8, 6.8, 3.4, 1.2, item || ST.d);
-  p.set(5, 12, ST.moss); p.set(6, 13, ST.moss); p.set(10, 13, ST.mossD); p.set(4, 9, ST.moss); p.set(11, 7, ST.moss); p.hline(6, 9, 10, ST.d);
-}
-function grass(p, v) {
-  p.rect(0, 0, 16, 16, '#6aa84a');
-  const r = prand(v * 11 + 5);
-  for (let i = 0; i < 9; i++) { const x = Math.floor(r() * 16), y = Math.floor(r() * 15); p.set(x, y, '#548e3a'); p.set(x, y + 1, '#82bc5e'); }
-}
-function mile(p, v) {
-  grass(p, v);
-  p.ellipse(8, 14, 5, 1.4, '#3e6a2c');
-  p.rect(5, 4, 7, 10, ST.b); p.ellipse(8, 4, 3.5, 2.4, ST.l); p.vline(5, 4, 13, ST.hl); p.vline(11, 5, 13, ST.d);
-  p.hline(7, 9, 6, ST.d); p.hline(6, 10, 8, ST.d); p.hline(7, 9, 10, ST.d); p.set(5, 13, ST.moss); p.set(6, 13, ST.moss);
-}
-function post(p, v) {
-  grass(p, v);
-  p.vline(7, 3, 14, WD.d); p.vline(8, 3, 14, WD.l);
-  p.rect(1, 3, 6, 2, '#5a9ae0'); p.rect(9, 3, 6, 2, '#e0a83a'); p.rect(2, 7, 5, 2, '#f0dc70'); p.rect(9, 7, 5, 2, '#6ad8b8');
-  p.rect(6, 10, 4, 3, '#f4ecd8'); p.set(7, 12, WD.d); p.set(8, 12, WD.d); p.set(7, 1, WD.l); p.set(8, 1, WD.l);
-}
-function bench(p, v) { grass(p, v); p.ellipse(8, 13, 6, 1.6, '#3e6a2c'); p.rect(3, 8, 10, 5, ST.b); p.ellipse(8, 8, 5.4, 2.2, ST.l); p.ellipse(8, 8.2, 3, 1.1, ST.b); }
-function wash(p, v) {
-  woodFloor(p, v);
-  p.rect(1, 3, 14, 11, WD.b); p.rect(2, 4, 12, 7, '#7ac0e8'); p.hline(3, 7, 5, '#c8ecff'); p.set(10, 7, '#ffffff'); p.set(12, 9, '#e8f8ff'); p.hline(1, 14, 13, WD.d);
-  if (v % 2) { p.ellipse(10, 6, 2, 1.4, '#f4fbff'); p.set(8, 8, '#f4fbff'); }
-}
-function stool(p, v) { woodFloor(p, v); p.ellipse(8, 13, 5, 1.4, '#6a4a2a'); p.rect(4, 7, 8, 3, WD.l); p.hline(5, 10, 7, WD.hl); p.hline(6, 9, 8, WD.b); p.vline(4, 10, 13, WD.d); p.vline(11, 10, 13, WD.d); }
-function wallTop(p) { p.rect(0, 0, 16, 16, '#d8c4a0'); p.hline(0, 15, 15, '#8a6a42'); p.hline(0, 15, 0, '#8a6a42'); }
-function clothLine(p, v) {
-  woodFloor(p, v);
-  p.hline(0, 15, 3, '#8a7a5a');
-  for (const [x, c, h] of [[1, '#fbfaf4', 8], [6, '#f0f4fb', 7], [11, '#fbf4ea', 8]]) { p.rect(x, 3, 4, h, c); p.vline(x + 3, 4, h + 2, '#d8d4c8'); p.set(x + 1, 3, WD.b); }
-  if (v % 2) p.set(12, 12, '#8ac8ff');
-}
-function apron(p, v) {
-  wallTop(p);
-  const h = [11, 9, 7][v % 3], c = ['#e8907a', '#8ab4e0', '#e8c86a'][v % 3];
-  p.set(8, 2, WD.dd); p.rect(6, 3, 5, 2, c); p.rect(4, 5, 9, h - 3, c); p.vline(12, 5, h + 1, '#00000030'); p.rect(6, 7, 5, 2, '#fbf6ea');
-}
-function loom(p, v) {
-  woodFloor(p, v);
-  p.rect(2, 2, 12, 12, WD.d); p.rect(4, 3, 8, 10, '#f4ecd8');
-  ['#5a9ae0', '#e0a83a', '#f0dc70', '#6ad8b8'].forEach((c, i) => p.hline(4, 11, 4 + i * 2, c)); p.hline(2, 13, 12, WD.l);
-}
-function mirror(p, v) { woodFloor(p, v); p.ellipse(8, 7, 5, 6, WD.d); p.ellipse(8, 7, 4, 5, '#bfe0ea'); p.set(6, 4, '#ffffff'); p.set(7, 5, '#ffffff'); p.set(10, 9, '#8ab8c8'); p.rect(6, 13, 4, 2, WD.d); }
-function height(p, v) {
-  woodFloor(p, v);
-  p.rect(5, 0, 6, 16, WD.b); p.vline(5, 0, 15, WD.hl); p.vline(10, 0, 15, WD.d);
-  for (const [y, c] of [[2, '#5a9ae0'], [4, '#e86a5a'], [6, '#e0a83a'], [9, '#6ab88a'], [12, '#f4ecd8']]) p.hline(6, 9, y, c);
-}
-function toys(p, v) { woodFloor(p, v); p.rect(2, 7, 12, 7, '#c8783a'); p.hline(2, 13, 7, '#e8a868'); p.ellipse(5, 6, 2, 2, '#e85a5a'); p.rect(8, 4, 3, 3, '#5a9ae0'); p.set(12, 5, '#f0dc70'); p.set(12, 6, '#f0dc70'); p.rect(6, 10, 4, 2, '#fbf6ea'); }
-function umbrella(p, v) { woodFloor(p, v); p.rect(4, 8, 8, 6, '#6a5a4a'); ['#5a9ae0', '#e0a83a', '#f4f0e8', '#6ab88a'].forEach((c, i) => { p.vline(4 + i * 2, 3, 9, c); p.set(4 + i * 2, 2, WD.d); }); p.hline(4, 11, 8, '#8a7a6a'); }
-function bell(p, v) { stone(p, v); p.vline(3, 2, 14, WD.d); p.vline(12, 2, 14, WD.d); p.hline(3, 12, 2, WD.b); p.ellipse(8, 7, 3, 3, '#e8b83a'); p.rect(5, 8, 7, 2, '#d8a028'); p.set(7, 5, '#fff0b0'); p.set(8, 11, '#8a6a1a'); p.vline(8, 12, 13, '#c8b898'); }
-function letters(p, v) { grass(p, v); p.vline(8, 9, 15, WD.d); p.rect(3, 3, 10, 7, '#c8563e'); p.hline(3, 12, 3, '#e88a6a'); p.rect(5, 5, 6, 3, '#fbf6ea'); p.set(7, 6, '#c8a878'); p.set(4, 2, '#fbf6ea'); p.set(6, 2, '#f4ecd8'); p.set(9, 2, '#fbf6ea'); p.set(5, 1, '#fbf6ea'); }
-function storeOut(p, v) { p.rect(0, 0, 16, 16, '#8a6e4a'); for (const x of [0, 5, 10]) p.vline(x, 0, 15, '#6e5538'); if (v % 4 === 1) { p.rect(3, 4, 9, 8, '#5a4630'); p.vline(7, 4, 11, '#8a6e4a'); p.hline(3, 11, 7, '#8a6e4a'); } p.hline(0, 15, 0, '#a88a62'); }
-function storeFloor(p, v) { p.rect(0, 0, 16, 16, '#a88e68'); for (const y of [5, 11]) p.hline(0, 15, y, '#8c7452'); p.vline(v % 2 ? 4 : 11, 0, 4, '#8c7452'); p.vline(v % 2 ? 12 : 6, 6, 10, '#8c7452'); if (v % 6 === 2) { p.set(5, 14, '#c8b080'); p.set(9, 13, '#c8b080'); } }
-function storeWall(p, v) { p.rect(0, 0, 16, 16, '#5e4a34'); for (const [x, y, w] of [[0, 3, 7], [8, 3, 8], [3, 8, 9], [0, 13, 6], [7, 13, 9]]) { p.hline(x, x + w - 1, y, '#77603f'); p.hline(x, x + w - 1, y + 2, '#443422'); } if (v % 5 === 2) p.set(5, 10, '#8a7250'); }
-function box(p, v, attic) {
-  if (attic) woodFloor(p, v); else storeFloor(p, v);
-  p.rect(1, 3, 14, 12, WD.b); p.rect(3, 5, 10, 7, '#3e2c1a'); p.hline(1, 14, 3, WD.hl); p.hline(1, 14, 14, WD.dd); p.vline(1, 3, 14, WD.l); p.vline(14, 3, 14, WD.d);
-  p.hline(2, 13, 13, WD.l); if (v % 3 === 1) p.rect(6, 12, 4, 2, '#e8dcc0');
-}
-function keyStand(p, on) { storeFloor(p, 0); p.rect(3, 8, 10, 7, ST.b); p.vline(3, 8, 14, ST.hl); p.vline(12, 9, 14, ST.d); p.ellipse(8, 7.6, 6, 2.6, ST.l); p.ellipse(8, 7.4, 3.6, 1.4, on ? '#f4f0e4' : ST.d); p.hline(6, 9, 11, ST.d); p.hline(5, 10, 13, ST.d); if (on) { for (const [x, y] of [[2, 3], [13, 3], [8, 1], [1, 7], [14, 7]]) p.set(x, y, '#ffe890'); p.ellipse(8, 6, 2.4, 1.4, '#c88a4a'); } }
-function doorShut(p) { p.rect(0, 0, 16, 16, '#6a5236'); for (const x of [3, 7, 11, 15]) p.vline(x, 0, 15, '#4e3a24'); p.hline(0, 15, 3, '#8a8078'); p.hline(0, 15, 12, '#8a8078'); p.set(1, 3, '#c8c0b8'); p.set(9, 3, '#c8c0b8'); p.set(1, 12, '#c8c0b8'); p.set(9, 12, '#c8c0b8'); }
-function ratWall(p, v) { p.rect(0, 0, 16, 16, '#8a6e46'); for (const y of [4, 9]) p.hline(0, 15, y, '#6a5232'); p.hline(0, 15, 0, '#a88a5c'); if (v % 3 === 0) { p.ellipse(8, 13, 3.4, 3.4, '#2a1c10'); p.set(4, 12, '#c8a878'); p.set(12, 13, '#c8a878'); } else if (v % 3 === 1) { p.set(5, 7, '#c8a878'); p.set(6, 7, '#c8a878'); p.set(5, 6, '#4a3822'); } }
-function atticFloor(p, v) { p.rect(0, 0, 16, 16, '#9c8058'); for (const x of [3, 7, 11, 15]) p.vline(x, 0, 15, '#80673f'); p.hline(v % 2 ? 0 : 4, v % 2 ? 2 : 6, 6, '#80673f'); if (v % 7 === 3) p.set(9, 10, '#d8c090'); }
-function atticWall(p, v) { p.rect(0, 0, 16, 16, '#4e3e2c'); for (let i = 0; i < 16; i++) { p.set(i, (i + v * 4) % 16, '#6a563c'); p.set(i, (i + v * 4 + 8) % 16, '#3a2e20'); } p.hline(0, 15, 15, '#2e2418'); }
-function atticWindow(p) { atticWall(p, 0); p.ellipse(8, 8, 5.4, 5.4, '#2e2418'); p.ellipse(8, 8, 4.4, 4.4, '#a8c4f0'); p.ellipse(9, 7, 1.8, 1.8, '#fff8dc'); p.vline(8, 4, 12, '#2e2418'); p.hline(4, 12, 8, '#2e2418'); }
+function tableFront(p, v, end = 0) { fill(p, '#3c2c22'); for (let x = 0; x < 16; x++) { const h = 9 + Math.round(1.6 * Math.abs(Math.sin((x + 0.5) / 8 * Math.PI))); p.vline(x, 0, h, x % 4 === 3 ? CLO[1] : x % 4 === 0 ? CLO[2] : CLO[0]); p.set(x, h, CLO[3]); p.set(x, h - 2, RUN[0]); } p.hline(0, 15, 0, CLO[2]); if (end) { const x = end < 0 ? 1 : 12; p.rect(x, 11, 3, 5, TB[0]); p.vline(x, 11, 15, TB[2]); } else if (v % 2) { p.rect(6, 11, 3, 5, TB[1]); } }
+function table(p, v, f, m, end = 0, extra) { if (m === 2) { tableFront(p, v, end); return; } tableTop(p, v, end); extra?.(p, f); if (!m) { for (let x = 0; x < 16; x++) p.set(x, 15, x % 4 === 3 ? CLO[3] : CLO[1]); } }
+const wet = (p, f) => { p.rect(0, 9, 16, 7, CLO[0]); p.ellipse(8, 13, 6.4, 3, '#8fb8d4'); dish(p, 4, 9, '#7cc0f0'); p.set(6, 10, '#7cc0f0'); p.set(6, 11, '#ffffff'); p.set(8, 13, '#a8dcff'); for (const [x, y] of f % 2 ? [[13, 12], [2, 13], [9, 11]] : [[12, 14], [2, 11], [7, 12]]) { p.set(x, y, '#3f98e0'); p.set(x, y - 1, '#e4f6ff'); } if (f % 2) for (const [x, y] of [[11, 9], [11, 11], [10, 10], [12, 10], [11, 10]]) p.set(x, y, '#ffffff'); };
+const share = (p, f) => { p.rect(0, 9, 16, 7, CLO[0]); p.rect(0, 0, 16, 7, CLO[0]); for (const x of [0, 9]) { dish(p, x, 9, null, 'plain'); p.rect(x + 1, 11, 5, 3, '#c8843a'); p.hline(x + 2, x + 4, 10, '#e0a050'); p.hline(x + 1, x + 4, 11, '#f0c078'); p.vline(x ? x + 1 : x + 5, 11, 13, '#fff0cc'); } dish(p, 4, 0, '#e09a34', 'bowl', '#f0a048'); p.rect(6, 2, 3, 3, '#f0a048'); p.set(6, 3, '#fff0b8'); p.set(8, 4, '#7ab050'); p.set(6 + (f % 2) * 2, 0, '#ffffff'); p.set(10 - (f % 2), 0, '#ffffff'); };
+function bench(p, v, f, m = 0) { if (m === 2) { fill(p, '#3c2c22'); p.rect(0, 0, 16, 6, TB[0]); p.hline(0, 15, 0, TB[2]); p.rect(2, 6, 3, 10, TB[1]); p.rect(11, 6, 3, 10, TB[1]); return; } if (!m) pave(p, v); const y0 = m ? 0 : 4, h = m ? 16 : 7; p.rect(0, y0, 16, h, TB[2]); for (let y = y0 + 3; y < y0 + h; y += 4) p.hline(0, 15, y, TB[0]); p.hline(0, 15, y0, '#c89a68'); if (!m) { p.hline(0, 15, y0 + h, TB[1]); p.rect(2, y0 + h + 1, 2, 3, TB[1]); p.rect(12, y0 + h + 1, 2, 3, TB[1]); } }
+function flowerbed(p, v, f, m = 0) { if (m === 2) { fill(p, '#b8866a'); for (const y of [0, 5, 10]) { p.hline(0, 15, y, '#d0a488'); p.hline(0, 15, y + 4, '#8a5c44'); } p.vline(7, 0, 4, '#8a5c44'); p.vline(3, 5, 9, '#8a5c44'); p.vline(11, 5, 9, '#8a5c44'); return; } fill(p, '#6a4a34'); const r = R(v, 10); speck(p, r, 10, ['#7c5a40', '#583a28']); if (!m) { p.hline(0, 15, 15, '#8a5c44'); p.hline(0, 15, 14, '#d0a488'); } const C = [['#f08aa8', '#ffc4d4'], ['#f8d050', '#fff0a8'], ['#ffffff', '#dce8ff'], ['#8a9af0', '#ccd4ff']]; for (let i = 0; i < 6; i++) { const x = 2 + (i % 3) * 5 + Math.floor(r() * 2), y = 4 + Math.floor(i / 3) * 6 + Math.floor(r() * 2), c = C[(v + i) % 4]; p.set(x - 1, y + 2, '#4a8a3c'); p.set(x + 1, y + 2, '#5ea04a'); p.set(x, y + 2, '#3c7430'); for (const [a, b] of [[0, -1], [1, 0], [-1, 0], [0, 1]]) p.set(x + a, y + b, c[0]); p.set(x, y - 1, c[1]); p.set(x, y, c[0] === '#f8d050' ? '#c8782a' : '#f8d050'); } }
+const cup = (p, v, f, m) => { if (m === 1) { fill(p, TB[0]); p.rect(1, 1, 14, 14, TB[2]); return; } fill(p, TB[1]); p.rect(1, 0, 14, 16, '#4c3020'); for (const y of [0, 5, 10, 15]) { p.hline(0, 15, y, TB[2]); } p.vline(0, 0, 15, TB[2]); p.vline(15, 0, 15, TB[0]); for (const [y, k] of [[1, 0], [6, 1], [11, 2]]) for (let i = 0; i < 3; i++) { const x = 3 + i * 5; if ((i + k + v) % 4 === 3) { p.rect(x - 1, y + 2, 3, 2, '#e8edf8'); p.hline(x - 1, x + 1, y + 1, '#ffffff'); continue; } p.ellipse(x, y + 2, 2.1, 2.1, '#d6dcec'); p.ellipse(x, y + 2, 1.7, 1.7, '#ffffff'); p.set(x, y + 2, FOUR[(i + k + v) % 4]); } };
+// 大皿の 空の 台（2×2。qx・qy）
+const DS = ['#cfc8ba', '#bdb5a5', '#e2dccf', '#9c9484', '#857d6e'];
+function bigStand(p, v, f, m, qx, qy) {
+  if (m === 2) { fill(p, DS[1]); p.hline(0, 15, 0, DS[2]); p.hline(0, 15, 1, DS[0]); p.hline(0, 15, 8, DS[3]); p.hline(0, 15, 15, DS[4]); p.vline(qx ? 9 : 5, 2, 7, DS[3]); p.vline(qx ? 4 : 11, 9, 14, DS[3]); if (!qx && qy) { p.rect(3, 3, 11, 9, '#8a7440'); p.rect(4, 4, 9, 7, '#d8bc6c'); p.hline(4, 12, 4, '#f4e0a0'); for (const y of [6, 8]) for (let x = 5; x < 12; x += y === 6 ? 2 : 3) p.set(x, y, '#6a5424'); p.hline(5, 10, 9, '#6a5424'); } return; }
+  const ox = 16 - qx * 16, oy = 16 - qy * 16; if (m) fill(p, DS[0]); else pave(p, v); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const d = Math.hypot(x + 0.5 - ox, (y + 0.5 - oy)); if (!m && d > 15.6) continue; p.set(x, y, d > 14.6 ? DS[3] : d > 13.6 ? DS[2] : d > 11.4 ? DS[0] : d > 10.6 ? DS[3] : d > 9.8 ? DS[4] : (x + y * 3) % 7 === 0 ? '#aaa292' : '#b3ab9b'); if (d <= 9.8 && d > 8.8) p.set(x, y, '#a39b8b'); } // 大皿が あった 丸い あと
+  const c = FOUR[qy * 2 + qx], q = [[4, 4], [11, 4], [4, 11], [11, 11]][qy * 2 + qx], a = [ox + (qx ? 1 : -1) * 8.9, oy + (qy ? 1 : -1) * 8.9]; p.ellipse(a[0], a[1], 1.5, 1.5, DS[4]); p.ellipse(a[0], a[1], 1, 1, c); void q; }
+// ───── 大倉 ─────
+const SW = ['#6b5038', '#553d29', '#84664a', '#3d2a1c'], SF = ['#9c7a56', '#866545', '#b18e68', '#66492f'];
+function storeFloor(p, v, C = SF) { fill(p, C[0]); for (let y = 0; y < 16; y += 5) { p.hline(0, 15, y, C[2]); p.hline(0, 15, y + 4, C[3]); p.vline((v * 7 + y * 2) % 16, y, y + 3, C[3]); p.set((v * 7 + y * 2 + 2) % 16, y + 1, C[3]); } const r = R(v, 11); for (let i = 0; i < 4; i++) { const x = Math.floor(r() * 12), y = Math.floor(r() * 16); p.hline(x, x + 3, y, C[1]); } }
+function storeWall(p, v, f, m) { if (m === 1) { fill(p, SW[1]); p.rect(1, 1, 14, 14, SW[0]); return; } fill(p, SW[0]); for (let x = 0; x < 16; x += 4) { p.vline(x, 0, 15, SW[2]); p.vline(x + 3, 0, 15, SW[3]); } const r = R(v, 12); speck(p, r, 7, [SW[1]]); p.rect(0, 1, 16, 3, SW[1]); p.hline(0, 15, 1, SW[2]); p.hline(0, 15, 4, SW[3]); p.rect(0, 14, 16, 2, SW[3]); if (v === 0) { p.rect(5, 0, 5, 16, SW[1]); p.vline(5, 0, 15, SW[2]); p.vline(9, 0, 15, SW[3]); p.set(7, 2, '#b8b0a0'); p.set(7, 12, '#b8b0a0'); } }
+function storeHole(p, v, f, m) { storeWall(p, 1, 0, m); if (m === 1) return; p.ellipse(8, 14, 4.6, 6, SW[3]); p.ellipse(8, 14, 3.8, 5.2, '#120a08'); p.rect(0, 0, 0, 0, SW[3]); p.set(6, 11, '#ffd860'); p.set(9, 11, '#ffd860'); p.set(3, 15, '#e8d090'); p.set(13, 15, '#e8d090'); }
+const CR = ['#c29a62', '#a87f4b', '#dcb980', '#7a5830'];
+function crateFace(p, y0 = 0, h = 16, w = 16, x0 = 0) { p.rect(x0, y0, w, h, CR[0]); for (let y = y0 + 4; y < y0 + h; y += 4) p.hline(x0, x0 + w - 1, y, CR[3]); p.rect(x0, y0, 2, h, CR[1]); p.rect(x0 + w - 2, y0, 2, h, CR[1]); p.vline(x0, y0, y0 + h - 1, CR[2]); p.hline(x0, x0 + w - 1, y0, CR[2]); p.hline(x0, x0 + w - 1, y0 + h - 1, CR[3]); for (let i = 0; i < Math.min(w, h) - 5; i++) { p.set(x0 + 2 + i, y0 + h - 3 - i, CR[1]); p.set(x0 + 3 + i, y0 + h - 3 - i, CR[2]); } for (const [x, y] of [[1, 1], [w - 2, 1], [1, h - 2], [w - 2, h - 2]]) p.set(x0 + x, y0 + y, '#5c4020'); }
+function crateTop(p) { fill(p, CR[1]); p.rect(1, 1, 14, 14, CR[3]); p.rect(2, 2, 12, 12, '#2a1a10'); p.rect(2, 9, 12, 5, '#3c281a'); p.hline(2, 13, 9, '#4c3422'); p.hline(0, 15, 0, CR[2]); p.vline(0, 0, 15, CR[2]); p.set(5, 12, '#d8b868'); p.set(9, 11, '#d8b868'); p.set(10, 12, '#b89848'); }
+function crate(p, v, f, m) { if (m === 1) { crateTop(p); return; } if (m === 2) { crateFace(p); return; } storeFloor(p, v); p.rect(1, 1, 14, 6, CR[1]); p.rect(2, 2, 12, 4, '#2a1a10'); p.hline(1, 14, 1, CR[2]); crateFace(p, 6, 9, 14, 1); p.hline(1, 14, 15, '#5a4028'); }
+function straw(p, v) { storeFloor(p, v); const r = R(v, 13); for (let i = 0; i < 12; i++) { const x = Math.floor(r() * 13), y = Math.floor(r() * 15), k = i % 3; const c = ['#e2c878', '#c8a854', '#f2dfa0'][k]; if (k === 0) p.hline(x, x + 3, y, c); else for (let j = 0; j < 3; j++) p.set(x + j, y + (k === 1 ? j : -j), c); } }
+const AT = ['#7a624e', '#68523f', '#8f765f', '#4a3829'];
+function moon(p, v, f = 0) { storeFloor(p, v, ['#8f98c4', '#7d86b4', '#b4bce2', '#5f6794']); const r = R(v, 14); for (let i = 0; i < 4; i++) { const x = Math.floor(r() * 16), y = (Math.floor(r() * 16) + (f % 2) * 2) % 16; p.set(x, y, '#ffffff'); } for (let i = 0; i < 5; i++) p.set(2 + i * 3, (3 + i * 2 + v * 3) % 16, '#d4daf6'); }
+function beam(p, v, f, m) { const C = ['#5c4431', '#47331f', '#785a42', '#2e1f13']; if (m === 1) { fill(p, C[0]); for (const y of [0, 5, 10]) { p.hline(0, 15, y, C[2]); p.hline(2, 12, y + 3, C[1]); } p.hline(0, 15, 15, C[3]); return; } if (!m) storeFloor(p, v, AT); const y0 = m ? 0 : 3, h = m ? 16 : 10; p.rect(0, y0, 16, h, C[0]); p.hline(0, 15, y0, C[2]); p.hline(0, 15, y0 + h - 1, C[3]); for (let y = y0 + 3; y < y0 + h - 1; y += 3) p.hline((v * 3 + y) % 6, 9 + ((v + y) % 6), y, C[1]); if (v % 2) { p.rect(6, y0, 4, h, C[1]); p.vline(6, y0, y0 + h - 1, C[2]); p.set(8, y0 + 2, '#b8b0a0'); p.set(8, y0 + h - 3, '#b8b0a0'); } }
+function moonWin(p, v, f, m) { storeWall(p, 1, 0, m); if (m === 1) return; p.ellipse(8, 8, 6.6, 6.6, SW[3]); p.ellipse(8, 8, 5.8, 5.8, '#8a6a4a'); p.ellipse(8, 8, 4.8, 4.8, '#1c2658'); p.vline(8, 3, 12, '#6e5238'); p.hline(3, 12, 8, '#6e5238'); p.ellipse(8.5, 7.5, 3, 3, '#ffe9a0'); p.ellipse(8, 7, 2.2, 2.2, '#fffbe4'); p.set(9, 9, '#e8d080'); p.set(5, 11, '#ffffff'); p.set(5, 5, '#c8d4ff'); }
+function scale(p, v, f, m, on) { if (m === 2) { fill(p, '#8a7a5c'); p.hline(0, 15, 0, '#b8a884'); p.hline(0, 15, 15, '#4e442e'); p.rect(4, 4, 8, 7, '#6a5c42'); p.ellipse(8, 7.5, 2.6, 2.6, on ? '#ffe07a' : '#a89a7a'); p.vline(8, 5, 7, '#3a3020'); return; } if (m) fill(p, '#8a7a5c'); else storeFloor(p, v); p.rect(1, 1, 14, 14, '#6a5c42'); p.rect(2, 2, 12, 12, on ? '#c8a860' : '#a8986e'); p.hline(2, 13, 2, on ? '#ffe9a8' : '#c8ba90'); p.rect(4, 4, 8, 8, on ? '#e0c478' : '#94865e'); if (on) { crateFace(p, 4, 8, 8, 4); p.set(1, 1, '#fff4b0'); p.set(14, 1, '#fff4b0'); p.set(1, 14, '#fff4b0'); p.set(14, 14, '#fff4b0'); } else { p.hline(5, 10, 8, '#6a5c42'); p.vline(8, 5, 10, '#6a5c42'); } }
+function gate(p, v, f, m) { if (m === 1) { fill(p, SW[1]); return; } fill(p, '#7a5838'); for (const x of [0, 4, 8, 12]) { p.vline(x, 0, 15, '#94704a'); p.vline(x + 3, 0, 15, '#553a22'); } for (const y of [2, 12]) { p.rect(0, y, 16, 2, '#4c5060'); p.hline(0, 15, y, '#727890'); for (const x of [2, 7, 13]) p.set(x, y, '#c4cad8'); } p.vline(7, 0, 15, '#2c1c10'); p.vline(8, 0, 15, '#2c1c10'); p.rect(5, 6, 6, 5, '#b89040'); p.rect(6, 7, 4, 3, '#e8c468'); p.set(8, 8, '#3a2810'); }
+
+// ───── たてた もの（2.5D。うしろは すける）─────
+const stand = (p, y = 14) => { p.ellipse(8, y + 11, 7, 1.6, '#3c4250'); p.rect(3, y + 2, 10, 9, '#a4a6b4'); p.vline(3, y + 2, y + 10, '#c8cad6'); p.vline(12, y + 2, y + 10, '#7c7e8e'); p.hline(4, 11, y + 6, '#8c8e9c'); p.rect(2, y, 12, 3, '#bcbecb'); p.hline(2, 13, y, '#e0e2ec'); p.hline(2, 13, y + 2, '#7c7e8e'); p.hline(2, 13, y + 10, '#8c8e9c'); p.rect(2, y + 10, 12, 2, '#a4a6b4'); p.set(6, y + 8, '#6f9a5c'); p.set(7, y + 9, '#6f9a5c'); p.set(4, y + 9, '#8fb878'); };
+const ped = { water: (p) => { p.ellipse(8, 9, 4.4, 5, '#3f7fb4'); p.ellipse(8, 9, 3.7, 4.3, '#8fd0f4'); p.ellipse(8, 10.4, 3.3, 2.8, '#4aa4e4'); p.rect(6, 2, 4, 3, '#6fb0dc'); p.hline(5, 10, 2, '#e4f6ff'); p.rect(6, 0, 4, 2, '#b07c4c'); p.vline(5, 7, 11, '#e8f8ff'); p.set(6, 6, '#ffffff'); p.set(9, 12, '#a8e0ff'); }, bread: (p) => { p.ellipse(8, 10, 7, 3.6, '#8a4e1c'); p.ellipse(8, 9.4, 6.6, 3.6, '#d8903e'); p.ellipse(7.4, 8.4, 5.4, 2.4, '#f0b464'); for (const x of [4, 7, 10]) { p.set(x, 8, '#fff0cc'); p.set(x + 1, 7, '#fff0cc'); p.set(x + 1, 8, '#a8642a'); } p.set(5, 3, '#ffffff'); p.set(6, 2, '#ffffff'); p.set(10, 4, '#ffffff'); p.set(11, 3, '#ffffff'); p.set(10, 2, '#ffffff'); }, lamp: (p) => { p.rect(4, 11, 8, 2, '#6a4a24'); p.rect(5, 4, 6, 7, '#8a6630'); p.rect(6, 5, 4, 5, '#ffd850'); p.rect(7, 6, 2, 3, '#fffbe0'); p.rect(4, 3, 8, 1, '#a88040'); p.rect(6, 1, 4, 2, '#8a6630'); p.set(7, 0, '#a88040'); p.set(8, 0, '#a88040'); for (const [x, y] of [[2, 5], [13, 5], [2, 9], [13, 9]]) p.set(x, y, '#fff0a0'); }, wind: (p) => { p.rect(8, 8, 2, 8, '#e8dcc4'); p.vline(9, 8, 15, '#b8a884'); for (const [dx, dy, c] of [[1, -1, '#4ac8a8'], [1, 1, '#4a9ae0'], [-1, 1, '#f4d050'], [-1, -1, '#f07a90']]) { const px = (k, t, q) => (dx * dy < 0 ? p.set(9 + dx * k - (dx < 0 ? 1 : 0), 7 + dy * t - (dy < 0 ? 1 : 0), q) : p.set(9 + dx * t - (dx < 0 ? 1 : 0), 7 + dy * k - (dy < 0 ? 1 : 0), q)); for (let k = 0; k < 6; k++) for (let t = 0; t <= Math.min(k, 6 - k) + (k > 2 ? 0 : 1); t++) px(k, t, t ? c : mix(c, '#ffffff', 0.45)); } p.rect(8, 6, 2, 2, '#7a5432'); p.set(8, 6, '#f2c94c'); } };
+const pedProp = (g) => (g === 'wind' ? [18, 29, (p) => { const q = { ellipse: (x, ...a) => p.ellipse(x + 1, ...a), rect: (x, ...a) => p.rect(x + 1, ...a), vline: (x, ...a) => p.vline(x + 1, ...a), hline: (a, b, ...c) => p.hline(a + 1, b + 1, ...c), set: (x, ...a) => p.set(x + 1, ...a) }; stand(q, 16); ped.wind(p); }] : [16, 26, (p) => { stand(p, 13); if (g) ped[g](p); else p.ellipse(8, 14, 3.6, 0.8, '#7c7e8e'); }]);
+const crates = [20, 34, (p) => { const box = (x, y, w, h) => { p.rect(x, y - 4, w, 4, CR[2]); p.rect(x + 1, y - 3, w - 2, 3, '#e8cc98'); p.hline(x, x + w - 1, y - 4, '#f4e0b4'); crateFace(p, y, h, w, x); }; box(1, 20, 18, 14); box(3, 8, 13, 9); }];
+const sackProp = [20, 13, (p) => { p.ellipse(10, 11, 9.4, 1.8, '#3a2a1c'); p.ellipse(9.6, 8.6, 9, 3.8, '#a8834f'); p.ellipse(9, 7.8, 8, 3, '#d0ac74'); p.ellipse(7.6, 7, 5, 1.8, '#e6cb98'); p.ellipse(16.4, 7.4, 2.4, 3.6, '#e6cb98'); p.ellipse(16.8, 7.6, 1.5, 2.6, '#2a1a10'); p.hline(5, 9, 9, '#a8834f'); p.vline(11, 6, 10, '#a8834f'); p.set(12, 9, '#a8834f'); p.hline(3, 6, 7, '#f0dcb0'); p.set(2, 11, '#f2dfa0'); p.set(4, 12, '#f2dfa0'); p.set(12, 12, '#f2dfa0'); }];
+const strawProp = [16, 8, (p) => { p.ellipse(8, 6, 7.4, 2, '#a8883c'); p.ellipse(8, 4.6, 5.6, 2.6, '#d0b058'); for (const [x, y, d, c] of [[2, 6, 1, '#f2dfa0'], [5, 5, -1, '#e8cc7c'], [8, 3, 1, '#f2dfa0'], [10, 6, -1, '#e8cc7c'], [12, 5, 1, '#f2dfa0'], [6, 2, 1, '#e8cc7c'], [3, 4, -1, '#f2dfa0']]) for (let k = 0; k < 3; k++) p.set(x + k, y - k * d * 0.6, c); p.set(0, 6, '#e8cc7c'); p.set(15, 5, '#e8cc7c'); }];
+const barrelProp = [16, 20, (p) => { p.ellipse(8, 18, 6.6, 1.8, '#4a3018'); for (let y = 4; y < 18; y++) { const w = y < 7 ? 5 : y < 15 ? 6 : 5; p.hline(8 - w, 7 + w, y, '#b07c46'); p.set(8 - w, y, '#7a5028'); p.set(7 + w, y, '#7a5028'); } for (const x of [5, 8, 11]) p.vline(x, 5, 17, '#90602f'); p.vline(4, 6, 16, '#d8a468'); for (const y of [7, 14]) { p.hline(2, 13, y, '#5c6274'); p.set(4, y, '#a8b0c4'); } p.ellipse(8, 4, 5.4, 2.2, '#8a5a2e'); p.ellipse(8, 4, 4.4, 1.5, '#1e120a'); p.hline(4, 11, 2, '#e0b078'); }];
+const plates = [18, 20, (p) => { p.ellipse(9, 18, 8, 1.6, '#4a4030'); for (let i = 0; i < 6; i++) { const y = 17 - i * 2, x = 6 + (i % 3 === 1 ? 1 : 0); p.ellipse(x, y, 5.4, 1.7, '#aab2cc'); p.ellipse(x, y - 0.6, 5.2, 1.5, '#ffffff'); p.set(x - 3, y, FOUR[i % 4]); p.set(x + 2, y, FOUR[i % 4]); } p.ellipse(6, 5.6, 3.6, 0.8, '#dfe5f2'); for (let i = 0; i < 3; i++) { p.ellipse(14, 17 - i * 2, 3, 1.4, '#aab2cc'); p.ellipse(14, 16.4 - i * 2, 2.8, 1.2, '#f6f8fd'); } p.rect(12, 8, 4, 4, '#dfe5f2'); p.rect(12, 8, 3, 3, '#ffffff'); p.set(16, 9, '#dfe5f2'); p.set(16, 10, '#dfe5f2'); }];
+const well = [24, 32, (p) => { p.ellipse(12, 30, 10.6, 1.8, '#3c4250'); p.rect(3, 19, 18, 11, '#9a9cac'); for (const y of [19, 23, 27]) { p.hline(3, 20, y, '#bcbecb'); p.hline(3, 20, y + 3, '#74768a'); } for (const [x, y] of [[8, 19], [15, 19], [5, 23], [12, 23], [18, 23], [9, 27], [16, 27]]) p.vline(x, y, y + 3, '#74768a'); p.ellipse(12, 19, 9.4, 2.6, '#c8cad6'); p.ellipse(12, 19, 7.4, 1.7, '#1c2c44'); p.hline(8, 14, 19, '#4a8ac0'); p.rect(4, 7, 2, 12, '#8a5e3a'); p.rect(18, 7, 2, 12, '#8a5e3a'); p.vline(4, 7, 18, '#a97a4e'); p.hline(5, 18, 9, '#6b4428'); p.vline(12, 9, 13, '#d8c090'); p.rect(10, 13, 5, 4, '#a87848'); p.hline(10, 14, 13, '#c89a68'); p.hline(10, 14, 15, '#5c6274'); for (let i = 0; i < 7; i++) p.hline(11 - i * 1.6, 12 + i * 1.6, 1 + i, i % 2 ? '#6d93b8' : '#86aed0'); p.hline(1, 22, 7, '#4c6c8c'); p.hline(10, 13, 0, '#a8cce8'); }];
+const lineProp = [34, 25, (p) => { for (const x of [1, 31]) { p.rect(x, 3, 2, 21, '#8a5e3a'); p.vline(x, 3, 23, '#a97a4e'); p.hline(x - 1, x + 2, 4, '#6b4428'); } for (let x = 2; x < 32; x++) p.set(x, 5 + Math.round(Math.sin(x / 33 * Math.PI) * 1.6), '#e8dcc0'); [[4, 8, '#ffffff', '#6aa0dc'], [13, 9, '#fff6e4', '#e0a040'], [23, 7, '#ffffff', '#58b088']].forEach(([x, w, c, s], i) => { const y = 6 + (i === 1 ? 1 : 0), h = 11 + (i % 2); p.rect(x, y, w, h, c); p.vline(x + w - 1, y, y + h - 1, '#d8d4e0'); p.hline(x, x + w - 1, y + h - 3, s); p.hline(x, x + w - 1, y + h - 5, s); p.hline(x + 1, x + w - 2, y + h, '#d8d4e0'); p.set(x + 1, y - 1, '#c08a4a'); p.set(x + w - 2, y - 1, '#c08a4a'); p.vline(x + Math.floor(w / 2), y + 2, y + h - 6, '#ecebf2'); }); }];
+const marker = [16, 20, (p) => { p.ellipse(8, 18, 6.4, 1.6, '#3c4250'); p.rect(3, 5, 10, 13, '#a4a6b4'); p.ellipse(8, 5, 5, 3.6, '#a4a6b4'); p.vline(3, 5, 17, '#c8cad6'); p.vline(12, 5, 17, '#7c7e8e'); p.hline(5, 9, 2, '#d4d6e0'); p.ellipse(8, 8, 3.4, 3.4, '#7c7e8e'); p.ellipse(8, 8, 2.7, 2.7, '#d4d6e0'); p.ellipse(8, 8, 1.4, 1.4, '#a4a6b4'); p.hline(5, 10, 13, '#74768a'); p.hline(5, 9, 15, '#74768a'); p.set(4, 16, '#7aa060'); p.set(5, 17, '#8fb878'); p.set(11, 17, '#7aa060'); }];
+export const C14A_PROPS = Object.fromEntries([
+  [T.C14A_PED, pedProp(null)], [T.C14A_PED_WATER, pedProp('water')], [T.C14A_PED_BREAD, pedProp('bread')], [T.C14A_PED_LAMP, pedProp('lamp')], [T.C14A_PED_WIND, pedProp('wind')],
+  [T.C14A_MARKER, marker], [T.C14A_PLATES, plates], [T.C14A_WELL, well], [T.C14A_LINE, lineProp], [T.C14A_CRATES, crates], [T.C14A_SACK, sackProp], [T.C14A_BARREL, barrelProp], [T.C14A_STRAW, strawProp],
+]);
+export const C14A_PROPS_KEEP = new Set(Object.keys(C14A_PROPS).map(Number));
+// 2D の 画面: たてた ものの 絵を 16×16 に 下そろえで のせる
+const flat = (id, ground) => (p, v) => { ground(p, v); const [w, h, fn] = C14A_PROPS[id], q = Object.create(Object.getPrototypeOf(p)); Object.assign(q, { w, h, px: new Array(w * h).fill(null), tg: null, tag: null }); fn(q); const k = Math.max(1, w / 16, h / 16); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const c = q.get(Math.floor(w / 2 + (x - 7.5) * k), Math.floor(h - 1 - (15 - y) * k)); if (c) p.set(x, y, c); } };
 
 export const C14A_PAINTERS = {
-  [T.C14A_STAND]: (p, v) => { grass(p, v); standStone(p); },
-  [T.C14A_TABLE]: (p, v) => table(p, v),
-  [T.C14A_TABLE_WET]: (p, v, f) => tableWet(p, f),
-  [T.C14A_TABLE_LAMP]: (p, v, f) => tableLamp(p, f),
-  [T.C14A_TABLE_USED]: (p, v) => tableUsed(p, v),
-  [T.C14A_TABLE_BOWL]: (p) => tableBowl(p),
-  ...Object.fromEntries([0, 1, 2].flatMap((qy) => [0, 1, 2].map((qx) => [T[`C14A_BIG_${qx}${qy}`], (p, v) => big(p, v, qx, qy)]))),
-  [T.C14A_MILE]: (p, v) => mile(p, v),
-  [T.C14A_POST4]: (p, v) => post(p, v),
-  [T.C14A_BENCH]: (p, v) => bench(p, v),
-  [T.C14A_WASH]: (p, v) => wash(p, v),
-  [T.C14A_STOOL]: (p, v) => stool(p, v),
-  [T.C14A_CLOTH]: (p, v) => clothLine(p, v),
-  [T.C14A_APRON]: (p, v) => apron(p, v),
-  [T.C14A_LOOM]: (p, v) => loom(p, v),
-  [T.C14A_MIRROR]: (p, v) => mirror(p, v),
-  [T.C14A_HEIGHT]: (p, v) => height(p, v),
-  [T.C14A_TOYS]: (p, v) => toys(p, v),
-  [T.C14A_UMBRELLA]: (p, v) => umbrella(p, v),
-  [T.C14A_BELL]: (p, v) => bell(p, v),
-  [T.C14A_LETTERS]: (p, v) => letters(p, v),
-  [T.C14A_STORE_OUT]: (p, v) => storeOut(p, v),
-  [T.C14A_STORE_FLOOR]: (p, v) => storeFloor(p, v),
-  [T.C14A_STORE_WALL]: (p, v) => storeWall(p, v),
-  [T.C14A_BOX]: (p, v) => box(p, v),
-  [T.C14A_KEYSTAND]: (p) => keyStand(p, false),
-  [T.C14A_KEYSTAND_ON]: (p) => keyStand(p, true),
-  [T.C14A_DOOR]: (p) => doorShut(p),
-  [T.C14A_RATWALL]: (p, v) => ratWall(p, v),
-  [T.C14A_ATTIC_FLOOR]: (p, v) => atticFloor(p, v),
-  [T.C14A_ATTIC_WALL]: (p, v) => atticWall(p, v),
-  [T.C14A_ATTIC_WINDOW]: (p) => atticWindow(p),
+  [T.C14A_MIST]: mistWall, [T.C14A_MIST_THIN]: mistThin, [T.C14A_GRASS]: grass, [T.C14A_TALLGRASS]: tall, [T.C14A_ROAD]: road, [T.C14A_FLOWER]: flower, [T.C14A_CLIFF]: cliff,
+  [T.C14A_PAVE]: pave, [T.C14A_PAVE_MARK]: paveMark, [T.C14A_HOUSE]: (p, v, f, m) => (m === 1 ? (fill(p, TB[1]), p.rect(1, 1, 14, 14, TB[0])) : houseWall(p, v)), [T.C14A_HOUSE_WIN]: (p, v, f, m) => (m === 1 ? (fill(p, TB[1]), p.rect(1, 1, 14, 14, TB[0])) : houseWin(p, v)), [T.C14A_HOUSE_DOOR]: (p, v, f, m) => (m === 1 ? (fill(p, TB[1]), p.rect(1, 1, 14, 14, TB[0])) : houseDoor(p)), [T.C14A_WOOD]: wood,
+  [T.C14A_TABLE_L]: (p, v, f, m) => table(p, v, f, m, -1), [T.C14A_TABLE]: (p, v, f, m) => table(p, v, f, m), [T.C14A_TABLE_R]: (p, v, f, m) => table(p, v, f, m, 1), [T.C14A_TABLE_WET]: (p, v, f, m) => table(p, 0, f, m, 0, wet), [T.C14A_TABLE_SHARE]: (p, v, f, m) => table(p, 0, f, m, 0, share),
+  [T.C14A_BENCH]: bench, [T.C14A_CUPBOARD]: cup, [T.C14A_FLOWERBED]: flowerbed,
+  [T.C14A_BIG_NW]: (p, v, f, m) => bigStand(p, v, f, m, 0, 0), [T.C14A_BIG_NE]: (p, v, f, m) => bigStand(p, v, f, m, 1, 0), [T.C14A_BIG_SW]: (p, v, f, m) => bigStand(p, v, f, m, 0, 1), [T.C14A_BIG_SE]: (p, v, f, m) => bigStand(p, v, f, m, 1, 1),
+  [T.C14A_STORE_FLOOR]: (p, v) => storeFloor(p, v), [T.C14A_STORE_WALL]: storeWall, [T.C14A_STORE_HOLE]: storeHole, [T.C14A_CRATE]: crate, [T.C14A_STRAW]: (p, v) => straw(p, v), [T.C14A_BEAM]: beam, [T.C14A_ATTIC]: (p, v) => storeFloor(p, v, AT), [T.C14A_MOON]: moon, [T.C14A_MOONWIN]: moonWin,
+  [T.C14A_SCALE]: (p, v, f, m) => scale(p, v, f, m, false), [T.C14A_SCALE_ON]: (p, v, f, m) => scale(p, v, f, m, true), [T.C14A_GATE]: gate,
+  [T.C14A_MARKER]: flat(T.C14A_MARKER, grass), [T.C14A_PLATES]: flat(T.C14A_PLATES, pave), [T.C14A_WELL]: flat(T.C14A_WELL, pave), [T.C14A_LINE]: flat(T.C14A_LINE, grass), [T.C14A_CRATES]: flat(T.C14A_CRATES, storeFloor), [T.C14A_SACK]: flat(T.C14A_SACK, storeFloor), [T.C14A_BARREL]: flat(T.C14A_BARREL, storeFloor),
+  ...Object.fromEntries(['PED', 'PED_WATER', 'PED_BREAD', 'PED_LAMP', 'PED_WIND'].map((n) => [T[`C14A_${n}`], flat(T[`C14A_${n}`], grass)])),
 };
-const ANIM = [T.C14A_TABLE_WET, T.C14A_TABLE_LAMP];
-export const C14A_FRAMES = Object.fromEntries(ANIM.map((id) => [id, ANIM_FRAMES14A]));
-export const C14A_SPEED = Object.fromEntries(ANIM.map((id) => [id, 420]));
+// 2コマの もの（霧・ぬれた お皿・湯気・月明かり）。台の ランプと 風車は たてた 絵なので 1コマ
+const ANIM = { [T.C14A_MIST]: 800, [T.C14A_MIST_THIN]: 900, [T.C14A_TABLE_WET]: 520, [T.C14A_TABLE_SHARE]: 480, [T.C14A_MOON]: 760, [T.C14A_PED_LAMP]: 400, [T.C14A_PED_WIND]: 400 };
+export const C14A_FRAMES = Object.fromEntries(Object.keys(ANIM).map((id) => [id, 2]));
+export const C14A_SPEED = ANIM;
 
 // ───── 2.5D ─────
 export const C14A_FLOOR_H = {};
-const TABLES = new Set([T.C14A_TABLE, T.C14A_TABLE_WET, T.C14A_TABLE_LAMP, T.C14A_TABLE_USED, T.C14A_TABLE_BOWL]);
-const BIGS = new Set([0, 1, 2].flatMap((a) => [0, 1, 2].map((b) => T[`C14A_BIG_${a}${b}`])));
+const HI = { [T.C14A_MIST]: 1.3, [T.C14A_CLIFF]: 1.25, [T.C14A_HOUSE]: 1.25, [T.C14A_HOUSE_WIN]: 1.25, [T.C14A_HOUSE_DOOR]: 1.25, [T.C14A_TABLE_L]: 0.5, [T.C14A_TABLE]: 0.5, [T.C14A_TABLE_R]: 0.5, [T.C14A_TABLE_WET]: 0.5, [T.C14A_TABLE_SHARE]: 0.5, [T.C14A_BENCH]: 0.27, [T.C14A_CUPBOARD]: 1.15, [T.C14A_FLOWERBED]: 0.2, [T.C14A_BIG_NW]: 0.42, [T.C14A_BIG_NE]: 0.42, [T.C14A_BIG_SW]: 0.42, [T.C14A_BIG_SE]: 0.42, [T.C14A_STORE_WALL]: 1.6, [T.C14A_STORE_HOLE]: 1.6, [T.C14A_MOONWIN]: 1.6, [T.C14A_GATE]: 1.6, [T.C14A_CRATE]: 0.62, [T.C14A_BEAM]: 0.55, [T.C14A_SCALE]: 0.24, [T.C14A_SCALE_ON]: 0.24 };
+const PLAIN = { [T.C14A_HOUSE_WIN]: T.C14A_HOUSE, [T.C14A_HOUSE_DOOR]: T.C14A_HOUSE, [T.C14A_STORE_HOLE]: T.C14A_STORE_WALL, [T.C14A_MOONWIN]: T.C14A_STORE_WALL, [T.C14A_CUPBOARD]: T.C14A_CUPBOARD };
 export function c14aBlockSpec(id, v) {
-  const t = (k = 0) => ['t', id, v, k];
-  if (TABLES.has(id)) return { h: 0.5, top: t(), side: ['t', T.C14A_BOX, 2, 0] };
-  if (BIGS.has(id)) return { h: 0.32, top: t(), side: ['t', T.C14A_KEYSTAND, 0, 0] };
-  switch (id) {
-    case T.C14A_STORE_OUT: return { h: 2.4, top: t(), side: t(), south: t() };
-    case T.C14A_STORE_WALL: case T.C14A_ATTIC_WALL: return { h: 1.6, top: t(), side: t(), south: t() };
-    case T.C14A_ATTIC_WINDOW: return { h: 1.6, top: ['t', T.C14A_ATTIC_WALL, v, 0], side: t(), south: t() };
-    case T.C14A_DOOR: return { h: 1.6, top: t(), side: t() };
-    case T.C14A_RATWALL: return { h: 1.1, top: t(), side: t(), south: t() };
-    case T.C14A_APRON: return { h: 1.6, top: ['t', T.WALL_WOOD, v, 0], side: ['t', T.WALL_WOOD, v, 0], south: t() };
-    case T.C14A_BOX: case T.C14A_WASH: case T.C14A_TOYS: return { h: 0.6, top: t(), side: ['t', T.C14A_BOX, 2, 0] };
-    case T.C14A_KEYSTAND: case T.C14A_KEYSTAND_ON: return { h: 0.6, top: t(), side: t() };
-    case T.C14A_STOOL: return { h: 0.3, top: t(), side: t() };
-    default: return null;
-  }
+  const h = HI[id];
+  if (!h) return null;
+  // wall … 家の かべ（map.roofs の 中に あれば、入った 時に やねと かべが ひらく）
+  return { h, ...(id === T.C14A_HOUSE || PLAIN[id] === T.C14A_HOUSE ? { wall: true } : {}), top: ['t', id, v, 1], side: ['t', PLAIN[id] || id, PLAIN[id] ? 1 : v, id === T.C14A_CUPBOARD ? 1 : 2], south: ['t', id, v, 2] };
 }
-// たてた もの（うしろは すける。1コマ）
-const from = (fn, h = 22) => [16, h, (p) => { p.ellipse(8, h - 2, 5, 1.2, '#0a0810'); fn({ ...wrap(p, h - 17) }); }];
-const wrap = (p, dy) => ({ set: (x, y, c) => p.set(x, y + dy, c), rect: (x, y, w, h, c) => p.rect(x, y + dy, w, h, c), hline: (a, b, y, c) => p.hline(a, b, y + dy, c), vline: (x, a, b, c) => p.vline(x, a + dy, b + dy, c), ellipse: (x, y, a, b, c) => p.ellipse(x, y + dy, a, b, c) });
-const noGround = (fn) => (p) => { let skip = true; const q = { ...p, rect: (x, y, w, h, c) => { if (skip && w === 16 && h === 16) return; p.rect(x, y, w, h, c); } }; fn(q); skip = false; };
-const mileProp = from(noGround((p) => {
-  p.rect(5, 2, 7, 13, ST.b); p.ellipse(8, 2, 3.5, 2.4, ST.l); p.vline(5, 2, 14, ST.hl); p.vline(11, 3, 14, ST.d); p.hline(7, 9, 5, ST.d); p.hline(6, 10, 7, ST.d); p.hline(7, 9, 9, ST.d); p.set(6, 14, ST.moss);
-}));
-const postProp = from((p) => {
-  p.vline(7, -4, 15, WD.d); p.vline(8, -4, 15, WD.l);
-  p.rect(1, -3, 6, 2, '#5a9ae0'); p.rect(9, -3, 6, 2, '#e0a83a'); p.rect(2, 1, 5, 2, '#f0dc70'); p.rect(9, 1, 5, 2, '#6ad8b8'); p.rect(6, 6, 4, 3, '#f4ecd8');
-}, 26);
-const standProp = from((p) => standStone(p));
-const bellProp = from((p) => { p.vline(3, -1, 15, WD.d); p.vline(12, -1, 15, WD.d); p.hline(3, 12, -1, WD.b); p.ellipse(8, 4, 3, 3, '#e8b83a'); p.rect(5, 5, 7, 2, '#d8a028'); p.set(7, 2, '#fff0b0'); p.set(8, 8, '#8a6a1a'); p.vline(8, 9, 10, '#c8b898'); });
-const letterProp = from((p) => { p.vline(8, 7, 15, WD.d); p.rect(3, 0, 10, 8, '#c8563e'); p.hline(3, 12, 0, '#e88a6a'); p.rect(5, 3, 6, 3, '#fbf6ea'); p.set(4, -1, '#fbf6ea'); p.set(6, -1, '#f4ecd8'); p.set(9, -1, '#fbf6ea'); });
-export const C14A_PROPS = { [T.C14A_MILE]: mileProp, [T.C14A_POST4]: postProp, [T.C14A_STAND]: standProp, [T.C14A_BELL]: bellProp, [T.C14A_LETTERS]: letterProp };
-export const C14A_PROPS_KEEP = new Set(Object.keys(C14A_PROPS).map(Number));
 export const C14A_THEMES = {};

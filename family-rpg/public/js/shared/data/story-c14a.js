@@ -17,7 +17,7 @@ import {
 import {
   C14A_MAP, C14A_LAKE, C14A_KEY, C14A_MARK, C14A_CHILD, C14A_RAT, C14A_RAT_FULL, C14A_PIPER, C14A_PIPER_FULL, C14A_ART, C14A_BOSS_MON, C14A_PLATES,
 } from '../maps/c14a-names.js';
-import { LAKE_POS14A, ROAD_POS14A, TOWN_POS14A, STORE_POS14A, TABLES14A } from '../maps/c14a-rows.js';
+import { LAKE_POS14A, ROAD_POS14A, TOWN_POS14A, STORE_POS14A } from '../maps/c14a-rows.js';
 import { LAKE_POS13D } from '../maps/c13d-rows.js';
 import { C13D_KINGS, C13D_GANG_NAMES, C13D_GANG_ART } from '../maps/c13d-names.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
@@ -37,6 +37,9 @@ const KING_KEYS = ['water', 'food', 'light', 'wind'];
 const MU = C13D_GANG_NAMES.boss;
 const KO = C13D_GANG_NAMES.mate;
 const NY = C13D_GANG_NAMES.cat;
+// 大きい 顔（C班の 絵。client/render/c14a-npc-art.js）
+const face = (who, mood = '') => [['showMon', `npc:${who}_face${mood ? `_${mood}` : ''}`]];
+const faceOff = () => [['showMon', null]];
 const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 const TOWN = C14A_MAP.town;
 const TP = TOWN_POS14A;
@@ -113,12 +116,11 @@ function startScene(title) {
 // ───── 2 霧が 晴れる（四つの 台に おみやげを のせる）─────
 function fogScene() {
   const V = LAKE_POS13D.view;
-  const at = LAKE_POS14A.stands;
   return [
     ['bgm', null],
     ['look', V.x + 1, V.y + 1],
     ...N('四つの台に、お土産を、\n一つずつ、乗せた。'),
-    ...at.map((p) => ['actor', `gf_${p.k}`, { sprite: `c14a_gift_${p.k}`, x: p.x + 0.5, y: p.y + 0.6, dir: 'down' }]),
+    ['flag', C14A_MARK.put], ['sync'],
     ['sfx', 'sparkle'],
     ...N('水が、ゆれた。パンが、湯気を立てた。\nランプが、またたいて…'),
     ['sfx', 'wind'],
@@ -130,7 +132,7 @@ function fogScene() {
     ...S(SP, 'ねえ、台のこけが、はがれてる。\n…続きが、書いてあるよ。'),
     ...N('「帰りは、両手にいっぱい、\n持ってお帰り」'),
     ...S(NO, '手ぶらで来て、両手いっぱいで帰る…？\nいったい、どんな所なんだ。'),
-    ...at.map((p) => ['remove', `gf_${p.k}`]),
+    ['unflag', C14A_MARK.put], ['sync'],
     ...N('お土産を、そっと、かかえ直した。'),
     ['actor', 'g1_m', { sprite: C13D_GANG_ART.boss, x: V.x - 2 + 0.5, y: V.y - 1 + 0.5, dir: 'right' }],
     ['actor', 'g1_n', { sprite: C13D_GANG_ART.cat, x: V.x - 3 + 0.5, y: V.y - 1 + 0.5, dir: 'right' }],
@@ -170,7 +172,9 @@ function emptyScene() {
     ['wait', 700],
     ...N('（いますかー…　いますかー…）'),
     ['bgm', C14A_TRACKS.town],
-    ['look', 21.5, 17],
+    ['wait', 900],
+    ...N('どこかで、音楽が鳴っている。\n…所々、音が、足りない。'),
+    ['look', 22, 15],
     ...N('村の真ん中に、長い、長い食卓。\nお皿が、何百枚も、ならんでいる。'),
     ...N('どのお皿も、空っぽで、\nどのお皿も、ぴかぴかだった。'),
     ...S(SP, 'おまつりの、前？\n…それとも、あと？'),
@@ -185,6 +189,7 @@ function emptyScene() {
 function childScene(x) {
   const W = TP.wet, C = TP.child;
   const n = guestsOf(x);
+  const child = (mood = '') => [['actor', 'ow', { sprite: `${C14A_ART.child}${mood ? `_${mood}` : ''}`, x: C.x + 0.5, y: C.y + 0.5, dir: 'up', shadow: false }]];
   const half = [
     ['sfx', 'step'],
     ...N('大きなパンを、二つに割った。\nぱりっ。…ほわっと、湯気が上がる。'),
@@ -196,7 +201,11 @@ function childScene(x) {
     ...S(NO, 'なくなったら、また焼けばいい。'),
     ...N(`${OW}は、一口、食べた。`),
     ['wait', 900],
+    ...child('warau'),
+    ...face(C14A_ART.child, 'warau'),
     ...N('そして、初めて、笑った。'),
+    ['wait', 700],
+    ...faceOff(),
     ['bgm', C14A_TRACKS.town],
     ...S(OW, '半分こって、増えるんだ。'),
     ...S(SP, 'ふえる？'),
@@ -210,15 +219,19 @@ function childScene(x) {
   ];
   return [
     ['bgm', null],
-    ['look', W.x + 0.5, W.y],
+    ['look', W.x + 0.5, W.y + 0.5],
     ...N('一枚だけ、ぬれたお皿。\nふちから、しずくが、ぽたり、と落ちた。'),
     ['wait', 500],
     ...S('？？？', '…それ、まだ、ふいてないよ。'),
-    ['actor', 'ow', { sprite: C14A_ART.child, x: C.x + 0.5, y: C.y + 0.5, dir: 'right' }],
+    ...child(),
     ...N('食卓の向こうに、小さな子が立っていた。\n大きすぎるエプロン。手には、布が一枚。'),
     ...S('？？？', '…おきゃくさん？'),
+    ...child('odoroku'),
+    ...face(C14A_ART.child, 'odoroku'),
     ...N('布が、ぱさりと、落ちた。'),
     ...S('？？？', 'ほんとに、来たの？'),
+    ...faceOff(),
+    ...child(),
     ...S('？？？', 'すわって！　いす、あるよ。\nあっちにも、ある。いっぱい、ある！'),
     ...S(SP, 'わたし、スピカ。\nあなたは？'),
     ...S(OW, `${OW}。お皿の、番。`),
@@ -243,6 +256,7 @@ function childScene(x) {
     ['wait', 500],
     ...S(OW, 'ころころ、って。'),
     ...S(SP, '見に行こう！\nわたしたちが、つれて帰ってくる！'),
+    ...child('sabishii'),
     ...S(OW, '…もどって、くる？'),
     ['choice', `${OW}が、じっと、こちらを見ている。`, ['必ず、もどってくる', 'うなずく'], [
       N('「必ず、もどってくる」\nはっきりと、そう言った。'),
@@ -378,22 +392,24 @@ function piperScene(first) {
     ...S(SP, '今から、スープ、作るよ。\n一緒に、食べよう？'),
     ...S(FF, 'いや。あの子が、先だ。\nわたしは、順番を待つよ。…慣れている。'),
     ...S(FF, 'その代わり、一曲、置いていこう。\nあの日、終わりまで、ふけなかった曲だ。'),
-    ['bgm', C14A_TRACKS.share],
+    ['bgm', C14A_TRACKS.flute],
     ['wait', 1600],
     ...N('水が流れるような音。麦がゆれるような音。\n明かりがともるような音。風が渡る音。'),
     ...N('かぼちゃが、くるりと、向きを変えた。\nころころ、ころころ。'),
     ...N('いもも、りんごも、チーズも。\nみんな、大倉へ、帰っていく。'),
     ['fade', 'out'],
-    ['teleport', TOWN, TP.feastSpot.x + 0.5, TP.feastSpot.y + 0.5, 'left'],
+    ['teleport', TOWN, TP.feastSpot.x + 0.5, TP.feastSpot.y + 0.5, 'down'],
     ['night', true],
-    ['look', C.x + 1.5, C.y],
+    ['look', C.x + 0.5, C.y - 0.5],
     ['fade', 'in'],
     ...N(`食卓のそばで、${OW}が、顔を上げた。\nお皿を、一枚、持ったまま。`),
     ...S(OW, '…その歌、知ってる。'),
     ...S(OW, 'みんなが、いた日の歌。'),
+    ...face(C14A_ART.child, 'sabishii'),
     ...N('ふいたばかりのお皿に、\nぽつん、と、しずくが落ちた。'),
     ...S(OW, '…あれ。ふいたのに。'),
     ['wait', 1100],
+    ...faceOff(),
     ['flag', C14A.piper], ['sync'],
     ...feastSteps(),
   ];
@@ -402,13 +418,14 @@ function piperScene(first) {
 // ───── 6 夜の 食卓（とちゅうで 切れても、食卓の 前の マスで つづきから）─────
 function feastSteps() {
   const F = TP.feastSpot, C = TP.child, B = TP.big;
-  const G = [['ff_m', C13D_GANG_ART.boss, 26.5, 23.5, 'left'], ['ff_k', C13D_GANG_ART.mate, 26.5, 20.5, 'left'], ['ff_n', C13D_GANG_ART.cat, 26.5, 21.9, 'left'], ['ff_r', C14A_ART.rat, 21.5, 20.5, 'down']];
+  // 食卓を かこむ: 北がわ … コージ・ムーサ / 南がわ … ガブロク・ニャンジ（ひとりの 子は まん中の 席）
+  const G = [['ff_k', C13D_GANG_ART.mate, 18.5, 20.6, 'down'], ['ff_m', C13D_GANG_ART.boss, 24.5, 20.6, 'down'], ['ff_r', C14A_ART.rat, 18.5, 22.7, 'up'], ['ff_n', C13D_GANG_ART.cat, 24.5, 22.7, 'up']];
   return [
     ['fade', 'out'],
     ['night', true],
     ...['c14a_musa', 'c14a_koji', 'c14a_nyan', 'c14a_ratman'].map((id) => ['hideNpc', id]),
     ...G.map(([id, sprite, x, y, dir]) => ['actor', id, { sprite, x, y, dir }]),
-    ['look', F.x + 1.5, F.y - 3],
+    ['look', F.x + 0.5, F.y + 2],
     ['bgm', C14A_TRACKS.share],
     ['fade', 'in'],
     ...N('その夜。村の煙突から、\n煙が一本、上がった。'),
@@ -419,12 +436,18 @@ function feastSteps() {
     ...S(GB, 'おかわりは、順番でい！\n割りこんだ奴は、しっぽをふむぜ！'),
     ...N(`食卓のすみに、ふた付きのおわんが一つ。\n${OW}が、スープをついで、そっと、置いた。`),
     ...S(OW, '…「笛の人の分」。'),
+    ...N(`${OW}が、小さな声で、歌い出した。`),
+    ...S(OW, '♪　水を一口\n♪　パンを半分こ'),
+    ...S(SP, '…続きは？'),
+    ...S(OW, '続きは、ね。\nみんなで、歌うの。だから、まだ。'),
     ...N('食べて、笑って、また食べて。\nやがて、みんなのお皿が、空になった。'),
     ...S(OW, '見て！'),
     ...S(OW, 'よごれた！'),
     ['wait', 700],
+    ...face(C14A_ART.child, 'warau'),
     ...S(OW, 'こんなに、よごれた！'),
     ...N(`${OW}は、よごれたお皿を、\n宝物みたいに、一枚ずつ、数えた。`),
+    ...faceOff(),
     ...S(SP, 'あらうの、手伝うよ。'),
     ...S(OW, '…ねえ。あしたも、いる？'),
     ...S(SP, 'いるよ。明日の朝も、ここにいる。'),
@@ -444,12 +467,12 @@ function feastSteps() {
     ['wait', 700],
     ...S(NO, '今の声…。\n塔の上で聞いた、影の声だ！'),
     ...N('「まだ…足りない…」\n谷の、おくからだ。'),
-    ['look', C.x + 1.5, C.y - 1],
+    ['look', C.x + 0.5, C.y - 0.5],
     ...S(SP, `…${OW}が、いない。`),
     ...N('いすの上に、大きすぎるエプロンが、\nきちんと、たたんで、置いてあった。'),
     ['wait', 700],
     ['sfx', 'wind'],
-    ['look', B.x + 1.5, B.y + 1.5],
+    ['look', B.x + 1, B.y + 1],
     ...N('食卓の先。大きな円い台の、上にだけ、\n霧が、うずをまいている。'),
     ...N('ランプで照らすと、台のふちに、\n字が、ならんでいた。'),
     ...N('「わけあう日」。その下に、日付。\n毎年、毎年、一つずつ、ほり足してある。'),
@@ -484,7 +507,7 @@ const musaTalk = (x) => [
 const kojiTalk = (x) => S(KO, x.flag(C14A.act1) ? 'なべに、スープを残してあるんだ。\n一人分。…いつ、もどってきても、いいように。' : 'あの子、おれたちを見るなり、\n「座って！」だってさ。', ...(x.flag(C14A.act1) ? [] : ['…泥棒に来た時は、\n一度も、言われたこと、なかったぜ。']));
 const nyanTalk = (x) => S(NY, x.flag(C14A.act1) ? '大倉の台、三つとも、見たニャ？\nみーんなの分が、ちゃんと、あったのニャ。' : 'つまみ食いしようにも、\n何にも、ないのニャ…。');
 
-// ───── 長い 食卓（2マスごとに ちがう 文。西の 食卓 9こ・東の 食卓 9こ）─────
+// ───── 長い 食卓（3マスごとに ちがう 文。北から 3れつ × 6こ。西から 東へ）─────
 const TABLE_TALK = [
   '一番はしの席に、札がある。\n「おそくなった人の席。走らなくて、いいよ」',
   'お皿だ。すみから、すみまで、ぴかぴか。\n自分の顔が、うつった。',
@@ -506,9 +529,8 @@ const TABLE_TALK = [
   '食卓の下に、小さなくつが、片方だけ。\nそろえて、置いてある。',
 ];
 export const TABLE_TALK_14A = TABLE_TALK;
-export const tableIndex14a = (x, y) => (x > 20 ? 9 : 0) + Math.min(8, Math.max(0, Math.floor((y - TABLES14A[0].y0) / 2)));
 const tableTalk = (i) => (x) => {
-  if (x.flag(C14A.act1) && (i === 7 || i === 8 || i === 17)) return N('よごれたお皿が、重ねてある。\n…あらうのは、あの子が、帰ってきてから。');
+  if (x.flag(C14A.act1) && i >= 12 && i !== 12 && i !== 17) return N('よごれたお皿が、重ねてある。\n…あらうのは、あの子が、帰ってきてから。');
   if (x.night && i % 3 === 1) return N('お皿の一枚、一枚に、\n小さな月が、うつっている。');
   return N(TABLE_TALK[i]);
 };
@@ -556,6 +578,10 @@ const THINGS = {
   // 洗い場の 家
   basin: T1('洗いおけに、新しい水。\nあわが一つ、ふくらんで、消えた。'),
   stool: T1('小さな、ふみ台だ。真ん中が、\n足の形に、へこんでいる。'),
+  flower: T1('花壇だ。水を、やったばかり。', '小さな札が、立っている。\n「ポチ」「タマ」「長いの」…花の、名前らしい。'),
+  stack: T1('洗ったお皿が、山になっている。\nちょっと、さわると…ぐらっ。'),
+  window: T1('家の中が、見える。\nカーテンは、真っ白。…だれも、いない。'),
+  cupboard: T1('お皿のたなだ。一枚分ずつ、場所が決まっていて、\n「うさぎ」「大きいの」と、名札がある。'),
   cloth: T1('ふきんが、ずらりと、ほしてある。\nはしの一枚が、まだ、しめっている。'),
   soap: T1('石けんが、豆つぶくらいに、小さい。\n…大事に、使っているらしい。'),
   // 布の 家
@@ -638,6 +664,9 @@ export function c14aScripts(title, open, SCRIPTS0 = {}) {
     // 大倉
     ...Object.fromEntries([0, 1, 2].flatMap((i) => [[`c14a_item${i + 1}`, itemSteps(i)], [`c14a_put${i + 1}`, standSteps(i)]])),
     c14a_gate: storeGateTalk,
+    c14a_sack_look: T1('麦の袋だ。ぺちゃんこ。\n…中に、一つぶだけ、残っていた。'),
+    c14a_barrel_look: T1('空っぽのたるだ。\n「おーい」と言うと、「おーい」と返ってきた。'),
+    c14a_hole: T1('かべに、ネズミの穴だ。\n上に小さく「出入り口」と、書いてある。'),
     ...Object.fromEntries(BOX_TALK.map((t, i) => [`c14a_box${i + 1}`, T1(t)])),
     c14a_attic: atticTalk,
     c14a_rat_event: (x) => (x.flag(C14A.child) && !x.flag(C14A.rat) ? ratScene(!seenTalk(x, 'rat')) : []),
