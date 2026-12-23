@@ -1144,6 +1144,11 @@ export class Field {
     this.slowN = 0;
   }
 
+  // 第144回: 装備の 画面（ui/gear-screen.js の .gs）が スマホの 画面を ぜんぶ おおって いる 間は、うしろの 絵を かかない（なめらかに・電池）
+  covered() {
+    return innerWidth <= 1000 && innerHeight <= 880 && !!document.querySelector('.gs');
+  }
+
   render() {
     noteC9cTheme(this); // 第92回 A班: さかさの 時は 天じょうの 色・曲の flipStage
     noteC9dStage(this); // 第93回 A班: 曲の apartStage・songStage
@@ -1156,6 +1161,7 @@ export class Field {
     noteC11cStage(this); // 第103回 A班: 曲の pairStage
     noteC11dStage(this); // 第104回 A班: 曲の towerStage
     this.heroes.tick();
+    if (this.covered()) return;
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
