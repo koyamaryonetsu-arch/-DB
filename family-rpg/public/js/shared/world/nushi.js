@@ -114,6 +114,7 @@ export function spawnNushi(world, ms, n, here = []) {
     id: nushiSym(n), sp, group: [sp], table: n.zone, zone: n.zone, tod: 'night',
     x: x + 0.5, y: y + 0.5, hx: x + 0.5, hy: y + 0.5, dir: 'down', vx: 0, vy: 0, t: 0, state: 'wander', busy: false, stun: 0,
     speed: 1.0, aggro: false, level: MONSTERS[sp]?.lv || 1, // ゆっくり 歩く・おいかけて こない（こちらから 近づく）
+    box: n.area, // この わくの 外へは 出ない（world/monsters.js の moveSymbols）
     qv: 'nushi', nu: n.id, qvc: n.glow, nuLone: 0,
   };
   ms.symbols.set(sym.id, sym);
@@ -147,7 +148,7 @@ export function nushiTouch(world, s, sym) {
 function meet(run, n) {
   for (const m of run.everyone) {
     const b = (m.char.bestiary = m.char.bestiary || {});
-    (b[n.sp] = b[n.sp] || {}).seen = (b[n.sp].seen || 0) + 1;
+    (b[n.sp] = b[n.sp] || {}).seen = b[n.sp].seen || 1; // 戦うと、戦いの 方で 数える（party.js の noteSeen）
   }
   run.world.markDirty();
 }

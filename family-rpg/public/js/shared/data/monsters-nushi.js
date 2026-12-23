@@ -98,6 +98,8 @@ export const NUSHI_BY_SP = Object.fromEntries(NUSHI.map((n) => [n.sp, n]));
 export const nushiSym = (n) => `nu_${n.id}`;
 export const NUSHI_BY_SYM = Object.fromEntries(NUSHI.map((n) => [nushiSym(n), n]));
 export const nushiFoe = (sp) => `${sp}_w`;
+// 図鑑に つける 名前: 戦う すがた（nushi_〜_w）の「見た・倒した・属性・落とし物」は 仲間の すがた（図鑑に のる 方）へ。ほかの 魔物は そのまま
+export const dexSpecies = (sp) => (/^nushi_[a-z]+_w$/.test(sp) ? sp.slice(0, -2) : sp);
 export const nushiEnc = (n) => `nushi_${n.id}`;
 // もう しるしを もらったか（1人 1回。引っ越しコードにも 入る）
 export const nushiFlag = (n) => `nu_${n.id}`;
@@ -498,12 +500,12 @@ export const NUSHI_ABILITIES = {
   },
   mnu_kagami_hikari: {
     name: '鏡のかがやき', kind: 'monster', mp: 0, target: 'self', fxAs: 'nu_kagami_2',
-    effect: { type: 'reflect', kind: 'glow' }, cast: '{a}のよろいの鏡が、一斉にかがやき出した…！', anim: 'charge',
+    effect: { type: 'reflect', kind: 'mirror' }, cast: '{a}のよろいの鏡が、一斉にかがやき出した…！', anim: 'charge',
     desc: '次の番まで、呪文を跳ね返す。武器や、呪文ではない技で攻めよう。',
   },
   mnu_tori_ame: {
     name: '雨を呼ぶ', kind: 'monster', mp: 0, target: 'self',
-    effect: { type: 'telegraph', next: 'mnu_tori_niji', windup: 25 }, cast: 'ぽつ、ぽつ…{a}が鳴くと、雨がふり始めた。\n（雨が上がると、虹で強くなってしまう！今のうちに備えよう）', anim: 'charge',
+    effect: { type: 'telegraph', next: 'mnu_tori_niji', windup: 25, banner: '！雨の後に、虹で強くなる！' }, cast: 'ぽつ、ぽつ…{a}が鳴くと、雨がふり始めた。\n（雨が上がると、虹で強くなってしまう！今のうちに備えよう）', anim: 'charge',
     desc: '次の番に虹がかかって、力が上がる。強くなった力は、打ち消す技で消せる。',
   },
   mnu_tori_niji: {
@@ -513,7 +515,7 @@ export const NUSHI_ABILITIES = {
   },
   mnu_kujira_moguru: {
     name: '夜空にもぐる', kind: 'monster', mp: 0, target: 'self',
-    effect: { type: 'burrow', next: 'mnu_kujira_nomu', warnLines: ['頭の上の星が、ぐらりとゆれた…！（来る！身を守ろう！）'] }, cast: '{a}は、夜空の深い所へ、ざぶんともぐった…！', anim: 'burrow',
+    effect: { type: 'burrow', next: 'mnu_kujira_nomu', place: 'sky', warnLines: ['頭の上の星が、ぐらりとゆれた…！（来る！身を守ろう！）'] }, cast: '{a}は、夜空の深い所へ、ざぶんともぐった…！', anim: 'sky_burrow',
     desc: '次の番まで、ねらえない。もどってくる時に「丸ごとひとのみ」。',
   },
   mnu_kujira_nomu: {
@@ -523,17 +525,17 @@ export const NUSHI_ABILITIES = {
   },
   mnu_robo_3: {
     name: 'カウントダウン', kind: 'monster', mp: 0, target: 'self',
-    effect: { type: 'telegraph', next: 'mnu_robo_2' }, cast: '{a}「ガッタイ、スルヨ。」\n消防車と電車が、走ってきた！「サン！」', anim: 'charge',
+    effect: { type: 'telegraph', next: 'mnu_robo_2', banner: '！合体まで、あと3つ！' }, cast: '{a}「ガッタイ、スルヨ。」\n消防車と電車が、走ってきた！「サン！」', anim: 'charge',
     desc: '3、2、1と数えた後に「五台大合体」。その間は攻撃してこないので、回復と守りの準備をしよう。',
   },
   mnu_robo_2: {
     name: 'カウントダウン', kind: 'monster', mp: 0, target: 'self',
-    effect: { type: 'telegraph', next: 'mnu_robo_1' }, cast: '飛行機とショベルカーが、やってきた！\n{a}「ニィ！」', anim: 'charge',
+    effect: { type: 'telegraph', next: 'mnu_robo_1', banner: '！合体まで、あと2つ！' }, cast: '飛行機とショベルカーが、やってきた！\n{a}「ニィ！」', anim: 'charge',
     desc: '「五台大合体」まで、あと2つ。',
   },
   mnu_robo_1: {
     name: 'カウントダウン', kind: 'monster', mp: 0, target: 'self',
-    effect: { type: 'telegraph', next: 'mnu_robo_go' }, cast: '最後に、船がやってきた！\n{a}「イチ！」（次が来る！身を守ろう！）', anim: 'charge',
+    effect: { type: 'telegraph', next: 'mnu_robo_go', banner: '！次に合体する！身を守れ！' }, cast: '最後に、船がやってきた！\n{a}「イチ！」（次が来る！身を守ろう！）', anim: 'charge',
     desc: '次の番に「五台大合体」。身を守ろう。',
   },
   mnu_robo_go: {

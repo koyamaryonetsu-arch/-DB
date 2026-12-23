@@ -188,7 +188,7 @@ export function templePresent(scene, ev, fx, anim, actor) {
   if (fx.type === 'reflect' && fx.kind) {
     scene.fx.play('mirror_glow', at([fx.actor]));
     g.audio.sfx('warn');
-    scene.banner('！体が光った！呪文は跳ね返される', 'danger');
+    scene.banner(fx.kind === 'mirror' ? '！鏡が光った！呪文は跳ね返される' : '！体が光った！呪文は跳ね返される', 'danger');
   }
   if (fx.reflect) {
     scene.fx.play('reflect', at([fx.reflect]));

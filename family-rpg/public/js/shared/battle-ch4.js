@@ -325,6 +325,15 @@ export function mirrorSnap(b) {
 // warnAt … ゲージが ここまで たまると「砂がもり上がった…！」（前ぶれ。身を 守る じかん）
 export const BURROW_WARN = 60;
 
+// もぐる 所ごとの ことば（技の effect.place。なければ 砂）: sand … 砂・ground … 地面・sky … 夜空（幻の主「星の骨くじら」）
+//   miss … ねらえない 時の 文・dive … もぐった 時・rise … 前ぶれ の 大きな 知らせ（client/battle-ch4.js）・warn … 前ぶれの 文（warnLines が ない 時）
+export const BURROW_PLACE = {
+  sand: { miss: 'は砂の中にもぐっている！', dive: '！砂の中にもぐった！攻撃が届かない', rise: '！砂がもり上がった！身を守れ！', warn: '砂がもり上がった…！' },
+  ground: { miss: 'は地面の中にもぐっている！', dive: '！地面にもぐった！攻撃が届かない', rise: '！地面がふくらんだ！身を守れ！', warn: '地面がふくらんだ…！' },
+  sky: { miss: 'は夜空の深い所にもぐっている！', dive: '！夜空にもぐった！攻撃が届かない', rise: '！星がゆれている！身を守れ！', warn: '頭の上の星が、ぐらりとゆれた…！' },
+};
+export const burrowPlace = (k) => BURROW_PLACE[k] || BURROW_PLACE.sand;
+
 // c から t を ねらえない（砂に もぐった 敵）。battle.js の sideOf・こんらんの 相手
 // 第4部 第2章 第3幕: 猿の兵に 運ばれて 戦いの 外に いる 味方（status.rift の away。battle-c13c.js）も 敵から ねらえない
 export function hiddenFrom(c, t) {
@@ -334,7 +343,7 @@ export function hiddenFrom(c, t) {
 // 技の 効果 { type: 'burrow', next, warnAt }（battle.js の applyAbility）
 export function burrowStart(b, c, eff, ev) {
   // warnLines … 前ぶれの 文（なければ 砂。職業クエスト 2.0 の 大ネズミは 線路の 下の 地面）
-  c.burrow = { warnAt: eff.warnAt ?? BURROW_WARN, warned: false, lines: eff.warnLines || null };
+  c.burrow = { warnAt: eff.warnAt ?? BURROW_WARN, warned: false, lines: eff.warnLines || null, place: BURROW_PLACE[eff.place] ? eff.place : 'sand' };
   // つぎの 番は とび出す 技（ai.js の decideMonster の telegraph）
   c.telegraph = eff.next || null;
   c.stance = null;
@@ -343,7 +352,7 @@ export function burrowStart(b, c, eff, ev) {
   b.queue = b.queue.filter((q) => q.id !== c.id);
   ev.forceLast = true;
   ev.atbAfter = eff.atbAfter ?? 0;
-  ev.fx = { ...(ev.fx || {}), type: 'ability', actor: c.id, targets: [c.id], side: c.side, burrow: true };
+  ev.fx = { ...(ev.fx || {}), type: 'ability', actor: c.id, targets: [c.id], side: c.side, burrow: c.burrow.place };
   ev.warn = true;
   ev.lines.push(`（${c.name}には、攻撃が届かない…！）`);
   ev.upd.push(c);
@@ -354,9 +363,9 @@ export function burrowWarn(b, pub) {
   for (const c of b.combatants) {
     if (!c.burrow || c.burrow.warned || !c.alive || c.fled || c.atb < c.burrow.warnAt) continue;
     c.burrow.warned = true;
-    const lines = [...(c.burrow.lines || ['砂がもり上がった…！']), `${c.name}が、今にも飛び出してきそうだ…！`];
+    const lines = [...(c.burrow.lines || [burrowPlace(c.burrow.place).warn]), `${c.name}が、今にも飛び出してきそうだ…！`];
     const dur = b.pace(500, 380, lines.length, 900);
-    b.emit({ t: 'msg', id: c.id, lines, upd: [pub(c)], fx: { type: 'burrowRise', actor: c.id }, warn: true, dur });
+    b.emit({ t: 'msg', id: c.id, lines, upd: [pub(c)], fx: { type: 'burrowRise', actor: c.id, place: c.burrow.place || 'sand' }, warn: true, dur });
     b.lock = Math.max(b.lock, dur);
   }
 }
@@ -382,7 +391,7 @@ export function burrowBlock(b, c, cmd, ev) {
   if (c.side !== 'ally' || !cmd || cmd.confused) return false;
   const foes = b.enemies.filter((e) => e.alive);
   if (!foes.length || !foes.every((e) => e.burrow) || !aimsAtFoes(cmd)) return false;
-  ev.lines.push(`しかし、${foes[0].name}は砂の中にもぐっている！`, `${c.name}は、ねらいをつけられない…！`);
+  ev.lines.push(`しかし、${foes[0].name}${burrowPlace(foes[0].burrow.place).miss}`, `${c.name}は、ねらいをつけられない…！`);
   ev.fx = { type: 'burrowMiss', actor: c.id, side: 'ally' };
   return true;
 }

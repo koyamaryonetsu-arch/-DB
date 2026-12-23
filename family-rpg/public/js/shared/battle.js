@@ -1848,7 +1848,7 @@ export class Battle {
       case 'burrow': burrowStart(this, c, eff, ev); break;
       case 'telegraph': {
         c.telegraph = eff.next;
-        ev.fx = { type: 'telegraph', actor: c.id };
+        ev.fx = { type: 'telegraph', actor: c.id, ...(eff.banner ? { banner: eff.banner } : {}) }; // banner … その 前ぶれに 合う 大きな 知らせ（ない 時は いつもの）
         ev.warn = true;
         // となえる 呪文（よみがえりの呪文）: つぎの 番までに 最大HPの eff.chant ぶんの ダメージで とぎれる（damage）
         if (eff.chant) {
@@ -3069,6 +3069,7 @@ export function pub(c) {
     shade: !!c.shade,
     // 砂に もぐっている（ねらえない）: 1 … もぐった / 2 … 砂が もり上がった（つぎの 番に とび出す）。battle-ch4.js
     burrow: c.burrow ? (c.burrow.warned ? 2 : 1) : 0,
+    ...(c.burrow?.place && c.burrow.place !== 'sand' ? { burrowIn: c.burrow.place } : {}), // もぐった 所（砂 いがい。battle-ch4.js の BURROW_PLACE）
     // そうびしている アクセサリーと、この たたかいで もう 使ったか（魔神のランプ）
     acc: c.side === 'ally' ? c.acc || null : undefined,
     accUsed: c.side === 'ally' ? !!c.equipUsed?.length : undefined,

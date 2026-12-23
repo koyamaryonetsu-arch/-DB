@@ -11,6 +11,7 @@ import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJ
 import { jobBattlesForLevel, JOBS } from '../data/jobs.js';
 import { NPC_SUPPORTS, GUESTS } from '../data/shops.js';
 import { MONSTERS } from '../data/monsters.js';
+import { dexSpecies } from '../data/monsters-nushi.js';
 import { MONSTER_FRIENDS, ROSTER_MAX, COMPANION_SLOTS, evolveNote } from '../data/companions.js';
 import { SLOTS, ITEMS } from '../data/items.js';
 import { cleanWagon, hasWagon, WAGON_SLOTS } from '../data/wagon.js';
@@ -465,7 +466,7 @@ export function befriendChance(c, species, mult = 1) {
 export function noteSeen(c, species) {
   if (!c) return;
   c.bestiary = c.bestiary || {};
-  for (const sp of species) {
+  for (const sp of species.map(dexSpecies)) {
     if (!MONSTERS[sp]) continue;
     const b = c.bestiary[sp] || (c.bestiary[sp] = {});
     b.seen = (b.seen || 0) + 1;
@@ -477,7 +478,7 @@ export function noteTried(c, tried) {
   if (!c || !tried?.size) return;
   c.bestiary = c.bestiary || {};
   for (const key of tried) {
-    const [sp, el] = key.split('|');
+    const [sp0, el] = key.split('|'), sp = dexSpecies(sp0);
     if (!MONSTERS[sp] || !el) continue;
     const b = c.bestiary[sp] || (c.bestiary[sp] = {});
     if (!b[`el_${el}`]) b[`el_${el}`] = 1;
@@ -485,7 +486,8 @@ export function noteTried(c, tried) {
 }
 
 // ずかん: その まものから 手に入れた 物（'drop_品物'）
-export function noteDrop(c, species, item) {
+export function noteDrop(c, sp0, item) {
+  const species = dexSpecies(sp0);
   if (!c || !MONSTERS[species] || !item) return;
   c.bestiary = c.bestiary || {};
   const b = c.bestiary[species] || (c.bestiary[species] = {});
