@@ -19,6 +19,7 @@ import { CH10_OBJECTIVE_TARGETS } from './story-c10.js';
 import { CH11_OBJECTIVE_TARGETS } from './story-c11.js';
 import { CH12_OBJECTIVE_TARGETS } from './story-c12.js';
 import { CH13_OBJECTIVE_TARGETS } from './story-c13.js';
+import { CH14_OBJECTIVE_TARGETS } from './story-c14.js';
 // 第125回 A班: 先回りクエスト「朝日のかけら」（第4部 第2章 第2幕。story-c13b.js）
 import { c13bSubQuests } from './story-c13b.js';
 // 第126回 A班: 先回りクエスト「金のくつ」（第4部 第2章 第3幕。story-c13c.js）
@@ -75,6 +76,8 @@ Object.assign(OBJECTIVE_TARGETS, CH11_OBJECTIVE_TARGETS);
 Object.assign(OBJECTIVE_TARGETS, CH12_OBJECTIVE_TARGETS);
 // 第4部 第2章（story-c13.js。国の 幕が 開いて いる 時だけ。第124回 A班）
 Object.assign(OBJECTIVE_TARGETS, CH13_OBJECTIVE_TARGETS);
+// 第4部 第3章（story-c14.js。幕が 開いて いる 時だけ。第140回 A班）
+Object.assign(OBJECTIVE_TARGETS, CH14_OBJECTIVE_TARGETS);
 
 // たのまれごと（name … クエストの 名前、who … 報告する 人、ready … もう 報告できる）
 export function subQuests(c) {

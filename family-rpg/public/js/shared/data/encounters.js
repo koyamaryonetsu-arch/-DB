@@ -66,6 +66,7 @@ import { ENCOUNTERS_C13B, FIXED_C13B, ZONE_BG_C13B } from './encounters-c13b.js'
 import { ENCOUNTERS_C13C, FIXED_C13C, ZONE_BG_C13C } from './encounters-c13c.js';
 // 第4部 第2章 第4幕（B班。encounters-c13d.js）
 import { ENCOUNTERS_C13D, FIXED_C13D, ZONE_BG_C13D } from './encounters-c13d.js';
+import { FIXED_C14A_GIFT } from './encounters-c14a-gift.js';
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -324,6 +325,8 @@ Object.assign(ZONE_BG, ZONE_BG_C13C);
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C13D);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C13D);
 Object.assign(ZONE_BG, ZONE_BG_C13D);
+// 第140回 A班: 第4部 第3章 第1幕の おみやげ集めの 少し 強めの 魔物（encounters-c14a-gift.js）
+Object.assign(FIXED_ENCOUNTERS, FIXED_C14A_GIFT);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

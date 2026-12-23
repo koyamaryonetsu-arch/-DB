@@ -28,6 +28,9 @@ import { applyCh13c, c13cTitleSteps, CH13C_PROGRESS, CH13C_OBJECTIVE_TARGETS, CH
 // 第127回 A班: 第4幕「四つの王の約束」（3つの 国を ぜんぶ クリアした あと。第2章の さいごの 幕）
 import { PART4_C13D_OPEN } from '../maps/c13d-flags.js';
 import { applyCh13d, c13dTitleSteps, CH13D_PROGRESS, CH13D_OBJECTIVE_TARGETS, CH13D_OBJECTIVE_TALK, CH13D_GO_TARGETS, C13D_OBJ } from './story-c13d.js';
+// 第140回 A班: 第3章 第1幕「霧の向こう」（開いて いると、第2章 クリアの あとの 文が 第3章の はじまりに かわる）
+import { PART4_C14A_OPEN, C14A_GO_OBJ } from '../maps/c14a-flags.js';
+export const c13dAct4Objective = (open14 = PART4_C14A_OPEN) => (open14 ? C14A_GO_OBJ : C13D_OBJ.act4);
 
 // ───── 第2章の 一本の 線（STORY_STEPS の c12_act4 の うしろ）。すきな じゅんの 国は 入れない ─────
 //   第127回 A班: 第4幕（c13d）も 入れない（始まる 条件が 3つの 国の クリア ＝ 線に ない フラグ なので、線に 入れると 前の フラグを 足す しくみと 合わない）
@@ -61,7 +64,8 @@ const goTalk = (left, all = false) => (!left.length && all ? ALL_TALK : left.len
 
 // ───── 目標の 文の 表（国の 幕が 開いて いる 時だけ まぜる）─────
 // list … 国の 表（ためす 時は 開いた 形を わたせる）/ dOpen … 第4幕が 開いて いるか（第127回 A班）
-export function ch13Tables(list = C13_KINGDOMS, dOpen = PART4_C13D_OPEN) {
+// open14 … 第3章が 開いて いるか（第140回 A班）。開くと「空っぽの谷へ（続きはアップデートで！）」を 表から ぬく（repairObjective が なおす。新しい 文は story-c14.js）
+export function ch13Tables(list = C13_KINGDOMS, dOpen = PART4_C13D_OPEN, open14 = PART4_C14A_OPEN) {
   const ks = openKingdoms(list);
   if (!ks.length) return { progress: [], targets: {}, talk: {} };
   const progress = [...kingdomsProgress(list, dOpen)];
@@ -84,9 +88,11 @@ export function ch13Tables(list = C13_KINGDOMS, dOpen = PART4_C13D_OPEN) {
   }
   // 第127回 A班: 第4幕の 文（3つの 国の 目標の あと。うしろの 方が 先に 当たる）
   if (d) {
-    for (const [f, text] of CH13D_PROGRESS) progress.push([(c) => !!c.flags?.[f], text]);
-    Object.assign(targets, CH13D_OBJECTIVE_TARGETS);
-    Object.assign(talk, CH13D_OBJECTIVE_TALK);
+    const old = (t) => open14 && t === C13D_OBJ.act4;
+    const drop = (o) => Object.fromEntries(Object.entries(o).filter(([t]) => !old(t)));
+    for (const [f, text] of CH13D_PROGRESS) if (!old(text)) progress.push([(c) => !!c.flags?.[f], text]);
+    Object.assign(targets, drop(CH13D_OBJECTIVE_TARGETS));
+    Object.assign(talk, drop(CH13D_OBJECTIVE_TALK));
   }
   return { progress, targets, talk };
 }
@@ -104,7 +110,7 @@ export function applyCh13(SCRIPTS, STORY_SCRIPTS) {
   // 第126回 A班: 第3幕「風の国」（PART4_C13C_OPEN が false の 間は、ウィンデルに 着いても 始まらない）
   applyCh13c(SCRIPTS, STORY_SCRIPTS, { title: c13cTitleSteps, open: PART4_C13C_OPEN, act3Obj: (has) => kingdomsObjective(has) });
   // 第127回 A班: 第4幕「四つの王の約束」（PART4_C13D_OPEN が false の 間は、3つの 国を クリアしても 始まらない）
-  applyCh13d(SCRIPTS, STORY_SCRIPTS, { title: c13dTitleSteps, open: PART4_C13D_OPEN });
+  applyCh13d(SCRIPTS, STORY_SCRIPTS, { title: c13dTitleSteps, open: PART4_C13D_OPEN, act4Obj: c13dAct4Objective() });
 }
 
 export { C13_WAIT_OBJ, C13_ALL_OBJ, C13_ACT0, C13A };

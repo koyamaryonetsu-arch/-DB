@@ -47,6 +47,8 @@ import { C12D, C12D_ACT_TITLE } from '../maps/c12d-flags.js';
 import { C13_CHAPTER, C13_TITLE_TEXT, C13_KINGDOMS, C13_STARTS } from '../maps/c13-flags.js';
 // 第127回 A班: 第4部 第2章 第4幕（3つの 国の あと。maps/c13d-flags.js）
 import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js';
+// 第140回 A班: 第4部 第3章（maps/c14a-flags.js）
+import { C14A, C14_CHAPTER_TITLE, C14A_ACT_TITLE } from '../maps/c14a-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -151,6 +153,14 @@ export const CHAPTERS = [
       ...C13_KINGDOMS.map((k) => ({ n: k.n, start: k.start, title: k.title, seen: k.start, clear: k.clear })),
       // 第127回 A班: 第4幕（水の 都の 王の 間で 使いの 話を 聞いて 題の 画面を 見た あと）。第2章の さいごの 幕（クリアで「第4部 第2章」の クリア）
       { n: 4, start: C13D.start, title: C13D_ACT_TITLE, seen: C13D.start, clear: C13D.act4, chapterClear: true },
+    ],
+  },
+  {
+    // 第140回 A班: 第4部 第3章「わけあう日」（中の 番号は 14。表示は chapterLabel で「第3章」）。
+    //   湖の 南の 岸で 霧の 前の 石の 台を 見て 題の 画面を 見た あと（c14a_start。幕が 開くまでは だれも 持たない）
+    n: 14, part: 4, start: C14A.start, clear: null, title: C14_CHAPTER_TITLE,
+    acts: [
+      { n: 1, start: C14A.start, title: C14A_ACT_TITLE, seen: C14A.start, clear: C14A.act1 },
     ],
   },
 ];

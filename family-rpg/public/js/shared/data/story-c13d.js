@@ -209,7 +209,7 @@ function pocketScene(first) {
 }
 
 // ───── 3〜4 話し合い（塔の 上の 円い 部屋）→ ほしがりの 影（ボス）→ 5 へ ─────
-function councilScene(first) {
+function councilScene(first, act4Obj) {
   const K = TOP_POS13D.kings;
   const B = TOP_POS13D.boss;
   const kings = KING_KEYS.map((k, i) => ['actor', `kt_${k}`, { sprite: C13D_KINGS[k][1], x: K[i].x + 0.5, y: K[i].y + 0.5, dir: i < 2 ? 'down' : 'up' }]);
@@ -271,7 +271,7 @@ function councilScene(first) {
     ['flag', C13D.shadow], ['sync'],
     ['look'],
     ['fade', 'out'], ['teleport', LAKE, LAKE_POS13D.view.x + 0.5, LAKE_POS13D.view.y + 0.5, 'down'], ['fade', 'in'],
-    ...valleySteps(),
+    ...valleySteps(act4Obj),
   ];
 }
 
@@ -285,7 +285,7 @@ const braceletSteps = () => (ITEMS[C13D_BRACELET] ? [['call', async (run) => {
   run.world.markDirty?.();
   if (got.length) run.say(`${got.join('・')}は、${ITEMS[C13D_BRACELET].name}を、1つずつ、手に入れた！`);
 }], ['sfx', 'item']] : []);
-function valleySteps() {
+function valleySteps(act4Obj = C13D_OBJ.act4) {
   const V = LAKE_POS13D.view;
   return [
     ['bgm', null],
@@ -322,7 +322,7 @@ function valleySteps() {
     ['bgm', C13D_TRACKS.end],
     ['chapter', C13D_TITLE.end, 'おめでとう！'],
     ...N('空っぽの谷。\n霧の向こうで、何が、待っているのか…。'),
-    ['objective', C13D_OBJ.act4],
+    ['objective', act4Obj],
     ['bgm', 'resume'],
   ];
 }
@@ -363,7 +363,8 @@ function capitalKing(open, old, title) {
 // ───── だいほん ─────
 //   open … 幕が 開いて いるか（maps/c13d-flags.js の PART4_C13D_OPEN）。false の 間は 3つの 国を クリアしても 始まらない
 //   SCRIPTS0 … つつむ 前の 台本（水の 都の 王）
-export function c13dScripts(title, open, SCRIPTS0 = {}) {
+//   act4Obj … 第2章 クリアの あとの 目標（第140回 A班: 第3章が 開いて いれば 第3章の はじまり。data/story-c13.js の c13dAct4Objective）
+export function c13dScripts(title, open, SCRIPTS0 = {}, act4Obj = C13D_OBJ.act4) {
   const going = (x) => open && x.flag(C13D_ACT0) && allNeed(x);
   const out = {
     c12c_king: capitalKing(open, SCRIPTS0.c12c_king, title),
@@ -381,8 +382,8 @@ export function c13dScripts(title, open, SCRIPTS0 = {}) {
     c13d_table: tableTalk,
     c13d_window: windowTalk,
     c13d_pocket_event: (x) => (x.flag(C13D.island) && !x.flag(C13D.pocket) ? pocketScene(!seenTalk(x, 'pocket')) : []),
-    c13d_council_event: (x) => (x.flag(C13D.pocket) && !x.flag(C13D.shadow) ? councilScene(!seenTalk(x, 'shadow')) : []),
-    c13d_valley_event: (x) => (x.flag(C13D.shadow) && !x.flag(C13D.act4) ? valleySteps() : []),
+    c13d_council_event: (x) => (x.flag(C13D.pocket) && !x.flag(C13D.shadow) ? councilScene(!seenTalk(x, 'shadow'), act4Obj) : []),
+    c13d_valley_event: (x) => (x.flag(C13D.shadow) && !x.flag(C13D.act4) ? valleySteps(act4Obj) : []),
   };
   // 中ボス・ボスは 2回めから 話を 短く（キャラに 見えない しるし。セーブしない）
   for (const k of ['c13d_pocket_event', 'c13d_council_event']) {
@@ -438,10 +439,10 @@ export const CH13D_GO_TARGETS = CH13D_OBJECTIVE_TARGETS[C13D_OBJ.go];
 //   title … 題の 画面の だいほん / open … 幕が 開いて いるか（PART4_C13D_OPEN）
 const WRAPPED = ['c12c_king'];
 const OLD = new WeakMap();
-export function applyCh13d(SCRIPTS, STORY_SCRIPTS, { title = c13dTitleSteps, open = false } = {}) {
+export function applyCh13d(SCRIPTS, STORY_SCRIPTS, { title = c13dTitleSteps, open = false, act4Obj = C13D_OBJ.act4 } = {}) {
   // 前の 台本を つつむ（2回 まぜても、もとの 台本を 1回だけ つつむ）
   if (!OLD.has(SCRIPTS)) OLD.set(SCRIPTS, Object.fromEntries(WRAPPED.map((k) => [k, SCRIPTS[k]])));
-  Object.assign(SCRIPTS, c13dScripts(title, open, OLD.get(SCRIPTS)));
+  Object.assign(SCRIPTS, c13dScripts(title, open, OLD.get(SCRIPTS), act4Obj));
   for (const id of CH13D_STORY_SCRIPTS) STORY_SCRIPTS.add(id);
 }
 
