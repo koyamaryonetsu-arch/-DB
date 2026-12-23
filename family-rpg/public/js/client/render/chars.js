@@ -2461,7 +2461,7 @@ export function paintSpecial(kind, dir, f) {
       // 第6章: 勇者の像・星の木・ちびアステル・ゼンマイ など（render/ch6-art.js）
       // 第88回 G4班: 作品の ガチャガチャの 台・竜神の ほこら（render/gacha-art.js）
       const c5 = paintCh5Special(kind, dir, f) || paintCh6Special(kind, dir, f) || paintGachaSpecial(kind, dir, f);
-      return c5 ? fine(c5.p, c5.oc) : null;
+      return c5 ? c5.done || fine(c5.p, c5.oc) : null; // done … はじめから こまかい 絵（第140回 c14a-npc-art.js）
     }
   }
   return fine(p, oc);

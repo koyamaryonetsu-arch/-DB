@@ -2553,3 +2553,11 @@
 - 係: A 世界と 物語・より道（まとめ役）／B 戦いと 品／C 絵（魔物 6・ボス 2・オワン・フエフキン・村と 食卓の タイル。はじめから 細かい 絵）／F 曲（谷・村・大倉・フエフキン戦・わけあう日の うた〈四つの 国の ふしが 1つに〉）
 - 第139回を 届けた あとに 始める。1だんめ（戦いは かり・幕は 閉じた まま）→ 2だんめ で 合わせて 開ける
 - 気を つける: オワンの 正体は、この 幕では 言わない。お知らせ・うわさ・図鑑・画像の 報告にも 書かない
+
+### 実装メモ（第3章 第1幕 C班 … 絵。第140回・2026-12-23。はじめから こまかい 絵）
+- **魔物 6・ボス 2**: `render/mon-fine-c14a.js`・`-c14a-boss.js`（わく: おさらくん 36×32・きりわらべ／からぶくろ／つられネズミ 36×34・おさじ兵 34×38・ころがりダル 38×36・ガブロク 72×62・フエフキン 56×84）。まだ・おそい きかいの 絵は `render/c14a-art.js`（こまかい 絵を ちぢめて `MONSTER_ART` に 入れる。B は `art` を 書かなくて よい）
+- **フエフキンの 曲ごとの 構え**: べつの 絵の 名前 `c14a_piper~march`（行進）・`~lull`（子守歌）・`~dance`（おどり）。どれも 12コマ・わくは おなじ。前ぶれの 間だけ この 名前の 絵に かえる（`client/battle-mon-state.js` の `monState` に 1行、先に たのむ `monNext` にも）
+- **人**: `render/c14a-npc-art.js`。`c14a_owan`・`c14a_piper_npc`（4方向）と `_odoroku`・`_warau`・`_sabishii`。台本の 大きい 顔は `['showMon', 'npc:c14a_owan_face']`・`…_face_warau` など。オワンは **影を 出さない**: 人（npc）は `deco: true`、役者（actor）は `shadow: false`
+- **タイル 981〜1029**（わく 981〜1040。`shared/tiles.js` の `C14A_…`・`render/tiles-c14a.js`）。家は `C14A_HOUSE`・`_WIN`・`_DOOR` で かこみ、中は `C14A_WOOD`、`roofs` を おなじ 四角に（入ると やねが ひらく）。食卓は `TABLE_L`・`TABLE`×n・`TABLE_R` を よこに、上下に `BENCH`。1まいだけ `TABLE_WET`、夜の 食卓は `TABLE_SHARE`。大皿の 台は `BIG_NW/NE/SW/SE` の 2×2（日付の 板は SW）。石の 台は `PED` → のせたら `PED_WATER/BREAD/LAMP/WIND`。倉の しかけは `SCALE` → `SCALE_ON`、とびら `GATE`
+- **見本の 場面**（食卓の 長さ 12マスと 14マスを 2れつ・まん中に 大皿の 台・布は うすい 青、石だたみは 白っぽい 黄、屋根は teal・orange・green）
+- **戦いの 背景**: `render/c14a-bg.js`（`c14a_road`・`c14a_store`・`c14a_attic` と `…_night`）。`hi: 3` … 3ばいの こまかさで かく（battlefx.js の `battleBackground`・battle.js の のばし方に 1行ずつ）
