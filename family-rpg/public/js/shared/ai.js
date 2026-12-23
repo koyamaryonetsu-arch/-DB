@@ -874,6 +874,8 @@ function chooseAttack(b, c, tac, foes) {
         const r = b.calcPhys(c, t, eff, pow, eff.element || 'phys', true);
         return r.dmg * r.hit * (eff.hits || 1);
       }
+      // 第139回: ちがう 属性の 呪文を つづけて あてる 技（aiSum。三つの章）は ぜんぶの 合計で 見る
+      if (a.aiSum) return a.effect.parts.reduce((s, p) => s + (p.type === 'magic' ? b.calcMagic(c, t, p, pow, true).dmg : 0), 0);
       return b.calcMagic(c, t, eff, pow, true).dmg;
     };
     const phys = eff.type === 'phys' || eff.type === 'drainHp';

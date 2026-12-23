@@ -104,7 +104,7 @@ export const FRIENDS_BREED8 = {
   himawari_cannon: P({
     names: ['サンフラ', 'たねゾウ', 'ひなた', 'ドーン'],
     growth: { hp: 1.4, mp: 0.9, str: 1.6, def: 1.3, agi: 0.7, mag: 0.9, heal: 0.95 },
-    learn: [[1, 'bd_tane'], [5, 'm_root_heal'], [10, 'chikaratame'], [20, 'm_branch_whip'], [35, 'tamashii'], [50, 'bd_nikkou'], [70, 'bakuretsu'], [95, 'bm_hakai'], [120, 'bd_taihou']],
+    learn: [[1, 'bd_tane'], [5, 'm_root_heal'], [10, 'chikaratame'], [20, 'm_branch_whip'], [35, 'tamashii'], [50, 'bd_nikkou'], [70, 'issen'], [95, 'bm_hakai'], [120, 'bd_taihou']],
     note: 'ひまわりの砲台。動きはおそいが、日の光をためて一発を打つ。一発の大きさなら、だれにも負けない。',
   }),
   obake_danchou: P({
@@ -138,7 +138,7 @@ export const FRIENDS_BREED8 = {
   }),
   hon_ryu: P({
     names: ['ページ', 'ものがたり', 'しおり', 'ブック'],
-    growth: { hp: 1.3, mp: 1.35, str: 1.0, def: 1.15, agi: 1.1, mag: 1.65, heal: 0.85 },
+    growth: { hp: 1.45, mp: 1.4, str: 1.25, def: 1.3, agi: 1.15, mag: 1.5, heal: 0.4 },
     learn: [[1, 'bd_shiori'], [5, 'gira'], [10, 'hyadaruko'], [20, 'iora'], [35, 'mk_raiden'], [50, 'bd_mitsu'], [70, 'merazoma'], [95, 'sg_mahyado'], [120, 'bd_oshimai']],
     gear: { weapons: ['staff'], armor: ['cloth', 'robe'], shield: false, head: 'hat' },
     note: '古い本でできた竜。炎・氷・爆発・雷・光と、色々な呪文を読み上げる。弱点を探すのが上手。',
@@ -163,7 +163,7 @@ export const BREED8_ABILITIES = {
   },
   bd_daikoushin: {
     name: 'ぷるぷるパレード', kana: 'ぷるぷるぱれーど', kind: 'monster', mp: 32, target: 'enemies',
-    effect: { type: 'phys', mult: 0.56, hits: 9, random: true, critBonus: 0.05 },
+    effect: { type: 'phys', mult: 0.55, hits: 9, random: true, critBonus: 0.05 },
     desc: '色とりどりのぷるりんが、旗とラッパで大パレード。敵にランダムで9回ぶつかる。会心の一撃も出やすい。',
     cast: 'パンパカパーン！町じゅうのぷるりんが集まってきた！{a}の、大パレード！', anim: 'quake',
   },
@@ -191,7 +191,7 @@ export const BREED8_ABILITIES = {
       ],
     },
     desc: '赤い鳥居がどこまでも続く、金色のまぼろしの世界へさそいこむ。敵全体に炎の大ダメージ。混乱やまぼろしにかかりやすい。',
-    cast: 'コーン…と鳴き声がひびいて、赤い鳥居がどこまでも続いていく…！', anim: 'fire_wave',
+    cast: 'コーン…と{a}の鳴き声がひびいて、赤い鳥居がどこまでも続いていく…！', anim: 'fire_wave',
   },
   // ───── ひまわり砲台: ためて 大きい ─────
   bd_tane: {
@@ -293,7 +293,7 @@ export const BREED8_ABILITIES = {
     cast: '{a}は、みんなの前にビスケットのかべを積み上げた！', anim: 'guard',
   },
   bd_oyatsu: {
-    name: 'おやつの時間', kana: 'おやつのじかん', kind: 'monster', mp: 16, target: 'allies', role: 'heal',
+    name: '三時のおやつ', kana: 'さんじのおやつ', kind: 'monster', mp: 16, target: 'allies', role: 'heal',
     effect: { type: 'multi', parts: [{ type: 'heal', base: [40, 52], thr: 50 }, { type: 'regen', base: [18, 23], thr: 45, dur: 30 }] },
     desc: 'ケーキとクッキーと紅茶で、一休み。仲間全員のHPを回復する。おなかがいっぱいで、しばらくの間もずっと回復が続く。',
     cast: 'カランカラン、三時のかねが鳴った！{a}の、おやつの時間！', anim: 'heal_dance',
@@ -306,27 +306,27 @@ export const BREED8_ABILITIES = {
   },
   // ───── 本の竜: いろいろな 呪文 ─────
   bd_shiori: {
-    name: 'しおりの矢', kana: 'しおりのや', kind: 'monster', spellLike: true, mp: 3, target: 'enemy',
-    effect: { type: 'magic', element: 'light', base: [15, 20], thr: 12 },
+    name: 'しおりの矢', kana: 'しおりのや', kind: 'monster', spellLike: true, mp: 2, target: 'enemy',
+    effect: { type: 'magic', element: 'light', base: [20, 27], thr: 12 },
     desc: '光るしおりを、矢のように飛ばす。敵1体に光のダメージ。',
     cast: '{a}のページから、光るしおりが飛び出した！', anim: 'holy',
   },
   bd_mitsu: {
-    name: '三つの章', kana: 'みっつのしょう', kind: 'monster', spellLike: true, mp: 20, target: 'enemies',
+    name: '三つの章', kana: 'みっつのしょう', kind: 'monster', spellLike: true, aiSum: true, mp: 15, target: 'enemies',
     effect: {
       type: 'multi',
       parts: [
-        { type: 'magic', element: 'fire', base: [38, 46], thr: 30 },
-        { type: 'magic', element: 'ice', base: [38, 46], thr: 30 },
-        { type: 'magic', element: 'bolt', base: [38, 46], thr: 30 },
+        { type: 'magic', element: 'fire', base: [50, 58], thr: 30 },
+        { type: 'magic', element: 'ice', base: [50, 58], thr: 30 },
+        { type: 'magic', element: 'bolt', base: [50, 58], thr: 30 },
       ],
     },
     desc: '「火の山の章」「氷の国の章」「雷の塔の章」を続けて読む。敵全体に、炎・氷・雷のダメージを1回ずつ。',
     cast: 'パラパラパラ…{a}が、三つの章を読み始めた！', anim: 'fire_wave',
   },
   bd_oshimai: {
-    name: '物語の終わり', kana: 'ものがたりのおわり', kind: 'monster', spellLike: true, mp: 38, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', element: 'void', base: [175, 200], thr: 85, dispel: true }, { type: 'status', status: 'silence', chance: 0.5, turns: [2, 3], quiet: true }] },
+    name: '物語の終わり', kana: 'ものがたりのおわり', kind: 'monster', spellLike: true, mp: 32, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', element: 'void', base: [193, 217], thr: 85, dispel: true }, { type: 'status', status: 'silence', chance: 0.5, turns: [2, 3], quiet: true }] },
     desc: '世界を1さつの本にして、パタンと閉じる。敵全体に、どんな敵にも効く大ダメージ。強くなっていた力を消し、呪文もふうじる。',
     cast: '「めでたし、めでたし」{a}が、大きな本をゆっくりと閉じた…。', anim: 'blast2',
   },

@@ -9,6 +9,10 @@ import { P } from './skfx-k1-props.js';
 const SCALE = 2; // かく 大きさ（1ドット ＝ 16画素まで）
 const USERS = new Set();
 export const bodyUser = (sp) => USERS.add(sp);
+// この 技を いま 使って いる 魔物（進化すると 前の 姿の 技も その まま 使える）。わからない・絵の ない 魔物なら 技の 持ち主
+export const starOf = (user, sp) => (user && USERS.has(user) ? user : sp);
+// 細かい 絵が ない 時の 小物を しゅぞくごとに かえる: { しゅぞく: { 小物: かわり } }
+export const SWAP = {};
 const frame = (sp, f, first) => (hasMonFine(sp) ? MONS.small(sp, f, 99, { scale: SCALE, first }) : null);
 
 export function warmBodies(list) {
@@ -27,9 +31,11 @@ export const bodyFrame = (t, c) => (t < c.hit * 0.45 ? 0 : t < c.hit - 50 ? F.wi
 export function B(x, c, name, cx, cy, size, o = {}) {
   const a = o.a ?? 1;
   if (!(size > 0.4) || a < 0.01) return;
+  if (!name && !hasBody(c)) return; // 細かい 絵が ある 時だけ 出す
+  name = SWAP[c.sp]?.[name] || name;
   if (!hasBody(c)) { P(x, name, cx, cy, size, o); return; }
   const im = frame(c.sp, o.f ?? (o.t !== undefined ? bodyFrame(o.t, c) : 0), false) || frame(c.sp, 0, false);
-  if (!im) { P(x, name, cx, cy, size, o); return; }
+  if (!im) { if (name) P(x, name, cx, cy, size, o); return; }
   const A = MON_FINE[c.sp], [px, pt] = A.pad || [0, 0], [w, h] = A.size, q = size * 1.2 / Math.max(w, h);
   x.save();
   x.translate(cx, cy);

@@ -29,7 +29,7 @@ export const MONSTERS_EVO = {
   }),
   pururin_tenshi: mon({
     name: 'ぷるりん天使', lv: 100, hp: 2700, mp: 420, str: 300, def: 300, agi: 230, mag: 330,
-    race: 'slime', size: 'm', flying: true, hit: 'magic', art: 'pururin', artScale: 1.6, tint: { hueTo: 48, sat: 0.7, light: 1.35 },
+    race: 'slime', size: 'm', flying: true, hit: 'magic', art: 'pururin', artScale: 1.6, tint: { hueTo: 200, sat: 0.95, light: 1.42 },
     resist: { light: 0.4, dark: 1.2, wind: 0.6, bolt: 1.2, sleep: 0.3, poison: 0.5 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_hikarinowa' }, { w: 2, id: 'ev_tenshi_shizuku', cond: 'allyHurt' }],
     desc: '頭の上に光の輪がうかぶ、天使になったぷるりん。空から降らせる光は、倒れた者も起こすという。',
@@ -37,14 +37,14 @@ export const MONSTERS_EVO = {
   // ───── ツノうさぎ ─────
   tsukimi_usagi: mon({
     name: 'つきみうさぎ', lv: 50, hp: 880, mp: 90, str: 200, def: 120, agi: 190, mag: 80,
-    race: 'beast', size: 's', hit: 'smash', art: 'tsunousagi', artScale: 1.25, tint: { hueTo: 230, sat: 0.7, light: 1.15 },
+    race: 'beast', size: 's', hit: 'smash', art: 'tsunousagi', artScale: 1.25, tint: { hue: 4, sat: 1.1, light: 1.04 },
     resist: { light: 0.7, sleep: 0.7 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'ev_mochitsuki' }, { w: 1, id: 'ev_tsuki_jump' }],
     desc: '月を見るのが大好きなうさぎ。小さなきねを持っていて、ぺったんぺったん、もちをついている。',
   }),
   jugoya_usagi: mon({
     name: '十五夜うさぎ', lv: 100, hp: 2500, mp: 200, str: 470, def: 260, agi: 330, mag: 160,
-    race: 'beast', size: 'm', hit: 'smash', art: 'tsunousagi', artScale: 1.7, tint: { hueTo: 45, sat: 0.9, light: 1.3 },
+    race: 'beast', size: 'm', hit: 'smash', art: 'tsunousagi', artScale: 1.7, tint: { hueTo: 225, sat: 0.7, light: 1.15 },
     resist: { light: 0.4, dark: 0.8, sleep: 0.4, paralyze: 0.6 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_kine_midare' }, { w: 1, id: 'ev_mangetsu' }],
     desc: '十五夜の満月から力をもらった、銀色のうさぎ。大きなきねをふるい、目にも止まらぬ速さで飛び回る。',
@@ -52,14 +52,14 @@ export const MONSTERS_EVO = {
   // ───── こぶしキノコ ─────
   genkotsu_kinoko: mon({
     name: 'げんこつキノコ', lv: 50, hp: 1150, mp: 80, str: 230, def: 160, agi: 80, mag: 70,
-    race: 'plant', size: 'm', hit: 'smash', art: 'kobushi', artScale: 1.4, tint: { hueTo: 15, sat: 1.15, light: 0.95 },
+    race: 'plant', size: 'm', hit: 'smash', art: 'kobushi', artScale: 1.4, tint: { hue: 0, sat: 1.12, light: 0.94 },
     resist: { fire: 1.4, wind: 0.8, poison: 0.3, sleep: 0.5 },
     actions: [{ w: 3, id: 'attack' }, { w: 2, id: 'ev_genkotsu' }, { w: 1, id: 'ev_houshi', cond: 'notRecent:ev_houshi' }],
     desc: 'げんこつが岩のように大きくなったキノコ。きりの中で力をためて、ドスンと一発なぐる。',
   }),
   kinoko_daiou: mon({
     name: 'キノコ大王', lv: 100, hp: 3500, mp: 180, str: 560, def: 370, agi: 130, mag: 150,
-    race: 'plant', size: 'l', hit: 'smash', art: 'kobushi', artScale: 2.0, tint: { hueTo: 350, sat: 1.3, light: 1.0 },
+    race: 'plant', size: 'l', hit: 'smash', art: 'kobushi', artScale: 2.0, tint: { hue: -8, sat: 1.25, light: 0.92 },
     resist: { fire: 1.3, wind: 0.7, blast: 0.8, poison: 0, sleep: 0.3 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_daiou_genkotsu' }, { w: 1, id: 'ev_kinoko_koushin' }],
     desc: '森のキノコたちの王様。かさのかんむりをかぶり、小さなキノコの兵隊をたくさん連れている。',
@@ -104,7 +104,7 @@ export const MONSTERS_EVO = {
   }),
   fubuki_hime: mon({
     name: 'ふぶき姫', lv: 100, hp: 2400, mp: 450, str: 280, def: 270, agi: 250, mag: 460,
-    race: 'spirit', size: 'l', hit: 'magic', art: 'snow_wisp', artScale: 1.8, tint: { hueTo: 220, sat: 0.7, light: 1.3 },
+    race: 'spirit', size: 'l', hit: 'magic', art: 'snow_wisp', artScale: 1.8, tint: { hueTo: 214, sat: 0.95, light: 1.06 },
     resist: { ice: 0, fire: 1.3, water: 0.5, wind: 0.8, sleep: 0.2, confuse: 0.5 },
     actions: [{ w: 2, id: 'attack' }, { w: 2, id: 'ev_fubuki_miya' }, { w: 1, id: 'ev_shiroi_toiki', cond: 'notRecent:ev_shiroi_toiki' }],
     desc: '雪のお宮に住む、ふぶきの姫。白い息をふうっとふくと、見渡す限りが銀色の世界になる。',

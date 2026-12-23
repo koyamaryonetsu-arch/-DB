@@ -1760,7 +1760,7 @@ export class BattleScene {
       const per = new Map();
       for (const r of ev.results || []) if (r.dmg > 0 || r.miss || r.dmg === 0) per.set(r.id, (per.get(r.id) || 0) + 1);
       k1T = playK1(this.fx, k1, {
-        me: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, foes: enemyPts, allies: allyTargets.map((t) => partyPt(this, t)), from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, crit,
+        me: actor?.side === 'ally' && !actor.mon && !actor.species ? actor : null, user: actor?.species || null, foes: enemyPts, allies: allyTargets.map((t) => partyPt(this, t)), from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, crit,
         pops: Math.max(1, ...per.values()), dmg: (ev.results || []).some((r) => r.dmg >= 0), dur: ev.dur, tempo, big: (this.layout || []).some((m) => m.h > 84 && !m.c.dead),
       });
     }
