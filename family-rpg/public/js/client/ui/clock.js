@@ -3,6 +3,9 @@ import { el, toast } from './dom.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
 import { phaseOf, darkness, PHASE_NAMES, clockHour } from '../../shared/world/clock.js';
 
+import { wxName } from '../../shared/world/weather.js';
+import { drawWxIcon, WXI } from '../render/wx-icon.js';
+
 const S = 22;
 const mixHex = (a, b, t) => {
   const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
@@ -16,6 +19,11 @@ export class ClockBadge {
     this.canvas = makeCanvas(S, S);
     this.el = el('div', { class: 'hud-clock', title: '時間' });
     this.el.append(this.canvas);
+    // 第143回: 時計の 横の 小さい 天気の しるし（天気の ある 所だけ）
+    this.wx = makeCanvas(WXI, WXI);
+    this.wx.className = 'hud-wx';
+    this.wx.hidden = true;
+    this.el.append(this.wx);
     this.last = { key: '', phase: null };
   }
 
@@ -31,6 +39,7 @@ export class ClockBadge {
       else if (this.last.phase === 'night') toast('夜が明けてきた！');
     }
     this.last.phase = phase;
+    this.weather(sky.isNight());
     const key = `${Math.round(frac * 180)}`;
     if (key === this.last.key) return;
     this.last.key = key;
@@ -38,6 +47,17 @@ export class ClockBadge {
     this.el.title = `今は${PHASE_NAMES[phase]}（${clockHour(frac)}時ごろ）`;
     this.el.dataset.phase = phase;
     this.draw(frac);
+  }
+
+  weather(night) {
+    const w = this.game.field.skyFx?.w || null;
+    const kind = !w ? '' : w.bow > 0.3 && !night ? 'bow' : w.kind === 'clear' && night ? 'star' : w.kind;
+    if (kind === this.last.wx) return;
+    this.last.wx = kind;
+    this.wx.hidden = !kind;
+    this.wx.dataset.kind = kind;
+    this.wx.title = w ? `今の天気は${wxName(w, night)}` : '';
+    if (kind) drawWxIcon(ctxOf(this.wx), kind);
   }
 
   draw(frac) {

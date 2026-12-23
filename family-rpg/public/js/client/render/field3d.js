@@ -28,6 +28,7 @@ import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVe
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
 import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js';
 // 第78回: 階段・くさりの 立体・手前の かべを ひくく（render/mark3d.js。▲▼ の 目じるしは 第82回で やめた）
+import { Sky3D } from './sky-3d.js';
 import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js';
 
 const PITCH = 55 * Math.PI / 180;
@@ -212,6 +213,7 @@ export class Field3D {
   dispose() {
     removeEventListener('resize', this.onResize);
     this.disposeStatic();
+    this.sky3?.dispose();
     for (const s of this.sprites.values()) s.material.dispose();
     this.sprites.clear();
     this.renderer.dispose();
@@ -961,7 +963,7 @@ export class Field3D {
     if (this.scene.fog && !this.dark) {
       // 砂ぼこり・砂嵐の 中は 黄土色に かすむ（遠くは 見えにくい。自分の まわりは 見える。ほかの 天気は そのまま）
       const base = this.fogBase;
-      const want = WEATHER_FOG[f.weatherKind?.()] || base;
+      const want = f.skyFx?.fog3d(WEATHER_FOG[f.weatherKind?.()] || base, THREE.Color) || base;
       const fn = this.fogNow || (this.fogNow = { near: want.near, far: want.far, color: want.color.clone() });
       const k = Math.min(1, dt / 700);
       fn.near += (want.near - fn.near) * k;
@@ -1012,6 +1014,8 @@ export class Field3D {
       if (st.puff.map !== pf) st.puff.map = pf;
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
+    // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
+    if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     this.updateSprites();
     const fresh = this.field.heroes.takeFresh();
     if (fresh) this.renderer.initTexture(this.heroTex(fresh));

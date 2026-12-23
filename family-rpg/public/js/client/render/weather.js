@@ -50,9 +50,10 @@ export class Weather {
     }
   }
 
+  // amount … 量（0〜1。時計で かわる 雪・砂ぼこりの ふり始めと やみ始め。第143回）
   // ctx … フィールドの キャンバス（せかいの ドットの 大きさで かく）/ camX, camY … カメラ（つぶを 地面と いっしょに 動かす）
   // night … 夜の くらさ（0〜0.5。第4章の 砂の かすみは 夜は うすく。ほかの 天気は いままで どおり）
-  draw(ctx, vw, vh, dt, kind, camX, camY, night = 0) {
+  draw(ctx, vw, vh, dt, kind, camX, camY, night = 0, amount = 1) {
     const cfg = KINDS[kind];
     if (!cfg) {
       if (this.kind) { this.parts = []; this.puffs = []; this.kind = null; }
@@ -81,10 +82,10 @@ export class Weather {
       const g = Math.max(0, Math.sin(this.t * 0.7) * Math.sin(this.t * 0.23 + 1)) * amp;
       this.gust += (g - this.gust) * Math.min(1, sec * 2);
     }
-    const dim = cfg.hazeRgb ? 1 - Math.min(0.5, night) * 1.2 : 1;
+    const dim = (cfg.hazeRgb ? 1 - Math.min(0.5, night) * 1.2 : 1);
     if (cfg.haze) {
       const rgb = cfg.hazeRgb || HAZE_RGB;
-      const a = (cfg.haze + this.gust / (amp * 10)) * dim;
+      const a = (cfg.haze + this.gust / (amp * 10)) * dim * Math.min(1, amount);
       if (cfg.clear) {
         // まんなか（自分の まわり）は うすく、はしへ いくほど こく
         const cx = vw / 2, cy = vh / 2;
@@ -116,7 +117,9 @@ export class Weather {
     }
     // 夜は 砂の つぶも すこし くらく
     if (dim < 1) ctx.globalAlpha = 0.45 + dim * 0.55;
-    for (const p of this.parts) {
+    const n = amount >= 1 ? this.parts.length : Math.ceil(this.parts.length * amount);
+    for (let i = 0; i < n; i++) {
+      const p = this.parts[i];
       p.x += (wind * p.z + Math.sin(this.t * 1.7 + p.ph) * cfg.sway) * sec - dcx * p.z;
       p.y += p.vy * p.z * sec - dcy * p.z;
       if (p.x < -4) p.x += vw + 8;

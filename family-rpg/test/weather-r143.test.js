@@ -175,3 +175,28 @@ test('天気の 効き目の きまり: うすい 間・夜の 晴れ・くも�
   assert.equal(skyGladTurns({ sky: 'rain' }, { job: 'mage' }, 'rain'), 0);
   assert.equal(skyLines({ sky: 'clear' }, 'clear').length, 0);
 });
+
+// ───── 画面（canvas なしで たしかめられる ところ）─────
+import { rainCount, QUALITY, RAIN_MAX, puddleAt } from '../public/js/client/render/sky-fx.js';
+import { rainbowSpot, bowLand } from '../public/js/shared/rainbow-spot.js';
+import { isBlocked } from '../public/js/shared/maps/index.js';
+
+test('雨の つぶ: 弱い きかいでは へらす・大きい 画面でも 上限', () => {
+  const full = rainCount(130, 281, QUALITY[0]), weak = rainCount(130, 281, QUALITY[2]);
+  assert.ok(full > 60 && full <= RAIN_MAX);
+  assert.ok(weak <= full * 0.4 && weak > 10);
+  assert.ok(rainCount(1000, 1000, 1) <= RAIN_MAX);
+  assert.ok(typeof puddleAt(OW, 97, 58) === 'boolean');
+});
+
+test('虹の ふもと: どの 地方でも 歩いて 行ける 地面・計算は いつも 同じ', () => {
+  for (const [id, e] of Object.entries(WX_MAPS)) {
+    const m = MAPS[id];
+    assert.ok(bowLand(m).length > 20, id);
+    for (let i = 0; i < 12; i++) {
+      const p = rainbowSpot(m, e.region, 5000 + i);
+      assert.deepEqual(p, rainbowSpot(m, e.region, 5000 + i));
+      assert.equal(isBlocked(m, p.x, p.y, no), false, id);
+    }
+  }
+});

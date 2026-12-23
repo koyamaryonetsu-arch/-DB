@@ -356,7 +356,7 @@ export function startFieldBattle(world, s, sym) {
   const nightNow = !!wx && isNightFor(world, s);
   const ctx = makeBattle(world, sessions, party, sym.group, {
     sky: skyForBattle(wx, nightNow),
-    skyLook: wx && wx.k >= 0.5 ? (wx.bow > 0.3 && !nightNow ? 'bow' : wx.kind) : null,
+    skyLook: !wx ? null : wx.bow > 0.3 && !nightNow ? 'bow' : wx.k >= 0.5 ? wx.kind : null,
     bg: ZONE_BG[sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
     bgm: sym.table === 'rare' ? 'battle' : 'battle',
     canFlee: true,

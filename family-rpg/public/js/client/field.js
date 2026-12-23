@@ -19,7 +19,7 @@ import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixe
 import { chestCanvas as chestCanvas3d } from './render/tex3d.js';
 import { chestVanishes } from '../shared/data/fieldchests.js';
 import { boardCanvas } from './render/boards.js';
-import { el } from './ui/dom.js';
+import { el, toast } from './ui/dom.js';
 import { syncTreasureGates } from './ui/treasure.js';
 import { skyNpcSprite } from './render/sky-art.js';
 import { wagonDraws } from './render/wagon.js';
@@ -27,6 +27,7 @@ import { drawTreasureGlow } from './render/treasure-glow.js';
 import { Weather } from './render/weather.js';
 import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
+import { SkyFx } from './render/sky-fx.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
@@ -295,6 +296,9 @@ export class Field {
     this.stageView = null; // 芸の 舞台（台本の 'stage'）
     // 雪・ふぶき・火の粉（render/weather.js）
     this.weather = new Weather();
+    // 第143回: 雨・霧・風・虹（時計と 地方の 天気。render/sky-fx.js）
+    this.skyFx = new SkyFx(this);
+    this.skyFx.say = (text) => toast(text);
     addEventListener('resize', () => this.resize());
     this.resize();
   }
@@ -1152,6 +1156,7 @@ export class Field {
     noteC11cStage(this); // 第103回 A班: 曲の pairStage
     noteC11dStage(this); // 第104回 A班: 曲の towerStage
     this.heroes.tick();
+    if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1177,6 +1182,7 @@ export class Field {
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
       }
     }
+    this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら
     if (m.sparkles) {
       const now = Date.now();
@@ -1317,7 +1323,7 @@ export class Field {
       ctx.globalCompositeOperation = 'source-over';
     }
     // 雪・ふぶき・火の粉（第3章）・砂ぼこり・砂嵐（第4章。夜は かすみを くらく）。render/weather.js
-    this.weather.draw(ctx, this.vw, this.vh, this.lastDt || 16, this.weatherKind(), camX, camY, na);
+    this.drawWeather(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), camX, camY, na, true);
     this.renderLabels(camX, camY);
   }
 
@@ -1326,8 +1332,30 @@ export class Field {
     if (this.weatherOverride !== undefined && this.weatherOverride !== null) return this.weatherOverride || null;
     const m = this.map;
     if (!m) return null;
+    // 第143回: 時計で かわる 天気（world/weather.js）
+    if (this.skyFx.w) return this.skyFx.kind() || (this.flakes()[1] > 0.3 ? this.flakes()[0] : null);
+    return this.mapWeather();
+  }
+  // マップに 決まって いる 天気
+  mapWeather() {
+    const m = this.map;
     if (m.weatherAt) return m.weatherAt(Math.floor(this.me.x), Math.floor(this.me.y));
     return m.weather || null;
+  }
+
+  // 雪・砂などの つぶの しゅるいと 量（0〜1）。物語の 場面の 間は マップに 決まって いる 天気の まま
+  flakes() {
+    const fx = this.skyFx, own = this.mapWeather();
+    if (!fx.w || (this.weatherOverride !== undefined && this.weatherOverride !== null)) return [this.weatherKind(), 1];
+    const [kind, k] = fx.flake();
+    return own && !fx.inHouse && fx.show < 1 ? [own, k + (1 - fx.show)] : [kind, k];
+  }
+  // 空の 天気（人の 上）: 虹の ふもと → 雪・砂 → 雨・霧・風
+  drawWeather(ctx, P, camX, camY, na, flat) {
+    const dt = this.lastDt || 16, [kind, k] = this.flakes();
+    this.skyFx.drawSpot(ctx, P);
+    this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
+    this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
   }
 
   // ───────────── 2.5D で かく ─────────────
@@ -1489,7 +1517,7 @@ export class Field {
       }
       ctx.globalCompositeOperation = 'source-over';
     }
-    this.weather.draw(ctx, this.vw, this.vh, this.lastDt || 16, this.weatherKind(), this.me.x * TS, this.me.y * TS, na);
+    this.drawWeather(ctx, P, this.me.x * TS, this.me.y * TS, na, false);
     this.renderLabels(0, 0);
   }
 
