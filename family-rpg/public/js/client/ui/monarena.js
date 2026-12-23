@@ -17,7 +17,10 @@ import { faceURL } from '../field.js';
 import { boardIconURL } from '../render/boards.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
+import { crestURL } from '../render/mona-crest.js';
+import { monaFx } from './monarena-fx.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
+import { monRankInfo } from '../../shared/data/monarena.js';
 import {
   TEAM_MAX, whereLabel, normTeam, sortStrong, presetTeam, initialTeam, placeInSlot, removeAt, moveUp,
   rankState, rankName, familyRows, teamStats, avgLevel,
@@ -58,6 +61,18 @@ const CSS = `
 .mona-big { display: flex; gap: 0.6em; align-items: center; }
 .mona-stats { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 1em; margin-top: 0.2em; font-variant-numeric: tabular-nums; }
 .mona-stats .k { color: var(--muted); }
+
+.monarena-panel .menu .item.mona-rank .face { width: 1.9em; height: 1.9em; border: 0; background: none; border-radius: 0; image-rendering: auto; }
+.monarena-panel .menu .item.mona-rank.locked .face, .mona-crest.locked { filter: grayscale(1) brightness(0.62); }
+.monarena-panel .hd.mona-rk { display: flex; align-items: center; column-gap: 0.4em; min-height: 2.7em; }
+.mona-crest { width: 2.8em; height: 2.8em; flex: none; margin: -0.2em 0; }
+.mona-foes { display: flex; align-items: flex-end; gap: 0.5em; margin: 0.2em 0 0.3em; padding: 0.35em 0.5em; border-radius: 10px; background: linear-gradient(rgba(255, 220, 140, 0.05), rgba(214, 160, 84, 0.34)); border: 1px solid rgba(255, 214, 107, 0.35); }
+.mona-foes canvas { display: block; image-rendering: pixelated; }
+.mona-champ { flex: none; display: flex; flex-direction: column; align-items: center; }
+.mona-champ .nm { display: inline-flex; align-items: center; gap: 0.35em; margin-top: 0.15em; font-size: var(--fs-small); white-space: nowrap; }
+.mona-champ .tag { padding: 0 0.6em; border-radius: 1em; background: #ffcf4a; color: #3a2208; font-size: 0.9em; }
+.mona-rest { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: flex-end; gap: 0.2em; }
+.mona-foes.dark canvas { filter: brightness(0) drop-shadow(0 0 1.5px rgba(255, 226, 150, 0.75)); }
 .mona-rank-st { display: inline-block; margin-left: 0.5em; font-size: var(--fs-small); }
 .mona-rank-st.cleared { color: #ffd66b; }
 .mona-rank-st.locked { color: #6d6c88; }
@@ -215,6 +230,8 @@ const RULES = [
 
 // ───────────── 受付の 画面 ─────────────
 export async function monArenaUI(game, data = {}) {
+  // 王者の 登場・勝ちぬきの 絵（まどは 開かない。すぐ もどる）
+  if (data.fx) { monaFx(game, data); return; }
   addCss();
   const mode = ['rank', 'family', 'reg'].includes(data.mode) ? data.mode : 'rank';
   const ct = new Counter(game, { title: data.name || 'モンスター闘技場', keeper: data.keeper || '闘技場の受付', icon: boardIconURL('arena'), cls: 'monarena-panel' });
@@ -268,14 +285,23 @@ export async function monArenaUI(game, data = {}) {
 }
 
 // ───────────── ランク戦 ─────────────
+// 出て くる 相手（王者は 大きく。まだの 部は 影だけ）
+function rankFoes(r, s) {
+  const champ = r.champSp, dark = s === 'locked';
+  const rest = [...new Set((monRankInfo(r.rank)?.fights || []).flat())].filter((sp) => sp !== champ && MONSTERS[sp]).slice(0, 5);
+  const px = picSize();
+  return el('div', { class: `mona-foes ${dark ? 'dark' : ''}` },
+    MONSTERS[champ] ? el('div', { class: 'mona-champ' }, monPic(champ, Math.round(px * 1.6)), el('span', { class: 'nm' }, el('span', { class: 'tag', text: '王者' }), dark ? '？？？' : r.champ || MONSTERS[champ].name)) : '',
+    el('div', { class: 'mona-rest' }, ...rest.map((sp) => monPic(sp, Math.round(px * 0.85)))));
+}
 const RANK_RIGHT = { locked: 'まだ', cleared: '★勝ち抜いた', open: '' };
 function rankInfo(r) {
   const s = rankState(r);
   const box = el('div', { class: 'ct-item' });
-  box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: rankName(r) }),
+  box.append(el('div', { class: 'hd mona-rk' }, el('img', { class: `mona-crest ${s}`, src: crestURL(r.rank), alt: '' }), el('span', { class: 'gold', text: rankName(r) }),
     el('span', { class: `mona-rank-st ${s}`, text: s === 'locked' ? 'まだ開いていない' : s === 'cleared' ? '★勝ち抜いた' : '挑戦できる' })));
-  if (r.lv) box.append(el('div', { class: 'bank-row' }, el('span', { text: '目安のレベル' }), el('span', { class: 'gold', text: `Lv${r.lv}くらい` })));
-  box.append(el('div', { class: 'bank-row' }, el('span', { text: '戦い方' }), el('span', { text: '休みなしの3連戦' })));
+  box.append(rankFoes(r, s));
+  box.append(el('div', { class: 'bank-row' }, el('span', { text: '休みなしの3連戦' }), r.lv ? el('span', {}, '目安 ', el('span', { class: 'gold', text: `Lv${r.lv}くらい` })) : ''));
   if (r.hint) box.append(el('div', { class: 'mona-note small', text: s === 'locked' ? `ヒント: ${r.hint}` : r.hint }));
   return box;
 }
@@ -293,7 +319,7 @@ async function rankFlow(ctx) {
     await ct.say('どの部に挑戦する？');
     const items = st.ranks.map((r, i) => {
       const s = rankState(r);
-      return { value: i, label: rankName(r), right: s === 'open' ? (r.lv ? `Lv${r.lv}くらい` : '') : RANK_RIGHT[s], rightCls: s, cls: `mona-rank ${s}` };
+      return { value: i, label: rankName(r), right: s === 'open' ? (r.lv ? `Lv${r.lv}くらい` : '') : RANK_RIGHT[s], rightCls: s, cls: `mona-rank ${s}`, face: crestURL(r.rank) };
     });
     ct.info(rankInfo(st.ranks[idx]));
     const it = await ct.pick(items, { start: idx, onMove: (x) => ct.info(rankInfo(st.ranks[x.value])) });

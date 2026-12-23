@@ -78,6 +78,8 @@ export function refreshRegSnap(c) {
   return true;
 }
 
+// 勝った 時に 出す 仲間の 絵
+const teamPics = (entries) => entries.map((e) => ({ sp: e.char.species, name: e.char.name }));
 // ことばに 出す 名前は、受付の 一覧と おなじ「始まりの部」の 形
 const partName = (R) => `「${R.title}」`;
 
@@ -253,12 +255,12 @@ export async function rankRun(run, s, R, keys) {
   for (let i = 0; i < 3; i++) {
     if (i < 2) run.batch.push(say(MONARENA_CALLER, i === 0 ? '第1戦、始め！' : '第2戦！休むひまはないぞ！'));
     else {
+      // 王者の 登場（client/ui/monarena-fx.js。文の うしろに 出て、戦いが 始まると 消える）
+      run.batch.push(['ui', 'monarena', { fx: 'champ', rank: R.rank, part: R.title, sp: monChampOf(R), name: monChampName(R) }]);
       run.batch.push(say(MONARENA_CALLER, `いよいよ第3戦！\n${partName(R)}の王者、${monChampName(R)}の登場だ！`));
-      run.batch.push(['showMon', monChampOf(R)]);
     }
     if (!(await flushOk(run))) return 'abort';
     const res = await startMonBattle(w, s, { kind: 'rank', rank: R, fight: i, fighters });
-    if (i === 2) run.batch.push(['showMon', null]);
     if (res !== 'win') {
       run.batch.push(...(res === 'lose'
         ? [
@@ -273,9 +275,9 @@ export async function rankRun(run, s, R, keys) {
     }
     if (i < 2) run.batch.push(say(null, `第${i + 1}戦に勝った！\n（HPとMPは、回復しないまま…次の戦いへ！）`));
   }
-  run.batch.push(['sfx', 'win'], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${partName(R)}、勝ち抜きだ！！`));
+  run.batch.push(['sfx', 'win'], ['ui', 'monarena', { fx: 'win', rank: R.rank, part: R.title, team: teamPics(t.entries) }], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${partName(R)}、勝ち抜きだ！！`));
   run.batch.push(...monClearRewards(w, s, R));
-  run.batch.push(say(MONARENA_CLERK, monClearText(R.rank)));
+  run.batch.push(say(MONARENA_CLERK, monClearText(R.rank)), ['ui', 'monarena', { fx: 'off' }]);
   refreshRegSnap(c);
   w.sendSelf(s);
   w.markDirty();
@@ -342,7 +344,7 @@ export async function familyRun(run, s, oppId, keys, even) {
   if (res === 'win' || res === 'lose') {
     const first = noteFamResult(c, oppId, res === 'win');
     const r = monArenaRecord(c).fam[oppId] || { w: 0, l: 0 };
-    if (res === 'win') run.batch.push(['sfx', 'win'], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${opp.name}のチームに勝った！`));
+    if (res === 'win') run.batch.push(['sfx', 'win'], ['ui', 'monarena', { fx: 'win', title: '勝ち！', part: `${opp.name}のチームに勝った`, team: teamPics(t.entries) }], say(MONARENA_CALLER, `勝者、${c.name}の魔物たち！\n${opp.name}のチームに勝った！`));
     else run.batch.push(say(MONARENA_CALLER, `勝者、${opp.name}のチーム！\nいい勝負だったぞ！`));
     if (first) {
       c.medalSpots = c.medalSpots && typeof c.medalSpots === 'object' ? c.medalSpots : {};

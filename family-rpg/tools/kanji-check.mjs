@@ -334,6 +334,8 @@ export function gameFiles() {
     'public/js/client/ui/roulette.js', 'public/js/client/ui/sugoroku.js', 'public/js/client/render/sugoroku.js',
     // 第50回 D2: すごろくを 豪華に（すごろくだけの 装備・えんしゅつ・盤の かざり）
     'public/js/shared/data/items-sugoroku-r50.js', 'public/js/client/render/sugoroku-fx.js', 'public/js/client/render/sugoroku-deco.js',
+    // 第141回 B組
+    'public/js/client/ui/sugoroku-cards.js', 'public/js/client/ui/monarena-fx.js', 'public/js/client/render/sugoroku-scene.js',
     // めずらしい 強い 魔物（ぷるりん騎士・ヴァルドラゴン など）
     'public/js/shared/data/monsters-rare.js', 'public/js/client/render/rare-art.js',
     // 第50回 D3: 景品を 豪華に（カジノ・小さなメダル・星のかけら）

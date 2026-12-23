@@ -588,7 +588,7 @@ function wheel(ctx, moved = false) {
     default: {
       const n = gainGold(ctx, b.gold[1] * 4 * m);
       const id = weighted(rng, b.chest || b.items);
-      ctx.say(`ルーレットのマス！\nくるくる…★！大当たり！！\n${fmt(n)}ゴールドと、${ITEMS[id].name}を手に入れた！`, 'jackpot');
+      ctx.say(`ルーレットのマス！\nくるくる…★！大当たり！！\n${fmt(n)}ゴールドと、${nameN(id, m)}手に入れた！${twice(ctx)}`, 'jackpot');
       gainItem(ctx, id, m);
     }
   }
