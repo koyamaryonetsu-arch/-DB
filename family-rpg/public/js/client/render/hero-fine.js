@@ -6,6 +6,7 @@ import * as body from './hero-fine-body.js';
 import { drawFineFace, fineGlasses, EXPRESSIONS } from './hero-fine-face.js';
 import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js';
 import * as cloth from './hero-fine-cloth.js';
+import { fineWeapon } from './hero-fine-arsenal.js';
 import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js';
 
 export { FineCanvas, FINE_RES, EXPRESSIONS };
@@ -49,7 +50,9 @@ export function fineKit(cv, a) {
   }
   if (HD?.kind === 'circlet') K.hat = (H, view) => cloth.circlet(cv, H, view, HD);
   // ── ぶき・盾（hero-gear.js が cv.fine を みて よぶ） ──
-  if (W && hasFineSword(W)) K.sword = fineSword;
+  if (W) K.weapon = fineWeapon(W); // 上の 品（★4・★5・ランク7から）と、はじめの 剣に ない 形
+  if (!K.weapon) delete K.weapon;
+  if (W && !K.weapon && hasFineSword(W)) K.sword = fineSword;
   if (SH && hasFineShield(SH)) K.shield = fineShield;
   cv.fine = K;
   return K;
