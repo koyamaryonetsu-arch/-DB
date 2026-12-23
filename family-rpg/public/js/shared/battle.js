@@ -2504,8 +2504,11 @@ export class Battle {
     const n = ev.comboCount || 1;
     if (n >= 2) {
       ev.combo = n;
-      ev.lines.splice(1, 0, `れんけい${n}！`);
-      shiftHits(ev, 1, 1); // 第134回 B1: 何回も 当たった 文の しるしも ずらす（battle-hits.js）
+      // 1つの 技で 2回 ダメージの 部品が ある ときも 1行だけ（第138回 V9）
+      if (!ev.lines.includes(`れんけい${n}！`)) {
+        ev.lines.splice(1, 0, `れんけい${n}！`);
+        shiftHits(ev, 1, 1); // 第134回 B1: 何回も 当たった 文の しるしも ずらす（battle-hits.js）
+      }
     }
     this.combo = { count: n, actor: c.id, element: element || 'phys', time: this.time };
   }

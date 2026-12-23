@@ -228,7 +228,7 @@ test('第45回 ドラクエふうの 技: battle.js・battlefx.js・audio.js に
   const b = src('../public/js/client/battle.js');
   assert.match(b, /Object\.assign\(HIT_DELAY, DQ_HIT\)/);
   assert.match(b, /\.\.\.DQ_SFX/);
-  assert.match(b, /DQ_ALLY_FX\[anim\]/);
+  assert.match(readFileSync(new URL('../public/js/client/battle-allyfx.js', import.meta.url), 'utf8'), /DQ_ALLY_FX\[anim\]/);
   // 敵が みんなに つかう ときも、味方を 回復する ときも、みんなの いちに 出す
   assert.match(b, /DQ_ANIMS\.has\(anim\)/);
   assert.match(src('../public/js/client/audio.js'), /SFX_DQ\[id\]\(this, T\)/);

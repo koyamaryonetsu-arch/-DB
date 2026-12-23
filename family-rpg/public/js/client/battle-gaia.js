@@ -1,10 +1,9 @@
 // 第5章 Step 4 ガイアイーター（多部位の 戦い）と クモイ地方・古い神殿の 魔物の がめん（client/battle-ch5.js から よぶ。サーバーがわは shared/battle-gaia.js）
-// ・部位の 見せかた: 左から しっぽ・体・頭（戦いの 頭は ガイアイーターの 頭の え。gaiaSprite）。ならぶと 1ぴきの 大ムカデ
+// ・部位の 見せかた: 左から しっぽ・体・頭（戦いの 頭は ガイアイーターの 頭の え。battleArt）。ならぶと 1ぴきの 大ムカデ
 // ・ねらう じゅんの ヒント（わ だけ）: 今 ねらうと よい 部位（しっぽ → 体 → 頭）に だいだいの「ねらいめ」の わ（gaiaDraw）。
 //   頭は 体が 生きている 間 青い たての しるし（守られている）。しっぽが 生きている 間は 体へ 土の つぶが ながれる（土はこび）。
 //   ねらう じゅんの ヒントは「ねらいめ」の わ だけ（はじめの バナーは 出さない。家族の 答え）。部位を たおすと 短い バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
-import { monsterCanvas } from './render/monsters.js';
 
 const TAIL = 'gaia_tail', BODY = 'gaia_body', HEAD = 'gaia_eater';
 const ORDER = [TAIL, BODY, HEAD];
@@ -25,10 +24,8 @@ export const GAIA_SFX = {
   mist: 'wind', wyvern_dive: 'smash', thunder_breath: 'thunder', tail_whip: 'whip',
 };
 
-// 戦いの え: ガイアイーターの 頭は 頭の え（図鑑の gaia_eater は 体ぜんぶの え）
-export function gaiaSprite(c, frame = 0) {
-  return c?.species === HEAD ? monsterCanvas('gaia_head', frame) : null;
-}
+// 戦いの え: ガイアイーターの 頭は 頭の え（図鑑の gaia_eater は 体ぜんぶの え）。絵の 名前に する（こまかい 絵も この 名前で 出す）
+export const battleArt = (sp) => (sp === HEAD ? 'gaia_head' : sp);
 
 // 今の ようす（がめんの 敵から）
 export function gaiaView(scene) {

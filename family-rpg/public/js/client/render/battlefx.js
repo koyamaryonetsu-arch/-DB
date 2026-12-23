@@ -2113,6 +2113,9 @@ export class Effects {
     this.add({ kind: 'shake', x: 0, y: 0, color: '#000', life: 1, delay, dur: ms, amp });
   }
 
+  // 大技の 絵の のこりを 4ばいの 速さで おわらせる（次の 人の 番。client/battle.js の hush）。音・数を 出す よびだし（call）は そのまま
+  rush() { for (const p of this.parts) if (p.kind !== 'call') p.rush = 4; }
+
   update(dt) {
     const real = dt;
     this.guard.tick(real); // 見張りは 本当の 時間で
@@ -2120,7 +2123,7 @@ export class Effects {
     const dt1 = dt;
     for (const p of this.parts) {
       // 第48回の 大技: おそい 設定でも 0.85 の 速さ（p.ts。render/axfx.js の withTs）
-      const dt = p.ts ? dt1 * p.ts : dt1;
+      const dt = (p.ts ? dt1 * p.ts : dt1) * (p.rush || 1);
       if (p.delay > 0) { p.delay -= dt; continue; }
       p.age += dt;
       if (p.kind === 'proj') {

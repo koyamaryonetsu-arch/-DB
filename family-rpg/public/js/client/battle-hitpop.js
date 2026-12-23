@@ -8,6 +8,7 @@ const CSS = `
 .b-plate.two { white-space: normal; border-radius: 12px; line-height: 1.15; }
 .b-plate.two .who { white-space: nowrap; flex: none; max-width: 40%; }
 .dmg.total { color: #ffe066; font-size: calc(var(--fs) * 1.3); }
+.dmg.total.bye { visibility: hidden; transition: visibility 0s 90ms; }
 `;
 if (typeof document !== 'undefined' && !document.getElementById('r134-hitpop-css')) {
   const s = document.createElement('style');
