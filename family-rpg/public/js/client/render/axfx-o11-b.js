@@ -1,10 +1,12 @@
 // 第137回 F（o11）: 幻の 大技 その2（竜神・火竜・二重の太刀 / 八竜影分身の術 / 真理のとびら・大呪文 / 熱と風の全館運転）
-import { sprite, back, cut, dome, fanFx, bglow, stream, dragon, puffs, quakeFx, hitFx, toParty, nOf, footY, hash, rnd, lerp, TAU, O11_FINE, bez, bloom, spr, softGlow, clamp01, easeInOut, easeOut } from './axfx-o11-kit.js';
+import { art, sprite, back, cut, dome, fanFx, bglow, stream, dragon, puffs, quakeFx, hitFx, toParty, nOf, footY, hash, rnd, lerp, TAU, O11_FINE, bez, bloom, spr, softGlow, clamp01, easeInOut, easeOut } from './axfx-o11-kit.js';
 import { AX_BACK, backEnv } from './axfx-back.js';
 import { txt } from './axfx-o4-kit.js';
 
 const mid = (c) => ({ x: c.center.x, y: Math.min(c.H - 34, Math.max(64, c.center.y)) });
 
+// 開ききった とびらの 中の 光（3つの 光を 1まいに）
+art('gate_glow', 124, 124, (x) => { x.globalCompositeOperation = 'lighter'; softGlow(x, 0, 0, 62, '#ff1a3a', 1); softGlow(x, 0, 0, 34, '#ffb06a', 1); softGlow(x, 0, 0, 18, '#ffffff', 1); }, 1);
 // とびら（開く: open0 → open1 ms）。x, y … まん中、s … 大きさ
 AX_BACK.o11BGate = (x, p) => {
   const e = backEnv(p); if (e <= 0.004) return;
@@ -14,7 +16,7 @@ AX_BACK.o11BGate = (x, p) => {
   x.save(); x.imageSmoothingEnabled = true; x.translate(p.x + sh, p.y + (1 - easeOut(clamp01(p.age / 260))) * 46); x.scale(s, s);
   x.globalAlpha = e; x.fillStyle = '#2a0410'; x.beginPath(); x.moveTo(-35, 48); x.lineTo(-35, -36); x.quadraticCurveTo(-20, -47, 0, -45); x.quadraticCurveTo(20, -47, 35, -36); x.lineTo(35, 48); x.fill();
   // 中の 赤い 光（渦）
-  x.save(); x.clip(); x.globalCompositeOperation = 'lighter'; softGlow(x, 0, 4, 62, '#ff1a3a', e * (0.35 + 0.65 * u)); softGlow(x, 0, 4, 34 + 4 * Math.sin(p.age / 50), '#ffb06a', e * u); softGlow(x, 0, 4, 18, '#ffffff', e * u);
+  x.save(); x.clip(); x.globalCompositeOperation = 'lighter'; if (u >= 1) { const g = spr('gate_glow'); x.globalAlpha = e; if (g) x.drawImage(g, -62, -58, 124, 124); } else { softGlow(x, 0, 4, 62, '#ff1a3a', e * (0.35 + 0.65 * u)); softGlow(x, 0, 4, 34 + 4 * Math.sin(p.age / 50), '#ffb06a', e * u); softGlow(x, 0, 4, 18, '#ffffff', e * u); }
   x.globalAlpha = e * 0.5 * u; x.strokeStyle = '#ffd8a0'; x.lineWidth = 1.2; for (let i = 0; i < 6; i++) { const a = p.age / 160 + i * 1.05; x.beginPath(); x.ellipse(0, 4, 8 + i * 6, 12 + i * 8, 0, a, a + 2); x.stroke(); }
   x.restore(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = e;
   const w = Math.max(0.12, Math.cos(u * 1.42));

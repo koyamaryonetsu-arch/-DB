@@ -27,25 +27,29 @@ const smap = {
     const xs = [26, 74, 128, 182, 230], up = (i) => 60 + i * 95;
     scene(fx, L, (x, t) => {
       const a = env(t, 0, 220, L - 340, L - 20), h = t - hit;
-      backdrop(x, 'smap', a, (g) => {
+      const field = (g) => {
         skyFill(g, [[0, '#0e0a3a'], [0.4, '#3a2280'], [0.62, '#d06ab0'], [0.68, '#ffc89a']]); stars(g, 110, 31, 80);
         for (let i = 0; i < 30; i++) { g.fillStyle = i % 2 ? '#2a1a5e' : '#38246e'; g.beginPath(); g.ellipse(i * 10 - 16, 98, 18, 8 + hash(i) * 10, 0, 0, TAU); g.fill(); }
         ground(g, 97, '#4a9a5a', '#123a3a');
         for (let i = 0; i < 260; i++) { const k = hash(i * 3) ** 0.7, py = 99 + k * 46, px = hash(i * 7) * W, s = 0.8 + k * 1.9; line(g, `M${px} ${py}L${px + 1} ${py - 3 * s}`, '#7ad87a', 0.6, 0.6); if (i % 3 === 0) { fill(g, starD(px, py - 3 * s, 1.5 * s, 5, 0.6), FIVE[i % 5]); fill(g, `E${px} ${py - 3 * s} ${0.5 * s} ${0.5 * s}`, '#ffffff'); } }
-      });
-      // 5色の スポットライト（ぜんぶ ついたら 1まいの 絵に まとめる）
+      };
+      const lit = t > up(4) + 160; // スポットライトが ぜんぶ ついた
+      if (!lit) backdrop(x, 'smap', a, field);
+      // 5色の スポットライト（ぜんぶ ついたら 背景と 1まいの 絵に まとめる）
       const spot = (g, i, k) => {
         const gr = g.createLinearGradient(0, -16, 0, 108); gr.addColorStop(0, rgba(FIVE[i], 0.75 * k)); gr.addColorStop(1, rgba(FIVE[i], 0.12 * k));
         g.fillStyle = gr; g.beginPath(); g.moveTo(xs[i] - 3, -16); g.lineTo(xs[i] + 3, -16); g.lineTo(xs[i] + 27, 104); g.lineTo(xs[i] - 27, 104); g.closePath(); g.fill();
         g.save(); g.translate(xs[i], 103); g.scale(1, 0.18); glow(g, 0, 0, 32, FIVE[i], 0.9 * k); g.restore();
       };
-      if (t > up(4) + 160) backdrop(x, 'smapL', a, (g) => xs.forEach((_, i) => spot(g, i, 1)));
+      if (lit) backdrop(x, 'smapL', a, (g) => { field(g); g.globalAlpha = 1; xs.forEach((_, i) => spot(g, i, 1)); });
       else xs.forEach((_, i) => { const u = seg(t, up(i), up(i) + 160) * a; if (u > 0) spot(x, i, u); });
       // 大きな 花（1色ずつ 花びらが ひらく）
       const gone = seg(h, 30, 420), cy = lerp(52, C.y - 14, easeIn(seg(t, hit - 120, hit)));
       if (t > 560 && gone < 1) {
         const s0 = lerp(0.86, 1.02, seg(t, 700, hit)) + easeOut(gone) * 0.7, al = (1 - gone) * a;
-        glow(x, 128, cy, 96, '#fff0c0', al * 0.7); rays(x, 128, cy, 140, '#fff2c0', al * seg(t, 700, 860) * 0.75, { r: t / 1500, n: 20 });
+        // 後光: ひろがり きったら 光と すじを 1まいに（かさねて かかない）
+        if (t < 860) { glow(x, 128, cy, 96, '#fff0c0', al * 0.7); rays(x, 128, cy, 140, '#fff2c0', al * seg(t, 700, 860) * 0.75, { r: t / 1500, n: 20 }); }
+        else rays(x, 128, cy, 140, '#fff2c0', al * 0.75, { r: t / 1500, n: 20, under: (g) => glow(g, 0, 0, 96 * 64 / 140, '#fff0c0', 0.93) });
         const petals = (g, T, sc) => { for (let k = 0; k < 2; k++) for (let i = 0; i < 5; i++) { const u = back(seg(T, 570 + i * 46 + k * 70, 770 + i * 46 + k * 70)); if (u <= 0.01) continue; const b = -PI / 2 + i * TAU / 5 + k * TAU / 10, q = (k ? 24 : 36) * u * sc; put(g, hugePetal(i, k), cos(b) * q, sin(b) * q, { r: b, s: u * sc * (k ? 0.66 : 0.92), a: T > 1e4 ? 1 : al }); } };
         // ひらき きったら 1まいの 絵に（軽くする）
         if (t < 1030) { x.save(); x.translate(128, cy); petals(x, t, s0); x.restore(); } else put(x, spr('smHall', 156, 156, (g) => petals(g, 1e5, 1), 3), 128, cy, { s: s0, a: al });

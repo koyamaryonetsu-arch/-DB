@@ -1,5 +1,5 @@
 // 第137回 F（o11）: 技に 出て くる 人（影分身・PTAの みんな・火消し など）。足もとが y=20 くらい。このゲームの 紋章つき
-import { art, S, F, L, el, P, box, poly, starP, alpha, lite, shade, vgrad, rgrad, glowA, at, clip, INK, TAU, crest, say } from './axfx-o11-kit.js';
+import { O11_ART, art, S, F, L, el, P, box, poly, starP, alpha, lite, shade, vgrad, rgrad, glowA, at, clip, INK, TAU, crest, say } from './axfx-o11-kit.js';
 
 export const eyes = (x, a = -2.6, b = 3.8, y = -9.6, r = 1.15) => { for (const q of [a, b]) { F(x, el(q, y, r, r * 1.45), INK); F(x, el(q - r * 0.35, y - r * 0.5, r * 0.4), '#ffffff'); } };
 export const blush = (x, a = -5.4, b = 6.6, y = -6.6) => { for (const q of [a, b]) F(x, el(q, y, 1.4, 0.8), 'rgba(255,100,90,0.5)'); };
@@ -69,6 +69,7 @@ art('tejou', 106, 60, (x) => {
 }, 4);
 // けいじの 気の 玉（中に 星の バッジ）
 art('reidan', 60, 60, (x) => { glowA(x, 0, 0, 30, '#3a9aff', 1); x.fillStyle = rgrad(x, -4, -5, 24, [[0, '#ffffff'], [0.4, '#a8ecff'], [0.8, '#2a8aff'], [1, '#1a4ae0']]); x.fill(el(0, 0, 19)); L(x, el(0, 0, 19), '#e8fbff', 1.4); S(x, starP(0, 0.6, 11.4, 0.52, 6), '#ffd83a', { d: 1.4, lw: 1, line: '#1a3a9a' }); F(x, el(0, 0.6, 4), '#ffffff'); F(x, starP(0, 0.8, 2.8), '#2a6ae8'); L(x, P('M-14 -7 Q-10 -15 0 -16.4'), '#ffffff', 2); }, 4);
+O11_ART.get('reidan').orb = true; // 残像は 回さない（まるい 玉。axfx-o11-kit.js の drawSpr）
 // 水の やり・虹
 art('mizuyari', 14, 60, (x) => { S(x, P('M0 28 Q-5.6 12 -3.6 -6 Q-2 -20 0 -28 Q2 -20 3.6 -6 Q5.6 12 0 28 Z'), '#5ac0ff', { g: [-28, 28], hi: '#e8fbff', lo: '#1a6ae0', d: 1.2, lw: 0.9 }); F(x, P('M-0.6 22 Q-3 8 -1.4 -8 Q0 4 -0.6 22 Z'), '#ffffff'); }, 4);
 art('niji', 256, 130, (x) => { ['#ff5a6a', '#ff9a3a', '#ffe04a', '#5ae07a', '#4ac0ff', '#5a7aff', '#b06aff'].forEach((c, i) => { x.globalAlpha = 0.85; L(x, P(`M${-120 + i * 5} 64 A${120 - i * 5} ${112 - i * 5} 0 0 1 ${120 - i * 5} 64`), c, 5.4); }); }, 2);

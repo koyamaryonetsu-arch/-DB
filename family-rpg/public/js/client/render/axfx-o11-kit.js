@@ -125,7 +125,7 @@ export function warmUp(play, fx, mk, ms) {
   for (const p of rec) {
     if (p.kind === 'o11Back' && SCN.has(p.v)) { const A = SCN.get(p.v); if (!seen.has(`@${p.v}`) && !store.has(`@${p.v}`)) (Array.isArray(A.paint) ? A.paint : [0]).forEach(() => jobs.push(() => scn(p.v, 1))); seen.add(`@${p.v}`); }
     else if (p.img && ART.has(p.img)) { add(p.img, () => spr(p.img)); if (p.ghostCol && p.ghost) add(`${p.img}|${p.ghostCol}`, () => sil(p.img, p.ghostCol)); if (p.flashAt !== undefined) add(`${p.img}|#ffffff`, () => sil(p.img, '#ffffff')); }
-    else if (p.pal && p.C) for (const q of ['head', 'body', 'tail', 'leg']) add(`dr_${p.pal}_${q}`, () => spr(`dr_${p.pal}_${q}`));
+    else if (p.pal && p.C) { for (const q of ['head', 'body', 'tail', 'leg']) add(`dr_${p.pal}_${q}`, () => spr(`dr_${p.pal}_${q}`)); add(`dr_${p.pal}_body3`, () => body3(p.pal, spr(`dr_${p.pal}_body`))); }
   }
   const gap = Math.max(4, Math.min(16, (ms || 200) / (jobs.length + 1)));
   jobs.forEach((fn, i) => fx.at(8 + i * gap, fn));
@@ -181,6 +181,7 @@ function drawSpr(x, p) {
   if (p.bob) py -= Math.abs(Math.sin(p.age / (p.bobMs || 90) + (p.ph || 0))) * p.bob;
   if (p.sway) r += Math.sin(p.age / (p.swayMs || 130) + (p.ph || 0)) * p.sway;
   if (p.spin) r += p.spin * p.age / 1000;
+  if (A?.round) r = 0; // まるい けむりは 回しても 同じに 見える（回さない ほうが 3ばい 軽い）
   if (p.shakeA) { px += (hash(Math.floor(p.age / 24) + 1) - 0.5) * p.shakeA; py += (hash(Math.floor(p.age / 24) + 9) - 0.5) * p.shakeA; }
   if (p.pulse) s *= 1 + Math.sin(p.age / (p.pulseMs || 110)) * p.pulse;
   if (p.glow && a > 0.02) { x.globalCompositeOperation = 'lighter'; softGlow(x, px, py, (p.glowR || Math.max(A?.w || 20, A?.h || 20) * 0.75) * s, p.glow, a * (p.glowA ?? 0.6)); }
@@ -188,7 +189,7 @@ function drawSpr(x, p) {
   const img = spr(p.img);
   if (!img) return;
   x.globalCompositeOperation = p.add ? 'lighter' : 'source-over';
-  if (p.ghost && p.keys) for (let g = p.ghost; g >= 1; g--) { const q = kf2(p.keys, Math.max(0, p.age - g * (p.ghostMs || 34)), p.ease); if (Math.hypot(q[0] - px, q[1] - py) > 1.5) stamp(x, p.ghostCol ? sil(p.img, p.ghostCol) || img : img, A.w, A.h, q[0], q[1], q[2] * (p.z ?? 1), q[3], a * 0.34 * (1 - g / (p.ghost + 1)), p.flip); }
+  if (p.ghost && p.keys) for (let g = p.ghost; g >= 1; g--) { const q = kf2(p.keys, Math.max(0, p.age - g * (p.ghostMs || 34)), p.ease); if (Math.hypot(q[0] - px, q[1] - py) > 1.5) stamp(x, p.ghostCol ? sil(p.img, p.ghostCol) || img : img, A.w, A.h, q[0], q[1], q[2] * (p.z ?? 1), A.round || A.orb ? 0 : q[3], a * 0.34 * (1 - g / (p.ghost + 1)), p.flip); }
   const sq = p.squash ? 1 + p.squash * Math.sin(p.age / (p.bobMs || 90) * 2 + (p.ph || 0) * 2) : 1;
   if (p.wipe) { // 下から（または 左から）あらわれる
     const u = easeOut(clamp01(p.age / p.wipe)); x.save(); x.beginPath();
@@ -199,6 +200,12 @@ function drawSpr(x, p) {
 }
 // 竜: head・body・tail の 絵（axfx-o11-art-dragon.js の art `dr_色_…`）を 線に そって ならべる
 // p: { C（curve）, d0 → d1（あたまの すすむ 道の り）, travel, len, w, pal, legs, amp, fly }
+// からだ 3まいを 0.6ずつ ずらして つないだ 絵（しっぽ がわ → 頭 がわの じゅんに かさねる）
+const body3 = (pal, body) => (body?.width && has() ? keep(`dr_${pal}_body3`, () => {
+  const k = body.width / 0.95, c = canvas(Math.ceil(k * 2.15), body.height), x = c.getContext('2d');
+  for (let i = 0; i < 3; i++) x.drawImage(body, i * k * 0.6, 0);
+  return c;
+}) : null);
 function drawDragon(x, p) {
   const e = envf(p, 120, 220);
   if (e <= 0.004) return;
@@ -214,18 +221,33 @@ function drawDragon(x, p) {
   const step = w * 0.5, sw = (s) => Math.sin(s / (w * 1.9) - p.age / 95) * (p.amp ?? w * 0.22) * clamp01(s / (w * 2));
   const put = (img, s, bw, bh, ox = 0) => {
     const q = onCurve(p.C, D - s), n = q[2] + Math.PI / 2, o = sw(s);
-    if (q[0] < -40 || q[0] > 296 || q[1] < -40 || q[1] > 184) return; // 画面の そと
+    const far = Math.max(bw, bh) * 0.75 + Math.abs(ox) + 4;
+    if (q[0] < -far || q[0] > 256 + far || q[1] < -far || q[1] > 144 + far) return; // 画面の そと
     const flip = Math.cos(q[2]) < 0;
-    x.save(); x.globalAlpha = e * (p.a ?? 1); x.translate(q[0] + Math.cos(n) * o, q[1] + Math.sin(n) * o); x.rotate(q[2]); if (flip) x.scale(1, -1);
-    x.drawImage(img, -bw / 2 + ox, -bh / 2, bw, bh); x.restore();
+    // 1ぴきで 60まい はるので、save・restore の かわりに 場所を じかに きめる（同じ 所に はる）
+    const co = Math.cos(q[2]), si = Math.sin(q[2]), f = flip ? -1 : 1, px = q[0] + Math.cos(n) * o, py = q[1] + Math.sin(n) * o;
+    if (M) x.setTransform(M.a * co + M.c * si, M.b * co + M.d * si, (M.c * co - M.a * si) * f, (M.d * co - M.b * si) * f, M.a * px + M.c * py + M.e, M.b * px + M.d * py + M.f);
+    else { x.save(); x.translate(px, py); x.rotate(q[2]); if (flip) x.scale(1, -1); }
+    x.drawImage(img, -bw / 2 + ox, -bh / 2, bw, bh);
+    if (!M) x.restore();
   };
+  const M = x.getTransform?.();
+  x.globalAlpha = e * (p.a ?? 1);
   const th = (s) => { const v = s / len; return w * (v < 0.12 ? lerp(0.78, 1, v / 0.12) : v > 0.45 ? lerp(1, 0.22, (v - 0.45) / 0.55) : 1); };
   if (tail) put(tail, len + w * 0.4, w * 1.9, w * 1.5);
   // 細い しっぽの ほうほど こまかく ならべる（すきまを あけない）
   const S = []; for (let s = step; s < len && S.length < 64; s += th(s) * 0.6) S.push(s);
   const a = S.findIndex((s) => s > len * 0.24), b = S.findIndex((s) => s > len * 0.6);
-  for (let i = S.length - 1; i >= 0; i--) { const s = S[i], t = th(s); if (leg && (i === a || i === b)) put(leg, s, t * 2, t * 2.7, 0); put(body, s, t * 0.95, t * 1.62); }
+  // まがりと 太さの かわりが 小さい 所は、3まい つないだ 絵で はる（はる 数が 1/3。見た目は 同じ）
+  const tri = body3(p.pal, body), turn = (s0, s1) => { const d = onCurve(p.C, D - s0)[2] - onCurve(p.C, D - s1)[2]; return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))); };
+  for (let i = S.length - 1; i >= 0; i--) {
+    const s = S[i], t = th(s), m = i - 1, n = i - 2, at = (q) => leg && (q === a || q === b);
+    if (tri && n >= 0 && !at(i) && !at(m) && !at(n) && th(S[n]) < t * 1.1 && t < th(S[n]) * 1.1 && turn(S[n], s) < 0.13) { const u = th(S[m]); put(tri, S[m], u * 2.15, u * 1.62); i -= 2; continue; }
+    if (at(i)) put(leg, s, t * 2, t * 2.7, 0);
+    put(body, s, t * 0.95, t * 1.62);
+  }
   if (head) put(head, -w * 0.55, w * 3.4, w * 3.12);
+  if (M) x.setTransform(M);
 }
 // 花が ひらく: 花びら 1まいの 絵（img。ねもとが 下の まん中）を 3かさねの 輪に。p: { x, y, r, open, img, n, rot, core }
 function drawHana(x, p) {
@@ -309,7 +331,7 @@ Object.assign(O11_FINE, useBack({
     if (fx?.parts && fx.parts.some((q) => q !== p && q.kind === 'o11Back' && q.v === p.v && !(q.delay > 0) && (backEnv(q) > e || (backEnv(q) === e && fx.parts.indexOf(q) < fx.parts.indexOf(p))) && backEnv(q) > 0.98)) return;
     const c = scn(p.v), A = SCN.get(p.v);
     // のばさずに そのまま うつす（軽い）
-    if (c) { x.globalAlpha = e * (p.a ?? 1); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, 256, 144); if (c.width) { x.drawImage(c, 0, 0, 3, 432, -4, 0, 4, 144); x.drawImage(c, 765, 0, 3, 432, 256, 0, 4, 144); } x.imageSmoothingEnabled = true; }
+    if (c) { x.globalAlpha = e * (p.a ?? 1); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, 256, 144); if (c.width) { x.drawImage(c, 0, 0, 3, 432, -4, 0, 4, 144); x.drawImage(c, 765, 0, 3, 432, 256, 0, 4, 144); } x.imageSmoothingEnabled = true; if (x.globalAlpha >= 1 && fx) fx.covered = true; }
     if (A?.live) { x.save(); A.live(x, p, e); x.restore(); }
   },
   // 敵の うしろを とおる 絵・光・竜
@@ -322,12 +344,24 @@ Object.assign(O11_FINE, useBack({
 }));
 
 // ── 幻の 仕上げ（幻の 職業の 大技だけ）: 虹と 金の ふち・足もとの 紋章の わ
-art('gen_ring', 220, 220, (x) => {
-  const C = (r, w, a = 1) => { x.globalAlpha = a; L(x, el(0, 0, r), '#ffc23a', w); };
-  C(106, 2.4); C(100, 0.9, 0.8); C(78, 1.6); C(74, 0.7, 0.7); C(44, 1.4, 0.9); x.globalAlpha = 1;
-  for (let i = 0; i < 24; i++) at(x, 0, 0, 1, () => { if (i % 3 === 0) F(x, starP(0, -89, 8), '#ffd05a'); else L(x, P('M-4 -86 L4 -86 M-4 -90 L4 -90 M0 -94 L0 -83'), '#ffb52a', 1.4); }, i * TAU / 24);
-  for (const r of [0, TAU / 10]) L(x, starP(0, 0, 73, 0.382, 5, r), r ? 'rgba(255,180,60,0.6)' : '#ffc84a', r ? 1 : 1.8); for (let i = 0; i < 12; i++) at(x, 0, 0, 1, () => F(x, P('M0 -58 L3 -52 L0 -46 L-3 -52 Z'), '#ffb52a'), i * TAU / 12);
-}, 2);
+// 第138回: 絵を 回して つぶして はると とても 重い（1まい 3ms）ので、線の まま かく。同じ 色・太さの 物は 1つの 道に まとめる
+let RINGS = null;
+const rings = () => RINGS || (RINGS = (() => {
+  const all = (n, r0, f) => { const q = new Path2D(); for (let i = 0; i < n; i++) if (f(i)) q.addPath(f(i), new DOMMatrix().rotate(r0 + i * 360 / n)); return q; };
+  const tick = P('M-4 -86 L4 -86 M-4 -90 L4 -90 M0 -94 L0 -83');
+  return {
+    circles: [[106, 2.4, 1], [100, 0.9, 0.8], [78, 1.6, 1], [74, 0.7, 0.7], [44, 1.4, 0.9]].map(([r, w, a]) => [el(0, 0, r), w, a]),
+    stars: all(24, 0, (i) => i % 3 === 0 && starP(0, -89, 8)), ticks: all(24, 0, (i) => i % 3 > 0 && tick), dia: all(12, 0, () => P('M0 -58 L3 -52 L0 -46 L-3 -52 Z')),
+    penta: [starP(0, 0, 73, 0.382, 5, 0), starP(0, 0, 73, 0.382, 5, TAU / 10)],
+  };
+})());
+function drawRing(x, a) {
+  const R = rings(), st = (q, c, w, k = 1) => { x.globalAlpha = a * k; x.strokeStyle = c; x.lineWidth = w; x.stroke(q); }, fl = (q, c) => { x.globalAlpha = a; x.fillStyle = c; x.fill(q); };
+  for (const [q, w, k] of R.circles) st(q, '#ffc23a', w, k);
+  fl(R.stars, '#ffd05a'); st(R.ticks, '#ffb52a', 1.4);
+  st(R.penta[0], '#ffc84a', 1.8); st(R.penta[1], '#ffb43c', 1, 0.6);
+  fl(R.dia, '#ffb52a');
+}
 // ふちの 虹と 金の かざり（まん中は あいて いる）
 art('gen_edge', 256, 144, (x) => {
   x.translate(-128, -72);
@@ -346,9 +380,9 @@ O11_FINE.o11Edge = (x, p) => {
 };
 O11_FINE.o11Ring = () => {};
 AX_BACK.o11Ring = (x, p) => {
-  const e = envf(p, 200, 420) * (p.a ?? 0.8), c = e > 0.01 && spr('gen_ring'); if (!c) return;
+  const e = envf(p, 200, 420) * (p.a ?? 0.8); if (!(e > 0.01) || !has()) return;
   const k = easeOut(clamp01(p.age / 300)), k2 = 1 + clamp01((p.age - p.hit) / 300) * 0.35;
-  for (const [s, dir, a] of [[1, 1, 1], [0.5, -1.7, 0.85]]) { x.save(); x.translate(p.x, p.y); x.scale(1, 0.27); x.rotate(dir * p.age / 900); x.globalAlpha = e * a; const w = 220 * p.s * s * (0.3 + 0.7 * k) * k2; x.drawImage(c, -w / 2, -w / 2, w, w); x.restore(); }
+  for (const [s, dir, a] of [[1, 1, 1], [0.5, -1.7, 0.85]]) { x.save(); x.translate(p.x, p.y); x.scale(1, 0.27); x.rotate(dir * p.age / 900); const z = p.s * s * (0.3 + 0.7 * k) * k2; x.scale(z, z); x.lineJoin = 'round'; x.lineCap = 'round'; drawRing(x, e * a); x.restore(); }
 };
 
 // 光の 絵（64ドット）を 大きく のばしても なめらかに
