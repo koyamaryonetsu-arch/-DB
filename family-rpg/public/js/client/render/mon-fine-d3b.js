@@ -142,7 +142,7 @@ function trickMirror(cv, S) {
   for (const d of [-1, 1]) imps(cv, U, S, d, { x: 17, X: 40, y: -36, h: 15, web: WB, bone: FRM });
   // え
   cv.part({ ol: 'line' }); cv.poly(shape([U(-3, -20), U(3, -20), U(2.6, -12), U(3.6, -6), U(2, -3), U(-2, -3), U(-3.6, -6), U(-2.6, -12)], 3), FRM, { n: 'sphere' }); for (const y of [-15.6, -12.6, -9.6]) cv.crease([U(-3.4, y + 0.8), U(3.4, y - 0.8)], 0.5, -0.3, { parts: [cv.cur] });
-  cv.part({ ol: 'line' }); cv.ell(...U(0, -3.4), 4, 3.6, gold); cv.part({ ol: 'line' }); cv.poly(shape([U(-6.4, -20), U(0, -18), U(6.4, -20), U(5, -16.6), U(0, -15), U(-5, -16.6)], 3), gold, { n: 'sphere' });
+  cv.part({ ol: 'line' }); cv.ell(...U(0, -4.4 - S.hurt * 1.4), 4, 3.6, gold); cv.part({ ol: 'line' }); cv.poly(shape([U(-6.4, -20), U(0, -18), U(6.4, -20), U(5, -16.6), U(0, -15), U(-5, -16.6)], 3), gold, { n: 'sphere' });
   // わく
   const f = cv.part({ ol: 'line', cast: true }), p = U(0, -38); cv.ell(p[0], p[1], 19, 19, FRM); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + r; cv.crease([[p[0] + Math.cos(a) * 15, p[1] + Math.sin(a) * 15], [p[0] + Math.cos(a + 0.2) * 19, p[1] + Math.sin(a + 0.2) * 19]], 0.5, i % 2 ? -0.26 : 0.18, { parts: [f] }); } glow(cv, f)([p[0] - 11.6, p[1] - 11.6], 2, 5.4, '#ffffff', 0.7, 0.8);
   cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], 15.4, 15.6, gold); const g0 = cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], 14, 14.2, GLS, { bulge: 0.8 });
