@@ -2614,3 +2614,36 @@
 - **タイル 981〜1029**（わく 981〜1040。`shared/tiles.js` の `C14A_…`・`render/tiles-c14a.js`）。家は `C14A_HOUSE`・`_WIN`・`_DOOR` で かこみ、中は `C14A_WOOD`、`roofs` を おなじ 四角に（入ると やねが ひらく）。食卓は `TABLE_L`・`TABLE`×n・`TABLE_R` を よこに、上下に `BENCH`。1まいだけ `TABLE_WET`、夜の 食卓は `TABLE_SHARE`。大皿の 台は `BIG_NW/NE/SW/SE` の 2×2（日付の 板は SW）。石の 台は `PED` → のせたら `PED_WATER/BREAD/LAMP/WIND`。倉の しかけは `SCALE` → `SCALE_ON`、とびら `GATE`
 - **見本の 場面**（食卓の 長さ 12マスと 14マスを 2れつ・まん中に 大皿の 台・布は うすい 青、石だたみは 白っぽい 黄、屋根は teal・orange・green）
 - **戦いの 背景**: `render/c14a-bg.js`（`c14a_road`・`c14a_store`・`c14a_attic` と `…_night`）。`hi: 3` … 3ばいの こまかさで かく（battlefx.js の `battleBackground`・battle.js の のばし方に 1行ずつ）
+
+### 実装メモ（第3章 第1幕 B班 … 戦いと 品。第140回。幕は 閉じた まま）
+**ファイル**: `shared/data/` の `c14a-names-b.js`（名前の かりの 置き場）・`monsters-c14a.js`・`abilities-c14a.js`・`encounters-c14a.js`・`companions-c14a.js`・`items-c14a.js`・`boss-hints-c14a.js`、`shared/battle-c14a.js`、`client/battle-c14a.js`、`client/render/skfx-m4.js`・`skfx-m4-props.js`、`tools/sim-ch14.mjs`、`test/c14a-b.test.js`
+
+**A班へ**
+- 台本: `['battle', 'c14a_bigrat']`・`['battle', 'c14a_piper']`。どちらも たおさない（HP 1 で ガブロクは 目が 覚める・フエフキンは 笛を 下ろす ＝ 勝ち）。戦いの 前後の セリフは それに つづく 形で
+- 出現表 `t14a_road`（Lv147）・`t14a_store`（Lv148。3つの 階 とも これ）
+- 店の ランク 18: `items-c14a.js` の `C14A_SHOP_WEAPONS`・`C14A_SHOP_ARMOR`・`C14A_SHOP_TOOLS`。ほかの 町の 武具屋にも 足す 時は `more: { show: { all: ['c14a_start'] }, items: [...C14A_SHOP_ADD] }`。ならべたら `test/gear-kits-r135.test.js` の「`C14A_SHOP_ADD` を 足す 1行」は 消して よい
+- `maps/c14a-flags.js` が できたら `c14a-names-b.js` の 中みを うつして、B の ファイルの import だけ かえる（`shop-rank.js` も）
+- 宝箱に 装備は 入れない（お金・素材・たね・メダル）
+
+**しかけ**
+| | 前ぶれ | つぎの 番 | そなえ方 | しくじると |
+|---|---|---|---|---|
+| ガブロク | 笛の音に 耳を すませる（3回 動くごと） | 子ネズミを 2ひき 呼ぶ（4ひきまで。2人 までの パーティーは 1ぴきずつ） | 音の 技（名前に 歌・笛・ほえ など）か ねむり・沈黙の 技を だれかが 1回 使う（当たらなくても よい）→ つぎの 番は きょろきょろ | 子ネズミが ふえる |
+| フエフキン | 曲の 名前を 言って 吹き始める（3回 動くごと。続けて 同じ 曲は ない） | 行進の曲 … 全員に 大ダメージ | みんなで 防御（守りの 技でも よい） | HP の 3わり〜7わり（守れば 3分の1） |
+| | | 子守歌 … 前ぶれの あと 動いて いない 人が ねむる | 防御 いがいの 行動を する | 2〜3回 ねむる |
+| | | 踊りの曲 … 名前の 人が となりに ごっつんこ | その 人だけ 防御 | 仲間 1人に 4わり半 |
+
+- 音: 前ぶれは `c14_cue_march`・`_lullaby`・`_dance`（`client/battle-c14a.js` の `SONG_CUE`）。いつもの 技の 音は 止める。文・大きな 知らせ・敵の 下の 札に 曲の 名前（踊りは 人の 名前も）
+- 絵: 曲の 間は `c14a_piper~march` など（`client/battle-mon-state.js`。`monNext` で 先に たのむ）。技の 絵は `ev.fxAs = m14p_song_<曲>`
+- pub: ガブロク `listen14`・`daze14`・`wake14`／フエフキン `song14`（'march'|'lull'|'dance'|''）・`who14`・`done14`（曲の 重なりを 作る 時は `song14`）
+- 敵の 技の 絵: `render/skfx-k2.js` の `foeDef(id, nushi)`。`m14〜` は どの 敵が 使っても 出る（前は 幻の主だけ）
+
+**強さ**（`tools/sim-ch14.mjs win 40`。店の 品・2秒）
+| | 4人 知って いる | 知らない | 完全オート | 1人＋魔物3 | 1人＋酒場3 | 2人 | 3人 | 5人 | ひとり |
+|---|---|---|---|---|---|---|---|---|---|
+| ガブロク | 70%（6.3分） | 25% | 95% | 95% | 95% | 98% | 55% | 95% | 98% |
+| フエフキン | 75%（6.2分） | 50% | 68%（7.5分） | 88% | 98% | 88% | 68% | 85% | 60% |
+
+★の 装備（KIT=star・24回）は 4人・オート・1人＋魔物3 とも 100%（4分半 いない）。1回の 攻撃は いちばん 大きい 単体で 45%（守らない 踊りの曲は 47%）。ふつうの 戦いは 谷の道 34秒・大倉 21秒（`SUPER=1 tools/sim-ch9-field.mjs 16`）
+
+**前の 所は かわらない**: 宝の地図の 強さ・闘技場・手配・ひみつのダンジョンは 前と 同じ。ひみつのダンジョンは 143階から 新しい 魔物が まざって しまう ので `data/secret.js` の `LATE_STORY`（`/^c14[a-z]_/`）で のぞいた。配合は「まぜの 子」に 6しゅが ふえた だけ（ほかの 子は 前の まま）。経験値の 追いつきの 上限 storyTopLv は 146 → 148（新しい 章）

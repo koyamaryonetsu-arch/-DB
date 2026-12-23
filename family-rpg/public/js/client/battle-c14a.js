@@ -65,13 +65,10 @@ export function c14aPresent(scene, ev) {
     return;
   }
   if (ev.c14aHush) good('笛の音を、消した！');
-  else if (ev.c14aListen) warn('耳をすませた！音を消せば、呼ばれない！');
+  else if (ev.c14aListen) warn('耳をすませた！音を消せ！');
   else if (ev.c14aCall) warn(`子ネズミが、${ev.c14aCall.n}ひき来た！`);
-  else if (ev.c14aSong) {
-    // 曲ごとの 合図の 音（F班の SFX）と、曲の 名前（音を 消して いても わかる）
-    const { song, who } = ev.c14aSong;
-    warn(`${SONGS[song].name}を、吹き始めた！${song === 'march' ? 'みんなで、身を守れ！' : song === 'lull' ? '守らずに、動け！' : `${nm(who)}だけ、身を守れ！`}`, SONG_CUE[song]);
-  }
+  // 曲ごとの 合図の 音（F班の SFX）と、曲の 名前（音を 消して いても わかる）。そなえ方は 文と 札に 出る（大きな 知らせは 14字 くらいまで）
+  else if (ev.c14aSong) warn(`${SONGS[ev.c14aSong.song].name}を、吹き始めた！`, SONG_CUE[ev.c14aSong.song]);
   else if (ev.c14aDo) {
     const d = ev.c14aDo, n = d.kept?.length || 0;
     if (d.song === 'march' && n) good(n >= d.n ? 'みんなで、ふんばった！' : `${n}人が、ふんばった！`, 'buff');

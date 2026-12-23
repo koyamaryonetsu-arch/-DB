@@ -151,11 +151,13 @@ export function sdBand(f) {
 const NOT_IN_POOL = new Set([
   'rock_shard', 'shadow_soldier', 'kirakira', 'gold_beetle', 'water_prison', 'prison_guard', 'utsushimi', 'royal_mummy',
 ]);
+// 第140回: 第4部 第3章の 魔物（c14〜）は まぜない（143階からの 魔物と 強さを 前の まま に。まだ 開いて いない 幕の 魔物が 先に 出る のも ふせぐ）
+const LATE_STORY = /^c14[a-z]_/;
 let poolCache = null;
 export function sdMonsterPool() {
   if (!poolCache) {
     poolCache = Object.entries(MONSTERS)
-      .filter(([id, m]) => !m.boss && !m.breedOnly && !NOT_IN_POOL.has(id) && !id.startsWith('tm_') && (m.exp || 0) > 0 && Array.isArray(m.actions))
+      .filter(([id, m]) => !m.boss && !m.breedOnly && !NOT_IN_POOL.has(id) && !LATE_STORY.test(id) && !id.startsWith('tm_') && (m.exp || 0) > 0 && Array.isArray(m.actions))
       .map(([id]) => id)
       .sort((a, b) => MONSTERS[a].lv - MONSTERS[b].lv || (a < b ? -1 : 1));
   }

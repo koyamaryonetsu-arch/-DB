@@ -47,7 +47,7 @@ export const FRIENDS_C14A = {
   },
   // 重い・ぶつかる: ふたを とばして、みんなを ひいて いく
   c14a_barrel: {
-    rate: 1 / 24, mix: ['dragon'], names: ['ゴロタン', 'タルゾウ', 'ころすけ丸', 'トメテ'],
+    rate: 1 / 24, mix: ['dragon'], names: ['ゴロタン', 'タルゾウ', 'タルマル', 'トメテ'],
     growth: { hp: 1.35, mp: 0.4, str: 1.35, def: 1.4, agi: 0.55, mag: 0.5, heal: 0.4 },
     learn: [[1, 'm_tackle'], [12, 'm14_br_pop'], [25, 'chikaratame'], [48, 'm14_br_roll'], [75, 'm_avalanche']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
