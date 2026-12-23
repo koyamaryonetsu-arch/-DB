@@ -301,7 +301,7 @@ function jobUI(game) {
       // 見た目装備は 職業に 関係なく そのまま（shared/look-equip.js）
       const eq = shownEquip({ equip: Object.fromEntries(Object.entries(c.equip || {}).map(([k, v]) => [k, v && canEquip(j, v) ? v : null])), lookEquip: c.lookEquip });
       const pv = heroStill(c.look, j, eq);
-      const img = el('canvas', { width: pv.width, height: pv.height, style: { width: '64px', height: '84px', imageRendering: 'auto', float: 'right', opacity: open ? '1' : '0.45' } });
+      const img = el('canvas', { width: pv.width, height: pv.height, class: 'hero-cv job-pv', style: { opacity: open ? '1' : '0.45' } });
       img.getContext('2d').drawImage(pv, 0, 0);
       main.append(img, el('h3', { text: `${job.name}（${job.kana}）` }), el('div', { class: 'small gold', text: TIER_NAMES[job.tier || 0] }), el('div', { class: 'detail', text: job.desc }));
       // なる ための じょうけん・しゅぎょうの すすみぐあい
@@ -759,7 +759,7 @@ function tavernUI(game, data) {
         return;
       }
       const pv = e.species ? followerSprite({ mon: colorMon(e.species, e.color) }, 'down', 0) : heroStill(e.look, e.job, shownEquip(e));
-      const img = el('canvas', { width: pv.width, height: pv.height, class: e.species ? 'tv-face' : 'tv-face hero' });
+      const img = el('canvas', { width: pv.width, height: pv.height, class: e.species ? 'tv-face' : 'tv-face hero hero-cv' });
       img.getContext('2d').drawImage(pv, 0, 0);
       main.append(img, el('h3', { text: `${e.name}${e.plus ? ` ＋${e.plus}` : ''}` }), el('div', { class: 'small gold', text: e.sec === 'recruit' ? `${who(e)}（仲間になるとこのレベル）` : who(e) }));
       // 第67回: 強さ（HP・MP・攻撃力・守備力・力 など）

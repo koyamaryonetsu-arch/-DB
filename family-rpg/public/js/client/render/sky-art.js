@@ -3,6 +3,7 @@
 // ・ゆうれいの 女の子・星見の丘で 光る もの
 import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas } from './pixel.js';
 import { paintHuman, npcOpts, CW, CH } from './chars.js';
+import { drawRider, CanvasLru } from './rider.js';
 import { dragonCanvas } from './dragon-art.js';
 import { starDragonCanvas } from './ch5-dragon.js';
 
@@ -142,16 +143,20 @@ export function birdCanvas(dir, frame) {
 
 // 人を のせた 大鳥（rider: 人の え res 4。うえの ほう だけ 見える）
 // できあがりは はば BIRD_W、たかさ BIRD_H + RIDE_TOP（res 4）
+const rides = new CanvasLru(12);
 export function birdRideCanvas(riderKey, rider, dir, frame) {
   const k = `r|${riderKey}|${dir}|${frame}`;
-  if (cache.has(k)) return cache.get(k);
+  const hit = rides.get(k);
+  if (hit) return hit;
   const side = dir === 'left' || dir === 'right';
   const d = dir === 'right' ? 'left' : dir;
   const R = 4;
-  const c = makeCanvas(BIRD_W * R, (BIRD_H + RIDE_TOP) * R);
-  c.res = R;
-  const x = ctxOf(c);
+  const q = (rider?.res || R) > R ? 2 : 1; // こまかい 人（res 8）を のせる ときは できあがりも res 8
+  const c = makeCanvas(BIRD_W * R * q, (BIRD_H + RIDE_TOP) * R * q);
+  c.res = R * q;
+  const x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
+  x.scale(q, q);
   const backC = fine(paintBird(d, frame, 'back')).toCanvas();
   const frontC = fine(paintBird(d, frame, 'front')).toCanvas();
   const top = RIDE_TOP * R;
@@ -159,20 +164,17 @@ export function birdRideCanvas(riderKey, rider, dir, frame) {
   if (rider) {
     // 頭と むね だけ（14 ドット）
     const show = 14;
-    const rr = rider.res || 1;
     const seatX = side ? 23 : 22, seatY = side ? 13 : 12;
     const sx = (seatX - CW / 2) * R, sy = top + (seatY - show + 1) * R;
-    const rc = dir === 'right' ? flipCanvas(rider) : rider;
-    x.drawImage(rc, 0, 0, rc.width, show * rr, sx, sy, CW * R, show * R);
+    drawRider(x, rider, sx, sy, show * 2, dir === 'right');
   }
   x.drawImage(frontC, 0, top);
   let out = c;
   if (dir === 'right') {
     out = flipCanvas(c);
-    out.res = R;
+    out.res = c.res;
   }
-  cache.set(k, out);
-  return out;
+  return rides.set(k, out);
 }
 
 // ───── 夜の 人 ─────

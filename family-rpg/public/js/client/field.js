@@ -7,6 +7,7 @@ import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, 
 import { heroCanvas, heroLookKey } from './render/hero.js';
 // 第136回: 人の なめらかな うごき（8コマ・息・まばたき）と 絵の こまかさ
 import { HeroCache } from './render/hero-cache.js';
+import { heroFace } from './render/hero-preview.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js';
 // より道 2.0: 手配の 魔物の 光・待って いる 人の「！」（render/qv-art.js）
@@ -178,7 +179,7 @@ export function faceURL(f) {
     // スマホ（画素比 2 以上）は こまかい 絵（第136回）。小さい 見出しでも 目と 髪が はっきり 見える。
     // 画素比 1 の PC では 30ドットくらいに つぶれるので これまでの 絵。#hero … style.css で なめらかに ちぢめる しるし
     const fine = !f.mon && (globalThis.devicePixelRatio || 1) >= 2;
-    const c = fine ? heroCanvas(f.look, f.job, equipKey(f.eq, f.job), 'down', 0, 8) : followerSprite(f, 'down', 0);
+    const c = fine ? heroFace(f.look, f.job, equipKey(f.eq, f.job)) : followerSprite(f, 'down', 0);
     try { u = c.toDataURL(); } catch { u = ''; }
     if (fine && u) u += '#hero';
     faceCache.set(k, u);
@@ -1559,6 +1560,7 @@ export class Field {
   // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
   // まだ かけて いない 間は これまでの 2コマの 絵
   personSprite(key, look, job, dir, moving, eq) {
+    if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
     return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
   }
 
@@ -1605,11 +1607,22 @@ export class Field {
     return rideShown(o?.vh, { running: !!o?.moving, ship: !!this.map && this.isOnWater(o.x, o.y), air: !!o?.air, past: !!this.map?.past });
   }
 
+  // 乗り物・大鳥・竜に 乗る 人: 歩く 絵と おなじ こまかさの 絵（render/hero-cache.js の pose）で のせる。
+  // 2つの 姿勢が まだ かけて いない 間は これまでの 絵。make(しるし, (向き, コマ) => 人の 絵)
+  withRider(look, job, eq, dir, make) {
+    if (this.heroes.res === 8) {
+      const ek = equipKey(eq, job);
+      const need = [[dir, 0], [dir, 1], ['down', 0]].map(([d, f]) => this.heroes.pose(look, job, ek, d, f));
+      if (need.every(Boolean)) return make(':8', (d, f) => this.heroes.pose(look, job, ek, d, f % 2));
+    }
+    return make('', (d, f) => playerSprite(look, job, d, f, eq));
+  }
+
   // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）
   vehicleSprite(id, look, job, eq, dir) {
     const f = Math.floor(this.time / 120) % vehicleFrames(id);
     const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`;
-    return vehicleCanvas(id, key, (d, fr) => playerSprite(look, job, d, fr, eq), dir || 'down', f);
+    return this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => vehicleCanvas(id, key + tag, riderOf, dir || 'down', f));
   }
 
   myFollowers() {

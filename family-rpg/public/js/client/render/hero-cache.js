@@ -65,6 +65,7 @@ class HeroFrame {
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const ACTS = ['walk', 'idle', 'run'];
+const RIDE_ACTS = ['walk', 'pose', 'idle', 'run']; // 乗り物を もって いる 人
 // コマを かく じゅんばん: 早く ぜんたいが そろって 見える ように とびとびに
 const ORDER = [0, 4, 2, 6, 1, 5, 3, 7, 8, 9];
 
@@ -153,13 +154,8 @@ export class HeroCache {
   }
 
   frame(look, job, ek, dir, act, i) {
-    const who = `${heroLookKey(look)}:${job}:${ek}`;
     const t = now();
-    let P = this.people.get(who);
-    if (!P) {
-      P = { who, look: { ...look }, job, ek, used: t, dir0: DIRS.indexOf(dir), pre: 0 };
-      this.people.set(who, P);
-    }
+    const P = this.person(look, job, ek, dir);
     P.used = t;
     const s = this.strip(P, dir, act);
     s.used = t;
@@ -169,6 +165,28 @@ export class HeroCache {
     const g = this.near(P, s, dir, act, i);
     if (g) this.stat.near++; else this.stat.miss++;
     return g;
+  }
+
+  // 乗り物・竜に 乗る ときの 姿勢（f: これまでの 2コマの 番号）。まだ なければ null（よぶ がわが これまでの 絵を 出す）
+  pose(look, job, ek, dir, f) {
+    const P = this.person(look, job, ek, dir);
+    const s = this.strip(P, dir, 'pose');
+    P.used = s.used = now();
+    this.ride(P);
+    s.at = f;
+    return s.frames[f];
+  }
+  // 乗り物を もって いる 人: 乗る 絵も さきに かいて おく
+  ride(P) { if (!P.ride) { P.ride = true; P.pre = 0; } }
+
+  person(look, job, ek, dir) {
+    const who = `${heroLookKey(look)}:${job}:${ek}`;
+    let P = this.people.get(who);
+    if (!P) {
+      P = { who, look: { ...look }, job, ek, used: now(), dir0: DIRS.indexOf(dir), pre: 0 };
+      this.people.set(who, P);
+    }
+    return P;
   }
 
   strip(P, dir, act) {
@@ -245,6 +263,14 @@ export class HeroCache {
     this.free = e + Math.max(12, (e - t) * 4);
   }
 
+  // 着がえ・転職の 前の すがた、いなく なった 人の 絵を すてる（いま いる 人の さきがきの 場所を あける）
+  dropGone(t, ms) {
+    let n = 0;
+    for (const s of [...this.strips.values()]) if (t - s.P.used > ms && s.bytes) { this.drop(s); n++; }
+    for (const [k, P] of this.people) if (t - P.used > ms) this.people.delete(k);
+    return n;
+  }
+
   // つぎに かく コマ: いま 出したい すじ（少ない ものから）→ いま いる 人の ほかの 向き・うごき
   next() {
     const t = now();
@@ -255,12 +281,13 @@ export class HeroCache {
     }
     if (best) return this.pickFrame(best);
     // さきに かいて おく: 歩く → 立つ → 走る、まだの 数が 多い 人から
+    if (this.bytes > this.cap * 0.6) this.dropGone(t, 4000);
     if (this.bytes > this.cap * 0.85) return null;
     for (;;) {
       let P = null;
-      for (const q of this.people.values()) if (q.pre < 12 && t - q.used < 1500 && (!P || q.pre < P.pre)) P = q;
+      for (const q of this.people.values()) if (q.pre < (q.ride ? 16 : 12) && t - q.used < 1500 && (!P || q.pre < P.pre)) P = q;
       if (!P) return null;
-      const s = this.strip(P, DIRS[(P.dir0 + P.pre) % 4], ACTS[P.pre >> 2]);
+      const s = this.strip(P, DIRS[(P.dir0 + P.pre) % 4], (P.ride ? RIDE_ACTS : ACTS)[P.pre >> 2]);
       if (!s.used) s.used = t;
       const j = this.pickFrame(s);
       if (j) return j;
@@ -285,7 +312,7 @@ export class HeroCache {
     // すてた すじ・こまかさが かわった あとに とどいた
     if (this.strips.get(s.k) !== s || f.res !== this.res || s.frames[i]) return;
     s.frames[i] = new HeroFrame(f);
-    this.fresh.push(s.frames[i]);
+    if (s.act !== 'pose') this.fresh.push(s.frames[i]); // 乗る 姿勢は 乗り物の 絵に かさねる だけ
     if (this.fresh.length > 600) this.fresh.splice(0, 300); // 2D では 送らない
     s.left--;
     const b = f.w * f.h * 4;
@@ -299,12 +326,13 @@ export class HeroCache {
 
   evict() {
     const t = now();
+    // まず いま 画面に いない すがた。それでも おおければ 長く 使って いない すじ
+    this.dropGone(t, 1000);
     const old = [...this.strips.values()].filter((s) => t - s.used > 1000 && s.bytes).sort((a, b) => a.used - b.used);
     for (const s of old) {
       if (this.bytes <= this.cap * 0.8) break;
       this.drop(s);
     }
-    for (const [k, P] of this.people) if (t - P.used > 30000) this.people.delete(k);
   }
   drop(s) {
     for (const f of s.frames) f?.dispose();

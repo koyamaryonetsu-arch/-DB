@@ -5,6 +5,11 @@ import { HeroPace, FRAMES, CYCLE_MS, NEUTRAL, motionAt, frameCount } from '../pu
 import { HeroCache } from '../public/js/client/render/hero-cache.js';
 import { paintFrame, cropFrame } from '../public/js/client/render/hero-frame.js';
 import { paintHero } from '../public/js/client/render/hero.js';
+import { PREVIEW_W, PREVIEW_H, PREVIEW_AT } from '../public/js/client/render/hero-preview.js';
+import { riderPart } from '../public/js/client/render/rider.js';
+import { MARGIN } from '../public/js/client/render/hero-motion.js';
+import { JOBS } from '../public/js/shared/data/jobs.js';
+import { HAIR_STYLES } from '../public/js/shared/data/looks.js';
 import { Field, playerSprite } from '../public/js/client/field.js';
 
 const LOOK = { body: 0, style: 'short', hcol: 'brown', tone: 'light', face: 'std', color: 1 };
@@ -123,7 +128,7 @@ test('さきに かいて おく: いま いる 人の ほかの 向き・うご
 });
 
 test('メモリの 上限: 古い すじから すて、テクスチャも いっしょに すてる', () => {
-  const { c } = fake({ cap: 400 * 60 / 1048576 }); // 60コマ 分
+  const { c } = fake({ cap: 400 * 60 }); // 60コマ 分
   let made = 0, gone = 0;
   const real = performance.now.bind(performance);
   let shift = 0;
@@ -243,4 +248,84 @@ test('フィールド: 人だけ なめらかに。モンスターの 仲間・�
   assert.equal(typeof playerSprite, 'function');
   assert.equal(f.walkFrame(true), Math.floor(1000 / 170) % 2);
   assert.ok(CYCLE_MS.walk > CYCLE_MS.run && FRAMES.walk === 8 && FRAMES.run === 8);
+});
+
+// ───── 見本・乗り物（公開の 前の 直し） ─────
+test('見本: 全職業 × 髪18種で、頭の てっぺん・左右が 切れない', { timeout: 120000 }, () => {
+  const bad = [];
+  let n = 0;
+  for (const job of Object.keys(JOBS)) for (const st of HAIR_STYLES) {
+    const look = { ...LOOK, body: n % 2, style: st.id }, dir = ['down', 'left', 'down', 'up', 'right'][n % 5];
+    // 止まった 見本（heroStill・顔の 絵・乗る 絵）と 息を する 見本を かわるがわる
+    const im = n % 3 ? paintHero(look, job, undefined, dir, 0, 8, motionAt('idle', n % 8)) : paintHero(look, job, undefined, dir, 0, 8, null, MARGIN);
+    n++;
+    assert.deepEqual([im.w, im.h], [PREVIEW_W, PREVIEW_H]);
+    const on = (x, y) => im.rgba[(y * im.w + x) * 4 + 3] > 0;
+    let edge = false;
+    for (let x = 0; x < im.w; x++) edge ||= on(x, 0);
+    for (let y = 0; y < im.h; y++) edge ||= on(0, y) || on(im.w - 1, y);
+    if (edge) bad.push(`${job}/${st.id}/${dir}`);
+  }
+  assert.ok(n > 3700);
+  assert.deepEqual(bad, []);
+});
+
+test('見本: よはくを つけても 人の いちと 絵は 同じ（髪の 低い 人）', () => {
+  const a = paintHero({ ...LOOK, style: 'buzz' }, 'warrior', undefined, 'down', 0, 8), b = paintHero({ ...LOOK, style: 'buzz' }, 'warrior', undefined, 'down', 0, 8, null, MARGIN);
+  let diff = 0;
+  // 首から 下は 1ドットも ちがわない（頭は、よはくが ある 時は 上に ちぢめない）
+  for (let y = 88; y < 166; y++) for (let x = 0; x < 128; x++) for (let c = 0; c < 4; c++) if (a.rgba[(y * 128 + x) * 4 + c] !== b.rgba[((y + PREVIEW_AT.y) * b.w + x + PREVIEW_AT.x) * 4 + c]) diff++;
+  assert.equal(diff, 0);
+});
+
+test('オーラ: 雪の女王・ピーチ・月下の奇術師の 足の 下に うすい 四角が 出ない', () => {
+  // こわれた ときは、足の 下に ほぼ 同じ うすさの 横長の ならびが 何だんも 出た
+  for (const job of ['snow_queen', 'mario', 'gekka']) for (const body of [0, 1]) for (const dir of ['left', 'right', 'up', 'down']) for (const i of [0, 2, 5]) {
+    const im = paintHero({ ...LOOK, body, style: 'long' }, job, undefined, dir, 0, 8, motionAt('walk', i));
+    let rows = 0;
+    for (let y = im.h - 30; y < im.h; y++) {
+      let run = 0, best = 0;
+      for (let x = 0; x < im.w; x++) { const a = im.rgba[(y * im.w + x) * 4 + 3]; run = a > 40 && a < 120 ? run + 1 : 0; best = Math.max(best, run); }
+      if (best >= 12) rows++;
+    }
+    assert.ok(rows < 3, `${job} ${body} ${dir} ${i}: ${rows}`);
+  }
+});
+
+test('着がえ・転職: いま いない すがたの 絵を さきに すて、新しい すがたの さきがきを 止めない', () => {
+  const real = performance.now.bind(performance);
+  let shift = 0;
+  performance.now = () => real() + shift;
+  try {
+    const { c } = fake({ cap: 400 * 200 }); // 200コマ 分（1人 102コマ）
+    let last;
+    for (let n = 0; n < 8; n++) {
+      last = { ...LOOK, color: n % 5, hcol: n % 2 ? 'red' : 'blue' };
+      for (let k = 0; k < 160; k++) { c.free = 0; shift += 50; show(c, 0, 'down', 'walk', last); c.tick(); }
+      for (const d of ['down', 'left', 'up', 'right']) for (const a of ['walk', 'idle', 'run']) assert.ok(c.strip(c.person(last, 'warrior', 'a,b,c,d', d), d, a).left === 0, `${n}回目 ${d} ${a} が そろう`);
+      assert.ok(c.bytes <= 400 * 200);
+    }
+  } finally { performance.now = real; }
+});
+
+test('乗る 絵: まだの 間は これまでの 絵、そろったら こまかい 絵。わくの いちは どれも 同じ', () => {
+  const { c, log } = fake();
+  c.setDotPx(6);
+  const ek = 'a,b,c,d';
+  assert.equal(c.pose(LOOK, 'warrior', ek, 'left', 0), null);
+  c.tick();
+  for (let n = 0; n < 40; n++) { c.free = 0; c.pose(LOOK, 'warrior', ek, 'left', 0); c.pose(LOOK, 'warrior', ek, 'left', 1); c.tick(); }
+  assert.ok(c.pose(LOOK, 'warrior', ek, 'left', 0) && c.pose(LOOK, 'warrior', ek, 'left', 1));
+  assert.deepEqual(log.filter((j) => j.act === 'pose' && j.dir === 'left').map((j) => j.i).sort(), [0, 1]);
+  assert.equal(c.fresh.some((f) => f === c.pose(LOOK, 'warrior', ek, 'left', 0)), false, '2.5D に じかに 送らない');
+  // 切りとった コマも、よはく つきの 絵も、わくの 左上が 同じ ところに くる
+  const f = paintFrame({ look: LOOK, job: 'warrior', ek: undefined, dir: 'left', act: 'pose', i: 1, res: 8 });
+  const cv = { width: f.w, height: f.h };
+  const p = riderPart({ ...f, canvas: () => cv });
+  const img = paintHero(LOOK, 'warrior', undefined, 'left', 1, 8, null, MARGIN);
+  const px = (x, y) => img.rgba[((y + MARGIN.t * 4) * img.w + x + MARGIN.l * 4) * 4 + 3];
+  assert.equal(p.k, 4);
+  let same = 0, all = 0;
+  for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) { all++; if (f.rgba[(y * f.w + x) * 4 + 3] === px(x + p.x * 4, y + p.y * 4)) same++; }
+  assert.equal(same, all);
 });

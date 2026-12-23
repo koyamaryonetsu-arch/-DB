@@ -249,11 +249,13 @@ export class Field3D {
       t = new THREE.CanvasTexture(canvas);
       t.magFilter = THREE.NearestFilter;
       // こまかい え（res 4 の 人・モンスター）は ちいさく うつる とき ドットが ぬけて ちらつかないように ミップマップ
-      const fine = (canvas.res || 1) >= 3;
+      const fine = (canvas.res || 1) >= 3 && (canvas.res || 1) < 8;
       t.minFilter = fine ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter;
       t.generateMipmaps = fine;
+      if (canvas.res >= 8) t.magFilter = t.minFilter = LINEAR; // 人を のせた 乗り物・竜（res 8。heroTex と おなじ）
       t.colorSpace = THREE.SRGBColorSpace;
       texCache.set(canvas, t);
+      canvas.dropTex = () => { texCache.delete(canvas); t.dispose(); }; // おぼえがき（render/rider.js）が すてる とき
     }
     return t;
   }

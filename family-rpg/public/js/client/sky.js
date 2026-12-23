@@ -8,7 +8,6 @@ import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyB
 import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js';
 import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js';
 import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js';
-import { playerSprite } from './field.js';
 import { equipKey } from './render/chars.js';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
@@ -330,8 +329,7 @@ export class SkyClient {
   lift(time) { return CRUISE + Math.sin(time / 320) * 0.08; }
 
   riderCanvas(look, job, dir, frame, eq, mount = 'bird') {
-    const rider = playerSprite(look, job, dir, frame, eq);
-    return MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}`, rider, dir, frame);
+    return this.game.field.withRider(look, job, eq, dir, (tag, riderOf) => MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf(dir, frame), dir, frame));
   }
 
   // のりもの（星の竜に のせて もらった 人 … フラグ c3_dragon … は 竜。ほかは 大鳥フウラ）

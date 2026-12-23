@@ -4,7 +4,7 @@ import { el, ListMenu, toast, askText, confirmBox } from './dom.js';
 import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js';
 import { jobLabel, jobFor } from '../../shared/job-label.js';
 import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js';
-import { heroPreview, heroStill } from '../render/hero-preview.js';
+import { heroPreview, heroStill, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
 import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js';
 import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js';
@@ -161,6 +161,7 @@ export function showSelect(game, chars) {
   for (const c of chars) {
     const sp = heroStill(c.look, c.job, shownEquip(c));
     const cv = makeCanvas(sp.width, sp.height);
+    cv.className = 'hero-cv';
     ctxOf(cv).drawImage(sp, 0, 0);
     const card = el('button', { class: 'win charcard' }, cv, el('div', {},
       el('div', { text: c.name }),
@@ -594,7 +595,8 @@ export function showCreate(game) {
   const dirs = ['down', 'left', 'up', 'right'];
   const wrap = el('div', { class: 'panel center-panel', style: { width: 'min(96vw, 860px)' } });
   const box = el('div', { class: 'win scroll', style: { maxHeight: 'calc(86vh - var(--pad-h))' } });
-  const preview = makeCanvas(128, 168);
+  const preview = makeCanvas(PREVIEW_W, PREVIEW_H);
+  preview.className = 'hero-cv';
   const live = heroPreview();
   const name = el('input', { class: 'textin', id: 'cname', maxlength: '8', placeholder: '名前（8文字まで）', autocomplete: 'off' });
   const jobDesc = el('div', { class: 'jobdesc' });

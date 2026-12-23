@@ -19,6 +19,7 @@ import { sgSound } from '../sfx-sugoroku.js';
 import { rareNameHtml } from './rarity.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { playerSprite } from '../field.js';
+import { heroStill } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
 import { ITEMS } from '../../shared/data/items.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
@@ -257,7 +258,7 @@ function boardScreen(game, info) {
     sh.body.append(el('div', { class: 'win sg-boardbox' }, wrap), side);
     const me = game.me;
     const eq = shownEquip(me);
-    const view = new SgBoardView(cv, B, { sprite: (dir, f) => playerSprite(me.look, me.job, dir, f, eq) });
+    const view = new SgBoardView(cv, B, { sprite: (dir, f) => ((window.devicePixelRatio || 1) >= 2 ? heroStill(me.look, me.job, eq, dir, f) : playerSprite(me.look, me.job, dir, f, eq)) });
     view.setRun(run, { snap: true });
 
     // 盤を タップ: 光っている マス（分かれ道・竜の背）を 選ぶ・ほかの マスは 説明

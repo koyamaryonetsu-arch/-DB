@@ -1,9 +1,11 @@
 // 人の 1コマを かいて、まわりの すきまを 切りとる（画面の うら の はたらき手 hero-worker.js と、画面の がわの 両方で つかう）
 //   → { w, h, res, rgba, ax, ay }  ax・ay: 足もと（かげの まんなか）が 絵の 左上から どこか（せかいの ドット。1マス = 16）
 import { paintHero } from './hero.js';
+import { MARGIN } from './hero-motion.js';
 import { motionAt } from './hero-pace.js';
 
 export function paintFrame(j) {
+  if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));
   return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i)));
 }
 

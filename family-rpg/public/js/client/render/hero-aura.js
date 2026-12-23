@@ -171,7 +171,8 @@ function holoTablet(img, filled, f, k, dir) {
   const [cx, cy] = { up: [3.9, 19.2], left: [28.2, 18.4], right: [3.8, 18.4] }[dir] || [28.1, 19.2];
   const hw = 2.5, hh = 1.9;
   const X = (u) => (cx + u) * k, Y = (v) => (cy + bob + v) * k;
-  const x0 = Math.round(X(-hw)), x1 = Math.round(X(hw)), y0 = Math.round(Y(-hh)), y1 = Math.round(Y(hh));
+  const mx = Math.round((img.mg?.l || 0) * k), my = Math.round((img.mg?.t || 0) * k); // まわりの よはく
+  const x0 = mx + Math.round(X(-hw)), x1 = mx + Math.round(X(hw)), y0 = my + Math.round(Y(-hh)), y1 = my + Math.round(Y(hh));
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const edge = x === x0 || x === x1 || y === y0 || y === y1;
@@ -259,6 +260,9 @@ function flames(img, filled, A, bb, f, k) {
     // ほのおの した（うえへ むかって のびる。あしもとの したには ださない）
     let dx = nx, dy = ny - A.up;
     const dl = Math.hypot(dx, dy);
+    // まっすぐ 下むきの ふち（up が 1 の 雪・ピーチの オーラ）は むきが 0 に なり、計算が こわれて 四角に ぬって いた。
+    // こまかい 絵だけ とばす（res 4 の 絵は かえない 約束）
+    if (dl < 1e-6 && k >= 4) continue;
     dx /= dl; dy /= dl;
     if (dy > 0.25 || (sy > feet && dy > -0.5)) continue;
     const L = A.len * k * (0.55 + 0.6 * hash(sx * 0.37 + f * 1.7, sy * 0.21));
@@ -320,9 +324,10 @@ const BOLTS = [
 function sparks(img, filled, f, k) {
   const { w, h, rgba } = img;
   const core = new Set();
+  const mg = [img.mg?.l || 0, img.mg?.t || 0]; // まわりの よはく
   for (const bolt of BOLTS[f ? 1 : 0]) {
     for (let j = 0; j + 1 < bolt.length; j++) {
-      const [x0, y0] = bolt[j].map((v) => v * k), [x1, y1] = bolt[j + 1].map((v) => v * k);
+      const [x0, y0] = bolt[j].map((v, a) => (v + mg[a]) * k), [x1, y1] = bolt[j + 1].map((v, a) => (v + mg[a]) * k);
       const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
       for (let s = 0; s <= n; s++) {
         const x = Math.round(x0 + ((x1 - x0) * s) / n), y = Math.round(y0 + ((y1 - y0) * s) / n);

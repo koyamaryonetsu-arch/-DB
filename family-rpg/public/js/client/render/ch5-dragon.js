@@ -1,7 +1,8 @@
 // 第5章 Step 1: 星の羽を えた 星の竜アステル（client/sky.js の のりもの 'star_dragon'・イベントの 役者 'star_dragon'）
 // 竜の え（render/dragon-art.js）の 上に、すきとおった 星の 光の 羽を かさねる
 import { makeCanvas, ctxOf } from './pixel.js';
-import { dragonCanvas, dragonRideCanvas, DRAGON_W, DRAGON_H, DRAGON_RIDE_TOP } from './dragon-art.js';
+import { CanvasLru } from './rider.js';
+import { dragonCanvas, dragonRide, DRAGON_W, DRAGON_H, DRAGON_RIDE_TOP } from './dragon-art.js';
 
 // ───── 星の羽を えた 竜（竜の え の うしろに、すきとおった 星の 光の 羽。羽の ふちに 星）─────
 const R = 4;
@@ -56,18 +57,20 @@ export function starDragonCanvas(dir, frame) {
   return c;
 }
 // 人を のせた 竜（dragonRideCanvas と おなじ 大きさ）
+const rides = new CanvasLru(16);
 export function starDragonRideCanvas(riderKey, rider, dir, frame) {
   const k = `r|${riderKey}|${dir}|${frame}`;
-  if (cache.has(k)) return cache.get(k);
-  const src = dragonRideCanvas(riderKey, rider, dir, frame);
+  const hit = rides.get(k);
+  if (hit) return hit;
+  const src = dragonRide(rider, dir, frame);
   const c = makeCanvas(src.width, src.height);
   c.res = src.res || R;
-  const x = ctxOf(c);
+  const x = c.getContext('2d');
   const top = DRAGON_RIDE_TOP * R;
   x.drawImage(src, 0, 0);
+  x.scale(c.res / R, c.res / R);
   x.globalAlpha = 0.85;
   starWings(x, (DRAGON_W + 2) * R, (DRAGON_H + 2) * R, dir, frame, top);
   x.globalAlpha = 1;
-  cache.set(k, c);
-  return c;
+  return rides.set(k, c);
 }

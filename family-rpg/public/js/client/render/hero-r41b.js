@@ -129,7 +129,7 @@ export function aura41b(img, filled, bb, f, k, B) {
     for (let j = 0; j < 4; j++) {
       const [u, v] = ORB_AT[(j + (f || 0)) % 4];
       const [hi, col] = ORBS[j];
-      const cx = u * k, cy = v * k;
+      const cx = (u + (img.mg?.l || 0)) * k, cy = (v + (img.mg?.t || 0)) * k;
       for (let dy = -r - 1; dy <= r + 1; dy++) {
         for (let dx = -r - 1; dx <= r + 1; dx++) {
           const d = Math.hypot(dx, dy);

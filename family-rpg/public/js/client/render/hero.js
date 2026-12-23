@@ -33,7 +33,7 @@ import { koteMark85 } from './hero-r85b.js';
 import { koteMark86 } from './hero-r86a.js';
 import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLongSide, backHand } from './hero-gear.js';
 // なめらかな うごき（見本。7つめの 引数 motion を わたした ときだけ）
-import { MotionCanvas, startMotion, marginOf } from './hero-motion.js';
+import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js';
 // こまかい 部品（res 8 の とき。登録された 部品だけ さしかえる。hero-fine.js）
 import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js';
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
@@ -495,9 +495,10 @@ const NO_KIT = {};
 // ───────────── くみたて ─────────────
 // res 8 は こまかい 部品（hero-fine.js）。motion.expr: 表情（hero-fine-face.js の EXPRESSIONS。res 8 だけ）
 // motion: { act, t, blink }（hero-motion.js）。ない ときは これまでと まったく おなじ 絵
-export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
+// room: 止まった 絵（res 8）の まわりの よはく（hero-motion.js の MARGIN）。背の 高い 髪・ぼうしが 切れない
+export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room = null) {
   const fine = res === FINE_RES;
-  const cv = fine ? new FineCanvas(motion ? marginOf(motion.act) : undefined) : motion ? new MotionCanvas(res, marginOf(motion.act)) : new HeroCanvas(res);
+  const cv = fine ? new FineCanvas(motion ? marginOf(motion.act) : room || undefined) : motion ? new MotionCanvas(res, marginOf(motion.act)) : new HeroCanvas(res);
   const JB0 = jobBody(job);
   const Lk = JB0?.skin && R26_SKIN[JB0.skin] ? jobSkin(looksOf(look), JB0.skin) : looksOf(look);
   const fem = Lk.body === 1;
@@ -742,10 +743,11 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null) {
   cv.xf(null);
   if (mo) cv.warp = null;
   const img = cv.finish({ outline: res >= 8 ? 2 : 1, cast: 0.8 });
+  if (mo || (fine && room)) img.mg = cv.mg;
   // オーラ・いなずま・ホログラム（えの まわりの すきまに うすく。りんかくは つけない）
   if (B?.aura || B?.spark || B?.holo) drawAura(img, B, mo ? (mo.t < 0.5 ? 0 : 1) : f, dir);
   if (fine) img.parts = Object.keys(K); // つかった こまかい 部品（しらべる とき 用）
-  if (mo) { img.mg = cv.mg; img.grip = mo.grip; }
+  if (mo) img.grip = mo.grip;
   return img;
 }
 
@@ -773,6 +775,14 @@ function drawGlasses(cv, P, H) {
   cv.line(cv.X(H.x - 1.3), y - 1, cv.X(H.x + 1.3), y - 1, c);
 }
 
+// こまかい 止まった 絵（res 8・よはく つき 168×200。c.mg … よはく。おきかたは rider.js）
+export function heroRoomy(look, job, equip, dir, f) {
+  const img = paintHero(look, job, equip, dir, f, 8, null, MARGIN);
+  const c = rgbaCanvas(img);
+  c.mg = img.mg;
+  return c;
+}
+
 // キャンバスに（ブラウザ）
 export function heroCanvas(look, job, equip, dir, f, res = 4) {
   return rgbaCanvas(paintHero(look, job, equip, dir, f, res));
@@ -782,21 +792,4 @@ export function heroCanvas(look, job, equip, dir, f, res = 4) {
 export function heroLookKey(look) {
   const L = lookIds(look);
   return `${L.body}${L.style}.${L.hcol}.${L.tone}.${L.face}.${L.color}`;
-}
-
-// 大きな みほん（キャラ作り・美容室）用。えらんでいる あいだに ふえすぎないよう、あたらしい ものだけ のこす
-export function previewCache(max = 24) {
-  const m = new Map();
-  return (look, job, eq, dir, f, res = 8) => {
-    const k = `${heroLookKey(look)}|${job}|${typeof eq === 'string' ? eq : JSON.stringify(eq ?? null)}|${dir}|${f}|${res}`;
-    let c = m.get(k);
-    if (c) {
-      m.delete(k);
-    } else {
-      c = heroCanvas(look, job, eq, dir, f, res);
-      if (m.size >= max) m.delete(m.keys().next().value);
-    }
-    m.set(k, c);
-    return c;
-  };
 }

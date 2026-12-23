@@ -8,6 +8,7 @@
 //   ・ルーレット・竜に 乗って 飛ぶ・落とし穴・はしご・ゴールの 花火と 紙ふぶき
 //   ・speed … タップ／A で 3倍の 早さ（ui/sugoroku.js）。時間は ぜんぶ vt（早さを かけた 時間）で すすむ
 import { monsterCanvas } from './monsters.js';
+import { riderPart } from './rider.js';
 import { nextOptions } from '../../shared/data/sugoroku.js';
 import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js';
 import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js';
@@ -647,8 +648,9 @@ export class SgBoardView {
     t.squash = Math.max(0, t.squash - 0.12);
     const sq = Math.sin(t.squash * 1.2) * 0.12;
     const hgt = c * 1.05 * t.scale;
-    const k = hgt / img.height;
-    const iw = img.width * k * (1 + sq), ih = img.height * k * (1 - sq);
+    // 人の わく（32×42 マス）の 高さが hgt。よはくの ある こまかい 絵も おなじ 大きさ（rider.js）
+    const p = riderPart(img);
+    const ux = (hgt / 42) * (1 + sq), uy = (hgt / 42) * (1 - sq);
     const by = gy - air * c + Math.sin(now / 300) * 1.2;
     ctx.save();
     ctx.translate(gx, by);
@@ -661,8 +663,9 @@ export class SgBoardView {
       ctx.translate(0, -c * 0.18);
     }
     if (t.rot) ctx.rotate(t.rot);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(img, -iw / 2, -ih, iw, ih);
+    ctx.imageSmoothingEnabled = p.k > 2;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(p.c, (p.x - 16) * ux, (p.y - 42) * uy, p.w * ux, p.h * uy);
     ctx.restore();
     ctx.globalAlpha = 1;
   }

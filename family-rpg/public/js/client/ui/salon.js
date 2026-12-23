@@ -5,7 +5,7 @@ import { el, esc } from './dom.js';
 import { Counter } from './counter.js';
 import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
-import { heroPreview } from '../render/hero-preview.js';
+import { heroPreview, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js';
 import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js';
 import { shownEquip } from '../../shared/look-equip.js';
 
@@ -20,8 +20,8 @@ const nameOf = (part, id) => part.by.get(id)?.name || '';
 
 // みほん（大きな え。くるくる 回る）
 function previewBox(game) {
-  const big = el('canvas', { class: 'salon-big', width: 128, height: 168 });
-  const now = el('canvas', { class: 'salon-now', width: 128, height: 168 });
+  const big = el('canvas', { class: 'salon-big hero-cv', width: PREVIEW_W, height: PREVIEW_H });
+  const now = el('canvas', { class: 'salon-now hero-cv', width: PREVIEW_W, height: PREVIEW_H });
   const label = el('div', { class: 'salon-names' });
   const note = el('div', { class: 'small muted salon-note', text: 'かぶとは外して見せています。' });
   const fee = el('div', { class: 'small gold' });

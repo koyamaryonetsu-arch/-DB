@@ -55,7 +55,7 @@ import { itemDetail, abilityDetail, skillBrief, gearText, targetTag, statChanges
 import { bestEquipPlan, bestTeamOrder, gearChoices, sortGearChoices, GEAR_SORTS, gearScore } from '../../shared/equip-plan.js';
 import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
-import { heroPreview } from '../render/hero-preview.js';
+import { heroPreview, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
@@ -1915,10 +1915,10 @@ export class FieldMenu {
     const live = this.lookLive || (this.lookLive = heroPreview(64));
     const row = el('div', { class: `look-pv ${cls}` });
     for (const dir of ['down', 'left']) {
-      const cv = el('canvas', { class: 'look-big', width: 128, height: 168 });
+      const cv = el('canvas', { class: 'look-big hero-cv', width: PREVIEW_W, height: PREVIEW_H });
       const x = cv.getContext('2d');
       x.imageSmoothingEnabled = false;
-      const draw = () => { x.clearRect(0, 0, 128, 168); live.draw(x, { look: c.look, job: c.job, eq, dir }); };
+      const draw = () => { x.clearRect(0, 0, PREVIEW_W, PREVIEW_H); live.draw(x, { look: c.look, job: c.job, eq, dir }); };
       draw();
       row.append(cv);
       // 立って 息を する・まばたき（画面から きえたら とめる）

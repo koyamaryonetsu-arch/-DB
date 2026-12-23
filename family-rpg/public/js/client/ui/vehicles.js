@@ -9,7 +9,7 @@ import { vehicleCanvas } from '../render/vehicle-art.js';
 import { heroLookKey } from '../render/hero.js';
 import { equipKey } from '../render/chars.js';
 import { playerSprite } from '../field.js';
-import { heroPreview } from '../render/hero-preview.js';
+import { heroPreview, heroStill } from '../render/hero-preview.js';
 import { shownEquip } from '../../shared/look-equip.js';
 import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js';
 
@@ -53,7 +53,7 @@ export function vehiclePreview(game) {
     x.clearRect(0, 0, cv.width, cv.height);
     x.imageSmoothingEnabled = false;
     const key = `${heroLookKey(me.look)}:${me.job}:${equipKey(eq, me.job)}`;
-    const c = id ? vehicleCanvas(id, key, (d, f) => playerSprite(me.look, me.job, d, f, eq), dir, Math.floor((t * 60) / 140) % 3)
+    const c = id ? vehicleCanvas(id, `${key}:8`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, Math.floor((t * 60) / 140) % 3)
       : playerSprite(me.look, me.job, dir, 0, eq);
     if (!c) return;
     // res 4 の 絵を 1せかいドット＝3がめんドット で（はみ出す 時は ちぢめる）

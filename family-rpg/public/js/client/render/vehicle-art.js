@@ -10,6 +10,8 @@
 //  ・じめんは 絵の いちばん 下から 2ドット 上（人の 絵と おなじ。2D の かげ・2.5D の 足もとが そろう）
 // テスト（test/vehicles.test.js）は paintVehicle で、すべての 乗り物・むき・コマに 絵が あるかを 見る
 import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js';
+// 第136回: 人の 絵の おきかた（こまかい 絵 res 8 も）・おぼえがき
+import { riderPart, drawRider, CanvasLru } from './rider.js';
 import { addFamilyVehicleArt } from './family-art.js';
 // より道 2.0: 出会いクエストの 乗り物（qv-art.js）
 import { addQvVehicleArt } from './qv-art.js';
@@ -1723,12 +1725,12 @@ function stretchArms(p, view, f, rx, ry, skin, sleeve) {
 }
 
 // 人の 絵から はだの いろ・服の いろを とる（ゴムの ロケットの うで）
-function sampleRider(c) {
+function sampleRider(rider) {
   try {
-    const x = ctxOf(c);
-    const r = c.res || 4;
+    const p = riderPart(rider);
+    const x = p.c.getContext('2d');
     const px = (dx, dy) => {
-      const d = x.getImageData(Math.round(dx * r / 2), Math.round(dy * r / 2), 1, 1).data;
+      const d = x.getImageData(Math.round((dx - p.x) * p.k), Math.round((dy - p.y) * p.k), 1, 1).data;
       return d[3] > 200 ? '#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('') : null;
     };
     return { skin: px(16, 17) || '#f7d4ae', cloth: px(16, 26) || '#d9534f' };
@@ -1737,10 +1739,33 @@ function sampleRider(c) {
   }
 }
 
+// やねの ある 乗り物（バス・リムジン など）: 背の 高い 髪が やねや まえの まどから つきでない ように、
+// 人を かく ところを やねの 下だけに する。頭の 上に やねが ない 乗り物は null
+//  front … まえの 層（1マス = 2ドット）、X・Y … 人の わくの 左上（ドット）
+function underRoof(front, fx, fy, X, Y) {
+  const d = front.getContext('2d').getImageData(0, 0, front.width, front.height).data;
+  const brow = Y + 20, chin = Y + 34; // ひたい・あごの 高さ
+  const tops = [];
+  let over = 0;
+  for (let i = -12; i < RIDER_W * 2 + 12; i++) {
+    const cx = X + i - fx;
+    let top = null;
+    for (let y = 0; cx >= 0 && cx < front.width && y < front.height && y + fy < brow; y++) if (d[(y * front.width + cx) * 4 + 3] > 200) { top = y + fy; break; }
+    tops.push(top);
+    if (top !== null && i >= 20 && i < 44) over++;
+  }
+  if (over < 17) return null; // 頭の はばの 7わり いじょうに やねが ない
+  return (x) => {
+    x.beginPath();
+    tops.forEach((top, j) => { const y = top ?? chin; x.rect(X + j - 12, y, 1, Y + RIDER_H * 2 + 8 - y); });
+    x.clip();
+  };
+}
+
 // 人を のせた 乗り物の 絵（res 4）
-//  riderOf(dir, frame) … 人の 絵（res 4。field.js の playerSprite）。key … 人の 見た目の キー（おぼえる ため）
-const cache = new Map();
-const CACHE_MAX = 600;
+//  riderOf(dir, frame) … 人の 絵（field.js の withRider）。key … 人の 見た目の キー（おぼえる ため）
+// 人の 絵が こまかい（res 8）ときは、乗り物を 2ばいに ひきのばして かさね、できあがりも res 8
+const cache = new CanvasLru(24);
 export function vehicleCanvas(id, key, riderOf, dir, frame) {
   const A = ART[id];
   if (!A) return null;
@@ -1751,23 +1776,30 @@ export function vehicleCanvas(id, key, riderOf, dir, frame) {
   const view = viewOf(dir);
   const [w, h] = A.size(view);
   const R = A.rider(view, f);
+  const rdir = dir;
+  const rider = riderOf(rdir, R.frame ?? 0);
+  const part = rider && riderPart(rider);
+  const q = part && part.k > 2 ? 2 : 1; // res 4 の なんばいか
   const minX = Math.min(0, R.x), minY = Math.min(0, R.y);
   const maxX = Math.max(w, R.x + RIDER_W);
   const ox = -minX, oy = -minY;
   const W = maxX - minX, H = h + oy;
-  const c = makeCanvas(W * 2, H * 2);
-  c.res = 4;
-  const x = ctxOf(c);
+  // 背の 高い 髪・ぼうしが わくの 外に 出る 分だけ、上と 左右を 広げる（足もとと まんなかは かわらない）
+  const px0 = part ? (dir === 'right' ? RIDER_W - part.x - part.w : part.x) : 0;
+  const padT = q > 1 ? Math.max(0, Math.ceil(-(R.y + oy + part.y))) : 0;
+  const padX = q > 1 ? Math.max(0, Math.ceil(-(R.x + ox + px0)), Math.ceil(R.x + ox + px0 + part.w - W)) : 0;
+  const c = makeCanvas((W + padX * 2) * 2 * q, (H + padT) * 2 * q);
+  c.res = 4 * q;
+  const x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
+  x.setTransform(q, 0, 0, q, padX * 2 * q, padT * 2 * q);
   const layer = (name) => {
     const p = new Painter(w, h);
     A.paint(p, view, f, name, {});
     return fine(p).toCanvas();
   };
   // 人（みぎむきは ひだりむきの 絵に そろえて かいて、さいごに はんてん）
-  const rdir = dir === 'right' ? 'right' : dir;
-  let rider = riderOf(rdir, R.frame ?? 0);
-  if (rider && dir === 'right') rider = flipCanvas(rider);
+  const flip = dir === 'right';
   const rx = (R.x + ox) * 2, ry = (R.y + oy) * 2;
   const crop = Math.min(RIDER_H, R.crop ?? RIDER_H, H - (R.y + oy));
   const fxLayer = () => {
@@ -1782,16 +1814,20 @@ export function vehicleCanvas(id, key, riderOf, dir, frame) {
   const fxc = fxLayer();
   if (fxc && A.fxUnder) x.drawImage(fxc, 0, 0);
   x.drawImage(layer('back'), ox * 2, oy * 2);
+  const front = layer('front');
+  const roof = q > 1 && part ? underRoof(front, ox * 2, oy * 2, Math.round(rx), Math.round(ry)) : null;
   if (rider) {
+    if (roof) { x.save(); roof(x); }
     // 残像（忍び走り・桜の風）: うしろに うすく
     for (const gh of A.ghosts || []) {
       const back = view === 'side' ? gh.dx * 2 : 0;
       const up = view === 'side' ? 0 : view === 'front' ? -gh.dx * 0.6 : gh.dx * 0.6;
       x.globalAlpha = gh.a;
-      x.drawImage(rider, 0, 0, rider.width, crop * 2, rx + back, ry + up, RIDER_W * 2, crop * 2);
+      drawRider(x, rider, rx + back, ry + up, crop, flip);
       x.globalAlpha = 1;
     }
-    x.drawImage(rider, 0, 0, rider.width, crop * 2, rx, ry, RIDER_W * 2, crop * 2);
+    drawRider(x, rider, rx, ry, crop, flip);
+    if (roof) x.restore();
     if (A.stretch) {
       const base = riderOf('down', 0);
       const col = base ? sampleRider(base) : { skin: '#f7d4ae', cloth: '#d9534f' };
@@ -1800,14 +1836,12 @@ export function vehicleCanvas(id, key, riderOf, dir, frame) {
       x.drawImage(fine(p).toCanvas(), 0, 0);
     }
   }
-  x.drawImage(layer('front'), ox * 2, oy * 2);
+  x.drawImage(front, ox * 2, oy * 2);
   if (fxc && !A.fxUnder) x.drawImage(fxc, 0, 0);
   let out = c;
   if (dir === 'right') {
     out = flipCanvas(c);
-    out.res = 4;
+    out.res = c.res;
   }
-  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
-  cache.set(k, out);
-  return out;
+  return cache.set(k, out);
 }

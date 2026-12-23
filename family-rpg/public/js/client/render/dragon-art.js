@@ -3,6 +3,7 @@
 // ・dragonRideCanvas … 人を のせた 竜（のる 人は うしろの え と まえの え の あいだに かく）
 // かきかたは monsters.js の え と おなじ（g … w・h の わりあいで かく。f … 0 つばさを あげる / 1 さげる）
 import { makeCanvas, ctxOf, flipCanvas } from './pixel.js';
+import { drawRider, CanvasLru } from './rider.js';
 import { paintVector } from './monsters.js';
 import { SD } from './ch3-boss-art.js';
 import { fit, spark, bez, taper, flipX } from './ch3-draw.js';
@@ -219,32 +220,35 @@ export function dragonCanvas(dir, frame) {
 
 // 人を のせた 竜（rider: 人の え res 4。うえの ほう だけ 見える）
 // できあがりは はば DRAGON_W + 2、たかさ DRAGON_H + 2 + DRAGON_RIDE_TOP（res 4）
+const rides = new CanvasLru(16);
 export function dragonRideCanvas(riderKey, rider, dir, frame) {
   const k = `r|${riderKey}|${dir}|${frame}`;
-  if (cache.has(k)) return cache.get(k);
+  return rides.get(k) || rides.set(k, dragonRide(rider, dir, frame));
+}
+// おぼえずに かく（星の竜 ch5-dragon.js は これに 羽を かさねて おぼえる）
+export function dragonRide(rider, dir, frame) {
   const side = dir === 'left' || dir === 'right';
   const d = dir === 'right' ? 'left' : dir;
-  const c = makeCanvas((DRAGON_W + 2) * R, (DRAGON_H + 2 + DRAGON_RIDE_TOP) * R);
-  c.res = R;
-  const x = ctxOf(c);
+  const q = (rider?.res || R) > R ? 2 : 1; // こまかい 人（res 8）を のせる ときは できあがりも res 8
+  const c = makeCanvas((DRAGON_W + 2) * R * q, (DRAGON_H + 2 + DRAGON_RIDE_TOP) * R * q);
+  c.res = R * q;
+  const x = c.getContext('2d');
   x.imageSmoothingEnabled = false;
+  x.scale(q, q);
   const top = DRAGON_RIDE_TOP * R;
   x.drawImage(paint(d, frame, 'back'), 0, top);
   if (rider) {
     // 頭と むね だけ（14 ドット）
     const show = 14;
-    const rr = rider.res || 1;
     const [seatX, seatY] = SEAT[side ? 'side' : d === 'up' ? 'up' : 'down'];
     const sx = (seatX - CW / 2) * R, sy = top + (seatY - show + 1) * R;
-    const rc = dir === 'right' ? flipCanvas(rider) : rider;
-    x.drawImage(rc, 0, 0, rc.width, show * rr, sx, sy, CW * R, show * R);
+    drawRider(x, rider, sx, sy, show * 2, dir === 'right');
   }
   x.drawImage(paint(d, frame, 'front'), 0, top);
   let out = c;
   if (dir === 'right') {
     out = flipCanvas(c);
-    out.res = R;
+    out.res = c.res;
   }
-  cache.set(k, out);
   return out;
 }
