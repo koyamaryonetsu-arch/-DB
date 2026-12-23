@@ -13,10 +13,12 @@ import { makeCanvas, ctxOf } from './pixel.js';
 import { weatherAtPlace, isWet } from '../../shared/world/weather.js';
 import { rainbowSpot, bowTaken } from '../../shared/rainbow-spot.js';
 
-const TS = 16, SOFT = 4; // SOFT … ふんわりした 物の 紙の 小ささ
+const TS = 16, SOFT = 1; // SOFT … ふんわりした 物の 紙の 1ドット（せかいの ドットと おなじ。なめらかに のばすと 重いので そのまま はる）
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 // 天気の 量（0〜1）
+const RAIN_TILE = 176;
+const seeded = (n) => { let v = n * 9301 + 49297; return () => { v = (v * 9301 + 49297) % 233280; return v / 233280; }; };
 const LEVELS = ['rain', 'storm', 'fog', 'wind', 'snow', 'sand', 'cover', 'wet', 'bow'];
 
 // つぶの 数: 画面の 広さ（せかいの ドット）と きかいの 速さ（q）で きめる
@@ -139,7 +141,6 @@ export class SkyFx {
     this.show = 1; // 家の 中・物語の 場面で 0 へ
     this.q = 0; // QUALITY の 番号
     this.slowT = 0;
-    this.drops = [];
     this.rings = [];
     this.leaves = [];
     this.gusts = [];
@@ -319,7 +320,7 @@ export class SkyFx {
 
   // 雨の 波紋（人の いない ところ）。make だけ 使う … 2.5D は render/sky-3d.js が 地面に かく
   stepRings(sec) {
-    const f = this.field, m = f.map, n = Math.round(34 * this.lv.rain * this.quality);
+    const f = this.field, m = f.map, n = Math.round((this.field.r3d ? 34 : 24) * this.lv.rain * this.quality);
     for (const r of this.rings) r.t += sec * 2.2;
     this.rings = this.rings.filter((r) => r.t < 1);
     for (let i = this.rings.length; i < n && Math.random() < 0.4; i++) {
@@ -413,7 +414,7 @@ export class SkyFx {
     // ふんわりした 物（空の 色・雲の かげ・霧・遠くの 光）は 小さい 紙に まとめて かいて、1回だけ のばして はる（軽く する）
     // 空の 色だけの 時（雨・弱い きかい）は のばさずに ぬる（ぬる だけの ほうが 軽い）
     const shade = this.q < 1 ? clamp(l.cover - l.rain * 0.8 - l.fog * 0.6) * s * (1 - night) : 0;
-    const soft = shade > 0.05 || l.fog > 0.02 || this.flash > 0.01, L = soft ? this.softLayer(vw, vh) : ctx;
+    const soft = shade > 0.25 || l.fog > 0.02 || this.flash > 0.01, L = soft ? this.softLayer(vw, vh) : ctx;
     // くもり・雨の 空の 色（夜は もう くらいので ほとんど かけない）
     const dim = l.cover * s * (1 - night * 0.85);
     if (dim > 0.03) {
@@ -421,8 +422,8 @@ export class SkyFx {
       L.fillRect(0, 0, vw, vh);
     }
     // 雲の かげ（ゆっくり 流れる）
-    if (shade > 0.05) {
-      L.globalAlpha = 0.34 * shade;
+    if (shade > 0.25) {
+      L.globalAlpha = 0.62 * (shade - 0.25);
       const S = Math.max(vw, vh);
       for (let i = 0; i < 3; i++) {
         const W = S * (0.75 + i * 0.14), sp = 5 + i * 2;
@@ -441,8 +442,10 @@ export class SkyFx {
       L.drawImage(A.soft, x - vw * 0.55, -h, vw * 1.1, h * 2);
       L.globalAlpha = 1;
     }
+    ctx.imageSmoothingEnabled = false;
     if (soft) ctx.drawImage(this.layer, 0, 0, this.layer.width * SOFT, this.layer.height * SOFT);
     if (!flat && l.bow > 0.01) this.drawBow(ctx, P, 0.35);
+    ctx.imageSmoothingEnabled = true;
     if (l.snow > 0.02) this.snowAir(ctx, l.snow * s, sec, dcx, dcy, night);
     if (l.sand > 0.02) this.dustAir(ctx, l.sand * s, sec, dcx, dcy, night);
     if (l.wind > 0.02) this.windAir(ctx, P, l.wind * s, sec, dcx, dcy, night);
@@ -461,26 +464,36 @@ export class SkyFx {
     return x;
   }
 
+  // 雨の 線: 1まいの 紙（くり返せる 模様）に かいて おき、ずらして はる だけ（1本ずつ かくより ずっと 軽い）。手前と 奥の 2まい
   rainAir(ctx, a, sec, dcx, dcy, night) {
-    const f = this.field, vw = f.vw, vh = f.vh, n = rainCount(vw, vh, this.quality);
-    while (this.drops.length < n) this.drops.push({ x: rnd(-10, vw + 10), y: rnd(-20, vh), z: Math.random() < 0.35 ? 1 : 0.62, v: rnd(0.9, 1.15) });
-    if (this.drops.length > n) this.drops.length = n;
-    const show = Math.round(n * clamp(a * 1.25)), slant = -0.16 - this.lv.storm * 0.12;
-    for (const [z, w, al] of [[0.62, 0.45, 0.42], [1, 0.68, 0.58]]) {
-      ctx.strokeStyle = `rgba(${night > 0.5 ? '170,192,238' : '226,238,255'},${(al * Math.min(1, a + 0.2)).toFixed(2)})`;
-      ctx.lineWidth = w;
-      ctx.beginPath();
-      for (let i = 0; i < show; i++) {
-        const d = this.drops[i];
-        if (d.z !== z) continue;
-        const v = 330 * d.z * d.v * sec, len = 11 * d.z;
-        d.y += v - dcy; d.x += v * slant - dcx;
-        if (d.y > vh + 4) { d.y -= vh + 24; d.x = rnd(0, vw + 30); } else if (d.y < -24) d.y += vh + 20;
-        if (d.x < -12) d.x += vw + 22; else if (d.x > vw + 32) d.x -= vw + 32;
-        ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - len * slant, d.y - len);
-      }
-      ctx.stroke();
+    const f = this.field, vw = f.vw, vh = f.vh, res = f.res || 2, S = RAIN_TILE, storm = this.lv.storm > 0.5, slant = storm ? -0.28 : -0.16;
+    const key = `${res}|${this.q}|${storm}|${night > 0.5}`;
+    if (this.rainKey !== key) {
+      this.rainKey = key;
+      const n = rainCount(S, S, this.quality), rnd1 = seeded(storm ? 7 : 3);
+      this.rainC = [[0.62, 0.45, 0.42, 0.65], [1, 0.68, 0.58, 0.35]].map(([z, w, al, share]) => {
+        const c = makeCanvas(S * res, S * res), x = ctxOf(c), len = 11 * z;
+        x.scale(res, res);
+        x.strokeStyle = `rgba(${night > 0.5 ? '170,192,238' : '226,238,255'},${al})`;
+        x.lineWidth = w;
+        x.beginPath();
+        for (let i = 0; i < n * share; i++) {
+          const px = rnd1() * S, py = rnd1() * S, l = len * (0.8 + rnd1() * 0.4);
+          for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) if (px + ox > -9 && px + ox < S + 9 && py + oy > -2 && py + oy < S + 16) { x.moveTo(px + ox, py + oy); x.lineTo(px + ox - l * slant, py + oy - l); }
+        }
+        x.stroke();
+        return { c, z, x: 0, y: 0 };
+      });
     }
+    ctx.imageSmoothingEnabled = false;
+    ctx.globalAlpha = clamp(a * 1.3);
+    const at = (v) => Math.round((((v % S) + S) % S) * res) / res - S;
+    for (const l of this.rainC) {
+      const v = 330 * l.z * sec;
+      l.y = (l.y + v - dcy) % S; l.x = (l.x + v * slant - dcx) % S;
+      for (let y = at(l.y); y < vh; y += S) for (let x = at(l.x); x < vw; x += S) ctx.drawImage(l.c, x, y, S, S);
+    }
+    ctx.globalAlpha = 1;
   }
 
   // 雪: 近くを ふわふわ ふる 大きめの つぶ（白い 雪原でも 見える ように うす青い かげを つける）

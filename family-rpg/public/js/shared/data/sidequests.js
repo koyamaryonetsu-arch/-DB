@@ -43,7 +43,6 @@ export const SIDE_QUESTS = [
   { id: 'riddle', name: '湯煙のなぞなぞ', done: 'q_riddle_done' },
   { id: 'golem', name: 'はぐれマグマゴーレム', done: 'q_golem_done' },
   { id: 'daigo', name: '迷宮の探検家', done: 'q_daigo_done' },
-  { id: 'wxq', name: WXQ.name, done: WXQ.done },
 ];
 
 // 受けている たのまれごと（quest-targets.js の subQuests に たす）
@@ -110,7 +109,7 @@ function countOf(c, id) {
 
 // クリアした たのまれごと（クエストの 画面）
 export function labDoneQuests(c) {
-  return [...SIDE_QUESTS.filter((q) => c?.flags?.[q.done]).map((q) => q.name), ...familyDoneQuests(c), ...ch6DoneQuests(c)];
+  return [...SIDE_QUESTS.filter((q) => c?.flags?.[q.done]).map((q) => q.name), ...familyDoneQuests(c), ...ch6DoneQuests(c), ...(c?.flags?.[WXQ.done] ? [WXQ.name] : [])];
 }
 
 // 「はなす」の さいごに 1つ（受けている たのまれごとの ヒント。なければ null）
