@@ -37,12 +37,15 @@ test('素早さが 高いほど ゲージが はやく たまる（でも 差は
   // すばやさ 45 と 15（3ばい）で くらべる
   b.allies.find((a) => a.name === 'はやい').agi = 45;
   b.allies.find((a) => a.name === 'おそい').agi = 15;
+  // 第138回: 素早さだけを くらべる（武闘家の「打った後すぐに次の順番が来る」技が 回数に まざらない ように、2人とも ふつうの 攻撃だけ）。呼ばれた 手下に 倒されない ように HP も 多く
+  for (const a of b.allies) { a.abilities = []; a.hp = a.maxHp = 1e6; }
+  b.enemies[0].hp = b.enemies[0].maxHp = 1e7;
   const evs = run(b, 300000);
   const count = (id) => evs.filter((e) => e.t === 'act' && e.id === id).length;
   const monkId = b.allies.find((a) => a.name === 'はやい').id;
   const warId = b.allies.find((a) => a.name === 'おそい').id;
   assert.ok(count(monkId) > count(warId), `monk ${count(monkId)} warrior ${count(warId)}`);
-  assert.ok(count(monkId) < count(warId) * 1.3, `monk ${count(monkId)} warrior ${count(warId)}`);
+  assert.ok(count(monkId) < count(warId) * 1.2, `monk ${count(monkId)} warrior ${count(warId)}`);
 });
 
 test('プレイヤーは ゲージが たまると コマンドを えらべる', () => {
