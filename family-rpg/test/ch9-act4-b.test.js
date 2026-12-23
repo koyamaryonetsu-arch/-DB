@@ -435,7 +435,7 @@ test('強さ: 人が できる 動き（選ぶ 時間 2びょう・ブラウザ�
   // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
   const wins = know.filter((r) => r.outcome === 'win');
   const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
-  assert.ok(sec >= 240 && sec <= 540, `長さ ${sec}秒`);
+  assert.ok(sec >= 200 && sec <= 540, `長さ ${sec}秒`); // 第138回: 大技の 後の 待ちが 短く なった 分（前は 240から）
   assert.ok(know.every((r) => r.mSplit === 1), '必ず 分かれる');
   for (const [job, kit] of Object.entries(CH9_KIT.mu)) for (const id of kit) if (id) assert.ok(canEquip(job, id), `${job}: ${id}`);
   assert.equal(LV9.mu, 104);

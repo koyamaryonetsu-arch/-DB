@@ -17,6 +17,8 @@
 //   かわるのは「人が 選ぶ 間」だけ（3）。1人の 戦い（ウェイト ON。選ぶ 間は 止まる）は 3 も きかない
 import { ABILITIES } from './data/abilities.js';
 import { AX_LOCK_BASE } from './ax-time.js';
+import { mergeHits, tidyLines, leadLines, maxHits, hitPopGap } from './battle-hits.js';
+import { isTalkEvent } from './battle-talk.js';
 
 // fx・first・more・echo・minor・min … ミリびょう（速さ・文字の 速さ 1 の とき。文は 文字の 速さで、ほかは 戦いの 速さで わる）
 //   first … はじめの 2行（だれが 何を した・その けっか）、more … 3行目から、echo … 前の 行と 同じ 形（「〜に◯のダメージ！」が 2体目 いこう）、
@@ -97,6 +99,42 @@ function trimmedMs(ev, full, { speed, textSpeed, names }) {
   for (const k of lineKinds(ev.lines, names)) if (k === 'minor' || k === 'echo') cut += PACE.long - PACE[k];
   const show = (AX_LOCK_BASE + (ev.extraLock || 0) + 200) / speed;
   return Math.round(Math.max(Math.min(full, show), full - cut / textSpeed));
+}
+
+// ───────────── 大技（第138回）─────────────
+// 前は「絵の 長さ ＋ 行の 数 × 0.48びょう」を 足して いたので、絵を 2びょうに した 大技の 後が 平均 1.4びょう のびた（5体に 何回も 当たる 技は 16びょう）。
+// 今は 絵の 間に 文を すすめる: 数が 出る 時（hit）に けっかの 行を 出しはじめて、
+//   間 ＝ 絵が 終わる まで ・ けっかの 行を 読む まで ・ 何回も 当たる 数と「合計」が 出おわる まで の いちばん 長い 物
+// 文も 同じ 形の 行を 1行に（battle-hits.js の tidyLines）。敵が 全滅したら、倒した 知らせの 後の 行（回復・強化）は みじかく
+// BIG … ミリびょう。tail … 絵の 後の 余韻、first … けっかの はじめの 行、more … つぎから、sum …「合計」を 読む、hit … 大技で ない 技の 当たる まで、cap … 文を 読む ために 待つ 上限
+export const BIG = { tail: 200, first: 460, more: 320, minor: 90, sum: 760, hit: 500, cap: 2850 };
+
+// 行動の 文を まとめて、今までの 長さ（full）を きめる（battle.js の executeNext。文は ここで きまる）。plan … 大技の 時間（axMarkEvent の へんじ）
+export function fullLock(b, c, ev, plan = null) {
+  const light = !plan && lightAct(b, c, ev);
+  mergeHits(ev);
+  const won = b.aliveEnemies().length === 0;
+  if ((!light || won) && !isTalkEvent(ev, b)) ev.lines = tidyLines(ev.lines, b.combatants);
+  const hits = maxHits(ev.results), extra = ev.extraLock || 0;
+  const pops = hits > 1 ? (hits - 1) * hitPopGap(hits) + BIG.sum : 0;
+  const scene = plan && !ev.dual && extra > plan.lockMs; // 場面の 長さ（ボスの しくみ など）が 大技より 長い
+  if (!plan || scene) return Math.round(Math.max(b.pace(450, 380, ev.lines.length, 900) + extra / b.speed, pops ? (BIG.hit + pops) / b.speed : 0));
+  const hitAt = plan.realMs - (plan.end - plan.hit) / plan.ts;
+  let read = 0, n = 0, down = false;
+  const fell = (ev.results || []).some((r) => { const t = b.get(r.id); return t?.side === 'ally' && !t.alive; }); // 味方が 倒れた 知らせは 読みきる
+  const lead = leadLines(ev.lines, ev.dual?.name || ev.name);
+  lineKinds(ev.lines).forEach((k, i) => {
+    if (i < lead) return;
+    if (k === 'minor' || (won && down)) read += BIG.minor;
+    else read += n++ ? (k === 'long' ? PACE.long : BIG.more) : BIG.first;
+    if (won && /倒した！$/.test(ev.lines[i])) down = true;
+  });
+  return Math.round(Math.max(
+    (Math.max(plan.realMs, AX_LOCK_BASE + extra) + BIG.tail) / b.speed,
+    Math.min(hitAt / b.speed + read / b.textSpeed, fell ? Infinity : BIG.cap / Math.min(b.speed, b.textSpeed + 0.05)),
+    (hitAt + pops) / b.speed,
+    PACE.min / b.speed + (PACE.first * (lead + n)) / b.textSpeed,
+  ));
 }
 
 // 行動の 間を きめる（battle.js の executeNext）。full … 今までの 長さ

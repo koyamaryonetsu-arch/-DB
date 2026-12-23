@@ -124,3 +124,125 @@ export function mergeHits(ev) {
   ev.lines = out;
   return true;
 }
+
+// ───────────── 第138回: 大技の 文を 短く（同じ 形の 文は 1行に） ─────────────
+// 大技・合体技・敵の 大技が 何体にも 当たると、「◯◯に◯のダメージ！」「◯◯を倒した！」「◯◯の攻撃力が上がった！」が 人の 数だけ ならび、
+// 絵が 終わった あとも 文を 待って いた（5体で 6〜16びょう）。1体ずつの 数は 画面に 出て いるので、文は まとめる:
+//   「敵みんなに、合わせて4035のダメージ！」「仲間全員は、合わせて320のダメージを受けた！」
+//   名前だけ ちがう 文 … 「はぐれウルフA・Bを倒した！」「敵をみんな倒した！」「仲間全員の攻撃力が上がった！」（みんなの 時は「敵みんな」「仲間全員」）
+//   弱点・会心の 文は 1回（会心は 回数）。せりふ・（ ）の 文・ほかの 文は そのまま
+// 行の 所は さいごに 出た 所（倒した 文は ダメージの 後）。戦いの 中みには さわらない（battle.js の executeNext が 行動の さいごに よぶ）
+const DMG_E = /^(@)に(?:\d+回(?:中\d+回)?当たって、合計)?(\d+)のダメージ！$/;
+const DMG_A = /^(@)は(?:\d+回攻撃を受けて、合計)?(\d+)のダメージ(?:を受けた)?！$/;
+const HEAL = /^(@)の(HP|MP)が(\d+)回復した！$/;
+const CRITS = [['会心の一撃！', /^会心の一撃が(\d+)回！$/], ['つうこんの一撃！', /^つうこんの一撃が(\d+)回！$/], ['魔力が暴走した！', /^魔力が(\d+)回暴走した！$/]];
+
+// 名前の ならび: みんな → 「敵みんな」「仲間全員」、少し → 「はぐれウルフA・B」、長い 時 → 「敵3体」「仲間3人」
+export function groupName(list, all, short = false) {
+  const ally = list[0].side === 'ally';
+  if (all) return ally ? '仲間全員' : '敵みんな';
+  if (list.length === 1) return list[0].name;
+  if (!short) {
+    let out = list[0].name;
+    for (let i = 1; i < list.length; i++) {
+      const p = list[i - 1].name, n = list[i].name;
+      out += `・${n.length > 1 && p.slice(0, -1) === n.slice(0, -1) && /[A-Z]$/.test(n) ? n.slice(-1) : n}`;
+    }
+    if (out.length <= 18) return out;
+  }
+  return ally ? `仲間${list.length}人` : `敵${list.length}体`;
+}
+
+// lines を まとめた 新しい 文（かえる 所が なければ 同じ lines）。list … 戦いに いる 人 [{ name, side, alive, fled }]
+export function tidyLines(lines, list) {
+  if (!lines || lines.length < 3) return lines;
+  const who = [...list].filter((c) => c.name).sort((a, b) => b.name.length - a.name.length);
+  const groups = new Map(); // 形 → { at, people, sum, n, make }
+  const put = (key, i, c, sum, make) => {
+    let g = groups.get(key);
+    if (!g) groups.set(key, g = { at: i, first: i, people: new Set(), sum: 0, n: 0, make });
+    g.at = i;
+    g.n++;
+    if (c) g.people.add(c);
+    g.sum += sum;
+  };
+  const isAll = (g, side) => list.every((c) => c.side !== side || !c.alive || c.fled || g.people.has(c));
+  const name = (g, short) => { const p = [...g.people]; return groupName(p, p.length > 1 && isAll(g, p[0].side), short); };
+  const key = lines.map((l, i) => {
+    if (typeof l !== 'string' || l.includes('「') || l[0] === '（') return null;
+    for (const [one, re] of CRITS) {
+      const m = l === one ? 1 : Number(re.exec(l)?.[1] || 0);
+      if (m) { put(one, i, null, m, (g) => countLine(one, g.sum)); return one; }
+    }
+    const c = who.find((x) => l.includes(x.name));
+    if (!c) {
+      if (/\d/.test(l)) return null;
+      put(l, i, null, 0, () => l);
+      return l;
+    }
+    const at = l.indexOf(c.name), rest = l.slice(at + c.name.length);
+    if (rest.includes(c.name)) return null;
+    const s = `${l.slice(0, at)}@${rest}`;
+    let m = DMG_E.exec(s) || DMG_A.exec(s);
+    if (m && s[1] === 'に' && c.side === 'enemy') {
+      put('D', i, c, Number(m[2]), (g) => (g.people.size > 1 ? `${name(g, true)}に、合わせて${g.sum}のダメージ！` : g.n > 1 ? `${c.name}に、合計${g.sum}のダメージ！` : l));
+      return 'D';
+    }
+    if (m && s[1] === 'は' && c.side === 'ally') {
+      put('d', i, c, Number(m[2]), (g) => (g.people.size > 1 ? `${name(g, true)}は、合わせて${g.sum}のダメージを受けた！` : g.n > 1 ? `${c.name}は、合計${g.sum}のダメージを受けた！` : l));
+      return 'd';
+    }
+    m = HEAL.exec(s);
+    if (m) {
+      const k = `${c.side}${m[2]}`;
+      put(k, i, c, Number(m[3]), (g) => (g.n < 2 ? l : `${name(g)}の${m[2]}が、${g.people.size > 1 ? '合わせて' : ''}${g.sum}回復した！`));
+      return k;
+    }
+    // ほかの 数の ある 文・2人の 名前が 出る 文は そのまま
+    if (/\d/.test(s) || who.some((x) => x !== c && s.includes(x.name))) return null;
+    const k = `${c.side}|${s}`;
+    if (s === '@を倒した！') {
+      put(k, i, c, 0, (g) => (g.people.size < 2 ? l : isAll(g, c.side) ? '敵をみんな倒した！' : `${name(g)}を倒した！`));
+      return k;
+    }
+    put(k, i, c, 0, (g) => (g.people.size > 1 ? s.replace('@', name(g)) : l));
+    return k;
+  });
+  if (groups.size === key.filter(Boolean).length) return lines;
+  // 弱点の 文は ダメージの 後
+  const weak = groups.get('弱点をついた！'), dmg = groups.get('D');
+  const order = lines.map((_, i) => i);
+  if (weak && dmg && weak.at < dmg.at) { order.splice(order.indexOf(weak.at), 1); order.splice(order.indexOf(dmg.at) + 1, 0, weak.at); }
+  const out = [];
+  order.forEach((i) => {
+    const l = lines[i], k = key[i];
+    if (k === null) { out.push(l); return; }
+    const g = groups.get(k);
+    if (i !== g.at) return;
+    // だれかの MPが 回復した 時の「満タンだ。」は いらない
+    if (/^(ally|enemy)\|@のMPは満タンだ。$/.test(k) && groups.has(`${k.split('|')[0]}MP`)) return;
+    out.push(g.make(g));
+  });
+  return out;
+}
+
+// 何回も 当たる 数を ずらして 出す 間（ms・戦いの 速さ 1）。n … 同じ 相手に 当たる 回数。多い 技は つめて、ぜんぶで 1.4びょうまで
+export const HIT_POP_GAP = 200;
+const HIT_POP_ALL = 1400;
+export const hitPopGap = (n) => (n > 1 ? Math.min(HIT_POP_GAP, HIT_POP_ALL / (n - 1)) : HIT_POP_GAP);
+// 同じ 相手に いちばん 多く 当たった 回数
+export function maxHits(results) {
+  const by = new Map();
+  let n = 0;
+  for (const r of results || []) if (!r.vanish && (r.dmg >= 0 || r.miss)) { const k = (by.get(r.id) || 0) + 1; by.set(r.id, k); if (k > n) n = k; }
+  return n;
+}
+
+// はじめの 行（だれが 何を した・かけ声）の 数。のこり（ダメージ・回復 など）は 画面の 数と いっしょに 出す（client/battle.js の say）
+const RESULT_AT = /のダメージ|回復した|かわした|倒した|効かなかった|効いていない|上がった|下がった|^(れんけい|会心|つうこん|弱点|追撃|魔力が)/;
+export function leadLines(lines, name = '') {
+  if (!lines?.length) return 0;
+  const use = Math.max(0, name ? lines.findIndex((l) => l.includes(name)) : 0);
+  for (let i = use + 1; i < lines.length; i++) if (!lines[i].includes('「') && RESULT_AT.test(lines[i])) return i;
+  return Math.min(lines.length, use + 1);
+}

@@ -487,7 +487,7 @@ test('強さ: 知って いる 人は 勝てる（選ぶのに 5びょう でも
     // 第110回 M班: 「完全オートは 勝てない」の きまりは なく なった（docs/plan-r110-power.md の 3。完全オートでも 3〜5割 勝てて よい）ので 見ない
     const wins = know.filter((r) => r.outcome === 'win');
     const sec = wins.reduce((s, r) => s + r.seconds, 0) / wins.length;
-    assert.ok(sec >= 200 && sec <= 420, `${boss}: 長さ ${sec}秒`);
+    assert.ok(sec >= 160 && sec <= 420, `${boss}: 長さ ${sec}秒`); // 第138回: 大技の 後の 待ちが 短く なった 分（前は 200から）
     // 第92回 第3便: 前ぶれの 間は えらぶ 人を 待つ（battle-tell.js）ので、えらぶのに 5びょう かかる 人も 勝てる
     const slow = [1, 2, 3, 4].map((s) => ch9Run(boss, CH9_LV[boss], 'know', 9090 + s * 7919, { react: 5000 }));
     assert.ok(slow.filter((r) => r.outcome === 'win').length >= 3, `${boss}: 5びょう ${slow.map((r) => r.outcome).join(',')}`);

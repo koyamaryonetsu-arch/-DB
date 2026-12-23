@@ -454,7 +454,7 @@ test('ひとりぼっちの合体技: みんなに 大きい（身を 守ると 
   // 影が そろって いなければ 出せない
   const { b: b2, m: m2 } = battle({ seed: 71 });
   const ev2 = act(b2, m2, { type: 'ability', id: COMBO });
-  assert.ok(ev2.n1Break && has(ev2, '合体技は出背中った'));
+  assert.ok(ev2.n1Break && has(ev2, '合体技は出せなかった'));
 });
 
 test('前触れの 間に 影を 1体 倒すと、構えが くずれる（合体技は 出ない・ノクトの ゲージは 0 から・守備力が 下がる）', () => {

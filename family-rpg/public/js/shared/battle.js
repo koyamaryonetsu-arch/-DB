@@ -18,7 +18,7 @@ import { deduceElement } from './data/abilities-jobs6.js';
 import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
-import { actLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
+import { actLock, fullLock, flowOk, flowSteps, liveFight, keepGauge, startTurn, takeKeep, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -931,10 +931,11 @@ export class Battle {
     if (!ev.upd.includes(c)) ev.upd.push(c);
     ev.upd = [...new Set(ev.upd)].map((x) => (x.id ? pub(x) : x));
     // 第48回の 大技: ためて はなつ 時間だけ ev.extraLock を のばす（2回目は ため 半分。ev.fx.ax で クライアントに つたえる）
-    this.axMark(c, ev);
-    const full = this.pace(450, 380, ev.lines.length, 900) + (ev.extraLock || 0) / this.speed;
+    // 第138回: 同じ 形の 文を まとめて、大技は 絵の 間に 文を すすめる（battle-pace.js の fullLock）
+    const plan = this.axMark(c, ev);
+    const full = fullLock(this, c, ev, plan);
     // 第135回 F5: 軽い 行動（ふつうの 攻撃・ミス・小さい 呪文や 回復）の 後の 間は 短く（battle-pace.js）
-    this.lock = actLock(this, c, ev, full);
+    this.lock = plan ? full : actLock(this, c, ev, full);
     ev.dur = this.lock;
     delete ev.extraLock;
     delete ev.atbAfter;

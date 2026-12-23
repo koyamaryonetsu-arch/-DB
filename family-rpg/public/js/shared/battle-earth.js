@@ -251,7 +251,7 @@ function combo(b, c, ev) {
   const conf = n1Conf(c)?.combo || {};
   const cl = clonesOf(b, c);
   if (cl.length < (n1Conf(c)?.clones ?? 2)) {
-    ev.lines.push('しかし、影がそろわず、合体技は出背中った！');
+    ev.lines.push('しかし、影がそろわず、合体技は出せなかった！');
     ev.n1Break = true;
     return;
   }
