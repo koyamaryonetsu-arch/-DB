@@ -112,6 +112,14 @@ test('さきに かいて おく: いま いる 人の ほかの 向き・うご
   assert.deepEqual(log.slice(0, 32).map((j) => j.act).filter((a) => a !== 'walk'), [], '歩く 絵が さき');
   for (const d of ['down', 'left', 'up', 'right']) for (const a of ['walk', 'run', 'idle']) assert.equal(show(c, 3, d, a).res, 4);
   assert.equal(new Set(log.map((j) => `${j.dir}${j.act}${j.i}`)).size, log.length, 'おなじ コマを 2回 かかない');
+  // さきに 送る ならび: すてた コマ・もう 送った コマは 出さない
+  const a = c.takeFresh();
+  assert.ok(a.rgba && !a.tex);
+  const sent = c.fresh[0];
+  sent.tex = { dispose() {} };
+  assert.notEqual(c.takeFresh(), sent);
+  c.clear();
+  assert.equal(c.takeFresh(), null);
 });
 
 test('メモリの 上限: 古い すじから すて、テクスチャも いっしょに すてる', () => {

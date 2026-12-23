@@ -1011,6 +1011,8 @@ export class Field3D {
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
     this.updateSprites();
+    const fresh = this.field.heroes.takeFresh();
+    if (fresh) this.renderer.initTexture(this.heroTex(fresh));
     this.renderer.render(this.scene, cam);
   }
 

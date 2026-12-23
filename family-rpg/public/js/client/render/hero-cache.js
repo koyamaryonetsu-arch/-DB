@@ -74,6 +74,7 @@ export class HeroCache {
     this.strips = new Map();
     this.people = new Map();
     this.bytes = 0;
+    this.fresh = []; // まだ 画面の きおく（テクスチャ）に うつして いない コマ
     const mem = globalThis.navigator?.deviceMemory;
     this.cap = opt.cap || (mem && mem <= 2 ? 20 : 40) * MB;
     this.paint = opt.paint || paintFrame;
@@ -268,6 +269,8 @@ export class HeroCache {
     // すてた すじ・こまかさが かわった あとに とどいた
     if (this.strips.get(s.k) !== s || f.res !== this.res || s.frames[i]) return;
     s.frames[i] = new HeroFrame(f);
+    this.fresh.push(s.frames[i]);
+    if (this.fresh.length > 600) this.fresh.splice(0, 300); // 2D では 送らない
     s.left--;
     const b = f.w * f.h * 4;
     s.bytes += b;
@@ -298,7 +301,17 @@ export class HeroCache {
     for (const s of [...this.strips.values()]) this.drop(s);
     this.people.clear();
     this.jobs.clear();
+    this.fresh.length = 0;
     this.bytes = 0;
+  }
+
+  // かきたての コマを 1つ（2.5D: 1フレームに 1まいずつ さきに 送って おく。曲がった 時に まとめて 送らない・もとの 画素を すてられる）
+  takeFresh() {
+    while (this.fresh.length) {
+      const f = this.fresh.shift();
+      if (f.rgba && !f.tex) return f;
+    }
+    return null;
   }
 
   // ───── うらの はたらき手 ─────
