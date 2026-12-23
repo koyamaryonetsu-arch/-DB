@@ -167,31 +167,6 @@ function crust(cv, S, B, dark, hotc) {
 }
 const melt = (C) => (cv, S) => { const w = S.sway * 0.6; cv.part({ ol: 'line' }); cv.poly(shape([[-25, -5], [-26 - w, -1.8], [-20, 0], [-8, -0.4], [6, 0.2], [19, 0], [27 + w, -1.2], [24, -5]], 4), C.m, { n: 'sphere', bias: -0.1 }); };
 
-// ───── 騎士: 自分が 騎士の ぷるりん（銀の かぶと・赤い 羽根・剣・丸い 盾） ─────
-function knight(cv, S) {
-  const s = 1.22, sw = S.swing, C = K.sky, dn = S.down;
-  // 赤い マント
-  { const f = S.sway * 1.6, k = 1 - dn * 0.45; const id = cv.part({ ol: 'line' }); cv.poly(shape([[-18, -44 * k], [0, -47 * k], [18, -44 * k], [32, -24 * k], [37 + f, -6], [31 + f, -1.6], [24 + f, -3.6], [0, -2], [-24 + f, -3.6], [-31 + f, -1.6], [-37 + f, -6], [-32, -24 * k]], 4), RED, { n: 'sphere', cx: 0.8 }); for (const d of [-1, 1]) cv.crease(curve([[d * 22, -38 * k], [d * 30, -20 * k], [d * 32 + f, -4]], 5), 0.6, -0.28, { parts: [id] }); }
-  const hand = [32 - S.hit * 6, -19 - (sw < 0 ? 12 * -sw : 0) + dn * 11 - S.breath * 0.6], A = 0.34 + (sw < 0 ? -0.5 * -sw : -1.5 * sw) - dn * 0.1, T = at(hand[0], hand[1], A);
-  const blade = () => {
-    cv.part({ ol: 'line' }); cv.poly(T.all([[-3, -4], [-2.6, -30], [0, -36], [2.6, -30], [3, -4]]), silver, { n: 'bevel', bw: 2.4, bs: 0.95 }); cv.crease(T.all([[0, -5], [0, -30]]), 0.5, -0.32, { parts: [cv.cur] });
-    cv.part({ ol: 'line' }); cv.stroke(T.all([[0, -2], [0, 6]]), 1.4, RED); cv.part({ ol: 'line' }); cv.ell(...T([0, 7.4]), 1.9, 1.9, gold); cv.part({ ol: 'line' }); cv.stroke(curve(T.all([[-6.4, -2.4], [0, -4], [6.4, -2.4]]), 4), 1.5, gold);
-    const i = cv.part({ ol: 'line' }); cv.ell(hand[0], hand[1], 4.8, 4.4, C.m); cv.glaze(hand[0] - 1.4, hand[1] - 1.6, 1.5, 1.1, '#ffffff', 0.9, { parts: [i] });
-  };
-  if (sw <= 0) blade();
-  const B = blob(cv, S, { C, s, tip: false, faceY: 2.4 });
-  // かぶと（まえを あげて 顔が 見える）
-  const h0 = B.P(0, -29), H = (x, y) => [h0[0] + x * 1.18 - S.lean * 0.6, h0[1] + y * 1.12 * (1 - dn * 0.25)];
-  const hid = cv.part({ ol: 'line' }); cv.poly(shape([[-24.6, 3], [-23.4, -5], [-17, -12.4], [-7, -16], [7, -16], [17, -12.4], [23.4, -5], [24.6, 3], [16, -0.6], [8, -2.8], [0, -3.4], [-8, -2.8], [-16, -0.6]].map((p) => H(...p)), 4), silver, { n: 'sphere', sph: [...H(-1, -2), 30, 19] }); cv.crease(curve([H(-20, -5.4), H(0, -10.8), H(20, -5.4)], 6), 0.5, -0.36, { parts: [hid] });
-  cv.part({ ol: 'line', cast: true }); cv.stroke(curve([H(-25, 3.4), H(-16, -0.4), H(-8, -2.6), H(0, -3.2), H(8, -2.6), H(16, -0.4), H(25, 3.4)], 5), 1.5, gold);
-  for (const d of [-1, 1]) { cv.part({ ol: 'line' }); cv.ell(...H(d * 23.6, -1), 3, 3.2, gold); }
-  cv.part({ ol: 'line' }); cv.poly(starPts(...H(0, -7), 5, 0.5), gold, { n: 'bevel', bw: 1.7, bs: 0.9 });
-  { const w = S.sway * 1.4, P = curve([H(0, -15), H(-2 + w * 0.4, -25), H(7 + w, -31), H(16 + w * 1.4, -26)], 7), n = P.length - 1; const f = cv.part({ ol: 'line' }); cv.stroke(P, P.map((_, i) => 1.9 + 3.5 * Math.sin(Math.PI * Math.min(1, (i / n) * 0.88 + 0.1))), RED, { lw: 0.95 }); for (let i = 3; i < n - 1; i += 2) cv.crease([P[i], [P[i][0] + 2.4, P[i][1] + 5]], 0.5, -0.32, { parts: [f] }); cv.part({ ol: 'line', cast: false }); cv.ell(...H(0, -15.4), 2.6, 1.9, gold); }
-  if (sw > 0) blade();
-  // 丸い 盾
-  const q = [-32 - S.hit * 1.4 + S.wind, -17 + dn * 5 - S.breath * 0.4]; cv.part({ ol: 'line' }); cv.ell(q[0], q[1], 13.4, 13.8, gold); cv.part({ ol: 'soft', cast: false }); cv.ell(q[0], q[1], 10.6, 11, M6(['#141c4a', '#22306e', '#324a98', '#4a6cc0', '#7a9ee0', '#c8dcff'], '#0e1236'), { bulge: 0.55 });
-  cv.part({ ol: 'line' }); cv.poly(starPts(q[0], q[1], 7.2, 0.5), gold, { n: 'bevel', bw: 2.2, bs: 0.9 }); for (let i = 0; i < 8; i++) { const a = i * 0.7854 + 0.39; dot(cv, q[0] + Math.cos(a) * 12, q[1] + Math.sin(a) * 12.4, 0.7, 0.7, '#fffbe0'); }
-}
 // ───── クイーン: ピンクの まるい 体・大きな かんむり・むらさきの マント ─────
 function queen(cv, S) {
   const VIO = M6(['#2e1460', '#4a2492', '#6a38bc', '#8a58da', '#b48af2', '#e8d8ff'], '#200c44'), k = 1 - S.down * 0.42 - S.wind * 0.1 + S.hit * 0.05, f = S.sway * 1.2;
@@ -243,7 +218,6 @@ export const PURURINS = {
   king_pururin: big([42, 40], K.sky, { s: 1.38, tip: false, deco(cv, S, B) { const p = B.P(S.sway * 0.3, -39.4); crown(cv, p[0], p[1], 1.34); } }, { pad: [2, 3] }),
   silver_king: big([50, 46], K.silver, { s: 1.7, flat: 0.88, tip: false, deco(cv, S, B) { const p = B.P(S.sway * 0.3, -39.6); crown(cv, p[0], p[1], 1.5, { big: true, gem: '#3a78f0', gem2: '#e8384a' }); } }, { pad: [2, 4], over: twinkle([[-42, -62, 4.4, 0], [40, -58, 3.4, 0.5]]) }),
   queen_pururin: { size: [40, 40], u: 2, pad: [2, 2], kind: 'cast', paint: queen, under: floor(K.rose, 1.1), over: twinkle([[-36, -62, 3.4, 0.1], [36, -36, 2.8, 0.6, '#ffd0f0']]) },
-  pururin_knight: { size: [46, 50], u: 2, pad: [3, 0], kind: 'swing', paint: knight, under: floor(K.sky, 1.22) },
   pururin_tower: { size: [34, 56], u: 2, pad: [2, 1], kind: 'dash', paint: tower, under: floor(K.sky, 0.72) },
 };
 void lock; void spike; void mirror;
