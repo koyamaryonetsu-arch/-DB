@@ -38,7 +38,7 @@ export function r86aPresent(view, ev, hitDelay = 0) {
   const bu = ev.r86aBurst;
   if (bu?.targets?.length) {
     const pts = bu.targets.map((id) => view.c.get(id)).filter(Boolean).map((c) => view.center(c)).filter(Boolean);
-    if (pts.length) view.fx.play('r86a_burst', pts, 'wind', { fromAlly: true });
+    if (pts.length) view.fx.play('ox_o11_kizuna_kaze', pts, 'wind', { fromAlly: true }); // 第137回: render/axfx-o11-c.js
     view.banner(bu.tame > 0 ? `ためた力${bu.tame}を、風にして返した！` : 'きずなの風！', 'combo');
     g.audio.sfx('crit');
   }

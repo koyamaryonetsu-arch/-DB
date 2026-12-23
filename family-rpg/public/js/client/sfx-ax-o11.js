@@ -17,4 +17,11 @@ export const SFX_AX_O11 = {
   ax_o11_hachiryu: (a, T) => { for (let i = 0; i < 4; i++) a.noise(0.09, { vol: 0.24, delay: i * 0.055, from: 1200, to: 300 }); roar(a, T, 0.22, 0.12); gou(a, 0.45, 0.34, 0.35, 400, 2800); },
   ax_o11_tobira: (a, T) => { a.noise(0.6, { vol: 0.35, from: 300, to: 60 }); T(65, 0.7, { vol: 0.16, type: 'saw', slide: 98 }); T(98, 0.6, { vol: 0.08, type: 'square', slide: 196, delay: 0.15 }); arp(T, [392, 415, 392, 370], 0.12, { vol: 0.04, type: 'sine', dur: 0.3, delay: 0.1 }); },
   ax_o11_zenkan: (a, T) => { T(1319, 0.08, { vol: 0.07, type: 'square' }); T(1760, 0.14, { vol: 0.07, type: 'square', delay: 0.09 }); T(110, 0.6, { vol: 0.12, type: 'saw', slide: 330, delay: 0.18 }); gou(a, 0.55, 0.22, 0.35, 300, 2000); },
+  ax_o11_kizuna: (a, T) => { arp(T, [523, 587, 659, 784, 880, 1047, 1319], 0.085, { vol: 0.055, type: 'triangle', dur: 0.24 }); taiko(T, 0.1, 0.14); taiko(T, 0.4, 0.14); },
+  ax_o11_kaze: (a, T) => { gou(a, 0.75, 0, 0.45, 300, 2600); kira(T, 0.3, 0.035); don(a, T, 0.4, 0.35); },
+  ax_o11_taiho: (a, T) => { for (let i = 0; i < 2; i++) { T(780, 0.16, { vol: 0.05, type: 'square', slide: 1040, delay: i * 0.32 }); T(1040, 0.16, { vol: 0.05, type: 'square', slide: 780, delay: 0.16 + i * 0.32 }); } T(260, 0.6, { vol: 0.09, type: 'saw', slide: 1300, delay: 0.1 }); },
+  ax_o11_shoutenha: (a, T) => { gou(a, 0.75, 0, 0.35, 160, 1200); T(110, 0.7, { vol: 0.13, type: 'saw', slide: 220 }); roar(a, T, 0.3, 0.1); },
+  ax_o11_amefuri: (a, T) => { a.noise(0.75, { vol: 0.28, type: 'highpass', from: 3000, to: 4500 }); roar(a, T, 0.3, 0.12); gou(a, 0.4, 0.38, 0.3, 300, 1800); },
+  ax_o11_taikyoku: (a, T) => { arp(T, [196, 233, 196, 311, 294], 0.13, { vol: 0.07, type: 'saw', dur: 0.24 }); T(1568, 0.6, { vol: 0.03, type: 'sine', slide: 392, delay: 0.1 }); a.noise(0.7, { vol: 0.2, from: 200, to: 60, delay: 0.05 }); },
+  ax_o11_pta: (a, T) => { arp(T, [659, 784, 659, 784, 1047], 0.09, { vol: 0.07, type: 'square' }); a.noise(0.4, { vol: 0.18, type: 'bandpass', from: 700, to: 1100, q: 1.2, delay: 0.34 }); taiko(T, 0.5, 0.2); },
 };

@@ -14,7 +14,8 @@ import { AX_BACK, drawAxBack } from '../public/js/client/render/axfx-back.js';
 import { O11_ART, O11_SCENES } from '../public/js/client/render/axfx-o11-kit.js';
 import { SFX_AX_O11 } from '../public/js/client/sfx-ax-o11.js';
 
-const PH = { hyakki_taishou_sig: 'yako', kuni_saishou_sig: 'hall', tenka_kengou_sig: 'tengaku', ryujin_kenshi_sig: 'raien', hachiryu_hokage_sig: 'hinosato', touka_madoushi_sig: 'tobira', kuuchou_master_sig: 'kikai' };
+const PH = { hyakki_taishou_sig: 'yako', kuni_saishou_sig: 'hall', tenka_kengou_sig: 'tengaku', ryujin_kenshi_sig: 'raien', hachiryu_hokage_sig: 'hinosato', touka_madoushi_sig: 'tobira', kuuchou_master_sig: 'kikai',
+  yokai_bridge_sig: 'hashi', motoyan_keiji_sig: 'yorumachi', tenkaichi_king_sig: 'butai', otenki_shihan_sig: 'ooame', chaos_gunshi_sig: 'taikyoku', pta_kaichou_sig: 'gakkou' };
 function firstParts(key, pts) {
   const fx = new Effects(), anim = AX_SKILLS_O11[key].anim || AX_SKILLS_O11[key];
   fx.play(anim, pts, null, { fromAlly: true, from: { x: 99, y: 122 }, ability: key, n: pts.length });
@@ -46,7 +47,7 @@ test('第137回 o11: 背景が 変わり、つかう 絵が ぜんぶ ある', (
     if (PH[key]) assert.ok(b.some((p) => p.v === PH[key]), key);
     for (const p of b) assert.ok(O11_SCENES.has(p.v), p.v);
     const im = ps.filter((p) => p.img);
-    assert.ok(im.length >= 6, `${key}: 主役の 絵 ${im.length}`);
+    assert.ok(ps.filter((p) => /^o11/.test(p.kind)).length >= 10, `${key}: 主役の 絵`);
     for (const p of im) assert.ok(O11_ART.has(p.img), `${key} ${p.img}`);
     for (const p of ps.filter((q) => q.pal && q.C)) for (const k of ['head', 'body', 'tail', 'leg']) assert.ok(O11_ART.has(`dr_${p.pal}_${k}`), `${p.pal} ${k}`);
     // 画面 ぜんたいの 光は 1つの 技で 2回まで

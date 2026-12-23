@@ -195,20 +195,23 @@ function drawDragon(x, p) {
   const w = p.w, len = p.len;
   const H = onCurve(p.C, D);
   p.x = H[0]; p.y = H[1];
-  if (p.glow) { x.globalCompositeOperation = 'lighter'; for (let s = 0; s < len; s += w * 2.2) { const q = onCurve(p.C, D - s); softGlow(x, q[0], q[1], w * 2.1, p.glow, e * 0.3); } }
+  if (p.glow) { x.globalCompositeOperation = 'lighter'; for (let s = 0; s < len; s += w * 3) { const q = onCurve(p.C, D - s); if (q[0] > -20 && q[0] < 276 && q[1] > -20 && q[1] < 164) softGlow(x, q[0], q[1], w * 1.9, p.glow, e * 0.34); } }
   if (!body) return;
   x.globalCompositeOperation = p.add ? 'lighter' : 'source-over';
   const step = w * 0.5, sw = (s) => Math.sin(s / (w * 1.9) - p.age / 95) * (p.amp ?? w * 0.22) * clamp01(s / (w * 2));
   const put = (img, s, bw, bh, ox = 0) => {
     const q = onCurve(p.C, D - s), n = q[2] + Math.PI / 2, o = sw(s);
+    if (q[0] < -40 || q[0] > 296 || q[1] < -40 || q[1] > 184) return; // 画面の そと
     const flip = Math.cos(q[2]) < 0;
     x.save(); x.globalAlpha = e * (p.a ?? 1); x.translate(q[0] + Math.cos(n) * o, q[1] + Math.sin(n) * o); x.rotate(q[2]); if (flip) x.scale(1, -1);
     x.drawImage(img, -bw / 2 + ox, -bh / 2, bw, bh); x.restore();
   };
   const th = (s) => { const v = s / len; return w * (v < 0.12 ? lerp(0.78, 1, v / 0.12) : v > 0.45 ? lerp(1, 0.22, (v - 0.45) / 0.55) : 1); };
   if (tail) put(tail, len + w * 0.4, w * 1.9, w * 1.5);
-  const n = Math.min(60, Math.floor(len / step));
-  for (let i = n; i >= 1; i--) { const s = i * step, t = th(s); if (leg && (i === Math.round(n * 0.24) || i === Math.round(n * 0.62))) put(leg, s, t * 2, t * 2.7, 0); put(body, s, t * 0.95, t * 1.62); }
+  // 細い しっぽの ほうほど こまかく ならべる（すきまを あけない）
+  const S = []; for (let s = step; s < len && S.length < 64; s += th(s) * 0.6) S.push(s);
+  const a = S.findIndex((s) => s > len * 0.24), b = S.findIndex((s) => s > len * 0.6);
+  for (let i = S.length - 1; i >= 0; i--) { const s = S[i], t = th(s); if (leg && (i === a || i === b)) put(leg, s, t * 2, t * 2.7, 0); put(body, s, t * 0.95, t * 1.62); }
   if (head) put(head, -w * 0.55, w * 3.4, w * 3.12);
 }
 export const O11_FINE = {
@@ -285,7 +288,7 @@ Object.assign(O11_FINE, useBack({
   o11BDragon(x, p) { drawDragon(x, p); },
   o11BStream(x, p) { O11_FINE.o11Stream(x, p); },
   o11BFan(x, p) { const a = envf(p, 160, 260) * (p.a ?? 0.35); if (a > 0.01) fan(x, p, a); },
-  o11BGlow(x, p) { const a = envf(p, 160, 260) * (p.a ?? 0.6); if (a > 0.01) { x.globalCompositeOperation = 'lighter'; softGlow(x, p.x, p.y, p.r * (1 + 0.06 * Math.sin(p.age / 90)), p.color, a); } },
+  o11BGlow(x, p, t, fx) { if (p.ask && p.lit === undefined) p.lit = fx?.guard ? fx.guard.take() : true; const a = envf(p, 160, 260) * (p.a ?? 0.6) * (p.lit === false ? 0.2 : 1); if (a > 0.01) { x.globalCompositeOperation = 'lighter'; softGlow(x, p.x, p.y, p.r * (1 + 0.06 * Math.sin(p.age / 90)), p.color, a); } },
 }));
 
 // 光の 絵（64ドット）を 大きく のばしても なめらかに
@@ -298,14 +301,16 @@ export const back = (c, v, o = {}) => put(c, 'o11Back', { v, x: 128, y: 72, life
 export const fanFx = (c, x, y, o = {}) => put(c, o.behind ? 'o11BFan' : 'o11Fan', { x, y, ...o, ...(o.behind ? { back: true } : {}) });
 export const bglow = (c, x, y, r, color, o = {}) => put(c, 'o11BGlow', { x, y, r, color, back: true, ...o });
 export const cut = (c, x0, y0, x1, y1, o = {}) => put(c, 'o11Cut', { x: x1, y: y1, x0, y0, x1, y1, w: 5, col: '#8ad8ff', life: 380, ...o });
-export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, cols, life: 760, ...o });
+export const dome = (c, x, y, r, cols, o = {}) => put(c, 'o11Dome', { x, y, r, cols, life: 760, ...o, a: (o.a ?? 1) * (0.4 + 0.6 * calm(c)) });
 export const quakeFx = (c, x, y, o = {}) => put(c, 'o11Quake', { x, y, r: 130, life: 460, seed: rnd(0, 99), ...o });
 export function stream(c, ctrl, o = {}) { const C = curve(ctrl); const e = ctrl[ctrl.length - 1]; put(c, o.behind ? 'o11BStream' : 'o11Stream', { C, x: e[0], y: e[1], w: 9, cols: ['#3a8ae8', '#8ad8ff', '#ffffff'], life: 700, ...o, ...(o.behind ? { back: true } : {}) }); return C; }
 export function dragon(c, pal, ctrl, o = {}) { const C = curve(ctrl); const len = o.len ?? 90; put(c, o.behind ? 'o11BDragon' : 'o11Dragon', { pal, C, len, w: 9, d0: 0, d1: C.total + (o.exit ? len + 30 : 0), travel: 700, life: 900, x: ctrl[0][0], y: ctrl[0][1], ...o, ...(o.behind ? { back: true } : {}) }); return C; }
 // まるく まがる 道（2次の 曲線を 8つの 点に）
 export const bez = (x0, y0, cx, cy, x1, y1, n = 8) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]; });
-// 大きな 当たりの 時の やわらかい 光（全面の 白い 光の かわり。目に やさしい）
-export const bloom = (c, x, y, delay, color = '#fff4d8', r = 170) => { bglow(c, x, y, r, color, { delay, life: 460, fin: 60, fout: 380, a: 0.85 }); c.fx.glow(x, y, { color, r: r * 0.55, delay, life: 300, alpha: 0.6 }); };
+// 大きな 当たりの 時の やわらかい 光（全面の 白い 光の かわり。目に やさしい。続けて 光る 時は render/flashguard.js に きいて うすく する）
+// 速い 設定では 光と 光の 間が つまるので、大きな 光を うすく する
+const calm = (c) => (c.fx.tempo > 1.4 ? 0.5 : 1);
+export const bloom = (c, x, y, delay, color = '#fff4d8', r = 170) => { bglow(c, x, y, r, color, { delay, life: 460, fin: 60, fout: 380, a: 0.58 * calm(c), ask: true }); c.fx.glow(x, y, { color, r: r * 0.55, delay, life: 300, alpha: 0.6 * calm(c) }); };
 // もこもこの 爆発（fire・smoke・white・dark・pink・aqua … axfx-o11-art-base.js の puff_〜）
 export function puffs(c, x, y, o = {}) {
   const { v = 'fire', n = 7, r = 26, s = 1, delay = 0, life = 620, rise = 14, gap = 22, sy = 0.7 } = o;

@@ -1,5 +1,5 @@
 // 第137回 F（o11）: 技に 出て くる 人（影分身・PTAの みんな・火消し など）。足もとが y=20 くらい。このゲームの 紋章つき
-import { art, S, F, L, el, P, box, poly, starP, alpha, lite, shade, vgrad, glowA, at, clip, INK, TAU, crest, say } from './axfx-o11-kit.js';
+import { art, S, F, L, el, P, box, poly, starP, alpha, lite, shade, vgrad, rgrad, glowA, at, clip, INK, TAU, crest, say } from './axfx-o11-kit.js';
 
 export const eyes = (x, a = -2.6, b = 3.8, y = -9.6, r = 1.15) => { for (const q of [a, b]) { F(x, el(q, y, r, r * 1.45), INK); F(x, el(q - r * 0.35, y - r * 0.5, r * 0.4), '#ffffff'); } };
 export const blush = (x, a = -5.4, b = 6.6, y = -6.6) => { for (const q of [a, b]) F(x, el(q, y, 1.4, 0.8), 'rgba(255,100,90,0.5)'); };
@@ -48,7 +48,7 @@ art('oni_fist', 92, 96, (x) => {
   for (let i = 0; i < 4; i++) { const a = -23 + i * 15.2; oniSkin(x, P(`M${a - 7.4} 13 Q${a - 8.6} 32 ${a - 1} 35 Q${a + 8} 34 ${a + 7.6} 13 Q${a} 7 ${a - 7.4} 13 Z`), { d: 2, g: [10, 36], hi: '#ff6a5a', lo: '#981030' }); L(x, P(`M${a - 5} 22 Q${a} 25 ${a + 5.4} 22`), 'rgba(110,10,40,0.7)', 1.1); F(x, el(a - 1.6, 14, 3.4, 2), 'rgba(255,200,170,0.6)'); }
   oniSkin(x, P('M27 -6 Q40 -2 39 12 Q38 25 26 29 Q16 30 15 24 Q24 22 26 12 Z'), { d: 2 }); S(x, P('M17 23 Q10 24 8 30 Q16 33 23 29 Z'), '#ffe8a0', { d: 0.9, lw: 1 });
 }, 4);
-art('oni_claw', 108, 108, (x) => {
+art('oni_claw', 128, 116, (x) => {
   // ひらいて つかみかかる 手（指が 下。うでは 右上から）
   oniSkin(x, P('M22 -54 L54 -36 Q46 -14 26 0 L-4 -14 Q4 -36 22 -54 Z'), { gx: [0, 50], g: [-40, 0], hi: '#ff6a5a', lo: '#7a1030' });
   at(x, 25, -20, 1, () => { S(x, box(-23, -5, 46, 10, 4), '#ffd03a', { d: 1.4, lw: 1.1 }); for (const a of [-15, -5, 5, 15]) S(x, el(a, 0, 3.3), '#5a3ad8', { d: 0.9, lw: 0.8 }); }, 0.55);
@@ -62,10 +62,13 @@ art('oni_claw', 108, 108, (x) => {
   at(x, 3, -4, 1, () => { L(x, el(0, 0, 7.4), 'rgba(255,220,120,0.9)', 1.3); F(x, starP(0, 0.3, 5.6), 'rgba(255,220,120,0.9)'); });
 }, 4);
 // 手じょう（ひらいた／しまった 1つの わ・くさり・星の かぎ）
-art('tejou', 96, 56, (x) => {
+art('tejou', 106, 60, (x) => {
   const ring = (cx) => { L(x, el(cx, 4, 17), INK, 9.4); L(x, el(cx, 4, 17), '#b8c8e4', 7.2); L(x, P(`M${cx - 15} -4 A17 17 0 0 1 ${cx + 6} -12`), '#ffffff', 2.4); L(x, P(`M${cx - 8} 19 A17 17 0 0 0 ${cx + 16} 10`), '#6a7cae', 2); for (let i = 0; i < 6; i++) { const a = 0.5 + i * 0.2; L(x, P(`M${cx + Math.cos(a) * 14.6} ${4 + Math.sin(a) * 14.6} L${cx + Math.cos(a) * 17} ${4 + Math.sin(a) * 17}`), INK, 0.8); } S(x, box(cx - 7.6, -20.6, 15.2, 11, 3), '#dce6f8', { d: 1.4, lw: 1.1 }); S(x, starP(cx, -15, 4.4), '#ffd03a', { d: 0.7, lw: 0.7 }); };
   for (let i = 0; i < 4; i++) { const a = -9 + i * 6; L(x, el(a, -14 + Math.abs(i - 1.5) * -1.4, 4, i % 2 ? 2.4 : 3.4), INK, 3.4); L(x, el(a, -14 + Math.abs(i - 1.5) * -1.4, 4, i % 2 ? 2.4 : 3.4), '#c8d6f0', 1.8); }
   ring(-27); ring(27);
 }, 4);
 // けいじの 気の 玉（中に 星の バッジ）
 art('reidan', 60, 60, (x) => { glowA(x, 0, 0, 30, '#3a9aff', 1); x.fillStyle = rgrad(x, -4, -5, 24, [[0, '#ffffff'], [0.4, '#a8ecff'], [0.8, '#2a8aff'], [1, '#1a4ae0']]); x.fill(el(0, 0, 19)); L(x, el(0, 0, 19), '#e8fbff', 1.4); S(x, starP(0, 0.6, 11.4, 0.52, 6), '#ffd83a', { d: 1.4, lw: 1, line: '#1a3a9a' }); F(x, el(0, 0.6, 4), '#ffffff'); F(x, starP(0, 0.8, 2.8), '#2a6ae8'); L(x, P('M-14 -7 Q-10 -15 0 -16.4'), '#ffffff', 2); }, 4);
+// 水の やり・虹
+art('mizuyari', 14, 60, (x) => { S(x, P('M0 28 Q-5.6 12 -3.6 -6 Q-2 -20 0 -28 Q2 -20 3.6 -6 Q5.6 12 0 28 Z'), '#5ac0ff', { g: [-28, 28], hi: '#e8fbff', lo: '#1a6ae0', d: 1.2, lw: 0.9 }); F(x, P('M-0.6 22 Q-3 8 -1.4 -8 Q0 4 -0.6 22 Z'), '#ffffff'); }, 4);
+art('niji', 256, 130, (x) => { ['#ff5a6a', '#ff9a3a', '#ffe04a', '#5ae07a', '#4ac0ff', '#5a7aff', '#b06aff'].forEach((c, i) => { x.globalAlpha = 0.85; L(x, P(`M${-120 + i * 5} 64 A${120 - i * 5} ${112 - i * 5} 0 0 1 ${120 - i * 5} 64`), c, 5.4); }); }, 2);

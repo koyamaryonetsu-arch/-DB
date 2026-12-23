@@ -16,11 +16,21 @@ export const AX_TIME_O11 = {
   ox_o11_hachiryu: { tier: 'legend', charge: G(220), hit: 860, len: 1940, stagger: 40 },
   ox_o11_tobira: { tier: 'legend', charge: M(240), hit: 1060, len: 1920, stagger: 40 },
   ox_o11_zenkan: { tier: 'legend', charge: G(220), hit: 900, len: 1960, stagger: 40 },
+  ox_o11_kizuna: { tier: 'legend', charge: H(240), hit: 960, len: 1900, party: true },
+  ox_o11_taiho: { tier: 'legend', charge: G(220), hit: 900, len: 1900, stagger: 40 },
+  ox_o11_shoutenha: { tier: 'legend', charge: G(240), hit: 940, len: 1860, party: true },
+  ox_o11_amefuri: { tier: 'legend', charge: G(240), hit: 900, len: 1940, stagger: 40 },
+  ox_o11_taikyoku: { tier: 'legend', charge: M(240), hit: 1100, len: 1940, stagger: 40 },
+  ox_o11_pta: { tier: 'legend', charge: G(220), hit: 900, len: 1960, stagger: 40 },
+  // 構えの 技の やり返し（技では なく、戦いの 画面が よぶ。battle-r86a.js・battle-r84b.js）
+  ox_o11_kizuna_kaze: { tier: 'super', charge: false, hit: 620, len: 1300, stagger: 40 },
+  ox_o11_reitornado: { tier: 'super', charge: false, hit: 420, len: 1300, stagger: 40 },
 };
 
 export const AX_SKILLS_O11 = {
   hyakki_taishou_sig: 'ox_o11_hyakki', kuni_saishou_sig: 'ox_o11_kaigi', tenka_kengou_sig: 'ox_o11_nanatsudama',
   ryujin_kenshi_sig: 'ox_o11_futae_ryu', hachiryu_hokage_sig: 'ox_o11_hachiryu', touka_madoushi_sig: 'ox_o11_tobira', kuuchou_master_sig: 'ox_o11_zenkan',
+  yokai_bridge_sig: 'ox_o11_kizuna', motoyan_keiji_sig: 'ox_o11_taiho', tenkaichi_king_sig: 'ox_o11_shoutenha', otenki_shihan_sig: 'ox_o11_amefuri', chaos_gunshi_sig: 'ox_o11_taikyoku', pta_kaichou_sig: 'ox_o11_pta',
 };
 
 export const AX_FAMILIES_O11 = {};

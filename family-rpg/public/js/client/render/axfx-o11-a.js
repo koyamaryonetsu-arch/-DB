@@ -94,8 +94,8 @@ export const O11_A = {
       // さいごの 一太刀
       const E = H + 6 * G, t = T[6 % T.length];
       sprite(c, 'katana', { keys: [[0, -30, t.y + 12, 2.4, -0.12], [120, c.W + 40, t.y - 12, 2.6, -0.04, 1, 'in']], delay: E - 120, life: 130, fin: 10, fout: 20, ghost: 5, ghostMs: 12, ghostCol: '#fff6b0', glow: '#ffe08a' });
-      cut(c, -24, m.y + 14, c.W + 24, m.y - 16, { w: 15, bow: -7, col: '#ffe27a', ink: '#2a3a9a', delay: E - 70, sweep: 100, hold: 130, life: 560 });
-      bloom(c, m.x, m.y, E, '#fff0b0', 190);
+      cut(c, -24, m.y + 14, c.W + 24, m.y - 16, { w: fx.tempo > 1.4 ? 8 : 15, bow: -7, col: '#ffe27a', ink: '#2a3a9a', delay: E - 70, sweep: 100, hold: 130, life: 560 });
+      bloom(c, m.x, m.y, E, '#fff0b0', fx.tempo > 1.4 ? 80 : 190);
       c.each((q) => { hitFx(c, q, E, { r: 25, heavy: true, n: 18 }); });
       BALLS.forEach((b, i) => { const a = i / 7 * TAU - 1.57; k.shapes(m.x + Math.cos(a) * 26, m.y + Math.sin(a) * 20, { shape: 'twinkle', n: 3, colors: [BALL[b][0], '#ffffff'], speed: 90, ang: a, spread: 0.4, size: 4, delay: E + 20, life: 460 }); });
     },

@@ -4,7 +4,7 @@
 import { clamp01 } from './axkit.js';
 
 export const AX_BACK = {};
-// なまえ → かきかた(x, p, fx) を 足す。へんじ: AX_FINE に わたす からっぽの 関数の かたまり
+// なまえ → かきかた(x, p, t, fx) を 足す。へんじ: AX_FINE に わたす からっぽの 関数の かたまり
 export function useBack(table) {
   const none = {};
   for (const [k, fn] of Object.entries(table)) { AX_BACK[k] = fn; none[k] = () => {}; }
@@ -17,7 +17,7 @@ export function drawAxBack(x, fx) {
   for (const p of fx.parts) {
     if (!p.back || p.delay > 0 || !AX_BACK[p.kind]) continue;
     if (!any) { any = true; x.save(); }
-    AX_BACK[p.kind](x, p, fx);
+    AX_BACK[p.kind](x, p, Math.min(1, p.age / p.life), fx);
   }
   if (any) { x.restore(); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
 }
