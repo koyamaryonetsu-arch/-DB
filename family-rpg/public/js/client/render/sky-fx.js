@@ -277,7 +277,7 @@ export class SkyFx {
   // 水たまりの 色（空の 色）
   waterColor() {
     const n = this.night(), c = this.lv.cover;
-    return mix3(mix3([140, 200, 250], [178, 194, 212], Math.min(1, c * 1.7)), [58, 74, 132], n);
+    return mix3(mix3([140, 200, 250], [178, 194, 212], Math.min(1, c * 1.7)), [112, 130, 192], n);
   }
 
   // ───────────── 地面（人の 下。2D）─────────────
@@ -357,14 +357,23 @@ export class SkyFx {
     if (!far) { const p = P(s.x + 0.5, s.y + 0.6); fx = p.x; fy = p.y; }
     ctx.globalAlpha = alpha * this.lv.bow * this.show;
     const im = ctx.imageSmoothingEnabled;
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(art().bowFar, side > 0 ? fx - band : fx + band - W, fy - H, W, H);
+    // 画面の 大きさに 1回だけ のばして おく（毎コマ のばすと 重い）
+    const res = f.res || 2, cw = Math.round(W * res), ch = Math.round(H * res);
+    if (!this.bowC || this.bowC.width !== cw || this.bowC.height !== ch) {
+      this.bowC = makeCanvas(cw, ch);
+      const x = ctxOf(this.bowC);
+      x.imageSmoothingEnabled = true;
+      x.drawImage(art().bowFar, 0, 0, cw, ch);
+    }
+    ctx.imageSmoothingEnabled = false;
+    const at = (v) => Math.round(v * res) / res;
+    ctx.drawImage(this.bowC, at(side > 0 ? fx - band : fx + band - W), at(fy - H), cw / res, ch / res);
     ctx.imageSmoothingEnabled = im;
     ctx.globalAlpha = 1;
   }
 
   // ふもとの 光（虹色の やわらかい 柱と きらきら。宝の地図の 光〈赤むらさき〉とは ちがう 色）
-  drawSpot(ctx, P) {
+  drawSpot(ctx, P, flat) {
     const s = this.spot;
     if (!s || !this.show) return;
     const f = this.field;
@@ -374,12 +383,12 @@ export class SkyFx {
     BOW_COLORS.forEach(([r, g, b], i) => {
       const w = k * 0.16, x = p.x + (i - 3) * w, h = k * (2.6 + 0.35 * Math.sin(t * 1.6 + i));
       const gr = ctx.createLinearGradient(0, p.y, 0, p.y - h);
-      gr.addColorStop(0, `rgba(${r},${g},${b},${0.5 * this.show})`);
+      gr.addColorStop(0, `rgba(${r},${g},${b},${(flat ? 0.5 : 0.85) * this.show})`);
       gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
       ctx.fillStyle = gr;
       ctx.fillRect(x - w / 2, p.y - h, w + 0.5, h);
     });
-    ctx.globalAlpha = 0.5 * this.show;
+    ctx.globalAlpha = (flat ? 0.5 : 0.75) * this.show;
     ctx.drawImage(softArt(), p.x - k * 0.9, p.y - k * 0.45, k * 1.8, k * 0.9);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';

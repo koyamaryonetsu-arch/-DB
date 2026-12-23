@@ -44,6 +44,8 @@ import { exportCode, parseCode, importChar } from './transfer.js';
 import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js';
 import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates, noteTreasureMove, treasureOnPlay, checkTreasureNote } from './treasure.js';
 import { isNightFor, timeFlag, fracFor } from './clock.js';
+import { rainingFor, weatherFor } from './weather.js';
+import { bowCheck } from './rainbow.js';
 import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js';
 import { walkSteps } from './perks.js';
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
@@ -706,7 +708,9 @@ export class GameWorld {
     if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     // 第117回 G1班: れん金がまは なくした（前の かまの 中みは セーブを 読む 時に できあがり。world/alchemy.js）
     // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
-    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
+    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
+    // 第143回: 虹の ふもとの 光（近づくと 拾う。world/rainbow.js）
+    if (this.weatherOn && (tx !== oldTx || ty !== oldTy)) bowCheck(this, s, map);
     if (tx !== oldTx || ty !== oldTy) this.onEnterTile(s, tx, ty);
     // より道 2.0: 町に 入ると 向こうから 人が 来る（world/quests-v2.js）
     if (tx !== oldTx || ty !== oldTy) qvMove(this, s);
@@ -724,8 +728,9 @@ export class GameWorld {
     // 第92回 A班: '@flip' … その 人の 向きが さかさ（さかさのピラミッド。人ごと。world/c9c-steps.js）
     // 第95回 A班: '@w0'〜'@w2' … パーティーの 水の 高さ（水鏡の うら）・'@&a&b' … a と b の 両方（world/c10b-steps.js）
     // 第97回 A班: '@br<すき間>:<色>' … パーティーの 音の 橋（空の 小島。world/c10c-steps.js）
+    // 第143回: '@rain' … 今 いる 所が 雨・雷雨（world/weather.js）
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。world/c11c-steps.js）
-    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
+    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? (f === '@rain' ? rainingFor(this, s) : undefined) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
     return has;
   }
 

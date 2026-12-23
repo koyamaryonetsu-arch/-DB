@@ -130,6 +130,7 @@ function fixEgg(e) {
   const need = eggNeed(e.rar, e.need);
   const out = { id: e.id, theme: e.theme, rar: e.rar, lv: Math.max(1, Math.min(99, Math.floor(Number(e.lv) || 1))), steps: Math.max(0, Math.min(need, Math.floor(Number(e.steps) || 0))), need, at: Number.isFinite(e.at) ? e.at : 0 };
   if (e.gold) out.gold = true;
+  if (e.bow) out.bow = true; // 第143回: 虹の ふもとで 見つけた 卵
   return out;
 }
 // こわれた 卵は すてる。あたためる 卵は 3こまで（あふれた 卵は あずかり所へ）

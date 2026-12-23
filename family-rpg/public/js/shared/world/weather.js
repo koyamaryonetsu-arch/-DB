@@ -12,6 +12,9 @@
 // ・ふぶき・砂嵐・火の粉・湯けむりの 場所、洞窟・塔・家の 中、夕やけの 物語の 間（map.dusk）は 今まで どおり（ここでは null）
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
 
+import { MAPS } from '../maps/index.js';
+import { isNightFor } from './clock.js';
+
 export const WX_SLOT_MS = 10 * 60 * 1000;
 export const WX_JITTER_MS = 60 * 1000;
 export const WX_FADE_MS = 60 * 1000;
@@ -184,4 +187,16 @@ export function wxForecast(map, x, y, now, hasFlag = () => false) {
 export function weatherFor(world, s, map) {
   const flags = world.worldFlags?.(s) || s.char?.flags || {};
   return weatherAtPlace(map, s.x, s.y, world.now(), (f) => !!flags[f]);
+}
+// 今 いる 所が 雨（'@rain' の しるし。天気の ない 世界〈テスト〉では いつも false）
+export function rainingFor(world, s) {
+  const w = world.weatherOn ? weatherFor(world, s, MAPS[s.map]) : null;
+  return !!w && isWet(w.kind) && w.k > 0.3;
+}
+// だいほんの x.sky … { now, next, min, bow, look }（天気の ない 所・世界は null）
+export function skyCtx(world, s) {
+  if (!world?.weatherOn || !s) return null;
+  const flags = world.worldFlags(s), has = (f) => !!flags[f], w = weatherFor(world, s, MAPS[s.map]);
+  if (!w) return null;
+  return { ...wxForecast(MAPS[s.map], s.x, s.y, world.now(), has), look: w.bow > 0.05 && !isNightFor(world, s) ? 'bow' : w.k > 0.3 ? w.kind : 'cloud' };
 }

@@ -32,6 +32,7 @@ import { Weather } from './render/weather.js';
 import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
 import { SkyFx } from './render/sky-fx.js';
+import { isWet } from '../shared/world/weather.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
@@ -441,6 +442,7 @@ export class Field {
     if (f[0] === '@') { const r = c10cFieldFlag(this, f); if (r !== undefined) return r; }
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。client/c11c-view.js）
     if (f[0] === '@') { const r = c11cFieldFlag(this, f); if (r !== undefined) return r; }
+    if (f === '@rain') return isWet(this.skyFx.w?.kind) && this.skyFx.w.k > 0.3; // 第143回: 今 いる 所が 雨
     if (f[0] === '@') return this.game.sky ? timeFlag(f, this.game.sky.frac()) : false;
     const world = this.game.worldFlagSet;
     if (world && this.game.visitingLeader()) return world.has(f);
@@ -1359,7 +1361,7 @@ export class Field {
   // 空の 天気（人の 上）: 虹の ふもと → 雪・砂 → 雨・霧・風
   drawWeather(ctx, P, camX, camY, na, flat) {
     const dt = this.lastDt || 16, [kind, k] = this.flakes();
-    this.skyFx.drawSpot(ctx, P);
+    this.skyFx.drawSpot(ctx, P, flat);
     this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
   }

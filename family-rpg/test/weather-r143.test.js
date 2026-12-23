@@ -200,3 +200,160 @@ test('虹の ふもと: どの 地方でも 歩いて 行ける 地面・計算�
     }
   }
 });
+
+// ───── うれしい 事 ─────
+import { eggSteps } from '../public/js/shared/world/eggs.js';
+import { bowCheck, BOW_SEEDS } from '../public/js/shared/world/rainbow.js';
+import { mapState, spawnSymbols } from '../public/js/shared/world/monsters.js';
+import { WX_MONS, WX_VARIANT, wxGroup, wxMonHint } from '../public/js/shared/data/weather-mons.js';
+import { SCRIPTS } from '../public/js/shared/data/story.js';
+import { TELLERS, TALKERS } from '../public/js/shared/data/weather-talk.js';
+import { WXQ, WXQ_FOLKS, wxSubQuests } from '../public/js/shared/data/weather-quest.js';
+import { subQuests } from '../public/js/shared/data/quest-targets.js';
+import { MONSTERS } from '../public/js/shared/data/monsters.js';
+import { ENCOUNTER_TABLES } from '../public/js/shared/data/encounters.js';
+import { skyCtx } from '../public/js/shared/world/weather.js';
+import { SkyFx } from '../public/js/client/render/sky-fx.js';
+
+const dayAt = (t, s) => { s.char.timeShift = ((0.3 * DAY_MS - (t % DAY_MS)) % DAY_MS + DAY_MS) % DAY_MS; };
+
+test('魔物: 雨の日だけの 色ちがい・会いやすい 魔物・天気が かわると いなくなる', async () => {
+  const have = Object.keys(MONSTERS);
+  for (const [z, t] of Object.entries(WX_MONS)) for (const [k, sp] of Object.entries(t)) {
+    assert.ok(ENCOUNTER_TABLES[z] && MONSTERS[sp] && !MONSTERS[sp].boss, `${z} ${sp}`);
+    assert.ok(MONSTERS[`v_${WX_VARIANT[k]}_${sp}`].variant);
+    assert.ok(!have.includes(`v_${WX_VARIANT[k]}_${sp}`), '図鑑の 数に 入らない');
+  }
+  assert.ok(wxMonHint('frog').includes('雨の日'));
+  assert.equal(wxMonHint('rockman'), '');
+  const rng = makeRng(3);
+  let n = 0, color = 0;
+  for (let i = 0; i < 4000; i++) { const g = wxGroup(rng, 'plains', 'rain'); if (g) { n++; if (g[0] === 'v_rain_frog') color++; } }
+  assert.ok(n > 1050 && n < 1350 && color > 200 && color < 400, `${n} ${color}`);
+  const t = whenKind(OW, 80, 80, 'rain');
+  const { world, clock, ss } = await family(t);
+  const s = ss[0];
+  s.map = 'overworld'; s.x = 80.5; s.y = 80.5;
+  const ms = mapState(world, 'overworld');
+  for (let i = 0; i < 260; i++) spawnSymbols(world, ms, 1000, [s]);
+  const wet = [...ms.symbols.values()].filter((q) => q.wx);
+  assert.ok(wet.length > 3 && wet.every((q) => q.wx === 'rain'), String(wet.length));
+  clock.now += 13 * 60000;
+  for (let i = 0; i < 80; i++) spawnSymbols(world, ms, 1000, [s]);
+  assert.equal([...ms.symbols.values()].filter((q) => q.wx === 'rain').length, 0);
+});
+
+test('虹の ふもと: 家族 それぞれが 1回ずつ・夜は なし・つぎの 雨の 後は また 拾える', async () => {
+  let t = 1.7e12;
+  while (!(weatherAtPlace(OW, 80, 80, t).bow > 0.99)) t += 10000;
+  const { world, clock, ss } = await family(t);
+  const w = weatherAtPlace(OW, 80, 80, t), p = rainbowSpot(OW, w.region, w.slot);
+  const count = (c) => c.items.reduce((a, i) => a + i.n, 0) + (c.eggs?.length || 0);
+  for (const s of ss) {
+    s.map = 'overworld'; s.x = p.x + 0.5; s.y = p.y + 0.5; s.busy = null; s.flying = false;
+    dayAt(t + DAY_MS / 2, s); // 夜
+    const before = count(s.char);
+    if (s.char === ss[0].char) { bowCheck(world, s, OW); assert.equal(count(s.char), before, '夜は 拾えない'); }
+    dayAt(t, s);
+    bowCheck(world, s, OW);
+    assert.ok(count(s.char) > before, s.char.name);
+    const after = count(s.char);
+    s.busy = null;
+    bowCheck(world, s, OW);
+    assert.equal(count(s.char), after, '2回目は なし');
+    assert.deepEqual(s.char.bow, { midrina: w.slot });
+  }
+  clock.now += 7 * 60000;
+  assert.equal(weatherAtPlace(OW, 80, 80, clock.now).bowSpot, false);
+  assert.equal(BOW_SEEDS.length, 6);
+});
+
+test('卵: 晴れの 昼は 1わり 早い・夜と 雨は いつもの 数', async () => {
+  const { world, clock, ss } = await family(whenKind(OW, 80, 80, 'clear'));
+  const s = ss[0];
+  const walk = (sky) => { s.char.eggs = [{ id: 'e', theme: 'fire', rar: 'sr', lv: 5, steps: 0, need: 6000, at: 1 }]; s.eggSun = 0; for (let i = 0; i < 100; i++) eggSteps(world, s, 1, sky); return s.char.eggs[0].steps; };
+  dayAt(clock.now, s);
+  assert.equal(walk({ kind: 'clear' }), 110);
+  assert.equal(walk({ kind: 'rain' }), 100);
+  assert.equal(walk(null), 100);
+  dayAt(clock.now + DAY_MS / 2, s);
+  assert.equal(walk({ kind: 'clear' }), 100);
+});
+
+test('せりふ: 雨の日の ひとことは いつもの ことばの 前に・天気が ない 世界では いつも通り・当てる 人は 各部に 1人', async () => {
+  const x = (sky) => ({ c: {}, flag: () => false, has: () => false, count: () => 0, quest: () => 0, kills: () => 0, night: false, sky });
+  const base = SCRIPTS.v_woman(x(null)), rain = SCRIPTS.v_woman(x({ look: 'rain' }));
+  assert.equal(rain.length, base.length + 1);
+  assert.deepEqual(rain.slice(1), base);
+  assert.deepEqual(SCRIPTS.v_woman(x({ look: 'cloud' })), base);
+  const ids = new Set(Object.values(MAPS).flatMap((m) => m.npcs.map((n) => n.script)));
+  for (const id of [...Object.keys(TELLERS), ...Object.keys(TALKERS)]) assert.ok(ids.has(id) && SCRIPTS[id], id);
+  assert.equal(Object.keys(TELLERS).length, 4);
+  const t = SCRIPTS.wx_teller1(x({ now: 'rain', next: 'clear', min: 4, bow: true, look: 'rain' })).map((q) => q[2]).join('');
+  assert.ok(t.includes('あと4分') && t.includes('晴れ') && t.includes('虹'));
+  const { world, ss } = await family(whenKind(OW, 49, 40, 'rain'));
+  ss[0].map = 'overworld'; ss[0].x = 49.5; ss[0].y = 40.5;
+  assert.equal(skyCtx(world, ss[0]).look, 'rain');
+  world.weatherOn = false;
+  assert.equal(skyCtx(world, ss[0]), null);
+});
+
+test('雨の日の たのまれごと: 雨の 間だけ 出る・3人に 正しい かさ・さいごに ごほうび', async () => {
+  const { world, clock, ss } = await family(whenKind(OW, 52, 42, 'rain'));
+  const s = ss[0];
+  s.map = 'overworld'; s.x = 52.5; s.y = 42.5;
+  assert.equal(world.hasFlagFn(s)('@rain'), true);
+  let fine = clock.now;
+  while (weatherAtPlace(OW, 52, 42, fine).kind !== 'clear' || weatherAtPlace(OW, 52, 42, fine).k < 0.9) fine += 20000;
+  clock.now = fine;
+  assert.equal(world.hasFlagFn(s)('@rain'), false);
+  const flags = { [WXQ.on]: true };
+  const x = () => ({ c: {}, flag: (f) => !!flags[f], partyChars: () => [] });
+  const f = (k) => !!flags[k];
+  assert.equal(subQuests({ flags, items: [], keyItems: [] }).filter((q) => q.name === WXQ.name).length, 1);
+  for (const p of WXQ_FOLKS) {
+    const ch = SCRIPTS[p.npc](x()).find((q) => q[0] === 'choice');
+    assert.equal(ch[1 + 1].length, 4);
+    const sets = ch[3].map((st) => st.some((q) => q[0] === 'flag' && q[1] === p.id));
+    assert.deepEqual(sets.map((v, i) => (v ? i : -1)).filter((i) => i >= 0), [p.right]);
+    assert.equal(wxSubQuests({}, f)[0].ready, false);
+    flags[p.id] = true;
+  }
+  assert.equal(wxSubQuests({}, f)[0].ready, true);
+  const end = SCRIPTS.wxq_chiko(x());
+  assert.ok(end.some((q) => q[0] === 'flag' && q[1] === WXQ.done) && end.some((q) => q[0] === 'item'));
+});
+
+test('画面: 物語の 場面（人が 出る・カメラ・夜の えんしゅつ）の 間は 天気を 出さない', () => {
+  const field = { actors: new Map(), nightOverride: null, me: { x: 1, y: 1 }, map: OW, game: {} };
+  const fx = new SkyFx(field);
+  assert.equal(fx.staged(), false);
+  for (const [k, v] of [['lookAt', { x: 1, y: 1 }], ['nightOverride', true], ['actors', new Map([['a', {}]])], ['stageView', {}], ['weatherOverride', 'snow']]) {
+    const old = field[k]; field[k] = v;
+    assert.equal(fx.staged(), true, k);
+    field[k] = old;
+  }
+});
+
+test('雨の日の たのまれごとを 本当に 遊ぶ（受ける → ちがう かさ → 正しい かさ 3人 → ごほうび）', async () => {
+  const { world, bots } = await family(whenKind(OW, 52, 42, 'rain', 1.7e12, (w) => w.left > 200000));
+  const b = bots[0], s = b.s, c = world.data.characters[b.char.id];
+  c.flags.c1_clear = true;
+  const go = (x, y) => { s.busy = null; world.placeSession(s, 'overworld', x + 0.5, y + 0.5, 'up', true); s.invuln = 1e9; };
+  const at = async (id, x, y, choice) => { go(x, y); await b.settle(); b.choice = choice; await b.talk(id); };
+  await at('wxq_yone', 38, 41, 0);
+  assert.ok(!c.flags.wxq_a, '受ける 前は 渡せない');
+  await at('wxq_chiko', 52, 42, 0);
+  assert.equal(c.flags[WXQ.on], true);
+  await at('wxq_yone', 38, 41, 2);
+  assert.ok(!c.flags.wxq_a, 'ちがう かさ');
+  await at('wxq_yone', 38, 41, 0);
+  await at('wxq_nana', 70, 50, 1);
+  await at('wxq_rui', 50, 55, 2);
+  assert.ok(c.flags.wxq_a && c.flags.wxq_b && c.flags.wxq_c);
+  const gold = c.gold;
+  await at('wxq_chiko2', 52, 42, 0);
+  assert.equal(c.flags[WXQ.done], true);
+  assert.equal(c.gold, gold + 800);
+  assert.ok(c.items.some((i) => i.id === 'seed_agi'));
+});
