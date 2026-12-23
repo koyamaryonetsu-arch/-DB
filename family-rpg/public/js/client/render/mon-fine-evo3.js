@@ -5,7 +5,7 @@ import { stand } from './mon-fine-d1-kit.js';
 import { sash } from './mon-fine-evo2.js';
 
 // ながく まがる 線: 1まいで かくと わく ぜんたいを しらべて おそいので、みじかく わけて かく（見た目は おなじ）
-const long = (cv, P, r, m, o = {}, n = 5) => { const N = P.length - 1; if (N < 9) return cv.stroke(P, r, m, o); for (let i = 0; i < N; i += n) { const j = Math.min(N, i + n); cv.stroke(P.slice(i, j + 1), Array.isArray(r) ? r.slice(i, j + 1) : r, m, { ...o, cap0: i === 0 && !o.ring, cap1: j === N && !o.ring }); } };
+export const long = (cv, P, r, m, o = {}, n = 5) => { const N = P.length - 1; if (N < 9) return cv.stroke(P, r, m, o); for (let i = 0; i < N; i += n) { const j = Math.min(N, i + n); cv.stroke(P.slice(i, j + 1), Array.isArray(r) ? r.slice(i, j + 1) : r, m, { ...o, cap0: i === 0 && !o.ring, cap1: j === N && !o.ring }); } };
 // ───────────── 火こぞうの 家族 ─────────────
 //   もとの 火こぞう: 炎の くせっ毛・とがり耳・小さな 角・つり目と 1本きば・おなかの 星・しっぽの 火
 const FO = soft(['#8a1414', '#b82218', '#de3a1c', '#f85a26', '#ff8440', '#ffd090'], '#560c10', [-0.42, -0.06, 0.32, 0.74, 0.96]), FO2 = soft(['#c4481a', '#e46c1c', '#fc9428', '#ffb93c', '#ffdc6c', '#fff8c8'], '#8a2c10'), FY = soft(['#e89a20', '#f8bc2c', '#ffd848', '#ffec7c', '#fff8b8', '#ffffff'], '#a85a14'), HORN = M6(['#1e0c12', '#36161a', '#542424', '#783a30', '#a45e48', '#d8987c'], '#12060c');
