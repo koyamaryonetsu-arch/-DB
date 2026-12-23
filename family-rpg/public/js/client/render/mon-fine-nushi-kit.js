@@ -66,10 +66,10 @@ export function rim(g, col, o = {}) {
   g.any = true;
   const c = hex(col), R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255, a0 = o.a ?? 0.6, b0 = o.b ?? 0.32, n = o.n || 3;
   g.onto = (img, over) => {
-    const { w, h, rgba: p } = img, px = new Uint32Array(p.buffer), D = new Uint8Array(w * h), solid = (i) => px[i] >= 0xff000000, tint = (i, d) => { const a = d <= 2 ? a0 : b0 * (1 - (d - 3) / n), z = i * 4; p[z] += (R - p[z]) * a; p[z + 1] += (G - p[z + 1]) * a; p[z + 2] += (B - p[z + 2]) * a; };
+    const { w, h, rgba: p } = img, px = new Uint32Array(p.buffer), D = new Uint8Array(w * h), Z = 0xff000000, tint = (i, d) => { const a = d <= 2 ? a0 : b0 * (1 - (d - 3) / n), z = i * 4; p[z] += (R - p[z]) * a; p[z + 1] += (G - p[z + 1]) * a; p[z + 2] += (B - p[z + 2]) * a; };
     let L = []; // 外がわ から じゅんに 1〜n
-    for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++) if (solid(i) && !(solid(i - 1) && solid(i + 1) && solid(i - w) && solid(i + w))) { D[i] = 1; L.push(i); }
-    for (let d = 1; d <= n; d++) { const N = []; for (const i of L) { if (d < n) for (const j of [i - 1, i + 1, i - w, i + w]) if (!D[j] && solid(j)) { D[j] = d + 1; N.push(j); } tint(i, d); } L = N; }
+    for (let y = 1; y < h - 1; y++) for (let i = y * w + 1, e = i + w - 2; i < e; i++) if (px[i] >= Z && (px[i - 1] < Z || px[i + 1] < Z || px[i - w] < Z || px[i + w] < Z)) { D[i] = 1; L.push(i); }
+    for (let d = 1; d <= n; d++) { const N = []; for (const i of L) { if (d < n) for (const j of [i - 1, i + 1, i - w, i + w]) if (!D[j] && px[j] >= Z) { D[j] = d + 1; N.push(j); } tint(i, d); } L = N; }
     return MonGlow.prototype.onto.call(g, img, over);
   };
 }

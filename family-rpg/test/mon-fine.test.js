@@ -11,9 +11,9 @@ import { HeroCache } from '../public/js/client/render/hero-cache.js';
 import { workerJob } from '../public/js/client/render/hero-worker.js';
 
 const ids = Object.keys(MON_FINE);
-// 幻の主（第139回）: 魔物の データが まだ 無い あいだは、設計の わくと くらべる。データが 入ったら ほかの 魔物と おなじ たしかめに なる
-const NUSHI = { nushi_ginga: [75, 70], nushi_okami: [87, 73], nushi_kame: [95, 82], nushi_sakura: [88, 94], nushi_kagami: [69, 90], nushi_tori: [96, 84], nushi_kujira: [104, 70], nushi_robo: [80, 96], nushi_ryu: [104, 86], nushi_futago: [100, 92] };
-const waiting = (id) => !MONSTERS[id] && NUSHI[id];
+// 幻の主（第139回）: 後の 5ひきは 魔物の データが まだ 無い。前の 2ひきは データの わくが これから 大きく なる（あたらしい わくで 描いて ある）。どちらも きめた わくと くらべ、データが そろったら ほかの 魔物と おなじ たしかめに なる
+const NUSHI = { nushi_ginga: [75, 70], nushi_sakura: [88, 94], nushi_tori: [96, 84], nushi_kujira: [104, 70], nushi_robo: [80, 96], nushi_ryu: [104, 86], nushi_futago: [100, 92] }, BEFORE = { nushi_ginga: '60,56', nushi_sakura: '60,64' };
+const waiting = (id) => (!MONSTERS[id] || BEFORE[id] === String(monsterSize(id))) && NUSHI[id];
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
 test('どの 絵も 今の 絵と おなじ わく（大きさが かわって 見えない）で、攻撃の かたちが きまって いる', () => {

@@ -17,13 +17,15 @@ function ringHalf(cv, S, c, back) { // 星の わ: 光の つぶが ながれる
 function ginga(cv, S) {
   const lift = -9 - S.breath * 2 + S.wind * 4 - S.hit * 5 + S.hurt * 1.4 + S.down * 7, x = S.hurt * 4 + S.wind * 2.4 - S.hit * 6, s = 1.84, c = [x, lift - 17 - S.down * 1.4];
   ringHalf(cv, S, c, true);
+  // とがりの 金の わ（うしろ半分 → 体 → まえ半分）
+  const yy = 1 + 0.035 * S.breath - 0.16 * S.wind + 0.1 * S.hit - 0.12 * S.hurt - 0.5 * S.down, tp = [x + (8.4 + S.sway * 2.4 - S.lean * 3) * s, lift - 46.4 * yy * s], hc = [tp[0] - 6.4, tp[1] + 1], halo = (bk) => { cv.part({ ol: 'line', cast: !bk }); cv.stroke(arc(hc[0], hc[1], 12.4, 3.8, bk ? 186 : 0, bk ? 354 : 180, 10).map(([a, b]) => [a, b - (a - hc[0]) * 0.12]), 1.25, gold); }; halo(true);
   cv.glaze = () => {}; const B = blob(cv, S, { C: SPACE, s, x, y: lift, noFace: true, bub: false }), k = 1 - S.down * 0.45 - S.wind * 0.12, id = B.id; delete cv.glaze;
   // 体の 中: 星空と、ひたいを まん中に 回る 銀河
-  cosmos(cv, id, { base: ['#0a0530', '#120a48', '#1a1062', '#261a80', '#3828a4', '#6a5ad8', '#b0a8ff'], neb: ['#8a2ab8', '#1c5ad0', 0.5], t: S.t, gal: { c: B.P(1, -30.6), R: 60, q: 0.66 * k, tilt: -0.24, rot: S.t * 2.0944 + S.wind * 0.6 - S.hit * 0.7, gain: 1.02 + S.raise * 0.3 } });
+  cosmos(cv, id, { base: ['#0a0530', '#120a48', '#1a1062', '#261a80', '#3828a4', '#5a48c4', '#8c80ec'], neb: ['#8a2ab8', '#1c5ad0', 0.5], t: S.t, gal: { c: B.P(1, -30.6), R: 60, q: 0.66 * k, tilt: -0.24, rot: S.t * 2.0944 + S.wind * 0.6 - S.hit * 0.7, gain: 1.02 + S.raise * 0.3 } });
   // つや・ふちの 光
   const g = (u, v, a, b, col, al, r) => sheen(cv, id, B.P(u, v), a * s, b * s, col, al, r); g(-15, -31.4, 5.4, 2.4, '#ffffff', 0.4, -0.6); g(-15.2, -31.6, 4.2, 1.6, '#ffffff', 0.85, -0.6); g(-20.6, -24.4, 1.4, 2.2, '#ffffff', 0.8, 0.3); for (let i = 0; i < 9; i++) { const a = 0.1 + i * 0.18; g(Math.cos(a) * 24.4, -20.6 + Math.sin(a) * 18, 3, 0.8, '#a8b8ff', 0.5, a + 1.57); }
   // とがりの 先の 星（わ つき）
-  { const q = B.P(8.4 + S.sway * 2.4 - S.lean * 3, -46.4), r = 5.4 + S.breath * 0.4; star(cv, q, r, gold, { ol: 'line', q: 0.52 }); cv.part({ ol: 'line', cast: true }); cv.stroke(arc(q[0], q[1] + 0.6, r * 1.75, r * 0.5, 14, 166, 9), 0.8, M6(['#7a5ad8', '#9a7af0', '#bca0ff', '#dcc8ff', '#f4ecff', '#ffffff'], '#1c1060')); }
+  halo(false); star(cv, tp, 4.4 + S.breath * 0.4, gold, { ol: 'line', q: 0.52 });
   // 顔（ぷるりんと おなじ。ひとみの 中にも 星）
   for (const d of [-1, 1]) {
     const b = B.P(d * 15.6, -14.4); blush(cv, b[0], b[1], 4 * s, 2.2 * s, SPACE.cheek, 0.62); const e = B.P(d * 7.8, -21.8), ew = 5 * s, eh = 6.3 * s;
