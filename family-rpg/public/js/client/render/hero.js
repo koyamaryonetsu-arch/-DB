@@ -36,6 +36,7 @@ import { weaponOf, shieldOf, headOf, drawWeapon, drawShield, drawHeadgear, isLon
 import { MotionCanvas, startMotion, marginOf, MARGIN } from './hero-motion.js';
 // こまかい 部品（res 8 の とき。登録された 部品だけ さしかえる。hero-fine.js）
 import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js';
+import { regalHat } from './hero-fine-regal.js';
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 
@@ -512,7 +513,7 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   O.glove = O.glove || null;
   const W = weaponOf(eq.weapon, job);
   const SH = shieldOf(eq.shield);
-  const HD = headOf(eq.head, job, eq.armor, O);
+  const HD = (fine && regalHat(job, eq)) || headOf(eq.head, job, eq.armor, O);
   const hat = HD ? HD.hides : null;
   const H = {
     x: P.head.x, y: P.head.y, rx: P.head.rx, ry: P.head.ry, k: cv.k,
