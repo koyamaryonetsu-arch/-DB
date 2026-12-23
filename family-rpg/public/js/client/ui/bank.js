@@ -13,6 +13,7 @@ import { itemCount } from '../../shared/stats.js';
 import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js';
 import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js';
 import { boardIconURL } from '../render/boards.js';
+import { rowIcon } from './rarity.js'; // 第144回: 装備の 小さい 絵
 
 const AGAIN = 'ほかにもご用はありますか？';
 
@@ -139,6 +140,7 @@ async function itemLoop(game, ct, deposit) {
     await ct.say(line);
     const rows = list.map((e) => ({
       value: e.id,
+      icon: rowIcon(e.id),
       label: ITEMS[e.id].name,
       html: `${esc(ITEMS[e.id].name)}${ITEMS[e.id].type === 'mat' ? '<span class="tag mat">素材</span>' : ''}<span class="cnt">×${e.n}</span>`,
     }));

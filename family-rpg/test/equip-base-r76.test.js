@@ -142,16 +142,12 @@ test('第76回: 一覧の 行に「もと+68」・せつめいに もとの 強�
   // せつめい（道具・装備の まど）にも もとの 強さ
   assert.match(itemDetail('storm_sword+4'), new RegExp(`もと：攻撃\\+${ITEMS.storm_sword.atk}.*（鍛える前）`));
   assert.ok(!itemDetail('storm_sword').includes('（鍛える前）'));
-  // 装備を えらぶ まどは 大きく（よこ: 左に 一らん・右に くらべる まど／たて: 下に くらべる まど）
-  const menu = readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
-  assert.match(menu, /big: true, tapConfirm: touch/);
+  // 第144回: 装備を えらぶ 画面は 絵の 札（ui/gear-screen.js）。くらべる 表・「もとが強い」は そのまま
+  const menu = readFileSync(new URL('../public/js/client/ui/gear-screen.js', import.meta.url), 'utf8');
   assert.match(menu, /equipCompareHtml\(c, slot, cur,/);
-  assert.match(menu, /eq-baseup">もとが強い/);
+  assert.match(menu, /\['もとが強い', 'base'\]/);
   const cmpSrc = readFileSync(new URL('../public/js/client/ui/equip-compare.js', import.meta.url), 'utf8');
   assert.match(cmpSrc, /鍛えると/);
-  const css = readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8');
-  assert.match(css, /\.eq-pick\.big-pick \{/);
-  assert.match(css, /grid-template-areas: "t t" "n c" "h c" "m c";/);
 });
 
 test('第76回: お仕事いらい板の 張り紙は 大きな 窓 1まい（中み・○いる／×いない・ごほうび・受ける／やめる）', () => {

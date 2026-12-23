@@ -245,7 +245,7 @@ async function pickLoan(ctx, team, key, slot) {
   if (cur) lead.push({ value: '__off', id: null, word: '外す' }, { value: '__now', id: cur, tags: [['今の装備', 'now']], same: true, note: loanFrom(info, m, slot) || 'いつもの装備' });
   if (cur !== usual) lead.push({ value: USUAL, id: usual, word: usual ? '' : 'いつもの装備（なし）', tags: [['いつもの装備', '']] });
   const r = await pickTile(host, {
-    title: `${m.name}に貸し出す${SLOT_NAMES[slot]}を選ぶ`, sub: `今：${gearName(cur)}（闘技場の間だけ。本当の装備は変わらない）`, c, slot, cur, lead, rows, start: cur ? '__now' : undefined,
+    title: `${m.name}に貸し出す${SLOT_NAMES[slot]}を選ぶ`, sub: `今：${gearName(cur)}（闘技場の間だけ貸し出す）`, c, slot, cur, lead, rows, start: cur ? '__now' : undefined,
     sorts: ['got', 'power', 'rare', ...(slot === 'weapon' || slot === 'armor' ? ['type'] : [])], rank: gotRank(g.me), eqOf: () => null, empty: '貸し出せる物を持っていない。',
   });
   if (!r) return;

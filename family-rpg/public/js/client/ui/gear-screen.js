@@ -43,7 +43,7 @@ export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '
   if (!ITEMS[id]) {
     return el('div', { class: `gt ${word ? 'word' : 'none'}` },
       slot ? el('span', { class: 'gt-slot', text: slot }) : null,
-      el('div', { class: 'gt-pic', text: word || '＋' }), word ? tagRow(tags) : el('div', { class: 'gt-nm', text: tags[0]?.[0] ? `なし（${tags[0][0]}）` : 'なし' }));
+      el('div', { class: 'gt-pic' }, el('span', { text: word || '＋' })), word ? tagRow(tags) : el('div', { class: 'gt-nm', text: tags[0]?.[0] ? `なし（${tags[0][0]}）` : 'なし' }));
   }
   const nm = shortName(id);
   const pic = el('div', { class: 'gt-pic' }, gearIcon(id, 72));
@@ -56,7 +56,7 @@ export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '
     el('span', { class: 'gt-star', text: `★${Math.max(1, starsOf(id))}` }),
     who ? el('img', { class: 'gt-who', src: who.src, alt: who.name, title: who.name }) : null,
     slot ? el('span', { class: 'gt-slot', text: slot }) : null,
-    pic, el('div', { class: `gt-nm ${nm.length > 12 ? 'long' : ''}`, text: nm }));
+    pic, el('div', { class: `gt-nm ${nm.length > 12 ? 'long' : ''}` }, el('span', { text: nm })));
 }
 const tagRow = (tags) => (tags.length ? el('div', { class: 'gt-tags' }, ...tags.map(([t, k]) => el('span', { class: `gt-tag ${k || ''}`, text: t }))) : null);
 
@@ -195,22 +195,26 @@ export function pickTile(host, spec) {
     // ── 選んだ 物を 見せる ──
     let wearT = 0;
     const show = (r) => {
-      if (!r || r.header) return;
+      // 出せる 物が 1つも ない
+      if (!r || r.header) r = { id: cur, same: true, none: true };
       clearTimeout(wearT);
-      wearT = setTimeout(() => stage.set(spec.eqOf(r)), 70); // すばやく 動かして いる 間は 着がえない
+      wearT = setTimeout(() => stage.set(spec.eqOf(r.none ? null : r)), 70); // すばやく 動かして いる 間は 着がえない
       const nid = r.id === undefined ? null : r.id;
       pair.replaceChildren(
         el('div', { class: 'c' }, el('span', { class: 'cap', text: look ? '今の見た目' : '今' }), spec.now ? gearTile(spec.now.id, spec.now) : gearTile(cur)),
         el('span', { class: 'to', text: '▶' }),
-        el('div', { class: 'c new' }, el('span', { class: 'cap', text: look ? 'これにすると' : 'これ' }), gearTile(r.word || r.same ? null : nid, { word: r.word || (r.same ? '下から選んでね' : ''), n: 0 })));
+        el('div', { class: 'c new' }, el('span', { class: 'cap', text: look ? 'これにすると' : 'これ' }), gearTile(r.word || r.same ? null : nid, { word: r.word || (r.none ? '－' : r.same ? '下から選んでね' : ''), n: 0 })));
       const top = info.scrollTop;
       const note = r.note ? `<div class="gw">${esc(r.note)}</div>` : '';
       if (spec.infoOf) info.innerHTML = note + spec.infoOf(r);
       else if (view === 1) info.innerHTML = note + (ITEMS[nid] ? gearDetailHtml(nid, { char: c, who: c, mons: spec.mons || null }) : '<div class="muted">効果はない</div>');
       else info.innerHTML = note + equipCompareHtml(c, slot, cur, nid === cur && !r.word ? undefined : nid);
       info.scrollTop = top;
+      const folded = s.root.classList.contains('fold');
+      s.root.classList.toggle('fold', !!r.same && !spec.infoOf);
+      if (folded && !r.same) m.scrollToSel(); // 表が 開いて かくれた 札
       ok.disabled = !!r.same;
-      ok.textContent = r.same ? '今の装備' : look ? '決定' : r.other ? '借りる・入れ替える' : '決定';
+      ok.textContent = r.none ? '決定' : r.same ? '今の装備' : look ? '決定' : r.other ? '借りる・入れ替える' : '決定';
     };
     const count = el('span', { class: 'cnt' });
     const ok = el('button', { class: 'btn ok', text: '決定', onclick: (e) => { e.stopPropagation(); m.choose(); } });
@@ -224,7 +228,7 @@ export function pickTile(host, spec) {
       onWide: spec.infoOf ? () => { stage.turn(); s.sfx('cursor'); } : (d) => setView(view + d),
       onY: cats.length > 1 ? () => { const l = [null, ...cats]; setCat(l[(l.indexOf(cat) + 1) % l.length]); } : null,
       preview: info,
-      onSelect: (it) => (it.same ? done(null) : done(it)),
+      onSelect: (it) => { if (!it.header) done(it.same ? null : it); },
       onCancel: () => done(null),
     }));
     m.root.addEventListener('scroll', () => stage.hold(), { passive: true });
@@ -264,7 +268,10 @@ export function gearRows(c, slot, cur, choices, { who = () => null, note = () =>
 // ───────────── 装備の 全体 ─────────────
 export async function openGear(menu, who = 'self') {
   const g = menu.game;
-  const host = { game: g };
+  // メニューが とじた 時（話が 始まった など。ui/menu.js の close）に、この 画面も ぜんぶ とじる
+  const hooks = new Set();
+  const host = { game: g, hook: (f) => { hooks.add(f); return () => hooks.delete(f); } };
+  menu.gearClose = () => { for (const f of [...hooks]) f(); };
   menu.popupOpen = true;
   let cur = 'weapon';
   let old = null; // 前の 画面（つぎの 画面が 出るまで 下に のこす。ちらつかせない）
@@ -286,6 +293,7 @@ export async function openGear(menu, who = 'self') {
     old?.();
     menu.popupOpen = false;
     menu.gearView = null;
+    menu.gearClose = null;
   }
 }
 
@@ -350,7 +358,6 @@ function gearMain(menu, host, who0, at, old) {
         onSelect: (it) => {
           const [a, b] = it.value.split(':');
           if (a === 'who') {
-            if (b === who) return;
             who = b;
             build(it.value);
             return;
@@ -375,11 +382,13 @@ function gearMain(menu, host, who0, at, old) {
     build(startOf(at));
     old?.();
     // 家族の 戦いの あと など、装備や レベルが かわった 時（ui/menu.js の refresh から）
+    const unhook = host.hook?.(() => done(null));
     menu.gearView = () => { if (s.root.isConnected && !over && sig !== signOf()) build(m.current?.value); };
     function done(v) {
       if (over) return;
       over = true;
       removeEventListener('resize', onSize);
+      unhook?.();
       m.blur();
       menu.gearView = null;
       if (v) resolve({ ...v, close: s.remove });
@@ -474,11 +483,12 @@ function lookMain(host, c, at, old) {
     }));
     s.root.append(el('div', { class: 'gs-stage' }, stage.el, el('button', { class: 'btn gs-turn', text: '回す', onclick: (e) => { e.stopPropagation(); s.sfx('cursor'); stage.turn(); } })), note, m.root);
     old?.();
-    m.root.querySelector('.gs-btn').style.gridColumn = matchMedia('(orientation: landscape)').matches ? '14 / 25' : '1 / 25';
     m.focus();
+    const unhook = host.hook?.(() => done(null));
     function done(v) {
       if (over) return;
       over = true;
+      unhook?.();
       m.blur();
       if (v) resolve({ at: v, close: s.remove });
       else { s.remove(); resolve(null); }

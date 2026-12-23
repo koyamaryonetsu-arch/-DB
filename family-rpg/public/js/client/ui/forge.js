@@ -17,7 +17,7 @@ import { el, esc, toast } from './dom.js';
 import { Counter, compareTeam, itemInfo, whoItems, myTeam } from './counter.js';
 import { request } from './shop.js';
 import { rankText } from './info.js';
-import { rareNameHtml } from './rarity.js';
+import { rareNameHtml, rowIcon } from './rarity.js';
 import { ITEMS } from '../../shared/data/items.js';
 import { UPGRADE_TYPES, UPGRADE_MAX } from '../../shared/data/items-forge.js';
 import { recipeOf, upgradeCost, lackOf, canUpgrade, maxPlus, isShopForge, rebirthOf } from '../../shared/data/forge.js';
@@ -118,7 +118,7 @@ async function salvageLoop(game, ct) {
       return;
     }
     await ct.say(line);
-    const rows = list.map((e, i) => ({ value: i, label: ITEMS[e.id].name, html: `${rareNameHtml(e.id)}${e.n > 1 ? `<span class="cnt">×${e.n}</span>` : ''}`, right: '分解' }));
+    const rows = list.map((e, i) => ({ value: i, icon: rowIcon(e.id), label: ITEMS[e.id].name, html: `${rareNameHtml(e.id)}${e.n > 1 ? `<span class="cnt">×${e.n}</span>` : ''}`, right: '分解' }));
     const pick = await ct.pick(rows, {
       start: Math.min(idx, rows.length - 1),
       onMove: (x) => ct.info(x ? hint(`分解すると：${matsText(salvageOf(list[x.value].id))}\n（${ITEMS[list[x.value].id].name}はなくなる）`) : null),
@@ -155,6 +155,7 @@ async function craftLoop(game, ct, data) {
       const lack = lackOf(game.me, recipeOf(id));
       return {
         value: id,
+        icon: rowIcon(id),
         label: ITEMS[id].name,
         html: `${esc(ITEMS[id].name)}${lack.ok ? '<span class="tag up">作れる</span>' : ''}`,
         right: `${recipeOf(id).gold}G`,
@@ -367,6 +368,7 @@ async function upgradeLoop(game, ct) {
       const lack = cost ? lackOf(game.me, cost) : null;
       return {
         value: i,
+        icon: rowIcon(c.id),
         label: ITEMS[c.id].name,
         html: `${c.who ? '<span class="tag e">E</span>' : ''}${rareNameHtml(c.id)}${c.who ? `<span class="cnt">${esc(c.whoName)}</span>` : c.n > 1 ? `<span class="cnt">×${c.n}</span>` : ''}`,
         right: c.seed ? '？？？' : cost ? (cost.reborn ? '？？？' : `+${cost.n}へ${cost.over ? '？' : ''}`) : '最大',
@@ -507,6 +509,7 @@ async function fxLoop(game, ct) {
       const n = fxSlotCount(c.char, c.id);
       return {
         value: i,
+        icon: rowIcon(c.id),
         label: ITEMS[c.id].name,
         html: `<span class="tag e">E</span>${rareNameHtml(c.id)}<span class="cnt">${esc(c.whoName)}</span>`,
         right: n ? `わく${n}` : `+${FX_SLOT_PLUS[0]}で`,

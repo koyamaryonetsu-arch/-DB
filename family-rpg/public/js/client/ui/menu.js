@@ -71,7 +71,7 @@ import { memberTalk, talkFor } from '../../shared/data/party-talk.js';
 import { treasureRows, treasureDetail, openTreasureMap } from './treasure.js';
 // 第117回 T班: 魔物の 卵（ui/eggs.js）
 import { eggRows, eggDetail, openEgg } from './eggs.js';
-import { rareNameHtml } from './rarity.js';
+import { rareNameHtml, rowIcon } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
 import { openGear, askBox } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
@@ -358,6 +358,7 @@ export class FieldMenu {
     this.backdrop = null;
     this.game.menuOpen = false;
     document.body.classList.remove('menu-open');
+    this.gearClose?.(); // 第144回: 装備の 画面（ui/gear-screen.js）も
   }
 
   // ✕ボタン・そとを タップ（えらんでいる とちゅうの ウィンドウが あれば そちらが さき）
@@ -664,7 +665,7 @@ export class FieldMenu {
     const mode = itemSortPref();
     const counts = new Map(c.items.map((e) => [e.id, e.n]));
     // 素材（ふしぎなかじで 使う）には しるし
-    const items = sortItemIds(byGot(c, c.items.map((e) => e.id), mode === 'got' && gotOldPref()), mode).map((id) => ({ label: ITEMS[id].name, html: ITEMS[id].type === 'mat' ? `${esc(ITEMS[id].name)}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${counts.get(id)}`, value: id }));
+    const items = sortItemIds(byGot(c, c.items.map((e) => e.id), mode === 'got' && gotOldPref()), mode).map((id) => ({ icon: rowIcon(id), label: ITEMS[id].name, html: ITEMS[id].type === 'mat' ? `${esc(ITEMS[id].name)}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${counts.get(id)}`, value: id }));
     // 第117回 G1班: れん金がまの 行は なくした（かまは 大事な物の 思い出として のこる）
     // 第50回 N3: すぐ使う ボタンの 大事な物には「ボタン」の しるし
     const qk = quickItemOf(c);

@@ -408,7 +408,7 @@ export class ScriptPlayer {
       g.input.push(h);
       timer = setInterval(() => {
         i += 1;
-        paintRare(this.dlgText, chars.slice(0, i).join(''));
+        paintRare(this.dlgText, chars.slice(0, i).join(''), text);
         // 第77回 C: 話す 人ごとに 高さの ちがう 文字の 音（名前の ない 地の 文は 今まで どおり）
         if (i % 3 === 0 && chars[i - 1] !== ' ') {
           if (speaker) g.audio.blip(speaker);

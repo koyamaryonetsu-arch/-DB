@@ -159,6 +159,7 @@ export class ListMenu {
       if (it.node) lab.append(it.node()); // 第144回: 絵の 札（ui/gear-screen.js）
       else if (it.html) lab.innerHTML = it.html;
       else lab.textContent = it.label;
+      if (it.icon) lab.prepend(it.icon()); // 第144回: 名前の 左の 小さい 装備の 絵（ui/rarity.js の rowIcon）
       if (it.face) {
         lab.classList.add('wf');
         const img = el('img', { class: 'face', alt: '' });
