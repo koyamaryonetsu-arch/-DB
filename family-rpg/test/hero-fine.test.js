@@ -33,13 +33,13 @@ test('フィールドの 今の 絵（res 4）には こまかい 部品を つ�
   }
 });
 
-test('勇者の 服は 職業の 服の ときだけ。よろいに かえると 今の 部品に もどる', () => {
+test('勇者の 服は 職業の 服の ときだけ。よろいに かえると よろいの 絵に なる', () => {
   for (const body of [0, 1]) {
     const own = paintHero({ body }, 'hero', {}, 'down', 0, 8).parts;
     for (const k of ['leg', 'arm', 'torso', 'cape', 'hat']) assert.ok(own.includes(k), k);
     for (const armor of ['iron_armor', 'travel_clothes', 'wizard_robe']) {
       const p = paintHero({ body }, 'hero', { armor }, 'down', 0, 8).parts;
-      for (const k of ['leg', 'arm', 'torso', 'cape']) assert.ok(!p.includes(k), `${armor} ${k}`);
+      assert.ok(p.includes('gear') && !own.includes('gear'), armor);
       assert.ok(p.includes('hair') && p.includes('face'));
     }
     assert.ok(paintHero({ body }, 'hero', { armor: 'cloth' }, 'down', 0, 8).parts.includes('torso'));

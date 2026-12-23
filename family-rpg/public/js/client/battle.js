@@ -27,6 +27,7 @@ import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine } from './render/monsters.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
+import { drawUnder } from './render/axfx-o12-kit.js'; // 第137回 G: 大技の 背景（敵の うしろに かく）
 import { JOB2_SFX } from './render/battlefx-jobs2.js';
 // 味方に かける 技の えんしゅつを 味方の 欄に（battle-partyfx.js）
 import { hitWhite, BLINK_AREA } from './render/flashguard.js';
@@ -2399,6 +2400,7 @@ export class BattleScene {
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
     const wkMarks = this.wkPrevMarks();
+    drawUnder(this.fx, x);
     // 大きな 敵・ならんだ 群れ: 当たった 時に 何回も チカチカ させない（目に やさしく。render/flashguard.js）
     const calm = this.layout.reduce((s, m) => s + (m.c.flash > 0 || m.c.dead > 0 ? m.w * m.h : 0), 0) > BW * BH * BLINK_AREA;
     for (const m of this.layout) {

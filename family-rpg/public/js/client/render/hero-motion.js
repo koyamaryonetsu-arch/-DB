@@ -377,12 +377,26 @@ export function startMotion(M, dir, fem, res, base) {
     return [(dSway * 1.5 + (step ? 0.45 : 0.18) * Math.sin(TAU * t - 0.8)) * e + (step ? (run ? 0.7 : 0.2) * x * e : 0), dBob * 0.5 * e + (step ? 0.3 : 0.1) * Math.sin(TAU * (t + x * 0.4)) * e];
   };
 
+  // 長い 武器の 先が えの はしを こえる ときは、そのぶん 立てる（reach: hero-gear.js の drawWeapon 'reach'）
+  const inFrame = (a, hx, pts, ml) => {
+    if (!step || !pts?.length) return a;
+    const L = side && F < 0; // うしろむきは みぎの はし
+    for (let i = 0; i < 16; i++) {
+      const c = Math.cos(a), s = Math.sin(a);
+      let over = 0, wy = 0;
+      for (const [x, y] of pts) { const X = hx + x * c - y * s, o = L ? -ml + 0.9 - X : X - (32 + ml - 0.9); if (o > over) { over = o; wy = x * s + y * c; } }
+      if (over <= 0) break;
+      a += (L ? 1 : -1) * (wy < 0 ? 1 : -1) * Math.min(0.08, over / Math.max(3, Math.abs(wy)));
+    }
+    return a;
+  };
   const restArm = (A) => P0.arms[P.arms.indexOf(A)] || A;
   return {
     P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm, hold,
     bodyOff, headOff, breath, lean, bob, sway, get weaponRot() { return weaponRot; }, twL,
     // 剣の さき（ひかりの あと を かく ため）: 手の いち と むき（ラジアン）
     grip: null,
+    reach: null,
     // かく まえに よぶ: いまから かく ものの うごきかた
     group(cv, g, A = null, L = null) {
       cv.spin = 0;
@@ -411,7 +425,7 @@ export function startMotion(M, dir, fem, res, base) {
         const f = (p) => [T ? T.ax + p[0] * T.sx : p[0], T ? T.ay + p[1] * T.sy : p[1]];
         const o = f(mid(r)), n0 = f(mid(A)), w = torsoW(n0[0], n0[1]);
         const n = [n0[0] + w[0], n0[1] + w[1]];
-        const a = g === 'weapon' ? weaponRot : 0, c = Math.cos(a), s = Math.sin(a);
+        const a = g === 'weapon' ? inFrame(weaponRot, n[0] + bodyOff[0], this.reach, cv.mg.l) : 0, c = Math.cos(a), s = Math.sin(a);
         if (g === 'weapon') this.grip = { x: n[0] + bodyOff[0], y: n[1] + bodyOff[1], a: a + (side ? (F > 0 ? -52 : 232) : back ? -47 : -110) * Math.PI / 180 };
         cv.warp = (X, Y) => { const dx = X - o[0], dy = Y - o[1]; return [n[0] + dx * c - dy * s - X, n[1] + dx * s + dy * c - Y]; };
         cv.spin = a;

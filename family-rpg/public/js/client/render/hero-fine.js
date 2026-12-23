@@ -15,6 +15,8 @@ import { fineShieldOf } from './hero-fine-shields.js';
 import { wearKit, hatExtra } from './hero-fine-wear.js';
 import { hasFineProp, fineProp, hasFineMarks, fineMarks, cardFace } from './hero-fine-wear-props.js';
 import { drawFineHat, hasFineHat } from './hero-fine-wear-hats.js';
+import { gearKit } from './hero-fine-gear-armor.js'; // 職業の 服いがいの よろい・服
+import { gearHat, hatHides } from './hero-fine-gear-hats.js'; // そうびの かぶと・ぼうし
 
 export { FineCanvas, FINE_RES, EXPRESSIONS };
 
@@ -24,6 +26,7 @@ const OLD_FACE = (B) => !!B?.hana;
 // a: { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr, mo }
 export function fineKit(cv, a) {
   const own = regalBody(a);
+  hatHides(a); // そうびの かぶり物に あわせて 髪を つぶす・つぶさない
   const { Lk, B, O, HD, fem, faceO, W, SH } = a;
   const base = { fem, skin: skin6(Lk.skinR) };
   const K = {};
@@ -64,10 +67,12 @@ export function fineKit(cv, a) {
   // ── 上の 職業の よろい・ローブ・マント・冠（hero-fine-regal.js の LOOKS） ──
   regalKit(cv, a, K, base.skin);
   if (K.hat !== hat0) K.softHat = false;
+  gearHat(cv, a, K);
   if (hasFineProp(B?.prop)) K.prop = (P, A) => fineProp(cv, P, A, B); // hero-fine-wear-props.js
   if (B?.cardGlasses) K.cardFace = (H, view) => cardFace(cv, H, view, hatExtra(a.job).lv);
   if (hasFineMarks(B) && !O.handMark && !O.handCrest40) K.marks = (A, P) => fineMarks(cv, A, P, B);
   if (!regalOn(a)) wearKit(cv, K, { job: a.job, O, fem, skin: base.skin }); // 道着・はかま・背広・作業服など（hero-fine-wear.js）
+  gearKit(cv, a, K, base.skin); // よろいを きた すがた（品の 表は hero-fine-gear-list.js）
   // ── ぶき・盾（hero-gear.js が cv.fine を みて よぶ） ──
   if (W) K.weapon = fineWeapon(W); // 上の 品（★4・★5・ランク7から）と、はじめの 剣に ない 形
   if (!K.weapon) delete K.weapon;

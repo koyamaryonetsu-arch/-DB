@@ -17,6 +17,9 @@ function scales(cv, x0, x1, y0, y1, id, d = 0.34) {
   for (let y = y0; y < y1; y += 0.95, q++) for (let x = x0 + (q % 2) * 0.62; x < x1; x += 1.24) cv.crease(bez([x - 0.62, y], [x, y + 0.95], [x + 0.62, y], 4), 0.12, -d, { parts: [id] });
 }
 
+// 板の もよう（うろこ、または 品ごとの もよう C.surf: hero-fine-gear-armor.js）
+const surface = (cv, C, x0, x1, y0, y1, id, k) => { if (C.scale) scales(cv, x0, x1, y0, y1, id); else C.surf(cv, x0, x1, y0, y1, id, k); };
+
 // ───────────── あし ─────────────
 export function plateLeg(cv, G, L, P, C) {
   const f = C.fem, z = f ? 0.88 : 1, d = P.side ? P.facing : L.s || 1;
@@ -106,7 +109,7 @@ export function plateFront(cv, P, C) {
     const t2 = cv.cur;
     cv.poly([[X(s * 1.6), 29.0], [X(s * 5.3 * q), 28.7], [X(s * 6.9 * q), 32.6], [X(s * 5.0 * q), 34.6], [X(s * 2.5), 33.3]], C.plate, { n: 'row', cx: 0.8, cy: 0.4 });
     edge(cv, [[X(s * 6.9 * q), 32.5], [X(s * 5.0 * q), 34.45], [X(s * 2.4), 33.1]], t2, C.trim, 0.34);
-    if (C.scale) scales(cv, X(s * 4.2) - 2.6, X(s * 4.2) + 2.6, 30.2, 33.6, t2);
+    if (C.scale || C.surf) surface(cv, C, X(s * 4.2) - 2.6, X(s * 4.2) + 2.6, 30.2, 33.6, t2, 'fauld');
     else cv.crease([[X(s * 3.4), 29.4], [X(s * 4.7), 34.0]], 0.18, 0.4, { parts: [t2] });
     if (C.lite) continue;
     cv.part({ ol: 'line' });
@@ -122,13 +125,13 @@ export function plateFront(cv, P, C) {
   fold(cv, [[X(-0.9), 30.2], [X(-1.1), 34.2]], tb, 0.3);
   fold(cv, [[X(1.0), 30.2], [X(1.2), 34.2]], tb, 0.3);
   edge(cv, [[X(-1.85), 28.8], [X(-2.15), 34.1], [X(0), 35.85], [X(2.15), 34.1], [X(1.85), 28.8]], tb, C.trim, 0.3);
-  if (!back && !C.lite) emblem(cv, 'spark', 16, 32.6, 0.95, C.trim, C.gem, { clip: tb, flat: true });
+  if (!back && !C.lite) emblem(cv, C.tabE || 'spark', 16, 32.6, 0.95, C.trim, C.gem, { clip: tb, flat: true });
   // 胸当て
   cv.part({ ol: 'line' });
   const id = cv.cur;
   const R = f ? [[4.6, 20.9], [5.7, 22.3], [5.35, 24.7], [4.1, 27.0], [4.35, 28.9]] : [[5.0, 20.9], [6.3, 22.3], [5.95, 24.9], [4.75, 27.3], [4.9, 28.9]];
   cv.poly([...R.map(([u, v]) => [X(u), v]), ...R.map(([u, v]) => [X(-u), v]).reverse()], C.plate, { n: 'sphere', sph: [15.6, 24.0, 6.6, 6.6], cx: 0.86, cy: 0.8 });
-  if (C.scale) scales(cv, 10, 22, 25.4, 28.4, id);
+  if (C.scale || C.surf) surface(cv, C, 10, 22, C.scale ? 25.4 : 21.6, 28.4, id, back ? 'back' : 'chest');
   if (!back) {
     // 胸の 2つの ふくらみの 下の 線・腹の 板
     for (const s of [-1, 1]) {
@@ -142,7 +145,7 @@ export function plateFront(cv, P, C) {
     // 金の えりぐり → V
     edge(cv, bez([X(-5.5 * q), 21.6], [X(-3.2), 24.6], [X(0), 25.2], 7), id, C.trim, 0.34);
     edge(cv, bez([X(5.5 * q), 21.6], [X(3.2), 24.6], [X(0), 25.2], 7), id, C.trim, 0.34);
-    emblem(cv, C.emb, 16, 24.7, C.tier > 3 ? 2.05 : C.tier > 1 ? 1.8 : 1.45, C.trim, C.gem);
+    if (C.emb) emblem(cv, C.emb, 16, 24.7, C.tier > 3 ? 2.05 : C.tier > 1 ? 1.8 : 1.45, C.trim, C.gem);
   } else {
     cv.crease([[16, 21.4], [16, 28.6]], 0.22, -0.5, { parts: [id] });
     for (const s of [-1, 1]) cv.crease(bez([X(s * 5), 23.0], [X(s * 2.6), 25.4], [X(s * 0.6), 25.0], 5), 0.18, -0.4, { parts: [id] });
@@ -169,18 +172,18 @@ export function plateSide(cv, P, C) {
     const t = cv.cur, o = v ? -0.35 : 0;
     cv.poly([[X(-3.1), 28.7], [X(2.9), 28.7], [X(3.9 + o), h - 1.6], [X(2.2), h - 0.4], [X(-0.2), h], [X(-2.7), h - 0.4], [X(-4.3 - o), h - 1.6]], m, { cx: 0.82, cy: 0.4 });
     edge(cv, [[X(3.9 + o), h - 1.7], [X(2.2), h - 0.55], [X(-0.2), h - 0.15], [X(-2.7), h - 0.55], [X(-4.3 - o), h - 1.7]], t, C.trim, 0.32);
-    if (!v && C.scale) scales(cv, 11.6, 20.4, 30.6, h - 0.8, t);
+    if (!v && (C.scale || C.surf)) surface(cv, C, 11.6, 20.4, 30.6, h - 0.8, t, 'fauld');
     for (const u of [-1.4, 1.2]) cv.crease([[X(u * 0.9), 29.4], [X(u * 1.2), h - 0.5]], 0.17, -0.5, { parts: [t] });
   }
   cv.part({ ol: 'line' });
   const id = cv.cur;
   cv.poly([[X(1.4), 20.8], [X(-2.4), 20.8], [X(-3.4 - w), 22.4], [X(-3.3 - w), 25.4], [X(-2.9 - w), 28.8], [X(2.7 + w), 28.8], [X(3.0 + w), 26.8], [X(3.75), 24.8], [X(3.4), 22.6], [X(2.4), 21.4]], C.plate, { n: 'sphere', sph: [X(0.2) - 0.8, 24, 4.4, 6.4], cx: 0.85, cy: 0.8 });
-  if (C.scale) scales(cv, 12, 20, 25.8, 28.4, id);
+  if (C.scale || C.surf) surface(cv, C, 12, 20, C.scale ? 25.8 : 21.8, 28.4, id, 'chest');
   cv.crease(bez([X(3.6), 25.6], [X(1.4), 27.0], [X(-0.4), 25.6], 6), 0.2, -0.55, { parts: [id] });
   cv.crease([[X(2.9), 27.8], [X(-2.8), 28.0]], 0.16, -0.5, { parts: [id] });
   shine(cv, X(1.9) - 0.3, 23.6, 0.45, 1.3, id, 0.7);
   edge(cv, bez([X(1.0), 21.0], [X(1.6), 24.4], [X(3.7), 25.0], 6), id, C.trim, 0.32);
-  emblem(cv, C.emb, X(2.8), 24.3, 1.5, C.trim, C.gem, { clip: id, sx: 0.55 });
+  if (C.emb) emblem(cv, C.emb, X(2.8), 24.3, 1.5, C.trim, C.gem, { clip: id, sx: 0.55 });
   cv.part({ ol: 'line' });
   cv.poly([[X(-3.1 - w), 28.2], [X(2.95 + w), 28.2], [X(3.05 + w), 29.5], [X(-3.2 - w), 29.5]], C.trim, { n: 'bevel', bw: 0.4, bs: 0.9 });
   jewel(cv, X(2.35), 28.85, 0.42, 0.56, C.gem);
@@ -195,6 +198,7 @@ export function gorgetSide(cv, P, C) {
 
 // ───────────── かた当て ─────────────
 // kind: dome（かさねた まる） wing（はね） horn（つの） spike（とげ） flare（はねあげた 板） epaulet（房つき） crystal（結晶）
+export { shine, scales, ringOf };
 export function pauldron(cv, P, A, C) {
   if (P.side && !A.near) return;
   const K = C.pad, z = K.size || 1, side = P.side, s = side ? -P.facing : A.s; // s: そとがわ（よこむきは うしろ）
@@ -263,7 +267,7 @@ export function pauldron(cv, P, A, C) {
   cv.part({ ol: 'line' });
   const id = cv.cur;
   cv.ell(cx, cy, 2.95 * z, 2.35 * z, m, { bulge: 1 });
-  if (C.scale) scales(cv, cx - 3, cx + 3, cy - 0.6, cy + 1.6, id);
+  if (C.scale || C.surf) surface(cv, C, cx - 3, cx + 3, cy - (C.scale ? 0.6 : 1.8), cy + 1.6, id, 'pad');
   shine(cv, cx - 1.1 * z, cy - 1.0 * z, 0.95 * z, 0.5 * z, id, 0.8, -0.4);
   edge(cv, bez([cx - 3.0 * z, cy + 0.35 * z], [cx, cy + 3.3 * z], [cx + 3.0 * z, cy + 0.35 * z], 9), id, tr, 0.42);
   if (K.kind === 'spike') {
