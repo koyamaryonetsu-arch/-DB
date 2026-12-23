@@ -341,7 +341,7 @@ export function bless(x, t, at, ms, color, draw, n = 14) {
 export function scatter(t, at, ms, n, cx, cy, o, draw) {
   const k = (t - at) / ms;
   if (k <= 0 || k >= 1) return;
-  const { v = 150, up = 60, g = 220, seed = 0, sy = 0.8, from = 0 } = o;
+  const { v = 150, up = 60, g = 220, seed = 0, sy = 0.8, from = 12 } = o;
   const s = (k * ms) / 1000;
   for (let i = 0; i < n; i++) {
     const b = hash(i * 2.3 + seed) * TAU, q = v * (0.35 + hash(i * 7.9 + seed) * 0.75);
@@ -436,4 +436,24 @@ export function helix(x, cx, y0, y1, r0, r1, t, o = {}) {
     }
     flush();
   }
+}
+
+// もえる 炎（下の はし base から 上へ のびる 舌。色は 外 → しん）
+export function fire(x, cx, base, w, h, t, a = 1, o = {}) {
+  if (!(a > 0.01) || !(h > 1)) return;
+  const cols = o.cols || ['#c81a0a', '#ff6a1a', '#ffc83a', '#fff6c0'], seed = o.seed || 0, n = o.n || Math.max(3, Math.round(w / 11));
+  x.save();
+  cols.forEach((col, k) => {
+    const q = 1 - k * 0.21, ww = w * (1 - k * 0.13);
+    x.globalAlpha = Math.min(1, a * (k ? 0.95 : 0.8)); x.fillStyle = col;
+    x.beginPath(); x.moveTo(cx - ww / 2, base);
+    for (let i = 0; i < n; i++) {
+      const x0 = cx - ww / 2 + (i / n) * ww, x1 = cx - ww / 2 + ((i + 1) / n) * ww, m = (x0 + x1) / 2, mid = 1 - Math.abs((i + 0.5) / n * 2 - 1) ** 2 * 0.55;
+      const hh = h * q * mid * (0.72 + 0.28 * sin(t / 62 + i * 2.1 + seed) + 0.12 * sin(t / 31 + i * 4.7)), lean = sin(t / 105 + i * 1.7 + seed) * ww / n * 0.55;
+      x.bezierCurveTo(x0 - 1, base - hh * 0.35, m + lean * 0.2 - ww / n * 0.42, base - hh * 0.6, m + lean, base - hh);
+      x.bezierCurveTo(m + lean * 0.3 + ww / n * 0.36, base - hh * 0.62, x1 + 1, base - hh * 0.42, x1, base - hh * (i === n - 1 ? 0 : 0.2));
+    }
+    x.lineTo(cx + ww / 2, base); x.closePath(); x.fill();
+  });
+  x.restore();
 }

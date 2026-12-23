@@ -18,6 +18,10 @@ export const AX_TIME_O12 = {
   ox_o12_poke: { tier: 'legend', charge: C('tech', 160), hit: 940, len: 1760 },
   ox_o12_gekka: { tier: 'legend', charge: C('tech', 140), hit: 660, len: 2000 },
   ox_o12_kaichou: { tier: 'legend', charge: C('generic', 180), hit: 980, len: 1820 },
+  ox_o12_smap: { tier: 'legend', charge: C('idol', 180), hit: 1040, len: 1840 },
+  ox_o12_black: { tier: 'legend', charge: C('tech', 160), hit: 940, len: 1780 },
+  ox_o12_ano: { tier: 'legend', charge: C('generic', 180), hit: 1000, len: 1800 },
+  ox_o12_dora: { tier: 'legend', charge: C('magic', 200), hit: 1080, len: 1900 },
 };
 
 export const AX_SKILLS_O12 = {
@@ -32,5 +36,9 @@ export const AX_SKILLS_O12 = {
   poke_master_sig: 'ox_o12_poke',
   gekka_sig: 'ox_o12_gekka',
   kaichou_sig: 'ox_o12_kaichou',
+  smap_sig: 'ox_o12_smap',
+  black_cardman_sig: 'ox_o12_black',
+  ano_kata_sig: 'ox_o12_ano',
+  doramata_sig: 'ox_o12_dora',
 };
 export const AX_FAMILIES_O12 = {};
