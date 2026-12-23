@@ -138,7 +138,7 @@ const RB = M6(['#1a0e34', '#28184e', '#3c266e', '#54388e', '#7a5ab8', '#b8a0e8']
 function archmage(cv, S) {
   const U = body(S, { dn: 13, y0: 0, y1: 40, br: 1 }), P = (l) => all(U, l), w = S.sway * 1.2;
   // つえ
-  const hr = U(23 + S.wind * 1.4 - S.hit * 1, -48 - S.raise * 9), T = at(hr[0] + 3, hr[1], S.wind * 0.06 - S.hit * 0.16 + S.down * 0.12), staff = () => { const bt = S.down ? 34 : 45 + S.raise * 0; limb(cv, T.all([[0.6, bt], [0, 0], [0, -30]]), [2.1, 1.9, 1.8], gold); for (const y of [30, 14, -14, -22]) if (y < bt) limb(cv, T.all([[-2.2, y], [2.4, y]]), 1.2, gold, { cast: false }); for (const d of [-1, 1]) lock(cv, T([0, -28]), T([d * 7, -31]), T([d * 6, -40]), 1.9, gold, { ol: 'line', tip: 0.3 }); const o = ball(cv, T([0, -36.6]), 6.2, 6.2, gem6('#b45af4')); cv.glaze(...T([-2, -38.8]), 2, 1.4, '#ffffff', 0.95, { parts: [o] }); };
+  const hr = U(23 + S.wind * 1.4 - S.hit * 1, -48 - S.raise * 9), T = at(hr[0] + 3, hr[1], S.wind * 0.06 - S.hit * 0.16 + S.down * 0.12), staff = () => { const bt = S.down ? 31 : S.hurt ? 42.6 : 45; limb(cv, T.all([[0.6, bt], [0, 0], [0, -30]]), [2.1, 1.9, 1.8], gold); for (const y of [30, 14, -14, -22]) if (y < bt) limb(cv, T.all([[-2.2, y], [2.4, y]]), 1.2, gold, { cast: false }); for (const d of [-1, 1]) lock(cv, T([0, -28]), T([d * 7, -31]), T([d * 6, -40]), 1.9, gold, { ol: 'line', tip: 0.3 }); const o = ball(cv, T([0, -36.6]), 6.2, 6.2, gem6('#b45af4')); cv.glaze(...T([-2, -38.8]), 2, 1.4, '#ffffff', 0.95, { parts: [o] }); };
   staff();
   // ローブ
   const c = U(-2, -36), b = lump(cv, [...P([[-12, -64], [12, -64], [20, -46]]), [25 + w, -14], [27.4 + w, -1], [17, 0.2], [6, -1], [-6, 0.2], [-17, -1], [-27.4 + w, 0], [-25 + w, -14], ...P([[-20, -46]])], RB, { k: 3, sph: [c[0], c[1], 31, 42] }); folds(cv, b, [[U(-14, -52), U(-19, -28), [-21 + w, -5]], [U(14, -52), U(19, -28), [20 + w, -5]]], 0.8);
@@ -245,7 +245,7 @@ export const D2C = {
   mummy_soldier: { size: [46, 56], u: 2, pad: [6, 4], kind: 'swing', paint: mummy },
   palace_guard: { size: [44, 56], u: 2, pad: [7, 6], kind: 'swing', paint: palace, over: dazed },
   sand_knight: { size: [44, 56], u: 2, pad: [8, 4], kind: 'swing', paint: sandKnight, over: sparks([[-20, -98, 2.6, 0, '#fff0c0'], [36, -70, 2.6, 0.5, '#fff0c0']]) },
-  storm_general: { size: [100, 96], u: 1.2, pad: [6, 10], kind: 'swing', paint: scaled(stormGeneral, 0.6), over: scaledFx(stormFx, 0.6) },
+  storm_general: { size: [100, 96], u: 1.3, pad: [6, 10], kind: 'swing', paint: scaled(stormGeneral, 0.65), over: scaledFx(stormFx, 0.65) },
   archmage: { size: [40, 50], u: 2, pad: [4, 6], kind: 'cast', paint: archmage, over: cosmos },
   fish_pirate: { size: [44, 56], u: 2, pad: [8, 6], kind: 'swing', paint: pirate },
   demon_knight: { size: [38, 46], u: 2, pad: [10, 7], kind: 'swing', paint: demonKnight },
