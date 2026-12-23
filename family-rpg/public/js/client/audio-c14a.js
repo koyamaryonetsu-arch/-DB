@@ -39,12 +39,13 @@ export function shift(list, n, sp = SHARP) {
     return `${sp[m % 12]}${Math.floor(m / 12) - 1}:`;
   }));
 }
+const LEN_AT = /:(\d+)/; // 音の 長さ（'高さ:長さ'）
 // 空いて いる 席: ぜんぶの 音が ある ふし full から、holes（小節の 番号 → ぬく 音の 番号。'all' は 小節 ぜんぶ）の 音を 休みに かえる
 export function seats(full, holes) {
   return full.map((b, i) => {
     const h = holes[i + 1];
     if (!h) return b;
-    return b.split(' ').map((t, k) => (h === 'all' || h.includes(k + 1) ? `r:${/:(\d+)/.exec(t)[1]}` : t)).join(' ');
+    return b.split(' ').map((t, k) => (h === 'all' || h.includes(k + 1) ? `r:${LEN_AT.exec(t)[1]}` : t)).join(' ');
   });
 }
 
