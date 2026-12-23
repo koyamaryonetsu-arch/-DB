@@ -327,7 +327,7 @@ export function reflectSpell(b, c, a, cmd, ev, powMult, targets) {
   const keep = targets.filter((t) => !back.some((x) => x.t === t));
   if (keep.length) b.applyAbility(c, a, cmd, ev, powMult, keep);
   const { t: t0, why } = back[0];
-  ev.lines.push(why === 'copy' ? '鏡写し！呪文は跳ね返された！' : `${t0.name}の${why === 'scale' ? 'うろこ' : '体'}が光り、呪文を跳ね返した！`);
+  ev.lines.push(why === 'copy' ? '鏡写し！呪文は跳ね返された！' : `${t0.name}の${why === 'scale' ? 'うろこ' : why === 'mirror' ? '鏡' : '体'}が光り、呪文を跳ね返した！`);
   ev.reflected = back.map((x) => x.t.id);
   const hit = new Set([...(ev.fx?.targets || []), ...back.map((x) => x.t.id), c.id]);
   bounce(b, c, a, ev, powMult);
@@ -438,6 +438,13 @@ export function templePlan(b, c, foes) {
   const wave = b.aliveEnemies().find((e) => e.telegraph === WAVE);
   if (wave && (100 - wave.atb) / atbRate(wave) <= mine) return { type: 'defend' };
   return null;
+}
+
+// 呪文が はね返る 相手が いる（光って いる 間）: オートの 攻撃 いがいの 呪文（ルカニ・マヌーサ など）も えらばない（ai.js の decideAlly）。知らない 人を のぞく
+export function bouncesBack(b, c, cmd) {
+  if (c.side !== 'ally' || b.templeNaive || cmd?.type !== 'ability') return false;
+  const a = ABILITIES[cmd.id];
+  return isSpell(a) && foeKinds.has(a.target) && spellTargets(b, c, a, cmd.target ?? b.aliveEnemies()[0]?.id).some((x) => x.reflect);
 }
 
 // 水の衣を まとった 敵に 雷の 技（知っている 人。ai.js の decideAlly。第31回: 前の きずな技〈雷〉の かわり）

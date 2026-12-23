@@ -12,7 +12,7 @@ import { expGain, battleCatchLv } from '../data/exp-slow.js';
 import { gainExp, gainJobBattles, jobTrainMult, itemCount, removeItem, addItem, ownsItem, computeStats, fullHeal, hasKeyItem } from '../stats.js';
 // より道 2.0: 先回りの 品（data/quests-v2.js の QV_PREP。ボスの 戦いの がわが prepReady・prepUse で 見る）
 import { applyPrep, scaleByPeople, tierRepeatExp, peopleCount } from '../data/quests-v2.js';
-import { nushiScale } from '../data/monsters-nushi.js';
+import { nushiScale, dexSpecies } from '../data/monsters-nushi.js';
 // 職業クエスト 2.0（J2）: クエストだけの ボスを いっしょに 戦う 人の 平均Lv に 合わせる（data/jq-monsters.js）
 import { jqBattleMod, jqRoadMod, jqPartyLv } from '../data/jq-monsters.js';
 // 第38回 B: 職業レベルの 上限（超級職からは 職業の試練で 上がる）・試練の 修行（その 職業の 技を 使って 勝つ）
@@ -595,7 +595,7 @@ function finishBattle(world, ctx) {
       if (gotExp > 0) lines.push(`${c.name}は${gotExp}ポイントの経験値をかくとく！${hm > 1 ? '（しあわせのぼうしで2倍）' : ''}${pkX > 1 ? '（がくしゅうそうちでふえた）' : ''}`);
       if (myGold > 0) lines.push(`${myGold}ゴールドを手に入れた！${pkG > 1 ? '（おまもりこばんでふえた）' : ''}`);
       c.gold = Math.min(9999999, c.gold + myGold);
-      for (const sp of res.killed) c.kills[sp] = (c.kills[sp] || 0) + 1;
+      for (const sp of res.killed.map(dexSpecies)) c.kills[sp] = (c.kills[sp] || 0) + 1; // 幻の主は 仲間の すがた（図鑑の 方）に 数える
       // ドロップ（1体から 1つまで。ボスは かならず。loot.js）
       const drops = [];
       for (const sp of res.killed) {

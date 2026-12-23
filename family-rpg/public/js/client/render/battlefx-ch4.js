@@ -8,6 +8,7 @@ import { playTowerFx } from './battlefx-ch5.js';
 
 const SAND = ['#e8c88a', '#c8a060', '#fff0c8', '#a07a44'];
 const MIRAGE = ['#d8b0ff', '#8a4ac8', '#ffffff'];
+const SKY = ['#ffffff', '#cfe0ff', '#8ab0ff', '#fff0b0'];
 const MOON = ['#ffffff', '#cfe4ff', '#9ac8ff'];
 
 export function playCh4Fx(fx, anim, targets, element, opts = {}, W = 256, H = 144) {
@@ -57,6 +58,24 @@ export function playCh4Fx(fx, anim, targets, element, opts = {}, W = 256, H = 14
         fx.debris(t.x, t.y + 24, SAND, 10, 0, 60);
         fx.debris(t.x - 18, t.y + 26, SAND, 6, 180, 50);
         fx.debris(t.x + 18, t.y + 26, SAND, 6, 320, 50);
+      }
+      fx.hitStop(160, 0, 0.8);
+      return true;
+    // ── 幻の主「星の骨くじら」（第139回）──
+    case 'sky_burrow': // 夜空に もぐる: 星の 水しぶきが 上がって、輪が ひろがる
+      fx.tintAt('rgba(20,20,80,0.3)', 900);
+      for (const t of targets) {
+        for (let k = 0; k < 3; k++) fx.shock(t.x, t.y + 6, { r0: 6, r1: 44 + k * 18, color: k % 2 ? '#8ab0ff' : '#e8f0ff', w: 2, delay: 60 + k * 150, life: 620, sy: 0.34 });
+        fx.burst(t.x, t.y + 4, SKY, 26, 90, { delay: 60, vy: -50 });
+        for (let k = 0; k < 7; k++) fx.star(t.x + (k - 3) * 13, t.y - 14 - (k % 3) * 9, k % 2 ? '#fff6c0' : '#cfe0ff', 8, 120 + k * 70, 420);
+      }
+      return true;
+    case 'sky_rise': // 星が ゆれる（前ぶれ）: 頭の 上の 星が ぐらぐら ゆれて、輪が あつまる
+      fx.tintAt('rgba(30,24,100,0.24)', 600);
+      for (const t of targets) {
+        for (let k = 0; k < 9; k++) fx.star(t.x + (k - 4) * 12, t.y - 20 + (k % 3) * 12, k % 2 ? '#fff6c0' : '#a8c8ff', 10, k * 50, 460);
+        fx.shock(t.x, t.y + 4, { r0: 60, r1: 8, color: '#a8c8ff', w: 2, life: 560, sy: 0.34 });
+        fx.sparks(t.x, t.y, { colors: SKY, n: 14, speed: 70, life: 460 });
       }
       fx.hitStop(160, 0, 0.8);
       return true;

@@ -1041,7 +1041,7 @@ export class Field3D {
       let canvas = e.canvas;
       if (e.flip) {
         let fc = flipCache.get(canvas);
-        if (!fc) { fc = flipCanvas(canvas); flipCache.set(canvas, fc); }
+        if (!fc) { fc = flipCanvas(canvas); flipCache.set(canvas, fc); canvas.flip3 = fc; } // flip3 … もとの 絵を すてる 時に いっしょに（mon-fine-cache.js）
         canvas = fc;
       }
       const map = this.tex(canvas);

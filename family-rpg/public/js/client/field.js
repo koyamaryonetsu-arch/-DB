@@ -162,19 +162,20 @@ export function trailAt(o, want) {
 }
 
 // 第138回: こまかい 魔物の いまの コマ（ない・まだ・おそい きかいは null → これまでの 2コマの 絵）
-const monSmall = (sp, lim, flip = false, seed = 0) => (MONS.heroes?.res === 8 ? MONS.smallNow(sp, lim, performance.now(), { flip, seed }) : null);
+//   mate … 仲間・さがして いる 主（まわりの 魔物が 多くても、絵の 場所が のこして ある）
+const monSmall = (sp, lim, flip = false, seed = 0, mate = false) => (MONS.heroes?.res === 8 ? MONS.field(sp, lim, performance.now(), { flip, seed, mate }) : null);
 // 地図の 上の 大きな すがた（ボス・洞窟の 主）
 const monBig = (kind, k) => {
   const sp = kind.startsWith('mon:') ? kind.slice(4) : standKind(kind);
   if (!sp || MONS.heroes?.res !== 8) return null;
-  return standShut(sp) ? MONS.small(sp, 6, 0, { scale: k }) : MONS.smallNow(sp, 0, performance.now(), { scale: k });
+  return MONS.field(sp, 0, performance.now(), { scale: k, mate: true, only: standShut(sp) ? 6 : -1 });
 };
 
 export function followerSprite(f, dir, frame) {
   if (f.spica) return npcSprite('c9a_spica', dir, frame); // 第90回 A班: 星の子（フィールドだけの 連れ）
   if (f.algol) return npcSprite('algol', dir, frame); // 第103回 A班: アルゴル（はかりの 回ろうで いっしょに 歩く）
   if (f.mon) {
-    const g = monSmall(f.mon, FOLLOW_MAX, dir === 'right');
+    const g = monSmall(f.mon, FOLLOW_MAX, dir === 'right', 0, true);
     if (g) return g;
     const c = monsterCanvas(f.mon, frame, FOLLOW_MAX);
     if (dir !== 'right') return c;
@@ -231,7 +232,7 @@ export function npcSprite(kind, dir, frame) {
   }
   // 'monv:ID' … さかさまの 魔物（ひっくり返った ボス。台本の 役者だけ。第135回 F6）
   if (kind.startsWith('monv:')) {
-    const c = (MONS.heroes?.res === 8 && MONS.small(kind.slice(5), 0, 20)) || monsterCanvas(kind.slice(5), 0, true);
+    const c = (MONS.heroes?.res === 8 && MONS.field(kind.slice(5), 20, performance.now(), { mate: true, only: 0 })) || monsterCanvas(kind.slice(5), 0, true);
     let fc = monFlipV.get(c);
     if (!fc) { fc = flipCanvasV(c); monFlipV.set(c, fc); }
     return fc;
@@ -1217,9 +1218,11 @@ export class Field {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
       if (this.offStage(s.x, s.y) && !(this.stageView.keep && n.id.startsWith(this.stageView.keep))) continue;
+      if ((n.big || n.sprite.startsWith('mon')) && !this.inSight(s.x, s.y, n.big ? 9 : 0)) continue; // 画面の 外の 魔物・ボスの 絵は たのまない
       objs.push({ y: s.y, draw: () => this.drawNpc(n, s, camX, camY) });
     }
     for (const s of this.syms.values()) {
+      if (!this.inSight(s.x, s.y)) continue;
       objs.push({ y: s.y, draw: () => this.drawSym(s, camX, camY) });
     }
     for (const o of this.others.values()) {
@@ -1490,6 +1493,18 @@ export class Field {
     this.renderLabels(0, 0);
   }
 
+  // 画面の 中か、その すこし 外側（up … 下へは みだす 大きい 絵の 分も）。外の 魔物は かかない・絵も たのまない（第139回 V10）
+  //   歩いて 見えて くる 前に 絵が できる ように、まわり 5マス分は 先に
+  inSight(x, y, tall = 0) {
+    if (Math.abs(x - this.me.x) + Math.abs(y - this.me.y) < 8) return true; // 地図に 入った すぐ（カメラが まだ 前の 場所）でも、そばの 物は 出す
+    if (this.r3d) {
+      const p = this.r3d.project(x, y), W = this.r3d.W, H = this.r3d.H, px = Math.max(W, H) / 14, q = px * 3;
+      return p.z < 1 && p.x > -q && p.x < W + q && p.y > -q && p.y < H + q + px * tall;
+    }
+    const sx = x * TS - this.cam.x, sy = y * TS - this.cam.y, q = TS * 5;
+    return sx > -q && sx < this.vw + q && sy > -q && sy < this.vh + q + tall * TS;
+  }
+
   // 2.5D で たてて かく もの の いちらん
   entities3d() {
     const out = [];
@@ -1510,6 +1525,7 @@ export class Field {
       if (!this.npcVisible(n) || n.sprite === 'none') continue;
       const s = this.npcState.get(n.id);
       if (this.offStage(s.x, s.y) && !(this.stageView.keep && n.id.startsWith(this.stageView.keep))) continue;
+      if ((n.big || n.sprite.startsWith('mon')) && !this.inSight(s.x, s.y, n.big ? 9 : 0)) continue; // 画面の 外の 魔物・ボスの 絵は たのまない
       // 大きな とくべつな え（第6章の 星の木・テント・番兵・星くいのよる鳥 など）は bigNpcCanvas に ないので、ふつうの え の 大きさで
       const bigC = n.big ? bigNpcCanvas(n.sprite, Math.floor(this.time / 600) % 2) : null;
       if (bigC) {
@@ -1531,7 +1547,8 @@ export class Field {
       out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
     }
     for (const s of this.syms.values()) {
-      const c0 = this.huntTint(s, monSmall(s.sp, 20, false, s.id.length % 5) || monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+      if (!this.inSight(s.x, s.y)) continue;
+      const c0 = this.huntTint(s, monSmall(s.sp, 20, false, s.id.length % 5, !!s.w) || monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
       const c = s.w ? wantedCanvas(c0, s.w) : c0;
       const fly = isFlying(s.sp);
       out.push({ key: 's:' + s.id, canvas: c, x: s.x, y: s.y, flip: s.dir === 'right', anchor: 2, lift: fly ? 0.35 + Math.sin(this.time / 200) * 0.12 : 0 });
@@ -1869,7 +1886,7 @@ export class Field {
   }
 
   drawSym(s, camX, camY) {
-    const c0 = this.huntTint(s, monSmall(s.sp, 20, false, s.id.length % 5) || monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
+    const c0 = this.huntTint(s, monSmall(s.sp, 20, false, s.id.length % 5, !!s.w) || monsterCanvas(s.sp, Math.floor(this.time / 300 + (s.id.length % 2)) % 2, true));
     // より道 2.0: 手配の 魔物は 光って 少し 大きい（s.w … 光の 色。render/qv-art.js）
     const c = s.w ? wantedCanvas(c0, s.w) : c0;
     const bob = isFlying(s.sp) ? Math.round(Math.sin(this.time / 200) * 2) - 4 : 0;

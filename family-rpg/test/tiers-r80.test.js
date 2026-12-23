@@ -144,7 +144,8 @@ test('洞窟の 主: Lv46〜50 の 倍率（シミュレーターで 合わせ�
     assert.equal(tmBossPow(TM_LV_MAX + 5, sp), tmBossPow(TM_LV_MAX, sp));
   }
   assert.equal(CURVE_LV_MAX, 83);
-  for (const sp of CURVE_SKIP) assert.ok(MONSTERS_C8B[sp] && MONSTERS[sp].lv <= CURVE_LV_MAX, sp);
+  // 第139回: 進化で 生まれる 仲間（Lv50。配合・進化だけ）も 外す
+  for (const sp of CURVE_SKIP) assert.ok((MONSTERS_C8B[sp] || MONSTERS[sp].breedOnly) && MONSTERS[sp].lv <= CURVE_LV_MAX, sp);
   assert.ok(C8B_MINIONS.filter((sp) => MONSTERS[sp].lv <= CURVE_LV_MAX).every((sp) => CURVE_SKIP.has(sp)), '第8章 第2幕の Lv83 いかの 魔物は 全部 外す');
 });
 

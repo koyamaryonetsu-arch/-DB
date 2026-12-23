@@ -7,6 +7,7 @@
 //   スマホの たてで え の 下の はしに 出る 札（星の子の光 など）と かさなる 時は その 上（stageBlocks・wkTagTop）
 import { ABILITIES } from '../shared/data/abilities.js';
 import { MONSTERS } from '../shared/data/monsters.js';
+import { dexSpecies } from '../shared/data/monsters-nushi.js';
 import { ATK_KEY, MARK_NAMES, skillMark, attackMark, wkSet, wkKnown } from '../shared/skill-identity.js';
 
 // 敵に 当たる 技の 相手
@@ -37,7 +38,8 @@ export function wkMarkOf(b, e, skill) {
   const ch = a.charId === me.id ? me : (me.companions || []).find((x) => x?.char?.id === a.charId)?.char;
   const hits = wkSet(ch?.wkHit);
   for (const tk of b.wkLocal?.get(a.id) || []) hits.add(tk);
-  const killedNow = b.enemies().some((x) => x.species === e.species && !x.alive && !x.fled);
+  // 幻の主の 倒した数は 仲間の すがたの 方に ある（dexSpecies）
+  const killedNow = (me.kills?.[dexSpecies(e.species)] || 0) > 0 || b.enemies().some((x) => x.species === e.species && !x.alive && !x.fled);
   if (!wkKnown(me.kills, hits, e.species, skill, killedNow)) return null;
   const info = { resist: mon.resist || {}, race: mon.race, flying: !!mon.flying, boss: !!e.boss };
   return atk ? attackMark(a.atkWk, info) : skillMark(ab.effect, info);

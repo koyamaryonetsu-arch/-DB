@@ -228,7 +228,7 @@ export function moveSymbols(world, ms, dt, players) {
     const lure = !!target && lured(world, target);
     const chaseR = target && cursedPlayer(map, target) ? CURSE_CHASE : lure ? LURE.chase : 4.5;
     // 魔物よけ（聖水・トヘロス）。魔物よせが 効いている ときは 効かない（あとから 使った ほうが 勝つ。world/field27.js）
-    const repelled = target && !lure && target.repelUntil > world.now() && s.level <= target.level;
+    const repelled = target && !lure && target.repelUntil > world.now() && s.level <= target.level && s.qv !== 'nushi'; // 幻の主は にげない（第139回）
     if (s.sp === 'kirakira' && target && best < 4) {
       // きらきらぷるりんは にげる
       s.state = 'flee';
@@ -267,8 +267,8 @@ export function moveSymbols(world, ms, dt, players) {
     const sp = s.state === 'chase' ? s.speed * 1.55 : s.state === 'flee' ? s.speed * 1.3 : s.speed * 0.6;
     const nx = s.x + s.vx * sp * sec;
     const ny = s.y + s.vy * sp * sec;
-    const okX = canStand(map, nx, s.y, s.zone) && !map.symBlock?.(world, s, nx, s.y);
-    const okY = canStand(map, s.x, ny, s.zone) && !map.symBlock?.(world, s, s.x, ny);
+    const okX = canStand(map, nx, s.y, s.zone) && inBox(s, nx, s.y) && !map.symBlock?.(world, s, nx, s.y);
+    const okY = canStand(map, s.x, ny, s.zone) && inBox(s, s.x, ny) && !map.symBlock?.(world, s, s.x, ny);
     if (okX) s.x = nx; else s.vx = -s.vx * 0.5;
     if (okY) s.y = ny; else s.vy = -s.vy * 0.5;
     if (Math.abs(s.vx) > Math.abs(s.vy)) s.dir = s.vx > 0 ? 'right' : 'left';
@@ -279,6 +279,8 @@ export function moveSymbols(world, ms, dt, players) {
 // のろわれた 人（王家のピラミッドの 中だけ）
 const cursedPlayer = (map, p) => !!map.pyramid && !!p.char?.pyrCurse;
 
+// 出る 場所の わく（幻の主。[x, y, はば, 高さ]）の 中か
+const inBox = (s, x, y) => !s.box || (x >= s.box[0] && y >= s.box[1] && x < s.box[0] + s.box[2] && y < s.box[1] + s.box[3]);
 function canStand(map, x, y, zone) {
   const tx = Math.floor(x), ty = Math.floor(y);
   if (isBlocked(map, tx, ty, () => false)) return false;
@@ -289,7 +291,7 @@ function canStand(map, x, y, zone) {
 export function symbolSnapshot(ms, night = false) {
   const out = [];
   for (const s of ms.symbols.values()) {
-    if (s.busy || !symbolVisible(s, night)) continue;
+    if ((s.busy && !s.nuTalk) || !symbolVisible(s, night)) continue; // nuTalk … 幻の主に 話しかけて いる 間（world/nushi.js）は 見えた まま
     // 第64回 ⑥a: いっしょに いる 群れの 魔物（すがたと ちがう 魔物が いる ときだけ。フィールドで さがす 魔物を 赤く 光らせる）
     const gs = Array.isArray(s.group) ? [...new Set(s.group.map((g) => (Array.isArray(g) ? g[0] : g)).filter((g) => g && g !== s.sp))] : [];
     // より道 2.0: 手配の 魔物（w … 光の 色。画面が 少し 大きく 光らせる。world/quests-v2.js）

@@ -3,6 +3,7 @@
 // ・まぼろしの 分身: 本物の 足もとの 小さな 影・分身が 消える ときの えんしゅつ・まぼろしが もどる 前ぶれ
 // ・ボスの 大技（砂嵐・砂の大うず・砂しぶき・大ジャンプ）は、がめんの まん中に 大きく（render/battlefx-ch4.js）
 // ・砂に もぐる（Step 6 の 砂クジラ）: もぐった 敵は 砂の 山に なって ねらえない。砂が もり上がると 山が ゆれて 前ぶれ
+import { burrowPlace } from '../shared/battle-ch4.js';
 import { ABILITIES } from '../shared/data/abilities.js';
 import { ITEMS } from '../shared/data/items.js';
 import { BW, BH } from './render/battlefx.js';
@@ -161,16 +162,18 @@ export function ch4Present(scene, ev, fx, anim, actor, lead) {
   }
   // 砂に もぐった（つぎの 番まで ねらえない）・砂が もり上がった（前ぶれ）・もぐっていて とどかない
   if (fx.burrow) {
-    g.audio.sfx('rumble');
-    scene.banner('！砂の中にもぐった！攻撃が届かない', 'danger');
+    const t = scene.c.get(fx.actor);
+    if (t) t.diveAt = scene.time; // しずむ 尾（drawSkyBurrow）
+    g.audio.sfx(fx.burrow === 'sky' ? 'dark' : 'rumble');
+    scene.banner(burrowPlace(fx.burrow).dive, 'danger');
   }
   if (fx.type === 'burrowRise') {
     const t = scene.c.get(fx.actor);
     const pt = t && scene.center(t);
-    if (pt) scene.fx.play('burrow_rise', [pt]);
+    if (pt) scene.fx.play(fx.place === 'sky' ? 'sky_rise' : 'burrow_rise', [pt]);
     scene.shake(420, 3);
     g.audio.sfx('warn');
-    scene.banner('！砂がもり上がった！身を守れ！', 'danger');
+    scene.banner(burrowPlace(fx.place).rise, 'danger');
   }
   if (fx.type === 'burrowMiss') g.audio.sfx('miss');
   if (actor?.side === 'enemy' && SCREEN_ANIMS.has(anim)) {
@@ -233,4 +236,61 @@ export function drawBurrow(x, m, time, rising, alpha) {
     }
   }
   x.globalAlpha = 1;
+}
+
+// 夜空に もぐって いる 敵（星の骨くじら）: 砂の 山の かわりに、すがたの あった 所が 星の 水面に なる。もぐった すぐ あとは 尾が しずんで 消える
+//   rising … 星が ぐらぐら ゆれて、下から 大きな 影が うかんで くる（前ぶれ）
+export function drawSkyBurrow(x, m, time, rising, alpha) {
+  const cx = m.x + m.w / 2, cy = m.y + m.h * 0.62, rx = Math.max(20, m.w * 0.5), ry = rx * 0.3;
+  const jig = rising ? Math.sin(time / 42) * 1.8 : 0, dive = Math.min(1, Math.max(0, (time - (m.c?.diveAt ?? -9999)) / 1100));
+  x.save();
+  // 夜空の 水面
+  const g = x.createRadialGradient(cx, cy, 2, cx, cy, rx);
+  g.addColorStop(0, rising ? 'rgba(60,70,190,0.85)' : 'rgba(24,28,96,0.8)');
+  g.addColorStop(0.7, 'rgba(18,20,72,0.6)');
+  g.addColorStop(1, 'rgba(18,20,72,0)');
+  x.globalAlpha = alpha;
+  x.fillStyle = g;
+  x.translate(0, cy * 0.66);
+  x.scale(1, 0.34);
+  x.beginPath(); x.arc(cx, cy, rx, 0, Math.PI * 2); x.fill();
+  x.restore();
+  x.save();
+  // うかんで くる 影
+  if (rising) {
+    x.globalAlpha = alpha * (0.45 + Math.sin(time / 90) * 0.15);
+    x.fillStyle = '#0a0c30';
+    x.beginPath(); x.ellipse(cx + jig, cy, rx * 0.62, ry * 0.66, 0, 0, Math.PI * 2); x.fill();
+  }
+  // 輪
+  x.lineWidth = 1;
+  for (let i = 0; i < 3; i++) {
+    const p = ((time / (rising ? 620 : 1700)) + i / 3) % 1, k = rising ? 1 - p : p;
+    x.globalAlpha = alpha * Math.sin(p * Math.PI) * 0.8;
+    x.strokeStyle = i % 2 ? '#8ab0ff' : '#e0ecff';
+    x.beginPath(); x.ellipse(cx, cy, Math.max(1, rx * k), Math.max(1, ry * k), 0, 0, Math.PI * 2); x.stroke();
+  }
+  // 尾（しずみながら 消える）
+  if (dive < 1) {
+    const up = (1 - dive) * m.h * 0.5, w = Math.max(9, m.w * 0.17), ty = cy - up + 4;
+    x.globalAlpha = alpha * (1 - dive);
+    x.fillStyle = '#dfe8ff';
+    x.strokeStyle = '#4a5aa8';
+    x.beginPath();
+    x.moveTo(cx - 2.5, cy); x.lineTo(cx - 1.5, ty + w * 0.5);
+    x.quadraticCurveTo(cx - w * 0.5, ty + w * 0.3, cx - w, ty - w * 0.35);
+    x.quadraticCurveTo(cx - w * 0.3, ty - w * 0.3, cx, ty + w * 0.08);
+    x.quadraticCurveTo(cx + w * 0.3, ty - w * 0.3, cx + w, ty - w * 0.35);
+    x.quadraticCurveTo(cx + w * 0.5, ty + w * 0.3, cx + 1.5, ty + w * 0.5);
+    x.lineTo(cx + 2.5, cy); x.closePath(); x.fill(); x.stroke();
+  }
+  // 星（ふだんは またたく・前ぶれは ゆれる）
+  for (let i = 0; i < 11; i++) {
+    const a = i * 2.4, d = 0.25 + ((i * 37) % 60) / 80, sx = cx + Math.cos(a) * rx * d + jig * (i % 2 ? 1 : -1), sy = cy + Math.sin(a) * ry * d - (i % 4 ? 0 : 8 + (i % 3) * 5) + (rising ? Math.sin(time / 38 + i) * 2 : 0);
+    const r = (i % 3 ? 1.1 : 2) * (0.75 + Math.sin(time / 240 + i * 1.7) * 0.25) * (rising ? 1.35 : 1);
+    x.globalAlpha = alpha * (0.55 + Math.sin(time / 260 + i * 2.1) * 0.4);
+    x.fillStyle = i % 3 ? '#ffffff' : '#fff0b0';
+    x.beginPath(); x.moveTo(sx, sy - r * 2); x.lineTo(sx + r * 0.5, sy - r * 0.5); x.lineTo(sx + r * 2, sy); x.lineTo(sx + r * 0.5, sy + r * 0.5); x.lineTo(sx, sy + r * 2); x.lineTo(sx - r * 0.5, sy + r * 0.5); x.lineTo(sx - r * 2, sy); x.lineTo(sx - r * 0.5, sy - r * 0.5); x.closePath(); x.fill();
+  }
+  x.restore();
 }

@@ -1,6 +1,8 @@
 // 第50回 N5: カジノの 当たりの 演出（スロット・ルーレット・ポーカー・すごろく場で つかう）
 //   celebrate(game, { level, title, sub }) … 画面の 上に コインの 雨・光・大きな 文字を 出す
 //     level: 'tiny'（光るだけ）・'small'（当たり！ 約1びょう）・'big'（大当たり！ 約2びょう）・'jackpot'（約2.6びょう）
+//     at: 文を 出す 所（省くと まどの 文の らん .cs-msg）。その らんの 上に ぴったり 出して、出ている 間は 下の 文を かくす
+//         → 題が ボタン・絵・おなじ 文に かさならない（第141回）。らんが ない まどでは 画面の まん中より すこし 上
 //   タップを じゃましない（pointer-events: none）。つぎの 勝負を はじめると stopFx() で すぐ 消える
 //   casinoSfx(game, id) … カジノだけの 音（audio.js の tone・noise で その場で 作る）
 import { el } from './dom.js';
@@ -23,7 +25,7 @@ export function stopFx() {
   cur = null;
 }
 
-export function celebrate(game, { level = 'small', title = '', sub = '', sound = true } = {}) {
+export function celebrate(game, { level = 'small', title = '', sub = '', sound = true, at = null } = {}) {
   stopFx();
   ensureFxStyle();
   const ui = document.getElementById('ui');
@@ -35,10 +37,13 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
   if (level === 'big' || level === 'jackpot') layer.append(el('div', { class: 'cfx-flash' }));
   if (level === 'jackpot') layer.append(el('div', { class: 'cfx-rays' }));
   layer.append(cv);
-  if (title) layer.append(el('div', { class: 'cfx-banner' }, el('div', { class: 'cfx-title', text: title }), sub ? el('div', { class: 'cfx-sub', text: sub }) : ''));
+  const banner = title ? el('div', { class: 'cfx-banner' }, el('div', { class: 'cfx-title', text: title }), sub ? el('div', { class: 'cfx-sub', text: sub }) : '') : null;
+  if (banner) layer.append(banner);
   layer.style.setProperty('--cfx-dur', `${dur}ms`);
   ui.append(layer);
   const panel = ui.querySelector('.casino-panel');
+  const said = banner ? at || panel?.querySelector('.cs-msg:not(.sg-msg)') : null;
+  if (said) placeBanner(layer, banner, said, title, sub);
   const lightCls = level === 'tiny' ? '' : `cfx-lights-${level}`;
   if (panel && lightCls) panel.classList.add(lightCls);
   if (sound) playWinSound(game, level);
@@ -93,6 +98,7 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
     end() {
       cancelAnimationFrame(raf);
       layer.remove();
+      said?.classList.remove('cfx-said');
       if (panel && lightCls) panel.classList.remove(lightCls);
       if (cur === me) cur = null;
     },
@@ -100,6 +106,22 @@ export function celebrate(game, { level = 'small', title = '', sub = '', sound =
   cur = me;
   raf = requestAnimationFrame(frame);
   return me;
+}
+
+// 題を 文の らんの 中に おさめる（字の 大きさは らんの はばと 高さから きめる）
+function placeBanner(layer, banner, said, title, sub) {
+  const a = said.getBoundingClientRect(), b = layer.getBoundingClientRect();
+  if (!a.width || !a.height || !b.width) return;
+  const k = layer.clientWidth / b.width; // 画面ごと 大きさを かえている ときも ずれない
+  const w = a.width * k, h = a.height * k;
+  const len = (t) => [...t].reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 0.55 : 1), 0);
+  const fit = (t, hh, max) => Math.max(11, Math.min(max, hh, w / (len(t) + 1.2)));
+  const ts = fit(title, sub ? h * 0.52 : h * 0.8, 64);
+  banner.classList.add('at');
+  Object.assign(banner.style, { left: `${(a.left - b.left) * k}px`, top: `${(a.top - b.top) * k}px`, width: `${w}px`, height: `${h}px` });
+  banner.children[0].style.fontSize = `${ts}px`;
+  if (sub) banner.children[1].style.fontSize = `${fit(sub, h * 0.24, 24)}px`;
+  said.classList.add('cfx-said');
 }
 
 // 金の コイン（1回だけ 作る）
@@ -191,6 +213,8 @@ function ensureFxStyle() {
 @keyframes cfx-rays { 0% { transform: rotate(0) scale(0.3); opacity: 0; } 15% { opacity: 0.4; } 80% { opacity: 0.35; } 100% { transform: rotate(70deg) scale(1); opacity: 0; } }
 .cfx-banner { position: absolute; left: 0; right: 0; top: 34%; display: flex; flex-direction: column; align-items: center; gap: 0.2em; text-align: center;
   animation: cfx-banner var(--cfx-dur) cubic-bezier(.2, 1.4, .4, 1) forwards; }
+.cfx-banner.at { right: auto; justify-content: center; gap: 0.12em; }
+.cfx-said { visibility: hidden; }
 .cfx-title { font-size: clamp(30px, 9vmin, 76px); line-height: 1.1; color: #fff3a8; padding: 0 0.3em; white-space: nowrap;
   text-shadow: 0 0 6px #ff9a1a, 0 0 18px #ff6a00, 3px 3px 0 #6a1a00, -2px -2px 0 #6a1a00, 2px -2px 0 #6a1a00, -2px 2px 0 #6a1a00; }
 .cfx-sub { font-size: clamp(15px, 3.6vmin, 28px); color: #fff; padding: 0.1em 0.8em; border-radius: 1em; background: rgba(40, 10, 50, 0.75); border: 2px solid #ffd84a; white-space: nowrap; }

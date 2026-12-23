@@ -9,8 +9,9 @@ import { putSymbol, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/
 import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js';
 import { ITEMS } from '../../shared/data/items.js';
 import { itemCount } from '../../shared/stats.js';
+import { TICKET_COINS } from '../../shared/data/sugoroku.js';
 import {
-  REELS, SLOT_PAYS, SLOT_BETS, POKER_PAY_HANDS, POKER_BETS, pokerSuggest, cardName, coinsOf,
+  REELS, SLOT_PAYS, SLOT_BETS, openStops, POKER_PAY_HANDS, POKER_BETS, pokerSuggest, cardName, coinsOf,
   medalsHeld, medalsGiven, medalsFound, medalsSpent, COIN_PRICE, COIN_MAX, COIN_BUY_MAX, COIN_PACKS,
 } from '../../shared/data/casino.js';
 
@@ -111,7 +112,7 @@ async function coinsUI(game, data) {
   let line = `いらっしゃいませ！\nコインは1枚${price}ゴールドです。何枚お求めですか？`;
   while (!ct.closed) {
     await ct.say(line);
-    ct.info(helpBox([`コイン1枚 = ${price}ゴールド`, 'コインはスロットとポーカーで使えます。', '増やしたコインは、景品コーナーで景品とこうかんできます。', 'コインはゴールドにはもどせません。']));
+    ct.info(helpBox([`コイン1枚 = ${price}ゴールド`, 'コインはスロット・ポーカー・ルーレットで使えます。', `すごろく券（1枚${TICKET_COINS}コイン）も、コインで買えます。`, '増やしたコインは、景品コーナーで景品とこうかんできます。', 'コインはゴールドにはもどせません。']));
     const gold = game.me.gold;
     const rows = (data.packs || COIN_PACKS).map((n) => ({ label: `${fmt(n)}枚`, right: `${fmt(n * price)}G`, value: n, rightCls: gold < n * price ? 'dis' : 'gold' }));
     rows.push({ label: '枚数を決める', value: 'custom' }, { label: 'やめる', value: 'exit' });
@@ -315,7 +316,8 @@ function slotUI(game, data) {
     const machine = el('div', { class: 'win cs-machine' }, cv, msg);
     sh.body.append(machine, side);
 
-    const reels = REELS.map((strip, i) => ({ strip, pos: (i * 7 + 3) % strip.length, state: 'idle', stopAt: 0, target: 0, from: 0, t0: 0, dur: 0 }));
+    const open = openStops();
+    const reels = REELS.map((strip, i) => ({ strip, pos: open[i], state: 'idle', stopAt: 0, target: 0, from: 0, t0: 0, dur: 0 }));
 
     const setBet = (b) => {
       if (spinning || !bets.includes(b)) return;
@@ -337,6 +339,7 @@ function slotUI(game, data) {
     const spin = async () => {
       if (spinning) return;
       if (coins < bet) {
+        stopFx();
         game.audio.sfx('buzz');
         msg.textContent = 'コインが足りない。\nコイン売り場（左のカウンター）で買える。';
         return;
@@ -419,7 +422,7 @@ function slotUI(game, data) {
         const back = res.pay.mult === 1;
         msg.textContent = back ? 'チェリーが1つ！\nかけたコインがもどってきた。' : `${res.pay.name}！${res.pay.id === 'seven3' ? '\n大当たり！' : ''}\nコインを${fmt(res.win)}枚手に入れた！`;
         const title = res.pay.id === 'seven3' ? 'ジャックポット！' : { tiny: '', small: '当たり！', big: '大当たり！', jackpot: '超大当たり！' }[fxLevel];
-        celebrate(game, { level: fxLevel, title, sub: back ? '' : `${res.pay.name}！コイン${fmt(res.win)}枚` });
+        celebrate(game, { level: fxLevel, title, sub: back ? '' : `${res.pay.name}！コイン${fmt(res.win)}枚`, at: msg });
         countUp(sh, coins, res.coins, () => game.audio.sfx('coin'));
       } else {
         msg.textContent = 'はずれ…';
@@ -732,7 +735,7 @@ function pokerUI(game, data) {
         cardEls.forEach((e, i) => { if (i > 0) items.push({ el: e.box, row: 0, act: () => onCard(i) }); });
         focus.set(items, 0);
       } else {
-        const again = button('もう一回', () => { stage = 'bet'; msg.textContent = 'かけるコインを選んで「配る」をおしてください。'; render(); }, 'primary cs-big');
+        const again = button('もう一回', () => { stopFx(); stage = 'bet'; msg.textContent = 'かけるコインを選んで「配る」をおしてください。'; render(); }, 'primary cs-big');
         controls.append(again);
         items.push({ el: again, row: 1, act: () => again.click() });
         focus.set(items, 0);
@@ -751,6 +754,7 @@ function pokerUI(game, data) {
 
     const deal0 = async () => {
       if (coins < bet) {
+        stopFx();
         game.audio.sfx('buzz');
         msg.textContent = 'コインが足りない。\nコイン売り場（左のカウンター）で買える。';
         return;
@@ -777,6 +781,7 @@ function pokerUI(game, data) {
       hand = r.hand;
       hold = [false, false, false, false, false];
       busy = true;
+      msg.textContent = 'カードを配っています…';
       for (let i = 0; i < 5; i++) drawCard(i, null);
       for (let i = 0; i < 5; i++) {
         await flip(i, hand[i]);
@@ -802,6 +807,7 @@ function pokerUI(game, data) {
       }
       const held = hold.slice();
       stage = 'drawing';
+      msg.textContent = 'カードを取り替えています…';
       renderHold();
       // 残した カードも サーバーの 手で かきなおす（いつも サーバーと おなじ カード）
       for (let i = 0; i < 5; i++) drawCard(i, held[i] ? r.hand[i] : null);
@@ -821,7 +827,7 @@ function pokerUI(game, data) {
         msg.textContent = `${r.result.name}！\nコインを${fmt(r.win)}枚手に入れた！`;
         // 役の 大きさで 演出を かえる（フルハウスから 大当たり・ストレートフラッシュから ジャックポット）
         const level = winLevel(r.result.mult, { big: 10, jackpot: 50 });
-        celebrate(game, { level, title: { tiny: '', small: '当たり！', big: '大当たり！', jackpot: 'ジャックポット！' }[level], sub: r.result.name });
+        celebrate(game, { level, title: { tiny: '', small: '当たり！', big: '大当たり！', jackpot: 'ジャックポット！' }[level], sub: `${r.result.name}！コイン${fmt(r.win)}枚`, at: msg });
         cardEls.forEach((e) => e.box.classList.add('pk-win'));
         countUp(sh, coins, r.coins, () => game.audio.sfx('coin'));
         stage = r.stage === 'won' ? 'won' : 'done';
@@ -882,7 +888,7 @@ function pokerUI(game, data) {
       if (r.outcome === 'win') {
         msg.textContent = `${pc}！勝ち！\nコインが${fmt(r.win)}枚になった！`;
         const level = winLevel(r.win / bet, { big: 8, jackpot: 64 });
-        celebrate(game, { level: level === 'tiny' ? 'small' : level, title: level === 'jackpot' ? 'ジャックポット！' : level === 'big' ? '大勝ち！' : '勝ち！', sub: `コイン${fmt(r.win)}枚` });
+        celebrate(game, { level: level === 'tiny' ? 'small' : level, title: level === 'jackpot' ? 'ジャックポット！' : level === 'big' ? '大勝ち！' : '勝ち！', sub: `${pc}！コイン${fmt(r.win)}枚`, at: msg });
         countUp(sh, coins, r.coins, () => game.audio.sfx('coin'));
       } else if (r.outcome === 'draw') {
         msg.textContent = `${pc}…引き分け。\nコイン${fmt(r.win)}枚はそのまま。`;
@@ -901,6 +907,7 @@ function pokerUI(game, data) {
     };
 
     const take0 = async () => {
+      stopFx();
       busy = true;
       render();
       const r = await request(game, { kind: 'casino', action: 'pokerTake' });

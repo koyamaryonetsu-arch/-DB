@@ -661,6 +661,7 @@ function boardScreen(game, info) {
 }
 
 // ───────────── 見た目 ─────────────
+// たて画面の 下の 段（236px）の 高さは いつも おなじ（ボタンの 数で 盤の 大きさが かわらない）。ボタンが 多い 時は 盤の 上に のびる
 let styled = false;
 function ensureSgStyle() {
   if (styled || typeof document === 'undefined') return;
@@ -694,7 +695,8 @@ function ensureSgStyle() {
 .sg-box { display: inline-flex; flex-direction: column; align-items: center; min-width: 5em; }
 .sg-boxart { display: inline-block; width: 1.9em; height: 1.6em; line-height: 1.6em; text-align: center; background: #9a6020; border: 2px solid #ffd84a; border-radius: 4px; color: #fff; }
 .sg-vault { display: flex; gap: 0.4em; justify-content: center; }
-.sg-vbox { display: flex; flex-direction: column; align-items: center; gap: 0.2em; font-size: var(--fs-small); opacity: 0.6; text-align: center; max-width: 6em; }
+.sg-vbox { flex: 1 1 0; min-width: 0; max-width: 9em; display: flex; flex-direction: column; align-items: center; gap: 0.2em; font-size: var(--fs-small); opacity: 0.55; text-align: center; line-height: 1.25; }
+.sg-vbox span { word-break: keep-all; overflow-wrap: anywhere; }
 .sg-vbox.on { opacity: 1; color: var(--accent); }
 .sg-slot { display: flex; gap: 0.4em; justify-content: center; }
 .sg-slotsym { width: 48px; height: 48px; image-rendering: pixelated; background: #f4f2fa; border-radius: 4px; }
@@ -709,9 +711,10 @@ function ensureSgStyle() {
 .sg-box { animation: sg-wobble 1.2s ease-in-out infinite; }
 .sg-box.hunt .sg-boxart { background: #7a4a1a; }
 @keyframes sg-wobble { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-6deg); } 84% { transform: rotate(6deg); } 92% { transform: rotate(-3deg); } }
-.sg-vbox { animation: sg-pop 0.35s ease-out both; }
+.sg-vbox { animation: sg-vpop 0.35s ease-out backwards; }
+@keyframes sg-vpop { from { opacity: 0; transform: scale(0.4) translateY(8px); } }
 .sg-vbox.empty .sg-boxart { background: #4a4a52; border-color: #8a8a92; }
-.sg-vbox.on { transform: scale(1.12); }
+.sg-vbox.on { opacity: 1; transform: scale(1.18); }
 .sg-vbox.on .sg-boxart { box-shadow: 0 0 10px 3px rgba(255,230,120,0.8); }
 @keyframes sg-pop { from { opacity: 0; transform: scale(0.4) translateY(8px); } to { opacity: 1; transform: none; } }
 .sg-opt.sale { border-color: #ff8ab0; }
@@ -733,8 +736,8 @@ function ensureSgStyle() {
 .sg-rv-name { flex: 1 1 auto; text-align: left; }
 .sugoroku-panel .btn.pad-focus { outline: 3px solid #fff; outline-offset: 1px; }
 @media (max-aspect-ratio: 1/1) {
-  .cs-body.sg-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .sg-side { max-height: 46vh; }
+  .cs-body.sg-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 236px; }
+  .cs-body.sg-body > .sg-side { align-self: end; min-height: 236px; max-height: 54vh; z-index: 2; }
   .sugoroku-panel { height: calc(100% - 12px - 2vh - var(--safe-t) - var(--safe-b)); }
   .sg-msg { min-height: 3.3em; font-size: 0.92em; }
   .sg-controls .btn { min-height: 42px; }

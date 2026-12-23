@@ -13,6 +13,7 @@ import { ITEMS } from '../shared/data/items.js';
 import { JOBS } from '../shared/data/jobs.js';
 import { jobShort } from '../shared/job-label.js';
 import { MONSTERS } from '../shared/data/monsters.js';
+import { dexSpecies } from '../shared/data/monsters-nushi.js';
 // 第67回 B: モンスター闘技場で 家族の 色ちがいの 仲間が 敵の がわに 出る 時（まだ とうろく されていない 色ちがい）
 import { ensureVariantId } from '../shared/data/variants.js';
 import { mpCost, weaponOk, mahoukenOptions, comboAllowed, battleAbilityOk } from '../shared/stats.js';
@@ -144,7 +145,7 @@ import { ENEMY_RATE_NAMES } from '../shared/data/difficulty.js';
 import { ResultSheet } from './ui/result.js';
 import { paintRare } from './ui/rarity.js';
 // 第4章の しかけ（月の鏡・まぼろしの 分身・魔神のランプ・ボスの 大技）
-import { ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow } from './battle-ch4.js';
+import { ch4ItemEntries, ch4ItemPick, ch4ItemInfo, ch4Present, vanishFx, drawShade, drawBurrow, drawSkyBurrow } from './battle-ch4.js';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（鏡のうつし身・水のろうの 絵・水の衣・光・大波・水の守りの歌）
 import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temple.js';
 // 第5章 Step 2 の 星の番人アルゴス（見通しの目。battle-ch5.js）
@@ -1385,7 +1386,7 @@ export class BattleScene {
   // その 敵に その 属性が どれくらい 効くか（ためした ことが なければ null）
   knownAffinity(e, element) {
     if (!e?.species || !element || element === 'phys') return null;
-    const known = this.tried.has(`${e.species}|${element}`) || !!this.game.me?.bestiary?.[e.species]?.[`el_${element}`];
+    const known = this.tried.has(`${e.species}|${element}`) || !!this.game.me?.bestiary?.[dexSpecies(e.species)]?.[`el_${element}`];
     if (!known) return null;
     return affinityOf(MONSTERS[e.species]?.resist?.[element] ?? 1);
   }
@@ -1850,7 +1851,7 @@ export class BattleScene {
       }
     }
     // 第5章 Step 9 の ノクト（本気）・ソリトゥスは、自分の 前ぶれの バナー（client/battle-final.js）
-    if (fx.type === 'telegraph' && !FINAL_OWN_TELE.has(actor?.species) && !CH6_OWN_TELE.has(actor?.species)) { g.audio.sfx('warn'); this.banner(fx.chant ? `！${chantWord(fx.chantSpell)}の前触れ！大きなダメージで止めろ！` : '！大技が来る！防御で身を守れ！', 'danger'); }
+    if (fx.type === 'telegraph' && !FINAL_OWN_TELE.has(actor?.species) && !CH6_OWN_TELE.has(actor?.species)) { g.audio.sfx('warn'); this.banner(fx.banner ? fx.banner : fx.chant ? `！${chantWord(fx.chantSpell)}の前触れ！大きなダメージで止めろ！` : '！大技が来る！防御で身を守れ！', 'danger'); }
     // よみがえりの呪文を 止めた
     if (ev.chantBreak) { g.audio.sfx('crit'); this.banner(`${chantWord(ev.chantSpell)}を止めた！`, 'combo'); }
     // 第82回 A: ようかい化・おすわり！・ばくりゅうはで 返した（battle-r82a.js）
@@ -2509,7 +2510,7 @@ export class BattleScene {
       if (c.shade && c.alive) drawShade(x, m, base);
       // 砂に もぐっている（ねらえない）: すがたの かわりに 砂の 山（砂が もり上がると 大きく ゆれる。battle-ch4.js）
       if (c.burrow && c.alive && !c13bBurrowArt(c)) {
-        drawBurrow(x, m, this.time, c.burrow === 2, base);
+        (c.burrowIn === 'sky' ? drawSkyBurrow : drawBurrow)(x, m, this.time, c.burrow === 2, base);
         x.globalAlpha = 1;
         continue;
       }

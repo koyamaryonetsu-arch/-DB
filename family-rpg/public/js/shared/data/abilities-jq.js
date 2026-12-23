@@ -88,7 +88,7 @@ export const JQ_ABILITIES = {
   },
   mjq_rail_dig: {
     name: '線路の下にもぐる', kind: 'monster', target: 'self',
-    effect: { type: 'burrow', next: 'mjq_rail_burst', warnLines: ['線路の下の地面が、もこもことふくらんだ…！'] }, cast: '{a}は、線路の下の地面に、ずぼっともぐった！', anim: 'burrow',
+    effect: { type: 'burrow', next: 'mjq_rail_burst', place: 'ground', warnLines: ['線路の下の地面が、もこもことふくらんだ…！'] }, cast: '{a}は、線路の下の地面に、ずぼっともぐった！', anim: 'burrow',
     desc: '地面にもぐる。次の番まで、攻撃が届かない。地面がふくらんだら、飛び出してくる。',
   },
   mjq_rail_burst: {

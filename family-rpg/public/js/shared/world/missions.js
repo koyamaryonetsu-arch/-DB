@@ -14,6 +14,7 @@ import {
   MILESTONES, milestoneOf, nextMilestone, earnedOf, wornTitle, DAY_MS,
 } from '../data/missions.js';
 import { MONSTERS } from '../data/monsters.js';
+import { dexSpecies } from '../data/monsters-nushi.js';
 import { ITEMS } from '../data/items.js';
 import { MAPS } from '../maps/index.js';
 import { addItem } from '../stats.js';
@@ -251,7 +252,7 @@ function countBattle(world, ctx, sessions) {
   if (ctx.opts?.preemptive === 'ally') missionBump(world, chars, 'first', 1);
   if (b.boss) {
     missionBump(world, chars, 'boss', 1);
-    const bosses = (b.enemies || []).filter((e) => e.boss && killed.includes(e.species)).map((e) => e.species);
+    const bosses = (b.enemies || []).filter((e) => e.boss && killed.includes(e.species)).map((e) => dexSpecies(e.species));
     for (const sp of new Set(bosses.length ? bosses : killed)) if (MONSTERS[sp]) st.total.boss[sp] = (st.total.boss[sp] || 0) + 1;
   }
   if (String(ctx.opts?.fixed || '').startsWith('tmboss_')) missionBump(world, chars, 'tmap', 1);

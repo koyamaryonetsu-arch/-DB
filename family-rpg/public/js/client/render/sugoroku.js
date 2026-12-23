@@ -53,6 +53,8 @@ export const SQ_LOOK = {
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+// 1だん目の 上の よはく（こまの 頭が マスから はみ出す 分）
+const TOP_PAD = 0.5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // さいころの はね（[はじめ, おわり, 高さ]）
 const BOUNCE = [[0, 0.42, 1], [0.42, 0.68, 0.42], [0.68, 0.86, 0.16], [0.86, 1, 0]];
@@ -168,11 +170,32 @@ export class SgBoardView {
   cell() {
     const b = this.board;
     const { w, h } = this.size;
-    const all = Math.min(w / (b.w + 0.5), h / (b.h + 0.5));
+    const all = Math.min(w / (b.w + 0.5), (h - this.hudH()) / (b.h + TOP_PAD + this.botPad()));
     if (this.mode === 'all') return all;
     // 入りきる 盤でも スマホでは 少し 大きく（こまを 追う）
     const base = all >= 34 ? clamp(all, 46, 72) : Math.max(40, Math.min(52, all * 1.6));
     return base * this.zoom;
+  }
+
+  // 盤の 上の 札（のこりの 回数・ゴールまで・ボーナス）の 高さ。1だん目の マスと こまは この 下に 出す
+  hudFs() { return Math.max(11, Math.min(16, this.size.w / 26)); }
+  hudH() {
+    const fs = this.hudFs();
+    return 6 + fs * 2.3 + 4 + (this.run?.bonus ? fs * 1.7 + 4 : 0);
+  }
+  // 盤の 下の よはく（地下の ほらあなは マスより 下まで ある）
+  botPad() { return this.under.length ? 0.55 : 0.3; }
+
+  // カメラの まん中に したい 所（マス）。こまを 追う。入りきるなら 盤の まん中
+  camAt(c) {
+    const b = this.board, { w, h } = this.size;
+    // a・z … 手前と むこうの よはく（マス）
+    const want = (n, view, t, a, z) => {
+      const v = view / c;
+      return n + a + z <= v ? (n + z - a) / 2 : clamp(t, v / 2 - a, n + z - v / 2);
+    };
+    return [want(b.w, w, this.tok.x + 0.5, 0.3, 0.3),
+      want(b.h, h, this.tok.y + 0.5 + Math.min(0, this.tok.lift) * 0.5, this.hudH() / c + TOP_PAD, this.botPad())];
   }
 
   setRun(run, { snap = false } = {}) {
@@ -481,9 +504,7 @@ export class SgBoardView {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     // カメラ（マスの 目で こまを 追う。入りきる なら まん中）
     const c = this.cell();
-    const half = (view) => view / (2 * c) - 0.3;
-    const want = (n, view, t) => (n * c <= view ? n / 2 : clamp(t, half(view), n - half(view)));
-    const wx = want(b.w, w, this.tok.x + 0.5), wy = want(b.h, h, this.tok.y + 0.5 + Math.min(0, this.tok.lift) * 0.5);
+    const [wx, wy] = this.camAt(c);
     if (!this.cam.init) { this.cam.x = wx; this.cam.y = wy; this.cam.init = true; }
     this.cam.x = lerp(this.cam.x, wx, 0.14);
     this.cam.y = lerp(this.cam.y, wy, 0.14);
@@ -677,7 +698,7 @@ export class SgBoardView {
   drawHud(ctx, w, h, now) {
     const run = this.run;
     if (!run) return;
-    const fs = Math.max(11, Math.min(16, w / 26));
+    const fs = this.hudFs();
     const pk = clamp((this.vt - this.hud.pulse) / 600, 0, 1);
     const pop = pk < 1 ? 1 + Math.sin(pk * Math.PI) * 0.25 : 1;
     // のこり（さいころ）

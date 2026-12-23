@@ -258,6 +258,35 @@ test('ふれると「ただならぬ気配がする…」→ 戦う／はなれ�
   assert.ok(!sym.busy && sym.stun > 3000);
 });
 
+test('話して いる 間も 主は 地図に 見える（戦いの 間は 見えない）。離れた・逃げた 後は、主から 離れるまで（または 60びょう）もう たずねない', async () => {
+  const { symbolSnapshot } = await import('../public/js/shared/world/monsters.js');
+  for (const flee of [false, true]) {
+    const { world, bot, c, s } = await solo(flee ? 1406 : 1405), n = NUSHI[0], id = nushiSym(n);
+    c.flags[n.need] = true;
+    const { sym, ms } = await meetIt(world, bot, n, flee ? 0 : 1), shown = () => symbolSnapshot(ms, true).some((x) => x.id === id);
+    assert.ok(sym.busy && shown(), '話して いる 間');
+    if (flee) {
+      assert.ok(await until(bot, () => world.battles.size > 0));
+      assert.ok(!shown(), '戦いの 間');
+      [...world.battles.values()][0].battle.pendingEnd = { outcome: 'flee' };
+      await bot.settle();
+    } else assert.ok(await until(bot, () => !s.busy));
+    assert.ok(!s.busy && !s.battleId);
+    const ask = () => { s.invuln = 0; sym.stun = 0; sym.x = s.x + 0.5; sym.y = s.y; bot.send({ t: 'touch', id }); return !!sym.busy; };
+    nushiTick(world, ms, [s], 1000);
+    assert.ok(!sym.busy && shown());
+    assert.ok(!ask(), 'すぐには たずねない');
+    for (let i = 0; i < 50; i++) nushiTick(world, ms, [s], 1000);
+    assert.ok(!ask(), '立った まま 50びょう');
+    sym.x += 5; nushiTick(world, ms, [s], 1000);
+    assert.ok(!ask(), '主だけが 離れて もどって きても、まだ');
+    if (flee) for (let i = 0; i < 12; i++) nushiTick(world, ms, [s], 1000); // 60びょう たった
+    else { s.x += 4; nushiTick(world, ms, [s], 100); s.x -= 4; } // 自分から 1回 離れた
+    bot.choice = 1;
+    assert.ok(ask(), 'また 会える');
+  }
+});
+
 test('しるし: 勝つと、いっしょに いる 家族 みんなに 1つずつ。2回目は もらえない。引っ越しコード・セーブの 読みなおしで なくならない・二重に もらえない', async () => {
   const { giveMarks } = await import('../public/js/shared/world/nushi.js');
   const A = await solo(1403), B = await solo(0, 'ミオ', A.world), n = NUSHI[2], said = [];

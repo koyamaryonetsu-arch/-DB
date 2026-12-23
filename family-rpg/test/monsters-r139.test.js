@@ -233,12 +233,12 @@ test('進化で へる 物は ない: ポケモン（レベル・石）も は�
   assert.ok(n >= 23);
 });
 
-test('進化の 画面: 次の すがたの 細かい 絵を「みまもる」の 前から たのみ、できてから（長くても 1.5びょう）見せる', async () => {
+test('進化の 画面: 次の すがたの 細かい 絵を「みまもる」の 前から たのみ、できてから 見せる（ふつうは もう できて いる。とても おそい きかいでも 9びょうまで）', async () => {
   const ask = evolveAskSteps({ key: 'm1', char: { species: 'pururin', name: 'ぷる', evolveTo: 'hane_pururin' } });
   const i = ask.findIndex((s) => s[0] === 'monReady' && s[1] === 'hane_pururin' && !s[2]);
   assert.ok(i >= 0 && i < ask.findIndex((s) => s[0] === 'choice'));
   const src = readFileSync(new URL('../public/js/shared/world/evolve.js', import.meta.url), 'utf8');
-  assert.match(src, /\['monReady', to, 1500\], \['sfx', 'sparkle'\], \['flash'\], \['showMon', to\]/);
+  assert.match(src, /\['monReady', to, 9000\], \['sfx', 'sparkle'\], \['flash'\], \['showMon', to\]/);
   // 絵を かく 人（hero-worker）が いない・できない 時も 止まらない
   const t = Date.now();
   await monReady('pururin', 1500);
