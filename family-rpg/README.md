@@ -2496,6 +2496,7 @@ npm start                 # 家族サーバー
     - データの anim をかえずに見た目だけかえた技：ギラグレイド→ギラ系（`fire_wave` の段階4）、ミナデイン→`minadein`、敬遠→`debuff`、つまみ食い→`bite`（`ANIM_OVERRIDE`・`r27Anim`）
     - スマホで重くしない：敵が多い時は1体ぶんのつぶをへらす（`dens`。2〜3体0.72・4体から0.5）。1技のつぶはだいたい250こまで。新しいつぶの名前は `r7` ではじめる（`R27_FINE`）
 - 第27回 D：仲間40ひき・馬車の経験値・リレミト／トヘロス／マモノヨセ・ひみつのダンジョンのとちゅうから
+  - **自分のキャラの通信（第137回 T）**：`self` は、前に送った時から変わっていない仲間・預かり中の魔物を `key` だけにして送る（`shared/slim-self.js`。画面が `hello` で `slim: 1` と言ったつなぎだけ。`enter` はいつも全部）
   - **仲間の上限**：`data/companions.js` の `ROSTER_MAX` 24 → **40**（第137回で **100**）。上限を見る所はみんなこの数（`party.js` の `addMonsterEntry`・酒場の `recruit`・`rollBefriend` の `info.full`、`recruit-share.js` の家族の酒場、配合は2ひき→1ぴきなので上限は見ない）。データ合わせ（`merge.js` の `mergeCompanions`）は、両方でふえた仲間を消さないので40ひきをこえることがある（今までと同じ。こえている間は新しい仲間は入らない）
     - 酒場のならび：`shared/roster-sort.js`（`sortRoster(list, 'got'|'kind'|'level')`）。`client/ui/services.js` の酒場の「酒場で待っている仲間」の見出しの下の「ならび」の行（`SORT_KEY`）。えらんだならびは `client/prefs.js` の `rosterSortPref`（localStorage `kizuna_rsort`）
     - 引っこしコード：40人だと KIZUNA-2 が LINE の1万文字をこえるので、こえる時だけ **KIZUNA-3**（`transfer.js` の `slimChar`・`unslimChar`。仲間の `id`〈`<キャラID>:<key>`〉・`species` と、空の項目〈`COMP_EMPTY` と同じ物だけ〉をはぶいて、読む時にもどす）。こえない時は今までどおり KIZUNA-2（前の版でも読める）。仲間40人でも約9千文字
