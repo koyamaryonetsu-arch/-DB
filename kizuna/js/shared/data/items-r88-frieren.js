@@ -6,7 +6,7 @@
 
 
 
-import { weapon, shield, acc, priceUp } from './items-r88-kit.js?v=fa5bfdad8296';
+import { weapon, shield, acc, priceUp } from './items-r88-kit.js?v=920969a41edb';
 
 const F = { work: 'frieren' };
 const KR = { work: 'frieren', set: 'kagami_renge' };

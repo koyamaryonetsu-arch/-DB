@@ -28,7 +28,7 @@ document.addEventListener('visibilitychange', () => net.onVisible());
 addEventListener('pageshow', () => net.onVisible());
 } else {
 net.mode = 'offline';
-const { startOffline } = await import('./offline.js?v=fa5bfdad8296');
+const { startOffline } = await import('./offline.js?v=920969a41edb');
 net.local = startOffline((msg) => net.deliver(msg));
 net.setStatus('ok');
 }

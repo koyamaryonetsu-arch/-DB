@@ -5,13 +5,13 @@
 
 
 
-import { T } from '../tiles.js?v=fa5bfdad8296';
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { parseRows16 } from './past.js?v=fa5bfdad8296';
-import { SHAFT, SHAFT_POS, HALL, HALL_POS, UNDER_POS, SHAFT_DECOR } from './c9b-rows.js?v=fa5bfdad8296';
-import { buildC9bUnder, chestOf9b } from './c9b-under.js?v=fa5bfdad8296';
-import { C9B, C9B_MAP, C9B_MAP_IDS, C9B_BOXES, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS } from './c9b-flags.js?v=fa5bfdad8296';
-import { SEA_PLACES } from './ch2.js?v=fa5bfdad8296';
+import { T } from '../tiles.js?v=920969a41edb';
+import { npc } from './npc.js?v=920969a41edb';
+import { parseRows16 } from './past.js?v=920969a41edb';
+import { SHAFT, SHAFT_POS, HALL, HALL_POS, UNDER_POS, SHAFT_DECOR } from './c9b-rows.js?v=920969a41edb';
+import { buildC9bUnder, chestOf9b } from './c9b-under.js?v=920969a41edb';
+import { C9B, C9B_MAP, C9B_MAP_IDS, C9B_BOXES, C9B_CHEST_IDS, C9B_TABLE, C9B_TRACKS } from './c9b-flags.js?v=920969a41edb';
+import { SEA_PLACES } from './ch2.js?v=920969a41edb';
 
 
 export const CH9B_MAPS = [...C9B_MAP_IDS];

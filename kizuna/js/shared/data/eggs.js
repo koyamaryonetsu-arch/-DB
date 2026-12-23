@@ -17,10 +17,10 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
-import { MONSTER_FRIENDS, rankIdx } from './companions.js?v=fa5bfdad8296';
-import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js?v=fa5bfdad8296';
-import { variantFits } from './variants.js?v=fa5bfdad8296';
+import { MONSTERS } from './monsters.js?v=920969a41edb';
+import { MONSTER_FRIENDS, rankIdx } from './companions.js?v=920969a41edb';
+import { TM_THEMES, tmMonFrom, enemyLvOf } from './treasure.js?v=920969a41edb';
+import { variantFits } from './variants.js?v=920969a41edb';
 
 
 export const EGG_STEP_MULT = 2;

@@ -27,16 +27,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js?v=fa5bfdad8296';
-import { YOBIKAKE } from './data/abilities-c11b.js?v=fa5bfdad8296';
-import { C11B_B as C11B } from './maps/c11b-flags.js?v=fa5bfdad8296';
-import { SONG } from './data/abilities-c9d.js?v=fa5bfdad8296';
-import { TERU as TERU_ID } from './data/abilities-c9b.js?v=fa5bfdad8296';
-import { TOKEI_NAGE as TOKEI_ID } from './data/abilities-c11a.js?v=fa5bfdad8296';
-import { canUse } from './ai.js?v=fa5bfdad8296';
-import { peopleOf10, someoneChooses } from './battle-c10a.js?v=fa5bfdad8296';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js?v=920969a41edb';
+import { YOBIKAKE } from './data/abilities-c11b.js?v=920969a41edb';
+import { C11B_B as C11B } from './maps/c11b-flags.js?v=920969a41edb';
+import { SONG } from './data/abilities-c9d.js?v=920969a41edb';
+import { TERU as TERU_ID } from './data/abilities-c9b.js?v=920969a41edb';
+import { TOKEI_NAGE as TOKEI_ID } from './data/abilities-c11a.js?v=920969a41edb';
+import { canUse } from './ai.js?v=920969a41edb';
+import { peopleOf10, someoneChooses } from './battle-c10a.js?v=920969a41edb';
 
 export { YOBIKAKE };
 export const SWITCH = 'm11k_switch';

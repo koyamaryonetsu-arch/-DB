@@ -10,14 +10,14 @@
 
 
 
-import { KUMOI_POS, KUMOI_ROADS, KUMOI_VANES, HANONO_POS } from '../maps/kumoi.js?v=fa5bfdad8296';
+import { KUMOI_POS, KUMOI_ROADS, KUMOI_VANES, HANONO_POS } from '../maps/kumoi.js?v=920969a41edb';
 import {
 K7, EF, JAR, GOLEM_LOST, PIT_FLAG, LIFT_FLAG, DROP_FLAG, SWITCH_WAIT, DOOR4_FLAG, LETTER_FLAG, GATHER, GATHER_FLAG,
 EARTH_FLOORS, EARTH_POS, EARTH_GOLEMS, EARTH_OUT, EARTH_REST, golemState, golemCellKind, earthMapId,
-} from '../maps/earth.js?v=fa5bfdad8296';
-import { GATHER_GIFTS } from './items-earth.js?v=fa5bfdad8296';
+} from '../maps/earth.js?v=920969a41edb';
+import { GATHER_GIFTS } from './items-earth.js?v=920969a41edb';
 
-import { soraneCastle } from './story-castle.js?v=fa5bfdad8296';
+import { soraneCastle } from './story-castle.js?v=920969a41edb';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

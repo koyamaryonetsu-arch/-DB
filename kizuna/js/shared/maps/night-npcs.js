@@ -1,9 +1,9 @@
 
 
 
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { PLACES } from './overworld.js?v=fa5bfdad8296';
-import { PORT } from './sea.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=920969a41edb';
+import { PLACES } from './overworld.js?v=920969a41edb';
+import { PORT } from './sea.js?v=920969a41edb';
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];

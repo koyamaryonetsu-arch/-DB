@@ -6,10 +6,10 @@
 
 
 
-import { C9D_MU, C9D_MUMU, C9D_TWIN, C9D_KAGE } from './monsters-c9d.js?v=fa5bfdad8296';
-import { C9D_BATTLE, C9D_TRACKS } from '../maps/c9d-flags.js?v=fa5bfdad8296';
+import { C9D_MU, C9D_MUMU, C9D_TWIN, C9D_KAGE } from './monsters-c9d.js?v=920969a41edb';
+import { C9D_BATTLE, C9D_TRACKS } from '../maps/c9d-flags.js?v=920969a41edb';
 
-import './boss-hints-c9d.js?v=fa5bfdad8296';
+import './boss-hints-c9d.js?v=920969a41edb';
 
 export const ENCOUNTERS_C9D = {
 t9d_lane: [

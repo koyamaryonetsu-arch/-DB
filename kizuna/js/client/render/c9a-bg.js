@@ -2,7 +2,7 @@
 
 
 
-import { C9B_BG, C9B_DECOS, drawC9bBg, drawC9bFloorBg } from './c9b-bg.js?v=fa5bfdad8296';
+import { C9B_BG, C9B_DECOS, drawC9bBg, drawC9bFloorBg } from './c9b-bg.js?v=920969a41edb';
 
 const BW = 256, BH = 144;
 

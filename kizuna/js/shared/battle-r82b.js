@@ -18,9 +18,9 @@
 
 
 
-import { ELEMENT_NAMES } from './data/abilities.js?v=fa5bfdad8296';
-import { weatherMult, WEATHER_UP } from './battle-weather.js?v=fa5bfdad8296';
-import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=fa5bfdad8296';
+import { ELEMENT_NAMES } from './data/abilities.js?v=920969a41edb';
+import { weatherMult, WEATHER_UP } from './battle-weather.js?v=920969a41edb';
+import { YB_TAMAGAE_ATB } from './data/abilities-r82b.js?v=920969a41edb';
 
 
 export const TAMA = {

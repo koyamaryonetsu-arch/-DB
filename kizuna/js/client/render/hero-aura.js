@@ -5,23 +5,23 @@
 
 
 
-import { AURA41B, aura41b } from './hero-r41b.js?v=fa5bfdad8296';
+import { AURA41B, aura41b } from './hero-r41b.js?v=920969a41edb';
 
-import { AURA43J, aura43j } from './hero-r43j.js?v=fa5bfdad8296';
+import { AURA43J, aura43j } from './hero-r43j.js?v=920969a41edb';
 
-import { AURA79 } from './hero-r79.js?v=fa5bfdad8296';
+import { AURA79 } from './hero-r79.js?v=920969a41edb';
 
-import { AURA84B } from './hero-r84b.js?v=fa5bfdad8296';
+import { AURA84B } from './hero-r84b.js?v=920969a41edb';
 
-import { AURA85B } from './hero-r85b.js?v=fa5bfdad8296';
+import { AURA85B } from './hero-r85b.js?v=920969a41edb';
 
-import { AURA85A } from './hero-r85a.js?v=fa5bfdad8296';
+import { AURA85A } from './hero-r85a.js?v=920969a41edb';
 
-import { AURA86B } from './hero-r86b.js?v=fa5bfdad8296';
+import { AURA86B } from './hero-r86b.js?v=920969a41edb';
 
-import { AURA86A } from './hero-r86a.js?v=fa5bfdad8296';
+import { AURA86A } from './hero-r86a.js?v=920969a41edb';
 
-import { KIZUNA_AURA } from './kizuna-art.js?v=fa5bfdad8296';
+import { KIZUNA_AURA } from './kizuna-art.js?v=920969a41edb';
 
 
 
@@ -171,7 +171,8 @@ const bob = f ? -0.5 : 0;
 const [cx, cy] = { up: [3.9, 19.2], left: [28.2, 18.4], right: [3.8, 18.4] }[dir] || [28.1, 19.2];
 const hw = 2.5, hh = 1.9;
 const X = (u) => (cx + u) * k, Y = (v) => (cy + bob + v) * k;
-const x0 = Math.round(X(-hw)), x1 = Math.round(X(hw)), y0 = Math.round(Y(-hh)), y1 = Math.round(Y(hh));
+const mx = Math.round((img.mg?.l || 0) * k), my = Math.round((img.mg?.t || 0) * k); // まわりの よはく
+const x0 = mx + Math.round(X(-hw)), x1 = mx + Math.round(X(hw)), y0 = my + Math.round(Y(-hh)), y1 = my + Math.round(Y(hh));
 for (let y = y0; y <= y1; y++) {
 for (let x = x0; x <= x1; x++) {
 const edge = x === x0 || x === x1 || y === y0 || y === y1;
@@ -259,6 +260,9 @@ if (A.flicker && hash(sx * 0.53 + f * 5.3, sy * 0.71) < A.flicker) continue;
 
 let dx = nx, dy = ny - A.up;
 const dl = Math.hypot(dx, dy);
+
+
+if (dl < 1e-6 && k >= 4) continue;
 dx /= dl; dy /= dl;
 if (dy > 0.25 || (sy > feet && dy > -0.5)) continue;
 const L = A.len * k * (0.55 + 0.6 * hash(sx * 0.37 + f * 1.7, sy * 0.21));
@@ -320,9 +324,10 @@ const BOLTS = [
 function sparks(img, filled, f, k) {
 const { w, h, rgba } = img;
 const core = new Set();
+const mg = [img.mg?.l || 0, img.mg?.t || 0]; // まわりの よはく
 for (const bolt of BOLTS[f ? 1 : 0]) {
 for (let j = 0; j + 1 < bolt.length; j++) {
-const [x0, y0] = bolt[j].map((v) => v * k), [x1, y1] = bolt[j + 1].map((v) => v * k);
+const [x0, y0] = bolt[j].map((v, a) => (v + mg[a]) * k), [x1, y1] = bolt[j + 1].map((v, a) => (v + mg[a]) * k);
 const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
 for (let s = 0; s <= n; s++) {
 const x = Math.round(x0 + ((x1 - x0) * s) / n), y = Math.round(y0 + ((y1 - y0) * s) / n);

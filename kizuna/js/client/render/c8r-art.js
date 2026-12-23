@@ -6,9 +6,9 @@
 
 
 
-import { fit, spark, bez } from './ch3-draw.js?v=fa5bfdad8296';
+import { fit, spark, bez } from './ch3-draw.js?v=920969a41edb';
 
-import { addC9aArt } from './c9a-art.js?v=fa5bfdad8296';
+import { addC9aArt } from './c9a-art.js?v=920969a41edb';
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];

@@ -5,9 +5,9 @@
 
 
 
-import { fit } from './ch3-draw.js?v=fa5bfdad8296';
+import { fit } from './ch3-draw.js?v=920969a41edb';
 
-import { addC7iArt } from './c7i-art.js?v=fa5bfdad8296';
+import { addC7iArt } from './c7i-art.js?v=920969a41edb';
 
 const EYE = ['#ffffff', '#1a1026'];
 

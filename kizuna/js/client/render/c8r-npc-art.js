@@ -4,9 +4,9 @@
 
 
 
-import { Painter } from './pixel.js?v=fa5bfdad8296';
+import { Painter } from './pixel.js?v=920969a41edb';
 
-import { C9A_NPC_LOOKS, paintC9aSpecial, C9A_SPECIALS } from './c9a-npc-art.js?v=fa5bfdad8296';
+import { C9A_NPC_LOOKS, paintC9aSpecial, C9A_SPECIALS } from './c9a-npc-art.js?v=920969a41edb';
 
 export const C8R_NPC_LOOKS = {
 c8r_gate: {

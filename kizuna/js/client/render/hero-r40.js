@@ -20,9 +20,9 @@
 
 
 
-import { mat, ramp, TH } from './hero-raster.js?v=fa5bfdad8296';
+import { mat, ramp, TH } from './hero-raster.js?v=920969a41edb';
 
-import { DRAGON_STAMP } from './crest-shapes.js?v=fa5bfdad8296';
+import { DRAGON_STAMP } from './crest-shapes.js?v=920969a41edb';
 
 export const R40_JOBS = ['ryumajin', 'neo_queen'];
 

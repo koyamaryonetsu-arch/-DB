@@ -12,11 +12,11 @@
 
 
 
-import { MONSTERS } from '../data/monsters.js?v=fa5bfdad8296';
-import { ITEMS, SLOTS } from '../data/items.js?v=fa5bfdad8296';
-import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo } from '../data/companions.js?v=fa5bfdad8296';
-import { addItem, removeItem, canEquipMonster, fullHeal } from '../stats.js?v=fa5bfdad8296';
-import { ensureCompanions, partyOf } from './party.js?v=fa5bfdad8296';
+import { MONSTERS } from '../data/monsters.js?v=920969a41edb';
+import { ITEMS, SLOTS } from '../data/items.js?v=920969a41edb';
+import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo } from '../data/companions.js?v=920969a41edb';
+import { addItem, removeItem, canEquipMonster, fullHeal } from '../stats.js?v=920969a41edb';
+import { ensureCompanions, partyOf } from './party.js?v=920969a41edb';
 
 
 export function evolvedName(name, from, to) {

@@ -3,7 +3,7 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
 
 export const ROSTER_SORTS = [
 ['got', '仲間になった順'],

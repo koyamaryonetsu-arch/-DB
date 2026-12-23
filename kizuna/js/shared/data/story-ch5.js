@@ -9,31 +9,31 @@
 
 import {
 C5, BOOK_FLAG, DOOR_FLAG, EV, LIFTS, VANES, DOOR6_FLAG, STAR_FLAGS, STARS_FLAG, TOP_FLAG, TOWER_POS, TOWER_FLOORS, towerMapId,
-} from '../maps/tower.js?v=fa5bfdad8296';
-import { PLACES } from '../maps/overworld.js?v=fa5bfdad8296';
-import { TEMPLE_OBJ } from './story-ch4-temple.js?v=fa5bfdad8296';
-import { isNightFor, advanceClock } from '../world/clock.js?v=fa5bfdad8296';
+} from '../maps/tower.js?v=920969a41edb';
+import { PLACES } from '../maps/overworld.js?v=920969a41edb';
+import { TEMPLE_OBJ } from './story-ch4-temple.js?v=920969a41edb';
+import { isNightFor, advanceClock } from '../world/clock.js?v=920969a41edb';
 
 import {
 KUMOI_STEPS, KUMOI_STORY_SCRIPTS, KUMOI_SCRIPTS, KUMOI_OBJECTIVE_TARGETS, KUMOI_OBJECTIVE_TALK, KUMOI_PROGRESS, elderKumoi,
-} from './story-kumoi.js?v=fa5bfdad8296';
-import { KUMOI_POS } from '../maps/kumoi.js?v=fa5bfdad8296';
+} from './story-kumoi.js?v=920969a41edb';
+import { KUMOI_POS } from '../maps/kumoi.js?v=920969a41edb';
 
 import {
 HOSHIYOMI_STEPS, HOSHIYOMI_STORY_SCRIPTS, HOSHIYOMI_SCRIPTS, HOSHIYOMI_OBJECTIVE_TARGETS, HOSHIYOMI_OBJECTIVE_TALK, HOSHIYOMI_PROGRESS, elderHoshiyomi,
-} from './story-hoshiyomi.js?v=fa5bfdad8296';
+} from './story-hoshiyomi.js?v=920969a41edb';
 
 import {
 EARTH_STEPS, EARTH_STORY_SCRIPTS, EARTH_SCRIPTS, EARTH_OBJECTIVE_TARGETS, EARTH_OBJECTIVE_TALK, EARTH_PROGRESS, elderEarth,
-} from './story-earth.js?v=fa5bfdad8296';
+} from './story-earth.js?v=920969a41edb';
 
 import {
 CASTLE_STEPS, CASTLE_STORY_SCRIPTS, CASTLE_SCRIPTS, CASTLE_OBJECTIVE_TARGETS, CASTLE_OBJECTIVE_TALK, CASTLE_PROGRESS,
-} from './story-castle.js?v=fa5bfdad8296';
+} from './story-castle.js?v=920969a41edb';
 
 import {
 TOP_STEPS, TOP_STORY_SCRIPTS, TOP_SCRIPTS, TOP_TOWN_LINES, TOP_OBJECTIVE_TARGETS, TOP_OBJECTIVE_TALK, TOP_PROGRESS, elderTop,
-} from './story-castle-top.js?v=fa5bfdad8296';
+} from './story-castle-top.js?v=920969a41edb';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

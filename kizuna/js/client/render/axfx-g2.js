@@ -7,11 +7,11 @@
 
 
 
-import { G2_FINE } from './axfx-g2-kit.js?v=fa5bfdad8296';
-import { AX_G2_NARUTO } from './axfx-g2-naruto.js?v=fa5bfdad8296';
-import { AX_G2_ONEPIECE } from './axfx-g2-onepiece.js?v=fa5bfdad8296';
-import { AX_G2_KEIKYU } from './axfx-g2-keikyu.js?v=fa5bfdad8296';
-import { AX_G2_BASEBALL } from './axfx-g2-baseball.js?v=fa5bfdad8296';
+import { G2_FINE } from './axfx-g2-kit.js?v=920969a41edb';
+import { AX_G2_NARUTO } from './axfx-g2-naruto.js?v=920969a41edb';
+import { AX_G2_ONEPIECE } from './axfx-g2-onepiece.js?v=920969a41edb';
+import { AX_G2_KEIKYU } from './axfx-g2-keikyu.js?v=920969a41edb';
+import { AX_G2_BASEBALL } from './axfx-g2-baseball.js?v=920969a41edb';
 
 
 

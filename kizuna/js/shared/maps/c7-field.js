@@ -8,16 +8,16 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
-import { fbm, hash2 } from '../rng.js?v=fa5bfdad8296';
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { parseRows16, wideTiles } from './past.js?v=fa5bfdad8296';
-import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=fa5bfdad8296';
-import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=fa5bfdad8296';
+import { T, TILE_INFO } from '../tiles.js?v=920969a41edb';
+import { fbm, hash2 } from '../rng.js?v=920969a41edb';
+import { npc } from './npc.js?v=920969a41edb';
+import { parseRows16, wideTiles } from './past.js?v=920969a41edb';
+import { SOUTH_PLACES, OASIS_CAMP, SOUTH_ARRIVE, PYRAMID, PYRAMID_PLAZA } from './south.js?v=920969a41edb';
+import { KINGDOM_ROWS } from './c7-kingdom-rows.js?v=920969a41edb';
 import {
 C7, ARRIVE7, C7_FIELD, PRESENT_FIELD, KINGDOM, TEMPLE_WALL, TEMPLE_DOOR, TEMPLE_YARD, GATE_BOSS, LETTER, LETTER_SIDE, c7tMapId,
-} from './c7-flags.js?v=fa5bfdad8296';
-import { c7tArrive } from './c7-temple.js?v=fa5bfdad8296';
+} from './c7-flags.js?v=920969a41edb';
+import { c7tArrive } from './c7-temple.js?v=920969a41edb';
 
 export const C7_FIELD_NAME = '千年前のコガネ地方';
 const HAM = SOUTH_PLACES.hamil;

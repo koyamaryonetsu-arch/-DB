@@ -9,7 +9,7 @@
 
 
 
-import { C11A_CON } from '../maps/c11a-flags.js?v=fa5bfdad8296';
+import { C11A_CON } from '../maps/c11a-flags.js?v=920969a41edb';
 
 export const CON_RULE = { basic: 'basic', arrow: 'arrow', twin: 'twin' };
 

@@ -4,44 +4,44 @@
 
 
 
-import { Painter } from './pixel.js?v=fa5bfdad8296';
+import { Painter } from './pixel.js?v=920969a41edb';
 
-import { C9B_NPC_LOOKS, paintC9bSpecial, C9B_SPECIALS } from './c9b-npc-art.js?v=fa5bfdad8296';
+import { C9B_NPC_LOOKS, paintC9bSpecial, C9B_SPECIALS } from './c9b-npc-art.js?v=920969a41edb';
 
-import { paintC9cSpecial, C9C_SPECIALS } from './c9c-npc-art.js?v=fa5bfdad8296';
+import { paintC9cSpecial, C9C_SPECIALS } from './c9c-npc-art.js?v=920969a41edb';
 
-import { paintC9dSpecial, C9D_SPECIALS } from './c9d-npc-art.js?v=fa5bfdad8296';
+import { paintC9dSpecial, C9D_SPECIALS } from './c9d-npc-art.js?v=920969a41edb';
 
-import { paintC10aSpecial, C10A_SPECIALS } from './c10a-npc-art.js?v=fa5bfdad8296';
+import { paintC10aSpecial, C10A_SPECIALS } from './c10a-npc-art.js?v=920969a41edb';
 
-import { paintC10bSpecial, C10B_SPECIALS } from './c10b-npc-art.js?v=fa5bfdad8296';
-import { paintC10cSpecial, C10C_SPECIALS } from './c10c-npc-art.js?v=fa5bfdad8296';
+import { paintC10bSpecial, C10B_SPECIALS } from './c10b-npc-art.js?v=920969a41edb';
+import { paintC10cSpecial, C10C_SPECIALS } from './c10c-npc-art.js?v=920969a41edb';
 
-import { paintC10dSpecial, C10D_SPECIALS } from './c10d-npc-art.js?v=fa5bfdad8296';
+import { paintC10dSpecial, C10D_SPECIALS } from './c10d-npc-art.js?v=920969a41edb';
 
-import { paintC11aSpecial, C11A_SPECIALS, C11A_NPC_LOOKS } from './c11a-npc-art.js?v=fa5bfdad8296';
+import { paintC11aSpecial, C11A_SPECIALS, C11A_NPC_LOOKS } from './c11a-npc-art.js?v=920969a41edb';
 
-import { paintC11bSpecial, C11B_SPECIALS, C11B_NPC_LOOKS } from './c11b-npc-art.js?v=fa5bfdad8296';
+import { paintC11bSpecial, C11B_SPECIALS, C11B_NPC_LOOKS } from './c11b-npc-art.js?v=920969a41edb';
 
-import { paintC11cSpecial, C11C_SPECIALS } from './c11c-npc-art.js?v=fa5bfdad8296';
+import { paintC11cSpecial, C11C_SPECIALS } from './c11c-npc-art.js?v=920969a41edb';
 
-import { paintC11dSpecial, C11D_SPECIALS } from './c11d-npc-art.js?v=fa5bfdad8296';
+import { paintC11dSpecial, C11D_SPECIALS } from './c11d-npc-art.js?v=920969a41edb';
 
-import { paintC12aSpecial, C12A_SPECIALS, C12A_NPC_LOOKS } from './c12a-npc-art.js?v=fa5bfdad8296';
+import { paintC12aSpecial, C12A_SPECIALS, C12A_NPC_LOOKS } from './c12a-npc-art.js?v=920969a41edb';
 
-import { paintC12bSpecial, C12B_SPECIALS, C12B_NPC_LOOKS } from './c12b-npc-art.js?v=fa5bfdad8296';
+import { paintC12bSpecial, C12B_SPECIALS, C12B_NPC_LOOKS } from './c12b-npc-art.js?v=920969a41edb';
 
-import { paintC12cSpecial, C12C_SPECIALS, C12C_NPC_LOOKS } from './c12c-npc-art.js?v=fa5bfdad8296';
+import { paintC12cSpecial, C12C_SPECIALS, C12C_NPC_LOOKS } from './c12c-npc-art.js?v=920969a41edb';
 
-import { paintC12dSpecial, C12D_SPECIALS, C12D_NPC_LOOKS } from './c12d-npc-art.js?v=fa5bfdad8296';
+import { paintC12dSpecial, C12D_SPECIALS, C12D_NPC_LOOKS } from './c12d-npc-art.js?v=920969a41edb';
 
-import { paintC13aSpecial, C13A_SPECIALS, C13A_NPC_LOOKS } from './c13a-npc-art.js?v=fa5bfdad8296';
+import { paintC13aSpecial, C13A_SPECIALS, C13A_NPC_LOOKS } from './c13a-npc-art.js?v=920969a41edb';
 
-import { paintC13bSpecial, C13B_SPECIALS, C13B_NPC_LOOKS } from './c13b-npc-art.js?v=fa5bfdad8296';
+import { paintC13bSpecial, C13B_SPECIALS, C13B_NPC_LOOKS } from './c13b-npc-art.js?v=920969a41edb';
 
-import { paintC13cSpecial, C13C_SPECIALS, C13C_NPC_LOOKS } from './c13c-npc-art.js?v=fa5bfdad8296';
+import { paintC13cSpecial, C13C_SPECIALS, C13C_NPC_LOOKS } from './c13c-npc-art.js?v=920969a41edb';
 
-import { paintC13dSpecial, C13D_SPECIALS, C13D_NPC_LOOKS } from './c13d-npc-art.js?v=fa5bfdad8296';
+import { paintC13dSpecial, C13D_SPECIALS, C13D_NPC_LOOKS } from './c13d-npc-art.js?v=920969a41edb';
 
 export const C9A_NPC_LOOKS = {
 c9a_gard: { hair: 3, hairStyle: 'short', skin: 1, outfit: 'armor', cloth: '#7a5a3a' },

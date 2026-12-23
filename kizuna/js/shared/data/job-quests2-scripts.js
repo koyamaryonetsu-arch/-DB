@@ -9,13 +9,13 @@
 
 
 
-import { S, N } from './fq-common.js?v=fa5bfdad8296';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=fa5bfdad8296';
+import { S, N } from './fq-common.js?v=920969a41edb';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=920969a41edb';
 import {
 F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSteps, bossSpot,
 at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob, bossCome, koBoss, koEnd,
-} from './jq-kit.js?v=fa5bfdad8296';
-import { POL_TRAIL, KID_FOUND } from '../maps/job-quests2.js?v=fa5bfdad8296';
+} from './jq-kit.js?v=920969a41edb';
+import { POL_TRAIL, KID_FOUND } from '../maps/job-quests2.js?v=920969a41edb';
 
 
 const leftOf = (x, q, names) => q.clues.map((c, i) => (!x.flag(F(q, c.k)) ? names[i] : null)).filter(Boolean);

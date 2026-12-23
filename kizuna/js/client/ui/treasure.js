@@ -1,12 +1,12 @@
 
-import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=fa5bfdad8296';
-import { MAPS, tileAt } from '../../shared/maps/index.js?v=fa5bfdad8296';
-import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
-import { hash2 } from '../../shared/rng.js?v=fa5bfdad8296';
-import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js?v=fa5bfdad8296';
-import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=fa5bfdad8296';
-import { MONSTERS } from '../../shared/data/monsters.js?v=fa5bfdad8296';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=fa5bfdad8296';
+import { el, ListMenu, confirmBox, esc, toast } from './dom.js?v=920969a41edb';
+import { MAPS, tileAt } from '../../shared/maps/index.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=920969a41edb';
+import { hash2 } from '../../shared/rng.js?v=920969a41edb';
+import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js?v=920969a41edb';
+import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js?v=920969a41edb';
+import { MONSTERS } from '../../shared/data/monsters.js?v=920969a41edb';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=920969a41edb';
 
 
 

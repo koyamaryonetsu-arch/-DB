@@ -6,7 +6,7 @@
 
 
 
-import { HeroCanvas } from './hero-raster.js?v=fa5bfdad8296';
+import { HeroCanvas } from './hero-raster.js?v=920969a41edb';
 
 
 const rad = (d) => (d * Math.PI) / 180;

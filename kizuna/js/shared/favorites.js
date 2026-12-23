@@ -18,11 +18,11 @@
 
 
 
-import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=fa5bfdad8296';
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
-import { skillStdPower, skillStdMp, favSection } from './skill-sort.js?v=fa5bfdad8296';
-import { effectTab } from './skill-tabs.js?v=fa5bfdad8296';
-import { skillSupersedes, lineTops } from './skill-line.js?v=fa5bfdad8296';
+import { ABILITIES, abilityRole, ELEMENT_ORDER } from './data/abilities.js?v=920969a41edb';
+import { JOBS } from './data/jobs.js?v=920969a41edb';
+import { skillStdPower, skillStdMp, favSection } from './skill-sort.js?v=920969a41edb';
+import { effectTab } from './skill-tabs.js?v=920969a41edb';
+import { skillSupersedes, lineTops } from './skill-line.js?v=920969a41edb';
 
 
 export const FAV_MAX = 16;

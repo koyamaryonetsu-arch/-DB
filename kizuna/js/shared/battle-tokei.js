@@ -10,12 +10,12 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { CARILLON } from './data/monsters-tokei.js?v=fa5bfdad8296';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { CARILLON } from './data/monsters-tokei.js?v=920969a41edb';
 
-import { atbRate } from './battle.js?v=fa5bfdad8296';
-import { canUse } from './ai.js?v=fa5bfdad8296';
+import { atbRate } from './battle.js?v=920969a41edb';
+import { canUse } from './ai.js?v=920969a41edb';
 
 export { CARILLON };
 export const BELL = 'm6t_cr_bell';

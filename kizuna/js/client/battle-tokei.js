@@ -3,7 +3,7 @@
 
 
 
-import { kindOf } from './battle-tokei6.js?v=fa5bfdad8296';
+import { kindOf } from './battle-tokei6.js?v=920969a41edb';
 const CARILLON = 'carillon';
 
 export const TOKEI_SCREEN_ANIMS = ['a6t_bell', 'a6t_cspin', 'a6t_chime'];

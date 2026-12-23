@@ -2,9 +2,9 @@
 
 
 
-import { Painter } from './pixel.js?v=fa5bfdad8296';
+import { Painter } from './pixel.js?v=920969a41edb';
 
-import { C7I_NPC_LOOKS, paintC7iSpecial, C7I_SPECIALS } from './c7i-npc-art.js?v=fa5bfdad8296';
+import { C7I_NPC_LOOKS, paintC7iSpecial, C7I_SPECIALS } from './c7i-npc-art.js?v=920969a41edb';
 
 const person = (o) => o;
 export const C7S_NPC_LOOKS = {

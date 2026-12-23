@@ -1,5 +1,5 @@
 
-import { rnd } from './axkit.js?v=fa5bfdad8296';
+import { rnd } from './axkit.js?v=920969a41edb';
 
 
 export function add(c, kind, o) {

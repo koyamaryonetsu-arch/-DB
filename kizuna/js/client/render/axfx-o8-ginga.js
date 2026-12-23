@@ -1,7 +1,7 @@
 
 
 
-import { prop, text, dome, galaxy, hands, above, sky, per, partyTop, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=fa5bfdad8296';
+import { prop, text, dome, galaxy, hands, above, sky, per, partyTop, hitFx, allyGlow, bigShake, rnd } from './axfx-o8-kit.js?v=920969a41edb';
 
 const PURP = '#c8a8ff', VIO = '#7a5ae0', PINK = '#ff9ad8', SKY = '#7ad8ff', W = '#ffffff', YEL = '#ffe680', GRN = '#7dffb0';
 const STARS = [W, YEL, PINK, SKY];

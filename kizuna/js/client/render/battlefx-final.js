@@ -1,7 +1,7 @@
 
 
 
-import { ELEMENT_FX } from './battlefx-r27.js?v=fa5bfdad8296';
+import { ELEMENT_FX } from './battlefx-r27.js?v=920969a41edb';
 
 const NIGHT = ['#14101e', '#2e1e48', '#8a5ae0', '#e6d8ff'];
 const VOID = ['#030208', '#141228', '#36305e', '#7ad8ff'];

@@ -8,13 +8,13 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
+import { MAPS } from '../maps/index.js?v=920969a41edb';
 import {
 C10A_RED, C10A_MAP, C10A_RED_MAPS, C10A_RUN_MAPS, C10A_LAVA_MS, C10A_LAVA_SLOW_MS, C10A_LAVA_SLOW_AFTER, lavaStageOfGap,
-} from '../maps/c10a-flags.js?v=fa5bfdad8296';
-import { C10A_POS, CRATER_STAIRS10A } from '../maps/c10a-rows.js?v=fa5bfdad8296';
-import { partyOf } from './party.js?v=fa5bfdad8296';
-import { runScript } from './scripts.js?v=fa5bfdad8296';
+} from '../maps/c10a-flags.js?v=920969a41edb';
+import { C10A_POS, CRATER_STAIRS10A } from '../maps/c10a-rows.js?v=920969a41edb';
+import { partyOf } from './party.js?v=920969a41edb';
+import { runScript } from './scripts.js?v=920969a41edb';
 
 const RUN = C10A_RED.run;
 

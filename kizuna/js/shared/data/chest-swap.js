@@ -12,9 +12,9 @@
 
 
 
-import { ITEMS, sellPrice } from './items.js?v=fa5bfdad8296';
-import { ORB_PLACES } from './gacha-r88.js?v=fa5bfdad8296';
-import { DB_PLACES } from './shenron-r88.js?v=fa5bfdad8296';
+import { ITEMS, sellPrice } from './items.js?v=920969a41edb';
+import { ORB_PLACES } from './gacha-r88.js?v=920969a41edb';
+import { DB_PLACES } from './shenron-r88.js?v=920969a41edb';
 
 export const GEAR_TYPES = ['weapon', 'armor', 'shield', 'head', 'acc'];
 

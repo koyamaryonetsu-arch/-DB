@@ -3,10 +3,10 @@
 
 
 
-import { el, ListMenu, esc } from './dom.js?v=fa5bfdad8296';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=fa5bfdad8296';
-import { hash2 } from '../../shared/rng.js?v=fa5bfdad8296';
-import { eggName, eggRarLabel, eggWords, eggStage, EGG_WARM_MAX } from '../../shared/data/eggs.js?v=fa5bfdad8296';
+import { el, ListMenu, esc } from './dom.js?v=920969a41edb';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=920969a41edb';
+import { hash2 } from '../../shared/rng.js?v=920969a41edb';
+import { eggName, eggRarLabel, eggWords, eggStage, EGG_WARM_MAX } from '../../shared/data/eggs.js?v=920969a41edb';
 
 const CSS = `
 .egg-view { width: min(92vw, 400px); z-index: 5; background: var(--win-solid); align-items: center; gap: 0.4em; }

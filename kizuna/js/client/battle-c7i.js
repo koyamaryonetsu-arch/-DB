@@ -6,12 +6,12 @@
 
 
 
-import { C7_WITCH, C7_SHADOW } from '../shared/data/monsters-c7i.js?v=fa5bfdad8296';
-import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
-import { el } from './ui/dom.js?v=fa5bfdad8296';
+import { C7_WITCH, C7_SHADOW } from '../shared/data/monsters-c7i.js?v=920969a41edb';
+import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { el } from './ui/dom.js?v=920969a41edb';
 
 
-import { C8A_OWN_TELE, c8aSprite, c8aDraw, c8aPresent } from './battle-c8a.js?v=fa5bfdad8296';
+import { C8A_OWN_TELE, c8aSprite, c8aDraw, c8aPresent } from './battle-c8a.js?v=920969a41edb';
 
 
 export const C7I_OWN_TELE = [C7_WITCH, C7_SHADOW, ...C8A_OWN_TELE];

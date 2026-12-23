@@ -4,8 +4,8 @@
 
 
 
-import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=fa5bfdad8296';
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
+import { ITEMS, SLOTS, baseItemId } from './data/items.js?v=920969a41edb';
+import { JOBS } from './data/jobs.js?v=920969a41edb';
 
 const worn = (char) => SLOTS.map((sl) => ITEMS[baseItemId(char?.equip?.[sl])]).filter(Boolean);
 

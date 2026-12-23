@@ -16,9 +16,9 @@
 
 
 
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { openSpot } from './labyrinth.js?v=fa5bfdad8296';
-import { C9B, C9B_MAP } from './c9b-flags.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=920969a41edb';
+import { openSpot } from './labyrinth.js?v=920969a41edb';
+import { C9B, C9B_MAP } from './c9b-flags.js?v=920969a41edb';
 
 
 

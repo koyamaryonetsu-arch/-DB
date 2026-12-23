@@ -20,9 +20,9 @@
 
 
 
-import { C9A_TOOLS, C9A_TRIO_THEME } from './audio-c9a.js?v=fa5bfdad8296';
-import { C9C_TOOLS } from './audio-c9c.js?v=fa5bfdad8296';
-import { ALGOL_HEAD } from './audio-c10c.js?v=fa5bfdad8296';
+import { C9A_TOOLS, C9A_TRIO_THEME } from './audio-c9a.js?v=920969a41edb';
+import { C9C_TOOLS } from './audio-c9c.js?v=920969a41edb';
+import { ALGOL_HEAD } from './audio-c10c.js?v=920969a41edb';
 
 const { SHARP, FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 const { shift } = C9C_TOOLS;

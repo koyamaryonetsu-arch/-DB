@@ -2,7 +2,7 @@
 
 
 
-import { fallenAllies } from './battle-phantom-a.js?v=fa5bfdad8296';
+import { fallenAllies } from './battle-phantom-a.js?v=920969a41edb';
 
 
 export const HOKAGE_AI = { bunshin: 0.5, sig: 0.4, rendan: 0.6, rasen: 0.4, many: 0.4, will: 0.8 };

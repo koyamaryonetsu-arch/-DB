@@ -26,9 +26,9 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { mpCost, weaponOk } from './stats.js?v=fa5bfdad8296';
+import { JOBS } from './data/jobs.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { mpCost, weaponOk } from './stats.js?v=920969a41edb';
 
 export const R85A_LINE = ['tabi_madoshi', 'lina', 'doramata'];
 

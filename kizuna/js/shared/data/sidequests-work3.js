@@ -14,12 +14,12 @@
 
 
 
-import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=fa5bfdad8296';
-import { rewardSteps } from './sidequests-work2.js?v=fa5bfdad8296';
+import { S, N, proOf, need, cnt, firstMissing } from './fq-common.js?v=920969a41edb';
+import { rewardSteps } from './sidequests-work2.js?v=920969a41edb';
 import {
 WQ3, WQ3_OPEN, VOTE_VOICES, VOTE_PLANS, FEAST_GUESTS, FEAST_DISHES, DORA_VOICES, DORA_TOOLS, FIRE_VOICES, FIRE_STEPS,
 FLOWER_VOICES, FLOWER_SPELLS, KAPPA_VOICES, KAPPA_TIPS,
-} from '../maps/work-quests3.js?v=fa5bfdad8296';
+} from '../maps/work-quests3.js?v=920969a41edb';
 
 const all = (x, list) => list.every((k) => x.flag(k));
 const nOf = (x, list) => list.filter((k) => x.flag(k)).length;

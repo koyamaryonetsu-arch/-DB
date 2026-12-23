@@ -3,32 +3,32 @@
 
 
 
-import * as THREE from '../../../vendor/three.min.js?v=fa5bfdad8296';
-import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
-import { effectiveTile } from '../../shared/maps/index.js?v=fa5bfdad8296';
-import { pyramidLevel } from '../../shared/maps/south.js?v=fa5bfdad8296';
-import { hash2, valueNoise } from '../../shared/rng.js?v=fa5bfdad8296';
+import * as THREE from '../../../vendor/three.min.js?v=920969a41edb';
+import { T } from '../../shared/tiles.js?v=920969a41edb';
+import { effectiveTile } from '../../shared/maps/index.js?v=920969a41edb';
+import { pyramidLevel } from '../../shared/maps/south.js?v=920969a41edb';
+import { hash2, valueNoise } from '../../shared/rng.js?v=920969a41edb';
 import {
 Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
-} from './tex3d.js?v=fa5bfdad8296';
-import { tileCanvas } from './tiles.js?v=fa5bfdad8296';
-import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js?v=fa5bfdad8296';
+} from './tex3d.js?v=920969a41edb';
+import { tileCanvas } from './tiles.js?v=920969a41edb';
+import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js?v=920969a41edb';
 
-import { whirlCanvas } from './tiles-duna.js?v=fa5bfdad8296';
+import { whirlCanvas } from './tiles-duna.js?v=920969a41edb';
 
-import { TEMPLE_LIQUIDS, TEMPLE_FLOOR_H, templeBlockSpec, waterMirrorCanvas, MIRROR_W, MIRROR_H, WATER_MIRROR_FRAMES } from './tiles-temple.js?v=fa5bfdad8296';
-import { labBlockSpec } from './tiles-lab.js?v=fa5bfdad8296';
-import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js?v=fa5bfdad8296';
-import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js?v=fa5bfdad8296';
-import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js?v=fa5bfdad8296';
-import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js?v=fa5bfdad8296';
-import { CASTLE_FLOOR_H } from './tiles-castle.js?v=fa5bfdad8296';
-import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js?v=fa5bfdad8296';
-import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js?v=fa5bfdad8296';
-import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js?v=fa5bfdad8296';
-import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js?v=fa5bfdad8296';
+import { TEMPLE_LIQUIDS, TEMPLE_FLOOR_H, templeBlockSpec, waterMirrorCanvas, MIRROR_W, MIRROR_H, WATER_MIRROR_FRAMES } from './tiles-temple.js?v=920969a41edb';
+import { labBlockSpec } from './tiles-lab.js?v=920969a41edb';
+import { towerBlockSpec, TOWER_FLOOR_H } from './tiles-tower.js?v=920969a41edb';
+import { kumoiBlockSpec, KUMOI_FLOOR_H, KUMOI_LIQUIDS, CLOUD_OUTSIDE } from './tiles-kumoi.js?v=920969a41edb';
+import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js?v=920969a41edb';
+import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js?v=920969a41edb';
+import { CASTLE_FLOOR_H } from './tiles-castle.js?v=920969a41edb';
+import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js?v=920969a41edb';
+import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js?v=920969a41edb';
+import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js?v=920969a41edb';
+import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js?v=920969a41edb';
 
-import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js?v=fa5bfdad8296';
+import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js?v=920969a41edb';
 
 const PITCH = 55 * Math.PI / 180;
 const SIN = Math.sin(PITCH), COS = Math.cos(PITCH);
@@ -167,7 +167,7 @@ return FLOOR;
 
 const texCache = new WeakMap();
 const flipCache = new WeakMap();
-const ghostCache = new WeakMap();
+const LINEAR = 1006; // THREE.LinearFilter
 const GREATER_DEPTH = 6; // THREE.GreaterDepth: うしろに かくれた ところ だけ かく
 
 export class Field3D {
@@ -184,7 +184,6 @@ constructor(field, canvas) {
 this.field = field;
 this.canvas = canvas;
 this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 this.scene = new THREE.Scene();
 this.camera = new THREE.PerspectiveCamera(FOV, 1, 1, 300);
@@ -197,7 +196,7 @@ this.gateSig = '';
 this.time = 0;
 this.lost = false;
 canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; });
-canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.mapId = null; });
+canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.mapId = null; field.heroes.clear(); });
 this.shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.26, depthWrite: false });
 const sg = new THREE.CircleGeometry(0.3, 10);
 sg.rotateX(-Math.PI / 2);
@@ -221,9 +220,14 @@ this.renderer.dispose();
 
 resize() {
 const w = innerWidth, h = innerHeight;
+
+
+const ratio = this.field.heroes.pixelRatio(w, h);
+if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio);
 this.renderer.setSize(w, h);
 this.camera.aspect = w / h;
 const halfV = Math.max((12 / 2) / this.camera.aspect, (14 * SIN) / 2);
+this.field.heroes.setDotPx((h / (2 * halfV)) * ratio / 16);
 this.dist = halfV / Math.tan((FOV / 2) * Math.PI / 180);
 this.camera.updateProjectionMatrix();
 this.W = w;
@@ -239,17 +243,38 @@ this.scene.fog.far = this.dist + (dark ? 14 : 34);
 }
 
 tex(canvas) {
+if (canvas.ax !== undefined) return this.heroTex(canvas);
 let t = texCache.get(canvas);
 if (!t) {
 t = new THREE.CanvasTexture(canvas);
 t.magFilter = THREE.NearestFilter;
 
-const fine = (canvas.res || 1) >= 3;
+const fine = (canvas.res || 1) >= 3 && (canvas.res || 1) < 8;
 t.minFilter = fine ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter;
 t.generateMipmaps = fine;
+if (canvas.res >= 8) t.magFilter = t.minFilter = LINEAR; // 人を のせた 乗り物・竜（res 8。heroTex と おなじ）
 t.colorSpace = THREE.SRGBColorSpace;
 texCache.set(canvas, t);
+canvas.dropTex = () => { texCache.delete(canvas); t.dispose(); }; // おぼえがき（render/rider.js）が すてる とき
 }
+return t;
+}
+
+
+
+heroTex(f) {
+if (f.tex) return f.tex;
+const t = new THREE.CanvasTexture({ data: f.rgba, width: f.width, height: f.height });
+t.isDataTexture = true; // キャンバスでは なく 画素の ならび（vendor の three には DataTexture を 入れて いない）
+t.flipY = true;
+t.colorSpace = THREE.SRGBColorSpace;
+
+t.magFilter = f.res >= 8 ? LINEAR : THREE.NearestFilter;
+t.minFilter = LINEAR;
+t.generateMipmaps = false;
+t.onUpdate = () => { t.onUpdate = null; t.image = { data: null, width: f.width, height: f.height }; f.rgba = null; };
+t.needsUpdate = true;
+f.tex = t;
 return t;
 }
 
@@ -988,6 +1013,8 @@ if (st.puff.map !== pf) st.puff.map = pf;
 for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
 }
 this.updateSprites();
+const fresh = this.field.heroes.takeFresh();
+if (fresh) this.renderer.initTexture(this.heroTex(fresh));
 this.renderer.render(this.scene, cam);
 }
 
@@ -1030,7 +1057,8 @@ const k = e.scale || 1;
 
 const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
 sp.scale.set(lw * k / 16, lh * k / 16, 1);
-sp.center.set(0.5, (e.anchor ?? 3) / lh);
+if (canvas.ax !== undefined) sp.center.set(canvas.ax / lw, 1 - canvas.ay / lh);
+else sp.center.set(0.5, (e.anchor ?? 3) / lh);
 
 const base = this.tmp.set(e.x, this.floorAt(e.x, e.y) + (e.lift || 0), e.y);
 const dir = this.camera.position.clone().sub(base).normalize();
@@ -1044,14 +1072,13 @@ used.add(gk);
 let gs = this.sprites.get(gk);
 if (!gs) {
 gs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.5, transparent: true, opacity: 0.55, depthWrite: false, depthFunc: GREATER_DEPTH, fog: false }));
+flatColor(gs.material, e.ghost);
 gs.renderOrder = 10;
 this.sprites.set(gk, gs);
 this.scene.add(gs);
 }
-let gc = ghostCache.get(canvas);
-if (!gc) { gc = whiteCopy(canvas, e.ghost); ghostCache.set(canvas, gc); }
-const gm = this.tex(gc);
-if (gs.material.map !== gm) gs.material.map = gm;
+
+if (gs.material.map !== map) gs.material.map = map;
 gs.scale.copy(sp.scale);
 gs.center.copy(sp.center);
 gs.position.copy(sp.position);
@@ -1092,6 +1119,15 @@ tilePx(x, y) {
 const a = this.project(x, y), b = this.project(x + 1, y);
 return Math.hypot(b.x - a.x, b.y - a.y);
 }
+}
+
+
+function flatColor(mat, color) {
+mat.color.set(color);
+mat.onBeforeCompile = (sh) => {
+sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb = diffuse;');
+};
+mat.customProgramCacheKey = () => 'kizuna-flat';
 }
 
 

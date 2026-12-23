@@ -4,11 +4,11 @@
 
 
 
-import { HIRAMEKI } from './hirameki.js?v=fa5bfdad8296';
-import { ABILITIES } from './abilities.js?v=fa5bfdad8296';
-import { learnedAbilities, hiraAllowed, hiraProgress } from '../stats.js?v=fa5bfdad8296';
-import { abilityLabel } from '../ability-label.js?v=fa5bfdad8296';
-import { hiraHowText } from '../world/family-board.js?v=fa5bfdad8296';
+import { HIRAMEKI } from './hirameki.js?v=920969a41edb';
+import { ABILITIES } from './abilities.js?v=920969a41edb';
+import { learnedAbilities, hiraAllowed, hiraProgress } from '../stats.js?v=920969a41edb';
+import { abilityLabel } from '../ability-label.js?v=920969a41edb';
+import { hiraHowText } from '../world/family-board.js?v=920969a41edb';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -56,7 +56,7 @@ const s = run.init;
 const r = await run.flush();
 if (r.aborted) return 'abort';
 
-const { startFixedBattle } = await import('../world/battles.js?v=fa5bfdad8296');
+const { startFixedBattle } = await import('../world/battles.js?v=920969a41edb');
 const p = w.parties?.get(s.partyId);
 const keep = p ? { supports: p.supports, guests: p.guests } : null;
 if (p) { p.supports = []; p.guests = []; }

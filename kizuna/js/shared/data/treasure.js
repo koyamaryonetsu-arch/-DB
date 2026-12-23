@@ -13,23 +13,23 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
-import { ITEMS, SLOTS } from './items.js?v=fa5bfdad8296';
-import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=fa5bfdad8296';
-import { makeRng } from '../rng.js?v=fa5bfdad8296';
-import { REWARD_GOLD_RATE } from './difficulty.js?v=fa5bfdad8296';
-import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=fa5bfdad8296';
-import { curveK } from './tm-curve.js?v=fa5bfdad8296';
+import { MONSTERS } from './monsters.js?v=920969a41edb';
+import { ITEMS, SLOTS } from './items.js?v=920969a41edb';
+import { ENCOUNTER_TABLES, ZONE_BG } from './encounters.js?v=920969a41edb';
+import { makeRng } from '../rng.js?v=920969a41edb';
+import { REWARD_GOLD_RATE } from './difficulty.js?v=920969a41edb';
+import { tmGearRank, pickTmGear, luckyShoesRate, LUCKY_SHOES, TM_RARE_LV_CAP } from './rare-loot.js?v=920969a41edb';
+import { curveK } from './tm-curve.js?v=920969a41edb';
 
-import { r88TmLoot } from './gacha-r88.js?v=fa5bfdad8296';
+import { r88TmLoot } from './gacha-r88.js?v=920969a41edb';
 
-import { TM_THEME_DEFS } from './tm-themes.js?v=fa5bfdad8296';
-import { registerVariant } from './variants.js?v=fa5bfdad8296';
-import { C7I_MINIONS } from './monsters-c7i.js?v=fa5bfdad8296';
-import { C8A_MINIONS } from './monsters-c8a.js?v=fa5bfdad8296';
-import { C8B_MINIONS } from './monsters-c8b.js?v=fa5bfdad8296';
-import { C8C_MINIONS } from './monsters-c8c.js?v=fa5bfdad8296';
-import { C8R_MINIONS } from './monsters-c8r.js?v=fa5bfdad8296';
+import { TM_THEME_DEFS } from './tm-themes.js?v=920969a41edb';
+import { registerVariant } from './variants.js?v=920969a41edb';
+import { C7I_MINIONS } from './monsters-c7i.js?v=920969a41edb';
+import { C8A_MINIONS } from './monsters-c8a.js?v=920969a41edb';
+import { C8B_MINIONS } from './monsters-c8b.js?v=920969a41edb';
+import { C8C_MINIONS } from './monsters-c8c.js?v=920969a41edb';
+import { C8R_MINIONS } from './monsters-c8r.js?v=920969a41edb';
 
 
 export const TM_MAX = 99;

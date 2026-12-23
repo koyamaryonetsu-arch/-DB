@@ -12,14 +12,14 @@
 
 
 
-import { MAPS, canStand, standSpot } from '../maps/index.js?v=fa5bfdad8296';
-import { computeStats, fullHeal } from '../stats.js?v=fa5bfdad8296';
-import { partyOf } from './party.js?v=fa5bfdad8296';
-import { wagonChars } from './wagon.js?v=fa5bfdad8296';
+import { MAPS, canStand, standSpot } from '../maps/index.js?v=920969a41edb';
+import { computeStats, fullHeal } from '../stats.js?v=920969a41edb';
+import { partyOf } from './party.js?v=920969a41edb';
+import { wagonChars } from './wagon.js?v=920969a41edb';
 import {
 C10D_GATES, C10D_WELLS, C10D_MAP, C10D_MAP_IDS, C10D_STAIR_MAPS, C10D_BLESS, C10D_BLESS_NAMES, C10D_REFILL_LOSSES, C10D_POWER_KEY,
-} from '../maps/c10d-flags.js?v=fa5bfdad8296';
-import { STAIR1_POS, STAIR2_POS, STAIR3_POS, SUMMIT_POS } from '../maps/c10d-rows.js?v=fa5bfdad8296';
+} from '../maps/c10d-flags.js?v=920969a41edb';
+import { STAIR1_POS, STAIR2_POS, STAIR3_POS, SUMMIT_POS } from '../maps/c10d-rows.js?v=920969a41edb';
 
 
 const POS = { [C10D_MAP.stair1]: STAIR1_POS, [C10D_MAP.stair2]: STAIR2_POS, [C10D_MAP.stair3]: STAIR3_POS };

@@ -6,7 +6,7 @@
 
 
 
-import { C7_WITCH, C7_THORN, C7_SHADOW } from './monsters-c7i.js?v=fa5bfdad8296';
+import { C7_WITCH, C7_THORN, C7_SHADOW } from './monsters-c7i.js?v=920969a41edb';
 
 export const ENCOUNTERS_C7I = {
 t7_snow: [

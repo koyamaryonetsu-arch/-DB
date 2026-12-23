@@ -8,88 +8,88 @@
 
 
 
-import { ITEMS_CH2 } from './items-ch2.js?v=fa5bfdad8296';
-import { ITEMS_TM } from './items-tm.js?v=fa5bfdad8296';
-import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js?v=fa5bfdad8296';
-import { SKY_ITEMS, SKY_ITEM_KANA } from './sky.js?v=fa5bfdad8296';
-import { ITEMS_FORGE, FORGE_KANA, addUpgradeItems } from './items-forge.js?v=fa5bfdad8296';
-import { ITEMS_CASINO, CASINO_KANA } from './items-casino.js?v=fa5bfdad8296';
-import { RARE_ITEMS, RARE_ITEM_KANA } from './monsters-rare.js?v=fa5bfdad8296';
-import { ESCAPE_ITEMS, ESCAPE_KANA } from './escape.js?v=fa5bfdad8296';
-import { ITEMS_CH3, CH3_ITEM_KANA } from './items-ch3.js?v=fa5bfdad8296';
-import { ITEMS_CH4, CH4_ITEM_KANA } from './items-ch4.js?v=fa5bfdad8296';
-import { ITEMS_TEMPLE, TEMPLE_ITEM_KANA } from './items-temple.js?v=fa5bfdad8296';
-import { ITEMS_LAB, LAB_ITEM_KANA } from './items-lab.js?v=fa5bfdad8296';
-import { ITEMS_TOWER, TOWER_ITEM_KANA } from './items-tower.js?v=fa5bfdad8296';
-import { ITEMS_KUMOI, KUMOI_ITEM_KANA } from './items-kumoi.js?v=fa5bfdad8296';
-import { ITEMS_HOSHIYOMI, HOSHIYOMI_ITEM_KANA } from './items-hoshiyomi.js?v=fa5bfdad8296';
-import { ITEMS_EARTH, EARTH_ITEM_KANA } from './items-earth.js?v=fa5bfdad8296';
-import { ITEMS_FINAL, FINAL_ITEM_KANA } from './items-final.js?v=fa5bfdad8296';
-import { ITEMS_PAST, PAST_ITEM_KANA } from './items-past.js?v=fa5bfdad8296';
-import { ITEMS_ROAD, ROAD_ITEM_KANA } from './items-road.js?v=fa5bfdad8296';
-import { ITEMS_TOKEI, TOKEI_ITEM_KANA } from './items-tokei.js?v=fa5bfdad8296';
-import { ITEMS_TOKEI6, TOKEI6_ITEM_KANA } from './items-tokei6.js?v=fa5bfdad8296';
-import { ITEMS_C7, C7_ITEM_KANA } from './items-c7.js?v=fa5bfdad8296';
-import { ITEMS_C7S, C7S_ITEM_KANA } from './items-c7s.js?v=fa5bfdad8296';
-import { ITEMS_C7I, C7I_ITEM_KANA } from './items-c7i.js?v=fa5bfdad8296';
-import { ITEMS_C8A, C8A_ITEM_KANA } from './items-c8a.js?v=fa5bfdad8296';
-import { ITEMS_C8B, C8B_ITEM_KANA } from './items-c8b.js?v=fa5bfdad8296';
-import { ITEMS_C8C, C8C_ITEM_KANA } from './items-c8c.js?v=fa5bfdad8296';
-import { ITEMS_C8R, C8R_ITEM_KANA } from './items-c8r.js?v=fa5bfdad8296';
-import { ITEMS_C9A, C9A_ITEM_KANA } from './items-c9a.js?v=fa5bfdad8296';
-import { ITEMS_C9B, C9B_ITEM_KANA } from './items-c9b.js?v=fa5bfdad8296';
-import { ITEMS_C9C, C9C_ITEM_KANA } from './items-c9c.js?v=fa5bfdad8296';
-import { ITEMS_C9D, C9D_ITEM_KANA } from './items-c9d.js?v=fa5bfdad8296';
-import { ITEMS_C10A, C10A_ITEM_KANA } from './items-c10a.js?v=fa5bfdad8296';
+import { ITEMS_CH2 } from './items-ch2.js?v=920969a41edb';
+import { ITEMS_TM } from './items-tm.js?v=920969a41edb';
+import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js?v=920969a41edb';
+import { SKY_ITEMS, SKY_ITEM_KANA } from './sky.js?v=920969a41edb';
+import { ITEMS_FORGE, FORGE_KANA, addUpgradeItems } from './items-forge.js?v=920969a41edb';
+import { ITEMS_CASINO, CASINO_KANA } from './items-casino.js?v=920969a41edb';
+import { RARE_ITEMS, RARE_ITEM_KANA } from './monsters-rare.js?v=920969a41edb';
+import { ESCAPE_ITEMS, ESCAPE_KANA } from './escape.js?v=920969a41edb';
+import { ITEMS_CH3, CH3_ITEM_KANA } from './items-ch3.js?v=920969a41edb';
+import { ITEMS_CH4, CH4_ITEM_KANA } from './items-ch4.js?v=920969a41edb';
+import { ITEMS_TEMPLE, TEMPLE_ITEM_KANA } from './items-temple.js?v=920969a41edb';
+import { ITEMS_LAB, LAB_ITEM_KANA } from './items-lab.js?v=920969a41edb';
+import { ITEMS_TOWER, TOWER_ITEM_KANA } from './items-tower.js?v=920969a41edb';
+import { ITEMS_KUMOI, KUMOI_ITEM_KANA } from './items-kumoi.js?v=920969a41edb';
+import { ITEMS_HOSHIYOMI, HOSHIYOMI_ITEM_KANA } from './items-hoshiyomi.js?v=920969a41edb';
+import { ITEMS_EARTH, EARTH_ITEM_KANA } from './items-earth.js?v=920969a41edb';
+import { ITEMS_FINAL, FINAL_ITEM_KANA } from './items-final.js?v=920969a41edb';
+import { ITEMS_PAST, PAST_ITEM_KANA } from './items-past.js?v=920969a41edb';
+import { ITEMS_ROAD, ROAD_ITEM_KANA } from './items-road.js?v=920969a41edb';
+import { ITEMS_TOKEI, TOKEI_ITEM_KANA } from './items-tokei.js?v=920969a41edb';
+import { ITEMS_TOKEI6, TOKEI6_ITEM_KANA } from './items-tokei6.js?v=920969a41edb';
+import { ITEMS_C7, C7_ITEM_KANA } from './items-c7.js?v=920969a41edb';
+import { ITEMS_C7S, C7S_ITEM_KANA } from './items-c7s.js?v=920969a41edb';
+import { ITEMS_C7I, C7I_ITEM_KANA } from './items-c7i.js?v=920969a41edb';
+import { ITEMS_C8A, C8A_ITEM_KANA } from './items-c8a.js?v=920969a41edb';
+import { ITEMS_C8B, C8B_ITEM_KANA } from './items-c8b.js?v=920969a41edb';
+import { ITEMS_C8C, C8C_ITEM_KANA } from './items-c8c.js?v=920969a41edb';
+import { ITEMS_C8R, C8R_ITEM_KANA } from './items-c8r.js?v=920969a41edb';
+import { ITEMS_C9A, C9A_ITEM_KANA } from './items-c9a.js?v=920969a41edb';
+import { ITEMS_C9B, C9B_ITEM_KANA } from './items-c9b.js?v=920969a41edb';
+import { ITEMS_C9C, C9C_ITEM_KANA } from './items-c9c.js?v=920969a41edb';
+import { ITEMS_C9D, C9D_ITEM_KANA } from './items-c9d.js?v=920969a41edb';
+import { ITEMS_C10A, C10A_ITEM_KANA } from './items-c10a.js?v=920969a41edb';
 
-import { ITEMS_C10B, C10B_ITEM_KANA } from './items-c10b.js?v=fa5bfdad8296';
+import { ITEMS_C10B, C10B_ITEM_KANA } from './items-c10b.js?v=920969a41edb';
 
-import { ITEMS_C10C, C10C_ITEM_KANA } from './items-c10c.js?v=fa5bfdad8296';
+import { ITEMS_C10C, C10C_ITEM_KANA } from './items-c10c.js?v=920969a41edb';
 
-import { ITEMS_C10D, C10D_ITEM_KANA } from './items-c10d.js?v=fa5bfdad8296';
+import { ITEMS_C10D, C10D_ITEM_KANA } from './items-c10d.js?v=920969a41edb';
 
-import { ITEMS_C11A, C11A_ITEM_KANA } from './items-c11a.js?v=fa5bfdad8296';
+import { ITEMS_C11A, C11A_ITEM_KANA } from './items-c11a.js?v=920969a41edb';
 
-import { ITEMS_C11B, C11B_ITEM_KANA } from './items-c11b.js?v=fa5bfdad8296';
+import { ITEMS_C11B, C11B_ITEM_KANA } from './items-c11b.js?v=920969a41edb';
 
-import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js?v=fa5bfdad8296';
+import { ITEMS_C11C, C11C_ITEM_KANA } from './items-c11c.js?v=920969a41edb';
 
-import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js?v=fa5bfdad8296';
+import { ITEMS_C11D, C11D_ITEM_KANA } from './items-c11d.js?v=920969a41edb';
 
-import { ITEMS_C12A, C12A_ITEM_KANA } from './items-c12a.js?v=fa5bfdad8296';
+import { ITEMS_C12A, C12A_ITEM_KANA } from './items-c12a.js?v=920969a41edb';
 
-import { ITEMS_C12B, C12B_ITEM_KANA } from './items-c12b.js?v=fa5bfdad8296';
+import { ITEMS_C12B, C12B_ITEM_KANA } from './items-c12b.js?v=920969a41edb';
 
-import { ITEMS_C12C, C12C_ITEM_KANA } from './items-c12c.js?v=fa5bfdad8296';
+import { ITEMS_C12C, C12C_ITEM_KANA } from './items-c12c.js?v=920969a41edb';
 
-import { ITEMS_C12D, C12D_ITEM_KANA } from './items-c12d.js?v=fa5bfdad8296';
+import { ITEMS_C12D, C12D_ITEM_KANA } from './items-c12d.js?v=920969a41edb';
 
-import { ITEMS_C12B_KEY, C12B_KEY_KANA } from './items-c12b-key.js?v=fa5bfdad8296';
+import { ITEMS_C12B_KEY, C12B_KEY_KANA } from './items-c12b-key.js?v=920969a41edb';
 
-import { ITEMS_C12D_KEY, C12D_KEY_KANA } from './items-c12d-key.js?v=fa5bfdad8296';
+import { ITEMS_C12D_KEY, C12D_KEY_KANA } from './items-c12d-key.js?v=920969a41edb';
 
-import { ITEMS_C13A, C13A_ITEM_KANA } from './items-c13a.js?v=fa5bfdad8296';
+import { ITEMS_C13A, C13A_ITEM_KANA } from './items-c13a.js?v=920969a41edb';
 
-import { ITEMS_C13A_KEY, C13A_KEY_KANA } from './items-c13a-key.js?v=fa5bfdad8296';
+import { ITEMS_C13A_KEY, C13A_KEY_KANA } from './items-c13a-key.js?v=920969a41edb';
 
-import { ITEMS_C13B, C13B_ITEM_KANA } from './items-c13b.js?v=fa5bfdad8296';
+import { ITEMS_C13B, C13B_ITEM_KANA } from './items-c13b.js?v=920969a41edb';
 
-import { ITEMS_C13B_KEY, C13B_KEY_KANA } from './items-c13b-key.js?v=fa5bfdad8296';
+import { ITEMS_C13B_KEY, C13B_KEY_KANA } from './items-c13b-key.js?v=920969a41edb';
 
-import { ITEMS_C13C, C13C_ITEM_KANA } from './items-c13c.js?v=fa5bfdad8296';
+import { ITEMS_C13C, C13C_ITEM_KANA } from './items-c13c.js?v=920969a41edb';
 
-import { ITEMS_C13C_KEY, C13C_KEY_KANA } from './items-c13c-key.js?v=fa5bfdad8296';
+import { ITEMS_C13C_KEY, C13C_KEY_KANA } from './items-c13c-key.js?v=920969a41edb';
 
-import { ITEMS_C13D, C13D_ITEM_KANA } from './items-c13d.js?v=fa5bfdad8296';
+import { ITEMS_C13D, C13D_ITEM_KANA } from './items-c13d.js?v=920969a41edb';
 
-import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js?v=fa5bfdad8296';
-import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js?v=fa5bfdad8296';
+import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js?v=920969a41edb';
+import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js?v=920969a41edb';
 
-import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js?v=fa5bfdad8296';
-import { POWDER_ITEMS, POWDER_KANA } from './friend-powder.js?v=fa5bfdad8296';
-import { FIELD27_ITEMS, FIELD27_KANA } from './abilities-field27.js?v=fa5bfdad8296';
-import { RARE_GEAR, RARE_GEAR_KANA, assignRarity } from './items-rare.js?v=fa5bfdad8296';
-import { applyGearLooks } from './gear-looks.js?v=fa5bfdad8296';
+import { ITEMS_ARENA, ARENA_ITEM_KANA } from './items-arena.js?v=920969a41edb';
+import { POWDER_ITEMS, POWDER_KANA } from './friend-powder.js?v=920969a41edb';
+import { FIELD27_ITEMS, FIELD27_KANA } from './abilities-field27.js?v=920969a41edb';
+import { RARE_GEAR, RARE_GEAR_KANA, assignRarity } from './items-rare.js?v=920969a41edb';
+import { applyGearLooks } from './gear-looks.js?v=920969a41edb';
 
 export const ITEMS = {
 
@@ -286,7 +286,7 @@ Object.assign(ITEMS, ITEMS_CH2, ITEMS_TM);
 
 Object.assign(ITEMS, NIGHT_ITEMS, SKY_ITEMS);
 
-import { CH6_KEY_ITEMS, CH6_KEY_KANA } from './items-ch6-key.js?v=fa5bfdad8296'; Object.assign(ITEMS, CH6_KEY_ITEMS);
+import { CH6_KEY_ITEMS, CH6_KEY_KANA } from './items-ch6-key.js?v=920969a41edb'; Object.assign(ITEMS, CH6_KEY_ITEMS);
 
 Object.assign(ITEMS, ITEMS_FORGE);
 
@@ -399,38 +399,38 @@ Object.assign(ITEMS, POWDER_ITEMS);
 
 Object.assign(ITEMS, FIELD27_ITEMS);
 
-import { ITEMS_R31, R31_ITEM_KANA } from './items-r31.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_R31);
+import { ITEMS_R31, R31_ITEM_KANA } from './items-r31.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_R31);
 
-import { SD_POTIONS, SD_POTION_KANA } from './items-secret.js?v=fa5bfdad8296'; Object.assign(ITEMS, SD_POTIONS);
+import { SD_POTIONS, SD_POTION_KANA } from './items-secret.js?v=920969a41edb'; Object.assign(ITEMS, SD_POTIONS);
 
 Object.assign(ITEMS, RARE_GEAR);
 
-import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js?v=fa5bfdad8296'; Object.assign(ITEMS, ALCHEMY_ITEMS);
+import { ALCHEMY_ITEMS, ALCHEMY_KANA } from './items-alchemy.js?v=920969a41edb'; Object.assign(ITEMS, ALCHEMY_ITEMS);
 
-import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_R33);
+import { ITEMS_R33, R33_ITEM_KANA } from './items-r33.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_R33);
 
-import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js?v=fa5bfdad8296'; Object.assign(ITEMS, FAMILY_ITEMS);
+import { FAMILY_ITEMS, FAMILY_ITEM_KANA } from './items-family.js?v=920969a41edb'; Object.assign(ITEMS, FAMILY_ITEMS);
 
-import { JQ_ITEMS, JQ_ITEM_KANA } from './jq-items.js?v=fa5bfdad8296'; Object.assign(ITEMS, JQ_ITEMS);
+import { JQ_ITEMS, JQ_ITEM_KANA } from './jq-items.js?v=920969a41edb'; Object.assign(ITEMS, JQ_ITEMS);
 
-import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js?v=fa5bfdad8296'; Object.assign(ITEMS, POKEMON_ITEMS);
+import { POKEMON_ITEMS, POKEMON_ITEM_KANA } from './items-pokemon.js?v=920969a41edb'; Object.assign(ITEMS, POKEMON_ITEMS);
 
-import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js?v=fa5bfdad8296'; Object.assign(ITEMS, DQM_ITEMS);
+import { DQM_ITEMS, DQM_ITEM_KANA } from './items-dqm.js?v=920969a41edb'; Object.assign(ITEMS, DQM_ITEMS);
 
-import { MIX_ITEMS, MIX_ITEM_KANA } from './breed-mix.js?v=fa5bfdad8296'; Object.assign(ITEMS, MIX_ITEMS);
+import { MIX_ITEMS, MIX_ITEM_KANA } from './breed-mix.js?v=920969a41edb'; Object.assign(ITEMS, MIX_ITEMS);
 
-import { ITEMS_PRIZE_R50, PRIZE_R50_KANA } from './items-prize-r50.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_PRIZE_R50);
+import { ITEMS_PRIZE_R50, PRIZE_R50_KANA } from './items-prize-r50.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_PRIZE_R50);
 
-import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_CRAFT_R65);
+import { ITEMS_CRAFT_R65, CRAFT_R65_KANA } from './items-craft-r65.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_CRAFT_R65);
 
-import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_R81);
+import { ITEMS_R81, R81_ITEM_KANA } from './items-r81.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_R81);
 
-import { TM_MATS, TM_MAT_KANA } from './items-tm2.js?v=fa5bfdad8296'; Object.assign(ITEMS, TM_MATS);
+import { TM_MATS, TM_MAT_KANA } from './items-tm2.js?v=920969a41edb'; Object.assign(ITEMS, TM_MATS);
 
-import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
+import { ITEMS_R88, R88_ITEM_KANA, fitR88Legends } from './items-r88.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_R88); fitR88Legends(ITEMS);
 
 
-import { ITEMS_R117_JOB5, R117_JOB5_KANA } from './items-r117-job5.js?v=fa5bfdad8296'; Object.assign(ITEMS, ITEMS_R117_JOB5);
+import { ITEMS_R117_JOB5, R117_JOB5_KANA } from './items-r117-job5.js?v=920969a41edb'; Object.assign(ITEMS, ITEMS_R117_JOB5);
 assignRarity(ITEMS);
 
 applyGearLooks(ITEMS);

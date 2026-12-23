@@ -4,12 +4,12 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { parseRows16 } from './past.js?v=fa5bfdad8296';
-import { CRATER, CRATER_POS } from './c9a-rows.js?v=fa5bfdad8296';
-import { C9A, C9A_MAP, C9A_SHARD_N, c9aShard, C9A_FOREST_IN, C9A_FORK_RING, C9A_TABLE, C9A_CHEST_IDS, C9A_TRACKS } from './c9a-flags.js?v=fa5bfdad8296';
-import { chestItem9a } from './c9a-cave.js?v=fa5bfdad8296';
+import { T, TILE_INFO } from '../tiles.js?v=920969a41edb';
+import { npc } from './npc.js?v=920969a41edb';
+import { parseRows16 } from './past.js?v=920969a41edb';
+import { CRATER, CRATER_POS } from './c9a-rows.js?v=920969a41edb';
+import { C9A, C9A_MAP, C9A_SHARD_N, c9aShard, C9A_FOREST_IN, C9A_FORK_RING, C9A_TABLE, C9A_CHEST_IDS, C9A_TRACKS } from './c9a-flags.js?v=920969a41edb';
+import { chestItem9a } from './c9a-cave.js?v=920969a41edb';
 
 
 export const FOREST9A = { x: 88, y: 6, w: 36, h: 44 };

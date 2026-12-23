@@ -5,13 +5,13 @@
 
 
 
-import { padNav } from './padnav.js?v=fa5bfdad8296';
-import { el, toast, confirmBox, askText } from './dom.js?v=fa5bfdad8296';
-import { downReason, DOWN_TEXT } from '../downreason.js?v=fa5bfdad8296';
+import { padNav } from './padnav.js?v=920969a41edb';
+import { el, toast, confirmBox, askText } from './dom.js?v=920969a41edb';
+import { downReason, DOWN_TEXT } from '../downreason.js?v=920969a41edb';
 import {
 DEFAULT_SITE, familyServer, setFamilyServer, normalizeServer, serverAddress, siteServerAddress, isHomeAddress, takeAskServer,
 pendingSync, clearPendingSync, syncLink, mineIds, rememberMine,
-} from '../links.js?v=fa5bfdad8296';
+} from '../links.js?v=920969a41edb';
 
 const LINKED_KEY = 'kizuna_site_linked';
 const TRIP_KEY = 'kizuna_trip_at';

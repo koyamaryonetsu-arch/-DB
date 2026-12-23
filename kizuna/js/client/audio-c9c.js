@@ -12,7 +12,7 @@
 
 
 
-import { C9A_TOOLS, C9A_TRIO_THEME, C9A_SEVEN } from './audio-c9a.js?v=fa5bfdad8296';
+import { C9A_TOOLS, C9A_TRIO_THEME, C9A_SEVEN } from './audio-c9a.js?v=920969a41edb';
 
 const { FLAT, bassLine, comp, arp, guide, pad, drums, rest, bars, oldView, FILL } = C9A_TOOLS;
 

@@ -12,14 +12,14 @@
 
 
 
-import { shiftHits } from './battle-hits.js?v=fa5bfdad8296';
-import { Battle, allyFromCharacter, enemyFixedScale, agiFactor, effAgi, ATB, attackReach, reachFalloff } from './battle.js?v=fa5bfdad8296';
-import { decideAlly, isTactic, normTactic } from './ai.js?v=fa5bfdad8296';
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { fullHeal, mpCost, computeStats } from './stats.js?v=fa5bfdad8296';
-import { SNAP_KEYS } from './data/monarena.js?v=fa5bfdad8296';
-import { scaleEnemy } from './data/treasure.js?v=fa5bfdad8296';
+import { shiftHits } from './battle-hits.js?v=920969a41edb';
+import { Battle, allyFromCharacter, enemyFixedScale, agiFactor, effAgi, ATB, attackReach, reachFalloff } from './battle.js?v=920969a41edb';
+import { decideAlly, isTactic, normTactic } from './ai.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { fullHeal, mpCost, computeStats } from './stats.js?v=920969a41edb';
+import { SNAP_KEYS } from './data/monarena.js?v=920969a41edb';
+import { scaleEnemy } from './data/treasure.js?v=920969a41edb';
 
 export { SNAP_KEYS };
 

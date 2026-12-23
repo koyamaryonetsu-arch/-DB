@@ -10,8 +10,8 @@
 
 
 
-import { tierMon, tierName } from './qv-tiers.js?v=fa5bfdad8296';
-import { QV_ITEM } from './qv-items.js?v=fa5bfdad8296';
+import { tierMon, tierName } from './qv-tiers.js?v=920969a41edb';
+import { QV_ITEM } from './qv-items.js?v=920969a41edb';
 
 
 

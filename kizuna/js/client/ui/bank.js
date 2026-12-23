@@ -4,15 +4,15 @@
 
 
 
-import { el, esc, askText } from './dom.js?v=fa5bfdad8296';
-import { Counter } from './counter.js?v=fa5bfdad8296';
-import { request } from './shop.js?v=fa5bfdad8296';
-import { itemStats, rankText } from './info.js?v=fa5bfdad8296';
-import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
-import { itemCount } from '../../shared/stats.js?v=fa5bfdad8296';
-import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js?v=fa5bfdad8296';
-import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js?v=fa5bfdad8296';
-import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
+import { el, esc, askText } from './dom.js?v=920969a41edb';
+import { Counter } from './counter.js?v=920969a41edb';
+import { request } from './shop.js?v=920969a41edb';
+import { itemStats, rankText } from './info.js?v=920969a41edb';
+import { ITEMS } from '../../shared/data/items.js?v=920969a41edb';
+import { itemCount } from '../../shared/stats.js?v=920969a41edb';
+import { BANK_KINDS, BANK_STACK, BANK_GOLD_MAX } from '../../shared/data/facilities.js?v=920969a41edb';
+import { bankGold, bankCount, BAG_STACK } from '../../shared/world/bank.js?v=920969a41edb';
+import { boardIconURL } from '../render/boards.js?v=920969a41edb';
 
 const AGAIN = 'ほかにもご用はありますか？';
 

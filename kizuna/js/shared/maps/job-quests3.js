@@ -4,9 +4,9 @@
 
 
 
-import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=fa5bfdad8296';
-import { grid } from './fq-kit.js?v=fa5bfdad8296';
-import { KISHOU_SPOTS, KISHOU_PERCH, kishouPerch } from '../data/jq-puzzles.js?v=fa5bfdad8296';
+import { JOB_QUESTS, jqf } from '../data/job-quests.js?v=920969a41edb';
+import { grid } from './fq-kit.js?v=920969a41edb';
+import { KISHOU_SPOTS, KISHOU_PERCH, kishouPerch } from '../data/jq-puzzles.js?v=920969a41edb';
 
 const Q = Object.fromEntries(JOB_QUESTS.map((q) => [q.line, q]));
 const F = (line, k) => jqf(Q[line], k);

@@ -5,7 +5,7 @@
 import {
 COL, src, above, prop, reticle, arrows, zzz, strike, swing, figure, dust, poof, text, pick,
 hitBurst, blast, glitter, rich, per, line, g3prop,
-} from './axfx-o1-kit.js?v=fa5bfdad8296';
+} from './axfx-o1-kit.js?v=920969a41edb';
 
 const TAU = Math.PI * 2;
 

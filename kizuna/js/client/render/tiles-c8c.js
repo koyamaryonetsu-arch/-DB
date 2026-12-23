@@ -7,10 +7,10 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
-import { prand } from './pixel.js?v=fa5bfdad8296';
+import { T } from '../../shared/tiles.js?v=920969a41edb';
+import { prand } from './pixel.js?v=920969a41edb';
 
-import { C8R_PAINTERS, C8R_FRAMES, C8R_SPEED, C8R_FLOOR_H, c8rBlockSpec, C8R_PROPS, C8R_PROPS_KEEP, C8R_THEMES } from './tiles-c8r.js?v=fa5bfdad8296';
+import { C8R_PAINTERS, C8R_FRAMES, C8R_SPEED, C8R_FLOOR_H, c8rBlockSpec, C8R_PROPS, C8R_PROPS_KEEP, C8R_THEMES } from './tiles-c8r.js?v=920969a41edb';
 
 const IR = { d: '#1e2028', b: '#3a3e4a', l: '#5a6070', hl: '#8a92a4', ln: '#14161c' }; // くろがね
 const RU = { d: '#4a2a1a', b: '#7a4a2a', l: '#a8683a', hl: '#c88a50' }; // さび

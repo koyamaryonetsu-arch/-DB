@@ -2,11 +2,12 @@
 
 
 
-import { makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=fa5bfdad8296';
-import { paintVector } from './monsters.js?v=fa5bfdad8296';
-import { SD } from './ch3-boss-art.js?v=fa5bfdad8296';
-import { fit, spark, bez, taper, flipX } from './ch3-draw.js?v=fa5bfdad8296';
-import { CW } from './chars.js?v=fa5bfdad8296';
+import { makeCanvas, ctxOf, flipCanvas } from './pixel.js?v=920969a41edb';
+import { drawRider, CanvasLru } from './rider.js?v=920969a41edb';
+import { paintVector } from './monsters.js?v=920969a41edb';
+import { SD } from './ch3-boss-art.js?v=920969a41edb';
+import { fit, spark, bez, taper, flipX } from './ch3-draw.js?v=920969a41edb';
+import { CW } from './chars.js?v=920969a41edb';
 
 export const DRAGON_W = 60;
 export const DRAGON_H = 40;
@@ -219,32 +220,35 @@ return c;
 
 
 
+const rides = new CanvasLru(16);
 export function dragonRideCanvas(riderKey, rider, dir, frame) {
 const k = `r|${riderKey}|${dir}|${frame}`;
-if (cache.has(k)) return cache.get(k);
+return rides.get(k) || rides.set(k, dragonRide(rider, dir, frame));
+}
+
+export function dragonRide(rider, dir, frame) {
 const side = dir === 'left' || dir === 'right';
 const d = dir === 'right' ? 'left' : dir;
-const c = makeCanvas((DRAGON_W + 2) * R, (DRAGON_H + 2 + DRAGON_RIDE_TOP) * R);
-c.res = R;
-const x = ctxOf(c);
+const q = (rider?.res || R) > R ? 2 : 1; // こまかい 人（res 8）を のせる ときは できあがりも res 8
+const c = makeCanvas((DRAGON_W + 2) * R * q, (DRAGON_H + 2 + DRAGON_RIDE_TOP) * R * q);
+c.res = R * q;
+const x = c.getContext('2d');
 x.imageSmoothingEnabled = false;
+x.scale(q, q);
 const top = DRAGON_RIDE_TOP * R;
 x.drawImage(paint(d, frame, 'back'), 0, top);
 if (rider) {
 
 const show = 14;
-const rr = rider.res || 1;
 const [seatX, seatY] = SEAT[side ? 'side' : d === 'up' ? 'up' : 'down'];
 const sx = (seatX - CW / 2) * R, sy = top + (seatY - show + 1) * R;
-const rc = dir === 'right' ? flipCanvas(rider) : rider;
-x.drawImage(rc, 0, 0, rc.width, show * rr, sx, sy, CW * R, show * R);
+drawRider(x, rider, sx, sy, show * 2, dir === 'right');
 }
 x.drawImage(paint(d, frame, 'front'), 0, top);
 let out = c;
 if (dir === 'right') {
 out = flipCanvas(c);
-out.res = R;
+out.res = c.res;
 }
-cache.set(k, out);
 return out;
 }

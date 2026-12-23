@@ -8,33 +8,33 @@
 
 
 
-import { C6 } from '../maps/past.js?v=fa5bfdad8296';
-import { TC, RC, CT } from '../maps/ch6-side.js?v=fa5bfdad8296';
-import { ORN } from '../maps/ch6c-side.js?v=fa5bfdad8296';
-import { RS } from './sidequests-ch6d.js?v=fa5bfdad8296';
-import { C7, LETTER } from '../maps/c7-flags.js?v=fa5bfdad8296';
-import { C7S, LETTER7S } from '../maps/c7s-flags.js?v=fa5bfdad8296';
-import { C7I, LETTER7I } from '../maps/c7i-flags.js?v=fa5bfdad8296';
+import { C6 } from '../maps/past.js?v=920969a41edb';
+import { TC, RC, CT } from '../maps/ch6-side.js?v=920969a41edb';
+import { ORN } from '../maps/ch6c-side.js?v=920969a41edb';
+import { RS } from './sidequests-ch6d.js?v=920969a41edb';
+import { C7, LETTER } from '../maps/c7-flags.js?v=920969a41edb';
+import { C7S, LETTER7S } from '../maps/c7s-flags.js?v=920969a41edb';
+import { C7I, LETTER7I } from '../maps/c7i-flags.js?v=920969a41edb';
 
-import { C8D_OPEN, CAMEL8, MARKET8 } from '../maps/c8d-side.js?v=fa5bfdad8296';
-import { C8, LETTER8 } from '../maps/c8a-flags.js?v=fa5bfdad8296';
+import { C8D_OPEN, CAMEL8, MARKET8 } from '../maps/c8d-side.js?v=920969a41edb';
+import { C8, LETTER8 } from '../maps/c8a-flags.js?v=920969a41edb';
 
-import { C8BD_OPEN, TURTLE8, HIDE8 } from '../maps/c8bd-side.js?v=fa5bfdad8296';
-import { C8B, LETTER8B } from '../maps/c8b-flags.js?v=fa5bfdad8296';
+import { C8BD_OPEN, TURTLE8, HIDE8 } from '../maps/c8bd-side.js?v=920969a41edb';
+import { C8B, LETTER8B } from '../maps/c8b-flags.js?v=920969a41edb';
 
-import { C8CD_OPEN, IMO8, BUB8 } from '../maps/c8cd-side.js?v=fa5bfdad8296';
-import { C8C, LETTER8C } from '../maps/c8c-flags.js?v=fa5bfdad8296';
+import { C8CD_OPEN, IMO8, BUB8 } from '../maps/c8cd-side.js?v=920969a41edb';
+import { C8C, LETTER8C } from '../maps/c8c-flags.js?v=920969a41edb';
 
-import { C8RD_OPEN, LAST9 } from '../maps/c8rd-side.js?v=fa5bfdad8296';
+import { C8RD_OPEN, LAST9 } from '../maps/c8rd-side.js?v=920969a41edb';
 
-import { C9AD_OPEN, LOST9 } from '../maps/c9ad-side.js?v=fa5bfdad8296';
+import { C9AD_OPEN, LOST9 } from '../maps/c9ad-side.js?v=920969a41edb';
 
-import { C9BD_OPEN, LAMP9, MOLE9 } from '../maps/c9bd-side.js?v=fa5bfdad8296';
-import { TOY9, BALL9 } from '../maps/c9cd-side.js?v=fa5bfdad8296';
-import { FAMILY_QUESTS } from './sidequests-family.js?v=fa5bfdad8296';
+import { C9BD_OPEN, LAMP9, MOLE9 } from '../maps/c9bd-side.js?v=920969a41edb';
+import { TOY9, BALL9 } from '../maps/c9cd-side.js?v=920969a41edb';
+import { FAMILY_QUESTS } from './sidequests-family.js?v=920969a41edb';
 
-import { JOB_QUESTS } from './job-quests.js?v=fa5bfdad8296';
-import { jobLine, inLine } from './fq-common.js?v=fa5bfdad8296';
+import { JOB_QUESTS } from './job-quests.js?v=920969a41edb';
+import { jobLine, inLine } from './fq-common.js?v=920969a41edb';
 
 const has = (c, id) => (c?.keyItems || []).includes(id) || (c?.items || []).some((e) => e.id === id && e.n > 0);
 

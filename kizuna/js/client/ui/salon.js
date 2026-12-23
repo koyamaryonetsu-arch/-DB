@@ -1,13 +1,13 @@
 
 
 
-import { el, esc } from './dom.js?v=fa5bfdad8296';
-import { Counter } from './counter.js?v=fa5bfdad8296';
-import { request } from './shop.js?v=fa5bfdad8296';
-import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
-import { previewCache } from '../render/hero.js?v=fa5bfdad8296';
-import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=fa5bfdad8296';
-import { shownEquip } from '../../shared/look-equip.js?v=fa5bfdad8296';
+import { el, esc } from './dom.js?v=920969a41edb';
+import { Counter } from './counter.js?v=920969a41edb';
+import { request } from './shop.js?v=920969a41edb';
+import { boardIconURL } from '../render/boards.js?v=920969a41edb';
+import { heroPreview, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js?v=920969a41edb';
+import { HAIR_STYLES, HAIR_COLORS, FACES, SKIN_TONES, SALON_FEE, lookIds, STYLE_BY_ID, HCOL_BY_ID, FACE_BY_ID, TONE_BY_ID } from '../../shared/data/looks.js?v=920969a41edb';
+import { shownEquip } from '../../shared/look-equip.js?v=920969a41edb';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const PARTS = [
@@ -20,8 +20,8 @@ const nameOf = (part, id) => part.by.get(id)?.name || '';
 
 
 function previewBox(game) {
-const big = el('canvas', { class: 'salon-big', width: 128, height: 168 });
-const now = el('canvas', { class: 'salon-now', width: 128, height: 168 });
+const big = el('canvas', { class: 'salon-big hero-cv', width: PREVIEW_W, height: PREVIEW_H });
+const now = el('canvas', { class: 'salon-now hero-cv', width: PREVIEW_W, height: PREVIEW_H });
 const label = el('div', { class: 'salon-names' });
 const note = el('div', { class: 'small muted salon-note', text: 'かぶとは外して見せています。' });
 const fee = el('div', { class: 'small gold' });
@@ -30,25 +30,22 @@ el('div', { class: 'salon-pv' },
 el('div', { class: 'salon-col' }, el('div', { class: 'small muted', text: '今' }), now),
 el('div', { class: 'salon-col main' }, el('div', { class: 'small gold', text: '変えたあと' }), big)),
 label, fee, note);
-const cache = previewCache(24);
-const sprite = (look, dir, f) => {
-const me = game.me;
-const eq = me.equip ? { ...shownEquip(me), head: null } : undefined;
-return cache(look, me.job, eq, dir, f, 8);
-};
+const live = heroPreview(96);
 let t = 0;
 const S = { draft: null, current: null };
 const draw = () => {
 if (!S.draft) return;
-const dir = DIRS[Math.floor(t / 4) % 4], f = t % 2;
+const dir = DIRS[Math.floor(t / 26) % 4];
+const me = game.me;
+const eq = me.equip ? { ...shownEquip(me), head: null } : undefined;
 for (const [cv, look] of [[big, S.draft], [now, S.current]]) {
 const x = cv.getContext('2d');
 x.clearRect(0, 0, cv.width, cv.height);
 x.imageSmoothingEnabled = false;
-x.drawImage(sprite(look, cv === big ? dir : 'down', f), 0, 0);
+live.draw(x, { look, job: me.job, eq, dir: cv === big ? dir : 'down', key: cv === big ? 'after' : 'now' });
 }
 };
-const timer = setInterval(() => { t++; draw(); }, 320);
+const timer = setInterval(() => { t++; draw(); }, 50);
 return {
 box,
 set(draft, current) {

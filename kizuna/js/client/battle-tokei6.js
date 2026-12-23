@@ -6,9 +6,9 @@
 
 
 
-import { heroCanvas } from './render/hero.js?v=fa5bfdad8296';
-import { equipKey } from './render/chars.js?v=fa5bfdad8296';
-import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js?v=fa5bfdad8296';
+import { heroCanvas } from './render/hero.js?v=920969a41edb';
+import { equipKey } from './render/chars.js?v=920969a41edb';
+import { ZENMAI, TOKI_PHANTOM_BASES, tokiPhantomId, RION_SPARS } from '../shared/data/monsters-tokei6.js?v=920969a41edb';
 
 export const kindOf = (c) => c?.kindAs || c?.base || c?.species;
 

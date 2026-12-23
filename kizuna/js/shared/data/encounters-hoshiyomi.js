@@ -4,7 +4,7 @@
 
 
 
-import { registerVariant } from './variants.js?v=fa5bfdad8296';
+import { registerVariant } from './variants.js?v=920969a41edb';
 
 
 export const HOSHIYOMI_VARIANTS = [registerVariant('kage_boushi', 'shadow'), registerVariant('lonely_doll', 'dark')];

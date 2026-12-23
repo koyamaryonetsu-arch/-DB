@@ -10,15 +10,15 @@
 
 
 
-import { T, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { grid, room, stamp } from './fq-kit.js?v=fa5bfdad8296';
+import { T, TILE_INFO } from '../tiles.js?v=920969a41edb';
+import { npc } from './npc.js?v=920969a41edb';
+import { grid, room, stamp } from './fq-kit.js?v=920969a41edb';
 
-import { attachWorkQuests } from './work-quests.js?v=fa5bfdad8296';
-import { PLACES } from './overworld.js?v=fa5bfdad8296';
-import { NORTH_PLACES } from './north.js?v=fa5bfdad8296';
-import { SOUTH_PLACES } from './south.js?v=fa5bfdad8296';
-import { openSpot } from './labyrinth.js?v=fa5bfdad8296';
+import { attachWorkQuests } from './work-quests.js?v=920969a41edb';
+import { PLACES } from './overworld.js?v=920969a41edb';
+import { NORTH_PLACES } from './north.js?v=920969a41edb';
+import { SOUTH_PLACES } from './south.js?v=920969a41edb';
+import { openSpot } from './labyrinth.js?v=920969a41edb';
 
 
 export const FQ_OPEN = 'c5_clear'; // 第1部クリアで たのみたい 人が 立つ

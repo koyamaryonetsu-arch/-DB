@@ -3,11 +3,11 @@
 
 
 
-import { heroCanvas } from './render/hero.js?v=fa5bfdad8296';
-import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
-import { equipKey } from './render/chars.js?v=fa5bfdad8296';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=fa5bfdad8296';
-import { el } from './ui/dom.js?v=fa5bfdad8296';
+import { heroCanvas } from './render/hero.js?v=920969a41edb';
+import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { equipKey } from './render/chars.js?v=920969a41edb';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=920969a41edb';
+import { el } from './ui/dom.js?v=920969a41edb';
 
 const NOCTO = 'nocto_shadow';
 export const NOCTO_SCREEN_ANIMS = ['ns_dark', 'ns_bond_break', 'soul_chill', 'soul_joy', 'homun_blades', 'stardust_shine', 'owl_wind', 'agent_smoke', 'ghost_song'];

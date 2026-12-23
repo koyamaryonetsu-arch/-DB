@@ -12,12 +12,12 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
-import { stackBuff } from './battle.js?v=fa5bfdad8296';
-import { BUFF_ACTS } from './buff-acts.js?v=fa5bfdad8296';
+import { JOBS } from './data/jobs.js?v=920969a41edb';
+import { stackBuff } from './battle.js?v=920969a41edb';
+import { BUFF_ACTS } from './buff-acts.js?v=920969a41edb';
 
 
-import { KI_MAX } from './data/ki-r119.js?v=fa5bfdad8296';
+import { KI_MAX } from './data/ki-r119.js?v=920969a41edb';
 export { KI_MAX };
 export const CLONE_MAX = 6;
 

@@ -1,16 +1,15 @@
 
-import { padNav } from './padnav.js?v=fa5bfdad8296';
-import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=fa5bfdad8296';
-import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=fa5bfdad8296';
-import { jobLabel, jobFor } from '../../shared/job-label.js?v=fa5bfdad8296';
-import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=fa5bfdad8296';
-import { previewCache } from '../render/hero.js?v=fa5bfdad8296';
-import { playerSprite } from '../field.js?v=fa5bfdad8296';
-import { makeCanvas, ctxOf } from '../render/pixel.js?v=fa5bfdad8296';
-import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=fa5bfdad8296';
-import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=fa5bfdad8296';
-import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=fa5bfdad8296';
-import { shownEquip } from '../../shared/look-equip.js?v=fa5bfdad8296';
+import { padNav } from './padnav.js?v=920969a41edb';
+import { el, ListMenu, toast, askText, confirmBox } from './dom.js?v=920969a41edb';
+import { JOBS, JOB_ORDER } from '../../shared/data/jobs.js?v=920969a41edb';
+import { jobLabel, jobFor } from '../../shared/job-label.js?v=920969a41edb';
+import { HAIR_STYLES, HAIR_COLORS, SKIN_TONES, FACES, FACE_BY_ID, CLOTH_COLORS, cleanLook } from '../../shared/data/looks.js?v=920969a41edb';
+import { heroPreview, heroStill, PREVIEW_W, PREVIEW_H } from '../render/hero-preview.js?v=920969a41edb';
+import { makeCanvas, ctxOf } from '../render/pixel.js?v=920969a41edb';
+import { parseCode, splitCode, joinParts, cleanCode } from '../../shared/world/transfer.js?v=920969a41edb';
+import { DEFAULT_SITE, pendingImport, clearPendingImport, familyServer, setFamilyServer, linkToFamilyServer, linkToSite, siteServerAddress } from '../links.js?v=920969a41edb';
+import { goFamilyServer, goSite, roundTrip, changeServer, syncOnServer, maybeRoundTrip, notePlayed, familyServerUp } from './syncui.js?v=920969a41edb';
+import { shownEquip } from '../../shared/look-equip.js?v=920969a41edb';
 
 function clearUI() {
 document.getElementById('ui').innerHTML = '';
@@ -160,8 +159,9 @@ const grid = el('div', { class: 'chars' });
 list.append(grid);
 const items = [];
 for (const c of chars) {
-const sp = playerSprite(c.look, c.job, 'down', 0, shownEquip(c));
+const sp = heroStill(c.look, c.job, shownEquip(c));
 const cv = makeCanvas(sp.width, sp.height);
+cv.className = 'hero-cv';
 ctxOf(cv).drawImage(sp, 0, 0);
 const card = el('button', { class: 'win charcard' }, cv, el('div', {},
 el('div', { text: c.name }),
@@ -595,16 +595,17 @@ let dirI = 0;
 const dirs = ['down', 'left', 'up', 'right'];
 const wrap = el('div', { class: 'panel center-panel', style: { width: 'min(96vw, 860px)' } });
 const box = el('div', { class: 'win scroll', style: { maxHeight: 'calc(86vh - var(--pad-h))' } });
-const preview = makeCanvas(128, 168);
-const sprite = previewCache(16);
+const preview = makeCanvas(PREVIEW_W, PREVIEW_H);
+preview.className = 'hero-cv';
+const live = heroPreview();
 const name = el('input', { class: 'textin', id: 'cname', maxlength: '8', placeholder: '名前（8文字まで）', autocomplete: 'off' });
 const jobDesc = el('div', { class: 'jobdesc' });
 const draw = () => {
 const x = ctxOf(preview);
 x.clearRect(0, 0, preview.width, preview.height);
-x.drawImage(sprite(look, job, undefined, dirs[dirI], Math.floor(performance.now() / 300) % 2, 8), 0, 0);
+live.draw(x, { look, job, dir: dirs[dirI] });
 };
-const timer = setInterval(draw, 150);
+const timer = setInterval(draw, 50);
 const upd = [];
 const refresh = () => { upd.forEach((f) => f()); draw(); };
 const row = (label, node, note) => el('div', { class: 'col', style: { gap: '0.2em' } },

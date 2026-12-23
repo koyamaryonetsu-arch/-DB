@@ -9,42 +9,44 @@
 
 
 
-import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js?v=fa5bfdad8296';
-import { addFamilyVehicleArt } from './family-art.js?v=fa5bfdad8296';
+import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas, shade } from './pixel.js?v=920969a41edb';
 
-import { addQvVehicleArt } from './qv-art.js?v=fa5bfdad8296';
+import { riderPart, drawRider, CanvasLru } from './rider.js?v=920969a41edb';
+import { addFamilyVehicleArt } from './family-art.js?v=920969a41edb';
 
-import { addPrizeVehicleArt } from './prize-vehicle-art.js?v=fa5bfdad8296';
+import { addQvVehicleArt } from './qv-art.js?v=920969a41edb';
 
-import { addTokeiVehicleArt } from './vehicle-tokei.js?v=fa5bfdad8296';
+import { addPrizeVehicleArt } from './prize-vehicle-art.js?v=920969a41edb';
 
-import { addR43jVehicleArt } from './vehicle-r43j.js?v=fa5bfdad8296';
+import { addTokeiVehicleArt } from './vehicle-tokei.js?v=920969a41edb';
 
-import { addPhantomVehicleArt } from './vehicle-phantom.js?v=fa5bfdad8296';
+import { addR43jVehicleArt } from './vehicle-r43j.js?v=920969a41edb';
 
-import { addR82aVehicleArt } from './vehicle-r82a.js?v=fa5bfdad8296';
+import { addPhantomVehicleArt } from './vehicle-phantom.js?v=920969a41edb';
 
-import { addR82bVehicleArt } from './vehicle-r82b.js?v=fa5bfdad8296';
+import { addR82aVehicleArt } from './vehicle-r82a.js?v=920969a41edb';
 
-import { addR83bVehicleArt } from './vehicle-r83b.js?v=fa5bfdad8296';
+import { addR82bVehicleArt } from './vehicle-r82b.js?v=920969a41edb';
 
-import { addR83aVehicleArt } from './vehicle-r83a.js?v=fa5bfdad8296';
+import { addR83bVehicleArt } from './vehicle-r83b.js?v=920969a41edb';
 
-import { addR84bVehicleArt } from './vehicle-r84b.js?v=fa5bfdad8296';
+import { addR83aVehicleArt } from './vehicle-r83a.js?v=920969a41edb';
 
-import { addR84aVehicleArt } from './vehicle-r84a.js?v=fa5bfdad8296';
+import { addR84bVehicleArt } from './vehicle-r84b.js?v=920969a41edb';
 
-import { addR85bVehicleArt } from './vehicle-r85b.js?v=fa5bfdad8296';
+import { addR84aVehicleArt } from './vehicle-r84a.js?v=920969a41edb';
 
-import { addR85aVehicleArt } from './vehicle-r85a.js?v=fa5bfdad8296';
+import { addR85bVehicleArt } from './vehicle-r85b.js?v=920969a41edb';
 
-import { addR86bVehicleArt } from './vehicle-r86b.js?v=fa5bfdad8296';
+import { addR85aVehicleArt } from './vehicle-r85a.js?v=920969a41edb';
 
-import { addR86aVehicleArt } from './vehicle-r86a.js?v=fa5bfdad8296';
+import { addR86bVehicleArt } from './vehicle-r86b.js?v=920969a41edb';
 
-import { addKizunaVehicleArt } from './kizuna-art.js?v=fa5bfdad8296';
+import { addR86aVehicleArt } from './vehicle-r86a.js?v=920969a41edb';
 
-import { addR131VehicleArt } from './vehicle-r131.js?v=fa5bfdad8296';
+import { addKizunaVehicleArt } from './kizuna-art.js?v=920969a41edb';
+
+import { addR131VehicleArt } from './vehicle-r131.js?v=920969a41edb';
 
 const OUT = '#1b1330';
 export const RIDER_W = 32;
@@ -1723,12 +1725,12 @@ p.ellipse(rx + 16 + s * 3, ry + 22 - reach * 0.6, 2, 2, skin);
 }
 
 
-function sampleRider(c) {
+function sampleRider(rider) {
 try {
-const x = ctxOf(c);
-const r = c.res || 4;
+const p = riderPart(rider);
+const x = p.c.getContext('2d');
 const px = (dx, dy) => {
-const d = x.getImageData(Math.round(dx * r / 2), Math.round(dy * r / 2), 1, 1).data;
+const d = x.getImageData(Math.round((dx - p.x) * p.k), Math.round((dy - p.y) * p.k), 1, 1).data;
 return d[3] > 200 ? '#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('') : null;
 };
 return { skin: px(16, 17) || '#f7d4ae', cloth: px(16, 26) || '#d9534f' };
@@ -1739,8 +1741,31 @@ return { skin: '#f7d4ae', cloth: '#d9534f' };
 
 
 
-const cache = new Map();
-const CACHE_MAX = 600;
+
+function underRoof(front, fx, fy, X, Y) {
+const d = front.getContext('2d').getImageData(0, 0, front.width, front.height).data;
+const brow = Y + 20, chin = Y + 34; // ひたい・あごの 高さ
+const tops = [];
+let over = 0;
+for (let i = -12; i < RIDER_W * 2 + 12; i++) {
+const cx = X + i - fx;
+let top = null;
+for (let y = 0; cx >= 0 && cx < front.width && y < front.height && y + fy < brow; y++) if (d[(y * front.width + cx) * 4 + 3] > 200) { top = y + fy; break; }
+tops.push(top);
+if (top !== null && i >= 20 && i < 44) over++;
+}
+if (over < 17) return null; // 頭の はばの 7わり いじょうに やねが ない
+return (x) => {
+x.beginPath();
+tops.forEach((top, j) => { const y = top ?? chin; x.rect(X + j - 12, y, 1, Y + RIDER_H * 2 + 8 - y); });
+x.clip();
+};
+}
+
+
+
+
+const cache = new CanvasLru(24);
 export function vehicleCanvas(id, key, riderOf, dir, frame) {
 const A = ART[id];
 if (!A) return null;
@@ -1751,23 +1776,30 @@ if (hit) return hit;
 const view = viewOf(dir);
 const [w, h] = A.size(view);
 const R = A.rider(view, f);
+const rdir = dir;
+const rider = riderOf(rdir, R.frame ?? 0);
+const part = rider && riderPart(rider);
+const q = part && part.k > 2 ? 2 : 1; // res 4 の なんばいか
 const minX = Math.min(0, R.x), minY = Math.min(0, R.y);
 const maxX = Math.max(w, R.x + RIDER_W);
 const ox = -minX, oy = -minY;
 const W = maxX - minX, H = h + oy;
-const c = makeCanvas(W * 2, H * 2);
-c.res = 4;
-const x = ctxOf(c);
+
+const px0 = part ? (dir === 'right' ? RIDER_W - part.x - part.w : part.x) : 0;
+const padT = q > 1 ? Math.max(0, Math.ceil(-(R.y + oy + part.y))) : 0;
+const padX = q > 1 ? Math.max(0, Math.ceil(-(R.x + ox + px0)), Math.ceil(R.x + ox + px0 + part.w - W)) : 0;
+const c = makeCanvas((W + padX * 2) * 2 * q, (H + padT) * 2 * q);
+c.res = 4 * q;
+const x = c.getContext('2d');
 x.imageSmoothingEnabled = false;
+x.setTransform(q, 0, 0, q, padX * 2 * q, padT * 2 * q);
 const layer = (name) => {
 const p = new Painter(w, h);
 A.paint(p, view, f, name, {});
 return fine(p).toCanvas();
 };
 
-const rdir = dir === 'right' ? 'right' : dir;
-let rider = riderOf(rdir, R.frame ?? 0);
-if (rider && dir === 'right') rider = flipCanvas(rider);
+const flip = dir === 'right';
 const rx = (R.x + ox) * 2, ry = (R.y + oy) * 2;
 const crop = Math.min(RIDER_H, R.crop ?? RIDER_H, H - (R.y + oy));
 const fxLayer = () => {
@@ -1782,16 +1814,20 @@ return fxCanvas(p);
 const fxc = fxLayer();
 if (fxc && A.fxUnder) x.drawImage(fxc, 0, 0);
 x.drawImage(layer('back'), ox * 2, oy * 2);
+const front = layer('front');
+const roof = q > 1 && part ? underRoof(front, ox * 2, oy * 2, Math.round(rx), Math.round(ry)) : null;
 if (rider) {
+if (roof) { x.save(); roof(x); }
 
 for (const gh of A.ghosts || []) {
 const back = view === 'side' ? gh.dx * 2 : 0;
 const up = view === 'side' ? 0 : view === 'front' ? -gh.dx * 0.6 : gh.dx * 0.6;
 x.globalAlpha = gh.a;
-x.drawImage(rider, 0, 0, rider.width, crop * 2, rx + back, ry + up, RIDER_W * 2, crop * 2);
+drawRider(x, rider, rx + back, ry + up, crop, flip);
 x.globalAlpha = 1;
 }
-x.drawImage(rider, 0, 0, rider.width, crop * 2, rx, ry, RIDER_W * 2, crop * 2);
+drawRider(x, rider, rx, ry, crop, flip);
+if (roof) x.restore();
 if (A.stretch) {
 const base = riderOf('down', 0);
 const col = base ? sampleRider(base) : { skin: '#f7d4ae', cloth: '#d9534f' };
@@ -1800,14 +1836,12 @@ stretchArms(p, view, f, R.x + ox, R.y + oy, col.skin, col.cloth);
 x.drawImage(fine(p).toCanvas(), 0, 0);
 }
 }
-x.drawImage(layer('front'), ox * 2, oy * 2);
+x.drawImage(front, ox * 2, oy * 2);
 if (fxc && !A.fxUnder) x.drawImage(fxc, 0, 0);
 let out = c;
 if (dir === 'right') {
 out = flipCanvas(c);
-out.res = 4;
+out.res = c.res;
 }
-if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
-cache.set(k, out);
-return out;
+return cache.set(k, out);
 }

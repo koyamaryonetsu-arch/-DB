@@ -1,6 +1,6 @@
 
 
-import { starPath, chestArt } from './sugoroku-fx.js?v=fa5bfdad8296';
+import { starPath, chestArt } from './sugoroku-fx.js?v=920969a41edb';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 

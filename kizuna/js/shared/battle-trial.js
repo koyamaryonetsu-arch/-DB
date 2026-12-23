@@ -7,13 +7,13 @@
 
 
 
-import { kizunaMap } from './data/kizuna.js?v=fa5bfdad8296';
-import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { strengthenEnemy } from './data/difficulty.js?v=fa5bfdad8296';
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
-import { mirrorSkillOk } from './battle-temple.js?v=fa5bfdad8296';
-import { PHANTOM_NAME, phantomLook, trialWords, masterName, TRIALS } from './data/job-trials.js?v=fa5bfdad8296';
+import { kizunaMap } from './data/kizuna.js?v=920969a41edb';
+import { JOBS, JOB_MAX_LEVEL } from './data/jobs.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { strengthenEnemy } from './data/difficulty.js?v=920969a41edb';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { mirrorSkillOk } from './battle-temple.js?v=920969a41edb';
+import { PHANTOM_NAME, phantomLook, trialWords, masterName, TRIALS } from './data/job-trials.js?v=920969a41edb';
 
 
 export const PHANTOM_MODS = { hp: 0.5, str: 1, def: 0.6, agi: 0.5, mag: 1, heal: 0.6 };

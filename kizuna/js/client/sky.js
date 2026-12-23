@@ -2,14 +2,13 @@
 
 
 
-import { el, toast, ListMenu } from './ui/dom.js?v=fa5bfdad8296';
-import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=fa5bfdad8296';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=fa5bfdad8296';
-import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=fa5bfdad8296';
-import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=fa5bfdad8296';
-import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=fa5bfdad8296';
-import { playerSprite } from './field.js?v=fa5bfdad8296';
-import { equipKey } from './render/chars.js?v=fa5bfdad8296';
+import { el, toast, ListMenu } from './ui/dom.js?v=920969a41edb';
+import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js?v=920969a41edb';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountOf, VEIL, veilShown } from '../shared/data/sky.js?v=920969a41edb';
+import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js?v=920969a41edb';
+import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js?v=920969a41edb';
+import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js?v=920969a41edb';
+import { equipKey } from './render/chars.js?v=920969a41edb';
 
 export const FLY_SPEED = 1.9; // 歩く はやさの この ばい
 const CRUISE = 1.45; // とんでいる たかさ（マス）
@@ -330,8 +329,7 @@ return moved;
 lift(time) { return CRUISE + Math.sin(time / 320) * 0.08; }
 
 riderCanvas(look, job, dir, frame, eq, mount = 'bird') {
-const rider = playerSprite(look, job, dir, frame, eq);
-return MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}`, rider, dir, frame);
+return this.game.field.withRider(look, job, eq, dir, (tag, riderOf) => MOUNTS[mount].ride(`${JSON.stringify(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf(dir, frame), dir, frame));
 }
 
 

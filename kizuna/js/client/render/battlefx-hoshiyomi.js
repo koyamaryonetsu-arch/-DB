@@ -2,9 +2,9 @@
 
 
 
-import { ELEMENT_FX } from './battlefx-r27.js?v=fa5bfdad8296';
+import { ELEMENT_FX } from './battlefx-r27.js?v=920969a41edb';
 
-import { playEarthFx } from './battlefx-earth.js?v=fa5bfdad8296';
+import { playEarthFx } from './battlefx-earth.js?v=920969a41edb';
 
 const ICE = ELEMENT_FX.ice.colors, WIND = ELEMENT_FX.wind.colors;
 const STAR = ['#ffffff', '#fff4b0', '#b8d8ff', '#ffd848'];

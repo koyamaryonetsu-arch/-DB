@@ -6,11 +6,11 @@
 
 
 
-import { G6_FINE } from './axfx-g6-lib.js?v=fa5bfdad8296';
-import { AX_G6_HARRY } from './axfx-g6-harry.js?v=fa5bfdad8296';
-import { AX_G6_KID } from './axfx-g6-kid.js?v=fa5bfdad8296';
-import { AX_G6_ALCHEMY } from './axfx-g6-alchemy.js?v=fa5bfdad8296';
-import { AX_G6_CONAN } from './axfx-g6-conan.js?v=fa5bfdad8296';
+import { G6_FINE } from './axfx-g6-lib.js?v=920969a41edb';
+import { AX_G6_HARRY } from './axfx-g6-harry.js?v=920969a41edb';
+import { AX_G6_KID } from './axfx-g6-kid.js?v=920969a41edb';
+import { AX_G6_ALCHEMY } from './axfx-g6-alchemy.js?v=920969a41edb';
+import { AX_G6_CONAN } from './axfx-g6-conan.js?v=920969a41edb';
 
 
 const CAP = { basic: 140, advanced: 200, super: 280, legend: 360 };

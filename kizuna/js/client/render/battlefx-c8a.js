@@ -6,7 +6,7 @@
 
 
 
-import { playC8bFx, C8B_FINE } from './battlefx-c8b.js?v=fa5bfdad8296';
+import { playC8bFx, C8B_FINE } from './battlefx-c8b.js?v=920969a41edb';
 
 const GOLD = ['#f2c14e', '#fff0a0', '#b8862a', '#ffffff'];
 const RUBY = ['#e03040', '#ff9aa8', '#6a1018', '#ffffff'];

@@ -1,7 +1,8 @@
 
 
-import { makeCanvas, ctxOf } from './pixel.js?v=fa5bfdad8296';
-import { dragonCanvas, dragonRideCanvas, DRAGON_W, DRAGON_H, DRAGON_RIDE_TOP } from './dragon-art.js?v=fa5bfdad8296';
+import { makeCanvas, ctxOf } from './pixel.js?v=920969a41edb';
+import { CanvasLru } from './rider.js?v=920969a41edb';
+import { dragonCanvas, dragonRide, DRAGON_W, DRAGON_H, DRAGON_RIDE_TOP } from './dragon-art.js?v=920969a41edb';
 
 
 const R = 4;
@@ -56,18 +57,20 @@ cache.set(k, c);
 return c;
 }
 
+const rides = new CanvasLru(16);
 export function starDragonRideCanvas(riderKey, rider, dir, frame) {
 const k = `r|${riderKey}|${dir}|${frame}`;
-if (cache.has(k)) return cache.get(k);
-const src = dragonRideCanvas(riderKey, rider, dir, frame);
+const hit = rides.get(k);
+if (hit) return hit;
+const src = dragonRide(rider, dir, frame);
 const c = makeCanvas(src.width, src.height);
 c.res = src.res || R;
-const x = ctxOf(c);
+const x = c.getContext('2d');
 const top = DRAGON_RIDE_TOP * R;
 x.drawImage(src, 0, 0);
+x.scale(c.res / R, c.res / R);
 x.globalAlpha = 0.85;
 starWings(x, (DRAGON_W + 2) * R, (DRAGON_H + 2) * R, dir, frame, top);
 x.globalAlpha = 1;
-cache.set(k, c);
-return c;
+return rides.set(k, c);
 }

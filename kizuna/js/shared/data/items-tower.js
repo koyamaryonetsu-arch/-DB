@@ -13,4 +13,4 @@ argos_pendant: 'ほしみのぺんだんと',
 };
 
 
-export { TOWER_TREASURE_FLOORS, ITEMS_TOKEI, TOKEI_DROPS } from './items-tokei.js?v=fa5bfdad8296';
+export { TOWER_TREASURE_FLOORS, ITEMS_TOKEI, TOKEI_DROPS } from './items-tokei.js?v=920969a41edb';

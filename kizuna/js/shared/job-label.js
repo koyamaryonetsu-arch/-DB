@@ -12,7 +12,7 @@
 
 
 
-import { JOBS, JOB_HINTS } from './data/jobs.js?v=fa5bfdad8296';
+import { JOBS, JOB_HINTS } from './data/jobs.js?v=920969a41edb';
 
 
 

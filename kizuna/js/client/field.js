@@ -1,64 +1,67 @@
 
-import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=fa5bfdad8296';
-import { T, TILE_INFO } from '../shared/tiles.js?v=fa5bfdad8296';
-import { PLACES } from '../shared/maps/overworld.js?v=fa5bfdad8296';
-import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=fa5bfdad8296';
-import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=fa5bfdad8296';
-import { heroCanvas, heroLookKey } from './render/hero.js?v=fa5bfdad8296';
-import { shownEquip } from '../shared/look-equip.js?v=fa5bfdad8296';
-import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=fa5bfdad8296';
+import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js?v=920969a41edb';
+import { T, TILE_INFO } from '../shared/tiles.js?v=920969a41edb';
+import { PLACES } from '../shared/maps/overworld.js?v=920969a41edb';
+import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js?v=920969a41edb';
+import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js?v=920969a41edb';
+import { heroCanvas, heroLookKey } from './render/hero.js?v=920969a41edb';
 
-import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=fa5bfdad8296';
-import { MONSTERS } from '../shared/data/monsters.js?v=fa5bfdad8296';
+import { HeroCache } from './render/hero-cache.js?v=920969a41edb';
+import { heroFace } from './render/hero-preview.js?v=920969a41edb';
+import { shownEquip } from '../shared/look-equip.js?v=920969a41edb';
+import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js?v=920969a41edb';
 
-import { colorMon } from '../shared/data/variants.js?v=fa5bfdad8296';
-import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js?v=fa5bfdad8296';
-import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=fa5bfdad8296';
-import { chestVanishes } from '../shared/data/fieldchests.js?v=fa5bfdad8296';
-import { boardCanvas } from './render/boards.js?v=fa5bfdad8296';
-import { el } from './ui/dom.js?v=fa5bfdad8296';
-import { syncTreasureGates } from './ui/treasure.js?v=fa5bfdad8296';
-import { skyNpcSprite } from './render/sky-art.js?v=fa5bfdad8296';
-import { wagonDraws } from './render/wagon.js?v=fa5bfdad8296';
-import { drawTreasureGlow } from './render/treasure-glow.js?v=fa5bfdad8296';
-import { Weather } from './render/weather.js?v=fa5bfdad8296';
-import { flySpeed } from '../shared/data/sky.js?v=fa5bfdad8296';
-import { timeFlag } from '../shared/world/clock.js?v=fa5bfdad8296';
-import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=fa5bfdad8296';
-import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=fa5bfdad8296';
-import { huntMatch } from './ui/sources.js?v=fa5bfdad8296';
+import { wantedCanvas, bangCanvas } from './render/qv-art.js?v=920969a41edb';
+import { MONSTERS } from '../shared/data/monsters.js?v=920969a41edb';
 
-import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=fa5bfdad8296';
+import { colorMon } from '../shared/data/variants.js?v=920969a41edb';
+import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixel.js?v=920969a41edb';
+import { chestCanvas as chestCanvas3d } from './render/tex3d.js?v=920969a41edb';
+import { chestVanishes } from '../shared/data/fieldchests.js?v=920969a41edb';
+import { boardCanvas } from './render/boards.js?v=920969a41edb';
+import { el } from './ui/dom.js?v=920969a41edb';
+import { syncTreasureGates } from './ui/treasure.js?v=920969a41edb';
+import { skyNpcSprite } from './render/sky-art.js?v=920969a41edb';
+import { wagonDraws } from './render/wagon.js?v=920969a41edb';
+import { drawTreasureGlow } from './render/treasure-glow.js?v=920969a41edb';
+import { Weather } from './render/weather.js?v=920969a41edb';
+import { flySpeed } from '../shared/data/sky.js?v=920969a41edb';
+import { timeFlag } from '../shared/world/clock.js?v=920969a41edb';
+import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js?v=920969a41edb';
+import { rideShown, chosenVehicle } from '../shared/data/vehicles.js?v=920969a41edb';
+import { huntMatch } from './ui/sources.js?v=920969a41edb';
 
-import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=fa5bfdad8296';
-import { C9A } from '../shared/maps/c9a-flags.js?v=fa5bfdad8296';
+import { JOIN_NEAR, FOLLOW_STOP, JOIN_COOLDOWN_MS } from '../shared/join-rule.js?v=920969a41edb';
 
-import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=fa5bfdad8296';
+import { drawC9aDark2D, drawC9aDark3D, noteC9aSnap, drawC9aCraterFloor2D, drawC9aCraterGlow2D, drawC9aCrater3D } from './c9a-light.js?v=920969a41edb';
+import { C9A } from '../shared/maps/c9a-flags.js?v=920969a41edb';
 
-import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=fa5bfdad8296';
+import { drawC9bDark2D, drawC9bDark3D, drawC9bShade2D, drawC9bDecor2D, drawC9bDecor3D, mapLit9b } from './c9b-light.js?v=920969a41edb';
 
-import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=fa5bfdad8296';
+import { noteC9cTheme, c9cOtherAlpha, c9cChestAlpha, raftAt9c, drawRaft2D, raftEntity9c, drawC9cDark2D, drawC9cDark3D, drawC9cFlip2D, drawC9cFlip3D } from './c9c-view.js?v=920969a41edb';
 
-import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=fa5bfdad8296';
+import { noteC9dSnap, noteC9dStage, c9dSpicaLeft, c9dSingingSpica, drawC9dDark2D, drawC9dDark3D, drawC9dRing2D, drawC9dRing3D } from './c9d-view.js?v=920969a41edb';
 
-import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=fa5bfdad8296';
+import { noteC10aSnap, noteC10aStage, drawC10aLava2D, drawC10aLava3D, lavaShake10a, wideScale10a, drawC10aSpores } from './c10a-view.js?v=920969a41edb';
 
-import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=fa5bfdad8296';
+import { noteC10bSnap, noteC10bStage, c10bFieldFlag, drawC10bSneak2D, drawC10bSneak3D, drawC10bWater } from './c10b-view.js?v=920969a41edb';
 
-import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=fa5bfdad8296';
+import { noteC10cSnap, noteC10cStage, c10cFieldFlag, drawC10cSky } from './c10c-view.js?v=920969a41edb';
 
-import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=fa5bfdad8296';
-import { paintStarShip } from './render/c11a-npc-art.js?v=fa5bfdad8296';
+import { noteC10dStage, drawC10dSky2D, drawC10dSky3D } from './c10d-view.js?v=920969a41edb';
 
-import { paintFamilyShip } from './render/c12b-npc-art.js?v=fa5bfdad8296';
+import { noteC11aSnap, noteC11aStage, c11aInput, drawC11a2D, drawC11a3D } from './c11a-view.js?v=920969a41edb';
+import { paintStarShip } from './render/c11a-npc-art.js?v=920969a41edb';
 
-import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=fa5bfdad8296';
+import { paintFamilyShip } from './render/c12b-npc-art.js?v=920969a41edb';
 
-import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=fa5bfdad8296';
+import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js?v=920969a41edb';
 
-import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=fa5bfdad8296';
+import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js?v=920969a41edb';
 
-import { walkStep, nudgeStep } from './walk.js?v=fa5bfdad8296';
+import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js?v=920969a41edb';
+
+import { walkStep, nudgeStep } from './walk.js?v=920969a41edb';
 
 const huntTints = new WeakMap();
 
@@ -72,6 +75,8 @@ const FLOW_SPEED = 4.2; // 流れる 砂に 流される はやさ（マス/び�
 
 const RES_LO = 2, RES_HI = 4;
 const RES_HI_MAX_PX = 2.4e6; // これより おおきい がめんは 4ばいに しない（おそく なるので）
+
+const RES_FINE_MAX = 8, RES_FINE_MAX_PX = 3.2e6;
 
 const spriteCache = new Map();
 function charSprite(key, opts, dir, frame) {
@@ -171,8 +176,12 @@ export function faceURL(f) {
 const k = f.mon ? `m:${f.mon}` : `h:${heroLookKey(f.look)}:${f.job}:${equipKey(f.eq, f.job)}`;
 let u = faceCache.get(k);
 if (!u) {
-const c = followerSprite(f, 'down', 0);
+
+
+const fine = !f.mon && (globalThis.devicePixelRatio || 1) >= 2;
+const c = fine ? heroFace(f.look, f.job, equipKey(f.eq, f.job)) : followerSprite(f, 'down', 0);
 try { u = c.toDataURL(); } catch { u = ''; }
+if (fine && u) u += '#hero';
 faceCache.set(k, u);
 }
 return u;
@@ -242,6 +251,7 @@ this.roofCache = new Map();
 this.time = 0;
 this.r3d = null;
 this.view = '2d';
+this.heroes = new HeroCache();
 
 this.slide = null;
 this.riding = null;
@@ -278,7 +288,7 @@ const cv = document.getElementById('field3d');
 if (mode === '3d' && Field.webgl2() && cv) {
 if (!this.r3d) {
 try {
-const { Field3D } = await import('./render/field3d.js?v=fa5bfdad8296');
+const { Field3D } = await import('./render/field3d.js?v=920969a41edb');
 this.r3d = new Field3D(this, cv);
 } catch (e) {
 console.warn('2.5Dにできませんでした', e);
@@ -291,6 +301,7 @@ if (mode === '2d' && this.r3d) {
 this.r3d.dispose();
 this.r3d = null;
 }
+if (this.view !== mode) this.heroes.clear(); // 2D と 2.5D で 絵の しまい方が ちがう
 this.view = mode;
 this.resize();
 if (cv) cv.hidden = mode !== '3d';
@@ -311,6 +322,17 @@ this.vh = Math.ceil(h / this.scale);
 const dpr = window.devicePixelRatio || 1;
 const hi = this.view !== '3d' && !this.resCap && this.scale * dpr >= 3 && this.vw * this.vh * RES_HI * RES_HI <= RES_HI_MAX_PX;
 this.res = hi ? RES_HI : RES_LO;
+if (this.view !== '3d') {
+this.heroes.sharper = this.scale * dpr > RES_HI;
+if (hi && this.heroes.sharpAllowed()) {
+for (let r = Math.min(RES_FINE_MAX, Math.floor(this.scale * dpr)); r > RES_HI; r--) {
+if (this.vw * this.vh * r * r > RES_FINE_MAX_PX) continue;
+this.res = r;
+break;
+}
+}
+this.heroes.setDotPx(this.res);
+}
 this.canvas.width = this.vw * this.res;
 this.canvas.height = this.vh * this.res;
 this.ctx = ctxOf(this.canvas);
@@ -343,6 +365,7 @@ this.npcState.clear();
 this.actors.clear();
 for (const n of this.map.npcs) this.npcState.set(n.id, { x: n.x + 0.5, y: n.y + 0.5, dir: n.dir, t: Math.random() * 2000, hx: n.x + 0.5, hy: n.y + 0.5, moving: false });
 this.loadExplored();
+this.heroes.settle();
 }
 this.lastArea = null;
 this.snapCamera();
@@ -1063,6 +1086,8 @@ return (this.game.sky?.darkness() || 0) * 0.5;
 
 
 watchSpeed() {
+
+if (this.heroes.watch(this.lastDt || 0)) return this.resize();
 if (this.res !== RES_HI) return;
 this.speedN = (this.speedN || 0) + 1;
 if ((this.lastDt || 0) > 28) this.slowN = (this.slowN || 0) + 1;
@@ -1086,6 +1111,7 @@ noteC11aStage(this); // 第100回 A班: 曲の conStage
 noteC11bStage(this); // 第102回 A班: 曲の sideStage
 noteC11cStage(this); // 第103回 A班: 曲の pairStage
 noteC11dStage(this); // 第104回 A班: 曲の towerStage
+this.heroes.tick();
 if (this.r3d && this.map) return this.render3d();
 this.watchSpeed();
 const ctx = this.ctx;
@@ -1163,14 +1189,14 @@ objs.push({ y: o.y, draw: () => this.drawPlayer(o, camX, camY, o.look, o.job, fa
 o.fl.forEach((f, i) => {
 if (this.stageView || (this.hideGuests && f.guest)) return;
 const tp = this.trailPos(o, i + 1);
-if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(followerSprite(f, tp.dir, this.walkFrame(o.moving)), tp.x, tp.y, camX, camY) });
+if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), tp.x, tp.y, camX, camY) });
 });
 }
 
 const fl = this.stageView || this.myVehicle() ? [] : this.myFollowers(); // 乗り物に 乗っている 間は みんなで 乗っている（第37回）
 fl.forEach((f, i) => {
 const tp = this.trailPos(this.me, i + 1);
-if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(followerSprite(f, tp.dir, this.walkFrame(this.myStep)), tp.x, tp.y, camX, camY) });
+if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(this.followSprite('mf:' + i, f, tp.dir, this.myStep), tp.x, tp.y, camX, camY) });
 });
 
 if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
@@ -1265,6 +1291,7 @@ return m.weather || null;
 
 render3d() {
 const m = this.map;
+if (this.heroes.watch(this.lastDt || 0)) this.r3d.resize();
 this.r3d.render(this.lastDt || 16);
 
 const ctx = this.ctx;
@@ -1478,14 +1505,14 @@ const oShip = this.isOnWater(o.x, o.y);
 const oVeh = !oShip && this.otherVehicle(o);
 const oc = oShip ? shipSprite(o.dir || 'down', this.shipFrame(), this.map.ship)
 : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir)
-: playerSprite(o.look, o.job, o.dir || 'down', this.walkFrame(o.moving), o.eq);
+: this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
 if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
 out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
 o.fl.forEach((f, i) => {
 if (this.stageView || (this.hideGuests && f.guest)) return;
 if (oVeh) return;
 const tp = this.trailPos(o, i + 1);
-if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: followerSprite(f, tp.dir, this.walkFrame(o.moving)), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
+if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
 });
 }
 const myVeh = this.myVehicle();
@@ -1497,7 +1524,7 @@ const alg = c11cAlgolOnPed(this);
 if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
 (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
 const tp = this.trailPos(this.me, i + 1);
-if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: followerSprite(f, tp.dir, this.walkFrame(this.myStep)), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
+if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: this.followSprite('mf:' + i, f, tp.dir, this.myStep), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
 });
 if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
 for (const a of this.actors.values()) {
@@ -1510,7 +1537,7 @@ if (!hideMe && this.game.me) {
 const ship = this.isOnWater(this.me.x, this.me.y);
 const mc = ship ? shipSprite(this.me.dir || 'down', this.shipFrame(), this.map.ship)
 : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir)
-: playerSprite(this.game.me.look, this.game.me.job, this.me.dir || 'down', this.walkFrame(this.myStep), shownEquip(this.game.me));
+: this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
 if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
 out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
 
@@ -1529,6 +1556,20 @@ return onWater(this.map, x, y, (f) => this.gateFlag(f));
 shipFrame() {
 return Math.floor(this.time / 520) % 2;
 }
+
+
+
+personSprite(key, look, job, dir, moving, eq) {
+if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
+return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
+}
+
+
+followSprite(key, f, dir, moving) {
+if (f.mon || f.spica || f.algol) return followerSprite(f, dir, this.walkFrame(moving));
+return this.personSprite(key, f.look, f.job, dir, moving, f.eq);
+}
+
 
 walkFrame(moving) {
 return Math.floor(this.time / (moving ? (moving === 'run' ? 110 : 170) : 420)) % 2;
@@ -1567,10 +1608,21 @@ return rideShown(o?.vh, { running: !!o?.moving, ship: !!this.map && this.isOnWat
 }
 
 
+
+withRider(look, job, eq, dir, make) {
+if (this.heroes.res === 8) {
+const ek = equipKey(eq, job);
+const need = [[dir, 0], [dir, 1], ['down', 0]].map(([d, f]) => this.heroes.pose(look, job, ek, d, f));
+if (need.every(Boolean)) return make(':8', (d, f) => this.heroes.pose(look, job, ek, d, f % 2));
+}
+return make('', (d, f) => playerSprite(look, job, d, f, eq));
+}
+
+
 vehicleSprite(id, look, job, eq, dir) {
 const f = Math.floor(this.time / 120) % vehicleFrames(id);
 const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`;
-return vehicleCanvas(id, key, (d, fr) => playerSprite(look, job, d, fr, eq), dir || 'down', f);
+return this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => vehicleCanvas(id, key + tag, riderOf, dir || 'down', f));
 }
 
 myFollowers() {
@@ -1591,6 +1643,17 @@ return out;
 drawAt(c, x, y, camX, camY, shadow = true) {
 if (!c) return;
 
+if (c.ax !== undefined) {
+const x0 = Math.round(x * TS - 8 - camX), y0 = Math.round(y * TS - camY);
+if (shadow) {
+this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
+this.ctx.fillRect(x0 + 4, y0, 8, 2);
+}
+const cv = c.canvas();
+if (cv) this.drawFine(cv, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
+return;
+}
+
 const r = c.res || 1;
 const w = c.width / r, h = c.height / r;
 const px = Math.round(x * TS - w / 2 - camX);
@@ -1606,7 +1669,9 @@ this.drawFine(c, px, py, w, h);
 
 drawFine(c, x, y, w, h) {
 const ctx = this.ctx;
-const soft = (c.res || 1) > this.res;
+
+const r = c.res || 1;
+const soft = r > this.res || (r > 2 && this.res % r !== 0);
 if (soft) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; }
 ctx.drawImage(c, x, y, w, h);
 if (soft) ctx.imageSmoothingEnabled = false;
@@ -1624,7 +1689,7 @@ const ship = this.isOnWater(o.x, o.y);
 const veh = !ship && (mine ? this.myVehicle() : this.otherVehicle(o));
 const c = ship ? shipSprite(o.dir || 'down', this.shipFrame(), this.map.ship)
 : veh ? this.vehicleSprite(veh, look, job, eq, o.dir)
-: playerSprite(look, job, o.dir || 'down', this.walkFrame(mine ? this.myStep : o.moving), eq);
+: this.personSprite(mine ? 'me' : 'p:' + o.sid, look, job, o.dir || 'down', mine ? this.myStep : o.moving, eq);
 const ctx = this.ctx;
 const myParty = this.game.party?.id;
 

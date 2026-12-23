@@ -3,7 +3,7 @@
 
 
 
-import { ORN, ORN_SPOTS, ORN_NEED } from '../maps/ch6c-side.js?v=fa5bfdad8296';
+import { ORN, ORN_SPOTS, ORN_NEED } from '../maps/ch6c-side.js?v=920969a41edb';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

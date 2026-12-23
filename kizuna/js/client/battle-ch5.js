@@ -2,21 +2,21 @@
 
 
 
-import { KIND_NAMES } from '../shared/battle-ch5.js?v=fa5bfdad8296';
-import { ARGOS_EYES } from './render/ch5-tower-art.js?v=fa5bfdad8296';
-import { el } from './ui/dom.js?v=fa5bfdad8296';
+import { KIND_NAMES } from '../shared/battle-ch5.js?v=920969a41edb';
+import { ARGOS_EYES } from './render/ch5-tower-art.js?v=920969a41edb';
+import { el } from './ui/dom.js?v=920969a41edb';
 
-import { gaiaDraw, gaiaPresent } from './battle-gaia.js?v=fa5bfdad8296';
+import { gaiaDraw, gaiaPresent } from './battle-gaia.js?v=920969a41edb';
 
-import { noctoDraw, noctoPresent } from './battle-nocto.js?v=fa5bfdad8296';
+import { noctoDraw, noctoPresent } from './battle-nocto.js?v=920969a41edb';
 
-import { earthDraw, earthPresent } from './battle-earth.js?v=fa5bfdad8296';
+import { earthDraw, earthPresent } from './battle-earth.js?v=920969a41edb';
 
-import { finalDraw, finalPresent } from './battle-final.js?v=fa5bfdad8296';
+import { finalDraw, finalPresent } from './battle-final.js?v=920969a41edb';
 
-import { phantomDraw, phantomPresent } from './battle-phantom.js?v=fa5bfdad8296';
+import { phantomDraw, phantomPresent } from './battle-phantom.js?v=920969a41edb';
 
-import { ch6Draw, ch6Present } from './battle-ch6.js?v=fa5bfdad8296';
+import { ch6Draw, ch6Present } from './battle-ch6.js?v=920969a41edb';
 
 export const TOWER_SCREEN_ANIMS = ['star_light', 'star_judge', 'tower_gust', 'comet_tail'];
 export const TOWER_ALLY_FX = {

@@ -5,10 +5,10 @@
 
 
 
-import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN } from './monsters-c11b.js?v=fa5bfdad8296';
-import { C11B_BATTLE_B as C11B_BATTLE, C11B_TRACKS_B as C11B_TRACKS } from '../maps/c11b-flags.js?v=fa5bfdad8296';
+import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN } from './monsters-c11b.js?v=920969a41edb';
+import { C11B_BATTLE_B as C11B_BATTLE, C11B_TRACKS_B as C11B_TRACKS } from '../maps/c11b-flags.js?v=920969a41edb';
 
-import './boss-hints-c11b.js?v=fa5bfdad8296';
+import './boss-hints-c11b.js?v=920969a41edb';
 
 export const ENCOUNTERS_C11B = {
 t11b_alley: [

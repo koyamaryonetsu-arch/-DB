@@ -8,20 +8,20 @@
 
 
 
-import { T } from '../tiles.js?v=fa5bfdad8296';
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { parseRows16 } from './past.js?v=fa5bfdad8296';
-import { ENCOUNTER_TABLES } from '../data/encounters.js?v=fa5bfdad8296';
+import { T } from '../tiles.js?v=920969a41edb';
+import { npc } from './npc.js?v=920969a41edb';
+import { parseRows16 } from './past.js?v=920969a41edb';
+import { ENCOUNTER_TABLES } from '../data/encounters.js?v=920969a41edb';
 import {
 R1_ROWS, R2_ROWS, R3_ROWS, G1_ROWS, G2_ROWS, C10A_POS, cells10a, CRATER_STAIRS10A, CRATER_SCENE10A, UNDER_ROOT10A, STUMP10A,
 PED_RE10A, PED_FA10A, CRATER_FORK10A,
-} from './c10a-rows.js?v=fa5bfdad8296';
+} from './c10a-rows.js?v=920969a41edb';
 import {
 C10A, C10A_ACT4, C10A_RED, C10A_GREEN, C10A_BUDS, C10A_LEVERS, C10A_BONUS, C10A_PED, C10A_MAP, C10A_MAP_IDS, C10A_TABLE, C10A_CHEST_IDS,
 C10A_TRACKS, C10A_RED_BOSS_NAME, C10A_GREEN_BOSS_NAME,
-} from './c10a-flags.js?v=fa5bfdad8296';
-import { PEDESTALS9C } from './c9c.js?v=fa5bfdad8296';
-import { c10aChest } from '../data/items-c10a.js?v=fa5bfdad8296';
+} from './c10a-flags.js?v=920969a41edb';
+import { PEDESTALS9C } from './c9c.js?v=920969a41edb';
+import { c10aChest } from '../data/items-c10a.js?v=920969a41edb';
 
 export const CH10A_MAPS = [...C10A_MAP_IDS];
 

@@ -4,7 +4,7 @@
 
 
 
-import { fit, bez, taper, spark } from './ch3-draw.js?v=fa5bfdad8296';
+import { fit, bez, taper, spark } from './ch3-draw.js?v=920969a41edb';
 
 
 const OD = {

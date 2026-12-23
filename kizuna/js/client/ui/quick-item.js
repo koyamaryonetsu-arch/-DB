@@ -2,9 +2,9 @@
 
 
 
-import { el } from './dom.js?v=fa5bfdad8296';
-import { MAPS } from '../../shared/maps/index.js?v=fa5bfdad8296';
-import { quickItemOf, quickLabel, quickHere, quickPadOf } from '../../shared/data/quick-item.js?v=fa5bfdad8296';
+import { el } from './dom.js?v=920969a41edb';
+import { MAPS } from '../../shared/maps/index.js?v=920969a41edb';
+import { quickItemOf, quickLabel, quickHere, quickPadOf } from '../../shared/data/quick-item.js?v=920969a41edb';
 
 const CSS = `
 /* 大事な物の すぐ使う ボタン（client/ui/quick-item.js） */

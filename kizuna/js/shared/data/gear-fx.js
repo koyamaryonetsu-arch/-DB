@@ -7,11 +7,11 @@
 
 
 
-import { ITEMS } from './items.js?v=fa5bfdad8296';
-import { isShopGear, starsFor } from './items-rare.js?v=fa5bfdad8296';
+import { ITEMS } from './items.js?v=920969a41edb';
+import { isShopGear, starsFor } from './items-rare.js?v=920969a41edb';
 
-import { r88FxList, wearSetPower, r88Uses } from '../gear-r88.js?v=fa5bfdad8296';
-import { pkWearAdd } from '../gear-r88-pokemon.js?v=fa5bfdad8296'; // 第88回 G16班: しんかのきせき
+import { r88FxList, wearSetPower, r88Uses } from '../gear-r88.js?v=920969a41edb';
+import { pkWearAdd } from '../gear-r88-pokemon.js?v=920969a41edb'; // 第88回 G16班: しんかのきせき
 
 export const STAR = 'star_shard';
 

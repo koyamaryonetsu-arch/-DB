@@ -1,7 +1,7 @@
 
 
-import { rnd } from './axkit.js?v=fa5bfdad8296';
-import { add, obj, txt, bg, claw, whirl, rays, hands, ground, above, per, upMark, downMark, fist } from './axfx-o2-kit.js?v=fa5bfdad8296';
+import { rnd } from './axkit.js?v=920969a41edb';
+import { add, obj, txt, bg, claw, whirl, rays, hands, ground, above, per, upMark, downMark, fist } from './axfx-o2-kit.js?v=920969a41edb';
 
 const WOOD = ['#a0703a', '#6a4020', '#d8a868'];
 const WATER = ['#2a78d8', '#6ac8ff', '#eaf8ff'];

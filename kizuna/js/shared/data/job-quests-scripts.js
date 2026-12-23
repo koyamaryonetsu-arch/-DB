@@ -6,17 +6,17 @@
 
 
 
-import { S, N } from './fq-common.js?v=fa5bfdad8296';
-import { JQ_BY_LINE, jqPro } from './job-quests.js?v=fa5bfdad8296';
+import { S, N } from './fq-common.js?v=920969a41edb';
+import { JQ_BY_LINE, jqPro } from './job-quests.js?v=920969a41edb';
 import {
 F, stageOf, need, dirty, clueGot, rewardSteps, entry, bossSpot, orderPick,
 at, put, go, fly, rm, look, turn, W, later, hide, unhide, cast, uncast, hop, takeJob, nowJob,
-} from './jq-kit.js?v=fa5bfdad8296';
+} from './jq-kit.js?v=920969a41edb';
 
-import { JQ2_SCRIPTS, JQ2_STORY_SCRIPTS } from './job-quests2-scripts.js?v=fa5bfdad8296';
-import { JQ3_SCRIPTS, JQ3_STORY_SCRIPTS } from './job-quests3-scripts.js?v=fa5bfdad8296';
+import { JQ2_SCRIPTS, JQ2_STORY_SCRIPTS } from './job-quests2-scripts.js?v=920969a41edb';
+import { JQ3_SCRIPTS, JQ3_STORY_SCRIPTS } from './job-quests3-scripts.js?v=920969a41edb';
 
-import { JQP_SCRIPTS, JQP_STORY_SCRIPTS } from './job-quests-play.js?v=fa5bfdad8296';
+import { JQP_SCRIPTS, JQP_STORY_SCRIPTS } from './job-quests-play.js?v=920969a41edb';
 
 
 const QW = JQ_BY_LINE.war;

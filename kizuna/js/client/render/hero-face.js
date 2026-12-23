@@ -1,5 +1,6 @@
 
-import { mixC, mat, TH } from './hero-raster.js?v=fa5bfdad8296';
+import { mixC, mat, TH } from './hero-raster.js?v=920969a41edb';
+import { blinkArt } from './hero-motion.js?v=920969a41edb';
 
 
 
@@ -95,7 +96,8 @@ const k = cv.k, res = cv.res;
 const face = o.face || 'std';
 const pal = o.fire ? firePal(eyePal(o.iris)) : eyePal(o.iris);
 const set = res >= 8 ? (o.fem ? EYE8F : EYE8) : (o.fem ? EYE4F : EYE4);
-const art = set[face] || set.std;
+
+const art = o.blink && face !== 'smile' ? blinkArt(set[face] || set.std, o.blink) : set[face] || set.std;
 const w = art[0].length;
 const ey = H.y + EYE_V + (face === 'smile' ? 0.3 : 0);
 const gap = 2.95;
@@ -159,7 +161,8 @@ export function faceSide(cv, H, o) {
 const k = cv.k, res = cv.res;
 const face = o.face || 'std';
 const pal = o.fire ? firePal(eyePal(o.iris)) : eyePal(o.iris);
-const art = (res >= 8 ? SIDE8 : SIDE4)[face] || (res >= 8 ? SIDE8 : SIDE4).std;
+const art0 = (res >= 8 ? SIDE8 : SIDE4)[face] || (res >= 8 ? SIDE8 : SIDE4).std;
+const art = o.blink && face !== 'smile' ? blinkArt(art0, o.blink) : art0;
 const w = art[0].length;
 const ex = H.X(H.rx - 2.2);
 const ey = H.y + EYE_V + (face === 'smile' ? 0.3 : 0);

@@ -8,12 +8,12 @@
 
 
 
-import { MONSTERS } from '../shared/data/monsters.js?v=fa5bfdad8296';
-import { lightCenters } from '../shared/maps/c9a-light.js?v=fa5bfdad8296';
-import { LIGHT_SPICA9B, underCenters, flagKey9b, mapCells9b, pillarStage } from '../shared/maps/c9b-light.js?v=fa5bfdad8296';
-import { TS } from './render/tiles.js?v=fa5bfdad8296';
-import { ctxOf } from './render/pixel.js?v=fa5bfdad8296';
-import { Painter } from './render/pixel.js?v=fa5bfdad8296';
+import { MONSTERS } from '../shared/data/monsters.js?v=920969a41edb';
+import { lightCenters } from '../shared/maps/c9a-light.js?v=920969a41edb';
+import { LIGHT_SPICA9B, underCenters, flagKey9b, mapCells9b, pillarStage } from '../shared/maps/c9b-light.js?v=920969a41edb';
+import { TS } from './render/tiles.js?v=920969a41edb';
+import { ctxOf } from './render/pixel.js?v=920969a41edb';
+import { Painter } from './render/pixel.js?v=920969a41edb';
 
 const DARK = 'rgba(2, 2, 8, 0.96)';
 const has9b = (field) => (f) => field.hasFlag(f);

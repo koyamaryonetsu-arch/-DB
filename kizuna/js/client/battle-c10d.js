@@ -7,11 +7,11 @@
 
 
 
-import { C10D_MIRARE, C10D_GUARDS, C10D_COPY } from '../shared/data/monsters-c10d.js?v=fa5bfdad8296';
-import { NARASU } from '../shared/data/abilities-c10d.js?v=fa5bfdad8296';
-import { NOTE_COLORS } from '../shared/battle-c10d.js?v=fa5bfdad8296';
-import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
-import { playC10dBreak, playC10dNote, playC10dCrack } from './render/battlefx-c10d.js?v=fa5bfdad8296';
+import { C10D_MIRARE, C10D_GUARDS, C10D_COPY } from '../shared/data/monsters-c10d.js?v=920969a41edb';
+import { NARASU } from '../shared/data/abilities-c10d.js?v=920969a41edb';
+import { NOTE_COLORS } from '../shared/battle-c10d.js?v=920969a41edb';
+import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { playC10dBreak, playC10dNote, playC10dCrack } from './render/battlefx-c10d.js?v=920969a41edb';
 
 
 export const C10D_OWN_TELE = [C10D_MIRARE, ...C10D_GUARDS, C10D_COPY];

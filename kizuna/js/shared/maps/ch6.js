@@ -7,18 +7,18 @@
 
 
 
-import { attachPast, PAST_MAPS, PAST_POS, PAST_ID } from './past.js?v=fa5bfdad8296';
-import { buildShrineMaps, SHRINE_MAPS } from './toki-shrine.js?v=fa5bfdad8296';
-import { buildRuinMaps, RUIN_MAPS } from './toki-ruin.js?v=fa5bfdad8296';
-import { buildHoshimichiMaps, HM_MAPS, attachShaPast, attachShaNow } from './hoshimichi.js?v=fa5bfdad8296';
-import { attachCh6Side } from './ch6-side.js?v=fa5bfdad8296';
-import { buildTokeiMaps, TK_MAPS, attachTokeiPast, attachTokeiNow } from './tokei.js?v=fa5bfdad8296';
-import { attachCh6cSide } from './ch6c-side.js?v=fa5bfdad8296';
-import { buildTokeiHighMaps, TH_MAPS, attachTokeiHigh } from './tokei-high.js?v=fa5bfdad8296';
+import { attachPast, PAST_MAPS, PAST_POS, PAST_ID } from './past.js?v=920969a41edb';
+import { buildShrineMaps, SHRINE_MAPS } from './toki-shrine.js?v=920969a41edb';
+import { buildRuinMaps, RUIN_MAPS } from './toki-ruin.js?v=920969a41edb';
+import { buildHoshimichiMaps, HM_MAPS, attachShaPast, attachShaNow } from './hoshimichi.js?v=920969a41edb';
+import { attachCh6Side } from './ch6-side.js?v=920969a41edb';
+import { buildTokeiMaps, TK_MAPS, attachTokeiPast, attachTokeiNow } from './tokei.js?v=920969a41edb';
+import { attachCh6cSide } from './ch6c-side.js?v=920969a41edb';
+import { buildTokeiHighMaps, TH_MAPS, attachTokeiHigh } from './tokei-high.js?v=920969a41edb';
 
-import { attachCh7 } from './c7.js?v=fa5bfdad8296';
+import { attachCh7 } from './c7.js?v=920969a41edb';
 
-import { attachCh8 } from './c8.js?v=fa5bfdad8296';
+import { attachCh8 } from './c8.js?v=920969a41edb';
 
 
 export const CH6_MAPS = [...PAST_MAPS, ...SHRINE_MAPS, ...RUIN_MAPS];

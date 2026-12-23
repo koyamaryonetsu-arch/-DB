@@ -4,11 +4,11 @@
 
 
 
-import { heroCanvas } from './render/hero.js?v=fa5bfdad8296';
-import { monsterCanvas } from './render/monsters.js?v=fa5bfdad8296';
-import { equipKey } from './render/chars.js?v=fa5bfdad8296';
-import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=fa5bfdad8296';
-import { el } from './ui/dom.js?v=fa5bfdad8296';
+import { heroCanvas } from './render/hero.js?v=920969a41edb';
+import { monsterCanvas } from './render/monsters.js?v=920969a41edb';
+import { equipKey } from './render/chars.js?v=920969a41edb';
+import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js?v=920969a41edb';
+import { el } from './ui/dom.js?v=920969a41edb';
 
 
 export const TEMPLE_SCREEN_ANIMS = ['whirlpool', 'water_breath', 'big_wave', 'water_rain', 'siren_song'];

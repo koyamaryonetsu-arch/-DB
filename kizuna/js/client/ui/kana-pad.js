@@ -2,7 +2,7 @@
 
 
 
-import { el } from './dom.js?v=fa5bfdad8296';
+import { el } from './dom.js?v=920969a41edb';
 
 const HIRA_ROWS = [
 'あかさたなはまやらわ',

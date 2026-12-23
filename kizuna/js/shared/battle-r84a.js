@@ -30,9 +30,9 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { mpCost } from './stats.js?v=fa5bfdad8296';
+import { JOBS } from './data/jobs.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { mpCost } from './stats.js?v=920969a41edb';
 
 export const R84A_LINE = ['furyo', 'reikai_tantei', 'yusuke', 'makai_prince'];
 

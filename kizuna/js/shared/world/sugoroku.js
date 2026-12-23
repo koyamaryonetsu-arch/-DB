@@ -15,19 +15,19 @@
 
 
 
-import { ITEMS } from '../data/items.js?v=fa5bfdad8296';
-import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=fa5bfdad8296';
-import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=fa5bfdad8296';
+import { ITEMS } from '../data/items.js?v=920969a41edb';
+import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js?v=920969a41edb';
+import { FIXED_ENCOUNTERS } from '../data/encounters.js?v=920969a41edb';
 import {
 BOARDS, BOARD_BY_ID, nextOptions, DICE, DICE_MAX, TICKET_ITEM, TICKET_COINS, MEDAL_TICKETS, TICKET_BUY_MAX,
 TRAP_TEXT, SG_HOOKS, MOVE_TYPES, SQ_NAME, SUGOROKU_MAP, WHEEL, SG_COINS, SALE_RATE,
-} from '../data/sugoroku.js?v=fa5bfdad8296';
-import { MONSTERS } from '../data/monsters.js?v=fa5bfdad8296';
-import { tierInfo, casinoTier } from '../data/casino-tier.js?v=fa5bfdad8296';
-import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=fa5bfdad8296';
-import { partyOf } from './party.js?v=fa5bfdad8296';
-import { startFixedBattle } from './battles.js?v=fa5bfdad8296';
-import { casinoOpen } from './casino.js?v=fa5bfdad8296';
+} from '../data/sugoroku.js?v=920969a41edb';
+import { MONSTERS } from '../data/monsters.js?v=920969a41edb';
+import { tierInfo, casinoTier } from '../data/casino-tier.js?v=920969a41edb';
+import { coinsOf, COIN_MAX, medalsHeld, medalsSpent } from '../data/casino.js?v=920969a41edb';
+import { partyOf } from './party.js?v=920969a41edb';
+import { startFixedBattle } from './battles.js?v=920969a41edb';
+import { casinoOpen } from './casino.js?v=920969a41edb';
 
 const GOLD_MAX = 9999999;
 const TRAIL_MAX = 80;

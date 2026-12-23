@@ -79,13 +79,13 @@ dark_throne: { name: '空飛ぶ玉座', price: 9000, jobs: ['maou', 'hakaishin',
 };
 
 
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=fa5bfdad8296'; Object.assign(VEHICLES, FAMILY_VEHICLES);
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=920969a41edb'; Object.assign(VEHICLES, FAMILY_VEHICLES);
 
-import { QV_VEHICLES } from './qv-items.js?v=fa5bfdad8296'; Object.assign(VEHICLES, QV_VEHICLES);
+import { QV_VEHICLES } from './qv-items.js?v=920969a41edb'; Object.assign(VEHICLES, QV_VEHICLES);
 
-import { PRIZE_VEHICLES } from './vehicles-prize.js?v=fa5bfdad8296'; Object.assign(VEHICLES, PRIZE_VEHICLES);
+import { PRIZE_VEHICLES } from './vehicles-prize.js?v=920969a41edb'; Object.assign(VEHICLES, PRIZE_VEHICLES);
 
-import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=fa5bfdad8296'; Object.assign(VEHICLES, TOKEI_VEHICLES);
+import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=920969a41edb'; Object.assign(VEHICLES, TOKEI_VEHICLES);
 
 VEHICLES.open_car.jobs.push('new_kawaii', 'smap'); VEHICLES.swan_boat.jobs.push('oogosho'); VEHICLES.food_cart.jobs.push('five_star_chef');
 
@@ -107,7 +107,7 @@ VEHICLES.psy_float.jobs.push('psychicer', 'saiki');
 
 VEHICLES.big_tiger = { name: '大きなトラ', price: 4200, jobs: ['samurai_kid', 'raijin_sword', 'yaiba', 'ryujin_samurai'], desc: 'しまもようの大きなトラ。背中に乗せて、山道もぐんぐん走る。' };
 
-import { PHANTOM_VEHICLES } from './vehicles-phantom.js?v=fa5bfdad8296'; Object.assign(VEHICLES, PHANTOM_VEHICLES);
+import { PHANTOM_VEHICLES } from './vehicles-phantom.js?v=920969a41edb'; Object.assign(VEHICLES, PHANTOM_VEHICLES);
 
 VEHICLES.twin_cat = { name: '二またの大ねこ', price: 5200, jobs: ['hanyo_boy', 'tessaiga_user', 'inuyasha', 'bakuryuha'], desc: 'しっぽが2本ある、大きなねこ。足元の炎で、空もかける。' };
 
@@ -126,14 +126,14 @@ VEHICLES.feast_cart = { name: 'ごちそうの荷車', price: 4400, jobs: ['tabi
 VEHICLES.tenka_ring = { name: '武術会のリング', price: 26000, jobs: ['tenkaichi_king'], phantom: true, desc: '4人の力持ちがかつぐ、武術会のリング。4すみのはたが、風でゆれる。' };
 VEHICLES.hippo_stage = { name: '空飛ぶカバの軍師台', price: 27000, jobs: ['chaos_gunshi'], phantom: true, desc: '空飛ぶカバがせおう、軍師の台。白と黒のはたと、作戦の地図がのっている。' };
 
-import { R86A_VEHICLES } from './jobs-r86a.js?v=fa5bfdad8296'; Object.assign(VEHICLES, R86A_VEHICLES);
+import { R86A_VEHICLES } from './jobs-r86a.js?v=920969a41edb'; Object.assign(VEHICLES, R86A_VEHICLES);
 
 VEHICLES.twin_cat.jobs.push('yokai_bridge');
 VEHICLES.teacher_bike.jobs.push('yokai_bridge');
 VEHICLES.big_tiger.jobs.push('ryujin_kenshi');
 VEHICLES.fire_dragon.jobs.push('ryujin_kenshi');
 
-import { KIZUNA_VEHICLES } from './kizuna.js?v=fa5bfdad8296'; Object.assign(VEHICLES, KIZUNA_VEHICLES);
+import { KIZUNA_VEHICLES } from './kizuna.js?v=920969a41edb'; Object.assign(VEHICLES, KIZUNA_VEHICLES);
 VEHICLES.fire_dragon.jobs.push('kuuchou_master', 'hachiryu_hokage');
 VEHICLES.kei_truck.jobs.push('kuuchou_master');
 VEHICLES.ninja_dash.jobs.push('hachiryu_hokage');

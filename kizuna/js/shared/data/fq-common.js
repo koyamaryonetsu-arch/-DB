@@ -1,10 +1,10 @@
 
 
 
-import { JOBS, jobAncestry, JOB_MAX_LEVEL } from './jobs.js?v=fa5bfdad8296';
-import { FAMILY_VEHICLES } from './vehicles-family.js?v=fa5bfdad8296';
+import { JOBS, jobAncestry, JOB_MAX_LEVEL } from './jobs.js?v=920969a41edb';
+import { FAMILY_VEHICLES } from './vehicles-family.js?v=920969a41edb';
 
-import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=fa5bfdad8296';
+import { TOKEI_VEHICLES } from './vehicles-tokei.js?v=920969a41edb';
 
 export const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 export const N = (...lines) => lines.map((l) => ['say', null, l]);

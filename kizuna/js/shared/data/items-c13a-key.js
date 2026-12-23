@@ -1,6 +1,6 @@
 
 
-import { C13A_PROMISE_ITEM } from '../maps/c13a-names.js?v=fa5bfdad8296';
+import { C13A_PROMISE_ITEM } from '../maps/c13a-names.js?v=920969a41edb';
 
 export const ITEMS_C13A_KEY = {
 [C13A_PROMISE_ITEM]: {

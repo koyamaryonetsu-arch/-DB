@@ -7,18 +7,18 @@
 
 
 
-import { MAPS } from '../maps/index.js?v=fa5bfdad8296';
-import { C6, PAST_ID } from '../maps/past.js?v=fa5bfdad8296';
+import { MAPS } from '../maps/index.js?v=920969a41edb';
+import { C6, PAST_ID } from '../maps/past.js?v=920969a41edb';
 import {
 C6B, HF, STARSIGHT, SAP_DIRS, SAP_FLAG, SAP_GOOD, CATCH5, OPEN6, WAIT6, HBOSS, END_P6,
 HM_POS, HM_STONES, HM_FLOORS, HM_BOSS_FLOOR, SHA, stoneIndex, hmMapId,
-} from '../maps/hoshimichi.js?v=fa5bfdad8296';
-import { isNightFor, advanceClock } from '../world/clock.js?v=fa5bfdad8296';
-import { unstickAll } from '../world/hazards.js?v=fa5bfdad8296';
-import { partyOf } from '../world/party.js?v=fa5bfdad8296';
-import { applyCh6Side, CH6_SIDE_STORY_SCRIPTS } from './sidequests-ch6.js?v=fa5bfdad8296';
+} from '../maps/hoshimichi.js?v=920969a41edb';
+import { isNightFor, advanceClock } from '../world/clock.js?v=920969a41edb';
+import { unstickAll } from '../world/hazards.js?v=920969a41edb';
+import { partyOf } from '../world/party.js?v=920969a41edb';
+import { applyCh6Side, CH6_SIDE_STORY_SCRIPTS } from './sidequests-ch6.js?v=920969a41edb';
 
-import { C6C_OBJ, elderCh6c, ch6StaleObjective } from './story-ch6c.js?v=fa5bfdad8296';
+import { C6C_OBJ, elderCh6c, ch6StaleObjective } from './story-ch6c.js?v=920969a41edb';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

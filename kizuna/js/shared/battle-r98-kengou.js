@@ -2,7 +2,7 @@
 
 
 
-import { TAMA_BY_JOB, TAMA_ORDER, bestTama, tamaOf, tamaScore } from './battle-r82b.js?v=fa5bfdad8296';
+import { TAMA_BY_JOB, TAMA_ORDER, bestTama, tamaOf, tamaScore } from './battle-r82b.js?v=920969a41edb';
 
 
 TAMA_BY_JOB.tenka_kengou = TAMA_ORDER;

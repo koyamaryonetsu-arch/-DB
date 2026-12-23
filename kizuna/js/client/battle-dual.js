@@ -2,16 +2,16 @@
 
 
 
-import { el, esc, ListMenu, toast } from './ui/dom.js?v=fa5bfdad8296';
-import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=fa5bfdad8296';
-import { comboAllowed, weaponOk } from '../shared/stats.js?v=fa5bfdad8296';
-import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=fa5bfdad8296';
+import { el, esc, ListMenu, toast } from './ui/dom.js?v=920969a41edb';
+import { ABILITIES, ELEMENT_NAMES } from '../shared/data/abilities.js?v=920969a41edb';
+import { comboAllowed, weaponOk } from '../shared/stats.js?v=920969a41edb';
+import { dualOptions, dualKnown, dualMateText, dualOnceReason } from '../shared/data/dual.js?v=920969a41edb';
 
-import { dualFor } from '../shared/ability-label.js?v=fa5bfdad8296';
-import { faceURL } from './field.js?v=fa5bfdad8296';
-import { targetText } from './ui/info.js?v=fa5bfdad8296';
-import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=fa5bfdad8296';
-import { BW, BH } from './render/battlefx.js?v=fa5bfdad8296';
+import { dualFor } from '../shared/ability-label.js?v=920969a41edb';
+import { faceURL } from './field.js?v=920969a41edb';
+import { targetText } from './ui/info.js?v=920969a41edb';
+import { playDualCutin, playDualFinale, cutMs, dualFxOf, addDualCss } from './render/dualfx.js?v=920969a41edb';
+import { BW, BH } from './render/battlefx.js?v=920969a41edb';
 
 const SECRET = '効果は？？？（一度使うと分かる）';
 

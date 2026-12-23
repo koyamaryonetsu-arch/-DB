@@ -11,8 +11,8 @@
 
 
 
-import { npc } from './npc.js?v=fa5bfdad8296';
-import { openSpot } from './labyrinth.js?v=fa5bfdad8296';
+import { npc } from './npc.js?v=920969a41edb';
+import { openSpot } from './labyrinth.js?v=920969a41edb';
 
 
 export const WQ2_OPEN = 'c5_clear';

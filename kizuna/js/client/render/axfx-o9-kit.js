@@ -12,8 +12,8 @@
 
 
 
-import { softGlow, disc, clamp01, lerp, easeOut, hash } from './axkit.js?v=fa5bfdad8296';
-import { kf, envOf } from './axfx-o4-kit.js?v=fa5bfdad8296';
+import { softGlow, disc, clamp01, lerp, easeOut, hash } from './axkit.js?v=920969a41edb';
+import { kf, envOf } from './axfx-o4-kit.js?v=920969a41edb';
 
 const TAU = Math.PI * 2;
 const OUT = '#1c1a2a';

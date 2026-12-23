@@ -1,8 +1,8 @@
 
 
 
-import { obj, fly, text, bg, hands, ground, above, per, partyTop, hitFx, allyGlow, upArrow } from './axfx-o7-kit.js?v=fa5bfdad8296';
-import { rnd } from './axkit.js?v=fa5bfdad8296';
+import { obj, fly, text, bg, hands, ground, above, per, partyTop, hitFx, allyGlow, upArrow } from './axfx-o7-kit.js?v=920969a41edb';
+import { rnd } from './axkit.js?v=920969a41edb';
 
 const FIRE = ['#ffffff', '#ffd23a', '#ff7a1a', '#c8302a'];
 const SUN = '#ff8a1a';

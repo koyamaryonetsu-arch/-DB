@@ -25,16 +25,16 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { DUAL_TECHS } from './data/dual.js?v=fa5bfdad8296';
-import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=fa5bfdad8296';
-import { UTSURU } from './data/abilities-c10c.js?v=fa5bfdad8296';
-import { C10C_B as C10C } from './maps/c10c-flags.js?v=fa5bfdad8296';
-import { TERU } from './data/abilities-c9b.js?v=fa5bfdad8296';
-import { SONG } from './data/abilities-c9d.js?v=fa5bfdad8296';
-import { canUse } from './ai.js?v=fa5bfdad8296';
-import { c10Pick, someoneChooses } from './battle-c10a.js?v=fa5bfdad8296';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { DUAL_TECHS } from './data/dual.js?v=920969a41edb';
+import { C10C_COLONEL, C10C_ALGOL, COLONEL_NAME, ALGOL_NAME } from './data/monsters-c10c.js?v=920969a41edb';
+import { UTSURU } from './data/abilities-c10c.js?v=920969a41edb';
+import { C10C_B as C10C } from './maps/c10c-flags.js?v=920969a41edb';
+import { TERU } from './data/abilities-c9b.js?v=920969a41edb';
+import { SONG } from './data/abilities-c9d.js?v=920969a41edb';
+import { canUse } from './ai.js?v=920969a41edb';
+import { c10Pick, someoneChooses } from './battle-c10a.js?v=920969a41edb';
 
 export { UTSURU };
 export const BOLT = 'm10k_bolt';

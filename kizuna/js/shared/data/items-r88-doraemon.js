@@ -6,7 +6,7 @@
 
 
 
-import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=fa5bfdad8296';
+import { weapon, armor, shield, head, acc, priceUp } from './items-r88-kit.js?v=920969a41edb';
 
 const D = { work: 'doraemon' };
 

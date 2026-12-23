@@ -1,6 +1,6 @@
 
 
-import { Painter } from './pixel.js?v=fa5bfdad8296';
+import { Painter } from './pixel.js?v=920969a41edb';
 
 function paintAltar(f) {
 const p = new Painter(16, 21);

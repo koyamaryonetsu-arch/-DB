@@ -13,7 +13,7 @@
 
 
 
-import { RYU_SET } from './abilities-r85b.js?v=fa5bfdad8296';
+import { RYU_SET } from './abilities-r85b.js?v=920969a41edb';
 
 const STATUS_ALL = ['poison', 'sleep', 'paralyze', 'confuse', 'blind', 'silence'];
 

@@ -1,6 +1,6 @@
 
 
-import { obj, word, strip, arrows, strike, picks, backdrop, UP, rnd, GOLD, HEAL, MP, src, papers, healAt, confetti } from './axfx-o3-lib.js?v=fa5bfdad8296';
+import { obj, word, strip, arrows, strike, picks, backdrop, UP, rnd, GOLD, HEAL, MP, src, papers, healAt, confetti } from './axfx-o3-lib.js?v=920969a41edb';
 
 const GPAL = { main: '#ffd23a', glow: '#fff0a0', core: '#ffffff', dark: '#a06a0a', list: ['#ffd23a', '#fff6b0', '#ffffff'] };
 const RPAL = { main: '#e8202a', glow: '#ff6a5a', core: '#ffffff', dark: '#1a0a0a', list: ['#ff3a2a', '#1a1a22', '#ffd0c0'] };

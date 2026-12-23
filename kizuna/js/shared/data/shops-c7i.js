@@ -1,8 +1,8 @@
 
 
 
-import { C7S_SHOP_WEAPONS, C7S_SHOP_ARMOR, C7S_SHOP_TOOLS } from './items-c7s.js?v=fa5bfdad8296';
-import { addR81Shops } from './items-r81.js?v=fa5bfdad8296';
+import { C7S_SHOP_WEAPONS, C7S_SHOP_ARMOR, C7S_SHOP_TOOLS } from './items-c7s.js?v=920969a41edb';
+import { addR81Shops } from './items-r81.js?v=920969a41edb';
 
 export const SHOPS_C7I = {
 c7i_weapon: {

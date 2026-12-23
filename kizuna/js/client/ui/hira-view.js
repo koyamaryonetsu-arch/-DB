@@ -6,9 +6,9 @@
 
 
 
-import { HIRAMEKI } from '../../shared/data/hirameki.js?v=fa5bfdad8296';
-import { hiraProgress } from '../../shared/stats.js?v=fa5bfdad8296';
-import { abilityFor } from '../../shared/ability-label.js?v=fa5bfdad8296';
+import { HIRAMEKI } from '../../shared/data/hirameki.js?v=920969a41edb';
+import { hiraProgress } from '../../shared/stats.js?v=920969a41edb';
+import { abilityFor } from '../../shared/ability-label.js?v=920969a41edb';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 

@@ -19,7 +19,7 @@
 
 
 
-import { mat, ramp, TH, mixC } from './hero-raster.js?v=fa5bfdad8296';
+import { mat, ramp, TH, mixC } from './hero-raster.js?v=920969a41edb';
 
 export const R41B_JOBS = ['snow_queen', 'fifth_spirit'];
 
@@ -129,7 +129,7 @@ const r = Math.max(1, Math.round(0.9 * k));
 for (let j = 0; j < 4; j++) {
 const [u, v] = ORB_AT[(j + (f || 0)) % 4];
 const [hi, col] = ORBS[j];
-const cx = u * k, cy = v * k;
+const cx = (u + (img.mg?.l || 0)) * k, cy = (v + (img.mg?.t || 0)) * k;
 for (let dy = -r - 1; dy <= r + 1; dy++) {
 for (let dx = -r - 1; dx <= r + 1; dx++) {
 const d = Math.hypot(dx, dy);

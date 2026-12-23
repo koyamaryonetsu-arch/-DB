@@ -6,9 +6,9 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
-import { prand } from './pixel.js?v=fa5bfdad8296';
-import { THEME_PARTS } from './tiles-castle.js?v=fa5bfdad8296';
+import { T } from '../../shared/tiles.js?v=920969a41edb';
+import { prand } from './pixel.js?v=920969a41edb';
+import { THEME_PARTS } from './tiles-castle.js?v=920969a41edb';
 
 const RK = { d: '#06060c', b: '#12121e', l: '#20203a', hl: '#34345a' }; // 川の 岩かべ
 const BK = { d: '#1a1824', b: '#2a2836', l: '#3c3a4c', hl: '#5a5870' }; // 川岸

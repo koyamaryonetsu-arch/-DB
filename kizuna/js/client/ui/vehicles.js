@@ -1,16 +1,17 @@
 
 
 
-import { el, esc } from './dom.js?v=fa5bfdad8296';
-import { Counter } from './counter.js?v=fa5bfdad8296';
-import { request } from './shop.js?v=fa5bfdad8296';
-import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
-import { vehicleCanvas } from '../render/vehicle-art.js?v=fa5bfdad8296';
-import { heroLookKey } from '../render/hero.js?v=fa5bfdad8296';
-import { equipKey } from '../render/chars.js?v=fa5bfdad8296';
-import { playerSprite } from '../field.js?v=fa5bfdad8296';
-import { shownEquip } from '../../shared/look-equip.js?v=fa5bfdad8296';
-import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=fa5bfdad8296';
+import { el, esc } from './dom.js?v=920969a41edb';
+import { Counter } from './counter.js?v=920969a41edb';
+import { request } from './shop.js?v=920969a41edb';
+import { boardIconURL } from '../render/boards.js?v=920969a41edb';
+import { vehicleCanvas } from '../render/vehicle-art.js?v=920969a41edb';
+import { heroLookKey } from '../render/hero.js?v=920969a41edb';
+import { equipKey } from '../render/chars.js?v=920969a41edb';
+import { playerSprite } from '../field.js?v=920969a41edb';
+import { heroPreview, heroStill } from '../render/hero-preview.js?v=920969a41edb';
+import { shownEquip } from '../../shared/look-equip.js?v=920969a41edb';
+import { VEHICLES, vehicleShelf, ownedVehicles, chosenVehicle } from '../../shared/data/vehicles.js?v=920969a41edb';
 
 const DIRS = ['down', 'left', 'up', 'right'];
 const RIDE_NOTE = '走っている時だけ乗る（歩く時はいつもの絵）。速さは同じ。\n乗っている間は、仲間も一緒に乗っている。';
@@ -42,17 +43,18 @@ const ds = el('div', { class: 'ds' });
 const nt = el('div', { class: 'nt', text: RIDE_NOTE });
 const box = el('div', { class: 'veh-pv' }, cv, nm, ds, nt);
 let id = null, t = 0;
+const live = heroPreview(40);
 const draw = () => {
 const me = game.me;
 if (!me) return;
 const eq = shownEquip(me);
-const dir = DIRS[Math.floor(t / 6) % 4];
+const dir = DIRS[Math.floor(t / 14) % 4];
 const x = cv.getContext('2d');
 x.clearRect(0, 0, cv.width, cv.height);
 x.imageSmoothingEnabled = false;
 const key = `${heroLookKey(me.look)}:${me.job}:${equipKey(eq, me.job)}`;
-const c = id ? vehicleCanvas(id, key, (d, f) => playerSprite(me.look, me.job, d, f, eq), dir, t % 3)
-: playerSprite(me.look, me.job, dir, t % 2, eq);
+const c = id ? vehicleCanvas(id, `${key}:8`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, Math.floor((t * 60) / 140) % 3)
+: playerSprite(me.look, me.job, dir, 0, eq);
 if (!c) return;
 
 let k = 3 / (c.res || 4);
@@ -62,9 +64,14 @@ x.fillStyle = 'rgba(0,0,0,0.28)';
 x.beginPath();
 x.ellipse(cv.width / 2, cv.height - 14, Math.max(14, w * 0.36), 5, 0, 0, Math.PI * 2);
 x.fill();
+if (!id) {
+
+live.draw(x, { look: me.look, job: me.job, eq, dir, moving: true, res: 4, k, x: Math.round((cv.width - w) / 2), y: Math.round(cv.height - 12 - h + 4.5) });
+return;
+}
 x.drawImage(c, Math.round((cv.width - w) / 2), Math.round(cv.height - 12 - h + 3 * 3 / 2), Math.round(w), Math.round(h));
 };
-const timer = setInterval(() => { t++; draw(); }, 140);
+const timer = setInterval(() => { t++; draw(); }, 60);
 return {
 box,
 set(v) {

@@ -1,7 +1,7 @@
 
 
 
-import { fit, spark } from './ch3-draw.js?v=fa5bfdad8296';
+import { fit, spark } from './ch3-draw.js?v=920969a41edb';
 
 
 function star4(g, x, y, s, c, core) {

@@ -29,12 +29,12 @@
 
 
 
-import { MONSTERS } from './data/monsters.js?v=fa5bfdad8296';
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { POCKET_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, SHADOW_NAME, C13D_TOOL_KINDS, C13D_SEALS } from './data/monsters-c13d.js?v=fa5bfdad8296';
-import { TOOL, USE, REACH, STEAL, FLINCH } from './data/abilities-c13d.js?v=fa5bfdad8296';
-import { pickPeople } from './battle-c9a.js?v=fa5bfdad8296';
-import { peopleOf10 } from './battle-c10a.js?v=fa5bfdad8296';
+import { MONSTERS } from './data/monsters.js?v=920969a41edb';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { POCKET_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, SHADOW_NAME, C13D_TOOL_KINDS, C13D_SEALS } from './data/monsters-c13d.js?v=920969a41edb';
+import { TOOL, USE, REACH, STEAL, FLINCH } from './data/abilities-c13d.js?v=920969a41edb';
+import { pickPeople } from './battle-c9a.js?v=920969a41edb';
+import { peopleOf10 } from './battle-c10a.js?v=920969a41edb';
 
 export { TOOL, USE, REACH, STEAL, FLINCH };
 

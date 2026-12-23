@@ -8,7 +8,7 @@
 
 
 
-import { weapon, armor, shield, acc, priceUp } from './items-r88-kit.js?v=fa5bfdad8296';
+import { weapon, armor, shield, acc, priceUp } from './items-r88-kit.js?v=920969a41edb';
 
 const A = { work: 'abarenbo' };
 const B = { work: 'class3b' };

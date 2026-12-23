@@ -5,18 +5,18 @@
 
 
 
-import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=fa5bfdad8296';
+import { TRIAL_HOOKS, TRIAL_KEEPER } from '../data/story-trials.js?v=920969a41edb';
 import {
 TRIALS, TRIAL_FLAG_TEXT, trialState, clearTrial, trialName, masterName, trialWords, titleFor, jobTopCap,
-} from '../data/job-trials.js?v=fa5bfdad8296';
-import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=fa5bfdad8296';
-import { jobLabel } from '../job-label.js?v=fa5bfdad8296';
-import { breakText, breakCount } from '../job-bonus.js?v=fa5bfdad8296';
-import { startFixedBattle, battleSessions } from './battles.js?v=fa5bfdad8296';
-import { partyOf } from './party.js?v=fa5bfdad8296';
-import { setupTrialPhantom } from '../battle-trial.js?v=fa5bfdad8296';
+} from '../data/job-trials.js?v=920969a41edb';
+import { JOBS, TIER_NAMES, JOB_MAX_LEVEL } from '../data/jobs.js?v=920969a41edb';
+import { jobLabel } from '../job-label.js?v=920969a41edb';
+import { breakText, breakCount } from '../job-bonus.js?v=920969a41edb';
+import { startFixedBattle, battleSessions } from './battles.js?v=920969a41edb';
+import { partyOf } from './party.js?v=920969a41edb';
+import { setupTrialPhantom } from '../battle-trial.js?v=920969a41edb';
 
-import { trialGiftSteps } from './gacha-r88.js?v=fa5bfdad8296';
+import { trialGiftSteps } from './gacha-r88.js?v=920969a41edb';
 
 const say = (text) => ['say', TRIAL_KEEPER, text];
 const note = (text) => ['say', null, text];

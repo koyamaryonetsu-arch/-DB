@@ -1,8 +1,8 @@
 
 
-import { el } from './dom.js?v=fa5bfdad8296';
-import { ABILITIES } from '../../shared/data/abilities.js?v=fa5bfdad8296';
-import { learnedAbilities } from '../../shared/stats.js?v=fa5bfdad8296';
+import { el } from './dom.js?v=920969a41edb';
+import { ABILITIES } from '../../shared/data/abilities.js?v=920969a41edb';
+import { learnedAbilities } from '../../shared/stats.js?v=920969a41edb';
 
 const STAT_ROWS = [['攻撃力', 'atk'], ['守備力', 'dfn'], ['力', 'str'], ['身の守り', 'def'], ['素早さ', 'agi'], ['攻撃魔力', 'mag'], ['回復魔力', 'heal']];
 

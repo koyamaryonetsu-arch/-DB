@@ -1,6 +1,6 @@
 
 
-import { Painter, scale2x } from './pixel.js?v=fa5bfdad8296';
+import { Painter, scale2x } from './pixel.js?v=920969a41edb';
 
 const ICONS = {
 gear: {

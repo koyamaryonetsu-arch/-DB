@@ -1,6 +1,6 @@
 
 
-import { C12B_NECKLACE_ITEM } from '../maps/c12b-names.js?v=fa5bfdad8296';
+import { C12B_NECKLACE_ITEM } from '../maps/c12b-names.js?v=920969a41edb';
 
 export const ITEMS_C12B_KEY = {
 [C12B_NECKLACE_ITEM]: {

@@ -4,13 +4,13 @@
 
 
 
-import { fit, flipX, spark, bez, taper } from './ch3-draw.js?v=fa5bfdad8296';
-import { addCh4BossArt } from './ch4-boss-art.js?v=fa5bfdad8296';
-import { addPyramidArt } from './ch4-pyramid-art.js?v=fa5bfdad8296';
-import { addSouthArt } from './ch4-south-art.js?v=fa5bfdad8296';
-import { addSeaArt } from './ch4-sea-art.js?v=fa5bfdad8296';
-import { addTempleArt } from './ch4-temple-art.js?v=fa5bfdad8296';
-import { addLabArt } from './lab-art.js?v=fa5bfdad8296';
+import { fit, flipX, spark, bez, taper } from './ch3-draw.js?v=920969a41edb';
+import { addCh4BossArt } from './ch4-boss-art.js?v=920969a41edb';
+import { addPyramidArt } from './ch4-pyramid-art.js?v=920969a41edb';
+import { addSouthArt } from './ch4-south-art.js?v=920969a41edb';
+import { addSeaArt } from './ch4-sea-art.js?v=920969a41edb';
+import { addTempleArt } from './ch4-temple-art.js?v=920969a41edb';
+import { addLabArt } from './lab-art.js?v=920969a41edb';
 
 
 function ellArc(cx, cy, rx, ry, a0, a1, n = 10) {

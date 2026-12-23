@@ -3,7 +3,7 @@
 
 
 
-import { fit, spark, bez, taper, flame } from './ch3-draw.js?v=fa5bfdad8296';
+import { fit, spark, bez, taper, flame } from './ch3-draw.js?v=920969a41edb';
 
 const W = '#ffffff', K = '#1a1026';
 

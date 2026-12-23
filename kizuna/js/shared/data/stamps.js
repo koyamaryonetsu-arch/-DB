@@ -4,7 +4,7 @@
 
 
 
-import { earnedOf } from './missions.js?v=fa5bfdad8296';
+import { earnedOf } from './missions.js?v=920969a41edb';
 
 export const STAMP_SLOTS = 12; // いくつまで
 export const STAMP_LEN = 12; // 1つの 長さ（world.js の onChat の slice と おなじ）

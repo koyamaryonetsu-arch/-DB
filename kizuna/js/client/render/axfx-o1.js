@@ -9,12 +9,12 @@
 
 
 
-import { O1_FINE, capLife } from './axfx-o1-kit.js?v=fa5bfdad8296';
-import { AX_O1_KEN } from './axfx-o1-ken.js?v=fa5bfdad8296';
-import { AX_O1_KEN2 } from './axfx-o1-ken2.js?v=fa5bfdad8296';
-import { AX_O1_WA } from './axfx-o1-wa.js?v=fa5bfdad8296';
-import { AX_O1_KAGE } from './axfx-o1-kage.js?v=fa5bfdad8296';
-import { AX_O1_COMBO } from './axfx-o1-combo.js?v=fa5bfdad8296';
+import { O1_FINE, capLife } from './axfx-o1-kit.js?v=920969a41edb';
+import { AX_O1_KEN } from './axfx-o1-ken.js?v=920969a41edb';
+import { AX_O1_KEN2 } from './axfx-o1-ken2.js?v=920969a41edb';
+import { AX_O1_WA } from './axfx-o1-wa.js?v=920969a41edb';
+import { AX_O1_KAGE } from './axfx-o1-kage.js?v=920969a41edb';
+import { AX_O1_COMBO } from './axfx-o1-combo.js?v=920969a41edb';
 
 
 const guard = (defs) => Object.fromEntries(Object.entries(defs).map(([anim, d]) => [anim, {

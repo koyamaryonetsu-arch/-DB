@@ -7,12 +7,12 @@
 
 
 
-import { HANONO_POS } from '../maps/kumoi.js?v=fa5bfdad8296';
-import { K7 } from '../maps/earth.js?v=fa5bfdad8296';
+import { HANONO_POS } from '../maps/kumoi.js?v=920969a41edb';
+import { K7 } from '../maps/earth.js?v=920969a41edb';
 import {
 K8, CF, DOOR1_FLAG, VANE2_FLAG, PAIR, PAIR_FLOORS, STATUE_FLAG, WATER9, BELT10_FLAG, GATES, PHANTOMS, CASTLE_FLOORS, CASTLE_POS, CASTLE_ROAD,
 statueDir, nextStatueDir, waterLevel, nextWaterLevel, castleMapId, castleBgm, gateArrive,
-} from '../maps/castle.js?v=fa5bfdad8296';
+} from '../maps/castle.js?v=920969a41edb';
 
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);

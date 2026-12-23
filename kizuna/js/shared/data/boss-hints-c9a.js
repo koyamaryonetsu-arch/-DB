@@ -3,8 +3,8 @@
 
 
 
-import { mergeBossHints } from './boss-hints.js?v=fa5bfdad8296';
-import { C9A_BATTLE } from '../maps/c9a-flags.js?v=fa5bfdad8296';
+import { mergeBossHints } from './boss-hints.js?v=920969a41edb';
+import { C9A_BATTLE } from '../maps/c9a-flags.js?v=920969a41edb';
 
 export const C9A_HINT_WHO = 'ノクト';
 

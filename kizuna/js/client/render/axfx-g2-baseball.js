@@ -1,8 +1,8 @@
 
 
 
-import { rnd, lerp } from './axkit.js?v=fa5bfdad8296';
-import { darken, bg, blow, icon, text, firework } from './axfx-g2-kit.js?v=fa5bfdad8296';
+import { rnd, lerp } from './axkit.js?v=920969a41edb';
+import { darken, bg, blow, icon, text, firework } from './axfx-g2-kit.js?v=920969a41edb';
 
 const PI = Math.PI;
 const GOLD = ['#ffffff', '#ffd23a', '#ffa00a'];

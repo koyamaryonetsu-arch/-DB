@@ -1,8 +1,8 @@
 
 
 
-import { el, toast } from './dom.js?v=fa5bfdad8296';
-import { availableSubQuests, newAsks, askLine, askJobNote, askToastText, setAskPin, askPin } from '../../shared/data/subquest-hints.js?v=fa5bfdad8296';
+import { el, toast } from './dom.js?v=920969a41edb';
+import { availableSubQuests, newAsks, askLine, askJobNote, askToastText, setAskPin, askPin } from '../../shared/data/subquest-hints.js?v=920969a41edb';
 
 const CSS = `
 .qdot.ask { background: #ffd84a; }

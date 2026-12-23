@@ -6,8 +6,8 @@
 
 
 
-import { T } from '../../shared/tiles.js?v=fa5bfdad8296';
-import { prand } from './pixel.js?v=fa5bfdad8296';
+import { T } from '../../shared/tiles.js?v=920969a41edb';
+import { prand } from './pixel.js?v=920969a41edb';
 
 export const MILL_FRAMES13C = 2;
 const WD = { d: '#5a3a22', b: '#8a6038', l: '#b88a58', cloth: '#f4ecd8', clothD: '#d8ccb0' };

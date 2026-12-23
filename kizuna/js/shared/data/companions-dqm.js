@@ -11,7 +11,7 @@
 
 
 
-import { FIRE_KIN } from './companions-pokemon.js?v=fa5bfdad8296';
+import { FIRE_KIN } from './companions-pokemon.js?v=920969a41edb';
 
 const Q = (o) => ({ rate: 0, breedOnly: true, recipeOnly: true, ...o });
 

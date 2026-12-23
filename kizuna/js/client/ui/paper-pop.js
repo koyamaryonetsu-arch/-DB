@@ -3,10 +3,10 @@
 
 
 
-import { el, ListMenu, esc } from './dom.js?v=fa5bfdad8296';
-import { backIndex } from '../../shared/choice-back.js?v=fa5bfdad8296';
-import { rareNameHtml } from './rarity.js?v=fa5bfdad8296';
-import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
+import { el, ListMenu, esc } from './dom.js?v=920969a41edb';
+import { backIndex } from '../../shared/choice-back.js?v=920969a41edb';
+import { rareNameHtml } from './rarity.js?v=920969a41edb';
+import { ITEMS } from '../../shared/data/items.js?v=920969a41edb';
 
 
 const KIND_NAMES = { acc: 'アクセサリー', vehicle: '乗り物', goods: '道具・素材', title: '称号' };

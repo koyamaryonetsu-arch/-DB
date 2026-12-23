@@ -11,14 +11,14 @@
 
 
 
-import { LAB_FLAGS } from '../maps/labyrinth.js?v=fa5bfdad8296';
-import { medalSteps } from './story-lab.js?v=fa5bfdad8296';
-import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js?v=fa5bfdad8296';
+import { LAB_FLAGS } from '../maps/labyrinth.js?v=920969a41edb';
+import { medalSteps } from './story-lab.js?v=920969a41edb';
+import { FAMILY_SCRIPTS, FAMILY_STORY_SCRIPTS, familySubQuests, familyDoneQuests } from './sidequests-family.js?v=920969a41edb';
 
-import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js?v=fa5bfdad8296';
+import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js?v=920969a41edb';
 
-import { QV_SCRIPTS, QV_STORY_SCRIPTS } from './quests-v2-scripts.js?v=fa5bfdad8296';
-import { qvSubQuests } from './quests-v2.js?v=fa5bfdad8296';
+import { QV_SCRIPTS, QV_STORY_SCRIPTS } from './quests-v2-scripts.js?v=920969a41edb';
+import { qvSubQuests } from './quests-v2.js?v=920969a41edb';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);

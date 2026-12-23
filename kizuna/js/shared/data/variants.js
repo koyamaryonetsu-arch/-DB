@@ -13,7 +13,7 @@
 
 
 
-import { MONSTERS } from './monsters.js?v=fa5bfdad8296';
+import { MONSTERS } from './monsters.js?v=920969a41edb';
 
 
 export const VARIANT_KINDS = {

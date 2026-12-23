@@ -2,8 +2,8 @@
 
 
 
-import { mergeBossHints } from './boss-hints.js?v=fa5bfdad8296';
-import { C10A_BATTLE } from '../maps/c10a-flags.js?v=fa5bfdad8296';
+import { mergeBossHints } from './boss-hints.js?v=920969a41edb';
+import { C10A_BATTLE } from '../maps/c10a-flags.js?v=920969a41edb';
 
 export const C10A_HINT_WHO = 'ノクト';
 

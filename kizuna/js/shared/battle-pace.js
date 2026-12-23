@@ -15,8 +15,8 @@
 
 
 
-import { ABILITIES } from './data/abilities.js?v=fa5bfdad8296';
-import { AX_LOCK_BASE } from './ax-time.js?v=fa5bfdad8296';
+import { ABILITIES } from './data/abilities.js?v=920969a41edb';
+import { AX_LOCK_BASE } from './ax-time.js?v=920969a41edb';
 
 
 

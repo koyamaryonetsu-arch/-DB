@@ -4,7 +4,7 @@
 
 
 
-import { SAKUSEN, sakusenSet, sakusenPct } from '../shared/battle-r83a.js?v=fa5bfdad8296';
+import { SAKUSEN, sakusenSet, sakusenPct } from '../shared/battle-r83a.js?v=920969a41edb';
 
 const CSS = `
 .b-mem .sts .bm.sk { color: var(--sk, #ff8a5a); background: rgba(20, 20, 40, 0.55); font-weight: bold; }

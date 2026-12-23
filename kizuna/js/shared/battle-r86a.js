@@ -28,16 +28,16 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
-import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=fa5bfdad8296';
-import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=fa5bfdad8296';
-import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=fa5bfdad8296';
-import { CUT_FLOOR } from './battle-r83a.js?v=fa5bfdad8296';
-import { weatherMult } from './battle-weather.js?v=fa5bfdad8296';
-import { BUFF_ACTS } from './buff-acts.js?v=fa5bfdad8296';
-import { mpCost } from './stats.js?v=fa5bfdad8296';
-import { ryuSetOf, ryuMp } from './battle-r85b.js?v=fa5bfdad8296';
-import { calcPhysCharge } from './battle-state-r134.js?v=fa5bfdad8296'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
+import { JOBS } from './data/jobs.js?v=920969a41edb';
+import { ABILITIES, ELEMENT_NAMES } from './data/abilities.js?v=920969a41edb';
+import { TAMA_BY_JOB, tamaOf, tamaScore } from './battle-r82b.js?v=920969a41edb';
+import { oniPct, protectRate, SELF_SAFE, WEAK_AT } from './battle-r83b.js?v=920969a41edb';
+import { CUT_FLOOR } from './battle-r83a.js?v=920969a41edb';
+import { weatherMult } from './battle-weather.js?v=920969a41edb';
+import { BUFF_ACTS } from './buff-acts.js?v=920969a41edb';
+import { mpCost } from './stats.js?v=920969a41edb';
+import { ryuSetOf, ryuMp } from './battle-r85b.js?v=920969a41edb';
+import { calcPhysCharge } from './battle-state-r134.js?v=920969a41edb'; // 第135回 F2: 反撃などで ためた 力を 使った 文と 知らせ
 
 export const R86A_JOBS = ['yokai_bridge', 'ryujin_kenshi'];
 

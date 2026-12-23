@@ -2,7 +2,7 @@
 
 
 
-import { Painter } from './pixel.js?v=fa5bfdad8296';
+import { Painter } from './pixel.js?v=920969a41edb';
 
 export const ROAD_NPC_LOOKS = {
 oriha: { hair: 5, hairStyle: 'bun', skin: 0, outfit: 'robe', robeMain: '#2a3a7a', robeTrim: '#f0d870', female: true, cane: true, hunch: true, hat: 'circlet', hatGem: '#a8d8ff' },

@@ -6,25 +6,26 @@
 
 
 
-import { el } from './dom.js?v=fa5bfdad8296';
-import { itemInfo } from './counter.js?v=fa5bfdad8296';
-import { request } from './shop.js?v=fa5bfdad8296';
-import { padNav } from './padnav.js?v=fa5bfdad8296';
-import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js?v=fa5bfdad8296';
-import { celebrate, stopFx } from './casino-fx.js?v=fa5bfdad8296';
-import { boardIconURL } from '../render/boards.js?v=fa5bfdad8296';
-import { iconURL, symbolURL } from '../render/casino.js?v=fa5bfdad8296';
-import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js?v=fa5bfdad8296';
-import { sgSound } from '../sfx-sugoroku.js?v=fa5bfdad8296';
-import { rareNameHtml } from './rarity.js?v=fa5bfdad8296';
-import { monsterCanvas } from '../render/monsters.js?v=fa5bfdad8296';
-import { playerSprite } from '../field.js?v=fa5bfdad8296';
-import { shownEquip } from '../../shared/look-equip.js?v=fa5bfdad8296';
-import { ITEMS } from '../../shared/data/items.js?v=fa5bfdad8296';
-import { MONSTERS } from '../../shared/data/monsters.js?v=fa5bfdad8296';
-import { itemCount } from '../../shared/stats.js?v=fa5bfdad8296';
-import { coinsOf, medalsHeld } from '../../shared/data/casino.js?v=fa5bfdad8296';
-import { BOARD_BY_ID, DICE, TICKET_ITEM, SQ_NAME, squareText, WHEEL } from '../../shared/data/sugoroku.js?v=fa5bfdad8296';
+import { el } from './dom.js?v=920969a41edb';
+import { itemInfo } from './counter.js?v=920969a41edb';
+import { request } from './shop.js?v=920969a41edb';
+import { padNav } from './padnav.js?v=920969a41edb';
+import { CasinoCounter, casinoShell, fmt, sendClose, helpBox } from './casino.js?v=920969a41edb';
+import { celebrate, stopFx } from './casino-fx.js?v=920969a41edb';
+import { boardIconURL } from '../render/boards.js?v=920969a41edb';
+import { iconURL, symbolURL } from '../render/casino.js?v=920969a41edb';
+import { SgBoardView, SQ_LOOK, dieURL } from '../render/sugoroku.js?v=920969a41edb';
+import { sgSound } from '../sfx-sugoroku.js?v=920969a41edb';
+import { rareNameHtml } from './rarity.js?v=920969a41edb';
+import { monsterCanvas } from '../render/monsters.js?v=920969a41edb';
+import { playerSprite } from '../field.js?v=920969a41edb';
+import { heroStill } from '../render/hero-preview.js?v=920969a41edb';
+import { shownEquip } from '../../shared/look-equip.js?v=920969a41edb';
+import { ITEMS } from '../../shared/data/items.js?v=920969a41edb';
+import { MONSTERS } from '../../shared/data/monsters.js?v=920969a41edb';
+import { itemCount } from '../../shared/stats.js?v=920969a41edb';
+import { coinsOf, medalsHeld } from '../../shared/data/casino.js?v=920969a41edb';
+import { BOARD_BY_ID, DICE, TICKET_ITEM, SQ_NAME, squareText, WHEEL } from '../../shared/data/sugoroku.js?v=920969a41edb';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const DIR = (b, from, to) => {
@@ -257,7 +258,7 @@ sh.body.classList.add('sg-body');
 sh.body.append(el('div', { class: 'win sg-boardbox' }, wrap), side);
 const me = game.me;
 const eq = shownEquip(me);
-const view = new SgBoardView(cv, B, { sprite: (dir, f) => playerSprite(me.look, me.job, dir, f, eq) });
+const view = new SgBoardView(cv, B, { sprite: (dir, f) => ((window.devicePixelRatio || 1) >= 2 ? heroStill(me.look, me.job, eq, dir, f) : playerSprite(me.look, me.job, dir, f, eq)) });
 view.setRun(run, { snap: true });
 
 

@@ -3,9 +3,9 @@
 
 
 
-import { ELEMENT_FX } from './battlefx-r27.js?v=fa5bfdad8296';
+import { ELEMENT_FX } from './battlefx-r27.js?v=920969a41edb';
 
-import { playHoshiyomiFx } from './battlefx-hoshiyomi.js?v=fa5bfdad8296';
+import { playHoshiyomiFx } from './battlefx-hoshiyomi.js?v=920969a41edb';
 
 const BOLT = ELEMENT_FX.bolt.colors, WIND = ELEMENT_FX.wind.colors, ICE = ELEMENT_FX.ice.colors;
 const EARTH = ['#7a5232', '#a87a4e', '#d0a478', '#4a301c'];

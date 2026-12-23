@@ -1,14 +1,14 @@
 
 
-import { MONSTERS } from '../data/monsters.js?v=fa5bfdad8296';
-import { computeStats } from '../stats.js?v=fa5bfdad8296';
+import { MONSTERS } from '../data/monsters.js?v=920969a41edb';
+import { computeStats } from '../stats.js?v=920969a41edb';
 import {
 EGG_WARM_MAX, EGG_BOX_MAX, makeEgg, eggName, eggRarLabel, eggStage, rollHatch, repairEggs,
-} from '../data/eggs.js?v=fa5bfdad8296';
-import { VARIANT_KINDS, colorMon } from '../data/variants.js?v=fa5bfdad8296';
-import { companionOf, ensureStorage } from './party.js?v=fa5bfdad8296';
-import { grantPrizeMonster } from './prizes-r50.js?v=fa5bfdad8296';
-import { runSteps } from './scripts.js?v=fa5bfdad8296';
+} from '../data/eggs.js?v=920969a41edb';
+import { VARIANT_KINDS, colorMon } from '../data/variants.js?v=920969a41edb';
+import { companionOf, ensureStorage } from './party.js?v=920969a41edb';
+import { grantPrizeMonster } from './prizes-r50.js?v=920969a41edb';
+import { runSteps } from './scripts.js?v=920969a41edb';
 
 const warmOf = (c) => (Array.isArray(c.eggs) ? c.eggs : (c.eggs = []));
 const boxOf = (c) => (Array.isArray(c.eggBox) ? c.eggBox : (c.eggBox = []));

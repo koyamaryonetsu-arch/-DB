@@ -7,10 +7,11 @@
 
 
 
-import { monsterCanvas } from './monsters.js?v=fa5bfdad8296';
-import { nextOptions } from '../../shared/data/sugoroku.js?v=fa5bfdad8296';
-import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=fa5bfdad8296';
-import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=fa5bfdad8296';
+import { monsterCanvas } from './monsters.js?v=920969a41edb';
+import { riderPart } from './rider.js?v=920969a41edb';
+import { nextOptions } from '../../shared/data/sugoroku.js?v=920969a41edb';
+import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js?v=920969a41edb';
+import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js?v=920969a41edb';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 
@@ -647,8 +648,9 @@ ctx.stroke();
 t.squash = Math.max(0, t.squash - 0.12);
 const sq = Math.sin(t.squash * 1.2) * 0.12;
 const hgt = c * 1.05 * t.scale;
-const k = hgt / img.height;
-const iw = img.width * k * (1 + sq), ih = img.height * k * (1 - sq);
+
+const p = riderPart(img);
+const ux = (hgt / 42) * (1 + sq), uy = (hgt / 42) * (1 - sq);
 const by = gy - air * c + Math.sin(now / 300) * 1.2;
 ctx.save();
 ctx.translate(gx, by);
@@ -661,8 +663,9 @@ ctx.restore();
 ctx.translate(0, -c * 0.18);
 }
 if (t.rot) ctx.rotate(t.rot);
-ctx.imageSmoothingEnabled = false;
-ctx.drawImage(img, -iw / 2, -ih, iw, ih);
+ctx.imageSmoothingEnabled = p.k > 2;
+ctx.imageSmoothingQuality = 'high';
+ctx.drawImage(p.c, (p.x - 16) * ux, (p.y - 42) * uy, p.w * ux, p.h * uy);
 ctx.restore();
 ctx.globalAlpha = 1;
 }

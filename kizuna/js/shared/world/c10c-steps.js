@@ -10,10 +10,10 @@
 
 
 
-import { MAPS, effectiveTile, canStand, standSpot } from '../maps/index.js?v=fa5bfdad8296';
-import { T, TILE_INFO } from '../tiles.js?v=fa5bfdad8296';
-import { C10C_BRIDGE_MAPS, C10C_FORT_MAPS, C10C_BRIDGE_COLORS, C10C_MAP } from '../maps/c10c-flags.js?v=fa5bfdad8296';
-import { ISLES1_POS, ISLES2_POS } from '../maps/c10c-rows.js?v=fa5bfdad8296';
+import { MAPS, effectiveTile, canStand, standSpot } from '../maps/index.js?v=920969a41edb';
+import { T, TILE_INFO } from '../tiles.js?v=920969a41edb';
+import { C10C_BRIDGE_MAPS, C10C_FORT_MAPS, C10C_BRIDGE_COLORS, C10C_MAP } from '../maps/c10c-flags.js?v=920969a41edb';
+import { ISLES1_POS, ISLES2_POS } from '../maps/c10c-rows.js?v=920969a41edb';
 
 const partyKey = (s) => s?.partyId || s?.id;
 const isBridgeMap = (id) => C10C_BRIDGE_MAPS.includes(id);

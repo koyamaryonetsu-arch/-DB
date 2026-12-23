@@ -5,7 +5,7 @@
 
 
 
-import { JOBS } from './data/jobs.js?v=fa5bfdad8296';
+import { JOBS } from './data/jobs.js?v=920969a41edb';
 
 
 export function goldGuard(b, c, a, eff, ev, targets, powMult) {

@@ -5,7 +5,7 @@
 
 
 
-import { Painter } from './pixel.js?v=fa5bfdad8296';
+import { Painter } from './pixel.js?v=920969a41edb';
 
 function paintGuard(dir, f, small) {
 const W = small ? 14 : 18, H = small ? 18 : 24;

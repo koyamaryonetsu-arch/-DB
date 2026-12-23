@@ -2,8 +2,8 @@
 
 
 
-import { mergeBossHints } from './boss-hints.js?v=fa5bfdad8296';
-import { C9D_BATTLE } from '../maps/c9d-flags.js?v=fa5bfdad8296';
+import { mergeBossHints } from './boss-hints.js?v=920969a41edb';
+import { C9D_BATTLE } from '../maps/c9d-flags.js?v=920969a41edb';
 
 export const C9D_HINT_WHO = 'ノクト';
 
