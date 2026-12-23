@@ -278,7 +278,20 @@ const HOLD = {
   side: { sword: -128, dagger: -132, axe: -118, spear: -114, staff: -113, bat: -124, fan: -130, flag: -114, pen: -130, light: -126, claw: 80, whip: 0, boomerang: -128, pan: -124 },
 };
 const LONG = new Set(['spear', 'staff', 'flag']);
+// うしろむき: ぶきは からだの むこう（まえ）で かまえて いるので、からだに かくれて さきだけ 見える。
+// [手の よこ（からだの まんなかから そとへ）, 手の たかさ, ぶきの むき（ど。0 = そと、-90 = うえ）]
+const HOLD_BACK = {
+  sword: [2.6, 26.8, -47], dagger: [4.6, 25.6, -34], axe: [2.4, 27.4, -58], spear: [6.0, 26.6, -70], staff: [5.6, 26.8, -72], bat: [2.6, 26.8, -50], fan: [4.6, 26.2, -44],
+  flag: [5.8, 26.8, -72], pen: [2.8, 26.8, -46], light: [4.2, 26.4, -38], claw: [5.0, 27.2, -8], whip: [4.0, 27.4, 0], boomerang: [3.8, 26.6, -40], pan: [2.8, 27.0, -52],
+};
+const backHold = (W) => HOLD_BACK[groupOf(W)] || HOLD_BACK.sword;
+// うしろむきの ぶきの 手（s: がめんの みぎ ＋ / ひだり −）
+export function backHand(W, s) {
+  const [dx, y] = backHold(W);
+  return [16 + s * dx, y];
+}
 function holdAngle(P, cat) {
+  if (P.back && P.backHold) return (HOLD_BACK[cat] || HOLD_BACK.sword)[2] * D;
   const view = P.side ? 'side' : 'front';
   let a = HOLD[view][cat] ?? HOLD[view].sword;
   if (P.side) {
@@ -1360,11 +1373,11 @@ export function drawShield(cv, P, A, S) {
   // うでの まんなか（ひじと てくびの あいだ）
   let cx = (ex + wx) / 2, cy = (ey + wy) / 2 + 0.6;
   const sx = P.side ? 0.78 : 1;
-  if (!P.side) cx += A.s * 0.9;
+  if (P.back) { cx = 16 + A.s * ((S.big ? 6.2 : 5.9) - (P.slim ? 1 : 0)); cy = 28.2; } else if (!P.side) cx += A.s * 0.9; // うしろむき: からだの まえに かまえた 盾の、そとの はし
   if (S.kind === 'case') return briefcase(cv, P, A);
   if (S.kind === 'plaque') return plaque(cv, P, A, S, cx, cy, sx);
   const pts = shieldOutline(S.kind, z).map(([u, v]) => [cx + u * sx, cy + v]);
-  // うしろむき: たての うら
+  // よこむきの おく: たての うら（うしろむきでは hero.js が からだの むこうに かくので、ふちと うらの はしだけ 見える）
   if (P.back || (P.side && !A.near)) {
     cv.part({ ol: 'line' });
     cv.poly(pts, leather('#5a3a22'), { cx: 0.7, cy: 0.4 });

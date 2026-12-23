@@ -137,8 +137,9 @@ const SW = {
   // 左むき（右手が おく。あたまに かくれない ように 高く・遠くへ）
   far: { ...SW_BODY, hand: [[3.5, 5.9], [-6.2, -2.2], [0.6, -11.5], [6.6, 0.6], [4.8, 6.2], [3.9, 6.6], [3.5, 5.9]], ang: [-52, -160, -86, 8, 62, 10, -52] },
   front: { ...SW_BODY, lean: [0, -0.7, -0.3, 0.9, 1.0, 0.4, 0], hand: [[0.55, 7.0], [2.9, -2.2], [2.9, -5.4], [-3.4, 5.4], [-7.0, 6.4], [-3.2, 7.4], [0.55, 7.0]], ang: [-110, -146, -92, 20, 48, -24, -110] },
-  // うしろむき: からだの むこうに かくれない ように、右がわを 上から 下へ ふる
-  back: { ...SW_BODY, lean: [0, 0.6, 0.3, -0.9, -1.0, -0.4, 0], hand: [[0.55, 7.0], [1.4, -3.4], [1.8, -6.0], [4.4, 0.4], [3.2, 6.4], [1.4, 7.2], [0.55, 7.0]], ang: [-110, -58, -74, -172, -222, -160, -110] },
+  // うしろむき: からだの むこうで ふる。ふり上げると あたまの 上に 見え、ふり下ろすと からだに かくれる
+  // hand: [からだの まんなかから そとへ, たかさ]  ang: がめんの むき（ど）
+  back: { ...SW_BODY, lean: [0, 0.6, 0.3, -0.7, -0.8, -0.3, 0], hand: [[2.6, 26.8], [6.4, 19.0], [2.6, 9.5], [-2.4, 21.0], [-2.4, 28.0], [0.6, 28.0], [2.6, 26.8]], ang: [-47, -60, -94, -196, -218, -130, -47] },
 };
 function key(list, t) {
   let i = 0;
@@ -267,22 +268,23 @@ export function startMotion(M, dir, fem, res, base) {
   // ── ぶきの もちかた（止まった ときの 形 P0 に そろえて、手だけ うごく） ──
   let weaponRot = 0;
   P.carry = (a, long) => {
+    if (back) return; // うしろむきは hold
     const i = P.arms.indexOf(a);
     const r = P0.arms[i];
     P0.carry(r, long);
     const c = step ? Math.sin(2 * TAU * t) : act === 'idle' ? -Math.cos(TAU * t) * 0.5 : 0;
     if (!swing) {
       const fw = step ? -Math.cos(TAU * (t + (side ? (a.near ? 0 : 0.5) : (a.s < 0 ? 0 : 0.5)))) : 0;
-      const d = side ? [F * fw * (run ? 0.9 : 0.5), c * 0.25 - (run ? 0.6 : 0)] : [0, (back ? -fw : fw) * (run ? 0.6 : 0.35) - (run ? 0.8 : 0)];
+      const d = side ? [F * fw * (run ? 0.9 : 0.5), c * 0.25 - (run ? 0.6 : 0)] : [0, fw * (run ? 0.6 : 0.35) - (run ? 0.8 : 0)];
       a.el = [r.el[0] + d[0] * 0.5, r.el[1] + d[1] * 0.4];
       a.wr = [r.wr[0] + d[0] * 0.9, r.wr[1] + d[1] * 0.9];
       a.hand = [r.hand[0] + d[0], r.hand[1] + d[1]];
-      weaponRot = (side ? F : back ? 1 : -1) * (step ? (run ? 0.10 : 0.06) * Math.cos(TAU * t + 0.6) : 0.02 * c);
+      weaponRot = (side ? F : -1) * (step ? (run ? 0.10 : 0.06) * Math.cos(TAU * t + 0.6) : 0.02 * c);
       return;
     }
     // ふる: かたからの いち
     const h = at(S.hand);
-    const m = side ? F : back ? 1 : -1;
+    const m = side ? F : -1;
     a.hand = [(side ? a.sh[0] : r.sh[0]) + h[0] * m, 22.7 + h[1]];
     const up = h[1] < 0;
     const loc = [(a.hand[0] - a.sh[0]) * m, h[1]];
@@ -292,7 +294,26 @@ export function startMotion(M, dir, fem, res, base) {
     a.wr = [a.sh[0] + wrL[0] * m, a.sh[1] + wrL[1]];
     // 剣の むき: 絵の もともとの むき（hero-gear.js の もちかた。よこは 右むきで -52、まえは -110）との さ
     const d = ((at(S.ang) - (side ? -52 : -110)) * Math.PI) / 180;
-    weaponRot = side ? d * F : back ? -d : d;
+    weaponRot = side ? d * F : d;
+  };
+
+  // うしろむき: からだの まえ（むこうがわ）に かまえた うで。r: 止まった ときの 形
+  const hold = (a, r, isWeapon) => {
+    if (swing && isWeapon) {
+      const h = at(S.hand), up = cl((24 - h[1]) / 12);
+      a.hand = [16 + a.s * h[0], h[1]];
+      a.el = [a.sh[0] + a.s * (0.75 + up * 0.5), 26.0 - up * 3.4];
+      a.wr = mix2(a.el, a.hand, 0.72);
+      weaponRot = ((at(S.ang) + 47) * Math.PI) / 180;
+      return;
+    }
+    const c = step ? Math.sin(2 * TAU * t) : act === 'idle' ? -Math.cos(TAU * t) * 0.5 : 0;
+    const fw = step ? -Math.cos(TAU * (t + (a.s < 0 ? 0 : 0.5))) : 0;
+    const d = [a.s * fw * -0.25, c * 0.2 - fw * (run ? 0.6 : 0.3) - (run ? 0.6 : 0)];
+    a.el = [r.el[0], r.el[1] + d[1] * 0.4];
+    a.wr = [r.wr[0] + d[0] * 0.8, r.wr[1] + d[1] * 0.8];
+    a.hand = [r.hand[0] + d[0], r.hand[1] + d[1]];
+    if (isWeapon) weaponRot = step ? (run ? 0.1 : 0.06) * Math.cos(TAU * t + 0.6) : 0.02 * c;
   };
 
   // ── おくれて つく うごき ──
@@ -358,7 +379,7 @@ export function startMotion(M, dir, fem, res, base) {
 
   const restArm = (A) => P0.arms[P.arms.indexOf(A)] || A;
   return {
-    P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm,
+    P, P0, act, t, blink: M.blink || 0, side, run, step, swing, restArm, hold,
     bodyOff, headOff, breath, lean, bob, sway, get weaponRot() { return weaponRot; }, twL,
     // 剣の さき（ひかりの あと を かく ため）: 手の いち と むき（ラジアン）
     grip: null,
@@ -391,7 +412,7 @@ export function startMotion(M, dir, fem, res, base) {
         const o = f(mid(r)), n0 = f(mid(A)), w = torsoW(n0[0], n0[1]);
         const n = [n0[0] + w[0], n0[1] + w[1]];
         const a = g === 'weapon' ? weaponRot : 0, c = Math.cos(a), s = Math.sin(a);
-        if (g === 'weapon') this.grip = { x: n[0] + bodyOff[0], y: n[1] + bodyOff[1], a: a + (side ? (F > 0 ? -52 : 232) : back ? -70 : -110) * Math.PI / 180 };
+        if (g === 'weapon') this.grip = { x: n[0] + bodyOff[0], y: n[1] + bodyOff[1], a: a + (side ? (F > 0 ? -52 : 232) : back ? -47 : -110) * Math.PI / 180 };
         cv.warp = (X, Y) => { const dx = X - o[0], dy = Y - o[1]; return [n[0] + dx * c - dy * s - X, n[1] + dx * s + dy * c - Y]; };
         cv.spin = a;
         return;

@@ -191,16 +191,18 @@ function leg(cv, G, L, P) {
 }
 
 // ───────────── うで・手 ─────────────
-function arm(cv, A, P) {
+// upper: うしろむきで まえに かまえた うで（ひじから さきは からだの むこう）
+function arm(cv, A, P, upper = false) {
   cv.part();
   const id = cv.cur;
   cv.cap(A.sh[0], A.sh[1], 1.72, A.el[0], A.el[1], 1.52, blue());
-  cv.cap(A.el[0], A.el[1], 1.52, A.wr[0], A.wr[1], 1.3, blue());
+  if (!upper) cv.cap(A.el[0], A.el[1], 1.52, A.wr[0], A.wr[1], 1.3, blue());
   const n = P.side ? P.facing : -(A.s || 1);
   // ひじの しわ・かたの ぬいめ
   fold(cv, [[A.el[0] + 1.3 * n, A.el[1] - 0.6], [A.el[0] - 0.7 * n, A.el[1] - 0.05]], id, 0.42);
   fold(cv, [[A.el[0] + 1.3 * n, A.el[1] + 0.35], [A.el[0] - 0.3 * n, A.el[1] + 0.55]], id, 0.32);
   fold(cv, [lerp(A.sh, A.el, 0.25), lerp(A.sh, A.el, 0.72)].map(([x, y]) => [x + 0.6 * n, y]), id, 0.24);
+  if (upper) return id;
   // こて（革）
   const a = lerp(A.el, A.wr, 0.38), b = lerp(A.el, A.wr, 1.02);
   cv.part({ ol: 'line' });
@@ -584,7 +586,7 @@ function circlet(cv, H, view) {
 
 // ───────────── 剣・盾 ─────────────
 function sword(cv, P0, A0) {
-  const a = (P0.side ? (P0.facing > 0 ? -52 : 232) : P0.back ? -70 : -110) * D;
+  const a = (P0.side ? (P0.facing > 0 ? -52 : 232) : P0.back ? -47 : -110) * D;
   const c = Math.cos(a), s = Math.sin(a), [hx, hy] = A0.hand;
   // えの よこ 1.2ばいを うちけす（むきで 太さが かわらない ように）
   const F = (q) => q.map(([u, v]) => [hx + (u * c - v * s) / BODY_SX, hy + u * s + v * c]);
@@ -630,7 +632,7 @@ function shieldPts(cx, cy, sx, z = 1) {
 function shield(cv, P0, A0) {
   let cx = (A0.el[0] + A0.wr[0]) / 2, cy = (A0.el[1] + A0.wr[1]) / 2 + 0.6;
   const sx = P0.side ? 0.78 : 0.92;
-  if (!P0.side) cx += A0.s * 0.9;
+  if (P0.back) { cx = 16 + A0.s * 5.9; cy = 28.2; } else if (!P0.side) cx += A0.s * 0.9;
   const pts = shieldPts(cx, cy, sx);
   cv.part({ ol: 'line' });
   const id = cv.cur;
@@ -665,6 +667,15 @@ export function paintHeroFine(equip, dir, motion, F, basePose) {
   const G = (g, A, L) => mo.group(cv, g, A, L);
   const swordArm = P.arms.find((a) => a.right), shieldArm = P.arms.find((a) => !a.right);
   if (equip?.sword) P.carry(swordArm, false);
+  // うしろむき: 剣と 盾は からだの むこうに かまえる（さきに かいて からだで かくす）
+  const held = P.back ? P.arms.filter((A) => (A === swordArm ? equip?.sword : equip?.shield)) : [];
+  for (const A of held) {
+    const r = mo.restArm(A), sw = A === swordArm;
+    r.hand = [16 + r.s * (sw ? 2.6 : 4.4), sw ? 26.8 : 27.8];
+    r.el = [r.sh[0] + r.s * 0.75, 26.0];
+    r.wr = lerp(r.el, r.hand, 0.72);
+    mo.hold(A, r, sw);
+  }
   const H = { x: P.head.x, y: P0.head.y, rx: P.head.rx, ry: P.head.ry, facing: P.facing || 1, facing0: P.side ? P.facing : 0, X: P.side ? (u) => P.head.x + u * P.facing : (u) => P.head.x + u };
   const body = () => { cv.xf(BODY_SX, 1, 16, 21); G('torso'); };
   const head = () => { cv.xf(HEAD_S, HEAD_S, H.x, H.y, null); G('head'); };
@@ -694,17 +705,18 @@ export function paintHeroFine(equip, dir, motion, F, basePose) {
     arm(cv, near, P);
     hands(near);
   } else if (P.back) {
+    for (const A of held) { arm(cv, A, P); hands(A); }
     for (const L of P.legs) leg(cv, G, L, P);
     torsoFront(cv, P);
     beltFront(cv, P);
-    for (const A of P.arms) arm(cv, A, P);
+    for (const A of P.arms) arm(cv, A, P, held.includes(A));
     G('cape'); capeBack(cv); G('torso');
     head();
     headBack(cv, H);
     G('hair'); hairBack(cv, H); G('head');
     circlet(cv, H, 'back');
     body();
-    P.arms.forEach(hands);
+    for (const A of P.arms) if (!held.includes(A)) hands(A);
   } else {
     G('cape'); capeFront(cv); G('torso');
     for (const L of P.legs) leg(cv, G, L, P);
