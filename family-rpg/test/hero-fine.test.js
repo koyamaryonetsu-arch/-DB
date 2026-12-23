@@ -128,3 +128,11 @@ test('ながい かみは 動きの なかで おくれて ゆれる（毛先が
   const tip = [0, 0.25, 0.5, 0.75].map((t) => row(f(t), 132));
   assert.ok(Math.max(...tip) - Math.min(...tip) > 1.5, tip.join());
 });
+
+test('カッパ: res 8 では 髪が 短く、後ろ姿で こうらが 見える（肩の 横に 髪の たばが 出ない）', () => {
+  const im = paintHero({}, 'kappa', undefined, 'up', 0, 8);
+  const hair = (p) => p[3] === 255 && p[1] < 120 && p[1] > p[0] * 1.6 && p[1] > p[2] * 1.3;
+  let n = 0;
+  for (let y = 88; y < 100; y++) for (let x = 0; x < 128; x++) if (hair(at(im, x, y))) n++;
+  assert.ok(n < 90, `${n}`); // 長い 髪の ときは 130 より 多い
+});
