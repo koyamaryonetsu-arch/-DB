@@ -21,6 +21,7 @@ export function warmBodies(list) {
 }
 // この 技で 体の 絵を 使えるか（はじめに 1回 決める）
 export function hasBody(c) {
+  if (c.foe) return false;
   if (c.body === undefined) c.body = !!(c.sp && MONS.on() && !MONS.slow() && frame(c.sp, 0, false));
   return c.body;
 }
@@ -30,6 +31,7 @@ export const bodyFrame = (t, c) => (t < c.hit * 0.45 ? 0 : t < c.hit - 50 ? F.wi
 // 体の 絵（なければ 小物 name）。size … 小物の 時の 大きさ（体は 1.2ばい）。o は P と 同じ（a・r・sx・sy）＋ t（コマを かえる 時間）・f（コマ）
 export function B(x, c, name, cx, cy, size, o = {}) {
   const a = o.a ?? 1;
+  if (c.foe) return; // 敵が 使って いる: 本人が もう 画面に いる
   if (!(size > 0.4) || a < 0.01) return;
   if (!name && !hasBody(c)) return; // 細かい 絵が ある 時だけ 出す
   name = SWAP[c.sp]?.[name] || name;

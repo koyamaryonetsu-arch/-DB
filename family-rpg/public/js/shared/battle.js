@@ -1065,7 +1065,8 @@ export class Battle {
         const ea = avg(this.aliveEnemies().map(effAgi));
         const chance = clamp(0.55 + (pa - ea) / 100 + this.fleeBonus, 0.25, 0.95);
         ev.lines.push(`${c.name}たちは逃げ出した！`);
-        if (this.rng.chance(chance)) {
+        // sureFlee … かならず にげられる（第139回 幻の主。encounters の sureFlee。world/battles.js の setup）
+        if (this.sureFlee || this.rng.chance(chance)) {
           ev.fx = { type: 'flee' };
           this.pendingEnd = { outcome: 'flee' };
         } else {
@@ -2348,7 +2349,9 @@ export class Battle {
     }
     const [mn, mx] = eff.base;
     let amt = this.rng.int(mn, mx);
-    if (!eff.fixed) amt *= powScaleFor(c, c.healPow, eff);
+    // ofMax … 最大HPの わりあいで 回復（第139回 千年桜の主の 満開。戦う 人数で HPが かわる ので）
+    if (eff.ofMax) amt = (t.maxHp * eff.ofMax) / enemyFixedScale(c);
+    else if (!eff.fixed) amt *= powScaleFor(c, c.healPow, eff);
     // 第51回 C3: 雨の 天気は かけた 側の 回復が 強い（battle-weather.js）
     amt = Math.round(amt * powMult * evMods(c, ev).healMul * enemyFixedScale(c) * weatherMult(this, c.side, 'heal') * c9aHealMul(this, c) * c10aHealTo(this, t) * jbHealMul(c, ev));
     const real = Math.min(t.maxHp - t.hp, amt);

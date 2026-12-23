@@ -40,7 +40,7 @@ export function playK1(fx, def, o = {}) {
   const mid = foes.length ? { x: foes.reduce((s, p) => s + p.x, 0) / foes.length, y: foes.reduce((s, p) => s + p.y, 0) / foes.length } : { x: W / 2, y: 78 };
   const c = {
     row: def.row, lg: def.lg, col: COL[def.col], T: foes.length ? foes : [mid], A: al.length ? al : [F], F, C: mid, all: foes.length > 1,
-    hit: T.hit, len: T.len, pops: T.pops, dmg: o.dmg !== false, me: o.me || null, user: o.user || null, sz: (foes.length > 1 ? 0.85 : 1) * (def.lg ? 1.12 : 0.96) * (o.crit ? 1.1 : 1),
+    hit: T.hit, len: T.len, pops: T.pops, dmg: o.dmg !== false, me: o.me || null, user: o.user || null, foe: !!o.foe, sz: (foes.length > 1 ? 0.85 : 1) * (def.lg ? 1.12 : 0.96) * (o.crit ? 1.1 : 1),
     // 主役の 小物の いち（大きな ボスが いる ときは 左上に よける）
     hx: o.big ? 48 : W / 2, hy: o.big ? 56 : 50,
   };
