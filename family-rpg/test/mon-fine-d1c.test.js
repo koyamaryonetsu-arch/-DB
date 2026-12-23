@@ -41,7 +41,7 @@ test('第3部の 色ちがい（親の 絵 ＋ 色がえ）は、親の こま�
     assert.ok(Math.abs(o.k * MONSTER_ART[o.art].size[0] - d.size[0]) < 0.01, id);
     assert.equal(o.tint.hueTo, d.tint.hueTo, id);
   }
-  assert.ok(n >= 48, String(n));
+  assert.ok(n >= 1, String(n)); // 48ひきの うち 47ひきは 自分の 絵を 持った（D2 の 3回目）
   assert.equal(fineOf('c13a_pack').art, 'goblin');
 });
 
