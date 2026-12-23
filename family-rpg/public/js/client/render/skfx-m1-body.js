@@ -2,8 +2,8 @@
 // ・細かい 絵が まだ ない 魔物・まだ かけて いない 時・おそい きかいでは、いままでの 小物（skfx-m1-props.js の 顔など）で 出す
 //   技の 途中で 絵が 入れかわらない ように、どちらで 出すかは 1回の 技の はじめに 決める（c.body）
 // ・battle.js が 戦いの はじめに warmBodies（味方の しゅぞく）で 先に たのむ
-import { MONS } from './mon-fine-cache.js';
-import { MON_FINE, F, hasMonFine } from './mon-fine.js';
+import { MONS, fineOf } from './mon-fine-cache.js';
+import { MON_FINE, F } from './mon-fine.js';
 import { P } from './skfx-k1-props.js';
 
 const SCALE = 2; // かく 大きさ（1ドット ＝ 16画素まで）
@@ -13,7 +13,7 @@ export const bodyUser = (sp) => USERS.add(sp);
 export const starOf = (user, sp) => (user && USERS.has(user) ? user : sp);
 // 細かい 絵が ない 時の 小物を しゅぞくごとに かえる: { しゅぞく: { 小物: かわり } }
 export const SWAP = {};
-const frame = (sp, f, first) => (hasMonFine(sp) ? MONS.small(sp, f, 99, { scale: SCALE, first }) : null);
+const frame = (sp, f, first) => (fineOf(sp) ? MONS.small(sp, f, 99, { scale: SCALE, first }) : null);
 
 export function warmBodies(list) {
   if (!MONS.on() || MONS.slow()) return;
@@ -38,7 +38,7 @@ export function B(x, c, name, cx, cy, size, o = {}) {
   if (!hasBody(c)) { P(x, name, cx, cy, size, o); return; }
   const im = frame(c.sp, o.f ?? (o.t !== undefined ? bodyFrame(o.t, c) : 0), false) || frame(c.sp, 0, false);
   if (!im) { if (name) P(x, name, cx, cy, size, o); return; }
-  const A = MON_FINE[c.sp], [px, pt] = A.pad || [0, 0], [w, h] = A.size, q = size * 1.2 / Math.max(w, h);
+  const A = MON_FINE[fineOf(c.sp).art], [px, pt] = A.pad || [0, 0], [w, h] = A.size, q = size * 1.2 / Math.max(w, h);
   x.save();
   x.translate(cx, cy);
   if (o.r) x.rotate(o.r);

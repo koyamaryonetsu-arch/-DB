@@ -29,8 +29,15 @@ import { EVO1 } from './mon-fine-evo.js';
 import { EVO2 } from './mon-fine-evo2.js';
 import { EVO3 } from './mon-fine-evo3.js';
 import { D1BOSS } from './mon-fine-d1boss.js';
+import { D1C } from './mon-fine-d1c.js';
 import { BD1 } from './mon-fine-bd.js';
 import { BD2 } from './mon-fine-bd2.js';
+import { NUSHI1 } from './mon-fine-nushi.js';
+import { NUSHI_BEAST } from './mon-fine-nushi-beast.js';
+import { NUSHI_KING } from './mon-fine-nushi-king.js';
+import { NUSHI_SKY } from './mon-fine-nushi-sky.js';
+import { NUSHI_DRAGON } from './mon-fine-nushi-dragon.js';
+import { NUSHI_ROBO } from './mon-fine-nushi-robo.js';
 
 export const MON_FINE = {
   ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
@@ -40,9 +47,11 @@ export const MON_FINE = {
   ...D1B, // 第139回 けもの・鳥・虫・竜（2回目）
   ...D3D, ...D3E, ...D3F, ...D3G, ...D3H, // 第139回 せいれい・植物・海の 2回目
   ...D3I, ...D3J, ...D3K, // 第139回 はじめから 会う 魔物（3回目）
+  ...NUSHI1, ...NUSHI_BEAST, ...NUSHI_KING, ...NUSHI_SKY, ...NUSHI_DRAGON, ...NUSHI_ROBO, // 第139回 幻の主
   ...BD1, ...BD2, // 第139回 配合だけの 8ひき
   ...EVO1, ...EVO2, ...EVO3, // 第139回 進化した 仲間
   ...D1BOSS, // 第139回 第1部・第2部の ボス
+  ...D1C, // 第139回 のこりの 魔物
 };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 

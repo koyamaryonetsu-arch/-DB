@@ -4,10 +4,10 @@
 // ・水の衣（青く ゆらめく 水の まく）・水を まとい始めた（しずくが あつまる）・体が 光った（呪文を はね返す。白く 光る ◇）・
 //   大波の 前ぶれ（足もとの 水の うず）
 // ・バナー（はね返された・鏡写し・水の衣が はじけた・大波・水のろう）と、水の守りの歌の しるし
-import { heroCanvas } from './render/hero.js';
 import { monsterCanvas } from './render/monsters.js';
-import { monPut } from './battle-mon.js';
-import { equipKey } from './render/chars.js';
+import { monPut, monFrameAt } from './battle-mon.js';
+import { personArt, personFine, prisonArt } from './battle-mon-state.js';
+import { MONS } from './render/mon-fine-cache.js';
 import { makeCanvas, ctxOf, flipCanvas } from './render/pixel.js';
 import { el } from './ui/dom.js';
 
@@ -21,9 +21,6 @@ export const TEMPLE_SFX = {
   veil_charge: 'buff', veil_on: 'buff', mirror_glow: 'sparkle', mirror_beam: 'ice', siren_song: 'sleep',
 };
 
-// うつし身の 人の 絵の こまかさ（hero.js の res。できた 絵は res 4 あつかいで 大きく。だいたい 40×52）
-const HERO_RES = 10;
-const SHOW_RES = 4;
 const cache = new Map();
 
 // 鏡の 色: 左右反転して、少し 青く・少し すける。ななめの 光の すじ
@@ -52,29 +49,29 @@ function mirrorTint(src) {
   return out;
 }
 
-// 人（look・職業・見た目装備）の 絵（正面）。魔物の 仲間は 魔物の 絵
-function personCanvas(p, frame = 0) {
-  if (p.mon) return monsterCanvas(p.mon, frame);
-  const c = heroCanvas(p.look || {}, p.job || 'warrior', equipKey(p.eq || undefined, p.job || 'warrior'), 'down', 0, HERO_RES);
-  c.res = SHOW_RES;
-  return c;
-}
-
 const personKey = (p) => `${p.mon || ''}|${JSON.stringify(p.look || null)}|${p.job || ''}|${p.eq || ''}`;
 
 // うつし身・水のろうの 絵（ほかは null。client/battle.js の computeLayout）
-export function templeSprite(c, frame = 0) {
+export function templeSprite(c, frame = 0, time = 0) {
   if (c.mirror) {
     const f = c.mon ? frame : 0;
-    const key = `m|${personKey(c)}|${f}`;
+    const key = `m|${personKey(c)}|${f}|${personFine(c)}`;
     let img = cache.get(key);
     if (!img) {
-      img = mirrorTint(personCanvas(c, f));
+      img = mirrorTint(personArt(c, f));
       cache.set(key, img);
     }
     return img;
   }
   if (c.species === 'water_prison' && c.inside) {
+    // こまかい 水の たま（第139回 D1）。まだの 間は これまでの 絵
+    const f = monFrameAt(c, time), now = MONS.on() && MONS.battle('water_prison', f);
+    if (now) {
+      const k = `P|${personKey(c.inside)}|${f}|${personFine(c.inside)}`;
+      let img = cache.get(k);
+      if (img?.src !== now) cache.set(k, img = Object.assign(prisonArt(c.inside, f), { fineAs: 'water_prison' }));
+      return img;
+    }
     const key = `p|${personKey(c.inside)}|${frame}`;
     let img = cache.get(key);
     if (!img) {
@@ -93,7 +90,7 @@ function prisonCanvas(p, frame) {
   out.res = bub.res || 1;
   const o = ctxOf(out);
   o.drawImage(bub, 0, 0);
-  const who = personCanvas(p, 0);
+  const who = personArt(p, 0, false);
   const k = Math.min((bub.width * 0.62) / who.width, (bub.height * 0.7) / who.height);
   const w = who.width * k, h = who.height * k;
   const tmp = makeCanvas(who.width, who.height);

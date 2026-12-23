@@ -2,6 +2,7 @@
 // 絵がらは 16×16 で かいて、Scale2x を 2かい（ほかの キャラと おなじ 4ばいの こまかさ）
 import { Painter, scale2x, makeCanvas, ctxOf } from './pixel.js';
 import { monsterCanvas } from './monsters.js';
+import { miniInto, putMini } from './mon-mini.js';
 import { JOKER, cardSuit, cardRank } from '../../shared/data/casino.js';
 
 const OUT = '#1b1330';
@@ -121,6 +122,29 @@ const SYMBOL_ART = {
 };
 
 const symCache = new Map();
+// こまかい ぷるりん（第139回 D1）: うらで できたら、おぼえて ある 絵を さしかえる。mk … 絵（FINE_K ばいの こまかさ）
+const FINE_K = 3;
+function finer(cache, key, w, h, mk) {
+  miniInto('pururin', 20, (m) => {
+    const c = makeCanvas(w * FINE_K, h * FINE_K), x = ctxOf(c);
+    x.scale(FINE_K, FINE_K);
+    mk(x, m);
+    c.fine = true;
+    c.res = (cache.get(key)?.res || 1) * FINE_K;
+    cache.set(key, c);
+    if (cache !== symCache) return;
+    const old = urlCache.get(key), u = `${c.toDataURL()}#hero`;
+    urlCache.set(key, u);
+    if (old && typeof document !== 'undefined') for (const im of document.querySelectorAll('img')) if (im.src === old) im.src = u;
+  });
+}
+// 絵がら・カードを おく（こまかい 絵も おなじ 大きさに）
+export function putSymbol(ctx, id, x, y, s = 64) {
+  const c = symbolCanvas(id), old = ctx.imageSmoothingEnabled;
+  ctx.imageSmoothingEnabled = !!c.fine;
+  ctx.drawImage(c, x, y, s, s);
+  ctx.imageSmoothingEnabled = old;
+}
 // 絵がらの キャンバス（64×64。res 4）
 export function symbolCanvas(id) {
   if (symCache.has(id)) return symCache.get(id);
@@ -133,6 +157,7 @@ export function symbolCanvas(id) {
     const k = Math.min(56 / src.width, 56 / src.height);
     const w = Math.round(src.width * k), h = Math.round(src.height * k);
     x.drawImage(src, Math.round((64 - w) / 2), Math.round((64 - h) / 2) + 2, w, h);
+    finer(symCache, id, 64, 64, (y, m) => putMini(y, m, 32, 32, 64));
   } else {
     const art = SYMBOL_ART[id];
     const p = new Painter(16, 16);
@@ -240,6 +265,8 @@ export function cardCanvas(card) {
     const k = Math.min(64 / src.width, 60 / src.height);
     const w = Math.round(src.width * k), h = Math.round(src.height * k);
     x.drawImage(src, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2) + 2, w, h);
+    const base = p.toCanvas(CARD_K);
+    finer(cardCache, key, CARD_SIZE.w, CARD_SIZE.h, (y, m) => { y.imageSmoothingEnabled = false; y.drawImage(base, 0, 0); putMini(y, m, CARD_SIZE.w / 2, CARD_SIZE.h / 2 - 3, 58); });
   }
   c.res = CARD_K;
   cardCache.set(key, c);

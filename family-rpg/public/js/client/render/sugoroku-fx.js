@@ -216,7 +216,7 @@ function drawSpark(ctx, p, x, y, sz, k) {
       if (p.img) {
         const hop = Math.abs(Math.sin(p.life / 140)) * sz * 0.15;
         const kk = (sz * 1.6) / Math.max(p.img.width, p.img.height);
-        ctx.imageSmoothingEnabled = false;
+        ctx.imageSmoothingEnabled = !!p.img.mon; // こまかい 魔物の 絵は なめらかに
         ctx.drawImage(p.img, x - (p.img.width * kk) / 2, y - p.img.height * kk - hop, p.img.width * kk, p.img.height * kk);
       }
       break;

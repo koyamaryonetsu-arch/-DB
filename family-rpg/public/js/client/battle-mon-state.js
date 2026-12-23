@@ -1,0 +1,57 @@
+// 第139回 D1: 戦いの 中で 絵が かわる 魔物の こまかい 絵（battle.js の computeLayout・monStart）
+//   ・鏡の番兵 … まくの 色の 絵「<id>~<色>」（battle-c10d.js の c10dSprite と おなじ きまり）・うつぼの 兄弟 … おこると 「<id>_mad」・デカ〜の 子分 … 1.8ばい
+//   ・鏡のうつし身・水のろう … 人の 絵も こまかい 物に（battle-temple.js から よぶ）
+//   こまかい 絵が まだ・ない 時は null → これまでの 絵（それぞれの …Sprite）
+import { MONS, fineOf } from './render/mon-fine-cache.js';
+import { F } from './render/mon-fine.js';
+import { heroCanvas } from './render/hero.js';
+import { equipKey } from './render/chars.js';
+import { monsterCanvas } from './render/monsters.js';
+import { makeCanvas } from './render/pixel.js';
+import { NOTE_COLORS } from '../shared/battle-c10d.js';
+import { battleArt } from './battle-gaia.js';
+
+const GIGA_K = 1.8; // battle-c8c.js と おなじ
+// いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null
+export function monState(c) {
+  if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (c.mad12b && c.alive) { const sp = `${c.species}_mad`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (c.giga && fineOf(c.species)) return { sp: c.species, k: GIGA_K };
+  return null;
+}
+// 先に たのむ 絵の 名前。人の 絵に なる 敵（鏡のうつし身）は なし
+export const monNames = (list) => list.filter((c) => !c.mirror && !(c.person && c.look)).map((c) => monState(c)?.sp || battleArt(c.species));
+// とちゅうで 出る 物（水のろう・おこった うつぼ）: 1まい目だけ 先に
+export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : [])))];
+
+// 人（look・職業・見た目装備）の こまかい 絵（正面）。魔物の 仲間は こまかい 魔物の 絵。出せない 時は これまでの 絵
+const OLD_RES = 10, SHOW = 4;
+export function personArt(p, frame = 0, fine = MONS.on()) {
+  if (p.mon) return (fine && MONS.battle(p.mon, frame ? 3 : 0)) || monsterCanvas(p.mon, frame);
+  const job = p.job || 'warrior', res = fine ? 8 : OLD_RES, c = heroCanvas(p.look || {}, job, equipKey(p.eq || undefined, job), 'down', 0, res);
+  c.res = (SHOW * res) / OLD_RES; // できた 絵の 大きさは おなじ（だいたい 40×52）
+  return c;
+}
+// できた 絵か（魔物の 仲間の 絵が まだの 間は おぼえない）
+export const personFine = (p) => MONS.on() && (!p.mon || !fineOf(p.mon) || !!MONS.battle(p.mon, 0));
+// 水のろう: こまかい 水の たまの 中に 人。f … コマ（mon-fine.js）
+export function prisonArt(p, f) {
+  const bub = MONS.battle('water_prison', f);
+  if (!bub) return null;
+  const out = makeCanvas(bub.width, bub.height), o = out.getContext('2d'), who = personArt(p, 0), ov = MONS.over('water_prison');
+  const bw = bub.width / (1 + ov[0] * 2), bh = bub.height / (1 + ov[1]), cx = bub.width / 2, cy = bub.height - bh * 0.5 + (f === F.down ? bh * 0.06 : 0), k = Math.min((bw * 0.62) / who.width, (bh * 0.7) / who.height), w = who.width * k, h = who.height * k;
+  const tmp = makeCanvas(who.width, who.height), t = tmp.getContext('2d');
+  t.drawImage(who, 0, 0);
+  t.globalCompositeOperation = 'source-atop';
+  t.fillStyle = 'rgba(40,110,200,0.42)';
+  t.fillRect(0, 0, tmp.width, tmp.height);
+  o.imageSmoothingEnabled = true;
+  o.drawImage(bub, 0, 0);
+  o.globalAlpha = 0.92;
+  o.drawImage(tmp, cx - w / 2, cy - h / 2, w, h);
+  o.globalAlpha = 0.3;
+  o.drawImage(bub, 0, 0);
+  out.res = bub.res;
+  out.src = bub;
+  return out;
+}
