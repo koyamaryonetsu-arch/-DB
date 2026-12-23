@@ -27,35 +27,38 @@ import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine } from './render/monsters.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
-import { PARTY_ANIMS, JOB2_SFX } from './render/battlefx-jobs2.js';
-import { PARTY_ANIMS3, JOB3_SFX } from './render/battlefx-jobs3.js';
-import { SIG4, JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js';
+import { JOB2_SFX } from './render/battlefx-jobs2.js';
+// 味方に かける 技の えんしゅつを 味方の 欄に（battle-partyfx.js）
+import { hitWhite, BLINK_AREA } from './render/flashguard.js';
+import { playPartyFx, partyPt, isPartyAnim, RELAY_GAP } from './battle-partyfx.js';
+import { JOB3_SFX } from './render/battlefx-jobs3.js';
+import { JOB4_SFX, sigAnim } from './render/battlefx-jobs4.js';
 // 第27回に 作り直した 古い 呪文・特技の エフェクト（段階・あたる じかん・音・味方への えんしゅつ）
 import { r27Anim, r27Hit, r27Sfx, playAllyR27 } from './render/battlefx-r27.js';
 import { JOB5_SFX } from './render/battlefx-jobs5.js';
 import { JOB6_SFX } from './render/battlefx-jobs6.js';
 // 第33回の 11この 職業の 技（音・あたる じかん・みかたに 出す えんしゅつ）
-import { JOB7_SFX, JOB7_HIT, PARTY_ANIMS7 } from './render/battlefx-jobs7.js';
+import { JOB7_SFX, JOB7_HIT } from './render/battlefx-jobs7.js';
 // 第40回の 伝説の 職業 2つの 技（音・あたる じかん・みかたに 出す えんしゅつ）
-import { JOB8_SFX, JOB8_HIT, PARTY_ANIMS8 } from './render/battlefx-jobs8.js';
+import { JOB8_SFX, JOB8_HIT } from './render/battlefx-jobs8.js';
 // 第41回 B の 雪の女王・第5のせいれいの 技（音・あたる じかん・みかたに 出す えんしゅつ）
-import { R41B_SFX, R41B_HIT, PARTY_ANIMS_R41B } from './render/battlefx-r41b.js';
+import { R41B_SFX, R41B_HIT } from './render/battlefx-r41b.js';
 // 第41回 A の 伝説の 職業 2つの 技（京急の社長・野球界の殿堂入り）
-import { R41A_SFX, R41A_HIT, PARTY_ANIMS_R41A } from './render/battlefx-r41a.js';
+import { R41A_SFX, R41A_HIT } from './render/battlefx-r41a.js';
 // 第43回の 配管工・ひげおやじ・マリオ（ももの姫・おてんば姫・ピーチ）の 技
-import { R43J_SFX, R43J_HIT, PARTY_ANIMS_R43J } from './render/battlefx-r43j.js';
+import { R43J_SFX, R43J_HIT } from './render/battlefx-r43j.js';
 // 第66回 B班の 伝説の 職業 4つ（ニューカワイイ・SMAP・大御所・五つ星シェフ）の 技
 import { R66B_SFX, R66B_HIT } from './render/battlefx-r66b.js';
 // 第66回 A: 4つの 伝説の 職業の 技（render/battlefx-r66a.js。みかたに かける 技は 前から ある えんしゅつ）
 import { R66A_SFX, R66A_HIT } from './render/battlefx-r66a.js';
 // 第66回 C班: 伝説の職業（総理大臣・会長・働き方改革の星・あの方）の 技の 音・あたる じかん・みかたの えんしゅつ
-import { R66C_SFX, R66C_HIT, PARTY_ANIMS_R66C } from './render/battlefx-r66c.js';
+import { R66C_SFX, R66C_HIT } from './render/battlefx-r66c.js';
 // 第66回 D班の 伝説の 職業 5つの 技（render/battlefx-r66d.js。どれも 敵に あたる 技なので みかたの えんしゅつの 表は ない）
 import { R66D_SFX, R66D_HIT } from './render/battlefx-r66d.js';
 // 第66回 E1班の 技の 音・あたる じかん（render/battlefx-r66e1.js。みかたに 出す 物は ない）
 import { R66E1_SFX, R66E1_HIT } from './render/battlefx-r66e1.js';
 // 第66回 E2 の 6つの 職業の 技（render/battlefx-r66e2.js）
-import { R66E2_SFX, R66E2_HIT, PARTY_ANIMS_R66E2 } from './render/battlefx-r66e2.js';
+import { R66E2_SFX, R66E2_HIT } from './render/battlefx-r66e2.js';
 // 第82回 A: 犬夜叉の 系統の 技の 音・あたる じかん（render/battlefx-r82a.js）と、ようかい化・ばくりゅうはの 画面（battle-r82a.js）
 import { R82A_SFX, R82A_HIT } from './render/battlefx-r82a.js';
 import { r82aPresent } from './battle-r82a.js';
@@ -1764,12 +1767,13 @@ export class BattleScene {
     // 自分や 味方に かける 大わざ（金色のオーラ・解放のドラム・空調こう新）も、たたかいの 画面の 下（味方の いる ところ）に 大きく
     // 第48回の 大技を 味方に かける（回復・強化 など）: 味方の いちに（ためるのは つかった 人）
     else if (fromAlly && axT && !enemyPts.length) {
-      const pts = allyTargets.length ? allyTargets.map((t) => this.allyPt(t)) : [{ x: BW / 2, y: BH * 0.62 }];
-      if (allyTargets.length || axIsParty(anim)) this.fx.play(anim, pts, fx.element, { crit, fromAlly: true, ability: ev.ability, from: actor?.side === 'ally' ? this.allyPt(actor) : undefined, ...axOpts });
+      const pts = allyTargets.length ? allyTargets.map((t) => partyPt(this, t)) : [{ x: BW / 2, y: BH - 22 }];
+      if (allyTargets.length || axIsParty(anim)) this.fx.play(anim, pts, fx.element, { crit, fromAlly: true, ability: ev.ability, from: actor?.side === 'ally' ? partyPt(this, actor) : undefined, ...axOpts });
       hitDelay = axT.hitAt;
-    } else if (fromAlly && (PARTY_ANIMS.has(anim) || PARTY_ANIMS3.has(anim) || PARTY_ANIMS7.has(anim) || PARTY_ANIMS8.has(anim) || PARTY_ANIMS_R41B.has(anim) || PARTY_ANIMS_R41A.has(anim) || PARTY_ANIMS_R43J.has(anim) || PARTY_ANIMS_R66C.has(anim) || SIG4.has(anim)) && !enemyPts.length) this.fx.play(anim, [{ x: BW / 2, y: BH * 0.62 }], fx.element, { fromAlly: true });
-    // 第66回 E2 の 味方に かける えんしゅつ（セーブ・ロード・制御装置。render/battlefx-r66e2.js）も、たたかいの 画面の 下に 大きく
-    if (fromAlly && !axT && PARTY_ANIMS_R66E2.has(anim) && !enemyPts.length) this.fx.play(anim, [{ x: BW / 2, y: BH * 0.62 }], fx.element, { fromAlly: true });
+    } else if (fromAlly && isPartyAnim(anim) && !enemyPts.length) {
+      // 第137回: 敵の 体の 上では なく、味方の 欄の いちに（battle-partyfx.js）
+      playPartyFx(this, anim, allyTargets, fx.element, allyFxKind(anim, fx, ab), { from: actor?.side === 'ally' ? partyPt(this, actor) : undefined });
+    }
     // みかたへの えんしゅつ（てきの じゅもんは たまが とんでくる）
     if (anim && anim !== 'none' && allyTargets.length) {
       const kind = allyFxKind(anim, fx, ab);
@@ -1805,8 +1809,8 @@ export class BattleScene {
           if (!r?.miss) closeUp(this.fx, this.allyPt(t), style, (r?.dmg || 0) / (t.maxHp || 1), d + i * 60, col);
         });
       }
-      allyTargets.forEach((t, i) => this.allyFx(t.id, kind, (d + (allyTargets.length > 1 ? i * 60 : 0)) / tempo));
-      if (fromAlly && !pkHit && fx.type !== 'dual' && !SIG4.has(anim) && !PARTY_ANIMS.has(anim) && !PARTY_ANIMS3.has(anim) && !PARTY_ANIMS7.has(anim) && !PARTY_ANIMS8.has(anim) && !PARTY_ANIMS_R41B.has(anim) && !PARTY_ANIMS_R41A.has(anim) && !PARTY_ANIMS_R43J.has(anim) && !PARTY_ANIMS_R66C.has(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => this.allyPt(t)), { ability: ev.ability, element: fx.element, from: actor && this.allyPt(actor) });
+      allyTargets.forEach((t, i) => this.allyFx(t.id, kind, (d + (allyTargets.length > 1 ? i * (fromAlly ? RELAY_GAP : 60) : 0)) / tempo));
+      if (fromAlly && !pkHit && fx.type !== 'dual' && !isPartyAnim(anim)) playAllyR27(this.fx, anim, allyTargets.map((t) => partyPt(this, t)), { ability: ev.ability, element: fx.element, from: actor && partyPt(this, actor) });
       if (!hitDelay) hitDelay = d;
     }
     // じゅもんを となえた みかたは すこし ひかる
@@ -1940,8 +1944,8 @@ export class BattleScene {
       }
       if (hurtAlly && actor?.side === 'enemy' && (actor.boss || bigHurt || (ev.results || []).some((r) => r.crit))) {
         this.shake(bigHurt || actor.boss ? 380 : 300, 4 + worst * 8);
-        this.fx.flash = 80;
-        this.fx.flashColor = '#ff5a5a';
+        // 赤い 光は ふち（vignette）で 見せて、画面 ぜんたいは うすく（赤の 点滅は 目に わるい）
+        this.fx.guard.soften('#ff5a5a', 160);
       }
       for (const c of this.c.values()) {
         if (c.side === 'enemy' && !c.alive && !c.dead && (!only || c.id === only)) {
@@ -2086,8 +2090,7 @@ export class BattleScene {
   hiramekiFx(ev) {
     const h = ev.hirameki;
     this.game.audio.sfx('hirameki');
-    this.fx.flash = 220;
-    this.fx.flashColor = '#fff6b0';
+    this.fx.flashNow(220, '#fff6b0');
     const s = this.statusBoxes.get(h.actor);
     if (s) {
       const bulb = el('div', { class: 'bulb', html: BULB_SVG });
@@ -2399,12 +2402,14 @@ export class BattleScene {
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
     const wkMarks = this.wkPrevMarks();
+    // 大きな 敵・ならんだ 群れ: 当たった 時に 何回も チカチカ させない（目に やさしく。render/flashguard.js）
+    const calm = this.layout.reduce((s, m) => s + (m.c.flash > 0 || m.c.dead > 0 ? m.w * m.h : 0), 0) > BW * BH * BLINK_AREA;
     for (const m of this.layout) {
       const c = m.c;
       let dx = 0, dy = Math.round(Math.sin(this.time / 300 + (c.slot || 0)) * 1);
       if (c.flash > 0) dx = Math.round(Math.sin(c.flash / 20) * 2);
       const alpha = c.dead > 0 ? Math.max(0, 1 - (c.dead - 1)) : 1;
-      if (c.dead > 0 && c.dead < 1.2 && !c.vanished && Math.floor(this.time / 60) % 2) continue;
+      if (c.dead > 0 && c.dead < 1.2 && !c.vanished && !calm && Math.floor(this.time / 60) % 2) continue;
       const base = c.appear > 0 ? 1 - c.appear : c.dead > 1 ? alpha : 1;
       x.globalAlpha = base;
       // まぼろしの 分身が いる 戦いの 本物: 足もとに 小さな 影（battle-ch4.js）
@@ -2457,8 +2462,13 @@ export class BattleScene {
         }
       }
       x.globalAlpha = base;
-      const img = c.flash > 0 && Math.floor(c.flash / 60) % 2 === 0 ? white(m.img) : m.img;
-      x.drawImage(img, px, py, w, h);
+      const wa = hitWhite(this.fx.guard, c, calm);
+      if (wa < 1) x.drawImage(m.img, px, py, w, h);
+      if (wa > 0) {
+        x.globalAlpha = wa * base;
+        x.drawImage(white(m.img), px, py, w, h);
+        x.globalAlpha = base;
+      }
       if (P && P.white > 0) {
         x.globalAlpha = P.white * base;
         x.drawImage(white(m.img), px, py, w, h);

@@ -111,11 +111,11 @@ export function playR83aFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
       // 金の 旗が ならんで 立ち、光の 矢じるしが 上へ（みかた全員が すぐ 動く）
       fx.tintAt('rgba(40, 30, 10, 0.3)', 1500);
       for (let k = 0; k < 5; k++) {
-        const x = me.x - 60 + k * 30;
-        fx.pillar(x, me.y + 6, '#ffd66b', { w: 4, h: 46, delay: k * 70, life: 700, edge: '#fff6c0' });
+        const x = me.x + (k - 2) * (opts.party ? 46 : 30);
+        fx.pillar(x, me.y + (opts.party ? 14 : 6), '#ffd66b', { w: opts.party ? 6 : 4, h: opts.party ? 36 : 46, delay: k * 70, life: 700, edge: '#fff6c0' });
         fx.arrows(x, me.y - 6, '#ffd66b', true, 2, 260 + k * 70);
       }
-      fx.shock(me.x, me.y, { r0: 8, r1: 90, color: '#ffe080', w: 3, delay: 420, life: 520, sy: 0.5 });
+      fx.shock(me.x, me.y, { r0: 8, r1: opts.party ? 124 : 90, color: '#ffe080', w: 3, delay: 420, life: 520, sy: opts.party ? 0.22 : 0.5 });
       for (let k = 0; k < 12; k++) fx.twinkle(me.x + rnd(-80, 80), me.y - rnd(0, 50), { color: k % 2 ? '#ffd66b' : '#ffffff', size: rnd(3, 6), delay: 300 + k * 40, life: 400 });
       return true;
     }
@@ -207,6 +207,15 @@ export function playR83aFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
       return true;
     }
     case 'r83a_flag': {
+      if (targets.length > 1) {
+        // ひとりずつの 前に 青い 旗の 光が 立ち、まもりの 輪が 列を つつむ
+        targets.forEach((t, i) => {
+          fx.pillar(t.x, t.y + 14, '#6ab8ff', { w: 6, h: 34, delay: i * 90, life: 700, edge: '#ffffff' });
+          fx.glow(t.x + 6, t.y - 20, { color: '#6ab8ff', r: 8, delay: 120 + i * 90, life: 520, alpha: 0.9 });
+        });
+        fx.shock(targets.reduce((s, t) => s + t.x, 0) / targets.length, me.y + 8, { r0: 10, r1: 124, color: '#9ad8ff', w: 2.6, delay: 380, life: 560, sy: 0.2 });
+        return true;
+      }
       fx.pillar(me.x, me.y + 6, '#6ab8ff', { w: 4, h: 56, delay: 0, life: 700, edge: '#ffffff' });
       fx.glow(me.x + 8, me.y - 40, { color: '#6ab8ff', r: 10, delay: 120, life: 520, alpha: 0.9 });
       fx.shock(me.x, me.y, { r0: 10, r1: 80, color: '#9ad8ff', w: 2.6, delay: 280, life: 520, sy: 0.55 });

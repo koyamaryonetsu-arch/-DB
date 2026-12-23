@@ -30,6 +30,7 @@ import { R43J_JOBS, R43J_OUTFIT, R43J_BODY, R43J_OLD_LOOK, R43J_MASC, R43J_HAIR,
 import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { VEHICLE_ART, paintVehicle, riderSpot } from '../public/js/client/render/vehicle-art.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { R43J_ANIMS, R43J_SIGS, PARTY_ANIMS_R43J, R43J_HIT, R43J_SFX, R43J_FINE, playR43jFx } from '../public/js/client/render/battlefx-r43j.js';
 import { JOB8_FINE } from '../public/js/client/render/battlefx-jobs8.js';
 import { JOB7_FINE } from '../public/js/client/render/battlefx-jobs7.js';
@@ -447,7 +448,9 @@ test('第43回の えんしゅつ: 看板の 技・技の えんしゅつは 全
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /\.\.\.R43J_SFX/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, R43J_HIT\)/);
-  assert.equal(battle.split('PARTY_ANIMS_R43J.has(anim)').length - 1, 2);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS_R43J) assert.ok(isPartyAnim(a), a);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playR43jFx\(this, anim/);
   assert.match(src, /R43J_FINE/);

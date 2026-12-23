@@ -850,6 +850,19 @@ export function playJob4Fx(fx, anim, targets, element, opts = {}, W = 256, H = 1
       return true;
     }
     case 'hokage_sig': {
+      if (opts.party) {
+        // 自分に かける 影分身: まわりに 分身が ぽん、ぽんと あらわれる（なぐらない）
+        const me = targets[0];
+        [-34, 34, -18, 18, -50, 50].forEach((dx, k) => {
+          const x = Math.max(10, Math.min(W - 10, me.x + dx)), y = me.y + (k % 2) * 4 - (k > 3 ? 8 : 0);
+          fx.puff(x, y - 4, { color: '#f0f0f8', r0: 4, r1: 15, alpha: 0.85, delay: k * 80, life: 420 });
+          fx.add({ kind: 'j4clone', x0: x, y0: y, x1: x, y1: y, x, y, travel: 1, arc: 0, s: 1.4, flip: dx > 0, life: 900 - k * 60, delay: 60 + k * 80 });
+          fx.puff(x, y - 4, { color: '#f0f0f8', r0: 4, r1: 15, alpha: 0.7, delay: 920 + k * 20, life: 360 });
+        });
+        fx.glow(me.x, me.y - 6, { color: '#7ad0ff', r: 24, delay: 200, life: 600, alpha: 0.6 });
+        fx.arrows(me.x, me.y - 6, '#7ad0ff', true, 3, 520);
+        return true;
+      }
       // 分身が たくさん あらわれて、大きな 青い たまを たたきこむ
       const n = Math.min(8, 4 + targets.length * 2);
       for (let k = 0; k < n; k++) {

@@ -12,6 +12,7 @@ import { headOf } from '../public/js/client/render/hero-gear.js';
 import { R26_OUTFIT, R26_BODY, R26_HAT, R26_BODY_HAT, R26_OLD_LOOK } from '../public/js/client/render/hero-r26.js';
 import { lookToOpts } from '../public/js/client/render/chars.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { JOB_FINE, playJobFx } from '../public/js/client/render/battlefx-jobs.js';
 import { JOB2_FINE, JOB2_SFX, PARTY_ANIMS, playJob2Fx } from '../public/js/client/render/battlefx-jobs2.js';
 import { JOB3_FINE, JOB3_SFX, PARTY_ANIMS3, playJob3Fx } from '../public/js/client/render/battlefx-jobs3.js';
@@ -331,7 +332,9 @@ test('第26回の 看板の技: 音・battle.js と battlefx.js の つなぎ・
   }
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /sigAnim\(ev\.ability\)/);
-  assert.match(battle, /SIG4\.has\(anim\)/);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of SIG4) assert.ok(isPartyAnim(a), a);
   assert.match(battle, /\.\.\.JOB4_SFX/);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playJob4Fx\(this, anim/);

@@ -6,6 +6,7 @@
 //   ・r85bMarks … 仲間の まどの 小さな 札（「けっかい3」・「かげろう3」）。battle-buffs.js の unitMarks。家族 みんなの 画面に 出る（pub の r85bMadoka・r85bRui）
 //   ・r85bPresent … 二ひき同時の 2ひきめの えんしゅつ・けっかいと かげろうが かかった 人の まどが 光る
 // css/style.css は ほかの 人も かえるので、CSS は ここで 入れる（battle-buffs.js と おなじ やりかた）
+import { partyPt } from './battle-partyfx.js';
 import { RYU } from '../shared/data/abilities-r85b.js';
 import { ABILITIES } from '../shared/data/abilities.js';
 import { ryuSetOf, ryuMp } from '../shared/battle-r85b.js';
@@ -82,7 +83,8 @@ export function r85bPresent(view, ev, hitDelay = 0) {
   // よんだ 人の 右うでに 炎（二ひき同時は 2ひきの 竜が より合わさる 看板の えんしゅつ）
   if (ev.r85bRyu?.length) {
     const twin = !!ABILITIES[ev.ability]?.effect?.twin;
-    view.fx.play(twin ? 'enjutsushi_sig' : 'r85b_call', [{ x: BW / 2, y: BH * 0.62 }], 'fire', { fromAlly: true });
+    const me = view.c.get(ev.id);
+    view.fx.play(twin ? 'enjutsushi_sig' : 'r85b_call', [me?.side === 'ally' ? partyPt(view, me) : { x: BW / 2, y: BH - 22 }], 'fire', { fromAlly: true });
   }
   const fx2 = ev.r85bTwin;
   if (!fx2?.anim) return;
@@ -91,7 +93,7 @@ export function r85bPresent(view, ev, hitDelay = 0) {
   view.fx.at(Math.max(260, (hitDelay || 0) - 120), () => {
     if (view.destroyed) return;
     const pts = foes.map((c) => view.center(c)).filter(Boolean);
-    view.fx.play(fx2.anim, pts.length ? pts : [{ x: BW / 2, y: BH * 0.62 }], 'fire', { fromAlly: true });
+    view.fx.play(fx2.anim, pts.length ? pts : view.allies().map((t) => partyPt(view, t)), 'fire', { fromAlly: true });
     view.banner(`${RYU[ev.r85bRyu?.[1]]?.name || '火竜'}もやってきた！`, 'combo');
     view.game.audio.sfx('fire');
   });

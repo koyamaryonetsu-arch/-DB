@@ -8,6 +8,7 @@
 // ・o10Front   … 天気図の 前線（寒冷前線の 三角・温暖前線の 半円が ならんだ 線が のびる）
 // ・o10Sky     … 発射の あと 一しゅんの うすい 空の 色（a 0.35 まで）
 // ・毎フレーム グラデーションを 作らない（softGlow の キャッシュ）
+import { skyLit } from './flashguard.js';
 import { softGlow, clamp01, lerp, easeOut, easeIn, easeInOut, hash } from './axkit.js';
 
 const TAU = Math.PI * 2;
@@ -414,7 +415,7 @@ export const AX_O10_FINE = {
     if (v === 'storm') {
       bands(['#141828', '#1e2438', '#2a3048', '#363c54', '#2a3048']);
       // たまに 空が 光る
-      if (Math.floor(p.age / 110) % 5 === 2) { x.globalAlpha = a * 0.9; x.fillStyle = '#e8ecff'; x.fillRect(-8, -8, W + 16, H * 0.5); }
+      if (skyLit(p, fx, Math.floor(p.age / 110) % 5 === 2)) { x.globalAlpha = a * 0.9; x.fillStyle = '#e8ecff'; x.fillRect(-8, -8, W + 16, H * 0.5); }
     } else if (v === 'rain') {
       bands(['#3a4658', '#4a5668', '#5a6678', '#6a7688']);
     } else if (v === 'sun') {

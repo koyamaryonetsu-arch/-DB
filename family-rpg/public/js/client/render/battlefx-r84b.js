@@ -192,6 +192,15 @@ export function playR84bFx(fx, anim, targets, element, opts = {}, W = 256, H = 1
       return true;
     }
     case 'r84b_toubou': {
+      if (targets.length > 1) {
+        // みんなで にげる: ひとりずつの 足もとに 土けむり
+        targets.forEach((t, i) => {
+          for (let k = 0; k < 5; k++) fx.puff(t.x + rnd(-14, 14), t.y + rnd(2, 12), { color: '#e8dcc8', r0: 4, r1: 13, delay: i * 90 + k * 30, life: 560, alpha: 0.75, vx: rnd(-40, -10) });
+          fx.speedLines(t.x, t.y - 4, { color: '#ffffff', n: 7, delay: i * 90 + 60, life: 280, r0: 10, r1: 26 });
+          fx.arrows(t.x, t.y - 4, '#9ad8ff', true, 3, i * 90 + 200);
+        });
+        return true;
+      }
       for (let k = 0; k < 8; k++) fx.puff(me.x + rnd(-30, 30), me.y + rnd(0, 10), { color: '#e8dcc8', r0: 4, r1: 14, delay: k * 30, life: 520, alpha: 0.7, vx: rnd(-30, 30) });
       fx.speedLines(me.x, me.y - 6, { color: '#ffffff', n: 14, delay: 60, life: 300, r0: 12, r1: 70 });
       fx.arrows(me.x, me.y - 4, '#9ad8ff', true, 3, 200);

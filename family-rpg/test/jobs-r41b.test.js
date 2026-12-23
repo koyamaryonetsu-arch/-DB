@@ -31,6 +31,7 @@ import { R41B_JOBS, R41B_OUTFIT, R41B_BODY, R41B_OLD_LOOK, R41B_MASC, R41B_HAIR,
 import { lookToOpts, paintHuman } from '../public/js/client/render/chars.js';
 import { VEHICLE_ART } from '../public/js/client/render/vehicle-art.js';
 import { Effects, BW, BH } from '../public/js/client/render/battlefx.js';
+import { isPartyAnim } from '../public/js/client/battle-partyfx.js';
 import { R41B_ANIMS, R41B_SIGS, PARTY_ANIMS_R41B, R41B_HIT, R41B_SFX, R41B_FINE, playR41bFx } from '../public/js/client/render/battlefx-r41b.js';
 import { JOB8_FINE } from '../public/js/client/render/battlefx-jobs8.js';
 import { JOB7_FINE } from '../public/js/client/render/battlefx-jobs7.js';
@@ -451,7 +452,9 @@ test('第41回 B の えんしゅつ: 看板の 技・技の えんしゅつは 
   const battle = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.match(battle, /\.\.\.R41B_SFX/);
   assert.match(battle, /Object\.assign\(HIT_DELAY, R41B_HIT\)/);
-  assert.equal(battle.split('PARTY_ANIMS_R41B.has(anim)').length - 1, 2);
+  // 味方に かける えんしゅつは 味方の 欄に（第137回から client/battle-partyfx.js が まとめて きめる）
+  assert.equal(battle.split('isPartyAnim(anim)').length - 1, 2);
+  for (const a of PARTY_ANIMS_R41B) assert.ok(isPartyAnim(a), a);
   const src = readFileSync(new URL('../public/js/client/render/battlefx.js', import.meta.url), 'utf8');
   assert.match(src, /playR41bFx\(this, anim/);
   assert.match(src, /R41B_FINE/);

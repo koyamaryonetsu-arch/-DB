@@ -174,7 +174,7 @@ export function ch4Present(scene, ev, fx, anim, actor, lead) {
   }
   if (fx.type === 'burrowMiss') g.audio.sfx('miss');
   if (actor?.side === 'enemy' && SCREEN_ANIMS.has(anim)) {
-    const go = () => { if (!scene.destroyed) scene.fx.play(anim, [{ x: BW / 2, y: BH * 0.62 }], null, { fromAlly: false }); };
+    const go = () => { if (!scene.destroyed) scene.fx.play(anim, [{ x: BW / 2, y: BH * 0.62 }], null, { fromAlly: false, actorPt: scene.center(actor), ally: scene.allies().map((t) => scene.allyPt(t)) }); };
     if (lead) scene.fx.at(lead, go);
     else go();
   }
