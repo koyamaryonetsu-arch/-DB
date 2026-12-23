@@ -168,7 +168,7 @@ const kawaii = {
         for (let i = 0; i < 9; i++) fill(g, heartD(16 + i * 28, 122 + (i % 2) * 9, 4.4), '#ffffff', 0.22);
       });
       // ライト
-      for (let i = 0; i < 6; i++) { const b = sin(t / 260 + i * 1.1) * 0.34 + (i - 2.5) * 0.17; put(x, spr(`nkL${i % 5}`, 44, 150, (g) => { const gr = g.createLinearGradient(0, -75, 0, 75); gr.addColorStop(0, rgba(HC[i % 5], 0.7)); gr.addColorStop(1, rgba(HC[i % 5], 0)); g.fillStyle = gr; g.beginPath(); g.moveTo(-2, -75); g.lineTo(2, -75); g.lineTo(20, 75); g.lineTo(-20, 75); g.fill(); }, 2), 18 + i * 44 - sin(b) * 70, 60, { r: b, a: a * 0.8 }); }
+      for (let i = 0; i < 4; i++) { const b = sin(t / 260 + i * 1.1) * 0.34 + (i - 1.5) * 0.25; put(x, spr(`nkL${i % 5}`, 44, 150, (g) => { const gr = g.createLinearGradient(0, -75, 0, 75); gr.addColorStop(0, rgba(HC[i % 5], 0.7)); gr.addColorStop(1, rgba(HC[i % 5], 0)); g.fillStyle = gr; g.beginPath(); g.moveTo(-2, -75); g.lineTo(2, -75); g.lineTo(20, 75); g.lineTo(-20, 75); g.fill(); }, 2), 20 + i * 72 - sin(b) * 70, 60, { r: b, a: a * 0.8 }); }
       // アイドル（うしろの 台の 上で おどる）
       const s = back(seg(t, 80, 300)) * a, jump = Math.abs(sin(t / 118)) * 6;
       if (s > 0) { const j2 = env(t, hit - 260, hit - 130, hit - 60, hit + 60) * 14; put(x, idol(Math.floor(t / 118 / PI * 1) % 2), 128, 66 - jump - j2 + (1 - s) * 40, { s: 0.98, a: Math.min(1, s), r: sin(t / 118) * 0.05 }); }

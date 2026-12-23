@@ -33,11 +33,14 @@ const smap = {
         ground(g, 97, '#4a9a5a', '#123a3a');
         for (let i = 0; i < 260; i++) { const k = hash(i * 3) ** 0.7, py = 99 + k * 46, px = hash(i * 7) * W, s = 0.8 + k * 1.9; line(g, `M${px} ${py}L${px + 1} ${py - 3 * s}`, '#7ad87a', 0.6, 0.6); if (i % 3 === 0) { fill(g, starD(px, py - 3 * s, 1.5 * s, 5, 0.6), FIVE[i % 5]); fill(g, `E${px} ${py - 3 * s} ${0.5 * s} ${0.5 * s}`, '#ffffff'); } }
       });
-      // 5色の スポットライト
-      xs.forEach((bx, i) => {
-        const u = seg(t, up(i), up(i) + 160) * a; if (u <= 0) return;
-        put(x, spr(`smL${i}`, 70, 124, (g) => { const gr = g.createLinearGradient(0, -62, 0, 62); gr.addColorStop(0, rgba(FIVE[i], 0.75)); gr.addColorStop(1, rgba(FIVE[i], 0.12)); g.fillStyle = gr; g.beginPath(); g.moveTo(-3, -62); g.lineTo(3, -62); g.lineTo(27, 58); g.lineTo(-27, 58); g.closePath(); g.fill(); g.save(); g.translate(0, 57); g.scale(1, 0.18); glow(g, 0, 0, 32, FIVE[i], 0.9); g.restore(); }, 2.5), bx, 46, { a: u * (0.85 + 0.15 * sin(t / 70 + i)), r: sin(t / 330 + i * 1.3) * 0.07 });
-      });
+      // 5色の スポットライト（ぜんぶ ついたら 1まいの 絵に まとめる）
+      const spot = (g, i, k) => {
+        const gr = g.createLinearGradient(0, -16, 0, 108); gr.addColorStop(0, rgba(FIVE[i], 0.75 * k)); gr.addColorStop(1, rgba(FIVE[i], 0.12 * k));
+        g.fillStyle = gr; g.beginPath(); g.moveTo(xs[i] - 3, -16); g.lineTo(xs[i] + 3, -16); g.lineTo(xs[i] + 27, 104); g.lineTo(xs[i] - 27, 104); g.closePath(); g.fill();
+        g.save(); g.translate(xs[i], 103); g.scale(1, 0.18); glow(g, 0, 0, 32, FIVE[i], 0.9 * k); g.restore();
+      };
+      if (t > up(4) + 160) backdrop(x, 'smapL', a, (g) => xs.forEach((_, i) => spot(g, i, 1)));
+      else xs.forEach((_, i) => { const u = seg(t, up(i), up(i) + 160) * a; if (u > 0) spot(x, i, u); });
       // 大きな 花（1色ずつ 花びらが ひらく）
       const gone = seg(h, 30, 420), cy = lerp(52, C.y - 14, easeIn(seg(t, hit - 120, hit)));
       if (t > 560 && gone < 1) {
@@ -260,7 +263,7 @@ const dora = {
         // つぶれて 金と 黒の 大爆発
         const u = seg(h, 0, 640), e = easeOut(u), f = (1 - u) ** 1.3;
         const dome = spr('drD', 220, 116, (g) => { const q = g.createRadialGradient(0, 56, 6, 0, 56, 108); q.addColorStop(0, '#fffbe0'); q.addColorStop(0.32, '#ffd23a'); q.addColorStop(0.55, '#e0501a'); q.addColorStop(0.72, '#5a0a5a'); q.addColorStop(0.93, '#0a0014'); q.addColorStop(0.97, '#ffd86a'); q.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = q; g.beginPath(); g.ellipse(0, 57, 109, 112, 0, PI, TAU); g.fill(); }, 2.4);
-        put(x, dome, C.x, 130 - 58 * (0.2 + e * 1.05), { s: 0.2 + e * 1.05, a: f });
+        put(x, dome, C.x, 140 - 58 * (0.2 + e * 1.05), { s: 0.2 + e * 1.05, a: f });
         for (let i = 0; i < 8; i++) { const q = []; for (let k = 0; k <= 12; k++) { const v = k / 12, b = i / 8 * TAU + v * 1.5 + h / 420; q.push([C.x + cos(b) * v * (30 + e * 130), C.y + 6 + sin(b) * v * (20 + e * 60)]); } ribbon(x, q, 12 * (1 - u), i % 2 ? ['#ff8a1a', '#ffd86a', '#ffffff'] : ['#7a1aa0', '#e07aff', '#ffffff'], f, { prof: (v) => sin(clamp01(v) * PI) }); }
         ring(x, C.x, 124, 20 + e * 175, '#ffd86a', 1 - u, { sy: 0.24 }); ring(x, C.x, C.y, 16 + e * 140, '#e07aff', (1 - u) * 0.9, { sy: 0.8 });
       }

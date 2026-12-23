@@ -145,9 +145,13 @@ const triple = {
         x.globalAlpha = out;
         x.beginPath(); x.moveTo(x0 + sk, -8 + dy); x.lineTo(x0 + wd + sk + 1, -8 + dy); x.lineTo(x0 + wd - sk + 1, H + 8 + dy); x.lineTo(x0 - sk, H + 8 + dy); x.closePath(); x.clip();
         const cx = x0 + wd / 2, hot = Math.max(0, 1 - Math.abs(t - hit - i * gap) / 160);
-        put(x, spr(`tfBg${i}`, 150, 170, (g) => { const gr = g.createLinearGradient(0, -85, 0, 85); gr.addColorStop(0, F.bg[0]); gr.addColorStop(0.55, F.bg[1]); gr.addColorStop(1, F.bg[2]); g.fillStyle = gr; g.fillRect(-75, -85, 150, 170); rays(g, 0, -4, 120, F.bg[2], 0.55, { n: 22, seed: i + 3 }); for (let k = 0; k < 14; k++) line(g, `M${-90 + k * 14} 85L${-54 + k * 14} -85`, F.bg[2], 0.8, 0.16); }, 3), cx, H / 2 + dy, {});
-        glow(x, cx, 56 + dy, 60, F.glow, 0.45 + hot * 0.5);
-        put(x, portrait(i), cx + (1 - u) * 20, 66 + dy + sin(t / 260 + i) * 1.2, { s: 1 + hot * 0.07 });
+        // 背景と 顔を 1まいに まとめて ある
+        put(x, spr(`tfAll${i}`, 150, 164, (g) => {
+          const gr = g.createLinearGradient(0, -82, 0, 82); gr.addColorStop(0, F.bg[0]); gr.addColorStop(0.55, F.bg[1]); gr.addColorStop(1, F.bg[2]); g.fillStyle = gr; g.fillRect(-75, -82, 150, 164);
+          rays(g, 0, -4, 120, F.bg[2], 0.55, { n: 22, seed: i + 3 }); for (let k = 0; k < 14; k++) line(g, `M${-90 + k * 14} 85L${-54 + k * 14} -85`, F.bg[2], 0.8, 0.16);
+          glow(g, 0, -16, 60, F.glow, 0.45); put(g, portrait(i), 0, -6);
+        }, 3), cx + (1 - u) * 14, H / 2 + dy, {});
+        if (hot > 0) glow(x, cx, 56 + dy, 60, F.glow, hot * 0.5);
         x.restore();
         // しきりの 光
         for (const [w, col, a] of [[4.4, '#120820', 1], [1.8, '#ffffff', 1]]) { x.globalAlpha = a * out; x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x0 + wd + sk, -8 + dy); x.lineTo(x0 + wd - sk, H + 8 + dy); x.stroke(); }

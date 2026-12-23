@@ -229,7 +229,7 @@ const rekka = {
         for (let i = 0; i < 8; i++) { const b = i / 8 * TAU + t / 1100, px = 128 + cos(b) * 99, py = 124 + sin(b) * 21.8, u = seg(t, 90 + i * 30, 240 + i * 30) * m; if (u > 0) { glow(x, px, py, 14, FLAME[i].glow, u); fire(x, px, py + 2, 12, 20 * u, t + i * 70, u, { n: 2, seed: i, cols: [FLAME[i].c, FLAME[i].mane, '#ffffff'] }); } }
       }
       const w = env(t, 200, 460, hit + 240, hit + 560) * a;
-      if (w > 0) for (let i = 0; i < 7; i++) fire(x, i * 43 - 1, 104, 52, (24 + hash(i) * 18) * w, t + i * 120, w * 0.75, { seed: i });
+      if (w > 0) for (let i = 0; i < 6; i++) fire(x, i * 51, 104, 60, (24 + hash(i) * 18) * w, t + i * 120, w * 0.75, { seed: i, n: 4, cols: ['#c81a0a', '#ff8a1a', '#ffe07a'] });
     }, { under: true });
     const pack = (x, t, set) => {
       const da = 1 - seg(t - hit, 30, 230);

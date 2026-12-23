@@ -383,7 +383,7 @@ export const dragonHead = (P) => spr(`dh|${P.key}`, 84, 64, (g) => {
   shape(g, 'M-1 -13Q-4 -23 -14 -29Q-9 -21 -7 -12Z', P.horn, o);
   // ひげ
   line(g, 'M27 -2Q37 4 33 14Q31 19 36 22', P.mane, 1.5); line(g, 'M24 0Q30 8 25 17', P.mane, 1.2);
-}, 4.5);
+}, 3.4);
 // 竜を かく。pts … しっぽ → 頭 の 道、w … 太さ。o: { a, s 頭の 大きさ, flip 頭の 上下 }
 export function dragon(x, pts, w, P, o = {}) {
   const n = pts.length, a = o.a ?? 1;
