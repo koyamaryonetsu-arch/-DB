@@ -6,6 +6,7 @@ import * as body from './hero-fine-body.js';
 import { drawFineFace, fineGlasses, EXPRESSIONS } from './hero-fine-face.js';
 import { drawFineHair, hasFineHair, tieMat } from './hero-fine-hair.js';
 import * as cloth from './hero-fine-cloth.js';
+import { regalKit, regalBody } from './hero-fine-regal.js';
 import { fineSword, hasFineSword, fineShield, hasFineShield } from './hero-fine-gear.js';
 
 export { FineCanvas, FINE_RES, EXPRESSIONS };
@@ -15,9 +16,11 @@ const OLD_FACE = (B) => !!B?.hana;
 
 // a: { Lk, B, O, HD, fem, hairStyle, hairM, hairO, faceO, W, SH, expr, mo }
 export function fineKit(cv, a) {
+  const own = regalBody(a);
   const { Lk, B, O, HD, fem, faceO, W, SH } = a;
   const base = { fem, skin: skin6(Lk.skinR) };
   const K = {};
+  if (own) K.body = own;
   // ── からだ（全員） ──
   K.headFront = (P, H) => body.headFront(cv, H, base);
   K.headBack = (P, H) => body.headBack(cv, H, base);
@@ -48,6 +51,8 @@ export function fineKit(cv, a) {
     K.cape = (P, where) => bob(P, () => cloth.cape(cv, P, C, where));
   }
   if (HD?.kind === 'circlet') K.hat = (H, view) => cloth.circlet(cv, H, view, HD);
+  // ── 上の 職業の よろい・ローブ・マント・冠（hero-fine-regal.js の LOOKS） ──
+  regalKit(cv, a, K, base.skin);
   // ── ぶき・盾（hero-gear.js が cv.fine を みて よぶ） ──
   if (W && hasFineSword(W)) K.sword = fineSword;
   if (SH && hasFineShield(SH)) K.shield = fineShield;

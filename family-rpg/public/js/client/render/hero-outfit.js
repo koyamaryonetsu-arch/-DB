@@ -270,6 +270,8 @@ Object.assign(JOB_OUTFIT, KIZUNA_OUTFIT);
 // 職業の 服と おなじ よろい（きても 職業の ぼうしが のこる。最強のおかんの ヒョウがらの服）
 const OWN_ARMOR = { saikyo_okan: 'leopard_shirt' };
 export const ownArmor = (job, armorId) => !!armorId && OWN_ARMOR[job] === armorId;
+// 職業の 服を きている か（よろい なし・布の服）
+export const wearsJob = (armorId) => !armorId || baseItem(armorId)?.id === 'cloth' || !baseItem(armorId);
 // ランドセルの 色（男の子は 黒、女の子は 赤）
 const PACK_COLORS = ['#26222e', '#d0303c'];
 
