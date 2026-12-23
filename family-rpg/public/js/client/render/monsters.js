@@ -975,6 +975,13 @@ export function paintVector(w, h, pal, draw) {
   return q.toCanvas();
 }
 
+// 第138回: 戦いの 絵の わく（よはくも。monsterCanvas の 見た目の 大きさと おなじ。かかずに わかる）・もう かいて あるか
+export function monsterBox(sp) {
+  const { def, fine } = artOf(sp);
+  return def.size.map((v) => (v + 2) / fine);
+}
+export const monsterDrawn = (sp, frame = 0) => cache.has(`${sp}:${frame}:0`);
+
 // 見た目の 大きさ（細かく 描いた ボスは size × artScale）
 export function monsterSize(sp) {
   const { def, fine } = artOf(sp);

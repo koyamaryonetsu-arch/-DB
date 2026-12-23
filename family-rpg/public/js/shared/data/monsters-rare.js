@@ -18,7 +18,7 @@ export const MONSTERS_RARE = {
     resist: { bolt: 1.2, fire: 0.8, sleep: 0.5 },
     drops: { common: ['jelly', 3], rare: ['stardust_sword', 64] },
     actions: [{ w: 4, id: 'attack' }, { w: 2, id: 'm_bounce_slash' }, { w: 1, id: 'hoimi', cond: 'allyHurt' }],
-    desc: 'かぶとをかぶった、騎士のぷるりん。星のやりを構え、はずむように飛び込んでくる。',
+    desc: 'かぶとをかぶり、剣と丸いたてを持った、騎士のぷるりん。はずむように切りかかってくる。',
   },
   clockwork_knight: {
     name: 'からくり騎士', lv: 15, hp: 150, str: 56, def: 54, agi: 22, mag: 20, exp: 92, gold: 64,

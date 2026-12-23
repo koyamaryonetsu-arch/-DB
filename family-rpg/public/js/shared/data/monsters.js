@@ -99,7 +99,7 @@ export const MONSTERS = {
     name: 'ぷるりん', lv: 1, hp: 8, mp: 0, str: 9, def: 4, agi: 5, mag: 0, exp: 2, gold: 3,
     race: 'slime', size: 's', resist: { bolt: 1.3, wind: 0.8 }, drops: { common: ['jelly', 4], rare: ['seed_hp', 384] },
     actions: [{ w: 1, id: 'attack' }],
-    desc: 'ぷるぷるふるえる、すきとおったゼリーの魔物。体の中に小さな星が光る。いたずら好きだが弱い。',
+    desc: 'ぷるぷるふるえる青いゼリーの魔物。いたずら好きだが弱い。',
   },
   tsunousagi: {
     name: 'ツノうさぎ', lv: 2, hp: 12, str: 12, def: 5, agi: 12, exp: 3, gold: 4,
@@ -129,7 +129,7 @@ export const MONSTERS = {
     name: 'ぷるりんベス', lv: 4, hp: 20, mp: 12, str: 16, def: 8, agi: 8, mag: 12, exp: 7, gold: 8,
     race: 'slime', size: 's', resist: { fire: 0.5, ice: 1.5 }, drops: { common: ['jelly', 4], rare: ['seed_mag', 384] },
     actions: [{ w: 2, id: 'attack' }, { w: 1, id: 'mera' }],
-    desc: '夕焼け色のぷるりん。頭の花が自慢。メラを使う。',
+    desc: '赤いぷるりん。メラを使う。',
   },
   shadow_soldier: {
     name: '影の兵', lv: 3, hp: 18, str: 15, def: 8, agi: 9, exp: 10, gold: 0,
@@ -219,7 +219,7 @@ export const MONSTERS = {
     name: 'きらきらぷるりん', lv: 8, hp: 4, mp: 10, str: 15, def: 255, agi: 80, mag: 10, exp: 320, gold: 12,
     race: 'slime', size: 's', metal: true, resist: METAL_RESIST, drops: { common: ['seed_agi', 24], rare: ['swift_ring', 64] },
     actions: [{ w: 3, id: 'm_flee' }, { w: 2, id: 'attack' }, { w: 1, id: 'mera' }],
-    desc: 'めったに会えない、水晶を乗せた真珠色のぷるりん。とても固く、すぐ逃げる。倒せばたくさんの経験値！',
+    desc: 'めったに会えない銀色のぷるりん。とても固く、すぐ逃げる。倒せばたくさんの経験値！',
   },
 
   // ───── はいごうで うまれる まもの（やせいには いない） ─────

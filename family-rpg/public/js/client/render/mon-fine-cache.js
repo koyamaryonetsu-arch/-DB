@@ -9,8 +9,14 @@ import { CanvasLru } from './rider.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 import { MONSTERS_JQ } from '../../shared/data/jq-monsters.js';
 
+const REST = [2, 4, 1, 3, 5, F.blink, F.hit, F.hurt, F.wind, F.back, F.down]; // のこりの コマの じゅん（立つ → 攻撃 など）
 const low = () => (globalThis.navigator?.deviceMemory || 8) <= 2;
 const SLOW_KEY = 'kizuna_mon_slow', SLOW_MS = 3 * 86400000;
+
+// 1ぴきごとに 切る 表: ここに 書いた 絵は これまでの 絵の まま（色ちがい・親の 絵を つかう 魔物も いっしょに もどる）
+//   例: new Set(['clockwork_knight', 'killer_karakuri', 'thunder_imp'])（キラーからくりは monsters-dqm.js の 説明文「6本の足・おうぎの刃」も もどす）
+export const MON_FINE_OFF = new Set([]);
+const has = (a) => Object.hasOwn(MON_FINE, a) && !MON_FINE_OFF.has(a);
 
 // 魔物 → こまかい 絵の 名前・色がえ・大きさの ばい（宝の洞窟の 主・色ちがい・職業クエストの ボスは 親の 絵から）
 const memo = new Map();
@@ -18,13 +24,16 @@ export function fineOf(sp) {
   let o = memo.get(sp);
   if (o) return o;
   const m = MONSTERS[sp] || MONSTERS_JQ[sp];
-  if (Object.hasOwn(MON_FINE, sp)) o = { art: sp, tint: null, k: 1 };
-  else if (m?.art && Object.hasOwn(MON_FINE, m.art)) o = { art: m.art, tint: m.tint || null, k: m.artScale || 1 };
+  if (MON_FINE_OFF.has(sp)) return null;
+  if (has(sp)) o = { art: sp, tint: null, k: 1 };
+  else if (m?.art && has(m.art)) o = { art: m.art, tint: m.tint || null, k: m.artScale || 1 };
   if (o) { o.key = o.art + (o.tint ? JSON.stringify(o.tint) : ''); memo.set(sp, o); }
   return o || null; // ない ときは おぼえない（色ちがいは あとから とうろくされる）
 }
 
+// うらで できた 絵（ImageBitmap なら そのまま 出せる。つかえない きかいは キャンバスに うつす）
 function toCanvas(f) {
+  if (f.bmp) { f.bmp.res = f.res; f.bmp.dropTex = () => f.bmp.close?.(); return f.bmp; }
   const c = makeCanvas(f.w, f.h);
   c.getContext('2d').putImageData(new ImageData(f.rgba, f.w, f.h), 0, 0);
   c.res = f.res;
@@ -34,11 +43,13 @@ function toCanvas(f) {
 export class MonCache {
   constructor() {
     this.heroes = null;
-    this.big = new CanvasLru(low() ? 24 : 56);
+    this.big = new CanvasLru(low() ? 20 : 40);
     this.mini = new CanvasLru(low() ? 6 : 14);
     this.asked = new Set();
     this.bad = new Set();
     this.wait = new Map(); // かお など: できたら よぶ
+    this.came = []; // とどいて、まだ うけとって いない 絵
+    this.stills = new CanvasLru(low() ? 6 : 12); // 図鑑 など（もとの 大きさ）
   }
   attach(heroes) { this.heroes = heroes; }
 
@@ -52,6 +63,7 @@ export class MonCache {
   uiOn() { return this.on() && (globalThis.devicePixelRatio || 1) >= 2; }
 
   // ───── たのむ ─────
+  // bmp … 戦いの 絵（ImageBitmap で うけとる）。画面の がわの 仕事（キャンバスに うつす）は take で 1コマに 1まいずつ
   ask(k, mon, lru, first, done) {
     if (this.asked.has(k) || this.bad.has(k) || !this.heroes) return;
     this.asked.add(k);
@@ -59,42 +71,59 @@ export class MonCache {
     (first ? h.extra : h.later).push({
       mon,
       done: (r) => {
-        this.asked.delete(k);
-        if (!r) { this.bad.add(k); return; }
-        const c = toCanvas(r);
-        c.mon = true;
-        lru.set(k, c);
-        done?.(c);
+        if (!r) { this.asked.delete(k); this.bad.add(k); return; }
+        this.came.push(() => {
+          this.asked.delete(k);
+          const c = toCanvas(r);
+          c.mon = true;
+          lru.set(k, c);
+          done?.(c);
+        });
+        this.later();
       },
     });
     h.tick();
   }
+  // とどいた 絵を 1まい うけとる（1コマに 1回: 戦いの draw・フィールドは タイマー）
+  take() { this.came.shift()?.(); this.tookAt = performance.now(); }
+  // だれも take を よばない とき（メニュー・フィールド）は 自分で
+  later() {
+    if (this.timer || !this.came.length) return;
+    this.timer = setTimeout(() => {
+      this.timer = 0;
+      if (performance.now() - (this.tookAt || 0) > 24) this.take();
+      this.later();
+    }, 16);
+  }
 
   // ───── 戦い ─────
-  // 先に たのんで おく（戦いが 始まる 時）: みんなの 1まい目 → のこり
-  warm(list) {
+  // 先に たのんで おく（戦いが 始まる 時）: みんなの 1まい目 → 立つ → 攻撃など（おなじ 魔物は 1回だけ）
+  //   scale … 画面で 1ドットが 何画素か。その 大きさまで うらで ちぢめて うけとる（毎コマ ちぢめない・メモリも へる）
+  warm(list, px) {
+    this.px = px;
     const os = [...new Map(list.map(fineOf).filter(Boolean).map((o) => [o.key, o])).values()];
-    for (const o of os) this.frame(o, 0);
-    for (const o of os) this.rest(o);
+    for (const o of os) this.ask0(o, 0, true);
+    for (const f of REST) for (const o of os) this.ask0(o, f, false);
   }
-  rest(o) { for (const f of [2, 4, F.hit, F.hurt, 1, 3, 5, F.wind, F.back, F.blink, F.down]) if (!this.big.m.has(`${o.key}|${f}`)) this.ask(`${o.key}|${f}`, { art: o.art, f, tint: o.tint }, this.big, false); }
-  frame(o, f) {
-    const k = `${o.key}|${f}`, c = this.big.get(k);
-    if (c) return c;
-    this.ask(k, { art: o.art, f, tint: o.tint }, this.big, true);
-    return null;
+  bk(o, f) { return `${o.key}|${f}|${this.wOf(o)}`; }
+  wOf(o) { const B = monBox(o.art); return Math.min(B.w, Math.ceil((B.w / B.res) * o.k * (this.px || 8))); }
+  ask0(o, f, first) {
+    const k = this.bk(o, f);
+    if (this.big.m.has(k)) return;
+    const B = monBox(o.art), W = this.wOf(o);
+    this.ask(k, { art: o.art, f, tint: o.tint, W, H: Math.round((W * B.h) / B.w), res: (W * B.res) / B.w / o.k, bmp: true }, this.big, first);
   }
   // f … ほしい コマ。1まい目が まだなら null
   battle(sp, f) {
     const o = fineOf(sp);
     if (!o) return null;
-    const base = this.frame(o, 0);
-    if (!base) return null;
+    const base = this.big.get(this.bk(o, 0));
+    if (!base) { this.ask0(o, 0, true); return null; }
     if (!f) return base;
-    const c = this.big.get(`${o.key}|${f}`);
+    const c = this.big.get(this.bk(o, f));
     if (c) return c;
-    if (!this.asked.has(`${o.key}|${f}`)) this.rest(o);
-    if (f < IDLE) for (let d = 1; d < IDLE; d++) { const q = this.big.get(`${o.key}|${(f - d + IDLE) % IDLE}`); if (q) return q; }
+    if (!this.asked.has(this.bk(o, f))) for (const q of REST) this.ask0(o, q, false);
+    if (f < IDLE) for (let d = 1; d < IDLE; d++) { const q = this.big.get(this.bk(o, (f - d + IDLE) % IDLE)); if (q) return q; }
     return base;
   }
   // わくの 外へ はみ出す 分（わくに たいする わりあい）: よこ・うえ
@@ -104,8 +133,9 @@ export class MonCache {
   }
   has(sp) { return !!fineOf(sp); }
   // 戦いの あと: おおきい 絵は さいきんの ものだけ のこす
-  trim(mb = 24) { const l = this.big, cap = l.cap; for (const [k, c] of l.m) { if (l.bytes <= Math.min(cap, mb * 1048576)) break; l.m.delete(k); l.bytes -= c.width * c.height * 4; } }
-  ready(sp) { const o = fineOf(sp); return !!o && this.big.m.has(`${o.key}|0`); }
+  trim(mb = 24) { const l = this.big, cap = l.cap; for (const [k, c] of l.m) { if (l.bytes <= Math.min(cap, mb * 1048576)) break; l.m.delete(k); l.bytes -= c.width * c.height * 4; c.dropTex?.(); } }
+  // 立つ 絵が できたか（細かい 絵の ない 魔物・かけなかった 絵は まつ ひつようが ない）
+  ready(sp) { const o = fineOf(sp); if (!o) return true; const k = this.bk(o, 0); return this.big.m.has(k) || this.bad.has(k); }
 
   // ───── フィールド・ついてくる 仲間 ─────
   // lim … いちばん 長い 辺（ドット）。monsterCanvas の small と おなじ 大きさに。scale … ボスの すがた（そのままの 大きさの ばい）
@@ -139,16 +169,16 @@ export class MonCache {
     if (!this.uiOn()) return;
     const o = fineOf(sp);
     if (!o) return;
-    const c = this.frame(o, 0);
+    const k = `${o.key}|0`, c = this.stills.get(k);
     if (c) { fn(c); return; }
-    const k = `${o.key}|0`;
+    this.ask(k, { art: o.art, f: 0, tint: o.tint }, this.stills, true);
     if (!this.wait.has(k)) this.wait.set(k, []);
     this.wait.get(k).push(fn);
     this.pump(k);
   }
   pump(k) {
     const go = () => {
-      const c = this.big.get(k), l = this.wait.get(k);
+      const c = this.stills.get(k), l = this.wait.get(k);
       if (!l) return;
       if (c) { this.wait.delete(k); for (const fn of l) try { fn(c); } catch { /* まどは もう とじた */ } } else if (this.bad.has(k)) this.wait.delete(k);
       else { this.heroes.tick(); setTimeout(go, 40); }

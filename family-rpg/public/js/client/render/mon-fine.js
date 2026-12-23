@@ -1,17 +1,17 @@
 // 魔物の こまかい 絵: 登録・コマの うごき・1まい かく（うら = hero-worker.js でも 画面の がわでも うごく）
-//   絵 … mon-fine-jelly.js・-beast.js・-dragon.js・-human.js・-mech.js・-misc.js、おぼえる … mon-fine-cache.js
+//   絵 … mon-fine-pururin.js・-beast.js・-dragon.js・-human.js・-mech.js・-misc.js、おぼえる … mon-fine-cache.js
 //   ここに ない 魔物・おそい きかい（res 4）・まだ かけて いない 間は これまでの 絵（monsters.js）
 // 1ぴきの きまり: { size:[w,h]（今の 絵の わくと おなじ）, u, pad:[よこ, うえ]（わくの 外へ はみ出す 分）, kind（攻撃の かたち）, paint(cv, S), under(g, S), over(g, S), ms }
 //   kind … 'dash'（前に 出る）・'bite'（かみつく）・'swing'（ふる）・'cast'（となえる）
 import { MonCanvas, MonGlow, thicken, tintPixels, wave } from './mon-fine-kit.js';
-import { JELLIES } from './mon-fine-jelly.js';
+import { PURURINS } from './mon-fine-pururin.js';
 import { BEASTS } from './mon-fine-beast.js';
 import { DRAGONS } from './mon-fine-dragon.js';
 import { HUMANS } from './mon-fine-human.js';
 import { MECHS } from './mon-fine-mech.js';
 import { MISC } from './mon-fine-misc.js';
 
-export const MON_FINE = { ...JELLIES, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC };
+export const MON_FINE = { ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC };
 export const hasMonFine = (art) => Object.hasOwn(MON_FINE, art);
 
 export const IDLE = 6; // 立つ 1まわり
@@ -55,7 +55,7 @@ export function paintMon({ art, f = 0, tint = null, W, H, res }) {
     img = g.onto(img, k === 'over');
   }
   if (tint) tintPixels(img.rgba, tint);
-  if (W && W < B.w) return { ...shrink(img.rgba, B.w, B.h, W, H), res };
+  if (W && H && W < B.w) return { ...shrink(img.rgba, B.w, B.h, W, H), res };
   return { w: B.w, h: B.h, res: res || B.res, rgba: img.rgba };
 }
 // 面積の 平均で ちぢめる（すけた 所は 色を まぜない）。よこ → たての 2回

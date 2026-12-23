@@ -14,7 +14,7 @@ const ids = Object.keys(MON_FINE);
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
 test('どの 絵も 今の 絵と おなじ わく（大きさが かわって 見えない）で、攻撃の かたちが きまって いる', () => {
-  assert.equal(ids.length, 23);
+  assert.ok(ids.length >= 41, String(ids.length));
   for (const id of ids) {
     const A = MON_FINE[id];
     assert.ok(MONSTERS[id], id);
@@ -58,6 +58,10 @@ test('色ちがい・親の 絵を つかう 魔物も こまかく なり、色
   ensureVariantId(v);
   assert.equal(fineOf(v)?.art, 'pururin');
   assert.equal(fineOf('goblin'), null);
+});
+
+test('ぷるりんの 体を つかう 魔物は、ぜんぶ こまかい 絵（粗い 絵が まざらない）', () => {
+  for (const id of ['pururin', 'pururin_beth', 'ice_pururin', 'kirakira', 'king_pururin', 'marine_slime', 'moon_pururin', 'glow_jelly', 'pururin_knight', 'snow_slime', 'ore_slime', 'magma_slime', 'sand_slime', 'hana_pururin', 'pururin_tower', 'silver_king', 'stardust_slime', 'c10r_slime', 'c12d_slime', 'c13a_jam', 'c13d_jelly', 'queen_pururin', 'gold_pururin', 'c11b_dim', 'tm_king', 'roulette_slime', 'medal_king']) assert.ok(fineOf(id), id);
 });
 
 test('ちいさい 絵は うらで ちぢめて わたす', () => {
