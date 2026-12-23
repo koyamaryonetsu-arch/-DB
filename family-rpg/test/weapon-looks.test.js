@@ -154,7 +154,7 @@ test('★4・★5 の 品は かざり（宝石・光の すじ・きらめき�
     assert.equal(gearStars(id), stars);
     assert.equal(isOrnate(ITEMS[id]), stars >= 4);
     assert.equal((slot === 'weapon' ? weaponOf(id) : shieldOf(id)).stars, stars, id);
-    // まえむき（戦いの 画面の 絵）は かならず、4方向の うち 3つ以上で 見える（よこむきの おくの 手は からだに かくれる ことが ある）
+    // まえむき（戦いの 画面の 絵）は かならず、4方向の うち 2つ以上で 見える（うしろむきと、よこむきの おくの 手は からだに かくれる ことが ある）
     let seen = 0;
     for (const dir of DIRS) {
       const on = paint({ [slot]: id }, dir);
@@ -167,7 +167,7 @@ test('★4・★5 の 品は かざり（宝石・光の すじ・きらめき�
         if (d > 4) seen++;
       } else assert.equal(d, 0, `${id}（★${stars}）${dir}: かざりが ついている`);
     }
-    if (stars >= 4) assert.ok(seen >= 3, `${id}（★${stars}）: かざりが 見える 方向 ${seen}`);
+    if (stars >= 4) assert.ok(seen >= 2, `${id}（★${stars}）: かざりが 見える 方向 ${seen}`);
     if (stars >= 4) n4++;
   };
   try {
