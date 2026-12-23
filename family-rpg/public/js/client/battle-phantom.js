@@ -6,6 +6,7 @@
 // ・モルガナのまぼろし: 広間の 水かさ（下から 上がる 水と 目もり）。いっぱい・水の衣を はじいて 下がった ときの バナー
 // ・敵が 使うと がめんの まん中に 大きく 出す 技・味方の まどの えんしゅつ・音
 import { whiteCopy } from './render/pixel.js';
+import { monPut } from './battle-mon.js';
 
 const STORM = 'phantom_storm';
 const IGNIA = 'phantom_ignia';
@@ -54,12 +55,13 @@ export function phantomDraw(scene, x, m, c, px, py, w, h, base) {
   const color = GHOST[c.species];
   // まぼろしの ざんぞう（左右に ゆらぐ）
   if (color && m?.img) {
-    const g = ghostOf(m.img, color);
+    // こまかい 絵は 影絵を 作らず、その コマを うすく かさねる（コマが 多い。わくの 外へ はみ出す 分は monPut）
+    const g = m.img.mon ? m.img : ghostOf(m.img, color);
     if (g) {
       const dx = Math.sin(T / 260) * 3;
       x.globalAlpha = base * (0.16 + Math.sin(T / 180) * 0.06);
-      x.drawImage(g, px + dx, py - 1, w, h);
-      x.drawImage(g, px - dx, py + 1, w, h);
+      monPut(x, g, m.over, px + dx, py - 1, w, h);
+      monPut(x, g, m.over, px - dx, py + 1, w, h);
       x.globalAlpha = base;
     }
   }
