@@ -3,6 +3,7 @@
 //                 +3・+5 まで 鍛えると 効果の わくが 開き、素材で 効果を つける（action 'fx'。data/forge-fx.js）
 import { ITEMS } from '../data/items.js';
 import { FORGES } from '../data/facilities.js';
+import { noteGot } from '../got-order.js';
 import { RECIPES, recipeOf, recipeOpen, openRecipes, upgradeCost, lackOf, maxPlus, isShopForge } from '../data/forge.js';
 import { addItem, removeItem, itemCount, canEquipChar, computeStats } from '../stats.js';
 import { partyOf } from './party.js';
@@ -84,6 +85,7 @@ export function forgeAction(world, s, msg, reply, { equipItem, ownChar }) {
       pay(c, cost);
       if (owner) {
         owner.equip[slot] = cost.to;
+        noteGot(c, cost.to); // 第144回: きたえて 別の 物に なった（入手順）
         const st = computeStats(owner);
         owner.hp = Math.min(owner.hp, st.maxHp);
         owner.mp = Math.min(owner.mp, st.maxMp);

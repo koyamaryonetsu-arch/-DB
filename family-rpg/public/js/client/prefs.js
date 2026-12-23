@@ -40,6 +40,14 @@ export function gearSortPref() {
   const v = get('kizuna_gsort', 'got');
   return ['got', 'power'].includes(v) ? v : 'got';
 }
+// 第144回: 入手順の むき（道具・装備・見た目装備・闘技場の 貸し出しで 同じ）。はじめは 新しい 物が 上。もう一度 選ぶと 逆
+export const gotOldPref = () => get('kizuna_gotdir', 'new') === 'old';
+export const setGotOldPref = (old) => set('kizuna_gotdir', old ? 'old' : 'new');
+// 選んで いる「入手順」の ボタンの 字（むきが 分かる ように）
+export const gotLabel = (name) => `${name} ${gotOldPref() ? '▲古い' : '▼新しい'}`;
+// 見た目装備の ならび（shared/gear-sort.js の LOOK_SORTS）
+export const lookSortPref = () => get('kizuna_lsort', 'got');
+export const setLookSortPref = (v) => set('kizuna_lsort', v);
 export function setGearSortPref(v) {
   set('kizuna_gsort', v === 'power' ? 'power' : 'got');
 }

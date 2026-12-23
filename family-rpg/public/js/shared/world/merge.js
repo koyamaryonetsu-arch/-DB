@@ -16,6 +16,7 @@ import { JOBS, jobBattlesForLevel } from '../data/jobs.js';
 // 第38回 B: 職業の試練（クリアした 数は 多い ほう・受けている 試練の 修行は 多い ほう）。上限は クリアした 数から
 import { mergeTrialInfo, jobCapOf } from '../data/job-trials.js';
 import { ITEMS, SLOTS } from '../data/items.js';
+import { mergeGot } from '../got-order.js';
 import { STORY_STEPS } from '../data/story.js';
 import { COMPANION_SLOTS } from '../data/companions.js';
 import { STORAGE_MAX } from './party.js';
@@ -374,6 +375,10 @@ export function mergeChars(base, ours, theirs) {
     const n = total.get(id) || 0;
     if (n > 0 && !out.items.some((e) => e.id === id)) out.items.push({ id, n });
   }
+
+  // 第144回: 入手順（それぞれで ふえた 物を うしろへ）
+  const grew = (I) => (id) => (I.get(id) || 0) > (IB.get(id) || 0);
+  out.got = tLater ? mergeGot(a.got, t.got, grew(IA), grew(IT)) : mergeGot(t.got, a.got, grew(IT), grew(IA));
 
   repairChar(out, a.id);
   // HP・MP は 最大を こえない ように

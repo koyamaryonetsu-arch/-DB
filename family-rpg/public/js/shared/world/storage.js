@@ -8,7 +8,7 @@
 import { MONSTERS } from '../data/monsters.js';
 import { ROSTER_MAX } from '../data/companions.js';
 import { SLOTS } from '../data/items.js';
-import { addItem, fullHeal } from '../stats.js';
+import { returnItem, fullHeal } from '../stats.js';
 import { ensureCompanions, ensureStorage, storedOf, companionOf, companionInfo, afterRosterChange, STORAGE_MAX } from './party.js';
 
 export const STORAGE_KEEPER = '魔物預かり所のモモ';
@@ -25,7 +25,7 @@ export function depositMonster(world, s, key) {
   for (const slot of SLOTS) {
     const id = e.char.equip?.[slot];
     if (!id) continue;
-    addItem(c, id, 1);
+    returnItem(c, id, 1);
     e.char.equip[slot] = null;
     stowed.push(id);
   }

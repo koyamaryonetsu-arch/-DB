@@ -7,7 +7,7 @@ import { r88Short } from '../../shared/gear-r88-view.js';
 // 第88回 G2班: 形を かえる 武器（鋼金暗器。shared/gear-r88.js）
 import { shapeSource, shapeForms, shapeTarget } from '../../shared/gear-r88.js';
 import { el, ListMenu, toast, confirmBox, bar, esc, padScroll, scrollerOf, scrollStep, moreMark, tapOncePref, setTapOncePref } from './dom.js';
-import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, WEAPON_CAT_NAMES } from '../../shared/data/items.js';
+import { ITEMS, SLOTS, SLOT_NAMES, ITEM_SORTS, sortItemIds, baseItemId, WEAPON_CAT_NAMES } from '../../shared/data/items.js';
 // 第106回: コントローラーの 操作を そろえた 時の CSS（道具の 場所の タブ など）
 import './r106-css.js';
 // 第107回: 覚えた技の 見方の タブ・ひらめき技の 色分け（docs/plan-r107-grid.md）
@@ -23,7 +23,9 @@ import { jobLabel } from '../../shared/job-label.js';
 // 第110回 P班: 職業レベルの ボーナスの 見せ方
 import { nowBonusBox } from './job-bonus-view.js';
 import { affinityOf, normBattleSettings, BATTLE_SPEEDS, TEXT_SPEEDS, waitOn } from '../../shared/battle.js';
-import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref } from '../prefs.js';
+import { battleFontPref, battleDensityPref, setBattleFontPref, setBattleDensityPref, UI_FONTS, uiFontPref, setUiFontPref, uiFontFamily, gearSortPref, setGearSortPref, gotOldPref, setGotOldPref, gotLabel, lookSortPref, setLookSortPref } from '../prefs.js';
+import { byGot, gotRank } from '../../shared/got-order.js'; // 第144回: 本当の 入手順
+import { sortGearList, SORT_NAMES, LOOK_SORTS } from '../../shared/gear-sort.js';
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, TIER_NAMES } from '../../shared/data/jobs.js';
 import { computeStats, learnedAbilities, mpCost, expForLevel, comboAllowed, comboJobNames, jobProgress, hiraProgress, partyJobSet, hiraOfJob, monsterSlots, canEquipChar, itemCount, MAX_LEVEL } from '../../shared/stats.js';
 import { HIRAMEKI } from '../../shared/data/hirameki.js';
@@ -653,11 +655,11 @@ export class FieldMenu {
     const mode = itemSortPref();
     const counts = new Map(c.items.map((e) => [e.id, e.n]));
     // 素材（ふしぎなかじで 使う）には しるし
-    const items = sortItemIds(c.items.map((e) => e.id), mode).map((id) => ({ label: ITEMS[id].name, html: ITEMS[id].type === 'mat' ? `${esc(ITEMS[id].name)}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${counts.get(id)}`, value: id }));
+    const items = sortItemIds(byGot(c, c.items.map((e) => e.id), mode === 'got' && gotOldPref()), mode).map((id) => ({ label: ITEMS[id].name, html: ITEMS[id].type === 'mat' ? `${esc(ITEMS[id].name)}<span class="tag mat">素材</span>` : rareNameHtml(id), right: `×${counts.get(id)}`, value: id }));
     // 第117回 G1班: れん金がまの 行は なくした（かまは 大事な物の 思い出として のこる）
     // 第50回 N3: すぐ使う ボタンの 大事な物には「ボタン」の しるし
     const qk = quickItemOf(c);
-    for (const k of c.keyItems) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
+    for (const k of mode === 'got' && !gotOldPref() ? [...c.keyItems].reverse() : c.keyItems) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
     items.push(...treasureRows(c)); // 宝の地図
     items.push(...eggRows(c)); // 第117回: 魔物の 卵
     const medal = medalItemRow(c);
@@ -700,8 +702,10 @@ export class FieldMenu {
     const tabs = el('div', { class: 'tabs sort-tabs' }, el('span', { class: 'small muted', text: g.input.touch && !g.input.pad?.on ? '並べ替え' : '並べ替え（Y）' }),
       ...Object.entries(ITEM_SORTS).map(([k, label]) => el('button', {
         class: `btn ${k === mode ? 'on' : ''}`,
-        text: label,
+        text: k === 'got' && k === mode ? gotLabel(label) : label,
         onclick: () => {
+          // 第144回: 入手順を もう一度 選ぶと 逆
+          if (k === 'got' && k === mode) setGotOldPref(!gotOldPref());
           setItemSortPref(k);
           this.sfx('cursor');
           this.focusSub(this.itemsList(true));
@@ -746,7 +750,10 @@ export class FieldMenu {
       // 第35回: Y で ならべかえ（コントローラー・キーボード。タップは 上の ボタン）
       onY: () => {
         const keys = Object.keys(ITEM_SORTS);
-        setItemSortPref(keys[(keys.indexOf(mode) + 1) % keys.length]);
+        // 入手順は 新しい 物が 上 → 古い 物が 上 → つぎの ならび
+        const flip = mode === 'got' && !gotOldPref();
+        setGotOldPref(flip);
+        if (!flip) setItemSortPref(keys[(keys.indexOf(mode) + 1) % keys.length]);
         this.sfx('cursor');
         this.focusSub(this.itemsList(true));
       },
@@ -1799,8 +1806,9 @@ export class FieldMenu {
     const recs = new Set(sortGearChoices(choices, 'power').filter((x) => !x.from && x.id !== cur && x.score > curScore).slice(0, 3).map((x) => x.id));
     const baseUp = new Set(choices.filter((x) => x.id !== cur && x.score <= curScore && baseStronger(c, slot, cur, x.id)).map((x) => x.id));
     let mode = gearSortPref();
+    const rank = gotRank(g.me);
     const rows = () => {
-      const opts = sortGearChoices(choices, mode).map((x) => (x.from
+      const opts = sortGearChoices(choices, mode, { rank, old: gotOldPref() }).map((x) => (x.from
         ? { html: row(rareNameHtml(x.id), `${nameOf(x.from)}が装備中`, x.id, false, baseUp.has(x.id)), value: `swap:${x.from}`, cls: 'eq-opt eq-swap' }
         : { html: row(rareNameHtml(x.id), x.n > 1 ? `×${x.n}` : '', x.id, recs.has(x.id), baseUp.has(x.id)), value: x.id, cls: 'eq-opt' }));
       if (!opts.length) opts.push({ header: true, label: '装備できる物を持っていない', cls: 'eq-none' });
@@ -1812,11 +1820,15 @@ export class FieldMenu {
     const keys = Object.keys(GEAR_SORTS);
     let chips = null;
     const setMode = (k, m) => {
-      if (!GEAR_SORTS[k] || k === mode) return;
+      if (!GEAR_SORTS[k] || (k === mode && k !== 'got')) return;
+      if (k === mode) setGotOldPref(!gotOldPref()); // 第144回: 入手順を もう一度 選ぶと 逆
       mode = k;
       setGearSortPref(k);
       this.sfx('cursor');
-      for (const b of chips?.querySelectorAll('.btn') || []) b.classList.toggle('on', b.dataset.k === mode);
+      for (const b of chips?.querySelectorAll('.btn') || []) {
+        b.classList.toggle('on', b.dataset.k === mode);
+        b.textContent = b.dataset.k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[b.dataset.k];
+      }
       m.setItems(rows(), false);
       m.root.scrollTop = 0;
       // 第106回: くらべる まども カーソルの 物に（前は 切りかえる 前の 物の まま だった）
@@ -1824,7 +1836,7 @@ export class FieldMenu {
     };
     const head = choices.length > 1 ? (m) => (chips = el('div', { class: 'tabs sort-tabs gear-sort' },
       el('span', { class: 'small muted', text: '並び' }),
-      ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, m); } })),
+      ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, m); } })),
       // 左右の キー（スマホは ウインドウの 十字キー）でも 切りかえられる
       // 第106回: コントローラーは L・R（左右は 1画面）
       g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切り替え' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切り替え' }) : null)) : null;
@@ -1937,11 +1949,15 @@ export class FieldMenu {
     const cur = v0 === LOOK_NONE ? LOOK_NONE : v0 && ITEMS[v0]?.type === slot ? v0 : 'same';
     const real = c.equip?.[slot];
     const mark = (v) => (v === cur ? '<span class="tag eq-tag">今</span>' : '');
-    const items = [
+    // 第144回: ならびかえ（入手順・レア度順・種類順・あいうえお順。上の ボタン・左右・L・R。もう一度 おすと 逆）
+    let mode = LOOK_SORTS.includes(lookSortPref()) ? lookSortPref() : 'got';
+    let rev = false;
+    const rank = gotRank(g.me, baseItemId);
+    const rows = () => [
       { html: `<span class="eq-nm">今の装備と同じ<span class="muted small">（${esc(real ? ITEMS[real].name : 'なし')}）</span>${mark('same')}</span>`, value: 'same', cls: 'look-opt' },
       { html: `<span class="eq-nm">装備なし${mark(LOOK_NONE)}</span>`, value: LOOK_NONE, cls: 'look-opt' },
       ...(ids.length ? [] : [{ header: true, label: `${SLOT_NAMES[slot]}を持っていない`, cls: 'eq-none' }]),
-      ...ids.map((id) => ({ html: `<span class="eq-nm">${esc(ITEMS[id].name)}${mark(id)}</span>`, value: id, cls: 'look-opt' })),
+      ...sortGearList(ids, mode, { rank, rev: mode === 'got' ? gotOldPref() : rev }).map((id) => ({ html: `<span class="eq-nm">${rareNameHtml(id)}${mark(id)}</span>`, value: id, cls: 'look-opt' })),
       { label: 'やめる', value: null },
     ];
     const eqFor = (v) => shownEquip({ equip: c.equip || {}, lookEquip: { ...(c.lookEquip || {}), [slot]: v === 'same' ? undefined : v } });
@@ -1951,8 +1967,32 @@ export class FieldMenu {
       pv.append(this.lookPreview(c, eqFor(v), 'small'));
     };
     show(cur);
-    const pick = await this.pick(`${c.companion ? c.name + 'の' : ''}${SLOT_NAMES[slot]}の見た目を選ぶ`, items, {
-      wide: true, cls: 'look-pick', start: cur, head: () => pv, list: true,
+    const label = (k) => (k !== mode ? SORT_NAMES[k] : k === 'got' ? gotLabel(SORT_NAMES[k]) : `${SORT_NAMES[k]} ${rev ? '▲' : '▼'}`);
+    const chips = el('div', { class: 'tabs sort-tabs look-sort' });
+    const setMode = (k, m, side = false) => {
+      if (k === mode && !side) {
+        if (k === 'got') setGotOldPref(!gotOldPref());
+        else rev = !rev;
+      } else rev = false;
+      mode = k;
+      setLookSortPref(k);
+      this.sfx('cursor');
+      for (const b of chips.querySelectorAll('.btn')) {
+        b.classList.toggle('on', b.dataset.k === mode);
+        b.textContent = label(b.dataset.k);
+      }
+      m.setItems(rows(), false);
+      m.root.scrollTop = 0;
+      show(m.current?.value || cur);
+    };
+    const head = (m) => {
+      if (ids.length < 2) return pv;
+      chips.append(...LOOK_SORTS.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: label(k), onclick: (e) => { e.stopPropagation(); setMode(k, m); } })));
+      return el('div', {}, pv, chips);
+    };
+    const onSide = ids.length < 2 ? null : (d, m) => setMode(LOOK_SORTS[(LOOK_SORTS.indexOf(mode) + d + LOOK_SORTS.length) % LOOK_SORTS.length], m, true);
+    const pick = await this.pick(`${c.companion ? c.name + 'の' : ''}${SLOT_NAMES[slot]}の見た目を選ぶ`, rows(), {
+      wide: true, cls: 'look-pick', start: cur, head, list: true, onSide, onTab: onSide,
       onMove: (it) => { if (it.value) show(it.value); },
     });
     if (!pick || pick === cur) return false;

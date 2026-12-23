@@ -1,5 +1,6 @@
 // キャラクターの つよさ計算・レベルアップ・転職
 import { gearFxStats } from './data/gear-fx.js';
+import { noteGot } from './got-order.js'; // 第144回: 本当の 入手順
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js';
 import { ITEMS, SLOTS, baseItemId } from './data/items.js';
 import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js';
@@ -762,7 +763,7 @@ export function fixBodyJob(char) {
     const id = char.equip?.[slot];
     if (id && !canEquip(back, id)) {
       char.equip[slot] = null;
-      if (Array.isArray(char.items)) addItem(char, id, 1);
+      if (Array.isArray(char.items)) returnItem(char, id, 1);
     }
   }
   return true;
@@ -783,7 +784,7 @@ export function changeJob(char, jobId) {
     const id = char.equip[slot];
     if (id && !canEquip(jobId, id)) {
       char.equip[slot] = null;
-      addItem(char, id, 1);
+      returnItem(char, id, 1);
       removed.push(id);
     }
   }
@@ -815,7 +816,14 @@ export function ownsItem(char, id) {
   return (char.companions || []).some((e) => Object.values(e?.char?.equip || {}).includes(id));
 }
 
+// 手に 入れる（入手順〈shared/got-order.js の c.got〉も いちばん 新しく なる）
 export function addItem(char, id, n = 1) {
+  if (!returnItem(char, id, n)) return false;
+  if (ITEMS[id].type !== 'key') noteGot(char, id);
+  return true;
+}
+// ふくろへ もどす（外した・入れかえた・預かり所から 出した など。もとから 持って いた 物なので 入手順は かわらない）
+export function returnItem(char, id, n = 1) {
   const it = ITEMS[id];
   if (!it) return false;
   if (it.type === 'key') {

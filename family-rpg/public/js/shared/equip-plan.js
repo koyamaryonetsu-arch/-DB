@@ -3,7 +3,7 @@
 // 呪文が 得意な 職業（魔法使い・僧侶・賢者 など）の 武器は、攻撃魔力・回復魔力も 重く みる（やりより つえ）
 import { ITEMS } from './data/items.js';
 import { JOBS } from './data/jobs.js';
-import { computeStats, canEquipChar, addItem, removeItem } from './stats.js';
+import { computeStats, canEquipChar, returnItem, removeItem } from './stats.js';
 
 export const BEST_SLOTS = ['weapon', 'armor', 'shield', 'head'];
 
@@ -48,7 +48,7 @@ function bestFor(ch, bag) {
     }
     if (!best || best === cur || !removeItem(bag, best, 1)) continue;
     // はずした 物は ふくろへ（つぎの 人が 使える）
-    if (cur) addItem(bag, cur, 1);
+    if (cur) returnItem(bag, cur, 1);
     ch.equip[slot] = best;
     changes.push({ slot, from: cur, to: best });
   }
@@ -96,9 +96,10 @@ export function gearChoices(ch, slot, bag, others = []) {
 }
 
 // 強さ順: ふくろの 物を 強い じゅんに（いちばん 上が みんなさいきょう装備で えらぶ 物）。おなじ 強さなら 入手順。
-// ほかの 人が 装備している 物は その あと（その 中も 強い じゅん）。入手順は そのまま
-export function sortGearChoices(list, mode) {
-  if (mode !== 'power') return list.slice();
+// ほかの 人が 装備している 物は その あと（その 中も 強い じゅん）
+// 第144回: 入手順は 本当に 手に 入れた じゅん（rank … shared/got-order.js の gotRank。ほかの 人が 装備している 物も まぜて）。新しい 物が 上、old なら 古い 物が 上
+export function sortGearChoices(list, mode, { rank = null, old = false } = {}) {
+  if (mode !== 'power') return rank ? [...list].sort((a, b) => (old ? 1 : -1) * (rank(a.id) - rank(b.id))) : list.slice();
   const strong = (a, b) => b.score - a.score;
   return [...list.filter((x) => !x.from).sort(strong), ...list.filter((x) => x.from).sort(strong)];
 }
