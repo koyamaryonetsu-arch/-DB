@@ -463,7 +463,7 @@ export function fire(x, cx, base, w, h, t, a = 1, o = {}) {
       x.bezierCurveTo(x0 - 1, base - hh * 0.35, m + lean * 0.2 - ww / n * 0.42, base - hh * 0.6, m + lean, base - hh);
       x.bezierCurveTo(m + lean * 0.3 + ww / n * 0.36, base - hh * 0.62, x1 + 1, base - hh * 0.42, x1, base - hh * (i === n - 1 ? 0 : 0.2));
     }
-    x.lineTo(cx + ww / 2, base); x.closePath(); x.fill();
+    x.lineTo(cx + ww / 2, base); x.quadraticCurveTo(cx, base + ww * 0.16, cx - ww / 2, base); x.closePath(); x.fill();
   });
   x.restore();
 }

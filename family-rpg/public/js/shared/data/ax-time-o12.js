@@ -26,6 +26,9 @@ export const AX_TIME_O12 = {
   ox_o12_sennen: { tier: 'legend', charge: C('magic', 200), hit: 1040, len: 1860 },
   ox_o12_kawaii: { tier: 'legend', charge: C('idol', 180), hit: 1000, len: 1800 },
   ox_o12_chef: { tier: 'legend', charge: C('generic', 160), hit: 1040, len: 1820 },
+  ox_o12_stream: { tier: 'legend', charge: C('tech', 160), hit: 1000, len: 1800 },
+  ox_o12_truth: { tier: 'legend', charge: C('alchemy', 200), hit: 1040, len: 1880 },
+  ox_o12_rekka: { tier: 'legend', charge: C('generic', 180), hit: 980, len: 1840 },
 };
 
 export const AX_SKILLS_O12 = {
@@ -48,5 +51,8 @@ export const AX_SKILLS_O12 = {
   sennen_mage_sig: 'ox_o12_sennen',
   new_kawaii_sig: 'ox_o12_kawaii',
   five_star_chef_sig: 'ox_o12_chef',
+  world_streamer_sig: 'ox_o12_stream',
+  truth_gate_sig: 'ox_o12_truth',
+  rekka_sig: 'ox_o12_rekka',
 };
 export const AX_FAMILIES_O12 = {};

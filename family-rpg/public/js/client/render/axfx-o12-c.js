@@ -253,6 +253,7 @@ const kaichou = {
         shape(g, 'E212 36 24 24', '#f0502a', { hi: '#ff9a6a', lo: '#b81a1a', line: '#8a1010', lw: 0.8 });
         for (let i = 0; i < 4; i++) shape(g, `R${150 + i * 26} ${58 + (i % 2) * 8} 46 6 3`, '#fff0b8', { lo: '#d8a03a', line: '#9a6414', lw: 0.5 });
         ground(g, 100, '#d8283a', '#5a0a1e'); g.fillStyle = '#ffd86a'; g.fillRect(-8, 100, 272, 2.4); g.fillRect(-8, 138, 272, 1.6); for (let i = 0; i < 12; i++) fill(g, starD(i * 24 - 2, 107, 2.6), '#ffb84a', 0.8);
+        g.fillStyle = 'rgba(60,20,0,0.34)'; g.fillRect(-8, -8, 272, 160); glow(g, 128, 60, 110, '#ffd86a', 0.3);
       });
       // うしろに つもる 小判の 山
       const m = easeOut(seg(t, 260, hit)) * a;
@@ -265,7 +266,7 @@ const kaichou = {
       if (ma > 0) { rays(x, mx, my, 66, '#fff2a8', ma * 0.8, { r: t / 600, n: 14 }); put(x, mallet(), mx, my, { r: sw * 0.5, a: ma, s: 0.98 * back(seg(t, 40, 240)) }); }
       // ふりそそぐ 小判
       for (let i = 0; i < 54; i++) {
-        const t0 = 130 + hash(i * 3) * (hit + 100), dur = 460 + hash(i) * 160, u = (t - t0) / dur; if (u <= 0 || u >= 1) continue;
+        const t0 = 130 + hash(i * 3) * (hit - 260), dur = 460 + hash(i) * 160, u = (t - t0) / dur; if (u <= 0 || u >= 1) continue;
         const from = i % 2 === 0 && t0 < hit - 200;
         const px = from ? lerp(mx - 10, hash(i * 7) * 220 + 10, u) : hash(i * 7) * W + (u - 0.5) * 12, py = from ? my + 10 - sin(u * 2) * 26 + u * u * 118 : -14 + u * u * 148;
         put(x, koban(), px, py, { sx: cos(t / 55 + i), r: hash(i) * 3 + u * 3, a: Math.min(1, (1 - u) * 6) * out, s: 0.8 + hash(i * 5) * 0.5 });
@@ -274,13 +275,13 @@ const kaichou = {
       const f = seg(t, hit - 330, hit), af = 1 - seg(h, 60, 320);
       if (f > 0 && af > 0) {
         const s = lerp(1.5, 0.92, easeIn(f)) + seg(h, 60, 320) * 0.3, py = lerp(-96, C.y - 22, easeIn(f));
-        glow(x, C.x, py, 86 * s, '#ffc83a', 0.7 * af); rays(x, C.x, py, 104 * s, '#fff2a8', 0.8 * af * f, { r: t / 800, n: 20 });
+        glow(x, C.x, py, 80 * s, '#ffb02a', 0.45 * af); rays(x, C.x, py, 104 * s, '#ffe08a', 0.6 * af * f, { r: t / 800, n: 20 });
         put(x, oban(), C.x, py, { s, sx: Math.max(0.12, Math.abs(cos((1 - f) * 7))), r: (1 - f) * 0.5, a: af });
         const sh = seg(t, hit - 90, hit + 60); if (sh > 0 && sh < 1) glow(x, C.x - 24 + sh * 48, py - 34 + sh * 60, 26, '#ffffff', sin(sh * PI));
       }
       if (h >= 0) {
         const u = seg(h, 0, 520), e = easeOut(u);
-        glow(x, C.x, 118, 40 + e * 90, '#ffd23a', (1 - u) * 0.85); ring(x, C.x, 124, 18 + e * 165, '#fff0a0', 1 - u, { sy: 0.24 }); ring(x, C.x, C.y, 14 + e * 105, '#ffb03a', (1 - u) * 0.8, { sy: 0.8 });
+        glow(x, C.x, 118, 40 + e * 70, '#ffb02a', (1 - u) * 0.55); ring(x, C.x, 124, 18 + e * 165, '#fff0a0', 1 - u, { sy: 0.24 }); ring(x, C.x, C.y, 14 + e * 105, '#ffb03a', (1 - u) * 0.8, { sy: 0.8 });
       }
       hits(x, c, t, hit, { color: '#ffc83a', r: 28 });
       scatter(t, hit, L - hit, 40, C.x, C.y + 6, { v: 300, up: 170, g: 420, seed: 4 }, (px, py, k, i, sp) => put(x, koban(), px, py, { sx: cos(sp * 1.5 + i), r: sp * 0.5, a: 1 - k ** 3, s: 0.95 }));
