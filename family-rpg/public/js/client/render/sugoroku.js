@@ -8,6 +8,7 @@
 //   ・ルーレット・竜に 乗って 飛ぶ・落とし穴・はしご・ゴールの 花火と 紙ふぶき
 //   ・speed … タップ／A で 3倍の 早さ（ui/sugoroku.js）。時間は ぜんぶ vt（早さを かけた 時間）で すすむ
 import { monsterCanvas } from './monsters.js';
+import { miniNow, putMini } from './mon-mini.js';
 import { riderPart } from './rider.js';
 import { nextOptions } from '../../shared/data/sugoroku.js';
 import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js';
@@ -420,7 +421,7 @@ export class SgBoardView {
         break;
       case 'gift':
         if (opt.sp) {
-          const img = monsterCanvas(opt.sp, 0, 32);
+          const img = miniNow(opt.sp, 32) || monsterCanvas(opt.sp, 0, 32);
           if (img) sp.add({ x: x + 0.85, y: y + 0.3, max: 1800, size: 0.5, kind: 'img', img });
         }
         for (let i = 0; i < 5; i++) sp.add({ x: x + 0.85, y: y - 0.4, vx: (R() - 0.5) * 0.6, vy: -0.7, max: 1000, size: 0.09, color: '#ff8ab0', kind: 'heart' });
@@ -545,8 +546,10 @@ export class SgBoardView {
       if (s.t === 'dice') drawDieFace(ctx, x + c / 2, y + c / 2, sz * 0.62, 5, '#fff', '#2a2a3a');
       else if (s.t === 'boss' && !done) {
         const sp = b.bosses?.[s.boss]?.group?.[0]?.[0];
-        const img = sp ? monsterCanvas(sp, Math.floor(now / 400) % 2, 24) : null;
-        if (img) {
+        const bob = Math.floor(now / 400) % 2, mini = sp ? miniNow(sp, 24) : null; // こまかい 絵は 1まい。ふわっと うごかす
+        const img = sp && !mini ? monsterCanvas(sp, bob, 24) : null;
+        if (mini) putMini(ctx, mini, x + c / 2, y + c / 2 - Math.sin(now / 300) * sz * 0.025, sz * 0.9);
+        else if (img) {
           const k = (sz * 0.86) / Math.max(img.width, img.height);
           ctx.imageSmoothingEnabled = false;
           ctx.drawImage(img, x + c / 2 - (img.width * k) / 2, y + c / 2 - (img.height * k) / 2, img.width * k, img.height * k);

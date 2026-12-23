@@ -5,6 +5,7 @@ import {
   backdrop, skyFill, stars, ground, scene, hits, bless, scatter, dragon, crawl, helix,
 } from './axfx-o12-kit.js';
 import { monsterCanvas } from './monsters.js';
+import { miniBattle } from './mon-mini.js';
 
 // ═════════════ 飛竜こうりんだん ═════════════
 const JADE = { key: 'jade', c: '#2ab88a', belly: '#e8ffd8', mane: '#ffe07a', horn: '#fff6e0', eye: '#ff5a3a', glow: '#5affc0', line: '#06382e' };
@@ -76,7 +77,13 @@ const capsule = (k) => spr(`pmC${k}`, 34, 34, (g) => {
 }, 5);
 const TEAM = ['chibi_dragon', 'pururin', 'tsunousagi', 'wind_imp', 'thunder_imp', 'chibi_treant'];
 const TCOL = ['#ff7a3a', '#4ab8ff', '#ffb0d8', '#8affc0', '#ffe83a', '#8ae05a'];
-const mate = (id, f) => { try { const c = monsterCanvas(id, f); return c && c.width ? { c, w: c.width / (c.res || 1), h: c.height / (c.res || 1) } : null; } catch { return null; } };
+// 出る 前に たのんで、こまかい 絵が まに あった 仲間は その 絵（1まい）。とちゅうで かわらない ように、出る 時に きめる
+const mate = (id, f, m) => {
+  if (m === undefined) m = miniBattle(id, 40);
+  if (m) return { fine: m, c: m, w: m.width / m.res, h: m.height / m.res };
+  return coarse(id, f);
+};
+const coarse = (id, f) => { try { const c = monsterCanvas(id, f); return c && c.width ? { c, w: c.width / (c.res || 1), h: c.height / (c.res || 1) } : null; } catch { return null; } };
 
 const poke = {
   charge: { color: '#ffd23a', color2: '#ffffff' }, sfx: 'ax_o12_poke', allyFx: 'claw', pal: 'gold', rich: ['#ffd23a', '#4ab8ff', '#ff7a3a', '#ffffff'],
@@ -95,6 +102,8 @@ const poke = {
       });
     }, { under: true });
     // 玉を 投げる → ひらく → 仲間が 出る → いっせいに とびかかる
+    for (const id of TEAM) miniBattle(id, 40);
+    const seen = [];
     const N = 6, seat = (i) => [128 + (i - 2.5) * 43, 58 + Math.abs(i - 2.5) * 5];
     scene(fx, L, (x, t) => {
       const h = t - hit;
@@ -109,8 +118,9 @@ const poke = {
         const o = seg(t, op, op + 260);
         if (o > 0 && o < 1) { flare(x, sx, sy, 12 + easeOut(o) * 26, TCOL[i], '#ffffff', 1 - o, { n: 10 }); glow(x, sx, sy, 34, '#ffffff', 1 - o); }
         // 仲間
-        const m = o > 0.12 ? mate(TEAM[i], Math.floor(t / 130 + i) % 2) : null;
+        const m = o > 0.12 ? mate(TEAM[i], Math.floor(t / 130 + i) % 2, seen[i]) : null;
         if (!m) continue;
+        seen[i] ??= m.fine || null;
         const go = easeIn(seg(t, hit - 230 + i * 8, hit)), ret = easeOut(seg(h, 40, 420)), out = 1 - seg(t, L - 240, L - 20);
         const hop = Math.abs(sin(t / 95 + i)) * 7 * (go > 0 ? 0 : 1);
         let px = lerp(sx, p.x + (hash(i) - 0.5) * 18, go), py = lerp(sy - hop, p.y - 4, go) - sin(go * PI) * 22, s = back(clamp01(o * 1.4)) * 0.92;
