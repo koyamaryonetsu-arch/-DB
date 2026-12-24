@@ -430,9 +430,11 @@ export function crewPhase(phase, enemies = []) {
   return Math.min(1, Math.max(0, Math.floor(Number(phase) || 0)));
 }
 // 第1章 第4幕 F班: 大あごの王（c15d_king。戦いの pub c15dKind15 'king'）… 大口 open15d 2・口に 骨 rest15d 3・ほえた あと roar15d／calm15d 1・はじめ 0（HP の だんは 使わない）
-export function kingPhase(enemies = []) {
-  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c15dKind15 === 'king');
-  if (!e) return null;
+//   カゲバシリの長（'pack'）が 同じ 曲を 使う 時は、いつも 0（大口の 形などに ならない）
+export function kingPhase(enemies = [], track = 'c15d_king') {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c15dKind15);
+  if (!e || track !== 'c15d_king') return null;
+  if (e.c15dKind15 !== 'king') return 0;
   if (swarmFlag(e.open15d)) return 2;
   if (swarmFlag(e.rest15d)) return 3;
   return swarmFlag(e.roar15d) || swarmFlag(e.calm15d) ? 1 : 0;
@@ -765,7 +767,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));

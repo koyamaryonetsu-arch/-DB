@@ -225,7 +225,8 @@ test('第5部 F 第1章 第4幕: 骨の 谷は 奥・王が 通る 間に 楽器
   const P = KING5_PHASES;
   const foe = (o) => [{ side: 'enemy', c15dKind15: 'king', ...o }];
   assert.deepEqual([{}, { open15d: 1 }, { rest15d: 2 }, { roar15d: 1 }, { calm15d: 1 }, { calm15d: 1, open15d: 1 }, { calm15d: 1, rest15d: 1 }, { rest15d: 0, open15d: 0 }].map((o) => kingPhase(foe(o))), [P.king, P.jaw, P.stuck, P.calm, P.calm, P.jaw, P.stuck, P.king]);
-  assert.equal(kingPhase([{ side: 'enemy', c15dKind15: 'pack', rest15d: 1 }]), null, '長は ふつうの だん');
+  const pack = [{ side: 'enemy', c15dKind15: 'pack', rest15d: 1 }];
+  assert.deepEqual([kingPhase(pack), kingPhase(pack, 'battle5')], [0, null], '長が 王の 曲を 使っても、大口の 形に ならない');
   const log = [];
   const sa = new SceneAudio({ music: { id: 'c15d_king' }, setPhase: (x) => log.push(x), setPinch() {}, setTimeOfDay() {}, playAmbience() {}, stopAmbience() {} }, { tracks: _TRACKS });
   sa.battleStart();
