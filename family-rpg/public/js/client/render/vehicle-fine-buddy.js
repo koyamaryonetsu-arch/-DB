@@ -6,11 +6,11 @@ import { step, knee, cloth6, wave, mix, TAU } from './vehicle-fine-kit.js';
 import { at } from './mon-fine-kit.js';
 import { kit, KINDS, KIND, STAGES, LEAF } from './c15-buddy-art.js';
 
-const Z = 2.25, G0 = 86, H0 = 88, W = { side: 104, front: 64, back: 64 }; // Z … 1の 大きさ（マス）、G0 … じめん
+const Z = 2.25, G0 = 85, H0 = 89, W = { side: 104, front: 64, back: 64 }; // Z … 1の 大きさ（マス）、G0 … じめん
 const L = 8, D = KINDS[KIND], st = { ...STAGES[4], horn: 2, eye: 0.8 };
 const CLOTH = { red: ['#d8323e', '#ffd05a'], blue: ['#2f6fd0', '#ffe28a'], green: ['#2f9a58', '#fff0c0'] };
 const hide = cloth6('#a8643a'), hideD = cloth6('#7a4428'), gold = cloth6('#f4c04a');
-const bobOf = (S) => -(0.5 - 0.5 * Math.cos(S.t * TAU * 2)) * 1.5; // 1まわりに 2回 はねる
+const bobOf = (S) => -(0.5 - 0.5 * Math.cos(S.t * TAU * 2)) * 0.8; // 1まわりに 2回 はねる
 const X = (x) => (x > 0 ? x * (1 + L * 0.042) : x);
 
 // 走る 足。hip … ももの ねもと、foot … 足の うら、l … 長さ

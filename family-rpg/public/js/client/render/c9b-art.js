@@ -50,6 +50,7 @@ import { addC14aArt } from './c14a-art.js';
 import { addC14bArt } from './c14b-art.js'; // 第146回 第2幕
 import { addC14cArt } from './c14c-art.js'; // 第147回 第3幕
 import { addC14dArt } from './c14d-art.js'; // 第148回 第4幕
+import { addC15dArt } from './c15d-art.js'; // 第154回 第5部 第4幕（大あごの王）
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];
@@ -396,4 +397,5 @@ export function addC9bArt(ART) {
   addC14bArt(ART);
   addC14cArt(ART);
   addC14dArt(ART);
+  addC15dArt(ART);
 }
