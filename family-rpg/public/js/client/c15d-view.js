@@ -15,8 +15,9 @@ export const riding15 = (f) => !!f.map?.ride15 && !!saddleOf(f.game.me) && !!f.q
 // 自分の 乗り物（null … ふつうの 決まり）
 // 丘に 着いた あと、夜の 場面までに 画面を 閉じた 人も、もどったら 背中の 上から
 const atHill = (f) => !!f.hasFlag?.(C15D_MARK.goal) && !f.hasFlag(C15D.act4);
+const onBack = (f) => !!f.map?.ride15 && !f.nightOverride && (riding15(f) || f.rode15 && f.game.busy || atHill(f)); // 走り終わって 丘で 話す 間も 背中の 上・カメラも そのまま
 // 台本の 役者 'up15'（絵なし）が いる 間 … くらの ない 相棒の 背中（はじめて 乗った 朝）
-export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (f.actors?.get('up15')?.sprite === 'c15dx_sky' ? 'c15_buddy_run' : !f.nightOverride && (riding15(f) || f.rode15 && f.game.busy || atHill(f)) ? saddleOf(f.game.me) : null) : null);
+export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (f.actors?.get('up15')?.sprite === 'c15dx_sky' ? 'c15_buddy_run' : onBack(f) ? saddleOf(f.game.me) : null) : null);
 export const speed15 = (f) => (riding15(f) ? (f.qs.wd > 1 ? WIND : GAIT) * (f.me.running ? 1 : 1.35) : 1); // ボタンを おして いなくても 走る 速さに
 
 export function noteKing(v, qs) {
@@ -33,7 +34,7 @@ export function stepC15d(f, dt) {
   if (riding15(f)) { const h = hop15(f, f.me) > 0; if (h && !f.hop15) f.game.audio?.sfx?.('jump'); if (!h && f.hop15) f.game.audio?.sfx?.('c15d_gallop'); f.hop15 = h; }
   if (riding15(f) && f.me.moving && !f.hop15 && !f.game.busy) { f.gallop = (f.gallop || 0) - dt; if (f.gallop <= 0) { f.gallop = f.qs.wd > 1 ? 210 : 240; f.game.audio?.sfx?.('c15d_gallop'); } }
   // カメラを 少し 引く（走る 時・王が 通る 道）。2.5D は なめらかに・2D は 1だん
-  const z = riding15(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : 1; f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
+  const z = onBack(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : 1; f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
   if (f.far15d !== z > 1) { f.far15d = z > 1; if (f.view !== '3d') f.resize?.(); }
   // くらを えらぶ 前から、乗った 絵を うらで 用意
   if (f.map?.ride15 && f.ride15Pre !== f.mapId && f.game.me && f.heroes.res === 8) { f.ride15Pre = f.mapId; for (const s of [{ id: 'c15_buddy_run' }, ...SADDLES]) if (s) f.mounts.ask(s.id, 'side', 0, true); }
@@ -45,10 +46,11 @@ const actorKing = (f) => {
   const o = f.kingAt || { x: a.x, dist: 0 }, d = Math.abs(a.x - o.x); f.kingAt = { x: a.x, dist: o.dist + (d < 3 ? d : 0) };
   return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0 };
 };
+export const kingHere = (f) => !!(f.map?.king || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king'));
 export const kingQs = (f) => { const A = actorKing(f); if (A) return A; const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
 
 // カメラ: 走る 先と、北の 首長が 見える ように 少し ずらす
-export const look15 = (f) => { if (f.qs?.id === 'c15d_hide') { f.up15 = Math.min(4.6, (f.up15 || 0) + 0.05); return { x: f.me.x, y: f.me.y - f.up15 }; } f.up15 = 0; if (!riding15(f)) return null; const w = f.windAt || {}; f.look15 = (f.look15 || 0) + ((w.vx || 0) * 0.3 - (f.look15 || 0)) * 0.04; return { x: f.me.x + Math.max(-2.6, Math.min(2.6, f.look15)), y: f.me.y - 2.6 }; };
+export const look15 = (f) => { if (f.qs?.id === 'c15d_hide') { f.up15 = Math.min(4.6, (f.up15 || 0) + 0.05); return { x: f.me.x, y: f.me.y - f.up15 }; } f.up15 = 0; if (!onBack(f)) return null; const w = f.windAt || {}; f.look15 = (f.look15 || 0) + ((w.vx || 0) * 0.3 - (f.look15 || 0)) * 0.04; return { x: f.me.x + Math.max(-2.6, Math.min(2.6, f.look15)), y: f.me.y - 2.6 }; };
 
 // 小川を とびこえる 高さ（場所だけで きまる ＝ 家族の 画面でも おなじ）
 const streamX = (sx, y) => Math.round(sx + Math.sin(y / 5 + sx) * 1.6) + 0.5;

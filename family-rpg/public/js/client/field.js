@@ -44,7 +44,7 @@ import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
-import { mount15, speed15, stepC15d, hop15, coarseBuddy } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
+import { mount15, speed15, stepC15d, hop15, coarseBuddy, kingHere } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -1277,7 +1277,7 @@ export class Field {
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
-    if (m.king || this.king15 || this.qs?.kg) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
+    if (kingHere(this)) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
     this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら
     if (m.sparkles) {
@@ -1368,7 +1368,7 @@ export class Field {
     // 第150回: 第5部（立って いる 物・草・首長・うしろの 人の 影）
     sceneObjs2D(this, ctx, objs, camX, camY, this.vw, this.vh);
     if (m.herd) herdObjs2D(this, ctx, objs, camX, camY, this.vw);
-    if (m.king || this.king15 || this.qs?.kg) kingObjs2D(this, ctx, objs, camX, camY, this.vw);
+    if (kingHere(this)) kingObjs2D(this, ctx, objs, camX, camY, this.vw);
     if (r.under) shades2D(this, ctx, objs, camX, camY);
     objs.sort((a, b) => a.y - b.y);
     for (const o of objs) o.draw();
