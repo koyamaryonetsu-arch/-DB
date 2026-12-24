@@ -32,9 +32,9 @@ export function c14dDraw(scene, x, m, c, px, py, w, h, base) {
   // もやに かくれて いる: 体の まわりに もやが 流れる（頭と 目は うすく 見える）
   if (c.alive && c.c14cKind === 'hide' && c.ask14c) for (let i = 0; i < 16; i++) { const v = (now / 5 + i / 16) % 1, b = i * 2.4 + now * 0.3; mist(x, cx + Math.cos(b) * w * (0.16 + 0.3 * ((i * 7) % 5) / 5) + Math.sin(now + i) * 4, py + h * (0.34 + 0.5 * ((i * 5) % 7) / 7), 20 + ((i * 3) % 4) * 6, i % 2 ? '#b8b0e8' : '#6a5ab0', base * (0.55 + 0.3 * Math.sin(v * Math.PI)), i); }
   // わける 番: 足もとの 大皿
-  if (c.phase14d === 'share' && typeof document !== 'undefined') {
+  if (c.phase14d === 'share' && typeof document !== 'undefined' && !((scene?.time ?? 0) < (scene?.plate14d || 0))) {
     const small = !!c.small14d, im = platterCanvas(c.shareStep || 0, 120), pw = small ? 58 : Math.min(92, w * 0.9), ph = pw * im.height / im.width, ox = small ? 52 : 0;
-    if (im.width) { x.save(); x.globalAlpha = base; x.drawImage(im, cx + ox - pw / 2, py + h - ph * 0.62 + Math.sin(now * 2) * 0.8, pw, ph); x.restore(); }
+    if (im.width) { x.save(); x.globalAlpha = base; x.drawImage(im, cx + ox - pw / 2, py + h - ph - 1 + Math.sin(now * 2) * 0.8, pw, ph); x.restore(); }
   }
   const k = c14dMark(c);
   if (k) scene.c14Tag = { m: x.getTransform?.(), x: cx, y: portrait() ? py + h * 0.62 : py + h + 4, text: k.text, base, col: k.col };
@@ -67,7 +67,8 @@ export function c14dCmdPick(scene, a, value) {
 // ───────────── イベントを 見せる とき（battle-c9b.js の c9bPresent の さいご）─────────────
 const WORD_SAY = { look: '「見て…」', hide: '「はずかしい…」', dark: '「たすけて…」', blame: '「ごめんね…」' };
 export function c14dPresent(scene, ev) {
-  // 技の 絵（わける・大皿を 見る）が 使う 物
+  // 技の 絵（わける・大皿を 見る）が 使う 物。絵の 間は、足もとの 大皿を かくす（2まいに 見えない ように）
+  if (scene && (ev.c14dShare || ev.c14dQuiet)) scene.plate14d = (scene.time ?? 0) + 1300;
   if (ev.c14dShare) Object.assign(shareNow, { dish: ev.c14dShare.dish, at0: ev.c14dShare.at0, step: ev.c14dShare.step });
   else if (ev.c14dCalm) Object.assign(shareNow, { dish: null, at0: 0, step: 0 });
   else if (ev.c14dQuiet) shareNow.at0 = shareNow.step || 0;

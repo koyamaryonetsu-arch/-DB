@@ -24,6 +24,7 @@ import { ITEMS_C9A } from '../public/js/shared/data/items-c9a.js';
 import { ITEMS_C12A } from '../public/js/shared/data/items-c12a.js';
 import { ITEMS_C14A } from '../public/js/shared/data/items-c14a.js'; // 第4部 第3章の 店の 品
 import { ITEMS_C14B } from '../public/js/shared/data/items-c14b.js'; // 第4部 第3章 第2幕の 店の 品（第146回）
+import { ITEMS_C14D, ITEMS_C14D_WAKEAU } from '../public/js/shared/data/items-c14d.js'; // 第4部 第3章 第4幕の 品（第148回）
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 // 第50回 D3: 第6章の 区切りの あとに ならぶ 景品（時計塔の 品と おなじ ころ）は のぞく
@@ -149,7 +150,7 @@ test('品: ノクト（本気）は 二つの紋章のお守り（1人 1つ）�
   // いちばん 強い 剣・いちばん めずらしい 色（レア度 5）
   const sw = ITEMS.solitus_dawn_sword;
   assert.equal(sw.rarity, 5);
-  const others = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'sword' && id !== 'solitus_dawn_sword' && !id.includes('+') && !ITEMS_PAST[id] && !ITEMS_ROAD[id] && !ITEMS_TOKEI[id] && !ITEMS_TOKEI6[id] && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !ITEMS_PRIZE_R50[id] && !it.tmStep && !it.work && it.src !== 'job5');
+  const others = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'sword' && id !== 'solitus_dawn_sword' && !id.includes('+') && !ITEMS_PAST[id] && !ITEMS_ROAD[id] && !ITEMS_TOKEI[id] && !ITEMS_TOKEI6[id] && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !ITEMS_PRIZE_R50[id] && !it.tmStep && !it.work && it.src !== 'job5');
   assert.ok(others.every(([, it]) => (it.atk || 0) < sw.atk), `一番 強い（${sw.atk}）`);
   assert.ok(sw.atk > ITEMS.et_earth_sword.atk * 1.15);
 });

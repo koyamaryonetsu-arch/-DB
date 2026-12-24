@@ -7,7 +7,7 @@
 //   C14D_SHOP_ADD … 上の ぜんぶ（店の more に { show: { all: [C14D_SHOP_OPEN] }, items: [...C14D_SHOP_ADD] }）
 // ・大事な 装備「わけあう日の…」（ITEMS_C14D_WAKEAU。id は c14d_t_<種類>）: 武器 10種 ＋ 素手の 人の エプロン（だれでも 着られる 服）
 //   家族 ひとりずつに 1つ（台本が わたす。どれに するかは shared/wakeau-gear.js の wakeauOf）。★5（ランク10・unique は レア度 3 … test/rare-gear）・鍛えられる・ほかの 人に あげられない
-//   強さ … 職業の ★5 の まん中（k 2.2）。おまけは 選びやすい ように HP と その 種類の 得意な 強さ
+//   強さ … 職業の ★5 の まん中（k 2.2）。エプロンの 守りは 今の 服の いちばん（128）まで（上げると、作品の 伝説の 服が つられて 強く なる … items-r88.js の fitR88Legends）。おまけは 選びやすい ように HP と その 種類の 得意な 強さ
 // ・宝箱には 装備を 入れない。新しい 素材は なし
 // id の 先頭: c14ds_（店）・c14d_t_（大事な 装備）
 import { C14D_TREASURE, C14D_TREASURE_ID } from '../maps/c14d-flags.js';
@@ -17,7 +17,7 @@ const CLOTH = [0, 5, 10, 14, 17, 22, 27, 33, 39, 46, 54];
 const CAT_K = { sword: 1, axe: 1.1, dagger: 0.72, spear: 0.92, claw: 0.9, whip: 0.85, staff: 0.36, fan: 0.66, boomerang: 0.62, bat: 0.95 };
 const ARMOR_K = { cloth: 1, heavy: 1.65, robe: 1.1, gi: 1.2 };
 const R = 10;
-const W = (cat, k) => ({ type: 'weapon', cat, rank: R, rarity: 0, atk: Math.floor(SWORD[R] * CAT_K[cat] * k) });
+const W = (cat, k) => ({ type: 'weapon', cat, rank: R, rarity: 0, atk: Math.round(SWORD[R] * CAT_K[cat] * k) });
 const A = (armorType, k) => ({ type: 'armor', armorType, rank: R, rarity: 0, def: Math.round(CLOTH[R] * ARMOR_K[armorType] * k) });
 const S = (k) => ({ type: 'shield', rank: R, rarity: 0, def: Math.round(CLOTH[R] * k) });
 const H = (k) => ({ type: 'head', rank: R, rarity: 0, helm: true, def: Math.round(CLOTH[R] * 0.6 * k) });
@@ -31,7 +31,7 @@ const WEAPONS = {
   c14ds_sword: { ...W('sword', WK.hi), name: '谷灯りの剣', price: 75200, bonus: { str: 6, hp: 16 }, desc: '谷の底の、小さな灯りの下で打った剣。つばに、灯りが一つ下がっている。力とHPが少し上がる。' },
   c14ds_spear: { ...W('spear', WK.hi), name: '谷灯りのやり', price: 72400, bonus: { def: 8, hp: 14 }, desc: '穂先のそばに、灯りを下げたやり。暗い道でも、遠くまで見える。守りとHPが少し上がる。' },
   c14ds_axe: { ...W('axe', WK.mid), name: '谷灯りのオノ', price: 73300, bonus: { hp: 34 }, desc: 'まきを割ると、明日の分まで割れてしまう、大きなオノ。HPが上がる。' },
-  c14ds_fan: { ...W('fan', WK.hi), name: '谷灯りのおうぎ', price: 70900, bonus: { mag: 20, agi: 8 }, desc: 'あおぐと、灯りが消えずに、明るくなるおうぎ。魔力と素早さが上がる。' },
+  c14ds_fan: { ...W('fan', WK.lo), name: '谷灯りのおうぎ', price: 70900, bonus: { mag: 20, agi: 8 }, desc: 'あおぐと、灯りが消えずに、明るくなるおうぎ。魔力と素早さが上がる。' },
   c14ds_boomerang: { ...W('boomerang', WK.hi), name: '谷灯りのブーメラン', price: 72500, bonus: { agi: 12, str: 4 }, desc: '投げると、灯りの線を引いて、必ず帰ってくる。敵全体に当たる。素早さが上がる。' },
   c14ds_staff: { ...W('staff', WK.lo), name: '谷灯りのつえ', price: 68400, bonus: { mag: 26, heal: 22 }, desc: '長いつえの先に、小さな灯り。夜道で、だれかがついてくる。魔力と回復の力が上がる。' },
 };
@@ -58,7 +58,7 @@ const TREASURE = {
   whip: tw('whip', { hp: 38, str: 12, agi: 14 }, '祭りのかざりの、赤いひもで編んだむち。HPと力と素早さが上がる。'),
   boomerang: tw('boomerang', { hp: 36, agi: 16, str: 10 }, '「おかわり！」と投げると、くるくる回って帰ってくるお皿。敵全体に当たる。HPと素早さと力が上がる。'),
   bat: tw('bat', { hp: 48, str: 14 }, '四百と十二人分のパン生地を、のばしためんぼう。HPと力が上がる。'),
-  apron: { ...A('cloth', 2.72), ...T, name: C14D_TREASURE.apron, bonus: { hp: 60, str: 14, agi: 14 }, desc: 'わけあう日に、みんなとおそろいで着たエプロン。大きなポケットに、パンが入る。だれでも着られる。HPと力と素早さが上がる。' },
+  apron: { ...A('cloth', 2.37), ...T, name: C14D_TREASURE.apron, bonus: { def: 12, hp: 60, str: 14, agi: 14 }, desc: 'わけあう日に、みんなとおそろいで着たエプロン。大きなポケットに、パンが入る。だれでも着られる。HPと守り、力と素早さが上がる。' },
 };
 
 export const ITEMS_C14D = { ...WEAPONS, ...ARMOR };

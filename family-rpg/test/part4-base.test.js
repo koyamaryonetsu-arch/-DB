@@ -24,6 +24,8 @@ import { MONSTERS_C14A, C14A_MINIONS } from '../public/js/shared/data/monsters-c
 import { MONSTERS_C14B, C14B_MINIONS } from '../public/js/shared/data/monsters-c14b.js';
 import { PART4_C14B_OPEN } from '../public/js/shared/maps/c14b-flags.js';
 import { MONSTERS_C14C, C14C_MINIONS } from '../public/js/shared/data/monsters-c14c.js';
+import { MONSTERS_C14D, C14D_MINIONS } from '../public/js/shared/data/monsters-c14d.js';
+import { PART4_C14D_OPEN } from '../public/js/shared/maps/c14d-flags.js'; // 第148回: 第4幕（開くまで 一覧に 出ない）
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -161,8 +163,10 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第4部 第3章 第2幕 B班（幕は 閉じて いても、決まった 戦いの 表には ある）
     'c14b_goose', 'c14b_giant',
     // 第4部 第3章 第3幕 B班
-    'c14c_hw', 'c14c_hb', 'c14c_hl', 'c14c_hf']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D), ...(PART4_C14A_OPEN ? Object.keys(MONSTERS_C14A) : []), ...(PART4_C14B_OPEN ? Object.keys(MONSTERS_C14B) : []), ...(PART4_C14C_OPEN ? Object.keys(MONSTERS_C14C) : [])]);
+    'c14c_hw', 'c14c_hb', 'c14c_hl', 'c14c_hf',
+    // 第4部 第3章 第4幕 B班
+    'c14d_big']);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D), ...(PART4_C14A_OPEN ? Object.keys(MONSTERS_C14A) : []), ...(PART4_C14B_OPEN ? Object.keys(MONSTERS_C14B) : []), ...(PART4_C14C_OPEN ? Object.keys(MONSTERS_C14C) : []), ...(PART4_C14D_OPEN ? Object.keys(MONSTERS_C14D) : [])]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -340,7 +344,7 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
     delete MONSTERS[sp];
   }
   // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS, ...(PART4_C14A_OPEN ? C14A_MINIONS : []), ...(PART4_C14B_OPEN ? C14B_MINIONS : []), ...(PART4_C14C_OPEN ? C14C_MINIONS : [])]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS, ...(PART4_C14A_OPEN ? C14A_MINIONS : []), ...(PART4_C14B_OPEN ? C14B_MINIONS : []), ...(PART4_C14C_OPEN ? C14C_MINIONS : []), ...(PART4_C14D_OPEN ? C14D_MINIONS : [])]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
