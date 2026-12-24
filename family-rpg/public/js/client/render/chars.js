@@ -3,7 +3,7 @@
 // 人は 32×42 で くみたてて、2ばいの 64×84 に して こまかく かきたす（res 4: せかいでは 16×21 の 大きさに かく）
 // どうぶつ・船は 16×21 など
 import { Painter, shade, mix, scale2x, outline2, rimShade } from './pixel.js';
-import { ITEMS, baseItemId, lookBaseId } from '../../shared/data/items.js';
+import { ITEMS, baseItemId, lookBaseId, wornId } from '../../shared/data/items.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
 import { paintMiraPrison, paintWaterStar } from './temple-chars.js';
 import { LAB_NPC_LOOKS } from './lab-art.js';
@@ -456,7 +456,7 @@ export function parseEquip(eq, job) {
 
 export function equipKey(eq, job) {
   const e = parseEquip(eq, job);
-  return [e.weapon || '', e.armor || '', e.shield || '', e.head || ''].join(',');
+  return [e.weapon, e.armor, e.shield, e.head].map((id) => wornId(id) || '').join(','); // 第145回: 写しの 品は もとの 品の id で
 }
 
 // みため・しょくぎょう・そうび → パーツの せってい

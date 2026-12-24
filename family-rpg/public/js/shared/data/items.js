@@ -483,6 +483,10 @@ export function lookBaseId(id) {
   return (id && ITEMS[id]?.orig) || baseItemId(id);
 }
 
+// 第145回: 着た 絵を かく 時の id。写しの 品 → もとの 品（鍛えた 数 '+3' などは その まま）。
+//   画面の うらの 係（client/render/hero-worker.js）は 写しの 品を 知らない ので、わたす 前に かならず 直す
+export const wornId = (id) => (id && ITEMS[id]?.orig) || id;
+
 export function sellPrice(id) {
   const it = ITEMS[id];
   if (!it || it.type === 'key') return 0;

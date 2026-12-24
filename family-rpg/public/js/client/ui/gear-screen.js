@@ -10,7 +10,7 @@
 import { el, esc, ListMenu, toast } from './dom.js';
 import { gearCss } from './gear-css.js';
 import { gearStage } from './gear-stage.js';
-import { gearIcon } from '../render/gear-icon.js';
+import { gearIcon, gearIcons } from '../render/gear-icon.js';
 import { faceURL } from '../field.js';
 import { equipCompareHtml } from './equip-compare.js';
 import { gearDetailHtml, gearText } from './info.js';
@@ -38,8 +38,8 @@ const nameOf = (id) => ITEMS[id]?.name || 'なし';
 const shortName = (id) => (ITEMS[id]?.plus || ITEMS[id]?.lb ? ITEMS[baseItemId(id)]?.name || nameOf(id) : nameOf(id));
 
 // ───────────── 札 ─────────────
-// opt: { slot（部位の 名前を 上に）, n, who: { src, name }, tags: [[字, 種類]] }
-export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '' } = {}) {
+// opt: { slot（部位の 名前を 上に）, n, who: { src, name }, tags: [[字, 種類]], diff: 今の 装備との 差（gearGain） }
+export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '', diff = null } = {}) {
   if (!ITEMS[id]) {
     return el('div', { class: `gt ${word ? 'word' : 'none'}` },
       slot ? el('span', { class: 'gt-slot', text: slot }) : null,
@@ -48,19 +48,44 @@ export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '
   const nm = shortName(id);
   const pic = el('div', { class: 'gt-pic' }, gearIcon(id, 72));
   const plus = forgeLabel(id);
-  if (plus) pic.append(el('span', { class: 'gt-plus', text: plus }));
-  if (n > 1) pic.append(el('span', { class: 'gt-n', text: `×${n}` }));
+  // 絵の 下の はし: 数・鍛えた 数の 行 → しるしの 行（重ならない）
+  const cnt = n > 1 || plus ? el('div', { class: 'gt-cnt' }, el('span', { class: 'gt-n', text: n > 1 ? `×${n}` : '' }), el('span', { class: 'gt-plus', text: plus })) : null;
   const t = tagRow(tags);
-  if (t) pic.append(t);
+  if (cnt || t) pic.append(el('div', { class: 'gt-foot' }, cnt, t));
   return el('div', { class: `gt r${rarityOf(id)}` },
     el('span', { class: 'gt-star', text: `★${Math.max(1, starsOf(id))}` }),
+    diff ? el('span', { class: `gt-d ${diff.d > 0 ? 'up' : 'down'} ${`${diff.n}${Math.abs(diff.d)}`.length > 3 ? 'long' : ''}`, text: `${diff.n}${diff.d > 0 ? '↑' : '↓'}${Math.abs(diff.d)}` }) : null,
     who ? el('img', { class: 'gt-who', src: who.src, alt: who.name, title: who.name }) : null,
     slot ? el('span', { class: 'gt-slot', text: slot }) : null,
     pic, el('div', { class: `gt-nm ${nm.length > 12 ? 'long' : ''}` }, el('span', { text: nm })));
 }
 const tagRow = (tags) => (tags.length ? el('div', { class: 'gt-tags' }, ...tags.map(([t, k]) => el('span', { class: `gt-tag ${k || ''}`, text: t }))) : null);
 
+// 札の 右上の「↑176」「↓12」: 今の 装備との 差。武器は 攻撃力・よろい・たて・頭は 守備力
+//   アクセサリーは いちばん 大きく かわる 強さ 1つ（何の 強さか 分かる ように 1字 付ける）。かわらない 時は null
+const MAIN_STAT = { weapon: 'atk', armor: 'dfn', shield: 'dfn', head: 'dfn' };
+const SHORT_STAT = [['atk', '攻'], ['dfn', '守'], ['agi', '速'], ['mag', '魔'], ['heal', '回'], ['maxHp', 'HP'], ['maxMp', 'MP']];
+export function gearGain(c, slot, cur) {
+  const at = (id) => computeStats({ ...c, equip: { ...(c.equip || {}), [slot]: id || null } });
+  const st0 = at(cur), memo = new Map();
+  return (id) => {
+    if (memo.has(id)) return memo.get(id);
+    const st = at(id), k = MAIN_STAT[slot];
+    let r = null;
+    if (k) r = { d: st[k] - st0[k], n: '' };
+    else for (const [s, n] of SHORT_STAT) if (Math.abs(st[s] - st0[s]) > Math.abs(r?.d || 0)) r = { d: st[s] - st0[s], n };
+    r = r?.d ? r : null;
+    memo.set(id, r);
+    return r;
+  };
+}
+
 export const faceOf = (c) => { try { return faceURL({ look: c.look, job: c.job, eq: shownEquip(c), mon: colorMon(c.species, c.color) }); } catch { return ''; } };
+
+// メニューを 開いた 時: 自分と 仲間が 着けて いる 物の 絵を 先に かいて おく（装備の 画面を 開いた 時に 灰色で 出ない ように）
+export function warmGear(chars) {
+  gearIcons().warm(chars.flatMap((c) => SLOTS.flatMap((s) => [c?.equip?.[s], c?.lookEquip?.[s]])).filter((id) => ITEMS[id]));
+}
 
 // ───────────── まど ─────────────
 function shell(host, cls, title, sub, onBack) {
@@ -158,7 +183,8 @@ export function pickTile(host, spec) {
       if (sort === 'power' && !rev) return sortGearChoices(list.map((r) => ({ ...r, from: r.other ? 1 : null })), 'power');
       return sortGearList(list, sort, { of: (r) => r.id, rank: spec.rank, score: (r) => r.score || 0, rev: sort === 'got' ? gotOldPref() : rev });
     };
-    const toItem = (r) => ({ ...r, node: () => gearTile(r.id && !r.word ? r.id : null, r) });
+    const gain = look ? () => null : gearGain(c, slot, cur);
+    const toItem = (r) => ({ ...r, node: () => gearTile(r.id && !r.word ? r.id : null, r.id && !r.word && !r.same ? { ...r, diff: gain(r.id) } : r) });
     const items = () => {
       const list = ordered();
       return [...spec.lead.map(toItem), ...list.map(toItem), ...(list.length ? [] : [{ header: true, label: spec.empty || 'ここに出せる物を、持っていない。' }])];

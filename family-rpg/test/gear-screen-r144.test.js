@@ -72,7 +72,7 @@ test('名前の 左の 小さい 絵: 装備だけ・道具・店・鍛冶・預
   assert.equal(rowIcon('herb'), null);
   assert.equal(typeof rowIcon('iron_sword'), 'function');
   assert.ok(ITEMS.iron_sword);
-  for (const f of ['menu', 'shop', 'bank', 'forge']) assert.match(src(`ui/${f}.js`), /icon: rowIcon\(/, f);
+  for (const f of ['menu', 'shop', 'bank', 'forge']) assert.match(src(`ui/${f}.js`), /icon: (rowIcon|icon)\(/, f);
   assert.match(src('ui/dom.js'), /if \(it\.icon\) lab\.prepend\(it\.icon\(\)\);/);
   assert.match(src('ui/script.js'), /paintRare\(this\.dlgText, chars\.slice\(0, i\)\.join\(''\), text\);/);
 });

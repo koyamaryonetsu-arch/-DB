@@ -24,8 +24,11 @@ const CSS = `
 .gt-pic { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .gt-pic > canvas, .gt-pic > img { width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; aspect-ratio: 1; }
 .gt-star { position: absolute; left: 3px; top: 1px; z-index: 1; font-size: 0.72em; line-height: 1.2; font-weight: bold; color: #ffe27a; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 3px #000; }
-.gt-plus { position: absolute; right: 2px; bottom: 0; font-size: 0.8em; line-height: 1.1; font-weight: bold; color: #fff; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 3px #000; }
-.gt-n { position: absolute; left: 2px; bottom: 0; font-size: 0.72em; line-height: 1.1; color: #d6d8f4; text-shadow: 0 0 2px #000, 0 0 3px #000; }
+.gt-foot { position: absolute; left: 2px; right: 2px; bottom: 0; display: flex; flex-direction: column; } .gt-cnt { display: flex; justify-content: space-between; align-items: flex-end; } .gt-foot .gt-tags { position: static; }
+.gt-d { position: absolute; right: 3px; top: 1px; z-index: 1; font-size: 0.72em; line-height: 1.2; font-weight: bold; white-space: nowrap; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 3px #000; } .gt-d.long { font-size: 0.62em; } .gt-d.up { color: #7df09a; } .gt-d.down { color: #ff9a9a; }
+.gt-d + .gt-who { top: 1.15em; }
+.gt-plus { font-size: 0.8em; line-height: 1.1; font-weight: bold; color: #fff; text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 3px #000; }
+.gt-n { font-size: 0.72em; line-height: 1.1; color: #d6d8f4; text-shadow: 0 0 2px #000, 0 0 3px #000; }
 .gt-who { position: absolute; right: 1px; top: 1px; z-index: 1; width: 1.75em; height: 1.75em; border-radius: 4px; border: 1px solid #fff; background: #1a1f4a; object-fit: contain; }
 .gt-nm { flex: none; width: 100%; text-align: center; font-size: 0.66em; line-height: 1.18; min-height: 2.36em; color: #fff; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: center; }
 .gt-nm > span, .gt.word .gt-pic > span { display: block; max-width: 100%; text-wrap: balance; line-break: strict; }
@@ -118,8 +121,12 @@ const CSS = `
 }
 @media (min-width: 900px) and (min-height: 600px) {
   .gs .menu.gp-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .gs .menu.gp-grid .item { height: 136px; } .gt-nm { font-size: 0.72em; } .gt-nm.long { font-size: 0.64em; }
-  .gs-pick { grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.04fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 0.7fr) minmax(0, 1fr) auto auto; } .gp-info, .gs.look .gp-info { font-size: 0.8em; }
   .gs-face img { width: 46px; height: 46px; } .gs .menu .item.gs-face .l { width: 60px; } .gs-face .fn { width: 60px; }
+}
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) {
+  .gs-pick { grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.04fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 0.7fr) minmax(0, 1fr) auto auto; } .gp-info, .gs.look .gp-info { font-size: 0.8em; }
+  /* 種類の 帯: 比べる 表の 下まで 横いっぱい。入りきらない 時は 2段 */
+  .gs-pick:has(.gp-bar.cats) .gp-info { grid-area: 3 / 2 / 4 / 3; } .gp-bar.cats { grid-area: 4 / 1 / 5 / 3; flex-wrap: wrap; }
 }
 `;
 export function gearCss() {

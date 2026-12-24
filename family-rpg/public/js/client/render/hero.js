@@ -39,6 +39,7 @@ import { FineCanvas, FINE_RES, fineKit } from './hero-fine.js';
 import { regalHat } from './hero-fine-regal.js';
 import { lookIds, HCOL_BY_ID, TONE_BY_ID, CLOTH_COLORS } from '../../shared/data/looks.js';
 import { STARTER_EQUIP } from '../../shared/stats.js';
+import { wornId } from '../../shared/data/items.js';
 
 // そうびの かきかた: 'ぶき,よろい,たて,あたま' の もじれつ か { weapon, armor, shield, head }（ない ときは しょくぎょうの はじめの そうび）
 export function parseEquip(eq, job) {
@@ -508,7 +509,8 @@ export function paintHero(look, job, equip, dir, f, res = 4, motion = null, room
   const P = mo ? mo.P : pose(dir, f, fem);
   const G = mo ? (g, A, L) => mo.group(cv, g, A, L) : () => {};
   if (mo) cv.group = G;
-  const eq = parseEquip(equip, job);
+  const e0 = parseEquip(equip, job);
+  const eq = { ...e0, weapon: wornId(e0.weapon), armor: wornId(e0.armor), shield: wornId(e0.shield), head: wornId(e0.head) }; // 第145回: 写しの 品は もとの 品の 絵
   const O = outfitOf(Lk, job, eq.armor, fem);
   O.skin = Lk.skin;
   O.glove = O.glove || null;

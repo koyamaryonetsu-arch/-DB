@@ -90,6 +90,13 @@ export class GearIcons {
     if (!this.busy.has(id)) this.want.set(id, 1);
     this.later();
   }
+  // 画面に 出る 前に たのんで おく（いま 見えて いる 物の あとで。はじめの 物ほど 先に かく）
+  warm(ids) {
+    const list = [...new Set(ids.map((id) => lookBaseId(id)))].filter((id) => GEAR_TYPES.has(ITEMS[id]?.type) && !this.done.has(id) && !this.none.has(id) && !this.busy.has(id) && !this.want.has(id));
+    if (!list.length) return;
+    this.want = new Map([...list.reverse().map((id) => [id, 1]), ...this.want]);
+    this.later();
+  }
   drop(im) {
     const id = im.dataset.gear, s = this.els.get(id);
     if (!s?.delete(im) || s.size) return;

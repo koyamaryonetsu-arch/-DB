@@ -77,7 +77,7 @@ import { treasureRows, treasureDetail, openTreasureMap, drawTreasureDots, treasu
 import { eggRows, eggDetail, openEgg } from './eggs.js';
 import { rareNameHtml, rowIcon } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
-import { openGear, askBox } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
+import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
@@ -288,6 +288,7 @@ export class FieldMenu {
     this.side.append(this.menu.root);
     this.fitMain();
     this.menu.focus();
+    warmGear([g.me, ...this.myMates().map((x) => this.charOf(x.key))]); // 第145回: 着けて いる 物の 絵を 先に かく
     prefetchMissions(this); // 第78回 3-10: 家族ミッション（見本・冒険のしおりの 行）
   }
 

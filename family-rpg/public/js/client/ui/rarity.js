@@ -14,14 +14,19 @@ import { gearIcon } from '../render/gear-icon.js';
 //   会話・戦いの けっかの「〇〇を手に入れた！」の 文にも（paintRare）
 const GEAR = new Set(['weapon', 'armor', 'shield', 'head', 'acc']);
 const CSS = '.gi { display: inline-block; width: 28px !important; height: 28px !important; margin: -6px 5px -6px 0; vertical-align: middle; object-fit: contain; }';
+const giCss = () => { if (!document.getElementById('gi-css')) document.head.append(mk('style', { id: 'gi-css', text: CSS })); };
 export function smallIcon(id) {
   if (typeof document === 'undefined' || !GEAR.has(ITEMS[id]?.type)) return null;
-  if (!document.getElementById('gi-css')) document.head.append(mk('style', { id: 'gi-css', text: CSS }));
+  giCss();
   const im = gearIcon(id, 28);
   im?.classList.add('gi');
   return im;
 }
 export const rowIcon = (id) => (GEAR.has(ITEMS[id]?.type) ? () => smallIcon(id) || '' : null);
+
+// 一覧に 装備と 道具が まざる 時: 絵の ない 道具にも 同じ はばの すきまを 入れて、名前の 左を そろえる（店・預かり所）
+const gap = () => { giCss(); return mk('span', { class: 'gi' }); };
+export const rowIcons = (ids) => (ids.some((id) => GEAR.has(ITEMS[id]?.type)) ? (id) => rowIcon(id) || gap : rowIcon);
 
 export const starText = (n) => '★'.repeat(Math.max(0, n || 0));
 const span = (r, s, nameHtml) => `<span class="rar r${r}">${nameHtml}<span class="rs">${starText(s)}</span></span>`;
