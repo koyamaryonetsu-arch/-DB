@@ -161,7 +161,7 @@ const carry = {
     if (g.st.on.has(s.id)) { k.pop(s.x, s.y, D.hold, 800); return true; }
     if (!pick([at(D.from)], s, p, CARRY.reach)) return false;
     g.st.on.set(s.id, { v: 1 });
-    k.sfx(D.sfx || 'splash'); k.pop(s.x, s.y, D.hold, 1000);
+    k.sfx(D.sfx || 'splash'); k.pop(s.x, s.y, 'よいしょ！', 900);
     return true;
   },
   objs(g, k, D) {
