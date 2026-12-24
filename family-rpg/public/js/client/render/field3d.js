@@ -30,6 +30,7 @@ import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
 import { C14C_SIDES } from './tiles-c14c.js';
 import { Herd3D } from './c15-dino.js'; // 第150回: 第5部（首長の 群れ・立って いる 物と 動く 地面・朝夕と 夜の 光）
 import { King3D } from './c15d-king.js'; // 第154回: 大あごの王
+import { C15C_WALLS } from './tiles-c15c.js';
 import { C15D_WALLS } from './tiles-c15d.js';
 import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
 import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
@@ -339,7 +340,7 @@ export class Field3D {
       const s = rawSpec(x, y);
       return s && !s.gate ? s.h : null;
     }));
-    const shellTop = (s, x, y) => { if (c15 && s && C15D_WALLS.has(idAt(x, y))) return { ...s, top: ['t', idAt(x, y), c15.variant[y * w + x], 128 | c15.mask[y * w + x]] }; if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
+    const shellTop = (s, x, y) => { if (c15 && s && (C15D_WALLS.has(idAt(x, y)) || C15C_WALLS.has(idAt(x, y)))) return { ...s, top: ['t', idAt(x, y), c15.variant[y * w + x], 128 | c15.mask[y * w + x]] }; if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
     const spec = (x, y) => {
       const k = y * w + x;
       if (!specs.has(k)) {
