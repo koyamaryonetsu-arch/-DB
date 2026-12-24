@@ -31,7 +31,7 @@ test('湯の 3つの 段・星の 穴・向きの かわる 足あと', () => {
   // 地面の 絵の はしは すける（四角い 切れめが 見えない）
   for (const c of S) for (let x = 0; x < c[0].width; x++) assert.ok(c[0].px[x * 4 + 3] < 90 && c[0].px[((c[0].height - 1) * c[0].width + x) * 4 + 3] < 90, `${x}`);
   const p = { art: 'starhole', x: 14, y: 10.5, w: 15, h: 11 }, h = land16(p, canvas); assert.equal(h.length, 4); assert.ok(inHole(p, 14.5, 11)); assert.ok(!inHole(p, 14.5, 17)); assert.ok(!inHole(p, 5, 11));
-  assert.notEqual(px(ironSheet({ w: 2, h: 3 }, canvas)), px(ironSheet({ w: 2, h: 3, rot: Math.PI }, canvas)));
+  assert.equal(px(ironSheet({ w: 2, h: 3 }, canvas)), px(ironSheet({ w: 2, h: 3, rot: Math.PI }, canvas))); // 第159回: ただの 四角（つめも 指も ない）なので、どちらを 向いても おなじ
 });
 test('印で かわる 地面の 絵の 合図: 湯けむりの 谷の 地図だけ（ほかの 地図は から）', () => {
   const F = new Set(), f = { map: { prints: [{ flag: 'a' }, { not: 'a' }] }, hasFlag: (k) => F.has(k) }; assert.equal(landSig(f), ''); f.map.land16 = true; assert.equal(landSig(f), '01'); F.add('a'); assert.equal(landSig(f), '10');
