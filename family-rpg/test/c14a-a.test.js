@@ -229,7 +229,7 @@ test('目標: 開くと「空っぽの谷へ（続きは…）」が なおる�
   const last = (fl) => { const c = { flags: flagsOf(...fl) }; for (let i = P.length - 1; i >= 0; i--) if (P[i][0](c)) return P[i][1]; return null; };
   assert.equal(last([...UPTO(C13D_ACT0), ...CH2]), C14A_GO_OBJ);
   for (const f of C14A_LINE) assert.equal(last(UP14(f)), objective14a(hasOf(UP14(f))), f);
-  assert.equal(last(UP14(C14A.act1)), C14A_END_OBJ);
+  assert.equal(last(UP14(C14A.act1)), C14A_OBJ.act1); // 第2幕が 開くと、第2幕の はじまりの 文（第146回）
   assert.ok(C14A_END_OBJ.includes('続きはアップデートで！'));
   // おみやげ: どの くみあわせでも のこりが 出る
   assert.equal(new Set(GIFT_OBJ_ALL).size, 15);
@@ -642,7 +642,7 @@ test('通し（ひとり）: 湖の 南の 岸（題）→ 四つの 台 → 谷
   assert.ok(o.fought.includes(C14A_BATTLE.piper) && c.flags[C14A.piper] && said(bot, '…残して、あったのか。') && said(bot, 'その歌、知ってる'), '場面 5');
   assert.ok(c.flags[C14A.act1] && said(bot, 'こんなに、よごれた！') && said(bot, '「まだ…足りない…」') && said(bot, 'クリア！'), '場面 6');
   assert.equal(bot.s.map, C14A_MAP.town);
-  assert.equal(c.objective, C14A_END_OBJ);
+  assert.equal(c.objective, C14A_OBJ.act1);
   const st = storyPlace(c);
   assert.ok(st.cleared && st.label === '第4部 第3章 第1幕');
   // そのあとの 村（かわった ことば）

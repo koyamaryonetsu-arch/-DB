@@ -206,7 +206,7 @@ export const T = {
   C14B_STALK_NEW: 1111, C14B_CLOUD: 1112, C14B_H_FLOOR: 1113, C14B_H_RUG: 1114, C14B_H_WALL: 1115, C14B_H_LEG: 1116, C14B_H_SPOON: 1117,
   C14B_H_CUP: 1118, C14B_H_CANDLE: 1119, C14B_STALK_OLD: 1120,
   // 第4部 第3章 第2幕の A班の 物（第146回 A班。1121〜1140。render/tiles-c14bx.js）
-  C14BX_MILL: 1121, C14BX_MILL_ON: 1122, C14BX_JUG: 1123, C14BX_GATE: 1124, C14BX_WINDOW: 1125,
+  C14BX_MILL: 1121, C14BX_MILL_ON: 1122, C14BX_JUG: 1123, C14BX_GATE: 1124, C14BX_WINDOW: 1125, C14BX_BLOCK: 1126,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1225,6 +1225,7 @@ def(T.C14BX_MILL, 'c14bx_mill', { solid: true, talkThrough: true, mapColor: '#c8
 def(T.C14BX_MILL_ON, 'c14bx_mill_on', { solid: true, talkThrough: true, anim: true, mapColor: '#8ae0c8' }); // 村の 風車（回って いる。4コマ）
 def(T.C14BX_JUG, 'c14bx_jug', { solid: true, talkThrough: true, mapColor: '#6ab8f0' }); // 食卓の 大きな 水さし
 def(T.C14BX_GATE, 'c14bx_gate', { solid: true, talkThrough: true, mapColor: '#b89a5a' }); // 雲の上の 屋敷の 門（閉まって いる）
+def(T.C14BX_BLOCK, 'c14bx_block', { solid: true, talkThrough: true, mapColor: '#8a6a48' }); // 屋敷の 大きな 物の 足もと（ゆかと 同じ 絵。通れない）
 def(T.C14BX_WINDOW, 'c14bx_window', { solid: true, talkThrough: true, mapColor: '#c8e4ff' }); // 屋敷の 大きな 窓（下に 雲）
 
 export function isSolid(id) {

@@ -133,7 +133,7 @@ export const QV_MEET_C14B = [
   {
     id: 'a9', part: 4, name: '忘れ物は、五十年前', place: 'c14a_town', map: 'c14a_town', town: '谷の村ナカツ',
     need: C14B.act2, wait: C14B.act2,
-    who: 'ガリガン', npc: 'qv_a9_host', sprite: C14B_ART.giantOld, spot: [25, 17],
+    who: 'ガリガン', npc: 'qv_a9_host', sprite: C14B_ART.giantOld, scale: 1.3, spot: [25, 17],
     cond: '第4部第3章第2幕をクリアしたあと、谷の村に入る',
     reward: { vehicle: 'qv_big_spoon', items: [[QV_ITEM.jobSeed, 3]], gold: 8000, title: '時を越えた届け人' },
   },

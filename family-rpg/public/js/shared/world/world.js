@@ -747,14 +747,14 @@ export class GameWorld {
     const map = MAPS[s.map];
     // 第90回 A班: フラグで 出てくる 出入り口（warp.show。守り星の石の 南の 階段 など）
     const w0 = !guarded && map.warpAt.get(ty * map.w + tx);
-    const warp = w0 && (!w0.show || condOk(w0.show, this.hasFlagFn(s))) ? w0 : null;
+    const w1 = w0 && (!w0.show || condOk(w0.show, this.hasFlagFn(s))) ? w0 : null;
+    // 第146回 A班: alt … その しるしが ある 間は 別の 所へ（谷の 奥: 50年前の 夕方は 昔の 村）
+    const warp = w1?.alt && this.hasFlagFn(s)(w1.alt.flag) ? { ...w1, to: w1.alt.to } : w1;
     if (warp) {
-      // 第146回 A班: alt … その しるしが ある 間は 別の 所へ（谷の おく: 50年前の 夕方は 昔の 村）
-      const alt = warp.alt && this.hasFlagFn(s)(warp.alt.flag) ? { ...warp, to: warp.alt.to } : warp;
-      const to = alt.to;
+      const to = warp.to;
       const fromMap = s.map, fx = s.x, fy = s.y;
       // 第71回: 階だんから 階だんへは、行き先の 階だんの 真上に つく（ほかの 出入り口は これまで どおり）
-      const land = warpLanding(fromMap, alt, this.hasFlagFn(s));
+      const land = warpLanding(fromMap, warp, this.hasFlagFn(s));
       this.placeSession(s, land.map, land.x, land.y, land.dir, true);
       guardStair(s, land);
       this.warpFollowers(s, fromMap, fx, fy, land);

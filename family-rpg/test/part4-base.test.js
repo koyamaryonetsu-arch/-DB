@@ -135,7 +135,9 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第127回 A班: 第2章 第4幕の マップ
     'c13d_lake', 'c13d_tower_1', 'c13d_tower_2', 'c13d_tower_3', 'c13d_tower_top',
     // 第140回 A班: 第3章 第1幕の マップ
-    'c14a_road', 'c14a_store_1', 'c14a_store_2', 'c14a_store_3', 'c14a_town'].sort());
+    'c14a_road', 'c14a_store_1', 'c14a_store_2', 'c14a_store_3', 'c14a_town',
+    // 第146回 A班: 第3章 第2幕の マップ（幕が 閉じて いる 間は 入れない）
+    'c14b_foot', 'c14b_house_1', 'c14b_house_2', 'c14b_stalk_1', 'c14b_stalk_2', 'c14b_town'].sort());
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
     // 第4部 第2章 第1幕 B班
     'c13a_snack', 'c13a_grincho',
@@ -148,7 +150,7 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     // 第4部 第3章 第1幕 B班
     'c14a_bigrat', 'c14a_piper',
     // 第4部 第3章 第1幕 A班: おみやげ集めの 風の国
-    'c14a_gift_wind']);
+    'c14a_gift_wind', 'c14b_fair_barrel']);
   assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D), ...(PART4_C14A_OPEN ? Object.keys(MONSTERS_C14A) : [])]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);

@@ -409,7 +409,7 @@ const qv_big_spoon = {
     if (!fr) handle();
   },
   fx(g, v, S, l) {
-    const cx = v === 'side' ? 25 : 23; if (l === 'under') { g.ell(cx, 60, v === 'side' ? 22 : 16, 1.4, '#1a1440', 0.22, true); return; }
+    const cx = v === 'side' ? 25 : 23; if (l === 'under') { g.ell(cx, 56.4, v === 'side' ? 22 : 16, 1.3, '#1a1440', 0.22, true); return; }
     const q = S.t, a = 1.8 * Math.sin(q * Math.PI); g.star(cx - 12 + q * 22, 46 + zY(S), Math.max(0.1, a), '#ffffff');
   },
 };

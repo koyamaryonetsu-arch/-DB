@@ -37,7 +37,7 @@ export const C14B_SAY = 'c14bSay';
 
 // ───── 名前 ─────
 export const C14B_TOWN_NAME = '五十年前のナカツ';
-export const C14B_FOOT_NAME = '谷のおく';
+export const C14B_FOOT_NAME = '谷の奥';
 export const C14B_STALK_NAME = '雲まで届く豆の木';
 export const C14B_HOUSE_NAME = '雲の上の屋敷';
 export const C14B_GIANT = 'ガリガン';

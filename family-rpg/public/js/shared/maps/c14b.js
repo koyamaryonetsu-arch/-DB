@@ -16,7 +16,7 @@ import { HOUSE_POS14A } from './c14a-rows.js';
 import { cells14a } from './c14a.js';
 import { C14B, C14B_NEED, C14B_VERSE, C14B_TRACKS, C14B_TABLE, PART4_C14B_OPEN } from './c14b-flags.js';
 import { C14B_MAP, C14B_MAP_IDS, C14B_NOW, C14B_MARK, C14B_KEY, C14B_ART, C14B_TOWN_NAME, C14B_FOOT_NAME, C14B_STALK_NAME, C14B_HOUSE_NAME, C14B_GIANT_FULL, C14B_GOOSE_FULL } from './c14b-names.js';
-import { TOWN_ROWS14B, TOWN_POS14B, TOWN_POS14A, TABLES14B, FOOT_ROWS14B, FOOT_POS14B, STALK_ROWS14B, STALK_POS14B, HOUSE_ROWS14B, HOUSE_POS14B } from './c14b-rows.js';
+import { TOWN_ROWS14B, TOWN_POS14B, TOWN_POS14A, TABLES14B, FOOT_ROWS14B, FOOT_POS14B, STALK_ROWS14B, STALK_POS14B, HOUSE_ROWS14B, HOUSE_POS14B, HOUSE_BIG14B } from './c14b-rows.js';
 import { FOLK, FOLK_KIDS } from './c14b-folk.js';
 
 export const CH14B_MAPS = [...C14B_MAP_IDS];
@@ -72,7 +72,7 @@ const TOWN_LEGEND = {
   '<': T.C14B_TABLE_L, '-': T.C14B_TABLE, '>': T.C14B_TABLE_R, N: T.C14B_TABLE, i: T.C14A_BENCH, G: T.C14A_BIG_NW, F: T.C14B_SOIL,
   S: T.C14A_CUPBOARD, h: T.C14A_PLATES, j: T.C14A_LINE, '*': T.C14A_FLOWERBED, w: T.C14A_WELL, s: T.SIGN, K: T.C14AX_STORE_OUT, d: T.C14A_GATE,
   P: T.C14AX_HEIGHT, x: T.C14AX_TOYS, u: T.C14AX_UMBRELLA, z: T.C14AX_WASH, y: T.C14AX_STOOL, a: T.C14AX_APRON, v: T.C14AX_LOOM, q: T.C14AX_MIRROR, e: T.C14AX_BELL, g: T.C14AX_LETTERS,
-  1: T.C14B_FLAG_W, 2: T.C14B_FLAG_B, 3: T.C14B_FLAG_L, 4: T.C14B_FLAG_I, 5: T.C14B_STALL_BREAD, 6: T.C14B_STALL_GAME, k: T.C14B_CRATE_FRUIT, o: T.C14B_POT, t: T.C14B_DRUM,
+  1: T.C14B_FLAG_W, 2: T.C14B_FLAG_B, 3: T.C14B_FLAG_L, 4: T.C14B_FLAG_I, 5: T.C14B_STALL_BREAD, 7: T.C14B_GARLAND, 8: T.C14B_STRING, 6: T.C14B_STALL_GAME, k: T.C14B_CRATE_FRUIT, o: T.C14B_POT, t: T.C14B_DRUM,
   L: T.C14B_LANTERN, V: T.C14BX_MILL, J: T.C14BX_JUG,
 };
 const Q4 = ['NW', 'NE', 'SW', 'SE'];
@@ -108,10 +108,11 @@ function buildTown() {
     warp(m, p, M.foot, FOOT_POS14B.arrive, 'down', EVE);
   }
   // 祭りの 物（旗・屋台・大なべ・太鼓・木箱・ちょうちん・風車・水さし）と、村の 物（第1幕の「しらべる」の 答え合わせ）
-  const EV = { 1: 'flagw', 2: 'flagb', 3: 'flagl', 4: 'flagi', 5: 'stallbread', 6: 'stallgame', k: 'crate', o: 'bigpot', t: 'drum', L: 'lantern', V: 'mill', J: 'jug' };
+  const EV = { 1: 'flagw', 2: 'flagb', 3: 'flagl', 4: 'flagi', 5: 'stallbread', 6: 'stallgame', k: 'crate', o: 'bigpot', t: 'drum', L: 'lantern', V: 'mill', J: 'jug', 7: 'garland', 8: 'string' };
   for (const [ch, k] of [...Object.entries(EV), ['w', 'well'], ['g', 'letters'], ['s', 'sign'], ['j', 'cloth'], ['*', 'flower'], ['h', 'stack'], ['X', 'window'], ['e', 'bell'], ['d', 'store']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, `c14b_x_${k}`);
   // ちょうちん・風車は、その 国の 遊びの あと、灯る・回る（夕方からは 消える）
   for (const p of B.lanterns) m.gates.push({ x: p.x, y: p.y, levels: [[DUSK, T.C14B_LANTERN], [C14B_VERSE.lamp, T.C14B_LANTERN_ON]], closed: T.C14B_LANTERN });
+  for (const q of cells14a(rows, '8')) m.gates.push({ x: q.x, y: q.y, levels: [[DUSK, T.C14B_STRING], [C14B_VERSE.lamp, T.C14B_STRING_ON]], closed: T.C14B_STRING });
   for (const p of B.mills) m.gates.push({ x: p.x, y: p.y, levels: [[DUSK, T.C14BX_MILL], [C14B_VERSE.wind, T.C14BX_MILL_ON]], closed: T.C14BX_MILL });
   const H = HOUSE_POS14A;
   const inHouse = (id, list) => { for (const [dx, dy, s] of list) act(m, H[id].x + dx, H[id].y + dy, `c14b_x_${s}`); };
@@ -125,7 +126,7 @@ function buildTown() {
   const kid = (id, x, y, show) => { const n = npc(id, C14A_CHILD, [x, y], C14A_ART.child, 'c14b_owan', { dir: 'down', show }); n.noShadow = true; m.npcs.push(n); };
   kid('c14b_owan', P.child.x, P.child.y, DAY);
   kid('c14b_owan_eve', P.seat.x, P.seat.y, { all: [DUSK], not: [C14B.vow] });
-  for (const [id, name, sprite, x, y, dir, mute] of [...FOLK_KIDS, ...FOLK]) { const n = npc(id, name, [x, y], sprite, mute ? null : id, { dir, show: DAY }); if (mute) n.deco = true; m.npcs.push(n); }
+  for (const [id, name, sprite, x, y, dir, mute] of [...FOLK_KIDS, ...FOLK]) { const n = npc(id, name, [x, y], sprite, mute ? 'c14b_table1' : id, { dir, show: DAY }); if (mute) n.deco = true; if (sprite.startsWith('c14b_fair_')) n.moods = [[C14B_MARK.bare, 'sabishii'], [C14B_MARK.half, 'odoroku']]; m.npcs.push(n); }
   m.npcs.push(npc('c14b_shoe', '小さなくつ', [27, 21], 'c14bx_shoe', 'c14b_shoe', { solid: false, show: EVE }));
   m.roofs = P.roofs.map(([x, y, w, h, color]) => ({ x, y, w, h, color }));
   // 場面 1 の つづき（とちゅうで 切れた 時）・場面 7 の つづき（ボスの あと 切れた 時）
@@ -146,9 +147,9 @@ function buildFoot() {
     m.gates.push({ x: p.x, y: p.y, levels: [[DUSK, T.C14B_LADDER], [C14B.vow, T.C14B_LADDER]], closed: T.C14B_SOIL });
     warp(m, p, M.stalk1, STALK_POS14B[0].arrive, 'up');
   }
-  const trunk = (id, sprite, show) => { const n = npc(id, '豆の木', [P.root[0].x + 0.5, P.root[0].y - 0.1], sprite, null, { solid: false, show }); n.deco = true; m.npcs.push(n); };
-  trunk('c14b_trunk_new', 'c14bx_trunk_new', EVE);
-  trunk('c14b_trunk_old', 'c14bx_trunk_old', { all: [C14B.vow], not: [DUSK] });
+  const trunk = (id, sprite, show) => { const n = npc(id, '豆の木', [P.root[0].x + 0.5, P.root[0].y - 0.1], sprite, 'c14b_field', { solid: false, show }); n.deco = true; m.npcs.push(n); };
+  trunk('c14b_trunk_new', 'c14b_stalk_new', EVE);
+  trunk('c14b_trunk_old', 'c14b_stalk_old', { all: [C14B.vow], not: [DUSK] });
   return m;
 }
 
@@ -199,7 +200,7 @@ function buildStalk(n) {
 }
 const HOUSE_LEGEND = {
   '#': T.C14B_H_WALL, '.': T.C14B_H_FLOOR, c: T.C14B_H_FLOOR, r: T.C14B_H_RUG, L: T.C14B_H_LEG, s: T.C14B_H_SPOON, u: T.C14B_H_CUP, l: T.C14B_H_CANDLE, P: T.C14B_SOIL, g: T.C14B_H_WALL,
-  E: T.DOOR, '<': T.STAIRS_UP, '>': T.STAIRS_DOWN, w: T.C14BX_WINDOW,
+  E: T.DOOR, '<': T.STAIRS_UP, '>': T.STAIRS_DOWN, w: T.C14BX_WINDOW, B: T.C14BX_BLOCK,
 };
 function buildHouse(n) {
   const rows = HOUSE_ROWS14B[n - 1];
@@ -213,10 +214,17 @@ function buildHouse(n) {
   putChests(m, rows);
   if (P.item) plantHere(m, 2, P, T.C14B_VINE, T.C14B_SPROUT);
   for (const [ch, k] of [['L', 'leg'], ['s', 'spoon'], ['u', 'cup'], ['l', 'candle'], ['w', 'window']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, `c14b_h_${k}`);
+  for (const [k, x, y, w, d] of HOUSE_BIG14B[n - 1]) {
+    const x0 = x - Math.floor(w / 2), q = npc(`c14b_big${n}_${k}_${x}`, '大きな物', [x0 + w / 2 - 0.5, y - 0.1], `c14bx_big_${k}`, `c14b_h_${k}`, { solid: false });
+    q.deco = true;
+    m.npcs.push(q);
+    for (let yy = y - d + 1; yy <= y; yy++) for (let xx = x0; xx < x0 + w; xx++) act(m, xx, yy, `c14b_h_${k}`);
+  }
   const quiet = [...P.up, ...P.down, ...(P.out || []), P.arrive, P.back, ...(P.soil ? [P.soil, P.item] : [])];
   spawnIn(m, rows, ['.', 'r'], C14B_TABLE.house, quiet, n === 2 ? (x, y) => y <= 13 : () => false);
   if (n === 2) {
     m.npcs.push(npc('c14b_giant_npc', C14B_GIANT_FULL, [P.boss.x + 0.5, P.boss.y], C14B_ART.giant, 'c14b_giant_event', { big: true, show: { all: [C14B.goose], not: [C14B.giant] } }));
+    m.npcs.at(-1).scale = 1.5;
     trig(m, 'c14b_giant_event', P.scene, { all: [C14B.goose], not: [C14B.giant] });
   }
   return m;

@@ -33,7 +33,7 @@ function jugFlat(p, v) { pave(p, v); p.ellipse(8, 14, 6, 1.4, '#a89a80'); p.elli
 function gate(p, v, f, m) { if (m === 1) { p.rect(0, 0, 16, 16, '#f4f8ff'); return; } p.rect(0, 0, 16, 16, '#7a5836'); for (const x of [1, 6, 11]) { p.rect(x, 0, 4, 16, '#a87c4c'); p.vline(x, 0, 15, '#d0a068'); } for (const y of [3, 11]) { p.rect(0, y, 16, 2, '#d8b050'); p.hline(0, 15, y, '#fff0b0'); } p.ellipse(v % 2 ? 3 : 12, 8, 1.8, 1.8, '#d8b050'); p.set(v % 2 ? 3 : 12, 7, '#fff0b0'); }
 function win(p, v, f, m) { C14B_PAINTERS[T.C14B_H_WALL](p, v, f, m); if (m === 1) return; p.rect(1, 1, 14, 13, '#d8b050'); p.rect(2, 2, 12, 11, '#9ad0f8'); p.rect(2, 9, 12, 4, '#f4f9ff'); p.ellipse(5, 9, 3, 1.6, '#ffffff'); p.ellipse(11, 10, 3, 1.4, '#e4effc'); p.vline(8, 2, 12, '#d8b050'); p.set(3, 3, '#ffffff'); p.set(4, 3, '#ffffff'); p.set(3, 4, '#ffffff'); }
 export const C14BX_PAINTERS = {
-  [T.C14BX_MILL]: (p, v) => millFlat(p, v, false, 0), [T.C14BX_MILL_ON]: (p, v, f) => millFlat(p, v, true, f || 0), [T.C14BX_JUG]: jugFlat, [T.C14BX_GATE]: gate, [T.C14BX_WINDOW]: win,
+  [T.C14BX_MILL]: (p, v) => millFlat(p, v, false, 0), [T.C14BX_MILL_ON]: (p, v, f) => millFlat(p, v, true, f || 0), [T.C14BX_JUG]: jugFlat, [T.C14BX_GATE]: gate, [T.C14BX_WINDOW]: win, [T.C14BX_BLOCK]: (p, v) => C14B_PAINTERS[T.C14B_H_FLOOR](p, v),
 };
 export const C14BX_FRAMES = { [T.C14BX_MILL_ON]: 4 };
 export const C14BX_SPEED = { [T.C14BX_MILL_ON]: 110 };

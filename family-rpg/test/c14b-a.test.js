@@ -21,6 +21,7 @@ import { C13D_LINE, C13D_NEED, C13D_ACT0 } from '../public/js/shared/maps/c13d-f
 import { STORY_STEPS, SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { ch14Tables, applyCh14 } from '../public/js/shared/data/story-c14.js';
 import { applyCh14b, c14bScripts, objective14b, C14B_OBJ, C14B_OBJ_ALL, VOW_SAY, CH14B_STORY_SCRIPTS } from '../public/js/shared/data/story-c14b.js';
+import { wrapA9 } from '../public/js/shared/data/quests-v2-scripts.js';
 import { SONG_OBJ_ALL, songObjective, FOLK_TALK_14B, THINGS_14B, VERSE_14B, STALL_PRIZES } from '../public/js/shared/data/story-c14b-fair.js';
 import { SHARE_LYRICS } from '../public/js/client/audio-c14a.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
@@ -37,6 +38,7 @@ import { tickN } from './helpers.js';
 
 // 幕が 閉じて いる 間も、開いた 形の 台本で ためす
 applyCh14b(SCRIPTS, STORY_SCRIPTS, { open: true });
+wrapA9(SCRIPTS);
 // B班の 戦いが まだ ない 間の かり（取りこむと 使わない）
 for (const id of Object.values(C14B_BATTLE)) FIXED_ENCOUNTERS[id] ||= { group: [['c14a_barrel', 1, 1]], canFlee: false };
 const TOWN = C14B_MAP.town, FOOT = C14B_MAP.foot;
@@ -140,6 +142,9 @@ test('祭りの 村: 第1幕の 空の 席に みんな 人が いる・人の �
   const day = hasOf(UP(C14B.fair)), eve = hasOf(UP(C14B.empty));
   const seat = new Set(FOLK_SEATS.map((f) => `${f[3]},${f[4]}`));
   for (const tb of TABLES14A) for (let x = tb.x0; x <= tb.x1; x++) for (const y of [tb.y - 1, tb.y + 1]) if (now.tiles[y * now.w + x] === T.C14A_BENCH) assert.ok(seat.has(`${x},${y}`), `席 ${x},${y} に 人が いる`);
+  // となりに 同じ 姿（色ちがいも）が 来ない
+  const shape = (f) => String(f[2]).replace(/[bc]$/, ''), at = new Map(FOLK.map((f) => [`${f[3]},${f[4]}`, f]));
+  for (const f of FOLK) for (const [dx, dy] of [[1, 0], [0, 1], [0, 2]]) { const g = at.get(`${f[3] + dx},${f[4] + dy}`); assert.ok(!g || shape(g) !== shape(f), `${f[1]} と ${g?.[1]}`); }
   const talk = Object.values(FOLK_TALK_14B).map((l) => l.join('/'));
   assert.ok(new Set(talk).size === talk.length && FOLK.filter((f) => !f[6]).length === talk.length && talk.length >= 45, `${talk.length}`);
   assert.ok(THINGS_14B.length >= 30);
@@ -402,4 +407,32 @@ test('とちゅうで 切れても つづく（祭り・約束・今）・負け
   await place(b3, C14B_MAP.house2, 13, P.scene.y + 1, 'up', o); await stepOn(b3, 13, P.scene.y, o);
   assert.ok(c3.flags[C14B.act2] && !said(b3, 'だきしめた', m0), '2回めは 話が 短い');
   void tickN; void play; void canStand; void CH14B_STORY_SCRIPTS;
+});
+
+// ───── 9 ─────（幕が 開いて いる 時だけ。閉じて いる 間は 表に 入れない）
+test('出会いクエスト: 閉じて いる 間は 表に ない／a9 忘れ物（50年前で 持ち主を 見つけて、今の 人に 届ける）・a10 暴れなべ（料理人。走って かき混ぜる）', async () => {
+  const { QV_MEET_BY_ID, qvFlag } = await import('../public/js/shared/data/quests-v2.js');
+  if (!PART4_C14B_OPEN) { assert.ok(!QV_MEET_BY_ID.a9 && !QV_MEET_BY_ID.a10 && !MAPS[C14B_NOW].npcById.qv_a9_host); return; }
+  const world = fixedWorld(14650);
+  const { bot, c } = await player(world, 'ソラ', C14B.act2, [], 'cook');
+  await talkTo(bot, C14B_NOW, 'qv_a9_host', 0, {});
+  assert.ok(c.flags[qvFlag.on('a9')]);
+  for (const id of ['c14b_f_u2', 'c14b_f_o0', 'c14b_kid_water']) await talkTo(bot, TOWN, id, 0, {});
+  for (const [map, id] of [['c12c_capital', 'qv_a9_nami'], ['c13a_town', 'qv_a9_mugi'], ['c12c_capital', 'c12c_king']]) await talkTo(bot, map, id, 0, {});
+  assert.ok(said(bot, '一足に、なった。') && said(bot, '追いこしとったわい') && said(bot, 'はなさなかったのじゃ。'));
+  await talkTo(bot, C14B_NOW, 'qv_a9_host', 0, {});
+  assert.ok(c.flags[qvFlag.done('a9')] && (c.vehicles || []).includes('qv_big_spoon'));
+  const { A10_POTS } = await import('../public/js/shared/world/qv-scenes-c14b.js');
+  await talkTo(bot, 'c13a_town', 'qv_a10_host', 0, {});
+  assert.ok(c.flags[qvFlag.on('a10')]);
+  await talkTo(bot, 'c13a_town', 'qv_a10_host', 0, {});
+  for (let i = 0; i < 400 && !c.flags[qvFlag.done('a10')]; i++) {
+    const st = world.qvScenes?.get(`${c.id}:a10`)?.st;
+    if (st?.ph === 'go') {
+      const p = A10_POTS[st.h.indexOf(Math.max(...st.h))], m = MAPS.c13a_town, has = world.hasFlagFn(bot.s);
+      const to = D4.map(([x, y]) => [Math.floor(p.x) + x, Math.floor(p.y) + y]).filter(([x, y]) => !isBlocked(m, x, y, has)).map(([x, y]) => [x, y, pathTo(world, bot.s, x, y)]).filter((q) => q[2]).sort((a, b) => a[2].length - b[2].length)[0];
+      await goTo(world, [bot], bot, to[0], to[1], 6); await press(world, [bot], bot, faceTo(bot, p)); await press(world, [bot], bot);
+    } else { await step(world, [bot], 10); await quiet(world, [bot]); }
+  }
+  assert.ok(c.flags[qvFlag.done('a10')]);
 });

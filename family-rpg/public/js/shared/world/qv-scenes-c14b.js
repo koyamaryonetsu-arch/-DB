@@ -70,7 +70,7 @@ const water = {
     return true;
   },
   objs(st, g) {
-    const out = DANCERS.map((d, i) => ({ id: `dn${i}`, s: `c14b_fair_${i + 1}`, ...dancerAt(d, g.t), d: Math.cos(g.t / 900 + d.p) > 0 ? 'down' : 'up' }));
+    const out = DANCERS.map((d, i) => ({ id: `dn${i}`, s: `c14b_fair_${['12b', '2c', '7c'][i]}`, ...dancerAt(d, g.t), d: Math.cos(g.t / 900 + d.p) > 0 ? 'down' : 'up' }));
     const j = st.jars.find((q) => q.on), s = j && g.people.find((q) => q.id === j.on);
     for (const q of st.jars) { const h = q.on && g.people.find((o) => o.id === q.on); if (h) out.push({ id: `jar${q.i}`, s: `c14bx_jar_${q.v > 0.66 ? 2 : q.v > 0.3 ? 1 : 0}`, x: h.x, y: h.y, z: 0.85, on: h.id }); }
     // 小さな 子は、水がめの うしろを おさえて ついて くる

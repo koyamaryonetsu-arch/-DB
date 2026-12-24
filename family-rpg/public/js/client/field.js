@@ -1128,6 +1128,12 @@ export class Field {
     ctx.fillRect(0, 0, this.vw, this.vh);
   }
 
+  // 人の 気もち（n.moods = [[フラグ, 'sabishii'], …]。その フラグの 間は 絵の 名前に うしろを つける。第146回 A班）
+  moodOf(n) {
+    const m = n.moods?.find(([f]) => this.hasFlag(f));
+    return m ? `${n.sprite}_${m[1]}` : n.sprite;
+  }
+
   // ───────────── よる ─────────────
   // くらさ: サーバーの 時計（パーティーの 時間。shared/world/clock.js）。どうくつ・塔の 中は かわらない
   nightAlpha() {
@@ -1611,10 +1617,10 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'sand_ship'), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
-      const nc = npcSprite(n.sprite, s.dir, frame);
+      const nc = npcSprite(this.moodOf(n), s.dir, frame);
       const hm = this.headOf(n);
       if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
-      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
+      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.scale ? { scale: n.scale } : {}), ...(n.lift ? { lift: n.lift } : {}) }); // n.scale … 大きい 人（2.5D だけ。第146回）
     }
     for (const s of this.syms.values()) {
       if (!this.inSight(s.x, s.y)) continue;
@@ -1941,7 +1947,7 @@ export class Field {
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
-    const c = npcSprite(n.sprite, s.dir, frame);
+    const c = npcSprite(this.moodOf(n), s.dir, frame);
     this.drawAt(c, s.x, s.y - (n.lift || 0), camX, camY, !n.deco && !n.noShadow);
     const hm = this.headOf(n);
     if (hm) {
