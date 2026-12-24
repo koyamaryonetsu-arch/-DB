@@ -51,20 +51,22 @@ const LANDTEXT = { beach: 'ハナの浜', camp: 'ただいま村', buddy: 'ご�
 const STORY_SRC15 = () => c15aScripts(c15aTitleSteps, true).c15a_twin_event({ flag: (f) => f !== C15A.mid });
 
 test('下じき: 閉じて いる・約束の 名前・一覧に 出さない しくみ・しおりの 章', () => {
-  assert.equal(PART5_C15A_OPEN, false, '幕は まだ 閉じて いる');
   assert.deepEqual(C15A_LINE, ['c15a_start', 'c15a_land', 'c15a_camp', 'c15a_hatch', 'c15a_grass', 'c15a_mid', 'c15a_boss', 'c15_act1']);
   assert.deepEqual([C15A_NEED, C15A_SHOP_RANK], ['c14_clear', 20]);
   for (const f of C15A_LINE) assert.ok(!STORY_STEPS.includes(f));
   // 閉じて いる 間: 目標の 表は 空・台本は 始まらない・船の 台本は 前の まま
-  assert.deepEqual([CH15_PROGRESS.length, Object.keys(ch15Tables().targets).length, Object.keys(ch15Tables().talk).length], [0, 0, 0]);
+  const shut = ch15Tables(false);
+  assert.deepEqual([shut.progress.length, Object.keys(shut.targets).length, Object.keys(shut.talk).length], [0, 0, 0]);
+  assert.equal(CH15_PROGRESS.length > 0, PART5_C15A_OPEN);
   const old = () => [['say', null, '前の ことば']];
   const closed = c15aScripts(c15aTitleSteps, false, { c12a_ship_look: old });
   const x = ctx(flagsOf(...BASE, ...UP15(C15A.act1)));
   assert.deepEqual(closed.c12a_ship_look(x), old());
   assert.ok(!closed.c12a_ship_look.storyIf?.(x));
   assert.deepEqual(closed.c15a_start_event(ctx(flagsOf(...BASE))), []);
-  assert.ok(!KNOWN_OBJECTIVES.has(C15A_GO_OBJ) && !ruraPlaceIds(flagsOf(...BASE)).includes(C15A_MAP.beach));
-  const t = hideC15a({ a: 1, c15a_x: 2, 'c15a_x+1': 3 }, { c15a_x: 1 });
+  assert.equal(KNOWN_OBJECTIVES.has(C15A_GO_OBJ), PART5_C15A_OPEN);
+  assert.ok(!ruraPlaceIds(flagsOf(...BASE)).includes(C15A_MAP.beach));
+  const t = hideC15a({ a: 1, c15a_x: 2, 'c15a_x+1': 3 }, { c15a_x: 1 }, false);
   assert.deepEqual([Object.keys(t), t.c15a_x], [['a'], 2]);
   // しおり
   assert.equal(C15_CHAPTER, 15);
@@ -91,7 +93,7 @@ test('目標: 線の どこでも 台本と 表の 文が 同じ・行き先と 
     for (const q of targets[t]) assert.ok(MAPS[q.map] && q.x >= 0 && q.x < MAPS[q.map].w && q.y >= 0 && q.y < MAPS[q.map].h, t);
     assert.ok(Object.values(talk[t]).length === 4 && Object.values(talk[t]).every((s) => s.length >= 5), `ひとこと: ${t}`);
   }
-  assert.equal(objectiveFromFlags({ flags: flagsOf(...BASE) }) === C15A_GO_OBJ, false, '閉じて いる 間は 前の 文');
+  assert.equal(objectiveFromFlags({ flags: flagsOf(...BASE) }) === C15A_GO_OBJ, PART5_C15A_OPEN, '閉じて いる 間は 前の 文');
 });
 
 test('字の 決まり・絵・宝箱・音', () => {
@@ -156,7 +158,7 @@ const SEA_PORT = (p) => p.shore.x > p.shadow.x && p.shadow.x > p.chart.x;
 test('みんなで 見る 場面の 名前が 台本に ある', () => {
   const S = c15aScripts(c15aTitleSteps, true);
   for (const id of CH15A_STORY_SCRIPTS) assert.ok(S[id], id);
-  for (const id of C15A_MAP_IDS) { const m = MAPS[id]; for (const k of [...m.npcs, ...m.triggers, ...m.actions].map((q) => q.script)) assert.ok(S[k] || k.startsWith('c15b_'), `${id}: ${k}`); } // c15b_ … 第2幕で 足した 人（首長の 子）
+  for (const id of C15A_MAP_IDS) { const m = MAPS[id]; for (const k of [...m.npcs, ...m.triggers, ...m.actions].map((q) => q.script)) assert.ok(S[k] || /^(c15b_|qv_)/.test(k), `${id}: ${k}`); } // qv_ … クエスト・c15b_ … 第2幕で 足した 人（首長の 子）
   assert.ok(C15A_OBJ.go === C15A_GO_OBJ);
 });
 
