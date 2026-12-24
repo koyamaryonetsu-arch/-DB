@@ -1341,7 +1341,7 @@ export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の て�
 function outsideTile(o) {
   if (!o.big) return tileCanvas(o.tile, o.v, 0, o.m || 0);
   const c = document.createElement('canvas'), n = o.big; c.width = c.height = n * 16; const g = c.getContext('2d');
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, ((y & 3) << 2) | (x & 3) | (o.mixed ? Math.floor(hash2(x >> 2, y >> 2, 1770) * o.mixed) << 4 : 0), 0, o.m || 0), x * 16, y * 16); // mixed … 4×4マスの 絵が 何とおりか（第159回）
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, ((y & 3) << 2) | (x & 3) | (o.pick ? o.pick(x >> 2, y >> 2) << 4 : 0), 0, o.m || 0), x * 16, y * 16); // pick … 4×4マスごとに 何番めの 絵か（第159回 鉄の森）
   return c;
 }
 // フィールドの 下に しいて ある「そとの 海」の 高さ

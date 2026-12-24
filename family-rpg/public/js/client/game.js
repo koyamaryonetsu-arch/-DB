@@ -45,6 +45,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
+import { ringNow } from './render/c17a-ring.js'; // 第159回: 鉄の森が 鳴る 場面
 
 export class Game {
   constructor(net) {
@@ -722,8 +723,10 @@ export class Game {
     }
     // だいほんの とちゅうで 何も 出ないまま 長く とまっている・うごこうと しても うごけない: たすけの ボタン
     // （エンディングの ふりかえり〈ui/script.js の roll〉が 流れている 間は 止まっていない）
-    const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
-    const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
+    // 鉄の森が 鳴る 場面（文の 出ない 14.5びょう。本当の 時間で かならず おわる）の 間も 止まって いない（第159回）
+    const ringing = this.busy && this.script.running && ringNow(this.field).t >= 0;
+    const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling && !ringing);
+    const push = since('push', !canMove && !shown && !ringing && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
     this.waitNote(since('note', (waiting || asked) && !shown && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
     const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
