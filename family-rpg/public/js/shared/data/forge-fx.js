@@ -42,6 +42,7 @@ import { C16A_FX_MATS } from './items-c16a.js';
 import { C16B_FX_MATS, C16C_FX_MATS } from './items-c16bc.js';
 import { C16D_FX_MATS } from './items-c16d.js';
 import { C17A_FX_MATS } from './items-c17a.js';
+import { C17B_FX_MATS } from './items-c17b.js';
 // より道 2.0: めずらしい 素材 5つ（qv-items.js。1こ で 入れられて 値 +1）
 import { QV_FX_MATS } from './qv-items.js';
 
@@ -132,6 +133,7 @@ addFxMaterials(C16A_FX_MATS); // 第5部 第2章 第1幕
 addFxMaterials(C16B_FX_MATS); addFxMaterials(C16C_FX_MATS); // 第2幕・第3幕
 addFxMaterials(C16D_FX_MATS); // 第4幕
 addFxMaterials(C17A_FX_MATS); // 第3章
+addFxMaterials(C17B_FX_MATS); // 第3章
 // より道 2.0: 黄金の角・青い火の羽・雨よびの玉・七色のこうら・星の子のきらきら粉
 addFxMaterials(QV_FX_MATS);
 

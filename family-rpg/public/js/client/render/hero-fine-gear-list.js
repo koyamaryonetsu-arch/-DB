@@ -427,6 +427,7 @@ c16af_oke okehat a=#dca464 b=#f0c040
 c16df_kinoko kinokohat a=#e86aa8 b=#fff0a8 lit=1
 c16cf_kasa kinokohat a=#7ca4dc b=#ffffff
 c16af_tsurara crown t=silver pm=#c8ecff g=#6ad0ff g2=#ffffff peak=ice e=flake
+c17bf_boushi wizard a=#5c6cc4 b=#ffffff t=gold g=#ffe06a e=star bend=1
 c15as_hat eggshell a=#fff8e8 b=#8ac8b0
 c15af_hood dinohood a=#5ab878 b=#ff9a5a
 c15af_star starfish a=#ff8a5a b=#ffe0b0

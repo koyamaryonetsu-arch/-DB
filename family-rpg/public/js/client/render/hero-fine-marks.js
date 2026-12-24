@@ -78,6 +78,7 @@ r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red sku
 // ── つえ ──
 c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
+c17bf_mobile o=fune form=mobile ax=-5 ay=5 hold=0.56
 c17as_staff o=tetsuha form=tsue ax=-5 ay=5 hold=0.58
 c16ds_staff o=hikamori form=tsue ax=-5 ay=5 hold=0.58
 c16as_staff o=kotatani form=tsue ax=-5 ay=5 hold=0.58

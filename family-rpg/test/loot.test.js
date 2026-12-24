@@ -27,6 +27,7 @@ import { MONSTERS_C16A } from '../public/js/shared/data/monsters-c16a.js';
 import { MONSTERS_C16B, MONSTERS_C16C } from '../public/js/shared/data/monsters-c16bc.js';
 import { MONSTERS_C16D } from '../public/js/shared/data/monsters-c16d.js';
 import { MONSTERS_C17A } from '../public/js/shared/data/monsters-c17a.js';
+import { MONSTERS_C17B } from '../public/js/shared/data/monsters-c17b.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
 import { monsterDrops, rollDrops, stealPick, DROP_N, RARE_DROP_DIV } from '../public/js/shared/data/loot.js';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -105,7 +106,7 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
       continue;
     }
     // 第4部 第1章 第1幕 B班: 第4部の ボスは 装備を 落とさない（第117回の きまり。ごほうびは お金・素材・小さな メダル）
-    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp] || MONSTERS_C13A[sp] || MONSTERS_C13B[sp] || MONSTERS_C13C[sp] || MONSTERS_C13D[sp] || MONSTERS_C14A[sp] || MONSTERS_C14B[sp] || MONSTERS_C14C[sp] || MONSTERS_C14D[sp] || MONSTERS_C15A[sp] || MONSTERS_C15B[sp] || MONSTERS_C15C[sp] || MONSTERS_C15D[sp] || MONSTERS_C16A[sp] || MONSTERS_C16B[sp] || MONSTERS_C16C[sp] || MONSTERS_C16D[sp] || MONSTERS_C17A[sp])) {
+    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp] || MONSTERS_C13A[sp] || MONSTERS_C13B[sp] || MONSTERS_C13C[sp] || MONSTERS_C13D[sp] || MONSTERS_C14A[sp] || MONSTERS_C14B[sp] || MONSTERS_C14C[sp] || MONSTERS_C14D[sp] || MONSTERS_C15A[sp] || MONSTERS_C15B[sp] || MONSTERS_C15C[sp] || MONSTERS_C15D[sp] || MONSTERS_C16A[sp] || MONSTERS_C16B[sp] || MONSTERS_C16C[sp] || MONSTERS_C16D[sp] || MONSTERS_C17A[sp] || MONSTERS_C17B[sp])) {
       assert.ok(list.every((d) => !SLOTS.includes(ITEMS[d.item].type)), `${sp}: 装備は 落とさない`);
       assert.ok(list.filter((d) => d.kind === 'bonus').every((d) => ITEMS[d.item].type === 'mat'), `${sp}: 素材`);
       continue;

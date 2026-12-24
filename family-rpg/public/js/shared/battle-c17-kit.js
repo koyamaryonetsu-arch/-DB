@@ -46,5 +46,5 @@ export const isBig = (b, id) => !!b?.c17?.big?.[id];
 const CARE_NOW = new Set(['heal', 'revive', 'reviveAll']);
 export const careCmd = (b, cmd) => {
   const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null, e = partsOf(a?.effect)[0] || {};
-  return ((a && CARE_NOW.has(e.type)) || cmd?.type === 'item') && b.allies.some((x) => (!x.alive && !x.fled) || (x.alive && !x.status?.rift && x.hp / x.maxHp <= 0.3));
+  return ((a && CARE_NOW.has(e.type)) || cmd?.type === 'item') && b.allies.some((x) => (!x.alive && !x.fled) || (x.alive && !x.status?.rift && x.hp / x.maxHp <= 0.5));
 };

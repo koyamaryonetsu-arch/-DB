@@ -3,24 +3,12 @@
 // ・目に 安全に: 画面 いっぱいの 白い 光は 出さない・ちかちか させない
 // ・ボスの 技では 体を もう 1つ かかない（画面に 同時に 2ひき 出ない ように）
 import {
-  TAU, PI, sin, cos, seg, back, lerp, easeOut, easeIn, easeInOut, hash, line,
-  glow, rays, ring, P, bg, impact,
+  TAU, PI, sin, cos, seg, back, lerp, easeOut, easeIn, easeInOut, hash, line, glow, rays, ring, P, bg, impact,
 } from './skfx-k1-kit.js';
-import './skfx-m12-props.js';
 import './skfx-m15-props.js';
 import { withStar } from './skfx-m1.js';
-import { KIT } from './skfx-m5.js';
-import { KIT12 } from './skfx-m12.js';
-
-const { fin, imp, heal, pop, from, BR, Q, stars } = KIT;
-const { targets, footY, dim, gust } = KIT12;
-const idle0 = (x, t, c, prop, size = 78) => { if (t < 160 || t > c.hit + 640) BR(x, c, prop, 46, 64, size * pop(t, t < 160 ? 0 : c.hit + 640), { t, a: fin(t, c) }); };
-const bits = (x, t, name, a0, cx, cy, n, o = {}) => { for (let i = 0; i < n; i++) { const v = seg(t, a0 + (o.gap || 0) * i, a0 + 700 + (o.gap || 0) * i), b = -PI * (0.06 + 0.88 * hash(i * 3)), R = (o.r || 60) * (0.6 + hash(i) * 0.7); if (v > 0 && v < 1) P(x, name, cx + cos(b) * R * v, cy + sin(b) * R * v + v * v * (o.g ?? 56), (o.s || 18) * (0.7 + hash(i * 7) * 0.6), { a: 1 - v ** 2, r: o.flat ? 0 : v * 5 + i }); } };
-const waves = (x, t, a0, cx, cy, n, col, o = {}) => { for (let i = 0; i < n; i++) { const v = seg(t, a0 + i * 90, a0 + 620 + i * 90); if (v > 0 && v < 1) ring(x, cx, cy, 14 + v * (o.r || 130), i % 2 ? '#ffffff' : col, (1 - v) * 0.9, { sy: o.sy || 0.3 }); } };
-// 下から のぼる 泡（しゃぼん玉）
-const bubbles = (x, t, a0, n, cx, cy, w, h, a = 1, s = 16) => { for (let i = 0; i < n; i++) { const v = seg(t, a0 + hash(i) * 420, a0 + 900 + hash(i) * 420); if (v > 0 && v < 1) P(x, 'm15awa', cx + (hash(i * 3) - 0.5) * w * 2 + sin(v * 6 + i) * 6, cy - v * h, s * (0.6 + hash(i * 7) * 0.8) * Math.min(1, v * 5), { a: Math.min(1, (1 - v) * 3) * a }); } };
-// ぴかーん（1回だけ 大きく なって 消える）
-const shine = (x, t, a0, cx, cy, s, a = 1) => { const u = back(seg(t, a0, a0 + 220)), v = seg(t, a0 + 320, a0 + 700); if (u > 0 && v < 1) P(x, 'm15pika', cx, cy, s * u, { a: (1 - v) * a, r: v * 0.5 }); };
+import { fin, imp, heal, pop, from, BR, Q, stars, targets, footY, dim, gust, idle0, bits, waves, bubbles, shine } from './skfx-m15-kit.js';
+import { M15B, STAR_B } from './skfx-m15b.js'; // 第2幕
 
 export const M15 = {
   // ───── コケボット: すう… すう… どすん ─────
@@ -86,6 +74,7 @@ export const M15 = {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.16); },
     f(x, t, c) { const f = fin(t, c), p = c.F || c.C, py = Math.min(p.y, 118), u = back(seg(t, 60, 320)); glow(x, p.x, py - 20, 40 * u, '#c8f4ff', 0.45 * f); P(x, 'hand', p.x, lerp(py + 4, py - 34, u), 38 * Math.max(0.01, u), { a: f * (1 - seg(t, 900, 1080)), r: sin(t / 130) * 0.16 }); if (t < 700) P(x, 'bang', p.x + 26, py - 48, 20 * pop(t, 240), { a: f * (1 - seg(t, 560, 700)), c: '#ffd84a' }); for (let i = 0; i < 9; i++) { const b = i / 9 * TAU + t / 900, k = pop(t, 480 + i * 30) * (1 - seg(t, 900, 1060)); if (t > 480 && k > 0.02) P(x, 'm15awa', p.x + cos(b) * 28, py - 8 + sin(b) * 16, 22 * k, { a: f }); } bubbles(x, t, 520, 9, p.x, py + 8, 30, 66, f, 14); shine(x, t, 960, p.x, py - 14, 60); },
   }],
+  ...M15B,
 };
 
 // 主役（どの 魔物の・何が 見えるか）。鍵は 魔物の id（sp）
@@ -94,8 +83,9 @@ export const M15_STAR = {
   m17a_ms_nap: ['c17a_moss', '全身（ねむりながら歩く）'], m17a_ms_pillow: ['c17a_moss', '全身と、こけのふとん'], m17a_rs_munch: ['c17a_rust', '全身（もぐもぐ）と、さび'], m17a_rs_polish: ['c17a_rust', '全身（転がる）と、光'],
   m17a_ch_ring: ['c17a_chime', '全身と、鳴る葉'], m17a_ch_lull: ['c17a_chime', '全身と、風鈴'],
   m17p_brush: [PK, '4本のブラシ'], m17p_mop: [PK, '回るモップ'], m17p_shower: [PK, 'シャワー'], m17p_foam: [PK, 'ならんだ泡のブラシ'], m17p_wash: [PK, '泡とブラシ'], m17p_shine: [PK, '鏡とブラシ'], m17p_raise: [PK, '上げた手と、泡'],
+  ...STAR_B,
 };
-const HEAVY = { m17a_ms_nap: 'smash' };
+const HEAVY = { m17a_ms_nap: 'smash', m17b_ds_achoo: 'smash', m17k_stamp: 'smash' };
 const DEF = new Map();
 for (const [id, [move, col, row, M]] of Object.entries(M15)) DEF.set(id, { id, move: HEAVY[id] || move, kind: move, col, row: { len: 1340, ...row }, lg: true, legend: false, M: withStar(M, M15_STAR[id][0]) });
 export const m15Def = (id) => (typeof id === 'string' && DEF.get(id)) || null;

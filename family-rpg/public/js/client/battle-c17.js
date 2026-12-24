@@ -4,15 +4,17 @@
 // ・目に 安全に: しるしは ゆっくり ゆらすだけ（点めつ しない）
 // ・ようすの 絵（c17a_pikapikan~foam など）は battle-mon-state.js
 import { RAISE } from '../shared/data/abilities-c17a.js';
+import { SAY } from '../shared/data/abilities-c17b.js';
 import { P } from './render/skfx-k1-kit.js';
 import './render/skfx-m15-props.js';
+import './render/skfx-m15b-props.js';
 import { warmArt } from './render/skfx-m10.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
 
-export const C17_RAISE = 'c17raise';
-const SEND = { [C17_RAISE]: RAISE };
+export const C17_RAISE = 'c17raise', C17_SAY = 'c17say';
+const SEND = { [C17_RAISE]: RAISE, [C17_SAY]: SAY };
 export const C17_CMDS = new Set(Object.keys(SEND)); // ある 時は カーソルを はじめから ここ（battle.js の cmdAt）
-export const C17_POSES = { cleaner: ['foam', 'shine', 'clean'] };
+export const C17_POSES = { cleaner: ['foam', 'shine', 'clean'], counter: ['count', 'dizzy', 'calm'] };
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
 const bodyOf = (scene) => (scene.enemies?.() || []).find((e) => e.c17Kind && e.alive) || null;
 const NOW = ['#3a2a08', '#ffe9a0'];
@@ -39,6 +41,28 @@ const KIT = {
       return false;
     },
     down: '手が、ぴたりと止まった',
+  },
+  // カゾエール: 今の 数（大きな 字）と、あと いくつ ずらせば よいか
+  counter: {
+    mark: (c) => (c.rest17 ? { text: '目が回っている：今だ！', col: NOW, art: 'spiral' } : c.count17 === 1 ? { text: '次は0！光るぞ！', col: ['#7c2408', '#ffe8d0'], art: 'm15bn0', dots: 1 } : c.count17 ? { text: `今「${c.count17}」！あと${c.left17}回`, col: ['#3c2468', '#f4ecff'], art: `m15bn${c.count17 > 7 ? 10 : c.count17 > 4 ? 7 : 4}`, dots: 1 } : null),
+    dots: (c) => { const n = Math.min(7, c.need17); return { n, got: Math.floor((c.held17 / c.need17) * n), art: 'm15bnq' }; },
+    state: (c) => (c.rest17 ? 'rest' : c.count17 === 1 ? 'last' : c.count17 ? 'count' : ''),
+    items: (c) => {
+      if (c.rest17) return { items: [], info: '数が分からなくなって、目が回っている！今のうちに、思い切り攻撃しよう！' };
+      if (!c.count17) return { items: [], info: '' };
+      const it = [item('ちがう数を言う', C17_SAY, `あと${c.left17}回`)];
+      return { items: it, info: c.count17 === 1 ? '次は0で、まぶしく光る！「ちがう数を言う」か、防御だ！' : '「ちがう数を言う」と、数が2つずれる！何の数でもいい。技を使っても、1つずれるぞ！' };
+    },
+    say: (ev, warn, good) => {
+      if (ev.c17bLost) return good('目が、ぐるぐる！今だ！');
+      if (ev.c17bLight) return warn('0の光！', 'holy');
+      if (ev.c17bSay) return good(`数がずれた！あと${ev.c17bSay.left}回！`, 'buff');
+      if (ev.c17bSlip) return ev.c17bSlip.big ? good(`歌で数がずれた！あと${ev.c17bSlip.left}回`, 'buff') : false;
+      if (ev.c17bTick) return ev.c17bTick.n === 1 ? warn('次は、0だ！') : false;
+      if (ev.c17bStart) return warn('10から、数えます！', 'buff');
+      return false;
+    },
+    down: '指が、ぴたりと止まった',
   },
 };
 
@@ -80,7 +104,7 @@ export function c17Draw(scene, x, m, c, px, py, w, h, base) {
   const top = Math.max(18, py + 2);
   x.save();
   x.globalAlpha = base;
-  for (const s of [-1, 1]) P(x, k.art, cx + s * w * 0.4, top + 8 + Math.sin(now * 2 + s) * 2, 28, { a: base, ...(k.art === 'bigstar' ? { c: '#ffe04a' } : {}) });
+  for (const s of [-1, 1]) P(x, k.art, cx + s * w * 0.4, top + 8 + Math.sin(now * 2 + s) * 2, 28, { a: base, ...(k.art === 'bigstar' ? { c: '#ffe04a' } : k.art === 'spiral' ? { c: '#ffe04a', r: now } : {}) });
   if (k.dots) { const d = K.dots(c); if (d.n > 1) for (let i = 0; i < d.n; i++) P(x, d.art, cx + (i - (d.n - 1) / 2) * 20, top - 2, i < d.got ? 20 : 12, { a: base * (i < d.got ? 1 : 0.4) }); }
   x.restore();
   scene.c14Tag = { m: x.getTransform?.(), x: cx, y: portrait() ? py + h * 0.84 : py + h + 4, text: k.text, base, col: k.col };

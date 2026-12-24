@@ -43,6 +43,7 @@ const { c16bcState, body16bc, needs16bc } = await import('../public/js/shared/ba
 const { C16D_BATTLE, C16D_LV } = await import('../public/js/shared/maps/c16d-flags.js');
 const { c16dState, body16d, needs16d } = await import('../public/js/shared/battle-c16d.js');
 const { C17A_BATTLE, C17A_LV } = await import('../public/js/shared/maps/c17a-flags.js');
+const { C17B_BATTLE, C17B_LV } = await import('../public/js/shared/maps/c17b-flags.js');
 const { c17State, body17, needs17 } = await import('../public/js/shared/battle-c17.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 
@@ -53,8 +54,8 @@ const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 //   第4幕 … pack 中ボス「カゲバシリの長」（Lv162）・king15 ボス「大あごの王」（Lv163）
 //   第2章 第1幕 … nobose 中ボス「ノボセ」（Lv165）
 //   第2幕 … dorodon ボス「ドロドン」・第3幕 … mofu ボス「モフ大王」（どちらも Lv167）・第4幕 … hiemoe ボス「ヒエモエ」（Lv169。相棒が いっしょに 戦う）
-export const CH15_IDS = { twin: C15A_BATTLE.twin, hermit: C15A_BATTLE.hermit, wing: C15B_BATTLE.wing, dosun: C15B_BATTLE.dosun, cage: C15C_BATTLE.cage, captain: C15C_BATTLE.captain, pack: C15D_BATTLE.pack, king15: C15D_BATTLE.king, nobose: C16A_BATTLE.nobose, dorodon: C16B_BATTLE.dorodon, mofu: C16C_BATTLE.mofu, hiemoe: C16D_BATTLE.hiemoe, pika: C17A_BATTLE.pika };
-export const CH15_LV = { twin: C15A_LV.twin, hermit: C15A_LV.hermit, wing: C15B_LV.wing, dosun: C15B_LV.dosun, cage: C15C_LV.cage, captain: C15C_LV.captain, pack: C15D_LV.pack, king15: C15D_LV.king, nobose: C16A_LV.nobose, dorodon: C16B_LV.dorodon, mofu: C16C_LV.mofu, hiemoe: C16D_LV.hiemoe, pika: C17A_LV.pika };
+export const CH15_IDS = { twin: C15A_BATTLE.twin, hermit: C15A_BATTLE.hermit, wing: C15B_BATTLE.wing, dosun: C15B_BATTLE.dosun, cage: C15C_BATTLE.cage, captain: C15C_BATTLE.captain, pack: C15D_BATTLE.pack, king15: C15D_BATTLE.king, nobose: C16A_BATTLE.nobose, dorodon: C16B_BATTLE.dorodon, mofu: C16C_BATTLE.mofu, hiemoe: C16D_BATTLE.hiemoe, pika: C17A_BATTLE.pika, kazo: C17B_BATTLE.kazo };
+export const CH15_LV = { twin: C15A_LV.twin, hermit: C15A_LV.hermit, wing: C15B_LV.wing, dosun: C15B_LV.dosun, cage: C15C_LV.cage, captain: C15C_LV.captain, pack: C15D_LV.pack, king15: C15D_LV.king, nobose: C16A_LV.nobose, dorodon: C16B_LV.dorodon, mofu: C16C_LV.mofu, hiemoe: C16D_LV.hiemoe, pika: C17A_LV.pika, kazo: C17B_LV.kazo };
 export const CH15_KIT = {};
 for (const k of Object.keys(CH15_IDS)) CH15_KIT[k] = Object.fromEntries(Object.entries(S14.CH14_KIT.piper).map(([job, kit]) => [job, [...kit]]));
 export const CH15_FLAGS = [...S14.CH14_FLAGS, 'c14_act1', 'c14_act2', 'c14_act3', 'c14_act4'];
@@ -144,9 +145,9 @@ STATS9_HOOKS.push((b) => {
 });
 STATS9_HOOKS.push((b) => {
   const st = c17State(b), g = st && body17(b);
-  return st ? { gKind: st.kind, gWarn: st.warns, gWin: st.wins, gBig: st.bigs, gA: st.raises || 0, gB: st.washes || 0, gHp: st.won ? 0 : Math.max(0, g.hp) / g.maxHp } : {};
+  return st ? { gKind: st.kind, gWarn: st.warns, gWin: st.wins, gBig: st.bigs, gA: st.raises || st.says || 0, gB: st.washes || st.lights || 0, gHp: st.won ? 0 : Math.max(0, g.hp) / g.maxHp } : {};
 });
-const TEXT17 = { cleaner: ['手を上げた', '洗われた'] };
+const TEXT17 = { cleaner: ['手を上げた', '洗われた'], counter: ['ちがう数', '光った'] };
 export function c15aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
   if (res.some((r) => r.gKind)) { const f = (k) => avg(k).toFixed(1), [a, c] = TEXT17[res.find((r) => r.gKind).gKind]; return `  前ぶれ${f('gWarn')} ${a}${f('gA')} ${c}${f('gB')} 大チャンス${f('gWin')} 大きい技${f('gBig')} のこりHP${(avg('gHp') * 100).toFixed(0)}%`; }

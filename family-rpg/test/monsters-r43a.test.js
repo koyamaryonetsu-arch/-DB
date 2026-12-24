@@ -5,6 +5,8 @@ import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js'; // 第
 import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js'; // 第157回
 import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
+import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js'; // 第159回
+import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -109,12 +111,12 @@ test('ランクの 散らばり: どの 章にも F〜C が いて、B〜S は �
     (by[band] = by[band] || []).push(rankIdx(sp, MONSTERS));
   }
   // 第141回: 第4部 第3章の 幕が 閉じて いる 間は、その 魔物は 一覧に 出ない（maps/c14a-flags.js の hideC14a）
-  const open = BANDS.filter((b) => (PART4_C14A_OPEN || b !== '第4部 第3章') && (PART5_C15A_OPEN || b !== '第5部 第1章') && (PART5_C2_OPEN || b !== '第5部 第2章'));
+  const open = BANDS.filter((b) => (PART4_C14A_OPEN || b !== '第4部 第3章') && (PART5_C15A_OPEN || b !== '第5部 第1章') && (PART5_C2_OPEN || b !== '第5部 第2章') && (PART5_C17A_OPEN || PART5_C17B_OPEN || b !== '第5部 第3章'));
   assert.deepEqual(Object.keys(by).sort(), open.slice().sort());
   for (const b of open) {
     const list = by[b];
     // 第157回: 第2章は、第1幕だけ 開けた 時は F・E まで（D・C は 第2幕 アカリトカゲ・第3幕 フブクロウ から）
-    for (let r = 0; r <= (b !== '第5部 第2章' || (PART5_C16B_OPEN && PART5_C16C_OPEN) ? 3 : 1); r++) assert.ok(list.includes(r), `${b}: ${RANKS[r]} が いない`);
+    for (let r = 0; r <= (b === '第5部 第3章' ? 1 : b !== '第5部 第2章' || (PART5_C16B_OPEN && PART5_C16C_OPEN) ? 3 : 1); r++) assert.ok(list.includes(r), `${b}: ${RANKS[r]} が いない`);
     const high = list.filter((r) => r >= 4).length;
     // 第53回: 第6章 Step 6 の 時計塔の 魔物は、配合で 足りない B〜S を うめる（docs/plan-r53-breed-more.md の 1）ので 3わりまで
     const cap = b === '第6章' ? 0.34 : 0.2;

@@ -189,6 +189,12 @@ Object.assign(F, {
     // ユゲマルの ぬいぐるみ: 白くて 丸い 湯気・赤い ほっぺ・頭から 湯気が 2すじ
     const w = fur6('#ffffff'); for (const x of [-4.4, 4.4]) K.O(x, 10.0, 2.4, 1.8, w); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; K.O(Math.cos(a) * 7.4, 2.4 + Math.sin(a) * 6.2, 3.3, 3.1, w, { ol: 'soft' }); } K.O(0, 2.4, 8.2, 7.2, fur6('#fffafc')); for (const s of [-1, 1]) { K.L(curve([[s * 2.4, -4.6], [s * 4.0, -7.4], [s * 2.2, -9.4], [s * 3.8, -11.4]], 5), 1.0, w); K.O(s * 3.2, 1.6, 1.15, 1.6, gloss('#2a2438'), { ol: 'none' }); K.O(s * 5.2, 4.6, 1.8, 1.2, flat('#ff8a92'), { ol: 'none' }); } K.L(curve([[-1.4, 4.4], [0, 5.4], [1.4, 4.4]], 4), 0.32, flat('#6a4a5c'), { ol: 'none' });
   },
+  // ねむる卵の船の品（第159回）: 星のモビール
+  fune(K, S) {
+    const st = (x, y, r, c) => K.P(Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.5 : r; return [x + Math.cos(a) * q, y + Math.sin(a) * q]; }), gloss(c), { n: 'sphere' }), str = (a, b) => K.L([a, b], 0.22, flat('#fff8e8'), { ol: 'soft' });
+    K.L([[-10.4, 10.4], [1.6, -3.6]], 0.95, matte('#e8c89c')); K.O(-10.4, 10.4, 1.4, 1.4, metalOf('gold')); K.L(curve([[1.6, -3.6], [3.4, -8.4], [7.4, -9.6]], 6), 0.7, matte('#e8c89c')); K.L([[0.6, -8.8], [11.6, -8.8]], 0.6, metalOf('gold'));
+    str([1.0, -8.8], [1.0, -4.4]); str([6.2, -8.8], [6.2, -0.8]); str([11.2, -8.8], [11.2, -4.8]); st(0.4, -2.6, 2.6, '#8ad0f8'); st(6.2, 1.8, 3.5, '#ffd84a'); K.P(curve([[11.6, -6.0], [8.8, -3.6], [11.6, -0.6], [10.8, -3.4]], 4, true), gloss('#fff0b0'), { n: 'sphere' }); K.hi(5.2, 0.6, 0.6);
+  },
   // 鉄の森の品（第159回）: 鉄の葉の剣・枝のオノ・葉のツメ・風鈴のムチ・若葉のナイフ・木もれ日のつえ・大きな葉のたて・卵番のかさ・こけのまくら
   tetsuha(K, S) {
     const f = S.form, wood = matte('#5c7c80'), o = { ol: 'none', cast: false }, IR = '#a4ccc0', YG = '#a8dc8c', grip = (c, w = 1.35) => { K.L([[-10.2, 10.2], [-5.4, 5.4]], w, silk6(c)); K.O(-10.4, 10.4, 1.5, 1.5, metalOf('silver')); };

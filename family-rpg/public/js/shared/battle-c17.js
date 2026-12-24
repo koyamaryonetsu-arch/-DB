@@ -1,6 +1,6 @@
 // 第5部 第3章「落ちてきた星」の 4つの ボスの 土台（battle-c9a.js・battle-c9b.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // ※ ネタバレ注意。docs/plan-part5-ch3.md。1つの ボスに しかけは 1つ（中みは それぞれの ファイル）
-//   'cleaner' ピカピカン（battle-c17a.js）
+//   'cleaner' ピカピカン（battle-c17a.js）・'counter' カゾエール（battle-c17b.js）
 // ここに ある 物（4つで 同じ）:
 //   ・warn.first（その あと warn.every）回 動くと 前ぶれ（KIT.warn）→ しかけの 番（KIT.next が 決める）→ うまく いくと rest 回 休み（rested 倍）
 //   ・つぎの 技が 大きく なる しるし（st.big。1回の ダメージか 回復に big 倍。うけた 人の 行動の おわりに 消える）
@@ -9,9 +9,10 @@
 import { MONSTERS } from './data/monsters.js';
 import { base } from './battle-c14c.js';
 import { PIKA_KIT } from './battle-c17a.js';
+import { KAZO_KIT } from './battle-c17b.js';
 import { bodyOf17, careCmd, conf17, hide, live17, post, stateOf } from './battle-c17-kit.js';
 
-const KITS = { cleaner: PIKA_KIT };
+const KITS = { cleaner: PIKA_KIT, counter: KAZO_KIT };
 const FX = Object.assign({}, ...Object.values(KITS).map((k) => k.fx));
 export const c17State = stateOf, body17 = bodyOf17;
 const kitOf = (b) => KITS[b?.c17?.kind];

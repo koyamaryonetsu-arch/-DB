@@ -48,7 +48,7 @@ function wash(b, c, ev, st, cf) {
   if (st) st.foam = Math.max(0, st.foam - 1);
   for (let i = 0; i < (byN(cf.foam.wash, cf.n) || 1) && left.length; i++) ts.push(left.splice(b.rng.int(0, left.length - 1), 1)[0]);
   selfFx(c, ev, 'enemy', ts.length ? ts : [c]);
-  if (!ts.length) { ev.lines.push(`${c.name}は、次のお客様を、さがしている。`); return; }
+  if (!ts.length) { ev.lines.push(`${c.name}は、次のお客様を、探している。`); return; }
   for (const t of ts) {
     ev.lines.push(`「はい、次の方。」ごしごし、しゅわー！${t.name}が、泡だらけになった！`);
     post(ev).push(`つるん！${t.name}は、泡ですべって、技が一回遅れる！…でも、ぴかーん！次の技が、大きくなる！`);
@@ -90,7 +90,7 @@ function raise(b, c, ev, st, cf) {
 export const PIKA_KIT = {
   rest: SHINE, cmds: [RAISE],
   init: () => ({ foam: 0, done: [], raises: 0, washes: 0 }),
-  hello: () => ['ピカピカン「はじめまして。すみずみまで、磨かせていただきます！」', '（「手を上げる」と、泡で洗ってもらえる！ぴかぴかの人の、次の技は大きくなるぞ！）'],
+  hello: () => ['ピカピカン「初めまして。すみずみまで、磨かせていただきます！」', '（「手を上げる」と、泡で洗ってもらえる！ぴかぴかの人の、次の技は大きくなるぞ！）'],
   tell: (b, st) => (st.foam ? 'foam17' : null),
   warn: () => FOAM,
   next: (b, st) => (st.foam ? WASH : null),

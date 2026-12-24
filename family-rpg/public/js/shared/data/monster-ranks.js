@@ -402,8 +402,12 @@ export const MONSTER_RANKS = {
   c16d_shroom: 'F', // 出0＋仲1
   c16d_moleling: 'F', // 出0＋仲1
   c16d_jelly: 'D', // 出0＋仲3
-  // 第5部 第3章（F2 E0 D0 C1 B0 A0 S0）
+  // 第5部 第3章（F4 E0 D2 C1 B0 A0 S0）
   c17a_moss: 'F', // 出0＋仲1
   c17a_rust: 'F', // 出0＋仲1
   c17a_chime: 'C', // 出1＋仲3
+  c17b_lamp: 'D', // 出0＋仲3
+  c17b_dust: 'F', // 出0＋仲1
+  c17b_snip: 'F', // 出0＋仲1
+  c17b_petal: 'D', // 出0＋仲3
 };
