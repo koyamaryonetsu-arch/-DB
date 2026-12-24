@@ -40,12 +40,13 @@ function vents(m) {
 }
 export function drawAir16(f, ctx, P, flat) {
   const m = f.map; if (!m || (!m.half && !m.steam)) return;
-  const A = arts(), t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, at = (x, y, up) => { if (flat) { const p = P(x, y); p.y -= up * p.k; return p; } return P(x, y, up); };
+  const A = arts(), Q = f.skyFx?.quality ?? 1, NS = Math.ceil(18 * Q), t = f.time, // Q … 重い きかいでは 1 → 0.6 → 0.32（sky-fx.js の しくみ）
+    cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, at = (x, y, up) => { if (flat) { const p = P(x, y); p.y -= up * p.k; return p; } return P(x, y, up); };
   const was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha;
   // 湯気: 2つの かたまりが かわりばんこに のぼって きえる。画面に 18か所まで（近い 物から）
   const wx = flat ? vw / 32 + 2 : 11, up = flat ? vh / 32 + 1 : 14, dn = flat ? vh / 32 + 3 : 8;
   let l = vents(m).filter((s) => Math.abs(s.x - cx) < wx && s.y - cy < dn && cy - s.y < up && (!s.flag || f.hasFlag(s.flag)) && !(s.not && f.hasFlag(s.not)));
-  if (l.length > 18) l = l.map((s) => [Math.hypot(s.x - cx, s.y - cy), s]).sort((a, b) => a[0] - b[0]).slice(0, 18).map((q) => q[1]);
+  if (l.length > NS) l = l.map((s) => [Math.hypot(s.x - cx, s.y - cy), s]).sort((a, b) => a[0] - b[0]).slice(0, NS).map((q) => q[1]);
   // 湯気は 小さな 紙（せかいの 1ドット = 1画素）に まとめて かいて、かいた 所だけを 1回で のせる（なめらかに ひろげない ＝ 見た目は かわらず 10ばい 軽い）
   const W = Math.ceil(vw), Hh = Math.ceil(vh); if (!paper || paper.width !== W || paper.height !== Hh) paper = makeCanvas(W, Hh);
   const g = paper.getContext('2d'); g.globalAlpha = 1; if (dirty) g.clearRect(0, 0, W, Hh); g.imageSmoothingEnabled = true; let x0 = W, y0 = Hh, x1 = 0, y1 = 0;
@@ -64,7 +65,7 @@ export function drawAir16(f, ctx, P, flat) {
   ctx.imageSmoothingEnabled = false;
   // 右: 雪の つぶ（7つに 1つは けっしょうの 形）・左: 花びらと 光る 綿毛
   if (m.half && m.half.air !== false) {
-    const N = 90, RX = 26, RY = 20;
+    const N = Math.round(90 * Q), RX = 26, RY = 20;
     for (let i = 0; i < N; i++) {
       const h = H(i, 7), T0 = 5200 + H(i, 5) * 4200, u = (t / T0 + H(i, 6)) % 1, x = cx - RX / 2 + mod(H(i, 3) * RX - cx + Math.sin(u * 5 + i) * 0.35, RX), y = cy - RY * 0.62 + mod(H(i, 4) * RY - cy, RY), s = snowAt(m, x, y);
       if (s > 0.25 + h * 0.6) { const p = at(x, y, 6.5 * (1 - u)); if (p.x < -8 || p.x > vw + 8 || p.y < -8 || p.y > vh + 8) continue; ctx.globalAlpha = Math.min(1, (1 - u) * 7) * 0.95; const k = p.k / 16; if (i % 7 === 0) { const z = 7 * k; ctx.drawImage(A.flake, p.x - z / 2, p.y - z / 2, z, z); } else { const z = (i % 3 ? 1 : 1.7) * k; ctx.fillStyle = i % 2 ? '#ffffff' : '#d4e6fa'; ctx.fillRect(p.x - z / 2, p.y - z / 2, z, z); } }

@@ -220,7 +220,7 @@ export class SkyFx {
     if (this.slowT > 2000 && this.q < 2) { this.q++; this.slowT = 0; }
   }
   get quality() { return QUALITY[this.q]; }
-  busy() { const l = this.lv; return this.show > 0 && (l.rain > 0 || l.fog > 0 || l.wind > 0 || l.cover > 0.02 || l.bow > 0); }
+  busy() { const l = this.lv; return this.show > 0 && (l.rain > 0 || l.fog > 0 || l.wind > 0 || l.cover > 0.02 || l.bow > 0 || !!this.field.map?.half); } // half … 湯けむりの 谷の 湯気と 雪
 
   // 虹が 出た: ふもとの 方向を ことばで（地図の しるしは ふやさない）
   tellBow() {

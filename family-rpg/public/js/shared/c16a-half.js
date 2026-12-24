@@ -12,3 +12,6 @@ export function snowAt(m, x, y) {
 }
 // さかい目に 立って いる ぐあい 0〜1（1 … まん中。体の 半分に 雪が つもる）
 export const onEdge = (m, x, y) => { const s = snowAt(m, x, y); return s === null ? 0 : cl(1.5 - Math.abs(s - 0.5) * 4); };
+
+// 星の 落ちた 穴（prints の starhole。p … { x, y, w = 15, h = 11 }）の 中か。x・y … マスの まん中。地図は ここを HOLE（入れない）、そとの 1〜2マスを RIM に する ＝ 絵と 通れる 所が 合う
+export const inHole = (p, x, y) => Math.hypot((x - p.x - 0.5) / ((p.w || 15) / 2 - 1.5), (y - p.y - 0.3) / ((p.h || 11) / 2 - 1.25)) < 1;

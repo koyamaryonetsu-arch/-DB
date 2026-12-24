@@ -21,7 +21,7 @@ function folk(f) {
 // 毎コマ 1回（field.js の render の はじめ）。half の 無い 地図では なにも しない
 export function stepSnow16(f, dt) {
   const m = f.map, on = f.actors?.has?.('snow16') ? 1 : f.snow16 ?? null;
-  if (!m?.half && on !== 1) { f.snowMem = null; return; }
+  if ((!m?.half || m.half.air === false) && on !== 1) { f.snowMem = null; return; }
   const S = f.snowMem?.m === m ? f.snowMem : (f.snowMem = { m, at: new Map() }), was = S.at; S.at = new Map();
   for (const [key, x, y, mv] of folk(f)) {
     const s = snowAt(m, x, y) ?? 0.5, all = on !== 1 && s > 0.82, to = on === 0 ? 0 : on === 1 ? 1 : s < 0.2 ? 0 : all ? 0.42 : mv ? 0.45 : 1, o = was.get(key) || { k: 0 };
@@ -47,8 +47,8 @@ function overlay(c, st, all) { // c … 人の 絵（キャンバス）
     a.globalCompositeOperation = 'source-in'; a.fillStyle = col; a.fillRect(0, 0, W, H2); g.drawImage(A, 0, 0, W, H2, 0, 0, W, H2);
   };
   const b = B.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, B.width, B.height);
-  b.fillStyle = `rgba(176, 214, 255, ${0.34 * k})`; b.fillRect(0, 0, W, H2); // 体に ひんやりした 色
-  b.fillStyle = '#ffffff'; for (let i = 0; i < Math.round(k * 10); i++) { b.beginPath(); b.arc((0.52 + ((i * 0.618) % 1) * 0.34 * (all && i & 1 ? -1 : 1)) * W, (4 + h * (0.34 + ((i * 0.377 + 0.1) % 1) * 0.56)) * r, (0.32 + (i % 3) * 0.12) * r, 0, 7); b.fill(); }
+  b.fillStyle = `rgba(255, 253, 250, ${0.1 * k})`; b.fillRect(0, 0, W, H2); // 顔と 服は うすく 明るく するだけ（青や 灰色は かぶせない ＝ 具合が わるそうに 見えない）
+  b.fillStyle = '#ffffff'; for (let i = 0; i < Math.round(k * 10); i++) { b.beginPath(); b.arc((0.52 + ((i * 0.618) % 1) * 0.34 * (all && i & 1 ? -1 : 1)) * W, (4 + h * (0.58 + ((i * 0.377 + 0.1) % 1) * 0.34)) * r, (0.32 + (i % 3) * 0.12) * r, 0, 7); b.fill(); }
   b.globalCompositeOperation = 'destination-in'; b.drawImage(c, 0, 4 * r, W, h * r); g.drawImage(B, 0, 0, W, H2, 0, 0, W, H2);
   band(-k * 1.3 - 0.1, k * 1.5 + 0.7, '#5f7cab'); band(1.2 + k * 3.4, k * 1.5, '#9dbce2', 1); band(0.5 + k * 2.7, k * 1.5, '#ffffff', 1);
   if (!all) g.clearRect(0, 0, Math.round(W / 2), H2);
@@ -73,7 +73,7 @@ const FRAG = `#include <map_fragment>
     if (li16 < 0.5) diffuseColor.rgb = vec3(0.115, 0.2, 0.407);
     else if (hi16 < 0.5) diffuseColor.rgb = vec3(1.0);
     else if (hj16 < 0.5) diffuseColor.rgb = vec3(0.34, 0.5, 0.76);
-    else { diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.44, 0.67, 1.0), 0.26 * uSnow.x); if (d16 < uSnow.x * 0.16 && dot(e16, e16) < 0.026) diffuseColor.rgb = vec3(1.0); }
+    else { diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.98, 0.95), 0.05 * uSnow.x); if (q16.y < 0.42 && d16 < uSnow.x * 0.16 && dot(e16, e16) < 0.026) diffuseColor.rgb = vec3(1.0); }
   }`;
 export function snow3D(mat, canvas, o) {
   let u = mat.userData.snow16;
