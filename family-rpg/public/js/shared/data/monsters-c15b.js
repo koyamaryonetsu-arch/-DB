@@ -51,28 +51,28 @@ const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
 export const MONSTERS_C15B = {
   // ── 草の 海（Lv157）──
   c15b_ostrich: {
-    name: 'スタコラドリ', lv: 157, hp: 5600, mp: 160, str: 900, def: 540, agi: 460, mag: 420, exp: 16960, gold: 5280,
+    name: 'スタコラドリ', lv: 157, hp: 5600, mp: 160, str: 900, def: 540, agi: 460, mag: 420, exp: 18060, gold: 5280,
     race: 'dragon', size: 'm', hit: 'bash', region: 8,
     resist: { fire: 1.0, ice: 1.3, wind: 0.8, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm15_os_peck' }, { w: 2, id: 'm15_os_dust', cond: 'notRecent:m15_os_dust' }, { w: 1, id: 'attack' }],
     desc: 'いつも急いでいる、足の長い竜。どこへ急いでいるのかは、本人も知らない。氷がよく効く。',
   },
   c15b_lizard: {
-    name: 'カクレンボウ', lv: 157, hp: 5520, mp: 180, str: 860, def: 560, agi: 380, mag: 480, exp: 16940, gold: 5270,
+    name: 'カクレンボウ', lv: 157, hp: 5520, mp: 180, str: 860, def: 560, agi: 380, mag: 480, exp: 18040, gold: 5270,
     race: 'beast', size: 'm', hit: 'smash', region: 8,
     resist: { fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 1.0, dark: 0.8, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm15_lz_tongue' }, { w: 2, id: 'm15_lz_boo', cond: 'notRecent:m15_lz_boo' }, { w: 1, id: 'attack' }],
     desc: '葉っぱを1まいかぶって、すっかりかくれたつもりのトカゲ。しっぽは、いつも丸見え。炎がよく効く。',
   },
   c15b_flower: {
-    name: 'ハナセオイ', lv: 157, hp: 5980, mp: 260, str: 800, def: 640, agi: 220, mag: 620, exp: 17000, gold: 5300,
+    name: 'ハナセオイ', lv: 157, hp: 5980, mp: 260, str: 800, def: 640, agi: 220, mag: 620, exp: 18100, gold: 5300,
     race: 'plant', size: 'l', hit: 'smash', region: 8,
     resist: { fire: 1.3, ice: 1.0, wind: 1.0, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0.7, confuse: 0.4 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm15_fl_storm' }, { w: 1, id: 'm15_fl_nap', cond: ['hpBelow:0.7', 'notRecent:m15_fl_nap'] }, { w: 2, id: 'attack' }],
     desc: '背中が花畑になっている、おっとりした竜。自分の花粉で、よくくしゃみをする。炎がよく効く。',
   },
   c15b_mole: {
-    name: 'モグモグラン', lv: 157, hp: 5820, mp: 160, str: 920, def: 620, agi: 280, mag: 420, exp: 16980, gold: 5290,
+    name: 'モグモグラン', lv: 157, hp: 5820, mp: 160, str: 920, def: 620, agi: 280, mag: 420, exp: 18080, gold: 5290,
     race: 'beast', size: 'm', hit: 'claw', region: 8,
     resist: { fire: 1.0, ice: 1.0, wind: 1.3, bolt: 0.6, light: 1.2, dark: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm15_ml_upper' }, { w: 2, id: 'm15_ml_spit', cond: 'notRecent:m15_ml_spit' }, { w: 1, id: 'attack' }],
@@ -80,14 +80,14 @@ export const MONSTERS_C15B = {
   },
   // ── 首長の 背中・渡り鳥の 岩（Lv158）──
   c15b_seed: {
-    name: 'ワタゲマル', lv: 158, hp: 5460, mp: 260, str: 760, def: 540, agi: 340, mag: 660, exp: 17120, gold: 5340,
+    name: 'ワタゲマル', lv: 158, hp: 5460, mp: 260, str: 760, def: 540, agi: 340, mag: 660, exp: 18260, gold: 5340,
     race: 'plant', size: 'm', hit: 'magic', region: 8,
     resist: { fire: 1.3, ice: 1.0, wind: 0.6, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0.6, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm15_wt_trip' }, { w: 1, id: 'm15_wt_soft', cond: 'notRecent:m15_wt_soft' }, { w: 2, id: 'attack' }],
     desc: '綿毛でできた、真ん丸な子。強い風がふくと、あいさつの途中でも、どこかへ飛んでいく。炎がよく効く。',
   },
   c15b_kite: {
-    name: 'スケルトンボ', lv: 158, hp: 5360, mp: 220, str: 880, def: 500, agi: 480, mag: 540, exp: 17140, gold: 5350,
+    name: 'スケルトンボ', lv: 158, hp: 5360, mp: 220, str: 880, def: 500, agi: 480, mag: 540, exp: 18280, gold: 5350,
     race: 'beast', size: 'm', hit: 'slash', region: 8,
     resist: { fire: 1.0, ice: 1.3, wind: 1.0, bolt: 1.0, light: 0.6, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm15_tn_cut' }, { w: 2, id: 'm15_tn_prism', cond: 'notRecent:m15_tn_prism' }, { w: 1, id: 'attack' }],
