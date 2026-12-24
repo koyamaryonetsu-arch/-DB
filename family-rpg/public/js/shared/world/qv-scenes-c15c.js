@@ -36,6 +36,8 @@ const WORDS = {
   tick(g, dt, k) {
     const st = g.st;
     for (const [id, t] of st.hush) { if (t <= dt) st.hush.delete(id); else st.hush.set(id, t - dt); }
+    // 5つめの 場面の とちゅうで 切れた: 合図は そろったのに 食べっこへ 進んで いない → 5つめの 場面を もう一度
+    if (SIGS.every(({ n }) => flagOf(g, sigFlag(n)))) { if (!g.queue && k.parts.length && k.parts.length === g.people.length) k.all(C15C_HOOKS.sig(5)); return; }
     // たたき おわったか
     for (const [id, l] of st.tap) {
       const s = k.parts.find((q) => q.id === id), beat = sigOf(l.n).beat;

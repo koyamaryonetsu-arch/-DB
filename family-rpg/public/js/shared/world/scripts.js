@@ -315,6 +315,8 @@ export class ScriptRun {
   async askTurn(who, step) {
     const r0 = await this.flush();
     if (r0.aborted) { this.abort(); return undefined; }
+    // 「だれが 付ける？」と 聞いて いる 間に、その 人が もう いなく なって いた（切れて 3分・終わった）: 答えは 来ないので 待たない
+    if (who !== this.init && !(this.world.sessions.has(who.id) && who.inWorld)) return undefined;
     this.turn = who.id;
     this.batch.push(step);
     const r = await this.flush();
