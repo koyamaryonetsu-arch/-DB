@@ -580,6 +580,13 @@ body.touch .hud-chat { bottom: calc(230px + var(--safe-b)); }
 .roll-t { font-size: var(--fs); color: #e8ecff; margin-top: 0.35em; line-height: 1.5; }
 .roll-gap { height: 2.4em; }
 .roll-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em; opacity: 0; transition: opacity 1.6s; text-align: center; padding: 1em; }
+/* 夜明けの 空（第4部の スタッフロール）: 明るい 空の 上でも 読める ように、字は 白く・こい かげを つける（第148回） */
+.roll.dawn { background: linear-gradient(180deg, #1c2456 0%, #4a4082 34%, #a0608e 60%, #ee9468 82%, #ffd69a 100%); }
+.roll.dawn .roll-h, .roll.dawn .roll-t, .roll.dawn .roll-end .e1, .roll.dawn .roll-end .e2 { text-shadow: 0 0 3px #1a1238, 0 1px 3px #1a1238, 0 0 9px rgba(26, 18, 56, 0.95), 0 0 16px rgba(26, 18, 56, 0.7); }
+.roll.dawn .roll-h { color: #ffe594; }
+.roll.dawn .roll-t, .roll.dawn .roll-end .e2 { color: #ffffff; }
+.roll-d { margin-top: 0.7em; }
+.roll-d canvas { filter: drop-shadow(0 3px 6px rgba(26, 18, 56, 0.5)); }
 .roll-end.show { opacity: 1; }
 .roll-end .e1 { font-size: calc(var(--fs) * 2.2); color: var(--accent); letter-spacing: 0.25em; text-shadow: 0 0 22px rgba(255, 214, 107, 0.6); }
 .roll-end .e2 { font-size: var(--fs); color: var(--muted); letter-spacing: 0.2em; }

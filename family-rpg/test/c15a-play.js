@@ -5,12 +5,15 @@ import { OBJECTIVE_TARGETS } from '../public/js/shared/data/quest-targets.js';
 import { C13_KINGDOMS } from '../public/js/shared/maps/c13-flags.js';
 import { C13D_LINE, C13D_NEED, C13D_ACT0 } from '../public/js/shared/maps/c13d-flags.js';
 import { C14A_LINE, C14A_GIFTS } from '../public/js/shared/maps/c14a-flags.js';
-import { C15A, C15A_LINE, C15A_NEED, C15A_BATTLE } from '../public/js/shared/maps/c15a-flags.js';
+import { PART5_C15A_OPEN, C15A, C15A_LINE, C15A_NEED, C15A_BATTLE } from '../public/js/shared/maps/c15a-flags.js';
 import { C15A_MARK } from '../public/js/shared/maps/c15a-names.js';
 import { applyCh15a, c15aTitleSteps, objective15a, CH15A_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c15a.js';
+import { MAPS } from '../public/js/shared/maps/index.js';
+import { attachVillage } from '../public/js/shared/maps/c15a.js';
 import { UPTO, addPlayer } from './c9a-play.js';
 
 applyCh15a(SCRIPTS, STORY_SCRIPTS, { title: c15aTitleSteps, open: true });
+if (!PART5_C15A_OPEN) attachVillage(MAPS); // 谷の村の「始まる 所」も、閉じて いる 間は 本体に ない
 Object.assign(OBJECTIVE_TARGETS, CH15A_OBJECTIVE_TARGETS);
 for (const id of Object.values(C15A_BATTLE)) FIXED_ENCOUNTERS[id] ||= { group: [['pururin', 1]], canFlee: false };
 

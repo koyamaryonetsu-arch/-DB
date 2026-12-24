@@ -414,5 +414,54 @@ const qv_big_spoon = {
   },
 };
 
-export const FLOATS = { qv_big_spoon, qv_dish_sled, carpet: carpetA, gold_carpet: goldCarpet, rainbow_carpet: rainbowCarpet, medal_carpet: medalCarpet, cloud, gold_cloud: goldCloud, comet_cloud: cometCloud, typhoon_eye: typhoon, book, flying_card, lotus, broom, shooting_star, crescent, silk_hat, magic_disc, tiny_planet };
+// ───────────── 大皿のふね（第148回 B班）: 白い 深皿の ふね・青い もようと 金の ふち・フォークの ほばしらに 赤い ナプキンの 旗・へさきに ハート・足もとに 青い 波 ─────────────
+const poteM = fineMat({ r: ['#7484b0', '#a8b6d8', '#d6def0', '#f3f6fd', '#ffffff', '#ffffff'], th: [-0.42, -0.06, 0.28, 0.6, 0.9], ln: '#26345c' });
+const blueM = fineMat({ r: ['#163a78', '#2058a4', '#3a80d0', '#6cb0ee', '#b4deff', '#ffffff'], th: [-0.3, 0.02, 0.42, 0.76, 0.92], ln: '#122a58' });
+const napR = cloth6('#d8343c'), napW = cloth6('#fff4e8'), nami6 = fineMat({ r: ['#2a78c0', '#4aa4e0', '#7accf4', '#b4ecff', '#e8fcff', '#ffffff'], th: [-0.3, 0.0, 0.34, 0.66, 0.9], ln: '#1c5490' });
+// 旗（x から dir の むきへ なびく。赤白の チェック）
+const napkin = (cv, x, y, L, h, dir, t) => {
+  const P = (u, v) => [x + dir * L * u, y + h * v + Math.sin(u * 5.4 - t * TAU) * 1.3 * u + u * 0.8], N = 10, up = [], lo = [];
+  for (let i = 0; i <= N; i++) { up.push(P(i / N, 0)); lo.unshift(P(i / N, 1)); }
+  const id = cv.part({ ol: 'line' }); cv.poly([...up, ...lo], napW, { n: [-0.1, -0.1] });
+  for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) if ((a + b) % 2 === 0) { cv.part({ ol: 'none', clip: id, cast: false }); cv.poly([P(a / 4, b / 3), P((a + 1) / 4, b / 3), P((a + 1) / 4, (b + 1) / 3), P(a / 4, (b + 1) / 3)], napR, { n: [-0.1, -0.1] }); }
+  for (const u of [0.3, 0.72]) cv.crease([P(u, 0), P(u, 1)], 0.4, Math.sin(u * 5.4 - t * TAU) * 0.4, { parts: [id] });
+};
+// フォークの ほばしら（y0 … 先・y1 … 根もと）
+const forkMast = (cv, x, y0, y1) => { rod(cv, [[x, y1], [x, y0 + 8]], 0.95, lidM); for (const d of [-2.7, -0.9, 0.9, 2.7]) rod(cv, [[x + d, y0 + 4.6], [x + d, y0]], 0.52, lidM); plate(cv, shape([[x - 3.3, y0 + 3.6], [x + 3.3, y0 + 3.6], [x + 3.1, y0 + 6.6], [x + 1.2, y0 + 8.8], [x - 1.2, y0 + 8.8], [x - 3.1, y0 + 6.6]], 4), lidM, { bw: 0.6 }); rod(cv, [[x, y0 + 10.2], [x, y0 + 8.6]], 1.3, goldK); };
+const heartAt = (cv, x, y, r) => { cv.part({ ol: 'line' }); cv.poly(shape([[x, y + r], [x - r, y - r * 0.05], [x - r * 0.62, y - r * 0.8], [x, y - r * 0.34], [x + r * 0.62, y - r * 0.8], [x + r, y - r * 0.05]], 4), gem6('#f0506a'), { n: 'sphere' }); cv.part({ ol: 'none', clip: cv.cur, cast: false }); cv.poly(shape([[x - r * 0.7, y - r * 0.1], [x - r * 0.5, y - r * 0.6], [x - r * 0.1, y - r * 0.3]], 3), cloth6('#ffffff'), { n: [-0.1, -0.2] }); };
+// ふねの 内がわ（人の うしろ）と、手前の 皿の かべ（人の 足を かくす）
+const hullIn = (cv, cx, y, rx) => { ball(cv, cx, y, rx, 5.4, goldK, { bias: -0.1 }); ball(cv, cx, y + 0.2, rx - 1, 4.7, poteM, { bulge: -0.4, bias: -0.12, ol: 'soft' }); };
+const hullOut = (cv, cx, y, rx, t) => {
+  const E = (k, a, dy = 0) => [cx + Math.cos(a) * rx * k, y + dy + Math.sin(a) * 5.4 * k], front = Array.from({ length: 21 }, (_, i) => E(1, Math.PI - (i / 20) * Math.PI));
+  plate(cv, rr(cx - rx * 0.42, y + 12.2, rx * 0.84, 2.6, 1.1), blueM, { bw: 0.5 });
+  const id = cv.part({ ol: 'line' }); cv.poly([...front, ...curve([[cx + rx, y], [cx + rx * 0.88, y + 6.6], [cx + rx * 0.56, y + 11.6], [cx + rx * 0.3, y + 13.2], [cx - rx * 0.3, y + 13.2], [cx - rx * 0.56, y + 11.6], [cx - rx * 0.88, y + 6.6], [cx - rx, y]], 4)], poteM, { n: 'sphere' });
+  const bandAt = (dy, k, w, m) => { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(Array.from({ length: 25 }, (_, i) => E(k, Math.PI - (i / 24) * Math.PI, dy)), w, m, { n: [0.35, 0.55] }); };
+  bandAt(3.7, 0.96, 1.7, blueM); bandAt(7.2, 0.86, 0.42, blueM);
+  for (let i = 1; i < 12; i++) { const p = E(0.96, Math.PI - (i / 12) * Math.PI, 3.7); ball(cv, p[0], p[1], 0.7, 0.7, goldK, { ol: 'none' }); }
+  rod(cv, front, 0.62, goldK, { ol: 'soft' }); void t;
+};
+const seaRow = (cv, cx, y, w, t, k) => { const n = 16, up = Array.from({ length: n + 1 }, (_, i) => [cx - w + (i / n) * w * 2, y + Math.sin(i * 1.15 + t * TAU + k) * 1.1 * Math.sin((i / n) * Math.PI)]); cv.part({ ol: 'soft', cast: false }); cv.poly([...up, ...curve([[cx + w, y], [cx + w * 0.7, y + 2.6], [cx, y + 3.4], [cx - w * 0.7, y + 2.6], [cx - w, y]], 4)], nami6, { n: [0.2, 0.42] }); cv.part({ ol: 'none', clip: cv.cur, cast: false }); cv.stroke(up.map(([a, b]) => [a, b + 0.5]), 0.5, cloth6('#ffffff'), { n: [0.1, 0.2] }); };
+const c14d_plate_ship = {
+  dim: [96, 96], hopY: (S) => zY(S) + 0.4, crop: () => 33,
+  paint(cv, v, l, S) {
+    const y = 43.4, side = v === 'side', cx = side ? 27 : 23, rx = side ? 24 : 19.6;
+    if (l === 'back') {
+      seaRow(cv, cx, 54, rx * 0.98, S.t, 2); cv.home(0, zY(S));
+      if (side) { napkin(cv, 44.6, 13.6, 13, 9, 1, S.t); forkMast(cv, 44, 3.6, y + 2); } else if (v === 'front') { napkin(cv, cx + 12.4, 13.4, 9.6, 8.4, 1, S.t); forkMast(cv, cx + 12, 3.6, y); }
+      hullIn(cv, cx, y, rx); return;
+    }
+    cv.home(0, zY(S)); hullOut(cv, cx, y, rx, S.t);
+    if (side) { rod(cv, curve([[cx - rx + 0.6, y + 2], [cx - rx - 1.8, y - 1.6], [cx - rx - 1, y - 4.6]], 4), 0.9, goldK); heartAt(cv, cx - rx - 0.4, y - 6.4, 2.9); }
+    else if (v === 'front') { rod(cv, [[cx, y + 5], [cx, y + 2.6]], 0.9, goldK); heartAt(cv, cx, y + 7.4, 3.5); }
+    else { napkin(cv, cx + 12.4, 13.4, 9.6, 8.4, 1, S.t); forkMast(cv, cx + 12, 3.6, y + 3); }
+    cv.home(0, 0); seaRow(cv, cx, 54.8, rx * 0.8, S.t, 0);
+  },
+  fx(g, v, S, l) {
+    const cx = v === 'side' ? 27 : 23; if (l === 'under') { g.ell(cx, 57.4, v === 'side' ? 24 : 18, 1.4, '#1a1440', 0.22, true); return; }
+    for (let i = 0; i < 4; i++) { const p = (S.t + i / 4) % 1, a = v === 'side' ? cx - 16 + i * 11 : cx - 12 + i * 8; g.ell(a + p * 3, 55 - Math.sin(p * Math.PI) * 4, 0.9 * (1 - p) + 0.25, 0.9 * (1 - p) + 0.25, '#e8fcff', 0.95 * (1 - p)); }
+    g.star(cx - 12 + S.t * 22, 45.6 + zY(S), Math.max(0.1, 1.6 * Math.sin(S.t * Math.PI)), '#ffffff');
+  },
+};
+
+export const FLOATS = { c14d_plate_ship, qv_big_spoon, qv_dish_sled, carpet: carpetA, gold_carpet: goldCarpet, rainbow_carpet: rainbowCarpet, medal_carpet: medalCarpet, cloud, gold_cloud: goldCloud, comet_cloud: cometCloud, typhoon_eye: typhoon, book, flying_card, lotus, broom, shooting_star, crescent, silk_hat, magic_disc, tiny_planet };
 void [rubber, cream, chrome, gold, steel, inside, leather, crest, text, Glow, cloudBank];

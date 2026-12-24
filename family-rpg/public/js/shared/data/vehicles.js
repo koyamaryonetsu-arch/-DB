@@ -87,6 +87,9 @@ import { VEHICLES_C15D } from './vehicles-c15d.js'; import { hideC15d } from '..
 import { PRIZE_VEHICLES } from './vehicles-prize.js'; Object.assign(VEHICLES, PRIZE_VEHICLES);
 // 第2部 第6章 Step 6: 千年前でも 乗れる ぜんまい馬（data/vehicles-tokei.js。past: true）
 import { TOKEI_VEHICLES } from './vehicles-tokei.js'; Object.assign(VEHICLES, TOKEI_VEHICLES);
+// 第148回: 第4部 クリアの ごほうび「大皿のふね」（data/vehicles-c14d.js。幕が 開くまで 一覧に 出ない）
+import { hideC14d } from '../maps/c14d-flags.js';
+import { VEHICLES_C14D } from './vehicles-c14d.js'; Object.assign(VEHICLES, VEHICLES_C14D); hideC14d(VEHICLES, VEHICLES_C14D);
 // 第66回 B班: 伝説の職業も もとの 職業の 乗り物に（オープンカー・スワンボート・屋台）
 VEHICLES.open_car.jobs.push('new_kawaii', 'smap'); VEHICLES.swan_boat.jobs.push('oogosho'); VEHICLES.food_cart.jobs.push('five_star_chef');
 // 第66回 A: 伝説の職業（jobs-legend-r66a.js）も もとの 超級職の 乗り物に 乗れる

@@ -3,6 +3,7 @@
 import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js';
 import { PART4_C14B_OPEN } from '../public/js/shared/maps/c14b-flags.js';
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
+import { PART4_C14D_OPEN } from '../public/js/shared/maps/c14d-flags.js'; // 第148回: 第4幕（開くまで 一覧に 出ない）
 import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
 import { test } from 'node:test';
@@ -22,7 +23,8 @@ test('第135回 F2: 追いつきの 倍率 … 5つ 下までは 1・近づく�
     // 第140回: 第4部 第3章で storyTopLv が 148 に なり、Lv150 の さいごの 1つが 2.43倍（表の 倍率が 小さい ほど 大きい）→ 2.5倍 まで。第147回: 第3幕を 開けると storyTopLv 152・Lv153 の さいごの 1つが 2.52倍 → 2.6倍 まで
     for (let gap = 1; gap <= CATCH_FADE; gap++) {
       assert.ok(at(gap) >= at(gap - 1), `Lv${lv} 差${gap}: 近いほど 少ない`);
-      assert.ok(at(gap) <= at(gap - 1) * 2.6, `Lv${lv} 差${gap}: 1つで 2.6倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
+      // 第148回: 第4幕を 開けると storyTopLv 154・Lv156 の さいごの 1つが 2.61倍 → 2.7倍 まで
+      assert.ok(at(gap) <= at(gap - 1) * 2.7, `Lv${lv} 差${gap}: 1つで 2.7倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
     }
   }
   // Lv99 いか・戦い いがい（追いつき なし）は 今までと 同じ
@@ -58,6 +60,7 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     if (!PART4_C14A_OPEN && name.startsWith('第4部 第3章')) continue;
     if (!PART4_C14B_OPEN && name === '第4部 第3章 第2幕') continue; // 第146回
     if (!PART4_C14C_OPEN && name === '第4部 第3章 第3幕') continue; // 第147回
+    if (!PART4_C14D_OPEN && name === '第4部 第3章 第4幕') continue; // 第148回
     if (!PART5_C15A_OPEN && name === '第5部 第1章 第1幕') continue; // 第150回
     if (!PART5_C15B_OPEN && name === '第5部 第1章 第2幕') continue; // 第151回
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);

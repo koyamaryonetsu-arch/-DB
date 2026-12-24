@@ -66,7 +66,7 @@ async function probe(open) {
 
 test('幕が 閉じて いる 間: 図鑑・配合・品・技・出る 所・音楽の 一覧に 1つも 出ない・店の ランクと 追いつきの 上限は 前の まま', async () => {
   const o = await probe(false);
-  assert.ok(o.top <= 150, String(o.top));
+  assert.ok(o.top <= 154, String(o.top)); // 第4部 第3章 第4幕（第148回）まで
   assert.ok([18, 19].includes(o.shop[0]) && o.shop[1] === 18, String(o.shop)); // 19 は 第4部の おわり（c14d）の 品が 入ると
   assert.deepEqual({ ...o, top: 0, shop: 0 }, { dex: 0, monsters: 0, friends: 0, items: 0, abilities: 0, tables: 0, tracks: 0, pools: 0, breed: 0, sources: 0, shop: 0, top: 0, get: true });
 });
@@ -85,3 +85,13 @@ test('幕を 開けた 時: ぜんぶ 出る・店は ランク 20・追いつ�
 });
 
 test('今の 旗: 幕は まだ 閉じて いる（開ける のは メイン。開けたら この 行を なおす）', () => assert.equal(PART5_C15A_OPEN, false));
+
+test('閉じて いる 間は、今までの 地図に 第5部の 物が 1つも ない（第4部を クリアした 家族が 谷の村を 歩いても、何も 出ない）', async () => {
+  if (PART5_C15A_OPEN) return;
+  const { MAPS } = await import('../public/js/shared/maps/index.js');
+  for (const m of Object.values(MAPS)) {
+    if (/^c15/.test(m.id)) continue;
+    const got = [m.npcs, m.triggers, m.actions, m.warps, m.gates, m.chests].flatMap((l) => l || []).filter((o) => /c15[a-d]/.test(JSON.stringify(o)));
+    assert.deepEqual(got, [], m.id);
+  }
+});

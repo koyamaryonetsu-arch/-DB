@@ -3,6 +3,7 @@ import { el } from './dom.js';
 import { paintRare } from './rarity.js';
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
+import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
 import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
@@ -24,6 +25,8 @@ import { ensureVariantId } from '../../shared/data/variants.js';
 import { setWide10a } from '../c10a-view.js';
 
 const TYPE_MS = 28;
+// おぼえて ある 絵（1まいを 使いまわす canvas）を、画面に 置く ための 写し
+const copyOf = (src, w) => { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; c.getContext('2d').drawImage(src, 0, 0); c.style.width = `${w}px`; c.style.height = `${w * src.height / src.width}px`; return c; };
 
 // 第150回: まわりの 何も ない 所を 切った 絵（卵など。1まい だけ 見せる 時に まん中へ）
 function trimmed(im) {
@@ -217,7 +220,7 @@ export class ScriptPlayer {
       case 'sfx':
         g.audio.sfx(a[0]);
         return null;
-      case 'wait': return wait(a[0]);
+      case 'wait': if (a[1]) this.closeDialog(); return wait(a[0]); // ['wait', ms, true] … 文の まども しまって 待つ（どちらも ボタンで 飛ばない）
       case 'actor':
         g.field.spawnActor(a[0], a[1]);
         return null;
@@ -325,11 +328,19 @@ export class ScriptPlayer {
     return this.dlg;
   }
 
+  // 家族の 一品（じぶんのが いちばん はじめ）
+  ourDishes() {
+    const id = this.game.me?.id;
+    return (this.game.chars || []).filter((c) => c?.dish).sort((a, b) => (b.id === id) - (a.id === id)).map((c) => c.dish);
+  }
+
   // なかまに なりたそうな モンスター（'npc:<みため>' … 人の すがた。水がめに うつる 女王 など）
   showMon(sp) {
     this.monBox?.remove();
     this.monBox = null;
     if (!sp) return;
+    // 第148回: 大皿の 大きな 絵（'platter:<だん 0〜4>'。render/dish-art.js）
+    if (sp.startsWith('platter:')) { this.monBox = el('div', { class: 'win mon-pop' }, copyOf(platterCanvas(Number(sp.slice(8)), 320, this.ourDishes()), Math.min(320, innerWidth * 0.8))); document.getElementById('ui').append(this.monBox); return; }
     ensureVariantId(sp); // 第117回: 色ちがい（'v_gold_…'）は ここで 作る
     const src = sp.startsWith('npc:c15_') ? trimmed(npcSprite(sp.slice(4), 'down', 0)) : sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
     if (!src) return;
@@ -525,14 +536,14 @@ export class ScriptPlayer {
 }
 
 // ───── エンディングの ふりかえり（第5章 Step 9。data/story-castle-top.js の PART1_ROLL）─────
-// lines: [['h', 見出し] | ['t', 文] | ['s']]。星空の 上を 下から 上へ ゆっくり ながれる。
+// lines: [['h', 見出し] | ['t', 文] | ['d', 一品（料理の 絵）] | ['s']]。dawn: true … 夜明けの 空（第148回）。星空の 上を 下から 上へ ゆっくり ながれる。
 // タップ（決定）で 3ばいの はやさ。さいごに end（「第1部 完」）と sub を 出して おわる
 const ROLL_PX_PER_S = 34;
 ScriptPlayer.prototype.roll = function roll(o, msg) {
   const g = this.game;
   this.closeDialog();
   const fx = document.getElementById('fx');
-  const box = el('div', { class: 'roll' });
+  const box = el('div', { class: `roll${o.dawn ? ' dawn' : ''}` });
   const sky = el('div', { class: 'roll-sky' });
   for (let i = 0; i < 46; i++) {
     const st = el('i', { class: 'roll-star' });
@@ -544,6 +555,7 @@ ScriptPlayer.prototype.roll = function roll(o, msg) {
   const col = el('div', { class: 'roll-col' });
   for (const [kind, text] of o.lines || []) {
     if (kind === 's') col.append(el('div', { class: 'roll-gap' }));
+    else if (kind === 'd') col.append(el('div', { class: 'roll-d' }, copyOf(dishCanvas(text, 120), 120)));
     else col.append(el('div', { class: kind === 'h' ? 'roll-h' : 'roll-t', text: this.fill(text || '', msg) }));
   }
   const end = el('div', { class: 'roll-end' }, el('div', { class: 'e1', text: this.fill(o.end || '', msg) }), el('div', { class: 'e2', text: this.fill(o.sub || '', msg) }));

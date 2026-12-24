@@ -92,16 +92,15 @@ function guardOf(b, c, cmd) {
   if (a.target === 'ally') return b.get(cmd.target)?.alive ? [cmd.target] : [];
   return b.aliveAllies().map((x) => x.id);
 }
-// この 行動で 返せるか（オート・シミュレーターも つかう）
-function answers(b, c, cmd) {
-  const st = b.c14c;
+// この 行動で 返せるか（オート・シミュレーターも つかう）。st … { kind, who }（第4幕の 大きなほしがり battle-c14d.js も 同じ 見わけ）
+export function answers(b, c, cmd, st = b.c14c) {
   if (!cmd) return false;
   if (st.kind === 'look') return guardOf(b, c, cmd).length > 0;
   if (st.kind === 'blame') return guardOf(b, c, cmd).includes(st.who);
   if (st.kind === 'hide') return isWide(cmd, c);
   return isBright(cmd);
 }
-const someoneAnswers = (b, me) => b.queue.some((q) => q.id !== me && q.cmd && b.get(q.id)?.side === 'ally' && answers(b, b.get(q.id), q.cmd));
+export const someoneAnswers = (b, me, st = b.c14c) => b.queue.some((q) => q.id !== me && q.cmd && b.get(q.id)?.side === 'ally' && answers(b, b.get(q.id), q.cmd, st));
 
 // ───────────── はじめ（battle-c9b.js の setupC9b から）─────────────
 export function setupC14c(b, lines) {
@@ -302,19 +301,21 @@ export function c14cPlan(b, c, decide) {
   const st = b.c14c;
   if (!st) return undefined;
   if (c.side !== 'ally' || b.c9Inner || c.status?.rift || c.status?.prison || !asking(b)) return null;
-  const cmd = base(b, c, decide);
-  if (careCmd(b, cmd) || answers(b, c, cmd) || someoneAnswers(b, c.id)) return cmd;
-  const g = body14c(b);
+  return replyCmd(b, c, base(b, c, decide), st, body14c(b));
+}
+// 返す 行動（cmd … ふだんの 行動。もう 返せる・だれかが 返す・急いで 助ける 時は その まま）
+export function replyCmd(b, c, cmd, st, g) {
+  if (careCmd(b, cmd) || answers(b, c, cmd, st) || someoneAnswers(b, c.id, st)) return cmd;
   if (st.kind === 'look') return { type: 'defend' };
   if (st.kind === 'blame') return c.id === st.who ? { type: 'defend' } : b.get(st.who)?.ready || b.queue.some((q) => q.id === st.who) ? cmd : guardCmd(b, c, st.who) || cmd;
-  if (st.kind === 'hide') return wideCmd(b, c) || { type: 'attack', target: g.id }; // 広い 技が ない 人は なぐる（knocks 回）
+  if (st.kind === 'hide') return wideCmd(b, c, g) || { type: 'attack', target: g.id }; // 広い 技が ない 人は なぐる（knocks 回）
   return brightCmd(b, c, g) || cmd;
 }
 const usable = (b, c, id, t) => { const a = ABILITIES[id]; return a && !a.noAuto && !c.autoOff?.includes(id) && b.validate(c, { type: 'ability', id, target: t }).ok; };
 const cheap = (list) => list.sort((x, y) => (ABILITIES[x].mp || 0) - (ABILITIES[y].mp || 0))[0];
 const HITS = new Set(['phys', 'magic']);
-export function wideCmd(b, c) {
-  const g = body14c(b), id = cheap((c.abilities || []).filter((x) => WIDE.has(ABILITIES[x]?.target) && HITS.has(prim(ABILITIES[x]).type) && usable(b, c, x, g.id)));
+export function wideCmd(b, c, g = body14c(b)) {
+  const id = cheap((c.abilities || []).filter((x) => WIDE.has(ABILITIES[x]?.target) && HITS.has(prim(ABILITIES[x]).type) && usable(b, c, x, g.id)));
   return id ? { type: 'ability', id, target: g.id } : null;
 }
 export function brightCmd(b, c, g = body14c(b)) {
@@ -333,12 +334,13 @@ const careCmd = (b, cmd) => {
   const a = abOf(cmd);
   return ((a && CARE_NOW.has(prim(a).type)) || cmd?.type === 'item') && (b.allies.some((x) => !x.alive && !x.fled) || b.allies.some((x) => x.alive && x.hp / x.maxHp <= 0.25));
 };
-function base(b, c, decide) {
+export function base(b, c, decide) {
   b.c9Inner = true;
   try { return decide(b, c); } finally { b.c9Inner = false; }
 }
 // しくみの 用が あるか（シミュレーターの「知って いる 人」: 合体技より 先に 返す）
-export const needs14c = (b, c) => { const k = asking(b); return !!k && !someoneAnswers(b, c.id) && (k !== 'blame' || b.c14c.who === c.id); };
+export const needs14c = (b, c) => !!asking(b) && needsReply(b, c, b.c14c);
+export const needsReply = (b, c, st) => !someoneAnswers(b, c.id, st) && (st.kind !== 'blame' || st.who === c.id);
 
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
 // c14cKind（look・hide・dark・blame）・ask14c（返し方を 待って いる 1）・ok14c（返せた 1）・who14c（指さされた 人の id）・knock14c（あと 何回 なぐるか）・relax14c（すきだらけ）・down14c（弱った すがた）
@@ -347,6 +349,7 @@ export function c14cPub(c, b = c?._b14c) {
   if (!st || c.id !== st.body) return {};
   return {
     c14cKind: st.kind, ask14c: st.ask && !st.ok && !st.won ? 1 : 0, ok14c: st.ask && st.ok && !st.won ? 1 : 0, who14c: st.won ? '' : st.who || '',
-    knock14c: st.kind === 'hide' && st.ask && !st.ok ? st.knocks : 0, relax14c: st.relax && !st.won ? 1 : 0, down14c: st.won ? 1 : 0, hoshiWeak: !!st.won, // hoshiWeak … 曲（client/audio-scene.js）
+    knock14c: st.kind === 'hide' && st.ask && !st.ok ? st.knocks : 0, relax14c: st.relax && !st.won ? 1 : 0, down14c: st.won ? 1 : 0,
+    ...(st.won ? { hoshiWeak: true } : {}), // 曲（client/audio-scene.js の hoshiWeakOn … 子どもの ふしだけ）
   };
 }
