@@ -1,6 +1,7 @@
 // 第4部 第3章 第2幕 B班: 豆の木・屋敷の 魔物 6しゅの 自分だけの 技（m14_bn〜ck）・大ガチョウ（m14o_〜）・ガリガン（m14d_〜）の えんしゅつ
 // （絵だけ。しくみは skfx-m4.js と おなじ … 主役〈体・道具〉が 見える 形。敵が 使う 時は 的が 味方の いる 下の はし・出どころが その 魔物の 体）
 // ・景色: 雲まで のびる 豆の木（m5mameki）・大きな 台所（m5daidoko）・だんろの 広間（m5hiroma）
+// ・大ガチョウは 雲の 上の 門の 前で 戦うので、景色は 豆の木（戦いの 背景と 同じ。技の たびに 台所に かわらない ように）
 // ・ガリガンの「手に取る」は 物ごとに ちがう 絵（m14d_take_nabe・_saji・_mame。shared/battle-c14b.js が ev.fxAs で わたす）
 // ・目に 安全に: 画面 いっぱいの 白い 光は 出さない
 import {
@@ -125,33 +126,33 @@ export const M5 = {
   }],
 
   // ───────────── 大ガチョウ ─────────────
-  m14o_peck: ['bigpeck', 'orange', { bg: 'm5daidoko', h: 420, len: 1140, r: 34, bits: 'm5hane', bc: '#ffffff' }, {
+  m14o_peck: ['bigpeck', 'orange', { bg: 'm5mameki', h: 420, len: 1140, r: 34, bits: 'm5hane', bc: '#ffffff' }, {
     u(x, t, c) { bg(x, t, c); },
     f(x, t, c) { const p = c.C, [ax, ay] = from(c, 128, 40), b = Math.atan2(p.y - ay, p.x - ax || 1); for (let i = 0; i < 3; i++) { const h = c.hit - 200 + i * 100, u = easeIn(seg(t, h - 110, h)), v = seg(t, h, h + 90); if (u <= 0 || (v >= 1 && i < 2)) continue; const k = lerp(0.35, 0.9, u) - v * 0.3, a = i < 2 ? 1 - v : 1 - seg(t, c.hit + 120, c.hit + 300); P(x, 'm5kuchi', lerp(ax, p.x, k), lerp(ay, p.y - 4, k), 66, { r: b, a }); if (v > 0) tw(x, p.x + (i - 1) * 12, p.y - 6, 22 * (1 - v), '#fff4c0', 1 - v, i); } impact(x, t, c, imp(c)); for (let i = 0; i < 6; i++) { const w = seg(t, c.hit, c.hit + 620 + i * 30); if (w > 0 && w < 1) P(x, 'm5hane', p.x + (hash(i) - 0.5) * 90 * easeOut(w), p.y - 10 + w * 34 + sin(w * 8 + i) * 5, 13, { a: 1 - w, r: w * 5 + i }); } },
   }],
-  m14o_sit: ['bigsit', 'white', { bg: 'm5daidoko', h: 560, len: 1320, r: 42, bits: 'm5hane', bc: '#ffffff', dust: '#f0e0c8' }, {
+  m14o_sit: ['bigsit', 'white', { bg: 'm5mameki', h: 560, len: 1320, r: 42, bits: 'm5hane', bc: '#ffffff', dust: '#f0e0c8' }, {
     u(x, t, c) { bg(x, t, c); },
     f(x, t, c) { const p = c.C, u = easeIn(seg(t, 230, c.hit)), v = seg(t, c.hit + 160, c.hit + 420), s = seg(t, 80, c.hit); fill(x, `E${p.x} ${p.y + 20} ${8 + s * 42} ${3 + s * 8}`, '#180a10', 0.45 * s * (1 - v)); if (u > 0 && v < 1) { const sq = sin(seg(t, c.hit, c.hit + 220) * PI); P(x, 'm5oshiri', p.x, lerp(-60, p.y - 14, u) + sq * 9 - v * 50, 104, { a: 1 - v ** 2, sx: 1 + sq * 0.2, sy: 1 - sq * 0.28, r: sin(t / 70) * 0.05 * (1 - u) }); if (u < 1) speed(x, p.x, lerp(-60, p.y - 14, u) - 30, 0, 1, 5, 0.8); } impact(x, t, c, imp(c)); for (let i = 0; i < 2; i++) { const w = seg(t, c.hit + i * 70, c.hit + 520 + i * 70); if (w > 0 && w < 1) ring(x, p.x, p.y + 20, 16 + easeOut(w) * 90, '#fff0d8', 1 - w, { sy: 0.3 }); } },
   }],
-  m14o_flap: ['wildflap', 'wind', { bg: 'm5daidoko', h: 560, len: 1360, r: 32, bits: 'm5hane', bc: '#ffffff' }, {
+  m14o_flap: ['wildflap', 'wind', { bg: 'm5mameki', h: 560, len: 1360, r: 32, bits: 'm5hane', bc: '#ffffff' }, {
     u(x, t, c) { bg(x, t, c); },
     f(x, t, c) { const f = fin(t, c), A = from(c, 128, 56); for (let i = 0; i < 22; i++) { const v = ((t - 100) / 460 + hash(i)) % 1, a = seg(t, 100, 260) * f; const y = 20 + hash(i * 3) * 118, s = i % 2 ? 1 : -1; line(x, `M${A[0] + s * (14 + v * 130)} ${lerp(A[1], y, v)}Q${A[0] + s * (34 + v * 140)} ${lerp(A[1], y, v) - 6} ${A[0] + s * (52 + v * 140)} ${lerp(A[1], y, v) + 2}`, i % 3 ? '#e8fff6' : '#8ae0c0', 2.2, sin(v * PI) * a); } for (let i = 0; i < 7; i++) { const u = seg(t, 200 + i * 50, c.hit + 80 + i * 45), v = seg(t, c.hit + 80 + i * 45, c.hit + 420 + i * 45), T = c.T[i % c.T.length], n = ['m5isu', 'm5yunomi', 'm4ohsaji'][i % 3]; if (u <= 0 || v >= 1) continue; const [px, py] = v ? [T.x + (i % 2 ? 1 : -1) * v * 40, T.y - sin(v * PI) * 26] : arc([A[0] + (i - 3) * 26, A[1] - 34], [T.x + (i - 3) * 6, T.y], u, 30); P(x, n, px, py, 34, { r: (u + v) * 8 * (i % 2 ? 1 : -1), a: 1 - v ** 2 }); } for (let i = 0; i < 12; i++) { const w = (t / 900 + hash(i * 5)) % 1; P(x, 'm5hane', hash(i) * 270 - 7 + sin(w * 7 + i) * 12, 20 + w * 120, 13, { a: sin(w * PI) * f, r: w * 6 + i }); } impact(x, t, c, imp(c)); },
   }],
-  m14o_honk: ['loudhonk', 'gold', { bg: 'm5daidoko', h: 520, len: 1320, r: 32, bits: 'star', bc: '#fff0a0', o: ['downarrow'], oc: '#ffe0a0' }, {
+  m14o_honk: ['loudhonk', 'gold', { bg: 'm5mameki', h: 520, len: 1320, r: 32, bits: 'star', bc: '#fff0a0', o: ['downarrow'], oc: '#ffe0a0' }, {
     u(x, t, c) { bg(x, t, c); },
     f(x, t, c) { const f = fin(t, c), [ax, ay] = from(c, 128, 40); for (const s0 of [120, 420]) for (let i = 0; i < 4; i++) { const u = seg(t, s0 + i * 60, s0 + 480 + i * 60); if (u <= 0 || u >= 1) continue; const R = 14 + easeOut(u) * 150; let d = ''; for (let j = 0; j <= 20; j++) { const b = PI * (0.02 + 0.96 * j / 20), q = R + (j % 2 ? 6 : -6); d += `${j ? 'L' : 'M'}${ax + cos(b) * q} ${ay + sin(b) * q * 0.75}`; } line(x, d, i % 2 ? '#ffd84a' : '#ff8a2a', 4 * (1 - u) + 1, (1 - u) * f); } for (const [i, s0] of [[0, 120], [1, 420]]) { const q = seg(t, s0, s0 + 420); if (q > 0 && q < 1) P(x, 'bang', ax + (i ? 52 : -52), ay - 8 - q * 10, 34 * pop(t, s0, 140), { a: 1 - q ** 3, c: '#ffe04a', r: i ? 0.3 : -0.3 }); } impact(x, t, c, imp(c)); mark(x, t, c); },
   }],
   // おしりを ふりふり（前ぶれ）
-  m14o_shake: ['buttshake', 'gold', { bg: 'm5daidoko', h: 560, len: 1400 }, {
+  m14o_shake: ['buttshake', 'gold', { bg: 'm5mameki', h: 560, len: 1400 }, {
     u(x, t, c) { bg(x, t, c); glow(x, 128, 116, 60, '#ffe08a', 0.5 * fin(t, c)); },
     f(x, t, c) { const f = fin(t, c), b = sin(t / 82), up = easeOut(seg(t, 60, 300)); P(x, 'm5oshiri', 128 + b * 16, lerp(170, 108, up), 92, { a: f, r: b * 0.16, sx: 1 + Math.abs(b) * 0.05 }); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) line(x, `M${128 + s * (58 + i * 9) + b * 6} ${92 - i * 4}Q${128 + s * (66 + i * 9) + b * 6} 108 ${128 + s * (58 + i * 9) + b * 6} ${122 + i * 4}`, '#ffffff', 2.4 - i * 0.6, f * up * (b * s > 0 ? 1 : 0.25)); const g = seg(t, 500, 1000); for (let i = 0; i < 6; i++) tw(x, 128 + cos(i * 1.05 + t / 400) * 58, 110 + sin(i * 1.05 + t / 400) * 26, 10 + sin(t / 90 + i) * 4, '#ffe04a', g * f, i); [0, 1, 2].forEach((i) => { const v = (t / 700 + i / 3) % 1; P(x, 'note', 60 + i * 68, 74 - v * 30, 13, { a: sin(v * PI) * f, c: '#ffc04a', r: sin(v * 9) * 0.3 }); }); },
   }],
   // ぽこんっ。金の卵
-  m14o_lay: ['goldenegg', 'gold', { bg: 'm5daidoko', h: 520, len: 1440 }, {
+  m14o_lay: ['goldenegg', 'gold', { bg: 'm5mameki', h: 520, len: 1440 }, {
     u(x, t, c) { bg(x, t, c); const f = fin(t, c), k = seg(t, 380, 620); if (k > 0) { rays(x, 128, 100, 110, '#fff0a0', 0.65 * k * f, { r: t / 1900, n: 16 }); glow(x, 128, 100, 56, '#ffd84a', 0.8 * k * f); } },
     f(x, t, c) { const f = fin(t, c), u = seg(t, 160, 420), v = seg(t, 420, 700), py = u < 1 ? lerp(40, 106, easeIn(u)) : 106 - Math.abs(sin(v * PI * 2)) * 20 * (1 - v); if (t < 420) P(x, 'm5oshiri', 128, lerp(20, 34, seg(t, 40, 160)) - seg(t, 260, 420) * 60, 84, { a: 1 - seg(t, 320, 420), sy: 1 - sin(seg(t, 80, 200) * PI) * 0.2 }); if (u > 0) { const sq = sin(seg(t, 420, 540) * PI); fill(x, 'E128 128 24 5', '#3a1c08', 0.4 * f); P(x, 'm5tamago', 128, py, 60, { a: f, sx: 1 + sq * 0.2, sy: 1 - sq * 0.2, r: v > 0 ? sin(t / 110) * 0.12 * (1 - seg(t, 700, 1100) * 0.4) : 0 }); } for (let i = 0; i < 8; i++) { const w = (t / 760 + i / 8) % 1; if (t > 520) tw(x, 128 + cos(i * 0.8) * (34 + w * 26), 98 + sin(i * 0.8) * (26 + w * 14), 13 * sin(w * PI), i % 2 ? '#ffffff' : '#ffe04a', f, i); } },
   }],
-  m14o_piyo: ['chicknoise', 'gold', { bg: 'm5daidoko', mini: true, h: 440, r: 20, bits: 'star', bc: '#fff0a0' }, {
+  m14o_piyo: ['chicknoise', 'gold', { bg: 'm5mameki', mini: true, h: 440, r: 20, bits: 'star', bc: '#fff0a0' }, {
     u(x, t, c) { bg(x, t, c, 0.7); },
     f(x, t, c) { const f = fin(t, c), [ax, ay] = from(c, 200, 80); for (let i = 0; i < 3; i++) for (const s of [-1, 1]) line(x, `M${ax + s * (20 + i * 7)} ${ay - 14 - i * 3}Q${ax + s * (27 + i * 8)} ${ay} ${ax + s * (20 + i * 7)} ${ay + 14 + i * 3}`, '#fff0a0', 2.4, f * (0.4 + sin(t / 40 + i) * 0.5)); for (let i = 0; i < 12; i++) { const u = seg(t, 120 + i * 40, 600 + i * 40); if (u > 0 && u < 1) P(x, 'note', lerp(ax, 12 + i * 21, easeOut(u)), lerp(ay, c.C.y, u) - sin(u * PI) * 22, 14, { a: 1 - u ** 3, c: i % 2 ? '#ffe04a' : '#ff9a3a', r: sin(u * 12 + i) * 0.4 }); } impact(x, t, c, imp(c)); },
   }],

@@ -6,6 +6,7 @@
 import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
 
+// .beat … 目もりに 合わせて 押す 遊び（太鼓・まとあて）: 文が 短くても 帯を 細く しない・目もりは 太く
 const CSS = `
 .qs-hud { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 3.6em); transform: translateX(-50%); z-index: 6; pointer-events: none; padding: 0.35em 0.8em 0.4em; min-width: 11em; max-width: min(92vw, 26em); text-align: center; }
 .qs-hud .qt { display: flex; justify-content: space-between; gap: 1em; font-size: 0.85em; color: var(--gold, #ffd86a); }
@@ -16,6 +17,8 @@ const CSS = `
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
+.qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
+.qs-hud.beat .qb { height: 1.1em; }
 body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
 `;
 function css() {
@@ -102,6 +105,7 @@ function drawHud(f, v) {
   set(v.n, h.n || '');
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
+  v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
   if (h.g !== undefined) {
     v.fill.style.width = `${Math.round(Math.max(0, Math.min(1, h.g)) * 100)}%`;
     v.fill.style.background = h.c || '#ffd86a';

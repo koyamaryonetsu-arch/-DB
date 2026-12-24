@@ -69,6 +69,8 @@ export function objective14b(has) {
   if (has(C14B.fair)) return songObjective(has);
   return has(C14B.start) ? C14B_OBJ.start : C14B_OBJ.go;
 }
+// しるしと いっしょに、目標の 文も しずかに 直す（場面の とちゅうで 切れても、もどった 時の 目標・地図の 印が 正しい）
+const mark = (k) => [['flag', C14B[k]], ['call', (run) => { const c = run.owner.char; c.objective = objective14b((f) => !!c.flags?.[f]); }]];
 const objStep = () => ['call', async (run) => { await run.runSteps([['objective', objective14b((f) => !!run.owner.char.flags?.[f])]]); }];
 
 // ───── 時を こえる（砂の うず → 切りかえ。だいほんに 出て いる みんなで）─────
@@ -104,7 +106,7 @@ function startScene() {
     ['bgm', C14B_TRACKS.title],
     ['chapter', '第3章　わけあう日', C14B_TITLE.act],
     ['bgm', null],
-    ['flag', C14B.start], ['sync'],
+    ...mark('start'), ['sync'],
     ...shift(PAST, BP.land, 'up', true),
     ...fairScene(),
   ];
@@ -150,7 +152,7 @@ function fairScene() {
     ...S(OW, 'そしたら、みんなで歌うの。\nわけあう日の歌。…知ってる？'),
     ...S(SP, '水を一口。パンを半分こ。\n…そこまでなら。'),
     ...S(OW, 'じゃあ、続き、集めてきて！\n四つの国の子が、一つずつ、知ってるよ。'),
-    ['flag', C14B.fair], ['sync'],
+    ...mark('fair'), ['sync'],
     ['remove', 'ow'], ['hideNpc', 'c14b_owan', false],
     ['look'],
     ...S(NO, 'ここは、五十年前だ。\nここでしたことは、今に残る。…よく見ておこう。'),
@@ -176,15 +178,22 @@ const cartIn = (i) => {
 };
 // 大皿（台の タイル）: 山もり → 半分 → から → なくなる。場面の 間だけの しるし（maps/c14b.js の gates）
 const dish = (n) => [['flag', C14B_MARK[n]], ['sync']];
+const CART_SEATS = [[18.5, 18.2, 'right'], [17.1, 18.2, 'right'], [16.6, 17.4, 'right'], [15.7, 18.2, 'right'], [15.2, 17.4, 'right'], [14.3, 18.2, 'right']];
 const HALF_OFF = [['unflag', C14B_MARK.eve], ['unflag', C14B_MARK.half], ['unflag', C14B_MARK.bare], ['unflag', C14B_MARK.gone]];
 function emptyScene() {
   const C = TP.child, B = TP.big;
   const table = ['look', B.x + 1, B.y + 0.5];
   const carts = ['look', 21.5, 12.2];
   return [
+    ['fade', 'out'],
+    ...HALF_OFF, ['sync'], // とちゅうで 切れた 時の しるしが のこって いても、山盛りの 昼から
+    // 大皿の 左に ならぶ（話した 向きに よって、仲間の 列が 子や 大皿を かくさない ように）
+    ['teleport', PAST, 18.5, 17.6, 'right'],
+    ['followSeats', CART_SEATS],
     ['look', C.x + 0.5, C.y],
     ['hideNpc', 'c14b_owan'],
     ...kid('ow', C.x + 1.6, C.y + 0.3, 'warau'),
+    ['fade', 'in'],
     ...N('四人の子に教わった歌を、\n順番に、歌った。'),
     ...S(SP, '♪　水をひとくち\n♪　パンを半分こ'),
     ...S(NO, '♪　明かりを一つ\n♪　風が運ぶよ'),
@@ -297,6 +306,7 @@ function beanSteps() {
     ...S(OW, '…植えたら、増えるかな。'),
     ['fade', 'out'],
     ['remove', 'ow'],
+    ['followSeats'],
     ['teleport', FOOT, P.x + 0.5, P.y + 0.5, 'up'],
     ...kid('ow', R.x + 1, R.y + 1.9, '', 'up'),
     ['look', R.x + 1, R.y + 1],
@@ -306,7 +316,7 @@ function beanSteps() {
     ['wait', 900],
     ['sfx', 'rumble'], ['shake'],
     ['move', 'ow', [[R.x + 3, R.y + 3.6]], { speed: 6, keepDir: true }],
-    ['flag', C14B_MARK.dusk], ['flag', C14B.empty], ...HALF_OFF, ['sync'],
+    ['flag', C14B_MARK.dusk], ...mark('empty'), ...HALF_OFF, ['sync'],
     ['sfx', 'c14b_grow'], ['hideNpc', 'c14b_trunk_new'],
     ...['c14b_grow_1', 'c14b_grow_2', 'c14b_grow_3', 'c14b_grow_4', 'c14b_grow_5', 'c14b_stalk_new'].flatMap((q) => [['actor', 'bean', { sprite: q, x: R.x + 1, y: R.y + 0.4, dir: 'down', shadow: false }], ['wait', 170]]),
     ['remove', 'bean'], ['hideNpc', 'c14b_trunk_new', false], ['flash'],
@@ -350,7 +360,7 @@ function gooseScene(first) {
     ...S('大ガチョウ', '…あんたたち、旦那さまを、\n笑いに来たんじゃ、ないんだね？'),
     ...S(SP, 'お話ししに来たの。'),
     ...S('大ガチョウ', 'なら、お入り。\n…くつの雲は、はらっとくれよ。'),
-    ['flag', C14B.goose], ['sync'],
+    ...mark('goose'), ['sync'],
     ['sfx', 'door'],
     objStep(),
     ['look'],
@@ -409,7 +419,7 @@ function giantScene(first) {
     ...S(GG, '…なあ。下の、ちっこいの。\nまだ、いるか。'),
     ...S(SP, 'うん。お皿の、番をしてる。'),
     ...S(GG, 'なら、早く、行ってやれ。\n…一人の晩めしは、まずい。'),
-    ['flag', C14B.giant], ['sync'],
+    ...mark('giant'), ['sync'],
     ['fade', 'out'],
     ...vowSteps(),
   ];
@@ -490,7 +500,7 @@ function vowSteps() {
     ...S(OW, 'ここなら、一番、よく見えるでしょ。'),
     ['wait', 900],
     ...S(OW, '…走らなくても、いいからね。'),
-    ['flag', C14B.vow],
+    ...mark('vow'),
     ['sfx', 'spell'],
     ['call', (run) => run.runSteps([['timeShift', 'in', run.everyone.map((m) => m.id), 'present']])],
     ...S(OW, 'いってらっしゃい。'),
@@ -506,6 +516,7 @@ function nowSteps() {
   const W = TP.wet, B = TP.big;
   const W8 = FOOT_POS14B.watch, R = FOOT_POS14B.root[0]; // 谷の おくの 大木
   return [
+    ['unflag', C14B_MARK.back], ['sync'], // とちゅうで 切れた 時の しるし（大皿は まだ もどって いない）
     ['teleport', NOW, TP.feastSpot.x + 0.5, TP.feastSpot.y + 0.5, 'up'],
     ['followSeats', SEATS],
     ['night', false],
@@ -715,6 +726,9 @@ export function c14bScripts(open, OLD = {}) {
   // 台と 大皿の 子: 物語の 場面の 時だけ、いっしょに いる 家族 みんなで
   out.c14a_big.storyIf = (x) => open && x.flag(C14B_NEED);
   out.c14b_big.storyIf = () => true;
+  // 行き来だけは、リーダーが もう むこうに いても できる（後から 来た 人・残った 人が 閉じこめられない）
+  out.c14a_big.splitIf = (x) => open && x.flag(C14B.start);
+  out.c14b_big.splitIf = () => true;
   out.c14b_owan.storyIf = (x) => x.flag(C14B.song) && !x.flag(C14B.empty);
   return out;
 }

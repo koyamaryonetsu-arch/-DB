@@ -88,6 +88,8 @@ const water = {
 // ═════════════ パン ═════════════
 export const B_BASKET = at(P.oven);
 export const B_GOAL = 6, B_HOT = 6500, B_REACH = 3.6;
+// 落とす たびに、次の パンは 少しずつ さめて いる（1回に 1.5びょう・+7.5びょう まで。小さい 子でも 遠くの 人まで 歩いて 届く。風車と 同じ 考え）
+export const bHot = (st) => B_HOT + Math.min(7500, (st.drop || 0) * 1500);
 // 手を あげる 人（近く → 遠く。食卓の まわりの 通り道）
 export const B_FOLK = [{ x: 18, y: 16 }, { x: 25, y: 16 }, { x: 28, y: 11 }, { x: 22, y: 23 }, { x: 13, y: 22 }, { x: 29, y: 22 }, { x: 20, y: 10 }, { x: 17, y: 24 }].map(at);
 const bread = {
@@ -102,10 +104,11 @@ const bread = {
       h.t -= dt; h.lock = Math.max(0, h.lock - dt);
       if (!h.lock) { // 家族に 手わたし（冷める）
         const to = k.parts.find((q) => q !== s && dist(q, s) < 0.8 && !st.hold.has(q.id));
-        if (to) { st.hold.delete(sid); st.hold.set(to.id, { t: B_HOT, lock: 1500 }); k.sfx('item'); k.pop(to.x, to.y, `${nameOf(to)}、パス！`, 900); continue; }
+        if (to) { st.hold.delete(sid); st.hold.set(to.id, { t: bHot(st), lock: 1500 }); k.sfx('item'); k.pop(to.x, to.y, `${nameOf(to)}、パス！`, 900); continue; }
       }
       if (h.t <= 0) {
         st.hold.delete(sid);
+        st.drop = (st.drop || 0) + 1;
         st.rat = { x: s.x, y: s.y, t: 2200 };
         k.sfx('fire'); k.pop(s.x, s.y, 'あちちっ！', 1000);
         k.say('パンが、はねて落ちた！\n…ネズミが、おいしそうに、もらっていった');
@@ -132,7 +135,7 @@ const bread = {
       return true;
     }
     if (!pick([B_BASKET], s, p, 1.6) || st.n + st.fly.length + st.hold.size >= B_GOAL + 2) return false;
-    st.hold.set(s.id, { t: B_HOT, lock: 900 });
+    st.hold.set(s.id, { t: bHot(st), lock: 900 });
     k.sfx('item'); k.pop(s.x, s.y, 'あつっ！', 800);
     return true;
   },
@@ -146,7 +149,7 @@ const bread = {
   },
   hud(st, s) {
     const n = `${st.n}/${B_GOAL}`, h = st.hold.get(s?.id);
-    if (h) { const a = st.ask.map((q) => B_FOLK[q.i]).sort((x, y) => dist(x, s) - dist(y, s))[0], d = a && dist(a, s); return { t: '熱々のパン', n, g: h.t / B_HOT, c: h.t < 2200 ? '#ff5a3a' : '#ffc04a', s: d <= B_REACH ? '今だ！　投げろ！' : `${a ? arrowTo(s, a) : ''}　手をあげている人の近くへ` }; }
+    if (h) { const a = st.ask.map((q) => B_FOLK[q.i]).sort((x, y) => dist(x, s) - dist(y, s))[0], d = a && dist(a, s); return { t: '熱々のパン', n, g: Math.min(1, h.t / bHot(st)), c: h.t < 2200 ? '#ff5a3a' : '#ffc04a', s: d <= B_REACH ? '今だ！　投げろ！' : `${a ? arrowTo(s, a) : ''}　手をあげている人の近くへ` }; }
     return { t: 'パンの、投げわたし', n, s: `${s ? arrowTo(s, B_BASKET) : ''}　かごから、パンを取ろう` };
   },
 };

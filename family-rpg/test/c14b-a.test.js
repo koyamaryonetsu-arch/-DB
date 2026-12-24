@@ -28,7 +28,7 @@ import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { OBJECTIVE_TARGETS, liveTargets } from '../public/js/shared/data/quest-targets.js';
-import { W_WELL, W_JUG, B_BASKET, B_FOLK, B_GOAL, L_TORCH, L_LAMPS, M_MILLS, FAIR_GAMES, STALLS } from '../public/js/shared/world/qv-scenes-c14b.js';
+import { W_WELL, W_JUG, B_BASKET, B_FOLK, B_GOAL, B_HOT, bHot, L_TORCH, L_LAMPS, M_MILLS, FAIR_GAMES, STALLS } from '../public/js/shared/world/qv-scenes-c14b.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C9A_PAINTERS } from '../public/js/client/render/tiles-c9a.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
@@ -280,6 +280,7 @@ test('四つの 遊び: 走って 水を こぼしても・パンを 落とし�
   assert.equal(game(world, c).st.bread.hold.size, 1);
   await step(world, bots, 150);
   assert.ok(game(world, c).st.bread.hold.size === 0 && game(world, c).st.bread.n === 0);
+  assert.ok(bHot({}) === B_HOT && bHot(game(world, c).st.bread) > B_HOT && bHot({ drop: 99 }) === B_HOT + 7500, '落とすと、次の パンは 少し 長く 持てる');
   await HANDS.bread(world, bots, b2, c);
   assert.ok(c.flags[C14B_VERSE.bread]);
   // 屋台（連打）
@@ -366,6 +367,55 @@ test('通し（ひとり）: 空の 台 → 祭り → 歌 → 空の 荷車 →
   assert.equal(bot.s.map, C14B_NOW);
   const mine = Object.keys(c.flags).filter((f) => f.startsWith('c14b'));
   assert.ok(mine.length <= 20, `フラグ ${mine.length}: ${mine}`);
+});
+
+// ───── 7の つづき ─────
+test('家族 2人: リーダーが もう 50年前に いても、後から 来た 人は 自分で 行ける・残った 人は 今へ もどれる（はじまりの 場面だけは リーダーと いっしょ）', async () => {
+  const world = fixedWorld(14635);
+  const A = await player(world, 'パパ', C14B.fair), B = await player(world, 'ママ');
+  joinParty(world, A.bot, B.bot);
+  const big = { x: TOWN_POS14A.big.x, y: TOWN_POS14A.big.y + 1 };
+  await place(A.bot, TOWN, 10, 21, 'up', { bots: [B.bot] }); await place(B.bot, C14B_NOW, 21, 18, 'up', { bots: [A.bot] });
+  await touch(B.bot, big, 0, { bots: [A.bot] });
+  assert.ok(B.bot.s.map === TOWN && !B.c.flags[C14B.start], '後から 行ける（しるしは つかない）');
+  await place(A.bot, C14B_NOW, 21, 26, 'up', { bots: [B.bot] });
+  await touch(B.bot, big, 0, { bots: [A.bot] });
+  assert.equal(B.bot.s.map, C14B_NOW, '1人でも もどれる');
+  // まだ はじまって いない 時は、リーダーと いっしょに
+  delete A.c.flags[C14B.start]; delete A.c.flags[C14B.fair];
+  await place(A.bot, TOWN, 10, 21, 'up', { bots: [B.bot] });
+  await touch(B.bot, big, 0, { bots: [A.bot] });
+  assert.ok(B.bot.s.map === C14B_NOW && !A.c.flags[C14B.start] && B.bot.msgs.some((m) => m.t === 'toast' && m.text.includes('リーダーのパパと一緒に')));
+});
+
+test('場面の とちゅうで 切れても、もどった 時の 目標の 文が しるしと 合う・大皿の とちゅうの しるしは つぎに 始める 時に 消える', async () => {
+  const cut = async (upto, extra, go, n) => { // n回めの「つぎへ」で 切れる
+    const world = fixedWorld(14640 + n);
+    const { bot, c } = await player(world, 'ソラ', upto, extra);
+    const h0 = world.handle.bind(world), o = { max: 600 };
+    let k = 0, on = false, dead = false;
+    world.handle = (s, m, conn) => { if (dead) return; if (on && m.t === 'ack' && ++k === n) { dead = true; world.leaveWorld(bot.s); return; } h0(s, m, conn); };
+    await go(bot, o, () => { on = true; });
+    return dead ? c : null;
+  };
+  const P = HOUSE_POS14B[1];
+  let cuts = 0;
+  for (const [upto, extra, go] of [
+    [null, [], async (b, o, arm) => { await place(b, C14B_NOW, 21, 17, 'up', o); arm(); b.send({ t: 'interact', kind: 'tile', x: TOWN_POS14A.big.x, y: TOWN_POS14A.big.y + 1 }); await play(b, o); }],
+    [C14B.song, [], async (b, o, arm) => { await place(b, TOWN, 21, 17, 'up', o); arm(); await talkTo(b, TOWN, 'c14b_owan', 0, o); }],
+    [C14B.goose, GROW, async (b, o, arm) => { await place(b, C14B_MAP.house2, 13, P.scene.y + 1, 'up', o); arm(); await stepOn(b, 13, P.scene.y, o); }],
+  ]) for (let n = 1; n < 12; n++) {
+    const c = await cut(upto, extra, go, n);
+    if (!c) break;
+    cuts++;
+    if (!c.flags[C14B.act2]) assert.equal(c.objective, objective14b((f) => !!c.flags[f]), `${upto} ${n}`);
+  }
+  assert.ok(cuts >= 12, `${cuts}`);
+  const flags = Object.fromEntries([...UP(C14B.song), C14B_MARK.gone, C14B_MARK.eve].map((f) => [f, true]));
+  const first = flat(c14bScripts(true, {}).c14b_owan(ctx(flags))).findIndex((e) => e[0] === 'sync');
+  assert.ok(first >= 0 && first < 6, 'はじめに 消す');
+  // 約束の あとで 切れて、昼の 祭りの 子に 話しても おかしな 文に ならない
+  for (const f of C14B_LINE) assert.ok(!JSON.stringify(c14bScripts(true, {}).c14b_owan(ctx(Object.fromEntries(UP(f).map((q) => [q, true]))))).includes('undefined'), f);
 });
 
 // ───── 8 ─────
