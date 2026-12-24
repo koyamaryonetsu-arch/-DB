@@ -51,6 +51,8 @@ export const SCENE_OF = {
 const ANIM = { flampon0: [2, 640], ftableice0: [2, 900], frooton0: [2, 900], ilampon0: [2, 640], iovenon0: [2, 520], itableem0: [2, 640], irooton0: [2, 900], ylamp0: [2, 660], blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
+// 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
+const WALLY = /^(froot|iroot|idoor|iword|ifossil)/, OPEN = /^(froot|iroot)on/;
 const FLIPS = /^(fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
@@ -211,7 +213,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     if (e.done === 2) return;
     const a = ANIM[e.k], k = a ? e.k.replace(/0$/, Math.floor(now / a[1]) % a[0]) : e.k, X = e.x * TS - camX, Y = e.y * TS - camY, { P } = e;
     if (X + P.w * e.s < 0 || X - P.w * e.s > vw || Y - P.h * e.s > vh || Y + 8 < 0 || !A.has(k)) return;
-    objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : e.y, draw: () => {
+    objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : OPEN.test(e.k) ? e.y - 0.6 : e.y, draw: () => {
       const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [lean, low] = bend(e, folk, now);
       ctx.save(); ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); ctx.restore();
     } });
@@ -346,7 +348,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c16rock: { tile: T.C16B_CLIFF, v: 64, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 64, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 64, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
@@ -358,6 +360,7 @@ const VERT = `
   up15 *= low15;
   vec3 transformed = b15 + vec3(aSide.x + lean15 * up15, 0.0, 0.0) + uUp * up15;
   transformed += normalize(cameraPosition - b15) * uPull;
+  if (w15 <= 0.0 && aLay.y > 0.0) { vec3 q15 = cameraPosition - transformed; transformed += q15 * (aLay.y * up15 - aLay.x) / length(q15); }
 `;
 export class Scene3D {
   constructor(THREE, UP, pull) { this.THREE = THREE; this.UP = UP; this.pull = pull; this.now = { value: 0 }; this.folk = { value: Array.from({ length: 8 }, () => new THREE.Vector3()) }; }
@@ -396,6 +399,7 @@ export class Scene3D {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aBase', new THREE.Float32BufferAttribute(base, 4)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 4)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);
+    L.forEach((e, i) => { if (WALLY.test(e.k)) for (let k = 0; k < 4; k++) this.lay.array.set(OPEN.test(e.k) ? [0.5, 0.65] : [0, 0.4], (i * 4 + k) * 2); });
     L.forEach((e, i) => { if (e.flat) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); });
     this.mat = this.material(A); this.ver = A.ver; this.set = A;
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; group.add(this.mesh); materials.push(this.mat);

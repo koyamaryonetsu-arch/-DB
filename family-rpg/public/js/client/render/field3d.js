@@ -1337,9 +1337,9 @@ export const STAIR_N = 3, STAIR_UP_H = 0.56, STAIR_DOWN_D = 0.5;
 export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の てまえの ふちの 明るさ・穴の ふちの はば と 明るさ
 // 第5部の 地図の 外（big … 4×4マスで つながる もようを 1まいに）
 function outsideTile(o) {
-  if (!o.big) return tileCanvas(o.tile, o.v, 0, 0);
+  if (!o.big) return tileCanvas(o.tile, o.v, 0, o.m || 0);
   const c = document.createElement('canvas'), n = o.big; c.width = c.height = n * 16; const g = c.getContext('2d');
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, (y << 2) | x, 0, 0), x * 16, y * 16);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, (y << 2) | x, 0, o.m || 0), x * 16, y * 16);
   return c;
 }
 // フィールドの 下に しいて ある「そとの 海」の 高さ
