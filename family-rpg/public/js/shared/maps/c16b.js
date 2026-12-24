@@ -45,7 +45,7 @@ function buildHall() {
   for (const d of P.south) warp(m, d, C16B_MAP.river, RIVER_POS16B.northIn, 'down');
   chests(m, HALL_CHESTS16B, C16B_CHEST_IDS.slice(4), C16B_CHESTS);
   trig(m, 'c16b_boss_event', P.scene, after(C16B.cross, C16B.act2));
-  gate(m, P.root, TB.ROOT, TB.ROOT_ON, C16B_MARK.root);
+  gate(m, P.root, TB.HALL, TB.ROOT_ON, C16B_MARK.root);
   trig(m, 'c16b_x_root', P.root, after(C16B.act2));
   m.npcs.push(npc('c16b_doro', 'ドロドン', [28, 18], 'mon:c16b_dorodon~calm', 'c16b_x_doro', { dir: 'left', big: true, show: after(C16B.act2) }));
   return m;

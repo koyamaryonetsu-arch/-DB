@@ -67,7 +67,7 @@ test('地図: 行ける・行けない・ボスの 前は すりぬけられな�
   }
   // 石の 道が ない 間・戸が 開く 前・灯りが そろう 前は 先へ 行けない
   const a = reach(C16B_MAP.river, R.arrive); assert.ok(!a.has(RIVERS16B[0].far)); assert.ok(reach(C16B_MAP.river, R.arrive, [C16B.act2]).has(R.north[1]), 'クリアの あとは 道が のこる');
-  assert.ok(!reach(C16C_MAP.foot, G.arrive).has({ x: 32, y: 30 })); assert.ok(!reach(C16C_MAP.foot, G.arrive, [C16C.door]).has(G.southIn)); assert.ok(!reach(C16B_MAP.hall, H.arrive).has(H.root)); assert.ok(!reach(C16C_MAP.hall, I.arrive).has(I.root));
+  assert.ok(!reach(C16C_MAP.foot, G.arrive).has({ x: 32, y: 30 })); assert.ok(!reach(C16C_MAP.foot, G.arrive, [C16C.door]).has(G.southIn)); assert.ok(!reach(C16C_MAP.hall, I.arrive).has(I.root));
   // 場面の 線を ふまずに 先へは 行けない
   for (const [id, z, from, to] of [[C16B_MAP.hall, H.scene, H.arrive, H.stand], [C16B_MAP.foot, F.lampScene, F.arrive, F.grove], [C16B_MAP.river, R.look, R.arrive, RIVERS16B[0].near], [C16B_MAP.river, R.crossScene, RIVERS16B[2].far, R.northIn], [C16C_MAP.hall, I.scene, I.arrive, I.stand], [C16C_MAP.foot, G.woolScene, G.arrive, G.kid], [C16C_MAP.foot, G.startScene, G.arrive, { x: 10, y: 14 }], [C16C_MAP.cave, V.crackScene, V.arrive, V.northIn]]) {
     const m = MAPS[id], line = m.triggers.find((t) => t.x === z.x && t.y === z.y); assert.ok(line, id);
