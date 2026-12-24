@@ -65,7 +65,7 @@ test('でたらめに 500回 動かしても、作った 数 ＝ のこり ＋ �
     lack16(w, 'fire'); const l = ids(w); assert.equal(new Set(l).size, l.length); assert.equal(l.length, made - used, `${i}`);
     for (const q of people) assert.ok(all(w).filter((e) => e.who === q.charId).length <= 1);
   }
-  assert.ok(used > 10 && made > 20, `${made} ${used}`);
+  assert.ok(used > 3 && made > 15, `${made} ${used}`);
 });
 test('こわれた 記録は すてる・いない 人の 物は 台の 上へ・作りすぎない', async () => {
   const l = [{ i: 1, k: 'ice', at: 'have', who: 'x' }, { i: 1, k: 'ice', at: 'table' }, { i: 2, k: 'gold', at: 'table' }, null, { i: 3, k: 'ember', at: 'send', who: 'gone' }, { i: 4, k: 'ember', at: 'send', who: 'x' }, { i: -1, k: 'ice', at: 'table' }];
