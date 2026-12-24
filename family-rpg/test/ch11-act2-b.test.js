@@ -853,7 +853,7 @@ test('がめん: 上の 窓（スピカの思い出・天人・前触れ／番�
   // コマンドの 行き先（battle.js → c8r → c9a → c9b → c11b）
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.ok(/case 'c11bcall':[^\n]*return c8rCmdPick\(this, a, it\.value\)/.test(route), 'battle.js の 行き先');
-  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の 並びは そのまま');
+  assert.ok(/case 'c10bring': case 'c10cmove':(?: case '\w+':)* return c8rCmdPick/.test(route), '前の 行の 並びは そのまま');
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) assert.ok(readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').includes("value === 'c11bcall'"), f);
   assert.ok(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8').includes("if (value === 'c11bcall') return c11bCmdPick(scene, a, value);"));
   // 曲の ピンチ（スピカの 思い出 あと 1）

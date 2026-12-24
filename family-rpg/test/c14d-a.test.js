@@ -19,7 +19,7 @@ import { C13_KINGDOMS } from '../public/js/shared/maps/c13-flags.js';
 import { C13D_LINE, C13D_NEED, C13D_ACT0 } from '../public/js/shared/maps/c13d-flags.js';
 import { STORY_STEPS, SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { ch14Tables } from '../public/js/shared/data/story-c14.js';
-import { applyCh14d, c14dScripts, objective14d, C14D_OBJ, C14D_OBJ_ALL, LAST_LINE14D, ARRIVE_KEYS, CH14D_STORY_SCRIPTS } from '../public/js/shared/data/story-c14d.js';
+import { applyCh14d, c14dScripts, objective14d, C14D_OBJ, C14D_OBJ_ALL, LAST_LINE14D, c14dStaleObjective, ARRIVE_KEYS, CH14D_STORY_SCRIPTS } from '../public/js/shared/data/story-c14d.js';
 import { GUEST_PLAY, GUEST_TALK, GUEST_WRAP, INVITE_LEFT, INVITE_DONE } from '../public/js/shared/data/story-c14d-guests.js';
 import { BOOKS14D } from '../public/js/shared/data/story-c14d-deep.js';
 import { PARTY_TALK_14D } from '../public/js/shared/data/story-c14d-folk.js';
@@ -314,4 +314,43 @@ test('スタッフロールの とちゅうで 閉じても、ごほうび（お
   assert.equal(c.gold, gold + 40000); assert.ok(c.vehicles.includes('c14d_plate_ship'));
   assert.equal(c.objective, C14D_OBJ.act4);
   assert.deepEqual(SCRIPTS.c14d_party_event(ctx(c.flags)), []);
+});
+
+test('場面の とちゅうで 切れて 目標だけ 古い 人は、なおす と 分かる。幕が 閉じて いる 間・まだ 始めて いない 人・ほかの 目標は さわらない', () => {
+  const c = (objective, ...l) => ({ objective, flags: Object.fromEntries(l.map((f) => [f, true])) });
+  const upTo = [C14D.start, C14D.invite, C14D.prep, C14D.dish, C14D.deep];
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.deep, ...upTo, C14D.big), true), true, 'しるしだけ 進んだ');
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.big, ...upTo, C14D.big), true), false, '合って いる');
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.deep, ...upTo, C14D.big), false), false, '幕が 閉じて いる');
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.go), true), false, 'まだ 始めて いない');
+  assert.equal(c14dStaleObjective(c('ほかの 目標', ...upTo), true), false, 'ほかの 話の 目標');
+  assert.equal(c14dStaleObjective({}, true), false);
+});
+
+test('ボスに 勝ってから 第4部の 終わりまで、谷の 村の よりみちの 声かけは 来ない。終わった あとは、つぎに 入った 時に 今までどおり 来る', async () => {
+  const { qvMove, dawnHush } = await import('../public/js/shared/world/quests-v2.js');
+  const { qvFlag } = await import('../public/js/shared/data/quests-v2.js');
+  // 村に 入りなおして、少し 待つ → 声を かけられたか（だれでも よい）
+  const enter = async (flags) => {
+    const w = fixedWorld(14870), { bot, c } = await player(w, 'ソラ', flags);
+    const go = async () => {
+      w.placeSession(bot.s, C14D_NOW, 25.5, 20.5, 'up', true);
+      Object.assign(bot.s, { qvAt: null, qvPend: null, invuln: 0 });
+      qvMove(w, bot.s);
+      for (let i = 0; i < 12; i++) { await step(w, [bot], 10); await quiet(w, [bot]); qvMove(w, bot.s); }
+      return ['a6', 'a9', 'a11'].some((id) => c.flags[qvFlag.met(id)] || c.flags[qvFlag.on(id)]);
+    };
+    return { c, go };
+  };
+  assert.ok(await (await enter([...upTo('deep'), ...FIVE])).go(), 'ボスの 前は 今までどおり');
+  for (const l of [[...upTo('deep'), C14D_MARK.won], [...upTo('big'), C14D_MARK.fest], upTo('party')]) {
+    const { c, go } = await enter([...l, ...FIVE]);
+    assert.equal(await go(), !PART4_C14D_OPEN, l.at(-1));
+    if (!PART4_C14D_OPEN) continue;
+    for (const f of [C14D.big, C14D.party, C14D.act4, C14D.clear]) c.flags[f] = true;
+    assert.ok(await go(), '終わった あとは 来る（消えて なくならない）');
+  }
+  // 幕が 閉じて いる 間・ほかの 町は かわらない
+  const c = { flags: { [C14D.big]: true } };
+  assert.deepEqual([dawnHush(c, C14D_NOW, true), dawnHush(c, C14D_NOW, false), dawnHush(c, 'c13a_town', true), dawnHush({ flags: {} }, C14D_NOW, true)], [true, false, false, false]);
 });

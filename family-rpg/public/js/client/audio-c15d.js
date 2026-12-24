@@ -97,13 +97,13 @@ const kingSec = (prog, { mel, flute, bass = '1:3! 1:3 5:2 1:4 8:4', log = '0:2 2
 const c15dKing = {
   bpm: 138, bar: 16, reverb: 0.36, fill: 0, night: {},
   parts: [
-    { i: 'brass', v: 0.15, role: 'lead' },
+    { i: 'brass', v: 0.17, role: 'lead' },
     { i: 'bass', v: 0.16, role: 'bass' },
-    { i: 'marimba', v: 0.09, role: 'harmony', minIntensity: 0, pan: 0.26 },
-    { i: 'choir', v: 0.105, role: 'harmony', minIntensity: 0, pan: -0.12 },
-    { i: 'wood_flute', v: 0.172, role: 'harmony', minIntensity: 0, pan: 0 },
+    { i: 'marimba', v: 0.07, role: 'harmony', minIntensity: 0, pan: 0.26 },
+    { i: 'choir', v: 0.092, role: 'harmony', minIntensity: 0, pan: -0.12 },
+    { i: 'wood_flute', v: 0.186, role: 'harmony', minIntensity: 0, pan: 0 },
+    { drums: true, v: 0.37, minIntensity: 0 },
     { drums: true, v: 0.42, minIntensity: 0 },
-    { drums: true, v: 0.55, minIntensity: 0 },
   ],
   sections: {
     // ずしーん、ずしーん
@@ -165,15 +165,15 @@ const RUNLOG = '0:2 1:1? 2:1? 3:2? 2:2? 0:2 1:1? 2:1? 4:2? 2:2?';
 const c15dRun = {
   bpm: 132, bar: 16, reverb: 0.46, fill: 0, night: {},
   parts: [
-    { i: 'wood_flute', v: 0.17, role: 'lead' },
+    { i: 'wood_flute', v: 0.19, role: 'lead' },
     { i: 'bass', v: 0.135, role: 'bass' },
-    { i: 'marimba', v: 0.12, role: 'harmony', minIntensity: 0, pan: 0.22 },
+    { i: 'marimba', v: 0.1, role: 'harmony', minIntensity: 0, pan: 0.22 },
     { i: 'choir', v: 0.088, role: 'harmony', minIntensity: 0, pan: -0.1 },
     // 朝日（きらっと ひらく 和音）
     { i: 'brass', v: 0.05, role: 'harmony', minIntensity: 0, pan: 0.1 },
     { i: 'bell', v: 0.2, role: 'harmony', minIntensity: 0, pan: 0 },
     { drums: true, v: 0.29, minIntensity: 0 },
-    { drums: true, v: 0.5, minIntensity: 0 },
+    { drums: true, v: 0.4, minIntensity: 0 },
   ],
   sections: {
     dawn: { bpm: 80, ch: runSec(RN.dawn, { flute: RUN_DAWN, bass: '1:16?', log: ['r:8 2:4? 3:4?', 'r:16'], choir: drone(RN.dawn, 50), big: 'dk:2? dk:2? r:12' }) },

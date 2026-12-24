@@ -675,7 +675,7 @@ test('がめん: 画面の 上の 窓・うき石の 窓（3つの 石と だれ
   assert.equal(refreshInfo(sc4), false);
   // コマンドの 行き先（battle.js → c8r → c9a → c9b）: 第2幕の「水の音を鳴らす」も とどく
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
-  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"));
+  assert.ok(/case 'c10bring': case 'c10cmove':(?: case '\w+':)* return c8rCmdPick/.test(route));
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) {
     const s = readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8');
     assert.ok(s.includes("value === 'c10bring' || value === 'c10cmove'"), f);

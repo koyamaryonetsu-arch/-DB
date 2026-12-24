@@ -32,6 +32,8 @@ import { grantEgg } from './eggs.js';
 import { grantPrizeMonster } from './prizes-r50.js';
 import { colorMon } from '../data/variants.js';
 import { questMarks } from '../data/quest-targets.js';
+import { PART4_C14D_OPEN, C14D } from '../maps/c14d-flags.js';
+import { C14D_NOW, C14D_MARK } from '../maps/c14d-names.js';
 
 // ───────────── 町の わく ─────────────
 const inRect = (x, y, [rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
@@ -151,7 +153,11 @@ function mainHere(s, q) {
 }
 // その 場所の 出会いの うち、この 入り方で 来て よい もの（表の じゅん）
 const meetsAt = (s, pid) => QV_MEET.filter((q) => q.place === pid && !(s.qvSkip || []).includes(q.id));
+// 第4部 第3章 第4幕: ボスに 勝ってから 第4部の 終わりまでは、谷の 村の 声かけを 出さない（夜明けの 場面の 直前に 入らない ように）
+//   しるしは 何も かえない（終わった あと、つぎに 村に 入った 時から 今までどおり 来る）
+export const dawnHush = (c, pid, open = PART4_C14D_OPEN) => open && pid === C14D_NOW && !!(c.flags?.[C14D.big] || c.flags?.[C14D_MARK.won]) && !c.flags?.[C14D.act4];
 function tryMeet(world, s) {
+  if (dawnHush(s.char, s.qvPend)) { s.qvPend = null; return false; }
   const list = meetsAt(s, s.qvPend);
   if (!list.length) { s.qvPend = null; return false; }
   if (!qvCalm(world, s)) return false;
