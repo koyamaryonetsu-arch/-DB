@@ -190,7 +190,7 @@ async function startServer(password, config = null) {
   });
   let out = '';
   await new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('server did not start')), 8000);
+    const t = setTimeout(() => reject(new Error('server did not start')), 30000);
     proc.stdout.on('data', (d) => {
       out += String(d);
       if (out.includes('動きました')) {

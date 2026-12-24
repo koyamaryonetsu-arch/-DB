@@ -19,6 +19,7 @@ const CSS = `
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
+.qs-hud.tight { font-size: 0.83em; }
 .qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
 .qs-hud.beat .qb { height: 1.1em; }
 body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
@@ -114,6 +115,7 @@ function drawHud(f, v) {
     v.t = el('span'); v.n = el('span'); v.l = el('div', { class: 'ql' }); v.fill = el('i'); v.good = el('b'); v.bar = el('div', { class: 'qb' }, v.good, v.fill);
     v.box = el('div', { class: 'win qs-hud' }, el('div', { class: 'qt' }, v.t, v.n), v.l, v.bar);
     document.getElementById('ui').append(v.box);
+    v.fitKey = '';
     // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）
     const pr = innerWidth <= 640 && f.game.hud?.party?.getBoundingClientRect();
     v.box.style.top = pr?.height ? `${Math.round(pr.bottom) + 4}px` : '';
@@ -124,6 +126,14 @@ function drawHud(f, v) {
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
   v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
+  // せまい 画面: 長い 文が 右上の 地図・時計に かかる 時だけ、字を 少し 小さく
+  const key = `${h.t}|${h.n}|${h.l || h.s}`;
+  if (innerWidth <= 640 && key !== v.fitKey) {
+    v.fitKey = key;
+    v.box.classList.remove('tight');
+    const a = v.box.getBoundingClientRect(), hit = (e) => { const r = e?.getBoundingClientRect(); return !!r?.width && a.right > r.left && a.bottom > r.top && a.top < r.bottom; };
+    v.box.classList.toggle('tight', hit(f.game.hud?.mapBox) || hit(f.game.hud?.clock?.el));
+  }
   if (h.g !== undefined) {
     v.fill.style.width = `${Math.round(Math.max(0, Math.min(1, h.g)) * 100)}%`;
     v.fill.style.background = h.c || '#ffd86a';
