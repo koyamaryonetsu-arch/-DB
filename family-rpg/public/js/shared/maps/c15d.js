@@ -80,7 +80,7 @@ function buildBone() {
 }
 
 // ───── 谷の 奥 ─────
-const DEEP = { D: T.C15D_DCLIFF, k: T.C15D_SLATE, t: T.C15D_STRAW, n: T.C15D_NESTRIM, o: T.C15D_POND, G: T.C15D_GLOW, b: T.C15D_BONES, K: T.C15D_TUSK, H: T.C15D_HIDE, l: T.C15D_LAMP, c: T.C15D_SLATE, F: T.C15D_FILL };
+const DEEP = { D: T.C15D_DCLIFF, k: T.C15D_SLATE, t: T.C15D_STRAW, n: T.C15D_NESTRIM, o: T.C15D_POND, G: T.C15D_GLOW, b: T.C15D_BONES, E: T.C15D_FEMUR, K: T.C15D_TUSK, H: T.C15D_HIDE, l: T.C15D_LAMP, c: T.C15D_SLATE, F: T.C15D_FILL };
 function buildDeep() {
   const P = DEEP_POS15D, N = P.nest;
   const m = base(C15D_MAP.deep, C15D_DEEP_NAME, DEEP_ROWS15D, DEEP, {

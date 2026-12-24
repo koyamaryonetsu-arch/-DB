@@ -141,7 +141,7 @@ const roadScene = () => [
   ...N('ずしん。\n足元の小石がはねた。'),
   ...STEP(), ['wait', 500],
   ...S(NO, 'かくれろ。\n…骨のかげだ！'),
-  ['look', 27, B.lane + 3], king(48, B.lane, 'left'), ['sfx', 'c15_stomp'],
+  ['look', 27, B.lane - 2.4], king(48, B.lane, 'left'), ['sfx', 'c15_stomp'],
   ['move', 'king', [[36, B.lane]], { speed: 5 }], ...STEP(), ['move', 'king', [[27, B.lane]], { speed: 5 }], ...STEP(),
   ...N('王だ。\n森の木より高い所に頭がある。'),
   king(27, B.lane, 'left', 'sniff'), ['wait', 900],
@@ -189,7 +189,7 @@ const nestScene = () => {
     ['look', E.iron[0].x, E.iron[0].y], ['wait', 600],
     ...S(CZ, '…あの。床の横に、足跡が。\n四角い、足跡です。'),
     ...S(NO, 'ヤドロックの所で見たのと、同じだ。\n…だれか、ここへ来たんだな。'),
-    ['look', n.x - 4, n.y + 7], ['wait', 400],
+    ['look', n.x - 8, n.y + 9], ['wait', 400],
     ...N('床のそばに太い骨が何本も\n落ちている。柱みたいな骨だ。'),
     ...S(NO, 'みんなで持てば、立てられそうだな。\n…覚えておこう。'),
     ['look'], ['wait', 300],
@@ -239,7 +239,7 @@ const packScene = (first) => [
 const KG = [31, E.nest.y + 7.4], BD = [21.6, 28.4], EG = [23.4, 29.4];
 const TALL = ['look', 27, 17.2], LOWC = ['look', 25.4, 20.6]; // 立った 王の 顔まで / 頭を 下げた 王と 卵
 const NOSE = [20.9, 21.9]; // 頭を 下げた 王の 鼻の すぐ 前
-const kingStage = () => [['fade', 'out'], ['guestHide', true], ['teleport', DEEP, 24, 26, 'up'], TALL, king(...KG, 'left'), bd(...BD, 'up'), put('eg', 'c15d_egg_item', ...EG), ['fade', 'in']];
+const kingStage = () => [['fade', 'out'], ['guestHide', true], ['teleport', DEEP, 24, 26, 'up'], TALL, king(...KG, 'left'), bd(...BD, 'up'), put('eg', 'c15d_egg_item', ...EG), put('f2', 'c15d_fish', E.fish.x - 1.4, E.fish.y + 0.9), ['fade', 'in']]; // f2 … 増えた 魚
 const kingScene = (first) => [
   ['bgm', null], ...kingStage(),
   ...(first ? [
@@ -301,7 +301,7 @@ const returnScene = (again) => [
   ...S(NO, '太鼓が無くても、分かるもんだな。'),
   ['item', 'star_shard', 15], ['item', 'silver_shard', 15],
   ...mark(C15D_MARK.kneel), ...mark(C15D.king), objStep(),
-  ['fade', 'out'], ...['king', 'bd', 'eg', 'fs'].map((k) => ['remove', k]), ['guestHide', false], ['look'], ['fade', 'in'],
+  ['fade', 'out'], ...['king', 'bd', 'eg', 'fs', 'f2'].map((k) => ['remove', k]), ['guestHide', false], ['look'], ['fade', 'in'],
   ['bgm', 'resume'],
 ];
 

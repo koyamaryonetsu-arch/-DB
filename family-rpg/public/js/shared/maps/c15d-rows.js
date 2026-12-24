@@ -86,6 +86,7 @@ export const DEEP_ROWS15D = (() => {
   fill(g, P.nest.x - 5, P.nest.y - 3, P.nest.x + 4, P.nest.y - 3, 'n'); fill(g, P.nest.x - 6, P.nest.y - 3, P.nest.x - 6, P.nest.y + 2, 'n'); fill(g, P.nest.x + 5, P.nest.y - 3, P.nest.x + 5, P.nest.y + 2, 'n'); fill(g, P.nest.x - 6, P.nest.y + 3, P.nest.x - 3, P.nest.y + 3, 'n'); fill(g, P.nest.x + 2, P.nest.y + 3, P.nest.x + 5, P.nest.y + 3, 'n');
   put(g, [[6, 19], [8, 15], [42, 20], [41, 23], [9, 29], [39, 29], [18, 37], [29, 37]], 'G'); put(g, [[12, 12], [35, 9], [14, 33], [33, 33]], 'K'); put(g, [[10, 24], [38, 25], [13, 17]], 'b'); put(g, [[20, 40], [27, 40], [14, 21], [36, 19]], 'l');
   for (const [x, y] of [[16, 30], [30, 30]]) { g[y][x] = 'H'; g[y][x + 1] = 'F'; }
+  for (const [x, y] of [[12, 23], [16, 22], [14, 25]]) { g[y][x] = 'E'; g[y][x + 1] = 'F'; } // 柱みたいな 長い 骨（戦いで 立てる 物）
   for (const [x, y] of DEEP_CHESTS15D) g[y][x] = 'c';
   return toRows(g);
 })();
