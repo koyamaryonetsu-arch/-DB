@@ -253,6 +253,8 @@ export const T = {
   C16C_WORD_U: 1828, C16C_WORD_D: 1829, C16C_OVEN: 1830, C16C_OVEN_ON: 1831, C16C_TABLE: 1832, C16C_TABLE_ON: 1833, C16C_ROOT: 1834, C16C_ROOT_ON: 1835,
   // 第5部 第2章 第4幕「燃える氷」1851〜1881（第158回。render/tiles-c16d.js）
   C16D_GROUND: 1851, C16D_MOSS: 1852, C16D_PATH: 1853, C16D_ROOTR: 1854, C16D_ROOTB: 1855, C16D_MEET: 1856, C16D_HALL: 1857, C16D_GEMFLOOR: 1858, C16D_POOL: 1859, C16D_PALE: 1860, C16D_CLIFF: 1861, C16D_WALL: 1862, C16D_SHROOM: 1863, C16D_SHROOMS: 1864, C16D_FERN: 1865, C16D_BELL: 1866, C16D_ROCK: 1867, C16D_GEMR: 1868, C16D_GEMB: 1869, C16D_TWIN: 1870, C16D_PILLAR: 1871, C16D_LAMP: 1872, C16D_LAMP_ON: 1873, C16D_DRUM: 1874, C16D_DRUM_ON: 1875, C16D_HEART1: 1876, C16D_HEART2: 1877, C16D_HEART3: 1878, C16D_DOOR: 1879, C16D_FILL: 1880, C16D_SIGN: 1881,
+  // 第5部 第3章 第1幕「とびらの中」1911〜1937（第159回。render/tiles-c17a.js。1900・1901 は 時の 塔）
+  C17A_GROUND: 1911, C17A_MOSS: 1912, C17A_PATH: 1913, C17A_FLOOR: 1914, C17A_PLATE: 1915, C17A_DENT: 1916, C17A_DEEP: 1917, C17A_LEAVES: 1918, C17A_TREE: 1919, C17A_TRUNK: 1920, C17A_ROCK: 1921, C17A_WORD: 1922, C17A_PILE: 1923, C17A_WATER: 1924, C17A_CLIFF: 1925, C17A_FILL: 1926, C17A_GATE: 1927, C17A_GATE_ON: 1928, C17A_WALL: 1929, C17A_ROOM: 1930, C17A_RUG: 1931, C17A_LINES: 1932, C17A_STONE: 1933, C17A_BASKET: 1934, C17A_LAMP: 1935, C17A_BACK: 1936, C17A_OPEN: 1937,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1534,6 +1536,34 @@ def(T.C16D_HEART3, 'c16d_heart3', { solid: true, talkThrough: true, mapColor: '#
 def(T.C16D_DOOR, 'c16d_door', { solid: true, talkThrough: true, mapColor: '#bcc4d8' }); // 光の 下の とびら（よこ 3マスの まん中）
 def(T.C16D_FILL, 'c16d_fill', { solid: true, talkThrough: true, mapColor: '#414f75' }); // 大きな 物の のこりの マス
 def(T.C16D_SIGN, 'c16d_sign', { solid: true, talkThrough: true, mapColor: '#b0a0c8' }); // 立て札
+// 第5部 第3章 第1幕「とびらの中」（第159回）
+def(T.C17A_GROUND, 'c17a_ground', { mapColor: '#857a62' }); // 鉄の 地面
+def(T.C17A_MOSS, 'c17a_moss', { mapColor: '#86b060' }); // こけ
+def(T.C17A_PATH, 'c17a_path', { mapColor: '#c4bc8c' }); // こけの 道
+def(T.C17A_FLOOR, 'c17a_floor', { mapColor: '#a8b096' }); // 広場の 鉄の 床
+def(T.C17A_PLATE, 'c17a_plate', { mapColor: '#dcecd4' }); // ふむと 鳴る 板
+def(T.C17A_DENT, 'c17a_dent', { mapColor: '#8c947c' }); // 四角い へこみ
+def(T.C17A_DEEP, 'c17a_deep', { mapColor: '#70786a' }); // 特に 深い へこみ
+def(T.C17A_LEAVES, 'c17a_leaves', { mapColor: '#b8d4bc' }); // 落ちた 鉄の 葉（通れる）
+def(T.C17A_TREE, 'c17a_tree', { solid: true, mapColor: '#a05c40' }); // 鉄の 木
+def(T.C17A_TRUNK, 'c17a_trunk', { solid: true, mapColor: '#8a4c38' }); // 太い 幹
+def(T.C17A_ROCK, 'c17a_rock', { solid: true, talkThrough: true, mapColor: '#7c7468' }); // 岩
+def(T.C17A_WORD, 'c17a_word', { solid: true, talkThrough: true, mapColor: '#b0a48c' }); // 字の ほって ある 岩
+def(T.C17A_PILE, 'c17a_pile', { solid: true, mapColor: '#9ccc6c' }); // こけの 山
+def(T.C17A_WATER, 'c17a_water', { solid: true, anim: true, mapColor: '#4c9cac' }); // 割れ目の 水
+def(T.C17A_CLIFF, 'c17a_cliff', { solid: true, mapColor: '#5c6c58' }); // 船の ふち
+def(T.C17A_FILL, 'c17a_fill', { solid: true, talkThrough: true, mapColor: '#857a62' }); // 大きな 物の のこりの マス
+def(T.C17A_GATE, 'c17a_gate', { solid: true, talkThrough: true, mapColor: '#8c9c84' }); // 部屋の 入り口（とじた。よこ3の まん中）
+def(T.C17A_GATE_ON, 'c17a_gate_on', { mapColor: '#ffc878' }); // 部屋の 入り口（あいた。通れる）
+def(T.C17A_WALL, 'c17a_wall', { solid: true, mapColor: '#4c4438' }); // 部屋の かべ
+def(T.C17A_ROOM, 'c17a_room', { mapColor: '#b89468' }); // 部屋の 床
+def(T.C17A_RUG, 'c17a_rug', { mapColor: '#8cb468' }); // こけの 敷物
+def(T.C17A_LINES, 'c17a_lines', { solid: true, talkThrough: true, mapColor: '#d8c49c' }); // 線の ある かべ
+def(T.C17A_STONE, 'c17a_stone', { solid: true, talkThrough: true, mapColor: '#e89c60' }); // 温かい 石
+def(T.C17A_BASKET, 'c17a_basket', { solid: true, mapColor: '#a8c870' }); // こけの かご
+def(T.C17A_LAMP, 'c17a_lamp', { solid: true, talkThrough: true, mapColor: '#ffc46c' }); // だいだい色の 灯り
+def(T.C17A_BACK, 'c17a_back', { solid: true, talkThrough: true, mapColor: '#98a48c' }); // 奥の 戸（よこ3の まん中）
+def(T.C17A_OPEN, 'c17a_open', { mapColor: '#dcdeee' }); // 開いた 大とびら（通れる。よこ3の まん中）
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ
