@@ -1,6 +1,6 @@
 // 第146回 第4部 第3章 第2幕「五つめの国」の 人の 絵（はじめから こまかい 絵 res 8。どうぐは c14a-npc-art.js と おなじ）
 // ※ ネタバレ注意（docs/plan-part4.md の 17）
-//   c14b_fair_1〜12 … 祭りの 人（四つの 国と 谷の 村。はじめから わらって いる）
+//   c14b_fair_1〜12 … 祭りの 人（四つの 国と 谷の 村。はじめから わらって いる）。色ちがいは うしろに b・c（c14b_fair_1b など。ぜんぶで 36人）
 //   c14b_king_water / _bread / _lamp / _wind … 50年前の 4人（5〜7さい。かんむり なし）
 //   c14b_giant_npc（若い）・c14b_giant_old（年より）。うしろに _sara … 大皿を かついだ すがた
 //   どれも <ID>_odoroku / _warau / _sabishii / _gaman、顔は <ID>_face・<ID>_face_<気もち>（40×40）
@@ -146,6 +146,22 @@ const FOLK = {
   c14b_fair_11: { kid: 1, hair: 'black', style: 'bob', fem: 1, hat: 'flower', kind: 'skirt', top: '#e87a94', trim: '#ffffff', apron: '#fff4f0', pose: 'up2', item: 'flag', iris: 'brown' },
   c14b_fair_12: { hair: 'dark', style: 'curly', skin: 2, mus: 1, top: '#b04a7a', low: '#4a3a5a', trim: '#f4c848', vest: '#5a3a7a', pose: 'up1', item: 'tamb', iris: 'gold', scarf: '#f4c848' },
 };
+// 色ちがい（かみ・服・持ち物）: 名前の うしろに b・c（c14b_fair_3b・c14b_fair_3c）。12人 × 3 ＝ 36人に 見える
+const ALT = {
+  1: [{ hair: 'grey', rib: '#e0a030', top: '#7a5a3a', trim: '#f4e0b0', low: '#4a4038', mark: 'wheat', item: 'fish', pose: 'hold', skin: 0 }, { hair: 'silver', hat: 'band', hatC: '#f0ece0', top: '#3a8a7a', trim: '#e8fff4', mark: 'wind', item: 'bun', skin: 2 }],
+  2: [{ hair: 'red', style: 'braid', rib: '#4a90d8', top: '#e08a34', trim: '#fff0c0', mark: 'wheat', apron: '#fff6e0', item: 'loaves', hat: null, iris: 'green' }, { hair: 'gold', style: 'bob', top: '#5ab8a8', trim: '#ffffff', mark: 'wind', apron: '#f4fff8', item: 'bowl', hat: 'kerchief', hatC: '#f0b040', iris: 'blue' }],
+  3: [{ hair: 'black', hat: 'kerchief', hatC: '#4a7ab8', top: '#4a7ab8', trim: '#e8f4ff', apron: '#f0f6ff', item: 'fish', mus: 0, beard: 1, skin: 2 }, { hair: 'red', hat: 'cap', hatC: '#7a9a3a', top: '#8aa84a', trim: '#fff0c0', apron: '#e8d8b0', item: 'tray', skin: 0 }],
+  4: [{ hair: 'black', style: 'bob', top: '#4a9ad8', trim: '#e8f8ff', mark: 'wave', item: 'pinwheel', iris: 'brown' }, { hair: 'gold', style: 'tails', rib: '#e2584a', top: '#d86a8a', trim: '#ffe8f0', mark: 'star', item: 'bun', iris: 'blue' }],
+  5: [{ hair: 'dark', style: 'long', top: '#e0a84a', trim: '#fff0c0', mark: 'wheat', scarf: '#b8543a', item: 'apple', pose: 'up1', iris: 'brown', skin: 1 }, { hair: 'silver', style: 'bun', rib: '#4ab0a0', top: '#a8dcd4', trim: '#ffffff', mark: 'wind', scarf: '#4a9a94', item: 'flag', pose: 'up1', iris: 'grey' }],
+  6: [{ hair: 'silver', rib: '#4a7ab8', top: '#7a9ac8', trim: '#e8f4ff', scarf: '#3a5a8a', item: 'mug', pose: 'side', glass: 0, hat: 'kerchief', hatC: '#5a7ab0' }, { hair: 'grey', rib: '#c84a5a', top: '#8a6a9a', trim: '#f0d8f0', scarf: '#5a4070', item: 'apple', pose: 'side' }],
+  7: [{ hair: 'brown', hatC: '#c8783a', top: '#f0c060', low: '#6a4a30', vest: '#a85a2a', trim: '#fff0c0', scarf: '#e8f0d0', iris: 'brown', skin: 1 }, { hair: 'gold', hatC: '#4a62b0', top: '#90b0e8', low: '#3a4468', vest: '#4a62b0', trim: '#fff4d0', scarf: '#f0d060', iris: 'blue' }],
+  8: [{ hair: 'red', style: 'short', top: '#e8a040', trim: '#fff0c0', mark: 'wheat', low: '#6a4a30', scarf: '#d84a3a', item: 'flag', skin: 0 }, { hair: 'black', style: 'curly', top: '#5a8ad8', trim: '#e8f8ff', mark: 'wave', low: '#4a4a68', scarf: '#ffffff', item: 'apple', skin: 2, iris: 'brown' }],
+  9: [{ hair: 'gold', hatC: '#e0903a', skin: 0, top: '#fff0d8', slv: '#fff0d8', vest: '#c87a34', trim: '#c87a34', low: '#6a5040', item: 'loaves', iris: 'blue' }, { hair: 'brown', hatC: '#4aa890', skin: 1, top: '#e8f4ec', slv: '#e8f4ec', vest: '#4a9a80', trim: '#4a9a80', low: '#4a5a58', item: 'bowl', iris: 'green' }],
+  10: [{ hair: 'black', hatC: '#4a90d0', top: '#d8784a', trim: '#4a90d0', apron: '#fff4e0', item: 'mug', skin: 2 }, { hair: 'red', hatC: '#6aa84a', top: '#a87ab8', trim: '#6aa84a', apron: '#fbf4ff', item: 'apple', style: 'tails', rib: '#6aa84a' }],
+  11: [{ hair: 'red', style: 'tails', rib: '#f0d050', hat: null, top: '#6ab870', trim: '#ffffff', apron: '#f6fff0', item: 'flag', iris: 'green' }, { hair: 'gold', style: 'bob', top: '#8a80d0', trim: '#ffffff', apron: '#f8f6ff', item: 'apple', iris: 'blue' }],
+  12: [{ hair: 'red', skin: 1, top: '#4a8a5a', low: '#5a4a34', trim: '#f4e0a0', vest: '#c89a3a', scarf: '#e86a3a', item: 'mug', iris: 'green' }, { hair: 'black', skin: 0, style: 'short', top: '#4a6ab0', low: '#3a3a50', trim: '#f0f4ff', vest: '#8a3a4a', scarf: '#f0f4ff', iris: 'blue' }],
+};
+for (const [n, l] of Object.entries(ALT)) l.forEach((o, i) => { FOLK[`c14b_fair_${n}${'bc'[i]}`] = { ...FOLK[`c14b_fair_${n}`], ...o }; });
 const KINGS = { // 5〜7さい。服の 色は 今の 王と おなじ
   c14b_king_water: { kid: 1, hair: 'navy', style: 'short', skin: 1, kind: 'robe', top: '#2a5a9a', trim: '#f2c14e', mark: 'wave', pose: 'hold', item: 'boat', iris: 'blue' },
   c14b_king_bread: { kid: 1, hair: 'brown', style: 'short', skin: 1, kind: 'robe', top: '#d8782a', trim: '#f2c14e', mark: 'wheat', pose: 'hold', item: 'bun', w: 1.16, iris: 'brown' },
