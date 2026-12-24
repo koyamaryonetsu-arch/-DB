@@ -30,7 +30,7 @@ const MT_FORM = { bpm: 98, bar: 16, fill: 0, night: {}, form: ['A', 'B', 'C'], l
 
 // ───── c16b_volcano: 火の 山 ─────
 export const VOLCANO5_LEVELS = [0.7, 1]; // 火が 小さい・子どもの 竜の 火が 大きく なった あと
-export const VOLCANO5_LAYERS = [['brass', 'bass', 'wood_flute', 'marimba', 'choir', 'drum'], ['bell', 'drum']];
+export const VOLCANO5_LAYERS = [['brass', 'bass', 'wood_flute', 'marimba', 'choir', 'drum'], ['bell', 'taiko']];
 const VOL_A = ['B4:8! D5:4 F#5:4', 'G5:8 D5:8', 'F#5:8 D5:4 A4:4', 'C#5:12 r:4', 'B4:8! D5:4 F#5:4', 'B5:8 G5:8', 'G5:4 F#5:4 E5:8', 'E5:12 r:4'];
 const VOL_C = ['B4:8! D5:4 F#5:4', 'G5:8 B5:8', 'A5:8 F#5:4 D5:4', 'E5:12 r:4', 'G5:8! A5:4 B5:4', 'C#6:8 A5:8', 'B5:8 D6:4 F#5:4', 'D5:12! r:4'];
 // 小さな 火（ちょん。ちょん。…ぽっ）
