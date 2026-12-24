@@ -33,6 +33,8 @@ import { kingHere } from '../c15d-view.js';
 import { King3D } from './c15d-king.js'; // 第154回: 大あごの王
 import { C15C_WALLS } from './tiles-c15c.js';
 import { C15D_WALLS } from './tiles-c15d.js';
+import { snow3D, snowOf } from './c16a-snow.js';
+import { C16A_WALLS } from './tiles-c16a.js'; // 第156回 第5部 第2章
 import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
 import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
 import { c15Light, Light3D } from './c15-light.js';
@@ -341,7 +343,7 @@ export class Field3D {
       const s = rawSpec(x, y);
       return s && !s.gate ? s.h : null;
     }));
-    const shellTop = (s, x, y) => { if (c15 && s && (C15D_WALLS.has(idAt(x, y)) || C15C_WALLS.has(idAt(x, y)))) return { ...s, top: ['t', idAt(x, y), c15.variant[y * w + x], 128 | c15.mask[y * w + x]] }; if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
+    const shellTop = (s, x, y) => { if (c15 && s && C16A_WALLS.has(idAt(x, y))) { const id = idAt(x, y), v = c15.variant[y * w + x], sd = ['t', id, v, 18]; return { ...s, top: ['t', id, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; } if (c15 && s && (C15D_WALLS.has(idAt(x, y)) || C15C_WALLS.has(idAt(x, y)))) return { ...s, top: ['t', idAt(x, y), c15.variant[y * w + x], 128 | c15.mask[y * w + x]] }; if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
     const spec = (x, y) => {
       const k = y * w + x;
       if (!specs.has(k)) {
@@ -1151,6 +1153,7 @@ export class Field3D {
       const map = this.tex(canvas);
       const mat = sp.material;
       if (mat.map !== map) mat.map = map;
+      if (f.snowMem || mat.userData.snow16) snow3D(mat, canvas, f.snowMem ? snowOf(f, e.key) : null); // 第156回
       const alpha = e.alpha ?? 1;
       if ((alpha < 1) !== mat.transparent) {
         mat.transparent = alpha < 1;
@@ -1334,9 +1337,9 @@ export const STAIR_N = 3, STAIR_UP_H = 0.56, STAIR_DOWN_D = 0.5;
 export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の てまえの ふちの 明るさ・穴の ふちの はば と 明るさ
 // 第5部の 地図の 外（big … 4×4マスで つながる もようを 1まいに）
 function outsideTile(o) {
-  if (!o.big) return tileCanvas(o.tile, o.v, 0, 0);
+  if (!o.big) return tileCanvas(o.tile, o.v, 0, o.m || 0);
   const c = document.createElement('canvas'), n = o.big; c.width = c.height = n * 16; const g = c.getContext('2d');
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, (y << 2) | x, 0, 0), x * 16, y * 16);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, (y << 2) | x, 0, o.m || 0), x * 16, y * 16);
   return c;
 }
 // フィールドの 下に しいて ある「そとの 海」の 高さ

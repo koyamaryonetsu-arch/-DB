@@ -10,7 +10,7 @@ import { FOOT_ROWS16C, FOOT_POS16C, FOOT_CHESTS16C, LAMPS16C, CAVE_ROWS16C, CAVE
 export const C16C_CHESTS = { c16c_b1: { item: 'silver_shard', n: 19 }, c16c_b2: { gold: 30000 }, c16c_b3: { item: 'star_shard', n: 15 }, c16c_b4: { item: 'land_shard', n: 16 }, c16c_b5: { gold: 32000 } };
 const ICES = { W: TC.CLIFF, s: TC.SNOW, p: TC.PATH, T: TC.TREE, r: TC.ROCK, i: TC.SLIDE, B: TC.DRIFT, O: TC.TABLE, K: TC.OVEN, A: TC.LAMP, D: TC.DOOR, R: TC.ROOT, G: TC.ICE, w: TC.WALL, f: TC.FLOOR, h: TC.HALL, I: TC.PILLAR, t: TC.SPIKE, v: TC.POOL, Z: TC.WORD, X: TC.FOSSIL, F: TC.FILL };
 const SAFE = 'safe:c16c';
-const look = { ground: TC.SNOW, outside: 'snow', bg2d: '#b8d4ec' };
+const look = { ground: TC.SNOW, outside: 'c16ice', bg2d: '#b8d4ec' };
 
 function buildFoot() {
   const P = FOOT_POS16C, rows = FOOT_ROWS16C, m = base(C16C_MAP.foot, C16C_FOOT_NAME, rows, ICES, SAFE, { ...look, bgm: C16C_TRACKS.slope });
@@ -33,7 +33,7 @@ function buildFoot() {
   return m;
 }
 function buildCave() {
-  const P = CAVE_POS16C, rows = CAVE_ROWS16C, m = base(C16C_MAP.cave, C16C_CAVE_NAME, rows, ICES, SAFE, { ...look, ground: TC.FLOOR, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
+  const P = CAVE_POS16C, rows = CAVE_ROWS16C, m = base(C16C_MAP.cave, C16C_CAVE_NAME, rows, ICES, SAFE, { ...look, outside: 'c16cave', ground: TC.FLOOR, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
   for (const d of P.south) warp(m, d, C16C_MAP.foot, FOOT_POS16C.southIn, 'up');
   for (const d of P.north) warp(m, d, C16C_MAP.hall, HALL_POS16C.arrive, 'up', after(C16C.cave));
   chests(m, CAVE_CHESTS16C, C16C_CHEST_IDS.slice(2, 4), C16C_CHESTS);
@@ -46,7 +46,7 @@ function buildCave() {
   return m;
 }
 function buildHall() {
-  const P = HALL_POS16C, m = base(C16C_MAP.hall, C16C_HALL_NAME, HALL_ROWS16C, ICES, SAFE, { ...look, ground: TC.HALL, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
+  const P = HALL_POS16C, m = base(C16C_MAP.hall, C16C_HALL_NAME, HALL_ROWS16C, ICES, SAFE, { ...look, outside: 'c16cave', ground: TC.HALL, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
   for (const d of P.south) warp(m, d, C16C_MAP.cave, CAVE_POS16C.northIn, 'down');
   chests(m, HALL_CHESTS16C, C16C_CHEST_IDS.slice(4), C16C_CHESTS);
   trig(m, 'c16c_boss_event', P.scene, after(C16C.cave, C16C.act3));

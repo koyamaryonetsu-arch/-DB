@@ -10,7 +10,7 @@ import { FOOT_ROWS16B, FOOT_POS16B, FOOT_CHESTS16B, RIVER_ROWS16B, RIVER_POS16B,
 export const C16B_CHESTS = { c16b_b1: { item: 'star_shard', n: 15 }, c16b_b2: { gold: 30000 }, c16b_b3: { item: 'silver_shard', n: 19 }, c16b_b4: { item: 'star_sand', n: 16 }, c16b_b5: { gold: 32000 } };
 const ROCKS = { W: TB.CLIFF, k: TB.GROUND, g: TB.GEMFLOOR, h: TB.HALL, '*': TB.FLOWER, p: TB.PATH, C: TB.GEM, c: TB.GEMS, r: TB.ROCK, I: TB.PILLAR, V: TB.VENT, T: TB.TREE, l: TB.LAMP, N: TB.NEST, F: TB.FILL, L: TB.LAVA, O: TB.TABLE, S: TB.SPOT, R: TB.ROOT };
 const SAFE = 'safe:c16b';
-const look = { ground: TB.GROUND, outside: 'c15bone', bg2d: '#3a2028' };
+const look = { ground: TB.GROUND, outside: 'c16rock', bg2d: '#3a2028' };
 
 function buildFoot() {
   const P = FOOT_POS16B, rows = FOOT_ROWS16B, m = base(C16B_MAP.foot, C16B_FOOT_NAME, rows, ROCKS, SAFE, { ...look, bgm: C16B_TRACKS.foot });
@@ -41,7 +41,7 @@ function buildRiver() {
   return m;
 }
 function buildHall() {
-  const P = HALL_POS16B, m = base(C16B_MAP.hall, C16B_HALL_NAME, HALL_ROWS16B, ROCKS, SAFE, { ...look, ground: TB.HALL, bgm: C16B_TRACKS.river });
+  const P = HALL_POS16B, m = base(C16B_MAP.hall, C16B_HALL_NAME, HALL_ROWS16B, ROCKS, SAFE, { ...look, ground: TB.HALL, outside: 'c16hall', bgm: C16B_TRACKS.river });
   for (const d of P.south) warp(m, d, C16B_MAP.river, RIVER_POS16B.northIn, 'down');
   chests(m, HALL_CHESTS16B, C16B_CHEST_IDS.slice(4), C16B_CHESTS);
   trig(m, 'c16b_boss_event', P.scene, after(C16B.cross, C16B.act2));
