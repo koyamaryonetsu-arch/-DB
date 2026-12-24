@@ -422,6 +422,21 @@ export function dosunPhase(phase, enemies = []) {
   if (swarmFlag(e.rest15b)) return 3;
   return Math.min(1, Math.max(0, Math.floor(Number(phase) || 0)));
 }
+// 第1章 第3幕 F班: 船団（c15c_boss）。船長が 時計の 音に おびえて いる 間（戦いの pub tick15c）は だん 2。おり（c15cKind15 'cage'）は HP の だん 0・1
+export function crewPhase(phase, enemies = []) {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c15cKind15);
+  if (!e) return null;
+  if (swarmFlag(e.tick15c)) return 2;
+  return Math.min(1, Math.max(0, Math.floor(Number(phase) || 0)));
+}
+// 第1章 第4幕 F班: 大あごの王（c15d_king。戦いの pub c15dKind15 'king'）… 大口 open15d 2・口に 骨 rest15d 3・ほえた あと roar15d／calm15d 1・はじめ 0（HP の だんは 使わない）
+export function kingPhase(enemies = []) {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c15dKind15 === 'king');
+  if (!e) return null;
+  if (swarmFlag(e.open15d)) return 2;
+  if (swarmFlag(e.rest15d)) return 3;
+  return swarmFlag(e.roar15d) || swarmFlag(e.calm15d) ? 1 : 0;
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -584,6 +599,26 @@ export function backPhase(lt, hasFlag = () => false) {
   try { return hasFlag('c15b_back') ? 2 : 0; } catch { return 0; }
 }
 
+// 第1章 第3幕 F班: 村の 曲（c15c_village）は 太鼓の 合図を おぼえる 前 0.6 → おぼえた 0.8 → お祝いの あと 1 ／ 密林の 曲（c15c_jungle）は 滝の 地図だけ 1 ／ 船団の 曲（c15c_boss）は フィールドでは いつも しのび足（だん 3）
+export const VILLAGE5_TRACK = 'c15c_village';
+export function villageIntensity(hasFlag = () => false) {
+  try { return hasFlag('c15c_feast') ? 1 : hasFlag('c15c_words') ? 0.8 : 0.6; } catch { return 0.6; }
+}
+export const JUNGLE5_TRACK = 'c15c_jungle';
+export const jungleIntensity = (mapId) => (mapId === 'c15c_fall' ? 1 : 0.7);
+export const CREW5_TRACK = 'c15c_boss';
+export const CREW5_FIELD = 3;
+// 第1章 第4幕 F班: 骨の 谷の 曲（c15d_bone）… 谷 0.5・奥 0.75・王が 前を 通る 間（場面の field.qs.kg）1
+export const BONE5_TRACK = 'c15d_bone';
+export const boneIntensity = (mapId, king) => (king ? 1 : mapId === 'c15d_deep' ? 0.75 : 0.5);
+// 走る 朝と 夜空の 曲（c15d_run）の だん: 夜明け前 0・走り出す 1・朝日 2・夜空 3。lt … その 場面の 時こく（field.qs.lt。0.97 夜明け前 → 1 → 0.06 朝）
+//   場面の 外: 走った あと（c15d_ride）は 夜なら 夜空・昼なら 朝日。まだなら 夜明け前
+export const RUN5_TRACK = 'c15d_run';
+export function runPhase(lt, night = false, hasFlag = () => false) {
+  if (Number.isFinite(lt)) return lt >= 0.995 || lt < 0.5 ? 2 : lt >= 0.975 ? 1 : 0;
+  try { return hasFlag('c15d_ride') ? (night ? 3 : 2) : 0; } catch { return 0; }
+}
+
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
 export const DEEP_TRACK = 'c14d_deep';
 export function deepPhase(mapId) {
@@ -730,7 +765,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
@@ -766,6 +801,11 @@ export class SceneAudio {
     else if (id === FAIR_TRACK && st.fairIntensity !== null && st.fairIntensity !== undefined) this.send('intensity', st.fairIntensity, (v) => this.audio.setIntensity(v));
     else if (id === CAMP5_TRACK && st.campIntensity !== null && st.campIntensity !== undefined) this.send('intensity', st.campIntensity, (v) => this.audio.setIntensity(v));
     else if (id === SEA5_TRACK && st.seaIntensity !== null && st.seaIntensity !== undefined) this.send('intensity', st.seaIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === VILLAGE5_TRACK && Number.isFinite(st.villageIntensity)) this.send('intensity', st.villageIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === JUNGLE5_TRACK && Number.isFinite(st.jungleIntensity)) this.send('intensity', st.jungleIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === BONE5_TRACK && Number.isFinite(st.boneIntensity)) this.send('intensity', st.boneIntensity, (v) => this.audio.setIntensity(v));
+    if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
+    if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
     if (id === BACK5_TRACK && st.backPhase !== null && st.backPhase !== undefined) this.send('phase', st.backPhase, (v) => this.audio.setPhase(v));
     if (C14C_TAG_TRACKS.includes(id)) this.sendTags(st.landTags || null);
     // 第4部 第3章 第4幕 F班: 谷の いちばん 下は 2階から 明るい 形
@@ -806,6 +846,9 @@ export class SceneAudio {
     else if (areaTrack === FAIR_TRACK) intensity = fairIntensity(hasFlag);
     else if (areaTrack === CAMP5_TRACK) intensity = campIntensity(hasFlag);
     else if (areaTrack === SEA5_TRACK) intensity = seaIntensity(map.drum15, f.me, hasFlag);
+    else if (areaTrack === VILLAGE5_TRACK) intensity = villageIntensity(hasFlag);
+    else if (areaTrack === JUNGLE5_TRACK) intensity = jungleIntensity(mapId);
+    else if (areaTrack === BONE5_TRACK) intensity = boneIntensity(mapId, !!f.qs?.kg);
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -877,6 +920,10 @@ export class SceneAudio {
       campIntensity: campIntensity(hasFlag),
       seaIntensity: seaIntensity(map.drum15, f.me, hasFlag),
       backPhase: backPhase(f.qs?.lt, hasFlag),
+      villageIntensity: villageIntensity(hasFlag),
+      jungleIntensity: jungleIntensity(mapId),
+      boneIntensity: boneIntensity(mapId, !!f.qs?.kg),
+      runPhase: runPhase(f.qs?.lt, night, hasFlag),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };
