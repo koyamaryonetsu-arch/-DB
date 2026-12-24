@@ -1,6 +1,7 @@
 // 第5部 第3章 第1幕（第159回 物語の 係）: 卵番・ねむる ロボット・毛布・小物の【仮の 形】。本物の 絵は 絵の 係が 同じ 名前で かく（一覧は docs/part5-c17a.md）
 //   paintC17aSpecial（render/c17a-npc-art.js）が できたら、そちらを 先に つかう ように 1行 つなぐ
 import { Painter } from './pixel.js';
+import { paintC17aSpecial } from './c17a-npc-art.js';
 
 const L = '#2c3a34', MET = '#c8ccb0', MET2 = '#a0a890', MET3 = '#e6e8d0', MOSS = '#6fa860', MOSS2 = '#8cc474', MOSS3 = '#4f8450', EYE = '#ffb858', DARK = '#4a5648', IRON = '#8c9c94';
 const done = (p, oc = L) => ({ p, oc });
@@ -31,6 +32,7 @@ function pika(p, x, y, { sleep = 0, clean = 0, f = 0 } = {}) {
 }
 export function paintC17xSpecial(kind, dir, f0) {
   if (!kind.startsWith('c17x_')) return null;
+  const fine = paintC17aSpecial(kind, dir, f0); if (fine) return fine; // 本物の 絵が ある 物は そちら
   const f = f0 % 2, k = kind.slice(5), flip = dir === 'left';
   if (k.startsWith('keeper')) {
     const s = k.slice(7);
