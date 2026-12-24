@@ -19,7 +19,7 @@ export const FRIENDS_C14C = {
   },
   // 火花と、ぽっと 回復
   c14c_m_lamp: {
-    rate: 1 / 24, mix: ['undead'], names: ['うとうと', 'ホヤすけ', 'アトゴフン', 'ともりん'],
+    rate: 1 / 20, mix: ['undead'], names: ['うとうと', 'ホヤすけ', 'アトゴフン', 'ともりん'],
     growth: { hp: 0.95, mp: 1.35, str: 0.5, def: 0.8, agi: 1.05, mag: 1.45, heal: 1.0 },
     learn: [[1, 'mera'], [4, 'hoimi'], [15, 'm14_ln_spark'], [26, 'piorimu'], [39, 'behoimi'], [52, 'm14_ln_glow'], [77, 'kiarii']],
     gear: { weapons: ['staff'], armor: ['cloth'], shield: false, head: false },
