@@ -237,6 +237,15 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     assert.deepEqual(Object.keys(p.files), Object.keys(m.files));
     assert.equal(p.files['js/main.js'][1], readPub('js/main.js'));
     assert.equal((await raw(`${srv.base}/pack.json?v=${v}`, { ...br, 'If-None-Match': pk.headers.etag })).status, 304);
+    // 本物の 家族サーバーでも、要る 物だけ もらえる（印が こわれて いれば ことわる）
+    const rels = Object.keys(m.files);
+    const want = [rels[0], rels[700], rels.at(-1)];
+    const mark = loadSw({ fetchImpl: () => null }).t.needMark(rels, want);
+    assert.ok(mark.length < 1500, `印の 長さ ${mark.length}`);
+    const part = await raw(`${srv.base}/pack-part.json?v=${v}&need=${mark}`, br);
+    assert.equal(part.status, 200);
+    assert.deepEqual(JSON.parse(unzip(part)).files, Object.fromEntries(want.map((r) => [r, p.files[r]])));
+    assert.equal((await raw(`${srv.base}/pack-part.json?v=${v}&need=${mark}A`, br)).status, 400);
     // ちがう 版を たのむ → 今の 版の 目録（とっておかせない）。SW は v が ちがうので 使わない
     const manOld = await raw(`${srv.base}/pack-manifest.json?v=old1`, br);
     assert.equal(manOld.headers['cache-control'], 'no-cache');
@@ -756,7 +765,9 @@ test('変わった 分だけ: 切れた・返事が ない・中みが ちがう
   try {
     for (const [name, how] of Object.entries(bad)) {
       for (const both of [false, true]) {
-        const s2 = await realServer(app.b, 'bbbbbbbbbbbb', { tap: (u, go, o) => (u.pathname === '/pack-part.json' ? how(go, o) : both && u.pathname === '/pack.json' ? new Response('{"v":"bb') : null) });
+        let prog = 0;
+        const said = []; // たのむ 前に ページへ 知らせた 数
+        const s2 = await realServer(app.b, 'bbbbbbbbbbbb', { tap: (u, go, o) => (u.pathname === '/pack-part.json' ? (said.push(prog), how(go, o)) : both && u.pathname === '/pack.json' ? new Response('{"v":"bb') : null) });
         let cur = s1;
         const caches = fakeCaches();
         const net = (r, o) => cur.fetchImpl(r, o);
@@ -764,8 +775,9 @@ test('変わった 分だけ: 切れた・返事が ない・中みが ちがう
         cur = s2;
         const sw = loadSw({ fetchImpl: net, caches, fast: name === '返事が ない' });
         if (!both) {
-          await (await sw.t.prepare(s2.v, () => {}))();
+          await (await sw.t.prepare(s2.v, () => { prog++; }))();
           assert.deepEqual(s2.calls, ['/pack-manifest.json', '/pack-part.json', '/pack.json'], name);
+          assert.ok(said[0] > 0, 'たのむ 前に ページへ 知らせる（待ち時間を 数えなおす）');
           await allFrom(sw, app.b, s2.v);
         } else {
           await assert.rejects(sw.t.prepare(s2.v, () => {}), name);

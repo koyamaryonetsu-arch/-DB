@@ -260,6 +260,7 @@ async function prepareNow(v, progress) {
     let timer = 0;
     const quiet = () => { clearTimeout(timer); timer = setTimeout(() => { if (stop) stop.abort(); }, PART_WAIT); };
     try {
+      progress(0, 1); // ページの「8秒 返事が ない」を ここから 数えなおす（PART_WAIT で あきらめて 全部の パックへ 行ける ように）
       quiet();
       const r = await fetch(`${base}pack-part.json?v=${v}&need=${needMark(all, need)}`, { cache: 'no-store', ...(stop ? { signal: stop.signal } : {}) });
       if (!r.ok) throw new Error(`part ${r.status}`);
