@@ -9,6 +9,7 @@ import { QV_MEET_BY_ID, qvFlag, qvBits } from '../data/quests-v2.js';
 import { rewardSteps } from '../data/quests-v2-scripts.js';
 import { RACE16, RACE_MS, RACE_MAP16, RACE_BACK16, RACE_GOAL16, COURSES16, course16, makeRun16, stepRun16, rank16, yOf16, lane16 } from '../c16side.js';
 import { result27, END_C16B, home27, SHADOW28, tale28, END_C16C } from '../data/quests-c16-scripts.js';
+import { buddyStage } from './c15a-steps.js';
 import { N } from '../data/fq-common.js';
 
 const { LEN, LOST, Y0, MID, V } = RACE16;
@@ -118,6 +119,7 @@ export function raceJump16(world, s, x, y) {
 export const ICE28 = { x: 43.5, y: 44 };
 const FULL = SHADOW28.length;
 const ICE = {
+  sitPal: true, // 相棒は 氷の 前を あけて、チズの そばに すわる
   area: [33, 38, 15, 9],
   init(g, k) {
     g.live = true; const on = !!g.os.char.flags?.[qvFlag.on('a28')], b = on ? qvBits(g.os.char, 'a28') : 0;
@@ -126,7 +128,10 @@ const ICE = {
   block: () => [[42, 43], [43, 43], [44, 43]],
   tick(g, dt, k) {
     const st = g.st;
-    if (st.clear) { st.clear += dt; if (st.clear > 3500) { st.clear = 1; ask28(g, k); } } // 昔話の とちゅうで 切れた 時は、もう一度 話す
+    if (st.clear) { // 次の 氷は、みんなが 読み終わって から（読む 間は、すき通った 絵の まま。長くても 40秒）。とちゅうで 切れた 時は、もう一度 話す
+      st.read = (st.read || 0) + dt; const wait = st.read < 40000 && g.people.some((s) => s.busy && !s.away); st.clear = wait ? 1 : st.clear + dt;
+      if (st.done.has(st.i) && st.clear > 700) next28(g, k); else if (!st.done.has(st.i) && st.clear > 3500) { st.clear = 1; ask28(g, k); }
+    }
     else if (st.i < 0 && !st.over) { st.over = true; k.finish(END_C16C.a28()); }
   },
   use(g, s, p, k) {
@@ -135,7 +140,10 @@ const ICE = {
     k.run([['choice', st.no.size ? `${q.hint[st.no.size - 1]}。\n何の生き物かな？` : 'この、かげ。\n何の生き物かな？', [...list, 'もう少し見る'], [...list.map((o) => [['call', () => answer28(g, k, i, o, s)]]), []]]], s);
     return true;
   },
-  objs(g) { const st = g.st; return st.i < 0 ? [] : [{ id: `ice${st.i}`, s: `ice16:${st.i}:${st.clear ? 3 : Math.min(2, st.no.size)}`, x: ICE28.x, y: ICE28.y }]; },
+  objs(g) {
+    const st = g.st, b = buddyStage(g.os.char.flags), pal = b ? [{ id: 'pal', s: `c15_buddy${b > 1 ? `_${b}` : ''}_${st.clear ? 'joy' : 'sit'}`, x: 38.6, y: 46.2, d: 'right' }] : [];
+    return st.i < 0 ? pal : [...pal, { id: `ice${st.i}`, s: `ice16:${st.i}:${st.clear ? 3 : Math.min(2, st.no.size)}`, x: ICE28.x, y: ICE28.y }];
+  },
   hud(g) {
     const st = g.st; if (st.i < 0) return {}; const n = st.no.size, q = SHADOW28[st.i];
     return { t: '氷の中の昔話', n: `${st.done.size}／${FULL}`, s: st.clear ? `${q.a}だ！` : n ? `ヒント：${q.hint.slice(0, n).join('。')}` : '氷に近づいて、かげを当てよう' };
@@ -144,7 +152,7 @@ const ICE = {
   glow: () => [[ICE28.x, ICE28.y - 1, 2.6]],
 };
 function next28(g, k) {
-  const st = g.st; st.i = SHADOW28.findIndex((_, i) => !st.done.has(i)); st.no = new Set(); st.clear = 0; if (st.i < 0) return;
+  const st = g.st; st.i = SHADOW28.findIndex((_, i) => !st.done.has(i)); st.no = new Set(); st.clear = 0; st.read = 0; if (st.i < 0) return;
   const q = SHADOW28[st.i], o = [q.a, ...q.no]; for (let j = 2; j > 0; j--) { const r = Math.floor(k.rng.next() * (j + 1)) % (j + 1); [o[j], o[r]] = [o[r], o[j]]; } st.opts = o;
 }
 function answer28(g, k, i, o, s) {
@@ -154,6 +162,6 @@ function answer28(g, k, i, o, s) {
 }
 function ask28(g, k, s = null) {
   const st = g.st, i = st.i;
-  k.all([...tale28(i, !st.told), ['call', () => { if (st.i !== i) return; st.told = true; st.done.add(i); if (st.on) k.addBit(1 << i); next28(g, k); }]], s);
+  k.all([...tale28(i, !st.told), ['call', () => { if (st.i !== i) return; st.told = true; st.done.add(i); if (st.on) k.addBit(1 << i); }]], s);
 }
 addScenes({ a27r: RACE, a28: ICE });

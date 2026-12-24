@@ -20,7 +20,9 @@ export function buddyAt(world, s) {
   if (!st) return 0;
   const mates = (p ? p.members : [s.id]).map((id) => world.sessions.get(id)).filter((m) => m?.inWorld && MAPS[m.map]?.c15 && !MAPS[m.map].race16 && !m.flying);
   const holder = mates.find((m) => m.charId === host.char.c15pal) || mates.find((m) => m === host) || mates[0];
-  return holder === s ? st : 0;
+  if (holder !== s) return 0;
+  if (world.qvScenes?.size) for (const g of world.qvScenes.values()) if (g.d.sitPal && !g.dead && g.people.includes(s)) return 0; // その 場面の 絵の 中に すわって いる（氷の中の昔話。第158回）
+  return st;
 }
 // 同じ 地図の だれかの そばに いる 相棒（むいて 調べる）
 export function buddyNear(world, s) {

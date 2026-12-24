@@ -83,7 +83,7 @@ for (const [n, skills] of [[1, [1]], [1, [0]], [2, [1, 0]], [5, [1, 0.5, 0, 1, 0
   for (let d = 0; d <= RACE16.LEN; d += 0.25) { const [a, b] = lane16(d), y = yOf16(d); for (const x of [a, (a + b) / 2, b]) assert.ok(!isBlocked(m, Math.floor(x), Math.floor(y), () => false) && m.tiles[Math.floor(y) * m.w + Math.floor(x)] === m.tiles[150 * m.w + 12], `川の 中 ${d}`); }
 }
 // ───── a28: 1人（ぜんぶ まちがえてから）・2人（1まいずつ）・とちゅうで 切れる ─────
-const touch = async (E, b, pick) => { await place(b, CAVE, Math.floor(ICE28.x) + (b === E.bot ? 0 : 1), 44, 'up', { bots: others(E, b) }); await step(E.world, E.bots, 3); const S = st(E, 'a28'), list = S.opts.filter((o) => !S.no.has(o)), q = SHADOW28[S.i]; b.choice = list.findIndex((o) => (pick ? o === q.a : o !== q.a)); b.send({ t: 'interact', kind: 'tile', x: 43, y: 43 }); await quiet(E.world, E.bots); b.choice = 0; await step(E.world, E.bots, 4); };
+const touch = async (E, b, pick) => { await place(b, CAVE, Math.floor(ICE28.x) + (b === E.bot ? 0 : 1), 44, 'up', { bots: others(E, b) }); await step(E.world, E.bots, 3); const S = st(E, 'a28'), list = S.opts.filter((o) => !S.no.has(o)), q = SHADOW28[S.i]; b.choice = list.findIndex((o) => (pick ? o === q.a : o !== q.a)); b.send({ t: 'interact', kind: 'tile', x: 43, y: 43 }); await quiet(E.world, E.bots); b.choice = 0; await step(E.world, E.bots, 24); };
 for (const n of [1, 2]) {
   const E = await family(15830 + n, n); await accept(E, 'a28'); const seen = [];
   for (let i = 0; i < 5; i++) {
