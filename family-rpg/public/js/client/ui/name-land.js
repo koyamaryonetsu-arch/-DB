@@ -4,7 +4,7 @@
 //   ・タップ・マウス・キーボード・コントローラーの どれでも（ListMenu）
 //   ・いっしょに 見て いる 家族には「○○が、名前を考えている…」の 小さな 立て札（次の 場面で 消える）
 import { el, ListMenu, askText } from './dom.js';
-import { LAND, NAME_MAX, cleanLandName, landIdeas, landName } from '../../shared/land-names.js';
+import { LAND, NAME_MAX, cleanLandName, landIdeas, landName, pairIdea, joinPair } from '../../shared/land-names.js';
 import { npcSprite } from '../field.js';
 
 // 相棒・花・虫・魚は 絵も 出す（場所は うしろの けしき）
@@ -34,6 +34,7 @@ function board(key, by) {
     name.textContent = n || '？？？';
     name.classList.toggle('empty', !n);
     name.classList.toggle('long', [...(n || '')].length > 6);
+    name.classList.toggle('two', (n || '').includes('・')); // 2つで 1組（第158回）
     if (soft) return;
     name.classList.remove('pop');
     void name.offsetWidth;
@@ -53,7 +54,9 @@ export function nameLandUI(g, key, o = {}) {
   closeNameLand();
   const L = LAND[key];
   if (!L) return Promise.resolve('');
-  const what = key === 'buddy' ? 'この子' : `この${L.kind}`;
+  const two = o.pair && LAND[o.pair]; // 2つで 1組の 名前（第158回）。答えは '赤い方|青い方'
+  const what = two ? '二つの山' : key === 'buddy' ? 'この子' : `この${L.kind}`;
+  const both = (n) => (two ? `${n}・${pairIdea(key, n)}` : n);
   return new Promise((resolve) => {
     const b = board(key, o.who);
     b.set(o.now || '', true);
@@ -85,7 +88,7 @@ export function nameLandUI(g, key, o = {}) {
       b.set('', true);
       const ideas = landIdeas(key, round, o.now ? [o.now] : []);
       show([
-        ...ideas.map((n) => ({ label: n, value: { n }, idea: n, cls: 'land-idea' })),
+        ...ideas.map(both).map((n) => ({ label: n, value: { n }, idea: n, cls: 'land-idea' })),
         { label: 'ほかの案を見る', value: { more: true }, cls: 'land-sub' },
         { label: '自分で考えて書く', value: { write: true }, cls: 'land-sub' },
         ...(o.skip || o.rename ? [{ label: o.rename ? 'やっぱり、変えない' : '後で', value: { skip: true }, cls: 'land-sub' }] : []),
@@ -95,11 +98,23 @@ export function nameLandUI(g, key, o = {}) {
         if (v.write) { await write(); return; }
         sure(v.n);
       }, () => {});
-      if (ideas[0]) b.set(ideas[0], true);
+      if (ideas[0]) b.set(both(ideas[0]), true);
     };
     const write = async () => {
       drop();
       panel.hidden = true;
+      if (two) { // 1つずつ 書く（書かなかった 方は、その 山の はじめの 案）
+        const was = name.split('・'), out = [];
+        for (const [i, l] of [L, two].entries()) {
+          const t = await askText(g.input, { title: `${l.word || l.kind}の名前（${NAME_MAX}文字まで）`, max: NAME_MAX, initial: was[i] || '', placeholder: l.ideas[0] });
+          if (gone) return;
+          out.push(cleanLandName(t ?? '').replace(/[・|]/g, ''));
+        }
+        panel.hidden = false;
+        if (!out[0] && !out[1]) { pick(); return; }
+        sure(out.map((n, i) => n || [L, two][i].ideas[0]).join('・'));
+        return;
+      }
       const t = await askText(g.input, { title: `${what}の名前（${NAME_MAX}文字まで）`, max: NAME_MAX, initial: name, placeholder: L.ideas[0] });
       if (gone) return;
       panel.hidden = false;
@@ -112,7 +127,7 @@ export function nameLandUI(g, key, o = {}) {
       b.set(n);
       g.audio.sfx('confirm');
       show([{ label: 'これに決める！', value: 'ok', cls: 'land-ok' }, { label: '書き直す', value: 'write', cls: 'land-sub' }, { label: 'ほかの名前にする', value: 'back', cls: 'land-sub' }],
-        async (v) => { if (v === 'ok') finish(name); else if (v === 'write') await write(); else pick(); }, () => pick());
+        async (v) => { if (v === 'ok') finish(two ? joinPair(...name.split('・')) : name); else if (v === 'write') await write(); else pick(); }, () => pick());
     };
     pick();
   });

@@ -5,7 +5,7 @@
 //   ・とちゅうで 切れた 時: えらばれた 人が 切れたら 台本を 始めた 人が かわりに つける。始めた 人が 切れたら 台本は 止まり、
 //     場面の しるしは つかない（次に 来た 時に 名前の 所から つづく）。名前が ついた あとで 切れた 時は、もう 聞かない
 //   ・かえるのは 1つに つき 1回だけ（家族の だれでも。その時の 前の 名前は「またの名」に）
-import { LAND, NAME_MAX, PLACE_KEYS, cleanLand, cleanLandName, mergeLand, useLand, landEntry, landDefault, landPlate } from '../land-names.js';
+import { LAND, NAME_MAX, PLACE_KEYS, cleanLand, cleanLandName, mergeLand, useLand, landEntry, landDefault, landPlate, pairKey, splitPair } from '../land-names.js';
 import { partyOf } from './party.js';
 
 export function landOf(world) {
@@ -77,6 +77,12 @@ export function putLandName(world, key, text, by, { rename = false } = {}) {
   }
   return { ok: true, entry: put({ n, by, t: world.now(), ch: 0 }) };
 }
+// 2つで 1組の 名前（第158回）: 2つを 1度に 書いて、1度だけ 知らせる（とちゅうで 切れても 片方だけに ならない）。もう 片方だけ ある 時は、ない 方だけ
+function putPair(world, key, [a, b], by) {
+  const names = world.data.names || {}, k2 = pairKey(key), t = world.now(), e = (n) => ({ n, by, t, ch: 0 });
+  world.data.names = { ...names, [key]: names[key] || e(a), [k2]: names[k2] || e(b) };
+  tellLand(world);
+}
 // 同じ 名前の 所が もう あるか（場所どうし だけ。ルーラの 一らんで まよわない ように）
 function usedBy(world, key, n) {
   if (!PLACE_KEYS.includes(key)) return null;
@@ -101,7 +107,12 @@ export async function nameLandStep(run, key, opt = {}) {
   const now = () => landEntry(key, landOf(w));
   const what = key === 'buddy' ? 'この子' : `この${L.kind}`;
   run.lastLand = null;
-  if (!opt.rename && now()) {
+  const two = opt.rename ? null : pairKey(key); // 2つで 1組
+  if (two && now() && landEntry(two, landOf(w))) {
+    await run.runSteps([N(`もう、名前がある。\n「${now().n}」と「${landEntry(two, landOf(w)).n}」`)]);
+    return !run.aborted;
+  }
+  if (!two && !opt.rename && now()) {
     // ほかの 家族が もう つけて いた
     await run.runSteps([N(`${what}には、もう、名前がある。\n「${now().n}」（付けた人：${now().by || 'だれか'}）`)]);
     return !run.aborted;
@@ -122,7 +133,7 @@ export async function nameLandStep(run, key, opt = {}) {
     who = people[pick];
   }
   for (let tries = 0; ; tries++) {
-    const text = await run.askTurn(who, ['nameLand', key, { who: who.char.name, skip: !!opt.skip, rename: !!opt.rename, now: now()?.n || '', max: NAME_MAX }]);
+    const text = await run.askTurn(who, ['nameLand', key, { who: who.char.name, skip: !!opt.skip, rename: !!opt.rename, now: now()?.n || '', max: NAME_MAX, ...(two ? { pair: two } : {}) }]);
     if (run.aborted) return false;
     if (text === undefined) {
       // えらばれた 人の 通信が 切れた → 台本を 始めた 人が つける
@@ -132,6 +143,18 @@ export async function nameLandStep(run, key, opt = {}) {
       continue;
     }
     if (text === '' && opt.skip) return true; // また 今度
+    if (two) {
+      const [p, q] = splitPair(key, text), bad = usedBy(w, key, p) ? p : usedBy(w, two, q) ? q : null;
+      if ((bad || p === q) && tries < 20) {
+        await run.runSteps([N(bad ? `「${bad}」は、もう、ほかの場所の名前だ。\n別の名前にしよう。` : '二つとも、同じ名前だ。\n少しだけ、変えてみよう。')]);
+        if (run.aborted) return false;
+        continue;
+      }
+      if (!(now() && landEntry(two, landOf(w)))) putPair(w, key, [p, q], who.char.name);
+      const e1 = now(), e2 = landEntry(two, landOf(w)); run.lastLand = e1;
+      await run.runSteps([['sfx', 'join'], ['landShown', key, `${e1.n}・${e2.n}`, e1.by]]);
+      return !run.aborted;
+    }
     const n = cleanLandName(text) || landDefault(key);
     const used = usedBy(w, key, n);
     if (used && tries < 20) {
