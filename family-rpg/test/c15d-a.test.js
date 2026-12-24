@@ -72,3 +72,4 @@ test('通し: 1人で かくれて・3人で かくれずに、はじめから �
   assert.equal(l[0].road.found, 0, '骨の かげに いれば 見つからない'); assert.ok(l.every((q) => q.ride >= 58 && q.ride <= 95), `走る 時間 ${l.map((q) => q.ride)}`); assert.deepEqual([...l[1].sad].sort(), [1, 2, 3], '3人は ちがう 色');
 });
 test('とちゅうで 切れても つづきから・負けても また いどめる', () => { const r = run('cut'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 4); });
+test('朝の 走りの 待ち: そろったら すぐ（1人も）・25びょうで 始まる・先に 着いた 人は 応援・切れた 人と 動かない 人が 止めない', () => { const r = run('wait'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 4); });
