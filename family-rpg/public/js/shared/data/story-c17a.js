@@ -402,6 +402,6 @@ export const CH17A_OBJECTIVE_TALK = {
 export function applyCh17a(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   Object.assign(SCRIPTS, c17aScripts(open));
   for (const id of CH17A_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
-  if (open) for (const [id, add] of Object.entries(C17A_AFTER)) { const old = SCRIPTS[id], f = wrapAfter(old, add); if (old?.split) f.split = true; SCRIPTS[id] = f; }
+  if (open) for (const [id, add] of Object.entries(C17A_AFTER)) { const old = SCRIPTS[id], f = wrapAfter(old, add); f.was17 = old; if (old?.split) f.split = true; SCRIPTS[id] = f; }
 }
 mergeBossHints({}, { retry: { [C17A_BATTLE.pika]: 'c17a_pika_event' }, who: { [C17A_BATTLE.pika]: NO } }); // ヒントの 3つの 文は 戦いの 係（data/boss-hints-c17a.js。docs/part5-c17a.md）

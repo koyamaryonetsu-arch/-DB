@@ -35,6 +35,7 @@ import './qv-scenes-c16b.js'; // 第157回: 第2章 第2幕（渡し台・石の
 import { raceMsg16, raceJump16 } from './qv-scenes-c16side.js'; // 第158回: 第2章の より道（溶岩すべり・氷の中の昔話）
 import './qv-scenes-c16c.js'; // 第157回: 第2章 第3幕（渡し台・灯りの 坂）
 import './qv-scenes-c16d.js'; // 第158回: 第2章 第4幕（暗い 沢・太鼓）
+import './qv-scenes-c17b.js'; // 第159回: 第3章 第2幕（ご先祖当て・走る 所）
 import './qv-scenes-c17a.js'; // 第159回: 第3章 第1幕（毛布くばり・みんなで 毛布を かける）
 import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとから
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
