@@ -9,7 +9,7 @@ import { SCRIPTS, STORY_STEPS } from '../public/js/shared/data/story.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { PART5_C17A_OPEN, C17A, C17A_LINE, C17A_MAP, C17A_MAP_IDS, C17A_NEED, C17A_BATTLE } from '../public/js/shared/maps/c17a-flags.js';
 import { C16D, C16D_LINE, C16D_MAP } from '../public/js/shared/maps/c16d-flags.js';
-import { C17A_MARK, C17A_ROBOS, C17A_CHEST_IDS, C17A_SHOP } from '../public/js/shared/maps/c17a-names.js';
+import { C17A_MARK, C17A_ROBOS, C17A_CHEST_IDS, C17A_SHOP, roboArt17 } from '../public/js/shared/maps/c17a-names.js';
 import { TE, TE_OLD } from '../public/js/shared/maps/c17a-tiles.js';
 import { IRON_POS17A as P, ROOM_POS17A as R, ROBOS17A, PILES17A, PLATES17A, IRON_ROWS17A, TREES17A } from '../public/js/shared/maps/c17a-rows.js';
 import { c17aScripts, CH17A_OBJECTIVE_TARGETS, CH17A_OBJECTIVE_TALK, C17A_AFTER } from '../public/js/shared/data/story-c17a.js';
@@ -66,7 +66,7 @@ test('名前: 卵番。8文字まで・場所の 一覧には 出ない・話す
   const e = { n: 'もこけ', by: 'ソラ', t: 5, ch: 0 }; assert.deepEqual(cleanLand({ names: { keeper: e } }).names.keeper, e); assert.equal(fillLand('{n:keeper}', { names: { keeper: e }, buddy: null }), 'もこけ'); assert.equal(fillLand('{n:keeper}', { names: {}, buddy: null }), '四角いひと');
 });
 test('仮の 絵: つかって いる 名前が ぜんぶ かける', () => {
-  const used = new Set(FILES.flatMap((f) => [...src(f).matchAll(/c17x_[a-z0-9_]+/g)].map((m) => m[0]))); for (const s of ['_fly', '_hand', '_hold', '_sit', '_sleep']) used.add(`c17x_keeper${s}`); for (const n of [1, 2, 3]) used.add(`c17x_hold${n}`); used.delete('c17x_hold'); used.delete('c17x_keeper_');
+  const used = new Set(FILES.flatMap((f) => [...src(f).matchAll(/c17x_[a-z0-9_]+/g)].map((m) => m[0]))); for (const s of ['_fly', '_hand', '_hold', '_sit', '_sleep', '_knock', '_land']) used.add(`c17x_keeper${s}`); for (const n of [1, 2, 3]) used.add(`c17x_hold${n}`); for (let i = 0; i < 4; i++) for (const s of ['', '_b', '_walk']) used.add(roboArt17(i, s)); used.delete('c17x_hold'); used.delete('c17x_wave'); used.delete('c17x_keeper_');
   for (const k of used) { assert.ok(C17X_SPECIALS.includes(k), k); for (const f of [0, 1]) for (const d of ['down', 'left']) { const a = paintC17xSpecial(k, d, f); assert.ok(a?.p.px.some(Boolean), k); } }
   assert.equal(C17A_ROBOS.length, ROBOS17A.length); assert.ok(BLANKET17.base + 4 <= ROBOS17A.length); assert.equal(new Set([...C17A_LINE, ...Object.values(C17A_MARK), ...C17A_ROBOS]).size, C17A_LINE.length + 6 + C17A_ROBOS.length); assert.equal(C17A_BATTLE.pika, 'c17a_pikapikan'); assert.equal(C17A.act1, 'c17_act1');
 });
@@ -83,3 +83,4 @@ test('通し（2人・4人）', () => { play('two'); play('four'); });
 test('毛布配り: 何も しなくても 終わる・分かれて いても 遊べる・山で もらう', () => { play('round'); });
 test('とちゅうで 切れても 止まらない・つづきから', () => { play('cut'); });
 test('負けても また いどめる・名前の いろいろ・あとの ひとことと 調べられる 物', () => { play('lose'); play('name'); play('after'); });
+test('目標: 第2章の 終わりから 本当の 順で 進んでも、入り直しても「続きはアップデートで！」の まま 残らない', () => { play('goal'); });

@@ -44,3 +44,4 @@ test('ほんとうの 世界で 1しゅう・手伝いに 来た 人は 分か�
 test('2つの 山の 名前の 立て札: 1回だけ・2つ いっしょに かえる', () => { run('test/c16-int-play.mjs', 'plate'); });
 test('足元が 湯や 立て札に 変わっても、中に とじこめられない（ほった 人・入り直した 人・あとから 来た 家族）', () => { assert.ok(run('test/c16-int-play.mjs', 'shore').shore > 10); });
 test('目標の 印: 1つの 地図に 1つ（もう 終わった 所を ささない。2つの 山を えらぶ 時だけ 2つ）', () => { const r = run('test/c16-int-play.mjs', 'marks'); assert.deepEqual(r.bad, []); assert.ok(r.n > 20); });
+test('第4幕の お礼の 品 3つ: 1人 1回ずつ', () => { run('test/c16-int-play.mjs', 'gift'); });

@@ -134,6 +134,13 @@ async function main(mode) {
     // 家族の べつの 冒険で もう ついて いる 時も、止まらない
     const w2 = fixedWorld(17131), c = await person(w2, 'ソラ', upto(C17A.robot)); w2.data.names = { ...(w2.data.names || {}), keeper: { n: 'フワドス', by: 'パパ', t: 1, ch: 0 } }; await go([c], IRON, { x: 31, y: 53 }, { x: 31, y: 51 }); assert.ok(c.s.char.flags[C17A.round]); assert.equal(w2.data.names.keeper.n, 'フワドス'); assert.equal(who(c, '今の音を、もう一度'), 'フワドス'); print({ name: 1 });
   }
+  if (mode === 'goal') {
+    // 目標: 第2章の 終わりまで 本当の 順で（とびらの 場面を 見る）→ 第3章の 目標 → 毛布配り。前の 版の「続きは…」の まま 待って いた 人も、入り直したら なおる
+    const w = fixedWorld(17150, { offline: false }), { C16D_OBJ } = await import('../public/js/shared/data/c16d-objective.js'); let b = await person(w, 'ソラ'); const end = BEFORE.at(-1); delete b.s.char.flags[end]; b.s.char.objective = C16D_OBJ.name;
+    await go([b], DOOR, { x: 14, y: 26 }, { x: 15, y: O.scene.y }); assert.ok(b.s.char.flags[end], '第2章の 終わり'); assert.equal(b.s.char.objective, C17A_OBJ.go);
+    b.s.char.objective = C16D_OBJ.act4; const { repairObjective } = await import('../public/js/shared/data/progress.js'); repairObjective(b.s.char); /* 更新の あと、サーバーが セーブを 読む 時と 同じ */ cut(b); await step(w, [], 80); b = await back(b); assert.equal(b.s.char.objective, C17A_OBJ.go, '前の 版の 文が なおる'); await door([b]); assert.equal(b.s.char.objective, C17A_OBJ.start); await forest([b]); assert.equal(b.s.char.objective, '眠るロボットに、毛布をかけよう');
+    await place(b, IRON, P.plaza.x, P.plaza.y); await step(w, [b], 3); assert.ok(scene(w, b.s.char, 'c17a_blanket')); assert.equal(b.s.char.objective, C17A_OBJ.round); cut(b); await step(w, [], 80); b = await back(b); assert.equal(b.s.char.objective, C17A_OBJ.round, '毛布配りの 間に 入り直しても'); await round([b]); assert.equal(b.s.char.objective, C17A_OBJ.blanket); print({ goal: 1 });
+  }
   if (mode === 'after') {
     const w = fixedWorld(17140), b = await person(w, 'ソラ', [...C17A_LINE, C17A_MARK.told]); w.data.names = { keeper: { n: 'もこけ', by: 'ソラ', t: 1, ch: 0 } }; await place(b, ROOM, 13, 15);
     for (let i = 0; i < 8; i++) await talkTo(b, ROOM, 'c17a_keeper'); assert.ok(saw(b, 'はい。もこけです。') && saw(b, '1番の、ソラ。') && saw(b, '毎晩、練習')); assert.ok(!saw(b, '両手が、毛布でした'), 'たたいて いない 人には 言わない'); b.s.char.flags[C17A_MARK.early] = true; for (let i = 0; i < 4; i++) await talkTo(b, ROOM, 'c17a_keeper'); assert.ok(saw(b, '両手が、毛布でした'));

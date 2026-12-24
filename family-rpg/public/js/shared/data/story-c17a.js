@@ -8,7 +8,7 @@ import { C15C_FOLK } from '../maps/c15c-names.js';
 import { C16D_MAP } from '../maps/c16d-flags.js';
 import { DOOR_POS16D as O } from '../maps/c16d-rows.js';
 import { C17A, C17A_NEED, C17A_MAP, C17A_BATTLE, C17A_TRACKS, C17A_ACT_TITLE } from '../maps/c17a-flags.js';
-import { C17A_MARK, C17A_SHOP, KP17, PIKA17 } from '../maps/c17a-names.js';
+import { C17A_MARK, C17A_SHOP, KP17, PIKA17, C17A_WAVE, roboArt17 } from '../maps/c17a-names.js';
 import { IRON_POS17A as P, ROBOS17A, TREES17A, ROOM_POS17A as R } from '../maps/c17a-rows.js';
 import { MONSTERS } from './monsters.js';
 import { C17A_OBJ, objective17a } from './c17a-objective.js';
@@ -26,7 +26,7 @@ const mv = (id, x, y, speed, o = {}) => ['move', id, [o.lift === undefined ? [x,
 const kp = (art, x, y, dir = 'down', o = {}) => act('kp', `c17x_keeper${art}`, x, y, dir, o);
 export const objStep17a = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective17a((f) => !!c.flags?.[f])]]); }];
 const obj = objStep17a;
-const RING = 'sparkle', HUM = 'ice'; // 葉が 1枚 鳴る・森じゅうが 鳴る（曲の 係の 音が できるまで、今 ある 音）
+const RING = 'sparkle'; // 葉が 1枚 鳴る（曲の 係の 音が できるまで、今 ある 音）
 // 家族の ならび: 先頭の 人から（番号も この 順）
 const family = (run) => { const l = [...run.everyone], i = l.indexOf(run.owner); if (i > 0) l.unshift(...l.splice(i, 1)); return l; };
 const lead = (run) => family(run)[0].char.name;
@@ -58,7 +58,7 @@ const knockScene = () => {
       }
     }],
     ...drum(), ...N('ドン、ドコ、ドン。'),
-    w(3600),
+    ['wait', 3600, true],
     sfx('c15_don_far'), w(900), sfx('c15_knock'), w(160), sfx('c15_knock'), w(1000), sfx('c15_knock'), w(160), sfx('c15_knock'), w(260), sfx('c15_knock'), w(160), sfx('c15_knock'), w(1300), sfx('c15_don_far'),
     ...N('ドン。…ドコ。…ドコ、ドコ。\n……ドン。'),
     ...S(SP, 'あっ。今、まちがえた！'),
@@ -80,8 +80,8 @@ const knockScene = () => {
 // 葉が 鳴る 輪: 立って いる 所から、となりの 木、その となりの 木へ
 const S0 = { x: P.stand.x + 0.5, y: P.stand.y + 0.5 };
 const WAVES = (() => { const l = TREES17A.map((q) => ({ ...q, d: Math.hypot(q.x - S0.x, (q.y - S0.y) * 1.2) })).filter((q) => q.d < 20).sort((a, b) => a.d - b.d); return [[0, 1], [1, 3], [3, 7], [7, 13], [13, 22]].map(([a, b]) => l.slice(a, b)); })();
-const ringIn = (i) => WAVES[i].map((q, n) => act(`lf${i}_${n}`, 'c17x_ring', q.x + 0.5, q.y + 1.4, 'down', { lift: 2.6, shadow: false, live: 'light' }));
-const ringOut = (i) => WAVES[i].map((_, n) => ['remove', `lf${i}_${n}`]);
+const ringIn = (i) => (C17A_WAVE ? (i ? [] : [act('ring17', 'c17x_wave', WAVES[0][0].x + 0.5, WAVES[0][0].y + 0.5, 'down', { shadow: false, live: 'light' })]) : WAVES[i].map((q, n) => act(`lf${i}_${n}`, 'c17x_ring', q.x + 0.5, q.y + 1.4, 'down', { lift: 2.6, shadow: false, live: 'light' })));
+const ringOut = (i) => (C17A_WAVE ? [] : WAVES[i].map((_, n) => ['remove', `lf${i}_${n}`]));
 const forestScene = () => {
   const { x, y } = P.stand;
   return [
@@ -90,10 +90,10 @@ const forestScene = () => {
     ...S(NO, '…鉄の森、か。\nあの船長、本当の事を言ってたんだな。'),
     ...S(CZ, '『こわくて、すぐ帰りました』も、\n本当でしたね。'),
     sfx('wind'), ...N('風が、すっと通った。'),
-    ['bgm', C17A_TRACKS.iron], sfx(RING), ...ringIn(0), ...N('ちりん。\n葉が一枚、鳴った。'),
-    // だれも 話さない 所（約 10びょう）。曲の はじめも、葉が となりへ 広がる 形
-    w(700), sfx(RING), ...ringIn(1), w(1500), sfx(RING), ...ringIn(2), w(1500), ['look', x + 0.5, y - 6], sfx(HUM), ...ringIn(3), w(1500), sfx(HUM), ...ringIn(4), ['look', x + 0.5, y - 8], w(2600),
-    ...ringOut(0), ...ringOut(1), w(600), ...ringOut(2), w(600), ...ringOut(3), w(700), ...ringOut(4).slice(1), w(1200), sfx(RING), w(700), ['remove', 'lf4_0'],
+    sfx(RING), act('lf', 'c17x_ring', WAVES[0][0].x + 0.5, WAVES[0][0].y + 1.4, 'down', { lift: 2.6, shadow: false, live: 'light' }), ...N('ちりん。\n葉が一枚、鳴った。'),
+    // だれも 話さない 所（曲の はじめの 14.5びょうと 同じ）。曲と 光は、文を 読み終わってから いっしょに 始める（読む 速さで ずれない）。音は 曲が 鳴らす
+    ['bgm', C17A_TRACKS.iron], ...ringIn(0), ['remove', 'lf'], ['wait', 3000, true], ...ringIn(1), w(1500), ...ringIn(2), w(1500), ['look', x + 0.5, y - 6], ...ringIn(3), w(1500), ...ringIn(4), ['look', x + 0.5, y - 8], w(2100),
+    ...ringOut(0), ...ringOut(1), w(600), ...ringOut(2), w(600), ...ringOut(3), w(700), ...ringOut(4).slice(1), ['wait', 3000, true], ['remove', C17A_WAVE ? 'ring17' : 'lf4_0'],
     ...N('最後の一枚が鳴って\nまた、静かになった。'),
     ['look', x + 1.5, y - 1], w(700), bd(x + 3, y + 0.8, 'left'), sfx(RING),
     ...N('{buddy}が、しっぽの先で\nちりん、と一回おまけをした。'),
@@ -126,7 +126,7 @@ const meetScene = () => [
   ...S(SP, 'わあ…。鳥みたい。\nすごく、きれ…'),
   mv('kp', K.x, K.y, 14, { lift: 0, keepDir: true }), sfx('blast'), ['shake'], ['look', K.x, K.y + 1.5],
   ...N('どすん！！'),
-  act('dt', 'c17x_dent', K.x, K.y + 0.3, 'down', { shadow: false }), kp('', K.x, K.y), act('um', 'c17x_umb', K.x + 1.3, K.y - 0.2), w(700),
+  act('dt', 'c17x_dent', K.x, K.y + 0.3, 'down', { shadow: false }), kp('_land', K.x, K.y), act('um', 'c17x_umb', K.x + 1.3, K.y - 0.2), w(600), kp('', K.x, K.y), w(200),
   ...S(NO, '…着地だけ、鳥じゃないな。'),
   ...S(CZ, '足が！　四角いです！\n足跡の、ひとです！！'),
   ...N('背は、子どもくらい。四角い体に\nやわらかい、こけが生えている。'),
@@ -143,7 +143,7 @@ const meetScene = () => [
   mv('kp', BD[0] - 1.5, BD[1], 3), ['face', 'kp', 'right'], ['look', BD[0] - 1, BD[1] + 0.5],
   ...N('最後に、{buddy}の前で止まった。'),
   kp('_hand', BD[0] - 1.5, BD[1], 'right'), w(900), kp('', BD[0] - 1.5, BD[1], 'right'), w(900), kp('_hand', BD[0] - 1.5, BD[1], 'right'), w(1400),
-  sfx('c15c_tap'), ...N('こつん。\nとても、小さな音だった。'),
+  kp('_knock', BD[0] - 1.5, BD[1], 'right'), sfx('c15c_tap'), ...N('こつん。\nとても、小さな音だった。'),
   kp('', BD[0] - 1.5, BD[1], 'right'), w(1200), sfx('c15_kyu'), w(700), sfx('c15d_fun'), mv('bd', BD[0] + 0.5, BD[1], 2, { keepDir: true }), w(500), mv('bd', BD[0] - 0.8, BD[1], 9, { keepDir: true }),
   sfx('hit'), ['shake'], act('kp', 'c17x_keeper_roll', BD[0] - 1.5, BD[1], 'left'), ['move', 'kp', [[BD[0] - 15, BD[1] + 0.4]], { speed: 10, nowait: true }],
   ...N('ごつーーん！！'),
@@ -201,13 +201,13 @@ const LINE = [0, 1, 2, 3, 4].map((i) => [ST.x - 1.6 + i * 1.5, ST.y + 3.2]);
 const blanketEnd = () => [
   ['call', async (run) => {
     const n = Math.max(0, Number(run.owner.c17aWoke) || 0), many = n >= WOKE17.many, few = !many && n >= WOKE17.few;
-    const row = LINE.slice(0, many ? Math.min(LINE.length, n) : few ? 1 : 0), rb = (i, art, dir = 'left') => act(`rb${i}`, art, ...row[i], dir), all = (art, dir) => row.map((_, i) => rb(i, art, dir));
-    await run.runSteps([['bgm', null], ['fade', 'out'], ['teleport', IRON, ST.x, ST.y, 'up'], ['look', ST.x + 0.5, ST.y + 0.6], kp('', ST.x + 0.5, ST.y - 0.9), bd(...BD, 'left'), ...all('c17x_robo_walk', 'up'), ['fade', 'in'], w(500)]);
+    const row = LINE.slice(0, many ? Math.min(LINE.length, n) : few ? 1 : 0), rb = (i, art, dir = 'left') => act(`rb${i}`, roboArt17(i, art), ...row[i], dir), all = (art, dir) => row.map((_, i) => rb(i, art, dir));
+    await run.runSteps([['bgm', null], ['fade', 'out'], ['teleport', IRON, ST.x, ST.y, 'up'], ['look', ST.x + 0.5, ST.y + 0.6], kp('', ST.x + 0.5, ST.y - 0.9), bd(...BD, 'left'), ...all('_walk', 'up'), ['fade', 'in'], w(500)]);
     if (run.aborted) return;
     if (!n) await run.runSteps([['look', ST.x + 0.5, ST.y - 4], w(600), ...N('だれも、起きなかった。\n森じゅうの寝息が、そろっている。'), ...S(NO, '（…おれたち、すごいな）')]);
-    else if (few) await run.runSteps([...N('後ろで、一台が目を開けた。'), ...S(RB, 'まだ、夜ですか。'), ...S(SP, '夜だよー。'), ...S(RB, 'おやすみなさい。'), sfx('c15b_rustle'), rb(0, 'c17x_robo_b')]);
+    else if (few) await run.runSteps([...N('後ろで、一台が目を開けた。'), ...S(RB, 'まだ、夜ですか。'), ...S(SP, '夜だよー。'), ...S(RB, 'おやすみなさい。'), sfx('c15b_rustle'), rb(0, '_b')]);
     else await run.runSteps([['look', ST.x + 2, ST.y + 2.4], ...N('振り返ると、長い行列ができていた。'), ...S(RB, 'まだ、夜ですか。'), ...S('後ろのロボット', 'まだ、夜ですか。'), ...S('その後ろのロボット', '…前のひとに、\n聞いてください。'), ...S(SP, 'みんなー！　まだ、夜だよー！'),
-      ...row.flatMap((_, i) => [sfx('c15c_tap'), rb(i, 'c17x_robo_b'), w(i ? 260 : 700)]), ...N('ぱたん。ぱたん、ぱたん、ぱたん。\n行列は、その場で座って寝た。')]);
+      ...row.flatMap((_, i) => [sfx('c15c_tap'), rb(i, '_b'), w(i ? 260 : 700)]), ...N('ぱたん。ぱたん、ぱたん、ぱたん。\n行列は、その場で座って寝た。')]);
     if (run.aborted) return;
     await run.runSteps([['look', ST.x + 0.5, ST.y - 0.4], ...family(run).flatMap((_, i) => S(KP, `${i + 1}番。上手です。`)), ...S(KP, '10番。…足音が、大きいです。'), ...S(NO, '数えるな、そんな物まで。'), ...row.map((_, i) => ['remove', `rb${i}`])]);
   }],
@@ -274,7 +274,7 @@ const workScene = () => [
   ...tap(), w(900), ...tap(), ...N('こつん。\n…こつん。'),
   ...S(KP, 'いい、お返事です。\nもどしてきます。'),
   ['remove', 'eg'], mv('kp', ...HO, 3), sfx('wind'), ...fly(true), ['remove', 'kp'], w(2200), sfx('c15_far'), ...N('とても遠くで、どすん。'),
-  w(3000), sfx('wind'), kp('_fly', HO[0], HO[1], 'down', { lift: 8 }), mv('kp', ...HO, 3, { lift: 3, keepDir: true }), ...N('ふわり。'), mv('kp', ...HO, 14, { lift: 0, keepDir: true }), sfx('blast'), ['shake'], kp('', ...HO), act('um', 'c17x_umb', HO[0] + 1.2, HO[1]), ...N('どすん！'),
+  ['wait', 3000, true], sfx('wind'), kp('_fly', HO[0], HO[1], 'down', { lift: 8 }), mv('kp', ...HO, 3, { lift: 3, keepDir: true }), ...N('ふわり。'), mv('kp', ...HO, 14, { lift: 0, keepDir: true }), sfx('blast'), ['shake'], kp('_land', ...HO), w(500), kp('', ...HO), act('um', 'c17x_umb', HO[0] + 1.2, HO[1]), ...N('どすん！'),
   ...S(KP, 'もどしました。'),
   ...S(CZ, 'あの！　大きな貝の上に、\n足跡、付けませんでしたか！？'),
   ...S(KP, 'あそこは、よい風が来ます。\n風を待って、飛びます。'),
@@ -290,7 +290,7 @@ const workScene = () => [
   ...S(CZ, '三枚も、かかってました。'),
   ...S(KP, '…3枚。', 'お返事は、しましたか。'),
   ...S(SP, 'うん。こつん、って。'),
-  w(3200), kp('_sit', LN[0] + 1.4, LN[1]), sfx('c15c_tap'), act('um', 'c17x_umb', LN[0] + 3.2, LN[1] + 0.5), ...N('ぺたん。\n四角い体が、床に座った。'),
+  ['wait', 3200, true], kp('_sit', LN[0] + 1.4, LN[1]), sfx('c15c_tap'), act('um', 'c17x_umb', LN[0] + 3.2, LN[1] + 0.5), ...N('ぺたん。\n四角い体が、床に座った。'),
   ...S(NO, 'おい。大丈夫か。'),
   ...S(KP, '…立ち方を、忘れました。'),
   mv('bd', LN[0] + 0.1, LN[1] + 0.2, 2), ['face', 'bd', 'down'], sfx('c15_stomp'), ...N('{buddy}がとなりに来て\nすとん、と座った。'),
