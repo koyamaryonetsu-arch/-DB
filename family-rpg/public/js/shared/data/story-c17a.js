@@ -26,7 +26,7 @@ const mv = (id, x, y, speed, o = {}) => ['move', id, [o.lift === undefined ? [x,
 const kp = (art, x, y, dir = 'down', o = {}) => act('kp', `c17x_keeper${art}`, x, y, dir, o);
 export const objStep17a = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective17a((f) => !!c.flags?.[f])]]); }];
 const obj = objStep17a;
-const RING = 'sparkle', HUM = 'ice'; // 葉が 1枚 鳴る・森じゅうが 鳴る（曲の 係の 音が できるまで、今 ある 音）
+const RING = 'sparkle'; // 葉が 1枚 鳴る（曲の 係の 音が できるまで、今 ある 音）
 // 家族の ならび: 先頭の 人から（番号も この 順）
 const family = (run) => { const l = [...run.everyone], i = l.indexOf(run.owner); if (i > 0) l.unshift(...l.splice(i, 1)); return l; };
 const lead = (run) => family(run)[0].char.name;
@@ -90,10 +90,10 @@ const forestScene = () => {
     ...S(NO, '…鉄の森、か。\nあの船長、本当の事を言ってたんだな。'),
     ...S(CZ, '『こわくて、すぐ帰りました』も、\n本当でしたね。'),
     sfx('wind'), ...N('風が、すっと通った。'),
-    ['bgm', C17A_TRACKS.iron], sfx(RING), ...ringIn(0), ...N('ちりん。\n葉が一枚、鳴った。'),
-    // だれも 話さない 所（約 10びょう）。曲の はじめも、葉が となりへ 広がる 形
-    w(700), sfx(RING), ...ringIn(1), w(1500), sfx(RING), ...ringIn(2), w(1500), ['look', x + 0.5, y - 6], sfx(HUM), ...ringIn(3), w(1500), sfx(HUM), ...ringIn(4), ['look', x + 0.5, y - 8], w(2600),
-    ...ringOut(0), ...ringOut(1), w(600), ...ringOut(2), w(600), ...ringOut(3), w(700), ...ringOut(4).slice(1), w(1200), sfx(RING), w(700), ['remove', C17A_WAVE ? 'ring17' : 'lf4_0'],
+    sfx(RING), act('lf', 'c17x_ring', WAVES[0][0].x + 0.5, WAVES[0][0].y + 1.4, 'down', { lift: 2.6, shadow: false, live: 'light' }), ...N('ちりん。\n葉が一枚、鳴った。'),
+    // だれも 話さない 所（曲の はじめの 14.5びょうと 同じ）。曲と 光は、文を 読み終わってから いっしょに 始める（読む 速さで ずれない）。音は 曲が 鳴らす
+    ['bgm', C17A_TRACKS.iron], ...ringIn(0), ['remove', 'lf'], w(3000), ...ringIn(1), w(1500), ...ringIn(2), w(1500), ['look', x + 0.5, y - 6], ...ringIn(3), w(1500), ...ringIn(4), ['look', x + 0.5, y - 8], w(2100),
+    ...ringOut(0), ...ringOut(1), w(600), ...ringOut(2), w(600), ...ringOut(3), w(700), ...ringOut(4).slice(1), w(3000), ['remove', C17A_WAVE ? 'ring17' : 'lf4_0'],
     ...N('最後の一枚が鳴って\nまた、静かになった。'),
     ['look', x + 1.5, y - 1], w(700), bd(x + 3, y + 0.8, 'left'), sfx(RING),
     ...N('{buddy}が、しっぽの先で\nちりん、と一回おまけをした。'),
