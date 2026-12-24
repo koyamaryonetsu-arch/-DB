@@ -1040,7 +1040,7 @@ export class Field3D {
     }
     const cam = this.camera;
     // 大鳥で とんでいる ときは カメラを すこし 高く（とおくまで 見える）
-    const zoom = f.game.sky?.flying ? 1.35 : f.wide10a && f.map?.c15 ? 1.6 : 1; // 第150回: 首長の 顔まで 入るように 引く
+    const zoom = f.game.sky?.flying ? 1.35 : f.wide10a && f.map?.c15 ? 1.6 : f.zoom15 || 1; // 第150回: 首長の 顔まで 入るように 引く
     this.zoom = (this.zoom || 1) + (zoom - (this.zoom || 1)) * Math.min(1, dt / 400);
     cam.position.copy(this.target).addScaledVector(BACK, this.dist * this.zoom);
     if (this.scene.fog && !this.dark) {
@@ -1104,7 +1104,7 @@ export class Field3D {
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
     else this.herd3?.clear();
-    if (m.king || f.king15) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
+    if (m.king || f.king15 || f.qs?.kg || this.king3) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
     else this.king3?.clear();
     this.animFloor?.update(this.time);
     if (m.trail || this.trail3) (this.trail3 || (this.trail3 = new Trail3D(THREE))).update(f, this.scene); // 第151回: かき分けた 道

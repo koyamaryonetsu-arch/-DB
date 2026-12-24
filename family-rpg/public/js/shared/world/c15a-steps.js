@@ -9,7 +9,7 @@ import { footfalls, herdNow } from '../c15-herd.js';
 import { partyOf } from './party.js';
 
 // 相棒の 大きさ（幕ごとに 大きく なる。第151回: 第2幕は ひざの 高さ・第153回: 第3幕は 肩の 高さ）
-export const buddyStage = (flags) => (flags?.c15c_start ? 3 : flags?.c15b_start ? 2 : flags?.[C15A.hatch] ? 1 : 0);
+export const buddyStage = (flags) => (flags?.c15d_start ? 4 : flags?.c15c_start ? 3 : flags?.c15b_start ? 2 : flags?.[C15A.hatch] ? 1 : 0);
 
 // その 人の そばを、相棒が 歩いて いるか（大きさ 1〜4。いなければ 0）
 export function buddyAt(world, s) {
@@ -60,7 +60,7 @@ export function tickC15a(world) {
       continue;
     }
     if (herdNow(h, now).some((d) => Math.abs(d.x - s.x) < 5.5 * d.s)) st.under = true;
-    if (s.busy || s.invuln > 0) continue;
+    if (s.busy || s.invuln > 0 || map.ride15) continue; // 相棒の 背中（第154回）なら、足の 間も へいき
     const hit = footfalls(h, last, now).find((f) => Math.hypot(f.x - s.x, (f.y - s.y) * 1.3) < BUMP * (f.s / 0.72));
     if (!hit) continue;
     const back = st.side || (s.y >= h.y ? 1 : -1);

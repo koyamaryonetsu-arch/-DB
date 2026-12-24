@@ -43,6 +43,7 @@ import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-ar
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { MONS, standKind, standShut } from './render/mon-fine-cache.js';
+import { mount15, speed15, stepC15d } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -376,6 +377,7 @@ export class Field {
     const minDim = Math.min(w, h);
     this.scale = Math.max(2, Math.floor(minDim / (16 * 13)));
     if (Math.min(w, h) / this.scale < 16 * 9) this.scale = Math.max(1, this.scale - 1);
+    if (this.far15d) this.scale = Math.max(1, Math.round(this.scale * 0.75)); // 第154回: 相棒の 背中・足音の 道
     this.scale = wideScale10a(this, this.scale); // 第94回 A班: 見はらし台で 広く 引く
     this.vw = Math.ceil(w / this.scale);
     this.vh = Math.ceil(h / this.scale);
@@ -609,7 +611,7 @@ export class Field {
         if (!this.solidAt(Math.floor(me.x) + d[0], Math.floor(me.y) + d[1])) this.startSlide(d[0], d[1]);
         me.moving = false;
       } else {
-        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y));
+        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this));
         let moved = false;
         // 大鳥で とんでいる ときは マップの はし まで どこでも（sky.js）
         if (flying) {
@@ -646,6 +648,7 @@ export class Field {
     this.updateActors(dt);
     updateQs(this, dt);
     stepTrail(this); updateDrum(this); updateFace(this, dt); updateFar(this, dt); // 第151回
+    stepC15d(this, dt); // 第154回
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);
@@ -1271,7 +1274,7 @@ export class Field {
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
-    if (m.king || this.king15) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
+    if (m.king || this.king15 || this.qs?.kg) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
     this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら
     if (m.sparkles) {
@@ -1360,7 +1363,7 @@ export class Field {
     // 第150回: 第5部（立って いる 物・草・首長・うしろの 人の 影）
     sceneObjs2D(this, ctx, objs, camX, camY, this.vw, this.vh);
     if (m.herd) herdObjs2D(this, ctx, objs, camX, camY, this.vw);
-    if (m.king || this.king15) kingObjs2D(this, ctx, objs, camX, camY, this.vw);
+    if (m.king || this.king15 || this.qs?.kg) kingObjs2D(this, ctx, objs, camX, camY, this.vw);
     if (r.under) shades2D(this, ctx, objs, camX, camY);
     objs.sort((a, b) => a.y - b.y);
     for (const o of objs) o.draw();
@@ -1830,7 +1833,8 @@ export class Field {
   // ───────────── 乗り物（第37回。data/vehicles.js・render/vehicle-art.js） ─────────────
   // 自分: えらんだ 乗り物に、走っている 時だけ 乗る。船・大鳥・竜・トロッコ・イベントで かくれている 時は 乗らない
   myVehicle() {
-    const me = this.me, sky = this.game.sky;
+    const me = this.me, sky = this.game.sky, own = mount15(this);
+    if (own) return own; // 第154回: 相棒の 背中（止まって いても 乗った まま）
     return rideShown(chosenVehicle(this.game.me), {
       running: !!(me.moving && me.running),
       ship: !!this.map && this.isOnWater(me.x, me.y),
@@ -1844,6 +1848,7 @@ export class Field {
 
   // ほかの 人: サーバーの いちの じょうほう（vh … 走って 乗っている 時だけ とどく）
   otherVehicle(o) {
+    if (this.map?.ride15 && o?.vh && !o.air) return o.vh; // 第154回: 止まって いても
     return rideShown(o?.vh, { running: !!o?.moving, ship: !!this.map && this.isOnWater(o.x, o.y), air: !!o?.air, past: !!this.map?.past });
   }
 
@@ -1863,10 +1868,10 @@ export class Field {
   }
 
   // 生き物の 乗り物・大鳥・竜の こまかい 絵（render/vehicle-fine.js）。res 4 の 画面・まだ ない 間は null（これまでの 絵）
-  fineRide(id, look, job, eq, dir) {
+  fineRide(id, look, job, eq, dir, time = this.time) {
     if (this.heroes.res !== 8 || !hasFine(id)) return null;
-    if (!look) return this.mounts.ride(id, '', null, dir, this.time); // だれも 乗って いない
-    return this.withRider(look, job, eq, dir, (tag, riderOf) => tag && this.mounts.ride(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`, riderOf, dir, this.time)) || null;
+    if (!look) return this.mounts.ride(id, '', null, dir, time); // だれも 乗って いない
+    return this.withRider(look, job, eq, dir, (tag, riderOf) => tag && this.mounts.ride(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`, riderOf, dir, time)) || null;
   }
 
   // 第138回: 乗り物の こまかい 絵（人・乗り物）が まだの 間の かわり。これまでの 粗い 絵を ちらっと 出さない
@@ -1890,7 +1895,7 @@ export class Field {
 
   // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）。who・moving … holdRide（乗った すぐ あと）
   vehicleSprite(id, look, job, eq, dir, who = null, moving = 'run') {
-    const fine = this.holdRide(who, id, () => this.fineRide(id, look, job, eq, dir || 'down')
+    const fine = this.holdRide(who, id, () => this.fineRide(id, look, job, eq, dir || 'down', !moving && this.map?.ride15 ? 0 : this.time)
       || (hasFine(id) ? null : this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => tag && vehicleCanvas(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf, dir || 'down', Math.floor(this.time / 120) % vehicleFrames(id)))),
     () => this.heroes.sprite(who, look, job, dir || 'down', moving, eq, this.time));
     if (fine) return fine;
