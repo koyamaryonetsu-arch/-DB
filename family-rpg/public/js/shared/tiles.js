@@ -229,6 +229,8 @@ export const T = {
   C15D_DUST: 1611, C15D_PATH: 1612, C15D_FOSSIL: 1613, C15D_SLATE: 1614, C15D_CLIFF: 1615, C15D_DCLIFF: 1616, C15D_SCRUB: 1617, C15D_STRAW: 1618,
   C15D_POND: 1619, C15D_FILL: 1620, C15D_BONES: 1621, C15D_VERT: 1622, C15D_FEMUR: 1623, C15D_HIDE: 1624, C15D_AMMON: 1625, C15D_BTREE: 1626,
   C15D_BUSH: 1627, C15D_ROCK: 1628, C15D_TUSK: 1629, C15D_GLOW: 1630, C15D_SKULL: 1631, C15D_LAMP: 1632, C15D_SIGN: 1633, C15D_NESTRIM: 1634,
+  // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
+  C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1400,6 +1402,14 @@ def(T.C14D_WELCOME, 'c14d_welcome', { solid: true, talkThrough: true, mapColor: 
 def(T.C14D_VASE, 'c14d_vase', { solid: true, talkThrough: true, mapColor: '#ff9ab8' }); // 大きな 花びん
 def(T.C14D_BASIN, 'c14d_basin', { solid: true, talkThrough: true, mapColor: '#5aa8e0' }); // お皿を あらう たらい
 def(T.C14D_MUSIC, 'c14d_music', { solid: true, talkThrough: true, mapColor: '#c03a28' }); // 太鼓と 笛と すず
+// 第4部 第3章 第3幕の A役の 物（第147回 A役）
+def(T.C14CX_CREAK, 'c14cx_creak', { mapColor: '#b4703c' }); // ぎしぎし 鳴る 板
+def(T.C14CX_STRAW, 'c14cx_straw', { mapColor: '#d8b050' }); // わら（足音が しない）
+def(T.C14CX_STREAM, 'c14cx_stream', { anim: true, mapColor: '#4a94c4' }); // 浅い 流れ（歩ける。4コマ）
+def(T.C14CX_BELL, 'c14cx_bell', { solid: true, mapColor: '#b8dcf4' }); // 谷の 空の 風鈴の 柱
+def(T.C14CX_BELL_ON, 'c14cx_bell_on', { solid: true, anim: true, mapColor: '#ffe890' }); // 鳴った 風鈴
+def(T.C14CX_ROCK, 'c14cx_rock', { solid: true, mapColor: '#8a909e' }); // 石の ゆかの 上の 岩（T.ROCK は 下が 草）
+def(T.C14CX_LEDGE, 'c14cx_ledge', { solid: true, mapColor: '#5a6272' }); // 水路の 手前の ひくい 石（2.5Dで 水と 人が かくれない）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;
