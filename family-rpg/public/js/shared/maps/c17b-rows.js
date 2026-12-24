@@ -46,7 +46,7 @@ export const YARD_POS17B = {
   south: [23, 24, 25].map((x) => ({ x, y: 49 })), arrive: { x: 24, y: 45 }, scene: { x: 2, y: 39, w: 45, h: 1 }, stand: { x: 24, y: 28 }, again: { x: 2, y: 34, w: 45, h: 1 },
   slab: { x: 24, y: 20 }, bump: { x: 41, y: 27 }, moons: [{ x: 13, y: 5 }, { x: 34, y: 5 }], tree: { x: 24, y: 13 }, robo: { x: 13, y: 26 }, bug: { x: 34, y: 33 }, bed: { x: 12, y: 24 },
 };
-export const YARD_CHESTS17B = [[6, 38], [43, 14]];
+export const YARD_CHESTS17B = [[10, 37], [39, 14]];
 export const YARD_ROWS17B = (() => {
   const W = 49, H = 50, g = grid(W, H, '*'), P = YARD_POS17B, c = 24.5;
   disc(g, c, 25, 21, 19.5, 'g'); fill(g, 21, 40, 27, H - 1, 'g', ['*']); fill(g, 23, 21, 25, H - 1, 'p', ['g']); disc(g, c, 24, 8, 6, 'p', ['g']);
