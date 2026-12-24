@@ -30,9 +30,9 @@ export const C15B_MEDAL = { [C15B_WING]: 'boss_c15b_wing', [C15B_DOSUN]: 'boss_c
 //   few・bare・solo・monK・dmgK・spdK … 前の 幕と おなじ（人数で 合わせる）
 const WING = {
   kind: 'wing', sky: { first: 3, every: 5, wait: 340, far: 0.5, dive: 0.82, guardCut: 0.3, voices: 2, stuck: 1, scare: 2, open: 1.4, move: 0.5 },
-  few: { hp: [0.85, 0.72, 0.82, 0.92, 1], atk: [1, 0.9, 0.95, 1, 1] },
+  few: { hp: [0.85, 0.72, 0.82, 0.92, 1.18], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
-  solo: { hp: 0.36, atk: 1 },
+  solo: { hp: 0.66, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
 };
 // ドスンの しかけ（battle-c15b.js の dosun）
@@ -42,7 +42,7 @@ const DOSUN = {
   kind: 'dosun', ball: { first: 4, every: 5, wait: 260, rock: 240, hard: 0.3, roll: 0.44, guardCut: 0.35, rest: 1, restAll: 2, open: 1.7, back: 0.5 },
   few: { hp: [0.85, 0.72, 0.82, 0.92, 1], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
-  solo: { hp: 0.34, atk: 1 },
+  solo: { hp: 0.43, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
 };
 const RES = (o) => ({ ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, ...o });
@@ -96,15 +96,15 @@ export const MONSTERS_C15B = {
 
   // ── 中ボス「風切りのオオツバサ」（渡り鳥の 岩）──
   [C15B_WING]: {
-    name: '風切りのオオツバサ', short: WING_SHORT, lv: 158, mp: 9999, hp: 20000, str: 2660, def: 500, agi: 340, mag: 1500, speed: 5.8, exp: 128000, gold: 45000,
-    race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'claw', region: 8, spdK: SPDK, dmgK: { k: 1.35, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.45 },
+    name: '風切りのオオツバサ', short: WING_SHORT, lv: 158, mp: 9999, hp: 14800, str: 2660, def: 500, agi: 340, mag: 1500, speed: 5.8, exp: 128000, gold: 45000,
+    race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'claw', region: 8, spdK: SPDK, dmgK: { k: 1.27, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.54 },
     drops: { bonus: ['c15b_big_feather', 'star_iron'], medal: C15B_MEDAL[C15B_WING] }, resist: RES({ bolt: 1.2, wind: 0.7 }), c15b: WING,
     actions: [{ w: 3, id: 'm15w_beak' }, { w: 2, id: 'm15w_gust', cond: 'notRecent:m15w_gust' }, { w: 1, id: 'm15w_cry', cond: 'notRecent:m15w_cry' }],
     desc: '翼を広げると、家より大きい翼竜。岩の上の巣を守っている。高い空は平気なのに、急な大声には、とても弱い。',
   },
   // ── ボス「草山のドスン」（草が たおれた 丸い 所）──
   [C15B_DOSUN]: {
-    name: '草山のドスン', short: DOSUN_SHORT, lv: 159, mp: 9999, hp: 22500, str: 2700, def: 560, agi: 260, mag: 1520, speed: 5.4, exp: 132000, gold: 46000,
+    name: '草山のドスン', short: DOSUN_SHORT, lv: 159, mp: 9999, hp: 23000, str: 2700, def: 560, agi: 260, mag: 1520, speed: 5.4, exp: 132000, gold: 46000,
     race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.15, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c15b_back_flower', 'star_iron'], medal: C15B_MEDAL[C15B_DOSUN] }, resist: RES({ ice: 1.2 }), c15b: DOSUN,
     actions: [{ w: 3, id: 'm15d_tail' }, { w: 2, id: 'm15d_stomp', cond: 'notRecent:m15d_stomp' }, { w: 1, id: 'm15d_sneeze', cond: 'notRecent:m15d_sneeze' }],

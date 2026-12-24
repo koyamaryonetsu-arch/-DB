@@ -64,7 +64,8 @@ const QV_FILES = [
   'public/js/client/ui/quests-v2.js', 'public/js/client/render/qv-art.js',
   'public/js/shared/data/quests-b.js', 'public/js/shared/data/quests-b-talk.js', 'public/js/shared/data/quests-b-scripts.js', 'public/js/shared/world/qv-scenes.js', 'public/js/shared/world/qv-scenes-a.js', 'public/js/shared/world/qv-scenes-b.js', 'public/js/client/qv-scene-view.js',
 ];
-const placeRect = (id) => (QB_MEET.find((q) => q.place === id && q.rect) ? [QB_MEET.find((q) => q.place === id).map, QB_MEET.find((q) => q.place === id).rect] : PLACES[id] ? ['overworld', [PLACES[id].x, PLACES[id].y, PLACES[id].w, PLACES[id].h]] : SEA_PLACES[id] ? [SEA_PLACES[id].map, SEA_PLACES[id].rect] : [PAST_PLACES[id].map, PAST_PLACES[id].rect]);
+const withRect = (id) => QV_MEET.find((q) => q.place === id && q.rect); // 洞窟・第5部の わく（表の rect）
+const placeRect = (id) => (withRect(id) ? [withRect(id).map, withRect(id).rect] : PLACES[id] ? ['overworld', [PLACES[id].x, PLACES[id].y, PLACES[id].w, PLACES[id].h]] : SEA_PLACES[id] ? [SEA_PLACES[id].map, SEA_PLACES[id].rect] : [PAST_PLACES[id].map, PAST_PLACES[id].rect]);
 // 町の わくの 外の 歩ける マスと、そこから 1歩で 入れる わくの 中の マス
 function doorOf(pid) {
   const [map, [rx, ry, rw, rh]] = placeRect(pid);
@@ -156,7 +157,8 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
   }
   for (const q of QV_MEET) {
     const { map, n } = npcAnywhere(q.npc);
-    assert.equal(placeAt(map, Math.floor(n.x), Math.floor(n.y)), q.place, `${q.id}: 町の 中`);
+    if (q.part === 5 && q.rect) assert.equal(map, q.map, `${q.id}: 同じ 地図`); // 第5部の わくは 入り口だけ（人は 遊びの 場所に いる）
+    else assert.equal(placeAt(map, Math.floor(n.x), Math.floor(n.y)), q.place, `${q.id}: 町の 中`);
     assert.ok(n.bang, `${q.id}: 「！」`);
     const has = (f) => f === qvFlag.met(q.id) || f === q.wait || f === '@night';
     assert.ok(condOk(n.show, has) && condOk(n.bang, has), `${q.id}: あとで → 町で「！」`);
