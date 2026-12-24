@@ -109,7 +109,7 @@ const slopeScene = () => [
 
 // ───── 3 息の 文字の 洞くつ ─────
 // 壁の 前に 白い くもりと 字を 出す（読む 間 だけ。i … 何番めの 壁・3 は 大王の 壁）
-const breath = (i, text) => { const q = i < 3 ? V.walls[i] : H.letter; return ['actor', 'br', { sprite: `breath:${text}`, x: q.x + 0.5, y: q.y + 1.06 }]; };
+const breath = (i, text) => { const q = i < 3 ? V.walls[i] : H.letter; return ['actor', 'br', { sprite: `breath:${text}`, x: q.x + 0.5, y: q.y + 1.4, lift: 1, shadow: false }]; };
 const read = (i, text, steps) => [['guestHide', true], ['sfx', 'wind'], breath(i, text), ...steps, ['remove', 'br'], ['guestHide', false]];
 const WORDS = [
   (x) => (x.flag(C16C.act3) ? read(0, 'いい天気', N('「いい天気」\n…洞くつの中なのに。')) : read(0, 'ようこそ', [...N('凍った壁に、息をはいた。\n白くくもって、文字が出てきた。', '「ようこそ」'), ...S(SP, 'だれかいるの？　…こんにちはー！')])),

@@ -8,7 +8,7 @@ import { C16B_MARK, C16B_CHEST_IDS, C16B_FOOT_NAME, C16B_GROVE_NAME, C16B_RIVER_
 import { FOOT_ROWS16B, FOOT_POS16B, FOOT_CHESTS16B, RIVER_ROWS16B, RIVER_POS16B, RIVER_CHESTS16B, RIVERS16B, HALL_ROWS16B, HALL_POS16B, HALL_CHESTS16B } from './c16b-rows.js';
 
 export const C16B_CHESTS = { c16b_b1: { item: 'star_shard', n: 15 }, c16b_b2: { gold: 30000 }, c16b_b3: { item: 'silver_shard', n: 19 }, c16b_b4: { item: 'star_sand', n: 16 }, c16b_b5: { gold: 32000 } };
-const ROCKS = { W: TB.CLIFF, k: TB.GROUND, g: TB.GEMFLOOR, h: TB.HALL, '*': TB.FLOWER, p: TB.PATH, C: TB.GEM, c: TB.GEMS, r: TB.ROCK, I: TB.PILLAR, V: TB.VENT, T: TB.TREE, l: TB.LAMP, N: TB.NEST, F: TB.FILL, L: TB.LAVA, O: TB.TABLE, S: TB.SPOT, R: TB.ROOT };
+const ROCKS = { W: TB.CLIFF, k: TB.GROUND, g: TB.GEMFLOOR, h: TB.HALL, '*': TB.FLOWER, p: TB.PATH, C: TB.GEM, c: TB.GEMS, r: TB.ROCK, I: TB.PILLAR, V: TB.VENT, T: TB.TREE, l: TB.LAMP, N: TB.NEST, F: TB.FILL, L: TB.LAVA, O: TB.TABLE, S: TB.SPOT, R: TB.HALL }; // R … 主の うしろの 穴（見えるのは C16B_MARK.root の あと）
 const SAFE = 'safe:c16b';
 const look = { ground: TB.GROUND, outside: 'c16rock', bg2d: '#3a2028' };
 
