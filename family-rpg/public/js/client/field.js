@@ -1933,7 +1933,7 @@ export class Field {
 
   myFollowers() {
     const p = this.game.party;
-    if (!p || p.leader !== this.game.sid) return [];
+    if (!p || p.leader !== this.game.sid || this.map?.race16) return []; // 溶岩すべり大会: 仲間は 岸で 待つ（第158回）
     const out = [];
     // 見た目装備（lookEquip）が あれば その 絵（shared/look-equip.js）
     for (const s of p.supports || []) out.push({ look: s.look, job: s.job, eq: shownEquip(s), mon: colorMon(s.species, s.color) });

@@ -12,7 +12,7 @@ import { result27, END_C16B, home27, SHADOW28, tale28, END_C16C } from '../data/
 import { N } from '../data/fq-common.js';
 
 const { LEN, LOST, Y0, MID, V } = RACE16;
-const RIVALS = [['ツルリ', 1.5, 0.4], ['ノロリ', 1.05, 1.1], ['クルリ', 1.25, 0.8]]; // 名前・左右の 速さ・気まぐれ
+const RIVALS = [['ツルリ', 1.1, 0.8], ['ノロリ', 0.6, 1.3], ['クルリ', 0.85, 1]]; // 名前・左右の 速さ・気まぐれ
 const LANES = [0, -2, 2, -4, 4];
 const COUNT = 800;
 const WORDS = ['左右に動いて、赤い水晶を集めよう', '岩は、よけると速い。当たっても、へいき', '岸で、竜たちが応援している！', 'もう半分だ！', 'もうすぐ、ゴール！'];
@@ -36,7 +36,7 @@ const RACE = {
     }
     if (st.ph === 'count') {
       const c = Math.floor(st.t / COUNT); if (c === st.c) return; st.c = c;
-      if (c < 3) { k.tone(523, 0.18); for (const s of k.parts) k.pop(s.x, s.y - 2.2, `${3 - c}`, COUNT - 60); return; }
+      if (c < 3) { k.tone(523, 0.18); for (const s of k.parts) k.pop(s.x, s.y - 1.4, `${3 - c}`, COUNT - 60); return; }
       st.ph = 'go'; st.go = k.world.now(); k.tone(1046, 0.5); k.say('すべれーっ！', 1500);
       const C = course16(st.sd), n = Math.max(1, 4 - k.parts.length), free = LANES.slice(k.parts.length).concat(LANES);
       st.riv = RIVALS.slice(0, n).map(([name, v, w], i) => ({ name, v: v * (0.9 + k.rng.next() * 0.25), w, i, C, p: k.rng.next() * 6, R: makeRun16(MID + free[i]) }));
@@ -78,9 +78,9 @@ const RACE = {
   },
   hud(g, k, s) {
     const st = g.st; if (!s || st.ph === 'end') return {};
-    if (st.ph !== 'go') return { t: '溶岩すべり大会', s: 'カメの背中で、待っていよう' };
-    const r = st.run.get(cid(s)), d = Math.max(0, Math.min(LEN, Y0 - s.y)); if (!r) return {};
-    const ahead = st.riv.filter((q) => q.R.d > d + 0.4).length + g.people.filter((m) => m !== s && Y0 - m.y > d + 0.4).length;
+    if (st.ph !== 'go') return { t: '溶岩すべり大会', n: st.ph === 'count' ? `${3 - Math.min(2, Math.floor(st.t / COUNT))}` : '', s: st.ph === 'count' ? '左右に動く、じゅんび！' : 'カメの背中で、待っていよう' };
+    const r = st.run.get(cid(s)); if (!r) return {}; const far = (e) => Math.max(0, Math.min(LEN, V * (k0(g.k.world, st) - e.lost) / 1000)), d = far(r); // 今の 番は「岩で おくれた 分」で 決める（通信の おくれは 入れない）
+    const ahead = st.riv.filter((q) => q.R.d > d + 0.4).length + g.people.filter((m) => m !== s && st.run.has(cid(m)) && far(st.run.get(cid(m))) > d + 0.4).length;
     return { t: r.fin ? 'ゴール！' : `今、${ahead + 1}番`, n: `水晶 ${r.n}`, g: d / LEN, c: '#ff8a5a', s: r.fin ? 'みんなを、待っていよう' : WORDS[Math.min(4, Math.floor(d / LEN * 5))] };
   },
 };

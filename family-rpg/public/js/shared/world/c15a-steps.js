@@ -18,7 +18,7 @@ export function buddyAt(world, s) {
   const host = (p && world.sessions.get(p.leader)) || s;
   const st = buddyStage(host.char?.flags);
   if (!st) return 0;
-  const mates = (p ? p.members : [s.id]).map((id) => world.sessions.get(id)).filter((m) => m?.inWorld && MAPS[m.map]?.c15 && !m.flying);
+  const mates = (p ? p.members : [s.id]).map((id) => world.sessions.get(id)).filter((m) => m?.inWorld && MAPS[m.map]?.c15 && !MAPS[m.map].race16 && !m.flying);
   const holder = mates.find((m) => m.charId === host.char.c15pal) || mates.find((m) => m === host) || mates[0];
   return holder === s ? st : 0;
 }
