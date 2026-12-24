@@ -12,10 +12,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { disableQuickEdit } from './quickedit.js';
 import { defaultDataDir, readConfig } from './datadir.js';
-import { checkAndUpdate, rollback, markExecutables, healInterrupted, repairApp } from './update.js';
+// ★ update.js は まとめて 読む。前の 版の 自動更新は 上書きの とちゅうの しるしを のこさないので、電源が 切れると
+//   「新しい index.js と 古い update.js」に なる ことが ある。名前を 1つずつ 書くと、新しい 名前が ない だけで 起動できなく なる
+import * as update from './update.js';
 import { supervise } from './supervisor.js';
 import { createErrorLog } from './errlog.js';
 
+const { checkAndUpdate, rollback, markExecutables } = update;
+const healInterrupted = update.healInterrupted || (async () => null);
+const { repairApp } = update;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.resolve(process.env.DATA_DIR || defaultDataDir());
 
@@ -39,6 +44,8 @@ const noteStop = (code) => {
   } catch { /* */ }
 };
 noteStop('start');
+// 動いて いる 間は 印を 新しく しておく（長く 遊んだ あとに 見はり役が 急に 消えても、rescue.js が「ファイルが こわれた」と まちがえない）
+setInterval(() => noteStop('start'), 2 * 60 * 1000).unref();
 let up = { status: 'skip' };
 const opts = { root: ROOT, dataDir: DATA_DIR, log: (t) => console.log(t), enabled: autoUpdateOn() && !process.env.DATA_DIR };
 if (!fromOldUpdater) {
@@ -53,7 +60,7 @@ supervise({
   env,
   justUpdated: up.status === 'updated' || fromOldUpdater,
   rollback: fromOldUpdater ? null : () => rollback(opts),
-  repair: fromOldUpdater || !opts.enabled ? null : () => repairApp(opts),
+  repair: fromOldUpdater || !opts.enabled || !repairApp ? null : () => repairApp(opts),
   exit: (code) => {
     noteStop(code);
     process.exit(code);

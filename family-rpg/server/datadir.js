@@ -33,6 +33,23 @@ export function patient(fn, { tries = 6, ms = 40 } = {}) {
   }
 }
 
+export const isLocked = (e) => LOCKED.has(e?.code);
+// たいせつな ファイル（セーブ・合言葉）を 読む。つかまれて いる だけの 時は、こわれた ことに しないで ながく まつ
+// もどりち: { text, code }（読めなければ text は null。code … 'ENOENT'・'EBUSY' など）
+export function readHeld(file, { waitMs = 60000, log = (t) => console.log(t) } = {}) {
+  const until = performance.now() + waitMs; // PC の 時計が かわっても くるわない
+  for (let said = false; ;) {
+    try {
+      return { text: patient(() => fs.readFileSync(file, 'utf8')), code: '' };
+    } catch (e) {
+      if (!isLocked(e) || performance.now() >= until) return { text: null, code: e?.code || 'ERROR' };
+      if (!said) log(`  ${path.basename(file)} を、ほかのソフトが使っているようです。読めるまで待っています…（最大${Math.ceil(waitMs / 1000)}秒）`);
+      said = true;
+      pause(500);
+    }
+  }
+}
+
 // べつの ファイルに 書いてから 入れかえる（とちゅうで 電源が 切れても、前の ファイルが のこる）
 //   sync … ディスクに とどくまで まつ（起動の 時・終わる 時・たまにしか 書かない 物だけ）
 export function writeSafe(file, text, { sync = true } = {}) {
@@ -45,6 +62,35 @@ export function writeSafe(file, text, { sync = true } = {}) {
     fs.closeSync(fd);
   }
   patient(() => fs.renameSync(tmp, file));
+}
+
+// ファイル・フォルダを 消す（なければ 何も しない。消せなければ エラー）
+// fs.rmSync だけだと、つかまれて いる 時に すぐ しっぱいする。フォルダは、消えた ことも たしかめる
+export function dropFile(file) {
+  try {
+    patient(() => fs.unlinkSync(file), { tries: 10 });
+  } catch (e) {
+    if (e?.code !== 'ENOENT') throw e;
+  }
+}
+export function dropTree(dir) {
+  try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* 下で 1つずつ */ }
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) dropTree(path.join(dir, e.name));
+    else dropFile(path.join(dir, e.name));
+  }
+  patient(() => fs.rmdirSync(dir), { tries: 10 });
+}
+
+// 控えを 新しい keep この だけ のこす（re に 合う 名前だけ さわる）
+// 名前の 日づけが 今より 先の 物は、PC の 時計が くるって いた 日の 物。先に へらす
+//   （新しい じゅんに 見えるので、そのままだと 今 つくった 控えの ほうが 消えて しまう）
+export function pruneBackups(dir, re, keep, now = Date.now()) {
+  const soon = stampOf(now + 48 * 60 * 60 * 1000);
+  const ahead = (f) => ((f.match(/\d{4}-\d\d-\d\d.*(?=\.json$)/)?.[0] || '') > soon ? 0 : 1);
+  const files = fs.readdirSync(dir).filter((f) => re.test(f)).sort((a, b) => ahead(a) - ahead(b) || (a < b ? -1 : 1));
+  while (files.length > keep) fs.unlinkSync(path.join(dir, files.shift()));
 }
 
 // こわれた ファイルを broken/ に うつす（move: false なら うつし）。もどりち: 新しい 場所（できなければ null）
@@ -93,7 +139,8 @@ export function readConfig(dir) {
 
 // 起動の 時に 1回（main.js）。もどりち: { config, state, kept }
 //   state: 'ok' … そのまま / 'new' … まだ ない / 'restored' … 前の せっていで 動かす / 'unreadable' … 読めず、前の せっていも ない
-export function openConfig(dir) {
+//          'locked' … ほかの ソフトが つかんで いて 読めない・前の せっていも ない（新しい 合言葉で 上書きしない。main.js は 終わる）
+export function openConfig(dir, { waitMs = 20000 } = {}) {
   const file = path.join(dir, 'config.json');
   const bak = `${file}.bak`;
   const read = (f) => {
@@ -103,7 +150,8 @@ export function openConfig(dir) {
       return null;
     }
   };
-  const text = read(file);
+  const { text, code } = readHeld(file, { waitMs });
+  const held = text === null && LOCKED.has(code);
   const config = text === null ? null : parseObject(text);
   if (config) {
     if (config.password && read(bak) !== text) {
@@ -114,6 +162,7 @@ export function openConfig(dir) {
   const old = parseObject(read(bak) ?? '');
   const exists = fs.existsSync(file);
   if (!exists && !old) return { config: {}, state: 'new', kept: null };
+  if (held) return old ? { config: old, state: 'restored', kept: null } : { config: {}, state: 'locked', kept: null };
   const kept = exists ? keepBroken(dir, file) : null;
   if (!old) return { config: {}, state: 'unreadable', kept };
   // 書きまちがい（「"」の わすれ など）なら、直せる ように その ままに して おく。空っぽ・消えた 時は もどす

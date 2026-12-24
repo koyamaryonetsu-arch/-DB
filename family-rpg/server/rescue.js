@@ -8,8 +8,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defaultDataDir, readConfig, parseObject } from './datadir.js';
-import { checkAndUpdate, repairApp } from './update.js';
 
+// update.js も こわれて いる ことが ある（上書きの とちゅうで 電源が 切れた）。読めなければ、とって おいた 前の アプリを そのまま もどす
+const updater = await import('./update.js').catch(() => ({}));
+const checkAndUpdate = updater.checkAndUpdate || (async () => ({ status: 'error' }));
+// 古い update.js と まざって いる 時（index.js の 説明）は、ふつうの 更新で 新しい 版に そろえる
+const repairApp = updater.repairApp || (async (o) => ((await checkAndUpdate(o)).status === 'updated' ? 'updated' : putBack(o)));
+function putBack({ root, dataDir, enabled }) {
+  const src = path.join(dataDir, 'app-previous');
+  if (enabled === false || !fs.existsSync(path.join(src, 'server', 'index.js'))) return null;
+  const copy = (a, b) => {
+    fs.mkdirSync(b, { recursive: true });
+    for (const e of fs.readdirSync(a, { withFileTypes: true })) (e.isDirectory() ? copy : fs.copyFileSync)(path.join(a, e.name), path.join(b, e.name));
+  };
+  copy(src, root);
+  return 'previous';
+}
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.resolve(process.env.DATA_DIR || defaultDataDir());
 

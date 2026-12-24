@@ -433,3 +433,119 @@ test('自動更新: 古い 見張り役から 入れた 新しい 版が こわ�
     await gh.close();
   }
 });
+
+// ───── 見直し（別の 人の 目）で 見つけた こと ─────
+const V = (v) => ({ 'server/index.js': v, 'server/b.js': v, 'public/index.html': v });
+const tarOf = (sha) => makeTarGz(sha, Object.fromEntries(Object.entries(V(sha)).map(([f, d]) => [`family-rpg/${f}`, d])));
+const leftIn = (dir) => fs.readdirSync(dir).filter((f) => /staging|previous-new|updating/.test(f));
+
+test('自動更新: Windows で「前の 版」の フォルダの 名前を かえられない・消したのに のこる 時も、新しい 版に できる', async () => {
+  const gh = await fakeGitHub({ sha: 'two', tar: tarOf('two') });
+  const orig = { renameSync: fs.renameSync, rmSync: fs.rmSync };
+  try {
+    for (const how of ['rename', 'rm']) {
+      const { root, dataDir } = tmpApp(V('one'));
+      fs.mkdirSync(path.join(dataDir, 'app-previous', 'server'), { recursive: true });
+      fs.writeFileSync(path.join(dataDir, 'app-previous', 'server', 'index.js'), 'zero');
+      if (how === 'rename') fs.renameSync = (a, b) => { if (/app-previous-new$/.test(a)) throw Object.assign(new Error('EPERM'), { code: 'EPERM' }); return orig.renameSync(a, b); };
+      else fs.rmSync = () => {};
+      const r = await checkAndUpdate({ root, dataDir, api: gh.base, codeload: gh.base });
+      Object.assign(fs, orig);
+      assert.equal(r.status, 'updated', `${how}: ${r.reason}`);
+      assert.equal(fs.readFileSync(path.join(root, 'server/b.js'), 'utf8'), 'two');
+      assert.equal(fs.readFileSync(path.join(dataDir, 'app-previous/server/b.js'), 'utf8'), 'one');
+      assert.equal(fs.readFileSync(path.join(dataDir, 'app-previous/server/index.js'), 'utf8'), 'one');
+      assert.deepEqual(leftIn(dataDir), []);
+    }
+  } finally {
+    Object.assign(fs, orig);
+    await gh.close();
+  }
+});
+
+test('自動更新: ディスクが いっぱいの 時は、とちゅうの 物を かたづけて 今の 版の まま（セーブの 空きを のこす）', async () => {
+  const gh = await fakeGitHub({ sha: 'two', tar: tarOf('two') });
+  const orig = { writeFileSync: fs.writeFileSync, copyFileSync: fs.copyFileSync };
+  try {
+    for (const re of [/app-staging.*index\.html$/, /app-previous-new.*index\.html$/]) {
+      const { root, dataDir } = tmpApp(V('one'));
+      for (const k of Object.keys(orig)) fs[k] = (...a) => { if (re.test(String(a[k === 'copyFileSync' ? 1 : 0]))) throw Object.assign(new Error('ENOSPC'), { code: 'ENOSPC' }); return orig[k](...a); };
+      const r = await checkAndUpdate({ root, dataDir, api: gh.base, codeload: gh.base });
+      Object.assign(fs, orig);
+      assert.equal(r.status, 'error');
+      assert.equal(fs.readFileSync(path.join(root, 'server/b.js'), 'utf8'), 'one');
+      assert.deepEqual(leftIn(dataDir), []);
+    }
+  } finally {
+    Object.assign(fs, orig);
+    await gh.close();
+  }
+});
+
+test('自動更新: start.bat を 2回 開いても、入れかえるのは 1つずつ（終わった 後の しるしが のこって いても すすむ）', { timeout: 60000 }, async () => {
+  const { root, dataDir } = tmpApp(V('one'));
+  const state = { sha: 'two', tar: tarOf('two') };
+  const gh = await fakeGitHub(state);
+  const lock = path.join(dataDir, 'app-updating.lock');
+  const opts = { root, dataDir, api: gh.base, codeload: gh.base };
+  const other = spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { stdio: 'ignore' }); // ほかの 画面
+  try {
+    fs.writeFileSync(lock, JSON.stringify({ pid: other.pid, at: Date.now() }));
+    fs.writeFileSync(path.join(dataDir, 'app-updating.json'), '{}');
+    const lines = [];
+    let ended = false;
+    const run = healInterrupted({ ...opts, log: (t) => lines.push(t) }).then((r) => { ended = true; return r; });
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.ok(!ended && lines.some((t) => t.includes('ほかの画面')), '入れかえが 終わるまで まつ');
+    assert.ok(!state.downloads);
+    // ほかの 画面が 入れおわった
+    for (const [f, d] of Object.entries(V('two'))) fs.writeFileSync(path.join(root, f), d);
+    fs.writeFileSync(path.join(root, 'version.json'), '{"sha":"two"}');
+    fs.rmSync(path.join(dataDir, 'app-updating.json'));
+    fs.rmSync(lock);
+    assert.equal(await run, null);
+    assert.equal((await checkAndUpdate(opts)).status, 'latest');
+    // 電源が 切れて のこった しるし（相手は もう いない）
+    other.kill('SIGKILL');
+    await new Promise((r) => other.on('exit', r));
+    for (const stale of [JSON.stringify({ pid: other.pid, at: Date.now() }), JSON.stringify({ pid: process.pid, at: Date.now() - 400 * 86400e3 }), '']) {
+      fs.writeFileSync(lock, stale);
+      fs.writeFileSync(path.join(root, 'version.json'), '{"sha":"one"}');
+      assert.equal((await checkAndUpdate(opts)).status, 'updated');
+      assert.ok(!fs.existsSync(lock));
+    }
+  } finally {
+    other.kill('SIGKILL');
+    await gh.close();
+  }
+});
+
+test('自動更新: 前の 版の 自動更新が とちゅうで 切れて update.js だけ 古い・こわれて いる 時も、次の 起動で 新しい 版に そろう', { timeout: 60000 }, async () => {
+  const { home, root, dataDir } = tmpApp({ 'public/index.html': 'x' });
+  fs.cpSync(path.join(APP, 'server'), path.join(root, 'server'), { recursive: true });
+  // いまの 家の PC の 版（2026-12-24）に あった 名前だけの update.js
+  const OLD = `import fs from 'node:fs'; import path from 'node:path';
+export async function checkAndUpdate({ root }) { fs.writeFileSync(path.join(root, 'fixed.txt'), 'x'); return { status: 'updated' }; }
+export function rollback() { return false; } export function markExecutables() {} export function readVersion() { return null; }`;
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  delete env.DATA_DIR;
+  const run = async (file) => {
+    const p = spawn(process.execPath, [path.join(root, 'server', file)], { env, stdio: 'ignore' });
+    return new Promise((r) => p.on('exit', r));
+  };
+  fs.writeFileSync(path.join(root, 'server/main.js'), 'process.send({ t: "ready" }); setTimeout(() => process.exit(0), 50);');
+  for (const file of ['index.js', 'rescue.js']) {
+    fs.writeFileSync(path.join(root, 'server/update.js'), OLD);
+    fs.rmSync(path.join(dataDir, 'last-stop.json'), { force: true });
+    assert.equal(await run(file), 0, file);
+    assert.ok(fs.existsSync(path.join(root, 'fixed.txt')), file);
+    fs.rmSync(path.join(root, 'fixed.txt'));
+  }
+  // update.js が 半分だけ: とって おいた 前の アプリに もどす
+  fs.mkdirSync(path.join(dataDir, 'app-previous', 'server'), { recursive: true });
+  for (const f of ['index.js', 'update.js']) fs.writeFileSync(path.join(dataDir, 'app-previous', 'server', f), '// まえの版');
+  fs.writeFileSync(path.join(root, 'server/update.js'), OLD.slice(0, 200));
+  assert.notEqual(await run('index.js'), 0);
+  assert.equal(await run('rescue.js'), 0);
+  assert.equal(fs.readFileSync(path.join(root, 'server/update.js'), 'utf8'), '// まえの版');
+});

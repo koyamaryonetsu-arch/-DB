@@ -9,7 +9,7 @@
 //   （ゲームの 中で 消した 時は deleted に しるしが のこるので、もどさない）
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseObject, patient, pause, keepBroken, writeSafe } from './datadir.js';
+import { parseObject, patient, pause, keepBroken, writeSafe, readHeld, isLocked } from './datadir.js';
 
 export const SAVE_FILE = 'save.json';
 export const SAFE_FILE = 'save-safe.json';
@@ -34,40 +34,48 @@ function readText(file) {
 }
 
 // 控えの ファイル（新しい じゅん）
-export function backupFiles(dir) {
+// ・ひとつ前（.bak）と 30秒ごとの 控えは、遊んで いる 間 ずっと 書きなおすので、いつも backups/ より 新しい。
+//   ファイルの 時こくだけで くらべると、PC の 時計が くるって いた 日の 控えに もどって しまう
+// ・今より 先の 時こくの 物は、時計が くるって いた 時の 物なので いちばん 後
+export function backupFiles(dir, now = Date.now()) {
   const out = [];
-  const add = (file) => {
+  const add = (file, tier = 1) => {
     try {
       const st = fs.statSync(file);
-      if (st.isFile() && st.size > 0) out.push({ file, at: st.mtimeMs });
+      if (st.isFile() && st.size > 0) out.push({ file, at: st.mtimeMs, tier, off: st.mtimeMs > now + 60 * 60 * 1000 ? 1 : 0 });
     } catch { /* ない */ }
   };
-  add(path.join(dir, `${SAVE_FILE}.bak`));
-  add(path.join(dir, SAFE_FILE));
+  add(path.join(dir, `${SAVE_FILE}.bak`), 0);
+  add(path.join(dir, SAFE_FILE), 0);
   let names = [];
   try {
     names = fs.readdirSync(path.join(dir, 'backups'));
   } catch { /* まだ ない */ }
   for (const n of names) if (/^save-.*\.json$/.test(n)) add(path.join(dir, 'backups', n));
-  return out.sort((a, b) => b.at - a.at);
+  return out.sort((a, b) => a.tier - b.tier || a.off - b.off || b.at - a.at);
 }
 
 // セーブを 読む。だめなら 控えから もどす（save.json も 書きなおす）
 // もどりち: { state, data, text, from, at, kept }
 //   state: 'ok' … ふつう / 'new' … まだ セーブが ない / 'recovered' … 控えから もどした / 'lost' … こわれていて、控えも ない
-export function openSave(dir, { now = Date.now() } = {}) {
+//          'locked' … ほかの ソフトが つかんで いて 読めない（こわれては いないので、控えで 上書きしない。main.js は 終わる）
+export function openSave(dir, { now = Date.now(), waitMs = 60000 } = {}) {
   const file = path.join(dir, SAVE_FILE);
-  let text = readText(file);
+  const first = readHeld(file, { waitMs });
+  let text = first.text;
+  if (text === null && isLocked(first)) return { state: 'locked', data: {}, text: '' };
   let data = text === null ? null : parseSave(text);
   if (!data && fs.existsSync(`${file}.bak`)) {
     // ほかの サーバーが ちょうど 書いている 時（まちがえて 2つ 起動した など）と まちがえない ように、少し まって もう一度
     pause(300);
-    text = readText(file);
+    const again = readHeld(file, { waitMs });
+    if (again.text === null && isLocked(again)) return { state: 'locked', data: {}, text: '' };
+    text = again.text;
     data = text === null ? null : parseSave(text);
   }
   if (data && (hasPeople(data) || emptied(data))) return { state: 'ok', data, text };
   let good = null;
-  for (const b of backupFiles(dir)) {
+  for (const b of backupFiles(dir, now)) {
     const t = readText(b.file);
     const d = t === null ? null : parseSave(t);
     if (d && hasPeople(d)) {
@@ -105,6 +113,7 @@ export function openSaveLines(r) {
     return [`★ セーブのファイルが読めなかったので、${d.getMonth() + 1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())} の控えからもどしました（${names}）`,
       `  （使った控え: ${r.from}）`, ...where];
   }
+  if (r.state === 'locked') return ['★ ほかのソフト（ウイルス対策・バックアップなど）がセーブのファイルを使っていて、読めませんでした。セーブは消えていません。少し待ってから、もう一度起動してね'];
   if (r.state === 'lost') return ['★ セーブのファイルが読めず、控えも見つかりませんでした。遊び始める前に、この画面を写真にとって見せてください', ...where];
   return [];
 }

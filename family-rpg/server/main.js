@@ -52,6 +52,12 @@ if (opened.state === 'restored') console.error(`★ config.json が読めなか�
 if (opened.state === 'unreadable') console.error(`★ config.json が読めないので、新しい合言葉を作りました（読めなかったファイル: ${opened.kept}）`);
 const recovered = openSave(DATA_DIR);
 for (const line of openSaveLines(recovered)) console.error(line);
+if (opened.state === 'locked') console.error('★ ほかのソフトが config.json（合言葉）を使っていて、読めませんでした。少し待ってから、もう一度起動してね');
+// 3 … 新しい 版の せいでは ない（前の 版に もどさない・入れなおさない）
+if (recovered.state === 'locked' || opened.state === 'locked') {
+  await new Promise((r) => { setTimeout(r, 300); }); // 上の 文字が 黒い 画面に 出るまで
+  process.exit(3);
+}
 
 // むかしの 版の セーブ（アプリの フォルダの 中の data）を ひっこす
 let handOver = { moved: [], from: [], config: false };
@@ -83,7 +89,11 @@ if (changed) {
   try { writeSafe(`${CONFIG_FILE}.bak`, text); } catch { /* */ }
 }
 const PASSWORD = String(process.env.FAMILY_PASSWORD || config.password);
-const PORT = Number(process.env.PORT || config.port || 3000);
+let PORT = Number(process.env.PORT || config.port || 3000);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  console.error(`★ config.json の port（${config.port}）は使えない番号なので、3000 で動かします`);
+  PORT = 3000;
+}
 const HOST = process.env.HOST || '0.0.0.0';
 
 // ───────────── せかい ─────────────
@@ -352,6 +362,12 @@ server.on('error', (e) => {
     console.error('  家族サーバーがもう動いていないか、確かめてね（2つめの画面が開いていないか）。');
     console.error(`  ポートを変えるときは ${CONFIG_FILE} の port を編集してね。\n`);
     // 3 … 新しい 版の せいでは ない（前の 版に もどさない）
+    process.exit(3);
+  }
+  // Windows が その ポートを 使わせない・ポート番号が まちがい など（アプリを 入れなおしても なおらない）
+  if (e.syscall === 'listen') {
+    console.error(`\n  ポート${PORT}を使えませんでした（${e.code}）。PCを再起動してから、もう一度起動してね。`);
+    console.error(`  それでもだめな時は、${CONFIG_FILE} の port を別の番号（3000〜9000）に変えてね。\n`);
     process.exit(3);
   }
   throw e;

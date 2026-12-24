@@ -7,9 +7,10 @@
 // ・上書きの とちゅうで 電源が 切れたら、つぎの 起動で 入れなおす（kizuna-save/app-updating.json が しるし。healInterrupted）
 // ・インターネットに つながらない・git で とってきた フォルダ・config.json の autoUpdate: false の ときは なにも しない
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { patient, writeSafe, stampOf } from './datadir.js';
+import { patient, writeSafe, stampOf, dropFile, dropTree, parseObject, pruneBackups } from './datadir.js';
 
 export const SOURCE = {
   owner: 'koyamaryonetsu-arch',
@@ -21,6 +22,7 @@ const API = 'https://api.github.com';
 const CODELOAD = 'https://codeload.github.com';
 const KEEP = new Set(['start.bat', 'start.command', 'start.sh', 'version.json']);
 const MARK = 'app-updating.json';
+const LOCK = 'app-updating.lock';
 const SKIP_TOP = new Set(['data', 'node_modules', '.git']);
 
 export function readVersion(root) {
@@ -79,6 +81,46 @@ async function readAll(r, alive, stallMs, maxMs = 15 * 60 * 1000) {
     if (Date.now() > until) throw new Error('時間切れ');
     alive(stallMs);
     parts.push(Buffer.from(value));
+  }
+}
+
+// アプリを 入れかえるのは 1度に 1つの サーバーだけ
+// （更新が おそい 時に start.bat を もう一度 開くと、2つが 同時に 上書きして、半分ずつの アプリに なって いた）
+// ほかが 入れかえて いる 間は おわるまで まつ。もどりち: 手ばなす 関数（まっても だめなら null）
+let holding = false;
+async function takeTurn(dataDir, log, waitMs = 5 * 60 * 1000) {
+  if (holding) return () => {};
+  const file = path.join(dataDir, LOCK);
+  const until = performance.now() + waitMs;
+  // 相手が もう いない（電源が 切れた・画面を とじた）なら ふるい しるし
+  const alive = () => {
+    let o = null;
+    try { o = parseObject(fs.readFileSync(file, 'utf8')); } catch { return false; }
+    if (!o) return false;
+    if (!(o.at > Date.now() - os.uptime() * 1000) || Math.abs(Date.now() - o.at) > 20 * 60 * 1000) return false;
+    try { process.kill(o.pid, 0); } catch (e) { return e?.code === 'EPERM'; }
+    return true;
+  };
+  for (let said = false; ;) {
+    try {
+      fs.writeFileSync(file, JSON.stringify({ pid: process.pid, at: Date.now() }), { flag: 'wx' });
+      holding = true;
+      return () => {
+        holding = false;
+        try { dropFile(file); } catch { /* つぎの 時に ふるい しるしと わかる */ }
+      };
+    } catch (e) {
+      if (e?.code !== 'EEXIST') return () => {}; // しるしを 書けない: 前と 同じに そのまま すすむ
+    }
+    await new Promise((r) => { setTimeout(r, 300); }); // 書いて いる さいちゅうの しるしを 読まない ように
+    if (!alive()) {
+      try { dropFile(file); } catch { return () => {}; }
+      continue;
+    }
+    if (performance.now() > until) return null;
+    if (!said) log('  ほかの画面で、アプリを新しくしているところです。終わるまで待っています…');
+    said = true;
+    await new Promise((r) => { setTimeout(r, 700); });
   }
 }
 
@@ -176,7 +218,7 @@ function copyFile(a, b, sync) {
   } catch {
     // 入れかえられない（ほかの ソフトが つかんでいる など）: じかに 書く
     fs.copyFileSync(a, b);
-    fs.rmSync(tmp, { force: true });
+    try { dropFile(tmp); } catch { /* のこっても じゃまに ならない */ }
   }
 }
 
@@ -220,13 +262,20 @@ export function markExecutables(root) {
 function backupApp(root, dataDir) {
   const dest = path.join(dataDir, 'app-previous');
   const tmp = path.join(dataDir, 'app-previous-new');
-  fs.rmSync(tmp, { recursive: true, force: true });
+  dropTree(tmp);
   fs.mkdirSync(tmp, { recursive: true });
   copyTree(root, tmp);
   const v = path.join(root, 'version.json');
   if (fs.existsSync(v)) fs.copyFileSync(v, path.join(tmp, 'version.json'));
-  fs.rmSync(dest, { recursive: true, force: true });
-  patient(() => fs.renameSync(tmp, dest));
+  try {
+    dropTree(dest);
+    patient(() => fs.renameSync(tmp, dest), { tries: 10, ms: 60 });
+  } catch {
+    // Windows: 中の ファイルを ほかの ソフトが 見て いると、フォルダの 名前は かえられない → 1つずつ うつす
+    fs.mkdirSync(dest, { recursive: true });
+    copyTree(tmp, dest);
+    try { dropTree(tmp); } catch { /* */ }
+  }
   return dest;
 }
 
@@ -238,9 +287,13 @@ function backupSave(dataDir, now) {
     const dir = path.join(dataDir, 'backups');
     fs.mkdirSync(dir, { recursive: true });
     fs.copyFileSync(src, path.join(dir, `save-before-update-${stampOf(now)}.json`));
-    const files = fs.readdirSync(dir).filter((f) => f.startsWith('save-before-update-')).sort();
-    while (files.length > 10) fs.unlinkSync(path.join(dir, files.shift()));
+    pruneBackups(dir, /^save-before-update-/, 10, now);
   } catch { /* 更新は つづける */ }
+}
+
+// しるしを 消す（消せなくても、入れかえは できて いる。つぎの 起動で もう一度 入れなおす だけ）
+function clearMark(mark) {
+  try { dropFile(mark); } catch { /* */ }
 }
 
 // 前の 版に もどす（新しい 版が すぐ 止まった とき）
@@ -253,8 +306,8 @@ export function rollback({ root, dataDir }) {
   markExecutables(root);
   const v = path.join(src, 'version.json');
   if (fs.existsSync(v)) fs.copyFileSync(v, path.join(root, 'version.json'));
-  else fs.rmSync(path.join(root, 'version.json'), { force: true });
-  fs.rmSync(mark, { force: true });
+  else dropFile(path.join(root, 'version.json'));
+  clearMark(mark);
   return true;
 }
 
@@ -278,9 +331,18 @@ export async function repairApp(opts) {
 export async function healInterrupted(opts) {
   const mark = path.join(opts.dataDir, MARK);
   if (!fs.existsSync(mark)) return null;
+  const done = await takeTurn(opts.dataDir, opts.log || (() => {}));
+  if (!done) return null;
+  try {
+    return fs.existsSync(mark) ? await healNow(opts, mark) : null; // まって いる 間に ほかの 画面が 入れおわった
+  } finally {
+    done();
+  }
+}
+async function healNow(opts, mark) {
   opts.log?.('  前の更新が途中で止まっていたので、アプリを入れなおします…（セーブはそのままです）');
   const how = await repairApp(opts);
-  if (how) fs.rmSync(mark, { force: true });
+  if (how) clearMark(mark);
   return how;
 }
 
@@ -308,10 +370,16 @@ export async function checkAndUpdate({
     log('  （新しい版を調べられませんでした。今の版で動かします）');
     return { status: 'offline' };
   }
-  const cur = readVersion(root);
   const date = latest.commit?.committer?.date || latest.commit?.author?.date || '';
-  if (cur?.sha === latest.sha && !repair) return { status: 'latest', sha: latest.sha, date };
+  const isLatest = () => readVersion(root)?.sha === latest.sha && !repair;
+  if (isLatest()) return { status: 'latest', sha: latest.sha, date };
+  const done = await takeTurn(dataDir, log);
+  if (!done) return { status: 'skip', reason: 'busy' };
+  const staging = path.join(dataDir, 'app-staging');
   try {
+    // まって いる 間に ほかの 画面が 入れた
+    if (isLatest()) return { status: 'latest', sha: latest.sha, date };
+    const cur = readVersion(root);
     log(repair ? '  ★ アプリをダウンロードして入れなおしています…' : `  ★ 新しい版があります（${date.slice(0, 10) || '日付不明'}）。新しくしています…`);
     const gz = await fetchWithTimeout(fetchImpl, `${codeload}/${source.owner}/${source.repo}/tar.gz/${latest.sha}`, 120000, {}, (r, alive) => readAll(r, alive, stallMs));
     const tar = readTar(zlib.gunzipSync(gz));
@@ -319,8 +387,7 @@ export async function checkAndUpdate({
     const files = appFiles(tar, source.dir);
     if (!files.has('server/index.js') || !files.has('public/index.html')) throw new Error('bad archive');
     // いったん べつの 場所に 書いてから、まとめて 上書き
-    const staging = path.join(dataDir, 'app-staging');
-    fs.rmSync(staging, { recursive: true, force: true });
+    dropTree(staging);
     for (const [rel, data] of files) {
       const p = path.join(staging, rel);
       fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -339,12 +406,18 @@ export async function checkAndUpdate({
       throw e;
     }
     writeSafe(path.join(root, 'version.json'), JSON.stringify({ sha: latest.sha, date, branch: source.branch, updatedAt: new Date(now).toISOString() }, null, 2));
-    fs.rmSync(mark, { force: true });
-    try { fs.rmSync(staging, { recursive: true, force: true }); } catch { /* */ }
+    clearMark(mark);
+    try { dropTree(staging); } catch { /* */ }
     log('  ★ 新しい版にしました！（セーブはそのままです）');
     return { status: 'updated', sha: latest.sha, date, prev: cur?.sha || null };
   } catch (e) {
     log(`  （新しくできませんでした: ${e.message}。今の版で動かします）`);
+    // ディスクが いっぱいの 時: とちゅうまで 書いた 物を かたづける（のこすと、セーブを 書く 空きも なくなる）
+    for (const d of [staging, path.join(dataDir, 'app-previous-new')]) {
+      try { dropTree(d); } catch { /* */ }
+    }
     return { status: 'error', reason: e.message };
+  } finally {
+    done();
   }
 }

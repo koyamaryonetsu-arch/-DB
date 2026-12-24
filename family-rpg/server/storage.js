@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SAVE_VERSION } from '../public/js/shared/world/save.js';
-import { patient } from './datadir.js';
+import { patient, pruneBackups } from './datadir.js';
 import { openSave, hasPeople, SAFE_FILE } from './savefile.js';
 
 // 1日 1この 控え（その日の はじめの セーブ）を のこす 日数（遊んだ 日だけ 数える）
@@ -29,6 +29,7 @@ export class FileStorage {
   load() {
     const r = openSave(this.dir);
     this.opened = r;
+    if (r.state === 'locked') throw new Error('save.json が 使われていて 読めません');
     if (!r.text) return {};
     // むかしの 形の セーブは、新しい 形に する まえに まるごと とっておく（1回だけ）
     if ((Number(r.data.version) || 1) < SAVE_VERSION) this.backupOnce(`before-v${SAVE_VERSION}`, r.text);
@@ -48,15 +49,14 @@ export class FileStorage {
       if (fs.existsSync(file)) return;
       fs.writeFileSync(`${file}.tmp`, text);
       fs.renameSync(`${file}.tmp`, file);
-      const files = fs.readdirSync(this.backupDir).filter((f) => /^save-daily-.*\.json$/.test(f) && f !== name).sort();
-      while (files.length > DAILY_KEEP - 1) fs.unlinkSync(path.join(this.backupDir, files.shift()));
+      pruneBackups(this.backupDir, /^save-daily-.*\.json$/, DAILY_KEEP, now);
     } catch { /* */ }
   }
 
   // save-safe.json: ディスクに とどいた ことを たしかめてから 入れかえる（ゲームを 止めずに、うしろで 書く）
   // （save.json と .bak は 3秒ごとに 書くので、その しゅんかんに 電源が 切れると 両方 だめに なる ことが ある）
   async keepSafe(json, now = Date.now()) {
-    if (this.safeBusy || now - (this.lastSafe || 0) < SAFE_EVERY_MS) return;
+    if (this.safeBusy || (this.lastSafe && Math.abs(now - this.lastSafe) < SAFE_EVERY_MS)) return;
     this.safeBusy = true;
     this.lastSafe = now;
     const file = path.join(this.dir, SAFE_FILE);
@@ -93,8 +93,7 @@ export class FileStorage {
       fs.writeFileSync(path.join(this.backupDir, `save-${label}-${stamp}.json`), text);
       // スマホと 合わせる まえの バックアップは よく できるので、新しい 30こだけ のこす
       if (label === 'before-sync') {
-        const files = fs.readdirSync(this.backupDir).filter((f) => f.startsWith('save-before-sync-')).sort();
-        while (files.length > 30) fs.unlinkSync(path.join(this.backupDir, files.shift()));
+        pruneBackups(this.backupDir, /^save-before-sync-/, 30);
       }
     } catch { /* */ }
   }
@@ -123,14 +122,13 @@ export class FileStorage {
     }
     // 1じかんに 1かい バックアップ（さいしん 24こ）
     const now = Date.now();
-    if (now - this.lastBackup > 60 * 60 * 1000) {
+    if (Math.abs(now - this.lastBackup) > 60 * 60 * 1000) {
       this.lastBackup = now;
       const stamp = new Date(now).toISOString().replace(/[:T]/g, '-').slice(0, 16);
       try {
         fs.writeFileSync(path.join(this.backupDir, `save-${stamp}.json`), json);
         // じどうの バックアップ（save-2026-…）だけ 24こに へらす。ひっこし・バージョンアップ まえの ものは のこす
-        const files = fs.readdirSync(this.backupDir).filter((f) => /^save-\d/.test(f)).sort();
-        while (files.length > 24) fs.unlinkSync(path.join(this.backupDir, files.shift()));
+        pruneBackups(this.backupDir, /^save-\d/, 24, now);
       } catch { /* */ }
     }
   }

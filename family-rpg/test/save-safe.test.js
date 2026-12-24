@@ -278,3 +278,102 @@ test('家族サーバー: 切れた セーブで 起動しても、控えから 
   assert.ok(fs.readFileSync(path.join(dir, 'error-log.txt'), 'utf8').includes('控えからもどしました'));
   assert.equal(brokenIn(dir).length, 3, 'config・save・bak');
 });
+
+// ───── 見直し（別の 人の 目）で 見つけた こと ─────
+// fs の 関数を つつんで、Windows の「ほかの ソフトが つかんで いる」を まねる
+function heldFor(ms, re, fn) {
+  const until = Date.now() + ms;
+  const names = ['readFileSync', 'renameSync', 'copyFileSync', 'openSync'];
+  const orig = Object.fromEntries(names.map((k) => [k, fs[k]]));
+  for (const k of names) {
+    fs[k] = (...a) => {
+      if (Date.now() < until && a.slice(0, 2).some((x) => typeof x === 'string' && re.test(x))) throw Object.assign(new Error('EBUSY: resource busy or locked'), { code: 'EBUSY' });
+      return orig[k](...a);
+    };
+  }
+  const log = console.log;
+  console.log = () => {};
+  try { return fn(); } finally { Object.assign(fs, orig); console.log = log; }
+}
+
+test('控えから もどす: PC の 時計が くるって いた 日の 控えより、ひとつ前の セーブが 先', () => {
+  for (const [name, backupAge, bakAge] of [['先の 日づけの 控え', -24 * 1500, 0], ['昔の 日づけで 遊んで いた', 24 * 5, 24 * 4000]]) {
+    const d = tmp();
+    put(d, 'backups/save-2030-01-01-10-00.json', saveOf(5), backupAge);
+    put(d, 'backups/save-2026-01-01-10-00.json', saveOf(3), 24 * 300);
+    put(d, 'save.json.bak', saveOf(50), bakAge);
+    put(d, 'save.json', '{"ver', 0);
+    assert.equal(hush(() => openSave(d)).data.characters.a.level, 50, name);
+  }
+  // 時計が 先の 控えも、それしか なければ 使う。ふつうの 控えが あれば そちら
+  const d = tmp();
+  put(d, 'backups/save-2030-01-01-10-00.json', saveOf(5), -24 * 1500);
+  put(d, 'backups/save-2026-01-01-10-00.json', saveOf(30), 24);
+  put(d, 'save.json', '', 0);
+  assert.equal(openSave(d).data.characters.a.level, 30);
+});
+
+test('控え: PC の 時計が もどっても、30秒ごと・1時間ごとの 控えが 止まらず、今の 控えが 消えない', async () => {
+  const d = tmp();
+  const real = Date.now;
+  const safeLv = () => { try { return parseSave(fs.readFileSync(path.join(d, 'save-safe.json'), 'utf8')).characters.a.level; } catch { return 0; } };
+  const wait = async (lv) => { for (let i = 0; i < 200 && safeLv() !== lv; i++) await new Promise((r) => setTimeout(r, 20)); return safeLv(); };
+  for (let i = 10; i < 34; i++) put(d, `backups/save-2030-01-${i}-10-00.json`, saveOf(1), 0);
+  put(d, 'backups/save-before-v4-2030-01-01.json', saveOf(1), 0);
+  const st = new FileStorage(d);
+  try {
+    Date.now = () => real() + 4 * 365 * 86400e3;
+    st.save(saveOf(61));
+    assert.equal(await wait(61), 61);
+    Date.now = real;
+    st.save(saveOf(62));
+    assert.equal(await wait(62), 62);
+  } finally {
+    Date.now = real;
+  }
+  const files = fs.readdirSync(path.join(d, 'backups'));
+  const hourly = files.filter((f) => /^save-\d/.test(f));
+  assert.equal(hourly.length, 24);
+  assert.ok(hourly.some((f) => f.startsWith(`save-${new Date().toISOString().slice(0, 7)}`)), '今 つくった 控えが のこる');
+  assert.ok(files.includes('save-before-v4-2030-01-01.json'));
+});
+
+test('セーブ: ほかの ソフトが つかんで いる だけなら、読めるまで まつ。だめでも 古い 控えで 上書きしない', () => {
+  const d = tmp();
+  put(d, 'save.json', saveOf(50), 0);
+  put(d, 'save.json.bak', saveOf(49), 0);
+  put(d, 'backups/save-daily-2026-01-01.json', saveOf(5), 24 * 4);
+  let r = heldFor(1500, /save\.json(\.bak)?$/, () => openSave(d));
+  assert.equal(r.state, 'ok');
+  assert.equal(r.data.characters.a.level, 50);
+  r = heldFor(9e5, /save\.json(\.bak)?$/, () => openSave(d, { waitMs: 100 }));
+  assert.equal(r.state, 'locked');
+  assert.ok(openSaveLines(r)[0].includes('消えていません'));
+  assert.equal(parseSave(fs.readFileSync(path.join(d, 'save.json'), 'utf8')).characters.a.level, 50);
+  assert.deepEqual(brokenIn(d), []);
+});
+
+test('合言葉: config.json が つかまれて いる だけなら、かえた ばかりの 合言葉を 前の 物で 上書きしない', () => {
+  const d = tmp();
+  put(d, 'config.json', '{"password":"あたらしい合言葉"}', 0);
+  put(d, 'config.json.bak', '{"password":"まえの合言葉"}', 1);
+  assert.equal(heldFor(900, /config\.json$/, () => openConfig(d)).config.password, 'あたらしい合言葉');
+  put(d, 'config.json.bak', '{"password":"まえの合言葉"}', 1); // （読めた 時に 新しい 物に かわって いる）
+  assert.equal(heldFor(9e5, /config\.json$/, () => openConfig(d, { waitMs: 100 })).config.password, 'まえの合言葉');
+  assert.ok(fs.readFileSync(path.join(d, 'config.json'), 'utf8').includes('あたらしい合言葉'));
+  fs.rmSync(path.join(d, 'config.json.bak'));
+  assert.equal(heldFor(9e5, /config\.json$/, () => openConfig(d, { waitMs: 100 })).state, 'locked');
+});
+
+test('家族サーバー: ポートを 使えない 時は コード 3（アプリの 入れなおし・前の 版への もどしを しない）', { timeout: 60000 }, async () => {
+  const d = tmp();
+  put(d, 'config.json', '{"password":"ほしのこども","port":"まちがい"}', 0);
+  const env = { ...process.env, DATA_DIR: d, HOST: '203.0.113.7' }; // この PC に ない アドレス → listen が しっぱい
+  delete env.PORT;
+  const proc = spawn(process.execPath, [path.join(APP, 'server/main.js')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = '';
+  proc.stderr.on('data', (x) => { out += x; });
+  proc.stdout.resume();
+  assert.equal(await new Promise((r) => proc.on('exit', r)), 3, out);
+  assert.ok(out.includes('3000 で動かします') && out.includes('ポート3000を使えませんでした'), out);
+});
