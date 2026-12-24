@@ -843,7 +843,7 @@ export class BattleScene {
     // 第2部 第8章 第4幕: ソリトゥスに「よびかける」・「千年の約束」・一騎うちの「おうえん」（いちばん 上。battle-c8r.js）
     const c8r = c8rCmdItems(this, a);
     if (c8r.items.length) items.unshift(...c8r.items);
-    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C15D_RAISE || items[0]?.value === C16A_OKE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）・「湯おけ」（第156回）が ある 時は はじめから そこ
+    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C16A_OKE || items[0]?.value === C15D_RAISE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）・「湯おけ」（第156回）が ある 時は はじめから そこ
     this.showMenu(items, (it) => {
       rememberCmd(a, it.value);
       switch (it.value) {

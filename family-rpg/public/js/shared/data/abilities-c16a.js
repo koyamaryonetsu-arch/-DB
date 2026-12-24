@@ -68,7 +68,7 @@ export const C16A_ABILITIES = {
   m16_td_towel: {
     name: '手ぬぐいビンタ', kana: 'てぬぐいびんた', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'phys', mult: 0.76, hits: 2 }, cast: 'ぺちん！ぺちん！{a}が、頭の手ぬぐいで、{t}をはたいた！', anim: 'slash_heavy',
-    desc: 'ぬれた手ぬぐいをふり回して、1体に2回ダメージ。いい音がする。',
+    desc: 'ぬれた手ぬぐいを振り回して、1体に2回ダメージ。いい音がする。',
   },
   m16_td_croak: {
     name: 'のぼせゲコゲコ', kana: 'のぼせげこげこ', kind: 'monster', mp: 8, target: 'enemies',
@@ -78,7 +78,7 @@ export const C16A_ABILITIES = {
 
   // ── ノボセ（湯気の 竜）──
   m16n_tail: { name: 'ふらふらしっぽ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.37 }, cast: 'ふら…ふら…ぺちん！{a}のしっぽが、{t}に当たった！', anim: 'smash', desc: 'ふらふらゆれるしっぽが、1人に当たる。ねらっては、いない。' },
-  m16n_breath: { name: '湯けむりブレス', ...M, target: 'enemies', effect: { type: 'magic', base: [228, 250], thr: 99 }, cast: 'もわああん…！{a}の口から、湯けむりがあふれた！', anim: 'void', desc: '大きなため息のような湯けむりで、全員にダメージ。' },
+  m16n_breath: { name: '湯煙ブレス', ...M, target: 'enemies', effect: { type: 'magic', base: [228, 250], thr: 99 }, cast: 'もわああん…！{a}の口から、湯煙があふれた！', anim: 'void', desc: '大きなため息のような湯煙で、全員にダメージ。' },
   m16n_spin: { name: 'のぼせ回り', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.27 }, cast: 'くらくら…くるくる…{a}が、目を回して、洞くつの中を回りだした！', anim: 'quake', desc: 'ふらふらと回って、全員にぶつかる。' },
   [HOT]: me('熱い湯気', 'c16aHeat', '体じゅうに、熱い赤い湯気をためる。次の番に、あふれ出す。氷の技か「湯おけ」で、冷ませる。'),
   [COLD]: me('冷たい湯気', 'c16aHeat', '体じゅうに、冷たい青い湯気をためる。次の番に、あふれ出す。炎の技か「湯おけ」で、温められる。'),

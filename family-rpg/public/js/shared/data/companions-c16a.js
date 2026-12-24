@@ -9,7 +9,7 @@ export const FRIENDS_C16A = {
     growth: { hp: 1.3, mp: 0.8, str: 1.2, def: 1.6, agi: 0.5, mag: 0.6, heal: 0.5 },
     learn: [[1, 'm_tackle'], [8, 'm16_pb_roll'], [23, 'm_harden'], [40, 'm16_pb_warm'], [66, 'gd_wall']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
-    note: 'ヤケイシ。仲間になると、寒い夜は、寝袋の足もとに入ってくれる。小さい石たちも、ならんで入る。',
+    note: 'ヤケイシ。仲間になると、寒い夜は、寝袋の足元に入ってくれる。小さい石たちも、ならんで入る。',
   },
   // 氷・会心
   c16a_icicle: {
