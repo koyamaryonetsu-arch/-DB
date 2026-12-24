@@ -178,7 +178,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
   // ───── パック（全部の JS・CSS を 1本に まとめた もの。Service Worker が 使う） ─────
   // pack-manifest.json: { v, size, files: { パス: 中みの ハッシュ } }
   // pack.json:          { v, files: { パス: [ハッシュ, 中み] } }（中みは ?v= を つける 前の もの）
-  let packs = { v: '', manifest: null, pack: null };
+  let packs = { v: '', manifest: null, pack: null, files: null, parts: null };
   function packFor(v) {
     if (packs.v === v && packs.manifest) return packs;
     const { manifest: m, pack: p } = buildPack(root, v, slims);
@@ -189,7 +189,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
     // gzip（はやく できる）が できたら 送れる。br（よく ちぢむ）は できしだい そちらを 使う
     pk.ready = new Promise((ok) => zlib.gzip(pBody, { level: 6 }, (e, b) => { pk.enc.gzip = e ? null : b; ok(); }));
     zlib.brotliCompress(pBody, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_LGWIN]: 24, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pBody.length } }, (e, b) => { if (!e) pk.enc.br = b; });
-    packs = { v, manifest: { body: mBody, etag: `W/"${contentHash(mBody)}"`, enc: {} }, pack: pk };
+    packs = { v, manifest: { body: mBody, etag: `W/"${contentHash(mBody)}"`, enc: {} }, pack: pk, files: m.files, parts: new Map() };
     return packs;
   }
   // name: 'pack-manifest.json' | 'pack.json'
@@ -224,12 +224,105 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
     else send();
   }
 
-  return { serve, version, entry, cache, warm, servePack, packFor };
+  // pack-part.json?v=<版>&need=<印>: パックの うち、スマホが まだ 持って いない ファイルだけ（形は pack.json と 同じ）
+  // ・中みは pack.json で だれでも 読める 物の 一部だけ（ファイルの 名前では たのめない。目録の 何番目か だけ）
+  // ・少しでも おかしければ ことわる（スマホは 全部の パック → 今までの 読み方 に もどる）
+  // ・作るのは 1度に 2つまで・まつのは 4つまで（たくさん たのまれても ゲームを 止めない）。ちぢめた 物は 4つだけ おぼえる
+  let making = 0;
+  const waiting = [];
+  async function turn(job) {
+    if (making >= 2) {
+      if (waiting.length >= 4) throw new Error('busy');
+      await new Promise((ok) => waiting.push(ok));
+    } else making++;
+    try {
+      return await job();
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else making--;
+    }
+  }
+  function makePart(v, want, list, enc) {
+    const files = {};
+    for (const rel of list) {
+      const { text, hash } = sourceHash(root, rel, slims);
+      if (hash !== want[rel]) throw new Error('changed'); // 送る 間に アプリが 入れかわった
+      files[rel] = [hash, text];
+    }
+    const raw = Buffer.from(JSON.stringify({ v, files }));
+    const done = (ok, ng) => (e, body) => (e ? ng(e) : ok({ body, size: raw.length }));
+    return new Promise((ok, ng) => {
+      if (enc === 'br') zlib.brotliCompress(raw, BR, done(ok, ng));
+      else if (enc === 'gzip') zlib.gzip(raw, { level: 6 }, done(ok, ng));
+      else done(ok, ng)(null, raw);
+    });
+  }
+  async function servePart(req, res, query = '') {
+    try {
+      const v = version();
+      const q = new URLSearchParams(query);
+      if (q.get('v') !== v) return failPack(res, 409);
+      const pk = packFor(v);
+      const all = Object.keys(pk.files);
+      const need = String(q.get('need') || '');
+      const list = readNeed(need, all);
+      if (!list) return failPack(res, 400);
+      if (list.length > all.length * PART_MAX) return failPack(res, 413);
+      const enc = pickEncoding(req.headers['accept-encoding']);
+      const key = `${enc}:${need}`;
+      let job = pk.parts.get(key);
+      if (!job) {
+        job = turn(() => makePart(v, pk.files, list, enc));
+        pk.parts.set(key, job);
+        while (pk.parts.size > 4) pk.parts.delete(pk.parts.keys().next().value);
+        job.catch(() => { if (pk.parts.get(key) === job) pk.parts.delete(key); });
+      }
+      const { body, size } = await job;
+      const h = {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store', // しまうのは sw.js（中みを たしかめてから）
+        Vary: 'Accept-Encoding',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Kizuna-Version': v,
+        'X-Kizuna-Size': String(size),
+        'Content-Length': body.length,
+      };
+      if (enc) h['Content-Encoding'] = enc;
+      res.writeHead(200, h);
+      res.end(req.method === 'HEAD' ? undefined : body);
+    } catch {
+      failPack(res);
+    }
+  }
+
+  return { serve, version, entry, cache, warm, servePack, servePart, packFor };
 }
 
-function failPack(res) {
+// 要る ファイルの 印（public/sw.js の needMark と 同じ きまり）
+//   目録の じゅんばんに、要る＝1・要らない＝0。6つずつ 1文字（A–Z a–z 0–9 - _）
+//   2000この ファイルで 350文字くらい（ふつうの アドレスの 長さ）
+export const NEED_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+export const PART_MAX = 0.6; // これより 多ければ 全部の パックの ほうが よい
+// 印 → ファイルの 名前。長さ・文字・あまりの 所が 1つでも おかしければ null
+export function readNeed(need, all) {
+  if (need.length !== Math.ceil(all.length / 6)) return null;
+  const out = [];
+  for (let i = 0; i < need.length; i++) {
+    const n = NEED_CHARS.indexOf(need[i]);
+    if (n < 0) return null;
+    for (let k = 0; k < 6; k++) {
+      if (!(n & (32 >> k))) continue;
+      if (i * 6 + k >= all.length) return null;
+      out.push(all[i * 6 + k]);
+    }
+  }
+  return out.length ? out : null;
+}
+
+function failPack(res, code = 503) {
   try {
-    if (!res.headersSent) res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    if (!res.headersSent) res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end();
   } catch { /* */ }
 }
