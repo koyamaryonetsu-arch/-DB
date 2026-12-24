@@ -1,6 +1,7 @@
 // テスト用の 道具: 1つの 幕を「すべての 段で 切る → もどる」（使い方は test/cut-every.mjs・短い 版は test/cut-every.test.js）
 //   切る 所 … 台本の 1束（flush）を 受けとった 所・戦いが 始まった／終わった 所・遊び（world/qv-scenes*.js）の ようすが かわった 所。ぜんぶ
 //   もどり方 … quick: すぐ / late: 約3分（world.awayMs）より 長く たってから / boot: サーバーを 起動し直してから（セーブの 写しから 新しい 世界）
+//             gone: もう1人が 切れた まま もどらない（2人の 時だけ。のこった 先頭が 1人で 進める か）
 //   だれが … 1人の 時は その 人。2人の 時は 先頭（物語の 持ち主）と もう1人の それぞれ（物を 持って いる 人は どちらかなので、かならず 入る）
 //   もどった あとは、セーブの ようす（旗）だけを 見て、まだの 段から 自分で 進める（幕の 表 test/cut-acts-*.mjs）
 // 見る 物: 進めなく なる（stuck）・場面が とぶ（skip）・ごほうびの 数が ちがう（reward）・目標の 文が 古い（objective）・もう1人が 動けない（frozen）・台本の エラー（error）
@@ -10,9 +11,10 @@ import { repairObjective } from '../public/js/shared/data/progress.js';
 import { addPlayer, fixedWorld, play } from './c9a-play.js';
 import { Bot, tickN } from './helpers.js';
 
-export const MODES = ['quick', 'late', 'boot'];
+export const MODES = ['quick', 'late', 'boot', 'gone'];
 class Cut extends Error {}
 class Stuck extends Error {}
+const NAMES = {}; // 場所ごとに ちがう 名前（同じ 名前は 聞き直される）
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const D4 = [[0, 1], [1, 0], [-1, 0], [0, -1]];
 
@@ -104,7 +106,7 @@ class Ctx {
     b.onMsg = (m) => {
       const n = b.queue.length;
       if (m.t === 'script' && m.spectator && b === x.bots[0]) x.seen(m); // 見て いるだけの 人にも 場面は 出る
-      if (m.t === 'script' && !m.spectator) { const last = m.steps.at(-1); if (last?.[0] === 'choice') b.choice = x.pick(last, b); if (last?.[0] === 'nameLand') b.landText = 'テスト'; if (last?.[0] === 'askText') b.text = 'テスト'; }
+      if (m.t === 'script' && !m.spectator) { const last = m.steps.at(-1); if (last?.[0] === 'choice') b.choice = x.pick(last, b); if (last?.[0] === 'nameLand') b.landText = NAMES[last[1]] ||= `テスト${'あいうえおかきくけこさしすせそ'[Object.keys(NAMES).length]}`; if (last?.[0] === 'askText') b.text = 'テスト'; }
       on(m);
       for (let k = n; k < b.queue.length; k++) b.queue[k].tag = m;
     };
@@ -232,14 +234,14 @@ class Ctx {
         for (let i = 0; i < w.awayMs / 1000 + 20; i++) { this.spent = 0; flush(); await tickN(w, 1, 1000); }
         for (const b of other) if (b.s.busy || b.s.runId) this.err.push(`もう1人が 動けない（${b.s.busy}）`);
       }
-      await this.join(who);
+      if (mode === 'gone') { this.bots = other; this.fresh = false; } else await this.join(who);
     }
     this.spent = 0;
     await this.settle();
     await this.group();
     await this.settle();
     this.quiet_ = false;
-    this.fresh = true;
+    this.fresh = mode !== 'gone';
   }
   async settle() { for (let i = 0; i < 40; i++) { for (const b of this.bots) b.flushQueue(); await tickN(this.world, 1); } await this.quiet(); }
 
@@ -281,6 +283,7 @@ export function canReach(has, from, to) {
 }
 
 // ───── 切らない 通し（くらべる もと）─────
+const solo = (t) => { const [f, q, m] = JSON.parse(t); return JSON.stringify([f[0], q[0], m]); }; // 先頭の 人だけ
 const sig = (x) => JSON.stringify([x.ids.map((id) => flagsOn(x.data.characters[id])), x.ids.map((id) => questsOf(x.data.characters[id])), x.s.map]);
 const questsOf = (c) => Object.entries(c.quests || {}).filter(([, v]) => v).sort();
 export async function golden(act, two, seed = 9100) {
@@ -339,9 +342,9 @@ export async function trial(act, G, gi, n, mode, who, two, memo) {
       const q = G.stages[i], ok = await x.runStage(q.st);
       if (!ok) { add('stuck', `「${q.st.name}」から 進めない: ${x.lastErr || ''} 所 ${x.s.map} ${x.s.x.toFixed(1)},${x.s.y.toFixed(1)}${x.s.busy ? ` busy=${x.s.busy}` : ''}`); break; }
       await x.settle();
-      const now = sig(x), key = `${i}|${now}`;
+      const now = sig(x), key = `${i}|${mode === 'gone' ? 'gone' : ''}${now}`;
       if (i === gi || !same) {
-        if (now === q.after.sig) { same = true; st = i; }
+        if (mode === 'gone' ? solo(now) === solo(q.after.sig) : now === q.after.sig) { same = true; st = i; }
       }
       if (same) break;
       if (memo?.has(key)) { if (memo.get(key)) add('stuck', memo.get(key)); break; }
@@ -353,14 +356,14 @@ export async function trial(act, G, gi, n, mode, who, two, memo) {
     const stuck = found.find((q) => q.kind === 'stuck');
     for (const k of x.keys || []) memo?.set(k, stuck ? stuck.text : '');
     // もどった 所から 歩いて 行けるか（切らない 時は 行ける のに）
-    if (x.firstGo && !x.firstGo.ok && !lostFight && (canReach(x.f, g.from, x.firstGo.to))) add('far', `もどった 所（${x.firstGo.from.map} ${Math.floor(x.firstGo.from.x)},${Math.floor(x.firstGo.from.y)}）から ${x.firstGo.to.map} ${x.firstGo.to.x},${x.firstGo.to.y} へ 歩いて 行けない`);
+    if (x.firstGo && !x.firstGo.ok && !lostFight && !g.st.wet && (canReach(x.f, g.from, x.firstGo.to))) add('far', `もどった 所（${x.firstGo.from.map} ${Math.floor(x.firstGo.from.x)},${Math.floor(x.firstGo.from.y)}）から ${x.firstGo.to.map} ${x.firstGo.to.x},${x.firstGo.to.y} へ 歩いて 行けない`);
     if (!stuck && st !== null) {
       const gs = G.stages.slice(gi, st + 1), last = gs.at(-1).after;
       const lines = new Set(gs.flatMap((q) => [...q.read])), lost = [...lines].filter((t) => !x.read.has(t));
       if (lost.length) add('skip', `${lost.length}行 見られない: ${lost.slice(0, 2).join(' ').replace(/\n/g, '／').slice(0, 90)}`);
       const a = count(gs.flatMap((q) => q.after.gives)), b = count(gives);
       for (const k of new Set([...a.keys(), ...b.keys()])) if ((a.get(k) || 0) !== (b.get(k) || 0)) add('reward', `${k}: ${a.get(k) || 0}回 → ${b.get(k) || 0}回`);
-      G.ids.forEach((id, k) => { const d = diffBag(last.bags[k], bag(x.data.characters[id])); if (d.length) add('bag', `${k ? 'もう1人の ' : ''}持ち物 ${d.slice(0, 5).join('・')}`); const gold = x.data.characters[id].gold - last.gold[k]; if (gold && !lostFight) add('bag', `${k ? 'もう1人の ' : ''}お金 ${gold > 0 ? '+' : ''}${gold}`); });
+      G.ids.slice(0, mode === 'gone' ? 1 : 2).forEach((id, k) => { const d = diffBag(last.bags[k], bag(x.data.characters[id])); if (d.length) add('bag', `${k ? 'もう1人の ' : ''}持ち物 ${d.slice(0, 5).join('・')}`); const gold = x.data.characters[id].gold - last.gold[k]; if (gold && !lostFight) add('bag', `${k ? 'もう1人の ' : ''}お金 ${gold > 0 ? '+' : ''}${gold}`); });
       if (x.c.objective !== last.obj) add('objective', `進めた あとの 目標「${x.c.objective}」／切らない 時「${last.obj}」`);
     }
     for (const e of x.err) add(/動けない/.test(e) ? 'frozen' : 'error', e);
@@ -380,7 +383,7 @@ export async function sweep(act, { two = false, max = Infinity, modes = MODES, o
   for (const [gi, g] of G.stages.entries()) {
     if (only && !only.includes(g.st.name)) continue;
     for (const n of choose(g.points, max)) for (const who of two ? [0, 1] : [0]) for (const mode of modes) {
-      if (mode === 'boot' && who) continue; // 起動し直しは みんな 切れる
+      if ((mode === 'boot' && who) || (mode === 'gone' && !who)) continue; // 起動し直しは みんな 切れる・もどらないのは もう1人だけ
       const r = await trial(act, G, gi, n, mode, who, two, memo);
       trials++;
       if (r.miss) { missed++; continue; }

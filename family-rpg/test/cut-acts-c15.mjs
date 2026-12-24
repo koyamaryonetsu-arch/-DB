@@ -74,6 +74,7 @@ export const C15B_ACT = {
         await h.place(BACK, BP.bed.x, BP.bed.y + 1); await h.steps(4);
         for (let i = 0; i < 40 && day()?.ph !== 'eve' && !h.f(C15B.back); i++) { await hit(h); await h.quiet(); await h.steps(4); }
       }
+      if (h.f(C15B.back) && !h.f(C15B_MARK.land) && h.s.map === ROCK) await h.stepOn(Math.floor(h.s.x), Math.floor(h.s.y) - 1); // 岩に 着いた 場面の つづき
       if (h.f(C15B.back) && !h.f(C15B_MARK.land)) { await h.talk(SEA, 'c15b_mother'); if (h.s.map === BACK) await h.touch(BACK, BP.bed); }
     } },
     { name: '風切り', done: B(C15B.mid), run: (h) => h.enter(ROCK, { x: RP.boss.x, y: RP.scene.y + 2 }, { x: RP.boss.x, y: RP.scene.y }) },
@@ -112,7 +113,7 @@ const card = async (h, n) => { // 合図 n: 絵の 札で
   for (let k = 0; k < 40 && !h.f(sigFlag(n)); k++) {
     const g = h.scene('c15c_words'); if (!g) { await h.steps(5); continue; }
     const q = g.st.s[n], o = q.cards.find((e) => e.k === n) || q.cards[0];
-    if (q.ready) { h.world.placeSession(h.s, VIL, o.x, o.y, 'up', true); await hit(h); }
+    if (q.ready) { const T = n === 3 ? V.hide.at(-1) : V.sig[n], a = Math.atan2(T.y + 0.5 - o.y, T.x + 0.5 - o.x); h.world.placeSession(h.s, VIL, o.x + Math.cos(a) * 0.7, o.y + Math.sin(a) * 0.7, 'up', true); await hit(h); } // 先生の 方から（遠い 札は 真上だと とどかない）
     await h.steps(12); await h.quiet();
   }
 };
