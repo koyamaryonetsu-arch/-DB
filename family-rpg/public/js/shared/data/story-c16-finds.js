@@ -5,6 +5,7 @@ import { S as S0, N } from './fq-common.js';
 import { LAND, FIND2_KEYS } from '../land-names.js';
 import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
+import { PART5_C16D_OPEN } from '../maps/c16d-flags.js';
 
 const CZ = 'チズ', S = (...l) => S0(CZ, ...l);
 const landOf = (run) => { const d = run.world.data; return { names: d.names || {}, buddy: d.buddy || null }; };
@@ -46,7 +47,8 @@ export const book2Steps = () => withLand((land, run) => {
   for (let i = 0; i < list.length; i += 2) pages.push(list.slice(i, i + 2).join('\n'));
   return [
     ...(n ? N(`発見帳のつづきだ。（${n}／10）`, ...pages) : N('発見帳のつづきだ。\n…まだ真っ白だ。')),
-    ...(n < 10 ? S(n ? '谷にも、二つの山にも、まだいます。\n…山の下にも、いるかもしれません。' : '半分の谷と、赤い山と、青い山。\n名もない物を、探してみてください！') : []),
+    ...(n === 9 && !PART5_C16D_OPEN && !land.names.e_mush1 ? S('あと一つは、山の下です。\n道が見つかるまで、おあずけですね。') // 第4幕が まだの 間は 9こまで（ない 物を 探しつづけない ように）
+      : n < 10 ? S(n ? '谷にも、二つの山にも、まだいます。\n…山の下にも、いるかもしれません。' : '半分の谷と、赤い山と、青い山。\n名もない物を、探してみてください！') : []),
     ...[3, 6, 10].filter((k) => n >= k && !c.flags[BOOK2[k]]).flatMap((k) => [...S(...WORD[k]), forMe(BOOK2[k], GIFT[k])]),
   ];
 });

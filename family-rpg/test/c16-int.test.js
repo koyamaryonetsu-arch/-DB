@@ -36,7 +36,7 @@ test('番号・名前: タイル・印・地図・宝箱・人・台本が 重�
   for (const id of IDS) { const m = MAPS[id], n = m.npcs.map((q) => q.id); assert.equal(new Set(n).size, n.length, id); for (const q of [...m.triggers, ...m.actions, ...m.npcs]) if (/^c16/.test(q.script || '')) assert.ok(SCRIPTS[q.script], `${id}: ${q.script}`); }
 });
 test('行き来: どの 進み具合でも、行ける 所からは かならず 歩いて 村へ 帰れる。つなぎ目は ぜんぶ 行きと 帰りが ある', () => {
-  const r = run('test/c16-walk.mjs', 'walk'); assert.deepEqual(r.out.filter((o) => o.lost.length), []); assert.deepEqual(r.one, []); assert.deepEqual(r.gates, [true, true]);
+  const r = run('test/c16-walk.mjs', 'walk'); assert.deepEqual(r.out.filter((o) => o.lost.length), []); assert.deepEqual(r.one, []); assert.ok(r.race > 1000, '溶岩すべりの 川からも 帰れる'); assert.deepEqual(r.gates, [true, true]);
   const at = (n) => r.out.find((o) => o.n === n).maps; assert.ok(at('谷7').includes('c16b_1') && at('谷7').includes('c16c_1')); assert.ok(!at('谷6').includes('c16b_1')); assert.equal(at('底10').length, IDS.length, 'ぜんぶの 地図へ 行ける'); assert.ok(!at('火6氷6').includes('c16d_1') && at('火6氷7').includes('c16d_1'), '山の 底は 両方の あと');
   assert.ok(r.plate.no && !r.plate.before && r.plate.side >= 2, '立て札');
 });

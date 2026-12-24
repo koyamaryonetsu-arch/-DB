@@ -14,7 +14,7 @@ import { RIVERS16B } from '../public/js/shared/maps/c16b-rows.js';
 import { C16D_MARK } from '../public/js/shared/maps/c16d-names.js';
 import { SWAMP16D, VALLEY_POS16D } from '../public/js/shared/maps/c16d-rows.js';
 
-const IDS = [...C16A_MAP_IDS, ...C16B_MAP_IDS, ...C16C_MAP_IDS, ...C16D_MAP_IDS], ROAD = 'c16a_road', HOME = 'c15c_village', D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const RACE = 'c16b_race', IDS = [...C16A_MAP_IDS, ...C16B_MAP_IDS, ...C16C_MAP_IDS, ...C16D_MAP_IDS, ...(MAPS[RACE] ? [RACE] : [])], ROAD = 'c16a_road', HOME = 'c15c_village', D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const OFF = {}; let N = 0; for (const id of IDS) { OFF[id] = N; N += MAPS[id].w * MAPS[id].h; }
 const key = (id, x, y) => OFF[id] + y * MAPS[id].w + x;
 const spot = (k) => { const id = IDS.findLast((i) => OFF[i] <= k), n = k - OFF[id]; return [id, n % MAPS[id].w, Math.floor(n / MAPS[id].w)]; };
@@ -55,6 +55,8 @@ const main = () => {
   const pairs = new Set(both.map((q) => q.join('>'))), one = [...pairs].filter((q) => !pairs.has(q.split('>').reverse().join('>')));
   // 名前の 立て札が 立っても、まわりを とおれる
   const p = VALLEY_POS16D.plate, no = isBlocked(MAPS.c16a_valley, p.x, p.y, (f) => all.has(f)), before = isBlocked(MAPS.c16a_valley, p.x, p.y, (f) => S.includes(f)), r = forward(g, arrive), side = D4.filter(([a, b]) => r[key('c16a_valley', p.x + a, p.y + b)]).length;
-  console.log(JSON.stringify({ out, pairs: [...pairs], one, plate: { no, before, side }, gates: [P.fireOut, P.iceOut].map((l) => l.every((d) => r[key('c16a_valley', d.x, d.y)])) }));
+  // 溶岩すべりの 川（クエストの 間だけ 来る）: ドロドンの あとの 人が、どこで 止まっても 歩いて 帰れる
+  const f = new Set([...C16A_LINE, ...C16B_LINE]), q = graph(f), back = backward(q); let race = 0; for (let k = OFF[RACE]; k < OFF[RACE] + MAPS[RACE].w * MAPS[RACE].h; k++) if (q.free[k]) { const [, x, y] = spot(k), tiny = D4.every(([a, b]) => !q.free[key(RACE, x + a, y + b)]); if (back[k]) race++; else if (!tiny) throw new Error(`川から 帰れない ${x},${y}`); }
+  console.log(JSON.stringify({ race, out, pairs: [...pairs], one, plate: { no, before, side }, gates: [P.fireOut, P.iceOut].map((l) => l.every((d) => r[key('c16a_valley', d.x, d.y)])) }));
 };
 if (process.argv[2] === 'walk') main();
