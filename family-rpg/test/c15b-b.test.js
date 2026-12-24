@@ -120,6 +120,9 @@ test('ドスン: 丸まる（かたい）→ ぐらぐら → 転がる。用意
     const l = lost(b, () => { ev = use(b, ROLL); });
     assert.ok(l.every((v, i) => (all || i < 2 ? v === 0 : v > 0.15 && v < 0.85)), l.join(' '));
     assert.ok(ev.c15bCrash.all === all && restNow(b) === (all ? 2 : 1));
+    // ぶつかった すぐ あとは みんな よける 用意で 番を 使って いる。番が 回って くるまで 目を 回した まま（第156回: -40 → -200）で、札も ずっと 出る
+    assert.equal(ev.atbAfter, -200);
+    assert.match(c15bMark({ alive: true, ...c15bPub(g) }).text, /目を回している：今だ、攻撃！/);
     assert.ok(c15bDamage(b, b.allies[0], g, 100, {}, ev0()) >= 150, '大チャンス');
     assert.equal(turn(b), DIZZY_B);
   }
