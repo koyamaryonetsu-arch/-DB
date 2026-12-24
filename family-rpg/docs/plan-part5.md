@@ -124,6 +124,7 @@
 - 台本の小物: `c15d_egg_item`（王の卵）`c15d_egg_box`（箱の中の卵）`c15d_box`（ふたのしまった箱）`c15d_fish` `c15d_fish3` `c15d_bone_up` `c15d_bone_lie`（みんなで立てる骨）`c15d_star`（落ちる星。右上から左下へ）`c15d_sniff`（王の鼻息）
 - 背景: `c15d_bone` `c15d_deep` `c15d_run` `c15d_last`（章のおわりの夜空。火の山と氷の山・落ちる星）
 
-### つなぐ所（第1幕の絵 rec-c15a-art・第3幕の絵を取りこんだ後に。12/24 の復元）
-- 復元の時に、ほかの幕のファイルがなくても動く形にした: `c15d-kit.js`（`mon-fine-c15a.js` の道具と同じ）・`c15d-bg-kit.js`（`c15c-bg.js` の道具と同じ）・`c15-fine-fallback.js`（これまでの絵の代わり）
+### 12/24 の復元で変えた所
+- 第1幕の絵（rec-c15a-art）につないである: `c15-dino-parts.js`（`king`）・`c15-scene-parts.js`・`c15-scenery.js`（`SCENE_OF`・地図ごとの1まい `setFor`・`printCanvas` の `kingnest`/`iron`）・`tiles-c15a.js`（`isC15a`・`C15A_EXT`）・`tiles-c9a.js`・`field.js`・`field3d.js`（`King3D`・`C15D_WALLS`）
+- 第2・3幕の絵がなくても動く形にした: `c15d-kit.js`（`mon-fine-c15a.js` の道具と同じ）・`c15d-bg-kit.js`（`c15c-bg.js` の道具と同じ）・`c15-fine-fallback.js`（これまでの絵の代わり）
 - 王の部品の絵（`c15d-king-art.js`・`c15d-egg-art.js`・`c15d-king-parts.js`）と `render/c15d-king.js` は、消えたので合格した画像を見本に描き直した
