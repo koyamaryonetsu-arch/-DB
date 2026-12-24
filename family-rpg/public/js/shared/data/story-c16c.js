@@ -133,7 +133,7 @@ const crackScene = () => {
 
 // ───── 4 モフ大王 ─────
 const B = [H.boss.x + 0.5, H.boss.y + 1.4], PL = [H.pillar.x + 0.5, H.pillar.y + 1];
-const mofu = (st = '', dir = 'down', x = B[0], y = B[1]) => ['actor', 'mf', { sprite: `mon:${C16C_BATTLE.mofu}${st}`, x, y, dir }];
+const mofu = (st = '', dir = 'down', x = B[0], y = B[1]) => ['actor', 'mf', { sprite: `monf:${C16C_BATTLE.mofu}${st}@112`, x, y, dir }];
 const bd = (dir = 'up', mood = '') => ['actor', 'bd', { sprite: `c15_buddy_4${mood ? `_${mood}` : ''}`, x: B[0] + 3.6, y: B[1] + 4.4, dir }];
 const stage = (st) => [['fade', 'out'], ['guestHide', true], ['teleport', C16C_MAP.hall, H.stand.x, H.stand.y, 'up'], ['look', B[0], B[1] + 3], mofu(st), bd(), ['fade', 'in']];
 const bossScene = (first) => [

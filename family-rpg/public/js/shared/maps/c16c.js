@@ -33,7 +33,7 @@ function buildFoot() {
   return m;
 }
 function buildCave() {
-  const P = CAVE_POS16C, rows = CAVE_ROWS16C, m = base(C16C_MAP.cave, C16C_CAVE_NAME, rows, ICES, SAFE, { ...look, outside: 'c16cave', ground: TC.FLOOR, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
+  const P = CAVE_POS16C, rows = CAVE_ROWS16C, m = base(C16C_MAP.cave, C16C_CAVE_NAME, rows, ICES, SAFE, { ...look, outside: 'c16cave', kind: 'dungeon', indoor: true, ground: TC.FLOOR, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
   for (const d of P.south) warp(m, d, C16C_MAP.foot, FOOT_POS16C.southIn, 'up');
   for (const d of P.north) warp(m, d, C16C_MAP.hall, HALL_POS16C.arrive, 'up', after(C16C.cave));
   chests(m, CAVE_CHESTS16C, C16C_CHEST_IDS.slice(2, 4), C16C_CHESTS);
@@ -46,14 +46,14 @@ function buildCave() {
   return m;
 }
 function buildHall() {
-  const P = HALL_POS16C, m = base(C16C_MAP.hall, C16C_HALL_NAME, HALL_ROWS16C, ICES, SAFE, { ...look, outside: 'c16cave', ground: TC.HALL, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
+  const P = HALL_POS16C, m = base(C16C_MAP.hall, C16C_HALL_NAME, HALL_ROWS16C, ICES, SAFE, { ...look, outside: 'c16cave', kind: 'dungeon', indoor: true, ground: TC.HALL, bgm: C16C_TRACKS.cave, bg2d: '#2a4668' });
   for (const d of P.south) warp(m, d, C16C_MAP.cave, CAVE_POS16C.northIn, 'down');
   chests(m, HALL_CHESTS16C, C16C_CHEST_IDS.slice(4), C16C_CHESTS);
   trig(m, 'c16c_boss_event', P.scene, after(C16C.cave, C16C.act3));
   gate(m, P.root, TC.ROOT, TC.ROOT_ON, C16C.act3);
   trig(m, 'c16c_x_root', P.root, after(C16C.act3));
   for (const x of [-1, 0, 1]) act(m, P.letter.x + x, P.letter.y, 'c16c_x_word4');
-  m.npcs.push(npc('c16c_mofu_npc', 'モフ大王', [28, 16], 'mon:c16c_mofu~calm', 'c16c_x_mofu', { dir: 'left', show: after(C16C.act3) }));
+  m.npcs.push(npc('c16c_mofu_npc', 'モフ大王', [28, 16], 'mon:c16c_mofu~calm', 'c16c_x_mofu', { dir: 'left', big: true, show: after(C16C.act3) }));
   return m;
 }
 export const C16C_FROM_VALLEY = { map: C16C_MAP.foot, to: FOOT_POS16C.arrive, dir: 'right' }; // 谷の 東の 道から

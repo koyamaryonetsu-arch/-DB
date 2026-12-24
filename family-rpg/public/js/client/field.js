@@ -148,7 +148,7 @@ const SAND_SHIP_DY = 0.85;
 const isFlying = (sp) => !!MONSTERS[sp]?.flying;
 
 // 大きな NPC（ボス・たてもの）の 大きさ（'mon:<id>' は え の npc の あたい も つかう。render/monsters.js の bigNpcScale）
-const BIG_SCALE = { goldoon_sleep: 0.6, lighthouse_dark: 1, lighthouse_lit: 1, storm_tower: 1 };
+const BIG_SCALE = { goldoon_sleep: 0.6, lighthouse_dark: 1, lighthouse_lit: 1, storm_tower: 1, 'mon:c16b_dorodon~calm': 1, 'mon:c16c_mofu~calm': 1 };
 const bigScale = (sprite) => BIG_SCALE[sprite] || bigNpcScale(sprite) || 0.5;
 
 // eq: そうび（'ぶき,よろい,たて,あたま' か { weapon, armor, … }）。ないときは しょくぎょうの はじめの そうび
@@ -248,7 +248,13 @@ export function npcSprite(kind, dir, frame) {
   const sky = skyNpcSprite(kind, dir, frame);
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
-  if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
+  if (kind.startsWith('monf:')) {
+    const c = monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
+    if (dir !== 'right' || !kind.startsWith('monf:c16')) return c; // 第157回: 走り回る 主は 右向きも
+    let fc = monFlip.get(c);
+    if (!fc) { fc = flipCanvas(c); fc.res = c.res; fc.sw = c.sw; monFlip.set(c, fc); }
+    return fc;
+  }
   if (kind.startsWith('mon:')) {
     const g = monSmall(kind.slice(4), 20, dir === 'right');
     if (g) return g;

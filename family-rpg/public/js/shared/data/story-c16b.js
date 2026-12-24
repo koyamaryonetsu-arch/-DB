@@ -112,16 +112,16 @@ const crossScene = () => [
 
 // ───── 3 ドロドン ─────
 const B = [H.boss.x + 0.5, H.boss.y + 1.4];
-const doro = (st = '', dir = 'down') => ['actor', 'dd', { sprite: `mon:${C16B_BATTLE.dorodon}${st}`, x: B[0], y: B[1], dir }];
+const doro = (st = '', dir = 'down') => ['actor', 'dd', { sprite: `monf:${C16B_BATTLE.dorodon}${st}@136`, x: B[0], y: B[1], dir }];
 const stage = (st) => [['fade', 'out'], ['guestHide', true], ['teleport', C16B_MAP.hall, H.stand.x, H.stand.y, 'up'], ['look', B[0], B[1] + 3], doro(st), ['fade', 'in']];
-const turtles = () => [['actor', 't1', { sprite: 'c16b_turtle', x: B[0] - 4.4, y: B[1] + 1.4, dir: 'right' }], ['actor', 't2', { sprite: 'c16b_turtle', x: B[0] + 4.4, y: B[1] + 1.6, dir: 'left' }]];
+const turtles = () => [['actor', 't1', { sprite: 'c16b_turtle', x: B[0] - 7.4, y: B[1] + 2.4, dir: 'right' }], ['actor', 't2', { sprite: 'c16b_turtle', x: B[0] + 7.4, y: B[1] + 2.6, dir: 'left' }]];
 const bossScene = (first) => [
   ['bgm', null], ...stage(''), ...turtles(),
   ...(first ? [
     ...N('広間の真ん中に黒い岩の山。\n…山が、ため息をついた。'),
     ['sfx', 'wind'], ...S(SP, '生きてる！'),
     ...N('大きな大きなカメだった。\n背中の岩が厚くて立てない。'),
-    ['move', 't1', [[B[0] - 3.2, B[1] + 1.4]], { speed: 1, nowait: true }], ['move', 't2', [[B[0] + 3.2, B[1] + 1.6]], { speed: 1 }], ['sfx', 'dig'], ['shake'],
+    ['move', 't1', [[B[0] - 5.8, B[1] + 2.4]], { speed: 1, nowait: true }], ['move', 't2', [[B[0] + 5.8, B[1] + 2.6]], { speed: 1 }], ['sfx', 'dig'], ['shake'],
     ...N('カメたちが、うんうん押している。\n…びくともしない。'),
     ...S(CZ, '溶岩が、固まって、固まって、\n何十年分も、のってます！'),
     ...S(NO, 'かたこり、どころじゃないな。'),

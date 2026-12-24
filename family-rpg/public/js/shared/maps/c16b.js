@@ -41,13 +41,13 @@ function buildRiver() {
   return m;
 }
 function buildHall() {
-  const P = HALL_POS16B, m = base(C16B_MAP.hall, C16B_HALL_NAME, HALL_ROWS16B, ROCKS, SAFE, { ...look, ground: TB.HALL, outside: 'c16hall', bgm: C16B_TRACKS.river });
+  const P = HALL_POS16B, m = base(C16B_MAP.hall, C16B_HALL_NAME, HALL_ROWS16B, ROCKS, SAFE, { ...look, ground: TB.HALL, outside: 'c16hall', kind: 'dungeon', indoor: true, bgm: C16B_TRACKS.river });
   for (const d of P.south) warp(m, d, C16B_MAP.river, RIVER_POS16B.northIn, 'down');
   chests(m, HALL_CHESTS16B, C16B_CHEST_IDS.slice(4), C16B_CHESTS);
   trig(m, 'c16b_boss_event', P.scene, after(C16B.cross, C16B.act2));
   gate(m, P.root, TB.ROOT, TB.ROOT_ON, C16B.act2);
   trig(m, 'c16b_x_root', P.root, after(C16B.act2));
-  m.npcs.push(npc('c16b_doro', 'ドロドン', [28, 18], 'mon:c16b_dorodon~calm', 'c16b_x_doro', { dir: 'left', show: after(C16B.act2) }));
+  m.npcs.push(npc('c16b_doro', 'ドロドン', [28, 18], 'mon:c16b_dorodon~calm', 'c16b_x_doro', { dir: 'left', big: true, show: after(C16B.act2) }));
   return m;
 }
 export const C16B_FROM_VALLEY = { map: C16B_MAP.foot, to: FOOT_POS16B.arrive, dir: 'up' }; // 谷の 西の 道から
