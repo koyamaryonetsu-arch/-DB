@@ -57,6 +57,8 @@ export const WATER_SEA = [
   'c13d_jelly', 'c13d_serpent',
   // 第139回 M1（monsters-nushi.js）: 海を 泳ぐ 島の カメ（仲間の すがた・戦う すがた）
   'nushi_kame', 'nushi_kame_w',
+  // 第4部 第3章 第3幕（monsters-c14c.js）: 水がめの ほしがり
+  'c14c_hw',
 ];
 
 // 3. 炎の 魔物。きまり: 炎が 0.5いか で 氷が 1.2いじょう（この ゲームの 炎の 魔物は みんな 氷に 弱い）。

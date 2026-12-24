@@ -77,7 +77,7 @@ export const MONSTERS_C14C = {
 
   // ── ほしがり 4たい ──
   c14c_hw: boss('c14c_hw', '水がめのほしがり', 152, {
-    hp: 25500, str: 2520, mag: 1460, speed: 6, exp: 112000, gold: 40000, dmgK: DMGK(), resist: RES({ bolt: 1.2, water: 0.5 }), c14c: CONF('look'),
+    hp: 25500, str: 2520, mag: 1460, speed: 6, exp: 112000, gold: 40000, dmgK: DMGK(), resist: RES({ bolt: 1.2 }), c14c: CONF('look'),
     actions: acts('m14h_w_throw', 'm14h_w_wave'),
     desc: '大きな水がめを、大事そうにかかえた影。こちらを、じっと見ている。何かを、見てほしいようだ。',
   }),

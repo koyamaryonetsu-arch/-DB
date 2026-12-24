@@ -17,6 +17,8 @@ class El {
   get isConnected() { let e = this; while (e.parent) e = e.parent; return e === body; }
   append(...a) { for (const k of a) { if (!(k instanceof El)) continue; k.remove(); k.parent = this; this.kids.push(k); } }
   prepend(...a) { this.append(...a); }
+  toDataURL() { return 'data:,'; }
+  replaceChildren(...a) { this.kids = []; this.append(...a); }
   remove() { if (this.parent) this.parent.kids = this.parent.kids.filter((k) => k !== this); this.parent = null; }
   setAttribute() {} getAttribute() { return null; } addEventListener(k, f) { this.on[k] = f; } removeEventListener() {} scrollIntoView() {} focus() {} blur() {}
   getContext() { return new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === 'getImageData' || k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(64 * 64 * 4) }) : () => ({ addColorStop() {} })), set: (t, k, v) => { t[k] = v; return true; } }); }
@@ -29,6 +31,8 @@ const ids = Object.fromEntries(['ui', 'fx', 'curtain'].map((id) => { const e = n
 globalThis.Node = El;
 globalThis.document = { body, head: new El('head'), documentElement: new El('html'), createElement: (t) => new El(t), createTextNode: (t) => { const e = new El('#'); e.txt = t; return e; }, getElementById: (id) => ids[id] || null, querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), addEventListener() {} };
 globalThis.requestAnimationFrame = (f) => { const t = setTimeout(() => f(performance.now()), 16); t.unref?.(); return t; };
+globalThis.Path2D ||= class { constructor() { return new Proxy(this, { get: () => () => {} }); } };
+globalThis.getComputedStyle ||= () => ({ gridTemplateColumns: '1fr 1fr', getPropertyValue: () => '' });
 Object.assign(globalThis, { devicePixelRatio: 1, innerWidth: 390, innerHeight: 664 });
 
 const { Game } = await import('../public/js/client/game.js'); // 先に 読む（店の 窓が たがいに 読み合う ので 順番が いる）
@@ -70,7 +74,7 @@ const OPS = {
   fade: ['fade', 'out'], flash: ['flash'], shake: ['shake'], night: ['night', true], clock: ['clock', 5], bgm: ['bgm', null], sfx: ['sfx', 'item'], wait: ['wait', 1500],
   actor: A, move: ['move', 'a', [[5, 1], [5, 9, 2]]], face: ['face', 'a', 'up'], remove: ['remove', 'zz'], chapter: ['chapter', '第1章', '旅立ち'], roll: ['roll', { lines: [['t', 'あ']], end: '完' }],
   timeShift: ['timeShift', 'in', null, 'past'], teleport: ['teleport', 'overworld', 3, 4, 'up', [['s2', 3, 4, 1]]], objective: ['objective', 'つぎへ'], guestHide: ['guestHide', true], hideNpc: ['hideNpc', 'n1'],
-  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
+  chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], dish: ['dish', 'new'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
   c10Wide: ['c10Wide', false], look: ['look', 7, 8], followSeats: ['followSeats', [[4, 4, 'up'], [5, 4, 'up']]],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });
