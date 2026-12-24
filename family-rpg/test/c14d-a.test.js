@@ -74,6 +74,10 @@ test('下じき: 名前の 約束・閉じて いる 間は 何も 始まらな�
   const closed = c14dScripts(false, old), x = ctx(flagsOf(...PRE, ...C14D_LINE.slice(0, 6), C14D_MARK.fest));
   for (const k of Object.keys(old)) assert.deepEqual(closed[k](x), old[k](), k);
   for (const k of CH14D_STORY_SCRIPTS.filter((q) => q !== 'c14d_last_book')) assert.deepEqual(closed[k](x), [], k);
+  // つつんだ 台本は、もとの「だれと 進むか」の 決まりを そのまま 引きつぐ（第2幕の 大皿は、おくれた 家族も 1人で 渡れる）
+  const mk = () => Object.assign(() => [], { split: true, splitIf: () => 'さき', storyIf: () => 'はなし', sameMap: true });
+  const kept = c14dScripts(false, { c14a_big: mk(), elder: mk(), c12c_king: mk() });
+  for (const k of ['c14a_big', 'elder', 'c12c_king']) assert.ok(kept[k].split && kept[k].splitIf(x) && kept[k].storyIf(x) && kept[k].sameMap, k);
   const now = MAPS[C14D_NOW], has = hasOf(PRE);
   assert.ok(now.npcs.filter((n) => n.id.startsWith('c14d_')).every((n) => !condOk(n.show, has)));
   for (const g of now.gates.filter((q) => q.levels?.[0]?.[0]?.startsWith('c14d_'))) assert.ok(TILE_INFO[effectiveTile(now, g.x, g.y, has)], '前の 姿の まま');
