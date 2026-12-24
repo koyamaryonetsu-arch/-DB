@@ -417,7 +417,7 @@ test('人数で 合わせる: 家族の キャラの 数で HP・攻撃・魔物
     // 仲間なしの 2人・3人は bare
     assert.equal(hp(id, ['player', 'player']), Math.round(base * c.bare.hp[0]), '2人だけ');
     assert.equal(hp(id, ['player', 'player', 'player']), Math.round(base * c.bare.hp[1]), '3人だけ');
-    assert.equal(hp(id, ['player', 'player', 'support']), Math.round(base * c.few.hp[1]), '2人＋酒場は few');
+    assert.equal(hp(id, ['player', 'player', 'support']), Math.round(base * c.bare.hp[0]), '2人＋酒場1人は、4人 そろうまで 2人だけの 表（第157回。battle-count.js）');
     // 1人＋魔物3（2人めの 表を 使う）の HP・攻撃は もとの まま（monK で もどす）
     const mon = battle(id, { kinds: ['player', 'monster', 'monster', 'monster'] });
     const m = nazoOf(mon) || mechaOf9c(mon);
