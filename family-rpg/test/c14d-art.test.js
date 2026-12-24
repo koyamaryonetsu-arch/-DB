@@ -21,7 +21,7 @@ test('タイル 1241〜1280: どれも 絵が あり、すける 所が ない�
     if (TILE_INFO[id].solid && id !== T.C14D_ABYSS) assert.ok(C14D_PROPS[id] || c14dBlockSpec(id, 0), `${k} 立体`);
     if (c14dBlockSpec(id, 1)) assert.equal(blockSpec(id, 3, 4).h, c14dBlockSpec(id, 1).h, k);
   }
-  for (const id of C14D_SIDES) assert.ok(!TILE_INFO[id].solid);
+  for (const id of C14D_SIDES) assert.equal(!!TILE_INFO[id].solid, id === T.C14DX_SIDE, `${id}`); // C14DX_SIDE は 門の 両わき（床と 同じ 絵・通れない）
   for (let x = 0; x < 20; x++) assert.notEqual(c14dVariant(T.C14D_TABLE, x, 13, 0), c14dVariant(T.C14D_TABLE, x + 1, 13, 0), 'となりと おなじ ごちそうが ならばない');
   assert.equal(new Set(Array.from({ length: 64 }, (_, i) => c14dVariant(T.C14D_BIGPLATE, 8 + (i & 7), 16 + (i >> 3), 0))).size, 64, '大皿の もようは 8×8マスで 1まい');
 });

@@ -238,7 +238,8 @@ test('とちゅうで 切れた 台本: かくした 仲間・人・出したま
   await g2.onMessage({ t: 'scriptEnd', runId: 'r1' });
   assert.deepEqual([g2.field.stageView, g2.field.actors.size, g2.field.scriptHidden.size], [null, 1, 1]);
   const src = readFileSync(new URL('../public/js/client/game.js', import.meta.url), 'utf8');
-  assert.match(src, /if \(!m\.inScript\) this\.clearScene\(\);/);
+  assert.match(src, /if \(!m\.inScript \|\| m\.freed\) this\.dropScene\(\);/);
+  assert.match(src, /dropScene\(\) \{\n    this\.clearScene\(\);/); // 第152回: カメラ・幕・題も いっしょに かたづける
   assert.match(src, /async onBattleStart\(m\) \{[\s\S]{0,260}stageView = null/);
   // 見て いる 人が 飛ばした 時も、さいごの ['stage'] で もどる
   const { p, field } = screen();

@@ -22,7 +22,7 @@ import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
 import { applyCh14c, CH14C_PROGRESS, CH14C_OBJECTIVE_TARGETS, CH14C_OBJECTIVE_TALK } from './story-c14c.js';
 // 第148回 A役: 第4幕「わけあう日」（第4部の 終わり）
 import { PART4_C14D_OPEN } from '../maps/c14d-flags.js';
-import { applyCh14d, CH14D_PROGRESS, CH14D_OBJECTIVE_TARGETS, CH14D_OBJECTIVE_TALK } from './story-c14d.js';
+import { applyCh14d, c14dStaleObjective, CH14D_PROGRESS, CH14D_OBJECTIVE_TARGETS, CH14D_OBJECTIVE_TALK } from './story-c14d.js';
 
 export const C14_CHAPTER = 14; // 中の 番号（しおりの 表示は「第4部 第3章」）
 export const C14_TITLE_TEXT = C14_CHAPTER_TITLE;
@@ -35,6 +35,7 @@ export function ch14Tables(open = PART4_C14A_OPEN, open2 = PART4_C14B_OPEN, open
   return { progress, targets: { ...CH14A_OBJECTIVE_TARGETS, ...(open2 ? CH14B_OBJECTIVE_TARGETS : {}), ...(open3 ? CH14C_OBJECTIVE_TARGETS : {}), ...(open4 ? CH14D_OBJECTIVE_TARGETS : {}) }, talk: { ...CH14A_OBJECTIVE_TALK, ...(open2 ? CH14B_OBJECTIVE_TALK : {}), ...(open3 ? CH14C_OBJECTIVE_TALK : {}), ...(open4 ? CH14D_OBJECTIVE_TALK : {}) } };
 }
 const TABLES = ch14Tables();
+export { c14dStaleObjective };
 export const CH14_PROGRESS = TABLES.progress;
 export const CH14_OBJECTIVE_TARGETS = TABLES.targets;
 export const CH14_OBJECTIVE_TALK = TABLES.talk;

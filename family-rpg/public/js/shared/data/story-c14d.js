@@ -8,7 +8,7 @@
 //   ・足もとの 影の ことは、だれも 言わない（しらべた 人に「…影だ。」だけ）。歌の さいごの 1行は、夜明けの 場面で 1回だけ
 //   ・夜明けの 場面の「間」は ボタンで 飛ばない（['wait']）。文を 足さない
 //   ・カイは 出さない・第1部と 第2部の ひみつに ふれない
-import { C14D, C14D_NEED, C14D_GUEST, C14D_GUEST_KEYS, C14D_GUEST_MIN, guestCount14d, C14D_ACT_TITLE, C14D_GO_OBJ, C14D_END_OBJ, C14D_BATTLE, C14D_TRACKS, C14D_TITLE_NAME, C14D_VEHICLE } from '../maps/c14d-flags.js';
+import { PART4_C14D_OPEN, C14D, C14D_NEED, C14D_GUEST, C14D_GUEST_KEYS, C14D_GUEST_MIN, guestCount14d, C14D_ACT_TITLE, C14D_GO_OBJ, C14D_END_OBJ, C14D_BATTLE, C14D_TRACKS, C14D_TITLE_NAME, C14D_VEHICLE } from '../maps/c14d-flags.js';
 import { C14D_MAP, C14D_NOW, C14D_FOOT, C14D_MARK, C14D_GUESTS, C14D_ART } from '../maps/c14d-names.js';
 import { DEEP_POS, FOOT_POS14D } from '../maps/c14d-rows.js';
 import { PARTY_FOLK, PARTY_FILL } from '../maps/c14d-folk.js';
@@ -67,6 +67,8 @@ export function objective14d(has) {
   for (const k of ['big', 'deep', 'dish', 'prep', 'invite']) if (has(C14D[k])) return C14D_OBJ[k];
   return has(C14D.start) ? inviteObjective(has) : C14D_OBJ.go;
 }
+// 場面の とちゅうで 切れて、しるしだけ 進んだ 人の 古い 目標（入り直した 時に progress.js の repairObjective が なおす）
+export const c14dStaleObjective = (c, open = PART4_C14D_OPEN) => open && !!c?.flags?.[C14D.start] && C14D_OBJ_ALL.includes(c.objective) && c.objective !== objective14d((f) => !!c.flags[f]);
 const objStep = () => ['call', async (run) => { await run.runSteps([['objective', objective14d((f) => !!run.owner.char.flags?.[f])]]); }];
 
 // ───── 0 招待状（朝の 村）─────
