@@ -14,6 +14,7 @@ const METAL_RESIST = { fire: 0, ice: 0, wind: 0, blast: 0, bolt: 0, light: 0, da
 import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
+import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
 import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
 import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
 import { MONSTERS_CH2 } from './monsters-ch2.js';
@@ -87,6 +88,7 @@ import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js';
 import { MONSTERS_C14A, addC14aHidden } from './monsters-c14a.js';
 import { MONSTERS_C14B, addC14bHidden } from './monsters-c14b.js'; // 第2幕「五つめの国」
 import { MONSTERS_C14C } from './monsters-c14c.js'; // 第3幕「四つのほしがり」
+import { MONSTERS_C14D } from './monsters-c14d.js'; // 第4幕「わけあう日」
 import { MONSTERS_C15A } from './monsters-c15a.js'; // 第5部 第1章 第1幕「大きな足跡」
 import { MONSTERS_C15B } from './monsters-c15b.js'; // 第2幕「草の海」
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
@@ -420,6 +422,7 @@ Object.assign(MONSTERS, MONSTERS_C14A);
 // 第2幕「五つめの国」（金の卵・金のひなは 数えない 形）
 Object.assign(MONSTERS, MONSTERS_C14B);
 Object.assign(MONSTERS, MONSTERS_C14C); // 第3幕「四つのほしがり」
+Object.assign(MONSTERS, MONSTERS_C14D); // 第4幕「わけあう日」
 Object.assign(MONSTERS, MONSTERS_C15A); // 第5部 第1章 第1幕「大きな足跡」（大ガニの きょうだい・ヤドロック）
 Object.assign(MONSTERS, MONSTERS_C15B); // 第2幕「草の海」（オオツバサ・ドスン）
 addC14aHidden(MONSTERS);
@@ -456,5 +459,6 @@ applyBossR110Monsters(MONSTERS);
 hideC14a(MONSTERS, MONSTERS_C14A);
 hideC14b(MONSTERS, MONSTERS_C14B);
 hideC14c(MONSTERS, MONSTERS_C14C);
+hideC14d(MONSTERS, MONSTERS_C14D);
 hideC15a(MONSTERS, MONSTERS_C15A);
 hideC15b(MONSTERS, MONSTERS_C15B);

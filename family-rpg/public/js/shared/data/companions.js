@@ -13,6 +13,7 @@
 import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
+import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
 import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
 import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
 import { FRIENDS_CH2 } from './companions-ch2.js';
@@ -73,6 +74,7 @@ import { FRIENDS_C13D } from './companions-c13d.js';
 import { FRIENDS_C14A } from './companions-c14a.js';
 import { FRIENDS_C14B } from './companions-c14b.js'; // 第2幕
 import { FRIENDS_C14C } from './companions-c14c.js'; // 第3幕
+import { FRIENDS_C14D } from './companions-c14d.js'; // 第4幕
 import { FRIENDS_C15A } from './companions-c15a.js'; // 第5部 第1章 第1幕
 import { FRIENDS_C15B } from './companions-c15b.js'; // 第2幕
 import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js';
@@ -419,6 +421,7 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C13D);
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14A);
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14B); // 第2幕（companions-c14b.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14C); // 第3幕（companions-c14c.js）
+Object.assign(MONSTER_FRIENDS, FRIENDS_C14D); // 第4幕（companions-c14d.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C15A); // 第5部 第1章 第1幕（companions-c15a.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C15B); // 第2幕（companions-c15b.js）
 // ボス級（ランク SS）の 仲間。配合でしか 生まれない（monsters-boss.js。第35回）
@@ -935,5 +938,6 @@ export const STONE_NAMES = { fire_stone: 'ほのおのいし', water_stone: 'み
 hideC14a(MONSTER_FRIENDS, FRIENDS_C14A);
 hideC14b(MONSTER_FRIENDS, FRIENDS_C14B);
 hideC14c(MONSTER_FRIENDS, FRIENDS_C14C);
+hideC14d(MONSTER_FRIENDS, FRIENDS_C14D);
 hideC15a(MONSTER_FRIENDS, FRIENDS_C15A);
 hideC15b(MONSTER_FRIENDS, FRIENDS_C15B);

@@ -18,6 +18,7 @@ import { MONSTERS_C13D } from '../public/js/shared/data/monsters-c13d.js';
 import { MONSTERS_C14A } from '../public/js/shared/data/monsters-c14a.js';
 import { MONSTERS_C14B } from '../public/js/shared/data/monsters-c14b.js';
 import { MONSTERS_C14C } from '../public/js/shared/data/monsters-c14c.js';
+import { MONSTERS_C14D } from '../public/js/shared/data/monsters-c14d.js';
 import { MONSTERS_C15A } from '../public/js/shared/data/monsters-c15a.js';
 import { MONSTERS_C15B } from '../public/js/shared/data/monsters-c15b.js';
 import { SHOPS, STAR_TRADES, shopItems } from '../public/js/shared/data/shops.js';
@@ -39,7 +40,7 @@ test('装備: 全て ランクが あり、★は 店で 買えない', () => {
   for (const [id, it] of EQUIPS) {
     assert.ok(Number.isInteger(it.rank) && it.rank >= 1 && it.rank <= RANK_MAX, `${id} の ランク`);
     if (it.star || it.unique) assert.ok(!(it.price > 0), `${id} は 店の 品では ない`);
-    if (it.unique) assert.equal(it.type, 'acc', `${id}: ボスの 品は アクセサリー`);
+    if (it.unique && it.src !== 'c14dw') assert.equal(it.type, 'acc', `${id}: ボスの 品は アクセサリー`); // c14dw … 第148回: わけあう日の 大事な 装備（物語で 1人 1つ。武器 10種と エプロン）
     if (it.rank < RANK_MAX) assert.ok(!it.name.includes('伝説'), `${id}: 「伝説」は ランク10だけ`);
   }
 });
@@ -98,7 +99,7 @@ test('落とす物: 普通の 魔物は「よく」と「レア」、ボスは �
       continue;
     }
     // 第4部 第1章 第1幕 B班: 第4部の ボスは 装備を 落とさない（第117回の きまり。ごほうびは お金・素材・小さな メダル）
-    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp] || MONSTERS_C13A[sp] || MONSTERS_C13B[sp] || MONSTERS_C13C[sp] || MONSTERS_C13D[sp] || MONSTERS_C14A[sp] || MONSTERS_C14B[sp] || MONSTERS_C14C[sp] || MONSTERS_C15A[sp] || MONSTERS_C15B[sp])) {
+    if (m.boss && (MONSTERS_C12A[sp] || MONSTERS_C12B[sp] || MONSTERS_C12C[sp] || MONSTERS_C12D[sp] || MONSTERS_C13A[sp] || MONSTERS_C13B[sp] || MONSTERS_C13C[sp] || MONSTERS_C13D[sp] || MONSTERS_C14A[sp] || MONSTERS_C14B[sp] || MONSTERS_C14C[sp] || MONSTERS_C14D[sp] || MONSTERS_C15A[sp] || MONSTERS_C15B[sp])) {
       assert.ok(list.every((d) => !SLOTS.includes(ITEMS[d.item].type)), `${sp}: 装備は 落とさない`);
       assert.ok(list.filter((d) => d.kind === 'bonus').every((d) => ITEMS[d.item].type === 'mat'), `${sp}: 素材`);
       continue;

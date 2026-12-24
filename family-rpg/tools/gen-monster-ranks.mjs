@@ -70,6 +70,7 @@ import { ENCOUNTERS_C13D } from '../public/js/shared/data/encounters-c13d.js';
 import { ENCOUNTERS_C14A } from '../public/js/shared/data/encounters-c14a.js';
 import { ENCOUNTERS_C14B } from '../public/js/shared/data/encounters-c14b.js';
 import { ENCOUNTERS_C14C } from '../public/js/shared/data/encounters-c14c.js';
+import { ENCOUNTERS_C14D } from '../public/js/shared/data/encounters-c14d.js';
 // 第5部 第1章 第1幕（はじまりの 海岸・草の 海の 入口・貝がらの どうくつ）
 import { ENCOUNTERS_C15A } from '../public/js/shared/data/encounters-c15a.js';
 import { ENCOUNTERS_C15B } from '../public/js/shared/data/encounters-c15b.js';
@@ -79,7 +80,7 @@ export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12
 // 第4部 第2章 第1幕 B班: 第4部 第2章の 出現表（四つの王国。幕を 足す ときは ここに 足す）
 export const PART4_C2_TABLES = [ENCOUNTERS_C13A, ENCOUNTERS_C13B, ENCOUNTERS_C13C, ENCOUNTERS_C13D];
 // 第4部 第3章 第1幕 B班: 第4部 第3章の 出現表（わけあう日。幕を 足す ときは ここに 足す）
-export const PART4_C3_TABLES = [ENCOUNTERS_C14A, ENCOUNTERS_C14B, ENCOUNTERS_C14C];
+export const PART4_C3_TABLES = [ENCOUNTERS_C14A, ENCOUNTERS_C14B, ENCOUNTERS_C14C, ENCOUNTERS_C14D];
 // 第5部 第1章の 出現表（名もない大地。幕を 足す ときは ここに 足す）
 export const PART5_C1_TABLES = [ENCOUNTERS_C15A, ENCOUNTERS_C15B];
 
