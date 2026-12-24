@@ -67,7 +67,7 @@ test('名前: 卵番。8文字まで・場所の 一覧には 出ない・話す
 });
 test('仮の 絵: つかって いる 名前が ぜんぶ かける', () => {
   const used = new Set(FILES.flatMap((f) => [...src(f).matchAll(/c17x_[a-z0-9_]+/g)].map((m) => m[0]))); for (const s of ['_fly', '_hand', '_hold', '_sit', '_sleep', '_knock', '_land']) used.add(`c17x_keeper${s}`); for (const n of [1, 2, 3]) used.add(`c17x_hold${n}`); for (let i = 0; i < 4; i++) for (const s of ['', '_b', '_walk']) used.add(roboArt17(i, s)); used.delete('c17x_hold'); used.delete('c17x_wave'); used.delete('c17x_keeper_');
-  for (const k of used) { assert.ok(C17X_SPECIALS.includes(k), k); for (const f of [0, 1]) for (const d of ['down', 'left']) { const a = paintC17xSpecial(k, d, f); assert.ok(a?.p.px.some(Boolean), k); } }
+  for (const k of used) { assert.ok(C17X_SPECIALS.includes(k), k); for (const f of [0, 1]) for (const d of ['down', 'left']) { const a = paintC17xSpecial(k, d, f); assert.ok((a?.done || a?.p)?.px.some(Boolean), k); } }
   assert.equal(C17A_ROBOS.length, ROBOS17A.length); assert.ok(BLANKET17.base + 4 <= ROBOS17A.length); assert.equal(new Set([...C17A_LINE, ...Object.values(C17A_MARK), ...C17A_ROBOS]).size, C17A_LINE.length + 6 + C17A_ROBOS.length); assert.equal(C17A_BATTLE.pika, 'c17a_pikapikan'); assert.equal(C17A.act1, 'c17_act1');
 });
 const run = (args) => { const r = spawnSync(process.execPath, ['--import', './test/c17-open-hook.mjs', ...args], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 300000 }); assert.equal(r.status, 0, r.stderr.slice(-900)); return r.stdout; };

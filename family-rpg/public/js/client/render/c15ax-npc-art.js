@@ -1,6 +1,7 @@
 // 第5部 第1章 第1幕（第150回 物語の 係）の 小物の 絵: 発見帳の 花・虫・魚（10）・流木・煙・四角い 足跡・小さな 足跡（人・相棒・卵・葉は 絵の 係の c15a-npc-art.js・c15-buddy-art.js）
 // ※ ネタバレ注意（docs/plan-part5.md）
 import { Painter } from './pixel.js';
+import { squarePainter } from './square-print.js';
 
 const G = '#3f8a4a', GL = '#6cc06a';
 const stem = (p, y0 = 9) => { p.vline(8, y0, 16, G); p.rect(5, 13, 3, 1, GL); p.rect(9, 12, 3, 1, GL); };
@@ -40,7 +41,7 @@ function yu(f) {
   return { p, oc: null };
 }
 // 四角い 足跡（だれの 物かは だれも 言わない）
-function iron() { const p = new Painter(18, 24); p.rect(2, 2, 14, 12, '#9a8a8e'); p.rect(3, 3, 12, 10, '#6e6066'); p.rect(4, 16, 10, 6, '#9a8a8e'); p.rect(5, 17, 8, 4, '#6e6066'); for (const [x, y] of [[4, 4], [13, 4], [4, 11], [13, 11]]) p.set(x, y, '#4a4046'); return { p, oc: null }; }
+const iron = () => ({ done: squarePainter() }); // 第159回: 四角い 足跡（square-print.js）
 // 小さな 三本指の 足跡（攻めの クエスト「夜食どろぼうの足跡」）
 function track() { const p = new Painter(24, 18), C = '#a8855a', D = '#8a6a44'; for (const [x, y] of [[4, 13], [11, 8], [18, 4]]) { p.rect(x, y, 3, 3, C); p.hline(x, x + 2, y + 2, D); for (const [a, b] of [[-1, -2], [1, -3], [3, -2]]) p.set(x + a, y + b, C); p.set(x + 1, y - 2, D); } return { p, oc: null }; }
 const small = (fn, f) => { const p = new Painter(17, 18); p.ellipse(8, 16.4, 4.5, 1.1, 'rgba(20,30,20,0.25)'); fn(p, f); return { p, oc: '#2a2430' }; };
