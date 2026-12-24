@@ -35,7 +35,7 @@ import { C15C_WALLS } from './tiles-c15c.js';
 import { C15D_WALLS } from './tiles-c15d.js';
 import { snow3D, snowOf } from './c16a-snow.js';
 import { C16A_WALLS } from './tiles-c16a.js'; // 第156回 第5部 第2章
-import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
+import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool, landSig } from './c15-scenery.js';
 import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
 import { c15Light, Light3D } from './c15-light.js';
 import { Trail3D, Drift3D, HIDDEN15 } from '../c15b-view.js'; // 第151回: 草の 道・流れる けしき
@@ -1021,7 +1021,7 @@ export class Field3D {
     this.hold = 0;
     this.time += dt;
     // levels の ある とびら（第4章 Step 7 の 水の 高さ）は、どの フラグも 見る。時間で かわる 炎の 柱（TIMED_FLAGS）は 見ない
-    const sig = m.gates.map((g) => (g.tm ? `t${g.x},${g.y},${g.open}` : g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('');
+    const sig = m.gates.map((g) => (g.tm ? `t${g.x},${g.y},${g.open}` : g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('') + landSig(f);
     if (this.mapId !== f.mapId || sig !== this.gateSig) {
       this.gateSig = sig;
       this.build(m);

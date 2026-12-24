@@ -134,7 +134,7 @@ const hole = (p, v) => put(p, (x, y) => (H(x + (v & 3) * 16, y, 741) > 0.99 ? '#
 
 // ───── 湯気の 洞くつ ─────
 // 床: 湯の 花が つもった うすい 段々
-const cfloorPx = (X, Y, s) => { const n = wide(X, Y, 4, 751) * 0.75 + wide(X, Y, 8, 753) * 0.25, k = n * 9, e = k - Math.floor(k), c = e < 0.1 ? '#a88a78' : e < 0.22 ? '#fff4e2' : Math.floor(k) & 1 ? '#dcc4ae' : '#d2b8a2'; return H(X, Y, 755) > 0.993 ? '#fff8ec' : mix(c, e < 0.22 && e >= 0.1 ? '#f4fbff' : '#a8c0dc', sm(0.35, 0.7, s + (n - 0.5) * 0.3) * 0.72); };
+const cfloorPx = (X, Y, s) => { const n = wide(X, Y, 4, 751) * 0.45 + wide(X, Y, 8, 753) * 0.55, k = n * 5, e = k - Math.floor(k), w = wide(X, Y, 8, 757), c = e < 0.07 ? '#b89c88' : e < 0.14 && w > 0.42 ? '#f4e6d4' : Math.floor(k) & 1 ? '#dac2ac' : '#d2b9a3'; return H(X, Y, 755) > 0.994 ? '#fff4e6' : mix(c, e < 0.14 && e >= 0.07 && w > 0.42 ? '#e4eefa' : '#a8c0dc', sm(0.35, 0.7, s + (n - 0.5) * 0.3) * 0.72); }; // 湯の 花の ひくい 段。すじは 少なく（人が 見やすい）
 const cfloor = (p, v) => { const [X, Y] = place(v), S = lvl(v); put(p, (x, y) => cfloorPx(X + x, Y + y, S(x))); };
 const cwallPx = (X, Y, y, s) => { const n = wide(X, Y, 8, 761), r = mod(X + Math.sin(Y * 0.15) * 1.6, 9), w = s + (n - 0.5) * 0.4 > 0.5, C = w ? ['#2c3458', '#445480', '#6078a8', '#94b4dc'] : ['#4a2c3c', '#6c4450', '#8e6064', '#bc8c80']; return r < 1.2 ? C[0] : r < 2.4 ? C[3] : r > 7.4 ? mix(C[0], C[1], 0.5) : y > 11 ? mix(C[1], C[0], 0.4) : n > 0.6 ? C[2] : C[1]; };
 const cwall = (p, v, f, m) => {
