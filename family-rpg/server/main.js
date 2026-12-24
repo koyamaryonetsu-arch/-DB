@@ -17,6 +17,8 @@ import {
   shouldRepairFunnel, repairFunnel, funnelRepairLines, REPAIR_WAIT_MS,
 } from './funnel.js';
 import { defaultDataDir, handOverOldSaves } from './savedir.js';
+import { openConfig, writeSafe } from './datadir.js';
+import { openSave, openSaveLines } from './savefile.js';
 import { readVersion } from './update.js';
 import { createErrorLog, captureConsole } from './errlog.js';
 import { requestPath, decodePath } from './reqpath.js';
@@ -43,6 +45,14 @@ watchStalls((sec) => {
 });
 captureConsole(errlog);
 
+// せってい（合言葉 など）と セーブが 読めるか、いちばん はじめに 見る。こわれていたら 前の 物・控えから もどす
+// （ひっこしより 先に。こわれた ままだと、むかしの フォルダの 古い セーブが 今の セーブに なって しまう）
+const opened = openConfig(DATA_DIR);
+if (opened.state === 'restored') console.error(`★ config.json が読めなかったので、前の設定（合言葉など）で動かします${opened.kept ? `（読めなかったファイル: ${opened.kept}）` : ''}`);
+if (opened.state === 'unreadable') console.error(`★ config.json が読めないので、新しい合言葉を作りました（読めなかったファイル: ${opened.kept}）`);
+const recovered = openSave(DATA_DIR);
+for (const line of openSaveLines(recovered)) console.error(line);
+
 // むかしの 版の セーブ（アプリの フォルダの 中の data）を ひっこす
 let handOver = { moved: [], from: [], config: false };
 if (!CUSTOM_DIR) {
@@ -55,12 +65,8 @@ if (!CUSTOM_DIR) {
 
 // ───────────── せってい ─────────────
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
-let config = {};
-try {
-  if (fs.existsSync(CONFIG_FILE)) config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-} catch (e) {
-  console.error('config.json の読み込みに失敗しました:', e.message);
-}
+// （ひっこしで 入った 時の ために、ない 時だけ もう一度 読む）
+const config = opened.state === 'new' ? openConfig(DATA_DIR).config : opened.config;
 let changed = false;
 if (!config.password) {
   config.password = String(crypto.randomInt(100000, 999999));
@@ -69,10 +75,12 @@ if (!config.password) {
 if (!config.port) { config.port = 3000; changed = true; }
 if (!config.familyName) { config.familyName = 'わが家'; changed = true; }
 if (changed) {
-  fs.writeFileSync(CONFIG_FILE, JSON.stringify({
+  const text = JSON.stringify({
     ...config,
     _memo: 'password = 家族の合言葉（好きな言葉に変えてOK）。port = ポート番号。変えたらサーバーを再起動してね。',
-  }, null, 2));
+  }, null, 2);
+  writeSafe(CONFIG_FILE, text);
+  try { writeSafe(`${CONFIG_FILE}.bak`, text); } catch { /* */ }
 }
 const PASSWORD = String(process.env.FAMILY_PASSWORD || config.password);
 const PORT = Number(process.env.PORT || config.port || 3000);
@@ -91,7 +99,10 @@ const world = new GameWorld({
   weather: true,
   familyName: config.familyName,
   checkPassword: (pw) => safeEqual(pw.normalize('NFKC').trim(), PASSWORD.normalize('NFKC').trim()),
-  log: (...a) => console.log(...a),
+  log: (...a) => {
+    if (a[0] === 'save error') console.error('★ セーブを書けませんでした。すぐにもう一度書きます（続く時は、PCのディスクの空きを見てね）', a[1]?.message || a[1]);
+    else console.log(...a);
+  },
 });
 
 function safeEqual(a, b) {
@@ -506,6 +517,7 @@ function shutdown() {
   console.log('\n  セーブして終わります…');
   world.markDirty();
   world.saveNow();
+  storage.flush();
   process.exit(0);
 }
 process.on('SIGINT', shutdown);

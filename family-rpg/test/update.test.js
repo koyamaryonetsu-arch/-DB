@@ -7,8 +7,9 @@ import path from 'node:path';
 import http from 'node:http';
 import zlib from 'node:zlib';
 import { spawn, execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { readTar, checkAndUpdate, rollback, readVersion, markExecutables, SOURCE } from '../server/update.js';
+import { readTar, checkAndUpdate, rollback, readVersion, markExecutables, healInterrupted, repairApp, SOURCE } from '../server/update.js';
 import { freePort } from './helpers.js';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +71,7 @@ async function fakeGitHub(state) {
     if (u.pathname === `/${SOURCE.owner}/${SOURCE.repo}/tar.gz/${state.sha}`) {
       state.downloads = (state.downloads || 0) + 1;
       res.writeHead(200, { 'Content-Type': 'application/gzip' });
+      if (state.stall) { res.write(state.tar.subarray(0, state.tar.length >> 1)); return; } // 半分で とまる
       res.end(state.tar);
       return;
     }
@@ -143,6 +145,10 @@ test('自動更新: 新しい 版を 入れる。セーブ・起動用ファイ�
     assert.equal(fs.readFileSync(path.join(root, 'start.bat'), 'utf8'), 'OLD START', '動いている start.bat は かえない');
     assert.equal(fs.readFileSync(path.join(root, 'data/save.json'), 'utf8'), '{"characters":{}}', 'data は さわらない');
     assert.equal(fs.readFileSync(path.join(dataDir, 'save.json'), 'utf8'), 'SAVE', 'セーブは そのまま');
+    const bk = fs.readdirSync(path.join(dataDir, 'backups')).filter((f) => f.startsWith('save-before-update-'));
+    assert.equal(bk.length, 1, '入れる 前の セーブを とっておく');
+    assert.equal(fs.readFileSync(path.join(dataDir, 'backups', bk[0]), 'utf8'), 'SAVE');
+    assert.ok(!fs.existsSync(path.join(dataDir, 'app-updating.json')) && !fs.existsSync(path.join(dataDir, 'app-staging')));
     assert.ok(!fs.existsSync(path.join(root, '.claude')), 'ゲーム いがいの ファイルは 入れない');
     assert.equal(readVersion(root).sha, 'sha-new-1');
     assert.equal(fs.readFileSync(path.join(dataDir, 'app-previous', 'server/index.js'), 'utf8'), 'old-index', '前の 版を とっておく');
@@ -186,6 +192,81 @@ test('自動更新: インターネットに つながらない・こわれた �
   assert.equal(git.reason, 'git');
 });
 
+test('自動更新: ダウンロードが 途中で 止まる・切れた 時は、待ちつづけずに 今の 版の まま', { timeout: 30000 }, async () => {
+  const { root, dataDir } = tmpApp({ 'server/index.js': 'old', 'public/index.html': 'old' });
+  const files = { 'family-rpg/server/index.js': 'new', 'family-rpg/public/index.html': 'new', 'family-rpg/public/big.bin': randomBytes(200000) };
+  const state = { sha: 's3', tar: makeTarGz('s3', files), stall: true };
+  const gh = await fakeGitHub(state);
+  try {
+    const t = Date.now();
+    const r = await checkAndUpdate({ root, dataDir, api: gh.base, codeload: gh.base, stallMs: 400 });
+    assert.equal(r.status, 'error');
+    assert.ok(Date.now() - t < 10000, '何も とどかなければ あきらめる');
+    state.stall = false;
+    state.tar = makeTarGz('s3', files).subarray(0, 60000); // うしろが ない
+    assert.equal((await checkAndUpdate({ root, dataDir, api: gh.base, codeload: gh.base })).status, 'error');
+    assert.equal(fs.readFileSync(path.join(root, 'server/index.js'), 'utf8'), 'old');
+    assert.equal(fs.readFileSync(path.join(root, 'public/index.html'), 'utf8'), 'old');
+    assert.ok(!fs.existsSync(path.join(dataDir, 'app-updating.json')));
+  } finally {
+    gh.srv.closeAllConnections?.();
+    await gh.close();
+  }
+});
+
+test('自動更新: 上書きの 途中で 電源が 切れても、次の 起動で 入れなおす（インターネットが なければ 前の 版）', async () => {
+  const { root, dataDir } = tmpApp({ 'server/index.js': 'v2', 'server/b.js': '', 'public/index.html': 'v1' }); // 半分だけ 新しい
+  const prev = path.join(dataDir, 'app-previous');
+  const setPrev = () => {
+    for (const [f, d] of Object.entries({ 'server/index.js': 'v1', 'server/b.js': 'v1', 'public/index.html': 'v1', 'version.json': '{"sha":"one"}' })) {
+      fs.mkdirSync(path.dirname(path.join(prev, f)), { recursive: true });
+      fs.writeFileSync(path.join(prev, f), d);
+    }
+  };
+  setPrev();
+  const mark = path.join(dataDir, 'app-updating.json');
+  const state = { sha: 'two', tar: makeTarGz('two', { 'family-rpg/server/index.js': 'v2', 'family-rpg/server/b.js': 'v2', 'family-rpg/public/index.html': 'v2' }) };
+  const gh = await fakeGitHub(state);
+  const opts = { root, dataDir, api: gh.base, codeload: gh.base };
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  try {
+    assert.equal(await healInterrupted(opts), null, 'しるしが なければ 何も しない');
+    fs.writeFileSync(mark, '{}');
+    assert.equal(await healInterrupted(opts), 'updated');
+    assert.deepEqual([read('server/index.js'), read('server/b.js'), read('public/index.html')], ['v2', 'v2', 'v2']);
+    assert.equal(fs.readFileSync(path.join(prev, 'server/b.js'), 'utf8'), 'v1', 'まざった アプリを「前の 版」に しない');
+    assert.ok(!fs.existsSync(mark));
+    // 同じ 版でも、こわれた ファイルは なおる
+    fs.writeFileSync(path.join(root, 'server/b.js'), Buffer.alloc(9));
+    assert.equal(await repairApp(opts), 'updated');
+    assert.equal(read('server/b.js'), 'v2');
+    // インターネットが ない
+    state.down = true;
+    fs.writeFileSync(path.join(root, 'server/b.js'), '');
+    fs.writeFileSync(path.join(prev, 'public/index.html'), Buffer.alloc(9)); // 控えの 1つが ゼロだらけ → それでは 上書きしない
+    fs.writeFileSync(mark, '{}');
+    assert.equal(await healInterrupted(opts), 'previous');
+    assert.deepEqual([read('server/index.js'), read('server/b.js'), read('public/index.html')], ['v1', 'v1', 'v2']);
+    assert.equal(readVersion(root).sha, 'one');
+    assert.equal(await repairApp({ ...opts, enabled: false }), null, '自動更新を 止めて いる 人の アプリは さわらない');
+  } finally {
+    await gh.close();
+  }
+});
+
+test('自動更新: 見はり役と 助け（rescue）は、ゲームの ファイルを 1つも 読まない（こわれて いても 動く ように）', () => {
+  const seen = new Set();
+  const walk = (f) => {
+    if (seen.has(f)) return;
+    seen.add(f);
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(/^import .*? from '(\.[^']+)'/gm)) walk(path.resolve(path.dirname(f), m[1]));
+  };
+  walk(path.join(APP, 'server/index.js'));
+  walk(path.join(APP, 'server/rescue.js'));
+  assert.ok(seen.size > 5);
+  assert.deepEqual([...seen].filter((f) => !f.startsWith(path.join(APP, 'server') + path.sep)), []);
+});
+
 // 本物の アプリを コピーして、起動 → 更新 → 新しい 版で 起動（こわれていたら 前の 版で 起動）
 function copyApp(dest) {
   for (const d of ['server', 'public']) fs.cpSync(path.join(APP, d), path.join(dest, d), { recursive: true });
@@ -219,7 +300,7 @@ async function launch(root, home, gh, port) {
   return out;
 }
 
-test('自動更新: 起動すると 新しい 版に なって そのまま 動く。こわれた 版なら 前の 版に もどして 動く', { timeout: 150000 }, async () => {
+test('自動更新: 起動すると 新しい 版に なって そのまま 動く。こわれた 版なら 前の 版に もどして 動く。ファイルが こわれたら 入れなおす', { timeout: 300000 }, async () => {
   const { home, root } = tmpApp({});
   copyApp(root);
   const state = { sha: 'good-1', tar: appTar('good-1', root, { 'family-rpg/public/NEW.txt': 'new version' }) };
@@ -238,6 +319,26 @@ test('自動更新: 起動すると 新しい 版に なって そのまま 動�
     assert.ok(out2.includes('終わるときは'), '前の 版で 起動した');
     assert.ok(!fs.readFileSync(path.join(root, 'server/main.js'), 'utf8').includes('broken'));
     assert.equal(readVersion(root).sha, 'good-1');
+    // アプリの ファイルが こわれた（同じ 版の まま ゼロだらけ）→ 自動で 入れなおして 動く
+    state.sha = 'good-1';
+    state.tar = appTar('good-1', root, {});
+    const items = path.join(root, 'public/js/shared/data/items.js');
+    fs.writeFileSync(items, Buffer.alloc(5000));
+    const out3 = await launch(root, home, gh, await freePort());
+    assert.ok(out3.includes('アプリを入れなおします'), out3);
+    assert.ok(out3.includes('終わるときは'), out3);
+    assert.ok(fs.readFileSync(items, 'utf8').includes('export'));
+    // 見はり役の ファイルが こわれた → start.bat が よぶ rescue.js が 入れなおす
+    fs.writeFileSync(path.join(root, 'server/index.js'), '');
+    fs.writeFileSync(path.join(root, 'server/supervisor.js'), 'こわれた');
+    fs.rmSync(path.join(home, 'kizuna-save', 'last-stop.json'), { force: true });
+    const env = { ...process.env, HOME: home, USERPROFILE: home, KIZUNA_UPDATE_API: gh.base, KIZUNA_UPDATE_CODELOAD: gh.base };
+    delete env.DATA_DIR;
+    delete env.KIZUNA_NO_UPDATE;
+    const rescued = spawn(process.execPath, [path.join(root, 'server', 'rescue.js')], { env, stdio: 'ignore' });
+    assert.equal(await new Promise((r) => rescued.on('exit', r)), 0);
+    assert.ok(fs.readFileSync(path.join(root, 'server/index.js'), 'utf8').includes('supervise('));
+    assert.ok(!fs.readFileSync(path.join(root, 'server/supervisor.js'), 'utf8').includes('こわれた'));
   } finally {
     await gh.close();
   }

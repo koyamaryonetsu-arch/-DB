@@ -7,18 +7,16 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { SAVE_FOLDER, defaultDataDir, parseObject } from './datadir.js';
 import { upgradeSave } from '../public/js/shared/world/save.js';
 
-export const SAVE_FOLDER = 'kizuna-save';
+// 場所の きまりは datadir.js（見はり役が ゲームの ファイルを 読まずに 使える ように）
+export { SAVE_FOLDER, defaultDataDir };
 export const NOTE_FILE = 'セーブの引っ越し.txt';
-
-export function defaultDataDir(home = os.homedir()) {
-  return path.join(home, SAVE_FOLDER);
-}
 
 function readJson(file) {
   try {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
+    return parseObject(fs.readFileSync(file, 'utf8'));
   } catch {
     return null;
   }
