@@ -228,6 +228,8 @@ export function compileTrack(tr) {
     return {
       idx: i, drums: !!p.drums, w: p.w, inst, v: (p.v ?? 0.1) * (p.drums || !p.w ? 1 : (WAVE_LEVEL[p.w] ?? 1) * (role === 'bass' ? LEGACY_BASS : 1)), pan, role, style, high, avg: st.avg,
       minI, send: p.send ?? ROLE_SEND[role] ?? 1, oct: p.oct || 0,
+      // 第147回 F班: 場所や 出来事の しるし（setTags）が ある 時だけ 鳴る パート。しるしを 送って いない 時は tagDef（ふつう 鳴る）
+      tag: p.tag || null, tagDef: p.tagDef !== false,
     };
   });
   // 主音（ピンチの 重ねに つかう）: ベースの 長さで いちばん 多い 音
@@ -407,11 +409,18 @@ export class AdaptiveState {
 
   setTimeOfDay(tod) { this.want.tod = tod === 'night' ? 'night' : 'day'; }
 
+  // しるしの ならび（文字の 配列）。パートの tag が この 中に ある 時だけ 鳴る（tag の ない パートは いつも）。null … しるしなし（曲の きまりに もどる）
+  setTags(list) {
+    if (Array.isArray(list)) this.want.tags = [...new Set(list)];
+    else delete this.want.tags;
+  }
+
   // 曲が かわった（ピンチ・だんは もとに。強さは その 曲で 前に きめた 値。昼夜は そのまま）
   onTrack(id) {
     this.track = id;
     this.want.pinch = false;
     this.want.phase = 0;
+    delete this.want.tags;
     this.want.intensity = this.byTrack.get(id) ?? 1;
     this.cur = { ...this.want };
   }
@@ -421,6 +430,9 @@ export class AdaptiveState {
     return this.cur;
   }
 }
+
+// tag の ある パートが 今 鳴るか（tags … setTags の ならび。null なら 曲の きまり）
+export const partTagOn = (p, tags = null) => !p.tag || (tags ? tags.includes(p.tag) : p.tagDef);
 
 // テンポを 1小節ごとに 目標へ 1/3 ずつ 近づける（ぴったりに なったら おわり）
 export function nextTempo(cur, target) {
@@ -665,7 +677,7 @@ class NewPlayer {
     // 強さ・夜・ピンチ（小節の 頭で なめらかに）
     const night = st.tod === 'night';
     c.parts.forEach((p, i) => {
-      const on = st.intensity >= p.minI - 1e-9;
+      const on = st.intensity >= p.minI - 1e-9 && partTagOn(p, st.tags);
       const str = this.strips[i];
       if (on !== this.on[i]) {
         str.g.gain.setTargetAtTime(on ? 1 : 0, t0, 0.04);

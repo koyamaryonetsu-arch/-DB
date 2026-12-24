@@ -248,6 +248,15 @@ export const TRACK_NAMES = {
   c14b_house: '大きな大きな足音',
   c14b_giant: '重い足取り',
   c14b_vow: '夜のオルゴール',
+  // 第4部 F班: 第4部 第3章 第3幕・第4幕（audio-c14c.js・audio-c14d.js。ボス・王・谷の子の 名前・この あとの 話は 出さない）
+  c14c_road: '手分けの道',
+  c14c_hoshi: '遠くから呼ぶ声',
+  c14c_table: 'あたたかい湯気',
+  c14d_letter: 'トントン、お便りです',
+  c14d_deep: '静かな階段',
+  c14d_big: '大きな手',
+  c14d_party: 'せーの、で',
+  c14d_roll: 'わけあう日の歌（全部）',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

@@ -17,7 +17,7 @@ export const C14A_MOODS = ['', 'odoroku', 'warau', 'sabishii', 'gaman']; // gama
 
 // ───── 目・口・まゆ（2人で つかう）─────
 export function faceBits(cv, H, side, mood, o) {
-  const hold = mood === 'gaman';
+  const hold = mood === 'gaman' || mood === 'kodomo'; // kodomo … 王が 子どもの 顔に もどる（なきそうで、わらって いる。第147回）
   const s = H.s, two = side ? [-1] : [-1, 1], ex = side ? -4.6 : 0;
   for (const d of two) {
     const p = H([ex + (side ? 0 : d * o.ex), o.ey]), w = o.ew * s * (side ? 0.8 : 1) * (mood === 'odoroku' ? 1.12 : 1), h = o.eh * s * (mood === 'odoroku' ? 1.14 : 1), z = Math.max(4, Math.round(3.4 * s));
@@ -31,7 +31,7 @@ export function faceBits(cv, H, side, mood, o) {
   }
   for (const d of two) blush(cv, ...H([ex + (side ? 1.6 : d * (o.ex + 1.8)), o.ey + o.eh * 0.62]), 2 * s, 1.2 * s, '#ff8a90', mood === 'warau' || hold ? 0.8 : 0.55);
   const m = [side ? -6.6 : o.mx || 0, o.my], z = Math.max(3, Math.round(2.8 * s));
-  if (mood === 'odoroku') { cv.part({ ol: 'soft', cast: false }); cv.ell(...H(m), 1.1 * s, 1.5 * s, M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18')); } else if (mood === 'warau') maw(cv, H, m[0] + (side ? 1 : 0), m[1] - 0.8, side ? 1.8 : 2.4, 2.7); else if (hold) { ink(cv, curve(H.all([[m[0] - 2.4, m[1] + 0.8], [m[0] - 1.3, m[1] - 0.1], [m[0], m[1] + 0.3], [m[0] + 1.3, m[1] - 0.1], [m[0] + 2.4, m[1] + 0.8]]), 8), o.line, z + 1); if (s > 1.6) ink(cv, curve(H.all([[m[0] - 1.1, m[1] + 2.3], [m[0], m[1] + 2.7], [m[0] + 1.1, m[1] + 2.3]]), 4), '#d8907a', z - 2); } else ink(cv, curve(H.all(mood === 'sabishii' ? [[m[0] - 1.5, m[1] + 0.8], [m[0], m[1]], [m[0] + 1.5, m[1] + 0.8]] : [[m[0] - 1.6, m[1] - 0.2], [m[0], m[1] + 0.6], [m[0] + 1.6, m[1] - 0.2]]), 4), o.line, z);
+  if (mood === 'odoroku') { cv.part({ ol: 'soft', cast: false }); cv.ell(...H(m), 1.1 * s, 1.5 * s, M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18')); } else if (mood === 'warau') maw(cv, H, m[0] + (side ? 1 : 0), m[1] - 0.8, side ? 1.8 : 2.4, 2.7); else if (mood === 'gaman') { ink(cv, curve(H.all([[m[0] - 2.4, m[1] + 0.8], [m[0] - 1.3, m[1] - 0.1], [m[0], m[1] + 0.3], [m[0] + 1.3, m[1] - 0.1], [m[0] + 2.4, m[1] + 0.8]]), 8), o.line, z + 1); if (s > 1.6) ink(cv, curve(H.all([[m[0] - 1.1, m[1] + 2.3], [m[0], m[1] + 2.7], [m[0] + 1.1, m[1] + 2.3]]), 4), '#d8907a', z - 2); } else ink(cv, curve(H.all(mood === 'sabishii' ? [[m[0] - 1.5, m[1] + 0.8], [m[0], m[1]], [m[0] + 1.5, m[1] + 0.8]] : [[m[0] - 1.6, m[1] - 0.2], [m[0], m[1] + 0.6], [m[0] + 1.6, m[1] - 0.2]]), 4), o.line, z);
 }
 
 // ───── オワン: おかっぱ・大きな エプロン・木の おさじの かんざし。手には お皿と みがく 布
