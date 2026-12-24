@@ -89,6 +89,7 @@ r88_op_tact4 yel bolt | j5_kishou sky drop | r88_sm_pinkstick pink heart
 // ── やり ──
 c14ds_spear #f0a83c lamp | c14d_t_spear o=ofork c=silver
 c15as_spear #d88a3a mount
+c15cs_spear o=mitsurin form=yari ax=-5 ay=5 hold=0.6
 c15bf_net o=sougen form=net ax=-5 ay=5 hold=0.6
 garuda_spear gol bird | hoshimori_spear nav star | p6_kodai_spear grn leaf | p6_antler_spear brn root b=0 | p6_minute_spear cop clock b=0 | p6r_guide_spear yel compass | p6z_bell_spear org lamp b=0 | c7i_snow_spear sky flake | c8h_bident red skull
 c9bt_crystal_spear aqu gem | c12as_spear tea wave | c14as_spear gry cloud | tmd_phoenix_spear red flame | tmd_aurora_lance mag swirl | tmd_ancient_king_spear san eye b=0 | allfather_spear blu crown b=0 | f9_root_spear brn mount | r88_kasenso org flame | j5_guard_god wht shield b=0
@@ -101,6 +102,7 @@ r88_op_murakumo sky cloud b=0 | j5_guardian gry tower | j5_hyper_rescue org cros
 // ── ツメ・こぶし ──
 c14d_t_claw o=glove c=#fff0d0 b=#f0a83c e=heart em=#e8506a
 c15as_claw #e0a050 claw | c15af_claw o=kaigan form=pincer c=#f0583a hold=0.5
+c15cs_claw #8a5a30 leaf | c15cf_hook o=mitsurin form=hook hold=0.5
 p6_kodai_claw grn leaf b=0 | p6_scorpion_claw red claw | p6r_night_claw nav star | p6z_cog_claw cop gear b=0 | c6w_claw san clock b=0 | c7t_tide_claw blu wave | c7l_gold_hook gol hook | c12as_claw tea wave | c14as_claw gry cloud | tmd_shadow_stitch_claw vio moon | tmd_volcano_king_claw org flame | pz_time_claw red dice | j5_triple_face blk twin | cs_weasel_claw sky swirl
 r88_hg_hakka o=glove c=#f4f0ea b=#d8302a e=flame em=#e8401a | r88_dr_tebukuro o=glove c=#e8483a b=#ffd040 e=star em=#ffe06a
 automail_arm o=arm c=#a8b4c8 b=#5a6078 e=gear | r88_hg_buccaneer o=arm c=#8a7a5a b=#c83a2a spike=1 e=claw em=silver | r88_hg_lanarm o=arm c=#c8d0dc b=#2a2834 e=dragon em=#c82a3a | r88_hg_scar o=arm c=#b07a50 b=#3a2a28 e=ring em=#2a1c1c
@@ -124,6 +126,7 @@ r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | 
 // ── おうぎ ──
 c14ds_fan #f0a83c lamp | c14d_t_fan #ffcf5a heart
 c15as_fan #4a8ac8 feather
+c15cs_fan o=mitsurin form=kasa hold=0.46
 c14bs_fan #4c9c3c leaf | c14bf_uchiwa o=matsuri form=uchiwa c=#e0342c
 cs_phoenix_fan red flame | p6_kodai_fan grn leaf | p6_amber_fan org gem | p6t_cog_fan cop gear | c7_kingdom_fan tea lotus | c7t_shell_fan pink shell | c7s_island_fan lim leaf | c7sl_sail_fan blu anchor | c8bt_pearl_fan wht drop | c8ct_propeller_fan gry swirl | c9b_kirajo_fan mag star | et_akane_fan rose dawn
 sphinx_fan san eye | wingbeat_fan sky feather | amanoha_fan wht star | sg_rainbow_fan pink cloud | haze_fan mag cloud | f7_pearl_fan wht shell | j5_kaito o=cards e=crown em=#3a5ab8 | ripple_fan blu wave
@@ -132,6 +135,7 @@ mem_shadow_fan vio twin | r88_sm_harp o=harp c=#58b0f0 | j5_gold_cardman o=cards
 // ── バット ──
 c14d_t_bat o=menbo c=#d8a45e
 c15as_bat o=kaigan form=club c=#b89a68 ax=-5 ay=5 hold=0.56 | c15af_bone o=kaigan form=bone ax=-5 ay=5 hold=0.54
+c15cs_bat o=mitsurin form=bachi ax=-5 ay=5 hold=0.56
 c14bs_bat lim leaf | c14bf_apple o=matsuri form=apple c=#e0202c
 sg_jackpot_bat red coin | akatsuki_bat org dawn | p6_kodai_bat brn root | p6_oldwood_bat grn leaf | p6r_owl_bat vio clock | p6z_cog_bat cop gear | c9bb_king_mallet o=mallet c=#c88a48 e=crown | homerun_king_bat blu crown | j5_major_leaguer nav star | j5_nitoryu yel twin | j5_hall_of_fame pur arrow | j5_dream_stadium red lamp
 yeti_club sky flake | r88_sekkon gry mount | r88_iy_kanazuchi o=mallet c=#8a5a34 head=#8a90a0 | r88_ks_tonfa o=tonfa c=#5a3424 | r88_hp_club red ball
@@ -164,6 +168,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
 c15bs_shield o=sougen form=leafs
+c15cf_drum o=mitsurin form=taiko
 yata_mirror red sun | r88_iy_kanna wht moon | r88_rm_nanban cop dragon | r88_nr_yata org flame | r88_sm_mirror tea wave | r88_da_shahal blu spark | r88_dq_mikagami sky drop | r88_hp_mirror rose heart
 sg_cloud_shield wht cloud | pz_medal_shield gol coin | f9_root_shield brn root | r88_rm_hadoku grn skull | r88_dr_yamabiko org note | r88_hg_tate blk ring | r88_dq_roto_shield blu bird
 c14bf_tray o=matsuri form=tray c=#c8342c

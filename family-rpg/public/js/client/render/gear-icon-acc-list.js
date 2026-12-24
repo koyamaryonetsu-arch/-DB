@@ -569,6 +569,8 @@ c15bs_plume feather c=#5a9ae0 b=#ffffff two=#f0a05a g=#ffd84a
 c15bs_scale sougen form=disc
 c15bf_wings sougen form=tonbo
 c15bf_plush sougen form=dosun
+c15cs_neck mitsurin form=kubi
+c15cf_clock mitsurin form=tokei
 c15af_float kaigan form=float c=#e8442c
 c15af_foot kaigan form=foot c=#5aa868 b=#c8e87a
 `);
