@@ -221,6 +221,7 @@ const COVE_B = [
   'Ab5:6! C6:6', 'G5:9 r:3', 'D6:6 B5:6', 'C6:9 r:3', 'Eb6:6! C6:6', 'Bb5:9 r:3', 'D6:4 F6:2 D6:4 B5:2', 'G5:9 r:3',
 ];
 const TIKTAK = 'G6:1! r:2 C6:1 r:2 G6:1! r:2 C6:1 r:2'; // チク、タク、チク、タク
+const FARTIK = 'G6:1 r:2 G5:1 r:2 G6:1 r:2 G5:1 r:2'; // 遠くの 時計
 const TIKRIM = 'R:3! R:3? R:3! R:3?';
 const LURCH = 'dn:4! dk:2 dn:4 dk:2'; // 大また歩き
 const crewSec = (prog, { mel, flute, bass = '1:4! 5:2 8:4 5:2', stab = 'r:4 x:2. r:4 x:2.', tick, choir, big = LURCH, air, first, last } = {}) => [
@@ -255,7 +256,7 @@ const c15cBoss = {
     // たるが ごろごろ（かけ声 2つ）
     C: crewSec(CR.C, { mel: CREW_C, bass: '1:2! r:4 1:2 r:4', stab: null, choir: '[C3 G3]:2! r:4 [C3 G3]:2! r:4 r:12 [F3 C4]:2! r:4 [F3 C4]:2! r:4 r:12', big: ['dn:4! r:2 dn:4! r:2', 'dk:1 dk:1 dk:1 dk:1 dk:1 dk:1 dk:2 dk:2 dk:2'], air: ['r:2 p:4 r:2 p:4', 'r:12'] }),
     // どこかで チクタク（まだ 小さい）
-    A2: crewSec(CR.A, { mel: CREW_A, bass: '1:2! 8:2 5:2 1:2 8:2 5:2', air: TIKRIM, last: 'dn:2! r:4 dk:2 dn:4!' }),
+    A2: crewSec(CR.A, { mel: CREW_A, bass: '1:2! 8:2 5:2 1:2 8:2 5:2', stab: 'r:4 x:2.? r:4 x:2.?', tick: FARTIK, air: TIKRIM, last: 'dn:2! r:4 dk:2 dn:4!' }),
     tick: crewSec(CR.tick, { flute: CREW_TICK, bass: '1:2.! r:4 5:2. r:4', stab: null, tick: TIKTAK, big: 'dk:2 r:4 dk:2 r:4', air: TIKRIM }),
     cove: { bpm: 112, ch: crewSec(CR.A, { flute: COVE_A, bass: '1:2. r:4 5:2.? r:4', stab: 'r:4 l:2.? r:6', big: COVE_DRUM, air: 'r:4 R:2? r:6' }) },
     coveB: { bpm: 112, ch: crewSec(CR.coveB, { flute: COVE_B, bass: '1:6 5:6?', stab: 'x:2.? r:4 x:2.? r:4', choir: drone12(CR.coveB, '?'), big: COVE_DRUM, air: 'r:4 R:2? r:4 R:2?' }) },
