@@ -2263,6 +2263,7 @@ body.big-choice #ui .dialog { visibility: hidden; }
 .land-board:not(.tag):not(.card)::after { content: ''; width: 14px; height: 30px; margin-top: -2px; border: 3px solid #4a2c14; border-top: 0; background: linear-gradient(90deg, #c08a4c, #94622e); }
 .land-name { font-size: 1.75em; font-weight: bold; line-height: 1.25; min-height: 1.25em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 236, 200, 0.7); }
 .land-name.long { font-size: 1.5em; }
+.land-name.two { font-size: 1.12em; line-height: 1.6; } /* 二つで一組の名前（第158回） */
 .land-name.empty { color: rgba(58, 34, 16, 0.42); }
 .land-name.pop { animation: land-pop 0.32s ease-out; }
 @keyframes land-pop { 0% { transform: scale(0.8); } 55% { transform: scale(1.1); } 100% { transform: scale(1); } }

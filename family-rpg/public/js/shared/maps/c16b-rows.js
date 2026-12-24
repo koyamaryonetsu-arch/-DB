@@ -36,7 +36,7 @@ export const FOOT_ROWS16B = (() => {
 // 1本の 川 ＝ { a 手前の 石, b 向こうの 石, near 手前の 岸, far 向こうの 岸, cells 石の 道（手前から じゅんに）}
 const line = (x0, y0, x1, y1) => { const out = []; let x = x0, y = y0; const sx = Math.sign(x1 - x0), sy = Math.sign(y1 - y0); for (;;) { out.push([x, y]); if (x === x1 && y === y1) return out; x += sx; y += sy; } };
 // 2マス はばの 道: たては 右どなり、よこは 下どなりも
-const road = (...pts) => { const out = [], seen = new Set(); for (let i = 1; i < pts.length; i++) { const v = pts[i][0] === pts[i - 1][0]; for (const [x, y] of line(...pts[i - 1], ...pts[i])) out.push([x, y], v ? [x + 1, y] : [x, y + 1]); } return out.filter(([x, y]) => { const k = `${x},${y}`; return !seen.has(k) && seen.add(k); }); };
+export const road = (...pts) => { const out = [], seen = new Set(); for (let i = 1; i < pts.length; i++) { const v = pts[i][0] === pts[i - 1][0]; for (const [x, y] of line(...pts[i - 1], ...pts[i])) out.push([x, y], v ? [x + 1, y] : [x, y + 1]); } return out.filter(([x, y]) => { const k = `${x},${y}`; return !seen.has(k) && seen.add(k); }); };
 export const RIVERS16B = [
   { y0: 51, y1: 57, a: { x: 24, y: 59 }, b: { x: 24, y: 49 }, near: { x: 21.9, y: 58.7 }, far: { x: 21.9, y: 50.3 }, cells: road([21, 57], [21, 51]) },
   { y0: 32, y1: 42, a: { x: 19, y: 44 }, b: { x: 31, y: 30 }, near: { x: 16.9, y: 43.7 }, far: { x: 28.9, y: 31.3 }, cells: road([16, 42], [16, 38], [22, 38], [22, 35], [28, 35], [28, 32]) },
