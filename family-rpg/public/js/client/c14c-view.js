@@ -46,10 +46,21 @@ body.talking .c14c-board { opacity: 0; }
 export function noteC14c(f, b) {
   if (!b || f.game.battle) { f.c14cBox?.remove(); f.c14cBox = null; f.c14cKey = ''; return; }
   const key = JSON.stringify(b);
-  if (key === f.c14cKey && f.c14cBox && f.c14cBox.isConnected !== false) return; // つなぎ直した 時は 画面が 作り直されて 箱が なくなる
+  if (key === f.c14cKey && f.c14cBox && f.c14cBox.isConnected !== false) return placeBoard(f); // つなぎ直した 時は 画面が 作り直されて 箱が なくなる
   f.c14cKey = key;
   if (!document.getElementById('c14c-css')) { const st = document.createElement('style'); st.id = 'c14c-css'; st.textContent = CSS; document.head.append(st); }
   f.c14cBox?.remove();
   f.c14cBox = el('div', { class: 'win c14c-board' }, ...b.map(([done, who, fight], i) => el('div', { class: done ? 'ok' : '' }, el('b', {}, C14C_SHORT[C14C_KEYS[i]]), done ? '光になった' : who.length ? `${who.join('・')}${fight ? '　戦っている！' : ''}` : '…')));
   document.getElementById('ui')?.append(f.c14cBox);
+  f.c14cUnder = null;
+  placeBoard(f);
+}
+// たての スマホ: 仲間が 3人 いじょうだと、遊びの 案内（.qs-hud）が 下がって くる。表は その 下へ（重ねない）
+function placeBoard(f) {
+  if (typeof innerWidth === 'undefined') return;
+  const h = innerWidth <= 640 && f.qs?.box?.isConnected ? Math.round(f.qs.box.getBoundingClientRect().bottom) : 0;
+  if (h === f.c14cUnder) return;
+  f.c14cUnder = h;
+  f.c14cBox.style.top = '';
+  if (h && h + 4 > f.c14cBox.getBoundingClientRect().top) f.c14cBox.style.top = `${h + 4}px`;
 }
