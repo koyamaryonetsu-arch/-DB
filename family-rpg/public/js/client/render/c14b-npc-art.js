@@ -3,9 +3,11 @@
 //   c14b_fair_1〜12 … 祭りの 人（四つの 国と 谷の 村。はじめから わらって いる）。色ちがいは うしろに b・c（c14b_fair_1b など。ぜんぶで 36人）
 //   c14b_king_water / _bread / _lamp / _wind … 50年前の 4人（5〜7さい。かんむり なし）
 //   c14b_giant_npc（若い）・c14b_giant_old（年より）。うしろに _sara … 大皿を かついだ すがた
-//   どれも <ID>_odoroku / _warau / _sabishii / _gaman、顔は <ID>_face・<ID>_face_<気もち>（40×40）
+//   c14b_grow_1〜5 … 豆の木が のびる 動き（役者で じゅんに 出す）→ c14b_stalk_new（のびたて）・c14b_stalk_old（50年）。はば 100・高さ 118ドット、まん中が 幹
+//   人は どれも <ID>_odoroku / _warau / _sabishii / _gaman、顔は <ID>_face・<ID>_face_<気もち>（40×40）
 import { M6, shape, at, curve, mirror, lock, ink, dot, blush, starPts, thicken } from './mon-fine-kit.js';
-import { mix as mixc } from './pixel.js';
+import { mix as mixc, Painter } from './pixel.js';
+import { STALK_ACTOR, paintStalkActor } from './tiles-c14b.js';
 import { soft, crisp, gold } from './mon-fine-d3.js';
 import { slab, lump, limb, ball, folds, crack } from './mon-fine-d2-kit.js';
 import { texture } from './mon-fine-nushi-kit.js';
@@ -192,7 +194,8 @@ export function giantHead(cv, H, side, back, o = {}) {
     for (const d of side ? [-1] : [-1, 1]) {
       const X = side ? -8 : d * 6.6, p = H([X, -0.4]), big = mood === 'odoroku' ? 1.3 : 1, w = 5.2 * H.s * big, h = 5.4 * H.s * big, z = Math.max(3, Math.round(3.6 * H.s));
       if (o.ouch) ink(cv, H.all([[X + d * 2.4, -2.2], [X - d * 2, -0.2], [X + d * 2.4, 1.8]]), LINE, z + 1);
-      else if (o.shut || mood === 'warau') ink(cv, curve([[p[0] - w * 0.52, p[1] + h * 0.18], [p[0], p[1] - h * 0.3], [p[0] + w * 0.52, p[1] + h * 0.18]], 6), LINE, z + 1);
+      else if (o.shut) ink(cv, curve([[p[0] - w * 0.52, p[1]], [p[0], p[1] + h * 0.34], [p[0] + w * 0.52, p[1]]], 6), LINE, z + 1);
+      else if (mood === 'warau') ink(cv, curve([[p[0] - w * 0.52, p[1] + h * 0.18], [p[0], p[1] - h * 0.3], [p[0] + w * 0.52, p[1] + h * 0.18]], 6), LINE, z + 1);
       else {
         const lk = o.look || [side ? -0.5 : 0, 0.1]; cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], w * 0.5, h * 0.5, WHITE); cv.part({ ol: 'none', cast: false }); const q = [p[0] + lk[0] * w * 0.16, p[1] + lk[1] * h * 0.16];
         dot(cv, q[0], q[1], w * 0.36, h * 0.4, '#4a2a1c'); dot(cv, q[0], q[1] + h * 0.12, w * 0.25, h * 0.2, '#a8683c'); dot(cv, q[0], q[1], w * 0.17, h * 0.2, '#1c0e0c'); dot(cv, q[0] - w * 0.14, q[1] - h * 0.16, w * 0.13, h * 0.13, '#ffffff'); dot(cv, q[0] + w * 0.14, q[1] + h * 0.16, w * 0.06, h * 0.06, '#ffffff');
@@ -271,6 +274,7 @@ const WHO = { ...Object.fromEntries(Object.entries({ ...FOLK, ...KINGS }).map(([
 const IDS = Object.keys(WHO).sort((a, b) => b.length - a.length); // 長い 名前から（_sara が 先）
 export function paintC14bSpecial(kind, dir, f) {
   if (!kind.startsWith('c14b_')) return null;
+  if (STALK_ACTOR[kind]) return { done: paintStalkActor(new Painter(100, 118), kind) };
   const id = IDS.find((k) => kind === k || kind.startsWith(`${k}_`));
   if (!id) return null;
   const l = kind.slice(id.length + 1).split('_').filter(Boolean), face = l[0] === 'face', mood = (face ? l[1] : l[0]) || '', o = WHO[id];
@@ -278,5 +282,5 @@ export function paintC14bSpecial(kind, dir, f) {
   if (face) return { done: render([40, 40], 1, (cv) => o.bust(cv, mood)) };
   const p = render(o.size, 1, (cv) => o.paint(cv, dir === 'right' ? 'left' : dir, f % 2, mood || o.mood || '')); return { done: dir === 'right' ? p.flipX() : p };
 }
-export const C14B_SPECIALS = Object.keys(WHO).flatMap((id) => C14A_MOODS.flatMap((m) => [m ? `${id}_${m}` : id, m ? `${id}_face_${m}` : `${id}_face`]));
-void [crack, thicken, blush];
+export const C14B_SPECIALS = [...Object.keys(STALK_ACTOR), ...Object.keys(WHO).flatMap((id) => C14A_MOODS.flatMap((m) => [m ? `${id}_${m}` : id, m ? `${id}_face_${m}` : `${id}_face`]))];
+void [thicken];

@@ -2795,3 +2795,13 @@
 **さわった みんなの ファイル**: `client/audio.js`・`audio-names.js`・`audio-trim.js`・`audio-scene.js`（`fairIntensity`・`plateGuard`）・`ui/script.js`（`bgm` の 3つめ）・`music-engine.js`（上の なおし）・`tools/audio-render.mjs`（閉じた 幕の 曲も はかれる）・`tools/kanji-check.mjs`
 **取りこむ 時**: `shared/maps/c14b-flags.js` は 曲を かくす ために 先に 置いた 小さな 形（`PART4_C14B_OPEN`・`hideC14b` だけ）。**A班の 同じ 名前の ファイルを そのまま 使う**
 **気を つける こと**: 名前に ボス・村・谷の子・約束・この あとの 話は 出さない（テスト）。耳で 聞いて いない（数字と 楽典の きまりだけ）
+
+### 実装メモ（第3章 第2幕 C班 … 絵。第146回・2026-12-24。はじめから こまかい 絵）
+- **祭りの 村の タイル 1061〜1120**: `render/tiles-c14b.js`（`C14B_…` 60こ ぜんぶ 使いきり）。第1幕の タイルと おなじ 場所に おきかえる: `C14A_TABLE_L/TABLE/_R` → `C14B_TABLE_…`（ごちそう。並びは 場所で きまる ＝ `c14bVariant`）→ `C14B_EMPTY_…`、大皿の 台 `C14A_BIG_…` → `C14B_DISH_/HALF_/BARE_ NW〜SE`、`C14A_HOUSE/_WIN` → `C14B_HOUSE/_WIN`、`C14A_PAVE` の 一部 → `C14B_CONFETTI`。`C14B_TABLE_ONE` … お皿 1まいの 食卓
+- **ひもの かざり**（`GARLAND`・`STRING`・`STRING_ON`。はば 3マス）は、建物の 屋根の うしろの 行に 置くと 柱だけ 見える。建物の すぐ 前の 行（大倉なら y=11）か 広場に 置く。まん中の マスに 1つ
+- **豆の木**: `C14B_STALK_NEW`（のびたて）・`C14B_STALK_OLD`（50年）は 4マスはばの 左から 2マスめに 1つ。**のびる 動き**は 役者の 絵 `c14b_grow_1`〜`5` → `c14b_stalk_new`（まん中が 幹。どれも おなじ わく。130〜180ミリ秒ずつ かえると きれい）。`c14b_stalk_old` も ある
+- **field3d.js**: ①たてた 絵の アトラスに 48ドットより 高い 絵を 入れられる（128まで）②高い 絵の うしろに いる 人は うすい シルエット（自分・なかまと おなじ しくみ）③`C14B_SIDES` … ゆかの よこの めを じぶんの 絵で かく（葉・つる・雲の ふち）
+- **人**: `render/c14b-npc-art.js`。`c14b_fair_1`〜`12` と 色ちがい `…1b`・`…1c`（ぜんぶで 36人。4・8・11 は 子ども。はじめから 笑顔）、`c14b_king_water/_bread/_lamp/_wind`（5〜7さい・かんむり なし）、`c14b_giant_npc`・`c14b_giant_old` と 大皿を かついだ `…_sara`。どれも `_odoroku/_warau/_sabishii/_gaman` と 顔 `_face…`。第1幕の 2人にも `_gaman` が ふえた
+- **魔物 6・中ボス・ボス**: `render/mon-fine-c14b.js`・`-c14b-boss.js`。わく: `c14b_bean` 40×32・`_vine` 38×38・`_beetle` 38×34・`_teapot`／`_cushion` 42×36・`_clock` 34×38・`_goose`（`~shake`）72×64・`_egg`（`~crack`）18×18・`_gosling` 22×26・`_giant`（`~nabe`・`~saji`・`~mame`・`~sara`）84×98。古い 絵の 代わりは `render/c14b-art.js`
+- **戦いの 背景**: `render/c14b-bg.js`（`c14b_stalk`・`c14b_house`・`c14b_hall` と `…_night`。`hi: 3`）
+- テスト: `test/c14b-art.test.js`。`test/ch9-base.test.js` の タイルの わくは 1140 まで

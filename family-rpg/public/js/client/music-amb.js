@@ -23,6 +23,7 @@ export function startAmbience(eng, dest, id) {
   const t0 = ctx.currentTime;
   const R = eng.rand;
   const master = ctx.createGain();
+  master.gain.value = 0;
   master.gain.setValueAtTime(0, t0);
   master.gain.setTargetAtTime(1, t0, 0.5);
   master.connect(dest);
@@ -65,6 +66,7 @@ export function startAmbience(eng, dest, id) {
     o.frequency.setValueAtTime(f0, t);
     o.frequency.exponentialRampToValueAtTime(f1, t + dec * 0.6);
     const g = ctx.createGain();
+    g.gain.value = 0;
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vol, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0005, t + dec);

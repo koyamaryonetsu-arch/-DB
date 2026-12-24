@@ -1153,6 +1153,7 @@ export class MusicEngine {
     o.frequency.value = f;
     const g = ctx.createGain();
     const len = Math.max(0.05, dur * 0.92);
+    g.gain.value = 0;
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vol, t + 0.01);
     g.gain.setTargetAtTime(vol * (wave === 'triangle' ? 0.8 : 0.55), t + 0.02, 0.08);

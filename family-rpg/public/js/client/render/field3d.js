@@ -25,7 +25,7 @@ import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js';
 import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
-import { c14bVariant } from './tiles-c14b.js';
+import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
@@ -417,7 +417,7 @@ export class Field3D {
       if (PROP_TILES.has(id) || TREE_TILES.has(id)) return groundKey(x, y);
       // 地下水路の まわりの かいだん・がれき・ボスの ゆかは 水路の え（mask の CANAL_CTX）
       const cm = canalMask(id, idAt, x, y);
-      return ['t', id, Math.floor(hash2(x, y, 17) * 4), cm === CANAL_CTX ? cm : 0];
+      return ['t', id, c14bVariant(id, x, y, Math.floor(hash2(x, y, 17) * 4)), cm === CANAL_CTX ? cm : 0];
     };
     // まわりで いちばん 多い ゆかの え（もの・き・立体の 階段の した）
     const groundKey = (x, y) => {
@@ -430,7 +430,7 @@ export class Field3D {
       }
       let best = dungeon ? T.CAVE_FLOOR : map.ground || T.GRASS, bn = 0;
       for (const [n, c] of cnt) if (c > bn) { bn = c; best = n; }
-      return ['t', best, Math.floor(hash2(x, y, 17) * 4), 0];
+      return ['t', best, c14bVariant(best, x, y, Math.floor(hash2(x, y, 17) * 4)), 0];
     };
 
     // チャンク（16×16）ごとに まとめる
@@ -506,7 +506,7 @@ export class Field3D {
           else quad(g, [x, hh, y], [x, hh, y + 1], [x + 1, hh, y + 1], [x + 1, hh, y], uvOf(floorKey(x, y, id)), [ao(x, y), ao(x, y + 1), ao(x + 1, y + 1), ao(x + 1, y)]);
           // よこの め（水路の となりは 水路の 岸の 石）
           const sideName = SIDE_OF[id] || (troughNear(x, y) ? 'canal_side' : dungeon ? 'cave_side' : 'shore_side');
-          sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
+          sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(C14B_SIDES.has(id) ? ['t', id, 0, 2] : ['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
           if (id === T.C8C_CHAIN) climbs.push([x, y]);
           else if (PROP_TILES.has(id) && !roomHides(map, id)) {
             const c = propCanvas(id);

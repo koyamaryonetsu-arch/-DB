@@ -47,6 +47,7 @@ import { addC13cArt } from './c13c-art.js';
 import { addC13dArt } from './c13d-art.js';
 // 第4部 第3章 第1幕（c14a-art.js。こまかい 絵を ちぢめて つかう）
 import { addC14aArt } from './c14a-art.js';
+import { addC14bArt } from './c14b-art.js'; // 第146回 第2幕
 
 const EYE = ['#ffffff', '#1a1026'];
 const pal = (P) => [...new Set([...Object.values(P), ...EYE])];
@@ -390,4 +391,5 @@ export function addC9bArt(ART) {
   // 第4部 第2章 第4幕（c13d-art.js。今 ある 絵の 色がえ・第1章の ポケット団の え を 使う ので いちばん あと）
   addC13dArt(ART);
   addC14aArt(ART);
+  addC14bArt(ART);
 }
