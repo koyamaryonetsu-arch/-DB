@@ -8,6 +8,8 @@ import { C15D, C15D_LINE, C15D_MAP, C15D_BATTLE, C15D_SHOP } from '../public/js/
 import { C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
 import { SHADE15D, inShade15d } from '../public/js/shared/c15d-shade.js';
+import { RIDE_WAIT } from '../public/js/shared/world/qv-scenes-c15d.js';
+import { sceneUse, sceneSnap } from '../public/js/shared/world/qv-scenes.js';
 import { objective15d } from '../public/js/shared/data/story-c15d.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { C15D_MEMORY, C15D_FUN, C15D_SHOP_ADD } from '../public/js/shared/data/items-c15d.js';
@@ -103,6 +105,29 @@ async function main(mode) {
     const { world, bots, c } = await family(15660, 1, [...C15D_LINE.slice(0, 4), C15D_MARK.pack]); await place(bots[0], C15D_MAP.deep, 23, 36); await stepOn(bots[0], 23, 34, { lose: (id) => id === C15D_BATTLE.king }); await quiet(world, bots);
     assert.ok(!c.flags[C15D.king]); await place(bots[0], C15D_MAP.deep, 23, 36); await stepOn(bots[0], 23, 34); await quiet(world, bots); assert.ok(c.flags[C15D.king], '2回めで 勝つ');
     console.log(JSON.stringify({ ok: true, want: 'retry' }));
+  }
+  if (mode === 'wait') {
+    // 丘での 待ち: all … みんな 着いたら すぐ / solo … 1人も すぐ / idle … 動かない 人が いても 25びょうで、同じ 場面へ / gone … 切れた 人は 待たない（いっしょに 着いた 人は すぐ）
+    for (const [i, how] of ['solo', 'all', 'idle', 'gone'].entries()) {
+      const { world, bots, c } = await family(15670 + i, how === 'solo' ? 1 : 2, [...C15D_LINE.slice(0, 5), C15D_MARK.up]), [a, b] = bots;
+      await all(bots, C15D_MAP.run, R.arrive.x, R.arrive.y); await step(world, bots, 4);
+      const g = scene(world, c, 'c15d_ride'); assert.ok(g, '走る 場面');
+      world.placeSession(a.s, C15D_MAP.run, R.goal + 1.5, R.hill.y + 0.5, 'right', true);
+      if (how === 'all') { world.placeSession(b.s, C15D_MAP.run, R.goal - 40, R.hill.y + 0.5, 'right', true); await step(world, bots, 40); assert.ok(!a.s.busy, 'まだ 走って いる 人を 待つ'); }
+      if (how === 'idle') {
+        world.placeSession(b.s, C15D_MAP.run, R.line + 30, R.hill.y + 0.5, 'right', true);
+        await step(world, bots, 5); const h = sceneSnap(world, a.s).h; assert.ok(h.s.includes(b.s.char.name) && /応援/.test(h.s) && h.n === 'あと1人', JSON.stringify(h));
+        assert.ok(sceneUse(world, a.s)); assert.ok(g.pops.some((p) => p.text === 'もうちょっとだ！' && Math.abs(p.x - b.s.x) < 1)); assert.ok(sceneSnap(world, b.s).h.s.startsWith(`${a.s.char.name}「もうちょっとだ！`));
+      }
+      if (how === 'gone') { await step(world, bots, 20); assert.ok(!a.s.busy); world.goAway(b.s); assert.ok(b.s.away, '切れた'); }
+      if (how === 'all') world.placeSession(b.s, C15D_MAP.run, R.goal + 1.5, R.hill.y + 1.5, 'right', true);
+      const t0 = world.now(); while (!a.s.busy && world.now() - t0 < 60000) await step(world, bots);
+      const ms = world.now() - t0; assert.ok(a.s.busy, `${how} 始まる`);
+      if (how === 'idle') assert.ok(ms > RIDE_WAIT - 3000 && ms < RIDE_WAIT + 1500, `25びょう ${ms}`); else assert.ok(ms < 1500, `${how} すぐ ${ms}`);
+      if (how === 'all' || how === 'idle') assert.ok(b.s.busy && b.s.runId === a.s.runId && b.s.x > R.goal - 8, '同じ 場面へ');
+      await quiet(world, how === 'gone' ? [a] : bots); assert.ok(c.flags[C15D.clear], `${how} 最後まで`);
+      console.log(JSON.stringify({ ok: true, how, ms }));
+    }
   }
 }
 await main(process.argv[2] || 'story');
