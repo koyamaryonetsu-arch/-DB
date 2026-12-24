@@ -60,6 +60,10 @@ import { hideC15a } from '../shared/maps/c15a-flags.js';
 import { C15A_MUSIC } from './audio-c15a.js';
 import { hideC15b } from '../shared/maps/c15b-flags.js'; // 第1章 第2幕（第151回 F班）
 import { C15B_MUSIC } from './audio-c15b.js';
+import { hideC15c } from '../shared/maps/c15c-flags.js'; // 第1章 第3幕・第4幕（第153・154回 F班）
+import { C15C_MUSIC } from './audio-c15c.js';
+import { hideC15d } from '../shared/maps/c15d-flags.js';
+import { C15D_MUSIC } from './audio-c15d.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -991,6 +995,11 @@ hideC15a(TRACKS, C15A_MUSIC);
 // 第5部 F班: 第1章 第2幕「草の海」の 曲（audio-c15b.js。新しい id だけ）
 overlayTracks(TRACKS, C15B_MUSIC);
 hideC15b(TRACKS, C15B_MUSIC);
+// 第5部 F班: 第1章 第3幕「ドンドコ村」・第4幕「大あごの王」の 曲（audio-c15c.js・audio-c15d.js。新しい id だけ）
+overlayTracks(TRACKS, C15C_MUSIC);
+hideC15c(TRACKS, C15C_MUSIC);
+overlayTracks(TRACKS, C15D_MUSIC);
+hideC15d(TRACKS, C15D_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
