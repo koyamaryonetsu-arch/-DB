@@ -15,7 +15,9 @@ const ids = Object.keys(MON_FINE);
 const C14A = { c14a_plate: [36, 32], c14a_mist: [36, 34], c14a_sack: [36, 34], c14a_mouse: [36, 34], c14a_spoon: [34, 38], c14a_barrel: [38, 36], c14a_bigrat: [72, 62], c14a_piper: [56, 84],
   c14b_bean: [40, 32], c14b_vine: [38, 38], c14b_beetle: [38, 34], c14b_teapot: [42, 36], c14b_cushion: [42, 36], c14b_clock: [34, 38], c14b_goose: [72, 64], c14b_egg: [18, 18], c14b_gosling: [22, 26], c14b_giant: [84, 98],
   c14c_m_water: [38, 34], c14c_m_bread: [36, 28], c14c_m_lamp: [36, 36], c14c_m_wind: [38, 40], c14c_hw: [68, 78], c14c_hb: [68, 78], c14c_hl: [68, 78], c14c_hf: [68, 78], // 第2幕（第146回 C）・第3幕も おなじ
-  c14d_m_plate: [40, 38], c14d_m_page: [46, 34], c14d_m_chair: [38, 34], c14d_m_mist: [40, 34], c14d_big: [128, 116] }; // 第4幕（第148回 C）も おなじ
+  c14d_m_plate: [40, 38], c14d_m_page: [46, 34], c14d_m_chair: [38, 34], c14d_m_mist: [40, 34], c14d_big: [128, 116], // 第4幕（第148回 C）も おなじ
+  c15a_runner: [48, 30], c15a_shellback: [46, 28], c15a_gullsaur: [48, 34], c15a_dome: [38, 41], c15a_armor: [60, 28], c15a_bug: [50, 40], c15a_snail: [48, 33], c15a_jelly: [26, 44], c15a_twin: [92, 50], c15a_twin2: [92, 50], c15a_hermit: [104, 76], // 第5部 第1章 第1幕（第150回）
+  c15b_ostrich: [40, 46], c15b_lizard: [46, 30], c15b_flower: [46, 38], c15b_mole: [44, 36], c15b_seed: [38, 38], c15b_kite: [50, 36], c15b_wing: [132, 100], c15b_dosun: [140, 98] }; // 第2幕（第151回）
 const waiting = (id) => !MONSTERS[id.replace(/~\w+$/, '')] && C14A[id.replace(/~\w+$/, '')];
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 

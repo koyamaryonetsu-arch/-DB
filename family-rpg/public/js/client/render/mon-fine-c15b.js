@@ -6,7 +6,7 @@
 import { M6, curve, TAU } from './mon-fine-kit.js';
 import { feet } from './mon-fine-c14a.js';
 import { soft } from './mon-fine-d3.js';
-import { stand, E } from './c15d-kit.js';
+import { stand, E } from './mon-fine-c15a.js';
 
 const LINE = '#2a2038';
 export const TEAL = soft(['#1f5f66', '#2f8480', '#4daa98', '#7ccab2', '#b6e8d2', '#eefff4'], '#143a44'), CORAL = soft(['#b0483c', '#d8664e', '#fb9070', '#ffb294', '#ffd6c0', '#fff4ec'], '#5c2024'), CREAM = soft(['#b49c86', '#d8c6ac', '#f4e8d0', '#fdf6e6', '#ffffff', '#ffffff'], '#5a463c');

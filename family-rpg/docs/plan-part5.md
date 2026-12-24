@@ -129,3 +129,31 @@
 - a14「夜食どろぼうの足跡」… 小さな足跡を追って歩く（1つ見ると次が見える）／a15「大地のものさし」… 大足跡を自分の足で測る（歩いたマスの数がそのまま出る。`s.walk15`）／a16「カニの兄弟の当番表」… 材料3つ＋小学校の先生
 - `QV_MEET` の1件に `text(p, b, flag)`・`find(p, b, flag)` を書くと、文と地図のしるしが出る（switch に足さなくてよい）
 - テストは `test/c15a-quest-r150.test.js`（旗を開けた別の node で `c15a-quest-play.mjs` を遊ぶ。手元で開けるのは `node --import ./test/c15a-open-hook.mjs …`）
+
+## 実装メモ: 絵（第1章 第1幕。第150回 絵の係）
+
+- 地面: `render/tiles-c15a.js`（1301〜1360）。となりの地面は、かど4つの濃さ（mask）でまるく入りこむ。貝の床・壁・てっぺん・空は、4×4マスでつながる大きなもよう（variant = 場所）。貝の壁の mask は 64＋あいている向き（1北・2東・4南・8西）、128を足すといつも上の面（2.5D）
+- 立っている物: `render/c15-scenery.js` の `SCENE_OF`（タイル → 絵の名前）と `c15-scene-parts.js` の `SCENE_PARTS`（絵）。タイルを1つ足す時は、この2つと `C15A_STAND`（下は周りの地面）に足す
+- 地図に書く値: `herd`（首長の群れ。場所は時刻だけで決まり、全員に同じに見える。`shared/c15-herd.js`）・`prints`（大足あと。`dry` は水なし）・`scenery`（`k: 'tower'` など大きな絵）・`outside`（`c15sea`・`c15grass`・`c15sky`）・`nightGlow`（夜の明かり。`flag` つき）
+- 夜の明るさ: `render/c15-light.js`（`kind: 'field'` の地図だけ。かけ算の1まい）
+- 相棒: `render/c15-buddy-art.js`。形は `KIND` の1行で変わる（`'trike'` 三本角・`'longneck'` 首長）。4段の体つきは `STAGES`。頭・首・体は別の部品
+- 人・卵・葉・島の影: `render/c15a-npc-art.js`
+- 魔物とボス: `render/mon-fine-c15a.js`・`mon-fine-c15a-boss.js`。姿ちがいは `~up`・`~dizzy`・`~mirror`・`~naked`・`~tight`。どちらのボスもたおれず、座りこむ
+- 戦いの背景: `render/c15a-bg.js`（`c15a_beach`・`c15a_grass`・`c15a_shell`。夜は `_night`）
+- 重さ: 2Dの草は4×4マスを1まいにまとめ、よこの帯でゆらす（ななめの変形は使わない）。見えている枚数より作りおきを少なくしない（少ないと毎回作りなおして重くなる）
+- テスト: `test/c15a-art.test.js`
+
+## 実装メモ: 絵（第1章 第2幕「草の海」。第151回 絵の係）
+
+※ 12/24に枝ごと消えたので、合格した画像と記録から作り直した（魔物・背景・立っている物は、画像を見本に描き直し。岩の絵 `rockSheet` は記録のとおり）。
+
+| ファイル（`client/render/`） | 中身 |
+|---|---|
+| `mon-fine-c15b.js`・`mon-fine-c15b-boss.js`・`c15b-art.js` | 魔物6・中ボス（`~dive` `~tired`）・ボス（`~ball` `~dizzy` `~sleep`）。わく: スタコラドリ40×46・カクレンボウ46×30・ハナセオイ46×38・モグモグラン44×36・ワタゲマル38×38・スケルトンボ50×36・オオツバサ132×100・ドスン140×98。花・草・羽の道具（`flower` `blade` `spots` `toes`）と色（`TEAL` `CORAL` `CREAM` `GRASS` `LEAF` `STRAW` `PETALS`）は第3幕でも使う |
+| `c15b-bg.js` | 戦いの背景 `c15b_sea`・`c15b_rock`・`c15b_nest`・`c15b_back`（どれも `_night`。夜は同じ絵の色を `tone` でしずめる） |
+| `c15b-ground.js` | 地面にしく大きな1枚の絵。`map.prints` に `{ art: 'look' ｜ 'rock' ｜ 'nest', x, y（まん中）, w, h（マス）, dry: true }`。`rock` は `cells`（岩のマス）・`drop(x, y)`（南が高いがけ）・`edge`（地図の南のはしの列）も |
+| `c15b-scene-parts.js` | 立っている物: `spire0〜2`（岩の柱）・`perch`（小鳥の木）・`bigfeather`・`birdnest`（ひなとたまご。人が上にのれる）・`daisies`・`shroom`。`map.scenery` に名前で置く |
+| `tiles-c15b.js` | 1441 `C15B_BELOW`（高い岩の下。絵はかかず、下のけしきが見える。`map.far15: true` といっしょに）・1442 `C15B_RTOP`・1443 `C15B_SPIRE`・1444 `C15B_PERCH` |
+
+- 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
+- テスト: `test/c15b-art.test.js`

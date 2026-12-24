@@ -18,7 +18,7 @@ import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うず�
 const TS = 16, t = (k) => T[`C15A_${k}`];
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
 export const SCENE_OF = {
-  [t('TALL')]: [['tall0', 'tall1', 'tall3', 'tall2', 'tall1', 'tall3'], 0.5, 0.72, 0.2], [t('THICK')]: [['thick0', 'thick1'], 0.5, 0.72, 0.2], [t('REED')]: [['reed'], 0.5, 0.8, 0.12], [t('FERN')]: [['fern0', 'fern1'], 0.5, 0.86, 0.14],
+  [t('TALL')]: [['tall0', 'tall1', 'tall3', 'tall1', 'tall3', 'tall2', 'tall1', 'tall3', 'tall1', 'tall3'], 0.5, 0.72, 0.2], [t('THICK')]: [['thick0', 'thick1', 'thick1', 'thick1'], 0.5, 0.72, 0.2], [t('REED')]: [['reed'], 0.5, 0.8, 0.12], [t('FERN')]: [['fern0', 'fern1'], 0.5, 0.86, 0.14],
   [t('TREE')]: [['tree'], 0.5, 0.86, 0.1], [t('UMBRELLA')]: [['umbrella'], 0.5, 0.86, 0.06], [t('PALM')]: [['palm'], 0.5, 0.86, 0.06], [t('BUD')]: [['bud'], 0.5, 0.86, 0], [t('ROCK')]: [['rock0', 'rock1'], 0.5, 0.9, 0.06],
   [t('DRIFT')]: [['drift'], 0.5, 0.86, 0], [t('BONE')]: [['bone'], 0.5, 0.9, 0], [t('BIGSHELL')]: [['bigshell'], 0.5, 0.92, 0], [t('SHELL2')]: [['shell2'], 0.5, 0.92, 0],
   [t('TENT_NW')]: [['tent'], 1, 1.8, 0], [t('TENT2')]: [['tent2'], 1, 1.85, 0], [t('HUT')]: [['hut'], 1, 1.85, 0], [t('PIT')]: [['pit'], 0.5, 0.9, 0], [t('FIRE')]: [['fire0'], 0.5, 0.9, 0], [t('LOG')]: [['log'], 0.5, 0.84, 0],
@@ -37,7 +37,6 @@ export function sceneSet() {
   return (set = new DinoSet('scene', (globalThis.navigator?.deviceMemory || 8) <= 2, [...first, ...rest], [], 0));
 }
 
-const LIKE = { birdnest: 'nest' }; // 絵の 係の 物が できる までの かわり
 // いまの 地図に 立って いる 物（とびら〈gates〉の 開き方が かわったら 作りなおす）: { list（y の じゅん）, rows（y ごと）, sig }
 export function sceneOf(f) {
   const m = f.map;
@@ -58,7 +57,7 @@ export function sceneOf(f) {
     const [ks, dx, dy, j] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[Math.floor(z * ks.length) % ks.length];
     list.push({ k, x: x + dx + (r - 0.5) * 2 * j, y: y + dy + (q - 0.5) * 2 * j, s: (SIZE[k] || 1) * (j ? 0.9 + hash2(hx, hy, 304) * 0.2 : 1), hay: hay ? [x, y, id === T.C15A_THICK] : null, flip: FLIPS.test(k) && z * 97 % 1 > 0.5 });
   }
-  for (const s0 of m.scenery || []) if (!s0.flag || f.hasFlag(s0.flag)) { const s = SCENE_PARTS[s0.k] ? s0 : LIKE[s0.k] && { ...s0, k: LIKE[s0.k] }; any = true; if (s) list.push({ s: 1, ...s }); } // まだ 無い 絵は 出さない
+  for (const s0 of m.scenery || []) if (!s0.flag || f.hasFlag(s0.flag)) { any = true; if (SCENE_PARTS[s0.k]) list.push({ s: 1, ...s0 }); } // まだ 無い 絵は 出さない
   if (!any && !m.prints) { f.sceneMem = { m, none: true }; return null; }
   list.sort((a, b) => a.y - b.y);
   const rows = Array.from({ length: m.h + 1 }, () => []);

@@ -5,7 +5,6 @@
 // ・c15b_back … 首長の 背中の 上: 小さな 野原・のびた 首・雲と 遠くの 山
 //   夜は おなじ 絵を 月の 色に（night）。※ 12/24 に 消えた 絵を、合格した 画像を 見本に 描き直した もの
 import { rnd, disc, oval, poly, grad, glow } from './c14a-bg.js';
-import { line, smooth, sky, stars } from './c15d-bg-kit.js';
 const BW = 256, BH = 144, TAU = Math.PI * 2;
 export const C15B_BG = {
   c15b_sea: { hi: 3, sky: ['#4aa0e0', '#7cc0ec', '#b0def4', '#e0f4f4'], far: '#7cc0b4', near: '#3e8a58', ground: ['#8cc85c', '#5aa04a'], deco: 'c15b_sea' },
@@ -14,6 +13,10 @@ export const C15B_BG = {
   c15b_back: { hi: 3, sky: ['#4a98e0', '#80c0ee', '#b8e0f6', '#f0f4e8'], far: '#a4c4d8', near: '#4a9a96', ground: ['#7cc858', '#4c9c4c'], deco: 'c15b_back' },
 };
 export const C15B_DECOS = new Set(Object.keys(C15B_BG));
+const line = (x, pts, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); };
+const smooth = (x, pts, c) => { x.fillStyle = c; x.beginPath(); const n = pts.length; x.moveTo((pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2); pts.forEach((p, i) => { const q = pts[(i + 1) % n]; x.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); }); x.closePath(); x.fill(); };
+const sky = (x, hor, c) => { x.fillStyle = grad(x, 0, hor, ...c); x.fillRect(0, 0, BW, hor + 1); };
+const stars = (x, y1 = 56) => { for (let i = 0; i < 60; i++) disc(x, rnd(i, 1.7) * BW, rnd(i, 2.9) * y1, 0.25 + rnd(i, 4.1) * 0.5, `rgba(255,255,255,${0.5 + rnd(i, 5) * 0.5})`); };
 // 夜の 色: 昼の 色を 青く しずめる
 const mem = new Map(), day = (c) => c, night = (c) => { let o = mem.get(c); if (!o) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); mem.set(c, (o = `rgb(${Math.round(r * 0.36 + 6)},${Math.round(g * 0.43 + 7)},${Math.round(b * 0.38 + 38 + (r > g && r - b < 80 ? Math.max(0, g - b) * 0.7 : 0))})`)); } return o; }, tone = (n) => (n ? night : day);
 const cloud = (x, a, b, s, n) => { const l = [[-18, 4, 9.6], [-9, -3, 12.6], [7, -5, 13.6], [20, 2, 9.8], [0, 6, 12.4]], C = n ? ['#3c3a78', '#55528e', '#6a68a4'] : ['#c4d8ee', '#eef4fc', '#ffffff']; for (const [p, q, r] of l) oval(x, a + p * s, b + (q + 2.4) * s, r * s, r * 0.84 * s, C[0]); for (const [p, q, r] of l) oval(x, a + p * s, b + q * s, r * s, r * 0.82 * s, C[1]); for (const [p, q, r] of l) oval(x, a + (p - r * 0.14) * s, b + (q - r * 0.2) * s, r * 0.66 * s, r * 0.5 * s, C[2]); };

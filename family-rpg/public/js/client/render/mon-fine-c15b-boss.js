@@ -5,7 +5,7 @@
 import { M6, TAU } from './mon-fine-kit.js';
 import { soft, scaled, scaledFx } from './mon-fine-d3.js';
 import { feet } from './mon-fine-c14a.js';
-import { stand, E, C15M } from './c15d-kit.js';
+import { stand, E, C15M } from './mon-fine-c15a.js';
 import { CREAM, CORAL, GRASS, LEAF, STRAW, PETALS, flower, blade, tuft, butterfly } from './mon-fine-c15b.js';
 
 const LINE = '#2a2038', mix = (a, b, t) => a + (b - a) * t;

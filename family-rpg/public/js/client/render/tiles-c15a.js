@@ -77,7 +77,7 @@ const srampPx = () => (x, y) => { const r = y >> 2, u = (x + (r & 1) * 4) & 7, w
 const sramp = blend(srampPx, () => sfloorPx(0), ['#c89690', 0.09], 1.14);
 // かべ: 上の 面は 紫の 貝の そとがわ（波の すじ）、よこの 面は 桃色の たての ひだ
 const swallTop = at64((X, Y) => { const g = mod(Y + wave64(X, Y, 4.4), 13), n = wide(X, Y, 8, 151); return g < 1 ? '#6e4668' : g < 2 ? '#a4749a' : n > 0.62 ? '#96688c' : n < 0.3 ? '#825678' : '#8c5e82'; });
-const swallFace = (v) => (x, y) => { const X = x + (v & 3) * 16, r = mod(X + Math.floor(H(X >> 3, 3, 153) * 2), 6), k = y > 12 ? 0.22 : y > 8 ? 0.1 : 0, c = r < 1 ? '#b07470' : r < 2 ? '#c88e86' : r < 4 ? '#ecc0b4' : r < 5 ? '#dca89c' : '#d09a90'; return k ? mix(c, '#7c4a58', k) : c; };
+const swallFace = (v) => (x, y) => { const X = x + (v & 3) * 16, u = X % 16, r = u < 5 ? u : u < 11 ? u - 5 : u - 11, n = u < 5 ? 5 : u < 11 ? 6 : 5, b = H(X >> 4, u < 5 ? 0 : u < 11 ? 1 : 2, 153), c = r === 0 ? '#f0c4b8' : r === n - 1 ? '#a86a70' : r === n - 2 ? '#c48a88' : b > 0.5 ? '#dca6a0' : '#d49c98'; return y > 9 ? mix(c, '#8c5468', y > 13 ? 0.3 : y > 11 ? 0.2 : 0.1) : c; }; // 太い 柱の もよう（1マスに 3本）
 const swall = (p, v, f, m) => {
   const e = m >= 64 ? m & 15 : 0;
   if (m === SIDE || (m < 64 && m !== TOP) || (!(m & 128) && e & 4 && m !== TOP)) { put(p, swallFace(v)); if (m !== SIDE) { p.hline(0, 15, 0, '#ffe8dc'); p.hline(0, 15, 1, '#f0c8ba'); p.hline(0, 15, 15, '#7c4a58'); if (e & 2) p.vline(15, 0, 15, '#a4686a'); if (e & 8) p.vline(0, 0, 15, '#f8dcd0'); } return; }

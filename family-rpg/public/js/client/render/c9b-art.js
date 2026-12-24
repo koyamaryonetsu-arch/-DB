@@ -50,6 +50,7 @@ import { addC14aArt } from './c14a-art.js';
 import { addC14bArt } from './c14b-art.js'; // 第146回 第2幕
 import { addC14cArt } from './c14c-art.js'; // 第147回 第3幕
 import { addC14dArt } from './c14d-art.js'; // 第148回 第4幕
+import { addC15aArt } from './c15a-art.js'; // 第150回 第5部 第1幕
 import { addC15bArt } from './c15b-art.js'; // 第151回 第5部 第2幕
 
 const EYE = ['#ffffff', '#1a1026'];
@@ -397,5 +398,6 @@ export function addC9bArt(ART) {
   addC14bArt(ART);
   addC14cArt(ART);
   addC14dArt(ART);
+  addC15aArt(ART);
   addC15bArt(ART);
 }
