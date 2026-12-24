@@ -2177,6 +2177,7 @@ export class Field {
     const name = this.areaName();
     for (const p of Object.values(PLACES)) if (p.name === name) return p.bgm;
     if (name === 'ささやきの森') return 'forest';
-    return 'field';
+    // 第146回 A班: bgmAt の ない 町・フィールドは、その マップの 曲（第3部 第3章から 先の 24の マップで、いつもの フィールドの 曲に なって いた）
+    return this.map.bgm || 'field';
   }
 }
