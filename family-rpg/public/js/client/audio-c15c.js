@@ -49,10 +49,10 @@ const c15cVillage = {
     { i: 'wood_flute', v: 0.166, role: 'lead', minIntensity: 0 },
     { i: 'bass', v: 0.14, role: 'bass', minIntensity: 0 },
     { i: 'pluck', v: 0.105, role: 'harmony', minIntensity: 0, pan: -0.2 },
-    { i: 'marimba', v: 0.15, role: 'harmony', minIntensity: 0.75, pan: 0.24 },
+    { i: 'marimba', v: 0.135, role: 'harmony', minIntensity: 0.75, pan: 0.24 },
     { i: 'choir', v: 0.08, role: 'harmony', minIntensity: 0.95, pan: 0 },
     { drums: true, v: 0.36, minIntensity: 0 },
-    { drums: true, v: 0.5, minIntensity: 0.95 },
+    { drums: true, v: 0.44, minIntensity: 0.95 },
   ],
   sections: {
     intro: villageSec(VL.intro, ['r:16', 'r:8 G5:4 A5:4'], { bass: '1:16', pluck: 'r:16', log: 'r:16', choir: null }),
@@ -101,13 +101,13 @@ const c15cJungle = {
   parts: [
     { i: 'wood_flute', v: 0.166, role: 'lead', minIntensity: 0 },
     { i: 'bass', v: 0.15, role: 'bass', minIntensity: 0 },
-    { i: 'marimba', v: 0.15, role: 'harmony', minIntensity: 0, pan: 0.22 },
+    { i: 'marimba', v: 0.135, role: 'harmony', minIntensity: 0, pan: 0.22 },
     // 滝（ベルが 上から こぼれる・低い 声・水の 音）
     { i: 'bell', v: 0.055, role: 'harmony', minIntensity: 0.95, pan: -0.3 },
     { i: 'choir', v: 0.08, role: 'harmony', minIntensity: 0.95, pan: 0 },
     { drums: true, v: 0.36, minIntensity: 0 },
     { drums: true, v: 0.5, minIntensity: 0 },
-    { drums: true, v: 0.34, minIntensity: 0.95 },
+    { drums: true, v: 0.24, minIntensity: 0.95 },
   ],
   sections: {
     intro: jungleSec(JG.intro, ['r:16', 'r:8 G5:3 A5:3 Bb5:2'], { bass: '1:16' }),
@@ -159,13 +159,13 @@ const HEY = '[A3 E4]:4! r:4';
 const c15cFeast = {
   bpm: 132, bar: 16, reverb: 0.34, fill: 0, night: {},
   parts: [
-    { i: 'wood_flute', v: 0.166, role: 'lead' },
+    { i: 'wood_flute', v: 0.19, role: 'lead' },
     { i: 'bass', v: 0.13, role: 'bass' },
-    { i: 'marimba', v: 0.11, role: 'harmony', minIntensity: 0, pan: 0.24 },
-    { i: 'choir', v: 0.105, role: 'harmony', minIntensity: 0, pan: -0.1 },
+    { i: 'marimba', v: 0.09, role: 'harmony', minIntensity: 0, pan: 0.24 },
+    { i: 'choir', v: 0.095, role: 'harmony', minIntensity: 0, pan: -0.1 },
     // 主役（ほかの 曲より 大きい）
     { drums: true, v: 0.5, minIntensity: 0 },
-    { drums: true, v: 0.55, minIntensity: 0 },
+    { drums: true, v: 0.42, minIntensity: 0 },
   ],
   sections: {
     // 1つの 太鼓 → みんなの 太鼓
@@ -209,8 +209,8 @@ const CREW_B = [
 const CREW_C = ['C6:2! r:4 C6:2 r:4', 'r:6 G5:2 Ab5:2 B5:2', 'F6:2! r:4 F6:2 r:4', 'r:6 D6:2 B5:2 G5:2'];
 // あわてて にげる（木の 笛が ちょこまか・ときどき 止まって 耳を すます）
 const CREW_TICK = [
-  'C6:1 r:1 D6:1 r:1 Eb6:1 r:1 G6:1 r:1 Eb6:1 r:1 D6:1 r:1', 'B5:2. D6:2. r:8', 'C6:1 r:1 D6:1 r:1 Eb6:1 r:1 G6:1 r:1 Eb6:1 r:1 C6:1 r:1', 'D6:2. B5:2. r:8',
-  'F6:2. G6:2. Ab6:2. F6:2. Eb6:2. C6:2.', 'G6:2. F6:2. Eb6:2. C6:2. D6:2. Eb6:2.', 'D6:1 r:1 F6:1 r:1 D6:1 r:1 B5:1 r:1 D6:1 r:1 G5:1 r:1', 'C6:2! r:10',
+  'C6:2 D6:2 Eb6:2 G6:2 Eb6:2 D6:2', 'B5:2 D6:2 r:8', 'C6:2 D6:2 Eb6:2 G6:2 Eb6:2 C6:2', 'D6:2 B5:2 r:8',
+  'F6:2 G6:2 Ab6:2 F6:2 Eb6:2 C6:2', 'G6:2 F6:2 Eb6:2 C6:2 D6:2 Eb6:2', 'D6:2 F6:2 D6:2 B5:2 D6:2 G5:2', 'C6:2! r:10',
 ];
 // 入江（同じ ふしを、つま先で）
 const COVE_A = [
@@ -221,6 +221,7 @@ const COVE_B = [
   'Ab5:6! C6:6', 'G5:9 r:3', 'D6:6 B5:6', 'C6:9 r:3', 'Eb6:6! C6:6', 'Bb5:9 r:3', 'D6:4 F6:2 D6:4 B5:2', 'G5:9 r:3',
 ];
 const TIKTAK = 'G6:1! r:2 C6:1 r:2 G6:1! r:2 C6:1 r:2'; // チク、タク、チク、タク
+const FARTIK = 'G6:1 r:2 G5:1 r:2 G6:1 r:2 G5:1 r:2'; // 遠くの 時計
 const TIKRIM = 'R:3! R:3? R:3! R:3?';
 const LURCH = 'dn:4! dk:2 dn:4 dk:2'; // 大また歩き
 const crewSec = (prog, { mel, flute, bass = '1:4! 5:2 8:4 5:2', stab = 'r:4 x:2. r:4 x:2.', tick, choir, big = LURCH, air, first, last } = {}) => [
@@ -238,15 +239,15 @@ const COVE_DRUM = ['dn:4? r:8', 'r:6 dk:2? r:4'];
 const c15cBoss = {
   bpm: 160, bar: 12, reverb: 0.28, fill: 0, night: {},
   parts: [
-    { i: 'brass', v: 0.135, role: 'lead' },
+    { i: 'brass', v: 0.142, role: 'lead' },
     { i: 'bass', v: 0.155, role: 'bass' },
-    { i: 'pluck', v: 0.13, role: 'harmony', minIntensity: 0, pan: 0.22 },
+    { i: 'pluck', v: 0.115, role: 'harmony', minIntensity: 0, pan: 0.22 },
     // 時計
-    { i: 'marimba', v: 0.15, role: 'harmony', minIntensity: 0, pan: -0.3 },
+    { i: 'marimba', v: 0.075, role: 'harmony', minIntensity: 0, pan: -0.3 },
     { i: 'choir', v: 0.095, role: 'harmony', minIntensity: 0, pan: -0.1 },
-    { i: 'wood_flute', v: 0.165, role: 'harmony', minIntensity: 0, pan: 0 },
+    { i: 'wood_flute', v: 0.172, role: 'harmony', minIntensity: 0, pan: 0 },
     { drums: true, v: 0.4, minIntensity: 0 },
-    { drums: true, v: 0.6, minIntensity: 0 },
+    { drums: true, v: 0.52, minIntensity: 0 },
   ],
   sections: {
     intro: crewSec(CR.intro, { mel: ['r:12', 'r:6 G5:2 B5:2 D6:2'], bass: '1:12!', stab: null, big: 'dn:6! dk:2 dk:2 dk:2', air: 'r:6 p:6' }),
@@ -255,7 +256,7 @@ const c15cBoss = {
     // たるが ごろごろ（かけ声 2つ）
     C: crewSec(CR.C, { mel: CREW_C, bass: '1:2! r:4 1:2 r:4', stab: null, choir: '[C3 G3]:2! r:4 [C3 G3]:2! r:4 r:12 [F3 C4]:2! r:4 [F3 C4]:2! r:4 r:12', big: ['dn:4! r:2 dn:4! r:2', 'dk:1 dk:1 dk:1 dk:1 dk:1 dk:1 dk:2 dk:2 dk:2'], air: ['r:2 p:4 r:2 p:4', 'r:12'] }),
     // どこかで チクタク（まだ 小さい）
-    A2: crewSec(CR.A, { mel: CREW_A, bass: '1:2! 8:2 5:2 1:2 8:2 5:2', air: TIKRIM, last: 'dn:2! r:4 dk:2 dn:4!' }),
+    A2: crewSec(CR.A, { mel: CREW_A, bass: '1:2! 8:2 5:2 1:2 8:2 5:2', stab: 'r:4 x:2.? r:4 x:2.?', tick: FARTIK, air: TIKRIM, last: 'dn:2! r:4 dk:2 dn:4!' }),
     tick: crewSec(CR.tick, { flute: CREW_TICK, bass: '1:2.! r:4 5:2. r:4', stab: null, tick: TIKTAK, big: 'dk:2 r:4 dk:2 r:4', air: TIKRIM }),
     cove: { bpm: 112, ch: crewSec(CR.A, { flute: COVE_A, bass: '1:2. r:4 5:2.? r:4', stab: 'r:4 l:2.? r:6', big: COVE_DRUM, air: 'r:4 R:2? r:6' }) },
     coveB: { bpm: 112, ch: crewSec(CR.coveB, { flute: COVE_B, bass: '1:6 5:6?', stab: 'x:2.? r:4 x:2.? r:4', choir: drone12(CR.coveB, '?'), big: COVE_DRUM, air: 'r:4 R:2? r:4 R:2?' }) },

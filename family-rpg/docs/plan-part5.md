@@ -184,7 +184,7 @@
   - 王: `open15d` 大口（半音ずつ上がる）・`rest15d` 骨が立った（大地のふしで攻める）・`roar15d`／`calm15d` ほえた後（谷のふしが笛でもどる）
   - 走る朝: 場面の時こく `qs.lt`（0.97 まで 夜明け前 → 0.98〜0.99 走り出す → 1・0〜0.1 朝日）。場面の外では `c15d_ride` の後、昼は朝日・夜は夜空（ベル・太鼓なし）。最後の夜空もこの曲
 - カゲバシリの長には、新しい曲を作っていない（`battle5` がおすすめ）
-- 音量のそろえ（`audio-trim.js` のこの7曲）は、まだ計算で出した見こみの値。ほかの曲の値から式を作った（第5部の今までの曲で、ずれは 0.4dB まで）。`node tools/audio-render.mjs --write-trim c15c_village …` ではかり直す。peak と、メロディが伴奏より大きいかも、まだはかっていない。耳で聞いていない
+- はかった数字（ブラウザで書き出し）: 7曲とも RMS -19.5〜-19.6dB・peak 0.57 まで（われない。ピンチの時も 0.52 まで）。静かな形は 夜明け前 -21.1・夜空 -22.1・入江 -22.8・チクタク -21.6。ふしは伴奏より 1.5〜3.8dB 大きい（350Hz から上。今までの第5部の曲を同じはかり方で見ると 2.2〜3.0dB。太鼓が主役の `c15c_feast` だけ 1.5dB）。はかり直す時は `node tools/audio-render.mjs --target -19.6 --write-trim …`（`--target` を忘れると、目標がずれる）。`c15d_run` のだん 0 は朝日の形。耳で聞いていない
 
 ### 実装メモ（第1章 第1幕 戦いと 品。第150回。幕は 閉じた まま）
 **ファイル**: `shared/data/` の `monsters-c15a.js`・`abilities-c15a.js`・`encounters-c15a.js`・`companions-c15a.js`・`items-c15a.js`・`boss-hints-c15a.js`、`shared/battle-c15a.js`、`client/battle-c15a.js`、`client/render/skfx-m8.js`・`skfx-m8-props.js`、`tools/sim-ch15.mjs`、`test/c15a-b.test.js`・`test/c15a-hidden-r150.test.js`。`maps/c15a-flags.js` は 物語の 係の 物を そのまま
