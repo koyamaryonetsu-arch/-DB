@@ -9,7 +9,7 @@ import { PART5_C16A_OPEN, C16A, C16A_MAP, C16A_MAP_IDS } from '../public/js/shar
 import { C16A_CHEST_IDS, C16A_SHOP } from '../public/js/shared/maps/c16a-names.js';
 import { C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
 import { ROAD_POS16A as R, VAL_POS16A as V, CAVE_POS16A as K } from '../public/js/shared/maps/c16a-rows.js';
-import { c16aScripts, objective16a, C16A_OBJ, C16A_OBJ_ALL, CH16A_OBJECTIVE_TARGETS, CH16A_OBJECTIVE_TALK } from '../public/js/shared/data/story-c16a.js';
+import { C16A_HOOKS, c16aScripts, objective16a, C16A_OBJ, C16A_OBJ_ALL, CH16A_OBJECTIVE_TARGETS, CH16A_OBJECTIVE_TALK } from '../public/js/shared/data/story-c16a.js';
 import { MAX16, NEED16, yuOf } from '../public/js/shared/world/qv-scenes-c16a.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
@@ -66,3 +66,13 @@ test('湯かげん: どんな 開け方を しても ちょうど よく でき�
 const run = (mode) => { const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c16a-play.mjs', mode], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 }); assert.equal(r.status, 0, r.stderr.slice(-900)); return r.stdout.trim().split('\n').map((q) => JSON.parse(q)); };
 test('通し: 1人で・3人で、はじめから 幕の 終わりまで。見た目の 品は 1人 1つずつ・店・村との 行き来', () => assert.equal(run('story').length, 2));
 test('とちゅうで 切れても つづきから・負けても また いどめる', () => assert.equal(run('cut').length, 4));
+test('台本の あとかたづけ: かくした 人・置いた 役者・かくした 仲間は、場面の 中で もどす', () => {
+  const flat = (l) => l.flatMap((q) => (Array.isArray(q?.[0]) ? flat(q) : q?.[0] === 'choice' ? [q, ...flat(q[3].flat())] : [q]));
+  const s = c16aScripts(true), has = (...on) => ({ flag: (f) => on.includes(f), c: {} });
+  const scenes = { start: s.c16a_start_event(has('c15_clear')), see: s.c16a_see_event(has(C16A.start)), nobose: s.c16a_nobose_event(has(C16A.drum)), hole: s.c16a_hole_event(has(C16A.cave)), bath: C16A_HOOKS.bathScene() };
+  for (const [k, list] of Object.entries(scenes)) {
+    const st = { npc: new Set(), act: new Set(), guest: false, night: false }; assert.ok(list.length > 5, k);
+    for (const [op, a, b] of flat(list)) { if (op === 'hideNpc') b === false ? st.npc.delete(a) : st.npc.add(a); if (op === 'actor') st.act.add(a); if (op === 'remove') st.act.delete(a); if (op === 'guestHide') st.guest = a; if (op === 'night') st.night = a !== undefined; }
+    assert.deepEqual([[...st.npc], [...st.act], st.guest, st.night], [[], [], false, false], k);
+  }
+});

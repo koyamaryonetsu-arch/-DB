@@ -143,7 +143,7 @@ const bathScene = () => {
     ...N('小さいのも、いた。\nこちらを見て、鼻まで、もぐった。'),
     ...N('大きな竜が、長い長い息をはいて\n谷じゅうの湯気がゆれた。'),
     ...S(NO, '…一番乗りを、取られたな。'),
-    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ['guestHide', false], ['look'], ['heal'], ['night', 'day'], ['wait', 500], objStep(), ['fade', 'in'],
+    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ...['c16a_bather', 'c16a_bather_kid', 'c16a_doko'].map((k) => ['hideNpc', k, false]), ['guestHide', false], ['look'], ['heal'], ['night', 'day'], ['wait', 500], objStep(), ['fade', 'in'],
     ...N('朝。\n太鼓の音が、谷に近づいてきた。'), ['night'],
   ];
 };
@@ -192,7 +192,7 @@ const afterNobose = () => {
     ...S(SP, 'いいお湯だった？'),
     ...N('「…のぼー」'),
     ...S(CZ, 'あっちが熱くなったり、\nこっちが冷たくなったり、したんです。', 'この子だって、\nどうしていいか、分からなかったんですよ。'),
-    ['fade', 'out'], ['remove', 'no'], ['guestHide', false], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ['hideNpc', 'c16a_doko'], ...mark(C16A.cave), ['wait', 500], ['fade', 'in'],
+    ['fade', 'out'], ['remove', 'no'], ['guestHide', false], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ...mark(C16A.cave), ['wait', 500], ['fade', 'in'],
     ...N('外へ出ると、谷の空気が\nすっきりと、すんでいた。'),
     ...S(CZ, '見てください！\n谷の北の湯気が、晴れてます！'),
     ['look', V.hole.x + 0.5, V.hole.y + 4], ['wait', 1600],
