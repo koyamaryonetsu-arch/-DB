@@ -833,6 +833,9 @@ export function gameFiles() {
     'public/js/shared/maps/c14b-flags.js', 'public/js/shared/maps/c14b-names.js', 'public/js/shared/maps/c14b-rows.js', 'public/js/shared/maps/c14b-folk.js', 'public/js/shared/maps/c14b.js',
     'public/js/shared/data/story-c14b.js', 'public/js/shared/data/story-c14b-fair.js', 'public/js/shared/data/encounters-c14b-fair.js', 'public/js/shared/world/qv-scenes-c14b.js',
     'public/js/client/render/c14b-npc-x.js', 'public/js/client/render/tiles-c14bx.js',
+    // 第147回 A役: 第4部 第3章 第3幕
+    'public/js/shared/maps/c14c-names.js', 'public/js/shared/maps/c14c-rows.js', 'public/js/shared/maps/c14c.js', 'public/js/shared/data/story-c14c.js', 'public/js/shared/world/qv-scenes-c14c.js',
+    'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',

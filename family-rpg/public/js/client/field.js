@@ -69,7 +69,8 @@ import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
-import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
+import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
+import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
@@ -484,7 +485,7 @@ export class Field {
   // ───────────── あたり判定 ─────────────
   // pass: この 人たちは とおれる（いま 体が 重なっている 人から はなれる とき）
   solidAt(tx, ty, forNpc = null, pass = null) {
-    if (isBlocked(this.map, tx, ty, (f) => this.gateFlag(f)) || qsBlocks(this, tx, ty)) return true;
+    if ((isBlocked(this.map, tx, ty, (f) => this.gateFlag(f)) && !qsOpens(this, tx, ty)) || qsBlocks(this, tx, ty)) return true;
     const key = ty * this.map.w + tx;
     const ch = this.map.chestAt.get(key);
     if (ch && condOk(ch.show, (f) => this.hasFlag(f)) && !this.chestGone(ch)) return true;
@@ -984,6 +985,7 @@ export class Field {
     noteC11cSnap(this, msg.c11c); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
     noteC11dSnap(this, msg.c11d); // 第104回 A班: 音の 間
     noteQs(this, msg.qs);
+    noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set();
     for (const p of msg.players) {
@@ -1500,6 +1502,7 @@ export class Field {
       light(pm, 5 * pm.k * flick);
       for (const o of this.others.values()) { const p = P(o.x, o.y, 0.5); light(p, 3.8 * p.k); }
       for (const a of this.actors.values()) { const p = P(a.x, a.y, 0.5); light(p, 3.2 * p.k, 0.8); }
+      for (const l of lights14c(this)) { const p = P(l.x, l.y, 0.5); light(p, l.r * p.k * flick, 0.95); } // 第147回 A役: 街灯・ランタン
       const x0 = Math.max(0, Math.floor(this.me.x - 16)), x1 = Math.min(m.w - 1, Math.floor(this.me.x + 16));
       const y0 = Math.max(0, Math.floor(this.me.y - 14)), y1 = Math.min(m.h - 1, Math.floor(this.me.y + 18));
       for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
@@ -1679,7 +1682,7 @@ export class Field {
       out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
       // トロッコに のっている（第3章）
       // 第100回 A班: 星座の 線の 上で うかぶ 時は トロッコに 乗らない（client/c11a-view.js が 光を かく）
-      if (this.riding && !this.map?.c11aCons) out.push({ key: 'me:cart', canvas: npcSprite('minecart', this.me.dir, this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.06, shadow: false });
+      if (this.riding && !this.map?.c11aCons && this.map?.rideArt !== null) out.push({ key: 'me:cart', canvas: npcSprite(this.map.rideArt || 'minecart', this.me.dir, this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.06, shadow: false });
     }
     return out;
   }
@@ -1906,7 +1909,7 @@ export class Field {
     this.drawAt(c, o.x, o.y + (ship ? 0.2 : 0), camX, camY, !ship);
     ctx.globalAlpha = 1;
     // トロッコに のっている（第3章）: 足もとを トロッコで かくす
-    if (mine && this.riding && !this.map?.c11aCons) this.drawAt(npcSprite('minecart', o.dir || 'down', this.walkFrame(true)), o.x, o.y + 0.06, camX, camY, false);
+    if (mine && this.riding && !this.map?.c11aCons && this.map?.rideArt !== null) this.drawAt(npcSprite(this.map.rideArt || 'minecart', o.dir || 'down', this.walkFrame(true)), o.x, o.y + 0.06, camX, camY, false);
     if (o.battle) {
       // ⚔ の しるし
       const px = Math.round(o.x * TS - camX), py = Math.round(o.y * TS - 27 - camY);
@@ -2111,6 +2114,7 @@ export class Field {
       else if (id === T.CAVE_WATER && (xx + yy) % (m.theme === 'lava' ? 2 : 5) === 0) light(xx * TS + 8 - camX, yy * TS + 8 - camY, m.theme === 'lava' ? 26 : 14, m.theme === 'lava' ? 0.55 : 0.3);
     }
     for (const a of this.actors.values()) light(a.x * TS - camX, (a.y - 0.5) * TS - camY, 50, 0.8);
+    for (const l of lights14c(this)) light(l.x * TS - camX, (l.y - 0.4) * TS - camY, l.r * TS * flick, 0.95); // 第147回 A役: 街灯・ランタン
     this.ctx.drawImage(d, 0, 0);
   }
 

@@ -1,10 +1,12 @@
 // 第142回 Q: サブクエストの その場で 遊ぶ 場面を 画面に 出す（world/qv-scenes.js の snap の qs）
 //   ・物（o）… なめらかに うごかして、2D・2.5D の どちらにも 出す。だれかの 頭の 上の 物（on）は その 人の 今の 所に
 //   ・上の 帯（h）… { t 題, s いつもの 文, l 短い 文, g 目もり 0〜1, c 目もりの 色, n 右の 数, b [目もりの よい 所 はじめ, おわり] }
+//   ・その 間だけ 立てる マス（w）・水の ようす（f。client/c14c-view.js）
 //   ・とおれない マス（b）・カメラが すこし 向く 所（c）
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
 import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
+import { flowObjs14c } from './c14c-view.js'; // 第147回 A役: 水路の 水
 
 // .beat … 目もりに 合わせて 押す 遊び（太鼓・まとあて）: 文が 短くても 帯を 細く しない・目もりは 太く
 const CSS = `
@@ -39,11 +41,11 @@ export function noteQs(f, qs) {
   }
   if (v.id !== qs.id) { v.objs.clear(); v.id = qs.id; v.last = 0; v.h = null; v.first = true; }
   const seen = new Set();
-  for (const [id, s, x, y, d, z, k, on] of qs.o || []) {
+  for (const [id, s, x, y, d, z, k, on, ox = 0, oy = 0] of qs.o || []) {
     seen.add(id);
     let o = v.objs.get(id);
     if (!o || Math.hypot(o.x - x, o.y - y) > 4 || o.s !== s && o.on !== on) v.objs.set(id, (o = { id, x, y, z }));
-    Object.assign(o, { s, tx: x, ty: y, tz: z, d, k, on });
+    Object.assign(o, { s, tx: x, ty: y, tz: z, d, k, on, ox, oy });
   }
   for (const id of [...v.objs.keys()]) if (!seen.has(id)) v.objs.delete(id);
   // 番号が 小さく なった … 場面が 作り直された
@@ -60,6 +62,8 @@ export function noteQs(f, qs) {
   v.hide = qs.n ? new Set(qs.n) : null;
   v.block = qs.b ? new Set(qs.b.map(([x, y]) => `${x},${y}`)) : null;
   v.look = qs.c || null;
+  v.open = qs.w ? new Set(qs.w.map(([x, y]) => `${x},${y}`)) : null;
+  v.flow = qs.f || null;
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);
   if (f.game.battle) for (const e of (v.popEls ||= []).splice(0)) e.remove();
@@ -84,6 +88,8 @@ export function clearQs(f) {
   v.hide = null;
   v.block = null;
   v.look = null;
+  v.open = null;
+  v.flow = null;
   v.pops = [];
   v.h = null;
   v.box?.remove();
@@ -115,6 +121,7 @@ function drawHud(f, v) {
 }
 // 遊んで いる 間 かくす マップの 人（field.js の npcVisible）
 export const qsHides = (f, id) => !!f.qs?.hide?.has(id);
+export const qsOpens = (f, tx, ty) => !!f.qs?.open?.has(`${tx},${ty}`); // その 間だけ 立てる マス（空の 上の 凧）
 // その 間 とおれない マス（落ちた つらら。field.js の solidAt・stuckTiles）
 export const qsBlocks = (f, tx, ty) => !!f.qs?.block?.has(`${tx},${ty}`);
 // カメラ: 自分と 相手の 間を 見る（自分が 画面の はしに 行かない くらい まで。field.js の targetCam・render/field3d.js）
@@ -136,12 +143,14 @@ export function updateQs(f, dt) {
   }
 }
 // だれの 頭の 上か → その 人の 今の 所
-function holder(f, sid) {
-  if (!sid) return null;
-  return sid === f.game.sid ? f.me : f.others.get(sid) || null;
+function holder(f, o) {
+  if (!o.on) return null;
+  const p = o.on === f.game.sid ? f.me : f.others.get(o.on);
+  return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
 const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
-const flat = (o) => o.s.startsWith('mon:qv_f_'); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
+const lay = (o) => o.s.startsWith('c14cx_f_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_'); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
 function dots(v) {
   const out = [];
@@ -155,10 +164,11 @@ function dots(v) {
 export function drawQs2D(f, objs, camX, camY) {
   const v = f.qs;
   if (!v?.id) return;
-  for (const o of [...v.objs.values(), ...dots(v)]) {
-    const p = holder(f, o.on) || o;
+  for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
+    const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
+    if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
     objs.push({ y: flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
   }
 }
@@ -166,9 +176,10 @@ export function drawQs2D(f, objs, camX, camY) {
 export function addQs3D(f, out) {
   const v = f.qs;
   if (!v?.id) return;
-  for (const o of [...v.objs.values(), ...dots(v)]) {
-    const p = holder(f, o.on) || o;
+  for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
+    const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
+    if (lay(o)) { out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y, lay: true, lift: o.z || 0, shadow: false }); continue; }
     out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on ? { shadow: false } : {}) });
   }
 }
