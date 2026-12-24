@@ -71,4 +71,4 @@ test('幕を 開けた 時: ぜんぶ 出る', async () => {
   assert.ok(o.items >= 16 && o.abilities === 31 && o.breed >= 1 && o.sources === 1, JSON.stringify(o));
 });
 
-test('今の 旗: 幕は まだ 閉じて いる（開ける のは メイン。開けたら この 行を なおす）', () => assert.equal(PART5_C15C_OPEN, false));
+test('今の 旗: 第5部 第1章を 届ける 版で 開いた', () => assert.equal(PART5_C15C_OPEN, true));

@@ -119,6 +119,28 @@ test('ごほうび・しるしの あとで 切れた: 放しても 台本は �
 
 // さいごの 段の 中で うつる 場面
 story('zz_tp', (x) => (x.flag('zz_tp1') ? [] : [['flag', 'zz_tp0'], ['say', null, 'うつる 前'], ['teleport', 'overworld', at.x + 0.5, at.y - 1.5, 'up'], ['say', null, 'うつった あと'], ['sync'], ['flag', 'zz_tp1']]));
+test('もどった 人は、番号が 同じ 段を もう一度 読んで、次へ 進める（切れる 前の 返事が 後から とどいても、1つしか 進まない）', async () => {
+  const { world, A, B } = await duo(1522), herbs = itemCount(A.c, 'herb');
+  runScript(world, A.bot.s, 'zz_mid');
+  await tickN(world, 2);
+  await next(world, A, B);
+  const of = (P) => P.bot.msgs.filter((m) => m.t === 'script' && !m.skip).at(-1), was = of(A);
+  cut(world, A);
+  await sec(world, 25);
+  await back(world, A);
+  const now = of(A);
+  assert.ok(was.n === 2 && now.n === 2 && now.runId === was.runId && now !== was, '同じ 番号の 段を もう一度');
+  assert.ok(of(B).n === 2 && B.bot.s.runId === now.runId, 'いっしょに 見て いる 人にも');
+  A.bot.queue = [];
+  const ack = { t: 'ack', runId: now.runId, n: 2, choice: 0 };
+  A.bot.send(ack); await tickN(world, 2);
+  assert.ok(of(A).n === 3 && of(B).n === 3 && A.c.flags.zz_mid2, '次へ 進む');
+  A.bot.send(ack); await tickN(world, 2); // 同じ 返事が もう 1回
+  assert.ok(world.runs.size === 1 && of(A).n === 3, 'さいごの 文は 読む まで のこる');
+  await finish(world, A, B);
+  assert.equal(itemCount(A.c, 'herb'), herbs + 2);
+});
+
 test('うつる 段の とちゅうで 切れた: もどった 人も、歩いて いた 人も、もとの ならびに。そのあと 2人とも 歩ける（いちの 番号が 古く ならない）', async () => {
   for (const hidden of [false, true]) {
     const { world, A, B } = await duo(1527);

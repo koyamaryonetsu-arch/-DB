@@ -1,0 +1,47 @@
+// 第5部 第1章を 届ける 版の 見はり: 開いた 旗・第4部の 終わりの 印・途中の 人の 世界は 変わらない・第2章へは「続きはアップデートで！」
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { PART5_C15A_OPEN, C14_CLEAR, C15A, C15A_NEED, C15A_GO_OBJ } from '../public/js/shared/maps/c15a-flags.js';
+import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
+import { PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
+import { PART5_C15D_OPEN, C15D, C15D_END_OBJ } from '../public/js/shared/maps/c15d-flags.js';
+import { C14D, C14D_END_OBJ } from '../public/js/shared/maps/c14d-flags.js';
+import { C15A_VILLAGE } from '../public/js/shared/maps/c15a-names.js';
+import { MAPS, condOk } from '../public/js/shared/maps/index.js';
+import { STORY_STEPS } from '../public/js/shared/data/story.js';
+import { objectiveFromFlags, repairObjective } from '../public/js/shared/data/progress.js';
+import { storyShopRank } from '../public/js/shared/data/shop-rank.js';
+import { PART4, UP15 } from './c15a-play.js';
+
+const flags = (l) => Object.fromEntries(l.map((f) => [f, true]));
+
+test('旗: 第1章の 4つの 幕が 開いて いる・第2章・第3章は この 版に 無い か 閉じて いる', async () => {
+  assert.deepEqual([PART5_C15A_OPEN, PART5_C15B_OPEN, PART5_C15C_OPEN, PART5_C15D_OPEN], [true, true, true, true]);
+  for (const n of ['c16a', 'c16b', 'c16c', 'c16d', 'c17a', 'c17b', 'c17c', 'c17d']) {
+    const p = new URL(`../public/js/shared/maps/${n}-flags.js`, import.meta.url);
+    if (existsSync(p)) for (const [k, v] of Object.entries(await import(p.href))) if (/_OPEN$/.test(k) && typeof v === 'boolean') assert.equal(v, false, k);
+  }
+});
+
+test('始まる 印は、第4部 第4幕の 本当の 終わりの 印と 同じ。第4部を 終えた 人だけ 目標が かわり、第1章の 後は「続きはアップデートで！」', () => {
+  assert.ok(C14_CLEAR === C14D.clear && C15A_NEED === C14D.clear);
+  const all = [...STORY_STEPS, ...PART4], c = { flags: flags(all), objective: C14D_END_OBJ };
+  assert.ok(repairObjective(c) && c.objective === C15A_GO_OBJ, '前の 版で 終えた 人');
+  const near = { flags: flags(all.filter((f) => f !== C14_CLEAR)), objective: null }; repairObjective(near);
+  assert.notEqual(near.objective, C15A_GO_OBJ, '夜明けの 前');
+  const end = { flags: flags([...all, ...UP15(C15A.act1), 'c15_act2', 'c15_act3', C15D.act4, C15D.clear]) };
+  assert.ok(objectiveFromFlags(end) === C15D_END_OBJ && C15D_END_OBJ.includes('続きはアップデートで！'));
+});
+
+test('第4部を まだ 終えて いない 人の 世界: 今までの 地図に 第5部の 物が 1つも 出ない・目標にも 店の ランクにも 出ない', () => {
+  const line = [...STORY_STEPS, ...PART4.filter((f) => f !== C14_CLEAR)];
+  const objs = Object.values(MAPS).filter((m) => !/^c15/.test(m.id)).flatMap((m) => [m.npcs, m.triggers, m.actions, m.warps, m.gates, m.chests].flatMap((l) => l || []).filter((o) => /c15[a-d]/.test(JSON.stringify(o))).map((o) => [m.id, o]));
+  assert.ok(objs.length >= 2 && objs.every(([id]) => id === C15A_VILLAGE), '始まる 所は 谷の 村だけ');
+  for (let i = 0; i <= line.length; i++) {
+    const f = flags(line.slice(0, i)), has = (k) => !!f[k];
+    for (const [id, o] of objs) assert.ok(o.show && !condOk(o.show, has), `${id} ${o.id || o.script} ${line[i - 1]}`);
+    assert.ok(!/c15|大きな葉っぱ/.test(objectiveFromFlags({ flags: f })) && storyShopRank({ flags: f }) < 20, line[i - 1]);
+  }
+  for (const [, o] of objs) assert.ok(condOk(o.show, (k) => [...line, C14_CLEAR].includes(k)), '終えた 人には 出る');
+});

@@ -264,11 +264,14 @@ export class GameWorld {
       players: this.playerList(s), ...(freed ? { freed: true } : { resumed: true, rescued: true }), inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
     const ctx = s.battleId && this.battles.get(s.battleId);
-    if (ctx && !ctx.battle.over) {
-      this.send(s, { t: 'battleStart', snap: ctx.snapFor ? ctx.snapFor(s.id) : ctx.battle.snapshot(), mine: mineOf(ctx, s.id), boss: !!ctx.opts.boss, story: !!ctx.opts.fixed, resume: true });
-    }
+    if (ctx && !ctx.battle.over) this.sendBattle(s, ctx);
     const run = s.runId && this.runs.get(s.runId);
     if (run) run.resend(s);
+  }
+
+  // いまの 戦いを もう一度 送る（とちゅうから）
+  sendBattle(s, ctx, more = {}) {
+    this.send(s, { t: 'battleStart', snap: ctx.snapFor ? ctx.snapFor(s.id) : ctx.battle.snapshot(), mine: mineOf(ctx, s.id), boss: !!ctx.opts.boss, story: !!ctx.opts.fixed, resume: true, ...more });
   }
 
   // クライアントの エラー: セーブの errorLog に さいきんの 30こ（家族サーバーの 画面にも 出す）
@@ -418,7 +421,12 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
-      case 'ack': return this.runs.get(msg.runId)?.ack(s, msg);
+      case 'ack': {
+        const run = this.runs.get(msg.runId);
+        if (run) return run.ack(s, msg);
+        if (msg.again) this.send(s, { t: 'scriptEnd', runId: msg.runId, again: true }); // もう おわって いる（おわりの 知らせが とどいて いない）
+        return;
+      }
       case 'svc': return serviceAction(this, s, msg);
       case 'menu': return this.onMenu(s, msg);
       case 'battle': return battleCommand(this, s, msg);

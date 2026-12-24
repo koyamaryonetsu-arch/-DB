@@ -222,6 +222,12 @@ function serveHttp(req, res) {
     statics.servePack(req, res, reqPath.slice(1), q.includes('?') ? q.slice(q.indexOf('?') + 1).split('#')[0] : '');
     return;
   }
+  // パックの うち、スマホが 持って いない ファイルだけ
+  if (reqPath === '/pack-part.json') {
+    const q = String(req.url || '');
+    statics.servePart(req, res, q.includes('?') ? q.slice(q.indexOf('?') + 1).split('#')[0] : '');
+    return;
+  }
   // %xx を もどす（読めない・%00 が ある ときは 400）
   let p = decodePath(reqPath);
   if (p === null) {
