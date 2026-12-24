@@ -6,7 +6,7 @@
 import { CLOTH_COLORS } from '../../shared/data/looks.js';
 import { makeCanvas } from './pixel.js';
 
-export const LIFE = 90000, FADE = 6000, EACH = 70, MAX = 320, GAP = 0.46, SHAPES = 4;
+export const LIFE = 90000, FADE = 6000, EACH = 70, MAX = 320, GAP = 0.6, SHAPES = 4;
 const TS = 16, Z = 32, cl = (v) => Math.max(0, Math.min(1, v)), DOT = 4;
 const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 // 服の 色 → 光の 色: いちばん 強い 色を 255 まで 上げ、白を 少し まぜる（むらさきや 青も くらい 床で 見える）

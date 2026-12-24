@@ -5,6 +5,7 @@
 //   ・大足あと: map.prints = [{ x, y（まん中）, s（はばの マス数）, rot, dry? }] … 1まいの 絵を 地面に
 //   ・2.5D の 動く 地面（海・川・水たまり）: AnimFloor（となりの 形が ちがう マスも 4コマで 動く）
 import { ironSheet, kingNestSheet, shadeSheet } from './c15d-ground.js'; // 第154回 第4幕
+import { rootJoinSheet } from './c16d-ground.js'; // 第158回
 import { T } from '../../shared/tiles.js';
 import { effectiveTile } from '../../shared/maps/index.js';
 import { hash2, fbm } from '../../shared/rng.js';
@@ -305,6 +306,7 @@ const RAMP = (s) => s.map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(
 const arts = new Map();
 function art15d(p) { const k = `${p.art}|${p.w}|${p.h}`; if (!arts.has(k)) arts.set(k, [({ iron: ironSheet, shade15: shadeSheet }[p.art] || kingNestSheet)(p, makeCanvas)]); return arts.get(k); }
 export function printCanvas(p) {
+  if (p.art === 'rootjoin') { const k = `rootjoin|${p.x}|${p.y}|${p.w}|${p.h}`; if (!prints.has(k)) prints.set(k, [rootJoinSheet(p, makeCanvas)]); return prints.get(k); } // 第158回: 2色の 根の 合わせ目
   if (p.art === 'kingnest' || p.art === 'iron' || p.art === 'shade15') return art15d(p); // 第154回（第4幕）
   const key = p.art ? `${p.art}|${p.w}|${p.h}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);

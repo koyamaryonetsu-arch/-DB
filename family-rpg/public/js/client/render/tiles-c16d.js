@@ -27,10 +27,10 @@ const path = over(pathPx, [groundPx, mossPx], ['#5c5a88', 0.08, '#665f8c', 0.13]
 // 大きな 根の 上: たての すじ（むこうから こちらへ のびる）。光る すじが 1本
 const rootPx = (C, s) => (X, Y) => { const a = X + Math.sin(Y * Math.PI / 32) * 3 + Math.sin(Y * Math.PI / 16 + 1) * 1.2, q = mod(a, 16), k = Math.floor(mod(a, 64) / 16), n = wide(X, Y, 8, s); if (q < 1.2) return C[0]; const l = mod(Y + k * 19, 64), v = 8 + Math.sin((Y + k * 21) * Math.PI / 16) * 2.4; if (Math.abs(q - v) < 0.8 && l < 46) return C[5]; if (Math.abs(q - v) < 1.7 && l < 47) return C[4]; const r = mod(q * 1.6 + n * 3, 5); return q < 3 ? C[3] : q > 14 ? C[1] : r < 0.9 ? C[1] : n > 0.64 ? C[3] : C[2]; };
 const RR = ['#4c2438', '#6c3444', '#88464c', '#a86058', '#e4603c', '#ffc474'], RB = ['#26386c', '#345490', '#4470b0', '#6094cc', '#5cc8ec', '#dcfcff'];
-const rrPx = rootPx(RR, 1031), rbPx = rootPx(RB, 1033);
+export const rrPx = rootPx(RR, 1031), rbPx = rootPx(RB, 1033);
 const rootr = over(rrPx, [groundPx, mossPx, rbPx], ['#2c2444', 0.1, '#5c3040', 0.14]), rootb = over(rbPx, [groundPx, mossPx], ['#222c50', 0.1, '#304c84', 0.14]);
 // 2色の 根が より合う 所: ななめの なわ
-const meetPx = (X, Y) => { const a = X + Y * 0.5 + Math.sin(Y * Math.PI / 32) * 2, q = mod(a, 16), k = Math.floor(mod(a, 32) / 16), C = k ? RB : RR, n = wide(X, Y, 8, 1037); return q < 1.3 ? '#2c2850' : q < 3.4 ? C[3] : q > 14 ? C[1] : Math.abs(q - 8.4) < 0.8 ? C[5] : Math.abs(q - 8.4) < 1.7 ? C[4] : n > 0.6 ? C[3] : C[2]; };
+export const meetPx = (X, Y) => { const a = X + Y * 0.5 + Math.sin(Y * Math.PI / 32) * 2, q = mod(a, 16), k = Math.floor(mod(a, 32) / 16), C = k ? RB : RR, n = wide(X, Y, 8, 1037); return q < 1.3 ? '#2c2850' : q < 3.4 ? C[3] : q > 14 ? C[1] : Math.abs(q - 8.4) < 0.8 ? C[5] : Math.abs(q - 8.4) < 1.7 ? C[4] : n > 0.6 ? C[3] : C[2]; };
 const meetG = over(meetPx, [groundPx, mossPx], ['#2c2850', 0.1, '#4c3c68', 0.14]), meetR = over(meetPx, [null, null, rrPx, rbPx], ['#2c2850', 0, '#3c3460', 0.07], 0.5), meet = (p, v, f, m) => (v & 32 ? meetR : meetG)(p, v, f, m);
 // 心ぞうの 広間: みがいた 六角の 石。目地が 赤と 青（場所で ゆっくり 入れかわる）
 const hallPx = (X, Y) => { const [d, id, dx, dy] = hex(X, Y), n = wide(X, Y, 16, 1041), w = wide(X, Y, 16, 1043); if (d < 1.3) return w > 0.54 ? '#e0586c' : w < 0.46 ? '#4c94e0' : '#a070c8'; if (d < 2.7) return dx + dy < 0 ? '#a094c8' : '#3c3464'; const c = ['#645a92', '#6c629a', '#5c528a'][id % 3]; if (id % 7 === 0 && Math.abs(dx) + Math.abs(dy * 1.3) < 3) return dx < 0 ? '#ff8c84' : '#84d4ff'; return n > 0.62 ? mix(c, '#8c80b8', 0.4) : c; };
