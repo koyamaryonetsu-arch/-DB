@@ -149,6 +149,7 @@ test('がめん: 「湯おけ」が 本当の 道すじで 出る・はじめか
   assert.ok(r.items[0]?.value === C16A_OKE && /熱い/.test(r.info));
   c8rCmdPick(sc, me, C16A_OKE); assert.deepEqual(sent.at(-1), { type: 'ability', id: OKE });
   const js = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
+  assert.ok(js.includes("skDef(ev.fxAs === 'm16n_okehot' ? ev.fxAs") && skDef(OKE_HOT)?.id === OKE_HOT && js.includes('(c.c16aKind && monState(c)?.sp) || battleArt') && js.includes('this.monOn || (c.c16aKind && this.monAll) ? monState(c)'), '湯の 絵・細かい 絵を 出さない 機械でも 姿が かわる');
   assert.ok(js.includes(`case '${C16A_OKE}':`) && /items\[0\]\?\.value === C16A_OKE/.test(js), 'カーソル');
   sc.enemies = () => [no]; assert.equal(c16aCmdItems(sc, me).items.length, 0);
   let open = 0;

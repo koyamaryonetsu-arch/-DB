@@ -76,7 +76,7 @@ export const MONSTERS_C16A = {
   // ── 中ボス「ノボセ」（湯気の 洞くつの いちばん 奥）──
   [C16A_NOBOSE]: {
     name: 'ノボセ', lv: 165, hp: 52000, mp: 9999, str: 2860, def: 580, agi: 320, mag: 1600, exp: 148000, gold: 48500,
-    speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.6, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
+    speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.54, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c16a_steam_pearl', 'star_iron'], medal: C16A_MEDAL[C16A_NOBOSE] }, resist: RES({}), c16a: NOBOSE,
     actions: [{ w: 3, id: 'm16n_tail' }, { w: 2, id: 'm16n_spin', cond: 'notRecent:m16n_spin' }, { w: 1, id: 'm16n_breath', cond: 'notRecent:m16n_breath' }],
     desc: '湯気でできた竜。熱い風と冷たい風がまざる所で、ずっと、のぼせている。おこっているのではない。本当は、いい湯かげんになりたいだけ。',

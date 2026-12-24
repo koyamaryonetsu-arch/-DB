@@ -31,7 +31,7 @@ const SHOP = {
   c16as_staff: { ...W('staff', 10, 0, 2.12), name: '夏風のつえ', price: 84400, bonus: { mag: 28, heal: 25 }, fx: FIRE, desc: '先に、小さな風鈴がついたつえ。ふると、夏のにおいがする。魔力と回復の力が上がり、火の技が少し強くなる。' },
   c16as_boomerang: { ...W('boomerang', 10, 0, WK), name: '冬星のブーメラン', price: 86600, bonus: { agi: 9, str: 5 }, fx: ICE, desc: '冬の夜の星の形のブーメラン。投げると、敵全体に当たる。素早さと力が少し上がり、氷の技が少し強くなる。' },
   c16as_mail: { ...A('heavy', 10, 0, SK.lo), name: '夏の谷のよろい', price: 90400, bonus: { hp: 58, str: 4 }, resist: { ice: 0.9 }, desc: '夏の草の色をした、日なたのように温かいよろい。HPと力が少し上がり、氷に少し強くなる。' },
-  c16as_robe: { ...A('robe', 10, 0, SK.mid), name: '冬の谷のローブ', price: 88600, bonus: { mag: 15, mp: 26 }, resist: { fire: 0.9 }, desc: '雪の野原の色をした、木かげのようにすずしいローブ。魔力とMPが少し上がり、火に少し強くなる。' },
+  c16as_robe: { ...A('robe', 10, 0, SK.mid), name: '冬の谷のローブ', price: 88600, bonus: { mag: 15, mp: 26 }, resist: { fire: 0.9 }, desc: '雪の野原の色をした、木陰のようにすずしいローブ。魔力とMPが少し上がり、火に少し強くなる。' },
   c16as_shield: { ...S(10, 0, SK.mid), name: '夕焼けのたて', price: 86200, bonus: { hp: 26, def: 4 }, resist: { ice: 0.9 }, desc: '火の山の夕焼けをうつした、丸いたて。HPと守りが少し上がり、氷に少し強くなる。' },
   c16as_helm: { ...H(true, 10, 0, SK.hi), def: 85, name: '霜の花のかぶと', price: 86800, bonus: { def: 6, mag: 9 }, resist: { fire: 0.9 }, desc: '霜でできた花が、ひたいに咲くかぶと。守りと魔力が少し上がり、火に少し強くなる。' }, // def は 85 まで（86 だと 前から ある 天空のかぶとの 数字が 1 上がる。items-r88.js の fitR88Legends）
 };
@@ -39,7 +39,7 @@ const SHOP = {
 const F = { src: 'c16af', price: 0 };
 const FUN = {
   c16af_half: { ...A('cloth', 5, 2, 1), ...F, name: '夏冬はんぶんこの服', bonus: { hp: 9, agi: 3 }, sell: 460, desc: '左が夏の服、右が冬の服。左の人には「すずしそう」、右の人には「温かそう」と言われる。' },
-  c16af_towel: { ...H(false, 5, 2, 1), ...F, name: '湯あがり手ぬぐい', bonus: { hp: 6, heal: 4 }, sell: 430, desc: '頭にちょこんとのせる、小さな手ぬぐい。のせただけで、湯上がりの気分になれる。' },
+  c16af_towel: { ...H(false, 5, 2, 1), ...F, name: '湯上がり手ぬぐい', bonus: { hp: 6, heal: 4 }, sell: 430, desc: '頭にちょこんとのせる、小さな手ぬぐい。のせただけで、湯上がりの気分になれる。' },
   c16af_oke: { ...H(true, 5, 2, 1), ...F, name: '湯おけのかぶと', bonus: { def: 3, hp: 5 }, sell: 430, desc: '木の湯おけを、さかさにかぶる。たたくと、かぽーんと、いい音がする。' },
   c16af_tsurara: { ...H(false, 5, 2, 1), ...F, name: 'つららのかんむり', bonus: { mag: 5, mp: 6 }, sell: 440, desc: 'つららをならべた、きらきらのかんむり。ふしぎと、頭は冷たくない。' },
   c16af_milk: { ...W('bat', 5, 2, 1), ...F, name: '冷たい牛乳', bonus: { hp: 12 }, sell: 450, desc: '大きなびんの牛乳のバット。湯上がりに、腰に手を当ててかまえるのが、正しい。' },

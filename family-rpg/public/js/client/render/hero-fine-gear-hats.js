@@ -336,7 +336,7 @@ const HATS = {
     for (const [v, r] of [[-9.0, 8.2], [-3.4, 9.35]]) { cv.part({ ol: 'soft' }); cv.stroke(at(H, arc(q, v, r, 1.5, 180, 0, 16)), 0.62, g, { lw: 0.8 }); }
     cv.part({ ol: 'line' }); cv.ell(H.X(q), H.y - 11.7, 7.6, 1.5, dkm, { bulge: 0.3 }); shineAt(cv, H, id, side ? 2.2 : -4.0, -7.4, 1.2, 1.4, 0.4);
   },
-  // 湯あがり手ぬぐい（たたんで 頭に ちょこん。青い すじ）
+  // 湯上がり手ぬぐい（たたんで 頭に ちょこん。青い すじ）
   tenugui(cv, H, view, C) {
     const side = view === 'side', q = side ? -0.4 : 0, m = C.em || (C.em = white6()), b = C.es || (C.es = silk6(C.S.b)), w = side ? 4.6 : 5.8; cv.part({ ol: 'line' }); cv.poly(at(H, [[q - w, -8.4], [q - w - 0.6, -5.8], [q, -6.8], [q + w + 0.6, -5.8], [q + w, -8.4]]), m, { n: 'sphere' });
     cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(at(H, [[q - w - 0.2, -8.2], [q - w + 0.4, -11.6], [q, -12.4], [q + w - 0.4, -11.6], [q + w + 0.2, -8.2], [q, -9.0]]), m, { n: 'sphere' });

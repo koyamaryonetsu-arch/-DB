@@ -151,7 +151,7 @@ export const M12_STAR = {
   m16_pb_roll: ['c16a_pebble', '全身（転がる）と、小さい石'], m16_pb_warm: ['c16a_pebble', '全身と、ならぶ石の子'], m16_ic_drop: ['c16a_icicle', '全身（さかさま）'], m16_ic_drip: ['c16a_icicle', '全身と、しずく'],
   m16_hf_tail: ['c16a_half', '半分ずつのしっぽ'], m16_hf_which: ['c16a_half', '全身（行ったり来たり）'], m16_bd_sneeze: ['c16a_bird', '全身と、羽'], m16_bd_wing: ['c16a_bird', '湯気のつばさ'],
   m16_st_fog: ['c16a_steam', '全身（広がる）'], m16_st_cheek: ['c16a_steam', '全身と、赤いほっぺ'], m16_td_towel: ['c16a_toad', '全身と、手ぬぐい'], m16_td_croak: ['c16a_toad', '全身と、声の輪'],
-  m16n_tail: ['c16a_nobose', '湯気のしっぽ'], m16n_breath: ['c16a_nobose', '湯けむり'], m16n_spin: ['c16a_nobose', '回る湯気（体は 魔物の 絵 1つだけ）'], m16n_hot: ['c16a_nobose', 'ほのおの形の湯気'], m16n_cold: ['c16a_nobose', '雪の形の湯気'],
+  m16n_tail: ['c16a_nobose', '湯気のしっぽ'], m16n_breath: ['c16a_nobose', '湯煙'], m16n_spin: ['c16a_nobose', '回る湯気'], m16n_hot: ['c16a_nobose', 'ほのおの形の湯気'], m16n_cold: ['c16a_nobose', '雪の形の湯気'],
   m16n_burst: ['c16a_nobose', 'あふれる湯気'], m16n_calm: ['c16a_nobose', '湯のしるし'], m16n_oke: ['c16a_nobose', '湯おけと、水'], m16n_okehot: ['c16a_nobose', '湯おけと、湯'],
 };
 const HEAVY = { m16_pb_roll: 'drive', m16_ic_drop: 'drop', m16n_burst: 'drop' };

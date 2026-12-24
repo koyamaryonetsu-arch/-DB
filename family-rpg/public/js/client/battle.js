@@ -1744,7 +1744,7 @@ export class BattleScene {
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
-    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.fxAs === 'm16n_okehot' ? ev.fxAs : ev.ability, ev.sub) : null; // 湯おけの 湯（第156回。水と ちがう 絵）
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
     // （第146回: ガリガンに しかられた 時は、味方の 番でも ガリガンの 絵。shared/battle-c14b.js の scoldBlock）
@@ -2439,7 +2439,7 @@ export class BattleScene {
 
   // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
   oldSprite(c, frame) {
-    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : battleArt(c.species); // 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
+    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : (c.c16aKind && monState(c)?.sp) || battleArt(c.species); // ノボセの 熱い・冷たい・いい湯かげん（第156回）も。 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
     // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
     if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
     if (monsterDrawn(sp, frame)) return monsterCanvas(sp, frame);
@@ -2457,7 +2457,7 @@ export class BattleScene {
       const frame0 = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
       // 鏡のうつし身（パーティーの 人の 絵）・水のろう（中の 人）は battle-temple.js
       // 絵が かわって いる 魔物（まくの 色・おこった・デカ〜）の こまかい 絵（battle-mon-state.js）。まだの 間は ふだんの こまかい 絵
-      const st = this.monOn ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
+      const st = this.monOn || (c.c16aKind && this.monAll) ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
       if (big) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: big, iw: w0 * st.k, ih: h0 * st.k, over: MONS.over(st.sp) }; }
       if (st && !this.monAll && this.time < 700) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: null, iw: w0 * st.k, ih: h0 * st.k, over: null }; }
       const own = templeSprite(c, frame0, this.time) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);
