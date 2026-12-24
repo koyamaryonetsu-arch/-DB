@@ -23,6 +23,7 @@ import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
 import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
 import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
 import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
+import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
 import { ADV_ABILITIES } from './abilities-adv.js';
 import { CH2_ABILITIES } from './abilities-ch2.js';
 import { JOB_ABILITIES } from './abilities-jobs.js';
@@ -96,6 +97,7 @@ import { C14C_ABILITIES } from './abilities-c14c.js'; // 第3幕
 import { C14D_ABILITIES } from './abilities-c14d.js'; // 第4幕
 import { C15A_ABILITIES } from './abilities-c15a.js'; // 第5部 第1章 第1幕
 import { C15B_ABILITIES } from './abilities-c15b.js'; // 第2幕
+import { C15C_ABILITIES } from './abilities-c15c.js'; // 第3幕
 // 手配の 魔物の 上の 段（上級〜幻）が 足す 技（abilities-qv.js。H 係）
 import { QV_TIER_ABILITIES } from './abilities-qv.js';
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -819,6 +821,7 @@ Object.assign(ABILITIES, C14C_ABILITIES); // 第3幕（abilities-c14c.js）
 Object.assign(ABILITIES, C14D_ABILITIES); // 第4幕（abilities-c14d.js）
 Object.assign(ABILITIES, C15A_ABILITIES); // 第5部 第1章 第1幕（abilities-c15a.js）
 Object.assign(ABILITIES, C15B_ABILITIES); // 第2幕（abilities-c15b.js）
+Object.assign(ABILITIES, C15C_ABILITIES); // 第3幕（abilities-c15c.js）
 // 手配の 魔物の 上の 段の 技（abilities-qv.js）
 Object.assign(ABILITIES, QV_TIER_ABILITIES);
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -968,3 +971,4 @@ hideC14c(ABILITIES, C14C_ABILITIES);
 hideC14d(ABILITIES, C14D_ABILITIES);
 hideC15a(ABILITIES, C15A_ABILITIES);
 hideC15b(ABILITIES, C15B_ABILITIES);
+hideC15c(ABILITIES, C15C_ABILITIES);
