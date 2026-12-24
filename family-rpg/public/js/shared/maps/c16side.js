@@ -42,7 +42,7 @@ function buildRace() {
 // ───── 発見帳のつづき ─────  [地図, かぎ, x, y]（相棒が かえって 発見帳を もらった あと。山の 中の 物も、そこまで 行ければ 見つかる）
 export const FINDS16 = [
   ['c16a_valley', 'flower5', 36, 48], ['c16a_valley', 'bug4', 31, 35], ['c16a_valley', 'fish4', 30, 47],
-  [C16B_MAP.foot, 'flower6', 20, 44], [C16B_MAP.river, 'bug5', 31, 47], [C16B_MAP.river, 'fish5', 28, 58],
+  [C16B_MAP.foot, 'flower6', 20, 45], [C16B_MAP.river, 'bug5', 31, 47], [C16B_MAP.river, 'fish5', 28, 58],
   [C16C_MAP.foot, 'flower7', 22, 19], [C16C_MAP.foot, 'bug6', 40, 18], [C16C_MAP.cave, 'fish6', 36, 34],
   ['c16d_2', 'mush1', 33, 9],
 ];

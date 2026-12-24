@@ -9,6 +9,7 @@ import { SHADE15D } from '../shared/c15d-shade.js';
 import { T } from '../shared/tiles.js';
 import { makeCanvas } from './render/pixel.js';
 import { peaks, drawC15dBg } from './render/c15d-bg.js';
+import { zoom16 } from './c16side-view.js'; // 第158回
 
 const GAIT = 1.2, WIND = 1.36; // 走る はやさ（歩く 速さの 何ばい。ふつうの 走りは 1.35）
 export const riding15 = (f) => !!f.map?.ride15 && !!saddleOf(f.game.me) && !!f.qs?.wd;
@@ -34,7 +35,7 @@ export function stepC15d(f, dt) {
   if (riding15(f)) { const h = hop15(f, f.me) > 0; if (h && !f.hop15) f.game.audio?.sfx?.('jump'); if (!h && f.hop15) f.game.audio?.sfx?.('c15d_gallop'); f.hop15 = h; }
   if (riding15(f) && f.me.moving && !f.hop15 && !f.game.busy) { f.gallop = (f.gallop || 0) - dt; if (f.gallop <= 0) { f.gallop = f.qs.wd > 1 ? 210 : 240; f.game.audio?.sfx?.('c15d_gallop'); } }
   // カメラを 少し 引く（走る 時・王が 通る 道）。2.5D は なめらかに・2D は 1だん
-  const z = onBack(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : 1; f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
+  const z = onBack(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : zoom16(f); f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
   if (f.far15d !== z > 1) { f.far15d = z > 1; if (f.view !== '3d') f.resize?.(); }
   // くらを えらぶ 前から、乗った 絵を うらで 用意
   if (f.map?.ride15 && f.ride15Pre !== f.mapId && f.game.me && f.heroes.res === 8) { f.ride15Pre = f.mapId; for (const s of [{ id: 'c15_buddy_run' }, ...SADDLES]) if (s) f.mounts.ask(s.id, 'side', 0, true); }

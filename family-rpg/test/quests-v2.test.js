@@ -11,6 +11,9 @@ import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
 import { PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
 const N15 = [PART5_C15A_OPEN, PART5_C15A_OPEN && PART5_C15B_OPEN, PART5_C15A_OPEN && PART5_C15B_OPEN && PART5_C15C_OPEN].filter(Boolean).length; // 第5部: 1つの 幕に 3つずつ
+import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
+import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
+const N16 = +PART5_C16B_OPEN + +PART5_C16C_OPEN; // 第158回 第2章: 山に 1つずつ
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -706,7 +709,7 @@ test('前の セーブ: クエストの きろくが ない キャラでも こ�
   for (const w of QV_WANTED) c.flags[qvFlag.friend(w.id)] = true;
   c.quests = { ...(c.quests || {}), qa1: 4, qa2b: 3, qa3z: 2 };
   const after = exportCode(c).length;
-  assert.ok(after - before < 200 + (QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3) * 14, `ふえた 長さ ${after - before}文字`);
+  assert.ok(after - before < 200 + (QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3 + N16) * 14, `ふえた 長さ ${after - before}文字`);
   const back = repairChar(JSON.parse(JSON.stringify(c)));
-  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3); // 第140回 A班: 出会い 10こ ＋ 手配 4体
+  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3 + N16); // 第140回 A班: 出会い 10こ ＋ 手配 4体
 });
