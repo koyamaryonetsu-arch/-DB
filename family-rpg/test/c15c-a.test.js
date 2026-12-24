@@ -83,3 +83,8 @@ test('クエスト a24〜a26: 1人でも 2人でも 終わる・でたらめに 
   assert.equal(r.status, 0, r.stderr.slice(-800));
   assert.equal(Object.keys(JSON.parse(r.stdout.trim().split('\n').pop())).length, 8);
 });
+
+test('つなぎ（第153回）: 魔物の 表は 密林・滝・入江・入江は ボスの あとだけ・店の 8品・見た目の 6品は 別々の 所で 1回ずつ・負けた 時は 入江の 手前', () => {
+  const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c15c-wire-play.mjs'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 });
+  assert.equal(r.status, 0, r.stderr.slice(-800));
+});

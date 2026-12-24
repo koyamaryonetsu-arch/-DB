@@ -20,7 +20,7 @@ export function noteBuddy(f, msg) {
 const free = (f, x, y) => !isBlocked(f.map, Math.floor(x), Math.floor(y), (k) => f.gateFlag(k)) && !f.warpBlocks?.(x, y);
 
 function step(f, key, o, moving, dt, stage = 1) {
-  const big = stage >= 3 ? 1.75 : 1; // 第153回: 肩の 高さの 相棒は、すこし はなれて・人の 後ろがわ（北）を 歩く（人が かくれない ように）
+  const big = stage >= 4 ? 1.75 : stage >= 3 ? 1.35 : 1; // 第153回: 肩の 高さの 相棒は、すこし はなれて・人の 後ろがわ（北）を 歩く（人が かくれない ように）
   const M = stateOf(f);
   let b = M.get(key);
   if (!b || b.map !== f.mapId || Math.hypot(b.x - o.x, b.y - o.y) > 7) M.set(key, b = { map: f.mapId, x: o.x, y: o.y + 0.02, dir: 'down', side: 1, still: 0, act: null, n: key.length * 3, moving: false });
