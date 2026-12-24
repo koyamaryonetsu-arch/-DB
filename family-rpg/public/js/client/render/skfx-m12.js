@@ -161,3 +161,4 @@ const DEF = new Map();
 for (const [id, [move, col, row, M]] of Object.entries(M12)) DEF.set(id, { id, move: HEAVY[id] || move, kind: move, col, row: { len: 1340, ...row }, lg: true, legend: false, M: withStar(M, M12_STAR[id][0]) });
 export const m12Def = (id) => (typeof id === 'string' && DEF.get(id)) || null;
 export const m12Ids = () => [...DEF.keys()];
+export const KIT12 = { targets, footY, people, HOTC, COLDC, STEAM, dim, steam, gust, signs, fall, splash }; // 第157回: skfx-m13.js も 使う

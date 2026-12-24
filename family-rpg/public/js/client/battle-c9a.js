@@ -327,7 +327,7 @@ export function c9aCmdItems(scene, a) {
 }
 export function c9aCmdPick(scene, a, value) {
   // 第97回: 水の音を鳴らす（第2幕）・うつる（第3幕）も c9bCmdPick へ。第99回: 音を鳴らす（第4幕）も
-  if (value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || value === 'c16aoke' || /^c15(c(knock|sing|hit|parry)|d(back|raise))$/.test(value)) return c9bCmdPick(scene, a, value);
+  if (value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || value === 'c16aoke' || value === 'c16btap' || value === 'c16chug' || value === 'c16cdive' || /^c15(c(knock|sing|hit|parry)|d(back|raise))$/.test(value)) return c9bCmdPick(scene, a, value);
   if (value !== 'c9ashare') return false;
   const u = unlit(scene);
   if (!u.length) return scene.openCommand();

@@ -939,6 +939,9 @@ export function gameFiles() {
     'public/js/shared/battle-c14d.js', 'public/js/shared/wakeau-gear.js', 'public/js/client/battle-c14d.js', 'public/js/client/render/skfx-m7.js', 'public/js/client/render/skfx-m7-props.js', 'public/js/shared/maps/c14d-flags.js',
     'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
+    // 第5部 第2章 第2幕・第3幕（魔物 8・ドロドン・モフ大王・見た目の 品・合わせの品・ヒント・技の 絵）
+    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c16bc.js`),
+    'public/js/shared/battle-c16bc.js', 'public/js/client/battle-c16bc.js', 'public/js/client/render/skfx-m13.js', 'public/js/client/render/skfx-m13-props.js',
     // 第5部 第2章 第1幕（魔物 6・ノボセ・店の ランク 22・見た目の 品・ヒント・技の 絵）
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c16a.js`),
     'public/js/shared/battle-c16a.js', 'public/js/client/battle-c16a.js', 'public/js/client/render/skfx-m12.js', 'public/js/client/render/skfx-m12-props.js', 'public/js/shared/maps/c16a-flags.js',

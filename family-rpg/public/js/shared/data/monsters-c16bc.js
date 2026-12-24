@@ -20,8 +20,8 @@ export const C16BC_MEDAL = { [C16B_DORODON]: 'boss_c16b_dorodon', [C16C_MOFU]: '
 //   red … first・every … 赤い 所が 出るまでの 本体の 番・wait … 出て いる 間 のびる ゲージ・needBy … われるまでの 数〈戦う 人 1〜5人。命令は 2・ふつうの 攻撃は 1〉・hit … どすんの 力（全員）・rest … 休み・restWait … 休みの 間 のびる ゲージ・rested … 休みの 間の ダメージの 倍・soft … 赤い 所の ある 間の 倍
 //   crack … われた 数（0〜2）ごと: hard 黒い こうらの ダメージの 倍・soon 番の あとに 残る ゲージ（速く なる）・dash 何回に 1回 走るか
 const DORODON = {
-  kind: 'dorodon', red: { first: 2, every: 3, wait: 520, needBy: [2, 4, 4, 6, 6], hit: 0.42, rest: 3, restWait: 110, rested: 1.45, soft: 1.1 },
-  crack: { hard: [0.86, 0.98, 1.08], soon: [0, 14, 28], dash: [0, 4, 3] },
+  kind: 'dorodon', red: { first: 2, every: 3, wait: 520, needBy: [2, 4, 4, 5, 6], hit: 0.42, rest: 3, restWait: 110, rested: 1.5, soft: 1.1 },
+  crack: { hard: [0.86, 0.98, 1.08], soon: [0, 8, 16], dash: [0, 5, 4] },
   few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
@@ -76,7 +76,7 @@ export const MONSTERS_C16B = {
   // ── ボス「ドロドン」（主の 広間）──
   [C16B_DORODON]: {
     name: 'ドロドン', lv: 167, hp: 54000, mp: 9999, str: 2940, def: 600, agi: 320, mag: 1600, exp: 156000, gold: 50500,
-    speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.54, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
+    speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.47, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c16b_red_shell', 'star_iron'], medal: C16BC_MEDAL[C16B_DORODON] }, resist: RES({}), c16bc: DORODON,
     actions: [{ w: 3, id: 'm16k_sit' }, { w: 2, id: 'm16k_rock', cond: 'notRecent:m16k_rock' }, { w: 1, id: 'm16k_sigh', cond: 'notRecent:m16k_sigh' }],
     desc: 'よう岩ガメの主。背中でよう岩が固まって、固まって、もう何十年も立てずにいる。おこっているのではない。ただ、とても重い。',

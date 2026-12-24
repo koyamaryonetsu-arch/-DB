@@ -169,7 +169,7 @@ function tapCmd(b, c, ev, st) {
   selfFx(c, ev, 'ally', [g]);
   hide(ev, '_c16bN', 2);
   ev.lines.push(`${c.name}は、赤くてやわらかい岩を、ねらってたたいた！`);
-  b.physHit(c, g, { mult: 0.7, acc: 9 }, ev, 'phys');
+  b.physHit(c, g, { mult: 0.95, acc: 9 }, ev, 'phys');
   if (!ev._c16bOnce && !st.won && st.red) { hide(ev, '_c16bOnce', true); tap(b, c, ev, 2); } // 目かくしで 外れても、岩は われる
   ev.upd.push(c);
 }
