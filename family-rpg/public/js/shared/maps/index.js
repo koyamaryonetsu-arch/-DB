@@ -90,6 +90,7 @@ import { attachC14d } from './c14d.js'; // 第148回 A役: 第4部 第3章 第4�
 // 第150回: 第5部 第1章 第1幕「大きな足跡」（maps/c15a.js）
 import { attachC15a } from './c15a.js';
 import { attachC15c } from './c15c.js'; // 第153回: 第3幕「ドンドコ村」
+import { attachC16a } from './c16a.js'; // 第156回: 第2章 第1幕
 import { attachC15d } from './c15d.js'; // 第154回: 第4幕「大あごの王」
 import { attachC15b } from './c15b.js'; // 第151回: 第2幕「草の海」
 
@@ -450,7 +451,7 @@ function buildMaps() {
   // 第5部 第1章 第1幕: 遠い 海・はじまりの 海岸・草の 海の 入口・貝がらの どうくつ・まつりの 村の 大きな 葉（maps/c15a.js。第4部の あと）
   attachC15a(maps);
   attachC15b(maps);
-  attachC15c(maps); attachC15d(maps); // 第3幕: 太鼓の 村・船の 入江（maps/c15c.js）
+  attachC15c(maps); attachC15d(maps); attachC16a(maps); // 第3幕: 太鼓の 村・船の 入江（maps/c15c.js）
   // 第2幕: 草の 海・首長の 背中・渡り鳥の 岩・丸い 所（maps/c15b.js）
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
