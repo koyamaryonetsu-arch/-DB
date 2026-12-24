@@ -87,19 +87,26 @@ function caveFloor(x, hor, n) {
 }
 // 谷を 歩いて いる 時の、遠くの 山 2つ（画面の 上から おりて くる。山の すそは かすみと 森の むこう）: 地図の far16: [y0, y1] … y0 より 北へ 行くほど 見えて きて、y1 で ぜんぶ。役者 'far16' が いる 間は いつでも
 const far = [null, null];
+// 第2章 第4幕（第158回）: 2つの 心ぞうが そろった あと。赤い 山から 白い 湯気、青い 山に 虹（役者 far16bow が いる 間）
+function steamBow(x, n) {
+  steam(x, [[70, 26, 9, 1.2], [65, 18, 11], [73, 11, 12], [66, 4, 13], [76, -2, 13]], n ? 0.6 : 0.95);
+  x.save(); x.lineWidth = 1.9;
+  ['255,110,110', '255,176,84', '255,232,110', '132,220,132', '110,190,255', '128,140,240', '196,130,236'].forEach((c, i) => { const g = x.createLinearGradient(0, 78, 0, 30); g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.45, `rgba(${c},${n ? 0.5 : 0.8})`); x.strokeStyle = g; x.beginPath(); x.arc(188, 78, 58 - i * 1.8, Math.PI, Math.PI * 2); x.stroke(); });
+  x.restore();
+}
 export function drawFar16(f, g, W, H, P) { // P … せかい → 画面（人の 頭より 下へは かからない ように する）
   const q = f.map?.far16, on = f.actors?.has?.('far16'); if (!q && !on) return;
   const u = on ? 1 : Math.max(0, Math.min(1, (q[0] - f.me.y) / (q[0] - q[1]))), k = u * u * (3 - 2 * u); if (k < 0.02) return;
-  const n = (f.game?.sky?.darkness?.() || 0) > 0.5 ? 1 : 0, Z = 3;
-  if (!far[n]) {
-    const c = (far[n] = document.createElement('canvas')); c.width = BW * Z; c.height = 96 * Z; const x = c.getContext('2d'); x.scale(Z, Z); backdrop(x, 88, !!n);
+  const n = (f.game?.sky?.darkness?.() || 0) > 0.5 ? 1 : 0, bow = f.actors?.has?.('far16bow') ? 2 : 0, Z = 3;
+  if (!far[n + bow]) {
+    const c = (far[n + bow] = document.createElement('canvas')); c.width = BW * Z; c.height = 96 * Z; const x = c.getContext('2d'); x.scale(Z, Z); backdrop(x, 88, !!n); if (bow) steamBow(x, !!n);
     // 山の すそは 地平線の かすみに 消える。その 手前に、森の 頭が ならぶ ＝ 山は いつも 木の むこう（下の 地面には かからない）
     const hz = x.createLinearGradient(0, 40, 0, 74), hc = n ? '92,104,160' : '240,246,248'; hz.addColorStop(0, `rgba(${hc},0)`); hz.addColorStop(0.75, `rgba(${hc},0.92)`); hz.addColorStop(1, `rgba(${hc},1)`); x.fillStyle = hz; x.fillRect(0, 40, BW, 60);
     const mixh = (a, l, r) => { const u = Math.max(0, Math.min(1, (a - 104) / 48)), v = (q) => [1, 3, 5].map((k) => parseInt(q.slice(k, k + 2), 16)), A = v(l), B = v(r); return `rgb(${A.map((q, k) => Math.round(q + (B[k] - q) * u)).join()})`; };
     for (const [y, r, st, L] of [[75, 6, 7, n ? ['#3c5c7c', '#5c74ac'] : ['#a8d0b4', '#cfe0f0']], [81, 7, 9, n ? ['#2c5464', '#4c649c'] : ['#7cc08c', '#b4d0e8']], [88, 8, 11, n ? ['#1e4c50', '#6c84bc'] : ['#54ac58', '#e0ecf8']]]) for (let a = -4; a < BW + 8; a += st) { const k = r * (0.75 + rnd(a + y, 15.1) * 0.6), Y = y + rnd(a + y, 16.3) * 2, c0 = mixh(a, ...L); if (a > 150 && rnd(a, 17.7) > 0.4) poly(x, [[a - k * 0.8, y + 8], [a, Y - k * 1.5], [a + k * 0.8, y + 8]], c0); else oval(x, a, Y, k, k * 0.9, c0); x.fillStyle = c0; x.fillRect(a - st, y + 2, st * 2, 12); }
     x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, 89, 0, 96); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, 89, BW, 8);
   }
-  const s = Math.max(W / 210, H * 0.4 / 94), w = BW * s, h = 96 * s, a = g.globalAlpha, was = g.imageSmoothingEnabled; g.globalAlpha = Math.min(1, k * 5); g.imageSmoothingEnabled = true; g.drawImage(far[n], (W - w) / 2 + (f.map.half ? Math.max(-1, Math.min(1, (f.map.half.x - f.me.x) / 30)) * (w - W) / 2 : 0), Math.min(0, Math.min(H * 0.4, P(f.me.x, f.me.y).y - 34) - h) - (1 - k) * h, w, h); g.globalAlpha = a; g.imageSmoothingEnabled = was;
+  const s = Math.max(W / 210, H * 0.4 / 94), w = BW * s, h = 96 * s, a = g.globalAlpha, was = g.imageSmoothingEnabled; g.globalAlpha = Math.min(1, k * 5); g.imageSmoothingEnabled = true; g.drawImage(far[n + bow], (W - w) / 2 + (f.map.half ? Math.max(-1, Math.min(1, (f.map.half.x - f.me.x) / 30)) * (w - W) / 2 : 0), Math.min(0, Math.min(H * 0.4, P(f.me.x, f.me.y).y - 34) - h) - (1 - k) * h, w, h); g.globalAlpha = a; g.imageSmoothingEnabled = was;
 }
 export function drawC16aBg(x, d, hor) { ({ c16a_valley: drawValley, c16a_cave: drawCave })[d.deco](x, hor, !!d.night); }
 export function drawC16aFloorBg(x, d, hor) { ({ c16a_valley: valleyFloor, c16a_cave: caveFloor })[d.deco](x, hor, !!d.night); }

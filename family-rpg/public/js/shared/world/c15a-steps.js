@@ -9,9 +9,9 @@ import { footfalls, herdNow } from '../c15-herd.js';
 import { partyOf } from './party.js';
 
 // 相棒の 大きさ（幕ごとに 大きく なる。第151回: 第2幕は ひざの 高さ・第153回: 第3幕は 肩の 高さ）
-export const buddyStage = (flags) => (flags?.c15d_start ? 4 : flags?.c15c_start ? 3 : flags?.c15b_start ? 2 : flags?.[C15A.hatch] ? 1 : 0);
+export const buddyStage = (flags) => (flags?.c16d_side ? 5 : flags?.c15d_start ? 4 : flags?.c15c_start ? 3 : flags?.c15b_start ? 2 : flags?.[C15A.hatch] ? 1 : 0);
 
-// その 人の そばを、相棒が 歩いて いるか（大きさ 1〜4。いなければ 0）
+// その 人の そばを、相棒が 歩いて いるか（大きさ 1〜5。いなければ 0）
 export function buddyAt(world, s) {
   if (!s?.inWorld || !MAPS[s.map]?.c15 || s.flying) return 0;
   const p = partyOf(world, s);

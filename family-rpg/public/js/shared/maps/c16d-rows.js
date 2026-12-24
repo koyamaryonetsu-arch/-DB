@@ -1,6 +1,6 @@
 // 第5部 第2章 第4幕「燃える氷」（第158回）の マップの 形（maps/c16d.js が 読む）※ ネタバレ注意（docs/plan-part5-ch2.md）
 //   # がけ / % かべ / g 森の 土 / m 光る こけ / p こけの 道（2マス いじょう）/ 1 赤い 根・2 青い 根・3 より合った 根（はば5）/ h 広間の 床 / f 水晶の かけらの 床 / e 光の 下の 床 / w 暗い 水
-//   S 大きな きのこ / s 小さな きのこ / F しだ / b 光る つりがね草 / r 岩 / M 赤い 水晶 / B 青い 水晶 / t 2色の 水晶 / P 根の 柱 / l きのこの 灯り / o 打つ 石 / i 立て札 / H 心ぞう（よこ5・たて2の 下の まん中）/ G とびら（よこ3の まん中）/ . 足もと
+//   S 大きな きのこ / s 小さな きのこ / F しだ / b 光る つりがね草 / r 岩 / M 赤い 水晶 / B 青い 水晶 / t 2色の 水晶 / P 根の 柱 / l きのこの 灯り / o 打つ 石 / H 心ぞう（よこ5・たて2の 下の まん中）/ G とびら（よこ3の まん中）/ . 足もと
 import { grid, toRows, fill, put, disc, rnd, road } from './c16b-rows.js';
 const mirror = (g) => { const W = g[0].length; for (const r of g) for (let x = 0; x < (W - 1) / 2; x++) r[W - 1 - x] = r[x] === '1' ? '2' : r[x] === 'M' ? 'B' : r[x]; };
 
@@ -31,7 +31,7 @@ export const SWAMP16D = { y0: 36, y1: 45, cells: road([20, 36], [20, 38], [27, 3
 export const FOREST_POS16D = {
   north: [27, 28, 29, 30].map((x) => ({ x, y: 0 })), arrive: { x: 28, y: 3 }, scene: { x: 7, y: 9, w: 44, h: 1 }, stand: { x: 28, y: 11 },
   swampScene: { x: 3, y: 32, w: 52, h: 1 }, darkScene: { x: 3, y: 48, w: 52, h: 1 }, darkStand: { x: 24, y: 49 },
-  mouse: { x: 33, y: 13 },
+  mouse: { x: 33, y: 13 }, nap: { x: 27, y: 49 },
   east: [58, 59, 60].map((y) => ({ x: 57, y })), eastIn: { x: 54, y: 59 },
 };
 export const FOREST_CHESTS16D = [[9, 14], [50, 24], [8, 62]];
@@ -52,7 +52,7 @@ export const FOREST_ROWS16D = (() => {
     if (!'gm'.includes(g[y][x]) || !free(x, y) || quiet.some(([a, b, u, v]) => Math.abs(x - a) <= u && Math.abs(y - b) <= v)) continue;
     const r = rnd(x, y); if (r < 5 && (x + y) % 2) g[y][x] = 'S'; else if (r < 9) g[y][x] = 's'; else if (r > 91) g[y][x] = 'F'; else if (r > 87) g[y][x] = 'b'; else if (r === 50 || r === 51) g[y][x] = 'r';
   }
-  put(g, LAMPS16D.map((q) => [q.x, q.y]), 'l'); put(g, [[25, 34]], 'i'); fill(g, 28, 0, 29, 1, 'p');
+  put(g, LAMPS16D.map((q) => [q.x, q.y]), 'l'); fill(g, 28, 0, 29, 1, 'p');
   return toRows(g);
 })();
 
@@ -83,3 +83,5 @@ export const DOOR_ROWS16D = (() => {
   put(g, [[7, 14], [24, 15], [8, 22]], 's', ['g']); put(g, [[23, 22], [6, 18]], 'F', ['g']); put(g, [[24, 19], [9, 11]], 'b', ['g']); put(g, [[6, 16], [25, 17]], 'S', ['g']);
   return toRows(g);
 })();
+
+export const VALLEY_POS16D = { stand: { x: 36, y: 24 }, scene: { x: 29, y: 20, w: 14, h: 11 } }; // 谷で 2つの 山を 見る 所

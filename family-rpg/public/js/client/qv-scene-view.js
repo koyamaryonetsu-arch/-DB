@@ -8,6 +8,7 @@ import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
 import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
+import { ring16, runLight16, step16Sprite } from './render/c16d-steps.js'; // 第158回: 太鼓の 光の 輪・暗い 沢の 足跡
 import { flowObjs14c } from './c14c-view.js'; // 第147回 A役: 水路の 水
 
 // .beat … 目もりに 合わせて 押す 遊び（太鼓・まとあて）: 文が 短くても 帯を 細く しない・目もりは 太く
@@ -59,6 +60,8 @@ export function noteQs(f, qs) {
     if (n <= v.last) continue;
     v.last = n;
     if (name.startsWith('shake:')) { f.shakeT = Math.max(f.shakeT || 0, Number(name.slice(6)) || 0); continue; } // 地面が ゆれる（第151回）
+    if (name.startsWith('ring16:')) { const [, ms, c, l] = name.split(':'); if (!f.game.battle) ring16(f, l.split(';').map((q) => q.split(',').map(Number)), c, Number(ms)); continue; } // 第158回
+    if (name.startsWith('run16:')) { const [, a, b, c] = name.split(':'); if (!f.game.battle) runLight16(f, a.split(',').map(Number), b.split(',').map(Number), c); continue; }
     if (name.includes('@')) { const [a, sid] = name.split('@'); if (sid !== f.game.sid) playQs(f.game.audio, a); continue; } // 自分の 音は もう 鳴らした
     playQs(f.game.audio, name);
   }
@@ -175,8 +178,8 @@ function holder(f, o) {
   const p = o.on === f.game.sid ? f.me : f.others.get(o.on);
   return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
-const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
-const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || o.s === 'c14dx_ring'; // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const spr = (f, o) => (o.s.startsWith('step16:') ? step16Sprite(o.s, o.d) : npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2));
+const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || o.s === 'c14dx_ring' || o.s.startsWith('step16:'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）

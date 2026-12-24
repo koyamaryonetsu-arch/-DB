@@ -7,13 +7,13 @@ import { CLOTH_COLORS } from '../../shared/data/looks.js';
 import { makeCanvas } from './pixel.js';
 
 export const LIFE = 90000, FADE = 6000, EACH = 70, MAX = 320, GAP = 0.6, SHAPES = 4;
-const TS = 16, Z = 32, cl = (v) => Math.max(0, Math.min(1, v)), DOT = 4;
+const TS = 16, Z = 32, cl = (v) => Math.max(0, Math.min(1, v)), DOT = 4, RING = 5;
 const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 // 服の 色 → 光の 色: いちばん 強い 色を 255 まで 上げ、白を 少し まぜる（むらさきや 青も くらい 床で 見える）
 export function stepColor(i) { const c = rgb(CLOTH_COLORS[i] || CLOTH_COLORS[0]), m = Math.max(...c); return c.map((v) => Math.round(v / m * 255 * 0.8 + 51)); }
 const RUN = { red: [255, 132, 112], blue: [112, 208, 255] };
 
-// ───── 形（上が つま先。1まい 32×32 を よこに 5つ） ─────
+// ───── 形（上が つま先。1まい 32×32 を よこに 6つ） ─────
 const inside = [
   (x, y) => Math.hypot(x / 0.5, (y + 0.34) / 0.56) < 1 || Math.hypot(x / 0.36, (y - 0.62) / 0.28) < 1, // まるい つま先 と かかと
   (x, y) => (y < 0.16 && y > -0.96 && Math.abs(x) < 0.5 * Math.min(1, (y + 0.96) / 0.6)) || (Math.abs(x) < 0.17 && Math.abs(y - 0.66) < 0.2), // とがった つま先 と 四角い 小さな かかと
@@ -23,10 +23,11 @@ const inside = [
 let sheet = null;
 export function stepSheet() { // 白い 形 ＋ まわりの ぼんやりした 光
   if (sheet) return sheet;
-  sheet = makeCanvas(Z * (SHAPES + 1), Z); const g = sheet.getContext('2d'), im = g.createImageData(sheet.width, Z), G = 12;
-  for (let k = 0; k <= SHAPES; k++) for (let y = 0; y < Z; y++) for (let x = 0; x < Z; x++) {
+  sheet = makeCanvas(Z * (SHAPES + 2), Z); const g = sheet.getContext('2d'), im = g.createImageData(sheet.width, Z), G = 12;
+  for (let k = 0; k <= RING; k++) for (let y = 0; y < Z; y++) for (let x = 0; x < Z; x++) {
     const i = (y * sheet.width + k * Z + x) * 4, u = (x + 0.5 - Z / 2) / G, v = (y + 0.5 - Z / 2) / G; let a, w;
     if (k === DOT) { const r = Math.hypot(u, v); w = cl(1.5 - r * 2.2); a = Math.max(w, 0.7 * cl(1.25 - r) ** 2); }
+    else if (k === RING) { const r = Math.abs(Math.hypot(u, v) - 1.08); w = 0.5 * cl(1 - r * 12); a = Math.max(cl(1.5 - r * 14), 0.4 * cl(1 - r * 4.5) ** 2); } // 太鼓の 打つ 時を 知らせる 輪
     else if (inside[k](u, v)) { a = 0.96; w = inside[k](u - 0.14, v - 0.14) && inside[k](u + 0.14, v + 0.14) ? 0.55 : 0; }
     else { let d = 9; for (let q = -5; q <= 5; q++) for (let p = -5; p <= 5; p++) if (inside[k](u + p / G, v + q / G)) d = Math.min(d, Math.hypot(p, q)); a = d < 6 ? 0.42 * (1 - d / 6) ** 1.4 : 0; w = 0; }
     im.data[i] = w * 255; im.data[i + 1] = 0; im.data[i + 2] = 0; im.data[i + 3] = a * 255; // 赤 … 白く する 量
@@ -54,10 +55,20 @@ export function stepC16d(f) { // 毎コマ 1回（field.js の render の はじ
 }
 export const stepAlpha = (q, T) => cl((T - q.t) / 260) * cl((LIFE - T + q.t) / FADE);
 export function runLight16(f, from, to, color, dur = 1100) { (f.runs16 ||= []).push({ from, to, c: RUN[color] || RUN.red, t: f.time, dur }); if (f.runs16.length > 8) f.runs16.shift(); }
+// 光の 輪（第158回 物語の 係）: 打つ 石の まわりで、大きな 輪が dur ミリ秒で 小さく なって、ちょうど 打つ 時に 石に かさなる（ゆっくり あらわれて、ふっと 消える。点めつは しない）
+export function ring16(f, at, color, dur = 620) { const L = (f.runs16 ||= []); L.push({ ring: at, c: RUN[color] || RUN.red, t: f.time, dur }); if (L.length > 12) L.shift(); }
+// 暗い 沢の「光る 足跡」（サーバーの 場面の 物。'step16:形'）
+const STEP_COL = [[255, 176, 150], [150, 214, 255], [255, 232, 140], [214, 176, 255], [180, 255, 220]], stepCv = new Map();
+export function step16Sprite(name, dir) {
+  const id = `${name}|${dir}`; if (stepCv.has(id)) return stepCv.get(id); const k = Number(name.slice(7)) || 0, cv = makeCanvas(Z, Z), g = cv.getContext('2d'), a = { up: 0, right: 1, down: 2, left: 3 }[dir] || 0, s = tinted(Math.min(k, DOT), STEP_COL[k] || STEP_COL[4]);
+  g.translate(Z / 2, Z / 2); g.rotate(a * Math.PI / 2); if (k === DOT) g.drawImage(s, -Z / 4, -Z / 4, Z / 2, Z / 2); else for (const q of [-1, 1]) g.drawImage(s, q * 7 - 9, q * 5 - 9, 18, 18);
+  cv.res = 2; stepCv.set(id, cv); return cv;
+}
 // いま かく 物の ならび: [{ x, y, a, k, c, al, s（大きさ。マス） }]
 export function stepList(f) {
   const T = f.time, L = (f.stepMem16?.list || []).map((q) => ({ x: q.x, y: q.y, a: q.a, k: q.k, c: q.c, al: stepAlpha(q, T), s: 1.04 }));
-  for (const r of f.runs16 || []) for (let i = 0; i < 5; i++) { const u = (T - r.t) / r.dur - i * 0.05; if (u < 0 || u > 1) continue; const e = u * u * (3 - 2 * u); L.push({ x: r.from[0] + (r.to[0] - r.from[0]) * e, y: r.from[1] + (r.to[1] - r.from[1]) * e, a: 0, k: DOT, c: r.c, al: (1 - i * 0.17) * cl(u * 6) * cl((1 - u) * 6), s: 1.15 - i * 0.13 }); }
+  for (const r of f.runs16 || []) if (r.ring) { const u = (T - r.t) / r.dur; if (u >= 0 && u < 1.25) for (const [x, y] of r.ring) L.push({ x, y, a: 0, k: RING, c: r.c, al: 0.95 * cl(u * 3) * cl((1.25 - u) * 5), s: 1.5 + 2.6 * Math.max(0, 1 - u) }); }
+  for (const r of f.runs16 || []) if (!r.ring) for (let i = 0; i < 5; i++) { const u = (T - r.t) / r.dur - i * 0.05; if (u < 0 || u > 1) continue; const e = u * u * (3 - 2 * u); L.push({ x: r.from[0] + (r.to[0] - r.from[0]) * e, y: r.from[1] + (r.to[1] - r.from[1]) * e, a: 0, k: DOT, c: r.c, al: (1 - i * 0.17) * cl(u * 6) * cl((1 - u) * 6), s: 1.15 - i * 0.13 }); }
   return L.slice(-MAX);
 }
 
@@ -86,7 +97,7 @@ export class Steps3D {
     this.mesh = new T3.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 2; scene.add(this.mesh);
   }
   update(f, floorAt) {
-    const L = stepList(f), P = this.geo.attributes.position, U = this.geo.attributes.uv, C = this.geo.attributes.aCol, n = SHAPES + 1; this.mesh.visible = L.length > 0; this.geo.setDrawRange(0, L.length * 6); if (!L.length) return;
+    const L = stepList(f), P = this.geo.attributes.position, U = this.geo.attributes.uv, C = this.geo.attributes.aCol, n = SHAPES + 2; this.mesh.visible = L.length > 0; this.geo.setDrawRange(0, L.length * 6); if (!L.length) return;
     L.forEach((q, i) => { const y = (floorAt?.(q.x, q.y) || 0) + 0.035, c = Math.cos(q.a), s = Math.sin(q.a), h = q.s / 2; for (let j = 0; j < 4; j++) { const u = j & 1, v = j >> 1, a = (u ? h : -h), b = (v ? h : -h); P.setXYZ(i * 4 + j, q.x + a * c - b * s, y, q.y + a * s + b * c); U.setXY(i * 4 + j, (q.k + (u ? 0.98 : 0.02)) / n, 1 - v); C.setXYZW(i * 4 + j, q.c[0] / 255, q.c[1] / 255, q.c[2] / 255, q.al); } }); for (const a of [P, U, C]) a.needsUpdate = true;
   }
   dispose() { this.scene.remove(this.mesh); this.geo.dispose(); this.mat.dispose(); this.tx.dispose(); }
