@@ -2921,3 +2921,12 @@
 **前の 所は かわらない**: 閉じた 時も 開けた 時も、前から ある 魔物・品・仲間・技・宝の地図の 強さ・ひみつのダンジョンは 前と 同じ（配合の 候補に 新しい 魔物が まざるのは 開けた 時だけ）。開けると `storyTopLv` は 148 → 150
 
 **直した テスト（B）**: `part4-base`・`monsters-r23`・`loot`・`forge`（金の卵は 戦いの ごほうび）・`gear-kits-r135`・`nushi-r139`・`exp-catchup-r135`（2レベルだけの 短い 幕なので、ふえる 戦いが 15回 までなら よい … 25回 → 39回）・`ch5-final-battle`〜`ch8-step56-b`（「その ころ いちばん 強い」から 豆の木の 品を のぞく）・`c14a-hidden-r141`。どれも 旗を 閉じても 開けても 通る（`c14b-hidden` の「今の 旗」だけは 開けた 時に 直す）
+
+### 実装メモ（第3章 第3幕 C班 … 絵。第147回・2026-12-24）
+- **ほしがり 4**: `render/mon-fine-c14c-boss.js`。`c14c_hw`・`_hb`・`_hl`・`_hf` と、それぞれの `~weak`。わくは どれも 68×78。もとは 第2章の `c13d_shadow` と おなじ 形
+- **魔物 4**: `render/mon-fine-c14c.js`。わく: `c14c_m_water` 38×34・`_m_bread` 36×28・`_m_lamp` 36×36・`_m_wind` 38×40。古い 絵の 代わりは `render/c14c-art.js`
+- **人**: `render/c14c-npc-art.js`。今の 王の こまかい 絵 `c14c_king_water/_bread/_lamp/_wind`（気もち と `_face…` も）。子どもの 顔に もどる `_kodomo` は、第2章の 名前でも 出る（`c12c_king_kodomo`・`c12c_king_face_kodomo` など）。小さな 光 `c14c_light_1`〜`4`、食卓の 小物 `c14c_item_water/_bread/_lamp/_wind`
+- **同じ くせ**: 水＝寝ぐせ・実り＝ほっぺの パンくず 3つ・明かり＝両手で 大事に 持つ・風＝マントが 裏返し（ぬい目と しるしの 布）。`~weak`・今の 王の `_kodomo`・第2幕の 子ども `c14b_king_*` の 3つで そろえた（子どもの 絵にも 足した）
+- **タイル 1141〜1171**: `render/tiles-c14c.js`（`C14C_W_`・`_B_`・`_L_`・`_I_`・`HATCH`・`KTABLE_NW〜SE`）。水路の 底と 流れは 道より 低い（−0.3／−0.22）。風車は 幅 5マス・高さ 6マス（1マスに 置く）。立てた 絵は 2.5D では うごかない（回る 風車・ともった 街灯は 絵の ちがいだけ。光は `nightGlow` で）
+- **戦いの 背景**: `render/c14c-bg.js`（`c14c_water`・`_bread`・`_lamp`・`_wind` と `…_night`）
+- テスト: `test/c14c-art.test.js`。`test/ch9-base.test.js` の タイルの わくは 1240 まで

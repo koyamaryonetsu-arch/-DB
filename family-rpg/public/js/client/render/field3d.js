@@ -26,6 +26,7 @@ import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
 import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
+import { C14C_SIDES } from './tiles-c14c.js';
 import { c14dVariant, C14D_SIDES } from './tiles-c14d.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
@@ -508,7 +509,7 @@ export class Field3D {
           else quad(g, [x, hh, y], [x, hh, y + 1], [x + 1, hh, y + 1], [x + 1, hh, y], uvOf(floorKey(x, y, id)), [ao(x, y), ao(x, y + 1), ao(x + 1, y + 1), ao(x + 1, y)]);
           // よこの め（水路の となりは 水路の 岸の 石）
           const sideName = SIDE_OF[id] || (troughNear(x, y) ? 'canal_side' : dungeon ? 'cave_side' : 'shore_side');
-          sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(C14B_SIDES.has(id) || C14D_SIDES.has(id) ? ['t', id, 0, 2] : ['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
+          sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(C14B_SIDES.has(id) || C14C_SIDES.has(id) || C14D_SIDES.has(id) ? ['t', id, 0, 2] : ['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
           if (id === T.C8C_CHAIN) climbs.push([x, y]);
           else if (PROP_TILES.has(id) && !roomHides(map, id)) {
             const c = propCanvas(id);
