@@ -14,14 +14,14 @@ export const ENCOUNTERS_C15C = {
   ],
   // 滝と 滝の うら
   [C15C_TABLE.fall]: [
-    { w: 4, group: [['c15c_otter', 1, 1]] },
-    { w: 4, group: [['c15c_toucan', 1, 2]] },
+    { w: 3, group: [['c15c_otter', 1, 1]] },
+    { w: 5, group: [['c15c_toucan', 1, 2]] },
     { w: 2, group: [['c15c_frog', 1, 1], ['c15c_toucan', 1, 1]] },
   ],
   // 船団の 入江（夜）
   [C15C_TABLE.cove]: [
-    { w: 4, group: [['c15c_otter', 1, 1]] },
-    { w: 4, group: [['c15c_toucan', 1, 2]] },
+    { w: 3, group: [['c15c_otter', 1, 1]] },
+    { w: 5, group: [['c15c_toucan', 1, 2]] },
     { w: 2, group: [['c15c_vine', 1, 1], ['c15c_otter', 1, 1]] },
   ],
 };
