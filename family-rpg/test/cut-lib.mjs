@@ -30,7 +30,7 @@ ScriptRun.prototype.runSteps = async function (steps) {
 };
 
 // ───── 今の ようすの 短い しるし ─────
-const TIMER = /^(t|a|lt|ltAt|step|x|y|vx|vy|hx|hy|sec|ms|at|now|wait|roll|nt|beat|.*(T|At|Ms))$/;
+const TIMER = /^(t|a|b|i|pair|cx|lt|ltAt|step|x|y|vx|vy|hx|hy|sec|ms|at|now|wait|roll|nt|beat|.*(T|At|Ms))$/;
 function shape(st) {
   const out = [];
   for (const [k, v] of Object.entries(st || {})) {
