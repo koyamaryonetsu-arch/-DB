@@ -57,7 +57,7 @@ const YU = {
   flow: (g) => (has(g.os.char, C16A_MARK.dig) ? { yu: yuOf(g.st.R, g.st.B), r: g.st.r, b: g.st.b } : null),
   tag(g, s) {
     const st = g.st; if (!has(g.os.char, C16A_MARK.dig)) { const d = AT.find((q) => !st.dug.has(q.k) && dist(q, s) < 3.2); return d ? [d.x, d.y - 1, '温かい地面'] : null; }
-    const w = nearWeir(s); return w ? [W[w].x, W[w].y - 1.9, w === 'r' ? '赤い川のせき（熱い）' : '青い川のせき（冷たい）'] : null;
+    const w = nearWeir(s); return w ? [W[w].x, W[w].y + 1.6, w === 'r' ? '赤い川のせき（熱い）' : '青い川のせき（冷たい）'] : null;
   },
   hud(g, k, s) {
     if (!s) return {};
