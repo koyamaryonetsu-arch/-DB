@@ -61,7 +61,7 @@ export function passTable(side, o) {
     objs(g, k) {
       const w = k.world, st = g.st, out = onTable16(w, side).slice(0, 3).map((e, i) => ({ id: `it${e.i}`, s: ART[e.k], x: T.x + [0, -0.42, 0.42][i], y: T.y + 0.3 - i * 0.02, z: 0.72 }));
       for (const s of k.parts) { const h = inHand16(w, s); if (h) out.push({ id: `h${s.id}`, s: ART[h.k], x: s.x, y: s.y, z: 1.7, on: s.id }); }
-      if (st.walk) { const t = st.walk.t, u = t < WALK ? t / WALK : Math.max(0, 1 - (t - WALK * 1.2) / WALK), x = o.from.x + (T.x + o.side - o.from.x) * Math.min(1, u), y = o.from.y + (T.y + 0.8 - o.from.y) * Math.min(1, u); out.push({ id: 'bd', s: 'c15_buddy_4', x, y, d: (t < WALK) === (T.x > o.from.x) ? 'right' : 'left' }); if (t < WALK) out.push({ id: 'bi', s: ART[SIDE16[side].gets], x, y, z: 1.9 }); }
+      if (st.walk) { const t = st.walk.t, u = t < WALK ? t / WALK : Math.max(0, 1 - (t - WALK * 1.2) / WALK), x = o.from.x + (T.x + o.side - o.from.x) * Math.min(1, u), y = o.from.y + (T.y + 0.8 - o.from.y) * Math.min(1, u); out.push({ id: `bd${g.os.id}`, s: 'c15_buddy_4', x, y, d: (t < WALK) === (T.x > o.from.x) ? 'right' : 'left' }); if (t < WALK) out.push({ id: 'bi', s: ART[SIDE16[side].gets], x, y, z: 1.9 }); }
       return out;
     },
     tag(g, s) {
@@ -77,7 +77,7 @@ export function passTable(side, o) {
       if (onTable16(w, side).length) return { t: `${get.name}が、届いている`, s: nearT(s, SEE) ? '調べて、受け取ろう' : `${arrowTo(s, T)}　渡し台へ` };
       if (!nearT(s, SEE + 5)) return {};
       const max = has(g, o.sent) ? WAIT16.sent : WAIT16.idle;
-      return { t: '{buddy}が、となりの山から運んでいる', g: st.walk ? 1 : Math.min(1, st.wait / max), c: '#8ae0a0', s: '少し、待っていよう' };
+      return { t: '{buddy}が、荷物を運んでいる', g: st.walk ? 1 : Math.min(1, st.wait / max), c: '#8ae0a0', s: '少し、待っていよう' };
     },
   };
 }
