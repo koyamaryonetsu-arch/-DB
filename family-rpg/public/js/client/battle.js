@@ -23,6 +23,7 @@ import { affinityOf, attackReach, spellSealed, SEALED_REASON, familyFight } from
 // 合体技（2人・3人・4人）の コマンド・さそい・えんしゅつ（battle-dual.js）
 import { C14D_CMD } from './battle-c14d.js';
 import { C15D_RAISE } from './battle-c15d.js'; // 第154回: 骨を立てる
+import { C16A_OKE } from './battle-c16a.js'; // 第156回: 湯おけ
 import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js';
 import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js';
 import { myDualOptions, dualMenu, showInvite, askingName, waitText, onDualWait, onDualWaitEnd, onDualHold, onDualAnswer, onDualBreak, dualPre, dualFx } from './battle-dual.js';
@@ -842,7 +843,7 @@ export class BattleScene {
     // 第2部 第8章 第4幕: ソリトゥスに「よびかける」・「千年の約束」・一騎うちの「おうえん」（いちばん 上。battle-c8r.js）
     const c8r = c8rCmdItems(this, a);
     if (c8r.items.length) items.unshift(...c8r.items);
-    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C15D_RAISE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）が ある 時は はじめから そこ
+    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C16A_OKE || items[0]?.value === C15D_RAISE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）・「湯おけ」（第156回）が ある 時は はじめから そこ
     this.showMenu(items, (it) => {
       rememberCmd(a, it.value);
       switch (it.value) {
@@ -861,7 +862,7 @@ export class BattleScene {
         case 'wagon': return battleSwapMenu(this);
         case 'tactics': return battlePadMenu(this);
         case 'reach': return earthReachPick(this, a);
-        case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c15bvoice': case 'c15bhop': case 'c15cknock': case 'c15csing': case 'c15chit': case 'c15cparry': case 'c15dback': case 'c15draise': case 'c10bring': case 'c10cmove': case 'c14dshare': return c8rCmdPick(this, a, it.value);
+        case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c15bvoice': case 'c15bhop': case 'c15cknock': case 'c15csing': case 'c15chit': case 'c15cparry': case 'c15dback': case 'c15draise': case 'c16aoke': case 'c10bring': case 'c10cmove': case 'c14dshare': return c8rCmdPick(this, a, it.value);
         default: return finalCmdPick(this, a, it.value);
       }
     }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value));
@@ -1743,7 +1744,7 @@ export class BattleScene {
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
-    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.fxAs === 'm16n_okehot' ? ev.fxAs : ev.ability, ev.sub) : null; // 湯おけの 湯（第156回。水と ちがう 絵）
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
     // （第146回: ガリガンに しかられた 時は、味方の 番でも ガリガンの 絵。shared/battle-c14b.js の scoldBlock）
@@ -2438,7 +2439,7 @@ export class BattleScene {
 
   // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
   oldSprite(c, frame) {
-    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : battleArt(c.species); // 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
+    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : (c.c16aKind && monState(c)?.sp) || battleArt(c.species); // ノボセの 熱い・冷たい・いい湯かげん（第156回）も。 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
     // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
     if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
     if (monsterDrawn(sp, frame)) return monsterCanvas(sp, frame);
@@ -2456,7 +2457,7 @@ export class BattleScene {
       const frame0 = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
       // 鏡のうつし身（パーティーの 人の 絵）・水のろう（中の 人）は battle-temple.js
       // 絵が かわって いる 魔物（まくの 色・おこった・デカ〜）の こまかい 絵（battle-mon-state.js）。まだの 間は ふだんの こまかい 絵
-      const st = this.monOn ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
+      const st = this.monOn || (c.c16aKind && this.monAll) ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
       if (big) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: big, iw: w0 * st.k, ih: h0 * st.k, over: MONS.over(st.sp) }; }
       if (st && !this.monAll && this.time < 700) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: null, iw: w0 * st.k, ih: h0 * st.k, over: null }; }
       const own = templeSprite(c, frame0, this.time) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);

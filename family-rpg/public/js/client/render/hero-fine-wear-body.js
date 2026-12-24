@@ -192,7 +192,7 @@ function armGi(cv, A, P, C, upper, z) {
 }
 // ひろい そで（はかま・羽織）: 手首から たれる ふくろ。うらの 色が そでぐちに 見える
 function armWide(cv, A, P, C, upper, z) {
-  const m = C.sleeve || C.m, s = P.side ? -P.facing : A.s, tex = C.sleeveTex ? C.sleeveTex(cv.k) : null;
+  const s = P.side ? -P.facing : A.s, m = (C.sleeve2 && !P.side && (P.back ? s : -s) > 0 && C.sleeve2) || C.sleeve || C.m, tex = C.sleeveTex ? C.sleeveTex(cv.k) : null;
   const w = C.sleeveW || 1;
   cv.part({ ol: 'line' });
   const id = cv.cur;

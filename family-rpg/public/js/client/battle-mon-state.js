@@ -41,6 +41,9 @@ export function monState(c) {
   // 第5部 第1章 第4幕: カゲバシリの長「c15d_pack~call」・「~bow」・大あごの王「c15d_king~open」・「~bone」・「~roar」・「~kneel」（battle-c15d.js の c15dPub）
   const s15d = c.c15dKind15 === 'pack' ? (c.down15d ? 'bow' : c.circle15d ? 'call' : '') : c.c15dKind15 ? (c.down15d ? 'kneel' : c.roar15d ? 'roar' : c.open15d ? 'open' : c.rest15d ? 'bone' : '') : '';
   if (s15d) { const sp = `${c.species}~${s15d}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  // 第5部 第2章 第1幕: ノボセ「c16a_nobose~hot」・「~cold」・「~calm」（battle-c16a.js の c16aPub）
+  const s16a = c.c16aKind ? (c.heat16a || (c.rest16a || c.down16a ? 'calm' : '')) : '';
+  if (s16a) { const sp = `${c.species}~${s16a}`; if (fineOf(sp)) return { sp, k: 1 }; }
   if (c.giga && fineOf(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }
@@ -48,7 +51,7 @@ export function monState(c) {
 export const monNames = (list) => list.filter((c) => !c.mirror && !(c.person && c.look)).map((c) => monState(c)?.sp || battleArt(c.species));
 const NEXT_14B = { goose: ['c14b_goose~shake', 'c14b_egg', 'c14b_egg~crack', 'c14b_gosling'], giant: ['nabe', 'saji', 'mame', 'sara'].map((k) => `c14b_giant~${k}`) };
 // とちゅうで 出る 物（水のろう・おこった うつぼ）: 1まい目だけ 先に
-export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : c.c14aKind === 'piper' ? ['march', 'lull', 'dance'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14bKind ? NEXT_14B[c.c14bKind].filter((sp) => fineOf(sp)) : c.c15bKind ? (c.c15bKind === 'wing' ? ['dive', 'tired'] : ['ball', 'dizzy', 'sleep']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c15dKind15 ? (c.c15dKind15 === 'pack' ? ['call', 'bow'] : ['open', 'bone', 'roar', 'kneel']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c15cKind15 ? (c.c15cKind15 === 'cage' ? ['open', 'full'] : ['barrel', 'tick', 'tangle', 'run']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.phase14d ? ['grow1', 'grow2', 'calm', 'small'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14cKind ? [`${c.species}~weak`].filter((sp) => fineOf(sp)) : c.c15aKind ? (c.c15aKind === 'twin' ? ['up', 'dizzy'] : ['mirror', 'naked', 'tight']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : [])))];
+export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : c.c14aKind === 'piper' ? ['march', 'lull', 'dance'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14bKind ? NEXT_14B[c.c14bKind].filter((sp) => fineOf(sp)) : c.c15bKind ? (c.c15bKind === 'wing' ? ['dive', 'tired'] : ['ball', 'dizzy', 'sleep']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c16aKind ? ['hot', 'cold', 'calm'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c15dKind15 ? (c.c15dKind15 === 'pack' ? ['call', 'bow'] : ['open', 'bone', 'roar', 'kneel']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c15cKind15 ? (c.c15cKind15 === 'cage' ? ['open', 'full'] : ['barrel', 'tick', 'tangle', 'run']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.phase14d ? ['grow1', 'grow2', 'calm', 'small'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14cKind ? [`${c.species}~weak`].filter((sp) => fineOf(sp)) : c.c15aKind ? (c.c15aKind === 'twin' ? ['up', 'dizzy'] : ['mirror', 'naked', 'tight']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : [])))];
 
 // 人（look・職業・見た目装備）の こまかい 絵（正面）。魔物の 仲間は こまかい 魔物の 絵。出せない 時は これまでの 絵
 const OLD_RES = 10, SHOW = 4;

@@ -50,7 +50,9 @@ export const kingHere = (f) => !!(f.map?.king || f.king15 || f.qs?.kg || f.actor
 export const kingQs = (f) => { const A = actorKing(f); if (A) return A; const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
 
 // カメラ: 走る 先と、北の 首長が 見える ように 少し ずらす
-export const look15 = (f) => { if (f.qs?.id === 'c15d_hide') { f.up15 = Math.min(4.6, (f.up15 || 0) + 0.05); return { x: f.me.x, y: f.me.y - f.up15 }; } f.up15 = 0; if (!onBack(f)) return null; const w = f.windAt || {}; f.look15 = (f.look15 || 0) + ((w.vx || 0) * 0.3 - (f.look15 || 0)) * 0.04; return { x: f.me.x + Math.max(-2.6, Math.min(2.6, f.look15)), y: f.me.y - 2.6 }; };
+// 丘: 北がわに いる 家族の 頭が 空の 絵に かくれない ように、その 分 上を 見る
+const famUp = (f) => { let up = 0; if (f.me.x > R.goal - 8) for (const o of f.others.values()) if (Math.abs(o.x - f.me.x) < 14) up = Math.max(up, f.me.y - o.y); return Math.min(2.4, up); };
+export const look15 = (f) => { if (f.qs?.id === 'c15d_hide') { f.up15 = Math.min(4.6, (f.up15 || 0) + 0.05); return { x: f.me.x, y: f.me.y - f.up15 }; } f.up15 = 0; if (!onBack(f)) return null; const w = f.windAt || {}; f.look15 = (f.look15 || 0) + ((w.vx || 0) * 0.3 - (f.look15 || 0)) * 0.04; return { x: f.me.x + Math.max(-2.6, Math.min(2.6, f.look15)), y: f.me.y - 2.6 - (f.fam15 = (f.fam15 || 0) + (famUp(f) - (f.fam15 || 0)) * 0.05) }; };
 
 // 小川を とびこえる 高さ（場所だけで きまる ＝ 家族の 画面でも おなじ）
 const streamX = (sx, y) => Math.round(sx + Math.sin(y / 5 + sx) * 1.6) + 0.5;
@@ -97,7 +99,7 @@ function farStrip(f, g, W, H, dt) {
   x.globalAlpha = fire; x.drawImage(A, X - w * 1.03, by - h * (0.86 + 0.14 * fire) + h * 0.02, w, h); x.globalAlpha = ice; x.drawImage(B, X + w * 0.03, by - h * (0.86 + 0.14 * ice) + h * 0.02, w, h); x.globalAlpha = 1;
   x.fillStyle = '#c8b06c'; x.beginPath(); x.moveTo(0, hs); for (let i = 0; i <= W; i += 12) x.lineTo(i, by + Math.sin(i * 0.012 + u * 0.02) * hs * 0.03); x.lineTo(W, hs); x.fill();
   x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, by - 2, 0, hs); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, by - 2, W, H);
-  g.globalAlpha = k * 0.94; g.drawImage(c, 0, 0); g.globalAlpha = 1;
+  g.drawImage(c, 0, Math.round((k - 1) * hs)); // すかさない（うしろの 草や 岩が 空に 出ない）。出入りは 上から すべらせる
 }
 // 章の おわりの 夜空（役者 'sky15'）: 画面の 上 6わりに、火の 山と 氷の 山。役者 'star15' が 出ると、星が 1つ、山と 山の 間へ
 let nightC = null;

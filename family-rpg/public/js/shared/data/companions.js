@@ -18,6 +18,7 @@ import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて
 import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
 import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
 import { hideC15d } from '../maps/c15d-flags.js'; // 第154回: 第5部 第4幕
+import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 第1幕
 import { FRIENDS_CH2 } from './companions-ch2.js';
 import { FRIENDS_RARE } from './monsters-rare.js';
 import { FRIENDS_CH3 } from './companions-ch3.js';
@@ -81,6 +82,7 @@ import { FRIENDS_C15A } from './companions-c15a.js'; // 第5部 第1章 第1幕
 import { FRIENDS_C15B } from './companions-c15b.js'; // 第2幕
 import { FRIENDS_C15C } from './companions-c15c.js'; // 第3幕
 import { FRIENDS_C15D } from './companions-c15d.js'; // 第4幕
+import { FRIENDS_C16A } from './companions-c16a.js'; // 第2章 第1幕
 import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js';
 // 第43回 A: やせいの 魔物の ランク（めずらしさ）の 表（tools/gen-monster-ranks.mjs が 作る）
 import { MONSTER_RANKS } from './monster-ranks.js';
@@ -430,6 +432,7 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C15A); // 第5部 第1章 第1幕（compa
 Object.assign(MONSTER_FRIENDS, FRIENDS_C15B); // 第2幕（companions-c15b.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C15C); // 第3幕（companions-c15c.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C15D); // 第4幕（companions-c15d.js）
+Object.assign(MONSTER_FRIENDS, FRIENDS_C16A); // 第2章 第1幕（companions-c16a.js）
 // ボス級（ランク SS）の 仲間。配合でしか 生まれない（monsters-boss.js。第35回）
 Object.assign(MONSTER_FRIENDS, FRIENDS_BOSS);
 // 第44回（ポケモン P1）: ポケモンの 魔物。配合と 進化でしか 会えない（companions-pokemon.js）
@@ -949,3 +952,4 @@ hideC15a(MONSTER_FRIENDS, FRIENDS_C15A);
 hideC15b(MONSTER_FRIENDS, FRIENDS_C15B);
 hideC15c(MONSTER_FRIENDS, FRIENDS_C15C);
 hideC15d(MONSTER_FRIENDS, FRIENDS_C15D);
+hideC16a(MONSTER_FRIENDS, FRIENDS_C16A);
