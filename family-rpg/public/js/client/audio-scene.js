@@ -359,6 +359,44 @@ export const PLATE_KEYS = ['plateGuard'];
 export function plateOn(enemies = []) {
   return (enemies || []).some((e) => e && e.side !== 'ally' && PLATE_KEYS.some((k) => swarmFlag(e[k])));
 }
+// 第4部 第3章 第3幕 F班: 弱った ほしがり（B班の 戦いの pub `hoshiWeak`。true・1 など）の 間も だん ＋ 4（曲 c14c_hoshi の「子どもの ふしだけ」の 形）
+export const HOSHI_KEYS = ['hoshiWeak'];
+export function hoshiWeakOn(enemies = []) {
+  return (enemies || []).some((e) => e && e.side !== 'ally' && HOSHI_KEYS.some((k) => swarmFlag(e[k])));
+}
+// 第4幕 F班: 大きな ほしがりに「わける」を した 数（B班の 戦いの pub `shareStep`。0 まだ・1〜4。4 ＝ さいごの 人）→ だん 4〜7
+//   （曲 c14d_big の わけあう日の うた。1つ わける たびに 楽器が ふえる）。家族が 1〜3人の 時は shareStepOf(わけた 数, 人数) で 1〜4 に する
+export const SHARE_KEY = 'shareStep';
+export function shareStepOf(done, people) {
+  const d = Math.max(0, Math.floor(Number(done) || 0));
+  const n = Math.max(1, Math.floor(Number(people) || 1));
+  return d <= 0 ? 0 : d >= n ? 4 : Math.max(1, Math.min(3, Math.round((d * 4) / n)));
+}
+export function sharePhase(phase, enemies = []) {
+  let s = 0;
+  for (const e of enemies || []) if (e && e.side !== 'ally') s = Math.max(s, Math.min(4, Math.floor(Number(e[SHARE_KEY]) || 0)));
+  return s > 0 ? SWARM_PHASE - 1 + s : phase;
+}
+// 第3幕 F班: 国の しるし（曲の パートの tag）。here … 今 いる 国 ／ done … おわった 国（その 国の 楽器が ほかの 組にも とどく）
+export const C14C_LANDS = ['water', 'bread', 'lamp', 'wind'];
+export const C14C_TAG_TRACKS = ['c14c_road', 'c14c_hoshi'];
+const C14C_BOSS_LAND = { c14c_hw: 'water', c14c_hb: 'bread', c14c_hl: 'lamp', c14c_hf: 'wind' };
+export function landOfMap(mapId) {
+  const m = /^c14c_(water|bread|lamp|wind)(_|$)/.exec(String(mapId || ''));
+  return m ? m[1] : null;
+}
+export function landOfFoes(enemies = []) {
+  for (const e of enemies || []) {
+    const k = C14C_BOSS_LAND[String(e?.species || '').split(/[~+]/)[0]];
+    if (k) return k;
+  }
+  return null;
+}
+export function landTags(here, hasFlag = () => false) {
+  const done = C14C_LANDS.filter((k) => { try { return hasFlag(`c14c_h_${k}`); } catch { return false; } });
+  if (!here && !done.length) return null;
+  return [...new Set([...(here ? [`at:${here}`, here] : [`at:${done[0]}`]), ...done])];
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -494,6 +532,13 @@ export function fairIntensity(hasFlag = () => false) {
   return Math.round((0.2 + 0.2 * n) * 10) / 10;
 }
 
+// 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
+export const DEEP_TRACK = 'c14d_deep';
+export function deepPhase(mapId) {
+  const m = /^c14d_deep_(\d+)$/.exec(String(mapId || ''));
+  return m ? (Number(m[1]) >= 2 ? 1 : 0) : null;
+}
+
 // その マップの 階（宝の地図の 洞窟は map.tm に 階と 階の 数が ある）
 export function floorOf(mapId, map, index) {
   if (map?.tm && Number.isFinite(map.tm.floor) && Number.isFinite(map.tm.floors)) return { floor: map.tm.floor, floors: map.tm.floors };
@@ -590,6 +635,11 @@ export class SceneAudio {
     call(value);
   }
 
+  // しるし（同じ ならびは 送りなおさない）
+  sendTags(list) {
+    this.send('tags', list ? list.join(',') : '', (v) => this.audio.setTags?.(v ? v.split(',') : null));
+  }
+
   setAmbience(id) {
     const v = id || null;
     if (this.amb === v) return;
@@ -614,7 +664,7 @@ export class SceneAudio {
   }
 
   // 戦いの 間 まいフレーム。combatants … 戦いの 中の 人と 魔物（side・alive・hp・maxHp・形態の しるし）
-  battleTick({ combatants = [], boss = false, ended = false } = {}) {
+  battleTick({ combatants = [], boss = false, ended = false, hasFlag = () => false } = {}) {
     this.watchTrack();
     if (ended) return this.battleEnd();
     const list = [...combatants];
@@ -628,8 +678,10 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes));
+    const sent = seals !== null ? sealPhase(this.phase, seals) : sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
+    // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
+    if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
   }
 
   battleEnd() {
@@ -660,6 +712,9 @@ export class SceneAudio {
     else if (id === C11D_TOWER_TRACK && st.towerIntensity !== null && st.towerIntensity !== undefined) this.send('intensity', st.towerIntensity, (v) => this.audio.setIntensity(v));
     // 第4部 第3章 第2幕 F班: まつりの 曲は イベントの 曲でも 集めた 歌の 数で 強さを 送る
     else if (id === FAIR_TRACK && st.fairIntensity !== null && st.fairIntensity !== undefined) this.send('intensity', st.fairIntensity, (v) => this.audio.setIntensity(v));
+    if (C14C_TAG_TRACKS.includes(id)) this.sendTags(st.landTags || null);
+    // 第4部 第3章 第4幕 F班: 谷の いちばん 下は 2階から 明るい 形
+    if (id === DEEP_TRACK && st.deepPhase !== null && st.deepPhase !== undefined) this.send('phase', st.deepPhase, (v) => this.audio.setPhase(v));
     // 第92回 F: 場所で だんが かわる 曲（さかさのピラミッド・第93回 ふたごの道）
     if (id && id === st.areaTrack && st.phase !== null && st.phase !== undefined) this.send('phase', st.phase, (v) => this.audio.setPhase(v));
     // 第93回 F: スピカの歌は イベントの 曲でも 歌える ふしの 数を 送る
@@ -758,6 +813,9 @@ export class SceneAudio {
       towerIntensity: towerIntensity(towerStageOf(game)),
       // 第4部 第3章 第2幕 F班: 集めた 歌の 行の 数（イベントの 曲の 時も 使う）
       fairIntensity: fairIntensity(hasFlag),
+      // 第3幕 F班: 今 いる 国と、おわった 国 ／ 第4幕 F班: 谷の いちばん 下の 階
+      landTags: landTags(landOfMap(mapId), hasFlag),
+      deepPhase: deepPhase(mapId),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };

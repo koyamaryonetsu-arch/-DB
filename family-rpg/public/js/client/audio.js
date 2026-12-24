@@ -49,6 +49,11 @@ import { SFX_C14A } from './sfx-c14a.js';
 import { hideC14b } from '../shared/maps/c14b-flags.js';
 import { C14B_TRACKS } from './audio-c14b.js';
 import { SFX_C14B } from './sfx-c14b.js';
+// 第4部 第3章 第3幕・第4幕（第147回 F班）
+import { hideC14c } from '../shared/maps/c14c-flags.js';
+import { hideC14d } from '../shared/maps/c14d-flags.js';
+import { C14C_TRACKS } from './audio-c14c.js';
+import { C14D_TRACKS } from './audio-c14d.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -725,6 +730,8 @@ export class GameAudio {
   setPinch(on) { this.adaptive.setPinch(on); }
   // だん（0 ふつう・1・2・3 … キーと テンポが 上がる）
   setPhase(n) { this.adaptive.setPhase(n); }
+  // しるし（第147回。パートの tag。どの 国に いるか・どの 国が おわったか など）
+  setTags(list) { this.adaptive.setTags(list); }
   // 昼と 夜（'day' / 'night'。夜は 楽器が かわる）
   setTimeOfDay(tod) { this.adaptive.setTimeOfDay(tod); }
   // まわりの 音（waves・wind・market・fire・cave_drip・rain。null で 止める）
@@ -965,6 +972,11 @@ hideC14a(TRACKS, C14A_TRACKS);
 // 第4部 F班: 第4部 第3章 第2幕「五つめの国」の 曲（audio-c14b.js。新しい id だけ）
 overlayTracks(TRACKS, C14B_TRACKS);
 hideC14b(TRACKS, C14B_TRACKS);
+// 第4部 F班: 第4部 第3章 第3幕「四つのほしがり」・第4幕「わけあう日」の 曲（audio-c14c.js・audio-c14d.js。新しい id だけ）
+overlayTracks(TRACKS, C14C_TRACKS);
+hideC14c(TRACKS, C14C_TRACKS);
+overlayTracks(TRACKS, C14D_TRACKS);
+hideC14d(TRACKS, C14D_TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
