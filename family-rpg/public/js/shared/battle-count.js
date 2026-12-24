@@ -5,7 +5,7 @@
 // ・数えない のは、仲間が みんな 弱い 時だけ。しっかりした 仲間が 1人でも いれば 今まで どおり
 // ・第3部（c9〜c11）は 人が 1人の 時だけ。2人・3人の 表には 今より 強く なる 物が ある（はじまりの カビ など）
 // ・自動の 人・仲間は、数えない 仲間を 生き返らせる ことに 手番を 使わない（すぐ 倒れて、くり返しに なる）。回復は する
-export const WEAK_LINE = 0.34;
+export const WEAK_LINE = 0.45;
 const tough = (a) => (a?.maxHp || 0) * (a?.dfn || 0);
 const isPal = (a) => a.kind === 'support' || a.kind === 'monster';
 
