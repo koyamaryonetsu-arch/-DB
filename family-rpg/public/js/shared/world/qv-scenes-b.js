@@ -2,7 +2,7 @@
 import { MAPS, PLACES } from '../maps/index.js';
 import { S, N } from '../data/fq-common.js';
 import { QB_BY_ID, qbStarName, JUICE_NAMES, juiceName } from '../data/quests-b.js';
-import { addScenes, pick, DECOR } from './qv-scenes.js';
+import { addScenes, pick, arrowTo, DECOR } from './qv-scenes.js';
 
 const who = (id) => QB_BY_ID[id].who;
 const at = (x, y) => ({ x: x + 0.5, y: y + 0.5 });
@@ -199,16 +199,17 @@ const b8 = {
 };
 function b8End(g, k) {
   const st = g.st, W = who('b8');
+  const look = ['look', QB_BY_ID.b8.spot[0] + 0.5, QB_BY_ID.b8.spot[1] + 0.5]; // 遠くまで 走って いても、話す ネルが 見える
   g.live = false;
   if (st.pt < st.goal) {
     k.put_('m', Math.min(3, (Number(k.get('m')) || 0) + 1));
     st.ph = 'end';
-    k.all([...S(W, `${st.pt}こ、つかまえた！　おしい！\nあと、ちょっとだったね。`, '今度は、もう少し、ゆっくりでって、\nお星さまに、お願いしておくね。'), ['call', () => { g.st = { ph: 'idle' }; }]]);
+    k.all([look, ...S(W, `${st.pt}こ、つかまえた！　おしい！\nあと、ちょっとだったね。`, '今度は、もう少し、ゆっくりでって、\nお星さまに、お願いしておくね。'), ['look'], ['call', () => { g.st = { ph: 'idle' }; }]]);
     return;
   }
   st.ph = 'end';
   k.finish([
-    ['sfx', 'sparkle'],
+    look, ['sfx', 'sparkle'],
     ...S(W, `すごーい！　${st.pt}点ぶんも！\nびんに入れると…わあ、ランプみたい！`, 'ねえ、知ってる？　流れ星ってね、\nだれかのお願いを、運んでる途中なんだって。'),
     ['choice', 'ネルが、じっと見ている。', ['「お願いは、届けてあげようか」', '「ネルのお願いは？」'], [
       S(W, 'うん！　朝になったら、にがしてあげるの。\nそれまで、わたしの部屋の明かりね。'),
@@ -216,6 +217,7 @@ function b8End(g, k) {
     ]],
     ...S(W, 'ふわあ…。あれ？　なんだか…\nまぶたが…お星さまみたいに…落ち…'),
     ...N('ネルは、立ったまま、ねむってしまった！', '（つかまえた星が一つ、そりを引っ張ってきた。\n「送っていくよ」と、言っているみたいだ）'),
+    ['look'],
     ['call', (run) => { delete run.owner.char.quests?.qb8m; }],
   ]);
 }
@@ -227,7 +229,7 @@ export const B9_CLUES = [
   { ...at(108, 86), n: '毛の付いた手ぬぐい', look: '手ぬぐいだ。茶色い毛が、びっしり。\n…ミカンのにおいもする。', bag: '毛だらけの手ぬぐい' },
   { ...at(99, 87), n: 'おけを引きずったあと', look: '地面に、丸い物を引きずった、すじ。\nゴロゴロ、ガラガラ、さぞ、うるさかっただろう。', bag: 'おけを引きずったあと' },
 ];
-const B9_WHO = [
+export const B9_WHO = [
   { ...at(97, 82), n: '湯治の客ドテラ', s: 'onsen_m', lines: ['朝から、ずーっと、湯につかっとった。', '外へは、一歩も、出とらんぞ。', 'わしは今、食べすぎに気をつけとるんじゃ。'], bad: 1, clue: 0,
     ok: ['げ、げたのあと！？　うっ…！', 'す、すまん！　温泉卵を、食べに行った！\n…十こ。…お医者様には、内緒に…！', '帰りのあとが深いのは、\n…卵のぶん、重くなったからじゃ。'] },
   { ...at(96, 84), n: 'おばあさんのキク', s: 'onsen_granny', lines: ['夕べは、早くに、ねましたよ。', 'しーんと静かで、何の音も、しなくてねえ。', '湯おけ？　はて、見てませんねえ。'], bad: 1, clue: 2,
@@ -248,6 +250,11 @@ const b9 = {
     const n = [1, 2, 4].filter((v) => k.bits() & v).length;
     if (g.st.on) return { t: '話の食い違いを、つきつけろ！', n: `${g.st.solved.filter(Boolean).length}/3`, s: '3人に、話を聞こう' };
     return { t: '証拠探し', n: `${n}/3`, s: n < 3 ? 'キラッと光る所を、調べよう' : '証拠がそろった！　ユズの所へ' };
+  },
+  // まだ 見破って いない 人の 頭の 上に「？」
+  tick(g, dt, k) {
+    if (g.st.on) B9_WHO.forEach((w, i) => { if (!g.st.solved[i] && !g.pops.some((p) => p.w === i)) g.pops.push({ x: w.x, y: w.y, text: '？', t: 1200, w: i }); });
+    else if (g.pops.length) g.pops = g.pops.filter((p) => p.w === undefined);
   },
   cmd(g, c, run, k) {
     if (c !== 'start' || g.st.on || [1, 2, 4].some((v) => !(k.bits() & v))) return;
@@ -280,7 +287,7 @@ function b9Talk(g, k, s, i) {
         ['choice', `「${w.lines[n]}」に、何をつきつける？`, [...B9_CLUES.map((c) => c.bag), '（やっぱり、やめる）'], [
           ...B9_CLUES.map((c, m) => (m !== w.clue ? [...S(w.n, ['「それ」と、何の関係が…？', 'はて？', '…？　それは、ぼく、知りません。'][i]), ...N(`（「${c.bag}」では、なさそうだ）`)] : [
             ['sfx', 'encounter'], ['flash'], ...N(`${nameOf(s)}は、「${c.bag}」を、つきつけた！`), ...S(w.n, ...w.ok),
-            ['call', () => { st.solved[i] = true; if (st.solved.every(Boolean)) b9End(g, k); else k.say(`食い違いを、見破った！（${st.solved.filter(Boolean).length}/3）`, 2600); }],
+            ['call', () => { st.solved[i] = true; g.pops = g.pops.filter((p) => p.w !== i); if (st.solved.every(Boolean)) b9End(g, k); else k.say(`食い違いを、見破った！（${st.solved.filter(Boolean).length}/3）`, 2600); }],
           ])), []]],
       ])), []]],
   ], s);
@@ -480,10 +487,14 @@ const b11 = {
     if (c) out.push({ id: `cart${st.n}`, s: 'mon:minecart_ghost', x: c.x, y: c.y, d: DIR[c.d], z: c.stop ? Math.sin(Math.min(1, (1500 - c.stop) / 600) * Math.PI) * 1.2 : Math.abs(Math.sin(g.t / 60)) * 0.08 });
     return out;
   },
-  hud(g) {
+  perHud: true,
+  hud(g, k, s) {
     const st = g.st;
     if (st.ph === 'idle') return {};
-    return { t: '暴れトロッコ', n: `止めた ${st.n}/3`, s: st.cart ? '板の前で調べると、矢印が回る。\n（トロッコが通っても、回るよ）' : '次のトロッコが、来るぞ…！' };
+    // わらの山は たて長の 画面だと 見えない 所に いる ので、向きを 出す
+    const hay = s ? `わらの山 ${arrowTo(s, B11_NODE.H)}` : '';
+    const cart = s && st.cart ? `　トロッコ ${arrowTo(s, st.cart)}` : '';
+    return { t: '暴れトロッコ', n: `止めた ${st.n}/3`, s: st.cart ? `${hay}${cart}\n板の前で調べると、矢印が回る` : `${hay}\n次のトロッコが、来るぞ…！` };
   },
   use(g, s, p, k) {
     const st = g.st;
@@ -515,7 +526,7 @@ function b11Stop(g, k) {
 
 // ═════════════ b12 星をつなぐ（星読みの里）═════════════
 //   広場に うかぶ 星を さわった 順に 線で 結ぶ（答えは ない）。名前を 付けると、里の 空に ずっと うかぶ
-export const B12_STARS = [[12, 19], [16, 18], [21, 18], [26, 18], [24, 20], [24, 23], [15, 23], [20, 24], [27, 25], [22, 27], [15, 26], [18, 27], [31, 18], [11, 23], [9, 25]].map(([x, y]) => at(x, y));
+export const B12_STARS = [[12, 18], [15, 18], [21, 18], [26, 19], [22, 21], [24, 23], [15, 23], [20, 24], [27, 25], [22, 27], [15, 26], [18, 27], [31, 18], [12, 24], [9, 25]].map(([x, y]) => at(x, y));
 export const B12_MAX = 15; // 結べる 数（さわる 回数）
 const b12 = {
   init(g, k) { g.st = { path: [], n: k.line('fortune') || k.race('spirit') ? 15 : 12, off: null }; },

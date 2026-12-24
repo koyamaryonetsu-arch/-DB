@@ -768,7 +768,8 @@ export function applyCh8(SCRIPTS, STORY_SCRIPTS) {
   // 今の ほしみの丘の トキネ: 第7章クリアの あとは まず 第8章の はじまり
   wrap(SCRIPTS, 'c6_tokine', (x, base) => {
     if (x.flag(C7I.clear) && !x.flag(C8.start)) return tokineCh8();
-    if (x.flag(C8.start) && !x.flag(ARRIVE8)) return S('トキネ', 'コガネ地方の、町の外で、砂時計を使ってみてね。', 'カリムの王国、大丈夫かしら…。');
+    // 「トキネの砂時計のかざり」を まだ 受けていなければ、つづけて たのむ（頭の上の「！」の とおりに）
+    if (x.flag(C8.start) && !x.flag(ARRIVE8)) return [...S('トキネ', 'コガネ地方の、町の外で、砂時計を使ってみてね。', 'カリムの王国、大丈夫かしら…。'), ...(x.flag('c6_orn_start') ? [] : base(x))];
     return base(x);
   });
   // 千年前の 王国の 人（第8章の あいだの ことば）

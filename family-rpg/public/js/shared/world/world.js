@@ -789,7 +789,7 @@ export class GameWorld {
     if (stepC11d(this, s, tx, ty)) return;
     if (this.checkTriggers(s, tx, ty)) return;
     // ようがんの 地面（第3章。world/hazards.js）
-    stepHazard(this, s, tx, ty);
+    if (!sceneLive(this, s)) stepHazard(this, s, tx, ty); // 遊びの 場面（竜の 卵はこび）の 間は へらない
     // 大地の こどう（第5章 Step 6 の 大地の 神殿 7階。world/tremor.js）
     stepTremor(this, s, tx, ty);
     // 時のほこらの 砂時計の とびら（第6章。world/time-glass.js）

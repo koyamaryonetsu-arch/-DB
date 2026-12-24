@@ -98,7 +98,7 @@ export function qbText(q, p, b) {
     case 'b3': return `竜の卵を、奥の巣へ運ぼう ${n}/3`;
     case 'b4': return 'ヒュウと、だるまさんがころんだをしよう';
     case 'b5': return '石の王と、つぼの勝負をしよう';
-    case 'b6': return p >= 3 ? '奥の宝箱の所へ行こう' : 'ホリゾウと、宝箱まで競争しよう';
+    case 'b6': return 'ホリゾウと、かけらを探す競争をしよう';
     case 'b7': return '雑貨屋の店長を、代わりにやろう';
     case 'b8': return '夜に、落ちてくる流れ星をつかまえよう';
     case 'b9': return n < 3 ? `里で、証拠を探そう ${n}/3` : 'ユズの所で、3人の話の食い違いを見つけよう';

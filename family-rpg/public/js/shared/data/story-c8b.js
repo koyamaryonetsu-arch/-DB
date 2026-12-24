@@ -16,6 +16,7 @@ import {
 } from '../maps/c8b-flags.js';
 import { C8B_POS } from '../maps/c8b-temple.js';
 import { C8B_SEA_POS } from '../maps/c8b-sea.js';
+import { LETTER7S } from '../maps/c7s-flags.js';
 import { MAPS } from '../maps/index.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
 import { MONSTERS } from './monsters.js';
@@ -742,7 +743,8 @@ export function applyCh8b(SCRIPTS, STORY_SCRIPTS) {
   // 今の ほしみの丘の トキネ: 第1幕クリアの あとは まず 第2幕の はじまり
   wrap(SCRIPTS, 'c6_tokine', (x, base) => {
     if (x.flag(C8.jafar) && !x.flag(C8B.sea)) return tokineCh8b();
-    if (x.flag(C8B.sea) && !x.flag(ARRIVE8B)) return S('トキネ', 'クモイ地方の島の、町の外で、砂時計を使ってみてね。', 'カイの村、大丈夫かしら…。');
+    // 「トキネの砂時計のかざり」を まだ 受けていなければ、つづけて たのむ（頭の上の「！」の とおりに）
+    if (x.flag(C8B.sea) && !x.flag(ARRIVE8B)) return [...S('トキネ', 'クモイ地方の島の、町の外で、砂時計を使ってみてね。', 'カイの村、大丈夫かしら…。'), ...(x.flag('c6_orn_start') ? [] : base(x))];
     return base(x);
   });
   // 千年前の ナギの村の 人（第2幕の あいだの ことば）
@@ -764,6 +766,8 @@ export function applyCh8b(SCRIPTS, STORY_SCRIPTS) {
     return base(x);
   });
   wrap(SCRIPTS, 'c7s_kid', (x, base) => {
+    // 「時を越える手紙」を まだ 埋めていない 間は、その たのみごとを 先に（物語を 進めても 受けられる）
+    if (!x.flag(LETTER7S.bury(1))) return base(x);
     if (x.flag(C8B.hades)) return S('ナギの村の子ども', 'カイにいちゃん、海の底の王様を、やっつけたんだって！', 'すっげー！');
     if (x.flag(C8B.sea)) return S('ナギの村の子ども', 'ふわあ…なんだか、遊ぶ元気が、出ないや…。');
     return base(x);

@@ -980,8 +980,9 @@ export function applyCh8r(SCRIPTS, STORY_SCRIPTS) {
   // 今の ほしみの丘の トキネ: 第3幕クリアの あとは まず 第4幕の はじまり
   wrap(SCRIPTS, 'c6_tokine', (x, base) => {
     if (x.flag(C8C.bowser) && !x.flag(C8R.rift)) return tokineCh8r();
-    if (x.flag(C8R.rift) && !x.flag(C8R.hall)) return S('トキネ', 'そばの「時のさけめ」から、時のはざまへ行けるわ。', 'わたしも、声で、ついていくわね。');
-    if (x.flag(C8R.hall) && !x.flag(C8R.solitus)) return S('トキネ', '時のはざまへは、そばの「時のさけめ」から。', '{name}、たのんだわよ。');
+    // 「トキネの砂時計のかざり」を まだ 受けていなければ、つづけて たのむ（頭の上の「！」の とおりに）
+    if (x.flag(C8R.rift) && !x.flag(C8R.hall)) return [...S('トキネ', 'そばの「時のさけめ」から、時のはざまへ行けるわ。', 'わたしも、声で、ついていくわね。'), ...(x.flag('c6_orn_start') ? [] : base(x))];
+    if (x.flag(C8R.hall) && !x.flag(C8R.solitus)) return [...S('トキネ', '時のはざまへは、そばの「時のさけめ」から。', '{name}、たのんだわよ。'), ...(x.flag('c6_orn_start') ? [] : base(x))];
     return base(x);
   });
 }

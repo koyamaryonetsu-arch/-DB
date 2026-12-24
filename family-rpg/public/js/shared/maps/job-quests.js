@@ -184,7 +184,7 @@ export const JQ_NPCS = [
   ['north', 'jq_war_sword', '村の守り刀', 'mon:jq_sword_lit', 'jq_war_sword', 61, 51, { show: done('war') }],
   ['north', 'jq_war_snow', '子どもたちの雪だるま', 'mon:snowman', 'jq_war_snow', 63, 62, { show: done('war') }],
   // ── 魔法使い: 星読みの里（hoshiyomi。人の 絵だけ）・書庫の 地下 ──
-  ['hoshiyomi', 'jq_mag_host', '書庫番のマドカ', 'woman', 'jq_mag_host', 20, 11, { show: OPEN }],
+  ['hoshiyomi', 'jq_mag_host', '書庫番のマドカ', 'woman', 'jq_mag_host', 18, 11, { show: OPEN }],
   ['hoshiyomi', 'jq_mag_p1', '木の下の里の子ども', 'boy', 'jq_mag_p1', 27, 12, { show: notDone('mag'), fixed: true }],
   // 木の 上の ページ → 風で とんで 北東の 岸 → もう一度 とんで 西の 道（追いかけて つかまえる）
   ['hoshiyomi', 'jq_mag_pt', '木の上のページ', 'mon:jq_page_star', 'jq_mag_p1', 27, 11, { show: { all: [F('mag', 'on')], not: ['jq_mag_pa', F('mag', 'c1')] }, deco: true, lift: 1.3 }],

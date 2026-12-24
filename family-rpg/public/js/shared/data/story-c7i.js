@@ -717,7 +717,8 @@ export function applyCh7i(SCRIPTS, STORY_SCRIPTS) {
   const tokine = SCRIPTS.c6_tokine || (() => []);
   SCRIPTS.c6_tokine = Object.assign((x) => {
     if (x.flag(C7S.kai) && !x.flag(C7I.snow)) return tokineSnow();
-    if (x.flag(C7I.snow) && !x.flag(ARRIVE7I)) return S('トキネ', 'シロガネ地方の、竜守りの村の外で、砂時計を使ってみてね。', 'あったかくして、行ってらっしゃい。');
+    // 「トキネの砂時計のかざり」を まだ 受けていなければ、つづけて たのむ（頭の上の「！」の とおりに）
+    if (x.flag(C7I.snow) && !x.flag(ARRIVE7I)) return [...S('トキネ', 'シロガネ地方の、竜守りの村の外で、砂時計を使ってみてね。', 'あったかくして、行ってらっしゃい。'), ...(x.flag('c6_orn_start') ? [] : tokine(x))];
     return tokine(x);
   }, tokine);
   // より道「時をこえる手紙」（sidequests-c7i.js）
