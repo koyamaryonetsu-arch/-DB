@@ -19,7 +19,7 @@ import { C13_KINGDOMS } from '../public/js/shared/maps/c13-flags.js';
 import { C13D_LINE, C13D_NEED, C13D_ACT0 } from '../public/js/shared/maps/c13d-flags.js';
 import { STORY_STEPS, SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { ch14Tables } from '../public/js/shared/data/story-c14.js';
-import { applyCh14d, c14dScripts, objective14d, C14D_OBJ, C14D_OBJ_ALL, LAST_LINE14D, ARRIVE_KEYS, CH14D_STORY_SCRIPTS } from '../public/js/shared/data/story-c14d.js';
+import { applyCh14d, c14dScripts, objective14d, C14D_OBJ, C14D_OBJ_ALL, LAST_LINE14D, c14dStaleObjective, ARRIVE_KEYS, CH14D_STORY_SCRIPTS } from '../public/js/shared/data/story-c14d.js';
 import { GUEST_PLAY, GUEST_TALK, GUEST_WRAP, INVITE_LEFT, INVITE_DONE } from '../public/js/shared/data/story-c14d-guests.js';
 import { BOOKS14D } from '../public/js/shared/data/story-c14d-deep.js';
 import { PARTY_TALK_14D } from '../public/js/shared/data/story-c14d-folk.js';
@@ -314,4 +314,15 @@ test('スタッフロールの とちゅうで 閉じても、ごほうび（お
   assert.equal(c.gold, gold + 40000); assert.ok(c.vehicles.includes('c14d_plate_ship'));
   assert.equal(c.objective, C14D_OBJ.act4);
   assert.deepEqual(SCRIPTS.c14d_party_event(ctx(c.flags)), []);
+});
+
+test('場面の とちゅうで 切れて 目標だけ 古い 人は、なおす と 分かる。幕が 閉じて いる 間・まだ 始めて いない 人・ほかの 目標は さわらない', () => {
+  const c = (objective, ...l) => ({ objective, flags: Object.fromEntries(l.map((f) => [f, true])) });
+  const upTo = [C14D.start, C14D.invite, C14D.prep, C14D.dish, C14D.deep];
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.deep, ...upTo, C14D.big), true), true, 'しるしだけ 進んだ');
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.big, ...upTo, C14D.big), true), false, '合って いる');
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.deep, ...upTo, C14D.big), false), false, '幕が 閉じて いる');
+  assert.equal(c14dStaleObjective(c(C14D_OBJ.go), true), false, 'まだ 始めて いない');
+  assert.equal(c14dStaleObjective(c('ほかの 目標', ...upTo), true), false, 'ほかの 話の 目標');
+  assert.equal(c14dStaleObjective({}, true), false);
 });
