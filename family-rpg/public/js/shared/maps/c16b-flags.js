@@ -38,4 +38,4 @@ export const C16B_BATTLE = { dorodon: 'c16b_dorodon' };
 export const C16B_TABLE = { foot: 't16b_foot', river: 't16b_river' };
 export const C16B_LV = { foot: 165, river: 166, dorodon: 167 };
 export const C16B_BG = { foot: 'c16b_foot', river: 'c16b_river', hall: 'c16b_hall' };
-export const C16B_TRACKS = { foot: 'c16b_foot', river: 'c16b_foot', boss: 'c16b_dorodon' };
+export const C16B_TRACKS = { foot: 'c16b_volcano', river: 'c16b_volcano', boss: 'c16b_dorodon' };

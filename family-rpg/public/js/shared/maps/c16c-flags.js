@@ -39,4 +39,4 @@ export const C16C_BATTLE = { mofu: 'c16c_mofu' };
 export const C16C_TABLE = { slope: 't16c_slope', cave: 't16c_cave' };
 export const C16C_LV = { slope: 165, cave: 166, mofu: 167 };
 export const C16C_BG = { slope: 'c16c_slope', cave: 'c16c_cave', hall: 'c16c_hall' };
-export const C16C_TRACKS = { slope: 'c16c_slope', cave: 'c16c_slope', boss: 'c16c_mofu' };
+export const C16C_TRACKS = { slope: 'c16c_ice', cave: 'c16c_ice', boss: 'c16c_mofu' };
