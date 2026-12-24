@@ -28,7 +28,7 @@ import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { OBJECTIVE_TARGETS, liveTargets } from '../public/js/shared/data/quest-targets.js';
-import { W_WELL, W_JUG, B_BASKET, B_FOLK, B_GOAL, L_TORCH, L_LAMPS, M_MILLS, FAIR_GAMES, STALLS } from '../public/js/shared/world/qv-scenes-c14b.js';
+import { W_WELL, W_JUG, B_BASKET, B_FOLK, B_GOAL, B_HOT, bHot, L_TORCH, L_LAMPS, M_MILLS, FAIR_GAMES, STALLS } from '../public/js/shared/world/qv-scenes-c14b.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C9A_PAINTERS } from '../public/js/client/render/tiles-c9a.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
@@ -280,6 +280,7 @@ test('四つの 遊び: 走って 水を こぼしても・パンを 落とし�
   assert.equal(game(world, c).st.bread.hold.size, 1);
   await step(world, bots, 150);
   assert.ok(game(world, c).st.bread.hold.size === 0 && game(world, c).st.bread.n === 0);
+  assert.ok(bHot({}) === B_HOT && bHot(game(world, c).st.bread) > B_HOT && bHot({ drop: 99 }) === B_HOT + 7500, '落とすと、次の パンは 少し 長く 持てる');
   await HANDS.bread(world, bots, b2, c);
   assert.ok(c.flags[C14B_VERSE.bread]);
   // 屋台（連打）
@@ -366,6 +367,25 @@ test('通し（ひとり）: 空の 台 → 祭り → 歌 → 空の 荷車 →
   assert.equal(bot.s.map, C14B_NOW);
   const mine = Object.keys(c.flags).filter((f) => f.startsWith('c14b'));
   assert.ok(mine.length <= 20, `フラグ ${mine.length}: ${mine}`);
+});
+
+// ───── 7の つづき ─────
+test('家族 2人: リーダーが もう 50年前に いても、後から 来た 人は 自分で 行ける・残った 人は 今へ もどれる（はじまりの 場面だけは リーダーと いっしょ）', async () => {
+  const world = fixedWorld(14635);
+  const A = await player(world, 'パパ', C14B.fair), B = await player(world, 'ママ');
+  joinParty(world, A.bot, B.bot);
+  const big = { x: TOWN_POS14A.big.x, y: TOWN_POS14A.big.y + 1 };
+  await place(A.bot, TOWN, 10, 21, 'up', { bots: [B.bot] }); await place(B.bot, C14B_NOW, 21, 18, 'up', { bots: [A.bot] });
+  await touch(B.bot, big, 0, { bots: [A.bot] });
+  assert.ok(B.bot.s.map === TOWN && !B.c.flags[C14B.start], '後から 行ける（しるしは つかない）');
+  await place(A.bot, C14B_NOW, 21, 26, 'up', { bots: [B.bot] });
+  await touch(B.bot, big, 0, { bots: [A.bot] });
+  assert.equal(B.bot.s.map, C14B_NOW, '1人でも もどれる');
+  // まだ はじまって いない 時は、リーダーと いっしょに
+  delete A.c.flags[C14B.start]; delete A.c.flags[C14B.fair];
+  await place(A.bot, TOWN, 10, 21, 'up', { bots: [B.bot] });
+  await touch(B.bot, big, 0, { bots: [A.bot] });
+  assert.ok(B.bot.s.map === C14B_NOW && !A.c.flags[C14B.start] && B.bot.msgs.some((m) => m.t === 'toast' && m.text.includes('リーダーのパパと一緒に')));
 });
 
 // ───── 8 ─────

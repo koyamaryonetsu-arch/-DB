@@ -578,7 +578,8 @@ export function runScript(world, s, scriptId, opts = {}) {
       const near = leader.map === s.map && !leader.busy && !leader.away && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
       // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
       //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
-      if (!near && fn.split) splitOwner = leader;
+      // 第146回: fn.splitIf … その 時だけ（50年前と 今の 行き来。後から 来た 人・残った 人が、リーダーの いる 方へ 自分で 行ける）
+      if (!near && (fn.split || fn.splitIf?.(scriptCtx(s, leader, world)))) splitOwner = leader;
       else if (!near) {
         const now = world.now();
         if (!(s.storyHintAt > now - 8000)) {

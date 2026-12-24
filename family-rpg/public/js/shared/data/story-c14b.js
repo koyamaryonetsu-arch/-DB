@@ -715,6 +715,9 @@ export function c14bScripts(open, OLD = {}) {
   // 台と 大皿の 子: 物語の 場面の 時だけ、いっしょに いる 家族 みんなで
   out.c14a_big.storyIf = (x) => open && x.flag(C14B_NEED);
   out.c14b_big.storyIf = () => true;
+  // 行き来だけは、リーダーが もう むこうに いても できる（後から 来た 人・残った 人が 閉じこめられない）
+  out.c14a_big.splitIf = (x) => open && x.flag(C14B.start);
+  out.c14b_big.splitIf = () => true;
   out.c14b_owan.storyIf = (x) => x.flag(C14B.song) && !x.flag(C14B.empty);
   return out;
 }
