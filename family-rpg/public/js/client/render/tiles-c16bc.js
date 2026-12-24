@@ -32,7 +32,7 @@ const rockPx = (X, Y) => {
 };
 const grass = (X, Y) => landPx(X, Y, 0), snow = (X, Y) => landPx(X, Y, 1);
 const ashPx = (X, Y) => { const n = wide(X, Y, 16, 811) * 0.6 + wide(X, Y, 8, 813) * 0.4, h = H(X >> 1, Y >> 1, 815); return h > 0.968 ? '#7c6664' : H(X, Y, 817) > 0.985 ? '#e4d0b8' : n > 0.62 ? '#bca494' : n < 0.36 ? '#9c8478' : '#ac9486'; };
-const ground = over(rockPx, grass, ['#5aa850', 0.1, '#2e2638', 0.14]), ash = over(ashPx, rockPx, ['#74605e', 0.08, '#8a7470', 0.13]);
+const ground = over(rockPx, grass, ['#5aa850', 0.1, '#2e2638', 0.14]), ash = over(ashPx, [rockPx, grass], ['#74605e', 0.08, '#8a7470', 0.13]);
 // 赤い 水晶の かけらが ちらばる 地面
 const gemfloor = (p, v, f, m) => { ground(p, v, f, m); for (let i = 0; i < 5; i++) { const x = 2 + Math.floor(H(i, v, 821) * 12), y = 3 + Math.floor(H(i, v, 822) * 11), s = H(i, v, 823); p.set(x, y + 1, '#7a1c34'); p.set(x + 1, y + 1, '#a82c3c'); p.set(x, y, '#f0584c'); p.set(x + 1, y, '#c83c44'); p.set(x, y - 1, '#ffb09c'); if (s > 0.4) { p.set(x + 1, y - 1, '#f0584c'); p.set(x, y - 2, '#ffd8c8'); } if (s > 0.75) { p.set(x - 1, y, '#ff8a74'); p.set(x - 1, y + 1, '#7a1c34'); } } };
 // 火の 花: 赤い 花びら・金色の しん
@@ -120,13 +120,14 @@ export const C16BC_PAINTERS = { ...named(tb, SB), ...named(tb, GB), ...named(tc,
 // ───── となりを 見て、絵を きめる ─────
 const WB = ofB('CLIFF', 'WALL'), WC = ofC('CLIFF', 'WALL'), HOT = ofB('LAVA', 'STONE1', 'STONE2', 'STONE3'), BASE = ofB('GROUND', 'GEMFLOOR', 'FLOWER'), SNOWY = new Set([tc('SNOW'), tc('CLIFF'), T.C16A_SNOW]), GREEN = new Set([T.C16A_GRASS, T.C16A_FLOWER, T.C16A_CLIFF]);
 const isB = (k) => BASE.has(k) || WB.has(k);
-const NEXT = new Map([...[...BASE].map((k) => [k, (q) => GREEN.has(q)]), [tb('PATH'), isB], [tb('HALL'), isB], ...['PATH', 'SLIDE', 'ROUGH', 'FLOOR', 'HALL', 'MELT'].map((k) => [tc(k), (q) => SNOWY.has(q)]), [tb('LAVA'), (q) => q !== -1 && !HOT.has(q)], [tc('POOL'), (q) => q !== -1 && q !== tc('POOL')]]);
+const NEXT = new Map([...[...BASE].map((k) => [k, (q) => GREEN.has(q)]), [tb('PATH'), (q) => isB(q) || GREEN.has(q)], [tb('HALL'), isB], ...['PATH', 'SLIDE', 'ROUGH', 'FLOOR', 'HALL', 'MELT'].map((k) => [tc(k), (q) => SNOWY.has(q)]), [tb('LAVA'), (q) => q !== -1 && !HOT.has(q)], [tc('POOL'), (q) => q !== -1 && q !== tc('POOL')]]);
 // 氷の 上の 地面どうし（とけた 所と 床など）も さかいを まるく: MELT・SLIDE は 雪で ない となりにも ふちを つける
 NEXT.set(tc('MELT'), (q) => q !== -1 && q !== tc('MELT')); NEXT.set(tc('SLIDE'), (q) => q !== -1 && q !== tc('SLIDE'));
 function look(k, at, x, y) {
   const p = ((y & 3) << 2) | (x & 3), W = WB.has(k) ? WB : WC.has(k) ? WC : null;
   if (W) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; return [p, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
   if (k === tc('MELT') || k === tc('SLIDE') || k === tc('POOL')) { const c = [0, 0.5, 0]; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const q = at(x + i, y + j); if (SNOWY.has(q) || q === tc('PATH')) c[1]++; else if (q === tc('FLOOR') || q === tc('HALL') || q === tc('WALL')) c[0]++; else if (q === tc('ROUGH') || (q === tc('SLIDE') && k !== q)) c[2] += k === tc('SLIDE') ? 3 : 1; } return [p | (c.indexOf(Math.max(...c)) << 4), near(at, x, y, NEXT.get(k))]; }
+  if (k === tb('PATH')) { let c = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); c += GREEN.has(q) ? 1 : isB(q) ? -1 : 0; } return [p | (c > 0 ? 16 : 0), near(at, x, y, NEXT.get(k))]; }
   const n = NEXT.get(k), v = HOT.has(k) && C15A_EXT.map?.flow === 'x' ? p | 16 : p; return [v, n ? near(at, x, y, n) : 0];
 }
 const mine = (k) => k >= 1751 && k <= 1850, prev = C15A_EXT.look;
