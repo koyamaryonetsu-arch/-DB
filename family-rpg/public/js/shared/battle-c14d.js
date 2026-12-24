@@ -341,6 +341,6 @@ export function c14dPub(c, b = c?._b14d) {
   return {
     phase14d: st.phase, grow14d: st.grow, left14d: st.left.length, calm14d: share && !st.won ? 1 : 0, small14d: st.won ? 1 : 0,
     shareStep: st.won ? 4 : share ? Math.min(3, shareStep14(st.shared.length, n)) : 0, shared14d: [...st.shared], need14d: st.need.length,
-    ...(on ? { c14cKind: st.kind || '', ask14c: ask ? 1 : 0, ok14c: st.ask && st.ok ? 1 : 0, who14c: ask ? st.who || '' : '', knock14c: ask && st.kind === 'hide' ? st.knocks : 0, relax14c: st.relax ? 1 : 0 } : {}),
+    c14cKind: on ? st.kind || '' : '', ask14c: ask ? 1 : 0, ok14c: on && st.ask && st.ok ? 1 : 0, who14c: ask ? st.who || '' : '', knock14c: ask && st.kind === 'hide' ? st.knocks : 0, relax14c: on && st.relax ? 1 : 0,
   };
 }

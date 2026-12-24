@@ -42,7 +42,7 @@ export function c14cDraw(scene, x, m, c, px, py, w, h, base) {
     x.restore();
   }
   // 荷車: わらの 山に もぐって、目だけ のぞいて いる
-  if (c.alive && c.c14cKind === 'hide' && c.ask14c) {
+  if (c.alive && c.c14cKind === 'hide' && c.ask14c && !c.phase14d) { // 第4幕の 大きなほしがりは もや（battle-c14d.js）
     const cy = py + h * 0.36, jig = Math.sin(now * 9) * (Math.sin(now * 1.7) > 0.6 ? 1.4 : 0), up = Math.max(0, Math.sin(now * 1.1)) ** 6 * 7;
     x.save();
     x.globalAlpha = base;
