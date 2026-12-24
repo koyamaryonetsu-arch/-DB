@@ -46,6 +46,7 @@ import { C14B_BG, C14B_DECOS, drawC14bBg, drawC14bFloorBg } from './c14b-bg.js';
 import { C14C_BG, C14C_DECOS, drawC14cBg, drawC14cFloorBg } from './c14c-bg.js';
 // 第148回 第4幕（谷の いちばん下・いちばん おく・わけあう日の 夜明け。c14d-bg.js）
 import { C14D_BG, C14D_DECOS, drawC14dBg, drawC14dFloorBg } from './c14d-bg.js';
+import { C15B_BG, C15B_DECOS, drawC15bBg, drawC15bFloorBg } from './c15b-bg.js'; // 第151回 第5部 第2幕
 
 const BW = 256, BH = 144;
 
@@ -74,6 +75,7 @@ export const C9B_BG = {
   ...C14B_BG,
   ...C14C_BG,
   ...C14D_BG,
+  ...C15B_BG,
 };
 export const C9B_DECOS = new Set(Object.keys(C9B_BG));
 
@@ -227,6 +229,7 @@ export function drawC9bBg(x, d, hor) {
   if (C14B_DECOS.has(d.deco)) return drawC14bBg(x, d, hor);
   if (C14C_DECOS.has(d.deco)) return drawC14cBg(x, d, hor);
   if (C14D_DECOS.has(d.deco)) return drawC14dBg(x, d, hor);
+  if (C15B_DECOS.has(d.deco)) return drawC15bBg(x, d, hor);
   if (d.deco === 'c9b_feast') drawFeast(x, hor);
   else drawUnder(x, hor);
 }
@@ -255,6 +258,7 @@ export function drawC9bFloorBg(x, d, hor) {
   if (C14B_DECOS.has(d.deco)) return drawC14bFloorBg(x, d, hor);
   if (C14C_DECOS.has(d.deco)) return drawC14cFloorBg(x, d, hor);
   if (C14D_DECOS.has(d.deco)) return drawC14dFloorBg(x, d, hor);
+  if (C15B_DECOS.has(d.deco)) return drawC15bFloorBg(x, d, hor);
   if (d.deco === 'c9b_feast') {
     x.fillStyle = 'rgba(0,0,0,0.2)';
     for (let y = hor + 6; y < BH; y += 8) x.fillRect(0, y, BW, 1);

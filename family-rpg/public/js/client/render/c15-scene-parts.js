@@ -6,6 +6,7 @@
 import { M6, at, curve, mix } from './mon-fine-kit.js';
 import { hash2 } from '../../shared/rng.js';
 import { kit } from './c15-buddy-art.js';
+import { SCENE_PARTS_B } from './c15b-scene-parts.js'; // 第151回 第2幕
 
 const R = (i, s) => hash2(i, s, 151), TH = [-0.42, -0.04, 0.36, 0.76, 0.97], so = (r, l) => M6(r, l, TH), TAU = Math.PI * 2, LINE = '#3a2030';
 const DEEP = so(['#123c40', '#195450', '#206c5c', '#2c866c', '#4ca886', '#8cd4ae'], '#0c282e'), LEAF = so(['#1a5444', '#236a48', '#328649', '#4aa24c', '#76c258', '#bce884'], '#123a30'), LIME = so(['#3c7030', '#549440', '#76b848', '#9cd658', '#ccf07c', '#f6ffc8'], '#28481f');
@@ -136,4 +137,5 @@ export const SCENE_PARTS = {
   rock0: S(56, 32, rock(0), { z: 0.72 }), rock1: S(56, 36, rock(1), { z: 0.72 }), bone: S(56, 46, bone, { z: 0.9 }), drift: S(64, 38, drift, { z: 0.86 }), bigshell: S(64, 48, clam(0), { z: 0.76 }), shell2: S(64, 48, clam(1), { z: 0.76 }),
   tent: S(76, 64, tentOf({ w: 30, h: 38, n: 5, a: CLOTH, b: ORG }), { z: 0.84 }), tent2: S(86, 92, tentOf({ w: 36, h: 52, n: 7, a: ORG, b: TEAL, flag: 1 }), { z: 0.84 }), hut: S(92, 96, hut, { z: 0.86 }), pit: S(44, 24, pit, { z: 0.92 }), log: S(52, 26, log, { z: 0.86 }), board: S(44, 46, board, { z: 0.72 }), stall: S(72, 74, stall, { z: 0.84 }), nest: S(58, 28, nest, { z: 0.72, y: 14 }), crates: S(42, 36, crates, { z: 0.8 }),
   tentroll: S(46, 28, tentroll, { z: 0.9 }), stake: S(42, 30, stake), washing: S(60, 46, washing, { z: 0.86 }), coral: S(44, 40, coral), drum: S(58, 36, drum), horn: S(62, 46, horn, { z: 0.9 }), tower: S(200, 208, tower, { y: 196 }),
+  ...SCENE_PARTS_B,
 };
