@@ -1310,7 +1310,7 @@ def(T.C15A_SRAMP, 'c15a_sramp', { mapColor: '#eebfb4' }); // うずの 帯
 def(T.C15A_PEARL, 'c15a_pearl', { solid: true, talkThrough: true, anim: true, mapColor: '#f0e4f4' }); // 光る 真珠
 def(T.C15A_CORAL, 'c15a_coral', { solid: true, talkThrough: true, mapColor: '#f08070' }); // さんご
 def(T.C15A_UPHOLE, 'c15a_uphole', { mapColor: '#fff0b8' }); // 上の 階へ
-def(T.C15A_ASH, 'c15a_ash', { mapColor: '#8a7c78' }); // たき火の あと
+def(T.C15A_ASH, 'c15a_ash', { solid: true, talkThrough: true, mapColor: '#8a7c78' }); // たき火の あと
 def(T.C15A_DRUM, 'c15a_drum', { solid: true, talkThrough: true, mapColor: '#c89058' }); // 木の 太鼓
 def(T.C15A_STOP, 'c15a_stop', { mapColor: '#f9e8d6' }); // 貝の てっぺん
 def(T.C15A_SKY, 'c15a_sky', { solid: true, mapColor: '#a8dcf4' }); // 貝の ふちの 外
