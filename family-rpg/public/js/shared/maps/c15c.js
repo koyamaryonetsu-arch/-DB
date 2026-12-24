@@ -5,13 +5,18 @@ import { T } from '../tiles.js';
 import { npc } from './npc.js';
 import { parseRows16 } from './past.js';
 import { C15B_MAP, PART5_C15B_OPEN } from './c15b-flags.js';
-import { C15C, C15C_NEED, C15C_MAP, C15C_MAP_IDS, C15C_TRACKS, C15C_TABLE, C15C_BATTLE, PART5_C15C_OPEN } from './c15c-flags.js';
+import { C15C, C15C_NEED, C15C_MAP, C15C_MAP_IDS, C15C_TRACKS, C15C_TABLE, C15C_BATTLE, C15C_SHOP_OPEN, PART5_C15C_OPEN } from './c15c-flags.js';
 import { C15C_MARK, C15C_FOLK, C15C_VILLAGE_NAME, C15C_JUNGLE_NAME, C15C_FALL_NAME, C15C_CAVE_NAME, C15C_COVE_NAME } from './c15c-names.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MEDAL_SPOT_BY_ID } from './casino.js';
+import { SHOPS } from '../data/shops.js';
+import { C15C_SHOP_ADD } from '../data/items-c15c.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { landName, landEntry } from '../land-names.js';
 import { VIL_ROWS15C, VIL_POS15C, JUN_ROWS15C, JUN_POS15C, JUN_CHESTS15C, FALL_ROWS15C, FALL_POS15C, FALL_CHESTS15C, COVE_ROWS15C, COVE_POS15C } from './c15c-rows.js';
+
+// 店: 野営地の ポケット屋に、太鼓の 村の 品（c15c_start から。第2幕と 同じ 形）
+if (SHOPS.c15a_stall && !(SHOPS.c15a_stall.more || []).some((e) => e.show?.all?.[0] === C15C_SHOP_OPEN)) (SHOPS.c15a_stall.more ||= []).push({ show: { all: [C15C_SHOP_OPEN] }, items: [...C15C_SHOP_ADD], hello: '太鼓の村の、新しい品よ！\nドン、ドコ、ドンって、作ったの！' });
 
 export const CH15C_MAPS = [...C15C_MAP_IDS];
 export const C15C_CHESTS = {
@@ -92,6 +97,7 @@ function buildFall() {
   m.areaName = (x) => (x >= 44 ? C15C_CAVE_NAME : landEntry('fall1') ? landName('fall1') : C15C_FALL_NAME);
   m.zoneAt = (x, y) => (x >= 44 && rows[y]?.[x] === 'g' && !(Math.abs(x - P.cave.x) <= 5 && y > 40) && x < 74 ? tableOr(C15C_TABLE.fall, 'safe:wait') : 'safe:c15c');
   if (ENCOUNTER_TABLES[C15C_TABLE.fall]) m.spawnCounts = { [C15C_TABLE.fall]: 6 };
+  m.npcs.push(npc('c15c_drop_hook', '大きな釣り針', [61, 30], 'c15cx_hook', 'c15c_drop_hook', { solid: false, show: { all: [C15C.boss], not: [C15C_MARK.hook] } })); // 船団の 忘れ物
   return m;
 }
 const P_NORTH = JUN_POS15C.northIn;
@@ -104,6 +110,10 @@ function buildCove() {
   trig(m, 'c15c_cage_event', { x: 39, y: 23, w: 16, h: 9 }, { all: [C15C.sneak], not: [C15C.mid] });
   trig(m, 'c15c_captain_event', { x: 44, y: 32, w: 3, h: 2 }, { all: [C15C.mid], not: [C15C.boss] });
   m.npcs.push(npc('c15c_cage_npc', 'からくりおり', [48, 28], `mon:${C15C_BATTLE.cage}`, 'c15c_cage_event', { big: true, show: { all: [C15C.sneak], not: [C15C.mid] } }));
+  m.npcs.push(npc('c15c_drop_hat', '羽のついたぼうし', [45, 37], 'c15cx_hat', 'c15c_drop_hat', { solid: false, show: { all: [C15C.boss], not: [C15C_MARK.hat] } })); // さんばしの 先に 船長の 忘れ物
+  // 魔物: ボスの あと だけ（見はりの 灯りを よける 遊びの 間と、おり・船長の 場面の 間は 出ない … world/c15c-steps.js の symBlock）
+  m.zoneAt = (x, y) => (COVE_ROWS15C[y]?.[x] === 'a' && y < 30 && Math.hypot(x - P.arrive.x, y - P.arrive.y) > 7 ? tableOr(C15C_TABLE.cove, 'safe:wait') : 'safe:c15c');
+  if (ENCOUNTER_TABLES[C15C_TABLE.cove]) m.spawnCounts = { [C15C_TABLE.cove]: 7 };
   P.cages.forEach((c, i) => m.gates.push({ x: c.x, y: c.y, open: T.C15C_CAGE_OPEN, closed: T.C15C_CAGE, flag: C15C_MARK[`cage${i + 1}`] }));
   return m;
 }

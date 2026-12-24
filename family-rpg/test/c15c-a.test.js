@@ -43,7 +43,8 @@ test('字の きまり・せりふの 長さ・書かない こと・船団の �
     assert.ok(gameFiles().some((q) => q.endsWith(f)), `kanji-check が 見る: ${f}`);
     assert.deepEqual(checkFile(new URL(`../${f}`, import.meta.url).pathname), [], f);
     const src = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').split('\n').filter((l) => !/^\s*(\/\/|cond:)/.test(l)).map((l) => l.replace(/ \/\/ .*$/, '')).join('\n');
-    for (const m of src.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) { if (!/[ぁ-んァ-ン一-龠]/.test(m[1])) continue; n++; const ls = m[1].replace(/\{buddy\}|\{name\}/g, 'ああああ').replace(/\{\d([^}]*)\}/g, '$1').split('\\n'); assert.ok(ls.length <= 2 && ls.every((l) => [...l].length <= 32), m[1]); }
+    // 船団の 戦いの 文（CREW_BATTLE。技の 説明・ヒント）は 長さの きまりが ちがう → test/c15c-b.test.js
+    for (const m of src.split('export const CREW_BATTLE')[0].matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) { if (!/[ぁ-んァ-ン一-龠]/.test(m[1])) continue; n++; const ls = m[1].replace(/\{buddy\}|\{name\}/g, 'ああああ').replace(/\{\d([^}]*)\}/g, '$1').split('\\n'); assert.ok(ls.length <= 2 && ls.every((l) => [...l].length <= 32), m[1]); }
     for (const w of ['鉄', 'カイ', 'ロボット', '卵から', '未開', 'おくれて', '原始']) assert.ok(!src.includes(w), `「${w}」を 書かない: ${f}`);
     if (!f.includes('crew')) for (const w of ['ツリバリ', 'チクタク', 'ウキ', 'オモリ', 'サーカス']) assert.ok(!src.includes(w), `船団の 名前は c15c-crew.js だけ: ${f}「${w}」`);
   }
@@ -81,4 +82,9 @@ test('クエスト a24〜a26: 1人でも 2人でも 終わる・でたらめに 
   const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c15c-quests-play.mjs'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 });
   assert.equal(r.status, 0, r.stderr.slice(-800));
   assert.equal(Object.keys(JSON.parse(r.stdout.trim().split('\n').pop())).length, 8);
+});
+
+test('つなぎ（第153回）: 魔物の 表は 密林・滝・入江・入江は ボスの あとだけ・店の 8品・見た目の 6品は 別々の 所で 1回ずつ・負けた 時は 入江の 手前', () => {
+  const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c15c-wire-play.mjs'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 });
+  assert.equal(r.status, 0, r.stderr.slice(-800));
 });

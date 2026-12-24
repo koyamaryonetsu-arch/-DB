@@ -8,6 +8,7 @@ import { hideC14c } from '../maps/c14c-flags.js'; // 第147回: 第3幕
 import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
 import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
 import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
+import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
 import { ENCOUNTERS_CH2, FIXED_CH2, ZONE_BG_CH2 } from './encounters-ch2.js';
 import { NIGHT_ENCOUNTERS, NIGHT_ZONE_BG, NIGHT_ZONES } from './night.js';
 import { ENCOUNTERS_CH3, FIXED_CH3, ZONE_BG_CH3 } from './encounters-ch3.js';
@@ -81,6 +82,7 @@ import { ENCOUNTERS_C14C, FIXED_C14C, ZONE_BG_C14C } from './encounters-c14c.js'
 import { ENCOUNTERS_C14D, FIXED_C14D, ZONE_BG_C14D } from './encounters-c14d.js'; // 第4幕
 import { ENCOUNTERS_C15A, FIXED_C15A, ZONE_BG_C15A } from './encounters-c15a.js'; // 第5部 第1章 第1幕
 import { ENCOUNTERS_C15B, FIXED_C15B, ZONE_BG_C15B } from './encounters-c15b.js'; // 第2幕
+import { ENCOUNTERS_C15C, FIXED_C15C, ZONE_BG_C15C } from './encounters-c15c.js'; // 第3幕
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -366,12 +368,17 @@ Object.assign(ZONE_BG, ZONE_BG_C15A);
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C15B);
 Object.assign(FIXED_ENCOUNTERS, FIXED_C15B);
 Object.assign(ZONE_BG, ZONE_BG_C15B);
+// 第3幕「ドンドコ村」の 魔物・からくりおり・船長（encounters-c15c.js）
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C15C);
+Object.assign(FIXED_ENCOUNTERS, FIXED_C15C);
+Object.assign(ZONE_BG, ZONE_BG_C15C);
 hideC14a(ENCOUNTER_TABLES, ENCOUNTERS_C14A);
 hideC14b(ENCOUNTER_TABLES, ENCOUNTERS_C14B);
 hideC14c(ENCOUNTER_TABLES, ENCOUNTERS_C14C);
 hideC14d(ENCOUNTER_TABLES, ENCOUNTERS_C14D);
 hideC15a(ENCOUNTER_TABLES, ENCOUNTERS_C15A);
 hideC15b(ENCOUNTER_TABLES, ENCOUNTERS_C15B);
+hideC15c(ENCOUNTER_TABLES, ENCOUNTERS_C15C);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';
