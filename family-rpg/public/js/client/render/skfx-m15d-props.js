@@ -9,7 +9,7 @@ const O = { lw: 0.9, e: 1.4 }, T = { lw: 0.6, e: 0.8 };
 const both = (fn) => { for (const s of [-1, 1]) fn(s); };
 const eye1 = (g, x, y, r = 1.8) => { fill(g, `E${x} ${y} ${r} ${r * 1.2}`, '#1c1a28'); fill(g, `E${x - r * 0.3} ${y - r * 0.4} ${r * 0.4} ${r * 0.45}`, '#ffffff'); };
 const cheek = (g, x, y, r = 2.6) => fill(g, `E${x} ${y} ${r} ${r * 0.7}`, '#ff8a8a', 0.85);
-const INK = '#24283c', WOOD = '#5c3420', IRON = '#8ca8b0', MOSS = '#7cb860';
+const INK = '#24283c', WOOD = '#5c3420', IRON = '#b4d0d0', MOSS = '#7cb860';
 const word = (g, s, y, size, ink) => { g.save(); g.fillStyle = ink; g.font = `900 ${size}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, y); g.restore(); };
 const card = (g, c = '#fffaf0', ln = '#5c6478') => { shape(g, 'M-13 -20L13 -20Q16 -20 16 -17L16 17Q16 20 13 20L-13 20Q-16 20 -16 17L-16 -17Q-16 -20 -13 -20Z', c, { ...O, lo: '#cfd4dc', line: ln, e: 2 }); fill(g, 'E0 -14.6 2.4 2.4', ln); line(g, 'M-12 -8L12 -8M-12 14L12 14', '#a8b4c8', 1.2); };
 const moss = (g, l) => { for (const [x, y, r] of l) shape(g, `E${x} ${y} ${r} ${r * 0.62}`, MOSS, { ...T, hi: '#d0f0a0', lo: '#4c8450', line: '#2c5438' }); };
@@ -26,12 +26,12 @@ export const PROPS_M15D = {
   // ───── ゼロバン: 機械の 竜の 頭（左むきに つつく）・鉄の 羽 ─────
   m15dhead: (g) => {
     g.translate(-3, 4); g.scale(0.86, 0.86);
-    shape(g, 'M8 -4Q22 -10 27 -26L34 -22Q32 0 16 10Z', '#7c98a4', { ...O, line: INK, e: 2.4 }); for (const [a, b] of [[27, -16], [24, -8], [18, -1]]) line(g, `M${a - 6} ${b - 3}L${a + 5} ${b + 3}`, '#4c6474', 1.6);
-    shape(g, 'M-28 3Q-28 -5 -17 -7Q-8 -18 6 -16Q18 -13 18 -1Q17 10 4 12L-20 12Q-28 11 -28 3Z', IRON, { ...O, hi: '#eafaf8', lo: '#54707c', line: INK, e: 3 }); line(g, 'M-26 5Q-12 8 4 5', INK, 1.6); fill(g, 'E-23 -1 1.6 1.2', INK);
+    shape(g, 'M8 -4Q22 -10 27 -26L34 -22Q32 0 16 10Z', '#a0bec2', { ...O, line: INK, e: 2.4 }); for (const [a, b] of [[27, -16], [24, -8], [18, -1]]) line(g, `M${a - 6} ${b - 3}L${a + 5} ${b + 3}`, '#4c6474', 1.6);
+    shape(g, 'M-28 3Q-28 -5 -17 -7Q-8 -18 6 -16Q18 -13 18 -1Q17 10 4 12L-20 12Q-28 11 -28 3Z', IRON, { ...O, hi: '#eafaf8', lo: '#7c9ca8', line: INK, e: 3 }); line(g, 'M-26 5Q-12 8 4 5', INK, 1.6); fill(g, 'E-23 -1 1.6 1.2', INK); cheek(g, 6, 4, 3);
     shape(g, 'E-1 -5 6.4 6.4', '#fffbe8', { ...T, hi: '#ffffff', lo: '#f4e4b8', line: INK }); fill(g, 'E-2.4 -4.6 2.2 2.8', '#4c5468'); fill(g, 'E-3.4 -6.4 1.1 1.2', '#ffffff'); line(g, 'M-8 -12Q-1 -15 5 -11', '#54707c', 2);
     moss(g, [[5, -16, 7], [13, -12, 5], [24, -20, 4]]); shape(g, 'E3 -21 2.4 2.4', '#ffffff', { ...T, line: '#2c5438' }); fill(g, 'E3 -21 1 1', '#ffd040');
   },
-  m15dhane: (g) => { shape(g, 'M-26 18Q-24 -16 8 -25Q26 -25 28 -16Q18 -14 20 -7Q9 -7 11 1Q-1 1 1 9Q-12 8 -26 18Z', IRON, { ...O, hi: '#eafaf8', lo: '#54707c', line: INK, e: 3 }); for (const d of ['M-20 9Q-6 -10 22 -17', 'M-14 7Q-2 -4 14 -8', 'M-14 9Q-6 3 4 1']) line(g, d, '#5c7884', 1.8); moss(g, [[-14, -6, 6], [-3, -16, 5]]); },
+  m15dhane: (g) => { shape(g, 'M-26 18Q-24 -16 8 -25Q26 -25 28 -16Q18 -14 20 -7Q9 -7 11 1Q-1 1 1 9Q-12 8 -26 18Z', IRON, { ...O, hi: '#eafaf8', lo: '#7c9ca8', line: INK, e: 3 }); for (const d of ['M-20 9Q-6 -10 22 -17', 'M-14 7Q-2 -4 14 -8', 'M-14 9Q-6 3 4 1']) line(g, d, '#5c7884', 1.8); moss(g, [[-14, -6, 6], [-3, -16, 5]]); },
   m15dkoke: (g) => moss(g, [[-6, 3, 9], [7, 4, 8], [1, -4, 8]]),
   // ───── ゆりかご（毛布から、相棒の しっぽの 先だけ）─────
   m15dyuri: (g) => {
