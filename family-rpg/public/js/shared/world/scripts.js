@@ -539,6 +539,8 @@ export class ScriptRun {
         // 第117回 T班: 魔物の 卵の 絵（['showEgg', 卵]。卵が かえる 所。world/eggs.js・client/ui/eggs.js）
         //   （第89回の 'tmAsk'〈宝の地図が いっぱいの 時に えらぶ〉は 第117回で なくした）
         case 'showEgg':
+        // 第139回 M1: 魔物の こまかい 絵を 先に かいて おく（['monReady', しゅぞく, 待つ ms]。world/evolve.js・client/ui/script.js）
+        case 'monReady':
         // 第94回 A班: 見はらし台で 画面を 広く 引く（['c10Wide', true/false]。client/c10a-view.js）
         case 'c10Wide':
           this.batch.push(step);

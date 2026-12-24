@@ -45,6 +45,8 @@ export function bowCheck(world, s, map) {
   if (!p || Math.hypot(p.x + 0.5 - s.x, p.y + 0.6 - s.y) > 1.6) return;
   pickBow(world, s, map, w);
 }
+// 拾った 物の 文（1つだけの 時も）
+export const bowText = (a, b = null) => (!b ? `${ITEMS[a].name}を拾った！` : a === b ? `${ITEMS[a].name}を2つ拾った！` : `${ITEMS[a].name}と、${ITEMS[b].name}を拾った！`);
 export function pickBow(world, s, map, w) {
   const c = s.char, { mats, lv } = bowMats(map), r = world.rng.next();
   const steps = [['sfx', 'sparkle'], ['say', null, '虹のふもとに着いた！\n七色の光が、ふわりと集まってくる…。']];
@@ -55,11 +57,11 @@ export function pickBow(world, s, map, w) {
   } else if (r < BOW_RATES.egg + BOW_RATES.seed) {
     const id = world.rng.pick(BOW_SEEDS);
     addItem(c, id, 1);
-    steps.push(['sfx', 'item'], ['say', null, `${c.name}は${ITEMS[id].name}を拾った！`]);
+    steps.push(['sfx', 'item'], ['say', null, `${c.name}は${bowText(id)}`]);
   } else {
     const a = world.rng.pick(mats), b = world.rng.pick(mats);
     for (const id of [a, b]) addItem(c, id, 1);
-    steps.push(['sfx', 'item'], ['say', null, `${c.name}は${a === b ? `${ITEMS[a].name}を2つ` : `${ITEMS[a].name}と${ITEMS[b].name}`}拾った！`]);
+    steps.push(['sfx', 'item'], ['say', null, `${c.name}は${bowText(a, b)}`]);
   }
   c.bow = { ...(c.bow && typeof c.bow === 'object' ? c.bow : {}), [w.region]: w.slot };
   world.markDirty();

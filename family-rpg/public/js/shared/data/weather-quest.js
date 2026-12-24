@@ -1,6 +1,6 @@
 // 第143回: 雨の日に 始まる たのまれごと「雨の日の、かさの持ち主」（ルミナの町。1人でも 家族でも 5分ほど）
 //
-// ・雨・雷雨の 間だけ、かさ屋の 子ども チコが 町に 出て くる（'@rain'）。受けた あとは 天気が かわっても つづく
+// ・雨・雷雨の 間だけ、かさ屋の 子ども コハルが 町に 出て くる（'@rain'）。受けた あとは 天気が かわっても つづく
 // ・遊び: 雨やどりの 3人の 話を 聞いて、3本の かさの どれが その 人の 物か 当てる（ちがって いても 何度でも）
 //     答え: ヨネじいさん … 青くて 大きい かさ / ナナ … 赤い 水玉の かさ / 絵かきの ルイ … 黄色い 小さな かさ
 // ・天気の 職業の 人・カエルの 仲間が いると、ひとこと ヒント
@@ -9,7 +9,7 @@ import { isWeatherJob } from '../battle-sky.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
-export const WXQ = { on: 'wxq_on', done: 'wxq_done', name: '雨の日の、かさの持ち主', who: 'かさ屋のチコ' };
+export const WXQ = { on: 'wxq_on', done: 'wxq_done', name: '雨の日の、かさの持ち主', who: 'かさ屋のコハル' };
 export const WXQ_FOLKS = [
   { id: 'wxq_a', name: 'ヨネじいさん', right: 0, npc: 'wxq_yone', ask: ['おお、雨やどりじゃよ。\nかさを、店に直しに出しておってのう。', 'わしのかさはな、\n孫と二人で入っても、ぬれんのじゃ。'], hint: '二人で入れる、ということは…。', ok: ['おお、これじゃ、これじゃ！', 'これで、孫をむかえに行けるわい。\nありがとうよ！'] },
   { id: 'wxq_b', name: '女の子のナナ', right: 1, npc: 'wxq_nana', ask: ['くすん…。\nわたしのかさ、まだかなあ。', 'わたしのはね、\n雨粒みたいな丸が、いっぱいなの！'], hint: '雨粒みたいな、丸い模様…。', ok: ['わあ、わたしのかさ！', 'これでもう、雨の日も楽しいね。\nありがとう！'] },
@@ -29,7 +29,7 @@ const folk = (p) => (x) => {
     ['choice', 'どのかさを渡す？', [...WXQ_UMBRELLAS, '後にする'], [
       ...WXQ_UMBRELLAS.map((u, i) => (i === p.right
         ? [['sfx', 'item'], ...S(p.name, ...p.ok), ['flag', p.id], ['sync'],
-          ['if', (y) => !left(y.flag).length, N('かさは、全部渡し終わった！\nかさ屋のチコに知らせよう。'), [
+          ['if', (y) => !left(y.flag).length, N('かさは、全部渡し終わった！\nかさ屋のコハルに知らせよう。'), [
             ['call', (run) => run.say(`残りのかさは、あと${left((k) => !!run.owner.char.flags[k]).length}本だ。`)],
           ]]]
         : [['sfx', 'buzz'], ...S(p.name, `「${u}」？\nうーん、それは、ちがうよ。`), ...N('（話を、もう一度よく聞いてみよう）')])),
@@ -63,7 +63,7 @@ export function wxSubQuests(c, f) {
   if (!f(WXQ.on) || f(WXQ.done)) return [];
   const rest = left(f);
   return [{ name: WXQ.name, who: 'wxq_chiko2', ...(rest.length ? { find: rest[0].npc } : {}), ready: !rest.length,
-    text: rest.length ? `ルミナの町で、かさの持ち主を探そう ${3 - rest.length}/3` : 'かさ屋のチコに知らせよう', hint: '雨やどりをしている人の話を聞けば、どのかさか分かるよ。' }];
+    text: rest.length ? `ルミナの町で、かさの持ち主を探そう ${3 - rest.length}/3` : 'かさ屋のコハルに知らせよう', hint: '雨やどりをしている人の話を聞けば、どのかさか分かるよ。' }];
 }
 // 困っている 人の 一らん（data/subquest-hints.js）
 export const WXQ_HINT = { id: 'wxq', name: WXQ.name, open: ['c1_clear'], start: WXQ.on, done: WXQ.done, place: 'ルミナの町', who: WXQ.who, npc: 'wxq_chiko', hint: '雨の日に、届け先が分からなくなった物があるそうだ' };

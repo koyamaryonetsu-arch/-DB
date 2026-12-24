@@ -6,7 +6,7 @@
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
 import { toast } from './dom.js';
-import { rareNameHtml, rowIcon } from './rarity.js';
+import { rareNameHtml, rowIcons } from './rarity.js';
 import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js';
 import { ITEMS, sellPrice } from '../../shared/data/items.js';
 import { itemCount } from '../../shared/stats.js';
@@ -57,7 +57,7 @@ export async function shopUI(game, data) {
 // 店の ねだん（ひみつのダンジョンの お店は その 店だけの ねだん。data/secret-shop.js）
 const priceOf = (data, id) => data?.prices?.[id] ?? ITEMS[id].price;
 
-function buyRow(game, id, data) {
+function buyRow(game, id, data, icon) {
   const it = ITEMS[id];
   const price = priceOf(data, id);
   let tag = '';
@@ -66,7 +66,7 @@ function buyRow(game, id, data) {
     if (!team.some((r) => r.can)) tag = '<span class="tag muted">装備できない</span>';
     else if (team.some((r) => r.can && !r.same && r.main.d > 0)) tag = '<span class="tag up">↑強くなる</span>';
   }
-  return { value: id, icon: rowIcon(id), label: it.name, html: `${rareNameHtml(id)}${tag}`, right: `${price}G`, rightCls: game.me.gold < price ? 'dis' : 'gold' };
+  return { value: id, icon: icon(id), label: it.name, html: `${rareNameHtml(id)}${tag}`, right: `${price}G`, rightCls: game.me.gold < price ? 'dis' : 'gold' };
 }
 
 async function buyLoop(game, ct, data) {
@@ -74,7 +74,8 @@ async function buyLoop(game, ct, data) {
   let idx = 0;
   while (!ct.closed) {
     await ct.say(line);
-    const rows = data.items.filter((id) => ITEMS[id]).map((id) => buyRow(game, id, data));
+    const icon = rowIcons(data.items);
+    const rows = data.items.filter((id) => ITEMS[id]).map((id) => buyRow(game, id, data, icon));
     const it = await ct.pick(rows, { start: idx, onMove: (x) => ct.info(x ? itemInfo(game, x.value) : null) });
     if (!it) return;
     idx = rows.findIndex((r) => r.value === it.value);
@@ -169,9 +170,10 @@ async function sellLoop(game, ct) {
       return;
     }
     await ct.say(line);
+    const icon = rowIcons(bag.map((e) => e.id));
     const rows = bag.map((e) => ({
       value: e.id,
-      icon: rowIcon(e.id),
+      icon: icon(e.id),
       label: ITEMS[e.id].name,
       html: `${rareNameHtml(e.id)}${ITEMS[e.id].type === 'mat' ? '<span class="tag mat">素材</span>' : ''}<span class="cnt">×${e.n}</span>`,
       right: sellPrice(e.id) > 0 ? `${sellPrice(e.id)}G` : '―',
