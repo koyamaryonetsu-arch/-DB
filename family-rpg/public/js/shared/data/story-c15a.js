@@ -7,6 +7,7 @@
 // ※ 守る こと: 説明しない（見た 物と、ひとことだけ）・第1〜4部の ひみつに ふれない・鉄の 足跡が 何かは だれも 言わない・相棒の わけを 書かない・せりふは 1行 32字・2行 まで
 //   名前は '{n:beach}'・'{buddy}' … 出す 時に 入る（shared/land-names.js）
 import { C15A, C15A_NEED, C15A_MAP, C15A_TRACKS, C15A_BATTLE, C15A_SHOWMON, PART5_TITLE, C15_CHAPTER_TITLE, C15A_ACT_TITLE, C15A_GO_OBJ, C15A_END_OBJ } from '../maps/c15a-flags.js';
+import { PART5_C15B_OPEN, C15B_GO_OBJ } from '../maps/c15b-flags.js';
 import {
   C15A_VILLAGE, C15A_PORT, C15A_MARK, C15A_WORK, C15A_WOODS, C15A_WORKS, C15A_CHIZU, C15A_CHIZU_ART, C15A_ORCA, C15A_ORCA_ART, C15A_YADO, C15A_CHOKI, C15A_PACHI, C15A_ART,
 } from '../maps/c15a-names.js';
@@ -61,7 +62,7 @@ export const C15A_OBJ = {
   door: '{n:cave}の上へ上へと登ろう',
   mid: '{n:cave}のてっぺんへ行こう',
   boss: '{n:cave}のてっぺんで耳をすまそう',
-  act1: C15A_END_OBJ,
+  act1: PART5_C15B_OPEN ? C15B_GO_OBJ : C15A_END_OBJ, // 第2幕が 開いて いれば 第2幕の はじまりの 文（第4部と 同じ 形）
 };
 // 火の 用意（のこり 7とおり）
 const WORK_WORD = [['まき', C15A_WOODS], ['水', [C15A_WORK.water]], ['テント', [C15A_WORK.tent]]];

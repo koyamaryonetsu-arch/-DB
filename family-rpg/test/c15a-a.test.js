@@ -10,6 +10,7 @@ import { MAPS, SEA_PLACES, isBlocked, effectiveTile, condOk } from '../public/js
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { C15A_FUN, C15A_SHOP_ADD } from '../public/js/shared/data/items-c15a.js';
+import { PART5_C15B_OPEN, C15B_GO_OBJ } from '../public/js/shared/maps/c15b-flags.js';
 import { PART5_C15A_OPEN, C15A, C15A_LINE, C15A_NEED, C15A_MAP, C15A_MAP_IDS, C15A_CAVE_MAPS, C15A_BATTLE, C15A_GO_OBJ, C15A_END_OBJ, C15A_SHOP_RANK, hideC15a } from '../public/js/shared/maps/c15a-flags.js';
 import { C15A_MARK, C15A_WORKS, C15A_WOODS, C15A_CHEST_IDS, C15A_VILLAGE } from '../public/js/shared/maps/c15a-names.js';
 import { C15A_CHESTS, FINDS15A } from '../public/js/shared/maps/c15a.js';
@@ -77,12 +78,14 @@ test('下じき: 閉じて いる・約束の 名前・一覧に 出さない �
 });
 
 test('目標: 線の どこでも 台本と 表の 文が 同じ・行き先と 仲間の ひとことが ある・火の 用意の のこり 7とおり', () => {
-  const { progress: P, targets, talk } = ch15Tables(true);
+  const { progress: P, targets, talk } = ch15Tables(true, false);
   const last = (fl) => { const c = { flags: flagsOf(...fl) }; for (let i = P.length - 1; i >= 0; i--) if (P[i][0](c)) return P[i][1]; return null; };
   assert.equal(last(BASE), C15A_GO_OBJ);
-  for (const f of C15A_LINE) assert.equal(last([...BASE, ...UP15(f)]), objective15a(hasOf([...BASE, ...UP15(f)])), f);
+  const END = PART5_C15B_OPEN ? C15B_GO_OBJ : C15A_END_OBJ; // 第2幕が 開いたら、その 先へ
+  for (const f of C15A_LINE.slice(0, -1)) assert.equal(last([...BASE, ...UP15(f)]), objective15a(hasOf([...BASE, ...UP15(f)])), f);
   for (const k of [C15A_MARK.chart, C15A_MARK.down]) assert.equal(last([...BASE, C15A.start, k]), objective15a(hasOf([C15A.start, k])));
-  assert.equal(last([...BASE, ...UP15(C15A.act1)]), C15A_END_OBJ);
+  assert.equal(last([...BASE, ...UP15(C15A.act1)]), END);
+  assert.equal(objective15a(hasOf([...BASE, ...UP15(C15A.act1)])), END);
   assert.equal(new Set(WORK_OBJ_ALL).size, 7);
   for (let b = 0; b < 8; b++) {
     const got = [...(b & 1 ? C15A_WOODS : []), ...(b & 2 ? [C15A_WORKS[3]] : []), ...(b & 4 ? [C15A_WORKS[4]] : [])];
@@ -244,7 +247,7 @@ test('遊ぶ 3: どうくつ（たき火の あと・小さな 太鼓・大ガ�
   bot.send({ t: 'move', x: bot.x, y: bot.y, dir: 'up', moving: false, seq: bot.seq });
   await place(bot, C15A_CAVE_MAPS[2], 17, 17);
   await walkTo(bot, 17, 14, { fought });
-  assert.ok(f(C15A.boss) && f(C15A.act1) && fought.includes(C15A_BATTLE.hermit) && c.objective === C15A_END_OBJ);
+  assert.ok(f(C15A.boss) && f(C15A.act1) && fought.includes(C15A_BATTLE.hermit) && c.objective === (PART5_C15B_OPEN ? C15B_GO_OBJ : C15A_END_OBJ));
   assert.ok(said(bot, '……きゃう。') && said(bot, '一人じゃ、ない') && said(bot, '四角い'));
   // もう 一度 行っても 場面は くり返さない
   await place(bot, C15A_CAVE_MAPS[2], 17, 16);
