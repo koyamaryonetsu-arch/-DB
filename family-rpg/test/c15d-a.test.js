@@ -7,7 +7,9 @@ import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { PART5_C15D_OPEN, C15D, C15D_LINE, C15D_MAP, C15D_MAP_IDS, C15D_GO_OBJ, C15D_END_OBJ, C15D_SHOP } from '../public/js/shared/maps/c15d-flags.js';
 import { C15D_CHEST_IDS, C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
-import { C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
+import { C15C, C15C_MAP, C15C_END_OBJ } from '../public/js/shared/maps/c15c-flags.js';
+import { C15C_OBJ, objective15c } from '../public/js/shared/data/story-c15c.js';
+import { repairObjective } from '../public/js/shared/data/progress.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
 import { c15dScripts, objective15d, C15D_OBJ_ALL, CH15D_OBJECTIVE_TARGETS, CH15D_OBJECTIVE_TALK, TALK15D } from '../public/js/shared/data/story-c15d.js';
 import { C15C_FOLK } from '../public/js/shared/maps/c15c-names.js';
@@ -17,6 +19,12 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 
 const FILES = ['maps/c15d-flags', 'maps/c15d-names', 'maps/c15d', 'data/story-c15d', 'data/c15d-crew', 'world/qv-scenes-c15d'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+test('第3幕の 終わりの 目標: 第4幕が 開いて いれば 第4幕の はじまりへ。前の「続きは…」の ままの 人は ログインの 時に なおる', () => {
+  assert.equal(objective15c((f) => f === C15C.act3), PART5_C15D_OPEN ? C15D_GO_OBJ : C15C_END_OBJ); assert.equal(C15C_OBJ.act3, PART5_C15D_OPEN ? C15D_GO_OBJ : C15C_END_OBJ);
+  if (!PART5_C15D_OPEN) return;
+  const c = { flags: { [C15C.act3]: true }, objective: C15C_END_OBJ }; assert.equal(repairObjective(c), true); assert.equal(c.objective, C15D_GO_OBJ);
+});
 
 test('下じき: 名前の 約束・旗と 道が 合う・目標の 文と 行き先と ひとこと', () => {
   assert.deepEqual(C15D_LINE, ['c15d_start', 'c15d_hide', 'c15d_nest', 'c15d_egg', 'c15d_king', 'c15d_ride', 'c15_act4', 'c15_clear']);
