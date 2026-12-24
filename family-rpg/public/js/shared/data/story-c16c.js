@@ -153,7 +153,7 @@ const bossScene = (first) => [
     ['move', 'mf', [[B[0], B[1]]], { speed: 2 }], mofu('~quake'), ['sfx', 'rumble'], ['shake'],
     ...N('ぶるっ。\n大王が、うれしくてふるえた。'),
     ...S(NO, 'まずい。\n歓迎の、なだれが来るぞ！'),
-    ...S(CZ, 'となりの人と、くっついて！\n…雪を、はらってあげましょう！'),
+    ['call', (run) => run.runSteps(S(CZ, `${run.everyone.length > 1 ? 'となりの人' : '{buddy}'}と、くっついて！\n…雪を、はらってあげましょう！`))], // 1人で 遊ぶ 時は 相棒と
   ] : N('大王は、まだ雪の中だ。\nもう一度、はらってあげよう。')),
   ...showMon(C16C_BATTLE.mofu), ['battle', C16C_BATTLE.mofu], ['showMon', null],
   ...mark(C16C_MARK.calm), ...calmScene(false),

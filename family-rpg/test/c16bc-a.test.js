@@ -68,10 +68,12 @@ test('地図: 行ける・行けない・ボスの 前は すりぬけられな�
   // 石の 道が ない 間・戸が 開く 前・灯りが そろう 前は 先へ 行けない
   const a = reach(C16B_MAP.river, R.arrive); assert.ok(!a.has(RIVERS16B[0].far)); assert.ok(reach(C16B_MAP.river, R.arrive, [C16B.act2]).has(R.north[1]), 'クリアの あとは 道が のこる');
   assert.ok(!reach(C16C_MAP.foot, G.arrive).has({ x: 32, y: 30 })); assert.ok(!reach(C16C_MAP.foot, G.arrive, [C16C.door]).has(G.southIn)); assert.ok(!reach(C16B_MAP.hall, H.arrive).has(H.root)); assert.ok(!reach(C16C_MAP.hall, I.arrive).has(I.root));
-  // 場面の 線は、道の はしから はしまで
-  for (const [id, z, vert] of [[C16B_MAP.hall, H.scene], [C16B_MAP.foot, F.lampScene], [C16B_MAP.river, R.look], [C16B_MAP.river, R.crossScene], [C16C_MAP.hall, I.scene], [C16C_MAP.foot, G.woolScene, 1], [C16C_MAP.foot, G.startScene, 1], [C16C_MAP.cave, V.crackScene, 1]]) {
-    const m = MAPS[id], from = { [C16B_MAP.hall]: H.arrive, [C16B_MAP.foot]: F.arrive, [C16B_MAP.river]: R.arrive, [C16C_MAP.hall]: I.arrive, [C16C_MAP.foot]: G.arrive, [C16C_MAP.cave]: V.arrive }[id], r = reach(id, from, [], id === C16B_MAP.river ? road : undefined);
-    for (let i = 0; i < (vert ? m.h : m.w); i++) { const p = vert ? { x: z.x, y: i } : { x: i, y: z.y }; if (vert && id === C16C_MAP.foot && i > 26) break; if (r.has(p)) assert.ok(vert ? i >= z.y && i < z.y + z.h : i >= z.x && i < z.x + z.w, `${id} すき間 ${p.x},${p.y}`); }
+  // 場面の 線を ふまずに 先へは 行けない
+  for (const [id, z, from, to] of [[C16B_MAP.hall, H.scene, H.arrive, H.stand], [C16B_MAP.foot, F.lampScene, F.arrive, F.grove], [C16B_MAP.river, R.look, R.arrive, RIVERS16B[0].near], [C16B_MAP.river, R.crossScene, RIVERS16B[2].far, R.northIn], [C16C_MAP.hall, I.scene, I.arrive, I.stand], [C16C_MAP.foot, G.woolScene, G.arrive, G.kid], [C16C_MAP.foot, G.startScene, G.arrive, { x: 10, y: 14 }], [C16C_MAP.cave, V.crackScene, V.arrive, V.northIn]]) {
+    const m = MAPS[id], line = m.triggers.find((t) => t.x === z.x && t.y === z.y); assert.ok(line, id);
+    const seen = new Set([Math.floor(from.y) * m.w + Math.floor(from.x)]), q = [[Math.floor(from.x), Math.floor(from.y)]];
+    while (q.length) { const [x, y] = q.pop(); for (const [a, b] of D4) { const X = x + a, Y = y + b, k = Y * m.w + X; if (X < 0 || Y < 0 || X >= m.w || Y >= m.h || seen.has(k) || isBlocked(m, X, Y, () => false) || (X >= z.x && Y >= z.y && X < z.x + (z.w || 1) && Y < z.y + (z.h || 1))) continue; seen.add(k); q.push([X, Y]); } }
+    assert.ok(!seen.has(Math.floor(to.y) * m.w + Math.floor(to.x)), `${id} の 線を すりぬける`); assert.ok(!isBlocked(m, Math.floor(to.x), Math.floor(to.y), () => false), `${id} 先`);
   }
 });
 test('坂: どの 道を すべっても 下の 段に 着く・上にも もどれる（氷の 上で 動けなく ならない）', () => {

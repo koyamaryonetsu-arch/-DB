@@ -60,6 +60,8 @@ export const C16C_FROM_VALLEY = { map: C16C_MAP.foot, to: FOOT_POS16C.arrive, di
 export function attachC16c(maps, open = PART5_C16C_OPEN) {
   add(maps, [buildFoot(), buildCave(), buildHall()]);
   const v = open && maps.c16a_valley, back = v?.ice16;
+  // 両方の 山が 終わった あとの 谷: 火を ともす 竜と 毛の 竜が、ならんで 湯に つかる（谷の マップの bath16: [[x, y], …] が あれば。左から 火・毛・火・毛）
+  (v?.bath16 || []).forEach((q, i) => v.npcs.push(npc(`c16_bath${i}`, i % 2 ? '毛の竜' : '火をともす竜', q, i % 2 ? 'c16a_bather' : 'c16b_lamper_bath', 'c16b_x_bath', { show: after(['c16_act2', 'c16_act3']), noShadow: true })));
   if (back) for (const d of FOOT_POS16C.west) warp(maps[C16C_MAP.foot], d, v.id, back, back.dir || 'left');
 }
 void C16C_MARK;
