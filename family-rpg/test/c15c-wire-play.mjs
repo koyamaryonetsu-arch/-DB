@@ -74,6 +74,13 @@ for (const [seed, lv, want] of [[15504, 1, 1], [15505, 'same', 0]]) {
     assert.ok(c.flags[C15C.mid], '止めずに 戦いへ すすむ'); assert.equal(said, want); assert.equal(!!c.flags[C15C_MARK.weak], !!want);
   }
 }
+// ほんとうの 出番は おりを 5つ 開けた すぐ あと（まだ 並びを かえられる 時）
+{
+  const { world, bot, c } = await player(15507, 5); bot.s.repelUntil = world.now() + 1e9; delete c.flags[C15C.sneak];
+  assert.ok(addMonsterCompanion(world, bot.s, C15C_FRIEND, 1).joined); for (let i = 1; i <= 5; i++) c.flags[C15C_MARK[`cage${i}`]] = true;
+  await place(bot, C15C_MAP.cove, 7, 20, 'right'); for (let i = 0; i < 200 && !c.flags[C15C.sneak]; i++) await settle(world, bot, 5);
+  assert.ok(c.flags[C15C.sneak], 'おりの あと'); assert.ok(c.flags[C15C_MARK.weak], 'ひとこと'); assert.ok(!c.flags[C15C.mid]);
+}
 // 滝の 裏の 水場: 入江の 手前で HPと MPが もどる
 {
   const { world, bot, c } = await player(15506, 5); bot.s.repelUntil = world.now() + 1e9;
