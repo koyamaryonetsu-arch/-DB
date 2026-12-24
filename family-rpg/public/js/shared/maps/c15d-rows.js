@@ -48,7 +48,7 @@ export const BONE_ROWS15D = (() => {
   fill(g, 14, P.gate.y, 18, P.gate.y, 'F'); fill(g, 23, P.gate.y, 28, P.gate.y, 'F');
   for (const r of P.ribs) put(g, [[r.x - 3, r.y], [r.x + 2, r.y]], 'F');
   // かくれる 骨
-  for (const [x, y] of P.hides) big(g, x, y, 2, 'H');
+  for (const [x, y] of P.hides) { big(g, x - 1, y, 2, 'H'); big(g, x + 1, y, 2, 'H'); } // 2まい ならび（相棒も いっしょに かくれられる）
   // 立って いる 物
   for (const [x, y] of [[7, 60], [33, 53], [6, 45], [36, 47], [44, 40], [100, 43], [115, 24]]) if ('dsf'.includes(g[y][x])) g[y][x] = 'T';
   for (const [x, y] of [[13, 55], [29, 48], [13, 41], [55, 38], [80, 42], [106, 32], [106, 14]]) if ('dsf'.includes(g[y][x])) g[y][x] = 'u';
@@ -88,26 +88,34 @@ export const DEEP_ROWS15D = (() => {
   return toRows(g);
 })();
 
-// ───── 朝の 草の 海（260×58。相棒の 背中で、西から 東へ 走る）─────
-// K 入れない 深い 草 / a 背より 高い 草 / g 草 / * 花 / z シダ / U かさの 木 / N 骨 / b つぼみ
-export const RUN15D = { w: 260, h: 58 };
-export const runMid = (x) => 31 + Math.sin(x / 25) * 3.4 + Math.sin(x / 9 + 1) * 1; // 走る 道の まん中
+// ───── 朝の 草の 海（480×44。相棒の 背中で、西から 東へ 走る）─────
+//   けしきが かわって いく（x）: 〜66 夜明け前の 原っぱ → 〜150 花の 帯 → 〜222 小川 3本（とびこえる）→ 〜312 草の 海の 道（高い 草の 間）→ 〜402 首長の 群れ → 丘
+// K 入れない 深い 草 / a 背より 高い 草 / g 草 / * 花 / t 草の 中の 道 / ~ 小川（相棒は とびこえる）/ U かさの 木 / R 岩 / b つぼみ
+export const RUN15D = { w: 480, h: 44 };
+export const runMid = (x) => 23 + Math.sin(x / 25) * 2.6 + Math.sin(x / 9 + 1) * 0.8; // 走る 道の まん中
 export const RUN_POS15D = {
   arrive: { x: 9, y: Math.round(runMid(9)) }, saddles: [{ x: 12, y: 0 }, { x: 14, y: 0 }, { x: 16, y: 0 }].map((p) => ({ x: p.x, y: Math.round(runMid(p.x)) - 2 })),
-  line: 19, goal: 242, hill: { x: 248, y: Math.round(runMid(248)) },
-  birds: [38, 70, 104, 150, 196, 226].map((x, i) => ({ x, y: runMid(x) + (i % 2 ? 3 : -3) })), // いっせいに 飛び立つ 鳥
-  bloom: [54, 88, 122, 166, 210].map((x) => ({ x, y: runMid(x), rx: 9, ry: 5 })), // 花の 原（花びらが まう）
-  friends: [[30, -4, 'c15a_runner'], [33, 4, 'c15b_ostrich'], [94, 5, 'c15a_runner'], [97, -4, 'c15b_ostrich'], [158, -5, 'c15a_runner'], [161, 4, 'c15a_dome']].map(([x, d, m]) => ({ x, y: runMid(x) + d, m })), // いっしょに 走る 竜
-  herd: { y: 25 } /* 草の 原の 北がわ。足の 間も くぐれる */,
+  line: 19, goal: 458, hill: { x: 463, y: Math.round(runMid(463)) },
+  flowers: { x0: 68, x1: 150 }, streams: [166, 186, 207], grassRoad: { x0: 226, x1: 312 }, herdX: { x0: 306, x1: 420 },
+  birds: [36, 60, 112, 158, 196, 218, 318, 352, 398, 436].map((x, i) => ({ x, y: runMid(x) + (i % 2 ? 3 : -3) })), // いっせいに 飛び立つ 鳥
+  friends: [[28, -4, 'c15a_runner'], [31, 4, 'c15b_ostrich'], [118, 5, 'c15a_runner'], [121, -4, 'c15b_ostrich'], [214, -5, 'c15a_runner'], [217, 4, 'c15a_dome'], [330, 5, 'c15b_ostrich'], [334, -3, 'c15a_runner'], [410, 4, 'c15a_dome'], [413, -4, 'c15b_ostrich']].map(([x, d, m]) => ({ x, y: runMid(x) + d, m })), // いっしょに 走る 竜
+  herd: { y: 18 }, // 首長の 群れ（足の 間も くぐれる）
 };
 export const RUN_ROWS15D = (() => {
-  const { w: W, h: H } = RUN15D, g = grid(W, H, 'K'), P = RUN_POS15D;
-  // 北は 広く（首長が 歩く）、南の はしは 遠くに（手前の 草で 相棒が かくれない ように）
-  for (let x = 2; x < W - 2; x++) { const m = runMid(x), n = 17 + Math.sin(x / 13 + 2) * 1.4, q = 14 + Math.sin(x / 11) * 1.2; for (let y = 2; y < H - 2; y++) { const d = y + 0.5 - m; if (d > -n && d < q) g[y][x] = d < 1.6 - n || d > q - 1.2 ? 'a' : 'g'; } }
-  for (const [cx, dy, rx, ry] of [[46, -8, 3, 1.2], [80, -9, 3, 1.2], [112, 9, 3, 1], [136, -8, 3, 1.2], [180, -9, 3, 1.2], [203, 9, 3, 1], [222, -8, 3, 1.2]]) disc(g, cx, runMid(cx) + dy, rx, ry, 'a', ['g']);
-  for (const b of P.bloom) disc(g, b.x, b.y, b.rx, b.ry, '*', ['g']);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'g') { const r = rnd(x, y); if (r < 7) g[y][x] = '*'; } else if (g[y][x] === '*' && rnd(x, y) < 34) g[y][x] = 'g';
-  for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) if (g[y][x] === 'K' && y < runMid(x) && rnd(x, y) > 96) g[y][x] = 'U';
-  fill(g, 6, P.arrive.y - 2, 20, P.arrive.y + 2, 'g'); fill(g, 236, P.hill.y - 3, 253, P.hill.y + 3, 'g');
+  const { w: W, h: H } = RUN15D, g = grid(W, H, 'K'), P = RUN_POS15D, G = P.grassRoad, F = P.flowers;
+  const ease = (x, a, b, w) => Math.max(0, Math.min(1, (x - a) / w, (b - x) / w));
+  // 南の はしは 遠くに（手前の 草で 相棒が かくれない ように）。草の 海の 道だけ せまい
+  for (let x = 2; x < W - 2; x++) {
+    const m = runMid(x), k = ease(x, G.x0, G.x1, 12), n = 15 + Math.sin(x / 13 + 2) * 1.2 - k * 9.4, q = 13 + Math.sin(x / 11) - k * 6;
+    for (let y = 2; y < H - 2; y++) { const d = y + 0.5 - m; if (d > -n && d < q) g[y][x] = d < 1.6 - n || d > q - 1.2 ? 'a' : 'g'; else if (k > 0.2 && d > -n - 6 && d < q + 4) g[y][x] = 'a'; }
+  }
+  for (let y = 2; y < H - 2; y++) for (let x = F.x0; x < F.x1; x++) if (g[y][x] === 'g') { const band = Math.sin((y + Math.sin(x / 8) * 1.6) * 1.05 + x / 30); if (band > -0.25 || rnd(x, y) < 12) g[y][x] = '*'; } // 花の 帯
+  for (const [cx, dy, rx, ry] of [[44, -9, 3, 1.2], [58, 9, 3, 1], [160, -9, 3, 1.2], [196, -8, 3, 1.2], [328, 9, 3, 1], [372, 9, 3, 1], [408, -9, 3, 1.2]]) disc(g, cx, runMid(cx) + dy, rx, ry, 'a', ['g']);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x] === 'g' && rnd(x, y) < 8) g[y][x] = '*';
+  for (let x = G.x0 - 8; x < G.x1 + 8; x++) for (let y = 2; y < H - 2; y++) if (Math.abs(y + 0.5 - runMid(x)) < 1.7 && 'g*'.includes(g[y][x])) g[y][x] = 't';
+  for (const sx of P.streams) for (let y = 2; y < H - 2; y++) { const c = Math.round(sx + Math.sin(y / 5 + sx) * 1.6); for (let x = c - 1; x <= c + 1; x++) if (g[y][x] !== 'K') g[y][x] = '~'; }
+  for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) if (g[y][x] === 'K' && y < runMid(x) && (x < G.x0 - 6 || x > G.x1 + 6) && rnd(x, y) > 95) g[y][x] = 'U';
+  put(g, [[424, 12], [431, 34], [446, 13], [452, 33], [470, 14], [468, 32], [438, 11]], 'R'); put(g, [[428, 13], [442, 33], [456, 12]], 'b');
+  fill(g, 6, P.arrive.y - 2, 20, P.arrive.y + 2, 'g'); fill(g, 452, P.hill.y - 3, 472, P.hill.y + 3, 'g'); for (let x = 452; x < 474; x++) for (let y = P.hill.y - 6; y < P.hill.y + 7; y++) if (g[y][x] === 'g' && rnd(x, y) < 30) g[y][x] = '*';
   return toRows(g);
 })();

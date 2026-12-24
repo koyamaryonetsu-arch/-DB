@@ -43,7 +43,7 @@ import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-ar
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { MONS, standKind, standShut } from './render/mon-fine-cache.js';
-import { mount15, speed15, stepC15d } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
+import { mount15, speed15, stepC15d, hop15 } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -1329,7 +1329,7 @@ export class Field {
     }
     for (const o of this.others.values()) {
       if (this.offStage(o.x, o.y, o.sid)) continue;
-      objs.push({ y: o.y, who: 1, x: o.x, draw: () => this.drawPlayer(o, camX, camY, o.look, o.job, false, o.eq) });
+      objs.push({ y: o.y, who: 1, x: o.x, draw: () => this.drawPlayer(m.ride15 ? { ...o, y: o.y - hop15(this, o) } : o, camX, camY, o.look, o.job, false, o.eq) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         const tp = this.followPos(o, i);
@@ -1353,7 +1353,7 @@ export class Field {
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     const up = this.rideLift(); // 第153回: 花・つる
     if (up || this.riding?.by) objs.push({ y: this.me.y + 3.1, draw: () => this.drawAt(npcSprite(`c15cx_fly_${this.riding.by}`, 'down', this.walkFrame(true)), this.me.x, this.me.y - up, camX, camY, false) });
-    if (!hideMe) objs.push({ y: this.me.y + (up ? 3 : 0), x: this.me.x, who: 1, draw: () => this.drawPlayer(up ? { ...this.me, y: this.me.y - up } : this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
+    if (!hideMe) objs.push({ y: this.me.y + (up ? 3 : 0), x: this.me.x, who: 1, draw: () => this.drawPlayer(up ? { ...this.me, y: this.me.y - up } : this.map.ride15 ? { ...this.me, y: this.me.y - hop15(this, this.me) } : this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
     // 第93回 A班: ひびきの石の 前で 歌って いる スピカ
     const sing = c9dSingingSpica(this);
     if (sing) objs.push({ y: sing.y, draw: () => this.drawAt(npcSprite('c9a_spica', 'down', this.walkFrame(false)), sing.x, sing.y, camX, camY) });
@@ -1709,12 +1709,12 @@ export class Field {
       if (this.game.sky?.entity3d(this, o, false, out, o.look, o.job, o.eq)) continue;
       const mate = o.partyId === this.game.party?.id;
       const oShip = this.isOnWater(o.x, o.y);
-      const oVeh = !oShip && this.otherVehicle(o);
+      const oVeh = !oShip && this.otherVehicle(o), m15 = hop15(this, o);
       const oc = oShip ? this.shipCanvas(o.dir || 'down', undefined, 'p:' + o.sid, () => this.heroes.sprite('p:' + o.sid, o.look, o.job, o.dir || 'down', false, o.eq, this.time))
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir, 'p:' + o.sid, o.moving)
           : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
-      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
+      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, ...(m15 ? { lift: m15 } : {}), alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
@@ -1749,7 +1749,7 @@ export class Field {
         : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir, 'me', this.myStep)
           : this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
       if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
-      const up = this.rideLift();
+      const up = this.rideLift() || hop15(this, this.me);
       if (this.riding?.by) out.push({ key: 'me:fly', canvas: npcSprite(`c15cx_fly_${this.riding.by}`, 'down', this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.03, shadow: false, lift: up + 0.01 });
       out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(up ? { lift: up } : {}), ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
       // トロッコに のっている（第3章）

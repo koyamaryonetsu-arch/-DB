@@ -528,6 +528,7 @@ export function isBlocked(map, x, y, hasFlag) {
   const t = effectiveTile(map, x, y, hasFlag);
   // 海の マップでは 船で 水の 上を すすめる（第4章の 砂の海は すなかぜ号で 砂の 上を）
   if (map.sailable && sailTile(t)) return false;
+  if (map.ride15 && t === T.C15A_RIVER) return false; // 第154回: 相棒の 背中なら、小川も とびこえる
   if (TILE_INFO[t]?.solid ?? true) return true;
   return false;
 }

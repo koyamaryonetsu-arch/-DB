@@ -43,4 +43,4 @@ export const C15D_TABLE = { bone: 't15d_bone', deep: 't15d_deep' };
 export const C15D_LV = { bone: 161, deep: 162, pack: 162, king: 163 };
 export const C15D_SHOP_OPEN = C15D.start; // 店の ランク 21
 export const C15D_BG = { bone: 'c15d_bone', deep: 'c15d_deep', run: 'c15d_run', last: 'c15d_last' };
-export const C15D_TRACKS = { bone: 'c15d_bone', king: 'c15d_king', ride: 'c15_buddy', title: 'c15_title' };
+export const C15D_TRACKS = { bone: 'c15d_bone', king: 'c15d_king', ride: 'c15d_run', last: 'c15d_run', title: 'c15_title' };

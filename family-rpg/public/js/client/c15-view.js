@@ -9,6 +9,7 @@ import { isBlocked } from '../shared/maps/index.js';
 import { npcSprite, trailAt } from './field.js';
 import { makeCanvas } from './render/pixel.js';
 import { drumTo, digTo } from './c15b-view.js';
+import { hideWith } from './c15d-view.js';
 
 const SIDE = 0.98, BACK = 0.5, WALK = 4.4, RUN = 7.5;
 const ACTS = [['sit', 3200], ['sniff', 2200], ['spin', 1300], ['look', 1600], ['sniff', 1800], ['yawn', 1500], ['nemui', 5200], ['sit', 2600], ['sleep', 9000]];
@@ -25,8 +26,8 @@ function step(f, key, o, moving, dt, stage = 1) {
   let b = M.get(key);
   if (!b || b.map !== f.mapId || Math.hypot(b.x - o.x, b.y - o.y) > 7) M.set(key, b = { map: f.mapId, x: o.x, y: o.y + 0.02, dir: 'down', side: 1, still: 0, act: null, n: key.length * 3, moving: false });
   const S = (f.map.sniff || []).find((r) => o.x >= r.x && o.x < r.x + r.w && o.y >= r.y && o.y < r.y + r.h) || ((to) => (to ? { to } : null))(digTo(f) || drumTo(f)); // 第2幕: 太鼓の 方・埋まった 品
-  let tx, ty;
-  if (S) {
+  let tx, ty; const H = hideWith(f, o); b.hide = !!H; // 第154回: 骨の かげで、となりに ふせる
+  if (H) { [tx, ty] = [H.x, H.y]; b.sniff = null; } else if (S) {
     const d = Math.hypot(S.to.x + 0.5 - o.x, S.to.y + 0.5 - o.y) || 1, k = Math.min(1.7, d);
     tx = o.x + ((S.to.x + 0.5 - o.x) / d) * k; ty = o.y + ((S.to.y + 0.5 - o.y) / d) * k;
     if (!free(f, tx, ty)) { tx = o.x + ((S.to.x + 0.5 - o.x) / d) * 0.8; ty = o.y + ((S.to.y + 0.5 - o.y) / d) * 0.8; }
@@ -49,7 +50,7 @@ function step(f, key, o, moving, dt, stage = 1) {
   } else {
     b.moving = false;
     b.still += dt;
-    if (S) {
+    if (H) { b.dir = H.dir; b.act = 'fuse'; b.still = 0; b.until = 0; } else if (S) {
       const sx = S.to.x + 0.5 - b.x, sy = S.to.y + 0.5 - b.y;
       b.dir = Math.abs(sx) > Math.abs(sy) ? (sx < 0 ? 'left' : 'right') : sy < 0 ? 'up' : 'down';
       b.act = Math.floor(f.time / 700) % 3 === 2 ? null : 'sniff';
@@ -94,12 +95,12 @@ function mark(kind) {
   x.font = `bold ${kind === 'z' ? 26 : 22}px sans-serif`;
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
   x.lineWidth = 6; x.strokeStyle = '#2a2430'; x.fillStyle = kind === 'z' ? '#d8e8ff' : '#fff4c8';
-  const t = kind === 'z' ? 'Z' : { left: '← くんくん', right: 'くんくん →', up: '↑ くんくん', down: '↓ くんくん' }[kind];
+  const t = kind === 'z' ? 'Z' : { left: '← くんくん', right: 'くんくん →', up: '↑ くんくん', down: '↓ くんくん', hush: '…' }[kind];
   x.strokeText(t, c.width / 2, 23); x.fillText(t, c.width / 2, 23);
   marks.set(kind, c);
   return c;
 }
-const markOf = (b) => (b.act === 'nemui' || b.act === 'sleep' ? 'z' : b.sniff && !b.moving ? b.dir : null);
+const markOf = (b) => (b.hide ? (b.moving ? null : 'hush') : b.act === 'nemui' || b.act === 'sleep' ? 'z' : b.sniff && !b.moving ? b.dir : null);
 const hop = (f, b) => (b.moving ? Math.abs(Math.sin(f.time / 95)) * 0.07 : 0);
 
 export function buddyObjs2D(f, objs, camX, camY) {

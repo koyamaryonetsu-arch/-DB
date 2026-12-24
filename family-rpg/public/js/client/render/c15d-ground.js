@@ -16,6 +16,8 @@ export function kingNestSheet(p, makeCanvas) {
     return [...c, 1 - sm(0.98, 1.06, r)];
   });
 }
+// 骨の 板の 丸い かげ（足音の 道。ふちが やわらかい）
+export const shadeSheet = (p, makeCanvas) => sheet(p.w, p.h, 16, makeCanvas, (x, y) => { const r = Math.hypot((x - p.w / 2) / (p.w / 2), (y - p.h / 2) / (p.h / 2)); return r >= 1 ? null : [52, 34, 62, 0.5 * (1 - sm(0.45, 1, r))]; });
 const boxD = (x, y, cx, cy, hw, hh, r) => { const u = Math.abs(x - cx) - hw + r, v = Math.abs(y - cy) - hh + r; return Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0) - r; };
 export function ironSheet(p, makeCanvas) {
   const w = p.w || 2, h = p.h || 3, N = (h - 0.5) / 2.5, cx = w / 2, cy = h / 2;

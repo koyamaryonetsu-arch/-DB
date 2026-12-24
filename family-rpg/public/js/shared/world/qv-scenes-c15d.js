@@ -6,9 +6,10 @@
 import { addScenes, arrowTo } from './qv-scenes.js';
 import { C15D, C15D_MAP } from '../maps/c15d-flags.js';
 import { C15D_MARK, SADDLES } from '../maps/c15d-names.js';
-import { BONE_POS15D as B, RUN_POS15D as R, runMid } from '../maps/c15d-rows.js';
+import { BONE_POS15D as B, RUN_POS15D as R } from '../maps/c15d-rows.js';
 import { KING, KING_STEP } from '../c15d-king.js';
 import { herdNow } from '../c15-herd.js';
+import { SHADE15D, inShade15d } from '../c15d-shade.js';
 import { MAPS } from '../maps/index.js';
 import { C15D_HOOKS } from '../data/story-c15d.js';
 import { VEHICLES } from '../data/vehicles.js';
@@ -17,8 +18,7 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const has = (c, f) => !!c.flags?.[f];
 
 // ═════════════ 足音の 道 ═════════════
-export const SHADE15D = B.hides.map(([x, y]) => ({ x: x + 1, y: y + 1.5 })); // 骨の かげ（南がわ）
-export const inShade15d = (s) => SHADE15D.some((q) => Math.abs(s.x - q.x) < 1.5 && s.y - q.y > -0.8 && s.y - q.y < 0.95);
+export { SHADE15D, inShade15d };
 const inRoad = (s) => s.x > B.road.x0 - 6 && s.x < B.goal.x && s.y < 28.4;
 export const REST15D = 5600, NEAR15D = 3000, WALK15D = 5.2; // 静かな 間・足音が 近づく 間（ミリ秒）・歩く 速さ（マス/秒）
 const eye = (st) => (st.found >= 4 ? 0 : Math.max(6, 15 - st.found * 3)); // 見える 長さ（マス）
@@ -30,7 +30,7 @@ const HIDE = {
   init(g) { g.live = true; g.st = { ph: 'rest', t: 2600, k: null, found: 0, n: 0, seen: new Map(), last: new Map(), hit: null, goal: 0, said: 0 }; },
   tick(g, dt, k) {
     const st = g.st, on = k.parts.filter(inRoad); st.t -= dt;
-    for (const s of k.parts) { const i = SHADE15D.findIndex((q) => dist(q, s) < 1.7); if (i >= 0) st.last.set(s.id, i); }
+    for (const s of k.parts) { const i = SHADE15D.findIndex((q) => Math.abs(q.x - s.x) < 2.7 && Math.abs(q.y - s.y) < 1.4); if (i >= 0) st.last.set(s.id, i); }
     // 東の はしに 着いた: みんな そろうか、12びょうで
     const done = k.parts.filter((s) => s.x >= B.goal.x - 0.5);
     if (done.length) { st.goal += dt; if ((done.length === k.parts.length || st.goal > 12000) && !st.fin) { st.fin = true; k.all(C15D_HOOKS.hideEnd(), done[0]); return; } }
@@ -72,11 +72,11 @@ const HIDE = {
   },
   king: (g) => g.st.k,
   objs(g) {
-    const st = g.st, out = SHADE15D.map((q, i) => ({ id: `sh${i}`, s: 'c15cx_shade', x: q.x, y: q.y + 0.5 }));
+    const st = g.st, out = [];
     if (st.hit) { const h = st.hit; if (h.t < 1500) out.push({ id: 'sn', s: 'c15d_sniff', x: h.s.x, y: h.s.y - 0.4, z: 0.9 }); else if (h.p) out.push({ id: 'sn', s: 'c15d_sniff', x: h.p.x, y: h.p.y, z: 0.4, k: 1.7 }); }
     return out;
   },
-  tag(g, s) { if (g.st.n > 2 || inShade15d(s) || g.st.ph === 'rest' && g.st.n) return null; const q = SHADE15D.map((p) => ({ p, d: dist(p, s) })).sort((a, b) => a.d - b.d)[0]; return q && q.d < 11 ? [q.p.x, q.p.y - 2.7, 'かくれる骨'] : null; },
+  tag(g, s) { if (inShade15d(s)) return [s.x, s.y - 1.75, '（かくれている）']; if (g.st.n > 2 || g.st.ph === 'rest' && g.st.n) return null; const q = SHADE15D.map((p) => ({ p, d: dist(p, s) })).sort((a, b) => a.d - b.d)[0]; return q && q.d < 11 ? [q.p.x, q.p.y - 3.1, 'かくれる骨'] : null; },
   hud(g, k, s) {
     if (!s) return {};
     const st = g.st, n = `あと${Math.max(0, Math.round(B.goal.x - s.x))}歩`, shade = inShade15d(s), q = SHADE15D.map((p) => ({ p, d: dist(p, s) })).sort((a, b) => a.d - b.d)[0].p;
@@ -88,7 +88,6 @@ const HIDE = {
 };
 
 // ═════════════ 相棒の 背中で 走る ═════════════
-const LANE = 7; // 道の まん中から 北・南に 走れる はば（めやす）
 export const RIDE_GOAL = R.goal;
 const sadNo = (s) => Number(s.char.quests?.c15dSad) || 0;
 export function setSaddle(s, n) {
@@ -99,6 +98,8 @@ export function setSaddle(s, n) {
   if (!c.vehicle || SADDLES.some((q) => q?.id === c.vehicle)) c.vehicle = id; // ほかの 乗り物を えらんで いる 人の えらびは かえない
 }
 const freeSad = (k, s) => { const used = new Set(k.parts.filter((m) => m !== s).map(sadNo)); return [1, 2, 3].find((n) => !used.has(n)) || 1; };
+// 帯の 言葉（場所ごと）
+const WORD = [[66, '→　東の丘まで。ボタンで、ほえるよ'], [150, '→　花の中を、走ろう'], [222, '→　小川だ。そのまま、飛びこえる！'], [312, '→　草の海の、道だ'], [404, '→　首長の足の間を、くぐれるよ'], [999, '→　丘が、見えてきた！']];
 const CALL = ['きゃおーん！', 'がおーっ！', 'きゅおーん！'];
 const RIDE = {
   map: C15D_MAP.run,
@@ -111,7 +112,7 @@ const RIDE = {
       if (!st.up.has(s.id) && (s.x > R.line || (sadNo(s) && s.x > R.line - 3.4))) mount(g, s, sadNo(s) || freeSad(k, s), k); // えらばないで 走り出しても、空いて いる くらで
       st.far = Math.max(st.far, s.x);
       // 花びら
-      const b = R.bloom.some((q) => ((s.x - q.x) / q.rx) ** 2 + ((s.y - q.y) / q.ry) ** 2 < 1), t = (st.petal.get(s.id) || 0) - dt;
+      const b = s.x > R.flowers.x0 && s.x < R.flowers.x1, t = (st.petal.get(s.id) || 0) - dt;
       if (b && s.moving && t <= 0) { k.sfx('c15b_rustle'); st.petal.set(s.id, 700); } else st.petal.set(s.id, t);
       if (st.roar.get(s.id) > 0) st.roar.set(s.id, st.roar.get(s.id) - dt);
     }
@@ -133,7 +134,7 @@ const RIDE = {
     }
     // 丘に 着いた: みんな そろうか、10びょうで
     const done = k.parts.filter((s) => s.x >= R.goal);
-    if (done.length) { st.end += dt; if ((done.length === k.parts.length || st.end > 10000) && !st.fin) { st.fin = true; if (g.os.qvAgain === 'c15d_ride' && has(g.os.char, C15D_MARK.goal)) k.finish(C15D_HOOKS.rideAgainEnd()); else k.all(C15D_HOOKS.rideEnd(), done[0]); } }
+    if (done.length) { st.end += dt; if ((done.length === k.parts.length ? st.end > 5600 : st.end > 12000) && !st.fin) { st.fin = true; if (g.os.qvAgain === 'c15d_ride' && has(g.os.char, C15D_MARK.goal)) k.finish(C15D_HOOKS.rideAgainEnd()); else k.all(C15D_HOOKS.rideEnd(), done[0]); } }
   },
   use(g, s, p, k) {
     const st = g.st;
@@ -153,16 +154,16 @@ const RIDE = {
     st.pals.forEach((p, i) => { if (Math.abs(p.x - st.far) < 30 && !(p.off && p.t > 3000)) out.push({ id: `pl${i}`, s: `mon:${p.m}`, x: p.x, y: p.y, z: p.on ? Math.abs(Math.sin(p.t / 120)) * 0.35 : 0, d: 'right', k: 0.8 }); });
     return out;
   },
-  // 夜明け前 → 朝。いちばん 先の 人に 合わせて 明るく なる
-  light: (g) => (0.972 + Math.min(1, Math.max(0, (g.st.far - 20) / 190)) * 0.085) % 1,
+  // 時こく（0 ＝ 朝6時。光と 曲が 読む）: くらを えらぶ 前 0.965 → 走り出す 0.98〜0.999 → 首長の 群れから 0〜0.06（朝日）→ 丘で 0.1 まで
+  light: (g) => { const st = g.st, u = Math.max(0, (st.far - R.line) / (R.goal - R.line)); return !st.up.size ? 0.965 : u < 0.6 ? 0.98 + 0.019 * u / 0.6 : st.end > 0 ? Math.min(0.1, 0.06 + st.end / 140000) : Math.min(0.06, (u - 0.6) * 0.15); },
   wind: (g, s) => (s && g.st.up.has(s.id) ? (g.st.wind.get(s.id) ? 2 : 1) : 0),
   tag(g, s) { const st = g.st; if (st.up.has(s.id)) return null; const q = R.saddles.map((p, i) => ({ p, i, d: dist({ x: p.x + 0.5, y: p.y + 0.9 }, s) })).filter((o) => o.d < 2.6).sort((a, b) => a.d - b.d)[0]; return q ? [q.p.x + 0.5, q.p.y - 0.9, SADDLES[q.i + 1].name] : null; },
   hud(g, k, s) {
     if (!s) return {};
     const st = g.st, u = Math.max(0, Math.min(1, (s.x - R.line) / (R.goal - R.line)));
     if (!st.up.has(s.id)) return { t: '朝の草の海', s: '好きなくらを選ぼう（そのまま走っても、いいよ）' };
-    if (s.x >= R.goal) return { t: '着いた！', s: 'みんなを待とう' };
-    return { t: st.wind.get(s.id) ? '風に、乗った！' : '{buddy}と、走ろう', g: u, c: st.wind.get(s.id) ? '#8ae8ff' : '#ffd86a', s: u < 0.12 ? '→　東の丘まで。ボタンで、ほえるよ' : u > 0.86 ? '→　丘が、見えてきた！' : '→　どこまでも、走れる' };
+    if (s.x >= R.goal) return { t: '着いた！', s: '東の空を、見てみよう' };
+    return { t: st.wind.get(s.id) ? '風に、乗った！' : '{buddy}と、走ろう', g: u, c: st.wind.get(s.id) ? '#8ae8ff' : '#ffd86a', s: WORD.find(([x]) => s.x < x)[1] };
   },
 };
 function mount(g, s, n, k) {
@@ -170,7 +171,6 @@ function mount(g, s, n, k) {
   k.sfx('chest'); k.pop(s.x, s.y - 2.2, `${SADDLES[n].name}！`, 1100); k.world.sendSelf(s); k.world.markDirty();
   if (first && g.st.up.size === 1) k.say(C15D_HOOKS.go, 2600);
 }
-void LANE; void runMid;
 const oldTick = RIDE.tick;
 RIDE.tick = (g, dt, k) => { const b = g.st.back; if (b && (b.t -= dt) <= 0) { g.st.back = null; k.sfx('c15_horn'); k.pop(b.x, R.herd.y - 4.5, 'ぼおお…ん', 1700); if (!g.st.seenHerd) { g.st.seenHerd = true; k.say('遠くの首長が、返事をした', 2400); } } oldTick(g, dt, k); };
 addScenes({ c15d_hide: HIDE, c15d_ride: RIDE });

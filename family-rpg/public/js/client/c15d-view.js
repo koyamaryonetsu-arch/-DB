@@ -3,9 +3,13 @@
 //   ・風: 画面の 上に かさねる 紙。速さに 合わせて 白い すじ・草の 切れはし・花びらが 後ろへ 流れる
 //   ・王（snap の qs の kg = [x, y, 向き, 歩いた 長さ, しぐさ, 大きさ]）: 足あとが すべらない ように、場所と 長さを いっしょに なめらかに
 import { SADDLES, saddleOf } from '../shared/maps/c15d-names.js';
+import { RUN_POS15D as R } from '../shared/maps/c15d-rows.js';
+import { SHADE15D } from '../shared/c15d-shade.js';
 import { T } from '../shared/tiles.js';
+import { makeCanvas } from './render/pixel.js';
+import { peaks } from './render/c15d-bg.js';
 
-const GAIT = 1.42, WIND = 1.6; // 走る はやさ（歩く 速さの 何ばい。ふつうの 走りは 1.35）
+const GAIT = 1.2, WIND = 1.36; // 走る はやさ（歩く 速さの 何ばい。ふつうの 走りは 1.35）
 export const riding15 = (f) => !!f.map?.ride15 && !!saddleOf(f.game.me) && !!f.qs?.wd;
 // 自分の 乗り物（null … ふつうの 決まり）
 export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (riding15(f) || f.rode15 && f.game.busy ? saddleOf(f.game.me) : null) : null);
@@ -22,8 +26,8 @@ export function stepC15d(f, dt) {
   const q = f.qs?.kg;
   if (q) { const a = Math.min(1, dt / 110); q.go = Math.abs(q.tx - q.x) > 0.02; q.x += (q.tx - q.x) * a; q.dist += (q.td - q.dist) * a; }
   f.rode15 = f.map?.ride15 && (f.rode15 || riding15(f));
-  if (f.map?.ride15) { if (f.ride15Map !== f.mapId || f.ride15Bgm !== f.game.audio?.bgmId) { f.ride15Map = f.mapId; f.ride15Bgm = f.game.audio?.bgmId; f.game.audio?.setPhase?.(3); } } else f.ride15Map = null;
-  if (riding15(f) && f.me.moving && !f.game.busy) { f.gallop = (f.gallop || 0) - dt; if (f.gallop <= 0) { f.gallop = f.qs.wd > 1 ? 210 : 240; f.game.audio?.sfx?.('c15d_gallop'); } }
+  if (riding15(f)) { const h = hop15(f, f.me) > 0; if (h && !f.hop15) f.game.audio?.sfx?.('jump'); if (!h && f.hop15) f.game.audio?.sfx?.('c15d_gallop'); f.hop15 = h; }
+  if (riding15(f) && f.me.moving && !f.hop15 && !f.game.busy) { f.gallop = (f.gallop || 0) - dt; if (f.gallop <= 0) { f.gallop = f.qs.wd > 1 ? 210 : 240; f.game.audio?.sfx?.('c15d_gallop'); } }
   // カメラを 少し 引く（走る 時・王が 通る 道）。2.5D は なめらかに・2D は 1だん
   const z = riding15(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : 1; f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
   if (f.far15d !== z > 1) { f.far15d = z > 1; if (f.view !== '3d') f.resize?.(); }
@@ -36,17 +40,62 @@ export const kingQs = (f) => { const q = f.qs?.id && f.qs.kg; return q ? { x: q.
 // カメラ: 走る 先と、北の 首長が 見える ように 少し ずらす
 export const look15 = (f) => { if (f.qs?.id === 'c15d_hide') { f.up15 = Math.min(4.6, (f.up15 || 0) + 0.05); return { x: f.me.x, y: f.me.y - f.up15 }; } f.up15 = 0; if (!riding15(f)) return null; const w = f.windAt || {}; f.look15 = (f.look15 || 0) + ((w.vx || 0) * 0.3 - (f.look15 || 0)) * 0.04; return { x: f.me.x + Math.max(-2.6, Math.min(2.6, f.look15)), y: f.me.y - 2.6 }; };
 
+// 小川を とびこえる 高さ（場所だけで きまる ＝ 家族の 画面でも おなじ）
+const streamX = (sx, y) => Math.round(sx + Math.sin(y / 5 + sx) * 1.6) + 0.5;
+export function hop15(f, o, moving = o.moving) {
+  if (!f.map?.ride15 || !moving) return 0;
+  for (const sx of R.streams) { const d = Math.abs(o.x - streamX(sx, Math.floor(o.y))); if (d < 3) return (1 - (d / 3) ** 2) * 1.25; }
+  return 0;
+}
+// 朝の 色（走った 分だけ、夜明け前の むらさき → だいだい → 金色）。画面 ぜんたいに かける
+const SKY = [[0, [122, 120, 196]], [0.1, [170, 134, 196]], [0.24, [255, 164, 124]], [0.46, [255, 190, 116]], [0.72, [255, 214, 138]], [1, [255, 240, 204]]];
+const prog = (f) => Math.max(0, Math.min(1, (f.me.x - R.line) / (R.goal - R.line)));
+export function dawn15(f) {
+  if (!f.map?.ride15) return null;
+  const u = prog(f), i = Math.max(1, SKY.findIndex(([t]) => u <= t)), [a, A] = SKY[i - 1], [b, B] = SKY[i], k = Math.max(0, Math.min(1, (u - a) / (b - a))), s = f.sun15 || 0; return A.map((v, j) => { const c = v + (B[j] - v) * k; return c + ([255, 248, 226][j] - c) * s * 0.6; });
+}
+// ───── 骨の かげに いっしょに かくれる 相棒（足音の 道）─────
+export function hideWith(f, o) {
+  if (f.qs?.id !== 'c15d_hide') return null;
+  const q = SHADE15D.find((p) => Math.abs(o.x - p.x) < 2.7 && o.y - p.y > -0.8 && o.y - p.y < 0.95);
+  return q ? { x: q.x + (o.x > q.x ? -1.15 : 1.15), y: q.y - 0.45, dir: o.x > q.x ? 'right' : 'left' } : null;
+}
 // ───── 風 ─────
-const N = 46, rnd = Math.random;
+const N = 46, rnd = Math.random, ss = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+// 遠くの 山の かげ（左 … 火の 山・右 … 氷の 山）。1まいずつ
+let hills = null;
+function hillCanvas() {
+  if (hills) return hills;
+  const C = { smoke: () => 'rgba(255,226,206,0.55)', fire: ['#b87c86', '#a06a7c'], lava: ['#f07c50', '#ffd08a'], ice: ['#a4b4dc', '#8c9ccc', '#fff4ec'] }, Z = 4;
+  return (hills = [0, 1].map((i) => { const c = makeCanvas(96 * Z, 84 * Z), g = c.getContext('2d'), no = 'rgba(0,0,0,0)'; g.scale(Z, Z); peaks(g, 82, i ? { ...C, smoke: () => no, fire: [no, no], lava: [no, no] } : { ...C, ice: [no, no, no] }, 1, i ? 48 - 25 : 48 + 24, false); return c; }));
+}
+function farStrip(f, g, W, H, dt) {
+  const u = f.me.x, H1 = R.herdX.x1, fire = ss(226, 258, u) * (1 - ss(300, 314, u)) + ss(H1 - 4, H1 + 14, u), ice = ss(H1 + 8, H1 + 32, u), sp = f.windAt ? Math.hypot(f.windAt.vx, f.windAt.vy) : 0;
+  const up = u >= R.goal - 2 && sp < 2.5 ? 1 : 0; f.sun15 = Math.max(0, Math.min(1, (f.sun15 || 0) + (up ? dt / 5200 : u < R.goal - 12 ? -dt / 800 : 0))); // 丘で 止まると 朝日
+  const day = ss(0.06, 0.5, prog(f)), sun = f.sun15, hs = H * ((W < 640 ? 0.3 : 0.34) + 0.14 * ss(0, 0.5, sun)), k = Math.max(fire, sun);
+  // 金色の 空気（右上 ＝ 日の のぼる 方から）
+  const q = g.createRadialGradient(W * 0.86, -H * 0.1, 0, W * 0.86, -H * 0.1, Math.max(W, H) * 1.15); q.addColorStop(0, `rgba(255,196,96,${(0.5 * day + 0.2 * sun).toFixed(3)})`); q.addColorStop(0.45, `rgba(255,160,84,${(0.2 * day).toFixed(3)})`); q.addColorStop(1, 'rgba(255,150,90,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  if (day > 0.05) { g.save(); g.globalAlpha = 0.1 * day; g.fillStyle = '#fff0c0'; for (let i = 0; i < 5; i++) { const a = 1.9 + i * 0.24 + Math.sin(f.time / 4000 + i) * 0.04, L = Math.max(W, H) * 1.6, x = W * 0.9, y = -H * 0.06; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.lineTo(x + Math.cos(a + 0.08) * L, y + Math.sin(a + 0.08) * L); g.fill(); } g.restore(); }
+  if (k <= 0.01) return;
+  if (!f.farC || f.farC.width !== W || f.farC.height !== Math.ceil(H / 2)) { f.farC = document.createElement('canvas'); f.farC.width = W; f.farC.height = Math.ceil(H / 2); }
+  const c = f.farC, x = c.getContext('2d'), [A, B] = hillCanvas(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
+  const s = x.createLinearGradient(0, 0, 0, hs); s.addColorStop(0, sun > 0.4 ? '#8ec4ec' : '#c8a0c8'); s.addColorStop(0.5, '#ffc890'); s.addColorStop(1, '#fff0b8'); x.fillStyle = s; x.fillRect(0, 0, W, hs);
+  const X = W * (0.62 - 0.16 * ss(226, R.goal, u)), h = hs * 0.86, w = h * 96 / 84, by = hs * 0.88;
+  if (sun > 0) { const sy = by + h * 0.16 - sun * h * 0.6, v = x.createRadialGradient(X, sy, 0, X, sy, h * 1.7); v.addColorStop(0, 'rgba(255,255,236,1)'); v.addColorStop(0.1, 'rgba(255,250,206,0.98)'); v.addColorStop(0.13, 'rgba(255,226,140,0.75)'); v.addColorStop(1, 'rgba(255,190,110,0)'); x.fillStyle = v; x.fillRect(0, 0, W, hs); }
+  x.globalAlpha = fire; x.drawImage(A, X - w * 1.03, by - h * (0.86 + 0.14 * fire) + h * 0.02, w, h); x.globalAlpha = ice; x.drawImage(B, X + w * 0.03, by - h * (0.86 + 0.14 * ice) + h * 0.02, w, h); x.globalAlpha = 1;
+  x.fillStyle = '#c8b06c'; x.beginPath(); x.moveTo(0, hs); for (let i = 0; i <= W; i += 12) x.lineTo(i, by + Math.sin(i * 0.012 + u * 0.02) * hs * 0.03); x.lineTo(W, hs); x.fill();
+  x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, by - 2, 0, hs); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, by - 2, W, H);
+  g.globalAlpha = k * 0.94; g.drawImage(c, 0, 0); g.globalAlpha = 1;
+}
 function windFx(f, dt) {
   const on = f.map?.ride15 && !f.game.battle, last = f.windAt || (f.windAt = { x: f.me.x, y: f.me.y, vx: 0, vy: 0 });
   const vx = dt > 0 ? (f.me.x - last.x) / dt * 1000 : 0, vy = dt > 0 ? (f.me.y - last.y) / dt * 1000 : 0; last.x = f.me.x; last.y = f.me.y;
   if (!on) { if (f.windEl) { f.windEl.remove(); f.windEl = null; } return; }
   const a = Math.min(1, dt / 260); if (Math.abs(vx) < 40) { last.vx += (vx - last.vx) * a; last.vy += (vy - last.vy) * a; }
   const sp = Math.hypot(last.vx, last.vy), k = Math.max(0, Math.min(1, (sp - 3.5) / 5)), ui = document.getElementById('ui');
-  if (!f.windEl) { f.windEl = document.createElement('canvas'); f.windEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; ui.prepend(f.windEl); f.windP = Array.from({ length: N }, (_, i) => ({ x: rnd(), y: rnd(), z: 0.5 + rnd(), t: i % 6 === 0 ? 1 : i % 5 === 0 ? 2 : 0, r: rnd() * 6 })); }
+  if (!f.windEl) { f.windEl = document.createElement('canvas'); f.windEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; const lb = document.getElementById('labels'); lb.parentNode.insertBefore(f.windEl, lb); f.windP = Array.from({ length: N }, (_, i) => ({ x: rnd(), y: rnd(), z: 0.5 + rnd(), t: i % 6 === 0 ? 1 : i % 5 === 0 ? 2 : 0, r: rnd() * 6 })); }
   const c = f.windEl, W = ui.clientWidth, H = ui.clientHeight; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
-  const g = c.getContext('2d'); g.clearRect(0, 0, W, H); if (k <= 0.02) return;
+  const g = c.getContext('2d'); g.clearRect(0, 0, W, H); if (!f.nightOverride) farStrip(f, g, W, H, dt); if (k <= 0.02) return;
   const flower = f.map.tiles[Math.floor(f.me.y - 0.1) * f.map.w + Math.floor(f.me.x)] === T.C15A_FLOWER; f.petalK = Math.max(0, Math.min(1, (f.petalK || 0) + (flower ? dt / 180 : -dt / 1200)));
   const ux = last.vx / (sp || 1), uy = last.vy / (sp || 1), fast = f.qs?.wd > 1 ? 1.5 : 1, s = dt / 1000;
   for (const p of f.windP) {

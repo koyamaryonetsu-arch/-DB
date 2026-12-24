@@ -49,6 +49,7 @@ function buildBone() {
   const P = BONE_POS15D, rows = BONE_ROWS15D, R = P.road;
   const m = base(C15D_MAP.bone, C15D_BONE_NAME, rows, BONE, {
     bgm: C15D_TRACKS.bone, ground: T.C15D_DUST, outside: 'c15bone', bg2d: '#b08468',
+    prints: P.hides.map(([x, y]) => ({ art: 'shade15', x: x + 0.5, y: y + 1.1, w: 7, h: 3, dry: true })), // かくれる 骨の かげ
     scenery: [{ k: 'bonegate', x: P.gate.x, y: P.gate.y + 0.9 }, ...P.ribs.map((r, i) => ({ k: `ribs${i % 2}`, x: r.x, y: r.y + 0.9 }))],
   });
   for (const d of P.south) warp(m, d, C15B_MAP.sea, { x: 90, y: 40 }, 'left');
@@ -88,13 +89,13 @@ function buildDeep() {
 }
 
 // ───── 朝の 草の 海 ─────
-const RUN = { K: T.C15A_THICK, a: T.C15A_TALL, g: T.C15A_GRASS, '*': T.C15A_FLOWER, z: T.C15A_FERN, U: T.C15A_UMBRELLA, N: T.C15A_BONE, b: T.C15A_BUD };
+const RUN = { K: T.C15A_THICK, a: T.C15A_TALL, g: T.C15A_GRASS, '*': T.C15A_FLOWER, t: T.C15A_TRAIL, '~': T.C15A_RIVER, U: T.C15A_UMBRELLA, R: T.C15A_ROCK, b: T.C15A_BUD };
 function buildRun() {
   const P = RUN_POS15D, H = P.herd.y;
   const m = base(C15D_MAP.run, C15D_RUN_NAME, RUN_ROWS15D, RUN, {
     bgm: C15D_TRACKS.ride, ground: T.C15A_GRASS, outside: 'c15grass', bg2d: '#4c9248', noRura: true, ride15: true,
-    // 遠くの 首長: 走る 道の 北を、おなじ 方へ ゆっくり 歩いて いる（とまって 見える 所と 追いこす 所が ある）
-    herd: { y: H, x0: -30, x1: 290, dir: 'right', list: [{ s: 0.66, off: 0 }, { s: 0.3, off: 8, dy: 1 }, { s: 0.58, off: 17, dy: -0.6 }, { s: 0.7, off: 86 }, { s: 0.54, off: 97, dy: 0.8 }, { s: 0.68, off: 168 }, { s: 0.3, off: 176, dy: 1.2 }, { s: 0.6, off: 186, dy: -0.4 }, { s: 0.64, off: 256 }] },
+    // 首長の 群れ: 道の すぐ 北を、おなじ 方へ ゆっくり（足の 間も くぐれる）
+    herd: { y: H, x0: P.herdX.x0, x1: P.herdX.x1, dir: 'right', list: [{ s: 0.68, off: 0 }, { s: 0.3, off: 9, dy: 2 }, { s: 0.6, off: 24, dy: -1.6 }, { s: 0.7, off: 46, dy: 0.6 }, { s: 0.3, off: 53, dy: 2.4 }, { s: 0.62, off: 70, dy: -1 }, { s: 0.66, off: 92, dy: 0.4 }] },
   });
   trig(m, 'c15d_hill_event', { x: P.hill.x - 9, y: P.hill.y - 15, w: 14, h: 28 }, after(C15D_MARK.goal, C15D.act4));
   m.areaName = (x) => (x > P.goal - 6 && landEntry('hill1') ? landName('hill1') : C15D_RUN_NAME);

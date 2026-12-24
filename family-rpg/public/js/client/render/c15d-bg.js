@@ -66,7 +66,7 @@ function deepFloor(x, hor, n) {
   const W = n ? ['#6c6c98', '#9294c0', '#b8bce0'] : ['#b8a8b8', '#f0e6e2', '#ffffff']; for (const [a, y, h, b, w] of [[6, 142, 38, 15, 6.4], [250, 142, 34, -13, 6]]) bone(x, Array.from({ length: 9 }, (_, i) => { const u = i / 8; return [a - b * 0.5 * Math.sin(u * 3.1) + b * u * u, y - h * u]; }), w, W);
 }
 // ───── 草の 海（朝）と、山 2つ ─────
-function peaks(x, hor, C, s, X, night) { // 火の 山（左）と 氷の 山（右）
+export function peaks(x, hor, C, s, X, night) { // 火の 山（左）と 氷の 山（右）
   const a = X - 24 * s, b = X + 25 * s, y = hor + 1; if (night) { glow(x, a, y - 44 * s, 40 * s, '255,120,60', 0.65); glow(x, b, y - 44 * s, 40 * s, '150,220,255', 0.5); }
   // けむり
   for (let i = 0; i < 7; i++) oval(x, a + (2 + i * 4.4) * s * (i % 2 ? 1 : 0.9) * (night ? -1 : 1), y - (45 + i * 4.4) * s, (4 + i * 1.7) * s, (2.6 + i * 0.7) * s, C.smoke(i));
