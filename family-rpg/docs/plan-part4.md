@@ -2976,3 +2976,10 @@
 **さわった みんなの ファイル**: `client/music-engine.js`（tag）・`audio.js`（`setTags`）・`audio-scene.js`・`audio-names.js`・`audio-trim.js`・`battle.js`（`battleTick` に `hasFlag` を わたす 1行）・`tools/kanji-check.mjs`
 **取りこむ 時**: `shared/maps/c14c-flags.js`・`c14d-flags.js` は 曲を かくす ための 小さな 形。**A役の 同じ 名前の ファイルを そのまま 使う**
 **気を つける こと**: 耳で 聞いて いない（数字と 楽典の きまりだけ）
+
+### 実装メモ（わが家の一品。第147回・2026-12-24）
+- **台本から**: `['flag', 'c14d_dish']` → `['dish', 'new']`。いっしょに いる 家族 ひとりずつの 画面に 出る（見て いる 人も 自分の 分を 作る）。話した 人が 決めたら 台本は 先へ 進む（ほかの 人は 作り終わってから つづきを 見る）。`'new'` … まだ 決めて いない 人だけに 聞く（切れて やり直した 時に 2回 聞かない）。`['dish']` だけ なら、決めた 人にも 作り直しの 画面が 出る
+- **止まらない**: 「やめる」は「おにぎり」に なって 進む。切れた・戦いが 始まった 時は 作りかけを おぼえて いて、もどると つづきから。決めない まま 終わった 人は、食卓の 空の お皿から 作れる。決めた 人は 自分の 料理を しらべて 作り直せる
+- **読む 時**: `c.dish = { k, f, t, d, n }`（ない 人も いる）。家族 みんなは `familyDishes(world)`、ほめ言葉は `dishPraise({ id, name, dish }, () => world.rng.next())`（`shared/world/dish.js`・`shared/data/dish-talk.js`）。画面の がわは `allDishes()`（`client/dish-field.js`）
+- **食卓の 席**: `shared/maps/dish-table.js` の `DISH_SPOTS`（今は 谷の 村の 北の 食卓。12席。ほかの マップにも 足せる）
+- 名前の きまりは 船の 名前と おなじ（記号と 見えない 文字を 取る だけ。言葉を はじく 表は 作らない … 家族だけの ゲーム）
