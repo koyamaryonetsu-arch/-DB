@@ -237,6 +237,12 @@ export const T = {
   C15D_DUST: 1611, C15D_PATH: 1612, C15D_FOSSIL: 1613, C15D_SLATE: 1614, C15D_CLIFF: 1615, C15D_DCLIFF: 1616, C15D_SCRUB: 1617, C15D_STRAW: 1618,
   C15D_POND: 1619, C15D_FILL: 1620, C15D_BONES: 1621, C15D_VERT: 1622, C15D_FEMUR: 1623, C15D_HIDE: 1624, C15D_AMMON: 1625, C15D_BTREE: 1626,
   C15D_BUSH: 1627, C15D_ROCK: 1628, C15D_TUSK: 1629, C15D_GLOW: 1630, C15D_SKULL: 1631, C15D_LAMP: 1632, C15D_SIGN: 1633, C15D_NESTRIM: 1634,
+  // 第5部 第2章 第1幕の 絵の 係の 物（第156回。1681〜1730。render/tiles-c16a.js）
+  C16A_GRASS: 1681, C16A_SNOW: 1682, C16A_FLOWER: 1683, C16A_PATH: 1684, C16A_RED: 1685, C16A_BLUE: 1686, C16A_MILK: 1687, C16A_CLIFF: 1688,
+  C16A_DIRT: 1689, C16A_RIM: 1690, C16A_HOLE: 1691, C16A_CFLOOR: 1692, C16A_CWALL: 1693, C16A_CPOOL: 1694, C16A_LOGS: 1695, C16A_STEP: 1696,
+  C16A_FILL: 1697, C16A_TREE: 1698, C16A_BUSH: 1699, C16A_BLOOM: 1700, C16A_ROCK: 1701, C16A_VENT: 1702, C16A_REDGEM: 1703, C16A_ICEGEM: 1704,
+  C16A_WEIR_R: 1705, C16A_WEIR_R_ON: 1706, C16A_WEIR_B: 1707, C16A_WEIR_B_ON: 1708, C16A_TENT: 1709, C16A_TOWEL: 1710, C16A_OKE: 1711, C16A_SIGN: 1712,
+  C16A_LAMP: 1713, C16A_STAL: 1714, C16A_STUMP: 1715, C16A_SHARD: 1716,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1388,6 +1394,42 @@ def(T.C15D_SKULL, 'c15d_skull_rock', { solid: true, talkThrough: true, mapColor:
 def(T.C15D_LAMP, 'c15d_lamp', { solid: true, mapColor: '#ffd070' }); // 骨の 明かり
 def(T.C15D_SIGN, 'c15d_sign', { solid: true, talkThrough: true, mapColor: '#e8d8b8' }); // 足あとの 立て札
 def(T.C15D_NESTRIM, 'c15d_nestrim', { solid: true, talkThrough: true, mapColor: '#a87c48' }); // 王の 巣の ふち
+def(T.C16A_GRASS, 'c16a_grass', { mapColor: '#7cc860' }); // 湯けむりの 谷の 夏の 草（さかい目では、場所で だんだん 雪に かわる）
+def(T.C16A_SNOW, 'c16a_snow', { mapColor: '#eaf2fa' }); // 冬の 雪（GRASS と 同じ 絵。地図の 見本の 色だけ ちがう）
+def(T.C16A_FLOWER, 'c16a_flower', { mapColor: '#f0b890' }); // 小さな 花の 地面（冬へ 行くほど 氷の 花）
+def(T.C16A_PATH, 'c16a_path', { mapColor: '#d8c098' }); // 道（夏は 土・冬は ふみかためた 雪）
+def(T.C16A_RED, 'c16a_red', { solid: true, anim: true, mapColor: '#f08048' }); // 赤い 川（熱い 湯）
+def(T.C16A_BLUE, 'c16a_blue', { solid: true, anim: true, mapColor: '#58b4e8' }); // 青い 川（冷たい 水）
+def(T.C16A_MILK, 'c16a_milk', { solid: true, anim: true, mapColor: '#c8e8e4' }); // 2つの 川が まざる 所（ちょうどよい 湯の 色）
+def(T.C16A_CLIFF, 'c16a_cliff', { solid: true, mapColor: '#8c7468' }); // 谷の がけ（夏は 赤い 岩と こけ・冬は 雪を かぶった 青い 岩）
+def(T.C16A_DIRT, 'c16a_dirt', { mapColor: '#c49a70' }); // あたたかい 土（野営地・湯を ほる 所）
+def(T.C16A_RIM, 'c16a_rim', { mapColor: '#6c5a78' }); // 星の 落ちた 穴の まわりの こげた 岩
+def(T.C16A_HOLE, 'c16a_hole', { solid: true, mapColor: '#20183c' }); // 星の 落ちた 穴（絵は prints の starhole）
+def(T.C16A_CFLOOR, 'c16a_cfloor', { mapColor: '#d8c4b0' }); // 湯気の 洞くつの 床（湯の 花の 段）
+def(T.C16A_CWALL, 'c16a_cwall', { solid: true, mapColor: '#5c4a5c' }); // 湯気の 洞くつの かべ
+def(T.C16A_CPOOL, 'c16a_cpool', { solid: true, anim: true, mapColor: '#8cdcd8' }); // 洞くつの 湯だまり
+def(T.C16A_LOGS, 'c16a_logs', { mapColor: '#a87c50' }); // 川の 上の 丸太の 橋（よこ）
+def(T.C16A_STEP, 'c16a_step', { mapColor: '#a8a4a0' }); // 川の とび石
+def(T.C16A_FILL, 'c16a_fill', { solid: true, talkThrough: true, mapColor: '#a89c8c' }); // 大きな 物の 足もと（絵は べつの マスから）
+def(T.C16A_TREE, 'c16a_tree', { solid: true, mapColor: '#4c9850' }); // 木（夏は 赤い 実・さかい目は 半分だけ 雪・冬は 雪の 木）
+def(T.C16A_BUSH, 'c16a_bush', { solid: true, mapColor: '#5cac58' }); // しげみ
+def(T.C16A_BLOOM, 'c16a_bloom', { mapColor: '#f08c90' }); // せの 高い 花（冬は 氷の 花）
+def(T.C16A_ROCK, 'c16a_rock', { solid: true, mapColor: '#988c88' }); // 岩（冬は 雪と つらら）
+def(T.C16A_VENT, 'c16a_vent', { solid: true, mapColor: '#e8dcc8' }); // 湯気の ふき出す 小さな 岩の 口
+def(T.C16A_REDGEM, 'c16a_redgem', { solid: true, mapColor: '#f07850' }); // 赤い 水しょう
+def(T.C16A_ICEGEM, 'c16a_icegem', { solid: true, mapColor: '#90d8f4' }); // 氷の 水しょう
+def(T.C16A_WEIR_R, 'c16a_weir_r', { solid: true, talkThrough: true, mapColor: '#a86c44' }); // 赤い 川の せき（閉）
+def(T.C16A_WEIR_R_ON, 'c16a_weir_r_on', { solid: true, talkThrough: true, mapColor: '#f0a060' }); // 赤い 川の せき（開）
+def(T.C16A_WEIR_B, 'c16a_weir_b', { solid: true, talkThrough: true, mapColor: '#7c7890' }); // 青い 川の せき（閉）
+def(T.C16A_WEIR_B_ON, 'c16a_weir_b_on', { solid: true, talkThrough: true, mapColor: '#8cc8f0' }); // 青い 川の せき（開）
+def(T.C16A_TENT, 'c16a_tent', { solid: true, talkThrough: true, mapColor: '#e8a060' }); // 野営地の テント（よこ 2マス・たて 2マスの 左上に。のこりは FILL）
+def(T.C16A_TOWEL, 'c16a_towel', { solid: true, talkThrough: true, mapColor: '#f4e8e0' }); // 手ぬぐいの 物ほし
+def(T.C16A_OKE, 'c16a_oke', { solid: true, talkThrough: true, mapColor: '#d8a868' }); // 湯おけの 山
+def(T.C16A_SIGN, 'c16a_sign', { solid: true, talkThrough: true, mapColor: '#d0a070' }); // 湯の 立て札
+def(T.C16A_LAMP, 'c16a_lamp', { solid: true, mapColor: '#ffd080' }); // 湯の 明かり
+def(T.C16A_STAL, 'c16a_stal', { solid: true, mapColor: '#c0a898' }); // 洞くつの 石の つらら（下から のびる）
+def(T.C16A_STUMP, 'c16a_stump', { solid: true, talkThrough: true, mapColor: '#a47850' }); // 丸太の いす（冬がわは 雪の ざぶとん）
+def(T.C16A_SHARD, 'c16a_shard', { solid: true, talkThrough: true, mapColor: '#d0c4f8' }); // 穴の ふちの 光る 石
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

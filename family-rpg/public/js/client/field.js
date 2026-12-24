@@ -7,6 +7,9 @@ import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 // 第150回: 第5部の 立って いる 物・草・大足あと（c15-scenery.js）・朝夕と 夜の 光・首長の 群れ
 import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './render/c15-scenery.js';
 import { c15Light, light2D } from './render/c15-light.js';
+import { drawAir16, bathLamps } from './render/c16a-air.js';
+import { drawFar16 } from './render/c16a-bg.js';
+import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
 import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
@@ -135,7 +138,9 @@ export function shipSprite(dir, frame, kind = null) {
 
 // 夜に 光る もの（町の あかり・だんろ・さいだん・家の 入り口から もれる 光）と その 大きさ
 const GLOW_WARM = [255, 224, 150]; // ランプの 色
-const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55, [T.C15A_FIRE]: 1.7, [T.C15A_PEARL]: 0.7, [T.C15C_LANTERN]: 1.3, [T.C15C_POT]: 1.4, [T.C15C_SPOT]: 1.7 };
+const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55, [T.C15A_FIRE]: 1.7, [T.C15A_PEARL]: 0.7, [T.C15C_LANTERN]: 1.3, [T.C15C_POT]: 1.4, [T.C15C_SPOT]: 1.7, [T.C16A_LAMP]: 1.3 };
+// 第156回: 色の ついた 明かり（赤い 水しょう・氷の 水しょう・穴の 石）
+const GLOW16 = { [T.C16A_REDGEM]: { r: 0.62, col: [255, 140, 90] }, [T.C16A_ICEGEM]: { r: 0.62, col: [130, 210, 255] }, [T.C16A_SHARD]: { r: 0.6, col: [190, 170, 255] } };
 
 // 2.5D の 船は 水に すこし しずめる（かげ なし）
 const SHIP3D = { lift: -0.26, shadow: false };
@@ -1191,7 +1196,7 @@ export class Field {
   // 夜に 光る 場所（map.nightGlow = [{ x, y, r, flag, col }]。flag … たってから・col … 色〈[赤, 緑, 青]。ない 時は ランプの 色〉。第140回 A班）
   glowOf(x, y) {
     const g = this.map.nightGlow?.find((q) => q.x === x && q.y === y);
-    return g && (!g.flag || this.hasFlag(g.flag)) ? g : null;
+    return g ? (!g.flag || this.hasFlag(g.flag) ? g : null) : GLOW16[this.map.tiles[y * this.map.w + x]] || null;
   }
   glowAt(x, y) { const g = this.glowOf(x, y); return g ? g.r || 1 : 0; }
   glowColor(x, y) { return this.glowOf(x, y)?.col || GLOW_WARM; }
@@ -1205,6 +1210,7 @@ export class Field {
       const p = P(x + 0.5, y + 0.8, 0.4);
       out.push({ x: p.x, y: p.y, r: 3.4 * r * p.k, col: NIGHT_GLOW[id] ? null : this.glowOf(x, y)?.col });
     }
+    if (m.land16) bathLamps(this, P, out); // 第156回: 夜の 湯
     for (const [x, y, r] of this.qs?.glow || []) { const p = P(x, y, 0.4); out.push({ x: p.x, y: p.y, r: r * p.k, col: null }); } // 第151回: 遊びの 場面の 明かり
     return out;
   }
@@ -1245,6 +1251,7 @@ export class Field {
     this.heroes.tick();
     if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.covered()) return;
+    stepSnow16(this, this.lastDt || 16); // 第156回: さかい目で 体の 半分に 雪
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1469,6 +1476,8 @@ export class Field {
     this.skyFx.drawSpot(ctx, P, flat);
     this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
+    drawFar16(this, ctx, this.vw, this.vh, P); // 第156回: 遠くの 火の 山と 氷の 山
+    if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 
   // ───────────── 2.5D で かく ─────────────
@@ -1940,6 +1949,7 @@ export class Field {
       }
       const cv = c.canvas();
       if (cv) this.drawFine(cv, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
+      if (cv && this.snowMem?.at.size) snowOver2D(this, cv, x, y, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
       return;
     }
     // こまかい え（res 4 など）は 見た目の 大きさで おく
@@ -1954,6 +1964,7 @@ export class Field {
       this.ctx.fillRect(Math.round(px + (w - sw) / 2) + 4, py + h - 3, sw - 8, 2);
     }
     this.drawFine(c, px, py, w, h);
+    if (this.snowMem?.at.size) snowOver2D(this, c, x, y, px, py, w, h);
   }
 
   // がめんより こまかい え は なめらかに ちぢめる（ドットが ぬけて ギザギザに ならないように）
