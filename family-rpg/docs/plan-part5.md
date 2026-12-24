@@ -249,6 +249,7 @@
 - **たしかめ方**: `test/c15c-a.test.js`。開けた 形は `node --import ./test/c15a-open-hook.mjs test/c15c-play.mjs check`・`test/c15c-quests-play.mjs`
 - **仮の 物（絵の 係が 入れかえる）**: `render/tiles-c15cx.js`（1521〜1564 の タイル）・`render/c15c-npc-art.js`（村の 人・船団・合図の 絵。出す 名前は `paintC15cSpecial`・`C15C_SPECIALS`・`C15C_SIG_BEAT`）・大きな 絵 `bigtree`・`ship15c`・`fall0`（`SCENE_PARTS`。ない 間は 出ない）
 - **戦い**: `c15c_cage`（からくりおり）・`c15c_captain`（船長）と 出る 表 `C15C_TABLE` は 戦いの 係。表が ない 間は 魔物が 出ない
+
 ## 実装メモ: 絵（第1章 第1幕。第150回 絵の係）
 
 - 地面: `render/tiles-c15a.js`（1301〜1360）。となりの地面は、かど4つの濃さ（mask）でまるく入りこむ。貝の床・壁・てっぺん・空は、4×4マスでつながる大きなもよう（variant = 場所）。貝の壁の mask は 64＋あいている向き（1北・2東・4南・8西）、128を足すといつも上の面（2.5D）
@@ -294,3 +295,18 @@
 - 第1幕の絵（rec-c15a-art）につないである: `c15-dino-parts.js`（`king`）・`c15-scene-parts.js`・`c15-scenery.js`（`SCENE_OF`・地図ごとの1まい `setFor`・`printCanvas` の `kingnest`/`iron`）・`tiles-c15a.js`（`isC15a`・`C15A_EXT`）・`tiles-c9a.js`・`field.js`・`field3d.js`（`King3D`・`C15D_WALLS`）
 - 第2・3幕の絵がなくても動く形にした: `c15d-kit.js`（`mon-fine-c15a.js` の道具と同じ）・`c15d-bg-kit.js`（`c15c-bg.js` の道具と同じ）・`c15-fine-fallback.js`（これまでの絵の代わり）
 - 王の部品の絵（`c15d-king-art.js`・`c15d-egg-art.js`・`c15d-king-parts.js`）と `render/c15d-king.js` は、消えたので合格した画像を見本に描き直した
+
+## 実装メモ: 絵（第1章 第2幕「草の海」。第151回 絵の係）
+
+※ 12/24に枝ごと消えたので、合格した画像と記録から作り直した（魔物・背景・立っている物は、画像を見本に描き直し。岩の絵 `rockSheet` は記録のとおり）。
+
+| ファイル（`client/render/`） | 中身 |
+|---|---|
+| `mon-fine-c15b.js`・`mon-fine-c15b-boss.js`・`c15b-art.js` | 魔物6・中ボス（`~dive` `~tired`）・ボス（`~ball` `~dizzy` `~sleep`）。わく: スタコラドリ40×46・カクレンボウ46×30・ハナセオイ46×38・モグモグラン44×36・ワタゲマル38×38・スケルトンボ50×36・オオツバサ132×100・ドスン140×98。花・草・羽の道具（`flower` `blade` `spots` `toes`）と色（`TEAL` `CORAL` `CREAM` `GRASS` `LEAF` `STRAW` `PETALS`）は第3幕でも使う |
+| `c15b-bg.js` | 戦いの背景 `c15b_sea`・`c15b_rock`・`c15b_nest`・`c15b_back`（どれも `_night`。夜は同じ絵の色を `tone` でしずめる） |
+| `c15b-ground.js` | 地面にしく大きな1枚の絵。`map.prints` に `{ art: 'look' ｜ 'rock' ｜ 'nest', x, y（まん中）, w, h（マス）, dry: true }`。`rock` は `cells`（岩のマス）・`drop(x, y)`（南が高いがけ）・`edge`（地図の南のはしの列）も |
+| `c15b-scene-parts.js` | 立っている物: `spire0〜2`（岩の柱）・`perch`（小鳥の木）・`bigfeather`・`birdnest`（ひなとたまご。人が上にのれる）・`daisies`・`shroom`。`map.scenery` に名前で置く |
+| `tiles-c15b.js` | 1441 `C15B_BELOW`（高い岩の下。絵はかかず、下のけしきが見える。`map.far15: true` といっしょに）・1442 `C15B_RTOP`・1443 `C15B_SPIRE`・1444 `C15B_PERCH` |
+
+- 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
+- テスト: `test/c15b-art.test.js`
