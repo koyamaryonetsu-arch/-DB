@@ -44,7 +44,11 @@ import { C14D_BOSS } from './mon-fine-c14d-boss.js';
 import { C15A } from './mon-fine-c15a.js';
 import { C15A_BOSS } from './mon-fine-c15a-boss.js';
 import { C15C_CREW } from './mon-fine-c15c-crew.js';
+import { C15D_BOSS } from './mon-fine-c15d-boss.js';
+import { C15D } from './mon-fine-c15d.js';
 import { NUSHI1 } from './mon-fine-nushi.js';
+import { C15B } from './mon-fine-c15b.js';
+import { C15B_BOSS } from './mon-fine-c15b-boss.js';
 import { NUSHI_BEAST } from './mon-fine-nushi-beast.js';
 import { NUSHI_KING } from './mon-fine-nushi-king.js';
 import { NUSHI_SKY } from './mon-fine-nushi-sky.js';
@@ -65,6 +69,8 @@ export const MON_FINE = {
   ...C14D, ...C14D_BOSS, // 第148回 第4部 第3章 第4幕
   ...C15A, ...C15A_BOSS, // 第150回 第5部 第1章 第1幕
   ...C15C_CREW, // 第153回 第5部 第1章 第3幕（船団）
+  ...C15D, ...C15D_BOSS, // 第154回 第5部 第1章 第4幕
+  ...C15B, ...C15B_BOSS, // 第151回 第5部 第1章 第2幕
   ...NUSHI1, ...NUSHI_BEAST, ...NUSHI_KING, ...NUSHI_SKY, ...NUSHI_DRAGON, ...NUSHI_ROBO, // 第139回 幻の主
   ...BD1, ...BD2, // 第139回 配合だけの 8ひき
   ...EVO1, ...EVO2, ...EVO3, // 第139回 進化した 仲間

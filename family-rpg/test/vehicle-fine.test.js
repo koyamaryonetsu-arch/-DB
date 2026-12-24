@@ -7,7 +7,7 @@ import { VEHICLES } from '../public/js/shared/data/vehicles.js';
 import { HeroCache } from '../public/js/client/render/hero-cache.js';
 import { MountCache } from '../public/js/client/render/vehicle-fine-cache.js';
 
-const IDS = 'horse armor_horse pegasus water_horse yoshi baby_dragon slime white_horse swan_boat hero_pegasus gold_mane_horse lucky_pegasus galaxy_pegasus zenmai_horse big_tiger thunder_dragon sun_toad twin_cat sky_hippo panda rei_bird fire_dragon white_dog twin_dragons kagebunshin_ryu tenkakeru_ryu kin_kaba patolamp_bird panda_amagumo hippo_stage'.split(' ');
+const IDS = 'horse armor_horse pegasus water_horse yoshi baby_dragon slime white_horse swan_boat hero_pegasus gold_mane_horse lucky_pegasus galaxy_pegasus zenmai_horse big_tiger thunder_dragon sun_toad twin_cat sky_hippo panda rei_bird fire_dragon white_dog twin_dragons kagebunshin_ryu tenkakeru_ryu kin_kaba patolamp_bird panda_amagumo hippo_stage c15_buddy_ride c15_buddy_ride_ao c15_buddy_ride_mi'.split(' ');
 const SKY = ['sky_bird', 'sky_dragon', 'star_dragon'];
 // 機械・道具・術の 乗り物（第137回 V）: 乗り物屋の のこり ぜんぶ と、船 4つ・馬車
 const TOOLS = [...new Set([...Object.keys(VEHICLES), 'c14d_plate_ship'])].filter((id) => !IDS.includes(id)); // 大皿のふね … 幕が 開くまで 一覧に 出ない（第148回）
@@ -18,7 +18,8 @@ const bottom = (m) => Math.max(...['lo', 'hi'].map((k) => (m[k] ? m[k].y + m[k].
 const hash = (m) => ['lo', 'hi'].map((k) => { const l = m[k]; if (!l) return ''; let h = 7; for (let i = 0; i < l.rgba.length; i += 7) h = (h * 31 + l.rgba[i]) | 0; return `${l.x},${l.y},${l.w},${l.h},${h}`; }).join('|');
 
 test('乗り物・空の 乗り物・船に ぜんぶ こまかい 絵が ある（乗り物屋の 名前と 合う）', () => {
-  assert.deepEqual(Object.keys(FINE).sort(), [...IDS, ...TOOLS, ...SKY, ...SHIPS].sort());
+  assert.deepEqual(Object.keys(FINE).sort(), [...IDS, ...TOOLS, ...SKY, ...SHIPS, 'c15_buddy_run'].sort());
+  // c15_buddy_run … くらの ない 相棒が 走る（台本の 役者だけ。乗り物屋には ない。第154回）
   assert.equal(TOOLS.length, 92); // 第148回 B班: 大皿のふね・ 第146回 A班: 大男の おさじ・ 第140回 A班: 大なべの ふたの そり・第142回 Q: サブクエストの 4つ
   for (const id of IDS) assert.ok(VEHICLES[id] && VEHICLE_ART[id], id);
   assert.equal(hasFine('no_such_ride'), false);

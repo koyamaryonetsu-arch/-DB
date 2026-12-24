@@ -249,6 +249,7 @@
 - **たしかめ方**: `test/c15c-a.test.js`。開けた 形は `node --import ./test/c15a-open-hook.mjs test/c15c-play.mjs check`・`test/c15c-quests-play.mjs`
 - **仮の 物（絵の 係が 入れかえる）**: `render/tiles-c15cx.js`（1521〜1564 の タイル）・`render/c15c-npc-art.js`（村の 人・船団・合図の 絵。出す 名前は `paintC15cSpecial`・`C15C_SPECIALS`・`C15C_SIG_BEAT`）・大きな 絵 `bigtree`・`ship15c`・`fall0`（`SCENE_PARTS`。ない 間は 出ない）
 - **戦い**: `c15c_cage`（からくりおり）・`c15c_captain`（船長）と 出る 表 `C15C_TABLE` は 戦いの 係。表が ない 間は 魔物が 出ない
+
 ## 実装メモ: 絵（第1章 第1幕。第150回 絵の係）
 
 - 地面: `render/tiles-c15a.js`（1301〜1360）。となりの地面は、かど4つの濃さ（mask）でまるく入りこむ。貝の床・壁・てっぺん・空は、4×4マスでつながる大きなもよう（variant = 場所）。貝の壁の mask は 64＋あいている向き（1北・2東・4南・8西）、128を足すといつも上の面（2.5D）
@@ -268,3 +269,44 @@
   - ほかに `c15c_ship`（船だけ）・`c15c_barrel`（転がるたる1こ）と `~back`（打ち返されたたる）・`c15c_tick`（右から顔を出すチクタク。わくの右のはしで体が切れるので、画面の右のはしにつけて出す）
   - 絵のどうぐは `render/c15-kit.js`（相棒の絵 `c15-buddy-art.js` の `kit` と同じ物）、これまでの絵（res 4）の代わりは `c15c-crew-coarse.js`
 - テスト: `test/c15c-crew-art.test.js`
+## 実装メモ: 絵（第1章 第4幕「大あごの王」。第154回 絵の係）
+
+- 王: 部品 `render/c15d-king-art.js`、戦い `render/mon-fine-c15d-boss.js`（`c15d_king` と `~open ~bone ~roar ~kneel ~egg`）、フィールド `shared/c15d-king.js`（場所・足音・見つかる所。時刻だけで決まる）と `render/c15d-king.js`（描く）。台本は `field.king15`、地図は `map.king`
+- 相棒に乗る: `render/vehicle-fine-buddy.js`（くら3色と、くらなしの `c15_buddy_run`）。頭は `c15-buddy-art.js` の `KINDS` をそのまま使うので、`KIND` を変えるとこちらも変わる。これまでの大きさの絵は `render/vehicle-r154.js`、名前は `shared/data/vehicles-c15d.js`。台本の役者は `ride:<乗り物>`（`field.js` の `actorSprite`）
+- 相棒 stage 4 は `k: 2.4`（乗った時と大きさがそろう）。stage 3 と 4 の足は、太ももとひざのある形（`bentLeg`）
+- 魔物: `render/mon-fine-c15d.js`。カゲバシリと長は同じ絵（`shadeRunner`）を使う。`c15d_skull` は、頭の骨ではなく、大きなあばら骨を家のようにかぶる
+- 地面: `render/tiles-c15d.js`（1611〜1634）。草の海（`C15A_GRASS`）とまざる。立っている物: `render/c15d-scene-parts.js`。床にしく絵（`map.prints` の `kingnest`・`iron`）: `render/c15d-ground.js`
+- 台本の小物: `render/c15d-npc-art.js`（王の卵・箱・魚・大きな骨・落ちる星・鼻息）
+- 戦いと場面の背景: `render/c15d-bg.js`（`c15d_bone`・`c15d_deep`・`c15d_run`・`c15d_last`。夜は `_night`。`c15d_last` はいつも夜）
+- テスト: `test/c15d-art.test.js`
+
+### タイル（C15D_ 1611〜1634）と 地図に書く値
+| 地面（歩ける） | `DUST` 谷の砂（草の海 C15A_GRASS とまざる）・`PATH` 骨のかけらの道・`FOSSIL` 化石のうきでた地面・`SCRUB` かれ草・`SLATE` 谷の奥の岩・`STRAW` 草の床 |
+| 壁・水 | `CLIFF` しまのがけ・`DCLIFF` 谷の奥のがけ・`POND` 泉（動く） |
+| 1マスの物 | `BONES` 小さなあばら・`VERT` 背骨・`AMMON` うずまき化石・`BTREE` 赤い葉の木・`BUSH`・`ROCK`・`TUSK` 空へのびる骨・`GLOW` ひかるきのこ・`LAMP` 骨の明かり・`SIGN` 足あとの立て札 |
+| 2マス以上（左のマスに置き、右は `FILL`） | `FEMUR` 2マス・`HIDE` 2マス（かくれる骨の板。人がすっぽりかくれる高さ）・`SKULL` 3マス |
+- `NESTRIM`・`FILL` は絵のない「通れない所」用
+- `scenery`: `{k:'bonegate',x,y}` 骨の門（よこ14マス。まん中の4マスが通り道。足もとの列は左右を `FILL` に）／`ribs0`・`ribs1` 道をまたぐアーチ（6マス。足は x±2.8 の所。4マス以上あけてならべる）／王の巣は `nestback`（y）と `nestfront`（y＋2.6）と `prints:[{art:'kingnest',x,y,w:9,h:5}]`（まん中のマス）
+- 鉄の足あと: `prints:[{art:'iron',x,y,w:2,h:3}]`（上へ歩く向き。地面の色がすける）
+- 台本の小物: `c15d_egg_item`（王の卵）`c15d_egg_box`（箱の中の卵）`c15d_box`（ふたのしまった箱）`c15d_fish` `c15d_fish3` `c15d_bone_up` `c15d_bone_lie`（みんなで立てる骨）`c15d_star`（落ちる星。右上から左下へ）`c15d_sniff`（王の鼻息）
+- 背景: `c15d_bone` `c15d_deep` `c15d_run` `c15d_last`（章のおわりの夜空。火の山と氷の山・落ちる星）
+
+### 12/24 の復元で変えた所
+- 第1幕の絵（rec-c15a-art）につないである: `c15-dino-parts.js`（`king`）・`c15-scene-parts.js`・`c15-scenery.js`（`SCENE_OF`・地図ごとの1まい `setFor`・`printCanvas` の `kingnest`/`iron`）・`tiles-c15a.js`（`isC15a`・`C15A_EXT`）・`tiles-c9a.js`・`field.js`・`field3d.js`（`King3D`・`C15D_WALLS`）
+- 第2・3幕の絵がなくても動く形にした: `c15d-kit.js`（`mon-fine-c15a.js` の道具と同じ）・`c15d-bg-kit.js`（`c15c-bg.js` の道具と同じ）・`c15-fine-fallback.js`（これまでの絵の代わり）
+- 王の部品の絵（`c15d-king-art.js`・`c15d-egg-art.js`・`c15d-king-parts.js`）と `render/c15d-king.js` は、消えたので合格した画像を見本に描き直した
+
+## 実装メモ: 絵（第1章 第2幕「草の海」。第151回 絵の係）
+
+※ 12/24に枝ごと消えたので、合格した画像と記録から作り直した（魔物・背景・立っている物は、画像を見本に描き直し。岩の絵 `rockSheet` は記録のとおり）。
+
+| ファイル（`client/render/`） | 中身 |
+|---|---|
+| `mon-fine-c15b.js`・`mon-fine-c15b-boss.js`・`c15b-art.js` | 魔物6・中ボス（`~dive` `~tired`）・ボス（`~ball` `~dizzy` `~sleep`）。わく: スタコラドリ40×46・カクレンボウ46×30・ハナセオイ46×38・モグモグラン44×36・ワタゲマル38×38・スケルトンボ50×36・オオツバサ132×100・ドスン140×98。花・草・羽の道具（`flower` `blade` `spots` `toes`）と色（`TEAL` `CORAL` `CREAM` `GRASS` `LEAF` `STRAW` `PETALS`）は第3幕でも使う |
+| `c15b-bg.js` | 戦いの背景 `c15b_sea`・`c15b_rock`・`c15b_nest`・`c15b_back`（どれも `_night`。夜は同じ絵の色を `tone` でしずめる） |
+| `c15b-ground.js` | 地面にしく大きな1枚の絵。`map.prints` に `{ art: 'look' ｜ 'rock' ｜ 'nest', x, y（まん中）, w, h（マス）, dry: true }`。`rock` は `cells`（岩のマス）・`drop(x, y)`（南が高いがけ）・`edge`（地図の南のはしの列）も |
+| `c15b-scene-parts.js` | 立っている物: `spire0〜2`（岩の柱）・`perch`（小鳥の木）・`bigfeather`・`birdnest`（ひなとたまご。人が上にのれる）・`daisies`・`shroom`。`map.scenery` に名前で置く |
+| `tiles-c15b.js` | 1441 `C15B_BELOW`（高い岩の下。絵はかかず、下のけしきが見える。`map.far15: true` といっしょに）・1442 `C15B_RTOP`・1443 `C15B_SPIRE`・1444 `C15B_PERCH` |
+
+- 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
+- テスト: `test/c15b-art.test.js`

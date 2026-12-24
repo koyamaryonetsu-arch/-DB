@@ -28,6 +28,7 @@ import { addPhantomVehicleArt } from './vehicle-phantom.js';
 import { addR82aVehicleArt } from './vehicle-r82a.js';
 // 第82回 B班: 大きなトラ（YAIBA の 系統。vehicle-r82b.js）
 import { addR82bVehicleArt } from './vehicle-r82b.js';
+import { addBuddyRideArt } from './vehicle-r154.js'; // 第154回: 相棒の 背中
 // 第83回 B班: がたがたの先生の自転車（ぬ〜べ〜の 系統。vehicle-r83b.js）
 import { addR83bVehicleArt } from './vehicle-r83b.js';
 // 第83回 A班: 空飛ぶカバ（封神演義の 系統。vehicle-r83a.js）
@@ -1629,6 +1630,7 @@ addQvVehicleArt(ART, { carArt, bikeArt, box, rgba });
 addQbVehicleArt(ART, { carArt, box, rgba });
 // 第43回: ヨッシー（render/vehicle-r43j.js）
 addR43jVehicleArt(ART, { box, seg, poly, shade, seat });
+addBuddyRideArt(ART, { poly });
 // 第82回 B班: 大きなトラ（render/vehicle-r82b.js）
 addR82bVehicleArt(ART, { seg, poly, shade, seat });
 // 第50回 D3: 景品の 乗り物（render/prize-vehicle-art.js）
