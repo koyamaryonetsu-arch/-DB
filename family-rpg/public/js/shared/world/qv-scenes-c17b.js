@@ -45,7 +45,7 @@ const GUESSING = {
   },
   objs: (g) => SPOT.flatMap((q) => (has(g, q.mark) ? [{ id: `l${q.n}`, s: 'c17bx_glow', x: q.x, y: q.y + 0.3, z: 0.5 }] : q.show.map((v, i) => ({ id: `s${q.n}_${i}`, s: `c17bx_sh_${v}`, x: q.x + (i - 1) * GUESS.side, y: q.y - 0.1, z: GUESS.up })))),
   glow: (g) => left(g).map((q) => [q.x, q.y, 2.6]),
-  tag(g, s) { const q = left(g).find((c) => dist(c, s) < GUESS.reach + 0.4); return q ? [q.x, q.y - 0.6, `${q.n}番　だれの、ご先祖？`] : null; },
+  tag(g, s) { const q = left(g).find((c) => dist(c, s) < GUESS.reach + 0.4); return q ? [q.x, q.y - 3.1, `${q.n}番　だれの、ご先祖？`] : null; },
   hud(g, k, s) {
     const l = left(g), a = SPOT.length - l.length, h = { t: 'ご先祖当て', n: `${a}／${SPOT.length}`, g: a / SPOT.length, c: '#ffc878' }; if (!s || !l.length) return h;
     const q = l.reduce((m, c) => (!m || dist(c, s) < dist(m, s) ? c : m), null), t = dist(q, s) < 5 ? 'だれに、似ているかな？' : l.length === 1 ? 'あと一つで、全部の明かりがつく' : '影の形を、よく見よう';

@@ -22,9 +22,9 @@ function hall(f, g, P, W, H) {
   const dark = since(f, 'dark17'), lit = since(f, 'lit17'), bed = since(f, 'bed17'), on = f.hasFlag(C17B.guess), last = f.hasFlag(C17B.last), open = f.hasFlag(C17B.found) || lit >= 0, q = f.skyFx?.quality ?? 1;
   const A = dark < 0 ? 0.36 : lit < 0 ? 0.93 : 0.93 - 0.57 * ease(lit / 2.6), me = P(f.me.x, f.me.y - 0.5), z = g.createRadialGradient(me.x, me.y, me.k * 0.6, me.x, me.y, me.k * 5); z.addColorStop(0, `rgba(8,16,24,${(A * 0.45).toFixed(3)})`); z.addColorStop(1, `rgba(8,16,24,${A.toFixed(3)})`); g.fillStyle = z; g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'lighter';
-  const spot = (x, y, r, a, c) => { const p = P(x, y), s = r * p.k; if (p.x + s < 0 || p.x - s > W || p.y + s < 0 || p.y - s > H) return; g.globalAlpha = a; g.drawImage(pool(c), p.x - s, p.y - s * 0.62, s * 2, s * 1.24); };
+  const spot = (x, y, r, a, c) => { const p = P(x, y), s = r * p.k; if (p.x + s < 0 || p.x - s > W || p.y + s < 0 || p.y - s > H) return 0; g.globalAlpha = a; g.drawImage(pool(c), p.x - s, p.y - s * 0.62, s * 2, s * 1.24); return 1; };
   if (open) for (const w of WAY) { const a = lit < 0 ? 1 : clamp((lit * 26 - w.d + 3) / 4); if (a > 0) spot(w.x, w.y, 2, 0.32 * a, '255,190,110'); }
-  if (on) { let n = 0; const max = Math.round(170 * (0.5 + q * 0.5)); for (const c of CRADLES17B) { if (Math.abs(c.x - f.me.x) > 22 || Math.abs(c.y - f.me.y) > 20) continue; if (++n > max) break; spot(c.x + 0.5, c.y + 0.4, 1.3, 0.5 + 0.05 * Math.sin(f.time / 900 + c.x * 1.7 + c.y), '255,196,110'); spot(c.x + 0.5, c.y + 0.55, 0.34, 0.95, '255,236,190'); } }
+  if (on) { let n = 0; const max = Math.round(170 * (0.5 + q * 0.5)); for (const c of CRADLES17B) { if (Math.abs(c.x - f.me.x) > 22 || Math.abs(c.y - f.me.y) > 20) continue; if (n >= max) break; n += spot(c.x + 0.5, c.y + 0.4, 1.3, 0.5 + 0.05 * Math.sin(f.time / 900 + c.x * 1.7 + c.y), '255,196,110'); spot(c.x + 0.5, c.y + 0.55, 0.34, 0.95, '255,236,190'); } }
   const b = bed >= 0 ? ease(bed / 2.4) : last ? 1 : 0; if (b > 0) spot(P0.last.x + 0.5, P0.last.y + 0.2, 1.4 + b * 1.6, b * 0.62, '255,216,140');
 }
 
