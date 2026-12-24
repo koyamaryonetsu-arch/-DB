@@ -400,7 +400,7 @@ const nightScene = () => {
     ...S(SP, '…行きたいんだね。'),
     ...S(NO, 'なら、決まりだ。'),
     ['wait', 900],
-    ...mark(C15D.act4), ...mark(C15D.clear), objStep(),
+    ['sync'], ['flag', C15D.act4], ...mark(C15D.clear), objStep(), // 2つの しるしは いっしょに（間で 切れると 章の クリアが 立たない）。夜の とちゅうで 切れたら、夜の はじめから
     ['bgm', C15D_TRACKS.title],
     ['chapter', C15D_TITLE.chapter, '完'],
     ['fade', 'out'], ...['bd', 'sky15', 'star15'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['night'],

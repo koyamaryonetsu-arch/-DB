@@ -121,6 +121,7 @@ function buildRock() {
   if (ENCOUNTER_TABLES[C15B_TABLE.rock]) m.spawnCounts = { [C15B_TABLE.rock]: 3 };
   m.npcs.push(npc('c15b_ride', '母さん首長', [P.neck.x, P.neck.y], 'c15bx_none', 'c15b_ride', { dir: 'down', noShadow: true }));
   m.npcs.push(npc('c15b_wing_npc', C15B_MON_NAMES[C15B_BATTLE.wing], [P.boss.x, P.boss.y], `mon:${C15B_SHOWMON.wing}`, 'c15b_wing_event', { big: true, show: { all: [C15B_MARK.land], not: [C15B.mid] } }));
+  trig(m, 'c15b_rock_event', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, { all: [C15B.back], not: [C15B_MARK.land] }); // 着いた 場面の とちゅうで 切れた 時も、つづきから
   trig(m, 'c15b_wing_event', P.scene, { all: [C15B_MARK.land], not: [C15B.mid] });
   for (const u of P.up) warp(m, u, C15B_MAP.nest, NEST_POS15B.arrive, 'up', after(C15B.mid));
   return m;
