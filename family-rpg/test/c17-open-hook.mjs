@@ -1,4 +1,4 @@
-// 第5部 第1章と 第2章・第3章 第1幕の 旗（maps/c15a〜d-flags.js・c16b・c16c・c16d〈あれば c16a も〉）を・c17a）を、この node の 中だけ true に して 読む（第159回。c16-open-hook.mjs と 同じ しくみ）
+// 第5部 第1章・第2章と 第3章 第1幕の 旗を、この node の 中だけ true に して 読む（第159回。c16-open-hook.mjs と 同じ しくみ。あちらは 第2章までの まま）
 // つかいかた: node --import ./test/c17-open-hook.mjs …
 import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(`export async function load(url, ctx, next) {

@@ -1,7 +1,7 @@
 // 第5部 第3章 第1幕「とびらの中」（第159回 物語の 係）: その場で 遊ぶ 物（しくみは qv-scenes.js）※ ネタバレ注意
 //   c17a_blanket … 毛布くばり。眠る ロボットの そばで 押すと、毛布を かける（1回に 3枚まで もてる。こけの 山の そばを 通ると、また もらえる）
 //     ・しっぱいは ない: 鳴る 板を ふむと、近くの まだ かけて いない ロボットが 起きて、ふんだ 人の 後ろを ついて 来る（行列）。そこで 毛布を かけると、その場で すとんと 寝る
-//     ・人数で 数が かわる（1人 6台・4人 9台）。だれが かけても よい。かけた 分は 印に のこる（とちゅうで 抜けても・切れても、続きから）
+//     ・人数で 数が かわる（1人 7台・4人 10台）。だれが かけても よい。かけた 分は 印に のこる（とちゅうで 抜けても・切れても、続きから）
 //     ・手が 止まって いても、時々 卵番が 1台ずつ かけて くれる（小さい 子でも 必ず 終わる）
 //   c17a_tuck … 卵番の 部屋。寝た 卵番に、みんなで 毛布を かける。1人 1つずつ すみを 持つ（1人の 時は、相棒が 反対の はしを くわえる）
 //     ・だれかが 持ったら、いない 人・手の はなせない 人を いつまでも 待たない
@@ -10,14 +10,14 @@ import { runScript } from './scripts.js';
 import { buddyAt } from './c15a-steps.js';
 import { C17A, C17A_MAP } from '../maps/c17a-flags.js';
 import { C17A_MARK, C17A_ROBOS, KP17 } from '../maps/c17a-names.js';
-import { ROBOS17A, PILES17A, PLATES17A } from '../maps/c17a-rows.js';
+import { IRON_POS17A as P, ROBOS17A, PILES17A, PLATES17A } from '../maps/c17a-rows.js';
 import { TUCK17 } from '../data/story-c17a.js';
 
 const has = (g, f) => !!g.os.char.flags?.[f];
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), mid = (q) => ({ x: q.x + 0.5, y: q.y + 0.5 });
 
 // ───── 毛布くばり ─────
-export const BLANKET17 = { carry: 3, reach: 1.7, pile: 2, hear: 11, help: 40000, base: 5, line: 3, gap: 1.1 };
+export const BLANKET17 = { carry: 3, reach: 1.7, pile: 2, hear: 11, help: 40000, base: 6, line: 3, gap: 1.1 };
 const need = (g) => Math.min(ROBOS17A.length, BLANKET17.base + Math.max(1, g.people.length));
 const done = (st) => st.r.filter((r) => r.on).length;
 const PLATE = new Set(PLATES17A.map(([x, y]) => `${x},${y}`));
@@ -75,7 +75,7 @@ const BLANKET = {
   objs(g) {
     const st = g.st, out = st.r.map((r) => ({ id: `r${r.i}`, s: r.on ? 'c17x_robo_b' : r.fol ? 'c17x_robo_walk' : 'c17x_robo', x: r.x, y: r.y }));
     for (const s of g.people) if ((st.have.get(s.id) ?? 0) > 0) out.push({ id: `h${s.id}`, s: `c17x_hold${st.have.get(s.id)}`, x: s.x, y: s.y, z: 1.25, on: s.id });
-    if (st.kp) out.push({ id: 'kp', s: 'c17x_keeper', x: st.kp.x, y: st.kp.y, d: 'left' });
+    out.push(st.kp ? { id: 'kp', s: 'c17x_keeper', x: st.kp.x, y: st.kp.y, d: 'left' } : { id: 'kp', s: 'c17x_keeper_hold', x: P.land.x + 0.5, y: P.land.y + 0.5 }); // ふだんは 広場で 毛布を かかえて いる
     return out;
   },
   tag(g, s) { if (has(g, C17A_MARK.done)) return null; const r = nearest(g.st.r.filter((q) => !q.on), s), d = r ? dist(r, s) : 99; return d < BLANKET17.reach ? [r.x, r.y - 1.4, '毛布をかける'] : d < 5 ? [r.x, r.y - 1.4, r.fol ? '起きたロボット' : '眠るロボット'] : null; },

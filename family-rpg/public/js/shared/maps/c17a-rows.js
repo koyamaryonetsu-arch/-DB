@@ -9,7 +9,7 @@ const CX = 31;
 export const IRON_POS17A = {
   south: [29, 30, 31, 32, 33].map((x) => ({ x, y: 83 })), arrive: { x: 31, y: 80 }, scene: { x: 24, y: 77, w: 15, h: 1 }, stand: { x: 31, y: 72 },
   robotScene: { x: 14, y: 65, w: 35, h: 1 }, robotStand: { x: 29, y: 63 }, first: { x: 24, y: 61 },
-  plazaScene: { x: 20, y: 51, w: 23, h: 1 }, plaza: { x: CX, y: 42 }, land: { x: CX, y: 38 }, plazaRect: [19, 32, 25, 17],
+  plazaScene: { x: 2, y: 51, w: 56, h: 1 }, plaza: { x: CX, y: 42 }, land: { x: CX, y: 38 }, plazaRect: [19, 32, 25, 17],
   door: { x: CX, y: 20 }, doorIn: { x: CX, y: 23 },
   pikaScene: { x: 45, y: 20, w: 11, h: 1 }, pikaStand: { x: 50, y: 16 }, pika: { x: 50, y: 11 },
   shop: { x: 38, y: 36 }, bug: { x: 37, y: 60 }, hat: { x: 6, y: 52 }, word: { x: 5, y: 46 }, crack: [{ x: 3, y: 48 }, { x: 3, y: 49 }, { x: 3, y: 50 }], crackRect: [0, 43, 10, 12],
