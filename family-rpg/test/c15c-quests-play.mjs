@@ -2,12 +2,13 @@
 //   つかいかた: node --import ./test/c15a-open-hook.mjs test/c15c-quests-play.mjs
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
-import { place, talkTo, fixedWorld } from './c9a-play.js';
+import { place, stepOn, talkTo, fixedWorld } from './c9a-play.js';
 import { step, quiet, pathTo, stride, joinParty } from './qb-helpers.js';
 import { C15C, C15C_LINE, C15C_MAP, PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
 import { VIL_POS15C as P } from '../public/js/shared/maps/c15c-rows.js';
 import { QV_MEET_BY_ID, qvFlag } from '../public/js/shared/data/quests-v2.js';
 import { SONGS, HIDE25, ORDER26 } from '../public/js/shared/world/qv-scenes-c15c4.js';
+import { objective15c } from '../public/js/shared/data/story-c15c.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 
 assert.ok(PART5_C15C_OPEN);
@@ -36,6 +37,14 @@ function go(world, b, to) {
 }
 const finish = async (E) => { for (let i = 0; i < 200 && !E.done(); i++) { await step(E.world, E.bots, 2); await quiet(E.world, E.bots); } assert.ok(E.done(), `${E.id} の ごほうび`); };
 const out = {};
+// 歩いて 入ると、出会いが 始まる（話しかけなくても）
+{
+  const world = fixedWorld(15431), { bot, c } = await player15(world, 'ソラ', 'c15_act2', LINE), any = () => ['a24', 'a25', 'a26'].find((id) => c.flags[qvFlag.met(id)] || c.flags[qvFlag.on(id)]);
+  c.objective = objective15c((k) => !!c.flags[k]); // 物語の 行き先が 出て いても
+  await place(bot, C15C_MAP.jungle, 6, 50, 'left'); await stepOn(bot, 5, 50); assert.ok(!bot.s.qvAt);
+  await place(bot, VIL, 44, 39, 'left'); for (let i = 0; i < 40 && !any(); i++) { await stepOn(bot, 43 - (i % 4), 39); await step(world, [bot]); await quiet(world, [bot]); }
+  assert.ok(any(), '太鼓の村に 入ると、出会いが 1つ 始まる'); out['歩いて入る'] = any();
+}
 for (const [name, two, how] of [['1人', false, 'beat'], ['2人', true, 'beat'], ['でたらめ', false, 'one']]) {
   const E = await begin(15401, 'a24', two), { world, c, bots } = E; for (const b of bots) await place(b, VIL, 25, 42, 'up', { bots: bots.filter((q) => q !== b) });
   const F = SONGS.flatMap((s) => s.l); let t = 0;

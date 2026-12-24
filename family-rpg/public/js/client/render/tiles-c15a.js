@@ -77,7 +77,7 @@ const srampPx = () => (x, y) => { const r = y >> 2, u = (x + (r & 1) * 4) & 7, w
 const sramp = blend(srampPx, () => sfloorPx(0), ['#c89690', 0.09], 1.14);
 // かべ: 上の 面は 紫の 貝の そとがわ（波の すじ）、よこの 面は 桃色の たての ひだ
 const swallTop = at64((X, Y) => { const g = mod(Y + wave64(X, Y, 4.4), 13), n = wide(X, Y, 8, 151); return g < 1 ? '#6e4668' : g < 2 ? '#a4749a' : n > 0.62 ? '#96688c' : n < 0.3 ? '#825678' : '#8c5e82'; });
-const swallFace = (v) => (x, y) => { const X = x + (v & 3) * 16, r = mod(X + Math.floor(H(X >> 3, 3, 153) * 2), 6), k = y > 12 ? 0.22 : y > 8 ? 0.1 : 0, c = r < 1 ? '#b07470' : r < 2 ? '#c88e86' : r < 4 ? '#ecc0b4' : r < 5 ? '#dca89c' : '#d09a90'; return k ? mix(c, '#7c4a58', k) : c; };
+const swallFace = (v) => (x, y) => { const X = x + (v & 3) * 16, u = X % 16, r = u < 5 ? u : u < 11 ? u - 5 : u - 11, n = u < 5 ? 5 : u < 11 ? 6 : 5, b = H(X >> 4, u < 5 ? 0 : u < 11 ? 1 : 2, 153), c = r === 0 ? '#f0c4b8' : r === n - 1 ? '#a86a70' : r === n - 2 ? '#c48a88' : b > 0.5 ? '#dca6a0' : '#d49c98'; return y > 9 ? mix(c, '#8c5468', y > 13 ? 0.3 : y > 11 ? 0.2 : 0.1) : c; }; // 太い 柱の もよう（1マスに 3本）
 const swall = (p, v, f, m) => {
   const e = m >= 64 ? m & 15 : 0;
   if (m === SIDE || (m < 64 && m !== TOP) || (!(m & 128) && e & 4 && m !== TOP)) { put(p, swallFace(v)); if (m !== SIDE) { p.hline(0, 15, 0, '#ffe8dc'); p.hline(0, 15, 1, '#f0c8ba'); p.hline(0, 15, 15, '#7c4a58'); if (e & 2) p.vline(15, 0, 15, '#a4686a'); if (e & 8) p.vline(0, 0, 15, '#f8dcd0'); } return; }
@@ -113,22 +113,24 @@ const GROUND = {
 const named = (o) => Object.fromEntries(Object.entries(o).map(([k, f]) => [T[`C15A_${k}`], f])), of = (...l) => new Set(l.map((k) => T[`C15A_${k}`]));
 export const C15A_PAINTERS = { ...named(SMALL), ...named(GROUND) };
 export const C15A_FRAMES = named({ SEA: 4, FOAM: 4, RIVER: 4, STONE: 4 }), C15A_SPEED = named({ SEA: 460, FOAM: 460, RIVER: 460, STONE: 460 });
-export const isC15a = (t) => t >= 1301 && t <= 1360;
+export const isC15a = (t) => (t >= 1301 && t <= 1360) || (t >= 1611 && t <= 1660);
+export const C15A_EXT = { look: null, under: [] }; // 後の 幕（tiles-c15d.js など）が ここに 足す（読みこみの 輪を 作らない ため）
 export const C15A_STAND = new Set(Object.keys(SMALL).map((k) => T[`C15A_${k}`])); // 立って いる 物（下は まわりの 地面）
 export const C15A_MOVE = of('SEA', 'FOAM', 'RIVER', 'STONE'); // 動く 地面
 
 // ───── となりを 見て、絵を きめる ─────
 const SANDY = of('SAND', 'PRINT', 'SHELL', 'WET', 'POOLRIM', 'POOL', 'FOAM'), GRASSY = of('GRASS', 'FLOWER', 'HILLROCK', 'CLIFF'), DEEP = of('TALL', 'THICK'), WAT = of('SEA', 'FOAM'), RIV = of('RIVER', 'STONE'), NACRE = of('SFLOOR', 'SRAMP', 'SWALL', 'UPHOLE', 'ASH');
 function under(at, x, y) { // 立って いる 物の 下は、まわりで いちばん 多い 地面
-  const n = { SAND: 0, GRASS: 0, TALL: 0, SFLOOR: 0, STOP: 0, TRAIL: 0 };
-  for (let r = 1; r < 4 && !Object.values(n).some(Boolean); r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const k = at(x + i, y + j); if (SANDY.has(k)) n.SAND++; else if (GRASSY.has(k)) n.GRASS++; else if (DEEP.has(k)) n.TALL += 0.8; else if (NACRE.has(k)) n.SFLOOR++; else if (k === T.C15A_STOP) n.STOP++; else if (k === T.C15A_TRAIL) n.TRAIL += 0.4; }
+  const X = C15A_EXT.under.map(() => 0), n = { SAND: 0, GRASS: 0, TALL: 0, SFLOOR: 0, STOP: 0, TRAIL: 0 };
+  for (let r = 1; r < 4 && !Object.values(n).some(Boolean) && !X.some(Boolean); r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const k = at(x + i, y + j); if (SANDY.has(k)) n.SAND++; else if (GRASSY.has(k)) n.GRASS++; else if (DEEP.has(k)) n.TALL += 0.8; else if (NACRE.has(k)) n.SFLOOR++; else if (k === T.C15A_STOP) n.STOP++; else if (k === T.C15A_TRAIL) n.TRAIL += 0.4; else { const e = C15A_EXT.under.findIndex(([q]) => q.has(k)); if (e >= 0) X[e]++; } }
+  { const m = Math.max(0, ...X), o = Math.max(...Object.values(n)); if (m > 0 && m >= o) return C15A_EXT.under[X.indexOf(m)][1]; }
   const b = Object.entries(n).sort((p, q) => q[1] - p[1])[0];
   return T[`C15A_${b[1] ? b[0] : 'GRASS'}`];
 }
 // かど（x, y の 左上）の まわり 4マスで、ok な 地面の 数
 const corner = (at, x, y, ok) => Math.min(3, +ok(at(x - 1, y - 1)) + +ok(at(x, y - 1)) + +ok(at(x - 1, y)) + +ok(at(x, y)));
 export const near = (at, x, y, ok) => corner(at, x, y, ok) | (corner(at, x + 1, y, ok) << 2) | (corner(at, x + 1, y + 1, ok) << 4) | (corner(at, x, y + 1, ok) << 6);
-const not = (...s) => (k) => k !== -1 && !s.some((q) => q.has(k)), green = (k) => GRASSY.has(k) || DEEP.has(k);
+const not = (...s) => (k) => k !== -1 && !s.some((q) => q.has(k)), green = (k) => GRASSY.has(k) || DEEP.has(k) || !!C15A_EXT.green?.has(k);
 const OVER = named({ // その 地面に 入りこむ となり
   SAND: green, PRINT: green, SHELL: green, TRAIL: green, WET: (k) => green(k) || (SANDY.has(k) && k !== T.C15A_WET && k !== T.C15A_FOAM), FOAM: not(WAT), TALL: not(DEEP), THICK: not(DEEP), RIVER: not(RIV, WAT), STONE: not(RIV, WAT), SRAMP: not(of('SRAMP'), of('SWALL')), POOLRIM: green, POOL: green, GPRINT: not(of('GPRINT', 'POOL')), SKY: (k) => k === T.C15A_STOP || k === T.C15A_HORN,
 });
@@ -137,6 +139,7 @@ const PLACE = of('SFLOOR', 'SWALL', 'STOP', 'SKY', 'UPHOLE', 'ASH');
 const fathom = (at, x, y) => { let b = 9; for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) { const d = i * i + j * j; if (d >= b * b) continue; const k = at(x + i, y + j); if (k !== -1 && k !== T.C15A_SEA) b = Math.sqrt(d); } return Math.max(0, Math.min(4, Math.floor((b - 0.6) / 1.35))); };
 // → [variant, mask]
 export function c15aLook(t, at0, x, y) {
+  const ext = C15A_EXT.look?.(t, at0, x, y); if (ext) return ext;
   const at = at0, s = Math.floor(H(x, y, 17) * 4), v = PLACE.has(t) ? ((y & 3) << 2) | (x & 3) : s;
   if (t === T.C15A_SWALL || t === T.C15A_CLIFF) { const open = (i, j) => { const q = at(i, j); return q !== -1 && q !== t; }; return [v, 64 | (open(x, y - 1) ? 1 : 0) | (open(x + 1, y) ? 2 : 0) | (open(x, y + 1) ? 4 : 0) | (open(x - 1, y) ? 8 : 0)]; }
   if (t === T.C15A_SEA) { const me = fathom(at, x, y), D = new Map(), d = (i, j) => { const k = j * 4 + i; if (!D.has(k)) D.set(k, at(x + i, y + j) === T.C15A_SEA && fathom(at, x + i, y + j) > me ? 1 : 0); return D.get(k); }; if (me === 4) return [16 | s, 0]; const c = (i, j) => Math.min(3, d(i - 1, j - 1) + d(i, j - 1) + d(i - 1, j) + d(i, j)); return [me * 4 + s, c(0, 0) | (c(1, 0) << 2) | (c(1, 1) << 4) | (c(0, 1) << 6)]; }

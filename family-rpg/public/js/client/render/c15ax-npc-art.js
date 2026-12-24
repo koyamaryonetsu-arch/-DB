@@ -1,4 +1,4 @@
-// 第5部 第1章 第1幕（第150回 物語の 係）の 小物の 絵: 発見帳の 花・虫・魚（10）・流木・煙・四角い 足跡。絵の 係の 絵（c15a-npc-art.js）が ない 間の かわり（paintC15aStub）も ここ
+// 第5部 第1章 第1幕（第150回 物語の 係）の 小物の 絵: 発見帳の 花・虫・魚（10）・流木・煙・四角い 足跡・小さな 足跡（人・相棒・卵・葉は 絵の 係の c15a-npc-art.js・c15-buddy-art.js）
 // ※ ネタバレ注意（docs/plan-part5.md）
 import { Painter } from './pixel.js';
 
@@ -49,21 +49,3 @@ export function paintC15axSpecial(kind, dir, f) {
   return null;
 }
 export const C15AX_SPECIALS = [...Object.keys(FLOWERS), ...Object.keys(BUGS), ...Object.keys(FISH), 'wood', 'smoke', 'iron', 'track'].map((k) => `c15ax_${k}`);
-
-// ───── 絵の 係の 絵が ない 間の かわり ─────
-function leaf() { const p = new Painter(92, 46); p.ellipse(45, 26, 42, 17, '#2f7a46'); p.ellipse(44, 24, 40, 15.4, '#4aa458'); p.ellipse(38, 20, 26, 7, '#78c662'); p.rect(4, 24, 84, 2, '#b0e684'); for (let i = 0; i < 7; i++) for (const d of [-1, 1]) for (let k = 0; k < 12; k++) p.set(16 + i * 10 + Math.round(k * 0.6), 25 + d * k, '#98d464'); return { p, oc: '#163e2c' }; }
-function chizu(dir, f, mood) {
-  const p = new Painter(16, 22), k = f % 2;
-  p.rect(5, 18 - k, 2, 3, '#5a4030'); p.rect(9, 17 + k, 2, 3, '#5a4030'); p.rect(4, 11, 8, 7, '#4aa0a8'); p.hline(4, 11, 14, '#f0a040'); p.rect(12, 5, 3, 11, '#fff0cc'); p.vline(14, 5, 15, '#d8c090');
-  p.ellipse(8, 8, 4.4, 4, '#f4d0a8');
-  if (dir !== 'up') { p.rect(5, 7, 2, mood === 'warau' ? 1 : 2, '#20303a'); p.rect(9, 7, 2, mood === 'warau' ? 1 : 2, '#20303a'); if (mood === 'odoroku') p.rect(7, 10, 2, 2, '#a84a3a'); else p.hline(7, 9, 10, '#a86a4a'); }
-  p.ellipse(8, 4, 7, 2, '#c89458'); p.rect(5, 1, 6, 3, '#dca868'); p.vline(11, 0, 3, '#e8506a'); p.vline(12, 0, 3, '#4a90d8');
-  return { p, oc: '#3a2424' };
-}
-export function paintC15aStub(kind, dir, f) {
-  if (!kind.startsWith('c15_')) return null;
-  const [name, a = '', b = ''] = kind.slice(4).split('_'), mood = a === 'face' ? b : a;
-  if (name === 'leaf') return leaf();
-  if (name === 'chizu') return chizu(dir, f, mood);
-  return null;
-}

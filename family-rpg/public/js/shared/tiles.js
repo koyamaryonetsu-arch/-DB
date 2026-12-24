@@ -225,6 +225,10 @@ export const T = {
   C14D_CHAIR: 1261, C14D_DESK: 1262, C14D_PILLAR: 1263, C14D_GATE: 1264, C14D_SEAT: 1265, C14D_TABLE_L: 1266, C14D_TABLE: 1267,
   C14D_TABLE_R: 1268, C14D_DISH_NW: 1269, C14D_DISH_NE: 1270, C14D_DISH_SW: 1271, C14D_DISH_SE: 1272, C14D_ARCH: 1273, C14D_GARLAND: 1274,
   C14D_BALLOON: 1275, C14D_PETAL: 1276, C14D_WELCOME: 1277, C14D_VASE: 1278, C14D_BASIN: 1279, C14D_MUSIC: 1280,
+  // 第5部 第1章 第4幕の 絵の 係の 物（第154回。1611〜1660。render/tiles-c15d.js）
+  C15D_DUST: 1611, C15D_PATH: 1612, C15D_FOSSIL: 1613, C15D_SLATE: 1614, C15D_CLIFF: 1615, C15D_DCLIFF: 1616, C15D_SCRUB: 1617, C15D_STRAW: 1618,
+  C15D_POND: 1619, C15D_FILL: 1620, C15D_BONES: 1621, C15D_VERT: 1622, C15D_FEMUR: 1623, C15D_HIDE: 1624, C15D_AMMON: 1625, C15D_BTREE: 1626,
+  C15D_BUSH: 1627, C15D_ROCK: 1628, C15D_TUSK: 1629, C15D_GLOW: 1630, C15D_SKULL: 1631, C15D_LAMP: 1632, C15D_SIGN: 1633, C15D_NESTRIM: 1634,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1315,6 +1319,30 @@ def(T.C15A_DRUM, 'c15a_drum', { solid: true, talkThrough: true, mapColor: '#c890
 def(T.C15A_STOP, 'c15a_stop', { mapColor: '#f9e8d6' }); // 貝の てっぺん
 def(T.C15A_SKY, 'c15a_sky', { solid: true, mapColor: '#a8dcf4' }); // 貝の ふちの 外
 def(T.C15A_HORN, 'c15a_horn', { solid: true, talkThrough: true, mapColor: '#e88a78' }); // 貝の 笛
+def(T.C15D_DUST, 'c15d_dust', { mapColor: '#dcc4a4' }); // 骨の 谷の 砂の 地面
+def(T.C15D_PATH, 'c15d_path', { mapColor: '#efe0c4' }); // 骨の かけらの 道
+def(T.C15D_FOSSIL, 'c15d_fossil', { mapColor: '#e4cfae' }); // 化石の うきでた 地面
+def(T.C15D_SLATE, 'c15d_slate', { mapColor: '#8a80a8' }); // 谷の 奥の 青むらさきの 岩
+def(T.C15D_CLIFF, 'c15d_cliff', { solid: true, mapColor: '#b08468' }); // しまの がけ
+def(T.C15D_DCLIFF, 'c15d_dcliff', { solid: true, mapColor: '#5a5080' }); // 谷の 奥の がけ
+def(T.C15D_SCRUB, 'c15d_scrub', { mapColor: '#c8b87c' }); // かれ草の 地面
+def(T.C15D_STRAW, 'c15d_straw', { mapColor: '#c8a45c' }); // 王の 巣の 床（草と 枝）
+def(T.C15D_POND, 'c15d_pond', { solid: true, anim: true, mapColor: '#6cb8d0' }); // 谷の 奥の 泉
+def(T.C15D_FILL, 'c15d_fill', { solid: true, talkThrough: true, mapColor: '#c8b498' }); // 大きな 物の 足もと（絵は べつの マスから）
+def(T.C15D_BONES, 'c15d_bones', { solid: true, mapColor: '#f4ead4' }); // 小さな あばら骨
+def(T.C15D_VERT, 'c15d_vert', { solid: true, mapColor: '#f4ead4' }); // 背骨の 岩
+def(T.C15D_FEMUR, 'c15d_femur', { solid: true, mapColor: '#f8f0dc' }); // こけの ついた 長い 骨（2マス。左の マスに）
+def(T.C15D_HIDE, 'c15d_hide', { solid: true, talkThrough: true, mapColor: '#fff4dc' }); // かくれられる 大きな 骨の 板（2マス。左の マスに）
+def(T.C15D_AMMON, 'c15d_ammon', { solid: true, talkThrough: true, mapColor: '#d8b088' }); // うずまきの 化石
+def(T.C15D_BTREE, 'c15d_btree', { solid: true, mapColor: '#e88a7c' }); // 白い 木（赤い 葉）
+def(T.C15D_BUSH, 'c15d_bush', { solid: true, mapColor: '#d8705c' }); // 赤い 葉の しげみ
+def(T.C15D_ROCK, 'c15d_rock', { solid: true, mapColor: '#b8987c' }); // 岩
+def(T.C15D_TUSK, 'c15d_tusk', { solid: true, mapColor: '#f8f0dc' }); // 空へ のびる 大きな 骨
+def(T.C15D_GLOW, 'c15d_glow', { solid: true, mapColor: '#8ae0e8' }); // ひかる きのこ
+def(T.C15D_SKULL, 'c15d_skull_rock', { solid: true, talkThrough: true, mapColor: '#f8f0dc' }); // 大きな 頭の 化石（3マス。左の マスに）
+def(T.C15D_LAMP, 'c15d_lamp', { solid: true, mapColor: '#ffd070' }); // 骨の 明かり
+def(T.C15D_SIGN, 'c15d_sign', { solid: true, talkThrough: true, mapColor: '#e8d8b8' }); // 足あとの 立て札
+def(T.C15D_NESTRIM, 'c15d_nestrim', { solid: true, talkThrough: true, mapColor: '#a87c48' }); // 王の 巣の ふち
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

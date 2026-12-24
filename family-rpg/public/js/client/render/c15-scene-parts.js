@@ -3,6 +3,7 @@
 //   草の 海: tall0〜3（背より 高い 草）・thick0・1（もっと 深い 草）／reed（岸の 草）・fern0・1・tree・umbrella（かさの 木）・palm・bud・rock0・1・bone
 //   海岸: drift・bigshell・shell2（水の たまった 貝）／野営地: tent・tent2・hut・pit・fire0〜3・log・board・stall・nest・crates・tentroll（たたんだ テント）・stake（くい）・washing（物ほし）
 //   貝: pearl0・1・coral・drum・horn・tower（どうくつの 外から 見た 大きな 巻き貝）
+import { SCENE_PARTS_D } from './c15d-scene-parts.js'; // 第154回 第4幕
 import { M6, at, curve, mix } from './mon-fine-kit.js';
 import { hash2 } from '../../shared/rng.js';
 import { kit } from './c15-buddy-art.js';
@@ -19,18 +20,19 @@ const leaf = (K, x, y, a, L, w, m, o = {}) => { const T = K.sub(x, y, a), id = T
 const bloom = (K, x, y, r, m = PINK) => { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU - 1.57; K.ball(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9, r * 0.7, r * 0.64, m, { ol: 'soft', cast: false }); } K.dot(x, y, r * 0.5, r * 0.46, '#ffe070'); };
 
 // ───── 草の 海 ─────
-// 細い 葉 1まい: 根もと x から、先 (tx, ty) へ しなる
-const blade = (K, x, tx, ty, w, m) => { const mx = mix(x, tx, 0.36), my = ty * 0.56, L = [], Rr = [], P = curve([[x, 2], [mx, my], [tx, ty]], 5), n = P.length - 1; P.forEach(([a, b], i) => { const u = i / n, r = w * (u < 0.5 ? 0.62 + u * 0.76 : 1 - ((u - 0.5) * 2) ** 1.8); L.push([a - r, b]); Rr.push([a + r, b]); }); const id = K.poly([...L, ...Rr.reverse()], m, { cast: false }, 0); K.crease(P.slice(1, -1).map(([a, b]) => [a + w * 0.12, b]), 0.42, 0.24, [id]); };
+
+// 細い 葉。b … 先が 外へ おじぎする ぶん
+const blade = (K, x, tx, ty, w, m, b = 0) => { const mx = mix(x, tx, 0.36), my = ty * 0.56, L = [], Rr = [], P = curve(b ? [[x, 2], [mx, my], [tx, ty], [tx + b * 0.62, ty - 0.4], [tx + b, ty + Math.abs(b) * 0.62]] : [[x, 2], [mx, my], [tx, ty]], 5), n = P.length - 1; P.forEach(([a, b], i) => { const u = i / n, r = w * (u < 0.5 ? 0.62 + u * 0.76 : 1 - ((u - 0.5) * 2) ** 1.8); L.push([a - r, b]); Rr.push([a + r, b]); }); const id = K.poly([...L, ...Rr.reverse()], m, { cast: false }, 0); K.crease(P.slice(1, -1).map(([a, b]) => [a + w * 0.12, b]), 0.42, 0.24, [id]); };
 // ほ（花の あと）: だんだんの こぶ
 const ear = (K, x, y, h, m) => { const n = Math.round(h / 1.9); for (let i = 0; i < n; i++) { const u = i / (n - 1), r = 1.05 + Math.sin(Math.min(1, u * 1.2 + 0.18) * Math.PI) * 1.35; K.ball(x + Math.sin(u * 3) * 0.3, y - u * h, r, 1.5, m, { ol: 'soft', cast: false }); } };
 function hay(s, deep) {
   return (cv) => {
     const K = kOf(cv), H = deep ? 62 : 44, n = deep ? 15 : 13, g = [];
-    for (let i = 0; i < n; i++) { const q = i % 3, x = -11.5 + (i * 7.1 + R(i, 10 + s) * 4) % 23, h = H * (0.7 + R(i, 20 + s) * 0.34) * (q === 2 ? 0.74 : 1), l = (R(i, 30 + s) - 0.5) * 17 + x * 0.42; g.push([q === 2 ? 1 : 0, x, x + l, -h, 2 + R(i, 40 + s) * 1.1, q === 0 ? DEEP : R(i, 50 + s) > 0.74 ? LIME : LEAF]); }
+    for (let i = 0; i < n; i++) { const q = i % 3, x = -11.5 + (i * 7.1 + R(i, 10 + s) * 4) % 23, h = H * (0.7 + R(i, 20 + s) * 0.34) * (q === 2 ? 0.74 : 1), l = (R(i, 30 + s) - 0.5) * 17 + x * 0.42; g.push([q === 2 ? 1 : 0, x, x + l, -h, 2 + R(i, 40 + s) * 1.1, q === 0 ? DEEP : R(i, 50 + s) > 0.74 ? LIME : LEAF, R(i, 60 + s) > 0.5 ? (l < 0 ? -1 : 1) * (5 + R(i, 70 + s) * 5) : 0]); }
     const back = g.filter((e) => !e[0]), front = g.filter((e) => e[0]);
     back.slice(0, Math.ceil(back.length * 0.6)).forEach(([, ...e]) => blade(K, ...e));
-    if (s % 4 === 1 || deep) for (const [x, y, m] of deep ? (s % 2 ? [[-6, -52, AMB]] : [[7, -50, PINK]]) : [[-5, -38, PINK]]) { K.tube([[x * 0.6, 0], [x, y * 0.6], [x + 0.6, y]], 0.62, LIME, { cast: false }); ear(K, x + 0.6, y, 9, m); }
-    if (s % 4 === 3) { K.tube([[4, 0], [6, -24], [6.6, -36]], 0.62, LIME, { cast: false }); ear(K, 6.6, -36, 9.4, AMB); }
+    if (s === 0 || s === 4) for (const [x, y, m] of deep ? [[7, -50, PINK]] : [[-5, -38, PINK]]) { K.tube([[x * 0.6, 0], [x, y * 0.6], [x + 0.6, y]], 0.62, LIME, { cast: false }); ear(K, x + 0.6, y, 9, m); }
+    if (s === 2) { K.tube([[4, 0], [6, -24], [6.6, -36]], 0.62, LIME, { cast: false }); ear(K, 6.6, -36, 9.4, AMB); }
     back.slice(Math.ceil(back.length * 0.6)).forEach(([, ...e]) => blade(K, ...e)); front.forEach(([, ...e]) => blade(K, ...e));
   };
 }
@@ -136,4 +138,5 @@ export const SCENE_PARTS = {
   rock0: S(56, 32, rock(0), { z: 0.72 }), rock1: S(56, 36, rock(1), { z: 0.72 }), bone: S(56, 46, bone, { z: 0.9 }), drift: S(64, 38, drift, { z: 0.86 }), bigshell: S(64, 48, clam(0), { z: 0.76 }), shell2: S(64, 48, clam(1), { z: 0.76 }),
   tent: S(76, 64, tentOf({ w: 30, h: 38, n: 5, a: CLOTH, b: ORG }), { z: 0.84 }), tent2: S(86, 92, tentOf({ w: 36, h: 52, n: 7, a: ORG, b: TEAL, flag: 1 }), { z: 0.84 }), hut: S(92, 96, hut, { z: 0.86 }), pit: S(44, 24, pit, { z: 0.92 }), log: S(52, 26, log, { z: 0.86 }), board: S(44, 46, board, { z: 0.72 }), stall: S(72, 74, stall, { z: 0.84 }), nest: S(58, 28, nest, { z: 0.72, y: 14 }), crates: S(42, 36, crates, { z: 0.8 }),
   tentroll: S(46, 28, tentroll, { z: 0.9 }), stake: S(42, 30, stake), washing: S(60, 46, washing, { z: 0.86 }), coral: S(44, 40, coral), drum: S(58, 36, drum), horn: S(62, 46, horn, { z: 0.9 }), tower: S(200, 208, tower, { y: 196 }),
+  ...SCENE_PARTS_D, // c: 1 … つかう 地図だけで 読む（c15-scenery.js の setFor）
 };

@@ -98,7 +98,13 @@ const longneck = {
 export const KINDS = { trike, longneck };
 
 // ───── 体（どの 種類でも おなじ）─────
-const leg = (K, x, y, m, toe, o = {}) => { const top = y - (o.h || 8) - (o.sit ? 0 : K.leg || 0); const q = 1 + Math.max(0, K.leg || 0) * 0.04; K.tube([[x + (o.dx || 0), top], [x, (top + y) / 2], [x, y - 2.2]], [3.7 * q, 3.3 * q, 3 * q], m, { root: true, cast: o.cast, bias: o.bias || 0 }); K.poly([[x - 4, y], [x - 4, y - 2.6], [x - 1.4, y - 4], [x + 2.4, y - 3.6], [x + 3.4, y - 1.4], [x + 3, y]], m, { ol: 'soft', cast: false, bias: o.bias || 0 }); for (const k of [-2.9, -0.9, 1.1]) K.ball(x + k, y - 0.9, 1, 1, toe, { ol: 'line', cast: false }); };
+// 育った 足（3・4段め）: 太い ももと、ひざの まがり。j … 'h'（うしろ足: ひざは 前）・'f'（まえ足: ひじは うしろ）・'c'（こちらむき）
+const bentLeg = (K, x, y, m, toe, o) => {
+  const s = K.leg / 8, top = y - 8 - K.leg, h = -top, b = o.bias || 0, lift = -y > 0.5 && y < 0 ? 1 : 0, S = o.j === 'c' ? [[x * 0.9, top], [x * 1.02, top + h * 0.5], [x, y - 3]] : o.j === 'h' ? [[x + 1.6, top - 1], [x - 2.6 - lift, top + h * 0.46], [x + 2 + lift, top + h * 0.76], [x + 0.6, y - 2.6]] : [[x + 0.6, top - 1], [x + 2 + lift * 0.4, top + h * 0.44], [x - 0.8 - lift, top + h * 0.72], [x + 0.2, y - 2.6]];
+  K.tube(S, o.j === 'c' ? [5 + s * 0.4, 4.4, 3.7] : o.j === 'h' ? [6.4 * (0.8 + s * 0.2), 5.6, 3.9, 3.5] : [5.4 * (0.84 + s * 0.16), 4.8, 3.9, 3.5], m, { root: true, cast: o.cast, bias: b });
+  K.poly([[x - 4.8, y], [x - 4.9, y - 2.4], [x - 2.6, y - 4.4], [x + 2.4, y - 4.2], [x + 4, y - 2], [x + 3.8, y]], m, { ol: 'soft', cast: false, bias: b }); for (const k of o.j === 'c' ? [-2.8, 0, 2.8] : [-3.6, -1.2, 1.2]) K.ball(x + k, y - 1, 1.2, 1.15, toe, { ol: 'line', cast: false });
+};
+const leg = (K, x, y, m, toe, o = {}) => { if ((K.leg || 0) > 3 && o.j) { bentLeg(K, x, y, m, toe, o); return; } const top = y - (o.h || 8) - (o.sit ? 0 : K.leg || 0); const q = 1 + Math.max(0, K.leg || 0) * 0.04; K.tube([[x + (o.dx || 0), top], [x, (top + y) / 2], [x, y - 2.2]], [3.7 * q, 3.3 * q, 3 * q], m, { root: true, cast: o.cast, bias: o.bias || 0 }); K.poly([[x - 4, y], [x - 4, y - 2.6], [x - 1.4, y - 4], [x + 2.4, y - 3.6], [x + 3.4, y - 1.4], [x + 3, y]], m, { ol: 'soft', cast: false, bias: o.bias || 0 }); for (const k of [-2.9, -0.9, 1.1]) K.ball(x + k, y - 0.9, 1, 1, toe, { ol: 'line', cast: false }); };
 function side(cv, G, S, st, D) { // 左むき
   const f = S.f, act = S.act, walk = act ? 0 : 1, a = walk ? (f ? 1 : -1) : 0, bob = walk ? (f ? -0.7 : 0.3) : S.act === 'joy' ? (f ? -5 : -1.4) : act === 'roar' ? (f ? -0.6 : 0.6) : 0;
   const sit = act === 'sit' || act === 'yawn', L = G.leg || 0, K = G.sub(0, bob - (sit ? 2.6 + L * 0.35 : L), sit ? 0.2 : act === 'sniff' ? -0.1 : 0), hs = st.head, low = act === 'sniff';
@@ -107,13 +113,13 @@ function side(cv, G, S, st, D) { // 左むき
   const X = (x) => (x > 0 ? x * (1 + Math.max(0, L) * 0.042) : x), xs = (l) => l.map(([x, y]) => [X(x), y]); // 育つほど 体が 長い
   const w = f ? 1 : -1, tx = X(14) - 14, Q = K.sub(tx, 0); Q.tube([[13, -13], [19, -11.6], [23, -14 + w * (act === 'joy' ? 2 : 0.8)], [25.4, -19 + w * 1.4]], [5, 3.6, 2.3, 1.2], D.skin, { root: true }); Q.lock([24.6, -17.6 + w * 1.4], [27, -20 + w], [29, -19 + w * 1.6], 1.5, LEAF); Q.lock([25, -18 + w * 1.4], [24.6, -22 + w], [26.8, -24 + w], 1.5, LEAF);
   const air = act === 'joy' && f ? -3.4 : 0;
-  if (sit) { leg(G, X(13.6), 0, D.far, D.toe, { h: 7, bias: -0.1 }); leg(G, -3.4, 0, D.far, D.toe, { h: 9, bias: -0.1 }); } else { leg(G, X(13.4) - a * 2.4, air - (a > 0 ? 1.4 : 0), D.far, D.toe, { bias: -0.1 }); leg(G, -1.4 + a * 2.6, air - (a < 0 ? 1.4 : 0), D.far, D.toe, { bias: -0.1 }); }
+  if (sit) { leg(G, X(13.6), 0, D.far, D.toe, { h: 7, bias: -0.1 }); leg(G, -3.4, 0, D.far, D.toe, { h: 9, bias: -0.1 }); } else { leg(G, X(13.4) - a * 2.4, air - (a > 0 ? 1.4 : 0), D.far, D.toe, { bias: -0.1, j: 'h' }); leg(G, -1.4 + a * 2.6, air - (a < 0 ? 1.4 : 0), D.far, D.toe, { bias: -0.1, j: 'f' }); }
   // 体
   const id = K.poly(xs([[-9.4 - L * 0.24, -16 - L * 0.2], [-6, -21 - L * 0.2], [1, -23.4], [9, -22 + L * 0.1], [15.6, -16.6], [17, -10], [13.4, -5.4 - L * 0.24], [4, -3.6 - L * 0.12], [-5, -4.6 + L * 0.1], [-9.6 - L * 0.2, -9.6]]), D.skin, { sph: [2.4, -14.6, 15, 11] }, 5);
   K.poly(xs([[-12, -9.6], [-5, -8], [4, -7], [13, -8.4], [18, -9], [14, 0], [-10, 0]]), D.belly, { ol: 'none', clip: id, cast: false, bias: -0.02 });
   for (const [x, y, r] of [[1, -20.4, 2.4], [6.6, -19.8, 2.1], [11.4, -16.8, 1.7], [3.6, -16, 1.4], [8.6, -14.6, 1.2], [-3.6, -18.6, 1.5]]) K.ball(X(x), y, r, r * 0.8, D.spot, { ol: 'none', clip: id, cast: false, bulge: 0.35 });
   for (let i = 0; i < 4; i++) K.lock([X(-1.6 + i * 4.6), -22.4 + Math.abs(i - 1.2) * 1.2], [X(-1 + i * 4.6), -24.4 + Math.abs(i - 1.2)], [X(0.8 + i * 4.8), -26.4 + Math.abs(i - 1.2) * 1.3], 1.5, LEAF); // せなかの 小さな 葉
-  if (sit) { G.poly(xs([[4, -1.4], [5, -8.6], [11, -10.6], [16, -7], [16.6, -1.6], [12, 0], [6, 0]]), D.skin, { ol: 'soft' }); leg(G, X(8), 0.4, D.skin, D.toe, { h: 4 }); leg(G, -7, 0.4, D.skin, D.toe, { h: 10, dx: 1 }); } else { leg(G, X(10) + a * 2.6, air - (a < 0 ? 1.4 : 0) + 0.6, D.skin, D.toe, { h: 9 }); leg(G, -5 - a * 2.6, air - (a > 0 ? 1.4 : 0) + 0.6, D.skin, D.toe, { h: 9 }); }
+  if (sit) { G.poly(xs([[4, -1.4], [5, -8.6], [11, -10.6], [16, -7], [16.6, -1.6], [12, 0], [6, 0]]), D.skin, { ol: 'soft' }); leg(G, X(8), 0.4, D.skin, D.toe, { h: 4 }); leg(G, -7, 0.4, D.skin, D.toe, { h: 10, dx: 1 }); } else { leg(G, X(10) + a * 2.6, air - (a < 0 ? 1.4 : 0) + 0.6, D.skin, D.toe, { h: 9, j: 'h' }); leg(G, -5 - a * 2.6, air - (a > 0 ? 1.4 : 0) + 0.6, D.skin, D.toe, { h: 9, j: 'f' }); }
   // くび → 頭
   let [hx, hy] = D.headAt; const nk = D.neck, up = act === 'roar' ? -2.4 : act === 'yawn' ? -1.6 : S.mood === 'odoroku' ? -1 : 0; hy += up + (walk && f ? 0.5 : 0); if (low) { hx -= nk ? 5 : 3; hy = -8.6 * hs + (f ? 0.8 : 0); }
   if (nk) { K.tube([nk.from, [mix(nk.from[0], hx, 0.5) + 1.6, mix(nk.from[1], hy, 0.5)], [hx + 2, hy + 2]], nk.r, D.skin, { ol: 'line', root: true }); }
@@ -126,10 +132,10 @@ function front(cv, G, S, st, D) {
   const f = S.f, act = S.act, walk = !act, a = walk ? (f ? 1 : -1) : 0, bob = walk ? (f ? -0.6 : 0.2) : act === 'joy' ? (f ? -5 : -1.4) : 0, L = G.leg || 0, K = G.sub(0, bob - L * (act === 'sit' || act === 'yawn' ? 0.3 : 1)), hs = st.head, sit = act === 'sit' || act === 'yawn', air = act === 'joy' && f ? -3.4 : 0;
   if (act === 'sleep') { sleeping(G, S, st, D); return; }
   const w = f ? 1 : -1; K.tube([[7, -9], [13, -8.6], [16.4 + w, -13], [16 + w * 1.6, -17]], [4, 3, 2, 1.1], D.far, { root: true }); K.lock([16 + w * 1.6, -16.4], [18 + w, -19], [20 + w, -19.6], 1.4, LEAF); K.lock([16 + w * 1.6, -16.4], [15 + w, -19.6], [16 + w, -21.6], 1.4, LEAF);
-  if (!sit) for (const d of [-1, 1]) leg(G, d * 7.6, -1 + air, D.far, D.toe, { h: 7, bias: -0.12 });
+  if (!sit) for (const d of [-1, 1]) leg(G, d * 7.6, -1 + air, D.far, D.toe, { h: 7, bias: -0.12, j: 'c' });
   const id = K.poly(mirror([[0, -22], [7, -21], [11.6, -14], [11, -7], [6, -3.4], [0, -2.8]]), D.skin, { sph: [-1, -13.4, 12, 11] }); K.ball(0, -7.6, 6.6, 6.4, D.belly, { ol: 'none', clip: id, cast: false });
   if (sit) for (const d of [-1, 1]) { K.ball(d * 9.4, -4.8, 4.4, 4.4, D.skin); K.ball(d * 10.6, -2.4, 3.2, 2.2, D.skin, { ol: 'soft' }); }
-  leg(G, -4.8, air - (a > 0 ? 1.8 : 0), D.skin, D.toe, { h: 8 }); leg(G, 4.8, air - (a < 0 ? 1.8 : 0), D.skin, D.toe, { h: 8 });
+  leg(G, -4.8, air - (a > 0 ? 1.8 : 0), D.skin, D.toe, { h: 8, j: 'c' }); leg(G, 4.8, air - (a < 0 ? 1.8 : 0), D.skin, D.toe, { h: 8, j: 'c' });
   let [hx, hy] = D.headDown; if (act === 'sniff') hy = -10 * hs + (f ? 0.8 : 0); if (act === 'roar' || act === 'yawn') hy -= 1.6; if (S.mood === 'odoroku') hy -= 1;
   if (D.neck) K.tube([[0, -15], [0, (hy - 15) / 2], [hx, hy + 3]], [6.4, 5, 4.6], D.skin, { ol: 'line' });
   const H = K.sub(hx, hy + (walk && f ? 0.4 : 0), 0, hs); D.front(H, S, st); marks(H, S, -15, -10);
@@ -137,12 +143,12 @@ function front(cv, G, S, st, D) {
 function back(cv, G, S, st, D) {
   const f = S.f, act = S.act, walk = !act, a = walk ? (f ? 1 : -1) : 0, bob = walk ? (f ? -0.6 : 0.2) : act === 'joy' ? (f ? -5 : -1.4) : 0, L = G.leg || 0, K = G.sub(0, bob - L * (act === 'sit' || act === 'yawn' ? 0.3 : 1)), hs = st.head;
   if (act === 'sleep') { sleeping(G, S, st, D); return; }
-  for (const d of [-1, 1]) leg(G, d * 5, -1.6, D.far, D.toe, { h: 7, bias: -0.12 });
+  for (const d of [-1, 1]) leg(G, d * 5, -1.6, D.far, D.toe, { h: 7, bias: -0.12, j: 'c' });
   let [hx, hy] = D.headUp; if (act === 'sniff') hy += 7; if (D.neck) K.tube([[0, -15], [0, (hy - 15) / 2], [hx, hy + 3]], [6.4, 5, 4.6], D.skin, { ol: 'line' });
   const under = act === 'sniff'; if (under) D.back(K.sub(hx, hy, 0, hs), S, st);
   const id = K.poly(mirror([[0, -21], [7.4, -20], [12, -13.4], [11.4, -6.4], [6.4, -3], [0, -2.4]]), D.skin, { sph: [-1, -13, 12, 11] });
   for (const [x, y, r] of [[-4.6, -16, 2], [4.4, -15, 2.2], [-6.4, -9.6, 1.6], [6.6, -9, 1.5], [0, -11.6, 1.6]]) K.ball(x, y, r, r * 0.8, D.spot, { ol: 'none', clip: id, cast: false, bulge: 0.35 });
-  leg(G, -6.4, -(a > 0 ? 1.8 : 0) + 0.4, D.skin, D.toe, { h: 8 }); leg(G, 6.4, -(a < 0 ? 1.8 : 0) + 0.4, D.skin, D.toe, { h: 8 });
+  leg(G, -6.4, -(a > 0 ? 1.8 : 0) + 0.4, D.skin, D.toe, { h: 8, j: 'c' }); leg(G, 6.4, -(a < 0 ? 1.8 : 0) + 0.4, D.skin, D.toe, { h: 8, j: 'c' });
   if (!under) D.back(K.sub(hx, hy, 0, hs), S, st);
   for (let i = 0; i < 3; i++) K.lock([-0.9, -8.6 - i * 3.6 + (under ? 0 : 1.6)], [0, -11 - i * 3.6 + (under ? 0 : 1.6)], [0.6, -12.6 - i * 3.6 + (under ? 0 : 1.6)], 1.5, LEAF);
   const w = f ? 1 : -1; K.tube([[0, -7], [w * 2, -3.6], [w * 5, -1.4], [w * 9, -2.6]], [4.2, 3.2, 2.2, 1.2], D.skin); K.lock([w * 8.4, -2.4], [w * 11, -4.6], [w * 12.6, -4.6], 1.4, LEAF); K.lock([w * 8.4, -2.4], [w * 10.4, -1], [w * 12.4, 0], 1.3, LEAF);
@@ -172,7 +178,7 @@ function marks(H, S, x, y) {
 // size … わく（ドット）、k … 体の 大きさ、head … 体に たいする 頭、horn・frill … 角と えりかざり、leg … 足の ながさ（足す 分）、eye … 目の 大きさ、u … こまかさ（マス／ドット）
 export const STAGES = {
   1: { size: [34, 32], k: 0.96, head: 1.1, horn: 0.16, frill: 0.84, leg: -1.6, eye: 1.04, u: 2 }, 2: { size: [50, 46], k: 1.36, head: 0.94, horn: 0.6, frill: 0.98, leg: 1, eye: 0.98, u: 2 },
-  3: { size: [78, 72], k: 2, head: 0.82, horn: 1.3, frill: 1.12, leg: 4.4, eye: 0.88, u: 1.5 }, 4: { size: [134, 118], k: 3, head: 0.72, horn: 2.3, frill: 1.24, leg: 8, eye: 0.76, u: 1 },
+  3: { size: [78, 72], k: 2, head: 0.82, horn: 1.3, frill: 1.12, leg: 4.4, eye: 0.88, u: 1.5 }, 4: { size: [112, 98], k: 2.4, head: 0.72, horn: 2.3, frill: 1.24, leg: 8, eye: 0.76, u: 1 },
 };
 const MOODS = ['', 'warau', 'odoroku', 'nemui', 'sabishii'], ACTS = ['sit', 'sniff', 'spin', 'yawn', 'joy', 'sleep', 'roar'];
 function render(size, u, fn, big = 1) {
@@ -181,7 +187,7 @@ function render(size, u, fn, big = 1) {
   for (let i = 0; i < px.length; i++) { const v = px[i]; if ((v >>> 24) < 128) continue; const c = v & 0xffffff; let s = memo.get(c); if (!s) memo.set(c, s = `#${(((c & 255) << 16) | (c & 0xff00) | (c >> 16)).toString(16).padStart(6, '0')}`); p.px[i] = s; }
   return p;
 }
-export { render as renderNpc, kit };
+export { render as renderNpc, kit, LEAF };
 
 // ───── 卵 ─────
 function egg(K, S) {
@@ -208,7 +214,7 @@ export function paintC15Buddy(kind, dir, f) {
   if (big) return { done: render([40, 40], 2, (cv, F) => face(cv, at(...F([0, -34]), 0, F.s * [0, 2.5, 2.3, 2.1, 1.95][stage]), S, stage)) };
   // しっぽを 追う: 1コマごとに むきが かわる
   let d = act === 'spin' ? (f % 2 ? 'right' : 'left') : dir, S2 = act === 'spin' ? { ...S, act: '', mood: 'warau', open: 0.4 } : S;
-  const D = KINDS[KIND], draw = d === 'up' ? back : d === 'down' ? front : side, p = render(st.size, st.u, (cv, F) => draw(cv, Object.assign(kit(cv, at(...F([d === 'left' || d === 'right' ? -1.5 : 0, 0]), 0, F.s * st.k)), { leg: st.leg }), S2, st, D));
+  const D = KINDS[KIND], draw = d === 'up' ? back : d === 'down' ? front : side, p = render(st.size, st.u, (cv, F) => draw(cv, Object.assign(kit(cv, at(...F([d === 'left' || d === 'right' ? [0, -1.5, -1.5, -4, -8][stage] : 0, 0]), 0, F.s * st.k)), { leg: st.leg }), S2, st, D));
   return { done: d === 'right' ? p.flipX() : p };
 }
 export const C15_BUDDY_SPECIALS = [...['', '_1', '_2', '_3', '_4'].flatMap((s) => [...MOODS, ...ACTS].map((w) => `c15_buddy${s}${w ? `_${w}` : ''}`)), ...[...MOODS, 'roar', 'yawn'].map((w) => `c15_buddy_face${w ? `_${w}` : ''}`), 'c15_egg', 'c15_egg_crack', 'c15_egg_hatch'];

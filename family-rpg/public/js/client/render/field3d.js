@@ -29,6 +29,8 @@ import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
 import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
 import { C14C_SIDES } from './tiles-c14c.js';
 import { Herd3D } from './c15-dino.js'; // 第150回: 第5部（首長の 群れ・立って いる 物と 動く 地面・朝夕と 夜の 光）
+import { King3D } from './c15d-king.js'; // 第154回: 大あごの王
+import { C15D_WALLS } from './tiles-c15d.js';
 import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
 import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
 import { c15Light, Light3D } from './c15-light.js';
@@ -337,7 +339,7 @@ export class Field3D {
       const s = rawSpec(x, y);
       return s && !s.gate ? s.h : null;
     }));
-    const shellTop = (s, x, y) => { if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
+    const shellTop = (s, x, y) => { if (c15 && s && C15D_WALLS.has(idAt(x, y))) return { ...s, top: ['t', idAt(x, y), c15.variant[y * w + x], 128 | c15.mask[y * w + x]] }; if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
     const spec = (x, y) => {
       const k = y * w + x;
       if (!specs.has(k)) {
@@ -1101,6 +1103,8 @@ export class Field3D {
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
     else this.herd3?.clear();
+    if (m.king || f.king15) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
+    else this.king3?.clear();
     this.animFloor?.update(this.time);
     if (m.trail || this.trail3) (this.trail3 || (this.trail3 = new Trail3D(THREE))).update(f, this.scene); // 第151回: かき分けた 道
     this.drift3?.update(f);
@@ -1164,7 +1168,7 @@ export class Field3D {
       sp.visible = true;
       if (e.shadow !== false) shadowAt(e.x, e.y, e.shadowScale || 1);
       // じぶん・なかまは かべや やまの うしろでも シルエットで みえる
-      const hid = this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) || (this.herd3?.list?.length && this.herd3.covers(e.x, e.y));
+      const hid = this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) || (this.herd3?.list?.length && this.herd3.covers(e.x, e.y)) || (this.king3?.list?.length && this.king3.covers(e.x, e.y));
       const ghost = f.map._render?.under ? (hid ? '#16243c' : null) : e.ghost || (hid ? '#fff2c8' : null); // 第5部は どの 人も 1色の こい 影（草の 中では 出さない）
       if (ghost) {
         const gk = 'g:' + e.key;

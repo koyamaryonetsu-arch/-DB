@@ -13,8 +13,6 @@ const LEAF = {
   garden: ['#e88ab0', '#6aa84a', 1, '#ffb0cc'], horn: ['#f0a03a', '#a85a8a', 1, '#ff8a5a'], herb: ['#3a7a5a', '#7a8a4a', 1, '#8ad04a'], keeper: ['#8a7ad8', '#5a7a9a', 1.1, null], fisher: ['#3a8ab0', '#e0c080', 1, '#cfeaf2'], nurse: ['#f0c0d0', '#e88a8a', 1, '#fff0f4'],
   masterb: ['#e07a4c', '#6a7a4a', 0.95, '#ffd24a'], nurseb: ['#ffd0a0', '#c87aa8', 0.95, '#fff0f4'], cookb: ['#f4ecd0', '#e8a03a', 1, '#ffffff'], gardenb: ['#c8a4f0', '#58b04a', 0.95, '#ffb0cc'], ropeb: ['#d0b060', '#7a9a8a', 0.95, '#e8d8a8'],
 };
-// 船団の 人: [ぼうし, 服, 大きさ]
-const CREW = { captain: ['#2a3a6a', '#c83a3a', 1.15], ukio: ['#e8f0f4', '#5ab0d8', 0.95], omori: ['#5a4a6a', '#7a8a9a', 1.3], reel: ['#e0b040', '#3a8a7a', 1] };
 const dark = (h, k = 0.75) => `#${[1, 3, 5].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`;
 function face(p, x, y, s, mood) {
   const e = Math.max(1, Math.round(s * 1.4)), E = '#20242c';
@@ -34,9 +32,6 @@ function folk(W, dir, f, mood, crew) {
   return { p, oc: '#2a2430' };
 }
 function bust(W, mood, crew) { const [hood, cloth] = W, p = new Painter(40, 40); p.ellipse(20, 40, 15, 10, cloth); p.ellipse(20, 20, 15, 14, crew ? '#c89a78' : dark(hood)); p.ellipse(19.4, 19.4, 14, 13, crew ? '#f0c8a0' : hood); if (crew) { p.ellipse(20, 9, 17, 3.6, dark(hood)); p.rect(10, 1, 20, 8, hood); } else p.ellipse(20, 23, 10.6, 9, '#f4d4a8'); face(p, 20, 21, 2.2, mood); return { p, oc: '#2a2430' }; }
-// チクタク: 時計の ついた 大きな わに（ひとなつこい）
-function tick(dir, f, hug) { const p = new Painter(46, 24), k = f % 2, X = (x) => (dir === 'right' ? 45 - x : x); for (const x of [16, 30]) p.ellipse(X(x), 21 - k, 3, 2.6, '#3a7a4a'); p.ellipse(X(24), 14, 14, 6, '#4a9a5a'); p.ellipse(X(38), 15, 7, 2.6, '#4a9a5a'); p.ellipse(X(24), 17, 11, 3, '#e8e8b0'); p.ellipse(X(9), 13 - (hug ? 3 : 0), 9, 4, '#5ab06a'); p.ellipse(X(12), 8 - (hug ? 3 : 0), 2.6, 2.6, '#ffffff'); p.rect(X(12), 7 - (hug ? 3 : 0), 2, 2, '#20242c'); p.ellipse(X(24), 11, 4, 4, '#ffe08a'); p.vline(Math.round(X(24)), 8, 11, '#6a4a2a'); p.hline(Math.min(X(24), X(26)), Math.max(X(24), X(26)), 11, '#6a4a2a'); return { p, oc: '#1a3024' }; }
-function barrel(f) { const p = new Painter(16, 18); p.ellipse(8, 10, 6.6, 7.4, '#8a5230'); p.ellipse(7, 9.6, 5, 6.6, '#b8743c'); p.rect(2, 6 + (f % 2), 12, 1, '#5a5f70'); p.rect(2, 13 - (f % 2), 12, 1, '#5a5f70'); return { p, oc: '#2a1a10' }; }
 // 合図の 絵（36×36。done … もう できあがった 絵として 札にも はる）
 const SIG = {
   1: (p) => { for (const x of [12, 24]) { p.ellipse(x, 14, 5, 5, x < 18 ? '#58b04a' : '#e88a4a'); p.ellipse(x, 15, 3.4, 3, '#f4d4a8'); } p.rect(16, 18, 4, 2, '#7a5a34'); },
@@ -56,10 +51,8 @@ function signal(n, f, say) {
 export function paintC15cSpecial(kind, dir, f) {
   if (!kind.startsWith('c15c_')) return null;
   const s = /^c15c_sig_([1-5])(_say)?$/.exec(kind); if (s) return signal(+s[1], f % 2, !!s[2]);
-  if (kind === 'c15c_barrel') return barrel(f);
-  const [id, ...l] = kind.slice(5).split('_'), big = l[0] === 'face', mood = (big ? l[1] : l[0]) || '', W = LEAF[id] || CREW[id];
-  if (id === 'tick') return tick(dir, f, mood === 'hug');
+  const [id, ...l] = kind.slice(5).split('_'), big = l[0] === 'face', mood = (big ? l[1] : l[0]) || '', W = LEAF[id];
   if (!W || !MOODS.includes(mood)) return null;
-  return big ? bust(W, mood, !!CREW[id]) : folk(W, dir, f, mood, !!CREW[id]);
+  return big ? bust(W, mood) : folk(W, dir, f, mood);
 }
-export const C15C_SPECIALS = [...[1, 2, 3, 4, 5].flatMap((n) => [`c15c_sig_${n}`, `c15c_sig_${n}_say`]), ...[...Object.keys(LEAF), ...Object.keys(CREW)].flatMap((k) => MOODS.flatMap((m) => [`c15c_${k}${m ? `_${m}` : ''}`, `c15c_${k}_face${m ? `_${m}` : ''}`])), 'c15c_tick', 'c15c_tick_hug', 'c15c_barrel'];
+export const C15C_SPECIALS = [...[1, 2, 3, 4, 5].flatMap((n) => [`c15c_sig_${n}`, `c15c_sig_${n}_say`]), ...Object.keys(LEAF).flatMap((k) => MOODS.flatMap((m) => [`c15c_${k}${m ? `_${m}` : ''}`, `c15c_${k}_face${m ? `_${m}` : ''}`]))]; // 船団の 人・チクタク・たる は c15c-crew-art.js

@@ -6,6 +6,7 @@ import { MonCanvas, thicken, M6, at, mix } from './mon-fine-kit.js';
 import { hash2 } from '../../shared/rng.js';
 import { kit } from './c15-buddy-art.js';
 import { SCENE_PARTS } from './c15-scene-parts.js';
+import { KING_PARTS } from './c15d-king-parts.js'; // 第154回 第4幕（大あごの王）
 
 const R = (i, s) => hash2(i, s, 150), TH = [-0.5, -0.16, 0.2, 0.58, 0.9], so = (r, l) => M6(r, l, TH), LINE = '#17323c';
 const SKIN = so(['#24606c', '#327a82', '#439490', '#4c9e98', '#66b4a8', '#92d0be'], '#1c444e'), SPOT = so(['#1e525e', '#266470', '#2e727c', '#357c84', '#408a90', '#5ca4a4'], '#1a3c46');
@@ -77,6 +78,7 @@ export const DINO_PARTS = {
     neck: P(138, 60, 4, 32, neck, { l: [-2, 28] }), tail: P(162, 48, 4, 24, tail, { l: [-2, 24] }),
     head: P(76, 58, 60, 34, head(''), HF), head_shut: P(76, 58, 60, 34, head('shut'), HF), head_leaf: P(76, 58, 60, 34, head('leaf'), HF), head_chew: P(76, 58, 60, 34, head('chew'), HF),
   },
+  king: KING_PARTS,
   scene: SCENE_PARTS,
 };
 export const CUT = { half: 2, full: 4 }; // 1ドットの 画素
