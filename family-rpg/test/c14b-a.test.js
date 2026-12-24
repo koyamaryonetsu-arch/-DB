@@ -414,6 +414,8 @@ test('場面の とちゅうで 切れても、もどった 時の 目標の 文
   const flags = Object.fromEntries([...UP(C14B.song), C14B_MARK.gone, C14B_MARK.eve].map((f) => [f, true]));
   const first = flat(c14bScripts(true, {}).c14b_owan(ctx(flags))).findIndex((e) => e[0] === 'sync');
   assert.ok(first >= 0 && first < 6, 'はじめに 消す');
+  // 約束の あとで 切れて、昼の 祭りの 子に 話しても おかしな 文に ならない
+  for (const f of C14B_LINE) assert.ok(!JSON.stringify(c14bScripts(true, {}).c14b_owan(ctx(Object.fromEntries(UP(f).map((q) => [q, true]))))).includes('undefined'), f);
 });
 
 // ───── 8 ─────

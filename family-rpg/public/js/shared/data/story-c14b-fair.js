@@ -318,7 +318,7 @@ export const FAIR_MARKS = [...Object.values(C14B_PLAY), 'c14b_w1'];
 // ───── 谷の子（昼）─────
 const owanDay = (x, ownSong) => {
   if (x.flag(C14B.song) && !x.flag(C14B.empty)) return ownSong();
-  if (x.flag(C14B.act2)) return S(OW, 'はじめまして！', '…あれ？\nはじめまして、だよね？', 'どうぞ、座って！\nスープ、あったかいよ！');
+  if (x.flag(C14B.vow)) return S(OW, 'はじめまして！', '…あれ？\nはじめまして、だよね？', 'どうぞ、座って！\nスープ、あったかいよ！');
   const n = C14B_VERSE_KEYS.filter((k) => x.flag(C14B_VERSE[k])).length;
   if (n === 0) return S(OW, 'どうぞ、どうぞ！', '四つの国の子はね、井戸と、パンのかごと、\n村の南と、大倉の北に、いるよ！');
   return S(OW, `あと、${['', '三つ', '二つ', '一つ'][n]}！\n夕方までに、集まるかな。`, 'おなか、すいたら、そこ、座って。\n今日は、いくつ食べても、いいの！');
