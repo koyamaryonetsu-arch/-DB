@@ -224,6 +224,7 @@ import { C7_SFX } from './battle-c7.js';
 // 第2部 第7章 第2幕 の 魔物・ジョリーホック号・ホック船長・カイの 音（battle-c7s.js）
 import { C7S_SFX } from './battle-c7s.js';
 // 第105回: 戦いの 中の 会話を 1行ずつ 読む（タップ・決定で 次へ）
+import { turnCame, turnUsed, turnAsk, turnSent, turnRejected, actCame, showUpd, afterShow, stuckNow } from './battle-ready.js'; // 第141回: 「番が 来た」を なくさない
 import { talkBind, talkUnbind, talkSnap, talkDoneEv, talkStart, talkUpdate, talkBusy } from './battle-talk.js';
 
 // たたかいの え の こまかさ（おもい きかいで さげたら、その あいだは さげた まま）
@@ -492,7 +493,7 @@ export class BattleScene {
     while (this.readyQ.length) {
       const id = this.readyQ[0];
       const a = this.c.get(id);
-      const stuck = (a?.status || []).some((x) => x === 'sleep' || x === 'paralyze' || x === 'prison' || x === 'rift' || x === 'okashi' || x === 'nobose' || x === 'kinoko');
+      const stuck = stuckNow(this, a);
       if (a && a.alive && a.ready && !a.auto && !stuck && !this.ended) {
         this.cur = id;
         this.openCommand();
@@ -518,7 +519,7 @@ export class BattleScene {
   onReject() {
     const id = this.lastSent;
     const a = id && this.c.get(id);
-    if (a && a.ready && !this.readyQ.includes(id)) this.readyQ.unshift(id);
+    if (a && turnRejected(this, id) && a.ready && !this.readyQ.includes(id)) this.readyQ.unshift(id);
     if (!this.cur) this.nextCommand();
   }
 
@@ -1500,6 +1501,7 @@ export class BattleScene {
     this.lastSent = a.id;
     this.readyQ = this.readyQ.filter((x) => x !== a.id);
     this.cur = null;
+    turnSent(this, a.id);
     this.game.net.send({ t: 'battle', actor: a.id, cmd });
     const asking = askingName(this, cmd);
     this.renderCmdIdle(asking ? `${asking}の返事を待っている…` : 'コマンドを選んだ！');
@@ -1545,6 +1547,7 @@ export class BattleScene {
           break;
         case 'ready': {
           const c = this.c.get(ev.id);
+          turnCame(this, ev.id);
           if (c) { c.ready = true; c.atb = 100; c.waitDual = null; c.dualHold = false; }
           if (this.mine.includes(ev.id)) {
             if (!this.readyQ.includes(ev.id)) this.readyQ.push(ev.id);
@@ -1555,6 +1558,7 @@ export class BattleScene {
         }
         case 'queued': {
           const c = this.c.get(ev.id);
+          turnUsed(this, ev.id, true);
           if (c) { c.ready = false; c.queued = true; c.waitDual = null; c.dualHold = false; }
           if (this.mine.includes(ev.id)) this.dropReady(ev.id);
           this.renderStatus();
@@ -1575,6 +1579,7 @@ export class BattleScene {
         case 'msg':
           // 馬車との いれかえは すぐ まどに（メッセージは じゅんばんに）
           if (ev.swap) applyBattleSwap(this, ev);
+          actCame(this, ev);
           this.queue.push(ev);
           // 第135回 F5: サーバーの 間（ev.dur）が おわるまで ゲージを うごかさない（先に うごくと、つぎの しるしで もどって 見える）
           this.actLeft = ev.dur || 0;
@@ -1584,11 +1589,14 @@ export class BattleScene {
           if (this.mine.includes(ev.from)) {
             const c = this.c.get(ev.from);
             if (c) { c.waitDual = null; c.ready = true; }
+            turnCame(this, ev.from);
+            turnAsk(this, ev.from, true);
             if (!this.cur) this.renderCmdIdle(`${ev.toName}の返事を待っている…`);
           }
           break;
         }
         case 'dualWait': {
+          turnUsed(this, ev.id);
           onDualWait(this, ev);
           this.queue.push({ t: 'msg', lines: ev.lines || [], dur: 900 });
           if (this.mine.includes(ev.id)) {
@@ -1606,9 +1614,11 @@ export class BattleScene {
           break;
         }
         case 'dualAnswer':
+          if (!ev.ok) turnAsk(this, ev.from, false);
           onDualAnswer(this, ev);
           break;
         case 'dualHold':
+          turnUsed(this, ev.id);
           onDualHold(this, ev);
           break;
         case 'tactics':
@@ -1685,7 +1695,7 @@ export class BattleScene {
       if (c) {
         const was = c.alive;
         const oldHp = c.hp;
-        Object.assign(c, u, { ready: u.ready });
+        showUpd(this, c, u, ev);
         if (axHp && c.side === 'ally' && c.alive && axHit.has(c.id) && Number.isFinite(oldHp) && c.hp !== oldHp) { axHp.set(c.id, [oldHp, c.hp]); c.hp = oldHp; }
         // 生き返った 敵（ミイラの王アンクの よみがえりの呪文）: もう一度 すがたを あらわす
         if (c.side === 'enemy' && c.alive && !was) { c.dead = 0; c.appear = 1; c.vanished = false; }
@@ -2004,9 +2014,7 @@ export class BattleScene {
     else apply();
     if (ev.counter?.length) this.counterFx(ev.counter, counterRes, (perHit ? Math.max(...perHit.values()) : hitDelay) + 380);
     // えらんでいる とちゅうで たおれた・ねむった など
-    const cur = this.cur && this.c.get(this.cur);
-    if (cur && (!cur.alive || (cur.status || []).some((x) => x === 'sleep' || x === 'paralyze' || x === 'prison' || x === 'rift' || x === 'okashi' || x === 'nobose' || x === 'kinoko') || !cur.ready)) this.dropReady(cur.id);
-    else if (!this.cur && this.menu && !this.targeting) this.renderCmdIdle();
+    afterShow(this);
     this.renderStatus();
     this.updateAutoBtn();
   }
