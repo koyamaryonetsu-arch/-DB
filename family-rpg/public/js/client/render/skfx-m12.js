@@ -18,6 +18,8 @@ const targets = (c) => (c.all && c.T.length > 1 ? c.T.map((p) => p.x) : c.all ? 
 const footY = (c) => (c.foe ? c.C.y : c.A?.[0]?.y ?? 124); // 味方の 足もと
 const people = (c) => (c.A?.length > 1 ? c.A : [44, 100, 156, 212].map((x) => ({ x, y: footY(c) })));
 const HOTC = ['#ffc8a0', '#ffe4cc', '#ff9a78'], COLDC = ['#c4e8ff', '#eefaff', '#90c8f8'], STEAM = ['#ffffff', '#f4eefc', '#e4dcf4'];
+// 白い 湯気の 技は、うしろを 少し 暗く して まぶしく しない（画面 いっぱいの 白い 光に しない）
+const dim = (x, t, c, a) => fill(x, 'M-40 -40L296 -40L296 184L-40 184Z', '#2a2444', a * fin(t, c) * seg(t, 0, 240));
 // 湯気が 上へ のぼる
 const steam = (x, t, cx, cy, n, a, o = {}) => { const { w = 60, h = 70, r = 9, c = STEAM } = o; for (let i = 0; i < n; i++) { const v = (t / 1100 + hash(i)) % 1; mist(x, cx + (hash(i * 3) - 0.5) * w * 2 + sin(v * 5 + i) * 7, cy - v * h, r * (0.6 + v), c[i % c.length], sin(v * PI) * a, i); } };
 // 出どころ → 的へ ながれる 湯気
@@ -73,7 +75,7 @@ export const M12 = {
   }],
   // ───────────── ユゲマル ─────────────
   m16_st_fog: ['bigsteam', 'white', { bg: 'm12ana', h: 700, len: 1520, r: 28, bits: 'm12hono', o: ['spiral'], oc: '#ffffff' }, {
-    u(x, t, c) { bg(x, t, c); const k = 1 + easeInOut(seg(t, 160, 700)) * 0.7; BR(x, c, 'm12yuge', 128, 54, 78 * pop(t, 0) * k, { t, a: fin(t, c) * (1 - seg(t, 500, 760) * 0.6) }); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); const k = 1 + easeInOut(seg(t, 160, 700)) * 0.7; BR(x, c, 'm12yuge', 128, 54, 78 * pop(t, 0) * k, { t, a: fin(t, c) * (1 - seg(t, 500, 760) * 0.6) }); },
     f(x, t, c) { const f = fin(t, c), A = from(c, 128, 56), Y = c.C.y; for (let i = 0; i < 44; i++) { const v = easeOut(seg(t, 220 + hash(i) * 420, 980 + hash(i) * 420)), b = hash(i * 3) * TAU, R = 30 + hash(i * 5) * 118; if (v > 0) mist(x, A[0] + cos(b) * R * v, lerp(A[1], Y - 6, v * 0.75) + sin(b) * R * 0.42 * v, 8 + v * 20, i % 4 ? STEAM[i % 3] : '#ffd8c4', sin(Math.min(1, v * 1.1) * PI * 0.62) * 0.62 * f, i); } targets(c).forEach((px, i) => P(x, 'm12hono', px, Y - 34 - Math.abs(sin(t / 220 + i)) * 4, 25 * pop(t, c.hit + i * 50), { a: f })); impact(x, t, c, imp(c)); mark(x, t, c); },
   }],
   m16_st_cheek: ['warmcheek', 'pink', { bg: 'm12ana', h: 660, len: 1500, i: 'm12hono', rise: 'heart', rc: '#ff9ab0' }, {
@@ -92,45 +94,45 @@ export const M12 = {
 
   // ───────────── ノボセ ─────────────
   m16n_tail: ['dizzytail', 'white', { bg: 'm12ana', h: 580, len: 1340, r: 38, bits: 'star', bc: '#ffe8f0' }, {
-    u(x, t, c) { bg(x, t, c); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.3); },
     f(x, t, c) { const p = c.C, g = easeInOut(seg(t, 160, c.hit)), o = 1 - seg(t, c.hit + 200, c.hit + 440), w = sin(g * PI * 3) * 26 * (1 - g); if (g > 0 && o > 0) { const pts = Array.from({ length: 16 }, (_, j) => { const q = j / 15; return [lerp(p.x + 150, p.x, q * g) + sin(q * 6 + t / 130) * 6 * (1 - q), lerp(20, p.y - 10, q * g) + w * q + sin(q * 7 + t / 160) * 7 * (1 - q)]; }); for (const [r, col] of [[1, ['#8a78c0', '#e4dcf4', '#ffffff']], [0.6, ['#e4dcf4', '#ffffff', '#ffffff']]]) ribbon(x, pts, 30 * r, col, o * 0.9); const e = pts.at(-1); for (let i = 0; i < 9; i++) mist(x, e[0] + cos(i * 0.7) * 13, e[1] + sin(i * 0.7) * 11, 12, STEAM[i % 3], 0.75 * o, i); P(x, 'spiral', e[0], e[1] - 2, 24, { a: o, c: '#ff9ab0', r: t / 240 }); } impact(x, t, c, imp(c)); stars(x, t, c.hit, p.x, p.y - 34, 5, 24); },
   }],
   m16n_breath: ['steambreath', 'white', { bg: 'm12ana', h: 700, len: 1500, r: 28, bits: 'star', bc: '#ffffff' }, {
-    u(x, t, c) { bg(x, t, c); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.4); },
     f(x, t, c) { const A = from(c, 128, 48), f = fin(t, c), Y = c.C.y; gust(x, t, c, A, 180, 46, STEAM, { gap: 14, r: 30 }); for (let i = 0; i < 16; i++) { const v = seg(t, c.hit - 80 + hash(i) * 200, c.hit + 620 + hash(i) * 200); if (v > 0 && v < 1) mist(x, hash(i * 7) * 256, Y + 6 - v * 46, 12 + v * 18, STEAM[i % 3], sin(v * PI) * 0.6 * f, i); } impact(x, t, c, imp(c)); },
   }],
   m16n_spin: ['dizzyspin', 'purple', { bg: 'm12ana', h: 700, len: 1520, r: 32, bits: 'star', bc: '#ffe8f0', dust: '#e4dcf4' }, {
-    u(x, t, c) { bg(x, t, c); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.35); },
     f(x, t, c) { const f = fin(t, c), Y = c.C.y, u = seg(t, 140, 1180), a = u * TAU * 2 - PI / 2, k = Math.min(1, u * 8) * (1 - seg(t, 1100, 1240)); for (let i = 26; i > 0; i--) { const q = a - i * 0.09, px = 128 + cos(q) * 100, py = Y - 40 + sin(q) * 40; if (u > i * 0.007) mist(x, px, py, 15 - i * 0.3, STEAM[i % 3], k * (0.7 - i * 0.022), i); } const px = 128 + cos(a) * 100, py = Y - 40 + sin(a) * 40; if (k > 0) { for (let i = 0; i < 10; i++) mist(x, px + cos(i * 0.63) * 17, py + sin(i * 0.63) * 13, 14, STEAM[i % 3], 0.8 * k, i); P(x, 'spiral', px, py, 34, { a: k, c: '#ff9ab0', r: t / 160 }); } for (let i = 0; i < 3; i++) P(x, 'bigstar', 128 + cos(t / 260 + i * 2.1) * 30, 22 + sin(t / 260 + i * 2.1) * 8, 15 * pop(t, 220 + i * 60), { a: f, c: '#ffe06a', r: t / 400 }); impact(x, t, c, imp(c)); },
   }],
   // 前ぶれ: 熱い 湯気（ほのおの 形）
   m16n_hot: ['heathot', 'fire', { bg: 'm12ana', h: 520, len: 1540 }, {
-    u(x, t, c) { bg(x, t, c); const f = fin(t, c), [cx, cy] = from(c, 128, 58); glow(x, cx, cy, 100 * seg(t, 100, 600), '#ff6a3a', 0.55 * f); signs(x, t, 'hot', cx, cy - 14, 84, f, 8); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.3); const f = fin(t, c), [cx, cy] = from(c, 128, 58); glow(x, cx, cy, 100 * seg(t, 100, 600), '#ff6a3a', 0.55 * f); signs(x, t, 'hot', cx, cy - 14, 84, f, 8); },
     f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 58); steam(x, t, cx, cy + 40, 26, 0.6 * f * seg(t, 80, 400), { w: 60, h: 96, c: ['#ff9a78', '#ffc8a0', '#ff7a5a'], r: 11 }); for (let i = 0; i < 5; i++) { const px = cx + (i - 2) * 38; P(x, 'm12hono', px, cy + 48 + Math.abs(i - 2) * -5 - Math.abs(sin(t / 190 + i)) * 5, 40 * pop(t, 240 + i * 70), { a: f, sy: 1 + sin(t / 120 + i * 2) * 0.09 }); } P(x, 'm12hono', 128, 126, 38 * pop(t, 620), { a: f }); },
   }],
   // 前ぶれ: 冷たい 湯気（雪の 結晶の 形）
   m16n_cold: ['heatcold', 'cyan', { bg: 'm12ana', h: 520, len: 1540 }, {
-    u(x, t, c) { bg(x, t, c); const f = fin(t, c), [cx, cy] = from(c, 128, 58); glow(x, cx, cy, 100 * seg(t, 100, 600), '#4aa8ff', 0.55 * f); signs(x, t, 'cold', cx, cy - 14, 84, f, 8); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.3); const f = fin(t, c), [cx, cy] = from(c, 128, 58); glow(x, cx, cy, 100 * seg(t, 100, 600), '#4aa8ff', 0.55 * f); signs(x, t, 'cold', cx, cy - 14, 84, f, 8); },
     f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 58); steam(x, t, cx, cy + 40, 26, 0.6 * f * seg(t, 80, 400), { w: 60, h: 96, c: ['#90c8f8', '#c4e8ff', '#70b0f0'], r: 11 }); for (let i = 0; i < 5; i++) { const px = cx + (i - 2) * 38; P(x, 'm12yuki', px, cy + 48 + Math.abs(i - 2) * -5 + sin(t / 300 + i) * 3, 38 * pop(t, 240 + i * 70), { a: f, r: t / 1400 + i }); } fall(x, t, 'cold', 300, 12, -6, 130, 0.9); },
   }],
   // 湯気ぶわっ
   m16n_burst: ['steamburst', 'white', { bg: 'm12ana', h: 600, len: 1480, r: 40, bits: 'star', bc: '#ffffff', dust: '#f4eefc' }, {
-    u(x, t, c) { bg(x, t, c); },
-    f(x, t, c) { const [cx, cy] = from(c, 128, 56), Y = c.C.y, s = seg(t, 100, 420); if (s > 0 && t < 460) for (let i = 0; i < 14; i++) { const b = i / 14 * TAU, r = 62 - s * 34 + sin(t / 26 + i) * 2; mist(x, cx + cos(b) * r, cy + sin(b) * r * 0.7, 15, STEAM[i % 3], 0.75 * s, i); } for (let i = 0; i < 54; i++) { const s0 = 440 + hash(i) * 120, v = easeOut(seg(t, s0, s0 + 720)), b = hash(i * 3) * TAU, R = 60 + hash(i * 5) * 130; if (v > 0 && v < 1) mist(x, cx + cos(b) * R * v, lerp(cy, Y, v * 0.8) + sin(b) * R * 0.45 * v, 10 + v * 26, ['#f4eefc', '#e4dcf4', '#ffe4e0'][i % 3], sin(v * PI) * 0.52, i); } for (let i = 0; i < 3; i++) { const v = seg(t, 450 + i * 90, 1080 + i * 90); if (v > 0 && v < 1) ring(x, lerp(cx, 128, v), lerp(cy, Y - 10, v), 20 + v * 150, i % 2 ? '#ffffff' : '#ffc8d0', (1 - v) * 0.9, { sy: 0.5 }); } impact(x, t, c, imp(c)); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.5); },
+    f(x, t, c) { const [cx, cy] = from(c, 128, 56), Y = c.C.y, s = seg(t, 100, 420); if (s > 0 && t < 460) for (let i = 0; i < 14; i++) { const b = i / 14 * TAU, r = 62 - s * 34 + sin(t / 26 + i) * 2; mist(x, cx + cos(b) * r, cy + sin(b) * r * 0.7, 15, STEAM[i % 3], 0.75 * s, i); } for (let i = 0; i < 54; i++) { const s0 = 440 + hash(i) * 120, v = easeOut(seg(t, s0, s0 + 720)), b = hash(i * 3) * TAU, R = 60 + hash(i * 5) * 130; if (v > 0 && v < 1) mist(x, cx + cos(b) * R * v, lerp(cy, Y, v * 0.8) + sin(b) * R * 0.45 * v, 10 + v * 26, ['#e4dcf4', '#cfc6ea', '#f8d0d0'][i % 3], sin(v * PI) * 0.46, i); } for (let i = 0; i < 3; i++) { const v = seg(t, 450 + i * 90, 1080 + i * 90); if (v > 0 && v < 1) ring(x, lerp(cx, 128, v), lerp(cy, Y - 10, v), 20 + v * 150, i % 2 ? '#ffffff' : '#ffc8d0', (1 - v) * 0.9, { sy: 0.5 }); } impact(x, t, c, imp(c)); },
   }],
   // いい湯かげん（休み）
   m16n_calm: ['justright', 'pink', { bg: 'm12ana', h: 480, len: 1300 }, {
-    u(x, t, c) { bg(x, t, c); const f = fin(t, c), [cx, cy] = from(c, 128, 58); glow(x, cx, cy, 96, '#ffc0c8', 0.5 * f); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); const f = fin(t, c), [cx, cy] = from(c, 128, 58); glow(x, cx, cy, 96, '#ff9ab0', 0.34 * f); },
     f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 58); if (!c.foe) RYU(x, c, '~calm', cx, cy + sin(t / 300) * 3, 104, { a: f, sx: 1 }); steam(x, t, cx, cy + 34, 16, 0.5 * f, { w: 80, h: 84 }); for (const [s, k] of [[-1, 0], [1, 1]]) P(x, 'm12yukage', cx + s * 84, cy - 14 + sin(t / 320 + k * 2) * 3, 38 * pop(t, 80 + k * 90), { a: f }); for (let i = 0; i < 5; i++) { const v = (t / 1300 + i / 5) % 1; P(x, 'heart', cx + (hash(i * 3) - 0.5) * 130, cy + 20 - v * 74, 14, { a: sin(v * PI) * f, c: '#ff9ab8', r: sin(v * 6 + i) * 0.3 }); } },
   }],
   // 命令: 湯おけ（水 … 熱い 時）
   m16n_oke: ['okecold', 'cyan', { bg: 'm12ana', h: 560, len: 1420 }, {
-    u(x, t, c) { bg(x, t, c); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); },
     f(x, t, c) { pour(x, t, c, 'm12mizu', ['#8ad4ff', '#ffffff', '#4aa8f0'], 'cold'); },
   }],
   // 湯 … 冷たい 時
   m16n_okehot: ['okehot', 'orange', { bg: 'm12ana', h: 560, len: 1420 }, {
-    u(x, t, c) { bg(x, t, c); },
+    u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); },
     f(x, t, c) { pour(x, t, c, 'm12yu', ['#ffb878', '#fff0d0', '#ff8a5a'], 'hot'); },
   }],
 };

@@ -1,10 +1,11 @@
 // 第5部 第2章 第1幕「熱いおとなり、寒いおとなり」: 魔物 6しゅ・ノボセの 技の「小物」と 景色（書きかたは skfx-m11-props.js と おなじ。名前は m12〜）
-// ・景色（BG）: 湯けむりの 谷（m12tani。左が 夏・右が 冬）・湯気の 洞くつ（m12ana）
+// ・景色（BG）: 夏と 冬の 谷（m12tani）・湯気の 洞くつ（m12ana）… 戦いの 背景（c16a-bg.js）と 同じ 絵を かりる（技の たびに 場所が かわらない ように）
 // ・魔物の 姿（m12ishi・m12tsura・m12han・m12tori・m12yuge・m12kaeru・m12ryu）は 姿の 絵（MON_FINE）が 使えない 時の 主役
 // ・★ 熱い ＝ ほのおの 形（m12hono）・冷たい ＝ 雪の 結晶の 形（m12yuki）。色だけで 見分けさせない
-import { W, H, TAU, sin, cos, hash, mixHex, shape as shape0, fill, line, skyFill, ground, glow } from './axfx-o12-kit.js';
+import { TAU, sin, cos, mixHex, shape as shape0, fill, line } from './axfx-o12-kit.js';
 import { PROPS } from './skfx-k1-props.js';
 import { BG } from './skfx-k1-kit.js';
+import { C16A_BG, drawC16aBg, drawC16aFloorBg } from './c16a-bg.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.5), lo: mixHex(c, '#30203c', 0.26), in: 0.16, ...o });
 const O = { lw: 0.9, e: 1.4 }, T = { lw: 0.6, e: 0.8 };
@@ -53,21 +54,5 @@ export const PROPS_M12 = {
 };
 Object.assign(PROPS, PROPS_M12);
 
-const cone = (g, x, y, w, h, c, cap) => { shape0(g, `M${x - w} ${y}L${x - w * 0.16} ${y - h}L${x + w * 0.16} ${y - h}L${x + w} ${y}Z`, c, { hi: mixHex(c, '#ffffff', 0.2), lo: mixHex(c, '#30203c', 0.3), lw: 0, e: 0 }); if (cap) fill(g, `M${x - w * 0.4} ${y - h * 0.71}L${x - w * 0.16} ${y - h}L${x + w * 0.16} ${y - h}L${x + w * 0.4} ${y - h * 0.71}L${x + w * 0.16} ${y - h * 0.6}L${x} ${y - h * 0.74}L${x - w * 0.18} ${y - h * 0.62}Z`, cap); };
-Object.assign(BG, {
-  // 左 ＝ 火の 山と 夏の 草／右 ＝ 氷の 山と 雪
-  m12tani: (g) => {
-    skyFill(g, [[0, '#78a8e0'], [0.45, '#c8e4f8'], [0.7, '#fff4e4']]);
-    glow(g, 30, 30, 60, '#ffb070', 0.5); cone(g, 46, 100, 62, 72, '#a85a4c', '#ff9a4a'); cone(g, 212, 100, 62, 74, '#88b4e4', '#ffffff');
-    ground(g, 98, '#8cc060', '#3c7040');
-    fill(g, `M${W / 2 + 6} 98L${W} 98L${W} ${H}L${W / 2 - 20} ${H}Q${W / 2 + 22} 122 ${W / 2 + 6} 98Z`, '#e4f0fc'); fill(g, `M${W / 2 + 40} 104L${W} 100L${W} 112L${W / 2 + 60} 116Z`, '#ffffff', 0.8);
-    for (let i = 0; i < 16; i++) { const x = hash(i * 3) * 110, y = 106 + hash(i * 5) * 34; line(g, `M${x} ${y}l-2 -6M${x} ${y}l2 -7`, '#c8e880', 1.4, 0.8); }
-  },
-  m12ana: (g) => {
-    skyFill(g, [[0, '#241c3c'], [0.5, '#4c3c68'], [0.72, '#8a6c90']]);
-    glow(g, 20, 70, 80, '#ff8a50', 0.55); glow(g, 236, 70, 80, '#60b8ff', 0.55);
-    for (let i = 0; i < 12; i++) { const x = i * 24 - 4, h = 14 + hash(i * 3) * 30; fill(g, `M${x - 9} -2L${x + 9} -2L${x + 1} ${h}Z`, i % 2 ? '#1c1630' : '#2a2044'); }
-    ground(g, 98, '#7a6488', '#2a2040'); for (let i = 0; i < 9; i++) fill(g, `E${hash(i * 7) * W} ${104 + hash(i * 3) * 34} ${8 + hash(i) * 10} 3`, i % 2 ? '#a088b0' : '#5a4870', 0.6);
-  },
-});
-void sin;
+const scene = (k) => (g) => { const d = C16A_BG[k]; drawC16aBg(g, d, 84); drawC16aFloorBg(g, d, 84); };
+Object.assign(BG, { m12tani: scene('c16a_valley'), m12ana: scene('c16a_cave') });
