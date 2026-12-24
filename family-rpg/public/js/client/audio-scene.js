@@ -10,7 +10,7 @@ const PART2_PREFIX = ['overworld_past', 'toki_shrine', 'toki_ruin', 'hoshimichi'
 PART2_PREFIX.push('c8r_');
 
 export function isPart2Map(mapId, map = null) {
-  if (isPart3Map(mapId, map) || isPart4Map(mapId, map)) return false;
+  if (isPart3Map(mapId, map) || isPart4Map(mapId, map) || isPart5Map(mapId, map)) return false;
   if (map && typeof map.past === 'boolean') return true;
   const id = String(mapId || map?.id || '');
   return PART2_PREFIX.some((p) => id.startsWith(p));
@@ -41,6 +41,13 @@ export function isPart4Map(mapId, map = null) {
 export const isPart4Track = (id) => PART4_PREFIX.some((p) => String(id || '').startsWith(p));
 // 第4部の ふつうの 戦いの 曲（F班が 作ったら TRACKS に 入る。まだ ない 間は battle。第3部の battle3 には しない）
 export const PART4_BATTLE = 'battle4';
+// 第150回 F班: 第5部（中の 名前は c15〜c17）の 場所・曲・ふつうの 戦いの 曲（audio-c15a.js）
+export const PART5_PREFIX = ['c15', 'c16', 'c17'];
+export function isPart5Map(mapId, map = null) {
+  const id = String(mapId || map?.id || '');
+  return PART5_PREFIX.some((p) => id.startsWith(p));
+}
+export const PART5_BATTLE = 'battle5';
 
 // 強敵（ボスでは ない）: 宝の地図の 洞窟（tm_）・ひみつのダンジョン（sd_）・モンスター闘技場・
 //   物語の きまった 戦い（闘技場の 試合・たのまれごとの 戦い・待ちぶせ など。サーバーの story）・ボスの しるしの ある 魔物が まざった 戦い
@@ -63,6 +70,7 @@ export function battleBgm({ snapBgm = null, boss = false, story = false, mapId =
   if (isStrongBattle({ mapId, boss, story, enemies, monsters }) && has('battle_strong')) return 'battle_strong';
   // 第4部（第120回 Z班。曲が できるまでは battle。第3部の battle3 には しない）
   if (isPart4Map(mapId, map)) return has(PART4_BATTLE) ? PART4_BATTLE : 'battle';
+  if (isPart5Map(mapId, map)) return has(PART5_BATTLE) ? PART5_BATTLE : 'battle';
   // 第3部（曲が できるまでは battle。第2部の battle2 には しない）
   if (isPart3Map(mapId, map)) return has(PART3_BATTLE) ? PART3_BATTLE : 'battle';
   if (isPart2Map(mapId, map) && has('battle2')) return 'battle2';
@@ -397,6 +405,15 @@ export function landTags(here, hasFlag = () => false) {
   if (!here && !done.length) return null;
   return [...new Set([...(here ? [`at:${here}`, here] : [`at:${done[0]}`]), ...done])];
 }
+// 第5部 第1章 第1幕 F班: 大ヤドカリの 貝（B班の 戦いの pub。shell15 'stone'・'mirror' ／ tight15 きゅうくつ ／ naked15 はだか）→ 曲 c15_hermit の だん
+//   石 0（HP 半分から 1）・かがみ 2（3）・きゅうくつ 4・はだか 5。大ヤドカリが いなければ null（いつもの だん）
+export function shellPhase(phase, enemies = []) {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && (x.shell15 || swarmFlag(x.naked15)));
+  if (!e) return null;
+  if (swarmFlag(e.naked15)) return 5;
+  if (swarmFlag(e.tight15)) return 4;
+  return (e.shell15 === 'mirror' ? 2 : 0) + Math.min(1, Math.max(0, Math.floor(Number(phase) || 0)));
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -527,6 +544,17 @@ export const FAIR_SONG_FLAGS = ['c14b_v_water', 'c14b_v_bread', 'c14b_v_lamp', '
 export function fairIntensity(hasFlag = () => false) {
   let n = 0;
   for (const f of FAIR_SONG_FLAGS) {
+    try { if (hasFlag(f)) n++; } catch { /* */ }
+  }
+  return Math.round((0.2 + 0.2 * n) * 10) / 10;
+}
+
+// 第5部 第1章 第1幕 F班: 野営地の 曲（c15_camp）の 強さ ＝ 物語の しるしの 数（0〜4）。0.2 ずつ 楽器が ふえる（audio-c15a.js の CAMP5_LEVELS）
+export const CAMP5_TRACK = 'c15_camp';
+export const CAMP5_FLAGS = ['c15a_hatch', 'c15a_grass', 'c15a_mid', 'c15_act1'];
+export function campIntensity(hasFlag = () => false) {
+  let n = 0;
+  for (const f of CAMP5_FLAGS) {
     try { if (hasFlag(f)) n++; } catch { /* */ }
   }
   return Math.round((0.2 + 0.2 * n) * 10) / 10;
@@ -678,7 +706,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
@@ -712,6 +740,7 @@ export class SceneAudio {
     else if (id === C11D_TOWER_TRACK && st.towerIntensity !== null && st.towerIntensity !== undefined) this.send('intensity', st.towerIntensity, (v) => this.audio.setIntensity(v));
     // 第4部 第3章 第2幕 F班: まつりの 曲は イベントの 曲でも 集めた 歌の 数で 強さを 送る
     else if (id === FAIR_TRACK && st.fairIntensity !== null && st.fairIntensity !== undefined) this.send('intensity', st.fairIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === CAMP5_TRACK && st.campIntensity !== null && st.campIntensity !== undefined) this.send('intensity', st.campIntensity, (v) => this.audio.setIntensity(v));
     if (C14C_TAG_TRACKS.includes(id)) this.sendTags(st.landTags || null);
     // 第4部 第3章 第4幕 F班: 谷の いちばん 下は 2階から 明るい 形
     if (id === DEEP_TRACK && st.deepPhase !== null && st.deepPhase !== undefined) this.send('phase', st.deepPhase, (v) => this.audio.setPhase(v));
@@ -749,6 +778,7 @@ export class SceneAudio {
     let intensity = 1;
     if (areaTrack === HALL_TRACK) intensity = hallIntensity(hasFlag);
     else if (areaTrack === FAIR_TRACK) intensity = fairIntensity(hasFlag);
+    else if (areaTrack === CAMP5_TRACK) intensity = campIntensity(hasFlag);
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -816,6 +846,8 @@ export class SceneAudio {
       // 第3幕 F班: 今 いる 国と、おわった 国 ／ 第4幕 F班: 谷の いちばん 下の 階
       landTags: landTags(landOfMap(mapId), hasFlag),
       deepPhase: deepPhase(mapId),
+      // 第5部 F班: 野営地の 育ちぐあい（イベントの 曲の 時も 使う）
+      campIntensity: campIntensity(hasFlag),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };

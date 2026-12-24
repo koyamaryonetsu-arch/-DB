@@ -257,6 +257,15 @@ export const TRACK_NAMES = {
   c14d_big: '大きな手',
   c14d_party: 'せーの、で',
   c14d_roll: 'わけあう日の歌（全部）',
+  // 第5部 F班: 第1章 第1幕（audio-c15a.js。この あとの 話は 出さない）
+  c15_title: '地図の外へ',
+  c15_land: 'だれも知らない大地',
+  c15_camp: '火を囲んで',
+  c15_grass: '草の海',
+  c15_shell: 'うず巻きの上へ',
+  c15_hermit: 'ガチャガチャ横歩き',
+  c15_buddy: 'よちよち、きゅう',
+  battle5: '戦い・その5',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

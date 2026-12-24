@@ -54,6 +54,9 @@ import { hideC14c } from '../shared/maps/c14c-flags.js';
 import { hideC14d } from '../shared/maps/c14d-flags.js';
 import { C14C_TRACKS } from './audio-c14c.js';
 import { C14D_TRACKS } from './audio-c14d.js';
+// 第5部 第1章 第1幕（第150回 F班）
+import { hideC15a } from '../shared/maps/c15a-flags.js';
+import { C15A_MUSIC } from './audio-c15a.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -977,6 +980,9 @@ overlayTracks(TRACKS, C14C_TRACKS);
 hideC14c(TRACKS, C14C_TRACKS);
 overlayTracks(TRACKS, C14D_TRACKS);
 hideC14d(TRACKS, C14D_TRACKS);
+// 第5部 F班: 第1章 第1幕「大きな足あと」の 曲と 第5部の ふつうの 戦い（audio-c15a.js。新しい id だけ）
+overlayTracks(TRACKS, C15A_MUSIC);
+hideC15a(TRACKS, C15A_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
