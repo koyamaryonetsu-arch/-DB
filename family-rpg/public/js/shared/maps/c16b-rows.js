@@ -11,7 +11,7 @@ export const rnd = (x, y) => ((x * 73 + y * 151 + x * y * 19 + (x ^ y) * 7) >>> 
 export const FOOT_POS16B = {
   south: [26, 27, 28, 29].map((x) => ({ x, y: 59 })), arrive: { x: 27, y: 55 }, startScene: { x: 22, y: 52, w: 12, h: 2 },
   table: { x: 34, y: 49 }, // 渡し台（となりの 山へ）
-  grove: { x: 28, y: 27 }, lampScene: { x: 22, y: 40, w: 12, h: 1 }, lamper: { x: 25, y: 26 }, kid: { x: 30, y: 27 },
+  grove: { x: 28, y: 27 }, lampScene: { x: 23, y: 40, w: 10, h: 1 }, lamper: { x: 25, y: 26 }, kid: { x: 30, y: 27 },
   north: [26, 27, 28, 29].map((x) => ({ x, y: 0 })), northIn: { x: 27, y: 3 },
 };
 export const FOOT_CHESTS16B = [[10, 45], [46, 22]];

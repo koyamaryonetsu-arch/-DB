@@ -126,7 +126,7 @@ const bossScene = (first) => [
     ...S(CZ, '溶岩が、固まって、固まって、\n何十年分も、のってます！'),
     ...S(NO, 'かたこり、どころじゃないな。'),
     ...S(CZ, '赤い所は、まだ、やわらかいです。\nあそこなら、割れます！'),
-    ...S(NO, 'よし。たたくのは、岩だけだ。\n…動くなよ、じいさん！'),
+    ...S(NO, 'よし。たたくのは、岩だけだ。\n…動くなよ、大将！'),
     ...N('動けたら、苦労しない。\nという顔をされた。'),
   ] : N('主はまだ、こうらが重そうだ。\n赤い所をねらおう。')),
   ...showMon(C16B_BATTLE.dorodon), ['battle', C16B_BATTLE.dorodon], ['showMon', null],
@@ -197,7 +197,7 @@ export const C16B_HOOKS = { iceSet };
 
 const at = (map, p) => ({ map, x: p.x, y: p.y }), foot = C16B_MAP.foot, river = C16B_MAP.river;
 export const CH16B_OBJECTIVE_TARGETS = {
-  [C16B_OBJ.start]: [at(foot, F.lampScene)], [C16B_OBJ.lamp]: [at(foot, F.table)], [C16B_OBJ.sent]: [at(foot, F.table)],
+  [C16B_OBJ.start]: [at(foot, { x: 27, y: 40 })], [C16B_OBJ.lamp]: [at(foot, F.table)], [C16B_OBJ.sent]: [at(foot, F.table)],
   [C16B_OBJ.got]: [at(foot, F.north[1]), at(river, { x: 24, y: 59 })], [C16B_OBJ.ice]: [at(foot, F.north[1]), at(river, { x: 22, y: 8 })],
   [C16B_OBJ.cross]: [at(foot, F.north[1]), at(river, R.north[1]), at(C16B_MAP.hall, H.scene)],
 };

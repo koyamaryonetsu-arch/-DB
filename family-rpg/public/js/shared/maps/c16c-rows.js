@@ -12,7 +12,7 @@ export const LAMPS16C = [{ x: 51, y: 43 }, { x: 14, y: 54 }, { x: 42, y: 65 }, {
 export const laneOf = (x) => Math.max(0, LANE_X.findLastIndex((q) => x >= q));
 export const FOOT_POS16C = {
   west: [13, 14, 15, 16].map((y) => ({ x: 0, y })), arrive: { x: 3, y: 14 }, startScene: { x: 6, y: 8, w: 1, h: 12 },
-  table: { x: 14, y: 9 }, woolScene: { x: 24, y: 3, w: 1, h: 23 }, wool: [{ x: 30, y: 11 }, { x: 35, y: 9 }, { x: 38, y: 13 }], kid: { x: 34, y: 14 }, kiln: { x: 45, y: 12 },
+  table: { x: 14, y: 9 }, woolScene: { x: 24, y: 3, w: 1, h: 24 }, wool: [{ x: 30, y: 11 }, { x: 35, y: 9 }, { x: 38, y: 13 }], kid: { x: 34, y: 14 }, kiln: { x: 45, y: 12 },
   lamp0: { x: 29, y: 25 }, door: { x: 32, y: 27 },
   south: [30, 31, 32, 33].map((x) => ({ x, y: 97 })), southIn: { x: 31, y: 94 }, gate: [30, 31, 32, 33].map((x) => ({ x, y: 91 })),
 };
