@@ -28,6 +28,7 @@ import { nameLandStep, landOf } from './land.js';
 import { fillLand } from '../land-names.js';
 import { repairObjective } from '../data/progress.js';
 import { c15StaleObjective } from '../data/story-c15.js';
+import { screenOld, tellScreenOld } from '../screen-maps.js';
 
 let runSeq = 1;
 
@@ -669,6 +670,20 @@ export class ScriptRun {
           break;
         case 'teleport': {
           const [map, x, y, dir] = a;
+          // 画面の 版が 古い 人は、知らない 章の 地図へ 入れない（shared/screen-maps.js）。進める 人なら 台本ごと やめる・家族なら その 人だけ のこる
+          if (screenOld(this.init, map)) {
+            tellScreenOld(w, this.init);
+            return this.abort();
+          }
+          for (const m of all.filter((q) => q.map !== map && screenOld(q, map))) {
+            all.splice(all.indexOf(m), 1);
+            this.parts = this.parts.filter((q) => q !== m);
+            m.runId = null;
+            if (m.busy === 'script') m.busy = null;
+            tellScreenOld(w, m);
+            w.send(m, { t: 'scriptEnd', runId: this.id, cut: true });
+            w.sendSelf(m);
+          }
           const offs = [[0, 0], [-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]];
           const dest = MAPS[map];
           const has = w.hasFlagFn(this.owner);
@@ -791,6 +806,12 @@ export function runScript(world, s, scriptId, opts = {}) {
     if (!(s.storyHintAt > now - 8000)) { s.storyHintAt = now; world.send(s, { t: 'toast', text: `${r.init.char.name}がもどったら、一緒に続きを見よう` }); }
     return false;
   }
+  // 画面の 版が 古い 人: 新しい 章の 場面は 始めない（知らない 絵・しかけで 画面が 固まる。shared/screen-maps.js）
+  if (screenOld(init, scriptId)) {
+    tellScreenOld(world, init);
+    if (init !== s) tellScreenOld(world, s);
+    return false;
+  }
   const steps = fn(scriptCtx(init, owner, world));
   if (!steps || !steps.length) return false;
   const participants = [init];
@@ -800,6 +821,10 @@ export function runScript(world, s, scriptId, opts = {}) {
       const m = world.sessions.get(sid);
       if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping) participants.push(m);
     }
+  }
+  for (const m of participants.filter((q) => screenOld(q, scriptId))) {
+    participants.splice(participants.indexOf(m), 1);
+    tellScreenOld(world, m);
   }
   const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, restart: true });
   run.start();
