@@ -37,10 +37,11 @@ export const IRON_ROWS17A = (() => {
   // 木・落ちた 葉（道・場面・ロボットの 所は あける）
   const free = (x, y) => { for (let b = -1; b < 3; b++) for (let a = -1; a < 3; a++) if ('pfkK'.includes(g[y + b]?.[x + a])) return false; return true; };
   const quiet = [[P.stand.x, 71, 4, 7], [28, 63, 8, 3], [P.first.x, 61, 3, 3], [P.pika.x, 14, 6, 5], [P.shop.x, P.shop.y, 2, 2], [P.hat.x, 49, 6, 6], [P.leaf.x, P.leaf.y, 1, 2], [P.trunk.x, P.trunk.y, 2, 2], [P.after.x, P.after.y, 2, 2], [CX, 23, 4, 3],
-    ...[...DECOR17A, ...ROBOS17A].map((q) => [q.x, q.y, 2, 2]), ...IRON_CHESTS17A.map(([x, y]) => [x, y, 2, 2])];
+    ...[...DECOR17A, ...ROBOS17A].map((q) => [q.x, q.y, 2, 2]), ...[P.first, P.leaf, P.shop, ...PILES17A, ...DECOR17A, ...ROBOS17A].map((q) => [q.x, q.y + 3, 1, 3]), // 手前（南）の 高い 木で かくれないように
+    ...IRON_CHESTS17A.map(([x, y]) => [x, y, 2, 2])];
   for (let y = 4; y < H - 1; y++) for (let x = 2; x < W - 2; x++) {
     if (!G.includes(g[y][x]) || !free(x, y) || quiet.some(([a, b, u, v]) => Math.abs(x - a) <= u && Math.abs(y - b) <= v)) continue;
-    const r = rnd(x, y); if (r < 36 && (x + y) % 2 && ![[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([a, b]) => 'TU'.includes(g[y + b][x + a]))) g[y][x] = 'T'; else if (r > 90) g[y][x] = 'b'; else if (r === 50 || r === 51) g[y][x] = 'r';
+    const r = rnd(x, y); if (r < 49 && (x + y) % 2 && ![[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([a, b]) => 'TU'.includes(g[y + b][x + a]))) g[y][x] = 'T'; else if (r > 90) g[y][x] = 'b'; else if (r === 52 || r === 53) g[y][x] = 'r';
   }
   // ロボットの うしろの 木（根元で 寝て いる）
   for (const q of [P.first, ...DECOR17A, ...ROBOS17A]) if (G.includes(g[q.y - 1]?.[q.x])) g[q.y - 1][q.x] = 'T';

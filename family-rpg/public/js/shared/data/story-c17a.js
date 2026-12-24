@@ -80,7 +80,7 @@ const knockScene = () => {
 // 葉が 鳴る 輪: 立って いる 所から、となりの 木、その となりの 木へ
 const S0 = { x: P.stand.x + 0.5, y: P.stand.y + 0.5 };
 const WAVES = (() => { const l = TREES17A.map((q) => ({ ...q, d: Math.hypot(q.x - S0.x, (q.y - S0.y) * 1.2) })).filter((q) => q.d < 20).sort((a, b) => a.d - b.d); return [[0, 1], [1, 3], [3, 7], [7, 13], [13, 22]].map(([a, b]) => l.slice(a, b)); })();
-const ringIn = (i) => WAVES[i].map((q, n) => act(`lf${i}_${n}`, 'c17x_ring', q.x + 0.5, q.y + 0.7, 'down', { lift: 1.6, shadow: false, live: 'light' }));
+const ringIn = (i) => WAVES[i].map((q, n) => act(`lf${i}_${n}`, 'c17x_ring', q.x + 0.5, q.y + 1.4, 'down', { lift: 2.6, shadow: false, live: 'light' }));
 const ringOut = (i) => WAVES[i].map((_, n) => ['remove', `lf${i}_${n}`]);
 const forestScene = () => {
   const { x, y } = P.stand;

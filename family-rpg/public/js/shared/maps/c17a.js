@@ -6,7 +6,6 @@ import { SEA_PLACES } from './ch2.js';
 import { npc, tableOr, after, warp, trig, act, gate, near, base, chests, add } from './c16-kit.js';
 import { C16D_MAP } from './c16d-flags.js';
 import { DOOR_POS16D } from './c16d-rows.js';
-import { TD } from './c16-tiles.js';
 import { TE } from './c17a-tiles.js';
 import { C17A, C17A_MAP, C17A_NEED, C17A_TABLE, C17A_TRACKS, C17A_SHOP_OPEN, PART5_C17A_OPEN, hideC17a } from './c17a-flags.js';
 import { C17A_MARK, C17A_CHEST_IDS, C17A_SHOP, C17A_IRON_NAME, C17A_PLAZA_NAME, C17A_CRACK_NAME, C17A_ROOM_NAME, PIKA17 } from './c17a-names.js';
@@ -79,7 +78,7 @@ export function attachC17a(maps, open = PART5_C17A_OPEN) {
   for (const a of m.actions) if (a.script === 'c16d_x_door') { a.script = 'c17a_knock_event'; a.show = after(C17A_NEED, C17A.start); }
   trig(m, 'c17a_knock_event', { x: P.door.x - 1, y: P.door.y + 2, w: 3, h: 1 }, after(C17A_NEED, C17A.start));
   for (const x of [-1, 0, 1]) {
-    const q = { x: P.door.x + x, y: P.door.y }, i = q.y * m.w + q.x, g = { ...q, open: TD.PALE, closed: m.tiles[i], flag: C17A.start };
+    const q = { x: P.door.x + x, y: P.door.y }, i = q.y * m.w + q.x, g = { ...q, open: TE.OPEN, closed: m.tiles[i], flag: C17A.start };
     m.gates.push(g); m.gateAt?.set(i, g); warp(m, q, C17A_MAP.iron, IRON_POS17A.arrive, 'up', after(C17A.start));
   }
   for (const x of [-2, 2]) act(m, P.door.x + x, P.door.y, 'c17a_x_door', after(C17A.start));
