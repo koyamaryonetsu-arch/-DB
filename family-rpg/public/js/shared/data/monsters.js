@@ -18,6 +18,7 @@ import { hideC14d } from '../maps/c14d-flags.js'; // 第148回: 第4幕
 import { hideC15a } from '../maps/c15a-flags.js'; // 第150回: まだ 開いて いない 第5部 第1幕の 物を 一覧に 出さない
 import { hideC15b } from '../maps/c15b-flags.js'; // 第151回: 第5部 第2幕
 import { hideC15c } from '../maps/c15c-flags.js'; // 第153回: 第5部 第3幕
+import { hideC15d } from '../maps/c15d-flags.js'; // 第154回: 第5部 第4幕
 import { MONSTERS_CH2 } from './monsters-ch2.js';
 import { MONSTERS_TM } from './monsters-tm.js';
 import { NIGHT_MONSTERS } from './night.js';
@@ -93,6 +94,7 @@ import { MONSTERS_C14D } from './monsters-c14d.js'; // 第4幕「わけあう日
 import { MONSTERS_C15A } from './monsters-c15a.js'; // 第5部 第1章 第1幕「大きな足跡」
 import { MONSTERS_C15B } from './monsters-c15b.js'; // 第2幕「草の海」
 import { MONSTERS_C15C } from './monsters-c15c.js'; // 第3幕「ドンドコ村」
+import { MONSTERS_C15D } from './monsters-c15d.js'; // 第4幕「大あごの王」
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
 // 職業クエスト 2.0: クエストだけの ボス 6体（数えない 形。jq-monsters.js）
@@ -428,6 +430,7 @@ Object.assign(MONSTERS, MONSTERS_C14D); // 第4幕「わけあう日」
 Object.assign(MONSTERS, MONSTERS_C15A); // 第5部 第1章 第1幕「大きな足跡」（大ガニの きょうだい・ヤドロック）
 Object.assign(MONSTERS, MONSTERS_C15B); // 第2幕「草の海」（オオツバサ・ドスン）
 Object.assign(MONSTERS, MONSTERS_C15C); // 第3幕「ドンドコ村」（からくりおり・船長）
+Object.assign(MONSTERS, MONSTERS_C15D); // 第4幕「大あごの王」（カゲバシリの長・大あごの王）
 addC14aHidden(MONSTERS);
 addC14bHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
@@ -466,3 +469,4 @@ hideC14d(MONSTERS, MONSTERS_C14D);
 hideC15a(MONSTERS, MONSTERS_C15A);
 hideC15b(MONSTERS, MONSTERS_C15B);
 hideC15c(MONSTERS, MONSTERS_C15C);
+hideC15d(MONSTERS, MONSTERS_C15D);

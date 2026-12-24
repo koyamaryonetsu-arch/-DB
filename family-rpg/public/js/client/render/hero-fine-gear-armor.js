@@ -239,6 +239,9 @@ const TORSO = {
   kigu(cv, P, C) {
     const id = wb.base(cv, P, C, { hem: 34.4, flare: 1.7 }), X = P.side ? P.X : (u) => 16 + u;
     cv.part({ ol: 'soft', clip: id });
+    if (C.S?.bones) { // ホネホネの きぐるみ（第154回）: 胸に 白い あばら骨と 背骨
+      const w = C.belly, y0 = 24.6; for (let i = 0; i < 4; i++) { cv.part({ ol: 'none', clip: id, cast: false }); const y = y0 + i * 2.1, r = 4.6 - i * 0.35; cv.stroke(P.side ? [[X(0.6), y], [X(4.4), y + 0.9]] : [[16 - r, y + 0.9], [16, y], [16 + r, y + 0.9]], 0.52, w, { n: [0, 0] }); } cv.part({ ol: 'none', clip: id, cast: false }); if (!P.side) cv.stroke([[16, y0 - 1], [16, y0 + 9]], 0.6, w, { n: [0, 0] }); return;
+    }
     if (P.side) cv.ell(X(3.4), 28.6, 2.7, 6.6, C.belly, { bulge: 0.7 }); else if (!P.back) cv.ell(16, 28.6, 4.5, 6.9, C.belly, { bulge: 0.7 });
     if (!P.back && !P.side) { cv.part({ ol: 'line' }); wb.bow(cv, 16, 23.4, C.C1 || (C.C1 = cloth6('#e8a03a'))); }
   },
