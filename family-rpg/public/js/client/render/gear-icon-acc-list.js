@@ -563,6 +563,9 @@ r88_sk_suisho orb g=#b8a0e8 st=wood
 r88_sk_memo paper form=sheet e=eye em=#3a5a8a
 // ── 第4部 第3章 第2幕（第146回） ──
 c14bf_ring matsuri form=rings
+// ── 第5部 第1章 第1幕（第150回） ──
+c15af_float kaigan form=float c=#e8442c
+c15af_foot kaigan form=foot c=#5aa868 b=#c8e87a
 `);
 
 // 表に ない 品（これから ふえる もの）: 名前の ことばから

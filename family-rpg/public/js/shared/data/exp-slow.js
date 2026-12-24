@@ -77,6 +77,8 @@ export const STORY_MARGIN = 3;
 //     例: 表の 倍率 0.13（Lv140）… 5つ 下 1 → 4つ 下 0.92 → 3つ 下 0.72 → 2つ 下 0.48 → 1つ 下 0.27 → 追いついた 0.13
 export const CATCH_FADE = 5;
 export const CATCH_CURVE = 2;
+// 第150回: Lv153 から 上（第5部）は 曲がり方を 少し ゆるく（表の 倍率が とても 小さい ので、さいごの 1つで 急に へりすぎない ように）。Lv152 までは 前と 同じ
+export const catchCurve = (lv) => (lv <= 152 ? CATCH_CURVE : 1.8);
 
 // 追いつきの レベルまで あと いくつか（上限は 物語の 魔物の いちばん 高い レベル ＋ STORY_MARGIN。0 いか … 追いついた）
 const catchGap = (lv, catchLv) => Math.min(Number(catchLv) || 0, storyTopLv() + STORY_MARGIN) - lv;
@@ -87,7 +89,7 @@ export function catchUpMult(level, catchLv = 0, fade = CATCH_FADE) {
   if (lv < GROW_SLOW_FROM) return 1;
   const gap = catchGap(lv, catchLv);
   if (gap <= 0) return levelExpMult(lv);
-  return gap >= fade ? 1 : Math.pow(levelExpMult(lv), (1 - gap / fade) ** CATCH_CURVE);
+  return gap >= fade ? 1 : Math.pow(levelExpMult(lv), (1 - gap / fade) ** catchCurve(lv));
 }
 
 // 追いつきの 間か（倍率が まったく かからない）
