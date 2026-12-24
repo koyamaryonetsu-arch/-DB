@@ -54,6 +54,7 @@ import { c9aMossWin } from './c9a-steps.js';
 // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 敵の 種類に 当てた。shared/skill-identity.js）
 import { addWkHits } from '../skill-identity.js';
 // 第93回 A班: スピカと はなれて いる 間の 戦い（world/c9d-steps.js）
+import { friends17Of } from '../data/c17d-friends.js'; // 第159回: ゼロバンの 戦いに 来る 友だち
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
 import { takePower10d } from './c10d-steps.js';
@@ -262,6 +263,9 @@ function makeBattle(world, sessions, party, enemies, opts) {
       // 第93回 A班: スピカと はなれて いる 人が いる 戦いでは、スピカの 助け（ほのかな光・てらす・星のうた）が ない（world/c9d-steps.js）
       // 第154回: その 世界で 家族が つけた 相棒の 名前（第5部 第1章 第4幕「大あごの王」。battle-c15d.js の buddyName）
       buddyName: () => world.data?.buddy?.n || '',
+      // 第159回: 卵番の 名前・助けに 来る 友だち（第5部 第3章 第4幕「ゼロバン」。battle-c17d.js）
+      keeperName: () => world.data?.names?.keeper?.n || '',
+      friends17: () => friends17Of((f) => sessions.some((m) => m.char?.flags?.[f])),
       // 第158回: 相棒が いっしょに 戦うか（第5部 第2章 第4幕で 大きく なった あと。battle-pal16.js）
       palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side),
       leaderFlag: (id) => !spicaHelpHidden9d(world, sessions, id) && !!leader?.char?.flags?.[id],

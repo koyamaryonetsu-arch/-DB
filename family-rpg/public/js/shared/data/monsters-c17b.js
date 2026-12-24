@@ -14,7 +14,7 @@ export const C17B_MEDAL = { [C17B_KAZO]: 'boss_c17b_kazoeru' };
 //   count … step 1つの 番に へる 数・wait 数えた あと のびる ゲージ・skill 技で もどる 数（1人 1回ずつ）・cmd 「ちがう数を言う」・歌や おたけびで もどる 数・need 目を 回すまでに ずれる 数〈戦う 人 1〜5人〉・light 0の 光の 強さ
 //   rest … 目を 回して いる 番の 数・restWait・rested・few・bare・solo・monK … ピカピカンと おなじ
 const KAZO = {
-  kind: 'counter', warn: { first: 2, every: 3, wait: 260 }, count: { step: 3, wait: 200, skill: 1, cmd: 2, need: [3, 5, 8, 10, 12], light: 0.36 }, big: 1, rest: 3, restWait: 110, rested: 2,
+  kind: 'counter', warn: { first: 2, every: 3, wait: 260 }, count: { step: 3, wait: 200, skill: 1, cmd: 2, need: [3, 5, 8, 10, 12], light: 0.45 }, big: 1, rest: 3, restWait: 110, rested: 2,
   few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
@@ -60,7 +60,7 @@ export const MONSTERS_C17B = {
   // ── ボス「カゾエール」（出口の 前）──
   [C17B_KAZO]: {
     name: 'カゾエール', lv: 175, hp: 50000, mp: 9999, str: 3140, def: 650, agi: 330, mag: 1720, exp: 182000, gold: 57000,
-    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.45, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
+    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.35, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c17b_bead', 'star_iron'], medal: C17B_MEDAL[C17B_KAZO] }, resist: RES({}), c17: KAZO,
     actions: [{ w: 3, id: 'm17k_stamp' }, { w: 2, id: 'm17k_memo', cond: 'notRecent:m17k_memo' }, { w: 1, id: 'm17k_beads', cond: 'notRecent:m17k_beads' }],
     desc: '庭の木のように背の高い、数え係のロボット。うでが、たくさんある。数が合わないと、ねむれない。もう何百年も、ねていない。',

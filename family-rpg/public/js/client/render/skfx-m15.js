@@ -10,6 +10,7 @@ import { withStar } from './skfx-m1.js';
 import { fin, imp, heal, pop, from, BR, Q, stars, targets, footY, dim, gust, idle0, bits, waves, bubbles, shine } from './skfx-m15-kit.js';
 import { M15B, STAR_B } from './skfx-m15b.js'; // 第2幕
 import { M15C, STAR_C } from './skfx-m15c.js'; // 第3幕
+import { M15D, STAR_D } from './skfx-m15d.js'; // 第4幕
 
 export const M15 = {
   // ───── コケボット: すう… すう… どすん ─────
@@ -77,6 +78,7 @@ export const M15 = {
   }],
   ...M15B,
   ...M15C,
+  ...M15D,
 };
 
 // 主役（どの 魔物の・何が 見えるか）。鍵は 魔物の id（sp）
@@ -87,8 +89,9 @@ export const M15_STAR = {
   m17p_brush: [PK, '4本のブラシ'], m17p_mop: [PK, '回るモップ'], m17p_shower: [PK, 'シャワー'], m17p_foam: [PK, 'ならんだ泡のブラシ'], m17p_wash: [PK, '泡とブラシ'], m17p_shine: [PK, '鏡とブラシ'], m17p_raise: [PK, '上げた手と、泡'],
   ...STAR_B,
   ...STAR_C,
+  ...STAR_D,
 };
-const HEAVY = { m17a_ms_nap: 'smash', m17b_ds_achoo: 'smash', m17k_stamp: 'smash', m17c_pk_bump: 'smash', m17t_poke: 'smash', m17t_drop: 'smash' };
+const HEAVY = { m17a_ms_nap: 'smash', m17b_ds_achoo: 'smash', m17k_stamp: 'smash', m17c_pk_bump: 'smash', m17t_poke: 'smash', m17t_drop: 'smash', m17z_nose: 'smash' };
 const DEF = new Map();
 for (const [id, [move, col, row, M]] of Object.entries(M15)) DEF.set(id, { id, move: HEAVY[id] || move, kind: move, col, row: { len: 1340, ...row }, lg: true, legend: false, M: withStar(M, M15_STAR[id][0]) });
 export const m15Def = (id) => (typeof id === 'string' && DEF.get(id)) || null;

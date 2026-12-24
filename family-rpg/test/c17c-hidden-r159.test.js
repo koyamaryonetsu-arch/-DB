@@ -61,7 +61,7 @@ test('幕が 閉じて いる 間: 図鑑・配合・品・技・出る 所・�
 
 test('幕を 開けた 時: ぜんぶ 出る', async () => {
   const o = await probe(true);
-  assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities, o.shops], [2, 2, 1, 1, 1, 9, 0]);
+  assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities, o.shops], [2, 2, 1, 1, 1, 9, 10]);
   assert.ok(o.items >= 19 && o.sources === 1, JSON.stringify(o));
 });
 
