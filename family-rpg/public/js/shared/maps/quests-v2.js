@@ -63,7 +63,7 @@ export const QV_NPCS = [
     ['c12c_capital', 'qv_a9_nami', '編み物のナミばあさん', 'onsen_granny', 'qv_a9_nami', 9, 25, { show: on('a9') }],
     ['c13a_town', 'qv_a9_mugi', 'ひなたのムギじいさん', 'oldman', 'qv_a9_mugi', 16, 28, { show: on('a9') }],
   ] : []),
-  ...(PART5_C15A_OPEN ? C15A_QV_NPCS : []), // 第150回: 第5部 第1章 第1幕（a11〜a13）
+  ...(PART5_C15A_OPEN ? C15A_QV_NPCS : []), // 第150回: 第5部 第1章 第1幕（a14〜a16）
   // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
   ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
   ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],

@@ -1,26 +1,26 @@
 // 第5部 第1章 第1幕の 攻めの クエスト 3つの だいほん（第150回 物語の 係。表は quests-c15a.js。quests-v2-scripts.js が まぜる）
-// ・a11 夜食どろぼうの足跡 … 小さな 足跡を 追って 歩く（1つ 見ると つぎが 見える）
-// ・a12 大地のものさし … 草の 海の 大足跡を 自分の 足で 測る。歩いた マスの 数が そのまま 出る（world/c15a-steps.js の s.walk15）
-// ・a13 カニの兄弟の当番表 … 材料 3つ ＋ 小学校の先生
+// ・a14 夜食どろぼうの足跡 … 小さな 足跡を 追って 歩く（1つ 見ると つぎが 見える）
+// ・a15 大地のものさし … 草の 海の 大足跡を 自分の 足で 測る。歩いた マスの 数が そのまま 出る（world/c15a-steps.js の s.walk15）
+// ・a16 カニの兄弟の当番表 … 材料 3つ ＋ 小学校の先生
 import { askAgain, S, N, proOf } from './fq-common.js';
-import { QV_MEET_C15A, a11Seen } from './quests-c15a.js';
+import { QV_MEET_C15A, a14Seen } from './quests-c15a.js';
 import { needJobText, bitCount, qvFlag, qvKey, setQv } from './quests-v2.js';
 
-const [Q11, Q12, Q13] = QV_MEET_C15A;
+const [Q14, Q15, Q16] = QV_MEET_C15A;
 export const TALK_C15A = {
-  a11: {
+  a14: {
     ask: ['大変だ！\n昨日の夜も、やられた！', '夜食の干し魚が、一ぴきだけ減るんだ。\n毎晩、きっちり一ぴき。', '見てくれ、この足跡。\n指が三本で、おれの親指より小さい。'],
     q: '足跡を追いかける？',
     yes: ['助かる！\n足跡は、東の草の方へ続いてるぞ。', 'しーっ。そっとな。'],
     later: ['そうか…。じゃあ今夜は、\n魚をだいてねるか。', '（気が向いたら、「！」のダシに話しかけよう）'],
   },
-  a12: {
+  a15: {
     ask: ['船の上じゃ、長さは\nロープの結び目で測るんだ。', 'でも、ここは広すぎる！\nロープが、すぐに終わっちゃうんだ。', 'そこで、足だ。\n歩いて、測ってきてくれないか？'],
     q: '歩いて測ってくる？',
     yes: ['二つたのむ！\n草の海の大足跡の、かかとからつま先まで。', 'それから、次の足跡のかかとまで。\nつまり、大きい竜の「一歩」だ！', 'この貝を持ってってくれ。\n一歩歩くと、かちっと鳴って数えてくれる。'],
     later: ['分かった。\n…おれが行くと、すぐ迷子になるんだよなあ。', '（気が向いたら、「！」のモヤイに話しかけよう）'],
   },
-  a13: {
+  a16: {
     ask: ['先生だな！\n分かるぞ。声が、よく通る！', '聞いてくれ。せっかくのふろが、冷めるんだ。\n毎日だ！', 'おれが「先にどうぞ」。\nパチも「先にどうぞ」。', '…気がつくと、朝だ。'],
     q: 'カニの兄弟に、教えてあげる？',
     yes: ['ありがとう、先生！\n決まりを、書いてくれるのか！', '紙の代わりの大きな葉っぱ、たき火の炭、\n草のつる。海岸で見つかるはずだ！'],
@@ -30,19 +30,19 @@ export const TALK_C15A = {
 
 export function c15aQvScripts({ hostScript, rewardSteps, bitOn, dirty }) {
   const owner = (run) => run.owner.char;
-  // ───── a11 ─────
-  const seen = (k) => [['flag', a11Seen(k)], ['sync']];
-  const track = (k, steps) => (x) => (x.flag(qvFlag.on('a11')) ? (x.flag(a11Seen(k)) ? N('小さな足跡だ。\nもう調べた。') : [...steps, ...seen(k)]) : null);
-  const host11 = hostScript(Q11, {
+  // ───── a14 ─────
+  const seen = (k) => [['flag', a14Seen(k)], ['sync']];
+  const track = (k, steps) => (x) => (x.flag(qvFlag.on('a14')) ? (x.flag(a14Seen(k)) ? N('小さな足跡だ。\nもう調べた。') : [...steps, ...seen(k)]) : null);
+  const host14 = hostScript(Q14, {
     thanks: ['最近、皿のそばに、きれいな石が\n置いてあるんだ。', '…お代らしい。\nりちぎな、お客さんだよ。'],
-    during: (x) => (!x.flag(a11Seen(4)) ? S(Q11.who, '足跡は、東の草の方だ。\n…おれは、残りの魚を見張ってる。') : [
-      ...S(Q11.who, 'で、どろぼうは？'),
+    during: (x) => (!x.flag(a14Seen(4)) ? S(Q14.who, '足跡は、東の草の方だ。\n…おれは、残りの魚を見張ってる。') : [
+      ...S(Q14.who, 'で、どろぼうは？'),
       ...N('三びきの話をした。\nダシは、しばらく、なべを見ていた。'),
-      ...S(Q11.who, '…腹をすかせた子に、出す飯はある。\nおれは料理番だぞ。', '今夜から、夜食は四ひき出しとく。', '三びきなのに？\nばか言え。親の分だよ。'),
+      ...S(Q14.who, '…腹をすかせた子に、出す飯はある。\nおれは料理番だぞ。', '今夜から、夜食は四ひき出しとく。', '三びきなのに？\nばか言え。親の分だよ。'),
       ...N('ダシは、木の実を一つ、かじった。'),
-      ...S(Q11.who, 'お。うまいな、これ！\n不思議な種も、混ざってるぞ。'),
-      ['unflag', a11Seen(1)], ['unflag', a11Seen(2)], ['unflag', a11Seen(3)], ['unflag', a11Seen(4)],
-      ...rewardSteps(Q11),
+      ...S(Q14.who, 'お。うまいな、これ！\n不思議な種も、混ざってるぞ。'),
+      ['unflag', a14Seen(1)], ['unflag', a14Seen(2)], ['unflag', a14Seen(3)], ['unflag', a14Seen(4)],
+      ...rewardSteps(Q14),
     ]),
   });
   const nestAsk = askAgain('小さな竜たちが、こっちを見ている。', ['お弁当を、そっと差し出す', '「魚どろぼう！」と言う'], [
@@ -54,57 +54,57 @@ export function c15aQvScripts({ hostScript, rewardSteps, bitOn, dirty }) {
     ],
     { no: [...N('三びきは、びっくりして固まった。\nそれから、魚をそうっと、こっちへおした。'), ...N('…これは、もらえない。')] },
   ]);
-  // ───── a12 ─────
-  const start = (x) => (x.flag(qvFlag.on('a12')) ? [
+  // ───── a15 ─────
+  const start = (x) => (x.flag(qvFlag.on('a15')) ? [
     ...N('大足跡の、かかとだ。\n…ここから数えよう。'),
     ['call', (run) => { run.init.walk15 = { n: 0, x: Math.floor(run.init.x), y: Math.floor(run.init.y) }; }],
     ['sfx', 'c15_knock'], ...N('かちっ。貝が、一歩ごとに鳴る。\n（西のつま先と、東の足跡のかかとまで歩こう）'),
   ] : null);
-  const goal = (bit, key, name, least, line) => (x) => (x.flag(qvFlag.on('a12')) ? [['call', async (run) => {
+  const goal = (bit, key, name, least, line) => (x) => (x.flag(qvFlag.on('a15')) ? [['call', async (run) => {
     const w = run.init.walk15;
     if (!w) return run.runSteps(N(`${name}だ。\n…かかとから、数えて歩かないと。`));
     const n = Math.max(1, w.n);
     run.init.walk15 = null;
-    setQv(owner(run), qvKey('a12', key), Math.min(999, n));
+    setQv(owner(run), qvKey('a15', key), Math.min(999, n));
     await run.runSteps([
       ['sfx', 'item'], ...N(`${name}に着いた。\n…${n}歩！`),
       ...(n > least * 2 ? N('……。\nだいぶ、寄り道をしたらしい。') : line),
-      bitOn(Q12, bit), dirty,
-      ...N(`（モヤイの測り物 ${bitCount((x.quest(qvKey('a12', 'b')) || 0) | bit)}/2。もう一度測ると、書き直せるよ）`),
+      bitOn(Q15, bit), dirty,
+      ...N(`（モヤイの測り物 ${bitCount((x.quest(qvKey('a15', 'b')) || 0) | bit)}/2。もう一度測ると、書き直せるよ）`),
     ]);
   }]] : null);
-  const host12 = hostScript(Q12, {
+  const host15 = hostScript(Q15, {
     thanks: ['大地の地図に、\n「一歩」っていう線が引かれたんだ。', '{buddy}の線も、横にある。\n…時々、測り直すんだってさ。'],
     during: (x, p, b) => {
-      const n1 = x.quest(qvKey('a12', 'x')) || 0, n2 = x.quest(qvKey('a12', 'y')) || 0;
-      if (bitCount(b) < 2) return S(Q12.who, `あと${2 - bitCount(b)}つ！\n草の海の、西の大足跡のかかとからだ。`, '首長の通り道だから、足元に注意な。\n…いや、頭の上か？');
+      const n1 = x.quest(qvKey('a15', 'x')) || 0, n2 = x.quest(qvKey('a15', 'y')) || 0;
+      if (bitCount(b) < 2) return S(Q15.who, `あと${2 - bitCount(b)}つ！\n草の海の、西の大足跡のかかとからだ。`, '首長の通り道だから、足元に注意な。\n…いや、頭の上か？');
       return [
-        ...S(Q12.who, `どれどれ。\n足の長さが${n1}歩で、一歩が…${n2}歩！？`, 'おれが必死で走る間に、\nこいつは、ひょい、で終わりか…。'),
+        ...S(Q15.who, `どれどれ。\n足の長さが${n1}歩で、一歩が…${n2}歩！？`, 'おれが必死で走る間に、\nこいつは、ひょい、で終わりか…。'),
         ...N('{buddy}が、砂の上を歩いてみせた。\nとて、とて、とて。'),
-        ...S(Q12.who, 'おまえの一歩は…\n三歩で、おれの一歩だな。'),
+        ...S(Q15.who, 'おまえの一歩は…\n三歩で、おれの一歩だな。'),
         ['wait', 600],
-        ...S(Q12.who, '…なあ。この足跡の主も、\n昔は、これくらいだったのかな。'),
+        ...S(Q15.who, '…なあ。この足跡の主も、\n昔は、これくらいだったのかな。'),
         ...N('みんなで、{buddy}を見た。\n{buddy}は、大きなあくびをした。'),
-        ...S(Q12.who, 'ありがとな！　これ、お礼だ。\n大地で拾った、不思議な種！'),
-        ['call', (run) => { for (const k of ['x', 'y']) setQv(owner(run), qvKey('a12', k), 0); }],
-        ...rewardSteps(Q12),
+        ...S(Q15.who, 'ありがとな！　これ、お礼だ。\n大地で拾った、不思議な種！'),
+        ['call', (run) => { for (const k of ['x', 'y']) setQv(owner(run), qvKey('a15', k), 0); }],
+        ...rewardSteps(Q15),
       ];
     },
   });
-  // ───── a13 ─────
+  // ───── a16 ─────
   const got = (k, name, steps) => (x) => {
-    if (!x.flag(qvFlag.on('a13'))) return null;
-    const b = x.quest(qvKey('a13', 'b')) || 0;
+    if (!x.flag(qvFlag.on('a16'))) return null;
+    const b = x.quest(qvKey('a16', 'b')) || 0;
     if (b & k) return N(`${name}は、もう持っている。`);
-    return [...steps, bitOn(Q13, k), dirty, ['sfx', 'item'], ...N(`${name}を手に入れた！（${bitCount(b | k)}/3）`)];
+    return [...steps, bitOn(Q16, k), dirty, ['sfx', 'item'], ...N(`${name}を手に入れた！（${bitCount(b | k)}/3）`)];
   };
-  const CK = Q13.who, PC = 'カニのパチ';
-  const host13 = hostScript(Q13, {
+  const CK = Q16.who, PC = 'カニのパチ';
+  const host16 = hostScript(Q16, {
     thanks: ['今日は、パチの日だ！\nおれは、背中を流す係。', '先生。\n明日が楽しみって、いいもんだな。'],
     during: (x, p, b) => {
       if (bitCount(b) < 3) return S(CK, `材料は、あと${3 - bitCount(b)}つ！\n大きな葉っぱと、炭と、草のつるだ。`);
-      const pro = proOf(x, Q13);
-      if (!pro) return [...S(CK, '材料はそろった！\n…それで、先生はどこだ？'), ...N(needJobText(Q13))];
+      const pro = proOf(x, Q16);
+      if (!pro) return [...S(CK, '材料はそろった！\n…それで、先生はどこだ？'), ...N(needJobText(Q16))];
       return [
         ...N('葉っぱを、つるで木にぶら下げた。\n黒板のできあがり。'),
         ...S(CK, '起立！'), ...S(PC, '起立！\n…おれが先だ！'),
@@ -118,7 +118,7 @@ export function c15aQvScripts({ hostScript, rewardSteps, bitOn, dirty }) {
             ...S(pro.name, 'はい、よくできました。\n…タオルは、持ってきた？'),
             ...N('二ひきは、顔を見合わせた。\n忘れ物も、二ひきいっしょだった。'),
             ...S(CK, '先生、月謝だ！\n砂の中で見つけた、不思議な種！'),
-            ...rewardSteps(Q13),
+            ...rewardSteps(Q16),
           ],
           { no: [...S(CK, 'じゃん、けん、チョキ！'), ...S(PC, 'じゃん、けん、チョキ！'), ...N('あいこで、チョキ。あいこで、チョキ。\n…日が暮れてきた。')] },
           { no: [...N('先生は、いいお湯だった。\n外で二ひきが「お先にどうぞ」と、ふるえている。')] },
@@ -127,19 +127,19 @@ export function c15aQvScripts({ hostScript, rewardSteps, bitOn, dirty }) {
     },
   });
   return {
-    qv_a11_host: host11,
-    qv_a11_t1: track(1, [...N('小さな足跡だ。\n三本指で、二歩ごとに休んでいる。'), ...N('{buddy}が、自分の足を乗せてみた。\n…一回り、小さい。'), ...N('足跡は、草の方へ続いている。')]),
-    qv_a11_t2: track(2, [...N('ここで、足跡がぐるぐる回っている。\n…魚を落として、探したらしい。'), ...N('うろこが一枚、光っていた。')]),
-    qv_a11_t3: track(3, [...N('足跡が増えた。\nもう二組、前から走ってきている。'), ...N('迎えに来て、三びきで運んだようだ。')]),
-    qv_a11_nest: track(4, [...N('草の中から、声がする。\nぴい。　ぴい。　ぴい。'), ...N('のぞくと、小さな竜が三びき。\n真ん中に、干し魚が一ぴき。'), ...N('一番大きい子が、魚を三つに分けている。\n…自分の分は、しっぽだった。'), nestAsk]),
-    qv_a12_host: host12, qv_a12_heel: start,
-    qv_a12_toe: goal(1, 'x', 'つま先', 8, N('家なら、部屋が二つ入る長さだ。')),
-    qv_a12_next: goal(2, 'y', '次の足跡のかかと', 34, N('振り返ると、出発した所が、草の向こうだ。\n…これで、たったの一歩。')),
-    qv_a13_host: host13,
-    qv_a13_pachi: (x) => S(PC, x.flag(qvFlag.done('a13')) ? '明日は、チョキの日。\nあさっては、おれの日。…えへへ。' : '「先にどうぞ」と言うのは、\nおれが先だ！'),
-    qv_a13_leaf: got(1, '大きな葉っぱ', N('{name}がかくれるくらいの葉っぱだ。\n裏に、カタツムリが住んでいた。引っ越してもらった。')),
-    qv_a13_coal: got(2, 'たき火の炭', N('だれかが忘れていった炭だ。\nさわったら、鼻の頭が黒くなった。')),
-    qv_a13_vine: got(4, '草のつる', N('つるを引いたら、反対側を{buddy}が引いた。\n…つな引きは、引き分け。')),
+    qv_a14_host: host14,
+    qv_a14_t1: track(1, [...N('小さな足跡だ。\n三本指で、二歩ごとに休んでいる。'), ...N('{buddy}が、自分の足を乗せてみた。\n…一回り、小さい。'), ...N('足跡は、草の方へ続いている。')]),
+    qv_a14_t2: track(2, [...N('ここで、足跡がぐるぐる回っている。\n…魚を落として、探したらしい。'), ...N('うろこが一枚、光っていた。')]),
+    qv_a14_t3: track(3, [...N('足跡が増えた。\nもう二組、前から走ってきている。'), ...N('迎えに来て、三びきで運んだようだ。')]),
+    qv_a14_nest: track(4, [...N('草の中から、声がする。\nぴい。　ぴい。　ぴい。'), ...N('のぞくと、小さな竜が三びき。\n真ん中に、干し魚が一ぴき。'), ...N('一番大きい子が、魚を三つに分けている。\n…自分の分は、しっぽだった。'), nestAsk]),
+    qv_a15_host: host15, qv_a15_heel: start,
+    qv_a15_toe: goal(1, 'x', 'つま先', 8, N('家なら、部屋が二つ入る長さだ。')),
+    qv_a15_next: goal(2, 'y', '次の足跡のかかと', 34, N('振り返ると、出発した所が、草の向こうだ。\n…これで、たったの一歩。')),
+    qv_a16_host: host16,
+    qv_a16_pachi: (x) => S(PC, x.flag(qvFlag.done('a16')) ? '明日は、チョキの日。\nあさっては、おれの日。…えへへ。' : '「先にどうぞ」と言うのは、\nおれが先だ！'),
+    qv_a16_leaf: got(1, '大きな葉っぱ', N('{name}がかくれるくらいの葉っぱだ。\n裏に、カタツムリが住んでいた。引っ越してもらった。')),
+    qv_a16_coal: got(2, 'たき火の炭', N('だれかが忘れていった炭だ。\nさわったら、鼻の頭が黒くなった。')),
+    qv_a16_vine: got(4, '草のつる', N('つるを引いたら、反対側を{buddy}が引いた。\n…つな引きは、引き分け。')),
   };
 }
-export const C15A_QV_STORY = ['qv_a11_host', 'qv_a11_nest', 'qv_a12_host', 'qv_a13_host'];
+export const C15A_QV_STORY = ['qv_a14_host', 'qv_a14_nest', 'qv_a15_host', 'qv_a16_host'];

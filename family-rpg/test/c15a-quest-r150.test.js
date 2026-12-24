@@ -1,4 +1,4 @@
-// 第5部 第1章 第1幕の 攻めの クエスト 3つ（a11 足跡・a12 ものさし・a13 当番表）と 天気（第150回 物語の 係）
+// 第5部 第1章 第1幕の 攻めの クエスト 3つ（a14 足跡・a15 ものさし・a16 当番表）と 天気（第150回 物語の 係）
 //   幕は 閉じた まま なので、旗を 開けた べつの node で 遊ぶ（test/c15a-quest-play.mjs）。閉じて いる 間は 表に 出ない ことも ここで 見る
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ test('開けた 時: 3つの クエストを 歩いて 終わりまで・歩い�
 });
 test('閉じて いる 間: 表・人・だいほんに 出ない', () => {
   if (PART5_C15A_OPEN) return;
-  assert.ok(!QV_MEET.some((q) => q.part === 5) && !Object.keys(QV_SCRIPTS).some((k) => /^qv_a1[123]_/.test(k)));
+  assert.ok(!QV_MEET.some((q) => q.part === 5) && !Object.keys(QV_SCRIPTS).some((k) => /^qv_a1[456]_/.test(k)));
   assert.ok(!MAPS.c15a_beach.npcs.some((n) => n.id.startsWith('qv_')));
 });
 test('漢字の 決まり（まぜ書き・むずかしい 漢字・スペース 0件）', () => {
