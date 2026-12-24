@@ -9,6 +9,7 @@ import { P } from './render/skfx-k1-kit.js';
 import { buddyPic, KING_POSES } from './render/skfx-m11.js';
 import { warmArt } from './render/skfx-m10.js';
 import { F } from './render/mon-fine.js';
+import { MONS, fineOf } from './render/mon-fine-cache.js';
 import { SFX_C15AX } from './sfx-c15ax.js';
 
 export const C15D_BACK = 'c15dback', C15D_RAISE = 'c15draise';
@@ -68,6 +69,7 @@ export function c15dDraw(scene, x, m, c, px, py, w, h, base) {
     refresh15d(scene, c);
     // 先に 絵を たのむ（技の とちゅうで 止まらない ように）
     if (!scene.c15dWarm && now > 1) { scene.c15dWarm = 1; if (king) { buddyPic(''); for (const sp of KING_POSES) warmArt(sp, [0]); } else warmArt('c15d_raptor', [0, F.hit]); } else if (king && scene.c15dWarm === 1 && now > 2) { scene.c15dWarm = 2; buddyPic('roar'); }
+    if (now > 3 && !scene.c15dPose) { scene.c15dPose = 1; for (const k of (king ? ['open', 'bone', 'roar', 'kneel'] : ['call', 'bow'])) if (MONS.on() && fineOf(`${c.species}~${k}`)) MONS.battle(`${c.species}~${k}`, 0); } // 姿の 絵を 先に（かわった すぐ あとに ふつうの 姿の ままに ならない ように）
     if (king && c.calm15d) pal(scene, x, py, h, base);
   }
   // 持ち上がりかけの 骨（よこ → だんだん 立つ）

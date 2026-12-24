@@ -149,6 +149,7 @@ test('強さ: 知って いる 4人・完全オート・1人だけ で 勝てる
 
 test('品: 店の ランク 21（11こ。★1・職業の ★5 より 下）・見た目の 品 6こ（弱い）・記念の 品（1人 1つ・売れない）・素材', () => {
   assert.ok(C15D_SHOP_ADD.length === 11 && C15D_FUN.length === 6);
+  assert.equal(ITEMS.r88_dq_tenku_helm.def, 85); // 前から ある 伝説の かぶとの 数字を 変えない（店の かぶとは 85 まで）
   assert.deepEqual(SHOP_RANK_K[21], C15D_SHOP_K);
   for (const id of [...C15D_SHOP_ADD, ...C15D_FUN, C15D_MEMORY]) assert.ok(ITEMS[id] && ITEM_KANA[id] && PART3_LATE_ITEMS.has(id) && ITEMS[id].name.length <= 11, id);
   const j5 = (cat) => Math.min(...Object.values(ITEMS).filter((x) => x.src === 'job5' && x.cat === cat).map((x) => x.atk));
