@@ -46,7 +46,7 @@ export function c14bConf(species, b = null) {
   return {
     kind: c.kind, role: c.role,
     hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons),
-    egg: { first: 2, every: 4, wait: 150, hatch: 3, max: 3, cheer: 1.15, noise: 0.05, cries: 3, ...(c.egg || {}) },
+    egg: { first: 2, every: 4, wait: 150, hatch: 4, max: 3, cheer: 1.35, noise: 0.09, cries: 4, ...(c.egg || {}) },
     take: { ...take, mameN: pick('mameN', take.mameN) },
     plate: { at: [0.75, 0.45, 0.2], turns: 2, scold: 0.35, relax: 1.3, ...(c.plate || {}) },
   };
@@ -481,10 +481,10 @@ export function c14bPlan(b, c, decide, bestHit) {
 }
 // オートの さいごの 見はり（ai.js の decideAlly）: ガンガンいこうぜ などが 攻撃に かえて いても、大皿の 間は 身を 守る
 export const plateSafe = (b, cmd) => (covering(b) && aimsAtFoes(cmd || {}) ? { type: 'defend' } : cmd);
-// なぐる 卵・ひな: ひな → かえる まで 2つ 以下の 卵
+// なぐる 卵・ひな: ひな → かえる まで 3つ 以下の 卵
 export function breakTarget(b, eggs = true) {
   const chick = chicksUp(b)[0];
-  return chick || !eggs ? chick || null : eggsUp(b).filter((e) => e.hatch14 <= 2)[0] || null;
+  return chick || !eggs ? chick || null : eggsUp(b).filter((e) => e.hatch14 <= 3)[0] || null;
 }
 const someoneAims = (b, id) => b.queue.some((q) => q.cmd?.target === id && b.get(q.id)?.side === 'ally');
 // みんな・1人の 回復の 技（HP が low を 切った 人が いる 時だけ）
@@ -528,7 +528,7 @@ function aimAt(b, c, cmd, t, bestHit) {
 }
 
 // ───────────── がめんへ（battle-c9b.js の c9bPub から。敵）─────────────
-// 大ガチョウ: c14bKind 'goose'・shake14（おしりを ふって いる）・down14 ／ 卵: egg14（かえるまでの 番の 数 3〜1）／ ひな: chick14
+// 大ガチョウ: c14bKind 'goose'・shake14（おしりを ふって いる）・down14 ／ 卵: egg14（かえるまでの 番の 数 4〜1）／ ひな: chick14
 // ガリガン: c14bKind 'giant'・tool14（手に 持って いる 物 'nabe'|'saji'|'mame'|''）・who14b（さじで ねらわれた 人の id）・cover14（大皿を かばって いる 1／もう すぐ 置く 2）・plateGuard（かばって いる 間 true。曲が しずかに なる）・relax14（ほっとして いる）・down14
 export function c14bPub(c, b = c?._b14b) {
   const o = {};

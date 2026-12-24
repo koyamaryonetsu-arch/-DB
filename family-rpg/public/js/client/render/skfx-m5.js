@@ -218,7 +218,7 @@ export const M5 = {
 
 // 技 → [主役の しゅぞく, 主役の 部分]
 export const M5_STAR = {
-  m14_bn_pop: ['c14b_bean', '全身と、飛び出す豆'], m14_bn_sprout: ['c14b_bean', '全身と、足元の芽'], m14_vn_wrap: ['c14b_vine', 'のびるつる'], m14_vn_sky: ['c14b_vine', '全身（上へのびて落ちる）'],
+  m14_bn_pop: ['c14b_bean', '全身と、飛び出す豆'], m14_bn_sprout: ['c14b_bean', '全身と、足元の芽'], m14_vn_wrap: ['c14b_vine', 'のびるつる'], m14_vn_sky: ['c14b_vine', '全身（上へ伸びて落ちる）'],
   m14_bt_toss: ['c14b_beetle', '角'], m14_bt_umbrella: ['c14b_beetle', '葉っぱのかさ'], m14_pt_tea: ['c14b_teapot', '注ぎ口と湯のみ'], m14_pt_boil: ['c14b_teapot', '湯気の出る口'],
   m14_cs_sleepy: ['c14b_cushion', '全身（上から落ちる）'], m14_cs_feather: ['c14b_cushion', '中の羽'], m14_ck_pendulum: ['c14b_clock', 'ふりこ'], m14_ck_bong: ['c14b_clock', '文字盤と針'],
   m14o_peck: ['c14b_goose', 'くちばし'], m14o_sit: ['c14b_goose', 'おしり'], m14o_flap: ['c14b_goose', '羽と、飛んでくる家具'], m14o_honk: ['c14b_goose', '大声の輪'], m14o_shake: ['c14b_goose', 'ふりふりするおしり'], m14o_lay: ['c14b_goose', '金の卵'], m14o_piyo: ['c14b_gosling', '大きな声'],

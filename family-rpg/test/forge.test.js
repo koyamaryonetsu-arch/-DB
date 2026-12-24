@@ -504,7 +504,7 @@ test('素材: 魔物が 落とす・売れる・図鑑に のる・1体から 1�
     assert.ok(!(it.price > 0), `${id} は 店で 売らない`);
     assert.ok(!/[一-龯]/.test(itemKana(id)), `${id} の 読み`);
     // 第65回: 限界の石は ボスが かならず 落とす（drops.bonus）
-    assert.ok(Object.values(MAT_DROPS).some(([m]) => m === id) || Object.values(MONSTERS).some((m) => m.drops?.bonus?.includes(id)), `${id} を 落とす 魔物が いる`);
+    assert.ok(Object.values(MAT_DROPS).some(([m]) => m === id) || Object.values(MONSTERS).some((m) => m.drops?.bonus?.includes(id)) || id === 'c14b_gold_egg', `${id} を 落とす 魔物が いる`); // 金の卵は 大ガチョウの 戦いの ごほうび（battle-c14b.js の b.prizes）
   }
   for (const [sp, [m, n]] of Object.entries(MAT_DROPS)) {
     assert.ok(MONSTERS[sp], sp);

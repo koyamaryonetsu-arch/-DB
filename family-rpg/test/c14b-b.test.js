@@ -111,7 +111,7 @@ test('ふつうの 魔物 6しゅ: 名前・Lv・どれも 仲間に なる・�
   assert.ok(!sdMonsterPool().some((sp) => /^c14b/.test(sp)), 'ひみつのダンジョンの 魔物は 前の まま');
 });
 
-test('大ガチョウ: おしりを ふる（攻撃 しない）→ 卵。全体の 技では われず、ねらうと 1回で われる。3つの 番で ひなに なる', () => {
+test('大ガチョウ: おしりを ふる（攻撃 しない）→ 卵。全体の 技では われず、ねらうと 1回で われる。4つの 番で ひなに なる', () => {
   const b = battle('goose'), hp = b.allies.map((a) => a.hp);
   const e1 = omen(b, SHAKE);
   assert.ok(e1.c14bShake && e1.atbAfter < 0 && c14bTell(b) === 'shake' && c14bPub(body14b(b)).shake14 === 1);
@@ -119,7 +119,7 @@ test('大ガチョウ: おしりを ふる（攻撃 しない）→ 卵。全体
   assert.deepEqual(b.allies.map((a) => a.hp), hp, '前ぶれは 攻撃 しない');
   assert.equal(turn(b), LAY);
   const e2 = use(b, LAY), [egg] = eggsUp(b);
-  assert.ok(egg && e2.c14bLay.egg === egg.id && c14bPub(egg).egg14 === 3 && egg.maxHp === 1);
+  assert.ok(egg && e2.c14bLay.egg === egg.id && c14bPub(egg).egg14 === 4 && egg.maxHp === 1);
   // 全体・グループの 的に 入らない
   const all = Object.values(ABILITIES).find((a) => a.target === 'enemies');
   assert.ok(!b.targetsFor(b.allies[0], all, null).some((t) => t.id === egg.id), '全体の 技は 当たらない');
@@ -128,16 +128,17 @@ test('大ガチョウ: おしりを ふる（攻撃 しない）→ 卵。全体
   b.perform(b.allies[0], { type: 'attack', target: egg.id }, run);
   if (egg.alive) b.damage(b.allies[0], egg, 1, run, {}); // 外れた 時
   assert.ok(!egg.alive);
-  // 3つの 番で かえる → さわぐ（小さい ダメージ・はりきる）→ 3回で ねむる
+  // 4つの 番で かえる → さわぐ（小さい ダメージ・はりきる）→ 4回で ねむる
   lay(b);
   const e = eggsUp(b)[0];
   let ev;
-  for (let i = 0; i < 3; i++) { ev = ev0(); turn(b, body14b(b), ev); }
+  for (let i = 0; i < 4; i++) { ev = ev0(); turn(b, body14b(b), ev); }
   assert.ok(ev.c14bHatch && e.species === C14B_GOSLING && c14bPub(e).chick14 === 1);
   assert.match(lines(ev), /金のひながかえった/);
   full(b);
-  for (let i = 0; i < 3; i++) use(b, PIYO, e);
+  use(b, PIYO, e);
   assert.ok(b.allies.every((a) => a.hp / a.maxHp > 0.8 && a.hp < a.maxHp) && body14b(b).buffs.atk, 'ひなの 声は 小さい');
+  for (let i = 0; i < 3; i++) { full(b); use(b, PIYO, e); }
   assert.ok(!e.alive && chicksUp(b).length === 0, 'つかれて ねむる');
 });
 
@@ -369,7 +370,7 @@ test('負けた 時の ヒント・がめんの しるし（札と 大きな 知
   assert.match(mark(b, body14b(b)).text, /卵を産むぞ/);
   turn(b);
   assert.match(said(b, use(b, LAY))[0], /わる？とっておく？/);
-  assert.equal(mark(b, eggsUp(b)[0]).text, 'あと3');
+  assert.equal(mark(b, eggsUp(b)[0]).text, 'あと4');
   said(b, { c14bHatch: {} });
   said(b, { ability: 'm14d_stomp' });
   assert.deepEqual(sfx.slice(-2), ['c14b_hatch', 'c14b_stomp']);

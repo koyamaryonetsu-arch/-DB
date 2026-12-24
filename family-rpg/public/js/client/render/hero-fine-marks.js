@@ -103,7 +103,7 @@ p6_kodai_whip grn leaf | p6r_warp_whip pur swirl | p6t_spring_whip gry gear | c8
 explorer_whip san compass | r88_rm_ribbon o=wand c=#f070a8 | r88_cn_suspender o=suspend c=#c83a3a | bewitch_whip mag eye | r88_kontenryo red cloud | r88_iy_jakotsu gry snake
 r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | j5_tamer pink paw | r88_shikigami wht bird | ocean_whip blu whale | milkyway_whip aqu orbit | scorpion_whip red claw | j5_chaos_gunshi vio twin | j5_taikobo sky swirl | j5_top_streamer mag note | j5_fishing_doshi o=rod c=#8a5a30 b=#e8f4ff
 // ── おうぎ ──
-c14bs_fan grn leaf | c14bf_uchiwa o=matsuri form=uchiwa c=#e0342c
+c14bs_fan #4c9c3c leaf | c14bf_uchiwa o=matsuri form=uchiwa c=#e0342c
 cs_phoenix_fan red flame | p6_kodai_fan grn leaf | p6_amber_fan org gem | p6t_cog_fan cop gear | c7_kingdom_fan tea lotus | c7t_shell_fan pink shell | c7s_island_fan lim leaf | c7sl_sail_fan blu anchor | c8bt_pearl_fan wht drop | c8ct_propeller_fan gry swirl | c9b_kirajo_fan mag star | et_akane_fan rose dawn
 sphinx_fan san eye | wingbeat_fan sky feather | amanoha_fan wht star | sg_rainbow_fan pink cloud | haze_fan mag cloud | f7_pearl_fan wht shell | j5_kaito o=cards e=crown em=#3a5ab8 | ripple_fan blu wave
 r88_or_taifu blu swirl | j5_storm_idol pur note | j5_tenkou_tsukai sky eye | vane_fan yel bird | r88_rm_fujinsen grn swirl | r88_ab_ougi gol leaf | royal_fan red crown
@@ -116,7 +116,7 @@ fireball_bat red flame b=0 | cleanup_bat blu star b=0 | r88_rm_club o=club c=#f0
 c8i_imp_club red skull | r88_gomasho gol spark | r88_rm_sosui o=mace c=#e070b0 | r88_sf_racket o=racket c=#d83a3a
 r88_shinai red - b=0 | r88_ks_shinai blu sword b=0 | r88_cn_shinai grn sun b=0 | steel_bat blu arrow b=0 | thunderhead_bat yel bolt b=0 | r88_op_hassaikai pur dragon | j5_middleschooler grn arrow b=0
 // ── ブーメラン ──
-c14bs_boomerang lim leaf
+c14bs_boomerang #6cb83c leaf
 p6_gear_boomerang cop gear | p6t_hand_boomerang nav clock | c7t_reed_boomerang lim leaf | c7l_river_boomerang blu drop | c7s_island_boomerang grn leaf | c7i_snow_boomerang wht flake | c8rt_fire_boomerang sky flame | c9cb_riddle_boomerang pur eye | tmd_glacier_boomerang aqu flake | f10_gear_boomerang gry gear | r88_galvaira red bird | p6_kodai_boomerang brn root
 r88_sanshin o=knives c=#c8a050 | r88_iy_koma o=star form=top m=#c86a3a b=#e8c040 | r88_yh_yoyo o=yoyo c=#5a2a8a e=skull | r88_rm_ball o=ball kind=gym c=#f07ab0 | r88_nb_ball o=ball kind=soccer c=#ffffff e=ofuda | r88_ks_kunai o=knives c=#3a5a9a k=1 | r88_sm_lunap o=ball kind=moon c=#e8c8e8 | r88_hg_meikunai o=knives c=#e07aa0 k=1
 comet_boomerang sky orbit | p6r_dust_boomerang gry star | shooting_boomerang yel spark | pz_star_boomerang pink star | j5_jester mag dice | j5_mario org star | c9cs_boomerang yel - 

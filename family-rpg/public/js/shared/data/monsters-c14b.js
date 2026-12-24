@@ -9,8 +9,8 @@
 // ・中ボス「金の卵の大ガチョウ」（屋敷の 番。Lv150。イソップの 金の卵の もじり）
 //   1. 前ぶれ「おしりを、ふりはじめた」（攻撃 しない）→ つぎの 番に 金の卵を 1つ 産む（3つまで）
 //   2. 卵は、ねらって なぐると 1回で われて 消える（全体の 技では われない）。とっておいて、かえる 前に 勝つと 1つ 1こ もらえる
-//   3. ただし 産んでから 大ガチョウの 3つの 番の あと、ひなが かえって さわぐ（みんなに 小さな ダメージ・大ガチョウが はりきる）。
-//      ひなは 3回 さわぐと ねむる。ねらって なぐると 1回で にげる。かえった 分は もらえない ＝ 欲ばると あぶない
+//   3. ただし 産んでから 大ガチョウの 4つの 番の あと、ひなが かえって さわぐ（みんなに 小さな ダメージ・大ガチョウが はりきる）。
+//      ひなは 4回 さわぐと ねむる。ねらって なぐると 1回で にげる。かえった 分は もらえない ＝ 欲ばると あぶない
 //   4. HP が 1 に なると 座りこむ（たおさない。勝ち）
 // ・幕の ボス「ドン・ガリガン」（屋敷の 奥。Lv151。ジャックと豆の木の 大男の もじり）
 //   1. 前ぶれ「○○を、手に取った！」（攻撃 しない）→ つぎの 番に それで 攻撃: なべ＝全員（みんなで 守る）・さじ＝名前の 1人（その 人だけ 守る）・まめ＝だれかに 何回も（HP を 満タンに）
@@ -46,14 +46,14 @@ export const C14B_MEDAL = { [C14B_GOOSE]: 'boss_c14b_goose', [C14B_GIANT]: 'boss
 //     hatch … かえるまでの 本体の 番・max … 卵と ひなの 数・cheer … ひなが さわぐと 本体の 力が 上がる 倍（重ならない）・noise … ひなの さわぐ 声〈みんなに。最大HP の わりあい〉・cries … 何回 さわぐと ねむるか
 //   few・bare・solo・monK・dmgK・spdK … 前の 幕と おなじ（人数で 合わせる）
 const GOOSE = (o) => ({
-  kind: 'goose', egg: { first: 2, every: 5, wait: 160, hatch: 3, max: 3, cheer: 1.15, noise: 0.05, cries: 3 },
+  kind: 'goose', egg: { first: 2, every: 5, wait: 160, hatch: 4, max: 3, cheer: 1.35, noise: 0.09, cries: 4 },
   few: { hp: [0.8, 0.72, 0.81, 0.9, 1], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.44, 0.55], atk: [0.8, 0.95] },
   solo: { hp: 0.32, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
 });
-const GOOSE_DMGK = { k: 1.1, few: [0.95, 1, 1, 1, 1.05], bare: [0.65, 0.85], solo: 0.65 };
+const GOOSE_DMGK = { k: 1.06, few: [0.95, 1, 1, 1, 1.06], bare: [0.65, 0.82], solo: 0.65 };
 const GOOSE_SPDK = { solo: 0.5 };
 const GOOSE_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 0.8, blast: 1.0, bolt: 1.2, light: 1.0, dark: 1.0 };
 
@@ -68,7 +68,7 @@ const GIANT = (o) => ({
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
 });
-const GIANT_DMGK = { k: 1.1, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.85], solo: 0.7 };
+const GIANT_DMGK = { k: 1.13, few: [0.95, 1, 1, 1, 1], bare: [0.65, 0.85], solo: 0.7 };
 const GIANT_SPDK = { solo: 0.5 };
 const GIANT_RES = { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.2, bolt: 1.0, light: 1.0, dark: 1.0 };
 
@@ -121,7 +121,7 @@ export const MONSTERS_C14B = {
 
   // ── 中ボス: 金の卵の大ガチョウ（屋敷の 番。Lv150）──
   [C14B_GOOSE]: {
-    name: GOOSE_NAME, short: GOOSE_SHORT, lv: 150, hp: 17400, mp: 9999, str: 2480, def: 480, agi: 300, mag: 1440, exp: 106000, gold: 38000,
+    name: GOOSE_NAME, short: GOOSE_SHORT, lv: 150, hp: 17000, mp: 9999, str: 2480, def: 480, agi: 300, mag: 1440, exp: 106000, gold: 38000,
     race: 'beast', size: 'xl', boss: true, turns: 1, speed: 5.2, hit: 'bite',
     dmgK: GOOSE_DMGK, spdK: GOOSE_SPDK,
     drops: { bonus: ['star_iron', 'cloud_cotton'], medal: C14B_MEDAL[C14B_GOOSE] }, resist: GOOSE_RES,
@@ -132,7 +132,7 @@ export const MONSTERS_C14B = {
 
   // ── 幕の ボス: ドン・ガリガン（屋敷の 奥。Lv151）──
   [C14B_GIANT]: {
-    name: GIANT_NAME, short: GIANT_SHORT, lv: 151, hp: 22000, mp: 9999, str: 2540, def: 480, agi: 290, mag: 1470, exp: 208000, gold: 61000,
+    name: GIANT_NAME, short: GIANT_SHORT, lv: 151, hp: 21700, mp: 9999, str: 2540, def: 480, agi: 290, mag: 1470, exp: 208000, gold: 61000,
     race: 'human', size: 'xl', boss: true, turns: 1, speed: 5.9, hit: 'smash',
     dmgK: GIANT_DMGK, spdK: GIANT_SPDK,
     drops: { bonus: ['c14b_big_button', 'star_iron'], medal: C14B_MEDAL[C14B_GIANT] }, resist: GIANT_RES,

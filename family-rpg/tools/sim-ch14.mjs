@@ -81,9 +81,10 @@ STATS9_HOOKS.push((b) => {
 NEED9_HOOKS.push((b, a) => {
   const st = c14bState(b);
   if (!st || st.won) return false;
-  if (st.kind === 'goose') return !!breakTarget(b);
+  // 卵・ひなは 1人が 受けもつ（もう だれかが ねらって いれば、のこりの 人は ふだん どおり）
+  if (st.kind === 'goose') { const t = breakTarget(b); return !!t && !b.queue.some((q) => q.cmd?.target === t.id); }
   const t = toolNow(b);
-  return covering(b) || (t === 'nabe' ? !guarded14b(b, a) : t === 'saji' ? st.who === a.id : t === 'mame');
+  return covering(b) || (t === 'nabe' ? !guarded14b(b, a) : t === 'saji' ? st.who === a.id : t === 'mame' && b.aliveAllies().some((x) => x.hp / x.maxHp < 0.7));
 });
 STATS9_HOOKS.push((b) => {
   const st = c14bState(b);
