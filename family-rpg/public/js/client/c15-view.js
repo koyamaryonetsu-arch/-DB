@@ -75,8 +75,9 @@ export function buddies(f) {
   // 場面の 人（actor）として 相棒が 出て いる 間は、歩く 相棒は 出さない（2ひきに 見える）
   if ([...(f.actors?.values() || [])].some((a) => a.sprite?.startsWith('c15_buddy'))) return out;
   const hide = f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;
-  if (!hide && !f.myVehicle()) add('me', f.me, f.c15Mine, !!f.me.moving);
-  if (!f.stageView && !f.hideGuests) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o)) add(`p:${o.sid}`, o, o.bd, !!o.moving);
+  const away = (sid) => !!f.qs?.objs?.has(`bd${sid}`); // 第157回: 荷物を 運んで いる 間は、場面の 絵の ほう だけ（2ひきに 見えない）
+  if (!hide && !f.myVehicle() && !away(f.game.sid)) add('me', f.me, f.c15Mine, !!f.me.moving);
+  if (!f.stageView && !f.hideGuests) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o) && !away(o.sid)) add(`p:${o.sid}`, o, o.bd, !!o.moving);
   return out;
 }
 // 絵（しぐさの 絵が まだ なければ ふつうの 絵）

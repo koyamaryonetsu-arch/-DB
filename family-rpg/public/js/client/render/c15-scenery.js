@@ -16,6 +16,7 @@ import { herdCovers } from '../../shared/c15-herd.js';
 import { makeCanvas } from './pixel.js';
 import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
+import { meltSheet } from './c16bc-ground.js';
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
 const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`];
@@ -320,6 +321,7 @@ const arts = new Map();
 function art15d(p) { const k = `${p.art}|${p.w}|${p.h}|${p.rot || 0}`; if (!arts.has(k)) arts.set(k, [({ iron: ironSheet, shade15: shadeSheet }[p.art] || kingNestSheet)(p, makeCanvas)]); return arts.get(k); }
 export function printCanvas(p) {
   if (p.art === 'kingnest' || p.art === 'iron' || p.art === 'shade15') return art15d(p); // 第154回（第4幕）
+  if (p.art === 'melt16') { const k = `melt|${p.w}|${p.h}|${p.seed}`; if (!prints.has(k)) prints.set(k, meltSheet(p, makeCanvas)); return prints.get(k); } // 第157回: 灯りで とけた 所
   if (p.art === 'bath' || p.art === 'starhole') return land16(p, makeCanvas); // 第156回
   const key = p.art ? `${p.art}|${p.w}|${p.h}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);
