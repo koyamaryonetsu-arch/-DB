@@ -8,6 +8,7 @@ import { TS } from './render/tiles.js';
 import { isBlocked } from '../shared/maps/index.js';
 import { npcSprite, trailAt } from './field.js';
 import { makeCanvas } from './render/pixel.js';
+import { drumTo, digTo } from './c15b-view.js';
 
 const SIDE = 0.98, BACK = 0.5, WALK = 4.4, RUN = 7.5;
 const ACTS = [['sit', 3200], ['sniff', 2200], ['spin', 1300], ['look', 1600], ['sniff', 1800], ['yawn', 1500], ['nemui', 5200], ['sit', 2600], ['sleep', 9000]];
@@ -22,7 +23,7 @@ function step(f, key, o, moving, dt) {
   const M = stateOf(f);
   let b = M.get(key);
   if (!b || b.map !== f.mapId || Math.hypot(b.x - o.x, b.y - o.y) > 7) M.set(key, b = { map: f.mapId, x: o.x, y: o.y + 0.02, dir: 'down', side: 1, still: 0, act: null, n: key.length * 3, moving: false });
-  const S = (f.map.sniff || []).find((r) => o.x >= r.x && o.x < r.x + r.w && o.y >= r.y && o.y < r.y + r.h);
+  const S = (f.map.sniff || []).find((r) => o.x >= r.x && o.x < r.x + r.w && o.y >= r.y && o.y < r.y + r.h) || ((to) => (to ? { to } : null))(digTo(f) || drumTo(f)); // 第2幕: 太鼓の 方・埋まった 品
   let tx, ty;
   if (S) {
     const d = Math.hypot(S.to.x + 0.5 - o.x, S.to.y + 0.5 - o.y) || 1, k = Math.min(1.7, d);

@@ -129,7 +129,7 @@ function farCanvas() {
   return (far = c);
 }
 // 高い 岩の 下（m.far15。動かない。地図の マスに あわせる）
-export function far2D(ctx, camX, camY, vw, vh) { const c = farCanvas(), ox = ((camX % 512) + 512) % 512, oy = ((camY % 512) + 512) % 512; ctx.imageSmoothingEnabled = true; for (let x = -ox; x < vw; x += 512) for (let y = -oy; y < 
+export function far2D(ctx, camX, camY, vw, vh) { const c = farCanvas(), ox = ((camX % 512) + 512) % 512, oy = ((camY % 512) + 512) % 512; ctx.imageSmoothingEnabled = true; for (let x = -ox; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y); ctx.imageSmoothingEnabled = false; }
 export const driftX = (f) => ((f.game?.sky?.now?.() ?? f.time) / 1000) * (f.map.drift?.v || 0);
 export function drift2D(f, ctx, camX, camY, vw, vh) {
   const c = farCanvas(), k = 1, off = ((driftX(f) * TS * k + camX * 0.8) % 512 + 512) % 512, oy = ((camY * 0.8) % 512 + 512) % 512;
@@ -142,9 +142,124 @@ export function drift2D(f, ctx, camX, camY, vw, vh) {
 }
 // ───── のぞきこむ 大きな 顔（画面の 上に かさねる 紙）─────
 export function updateFace(f, dt) {
-  const to = f.qs?.id && f.qs.face ? 1 : 0;
+  const dark = !!document.getElementById('curtain')?.classList.contains('on'); // 幕が 暗い 間は 出さない（黒い 画面に 顔だけ のこらない ように）
+  if (dark) f.faceK = 0;
+  const to = f.qs?.id && f.qs.face && !dark ? 1 : 0;
   f.faceK = Math.max(0, Math.min(1, (f.faceK || 0) + (to ? dt / 1300 : -dt / 900)));
   if (f.faceK <= 0) { f.faceEl?.remove(); f.faceEl = null; return; }
   const ui = document.getElementById('ui');
   if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'; ui.prepend(f.faceEl); }
   const W = ui.clientWidth, H = ui.clientHeight, r = Math.min(2, globalThis.devicePixelRatio || 1), c = f.faceEl;
+  if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
+  const g = c.getContext('2d'), k = f.faceK * f.faceK * (3 - 2 * f.faceK);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(r, 0, 0, r, 0, 0);
+  drawFace(g, W, H, k, f.time);
+}
+// ───── 遠くの けしき（役者 'far' が いる 間、画面の 上に 1まい絵。向き left … 白い 大きな 輪・right … 赤い 山と 青い 山）─────
+export function updateFar(f, dt) {
+  const a = f.actors?.get?.('far');
+  f.farK = Math.max(0, Math.min(1, (f.farK || 0) + (a ? dt / 1400 : -dt / 700)));
+  if (a) f.farDir = a.dir;
+  if (f.farK <= 0) { f.farEl?.remove(); f.farEl = null; return; }
+  const ui = document.getElementById('ui');
+  if (!f.farEl) {
+    const c = f.farEl = document.createElement('canvas'); c.width = 640; c.height = 300;
+    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
+    ui.prepend(c); drawFar(c.getContext('2d'), f.farDir);
+  }
+  f.farEl.style.opacity = String(f.farK);
+}
+function drawFar(g, dir) {
+  const W = 640, H = 300, sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#7cc4ec'); sky.addColorStop(0.7, '#cdeef4'); sky.addColorStop(1, '#eef6d8'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,0.8)'; for (const [x, y, r] of [[90, 60, 26], [124, 66, 18], [470, 40, 22], [500, 46, 28], [536, 52, 16]]) { g.beginPath(); g.ellipse(x, y, r * 1.7, r * 0.6, 0, 0, 7); g.fill(); }
+  const hill = (y, c, k) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 16) g.lineTo(x, y + Math.sin(x * 0.011 + k) * 12 + Math.sin(x * 0.027 + k * 2) * 5); g.lineTo(W, H); g.fill(); };
+  hill(214, '#a8ccc8', 1);
+  if (dir === 'left') { // 白い 大きな 輪（あばら骨みたいに ならぶ）
+    for (let i = 0; i < 6; i++) { const x = 170 + i * 58, r = 62 - Math.abs(i - 2.5) * 9; for (const [w, c] of [[13, '#8ea4a8'], [9, '#f2f4ec']]) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.ellipse(x, 226, r * 0.42, r * 1.5, 0, Math.PI * 1.04, Math.PI * 1.96); g.stroke(); } }
+  } else { // 赤い 山（けむり）と 青い 山（きらきら）が 背中合わせ
+    const mt = (x, w, h, a, b) => { g.fillStyle = a; g.beginPath(); g.moveTo(x - w, 230); g.lineTo(x - w * 0.16, 230 - h); g.lineTo(x + w * 0.16, 230 - h); g.lineTo(x + w, 230); g.fill(); g.fillStyle = b; g.beginPath(); g.moveTo(x + w * 0.02, 230 - h); g.lineTo(x + w * 0.16, 230 - h); g.lineTo(x + w, 230); g.lineTo(x + w * 0.3, 230); g.fill(); };
+    mt(400, 120, 150, '#5f9cd8', '#4a80bc'); g.fillStyle = '#f4fcff'; g.beginPath(); g.moveTo(352, 134); g.lineTo(381, 80); g.lineTo(419, 80); g.lineTo(446, 130); g.lineTo(424, 118); g.lineTo(402, 138); g.lineTo(380, 116); g.fill();
+    mt(262, 126, 144, '#c8604a', '#a24838'); g.strokeStyle = '#ffb04a'; g.lineWidth = 4; for (const d of [-10, 6]) { g.beginPath(); g.moveTo(262 + d, 90); g.lineTo(262 + d * 2.4, 128); g.lineTo(262 + d * 1.6, 160); g.stroke(); }
+    g.fillStyle = 'rgba(120,104,112,0.55)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.ellipse(262 - i * 13, 78 - i * 12, 13 + i * 5, 10 + i * 3, 0, 0, 7); g.fill(); }
+    g.fillStyle = '#ffffff'; for (const [x, y] of [[372, 104], [430, 98], [398, 92], [452, 150], [350, 160]]) { g.fillRect(x - 1, y - 5, 2, 10); g.fillRect(x - 5, y - 1, 10, 2); }
+  }
+  hill(236, '#8cc474', 2.2); hill(262, '#5ea24e', 4);
+}
+
+// ───── 首長の 体（m.drift の 地図の 1まい絵。地図の マスに あわせる）─────
+const U = 28; // 1マスの ドット
+let body = null;
+export function bodyCanvas(m) {
+  if (body?.m === m) return body.c;
+  const c = makeCanvas(m.w * U, m.h * U), g = c.getContext('2d'), rnd = (i) => { const v = Math.sin(i * 91.7 + 4.3) * 43758.5453; return v - Math.floor(v); };
+  // 体・しっぽ・首・頭の 形（かげの ふち → 肌）
+  const shape = (d) => {
+    g.beginPath(); g.ellipse(19 * U, 12.2 * U, Math.max(0.1, 17.5 + d) * U, Math.max(0.1, 9.1 + d) * U, 0, 0, 7);
+    g.moveTo(-U, (10.6 - d) * U); g.quadraticCurveTo(2 * U, (10.8 - d) * U, 5 * U, (8.6 - d) * U); g.lineTo(5 * U, (15.4 + d) * U); g.quadraticCurveTo(2 * U, (13.2 + d) * U, -U, (12.9 + d) * U); g.closePath();
+    g.moveTo(32 * U, (9.6 - d) * U); g.lineTo(38.2 * U, (9.7 - d) * U); g.quadraticCurveTo(38.6 * U, (6 - d) * U, 41 * U, (5.4 - d) * U); g.quadraticCurveTo((43.9 + d) * U, (5.4 - d) * U, (43.8 + d) * U, 8.4 * U); g.quadraticCurveTo((43.9 + d) * U, (13.2 + d) * U, 39.6 * U, (13.4 + d) * U); g.lineTo(32 * U, (15 + d) * U); g.closePath();
+  };
+  shape(0.12); g.fillStyle = '#16343c'; g.fill();
+  shape(0); const sk = g.createLinearGradient(0, 3 * U, 0, 22 * U); sk.addColorStop(0, '#5cb0b4'); sk.addColorStop(0.55, '#459aa6'); sk.addColorStop(1, '#2c7484'); g.fillStyle = sk; g.fill();
+  g.save(); shape(0); g.clip(); hideSkin(g, m, rnd); g.restore();
+  // 背中の 野原
+  const h2 = makeCanvas(m.w * U, m.h * U), h = h2.getContext('2d');
+  h.beginPath(); for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2, k = 1 + (Math.sin(a * 9 + 19) * 0.4 + Math.sin(a * 23) * 0.35 + Math.sin(a * 41) * 0.25) * 0.035; h.lineTo((19 + Math.cos(a) * 15.7 * k) * U, (11.5 + Math.sin(a) * 7.5 * k) * U); }
+  h.fillStyle = '#8ec85c'; h.fill(); h.save(); h.clip();
+  for (let i = 0; i < 2600; i++) { const x = rnd(i + 2000) * m.w * U, y = rnd(i + 5000) * m.h * U; h.fillStyle = ['#a6d86e', '#78b84c', '#9ad064', '#6cae48'][i & 3]; h.fillRect(x, y, 3, 5); if (i % 23 === 0) { h.fillStyle = ['#ffffff', '#ffd860', '#f49ab8'][i % 3]; h.fillRect(x + 4, y, 4, 4); h.fillStyle = '#f0a840'; h.fillRect(x + 5, y + 1, 2, 2); } }
+  // 昼寝の 草
+  const bd = m.bed15; if (bd) { h.fillStyle = '#c4c86c'; h.beginPath(); h.ellipse(bd.x * U, bd.y * U, 2.6 * U, 1.5 * U, 0, 0, 7); h.fill(); for (let i = 0; i < 90; i++) { const a = rnd(i + 9000) * 6.28, r = Math.sqrt(rnd(i + 9200)); h.strokeStyle = i % 2 ? '#a8a84e' : '#e0dc94'; h.lineWidth = 2; h.beginPath(); const x = bd.x * U + Math.cos(a) * r * 2.4 * U, y = bd.y * U + Math.sin(a) * r * 1.35 * U; h.moveTo(x, y); h.lineTo(x + 11, y + 3); h.stroke(); } }
+  h.restore(); lawnLight(h, rnd); g.drawImage(h2, 0, 0);
+  lawnEdge(g, rnd);
+  backFins(g);
+  body = { m, c };
+  return c;
+}
+// 肌: まだら（こい 丸の 中に うすい 丸）・うろこの 弧・首と しっぽの しわ・ふちの かげ（第151回 絵の 係。形の 中だけに かかれる）
+function hideSkin(g, m, rnd) {
+  const dot = (x, y, r, c, q = 0.76, a = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x * U, y * U, r * U, r * q * U, a, 0, 7); g.fill(); };
+  // 南の わきばら: おりかえしの かげと、下から うける 光
+  for (let i = 0; i < 60; i++) { const a = 0.15 + i / 59 * 2.84, x = 19 + Math.cos(a) * 17.1, y = 12.2 + Math.sin(a) * 8.75; dot(x, y, 0.62, 'rgba(22, 74, 86, 0.16)'); dot(x, y + 0.28, 0.24, 'rgba(120, 200, 190, 0.2)'); }
+  // まだら: 平らな こい 丸が 大小 まざる（第1幕の 首長の 体と おなじ）
+  const spot = (x, y, r, a) => { dot(x, y, r, 'rgba(30, 104, 120, 0.86)', 0.66, a); dot(x - r * 0.1, y - r * 0.1, r * 0.5, 'rgba(90, 172, 172, 0.5)', 0.6, a); };
+  for (let i = 0; i < 74; i++) { const a = i * 2.399, k = 0.9 + rnd(i + 140) * 0.1, t = Math.atan2(Math.sin(a) * 8.7, Math.cos(a) * 17); spot(19 + Math.cos(a) * 17 * k, 12.1 + Math.sin(a) * 8.75 * k, i % 4 === 0 ? 0.62 : 0.24 + rnd(i + 180) * 0.2, t + Math.PI / 2); }
+  for (const [x, y, r] of [[33.6, 12.7, 0.62], [35.4, 13, 0.44], [37, 12.7, 0.58], [38.6, 12.5, 0.4], [40, 11.7, 0.5], [34.6, 11.8, 0.28], [36.4, 11.6, 0.24], [38, 11.4, 0.22], [2.8, 12.4, 0.46], [1.4, 12.1, 0.32], [0.3, 11.9, 0.2]]) spot(x, y, r, 0);
+  // うろこ: 小さな 弧
+  g.lineCap = 'round'; for (let i = 0; i < 420; i++) { const x = rnd(i + 700) * m.w, y = rnd(i + 1200) * m.h, r = (0.16 + rnd(i + 1700) * 0.12) * U; g.strokeStyle = i % 3 ? 'rgba(20, 74, 88, 0.34)' : 'rgba(176, 230, 214, 0.3)'; g.lineWidth = 1.6; g.beginPath(); g.arc(x * U, y * U, r, 0.35, 2.8); g.stroke(); }
+  // 首と しっぽの しわ
+  const fold = (x, y, h, b) => { for (const [d, c, w] of [[0, 'rgba(18, 66, 80, 0.5)', 2.4], [3, 'rgba(176, 230, 214, 0.4)', 1.8]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x * U + d, (y - h) * U); g.quadraticCurveTo((x + b) * U + d, y * U, x * U + d, (y + h) * U); g.stroke(); } };
+  for (let i = 0; i < 9; i++) fold(33.4 + i * 0.86, 11.5 - Math.max(0, i - 6) * 0.4, 2.1, 0.5); for (let i = 0; i < 6; i++) fold(3.6 - i * 0.72, 11.7, 1.5 - i * 0.13, -0.4);
+}
+// 野原の 光と かげの むら・ふみ分けた 小道（首の つけねから 昼寝の 所へ）
+function lawnLight(h, rnd) {
+  h.save(); h.globalCompositeOperation = 'source-atop'; const soft = (x, y, rx, ry, c) => { h.save(); h.translate(x * U, y * U); h.scale(1, ry / rx); const q = h.createRadialGradient(0, 0, 0, 0, 0, rx * U); q.addColorStop(0, `rgba(${c})`); q.addColorStop(1, `rgba(${c.split(',').slice(0, 3).join()},0)`); h.fillStyle = q; h.beginPath(); h.arc(0, 0, rx * U, 0, 7); h.fill(); h.restore(); };
+  for (let i = 0; i < 16; i++) soft(5 + rnd(i + 60) * 28, 5.6 + rnd(i + 80) * 12, 2.2 + rnd(i + 100) * 2.6, 1 + rnd(i + 120) * 1.2, i % 2 ? '222,250,140,0.36' : '52,128,70,0.3'); soft(15, 8.6, 13, 4.2, '240,255,190,0.22');
+  for (let i = 0; i < 26; i++) { const t = i / 25; soft(33 - t * 14, 11.4 + Math.sin(t * Math.PI) * 1.2 + t * 4, 0.85, 0.5, '196,176,112,0.34'); }
+  h.restore();
+}
+// 野原の ふち: たれさがる 草・小さな 花・石（草の 上と 皮の さかい目）
+function lawnEdge(g, rnd) {
+  const E = (a) => { const k = 1 + (Math.sin(a * 9 + 19) * 0.4 + Math.sin(a * 23) * 0.35 + Math.sin(a * 41) * 0.25) * 0.035; return [(19 + Math.cos(a) * 15.7 * k) * U, (11.5 + Math.sin(a) * 7.5 * k) * U]; }, N = 230;
+  const leaf = (x, y, dx, dy, w, c) => { const nx = -dy, ny = dx, l = Math.hypot(dx, dy) || 1, a = nx / l * w, b = ny / l * w; for (const [o, col] of [[1.7, '#1d4a38'], [0, c]]) { g.fillStyle = col; g.beginPath(); g.moveTo(x - a - Math.sign(a) * o, y - b - Math.sign(b) * o); g.quadraticCurveTo(x + dx * 0.6 - a * 0.7, y + dy * 0.6 - b * 0.7, x + dx + dx / l * o, y + dy + dy / l * o); g.quadraticCurveTo(x + dx * 0.6 + a * 0.7, y + dy * 0.6 + b * 0.7, x + a + Math.sign(a) * o, y + b + Math.sign(b) * o); g.fill(); } };
+  const L = []; for (let i = 0; i < N; i++) L.push([i / N * Math.PI * 2 + rnd(i + 20) * 0.02, i]); L.sort((p, q) => Math.sin(p[0]) - Math.sin(q[0]));
+  for (const [a, i] of L) { const [x, y] = E(a), s = Math.sin(a), k = 8 + rnd(i + 300) * 9; leaf(x, y, Math.cos(a) * k * 0.9 + (rnd(i + 500) - 0.5) * 7, s > -0.2 ? 4 + s * k * 0.9 : -k * 0.75, 2.3 + rnd(i + 700) * 1.3, ['#6cb048', '#8ecc58', '#5a9e44', '#a4d868'][i & 3]); }
+  for (let i = 0; i < 34; i++) { const a = i / 34 * Math.PI * 2 + rnd(i + 30) * 0.12, [x0, y0] = E(a), x = x0 - Math.cos(a) * (6 + rnd(i + 5) * 16), y = y0 - Math.sin(a) * (5 + rnd(i + 5) * 12); if (i % 5 === 4) { for (const [r, c] of [[6, '#3c4a4c'], [4.8, '#9aa4a0'], [2.4, '#c8d0c8']]) { g.fillStyle = c; g.beginPath(); g.ellipse(x - (r < 3 ? 1.4 : 0), y - (r < 3 ? 1.2 : 0), r, r * 0.72, 0, 0, 7); g.fill(); } continue; } const c = ['#ffffff', '#ffd860', '#f49ab8', '#c8a4f0'][i & 3]; g.fillStyle = c; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + Math.cos(k * 1.257) * 3.2, y + Math.sin(k * 1.257) * 3, 2.3, 0, 7); g.fill(); } g.fillStyle = '#e8982c'; g.beginPath(); g.arc(x, y, 1.8, 0, 7); g.fill(); }
+}
+// 背びれ: 葉の 形の さんご色（首の 北の ふち・しっぽの まん中）。第1幕の 首長と おなじ 形
+function backFins(g) {
+  const fin = (x, y, w, h, a) => { g.save(); g.translate(x, y); g.rotate(a); const path = (k) => { g.beginPath(); g.moveTo(-w * k, 3 * k); g.quadraticCurveTo(-w * 0.72 * k, -h * 0.66 * k, w * 0.44 * k, -h * k); g.quadraticCurveTo(w * 1.1 * k, -h * 0.4 * k, w * 0.8 * k, 3 * k); g.closePath(); }; path(1.14); g.fillStyle = '#5c2420'; g.fill(); path(1); g.fillStyle = '#e0684e'; g.fill(); path(0.6); g.fillStyle = '#f49070'; g.fill(); g.restore(); };
+  for (let i = 0; i < 8; i++) fin((34 + i * 0.8) * U, (9.72 + (i > 4 ? -(i - 4) * 0.52 : 0)) * U, 11.5 - i * 0.3, 25 - Math.abs(i - 2) * 1.4, i > 4 ? -0.3 : 0.06); for (let i = 0; i < 6; i++) fin((2.8 - i * 0.74) * U, (11.3 + i * 0.06) * U, 8.4 - i * 0.7, 17 - i * 1.6, -0.1);
+}
+export const HIDDEN15 = new Set([T.VOID, T.C15BX_HIDE, T.C15BX_HIDE_EDGE, T.C15A_GRASS, T.C15A_FLOWER, T.C15BX_FLAT, T.C15B_PERCH]); // 流れる 地図で、絵を かかない マス
+// 2.5D: 首長の 体の 1まい板と、下を 流れる けしき（far … 高い 岩の 下は 動かない）
+export class Drift3D {
+  constructor(THREE) { this.THREE = THREE; }
+  build(f, group, materials) {
+    this.tex = null; const m = f.map, { THREE } = this; if (!m.drift && !m.far15) return;
+    const tx = (c, rep) => { const x = new THREE.CanvasTexture(c); x.magFilter = x.minFilter = 1006; x.generateMipmaps = false; x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = 1000; return x; };
+    const plane = (x0, z0, x1, z1, y, map, u, transparent) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex([0, 1, 2, 0, 2, 3]); const mat = new THREE.MeshBasicMaterial({ map, transparent, alphaTest: transparent ? 0.02 : 0, depthWrite: !transparent, fog: !transparent }), me = new THREE.Mesh(g, mat); me.renderOrder = transparent ? 0 : -2; group.add(me); materials.push(mat); return me; };
+    const R = 60, S = 32, y = -3.4; this.tex = tx(farCanvas(), true);
+    plane(-R, -R, m.w + R, m.h + R, y, this.tex, [0, (m.h + 2 * R) / S, 0, 0, (m.w + 2 * R) / S, 0, (m.w + 2 * R) / S, (m.h + 2 * R) / S], false);
+    if (m.drift) plane(0, 0, m.w, m.h, 0.004, tx(bodyCanvas(m)), [0, 1, 0, 0, 1, 0, 1, 1], true);
+  }
+  update(f) { if (this.tex && f.map.drift) this.tex.offset.x = (driftX(f) / 32) % 1; }
+}

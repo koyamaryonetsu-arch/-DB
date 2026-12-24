@@ -35,7 +35,7 @@ export class ClockBadge {
     const phase = phaseOf(frac);
     // 夜に なった・夜が 明けた（フィールドに いる ときだけ 知らせる）
     if (this.last.phase && phase !== this.last.phase && g.state === 'field' && !g.busy && g.field.map?.kind === 'field') {
-      if (phase === 'night') toast('日がしずんだ…\n夜の魔物が動き出した！');
+      if (phase === 'night' && !g.field?.map?.drift) toast('日がしずんだ…\n夜の魔物が動き出した！');
       else if (this.last.phase === 'night') toast('夜が明けてきた！');
     }
     this.last.phase = phase;
