@@ -25,6 +25,8 @@ const arc = (a, b, u, h) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - sin(u * 
 const speed = (x, px, py, dx, dy, n, a, c = '#ffffff') => { for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 9; line(x, `M${px - dy * o - dx * 18} ${py + dx * o - dy * 18}L${px - dy * o - dx * (40 + (i % 2) * 14)} ${py + dx * o - dy * (40 + (i % 2) * 14)}`, c, 1.8, a); } };
 const stars = (x, t, a0, cx, cy, n = 5, r = 24) => { const v = seg(t, a0, a0 + 520); if (v > 0 && v < 1) for (let i = 0; i < n; i++) { const b = i / n * TAU + v * 3; P(x, 'bigstar', cx + cos(b) * r, cy + sin(b) * r * 0.36, 11, { a: 1 - v, c: '#ffe06a', r: v * 5 }); } };
 
+// 次の 幕の 技（skfx-m6.js）も つかう 小さい 道具
+export const KIT = { fin, imp, mark, heal, pop, from, BR, Q, arc, speed, stars };
 export const M5 = {
   // ───────────── はじけマメ ─────────────
   // さやが ぱんっ。4つの 豆が 次々と ぴょーん
