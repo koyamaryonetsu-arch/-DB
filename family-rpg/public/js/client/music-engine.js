@@ -982,6 +982,8 @@ export class MusicEngine {
     else rel = t + Math.max(a + 0.012, dur * (gate ?? P.gate ?? 0.92));
     const stopAt = rel + P.r * 2.6 + 0.02;
     const g = ctx.createGain();
+    // GainNode は はじめ 1 なので、t に なる 前の 1サンプルが もれて「プチッ」と 鳴る ことが ある。先に 0 に して おく（第146回 F班）
+    g.gain.value = 0;
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(peak, t + a);
     g.gain.setTargetAtTime(peak * P.s, t + a, Math.max(0.005, P.d / 3));
@@ -1078,6 +1080,7 @@ export class MusicEngine {
     const light = this.quality === 'light';
     const env = (src, peak, dec, attack = 0.001) => {
       const g = ctx.createGain();
+      g.gain.value = 0;
       g.gain.setValueAtTime(0, t);
       g.gain.linearRampToValueAtTime(peak, t + attack);
       g.gain.exponentialRampToValueAtTime(0.0008, t + dec);
@@ -1115,6 +1118,7 @@ export class MusicEngine {
       case 'p': {
         const src = this.noise(t, 0.2, { type: 'bandpass', f: 1300, q: 1.4 });
         const g = ctx.createGain();
+        g.gain.value = 0;
         g.gain.setValueAtTime(0, t);
         for (const k of [0, 0.011, 0.022]) {
           g.gain.setValueAtTime(vel * 0.8, t + k);
@@ -1149,6 +1153,7 @@ export class MusicEngine {
     o.frequency.value = f;
     const g = ctx.createGain();
     const len = Math.max(0.05, dur * 0.92);
+    g.gain.value = 0;
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vol, t + 0.01);
     g.gain.setTargetAtTime(vol * (wave === 'triangle' ? 0.8 : 0.55), t + 0.02, 0.08);
