@@ -151,6 +151,9 @@ test('地図: どこも 歩いて 行ける（宝箱・人・発見帳・しら�
   const shut = reach(M3, [V[2].arrive], hasOf([...BASE, ...UP15(C15A.mid)]));
   assert.ok(nextTo(shut, M3, V[2].drum) && !seenAt(shut, M3, V[2].stand));
   const c3 = reach(M3, [V[2].arrive], all); chest(c3, M3); assert.ok(seenAt(c3, M3, V[2].stand));
+  // てっぺんの 階の 休める 所（真珠と 手前の 湯だまり）は、ふたが 開く 前から さわれて、目じるしが ある
+  const rest = M3.actions.filter((q) => q.script === 'c15a_rest3');
+  assert.ok(rest.length === 6 && M3.npcs.filter((n) => n.sprite === 'c15ax_yu' && n.deco).length === 3 && rest.some((q) => seenAt(shut, M3, q)));
   // 出入り口の 行き先に 立てる
   for (const id of C15A_MAP_IDS) for (const w of MAPS[id].warps) { const m = MAPS[w.to.map]; assert.ok(!isBlocked(m, Math.floor(w.to.x), Math.floor(w.to.y), all), `${id} → ${w.to.map}`); }
   // 野営地が 育つ（テント → 大きな テント → 小屋）

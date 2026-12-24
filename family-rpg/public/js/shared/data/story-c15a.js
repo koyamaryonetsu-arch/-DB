@@ -681,6 +681,7 @@ const bigDrumSteps = (x) => {
     ...mark(C15A_MARK.lid), ['sfx', 'door'], ['shake'],
     ...N('ごごご…。\nふたがころんと横へ転がった！'),
     ...N('{buddy}が得意そうに鼻を上げた。'),
+    ...S(NO, 'その真珠、湯気が出てるぞ。\n…登る前に、足を温めていくか？'),
   ];
   const ask = (n, ok) => ['choice', ['一つ目は？', '二つ目は？', '三つ目は？'][n], ['ドン（大きく）', 'ドコ（小さく、二つ）'], [0, 1].map((k) => { const good = ok && k === [0, 1, 0][n]; return n < 2 ? [['sfx', k ? 'c15_doko' : 'c15_don'], ask(n + 1, good)] : good ? open : again; })];
   return [...N('ふたの前の太鼓だ。\nたたく棒が一本ささっている。'), ['choice', 'たたく？', ['たたく', 'やめる'], [[ask(0, true)], []]]];
