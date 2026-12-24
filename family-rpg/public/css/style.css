@@ -1304,6 +1304,10 @@ img[src$="#hero"] { image-rendering: auto !important; }
 
 /* はなしている あいだは スティックと ボタンを しまう（がめんの どこを タップしても すすむ） */
 body.talking #touch { display: none; }
+/* 文の ない 静かな 場面（役者 hush17。第159回）: ボタン・目標・地図も しまう */
+#hud, #touch { transition: opacity 0.5s; }
+body.hush17 #hud, body.hush17 #touch { opacity: 0; pointer-events: none; }
+body.hush17 #hud > *, body.hush17 #touch * { pointer-events: none; }
 .talk-catcher { position: absolute; inset: 0; background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {

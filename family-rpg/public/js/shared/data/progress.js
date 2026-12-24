@@ -28,6 +28,7 @@ import { C16C_END_OBJ } from '../maps/c16c-flags.js';
 import { C16A_OBJ } from './story-c16a.js';
 import { C16D_OBJ } from './c16d-objective.js';
 import { C17A_OBJ } from './c17a-objective.js'; // 第159回
+import { C17B_OBJ } from './c17b-objective.js';
 // 第125回 A班: 国が ふえた 時の 前の 国の 目標の 文（data/c13-kingdoms.js）
 import { kingdomsStaleObjective } from './c13-kingdoms.js';
 
@@ -93,7 +94,7 @@ export function objectiveFromFlags(c) {
 }
 
 // 第158回: 第5部の 幕の さいごの 文「…（続きはアップデートで！）」は、前の 幕を 開けて いた 時の 物。つぎの 幕が 開いたら、つぎの 目標へ（文が 今の 表に あっても なおす。第4部までの 文には さわらない）
-const PART5_END = new Set([C15A_END_OBJ, C15B_END_OBJ, C15C_END_OBJ, C15D_END_OBJ, C16A_OBJ.act1, C16B_END_OBJ, C16C_END_OBJ, C16D_OBJ.act4, C17A_OBJ.act1]);
+const PART5_END = new Set([C15A_END_OBJ, C15B_END_OBJ, C15C_END_OBJ, C15D_END_OBJ, C16A_OBJ.act1, C16B_END_OBJ, C16C_END_OBJ, C16D_OBJ.act4, C17A_OBJ.act1, C17B_OBJ.act2]);
 const part5Stale = (c) => PART5_END.has(c.objective) && objectiveFromFlags(c) !== c.objective;
 
 // 目標が ない・今の 版に ない 文 なら、すすみぐあいから なおす（なおしたら true）

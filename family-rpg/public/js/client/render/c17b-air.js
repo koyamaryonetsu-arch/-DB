@@ -1,0 +1,69 @@
+// 第5部 第3章 第2幕（第159回 物語の 係）: 光と 空。field.js の drawWeather から、2D と 2.5D で おなじ 物を 上に かさねる
+//   ・ゆりかごの 間（map.cradles17）… くらい 間。ゆりかごの 灯り（ご先祖当ての あと、1023ぜんぶ）・一番 奥の 1024番の 小さな 灯り。役者 dark17（まっ暗）・lit17（足もとの 灯りが 奥へ 走る）・bed17（1024番が ともる）
+//   ・船の 庭（map.sky17: [南の y, 北の y]）… 北へ 行くと、うその 夜空と 二つの 月が 見える。役者 white17 で、空だけが 白く なる
+//   ・昔の 海岸（map.past17）… 青い うすい 色・はしが けむる
+//   ・鉄の 森 … 役者 open17（天井が われて 明るい）・white17（白い 空の 大きな 絵）。第2幕の あとは、上から 白い 光（maps/c17b-names.js の white17。ほかの 土地は 第3幕の 旗が 開いて いる 時だけ）
+// 点めつは しない（どれも ゆっくり 変わる）。白は まぶしすぎない ように 少し 灰色・あたたかい 白
+import { makeCanvas } from './pixel.js';
+import { hash2 } from '../../shared/rng.js';
+import { CRADLES17B, HALL_POS17B as P0 } from '../../shared/maps/c17b-rows.js';
+import { C17B } from '../../shared/maps/c17b-flags.js';
+import { white17 } from '../../shared/maps/c17b-names.js';
+
+const WHITE = '236,238,234', TAU = Math.PI * 2, clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => { const u = clamp(v); return u * u * (3 - 2 * u); };
+const arts = new Map();
+const pool = (c) => { if (!arts.has(c)) { const a = makeCanvas(64, 64), g = a.getContext('2d'), z = g.createRadialGradient(32, 32, 1, 32, 32, 32); z.addColorStop(0, `rgba(${c},1)`); z.addColorStop(0.4, `rgba(${c},0.5)`); z.addColorStop(1, `rgba(${c},0)`); g.fillStyle = z; g.fillRect(0, 0, 64, 64); arts.set(c, a); } return arts.get(c); };
+// 役者が 出てからの 時間（びょう）。いない 時は -1
+function since(f, id) { const m = (f.b17 ||= new Map()); if (!f.actors?.has?.(id)) { m.delete(id); return -1; } if (!m.has(id)) m.set(id, f.time); return (f.time - m.get(id)) / 1000; }
+// 灯りが 走る 道: 通り道の かどを むすぶ 線の 上に、2.6マスごと
+const WAY = (() => { const R = [...P0.run].reverse(), l = []; let n = 0; for (let i = 1; i < R.length; i++) { const a = R[i - 1], b = R[i], L = Math.hypot(b.x - a.x, b.y - a.y); for (let d = n; d < L; d += 2.6) l.push({ x: a.x + 0.5 + ((b.x - a.x) * d) / L, y: a.y + 0.5 + ((b.y - a.y) * d) / L, d: 0 }); n = 0; } let s = 0; l.forEach((q, i) => { if (i) s += Math.hypot(q.x - l[i - 1].x, q.y - l[i - 1].y); q.d = s; }); return l; })();
+
+function hall(f, g, P, W, H) {
+  const dark = since(f, 'dark17'), lit = since(f, 'lit17'), bed = since(f, 'bed17'), on = f.hasFlag(C17B.guess), last = f.hasFlag(C17B.last), open = f.hasFlag(C17B.found) || lit >= 0, q = f.skyFx?.quality ?? 1;
+  const A = dark < 0 ? 0.36 : lit < 0 ? 0.93 : 0.93 - 0.57 * ease(lit / 2.6), me = P(f.me.x, f.me.y - 0.5), z = g.createRadialGradient(me.x, me.y, me.k * 0.6, me.x, me.y, me.k * 5); z.addColorStop(0, `rgba(8,16,24,${(A * 0.45).toFixed(3)})`); z.addColorStop(1, `rgba(8,16,24,${A.toFixed(3)})`); g.fillStyle = z; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  const spot = (x, y, r, a, c) => { const p = P(x, y), s = r * p.k; if (p.x + s < 0 || p.x - s > W || p.y + s < 0 || p.y - s > H) return; g.globalAlpha = a; g.drawImage(pool(c), p.x - s, p.y - s * 0.62, s * 2, s * 1.24); };
+  if (open) for (const w of WAY) { const a = lit < 0 ? 1 : clamp((lit * 26 - w.d + 3) / 4); if (a > 0) spot(w.x, w.y, 2, 0.32 * a, '255,190,110'); }
+  if (on) { let n = 0; const max = Math.round(170 * (0.5 + q * 0.5)); for (const c of CRADLES17B) { if (Math.abs(c.x - f.me.x) > 22 || Math.abs(c.y - f.me.y) > 20) continue; if (++n > max) break; spot(c.x + 0.5, c.y + 0.4, 1.3, 0.5 + 0.05 * Math.sin(f.time / 900 + c.x * 1.7 + c.y), '255,196,110'); spot(c.x + 0.5, c.y + 0.55, 0.34, 0.95, '255,236,190'); } }
+  const b = bed >= 0 ? ease(bed / 2.4) : last ? 1 : 0; if (b > 0) spot(P0.last.x + 0.5, P0.last.y + 0.2, 1.4 + b * 1.6, b * 0.62, '255,216,140');
+}
+
+// ───── 庭の うその 空 ─────
+const SW = 256, SH = 104, Z = 3, skies = {};
+function skyArt() {
+  if (skies.night) return skies.night; const c = (skies.night = makeCanvas(SW * Z, SH * Z)), x = c.getContext('2d'); x.scale(Z, Z);
+  const g = x.createLinearGradient(0, 0, 0, SH); for (const [a, k] of [[0, '#120f3c'], [0.4, '#2a2468'], [0.72, '#5c4494'], [0.9, '#9a74b8'], [1, '#c8a4cc']]) g.addColorStop(a, k); x.fillStyle = g; x.fillRect(0, 0, SW, SH);
+  for (let i = 0; i < 150; i++) { const a = hash2(i, 1, 1702) * SW, b = hash2(i, 2, 1702) ** 1.3 * SH * 0.86, r = hash2(i, 3, 1702); x.fillStyle = `rgba(255,${240 - r * 30 | 0},${230 - r * 20 | 0},${(0.35 + r * 0.6).toFixed(2)})`; x.beginPath(); x.arc(a, b, 0.3 + r * 0.5, 0, TAU); x.fill(); }
+  for (const [a, b, r, k, l] of [[84, 34, 13, '#f8e8c8', '#e0c498'], [164, 26, 8, '#c8dcf4', '#98b4dc']]) { const h = x.createRadialGradient(a, b, r * 0.7, a, b, r * 3); h.addColorStop(0, 'rgba(255,240,220,0.4)'); h.addColorStop(1, 'rgba(255,240,220,0)'); x.fillStyle = h; x.fillRect(a - 60, b - 60, 120, 120); x.fillStyle = k; x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); x.save(); x.clip(); x.fillStyle = l; for (const [u, v, w] of [[-0.35, 0.1, 0.26], [0.3, -0.35, 0.2], [0.2, 0.45, 0.3]]) { x.beginPath(); x.arc(a + u * r, b + v * r, w * r, 0, TAU); x.fill(); } x.restore(); }
+  hills(x, ['#6c549c', '#4c4484', '#343468']); return c;
+}
+function whiteArt() { if (skies.white) return skies.white; const c = (skies.white = makeCanvas(SW * Z, SH * Z)), x = c.getContext('2d'); x.scale(Z, Z); x.fillStyle = `rgb(${WHITE})`; x.fillRect(0, 0, SW, SH); hills(x, ['#d4d8d8', '#bcc4c8', '#9ca8b0']); return c; }
+// はるかな 草の 丘。下は とけて 消える
+function hills(x, C) { C.forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.moveTo(-4, SH); for (let a = -4; a <= SW + 4; a += 2) x.lineTo(a, SH - 18 + i * 5 - Math.sin(a / (23 - i * 4) + i * 2) * 3 - Math.sin(a / 51 + i) * 4); x.lineTo(SW + 4, SH); x.fill(); }); x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, SH - 9, 0, SH); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, SH - 9, SW, 10); }
+function strip(f, g, P, W, H, k, art, a, low) { // 空の 帯: 画面の 上から おりて くる。人の 頭には かからない
+  const s = Math.max(W / 236, (H * low) / SH), w = SW * s, h = SH * s, y = Math.min(0, P(f.me.x, f.me.y).y - 34 - h) - (1 - k) * h; g.globalAlpha = a; g.drawImage(art, (W - w) / 2, y, w, h);
+}
+function yard(f, g, P, W, H) {
+  const [a, b] = f.map.sky17, k = ease((a - f.me.y) / (a - b)), w = since(f, 'white17'), u = ease(w / 3.2); g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1; g.fillStyle = `rgba(52,36,104,${(0.2 * (1 - u)).toFixed(3)})`; g.fillRect(0, 0, W, H); if (u > 0) { g.fillStyle = `rgba(${WHITE},${(0.13 * u).toFixed(3)})`; g.fillRect(0, 0, W, H); }
+  if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5); strip(f, g, P, W, H, k, skyArt(), al, low); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low);
+}
+function past(g, W, H) { g.fillStyle = 'rgba(96,128,176,0.16)'; g.fillRect(0, 0, W, H); const r = Math.hypot(W, H) / 2, z = g.createRadialGradient(W / 2, H / 2, r * 0.5, W / 2, H / 2, r); z.addColorStop(0, 'rgba(16,24,48,0)'); z.addColorStop(1, 'rgba(16,24,48,0.72)'); g.fillStyle = z; g.fillRect(0, 0, W, H); }
+
+// ───── 白い 空 ─────
+// 大きな 絵: 画面の 上 7わりが 白い 空（雲も 鳥も お日様も ない）。下に 森の 天井の われめの ふちと、葉の 頭
+function bigWhite(g, W, H, t) {
+  const u = ease(t / 1.8), h = H * 0.72; g.globalAlpha = u; g.fillStyle = `rgb(${WHITE})`; g.fillRect(0, 0, W, h);
+  const s = Math.max(W / 220, 1), n = Math.ceil(W / (9 * s)) + 2; for (const [i, c, dy, r] of [[0, '#c4ccc8', -13, 8], [1, '#9caca4', -5, 9], [2, '#74887c', 5, 10]]) { g.fillStyle = c; g.beginPath(); for (let a = -1; a < n; a++) { const v = hash2(a, i, 1717), x = (a * 9 + v * 5 + i * 3) * s, y = h + (dy + v * 6) * s; g.moveTo(x + r * s, y); g.arc(x, y, r * s, 0, TAU); } g.rect(0, h + dy * s, W, 30 * s); g.fill(); }
+  const m = g.createLinearGradient(0, h + 18 * s, 0, h + 60 * s); m.addColorStop(0, 'rgba(116,136,124,1)'); m.addColorStop(1, 'rgba(116,136,124,0)'); g.fillStyle = m; g.fillRect(0, h + 18 * s, W, 44 * s);
+}
+function veil(g, W, H, a) { if (a < 0.005) return; g.globalAlpha = 1; const z = g.createLinearGradient(0, 0, 0, H); z.addColorStop(0, `rgba(${WHITE},${Math.min(0.85, a * 3.2).toFixed(3)})`); z.addColorStop(0.32, `rgba(${WHITE},${(a * 1.1).toFixed(3)})`); z.addColorStop(1, `rgba(${WHITE},${(a * 0.6).toFixed(3)})`); g.fillStyle = z; g.fillRect(0, 0, W, H); }
+
+export function drawB17(f, g, P) {
+  const m = f.map; if (!m) return; const hush = !!f.actors?.has?.('hush17'); if (hush !== !!f.hush17) { f.hush17 = hush; document.body.classList.toggle('hush17', hush); } // 文の ない 場面: ボタンや 目標を しまう（css の body.hush17）
+  const o = since(f, 'open17'), w = since(f, 'white17'), sky = white17(m, (k) => f.hasFlag(k)); if (!m.cradles17 && !m.sky17 && !m.past17 && !sky && o < 0 && w < 0) return;
+  const W = f.vw, H = f.vh, was = g.imageSmoothingEnabled, al = g.globalAlpha, op = g.globalCompositeOperation; g.imageSmoothingEnabled = true;
+  if (m.cradles17) hall(f, g, P, W, H); else if (m.sky17) yard(f, g, P, W, H); else if (m.past17) past(g, W, H);
+  else { veil(g, W, H, sky ? 0.16 : o < 0 ? 0 : 0.16 * ease(o / 2.4)); if (w >= 0) bigWhite(g, W, H, w); }
+  g.globalAlpha = al; g.globalCompositeOperation = op; g.imageSmoothingEnabled = was;
+}

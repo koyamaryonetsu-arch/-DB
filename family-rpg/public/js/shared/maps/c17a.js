@@ -2,6 +2,7 @@
 //   星の 穴の 底の とびら（c16d_4）→ 鉄の森 c17a_iron（広場・毛布くばり・ピカピカン・海への 割れ目）→ 卵番の 部屋 c17a_room（第2幕は 奥の 戸の 向こうから）
 import { SHOPS } from '../data/shops.js';
 import { C15A_SHOP_TOOLS } from '../data/items-c15a.js';
+import { C17A_SHOP_ADD } from '../data/items-c17a.js';
 import { SEA_PLACES } from './ch2.js';
 import { npc, tableOr, after, warp, trig, act, gate, near, base, chests, add } from './c16-kit.js';
 import { C16D_MAP } from './c16d-flags.js';
@@ -14,8 +15,8 @@ import { landName } from '../land-names.js';
 
 export const C17A_CHESTS = { c17a_b1: { item: 'star_shard', n: 18 }, c17a_b2: { item: 'land_shard', n: 20 }, c17a_b3: { gold: 38000 }, c17a_b4: { item: 'silver_shard', n: 22 }, c17a_b5: { item: 'star_sand', n: 20 } };
 if (!SHOPS[C17A_SHOP]) {
-  // ランク24の 品は 戦いと 品の 係が ここへ 足す（今は 道具だけ）
-  SHOPS[C17A_SHOP] = { name: '森の店', kind: 'general', keeper: '店番のロボット', hello: 'いらっしゃ…すう。\n…お買い得、です。…むにゃ。', items: [...C15A_SHOP_TOOLS] };
+  // ランク24の 品（items-c17a.js）と 道具
+  SHOPS[C17A_SHOP] = { name: '森の店', kind: 'general', keeper: '店番のロボット', hello: 'いらっしゃ…すう。\n…お買い得、です。…むにゃ。', items: [...C17A_SHOP_ADD, ...C15A_SHOP_TOOLS] };
   hideC17a(SHOPS, { [C17A_SHOP]: 1 });
 }
 const LEG = {

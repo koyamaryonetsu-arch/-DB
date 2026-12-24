@@ -7,6 +7,8 @@ import { PART5_C16D_OPEN } from '../maps/c16d-flags.js';
 import { C16D_OBJ_ALL, objective16d } from './c16d-objective.js';
 import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { C17A_OBJ_ALL } from './c17a-objective.js';
+import { PART5_C17B_OPEN } from '../maps/c17b-flags.js';
+import { C17B_OBJ_ALL } from './c17b-objective.js';
 import { C16B_MARK } from '../maps/c16b-names.js';
 import { C16C_MARK } from '../maps/c16c-names.js';
 
@@ -46,5 +48,5 @@ export const objective16c = (has) => (!has(C16C.act3) ? own16c(has) : has(C16B.a
 export const objective16 = (has) => (has(C16B.start) ? objective16b(has) : has(C16C.start) ? objective16c(has) : C16BC_GO);
 // 家族が 分かれて いる 時: リーダーの いる 山の 目標を 出す（となりの 山で 家族が 進めても、読んで いる 目標が 入れかわらない）
 export const objectiveAt = (map, other) => (map?.startsWith('c16b_') ? objective16b : map?.startsWith('c16c_') ? objective16c : other);
-export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : [])])];
+export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : []), ...(PART5_C17B_OPEN ? C17B_OBJ_ALL : [])])];
 export const CH16BC_PROGRESS = CH16BC_TEXTS.map((t) => [(c) => !!c.flags?.[C16B_NEED] && objective16((f) => !!c.flags[f]) === t, t]);

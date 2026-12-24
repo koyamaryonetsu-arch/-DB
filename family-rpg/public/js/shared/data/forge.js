@@ -26,6 +26,8 @@ import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js';
 import { movedForgeRecipes } from './alchemy-move.js';
 // 第157回: 合わせの品（第5部 第2章 第2幕・第3幕）
 import { C16BC_RECIPES } from './items-c16bc.js';
+import { C17C_RECIPES } from './items-c17c.js'; // 第159回: 第3章の 合わせの品
+import { PART5_C17C_OPEN } from '../maps/c17c-flags.js';
 import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
 
@@ -64,6 +66,7 @@ export const RECIPES = [
 RECIPES.push(...movedForgeRecipes(new Set(RECIPES.map((r) => r.id))));
 // 両方の 幕が 開いて いる 時だけ（閉じて いる 間は「まだ 作れない 物」の 数にも 入れない）
 if (PART5_C16B_OPEN && PART5_C16C_OPEN) RECIPES.push(...C16BC_RECIPES);
+if (PART5_C17C_OPEN) RECIPES.push(...C17C_RECIPES);
 
 export function recipeOf(id) {
   return RECIPES.find((r) => r.id === id) || null;

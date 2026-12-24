@@ -8,6 +8,7 @@ import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { SCRIPTS, STORY_STEPS } from '../public/js/shared/data/story.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { PART5_C17A_OPEN, C17A, C17A_LINE, C17A_MAP, C17A_MAP_IDS, C17A_NEED, C17A_BATTLE } from '../public/js/shared/maps/c17a-flags.js';
+import { C17B_MAP_IDS } from '../public/js/shared/maps/c17b-flags.js';
 import { C16D, C16D_LINE, C16D_MAP } from '../public/js/shared/maps/c16d-flags.js';
 import { C17A_MARK, C17A_ROBOS, C17A_CHEST_IDS, C17A_SHOP, roboArt17 } from '../public/js/shared/maps/c17a-names.js';
 import { TE, TE_OLD } from '../public/js/shared/maps/c17a-tiles.js';
@@ -28,7 +29,7 @@ const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').spl
 test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ルーラも ない・とびらは 前の まま', () => {
   assert.equal(PART5_C17A_OPEN, false); assert.equal(C17A_NEED, C16D.act4); assert.equal(C17A_LINE.at(-1), 'c17_act1');
   const shut = c17aScripts(false); for (const k of Object.keys(shut)) { for (const flag of [() => true, (f) => f === C17A_NEED]) assert.deepEqual(shut[k]({ flag, c: {} }), [], k); assert.ok(SCRIPTS[k], k); }
-  const mine = new Set(C17A_MAP_IDS); for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(!m.warps.some((w) => mine.has(w.to?.map)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => t.id.startsWith('c17a_')) && !(m.actions || []).some((a) => a.script.startsWith('c17a_')) && !m.gates.some((g) => String(g.flag).startsWith('c17')), m.id); }
+  const mine = new Set([...C17A_MAP_IDS, ...C17B_MAP_IDS]); // 第2幕の 地図から もどる 道は ある（第2幕の 地図へ 入る 道は ない。c17b-a.test.js） for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(!m.warps.some((w) => mine.has(w.to?.map)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => t.id.startsWith('c17a_')) && !(m.actions || []).some((a) => a.script.startsWith('c17a_')) && !m.gates.some((g) => String(g.flag).startsWith('c17')), m.id); }
   assert.ok(!C17A_LINE.some((f) => STORY_STEPS.includes(f))); assert.equal(objective16d((f) => C16D_LINE.includes(f)), C16D_OBJ.act4, '閉じて いる 間は 前の 目標の まま');
   assert.ok(!Object.keys(SHOPS).includes(C17A_SHOP)); assert.ok(!Object.keys(ruraPlaceTable()).includes(IRON)); assert.equal(MAPS[C16D_MAP.door].actions.filter((a) => a.script === 'c16d_x_door').length, 3);
   for (const id of Object.keys(C17A_AFTER)) { const t = JSON.stringify(SCRIPTS[id]({ flag: () => true, c: { quests: {}, flags: {} }, night: false }) || []); assert.ok(!t.includes(JSON.stringify(C17A_AFTER[id]()[0][2])), `${id} は 前の まま`); }

@@ -39,6 +39,8 @@ import { ITEMS_C15D } from '../public/js/shared/data/items-c15d.js'; // 第154�
 import { ITEMS_C16A } from '../public/js/shared/data/items-c16a.js'; // 第156回 第4幕の 品
 import { ITEMS_C16BC } from '../public/js/shared/data/items-c16bc.js'; // 第157回 第2章 第2幕・第3幕の 品
 import { ITEMS_C16D } from '../public/js/shared/data/items-c16d.js'; // 第158回 第2章 第4幕の 品
+import { ITEMS_C17A } from '../public/js/shared/data/items-c17a.js'; // 第159回 第3章 第1幕の 品
+import { ITEMS_C17C } from '../public/js/shared/data/items-c17c.js'; // 第159回 第3章 第3幕の 品
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 import { C7I_K } from '../public/js/shared/data/items-c7i.js';
@@ -621,7 +623,7 @@ test('ボスの 品・時を越える手紙の ごほうび: 一番 強い お�
   const sum = (id) => Object.values(ITEMS[id].bonus).reduce((s, v) => s + v, 0);
   assert.ok(sum('c8j_ruby_charm') > sum('c8p_feather_charm') && sum('c8p_feather_charm') > sum('c7h_shadow_charm'));
   // 第8章 第3幕の 品（ITEMS_C8C。マジカメックの つえ など）は のぞく。第8章クリアの あとの 宝の地図 Lv46〜50 の 品（tmStep 15。氷河の女王のつえ）も のぞく
-  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !id.includes('+') && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C15D[id] && !ITEMS_C16A[id] && !ITEMS_C16BC[id] && !ITEMS_C16D[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15) && !it.work && it.src !== 'job5').sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !id.includes('+') && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C15D[id] && !ITEMS_C16A[id] && !ITEMS_C16BC[id] && !ITEMS_C16D[id] && !ITEMS_C17A[id] && !ITEMS_C17C[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15) && !it.work && it.src !== 'job5').sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top('fan'), 'c8p_parrot_fan');
   assert.equal(top('staff'), 'c8j_snake_staff');
   assert.equal(top('sword'), 'c8at_palace_sword');
