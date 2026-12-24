@@ -164,8 +164,8 @@ function idle(b, c, ev, st, cf) {
   selfFx(c, ev);
   if (st) st.rest = Math.max(0, st.rest - 1);
   const on = st?.rest;
-  if (st?.kind === 'king') ev.lines.push('あが…あが…。大あごの王は、口が閉じられなくて、こまっている。', on ? '（まだ、かみつけない！今のうちだ！）' : 'ばきっ！王は、口の骨を、かみくだいた！');
-  else ev.lines.push(`${c.name}は、仲間をさがして、きょろきょろしている…。`, on ? '（まだ、すきだらけだ！）' : '群れが、ふらふらと、もどってきた！');
+  if (st?.kind === 'king') ev.lines.push('あが…あが…。大あごの王は、口が閉じられなくて、こまっている。', on ? '（まだ、すきだらけだ！今のうちだ！）' : 'ばきっ！王は、口の骨を、かみくだいた！');
+  else ev.lines.push(`${c.name}は、仲間を探して、きょろきょろしている…。`, on ? '（まだ、すきだらけだ！）' : '群れが、ふらふらと、もどってきた！');
   if (on) ev.atbAfter = -((st.kind === 'king' ? cf.jaw : cf.call).restWait || 0);
   ev.c15dRest = { id: c.id, left: on || 0 };
   ev.upd.push(c);

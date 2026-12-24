@@ -20,8 +20,8 @@ export const C15D_MEDAL = { [C15D_PACK]: 'boss_c15d_pack', [C15D_KING]: 'boss_c1
 //   call … first・every … 仲間を 呼ぶまでの 本体の 番・wait … 走って いる 間 のびる ゲージ・hit … 飛びかかりの 力・rest … 休み・restWait … 休みの 間 のびる ゲージ・rested … 休みの 間の ダメージの 倍
 //   few・bare・solo・monK・dmgK・spdK … 前の 幕と おなじ（人数で 合わせる）
 const PACK = {
-  kind: 'pack', call: { first: 2, every: 3, wait: 420, hit: 0.6, rest: 2, restWait: 120, rested: 1.45 },
-  few: { hp: [0.85, 0.72, 0.82, 0.92, 1], atk: [1, 0.9, 0.95, 1, 1] },
+  kind: 'pack', call: { first: 2, every: 4, wait: 420, hit: 0.6, rest: 2, restWait: 120, rested: 1.45 },
+  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
@@ -32,7 +32,7 @@ const PACK = {
 const KING = {
   kind: 'king', jaw: { first: 2, every: 3, wait: 520, needBy: [1, 2, 2, 3, 3], hit: 0.85, near: 0.22, rest: 3, restWait: 110, rested: 1.5 },
   half: { at: 0.5, floor: 0.4, soon: 78, heal: 0.4, weak: 0.82, wait: 120, look: 4 },
-  few: { hp: [0.85, 0.72, 0.82, 0.92, 1], atk: [1, 0.9, 0.95, 1, 1] },
+  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
@@ -88,16 +88,16 @@ export const MONSTERS_C15D = {
 
   // ── 中ボス「カゲバシリの長」（骨の 谷の 奥の 入口）──
   [C15D_PACK]: {
-    name: 'カゲバシリの長', short: '長', lv: 162, hp: 46000, mp: 9999, str: 2760, def: 580, agi: 380, mag: 1540, exp: 138000, gold: 47000,
-    speed: 5.0, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'claw', region: 8, spdK: SPDK, dmgK: { k: 1.7, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
+    name: 'カゲバシリの長', short: '長', lv: 162, hp: 30000, mp: 9999, str: 2760, def: 580, agi: 380, mag: 1540, exp: 138000, gold: 47000,
+    speed: 5.0, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'claw', region: 8, spdK: SPDK, dmgK: { k: 1.62, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c15d_night_mane', 'star_iron'], medal: C15D_MEDAL[C15D_PACK] }, resist: RES({ light: 1.2, dark: 0.7 }), c15d: PACK,
     actions: [{ w: 3, id: 'm15p_claw' }, { w: 2, id: 'm15p_tail', cond: 'notRecent:m15p_tail' }, { w: 1, id: 'm15p_cry', cond: 'notRecent:m15p_cry' }],
     desc: 'カゲバシリの群れの長。こわがりの仲間たちが安心して走れるように、いつも一番前に立っている。',
   },
   // ── ボス「大あごの王」（王の 巣）──
   [C15D_KING]: {
-    name: '大あごの王', short: '王', lv: 163, hp: 70000, mp: 9999, str: 2820, def: 580, agi: 280, mag: 1580, exp: 268000, gold: 78000,
-    speed: 4.6, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'bite', region: 8, spdK: SPDK, dmgK: { k: 1.7, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
+    name: '大あごの王', short: '王', lv: 163, hp: 66000, mp: 9999, str: 2820, def: 580, agi: 280, mag: 1580, exp: 268000, gold: 78000,
+    speed: 4.6, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'bite', region: 8, spdK: SPDK, dmgK: { k: 1.62, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c15d_king_scale', 'star_iron'], medal: C15D_MEDAL[C15D_KING] }, resist: RES({}), c15d: KING,
     actions: [{ w: 3, id: 'm15k_tail' }, { w: 2, id: 'm15k_step', cond: 'notRecent:m15k_step' }, { w: 1, id: 'm15k_breath', cond: 'notRecent:m15k_breath' }],
     desc: 'この大地で一番大きな声の竜。体には、古いきずがたくさんある。毎日、空っぽの巣の前に、魚を1ぴき置いている。',

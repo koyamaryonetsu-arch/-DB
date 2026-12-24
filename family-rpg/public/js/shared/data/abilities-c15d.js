@@ -20,7 +20,7 @@ export const C15D_ABILITIES = {
   },
   m15_sk_house: {
     name: '骨の中へどうぞ', kana: 'ほねのなかへどうぞ', kind: 'monster', mp: 8, target: 'allies', role: 'sup',
-    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.24, dur: 28 }, { type: 'buff', stat: 'mag', mult: 1.12, dur: 28 }] }, cast: '{a}が、骨の家を広げて、みんなを手まねきした！', anim: 'heal_dance',
+    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'def', mult: 1.24, dur: 28 }, { type: 'buff', stat: 'mag', mult: 1.12, dur: 28 }] }, cast: '{a}が、骨の家を広げて、みんなを手招きした！', anim: 'heal_dance',
     desc: '味方みんなを骨の家に入れて、守りと魔力を上げる。少しせまい。',
   },
   // ── ガラガラシッポ ──
@@ -70,8 +70,8 @@ export const C15D_ABILITIES = {
   // ── カゲバシリ ──
   m15_rp_dash: {
     name: '影走り', kana: 'かげばしり', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'phys', mult: 0.76, hits: 2, critBonus: 0.12 }, cast: 'さっ…！{a}の姿が影になって、{t}の横を走りぬけた！', anim: 'slash_heavy',
-    desc: '影のように走りぬけて、1体を2回切る。会心が出やすい。',
+    effect: { type: 'phys', mult: 0.76, hits: 2, critBonus: 0.12 }, cast: 'さっ…！{a}の姿が影になって、{t}の横を走り抜けた！', anim: 'slash_heavy',
+    desc: '影のように走り抜けて、1体を2回切る。会心が出やすい。',
   },
   m15_rp_glare: {
     name: 'せいいっぱいのにらみ', kana: 'せいいっぱいのにらみ', kind: 'monster', mp: 6, target: 'enemies',
