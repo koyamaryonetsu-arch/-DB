@@ -736,7 +736,7 @@ test('がめん: 上の 窓（カード: うら向き・おもて・次・食べ
   // コマンドの 行き先（battle.js → c8r → c9a → c9b → c11c）
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.ok(/case 'c11bcall': case 'c11ceat':[^\n]*return c8rCmdPick\(this, a, it\.value\)/.test(route), 'battle.js の 行き先（c11bcall の すぐ あと）');
-  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の 並びは そのまま');
+  assert.ok(/case 'c10bring': case 'c10cmove':(?: case '\w+':)* return c8rCmdPick/.test(route), '前の 行の 並びは そのまま');
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) assert.ok(readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').includes("value === 'c11ceat'"), f);
   assert.ok(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8').includes("if (value === 'c11ceat') return c11cCmdPick(scene, a, value);"));
   // 画面へ: うら向きの マークは 出さない
