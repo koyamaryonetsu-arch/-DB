@@ -91,8 +91,8 @@ async function load(ctx, team) {
 }
 
 // 変える。うまく いったら true（だめな わけは 受付の 人が 言う）
-async function send(ctx, team, patch, okText = '') {
-  const r = await ask(ctx, team, { action: 'setGear', gear: patch });
+async function send(ctx, team, patch, okText = '', r0 = null) {
+  const r = r0 || await ask(ctx, team, { action: 'setGear', gear: patch });
   await tell(ctx.ct, r?.ok ? r.text || '' : r?.text || 'うまく装備できなかったみたい。');
   if (r?.ok && !r.text && okText && !ctx.ct.closed) await ctx.ct.say(okText);
   return !!r?.ok;
@@ -244,27 +244,39 @@ async function pickLoan(ctx, team, key, slot) {
   const lead = [];
   if (cur) lead.push({ value: '__off', id: null, word: '外す' }, { value: '__now', id: cur, tags: [['今の装備', 'now']], same: true, note: loanFrom(info, m, slot) || 'いつもの装備' });
   if (cur !== usual) lead.push({ value: USUAL, id: usual, word: usual ? '' : 'いつもの装備（なし）', tags: [['いつもの装備', '']] });
-  const r = await pickTile(host, {
+  // 返事を 待ってから とじる（待つ 間は 札に「…」）。said … とじた あとに 受付の 人が 言う
+  let said = null;
+  const commit = async (r, wait) => {
+    let patch, okText;
+    if (r.other) {
+      const x = monOf(info, r.from);
+      const b = borrowPatch(info, key, slot, r.id, r.from);
+      const ok = await askBox(host, `${gearName(r.id)}は、${x.name}が使っている。\n${x.name}から借りる？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], {
+        cls: 'eq-swap-pop',
+        body: el('div', { class: 'eq-swap-body' },
+          el('div', { text: `${m.name}：${gearName(cur)} → ${gearName(r.id)}` }),
+          el('div', { text: `${x.name}：${gearName(r.id)} → ${gearName(b.back)}` }),
+          el('div', { class: 'muted small', text: '（闘技場の間だけ。本当の装備は変わらない）' })),
+      });
+      if (ok !== 'yes') return undefined;
+      patch = b.patch;
+      okText = `${x.name}から、${gearName(r.id)}を借りたよ！`;
+    } else {
+      const off = r.value === '__off', back = r.value === USUAL;
+      patch = { [key]: { [slot]: back ? USUAL : off ? null : r.id } };
+      okText = back ? 'いつもの装備にもどしたよ。' : off ? `闘技場の間だけ、${SLOT_NAMES[slot]}を外したよ。` : `${m.name}に、${gearName(r.id)}を貸し出したよ！`;
+    }
+    wait();
+    said = [okText, await ask(ctx, team, { action: 'setGear', gear: patch }) || { ok: false }];
+    return true;
+  };
+  await pickTile(host, {
+    commit,
     title: `${m.name}に貸し出す${SLOT_NAMES[slot]}を選ぶ`, sub: `今：${gearName(cur)}（闘技場の間だけ貸し出す）`, c, slot, cur, lead, rows, start: cur ? '__now' : undefined,
     sorts: ['got', 'power', 'rare', ...(slot === 'weapon' || slot === 'armor' ? ['type'] : [])], rank: gotRank(g.me), eqOf: () => null, empty: '貸し出せる物を持っていない。',
   });
-  if (!r) return;
-  if (r.other) {
-    const x = monOf(info, r.from);
-    const { patch, back } = borrowPatch(info, key, slot, r.id, r.from);
-    const ok = await askBox(host, `${gearName(r.id)}は、${x.name}が使っている。\n${x.name}から借りる？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], {
-      cls: 'eq-swap-pop',
-      body: el('div', { class: 'eq-swap-body' },
-        el('div', { text: `${m.name}：${gearName(cur)} → ${gearName(r.id)}` }),
-        el('div', { text: `${x.name}：${gearName(r.id)} → ${gearName(back)}` }),
-        el('div', { class: 'muted small', text: '（闘技場の間だけ。本当の装備は変わらない）' })),
-    });
-    if (ok === 'yes') await send(ctx, team, patch, `${x.name}から、${gearName(r.id)}を借りたよ！`);
-    return;
-  }
-  const off = r.value === '__off';
-  const back = r.value === USUAL;
-  await send(ctx, team, { [key]: { [slot]: back ? USUAL : off ? null : r.id } }, back ? 'いつもの装備にもどしたよ。' : off ? `闘技場の間だけ、${SLOT_NAMES[slot]}を外したよ。` : `${m.name}に、${gearName(r.id)}を貸し出したよ！`);
+  if (said) await send(ctx, team, null, said[0], said[1]);
+  if (said && !said[1].ok && !ctx.ct.closed) await load(ctx, team); // 返事が おくれた だけ かも しれない: 本当の ようすに 合わせる
 }
 
 // おまかせ: 何が 何に 変わるかを 見せてから（メニューの bestEquipAsk と おなじ 見え方）

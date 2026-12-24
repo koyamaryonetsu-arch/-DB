@@ -7,7 +7,7 @@
 //   ・ならび … shared/gear-sort.js（入手順・強さ順・レア度順・種類順。もう一度 おすと 逆）。武器は 種類で しぼれる
 //   ・操作 … 札を 1回 おすと 着てみる・もう一度か「決定」で 決める。十字キーで となりの 札へ・L/R … ならび・L2/R2 … 強さ／効果・Y … 種類で しぼる
 //   ・host … { game, hook(fn) }（hook … まどを とじる 時に よぶ。Counter の hook）
-import { el, esc, ListMenu } from './dom.js';
+import { el, esc, ListMenu, toast } from './dom.js';
 import { gearCss } from './gear-css.js';
 import { gearStage } from './gear-stage.js';
 import { gearIcon } from '../render/gear-icon.js';
@@ -118,6 +118,7 @@ export function askBox(host, title, items, { body = null, cls = '', note = null 
 //   lead … 先頭の 札 [{ value, id, word, tags }]（外す・いつもの装備 など。id … 比べる 時の 品。null は 外す）
 //   rows … [{ value, id, n, who: { src, name }, tags, note, score, other（だれかが 使っている） }]
 //   eqOf(row) … 着てみる 装備 / sorts … ならびの 名前 / rank … 入手順（id → 新しさ）/ start … はじめの 札の value
+//   commit(row) … 決めた 時に サーバーへ 送って 返事を 待つ（待つ 間は 押した 札に「…」・2重に 押せない）。undefined を かえすと やめて この 画面の まま
 //   infoOf(row) … くわしい 文の HTML（見た目装備 など。なければ 強さ・効果）
 // もどりち: えらんだ row（やめたら null）
 export function pickTile(host, spec) {
@@ -132,6 +133,7 @@ export function pickTile(host, spec) {
     const turn = stage.canTurn ? el('button', { class: 'btn gs-turn', text: '回す', onclick: (e) => { e.stopPropagation(); s.sfx('cursor'); stage.turn(); } }) : null;
     const pair = el('div', { class: 'gp-pair' });
     const info = el('div', { class: 'gp-info', 'data-preview': '' });
+    let busy = false; // サーバーの 返事を 待って いる
     let view = 0;
     const VIEWS = ['強さ', '効果'];
     const tabs = el('div', { class: 'gp-tabs' }, ...VIEWS.map((t, i) => el('button', { class: `btn ${i === view ? 'on' : ''}`, text: t, onclick: (e) => { e.stopPropagation(); setView(i); } })));
@@ -173,6 +175,7 @@ export function pickTile(host, spec) {
       count.textContent = `${SLOT_NAMES[slot]} ${ordered().length}こ`;
     };
     const setSort = (k, step = false) => {
+      if (busy) return;
       if (k === sort && !step) {
         if (k === 'got') setGotOldPref(!gotOldPref());
         else rev = !rev;
@@ -182,7 +185,7 @@ export function pickTile(host, spec) {
       s.sfx('cursor');
       remake();
     };
-    const setCat = (k) => { cat = k; s.sfx('cursor'); remake(); };
+    const setCat = (k) => { if (busy) return; cat = k; s.sfx('cursor'); remake(); };
     const chip = (text, on, fn) => el('button', { class: `btn ${on ? 'on' : ''}`, text, onclick: (e) => { e.stopPropagation(); fn(); } });
     const sortBar = el('div', { class: 'gp-bar sort' });
     const catBar = cats.length > 1 ? el('div', { class: 'gp-bar cats' }) : null;
@@ -195,6 +198,7 @@ export function pickTile(host, spec) {
     // ── 選んだ 物を 見せる ──
     let wearT = 0;
     const show = (r) => {
+      if (busy) return;
       // 出せる 物が 1つも ない
       if (!r || r.header) r = { id: cur, same: true, none: true };
       clearTimeout(wearT);
@@ -228,17 +232,32 @@ export function pickTile(host, spec) {
       onWide: spec.infoOf ? () => { stage.turn(); s.sfx('cursor'); } : (d) => setView(view + d),
       onY: cats.length > 1 ? () => { const l = [null, ...cats]; setCat(l[(l.indexOf(cat) + 1) % l.length]); } : null,
       preview: info,
-      onSelect: (it) => { if (!it.header) done(it.same ? null : it); },
+      onSelect: (it) => choose(it),
       onCancel: () => done(null),
     }));
+    // 決めた: 返事を 待ってから とじる（おそい 回線でも、前の 装備の 名前の まま 見せない）
+    async function choose(it) {
+      if (busy || it.header) return;
+      if (it.same || !spec.commit) return void done(it.same ? null : it);
+      busy = true;
+      const li = m.root.children[m.idx];
+      const wait = () => { li?.classList.add('wait'); ok.disabled = true; ok.textContent = '…'; };
+      const res = await spec.commit(it, wait);
+      busy = false;
+      if (over) return;
+      if (res !== undefined) return void done(it);
+      li?.classList.remove('wait');
+      show(it);
+    }
     m.root.addEventListener('scroll', () => stage.hold(), { passive: true });
     s.root.append(el('div', { class: 'gs-stage' }, stage.el, turn), el('div', { class: 'gp-side' }, spec.infoOf ? null : tabs, pair), info,
       el('div', { class: 'gp-bars' }, sortBar, catBar), m.root, el('div', { class: 'gp-foot' }, count, ok));
     paintBars();
     count.textContent = `${SLOT_NAMES[slot]} ${ordered().length}こ`;
-    const unhook = host.hook?.(() => done(null));
+    let closing = false;
+    const unhook = host.hook?.(() => { closing = true; done(null); });
     function done(v) {
-      if (over) return;
+      if (over || (busy && v === null && s.root.isConnected && !closing)) return; // 返事を 待って いる 間は もどれない
       over = true;
       clearTimeout(wearT);
       unhook?.();
@@ -249,6 +268,14 @@ export function pickTile(host, spec) {
     m.focus();
     requestAnimationFrame(() => m.scrollToSel());
   });
+}
+
+// サーバーへ 送って 返事（新しい ようすが 先に とどいている）を 待つ。返事が ない 時（回線が 切れた など）は 知らせて null
+//   （画面は 手もとの ようすの まま。あとから 返事が とどいたら、全体の 画面が 自分で 直る〈menu.gearView〉）
+async function call(menu, msg) {
+  const r = await menu.menuCall({ t: 'menu', ...msg });
+  if (!r) toast('通信が遅れているみたい。装備は、まだ変わっていないかもしれないよ。', 4500);
+  return r || null;
 }
 
 // ふつうの 装備の 候補 → 札（おすすめ・もとが強い・装備している 人の 顔）。choices … shared/equip-plan.js の gearChoices
@@ -280,6 +307,7 @@ export async function openGear(menu, who = 'self') {
       const r = await gearMain(menu, host, who, cur, old);
       if (!r) return;
       old = r.close;
+      host.call = (msg) => { r.wait(); return call(menu, msg); };
       who = r.who;
       cur = r.at;
       const c = menu.charOf(who) || g.me;
@@ -327,6 +355,12 @@ function gearMain(menu, host, who0, at, old) {
       items.push(...btns.map((b) => ({ ...b, cls: 'gs-btn' })));
       const ps = people();
       if (ps.length > 1) for (const p of ps) items.push({ value: `who:${p.key}`, cls: `gs-face ${p.key === who ? 'now' : ''}`, title: p.name, node: () => el('div', { class: 'l2' }, el('img', { src: p.face, alt: '' }), el('div', { class: 'fn', text: p.name })) });
+      // ボタンと 顔を 横いっぱいに（24の ますめ。横画面は 右の 半分）
+      const land = matchMedia('(orientation: landscape)').matches;
+      const [x0, w] = land ? [14, 11] : [1, 24];
+      const spread = (list, k) => list.forEach((it, i) => { it.style = { gridColumn: `${x0 + Math.floor((w * i) / k)} / ${x0 + Math.floor((w * (i + 1)) / k)}` }; });
+      spread(items.filter((x) => x.cls === 'gs-btn'), btns.length);
+      spread(items.filter((x) => x.cls?.startsWith('gs-face')), Math.max(ps.length, land ? 5 : 7));
       const st = computeStats(c);
       const stats = el('div', { class: 'gs-stats' }, ...STAT_ROWS.map(([k, n]) => el('span', {}, el('span', { class: 'k', text: n }), String(st[k]))));
       const note = el('div', { class: 'gs-note', 'data-preview': '' });
@@ -366,14 +400,7 @@ function gearMain(menu, host, who0, at, old) {
         },
         onCancel: () => done(null),
       }));
-      const n = btns.length;
       s.root.append(el('div', { class: 'gs-stage' }, stage.el, stage.canTurn ? el('button', { class: 'btn gs-turn', text: '回す', onclick: (e) => { e.stopPropagation(); s.sfx('cursor'); stage.turn(); } }) : null), stats, note, m.root);
-      // ボタンと 顔を 横いっぱいに（24の ますめ。横画面は 右の 半分）
-      const land = matchMedia('(orientation: landscape)').matches;
-      const [x0, w] = land ? [14, 11] : [1, 24];
-      const spread = (sel, k) => [...m.root.querySelectorAll(sel)].forEach((li, i) => { li.style.gridColumn = `${x0 + Math.floor((w * i) / k)} / ${x0 + Math.floor((w * (i + 1)) / k)}`; });
-      spread('.gs-btn', n);
-      spread('.gs-face', Math.max(ps.length, land ? 5 : 7));
       m.focus();
     };
     const startOf = (a) => (SLOTS.includes(a) ? `slot:${a}` : a);
@@ -391,7 +418,7 @@ function gearMain(menu, host, who0, at, old) {
       unhook?.();
       m.blur();
       menu.gearView = null;
-      if (v) resolve({ ...v, close: s.remove });
+      if (v) resolve({ ...v, close: s.remove, wait: () => m.root.children[m.idx]?.classList.add('wait') });
       else { s.remove(); resolve(null); }
     }
   });
@@ -410,7 +437,29 @@ async function changeSlot(menu, host, c, who, slot) {
     note: (x) => (x.from ? `${by.get(x.from).name}が装備している（選ぶと、入れ替える）` : ''),
   });
   const now = cur && { value: 'now', id: cur, n: inBag + 1, tags: [['今の装備', 'now']], same: true };
-  const r = await pickTile(host, {
+  const commit = async (r, wait) => {
+    if (r.value === 'off') {
+      wait();
+      return call(menu, { action: 'unequip', slot, who });
+    }
+    if (r.other) {
+      const x = by.get(r.from);
+      // 相手は 自分の 今の 装備を 受けとる（装備できない ときは ふくろへ）
+      const back = !!cur && canEquipChar(x, cur);
+      const body = el('div', { class: 'eq-swap-body' },
+        el('div', { text: `${c.name}：${nameOf(cur)} → ${nameOf(r.id)}` }),
+        el('div', { text: `${x.name}：${nameOf(r.id)} → ${back ? nameOf(cur) : 'なし'}` }),
+        ...(cur && !back ? [el('div', { class: 'muted small', text: `（${nameOf(cur)}は${x.name}には装備できないので、袋にしまう）` })] : []));
+      const ok = await askBox(host, `${x.name}が装備している。\n装備を入れ替える？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
+      if (ok !== 'yes') return undefined;
+      wait();
+      return call(menu, { action: 'swapEquip', slot, who, from: r.from });
+    }
+    wait();
+    return call(menu, { action: 'equip', id: r.id, who });
+  };
+  await pickTile(host, {
+    commit,
     title: `${c.companion ? `${c.name}の` : ''}${SLOT_NAMES[slot]}を選ぶ`, sub: `今：${nameOf(cur)}`, c, slot, cur, rows, start: cur ? 'now' : undefined,
     // 先頭: 外す・今の 装備
     lead: cur ? [{ value: 'off', id: null, word: '外す' }, now] : [], sorts: GEAR_ORDER.filter((k) => k !== 'type' || slot === 'weapon' || slot === 'armor'), rank: gotRank(g.me),
@@ -418,21 +467,6 @@ async function changeSlot(menu, host, c, who, slot) {
     eqOf: (x) => shownEquip({ ...c, equip: { ...(c.equip || {}), [slot]: x ? x.id ?? null : cur }, lookEquip: x ? { ...(c.lookEquip || {}), [slot]: undefined } : c.lookEquip }),
     empty: '装備できる物を持っていない。',
   });
-  if (!r) return;
-  if (r.value === 'off') return void (await menu.menuCall({ t: 'menu', action: 'unequip', slot, who }));
-  if (r.other) {
-    const x = by.get(r.from);
-    // 相手は 自分の 今の 装備を 受けとる（装備できない ときは ふくろへ）
-    const back = !!cur && canEquipChar(x, cur);
-    const body = el('div', { class: 'eq-swap-body' },
-      el('div', { text: `${c.name}：${nameOf(cur)} → ${nameOf(r.id)}` }),
-      el('div', { text: `${x.name}：${nameOf(r.id)} → ${back ? nameOf(cur) : 'なし'}` }),
-      ...(cur && !back ? [el('div', { class: 'muted small', text: `（${nameOf(cur)}は${x.name}には装備できないので、袋にしまう）` })] : []));
-    const ok = await askBox(host, `${x.name}が装備している。\n装備を入れ替える？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
-    if (ok === 'yes') await menu.menuCall({ t: 'menu', action: 'swapEquip', slot, who, from: r.from });
-    return;
-  }
-  await menu.menuCall({ t: 'menu', action: 'equip', id: r.id, who });
 }
 
 // ───────────── 見た目装備（強さは かわらない。shared/look-equip.js）─────────────
@@ -450,7 +484,10 @@ async function openLook(menu, host, who) {
     if (!o) return;
     old = o.close;
     const r = at = o.at;
-    if (r === 'reset') await menu.menuCall({ t: 'menu', action: 'lookEquip', who, slot: 'all', id: null });
+    if (r === 'reset') {
+      o.wait();
+      await call(menu, { action: 'lookEquip', who, slot: 'all', id: null });
+    }
     else await changeLook(menu, host, c, who, r);
     if (!menu.root) return;
   }
@@ -490,7 +527,7 @@ function lookMain(host, c, at, old) {
       over = true;
       unhook?.();
       m.blur();
-      if (v) resolve({ at: v, close: s.remove });
+      if (v) resolve({ at: v, close: s.remove, wait: () => m.root.children[m.idx]?.classList.add('wait') });
       else { s.remove(); resolve(null); }
     }
   });
@@ -502,7 +539,8 @@ async function changeLook(menu, host, c, who, slot) {
   const cur = lookVal(c, slot);
   const real = c.equip?.[slot] || null;
   const now = [['今', 'now']];
-  const r = await pickTile(host, {
+  await pickTile(host, {
+    commit: (x, wait) => { wait(); return call(menu, { action: 'lookEquip', who, slot, id: x.value === 'same' ? null : x.value }); },
     mode: 'look', title: `${c.companion ? `${c.name}の` : ''}${SLOT_NAMES[slot]}の見た目を選ぶ`, sub: '強さは変わらない', c, slot, cur: real, start: cur,
     now: cur === LOOK_NONE ? { id: null, word: '装備なし' } : { id: cur === 'same' ? real : cur },
     lead: [
@@ -515,7 +553,5 @@ async function changeLook(menu, host, c, who, slot) {
     infoOf: (x) => `<b>${esc(x.value === 'same' ? `今の装備と同じ（${nameOf(real)}）` : x.value === LOOK_NONE ? '装備なし' : nameOf(x.id))}</b><span class="muted">　見た目だけが変わる（強さは${esc(nameOf(real))}のまま）</span>`,
     empty: `${SLOT_NAMES[slot]}を持っていない。`,
   });
-  if (!r) return;
-  await menu.menuCall({ t: 'menu', action: 'lookEquip', who, slot, id: r.value === 'same' ? null : r.value });
 }
 

@@ -52,7 +52,20 @@ test('今までの 機能: 外す・入れかえの 確かめ・さいきょう�
 test('カーソル: ならびを かえた 時は 先頭の「外す」に 合わせない・札が ない 時は 決められない', () => {
   const g = src('ui/gear-screen.js');
   assert.match(g, /m\.idx = Math\.min\(spec\.lead\.length, m\.items\.length - 1\);/);
-  assert.match(g, /if \(!it\.header\) done\(it\.same \? null : it\);/);
+  assert.match(g, /if \(busy \|\| it\.header\) return;/);
+});
+
+test('おそい 回線: 返事を 待ってから かきなおす（時間で かきなおさない）・待つ 間は「…」で 2重に 押せない・返事が ない 時は 知らせる', () => {
+  const g = src('ui/gear-screen.js');
+  const m = src('ui/menu.js');
+  const w = m.slice(m.indexOf('  whoView(next)'), m.indexOf('  hasOthers()'));
+  assert.ok(w.length > 200 && !/setTimeout/.test(w), '「だれの装備？」も 時間で かきなおさない');
+  assert.ok(!/net\.send\(\{ t: 'menu', action: '(equip|unequip|swapEquip|bestEquip|lookEquip|shapeShift)'/.test(m + g), '返事を 待たない 送り方が ない');
+  assert.match(g, /const res = await spec\.commit\(it, wait\);/);
+  assert.match(g, /li\?\.classList\.add\('wait'\); ok\.disabled = true;/);
+  assert.match(g, /const r = await menu\.menuCall\(\{ t: 'menu', \.\.\.msg \}\);\n\s+if \(!r\) toast\(/);
+  assert.match(src('ui/gear-css.js'), /\.item\.wait::after \{ content: '…'/);
+  assert.match(src('ui/monarena-gear.js'), /commit,\n/);
 });
 
 test('名前の 左の 小さい 絵: 装備だけ・道具・店・鍛冶・預かり所の 一覧と「手に入れた」の 文', () => {

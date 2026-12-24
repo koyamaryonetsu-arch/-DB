@@ -48,6 +48,10 @@ const CSS = `
 .gs .menu .item.sel .gt.r5 { background: linear-gradient(160deg, #a5822e, #232a66 78%) padding-box, linear-gradient(135deg, #ff9ad8, #ffd23a 30%, #8af0b0 60%, #7cc8ff) border-box; }
 .gs .menu .hdr.gs-none { display: none; }
 
+/* サーバーの 返事を 待って いる 札・ボタン */
+.gs .menu .item.wait::after { content: '…'; position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; border-radius: 7px; background: rgba(6, 8, 26, 0.66); color: var(--accent); font-size: 1.7em; font-weight: bold; animation: gs-wait 0.9s ease-in-out infinite alternate; }
+@keyframes gs-wait { to { color: #fff; opacity: 0.75; } }
+
 /* 全体の 画面（たて） */
 .gs-main { grid-template-columns: repeat(24, minmax(0, 1fr)); grid-template-rows: auto repeat(3, minmax(0, 1fr)) auto auto auto auto; }
 .gs-main .gs-top { grid-area: 1 / 1 / 2 / -1; }

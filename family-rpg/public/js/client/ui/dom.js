@@ -136,6 +136,7 @@ export class ListMenu {
         class: `item ${i === this.idx ? 'sel' : ''} ${it.disabled ? 'dis' : ''} ${it.cls || ''}`,
         role: 'option',
         title: it.title || null,
+        style: it.style || {},
         onclick: (e) => {
           e.stopPropagation();
           this.tap(i, e);

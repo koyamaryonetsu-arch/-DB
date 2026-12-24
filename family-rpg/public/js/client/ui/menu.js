@@ -542,7 +542,7 @@ export class FieldMenu {
           // いきなり 変えずに「何が 何に 変わるか」を 見せてから えらぶ
           this.sub.blur();
           const done = await this.bestEquipAsk('all');
-          setTimeout(() => this.redraw(), done ? 250 : 0);
+          this.redraw();
           return;
         }
         // 装備は 絵の 札の 大きい 画面（ui/gear-screen.js）。もどると この 一覧の 同じ 人へ
@@ -1754,7 +1754,8 @@ export class FieldMenu {
     const note = { text: worn ? `今：${cur.name}` : `袋の${cur.name}を、選んだ形にして装備する`, cls: 'muted' };
     const pick = await ask(`${cur.name.split('・')[0]}の形を変える`, rows, { note });
     if (!pick) return false;
-    const r = await this.menuCall({ t: 'menu', action: 'shapeShift', who, to: pick });
+    const msg = { action: 'shapeShift', who, to: pick };
+    const r = await (host ? host.call(msg) : this.menuCall({ t: 'menu', ...msg }));
     return !!r?.ok;
   }
 
@@ -1797,8 +1798,9 @@ export class FieldMenu {
     const ok = await ask(all ? 'みんなをさいきょう装備にすると、こう変わる' : `${team[0].char.name}をさいきょう装備にすると、こう変わる`,
       [{ label: 'これにする', value: 'ok' }, { label: '変えない', value: null }], { wide: true, cls: 'bp-pop', body });
     if (ok !== 'ok') return false;
-    if (host) await this.menuCall({ t: 'menu', action: 'bestEquip', who });
-    else g.net.send({ t: 'menu', action: 'bestEquip', who });
+    // 返事を 待ってから かきなおす（おそい 回線でも、前の 装備の まま 見せない）
+    if (host) await host.call({ action: 'bestEquip', who });
+    else await this.menuCall({ t: 'menu', action: 'bestEquip', who });
     return true;
   }
 
