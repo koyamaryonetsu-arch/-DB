@@ -22,12 +22,8 @@ const R = (n) => Array(n).fill('r:16');
 export const LAST_LINE = ['D5:4! D5:4 E5:4 D5:4', 'E5:4 D5:4 F#5:8', 'G5:16!', 'G5:8 r:8'];
 const LAST_SUNG = ['D5:4! D5:4 E5:4 D5:4', 'E5:4 D5:4 F#5:8', 'G5:16!~', 'G5:8 r:8']; // さいごの ソは 6拍 のばす（1音）
 const LAST_CH = ['G', 'C D', 'G', 'G'];
-// 歌詞の 案（どれも 8音 ＝ ふしを かえずに えらべる。はじめの 物が おすすめ。まだ 決めて いない）
-export const LAST_LYRICS = [
-  { text: 'あなたの席だよ', kana: 'あなたのせきだよ' },
-  { text: 'また来年もね', kana: 'またらいねんもね' },
-  { text: 'みんなでおかわり', kana: 'みんなでおかわり' },
-];
+// 歌詞（メインが 決めた）。8音 ＝ ふしの 音の 数
+export const LAST_LYRIC = { text: 'あなたの席だよ', kana: 'あなたのせきだよ' };
 
 // ═════════════ c14d_letter: 招待状を 配る 道（ハ長調 120）═════════════
 export const LETTER_LEVELS = [0.4, 0.6, 0.8, 1]; // よんだ 人 0〜2 ／ 3〜4 ／ 5〜8 ／ 9〜12（A班が ['bgm', id, { level }] で 送る。送らなければ ぜんぶ）
@@ -236,6 +232,8 @@ const full = (bpm, prog, { mel, bass, plk, comps, str, strC = 62, box, brs, hop,
     ...(dr ? splitClaps(drums(n, dr, { first, last })) : [rest(n), rest(n)]),
   ] };
 };
+// 弦の パートを、のばした 音に さしかえる
+const sustain = (sec, line) => ({ ...sec, ch: sec.ch.map((x, i) => (i === 3 ? line : x)) });
 const GA = ['G', 'D', 'G', 'C', 'Em', 'D', 'C', 'D'];
 const GB = ['G', 'C', 'Am', 'D', 'G', 'Em', 'C D', 'G'];
 const AA = ['A', 'E', 'A', 'D', 'F#m', 'E', 'D', 'E'];
@@ -275,7 +273,8 @@ const c14dRoll = {
     // だれも 来なかった 日々（笛 ひとり。和音が かげる）
     lonely: full(80, EA, { mel: SA, plk: ['0:4? 2:4? 1:4? 2:4?', '0:4? 2:4? r:8', '0:4? r:12', 'r:16', 'r:16', 'r:16', 'r:16', 'r:16'], str: '?' }),
     // 言いかけた 1音
-    hold: full(80, ['G', 'G'], { mel: HOLD_NOTE }),
+    // （音は 止めない: 弦が 同じ レを とても 小さく のばし、オルゴールが 1回 こだまする ＝ こわれたと 思われない ように）
+    hold: sustain(full(80, ['G', 'G'], { mel: HOLD_NOTE, box: ['r:16', 'D5:8? r:8'] }), 'D5:32!'),
     // …来た（みんなで サビ）
     c3: full(96, GB, { mel: shift(SB, 12), bass: '1:4! 5:4 8:4 5:4', comps: 'x:2. r:2 x:2. r:2 x:2. r:2 x:2. r:2', str: '', strC: 64, brs: SB, dr: TAIKO, first: 'c:3! k:1 p:4 k:2 k:2 p:4', last: 'k:4! p:4 R:2 R:2 t:2 th:2' }),
     // さいごの 1行（はじめて）
@@ -290,7 +289,7 @@ const c14dRoll = {
     // 夜。灯りが 1つずつ 消える（イ長調 → ト長調へ）
     coda: full(76, ['A', 'F#m', 'D', 'D7'], { box: CODA_BOX, str: '?' }),
     end: full(66, [...GB.slice(4), ...LAST_CH], { box: [...SB.slice(4), ...LAST_SUNG], mel: [...R(6), 'r:8 D5:8?', 'G5:12? r:4'], str: '?', plk: [...Array(7).fill('0:4? r:4 2:4? r:4'), 'r:16', ...Array(4).fill('r:16')] }),
-    breath: full(84, ['G', 'G'], {}),
+    breath: sustain(full(84, ['G', 'G'], {}), '[G4 D5]:32!'),
   },
   form: SONG_FORM,
   loopFrom: 1,
