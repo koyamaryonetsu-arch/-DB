@@ -59,10 +59,15 @@ export function makeOfflineStorage(backend) {
     seen: new Map(),
     boardSeen: '',
     load() {
+      let s = null;
       try {
-        const s = ls().getItem(KEY);
+        s = ls().getItem(KEY);
         return s ? JSON.parse(s) : {};
       } catch {
+        // 読めない セーブも 捨てずに のこす（つぎの セーブで 上書きされる 前に）
+        try {
+          if (s) ls().setItem(`${KEY}_broken`, s);
+        } catch { /* */ }
         this.ok = false;
         return {};
       }

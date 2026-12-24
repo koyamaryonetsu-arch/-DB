@@ -52,9 +52,15 @@ test('助け（rescue.js）: 新しい 版を 入れたら 0（もう一度 起�
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-rs-'));
   const lines = [];
   const log = (t) => lines.push(t);
-  assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => ({ status: 'updated' }) }), 0);
-  assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => ({ status: 'offline' }) }), 1);
+  // 見はり役は 動いて いた（last-stop.json が ある）: ふつうの 更新だけ。入れなおさない
+  const never = async () => { throw new Error('入れなおさない'); };
+  fs.writeFileSync(path.join(dir, 'last-stop.json'), JSON.stringify({ code: 1, at: Date.now() }));
+  assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => ({ status: 'updated' }), repair: never }), 0);
+  assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => ({ status: 'offline' }), repair: never }), 1);
   assert.equal(await rescue({ root: dir, dataDir: dir, log, update: async () => { throw new Error('x'); } }), 1);
+  // 見はり役が 動く 前に 止まった: 入れなおす・前の 版に もどす
+  fs.rmSync(path.join(dir, 'last-stop.json'));
+  for (const [how, code] of [['updated', 0], ['previous', 0], [null, 1]]) assert.equal(await rescue({ root: dir, dataDir: dir, log, update: never, repair: async () => how }), code);
   assert.ok(lines.some((l) => /セーブは消えていません/.test(l)));
   fs.rmSync(dir, { recursive: true, force: true });
 });

@@ -2,18 +2,14 @@
 // つかいかた: node server/funnel-cli.js on   … 外出先から 開ける ように する
 //            node server/funnel-cli.js off  … やめる（家の Wi-Fi だけに もどす）
 // funnel-on.bat / funnel-on.command（ダブルクリック）からも よばれる
-import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { defaultDataDir } from './savedir.js';
+import { defaultDataDir, readConfig } from './datadir.js';
 import { findFunnelUrl } from './funnel.js';
 import { strongEnough } from './guard.js';
 
 const DATA_DIR = path.resolve(process.env.DATA_DIR || defaultDataDir());
-let config = {};
-try {
-  config = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'config.json'), 'utf8'));
-} catch { /* まだ ない */ }
+const config = readConfig(DATA_DIR);
 const PORT = Number(process.env.PORT || config.port || 3000);
 const mode = process.argv[2] === 'off' ? 'off' : 'on';
 
