@@ -7,13 +7,20 @@
 import { addScenes, sceneOf } from './qv-scenes.js';
 import { QV_MEET_BY_ID, qvFlag, qvBits } from '../data/quests-v2.js';
 import { rewardSteps } from '../data/quests-v2-scripts.js';
-import { RACE16, RACE_MS, RACE_MAP16, RACE_BACK16, RACE_GOAL16, COURSES16, course16, makeRun16, stepRun16, rank16, yOf16, lane16 } from '../c16side.js';
+import { RACE16, RACE_MS, RACE_MAP16, RACE_BACK16, RACE_GOAL16, COURSES16, course16, makeRun16, stepRun16, rank16, yOf16, lane16, mid16 } from '../c16side.js';
 import { result27, END_C16B, home27, SHADOW28, tale28, END_C16C } from '../data/quests-c16-scripts.js';
 import { buddyStage } from './c15a-steps.js';
 import { N } from '../data/fq-common.js';
 
 const { LEN, LOST, Y0, MID, V } = RACE16;
-const RIVALS = [['ツルリ', 0.75, 1], ['ノロリ', 0.6, 1.3], ['クルリ', 0.6, 1]]; // 名前・左右の 速さ・気まぐれ
+// カメの 選手: 名前・気まぐれ。毎回の「調子」（LIKE の 間）で、ねらう 水晶の 列の 数が かわる ＝ よけない 小さい 子でも、4回に 1回 ぐらい 1番に なる（test/c16side.test.js で はかる）
+const RIVALS = [['ツルリ', 0.4], ['ノロリ', 1.1], ['クルリ', 0.7]], RIVAL_V = 2, LIKE = [0.1, 0.4];
+export const rival16 = (rnd, C, x, w) => { const q = LIKE[0] + rnd() * (LIKE[1] - LIKE[0]); return { w, C, p: rnd() * 6, like: Array.from({ length: Math.ceil(C.gems.length / 5) }, () => rnd() < q), R: makeRun16(x) }; };
+export function stepRival16(q, ms, dt) {
+  const R = q.R, i = q.C.gems.findIndex((e, j) => e.d > R.d + 0.5 && !R.got.has(j)), to = q.C.gems[i], m = mid16(R.d), mv = RIVAL_V * dt / 1000;
+  const aim = (!to ? m : q.like[Math.floor(i / 5)] ? to.x : to.x + (to.x > m ? -3.4 : 3.4)) + Math.sin(ms / 900 + q.p) * q.w;
+  stepRun16(R, q.C, ms, R.x + Math.max(-mv, Math.min(mv, aim - R.x)), 50);
+}
 const LANES = [0, -2, 2, -4, 4];
 const COUNT = 800;
 const WORDS = ['左右に動いて、赤い水晶を集めよう', '岩は、よけると速い。当たっても、へいき', '岸で、竜たちが応援している！', 'もう半分だ！', 'もうすぐ、ゴール！'];
@@ -40,7 +47,7 @@ const RACE = {
       if (c < 3) { k.tone(523, 0.18); for (const s of k.parts) k.pop(s.x, s.y - 1.4, `${3 - c}`, COUNT - 60); return; }
       st.ph = 'go'; st.go = k.world.now(); k.tone(1046, 0.5); k.say('すべれーっ！', 1500);
       const C = course16(st.sd), n = Math.max(1, 4 - k.parts.length), free = LANES.slice(k.parts.length).concat(LANES);
-      st.riv = RIVALS.slice(0, n).map(([name, v, w], i) => ({ name, v: v * (0.9 + k.rng.next() * 0.25), w, i, C, p: k.rng.next() * 6, R: makeRun16(MID + free[i]) }));
+      st.riv = RIVALS.slice(0, n).map(([name, w], i) => ({ name, i, ...rival16(() => k.rng.next(), C, MID + free[i], w) }));
       return;
     }
     if (st.ph !== 'go') { // 結果の 台本が とちゅうで 切れた → もう一度
@@ -48,10 +55,7 @@ const RACE = {
     }
     const ms = k.world.now() - st.go;
     for (const s of k.parts) if (!st.run.has(cid(s))) st.run.set(cid(s), { sid: s.id, n: 0, lost: 0, hits: 0, fin: false }); // あとから 来た 人は、今の 所から
-    for (const q of st.riv) {
-      const R = q.R, C = q.C, to = C.gems.find((e, i) => e.d > R.d + 0.5 && !R.got.has(i)), aim = (to ? to.x : MID) + Math.sin(ms / 900 + q.p) * q.w * 1.6, mv = q.v * dt / 1000;
-      stepRun16(R, C, ms, R.x + Math.max(-mv, Math.min(mv, aim - R.x)), 50);
-    }
+    for (const q of st.riv) stepRival16(q, ms, dt);
     const here = g.people.map((s) => st.run.get(cid(s))).filter(Boolean);
     if (here.length && here.every((r) => r.fin)) st.end ||= ms + 900;
     if ((st.end && ms > st.end) || ms > RACE_MS + LOST + 2500) finish27(g, k);

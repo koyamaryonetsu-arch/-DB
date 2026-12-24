@@ -23,17 +23,19 @@ export function lane16(d) {
   return [lo + 0.7, hi + 0.3];
 }
 const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-export const COURSES16 = 3;
+// 道の 曲がり方 [波, うねり, 岩の ならび]。左右に 動かなくても、どの コースでも 水晶が 20こ ぐらい 取れる 形を えらんだ
+const BEND = [[1.75, 2.45, 2], [0, 0, 2], [2.8, 1.75, 0]];
+export const COURSES16 = BEND.length;
 const made = [];
 // コース: 岩 [{ x, d }]・水晶 [{ x, d }]。水晶は 岩の 間を ぬう 道に ならぶ（道の 上に 岩は ない）
 export function course16(seed = 0) {
   const s = ((Math.floor(seed) % COURSES16) + COURSES16) % COURSES16;
   if (made[s]) return made[s];
-  const gems = [], rocks = [], path = (d) => mid16(d) + 3.7 * Math.sin(d / 9.4 + s * 2.1) * Math.cos(d / 37 + s);
+  const [u, w, k] = BEND[s], gems = [], rocks = [], path = (d) => mid16(d) + 3.7 * Math.sin(d / 9.4 + u) * Math.cos(d / 37 + w);
   for (let g = 0, d = 14; d < LEN - 12; d += 13.6, g++) for (let i = 0; i < 5; i++) { const e = d + i * 1.7; if (e < LEN - 8) gems.push({ x: path(e), d: e }); }
   for (let i = 0, d = 22; d < LEN - 14; d += 5.8, i++) {
-    const p = path(d), m = mid16(d), side = hash(i, s * 7 + 3) < 0.5 ? -1 : 1, x = p + side * (2.3 + hash(i, s * 7 + 5) * 3);
-    const q = Math.abs(x - m) < 4.4 ? x : p - side * (2.3 + hash(i, s * 7 + 9) * 1.6);
+    const p = path(d), m = mid16(d), side = hash(i, k * 7 + 3) < 0.5 ? -1 : 1, x = p + side * (2.3 + hash(i, k * 7 + 5) * 3);
+    const q = Math.abs(x - m) < 4.4 ? x : p - side * (2.3 + hash(i, k * 7 + 9) * 1.6);
     if (Math.abs(q - m) < 4.6) rocks.push({ x: q, d });
   }
   return (made[s] = { gems, rocks });

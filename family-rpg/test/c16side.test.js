@@ -9,6 +9,7 @@ import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
 import { FIND_KEYS, FIND2_KEYS, LAND } from '../public/js/shared/land-names.js';
 import { RACE16, RACE_MS, COURSES16, course16, makeRun16, stepRun16, lane16, rank16 } from '../public/js/shared/c16side.js';
+import { rival16, stepRival16 } from '../public/js/shared/world/qv-scenes-c16side.js';
 import { SHADOW28 } from '../public/js/shared/data/quests-c16-scripts.js';
 
 const closed = !PART5_C16B_OPEN && !PART5_C16C_OPEN;
@@ -40,6 +41,18 @@ test('左右に 動かなくても 最後まで 行ける・動くと 水晶が 
     const C = course16(s); for (const e of [...C.gems, ...C.rocks]) { const [l, r] = lane16(e.d); assert.ok(e.x >= l - 0.6 && e.x <= r + 0.6 && e.d > 0 && e.d < RACE16.LEN); }
   }
   assert.deepEqual(rank16([{ name: 'a', human: true, n: 0, lost: 3600, hits: 0 }]).map((e) => e.place), [1]);
+});
+test('カメの 強さ: 左右に 動かない 小さい 子でも、どの コースでも ときどき 1番に なる（いつもでは ない）', () => {
+  let v = 7; const rnd = () => (v = (v * 48271) % 2147483647) / 2147483647, all = [];
+  for (let s = 0; s < COURSES16; s++) {
+    const C = course16(s), me = run(s, 50, () => 0).R; let win = 0;
+    for (let k = 0; k < 120; k++) {
+      const riv = [[-2, 0.4], [2, 1.1], [-4, 0.7]].map(([x, w]) => { const q = rival16(rnd, C, 12.5 + x, w); for (let ms = 0; ms < 50000 && !q.R.fin; ms += 50) stepRival16(q, ms, 50); assert.ok(q.R.fin); return q.R; });
+      win += rank16([me, ...riv].map((R) => ({ n: R.got.size, lost: R.lost })))[0].place === 1 ? 1 : 0;
+    }
+    all.push(win / 120); assert.ok(win > 6 && win < 72, `コース${s}: 120回の うち ${win}回`);
+  }
+  console.log('よけない 子が 1番', all.map((x) => `${Math.round(x * 100)}%`).join(' '));
 });
 test('昔話: 5つ・答えは 3つから 1つ・ヒントは まちがえられる 数だけ ある', () => {
   assert.equal(SHADOW28.length, 5); for (const q of SHADOW28) { assert.equal(new Set([q.a, ...q.no]).size, 3); assert.equal(q.hint.length, 2); assert.ok(!/死|ほね|骨|血|落ちた星|とびら|四角/.test(JSON.stringify(q))); }
