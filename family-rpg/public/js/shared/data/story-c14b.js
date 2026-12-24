@@ -591,6 +591,8 @@ function nowSteps() {
     ['look'],
     ['bgm', C14B_TRACKS.title],
     ['chapter', C14B_TITLE.end, 'クリア！'],
+    // 終わって すぐに 出会いクエスト（a9）が 始まらない ように: もう この 村に いる ことに する（いちど 出て、つぎに 入った 時に 来る）
+    ['call', (run) => { for (const m of run.everyone) { m.qvAt = C14B_NOW; m.qvPend = null; } }],
     ['objective', C14B_OBJ.act2],
     ['bgm', 'resume'],
   ];

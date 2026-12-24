@@ -346,6 +346,7 @@ test('通し（ひとり）: 空の 台 → 祭り → 歌 → 空の 荷車 →
   assert.ok(said(bot, 'あしたも、来る？') && said(bot, 'きみの分。') && said(bot, 'いってらっしゃい。'), '場面 7');
   assert.equal(c.quests[C14B_SAY], 3);
   assert.ok(said(bot, VOW_SAY[2].back) && !said(bot, VOW_SAY[0].back) && said(bot, '…あした、だったのに。') && said(bot, '…やっと、取りに来たか。'), '場面 8');
+  assert.ok(bot.s.qvAt === C14B_NOW && !bot.s.qvPend, '終わって すぐに 出会いクエストは 始まらない');
   assert.ok(c.flags[C14B.act2] && !c.flags[C14B_MARK.dusk] && !c.flags[C14B_MARK.back] && c.objective === C14B_END_OBJ);
   assert.equal(bot.s.map, C14B_NOW);
   // そのあと: 大皿・大木・行き来
