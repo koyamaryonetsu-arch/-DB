@@ -17,6 +17,7 @@
 // 名前の一部は「ダイの大冒険」「ロトの紋章」へのオマージュです。
 // 上級職・超級職の 技は abilities-adv.js（さいごに まぜる）
 
+import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { ADV_ABILITIES } from './abilities-adv.js';
 import { CH2_ABILITIES } from './abilities-ch2.js';
 import { JOB_ABILITIES } from './abilities-jobs.js';
@@ -946,3 +947,4 @@ export const TEAM_COMBOS = [
   { a: 'fire', b: 'blast', name: '大爆炎', kana: 'だいばくえん', mult: 0.6, element: 'blast', all: true, desc: '炎が爆発し、大きな爆炎が上がった！' },
   { a: 'phys', b: 'wind', name: '真空斬り', kana: 'しんくうぎり', mult: 0.5, element: 'wind', desc: '風がやいばを追いかけ、真空の傷を刻んだ！' },
 ];
+hideC14a(ABILITIES, C14A_ABILITIES);

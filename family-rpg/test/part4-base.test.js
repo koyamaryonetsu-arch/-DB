@@ -2,6 +2,7 @@
 // 名前の 約束・幕が 開くまで（PART4_C12A_OPEN が false）は 何も かわらない・開いた 時の 目標の 文・しおりの「第4部 第1章」・
 // 店の ランク 17・ゲストの 上限 129・第4部の 曲の わく・地方 7 の 魔物の わく・tools/sim-ch12.mjs
 // 第4部 第1章 第1幕 B班: 戦いと 魔物の データ（下の 2つの テストで 見る）
+import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js'; // 第141回: 幕が 開くまで 一覧に 出ない
 import { C14A_SHOP_ADD, C14A_SHOP_TOOLS } from '../public/js/shared/data/items-c14a.js';
 import { MONSTERS_C12A, C12A_MINIONS } from '../public/js/shared/data/monsters-c12a.js';
 // 第4部 第1章 第2幕 B班（ふつうの 魔物 6・ヌルリと ニュルリ・ウズーラと 首飾り）
@@ -148,7 +149,7 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     'c14a_bigrat', 'c14a_piper',
     // 第4部 第3章 第1幕 A班: おみやげ集めの 風の国
     'c14a_gift_wind']);
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D), ...Object.keys(MONSTERS_C14A)]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => /^c1[234]/.test(k)), [...Object.keys(MONSTERS_C12A), ...Object.keys(MONSTERS_C12B), ...Object.keys(MONSTERS_C12C), ...Object.keys(MONSTERS_C12D), ...Object.keys(MONSTERS_C13A), ...Object.keys(MONSTERS_C13B), ...Object.keys(MONSTERS_C13C), ...Object.keys(MONSTERS_C13D), ...(PART4_C14A_OPEN ? Object.keys(MONSTERS_C14A) : [])]);
   // 第3部の 間の 人は かわらない
   assert.equal(objectiveFromFlags({ flags: flagsOf(...UPTO(C11D.queen)) }), C11D_OBJ.end);
 });
@@ -321,7 +322,7 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
     delete MONSTERS[sp];
   }
   // 地方 7 の 魔物は B班の ふつうの 魔物（第4部 第1章 第1幕・第2幕・第3幕 B班が 6しゅずつ 作った）
-  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS, ...C14A_MINIONS]);
+  assert.deepEqual(Object.keys(MONSTERS).filter((k) => MONSTERS[k].region === 7), [...C12A_MINIONS, ...C12B_MINIONS, ...C12C_MINIONS, ...C12D_MINIONS, ...C13A_MINIONS, ...C13B_MINIONS, ...C13C_MINIONS, ...C13D_MINIONS, ...(PART4_C14A_OPEN ? C14A_MINIONS : [])]);
   assert.ok(ALL_BANDS.includes('第4部 第1章'));
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');

@@ -10,6 +10,7 @@
 // resist: たいせい（しゅぞくの たいせいを つかう。ここに かけば うわがき）
 // gear:   装備できる 物（しゅぞくの けいの RACE_GEAR を うわがき。下の RACE_GEAR を 見てね）
 
+import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { FRIENDS_CH2 } from './companions-ch2.js';
 import { FRIENDS_RARE } from './monsters-rare.js';
 import { FRIENDS_CH3 } from './companions-ch3.js';
@@ -919,3 +920,4 @@ export function evolveNote(sp) {
 }
 // 進化の 石の 名前（data/items-pokemon.js と おなじ。data どうしの じゅんかんを さける ため ここにも）
 export const STONE_NAMES = { fire_stone: 'ほのおのいし', water_stone: 'みずのいし', thunder_stone: 'かみなりのいし', moon_stone: 'つきのいし' };
+hideC14a(MONSTER_FRIENDS, FRIENDS_C14A);

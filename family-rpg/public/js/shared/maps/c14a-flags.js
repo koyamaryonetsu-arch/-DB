@@ -11,6 +11,16 @@
 //            前の 文で 待って いた 人は ログインで なおる（progress.js の repairObjective）
 export const PART4_C14A_OPEN = false;
 
+// 幕が 開くまで、この 幕の 物を 一覧に 出さない（第141回）: table の うち add の 物（と、きたえた 'id+1'）を Object.keys・entries に 出ない 形に する
+//   → 図鑑（数・影）・配合の 子・卵・ガチャ・宝箱・落とし物の 一覧・音楽を聞く の 全部から 消える。table[id] では 引ける（作りかけの 幕の テスト・道具の ため）
+//   表を 使い始める 前（それぞれの ファイルの おわり）に よぶ。開けたら 何も しない
+export function hideC14a(table, add, open = PART4_C14A_OPEN) {
+  if (open) return table;
+  const ids = new Set(Object.keys(add));
+  for (const k of Object.keys(table)) if (ids.has(k.split('+')[0])) Object.defineProperty(table, k, { enumerable: false });
+  return table;
+}
+
 // ───── 始まる 条件（15-0）: 第2章 クリア ─────
 export const C14A_NEED = 'c13_act4';
 

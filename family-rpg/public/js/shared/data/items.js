@@ -8,6 +8,7 @@
 // unique: 1人 1つの 品（ボスが 落とす 物）。データを 合わせる ときに ふえすぎない
 // rarity: レア度 0〜5（★の 数。items-rare.js の assignRarity が つける。店の 品は 0）
 
+import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { ITEMS_CH2 } from './items-ch2.js';
 import { ITEMS_TM } from './items-tm.js';
 import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js';
@@ -441,6 +442,7 @@ assignRarity(ITEMS);
 applyGearLooks(ITEMS);
 // きたえた 装備（'iron_sword+1'〜'+3'）。新しい 装備を 足す ときは この 行より 上で
 addUpgradeItems(ITEMS);
+hideC14a(ITEMS, ITEMS_C14A);
 
 // ───── 装備の ランク（長い 物語の ための ものさし）─────
 // 1つの 章で 1〜2ランク すすむ。新しい 章を 作る ときは、その章の 町で 次の ランクを 売る。
