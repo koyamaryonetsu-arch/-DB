@@ -68,7 +68,7 @@ const big = (o) => (cv, S) => {
   const sL = V(-54, -78), sR = V(54, -78);
   // 長い うで: 手のひらを 上に（しずまると、あなの 光を そっと 両手で かこむ）
   if (calm) for (const d of [-1, 1]) { const h = V(d * 24, -31 + br); arm(cv, d < 0 ? sL : sR, h, [d * 27 * Z, 14 * Z], m, [11 * Z, 5.4 * Z]); palm(cv, h, -d, 0.62 * Z, m2, S, 0.1); }
-  else for (const d of [-1, 1]) { const up = S.wind * 26 + S.hit * (d < 0 ? 18 : 6), h = V(d * (58 + g * 3) - S.hit * (d < 0 ? 14 : -4), -18 - up + (d < 0 ? w : w2)); arm(cv, d < 0 ? sL : sR, h, [d * 26 * Z, 6 * Z], m, [12.5 * Z, 6.6 * Z]); palm(cv, h, d, (0.98 + g * 0.04) * Z, m2, S, -0.1 - S.wind * 0.3); }
+  else for (const d of [-1, 1]) { const up = S.wind * 26 + S.hit * (d < 0 ? 18 : 6), h = V(d * (58 + g * 3) - S.hit * (d < 0 ? 14 - g * 5 : -4), -18 - up + (d < 0 ? w : w2)); arm(cv, d < 0 ? sL : sR, h, [d * 26 * Z, 6 * Z], m, [12.5 * Z, 6.6 * Z]); palm(cv, h, d, (0.98 + g * 0.04) * Z, m2, S, -0.1 - S.wind * 0.3); }
   // 頭: 前かがみ
   const hd = V(-4, calm ? -106 : -108), H = at(hd[0], hd[1] + dn * 12, w * 0.02 + S.wind * 0.07 - S.hit * 0.1 + S.hurt * 0.1 + dn * 0.16 + (calm ? 0.08 : 0), Z * (calm ? 0.98 : 1));
   horns(cv, H, m, calm ? 0.45 : 0, S, 0.94);
@@ -91,7 +91,7 @@ const bigFx = (o) => (g, S) => {
 };
 // 小さな 影: ひざを かかえて すわって いる
 const small = (cv, S) => {
-  const w = S.sway, br = S.breath, dn = S.down, sob = Math.max(0, Math.sin(S.t * TAU * 2)) * 0.7, bx = S.hurt * 4 - S.hit * 3 + S.wind * 2, Z = 1.3, V = (x, y) => [(x + bx * Math.min(1, -y / 40)) * Z, (y - (br * 0.8 + sob * 0.5) * Math.min(1, -y / 34) + dn * 4) * Z], A = (l) => l.map(([x, y, c]) => [...V(x, y), c]);
+  const w = S.sway, br = S.breath, dn = S.down, sob = Math.max(0, Math.sin(S.t * TAU * 2)) * 0.7, bx = S.hurt * 4 - S.hit * 3 + S.wind * 2, Z = 1.44, V = (x, y) => [(x + bx * Math.min(1, -y / 40)) * Z, (y - (br * 0.8 + sob * 0.5) * Math.min(1, -y / 34) + dn * 4) * Z], A = (l) => l.map(([x, y, c]) => [...V(x, y), c]);
   // しっぽの ような すそ
   lock(cv, V(18, -6), V(34, -1), V(41 + w, -11), 5.4 * Z, MS, { ol: 'line', tip: 0.12, root: false }); lock(cv, V(-16, -5), V(-29, -1), V(-34 + w, -8), 4.6 * Z, MS, { ol: 'line', tip: 0.12, root: false });
   // せなか
@@ -112,7 +112,7 @@ const smallFx = (g, S) => {
   g.ell(0, -30, 54, 46, '#ffe4b0', 0.16 + S.breath * 0.05, true); g.ell(0, -1, 52, 5, '#ffe4b0', 0.16, true);
   LIGHTS.forEach((c, i) => { const q = (S.t + i / 4) % 1, a = (i - 1.5) * 26; g.ell(a + Math.sin(q * 6 + i) * 4, -30 - q * 58, 2.4, 2.4, c, 0.95 * Math.sin(q * Math.PI)); g.ell(a + Math.sin(q * 6 + i) * 4, -30 - q * 58, 1, 1, '#ffffff', Math.sin(q * Math.PI)); });
 };
-const K = 0.72, fit = (paint, over, w, kind) => ({ size: [128, 116], u: 2 * K, pad: [5, 3], kind, paint: scaled(K, feet(paint)), under: scaledFx(K, (g) => g.ell(0, 0.3, w, 3.6, '#0c0818', 0.42, true)), over: scaledFx(K, over) });
+const K = 0.72, fit = (paint, over, w, kind) => ({ size: [128, 116], u: 2 * K, pad: [14, 4], kind, paint: scaled(K, feet(paint)), under: scaledFx(K, (g) => g.ell(0, 0.3, w, 3.6, '#0c0818', 0.42, true)), over: scaledFx(K, over) });
 export const C14D_BOSS = {
   c14d_big: fit(big({}), bigFx({}), 78, 'cast'),
   'c14d_big~grow1': fit(big({ g: 1 }), bigFx({ g: 1 }), 90, 'cast'),
