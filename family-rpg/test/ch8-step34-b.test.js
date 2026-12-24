@@ -39,6 +39,7 @@ import { ITEMS_C15D } from '../public/js/shared/data/items-c15d.js'; // 第154�
 import { ITEMS_C16A } from '../public/js/shared/data/items-c16a.js'; // 第156回 第4幕の 品
 import { ITEMS_C16BC } from '../public/js/shared/data/items-c16bc.js'; // 第157回 第2章 第2幕・第3幕の 品
 import { ITEMS_C16D } from '../public/js/shared/data/items-c16d.js'; // 第158回 第2章 第4幕の 品
+import { ITEMS_C17A } from '../public/js/shared/data/items-c17a.js'; // 第159回 第3章 第1幕の 品
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 import {
@@ -626,7 +627,7 @@ test('ボスの 品・時を越える手紙の ごほうび: 一番 強い こ�
   const sum = (id) => Object.values(ITEMS[id].bonus).reduce((s, v) => s + v, 0);
   assert.ok(sum('c8h_flame_charm') > sum('c8i_imp_charm') && sum('c8i_imp_charm') > sum('c8j_ruby_charm'));
   // 第8章 第4幕の 品（ITEMS_C8R。氷のつばさのやり など）と、第8章クリアの あとの 宝の地図 Lv46〜50 の 品（tmStep 15。古代の王のやり など）は のぞく
-  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !it.work && it.src !== 'job5' && !id.includes('+') && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C15D[id] && !ITEMS_C16A[id] && !ITEMS_C16BC[id] && !ITEMS_C16D[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15)).sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !it.work && it.src !== 'job5' && !id.includes('+') && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C15D[id] && !ITEMS_C16A[id] && !ITEMS_C16BC[id] && !ITEMS_C16D[id] && !ITEMS_C17A[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15)).sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top('bat'), 'c8i_imp_club');
   assert.equal(top('spear'), 'c8h_bident');
   assert.equal(top('dagger'), 'c8bt_yomi_dagger');

@@ -942,6 +942,9 @@ export function gameFiles() {
     // 第5部 第2章 第2幕・第3幕（魔物 8・ドロドン・モフ大王・見た目の 品・合わせの品・ヒント・技の 絵）
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c16bc.js`),
     'public/js/shared/battle-c16bc.js', 'public/js/client/battle-c16bc.js', 'public/js/client/render/skfx-m13.js', 'public/js/client/render/skfx-m13-props.js',
+    // 第5部 第3章 第1幕（魔物 3・ピカピカン・ねむる森の 品・ヒント・技の 絵）
+    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c17a.js`),
+    'public/js/shared/battle-c17.js', 'public/js/shared/battle-c17-kit.js', 'public/js/shared/battle-c17a.js', 'public/js/client/battle-c17.js', 'public/js/client/render/skfx-m15.js', 'public/js/client/render/skfx-m15-props.js',
     // 第5部 第2章 第4幕（魔物 4・ヒエモエ・相棒の 助け・光る 森の 品・ヒント・技の 絵）
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c16d.js`),
     'public/js/shared/battle-c16d.js', 'public/js/shared/battle-pal16.js', 'public/js/client/battle-c16d.js', 'public/js/client/render/skfx-m14.js', 'public/js/client/render/skfx-m14-props.js',

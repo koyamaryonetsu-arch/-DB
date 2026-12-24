@@ -573,6 +573,7 @@ c15cs_neck mitsurin form=kubi
 c15cf_clock mitsurin form=tokei
 c15df_plush tani form=aibou
 c16af_yugemaru kotatani form=yugemaru
+c17af_makura tetsuha form=makura
 c16df_hiemoe hikamori form=hiemoe
 c16bf_koura yamayama form=koura
 c15d_first_step tani form=ashiato

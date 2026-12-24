@@ -14,6 +14,7 @@ import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 
 import { hideC16b } from '../maps/c16b-flags.js'; // 第157回: 第2章 第2幕
 import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
 import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
+import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
 import { ENCOUNTERS_CH2, FIXED_CH2, ZONE_BG_CH2 } from './encounters-ch2.js';
 import { NIGHT_ENCOUNTERS, NIGHT_ZONE_BG, NIGHT_ZONES } from './night.js';
 import { ENCOUNTERS_CH3, FIXED_CH3, ZONE_BG_CH3 } from './encounters-ch3.js';
@@ -92,6 +93,7 @@ import { ENCOUNTERS_C15D, FIXED_C15D, ZONE_BG_C15D } from './encounters-c15d.js'
 import { ENCOUNTERS_C16A, FIXED_C16A, ZONE_BG_C16A } from './encounters-c16a.js'; // 第2章 第1幕
 import { ENCOUNTERS_C16B, ENCOUNTERS_C16C, FIXED_C16B, FIXED_C16C, ZONE_BG_C16BC } from './encounters-c16bc.js'; // 第2章 第2幕・第3幕
 import { ENCOUNTERS_C16D, FIXED_C16D, ZONE_BG_C16D } from './encounters-c16d.js'; // 第2章 第4幕
+import { ENCOUNTERS_C17A, FIXED_C17A, ZONE_BG_C17A } from './encounters-c17a.js'; // 第3章
 // 第37回 A: サファラ闘技場の ランク戦（3連戦）
 import { FIXED_ARENA } from './encounters-arena.js';
 // 第38回 B: 職業の試練（師しょうのまぼろし）
@@ -407,6 +409,10 @@ Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C16D); // 第2章 第4幕
 Object.assign(FIXED_ENCOUNTERS, FIXED_C16D);
 Object.assign(ZONE_BG, ZONE_BG_C16D);
 hideC16d(ENCOUNTER_TABLES, ENCOUNTERS_C16D);
+Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C17A); // 第3章
+Object.assign(FIXED_ENCOUNTERS, FIXED_C17A);
+Object.assign(ZONE_BG, ZONE_BG_C17A);
+hideC17a(ENCOUNTER_TABLES, ENCOUNTERS_C17A);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';
