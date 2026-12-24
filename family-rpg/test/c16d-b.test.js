@@ -117,6 +117,7 @@ test('相棒: わくを 取らない・家族が ひとまわり 動くと 1つ 
   q.hp = Math.round(q.maxHp * 0.5); const e1 = ev0(); assert.equal(palHelp(b, e1), 'guard'); assert.equal(e1.pal16.to, q.id);
   assert.equal(pal16Damage(b, g, p, 100, ev0()), 100); const e2 = ev0(); assert.equal(pal16Damage(b, g, q, 100, e2), 70); assert.equal(e2.pal16.kind, 'shield'); assert.equal(pal16Damage(b, g, q, 100, ev0()), 100, '1回だけ');
   const hp = q.hp; assert.equal(palHelp(b, ev0()), 'carry'); assert.ok(q.hp > hp && q.hp - hp <= Math.ceil(q.maxHp * PAL16.heal));
+  assert.ok(PAL16.guard >= 0.7 && PAL16.heal <= 0.05 && PAL16.roar <= 90, '足しは 1わり5分まで');
   // 出る 所: 相棒が 大きく なった あとの 第5部の 魔物と ヒエモエだけ
   assert.ok(battle({ enemies: ['c16d_mouse', 'c16c_owl'] }).pal16);
   assert.ok(!battle({ enemies: ['c16d_mouse'], help: false }).pal16); assert.ok(!battle({ enemies: ['pururin'] }).pal16); assert.ok(!battle({ enemies: ['c16d_mouse', 'pururin'] }).pal16);

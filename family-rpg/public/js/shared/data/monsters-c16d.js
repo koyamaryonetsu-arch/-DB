@@ -18,7 +18,7 @@ export const C16D_MEDAL = { [C16D_HIEMOE]: 'boss_c16d_hiemoe' };
 //   few・bare・solo・monK・dmgK・spdK … 前の 幕と おなじ（人数で 合わせる）
 const HIEMOE = {
   kind: 'hiemoe', hue: { first: 2, every: 3, wait: 520, flip: 420, needBy: [1, 1, 2, 2, 2], hit: 0.44, rest: 3, restWait: 110, rested: 1.6, good: 1.2, bad: 0.6 },
-  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
+  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.74], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
