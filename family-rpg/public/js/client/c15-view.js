@@ -72,10 +72,11 @@ export function buddies(f) {
     const b = run || !M.has(key) ? step(f, key, o, moving, dt, stage) : M.get(key);
     if (!f.isOnWater(b.x, b.y)) out.push({ key, b, stage });
   };
-  const hide = f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;
+  const actor = !!f.actors?.has?.('bd'); // 第158回: 台本の 役者の 相棒が いる 間は、そちらだけ（2ひきに 見えない）
+  const hide = actor || f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;
   const away = (sid) => !!f.qs?.objs?.has(`bd${sid}`); // 第157回: 荷物を 運んで いる 間は、場面の 絵の ほう だけ（2ひきに 見えない）
   if (!hide && !f.myVehicle() && !away(f.game.sid)) add('me', f.me, f.c15Mine, !!f.me.moving);
-  if (!f.stageView && !f.hideGuests) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o) && !away(o.sid)) add(`p:${o.sid}`, o, o.bd, !!o.moving);
+  if (!f.stageView && !f.hideGuests && !actor) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o) && !away(o.sid)) add(`p:${o.sid}`, o, o.bd, !!o.moving);
   return out;
 }
 // 絵（しぐさの 絵が まだ なければ ふつうの 絵）

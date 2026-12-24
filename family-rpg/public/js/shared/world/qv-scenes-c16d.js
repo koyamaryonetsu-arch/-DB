@@ -7,6 +7,7 @@
 //     ・人数で 割る（1人でも 4人でも 同じ くらいの 長さ）。3分の1・3分の2の 印から つづけられる
 import { addScenes, arrowTo } from './qv-scenes.js';
 import { runScript } from './scripts.js';
+import { buddyAt } from './c15a-steps.js';
 import { C16D, C16D_MAP } from '../maps/c16d-flags.js';
 import { C16D_MARK } from '../maps/c16d-names.js';
 import { SWAMP16D as W, HEART_POS16D as H } from '../maps/c16d-rows.js';
@@ -71,6 +72,7 @@ export const EV16 = [{ t: 0, w: 'ドン', c: 'red' }, { t: U, w: 'ドコ', c: 'b
 // いちばん 近い「打つ 時」からの ずれ（ミリ秒。早い ＝ −）
 export function offBeat(t) { const p = ((t % LONG) + LONG) % LONG; let best = LONG; for (const e of [...EV16, { t: LONG }]) if (Math.abs(p - e.t) < Math.abs(best)) best = p - e.t; return best; }
 const DRUMS = H.drums.map(mid), HP = [H.heart.x + 0.5, H.heart.y + 1.1], ringAt = DRUMS.map((d) => `${d.x},${d.y}`).join(';');
+const SIT = [H.stand.x + 0.5, H.stand.y - 0.7];
 const drumOf = (s) => DRUMS.map((q, i) => ({ q, i, d: Math.hypot(q.x - s.x, q.y - s.y) })).sort((a, b) => a.d - b.d)[0];
 const LATE = ['ずれた。…山も、つられてずれた', '早かった！　山が、あわてて追いかけた'];
 const BEAT = {
@@ -95,7 +97,7 @@ const BEAT = {
         if (e.w) { k.sfx(e.c === 'red' ? 'c15_don' : 'c15_doko'); const off = Math.round((1 - st.pw / BEAT16.need) * 3) * 0.35; k.pop(HP[0] + (e.c === 'red' ? -2.2 - off : 2.2 + off), H.heart.y - 2.4, e.w, 460); }
         const near = k.parts.filter((s) => drumOf(s).d < BEAT16.near + 1); st.n++;
         up(g, k, BEAT16.buddy + Math.floor(st.n / 4) * BEAT16.grow * 0.25);
-        if (when % LONG === U * 2 && near.length) { const s = near[Math.floor(st.n / 4) % near.length]; k.pop(s.x + 1.3, s.y - 0.4, 'トン', 420); if (near.length === 1 && st.sayT <= 0 && Math.floor(st.n / 4) % 4 === 2) say(st, k, '{buddy}の、しっぽが返した。トン！'); }
+        if (when % LONG === U * 2 && near.length) { const s = near[Math.floor(st.n / 4) % near.length]; k.pop(SIT[0], SIT[1] - 3.4, 'トン', 420); if (near.length === 1 && st.sayT <= 0 && Math.floor(st.n / 4) % 4 === 2) say(st, k, '{buddy}の、しっぽが返した。トン！'); }
       }
     }
   },
@@ -114,6 +116,8 @@ const BEAT = {
     if (st.sayT <= 0) say(st, k, friend ? 'そろった！　床まで、ひびいた' : r < 2 ? 'いい音！　心臓が、こっちを向いた' : LATE[off < 0 ? 1 : 0]);
     return true;
   },
+  look: () => ({ x: HP[0], y: HP[1] + 1 }), // 心ぞうの 方を すこし 見る
+  objs(g, k) { const s = g.people.find((m) => buddyAt(k.world, m)); return s ? [{ id: `bd${s.id}`, s: 'c15_buddy_4', x: SIT[0], y: SIT[1], z: g.t % LONG > U * 2 && g.t % LONG < U * 2 + 200 ? 0.12 : 0, d: 'up' }] : []; }, // 相棒は 石の 前に すわって、しっぽで 打つ（後ろを 歩く 相棒は その 間 かくれる）
   tag(g, s) { const { q, d } = drumOf(s); return d < 4 && d > BEAT16.near ? [q.x, q.y - 1.1, '打つ石'] : null; },
   hud(g, k, s) {
     if (!s) return {};

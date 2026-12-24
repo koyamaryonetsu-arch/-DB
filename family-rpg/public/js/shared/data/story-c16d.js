@@ -124,7 +124,7 @@ const darkScene = () => [
 // ───── 2 山の 心ぞう ─────
 const C = [H.heart.x + 0.5, H.heart.y + 1];
 const heartScene = () => [
-  ['bgm', null], ['fade', 'out'], ['teleport', HEART, H.stand.x, H.stand.y, 'up'], ['look', C[0], C[1] + 1], bd(H.stand.x + 4, H.stand.y + 0.4, 'up'), ['fade', 'in'], w(600), sfx('c15_don_far'),
+  ['bgm', null], ['fade', 'out'], ['teleport', HEART, H.stand.x, H.stand.y, 'up'], ['look', C[0], C[1] + 1], bd(H.stand.x + 4, H.stand.y + 1.6, 'up'), ['fade', 'in'], w(600), sfx('c15_don_far'),
   ...N('森の奥が、広く開けた。\n赤い石と、青い石の、大きな柱。'),
   sfx('c15_don_far'), w(1100), sfx('c15_don_far'), w(500),
   ...N('ドン……ドン。\nコ…コ、コ。'),
@@ -137,7 +137,7 @@ const heartScene = () => [
   ...S(CZ, 'このへこみ方、見ました！\n太鼓の村の、太鼓です！'),
   ...S(SP, 'ドコの言ってた太鼓だ！\nドン、ドコ、ドン！'),
   ...S(NO, '山が忘れたひょうしを、\n思い出させろ、という事か。'),
-  ['move', 'bd', [[H.drums[3].x + 1.6, H.drums[3].y + 1.4]], { speed: 3 }],
+  ['move', 'bd', [[H.stand.x + 0.5, H.stand.y - 0.7]], { speed: 3 }],
   ...N('{buddy}が、石の前に座った。\nしっぽが、もう上がっている。'),
   ...S(NO, '…やる気だな。'),
   ...S(SP, 'ずれても、いいからね。\nせーのっ！'),
@@ -210,8 +210,8 @@ const calmScene = (again) => [
 const nameScene = () => {
   const { x, y } = VP.stand;
   return [
-    ['bgm', null], ['fade', 'out'], ['remove', 'hi'], ['remove', 'bd'], ['look'], ['guestHide', false], ['teleport', VAL, x + 0.5, y + 0.5, 'up'], ['hideNpc', 'c16a_doko'],
-    act('far16', 'c15dx_sky', x, y, 'down', { shadow: false }), act('far16bow', 'c15dx_sky', x, y, 'down', { shadow: false }), act('dk', C15C_FOLK.doko.art, x + 7.5, y + 3.5, 'left'), ['fade', 'in'], w(500),
+    ['bgm', null], ['fade', 'out'], ['remove', 'hi'], ['remove', 'bd'], ['look'], ['guestHide', true], ['night', 'day'], ['teleport', VAL, x + 0.5, y + 0.5, 'up'], ['hideNpc', 'c16a_doko'],
+    act('far16', 'c15dx_sky', x, y, 'down', { shadow: false }), act('far16bow', 'c15dx_sky', x, y, 'down', { shadow: false }), act('dk', C15C_FOLK.doko.art, x + 7.5, y + 3.5, 'left'), ['look', x + 0.5, y - 2], ['fade', 'in'], w(500),
     ['move', 'dk', [[x + 3, y + 1.2]], { speed: 5 }],
     ...D('doko', '山が、太鼓打ってる！\nドコより、上手！', '上、見て、上！'),
     w(700),
@@ -228,7 +228,7 @@ const nameScene = () => {
     ['remove', 'far16'], ['remove', 'far16bow'], bd(V.holeStand.x + 0.5, V.holeStand.y - 0.6, 'up', 5), ['look', V.hole.x + 0.5, V.hole.y + 4], w(900),
     ...N('{buddy}は、星の穴のふちにいた。\nじっと、底の光を見ている。', 'その光は、もう\nまぶしくなかった。'),
     ...mark(C16D.name),
-    ['fade', 'out'], ['remove', 'dk'], ['remove', 'bd'], ['hideNpc', 'c16a_doko', false], ['look'], ['teleport', HEART, H.stand.x, H.stand.y, 'up'], ['fade', 'in'], obj(), ['bgm', 'resume'],
+    ['fade', 'out'], ['remove', 'dk'], ['remove', 'bd'], ['hideNpc', 'c16a_doko', false], ['look'], ['night'], ['guestHide', false], ['teleport', HEART, H.stand.x, H.stand.y, 'up'], ['fade', 'in'], obj(), ['bgm', 'resume'],
   ];
 };
 
@@ -245,7 +245,7 @@ const doorScene = () => {
     ...S(SP, '…入って、いったんだ。'),
     ...S(CZ, '地図に、何て書けば…。'),
     ...S(NO, '「とびら」でいい。\n今は、それでいい。'),
-    ['look', G[0], G[1] + 2], ['move', 'bd', [[G[0] + 1.4, y + 0.6], [G[0] + 0.7, G[1] + 1.1]], { speed: 1.6 }],
+    ['look', G[0], G[1] + 2], ['move', 'bd', [[G[0] + 1.4, y + 0.6], [G[0] + 0.5, G[1] + 1.8]], { speed: 1.6 }],
     ...N('{buddy}が、前に出た。\nとびらに、そっと鼻を付ける。'),
     w(2200),
     ...S(SP, '…だれか、いますか？'),
@@ -290,7 +290,7 @@ export const CH16D_OBJECTIVE_TARGETS = {
   [C16D_OBJ.dark]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.stand)],
   [C16D_OBJ.heart]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.drums[2])], [C16D_OBJ.beat]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.stand)],
   [C16D_OBJ.boss]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.stand), at(VAL, VP.stand)],
-  [C16D_OBJ.name]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.north[2]), at(DOOR, O.scene)],
+  [C16D_OBJ.name]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.north[2]), at(DOOR, O.stand)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH16D_OBJECTIVE_TALK = {
