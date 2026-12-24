@@ -375,6 +375,8 @@
 | オオツバサ | 98%（5.6分） | 83%（6.2分） | 100%（4.7分） | 93%（4.9分） | 100%（5.5分） |
 | ドスン | 100%（6.5分） | 95%（8.3分） | 100%（7.8分） | 98%（5.6分） | 100%（7.7分） |
 
+第156回: ドスンが大岩にぶつかった後、目を回し始めるまでを長くした（`roll()` の `atbAfter` -40 → -200）。よける用意で番を使った直後で、攻撃できないうちに立ち直っていたため。HP・攻撃・守備は同じ。40回ずつ: 4人 知っている 100%（5.1分）・知らない 93%（3.5分）・オート 100%（5.5分）・1人 知っている 100%（4.5分）・1人＋家族の仲間3人 オート 100%（5.0分）
+
 ### 実装メモ（第1章 第3幕 戦いと 品。第153回。幕は 閉じた まま）
 **ファイル**: `shared/data/` の `monsters-c15c.js`・`abilities-c15c.js`・`encounters-c15c.js`・`companions-c15c.js`・`items-c15c.js`・`boss-hints-c15c.js`、`shared/battle-c15c.js`、`client/battle-c15c.js`、`client/render/skfx-m10.js`・`skfx-m10-props.js`、`tools/sim-ch15.mjs`（`cage`・`captain`）、`test/c15c-b.test.js`・`test/c15c-hidden-r153.test.js`。船長の 名前・戦いの 文は `data/c15c-crew.js` の さいごの `CREW_BATTLE` だけ
 
