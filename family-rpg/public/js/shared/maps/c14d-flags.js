@@ -8,7 +8,7 @@ import { C14C } from './c14c-flags.js';
 // ★ A役が さいごに（B・C・F を 取りこんで つなぐ 時に）true に する。
 //   false … 第3幕を クリアした 人の 目標は「谷の一番下へ、下りる支度をしよう（続きはアップデートで！）」の まま
 //   true  … その 目標が「村のポケット団と、招待状を書こう」に かわる（data/story-c14c.js の C14C_OBJ.act3）
-export const PART4_C14D_OPEN = false;
+export const PART4_C14D_OPEN = true;
 
 // 幕が 開くまで、この 幕の 物を 一覧に 出さない（hideC14c と 同じ 形）
 export function hideC14d(table, add, open = PART4_C14D_OPEN) {
