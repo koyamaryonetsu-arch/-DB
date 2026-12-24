@@ -41,7 +41,7 @@ const NAME_OF = { pack: PACK_NAME, mog: MOG_NAME, pero: PERO_NAME };
 
 // しかけの 数（人数で 合わせた もの）
 export function c13aConf(species, b = null) {
-  b = counted(b, 13); // 弱い 仲間は 数えない
+  b = counted(b, '13a'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c13a || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

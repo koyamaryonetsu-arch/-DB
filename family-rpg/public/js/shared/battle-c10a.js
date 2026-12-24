@@ -70,7 +70,6 @@ export function bareOf10(b) {
 }
 // 人数で 合わせた 数を 引く（solo → bare〈[2人, 3人]〉→ few〈[1人〜5人]〉の じゅんに きく）。第2章の 4つの 幕で 同じ 物を 使う
 export function c10Pick(c, b) {
-  b = counted(b, 10); // 弱い 仲間は 数えない
   const f = c.few || {};
   const alone = b && b.allies.length === 1 ? c.solo || {} : {};
   const n = b ? bareOf10(b) : 0;
@@ -83,7 +82,7 @@ export function c10Pick(c, b) {
 }
 // 中ボスの しかけの 数（人数で 合わせた もの）
 export function c10Conf(species, b = null) {
-  b = counted(b, 10); // 弱い 仲間は 数えない
+  b = counted(b, '10a'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c10 || {};
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

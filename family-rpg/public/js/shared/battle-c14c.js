@@ -52,7 +52,7 @@ export const PLAYS = {
 const say = (t, c, w = '', k = '') => t.replaceAll('{n}', c.name).replaceAll('{w}', w).replaceAll('{k}', k);
 
 export function c14cConf(species, b = null) {
-  b = counted(b, 14); // 弱い 仲間は 数えない
+  b = counted(b, '14c'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c14c || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

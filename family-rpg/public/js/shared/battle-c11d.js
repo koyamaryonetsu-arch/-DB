@@ -98,7 +98,7 @@ const queued = (b, id, choice) => b.queue.some((q) => q.cmd?.id === id && (choic
 
 // しかけの 数（人数で 合わせた もの）
 export function c11dConf(species, b = null) {
-  b = counted(b, 11); // 弱い 仲間は 数えない
+  b = counted(b, '11d'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c11d || {};
   const f = c.few || {};
   const alone = b && isSolo(b) ? c.solo || {} : {};

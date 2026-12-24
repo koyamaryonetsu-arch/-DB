@@ -38,7 +38,7 @@ const rate = (e) => (e?.maxHp > 0 ? Math.max(0, e.hp) / e.maxHp : 0);
 
 // しかけの 数（人数で 合わせた もの）
 export function c12bConf(species, b = null) {
-  b = counted(b, 12); // 弱い 仲間は 数えない
+  b = counted(b, '12b'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c12b || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

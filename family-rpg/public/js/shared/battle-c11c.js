@@ -75,7 +75,7 @@ const updAllies = (b, ev) => { for (const a of b.allies) ev.upd.push(a); };
 
 // しかけの 数（人数で 合わせた もの）
 export function c11cConf(species, b = null) {
-  b = counted(b, 11); // 弱い 仲間は 数えない
+  b = counted(b, '11c'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c11c || {};
   const f = c.few || {};
   const alone = b && b.allies.filter((a) => a.kind !== 'guest').length === 1 ? c.solo || {} : {};

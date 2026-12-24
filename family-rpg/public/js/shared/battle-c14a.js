@@ -55,7 +55,7 @@ export const SONGS = {
 
 // しかけの 数（人数で 合わせた もの）
 export function c14aConf(species, b = null) {
-  b = counted(b, 14); // 弱い 仲間は 数えない
+  b = counted(b, '14a'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c14a || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
@@ -264,7 +264,7 @@ function callPups(b, c, ev) {
   st.calls++;
   const up = pupsUp(b);
   // 2人（いか）の パーティーは 1ぴきずつ
-  const few = peopleOf10(counted(b, 14)) <= 2 && counted(b, 14).allies.length <= 3;
+  const few = peopleOf10(counted(b, '14a')) <= 2 && counted(b, '14a').allies.length <= 3;
   const n = Math.min(few ? 1 : cf.call.n, (few ? 2 : cf.call.max) - up.length);
   if (n <= 0) {
     st.cheers++;

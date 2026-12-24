@@ -61,7 +61,7 @@ const flag = (b, f) => {
 
 // 中ボスの しかけの 数（人数で 合わせた もの）
 export function c10bConf(species, b = null) {
-  b = counted(b, 10); // 弱い 仲間は 数えない
+  b = counted(b, '10b'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c10b || {};
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

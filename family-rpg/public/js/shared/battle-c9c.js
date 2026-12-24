@@ -62,7 +62,7 @@ function monMul(c, b) {
   return { hp: 1 + (c.monK?.hp || 0) * mons, atk: 1 + (c.monK?.atk || 0) * mons };
 }
 export function riddleConf(m, b = null) {
-  b = counted(b, 9); // 弱い 仲間は 数えない
+  b = counted(b, '9c'); // 4人 そろうまで 仲間は 数えない
   const c = confOf(m) || {};
   const pick = picker(c, b);
   const mm = monMul(c, b);
@@ -72,7 +72,7 @@ export function riddleConf(m, b = null) {
   };
 }
 export function sandConf(m, b = null) {
-  b = counted(b, 9); // 弱い 仲間は 数えない
+  b = counted(b, '9c'); // 4人 そろうまで 仲間は 数えない
   const c = confOf(m) || {};
   const pick = picker(c, b);
   const mm = monMul(c, b);

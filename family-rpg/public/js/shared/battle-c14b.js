@@ -40,7 +40,7 @@ export const TOOLS = {
 
 // しかけの 数（人数で 合わせた もの）
 export function c14bConf(species, b = null) {
-  b = counted(b, 14); // 弱い 仲間は 数えない
+  b = counted(b, '14b'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c14b || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
@@ -184,7 +184,7 @@ function hatchTick(b, cf, ev) {
     e.hatch14--;
     if (e.hatch14 > 0) { ev?.upd?.push(e); continue; }
     const m = MONSTERS[C14B_GOSLING];
-    Object.assign(e, { species: C14B_GOSLING, name: m.name + (e.letter || ''), baseName: m.name, actions: m.actions, speed: m.speed * (counted(b, 14).allies.length === 1 ? 0.6 : 1), agi: m.agi, race: m.race, hatch14: 0, atb: 20, ready: false, queued: false });
+    Object.assign(e, { species: C14B_GOSLING, name: m.name + (e.letter || ''), baseName: m.name, actions: m.actions, speed: m.speed * (counted(b, '14b').allies.length === 1 ? 0.6 : 1), agi: m.agi, race: m.race, hatch14: 0, atb: 20, ready: false, queued: false });
     st.hatched++;
     if (ev) {
       post(ev).push('パキ…パキパキ…ぽんっ！金の卵から、金のひながかえった！', '（ひながさわぐと、大ガチョウがはりきってしまう！ねらって1回なぐれば、にげていくぞ！）');

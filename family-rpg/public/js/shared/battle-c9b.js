@@ -95,7 +95,7 @@ export function kingPeople(b) {
 // 仲間なしの ひとり（戦う 人が 1人だけ）は c9b.solo の 数を 先に 見る（人数の 表 few は 家族の キャラの 数。1人 ＋ 自動の 仲間と 分ける）
 //   第101回 R1班: 仲間なしの 2人・3人は c9b.bare を few より 先に（battle-c9a.js の pickPeople）
 export function kingConf(m, b = null) {
-  b = counted(b, 9); // 弱い 仲間は 数えない
+  b = counted(b, '9b'); // 4人 そろうまで 仲間は 数えない
   const c = confOf(m) || {};
   const pick = pickPeople(c, b, kingPeople);
   // 魔物の 仲間 1体ごとに 大王を 少し 強く（monK。魔物の 仲間は かたい）

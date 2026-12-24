@@ -69,7 +69,7 @@ const hide = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: fa
 
 // しかけの 数（人数で 合わせた もの）
 export function c11bConf(species, b = null) {
-  b = counted(b, 11); // 弱い 仲間は 数えない
+  b = counted(b, '11b'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c11b || {};
   const f = c.few || {};
   const alone = b && b.allies.length === 1 ? c.solo || {} : {};

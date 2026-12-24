@@ -52,7 +52,7 @@ const WIDE = new Set(['group', 'enemies']);
 
 // しかけの 数（人数で 合わせた もの）
 export function c13bConf(species, b = null) {
-  b = counted(b, 13); // 弱い 仲間は 数えない
+  b = counted(b, '13b'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c13b || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

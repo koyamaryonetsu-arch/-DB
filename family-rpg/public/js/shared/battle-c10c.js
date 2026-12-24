@@ -65,7 +65,7 @@ const stoneName = (i) => `${STONE_NAMES[i] || ''}の石`;
 
 // ボスの しかけの 数（人数で 合わせた もの）
 export function c10cConf(species, b = null) {
-  b = counted(b, 10); // 弱い 仲間は 数えない
+  b = counted(b, '10c'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[species]?.c10c || {};
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

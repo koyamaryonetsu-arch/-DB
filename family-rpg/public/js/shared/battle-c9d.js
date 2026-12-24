@@ -54,7 +54,7 @@ export function peopleOf9d(b) {
   return Math.max(1, Math.min(5, n || 4));
 }
 export function muConf(m, b = null) {
-  b = counted(b, 9); // 弱い 仲間は 数えない
+  b = counted(b, '9d'); // 4人 そろうまで 仲間は 数えない
   const c = MONSTERS[C9D_MU].c9d;
   void m;
   // 仲間なしの ひとりは solo・仲間なしの 2人・3人は bare（第101回 R1班）を few より 先に（battle-c9a.js の pickPeople）

@@ -120,7 +120,7 @@ export function pickPeople(c, b, people = peopleOf) {
 const pick9 = (c, b) => pickPeople(c, b, peopleOf);
 // ボスの HP・攻撃力を 人数で 合わせる（few.hp・few.atk・solo）
 function scale9(b, m, conf) {
-  b = counted(b, 9);
+  b = counted(b, '9a');
   const pick = pick9(conf, b);
   // 魔物の 仲間 1体ごとの 上げ（monK。家族の キャラが いる とき）
   const mons = (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
@@ -129,7 +129,7 @@ function scale9(b, m, conf) {
   if (atk !== 1) m.atk = Math.max(1, Math.round(m.atk * atk));
 }
 export function trioConf(m, b = null) {
-  b = counted(b, 9); // 弱い 仲間は 数えない
+  b = counted(b, '9a'); // 4人 そろうまで 仲間は 数えない
   const c = confOf(m) || {};
   const f = c.few || {};
   void f;
@@ -140,7 +140,7 @@ export function trioConf(m, b = null) {
   };
 }
 export function trialConf(m, b = null) {
-  b = counted(b, 9); // 弱い 仲間は 数えない
+  b = counted(b, '9a'); // 4人 そろうまで 仲間は 数えない
   const c = confOf(m) || {};
   const pick = pick9(c, b);
   const every = c.every ?? 3;
