@@ -128,7 +128,7 @@ test('大ガニ: HP 1 で 砂に もぐる → のこりは 早い・はさみ�
 test('ヤドロック: 石の貝は 呪文・鏡の貝は 武器が 効く。きゅうくつ → はだか（1.5倍）→ べつの 貝で ドスーン（守れば ふんばる）', () => {
   const b = battle('hermit'), g = up(b)[0], dmg = (phys) => c15aDamage(b, b.allies[0], g, 1000, { phys }, ev0());
   assert.equal(c15aPub(g).shell15, 'stone');
-  assert.ok(dmg(false) === 1150 && dmg(true) === 550, `${dmg(false)} ${dmg(true)}`);
+  assert.ok(dmg(false) === 1150 && dmg(true) === 700, `${dmg(false)} ${dmg(true)}`);
   assert.ok(until(b, TIGHT).warn && c15aPub(g).tight15 === 1);
   assert.equal(turn(b), OFF);
   const eo = use(b, OFF);
@@ -143,7 +143,7 @@ test('ヤドロック: 石の貝は 呪文・鏡の貝は 武器が 効く。き
   const l = lost(b, () => { ev = use(b, ON); });
   assert.ok(l[0] < 0.4 && l[1] < 0.4 && l[2] > 0.6 && l[3] > 0.6 && l.every((v) => v < 1), l.join(' '));
   assert.ok(ev.fxAs === `${ON}_mirror` && ev.c15aOn.kept.length === 2 && ev.c15aOn.n === 4 && !nakedNow(b) && c15aPub(g).shell15 === 'mirror');
-  assert.ok(dmg(true) === 1150 && dmg(false) === 550);
+  assert.ok(dmg(true) === 1150 && dmg(false) === 700);
   until(b, TIGHT); turn(b); use(b, OFF); turn(b);
   assert.equal(use(b, ON).fxAs, `${ON}_stone`, 'かわるがわる');
 });
@@ -160,6 +160,18 @@ test('ヤドロック: 合わない 攻撃は 文で 知らせる（1回の 行�
   assert.ok(b.pendingEnd?.outcome === 'win' && b.killed.includes(C15A_HERMIT) && e2.c15aDown.kind === 'hermit' && c15aPub(g).down15 && !c15aTell(b));
   assert.match(lines(e2), /座りこんだ/);
   for (const sp of [C15A_TWIN, C15A_TWIN2, C15A_HERMIT]) for (const d of monsterDrops(sp)) assert.ok(['mat', 'use', 'heal'].includes(ITEMS[d.item].type), d.item);
+});
+
+test('ヤドロック: 合わない 攻撃が 2回 続くと スピカが 一言で 教える（1つの 貝に 1度だけ・合う 攻撃が 当たると 数え直し・貝が かわると また 教える）', () => {
+  const b = battle('hermit'), g = up(b)[0];
+  const go = (phys) => { const cmd = { type: 'attack', target: g.id }, ev = ev0(); c15aDamage(b, b.allies[0], g, 100, { phys }, ev); c15aAfter(b, b.allies[0], ev, cmd); return ev; };
+  assert.ok(b.c9sp, 'スピカが いる');
+  assert.ok(!go(true).c15aTeach && !go(false).c15aTeach && !go(true).c15aTeach, '間に 合う 攻撃が あれば まだ');
+  const ev = go(true);
+  assert.ok(ev.c15aTeach.shell === 'stone' && /スピカ「石の貝だよ！呪文が/.test(lines(ev)));
+  assert.ok(!go(true).c15aTeach && !go(true).c15aTeach, '1つの 貝に 1度だけ');
+  until(b, TIGHT); turn(b); use(b, OFF); turn(b); use(b, ON);
+  assert.ok(!go(false).c15aTeach && /鏡の貝だよ！武器が/.test(lines(go(false))));
 });
 
 test('オート: 前ぶれの 間は カニを 攻撃・名前の 人は 防御・貝に 合う 攻撃・はだかの 間は 落ちる 前に 守る（どの 作戦でも）', () => {
