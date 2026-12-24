@@ -190,7 +190,8 @@ function swayDraw(ctx, c, X, Y, top, lean) {
   }
 }
 // flag・not の つかない 物は いつも 出る（第156回）
-const laidOn = (f, p) => (!p.yu || (f.qs?.flow?.yu || 'hot') === p.yu) && (!p.flag || !!f.hasFlag(p.flag)) && !(p.not && f.hasFlag(p.not));
+const yuNow = (f) => (f.yu16 = f.qs?.flow?.yu || f.yu16 || 'cold'); // 湯かげん（第156回。話の 間は さいごの ぐあいの まま）
+const laidOn = (f, p) => (!p.yu || yuNow(f) === p.yu) && (!p.flag || !!f.hasFlag(p.flag)) && !(p.not && f.hasFlag(p.not));
 // 印で 出たり 消えたり する 地面の 絵・景色の いまの ならび（2.5D が 作りなおす 合図。湯けむりの 谷の 地図だけ）
 export const landSig = (f) => { const m = f.map; return m.land16 ? [...(m.prints || []), ...(m.scenery || [])].map((p) => +laidOn(f, p)).join('') : ''; };
 export function scenePrints2D(f, ctx, camX, camY, vw, vh) {

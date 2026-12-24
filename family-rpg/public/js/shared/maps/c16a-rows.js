@@ -47,7 +47,8 @@ export const VAL_POS16A = {
   iron: [[31, 21.2], [32.6, 20.2], [31.8, 18.8], [33.4, 18]],
   cave: { x: 10, y: 15 }, caveIn: { x: 10, y: 17 }, // 湯気の 洞くつの 口（西の がけ）
   milk: { x: 36, y: 44, rx: 11, ry: 3.4 }, bridge: { y: 37 },
-  napper: { x: 39, y: 51 },
+  napper: { x: 36, y: 40 },
+  fireOut: [{ x: 0, y: 36 }, { x: 0, y: 37 }], iceOut: [{ x: 71, y: 36 }, { x: 71, y: 37 }], // 二つの 山への 道の はし（第2幕・第3幕）
 };
 export const VAL_CHESTS16A = [[8, 44], [16, 9], [63, 45], [58, 12]];
 export const VAL_ROWS16A = (() => {
@@ -59,13 +60,14 @@ export const VAL_ROWS16A = (() => {
   disc(g, P.milk.x + 0.5, P.milk.y + 0.5, P.milk.rx, P.milk.ry, 'm');
   // 道: 南の 入口 → 湯の池を まわって → 橋 → 野営地 → 北の 穴 / 西の 洞くつ
   fill(g, 34, 51, 37, 55, 'p'); fill(g, 18, 50, 55, 51, 'p'); fill(g, 18, 37, 19, 51, 'p'); fill(g, 54, 37, 55, 51, 'p'); fill(g, 18, 37, 55, 38, 'p'); fill(g, 35, 34, 37, 38, 'p');
-  fill(g, 10, 36, 19, 37, 'p'); fill(g, 10, 17, 11, 37, 'p'); fill(g, 55, 36, 62, 37, 'p'); fill(g, 61, 16, 62, 37, 'p'); fill(g, 35, 19, 37, 26, 'p');
+  fill(g, 0, 36, 19, 37, 'p'); fill(g, 10, 17, 11, 37, 'p'); fill(g, 55, 36, 71, 37, 'p'); fill(g, 61, 16, 62, 37, 'p'); fill(g, 35, 19, 37, 26, 'p');
   for (const x0 of [RX, BX]) fill(g, x0 - 1, 37, x0 + 3, 38, '=');
   // 野営地
   disc(g, 36.5, 30.5, 8, 6.4, 'd'); fill(g, 35, 20, 37, 24, 'p'); fill(g, 35, 36, 37, 38, 'p');
   for (const [x, y] of P.tents) big(g, x, y, 2, 2, 'N');
   put(g, [[P.fire.x, P.fire.y]], 'Q'); put(g, [[34, 27], [38, 27]], 's'); put(g, [[P.sign.x, P.sign.y]], 'S'); put(g, [[P.towel.x, P.towel.y]], 'w'); put(g, [[P.oke.x, P.oke.y]], 'o'); put(g, [[32, 25], [40, 36], [21, 36], [52, 36]], 'L');
   big(g, P.stall.x, P.stall.y, 3, 1, 'M');
+  for (const w of [P.weirR, P.weirB]) fill(g, w.x - 1, w.y, w.x + 3, w.y, 'x'); // せきの 柱の うしろには 立てない（体が かくれる）
   big(g, P.weirR.x, P.weirR.y, 3, 1, '1'); big(g, P.weirB.x, P.weirB.y, 3, 1, '3');
   // 星の 穴
   for (let y = 3; y < 20; y++) for (let x = 24; x < 50; x++) { const o = inHole(P.hole, x + 0.5, y + 0.5), n = [-1, 0, 1].some((a) => [-1, 0, 1].some((b) => inHole(P.hole, x + a + 0.5, y + b + 0.5))); if (o) g[y][x] = 'O'; else if (n && g[y][x] !== 'p') g[y][x] = 'R'; }

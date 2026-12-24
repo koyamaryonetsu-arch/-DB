@@ -88,7 +88,7 @@ const seeScene = () => {
     ...N('景色が真ん中で\n半分に分かれている。'),
     ...S(CZ, '左は、夏です。\n右は、…冬です。'),
     ...S(NO, '何を言って…。\n……本当だな。'),
-    ['fade', 'out'], ['teleport', VAL, x, y, 'down'], ['look', x, y - 0.6], bd(x + 2.6, y - 0.6, 'down'), snow(true), ['wait', 500], ['fade', 'in'], ['wait', 900],
+    ['fade', 'out'], ['teleport', VAL, x, y, 'down'], ['look', x, y - 0.6], ['guestHide', true], bd(x - 2.7, y - 0.4, 'down'), snow(true), ['wait', 500], ['fade', 'in'], ['wait', 900],
     ...N('さかい目をまたいで立ってみた。\n右の肩にだけ、雪がつもった。'),
     ...S(SP, '見て見て！\n半分だけ、雪だるま！'),
     ...S(NO, '笑ってるがな。\nお前も、半分だぞ。'),
@@ -98,7 +98,7 @@ const seeScene = () => {
     ...N('そのさかい目の真ん中で\n小さな竜が丸くなって寝ている。'),
     ...S(SP, '…ここが、一番いいんだって。'),
     ...S(NO, '決まりだ。おれたちも、ここで寝る。\n暑ければ右、寒ければ左へ転がれ。'),
-    ['look'], ['remove', 'bd'], ...mark(C16A.valley), objStep(),
+    ['look'], ['remove', 'bd'], ['guestHide', false], ...mark(C16A.valley), objStep(),
     ...nameScene(),
   ];
 };
@@ -125,24 +125,24 @@ const digWarm = () => [
 const bathScene = () => {
   const x = V.bath.x + 0.5, y = V.bath.y;
   return [
-    ['sfx', 'sparkle'], ['wait', 600],
+    ['look', x, y + 1], ['sfx', 'sparkle'], ['wait', 900],
     ...N('赤い川と青い川が\n湯の中で、くるりと混ざった。'),
     ...S(NO, '…熱いと、言うつもりだったんだが。\nちょうど、いいな。'),
     ...S(SP, 'ふはあー。\n熱い山さんも、寒い山さんも、すごい！'),
     ...S(CZ, 'どっちか一つだと、\nこのお湯には、ならないんですね…。'),
     ['fade', 'out'], ['night', 'night'], ...mark(C16A.bath), ['hideNpc', 'c16a_bather'], ['hideNpc', 'c16a_bather_kid'], ['hideNpc', 'c16a_doko'],
-    ['teleport', VAL, V.fire.x + 0.5, V.fire.y + 1.8, 'down'], ['look', x, y - 1.4], bd(x - 5, y - 3.6, 'down'), ['wait', 700], ['fade', 'in'],
+    ['guestHide', true], ['teleport', VAL, x - 3.4, y - 3.2, 'right'], ['look', x, y - 1.2], bd(x - 5.4, y - 1.4, 'right'), ['wait', 700], ['fade', 'in'],
     ...N('夜。\nたき火のそばで、服をかわかした。'),
     ['sfx', 'splash'], ['wait', 500],
     ...N('ちゃぷん。\n…だれも、入っていないのに。'),
     act('ba', 'c16a_bather', x + 1, y + 0.6, 'down', { shadow: false }), ['wait', 900],
     ...S(SP, '（…しーっ）'),
     ...N('毛の長い大きな竜が\n湯の中で、目を細めていた。'),
-    act('bk', 'c16a_bather_kid', x - 2, y + 1.4, 'down', { shadow: false }), ['sfx', 'splash'], ['wait', 700],
+    act('bk', 'c16a_bather_kid', x - 1.4, y + 1.2, 'down', { shadow: false }), ['sfx', 'splash'], ['wait', 700],
     ...N('小さいのも、いた。\nこちらを見て、鼻まで、もぐった。'),
     ...N('大きな竜が、長い長い息をはいて\n谷じゅうの湯気がゆれた。'),
     ...S(NO, '…一番乗りを、取られたな。'),
-    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ['look'], ['heal'], ['night'], ['wait', 500], objStep(), ['fade', 'in'],
+    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ['guestHide', false], ['look'], ['heal'], ['night'], ['wait', 500], objStep(), ['fade', 'in'],
     ...N('朝。\n太鼓の音が、谷に近づいてきた。'),
   ];
 };
@@ -206,7 +206,7 @@ const mistScene = () => [...N('この先は真っ白な湯気で\n何も見え�
 const holeScene = () => {
   const { x, y } = V.hole, h = V.holeStand;
   return [
-    ['bgm', null], ['fade', 'out'], ['teleport', VAL, h.x + 0.5, h.y, 'up'], bd(h.x + 3.4, h.y - 0.2, 'up'), ['look', x + 0.5, y + 3.4], ['wait', 500], ['fade', 'in'], ['wait', 700],
+    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', VAL, h.x + 0.5, h.y, 'up'], bd(h.x + 3.4, h.y - 0.2, 'up'), ['look', x + 0.5, y + 3.4], ['wait', 500], ['fade', 'in'], ['wait', 700],
     ...N('大きな、丸い穴があいていた。\n底は見えない。'),
     ...N('下の方から青い光が\nゆっくり、上がってくる。'),
     ...S(SP, '…落ちた星だ。\nここに、入っていったんだ。'),
@@ -230,7 +230,7 @@ const holeScene = () => {
     ]],
     ...N('湯気の向こうで、赤い山と青い山が\n並んで、こちらを見下ろしていた。'),
     ['wait', 500], ['chapter', C16A_TITLE.act, '完'],
-    ['fade', 'out'], ['remove', 'bd'], ['look'], ['wait', 300], ...mark(C16A.act1), objStep(), ['fade', 'in'], ['bgm', 'resume'],
+    ['fade', 'out'], ['remove', 'bd'], ['guestHide', false], ['look'], ['wait', 300], ...mark(C16A.act1), objStep(), ['fade', 'in'], ['bgm', 'resume'],
     ['item', 'star_shard', 18], ['item', 'land_shard', 18],
   ];
 };
@@ -261,6 +261,8 @@ export function c16aScripts(open) {
     c16a_hole_event: on((x) => (x.flag(C16A.act1) ? [] : x.flag(C16A.cave) ? holeScene() : mistScene())),
     c16a_north: on(goNorth),
     c16a_x_cave: on(() => N('がけの割れ目から\n温かい湯気が、もれている。')),
+    c16a_x_west: on(() => N('赤い山のふもとへ、道が続いている。\n足の裏が、温かい。')),
+    c16a_x_east: on(() => N('青い山のふもとへ、道が続いている。\n鼻の先が、冷たい。')),
     c16a_x_bath: on((x) => [...N('ちょうどいい湯だ。'), rest(gotFun(x, 'c16af_towel') ? [] : [...N('湯上がりの頭に\n手ぬぐいを、乗せてみた。'), giveFun16a('c16af_towel')])]),
     c16a_x_bather: on((x) => N(x.flag(C16A.cave) ? '大きな竜が、少し横へ動いた。\nとなりが、一人分あいた。' : '大きな竜は目を細めている。\nまつ毛に、しずくがついている。')),
     c16a_x_kid: on((x) => (!x.flag(C16A.cave) ? N('小さな竜は、鼻まで湯にもぐった。\nぶくぶくぶく。') : gotFun(x, 'c16af_tsurara') ? N('小さな竜が、しっぽで\nお湯をぴちゃぴちゃしている。') : [...N('小さな竜が、つららを持ってきた。\n頭に、乗せてくれた。'), giveFun16a('c16af_tsurara')])),

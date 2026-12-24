@@ -33,7 +33,7 @@ async function bath(world, bots, c, over = false) {
   const seen = new Set(), saw = () => { const g = scene(world, c); if (g) seen.add(yuOf(g.st.R, g.st.B)); };
   for (const k of ['cold', 'hot', 'warm']) { const d = V.digs.find((q) => q.k === k); await place(b, VAL, Math.floor(d.x), Math.floor(d.y) + (k === 'warm' ? 1 : 0), 'up'); await step(world, bots, 2); await use(); }
   assert.ok(c.flags[C16A_MARK.dig], 'ほり当てた'); assert.equal(c.objective, objective16a((f) => !!c.flags[f]));
-  const turn = async (w, n, q = b) => { await place(q, VAL, w.x + (w === V.weirR ? 3 : -1), w.y, w === V.weirR ? 'left' : 'right'); await step(world, bots, 2); for (let i = 0; i < n; i++) { q.send({ t: 'interact', kind: 'tile', x: w.x + 1, y: w.y }); await step(world, bots, 2); await quiet(world, bots); } for (let i = 0; i < 140; i++) { await step(world, bots); saw(); } };
+  const turn = async (w, n, q = b) => { await place(q, VAL, w.x + (w === V.weirR ? 3 : -1), w.y + 1, w === V.weirR ? 'left' : 'right'); await step(world, bots, 2); for (let i = 0; i < n; i++) { q.send({ t: 'interact', kind: 'tile', x: w.x + 1, y: w.y }); await step(world, bots, 2); await quiet(world, bots); } for (let i = 0; i < 140; i++) { await step(world, bots); saw(); } };
   await turn(V.weirR, over ? 7 : 3); await turn(V.weirB, over ? 7 : 3, bots[1] || b);
   for (let i = 0; i < 400 && !c.flags[C16A.bath]; i++) { await step(world, bots); await quiet(world, bots); }
   assert.ok(c.flags[C16A.bath], 'ちょうど よい'); assert.ok(seen.has('hot'), '熱い 時も あった');
@@ -60,6 +60,7 @@ if ((process.argv[2] || 'story') === 'story') for (const n of [1, 3]) {
     for (const id of ['doko', 'doko', 'napper', 'bather_kid']) { await talkTo(q, VAL, `c16a_${id}`, 0); await quiet(world, bots); }
     await near(V.oke.x, V.oke.y + 1, V.oke.x, V.oke.y, q); await near(36, 35, 36, 33, q);
   }
+  await near(40, 32, 39, 32); // 大きな 竜（右の はしから）
   for (const q of bots) for (const id of C16A_FUN) assert.equal(count(q.s.char, id), 1, `${q.s.char.name} ${id}`);
   await talkTo(b, VAL, 'c16a_doko', 0); assert.equal(count(c, 'c16af_milk'), 1, '2こは もらえない');
   await place(b, VAL, V.stall.x + 1, V.stall.y + 1); await examine(b, V.stall.x + 1, V.stall.y, 0); assert.equal(b.s.openShop, C16A_SHOP, '店'); assert.ok(C16A_SHOP_ADD.every((id) => SHOPS[C16A_SHOP].items.includes(id))); b.send({ t: 'shopClose' }); b.s.openShop = null; await quiet(world, bots);
