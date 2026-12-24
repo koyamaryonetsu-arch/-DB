@@ -24,6 +24,7 @@ import './qv-scenes-a.js';
 import './qv-scenes-b.js';
 import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
+import './qv-scenes-c14d.js'; // 第148回 A役: 招待状の 遊び・仕込みの 大なべ
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';

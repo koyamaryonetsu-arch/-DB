@@ -216,6 +216,7 @@ export const T = {
   C14D_CHAIR: 1261, C14D_DESK: 1262, C14D_PILLAR: 1263, C14D_GATE: 1264, C14D_SEAT: 1265, C14D_TABLE_L: 1266, C14D_TABLE: 1267,
   C14D_TABLE_R: 1268, C14D_DISH_NW: 1269, C14D_DISH_NE: 1270, C14D_DISH_SW: 1271, C14D_DISH_SE: 1272, C14D_ARCH: 1273, C14D_GARLAND: 1274,
   C14D_BALLOON: 1275, C14D_PETAL: 1276, C14D_WELCOME: 1277, C14D_VASE: 1278, C14D_BASIN: 1279, C14D_MUSIC: 1280,
+  C14DX_SIDE: 1281, // 第148回 A役: 谷の いちばん 下の 門の 両わき（石だたみと 同じ 絵。通れない）
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
@@ -1311,6 +1312,7 @@ def(T.C14D_WELCOME, 'c14d_welcome', { solid: true, talkThrough: true, mapColor: 
 def(T.C14D_VASE, 'c14d_vase', { solid: true, talkThrough: true, mapColor: '#ff9ab8' }); // 大きな 花びん
 def(T.C14D_BASIN, 'c14d_basin', { solid: true, talkThrough: true, mapColor: '#5aa8e0' }); // お皿を あらう たらい
 def(T.C14D_MUSIC, 'c14d_music', { solid: true, talkThrough: true, mapColor: '#c03a28' }); // 太鼓と 笛と すず
+def(T.C14DX_SIDE, 'c14dx_side', { solid: true, talkThrough: true, mapColor: '#8a96c0' }); // 門の 両わき（第148回 A役）
 // 第4部 第3章 第3幕の A役の 物（第147回 A役）
 def(T.C14CX_CREAK, 'c14cx_creak', { mapColor: '#b4703c' }); // ぎしぎし 鳴る 板
 def(T.C14CX_STRAW, 'c14cx_straw', { mapColor: '#d8b050' }); // わら（足音が しない）

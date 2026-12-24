@@ -8,6 +8,7 @@
 //   ・前の 幕の 悪者は 味方。カイは 出さない・第1部と 第2部の ひみつに ふれない
 //   ・谷の子は 出て こない（声だけ）。足もとの 影の ことに だれも ふれない・歌の さいごの 1行は だれも 歌わない
 import { C14C, C14C_NEED, C14C_KEYS, C14C_HOSHI, C14C_HOSHIS, C14C_TRACKS, C14C_BATTLE, C14C_ACT_TITLE, C14C_GO_OBJ, C14C_END_OBJ, C14C_HOSHI_SHORT } from '../maps/c14c-flags.js';
+import { PART4_C14D_OPEN, C14D_GO_OBJ } from '../maps/c14d-flags.js'; // 第148回: 第4幕が 開くと、第3幕の あとの 目標が 第4幕の はじまりに かわる
 import { C14C_MAP, C14C_NOW, C14C_TOWN, C14C_KING_NPC, C14C_ASK, C14C_PART, C14C_KING, C14C_SHORT, C14C_ART, C14C_PLACE, C14C_FACE } from '../maps/c14c-names.js';
 import { WATER_POS, BREAD_POS, LAMP_POS, WIND_POS } from '../maps/c14c-rows.js';
 import { C14C_DOOR, C14C_CART, C14C_CARTS } from '../maps/c14c.js';
@@ -38,7 +39,7 @@ const leftText = (left) => `${LEFT_HEAD}（残り：${left.map((k) => C14C_SHORT
 const LEFTS = [];
 for (let b = 1; b < 16; b++) LEFTS.push(C14C_KEYS.filter((_, i) => b & (1 << i)));
 export const C14C_LEFT_ALL = LEFTS.map(leftText);
-export const C14C_OBJ = { go: C14C_GO_OBJ, table: '谷の村の、長い食卓へもどろう', act3: C14C_END_OBJ };
+export const C14C_OBJ = { go: C14C_GO_OBJ, table: '谷の村の、長い食卓へもどろう', act3: PART4_C14D_OPEN ? C14D_GO_OBJ : C14C_END_OBJ };
 export const C14C_OBJ_ALL = [...Object.values(C14C_OBJ), ...C14C_LEFT_ALL];
 export function objective14c(has) {
   if (has(C14C.act3)) return C14C_OBJ.act3;

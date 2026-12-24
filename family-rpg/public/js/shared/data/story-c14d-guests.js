@@ -120,7 +120,7 @@ export const guestDone = (k) => [
   ['flag', C14D_GUEST[k]], ['unflag', C14D_GUEST_ON[k]], ['sync'],
   ['sfx', 'item'],
   ...N(`${W[k]}が、わけあう日に、来てくれる！`),
-  ['call', async (run) => { await run.runSteps([['objective', inviteObjective((f) => !!run.owner.char.flags?.[f])]]); }],
+  ['call', async (run) => { const has = (f) => !!run.owner.char.flags?.[f]; if (!has(C14D.invite)) await run.runSteps([['objective', inviteObjective(has)]]); }], // 仕込みが 始まった あと・クリアの あとに よんだ 時は 今の 目標の まま
   bgmStep(),
 ];
 // その 人の 台本を つつむ。old … もとの 台本

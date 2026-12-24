@@ -835,6 +835,7 @@ export function gameFiles() {
     'public/js/client/render/c14b-npc-x.js', 'public/js/client/render/tiles-c14bx.js',
     // 第147回 A役: 第4部 第3章 第3幕
     'public/js/shared/maps/c14c-names.js', 'public/js/shared/maps/c14c-rows.js', 'public/js/shared/maps/c14c.js', 'public/js/shared/data/story-c14c.js', 'public/js/shared/world/qv-scenes-c14c.js',
+    'public/js/shared/maps/c14d-flags.js', 'public/js/shared/maps/c14d-names.js', 'public/js/shared/maps/c14d-rows.js', 'public/js/shared/maps/c14d-folk.js', 'public/js/shared/maps/c14d.js', 'public/js/shared/data/story-c14d.js', 'public/js/shared/data/story-c14d-guests.js', 'public/js/shared/data/story-c14d-deep.js', 'public/js/shared/data/story-c14d-folk.js', 'public/js/shared/world/qv-scenes-c14d.js', 'public/js/client/render/c14d-npc-x.js', // 第148回 A役
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）

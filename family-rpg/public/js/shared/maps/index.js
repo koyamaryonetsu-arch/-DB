@@ -86,6 +86,7 @@ import { attachC14a } from './c14a.js';
 // 第146回 A班: 第4部 第3章 第2幕「五つめの国」（maps/c14b.js）
 import { attachC14b } from './c14b.js';
 import { attachC14c } from './c14c.js'; // 第147回 A役: 第4部 第3章 第3幕
+import { attachC14d } from './c14d.js'; // 第148回 A役: 第4部 第3章 第4幕
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -439,6 +440,8 @@ function buildMaps() {
   // 第4部 第3章 第2幕: 50年前の 村・谷の おく・豆の木・雲の上の 屋敷・今の 村の 空の 台（maps/c14b.js。第1幕の あと）
   attachC14b(maps);
   attachC14c(maps);
+  // 第4部 第3章 第4幕: 谷の いちばん 下・わけあう日の 村（maps/c14d.js。第3幕の あと）
+  attachC14d(maps);
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）
