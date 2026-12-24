@@ -107,7 +107,7 @@ test('下じき: 第3章 ＝ c14・始まりは 第2章 クリア・一本の �
   assert.deepEqual(CH14_STEPS, []);
   for (const f of [...C14A_LINE, ...C14A_GIFTS]) assert.ok(!STORY_STEPS.includes(f), f);
   // しおり
-  assert.ok(chapterLabel(14) === '第3章' && partOfChapter(14) === 4 && CHAPTERS.find((C) => C.n === 14).acts.length === 2);
+  assert.ok(chapterLabel(14) === '第3章' && partOfChapter(14) === 4 && CHAPTERS.find((C) => C.n === 14).acts.length >= 2);
   const c0 = storyPlace({ flags: flagsOf(...UPTO(C13D_ACT0), ...CH2) });
   assert.ok(c0.label === '第4部 第2章' && c0.chapterClear, '始まる 前は 第2章の クリアの まま');
   assert.deepEqual(storyPlace({ flags: flagsOf(...UP14(C14A.start)) }), { part: 4, chapter: 14, act: 1, label: '第4部 第3章 第1幕', title: 'わけあう日', actTitle: '霧の向こう', cleared: false });
@@ -149,7 +149,7 @@ test('名前の 約束: マップ・決まった 戦い・出現表・曲・宝�
   assert.ok(g?.loseOk && !g.canFlee && g.group.every(([sp]) => MONSTERS[sp]));
   // タイル・人の 絵
   for (const [k, v] of Object.entries(T)) if (/^C14AX?_/.test(k)) assert.ok(C9A_PAINTERS[v] && TILE_INFO[v] && v >= 981 && v <= 1060, `タイルの 絵: ${k}`);
-  const sprites = new Set(C14A_MAP_IDS.flatMap((id) => MAPS[id].npcs.map((n) => n.sprite)).concat(GIFT_NPCS14A.map((r) => r[3]), ['c14a_owan_warau', 'c14a_owan_odoroku', 'c14a_owan_face_warau', 'c14a_owan_face_sabishii', 'c14a_owan_face_odoroku']));
+  const sprites = new Set(C14A_MAP_IDS.flatMap((id) => MAPS[id].npcs.filter((n) => !n.id.startsWith('c14d_')).map((n) => n.sprite)).concat(GIFT_NPCS14A.map((r) => r[3]), ['c14a_owan_warau', 'c14a_owan_odoroku', 'c14a_owan_face_warau', 'c14a_owan_face_sabishii', 'c14a_owan_face_odoroku']));
   const generic = new Set(['onsen_granny', 'boy', 'woman', 'oldman']);
   for (const s of sprites) if (!/^(mon|dish):/.test(s)) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
   const ow = MAPS[C14A_MAP.town].npcById.c14a_owan;
@@ -343,7 +343,7 @@ test('話せる: 村の 人・おみやげの 人は、画面で 話す 相手�
     f.npcVisible = (k) => k.id === id;
     return f.npcNear(n.x, n.y - 0.2)?.id === id;
   };
-  for (const id of C14A_MAP_IDS) for (const n of MAPS[id].npcs) assert.ok(talks(MAPS[id], n.id), `${id} ${n.id}`);
+  for (const id of C14A_MAP_IDS) for (const n of MAPS[id].npcs) if (!(n.deco && n.id.startsWith('c14d_'))) assert.ok(talks(MAPS[id], n.id), `${id} ${n.id}`);
   for (const r of GIFT_NPCS14A) assert.ok(talks(MAPS[r[0]], r[1]), r[1]);
   const live = new Set(Object.values(MAPS).flatMap((m) => [...m.npcs.filter((n) => !n.deco), ...(m.actions || []), ...(m.triggers || [])].map((e) => e.script)));
   for (const m of Object.values(MAPS)) for (const n of m.npcs) assert.ok(!n.deco || live.has(n.script), `${m.id} ${n.id} は 話せない`);

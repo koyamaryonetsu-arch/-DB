@@ -143,6 +143,7 @@ function attachTown(maps) {
   // 仕込みの 大なべ（そのあとも ずっと）
   const pot = npc('c14d_pot', '大なべ', [P.pot.x, P.pot.y], 'c14dx_pot', 'c14d_pot_talk', { dir: 'down', show: { all: [C14D.invite] } });
   pot.noShadow = true;
+  pot.scale = 0.88; // 食卓の 西の はしを かくさない（2.5D）
   m.npcs.push(pot);
   // 人
   for (const f of [...PARTY_FOLK, ...PARTY_FILL]) {
