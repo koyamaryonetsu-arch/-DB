@@ -71,13 +71,22 @@ self.addEventListener('message', (e) => {
 // ・のこすのは 今の 版と 直前の 版だけ（古い ものは そうじ）
 const FILES = 'kizuna-files-v1';
 const META = 'kizuna-meta-v1';
-const FEW = 40; // 足りないのが これ以下なら 1つずつ、多ければ パック 1本
+// 足りない 物の 取りかた:
+//   40こまで … 1つずつ
+//   それより 多い … 足りない ファイルだけを 1本に まとめて もらう（pack-part.json。server/static.js の servePart）
+//     ← 前は 41こ 変わる だけで 全部（2000こ・6〜7.5MB）を 読みなおして いた。ふつうの 更新では 100〜300こ なので、
+//        更新の たびに スマホの 待ち時間が 長かった。中みの たしかめかたは 前と 同じ（ハッシュ）
+//   だめなら 全部の パック（pack.json）→ それも だめなら ページが 今までの 読み方で 読む
+const FEW = 40;
+const PART_MAX = 0.6; // これより 多く 足りなければ、はじめから 全部の パック（はじめての 人など）
+const PART_WAIT = 6000; // この 間 何も とどかなければ あきらめる（ページは 8秒で あきらめる ので それより 前）
 // mem: ハッシュ → 中み（読みこみの あいだ メモリに おく。しばらく 使わなければ すてる）
-const pack = { off: false, manifests: new Map(), mem: new Map(), memTimer: 0, loading: new Map() };
+const pack = { off: false, manifests: new Map(), mem: new Map(), memTimer: 0, busy: 0, loading: new Map() };
 const MEM_KEEP = 60000;
 function memKeep() {
   clearTimeout(pack.memTimer);
-  pack.memTimer = setTimeout(() => { pack.mem.clear(); pack.loading.clear(); }, MEM_KEEP);
+  // 用意して いる 間は すてない（回線が おそいと、1分 いじょう かかる）
+  pack.memTimer = setTimeout(() => { if (pack.busy) memKeep(); else { pack.mem.clear(); pack.loading.clear(); } }, MEM_KEEP);
 }
 
 // スコープ（sw.js の ある 所）からの パス
@@ -187,6 +196,14 @@ async function readList(meta) {
 // 版 v を 用意する（持っていない ファイルだけ 取りに 行く）。
 // もどりち: 返事の あとに する こと（しまう・そうじ）か null
 async function prepare(v, progress) {
+  pack.busy++;
+  try {
+    return await prepareNow(v, progress);
+  } finally {
+    pack.busy--;
+  }
+}
+async function prepareNow(v, progress) {
   if (!/^[A-Za-z0-9]{1,40}$/.test(v)) throw new Error('bad version');
   // もう 用意してある 版: まとめを メモリに 読むだけ
   if (await readManifest(v)) {
@@ -206,48 +223,17 @@ async function prepare(v, progress) {
   const list = await readList(meta);
   const prev = list.filter((x) => x !== v).pop();
   if (prev) await loadBundle(prev);
-  const need = Object.keys(m.files).filter((rel) => !pack.mem.has(m.files[rel]));
+  const all = Object.keys(m.files);
+  const lacking = () => all.filter((rel) => !pack.mem.has(m.files[rel]));
   // ハッシュが 合う ものだけ 使う
   const take = async (rel, text) => {
-    if ((await sha(text)) !== m.files[rel]) return false;
+    if (typeof text !== 'string' || (await sha(text)) !== m.files[rel]) return false;
     pack.mem.set(m.files[rel], text);
     return true;
   };
-  if (need.length && need.length <= FEW) {
-    let done = 0;
-    progress(0, need.length);
-    await pool(need, 8, async (rel) => {
-      const r = await fetch(`${base}${rel}?v=${v}`);
-      if (!r.ok) throw new Error(`${rel} ${r.status}`);
-      await take(rel, unstamp(await r.text(), v));
-      progress(++done, need.length);
-    });
-  } else if (need.length) {
-    const r = await fetch(`${base}pack.json?v=${v}`);
-    if (!r.ok) throw new Error(`pack ${r.status}`);
-    const total = m.size || 1;
-    let text;
-    if (r.body && r.body.getReader) {
-      // 進みぐあいを 知らせながら 読む
-      const reader = r.body.getReader();
-      const dec = new TextDecoder();
-      const parts = [];
-      let got = 0;
-      let last = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        got += value.length;
-        parts.push(dec.decode(value, { stream: true }));
-        if (Date.now() - last > 150) { last = Date.now(); progress(Math.min(got, total), total); }
-      }
-      parts.push(dec.decode());
-      text = parts.join('');
-    } else {
-      text = await r.text();
-    }
-    progress(total, total);
-    const p = JSON.parse(text);
+  // まとめ（全部の パック・足りない 物だけの パック）を 読んで、中みを たしかめて メモリへ
+  const takePack = async (res2, need, total, quiet) => {
+    const p = JSON.parse(await readText(res2, total, progress, quiet));
     if (!p || p.v !== v || !p.files) throw new Error('pack version');
     // たしかめる あいだも「動いている」と 知らせる（ページは 返事が 止まると あきらめる）
     let checked = 0;
@@ -257,7 +243,41 @@ async function prepare(v, progress) {
       if (++checked % 100 === 0) progress(total, total);
     });
     progress(total, total);
+  };
+  let need = lacking();
+  if (need.length && need.length <= FEW) {
+    let done = 0;
+    progress(0, need.length);
+    await pool(need, 8, async (rel) => {
+      const r = await fetch(`${base}${rel}?v=${v}`);
+      if (!r.ok) throw new Error(`${rel} ${r.status}`);
+      await take(rel, unstamp(await r.text(), v));
+      progress(++done, need.length);
+    });
+  } else if (need.length && need.length <= all.length * PART_MAX) {
+    // 足りない ファイルだけを 1本で。だめなら（古い サーバー・とちゅうで 切れた・返事が ない）下の 全部の パックへ
+    const stop = typeof AbortController === 'function' ? new AbortController() : null;
+    let timer = 0;
+    const quiet = () => { clearTimeout(timer); timer = setTimeout(() => { if (stop) stop.abort(); }, PART_WAIT); };
+    try {
+      quiet();
+      const r = await fetch(`${base}pack-part.json?v=${v}&need=${needMark(all, need)}`, { cache: 'no-store', ...(stop ? { signal: stop.signal } : {}) });
+      if (!r.ok) throw new Error(`part ${r.status}`);
+      await takePack(r, need, Number(r.headers.get('X-Kizuna-Size')) || m.size, quiet);
+    } catch (err) { /* 下へ */ } finally {
+      clearTimeout(timer);
+    }
   }
+  need = lacking();
+  if (need.length) {
+    progress(0, m.size || 1);
+    const r = await fetch(`${base}pack.json?v=${v}`);
+    if (!r.ok) throw new Error(`pack ${r.status}`);
+    await takePack(r, need, m.size || 1);
+  }
+  // 1つでも 足りなければ 使わない（ページは 今までの 読み方で、全部を ネットから 読む。
+  // 前は 足りない 物だけ ネットから 読んで いた。その 間に サーバーが 新しい 版に なると、新旧が まざる）
+  if (lacking().length) throw new Error('pack incomplete');
   remember(v, m);
   memKeep();
   // ここで ページに「できた」と 返す。
@@ -282,6 +302,44 @@ async function prepare(v, progress) {
     pack.loading.set(v, Promise.resolve(true));
     await meta.put(manifestKey(v), new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/json' } }));
   };
+}
+
+// 要る ファイルの 印（server/static.js の readNeed と 同じ きまり）: 目録の じゅんばんに 要る＝1。6つずつ 1文字
+const NEED_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function needMark(all, need) {
+  const want = new Set(need);
+  let out = '';
+  for (let i = 0; i < all.length; i += 6) {
+    let n = 0;
+    for (let k = 0; k < 6; k++) if (i + k < all.length && want.has(all[i + k])) n |= 32 >> k;
+    out += NEED_CHARS[n];
+  }
+  return out;
+}
+
+// 返事の 中みを、進みぐあいを 知らせながら 読む（alive … 少しでも とどいたら よぶ）
+async function readText(r, total, progress, alive) {
+  if (!r.body || !r.body.getReader) {
+    const t = await r.text();
+    progress(total, total);
+    return t;
+  }
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  const parts = [];
+  let got = 0;
+  let last = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (alive) alive();
+    got += value.length;
+    parts.push(dec.decode(value, { stream: true }));
+    if (Date.now() - last > 150) { last = Date.now(); progress(Math.min(got, total), total); }
+  }
+  parts.push(dec.decode());
+  progress(total, total);
+  return parts.join('');
 }
 
 // n こずつ ならべて 動かす
