@@ -11,7 +11,7 @@ import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { C14A_ART, C14A_CHILD } from './c14a-names.js';
-import { HOUSE_POS14A, seatIndex14a } from './c14a-rows.js';
+import { HOUSE_POS14A } from './c14a-rows.js';
 import { cells14a } from './c14a.js';
 import { C14B, C14B_NEED, C14B_VERSE, C14B_TRACKS, C14B_TABLE, PART4_C14B_OPEN } from './c14b-flags.js';
 import { C14B_MAP, C14B_MAP_IDS, C14B_NOW, C14B_MARK, C14B_KEY, C14B_ART, C14B_TOWN_NAME, C14B_FOOT_NAME, C14B_STALK_NAME, C14B_HOUSE_NAME, C14B_GIANT_FULL, C14B_GOOSE_FULL } from './c14b-names.js';
@@ -76,6 +76,8 @@ const TOWN_LEGEND = {
 };
 const Q4 = ['NW', 'NE', 'SW', 'SE'];
 const BIG = (k, i) => T[`C14${k === 'BIG' ? 'A' : 'B'}_${k}_${Q4[i]}`];
+// 食卓の 上（昼は 人が すわって いて、はしと まん中の あいだ だけ しらべられる）
+const TABLE_AT = { '16,13': 1, '27,13': 2, '15,20': 3, '28,20': 4, '20,20': 5, '22,20': 6 };
 function buildTown() {
   const rows = TOWN_ROWS14B;
   const t = parseRows16(rows, TOWN_LEGEND);
@@ -93,7 +95,7 @@ function buildTown() {
   for (const tb of TABLES14B) for (let x = tb.x0; x <= tb.x1; x++) {
     const one = tb.y === P.wet.y && x === P.wet.x;
     m.gates.push({ x, y: tb.y, open: one ? T.C14B_TABLE_ONE : x === tb.x0 ? T.C14B_EMPTY_L : x === tb.x1 ? T.C14B_EMPTY_R : T.C14B_EMPTY, flag: DUSK });
-    act(m, x, tb.y, one ? 'c14b_one' : `c14b_table${(seatIndex14a(x, tb.y) % 6) + 1}`);
+    act(m, x, tb.y, one ? 'c14b_one' : `c14b_table${TABLE_AT[`${x},${tb.y}`] || (x % 6) + 1}`);
     for (const y of [tb.y - 1, tb.y + 1]) if (at(rows)(x, y) === 'i') act(m, x, y, 'c14b_bench', EVE);
   }
   m.nightGlow = [{ ...P.wet, r: 1.2, flag: DUSK }];
@@ -121,7 +123,7 @@ function buildTown() {
   const kid = (id, x, y, show) => { const n = npc(id, C14A_CHILD, [x, y], C14A_ART.child, 'c14b_owan', { dir: 'down', show }); n.noShadow = true; m.npcs.push(n); };
   kid('c14b_owan', P.child.x, P.child.y, DAY);
   kid('c14b_owan_eve', P.seat.x, P.seat.y, { all: [DUSK], not: [C14B.vow] });
-  for (const [id, name, sprite, x, y, dir] of [...FOLK_KIDS, ...FOLK]) m.npcs.push(npc(id, name, [x, y], sprite, id, { dir, show: DAY }));
+  for (const [id, name, sprite, x, y, dir, mute] of [...FOLK_KIDS, ...FOLK]) { const n = npc(id, name, [x, y], sprite, mute ? null : id, { dir, show: DAY }); if (mute) n.deco = true; m.npcs.push(n); }
   m.npcs.push(npc('c14b_shoe', '小さなくつ', [27, 21], 'c14bx_shoe', 'c14b_shoe', { solid: false, show: EVE }));
   m.roofs = P.roofs.map(([x, y, w, h, color]) => ({ x, y, w, h, color }));
   // 場面 1 の つづき（とちゅうで 切れた 時）・場面 7 の つづき（ボスの あと 切れた 時）

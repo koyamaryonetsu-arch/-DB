@@ -135,7 +135,7 @@ export const QV_MEET_C14B = [
     need: C14B.act2, wait: C14B.act2,
     who: 'ガリガン', npc: 'qv_a9_host', sprite: C14B_ART.giantOld, spot: [25, 17],
     cond: '第4部第3章第2幕をクリアしたあと、谷の村に入る',
-    reward: { vehicle: 'qv_big_spoon', items: [[QV_ITEM.jobSeed, 3]], gold: 8000, title: '時をこえた届け人' },
+    reward: { vehicle: 'qv_big_spoon', items: [[QV_ITEM.jobSeed, 3]], gold: 8000, title: '時を越えた届け人' },
   },
   // 家族の 職業の いらい（食べ物の 国 … 料理人）。遊びの 中みは world/qv-scenes-c14b.js
   {

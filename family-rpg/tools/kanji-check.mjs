@@ -829,6 +829,10 @@ export function gameFiles() {
     'public/js/shared/maps/c14a-flags.js', 'public/js/shared/maps/c14a-names.js', 'public/js/shared/maps/c14a-rows.js', 'public/js/shared/maps/c14a.js',
     'public/js/shared/data/story-c14.js', 'public/js/shared/data/story-c14a.js', 'public/js/shared/data/story-c14a-gifts.js', 'public/js/shared/data/encounters-c14a-gift.js',
     'public/js/client/render/c14a-npc-x.js', 'public/js/client/render/tiles-c14ax.js',
+    // 第146回 A班: 第2幕
+    'public/js/shared/maps/c14b-flags.js', 'public/js/shared/maps/c14b-names.js', 'public/js/shared/maps/c14b-rows.js', 'public/js/shared/maps/c14b-folk.js', 'public/js/shared/maps/c14b.js',
+    'public/js/shared/data/story-c14b.js', 'public/js/shared/data/story-c14b-fair.js', 'public/js/shared/data/encounters-c14b-fair.js', 'public/js/shared/world/qv-scenes-c14b.js',
+    'public/js/client/render/c14b-npc-x.js', 'public/js/client/render/tiles-c14bx.js',
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',

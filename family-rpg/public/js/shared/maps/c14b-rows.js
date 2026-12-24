@@ -70,6 +70,22 @@ const brushTool = (g, ch) => {
   const line = (pts, r) => { for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i], n = Math.ceil(Math.hypot(bx - ax, by - ay) * 2); for (let k = 0; k <= n; k++) brush(ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n, r); } };
   return { brush, line };
 };
+// 1マス はばの 曲がりかどを なくす（ななめの 内がわを うめる）
+const WALK = new Set(['.', 'o', 'g', '<', '>', 'D', 'c']);
+function round(g, ch) {
+  const ok = (x, y) => WALK.has(g[y]?.[x]);
+  for (let k = 0, more = true; more && k < 12; k++) {
+    more = false;
+    for (let y = 1; y < g.length - 1; y++) for (let x = 1; x < g[0].length - 1; x++) {
+      if (!ok(x, y)) continue;
+      const N = ok(x, y - 1), S = ok(x, y + 1), E = ok(x + 1, y), W = ok(x - 1, y);
+      if (N + S + E + W === 1) { const c = g[y][x]; if (c === '.' || c === 'o') { g[y][x] = 'v'; more = true; } continue; }
+      if (N + S + E + W !== 2 || !((N || S) && (E || W))) continue;
+      const ex = x + (E ? 1 : -1), ey = y + (S ? 1 : -1);
+      if (!ok(ex, ey)) { g[ey][ex] = ch(ex, ey); more = true; }
+    }
+  }
+}
 // 1（30×38）: 下の はし → 西の 葉（宝箱）・東の 葉（豆）→ まん中の 土 → とぎれた つる → 上の 葉 → 上へ
 export const STALK1_ROWS14B = (() => {
   const g = grid(30, 38, 'v');
@@ -85,7 +101,8 @@ export const STALK1_ROWS14B = (() => {
   put(g, [[14, 36], [15, 36]], '>');
   put(g, [[13, 3], [14, 3]], '<');
   put(g, [[13, 23]], 'P');
-  put(g, [[4, 17], [25, 33], [4, 6]], 'c');
+  put(g, [[5, 17], [25, 33], [5, 7]], 'c');
+  round(g, () => '.');
   return toRows(g);
 })();
 // 2（30×36）: 下 → 東の 葉 → 西の 葉（豆）→ 土 → とぎれた つる → 雲の 上 → 門の 前（中ボス）→ 屋敷へ
@@ -101,7 +118,8 @@ export const STALK2_ROWS14B = (() => {
   put(g, [[14, 33], [15, 33]], '>');
   put(g, [[14, 2], [15, 2]], 'D');
   put(g, [[15, 24]], 'P');
-  put(g, [[25, 19], [5, 9]], 'c');
+  put(g, [[24, 20], [6, 9]], 'c');
+  round(g, (x, y) => (y < 16 ? 'o' : '.'));
   return toRows(g);
 })();
 export const STALK_ROWS14B = [STALK1_ROWS14B, STALK2_ROWS14B];
@@ -139,12 +157,12 @@ export const HOUSE2_ROWS14B = (() => {
   for (const [x, y] of [[4, 17], [22, 17], [4, 9], [22, 9]]) fill(g, x, y, x + 1, y + 1, 'L');
   put(g, [[7, 3], [20, 3], [8, 17], [19, 17]], 'l'); put(g, [[24, 5]], 'u'); put(g, [[3, 5]], 's');
   put(g, [[6, 0], [7, 0], [20, 0], [21, 0]], 'w');
-  put(g, [[2, 21], [25, 2]], 'c');
+  put(g, [[1, 22], [26, 1]], 'c');
   return toRows(g);
 })();
 export const HOUSE_ROWS14B = [HOUSE1_ROWS14B, HOUSE2_ROWS14B];
 export const HOUSE_POS14B = [
   { up: cellsWith(HOUSE1_ROWS14B, '<'), down: [], out: cellsWith(HOUSE1_ROWS14B, 'E'), arrive: { x: 14, y: 23 }, back: { x: 14, y: 2 },
     item: { x: 2, y: 22 }, soil: cellsWith(HOUSE1_ROWS14B, 'P')[0], gap: cellsWith(HOUSE1_ROWS14B, 'g') },
-  { up: [], down: cellsWith(HOUSE2_ROWS14B, '>'), arrive: { x: 13, y: 21 }, back: { x: 13, y: 21 }, scene: { x: 11, y: 11, w: 6, h: 1 }, boss: { x: 13, y: 5 } },
+  { up: [], down: cellsWith(HOUSE2_ROWS14B, '>'), arrive: { x: 13, y: 21 }, back: { x: 13, y: 21 }, scene: { x: 11, y: 14, w: 6, h: 1 }, boss: { x: 13, y: 5 } },
 ];

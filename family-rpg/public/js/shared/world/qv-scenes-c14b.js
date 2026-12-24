@@ -32,6 +32,7 @@ function pace(st, s, t) {
 
 // ═════════════ 水がめ ═════════════
 export const W_WELL = at({ x: P.well.x, y: P.well.y }), W_JUG = at(P.jug);
+export const W_LEAST = 0.4; // どんなに 走っても、この くらいは のこる（いつかは いっぱいに なる）
 export const W_POUR = 0.5; // いっぱいの 水がめ 1つで 水さしの 半分
 const DANCERS = [{ x: 17, y: 24, w: 1.6, p: 0 }, { x: 22, y: 23.6, w: 1.9, p: 2.1 }, { x: 27, y: 24, w: 1.6, p: 4.2 }];
 const dancerAt = (d, t) => ({ x: d.x + Math.cos(t / 900 + d.p) * 0.5, y: d.y + Math.sin(t / 900 + d.p) * d.w });
@@ -44,9 +45,9 @@ const water = {
       const s = k.parts.find((q) => q.id === j.on);
       if (!s) { if (!g.people.some((q) => q.id === j.on)) Object.assign(j, { on: null, v: 1 }); continue; }
       const v = pace(st, s, g.t);
-      if (v > RUN_LINE) { j.v = Math.max(0, j.v - 0.32 * dt / 1000); if (!j.say) { j.say = 1600; k.sfx('splash'); k.pop(s.x, s.y, 'ちゃぷっ！', 900); } }
+      if (v > RUN_LINE) { j.v = Math.max(W_LEAST, j.v - 0.32 * dt / 1000); if (!j.say) { j.say = 1600; k.sfx('splash'); k.pop(s.x, s.y, 'ちゃぷっ！', 900); } }
       j.say = Math.max(0, (j.say || 0) - dt);
-      for (const d of DANCERS) if (!j.lock && dist(dancerAt(d, g.t), s) < 0.75) { j.lock = 1500; j.v = Math.max(0, j.v - 0.2); k.sfx('splash'); k.pop(s.x, s.y, 'おっとっと！', 1000); }
+      for (const d of DANCERS) if (!j.lock && dist(dancerAt(d, g.t), s) < 0.75) { j.lock = 1500; j.v = Math.max(W_LEAST, j.v - 0.2); k.sfx('splash'); k.pop(s.x, s.y, 'おっとっと！', 1000); }
       if (dist(s, W_JUG) < 1.7) {
         const add = j.v * W_POUR;
         Object.assign(j, { on: null, v: 1, lock: 500 });
@@ -179,7 +180,7 @@ const lamp = {
         else if (has()) { st.lit[i] = true; give(L_FIRE); k.tone(523 * 2 ** ([0, 2, 4, 5, 7, 9, 11][i] / 12), 0.5); k.pop(l.x, l.y - 0.8, 'ともった！', 1100); }
       });
       // 火は 分けても へらない: 家族に さわると 2つに ふえる
-      if (has()) for (const q of k.parts) if (q !== s && !st.fire.has(q.id) && dist(q, s) < 0.8) { st.fire.set(q.id, { t: L_FIRE }); st.fire.set(s.id, { t: L_FIRE }); k.sfx('fire'); k.pop(q.x, q.y, '火が、ふえた！', 1100); }
+      if (has()) for (const q of k.parts) if (q !== s && !st.fire.has(q.id) && dist(q, s) < 0.8) { st.fire.set(q.id, { t: L_FIRE }); st.fire.set(s.id, { t: L_FIRE }); k.sfx('fire'); k.pop(q.x, q.y, '火が、二つに！', 1100); }
     }
     for (const id of [...st.fire.keys()]) if (!g.people.some((s) => s.id === id)) st.fire.delete(id);
     return st.lit.every(Boolean);
@@ -279,10 +280,10 @@ const stall = {
     const q = g.st.stalls?.get(s?.id);
     if (!q) return null;
     const D = STALLS[q.kind];
-    if (q.kind === 'mato') return { t: D.t, n: `${q.pt}点　あと${D.n - q.i}`, g: swing(q.t, q.i), c: '#ffd86a', b: [0.32, 0.68], s: 'まん中に来たら、しらべるボタン！' };
-    if (q.kind === 'kui') return { t: D.t, n: `${q.pt}口`, g: Math.min(1, q.pt / 40), c: q.pt >= D.n ? '#7ad86a' : '#ffb06a', s: `しらべるボタンを、連打！　残り${Math.max(0, Math.ceil((10000 - q.t) / 1000))}秒` };
+    if (q.kind === 'mato') return { t: D.t, n: `${q.pt}点　あと${D.n - q.i}`, g: swing(q.t, q.i), c: '#ffd86a', b: [0.32, 0.68], s: '真ん中に来たら、Aボタン！' };
+    if (q.kind === 'kui') return { t: D.t, n: `${q.pt}口`, g: Math.min(1, q.pt / 40), c: q.pt >= D.n ? '#7ad86a' : '#ffb06a', s: `Aボタンを、連打！　残り${Math.max(0, Math.ceil((10000 - q.t) / 1000))}秒` };
     const x = (q.t - 1200) / BEAT, f = x < -0.5 ? 0 : (x + 0.5) % 1;
-    return { t: D.t, n: `${q.pt}点`, g: f, c: '#ff8a6a', b: [0.36, 0.64], s: x < -0.5 ? 'まん中で、しらべるボタン！　よーい…' : 'どん！　どん！' };
+    return { t: D.t, n: `${q.pt}点`, g: f, c: '#ff8a6a', b: [0.36, 0.64], s: x < -0.5 ? '真ん中で、Aボタン！　よーい…' : 'どん！　どん！' };
   },
 };
 
@@ -367,7 +368,7 @@ const a10 = {
       if (v > 0.7 && !st.pop[i]) { st.pop[i] = 1200; k.pop(POT[i].x, POT[i].y - 0.8, v > 0.88 ? 'ふきこぼれるー！' : 'カタカタ…', 900); if (v > 0.88) k.sfx('buzz'); }
       if (v < 1) return v;
       st.bonus = Math.min(20000, st.bonus + 4000);
-      k.sfx('splash'); k.pop(POT[i].x, POT[i].y, 'ぶしゅーっ！！', 1200); k.say('ふきこぼれた！　…少し、時間がのびた');
+      k.sfx('splash'); k.pop(POT[i].x, POT[i].y, 'ぶしゅーっ！！', 1200); k.say('ふきこぼれた！　…少し、時間が長くなった');
       return 0.45;
     });
     if (Math.floor(st.t / 6000) !== st.turn) { st.turn = Math.floor(st.t / 6000); const hot = k.rng.int(0, 2); st.v = st.v.map((_, i) => (i === hot ? 1.7 : 0.8)); }
