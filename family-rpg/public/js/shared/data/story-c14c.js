@@ -505,9 +505,12 @@ function tableScene() {
     ...N('谷の奥で、霧が割れた。\n下へ、下へ、続く道が見える。'),
     ['look', TP.mist?.[0]?.x ?? 21, TP.mist?.[0]?.y ?? 38],
     ...[[20.6, 38.4], [21.8, 39.1], [22.8, 38.6]].map(([x, y], i) => ['actor', `fg_${i}`, { sprite: 'c14cx_steam', x, y, dir: 'down', lift: 0.1, scale: 1.8, shadow: false, live: 'steam' }]), // 霧が 流れる
-    ...KINGS_AT.map(([k], i) => ['move', `l_${k}`, [[21.5 + (i % 2), 44 + i * 0.3]], { speed: 10, keepDir: true, nowait: i < 3 }]),
-    ...KINGS_AT.map(([k]) => ['remove', `l_${k}`]),
+    // 光が 道を 下りて いく（文を 読む 間も、ゆっくり 進む）
+    ...KINGS_AT.map(([k], i) => ['actor', `l_${k}`, { sprite: C14C_ART.light[k], x: 21.3 + (i % 2) * 0.9, y: 35.2 - i * 0.7, dir: 'down', lift: 0.7, shadow: false, live: 'light' }]),
+    ...KINGS_AT.map(([k], i) => ['move', `l_${k}`, [[21.3 + (i % 2) * 0.9, 41.4 - i * 0.5]], { speed: 0.9, keepDir: true, nowait: true }]),
     ...N('四つの光が、その道を落ちていく。\n足元を照らすみたいに。'),
+    ['wait', 1600],
+    ...KINGS_AT.map(([k]) => ['remove', `l_${k}`]),
     ['bgm', null],
     ['wait', 900],
     ...N('「…ほしい…」\n声は、もう一つだけだった。'),
