@@ -35,7 +35,7 @@ export function c16bcMark(c) {
 // なだれの しるし（サーバーの ようすが かわった 時だけ）。色だけに しない（「まだ」「ぴたっ」の 字も 出す）
 const CSS = `.b-mem.c16c-bare { background: linear-gradient(90deg, rgba(120, 40, 20, 0.92), rgba(60, 20, 30, 0.94)) !important; box-shadow: 0 0 0 2px #ff9a4a inset, 0 0 12px rgba(255, 154, 74, 0.7); }
 .b-mem.c16c-safe { background: linear-gradient(90deg, rgba(20, 88, 64, 0.94), rgba(14, 52, 60, 0.94)) !important; box-shadow: 0 0 0 2px #7af0b8 inset, 0 0 12px rgba(122, 240, 184, 0.6); }
-.b-mem.c16c-bare::after, .b-mem.c16c-safe::after { position: absolute; right: 4px; top: -9px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
+.b-mem.c16c-bare::after, .b-mem.c16c-safe::after { position: absolute; right: 46px; top: -5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
 .b-mem.c16c-bare::after { content: 'まだ'; background: #b0441c; }
 .b-mem.c16c-safe::after { content: 'ぴたっ'; background: #1c7a54; }`;
 let css = false;
