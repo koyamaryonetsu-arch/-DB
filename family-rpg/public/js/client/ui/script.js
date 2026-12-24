@@ -65,7 +65,11 @@ export class ScriptPlayer {
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
           if (step[0] === 'choice' || step[0] === 'askText') choice = r;
         }
-        if (!msg.spectator) this.game.net.send({ t: 'ack', runId: msg.runId, choice });
+        if (!msg.spectator) {
+          const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
+          this.game.ackRun = ack; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
+          this.game.net.send(ack);
+        }
       }
     } finally {
       if (gen === this.gen) {
