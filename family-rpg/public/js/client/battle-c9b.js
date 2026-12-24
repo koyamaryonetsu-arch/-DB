@@ -49,6 +49,8 @@ import { c13dSprite, c13dDraw, c13dPresent } from './battle-c13d.js';
 import { c14aDraw, c14aPresent } from './battle-c14a.js';
 // 第4部 第3章 第2幕: 大ガチョウ・ガリガン（battle-c14b.js。技の 絵は render/skfx-m5.js）
 import { c14bDraw, c14bPresent } from './battle-c14b.js';
+// 第4部 第3章 第3幕: ほしがり 4たい（battle-c14c.js。技の 絵は render/skfx-m6.js）
+import { c14cDraw, c14cPresent } from './battle-c14c.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -253,6 +255,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c14aDraw(scene, x, m, c, px, py, w, h, base);
   // 第4部 第3章 第2幕: 前ぶれ・卵の 番の 数・手に 取った 物・大皿の しるし（battle-c14b.js）
   c14bDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第3章 第3幕: 前ぶれと 返し方・まっ暗・すきだらけの しるし（battle-c14c.js）
+  c14cDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -372,6 +376,8 @@ export function c9bPresent(scene, ev) {
   c14aPresent(scene, ev);
   // 第4部 第3章 第2幕（battle-c14b.js）
   c14bPresent(scene, ev);
+  // 第4部 第3章 第3幕（battle-c14c.js）
+  c14cPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────
@@ -380,8 +386,9 @@ function teruUseful(scene) {
   const en = scene.enemies?.() || [];
   // 第3部 第2章 第1幕: モルドの カビの かべ・カビの ある 仲間（battle-c10a.js）
   // 第3部 第2章 第2幕: シロフクロウ（てらすと 本物が 光る。battle-c10b.js）
+  // 第4部 第3章 第3幕: ランプのほしがりの まっ暗（battle-c14c.js）
   // 第3部 第2章 第3幕: たいさの 雷の 前ぶれ（まぶしく して 外す）・アルゴルの やみの とばり（battle-c10c.js）
-  return en.some((e) => e.alive && (e.kDark || e.hide9 || e.wall || (e.c10Kind === 'owl' && !e.c10Down && !en.some((o) => o.owlLit)) || (e.c10Kind === 'colonel' && !e.c10Down && !e.dazzle && (e.stones || []).some((s) => s.lit)) || (e.c10Kind === 'algol' && !e.c10Down && e.veil > 0) || (e.species === 'c10d_copy' && e.mirror) || (e.c11cKind === 'ace' && !e.c11cDown && (e.cards11c || []).some((k) => !k.up && !k.used && !k.eaten)) || (e.c11dKind === 'queen' && !e.c11dDown && (e.rings11d || []).some((r) => r.m.includes('spica'))))) || (scene.allies?.() || []).some((x) => x.alive && x.kabi10 > 0);
+  return en.some((e) => e.alive && (e.kDark || e.hide9 || (e.c14cKind === 'dark' && e.ask14c) || e.wall || (e.c10Kind === 'owl' && !e.c10Down && !en.some((o) => o.owlLit)) || (e.c10Kind === 'colonel' && !e.c10Down && !e.dazzle && (e.stones || []).some((s) => s.lit)) || (e.c10Kind === 'algol' && !e.c10Down && e.veil > 0) || (e.species === 'c10d_copy' && e.mirror) || (e.c11cKind === 'ace' && !e.c11cDown && (e.cards11c || []).some((k) => !k.up && !k.used && !k.eaten)) || (e.c11dKind === 'queen' && !e.c11dDown && (e.rings11d || []).some((r) => r.m.includes('spica'))))) || (scene.allies?.() || []).some((x) => x.alive && x.kabi10 > 0);
 }
 export function c9bCmdItems(scene, a) {
   // 第3部 第1章 第3幕: こたえる・ひっくり返す（battle-c9c.js。てらすより 先）
