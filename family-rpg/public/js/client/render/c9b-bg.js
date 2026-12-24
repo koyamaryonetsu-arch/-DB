@@ -47,8 +47,9 @@ import { C14C_BG, C14C_DECOS, drawC14cBg, drawC14cFloorBg } from './c14c-bg.js';
 // 第148回 第4幕（谷の いちばん下・いちばん おく・わけあう日の 夜明け。c14d-bg.js）
 import { C14D_BG, C14D_DECOS, drawC14dBg, drawC14dFloorBg } from './c14d-bg.js';
 import { C15A_BG, C15A_DECOS, drawC15aBg, drawC15aFloorBg } from './c15a-bg.js'; // 第150回 第5部 第1幕
-import { C15C_BG, C15C_DECOS, drawC15cBg, drawC15cFloorBg } from './c15c-bg.js'; // 第153回 第5部 第3幕
 import { C15D_BG, C15D_DECOS, drawC15dBg, drawC15dFloorBg } from './c15d-bg.js'; // 第154回 第5部 第4幕
+import { C15B_BG, C15B_DECOS, drawC15bBg, drawC15bFloorBg } from './c15b-bg.js'; // 第151回 第5部 第2幕
+import { C15C_BG, C15C_DECOS, drawC15cBg, drawC15cFloorBg } from './c15c-bg.js'; // 第153回 第5部 第3幕
 
 const BW = 256, BH = 144;
 
@@ -78,8 +79,9 @@ export const C9B_BG = {
   ...C14C_BG,
   ...C14D_BG,
   ...C15A_BG,
-  ...C15C_BG,
   ...C15D_BG,
+  ...C15B_BG,
+  ...C15C_BG,
 };
 export const C9B_DECOS = new Set(Object.keys(C9B_BG));
 
@@ -234,8 +236,9 @@ export function drawC9bBg(x, d, hor) {
   if (C14C_DECOS.has(d.deco)) return drawC14cBg(x, d, hor);
   if (C14D_DECOS.has(d.deco)) return drawC14dBg(x, d, hor);
   if (C15A_DECOS.has(d.deco)) return drawC15aBg(x, d, hor);
-  if (C15C_DECOS.has(d.deco)) return drawC15cBg(x, d, hor);
   if (C15D_DECOS.has(d.deco)) return drawC15dBg(x, d, hor);
+  if (C15B_DECOS.has(d.deco)) return drawC15bBg(x, d, hor);
+  if (C15C_DECOS.has(d.deco)) return drawC15cBg(x, d, hor);
   if (d.deco === 'c9b_feast') drawFeast(x, hor);
   else drawUnder(x, hor);
 }
@@ -265,8 +268,9 @@ export function drawC9bFloorBg(x, d, hor) {
   if (C14C_DECOS.has(d.deco)) return drawC14cFloorBg(x, d, hor);
   if (C14D_DECOS.has(d.deco)) return drawC14dFloorBg(x, d, hor);
   if (C15A_DECOS.has(d.deco)) return drawC15aFloorBg(x, d, hor);
-  if (C15C_DECOS.has(d.deco)) return drawC15cFloorBg(x, d, hor);
   if (C15D_DECOS.has(d.deco)) return drawC15dFloorBg(x, d, hor);
+  if (C15B_DECOS.has(d.deco)) return drawC15bFloorBg(x, d, hor);
+  if (C15C_DECOS.has(d.deco)) return drawC15cFloorBg(x, d, hor);
   if (d.deco === 'c9b_feast') {
     x.fillStyle = 'rgba(0,0,0,0.2)';
     for (let y = hor + 6; y < BH; y += 8) x.fillRect(0, y, BW, 1);

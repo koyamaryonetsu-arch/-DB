@@ -238,6 +238,12 @@ export const T = {
   C15D_BUSH: 1627, C15D_ROCK: 1628, C15D_TUSK: 1629, C15D_GLOW: 1630, C15D_SKULL: 1631, C15D_LAMP: 1632, C15D_SIGN: 1633, C15D_NESTRIM: 1634,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
+  // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
+  C15AX_TENTSPOT: 1401, C15AX_ROPE: 1402, C15AX_LID: 1403, C15AX_BATH: 1404, C15AX_PICTURE: 1405, C15AX_BIGDRUM: 1406, C15AX_DOWNHOLE: 1407, C15AX_LINE: 1408, C15AX_BASE: 1409,
+  // 第5部 第1章 第2幕の 絵の 係の 物（第151回。1441〜1500。render/tiles-c15b.js）
+  C15B_BELOW: 1441, C15B_RTOP: 1442, C15B_SPIRE: 1443, C15B_PERCH: 1444,
+  // 第5部 第1章 第2幕の 物語の 係の 物（第151回。1501〜1520。render/tiles-c15bx.js）
+  C15BX_HIDE: 1501, C15BX_HIDE_EDGE: 1502, C15BX_MUD: 1503, C15BX_FLAT: 1504,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1306,9 +1312,9 @@ def(T.C15A_SFLOOR, 'c15a_sfloor', { mapColor: '#f4e6da' }); // 貝の 中の 床
 def(T.C15A_SWALL, 'c15a_swall', { solid: true, mapColor: '#8c5e82' }); // 貝の 中の かべ
 def(T.C15A_SRAMP, 'c15a_sramp', { mapColor: '#eebfb4' }); // うずの 帯
 def(T.C15A_PEARL, 'c15a_pearl', { solid: true, talkThrough: true, anim: true, mapColor: '#f0e4f4' }); // 光る 真珠
-def(T.C15A_CORAL, 'c15a_coral', { solid: true, mapColor: '#f08070' }); // さんご
+def(T.C15A_CORAL, 'c15a_coral', { solid: true, talkThrough: true, mapColor: '#f08070' }); // さんご
 def(T.C15A_UPHOLE, 'c15a_uphole', { mapColor: '#fff0b8' }); // 上の 階へ
-def(T.C15A_ASH, 'c15a_ash', { mapColor: '#8a7c78' }); // たき火の あと
+def(T.C15A_ASH, 'c15a_ash', { solid: true, talkThrough: true, mapColor: '#8a7c78' }); // たき火の あと
 def(T.C15A_DRUM, 'c15a_drum', { solid: true, talkThrough: true, mapColor: '#c89058' }); // 木の 太鼓
 def(T.C15A_STOP, 'c15a_stop', { mapColor: '#f9e8d6' }); // 貝の てっぺん
 def(T.C15A_SKY, 'c15a_sky', { solid: true, mapColor: '#a8dcf4' }); // 貝の ふちの 外
@@ -1461,6 +1467,25 @@ def(T.C14CX_BELL, 'c14cx_bell', { solid: true, mapColor: '#b8dcf4' }); // 谷の
 def(T.C14CX_BELL_ON, 'c14cx_bell_on', { solid: true, anim: true, mapColor: '#ffe890' }); // 鳴った 風鈴
 def(T.C14CX_ROCK, 'c14cx_rock', { solid: true, mapColor: '#8a909e' }); // 石の ゆかの 上の 岩（T.ROCK は 下が 草）
 def(T.C14CX_LEDGE, 'c14cx_ledge', { solid: true, mapColor: '#5a6272' }); // 水路の 手前の ひくい 石（2.5Dで 水と 人が かくれない）
+// 第5部 第1章 第1幕（第150回。絵は render/tiles-c15a.js・tiles-c15ax.js）
+def(T.C15AX_TENTSPOT, 'c15ax_tentspot', { solid: true, talkThrough: true, mapColor: '#c8a070' }); // たたんだ テント
+def(T.C15AX_ROPE, 'c15ax_rope', { solid: true, talkThrough: true, mapColor: '#c8a878' }); // つなと くい
+def(T.C15AX_LID, 'c15ax_lid', { solid: true, talkThrough: true, mapColor: '#d8b8a8' }); // 貝の ふた
+def(T.C15AX_BATH, 'c15ax_bath', { solid: true, talkThrough: true, anim: true, mapColor: '#d8b8e8' }); // 貝の おふろ
+def(T.C15AX_PICTURE, 'c15ax_picture', { solid: true, talkThrough: true, mapColor: '#d8b0a8' }); // かべの 絵
+def(T.C15AX_BIGDRUM, 'c15ax_bigdrum', { solid: true, talkThrough: true, mapColor: '#d8954a' }); // 大きな 太鼓
+def(T.C15AX_DOWNHOLE, 'c15ax_downhole', { mapColor: '#6a5068' }); // 下への 口・外への 口
+def(T.C15AX_LINE, 'c15ax_line', { solid: true, talkThrough: true, mapColor: '#f0ece0' }); // ほした 服
+def(T.C15AX_BASE, 'c15ax_base', { solid: true, mapColor: '#f0e4c8' }); // 巻き貝の 下の 砂（入れない）
+// 第5部 第1章 第2幕（第151回）
+def(T.C15BX_HIDE, 'c15bx_hide', { mapColor: '#8fa6b8' }); // 首長の 背中の 肌（歩ける）
+def(T.C15BX_HIDE_EDGE, 'c15bx_hide_edge', { solid: true, mapColor: '#64798c' }); // 背中の ふち
+def(T.C15BX_MUD, 'c15bx_mud', { mapColor: '#8a6a48' }); // ぬかるみ
+def(T.C15BX_FLAT, 'c15bx_flat', { mapColor: '#b8c468' }); // たおれた 草
+def(T.C15B_BELOW, 'c15b_below', { solid: true, mapColor: '#5f9f4c' }); // 高い 岩の 下（下の けしきが 見える。map.far15）
+def(T.C15B_RTOP, 'c15b_rtop', { mapColor: '#dcc49a' }); // 渡り鳥の 岩の 上
+def(T.C15B_SPIRE, 'c15b_spire', { solid: true, mapColor: '#a07c5a' }); // 岩の 柱（上に 草と 巣）
+def(T.C15B_PERCH, 'c15b_perch', { solid: true, mapColor: '#4c9a4c' }); // 小さな 木と 小鳥（首長の 背中）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

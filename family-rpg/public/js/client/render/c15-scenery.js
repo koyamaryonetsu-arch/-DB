@@ -14,6 +14,7 @@ import { herdCovers } from '../../shared/c15-herd.js';
 import { makeCanvas } from './pixel.js';
 import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
+import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
 const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`];
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
@@ -23,7 +24,7 @@ export const SCENE_OF = {
   [t('DRIFT')]: [['drift'], 0.5, 0.86, 0], [t('BONE')]: [['bone'], 0.5, 0.9, 0], [t('BIGSHELL')]: [['bigshell'], 0.5, 0.92, 0], [t('SHELL2')]: [['shell2'], 0.5, 0.92, 0],
   [t('TENT_NW')]: [['tent'], 1, 1.8, 0], [t('TENT2')]: [['tent2'], 1, 1.85, 0], [t('HUT')]: [['hut'], 1, 1.85, 0], [t('PIT')]: [['pit'], 0.5, 0.9, 0], [t('FIRE')]: [['fire0'], 0.5, 0.9, 0], [t('LOG')]: [['log'], 0.5, 0.84, 0],
   [t('BOARD')]: [['board'], 0.5, 0.84, 0], [t('STALL')]: [['stall'], 0.5, 0.9, 0], [t('NEST')]: [['nest'], 0.5, 0.78, 0], [t('CRATES')]: [['crates'], 0.5, 0.9, 0], [T.C15AX_TENTSPOT]: [['tentroll'], 0.5, 0.9, 0], [T.C15AX_ROPE]: [['stake'], 0.5, 0.9, 0], [T.C15AX_LINE]: [['washing'], 0.5, 0.9, 0],
-  [t('PEARL')]: [['pearl0'], 0.5, 0.86, 0], [t('CORAL')]: [['coral'], 0.5, 0.86, 0.06], [t('DRUM')]: [['drum'], 0.5, 0.86, 0], [t('HORN')]: [['horn'], 0.5, 0.92, 0],
+  [t('PEARL')]: [['pearl0'], 0.5, 0.86, 0], [t('CORAL')]: [['coral'], 0.5, 0.86, 0.06], [t('DRUM')]: [['drum'], 0.5, 0.86, 0], [t('HORN')]: [['horn'], 0.5, 0.92, 0], [T.C15B_SPIRE]: [['spire0', 'spire1', 'spire2'], 0.5, 0.86, 0], [T.C15B_PERCH]: [['perch'], 0.5, 0.86, 0],
   // 第153回 第3幕（絵は c15c-scene-parts.js。2マス以上の 物は 左上の マスだけに）
   [c('JTREE')]: [['jtree0', 'jtree1'], 0.5, 0.86, 0.1], [c('BROAD')]: [['broad0', 'broad1'], 0.5, 0.84, 0.1], [c('ORCHID')]: [['orchid'], 0.5, 0.86, 0.06], [c('LIANA')]: [['liana'], 0.5, 0.86, 0], [c('RIDEBUD')]: [['ridebud'], 0.5, 0.86, 0], [c('RIDEOPEN')]: [['rideopen'], 0.5, 0.86, 0],
   [c('HOUSE1')]: [['house1'], 1.5, 1.86, 0], [c('HOUSE2')]: [['house2'], 1.5, 1.86, 0], [c('HOUSE3')]: [['house3'], 1.5, 1.86, 0], [c('BIGDRUM')]: [['bigdrum'], 1.5, 1.8, 0], [c('DRUMS')]: [['drums'], 0.5, 0.86, 0], [c('LANTERN')]: [['lamp0'], 0.6, 0.86, 0], [c('TABLE')]: [['feast'], 1.5, 0.86, 0], [c('POT')]: [['pot0'], 0.5, 0.88, 0],
@@ -35,7 +36,7 @@ export const SCENE_OF = {
 };
 const ANIM = { blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
 const SIZE = { palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
-const LOW = new Set(['nest']); // 人が 上に のる
+const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 const FLIPS = /^(jtree|broad|orchid|bones|dtree|redbush|drock|tusk|shroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(fire|pearl|fall|pot|lamp|blamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
@@ -60,7 +61,7 @@ export function sceneOf(f) {
   if (!m || m.c15 === false) return null;
   const mem = f.sceneMem;
   if (mem?.m === m && mem.none) return null;
-  const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => +!!f.gateFlag(fl)).join('') : +!!f.gateFlag(g.flag))).join('') + (m.scenery || []).map((s) => +(!s.flag || !!f.hasFlag(s.flag))).join('');
+  const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => +!!f.gateFlag(fl)).join('') : +!!f.gateFlag(g.flag))).join('') + (m.scenery || []).map((s) => +((!s.flag || !!f.hasFlag(s.flag)) && !(s.not && f.hasFlag(s.not)))).join('');
   if (mem?.m === m && mem.sig === sig) return mem;
   const list = [], gate = (fl) => f.gateFlag(fl);
   let any = false;
@@ -74,7 +75,7 @@ export function sceneOf(f) {
     const [ks, dx, dy, j] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[Math.floor(z * ks.length) % ks.length];
     list.push({ k, x: x + dx + (r - 0.5) * 2 * j, y: y + dy + (q - 0.5) * 2 * j, s: (SIZE[k] || 1) * (j ? 0.9 + hash2(hx, hy, 304) * 0.2 : 1), hay: hay ? [x, y, id === T.C15A_THICK] : null, flip: FLIPS.test(k) && z * 97 % 1 > 0.5 });
   }
-  for (const s of m.scenery || []) if (!s.flag || f.hasFlag(s.flag)) { list.push({ s: 1, ...s }); any = true; }
+  for (const s0 of m.scenery || []) if ((!s0.flag || f.hasFlag(s0.flag)) && !(s0.not && f.hasFlag(s0.not))) { const s = SCENE_PARTS[s0.k] ? s0 : LIKE[s0.k] && { ...s0, k: LIKE[s0.k] }; any = true; if (s) list.push({ s: 1, ...s }); } // まだ 無い 絵は 出さない
   if (!any && !m.prints) { f.sceneMem = { m, none: true }; return null; }
   list.sort((a, b) => a.y - b.y);
   const rows = Array.from({ length: m.h + 1 }, () => []);
@@ -91,10 +92,13 @@ export function sceneOf(f) {
     for (const b of l) b.B = B;
     blocks.push(B);
   }
+  const cell = new Map(); // 草の マス → 何番目（たおれた 道）
+  if (m.trail) list.forEach((e, i) => { if (e.hay) cell.set(e.hay[1] * m.w + e.hay[0], i); });
+  for (const l of hays) for (const b of l) for (const e of b.items) e.bun = b;
   const S = setFor(m);
   for (const k of new Set(list.map((e) => e.k))) { S.want(k); const a = ANIM[k]; if (a) for (let i = 1; i < a[0]; i++) S.want(k.replace(/0$/, i)); }
   S.start();
-  return (f.sceneMem = { m, sig, list, rows, hays, blocks, any, set: S });
+  return (f.sceneMem = { m, sig, list, rows, hays, blocks, any, cell, set: S });
 }
 // 草を かき分ける 人（近い 8人まで）
 export function sceneFolk(f) {
@@ -105,6 +109,22 @@ export function sceneFolk(f) {
   for (const s of f.syms.values()) add(s.x, s.y);
   return out;
 }
+// ───── かき分けた 草の 道（第151回。client/c15b-view.js の trailOf。ふんだ マスの 草は、たおれた まま のこる）─────
+//   e.flat … たおれぐあい 0〜1（0.4びょうで たおれる）/ e.lay … たおれる むき。かわった 草の 番号を かえす（2.5D は GPU に 送りなおす）
+const trail15 = (f) => (f.map?.trail && f.trail15?.get(f.map.id)) || null;
+export function layGrass(f) {
+  const t = trail15(f), S = f.sceneMem;
+  if (!t || !S?.cell?.size) return [];
+  const lying = (S.lying ||= new Set());
+  if (S.layVer !== t.ver || S.layT !== t) {
+    S.layVer = t.ver; S.layT = t;
+    for (const [c, i] of S.cell) if (t.b[c >> 3] & (1 << (c & 7))) { const e = S.list[i]; if (e.lay !== undefined) continue; e.lay = (hash2(e.hay[0], e.hay[1], 307) > 0.5 ? 1 : -1) * (0.8 + hash2(e.hay[0], e.hay[1], 308) * 0.35); e.at = t.at.get(c) ?? -1e9; e.flat = 0; lying.add(i); if (e.bun) { e.bun.lie = true; if (e.bun.B) e.bun.B.lie = true; } }
+  }
+  const out = [];
+  for (const i of lying) { const e = S.list[i], k = Math.max(0, Math.min(1, (f.time - e.at) / 420)); e.flat = Math.max(0.01, k * k * (3 - 2 * k)); out.push(i); if (k >= 1) lying.delete(i); }
+  return out;
+}
+const LAY_LOW = 0.3, LAY_LEAN = 0.95; // たおれた 時の せの 高さ・よこへの のび
 // 1かぶの かたむき（せの 高さ 1 に たいする よこ）と 高さの ばい。shader（下）と おなじ 式
 const REACH = 1.45;
 export function bend(e, folk, now) {
@@ -112,7 +132,9 @@ export function bend(e, folk, now) {
   if (!w) return [0, 1];
   let lean = Math.sin(now * 0.0014 + e.x * 0.7 + e.y * 0.5) * 0.07 * w + Math.sin(now * 0.0031 + e.x * 1.9) * 0.022 * w, low = 1;
   if (w >= 0.95) for (const p of folk) { const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy); if (d >= REACH) continue; const k = 1 - d / REACH, q = k * k * (3 - 2 * k) * 1.1; lean += (dx < 0 ? -1 : 1) * q * 0.85; low = Math.min(low, 1 - q * (dy > -0.15 ? 0.62 : 0.3)); }
-  return [lean, Math.max(0.34, low)];
+  low = Math.max(0.34, low);
+  if (e.flat) { lean += (e.lay * LAY_LEAN - lean) * e.flat; low += (LAY_LOW - low) * e.flat; }
+  return [lean, low];
 }
 
 // ───────────── 2D ─────────────
@@ -168,6 +190,7 @@ export function scenePrints2D(f, ctx, camX, camY, vw, vh) {
 export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
   const S = sceneOf(f);
   if (!S?.list) return;
+  layGrass(f);
   const A = S.set || sceneSet(), now = f.time, folk = sceneFolk(f), y0 = Math.max(0, Math.floor(camY / TS) - 1), y1 = Math.min(S.rows.length - 1, Math.floor((camY + vh) / TS) + 12);
   const all = [f.me, ...f.others.values(), ...f.actors.values(), ...f.syms.values(), ...f.npcState.values(), ...folk];
   const one = (e) => {
@@ -183,7 +206,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
   for (const B of S.blocks) {
     const X = B.x * TS - camX, Y = (B.y + 3.72) * TS - camY;
     B.on = false;
-    if (X > vw + 24 || X < -88 || Y < 0 || Y > vh + 130 || all.some((p) => p.x > B.x - 1.8 && p.x < B.x + 5.8 && p.y > B.y - 1.4 && p.y < B.y + 5.8)) continue;
+    if (B.lie || X > vw + 24 || X < -88 || Y < 0 || Y > vh + 130 || all.some((p) => p.x > B.x - 1.8 && p.x < B.x + 5.8 && p.y > B.y - 1.4 && p.y < B.y + 5.8)) continue;
     seen[1] = Math.max(seen[1], ++nb + 4);
     const c = blockCanvas(A, B);
     if (!c) continue;
@@ -195,7 +218,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     const X = b.x * TS - camX, Y = (b.y + 0.72) * TS - camY;
     if (X > vw + 24 || X < -88 || b.B?.on) continue;
     seen[0] = Math.max(seen[0], ++nh + 4);
-    const c = folk.some((p) => p.x > b.x - 2 && p.x < b.x + 6 && Math.abs(p.y - b.y - 0.72) < 2) ? null : hayCanvas(A, b);
+    const c = b.lie || folk.some((p) => p.x > b.x - 2 && p.x < b.x + 6 && Math.abs(p.y - b.y - 0.72) < 2) ? null : hayCanvas(A, b);
     if (!c) { for (const e of b.items) one(e); continue; }
     const lean = Math.sin(now * 0.0014 + b.x * 0.7 + b.y * 0.5) * 0.06 + Math.sin(now * 0.0031 + b.x * 1.9) * 0.02;
     objs.push({ y: b.y + 0.72, draw: () => swayDraw(ctx, c, X, Y, hayTop(b), lean) });
@@ -207,7 +230,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
 }
 // 大足あとの 水の 中？（絵の 形で きめる）
 export function inPool(m, x, y) {
-  for (const p of m.prints || []) { if (p.dry || Math.abs(x - p.x - 0.5) > p.s || Math.abs(y - p.y - 0.5) > p.s) continue; const c = Math.cos(-(p.rot || 0)), n = Math.sin(-(p.rot || 0)), X = (x - p.x - 0.5) / p.s, Y = (y - p.y - 0.5) / p.s; if (printShape(X * c - Y * n, X * n + Y * c + 0.06) * p.s < -0.3) return true; }
+  for (const p of m.prints || []) { if (p.dry || !p.s || Math.abs(x - p.x - 0.5) > p.s || Math.abs(y - p.y - 0.5) > p.s) continue; const c = Math.cos(-(p.rot || 0)), n = Math.sin(-(p.rot || 0)), X = (x - p.x - 0.5) / p.s, Y = (y - p.y - 0.5) / p.s; if (printShape(X * c - Y * n, X * n + Y * c + 0.06) * p.s < -0.3) return true; }
   return false;
 }
 // 木・恐竜の 体の うしろの 人: 1色の こい 影を 上に（どこに いるか わかる）。くさの 中では 出さない
@@ -265,8 +288,9 @@ const arts = new Map();
 function art15d(p) { const k = `${p.art}|${p.w}|${p.h}`; if (!arts.has(k)) arts.set(k, [(p.art === 'iron' ? ironSheet : kingNestSheet)(p, makeCanvas)]); return arts.get(k); }
 export function printCanvas(p) {
   if (p.art === 'kingnest' || p.art === 'iron') return art15d(p); // 第154回（第4幕）
-  const key = `${p.s}|${p.rot || 0}|${+!!p.dry}`;
+  const key = p.art ? `${p.art}|${p.w}|${p.h}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);
+  if (p.art) { const c = groundArt(p); prints.set(key, c); return c; }
   const N = Math.ceil(p.s * 1.5) * PR, c = Math.cos(-(p.rot || 0)), n = Math.sin(-(p.rot || 0)), D = new Float32Array(N * N), u = p.s * PR;
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = (x - N / 2 + 0.5) / u, Y = (y - N / 2 + 0.5) / u; D[y * N + x] = printShape(X * c - Y * n, X * n + Y * c + 0.06) * p.s + (fbm(x / 9, y / 9, 12, 2) - 0.5) * 0.3; } // マスで はかった きょり
   const E = p.dry ? EDGE.dry : EDGE.wet, out = [];
@@ -292,13 +316,30 @@ export function printCanvas(p) {
 }
 
 // ───────────── 2.5D ─────────────
-export const C15A_OUTSIDE = { c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+// 3D: 高い 草の 地図（outside:'c15grass'）は、ふちの 草を 外へ つづける（切れ目が 見えない ように。横 6マス・南 11マス・北 14マス〈カメラは 北を 遠くまで 見る〉）。大きい 地図は 南と 北だけ
+function outerHay(m, list) {
+  if (m.outside !== 'c15grass') return list;
+  const R = 6, all = m.w * m.h < 2000, of = new Map(), out = [], cl = (v, n) => Math.max(0, Math.min(n - 1, v));
+  for (const e of list) if (e.hay) of.set(e.hay[1] * 4096 + e.hay[0], e);
+  for (let y = -14; y < m.h + 11; y++) for (let x = all ? -R : 0; x < m.w + (all ? R : 0); x++) {
+    if (x >= 0 && y >= 0 && x < m.w && y < m.h) continue;
+    let a = cl(x, m.w); const b = cl(y, m.h);
+    // 出入り口の 先: 1マス 向こうから、となりの 草で とじる（道の 先だけ 暗い 四角に 見えない ように）
+    if (!of.has(b * 4096 + a) && b !== y && Math.abs(y - b) > 1) a = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6].map((d) => cl(a + d, m.w)).find((q) => of.has(b * 4096 + q)) ?? a;
+    const e = of.get(b * 4096 + a); if (!e) continue;
+    const q = of.get((b === y ? b : cl(b - ((Math.abs(y - b) * 3) % 5), m.h)) * 4096 + cl(a - ((x * 7) % 3), m.w)) || e; // 同じ 草が ならばない ように、近くの 草の 形を かりる
+    out.push({ ...q, x: x + q.x - q.hay[0], y: y + q.y - q.hay[1], hay: null, flat: 0, outer: true });
+  }
+  return [...list, ...out].sort((p, q) => p.y - q.y);
+}
+export const C15A_OUTSIDE = { c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
     lean15 = sin(uNow * 1.4 + b15.x * 0.7 + b15.z * 0.5) * 0.07 * w15 + sin(uNow * 3.1 + b15.x * 1.9) * 0.022 * w15;
     if (w15 >= 0.95) for (int i = 0; i < 8; i++) { if (uFolk[i].z < 0.5) continue; float dx = b15.x - uFolk[i].x, dz = b15.z - uFolk[i].y, d = length(vec2(dx, dz)); if (d >= ${REACH.toFixed(2)}) continue; float q = smoothstep(${REACH.toFixed(2)}, 0.0, d) * 1.1; lean15 += (dx < 0.0 ? -1.0 : 1.0) * q * 0.85; low15 = min(low15, 1.0 - q * (dz > -0.15 ? 0.62 : 0.3)); }
     low15 = max(0.34, low15);
+    lean15 = mix(lean15, aLay.y * ${(LAY_LEAN / LAY_LOW).toFixed(2)}, aLay.x); low15 = mix(low15, ${LAY_LOW.toFixed(2)}, aLay.x);
   }
   up15 *= low15;
   vec3 transformed = b15 + vec3(aSide.x + lean15 * up15, 0.0, 0.0) + uUp * up15;
@@ -311,7 +352,7 @@ export class Scene3D {
     const { THREE } = this, m = new THREE.MeshBasicMaterial({ map: this.texOf(S.canvas, true), alphaTest: 0.5, side: 2 });
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, { uNow: this.now, uFolk: this.folk, uUp: { value: this.UP }, uPull: { value: this.pull } });
-      s.vertexShader = `attribute vec4 aBase; attribute vec4 aSide; uniform float uNow; uniform vec3 uFolk[8]; uniform vec3 uUp; uniform float uPull;\n${s.vertexShader}`
+      s.vertexShader = `attribute vec4 aBase; attribute vec4 aSide; attribute vec2 aLay; uniform float uNow; uniform vec3 uFolk[8]; uniform vec3 uUp; uniform float uPull;\n${s.vertexShader}`
         .replace('#include <uv_vertex>', '#include <uv_vertex>\n  if (aSide.y > 0.0) vMapUv.x += aSide.y * mod(floor(uNow * 1000.0 / aSide.w), aSide.z);')
         .replace('#include <begin_vertex>', VERT);
     };
@@ -329,15 +370,19 @@ export class Scene3D {
     }
     if (!S?.list?.length) return;
     const A = S.set || sceneSet(); A.start();
-    const n = S.list.length, base = new Float32Array(n * 16), side = new Float32Array(n * 16), uv = new Float32Array(n * 8), pos = new Float32Array(n * 12), idx = [];
-    S.list.forEach((e, i) => {
+    layGrass(f);
+    const L = outerHay(m, S.list); this.where = new Map(L.map((e, i) => [e, i]));
+    const n = L.length, base = new Float32Array(n * 16), side = new Float32Array(n * 16), uv = new Float32Array(n * 8), pos = new Float32Array(n * 12), idx = [];
+    L.forEach((e, i) => {
       const { P } = e, [ax, ay, w, h] = A.at[e.k], z = e.s / TS, a = ANIM[e.k], du = a ? (A.at[e.k.replace(/0$/, 1)][0] - ax) / A.w : 0, l = e.flip ? w - P.x : P.x, by = LOW.has(e.k) ? e.y - 0.9 : e.y, lift = LOW.has(e.k) ? 0.9 * 0.82 : 0;
       [[-l, P.y, 0, 0], [-l, P.y - h, 0, 1], [w - l, P.y - h, 1, 1], [w - l, P.y, 1, 0]].forEach(([sx, up, u, v], k) => { const o = i * 16 + k * 4; base.set([e.x, by, up * z - lift, P.sway || 0], o); side.set([sx * z, du, a ? a[0] : 1, a ? a[1] : 1], o); const U = e.flip ? 1 - u : u; uv.set([(ax + 0.2 + U * (w - 0.4)) / A.w, 1 - (ay + 0.2 + v * (h - 0.4)) / A.h], i * 8 + k * 2); });
       idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
-      if (P.h > 60 && !e.hay) tall.push([e.x, e.y, (P.w / 2.4) * z, P.h * z]);
+      if (P.h > 60 && !e.hay && !e.outer) tall.push([e.x, e.y, (P.w / 2.4) * z, P.h * z]);
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aBase', new THREE.Float32BufferAttribute(base, 4)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 4)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+    this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);
+    L.forEach((e, i) => { if (e.flat) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); });
     this.mat = this.material(A); this.ver = A.ver; this.set = A;
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; group.add(this.mesh); materials.push(this.mat);
   }
@@ -345,6 +390,8 @@ export class Scene3D {
     this.now.value = f.time / 1000;
     for (const p of this.prints || []) { const x = p.tx[Math.floor(f.time / 520) % p.tx.length]; if (p.mat.map !== x) p.mat.map = x; }
     if (!this.mesh) return;
+    const laid = layGrass(f);
+    if (laid.length) { const S = sceneOf(f); for (const j of laid) { const e = S.list[j], i = this.where.get(e); if (i !== undefined) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); } this.lay.needsUpdate = true; }
     const l = sceneFolk(f);
     this.folk.value.forEach((v, i) => (l[i] ? v.set(l[i].x, l[i].y, 1) : v.set(0, 0, 0)));
     // 絵が とどいたら 送りなおす（いっきに そろうまで 少し まつ）

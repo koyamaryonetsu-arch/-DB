@@ -3,6 +3,7 @@
 // ・ひと・まもの・もの は ドット絵を カメラに むけて たてる（ビルボード）
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
+import { SeaShade3D } from './c15ax-shade.js'; // 第150回: 第5部の 海の 影
 import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
 import * as THREE from '../../../vendor/three.min.js';
 import { T } from '../../shared/tiles.js';
@@ -34,6 +35,7 @@ import { C15D_WALLS } from './tiles-c15d.js';
 import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
 import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
 import { c15Light, Light3D } from './c15-light.js';
+import { Trail3D, Drift3D, HIDDEN15 } from '../c15b-view.js'; // 第151回: 草の 道・流れる けしき
 import { c14dVariant, C14D_SIDES } from './tiles-c14d.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
@@ -471,7 +473,7 @@ export class Field3D {
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const id = idAt(x, y);
-        if (id === T.VOID) continue;
+        if (id === T.VOID || (map.drift && HIDDEN15.has(id)) || id === T.C15B_BELOW) continue;
         const kind = kindOf(id);
         const g = chunks[Math.floor(y / CH) * cw + Math.floor(x / CH)];
         const hh = topH(x, y);
@@ -878,7 +880,7 @@ export class Field3D {
       this.waterMat = wm;
     } else this.waterMat = null;
     // マップの そとの うみ（フィールドだけ。雪の 地方は 雪の 野原）
-    if (!dungeon || C15A_OUTSIDE[map.outside]) { // 第5部: 塔の てっぺんは 空
+    if ((!dungeon || C15A_OUTSIDE[map.outside]) && !map.drift && !map.far15) { // 第5部: 塔の てっぺんは 空
       const sea = newGeo();
       const M = 90;
       const snowy = map.outside === 'snow';
@@ -906,6 +908,7 @@ export class Field3D {
     if (c15) { const am = anim.mesh(THREE, materials); if (am) group.add(am); }
     if (sceneOf(f)) (this.scene3 || (this.scene3 = new Scene3D(THREE, UP, PULL))).build(f, group, materials, tall);
     else this.scene3?.dispose();
+    (this.drift3 || (this.drift3 = new Drift3D(THREE))).build(f, group, materials); // 第151回: 首長の 背中・高い 岩の 下
     this.room = buildRoom(map, UP);
     if (this.room) group.add(this.room.group);
     this.scene.add(group);
@@ -1037,7 +1040,7 @@ export class Field3D {
     }
     const cam = this.camera;
     // 大鳥で とんでいる ときは カメラを すこし 高く（とおくまで 見える）
-    const zoom = f.game.sky?.flying ? 1.35 : 1;
+    const zoom = f.game.sky?.flying ? 1.35 : f.wide10a && f.map?.c15 ? 1.6 : 1; // 第150回: 首長の 顔まで 入るように 引く
     this.zoom = (this.zoom || 1) + (zoom - (this.zoom || 1)) * Math.min(1, dt / 400);
     cam.position.copy(this.target).addScaledVector(BACK, this.dist * this.zoom);
     if (this.scene.fog && !this.dark) {
@@ -1096,6 +1099,7 @@ export class Field3D {
       if (st.puff.map !== pf) st.puff.map = pf;
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
+    if (this.shade3 || SeaShade3D.need(f)) (this.shade3 || (this.shade3 = new SeaShade3D(THREE, this.scene))).update(f); // 第150回: 船の 下を 通る 影
     // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
@@ -1103,6 +1107,8 @@ export class Field3D {
     if (m.king || f.king15) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
     else this.king3?.clear();
     this.animFloor?.update(this.time);
+    if (m.trail || this.trail3) (this.trail3 || (this.trail3 = new Trail3D(THREE))).update(f, this.scene); // 第151回: かき分けた 道
+    this.drift3?.update(f);
     if (sceneOf(f)) this.scene3?.update(f, dt);
     this.updateSprites();
     {

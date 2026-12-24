@@ -21,18 +21,17 @@ function emptyPlate() {
 let plate = null;
 
 const made = new Map();
-export function dishSprite(i) {
-  const e = list[i];
-  if (!e) return (plate ??= emptyPlate());
-  const k = dishKey(e.dish);
+export function dishSprite(i) { const e = list[i]; return e ? dishSpriteOf(dishKey(e.dish)) : (plate ??= emptyPlate()); }
+// k … data/dishes.js の dishKey（'rice.onigiri.shio.flag'）
+export function dishSpriteOf(k) {
   let c = made.get(k);
   if (!c) {
     c = document.createElement('canvas');
     c.width = c.height = DOTS * RES;
     c.res = RES;
-    const x = c.getContext('2d');
+    const x = c.getContext('2d'), q = k.split('.');
     x.imageSmoothingQuality = 'high';
-    x.drawImage(dishCanvas(e.dish, 96), 0, 0, c.width, c.height);
+    x.drawImage(dishCanvas({ k: q[0], f: q[1], t: q[2], d: q.slice(3) }, 96), 0, 0, c.width, c.height);
     if (made.size > 40) made.clear();
     made.set(k, c);
   }

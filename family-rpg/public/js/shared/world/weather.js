@@ -14,6 +14,7 @@
 
 import { MAPS } from '../maps/index.js';
 import { isNightFor } from './clock.js';
+import { C15A } from '../maps/c15a-flags.js';
 
 export const WX_SLOT_MS = 10 * 60 * 1000;
 export const WX_JITTER_MS = 60 * 1000;
@@ -57,6 +58,8 @@ export const WX_MAPS = {
   c13b_field: { region: 'akari' }, c13b_town: { region: 'akari' }, c13b_cliff: { region: 'akari' },
   c13c_field: { region: 'kazeguni', gate: WINDEL }, c13c_town: { region: 'kazeguni', gate: WINDEL }, c13c_village: { region: 'kazeguni', gate: WINDEL }, c13c_peak: { region: 'kazeguni', gate: WINDEL },
   c13d_lake: { region: 'mizuumi' },
+  // 第150回: 第5部 第1章（climate … 海岸は にわか雨と 強い 風、草の 海は 風。卵が かえる 夜までは 雨が ふらない）
+  c15a_beach: { region: 'daichi', climate: 'coast', gate: [[C15A.hatch, 'rain']] }, c15a_grass: { region: 'daichi', climate: 'meadow' },
 };
 export const WX_REGIONS = [...new Set(Object.values(WX_MAPS).map((m) => m.region))];
 
@@ -126,6 +129,8 @@ export function wxSlot(region, now) {
 
 // 地方の 天気 → その 場所（climate … 'mild' | 'cold' | 'sand'）の 天気
 export function wxLocal(kind, climate) {
+  if (climate === 'coast') return kind === 'thunder' ? 'rain' : kind === 'fog' ? 'wind' : kind; // 第5部の 海岸
+  if (climate === 'meadow') return isWet(kind) || kind === 'fog' ? 'wind' : kind; // 第5部の 草の 海
   if (climate === 'cold') return isWet(kind) ? 'snow' : kind;
   if (climate === 'sand') return kind === 'thunder' ? 'rain' : kind === 'rain' || kind === 'wind' ? 'sand' : kind === 'fog' ? 'clear' : kind;
   return kind;
@@ -140,7 +145,7 @@ export function wxPlace(map, x, y, hasFlag = () => false) {
   if (d && !map.past && (!d.flag || hasFlag(d.flag)) && !(d.until && hasFlag(d.until))) return null;
   const own = map.weatherAt ? map.weatherAt(Math.floor(x), Math.floor(y)) : map.weather || null;
   if (FIXED.has(own) || (e.bare && !own)) return null;
-  return { region: e.region, climate: own === 'snow' ? 'cold' : own === 'sand' ? 'sand' : 'mild', gate: e.gate || null };
+  return { region: e.region, climate: e.climate || (own === 'snow' ? 'cold' : own === 'sand' ? 'sand' : 'mild'), gate: e.gate || null };
 }
 const kindAt = (place, i, hasFlag) => {
   const k = wxLocal(wxBase(place.region, i), place.climate);

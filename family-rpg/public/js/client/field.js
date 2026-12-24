@@ -77,7 +77,11 @@ import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOn
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
-import { dishSeat, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
+import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
+// 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
+import { noteBuddy, buddyObjs2D, buddyObjs3D, buddyFacing } from './c15-view.js';
+import { updateFar, updateFace, stepTrail, trailSlow, trailGround2D, updateDrum, drift2D, far2D, HIDDEN15 } from './c15b-view.js'; // 第151回: 草の 道・太鼓の 方・流れる けしき
+import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
@@ -233,6 +237,7 @@ function fineFace(sp, k, old) {
   });
 }
 export function npcSprite(kind, dir, frame) {
+  if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
   if (kind.startsWith('dish:')) return dishSprite(Number(kind.slice(5))); // 第147回: 祭りの 食卓の わが家の一品
   // 大鳥・夜の 人（render/sky-art.js）
   const sky = skyNpcSprite(kind, dir, frame);
@@ -604,7 +609,7 @@ export class Field {
         if (!this.solidAt(Math.floor(me.x) + d[0], Math.floor(me.y) + d[1])) this.startSlide(d[0], d[1]);
         me.moving = false;
       } else {
-        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : 1);
+        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y));
         let moved = false;
         // 大鳥で とんでいる ときは マップの はし まで どこでも（sky.js）
         if (flying) {
@@ -640,6 +645,7 @@ export class Field {
     this.updateNpcs(dt);
     this.updateActors(dt);
     updateQs(this, dt);
+    stepTrail(this); updateDrum(this); updateFace(this, dt); updateFar(this, dt); // 第151回
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);
@@ -748,17 +754,27 @@ export class Field {
   }
 
   // ───────────── トロッコ（第3章。だいほんの ['ride', [[x, y], ...]]）─────────────
-  ride(points, speed = CART_SPEED) {
+  // by … 'flower' 大きな 花で とぶ・'vine' つるで わたる・'splash' 水に 落ちて もどる（第153回。トロッコの 絵なし・高く 上がる）
+  ride(points, speed = CART_SPEED, by = null) {
     return new Promise((resolve) => {
       this.slide = null;
       this.flow = null;
-      this.riding = { pts: points.map(([x, y]) => ({ x, y })), speed, resolve };
+      const L = [this.me, ...points.map(([x, y]) => ({ x, y }))];
+      this.riding = { pts: points.map(([x, y]) => ({ x, y })), speed, resolve, by, gone: 0, len: L.slice(1).reduce((a, p, i) => a + Math.hypot(p.x - L[i].x, p.y - L[i].y), 0) || 1 };
     });
+  }
+
+  // とんで いる 高さ（マス）
+  rideLift() {
+    const r = this.riding; if (!r?.by) return 0;
+    const t = Math.min(1, r.gone / r.len);
+    return r.by === 'vine' ? Math.min(1, t * 8, (1 - t) * 8) * (1.5 - Math.sin(t * Math.PI) * 0.7) : Math.sin(t * Math.PI) * (r.by === 'flower' ? Math.min(5, 2 + r.len * 0.3) : 1);
   }
 
   rideStep(sec) {
     const r = this.riding, me = this.me;
     let budget = r.speed * sec;
+    r.gone += budget;
     while (budget > 0 && r.pts.length) {
       const g = r.pts[0];
       const dx = g.x - me.x, dy = g.y - me.y, d = Math.hypot(dx, dy);
@@ -1000,6 +1016,7 @@ export class Field {
     noteC11dSnap(this, msg.c11d); // 第104回 A班: 音の 間
     noteQs(this, msg.qs);
     noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
+    noteBuddy(this, msg); // 第150回: 相棒
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set();
     for (const p of msg.players) {
@@ -1011,6 +1028,7 @@ export class Field {
       }
       Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, dir: p.dir, moving: !!p.mv, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg, vh: p.vh || null });
       o.mt = p.mt || null; // のりもの（'dragon' … 星の竜。sky.js）
+      o.bd = p.bd || 0; // 第150回: 第5部の 相棒（大きさ）
       o.fp = !!p.fp; // 第92回 A班: さかさのピラミッドで さかさ（client/c9c-view.js）
       // リーダーの とおった みちを おぼえる（ついていく ため）
       if (this.game.follow && p.sid === this.game.party?.leader) {
@@ -1046,6 +1064,7 @@ export class Field {
       return true;
     }
     const me = this.me;
+    if (this.qs?.h?.dm && !this.game.busy) this.game.audio.sfx('c15c_tap'); // 第153回: 自分の 太鼓は すぐ 鳴る
     const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[me.dir];
     const fx = me.x + d[0] * 0.75, fy = me.y - 0.12 + d[1] * 0.75;
     const tx = Math.floor(fx), ty = Math.floor(fy);
@@ -1061,6 +1080,7 @@ export class Field {
       this.game.net.send({ t: 'interact', kind: 'npc', id: npc.id });
       return true;
     }
+    if (buddyFacing(this, fx, fy)) { this.game.net.send({ t: 'interact', kind: 'buddy' }); return true; } // 第150回: 相棒と 遊ぶ
     this.game.net.send({ t: 'interact', kind: 'tile', x: tx, y: ty });
     return true;
   }
@@ -1174,11 +1194,12 @@ export class Field {
     const m = this.map, out = [], me = this.me;
     const gate = (f) => this.gateFlag(f);
     for (let y = Math.max(0, Math.floor(me.y - 16)); y <= Math.min(m.h - 1, me.y + 20); y++) for (let x = Math.max(0, Math.floor(me.x - 20)); x <= Math.min(m.w - 1, me.x + 20); x++) {
-      const id = m.gates.length ? effectiveTile(m, x, y, gate) : m.tiles[y * m.w + x], r = NIGHT_GLOW[id] || this.glowAt(x, y);
+      const id = m.gates.length ? effectiveTile(m, x, y, gate) : m.tiles[y * m.w + x], r = (id === T.C15C_SPOT && m.night15 ? 0 : NIGHT_GLOW[id]) || this.glowAt(x, y);
       if (!r) continue;
       const p = P(x + 0.5, y + 0.8, 0.4);
       out.push({ x: p.x, y: p.y, r: 3.4 * r * p.k, col: NIGHT_GLOW[id] ? null : this.glowOf(x, y)?.col });
     }
+    for (const [x, y, r] of this.qs?.glow || []) { const p = P(x, y, 0.4); out.push({ x: p.x, y: p.y, r: r * p.k, col: null }); } // 第151回: 遊びの 場面の 明かり
     return out;
   }
 
@@ -1231,6 +1252,7 @@ export class Field {
     }
     ctx.fillStyle = m.bg2d || (m.kind === 'dungeon' ? '#0a0806' : '#1c3d6e');
     ctx.fillRect(0, 0, this.vw, this.vh);
+    if (m.drift) drift2D(this, ctx, camX, camY, this.vw, this.vh); else if (m.far15) far2D(ctx, camX, camY, this.vw, this.vh); // 第151回: 首長の 背中・高い 岩の 下
     const r = prepareMap(m);
     const x0 = Math.max(0, Math.floor(camX / TS)), y0 = Math.max(0, Math.floor(camY / TS));
     const x1 = Math.min(m.w - 1, Math.floor((camX + this.vw) / TS)), y1 = Math.min(m.h - 1, Math.floor((camY + this.vh) / TS));
@@ -1239,6 +1261,7 @@ export class Field {
       for (let x = x0; x <= x1; x++) {
         const i = y * m.w + x;
         let id = m.gates.length ? effectiveTile(m, x, y, gate) : m.tiles[i];
+        if ((m.drift && HIDDEN15.has(id)) || id === T.C15B_BELOW) continue; // 第151回: 下の けしきが 見える
         if (r.under && C15A_STAND.has(id)) id = r.under[i]; // 第150回: 立って いる 物の 下は まわりの 地面
         const c = tileCanvas(id, r.variant[i], frameOf(id, t), r.mask[i], m.theme);
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
@@ -1246,6 +1269,7 @@ export class Field {
     }
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
+    if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
     if (m.king || this.king15) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
     this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
@@ -1269,6 +1293,7 @@ export class Field {
         }
       }
     }
+    if (m.c15) seaShade2D(this, ctx, camX, camY); // 第150回: 船の 下を 通る 影
     if (m.c9aCrater) drawC9aCraterFloor2D(this, camX, camY); // 第90回 A班: ながれ星のくぼ地の ゆか
     if (m.c9bDecor) drawC9bShade2D(this, camX, camY); // 第91回 A班: 天じょうの かざりの かげ
     if (m.c11c) drawC11cFloor2D(this, camX, camY); // 第103回 A班: かげの 台の 輪
@@ -1317,11 +1342,15 @@ export class Field {
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
+      if (a.sprite === SHADE_SPRITE) continue;
       objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
+    if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
-    if (!hideMe) objs.push({ y: this.me.y, who: 1, x: this.me.x, draw: () => this.drawPlayer(this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
+    const up = this.rideLift(); // 第153回: 花・つる
+    if (up || this.riding?.by) objs.push({ y: this.me.y + 3.1, draw: () => this.drawAt(npcSprite(`c15cx_fly_${this.riding.by}`, 'down', this.walkFrame(true)), this.me.x, this.me.y - up, camX, camY, false) });
+    if (!hideMe) objs.push({ y: this.me.y + (up ? 3 : 0), x: this.me.x, who: 1, draw: () => this.drawPlayer(up ? { ...this.me, y: this.me.y - up } : this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
     // 第93回 A班: ひびきの石の 前で 歌って いる スピカ
     const sing = c9dSingingSpica(this);
     if (sing) objs.push({ y: sing.y, draw: () => this.drawAt(npcSprite('c9a_spica', 'down', this.walkFrame(false)), sing.x, sing.y, camX, camY) });
@@ -1703,8 +1732,10 @@ export class Field {
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
+      if (a.sprite === SHADE_SPRITE) continue; // 海の 面に 描く（render/c15ax-shade.js）
       out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: this.actorSprite(a), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
+    if (this.map.c15) buddyObjs3D(this, out); // 第150回: 相棒
     addQs3D(this, out);
     this.game.sky?.extra3d(this, out);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
@@ -1715,10 +1746,12 @@ export class Field {
         : myVeh ? this.vehicleSprite(myVeh, this.game.me.look, this.game.me.job, shownEquip(this.game.me), this.me.dir, 'me', this.myStep)
           : this.personSprite('me', this.game.me.look, this.game.me.job, this.me.dir || 'down', this.myStep, shownEquip(this.game.me));
       if (raftAt9c(this, this.me.x, this.me.y)) out.push(raftEntity9c(this, 'raft:me', this.me.x, this.me.y)); // 第92回 A班: いかだ
-      out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
+      const up = this.rideLift();
+      if (this.riding?.by) out.push({ key: 'me:fly', canvas: npcSprite(`c15cx_fly_${this.riding.by}`, 'down', this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.03, shadow: false, lift: up + 0.01 });
+      out.push({ key: 'me', canvas: mc, x: this.me.x, y: this.me.y, ghost: '#9fd6ff', ...(up ? { lift: up } : {}), ...(ship ? SHIP3D : {}), ...(myVeh && !ship ? { shadowScale: vehicleShadow(myVeh) } : {}) });
       // トロッコに のっている（第3章）
       // 第100回 A班: 星座の 線の 上で うかぶ 時は トロッコに 乗らない（client/c11a-view.js が 光を かく）
-      if (this.riding && !this.map?.c11aCons && this.map?.rideArt !== null) out.push({ key: 'me:cart', canvas: npcSprite(this.map.rideArt || 'minecart', this.me.dir, this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.06, shadow: false });
+      if (this.riding && !this.riding.by && !this.map?.c11aCons && this.map?.rideArt !== null) out.push({ key: 'me:cart', canvas: npcSprite(this.map.rideArt || 'minecart', this.me.dir, this.walkFrame(true)), x: this.me.x, y: this.me.y + 0.06, shadow: false });
     }
     poolDips3D(this, out); // 第150回: 大足あとの 水に 入って いる 人
     return out;
@@ -1953,7 +1986,7 @@ export class Field {
     this.drawAt(c, o.x, o.y + (ship ? 0.2 : 0), camX, camY, !ship);
     ctx.globalAlpha = 1;
     // トロッコに のっている（第3章）: 足もとを トロッコで かくす
-    if (mine && this.riding && !this.map?.c11aCons && this.map?.rideArt !== null) this.drawAt(npcSprite(this.map.rideArt || 'minecart', o.dir || 'down', this.walkFrame(true)), o.x, o.y + 0.06, camX, camY, false);
+    if (mine && this.riding && !this.riding.by && !this.map?.c11aCons && this.map?.rideArt !== null) this.drawAt(npcSprite(this.map.rideArt || 'minecart', o.dir || 'down', this.walkFrame(true)), o.x, o.y + 0.06, camX, camY, false);
     if (o.battle) {
       // ⚔ の しるし
       const px = Math.round(o.x * TS - camX), py = Math.round(o.y * TS - 27 - camY);

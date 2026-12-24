@@ -836,6 +836,8 @@ export function gameFiles() {
     // 第147回 A役: 第4部 第3章 第3幕
     'public/js/shared/maps/c14c-names.js', 'public/js/shared/maps/c14c-rows.js', 'public/js/shared/maps/c14c.js', 'public/js/shared/data/story-c14c.js', 'public/js/shared/world/qv-scenes-c14c.js',
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
+    // 第151回: 第5部 第1章 第2幕（物語の 係）
+    ...['maps/c15b-flags', 'maps/c15b-names', 'maps/c15b', 'data/story-c15b', 'world/qv-scenes-c15b', 'world/qv-scenes-c15b2', 'data/quests-c15b', 'data/quests-c15b-scripts', 'data/items-c15b', 'maps/c15c-flags', 'maps/c15c-names', 'maps/c15c', 'data/story-c15c', 'data/c15c-crew', 'world/qv-scenes-c15c', 'world/qv-scenes-c15c2', 'world/qv-scenes-c15c3', 'world/qv-scenes-c15c4', 'data/quests-c15c', 'data/quests-c15c-scripts', 'drum-talk'].map((f) => `public/js/shared/${f}.js`),
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-c14c.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',
@@ -879,6 +881,8 @@ export function gameFiles() {
     // 第4部 F班: 第4部 第3章 第2幕の 曲と 場面の 音
     'public/js/client/audio-c14b.js', 'public/js/client/sfx-c14b.js',
     'public/js/client/audio-c14c.js', 'public/js/client/audio-c14d.js',
+    // 第5部 F班: 第1章 第1幕の 曲
+    'public/js/client/audio-c15a.js', 'public/js/client/audio-c15b.js',
     // 第101回 B班: 第3部 第3章 第1幕（魔物・星座のけもの・いかり船長・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c11a-names-b.js は A班が 消した）
     'public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js',
     'public/js/shared/data/encounters-c11a.js', 'public/js/shared/data/companions-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',
@@ -932,6 +936,12 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c14c.js', 'public/js/shared/data/abilities-c14c.js', 'public/js/shared/data/encounters-c14c.js', 'public/js/shared/data/companions-c14c.js', 'public/js/shared/data/boss-hints-c14c.js',
     'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
+    // 第5部 第1章 第2幕（魔物 6・オオツバサ・ドスン・店の ランク 20 の つづき・見た目の 品・ヒント・技の 絵）
+    'public/js/shared/data/monsters-c15b.js', 'public/js/shared/data/abilities-c15b.js', 'public/js/shared/data/encounters-c15b.js', 'public/js/shared/data/companions-c15b.js', 'public/js/shared/data/items-c15b.js', 'public/js/shared/data/boss-hints-c15b.js',
+    'public/js/shared/battle-c15b.js', 'public/js/client/battle-c15b.js', 'public/js/client/render/skfx-m9.js', 'public/js/client/render/skfx-m9-props.js', 'public/js/shared/maps/c15b-flags.js',
+    // 第5部 第1章 第1幕（魔物 8・大ガニ・ヤドロック・店の ランク 20・見た目の 品・ヒント・技の 絵）
+    'public/js/shared/data/monsters-c15a.js', 'public/js/shared/data/abilities-c15a.js', 'public/js/shared/data/encounters-c15a.js', 'public/js/shared/data/companions-c15a.js', 'public/js/shared/data/items-c15a.js', 'public/js/shared/data/boss-hints-c15a.js',
+    'public/js/shared/battle-c15a.js', 'public/js/client/battle-c15a.js', 'public/js/client/render/skfx-m8.js', 'public/js/client/render/skfx-m8-props.js', 'public/js/shared/maps/c15a-flags.js',
     'public/js/shared/data/monsters-c14a.js', 'public/js/shared/data/abilities-c14a.js',
     'public/js/shared/data/encounters-c14a.js', 'public/js/shared/data/companions-c14a.js', 'public/js/shared/data/items-c14a.js', 'public/js/shared/data/boss-hints-c14a.js',
     'public/js/shared/battle-c14a.js', 'public/js/client/battle-c14a.js', 'public/js/client/render/c14a-bg.js', 'public/js/client/render/skfx-m4.js', 'public/js/client/render/skfx-m4-props.js',

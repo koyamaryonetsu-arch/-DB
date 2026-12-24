@@ -1,4 +1,5 @@
 // フィールドの メニュー
+import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
 import { layoutEditor, loadLayout, saveLayout } from './layout.js';
@@ -62,6 +63,7 @@ import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
 import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
+import { pressed } from '../c15b-view.js'; // 第151回: 草の 海の 道（小さい 地図）
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { partyRows } from './hud.js';
 import { questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
@@ -2378,10 +2380,10 @@ export class FieldMenu {
     const doing = this.questDoing();
     if (doing) box.append(doing);
     if (leader) {
-      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: this.game.party.objective || '（特になし）' }));
+      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: fillLand(this.game.party.objective) || '（特になし）' }));
       box.append(el('div', { class: 'detail', text: `${leader.name}の冒険を手伝っているあいだは、自分のストーリーは進みません。\nレベル・お金・道具はそのままもらえるよ。パーティーをぬけると、自分の冒険の場所にもどります。` }));
     }
-    box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), c.objective || '（特になし）'));
+    box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), fillLand(c.objective) || '（特になし）'));
     const tgt = difficultyOf(c).mainMarks && OBJECTIVE_TARGETS[c.objective || ''];
     if (tgt) box.append(el('div', { class: 'small muted', text: `行き先: ${whereName(tgt[tgt.length - 1])}（地図の赤いひし形）` }));
     // たのまれごと（報告する 人は 地図に 青の 丸・報告できる ときは ✓）
@@ -2679,7 +2681,7 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
-      ctx.fillStyle = themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
+      ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
       ctx.fillRect(x, y, 1, 1);
     }
   }
@@ -2743,7 +2745,7 @@ export function renderMiniMap(game, canvas, full = false) {
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
       const w = ctx.measureText(p.name).width;
-      const x = Math.max(2, Math.min(W - w - 2, p.x * pxPer)), y = Math.max(size + 1, p.y * pxPer - 3);
+      const [x, y] = placeLabel(taken, Math.max(2, Math.min(W - w - 2, p.x * pxPer)), Math.max(size + 1, p.y * pxPer - 3), w, size, H);
       mapText(ctx, p.name, x, y, '#ffffff');
       taken.push([x, y - size, w, size + 2]);
     }
@@ -2751,6 +2753,15 @@ export function renderMiniMap(game, canvas, full = false) {
   drawTreasureDots(game, ctx, { width: W, height: H }, x0, y0, pxPer, full); // 第142回 T: 見つけた 宝の洞窟（階段の 形。まだ・クリア済み）
   if (m.c11c) drawC11cMini(game, ctx, x0, y0, pxPer, full); // 第103回 A班: アルゴルが 今 いる 台
   drawQuestMarks(game, ctx, { width: W, height: H }, x0, y0, pxPer, full, taken);
+}
+// 第150回: 近い 所の 名前が 重なる 時は、上下に ずらす（下 → 上の じゅんに、あいて いる 所へ）
+export function placeLabel(taken, x, y, w, size, H) {
+  const hit = (yy) => taken.some(([a, b, c, d]) => x < a + c + 4 && x + w + 4 > a && yy - size < b + d && yy + 2 > b);
+  for (let k = 0; k <= 8; k++) for (const s of k ? [1, -1] : [1]) {
+    const yy = y + (s * k * (size + 3)) / 2;
+    if (yy >= size + 1 && yy <= H - 3 && !hit(yy)) return [x, yy];
+  }
+  return [x, y];
 }
 function mapText(ctx, text, x, y, col) {
   ctx.lineJoin = 'round';
@@ -2788,8 +2799,8 @@ export async function partyTalk(game) {
   for (const s of p?.supports || []) speakers.push(memberTalk({ key: s.key, name: s.name, species: s.species }, obj));
   for (const gu of p?.guests || []) speakers.push(memberTalk({ key: gu.id, name: gu.name }, obj));
   g.audio.sfx('confirm');
-  if (!speakers.length) await g.script.say(g.me.name, talkFor(obj, 'self'));
-  for (const sp of speakers.slice(0, 4)) await g.script.say(sp.mon ? '' : sp.name, sp.text);
+  if (!speakers.length) await g.script.say(g.me.name, fillLand(talkFor(obj, 'self')));
+  for (const sp of speakers.slice(0, 4)) await g.script.say(sp.mon ? '' : sp.name, fillLand(sp.text));
   const dir = questDirection(g);
   if (dir) await g.script.say('', `――${dir}`);
   const side = sideQuestHint(g.me);

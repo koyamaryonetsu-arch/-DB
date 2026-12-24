@@ -49,11 +49,17 @@ import { SFX_C14A } from './sfx-c14a.js';
 import { hideC14b } from '../shared/maps/c14b-flags.js';
 import { C14B_TRACKS } from './audio-c14b.js';
 import { SFX_C14B } from './sfx-c14b.js';
+import { SFX_C15AX } from './sfx-c15ax.js';
 // 第4部 第3章 第3幕・第4幕（第147回 F班）
 import { hideC14c } from '../shared/maps/c14c-flags.js';
 import { hideC14d } from '../shared/maps/c14d-flags.js';
 import { C14C_TRACKS } from './audio-c14c.js';
 import { C14D_TRACKS } from './audio-c14d.js';
+// 第5部 第1章 第1幕（第150回 F班）
+import { hideC15a } from '../shared/maps/c15a-flags.js';
+import { C15A_MUSIC } from './audio-c15a.js';
+import { hideC15b } from '../shared/maps/c15b-flags.js'; // 第1章 第2幕（第151回 F班）
+import { C15B_MUSIC } from './audio-c15b.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -902,6 +908,8 @@ export class GameAudio {
         else if (SFX_C14A[id]) SFX_C14A[id](this, T);
         // 第4部 第3章 第2幕の 場面の 音（sfx-c14b.js）
         else if (SFX_C14B[id]) SFX_C14B[id](this, T);
+        // 第5部 第1章 第1幕の 場面の 音（sfx-c15ax.js）
+        else if (SFX_C15AX[id]) SFX_C15AX[id](this, T);
     }
   }
 }
@@ -977,6 +985,12 @@ overlayTracks(TRACKS, C14C_TRACKS);
 hideC14c(TRACKS, C14C_TRACKS);
 overlayTracks(TRACKS, C14D_TRACKS);
 hideC14d(TRACKS, C14D_TRACKS);
+// 第5部 F班: 第1章 第1幕「大きな足あと」の 曲と 第5部の ふつうの 戦い（audio-c15a.js。新しい id だけ）
+overlayTracks(TRACKS, C15A_MUSIC);
+hideC15a(TRACKS, C15A_MUSIC);
+// 第5部 F班: 第1章 第2幕「草の海」の 曲（audio-c15b.js。新しい id だけ）
+overlayTracks(TRACKS, C15B_MUSIC);
+hideC15b(TRACKS, C15B_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
