@@ -29,6 +29,7 @@
 //   ウエスティア … 前ぶれの 間は だれでも（完全オートの 人・自動の 仲間も）風の 技が あれば それで 魔女を ねらう
 //     （HP の へった 仲間が いる 時の 回復・生き返りは そのまま。だれかが 弱めたら ふつう）。知って いる 人は もう 2人が 風を えらんで いれば ふつう
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕・第2幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { MONKEY_NAME, MONKEYS_NAME, WITCH_NAME, C13C_CARRY_KIND } from './data/monsters-c13c.js';
@@ -53,6 +54,7 @@ const FOES = new Set(['enemy', 'group', 'enemies']);
 
 // しかけの 数（人数で 合わせた もの）
 export function c13cConf(species, b = null) {
+  b = counted(b, 13); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c13c || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

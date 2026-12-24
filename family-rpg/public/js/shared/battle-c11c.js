@@ -31,6 +31,7 @@
 //   バラバラン3号では、人が えらんで いる 時だけ、ロケットパンチで ねらわれたら 2回に 1回 身を 守る
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C11C_HEAD, C11C_ARM, C11C_LEG, C11C_PARTS, C11C_ACE, C11C_GUARD, MECHA_NAME, ACE_SHORT } from './data/monsters-c11c.js';
@@ -74,6 +75,7 @@ const updAllies = (b, ev) => { for (const a of b.allies) ev.upd.push(a); };
 
 // しかけの 数（人数で 合わせた もの）
 export function c11cConf(species, b = null) {
+  b = counted(b, 11); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c11c || {};
   const f = c.few || {};
   const alone = b && b.allies.filter((a) => a.kind !== 'guest').length === 1 ? c.solo || {} : {};

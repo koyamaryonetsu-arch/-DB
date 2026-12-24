@@ -18,6 +18,7 @@
 // ・オート: 声が うばわれて いる 間は、だれでも（完全オートの 人・自動の 仲間も）1体を ねらう 技を 首かざりに むける（c12bPlan）。
 //   知って いる 人は 前ぶれの 間も 首かざりを ねらう。うつぼは HP の わりあいが 多い 方から（同じ くらいに へらす）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import {
@@ -37,6 +38,7 @@ const rate = (e) => (e?.maxHp > 0 ? Math.max(0, e.hp) / e.maxHp : 0);
 
 // しかけの 数（人数で 合わせた もの）
 export function c12bConf(species, b = null) {
+  b = counted(b, 12); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c12b || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

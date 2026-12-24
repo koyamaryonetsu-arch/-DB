@@ -17,6 +17,7 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数で 合わせる（few・bare・solo・monK）は 第2章 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。
 //   ダメージの 倍率（dmgK）・速さ（spdK）は 魔物の 表に（battle.js の addEnemies）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C12A_ELDER, ELDER_NAME, C12A_MUSA, C12A_KOJI, C12A_NYANJI, C12A_TAKO, C12A_LEG, MUSA_NAME, KOJI_NAME, NYANJI_NAME, TAKO_NAME, POCKET_NAME } from './data/monsters-c12a.js';
@@ -44,6 +45,7 @@ const NAME_OF = { musa: MUSA_NAME, koji: KOJI_NAME, nyanji: NYANJI_NAME };
 
 // しかけの 数（人数で 合わせた もの）
 export function c12aConf(species, b = null) {
+  b = counted(b, 12); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c12a || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

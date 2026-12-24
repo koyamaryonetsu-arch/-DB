@@ -25,6 +25,7 @@
 //   HPが end（3わり）に なると 戦いが 終わる（ひざを つく。たおれない。経験値と 品は もらえる）
 //   自動の 仲間は、人が えらんで いる 時は 味方を 強く する 技を ひかえる（完全オートは ふだん どおり 使って 食べられる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { DUAL_TECHS } from './data/dual.js';
@@ -64,6 +65,7 @@ const stoneName = (i) => `${STONE_NAMES[i] || ''}の石`;
 
 // ボスの しかけの 数（人数で 合わせた もの）
 export function c10cConf(species, b = null) {
+  b = counted(b, 10); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c10c || {};
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

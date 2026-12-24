@@ -34,6 +34,7 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
 // ※ 戦いの 文に カイ・ソリトゥスの 名前・第1部と 第2部の ひみつ・八つめの 光が だれの 物かの 説明を 書かない（20-1。テストで 見る）。女王を 悪者の ことばに しない
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C11D_MIRROR, C11D_MOON, C11D_QUEEN, MIRROR_SHORT, MOON_SHORT, QUEEN_SHORT } from './data/monsters-c11d.js';
@@ -97,6 +98,7 @@ const queued = (b, id, choice) => b.queue.some((q) => q.cmd?.id === id && (choic
 
 // しかけの 数（人数で 合わせた もの）
 export function c11dConf(species, b = null) {
+  b = counted(b, 11); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c11d || {};
   const f = c.few || {};
   const alone = b && isSolo(b) ? c.solo || {} : {};

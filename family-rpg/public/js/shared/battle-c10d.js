@@ -26,6 +26,7 @@
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。しくみの ある ボスの しるし（b.mechBoss）も 立てる（shared/ai.js の mechBoss）
 // ・自動の 仲間（酒場の 人・家族の 仲間・魔物の 仲間）は、人が えらんで いる 時だけ、3回に 1回 正しい 色を 鳴らす。完全オートは 鳴らさない
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の c10Pick。魔物の 仲間は 半人ぶん・仲間なしの 2人／3人は bare）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C10D_MIRARE, C10D_COPY } from './data/monsters-c10d.js';
@@ -72,6 +73,7 @@ const hide = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: fa
 
 // しかけの 数（人数で 合わせた もの）
 export function c10dConf(species, b = null) {
+  b = counted(b, 10); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c10d || {};
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

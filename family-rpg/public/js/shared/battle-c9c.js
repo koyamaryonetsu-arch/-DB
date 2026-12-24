@@ -20,6 +20,7 @@
 // ・自動の 仲間（酒場の 人）は、なぞ 3つの うち 1つに 正しく 答える・砂が 少なく なる 3回の うち 1回 ひっくり返す（AUTO_EVERY。番ごとでは なく できごとごと）
 //   家族の キャラの「オート」と 魔物の 仲間は しない（完全オートは 勝てない まま）
 // ・人数で 合わせる（few・solo・monK）は 第2幕の 大王と おなじ 数え方（battle-c9b.js の kingPeople。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { ANSWER, FLIP } from './data/abilities-c9c.js';
@@ -61,6 +62,7 @@ function monMul(c, b) {
   return { hp: 1 + (c.monK?.hp || 0) * mons, atk: 1 + (c.monK?.atk || 0) * mons };
 }
 export function riddleConf(m, b = null) {
+  b = counted(b, 9); // 弱い 仲間は 数えない
   const c = confOf(m) || {};
   const pick = picker(c, b);
   const mm = monMul(c, b);
@@ -70,6 +72,7 @@ export function riddleConf(m, b = null) {
   };
 }
 export function sandConf(m, b = null) {
+  b = counted(b, 9); // 弱い 仲間は 数えない
   const c = confOf(m) || {};
   const pick = picker(c, b);
   const mm = monMul(c, b);

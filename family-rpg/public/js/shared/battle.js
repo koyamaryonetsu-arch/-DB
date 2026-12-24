@@ -7,6 +7,7 @@
 //
 // サーバー（家族サーバー）でも ブラウザ（ひとりモード）でも おなじ コードが うごく
 
+import { countedAllies, actOf } from './battle-count.js';
 import { makeRng } from './rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
 import { colorMon } from './data/variants.js';
@@ -448,9 +449,9 @@ export class Battle {
       if (this.enemyMod) this.enemyMod(m);
       if (this.eraOn) eraScale(m);
       // 第110回 T班: 第3部の ボスの ダメージの 倍率（dmgK）が 人数の 表の 時は、この 戦いの 人数で 1つに 決める（dmgKFor）
-      if (m.dmgK && typeof m.dmgK === 'object') m.dmgK = dmgKFor(m.dmgK, this.allies);
+      if (m.dmgK && typeof m.dmgK === 'object') m.dmgK = dmgKFor(m.dmgK, countedAllies(this.allies, actOf(sp)));
       // 第110回 T班: 人数で かわる 速さの 倍率（data/boss-r110.js の spdK。ひとりの 時は ボスを おそく など）
-      if (m.spdK && typeof m.spdK === 'object') m.speed = (m.speed || 1) * dmgKFor(m.spdK, this.allies);
+      if (m.spdK && typeof m.spdK === 'object') m.speed = (m.speed || 1) * dmgKFor(m.spdK, countedAllies(this.allies, actOf(sp)));
       // 敵の 強さ（ハードなど）: はじめの 魔物も、仲間を呼ぶ・ボスが 呼んだ 手下も おなじ 倍率
       if (this.enemyRate > 1) strengthenEnemy(m, this.enemyRate);
       const total = (counts[sp] || 0) + (used[sp] || 0);

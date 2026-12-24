@@ -13,6 +13,7 @@
 //   はこ（c9_box1〜3）1つに つき、はじめの 皿が 1つ へる（late 回 動くと 持って くる）
 //   たおれない: HPが 1 に なると、おなかを 鳴らして すわりこむ（勝ち。b.killed に 入れて 経験値・落とし物は ふつう）
 // ・自動の 仲間（酒場の 人）は、見えて いる 皿を 3回に 1回 ねらう（AUTO_DISH_EVERY。家族の キャラの「オート」と 魔物の 仲間は ねらわない）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { TERU } from './data/abilities-c9b.js';
@@ -94,6 +95,7 @@ export function kingPeople(b) {
 // 仲間なしの ひとり（戦う 人が 1人だけ）は c9b.solo の 数を 先に 見る（人数の 表 few は 家族の キャラの 数。1人 ＋ 自動の 仲間と 分ける）
 //   第101回 R1班: 仲間なしの 2人・3人は c9b.bare を few より 先に（battle-c9a.js の pickPeople）
 export function kingConf(m, b = null) {
+  b = counted(b, 9); // 弱い 仲間は 数えない
   const c = confOf(m) || {};
   const pick = pickPeople(c, b, kingPeople);
   // 魔物の 仲間 1体ごとに 大王を 少し 強く（monK。魔物の 仲間は かたい）

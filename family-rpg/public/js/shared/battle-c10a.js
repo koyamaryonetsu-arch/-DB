@@ -21,6 +21,7 @@
 //   勝つと メカは 止まり、だんしゃくは たおれない（しょんぼり）
 //   自動の 仲間（酒場の 人）は、スピカの 技が たまって いて 役に 立つ 番の 3回に 1回 使う（星のうた … カビが ある・てらす … かべが ある）
 // ・人数で 合わせる（few・solo・monK）は 第1章 第4幕と おなじ 数え方（魔物の 仲間は 半人ぶん）。仲間なしの 2人／3人は bare（c10Pick）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C10R_TAMAGON, C10G_MOLD, DRILL_NAME, KABI_NAME } from './data/monsters-c10a.js';
@@ -69,6 +70,7 @@ export function bareOf10(b) {
 }
 // 人数で 合わせた 数を 引く（solo → bare〈[2人, 3人]〉→ few〈[1人〜5人]〉の じゅんに きく）。第2章の 4つの 幕で 同じ 物を 使う
 export function c10Pick(c, b) {
+  b = counted(b, 10); // 弱い 仲間は 数えない
   const f = c.few || {};
   const alone = b && b.allies.length === 1 ? c.solo || {} : {};
   const n = b ? bareOf10(b) : 0;
@@ -81,6 +83,7 @@ export function c10Pick(c, b) {
 }
 // 中ボスの しかけの 数（人数で 合わせた もの）
 export function c10Conf(species, b = null) {
+  b = counted(b, 10); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c10 || {};
   const pick = c10Pick(c, b);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

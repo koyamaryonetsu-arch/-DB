@@ -16,6 +16,7 @@
 //   いっしょに ドーン: 2体が そろって いる 時、2体で doon.every 回 動く ごとに 前ぶれ（m9m_doonup）→ doon.wait 回 あとの その 体の 番に 全体へ（m9m_doon）
 // ・自動の 仲間（酒場の 人）は 3回に 1回、HPの 多い 方を ねらう（AUTO_EVERY。数は みんなで 1つ）。家族の キャラの「オート」と 魔物の 仲間は ねらい分けない
 // ・人数で 合わせる（few・solo・monK）は 第2幕・第3幕と おなじ 数え方（魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { SONG } from './data/abilities-c9d.js';
@@ -53,6 +54,7 @@ export function peopleOf9d(b) {
   return Math.max(1, Math.min(5, n || 4));
 }
 export function muConf(m, b = null) {
+  b = counted(b, 9); // 弱い 仲間は 数えない
   const c = MONSTERS[C9D_MU].c9d;
   void m;
   // 仲間なしの ひとりは solo・仲間なしの 2人・3人は bare（第101回 R1班）を few より 先に（battle-c9a.js の pickPeople）

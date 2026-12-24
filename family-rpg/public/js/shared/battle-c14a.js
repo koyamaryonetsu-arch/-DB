@@ -21,6 +21,7 @@
 //   ガブロク … 前ぶれの 間は、音を 消す 技が 使える 人が 1人だけ それを 使う（ほかの 人は ふつう）。知って いる 人は ふだん 子ネズミを 先に
 //   フエフキン … 行進は 身を 守る・子守歌は 防御を やめて 攻撃する・踊りは 名前の 人だけ 守る。HP の へった 仲間が いる 時の 回復・生き返りは そのまま
 // ・人数で 合わせる（few・bare・solo・monK）は 前の 幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C14A_PUP, C14A_SONGS, RAT_NAME, RAT_SHORT, PIPER_NAME, PIPER_SHORT } from './data/monsters-c14a.js';
@@ -54,6 +55,7 @@ export const SONGS = {
 
 // しかけの 数（人数で 合わせた もの）
 export function c14aConf(species, b = null) {
+  b = counted(b, 14); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c14a || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
@@ -262,7 +264,7 @@ function callPups(b, c, ev) {
   st.calls++;
   const up = pupsUp(b);
   // 2人（いか）の パーティーは 1ぴきずつ
-  const few = peopleOf10(b) <= 2 && b.allies.length <= 3;
+  const few = peopleOf10(counted(b, 14)) <= 2 && counted(b, 14).allies.length <= 3;
   const n = Math.min(few ? 1 : cf.call.n, (few ? 2 : cf.call.max) - up.length);
   if (n <= 0) {
     st.cheers++;

@@ -29,6 +29,7 @@
 //   ほしがりの影 … 前ぶれの 間は だれでも 攻撃を 集める（守る・強く する 技などを いちばん ダメージの 大きい 技に かえる。
 //     HP の へった 仲間が いる 時の 回復・生き返りは そのまま）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕〜第3幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { POCKET_NAME, MUSA_NAME, KOJI_NAME, NYANJI_NAME, SHADOW_NAME, C13D_TOOL_KINDS, C13D_SEALS } from './data/monsters-c13d.js';
@@ -60,6 +61,7 @@ export const SEALS = {
 
 // しかけの 数（人数で 合わせた もの）
 export function c13dConf(species, b = null) {
+  b = counted(b, 13); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c13d || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

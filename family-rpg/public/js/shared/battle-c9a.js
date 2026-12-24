@@ -20,6 +20,7 @@
 // ・ふつうの オート（家族が「オート」に した とき）: しくみを 使わない（防御も 明かりを わけるも えらばない ＝ 今の 自動の 動き）
 // ・知っている 人（シミュレーター tools/sim-ch9.mjs。b.knowsCh9 'know'）: 3人組 … 前ぶれで 1人が 防御・のこりは すいこみ口／
 //   ためし … ともしびが 消えた 仲間に 明かりを わける・いぶきで ねらわれた 人は 身を 守る。'blind'（知らない 人）は たまに 気づく だけ
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { SHARE } from './data/abilities-c9a.js';
@@ -119,6 +120,7 @@ export function pickPeople(c, b, people = peopleOf) {
 const pick9 = (c, b) => pickPeople(c, b, peopleOf);
 // ボスの HP・攻撃力を 人数で 合わせる（few.hp・few.atk・solo）
 function scale9(b, m, conf) {
+  b = counted(b, 9);
   const pick = pick9(conf, b);
   // 魔物の 仲間 1体ごとの 上げ（monK。家族の キャラが いる とき）
   const mons = (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
@@ -127,6 +129,7 @@ function scale9(b, m, conf) {
   if (atk !== 1) m.atk = Math.max(1, Math.round(m.atk * atk));
 }
 export function trioConf(m, b = null) {
+  b = counted(b, 9); // 弱い 仲間は 数えない
   const c = confOf(m) || {};
   const f = c.few || {};
   void f;
@@ -137,6 +140,7 @@ export function trioConf(m, b = null) {
   };
 }
 export function trialConf(m, b = null) {
+  b = counted(b, 9); // 弱い 仲間は 数えない
   const c = confOf(m) || {};
   const pick = pick9(c, b);
   const every = c.every ?? 3;

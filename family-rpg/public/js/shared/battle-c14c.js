@@ -12,6 +12,7 @@
 // ・ほかの 国から とどく いい事（18-0）: 終わった 国の フラグ（戦いの はじめ）か c14cBoon(b, 国)（戦いの とちゅう。家族が 分かれて 戦って いる 時に A役が よぶ）
 //     water … だれかの HP が 半分を 切ると 1回 雨（みんな 35%）／ bread … たおれた 人が 出ると 1回 パン（みんな 半分で 復活）／ lamp … 前ぶれの あと 長く 待って くれる ／ wind … みんなの 番が 早く 来る
 // ・オート（完全オートの 人・自動の 仲間も）: 4つとも 正しく 返す（c14bPlan と おなじ。もう だれかが 返す 行動を えらんで いれば ふつうに 戦う）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { DUAL_TECHS } from './data/dual.js';
@@ -51,6 +52,7 @@ export const PLAYS = {
 const say = (t, c, w = '', k = '') => t.replaceAll('{n}', c.name).replaceAll('{w}', w).replaceAll('{k}', k);
 
 export function c14cConf(species, b = null) {
+  b = counted(b, 14); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c14c || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

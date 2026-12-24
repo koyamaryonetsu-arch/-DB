@@ -1,4 +1,5 @@
 // たたかいの AI（モンスター と サポートなかま）
+import { skipRevive } from './battle-count.js';
 import { ABILITIES, isAttackSpell, isSwordSkill } from './data/abilities.js';
 // 推理（deduce）の 属性・運しだいの 技を オートで 使う（第26回）
 import { deduceElement } from './data/abilities-jobs6.js';
@@ -286,7 +287,7 @@ export function isSupportCmd(cmd) {
 function decideAllyCore(b, c) {
   const tac = tacticsOf(c, b);
   const allies = b.aliveAllies();
-  const dead = b.allies.filter((x) => !x.alive && !x.fled);
+  const dead = b.allies.filter((x) => !x.alive && !x.fled && !skipRevive(b, x));
   // b.knowsMirage … まぼろしの 分身を 見ぬける 人（足もとの 影を 見る。tools/sim.js の「知っている人」）
   // 砂に もぐった 敵は ねらえない（battle-ch4.js）
   const foes = b.aliveEnemies().filter((f) => !(b.knowsMirage && f.clone) && !f.burrow);

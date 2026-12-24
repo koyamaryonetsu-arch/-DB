@@ -18,6 +18,7 @@
 //   いちばん ダメージの 大きい 技に かえる。HP の へった 仲間が いる 時の 回復・生き返りは そのまま）。
 //   ポケット団は、知って いる 人が ロボ → 3人の HP の 少ない 人 から（完全オート・自動の 仲間は ふつうの オート）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕〜第3幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import {
@@ -38,6 +39,7 @@ const NAME_OF = { musa: MUSA_NAME, koji: KOJI_NAME, nyanji: NYANJI_NAME };
 
 // しかけの 数（人数で 合わせた もの）
 export function c12dConf(species, b = null) {
+  b = counted(b, 12); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c12d || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

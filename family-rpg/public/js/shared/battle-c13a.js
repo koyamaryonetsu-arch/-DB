@@ -23,6 +23,7 @@
 //   グリンチョ … 前ぶれの 間は だれでも（完全オートの 人・自動の 仲間も）まだ 守って いなければ 身を 守る（回復・生き返りは そのまま）。
 //     知って いる 人は、みんなの 守りを 上げる 技が あれば 先に それ（1回で みんな 守れる）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1章と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { PACK_NAME, MOG_NAME, PERO_NAME, SNACK_NAME, GRINCHO_NAME } from './data/monsters-c13a.js';
@@ -40,6 +41,7 @@ const NAME_OF = { pack: PACK_NAME, mog: MOG_NAME, pero: PERO_NAME };
 
 // しかけの 数（人数で 合わせた もの）
 export function c13aConf(species, b = null) {
+  b = counted(b, 13); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c13a || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

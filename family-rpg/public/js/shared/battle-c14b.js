@@ -14,6 +14,7 @@
 // ・オート（完全オートの 人・自動の 仲間も）:
 //   大ガチョウ … ひなは だれかが 1人だけ 追いはらう。卵は ねらわない（わるか とって おくかは 人が 決める）。戦って いる 人が みんな オートの 時・知って いる 人は、かえり そうな 卵も わる
 //   ガリガン … なべは 守る・さじは 名前の 人だけ 守る・まめは 回復が できる 人は 回復。大皿の 間は 回復・強くする 技だけ（ない 時は 身を 守る）＝ しかられない
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C14B_EGG, C14B_GOSLING, C14B_TOOLS, GOOSE_SHORT, GIANT_SHORT } from './data/monsters-c14b.js';
@@ -39,6 +40,7 @@ export const TOOLS = {
 
 // しかけの 数（人数で 合わせた もの）
 export function c14bConf(species, b = null) {
+  b = counted(b, 14); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c14b || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
@@ -182,7 +184,7 @@ function hatchTick(b, cf, ev) {
     e.hatch14--;
     if (e.hatch14 > 0) { ev?.upd?.push(e); continue; }
     const m = MONSTERS[C14B_GOSLING];
-    Object.assign(e, { species: C14B_GOSLING, name: m.name + (e.letter || ''), baseName: m.name, actions: m.actions, speed: m.speed * (b.allies.length === 1 ? 0.6 : 1), agi: m.agi, race: m.race, hatch14: 0, atb: 20, ready: false, queued: false });
+    Object.assign(e, { species: C14B_GOSLING, name: m.name + (e.letter || ''), baseName: m.name, actions: m.actions, speed: m.speed * (counted(b, 14).allies.length === 1 ? 0.6 : 1), agi: m.agi, race: m.race, hatch14: 0, atb: 20, ready: false, queued: false });
     st.hatched++;
     if (ev) {
       post(ev).push('パキ…パキパキ…ぽんっ！金の卵から、金のひながかえった！', '（ひながさわぐと、大ガチョウがはりきってしまう！ねらって1回なぐれば、にげていくぞ！）');

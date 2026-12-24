@@ -21,6 +21,7 @@
 //   ワイダムマシンは 1体 なので ねらいは かえない。知って いる 人（色の 文を 読んだ 人）は、攻撃する 時に 弱点の 属性の 技が あれば それを 使う。
 //   完全オート・自動の 仲間は ふつうの オートの まま（弱点の 技は ダメージの みつもりで えらばれる 時だけ）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕・第2幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import {
@@ -42,6 +43,7 @@ const ELEMENTS = ['fire', 'ice', 'water', 'wind', 'blast', 'bolt', 'light', 'dar
 
 // しかけの 数（人数で 合わせた もの）
 export function c12cConf(species, b = null) {
+  b = counted(b, 12); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c12c || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

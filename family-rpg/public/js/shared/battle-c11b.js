@@ -27,6 +27,7 @@
 //   完全オートは よびかけない（スピカを つれて いかれて 勝てない）
 // ・戦いは、人が えらぶ 間 ずっと 待つ 形（b.tellAll）。b.mechBoss も 立てる（shared/ai.js の mechBoss）
 // ・人数の 数え方は 第2章 第1幕と おなじ（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）。bare … 味方が みんな 家族の キャラで 2人・3人
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { C11B_KEEPER, C11B_OBORO, C11B_TENNIN, KEEPER_SHORT, OBORO_SHORT } from './data/monsters-c11b.js';
@@ -68,6 +69,7 @@ const hide = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: fa
 
 // しかけの 数（人数で 合わせた もの）
 export function c11bConf(species, b = null) {
+  b = counted(b, 11); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c11b || {};
   const f = c.few || {};
   const alone = b && b.allies.length === 1 ? c.solo || {} : {};

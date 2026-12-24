@@ -27,6 +27,7 @@
 //   ドラキュロン … こうもりの 間は だれでも（完全オートの 人・自動の 仲間も）全体攻撃を えらぶ（回復・生き返りは そのまま。
 //     全体の 技が なければ こうもりを たたく）
 // ・人数で 合わせる（few・bare・solo・monK）は 第1幕と おなじ 数え方（battle-c10a.js の peopleOf10。魔物の 仲間は 半人ぶん）
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { ABILITIES } from './data/abilities.js';
 import { DUAL_TECHS } from './data/dual.js';
@@ -51,6 +52,7 @@ const WIDE = new Set(['group', 'enemies']);
 
 // しかけの 数（人数で 合わせた もの）
 export function c13bConf(species, b = null) {
+  b = counted(b, 13); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c13b || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;

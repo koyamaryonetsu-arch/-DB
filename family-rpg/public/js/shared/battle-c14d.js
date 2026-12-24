@@ -10,6 +10,7 @@
 //   'share' … しずかに なる（~calm）。攻撃は もう ない・たおれた 人も 起きる・敵を ねらう 行動は 手を 止める。1人 1回「わける」（SHARE。自分の 一品 char.dish。まだなら おにぎり）
 //               みんな わけたら ~small ＝ 勝ち（たおさない）
 // ・オート（完全オート・自動の 仲間）: 言葉には 正しく 返す・share では まっ先に わける
+import { counted } from './battle-count.js';
 import { MONSTERS } from './data/monsters.js';
 import { DEFAULT_DISH, DEFAULT_DISH_NAME, normDish } from './data/dishes.js';
 import { WORD, HUSH, CRY, QUIET, SHARE } from './data/abilities-c14d.js';
@@ -35,6 +36,7 @@ export const WORDS = {
 const say = (t, c, w = '', k = '') => t.replaceAll('{n}', c.name).replaceAll('{w}', w).replaceAll('{k}', k);
 
 export function c14dConf(species, b = null) {
+  b = counted(b, 14); // 弱い 仲間は 数えない
   const c = MONSTERS[species]?.c14d || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
