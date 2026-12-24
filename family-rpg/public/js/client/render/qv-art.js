@@ -96,6 +96,25 @@ export function addQvVehicleArt(ART, kit) {
     fxUnder: false,
     shadowScale: 1.5,
   };
+  // 大男の おさじ（第146回 A班）: 金の 大きな さじ。すくう 所に すわる
+  const G1 = '#f0c868', G2 = '#a06c1c', G3 = '#fff0b4', RD = '#a8324a';
+  const spoon = (p, cx, g, rx) => { p.ellipse(cx, g + 4, rx - 3, 6, G2); p.ellipse(cx, g + 3, rx - 4, 5, G1); p.ellipse(cx, g, rx, 5, G2); p.ellipse(cx, g - 0.6, rx - 1, 4.2, G3); p.ellipse(cx, g + 0.4, rx - 3, 3, RD); for (let i = -2; i <= 2; i++) p.set(cx + i * 6, g + 1, G1); };
+  const shaft = (p, x0, y0, x1, y1) => { const n = Math.abs(y1 - y0); for (let i = 0; i <= n; i++) { const t = i / n, x = Math.round(x0 + (x1 - x0) * Math.sin(t * Math.PI / 2)), y = Math.round(y0 + (y1 - y0) * t); p.rect(x - 1, y, 3, 1, G1); p.set(x - 1, y, G3); p.set(x + 1, y, G2); } p.ellipse(x1, y1 - 2, 4, 4, G2); p.ellipse(x1, y1 - 2.4, 3, 3, G1); p.set(x1, y1 - 2, '#3aa86a'); };
+  ART.qv_big_spoon = {
+    frames: 3,
+    size: (view) => (view === 'side' ? [SW, H] : [FW, H]),
+    rider: (view, f) => ({ x: (view === 'side' ? 25 : FW / 2) - 16, y: H - 12 + BOB[f] - 31, crop: 33, frame: 0 }),
+    paint(p, view, f, layer) {
+      const g = H - 11 + BOB[f];
+      if (view === 'side') { if (layer === 'back') { shaft(p, 40, g, 52, 16 + BOB[f]); return spoon(p, 24, g, 21); } p.hline(8, 40, g + 7, G2); return undefined; }
+      if (layer === 'back') { if (view === 'front') shaft(p, FW / 2, g, FW / 2, 10 + BOB[f]); return spoon(p, FW / 2, g, 18); }
+      if (view === 'back') shaft(p, FW / 2, g + 2, FW / 2, 10 + BOB[f]);
+      p.hline(FW / 2 - 14, FW / 2 + 14, g + 7, G2);
+      return undefined;
+    },
+    fxUnder: false,
+    shadowScale: 1.4,
+  };
 }
 
 // ───────────── 手配の 魔物（光る・少し 大きい）─────────────

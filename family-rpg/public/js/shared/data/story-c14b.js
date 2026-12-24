@@ -20,6 +20,7 @@ import {
 import { C14A_TRACKS } from '../maps/c14a-flags.js';
 import { C14A_CHILD, C14A_ART, C14A_RAT, C14A_MAP } from '../maps/c14a-names.js';
 import { TOWN_POS14A, TABLES14A, ROAD_POS14A, LAKE_POS14A } from '../maps/c14a-rows.js';
+import { FOLK, FOLK_KIDS } from '../maps/c14b-folk.js';
 import { TOWN_POS14B, FOOT_POS14B, STALK_POS14B, HOUSE_POS14B } from '../maps/c14b-rows.js';
 import { C14A_LAKE } from '../maps/c14a-names.js';
 import { C13D_GANG_NAMES, C13D_GANG_ART } from '../maps/c13d-names.js';
@@ -89,6 +90,7 @@ function startScene() {
   return [
     ['bgm', null],
     ['look', B.x + 1, B.y + 1],
+    ['hideNpc', 'c14a_ratman'],
     ...N('空っぽの、円い台。\n最後の日付は、五十年前。'),
     ['actor', 's0_k', { sprite: C13D_GANG_ART.mate, x: B.x - 2.5, y: B.y + 1.6, dir: 'right' }],
     ['actor', 's0_r', { sprite: C14A_ART.rat, x: B.x + 4.5, y: B.y + 1.6, dir: 'left' }],
@@ -98,7 +100,7 @@ function startScene() {
     ...N('台の、最後の日付に近づけると、\n時の砂時計が、さらさらと鳴った。'),
     ...S(NO, '五十年前の、わけあう日。\n…行けるのか。'),
     ...S(SP, '行こう。\nあの子が、いた日へ。'),
-    ['remove', 's0_k'], ['remove', 's0_r'],
+    ['remove', 's0_k'], ['remove', 's0_r'], ['hideNpc', 'c14a_ratman', false],
     ['bgm', C14B_TRACKS.title],
     ['chapter', '第3章　わけあう日', C14B_TITLE.act],
     ['bgm', null],
@@ -127,7 +129,7 @@ function fairScene() {
     ...S('祭りの人たち', 'いるよー！　いるぞー！\nここ、つめれば、座れるよー！'),
     ['wait', 700],
     ['hideNpc', 'c14b_owan'],
-    ...kid('ow', C.x + 0.5, C.y + 0.5, 'warau', 'down'),
+    ...kid('ow', C.x + 1.6, C.y + 0.3, 'warau', 'down'),
     ['look', C.x + 0.5, C.y - 0.5],
     ...S('？？？', 'どうぞ、どうぞ！\nあったかいよ！　おかわり、あるよ！'),
     ...N('大皿の横で、小さな子が、\n声を張り上げている。'),
@@ -161,17 +163,20 @@ function fairScene() {
 //   場所: 荷車は 北の 道から 来て、北の 食卓の うしろに ならぶ。大皿の 台は 食卓の 間
 const CART_Y = 10.9;
 const CARTS = [['water', 17], ['bread', 20], ['lamp', 23.6], ['wind', 26.6]];
+// 空の 荷車の 曲（F班の audio-c14b.js の EMPTY_STEPS と 同じ）: 0 はじめ → 1〜4 荷車が 着いた → 5「…もう、ないや」（1音だけ のこって、あとは 音が ない）
+const lonely = (n) => ['bgm', C14B_TRACKS.empty, n > 4 ? { level: 0.2, phase: 1 } : { level: Math.round((1 - n * 0.2) * 10) / 10 }];
 const cartIn = (i) => {
   const [k, x] = CARTS[i];
   return [
     ['actor', `ct${i}`, { sprite: `c14bx_cart_${k}`, x: 15, y: 1.5, dir: 'down' }],
-    ['sfx', 'step'],
+    ['sfx', 'c14b_cart'],
     ['move', `ct${i}`, [[15, CART_Y], [x, CART_Y]], { speed: 5.5, keepDir: true }],
+    lonely(i + 1), // 1台 着く たびに、楽器が 1つ いなくなる
   ];
 };
 // 大皿（台の タイル）: 山もり → 半分 → から → なくなる。場面の 間だけの しるし（maps/c14b.js の gates）
 const dish = (n) => [['flag', C14B_MARK[n]], ['sync']];
-const HALF_OFF = [['unflag', C14B_MARK.half], ['unflag', C14B_MARK.bare], ['unflag', C14B_MARK.gone]];
+const HALF_OFF = [['unflag', C14B_MARK.eve], ['unflag', C14B_MARK.half], ['unflag', C14B_MARK.bare], ['unflag', C14B_MARK.gone]];
 function emptyScene() {
   const C = TP.child, B = TP.big;
   const table = ['look', B.x + 1, B.y + 0.5];
@@ -179,17 +184,18 @@ function emptyScene() {
   return [
     ['look', C.x + 0.5, C.y],
     ['hideNpc', 'c14b_owan'],
-    ...kid('ow', C.x + 0.5, C.y + 0.5, 'warau'),
+    ...kid('ow', C.x + 1.6, C.y + 0.3, 'warau'),
     ...N('四人の子に教わった歌を、\n順番に、歌った。'),
     ...S(SP, '♪　水をひとくち\n♪　パンを半分こ'),
     ...S(NO, '♪　明かりを一つ\n♪　風が運ぶよ'),
     ...S(OW, '合ってる！　全部、合ってる！\nあとは、みんなで歌うところだけ！'),
     ['sfx', 'bond'],
     ...N('カーン…。\n「ごはんだよ、のかね」が、鳴った。'),
+    ['flag', C14B_MARK.eve], ['sync'],
     ...N('日が、かたむいた。\n食卓のすみから、歌が始まる。'),
     ...S('祭りの人たち', '♪　手ぶらでおいで\n♪　お皿を並べて'),
     ...S(OW, 'あっ。来た！\n荷車だ！'),
-    ['bgm', C14B_TRACKS.empty],
+    lonely(0),
     carts,
     ...cartIn(0),
     ...S(OW, 'いらっしゃい！\n重かったでしょう、手伝うよ！'),
@@ -214,7 +220,7 @@ function emptyScene() {
     ...N('四台の荷車が、ならんだ。\nどれも、空だった。'),
     ['wait', 700],
     table,
-    ...kid('ow', C.x + 0.5, C.y + 0.5, ''),
+    ...kid('ow', C.x + 1.6, C.y + 0.3, ''),
     ...S('祭りの人たち', '♪　となりに…'),
     ...N('歌が、小さくなった。'),
     ...N('だれかが、大皿に、手を伸ばした。\nとなりの人も、手を伸ばした。'),
@@ -229,28 +235,31 @@ function emptyScene() {
     ['sfx', 'step'],
     ...N('笛吹きが、なべのふたを、開けた。\n…中を見て、そっと、閉めた。'),
     ...N('太鼓が、止まった。\n笛も、止まった。'),
-    ['bgm', null],
-    ...kid('ow', C.x + 0.5, C.y + 0.5, '', 'up'),
+    ...kid('ow', C.x + 1.6, C.y + 0.3, '', 'up'),
     ...dish('bare'),
     ...S(OW, 'どうぞ…。\nあ。'),
     ['wait', 900],
-    ...kid('ow', C.x + 0.5, C.y + 0.5, 'gaman'),
+    ...kid('ow', C.x + 1.6, C.y + 0.3, 'gaman'),
+    lonely(5),
     ...S(OW, '…もう、ないや。'),
     ['wait', 1400],
     ...N('はしの席の女の子が、泣いて、走り出した。\n小さなくつが、片方、残った。'),
-    ['sfx', 'step'],
+    ['sfx', 'step'], ['hideNpc', 'c14b_f_u2'],
     ...giantComes(),
     ...beanSteps(),
   ];
 }
+// 祭りの 人が、少しずつ いなく なる（3回に 分けて。はじめは ナミ）
+const GONE = [...FOLK, ...FOLK_KIDS].map((f) => f[0]);
+const leave = (n) => GONE.filter((_, i) => i % 3 === n).map((id) => ['hideNpc', id]);
 // 大男が 雲から 下りて、大皿を かついで いく
 function giantComes() {
   const B = TP.big, C = TP.child;
   const gx = B.x + 1, gy = B.y + 2.6;
   return [
-    ['sfx', 'rumble'], ['shake'],
+    ['sfx', 'c14b_stomp'], ['shake'], ['wait', 700], ['sfx', 'c14b_stomp'], ['shake'],
     ...N('ずしん。\n食卓に、大きな影が、落ちた。'),
-    ['actor', 'gg', { sprite: C14B_ART.giant, x: gx + 1.5, y: gy, dir: 'left' }],
+    ['actor', 'gg', { sprite: C14B_ART.giant, scale: 1.5, x: gx + 1.5, y: gy, dir: 'left' }],
     ['move', 'gg', [[gx + 1.5, gy, 9], [gx + 1.5, gy, 0]], { speed: 14, keepDir: true }],
     ['shake'],
     ...S('大男', '…うるせえ。'),
@@ -259,14 +268,17 @@ function giantComes() {
     ...N('大男は、空っぽの大皿を、\nひょいと、背中にかついだ。'),
     ['flag', C14B_MARK.gone], ['sync'],
     ...S('大男', 'この皿は、もらっていく。'),
-    ['actor', 'gg', { sprite: `${C14B_ART.giant}_sara`, x: gx + 1.5, y: gy, dir: 'up' }],
+    ['actor', 'gg', { sprite: `${C14B_ART.giant}_sara`, scale: 1.5, x: gx + 1.5, y: gy, dir: 'up' }],
     ['move', 'gg', [[gx + 1.5, gy, 0], [gx + 1.5, gy, 13]], { speed: 9, keepDir: true }],
     ['remove', 'gg'],
     ...S('祭りの人たち', 'ど、泥棒だ！\nおい、だれか、追いかけろ！'),
     ...S('祭りの人たち', 'おまえが行けよ。\nいいや、そっちが行け。'),
+    ...leave(0),
     ...N('一人、帰った。\nまた一人、帰った。'),
+    ...leave(1),
     ['wait', 600],
     ...CARTS.map((_, i) => ['remove', `ct${i}`]),
+    ...leave(2),
     ...N('空の荷車が、来た時より、\nずっと軽い音で、帰っていった。'),
     ['look', C.x + 0.5, C.y],
   ];
@@ -276,7 +288,7 @@ function beanSteps() {
   const P = FOOT_POS14B.watch, R = FOOT_POS14B.root[0];
   return [
     ['wait', 700],
-    ...kid('ow', TP.child.x + 0.5, TP.child.y + 0.5, 'gaman'),
+    ...kid('ow', TP.child.x + 1.6, TP.child.y + 0.3, 'gaman'),
     ...S(OW, 'お皿、数えなきゃ。\n…大皿の分、足りないや。'),
     ...S(SP, '取り返してくる！\n雲の上でも、どこでも！'),
     ...S(NO, 'どうやって登る。'),
@@ -295,7 +307,7 @@ function beanSteps() {
     ['sfx', 'rumble'], ['shake'],
     ['move', 'ow', [[R.x + 3, R.y + 3.6]], { speed: 6, keepDir: true }],
     ['flag', C14B_MARK.dusk], ['flag', C14B.empty], ...HALF_OFF, ['sync'],
-    ['flash'],
+    ['sfx', 'c14b_grow'], ['flash'],
     ['look', R.x + 1, R.y - 2],
     ...N('ぽこん。にょき。\nにょきにょきにょきにょき…！'),
     ['shake'],
@@ -306,7 +318,7 @@ function beanSteps() {
     ...S(OW, 'ううん。お皿の、番だから。'),
     ...S(OW, 'だれか、もどってくるかもしれないし。\nお皿、出して、待ってる。'),
     ['remove', 'ow'],
-    ['hideNpc', 'c14b_owan', false],
+    ...GONE.map((id) => ['hideNpc', id, false]), ['hideNpc', 'c14b_owan', false],
     ['look'],
     objStep(),
     ['bgm', 'resume'],
@@ -351,8 +363,10 @@ function giantScene(first) {
     ['bgm', null],
     ['look', B.x + 0.5, B.y + 2],
     ...(first ? [
+      ['hideNpc', 'c14b_giant_npc'], ['actor', 'gi', { sprite: C14B_ART.giant, scale: 1.5, x: B.x + 1, y: B.y + 0.5, dir: 'up' }],
       ...N('きゅっ。きゅっ。\n大きな背中が、何かを、磨いている。'),
       ...N('ひざの上に、大皿。\nぴかぴかの、大皿。'),
+      ['face', 'gi', 'down'],
       ...S(GG, '…だれだ。\nガア子は、どうした。'),
       ...S(NO, '下の村から来た。\n大皿を、返してほしい。'),
       ...S(GG, '返したら、また、取り合う。\n返さねえ。'),
@@ -364,6 +378,7 @@ function giantScene(first) {
       ...S(GG, '取りに来たってんなら、\nおらから、取ってみろ。…そうっと、な！'),
     ] : S(GG, 'まだ、いたのか。\n…皿には、さわるなよ。')),
     ['bgm', C14B_TRACKS.giant],
+    ['remove', 'gi'], ['hideNpc', 'c14b_giant_npc', false],
     ...showMon(C14B_BOSS_MON.giant),
     ['battle', C14B_BATTLE.giant],
     ['showMon', null],
@@ -479,7 +494,7 @@ function vowSteps() {
     ...S(OW, 'いってらっしゃい。'),
     ['bgm', null],
     ['remove', 'ow'],
-    ['unflag', C14B_MARK.dusk], // ここから 先、50年前の 村は また 祭りの 昼（谷の おくは 今の 大木）
+    ['unflag', C14B_MARK.dusk], ['sync'], // ここから 先、50年前の 村は また 祭りの 昼（谷の おくは 今の 大木）
     ...nowSteps(),
   ];
 }
@@ -518,7 +533,7 @@ function nowSteps() {
     ...S(MU, '…ばか。\nちょっと、だまってなさい。'),
     ['wait', 900],
     ['bgm', null],
-    ['sfx', 'rumble'], ['shake'],
+    ['sfx', 'c14b_stomp'], ['shake'],
     ...N('ずしん。\n谷の奥で、音がした。'),
     ['followSeats'],
     ['fade', 'out'],
@@ -530,7 +545,7 @@ function nowSteps() {
     ...N('霧の柱だと、思っていた物は、\n大きな、大きな、幹だった。'),
     ...S(NO, '…豆の木だ。\nずっと、ここに、立っていたのか。'),
     ['look', R.x + 1, R.y + 1],
-    ['actor', 'go', { sprite: `${C14B_ART.giantOld}_sara`, x: R.x + 1, y: R.y + 2, dir: 'down' }],
+    ['actor', 'go', { sprite: `${C14B_ART.giantOld}_sara`, scale: 1.3, x: R.x + 1, y: R.y + 2, dir: 'down' }],
     ['move', 'go', [[R.x + 1, R.y + 2, 9], [R.x + 1, R.y + 2, 0]], { speed: 3.2, keepDir: true }],
     ...N('だれかが、下りてくる。\n一段ずつ、休み休み。背中に、大皿。'),
     ...S(GG, 'ふう。五十年も、伸びやがって。\n…長えの、なんの。'),
@@ -542,7 +557,7 @@ function nowSteps() {
     ['fade', 'out'],
     ['remove', 'go'], ['remove', 'n_k'], ['remove', 'n_m'], ['remove', 'n_r'],
     ['teleport', NOW, B.x - 1.5, B.y + 2.5, 'up'],
-    ['actor', 'go', { sprite: C14B_ART.giantOld, x: B.x + 4, y: B.y + 2.6, dir: 'left' }],
+    ['actor', 'go', { sprite: C14B_ART.giantOld, scale: 1.3, x: B.x + 4, y: B.y + 2.6, dir: 'left' }],
     ['look', B.x + 1, B.y + 1],
     ['fade', 'in'],
     ['sfx', 'bond'],
@@ -601,7 +616,7 @@ const soilSteps = (i) => (x) => {
   const K = C14B_KEY[i];
   if (x.flag(K.on)) return N(SOIL_ON[i]);
   if (!x.flag(K.has)) return N(SOIL_LOOK[i], '…豆が、ない。');
-  return [...N(SOIL_LOOK[i]), ...N(SOIL_PUT[i][0]), ...SOIL_PUT[i].slice(1).map((l) => ['say', null, l]), ['flag', K.on], ['sync'], ['sfx', 'rumble'], ['shake'], ...N('つるが、すきまの向こうまで、伸びた！\n歩いて、渡れそうだ。')];
+  return [...N(SOIL_LOOK[i]), ...N(SOIL_PUT[i][0]), ...SOIL_PUT[i].slice(1).map((l) => ['say', null, l]), ['flag', K.on], ['sync'], ['sfx', 'c14b_grow'], ['shake'], ...N('つるが、すきまの向こうまで、伸びた！\n歩いて、渡れそうだ。')];
 };
 const gapTalk = () => N('向こう側まで、足場がない。\n…つるが、伸びていれば、渡れるのに。');
 

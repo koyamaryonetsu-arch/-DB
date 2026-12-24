@@ -28,7 +28,7 @@ export const FOLK_SEATS = [
 ];
 export const FOLK_STAND = [
   ['c14b_f_flute', '笛吹き', C14A_ART.piper, 14, 18, 'right'],
-  ['c14b_f_drum', '太鼓の人', F(11), 12, 19, 'up'],
+  ['c14b_f_drum', '太鼓の人', F(11), 11, 18, 'right'],
   ['c14b_f_cook', '大なべのコック', F(12), 13, 15, 'left'],
   ['c14b_f_mouse', '小さなネズミ', 'c14ax_mz_cheese', 28, 14, 'left'],
   ['c14b_f_gate', '道の番の人', F(7), 16, 2, 'left'],

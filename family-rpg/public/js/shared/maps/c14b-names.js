@@ -21,8 +21,8 @@ export const C14B_NOW = 'c14a_town'; // 今の 村
 
 // ───── 小さな しるし（線に 入れない）─────
 //   dusk … 50年前の 村が、夕方から 夜（場面 3 の あと、第2幕の クリアまで。クリアすると 消えて、また 祭りの 昼に もどる）
-//   half・bare・gone・back … 場面の 間だけ（大皿が 半分・から・持って いかれた／今の 台に もどった。場面の おわりに 消える）
-export const C14B_MARK = { dusk: 'c14b_dusk', half: 'c14b_m1', bare: 'c14b_m2', gone: 'c14b_m3', back: 'c14b_m4' };
+//   half・bare・gone・back … 場面の 間だけ（大皿が 半分・から・持って いかれた／今の 台に もどった・夕やけ。場面の おわりに 消える）
+export const C14B_MARK = { dusk: 'c14b_dusk', half: 'c14b_m1', bare: 'c14b_m2', gone: 'c14b_m3', back: 'c14b_m4', eve: 'c14b_m5' };
 // 祭りの 遊びを して いる 間（遊びの 場面 … world/qv-scenes-c14b.js。おわると 消える）
 export const C14B_PLAY = Object.fromEntries(['water', 'bread', 'lamp', 'wind'].map((k) => [k, `c14b_on_${k}`]));
 // 豆を 植える 所（has … 豆を 拾った / on … 植えて、つるが のびた）

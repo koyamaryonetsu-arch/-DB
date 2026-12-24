@@ -871,9 +871,11 @@ export class Field3D {
       const sandy = map.outside === 'sand';
       // 第5章: 雲の上の 地方（クモイ地方・ハネノの町）は 雲の 海
       const cloudy = map.outside === 'cloud';
+      // 第146回 A班: 草の 野原（50年前の 村 … 谷が 霧に とじる 前）
+      const grassy = map.outside === 'grass';
       const oy = outsideY(map);
-      quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : 0.62);
-      const seaTex = new THREE.CanvasTexture(tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : T.DEEP, 0, 0, 0));
+      quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy || grassy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : 0.62);
+      const seaTex = new THREE.CanvasTexture(tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : grassy ? map.ground || T.GRASS : T.DEEP, 0, 0, 0));
       seaTex.magFilter = THREE.NearestFilter;
       seaTex.minFilter = THREE.NearestFilter;
       seaTex.generateMipmaps = false;
@@ -1271,7 +1273,7 @@ function subUv(uv, fx0, fx1, fz0, fz1) {
 export const STAIR_N = 3, STAIR_UP_H = 0.56, STAIR_DOWN_D = 0.5;
 export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の てまえの ふちの 明るさ・穴の ふちの はば と 明るさ
 // フィールドの 下に しいて ある「そとの 海」の 高さ
-const outsideY = (map) => (map.outside === 'snow' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
+const outsideY = (map) => (map.outside === 'snow' || map.outside === 'grass' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
 // 第142回 T: フィールドの 下り階段の 穴の 深さ。下に しいて ある 海より 浅く する（前は 穴の 中に 青い 海が 見えて いた）
 const holeDepth = (map, hh, dungeon) => (dungeon ? STAIR_DOWN_D : Math.max(0.04, Math.min(STAIR_DOWN_D, hh - outsideY(map) - 0.03)));
 

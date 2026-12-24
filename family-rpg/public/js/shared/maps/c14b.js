@@ -11,6 +11,7 @@ import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { C14A_ART, C14A_CHILD } from './c14a-names.js';
+import { C14A_TRACKS } from './c14a-flags.js';
 import { HOUSE_POS14A } from './c14a-rows.js';
 import { cells14a } from './c14a.js';
 import { C14B, C14B_NEED, C14B_VERSE, C14B_TRACKS, C14B_TABLE, PART4_C14B_OPEN } from './c14b-flags.js';
@@ -82,7 +83,8 @@ function buildTown() {
   const rows = TOWN_ROWS14B;
   const t = parseRows16(rows, TOWN_LEGEND);
   const P = TOWN_POS14A, B = TOWN_POS14B;
-  const m = base(M.town, C14B_TOWN_NAME, 'town', t, { bgm: C14B_TRACKS.fair, bgmAt: (x, y, night, has) => (has?.(DUSK) ? C14B_TRACKS.vow : C14B_TRACKS.fair), ground: T.C14A_GRASS, nightWhen: DUSK });
+  const m = base(M.town, C14B_TOWN_NAME, 'town', t, { bgm: C14B_TRACKS.fair, bgmAt: (x, y, night, has) => (has?.(DUSK) ? C14A_TRACKS.town : C14B_TRACKS.fair), ground: T.C14A_GRASS, nightWhen: DUSK,
+    outside: 'grass', bg2d: '#8fae7c', sky3d: { bg: '#a8d4f4', fog: 0xc4dcc0 }, dusk: { flag: C14B_MARK.eve, until: DUSK, color: 'rgba(255, 128, 40, 0.2)' } }); // 夕やけ（場面 3 の 間だけ）
   // 紙ふぶきの 石だたみ（食卓の まわり）
   for (const q of cells14a(rows, ':')) if ((q.x * 7 + q.y * 13) % 5 < 2) t.tiles[q.y * t.w + q.x] = T.C14B_CONFETTI;
   // 大皿の 台: 山もり → 半分 → から → なくなる（夕方からは 台だけ）
@@ -93,8 +95,8 @@ function buildTown() {
   }
   // 長い 食卓（夕方からは 食べおわった お皿。まん中に 1まいだけ ふいた お皿と ろうそく）
   for (const tb of TABLES14B) for (let x = tb.x0; x <= tb.x1; x++) {
-    const one = tb.y === P.wet.y && x === P.wet.x;
-    m.gates.push({ x, y: tb.y, open: one ? T.C14B_TABLE_ONE : x === tb.x0 ? T.C14B_EMPTY_L : x === tb.x1 ? T.C14B_EMPTY_R : T.C14B_EMPTY, flag: DUSK });
+    const one = tb.y === P.wet.y && x === P.wet.x, empty = x === tb.x0 ? T.C14B_EMPTY_L : x === tb.x1 ? T.C14B_EMPTY_R : T.C14B_EMPTY;
+    m.gates.push({ x, y: tb.y, levels: [[DUSK, one ? T.C14B_TABLE_ONE : empty], [C14B_MARK.bare, empty]], closed: x === tb.x0 ? T.C14B_TABLE_L : x === tb.x1 ? T.C14B_TABLE_R : T.C14B_TABLE });
     act(m, x, tb.y, one ? 'c14b_one' : `c14b_table${TABLE_AT[`${x},${tb.y}`] || (x % 6) + 1}`);
     for (const y of [tb.y - 1, tb.y + 1]) if (at(rows)(x, y) === 'i') act(m, x, y, 'c14b_bench', EVE);
   }
