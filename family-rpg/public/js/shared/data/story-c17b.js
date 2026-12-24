@@ -19,7 +19,7 @@ const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, KP = KP17, KZ = KAZO17, SV = SHIP17, RB = 'ロボット';
 const { iron: IRON, room: ROOM } = C17A_MAP, { cradle: HALL, garden: YARD } = C17B_MAP;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の sync … そこまでの 話を 見おわってから 印を つける（先に つくと、話の とちゅうで つぎの 遊びや 人が 出て しまう）
 const w = (ms) => ['wait', ms], hush = (ms) => ['wait', ms, true], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const bd = (x, y, dir = 'down', mood = '') => act('bd', `c15_buddy_5${mood ? `_${mood}` : ''}`, x, y, dir);
@@ -29,7 +29,7 @@ const gone = (...l) => l.map((k) => ['remove', k]);
 const obj = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective17b((f) => !!c.flags?.[f])]]); }];
 const tap = () => [sfx('c15_knock'), w(280)], soft = () => [sfx('c15c_tap'), w(280)];
 const RING = 'sparkle', PON = 'ax_o3_bell'; // 船の「ぽーん」は 曲の 係の 音が できるまで、今 ある 音
-// 画面の 上の 光（client/render/c17b-air.js が 見る 役者。絵は 見えない）: dark17 まっ暗・lit17 灯りが 奥へ 走る・bed17 1024番の 小さな 灯り・white17 白い 空・open17 外の 光
+// 画面の 上の 光（client/render/c17b-air.js が 見る 役者。絵は 見えない）: hush17 ボタンや 目標を しまう・dark17 まっ暗・lit17 灯りが 奥へ 走る・bed17 1024番の 小さな 灯り・white17 白い 空・open17 外の 光
 const fx = (id, x, y) => act(id, 'c17bx_none', x, y, 'down', { shadow: false });
 // 家族の ならび: 先頭の 人から（卵番の 番号も この 順）
 export const family17 = (run) => { const l = [...run.everyone], i = l.indexOf(run.owner); if (i > 0) l.unshift(...l.splice(i, 1)); return l; };
@@ -114,7 +114,7 @@ const pose = (p) => act('bd', `c17bx_try_${p}`, C0[0], C0[1], 'down', { shadow: 
 const lastScene = () => {
   const { x, y } = H.stand1, out = C0[0] + 2.6, turn = ['down', 'right', 'up', 'left'];
   return [
-    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', HALL, x, y + 2, 'up'], ['hideNpc', 'c17b_1024'], act('bed', 'c17bx_bed', ...C0), bd(x + 0.5, y + 0.6, 'up'), kp('', x + 5, y + 2.4, 'up'), ['look', C0[0], C0[1] + 2.2], ['fade', 'in'], hush(1300),
+    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', HALL, x, y + 2, 'up'], ['hideNpc', 'c17b_1024'], fx('hush17', x, y), act('bed', 'c17bx_bed', ...C0), bd(x + 0.5, y + 0.6, 'up'), kp('', x + 5, y + 2.4, 'up'), ['look', C0[0], C0[1] + 2.2], ['fade', 'in'], hush(1300),
     // 歩いて いく。においを かぐ
     mv('bd', x + 0.5, C0[1] + 2, 1.5), hush(900), mv('bd', out, C0[1] + 0.4, 1.4), ['face', 'bd', 'left'], ['look', C0[0] + 0.4, C0[1] - 0.2], hush(700), bd(out, C0[1] + 0.4, 'left', 'sniff'), sfx('c15d_fun'), hush(1700), bd(out, C0[1] + 0.4, 'left'), hush(1100),
     // 前足を 1つ。もう 1つ
@@ -133,7 +133,7 @@ const lastScene = () => {
     // 卵番: 手を 上げかけて、下ろす。だまって 次の 戸を 開ける
     ['look', C0[0] + 1.4, C0[1] + 0.8], mv('kp', x + 3.6, C0[1] + 1.9, 1.4), ['face', 'kp', 'left'], hush(1100), kp('_hand', x + 3.6, C0[1] + 1.9, 'left'), hush(1700), kp('', x + 3.6, C0[1] + 1.9, 'left'), hush(1900),
     mv('kp', x + 4.4, H.door.y + 3.2, 2), mv('kp', H.door.x + 0.5, H.door.y + 1.9, 2), ['face', 'kp', 'up'], ['look', H.door.x + 0.5, H.door.y + 4], hush(500), ...mark(C17B.last), sfx('door'), hush(1900),
-    ['fade', 'out'], ...gone('kp', 'bd', 'bed', 'bed17'), ['hideNpc', 'c17b_1024', false], ['guestHide', false], ['look'], w(300), ['fade', 'in'], obj(), ['bgm', 'resume'],
+    ['fade', 'out'], ...gone('kp', 'bd', 'bed', 'bed17', 'hush17'), ['hideNpc', 'c17b_1024', false], ['guestHide', false], ['look'], w(300), ['fade', 'in'], obj(), ['bgm', 'resume'],
   ];
 };
 
@@ -144,7 +144,7 @@ const yardStage = (...more) => [['fade', 'out'], ['guestHide', false], ['telepor
 const pastScene = () => {
   const { leaf: L, rock: O } = Q, sx = L.x + 4.6, sy = L.y + 0.4, boat = (s, x) => act('lf', `c17bx_boat${s}`, x, sy, 'down', { shadow: false });
   return [
-    ['bgm', null], ['fade', 'out'], ...gone('kp', 'bd'), ['hideMe', true], ['guestHide', true], ['teleport', C17B_PAST, Q.watch.x, Q.watch.y, 'left'], ['night', true], act('rk', 'c17bx_rock', O.x + 0.5, O.y + 1.4), act('eg', 'c17bx_nest', sx + 3.2, sy + 0.8), kp('_fly', sx, sy, 'left'), ['look', sx - 1.6, sy - 0.6], ['fade', 'in'],
+    ['bgm', null], ['fade', 'out'], ...gone('kp', 'bd'), ['hideMe', true], ['guestHide', true], ['teleport', C17B_PAST, Q.watch.x, Q.watch.y, 'left'], ['night', true], fx('hush17', Q.watch.x, Q.watch.y), act('rk', 'c17bx_rock', O.x + 0.5, O.y + 1.4), act('eg', 'c17bx_nest', sx + 3.2, sy + 0.8), kp('_fly', sx, sy, 'left'), ['look', sx - 1.6, sy - 0.6], ['fade', 'in'],
     hush(2200), sfx('wind'), hush(2400), ...S('遠い声', 'ごはんだよー。'), hush(1100), ...S('遠い声', 'はーい。今、行くー。'), hush(1500),
     kp('', sx, sy, 'left'), act('um', 'c17x_umb', sx + 1.1, sy + 0.3), sfx('c15b_rustle'), hush(5200), ['face', 'kp', 'right'], hush(500), gone('um')[0], mv('kp', sx + 9, sy + 0.4, 6), hush(900),
     // 大きな 葉。真ん中に 卵。波が そっと 持って いく
@@ -152,7 +152,7 @@ const pastScene = () => {
     kp('_fly', L.x + 3.4, sy, 'left'), sfx('wind'), mv('kp', L.x + 1, sy - 0.8, 1.6, { lift: 2, keepDir: true, nowait: true }), ['look', L.x - 3, sy - 1.6], hush(1700), mv('lf', L.x - 8, sy, 0.9, { nowait: true, keepDir: true }), mv('kp', O.x + 1.2, sy - 1.6, 1.7, { lift: 2.2, keepDir: true }), hush(500),
     mv('kp', O.x + 0.5, O.y + 1.2, 12, { lift: 0.7, keepDir: true }), sfx('blast'), ['shake'], kp('_land', O.x + 0.5, O.y + 1.5, 'left', { lift: 0.7 }), hush(800), kp('', O.x + 0.5, O.y + 1.5, 'left', { lift: 0.7 }), ['look', O.x - 0.6, O.y + 1.4], hush(1300), boat('2', L.x - 9.4), mv('lf', L.x - 11.4, sy - 0.5, 0.7, { keepDir: true }), boat('3', L.x - 11.4), mv('lf', L.x - 13, sy - 0.9, 0.5, { keepDir: true }), gone('lf')[0], hush(4200),
     ['fade', 'out'], ['night', 'day'], w(600), ['fade', 'in'], hush(4200),
-    ['fade', 'out'], ...gone('kp', 'rk', 'um', 'eg', 'lf'), ['night'], ['hideMe', false],
+    ['fade', 'out'], ...gone('kp', 'rk', 'um', 'eg', 'lf', 'hush17'), ['night'], ['hideMe', false],
   ];
 };
 const yardScene = () => [
@@ -312,8 +312,8 @@ const skyScene = () => [
   ...S('ロボットたち', '朝ですか。'), ['look', FX, FY - 1], ...S('ロボットたち', '朝ですか。'),
   hush(1600), ...N('だれも、返事ができなかった。'),
   // ここから あとは、だれも 話さない
-  hush(1900), ['chapter', C17B_TITLE.act, 'クリア！'],
-  ['fade', 'out'], ...mark(C17B.act2), ...gone('kp', 'bd', 'bl', 'bm', 'rb8', 'rb9', 'open17'), ...NEAR.map((i) => ['hideNpc', `c17a_n${i + 1}b`, false]), ['look'], obj(), w(500), ['fade', 'in'], ['bgm', 'resume'],
+  fx('hush17', FX, FY), hush(1900), ['chapter', C17B_TITLE.act, 'クリア！'],
+  ['fade', 'out'], ...mark(C17B.act2), ...gone('kp', 'bd', 'bl', 'bm', 'rb8', 'rb9', 'open17', 'hush17'), ...NEAR.map((i) => ['hideNpc', `c17a_n${i + 1}b`, false]), ['look'], obj(), w(500), ['fade', 'in'], ['bgm', 'resume'],
   ['call', async (run) => { await run.runSteps(C17B_NEXT.steps(run)); }],
 ];
 

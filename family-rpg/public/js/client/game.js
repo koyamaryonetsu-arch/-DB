@@ -680,6 +680,7 @@ export class Game {
     const curtain = document.getElementById('curtain');
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
+    if (this.script.running && this.script.restUntil > now) w.still = w.push = 0; // 第159回: 台本の 長い 間（文の 出ない 場面）は 止まって いない。時間が すぎても 進まない 時は、そこから 数える
     // 見て いる 人が リーダーを 待って いる 間（台本の つぎの ところが まだ 来て いない）は 止まって いない。
     //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）

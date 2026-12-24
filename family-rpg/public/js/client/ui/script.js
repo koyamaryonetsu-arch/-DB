@@ -67,6 +67,7 @@ export class ScriptPlayer {
         let choice;
         for (const step of msg.steps) {
           let r;
+          this.restUntil = step[0] === 'wait' && !msg.skip ? performance.now() + (Number(step[1]) || 0) + 400 : 0; // 終わりの 分かって いる 長い 間（game.js の watchStuck: 止まって いない）
           try {
             if (msg.skip) this.fastStep(step, msg);
             else r = await (skip ? Promise.race([this.step(step, msg), skip]) : this.step(step, msg));

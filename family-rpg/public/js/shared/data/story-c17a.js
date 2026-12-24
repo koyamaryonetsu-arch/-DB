@@ -18,7 +18,7 @@ const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, KP = KP17, WHO = '？？？', PK = PIKA17, RB = 'ロボット';
 const { iron: IRON, room: ROOM } = C17A_MAP, DOOR = C16D_MAP.door;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の sync … そこまでの 話を 見おわってから 印を つける（先に つくと、話の とちゅうで つぎの 遊びや 人が 出て しまう）
 const w = (ms) => ['wait', ms], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const bd = (x, y, dir = 'down') => act('bd', 'c15_buddy_5', x, y, dir);
@@ -264,11 +264,11 @@ const cleanScene = () => [
 const pikaEvent = (x) => (x.flag(C17A_MARK.calm) ? cleanScene() : [...(x.flag(C17A_MARK.seen) ? pikaAgain() : pikaScene()), ...fight()]);
 
 // ───── 5 卵番の 部屋 ─────
-const E = { x: R.seat.x + 0.5, y: R.seat.y + 0.5 }, BK = [R.basket.x + 0.5, R.basket.y + 0.5], LN = [R.lines.x + 0.5, R.lines.y + 1.6], HO = [R.hole.x + 0.5, R.hole.y + 0.5];
+const E = { x: R.seat.x + 0.5, y: R.seat.y + 0.5 }, BK = [R.basket.x + 0.5, R.basket.y + 0.5], LN = [R.lines.x + 0.5, R.lines.y + 2.4], HO = [R.hole.x + 0.5, R.hole.y + 0.5];
 export const TUCK17 = { seat: E, umb: [E.x - 1.7, E.y + 0.5], buddy: [E.x + 1.9, E.y + 0.2] }; // 毛布を かける 所（world/qv-scenes-c17a.js も つかう）
 const fly = (up) => [kp('_fly', ...HO), mv('kp', ...HO, 3, { lift: up ? 8 : 0, keepDir: true })];
 const workScene = () => [
-  ['bgm', null], ['fade', 'out'], ['teleport', ROOM, R.stand.x, R.stand.y, 'up'], ['look', HO[0] + 1, HO[1] + 1.4], bd(R.stand.x + 3, R.stand.y + 0.6, 'up'), kp('', BK[0] - 1.2, BK[1] + 0.2, 'right'), act('eg', 'c17x_egg', BK[0], BK[1] - 0.1, 'down', { lift: 0.3, shadow: false }), ['fade', 'in'], w(700),
+  ['bgm', null], ['fade', 'out'], ['teleport', ROOM, R.stand.x, R.stand.y, 'up'], ['look', HO[0] + 1, HO[1] + 1.4], bd(R.stand.x - 3, R.stand.y + 0.6, 'up'), kp('', BK[0] - 1.2, BK[1] + 0.2, 'right'), act('eg', 'c17x_egg', BK[0], BK[1] - 0.1, 'down', { lift: 0.3, shadow: false }), ['fade', 'in'], w(700),
   ...N(`${KP}が、かごをのぞいた。\n草の海の、小さな卵が一つ。`),
   ...S(KP, '冷えていました。\nなので、温めました。'),
   ...tap(), w(900), ...tap(), ...N('こつん。\n…こつん。'),

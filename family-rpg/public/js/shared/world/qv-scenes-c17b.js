@@ -69,9 +69,10 @@ const inGoal = (s) => s.y >= H.goal.y - 1.2;
 const RUNNING = {
   map: C17B_MAP.cradle, perHud: true,
   want: (c) => !!c.flags?.[C17B.wake] && !c.flags?.[C17B.act2],
-  init(g) { g.live = true; g.st = { n: 9, far: 0, still: new Map(), q: [], qt: 0, called: new Set(), did: new Set(), one: 0, onet: 0, all: 0, quake: 4000, kp: { ...WAY[1] }, full: 0 }; },
+  init(g) { g.live = true; g.st = { on: false, n: 9, far: 0, still: new Map(), q: [], qt: 0, called: new Set(), did: new Set(), one: 0, onet: 0, all: 0, quake: 4000, kp: { ...WAY[1] }, full: 0 }; },
   tick(g, dt, k) {
     const st = g.st; if (has(g, C17B_MARK.out)) { finish(g, k, dt, 'c17b_sky_event'); return; }
+    if (!st.on) { if (g.people.some((s) => s.busy === 'script' && !s.away && !s.napping)) return; st.on = true; } // 前の 場面を 見おわってから 数えはじめる
     const here = g.people.filter((s) => !s.away), fam = k.parts.length ? family17({ everyone: here, owner: g.os }) : here;
     for (const s of here) { const l = st.still.get(s.id) || { x: s.x, y: s.y, t: 0 }; if (Math.hypot(l.x - s.x, l.y - s.y) > 0.3) { l.x = s.x; l.y = s.y; l.t = 0; } else l.t += dt; st.still.set(s.id, l); }
     const say = (text, f = null, t = 2300) => st.q.push({ text, f, t });
