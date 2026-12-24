@@ -438,7 +438,7 @@ export class Field3D {
     const cw = Math.ceil(w / CH), chh = Math.ceil(h / CH);
     const chunks = [];
     for (let i = 0; i < cw * chh; i++) chunks.push(newGeo());
-    const props = newGeo();
+    const props = newGeo(), tall = this.tall = []; // tall … せの 高い え（豆の木）: うしろの 人も シルエットで 見せる
     const water = newGeo();
     const liquids = {};
     const trees = [], pines = [], snowPines = [], palms = [];
@@ -510,7 +510,7 @@ export class Field3D {
           if (id === T.C8C_CHAIN) climbs.push([x, y]);
           else if (PROP_TILES.has(id) && !roomHides(map, id)) {
             const c = propCanvas(id);
-            if (c) this.addProp(props, map.theme ? themedCanvas(c, map.theme, partOfProp(id, map.theme)) : c, x + 0.5, y + 0.78, id);
+            if (c) { this.addProp(props, map.theme ? themedCanvas(c, map.theme, partOfProp(id, map.theme)) : c, x + 0.5, y + 0.78, id); if (c.height > PROP_ROW) tall.push([x + 0.5, y + 0.78, c.width / 32, c.height / 16]); }
           } else if (id === T.TREE) trees.push([x, y]);
           else if (id === T.PINE) pines.push([x, y]);
           else if (id === T.SNOW_PINE) snowPines.push([x, y]);
@@ -1130,13 +1130,14 @@ export class Field3D {
       sp.visible = true;
       if (e.shadow !== false) shadowAt(e.x, e.y, e.shadowScale || 1);
       // じぶん・なかまは かべや やまの うしろでも シルエットで みえる
-      if (e.ghost) {
+      const ghost = e.ghost || (this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) ? '#fff2c8' : null);
+      if (ghost) {
         const gk = 'g:' + e.key;
         used.add(gk);
         let gs = this.sprites.get(gk);
         if (!gs) {
           gs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.5, transparent: true, opacity: 0.55, depthWrite: false, depthFunc: GREATER_DEPTH, fog: false }));
-          flatColor(gs.material, e.ghost);
+          flatColor(gs.material, ghost);
           gs.renderOrder = 10;
           this.sprites.set(gk, gs);
           this.scene.add(gs);
