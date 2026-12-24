@@ -21,6 +21,7 @@ export const levelOf = (it, stars) => {
 export const ARMOR = parse(`
 // ── 板の よろい: いちばん 上 ──
 c15as_mail plate #8a7450 #4a3a24 #fff0c8 k=#d8c49a p2=#7a8a5a t=bronze g=#8af07a e=mount pad=spike hem=jag band=dia tex=stone
+c15cs_mail plate #8a6238 #4a3018 #f4e0b0 k=#c89a60 p2=#6a8c48 t=bronze g=#b8f06a e=leaf pad=dome hem=jag band=dia tex=moss
 c11dt_eight_mail plate #6e2a78 #34123e #ffd84a k=#ece2cc p2=#7a3488 t=gold g=#ffc83a e=note pad=flare hem=wave band=wave hip=1
 r88_dq_roto_armor plate #a82a3a #4a0f20 #f4e6c0 k=#3f62c4 p2=gold t=gold g=#ff6a4a e=dawn pad=wing hem=smooth band=dia
 c11ct_door_mail plate #256a5a #113a34 #e8d8a8 k=bronze p2=#5e4030 t=gold g=#6affc8 e=door pad=gate hem=smooth band=dia col=high
@@ -112,6 +113,7 @@ r88_serpent plate #2c6c74 #123238 #e0fff0 k=#5c9ca4 p2=#c0b068 t=bronze g=#ff6a4
 r88_nb_yoroi plate #a03468 #48142c #ffd8e8 k=#c85c7c p2=#5a2c54 t=gold g=#ffd04a e=flame pad=horn horn=#f8ecd8 hem=jag
 // ── ローブ ──
 c15as_robe robe #e8f8fc #3a94c0 #ffffff t=silver g=#8af0ff e=wave band=wave cape=#4ab0d8 in=#f4feff hem=scallop p2=#8ad4ec
+c15cs_robe robe #3c8a4c #1c4c34 #f4f8c8 t=gold g=#ffb0d8 e=leaf band=leaf cape=#5cac50 in=#d8f0a0 hem=jag p2=#8ac858
 c11dt_moon_robe robe #38386e #1a1a40 #eceaff t=silver g=#fff2a0 e=moon band=dot cape=#23234e in=#8c8cd8 hem=scallop stars=1 p2=#9c9cd8
 r88_keisei robe #f6c8dc #a04c8c #fff6fa t=gold g=#8af0e0 e=swirl band=wave cape=#c878b8 in=#fff0f8 hem=scallop capelet=1 p2=#b890e0
 r88_fz_dress5 gown #eef6ff #4c8cc0 #ffffff t=#9cc8ec g=#6af0ff e=flake band=dia cape=#d0ecfa in=#7cbce0 hem=jag p2=#a8d8f0
@@ -199,6 +201,7 @@ c15bf_fluff fur #f4f8ff #a8b8d8 #ffffff t=silver g=#8ad058 fur=#ffffff e=leaf
 c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
 // ── 道着 ──
 c15as_gi gi #f8ecd4 #a8683a #ffffff t=bronze g=#ffb04a e=paw muf=#5aa868 trim=#5aa868 mon=paw
+c15cs_gi gi #f8e8d0 #b8402c #fff8e8 t=gold g=#ffc84a e=swirl muf=#e8a03a trim=#b8402c mon=swirl
 c11dt_prism_gi gi #f0f0fc #5c4ca8 #ffffff t=gold g=#8af0ff e=gem vest=#7c5cd0 trim=#ff8ac0 mon=spark hem=scallop
 c11ct_scale_gi gi #2c5c68 #14303a #f0e4bc t=gold g=#ffe07a e=scale vest=#c8b070 trim=#f4e8c4 mon=scale
 c10it_bridge_gi gi #dc8c3c #5c2c54 #fff4dc t=gold g=#ffd04a e=note muf=#7c3c78 trim=#fff0c8 mon=note pad=1
@@ -394,6 +397,9 @@ p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=n
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
 c15bf_leaf leafone a=#4aa040 b=#b8e884
 c15bs_hat hat a=#d8b868 b=#4aa0c8 t=gold g=#8ae0ff d=feather soft=1
+c15cf_zukin leaf a=#5cb048 b=#a8e070 t=bronze g=#ffd84a big=1
+c15cf_acorn acorn a=#a8703c b=#e8b878
+c15cf_captain captain a=#2c7484 b=#f4e4cc t=gold g=#ffd048 e=fish plume=#ffd8dc
 c15as_hat eggshell a=#fff8e8 b=#8ac8b0
 c15af_hood dinohood a=#5ab878 b=#ff9a5a
 c15af_star starfish a=#ff8a5a b=#ffe0b0
