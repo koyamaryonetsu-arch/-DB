@@ -347,6 +347,6 @@ export function c14cPub(c, b = c?._b14c) {
   if (!st || c.id !== st.body) return {};
   return {
     c14cKind: st.kind, ask14c: st.ask && !st.ok && !st.won ? 1 : 0, ok14c: st.ask && st.ok && !st.won ? 1 : 0, who14c: st.won ? '' : st.who || '',
-    knock14c: st.kind === 'hide' && st.ask && !st.ok ? st.knocks : 0, relax14c: st.relax && !st.won ? 1 : 0, down14c: st.won ? 1 : 0,
+    knock14c: st.kind === 'hide' && st.ask && !st.ok ? st.knocks : 0, relax14c: st.relax && !st.won ? 1 : 0, down14c: st.won ? 1 : 0, hoshiWeak: !!st.won, // hoshiWeak … 曲（client/audio-scene.js）
   };
 }

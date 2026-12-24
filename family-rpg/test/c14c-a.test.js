@@ -9,7 +9,7 @@ import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { C14A_LINE, C14A_GIFTS } from '../public/js/shared/maps/c14a-flags.js';
 import { C14B_LINE, C14B_VERSES, C14B, C14B_END_OBJ } from '../public/js/shared/maps/c14b-flags.js';
 import {
-  PART4_C14C_OPEN, C14C, C14C_LINE, C14C_NEED, C14C_KEYS, C14C_HOSHI, C14C_HOSHIS, C14C_BATTLE, C14C_MON, C14C_TABLE, C14C_TRACKS, C14C_GO_OBJ, C14C_END_OBJ, C14C_HOSHI_NAME,
+  PART4_C14C_OPEN, C14C, C14C_LINE, C14C_NEED, C14C_KEYS, C14C_HOSHI, C14C_HOSHIS, C14C_BATTLE, C14C_MON, C14C_TABLE, C14C_TRACKS, C14C_GO_OBJ, C14C_HOSHI_NAME,
 } from '../public/js/shared/maps/c14c-flags.js';
 import { C14C_MAP, C14C_MAP_IDS, C14C_NOW, C14C_TOWN, C14C_KING_NPC, C14C_ASK, C14C_PART, C14C_ART, C14C_CHEST_IDS } from '../public/js/shared/maps/c14c-names.js';
 import { C14C_POS, C14C_CHESTS, C14C_DOOR, C14C_CARTS } from '../public/js/shared/maps/c14c.js';
@@ -79,7 +79,7 @@ test('下じき: 名前の 約束・閉じて いる 間は 何も 始まらな�
   assert.equal(last(PRE), C14C_GO_OBJ);
   assert.equal(C14C_LEFT_ALL.length, 15); assert.equal(new Set(C14C_OBJ_ALL).size, 18);
   for (let b = 0; b < 16; b++) { const got = [...PRE, C14C.start, ...C14C_HOSHIS.filter((_, i) => b & (1 << i))]; assert.equal(last(got), objective14c(hasOf(got)), `${b}`); }
-  assert.equal(last([...PRE, C14C.start, ...C14C_HOSHIS, C14C.table, C14C.act3]), C14C_END_OBJ);
+  assert.equal(last([...PRE, C14C.start, ...C14C_HOSHIS, C14C.table, C14C.act3]), C14C_OBJ.act3); // 第4幕が 開くと 第4幕の はじまりの 文
   for (const t of C14C_OBJ_ALL) { assert.ok(targets[t]?.length, `行き先: ${t}`); assert.ok(Object.values(talk[t] || {}).length === 4 && Object.values(talk[t]).every((s) => s.length >= 9), `ひとこと: ${t}`); }
   assert.ok(PART4_C14C_OPEN || last(PRE) && ch14Tables(true, true, false).targets[C14B_END_OBJ], '閉じて いる 間は 前の 文');
 });
@@ -280,7 +280,7 @@ test('通し（ひとり）: 荷車 → 王の 話 → ほしがり 4体（好�
   assert.equal(c.objective, C14C_OBJ.table);
   await place(bot, C14C_NOW, TOWN_POS14A.feast.x + 11, TOWN_POS14A.feast.y + 1, 'up', o2);
   await stepOn(bot, TOWN_POS14A.feast.x + 11, TOWN_POS14A.feast.y, o2);
-  assert.ok(c.flags[C14C.table] && c.flags[C14C.act3] && c.objective === C14C_END_OBJ);
+  assert.ok(c.flags[C14C.table] && c.flags[C14C.act3] && c.objective === C14C_OBJ.act3);
   for (const t of ['「…あの年は」', '「ごちそうさまでした」', '「…みんな、来て」', 'クリア！']) assert.ok(said(bot, t), t);
   for (const id of ['c14a_musa', 'c14a_koji', 'c14a_ratman']) await talkTo(bot, C14C_NOW, id, 0, o2);
   assert.ok(!Object.keys(c.flags).some((f) => /^c14c_(m|[wbli]\d)/.test(f)), '小さな しるしは のこらない');
