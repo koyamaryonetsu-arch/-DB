@@ -16,7 +16,7 @@ const eyeAt = (H, x, y, r, sad, look = 0) => { H.ball(x, y, r, r * 1.14, EYE, { 
 
 // 火を ともす 竜。頭の 2本の つのが ろうそくの ように ともる。寒いので じぶんを だいて ふるえる（bath … 湯で ほっと する。火が 大きく もどる）
 //   warm … 元気に なった あと: ふるえない・羽を ひろげる・つのと しっぽの 火が 大きい・むねが 明るい・にこにこ
-function lamper(K0, f, kid, bath, warm) {
+export function lamper(K0, f, kid, bath, warm) {
   const ok = bath || warm, cold = !ok, sh = cold ? (f ? 0.7 : -0.7) : 0, y = ok ? (f ? 0.8 : 0) : f ? 0.5 : 0, K = K0.sub(sh, 0, 0), m = kid ? REDK : RED;
   if (bath) K0.poly([[-43, -8], [-32, -15], [0, -18], [32, -15], [43, -8], [32, -1.6], [0, 0], [-32, -1.6]], BATH, { cast: false }, 5);
   // 羽（寒いと ちぢこまる）・しっぽ（先に 小さな 火）

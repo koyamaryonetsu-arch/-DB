@@ -32,6 +32,7 @@ import './qv-scenes-c15c.js'; // 第153回: 太鼓の 合図・食べっこ
 import './qv-scenes-c16a.js'; // 第156回: 湯かげん
 import './qv-scenes-c15d.js'; // 第154回: 足音の 道・相棒の 背中
 import './qv-scenes-c16b.js'; // 第157回: 第2章 第2幕（渡し台・石の 道）
+import { raceMsg16, raceJump16 } from './qv-scenes-c16side.js'; // 第158回: 第2章の より道（溶岩すべり・氷の中の昔話）
 import './qv-scenes-c16c.js'; // 第157回: 第2章 第3幕（渡し台・灯りの 坂）
 import './qv-scenes-c16d.js'; // 第158回: 第2章 第4幕（暗い 沢・太鼓）
 import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとから
@@ -413,6 +414,7 @@ export class GameWorld {
     if (!s.inWorld) return;
     switch (msg.t) {
       case 'move': return this.onMove(s, msg);
+      case 'race16': return raceMsg16(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': return this.runs.get(msg.runId)?.ack(s, msg);
@@ -730,7 +732,7 @@ export class GameWorld {
     if (x < 0 || y < 0 || x >= map.w || y >= map.h) return;
     // あまりに とおくへの いどうは みとめない（ワープ いがい）。
     // 歩けない ところ（山・海 など）は 大鳥で とんでいる ときだけ（travel.js）
-    if (Math.hypot(x - s.x, y - s.y) > 6 || (!moveAllowed(this, s, map, x, y) && !sceneOpens(this, s, x, y))) { // 空の 上の 凧（第147回 A役）
+    if ((Math.hypot(x - s.x, y - s.y) > 6 && !raceJump16(this, s, x, y)) || (!moveAllowed(this, s, map, x, y) && !sceneOpens(this, s, x, y))) { // 空の 上の 凧（第147回 A役）
       this.send(s, { t: 'setPos', map: s.map, x: s.x, y: s.y, dir: s.dir, seq: s.posSeq });
       return;
     }

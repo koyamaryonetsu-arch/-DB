@@ -48,7 +48,7 @@ const lavaPx = (X, Y, f, side) => {
   if (s > 0.5 && g > 0.42) { const e = d - (s - 0.5) * 2.4; if (e > 3.4) return dx + dy < -2.4 ? '#8c5048' : H(X, Y, 851) > 0.95 ? '#d8603c' : '#5c3440'; if (e > 2.4) return dx + dy < 0 ? '#b8584a' : '#48283a'; if (e > 1.5) return '#ffe88c'; }
   const q = Math.sin((Y1 + Math.sin(X * Math.PI / 16) * 3) * Math.PI / 8); return q > 0.86 && n > 0.46 ? '#fff0a4' : n > 0.66 ? '#ffc04c' : n < 0.24 ? '#e84c24' : n < 0.42 ? '#f46a2c' : '#fc8c34';
 };
-const lava = (p, v, f, m) => { const [X, Y] = place(v), S = !!(v & 16); put(p, (x, y) => { const B = () => lavaPx(X + x, Y + y, f, S); if (!m) return B(); const q = depth(m, x, y) + wob(x, y, v); return q > 0.46 ? rockPx(X + x, Y + y) : q > 0.38 ? '#8a7c8c' : q > 0.3 ? '#3a2434' : q > 0.22 ? '#fff0a4' : q > 0.12 ? mix(B(), '#ffc04c', 0.6) : B(); }); };
+const lava = (p, v, f, m) => { const [X, Y] = place(v), S = !!(v & 16), f1 = v & 32 ? (4 - f % 4) % 4 : f; put(p, (x, y) => { const B = () => lavaPx(X + x, Y + y, f1, S); if (!m) return B(); const q = depth(m, x, y) + wob(x, y, v); return q > 0.46 ? rockPx(X + x, Y + y) : q > 0.38 ? '#8a7c8c' : q > 0.3 ? '#3a2434' : q > 0.22 ? '#fff0a4' : q > 0.12 ? mix(B(), '#ffc04c', 0.6) : B(); }); };
 // 石の 道
 const ICE1 = ['#5c6c8c', '#8ca4c4', '#b8d0e4', '#ecf8ff'];
 const slab = (p, l, h, C) => { // l … [左, 上, 右, 下, かど]（ドット）。h … あつみ
@@ -129,7 +129,7 @@ function look(k, at, x, y) {
   if (W) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; return [p, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
   if (k === tc('MELT') || k === tc('SLIDE') || k === tc('POOL')) { const c = [0, 0.5, 0]; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const q = at(x + i, y + j); if (SNOWY.has(q) || q === tc('PATH')) c[1]++; else if (q === tc('FLOOR') || q === tc('HALL') || q === tc('WALL')) c[0]++; else if (q === tc('ROUGH') || (q === tc('SLIDE') && k !== q)) c[2] += k === tc('SLIDE') ? 3 : 1; } return [p | (c.indexOf(Math.max(...c)) << 4), near(at, x, y, NEXT.get(k))]; }
   if (k === tb('PATH')) { let c = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); c += GREEN.has(q) ? 1 : isB(q) ? -1 : 0; } return [p | (c > 0 ? 16 : 0), near(at, x, y, NEXT.get(k))]; }
-  const n = NEXT.get(k), v = HOT.has(k) && C15A_EXT.map?.flow === 'x' ? p | 16 : p; return [v, n ? near(at, x, y, n) : 0];
+  const n = NEXT.get(k), v = HOT.has(k) && C15A_EXT.map?.flow === 'x' ? p | 16 : HOT.has(k) && C15A_EXT.map?.flow === 'n' ? p | 32 : p; return [v, n ? near(at, x, y, n) : 0];
 }
 const mine = (k) => k >= 1751 && k <= 1850, prev = C15A_EXT.look;
 C15A_EXT.look = (k, at, x, y) => (mine(k) ? look(k, at, x, y) : prev?.(k, at, x, y));

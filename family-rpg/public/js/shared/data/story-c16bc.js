@@ -14,6 +14,8 @@ import { applyCh16b, CH16B_OBJECTIVE_TARGETS, CH16B_OBJECTIVE_TALK } from './sto
 import { applyCh16c, CH16C_OBJECTIVE_TARGETS, CH16C_OBJECTIVE_TALK } from './story-c16c.js';
 import { applyCh16d, CH16D_OBJECTIVE_TARGETS, CH16D_OBJECTIVE_TALK } from './story-c16d.js'; // 第158回 第4幕
 
+import { applyFinds16 } from './story-c16-finds.js'; // 第158回: 発見帳のつづき
+
 // 山へ 行く 目標の 行き先: 谷の 西の 出口・東の 出口。もう 1つの 山からは、谷を 通って
 const at = (map, p) => ({ map, x: p.x, y: p.y }), W = at(C16A_MAP.valley, { x: 1, y: 36 }), E = at(C16A_MAP.valley, { x: 70, y: 36 }), outB = at(C16B_MAP.foot, { x: 27, y: 58 }), outC = at(C16C_MAP.foot, { x: 1, y: 14 });
 const GO = { [C16BC_GO]: [W], [C16B_OBJ.go]: [outC, W, at(C16B_MAP.foot, FB.arrive)], [C16C_OBJ.go]: [outB, E, at(C16C_MAP.foot, FC.arrive)] };
@@ -31,4 +33,5 @@ export function applyCh16bc(SCRIPTS, STORY_SCRIPTS) {
   applyCh16b(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16B_OPEN });
   applyCh16c(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16C_OPEN });
   applyCh16d(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16D_OPEN });
+  applyFinds16(SCRIPTS);
 }

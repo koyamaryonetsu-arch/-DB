@@ -47,6 +47,8 @@ import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-ar
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { breathWord } from './render/c16x-word.js';
+import { ice16 } from './render/c16side-art.js'; // 第158回: 氷の中の かげ
+import { stepRace16 } from './c16side-view.js'; // 第158回: 溶岩すべり大会
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
 import { grownRide } from './render/vehicle-fine-buddy.js'; // 第158回: 相棒が 5段めに 育ったら、乗った 時の 顔も
@@ -249,6 +251,7 @@ function fineFace(sp, k, old) {
 }
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
+  if (kind.startsWith('ice16:')) return ice16(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('breath:')) return breathWord(kind.slice(7)); // 第157回: 息の 文字
   if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
   if (kind.startsWith('dish:')) return dishSprite(Number(kind.slice(5))); // 第147回: 祭りの 食卓の わが家の一品
@@ -585,7 +588,8 @@ export class Field {
     let { x: ix, y: iy } = controls.dir;
     const sky = this.game.sky;
     const flying = !!sky?.flying;
-    const canMove = controls.canMove && !sky?.blocksMove();
+    const race = stepRace16(this, dt, controls); // 第158回: カメの 背中（窓が 開いて いても、川は 進む）
+    const canMove = controls.canMove && !sky?.blocksMove() && !race;
     if (!canMove || this.riding) { ix = 0; iy = 0; }
     // 第100回 A班: 星座の 星の 上で 線の 向きを 入れた → うかんで 進む（client/c11a-view.js）
     if (c11aInput(this, ix, iy, canMove)) { ix = 0; iy = 0; }
@@ -1941,7 +1945,7 @@ export class Field {
 
   myFollowers() {
     const p = this.game.party;
-    if (!p || p.leader !== this.game.sid) return [];
+    if (!p || p.leader !== this.game.sid || this.map?.race16) return []; // 溶岩すべり大会: 仲間は 岸で 待つ（第158回）
     const out = [];
     // 見た目装備（lookEquip）が あれば その 絵（shared/look-equip.js）
     for (const s of p.supports || []) out.push({ look: s.look, job: s.job, eq: shownEquip(s), mon: colorMon(s.species, s.color) });
