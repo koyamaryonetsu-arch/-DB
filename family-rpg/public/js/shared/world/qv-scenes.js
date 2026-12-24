@@ -21,7 +21,7 @@ export function addScenes(list) {
   for (const [id, d] of Object.entries(list)) {
     d.id = id;
     SCENES[id] = d;
-    const map = QV_MEET_BY_ID[id]?.map;
+    const map = QV_MEET_BY_ID[id]?.map || d.map; // d.map・d.want … クエストで ない 場面（第146回 A班: 50年前の 祭りの 遊び）
     if (!map) continue;
     d.map = map;
     if (!byMap.has(map)) byMap.set(map, []);
@@ -39,7 +39,7 @@ const ownerOf = (world, s) => world.hostOf(s) || s;
 const gamesOf = (world) => (world.qvScenes ||= new Map());
 const keyOf = (char, id) => `${char.id}:${id}`;
 // その 人の 冒険で、いま その クエストの 場面が いるか（受けて いる・「もう 一度 遊ぶ」）
-const wants = (os, id) => !!os?.char && (!!os.char.flags?.[qvFlag.on(id)] || os.qvAgain === id);
+const wants = (os, id) => !!os?.char && (SCENES[id]?.want ? !!SCENES[id].want(os.char, os) : !!os.char.flags?.[qvFlag.on(id)] || os.qvAgain === id);
 
 export function sceneOf(world, s) {
   const list = byMap.get(s?.map);
@@ -90,6 +90,8 @@ function kit(world, g) {
     },
     // 1人だけの 台本（宝箱に 話した など）
     run: (steps, s) => startRun(world, g, steps, s, [s]),
+    // その 場に いる 何人かで 見る 台本（家族が 分かれて ちがう 遊びを して いる 時）。はじめの 人が 話す。できたら true
+    some: (steps, list) => startRun(world, g, steps, list[0], list),
     // みんなで 見る 台本
     //   すぐ では なく、みんなの 手が あいてから（待って いる 人と 話し終わった 人も いっしょに 見る）。いつも true
     all(steps, s = null) { g.queue = steps; g.lead = s || g.lead; g.wait = 0; return true; },

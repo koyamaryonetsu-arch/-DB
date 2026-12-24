@@ -1132,6 +1132,7 @@ export class Field {
   // くらさ: サーバーの 時計（パーティーの 時間。shared/world/clock.js）。どうくつ・塔の 中は かわらない
   nightAlpha() {
     if (this.nightOverride !== null) return this.nightOverride ? 0.5 : 0;
+    if (this.map.nightWhen && this.hasFlag(this.map.nightWhen)) return 0.5; // その しるしの 間は いつも 夜（50年前の 村の 夕方から。第146回 A班）
     if (this.map.kind !== 'field') return 0;
     return (this.game.sky?.darkness() || 0) * 0.5;
   }

@@ -40,6 +40,7 @@ import { CH12_STEPS, applyCh12 } from './story-c12.js';
 import { CH13_STEPS, applyCh13 } from './story-c13.js';
 // 第140回 A班: 第4部 第3章「わけあう日」（story-c14.js。maps/c14a-flags.js の PART4_C14A_OPEN が false の 間は 何も かわらない）
 import { CH14_STEPS, applyCh14 } from './story-c14.js';
+import { wrapA9 } from './quests-v2-scripts.js';
 import { TM_SCRIPTS, TM_STORY_SCRIPTS } from './story-tm.js';
 import { SD_SCRIPTS } from './story-secret.js';
 import { CASINO_SCRIPTS } from './story-casino.js';
@@ -694,6 +695,8 @@ applyCh12(SCRIPTS, STORY_SCRIPTS);
 applyCh13(SCRIPTS, STORY_SCRIPTS);
 // 第4部 第3章（story-c14.js）: 第1幕「霧の向こう」（PART4_C14A_OPEN が false の 間は 始まらない）
 applyCh14(SCRIPTS, STORY_SCRIPTS);
+// 第146回 A班: 出会いクエスト「忘れ物は、五十年前」が、50年前の 人と 水の 都の 王の 台本を つつむ（受けて いる 間だけ）
+wrapA9(SCRIPTS);
 
 // 第35回: かくし要素の ヒント（町の 人の さいごに 1行。secret-hints.js）
 applyTownHints(SCRIPTS);

@@ -149,7 +149,8 @@ function buildTown() {
     if (tb.y === P.wet.y && !special.has(tb.y * m.w + x) && x > tb.x0 + 1 && x < tb.x1 - 1) m.gates.push({ x, y: tb.y, open: T.C14AX_TABLE_USED, flag: C14A.act1 });
   }
   // ぬれた お皿 → 半分この パンと スープ（場面 3 の あと）
-  m.gates.push({ x: P.wet.x, y: P.wet.y, open: T.C14A_TABLE_SHARE, flag: C14A.child });
+  // 第1幕の あと … 1枚だけ ぬれた お皿に もどる（第146回）・第2幕の あと … お皿は スピカが 持って いる
+  m.gates.push({ x: P.wet.x, y: P.wet.y, levels: [['c14_act2', T.C14AX_TABLE_USED], [C14A.act1, T.C14A_TABLE_WET], [C14A.child, T.C14A_TABLE_SHARE]] });
   act(m, P.wet.x, P.wet.y, 'c14a_wet');
   m.gates.push({ x: P.lamp.x, y: P.lamp.y, open: T.C14AX_TABLE_LAMP, flag: C14A.child });
   act(m, P.lamp.x, P.lamp.y, 'c14a_lampseat');

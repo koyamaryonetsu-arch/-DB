@@ -43,7 +43,7 @@ function chainOf(mapId) {
   const seen = new Set(floors);
   const exits = [];
   for (let i = 0; i < floors.length && i < 64; i++) {
-    for (const w of MAPS[floors[i]]?.warps || []) {
+    for (const w of (MAPS[floors[i]]?.warps || []).flatMap((q) => (q.alt ? [q, q.alt] : [q]))) {
       const to = w?.to;
       const m = to && MAPS[to.map];
       if (!m) continue;

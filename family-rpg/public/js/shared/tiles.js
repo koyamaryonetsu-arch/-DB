@@ -205,6 +205,8 @@ export const T = {
   C14B_HOUSE: 1103, C14B_SOIL: 1104, C14B_SPROUT: 1105, C14B_LADDER: 1106, C14B_STALK: 1107, C14B_LEAF: 1108, C14B_VINE: 1109, C14B_SKY: 1110,
   C14B_STALK_NEW: 1111, C14B_CLOUD: 1112, C14B_H_FLOOR: 1113, C14B_H_RUG: 1114, C14B_H_WALL: 1115, C14B_H_LEG: 1116, C14B_H_SPOON: 1117,
   C14B_H_CUP: 1118, C14B_H_CANDLE: 1119, C14B_STALK_OLD: 1120,
+  // 第4部 第3章 第2幕の A班の 物（第146回 A班。1121〜1140。render/tiles-c14bx.js）
+  C14BX_MILL: 1121, C14BX_MILL_ON: 1122, C14BX_JUG: 1123, C14BX_GATE: 1124, C14BX_WINDOW: 1125,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1218,6 +1220,12 @@ def(T.C14B_H_SPOON, 'c14b_h_spoon', { solid: true, talkThrough: true, mapColor: 
 def(T.C14B_H_CUP, 'c14b_h_cup', { solid: true, talkThrough: true, mapColor: '#e8eef8' }); // 大きな カップ
 def(T.C14B_H_CANDLE, 'c14b_h_candle', { solid: true, talkThrough: true, anim: true, mapColor: '#ffe0a0' }); // 大きな ろうそく（2コマ）
 def(T.C14B_STALK_OLD, 'c14b_stalk_old', { solid: true, talkThrough: true, mapColor: '#4a7a3a' }); // 50年 育った 豆の木（今。はば 4マス。左から 2マスめに 置く）
+// 第4部 第3章 第2幕の A班の 物（第146回 A班）
+def(T.C14BX_MILL, 'c14bx_mill', { solid: true, talkThrough: true, mapColor: '#c8d8d0' }); // 村の 風車（止まって いる）
+def(T.C14BX_MILL_ON, 'c14bx_mill_on', { solid: true, talkThrough: true, anim: true, mapColor: '#8ae0c8' }); // 村の 風車（回って いる。4コマ）
+def(T.C14BX_JUG, 'c14bx_jug', { solid: true, talkThrough: true, mapColor: '#6ab8f0' }); // 食卓の 大きな 水さし
+def(T.C14BX_GATE, 'c14bx_gate', { solid: true, talkThrough: true, mapColor: '#b89a5a' }); // 雲の上の 屋敷の 門（閉まって いる）
+def(T.C14BX_WINDOW, 'c14bx_window', { solid: true, talkThrough: true, mapColor: '#c8e4ff' }); // 屋敷の 大きな 窓（下に 雲）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

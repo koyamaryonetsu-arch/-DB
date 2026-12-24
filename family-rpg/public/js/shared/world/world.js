@@ -21,6 +21,7 @@ import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js';
 import { sceneTick, sceneUse, sceneSnap, sceneLive } from './qv-scenes.js';
 import './qv-scenes-a.js';
 import './qv-scenes-b.js';
+import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
@@ -748,10 +749,12 @@ export class GameWorld {
     const w0 = !guarded && map.warpAt.get(ty * map.w + tx);
     const warp = w0 && (!w0.show || condOk(w0.show, this.hasFlagFn(s))) ? w0 : null;
     if (warp) {
-      const to = warp.to;
+      // 第146回 A班: alt … その しるしが ある 間は 別の 所へ（谷の おく: 50年前の 夕方は 昔の 村）
+      const alt = warp.alt && this.hasFlagFn(s)(warp.alt.flag) ? { ...warp, to: warp.alt.to } : warp;
+      const to = alt.to;
       const fromMap = s.map, fx = s.x, fy = s.y;
       // 第71回: 階だんから 階だんへは、行き先の 階だんの 真上に つく（ほかの 出入り口は これまで どおり）
-      const land = warpLanding(fromMap, warp, this.hasFlagFn(s));
+      const land = warpLanding(fromMap, alt, this.hasFlagFn(s));
       this.placeSession(s, land.map, land.x, land.y, land.dir, true);
       guardStair(s, land);
       this.warpFollowers(s, fromMap, fx, fy, land);

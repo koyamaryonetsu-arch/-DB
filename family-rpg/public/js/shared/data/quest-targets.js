@@ -162,7 +162,10 @@ let linksFrom = null;
 function mapLinks() {
   if (links) return links;
   links = [];
-  for (const m of Object.values(MAPS)) for (const w of m.warps || []) if (w.to?.map) links.push({ from: m.id, x: w.x, y: w.y, to: w.to.map, show: w.show || null });
+  for (const m of Object.values(MAPS)) for (const w of m.warps || []) if (w.to?.map) {
+    links.push({ from: m.id, x: w.x, y: w.y, to: w.to.map, show: w.alt ? { ...w.show, not: [...(w.show?.not || []), w.alt.flag] } : w.show || null });
+    if (w.alt) links.push({ from: m.id, x: w.x, y: w.y, to: w.alt.to.map, show: { ...w.show, all: [...(w.show?.all || []), w.alt.flag] } });
+  }
   // ほかの つながり（第4章の すなかぜ号: ドゥナの さんばしの 船 ⇔ 砂の海の さんばし。マップの links）
   for (const m of Object.values(MAPS)) {
     for (const l of m.links || []) {
