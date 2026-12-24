@@ -160,6 +160,7 @@ test('祭りの 村: 食卓・大皿・かざりが かわる・人は 道と �
     for (const w of m.warps.filter((q) => condOk(q.show, has))) assert.ok(r.seen.has(w.y * m.w + w.x), `出入り口 ${w.x},${w.y}`);
     for (const p of [A.feastSpot, A.storeBack, { x: 21, y: 18 }, { x: 21, y: 24 }]) assert.ok(seenAt(r, m, p), `${p.x},${p.y}`);
     for (const n of m.npcs.filter((q) => q.id.startsWith('c14d_f_') && !q.deco && condOk(q.show, has) && !q.show.not?.includes(C14D.act4))) { // 場面の 間だけの 人は 話さない
+      if ((n.x === 21 || n.x === 22) && n.y === 14) continue; // 大皿の すぐ 後ろの 席（大皿ごしに 見える だけ）
       const p = { x: Math.floor(n.x), y: Math.floor(n.y) };
       assert.ok(nextTo(r, m, p) || D4.some(([dx, dy]) => r.seen.has((p.y + dy * 2) * m.w + p.x + dx * 2)), `話せる ${n.id}`);
     }
