@@ -23,14 +23,14 @@ const bloom = (K, x, y, r, m = PINK) => { for (let i = 0; i < 5; i++) { const a 
 
 // ───── 草の 海 ─────
 
-// 細い 葉。b … 先が 外へ おじぎする ぶん
-const blade = (K, x, tx, ty, w, m, b = 0) => { const mx = mix(x, tx, 0.36), my = ty * 0.56, L = [], Rr = [], P = curve(b ? [[x, 2], [mx, my], [tx, ty], [tx + b * 0.62, ty - 0.4], [tx + b, ty + Math.abs(b) * 0.62]] : [[x, 2], [mx, my], [tx, ty]], 5), n = P.length - 1; P.forEach(([a, b], i) => { const u = i / n, r = w * (u < 0.5 ? 0.62 + u * 0.76 : 1 - ((u - 0.5) * 2) ** 1.8); L.push([a - r, b]); Rr.push([a + r, b]); }); const id = K.poly([...L, ...Rr.reverse()], m, { cast: false }, 0); K.crease(P.slice(1, -1).map(([a, b]) => [a + w * 0.12, b]), 0.42, 0.24, [id]); };
+// 細い 葉 1まい: 根もと x から、先 (tx, ty) へ すっと のびる（まん中より 下が いちばん 太く、先へ 細く とがる）。b … 弓なりの ふくらみ（よこ。先は いつも 上を むく ＝ 折れない・たれない）
+const blade = (K, x, tx, ty, w, m, b = 0) => { const L = [], Rr = [], P = curve([[x, 2], [mix(x, tx, 0.3) - b * 0.8, ty * 0.36], [mix(x, tx, 0.62) - b * 0.7, ty * 0.7], [tx, ty]], 4), n = P.length - 1; P.forEach(([p, q], i) => { const u = i / n, r = w * (u < 0.42 ? 0.66 + 0.34 * Math.sin(u / 0.42 * 1.5708) : 1 - ((u - 0.42) / 0.58) ** 1.45); L.push([p - r, q]); Rr.push([p + r, q]); }); const id = K.poly([...L, ...Rr.reverse()], m, { cast: false, bias: m === LIME ? -0.3 : -0.16 }, 0); K.crease(P.slice(1, -1).map(([p, q]) => [p + w * 0.12, q]), 0.42, 0.22, [id]); };
 // ほ（花の あと）: だんだんの こぶ
 const ear = (K, x, y, h, m) => { const n = Math.round(h / 1.9); for (let i = 0; i < n; i++) { const u = i / (n - 1), r = 1.05 + Math.sin(Math.min(1, u * 1.2 + 0.18) * Math.PI) * 1.35; K.ball(x + Math.sin(u * 3) * 0.3, y - u * h, r, 1.5, m, { ol: 'soft', cast: false }); } };
 function hay(s, deep) {
   return (cv) => {
     const K = kOf(cv), H = deep ? 62 : 44, n = deep ? 15 : 13, g = [];
-    for (let i = 0; i < n; i++) { const q = i % 3, x = -11.5 + (i * 7.1 + R(i, 10 + s) * 4) % 23, h = H * (0.7 + R(i, 20 + s) * 0.34) * (q === 2 ? 0.74 : 1), l = (R(i, 30 + s) - 0.5) * 17 + x * 0.42; g.push([q === 2 ? 1 : 0, x, x + l, -h, 2 + R(i, 40 + s) * 1.1, q === 0 ? DEEP : R(i, 50 + s) > 0.74 ? LIME : LEAF, R(i, 60 + s) > 0.5 ? (l < 0 ? -1 : 1) * (5 + R(i, 70 + s) * 5) : 0]); }
+    for (let i = 0; i < n; i++) { const q = i % 3, x = -11.5 + (i * 7.1 + R(i, 10 + s) * 4) % 23, h = H * (0.7 + R(i, 20 + s) * 0.34) * (q === 2 ? 0.74 : 1), arc = (i + s * 2) % 5 === 1, l = arc ? (x + R(i, 30 + s) * 6 - 3 < 0 ? -1 : 1) * (10 + R(i, 70 + s) * 4) : (R(i, 30 + s) - 0.5) * 12 + x * 0.42; g.push([q === 2 ? 1 : 0, x, x + l, -h, 2.2 + R(i, 40 + s) * 1.1, q === 0 ? DEEP : R(i, 50 + s) > 0.74 ? LIME : LEAF, arc ? Math.sign(l) * 3 : 0]); }
     const back = g.filter((e) => !e[0]), front = g.filter((e) => e[0]);
     back.slice(0, Math.ceil(back.length * 0.6)).forEach(([, ...e]) => blade(K, ...e));
     if (s === 0 || s === 4) for (const [x, y, m] of deep ? [[7, -50, PINK]] : [[-5, -38, PINK]]) { K.tube([[x * 0.6, 0], [x, y * 0.6], [x + 0.6, y]], 0.62, LIME, { cast: false }); ear(K, x + 0.6, y, 9, m); }

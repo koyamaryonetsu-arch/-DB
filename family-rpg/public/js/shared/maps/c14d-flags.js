@@ -8,7 +8,7 @@ import { C14C } from './c14c-flags.js';
 // ★ A役が さいごに（B・C・F を 取りこんで つなぐ 時に）true に する。
 //   false … 第3幕を クリアした 人の 目標は「谷の一番下へ、下りる支度をしよう（続きはアップデートで！）」の まま
 //   true  … その 目標が「村のポケット団と、招待状を書こう」に かわる（data/story-c14c.js の C14C_OBJ.act3）
-export const PART4_C14D_OPEN = false;
+export const PART4_C14D_OPEN = true;
 
 // 幕が 開くまで、この 幕の 物を 一覧に 出さない（hideC14c と 同じ 形）
 export function hideC14d(table, add, open = PART4_C14D_OPEN) {
@@ -34,6 +34,19 @@ export const C14D = {
   clear: 'c14_clear', // 第3章・第4部 クリア（第5部が これを 待つ）
 };
 export const C14D_LINE = [C14D.start, C14D.invite, C14D.prep, C14D.dish, C14D.deep, C14D.big, C14D.party, C14D.act4, C14D.clear];
+
+// ───── 招待状 12人（すきな じゅん。家族で 分かれて 同時に。5人で 先へ。あとからも よべる。フラグは リーダーの もの）─────
+//   granny ホシフル村・donga カナトコ・obaba ユノハ・ami オアシスの村・barga ドゥナ・pipi ハネノ・astel 星竜山の 上・queen 月の都 おもて・trio 月の都 うら・orca 風の海の 工房・mermaid 人魚の 岩場・sui かれ川の村
+export const C14D_GUEST_KEYS = ['granny', 'donga', 'obaba', 'ami', 'barga', 'pipi', 'astel', 'queen', 'trio', 'orca', 'mermaid', 'sui'];
+export const C14D_GUEST = Object.fromEntries(C14D_GUEST_KEYS.map((k) => [k, `c14d_g_${k}`])); // 来る ことに なった
+export const C14D_GUEST_ON = Object.fromEntries(C14D_GUEST_KEYS.map((k) => [k, `c14d_o_${k}`])); // お願いの とちゅう（来る ことに なると 消える）
+export const C14D_GUEST_MIN = 5;
+export const guestCount14d = (has) => C14D_GUEST_KEYS.filter((k) => has(C14D_GUEST[k])).length;
+
+// ───── 題・目標 ─────
+export const C14D_ACT_TITLE = 'わけあう日';
+export const C14D_GO_OBJ = '村のポケット団と、招待状を書こう';
+export const C14D_END_OBJ = '好きな所へ、行こう';
 
 // ───── 魔物・戦い（B班）─────
 export const C14D_REGION = 7;

@@ -240,7 +240,7 @@
 **戦いの 命令の 教え方**: 渡り鳥の 岩で、小鳥が 一斉に 鳴いて トカゲを 追い払う（声を 出す）・ドスンの 前で、転がる 石を 相棒が 横へ 飛んで よける（横へ 飛ぶ）
 **書いて いない こと**: 鉄の 足跡・相棒の わけ
 **次の 幕へ**: 葉っぱの ぼうしの 子が 手まねきして 走って いった 先（丸い 所の 北）が、第3幕の 村
-- **復元のメモ（12/24）**: 記録から 戻した。作り直し … 首長の 体の 絵（形は 記録・色の 重ねは 一部）・遠くの けしき（`updateFar`）・のぞきこむ 顔（`c15-dino.js` の `drawFace`）・群れの 足ぶみ／しずむ 形（`c15-herd.js` の beat・walk・sunk）・`render/c15b-ground.js`（岩の 上・うずまきの 草。仮）・`C15B_STUBS`（1441〜1444。仮）・かけっこ（a22）。まだ 無い 絵（`SCENE_PARTS` に ない 名前。daisies・shroom・bigfeather など）は 出さない だけで 止まらない。`birdnest` は 第1幕の `nest` で かわり
+- **復元のメモ（12/24）**: 記録から 戻した。作り直し … 首長の 体の 絵（形は 記録・色の 重ねは 一部）・遠くの けしき（`updateFar`）・のぞきこむ 顔（`c15-dino.js` の `drawFace`）・群れの 足ぶみ／しずむ 形（`c15-herd.js` の beat・walk・sunk）・かけっこ（a22）。まだ 無い 絵（`SCENE_PARTS` に ない 名前。daisies・shroom・bigfeather など）は 出さない だけで 止まらない。
 
 ### 実装メモ（第1章 第3幕 世界と 物語。第153回。幕は 閉じた まま）
 - **旗**: `maps/c15c-flags.js` の `PART5_C15C_OPEN`（false）。すすみ・地図・戦いの 名前も ここ。名前・村の 人は `c15c-names.js`、形は `c15c-rows.js`、地図は `c15c.js`（太鼓の 村 `c15c_village`・密林 `c15c_jungle`・滝 `c15c_fall`・船の 入江 `c15c_cove`）
@@ -261,6 +261,17 @@
 - 戦いの背景: `render/c15a-bg.js`（`c15a_beach`・`c15a_grass`・`c15a_shell`。夜は `_night`）
 - 重さ: 2Dの草は4×4マスを1まいにまとめ、よこの帯でゆらす（ななめの変形は使わない）。見えている枚数より作りおきを少なくしない（少ないと毎回作りなおして重くなる）
 - テスト: `test/c15a-art.test.js`
+
+## 実装メモ: 絵（第1章 第3幕「ドンドコ村」。第153回 絵の係）
+
+- 地面: `render/tiles-c15c.js`（1521〜1564）。第1幕の `tiles-c15a.js` の `C15A_EXT` に、となりの見方と下の地面を足す（読みこみの輪を作らないため）。壁3つ（岩・がけ・しげみ）の mask は、貝の壁と同じ
+- 立っている物: `render/c15c-scene-parts.js`。2マス以上の物は左上のマスだけに絵、残りは `FILL`。第3幕の絵（`c: 1`）がある地図は、その地図で使う絵だけを1まいにならべる（`c15-scenery.js` の `setFor`。最近の3枚まで）
+- 地図に書く値: `scenery` の `bigtree`・`fall0`（はば4マス。となりは x+4）・`ship15c`、`outside: 'c15leaf'`（上から見た木のてっぺん）
+- 人と太鼓の合図: `render/c15c-npc-art.js`。たたき方は `C15C_SIG_BEAT` の1か所で、絵の下の丸もここから作る。ふきだしつきは `c15c_sig_1_say`〜`5_say`
+- 魔物: `render/mon-fine-c15c.js`。中ボス: `render/mon-fine-c15c-boss.js`（`c15c_cage`・`~open` つかまえる前・`~full` 中にだれかいる）。船長と子分は `mon-fine-c15c-crew.js`
+- 戦いの背景: `render/c15c-bg.js`（`c15c_village`・`c15c_jungle`・`c15c_fall`・`c15c_cove`。夜は `_night`）
+- ゆれるつる: 人物の絵 `c15c_vine`（足もと＝下の輪の底。高さは約4マス半）。タイル `LIANA` は木と枝だけ。ゆれは台本が場所で付ける
+- テスト: `test/c15a-art.test.js` のおわり
 
 ## 実装メモ: 船団の絵（第1章 第3幕。第153回 C2係。幕は閉じたまま）
 - 船団の絵（C2係）: 名前と色は `render/c15c-crew-look.js` の1か所（`CREW_NAME`・`CREW_LOOK`）。形は `c15c-crew-parts.js`（地図の人と戦いで同じ形を使う）
@@ -311,6 +322,29 @@
 
 - 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
 - テスト: `test/c15b-art.test.js`
+- 立っている物の名前 `glowshroom`（第4幕のひかるきのこ）は、第2幕の `shroom`（赤いきのこ）とかち合わないように変えた
+### 実装メモ（第1章 第2幕 戦いと 品。第151回。幕は 閉じた まま）
+**ファイル**: `shared/data/` の `monsters-`・`abilities-`・`encounters-`・`companions-`・`items-`・`boss-hints-c15b.js`、`shared/maps/c15b-flags.js`（戦いの分だけ。物語の係が足す）、`shared/battle-c15b.js`、`client/battle-c15b.js
+
+**物語の係へ**
+- 台本: `['battle', 'c15b_wing']`・`['battle', 'c15b_dosun']`。どちらもたおさない（オオツバサは地面に下りて、おそう気がなくなる／ドスンは、また丸くなってねむる）
+- 出現表: `t15b_sea`（草の海。Lv157）・`t15b_back`（背中の虫。Lv158。すきに戦う）・`t15b_rock`（渡り鳥の岩。Lv158）
+- 店: `C15B_SHOP_ADD` 8こ（しるし `C15B_SHOP_OPEN` ＝ `c15b_start`）。見た目の品 `C15B_FUN` 6こは、店では売らない（草の海に埋まった品・背中の上の拾い物など）
+
+**しかけ**（前の幕までとの違い: 影は地面と、ねらわれた人のまどに出る・命令が2つふえる・用意は1度すれば続く）
+| | 前ぶれ | 返し方 | うまくいくと |
+|---|---|---|---|
+| オオツバサ | 空へ舞い上がり、1人の上に影（HPが半分を切ると、影が1度だけべつの人へ動く） | 影の人が「防御」、または2人で命令「声を出す」（1人の時は1人。身も守る） | 防御 … 地面にささって1回休み（1.4倍）／ 声 … 攻撃が来ない・2回休み |
+| ドスン | 丸まる（ダメージ0.3倍）→ ぐらぐら → 転がる（HPが半分を切ると、跳ね返ってもう1回） | 命令「横へ飛ぶ」（中みは「防御」と同じ） | 当たらない。みんなよけると2回、だれか当たると1回、目を回す（1.7倍） |
+
+- pub: `c15bKind`・`up15b`・`who15b`・`voice15b`・`need15b`・`ball15b`（2・1）・`again15b`・`guard15b`・`rest15b`・`down15b`
+- 絵の係の姿ちがい（`~dive`・`~tired`・`~ball`・`~dizzy`・`~sleep`）は `client/battle-mon-state.js` でつないだ（絵がある時だけ出る）
+
+**強さ**（40回ずつ。店の品・2秒）
+| | 4人 知っている | 4人 知らない | 4人 オート | 1人 知っている | 5人 知っている |
+|---|---|---|---|---|---|
+| オオツバサ | 98%（5.6分） | 83%（6.2分） | 100%（4.7分） | 93%（4.9分） | 100%（5.5分） |
+| ドスン | 100%（6.5分） | 95%（8.3分） | 100%（7.8分） | 98%（5.6分） | 100%（7.7分） |
 
 ### 実装メモ（第1章 第3幕 戦いと 品。第153回。幕は 閉じた まま）
 **ファイル**: `shared/data/` の `monsters-c15c.js`・`abilities-c15c.js`・`encounters-c15c.js`・`companions-c15c.js`・`items-c15c.js`・`boss-hints-c15c.js`、`shared/battle-c15c.js`、`client/battle-c15c.js`、`client/render/skfx-m10.js`・`skfx-m10-props.js`、`tools/sim-ch15.mjs`（`cage`・`captain`）、`test/c15c-b.test.js`・`test/c15c-hidden-r153.test.js`。船長の 名前・戦いの 文は `data/c15c-crew.js` の さいごの `CREW_BATTLE` だけ

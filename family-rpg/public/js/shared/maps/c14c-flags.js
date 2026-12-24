@@ -8,7 +8,7 @@ import { C14B } from './c14b-flags.js';
 // ★ A役が さいごに（B・C・F を 取りこんで つなぐ 時に）true に する。
 //   false … 第2幕を クリアした 人の 目標は「四つに分かれた声を、追いかけよう（続きはアップデートで！）」の まま
 //   true  … その 目標が「村のポケット団に、四台の荷車を見せてもらおう」に かわる（data/story-c14b.js の C14B_OBJ.act2）
-export const PART4_C14C_OPEN = false;
+export const PART4_C14C_OPEN = true;
 
 // 幕が 開くまで、この 幕の 物を 一覧に 出さない（hideC14b と 同じ 形）
 export function hideC14c(table, add, open = PART4_C14C_OPEN) {

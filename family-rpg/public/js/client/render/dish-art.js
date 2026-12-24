@@ -125,9 +125,12 @@ const FEAST = [ // [何だん目から, 形, 味, x, y, 大きさ]（後ろか�
   [2, 'karaage', 'shio', 124, 116, 0.5], [2, 'sand', 'cheese', 58, 124, 0.46], [2, 'sushi', 'shio', 146, 132, 0.5], [3, 'dango', 'berry', 182, 126, 0.44],
   [1, 'onigiri', 'shio', 100, 128, 0.54],
 ];
-export function platterCanvas(stage = 0, width = 320) {
+// mine … わが家の一品（ある 時は 手前の おにぎりの 代わりに。5つ まで）
+const MINE_AT = [[[100, 128, 0.56]], [[82, 126, 0.54], [130, 130, 0.54]], [[66, 124, 0.5], [108, 132, 0.52], [150, 126, 0.5]], [[56, 122, 0.46], [92, 132, 0.46], [130, 132, 0.46], [166, 122, 0.46]], [[50, 120, 0.42], [80, 130, 0.42], [112, 134, 0.42], [144, 130, 0.42], [172, 120, 0.42]]];
+export function platterCanvas(stage = 0, width = 320, mine = []) {
+  mine = mine.slice(0, 5).map(normDish);
   const s = Math.max(0, Math.min(PLATTER_STAGES.length - 1, Math.floor(stage) || 0)), px = Math.round(width * dprOf());
-  return hold(`p|${s}|${px}`, () => {
+  return hold(`p|${s}|${px}${s ? mine.map((d) => `|${dishKey(d)}`).join('') : ''}`, () => {
     const W = 220, H = 190, Y = 146, p = painter(px, W, H, 0.9), lay = p.layer;
     lay((x) => { x.save(); x.translate(110, Y + 12); x.scale(1, 0.3); x.fillStyle = rad(x, 0, 0, 40, 108, 'rgba(60, 28, 14, 0.5)', 'rgba(60, 28, 14, 0.4)', 'rgba(60, 28, 14, 0)'); x.beginPath(); x.arc(0, 0, 108, 0, TAU); x.fill(); x.restore(); }, false);
     lay((x) => { // 大皿（金の ふちと 青い もよう）
@@ -141,7 +144,7 @@ export function platterCanvas(stage = 0, width = 320) {
     });
     if (s >= 2) lay((x) => lettuce(x, 110, Y + 2, 164, 12));
     // 料理は うつわ なしで、皿の 上に つみあげる
-    for (const [at, f, t, cx, cy, k] of FEAST) {
+    for (const [at, f, t, cx, cy, k] of mine.length ? [...FEAST.filter((q) => q[0] > 1), ...mine.map((d, i) => [1, d.f, d.t, ...MINE_AT[mine.length - 1][i]])] : FEAST) {
       if (s < at) continue;
       // 1品ずつ 小さい 紙に かいてから のせる（大皿ぜんぶの 大きさで ふちどると 重い）
       const q = painter(Math.ceil(N * k * p.k), N, N, 0.9 / k);
