@@ -6,6 +6,8 @@
 // ・手配書の 板: ルミナの町（お仕事いらい板の となり）・しおさいの港（大陸。手配書の 係の 人）
 import { npc } from './npc.js';
 import { PART4_C14B_OPEN } from './c14b-flags.js';
+import { PART4_C14C_OPEN } from './c14c-flags.js';
+import { A11 } from '../data/quests-v2-c14c.js';
 import { PART5_C15A_OPEN } from './c15a-flags.js';
 import { C15A_QV_NPCS } from './c15a-quests.js';
 import { openSpot } from './labyrinth.js';
@@ -63,6 +65,11 @@ export const QV_NPCS = [
     ['c12c_capital', 'qv_a9_nami', '編み物のナミばあさん', 'onsen_granny', 'qv_a9_nami', 9, 25, { show: on('a9') }],
     ['c13a_town', 'qv_a9_mugi', 'ひなたのムギじいさん', 'oldman', 'qv_a9_mugi', 16, 28, { show: on('a9') }],
   ] : []),
+  // A11. 返しに 来た 4人と、待って いる 人（第147回 A役）
+  ...(PART4_C14C_OPEN ? A11.flatMap((e) => [
+    [e.map, e.id, e.name, e.art, e.id, ...e.at, { show: on('a11') }],
+    [e.map, `${e.id}_to`, e.who, e.sprite, `${e.id}_to`, ...e.to, { show: on('a11') }],
+  ]) : []),
   ...(PART5_C15A_OPEN ? C15A_QV_NPCS : []), // 第150回: 第5部 第1章 第1幕（a14〜a16）
   // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
   ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
@@ -88,6 +95,8 @@ export function attachQuestsV2(maps) {
     const [x, y] = fixed ? [dx, dy] : openSpot(m, dx, dy);
     m.npcs.push(npc(id, name, [x, y], sprite, script, { dir: 'down', ...opts }));
   }
+  // 返しに 行って いる 間、いつもの 所の 本人は 立たない（同じ人が 2人 いない ように）
+  if (PART4_C14C_OPEN) for (const e of A11) for (const n of maps[e.map]?.npcs || []) if (n.sprite === e.art && !n.id.startsWith('qv_')) n.show = { ...(n.show || {}), not: [...(n.show?.not || []), qvFlag.on('a11')] };
   for (const e of QB_EXTRA) {
     const m = maps[e.map];
     if (!m) continue;

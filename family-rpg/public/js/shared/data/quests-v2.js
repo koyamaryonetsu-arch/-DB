@@ -28,6 +28,8 @@ import { C13D } from '../maps/c13d-flags.js';
 // 第4部 第3章 第1幕「霧の向こう」の 出会いクエスト（第140回 A班。お皿の 持ち主さがし・家族の 職業の いらい 2つ）
 import { C14A } from '../maps/c14a-flags.js';
 import { C14B, PART4_C14B_OPEN } from '../maps/c14b-flags.js';
+import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
+import { QV_MEET_C14C, A11, a11Count } from './quests-v2-c14c.js';
 import { C14B_ART } from '../maps/c14b-names.js';
 // 第150回: 第5部 第1章 第1幕の 出会いクエスト 3つ（表は quests-c15a.js。幕が 開いて いる 間だけ）
 import { PART5_C15A_OPEN } from '../maps/c15a-flags.js';
@@ -150,6 +152,8 @@ export const QV_MEET_C14B = [
   },
 ];
 if (PART4_C14B_OPEN) QV_MEET.push(...QV_MEET_C14B);
+// 第147回 A役: 第4部 第3章 第3幕（data/quests-v2-c14c.js）
+if (PART4_C14C_OPEN) QV_MEET.push(...QV_MEET_C14C);
 if (PART5_C15A_OPEN) QV_MEET.push(...QV_MEET_C15A);
 QV_MEET.push(...QB_MEET);
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
@@ -352,6 +356,10 @@ export function meetText(q, c) {
     case 'a6': return bitCount(b) >= 3 ? '谷の村のニャンジに知らせよう' : `お皿の持ち主を探そう ${bitCount(b)}/3（${[[1, '水の都のナミ'], [2, 'ハーベスタのムギ'], [4, b & 8 ? 'ウィンデルのフウ' : 'ランプールのヒカリ']].filter(([k]) => !(b & k)).map(([, t]) => t).join('・')}）`;
     case 'a7': return bitCount(b) < 3 ? `飛んだお弁当を探そう ${bitCount(b)}/3` : 'ハヤテと、お昼にしよう（小学校の先生の出番）';
     case 'a8': return bitCount(b) < 3 ? `幻灯機と、空気の通り道を調べよう ${bitCount(b)}/3` : '幻灯師のウツシに知らせよう（設備屋の出番）';
+    case 'a9': return (b & 7) === 7 ? '谷の村のガリガンに知らせよう' : (b >> 3 & 7 & ~b) ? '見つけた持ち主の、今のその人に届けよう' : `五十年前の祭りで、忘れ物の持ち主を探そう ${bitCount(b & 7)}/3`;
+    case 'a10': return 'トロミと、大なべをかき混ぜよう（料理人の出番）';
+    case 'a11': return a11Count(b) >= 4 ? '谷の村のハネに知らせよう' : `戸口で困っている四人の、となりを歩こう ${a11Count(b)}/4（残り：${A11.filter((e) => !(b & e.k)).map((e) => e.town).join('・')}）`;
+    case 'a12': return 'ココと、どんぐりを受け止めよう（小学生の出番）';
     default: return isQb(q.id) ? qbText(q, p, b) : '';
   }
 }
@@ -404,6 +412,8 @@ export function qvSubQuests(c) {
     if (q.id === 'a6') out.push(bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: !(b & 1) ? 'qv_a6_nami' : !(b & 2) ? 'qv_a6_mugi' : b & 8 ? 'qv_a6_fuu' : 'qv_a6_hikari', ready: false });
     if (q.id === 'a7') out.push(bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a7_box${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a8') out.push(bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a8_spot${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
+    if (q.id === 'a11') out.push(a11Count(b) >= 4 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: A11.find((e) => !(b & e.k)).id, ready: false });
+    if (q.id === 'a10' || q.id === 'a12') out.push({ ...base, who: q.npc, ready: true });
     if (q.id === 'a4') out.push(p === 3 && bitCount(b) < 3 ? { ...base, who: 'qv_a4_mc', find: `qv_a4_pail${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false } : { ...base, who: 'qv_a4_mc', ready: true });
   }
   for (const w of QV_WANTED) {

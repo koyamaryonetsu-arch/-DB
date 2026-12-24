@@ -216,6 +216,8 @@ export const T = {
   C14D_CHAIR: 1261, C14D_DESK: 1262, C14D_PILLAR: 1263, C14D_GATE: 1264, C14D_SEAT: 1265, C14D_TABLE_L: 1266, C14D_TABLE: 1267,
   C14D_TABLE_R: 1268, C14D_DISH_NW: 1269, C14D_DISH_NE: 1270, C14D_DISH_SW: 1271, C14D_DISH_SE: 1272, C14D_ARCH: 1273, C14D_GARLAND: 1274,
   C14D_BALLOON: 1275, C14D_PETAL: 1276, C14D_WELCOME: 1277, C14D_VASE: 1278, C14D_BASIN: 1279, C14D_MUSIC: 1280,
+  // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
+  C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
   C15A_SAND: 1301, C15A_WET: 1302, C15A_FOAM: 1303, C15A_SEA: 1304, C15A_PRINT: 1305, C15A_POOL: 1306, C15A_POOLRIM: 1307, C15A_GRASS: 1308,
   C15A_FLOWER: 1309, C15A_FERN: 1310, C15A_TREE: 1311, C15A_ROCK: 1312, C15A_CLIFF: 1313, C15A_RIVER: 1314, C15A_STONE: 1315, C15A_DRIFT: 1316,
@@ -1319,6 +1321,14 @@ def(T.C14D_WELCOME, 'c14d_welcome', { solid: true, talkThrough: true, mapColor: 
 def(T.C14D_VASE, 'c14d_vase', { solid: true, talkThrough: true, mapColor: '#ff9ab8' }); // 大きな 花びん
 def(T.C14D_BASIN, 'c14d_basin', { solid: true, talkThrough: true, mapColor: '#5aa8e0' }); // お皿を あらう たらい
 def(T.C14D_MUSIC, 'c14d_music', { solid: true, talkThrough: true, mapColor: '#c03a28' }); // 太鼓と 笛と すず
+// 第4部 第3章 第3幕の A役の 物（第147回 A役）
+def(T.C14CX_CREAK, 'c14cx_creak', { mapColor: '#b4703c' }); // ぎしぎし 鳴る 板
+def(T.C14CX_STRAW, 'c14cx_straw', { mapColor: '#d8b050' }); // わら（足音が しない）
+def(T.C14CX_STREAM, 'c14cx_stream', { anim: true, mapColor: '#4a94c4' }); // 浅い 流れ（歩ける。4コマ）
+def(T.C14CX_BELL, 'c14cx_bell', { solid: true, mapColor: '#b8dcf4' }); // 谷の 空の 風鈴の 柱
+def(T.C14CX_BELL_ON, 'c14cx_bell_on', { solid: true, anim: true, mapColor: '#ffe890' }); // 鳴った 風鈴
+def(T.C14CX_ROCK, 'c14cx_rock', { solid: true, mapColor: '#8a909e' }); // 石の ゆかの 上の 岩（T.ROCK は 下が 草）
+def(T.C14CX_LEDGE, 'c14cx_ledge', { solid: true, mapColor: '#5a6272' }); // 水路の 手前の ひくい 石（2.5Dで 水と 人が かくれない）
 // 第5部 第1章 第1幕（第150回。絵は render/tiles-c15a.js・tiles-c15ax.js）
 def(T.C15A_SAND, 'c15a_sand', { mapColor: '#f4ead0' }); // 白い 砂
 def(T.C15A_WET, 'c15a_wet', { mapColor: '#d8c8a4' }); // ぬれた 砂

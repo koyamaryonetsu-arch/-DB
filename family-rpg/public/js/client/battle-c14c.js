@@ -7,6 +7,7 @@ import { PLAYS } from '../shared/battle-c14c.js';
 import { P, fill } from './render/skfx-k1-kit.js';
 import './render/skfx-m6-props.js';
 import { RELAX_TAG } from './battle-c14b.js';
+import { c11aBannerOne } from './battle-c11a.js';
 
 export const ASK_ART = { look: 'm6me', hide: 'quest', dark: 'm6hikari', blame: 'm6yubisashi' };
 const ASK_COL = { look: ['#0e3a6a', '#d8f4ff'], hide: ['#4a2a0e', '#ffe8b8'], dark: ['#fff0b0', '#2a1c4a'], blame: ['#1a3a3a', '#d8fff0'] };
@@ -71,6 +72,7 @@ const OK_SAY = { look: '見てあげた！喜んでいる！', hide: '見つけ�
 export function c14cPresent(scene, ev) {
   const g = scene?.game;
   if (!g || typeof scene.banner !== 'function') return;
+  if ([...(scene.c?.values?.() || [])].some((c) => c.c14cKind)) c11aBannerOne(scene); // 大きな 知らせは 1つずつ・技の 名前の 札の 下に
   const warn = (t, s = 'warn') => { g.audio?.sfx?.(s); scene.banner(t, 'danger'); };
   const good = (t, s = 'sparkle') => { g.audio?.sfx?.(s); scene.banner(t, 'combo'); };
   if (ev.c14cDown) { scene.shake?.(400, 3); good('影が、ゆるんでいく…'); return; }
