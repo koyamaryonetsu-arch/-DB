@@ -1,4 +1,5 @@
 // ゲーム ぜんたいの しんこう
+import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
 import { applyHand } from './ui/hand.js';
@@ -446,6 +447,7 @@ export class Game {
       case 'welcome':
         this.welcomed = true;
         this.chars = m.chars;
+        setDishes(m.chars); // 第147回: 祭りの 食卓の わが家の一品
         this.timeOffset = (m.serverTime || Date.now()) - Date.now();
         this.pwSent = true;
         if (this.me && this.lastCharId) {
@@ -463,6 +465,7 @@ export class Game {
         break;
       case 'chars':
         this.chars = m.chars;
+        setDishes(m.chars);
         if (this.state === 'select' && !this.pendingPlay && !document.querySelector('.create, .transfer-panel')) showSelect(this, m.chars);
         break;
       case 'exportCode':
@@ -611,6 +614,9 @@ export class Game {
       // 第51回 B: 家族のけいじ板
       case 'fboardNew': case 'fboardList': case 'fboardLast':
         onBoardMsg(this, m);
+        break;
+      case 'dishRes': // 第147回: わが家の一品（ui/family-dish.js）
+        this.dishRes?.(m);
         break;
       case 'joined':
         toast(`${m.name}が冒険にやって来た！`);

@@ -77,6 +77,7 @@ import { treasureRows, treasureDetail, openTreasureMap, drawTreasureDots, treasu
 import { eggRows, eggDetail, openEgg } from './eggs.js';
 import { rareNameHtml, rowIcon } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
+import { dishBox } from './family-dish.js'; // 第147回: わが家の一品
 import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
@@ -1856,6 +1857,8 @@ export class FieldMenu {
       // 第112回 B班: 今 ついて いる 職業の ボーナスの 合計（1つの 一覧。わけの 言葉は 出さない。client/ui/job-bonus-view.js）
       const bb = nowBonusBox(c);
       if (bb) box.append(bb);
+      const fd = dishBox(c, this.game); // 第147回: わが家の一品（決めた 人だけ）
+      if (fd) box.append(fd);
       // ひみつのダンジョンの 最高の 階（自分の キャラだけ。仲間には ない）
       const sd = sdRecordOf(c);
       if (sd.best > 0) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: 'ひみつのダンジョン' }), el('span', { class: 'gold', text: `最高は地下${sd.best}階` })));

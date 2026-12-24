@@ -71,6 +71,7 @@ import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOn
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
+import { dishAt, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
@@ -226,6 +227,7 @@ function fineFace(sp, k, old) {
   });
 }
 export function npcSprite(kind, dir, frame) {
+  if (kind.startsWith('dish:')) return dishSprite(Number(kind.slice(5))); // 第147回: 祭りの 食卓の わが家の一品
   // 大鳥・夜の 人（render/sky-art.js）
   const sky = skyNpcSprite(kind, dir, frame);
   if (sky) return sky;
@@ -474,6 +476,7 @@ export class Field {
   npcVisible(n) {
     if (this.scriptHidden.has(n.id) || qsHides(this, n.id)) return false;
     if (!condOk(n.show, (f) => this.hasFlag(f))) return false;
+    if (n.dish !== undefined && !dishAt(n.dish)) return false; // 第147回: まだ 一品の ない 席
     if (n.id === 'star_stone') return !this.hasFlag('p_attack') || this.hasFlag('c1_clear');
     return true;
   }

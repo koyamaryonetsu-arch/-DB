@@ -1115,7 +1115,7 @@ def(T.C14A_TABLE, 'c14a_table', { solid: true, talkThrough: true, mapColor: '#f4
 def(T.C14A_TABLE_R, 'c14a_table_r', { solid: true, talkThrough: true, mapColor: '#f4ecdc' }); // 長い 食卓の 右はし
 def(T.C14A_TABLE_WET, 'c14a_table_wet', { solid: true, talkThrough: true, anim: true, mapColor: '#cfe8f8' }); // 食卓の、1まいだけ ぬれた お皿（2コマ）
 def(T.C14A_TABLE_SHARE, 'c14a_table_share', { solid: true, talkThrough: true, anim: true, mapColor: '#f0c878' }); // 食卓に、半分この パンと あたたかい スープ（2コマ）
-def(T.C14A_BENCH, 'c14a_bench', { solid: true, mapColor: '#a87848' }); // 長い いす
+def(T.C14A_BENCH, 'c14a_bench', { solid: true, talkThrough: true, mapColor: '#a87848' }); // 長い いす
 def(T.C14A_PLATES, 'c14a_plates', { solid: true, talkThrough: true, mapColor: '#eef2fa' }); // つんだ お皿の 山
 def(T.C14A_CUPBOARD, 'c14a_cupboard', { solid: true, talkThrough: true, mapColor: '#a87848' }); // お皿の たな
 def(T.C14A_FLOWERBED, 'c14a_flowerbed', { solid: true, talkThrough: true, mapColor: '#e88aa8' }); // 手入れの された 花だん

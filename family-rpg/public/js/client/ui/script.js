@@ -2,6 +2,7 @@
 import { el } from './dom.js';
 import { paintRare } from './rarity.js';
 import { ListMenu, askText } from './dom.js';
+import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
@@ -158,6 +159,10 @@ export class ScriptPlayer {
         if (msg.spectator) return null;
         this.closeDialog();
         return askText(g.input, { title: a[0], max: a[1]?.max || 8, placeholder: a[1]?.placeholder || '' }).then((v) => v ?? '');
+      // 第147回: わが家の一品（家族 ひとりずつ。見て いる 人も 自分の 分を 決める）
+      case 'dish':
+        this.closeDialog();
+        return openDish(g, { sp: this });
       case 'fade': return g.fade(a[0] === 'out');
       case 'flash': return g.flash();
       case 'shake':
