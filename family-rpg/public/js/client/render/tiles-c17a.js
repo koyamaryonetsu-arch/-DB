@@ -71,6 +71,8 @@ const DM = ['#2c4636', '#34523e', '#3e6048'];
 const dmoss = (X, Y) => { const n = wide(X, Y, 16, 1765) * 0.6 + wide(X, Y, 8, 1766) * 0.4, k = n > 0.6 ? 2 : n < 0.4 ? 0 : 1, A = mod(X >> 2, 16), B = mod(Y >> 2, 16), h = H(A, B, 1767), x = X & 3, y = Y & 3; return h > 0.62 && y === 0 && (x === 1 || x === 2) ? ['#3c5e46', '#4a7050', '#58825a'][k] : h > 0.62 && y === 2 ? ['#243a2e', '#2a4434', '#32503c'][k] : DM[k]; };
 // 4×4マスの 絵を 6とおり: 板と 管の 場所・向き・長さが みんな ちがう（管は よこ・たて。何も のぞかない 所も ある）
 const HULL = [{ plate: [15, 17, 12, 9], pipe: [0, 48, 26, 22] }, { pipe: [1, 41, 30, 26] }, {}, { plate: [44, 40, 9, 12] }, { pipe: [0, 14, 40, 12], plate: [14, 47, 8, 7] }, { pipe: [1, 18, 38, 15] }];
+// 4×4マスの 所 → 何番めの 絵か。となりどうしは かならず ちがう（よこ +1〜3・たて +2〜4）。6つで ひとまわり
+export const hull17 = (i, j) => mod(i * 2 + j * 3 + (H(mod(i, 6), mod(j, 6), 1770) > 0.5 ? 1 : 0), HULL.length);
 const PIPE = ['#1a2620', '#6c7c6c', '#94a48c', '#7c8c78', '#66766a', '#52625a', '#44534c', '#36443e', '#18221e'];
 const ctop = (X, Y, q = 0) => {
   const x = mod(X, 64), y = mod(Y, 64), w = (wide(X, Y, 8, 1768) - 0.5) * 9, { plate: a, pipe: b } = HULL[q];
@@ -99,7 +101,7 @@ export const C17A_PAINTERS = Object.fromEntries([...Object.entries(S16), ...Obje
 const W = of('CLIFF', 'WALL'), SOIL = of('GROUND', 'LEAVES', 'PLATE'), WILD = of('GROUND', 'LEAVES', 'PLATE', 'MOSS', 'CLIFF'), IDS = new Set(Object.keys(G16).map(t));
 function look(k, at, x, y) {
   const p = ((y & 3) << 2) | (x & 3);
-  if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; const z = k === t('CLIFF') ? Math.floor(H((x >> 2) & 15, (y >> 2) & 15, 1770) * HULL.length) << 4 : 0; return [p | z, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
+  if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; const z = k === t('CLIFF') ? hull17(x >> 2, y >> 2) << 4 : 0; return [p | z, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
   if (SOIL.has(k)) return [p, near(at, x, y, (q) => q === t('MOSS'))]; if (k === t('ROOM')) return [p, near(at, x, y, (q) => q === t('RUG'))]; if (k === t('MOSS') || k === t('RUG') || !IDS.has(k)) return [p, 0];
   let m = 0, g = 0.5; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const q = at(x + i, y + j); if (q === t('MOSS')) m++; else if (WILD.has(q)) g++; }
   return [p | (m > g ? 16 : 0), near(at, x, y, k === t('WATER') ? (q) => q !== -1 && q !== k : (q) => WILD.has(q))];

@@ -17,11 +17,13 @@ export function ringGlow(t, d) {
   return Math.max(one, on * (RING17.low + (1 - RING17.low) * Math.cos(((t - RING17.start) / (RING17.beat * 2) - d / 13) * Math.PI * 2)));
 }
 // いまの 場面: { x, y, t }（t は 秒。鳴って いなければ −1）。役者が 先に いなくなっても、14秒まで つづく
+// 時計は 本当の 時間（曲と おなじ）。f.time は 画面が おそい 機械（1秒 20まいより 少ない）で おくれて いき、曲と ずれる
+const clock = (f) => f.clock17 ?? performance.now(); // clock17 … テスト用
 export function ringNow(f) {
   const a = f.actors?.get?.('ring17'), m = f.map;
-  if (a && (f.ring17?.a !== a || f.ring17.m !== m)) f.ring17 = { a, m, x: a.x, y: a.y, at: f.time };
+  if (a && (f.ring17?.a !== a || f.ring17.m !== m)) f.ring17 = { a, m, x: a.x, y: a.y, at: clock(f) };
   const r = f.ring17; if (!r || r.m !== m) return { x: 0, y: 0, t: -1 };
-  const t = (f.time - r.at) / 1000; return t > RING17.end || t < 0 ? { x: r.x, y: r.y, t: -1 } : { x: r.x, y: r.y, t };
+  const t = (clock(f) - r.at) / 1000; return t > RING17.end || t < 0 ? { x: r.x, y: r.y, t: -1 } : { x: r.x, y: r.y, t };
 }
 export const glint = (ring, x, y, now) => Math.max(gust(x, y, now), ringGlow(ring.t, Math.hypot(x - ring.x, y - ring.y)));
 export const glintLean = (g, x, now) => g * 0.045 * Math.sin(now * 5.2 + x * 1.7);

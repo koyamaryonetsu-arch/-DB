@@ -139,7 +139,7 @@ const lastScene = () => {
 
 // ───── 3 船の 庭 ─────
 const G = { x: Y.stand.x, y: Y.stand.y }, GK = [G.x + 2.4, G.y - 1.6], GB = [G.x + 0.5, Y.slab.y + 2.4];
-const yardStage = (...more) => [['fade', 'out'], ['guestHide', false], ['teleport', YARD, G.x, G.y, 'up'], ['look', G.x + 0.5, G.y - 2.6], kp('', ...GK), ...more, ['fade', 'in'], w(500)];
+const yardStage = (...more) => [['fade', 'out'], ['guestHide', false], ['teleport', YARD, G.x, G.y, 'up'], ['hideNpc', 'c17b_keeper2'], ['look', G.x + 0.5, G.y - 2.6], kp('', ...GK), ...more, ['fade', 'in'], w(500)];
 // 昔の 夜（せりふは 遠い 声だけ）
 const pastScene = () => {
   const { leaf: L, rock: O } = Q, sx = L.x + 4.6, sy = L.y + 0.4, boat = (s, x) => act('lf', `c17bx_boat${s}`, x, sy, 'down', { shadow: false });
@@ -207,9 +207,9 @@ const voiceScene = (cont) => [
   ...S(NO, '待て。\n本人たちに、聞いたのか。'),
   hush(1500), sfx(PON),
   ...S(SV, '1024。\nゆりかごへ、どうぞ。'),
-  ['look', G.x + 0.5, G.y - 0.6], bd(...GB, 'down'), ['move', 'bd', [[G.x - 1.6, G.y - 0.6], [G.x - 1, G.y + 1.9], [G.x + 0.5, G.y + 1.9]], { speed: 5 }], ['face', 'bd', 'up'], sfx('c15_kyu'),
+  ['look', G.x + 0.5, G.y - 0.6], bd(...GB, 'down'), ['move', 'bd', [[G.x - 1.6, G.y - 0.6], [G.x - 1.2, G.y - 0.5], [G.x + 0.5, G.y - 0.5]], { speed: 5 }], ['face', 'bd', 'down'], ['face', 'me', 'down'], sfx('c15_kyu'), // 小さな 人の うしろに、大きな 体（ぜんぶ 見えて いる）
   named((n) => N(`{buddy}が、${n}の\n後ろにかくれた。`)), hush(900), ...N('…全部、見えている。'),
-  mv('kp', G.x + 1.6, G.y - 1.4, 3), mv('kp', G.x + 0.5, G.y - 1.9, 3), kp('_hold', G.x + 0.5, G.y - 1.9, 'up'), hush(700),
+  mv('kp', G.x + 2.8, G.y + 1.4, 3.4), mv('kp', G.x + 1.7, G.y + 1.8, 3), kp('', G.x + 1.7, G.y + 1.8, 'down'), hush(700), // みんなの 前に 立つ
   ...S(KP, 'この子は、\n1024では、ありません。'),
   hush(1700),
   ...S(KP, '{buddy}、です。'),

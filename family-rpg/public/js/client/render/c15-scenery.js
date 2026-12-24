@@ -17,6 +17,7 @@ import { herdCovers } from '../../shared/c15-herd.js';
 import { makeCanvas } from './pixel.js';
 import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
+import { hull17 } from './tiles-c17a.js';
 import { meltSheet } from './c16bc-ground.js';
 import { ringNow, glint, glintLean, goldLeaf, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
@@ -387,7 +388,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 16, mixed: 6, y: -0.03, light: 0.86 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 24, pick: hull17, y: -0.03, light: 0.86 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {

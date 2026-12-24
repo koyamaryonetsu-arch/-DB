@@ -45,6 +45,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
+import { ringNow } from './render/c17a-ring.js'; // 第159回: 鉄の森が 鳴る 場面
 
 export class Game {
   constructor(net) {
@@ -681,6 +682,8 @@ export class Game {
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
     if (this.script.running && this.script.restUntil > now) w.still = w.push = 0; // 第159回: 台本の 長い 間（文の 出ない 場面）は 止まって いない。時間が すぎても 進まない 時は、そこから 数える
+    // 鉄の森が 鳴る 場面（文の 出ない 14.5びょう。本当の 時間で かならず おわる）の 間は、止まって いる 時間を 数えない（第159回）
+    if (this.busy && this.script.running && ringNow(this.field).t >= 0) w.still = w.push = 0;
     // 見て いる 人が リーダーを 待って いる 間（台本の つぎの ところが まだ 来て いない）は 止まって いない。
     //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
