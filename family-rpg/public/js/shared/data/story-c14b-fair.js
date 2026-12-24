@@ -335,6 +335,7 @@ export function fairScripts(open, songScene) {
     c14b_one: eve('ふいたばかりの、お皿が一枚。\n小さなろうそくが、ゆれている。', [TABLES[1]]),
     c14b_bench: () => N('空いたいすだ。\nまだ、少し、ぬくもりがある。'),
     ...Object.fromEntries(Object.entries(THINGS).map(([k, f]) => [`c14b_x_${k}`, (x) => (!day(x) ? N(NIGHT_THING) : STALL_TALK[k] ? STALL_TALK[k](x) : LIGHT[k] ? LIGHT[k](x) : typeof f === 'function' ? f(x) : N(...f))])),
+    c14b_f_drum: (x) => [...S(NAME_OF.c14b_f_drum, ...FOLK_TALK.drum), ...(day(x) && x.flag(C14B.fair) ? STALL_TALK.drum(x) : [])], // 太鼓の 人に 話しても 遊べる
     c14b_x_stallbread: (x) => (day(x) ? STALL_TALK.stallbread(x) : N(NIGHT_THING)),
     c14b_x_stallgame: (x) => (day(x) ? STALL_TALK.stallgame(x) : N(NIGHT_THING)),
     c14b_field: () => N('村の南の、畑だ。土が、ふかふか。\nまだ、何も、植わっていない。', '札が、立っている。\n「来年、何を植えるか、みんなで決める」'),

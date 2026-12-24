@@ -168,7 +168,7 @@ const spawnIn = (m, rows, chars, table, quiet, inScene) => {
   m.zoneAt = (x, y) => (chars.includes(at(rows)(x, y)) && !inScene(x, y) && !near(quiet, x, y, 2) ? tableOr(table, 'safe:wait') : 'safe:c14b');
   if (ENCOUNTER_TABLES[table]) m.spawnCounts = { [table]: 3 };
 };
-const STALK_LEGEND = { v: T.C14B_SKY, '.': T.C14B_LEAF, c: T.C14B_LEAF, g: T.C14B_SKY, P: T.C14B_SOIL, '<': T.C14B_LADDER, '>': T.C14B_LADDER, o: T.C14B_CLOUD, D: T.C14BX_GATE };
+const STALK_LEGEND = { v: T.C14B_SKY, '.': T.C14B_LEAF, c: T.C14B_LEAF, g: T.C14B_SKY, P: T.C14B_SOIL, '<': T.C14B_LADDER, '>': T.C14B_LADDER, o: T.C14B_CLOUD, D: T.C14BX_GATE, '#': T.C14B_H_WALL, w: T.C14BX_WINDOW };
 const SKY_AROUND = { outside: 'cloud', bg2d: '#8cc6f6', sky3d: { bg: '#8cc6f6', fog: 0xa8d4f6 } };
 function buildStalk(n) {
   const rows = STALK_ROWS14B[n - 1].map((r) => (n === 2 ? r : r));
