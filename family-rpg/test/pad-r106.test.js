@@ -374,7 +374,9 @@ test('メニューの 特技・装備: L・R は 上の タブ・並び、L2・R
   assert.match(m, /items, onSide: side, onTab: side,/, '特技: L・R で 上の タブ');
   assert.match(m, /onWide: \(d\) => goTab\(nextLearnTab\(tabs, cur\.key, d\)\),/, '覚えた技: L2・R2 で 種類');
   assert.match(m, /onSide: null,\n\s+onTab: null,/, 'お気に入りを つかんで いる 間は タブを かえない');
-  assert.match(m, /cls: 'eq-pick', head, onSide, onTab: onSide, onWide, preview: foot, onMove, foot \}/, '装備: L・R で 並び・L2・R2 で らん・右スティックで 比べる 窓');
+  const gs = src('js/client/ui/gear-screen.js');
+  assert.match(gs, /onLR: onSort, onTab: onSort,\n\s+onWide: .*setView\(view \+ d\),/, '装備: L・R で 並び・L2・R2 で 強さ／効果');
+  assert.match(gs, /preview: info,/, '右スティックで 比べる 表');
   assert.match(m, /preview: \(\) => this\.main,/, 'メニューの コマンド: 右の 見本');
 });
 

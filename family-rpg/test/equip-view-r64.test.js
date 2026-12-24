@@ -27,11 +27,10 @@ test('第64回: 装備 そのものの 強さ（外した 時との 差）と 1�
 });
 
 test('第64回: 一覧に おすすめ（上から 3つ）・下に 比べる 窓・強さは 白', () => {
-  const menu = readFileSync(new URL('../public/js/client/ui/menu.js', import.meta.url), 'utf8');
+  // 第144回: 絵の 札の 画面（ui/gear-screen.js）。くらべる 表は equip-compare.js の まま
+  const menu = readFileSync(new URL('../public/js/client/ui/gear-screen.js', import.meta.url), 'utf8');
   assert.match(menu, /\.slice\(0, 3\)\.map\(\(x\) => x\.id\)\)/);
-  assert.match(menu, /eq-rec">おすすめ/);
-  assert.match(menu, /class: 'eq-compare'/); // 第76回: 大きな くらべる まど（equip-compare.js）
-  assert.match(menu, /onMove, foot \}\);/);
+  assert.match(menu, /\['おすすめ', 'rec'\]/);
   const css = readFileSync(new URL('../public/css/style.css', import.meta.url), 'utf8');
   assert.match(css, /\.menu \.item\.eq-opt \.eq-sc \.sc \{ color: #fff; \}/);
 });

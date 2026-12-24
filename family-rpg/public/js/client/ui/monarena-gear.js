@@ -6,19 +6,16 @@
 //   1ぴきの 画面 … 部位ごとの 今の 装備（gearMon）→ 部位の まど（pickLoan。強さの 前後が 見える）
 // ・ctx … { ct（Counter）, st（status）, svc(msg) }（受付と、その場の 対戦〈ui/monarena-live.js〉の 両方）
 //   その場の 対戦が なしに なった 時など、ct の hook で どの まども とじて もどる
-import { el, esc, ListMenu } from './dom.js';
+import { el, esc } from './dom.js';
 import { faceURL } from '../field.js';
 import { rareNameHtml } from './rarity.js';
-import { itemDetail, gearText, statChanges, statChangesHtml, gearOwnStats, gearRowHtml } from './info.js';
-import { equipCompareHtml, EQC_VIEWS } from './equip-compare.js';
-import { gearSortPref, setGearSortPref, gotOldPref, setGotOldPref, gotLabel } from '../prefs.js';
+import { itemDetail, gearText, statChanges, statChangesHtml } from './info.js';
+import { pickTile, askBox, gearRows } from './gear-screen.js';
 import { gotRank } from '../../shared/got-order.js';
-import { ITEMS, SLOTS, SLOT_NAMES } from '../../shared/data/items.js';
+import { SLOTS, SLOT_NAMES } from '../../shared/data/items.js';
 import { fxListOf, fxShort } from '../../shared/data/gear-fx.js';
 import { r88Short } from '../../shared/gear-r88-view.js';
 import { computeStats, monsterSlots } from '../../shared/stats.js';
-import { gearOwnBase, hasBoost, baseStronger } from '../../shared/gear-base.js';
-import { gearScore, sortGearChoices, GEAR_SORTS } from '../../shared/equip-plan.js';
 import { USUAL, gearName, gearLoan, gearLoanChoices, borrowPatch, autoGear } from '../../shared/monarena-gear.js';
 
 const CSS = `
@@ -94,8 +91,8 @@ async function load(ctx, team) {
 }
 
 // 変える。うまく いったら true（だめな わけは 受付の 人が 言う）
-async function send(ctx, team, patch, okText = '') {
-  const r = await ask(ctx, team, { action: 'setGear', gear: patch });
+async function send(ctx, team, patch, okText = '', r0 = null) {
+  const r = r0 || await ask(ctx, team, { action: 'setGear', gear: patch });
   await tell(ctx.ct, r?.ok ? r.text || '' : r?.text || 'うまく装備できなかったみたい。');
   if (r?.ok && !r.text && okText && !ctx.ct.closed) await ctx.ct.say(okText);
   return !!r?.ok;
@@ -223,143 +220,63 @@ export async function gearMon(ctx, team, key) {
   }
 }
 
-// ───────────── まど（メニューの pick と おなじ 見え方。ct の hook で とじる）─────────────
-function popup(ctx, title, items, { cls = '', big = false, body = null, foot = null, note = null, head = null, onMove, onSide, onTab, onWide, tapConfirm = false, list = false } = {}) {
-  const { ct } = ctx;
-  return ct.wait((ok) => {
-    if (!ok) return null;
-    const g = ct.game;
-    const sound = (x) => g.audio?.sfx(x);
-    const back = el('div', { class: 'modal-back', style: { zIndex: 4 }, onclick: () => { sound('cancel'); done(null); } });
-    const box = el('div', { class: `win panel center-panel ${big ? 'big-pick' : ''} ${cls}`, style: { ...(big ? {} : { width: 'min(94vw, 560px)' }), zIndex: 5, background: 'var(--win-solid)' } }, el('div', { class: 'small gold pick-title', text: title }));
-    const m = new ListMenu(g.input, {
-      items, cols: body ? 2 : 1, sound, back: null, tapConfirm, list, preview: body || foot || null, onMove,
-      onSide: onSide ? (d) => onSide(d, m) : null,
-      onTab: onTab ? (d) => onTab(d, m) : null,
-      onWide: onWide ? (d) => onWide(d, m) : null,
-      onSelect: (it) => done(it.value),
-      onCancel: () => done(null),
-    });
-    if (note) box.append(el('div', { class: 'pick-note info', text: note }));
-    if (head) box.append(head(m));
-    if (body) {
-      const nav = m.nav.bind(m);
-      m.nav = (a, rep) => {
-        if (a !== 'up' && a !== 'down') return nav(a, rep);
-        body.scrollTop += (a === 'up' ? -1 : 1) * Math.max(40, body.clientHeight * 0.6);
-      };
-      box.append(body);
-    }
-    box.append(m.root);
-    if (foot) box.append(foot);
-    document.getElementById('ui').append(back, box);
-    const unhook = ct.hook(() => done(null));
-    let over = false;
-    function done(v) {
-      if (over) return;
-      over = true;
-      unhook();
-      m.blur();
-      back.remove();
-      box.remove();
-      ok(v);
-    }
-    m.focus();
-    return null;
-  });
-}
+// まどは 装備の 画面と おなじ もの（ui/gear-screen.js。ct の hook で とじる）
+const hostOf = (ctx) => ({ game: ctx.ct.game, hook: (f) => ctx.ct.hook(f) });
 
-// 1つの 部位を 選ぶ（メニューの pickGear と おなじ 行・ならび・くらべる まど）。
-//   いちばん 上に「いつもの装備」（今 ちがう 物を 着ている とき）。チームの ほかの 魔物が 使っている 物は「〇〇から借りる？」
+// 1つの 部位を 選ぶ（メニューの 装備と おなじ 絵の 札の 画面。第144回）。
+//   先頭に「外す」「今の装備」「いつもの装備」（今 ちがう 物を 着ている とき）。どこの 物かは くわしい 文に 出る。
+//   チームの ほかの 魔物が 使っている 物は 顔が 付いて、選ぶと「〇〇から借りる？」
 async function pickLoan(ctx, team, key, slot) {
   const g = ctx.ct.game;
+  const host = hostOf(ctx);
   const info = ctx.gear;
   const m = monOf(info, key);
   const c = wearing(m);
   const cur = m.now[slot];
   const usual = m.equip[slot];
-  const before = computeStats(c);
-  const changes = (id) => statChanges(before, computeStats({ ...c, equip: { ...c.equip, [slot]: id } }));
-  const row = (nameHtml, tags, id) => `<span class="eq-nm">${nameHtml}${tags}</span><span class="eq-sc">${gearRowHtml(gearOwnStats(c, slot, id), changes(id), id && hasBoost(c, id) ? gearOwnBase(c, slot, id) : null)}</span>`;
-  const t = (text, cls = 'eq-tag') => `<span class="tag ${cls}">${esc(text)}</span>`;
-  const nameOf = (k) => monOf(info, k)?.name || '';
   const choices = gearLoanChoices(info, key, slot);
-  const curScore = gearScore(c, slot, cur);
-  const recs = new Set(sortGearChoices(choices, 'power').filter((x) => !x.from && x.score > curScore).slice(0, 3).map((x) => x.id));
-  let mode = gearSortPref();
-  const rank = gotRank(g.me);
-  const rows = () => {
-    const opts = [];
-    if (cur !== usual) opts.push({ html: row(usual ? rareNameHtml(usual) : esc('なし'), t('いつもの装備'), usual), value: USUAL, cls: 'eq-opt' });
-    for (const x of sortGearChoices(choices, mode, { rank, old: gotOldPref() })) {
-      const up = x.score <= curScore && baseStronger(c, slot, cur, x.id);
-      const tags = (x.from ? t(`${nameOf(x.from)}が使う`) : (x.tag ? t(x.tag === '預かり所' ? x.tag : `${x.tag}の物`) : '') + (x.n > 1 ? t(`×${x.n}`) : ''))
-        + (recs.has(x.id) ? t('おすすめ', 'eq-rec') : '') + (up ? t('もとが強い', 'eq-baseup') : '');
-      opts.push({ html: row(rareNameHtml(x.id), tags, x.id), value: x.from ? `swap:${x.from}:${x.id}` : `id:${x.id}`, cls: `eq-opt ${x.from ? 'eq-swap' : ''}` });
-    }
-    if (!choices.length) opts.push({ header: true, label: '貸し出せる物を持っていない', cls: 'eq-none' });
-    if (cur) opts.push({ html: row(esc('外す'), '', null), value: '__off', cls: 'eq-opt' });
-    opts.push({ label: 'やめる', value: null });
-    return opts;
-  };
-  const idOf = (v) => (v === USUAL ? usual : v === '__off' ? null : typeof v === 'string' ? v.slice(v.lastIndexOf(':') + 1) : undefined);
-  const keys = Object.keys(GEAR_SORTS);
-  let chips = null;
-  const setMode = (k, menu) => {
-    if (!GEAR_SORTS[k] || (k === mode && k !== 'got')) return;
-    if (k === mode) setGotOldPref(!gotOldPref()); // もう一度 選ぶと 逆
-    mode = k;
-    setGearSortPref(k);
-    g.audio?.sfx('cursor');
-    for (const b of chips?.querySelectorAll('.btn') || []) {
-      b.classList.toggle('on', b.dataset.k === mode);
-      b.textContent = b.dataset.k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[b.dataset.k];
-    }
-    menu.setItems(rows(), false);
-    menu.root.scrollTop = 0;
-    onMove(menu.current);
-  };
-  const head = choices.length > 1 ? (menu) => (chips = el('div', { class: 'tabs sort-tabs gear-sort' },
-    el('span', { class: 'small muted', text: '並び' }),
-    ...keys.map((k) => el('button', { class: `btn ${k === mode ? 'on' : ''}`, 'data-k': k, text: k === 'got' && mode === 'got' ? gotLabel(GEAR_SORTS.got) : GEAR_SORTS[k], onclick: (e) => { e.stopPropagation(); setMode(k, menu); } })),
-    g.input.pad?.on ? el('span', { class: 'tab-hint', text: 'L・Rで切り替え' }) : !g.input.touch || g.input.padOn ? el('span', { class: 'tab-hint', text: '◀▶で切り替え' }) : null)) : null;
-  const onSide = head ? (d, menu) => setMode(keys[(keys.indexOf(mode) + d + keys.length) % keys.length], menu) : null;
-  const foot = el('div', { class: 'eq-compare', 'data-preview': '' });
-  let view = 0;
-  let last = null;
-  const onMove = (it) => {
-    last = it;
-    const top = foot.scrollTop;
-    foot.innerHTML = equipCompareHtml(c, slot, cur, it ? idOf(it.value) : undefined, EQC_VIEWS[view][0]);
-    if (g.input.pad?.on) foot.insertAdjacentHTML('beforeend', `<div class="eqc-view">L2・R2：らん（${EQC_VIEWS.map(([, n], i) => (i === view ? `<b>${n}</b>` : n)).join('・')}）／右スティック：上下</div>`);
-    foot.scrollTop = top;
-  };
-  const onWide = (d) => {
-    view = (view + d + EQC_VIEWS.length) % EQC_VIEWS.length;
-    g.audio?.sfx('cursor');
-    onMove(last);
-  };
-  const touch = !!g.input.touch;
-  const pick = await popup(ctx, `${m.name}に貸し出す${SLOT_NAMES[slot]}を選ぶ（今：${gearName(cur)}）`, rows(), {
-    big: true, cls: 'eq-pick', tapConfirm: touch, list: true, note: touch ? 'タップで比べる・もう一度タップで決める' : null, head, onSide, onTab: onSide, onWide, onMove, foot,
+  const from = (x) => (x.from ? `${monOf(info, x.from).name}が使う（選ぶと、借りる）` : x.tag === '預かり所' ? '預かり所に預けている物' : x.tag ? `${x.tag}の物（闘技場の間だけ借りる）` : '袋の物');
+  const rows = gearRows(c, slot, cur, choices, {
+    who: (x) => (x.from ? { src: face(monOf(info, x.from)), name: monOf(info, x.from).name } : null),
+    note: from,
+    tag: (x) => (x.from ? '' : x.tag === '預かり所' ? x.tag : x.tag ? `${x.tag}の物` : ''),
   });
-  if (!pick) return;
-  const id = idOf(pick);
-  if (pick.startsWith('swap:')) {
-    const from = pick.split(':')[1];
-    const x = monOf(info, from);
-    const { patch, back } = borrowPatch(info, key, slot, id, from);
-    const ok = await popup(ctx, `${gearName(id)}は、${x.name}が使っている。\n${x.name}から借りる？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], {
-      cls: 'eq-swap-pop',
-      body: el('div', { class: 'eq-swap-body' },
-        el('div', { text: `${m.name}：${gearName(cur)} → ${gearName(id)}` }),
-        el('div', { text: `${x.name}：${gearName(id)} → ${gearName(back)}` }),
-        el('div', { class: 'muted small', text: '（闘技場の間だけ。本当の装備は変わらない）' })),
-    });
-    if (ok === 'yes') await send(ctx, team, patch, `${x.name}から、${gearName(id)}を借りたよ！`);
-    return;
-  }
-  await send(ctx, team, { [key]: { [slot]: pick === USUAL ? USUAL : id } }, pick === USUAL ? 'いつもの装備にもどしたよ。' : id ? `${m.name}に、${gearName(id)}を貸し出したよ！` : `闘技場の間だけ、${SLOT_NAMES[slot]}を外したよ。`);
+  const lead = [];
+  if (cur) lead.push({ value: '__off', id: null, word: '外す' }, { value: '__now', id: cur, tags: [['今の装備', 'now']], same: true, note: loanFrom(info, m, slot) || 'いつもの装備' });
+  if (cur !== usual) lead.push({ value: USUAL, id: usual, word: usual ? '' : 'いつもの装備（なし）', tags: [['いつもの装備', '']] });
+  // 返事を 待ってから とじる（待つ 間は 札に「…」）。said … とじた あとに 受付の 人が 言う
+  let said = null;
+  const commit = async (r, wait) => {
+    let patch, okText;
+    if (r.other) {
+      const x = monOf(info, r.from);
+      const b = borrowPatch(info, key, slot, r.id, r.from);
+      const ok = await askBox(host, `${gearName(r.id)}は、${x.name}が使っている。\n${x.name}から借りる？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], {
+        cls: 'eq-swap-pop',
+        body: el('div', { class: 'eq-swap-body' },
+          el('div', { text: `${m.name}：${gearName(cur)} → ${gearName(r.id)}` }),
+          el('div', { text: `${x.name}：${gearName(r.id)} → ${gearName(b.back)}` }),
+          el('div', { class: 'muted small', text: '（闘技場の間だけ。本当の装備は変わらない）' })),
+      });
+      if (ok !== 'yes') return undefined;
+      patch = b.patch;
+      okText = `${x.name}から、${gearName(r.id)}を借りたよ！`;
+    } else {
+      const off = r.value === '__off', back = r.value === USUAL;
+      patch = { [key]: { [slot]: back ? USUAL : off ? null : r.id } };
+      okText = back ? 'いつもの装備にもどしたよ。' : off ? `闘技場の間だけ、${SLOT_NAMES[slot]}を外したよ。` : `${m.name}に、${gearName(r.id)}を貸し出したよ！`;
+    }
+    wait();
+    said = [okText, await ask(ctx, team, { action: 'setGear', gear: patch }) || { ok: false }];
+    return true;
+  };
+  await pickTile(host, {
+    commit,
+    title: `${m.name}に貸し出す${SLOT_NAMES[slot]}を選ぶ`, sub: `今：${gearName(cur)}（闘技場の間だけ貸し出す）`, c, slot, cur, lead, rows, start: cur ? '__now' : undefined,
+    sorts: ['got', 'power', 'rare', ...(slot === 'weapon' || slot === 'armor' ? ['type'] : [])], rank: gotRank(g.me), eqOf: () => null, empty: '貸し出せる物を持っていない。',
+  });
+  if (said) await send(ctx, team, null, said[0], said[1]);
+  if (said && !said[1].ok && !ctx.ct.closed) await load(ctx, team); // 返事が おくれた だけ かも しれない: 本当の ようすに 合わせる
 }
 
 // おまかせ: 何が 何に 変わるかを 見せてから（メニューの bestEquipAsk と おなじ 見え方）
@@ -380,6 +297,6 @@ async function autoAsk(ctx, team, keys) {
     sec.append(el('div', { class: 'bp-st', html: statChangesHtml(statChanges(p.before, p.after)) }));
     body.append(sec);
   }
-  const ok = await popup(ctx, `${who}に強い装備を貸し出すと、こう変わる`, [{ label: 'これにする', value: 'ok' }, { label: '変えない', value: null }], { cls: 'bp-pop', body });
+  const ok = await askBox(hostOf(ctx), `${who}に強い装備を貸し出すと、こう変わる`, [{ label: 'これにする', value: 'ok' }, { label: '変えない', value: null }], { cls: 'bp-pop', body });
   if (ok === 'ok') await send(ctx, team, patch, `${who}に、強い装備を貸し出したよ！`);
 }

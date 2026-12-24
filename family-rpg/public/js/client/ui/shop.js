@@ -6,7 +6,7 @@
 //   売る: 品物を えらぶ → いくつ？ →「〇〇ゴールドで引き取りましょう。よろしいですか？」はい／いいえ
 // 教会:  おいのりをする／生き返らせる／毒を治す／やめる（寄付の かくにん つき）
 import { toast } from './dom.js';
-import { rareNameHtml } from './rarity.js';
+import { rareNameHtml, rowIcon } from './rarity.js';
 import { Counter, EQUIP_TYPES, compareTeam, itemInfo, whoItems } from './counter.js';
 import { ITEMS, sellPrice } from '../../shared/data/items.js';
 import { itemCount } from '../../shared/stats.js';
@@ -66,7 +66,7 @@ function buyRow(game, id, data) {
     if (!team.some((r) => r.can)) tag = '<span class="tag muted">装備できない</span>';
     else if (team.some((r) => r.can && !r.same && r.main.d > 0)) tag = '<span class="tag up">↑強くなる</span>';
   }
-  return { value: id, label: it.name, html: `${rareNameHtml(id)}${tag}`, right: `${price}G`, rightCls: game.me.gold < price ? 'dis' : 'gold' };
+  return { value: id, icon: rowIcon(id), label: it.name, html: `${rareNameHtml(id)}${tag}`, right: `${price}G`, rightCls: game.me.gold < price ? 'dis' : 'gold' };
 }
 
 async function buyLoop(game, ct, data) {
@@ -171,6 +171,7 @@ async function sellLoop(game, ct) {
     await ct.say(line);
     const rows = bag.map((e) => ({
       value: e.id,
+      icon: rowIcon(e.id),
       label: ITEMS[e.id].name,
       html: `${rareNameHtml(e.id)}${ITEMS[e.id].type === 'mat' ? '<span class="tag mat">素材</span>' : ''}<span class="cnt">×${e.n}</span>`,
       right: sellPrice(e.id) > 0 ? `${sellPrice(e.id)}G` : '―',

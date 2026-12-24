@@ -153,7 +153,9 @@ test('行き先: どの 項目も 右に 見本が 出て、選ぶと 前と 同
   }
   // 第135回 F4班: 強さと クエストは、仲間が いない 時も 大きい まどに 入る（前は 右の 見本だけで、スマホでは 3行半しか 見えなかった）
   // 画面に 入って、B で もどる 項目（仲間が いないので 呪文・技・装備は すぐ その 人の 画面）
-  for (const v of ['items', 'skills', 'equip', 'status', 'quest', 'party', 'tactics', 'vehicle', 'zukan', 'phantom', 'news', 'fboard', 'settings']) {
+  //   第144回: 装備は 絵の 札の 大きい 画面（ui/gear-screen.js。もどると メインメニュー）
+  assert.match(src('public/js/client/ui/menu.js'), /return openGear\(this\)\.then\(\(\) => \{\n\s+if \(!this\.root\) return;\n\s+this\.menu\.focus\(\);\n\s+this\.preview\('equip'\);/);
+  for (const v of ['items', 'skills', 'status', 'quest', 'party', 'tactics', 'vehicle', 'zukan', 'phantom', 'news', 'fboard', 'settings']) {
     const i = fm.menu.items.findIndex((x) => x.value === v);
     fm.menu.idx = i;
     fm.preview(v);
