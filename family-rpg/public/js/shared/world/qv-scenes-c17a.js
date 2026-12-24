@@ -9,7 +9,7 @@ import { addScenes, arrowTo } from './qv-scenes.js';
 import { runScript } from './scripts.js';
 import { buddyAt } from './c15a-steps.js';
 import { C17A, C17A_MAP } from '../maps/c17a-flags.js';
-import { C17A_MARK, C17A_ROBOS, KP17 } from '../maps/c17a-names.js';
+import { C17A_MARK, C17A_ROBOS, KP17, roboArt17 } from '../maps/c17a-names.js';
 import { IRON_POS17A as P, ROBOS17A, PILES17A, PLATES17A } from '../maps/c17a-rows.js';
 import { TUCK17 } from '../data/story-c17a.js';
 
@@ -73,7 +73,7 @@ const BLANKET = {
     st.have.set(s.id, n - 1); this.cover(g, r, k); k.say('ふわり。毛布を、かけた！', 2200); return true;
   },
   objs(g) {
-    const st = g.st, out = st.r.map((r) => ({ id: `r${r.i}`, s: r.on ? 'c17x_robo_b' : r.fol ? 'c17x_robo_walk' : 'c17x_robo', x: r.x, y: r.y }));
+    const st = g.st, out = st.r.map((r) => ({ id: `r${r.i}`, s: roboArt17(r.i, r.on ? '_b' : r.fol ? '_walk' : ''), x: r.x, y: r.y }));
     for (const s of g.people) if ((st.have.get(s.id) ?? 0) > 0) out.push({ id: `h${s.id}`, s: `c17x_hold${st.have.get(s.id)}`, x: s.x, y: s.y, z: 1.25, on: s.id });
     out.push(st.kp ? { id: 'kp', s: 'c17x_keeper', x: st.kp.x, y: st.kp.y, d: 'left' } : { id: 'kp', s: 'c17x_keeper_hold', x: P.land.x + 0.5, y: P.land.y + 0.5 }); // ふだんは 広場で 毛布を かかえて いる
     return out;
