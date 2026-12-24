@@ -42,3 +42,5 @@ test('行き来: どの 進み具合でも、行ける 所からは かならず
 });
 test('ほんとうの 世界で 1しゅう・手伝いに 来た 人は 分かれたら 自分の 所へ', () => { run('test/c16-int-play.mjs', 'round'); run('test/c16-int-play.mjs', 'party'); });
 test('2つの 山の 名前の 立て札: 1回だけ・2つ いっしょに かえる', () => { run('test/c16-int-play.mjs', 'plate'); });
+test('足元が 湯や 立て札に 変わっても、中に とじこめられない（ほった 人・入り直した 人・あとから 来た 家族）', () => { assert.ok(run('test/c16-int-play.mjs', 'shore').shore > 10); });
+test('目標の 印: 1つの 地図に 1つ（もう 終わった 所を ささない。2つの 山を えらぶ 時だけ 2つ）', () => { const r = run('test/c16-int-play.mjs', 'marks'); assert.deepEqual(r.bad, []); assert.ok(r.n > 20); });

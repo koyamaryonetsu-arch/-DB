@@ -41,6 +41,7 @@ import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の と
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
+import { tickC16 } from './c16-steps.js'; // 第158回: 湯だまりの 中に 立って いる 人を 岸へ
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
 import './qv-scenes-c14d.js'; // 第148回 A役: 招待状の 遊び・仕込みの 大なべ
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
@@ -1394,6 +1395,7 @@ export class GameWorld {
     }
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
+    tickC16(this);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);

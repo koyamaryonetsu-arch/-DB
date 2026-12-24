@@ -1,9 +1,9 @@
-// 第158回（まとめ役）: 第2章を つないだ 形で、ほんとうの 世界を うごかして たしかめる（node --import ./test/c16-open-hook.mjs test/c16-int-play.mjs [round|party|plate]。c16-int.test.js から）
+// 第158回（まとめ役）: 第2章を つないだ 形で、ほんとうの 世界を うごかして たしかめる（node --import ./test/c16-open-hook.mjs test/c16-int-play.mjs [round|party|plate|shore]。c16-int.test.js から）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, examine, talkTo, fixedWorld } from './c9a-play.js';
-import { step, quiet } from './qb-helpers.js';
-import { MAPS, condOk } from '../public/js/shared/maps/index.js';
+import { step, quiet, pathTo } from './qb-helpers.js';
+import { MAPS, condOk, isBlocked } from '../public/js/shared/maps/index.js';
 import { C15C_LINE } from '../public/js/shared/maps/c15c-flags.js';
 import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
 import { C16A_LINE } from '../public/js/shared/maps/c16a-flags.js';
@@ -57,4 +57,23 @@ if (mode === 'plate') {
   // 片方だけ かえる・もう 片方は そのまま（どちらも 1回に 数える）
   w.data.names = { mt_red: e('ドン山'), mt_blue: e('ドコ山') }; b.landText = 'カカ山|'; await look(); assert.deepEqual([N().mt_red.n, N().mt_blue.n, N().mt_blue.ch, N().mt_blue.alt], ['カカ山', 'ドコ山', 1, undefined]);
   say({ plate: 1 });
+}
+if (mode === 'shore') { // 足元が 通れない マスに 変わっても、中に とじこめられない（湯だまり・立て札など）
+  const w = fixedWorld(15910, { offline: false }), START = [...C15C_LINE, ...C15D_LINE, 'c16a_start', 'c16a_m1', 'c16a_m2', 'c16a_valley', 'c16a_name'], out = (b) => { const m = MAPS[b.s.map]; assert.ok(!isBlocked(m, Math.floor(b.s.x), Math.floor(b.s.y), w.hasFlagFn(b.s)), `${b.s.x},${b.s.y}`); assert.ok(pathTo(w, b.s, 28, 32)?.length, '赤い川の せきへ 歩ける'); assert.ok(pathTo(w, b.s, 43, 32)?.length, '青い川の せきへ 歩ける'); };
+  const a = await person(w, 'ソラ', START), D = VAL_POS16A.digs; await place(a, V, 36, 38); await step(w, [a], 3);
+  for (const k of ['cold', 'hot', 'warm']) { const d = D.find((q) => q.k === k), x = Math.floor(d.x), y = Math.floor(d.y) + 1; await place(a, V, x, y, 'up'); await step(w, [a], 2); a.send({ t: 'interact', kind: 'tile', x, y: y - 1 }); await step(w, [a], 2); await quiet(w, [a]); }
+  assert.ok(a.s.char.flags.c16a_m3, 'ほり当てた'); await step(w, [a], 3); out(a);
+  // 湯の 中で 切れて 入り直した 形・まだ ほって いない 家族が、湯の 所に 立った まま パーティーに 入る
+  a.s.x = 36.5; a.s.y = 32.5; await step(w, [a], 3); out(a);
+  const b = await person(w, 'ママ', START); await place(b, V, 36, 33); await step(w, [a, b], 3); assert.equal(Math.floor(b.s.y), 33, 'まだの 人は 立って いられる'); await invite(w, a, b); await step(w, [a, b], 5); out(b);
+  // 第2章の ほかの「印で 変わる マス」も ぜんぶ
+  let n = 0; for (const id of Object.keys(MAPS).filter((k) => k.startsWith('c16'))) { const m = MAPS[id], free = (f) => (x, y) => !isBlocked(m, x, y, f); for (const g of m.gates) { const fl = new Set([...ALL, g.flag]), on = free((f) => fl.has(f))(g.x, g.y), no = free((f) => fl.has(f) && f !== g.flag)(g.x, g.y); if (!no || on) continue; n++;
+    const q = n % 9 === 1 ? await person(w, `ひと${n}`, [...ALL, g.flag]) : null; if (!q) continue; await place(q, id, g.x, g.y); q.s.x = g.x + 0.5; q.s.y = g.y + 0.5; await step(w, [q], 3); assert.ok(!isBlocked(m, Math.floor(q.s.x), Math.floor(q.s.y), w.hasFlagFn(q.s)), `${id} ${g.x},${g.y}`); } }
+  say({ shore: n });
+}
+if (mode === 'marks') {
+  const Q = await import('../public/js/shared/data/quest-targets.js'), { C16A_OBJ_ALL } = await import('../public/js/shared/data/story-c16a.js'), { CH16BC_TEXTS } = await import('../public/js/shared/data/c16bc-objective.js'), bad = []; let n = 0;
+  const c = { flags: Object.fromEntries(ALL.map((f) => [f, true])), quests: {}, visited: [] };
+  for (const o of new Set([...C16A_OBJ_ALL, ...CH16BC_TEXTS])) for (const id of Object.keys(MAPS).filter((k) => /^c16[abcd]_/.test(k) && k !== 'c16b_race')) { const l = Q.questMarks(c, id, o, []).filter((m) => m.kind === 'main'); n += l.length; if (l.length > 1) bad.push(`${o}｜${id} ${l.map((m) => `${m.x},${m.y}`).join(' ')}`); }
+  say({ n, bad });
 }
