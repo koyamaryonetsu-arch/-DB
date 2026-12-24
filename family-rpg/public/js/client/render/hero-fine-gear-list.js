@@ -22,6 +22,7 @@ export const ARMOR = parse(`
 // ── 板の よろい: いちばん 上 ──
 c15as_mail plate #8a7450 #4a3a24 #fff0c8 k=#d8c49a p2=#7a8a5a t=bronze g=#8af07a e=mount pad=spike hem=jag band=dia tex=stone
 c15cs_mail plate #8a6238 #4a3018 #f4e0b0 k=#c89a60 p2=#6a8c48 t=bronze g=#b8f06a e=leaf pad=dome hem=jag band=dia tex=moss
+c16ds_mail plate #2c6c6c #123a4c #c8fff0 k=#5cc8a8 p2=#a878c8 t=silver g=#8affd0 e=leaf pad=dome hem=scallop band=leaf tex=moss hip=1
 c16as_mail plate #4c9a4a #22542c #fff4b8 k=#a8d060 p2=#e8b84a t=gold g=#ff8a3a e=sun pad=dome hem=scallop band=leaf hip=1
 c15ds_mail plate #7a6a72 #3a2c3c #fffdf0 k=#f4ecd8 p2=#c8b49c t=bronze g=#8ae0d0 e=scale pad=spike hem=jag band=dia hip=1
 c11dt_eight_mail plate #6e2a78 #34123e #ffd84a k=#ece2cc p2=#7a3488 t=gold g=#ffc83a e=note pad=flare hem=wave band=wave hip=1
@@ -209,6 +210,7 @@ c16cf_kigurumi kigu #f0dcb4 #a8784c #ffffff t=silver g=#8ad4ff
 // ── 道着 ──
 c15as_gi gi #f8ecd4 #a8683a #ffffff t=bronze g=#ffb04a e=paw muf=#5aa868 trim=#5aa868 mon=paw
 c15cs_gi gi #f8e8d0 #b8402c #fff8e8 t=gold g=#ffc84a e=swirl muf=#e8a03a trim=#b8402c mon=swirl
+c16ds_gi gi #2c3464 #141a3c #a8ffdc t=silver g=#7cffd4 e=paw muf=#4cc8a8 trim=#7cffd4 mon=paw
 c15ds_gi gi #34488c #141c40 #a8c8ff t=silver g=#ffd848 e=moon muf=#6a90e8 trim=#8ad8f8 mon=moon
 c11dt_prism_gi gi #f0f0fc #5c4ca8 #ffffff t=gold g=#8af0ff e=gem vest=#7c5cd0 trim=#ff8ac0 mon=spark hem=scallop
 c11ct_scale_gi gi #2c5c68 #14303a #f0e4bc t=gold g=#ffe07a e=scale vest=#c8b070 trim=#f4e8c4 mon=scale
@@ -369,6 +371,7 @@ cloth tunic cloth #4a3020 #efe4cc t=gold
 export const HEAD = parse(`
 // ── かぶと ──
 c15as_helm helm k=#c8b48c p2=#7a6a48 t=bronze g=#ff8a4a e=mount top=blade side=horn c=#fff0d0
+c16ds_helm helm k=#4c5c8c p2=#283860 t=silver g=#f0ff7c e=star top=crest side=fin c=#a8e060
 c16as_helm helm k=#d4eefc p2=#6cb0e4 t=silver g=#8af0ff e=flake top=ice side=crystal c=#b8ecff
 c15ds_helm helm k=#a898dc p2=#5c4c94 t=bronze g=#ffd84a e=scale top=crest side=fin c=#f0a050
 c10wt_quiet_helm helm k=#3c3c50 p2=#24243a t=silver g=#8a7aff e=moon top=blade side=fin c=#5c4c9c
@@ -417,6 +420,7 @@ c15df_crown flower a=#6cbc50 b=#3c8a48 p=#ffb0c8 p2=#fff8e0 leaf=#5cb048 g=#c8fc
 c15cf_captain captain a=#2c7484 b=#f4e4cc t=gold g=#ffd048 e=fish plume=#ffd8dc
 c16af_towel tenugui a=#ffffff b=#4a8ae0
 c16af_oke okehat a=#dca464 b=#f0c040
+c16df_kinoko kinokohat a=#e86aa8 b=#fff0a8 lit=1
 c16cf_kasa kinokohat a=#7ca4dc b=#ffffff
 c16af_tsurara crown t=silver pm=#c8ecff g=#6ad0ff g2=#ffffff peak=ice e=flake
 c15as_hat eggshell a=#fff8e8 b=#8ac8b0

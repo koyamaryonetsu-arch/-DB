@@ -78,6 +78,7 @@ import { ENCOUNTERS_C15C } from '../public/js/shared/data/encounters-c15c.js';
 import { ENCOUNTERS_C15D } from '../public/js/shared/data/encounters-c15d.js';
 import { ENCOUNTERS_C16A } from '../public/js/shared/data/encounters-c16a.js';
 import { ENCOUNTERS_C16B, ENCOUNTERS_C16C } from '../public/js/shared/data/encounters-c16bc.js';
+import { ENCOUNTERS_C16D } from '../public/js/shared/data/encounters-c16d.js';
 import { MONSTER_FRIENDS, JOIN_TIERS, joinTier, RANKS } from '../public/js/shared/data/companions.js';
 // 第120回 Z班: 第4部 第1章の 出現表（第4部 第1章 第1幕 B班が ENCOUNTERS_C12A を 足した）
 export const PART4_C1_TABLES = [ENCOUNTERS_C12A, ENCOUNTERS_C12B, ENCOUNTERS_C12C, ENCOUNTERS_C12D];
@@ -88,7 +89,7 @@ export const PART4_C3_TABLES = [ENCOUNTERS_C14A, ENCOUNTERS_C14B, ENCOUNTERS_C14
 // 第5部 第1章の 出現表（名もない大地。幕を 足す ときは ここに 足す）
 export const PART5_C1_TABLES = [ENCOUNTERS_C15A, ENCOUNTERS_C15B, ENCOUNTERS_C15C, ENCOUNTERS_C15D];
 // 第5部 第2章の 出現表（燃える氷。幕を 足す ときは ここに 足す）
-export const PART5_C2_TABLES = [ENCOUNTERS_C16A, ENCOUNTERS_C16B, ENCOUNTERS_C16C];
+export const PART5_C2_TABLES = [ENCOUNTERS_C16A, ENCOUNTERS_C16B, ENCOUNTERS_C16C, ENCOUNTERS_C16D];
 
 // 章の まとまり（どの 章の 出現表か。テストの「どの 章にも F〜C」にも 使う）
 const CHAPTER_SRC = [

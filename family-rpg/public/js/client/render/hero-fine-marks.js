@@ -19,6 +19,7 @@ export const MARKS = parse(`
 // ── 剣・刀 ──
 c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
+c16ds_sword o=hikamori form=ken ax=-5 ay=5 hold=0.62
 c16as_sword o=kotatani form=ken ax=-5 ay=5 hold=0.62
 c16bcs_sword o=yamayama form=ken ax=-5 ay=5 hold=0.62
 c15ds_sword o=tani form=taiken ax=-5 ay=5 hold=0.62
@@ -49,6 +50,7 @@ r88_milina pink heart b=0 | pz_seven_sword red clover b=0 | r88_dq_dragonkiller 
 j5_hatarakikata yel clock b=0 | j5_magic_swordsman red skull b=0 | j5_sun_hokage red leaf b=0 | j5_super_hero yel bolt
 // ── オノ ──
 c14ds_axe #f0a83c lamp b=0 | c14d_t_axe #ffcf5a heart b=#fff0c8
+c16ds_axe o=hikamori form=ono ax=-5 ay=5 hold=0.6
 c15as_axe o=kaigan form=dome c=#d0c0a4 b=#e8543c ax=-5 ay=5 hold=0.6
 c15ds_axe o=tani form=ago ax=-5 ay=5 hold=0.6
 c15bs_axe o=sougen form=kuwa ax=-5 ay=5 hold=0.6
@@ -61,6 +63,7 @@ tmd_red_dragon_axe red flame | r88_iy_banryu gry dragon | j5_chaos_creator mag t
 rock_axe org mount b=0 | magma_pan red flame b=#e85a2a | j5_setsubiya sky flake b=0 | lava_axe org flame | goldsilver_axe gol twin b=0 | magma_hammer red flame | r88_nr_kubikiri nav drop b=0 | r88_db_gyumao rose crown | j5_firefighter red drop b=0 | r88_fz_pick sky flake b=0
 // ── 短剣 ──
 c14d_t_dagger #ffcf5a heart b=#fff0c8
+c16ds_dagger o=hikamori form=naifu ax=-5 ay=5 hold=0.5
 c15as_dagger #9ae0e8 shell
 c15ds_dagger o=tani form=uzu ax=-5 ay=5 hold=0.5
 c14bs_dagger grn leaf
@@ -72,6 +75,7 @@ r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red sku
 // ── つえ ──
 c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
+c16ds_staff o=hikamori form=tsue ax=-5 ay=5 hold=0.58
 c16as_staff o=kotatani form=tsue ax=-5 ay=5 hold=0.58
 c16bcs_staff o=yamayama form=tsue ax=-5 ay=5 hold=0.58 | c16bf_match o=yamayama form=match ax=-5 ay=5 hold=0.56
 c15ds_staff o=tani form=fue ax=-5 ay=5 hold=0.58
@@ -110,6 +114,7 @@ j5_civil_local grn shield | j5_career blu arrow | j5_keikyu_president red crown
 r88_op_murakumo sky cloud b=0 | j5_guardian gry tower | j5_hyper_rescue org cross | pz_comet_spear yel star | r88_da_masou pur skull | fang_spear wht fang b=0 | gae_bolg red bolt | r88_nr_nuibari sky web b=0 | j5_hikeshi_god red flame | j5_fullmetal gry gear
 // ── ツメ・こぶし ──
 c14d_t_claw o=glove c=#fff0d0 b=#f0a83c e=heart em=#e8506a
+c16ds_claw o=hikamori form=tsume hold=0.5
 c16as_claw o=kotatani form=tsume hold=0.5
 c15as_claw #e0a050 claw | c15af_claw o=kaigan form=pincer c=#f0583a hold=0.5
 c15cs_claw #8a5a30 leaf | c15cf_hook o=mitsurin form=hook hold=0.5
@@ -127,6 +132,7 @@ c9at_star_claw org star | r88_dr_kuuki o=tube c=#48b0e8 b=#ffffff
 // ── ムチ ──
 c14d_t_whip #ffcf5a heart
 c15as_whip o=kaigan form=tail c=#6aa870 b=#e8f0b8 ax=-5 ay=5 hold=0.56
+c16ds_whip o=hikamori form=muchi ax=-5 ay=5 hold=0.56
 c15ds_whip o=tani form=sebone ax=-5 ay=5 hold=0.56
 c15bf_jarashi o=sougen form=jarashi ax=-5 ay=5 hold=0.56
 steel_whip blu gear | r88_bakuryu grn dragon | r88_kuchibashi yel bird | r88_kougon_ryu red dragon | r88_iy_kusarigama o=sickle c=#5a4030 chain=1 | r88_rm_anki sky spark | r88_nr_koukin gol lotus | r88_ks_zankousen blk web | r88_sm_chain pink heart | r88_os_tejou o=cuffs m=silver c=#c8ccd8 | j5_ano_kata blk bird
@@ -146,6 +152,7 @@ r88_or_taifu blu swirl | j5_storm_idol pur note | j5_tenkou_tsukai sky eye | van
 mem_shadow_fan vio twin | r88_sm_harp o=harp c=#58b0f0 | j5_gold_cardman o=cards met=1 e=coin em=#8a4a10 | j5_oogosho red note | j5_shacho gol coin | baku_pillow pur moon | j5_hoshin_gunshi wht swirl | r88_nr_oougi yel moon | j5_kuni_saishou grn scale | j5_world_streamer blu orbit
 // ── バット ──
 c14d_t_bat o=menbo c=#d8a45e
+c16df_bachi o=hikamori form=bachi ax=-5 ay=5 hold=0.56
 c15as_bat o=kaigan form=club c=#b89a68 ax=-5 ay=5 hold=0.56 | c15af_bone o=kaigan form=bone ax=-5 ay=5 hold=0.54
 c16af_milk o=kotatani form=gyunyu ax=-5 ay=5 hold=0.54
 c15df_niku o=tani form=niku ax=-5 ay=5 hold=0.54
@@ -183,6 +190,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 // ── たて ──
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
+c16ds_shield o=hikamori form=tate
 c16as_shield o=kotatani form=yuyake
 c16bcs_shield o=yamayama form=tate | c16cf_sori o=yamayama form=sori
 c15ds_shield o=tani form=abara
