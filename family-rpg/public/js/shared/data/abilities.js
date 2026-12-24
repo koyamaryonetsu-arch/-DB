@@ -29,6 +29,9 @@ import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 
 import { hideC16b } from '../maps/c16b-flags.js'; // 第157回: 第2章 第2幕
 import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
 import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
+import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
+import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
+import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
 import { ADV_ABILITIES } from './abilities-adv.js';
 import { CH2_ABILITIES } from './abilities-ch2.js';
 import { JOB_ABILITIES } from './abilities-jobs.js';
@@ -107,6 +110,9 @@ import { C15D_ABILITIES } from './abilities-c15d.js'; // 第4幕
 import { C16A_ABILITIES } from './abilities-c16a.js'; // 第2章 第1幕
 import { C16B_ABILITIES, C16C_ABILITIES } from './abilities-c16bc.js'; // 第2章 第2幕・第3幕
 import { C16D_ABILITIES } from './abilities-c16d.js'; // 第2章 第4幕
+import { C17A_ABILITIES } from './abilities-c17a.js'; // 第3章
+import { C17B_ABILITIES } from './abilities-c17b.js'; // 第3章
+import { C17C_ABILITIES } from './abilities-c17c.js'; // 第3章
 // 手配の 魔物の 上の 段（上級〜幻）が 足す 技（abilities-qv.js。H 係）
 import { QV_TIER_ABILITIES } from './abilities-qv.js';
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -990,3 +996,9 @@ hideC16b(ABILITIES, C16B_ABILITIES);
 hideC16c(ABILITIES, C16C_ABILITIES);
 Object.assign(ABILITIES, C16D_ABILITIES); // 第2章 第4幕
 hideC16d(ABILITIES, C16D_ABILITIES);
+Object.assign(ABILITIES, C17A_ABILITIES); // 第3章
+Object.assign(ABILITIES, C17B_ABILITIES); // 第3章
+Object.assign(ABILITIES, C17C_ABILITIES); // 第3章
+hideC17a(ABILITIES, C17A_ABILITIES);
+hideC17b(ABILITIES, C17B_ABILITIES);
+hideC17c(ABILITIES, C17C_ABILITIES);

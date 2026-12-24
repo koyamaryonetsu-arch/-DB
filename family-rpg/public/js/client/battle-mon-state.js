@@ -15,6 +15,9 @@ const GIGA_K = 1.8; // battle-c8c.js と おなじ
 const state14b = (c) => (c.shake14 ? 'shake' : c.cover14 ? 'sara' : c.tool14 || (c.egg14 === 1 ? 'crack' : ''));
 const state14d = (c) => (c.small14d ? 'small' : c.calm14d ? 'calm' : c.grow14d ? `grow${Math.min(2, c.grow14d)}` : '');
 const state15a = (c) => (c.c15aKind === 'twin' ? (c.dizzy15 ? 'dizzy' : c.up15 ? 'up' : '') : c.naked15 ? 'naked' : c.tight15 ? 'tight' : c.shell15 === 'mirror' ? 'mirror' : '');
+// カゾエール: count 数えて いる・dizzy 目が 回る・calm おちついた
+// ツマミーア: hold つまんで いる・drop 荷物が 頭に 落ちた・calm つめを 開いた
+const state17 = (c) => (c.c17Kind === 'claw' ? (c.down17 ? 'calm' : c.rest17 ? 'drop' : c.held17 ? 'hold' : '') : c.c17Kind === 'counter' ? (c.down17 ? 'calm' : c.rest17 ? 'dizzy' : c.count17 ? 'count' : '') : c.c17Kind === 'cleaner' ? (c.down17 ? 'clean' : c.rest17 ? 'shine' : c.foam17 ? 'foam' : '') : '');
 // いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null。has … その 名前の 絵が あるか（ふつうは こまかい 絵。formOf は これまでの 絵）
 export function monState(c, has = fineOf) {
   if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return has(sp) ? { sp, k: 1 } : null; }
@@ -50,6 +53,9 @@ export function monState(c, has = fineOf) {
   // 第4幕: ヒエモエ「c16d_hiemoe~red」・「~blue」・「~steam」・「~calm」（battle-c16d.js の c16dPub）
   const s16d = c.c16dKind ? (c.down16d ? 'calm' : c.hue16d || (c.steam16d ? 'steam' : '')) : '';
   if (s16d) { const sp = `${c.species}~${s16d}`; if (has(sp)) return { sp, k: 1 }; }
+  // 第3章: ピカピカン「c17a_pikapikan~foam」・「~shine」・「~clean」／カゾエール「c17b_kazoeru~count」・「~dizzy」・「~calm」／ツマミーア「c17c_tsumamia~hold」・「~drop」・「~calm」（battle-c17.js の c17Pub）
+  const s17 = c.c17Kind ? state17(c) : '';
+  if (s17) { const sp = `${c.species}~${s17}`; if (has(sp)) return { sp, k: 1 }; }
   if (c.giga && has(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }

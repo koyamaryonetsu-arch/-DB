@@ -9,3 +9,11 @@ export function hideC17b(table, add, open = PART5_C17B_OPEN) {
 }
 export const C17B_MAP = { cradle: 'c17b_cradle', garden: 'c17b_garden' };
 export const C17B_TRACKS = { cradle: 'c17b', garden: 'c17b' };
+
+// ───── 魔物・戦い（戦いの 係。形は c17a-flags.js と 同じ）─────
+export const C17B_REGION = 8;
+export const C17B_MON_PREFIX = 'c17b_';
+export const C17B_BATTLE = { kazo: 'c17b_kazoeru' }; // 数え係の カゾエール
+export const C17B_TABLE = { cradle: 't17b_cradle', garden: 't17b_garden' }; // ゆりかごの 間・船の 庭
+export const C17B_LV = { cradle: 173, garden: 174, kazo: 175 };
+export const C17B_BG = { cradle: 'c17b_cradle', garden: 'c17b_garden' };

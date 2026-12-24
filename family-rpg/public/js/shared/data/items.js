@@ -19,6 +19,9 @@ import { hideC16a } from '../maps/c16a-flags.js'; // 第156回: 第5部 第2章 
 import { hideC16b } from '../maps/c16b-flags.js'; // 第157回: 第2章 第2幕
 import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
 import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
+import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
+import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
+import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
 import { ITEMS_CH2 } from './items-ch2.js';
 import { ITEMS_TM } from './items-tm.js';
 import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js';
@@ -103,6 +106,9 @@ import { ITEMS_C15D, C15D_ITEM_KANA } from './items-c15d.js'; // 第5部 第1章
 import { ITEMS_C16A, C16A_ITEM_KANA } from './items-c16a.js'; // 第5部 第2章 第1幕（夏と 冬の 対の 品・見た目の 品）
 import { ITEMS_C16B, ITEMS_C16C, ITEMS_C16BC_CRAFT, C16BC_ITEM_KANA } from './items-c16bc.js'; // 第2章 第2幕・第3幕（見た目の 品・合わせの品）
 import { ITEMS_C16D, C16D_ITEM_KANA } from './items-c16d.js'; // 第2章 第4幕（光る 森の 品・見た目の 品）
+import { ITEMS_C17A, C17A_ITEM_KANA } from './items-c17a.js'; // 第3章 第1幕（鉄の葉の 品・見た目の 品）
+import { ITEMS_C17B, C17B_ITEM_KANA } from './items-c17b.js'; // 第3章 第2幕（見た目の 品・素材）
+import { ITEMS_C17C, C17C_ITEM_KANA } from './items-c17c.js'; // 第3章 第3幕（店の 品・見た目の 品・合わせの品）
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
@@ -420,12 +426,15 @@ Object.assign(ITEMS, ITEMS_C15D); // 第4幕（items-c15d.js）
 Object.assign(ITEMS, ITEMS_C16A); // 第2章 第1幕（items-c16a.js）
 Object.assign(ITEMS, ITEMS_C16B, ITEMS_C16C, ITEMS_C16BC_CRAFT); // 第2章 第2幕・第3幕
 Object.assign(ITEMS, ITEMS_C16D); // 第2章 第4幕
+Object.assign(ITEMS, ITEMS_C17A); // 第3章
+Object.assign(ITEMS, ITEMS_C17B); // 第3章
+Object.assign(ITEMS, ITEMS_C17C); // 第3章
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 Object.assign(ITEMS, ITEMS_QV);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
 //   職業の はかりの もとに まぜない ため（tools/sim-jobs.mjs・test/craft-trial-r65・test/ch5-castle-battle）。幕を 足す ときは ここに 足す
 //   第4部の 品（items-c12a.js 〜）も ここに 入れる（名前は 前の まま）
-export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D), ...Object.keys(ITEMS_C14A), ...Object.keys(ITEMS_C14B), ...Object.keys(ITEMS_C14D), ...Object.keys(ITEMS_C14D_WAKEAU), ...Object.keys(ITEMS_C15A), ...Object.keys(ITEMS_C15B), ...Object.keys(ITEMS_C15C), ...Object.keys(ITEMS_C15D), ...Object.keys(ITEMS_C16A), ...Object.keys(ITEMS_C16B), ...Object.keys(ITEMS_C16C), ...Object.keys(ITEMS_C16D), ...Object.keys(ITEMS_C16BC_CRAFT)]);
+export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D), ...Object.keys(ITEMS_C14A), ...Object.keys(ITEMS_C14B), ...Object.keys(ITEMS_C14D), ...Object.keys(ITEMS_C14D_WAKEAU), ...Object.keys(ITEMS_C15A), ...Object.keys(ITEMS_C15B), ...Object.keys(ITEMS_C15C), ...Object.keys(ITEMS_C15D), ...Object.keys(ITEMS_C16A), ...Object.keys(ITEMS_C16B), ...Object.keys(ITEMS_C16C), ...Object.keys(ITEMS_C16D), ...Object.keys(ITEMS_C17A), ...Object.keys(ITEMS_C17B), ...Object.keys(ITEMS_C17C), ...Object.keys(ITEMS_C16BC_CRAFT)]);
 Object.assign(ITEMS, ITEMS_ARENA);
 // なかまの粉（friend-powder.js）
 Object.assign(ITEMS, POWDER_ITEMS);
@@ -481,6 +490,9 @@ hideC16a(ITEMS, ITEMS_C16A);
 hideC16b(ITEMS, ITEMS_C16B);
 hideC16c(ITEMS, ITEMS_C16C);
 hideC16d(ITEMS, ITEMS_C16D);
+hideC17a(ITEMS, ITEMS_C17A);
+hideC17b(ITEMS, ITEMS_C17B);
+hideC17c(ITEMS, ITEMS_C17C);
 for (const hide of [hideC16b, hideC16c]) hide(ITEMS, ITEMS_C16BC_CRAFT); // 合わせの品は 両方の 山が 開いて から
 
 // ───── 装備の ランク（長い 物語の ための ものさし）─────
@@ -624,6 +636,9 @@ Object.assign(ITEM_KANA, C15D_ITEM_KANA);
 Object.assign(ITEM_KANA, C16A_ITEM_KANA);
 Object.assign(ITEM_KANA, C16BC_ITEM_KANA);
 Object.assign(ITEM_KANA, C16D_ITEM_KANA);
+Object.assign(ITEM_KANA, C17A_ITEM_KANA);
+Object.assign(ITEM_KANA, C17B_ITEM_KANA);
+Object.assign(ITEM_KANA, C17C_ITEM_KANA);
 Object.assign(ITEM_KANA, QV_ITEM_KANA);
 Object.assign(ITEM_KANA, JQ_ITEM_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);
