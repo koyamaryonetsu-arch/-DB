@@ -9,7 +9,7 @@
 //   false … 今の まま（第2章を クリアした 人の 目標は「空っぽの谷へ（続きはアップデートで！）」。湖の 南の 霧も 晴れない）
 //   true  … 第2章を クリアした 人の 目標が「まんなかの湖の、南の岸へ（霧が動いた）」に かわる（data/story-c13.js の 1か所）。
 //            前の 文で 待って いた 人は ログインで なおる（progress.js の repairObjective）
-export const PART4_C14A_OPEN = false;
+export const PART4_C14A_OPEN = true;
 
 // ───── 始まる 条件（15-0）: 第2章 クリア ─────
 export const C14A_NEED = 'c13_act4';

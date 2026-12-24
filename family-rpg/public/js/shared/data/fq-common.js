@@ -72,3 +72,11 @@ export function vehicleSteps(id) {
 // クエストの 画面の どうぐ（いくつ すんだか・まだの 1つめ）
 export const cnt = (f, list) => list.filter((k) => f(k)).length;
 export const firstMissing = (f, list) => list.findIndex((k) => !f(k));
+
+// まちがえたら もう一度 きく 選たく（まちがえた 答えは 次から へる ので、読まずに おしても 終わる。第140回 A班）
+//   opts … [文字] / bodies … 正しい 答えは 台本、まちがいは { no: 台本 }
+export function askAgain(q, opts, bodies) {
+  const left = opts.map((_, i) => i);
+  const ask = (ids) => ['choice', q, ids.map((i) => opts[i]), ids.map((i) => (bodies[i].no ? [...bodies[i].no, ['call', (run) => run.runSteps([ask(ids.filter((k) => k !== i))])]] : bodies[i]))];
+  return ask(left);
+}

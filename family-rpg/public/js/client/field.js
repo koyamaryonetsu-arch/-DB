@@ -1,4 +1,5 @@
 // フィールド（あるく・はなす・みる）
+import { drawFogSea2d } from './render/fog-sea.js';
 import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js';
 import { T, TILE_INFO } from '../shared/tiles.js';
 import { PLACES } from '../shared/maps/overworld.js';
@@ -1177,6 +1178,7 @@ export class Field {
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
       }
     }
+    if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap); // 第140回 A班: 谷の 霧の海
     // きらきら
     if (m.sparkles) {
       const now = Date.now();

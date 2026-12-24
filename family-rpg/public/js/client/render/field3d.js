@@ -25,6 +25,7 @@ import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
+import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
 import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js';
 // 第78回: 階段・くさりの 立体・手前の かべを ひくく（render/mark3d.js。▲▼ の 目じるしは 第82回で やめた）
@@ -868,6 +869,7 @@ export class Field3D {
       materials.push(sm);
       group.add(new THREE.Mesh(toGeometry(sea), sm));
     }
+    this.fogFlow = map.fogSea ? this.buildFogSea(map, group, materials, liquidFrames) : null; // 第140回 A班: 谷の 霧の海
     this.scene.add(group);
     this.static = { group, materials, waterFrames: frames, liquidFrames };
     // 空と きりの 色（マップの sky3d で かえられる。雪の 地方は 白っぽい）
@@ -881,6 +883,41 @@ export class Field3D {
   }
 
   // たてた え（もの）を アトラスに いれて かたむけた しかくを つくる
+  // 霧の海（render/fog-sea.js）: 足もとの 高さの 平らな 板 2まい（霧・流れる むら）。外は 遠くまで 霧
+  buildFogSea(map, group, materials, frames) {
+    const f = fogSeaCanvases(map), P = FOG_PAD, x0 = -P, z0 = -P, x1 = map.w + P, z1 = map.h + P, M = 90;
+    const tex = (c, repeat) => {
+      const t = new THREE.CanvasTexture(c);
+      t.magFilter = t.minFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+      frames.push(t);
+      return t;
+    };
+    const plane = (y, ax, az, bx, bz, uv) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([ax, y, az, ax, y, bz, bx, y, bz, bx, y, az], 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([uv[0], uv[3], uv[0], uv[1], uv[2], uv[1], uv[2], uv[3]], 2));
+      g.setIndex([0, 1, 2, 0, 2, 3]);
+      return g;
+    };
+    const base = tex(f.base, false), gray = tex(f.gray, false), flow = tex(f.flow, true);
+    base.colorSpace = flow.colorSpace = THREE.SRGBColorSpace;
+    // 外の 分も 1まいで（はしの ドットを のばす）
+    const w = x1 - x0, h = z1 - z0, big = [-M / w, -M / h, 1 + M / w, 1 + M / h];
+    const m0 = new THREE.MeshBasicMaterial({ map: base, transparent: true, depthWrite: false });
+    const a = new THREE.Mesh(plane(0.04, x0 - M, z0 - M, x1 + M, z1 + M, big), m0);
+    a.renderOrder = 1;
+    // 流れる むら: map は くり返し・alphaMap は マップの 形（uv は マップの 形。map の 方を くり返す）
+    flow.repeat.set(w / FLOW_TILES, h / FLOW_TILES);
+    const m1 = new THREE.MeshBasicMaterial({ map: flow, alphaMap: gray, transparent: true, depthWrite: false });
+    const b = new THREE.Mesh(plane(0.1, x0 - M, z0 - M, x1 + M, z1 + M, big), m1);
+    b.renderOrder = 2;
+    materials.push(m0, m1);
+    group.add(a, b);
+    return flow;
+  }
+
   addProp(g, canvas, cx, cz, key) {
     if (!this.propAtlas) this.propAtlas = new PropAtlas();
     const uv = this.propAtlas.uv(key, canvas);
@@ -992,6 +1029,7 @@ export class Field3D {
       const fr = this.static.waterFrames[Math.floor(this.time / 420) % 3];
       if (this.waterMat.map !== fr) this.waterMat.map = fr;
     }
+    if (this.fogFlow) this.fogFlow.offset.set(-(this.time * FLOW_SPEED[0]) / FLOW_TILES % 1, (this.time * FLOW_SPEED[1]) / FLOW_TILES % 1);
     for (const l of this.liquids || []) {
       const fr = l.frames[Math.floor(this.time / l.speed) % l.frames.length];
       if (l.mat.map !== fr) l.mat.map = fr;

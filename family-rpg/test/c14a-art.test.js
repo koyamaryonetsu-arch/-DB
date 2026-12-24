@@ -20,10 +20,10 @@ test('タイル 981〜1040: どれも 絵が あり、すける 所が ない。
     assert.ok(id >= 981 && id <= 1040 && TILE_INFO[id], k);
     for (let v = 0; v < 4; v++) for (let f = 0; f < (C14A_FRAMES[id] || 1); f++) for (const m of [0, 1, 2]) { const p = new Painter(16, 16); C14A_PAINTERS[id](p, v, f, m); assert.ok(p.px.every((c) => /^#[0-9a-f]{6}$/i.test(c || '')), `${k} ${v} ${f} ${m}`); }
     if (C14A_PROPS[id]) { const p = propPainter(id); assert.ok(p.h <= 46 && p.w <= 48 && p.px.some(Boolean), k); }
-    if (TILE_INFO[id].solid) assert.ok(C14A_PROPS[id] || c14aBlockSpec(id, 0), `${k} 立体`);
+    if (TILE_INFO[id].solid && id !== T.C14A_MIST) assert.ok(C14A_PROPS[id] || c14aBlockSpec(id, 0), `${k} 立体`);
     if (c14aBlockSpec(id, 1)) assert.deepEqual(blockSpec(id, 3, 4).h, c14aBlockSpec(id, 1).h, k);
   }
-  assert.ok(TILE_INFO[T.C14A_MIST].anim && !TILE_INFO[T.C14A_MIST_THIN].solid && TILE_INFO[T.C14A_TABLE_WET].talkThrough);
+  assert.ok(TILE_INFO[T.C14A_MIST].solid && TILE_INFO[T.C14A_MIST_THIN].anim && !TILE_INFO[T.C14A_MIST_THIN].solid && TILE_INFO[T.C14A_TABLE_WET].talkThrough);
 });
 const same = (a, b) => Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 test('フエフキンの 曲ごとの 構え 3つは、ふだんの 絵と ちがい、わくは おなじ', () => {
@@ -44,3 +44,20 @@ test('人の 絵: オワン・フエフキンの 4方向と 表情・大きい �
   assert.equal(paintSpecial('c14a_owan_naku', 'down', 0), null);
 });
 test('戦いの 背景 3つ（昼と 夜）', () => { for (const id of ['c14a_road', 'c14a_store', 'c14a_attic']) { assert.equal(battleBgSpec(id).hi, 3); assert.ok(battleBgSpec(`${id}_night`).night && battleBgSpec(`${id}_night`).deco === id); } });
+
+// 第140回 A班: 谷の 霧の海（render/fog-sea.js）
+test('霧の海: 通れない 所は こい 霧・道の まん中は 晴れて いる・しらべる 物は うもれない・ほかの マップには ない', async () => {
+  const { fogField, fogAlpha, FOG_PAD, FOG_RES } = await import('../public/js/client/render/fog-sea.js');
+  const { MAPS } = await import('../public/js/shared/maps/index.js');
+  assert.deepEqual(Object.values(MAPS).filter((m) => m.fogSea).map((m) => m.id).sort(), ['c14a_road', 'c14a_town']);
+  const m = MAPS.c14a_road, f = fogField(m);
+  const at = (x, y) => { const X = Math.floor((x + 0.5 + FOG_PAD) * FOG_RES), Y = Math.floor((y + 0.5 + FOG_PAD) * FOG_RES); return fogAlpha(f.v[Y * f.W + X], X, Y); };
+  let fog = 0, thin = 0, road = 0, hid = 0;
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const id = m.tiles[y * m.w + x], a = at(x, y);
+    if (id === T.C14A_MIST) { fog++; if (a < 0.45) thin++; } else if (id === T.C14A_ROAD && y > 1 && y < m.h - 2) { road++; if (a > 0.5) hid++; }
+  }
+  assert.ok(fog > 900 && thin / fog < 0.03, `うすすぎる 霧 ${thin}/${fog}`);
+  assert.ok(road > 100 && hid === 0, `霧に かくれた 道 ${hid}/${road}`);
+  for (const a of m.actions) assert.ok(at(a.x, a.y) < 0.3, `${a.script} ${at(a.x, a.y)}`);
+});

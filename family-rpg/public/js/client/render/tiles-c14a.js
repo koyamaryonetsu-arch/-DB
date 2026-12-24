@@ -21,7 +21,7 @@ const SN = ['#c4bcac', '#b3aa99', '#d6cfc0', '#9a9181', '#8a8274'];
 function road(p, v) { // 古い 石の 道（すきまに 草）
   fill(p, SN[3]); const r = R(v, 4), o = v % 2 ? 3 : 0; for (const [x, y, w, h] of [[0 - o, 0, 7, 5], [8 - o, 0, 8, 5], [17 - o, 0, 6, 5], [-4 + o, 6, 8, 4], [5 + o, 6, 6, 4], [12 + o, 6, 8, 4], [0 - o, 11, 8, 5], [9 - o, 11, 6, 5], [16 - o, 11, 5, 5]]) { const c = [SN[0], SN[1], SN[0], SN[2]][Math.floor(r() * 4)]; p.rect(x, y, w, h, c); p.hline(x, x + w - 1, y, mix(c, '#ffffff', 0.28)); p.hline(x + 1, x + w - 1, y + h - 1, shade(c, -0.12)); }
   for (const [x, y] of [[7, 3], [3, 10], [12, 5], [8, 13]]) if (r() < 0.55) { p.set(x, y, GR[1]); p.set(x, y - 1, GR[0]); } if (v === 2) { p.set(3, 2, SN[4]); p.set(4, 3, SN[4]); p.set(4, 4, SN[4]); } }
-function mistWall(p, v, f = 0, m = 0) { const top = m === 1; for (let y = 0; y < 16; y++) p.hline(0, 15, y, mix(top ? '#eef2fb' : '#cdd5e6', '#f6f9ff', top ? 0.5 : 1 - y / 15)); const r = R(v, 5); for (let i = 0; i < 6; i++) { const x = Math.floor(r() * 16) + (f % 2 ? 2 : 0), y = 2 + Math.floor(r() * 12), w = 3 + r() * 3, h = 1.6 + r() * 1.2; for (const o of [0, -16, 16]) { p.ellipse(x + o + 0.5, y + 1.5, w, h, top ? '#e4eaf6' : '#dbe2f0'); p.ellipse(x + o + 0.5, y + 0.5, w * 0.9, h, '#fbfcff'); } } }
+// 霧の 中の じめん（草が つづく だけ。霧は render/fog-sea.js が 上に かく）
 function mistThin(p, v, f = 0) { grass(p, v); for (let i = 0; i < p.px.length; i++) p.px[i] = mix(p.px[i], '#eef2fa', 0.42); const r = R(v, 6); for (let i = 0; i < 2; i++) { const x = Math.floor(r() * 14) + (f % 2 ? 2 : 0), y = 3 + Math.floor(r() * 10), c = '#dfe6f0'; for (const o of [0, -16]) { p.hline(x + o + 1, x + o + 5, y, c); p.hline(x + o, x + o + 7, y + 1, '#eaf0f8'); p.hline(x + o + 2, x + o + 6, y + 2, c); } } }
 const CL = ['#8b8d98', '#777984', '#a3a5b0', '#5f616c', '#bfc1ca'];
 function cliff(p, v, f, m = 0) { const r = R(v, 7); if (m === 1) { grass(p, v); return; } fill(p, CL[0]); for (let i = 0; i < 5; i++) { const x = Math.floor(r() * 12) - 1, y = Math.floor(r() * 12), w = 4 + Math.floor(r() * 5), h = 3 + Math.floor(r() * 3), c = i % 2 ? CL[1] : CL[0]; p.rect(x, y, w, h, c); p.hline(x, x + w - 1, y, CL[2]); p.set(x, y, CL[4]); p.hline(x, x + w - 1, y + h - 1, CL[3]); p.vline(x + w - 1, y + 1, y + h - 1, CL[3]); } p.hline(0, 15, 0, GR[1]); for (let x = 0; x < 16; x += 2) p.vline(x, 1, 1 + ((x * 7 + v) % 3), GR[x % 4 ? 0 : 1]); }
@@ -97,7 +97,7 @@ export const C14A_PROPS_KEEP = new Set(Object.keys(C14A_PROPS).map(Number));
 const flat = (id, ground) => (p, v) => { ground(p, v); const [w, h, fn] = C14A_PROPS[id], q = Object.create(Object.getPrototypeOf(p)); Object.assign(q, { w, h, px: new Array(w * h).fill(null), tg: null, tag: null }); fn(q); const k = Math.max(1, w / 16, h / 16); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const c = q.get(Math.floor(w / 2 + (x - 7.5) * k), Math.floor(h - 1 - (15 - y) * k)); if (c) p.set(x, y, c); } };
 
 export const C14A_PAINTERS = {
-  [T.C14A_MIST]: mistWall, [T.C14A_MIST_THIN]: mistThin, [T.C14A_GRASS]: grass, [T.C14A_TALLGRASS]: tall, [T.C14A_ROAD]: road, [T.C14A_FLOWER]: flower, [T.C14A_CLIFF]: cliff,
+  [T.C14A_MIST]: grass, [T.C14A_MIST_THIN]: mistThin, [T.C14A_GRASS]: grass, [T.C14A_TALLGRASS]: tall, [T.C14A_ROAD]: road, [T.C14A_FLOWER]: flower, [T.C14A_CLIFF]: cliff,
   [T.C14A_PAVE]: pave, [T.C14A_PAVE_MARK]: paveMark, [T.C14A_HOUSE]: (p, v, f, m) => (m === 1 ? (fill(p, TB[1]), p.rect(1, 1, 14, 14, TB[0])) : houseWall(p, v)), [T.C14A_HOUSE_WIN]: (p, v, f, m) => (m === 1 ? (fill(p, TB[1]), p.rect(1, 1, 14, 14, TB[0])) : houseWin(p, v)), [T.C14A_HOUSE_DOOR]: (p, v, f, m) => (m === 1 ? (fill(p, TB[1]), p.rect(1, 1, 14, 14, TB[0])) : houseDoor(p)), [T.C14A_WOOD]: wood,
   [T.C14A_TABLE_L]: (p, v, f, m) => table(p, v, f, m, -1), [T.C14A_TABLE]: (p, v, f, m) => table(p, v, f, m), [T.C14A_TABLE_R]: (p, v, f, m) => table(p, v, f, m, 1), [T.C14A_TABLE_WET]: (p, v, f, m) => table(p, 0, f, m, 0, wet), [T.C14A_TABLE_SHARE]: (p, v, f, m) => table(p, 0, f, m, 0, share),
   [T.C14A_BENCH]: bench, [T.C14A_CUPBOARD]: cup, [T.C14A_FLOWERBED]: flowerbed,
@@ -107,14 +107,14 @@ export const C14A_PAINTERS = {
   [T.C14A_MARKER]: flat(T.C14A_MARKER, grass), [T.C14A_PLATES]: flat(T.C14A_PLATES, pave), [T.C14A_WELL]: flat(T.C14A_WELL, pave), [T.C14A_LINE]: flat(T.C14A_LINE, grass), [T.C14A_CRATES]: flat(T.C14A_CRATES, storeFloor), [T.C14A_SACK]: flat(T.C14A_SACK, storeFloor), [T.C14A_BARREL]: flat(T.C14A_BARREL, storeFloor),
   ...Object.fromEntries(['PED', 'PED_WATER', 'PED_BREAD', 'PED_LAMP', 'PED_WIND'].map((n) => [T[`C14A_${n}`], flat(T[`C14A_${n}`], grass)])),
 };
-// 2コマの もの（霧・ぬれた お皿・湯気・月明かり）。台の ランプと 風車は たてた 絵なので 1コマ
-const ANIM = { [T.C14A_MIST]: 800, [T.C14A_MIST_THIN]: 900, [T.C14A_TABLE_WET]: 520, [T.C14A_TABLE_SHARE]: 480, [T.C14A_MOON]: 760, [T.C14A_PED_LAMP]: 400, [T.C14A_PED_WIND]: 400 };
+// 2コマの もの（うすい 霧・ぬれた お皿・湯気・月明かり）。台の ランプと 風車は たてた 絵なので 1コマ
+const ANIM = { [T.C14A_MIST_THIN]: 900, [T.C14A_TABLE_WET]: 520, [T.C14A_TABLE_SHARE]: 480, [T.C14A_MOON]: 760, [T.C14A_PED_LAMP]: 400, [T.C14A_PED_WIND]: 400 };
 export const C14A_FRAMES = Object.fromEntries(Object.keys(ANIM).map((id) => [id, 2]));
 export const C14A_SPEED = ANIM;
 
 // ───── 2.5D ─────
 export const C14A_FLOOR_H = {};
-const HI = { [T.C14A_MIST]: 1.3, [T.C14A_CLIFF]: 1.25, [T.C14A_HOUSE]: 1.25, [T.C14A_HOUSE_WIN]: 1.25, [T.C14A_HOUSE_DOOR]: 1.25, [T.C14A_TABLE_L]: 0.5, [T.C14A_TABLE]: 0.5, [T.C14A_TABLE_R]: 0.5, [T.C14A_TABLE_WET]: 0.5, [T.C14A_TABLE_SHARE]: 0.5, [T.C14A_BENCH]: 0.27, [T.C14A_CUPBOARD]: 1.15, [T.C14A_FLOWERBED]: 0.2, [T.C14A_BIG_NW]: 0.42, [T.C14A_BIG_NE]: 0.42, [T.C14A_BIG_SW]: 0.42, [T.C14A_BIG_SE]: 0.42, [T.C14A_STORE_WALL]: 1.6, [T.C14A_STORE_HOLE]: 1.6, [T.C14A_MOONWIN]: 1.6, [T.C14A_GATE]: 1.6, [T.C14A_CRATE]: 0.62, [T.C14A_BEAM]: 0.55, [T.C14A_SCALE]: 0.24, [T.C14A_SCALE_ON]: 0.24 };
+const HI = { [T.C14A_CLIFF]: 1.25, [T.C14A_HOUSE]: 1.25, [T.C14A_HOUSE_WIN]: 1.25, [T.C14A_HOUSE_DOOR]: 1.25, [T.C14A_TABLE_L]: 0.5, [T.C14A_TABLE]: 0.5, [T.C14A_TABLE_R]: 0.5, [T.C14A_TABLE_WET]: 0.5, [T.C14A_TABLE_SHARE]: 0.5, [T.C14A_BENCH]: 0.27, [T.C14A_CUPBOARD]: 1.15, [T.C14A_FLOWERBED]: 0.2, [T.C14A_BIG_NW]: 0.42, [T.C14A_BIG_NE]: 0.42, [T.C14A_BIG_SW]: 0.42, [T.C14A_BIG_SE]: 0.42, [T.C14A_STORE_WALL]: 1.6, [T.C14A_STORE_HOLE]: 1.6, [T.C14A_MOONWIN]: 1.6, [T.C14A_GATE]: 1.6, [T.C14A_CRATE]: 0.62, [T.C14A_BEAM]: 0.55, [T.C14A_SCALE]: 0.24, [T.C14A_SCALE_ON]: 0.24 };
 const PLAIN = { [T.C14A_HOUSE_WIN]: T.C14A_HOUSE, [T.C14A_HOUSE_DOOR]: T.C14A_HOUSE, [T.C14A_STORE_HOLE]: T.C14A_STORE_WALL, [T.C14A_MOONWIN]: T.C14A_STORE_WALL, [T.C14A_CUPBOARD]: T.C14A_CUPBOARD };
 export function c14aBlockSpec(id, v) {
   const h = HI[id];
