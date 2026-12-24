@@ -5,6 +5,7 @@
 // ・知らない 項目や 知らない 品物・職業・モンスターは けさずに とっておく（stash）。
 //   あとで その ゲームが 知っている ものに なったら もとに もどす
 // ・品物・職業・モンスター・マップの ID は けさない・なまえを かえない
+import { repairDish } from './dish.js';
 import { repairGearFx } from '../data/gear-fx.js';
 import { ITEMS, SLOTS } from '../data/items.js';
 import { JOBS } from '../data/jobs.js';
@@ -169,6 +170,8 @@ export function repairChar(c, id) {
   cleanQuick(c);
   // 第50回 N7: チャットの スタンプ（ない ことも ある。新しい 項目なので 版は 上げない。data/stamps.js）
   cleanStamps(c);
+  // 第147回: わが家の一品（決めた 人だけ。新しい 項目なので 版は 上げない。world/dish.js）
+  repairDish(c);
   // 第51回 B: 家族のけいじ板を さいごに 見た 時こく（ない ことも ある。新しい 項目なので 版は 上げない。world/family-board.js）
   cleanBoardSeen(c);
 

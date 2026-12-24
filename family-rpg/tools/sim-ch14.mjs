@@ -15,17 +15,22 @@ const { dualPlan } = await import('./sim-ch6.mjs');
 const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
 const { C14A_BATTLE, C14A_LV, C14A_LINE } = await import('../public/js/shared/maps/c14a-flags.js');
 const { C14B_BATTLE, C14B_LV } = await import('../public/js/shared/maps/c14b-flags.js');
+const { C14C_BATTLE, C14C_BOSS_LV } = await import('../public/js/shared/maps/c14c-flags.js');
+const { c14cState, body14c, needs14c } = await import('../public/js/shared/battle-c14c.js');
 const { c14bState, body14b, covering, toolNow, guarded14b, breakTarget, knowTarget14b } = await import('../public/js/shared/battle-c14b.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { c14aState, knowTarget, bodyOf, songNow, listenWarn, guardedNow } = await import('../public/js/shared/battle-c14a.js');
 
 // 決まった 戦いの id … rat 中ボス「大ネズミのガブロク」（Lv148）・piper ボス「笛吹きフエフキン」（Lv149）
 //   第2幕 … goose 中ボス「金の卵の大ガチョウ」（Lv150）・giant ボス「ドン・ガリガン」（Lv151）
+//   第3幕 … hw 水がめ・hb 荷車・hl ランプ・hf 風車の ほしがり（Lv152〜153）
 export const CH14B_KEYS = ['goose', 'giant'];
-export const CH14_IDS = { rat: C14A_BATTLE.rat, piper: C14A_BATTLE.piper, goose: C14B_BATTLE.goose, giant: C14B_BATTLE.giant };
+export const CH14C_KEYS = ['hw', 'hb', 'hl', 'hf'];
+export const CH14_IDS = { rat: C14A_BATTLE.rat, piper: C14A_BATTLE.piper, goose: C14B_BATTLE.goose, giant: C14B_BATTLE.giant, hw: C14C_BATTLE.water, hb: C14C_BATTLE.bread, hl: C14C_BATTLE.lamp, hf: C14C_BATTLE.wind };
 export const CH14A_LV = { rat: C14A_LV.rat, piper: C14A_LV.piper };
 export const CH14B_LV = { goose: C14B_LV.goose, giant: C14B_LV.giant };
-export const CH14_LV = { ...CH14A_LV, ...CH14B_LV };
+export const CH14C_LV = { hw: C14C_BOSS_LV.water, hb: C14C_BOSS_LV.bread, hl: C14C_BOSS_LV.lamp, hf: C14C_BOSS_LV.wind };
+export const CH14_LV = { ...CH14A_LV, ...CH14B_LV, ...CH14C_LV };
 export const CH14_KIT = {};
 for (const k of Object.keys(CH14_IDS)) CH14_KIT[k] = Object.fromEntries(Object.entries(S13.CH13_KIT.pocket).map(([job, kit]) => [job, [...kit]]));
 export const CH14_FLAGS = [...C14A_LINE, ...S13.CH13_FLAGS, 'c13_act1', 'c13_act2', 'c13_act3', 'c13_act4'];
@@ -49,6 +54,11 @@ export function ch14Run(boss, lv, mode, seed, opts = {}) {
 // 知って いる 人の 合体技: ガブロク … 子ネズミが いる 間は しない（いなければ 本体）／ フエフキン … 曲の 間は しない
 const act13 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  const sc = c14cState(b);
+  if (sc && !sc.won) {
+    const t = body14c(b);
+    return !needs14c(b, a) && t?.alive ? dualPlan(b, a, t.species, null) : false;
+  }
   const sb = c14bState(b);
   if (sb && !sb.won) {
     if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
@@ -93,8 +103,16 @@ STATS9_HOOKS.push((b) => {
   if (st.kind === 'goose') return { gLaid: st.laid, gBroke: st.broke, gHatch: st.hatched, gNoise: st.noises, gKept: st.kept, gHp: left };
   return { dTake: st.takes, dKept: st.hits ? st.kept / st.hits : 0, dCover: st.covers, dScold: st.scolds, dWait: st.waits, dHp: left };
 });
+NEED9_HOOKS.push((b, a) => !!c14cState(b) && !c14cState(b).won && needs14c(b, a));
+STATS9_HOOKS.push((b) => {
+  const st = c14cState(b);
+  if (!st) return {};
+  const body = body14c(b);
+  return { hAsk: st.asks, hOk: st.oks, hBad: st.bads, hHp: body ? Math.max(0, body.hp) / body.maxHp : 0 };
+});
 export function c14bText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
+  if (res.some((r) => r.hAsk !== undefined)) return `  前ぶれ${avg('hAsk').toFixed(1)} 返せた${avg('hOk').toFixed(1)} しくじった${avg('hBad').toFixed(1)} のこり${(avg('hHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.gLaid !== undefined)) return `  卵${avg('gLaid').toFixed(1)} わった${avg('gBroke').toFixed(1)} かえった${avg('gHatch').toFixed(1)} さわいだ${avg('gNoise').toFixed(1)} もらった${avg('gKept').toFixed(1)} のこり${(avg('gHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.dTake !== undefined)) return `  手に取った${avg('dTake').toFixed(1)} 守った${(avg('dKept') * 100).toFixed(0)}% 大皿${avg('dCover').toFixed(1)} しかられた${avg('dScold').toFixed(1)} 待てた${avg('dWait').toFixed(1)} のこり${(avg('dHp') * 100).toFixed(0)}%`;
   return '';

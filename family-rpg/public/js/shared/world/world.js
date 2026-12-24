@@ -2,6 +2,7 @@
 //
 // クライアントとは メッセージ（JSON）で やりとりする。
 // つなぎかたは なんでも よい（WebSocket でも ブラウザ内の ちょくせつ呼び出しでも）。
+import { dishMessage } from './dish.js'; // 第147回: わが家の一品
 import { vehicleSnap } from './vehicles.js';
 import { makeRng } from '../rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
@@ -392,6 +393,7 @@ export class GameWorld {
       case 'party': return this.onParty(s, msg);
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
+      case 'dish': return dishMessage(this, s, msg);
       case 'mission': return missionMessage(this, s, msg);
       case 'explored': return this.onExplored(s, msg);
       case 'warpTo': return this.onMenu(s, { t: 'menu', action: 'useItem', id: 'return_wing', place: msg.place });
@@ -435,7 +437,7 @@ export class GameWorld {
   charList() {
     return Object.values(this.data.characters)
       .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
-      .map((c) => ({ id: c.id, name: c.name, job: c.job, level: c.level, look: c.look, equip: c.equip, lookEquip: c.lookEquip, objective: c.objective }));
+      .map((c) => ({ id: c.id, name: c.name, job: c.job, level: c.level, look: c.look, equip: c.equip, lookEquip: c.lookEquip, objective: c.objective, ...(c.dish ? { dish: c.dish } : {}) }));
   }
 
   onCreateChar(s, msg) {

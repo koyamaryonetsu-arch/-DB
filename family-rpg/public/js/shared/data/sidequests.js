@@ -22,6 +22,7 @@ import { qvSubQuests } from './quests-v2.js';
 // 第143回: 天気の せりふ・天気を 当てる 人・雨の日の たのまれごと
 import { WX_SCRIPTS } from './weather-talk.js';
 import { WXQ, WXQ_SCRIPTS, wxSubQuests } from './weather-quest.js';
+import { DISH_SCRIPTS } from './dish-talk.js'; // 第147回: 祭りの 食卓の わが家の一品
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -468,7 +469,7 @@ QUEST_STORY_SCRIPTS.push(...FAMILY_STORY_SCRIPTS);
 // より道 2.0（quests-v2-scripts.js）
 Object.assign(QUEST_SCRIPTS, QV_SCRIPTS);
 QUEST_STORY_SCRIPTS.push(...QV_STORY_SCRIPTS);
-Object.assign(QUEST_SCRIPTS, WX_SCRIPTS, WXQ_SCRIPTS);
+Object.assign(QUEST_SCRIPTS, WX_SCRIPTS, WXQ_SCRIPTS, DISH_SCRIPTS);
 
 // 前から いる 人の ことばの 前に、たのまれごとの ことばを はさむ（null の ときは もとの まま）
 //   prepend … もとの だいほんの 前に たす（テツジイは そのあと「ふしぎなかじ屋」が 開く）

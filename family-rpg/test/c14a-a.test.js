@@ -151,7 +151,7 @@ test('名前の 約束: マップ・決まった 戦い・出現表・曲・宝�
   for (const [k, v] of Object.entries(T)) if (/^C14AX?_/.test(k)) assert.ok(C9A_PAINTERS[v] && TILE_INFO[v] && v >= 981 && v <= 1060, `タイルの 絵: ${k}`);
   const sprites = new Set(C14A_MAP_IDS.flatMap((id) => MAPS[id].npcs.map((n) => n.sprite)).concat(GIFT_NPCS14A.map((r) => r[3]), ['c14a_owan_warau', 'c14a_owan_odoroku', 'c14a_owan_face_warau', 'c14a_owan_face_sabishii', 'c14a_owan_face_odoroku']));
   const generic = new Set(['onsen_granny', 'boy', 'woman', 'oldman']);
-  for (const s of sprites) if (!s.startsWith('mon:')) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
+  for (const s of sprites) if (!/^(mon|dish):/.test(s)) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
   const ow = MAPS[C14A_MAP.town].npcById.c14a_owan;
   assert.ok(ow.noShadow === true && !ow.deco, '足もとに 影を かかない（話せる ように、deco には しない）');
   // 字の きまり・せりふ（1行 32字・2行 まで。ファイルの 中の せりふを 全部 見る）

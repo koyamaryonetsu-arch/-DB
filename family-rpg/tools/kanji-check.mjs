@@ -875,6 +875,7 @@ export function gameFiles() {
     'public/js/client/audio-c14a.js', 'public/js/client/sfx-c14a.js',
     // 第4部 F班: 第4部 第3章 第2幕の 曲と 場面の 音
     'public/js/client/audio-c14b.js', 'public/js/client/sfx-c14b.js',
+    'public/js/client/audio-c14c.js', 'public/js/client/audio-c14d.js',
     // 第101回 B班: 第3部 第3章 第1幕（魔物・星座のけもの・いかり船長・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c11a-names-b.js は A班が 消した）
     'public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js',
     'public/js/shared/data/encounters-c11a.js', 'public/js/shared/data/companions-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',
@@ -925,6 +926,8 @@ export function gameFiles() {
     'public/js/shared/battle-c13d.js', 'public/js/client/battle-c13d.js', 'public/js/client/render/c13d-art.js', 'public/js/client/render/c13d-bg.js', 'public/js/client/render/battlefx-c13d.js',
     // 第4部 第3章 第1幕 B班（魔物 6・大ネズミのガブロク・笛吹きフエフキン・店の ランク 18・ヒント・背景・技の 絵）
     'public/js/shared/data/monsters-c14b.js', 'public/js/shared/data/abilities-c14b.js', 'public/js/shared/data/encounters-c14b.js', 'public/js/shared/data/companions-c14b.js', 'public/js/shared/data/items-c14b.js', 'public/js/shared/data/boss-hints-c14b.js',
+    'public/js/shared/data/monsters-c14c.js', 'public/js/shared/data/abilities-c14c.js', 'public/js/shared/data/encounters-c14c.js', 'public/js/shared/data/companions-c14c.js', 'public/js/shared/data/boss-hints-c14c.js',
+    'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
     'public/js/shared/data/monsters-c14a.js', 'public/js/shared/data/abilities-c14a.js',
     'public/js/shared/data/encounters-c14a.js', 'public/js/shared/data/companions-c14a.js', 'public/js/shared/data/items-c14a.js', 'public/js/shared/data/boss-hints-c14a.js',

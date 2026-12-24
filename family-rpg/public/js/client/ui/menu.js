@@ -77,6 +77,7 @@ import { treasureRows, treasureDetail, openTreasureMap, drawTreasureDots, treasu
 import { eggRows, eggDetail, openEgg } from './eggs.js';
 import { rareNameHtml, rowIcon } from './rarity.js';
 // 第76回: もとの 強さ（きたえる 前）と 大きな くらべる まど
+import { dishBox } from './family-dish.js'; // 第147回: わが家の一品
 import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
@@ -1864,6 +1865,8 @@ export class FieldMenu {
     //   本当の 戦いと 大きく ちがうので 書かない
     const speedNote = el('div', { class: 'detail', text: '素早さが高い人から、先に動く\n強化の技がなければ、行動の回数はほとんど同じ（一番速い人でも、約7回に1回、1回多く動けるくらい）。ピオリムなどの効き目は約1.25倍' });
     box.append(speedNote);
+    const fd = dishBox(c, this.game); // 第147回: わが家の一品（決めた 人だけ。いちばん さいご）
+    if (fd) box.append(fd);
     // 第50回 C: コントローラーの 上下で 画面を スクロール
     return active ? this.readOnly(box) : box;
   }

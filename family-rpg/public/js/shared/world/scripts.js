@@ -523,6 +523,12 @@ export class ScriptRun {
           if (r2.aborted) return this.abort();
           break;
         }
+        // 第147回: わが家の一品を 決める（いっしょに いる 家族 ひとりずつの 画面。答えは world/dish.js の dishMessage）
+        case 'dish':
+          //   ['dish', 'new'] … まだ 決めて いない 人だけ（切れて やり直した 時に、決めた 人へ もう一度 聞かない）
+          for (const m of this.everyone) m.dishAsk = true;
+          this.batch.push(a[0] === 'new' ? ['dish', 'new'] : ['dish']);
+          break;
         case 'say':
         case 'fade': case 'flash': case 'shake': case 'night': case 'bgm': case 'sfx': case 'wait':
         case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'followSeats': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':
