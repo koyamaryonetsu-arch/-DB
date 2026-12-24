@@ -1,7 +1,7 @@
 // 第5部 第1章 第3幕の つなぎ（魔物・店・見た目の 品・負けた 時）を たしかめる（幕を 開けた 形。test/c15c-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
-import { place, stepOn, talkTo, fixedWorld } from './c9a-play.js';
+import { place, stepOn, talkTo, touch, fixedWorld } from './c9a-play.js';
 import { step, quiet } from './qb-helpers.js';
 import { C15C, C15C_LINE, C15C_MAP, C15C_TABLE, C15C_BATTLE } from '../public/js/shared/maps/c15c-flags.js';
 import { C15C_FUN, C15C_SHOP_ADD } from '../public/js/shared/data/items-c15c.js';
@@ -73,5 +73,11 @@ for (const [seed, lv, want] of [[15504, 1, 1], [15505, 'same', 0]]) {
     for (let i = 0; i < 300 && !c.flags[C15C.mid]; i++) { if (i % 30 === 0 && !bot.s.busy) await stepOn(bot, 40 + (i / 30) % 2, 27); await step(world, [bot]); await quiet(world, [bot]); }
     assert.ok(c.flags[C15C.mid], '止めずに 戦いへ すすむ'); assert.equal(said, want); assert.equal(!!c.flags[C15C_MARK.weak], !!want);
   }
+}
+// 滝の 裏の 水場: 入江の 手前で HPと MPが もどる
+{
+  const { world, bot, c } = await player(15506, 5); bot.s.repelUntil = world.now() + 1e9;
+  await place(bot, C15C_MAP.fall, 73, 8, 'up'); c.hp = 5; c.mp = 0; await touch(bot, { x: 73, y: 7 }, 0); await settle(world, bot, 10);
+  assert.ok(c.hp > 5 && c.mp > 0, `${c.hp} ${c.mp}`);
 }
 console.log('ok'); process.exit(0);
