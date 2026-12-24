@@ -28,6 +28,7 @@ function finish(g, k, dt, id) {
   const st = g.st; if ((st.full = (st.full || 0) - dt) > 0 || g.people.some((s) => !s.away && (s.busy || s.battleId))) return;
   st.full = 1500; const s = k.parts.includes(g.os) ? g.os : k.parts[0]; if (s) runScript(k.world, s, id);
 }
+const acting = (g) => g.people.some((s) => s.busy === 'script'); // 終わりの 場面の 間: 卵番などは 台本の 役者が 出る（2人に ならない ように、こちらは しまう）
 const BLANKET = {
   map: C17A_MAP.iron, perHud: true,
   want: (c) => !!c.flags?.[C17A.round] && !c.flags?.[C17A.blanket],
@@ -73,7 +74,8 @@ const BLANKET = {
     st.have.set(s.id, n - 1); this.cover(g, r, k); k.say('ふわり。毛布を、かけた！', 2200); return true;
   },
   objs(g) {
-    const st = g.st, out = st.r.map((r) => ({ id: `r${r.i}`, s: roboArt17(r.i, r.on ? '_b' : r.fol ? '_walk' : ''), x: r.x, y: r.y }));
+    const st = g.st, end = has(g, C17A_MARK.done) && acting(g), out = st.r.filter((r) => !end || r.on).map((r) => ({ id: `r${r.i}`, s: roboArt17(r.i, r.on ? '_b' : r.fol ? '_walk' : ''), x: r.x, y: r.y }));
+    if (end) return out;
     for (const s of g.people) if ((st.have.get(s.id) ?? 0) > 0) out.push({ id: `h${s.id}`, s: `c17x_hold${st.have.get(s.id)}`, x: s.x, y: s.y, z: 1.25, on: s.id });
     out.push(st.kp ? { id: 'kp', s: 'c17x_keeper', x: st.kp.x, y: st.kp.y, d: 'left' } : { id: 'kp', s: 'c17x_keeper_hold', x: P.land.x + 0.5, y: P.land.y + 0.5 }); // ふだんは 広場で 毛布を かかえて いる
     return out;
@@ -109,9 +111,9 @@ const TUCKIN = {
   },
   look: () => ({ x: ST.x, y: ST.y + 0.6 }),
   objs(g, k) {
-    const st = g.st, out = [{ id: 'kp', s: 'c17x_keeper_sleep', x: ST.x, y: ST.y }, { id: 'um', s: 'c17x_umb', x: TUCK17.umb[0], y: TUCK17.umb[1] }];
-    if (st.hold.length) out.push({ id: 'bl', s: 'c17x_blanket_open', x: ST.x, y: ST.y + 0.25, z: st.go ? 0.35 : 0.9 }); else out.push({ id: 'bl', s: 'c17x_fold', x: ST.x + 1.6, y: ST.y + 0.8 });
-    st.hold.slice(0, 4).forEach((id, i) => out.push({ id: `c${i}`, s: 'c17x_corner', x: ST.x + COR[i][0], y: ST.y + COR[i][1], z: 0.9 }));
+    const st = g.st, end = st.go && acting(g), out = end ? [] : [{ id: 'kp', s: 'c17x_keeper_sleep', x: ST.x, y: ST.y }, { id: 'um', s: 'c17x_umb', x: TUCK17.umb[0], y: TUCK17.umb[1] }];
+    if (end) { /* 毛布も 役者の 方で かける */ } else if (st.hold.length) out.push({ id: 'bl', s: 'c17x_blanket_open', x: ST.x, y: ST.y + 0.25, z: st.go ? 0.35 : 0.9 }); else out.push({ id: 'bl', s: 'c17x_fold', x: ST.x + 1.6, y: ST.y + 0.8 });
+    if (!end) st.hold.slice(0, 4).forEach((id, i) => out.push({ id: `c${i}`, s: 'c17x_corner', x: ST.x + COR[i][0], y: ST.y + COR[i][1], z: 0.9 }));
     const b = g.people.find((m) => buddyAt(k.world, m)); // 相棒は、反対の はし（1人の 時は くわえる）
     if (b) out.push({ id: `bd${b.id}`, s: `c15_buddy_${buddyAt(k.world, b)}`, x: TUCK17.buddy[0] + (st.hold.length ? 0 : 0.6), y: TUCK17.buddy[1], d: 'left' });
     return out;
