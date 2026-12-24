@@ -30,13 +30,12 @@ const scene = (world, c, id) => world.qvScenes?.get(`${c.id}:${id}`);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-test('下じき: 幕は 閉じて いる・名前の 約束・閉じて いる 間は 始まらない・目標の 文と 行き先と ひとこと', () => {
-  assert.equal(PART5_C15B_OPEN, false);
+test('下じき: 名前の 約束・旗と 道が 合う・閉じて いる 間は 始まらない・目標の 文と 行き先と ひとこと', () => {
   assert.deepEqual(C15B_LINE, ['c15b_start', 'c15b_view', 'c15b_herd', 'c15b_back', 'c15b_mid', 'c15b_boss', 'c15_act2']);
   const x = { flag: () => true, c: {} }, closed = c15bScripts(false, { c15a_deep: () => [['say', null, 'まだ']] });
   assert.deepEqual(closed.c15a_deep(x), [['say', null, 'まだ']]);
   for (const k of ['c15b_drum_event', 'c15b_look1_event', 'c15b_herd_event', 'c15b_wing_event', 'c15b_smoke_event']) assert.deepEqual(closed[k]({ ...x, flag: (f) => f !== C15B.act2 && f === C15B.start }), [], k);
-  assert.ok(!MAPS.c15a_grass.warps.some((w) => w.to.map === SEA), '北の 草は まだ 通れない');
+  assert.equal(MAPS.c15a_grass.warps.some((w) => w.to.map === SEA), PART5_C15B_OPEN, '北の 草は 旗が 開いた 時だけ 通れる');
   for (const t of C15B_OBJ_ALL) { assert.ok(CH15B_OBJECTIVE_TARGETS[t]?.length, t); assert.ok(Object.values(CH15B_OBJECTIVE_TALK[t]).every((s) => s.length >= 9), t); }
   assert.equal(objective15b(() => false), C15B_GO_OBJ);
 });

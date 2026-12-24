@@ -17,12 +17,11 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 const FILES = ['maps/c15c-flags', 'maps/c15c-names', 'maps/c15c', 'data/story-c15c', 'data/c15c-crew', 'world/qv-scenes-c15c', 'world/qv-scenes-c15c2', 'world/qv-scenes-c15c3', 'world/qv-scenes-c15c4', 'data/quests-c15c', 'data/quests-c15c-scripts', 'drum-talk'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-test('下じき: 幕は 閉じて いる・名前の 約束・目標の 文と 行き先と ひとこと', () => {
-  assert.equal(PART5_C15C_OPEN, false);
+test('下じき: 名前の 約束・旗と 道が 合う・目標の 文と 行き先と ひとこと', () => {
   assert.deepEqual(C15C_LINE, ['c15c_start', 'c15c_words', 'c15c_feast', 'c15c_jungle', 'c15c_sneak', 'c15c_mid', 'c15c_boss', 'c15_act3']);
   const x = { flag: (f) => f !== C15C.act3, c: {} }, shut = c15cScripts(false);
   for (const k of Object.keys(shut)) if (k !== 'c15c_plate_fall1') assert.deepEqual(shut[k](x), [], k);
-  assert.ok(!MAPS.c15b_nest.warps.some((w) => w.to.map === C15C_MAP.village), '北は まだ 通れない');
+  assert.equal(MAPS.c15b_nest.warps.some((w) => w.to.map === C15C_MAP.village), PART5_C15C_OPEN, '北は 旗が 開いた 時だけ 通れる');
   for (const t of C15C_OBJ_ALL) { assert.ok(CH15C_OBJECTIVE_TARGETS[t]?.length, t); assert.ok(Object.values(CH15C_OBJECTIVE_TALK[t]).every((s) => s.length >= 9), t); }
   assert.equal(objective15c(() => false), C15C_GO_OBJ);
 });

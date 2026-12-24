@@ -34,7 +34,7 @@ const FUN = {
   c15cf_zukin: { ...H(5, 2, 1), ...F, name: '葉のずきん', bonus: { def: 2, mp: 5 }, sell: 410, desc: '大きな葉っぱを重ねたずきん。じっとしていると、小さな虫が、とまりに来る。' },
   c15cf_acorn: { ...H(5, 2, 1), ...F, name: 'どんぐりぼうし', bonus: { hp: 9, def: 1 }, sell: 410, desc: 'どんぐりのかさそっくりの、丸いぼうし。大人が見ると、みんな、頭をなでたくなる。' },
   c15cf_drum: { ...S(5, 2, 1), ...F, name: 'ドンドコだいこ', bonus: { hp: 8 }, sell: 440, desc: '子ども用の、小さな太鼓。たてにもなるが、たたかれると、いい音がしてしまう。' },
-  c15cf_captain: { ...H(5, 2, 1), ...F, name: '船長のぼうし', bonus: { str: 2, agi: 4 }, sell: 430, desc: '魚のしるしと、大きな羽のついた、船長のぼうし。かぶると、わっはっはと笑いたくなる。' },
+  c15cf_captain: { ...H(5, 2, 1), ...F, name: '羽の船長ぼうし', bonus: { str: 2, agi: 4 }, sell: 430, desc: '魚のしるしと、大きな羽のついた、船長のぼうし。かぶると、わっはっはと笑いたくなる。' },
   c15cf_hook: { ...W('claw', 5, 2, 1), ...F, name: '釣り針の手', bonus: { agi: 3, def: 2 }, sell: 440, desc: '大きな釣り針の形の手袋。やわらかくできていて、安全。ただし、自分の服に、よく引っかかる。' },
   c15cf_clock: { ...X(5, 2), ...F, name: '大きな目覚まし時計', bonus: { agi: 5, hp: 6 }, sell: 420, desc: '首から下げる、大きな目覚まし時計。チクタク鳴ると、どこかで、だれかがおびえる。' },
 };
@@ -54,6 +54,6 @@ export const C15C_FUN = Object.keys(FUN);
 // 読みがな（あいうえお順の ならびかえ）
 export const C15C_ITEM_KANA = {
   c15cs_bat: 'たいこのばち', c15cs_claw: 'きのみわりのつめ', c15cs_fan: 'はなかさのおうぎ', c15cs_spear: 'つりばしのやり', c15cs_mail: 'きのかわのよろい', c15cs_robe: 'みつりんのろーぶ', c15cs_gi: 'たいこたたきのどうぎ', c15cs_neck: 'きのみのくびかざり',
-  c15cf_zukin: 'はのずきん', c15cf_acorn: 'どんぐりぼうし', c15cf_drum: 'どんどこだいこ', c15cf_captain: 'せんちょうのぼうし', c15cf_hook: 'つりばりのて', c15cf_clock: 'おおきなめざましどけい',
+  c15cf_zukin: 'はのずきん', c15cf_acorn: 'どんぐりぼうし', c15cf_drum: 'どんどこだいこ', c15cf_captain: 'はねのせんちょうぼうし', c15cf_hook: 'つりばりのて', c15cf_clock: 'おおきなめざましどけい',
   [GEAR_SCREW]: 'からくりのねじ', [BENT_HOOK]: 'まがったつりばり',
 };

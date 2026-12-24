@@ -18,14 +18,13 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 const FILES = ['maps/c15d-flags', 'maps/c15d-names', 'maps/c15d', 'data/story-c15d', 'data/c15d-crew', 'world/qv-scenes-c15d'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-test('下じき: 幕は 閉じて いる・名前の 約束・目標の 文と 行き先と ひとこと', () => {
-  assert.equal(PART5_C15D_OPEN, false);
+test('下じき: 名前の 約束・旗と 道が 合う・目標の 文と 行き先と ひとこと', () => {
   assert.deepEqual(C15D_LINE, ['c15d_start', 'c15d_hide', 'c15d_nest', 'c15d_egg', 'c15d_king', 'c15d_ride', 'c15_act4', 'c15_clear']);
   const x = { flag: (f) => f !== C15D.act4, c: {} }, shut = c15dScripts(false);
   for (const k of Object.keys(shut)) { if (k !== 'c15d_plate_hill1') assert.deepEqual(shut[k](x), [], k); assert.ok(SCRIPTS[k], k); }
-  assert.ok(!MAPS.c15b_sea.warps.some((w) => w.to.map === C15D_MAP.bone), '草の海の 東は まだ 通れない');
-  assert.ok(!MAPS[C15C_MAP.village].triggers.some((t) => /^c15d/.test(t.id)), '村の 話も まだ');
-  assert.ok(!Object.keys(SHOPS).includes(C15D_SHOP), '店は 一覧に 出ない');
+  assert.equal(MAPS.c15b_sea.warps.some((w) => w.to.map === C15D_MAP.bone), PART5_C15D_OPEN, '草の海の 東は 旗が 開いた 時だけ 通れる');
+  assert.equal(MAPS[C15C_MAP.village].triggers.some((t) => /^c15d/.test(t.id)), PART5_C15D_OPEN, '村の 話も');
+  assert.equal(Object.keys(SHOPS).includes(C15D_SHOP), PART5_C15D_OPEN, '店も');
   for (const t of C15D_OBJ_ALL) { assert.ok(CH15D_OBJECTIVE_TARGETS[t]?.length, t); assert.ok(Object.values(CH15D_OBJECTIVE_TALK[t]).every((s) => s.length >= 9), t); }
   assert.equal(objective15d(() => false), C15D_GO_OBJ); assert.equal(objective15d(() => true), C15D_END_OBJ);
   assert.deepEqual(Object.keys(TALK15D).sort(), Object.keys(C15C_FOLK).sort());

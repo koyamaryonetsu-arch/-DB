@@ -60,6 +60,7 @@ function screen() {
     assert.equal(p.running, false, `${what}: 場面が 終わる`);
     assert.ok(!body.querySelector('.talk-catcher') && !body.querySelector('.dialog') && !body.querySelector('.mon-pop') && !body.cls.has('talking'), `${what}: 窓も 板も ない`);
     assert.equal(ids.fx.kids.length, 0, `${what}: 上に かさねた 絵が ない`);
+    assert.ok(!body.querySelector('.land-ui'), `${what}: 名前の 立て札が のこらない`);
     assert.ok(!ids.curtain.cls.has('on'), `${what}: 暗い まま に ならない`);
     assert.equal(stack.length, 0, `${what}: ボタンを 横取り しない`);
     assert.ok([...field.actors.values()].every((a) => !a.moving) && !field.riding, `${what}: 動きかけの 人が いない`);
@@ -75,6 +76,7 @@ const OPS = {
   actor: A, move: ['move', 'a', [[5, 1], [5, 9, 2]]], face: ['face', 'a', 'up'], remove: ['remove', 'zz'], chapter: ['chapter', '第1章', '旅立ち'], roll: ['roll', { lines: [['t', 'あ']], end: '完' }],
   timeShift: ['timeShift', 'in', null, 'past'], teleport: ['teleport', 'overworld', 3, 4, 'up', [['s2', 3, 4, 1]]], objective: ['objective', 'つぎへ'], guestHide: ['guestHide', true], hideNpc: ['hideNpc', 'n1'],
   chestOpen: ['chestOpen'], showMon: ['showMon', 'jq_box'], monReady: ['monReady', 'pururin_tenshi', 1500], crest: ['crest'], dish: ['dish', 'new'], showEgg: ['showEgg', null], ui: ['ui', 'shop', {}], ride: ['ride', [[2, 2], [9, 9]]], hideMe: ['hideMe', true], stage: ['stage', 1, 1, 5, 5, 'jq_'], weather: ['weather', 'snow'],
+  nameLand: ['nameLand', 'beach', { who: 'ユウ' }], landShown: ['landShown', 'beach', '始まりの海岸', 'ユウ'], // 第150回
   c10Wide: ['c10Wide', false], look: ['look', 7, 8], followSeats: ['followSeats', [[4, 4, 'up'], [5, 4, 'up']]],
 };
 const msg = (steps, o = {}) => ({ runId: 'r1', steps, spectator: true, who: 'ユウ', ...o });

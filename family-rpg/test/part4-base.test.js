@@ -27,6 +27,7 @@ import { MONSTERS_C14C, C14C_MINIONS } from '../public/js/shared/data/monsters-c
 import { MONSTERS_C14D, C14D_MINIONS } from '../public/js/shared/data/monsters-c14d.js';
 import { PART4_C14D_OPEN } from '../public/js/shared/maps/c14d-flags.js'; // 第148回: 第4幕（開くまで 一覧に 出ない）
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
+import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
 import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -238,7 +239,7 @@ test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）�
 // ───────────── 店の ランク 17 ─────────────
 test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10 に まるめる（ガチャの 写し・鍛冶屋・物語の 店）', () => {
   assert.equal(C12A_SHOP_RANK, 17);
-  assert.equal(SHOP_RANK_TOP, PART5_C15A_OPEN ? 20 : 18, '第4部 第3章で もう 1段（第5部は 20）');
+  assert.equal(SHOP_RANK_TOP, PART5_C15D_OPEN ? 21 : PART5_C15A_OPEN ? 20 : 18, '第4部 第3章で もう 1段（第5部は 20・第4幕から 21）');
   assert.equal(C12A_SHOP_OPEN, C12A.start);
   assert.equal(STORY_SHOP_RANK_OPEN[17], 'c12a_start');
   assert.equal(STORY_SHOP_RANK_OPEN[18], 'c14a_start');
