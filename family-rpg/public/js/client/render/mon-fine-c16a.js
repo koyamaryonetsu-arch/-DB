@@ -19,11 +19,11 @@ export const flush = (K, x, y, w, h, k = 0.75, c = '#ff6a62') => { K.glow(x, y, 
 
 // ═════ ユゲマル ═════
 function steamy(cv, S) {
-  const dn = S.down, K = stand(cv, S, { go: 8, rot: 0.7 }), y = -29 - S.breath * 2 - S.wind * 4 + S.hit * 4 + dn * 9, sq = 1 + S.wind * 0.08 - S.hit * 0.05 + dn * 0.06 + S.breath * 0.014, B = K.sub(0, y, S.sway * 0.03 + dn * 0.08), w = S.sway * 2.4;
+  const dn = S.down, K = stand(cv, S, { go: 8, rot: 0.7 }), y = -29 - S.breath * 2 - S.wind * 4 + S.hit * 1.4 + dn * 6, sq = 1 + S.wind * 0.08 - S.hit * 0.05 + dn * 0.06 + S.breath * 0.014, B = K.sub(0, y, S.sway * 0.03 + dn * 0.08), w = S.sway * 2.4;
   // 頭の 上の 3本の 湯気（おんせんの 湯気）
   for (const [x, h, d] of [[-15, 17, -1], [15, 16, 1], [-1, 25, 1]]) wisp(B, x, -19, h * (1 - dn * 0.4), d, 4.4, STM, w, { root: true });
   // しっぽの ように うすれる 下の 湯気
-  for (const [x, yy, r, q] of [[16, 21, 5, 0], [23, 25, 3.4, 1], [-14, 22, 4.6, 0], [-20, 26.4, 2.8, 1]]) B.ball(x + w * (q ? 0.6 : 0.2), yy, r, r * 0.8, STM);
+  if (!dn) for (const [x, yy, r, q] of [[16, 21, 5, 0], [23, 25, 3.4, 1], [-14, 22, 4.6, 0], [-20, 26.4, 2.8, 1]]) B.ball(x + w * (q ? 0.6 : 0.2), yy, r, r * 0.8, STM);
   // もこもこの 丸い 体
   for (const [a, k] of [[-2.7, 9], [-2.1, 10], [-1.05, 10], [-0.45, 9.4], [0.1, 9], [0.62, 8.4], [2.5, 8.4], [3.05, 9]]) B.ball(Math.cos(a) * 20.4 * sq, Math.sin(a) * 17.4 / sq, k + S.breath * 0.4, k * 0.94, STM);
   const P = []; const N = 11; for (let i = 0; i < N * 6; i++) { const a = i / (N * 6) * TAU - 1.57, k = 1 + 0.03 * Math.abs(Math.sin(a * N / 2 + 0.4)) * 1.5; P.push([Math.cos(a) * 24 * sq * k, Math.sin(a) * 21.4 * k / sq]); }
@@ -41,7 +41,7 @@ const steamFx = (g, S) => { if (S.idle) for (const [x, p, r] of [[-26, 0, 2.6], 
 // ═════ ハンブンコ ═════ 正面むき。画面の 左 ＝ 夏毛（だいだい・みじかい）、右 ＝ 冬毛（青白・ふかふか）
 const SUM = so(['#a8401e', '#cc5a26', '#ea7a32', '#fa9a48', '#ffc078', '#ffe8bc'], '#5c2820'), WIN = so(['#7088c6', '#94aee0', '#b8d0f2', '#d8e8fb', '#f2f9ff', '#ffffff'], '#48588e'), SOCK = so(['#4a2a34', '#6a3c42', '#8e5650', '#b47c6c', '#d8ac98', '#f8e4d8'], '#2e1822'), WSOCK = so(['#4a5c9c', '#647cbc', '#8aa4dc', '#b4ccf4', '#dcecff', '#ffffff'], '#2c386c');
 function halffox(cv, S) {
-  const dn = S.down, K = stand(cv, S, { go: 6, rot: 0.5 }), by = -S.breath * 0.7 + S.wind * 3 + dn * 5, B = K.sub(0, by, 0), half = (K, id, l, m) => K.poly(l, m, { ol: 'none', clip: id, cast: false }, 0);
+  const dn = S.down, K = stand(cv, S, { go: 6, rot: 0.5 }), by = -S.breath * 0.7 + S.wind * 0.8 + dn * 0.8, B = K.sub(0, by, 0), half = (K, id, l, m) => K.poly(l, m, { ol: 'none', clip: id, cast: false }, 0);
   // しっぽ: 左は ほそい 夏の しっぽ、右は 大きな 冬の しっぽ（2本では なく、1本が まよって 右へ。先は 夏の 色）
   { const w = S.sway * 2.4, T = [[12, -11], [28, -14.6], [41, -23 + w * 0.3], [43, -39 + w], [35, -53 + w * 1.4]]; const id = K.tube(T, [7, 11, 14, 12.4, 4], WIN, { root: true }); for (const [x, y, a, r] of [[45, -11, 1.1, 5.4], [51, -17, 0.7, 5.6], [54, -28, 0.3, 5.6], [52, -39, 0, 5.2], [31, -30, -0.5, 4.4]]) { const Q = K.sub(x, y + w * 0.7, a); Q.lock([-3, 5], [0.4, 0], [1, -6], r, WIN); } K.poly([[20, -46 + w], [27, -40 + w], [32, -44 + w], [37, -38 + w], [42, -43 + w], [47, -38 + w], [58, -46 + w], [48, -68], [22, -66]], SUM, { ol: 'none', clip: id, cast: false }, 0); K.lock([37, -51 + w * 1.3], [33, -59 + w * 1.5], [26, -62 + w * 1.6], 4, SUM); }
   // 体（すわる）
@@ -52,7 +52,7 @@ function halffox(cv, S) {
   // 前足
   for (const d of [-1, 1]) { const u = d < 0 ? S.hit * 12 + S.wind * 7 : 0, m = d < 0 ? SUM : WIN, s = d < 0 ? SOCK : WSOCK, x = d * 7.6, r = d < 0 ? 4.6 : 5.6; B.tube([[x, -20], [x - (d < 0 ? S.hit * 6 : 0) + d * dn * 5, -9 - u * 0.6], [x - (d < 0 ? S.hit * 14 : 0) + d * dn * 9, -4 - by - u]], [r, r * 0.92, r * 0.9], m, { root: true, ol: 'soft' }); const p = [x - (d < 0 ? S.hit * 15 : 0) + d * dn * 9, -4.8 - by - u]; B.ball(p[0], p[1], r * 1.24, r * 0.84, s); for (const q of [-1.8, 1.8]) B.ink([[p[0] + q, p[1] + 0.6], [p[0] + q, p[1] + 2.8]], 2, LINE, 0); }
   // 頭
-  const H = B.sub(S.idle ? S.sway * 1.6 : 0, -51 + S.wind * 1.6 + dn * 13, S.idle ? S.sway * 0.05 : dn * 0.14);
+  const H = B.sub(S.idle ? S.sway * 1.6 : 0, -51 + S.wind * 4 + dn * 17, S.idle ? S.sway * 0.05 : dn * 0.14);
   // 耳
   for (const d of [-1, 1]) { const m = d < 0 ? SUM : WIN, e = H.sub(d * 13.6, -14, d * (0.34 + S.ear * 0.1 + S.hurt * 0.5 + dn * 0.5)), big = d < 0 ? 1.12 : 0.94; const o = e.poly([[-8.4, 6], [-6 * big, -9 * big], [d * 1.4, -20 * big], [7 * big, -8 * big], [8, 6]], m, { cast: false }, 3); void o; e.poly([[-4.4, 5], [-3.2, -6 * big], [d * 1, -14 * big], [3.8, -5 * big], [4.4, 5]], d < 0 ? so(['#8a3040', '#b04a50', '#d87068', '#f49a88', '#ffc4b0', '#fff0e6'], '#5a2030') : COLD, { ol: 'none', cast: false }, 3); if (d > 0) for (const q of [-2.4, 1, 4]) e.lock([q, 5], [q - 0.8, 0], [q - 2, -5], 1.8, WIN); else e.poly([[-3.4, -13.4], [d * 1.4, -20.6 * big], [4, -13]], SOCK, { ol: 'none', cast: false }, 0); }
   // ほっぺの 毛（右は ふかふか）
@@ -141,17 +141,17 @@ const dripFx = (g, S) => { for (const [x, p] of [[-31, 0], [30, 0.5]]) { const q
 // ═════ ユザメドリ ═════ 湯気に 乗って とぶ 白い 鳥。首に 手ぬぐい、くちばしの 先が 赤い。すぐ くしゃみ
 const BRD = so(['#8c9ccc', '#b0c0e4', '#d4e0f4', '#ecf4fd', '#fbfeff', '#ffffff'], '#4c5888'), TIP = so(['#3a68b4', '#5486cc', '#70a2e2', '#94c2f6', '#c0e2ff', '#ffffff'], '#28467c'), BEAK = so(['#b8641c', '#e08c2c', '#ffb444', '#ffd478', '#fff0b8', '#ffffff'], '#6a3414');
 function coldbird(cv, S) {
-  const dn = S.down, K = stand(cv, S, { go: 8, rot: 0.6 }), fl = S.idle ? S.flap : S.wind ? -1 : S.hit ? 1 : 0, y = -44 - S.breath * 1.6 + S.wind * -5 + S.hit * 4 + dn * 14, B = K.sub(0, y, S.wind * 0.16 - S.hit * 0.14 + dn * 0.1);
+  const dn = S.down, K = stand(cv, S, { go: 8, rot: 0.6 }), fl = S.idle ? S.flap : S.wind ? -1 : S.hit ? 1 : 0, y = -44 - S.breath * 1.6 + S.wind * -5 + S.hit * 4 + dn * 16, B = K.sub(0, y, S.wind * 0.16 - S.hit * 0.14 + dn * 0.1);
   // のっている 湯気
   if (!dn) wisp(K, 24, -8, 16, 1, 4.4, STM, S.sway * 2, { root: true }); for (const [x, yy, r] of [[-24, -8, 8], [24, -8, 9], [-10, -10, 10], [9, -10, 10.6], [-33, -5, 4.6], [35, -5, 5], [0, -8, 9]]) K.ball(x + S.sway * (x > 0 ? 1.4 : -1.4), yy, r, r * 0.74, STM);
   // つばさ・しっぽ
   const wing = (x, yy, a, k, bias) => { const W = B.sub(x, yy, a, k); for (const [ax, ay, bx, by, r] of [[17, -3, 36, 0, 4.8], [16, 0, 34, 7, 4.8], [13, 3, 29, 13, 4.6], [9, 5, 22, 17, 4.4]]) { W.tube([[ax * 0.5, ay * 0.5], [ax, ay], [bx, by]], [r, r * 1.1, r * 0.5], BRD, { bias }); W.tube([[ax + (bx - ax) * 0.56, ay + (by - ay) * 0.56], [bx, by]], [r * 0.8, r * 0.46], TIP, { ol: 'none', cast: false, clip: cv.cur }); } W.poly([[-6, 4], [-4, -6], [6, -9], [18, -7], [24, -3], [17, 3], [9, 8], [0, 9]], BRD, { bias }, 5); const c = cv.cur; for (const [q, z] of [[7, 0], [14, -2]]) W.crease([[q, z - 3], [q + 3, z], [q, z + 3]], 0.7, -0.18, [c]); };
-  const wa = dn ? 0.7 : -0.62 - fl * 0.5; wing(12, -10, wa - 0.34, 0.9, -0.12);
+  const wa = dn ? 0.3 : -0.62 - fl * 0.5; wing(12, -10, wa - 0.34, 0.9, -0.12);
   for (const [a, L] of [[0.1, 25], [-0.24, 24], [0.42, 22]]) { const T = B.sub(19, 9, a + S.sway * 0.05); T.tube([[0, 0], [L * 0.6, 0], [L, 0]], [5, 4.8, 2], BRD); T.tube([[L * 0.66, 0], [L, 0]], [4, 1.8], TIP, { ol: 'none', cast: false, clip: cv.cur }); }
   // 体（まんまる）
   const id = B.poly([[-23, 3], [-22, -10], [-15, -20], [-3, -23], [10, -19], [20, -8], [23, 4], [18, 16], [5, 21], [-10, 20], [-20, 13]], BRD, { sph: [-4, -4, 27, 26] }, 5);
   for (const [x, yy] of [[-6, 14.6], [1, 16.6], [8, 14.6], [-13, 16], [-1, 19]]) B.crease([[x - 2.6, yy - 1], [x, yy + 1.4], [x + 2.6, yy - 1]], 0.7, -0.14, [id]);
-  for (const x of [-5, 5]) { B.tube([[x, 19], [x + 1, 25]], 1.3, BEAK); for (const q of [-1, 0, 1]) B.tube([[x + 1, 25], [x + 1 + q * 3.4, 27.6]], 1.1, BEAK, { cast: false }); }
+  if (!dn) for (const x of [-5, 5]) { B.tube([[x, 19], [x + 1, 25]], 1.3, BEAK); for (const q of [-1, 0, 1]) B.tube([[x + 1, 25], [x + 1 + q * 3.4, 27.6]], 1.1, BEAK, { cast: false }); }
   // かんむりの 羽
   for (const [a, L] of [[-0.3, 13], [0.16, 15], [0.62, 12]]) { const T = B.sub(-3, -20, a + S.sway * 0.08 + S.wind * 0.4); T.poly([[-1.4, 3], [-2.4, -L * 0.4], [0.4, -L * 0.8], [5, -L * 1.06], [4, -L * 0.6], [2.4, -L * 0.2], [1.6, 3]], TIP, { cast: false }); }
   // 顔（左むき。目は 2つ 見える）。wind … は、は…／hit … くしゅん

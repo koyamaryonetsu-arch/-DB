@@ -12,7 +12,7 @@ const SOFT = so(['#f0983c', '#ffbc50', '#ffdc78', '#fff0a8', '#fffbe0', '#ffffff
 // とぐろの だんの 色（りんかくは どれも おなじ むらさき。色の さかいに 線が のこらない）
 const tint = (...c) => so([...c, c[4]], '#5c4e80'), BEL = tint('#c88c90', '#e2aca0', '#f4c8b4', '#fcdcc8', '#fff0e4'), BELH = tint('#c4502c', '#e47438', '#f89a4c', '#ffb870', '#ffdca8'), BELC = tint('#3c78c4', '#5c9ce0', '#84bef4', '#acd8fc', '#d6f0ff');
 const nobose = (v = '') => (cv, S) => {
-  const dn = S.down, calm = v === 'calm', hot = v === 'hot', cold = v === 'cold', K = stand(cv, S, { go: 10, rot: 0.4 }), br = S.breath, w = S.sway, puff = hot || cold ? 1 : 0, low = calm || dn, shiver = cold && S.idle ? (S.f % 2 ? 0.8 : -0.8) : 0, M = STM, B2 = hot ? BELH : cold ? BELC : BEL, HN = hot ? HOT : cold ? COLD : STC;
+  const dn = S.down, calm = v === 'calm', hot = v === 'hot', cold = v === 'cold', K = stand(cv, S, { go: 10, rot: 0, fall: 0 }), br = S.breath, w = S.sway, puff = hot || cold ? 1 : 0, low = calm || dn, shiver = cold && S.idle ? (S.f % 2 ? 0.8 : -0.8) : 0, M = STM, B2 = hot ? BELH : cold ? BELC : BEL, HN = hot ? HOT : cold ? COLD : STC;
   const hx = (low ? -40 : -34) - S.hit * 14 + S.wind * 12 + w * (v ? 1 : 3) + shiver, hy = (calm ? -72 : dn ? -34 : -108) + br * 1.6 + S.wind * -3 + S.hit * 16;
   // 体 ＝ 1本の 長い くだ。うしろ → 前 → 首の じゅんに かく。おなかは 色の おび、せなかは もこもこ
   const seg = (P, R, side, o = {}) => { const C = curve(P, 8), n = C.length - 1, rr = (i) => { const u = i / n * (R.length - 1), k = Math.min(R.length - 2, Math.floor(u)); return R[k] + (R[k + 1] - R[k]) * (u - k); }, nm = (i) => { const a = C[Math.max(0, i - 1)], b = C[Math.min(n, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / d, -(b[0] - a[0]) / d]; };
@@ -24,10 +24,10 @@ const nobose = (v = '') => (cv, S) => {
   const LO = hot ? tint('#b0787c', '#cc9488', '#e8b49c', '#f8cfb4', '#ffe8d2') : cold ? tint('#5a80c4', '#7ca4de', '#a0c8f2', '#c2e0fa', '#e0f2ff') : tint('#6c80bc', '#88a4d4', '#a8c8ea', '#c6e0f6', '#e2f2fe'), UP = hot ? tint('#bc8480', '#dca48e', '#f4c4a4', '#fddcbe', '#fff0da') : cold ? tint('#7890cc', '#98b4e4', '#bcd6f6', '#d8eafc', '#eef8ff') : tint('#a07cb0', '#c49cc4', '#e2bcd4', '#f4d4e2', '#fdeaf0');
   const shade = (x, y, a, b, k) => { K.glow(x, y, a, b, '#7466a8', k * 0.5); K.glow(x, y - 1, a * 0.94, b * 0.62, '#5c4e94', k * 0.5); };
   // しっぽ（先は 湯気に なって ほどける）
-  { const T = [[46, -20], [74, -19], [93, -34 + w], [90, -56 + w * 2], [76, -63 + w * 2.6]]; for (const [x, y, d, h] of [[75, -62, -1, 20], [81, -63, 1, 16]]) wisp(K, x, y + w * 2.4, h, d, 5, HN, w * 1.4, { root: true }); seg(T, [16, 14, 11.6, 8.4, 4], -1, { from: 6, step: 5, m: LO }); }
+  { const T = [[46, -22], [74, -21], [93, -34 + w], [90, -56 + w * 2], [76, -63 + w * 2.6]]; for (const [x, y, d, h] of [[75, -62, -1, 20], [81, -63, 1, 16]]) wisp(K, x, y + w * 2.4, h, d, 5, HN, w * 1.4, { root: true }); seg(T, [16, 14, 11.6, 8.4, 4], -1, { from: 12, step: 5, m: LO }); }
   // 下の だん（うしろ → 前）
   seg([[60, -34], [40, -48], [0, -52], [-40, -46], [-58, -32]], [15, 15, 15, 15, 15], -1, { bias: -0.2, from: 99, m: LO });
-  seg([[-46, -46], [-61, -36], [-55, -23], [-28, -17.6], [6, -17], [38, -17.6], [60, -24], [64, -37], [50, -46]], [12, 14.4, 15.4, 16, 16.2, 16, 15.4, 14, 12], 1, { from: 3, step: 4, to: 3, m: LO });
+  seg([[-46, -46], [-61, -36], [-55, -23], [-28, -19], [6, -18.6], [38, -19], [60, -24], [64, -37], [50, -46]], [12, 14.4, 15.4, 16, 16.2, 16, 15.4, 14, 12], 1, { from: 3, step: 4, to: 3, m: LO });
   shade(0, -28, 50, 10, 0.8);
   // 上の だんの うしろ・首・上の だんの 前
   const ty = dn ? 6 : 0;
@@ -67,7 +67,7 @@ const nobose = (v = '') => (cv, S) => {
   else for (const [x, y, a, b, d] of eyes) E(H, S, x, y, a, b, d, { iris: cold ? ['#1c3c7c', '#3c8ce0', '#c0f0ff'] : ['#6a1c30', '#e05a4a', '#ffd0a0'], lid: v ? 0.06 : 0.36, tilt: v ? 0.1 : -0.16, look: v ? [-0.2, -0.05] : [Math.sin(S.t * TAU) * 0.4, 0.1 + Math.cos(S.t * TAU) * 0.16] });
   if (!v || hot) for (const [x, y, d] of [[-15.6, -13.4, -1], [2.4, -14.6, 1]]) H.ink([[x - 4, y + (d < 0 ? 2 : -0.2)], [x, y - 0.4], [x + 4, y + (d < 0 ? -0.2 : 2)]], 4, '#b45a70');
   // 頭の 湯おけ
-  if (calm && !dn) { const O = H.sub(6, -21, 0.1 + w * 0.02); const o = O.poly([[-12, -9], [12, -9], [10.4, 2], [-10.4, 2]], WOOD, { cx: 0.5, cy: 0.5 }, 0); for (const x of [-6.4, -1.4, 3.6, 8]) O.crease([[x * 1.1, -9], [x * 0.92, 2]], 0.6, -0.22, [o]); O.poly([[-12.2, -5], [12.2, -5], [11.6, -2.4], [-11.6, -2.4]], HOOP, { cast: false }, 0); O.ball(0, -9, 12, 2.6, WOOD, { cast: false, bias: 0.12 }); O.ball(0, -8.8, 10, 1.7, BATH, { ol: 'none', cast: false }); }
+  if (calm) { const O = H.sub(6, -21, 0.1 + w * 0.02); const o = O.poly([[-12, -9], [12, -9], [10.4, 2], [-10.4, 2]], WOOD, { cx: 0.5, cy: 0.5 }, 0); for (const x of [-6.4, -1.4, 3.6, 8]) O.crease([[x * 1.1, -9], [x * 0.92, 2]], 0.6, -0.22, [o]); O.poly([[-12.2, -5], [12.2, -5], [11.6, -2.4], [-11.6, -2.4]], HOOP, { cast: false }, 0); O.ball(0, -9, 12, 2.6, WOOD, { cast: false, bias: 0.12 }); O.ball(0, -8.8, 10, 1.7, BATH, { ol: 'none', cast: false }); }
   // 足もと: もくもくの 湯気（~calm は ちょうどよい 湯）
   if (calm) { K.poly([[-95, -8], [-88, -14], [-60, -17 - br * 0.6], [-20, -15.6], [30, -17 + br * 0.6], [70, -15], [90, -12], [96, -7], [82, -3], [40, -1.4], [-40, -1.4], [-84, -3]], BATH, { cast: false, bias: 0.05 }, 5); for (const [p, q, y] of [[-70, -40, -10], [-22, 14, -8], [38, 70, -10], [-50, -30, -5.4], [20, 40, -5]]) K.ink([[p, y + br * 0.4], [(p + q) / 2, y - 1.6 + br * 0.4], [q, y + br * 0.4]], 3, '#f4fffa'); }
   const PF = calm ? [[-90, 6], [-79, 5], [92, 5.4], [83, 6.4], [-66, 3.4], [70, 3.6]] : [[-82, 7], [-24, 7], [32, 7.4], [90, 7], [-68, 12], [-46, 10], [-6, 9], [12, 7], [52, 10], [74, 12.4], [-57, 5], [-34, 5.4], [40, 5], [62, 5.4], [4, 4.4], [23, 6], [-15, 5.6]];
