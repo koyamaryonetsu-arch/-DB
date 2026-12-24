@@ -35,7 +35,7 @@ export const MONSTERS_C16D = {
     race: 'beast', size: 'm', hit: 'claw', region: 8,
     resist: el({ light: 0.7, bolt: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: act('m16d_ms_step', 'm16d_ms_trail'),
-    desc: 'だれかの足あとのうしろを、ぬき足でついてくる光るネズミ。ふり向くと、いないふりをする。しっぽは、かくせていない。雷がよく効く。',
+    desc: 'だれかの足跡のうしろを、ぬき足でついてくる光るネズミ。振り向くと、いないふりをする。しっぽは、かくせていない。雷がよく効く。',
   },
   c16d_shroom: {
     name: 'ボワット', lv: 167, hp: 6900, mp: 290, str: 900, def: 730, agi: 300, mag: 710, exp: 29200, gold: 5920,

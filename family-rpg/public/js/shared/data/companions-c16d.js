@@ -23,7 +23,7 @@ export const FRIENDS_C16D = {
   c16d_moleling: {
     rate: 1 / 14, mix: ['dragon'], names: ['モグピカ', 'はなまる', 'ポコタ', 'ほたろう'],
     growth: { hp: 1.35, mp: 0.8, str: 1.4, def: 1.35, agi: 0.75, mag: 0.6, heal: 0.6 },
-    learn: [[1, 'm_tackle'], [11, 'm16d_ml_pop'], [27, 'm_harden'], [40, 'm16d_ml_glow'], [62, 'chikaratame'], [81, 'gd_wall']],
+    learn: [[1, 'm_tackle'], [8, 'm16d_ml_pop'], [27, 'm_harden'], [40, 'm16d_ml_glow'], [62, 'chikaratame'], [81, 'gd_wall']],
     gear: { weapons: ['claw', 'bat'], armor: ['cloth', 'heavy'], shield: false, head: false },
     note: 'モグホタル。仲間になると、テントの下から、おはようを言いに来る。朝は、鼻のあかりを、少し弱くしてくれる。',
   },

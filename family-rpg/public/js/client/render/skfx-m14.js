@@ -36,7 +36,7 @@ export const M14 = {
     u(x, t, c) { bg(x, t, c); idle0(x, t, c, 'm14nezu'); },
     f(x, t, c) { const p = c.C, f = fin(t, c), A = from(c, 46, 64), u = seg(t, 160, c.hit), v = seg(t, c.hit + 380, c.hit + 620); for (let i = 0; i < 6; i++) { const at = 180 + i * (c.hit - 200) / 6, k = pop(t, at), q = (i + 0.5) / 6; if (t > at) P(x, 'm14ashi', lerp(A[0], p.x - 30, q), lerp(A[1] + 24, p.y + 14, q) + (i % 2) * 9, 18 * k, { a: f, r: 1.2 }); } const px = lerp(A[0], p.x - 26, Math.floor(u * 6) / 6 + easeOut((u * 6) % 1) / 6 - (u >= 1 ? 1 / 6 : 0)), py = lerp(A[1], p.y - 10, u), two = t > c.hit ? Math.abs(sin((t - c.hit) / 120)) * 14 * (t < c.hit + 380 ? 1 : 0) : 0; if (t > 160 && v < 1) (c.foe ? P(x, 'm14nezu', px + two, py, 54, { a: 1 - v }) : Q(x, c, 'm14nezu', px + two, py, 74, { t, a: 1 - v })); for (const h of [0, 190]) bits(x, t, 'm14ashi', c.hit + h, p.x, p.y - 6, 4, { r: 46, s: 14 }); impact(x, t, c, imp(c)); },
   }],
-  // 足あとが 道に なる
+  // 足跡が 道に なる
   m16d_ms_trail: ['glowtrail', 'green', { bg: 'm14ne', h: 640, len: 1500, i: 'feather', ic: '#a8ffdc', rise: 'star', rc: '#a8ffdc' }, {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); if (!c.foe) BR(x, c, 'm14nezu', lerp(40, 200, easeInOut(seg(t, 120, 1000))), 58 - Math.abs(sin(t / 130)) * 4, 70 * pop(t, 0), { t, a: fin(t, c) }); },
     f(x, t, c) { const f = fin(t, c), Y = footY(c); for (let i = 0; i < 8; i++) { const at = 160 + i * 90, px = 22 + i * 30, py = Y + 4 + (i % 2) * 11; if (t > at) { glow(x, px, py, 24 * Math.min(1, pop(t, at)), '#6cffd0', 0.45 * f); P(x, 'm14ashi', px, py, 23 * pop(t, at), { a: f, r: 1.3 }); } } heal(x, t, c); },
@@ -86,11 +86,11 @@ export const M14 = {
   // 色が 出る（ゆっくり 1回だけ）。赤 … 炎が ならぶ／ 青 … とげが ならぶ
   m16h_red: ['redhue', 'red', { bg: 'm14shin', h: 620, len: 1520 }, {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); },
-    f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 62), u = easeInOut(seg(t, 80, 760)); glow(x, cx, cy, 40 + 74 * u, '#ff5a3c', 0.55 * u * f); sprout(x, t, 'm12hono', 160, 9, cx, cy + 40, 210, 50, f); for (const s of [-1, 1]) P(x, 'bang', cx + s * 92, cy - 32, 30 * pop(t, 480), { a: f, c: '#ffd84a' }); },
+    f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 62), u = easeInOut(seg(t, 80, 760)); glow(x, cx, cy, 40 + 74 * u, '#ff5a3c', 0.55 * u * f); sprout(x, t, 'm12hono', 160, 9, cx, cy + 50, 214, 40, f); for (const s of [-1, 1]) P(x, 'bang', cx + s * 92, cy - 32, 30 * pop(t, 480), { a: f, c: '#ffd84a' }); },
   }],
   m16h_blue: ['bluehue', 'blue', { bg: 'm14shin', h: 620, len: 1520 }, {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.34); },
-    f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 62), u = easeInOut(seg(t, 80, 760)); glow(x, cx, cy, 40 + 74 * u, '#4a9cff', 0.55 * u * f); sprout(x, t, 'm14toge', 160, 9, cx, cy + 40, 210, 48, f); for (const s of [-1, 1]) P(x, 'bang', cx + s * 92, cy - 32, 30 * pop(t, 480), { a: f, c: '#ffd84a' }); },
+    f(x, t, c) { const f = fin(t, c), [cx, cy] = from(c, 128, 62), u = easeInOut(seg(t, 80, 760)); glow(x, cx, cy, 40 + 74 * u, '#4a9cff', 0.55 * u * f); sprout(x, t, 'm14toge', 160, 9, cx, cy + 50, 214, 42, f); for (const s of [-1, 1]) P(x, 'bang', cx + s * 92, cy - 32, 30 * pop(t, 480), { a: f, c: '#ffd84a' }); },
   }],
   // 色が あふれる（炎と とげが まるく 広がる）
   m16h_burst: ['huespill', 'purple', { bg: 'm14shin', h: 720, len: 1560, r: 34, bits: 'star', bc: '#ffe0f0' }, {
@@ -115,7 +115,7 @@ export const M14 = {
 // 主役（どの 魔物の・何が 見えるか）。鍵は 魔物の id（sp）
 const H = 'c16d_hiemoe';
 export const M14_STAR = {
-  m16d_ms_step: ['c16d_mouse', '全身（ぬき足）と、光る足あと'], m16d_ms_trail: ['c16d_mouse', '全身と、光る足あとの道'], m16d_sh_spore: ['c16d_shroom', '全身（ふくらむ）と、光る胞子'], m16d_sh_lamp: ['c16d_shroom', '全身と、小さなきのこ'],
+  m16d_ms_step: ['c16d_mouse', '全身（ぬき足）と、光る足跡'], m16d_ms_trail: ['c16d_mouse', '全身と、光る足跡の道'], m16d_sh_spore: ['c16d_shroom', '全身（ふくらむ）と、光る胞子'], m16d_sh_lamp: ['c16d_shroom', '全身と、小さなきのこ'],
   m16d_ml_pop: ['c16d_moleling', '全身（飛び出す）と、土'], m16d_ml_glow: ['c16d_moleling', '全身と、鼻の光'], m16d_jl_zap: ['c16d_jelly', '全身と、光る長い足'], m16d_jl_sway: ['c16d_jelly', '全身と、空気のあわ'],
   m16h_tail: [H, 'しっぽ'], m16h_wing: [H, '羽'], m16h_breath: [H, '炎と雪の息'], m16h_red: [H, 'ならんだ炎'], m16h_blue: [H, 'ならんだ氷のとげ'], m16h_burst: [H, '炎ととげ'], m16h_steam: [H, 'まるい湯気'], m16h_snow: [H, '雪玉'], m16h_stone: [H, '焼き石'],
 };

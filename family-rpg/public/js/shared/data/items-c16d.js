@@ -27,23 +27,23 @@ const SHOP = {
   c16ds_whip: { ...W('whip', 10, 0, WK), name: 'クラゲのムチ', price: 88600, bonus: { agi: 12, def: 5 }, fx: fx('el_light'), desc: '光るクラゲの足のような、ゆらゆらのムチ。ふらなくても、ゆれている。素早さと守りが少し上がり、光の技が少し強くなる。' },
   c16ds_dagger: { ...W('dagger', 10, 0, WK), name: 'ほたるのナイフ', price: 88200, bonus: { agi: 17 }, crit: 0.03, fx: fx('el_fire'), desc: '持つ所が、ほたるのように光るナイフ。かくれんぼには、向かない。素早さと会心が上がり、火の技が少し強くなる。' },
   c16ds_staff: { ...W('staff', 10, 0, 2.12), name: '森のあかりのつえ', price: 87200, bonus: { mag: 31, heal: 28 }, fx: fx('el_ice'), desc: '先に、小さな光るきのこが生えているつえ。食べては、いけない。魔力と回復の力が上がり、氷の技が少し強くなる。' },
-  c16ds_mail: { ...A('heavy', 10, 0, SK.lo), name: '光る森のよろい', price: 93200, bonus: { hp: 64, str: 5 }, resist: { light: 0.9 }, desc: '光るこけでおおわれたよろい。暗い道で、みんなの目じるしになる。HPと力が少し上がり、光に少し強くなる。' },
-  c16ds_gi: { ...A('gi', 10, 0, SK.mid), name: '暗い沢の道着', price: 90800, bonus: { agi: 18, str: 6 }, resist: { fire: 0.94, ice: 0.94 }, desc: '歩くと、すそに光る足あとのもようが出る道着。素早さと力が少し上がり、火と氷に、ほんの少し強くなる。' },
-  c16ds_shield: { ...S(10, 0, SK.mid), name: '二つの心ぞうのたて', price: 89000, bonus: { hp: 30, def: 5 }, resist: { fire: 0.94, ice: 0.94 }, desc: '赤と青の水晶が、とくん、とくんと光るたて。HPと守りが少し上がり、火と氷に、ほんの少し強くなる。' },
+  c16ds_mail: { ...A('heavy', 10, 0, SK.lo), name: '光る森のよろい', price: 93200, bonus: { hp: 64, str: 5 }, resist: { light: 0.9 }, desc: '光るこけでおおわれたよろい。暗い道で、みんなの目印になる。HPと力が少し上がり、光に少し強くなる。' },
+  c16ds_gi: { ...A('gi', 10, 0, SK.mid), name: '暗い沢の道着', price: 90800, bonus: { agi: 18, str: 6 }, resist: { fire: 0.94, ice: 0.94 }, desc: '歩くと、すそに光る足跡のもようが出る道着。素早さと力が少し上がり、火と氷に、ほんの少し強くなる。' },
+  c16ds_shield: { ...S(10, 0, SK.mid), name: '二つの心臓のたて', price: 89000, bonus: { hp: 30, def: 5 }, resist: { fire: 0.94, ice: 0.94 }, desc: '赤と青の水晶が、とくん、とくんと光るたて。HPと守りが少し上がり、火と氷に、ほんの少し強くなる。' },
   c16ds_helm: { ...H(true, 10, 0, SK.hi), def: 85, name: 'ほたる石のかぶと', price: 89600, bonus: { def: 7, mag: 11 }, resist: { light: 0.9 }, desc: 'ひたいの石が、ほたるのように光るかぶと。守りと魔力が少し上がり、光に少し強くなる。' }, // def は 85 まで（items-c16a.js の かぶとと 同じ わけ）
 };
 
 const F = { src: 'c16df', price: 0 };
 const FUN = {
   c16df_hiemoe: { ...X(5, 2), ...F, name: 'ヒエモエのぬいぐるみ', bonus: { hp: 6, mag: 5 }, sell: 460, desc: 'まるい竜のぬいぐるみ。おなかをさわると温かくて、背中をさわると冷たい。どちらを上にねるか、毎晩まよう。' },
-  c16df_kinoko: { ...H(false, 5, 2, 1), ...F, name: '光るきのこのぼうし', bonus: { mag: 6, hp: 4 }, sell: 440, desc: 'かぶると、頭がぼわっと光るぼうし。夜ふかしをすると、すぐに見つかる。' },
+  c16df_kinoko: { ...H(false, 5, 2, 1), ...F, name: '光るきのこのぼうし', bonus: { mag: 6, hp: 4 }, sell: 440, desc: 'かぶると、頭がぼわっと光るぼうし。夜更かしをすると、すぐに見つかる。' },
   c16df_bachi: { ...W('bat', 5, 2, 1), ...F, name: '山の太鼓のばち', bonus: { hp: 8, str: 4 }, sell: 450, desc: '山の心臓の太鼓を打った、大きなばち。ふると、「ドン、ドコ、ドン」と言いたくなる。' },
 };
 
 export const WARM_ICE = 'c16d_warm_ice', GLOW_MOSS = 'c16d_glow_moss';
 const MATS = {
   [GLOW_MOSS]: { name: '光るこけ', type: 'mat', price: 0, sell: 95, desc: '山の下の森の、ほんのり光るこけ。ポケットに入れると、ポケットが光る。鍛冶屋で、鍛えた装備のわくに入れられる。' },
-  [WARM_ICE]: { name: 'あったかい氷', type: 'mat', price: 0, sell: 580, desc: 'ヒエモエがくれた、とけない氷のかけら。まん中に、小さな火がいる。鍛冶屋で、鍛えた装備のわくに入れられる。' },
+  [WARM_ICE]: { name: 'あったかい氷', type: 'mat', price: 0, sell: 580, desc: 'ヒエモエがくれた、とけない氷のかけら。真ん中に、小さな火がいる。鍛冶屋で、鍛えた装備のわくに入れられる。' },
 };
 // 鍛冶屋の 効果: 光るこけ … 光の 技 ／ MPのいずみ（ふつうの 素材と おなじ 数）・あったかい氷 … MPアップ ／ 守り（1こ で 入れられて 値が 1 上がる）
 export const C16D_FX_MATS = { [GLOW_MOSS]: { weapon: 'el_light', armor: 'mpregen' }, [WARM_ICE]: { weapon: 'mana', armor: 'def', plus: 1, n: 1 } };

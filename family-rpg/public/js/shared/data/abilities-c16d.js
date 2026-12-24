@@ -15,12 +15,12 @@ export const C16D_ABILITIES = {
   m16d_ms_step: {
     name: 'ぬき足さし足', kana: 'ぬきあしさしあし', kind: 'monster', mp: 5, target: 'enemy',
     effect: { type: 'phys', mult: 0.76, hits: 2 }, cast: 'そろり…そろり…。{a}が、{t}のうしろに回って、ちょん、ちょん！', anim: 'slash_heavy',
-    desc: 'ぬき足でうしろに回って、1体に2回ダメージ。足あとが光るので、だいたい、ばれている。',
+    desc: 'ぬき足でうしろに回って、1体に2回ダメージ。足跡が光るので、だいたい、ばれている。',
   },
   m16d_ms_trail: {
-    name: '光る足あと', kana: 'ひかるあしあと', kind: 'monster', mp: 8, target: 'allies', role: 'sup',
-    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'agi', mult: 1.18, dur: 28 }, { type: 'buff', stat: 'atk', mult: 1.12, dur: 28 }] }, cast: '{a}が先に歩くと、足あとが、ぽっ、ぽっと光って、道になった！', anim: 'heal_dance',
-    desc: '光る足あとで道を教えて、味方みんなの素早さと力を上げる。先頭は、少しこわい。',
+    name: '光る足跡', kana: 'ひかるあしあと', kind: 'monster', mp: 8, target: 'allies', role: 'sup',
+    effect: { type: 'multi', parts: [{ type: 'buff', stat: 'agi', mult: 1.18, dur: 28 }, { type: 'buff', stat: 'atk', mult: 1.12, dur: 28 }] }, cast: '{a}が先に歩くと、足跡が、ぽっ、ぽっと光って、道になった！', anim: 'heal_dance',
+    desc: '光る足跡で道を教えて、味方みんなの素早さと力を上げる。先頭は、少しこわい。',
   },
   // ── ボワット ──
   m16d_sh_spore: {
@@ -57,7 +57,7 @@ export const C16D_ABILITIES = {
   },
 
   // ── ヒエモエ（燃える氷の 竜）──
-  m16h_tail: { name: 'びっくりしっぽ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.37 }, cast: 'びくっ！{a}が、自分の足音におどろいて、しっぽが、{t}に当たった！', anim: 'smash', desc: '自分の足音におどろいて、しっぽをふり回す。近くの1人に当たる。' },
+  m16h_tail: { name: 'びっくりしっぽ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.37 }, cast: 'びくっ！{a}が、自分の足音におどろいて、しっぽが、{t}に当たった！', anim: 'smash', desc: '自分の足音におどろいて、しっぽを振り回す。近くの1人に当たる。' },
   m16h_wing: { name: 'あわてた羽', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.27 }, cast: 'ばたばたばた！{a}が、飛び方が分からなくて、羽をばたつかせた！', anim: 'wind_petal', desc: 'まだ飛び方を知らない羽を、ばたばたさせる。全員に当たる。' },
   m16h_breath: { name: 'あつつめたい息', ...M, target: 'enemies', effect: { type: 'magic', base: [228, 250], thr: 99 }, cast: 'ふうううっ…！{a}が息をはいた！熱い！…いや、冷たい！…どっち！？', anim: 'void', desc: '熱いのに冷たい息。全員にダメージ。はいた本人も、首をかしげている。' },
   [HUE_RED]: me('赤い炎', 'c16dHue', '体が、赤い炎でいっぱいになる。冷たい物で落ち着く。'),
