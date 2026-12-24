@@ -107,6 +107,13 @@ test('王: 大口の 間だけ 骨を 立てられる。人数で 数が かわ�
   }
 });
 
+test('骨が 立った 時の 絵: 味方の 番でも 本当に 出る（第157回: 前は「骨を立てる」の 絵の まま だった）', () => {
+  const js = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
+  assert.match(js, /ALLY_FX_AS = new Set\(\[[^\]]*'m15k_prop'/);
+  assert.ok(js.includes('skDef(ALLY_FX_AS.has(ev.fxAs) ? ev.fxAs : ev.ability'));
+  assert.equal(skDef('m15k_prop')?.id, 'm15k_prop'); assert.notEqual(skDef(RAISE)?.id, 'm15k_prop');
+});
+
 test('王: HP 半分で ほえる → すぐ 相棒が ほえ返す（名前・倒れた 人も 起きる・王が 弱まる）。場面は とばない・動けない ようには しない', () => {
   const b = battle('king', { name: 'あいうえおかきくけこ' }), g = body15d(b), at = (k) => Math.round(g.maxHp * k);
   assert.equal(c15dDamage(b, b.allies[0], g, 9999999, {}, ev0()), g.hp - Math.ceil(g.maxHp * 0.4), 'とばない');

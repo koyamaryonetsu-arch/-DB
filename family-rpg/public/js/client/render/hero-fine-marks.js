@@ -20,6 +20,7 @@ export const MARKS = parse(`
 c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
 c16as_sword o=kotatani form=ken ax=-5 ay=5 hold=0.62
+c16bcs_sword o=yamayama form=ken ax=-5 ay=5 hold=0.62
 c15ds_sword o=tani form=taiken ax=-5 ay=5 hold=0.62
 c15bs_sword o=sougen form=blade ax=-5 ay=5 hold=0.62
 masamune sky spark | r88_kikuichi pur flower | r88_zansen gry bolt b=0 | r88_hyoma aqu flake | r88_iy_bakusaiga grn dragon | r88_yh_hiei blk eye b=0 | r88_yh_makoku red moon | r88_km_tsuba red flame b=#4a4456
@@ -72,6 +73,7 @@ r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red sku
 c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
 c16as_staff o=kotatani form=tsue ax=-5 ay=5 hold=0.58
+c16bcs_staff o=yamayama form=tsue ax=-5 ay=5 hold=0.58 | c16bf_match o=yamayama form=match ax=-5 ay=5 hold=0.56
 c15ds_staff o=tani form=fue ax=-5 ay=5 hold=0.58
 c15bs_staff o=sougen form=bouquet ax=-5 ay=5 hold=0.58
 c14bf_candy o=matsuri form=cotton c=#ffb8d8
@@ -182,6 +184,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
 c16as_shield o=kotatani form=yuyake
+c16bcs_shield o=yamayama form=tate | c16cf_sori o=yamayama form=sori
 c15ds_shield o=tani form=abara
 c15bs_shield o=sougen form=leafs
 c15cf_drum o=mitsurin form=taiko

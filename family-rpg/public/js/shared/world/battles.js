@@ -600,7 +600,7 @@ function finishBattle(world, ctx) {
       const myGold = pkG > 1 ? Math.round(gold * pkG) : gold;
       const lines = [];
       // 第148回: たおさない ボス（第4部 第3章）は「やっつけた」と 言わない
-      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d || q?.c15d || q?.c16a; });
+      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d || q?.c15d || q?.c16a || q?.c16bc; });
       lines.push(calm ? '戦いは、終わった。' : res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
       // 実際に 入る 数（Lv100 から 上は へる。gainExp の 前に きめる）
       const gotExp = expGain(c, myExp, catchLv);
