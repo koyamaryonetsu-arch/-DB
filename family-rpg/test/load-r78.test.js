@@ -11,7 +11,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stampImports, stampHtml, stampable } from '../server/stamp.js';
-import { createStatic, pickEncoding, fingerprint, IMMUTABLE, buildPack, listPackFiles, slimSource } from '../server/static.js';
+import { createStatic, pickEncoding, fingerprint, IMMUTABLE, buildPack, listPackFiles, slimSource, readNeed, PART_MAX, PART_SENDING } from '../server/static.js';
 import { contentHash } from '../server/stamp.js';
 import { kizunaBoot } from '../server/boot-loader.js';
 import vm from 'node:vm';
@@ -229,12 +229,23 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     assert.match(pk.headers['content-encoding'], /^(br|gzip)$/, 'br が まだ なら gzip');
     // 見はり: gzip の 時の 大きさ（br なら もっと 小さい）。第99回（第3部 第2章 第4幕）で 6.03MB に なったので 6MB → 7MB に 上げた（もとの 22.7MB）
     // 第126回 A班: 第4部 第2章 第3幕（風の国）で gzip の 時 7.01MB に なったので 7MB → 8MB に 上げた（br の 時は もっと 小さい）
-    assert.ok(pk.body.length < 8e6, `縮んだ パック ${pk.body.length}`);
+    // 第155回の あと: 第5部 第1章で gzip の 時 8.02MB に なったので 8MB → 9MB に 上げた。
+    //   更新の たびに 全部を 読みなおさない ように、変わった 分だけ 送る（pack-part.json。下の テスト）
+    assert.ok(pk.body.length < 9e6, `縮んだ パック ${pk.body.length}`);
     const p = JSON.parse(unzip(pk));
     assert.equal(p.v, v);
     assert.deepEqual(Object.keys(p.files), Object.keys(m.files));
     assert.equal(p.files['js/main.js'][1], readPub('js/main.js'));
     assert.equal((await raw(`${srv.base}/pack.json?v=${v}`, { ...br, 'If-None-Match': pk.headers.etag })).status, 304);
+    // 本物の 家族サーバーでも、要る 物だけ もらえる（印が こわれて いれば ことわる）
+    const rels = Object.keys(m.files);
+    const want = [rels[0], rels[700], rels.at(-1)];
+    const mark = loadSw({ fetchImpl: () => null }).t.needMark(rels, want);
+    assert.ok(mark.length < 1500, `印の 長さ ${mark.length}`);
+    const part = await raw(`${srv.base}/pack-part.json?v=${v}&need=${mark}`, br);
+    assert.equal(part.status, 200);
+    assert.deepEqual(JSON.parse(unzip(part)).files, Object.fromEntries(want.map((r) => [r, p.files[r]])));
+    assert.equal((await raw(`${srv.base}/pack-part.json?v=${v}&need=${mark}A`, br)).status, 400);
     // ちがう 版を たのむ → 今の 版の 目録（とっておかせない）。SW は v が ちがうので 使わない
     const manOld = await raw(`${srv.base}/pack-manifest.json?v=old1`, br);
     assert.equal(manOld.headers['cache-control'], 'no-cache');
@@ -269,7 +280,7 @@ function fakeCaches() {
 }
 
 // sw.js を にせの サービスワーカーの 中で 動かす
-function loadSw({ origin = 'https://kizuna.example.ts.net', fetchImpl, query = '', caches = fakeCaches() } = {}) {
+function loadSw({ origin = 'https://kizuna.example.ts.net', fetchImpl, query = '', caches = fakeCaches(), file = 'public/sw.js', fast = false } = {}) {
   const handlers = {};
   const sandbox = {
     self: {
@@ -280,13 +291,14 @@ function loadSw({ origin = 'https://kizuna.example.ts.net', fetchImpl, query = '
     },
     caches,
     crypto: webcrypto,
-    fetch: (r) => fetchImpl(r),
+    fetch: (r, o) => fetchImpl(r, o),
+    AbortController,
     // メモリの 中みを すてる タイマーで テストが 終わらなく ならない ように
-    setTimeout: (f, ms) => { const t = setTimeout(f, ms); t.unref?.(); return t; },
+    setTimeout: (f, ms) => { const t = setTimeout(f, fast ? ms / 100 : ms); if (!fast) t.unref?.(); return t; },
     clearTimeout, Response, URL, TextEncoder, TextDecoder,
   };
-  vm.runInNewContext(`${fs.readFileSync(path.join(ROOT, 'public', 'sw.js'), 'utf8')}
-;self.__t = { stampImports, sha, packTarget, unstamp, keepVersions, fromPack, prepare, pack, loadBundle };`, sandbox);
+  vm.runInNewContext(`${fs.readFileSync(path.join(ROOT, file), 'utf8')}
+;self.__t = { stampImports, sha, packTarget, unstamp, keepVersions, fromPack, prepare, pack, loadBundle, needMark: typeof needMark === 'function' ? needMark : null };`, sandbox);
   return { handlers, caches, t: sandbox.self.__t };
 }
 
@@ -429,15 +441,15 @@ test('sw.js: 初めは パック 1本 → 2回目は 通信なし → 更新の 
   assert.deepEqual(cur.calls, ['/js/main.js?v=zzz']);
 });
 
-test('sw.js: ハッシュが 合わない 中みは しまわない（ネットから 読む）・版の ちがう 目録は 使わない', async () => {
+test('sw.js: ハッシュが 合わない 中みが 1つでも あれば パックを 使わない（全部 ネットから 読む）・版の ちがう 目録は 使わない', async () => {
   const s = fakeServer(PUB, 'v1');
   s.pack.files['js/main.js'][1] += '// こわれた\n';
   const sw = loadSw({ fetchImpl: s.fetchImpl });
-  await (await sw.t.prepare('v1', () => {}))();
+  await assert.rejects(sw.t.prepare('v1', () => {}), /pack incomplete/);
   s.calls.length = 0;
-  const r = await sw.t.fromPack(at('js/main.js', 'v1'), 'js/main.js');
-  assert.equal(r.headers.get('X-Kizuna-Pack'), null);
-  assert.deepEqual(s.calls, ['/js/main.js?v=v1'], 'ネットから');
+  for (const rel of ['js/main.js', 'js/client/net.js']) assert.equal((await sw.t.fromPack(at(rel, 'v1'), rel)).headers.get('X-Kizuna-Pack'), null);
+  assert.deepEqual(s.calls, ['/js/main.js?v=v1', '/js/client/net.js?v=v1'], '全部 ネットから（新旧が まざらない）');
+  assert.ok(!(await (await sw.caches.open('kizuna-meta-v1')).keys()).some((k) => /\/m\/v1$/.test(k.url)), 'しまわない');
   // サーバーが もう 新しい 版（目録の v が ちがう）→ しっぱい（ページは ふつうに 読む）
   const s2 = fakeServer(PUB, 'v9');
   const sw2 = loadSw({ fetchImpl: s2.fetchImpl });
@@ -612,4 +624,272 @@ test('起動の しくみ: ?nopack・localStorage.kizuna_nopack で 止める。
   const k = runBoot({ register: () => Promise.resolve({ active: {}, installing: null, waiting: null }) });
   await tick(5);
   assert.equal(k.appended.length, 1);
+});
+
+// ───────────── 変わった ファイルだけを 1本で（pack-part.json） ─────────────
+// 小さな アプリ（120ファイル）を 2つの 版で 作り、本物の server/static.js と sw.js を つなぐ
+function partApp(changedCount) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-part-'));
+  const make = (name, mark) => {
+    const root = path.join(dir, name);
+    fs.mkdirSync(path.join(root, 'js'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'index.html'), 'x');
+    for (let i = 0; i < 120; i++) fs.writeFileSync(path.join(root, 'js', `f${i}.js`), `import './f${(i + 1) % 120}.js';\nexport const a${i} = '${i < changedCount ? mark : '同じ'}${'あ'.repeat(200)}${i}';\n`);
+    return root;
+  };
+  return { dir, a: make('a', '前'), b: make('b', '後') };
+}
+// 本物の static.js に つなぐ fetch（tap で こわす。part: false なら 前の 版の サーバー〈pack-part.json を 知らない〉）
+async function realServer(root, sha, { part = true, tap = null } = {}) {
+  const st = createStatic({ root, sha });
+  const calls = [];
+  const srv = http.createServer((req, res) => {
+    const [p, q = ''] = req.url.split('?');
+    if (p === '/pack-part.json' && part) return st.servePart(req, res, q);
+    if (p === '/pack.json' || p === '/pack-manifest.json') return st.servePack(req, res, p.slice(1), q);
+    const file = path.join(root, p);
+    return fs.stat(file, (e, s) => { if (e || !s.isFile()) { res.writeHead(404); res.end(); } else st.serve(req, res, file, s, q); });
+  });
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  const base = `http://127.0.0.1:${srv.address().port}`;
+  const fetchImpl = async (req, opts) => {
+    const u = new URL(req.url || req);
+    calls.push(u.pathname);
+    const go = () => fetch(base + u.pathname + u.search, opts);
+    return (tap && await tap(u, go, opts)) || go();
+  };
+  return { st, base, calls, fetchImpl, v: st.version(), close: () => { srv.closeAllConnections?.(); return new Promise((ok) => srv.close(ok)); } };
+}
+const relsOf = (root) => listPackFiles(root);
+async function allFrom(sw, root, v) {
+  for (const rel of relsOf(root)) {
+    const r = await sw.t.fromPack(at(rel, v), rel);
+    assert.equal(r.headers.get('X-Kizuna-Pack'), '1', rel);
+    assert.equal(await r.text(), stampImports(slimSource(root, rel), v), rel);
+  }
+}
+
+test('変わった 分だけ: 41こ いじょう 変わっても 全部は 読みなおさない・中みは 新しい 版で そろう・その分 小さい', async () => {
+  const app = partApp(50);
+  const s1 = await realServer(app.a, 'aaaaaaaaaaaa');
+  const s2 = await realServer(app.b, 'bbbbbbbbbbbb');
+  try {
+    let cur = s1;
+    const caches = fakeCaches();
+    const net = (r, o) => cur.fetchImpl(r, o);
+    await (await loadSw({ fetchImpl: net, caches }).t.prepare(s1.v, () => {}))();
+    assert.deepEqual(s1.calls, ['/pack-manifest.json', '/pack.json'], 'はじめては 全部');
+    cur = s2;
+    const sw = loadSw({ fetchImpl: net, caches });
+    const prog = [];
+    await (await sw.t.prepare(s2.v, (d, n) => prog.push(d / n)))();
+    assert.deepEqual(s2.calls, ['/pack-manifest.json', '/pack-part.json']);
+    assert.ok(prog.every((x) => x >= 0 && x <= 1) && prog.at(-1) === 1);
+    await allFrom(sw, app.b, s2.v);
+    // 印と 大きさ
+    const all = relsOf(app.b);
+    const need = all.filter((r) => slimSource(app.b, r) !== slimSource(app.a, r));
+    assert.equal(need.length, 50);
+    const mark = sw.t.needMark(all, need);
+    assert.deepEqual(readNeed(mark, all), need);
+    const got = await raw(`${s2.base}/pack-part.json?v=${s2.v}&need=${mark}`, { 'Accept-Encoding': 'gzip' });
+    const p = JSON.parse(unzip(got));
+    assert.deepEqual(Object.keys(p.files), need, '変わった 物だけ');
+    assert.equal(got.headers['cache-control'], 'no-store');
+    assert.equal(Number(got.headers['x-kizuna-size']), Buffer.byteLength(unzip(got)));
+    const full = await raw(`${s2.base}/pack.json?v=${s2.v}`, { 'Accept-Encoding': 'gzip' });
+    assert.ok(got.body.length < full.body.length * 0.6, `${got.body.length} / ${full.body.length}`);
+    // 開きなおし（SW は 動きなおし）: 通信なし
+    s2.calls.length = 0;
+    const again = loadSw({ fetchImpl: net, caches });
+    assert.equal(await again.t.prepare(s2.v, () => {}), null);
+    await allFrom(again, app.b, s2.v);
+    assert.deepEqual(s2.calls, []);
+  } finally {
+    await s1.close();
+    await s2.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
+});
+
+test('変わった 分だけ: 新しい sw.js と 古い サーバー・古い sw.js と 新しい サーバー、どちらでも そろう', async () => {
+  const app = partApp(50);
+  const s1 = await realServer(app.a, 'aaaaaaaaaaaa');
+  const old = await realServer(app.b, 'bbbbbbbbbbbb', { part: false }); // 前の 版に もどった 家族サーバー
+  const now = await realServer(app.b, 'bbbbbbbbbbbb');
+  try {
+    for (const [file, srv, want] of [
+      ['public/sw.js', old, ['/pack-manifest.json', '/pack-part.json', '/pack.json']],
+      ['test/fixtures/sw-2026-12-24.js', now, ['/pack-manifest.json', '/pack.json']],
+    ]) {
+      let cur = s1;
+      const caches = fakeCaches();
+      const net = (r, o) => cur.fetchImpl(r, o);
+      await (await loadSw({ fetchImpl: net, caches, file }).t.prepare(s1.v, () => {}))();
+      cur = srv;
+      srv.calls.length = 0;
+      const sw = loadSw({ fetchImpl: net, caches, file });
+      await (await sw.t.prepare(srv.v, () => {}))();
+      assert.deepEqual(srv.calls, want, file);
+      await allFrom(sw, app.b, srv.v);
+      // しまった 中みは、もう 片方の sw.js でも 読める（入れかわった 時・もどった 時）
+      const other = loadSw({ fetchImpl: net, caches, file: file === 'public/sw.js' ? 'test/fixtures/sw-2026-12-24.js' : 'public/sw.js' });
+      srv.calls.length = 0;
+      assert.equal(await other.t.prepare(srv.v, () => {}), null);
+      await allFrom(other, app.b, srv.v);
+      assert.deepEqual(srv.calls, []);
+    }
+  } finally {
+    for (const s of [s1, old, now]) await s.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
+});
+
+test('変わった 分だけ: 切れた・返事が ない・中みが ちがう・古い 版の 返事 → 全部の パックで そろう。それも だめなら 1つも 使わない', async () => {
+  const app = partApp(50);
+  const s1 = await realServer(app.a, 'aaaaaaaaaaaa');
+  const edit = (f) => async (go) => { const p = JSON.parse(await (await go()).text()); f(p); return new Response(JSON.stringify(p)); };
+  const bad = {
+    '半分で 切れた': async (go) => new Response((await (await go()).text()).slice(0, 5000)),
+    '読んで いる とちゅうで つなぎが 切れた': async (go) => { const t = await (await go()).text(); return new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(t.slice(0, 5000))); setTimeout(() => c.error(new TypeError('network')), 5); } })); },
+    '返事が ない': (go, o) => new Promise((ok, ng) => { o.signal.addEventListener('abort', () => ng(new Error('AbortError'))); }),
+    '中みが 1文字 ちがう': edit((p) => { p.files['js/f3.js'][1] += ' '; }),
+    '名札も 中みも ちがう': edit((p) => { p.files['js/f3.js'] = [contentHash(Buffer.from('alert(1)')), 'alert(1)']; }),
+    '1つ 足りない': edit((p) => { delete p.files['js/f3.js']; }),
+    'ほかの ファイルの 中み': edit((p) => { p.files['js/f3.js'] = p.files['js/f4.js']; }),
+    '中みが 文字で ない': edit((p) => { p.files['js/f3.js'][1] = { a: 1 }; }),
+    '古い 版の 返事': edit((p) => { p.v = 'aaaaaaaaaaaa'; }),
+    'エラーの ページ': async () => new Response('<html>502</html>', { status: 502 }),
+    '200 なのに HTML': async () => new Response('<html>hello</html>'),
+  };
+  try {
+    for (const [name, how] of Object.entries(bad)) {
+      for (const both of [false, true]) {
+        let prog = 0;
+        const said = []; // たのむ 前に ページへ 知らせた 数
+        const s2 = await realServer(app.b, 'bbbbbbbbbbbb', { tap: (u, go, o) => (u.pathname === '/pack-part.json' ? (said.push(prog), how(go, o)) : both && u.pathname === '/pack.json' ? new Response('{"v":"bb') : null) });
+        let cur = s1;
+        const caches = fakeCaches();
+        const net = (r, o) => cur.fetchImpl(r, o);
+        await (await loadSw({ fetchImpl: net, caches }).t.prepare(s1.v, () => {}))();
+        cur = s2;
+        const sw = loadSw({ fetchImpl: net, caches, fast: name === '返事が ない' });
+        if (!both) {
+          await (await sw.t.prepare(s2.v, () => { prog++; }))();
+          assert.deepEqual(s2.calls, ['/pack-manifest.json', '/pack-part.json', '/pack.json'], name);
+          assert.ok(said[0] > 0, 'たのむ 前に ページへ 知らせる（待ち時間を 数えなおす）');
+          await allFrom(sw, app.b, s2.v);
+        } else {
+          await assert.rejects(sw.t.prepare(s2.v, () => {}), name);
+          for (const rel of ['js/f1.js', 'js/f100.js']) {
+            const r = await sw.t.fromPack(at(rel, s2.v), rel);
+            assert.equal(r.headers.get('X-Kizuna-Pack'), null, `${name}: 今までの 読み方`);
+            assert.equal(await r.text(), stampImports(slimSource(app.b, rel), s2.v));
+          }
+          // 前の 版の まとめは のこる（次に また 変わった 分だけで すむ）
+          assert.ok((await (await caches.open('kizuna-files-v1')).keys()).some((k) => k.url.endsWith(`/b/${s1.v}`)));
+        }
+        await s2.close();
+      }
+    }
+  } finally {
+    await s1.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
+});
+
+test('変わった 分だけ（サーバー）: こわれた 印・長すぎる 印・ちがう 版は ことわる。一度に たくさん たのまれても 全部の パックは 返せる', async () => {
+  const app = partApp(50);
+  const s = await realServer(app.b, 'bbbbbbbbbbbb');
+  const all = relsOf(app.b);
+  const { t } = loadSw({ fetchImpl: s.fetchImpl });
+  const good = t.needMark(all, all.slice(3, 60));
+  const ask = (need, v = s.v, h = { 'Accept-Encoding': 'gzip, br' }) => raw(`${s.base}/pack-part.json?v=${v}&need=${need}`, h);
+  try {
+    assert.equal((await ask(good)).status, 200);
+    assert.equal((await ask(good)).headers['content-encoding'], 'br');
+    assert.equal(JSON.parse(unzip(await ask(good, s.v, {}))).v, s.v, 'ちぢめない 時も');
+    for (const [name, need, code] of [
+      ['ない', '', 400], ['短い', good.slice(1), 400], ['長い', `${good}A`, 400], ['とても 長い', 'A'.repeat(9000), 400],
+      ['知らない 文字', `*${good.slice(1)}`, 400], ['道の 名前', '..%2F..%2Fserver%2Fmain.js', 400], ['日本語', encodeURIComponent('あ'.repeat(good.length)), 400],
+      ['1つも ない', 'A'.repeat(good.length), 400], ['ほとんど 全部', t.needMark(all, all.slice(0, Math.floor(all.length * PART_MAX) + 1)), 413],
+    ]) assert.equal((await ask(need)).status, code, name);
+    assert.equal((await ask(good, 'aaaaaaaaaaaa')).status, 409);
+    assert.equal(readNeed('__', Array(11).fill('x')), null, '目録の 外を さす 印');
+    // いちどに 30とおり: 200 か 503 だけ・そのあと ふつうに もどる・覚えて おくのは 4つまで
+    const many = await Promise.all(Array.from({ length: 30 }, (_, i) => ask(t.needMark(all, all.slice(i, i + 45)))));
+    assert.ok(many.every((r) => r.status === 200 || r.status === 503) && many.some((r) => r.status === 200), many.map((r) => r.status).join());
+    assert.equal((await raw(`${s.base}/pack.json?v=${s.v}`, { 'Accept-Encoding': 'gzip' })).status, 200);
+    assert.equal((await ask(t.needMark(all, all.slice(0, 41)))).status, 200);
+    assert.ok(s.st.packFor(s.v).parts.size <= 4);
+  } finally {
+    await s.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
+});
+
+test('変わった 分だけ（サーバー）: 受けとらない 相手が 多くても、送りかけの 返事を ためすぎない。切れたら また 送れる', async () => {
+  const app = partApp(50);
+  // ソケットに たまりきらない 大きさに する（1つ 2MB くらい）
+  for (let i = 0; i < 50; i++) fs.writeFileSync(path.join(app.b, 'js', `f${i}.js`), `export const a${i} = '${String(i).repeat(200000)}';\n`);
+  const s = await realServer(app.b, 'bbbbbbbbbbbb');
+  const all = relsOf(app.b);
+  const { t } = loadSw({ fetchImpl: s.fetchImpl });
+  const big = all.filter((r) => /f\d\.js$|f[1-4]\d\.js$/.test(r));
+  const url = (i) => `/pack-part.json?v=${s.v}&need=${t.needMark(all, [...big, all.at(-1 - i)].filter((r, k, a) => a.indexOf(r) === k))}`;
+  const port = Number(new URL(s.base).port);
+  const socks = [];
+  try {
+    for (let i = 0; i < PART_SENDING; i++) {
+      await new Promise((ok, ng) => {
+        const c = net.connect(port, '127.0.0.1');
+        c.on('error', ng);
+        c.once('data', () => { c.pause(); ok(); }); // 頭だけ 受けとって 止まる
+        c.write(`GET ${url(i)} HTTP/1.1\r\nHost: x\r\n\r\n`);
+        socks.push(c);
+      });
+    }
+    assert.equal((await raw(s.base + url(20), { 'Accept-Encoding': 'br' })).status, 503, 'いっぱい → スマホは 全部の パックへ');
+    assert.equal((await raw(`${s.base}/pack.json?v=${s.v}`, { 'Accept-Encoding': 'gzip' })).status, 200);
+    for (const c of socks) c.destroy();
+    let st = 0;
+    for (let i = 0; i < 50 && st !== 200; i++) { await new Promise((r) => setTimeout(r, 50)); st = (await raw(s.base + url(20), { 'Accept-Encoding': 'br' })).status; }
+    assert.equal(st, 200, '切れたら また 送れる');
+    // ふつうに 受けとった 分は 数に のこらない（同じ つなぎを 使いつづけても）
+    const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
+    for (let i = 0; i < PART_SENDING * 2; i++) {
+      const code = await new Promise((ok, ng) => http.get(s.base + url(i % 3), { agent, headers: { 'Accept-Encoding': 'br' } }, (r) => { r.resume(); r.on('end', () => ok(r.statusCode)); }).on('error', ng));
+      assert.equal(code, 200);
+    }
+    agent.destroy();
+  } finally {
+    for (const c of socks) c.destroy();
+    await s.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
+});
+
+test('変わった 分だけ: 用意に 1分 いじょう かかっても、メモリの 中みを とちゅうで すてない', async () => {
+  const app = partApp(50);
+  const s1 = await realServer(app.a, 'aaaaaaaaaaaa');
+  // fast: 1分 → 0.6秒。目録から 1本が とどくまで 0.9秒
+  const s2 = await realServer(app.b, 'bbbbbbbbbbbb', { tap: async (u, go) => {
+    if (u.pathname !== '/pack-part.json') return null;
+    const t = await (await go()).text();
+    return new Response(new ReadableStream({ async start(c) { for (let i = 0; i < 30; i++) { c.enqueue(new TextEncoder().encode(i < 29 ? t[i] : t.slice(29))); await new Promise((r) => setTimeout(r, 30)); } c.close(); } }));
+  } });
+  try {
+    let cur = s1;
+    const caches = fakeCaches();
+    const net = (r, o) => cur.fetchImpl(r, o);
+    await (await loadSw({ fetchImpl: net, caches }).t.prepare(s1.v, () => {}))();
+    cur = s2;
+    const sw = loadSw({ fetchImpl: net, caches, fast: true });
+    await (await sw.t.prepare(s2.v, () => {}))();
+    assert.deepEqual(s2.calls, ['/pack-manifest.json', '/pack-part.json']);
+  } finally {
+    await s1.close();
+    await s2.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
 });
