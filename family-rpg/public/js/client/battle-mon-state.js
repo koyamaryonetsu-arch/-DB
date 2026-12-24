@@ -6,7 +6,7 @@ import { MONS, fineOf } from './render/mon-fine-cache.js';
 import { F } from './render/mon-fine.js';
 import { heroCanvas } from './render/hero.js';
 import { equipKey } from './render/chars.js';
-import { monsterCanvas } from './render/monsters.js';
+import { MONSTER_ART, monsterCanvas } from './render/monsters.js';
 import { makeCanvas } from './render/pixel.js';
 import { NOTE_COLORS } from '../shared/battle-c10d.js';
 import { battleArt } from './battle-gaia.js';
@@ -15,38 +15,42 @@ const GIGA_K = 1.8; // battle-c8c.js と おなじ
 const state14b = (c) => (c.shake14 ? 'shake' : c.cover14 ? 'sara' : c.tool14 || (c.egg14 === 1 ? 'crack' : ''));
 const state14d = (c) => (c.small14d ? 'small' : c.calm14d ? 'calm' : c.grow14d ? `grow${Math.min(2, c.grow14d)}` : '');
 const state15a = (c) => (c.c15aKind === 'twin' ? (c.dizzy15 ? 'dizzy' : c.up15 ? 'up' : '') : c.naked15 ? 'naked' : c.tight15 ? 'tight' : c.shell15 === 'mirror' ? 'mirror' : '');
-// いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null
-export function monState(c) {
-  if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return fineOf(sp) ? { sp, k: 1 } : null; }
-  if (c.mad12b && c.alive) { const sp = `${c.species}_mad`; return fineOf(sp) ? { sp, k: 1 } : null; }
+// いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null。has … その 名前の 絵が あるか（ふつうは こまかい 絵。formOf は これまでの 絵）
+export function monState(c, has = fineOf) {
+  if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return has(sp) ? { sp, k: 1 } : null; }
+  if (c.mad12b && c.alive) { const sp = `${c.species}_mad`; return has(sp) ? { sp, k: 1 } : null; }
   // 第4部 第3章 第1幕: 笛吹きフエフキンの 曲ごとの 構え「c14a_piper~march」・〜lull・〜dance
-  if (c.song14 && c.alive) { const sp = `${c.species}~${c.song14}`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (c.song14 && c.alive) { const sp = `${c.species}~${c.song14}`; return has(sp) ? { sp, k: 1 } : null; }
   // 第4部 第3章 第2幕: 大ガチョウの おしり「c14b_goose~shake」・ガリガンの 手の 物「c14b_giant~nabe」・〜saji・〜mame・大皿「〜sara」・かえりそうな 卵「c14b_egg~crack」
   const s14 = c.alive && state14b(c);
-  if (s14) { const sp = `${c.species}~${s14}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  if (s14) { const sp = `${c.species}~${s14}`; if (has(sp)) return { sp, k: 1 }; }
   // 第4部 第3章 第3幕: ほしがりの 弱った すがた「c14c_hw~weak」など（わくは ふだんと 同じ）
-  if (c.down14c) { const sp = `${c.species}~weak`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (c.down14c) { const sp = `${c.species}~weak`; return has(sp) ? { sp, k: 1 } : null; }
   // 第4部 第3章 第4幕: 大きなほしがり「c14d_big~grow1」・〜grow2・静まる「〜calm」・小さく なる「〜small」（わくは 同じ）
   const s14d = c.phase14d && state14d(c);
-  if (s14d) { const sp = `${c.species}~${s14d}`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (s14d) { const sp = `${c.species}~${s14d}`; return has(sp) ? { sp, k: 1 } : null; }
   // 第5部 第1章 第1幕: 大ガニ「c15a_twin~up」（はさみを ふり上げる）・「~dizzy」（twin2 も）・大ヤドカリ「c15a_hermit~mirror」・「~naked」・「~tight」（かがみの貝の 時に きゅうくつなら「~mirror」で 代わり）
   const s15 = c.alive && c.c15aKind && state15a(c);
-  if (s15) { const sp = `${c.species}~${s15 === 'tight' && c.shell15 === 'mirror' ? 'mirror' : s15}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  if (s15) { const sp = `${c.species}~${s15 === 'tight' && c.shell15 === 'mirror' ? 'mirror' : s15}`; if (has(sp)) return { sp, k: 1 }; }
   // 第5部 第1章 第2幕: オオツバサ「c15b_wing~dive」・「~tired」・ドスン「c15b_dosun~ball」・「~dizzy」・「~sleep」
   const s15b = c.c15bKind === 'wing' ? (c.up15b ? 'dive' : c.rest15b || c.down15b ? 'tired' : '') : c.c15bKind ? (c.down15b ? 'sleep' : c.ball15b ? 'ball' : c.rest15b ? 'dizzy' : '') : '';
-  if (s15b) { const sp = `${c.species}~${s15b}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  if (s15b) { const sp = `${c.species}~${s15b}`; if (has(sp)) return { sp, k: 1 }; }
   // 第5部 第1章 第3幕: からくりおり「c15c_cage~open」・「~full」・船長「c15c_captain~barrel」・「~tick」・「~tangle」・「~run」（battle-c15c.js の c15cPub）
   const s15c = c.c15cKind15 === 'cage' ? (c.open15c ? 'open' : c.full15c ? 'full' : '') : c.c15cKind15 ? (c.down15c ? 'run' : c.rest15c ? 'tangle' : c.tick15c ? 'tick' : c.barrel15c?.length ? 'barrel' : '') : '';
-  if (s15c || c.c15cKind15 === 'cage') { const sp = s15c ? `${c.species}~${s15c}` : c.species; if (fineOf(sp)) return { sp, k: c.c15cKind15 === 'cage' ? 1.5 : 1 }; } // おりは 人が 入る 大きさ
+  if (s15c || c.c15cKind15 === 'cage') { const sp = s15c ? `${c.species}~${s15c}` : c.species; if (has(sp)) return { sp, k: c.c15cKind15 === 'cage' ? 1.5 : 1 }; } // おりは 人が 入る 大きさ
   // 第5部 第1章 第4幕: カゲバシリの長「c15d_pack~call」・「~bow」・大あごの王「c15d_king~open」・「~bone」・「~roar」・「~kneel」（battle-c15d.js の c15dPub）
   const s15d = c.c15dKind15 === 'pack' ? (c.down15d ? 'bow' : c.circle15d ? 'call' : '') : c.c15dKind15 ? (c.down15d ? 'kneel' : c.roar15d ? 'roar' : c.open15d ? 'open' : c.rest15d ? 'bone' : '') : '';
-  if (s15d) { const sp = `${c.species}~${s15d}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  if (s15d) { const sp = `${c.species}~${s15d}`; if (has(sp)) return { sp, k: 1 }; }
   // 第5部 第2章 第1幕: ノボセ「c16a_nobose~hot」・「~cold」・「~calm」（battle-c16a.js の c16aPub）
   const s16a = c.c16aKind ? (c.heat16a || (c.rest16a || c.down16a ? 'calm' : '')) : '';
-  if (s16a) { const sp = `${c.species}~${s16a}`; if (fineOf(sp)) return { sp, k: 1 }; }
-  if (c.giga && fineOf(c.species)) return { sp: c.species, k: GIGA_K };
+  if (s16a) { const sp = `${c.species}~${s16a}`; if (has(sp)) return { sp, k: 1 }; }
+  if (c.giga && has(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }
+// 第156回: こまかい 絵を 出さない・とちゅうで やめた 機械でも 出す「かわった 姿」の 名前（これまでの 絵が ある 物だけ）。ふだんの 姿・絵が ない 時は ''
+const oldArt = (n) => Object.hasOwn(MONSTER_ART, n);
+export const formK = (c) => monState(c, oldArt)?.k || 1; // その時の 大きさ（人が 入る おり など）
+export const formOf = (c) => { const sp = monState(c, oldArt)?.sp; return sp && sp !== battleArt(c.species) ? sp : ''; };
 // 先に たのむ 絵の 名前。人の 絵に なる 敵（鏡のうつし身）は なし
 export const monNames = (list) => list.filter((c) => !c.mirror && !(c.person && c.look)).map((c) => monState(c)?.sp || battleArt(c.species));
 const NEXT_14B = { goose: ['c14b_goose~shake', 'c14b_egg', 'c14b_egg~crack', 'c14b_gosling'], giant: ['nabe', 'saji', 'mame', 'sara'].map((k) => `c14b_giant~${k}`) };

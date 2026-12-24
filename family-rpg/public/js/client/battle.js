@@ -158,7 +158,7 @@ import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temp
 import { towerDraw, TOWER_SFX } from './battle-ch5.js';
 // 第5章 Step 4 の ガイアイーター（部位の え・音。battle-gaia.js）
 import { battleArt, GAIA_SFX } from './battle-gaia.js';
-import { monState, monNames, monNext } from './battle-mon-state.js';
+import { formK, formOf, monState, monNames, monNext } from './battle-mon-state.js';
 // 第5章 Step 5 の ノクトの影（まねた 人の 影を かさねた え。battle-nocto.js）
 import { noctoSprite, NOCTO_SFX } from './battle-nocto.js';
 // 第5章 Step 6・7 の ノクト（1回目）と 大地の神殿の 魔物（音・コマンド「手をのばす」。battle-earth.js）
@@ -2439,7 +2439,16 @@ export class BattleScene {
 
   // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
   oldSprite(c, frame) {
-    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : (c.c16aKind && monState(c)?.sp) || battleArt(c.species); // ノボセの 熱い・冷たい・いい湯かげん（第156回）も。 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
+    // 第156回: こまかい 絵を 出さない 機械でも、かわった 姿（曲の 構え・持って いる 物・大きく なった など）の 絵を 出す。かけない 時は 下の ふだんの 絵
+    const form = this.monOn ? '' : formOf(c);
+    if (form && !this.badForm?.has(form)) {
+      try {
+        if (monsterDrawn(form, frame)) return monsterCanvas(form, frame);
+        if (!this.drewOld) { const img = monsterCanvas(form, frame); this.drewOld = true; return img; }
+        if (monsterDrawn(form, 1 - frame)) return monsterCanvas(form, 1 - frame);
+      } catch { (this.badForm ||= new Set()).add(form); }
+    }
+    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : battleArt(c.species); // 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
     // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
     if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
     if (monsterDrawn(sp, frame)) return monsterCanvas(sp, frame);
@@ -2457,15 +2466,18 @@ export class BattleScene {
       const frame0 = Math.floor(this.time / 420 + (c.slot || 0)) % 2;
       // 鏡のうつし身（パーティーの 人の 絵）・水のろう（中の 人）は battle-temple.js
       // 絵が かわって いる 魔物（まくの 色・おこった・デカ〜）の こまかい 絵（battle-mon-state.js）。まだの 間は ふだんの こまかい 絵
-      const st = this.monOn || (c.c16aKind && this.monAll) ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
+      const st = this.monOn ? monState(c) : null, f1 = st && monFrameAt(c, this.time), big = st && this.monAll && (MONS.battle(st.sp, f1) || MONS.battle(battleArt(c.species), f1));
       if (big) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: big, iw: w0 * st.k, ih: h0 * st.k, over: MONS.over(st.sp) }; }
       if (st && !this.monAll && this.time < 700) { const [w0, h0] = monsterBox(battleArt(c.species)); return { c, img: null, iw: w0 * st.k, ih: h0 * st.k, over: null }; }
       const own = templeSprite(c, frame0, this.time) || noctoSprite(c, frame0) || tokei6Sprite(c) || c7iSprite(c, frame0);
       if (own?.fineAs) { const [w0, h0] = monsterBox(own.fineAs); return { c, img: own, iw: w0, ih: h0, over: MONS.over(own.fineAs) }; }
       if (own) return { c, img: own, iw: own.width / (own.res || 1), ih: own.height / (own.res || 1), over: null };
-      const sp = battleArt(c.species), [iw, ih] = monsterBox(sp);
+      const sp = battleArt(c.species), k1 = this.monOn ? 1 : formK(c), [iw, ih] = monsterBox(sp).map((v) => v * k1);
       // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）
-      const fine = this.monAll || (this.monOn && !c.oldPic) ? MONS.battle(sp, monFrameAt(c, this.time)) : null;
+      // 第156回: とちゅうで こまかい 絵を やめた 機械（monAll の まま）でも、かわった 姿を 出す。まだの 間は ふだんの 姿・かけなかった 時は これまでの 絵の 姿
+      const form = this.monAll && !this.monOn ? formOf(c) : '', f2 = form && MONS.has(form) ? MONS.battle(form, monFrameAt(c, this.time)) : null;
+      if (f2) return { c, img: f2, iw, ih, over: MONS.over(form) };
+      const fine = !(form && MONS.ready(form)) && (this.monAll || (this.monOn && !c.oldPic)) ? MONS.battle(sp, monFrameAt(c, this.time)) : null;
       if (fine) return { c, img: fine, iw, ih, over: MONS.over(sp) };
       const img = this.oldSprite(c, frame0);
       if (img) c.oldPic = true;

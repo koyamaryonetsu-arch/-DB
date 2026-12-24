@@ -574,7 +574,7 @@ export function c14dScripts(open, OLD = {}) {
   const fest = (x) => open && x.flag(C14D_MARK.fest);
   SEATS_AT.forEach((id, i) => { out[id] = (x) => (fest(x) ? tableTalk(id === 'c14a_wet' ? 'yours' : `table${(i % 4) + 1}`) : old(id, x)); });
   out.c14a_big = (x) => { const st = old('c14a_big', x); return fest(x) ? [...N('大皿だ。取っても取っても、だれかが足していく。\n時の砂時計が、小さく鳴った。'), ...(st[0]?.[0] === 'say' ? st.slice(1) : st)] : st; };
-  for (const id of WRAPPED) if (OLD[id]) for (const p of ['split', 'splitIf', 'storyIf', 'sameMap']) if (OLD[id][p] !== undefined) out[id][p] = OLD[id][p];
+  for (const id of WRAPPED) if (OLD[id]) for (const p of ['split', 'splitIf', 'storyIf', 'sameMap', 'sideWrapped']) if (OLD[id][p] !== undefined) out[id][p] = OLD[id][p];
   // 招待状は 手分けして 配れる（もとが 物語の 台本の 人でも、リーダーが そばに いなくて よい）
   for (const id of Object.keys(GUEST_WRAP)) { const was = out[id].splitIf; out[id].splitIf = (x) => (open && x.flag(C14D.start)) || !!was?.(x); }
   // 物語の 場面は、その 場に いる 家族みんなで（リーダーが べつの 所に いても 進む）
