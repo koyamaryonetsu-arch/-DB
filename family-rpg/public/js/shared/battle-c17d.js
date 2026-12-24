@@ -14,6 +14,8 @@ import { palName } from './battle-c16bc.js';
 import { CALL_ON, callers, orderOf } from './battle-c17c.js';
 import { bodyOf17, byN, freeAllies, hide, live17, people17, post, rest17, selfFx, setBig } from './battle-c17-kit.js';
 
+// 静かな 間の 長さ（ミリ秒）: 全員の 名前が 番号に なった あと・名前が 1人 もどる たび
+export const QUIET = { all: 1500, one: 1300 };
 export const keeperName = (b) => { const n = b?.hooks?.keeperName?.(); return typeof n === 'string' && n ? n : '卵番'; };
 const tagged = (b, st = b.c17) => st.tags.map((id) => b.get(id)).filter((a) => a?.alive);
 
@@ -69,6 +71,7 @@ function all(b, c, ev, st, cf) {
   ev.fx.targets = ts.map((t) => t.id);
   ev.lines.push(`${c.name}「全員に、番号を付けます。これで、まちがえません。」`, `${ts.map(() => 'ぺたん').join('、')}。だれの名前も、番号になった。`);
   ev.c17dStage = { n: 2 };
+  ev.extraLock = (ev.extraLock || 0) + QUIET.all; // だれも おさなくて よい、静かな 間
   ev.atbAfter = 100;
   ev.upd.push(c, ...ts);
 }
@@ -81,7 +84,8 @@ function kyu(b, c, ev, st, cf) {
     peel(b, ev, t);
     st.kyus++;
     ev.lines.push(`${palName(b)}「…きゅ！」`, `ぱりん！${t.name}の、名前がもどった！`);
-    ev.c17dKyu = { id: t.id, left: tagged(b).length };
+    ev.c17dKyu = { id: t.id, name: palName(b), left: tagged(b).length };
+    ev.extraLock = (ev.extraLock || 0) + QUIET.one;
   }
   if (st && !tagged(b).length) {
     st.hush = 0;
@@ -200,7 +204,7 @@ export const ZERO_KIT = {
   },
   clear: (b, st) => Object.assign(st, { tags: [], hush: 0, due: 0 }),
   down: () => ['ぺたん。…ひらり。札が、もう、くっつかない。', 'ゼロバン「番号が、付きません。」'],
-  // tags17（札の 人の id）・nums17（その 番号）・stage17（段）・hush17（音楽が 止まる 間）・friends17（あと 何人 来るか）
-  pub: (b, st, cf, on) => ({ tags17: on ? st.tags : [], nums17: on ? st.tags.map((id) => orderOf(b, b.get(id))) : [], stage17: st.stage, hush17: on ? st.hush : 0, friends17: on ? st.friends.length : 0 }),
+  // tags17（札の 人の id）・nums17（その 番号）・stage17（段）・hush17（音楽が 止まる 間）・next17（次に 来る 友だち。絵を 先に たのむ ため）
+  pub: (b, st, cf, on) => ({ tags17: on ? st.tags : [], nums17: on ? st.tags.map((id) => orderOf(b, b.get(id))) : [], stage17: st.stage, hush17: on ? st.hush : 0, next17: (on && st.stage < 2 && st.friends[0]) || '' }),
 };
 

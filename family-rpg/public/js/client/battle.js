@@ -1,5 +1,6 @@
 // たたかいの がめん（むかしの RPG ふう 1がめん）
 import { c14aFront } from './battle-c14a.js';
+import { drawName17 } from './battle-c17d.js';
 import { el, esc, ListMenu, toast } from './ui/dom.js';
 import { favApply, favFullText } from '../shared/favorites.js';
 // 第120回 R10: ★お気に入りは 呪文・技の 2つの まとまり・戦いの 中の 並び替え（battle-fav.js）
@@ -2135,6 +2136,7 @@ export class BattleScene {
       who = (ev.dual.m || [ev.dual.a, ev.dual.b]).map((id) => this.c.get(id)?.name || '').join('＆');
       what = ev.dual.name;
     } else if (ev.hirameki) cls = 'hira';
+    else if (ev.c17dKyu) { cls = 'ally'; who = ev.c17dKyu.name; what = '…きゅ！'; } // 第159回: 相棒の 小さな 声（ゼロバンの 名札に しない）
     else if (ev.c15dBuddy) { cls = 'ally'; who = ev.c15dBuddy.name || '相棒'; } // 第154回: 相棒が ほえる 場面（王の 名札に しない）
     const ai = a.side === 'ally' && (!a.controller || a.auto);
     this.plateEl?.remove();
@@ -2685,6 +2687,7 @@ export class BattleScene {
     this.skyBg?.drawFront(x, skyDt);
     this.fx.draw(x);
     c14aFront(this, x); // 第145回: 曲の 札は 技の 絵より 手前
+    drawName17(this, x); // 第159回: 名前が もどる 時の 大きな 名前（第5部 第3章 第4幕）
     x.setTransform(1, 0, 0, 1, 0, 0);
   }
 

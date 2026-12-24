@@ -11,7 +11,7 @@ import './render/skfx-m15-props.js';
 import './render/skfx-m15b-props.js';
 import './render/skfx-m15c-props.js';
 import './render/skfx-m15d-props.js';
-import { drawFriend17, drawName17, friendIn17, nameBack17, numbers17, tagWho17, zeroPick17 } from './battle-c17d.js';
+import { drawFriend17, friendIn17, nameBack17, numbers17, tagWho17, warmFriend17, zeroPick17 } from './battle-c17d.js';
 import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js';
 import { warmArt } from './render/skfx-m10.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
@@ -143,14 +143,14 @@ export function c17Draw(scene, x, m, c, px, py, w, h, base) {
   const K = KIT[c.c17Kind], now = (scene?.time ?? 0) / 1000, cx = px + w / 2;
   if (scene) {
     boxes(scene, c);
-    if (c.c17Kind === 'zero') numbers17(scene, c);
+    if (c.c17Kind === 'zero') { numbers17(scene, c); warmFriend17(scene, c); }
     refresh17(scene, c);
     if (c.held17) TRAP_LABEL[CLAW] = `荷物　${c.num17}`;
     // 先に 絵を たのむ（技の とちゅうで 止まらない・姿が おくれない ように）
     if (!scene.c17Warm && now > 1) { scene.c17Warm = 1; warmArt(c.species, [0]); }
     if (now > 3 && !scene.c17Pose) { scene.c17Pose = 1; for (const k of C17_POSES[c.c17Kind]) if (MONS.on() && fineOf(`${c.species}~${k}`)) MONS.battle(`${c.species}~${k}`, 0); }
   }
-  if (c.c17Kind === 'zero' && scene) { drawFriend17(scene, x, py, h, base); drawName17(scene, x, cx, py, w, h, base); }
+  if (c.c17Kind === 'zero' && scene) { drawFriend17(scene, x, py, h, base); scene.c17At = { m: x.getTransform?.(), w, base }; if (scene.c17Name?.big) return; }
   const k = c17Mark(c);
   if (!k) return;
   const top = Math.max(18, py + 2);
