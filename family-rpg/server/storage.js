@@ -29,7 +29,7 @@ export class FileStorage {
   load() {
     const r = openSave(this.dir);
     this.opened = r;
-    if (r.state === 'locked') throw new Error('save.json が 使われていて 読めません');
+    if (r.state === 'locked') throw new Error('save.jsonがほかのソフトに使われていて、読めません');
     if (!r.text) return {};
     // むかしの 形の セーブは、新しい 形に する まえに まるごと とっておく（1回だけ）
     if ((Number(r.data.version) || 1) < SAVE_VERSION) this.backupOnce(`before-v${SAVE_VERSION}`, r.text);
