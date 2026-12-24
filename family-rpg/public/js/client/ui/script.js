@@ -1,6 +1,7 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
 import { el } from './dom.js';
-import { paintRare } from './rarity.js';
+import { paintRare, useNames, gameNames } from './rarity.js';
+import { landNow } from '../../shared/land-names.js';
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
@@ -44,6 +45,7 @@ function trimmed(im) {
 export class ScriptPlayer {
   constructor(game) {
     this.game = game;
+    useNames(() => gameNames(game, landNow())); // 名前の 中の 装備の 名前には 色を つけない
     this.queue = [];
     this.running = false;
     this.gen = 0;

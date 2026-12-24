@@ -26,6 +26,8 @@ import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './ev
 // 第150回: 名前をつける（第5部。文の 中の '{n:beach}' に 家族が つけた 名前・台本の ['nameLand', かぎ, …]。world/land.js）
 import { nameLandStep, landOf } from './land.js';
 import { fillLand } from '../land-names.js';
+import { repairObjective } from '../data/progress.js';
+import { c15StaleObjective } from '../data/story-c15.js';
 
 let runSeq = 1;
 
@@ -260,6 +262,8 @@ export class ScriptRun {
     // リーダーの ものがたりが すすんだら、なかまの 画面の 世界（人・橋 など）も あわせる
     const p = partyOf(this.world, this.owner);
     if (p && p.members.length > 1) this.world.sendParty(p);
+    // 第5部: とちゅうで 切れて、しるしだけ 進んだ 時、残った リーダーの 目標も あわせる（切れた 人は 入り直した 時）
+    if (this.aborted) for (const m of new Set([this.owner, ...this.everyone, ...this.let])) if (m.char && c15StaleObjective(m.char)) { repairObjective(m.char); if (m.runId !== this.id) this.world.sendSelf(m); }
     for (const m of this.everyone) {
       if (m.runId === this.id) {
         m.runId = null;

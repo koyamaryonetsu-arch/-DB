@@ -64,7 +64,7 @@ const HIDE = {
       const p = SHADE15D[st.last.get(s.id) ?? Math.max(0, SHADE15D.findLastIndex((q) => q.x <= s.x))];
       k.sfx('c15d_fun'); k.sfx('shake:260'); k.pop(st.k.x + st.k.dir * 6, st.k.y - 4.4, 'ふんっ！', 900);
       h.p = { x: s.x, y: s.y, t: 900 };
-      if (k.parts.includes(s) || !s.busy) { k.put(s, p.x, p.y, 'up'); k.pop(p.x, p.y - 3, 'ころころ…', 1100); }
+      if (g.people.includes(s) && (k.parts.includes(s) || !s.busy)) { k.put(s, p.x, p.y, 'up'); k.pop(p.x, p.y - 3, 'ころころ…', 1100); }
       k.say(['鼻息で、前の骨まで、転がった！', '王は、首をかしげている。\n…食べる気は、ないみたいだ', '王の目が、少し、優しくなった気がする', '王は、もう、においを覚えたみたいだ'][Math.min(3, st.found - 1)], 3200);
     }
     if (h.t > 2300) { st.hit = null; st.k.act = ''; st.cx = Math.min(st.cx, st.k.x + 4 * st.k.dir) || st.cx; }

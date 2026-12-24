@@ -42,6 +42,10 @@ const WORDS = {
       if (!s || dist(s, at5(g, l.n)) > NEAR + 1.4) { st.tap.delete(id); continue; }
       if (l.t.length >= hitsOf(beat) || g.t - l.t[l.t.length - 1] > QUIET) { st.tap.delete(id); st.hush.set(id, 700); answer(g, k, s, l.n, judgeBeat(beat, l.t)); }
     }
+    for (const [id, i] of st.hold) if (!k.here(id)) { st.hold.delete(id); st.s[2].fruit[i] = at(P.fruits[i]); } // 木の 実を 持った まま いなく なった: 実は もとの 所へ
+    // 5つ おぼえた すぐ あとで 切れた: 残った 人・もどった 人で、村中が 集まる ところから
+    st.rest = SIGS.every((q) => flagOf(g, sigFlag(q.n))) && !k.talking() ? (st.rest || 0) + dt : 0;
+    if (st.rest > 1500) { st.rest = 0; k.all(C15C_HOOKS.call()); return; }
     for (const { n } of SIGS) {
       const q = st.s[n]; if (q.faceT > 0 && (q.faceT -= dt) <= 0) q.face = null;
       q.z = Math.max(0, q.z - dt / 260);
@@ -146,7 +150,7 @@ function fruitUse(g, k, s, p, q, T) {
   const st = g.st;
   if (st.hold.has(s.id)) { if (dist(s, T) > 2.4) return false; st.hold.delete(s.id); q.got++; q.z = 0.3; k.sfx('item'); k.pop(T.x, T.y - 2.2, `${q.got}`, 700); if (q.got >= P.fruits.length) { q.ready = true; q.face = 'warau'; q.faceT = 2000; k.sfx('sparkle'); } return true; }
   const f = pick(q.fruit.filter(Boolean), s, p, 1.3); if (!f) return false;
-  q.fruit[q.fruit.indexOf(f)] = null; st.hold.set(s.id, true); k.sfx('step'); k.pop(s.x, s.y - 1.4, 'ひろった！', 700); return true;
+  const i = q.fruit.indexOf(f); q.fruit[i] = null; st.hold.set(s.id, i); k.sfx('step'); k.pop(s.x, s.y - 1.4, 'ひろった！', 700); return true;
 }
 
 // ═════════════ 食べっこ ═════════════
@@ -160,9 +164,10 @@ export const DON_DISH = [null,
   { name: '石焼きどんどこ肉', pops: ['じゅわーっ', 'もぐもぐ', 'うまーい！'] }, { name: 'ぱちぱち豆', pops: ['ぱちっ', 'ぱちぱちっ', 'ばちーん！'] }, { name: '花みつ団子', pops: ['あまーい', 'とろーん', 'ほわほわ〜'] }, { name: '元気の苦い汁', pops: ['うっ…', 'にがーい！', '…あれ、元気！'] },
   { name: '真っ赤な辛い実', pops: ['ん？', 'ひーっ！', '口から火ーっ！'] }, { name: 'のびのび貝もち', pops: ['びよーん', 'びよよーん', 'ばちんっ'] }, { name: '雲のふわふわ', pops: ['ふわっ', 'しゅわ…', 'きえた！'] }, { name: 'すっぱい星の実', pops: ['すっ…', 'すっぱーい！', 'くせになる！'] }];
 const SEAT = EATERS.map((e) => at(e)), HOME = { x: P.drum.x + 1.5, y: P.drum.y + 2.6 };
+const BITE_WAIT = 15000; // みんな 満腹の あと、食べかけの 人を 待つ 長さ（ミリ秒）
 const FEAST = {
   map: C15C_MAP.village, area: [6, 24, 40, 30],
-  want: (c, os) => (!!c.flags?.[C15C_MARK.call] && !c.flags?.[C15C.feast]) || os.qvAgain === 'c15c_feast',
+  want: (c, os) => (!!(c.flags?.[C15C_MARK.call] || c.flags?.[C15C.words]) && !c.flags?.[C15C.feast]) || os.qvAgain === 'c15c_feast',
   perHud: true,
   init(g) { g.live = true; g.st = { hold: new Map(), seen: new Set(), eat: EATERS.map(() => ({ ate: false, t: 0, z: 0, got: null })), bite: new Map(), taste: new Set(), b: 0, i: 0, pair: 0 }; for (const s of g.people) g.st.hold.set(s.id, mine(s)); },
   tick(g, dt, k) {
@@ -180,7 +185,9 @@ const FEAST = {
       e.t -= dt; const c = Math.floor((1500 - e.t) / 400); if (c > e.c && c <= 2) { e.c = c; k.sfx('step'); k.pop(SEAT[i].x, SEAT[i].y - 1.9, 'もぐ', 360); }
       if (e.t <= 0) { e.t = 0; e.ate = true; e.z = 0.9; k.sfx('sparkle'); k.pop(SEAT[i].x, SEAT[i].y - 2, EATERS[i].say, 1300); if (st.eat.filter((o) => o.ate).length === 5) k.say('みんなの太鼓が、\nだんだん、そろってきた！', 2800); }
     });
-    if (n === EATERS.length && !st.end) st.end = 1; else if (st.end && !st.bite.size && (st.end += dt) > 3800 && !st.fin) { st.fin = true; k.all(C15C_HOOKS.feastEnd(st.taste.size, flagOf(g, C15C.feast))); }
+    for (const id of [...st.bite.keys()]) if (!k.here(id)) st.bite.delete(id); // 食べかけで いなく なった 人は 待たない
+    if (n === EATERS.length && !st.end) st.end = 1;
+    else if (st.end && !st.fin && (st.slow = st.bite.size ? (st.slow || 0) + dt : st.slow || 0, !st.bite.size || st.slow > BITE_WAIT) && (st.end += dt) > 3800) { st.fin = true; k.all(C15C_HOOKS.feastEnd(st.taste.size, flagOf(g, C15C.feast))); }
   },
   use(g, s, p, k) {
     const st = g.st, h = st.hold.get(s.id), b = st.bite.get(s.id);

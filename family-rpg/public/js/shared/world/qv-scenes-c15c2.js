@@ -43,6 +43,7 @@ const SNEAK = {
       // つれて きた 子は 入口で にげて いく
       const t = st.tail.get(s.id); if (t?.length && dist(s, HOME) < 3.2) { run(g, k, s, t); st.tail.delete(s.id); k.say(`恐竜の子を、逃がした！（${st.home}/5）`, 2600); }
     }
+    for (const [id, t] of st.tail) if (!k.here(id)) { run(g, k, HOME, t); st.tail.delete(id); } // つれた まま いなく なった: 子どもは 自分で にげる
     for (const q of st.gone) { q.t += dt; q.x -= dt / 130; q.y += Math.sin(q.t / 90) * 0.02; } st.gone = st.gone.filter((q) => q.x > -1);
     if (st.home >= 5 && !st.fin && !st.gone.length) { st.fin = true; k.all(C15C_HOOKS.sneakEnd()); }
   },

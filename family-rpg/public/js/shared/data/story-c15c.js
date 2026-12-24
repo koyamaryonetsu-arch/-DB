@@ -105,17 +105,21 @@ const LEARN = {
   5: () => [
     ['sfx', 'c15_doko'], ...N('「ドコ、ドン、ドコ」は\n「食べよう」だった。'), ...mark(sigFlag(5)),
     ...D('cook', '{5食べよう}！　{5食べよう}！\n{1みんな}、{3こっち}だ！'),
-    ['sfx', 'c15_dondoko'], ['shake'],
-    ...N('木の上から、橋から、畑から。\n村中の人が広場に集まってくる。'),
-    ...N('太鼓の音が急に全部\n言葉になって聞こえた。'),
-    ...D('oodon', 'ドドーン！　よく来た、客人！\nわしが、長のオオドンだ！'),
-    ...S(SP, 'わあ、声まで、大きい太鼓！'),
-    ...D('oodon', 'たたいて、笑えば、もう友達だ。\n友達とは、とりかえっこするものだ！'),
-    ...D('cook', '自分の家の、一番の料理を、\nあげて、もらって、食べるんだよ！'),
-    ...N('家族の一品を両手に持った。\nだれにあげよう？'),
-    ...mark(C15C.words), ...mark(C15C_MARK.call),
+    ...callScene(),
   ],
 };
+// 村中が 集まって くる（5つ おぼえた あと。ここで 切れても、もう一度 ここから … qv-scenes-c15c.js の WORDS）
+const callScene = () => [
+  ['sfx', 'c15_dondoko'], ['shake'],
+  ...N('木の上から、橋から、畑から。\n村中の人が広場に集まってくる。'),
+  ...N('太鼓の音が急に全部\n言葉になって聞こえた。'),
+  ...D('oodon', 'ドドーン！　よく来た、客人！\nわしが、長のオオドンだ！'),
+  ...S(SP, 'わあ、声まで、大きい太鼓！'),
+  ...D('oodon', 'たたいて、笑えば、もう友達だ。\n友達とは、とりかえっこするものだ！'),
+  ...D('cook', '自分の家の、一番の料理を、\nあげて、もらって、食べるんだよ！'),
+  ...N('家族の一品を両手に持った。\nだれにあげよう？'),
+  ['flag', C15C.words], ...mark(C15C_MARK.call), // 2つ いっしょに（間で 切れない）
+];
 // ───── 1 食べっこの あと ─────
 const feastEnd = (taste, again) => (again ? [...N('おなかがぽんぽこりんだ。\nたたくといい音がした。')] : [
   ...DON(), ['shake'],
@@ -344,7 +348,7 @@ const talk = (k) => (x) => {
 const SEEN = { cage: '__c15cCage', captain: '__c15cCap' };
 const seen = (x, k) => !!x.c?.[SEEN[k]];
 const see = (k) => ['call', async (run) => { for (const m of [run.init, ...run.everyone]) if (m?.char) Object.defineProperty(m.char, SEEN[k], { value: true, enumerable: false, configurable: true, writable: true }); }];
-export const C15C_HOOKS = { sig: (n) => [...LEARN[n](), objStep()], feastEnd, sneakEnd };
+export const C15C_HOOKS = { sig: (n) => [...LEARN[n](), objStep()], call: () => [...callScene(), objStep()], feastEnd, sneakEnd };
 export function c15cScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);
   return {
