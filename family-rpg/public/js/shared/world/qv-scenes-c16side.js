@@ -72,7 +72,6 @@ const RACE = {
     }
     const riv = st.riv.length ? st.riv : RIVALS.slice(0, Math.max(1, 4 - g.people.length)).map((r, i) => ({ i, R: { x: MID + LANES[Math.min(4, g.people.length + i)], d: 0 } }));
     if (st.ph !== 'end') for (const q of riv) out.push({ id: `r${q.i}`, s: `c16sx_racer${q.i + 1}`, x: q.R.x, y: yOf16(q.R.d) + 0.1, d: 'up' });
-    else riv.forEach((q, i) => out.push({ id: `e${i}`, s: 'c16b_turtle', x: RACE_GOAL16.x + [-3.6, 3.4, 0.4][i], y: RACE_GOAL16.y + [0.2, 0.4, -1.8][i], d: i === 1 ? 'left' : 'right' }));
     for (const d of [0, LEN]) if (st.ph !== 'end' && Math.abs(d - (d ? hi : lo)) < 26) out.push({ id: `a${d}`, s: 'c16sx_arch', x: MID, y: yOf16(d) + (d ? -0.4 : -1.3) });
     return out;
   },
@@ -93,7 +92,9 @@ function finish27(g, k) {
   }
   const Q = QV_MEET_BY_ID.a27, on = !!g.os.char.flags?.[qvFlag.on('a27')];
   k.all([
-    ['fade', 'out'], ['teleport', RACE_MAP16, RACE_GOAL16.x, RACE_GOAL16.y, 'down'], ['wait', 300], ['fade', 'in'],
+    ['fade', 'out'], ['teleport', RACE_MAP16, RACE_GOAL16.x, RACE_GOAL16.y, 'down'],
+    ...st.riv.map((_, i) => ['actor', `goal${i}`, { sprite: 'c16b_turtle', x: RACE_GOAL16.x + [-4, 4, 0][i], y: RACE_GOAL16.y + [0.4, 0.6, -2.2][i], dir: i === 1 ? 'left' : 'right' }]), // ゴールで 待つ カメたち
+    ['wait', 300], ['fade', 'in'],
     ...result27(st.list), ...END_C16B.a27(),
     ...(on ? rewardSteps(Q) : [['sfx', 'sparkle'], ...N('（楽しく遊んだ！）'), ['call', () => { g.os.qvAgain = null; }]]),
     ...home27(),

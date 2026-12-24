@@ -38,7 +38,7 @@ export const LAND = {
   e_flower7: { kind: '花', before: '名もない花', ideas: ['かき氷花', 'しゃりしゃり花', '氷の花', 'ひんやり花'] },
   e_bug6: { kind: '虫', before: '名もない虫', ideas: ['雪玉虫', 'ころころ虫', '力持ち虫', '雪だるま虫'] },
   e_fish6: { kind: '魚', before: '名もない魚', ideas: ['いびき魚', 'もうふ魚', 'ねぼう魚', 'すやすや魚'] },
-  e_mush1: { kind: 'きのこ', before: '名もないきのこ', ideas: ['足あときのこ', '歩くきのこ', 'ともだちきのこ', '光るぼうし'] },
+  e_mush1: { kind: 'きのこ', before: '名もないきのこ', ideas: ['足跡きのこ', '歩くきのこ', 'ともだちきのこ', '光るぼうし'] },
 };
 export const PLACE_KEYS = ['beach', 'camp', 'river', 'hill', 'cave']; // 場所（地図・ルーラ・立て札）
 export const FIND_KEYS = Object.keys(LAND).filter((k) => k.startsWith('d_')); // 発見帳（10）

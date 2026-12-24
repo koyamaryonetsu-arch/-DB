@@ -25,12 +25,12 @@ function shell(K, f, hat) {
   for (const [x, y, a] of [[0, 0, 7], [0, -12.4, 6.2], [0, 12.4, 6.2], [-11, -6.2, 6.2], [11, -6.2, 6.2], [-11, 6.2, 6.2], [11, 6.2, 6.2]]) O.poly(hex(x, y, a), SLAG, { clip: sh, cast: false, sph: [-4, -5, 20, 22] }, 0);
   if (!hat) { O.poly([[-8, -8], [8, -8], [9, 8], [-9, 8]], MAT, { cast: false }, 2); O.poly([[-8.6, 5], [8.6, 5], [9, 8], [-9, 8]], GOLD, { cast: false, ol: 'none' }, 0); return; }
   if (hat === 1) { for (let i = 0; i < 5; i++) O.ball(Math.cos(i * TAU / 5) * 2.8, -17 + Math.sin(i * TAU / 5) * 2.6, 2, 2, PINK, { cast: false }); O.ball(0, -17, 1.6, 1.5, GOLD, { cast: false }); }
-  if (hat === 2) { O.poly([[-6.6, -18.6], [6.6, -18.6], [6.2, -15.6], [-6.2, -15.6]], WHITE, { cast: false }, 0); O.dot(0, -17.1, 1.4, 1.3, '#e04848'); O.poly([[5, -16.6], [11 + s, -13], [9, -11]], WHITE, { cast: false }, 0); }
+  if (hat === 2) { O.poly([[-6.6, -18.6], [6.6, -18.6], [6.2, -15.6], [-6.2, -15.6]], WHITE, { cast: false }, 0); O.dot(0, -17.1, 1.4, 1.3, '#3c94d8'); O.poly([[5, -16.6], [11 + s, -13], [9, -11]], WHITE, { cast: false }, 0); }
   if (hat === 3) { O.poly([[0, -11], [-6, -16], [-4, -23], [2, -24], [6, -18]], LEAF, { cast: false }, 3); O.crease([[0, -12], [1, -22]], 0.6, -0.3, null); }
 }
 function gem(K, f) {
-  const y = f ? -1.2 : 0; K.glow(0, -9 + y, 10, 11, '#ff5a52', 0.5);
-  K.poly([[-6, -9 + y], [-1.5, -20 + y], [3, -17.6 + y], [6.4, -9 + y], [1, 0 + y], [-3, -1.6 + y]], GEM, {}, 0); K.poly([[-1.5, -20 + y], [3, -17.6 + y], [1, -9 + y], [-2.4, -9.4 + y]], WHITE, { ol: 'none', cast: false }, 0); K.poly([[1, -9 + y], [6.4, -9 + y], [1, 0 + y]], GEM, { ol: 'none', cast: false, bias: -0.3 }, 0);
+  const y = f ? -1.2 : 0; K.glow(0, -9 + y, 11, 12.5, '#fff6dc', 0.85);
+  K.poly([[-6, -9 + y], [-1.5, -20 + y], [3, -17.6 + y], [6.4, -9 + y], [1, 0 + y], [-3, -1.6 + y]], GEM, { bias: -0.45 }, 0); K.poly([[-1.5, -20 + y], [3, -17.6 + y], [1, -9 + y], [-2.4, -9.4 + y]], GEM, { ol: 'none', cast: false, bias: 0.3 }, 0); K.poly([[-4.4, -9.4 + y], [-1.6, -17.4 + y], [-1.8, -9.8 + y]], WHITE, { ol: 'none', cast: false }, 0); K.poly([[1, -9 + y], [6.4, -9 + y], [1, 0 + y]], GEM, { ol: 'none', cast: false, bias: -0.3 }, 0);
 }
 function rock(K, f) {
   K.ball(0, -3, 15 + (f ? 0.8 : 0), 4.4, GLOW, { ol: 'none', cast: false });
@@ -41,7 +41,7 @@ function arch(K, f) { // 川を またぐ 旗（はば 12マス）
   const sag = (x) => -50 + 12 * (1 - (x / 94) ** 2); K.tube(Array.from({ length: 13 }, (_, i) => { const x = -94 + i * 94 / 6; return [x, sag(x)]; }), Array(13).fill(0.9), GOLD);
   for (let i = 0; i < 12; i++) { const x = -86 + i * 15.6, y = sag(x), w = (f ? 1 : -1) * (i % 2 ? 1 : -1); K.poly([[x - 5, y], [x + 5, y], [x + w, y + 12]], [RED, WHITE, GOLD, MAT][i % 4], { cast: false }, 0); }
 }
-const FINE = { c16sx_ride: [[44, 52], (K, f) => shell(K, f, 0)], c16sx_racer1: [[44, 52], (K, f) => shell(K, f, 1)], c16sx_racer2: [[44, 52], (K, f) => shell(K, f, 2)], c16sx_racer3: [[44, 52], (K, f) => shell(K, f, 3)], c16sx_gem: [[24, 24], gem], c16sx_rock: [[34, 26], rock], c16sx_arch: [[206, 64], arch] };
+const FINE = { c16sx_ride: [[60, 54], (K, f) => shell(K, f, 0)], c16sx_racer1: [[60, 54], (K, f) => shell(K, f, 1)], c16sx_racer2: [[60, 54], (K, f) => shell(K, f, 2)], c16sx_racer3: [[60, 54], (K, f) => shell(K, f, 3)], c16sx_gem: [[24, 24], gem], c16sx_rock: [[34, 26], rock], c16sx_arch: [[206, 64], arch] };
 
 // ───── 発見帳のつづき ─────
 const GN = '#3f8a4a', GL = '#6cc06a', stem = (p, y0 = 9, c = GN, l = GL) => { p.vline(8, y0, 16, c); p.rect(5, 13, 3, 1, l); p.rect(9, 12, 3, 1, l); };
