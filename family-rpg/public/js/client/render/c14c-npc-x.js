@@ -68,11 +68,11 @@ function sack(n) {
 }
 // 荷車（かたむき l2 … 左が 下に 大きく 〜 r2。まん中の 目じるしの 玉が、まっすぐの 時だけ 緑）
 function cart(k) {
-  const s = { l2: -2, l1: -1, 0: 0, r1: 1, r2: 2 }[k] || 0, W = 52, p = new Painter(W, 32), dy = (x) => Math.round((x - W / 2) * s * 0.12), Y = 14;
-  for (const x of [13, 39]) { const y = 24 + Math.round(dy(x) / 3); p.ellipse(x, y, 6.4, 6.4, WD.d); p.ellipse(x, y, 4.8, 4.8, '#c08a4c'); p.hline(x - 5, x + 4, y, WD.d); p.vline(x, y - 5, y + 4, WD.d); p.ellipse(x, y, 1.8, 1.8, '#f0c878'); }
-  for (let x = 1; x < W - 1; x++) { const d = dy(x); p.vline(x, Y + d, Y + 5 + d, WD.m); p.set(x, Y + d, WD.l); p.set(x, Y + 5 + d, WD.d); if (x % 9 === 0) p.vline(x, Y + d, Y + 5 + d, WD.d); }
-  for (const x of [2, W - 5]) { const d = dy(x); p.rect(x, Y - 5 + d, 3, 6, WD.m); p.vline(x, Y - 5 + d, Y + d, WD.l); }
-  const top = Math.round(26 + s * 2.4); line(p, 26, Y + 1, top, 3, '#e8e4d8', 1.2); p.ellipse(26, Y + 2.5, 2, 2, s ? '#e06a4a' : '#6ae070'); p.set(25, Y + 1, '#ffffff');
+  const s = { l2: -2, l1: -1, 0: 0, r1: 1, r2: 2 }[k] || 0, W = 62, M = W / 2, p = new Painter(W, 34), dy = (x) => Math.round((x - M) * s * 0.11), Y = 12;
+  for (const x of [14, 48]) { const y = 25 + Math.round(dy(x) / 3); p.ellipse(x, y, 8, 8, WD.d); p.ellipse(x, y, 6.4, 6.4, '#c08a4c'); for (const [a, b] of [[1, 0], [0, 1], [0.7, 0.7], [0.7, -0.7]]) line(p, x - a * 6 - 0.5, y - b * 6 - 0.5, x + a * 6 - 0.5, y + b * 6 - 0.5, WD.d); p.ellipse(x, y, 2.2, 2.2, '#f0c878'); }
+  for (let x = 1; x < W - 1; x++) { const d = dy(x); p.vline(x, Y + d, Y + 7 + d, WD.m); p.set(x, Y + d, WD.l); p.set(x, Y + 1 + d, WD.l); p.set(x, Y + 7 + d, WD.d); if (x % 10 === 1) p.vline(x, Y + d, Y + 7 + d, WD.d); }
+  for (const x of [2, W - 6]) { const d = dy(x); p.rect(x, Y - 6 + d, 4, 7, WD.m); p.vline(x, Y - 6 + d, Y + d, WD.l); }
+  line(p, M, Y + 2, M + s * 2.6, 2, '#e8e4d8', 1.2); p.ellipse(M, Y + 4, 2.4, 2.4, s ? '#e06a4a' : '#6ae070'); p.set(M - 1, Y + 2, '#ffffff');
   return { p, oc: '#3a2010' };
 }
 // ───── 明かり ─────
