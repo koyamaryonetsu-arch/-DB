@@ -611,12 +611,12 @@ export const CREW5_FIELD = 3;
 // 第1章 第4幕 F班: 骨の 谷の 曲（c15d_bone）… 谷 0.5・奥 0.75・王が 前を 通る 間（場面の field.qs.kg）1
 export const BONE5_TRACK = 'c15d_bone';
 export const boneIntensity = (mapId, king) => (king ? 1 : mapId === 'c15d_deep' ? 0.75 : 0.5);
-// 走る 朝と 夜空の 曲（c15d_run）の だん: 夜明け前 0・走り出す 1・朝日 2・夜空 3。lt … その 場面の 時こく（field.qs.lt。0.97 夜明け前 → 1 → 0.06 朝）
+// 走る 朝と 夜空の 曲（c15d_run）の だん: 朝日 0・夜明け前 1・走り出す 2・夜空 3。lt … その 場面の 時こく（field.qs.lt。0.97 夜明け前 → 1 → 0.06 朝）
 //   場面の 外: 走った あと（c15d_ride）は 夜なら 夜空・昼なら 朝日。まだなら 夜明け前
 export const RUN5_TRACK = 'c15d_run';
 export function runPhase(lt, night = false, hasFlag = () => false) {
-  if (Number.isFinite(lt)) return lt >= 0.995 || lt < 0.5 ? 2 : lt >= 0.975 ? 1 : 0;
-  try { return hasFlag('c15d_ride') ? (night ? 3 : 2) : 0; } catch { return 0; }
+  if (Number.isFinite(lt)) return lt >= 0.995 || lt < 0.5 ? 0 : lt >= 0.975 ? 2 : 1;
+  try { return hasFlag('c15d_ride') ? (night ? 3 : 0) : 1; } catch { return 1; }
 }
 
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）

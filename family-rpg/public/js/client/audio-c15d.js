@@ -5,7 +5,7 @@
 //   「大地の ふし」は 走る 朝に、いちばん 大きく ひらく。「相棒の ふし」も いっしょに 走る。どちらも audio-c15a.js の ふし
 // ・c15d_bone … 骨の 谷（ロ短調 66。低い 足音。奥・王が 通る 間は 楽器が ふえる BONE5_LEVELS）
 // ・c15d_king … 大あごの王（ロ短調 138。だん 0 こわい・1 ほえた あと・2 大口・3 骨が 立った KING5_PHASES）
-// ・c15d_run … 相棒の 背中で 走る 朝と、さいごの 夜空（トの 音階。だん 0 夜明け前・1 走り出す・2 朝日・3 夜空 RUN5_TIMES）
+// ・c15d_run … 相棒の 背中で 走る 朝と、さいごの 夜空（トの 音階。だん 0 朝日・1 夜明け前・2 走り出す・3 夜空 RUN5_TIMES）
 import { C9A_TOOLS } from './audio-c9a.js';
 import { DONDOKO, drone, BUDDY5 } from './audio-c15a.js';
 import { shift } from './audio-c14a.js';
@@ -115,7 +115,7 @@ const c15dKing = {
     C: kingSec(KG.C, { mel: KING_C, bass: '1:8! 1:8!', log: null, choir: drone(KG.C, 47, { len: 8, mods: '!' }), big: 'dn:4! r:4 dn:4! r:4', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' }),
     A2: kingSec(KG.A, { mel: KING_A, bass: '1:2! 8:2 5:2 8:2 1:2 8:2 5:2 8:2', choir: drone(KG.A, 47), air: 'r:4 p:4 r:4 p:4', last: DONDOKO }),
     sad: kingSec(KG.sad, { flute: BONE_A, bass: '1:8! 5:8', log: '0:4? 2:4? 1:4? 2:4?', choir: drone(KG.sad, 47), big: ['dn:8! r:8', 'dn:8 r:4 dk:4?'], last: 'dn:4! dk:2 dk:2 dn:4 dk:4' }),
-    jaw: kingSec(KG.jaw, { mel: KING_JAW, bass: '1:2! 1:2 1:2 1:2 1:2! 1:2 1:2 1:2', log: null, choir: drone(KG.jaw, 47, { mods: '!' }), big: ['dn:8! dn:8!', 'dn:4! dn:4 dn:4! dn:4', 'dn:4! dk:4 dn:4! dk:4', 'dn:2! dk:2 dn:2! dk:2 dn:2! dk:1 dk:1 dk:1 dk:1 dk:1 dk:1'] }),
+    jaw: kingSec(KG.jaw, { mel: KING_JAW, bass: '1:2! 1:2 1:2 1:2 1:2! 1:2 1:2 1:2', log: null, choir: drone(KG.jaw, 47), big: ['dn:8! dn:8!', 'dn:4! dn:4 dn:4! dn:4', 'dn:4! dk:4 dn:4! dk:4', 'dn:2! dk:2 dn:2! dk:2 dn:2! dk:1 dk:1 dk:1 dk:1 dk:1 dk:1'] }),
     stuck: kingSec(KG.stuck, { mel: KING_STUCK, bass: '1:4! 8:4 5:4 8:4', log: '0:2 1:1? 2:1? 3:2 2:2? 0:2 1:1? 2:1? 3:2 2:2?', choir: drone(KG.stuck, 47, { mods: '?' }), big: 'dn:3! dk:3 dk:2 dn:3 dk:3 dk:2', air: 'r:4 p:4 r:4 p:4', last: DONDOKO }),
   },
   form: ['intro', 'A', 'B', 'C', 'A2'],
@@ -130,7 +130,8 @@ const c15dKing = {
 
 // ═════════════ c15d_run: 走る 朝（トの 音階 132）と 夜空（72）═════════════
 // 1つの 曲で、夜明け前 → 走り出す → 朝日 → さいごの 夜空。大地の ふしは 第1幕の 2倍に のばして、みんなの 声と いっしょに
-export const RUN5_TIMES = ['dawn', 'go', 'sun', 'star'];
+//   だん 0 が 朝日（音楽を聞く で 鳴る・音量を そろえる のも この形）
+export const RUN5_TIMES = ['sun', 'dawn', 'go', 'star'];
 const RN = {
   dawn: ['G', 'C', 'G', 'D', 'Em', 'C', 'Am', 'D'],
   go: ['G', 'G'],
@@ -167,30 +168,30 @@ const c15dRun = {
     { i: 'wood_flute', v: 0.17, role: 'lead' },
     { i: 'bass', v: 0.135, role: 'bass' },
     { i: 'marimba', v: 0.12, role: 'harmony', minIntensity: 0, pan: 0.22 },
-    { i: 'choir', v: 0.1, role: 'harmony', minIntensity: 0, pan: -0.1 },
+    { i: 'choir', v: 0.088, role: 'harmony', minIntensity: 0, pan: -0.1 },
     // 朝日（きらっと ひらく 和音）
-    { i: 'brass', v: 0.06, role: 'harmony', minIntensity: 0, pan: 0.1 },
-    { i: 'bell', v: 0.17, role: 'harmony', minIntensity: 0, pan: 0 },
-    { drums: true, v: 0.33, minIntensity: 0 },
+    { i: 'brass', v: 0.05, role: 'harmony', minIntensity: 0, pan: 0.1 },
+    { i: 'bell', v: 0.2, role: 'harmony', minIntensity: 0, pan: 0 },
+    { drums: true, v: 0.29, minIntensity: 0 },
     { drums: true, v: 0.5, minIntensity: 0 },
   ],
   sections: {
-    dawn: { bpm: 80, ch: runSec(RN.dawn, { flute: RUN_DAWN, bass: '1:16?', log: ['r:8 2:4? 3:4?', 'r:16'], choir: drone(RN.dawn, 50, { mods: '?' }), big: 'dk:2? dk:2? r:12' }) },
+    dawn: { bpm: 80, ch: runSec(RN.dawn, { flute: RUN_DAWN, bass: '1:16?', log: ['r:8 2:4? 3:4?', 'r:16'], choir: drone(RN.dawn, 50), big: 'dk:2? dk:2? r:12' }) },
     // ぱからっ、と 走り出す
     go: runSec(RN.go, { flute: ['r:16', 'r:8 D5:4 F#5:4'], bass: RUNBASS, log: RUNLOG, big: GALLOP, air: ['r:16', 'r:4 p:4 r:4 p:4'] }),
     pal: runSec(RN.pal, { flute: RUN_PAL, bass: RUNBASS, log: RUNLOG, choir: drone(first(RN.pal), 50, { mods: '?' }), big: GALLOP, air: 'r:4 p:4 r:4 p:4', last: DONDOKO }),
     // 朝日。大地の ふしが ひらく（声が 1オクターブ 下で いっしょに 歌う）
     sun: runSec(RN.sun, { flute: RUN5_SUN, bass: RUNBASS, log: RUNLOG, choir: octDown(bars(RUN5_SUN)), brass: comp(RN.sun, 'x:8 x:8', { center: 60, ...S }), big: GALLOP, air: 'r:4 p:4 r:4 p:4', last: DONDOKO }),
     // 夜空（ベルが ひとつずつ ともる・声は 遠く・太鼓は ない）
-    star: { bpm: 72, ch: runSec(RN.star, { bell: RUN_STAR, bass: '1:16?', choir: drone(RN.star, 50, { mods: '?' }), log: ['0:8? r:8', 'r:16'] }) },
+    star: { bpm: 72, ch: runSec(RN.star, { bell: RUN_STAR, bass: '1:16?', choir: drone(RN.star, 50), log: ['0:8? r:8', 'r:16'] }) },
     // となりで、相棒が 鳴く
-    starB: { bpm: 72, ch: runSec(RN.starB, { flute: RUN_PAL, bass: '1:16?', choir: drone(first(RN.starB), 50, { mods: '?' }), log: ['r:16', 'r:8 3:8?'] }) },
+    starB: { bpm: 72, ch: runSec(RN.starB, { flute: RUN_PAL, bass: '1:16?', choir: drone(first(RN.starB), 50), log: ['r:16', 'r:8 3:8?'] }) },
   },
-  form: ['dawn'],
+  form: ['sun', 'pal'],
   loopFrom: 0,
   phases: [
-    { transpose: 0, tempo: 1 }, { transpose: 0, tempo: 1, form: ['go', 'pal'], loopFrom: 1 },
-    { transpose: 0, tempo: 1, form: ['sun', 'pal'], loopFrom: 0 }, { transpose: 0, tempo: 1, form: ['star', 'starB'], loopFrom: 0 },
+    { transpose: 0, tempo: 1 }, { transpose: 0, tempo: 1, form: ['dawn'], loopFrom: 0 },
+    { transpose: 0, tempo: 1, form: ['go', 'pal'], loopFrom: 1 }, { transpose: 0, tempo: 1, form: ['star', 'starB'], loopFrom: 0 },
   ],
 };
 
