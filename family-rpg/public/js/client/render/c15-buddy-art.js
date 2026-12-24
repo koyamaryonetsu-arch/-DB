@@ -108,7 +108,7 @@ const leg = (K, x, y, m, toe, o = {}) => { if ((K.leg || 0) > 3 && o.j) { bentLe
 function side(cv, G, S, st, D) { // 左むき
   const f = S.f, act = S.act, walk = act ? 0 : 1, a = walk ? (f ? 1 : -1) : 0, bob = walk ? (f ? -0.7 : 0.3) : S.act === 'joy' ? (f ? -5 : -1.4) : act === 'roar' ? (f ? -0.6 : 0.6) : 0;
   const sit = act === 'sit' || act === 'yawn', L = G.leg || 0, K = G.sub(0, bob - (sit ? 2.6 + L * 0.35 : L), sit ? 0.2 : act === 'sniff' ? -0.1 : 0), hs = st.head, low = act === 'sniff';
-  if (act === 'sleep') { sleeping(G, S, st, D); return; }
+  if (act === 'sleep' || act === 'fuse') { sleeping(G, S, st, D); return; }
   // しっぽ
   const X = (x) => (x > 0 ? x * (1 + Math.max(0, L) * 0.042) : x), xs = (l) => l.map(([x, y]) => [X(x), y]); // 育つほど 体が 長い
   const w = f ? 1 : -1, tx = X(14) - 14, Q = K.sub(tx, 0); Q.tube([[13, -13], [19, -11.6], [23, -14 + w * (act === 'joy' ? 2 : 0.8)], [25.4, -19 + w * 1.4]], [5, 3.6, 2.3, 1.2], D.skin, { root: true }); Q.lock([24.6, -17.6 + w * 1.4], [27, -20 + w], [29, -19 + w * 1.6], 1.5, LEAF); Q.lock([25, -18 + w * 1.4], [24.6, -22 + w], [26.8, -24 + w], 1.5, LEAF);
@@ -130,7 +130,7 @@ function side(cv, G, S, st, D) { // 左むき
 // 前（こちらむき）・うしろ
 function front(cv, G, S, st, D) {
   const f = S.f, act = S.act, walk = !act, a = walk ? (f ? 1 : -1) : 0, bob = walk ? (f ? -0.6 : 0.2) : act === 'joy' ? (f ? -5 : -1.4) : 0, L = G.leg || 0, K = G.sub(0, bob - L * (act === 'sit' || act === 'yawn' ? 0.3 : 1)), hs = st.head, sit = act === 'sit' || act === 'yawn', air = act === 'joy' && f ? -3.4 : 0;
-  if (act === 'sleep') { sleeping(G, S, st, D); return; }
+  if (act === 'sleep' || act === 'fuse') { sleeping(G, S, st, D); return; }
   const w = f ? 1 : -1; K.tube([[7, -9], [13, -8.6], [16.4 + w, -13], [16 + w * 1.6, -17]], [4, 3, 2, 1.1], D.far, { root: true }); K.lock([16 + w * 1.6, -16.4], [18 + w, -19], [20 + w, -19.6], 1.4, LEAF); K.lock([16 + w * 1.6, -16.4], [15 + w, -19.6], [16 + w, -21.6], 1.4, LEAF);
   if (!sit) for (const d of [-1, 1]) leg(G, d * 7.6, -1 + air, D.far, D.toe, { h: 7, bias: -0.12, j: 'c' });
   const id = K.poly(mirror([[0, -22], [7, -21], [11.6, -14], [11, -7], [6, -3.4], [0, -2.8]]), D.skin, { sph: [-1, -13.4, 12, 11] }); K.ball(0, -7.6, 6.6, 6.4, D.belly, { ol: 'none', clip: id, cast: false });
@@ -142,7 +142,7 @@ function front(cv, G, S, st, D) {
 }
 function back(cv, G, S, st, D) {
   const f = S.f, act = S.act, walk = !act, a = walk ? (f ? 1 : -1) : 0, bob = walk ? (f ? -0.6 : 0.2) : act === 'joy' ? (f ? -5 : -1.4) : 0, L = G.leg || 0, K = G.sub(0, bob - L * (act === 'sit' || act === 'yawn' ? 0.3 : 1)), hs = st.head;
-  if (act === 'sleep') { sleeping(G, S, st, D); return; }
+  if (act === 'sleep' || act === 'fuse') { sleeping(G, S, st, D); return; }
   for (const d of [-1, 1]) leg(G, d * 5, -1.6, D.far, D.toe, { h: 7, bias: -0.12, j: 'c' });
   let [hx, hy] = D.headUp; if (act === 'sniff') hy += 7; if (D.neck) K.tube([[0, -15], [0, (hy - 15) / 2], [hx, hy + 3]], [6.4, 5, 4.6], D.skin, { ol: 'line' });
   const under = act === 'sniff'; if (under) D.back(K.sub(hx, hy, 0, hs), S, st);
@@ -160,9 +160,9 @@ function sleeping(G, S, st, D) {
   for (const [x, y, r] of [[1, -12, 2.2], [6.4, -11.6, 2], [10.6, -8.6, 1.6], [3.6, -8.4, 1.3]]) K.ball(x, y - b, r, r * 0.8, D.spot, { ol: 'none', clip: id, cast: false, bulge: 0.35 });
   for (let i = 0; i < 3; i++) K.lock([i * 4.4 - 0.6, -14 - b + i * 0.4], [i * 4.4, -16 - b + i * 0.4], [i * 4.6 + 1.6, -17.6 - b + i * 0.6], 1.4, LEAF);
   if (D.neck) K.tube([[-5, -7], [-10, -7], [-12, -4]], [5, 4.6, 4.4], D.skin, { root: true });
-  D.side(K.sub(-9.4 - (st.head - 1) * 3, -5.6 * st.head - 0.4, -0.12, st.head * 0.98), { ...S, shut: 1, mood: '' }, st);
+  D.side(K.sub(-9.4 - (st.head - 1) * 3, -5.6 * st.head - 0.4, -0.12, st.head * 0.98), { ...S, shut: S.act === 'fuse' ? 0 : 1, mood: '' }, st);
   K.tube([[14, -4], [13, -0.6], [5, 0.2], [-2, -0.6]], [3.8, 3, 2.2, 1.2], D.skin); K.lock([-1.4, -0.6], [-4, -2.2], [-5.4, -1.4], 1.4, LEAF);
-  for (const [x, y, k] of S.f ? [[-16, -21, 1], [-12, -27, 1.4]] : [[-15, -19, 0.8], [-13, -24, 1.2]]) K.ink([[x - 1.6 * k, y - 1.6 * k], [x + 1.6 * k, y - 1.6 * k], [x - 1.6 * k, y + 1.6 * k], [x + 1.6 * k, y + 1.6 * k]], 3, '#6a7ad8', 0);
+  if (S.act !== 'fuse') for (const [x, y, k] of S.f ? [[-16, -21, 1], [-12, -27, 1.4]] : [[-15, -19, 0.8], [-13, -24, 1.2]]) K.ink([[x - 1.6 * k, y - 1.6 * k], [x + 1.6 * k, y - 1.6 * k], [x - 1.6 * k, y + 1.6 * k], [x + 1.6 * k, y + 1.6 * k]], 3, '#6a7ad8', 0);
 }
 // しるし: よろこぶ（音ぷ・ハート）・ほえる（声の 輪）・におい・あくびの なみだ
 function marks(H, S, x, y) {
@@ -181,7 +181,7 @@ export const STAGES = {
   1: { size: [28, 26], k: 0.76, head: 1.1, horn: 0.16, frill: 0.84, leg: -1.6, eye: 1.04, u: 2 }, 2: { size: [38, 35], k: 1, head: 0.94, horn: 0.6, frill: 0.98, leg: 1, eye: 0.98, u: 2 },
   3: { size: [57, 53], k: 1.4, head: 0.82, horn: 1.3, frill: 1.12, leg: 4.4, eye: 0.88, u: 1.5 }, 4: { size: [112, 98], k: 2.4, head: 0.72, horn: 2.3, frill: 1.24, leg: 8, eye: 0.76, u: 1 },
 };
-const MOODS = ['', 'warau', 'odoroku', 'nemui', 'sabishii'], ACTS = ['sit', 'sniff', 'spin', 'yawn', 'joy', 'sleep', 'roar'];
+const MOODS = ['', 'warau', 'odoroku', 'nemui', 'sabishii'], ACTS = ['sit', 'sniff', 'spin', 'yawn', 'joy', 'sleep', 'roar', 'fuse'];
 function render(size, u, fn, big = 1) {
   const W = Math.round((size[0] + 2) * u / 2) * 2, H = Math.round((size[1] + 2) * u), cv = new MonCanvas(W, H, u); fn(cv, at(0, 0, 0, (u / 2) * big));
   const m = thicken(cv.finish({ cast: 0.7 })), p = new Painter(m.w, m.h), memo = new Map(), px = new Uint32Array(m.rgba.buffer); p.res = m.w / (size[0] + 2);

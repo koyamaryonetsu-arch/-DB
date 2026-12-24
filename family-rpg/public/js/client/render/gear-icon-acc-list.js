@@ -571,6 +571,8 @@ c15bf_wings sougen form=tonbo
 c15bf_plush sougen form=dosun
 c15cs_neck mitsurin form=kubi
 c15cf_clock mitsurin form=tokei
+c15df_plush tani form=aibou
+c15d_first_step tani form=ashiato
 c15af_float kaigan form=float c=#e8442c
 c15af_foot kaigan form=foot c=#5aa868 b=#c8e87a
 `);

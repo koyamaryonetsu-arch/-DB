@@ -260,6 +260,8 @@ function makeBattle(world, sessions, party, enemies, opts) {
     hooks: {
       // リーダー（物語の もちぬし）の フラグ（第5章 Step 9 の ノクト〈本気〉: 思い出の かけら・ピピの 手紙で ことばが かわる。battle-final.js）
       // 第93回 A班: スピカと はなれて いる 人が いる 戦いでは、スピカの 助け（ほのかな光・てらす・星のうた）が ない（world/c9d-steps.js）
+      // 第154回: その 世界で 家族が つけた 相棒の 名前（第5部 第1章 第4幕「大あごの王」。battle-c15d.js の buddyName）
+      buddyName: () => world.data?.buddy?.n || '',
       leaderFlag: (id) => !spicaHelpHidden9d(world, sessions, id) && !!leader?.char?.flags?.[id],
       // 第99回 A班: ちからの水の しるし（いっしょに 戦う 人の だれかに あれば この 戦いの 間 1.2倍。読むと 消える ＝ 勝っても 負けても 1回だけ）
       c10dPower: () => takePower10d(world, sessions),
@@ -598,7 +600,7 @@ function finishBattle(world, ctx) {
       const myGold = pkG > 1 ? Math.round(gold * pkG) : gold;
       const lines = [];
       // 第148回: たおさない ボス（第4部 第3章）は「やっつけた」と 言わない
-      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d; });
+      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d || q?.c15d; });
       lines.push(calm ? '戦いは、終わった。' : res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
       // 実際に 入る 数（Lv100 から 上は へる。gainExp の 前に きめる）
       const gotExp = expGain(c, myExp, catchLv);

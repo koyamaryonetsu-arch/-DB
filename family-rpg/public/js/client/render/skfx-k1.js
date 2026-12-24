@@ -47,7 +47,7 @@ export function playK1(fx, def, o = {}) {
   const life = Math.round(T.len / T.k) + 20;
   guarded(fx, { hit: T.hitAt }, () => {
     if (M.u) scene(fx, life, (x, t) => M.u(x, Math.min(t * T.k, c.len), c), { under: true });
-    scene(fx, life, (x, t) => M.f(x, Math.min(t * T.k, c.len), c));
+    scene(fx, life, (x, t) => M.f(x, Math.min(t * T.k, c.len), c), { tag: def.move });
   });
   if (c.dmg && foes.length) {
     const kit = bindKit(fx), amp = HEAVY.has(def.move) ? (def.lg ? 2.2 : 1.6) : def.lg ? 1.3 : 0.9;

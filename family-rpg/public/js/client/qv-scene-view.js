@@ -6,6 +6,8 @@
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
 import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
+import { fillLand } from '../shared/land-names.js';
+import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
 import { flowObjs14c } from './c14c-view.js'; // 第147回 A役: 水路の 水
 
 // .beat … 目もりに 合わせて 押す 遊び（太鼓・まとあて）: 文が 短くても 帯を 細く しない・目もりは 太く
@@ -70,6 +72,7 @@ export function noteQs(f, qs) {
   v.look = qs.c || null;
   v.open = qs.w ? new Set(qs.w.map(([x, y]) => `${x},${y}`)) : null;
   v.flow = qs.f || null;
+  noteKing(v, qs);
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);
   if (f.game.battle) for (const e of (v.popEls ||= []).splice(0)) e.remove();
@@ -99,6 +102,7 @@ export function clearQs(f) {
   v.look = null;
   v.open = null;
   v.flow = null;
+  noteKing(v, null);
   v.kept = null;
   v.pops = [];
   v.h = null;
@@ -120,7 +124,7 @@ function drawHud(f, v) {
     const pr = innerWidth <= 640 && f.game.hud?.party?.getBoundingClientRect();
     v.box.style.top = pr?.height ? `${Math.round(pr.bottom) + 4}px` : '';
   }
-  const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  const set = (e, t0) => { const t = fillLand(t0); if (e.textContent !== t) e.textContent = t; };
   set(v.t, h.t || '');
   set(v.n, h.n || '');
   set(v.l, h.l || h.s || '');
@@ -148,6 +152,7 @@ export const qsOpens = (f, tx, ty) => !!f.qs?.open?.has(`${tx},${ty}`); // そ�
 export const qsBlocks = (f, tx, ty) => !!f.qs?.block?.has(`${tx},${ty}`);
 // カメラ: 自分と 相手の 間を 見る（自分が 画面の はしに 行かない くらい まで。field.js の targetCam・render/field3d.js）
 export function qsLook(f) {
+  const own = look15(f); if (own) return own; // 第154回
   const c = f.qs?.id && f.qs.look, me = f.me;
   if (!c || !me) return null;
   const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
@@ -213,7 +218,8 @@ export function drawQsPops(f, toScreen) {
   const els = (v.popEls ||= []);
   const list = v.pops || [];
   while (els.length > list.length) els.pop().remove();
-  list.forEach(([x, y, text], i) => {
+  list.forEach(([x, y, raw], i) => {
+    const text = fillLand(raw);
     if (!els[i] || els[i].isConnected === false) { css(); els[i] = el('div', { class: 'qs-pop' }); document.getElementById('ui').append(els[i]); }
     const e = els[i];
     if (e.textContent !== text) { e.textContent = text; e.classList.toggle('big', text === '？'); }
