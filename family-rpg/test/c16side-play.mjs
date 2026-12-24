@@ -42,8 +42,9 @@ function drive(E, p) {
   s.busy || p.b.send({ t: 'move', x: +p.R.x.toFixed(3), y: +yOf16(p.R.d).toFixed(3), dir: 'up', moving: false, seq: s.posSeq });
   p.b.send({ t: 'race16', k: p.key, n: p.R.got.size, l: p.R.lost, h: p.R.hits.size, f: p.R.fin });
 }
+const seen16 = (E, bots = E.bots) => { const S = st(E, 'a27r'); if (S?.ph === 'ready') for (const b of bots) if (!b.s.busy && b.s.map === RACE_MAP16) b.send({ t: 'race16', k: S.key, r: 1 }); }; // 川が 見えた
 async function race(E, pads, { until = () => false, max = 3000 } = {}) {
-  let t = 0; for (; t < 200 && st(E, 'a27r')?.ph !== 'go'; t++) await step(E.world, E.bots); assert.equal(st(E, 'a27r')?.ph, 'go', 'スタート'); const t0 = E.world.now();
+  let t = 0; for (; t < 200 && st(E, 'a27r')?.ph !== 'go'; t++) { seen16(E); await step(E.world, E.bots); } assert.equal(st(E, 'a27r')?.ph, 'go', 'スタート'); const t0 = E.world.now();
   for (t = 0; t < max && st(E, 'a27r')?.ph === 'go' && !until(E); t++) { for (const p of pads) drive(E, p); await step(E.world, E.bots); }
   return { ms: E.world.now() - t0, list: st(E, 'a27r')?.list };
 }
@@ -72,7 +73,7 @@ for (const [n, skills] of [[1, [1]], [1, [0]], [2, [1, 0]], [5, [1, 0.5, 0, 1, 0
 // 読みこみの 遅い 人が いる 間は 始まらない・ずっと 止まって いても 12秒で 始まる
 {
   const E = await family(15822, 2); await accept(E, 'a27'); await talkTo(E.bot, RIVER, 'qv_a27_host', 0, { bots: others(E, E.bot) }); const slow = E.bots[1].s, t0 = E.world.now(); slow.busy = true;
-  while (E.world.now() - t0 < 9000) await step(E.world, E.bots); assert.equal(st(E, 'a27r').ph, 'ready', '待つ'); while (E.world.now() - t0 < 17000) await step(E.world, E.bots); assert.equal(st(E, 'a27r').ph, 'go', '待つのは 12秒まで');
+  while (E.world.now() - t0 < 9000) { seen16(E, [E.bot]); await step(E.world, E.bots); } assert.equal(st(E, 'a27r').ph, 'ready', '待つ'); while (E.world.now() - t0 < 17000) await step(E.world, E.bots); assert.equal(st(E, 'a27r').ph, 'go', '待つのは 12秒まで');
   slow.busy = false; const P = [pad(E.bot), pad(E.bots[1])], r = await race(E, P); assert.ok(r.list.filter((e) => e.human).length === 2 && P[1].R.fin, 'あとから でも 走れる'); await home(E);
 }
 // 遊びの 外で 川に いても（つなぎ直し など）、歩いて 帰れる

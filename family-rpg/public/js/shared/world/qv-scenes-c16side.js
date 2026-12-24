@@ -22,14 +22,14 @@ const cid = (s) => s.char.id;
 const RACE = {
   map: RACE_MAP16, perHud: true,
   want: (c, os) => !!c.flags?.[qvFlag.on('a27')] || os.qvAgain === 'a27r',
-  init(g, k) { g.live = true; g.st = { ph: 'ready', t: 0, sd: Math.floor(k.rng.next() * COURSES16) % COURSES16, key: Math.floor(k.rng.next() * 1e9), run: new Map(), riv: [] }; },
+  init(g, k) { g.live = true; g.st = { ph: 'ready', t: 0, sd: Math.floor(k.rng.next() * COURSES16) % COURSES16, key: Math.floor(k.rng.next() * 1e9), rdy: new Set(), run: new Map(), riv: [] }; },
   // 線の 前に ならんで いる 間は、川へ 出ない（画面の 側も 止める。古い 画面でも 先に 行けない）
   block: (g) => (g.st.ph === 'go' ? [] : Array.from({ length: 13 }, (_, i) => [6 + i, Y0 - 2])),
   tick(g, dt, k) {
     const st = g.st; st.t += dt;
     if (st.ph === 'ready') {
-      // 遅い 端末: 全員の 画面が 川に 着くまで 待つ（だれかが 止まって いても 12秒で 始める）
-      st.hold = (st.hold || 0) + dt; if (st.hold < 12000 && g.people.some((s) => !s.away && (s.busy || s.battleId))) { st.t = 0; st.set = false; return; }
+      // 遅い 端末: 全員の 画面が 川に 着いて、会話も 読み終わるまで 待つ（だれかが 止まって いても 12秒で 始める）
+      st.hold = (st.hold || 0) + dt; if (st.hold < 12000 && g.people.some((s) => !s.away && (s.busy || s.battleId || !st.rdy.has(cid(s))))) { st.t = 0; st.set = false; return; }
       if (!st.set) { st.set = true; k.parts.forEach((s, i) => k.put(s, MID + LANES[i % 5], Y0 + 0.02, 'up')); }
       const people = g.people.length; if (st.n !== people) { st.n = people; st.t = 0; st.set = false; } // あとから 着いた 人も ならぶ
       if (st.t > 1500) { st.ph = 'count'; st.t = 0; st.c = -1; }
@@ -101,9 +101,11 @@ function finish27(g, k) {
     ...home27(),
   ]);
 }
-// 画面から: { k: 番号, n: 取った 数, l: おくれ, h: 当たった 岩, f: 着いた }。ふえる 方だけ 受けとる
+// 画面から: { k, r: 1 } … 川が 見えた（数え始めて よい）・{ k: 番号, n: 取った 数, l: おくれ, h: 当たった 岩, f: 着いた }。ふえる 方だけ 受けとる
 export function raceMsg16(world, s, msg) {
-  const g = sceneOf(world, s), st = g?.st; if (g?.id !== 'a27r' || st.ph !== 'go' || msg.k !== st.key) return;
+  const g = sceneOf(world, s), st = g?.st; if (g?.id !== 'a27r' || msg.k !== st.key) return;
+  if (st.ph === 'ready' && msg.r) { st.rdy.add(cid(s)); return; }
+  if (st.ph !== 'go') return;
   const r = st.run.get(cid(s)), C = course16(st.sd), num = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v)) || 0)); if (!r) return;
   r.n = Math.max(r.n, num(msg.n, C.gems.length)); r.lost = Math.max(r.lost, num(msg.l, LOST)); r.hits = Math.max(r.hits, num(msg.h, C.rocks.length));
   if (msg.f && k0(world, st) > RACE_MS - 1500) r.fin = true;

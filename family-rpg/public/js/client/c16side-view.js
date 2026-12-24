@@ -14,6 +14,9 @@ export function stepRace16(f, dt, controls) {
   const [ph, ms0, seed, key, lost, n] = f.qs.rc, me = f.me, now = clock(); let r = f.race16;
   if (!r || r.key !== key) r = f.race16 = { key, C: course16(seed), R: makeRun16(me.x, lost), n0: n, t0: null, sent: '', at: 0, last: now, combo: 0 };
   const side = controls.canMove && !f.game.sky?.blocksMove?.() ? Math.max(-1, Math.min(1, controls.dir.x || 0)) : 0, x = me.x + side * SIDE * Math.min(100, dt) / 1000, frame = now - r.last; r.last = now;
+  // 会話を 読み終わって 川が 見えたら 知らせる（サーバーは 全員の 知らせを 待って 数え始める）。始まっても 見て いる 会話が のこって いたら、のこりを 飛ばす
+  const S = f.game.script;
+  if (ph === 'ready') { if (!S?.running && !f.game.busy && now - r.at > 500) { r.at = now; f.game.net.send({ t: 'race16', k: key, r: 1 }); } } else if (S?.running) S.skipForBattle();
   me.moving = false; me.running = false; me.dir = 'up';
   if (ph !== 'go') { const [a, b] = lane16(0); if (Math.abs(me.y - Y0) < 2) me.x = Math.max(a, Math.min(b, x)); r.R.x = me.x; return true; }
   if (r.t0 === null) { r.t0 = now - ms0; r.R.x = me.x; if (ms0 > 1500) r.R.d = Math.max(0, Math.min(LEN, V * (ms0 - r.R.lost) / 1000)); } // つなぎ直した 人は、今の 所から
