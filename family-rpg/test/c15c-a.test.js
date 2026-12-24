@@ -8,6 +8,8 @@ import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { PART5_C15C_OPEN, C15C, C15C_LINE, C15C_MAP, C15C_MAP_IDS, C15C_GO_OBJ } from '../public/js/shared/maps/c15c-flags.js';
 import { C15C_CHEST_IDS, C15C_FOLK } from '../public/js/shared/maps/c15c-names.js';
 import { VIL_POS15C as V, JUN_POS15C as J, FALL_POS15C as F, COVE_POS15C as P } from '../public/js/shared/maps/c15c-rows.js';
+import { FIXED_C15C, ZONE_BG_C15C } from '../public/js/shared/data/encounters-c15c.js';
+import { battleBgSpec } from '../public/js/client/render/battlefx.js';
 import { c15cScripts, objective15c, C15C_OBJ_ALL, CH15C_OBJECTIVE_TARGETS, CH15C_OBJECTIVE_TALK, TALK } from '../public/js/shared/data/story-c15c.js';
 import { SIGS, hitsOf, drumLine, drumKnown, drumNoise, sigFlag, judgeBeat } from '../public/js/shared/drum-talk.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
@@ -87,4 +89,9 @@ test('クエスト a24〜a26: 1人でも 2人でも 終わる・でたらめに 
 test('つなぎ（第153回）: 魔物の 表は 密林・滝・入江・入江は ボスの あとだけ・店の 8品・見た目の 6品は 別々の 所で 1回ずつ・負けた 時は 入江の 手前', () => {
   const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c15c-wire-play.mjs'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 });
   assert.equal(r.status, 0, r.stderr.slice(-800));
+});
+
+test('入江は いつも 夜: 戦いの 背景も 夜の 絵', () => {
+  assert.equal(MAPS[C15C_MAP.cove].night15, true);
+  for (const bg of [...Object.values(FIXED_C15C).map((e) => e.bg), ZONE_BG_C15C.t15c_cove]) assert.ok(battleBgSpec(bg)?.night, bg);
 });
