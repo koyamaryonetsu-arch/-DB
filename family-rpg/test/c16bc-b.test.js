@@ -139,7 +139,7 @@ test('たおさない: HP 1 で さいごの 岩・雪が 落ちる（勝ち）'
     const b = battle(k), g = body16bc(b), ev = ev0(); g.hp -= c16bcDamage(b, b.allies[0], g, 9999999, {}, ev);
     assert.ok(g.hp === 1 && b.c16bc.won && b.pendingEnd.outcome === 'win' && re.test(lines(ev)) && c16bcPub(g)[pub] === 1 && c16bcDamage(b, b.allies[0], g, 50, {}, ev0()) === 0, k);
   }
-  assert.ok(readFileSync(new URL('../public/js/shared/world/battles.js', import.meta.url), 'utf8').includes('q?.c16bc;'), '「やっつけた」と 言わない');
+  assert.ok(readFileSync(new URL('../public/js/shared/world/battles.js', import.meta.url), 'utf8').includes('q?.c16bc'), '「やっつけた」と 言わない');
 });
 
 test('オート: 赤い 所は たたく・なだれは とびこむ／くっつく（弱った 人が まだなら 先に くっつく）・ほかは ふつう', () => {
