@@ -8,6 +8,7 @@ import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './render/c15-scenery.js';
 import { c15Light, light2D } from './render/c15-light.js';
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
+import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
 import { heroCanvas, heroLookKey } from './render/hero.js';
 // 第136回: 人の なめらかな うごき（8コマ・息・まばたき）と 絵の こまかさ
@@ -261,7 +262,7 @@ export function npcSprite(kind, dir, frame) {
   const o = npcOpts(kind);
   if (o) return charSprite(`n:${kind}`, o, dir, frame);
   const c = specialSprite(kind, dir, frame);
-  if (c && !c.sw && /^c15_/.test(kind)) c.sw = 8 + (c.width / (c.res || 1)) * (kind.startsWith('c15_buddy') ? 0.42 : 0.3); // 第150回: まわりの すきまが 広い 絵は、影を 足もとの はばに
+  if (c && !c.sw && /^c15[cd]?_/.test(kind)) c.sw = 8 + (c.width / (c.res || 1)) * (kind.startsWith('c15_buddy') ? 0.42 : 0.3); // 第150回: まわりの すきまが 広い 絵は、影を 足もとの はばに
   return c;
 }
 
@@ -1270,6 +1271,7 @@ export class Field {
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
+    if (m.king || this.king15) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
     this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら
     if (m.sparkles) {
@@ -1341,7 +1343,7 @@ export class Field {
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
       if (a.sprite === SHADE_SPRITE) continue;
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.actorFrame(a)), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
+      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
     if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     drawQs2D(this, objs, camX, camY);
@@ -1358,6 +1360,7 @@ export class Field {
     // 第150回: 第5部（立って いる 物・草・首長・うしろの 人の 影）
     sceneObjs2D(this, ctx, objs, camX, camY, this.vw, this.vh);
     if (m.herd) herdObjs2D(this, ctx, objs, camX, camY, this.vw);
+    if (m.king || this.king15) kingObjs2D(this, ctx, objs, camX, camY, this.vw);
     if (r.under) shades2D(this, ctx, objs, camX, camY);
     objs.sort((a, b) => a.y - b.y);
     for (const o of objs) o.draw();
@@ -1730,7 +1733,7 @@ export class Field {
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
       if (a.sprite === SHADE_SPRITE) continue; // 海の 面に 描く（render/c15ax-shade.js）
-      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.actorFrame(a)), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
+      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: this.actorSprite(a), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
     if (this.map.c15) buddyObjs3D(this, out); // 第150回: 相棒
     addQs3D(this, out);
@@ -1795,6 +1798,13 @@ export class Field {
   }
 
   // 役者の コマ（'…_roll' … ころがる 物。すすんだ 分だけ 4コマで まわる。止まると 止まる）
+  // 'ride:<乗り物>' … だれも 乗って いない 乗り物が 走る（第154回。相棒 'ride:c15_buddy_run'・くら つき 'ride:c15_buddy_ride'）
+  actorSprite(a) {
+    const s = String(a.sprite);
+    if (!s.startsWith('ride:')) return npcSprite(a.sprite, a.dir, this.actorFrame(a));
+    const id = s.slice(5);
+    return this.mountOnly(id, a.dir || 'left', this.time) || (id.startsWith('c15_buddy') ? npcSprite('c15_buddy_4', a.dir, this.walkFrame(true)) : null);
+  }
   actorFrame(a) {
     if (String(a.sprite).endsWith('_roll')) return ((Math.floor((a.x + a.y * 0.7) * 3.2) % 4) + 4) % 4;
     return this.walkFrame(true);

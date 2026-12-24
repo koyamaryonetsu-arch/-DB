@@ -16,7 +16,8 @@ const C14A = { c14a_plate: [36, 32], c14a_mist: [36, 34], c14a_sack: [36, 34], c
   c14b_bean: [40, 32], c14b_vine: [38, 38], c14b_beetle: [38, 34], c14b_teapot: [42, 36], c14b_cushion: [42, 36], c14b_clock: [34, 38], c14b_goose: [72, 64], c14b_egg: [18, 18], c14b_gosling: [22, 26], c14b_giant: [84, 98],
   c14c_m_water: [38, 34], c14c_m_bread: [36, 28], c14c_m_lamp: [36, 36], c14c_m_wind: [38, 40], c14c_hw: [68, 78], c14c_hb: [68, 78], c14c_hl: [68, 78], c14c_hf: [68, 78], // 第2幕（第146回 C）・第3幕も おなじ
   c14d_m_plate: [40, 38], c14d_m_page: [46, 34], c14d_m_chair: [38, 34], c14d_m_mist: [40, 34], c14d_big: [128, 116], // 第4幕（第148回 C）も おなじ
-  c15c_captain: [128, 116], c15c_ship: [128, 116], c15c_barrel: [34, 28], c15c_tick: [90, 88] }; // 第5部 第1章 第3幕の 船団（第153回 C2）
+  c15c_captain: [128, 116], c15c_ship: [128, 116], c15c_barrel: [34, 28], c15c_tick: [90, 88], // 第5部 第1章 第3幕の 船団（第153回 C2）
+  c15d_skull: [56, 42], c15d_club: [62, 44], c15d_vulture: [56, 48], c15d_dust: [54, 40], c15d_beetle: [54, 34], c15d_raptor: [60, 44], c15d_pack: [112, 74], c15d_king: [150, 98] }; // 第5部 第1章 第4幕（第154回）
 const waiting = (id) => !MONSTERS[id.replace(/~\w+$/, '')] && C14A[id.replace(/~\w+$/, '')];
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
