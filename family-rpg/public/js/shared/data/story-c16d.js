@@ -204,7 +204,7 @@ const calmScene = (again) => [
   ...S(CZ, 'まざってません。\n赤は、赤のままです。', '青は、青のままで。\n…そろってます。'),
   sfx('wind'), ...N('山が、長い長い息をはいた。\nみんなの前髪が、ふわっと浮いた。'),
   ['item', 'star_shard', 18], ['item', 'silver_shard', 18],
-  ...mark(C16D.boss), ...nameScene(),
+  ...mark(C16D.boss), obj(), ...nameScene(),
 ];
 // 地上（谷）で、2つの 山に 2つで 1組の 名前
 const nameScene = () => {
