@@ -63,3 +63,15 @@ test('魔物 8・大ガニ・大ヤドカリ: 動く。姿ちがいは わくが
   }
 });
 test('戦いの 背景 3つ（昼と 夜）', () => { for (const id of ['c15a_beach', 'c15a_grass', 'c15a_shell']) { assert.equal(battleBgSpec(id).hi, 3); assert.ok(battleBgSpec(`${id}_night`).night && battleBgSpec(`${id}_night`).deco === id); } });
+test('第3幕 ドンドコ村: タイル 1521〜1564・立って いる 物・人・太鼓の 合図・魔物・色の こわれが ない', async () => {
+  const { C15C_PAINTERS, C15C_FRAMES } = await import('../public/js/client/render/tiles-c15c.js'), { C15C_SPECIALS, C15C_SIG_BEAT } = await import('../public/js/client/render/c15c-npc-art.js'), { C15C } = await import('../public/js/client/render/mon-fine-c15c.js');
+  const L = Object.entries(T).filter(([k]) => k.startsWith('C15C_')); assert.equal(L.length, 44);
+  for (const [k, id] of L) { assert.ok(TILE_INFO[id] && C15C_PAINTERS[id] && id >= 1521 && id <= 1590, k); for (const v of [0, 5, 15, 21, 40]) for (let f = 0; f < (C15C_FRAMES[id] || 1); f++) for (const m of [0, 15, 17, 18, 0x55, 0xff, 68, 200]) { const p = new Painter(16, 16); C15C_PAINTERS[id](p, v, f, m); assert.ok(p.px.every((c) => /^#[0-9a-f]{6}$/.test(c)), `${k} ${v} ${f} ${m}`); } if (C15A_STAND.has(id) && k !== 'C15C_FILL') assert.ok(SCENE_OF[id], k); }
+  for (const k of ['bigtree', 'fall0', 'fall3', 'ship15c']) assert.ok(SCENE_PARTS[k], k);
+  for (const k of C15C_SPECIALS) assert.ok(C9A_SPECIALS.includes(k), k);
+  for (const k of ['c15c_oodon', 'c15c_doko', 'c15c_master', 'c15c_cookb', 'c15c_nurse']) for (const d of ['down', 'left', 'right', 'up']) assert.ok(paintSpecial(k, d, 1).px.some(Boolean), k);
+  assert.deepEqual(C15C_SIG_BEAT, { 1: 'DdD', 2: 'dD', 3: 'ddD', 4: 'DDDD', 5: 'dDd' }); assert.equal(new Set([1, 2, 3, 4, 5].map((n) => paintSpecial(`c15c_sig_${n}_say`, 'down', 0).px.join())).size, 5);
+  for (const id of ['c15c_village', 'c15c_jungle', 'c15c_fall', 'c15c_cove']) assert.ok(battleBgSpec(id).hi === 3 && battleBgSpec(`${id}_night`).night && battleBgSpec(`${id}_night`).deco === id, id);
+  for (const id of ['c15c_cage~open', 'c15c_cage~full']) { assert.deepEqual(MON_FINE[id].size, MON_FINE.c15c_cage.size); assert.ok(MONSTER_ART[id] && !same(paintMon({ art: id, f: 0 }), paintMon({ art: 'c15c_cage', f: 0 })), id); }
+  for (const id of Object.keys(C15C)) { assert.deepEqual(MONSTER_ART[id].size, MON_FINE[id].size); assert.ok(!same(paintMon({ art: id, f: 0 }), paintMon({ art: id, f: 2 })), id); }
+});

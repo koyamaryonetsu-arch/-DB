@@ -162,7 +162,7 @@ test('名前の 約束: 小さな フラグ・マップ・決まった 戦い・
   for (let n = 891; n <= 920; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13B_'), `タイル ${n}`);
   for (let n = 921; n <= 950; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13C_'), `タイル ${n}`);
   for (let n = 951; n <= 980; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C13D_'), `タイル ${n}`);
-  for (let n = 981; n < 1900; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith(n <= 1040 ? 'C14A_' : n <= 1060 ? 'C14AX_' : n <= 1120 ? 'C14B_' : n <= 1140 ? 'C14BX_' : n <= 1200 ? 'C14C_' : n <= 1240 ? 'C14CX_' : n <= 1300 ? 'C14D_' : n <= 1400 ? 'C15A_' : n >= 1611 && n <= 1660 ? 'C15D_' : 'C15AX_'), `タイル ${n}`);
+  for (let n = 981; n < 1900; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith(n <= 1040 ? 'C14A_' : n <= 1060 ? 'C14AX_' : n <= 1120 ? 'C14B_' : n <= 1140 ? 'C14BX_' : n <= 1200 ? 'C14C_' : n <= 1240 ? 'C14CX_' : n <= 1300 ? 'C14D_' : n <= 1400 ? 'C15A_' : n >= 1521 && n <= 1590 ? 'C15C_' : n >= 1611 && n <= 1660 ? 'C15D_' : 'C15AX_'), `タイル ${n}`);
   for (let n = C9A_TILE_FIRST; n <= C9A_TILE_LAST; n++) assert.ok(!used.includes(n) || Object.keys(T).find((k) => T[k] === n).startsWith('C9A_'), `タイル ${n}`);
   // 第3部の マップは A班が 作った（maps/c9a.js）。ほかの 第3部の マップは まだ ない。ボスの 魔物は B班が 作った（data/monsters-c9a.js）
   for (const id of C9A_MAP_IDS) assert.ok(id in MAPS, `${id} は A班が 作った`);
