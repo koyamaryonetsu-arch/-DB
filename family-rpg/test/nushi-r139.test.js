@@ -438,6 +438,6 @@ test('幻の主（Lv180まで）が いても、物語の 追いつきの 上限
   const { storyTopLv, enemyCatchLv } = await import('../public/js/shared/data/exp-slow.js');
   const top = Math.max(...Object.entries(MONSTERS).filter(([id, m]) => !m.boss && !/^(tm|nushi)_/.test(id)).map(([, m]) => m.lv || 0));
   assert.equal(storyTopLv(), top);
-  assert.ok(top <= 152, String(top)); // 第146回: 第4部 第3章 第2幕を 開けると 150・第3幕を 開けると 152
+  assert.ok(top <= 157, String(top)); // 第146回: 第4部 第3章 第2幕を 開けると 150・第3幕を 開けると 152・第5部 第1幕を 開けると 157
   assert.equal(enemyCatchLv({ species: 'nushi_futago_w', lv: 180 }), top);
 });
