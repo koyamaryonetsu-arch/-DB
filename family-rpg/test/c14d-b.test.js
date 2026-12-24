@@ -237,7 +237,7 @@ test('大事な 装備「わけあう日の…」: 武器の 種類ごと ＋ �
   assert.equal(wakeauOf('no_such_job'), C14D_TREASURE_ID.apron);
   const no = { equip: {}, inventory: [{ id: 'herb', n: 3 }] };
   assert.ok(!hasWakeau(no) && !hasWakeau({ ...no, inventory: [{ id: 'c14d_t_sword', n: 0 }] }));
-  for (const c of [{ equip: { weapon: 'c14d_t_sword+3' } }, { inventory: [{ id: 'c14d_t_apron', n: 1 }] }, { bank: { items: [{ id: 'c14d_t_bat+1', n: 1 }] } }, { companions: [{ char: { equip: { weapon: 'c14d_t_axe' } } }] }]) assert.ok(hasWakeau(c), JSON.stringify(c));
+  for (const c of [{ equip: { weapon: 'c14d_t_sword+3' } }, { items: [{ id: 'c14d_t_apron', n: 1 }] }, { bank: { items: [{ id: 'c14d_t_bat+1', n: 1 }] } }, { companions: [{ char: { equip: { weapon: 'c14d_t_axe' } } }] }]) assert.ok(hasWakeau(c), JSON.stringify(c));
   assert.ok(VEHICLES[C14D_VEHICLE].name === '大皿のふね' && VEHICLES[C14D_VEHICLE].gift);
 });
 
