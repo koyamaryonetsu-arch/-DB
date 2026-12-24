@@ -152,8 +152,10 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
     let i = 0;
     const sources = () => {
       if (i >= rels.length) {
-        try { packFor(version()); } catch { /* */ }
-        return setImmediate(step);
+        // パックを ちぢめ おわってから 1つずつへ（同時に すると、CPUを とりあって ゲームが 長く 止まる）
+        const next = () => setImmediate(step);
+        try { packFor(version()).pack.all.then(next, next); } catch { next(); }
+        return undefined;
       }
       try { sourceHash(root, rels[i], slims); } catch { /* */ }
       i++;
@@ -187,8 +189,10 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
     const pk = { body: null, size: pBody.length, etag: `W/"${contentHash(pBody)}"`, enc: {} };
     // パックは 大きいので、ゲームを 止めない ように べつの 糸で ちぢめる。
     // gzip（はやく できる）が できたら 送れる。br（よく ちぢむ）は できしだい そちらを 使う
+    //   br の 強さは 6: 9 だと 5% 小さいが、CPU を 14秒 使い、起動して 1分 近く 間に合わない（6 は 2秒）
     pk.ready = new Promise((ok) => zlib.gzip(pBody, { level: 6 }, (e, b) => { pk.enc.gzip = e ? null : b; ok(); }));
-    zlib.brotliCompress(pBody, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_LGWIN]: 24, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pBody.length } }, (e, b) => { if (!e) pk.enc.br = b; });
+    const br = new Promise((ok) => zlib.brotliCompress(pBody, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6, [zlib.constants.BROTLI_PARAM_LGWIN]: 24, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: pBody.length } }, (e, b) => { if (!e) pk.enc.br = b; ok(); }));
+    pk.all = Promise.all([pk.ready, br]);
     packs = { v, manifest: { body: mBody, etag: `W/"${contentHash(mBody)}"`, enc: {} }, pack: pk, files: m.files, parts: new Map() };
     return packs;
   }
