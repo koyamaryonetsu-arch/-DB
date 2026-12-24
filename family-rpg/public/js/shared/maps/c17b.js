@@ -16,7 +16,7 @@ import { landName } from '../land-names.js';
 
 export const C17B_CHESTS = { c17b_b1: { item: 'star_shard', n: 18 }, c17b_b2: { item: 'land_shard', n: 20 }, c17b_b3: { gold: 39000 }, c17b_b4: { item: 'silver_shard', n: 22 }, c17b_b5: { item: 'star_sand', n: 20 } };
 const LEG = {
-  '%': TB.WALL, o: TB.FLOOR, a: TB.AISLE, e: TB.CLEAR, c: TB.CRADLE, s: TB.SHELL, l: TB.LAMP, D: TB.DOOR, '.': TB.FILL,
+  '%': TB.WALL, I: TB.RIB, o: TB.FLOOR, a: TB.AISLE, e: TB.CLEAR, c: TB.CRADLE, s: TB.SHELL, l: TB.LAMP, D: TB.DOOR, '.': TB.FILL,
   '*': TB.SKY, M: TB.MOON, v: TB.BUMP, g: TB.GRASS, p: TB.WAY, f: TB.FLOWER, b: TB.BED, T: TB.TREE, B: TB.SLAB,
   S: T.C15A_SAND, W: T.C15A_WET, F: T.C15A_FOAM, w: T.C15A_SEA, R: T.C15A_ROCK,
 };

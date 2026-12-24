@@ -1,5 +1,5 @@
 // 第5部 第3章 第2幕（第159回）の マップの 形（maps/c17b.js が 読む）※ ネタバレ注意（docs/plan-part5-ch3.md）
-//   ゆりかごの 間: % かべ / o 床 / a 通り道（4マス）/ e 一番 奥の 広い 所 / c ゆりかご（ぜんぶで 1023。1024番だけは 物の 絵）/ s からの かけら / l 灯り / D 戸（よこ3の まん中）/ . 足もと
+//   ゆりかごの 間: % かべ / o 床 / a 通り道（4マス）/ e 一番 奥の 広い 所 / c ゆりかご（ぜんぶで 1023。1024番だけは 物の 絵）/ s からの かけら / I 船の あばら / l 灯り / D 戸（よこ3の まん中）/ . 足もと
 //   船の 庭: * うその 空 / M 二つの 月 / v へこんだ 空 / g 紫の 草 / p 小道 / f 花 / b 花壇 / T 丸い 木 / B 石の 板（よこ3）
 //   昔の 海岸: S 砂 / W ぬれた 砂 / F 波打ちぎわ / w 海 / R 岩
 import { grid, toRows, fill, put, disc, rnd } from './c16b-rows.js';
@@ -11,7 +11,7 @@ export const HALL_POS17B = {
   lastScene: { x: 2, y: 19, w: 61, h: 1 }, stand1: { x: CX, y: 15 }, last: { x: CX, y: 11 }, door: { x: CX, y: 4 }, doorIn: { x: CX, y: 7 },
   // 走る 道の かど（北から 南へ。地図の 右へ 曲がる 所が 2つ）
   run: [{ x: CX, y: 9 }, { x: CX, y: 24 }, { x: 49, y: 24 }, { x: 49, y: 43 }, { x: 15, y: 43 }, { x: 15, y: 63 }, { x: 49, y: 63 }, { x: 49, y: 82 }, { x: CX, y: 82 }, { x: CX, y: 101 }],
-  goal: { x: CX, y: 99 }, robo: { x: 28, y: 89 }, light: { x: 37, y: 79 },
+  goal: { x: CX, y: 99 }, ribs: [34, 54, 72], robo: { x: 28, y: 89 }, light: { x: 37, y: 79 },
 };
 export const HALL_CHESTS17B = [[7, 80], [59, 58], [6, 30]];
 const HALL = (() => {
@@ -25,6 +25,7 @@ const HALL = (() => {
   for (let y = H - 7; y >= 6; y -= 2) for (let x = 3; x < W - 3; x += 2) if (g[y][x] === 'o' && g[y][x - 1] !== 'a' && g[y][x + 1] !== 'a' && !busy.some((q) => Math.abs(q.x - x) < 2 && Math.abs(q.y - y) < 2)) spots.push([x, y]);
   while (spots.length > 1023) spots.splice(Math.floor(((rnd(spots.length, 7) + 0.5) / 100) * spots.length) % spots.length, 1);
   put(g, spots, 'c');
+  for (const y of P.ribs) fill(g, 2, y, W - 3, y, 'I', ['o']); // 船の あばら: 通り道の 所だけ 開いて いる（道が 曲がりくねる）
   for (let y = 7; y < H - 6; y++) for (let x = 3; x < W - 3; x++) if (g[y][x] === 'o' && rnd(x, y) > 96) g[y][x] = 's';
   put(g, [[28, 98], [36, 98], [24, 11], [40, 11]], 'l');
   fill(g, P.door.x - 1, 4, P.door.x + 1, 4, '.'); g[4][P.door.x] = 'D';

@@ -77,8 +77,8 @@ const RUNNING = {
     const say = (text, f = null, t = 2300) => st.q.push({ text, f, t });
     // 船の 声: 先頭の 人の 場所で 進む（9〜2）。1は だれかが 着く すこし 前から
     const front = Math.max(0, ...here.map(along17)); st.far = Math.max(st.far, front);
-    const n = st.far > RUN_LEN - 9 || here.some(inGoal) ? 1 : Math.max(2, 9 - Math.floor((st.far / (RUN_LEN - 9)) * 8)); if (n < st.n) { st.n = n; k.sfx(C17B_RUN.pon); }
-    fam.forEach((s, i) => { if (!st.called.has(s.id) && Math.abs(along17(s) - RIGHT[i % 2] + 1) < 5) { st.called.add(s.id); say(C17B_RUN.name(s.char.name), () => k.pop(s.x, s.y - 1.6, '→', 1500)); } });
+    const n = st.far > RUN_LEN - 9 || here.some(inGoal) ? 1 : Math.max(2, 9 - Math.floor((st.far / (RUN_LEN - 9)) * 8)); if ((st.nt = (st.nt || 0) - dt) <= 0 && n < st.n) { st.nt = st.n - n > 1 ? 700 : 1100; st.n--; k.sfx(C17B_RUN.pon); } // 1つずつ
+    fam.forEach((s, i) => { if (!st.called.has(s.id) && along17(s) > RIGHT[i % 2] - 5 && along17(s) < RIGHT[i % 2] + 24) { st.called.add(s.id); say(C17B_RUN.name(s.char.name), () => k.pop(s.x, s.y - 1.6, '→', 1500)); } });
     const once = (id, d, f) => { if (st.far >= d && !st.did.has(id)) { st.did.add(id); f(); } };
     once('no', NOKT, () => { say(C17B_RUN.nocto[0], null, 1300); say(C17B_RUN.nocto[1], () => { k.sfx('hit'); k.sfx('shake:180'); }, 1100); say(C17B_RUN.nocto[2]); });
     once('hand', HANDS, () => say(C17B_RUN.hands)); once('pal', PAL, () => say(C17B_RUN.pal, () => k.sfx('c15_kyu')));
@@ -91,7 +91,7 @@ const RUNNING = {
     const late = here.filter((s) => !inGoal(s)), run = late.filter((s) => (st.still.get(s.id)?.t || 0) < HAND17);
     if (run.length) { st.all = 0; if ((st.onet -= dt) <= 0) { st.onet = ONE; const i = st.one++; k.sfx(C17B_RUN.pon); if (!st.q.length) { say(C17B_RUN.one[Math.min(i, 2)], null, 1800); if (i > 1 && i % 2 === 0) say(C17B_RUN.wait, null, 2600); } } return; }
     if (late.length && !st.did.has('carry')) { st.did.add('carry'); st.q = []; st.qt = 0; say(C17B_RUN.carry, null, 1700); k.parts.filter((s) => !inGoal(s)).forEach((s, i) => k.put(s, H.goal.x + 0.5 + [0, -1, 1, 0][i % 4], H.goal.y + 0.5 - (i > 2 ? 1 : 0), 'down')); }
-    st.all += dt; if (st.all > (late.length || st.did.has('carry') ? 2000 : 900)) { g.os.char.flags[C17B_MARK.out] = true; st.full = 0; st.hand = 0; k.sync(); }
+    st.all += dt; if (st.n < 2 && st.all > (late.length || st.did.has('carry') ? 2000 : 900)) { g.os.char.flags[C17B_MARK.out] = true; st.full = 0; st.hand = 0; k.sync(); }
   },
   use: (g, s) => inGoal(s),
   block: () => H.south.flatMap((q) => [[q.x - 1, q.y - 1], [q.x, q.y - 1], [q.x + 1, q.y - 1]]), // みんなが 着くまで、南の 戸の 前で 待つ
