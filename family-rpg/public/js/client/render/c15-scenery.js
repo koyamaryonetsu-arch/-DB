@@ -18,7 +18,7 @@ import { makeCanvas } from './pixel.js';
 import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
 import { meltSheet } from './c16bc-ground.js';
-import { ringNow, glint, glintLean, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
+import { ringNow, glint, glintLean, goldLeaf, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
 const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`], a17 = (k) => T[`C17A_${k}`];
@@ -241,7 +241,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : OPEN.test(e.k) ? e.y - 0.6 : e.y, draw: () => {
       const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [l0, low] = bend(e, folk, now), gl = P.glint ? glint(ring, e.x, e.y, now / 1000) : 0, lean = l0 + glintLean(gl, e.x, now / 1000);
       ctx.save(); ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h);
-      if (gl > 0.03) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(0.6, gl * 0.55); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); } // 光る 葉
+      if (gl > 0.03) { const g = (A.gold ||= new Map()); let o = g.get(k); if (!o) g.set(k, o = goldLeaf(A.canvas, ax * K, ay * K, w * K, h * K)); ctx.globalAlpha = Math.min(1, gl); ctx.drawImage(o, -P.x, -P.y, w, h); } // 光る 葉
       ctx.restore();
     } });
   };

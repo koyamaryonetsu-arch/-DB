@@ -8,7 +8,7 @@ import { C16D_MAP } from './c16d-flags.js';
 import { DOOR_POS16D } from './c16d-rows.js';
 import { TE } from './c17a-tiles.js';
 import { C17A, C17A_MAP, C17A_NEED, C17A_TABLE, C17A_TRACKS, C17A_SHOP_OPEN, PART5_C17A_OPEN, hideC17a } from './c17a-flags.js';
-import { C17A_MARK, C17A_CHEST_IDS, C17A_SHOP, C17A_IRON_NAME, C17A_PLAZA_NAME, C17A_CRACK_NAME, C17A_ROOM_NAME, PIKA17 } from './c17a-names.js';
+import { C17A_MARK, C17A_CHEST_IDS, C17A_SHOP, C17A_IRON_NAME, C17A_PLAZA_NAME, C17A_CRACK_NAME, C17A_ROOM_NAME, PIKA17, roboArt17 } from './c17a-names.js';
 import { IRON_ROWS17A, IRON_POS17A, IRON_CHESTS17A, DECOR17A, ROBOS17A, PILES17A, PLATES17A, DENTS17A, DEEP17A, ROOM_ROWS17A, ROOM_POS17A, ROOM_CHESTS17A } from './c17a-rows.js';
 import { landName } from '../land-names.js';
 
@@ -28,8 +28,6 @@ const inside = ([x0, y0, w, h], x, y) => x >= x0 && y >= y0 && x < x0 + w && y <
 
 function buildIron() {
   const P = IRON_POS17A, rows = IRON_ROWS17A, m = base(C17A_MAP.iron, C17A_IRON_NAME, rows, LEG, SAFE, { ...look, bgm: C17A_TRACKS.iron, air17: { shafts: 1, motes: 1, tint: '255,238,184' } });
-  const D = DOOR_POS16D.door;
-  for (const d of P.south) warp(m, d, C16D_MAP.door, { x: D.x, y: D.y + 2 }, 'down');
   for (const x of [-1, 0, 1]) { const q = { x: P.door.x + x, y: P.door.y }; gate(m, q, x ? TE.FILL : TE.GATE, x ? TE.GATE_SIDE : TE.GATE_ON, C17A.pika); warp(m, q, C17A_MAP.room, ROOM_POS17A.arrive, 'up', after(C17A.pika)); act(m, q.x, q.y, 'c17a_x_gate', after([], C17A.pika)); }
   chests(m, IRON_CHESTS17A, C17A_CHEST_IDS.slice(0, 4), C17A_CHESTS);
   trig(m, 'c17a_forest_event', P.scene, after(C17A.start, C17A.forest));
@@ -40,10 +38,10 @@ function buildIron() {
   trig(m, 'c17a_pika_event', P.pikaScene, after(C17A.blanket, C17A.pika));
   // 人・ロボット
   m.npcs.push(npc('c17a_first', '眠るロボット', [P.first.x, P.first.y], 'c17x_robo_nest', 'c17a_x_nest'));
-  DECOR17A.forEach((q, i) => m.npcs.push(npc(`c17a_d${i + 1}`, '眠るロボット', [q.x, q.y], 'c17x_robo_b', 'c17a_x_robo')));
+  DECOR17A.forEach((q, i) => m.npcs.push(npc(`c17a_d${i + 1}`, '眠るロボット', [q.x, q.y], roboArt17(i + 1, '_b'), 'c17a_x_robo')));
   ROBOS17A.forEach((q, i) => { // 毛布くばりの 間は、遊びの 物（world/qv-scenes-c17a.js）
-    m.npcs.push(npc(`c17a_n${i + 1}`, '眠るロボット', [q.x, q.y], 'c17x_robo_b', 'c17a_x_robo', { show: after([], C17A.round) }));
-    m.npcs.push(npc(`c17a_n${i + 1}b`, '眠るロボット', [q.x, q.y], 'c17x_robo_b', 'c17a_x_robo', { show: after(C17A.blanket) }));
+    m.npcs.push(npc(`c17a_n${i + 1}`, '眠るロボット', [q.x, q.y], roboArt17(i, '_b'), 'c17a_x_robo', { show: after([], C17A.round) }));
+    m.npcs.push(npc(`c17a_n${i + 1}b`, '眠るロボット', [q.x, q.y], roboArt17(i, '_b'), 'c17a_x_robo', { show: after(C17A.blanket) }));
   });
   m.npcs.push(npc('c17a_shop', '店番のロボット', [P.shop.x, P.shop.y], 'c17x_shop', 'c17a_x_shop', { show: after([C17A_SHOP_OPEN, C17A.keeper]) }));
   m.npcs.push(npc('c17a_bug', 'さびを食べる虫', [P.bug.x, P.bug.y], 'c17x_bug', 'c17a_x_bug', { wander: 1 }));
@@ -73,6 +71,7 @@ function buildRoom() {
 export function attachC17a(maps, open = PART5_C17A_OPEN) {
   add(maps, [buildIron(), buildRoom()]);
   if (!open) return;
+  for (const d of IRON_POS17A.south) warp(maps[C17A_MAP.iron], d, C16D_MAP.door, { x: DOOR_POS16D.door.x, y: DOOR_POS16D.door.y + 2 }, 'down'); // 森から とびらの 前へ（閉じて いる 間は 前の 地図と つながない）
   // とびら: たたくと 開く。開いたら 左右に ひらいて 通れる（あとの ひとことは とびらの はし）
   const m = maps[C16D_MAP.door], P = DOOR_POS16D; if (!m) return;
   for (const a of m.actions) if (a.script === 'c16d_x_door') { a.script = 'c17a_knock_event'; a.show = after(C17A_NEED, C17A.start); }

@@ -3,7 +3,8 @@
 //   ・かく 回数: すじ 8 ＋ つぶ 26 まで（どれも 小さな 絵 1まい。重い きかいでは へらす）
 import { hash2 } from '../../shared/rng.js';
 import { makeCanvas } from './pixel.js';
-import { ringNow, ringGlow } from './c17a-ring.js';
+import { T } from '../../shared/tiles.js';
+import { ringNow, ringGlow, ringDim } from './c17a-ring.js';
 
 const H = (i, j, s) => hash2(i, j, 1590 + s), mod = (a, n) => ((a % n) + n) % n, CX = 9, CY = 7, arts = new Map();
 function art(tint) {
@@ -18,17 +19,28 @@ function art(tint) {
   const dot = makeCanvas(16, 16), h = dot.getContext('2d'), y = h.createRadialGradient(8, 8, 0.5, 8, 8, 8); y.addColorStop(0, 'rgba(255,255,240,1)'); y.addColorStop(0.3, `rgba(${tint},0.8)`); y.addColorStop(1, `rgba(${tint},0)`); h.fillStyle = y; h.fillRect(0, 0, 16, 16);
   const o = { beam, pool, dot }; arts.set(tint, o); return o;
 }
+const LISTS = new WeakMap(), TREE = new Set([T.C17A_TREE, T.C17A_TRUNK]);
+function trees(m) { let l = LISTS.get(m); if (!l) { l = []; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (TREE.has(m.tiles[y * m.w + x])) l.push({ x: x + 0.5, y: y + 0.86 }); LISTS.set(m, l); } return l; }
 export function drawAir17(f, ctx, P, flat) {
   const o = f.map?.air17; if (!o) return;
   const A = art(o.tint || '255,240,190'), Q = f.skyFx?.quality ?? 1, t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha, ring = ringNow(f);
   ctx.imageSmoothingEnabled = true;
+  // 森が 鳴る 間: 少し くらく して、木ごとに 金色の にじみ（画面の 中の 木だけ。多くて 24）
+  const dim = ringDim(ring.t); if (dim > 0.004) { ctx.fillStyle = `rgba(22,34,58,${dim.toFixed(3)})`; ctx.fillRect(0, 0, vw, vh); }
+  if (ring.t >= 0) {
+    const G = art('255,206,96').dot; let n = 0; for (const q of trees(f.map)) {
+      if (Math.abs(q.x - cx) > 16 || Math.abs(q.y - cy) > 20 || n >= 24) continue; const g = ringGlow(ring.t, Math.hypot(q.x - ring.x, q.y - ring.y)); if (g < 0.05) continue;
+      const p = flat ? P(q.x, q.y) : P(q.x, q.y, 3.2); if (flat) p.y -= 3.2 * p.k; const z = 7.4 * p.k * (0.9 + g * 0.2); if (p.x + z < 0 || p.x - z > vw || p.y + z < 0 || p.y - z > vh) continue;
+      n++; ctx.globalAlpha = g * 0.5; ctx.drawImage(G, p.x - z / 2, p.y - z / 2, z, z); for (let i = 0; i < 2; i++) { const a = H(q.x, q.y, 20 + i) * 6.28 + ring.t * 0.5, r = (1.2 + H(q.x, q.y, 24 + i) * 1.6) * p.k, s = 0.5 * p.k; ctx.globalAlpha = g * 0.9; ctx.drawImage(A.dot, p.x + Math.cos(a) * r - s / 2, p.y + Math.sin(a) * r * 0.7 - s / 2, s, s); }
+    }
+  }
   if (o.shafts) {
     let n = 0; const N = Math.ceil(8 * Q), X = Math.floor(cx / CX), Y = Math.floor(cy / CY);
     for (let j = 1; j >= -2; j--) for (let i = -2; i <= 2 && n < N; i++) {
       const a = X + i, b = Y + j, x = (a + 0.2 + H(a, b, 1) * 0.6) * CX, y = (b + 0.2 + H(a, b, 2) * 0.6) * CY; if (H(a, b, 3) < 0.34 || x < 1 || y < 1 || x > f.map.w - 1 || y > f.map.h - 1) continue;
       const p = P(x, y), k = p.k / 16, w = 70 * k, h = (flat ? 118 : 104) * k; if (p.x + w < 0 || p.x - w > vw || p.y < 0 || p.y - h > vh) continue;
       const glow = ring.t < 0 ? 0 : ringGlow(ring.t, Math.hypot(x - ring.x, y - ring.y)); n++;
-      ctx.globalAlpha = (0.24 + 0.06 * Math.sin(t / 2600 + a * 1.9 + b)) * (1 + glow * 0.8); ctx.drawImage(A.beam, p.x - w * 0.3, p.y - h, w, h); ctx.globalAlpha *= 0.8; ctx.drawImage(A.pool, p.x - 24 * k, p.y - 13 * k, 48 * k, 24 * k);
+      ctx.globalAlpha = (0.34 + 0.07 * Math.sin(t / 2600 + a * 1.9 + b)) * (1 + glow * 0.8); ctx.drawImage(A.beam, p.x - w * 0.3, p.y - h, w, h); ctx.globalAlpha *= 0.8; ctx.drawImage(A.pool, p.x - 24 * k, p.y - 13 * k, 48 * k, 24 * k);
     }
   }
   if (o.motes) {

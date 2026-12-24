@@ -36,11 +36,11 @@ export function paintC17xSpecial(kind, dir, f0) {
     const s = k.slice(7);
     if (s === 'fly') { const p = new Painter(30, 44); keeper(p, 15, 43, { f }); p.vline(15, 8, 24, '#7f9884'); umb(p, 15, 8); return done(p); }
     if (s === 'roll') { const p = new Painter(18, 18); p.rect(2, 2, 14, 14, MET); p.rect(f ? 2 : 13, 2, 3, 14, MOSS); p.rect(6, f ? 5 : 10, 6, 2, DARK); return done(p); }
-    const p = new Painter(24, 26); keeper(p, 12, 25, { f, eye: ['sleep', 'tuck'].includes(s) ? 0 : 1, sit: ['sit', 'sleep', 'tuck'].includes(s), hand: s === 'hand', leaf: s === 'leaf', hold: s === 'hold' });
+    const p = new Painter(24, 26); keeper(p, 12, 25, { f, eye: ['sleep', 'tuck'].includes(s) ? 0 : 1, sit: ['sit', 'sleep', 'tuck', 'land'].includes(s), hand: s === 'hand', leaf: s === 'leaf', hold: s === 'hold' }); // _knock・_land は 仮に、ふつう・すわった 形
     if (s === 'tuck') { p.rect(1, 15, 22, 11, MOSS); p.rect(1, 15, 22, 2, MOSS2); p.hline(1, 22, 24, MOSS3); }
     return done(p);
   }
-  if (k.startsWith('robo')) { const p = new Painter(24, 40), s = k.slice(5); robo(p, 12, 39, { cover: s === 'b' || s === 'nest', nest: s === 'nest', walk: s === 'walk', f }); return done(p); }
+  if (k.startsWith('robo')) { const p = new Painter(24, 40), s = k.split('_')[1]; robo(p, 12, 39, { cover: s === 'b' || s === 'nest', nest: s === 'nest', walk: s === 'walk', f }); return done(p); }
   if (k === 'shop') { const p = new Painter(34, 32); robo(p, 17, 28, {}); p.rect(1, 22, 32, 9, '#a87c50'); p.rect(1, 22, 32, 2, '#d0a878'); p.rect(6, 18, 4, 4, '#e0b050'); p.rect(24, 18, 4, 4, '#80b0c0'); return done(p); }
   if (k.startsWith('pika')) { const p = new Painter(36, 30); pika(p, 18, 29, { sleep: k === 'pika_sleep', clean: k === 'pika_clean', f }); return done(p); }
   if (k.startsWith('hold')) { const n = Number(k.slice(4)) || 1, p = new Painter(16, 12); for (let i = 0; i < n; i++) { p.rect(1, 8 - i * 3, 14, 3, i % 2 ? MOSS2 : MOSS); p.hline(1, 14, 10 - i * 3, MOSS3); } return done(p); }
@@ -53,7 +53,8 @@ export function paintC17xSpecial(kind, dir, f0) {
   if (k === 'hat') { const p = new Painter(20, 12); p.ellipse(10, 8, 9, 3, '#38406c'); p.rect(4, 2, 12, 6, '#4a5490'); p.hline(4, 15, 7, '#e8c860'); p.rect(9, 3, 3, 3, '#f4ecd8'); return done(p); }
   if (k === 'bird') { const p = new Painter(12, 10); p.ellipse(6, 6, 4, 3, '#e8d070'); p.ellipse(flip ? 3 : 9, 3, 2, 2, '#f4e294'); p.rect(4, f ? 3 : 5, 4, 2, '#c8a848'); return done(p); }
   if (k === 'dent') { const p = new Painter(20, 12); p.rect(2, 2, 16, 8, '#3c4844'); p.rect(3, 3, 14, 6, '#55625c'); return done(p, null); }
+  if (k === 'wave') return done(new Painter(2, 2), null); // 見えない。葉の 絵が じぶんで 光る（c17a-ring.js の ringNow が 'ring17' の 場所と 始まりの 時を 見る）
   if (k === 'ring') { const p = new Painter(16, 16); for (let a = 0; a < 24; a++) p.set(8 + Math.cos(a / 24 * 6.29) * (f ? 7 : 5), 8 + Math.sin(a / 24 * 6.29) * (f ? 7 : 5), '#fff2c0'); p.rect(6, 5, 4, 5, '#dfeedd'); p.rect(7, 10, 2, 2, '#fff8dc'); return done(p, null); } // 葉が 鳴る 光
   return null;
 }
-export const C17X_SPECIALS = ['', '_fly', '_hand', '_leaf', '_roll', '_hold', '_sit', '_sleep', '_tuck'].map((s) => `c17x_keeper${s}`).concat(['robo', 'robo_b', 'robo_nest', 'robo_walk', 'shop', 'pika', 'pika_clean', 'pika_sleep', 'hold1', 'hold2', 'hold3', 'blanket_open', 'fold', 'corner', 'umb', 'egg', 'bug', 'hat', 'bird', 'dent', 'ring'].map((s) => `c17x_${s}`));
+export const C17X_SPECIALS = ['', '_fly', '_hand', '_leaf', '_roll', '_hold', '_sit', '_sleep', '_tuck', '_knock', '_land'].map((s) => `c17x_keeper${s}`).concat(['wave', 'robo', 'robo_b', 'robo_nest', 'robo_walk', ...['2', '3', '4'].flatMap((n) => ['', '_b', '_nest', '_walk'].map((s) => `robo${n}${s}`)), 'shop', 'pika', 'pika_clean', 'pika_sleep', 'hold1', 'hold2', 'hold3', 'blanket_open', 'fold', 'corner', 'umb', 'egg', 'bug', 'hat', 'bird', 'dent', 'ring'].map((s) => `c17x_${s}`));
