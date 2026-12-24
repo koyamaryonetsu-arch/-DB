@@ -182,8 +182,8 @@ const HORN_T = ['D4:4! G4:4 A4:8', 'D5:8 C5:8', 'B4:4 D5:4 G4:8', 'E4:8 G4:8', '
 const HORN_E = ['Bb4:8! F4:8', 'C5:8 G4:8', 'A4:8 F#4:8', 'B4:8 F#4:8', 'Bb4:8! F4:8', 'C5:8 G4:8', 'D4:4! G4:4 A4:8', 'D5:16', 'r:8 A4:4? D5:4?', R];
 const PALG = bars(shift(BUDDY5, 2)); // 相棒の ふし（ト長調）
 const HORN_P = [R, 'r:8 F#4:4 A4:4', R, 'r:8 E4:4 G4:4', 'D5:8 B4:8', 'A4:8 C5:8', 'B4:8 A4:8', 'G4:4 B4:4 D5:8'];
-const HUSH_BELL = ['A5:8? D6:8?', R, 'r:8 B5:8?', R, 'A5:8? D6:8?', R, 'r:8 G5:8?', 'F#5:16?'];
-const HUSH_LOG = [R, R, R, R, 'r:12 A4:2? D5:2?', R, 'r:12 B4:2? G4:2?', R]; // こつん
+const HUSH_BELL = ['A5:8 D6:8', R, 'r:8 B5:8', R, 'A5:8 D6:8', R, 'r:8 G5:8', 'F#5:16'];
+const HUSH_LOG = [R, R, R, R, 'r:12 A4:2 D5:2', R, 'r:12 B4:2 G4:2', R]; // こつん
 const none = (n) => rest(n);
 const endSec = (seven, prog, { low = '?', high, claps, big, last } = {}) => [
   ...seven,
@@ -218,7 +218,7 @@ const c17End = {
     lamp: { bpm: 72, ch: endSec(quietSeven(4, { prog: EN.lamp, bell: ['D6:16?', 'A5:16?', 'B5:16?', 'A5:16?'], low: '1:16?' }), EN.lamp) },
     names: endSec(sevenParts(NA.A, LAND_A2, soft(HORN_A), CONCH_A, { log: RUNLOG, peal: '2:8 3:8?', low: '1:8 5:8' }), NA.A, { low: '?', high: bars(LAND_A2), claps: 'r:4 p:4? r:4 p:4?', big: ['dn:8! r:8', 'dn:8 dk:4 dk:4'], last: 'dn:4! dk:2 dk:2 dn:8!' }),
     namesB: endSec(sevenParts(NA.B, LAND_B, soft(HORN_B), CONCH_B, { log: RUNLOG, peal: '3:4 2:4? 4:4? 2:4?', low: '1:8 5:8' }), NA.B, { low: '?', high: bars(LAND_B), claps: 'r:4 p:4? r:4 p:4?', big: ['dn:4! r:4 dn:4 dk:4', 'dn:4! dk:2 dk:2 dn:4 dk:4'], last: 'dn:4! dk:2 dk:2 dn:8!' }),
-    hush: endSec(quietSeven(8, { prog: EN.hush, log: HUSH_LOG, bell: HUSH_BELL, low: '1:16?' }), EN.hush),
+    hush: endSec(quietSeven(8, { prog: EN.hush, log: HUSH_LOG, bell: HUSH_BELL, low: '1:16' }), EN.hush, { low: '' }),
     // ドン、ドコ、ドン … 貝の 笛 … 角笛 … ぽふん、ぽふん
     reply: endSec(quietSeven(4, { prog: EN.reply, conch: [R, 'D4:4! A4:12', R, R], horn: [R, R, 'D4:4! G4:4 A4:8', R], log: [R, R, R, 'D4:4 D4:4 r:8'], flute: [R, R, R, 'r:12 D5:2 F#5:2'], low: '1:16?' }), EN.reply, { big: [DONDOKO, 'dn:16?', 'dn:16?', 'dk:4 dk:4 dn:8?'] }),
     pal: endSec(sevenParts(EN.pal, [PALG], HORN_P, '1:12? r:4', { log: 'r:4 2:2? 3:2? r:4 3:2? 2:2?', peal: [R, 'r:8 3:8?'], low: '1:8 5:8', tap: 'dk:4? r:4 dk:4? r:4' }), EN.pal, { claps: 'r:4 p:4? r:4 p:4?', big: ['dn:8! r:8', 'dn:8 r:8'] }),
