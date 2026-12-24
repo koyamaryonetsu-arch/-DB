@@ -1,5 +1,6 @@
 // 第135回 F2: 経験値の 追いつきの 境目が なめらか（data/exp-slow.js の catchUpMult・docs/plan-r135-review.md の「F2 実装メモ」）
 //   前は 追いついた とたんに 8〜12倍 かかった（第4部 第2章の 道で Lv139 → Lv140）
+import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
@@ -49,6 +50,8 @@ test('第135回 F2: 同じ 場所で レベルが 1つ 上がっても、次の 
 test('第135回 F2: 物語の ボスの レベルには、その 場所で 無理なく 届く（よけいに かかる 戦いは どの 章も 4割・30回 まで）', () => {
   let prev = 96;
   for (const [name, pre, boss] of STORY_ACTS) {
+    // 第141回: 閉じて いる 幕（第4部 第3章）の 戦いは まだ 出ない（maps/c14a-flags.js の hideC14a）
+    if (!PART4_C14A_OPEN && name.startsWith('第4部 第3章')) continue;
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     assert.ok(now <= was * 1.4 && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);
     prev = boss;
