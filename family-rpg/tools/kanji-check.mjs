@@ -918,6 +918,8 @@ export function gameFiles() {
     'public/js/shared/data/encounters-c13d.js', 'public/js/shared/data/companions-c13d.js', 'public/js/shared/data/items-c13d.js', 'public/js/shared/data/boss-hints-c13d.js',
     'public/js/shared/battle-c13d.js', 'public/js/client/battle-c13d.js', 'public/js/client/render/c13d-art.js', 'public/js/client/render/c13d-bg.js', 'public/js/client/render/battlefx-c13d.js',
     // 第4部 第3章 第1幕 B班（魔物 6・大ネズミのガブロク・笛吹きフエフキン・店の ランク 18・ヒント・背景・技の 絵）
+    'public/js/shared/data/monsters-c14b.js', 'public/js/shared/data/abilities-c14b.js', 'public/js/shared/data/encounters-c14b.js', 'public/js/shared/data/companions-c14b.js', 'public/js/shared/data/items-c14b.js', 'public/js/shared/data/boss-hints-c14b.js',
+    'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
     'public/js/shared/data/monsters-c14a.js', 'public/js/shared/data/abilities-c14a.js',
     'public/js/shared/data/encounters-c14a.js', 'public/js/shared/data/companions-c14a.js', 'public/js/shared/data/items-c14a.js', 'public/js/shared/data/boss-hints-c14a.js',
     'public/js/shared/battle-c14a.js', 'public/js/client/battle-c14a.js', 'public/js/client/render/c14a-bg.js', 'public/js/client/render/skfx-m4.js', 'public/js/client/render/skfx-m4-props.js',

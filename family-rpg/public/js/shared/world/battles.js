@@ -625,6 +625,12 @@ function finishBattle(world, ctx) {
           }
         }
       }
+      // 戦いの 中で きまった ごほうび（大ガチョウの 金の卵。battle-c14b.js の b.prizes）: 1人ずつ みんなに
+      for (const [id, n] of Object.entries((b.prizes || []).reduce((o, id) => ({ ...o, [id]: (o[id] || 0) + 1 }), {}))) {
+        if (!ITEMS[id]) continue;
+        addItem(c, id, n);
+        lines.push(`${ITEMS[id].name}を${n > 1 ? `${n}こ` : ''}手に入れた！`);
+      }
       const ups = gainExp(c, myExp, { catchLv });
       let jups = [];
       if (JOBS[c.job] && (c.jobs[c.job]?.lv || 1) < jobLevelCap(c, c.job)) {

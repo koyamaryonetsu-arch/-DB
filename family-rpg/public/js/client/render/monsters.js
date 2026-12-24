@@ -897,7 +897,7 @@ function artOf(sp) {
   }
   const md = MONSTERS[sp];
   const base = md?.art && MONSTER_ART[md.art];
-  if (!base) return { def: MONSTER_ART.pururin };
+  if (!base) return { def: MONSTER_ART.pururin, fine: 1 }; // まだ 絵が ない 魔物（fine が ないと 大きさが NaN に なって 見えなかった）
   const k = md.artScale || 1;
   // （box … 見た目の 大きさを じかに きめる［はば, 高さ］。もとの 絵と たてよこの わりあいが ちがう 幻の主）
   return { def: { ...base, size: md.box || base.size.map((v) => Math.round(v * k)) }, tint: md.tint, fine: 1 };

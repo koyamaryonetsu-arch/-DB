@@ -39,6 +39,7 @@ import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-
 // 第88回 G13班: ふんばる・百味ビーンズ・スーパースター（battle-r88.js）
 import { r88Endure, r88BattleStart, r88ActEnd, r88StatusBlock } from './battle-r88.js';
 // 第4章 Step 6 の 砂に もぐる（ねらえない。battle-ch4.js）
+import { scoldBlock } from './battle-c14b.js';
 import { burrowStart, burrowWarn, burrowBlock, hiddenFrom } from './battle-ch4.js';
 import { shownEquipKey } from './look-equip.js';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（呪文を はね返す・鏡写し・水の衣・大波・水のろう・水の守りの歌・鏡のうつし身。battle-temple.js）
@@ -1017,6 +1018,8 @@ export class Battle {
     if (r51bPerform(this, c, cmd, ev)) return;
     // 敵が みんな 砂の 中に もぐっている（ねらえない。battle-ch4.js）
     if (burrowBlock(this, c, cmd, ev)) return;
+    // 第4部 第3章 第2幕: 大皿を かばって いる 間に なぐると しかられる（battle-c14b.js）
+    if (this.c14b && scoldBlock(this, c, cmd, ev)) return;
     // ためてから 出す 大技（ai.js の decideMonster が big を つける）。天才しせつ管理者が いると ダメージが へる（foreseeCut）
     if (cmd.big && c.side === 'enemy') ev.big = true;
     const cast = (tmpl, t) => tmpl.replaceAll('{a}', c.name).replaceAll('{t}', t ? t.name : '');
@@ -1257,7 +1260,7 @@ export class Battle {
     const reach = c.side === 'ally' ? reachFor(c) || attackReach(c.weaponCat) : 'enemy';
     const foes = this.sideOf(c, false).filter((x) => x.alive);
     let list;
-    if (reach === 'enemies') list = foes;
+    if (reach === 'enemies') list = foes.filter((x) => !x.noArea || x.id === wanted);
     else {
       const t = this.peekTarget(c, 'enemy', wanted);
       list = !t ? [] : reach === 'group' ? this.groupOf(c, t) : [t];
@@ -1267,7 +1270,7 @@ export class Battle {
 
   // t と おなじ グループ（おなじ 種類）の 敵。t が さいしょ、あとは 左から
   groupOf(c, t) {
-    const same = this.sideOf(c, false).filter((x) => x.alive && x !== t && x.species && x.species === t.species);
+    const same = this.sideOf(c, false).filter((x) => x.alive && x !== t && x.species && x.species === t.species && !x.noArea);
     return [t, ...same];
   }
 
@@ -1325,7 +1328,7 @@ export class Battle {
     if (kind === 'self') return [c];
     if (kind === 'allies') return this.sideOf(c, true).filter((x) => x.alive);
     if (kind === 'deadAllies') return this.sideOf(c, true).filter((x) => !x.alive && !x.fled);
-    if (kind === 'enemies') return this.sideOf(c, false).filter((x) => x.alive);
+    if (kind === 'enemies') return this.sideOf(c, false).filter((x) => x.alive && !x.noArea); // noArea … ねらった 時だけ 当たる 物（金の卵。battle-c14b.js）
     if (kind === 'ally' || kind === 'deadAlly') {
       const t = this.peekTarget(c, kind, cmd.target);
       return t ? [t] : [];

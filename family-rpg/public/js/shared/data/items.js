@@ -9,6 +9,7 @@
 // rarity: レア度 0〜5（★の 数。items-rare.js の assignRarity が つける。店の 品は 0）
 
 import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
+import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { ITEMS_CH2 } from './items-ch2.js';
 import { ITEMS_TM } from './items-tm.js';
 import { NIGHT_ITEMS, NIGHT_ITEM_KANA } from './night.js';
@@ -84,6 +85,7 @@ import { ITEMS_C13C_KEY, C13C_KEY_KANA } from './items-c13c-key.js';
 import { ITEMS_C13D, C13D_ITEM_KANA } from './items-c13d.js';
 // 第4部 第3章 第1幕（B班。items-c14a.js … 店の ランク 18 の 朝霧の 品・笛のかけら）
 import { ITEMS_C14A, C14A_ITEM_KANA } from './items-c14a.js';
+import { ITEMS_C14B, C14B_ITEM_KANA } from './items-c14b.js'; // 第2幕（豆の木の 品・祭りの 見た目装備・金の卵）
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 import { ITEMS_QV, QV_ITEM_KANA } from './qv-items.js';
 import { ITEMS_CASTLE, CASTLE_ITEM_KANA } from './items-castle.js';
@@ -392,12 +394,13 @@ Object.assign(ITEMS, ITEMS_C13C_KEY);
 Object.assign(ITEMS, ITEMS_C13D);
 // 第4部 第3章 第1幕: 店の ランク 18 の 朝霧の 品・笛のかけら（items-c14a.js）
 Object.assign(ITEMS, ITEMS_C14A);
+Object.assign(ITEMS, ITEMS_C14B); // 第2幕（items-c14b.js）
 // より道 2.0: 職業の種・めずらしい 素材（qv-items.js）
 Object.assign(ITEMS, ITEMS_QV);
 // 第3部の 2幕めから あとの 品（くぼ地の 武具屋〈ランク10・k 2.06〜〉・宝箱・ボスの 品）。前の 章の「店の いちばん よい 品」・
 //   職業の はかりの もとに まぜない ため（tools/sim-jobs.mjs・test/craft-trial-r65・test/ch5-castle-battle）。幕を 足す ときは ここに 足す
 //   第4部の 品（items-c12a.js 〜）も ここに 入れる（名前は 前の まま）
-export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D), ...Object.keys(ITEMS_C14A)]);
+export const PART3_LATE_ITEMS = new Set([...Object.keys(ITEMS_C9B), ...Object.keys(ITEMS_C9C), ...Object.keys(ITEMS_C9D), ...Object.keys(ITEMS_C10A), ...Object.keys(ITEMS_C10B), ...Object.keys(ITEMS_C10C), ...Object.keys(ITEMS_C10D), ...Object.keys(ITEMS_C11A), ...Object.keys(ITEMS_C11B), ...Object.keys(ITEMS_C11C), ...Object.keys(ITEMS_C11D), ...Object.keys(ITEMS_C12A), ...Object.keys(ITEMS_C12B), ...Object.keys(ITEMS_C12C), ...Object.keys(ITEMS_C12D), ...Object.keys(ITEMS_C13A), ...Object.keys(ITEMS_C13B), ...Object.keys(ITEMS_C13C), ...Object.keys(ITEMS_C13D), ...Object.keys(ITEMS_C14A), ...Object.keys(ITEMS_C14B)]);
 Object.assign(ITEMS, ITEMS_ARENA);
 // なかまの粉（friend-powder.js）
 Object.assign(ITEMS, POWDER_ITEMS);
@@ -443,6 +446,7 @@ applyGearLooks(ITEMS);
 // きたえた 装備（'iron_sword+1'〜'+3'）。新しい 装備を 足す ときは この 行より 上で
 addUpgradeItems(ITEMS);
 hideC14a(ITEMS, ITEMS_C14A);
+hideC14b(ITEMS, ITEMS_C14B);
 
 // ───── 装備の ランク（長い 物語の ための ものさし）─────
 // 1つの 章で 1〜2ランク すすむ。新しい 章を 作る ときは、その章の 町で 次の ランクを 売る。
@@ -576,6 +580,7 @@ Object.assign(ITEM_KANA, C13B_KEY_KANA);
 Object.assign(ITEM_KANA, C13C_KEY_KANA);
 Object.assign(ITEM_KANA, C13D_ITEM_KANA);
 Object.assign(ITEM_KANA, C14A_ITEM_KANA);
+Object.assign(ITEM_KANA, C14B_ITEM_KANA);
 Object.assign(ITEM_KANA, QV_ITEM_KANA);
 Object.assign(ITEM_KANA, JQ_ITEM_KANA);
 Object.assign(ITEM_KANA, ARENA_ITEM_KANA);

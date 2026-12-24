@@ -47,6 +47,8 @@ import { c13cSprite, c13cDraw, c13cPresent, c13cNoteBoots } from './battle-c13c.
 import { c13dSprite, c13dDraw, c13dPresent } from './battle-c13d.js';
 // 第4部 第3章 第1幕: ガブロク・フエフキン（battle-c14a.js。技の 絵は render/skfx-m4.js）
 import { c14aDraw, c14aPresent } from './battle-c14a.js';
+// 第4部 第3章 第2幕: 大ガチョウ・ガリガン（battle-c14b.js。技の 絵は render/skfx-m5.js）
+import { c14bDraw, c14bPresent } from './battle-c14b.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -249,6 +251,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c13dDraw(scene, x, m, c, px, py, w, h, base);
   // 第4部 第3章 第1幕: 耳を すませた ガブロク・今 吹いて いる 曲の しるし（battle-c14a.js）
   c14aDraw(scene, x, m, c, px, py, w, h, base);
+  // 第4部 第3章 第2幕: 前ぶれ・卵の 番の 数・手に 取った 物・大皿の しるし（battle-c14b.js）
+  c14bDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -366,6 +370,8 @@ export function c9bPresent(scene, ev) {
   c13dPresent(scene, ev);
   // 第4部 第3章 第1幕（battle-c14a.js）
   c14aPresent(scene, ev);
+  // 第4部 第3章 第2幕（battle-c14b.js）
+  c14bPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────
