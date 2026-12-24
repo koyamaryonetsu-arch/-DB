@@ -115,6 +115,26 @@ export function addQvVehicleArt(ART, kit) {
     fxUnder: false,
     shadowScale: 1.4,
   };
+  {
+  // 大皿のふね（第148回 B班）: 白い 深皿・青い 帯・フォークの ほばしらと 赤い ナプキンの 旗
+  const B1 = '#3a80d0', GA = '#f0b838', R1 = '#d8343c', SEA = '#7accf4';
+  const mast = (p, x, y0, g) => { p.vline(x, y0 + 6, g, S2); p.vline(x + 1, y0 + 6, g, S1); for (const d of [-2, 0, 2]) p.vline(x + d, y0, y0 + 4, S1); p.hline(x - 2, x + 3, y0 + 5, S2); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) p.rect(x + 2 + a * 3, y0 + 8 + b * 3, 3, 3, (a + b) % 2 ? '#fff4e8' : R1); };
+  ART.c14d_plate_ship = {
+    frames: 3,
+    size: (view) => (view === 'side' ? [SW, H] : [FW, H]),
+    rider: (view, f) => ({ x: (view === 'side' ? 26 : FW / 2) - 16, y: H - 14 + BOB[f] - 31, crop: 33, frame: 0 }),
+    paint(p, view, f, layer) {
+      const g = H - 14 + BOB[f], side = view === 'side', cx = side ? 27 : FW / 2, rx = side ? 23 : 19, mx = side ? 44 : 35;
+      if (layer === 'back') { if (view !== 'back') mast(p, mx, 6 + BOB[f], g); p.ellipse(cx, g, rx, 5, GA); p.ellipse(cx, g, rx - 1.4, 4, S2); return undefined; }
+      for (let i = 0; i < 12; i++) { const k = Math.sqrt(1 - (i / 12.5) ** 2), w = Math.round(rx * k); p.hline(cx - w, cx + w, g + 1 + i, i < 1 ? GA : i > 3 && i < 6 ? B1 : i > 9 ? S2 : S3); }
+      for (let x = cx - rx + 4; x < cx + rx - 2; x += 5) p.set(x, g + 5, GA);
+      p.hline(cx - rx + 4, cx + rx - 4, H - 1, SEA); p.hline(cx - rx + 8, cx + rx - 8, H - 2, '#e8fcff');
+      if (view === 'back') mast(p, mx, 6 + BOB[f], g + 2); else { const hx = side ? cx - rx : cx, hy = side ? g - 4 : g + 8; p.rect(hx - 2, hy, 2, 2, R1); p.rect(hx + 1, hy, 2, 2, R1); p.rect(hx - 1, hy + 1, 3, 2, R1); p.set(hx, hy + 3, R1); }
+      return undefined;
+    },
+    shadowScale: 1.5,
+  };
+  }
 }
 
 // ───────────── 手配の 魔物（光る・少し 大きい）─────────────
