@@ -659,6 +659,12 @@ export function land16Intensity(mapId, hasFlag = () => false) {
   const on = (f) => { try { return !!hasFlag(f); } catch { return false; } };
   return { c16b_volcano: on('c16_act2') ? 1 : 0.7, c16c_ice: ICE16_LEVELS[[1, 2, 3, 4, 5].filter((i) => on(`c16c_l${i}`)).length], c16d_forest: FOREST16_LEVELS[mapId] ?? 0.6 };
 }
+// 第3章の 土地の 曲: 風鈴の 森（c17a）は 第1幕の あと（c17_act1）声と 遠い 太鼓
+export const LAND17_TRACKS = ['c17a'];
+export function land17Intensity(mapId, hasFlag = () => false) {
+  const on = (f) => { try { return !!hasFlag(f); } catch { return false; } };
+  return { c17a: on('c17_act1') ? 1 : 0.7 };
+}
 export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
 
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
@@ -849,6 +855,7 @@ export class SceneAudio {
     else if (id === STEAM5_TRACK && Number.isFinite(st.steamIntensity)) this.send('intensity', st.steamIntensity, (v) => this.audio.setIntensity(v));
     else if (id === STEAMCAVE5_TRACK && Number.isFinite(st.steamCaveIntensity)) this.send('intensity', st.steamCaveIntensity, (v) => this.audio.setIntensity(v));
     else if (LAND16_TRACKS.includes(id) && Number.isFinite(st.land16Intensity?.[id])) this.send('intensity', st.land16Intensity[id], (v) => this.audio.setIntensity(v));
+    else if (LAND17_TRACKS.includes(id) && Number.isFinite(st.land17Intensity?.[id])) this.send('intensity', st.land17Intensity[id], (v) => this.audio.setIntensity(v));
     if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
     if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
     if (id === BACK5_TRACK && st.backPhase !== null && st.backPhase !== undefined) this.send('phase', st.backPhase, (v) => this.audio.setPhase(v));
@@ -897,6 +904,7 @@ export class SceneAudio {
     else if (areaTrack === STEAM5_TRACK) intensity = steamIntensity(hasFlag);
     else if (areaTrack === STEAMCAVE5_TRACK) intensity = steamCaveIntensity(mapId);
     else if (LAND16_TRACKS.includes(areaTrack)) intensity = land16Intensity(mapId, hasFlag)[areaTrack];
+    else if (LAND17_TRACKS.includes(areaTrack)) intensity = land17Intensity(mapId, hasFlag)[areaTrack];
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -975,6 +983,7 @@ export class SceneAudio {
       steamIntensity: steamIntensity(hasFlag),
       steamCaveIntensity: steamCaveIntensity(mapId),
       land16Intensity: land16Intensity(mapId, hasFlag),
+      land17Intensity: land17Intensity(mapId, hasFlag),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };
