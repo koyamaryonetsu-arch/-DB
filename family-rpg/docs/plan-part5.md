@@ -442,3 +442,17 @@
 - **たしかめ方**: `test/c15d-a.test.js`。開けた 形は `node --import ./test/c15a-open-hook.mjs test/c15d-play.mjs story`・`cut`
 - **開ける 時に する こと**: 第3幕まで 開けた あとで 旗を true に → `c15d-a`・`c15d-b`・`c15d-hidden-r154` の「閉じて いる」行を なおす・`exp-catchup-r135` を 流す
 - **書いて いない こと（第2章より 先の ため）**: 王が なぜ 魚を ならべるか・相棒の 卵が どこから 来たか・四角い（鉄の）足あとの 正体
+
+## 実装メモ: 土地の絵（第2章 第1幕「湯けむりの谷」。第156回 絵の係。幕は閉じたまま）
+- **夏と冬**: 雪の量は `shared/c16a-half.js` の `snowAt` 1つで決まる。地図に `half: { x, w: 8, fade?, air? }`。地面・木・岩・花・人の雪・空気が同じ式を見る（左＝夏、右＝冬）。洞くつは `air: false`（雪つぶと体の雪なし）
+- **タイル** 1681〜1716（`C16A_`。絵は `render/tiles-c16a.js`、立つ物は `render/c16a-scene-parts.js`）。木・しげみ・花・岩・切り株は、場所で夏／半分／冬の絵に変わる。2マス以上の物（TENT は左上、WEIR は左）は、のこりを FILL に
+- **橋**: LOGS の所は川をまっすぐに（上下3〜4マスも左はしの x を同じに）。両はしを1マスずつ岸へ。3段なら x をそろえる
+- **地面の絵**（`map.prints`。`render/c16a-ground.js`）: `{ art: 'bath', x, y, w, h, step: 0|1|2, cool?, flag?, not? }`（0＝あたたかい地面、1＝熱すぎる／`cool` で冷たすぎる、2＝ちょうどよい湯。手前の石は scenery の `bathfront`）。`{ art: 'starhole', x, y, w: 15, h: 11 }`（入れないマスは `inHole` で決める。外の1〜2マスは RIM）。鉄の足あとは `{ art: 'iron', w: 2, h: 3, rot: Math.PI }` で南向き
+- **印で変わる絵**: prints と scenery の `flag`・`not`。2.5D でその場で変えるには、地図に `land16: true`
+- **湯気**: 湯だまり・赤い川・VENT は自動。足すなら `map.steam: [{ x, y, r?, k?: 'hot', flag?, not? }]`。画面に18か所まで。遅い端末では `skyFx.quality`（1 → 0.6 → 0.32）で湯気と雪つぶを減らす（体の雪は残す）
+- **体の雪**（`render/c16a-snow.js`）: 境目で止まると約4秒で右半分に。台本では役者 `snow16` がいる間、全員に必ず出る（役者の `shadow: false` には出ない）。顔と服の色はほとんど変えない
+- **遠くの山**: `map.far16: [y0, y1]`（北へ行くほど見える。y1 は地図の北のはしから10マス以上あける）か、役者 `far16`。形は第1章の丘の絵（`peaks`）と同じ
+- **戦いの背景** `c16a_valley`・`c16a_cave`（夜も。`render/c16a-bg.js`）。地図の外は `outside: 'c16valley'`
+- **明かり**: LAMP・赤い水しょう・氷の水しょう・SHARD は夜に光る。穴の光は `nightGlow: [{ x, y, r: 2.2, col: [130, 200, 255] }]`
+- **赤と青は形でも分ける**: 赤＝ほのおの形の湯気、青＝雪の結晶
+- たしかめ方: `test/c16a-art.test.js`
