@@ -107,7 +107,7 @@ test('下じき: 第3章 ＝ c14・始まりは 第2章 クリア・一本の �
   assert.deepEqual(CH14_STEPS, []);
   for (const f of [...C14A_LINE, ...C14A_GIFTS]) assert.ok(!STORY_STEPS.includes(f), f);
   // しおり
-  assert.ok(chapterLabel(14) === '第3章' && partOfChapter(14) === 4 && CHAPTERS.find((C) => C.n === 14).acts.length === 1);
+  assert.ok(chapterLabel(14) === '第3章' && partOfChapter(14) === 4 && CHAPTERS.find((C) => C.n === 14).acts.length === 2);
   const c0 = storyPlace({ flags: flagsOf(...UPTO(C13D_ACT0), ...CH2) });
   assert.ok(c0.label === '第4部 第2章' && c0.chapterClear, '始まる 前は 第2章の クリアの まま');
   assert.deepEqual(storyPlace({ flags: flagsOf(...UP14(C14A.start)) }), { part: 4, chapter: 14, act: 1, label: '第4部 第3章 第1幕', title: 'わけあう日', actTitle: '霧の向こう', cleared: false });

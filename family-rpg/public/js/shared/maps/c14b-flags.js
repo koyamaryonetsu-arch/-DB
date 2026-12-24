@@ -8,7 +8,7 @@ import { C14A } from './c14a-flags.js';
 // ★ A班が さいごに（B・C・F を 取りこんで つなぐ 時に）true に する。
 //   false … 今の まま（第1幕を クリアした 人の 目標は「五十年前の、わけあう日へ（続きはアップデートで！）」）
 //   true  … 第1幕を クリアした 人の 目標が「空の台の前で、時の砂時計を使おう」に かわる（data/story-c14.js の 1か所）
-export const PART4_C14B_OPEN = false;
+export const PART4_C14B_OPEN = true;
 
 // 幕が 開くまで、この 幕の 物を 一覧に 出さない（c14a-flags.js の hideC14a と 同じ 形）: table の うち add の 物を Object.keys・entries に 出ない 形に する
 export function hideC14b(table, add, open = PART4_C14B_OPEN) {

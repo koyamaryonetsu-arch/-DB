@@ -435,4 +435,17 @@ test('出会いクエスト: 閉じて いる 間は 表に ない／a9 忘れ�
     } else { await step(world, [bot], 10); await quiet(world, [bot]); }
   }
   assert.ok(c.flags[qvFlag.done('a10')]);
+  // 1つの 町に 出会いが 2つ: 前の 出会い（a6・a5）が すんで いても・「あとで」に して いても、新しい 方が 向こうから 来る
+  const { qvMove } = await import('../public/js/shared/world/quests-v2.js');
+  for (const [k, old, neu, map, job] of [[0, 'a6', 'a9', C14B_NOW, 'warrior'], [1, 'a5', 'a10', 'c13a_town', 'cook']]) for (const how of ['done', 'later']) {
+    const w = fixedWorld(14660 + k), { bot: b2, c: q } = await player(w, 'ツキ', C14B.act2, [], job);
+    if (how === 'done') q.flags[qvFlag.done(old)] = true;
+    else { q.flags[qvFlag.met(old)] = true; (q.quests ||= {})[`q${old}z`] = 2; }
+    const P = MAPS[map].npcById[`qv_${neu}_host`];
+    w.placeSession(b2.s, map, Math.floor(P.x) + 0.5, Math.floor(P.y) + 3.5, 'up', true);
+    Object.assign(b2.s, { qvAt: null, qvPend: null, invuln: 0 });
+    qvMove(w, b2.s);
+    for (let i = 0; i < 40 && !q.flags[qvFlag.met(neu)] && !q.flags[qvFlag.on(neu)]; i++) { await step(w, [b2], 10); await quiet(w, [b2]); }
+    assert.ok(q.flags[qvFlag.met(neu)] || q.flags[qvFlag.on(neu)], `${old} ${how} → ${neu}`);
+  }
 });

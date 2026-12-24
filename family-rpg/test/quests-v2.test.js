@@ -99,10 +99,10 @@ const day = (world, bot) => { advanceClock(world, bot.s, 'morning'); assert.ok(!
 const takeQ = (c, id) => { c.flags[qvFlag.met(id)] = true; c.flags[qvFlag.on(id)] = true; c.quests = { ...(c.quests || {}), [qvKey(id)]: QV_TAKEN }; };
 
 // ───────────── 1. 表・人・だいほん・絵 ─────────────
-test('表: 出会い 8つ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
+test('表: 出会い 10こ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ・第2幕の 2つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
   // 第127回 A班: 第4部 第2章 第4幕の 出会い（ハーベスタ）が うしろに ふえた
-  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4]); // 第140回 A班: 第3章 第1幕の a6〜a8
-  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length);
+  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4]); // 第140回 A班: 第3章 第1幕の a6〜a8・第146回 A班: 第2幕の a9・a10
+  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
   for (const q of QV_MEET) {
     const [map] = placeRect(q.place);
     assert.equal(map, q.map, q.id);
@@ -700,5 +700,5 @@ test('前の セーブ: クエストの きろくが ない キャラでも こ�
   const after = exportCode(c).length;
   assert.ok(after - before < 200 + QB_MEET.length * 14, `ふえた 長さ ${after - before}文字`);
   const back = repairChar(JSON.parse(JSON.stringify(c)));
-  assert.equal(qvScreen(back).done.length, 12 + QB_MEET.length); // 第140回 A班: 出会い 8つ ＋ 手配 4体
+  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length); // 第140回 A班: 出会い 10こ ＋ 手配 4体
 });

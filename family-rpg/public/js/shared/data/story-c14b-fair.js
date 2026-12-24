@@ -150,8 +150,8 @@ export const THINGS_14B = Object.keys(THINGS);
 const NIGHT_THING = '…だれも、いない。\nさっきまでの、声だけが、耳に残っている。';
 
 // ───── 屋台（まとあて・早食い・太鼓。遊びは world/qv-scenes-c14b.js の STALLS）─────
-//   景品: 1段目（できた）と 2段目（とても よく できた）に 1つずつ・3つ とも できたら もう 1つ。1人ずつ（キャラの quests の 1つの 数）
-const PRIZE = { mato: ['c14bf_mask', 'c14bf_ring'], kui: ['c14bf_tray', 'c14bf_apple'], taiko: ['c14bf_uchiwa', 'c14bf_happi'], all: 'c14bf_bowl' };
+//   景品: 1段目（できた）と 2段目（とても よく できた）に 1つずつ・3つ とも できたら もう 1つ・3つ とも とても よく できたら さいごの 1つ（ぜんぶで 8つ ＝ items-c14b.js の C14B_FEST）。1人ずつ（キャラの quests の 1つの 数）
+const PRIZE = { mato: ['c14bf_mask', 'c14bf_ring'], kui: ['c14bf_tray', 'c14bf_apple'], taiko: ['c14bf_uchiwa', 'c14bf_happi'], all: 'c14bf_bowl', best: 'c14bf_candy' };
 export const STALL_PRIZES = PRIZE;
 const STALL_KEYS = ['mato', 'kui', 'taiko'];
 const STALL_WHO = { mato: 'まとあて屋', kui: '早食いの審判', taiko: '太鼓の人' };
@@ -173,6 +173,7 @@ export const STALL_END = (k, pt) => {
       const give = [];
       for (let j = 0; j < r; j++) { const bit = 1 << (i * 2 + j); if (!(b & bit)) { b |= bit; give.push(PRIZE[k][j]); } }
       if ([0, 1, 2].every((n) => b & (1 << (n * 2))) && !(b & 64)) { b |= 64; give.push(PRIZE.all); }
+      if ([0, 1, 2].every((n) => b & (2 << (n * 2))) && !(b & 128)) { b |= 128; give.push(PRIZE.best); }
       if (b) q[STALL_Q] = b;
       run.world.markDirty?.();
       const list = give.filter((id) => ITEMS[id]);

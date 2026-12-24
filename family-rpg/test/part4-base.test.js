@@ -4,6 +4,7 @@
 // 第4部 第1章 第1幕 B班: 戦いと 魔物の データ（下の 2つの テストで 見る）
 import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js'; // 第141回: 幕が 開くまで 一覧に 出ない
 import { C14A_SHOP_ADD, C14A_SHOP_TOOLS } from '../public/js/shared/data/items-c14a.js';
+import { C14B_SHOP_ADD } from '../public/js/shared/data/items-c14b.js';
 import { MONSTERS_C12A, C12A_MINIONS } from '../public/js/shared/data/monsters-c12a.js';
 // 第4部 第1章 第2幕 B班（ふつうの 魔物 6・ヌルリと ニュルリ・ウズーラと 首飾り）
 import { MONSTERS_C12B, C12B_MINIONS } from '../public/js/shared/data/monsters-c12b.js';
@@ -275,9 +276,14 @@ test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10
     assert.ok(!shopItems(SHOPS[id], (f) => /^c1[0-3]/.test(f)).includes(C14A_SHOP_ADD[0]), `${id}: 第3章の 前は まだ`);
     assert.ok(C14A_SHOP_ADD.every((x) => shopItems(SHOPS[id], (f) => f === 'c14a_start').includes(x)), `${id}: c14a_start から`);
   }
+  // 第146回 A班: 第2幕が 始まったら（c14b_start）豆の木の 品
+  for (const id of [...KINGDOM_ARMS, 'c14a_stall']) {
+    assert.ok(!shopItems(SHOPS[id], (f) => f !== 'c14b_start').includes(C14B_SHOP_ADD[0]), `${id}: 第2幕の 前は まだ`);
+    assert.ok(C14B_SHOP_ADD.every((x) => shopItems(SHOPS[id], (f) => f === 'c14b_start').includes(x)), `${id}: c14b_start から`);
+  }
   assert.ok([...C14A_SHOP_ADD, ...C14A_SHOP_TOOLS].every((x) => SHOPS.c14a_stall.items.includes(x)), 'ポケット屋');
   // 第120回 A班: 第4部の 品が ならぶ 店は カモメ港と くぼ地の 武具屋 だけ（c12a_start から）
-  for (const [id, s] of Object.entries(SHOPS)) if ((s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f)))) assert.ok(['port_arms', 'c10d_crater', ...KINGDOM_ARMS].includes(id), `${id}: 第4部の 品`);
+  for (const [id, s] of Object.entries(SHOPS)) if ((s.more || []).some((m) => (m.show?.all || []).some((f) => /^c1[234]/.test(f)))) assert.ok(['port_arms', 'c10d_crater', 'c14a_stall', ...KINGDOM_ARMS].includes(id), `${id}: 第4部の 品`);
   for (const id of ['port_arms', 'c10d_crater']) {
     assert.ok(!shopItems(SHOPS[id], (f) => !!flagsOf(...UPTO(C11D.act4))[f]).some((x) => x.startsWith('c12as_')), `${id}: 第3部 クリアでは まだ`);
     assert.ok(shopItems(SHOPS[id], (f) => !!flagsOf(...UPTO('c12a_start'))[f]).some((x) => x.startsWith('c12as_')), `${id}: c12a_start から`);

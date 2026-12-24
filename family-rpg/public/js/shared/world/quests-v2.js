@@ -105,19 +105,19 @@ export function qvCalm(world, s) {
   }
   return true;
 }
-// 町に 入った（その 町の「あとで」を 1つ へらす）。へらした 時は true（この 入り方では 来ない）
+// 町に 入った（その 町の「あとで」を 1つ へらす）。もどり ＝ この 入り方では 来ない 出会いの id（第146回: 1つの 町に 2つ 以上 ある 時は、ほかの 出会いは 来て よい）
 function enterPlace(s, pid) {
-  let snoozed = false;
+  const skip = [];
   for (const q of QV_MEET) {
     if (q.place !== pid) continue;
     const z = qvSnooze(s.char, q.id);
-    if (z >= QV_NEVER) { snoozed = true; continue; } // 「今回はやめておく」
+    if (z >= QV_NEVER) { skip.push(q.id); continue; } // 「今回はやめておく」
     if (z > 0) {
       setQv(s.char, qvKey(q.id, 'z'), z - 1);
-      snoozed = true;
+      skip.push(q.id);
     }
   }
-  return snoozed;
+  return skip;
 }
 // world.js の onMove から（マスが かわった 時）
 export function qvMove(world, s) {
@@ -133,9 +133,9 @@ export function qvMove(world, s) {
     s.qvAt = pid;
     s.qvPend = null;
     if (pid) {
-      const snoozed = enterPlace(s, pid);
+      s.qvSkip = enterPlace(s, pid);
       // 町に 入った 時に 物語の 場面が 始まった（world.js の onEnterTile）: この 入り方では 出さない（物語が 先）
-      s.qvPend = s.busy === 'script' || snoozed ? null : pid;
+      s.qvPend = s.busy === 'script' || !meetsAt(s, pid).length ? null : pid;
       world.markDirty();
     }
   }
@@ -149,14 +149,17 @@ function mainHere(s, q) {
   if (!r) return false;
   return questMarks(s.char, q.map).some((m) => m.kind === 'main' && !m.via && inRect(m.x, m.y, r));
 }
+// その 場所の 出会いの うち、この 入り方で 来て よい もの（表の じゅん）
+const meetsAt = (s, pid) => QV_MEET.filter((q) => q.place === pid && !(s.qvSkip || []).includes(q.id));
 function tryMeet(world, s) {
-  const q = QV_MEET.find((x) => x.place === s.qvPend);
-  if (!q) { s.qvPend = null; return false; }
+  const list = meetsAt(s, s.qvPend);
+  if (!list.length) { s.qvPend = null; return false; }
   if (!qvCalm(world, s)) return false;
   // 第142回 Q: 続けて 2つは 始まらない・物語の 目的地が その 場所に ある 間は 来ない（q.calm の 物。つぎに 入った 時に）
-  if (q.calm && (world.now() - (s.qvMetAt ?? -1e15) < QV_REST_MS || mainHere(s, q))) { s.qvPend = null; return false; }
   s.qvPend = null;
-  if (!meetReady(q, s.char, meetEnv(world, s))) return false;
+  const env = meetEnv(world, s);
+  const q = list.find((x) => meetReady(x, s.char, env) && !(x.calm && (world.now() - (s.qvMetAt ?? -1e15) < QV_REST_MS || mainHere(s, x))));
+  if (!q) return false;
   s.qvMetAt = world.now();
   return startMeet(world, s, q);
 }
