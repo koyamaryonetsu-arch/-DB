@@ -22,8 +22,10 @@ export const BONE_POS15D = {
   north: [109, 110, 111, 112].map((x) => ({ x, y: 0 })), northIn: { x: 110, y: 3 },
   ship: { x: 88, y: 42 }, // 船団の 荷車が はまって いる くぼ地（足音の 道の 南。巣を 見た あと）
   shipIn: { x: 88, y: 32 },
+  pack: { x: 110.5, y: 6.5 }, packScene: { x: 107, y: 9, w: 8, h: 2 }, // カゲバシリの 群れが 道を ふさぐ（谷の 奥の 手前）
+  skull: { x: 10, y: 57 }, shell: { x: 28, y: 68 }, // 見た目の 品（頭の 化石・うずまき化石）
 };
-export const BONE_CHESTS15D = [[7, 58], [35, 50], [8, 43], [50, 40], [112, 30], [100, 46]];
+export const BONE_CHESTS15D = [[7, 58], [35, 50], [8, 43], [50, 40], [112, 30], [98, 43]];
 export const BONE_ROWS15D = (() => {
   const { w: W, h: H } = BONE15D, g = grid(W, H, 'W'), P = BONE_POS15D;
   // 南: 草の 海の はし → 骨の 門
@@ -56,7 +58,7 @@ export const BONE_ROWS15D = (() => {
   for (const [x, y] of [[26, 53], [15, 52], [27, 37], [46, 36], [82, 46]]) if ('dsf'.includes(g[y][x])) g[y][x] = 'v';
   for (const [x, y] of [[13, 68], [28, 68], [9, 40], [34, 54], [113, 20]]) if ('dsf'.includes(g[y][x])) g[y][x] = 'A';
   for (const [x, y] of [[12, 66], [30, 66], [106, 9], [115, 9], [15, 35], [28, 35]]) if ('dsf'.includes(g[y][x])) g[y][x] = 'K';
-  big(g, 30, 46, 2, 'E'); big(g, 96, 37, 2, 'E'); big(g, 104, 31, 3, 'S'); big(g, 11, 60, 3, 'S');
+  big(g, 30, 46, 2, 'E'); big(g, 96, 37, 2, 'E'); big(g, 104, 31, 3, 'S'); big(g, 10, 57, 3, 'S');
   put(g, [[18, 66], [25, 66], [23, 34], [107, 18], [114, 6], [108, 6]], 'l'); put(g, [[24, 69]], 'i');
   for (const [x, y] of BONE_CHESTS15D) g[y][x] = 'c';
   return toRows(g);

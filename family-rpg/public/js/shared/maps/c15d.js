@@ -7,6 +7,7 @@ import { parseRows16 } from './past.js';
 import { C15A_MAP } from './c15a-flags.js';
 import { C15B_MAP } from './c15b-flags.js';
 import { C15C_MAP } from './c15c-flags.js';
+import { C15C_FOLK } from './c15c-names.js';
 import { C15D, C15D_NEED, C15D_MAP, C15D_MAP_IDS, C15D_TRACKS, C15D_TABLE, C15D_BATTLE, PART5_C15D_OPEN } from './c15d-flags.js';
 import { C15D_MARK, C15D_CHEST_IDS, C15D_BONE_NAME, C15D_ROAD_NAME, C15D_DEEP_NAME, C15D_RUN_NAME } from './c15d-names.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
@@ -58,8 +59,11 @@ function buildBone() {
   trig(m, 'c15d_gate_event', P.gateScene, after(C15D.start, C15D_MARK.gate));
   trig(m, 'c15d_road_event', P.roadScene, after(C15D.start, C15D_MARK.road));
   trig(m, 'c15d_ship_event', { x: P.ship.x - 4, y: P.ship.y - 9, w: 10, h: 4 }, after(C15D.nest, C15D.egg));
+  trig(m, 'c15d_pack_event', P.packScene, after(C15D.egg, [C15D_MARK.pack, C15D.king]));
+  for (const [i, [dx, dy, d]] of [[0, 0, 'down'], [-3, 0.8, 'right'], [2, 1, 'left']].entries()) m.npcs.push(npc(`c15d_pack${i}`, i ? 'カゲバシリ' : 'カゲバシリの長', [Math.floor(P.pack.x + dx), Math.floor(P.pack.y + dy)], i ? 'mon:c15d_raptor' : `mon:${C15D_BATTLE.pack}`, 'c15d_pack_event', { dir: d, ...(i ? {} : { big: true }), show: after(C15D.egg, [C15D_MARK.pack, C15D.king]) }));
   act(m, 24, 69, 'c15d_x_sign');
-  const quiet = [P.arrive, P.northIn, P.goal, P.roadIn, { x: P.ship.x, y: P.ship.y }];
+  for (const x of [0, 1, 2]) act(m, P.skull.x + x, P.skull.y, 'c15d_x_skull'); act(m, P.shell.x, P.shell.y, 'c15d_x_shell');
+  const quiet = [P.shell, P.skull, P.arrive, P.northIn, P.goal, P.roadIn, { x: P.ship.x, y: P.ship.y }];
   m.areaName = (x, y) => (y < 30 && x < 104 ? C15D_ROAD_NAME : C15D_BONE_NAME);
   m.zoneAt = (x, y) => ('dfs'.includes(rows[y]?.[x]) && !(y < 32 && x < 105) && !near(quiet, x, y, 5) && y < 68 ? tableOr(C15D_TABLE.bone, 'safe:wait') : 'safe:c15d');
   if (ENCOUNTER_TABLES[C15D_TABLE.bone]) m.spawnCounts = { [C15D_TABLE.bone]: 10 };
@@ -81,6 +85,7 @@ function buildDeep() {
   putChests(m, DEEP_CHESTS15D, C15D_CHEST_IDS.slice(6));
   trig(m, 'c15d_nest_event', P.peekZone, after(C15D.hide, C15D.nest));
   trig(m, 'c15d_king_event', P.peekZone, after(C15D.egg, C15D.king));
+  trig(m, 'c15d_morning_event', { x: 19, y: 37, w: 10, h: 2 }, after(C15D.king, C15D_MARK.up));
   for (const q of P.iron) for (let y = -1; y <= 1; y++) for (let x = -1; x <= 0; x++) act(m, q.x + x, q.y + y, 'c15d_x_iron', after(C15D.nest));
   m.npcs.push(npc('c15d_fish', '魚', [P.fish.x, Math.floor(P.fish.y)], 'c15d_fish', 'c15d_x_fish', { show: after(C15D.nest, C15D.king) }));
   m.npcs.push(npc('c15d_nestegg', '王の卵', [N.x, N.y], 'c15d_egg_item', 'c15d_x_egg', { show: after(C15D.king), noShadow: true }));
@@ -97,7 +102,10 @@ function buildRun() {
     // 首長の 群れ: 道の すぐ 北を、おなじ 方へ ゆっくり（足の 間も くぐれる）
     herd: { y: H, x0: P.herdX.x0, x1: P.herdX.x1, dir: 'right', list: [{ s: 0.68, off: 0 }, { s: 0.3, off: 9, dy: 2 }, { s: 0.6, off: 24, dy: -1.6 }, { s: 0.7, off: 46, dy: 0.6 }, { s: 0.3, off: 53, dy: 2.4 }, { s: 0.62, off: 70, dy: -1 }, { s: 0.66, off: 92, dy: 0.4 }] },
   });
-  trig(m, 'c15d_hill_event', { x: P.hill.x - 9, y: P.hill.y - 15, w: 14, h: 28 }, after(C15D_MARK.goal, C15D.act4));
+  trig(m, 'c15d_hill_event', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, after(C15D_MARK.goal, C15D.act4)); // 名前・夜の とちゅうで 切れた 時も、つづきから
+  // 章の おわりの あと: いつでも 帰れる・もう一度 走れる
+  for (const [i, x, y] of [[0, P.arrive.x - 1, P.arrive.y - 2], [1, P.hill.x + 3, P.hill.y - 1]]) m.npcs.push(npc(`c15d_doko${i}`, C15C_FOLK.doko.name, [x, y], C15C_FOLK.doko.art, 'c15d_doko', { dir: 'down', show: after(C15D.act4) }));
+  act(m, P.hill.x + 1, P.hill.y - 2, 'c15d_plate_hill1', after(C15D.ride));
   m.areaName = (x) => (x > P.goal - 6 && landEntry('hill1') ? landName('hill1') : C15D_RUN_NAME);
   return m;
 }
@@ -107,7 +115,7 @@ export function attachC15d(maps) {
   if (!PART5_C15D_OPEN) return;
   // 太鼓の 村: 長の 話（幕の はじまり）
   const v = maps[C15C_MAP.village];
-  if (v) trig(v, 'c15d_start_event', { x: 12, y: 33, w: 27, h: 14 }, after(C15D_NEED, C15D.start));
+  if (v) trig(v, 'c15d_start_event', { x: 27, y: 39, w: 3, h: 3 }, after(C15D_NEED, C15D.start));
   // 草の 海の 東の はし → 骨の 谷（幕が 開いた 時だけ、深い 草に すき間が できる）
   const s = maps[C15B_MAP.sea];
   if (s) {

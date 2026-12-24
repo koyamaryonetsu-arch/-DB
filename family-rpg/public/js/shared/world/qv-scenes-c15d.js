@@ -12,7 +12,6 @@ import { herdNow } from '../c15-herd.js';
 import { SHADE15D, inShade15d } from '../c15d-shade.js';
 import { MAPS } from '../maps/index.js';
 import { C15D_HOOKS } from '../data/story-c15d.js';
-import { VEHICLES } from '../data/vehicles.js';
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const has = (c, f) => !!c.flags?.[f];
@@ -82,7 +81,7 @@ const HIDE = {
     const st = g.st, n = `あと${Math.max(0, Math.round(B.goal.x - s.x))}歩`, shade = inShade15d(s), q = SHADE15D.map((p) => ({ p, d: dist(p, s) })).sort((a, b) => a.d - b.d)[0].p;
     if (s.x >= B.goal.x - 0.5) return { t: '着いた！', s: 'みんなを待とう' };
     if (st.ph === 'near') return { t: 'ずしん…　ずしん…', n, g: st.t / NEAR15D, c: '#ff9a4a', s: shade ? 'そのまま、じっとして' : `${arrowTo(s, q)}　骨のかげへ！` };
-    if (st.ph === 'walk') { const a = st.seen.get(s.id) || 0, past = (s.x - st.k.x) * st.k.dir < 1.5; return a ? { t: '見てる！', n, g: a / 620, c: '#ff5a3a', s: `${arrowTo(s, q)}　骨のかげへ！` } : { t: '王が、通る', n, s: past ? '後ろは、見えていない。進もう！' : shade ? 'しーっ。通りすぎるまで、待とう' : '骨のかげへ、入ろう' }; }
+    if (st.ph === 'walk') { const a = st.seen.get(s.id) || 0, past = (s.x - st.k.x) * st.k.dir < 1.5; return a ? { t: '見てる！', n, g: a / 620, c: '#ff5a3a', s: `${arrowTo(s, q)}　骨のかげへ！` } : { t: '王が、通る', n, s: past ? '後ろは、見えていない。進もう！' : shade ? 'しーっ。通り過ぎるまで、待とう' : '骨のかげへ、入ろう' }; }
     return { t: '静かだ…', n, g: Math.max(0, Math.min(1, st.t / REST15D)), c: '#8ae0a0', s: '→　次の骨まで、走ろう！' };
   },
 };
@@ -90,13 +89,6 @@ const HIDE = {
 // ═════════════ 相棒の 背中で 走る ═════════════
 export const RIDE_GOAL = R.goal;
 const sadNo = (s) => Number(s.char.quests?.c15dSad) || 0;
-export function setSaddle(s, n) {
-  const c = s.char, id = SADDLES[n].id; (c.quests ||= {}).c15dSad = n;
-  if (!VEHICLES[id]) return;
-  if (!Array.isArray(c.vehicles)) c.vehicles = [];
-  if (!c.vehicles.includes(id)) c.vehicles.push(id);
-  if (!c.vehicle || SADDLES.some((q) => q?.id === c.vehicle)) c.vehicle = id; // ほかの 乗り物を えらんで いる 人の えらびは かえない
-}
 const freeSad = (k, s) => { const used = new Set(k.parts.filter((m) => m !== s).map(sadNo)); return [1, 2, 3].find((n) => !used.has(n)) || 1; };
 // 帯の 言葉（場所ごと）
 const WORD = [[66, '→　東の丘まで。ボタンで、ほえるよ'], [150, '→　花の中を、走ろう'], [222, '→　小川だ。そのまま、飛びこえる！'], [312, '→　草の海の、道だ'], [404, '→　首長の足の間を、くぐれるよ'], [999, '→　丘が、見えてきた！']];
@@ -167,7 +159,7 @@ const RIDE = {
   },
 };
 function mount(g, s, n, k) {
-  const first = !g.st.up.has(s.id); setSaddle(s, n); g.st.up.add(s.id);
+  const first = !g.st.up.has(s.id); C15D_HOOKS.setSaddle(s.char, n); g.st.up.add(s.id);
   k.sfx('chest'); k.pop(s.x, s.y - 2.2, `${SADDLES[n].name}！`, 1100); k.world.sendSelf(s); k.world.markDirty();
   if (first && g.st.up.size === 1) k.say(C15D_HOOKS.go, 2600);
 }

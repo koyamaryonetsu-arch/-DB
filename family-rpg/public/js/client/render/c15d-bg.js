@@ -95,14 +95,14 @@ function grassFloor(x, hor, n, last) {
   if (n) for (let i = 0; i < 18; i++) { const a = rnd(i, 21) * BW, y = hor + 4 + rnd(i, 22) * 46; glow(x, a, y, 5, '220,255,150', 0.6); disc(x, a, y, 0.8, '#f4ffc0'); }
 }
 // ───── 章の おわりの 夜空 ─────
-function drawLast(x, hor) {
+function drawLast(x, hor, n, nostar) {
   sky(x, hor, ['#080c2c', '#121a4c', '#26306e', '#4c4a86']); x.save(); x.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const u = i / 25; glow(x, -10 + u * 210, 4 + u * 50 + Math.sin(u * 7) * 5, 15 + rnd(i, 3) * 9, i % 3 ? '120,130,220' : '200,150,220', 0.13); } x.restore(); // 天の川
   for (let i = 0; i < 230; i++) { const m = i < 120, u = rnd(i, 1.7), a = m ? -10 + u * 215 : u * BW, b = m ? 4 + u * 50 + (rnd(i, 2.9) - 0.5) * 24 : rnd(i, 2.9) * (hor - 14); disc(x, a, b, 0.2 + rnd(i, 4.1) * (m ? 0.4 : 0.6), ['rgba(255,255,255,0.95)', 'rgba(200,220,255,0.9)', 'rgba(255,232,196,0.9)'][i % 3]); } for (const [a, b, r] of [[34, 24, 2.6], [88, 40, 2], [212, 14, 2.4], [240, 40, 1.8], [62, 10, 1.8]]) { line(x, [[a - r, b], [a + r, b]], 0.4, '#ffffff'); line(x, [[a, b - r], [a, b + r]], 0.4, '#ffffff'); disc(x, a, b, 0.8, '#ffffff'); }
   // 落ちる 星: 右上から、山の 方へ
-  { const A = [236, 6], B = [130, 25]; for (let i = 0; i < 26; i++) { const u = i / 25, a = A[0] + (B[0] - A[0]) * u, b = A[1] + (B[1] - A[1]) * u; glow(x, a, b, 2 + u * 8, '255,226,150', 0.08 + u * 0.24); line(x, [[a, b], [a - (B[0] - A[0]) / 25, b - (B[1] - A[1]) / 25]], 0.4 + u * 1.8, `rgba(255,248,214,${0.15 + u * 0.8})`); } glow(x, B[0], B[1], 24, '255,240,180', 0.85); disc(x, B[0], B[1], 2.4, '#fffdf0'); line(x, [[B[0] - 7, B[1]], [B[0] + 7, B[1]]], 0.7, '#fffbe0'); line(x, [[B[0], B[1] - 7], [B[0], B[1] + 7]], 0.7, '#fffbe0'); }
+  if (!nostar) { const A = [236, 6], B = [130, 25]; for (let i = 0; i < 26; i++) { const u = i / 25, a = A[0] + (B[0] - A[0]) * u, b = A[1] + (B[1] - A[1]) * u; glow(x, a, b, 2 + u * 8, '255,226,150', 0.08 + u * 0.24); line(x, [[a, b], [a - (B[0] - A[0]) / 25, b - (B[1] - A[1]) / 25]], 0.4 + u * 1.8, `rgba(255,248,214,${0.15 + u * 0.8})`); } glow(x, B[0], B[1], 24, '255,240,180', 0.85); disc(x, B[0], B[1], 2.4, '#fffdf0'); line(x, [[B[0] - 7, B[1]], [B[0] + 7, B[1]]], 0.7, '#fffbe0'); line(x, [[B[0], B[1] - 7], [B[0], B[1] + 7]], 0.7, '#fffbe0'); }
   poly(x, [[0, hor - 12], [30, hor - 20], [66, hor - 10], [100, hor - 14], [170, hor - 9], [214, hor - 18], [256, hor - 11], [256, hor + 2], [0, hor + 2]], '#2c2e62');
   peaks(x, hor - 3, { smoke: (i) => `rgba(${190 - i * 14},${104 - i * 3},${110 + i * 3},${0.62 - i * 0.05})`, fire: ['#4c3050', '#3a2444'], lava: ['#e84c30', '#ffd070'], ice: ['#6c94c8', '#5478ac', '#e4f6ff'] }, 0.86, 128, true);
   const G = ['#163c44', '#1c484a', '#225450']; x.fillStyle = G[0]; x.beginPath(); x.moveTo(0, hor + 2); for (let a = 0; a <= BW; a += 4) x.lineTo(a, hor - 5 + Math.sin(a * 0.05) * 1.8); x.lineTo(BW, hor + 2); x.fill(); blades(x, hor, 170, 6, G, 71);
 }
-export function drawC15dBg(x, d, hor) { ({ c15d_bone: drawBone, c15d_deep: drawDeep, c15d_run: drawRun, c15d_last: drawLast })[d.deco](x, hor, !!d.night); }
+export function drawC15dBg(x, d, hor) { ({ c15d_bone: drawBone, c15d_deep: drawDeep, c15d_run: drawRun, c15d_last: drawLast })[d.deco](x, hor, !!d.night, d.nostar); }
 export function drawC15dFloorBg(x, d, hor) { ({ c15d_bone: boneFloor, c15d_deep: deepFloor, c15d_run: grassFloor, c15d_last: (a, b) => grassFloor(a, b, true, true) })[d.deco](x, hor, !!d.night); }

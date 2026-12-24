@@ -7,12 +7,12 @@ import { RUN_POS15D as R } from '../shared/maps/c15d-rows.js';
 import { SHADE15D } from '../shared/c15d-shade.js';
 import { T } from '../shared/tiles.js';
 import { makeCanvas } from './render/pixel.js';
-import { peaks } from './render/c15d-bg.js';
+import { peaks, drawC15dBg } from './render/c15d-bg.js';
 
 const GAIT = 1.2, WIND = 1.36; // 走る はやさ（歩く 速さの 何ばい。ふつうの 走りは 1.35）
 export const riding15 = (f) => !!f.map?.ride15 && !!saddleOf(f.game.me) && !!f.qs?.wd;
 // 自分の 乗り物（null … ふつうの 決まり）
-export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (riding15(f) || f.rode15 && f.game.busy ? saddleOf(f.game.me) : null) : null);
+export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (!f.nightOverride && (riding15(f) || f.rode15 && f.game.busy) ? saddleOf(f.game.me) : null) : null);
 export const speed15 = (f) => (riding15(f) ? (f.qs.wd > 1 ? WIND : GAIT) * (f.me.running ? 1 : 1.35) : 1); // ボタンを おして いなくても 走る 速さに
 
 export function noteKing(v, qs) {
@@ -35,7 +35,13 @@ export function stepC15d(f, dt) {
   if (f.map?.ride15 && f.ride15Pre !== f.mapId && f.game.me && f.heroes.res === 8) { f.ride15Pre = f.mapId; for (const s of SADDLES) if (s) f.mounts.ask(s.id, 'side', 0, true); }
   windFx(f, dt);
 }
-export const kingQs = (f) => { const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
+// 台本の 王: 役者 'king'（絵の 名前 c15dx_king・c15dx_king_roar …。動かす 長さで 足が すすむ）
+const actorKing = (f) => {
+  const a = f.actors?.get('king'); if (!a?.sprite?.startsWith('c15dx_king')) { f.kingAt = null; return null; }
+  const o = f.kingAt || { x: a.x, dist: 0 }, d = Math.abs(a.x - o.x); f.kingAt = { x: a.x, dist: o.dist + (d < 3 ? d : 0) };
+  return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0 };
+};
+export const kingQs = (f) => { const A = actorKing(f); if (A) return A; const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
 
 // カメラ: 走る 先と、北の 首長が 見える ように 少し ずらす
 export const look15 = (f) => { if (f.qs?.id === 'c15d_hide') { f.up15 = Math.min(4.6, (f.up15 || 0) + 0.05); return { x: f.me.x, y: f.me.y - f.up15 }; } f.up15 = 0; if (!riding15(f)) return null; const w = f.windAt || {}; f.look15 = (f.look15 || 0) + ((w.vx || 0) * 0.3 - (f.look15 || 0)) * 0.04; return { x: f.me.x + Math.max(-2.6, Math.min(2.6, f.look15)), y: f.me.y - 2.6 }; };
@@ -87,6 +93,18 @@ function farStrip(f, g, W, H, dt) {
   x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, by - 2, 0, hs); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, by - 2, W, H);
   g.globalAlpha = k * 0.94; g.drawImage(c, 0, 0); g.globalAlpha = 1;
 }
+// 章の おわりの 夜空（役者 'sky15'）: 画面の 上 6わりに、火の 山と 氷の 山。役者 'star15' が 出ると、星が 1つ、山と 山の 間へ
+let nightC = null;
+function nightSky(f, g, W, H) {
+  if (!nightC) { nightC = makeCanvas(256 * 5, 112 * 5); const x = nightC.getContext('2d'); x.scale(5, 5); drawC15dBg(x, { deco: 'c15d_last', nostar: true }, 104); x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, 98, 0, 112); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, 98, 256, 14); }
+  const h = H * 0.62, k = Math.max(W / 256, h / 112), w = 256 * k, ox = (W - w) / 2, oy = h - 112 * k, P = (x, y) => [ox + x * k, oy + y * k];
+  g.fillStyle = '#080c2c'; g.fillRect(0, 0, W, Math.max(0, oy) + 1); g.drawImage(nightC, ox, oy, w, 112 * k);
+  const glow = (x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  if (!f.actors.has('star15')) { f.starT = null; return; }
+  if (f.starT === null || f.starT === undefined) f.starT = f.time;
+  const t = (f.time - f.starT) / 1000, u = Math.min(1, t / 2.4), e = u * u * (3 - 2 * u), A = [212, 14], B = [128.5, 92], at = (q) => P(A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q ** 1.25);
+  if (u < 1) { g.save(); g.lineCap = 'round'; for (let i = 0; i < 26; i++) { const a = Math.max(0, e - i * 0.012), [x1, y1] = at(a), [x2, y2] = at(Math.max(0, a - 0.012)); g.strokeStyle = `rgba(255,240,190,${(0.9 * (1 - i / 26) * Math.min(1, u * 6)).toFixed(3)})`; g.lineWidth = Math.max(0.6, (1 - i / 26) * 1.5 * k); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); } g.restore(); const [x, y] = at(e); glow(x, y, 14 * k, '255,226,150', 0.8); glow(x, y, 4 * k, '255,255,240', 1); } else { const s = t - 2.4, [x, y] = P(...B), fl = Math.max(0, 1 - s / 1.1); glow(x, y, (26 + 50 * (1 - fl)) * k, '255,232,170', 0.9 * fl); glow(x, y, (9 + Math.sin(s * 2) * 1.6) * k, '255,214,140', Math.max(0.3, 0.6 - s * 0.03)); }
+}
 function windFx(f, dt) {
   const on = f.map?.ride15 && !f.game.battle, last = f.windAt || (f.windAt = { x: f.me.x, y: f.me.y, vx: 0, vy: 0 });
   const vx = dt > 0 ? (f.me.x - last.x) / dt * 1000 : 0, vy = dt > 0 ? (f.me.y - last.y) / dt * 1000 : 0; last.x = f.me.x; last.y = f.me.y;
@@ -95,7 +113,7 @@ function windFx(f, dt) {
   const sp = Math.hypot(last.vx, last.vy), k = Math.max(0, Math.min(1, (sp - 3.5) / 5)), ui = document.getElementById('ui');
   if (!f.windEl) { f.windEl = document.createElement('canvas'); f.windEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; const lb = document.getElementById('labels'); lb.parentNode.insertBefore(f.windEl, lb); f.windP = Array.from({ length: N }, (_, i) => ({ x: rnd(), y: rnd(), z: 0.5 + rnd(), t: i % 6 === 0 ? 1 : i % 5 === 0 ? 2 : 0, r: rnd() * 6 })); }
   const c = f.windEl, W = ui.clientWidth, H = ui.clientHeight; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
-  const g = c.getContext('2d'); g.clearRect(0, 0, W, H); if (!f.nightOverride) farStrip(f, g, W, H, dt); if (k <= 0.02) return;
+  const g = c.getContext('2d'); g.clearRect(0, 0, W, H); if (f.nightOverride && f.actors.has('sky15')) { nightSky(f, g, W, H); return; } if (!f.nightOverride) farStrip(f, g, W, H, dt); if (k <= 0.02) return;
   const flower = f.map.tiles[Math.floor(f.me.y - 0.1) * f.map.w + Math.floor(f.me.x)] === T.C15A_FLOWER; f.petalK = Math.max(0, Math.min(1, (f.petalK || 0) + (flower ? dt / 180 : -dt / 1200)));
   const ux = last.vx / (sp || 1), uy = last.vy / (sp || 1), fast = f.qs?.wd > 1 ? 1.5 : 1, s = dt / 1000;
   for (const p of f.windP) {

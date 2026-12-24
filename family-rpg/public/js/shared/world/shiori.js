@@ -54,6 +54,9 @@ import { C14C, C14C_ACT_TITLE } from '../maps/c14c-flags.js'; // 第147回 A役
 import { C14D, C14D_ACT_TITLE } from '../maps/c14d-flags.js'; // 第148回 A役
 // 第150回: 第5部 第1章（maps/c15a-flags.js）
 import { C15A, C15_CHAPTER_TITLE, C15A_ACT_TITLE } from '../maps/c15a-flags.js';
+import { C15B, C15B_ACT_TITLE, PART5_C15B_OPEN } from '../maps/c15b-flags.js';
+import { C15C, C15C_ACT_TITLE, PART5_C15C_OPEN } from '../maps/c15c-flags.js';
+import { C15D, C15D_ACT_TITLE, PART5_C15D_OPEN } from '../maps/c15d-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -174,9 +177,12 @@ export const CHAPTERS = [
   {
     // 第150回: 第5部「名もない大地」第1章（中の 番号は 15。表示は chapterLabel で「第1章」）。第2章 ＝ 16・第3章 ＝ 17
     //   まつりの 村で 大きな 葉を 見て 題の 画面を 見た あと（c15a_start。幕が 開くまでは だれも 持たない）
-    n: 15, part: 5, start: C15A.start, clear: null, title: C15_CHAPTER_TITLE,
+    n: 15, part: 5, start: C15A.start, clear: PART5_C15D_OPEN ? C15D.clear : null, title: C15_CHAPTER_TITLE,
     acts: [
       { n: 1, start: C15A.start, title: C15A_ACT_TITLE, seen: C15A.start, clear: C15A.act1 },
+      ...(PART5_C15B_OPEN ? [{ n: 2, start: C15B.start, title: C15B_ACT_TITLE, seen: C15B.start, clear: C15B.act2 }] : []), // 第154回: 開いた 幕だけ
+      ...(PART5_C15C_OPEN ? [{ n: 3, start: C15C.start, title: C15C_ACT_TITLE, seen: C15C.start, clear: C15C.act3 }] : []),
+      ...(PART5_C15D_OPEN ? [{ n: 4, start: C15D.start, title: C15D_ACT_TITLE, seen: C15D.start, clear: C15D.act4 }] : []),
     ],
   },
 ];
