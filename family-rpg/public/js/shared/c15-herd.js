@@ -1,18 +1,16 @@
-// 第5部: 首長の 大恐竜の 群れ（第150回 絵の 係）。場所は 時こく だけで 決まる（サーバーも 家族 みんなの 画面も 同じ 所に 見える）
-//   herd … { y, x0, x1, dir, list: [{ s 大きさ, off おくれ（マス）, dy たての ずれ }], speed }。立って いる 物は list の 1つに { stand: true, x, dir }
-//   ・herdNow(herd, now) … 今の 1ぴきずつ（x・y … 体の まん中の 足もと。マス）/ footSpots(d) … 4本の 足の 場所 / underFoot … その 所を ふんで いる 足 / footfalls … その 間に 下りた 足
-//   ・足は 地面に ついて いる 間 うごかない（体だけ 進む）
-// ほかの ファイルを 読まない
-
-// 絵の ものさし（1マス ＝ 16ドット。s ＝ 1 の 時の ドット）。duty … 1歩の うち 地面に ついて いる わりあい / legs … [まえ F・うしろ H, 手前 1・おく -1, はじまり]
+// 第5部: 首長の 群れ（第150回）。どこに いるかは 時こくだけで きまる ＝ サーバーも 家族の 画面も、みんな おなじ
+//   map.herd = { y（通り道。マス）, x0, x1（ひとまわりの はし）, dir: 'left' | 'right', speed?, flag?, list: [{ s（大きさ）, off（うしろへ 何マス）, dy?, stand?（立ち止まる）, x?, dir? }] }
+//   herdNow … いまの 1ぴきずつ { i, s, x, y, dir, stand, C（1歩の まわり。ミリ秒）, t, feet }
+//   footSpots … 足の 場所（マス）／footfalls … その 間に 足が 下りた 所（しりもち・ゆれ）／underFoot … 下りて くる 足の 下か／herdCovers … 体の うしろか
+// 絵の ざひょう（ドット。x は 頭の 方が マイナス、y は 下が プラス。体の まん中が 0）。render/c15-dino.js と おなじ 数字
 export const LONGNECK = {
-  h: 104, hipF: [-34, 10], hipH: [36, 12], thigh: 50, shin: 48, stride: 64, cycle: 5400, duty: 0.68, wide: 15,
-  legs: [['H', 1, 0], ['F', 1, 0.25], ['H', -1, 0.5], ['F', -1, 0.75]],
+  h: 98, hipF: [-46, 10], hipH: [46, 8], thigh: 48, shin: 44, gap: 0.95, // gap … 手前と おくの 足の はなれ（マス。大きさ 1 で）
+  cycle: 5400, stride: 64, duty: 0.7, lift: 13,
+  legs: [['H', 1, 0], ['F', 1, 0.24], ['H', -1, 0.5], ['F', -1, 0.74]], // [足, 手前 1・おく −1, ずれ]
 };
+const DEFAULT_HERD = [{ s: 0.72, off: 0 }, { s: 0.3, off: 11, dy: 0.8 }, { s: 0.64, off: 24, dy: -0.3 }], mod = (a, n) => ((a % n) + n) % n;
+const cycleOf = (s) => LONGNECK.cycle * (s / 0.72);
 export const HERD_SPEED = (LONGNECK.stride * 0.72) / 16 / LONGNECK.cycle; // マス／ミリ秒（およそ 1びょうに 半マス）
-const cycleOf = (s) => (LONGNECK.cycle * s) / 0.72; // 小さい 子は ちょこちょこ
-const mod = (a, n) => ((a % n) + n) % n;
-const DEFAULT_HERD = [{ s: 0.8, off: 0, dy: 0 }, { s: 0.7, off: 22, dy: -0.4 }, { s: 0.3, off: 34, dy: 0.8 }];
 
 export function herdNow(herd, now) {
   if (!herd) return [];
@@ -29,27 +27,23 @@ export function feetAt(s, C, v, t) {
   return L.legs.map(([leg, side, ph]) => {
     if (t === null) return { leg, side, dx: (ph - 0.35) * 8 * s, up: 0, down: true, k: 9999 };
     const p = mod(t / C + ph, 1);
-    if (p < D) return { leg, side, dx: S * (0.5 - p / D), up: 0, down: true, k: p * C }; // ついて いる（k … ついてから ミリ秒）
+    if (p < D) return { leg, side, dx: S * (0.5 - p / D), up: 0, down: true, k: p * C }; // k … 下りてから（ミリ秒）
     const q = (p - D) / (1 - D), e = q * q * (3 - 2 * q);
-    return { leg, side, dx: S * (e - 0.5), up: Math.sin(q * Math.PI) * 13 * s, down: false, k: -(1 - q) * (1 - D) * C }; // 上がって いる（k … 下りるまで）
+    return { leg, side, dx: S * (e - 0.5), up: Math.sin(q * Math.PI) * L.lift * s, down: false, k: -1, q };
   });
 }
-// 足の 場所（マス）
-export function footSpots(d) {
-  const L = LONGNECK;
-  return d.feet.map((f) => {
-    const x = ((f.leg === 'F' ? L.hipF : L.hipH)[0] * d.s - f.dx) / 16;
-    return { x: d.x + (d.dir > 0 ? -x : x), y: d.y + (f.side * L.wide * d.s) / 16, s: d.s, leg: f.leg, side: f.side, down: f.down, k: f.k };
-  });
+// 1ぴきの 足の 場所（マス）: [{ x, y, s, k, down, side }]
+export const footSpots = (d) => d.feet.map((f) => { const r = ((f.leg === 'F' ? LONGNECK.hipF : LONGNECK.hipH)[0] * d.s - f.dx) / 16; return { x: d.x + (d.dir > 0 ? -r : r), y: d.y + f.side * LONGNECK.gap * d.s, s: d.s, k: f.k, q: f.q, down: f.down, side: f.side }; });
+// last 〜 now の 間に 足が 下りた 所
+export function footfalls(herd, last, now) {
+  if (!herd || !(now > last)) return [];
+  const w = Math.min(now - last, 1200);
+  return herdNow(herd, now).filter((d) => !d.stand).flatMap((d) => footSpots(d).filter((f) => f.k >= 0 && f.k < w).map((f) => ({ ...f, i: d.i })));
 }
-// その 所を ふんで いる（下りて いる）足。いなければ null
+// 下りて くる（下りた ばかりの）足の 下に いるか。いれば その 足
 export function underFoot(herd, x, y, now) {
-  for (const d of herdNow(herd, now)) for (const f of footSpots(d)) if (f.down && Math.hypot(f.x - x, (f.y - y) * 1.3) < 0.95 * (d.s / 0.72)) return f;
+  for (const d of herdNow(herd, now)) for (const f of footSpots(d)) if ((f.down ? f.k >= 0 && f.k < 120 : f.q > 0.72) && Math.hypot(f.x - x, (f.y - y) * 1.3) < 1.15 * (f.s / 0.72)) return f;
   return null;
 }
-// t0 から t1 の 間に 下りた 足（しりもち・地ひびき）
-export function footfalls(herd, t0, t1) {
-  if (!herd || t1 <= t0) return [];
-  const dt = Math.min(t1 - t0, 1000);
-  return herdNow(herd, t1).filter((d) => !d.stand).flatMap((d) => footSpots(d).filter((f) => f.down && f.k >= 0 && f.k < dt));
-}
+// 体に かくれるか（list … herdNow の ならび）
+export const herdCovers = (list, x, y) => (list || []).some((d) => { const u = (x - d.x) * d.dir / d.s, w = (d.y - y) / d.s; return w > 1.4 && ((Math.abs(u) < 4.4 && w > 2.4 && w < 8.6) || (u >= 4.4 && u < 10.4 && Math.abs(w - 6.6 - (u - 4.4) * 0.7) < 1.7)); });

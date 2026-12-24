@@ -1,6 +1,7 @@
 // 第5部 第1章 第1幕の 物語の 係の タイル（第150回。1401〜1440 … C15AX_）と、絵の 係の タイル（1301〜1400 … render/tiles-c15a.js）が ない 間の かわり（C15A_STUBS）。render/tiles-c9a.js が まぜる
 // ※ ネタバレ注意（docs/plan-part5.md）
 import { T, TILE_INFO } from '../../shared/tiles.js';
+import { C15A_PAINTERS } from './tiles-c15a.js';
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mul = (h, k) => `#${hex(h).map((v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, '0')).join('')}`;
@@ -40,7 +41,7 @@ const prop = (name, c) => (p, f = 0) => {
 export const C15A_STUBS = Object.fromEntries(Object.keys(T).filter((k) => k.startsWith('C15A_')).map((k) => [T[k], stub(k.slice(5), T[k])]));
 
 // ───── 物語の 係の 小物 ─────
-const sand = (p, v) => C15A_STUBS[T.C15A_SAND](p, v), shell = (p, v) => C15A_STUBS[T.C15A_SFLOOR](p, v);
+const sand = (p, v) => C15A_PAINTERS[T.C15A_SAND](p, v), shell = (p, v) => C15A_PAINTERS[T.C15A_SFLOOR](p, v);
 const X = {
   TENTSPOT: (p) => { p.rect(2, 8, 12, 5, '#a8683c'); p.rect(2, 8, 12, 2, '#d89a68'); for (const x of [4, 11]) p.rect(x, 7, 1, 7, '#6a4426'); },
   ROPE: (p) => { p.rect(3, 7, 2, 7, '#8a5a30'); for (let i = 0; i < 10; i++) p.set(5 + i, 8 + Math.round(Math.sin(i / 3) * 1.4) + (i >> 2), '#e8d8a8'); },
