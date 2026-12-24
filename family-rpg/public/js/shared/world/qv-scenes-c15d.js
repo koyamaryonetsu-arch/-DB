@@ -88,6 +88,8 @@ const HIDE = {
 
 // ═════════════ 相棒の 背中で 走る ═════════════
 export const RIDE_GOAL = R.goal;
+export const RIDE_WAIT = 25000, RIDE_ALL = 700; // はじめの 人が 着いてから 待つ 長さ・みんな そろってから 始まるまで（ミリ秒）
+const running = (k) => k.parts.filter((m) => m.x < R.goal); // まだ 走って いる 人（切れた 人・別の 話の 中の 人は 入らない）
 const sadNo = (s) => Number(s.char.quests?.c15dSad) || 0;
 const freeSad = (k, s) => { const used = new Set(k.parts.filter((m) => m !== s).map(sadNo)); return [1, 2, 3].find((n) => !used.has(n)) || 1; };
 // 帯の 言葉（場所ごと）
@@ -97,7 +99,7 @@ const RIDE = {
   map: C15D_MAP.run,
   want: (c, os) => has(c, C15D_MARK.up) && !has(c, C15D_MARK.goal) || os.qvAgain === 'c15d_ride',
   perHud: true,
-  init(g) { g.live = true; g.st = { up: new Set(), birds: R.birds.map(() => 0), pals: R.friends.map((f) => ({ ...f, on: null, t: 0 })), side: new Map(), wind: new Map(), petal: new Map(), roar: new Map(), far: 0, end: 0, seenHerd: false }; },
+  init(g) { g.live = true; g.st = { up: new Set(), birds: R.birds.map(() => 0), pals: R.friends.map((f) => ({ ...f, on: null, t: 0 })), side: new Map(), wind: new Map(), petal: new Map(), roar: new Map(), cheer: new Map(), far: 0, end: 0, here: 0, seenHerd: false }; },
   tick(g, dt, k) {
     const st = g.st;
     for (const s of k.parts) {
@@ -107,6 +109,7 @@ const RIDE = {
       const b = s.x > R.flowers.x0 && s.x < R.flowers.x1, t = (st.petal.get(s.id) || 0) - dt;
       if (b && s.moving && t <= 0) { k.sfx('c15b_rustle'); st.petal.set(s.id, 700); } else st.petal.set(s.id, t);
       if (st.roar.get(s.id) > 0) st.roar.set(s.id, st.roar.get(s.id) - dt);
+      const c = st.cheer.get(s.id); if (c && (c.t -= dt) <= 0) st.cheer.delete(s.id);
     }
     // 鳥: 近くを 通ると いっせいに
     R.birds.forEach((q, i) => { if (st.birds[i]) st.birds[i] += dt; else if (k.parts.some((s) => st.up.has(s.id) && Math.abs(s.x - q.x) < 6.5)) { st.birds[i] = 1; k.sfx('c15d_flock'); } });
@@ -124,14 +127,17 @@ const RIDE = {
       let v = st.side.get(s.id) || 0; v = mate ? Math.min(2400, v + dt) : Math.max(0, v - dt * 0.7); st.side.set(s.id, v);
       const w = v > 800; if (w && !st.wind.get(s.id)) { k.pop(s.x, s.y - 2.4, '♪', 900); k.sfx('sparkle'); } st.wind.set(s.id, w);
     }
-    // 丘に 着いた: みんな そろうか、10びょうで
+    // 丘に 着いた: みんな そろったら すぐ（1人の 時も）。そろわなくても 25びょうで
     const done = k.parts.filter((s) => s.x >= R.goal);
-    if (done.length) { st.end += dt; if ((done.length === k.parts.length ? st.end > 5600 : st.end > 12000) && !st.fin) { st.fin = true; if (g.os.qvAgain === 'c15d_ride' && has(g.os.char, C15D_MARK.goal)) k.finish(C15D_HOOKS.rideAgainEnd()); else { k.parts.filter((m) => m.x < R.goal - 8).forEach((m, i) => k.put(m, R.goal - 1.5 - i * 1.6, runMid(R.goal - 2 - i * 1.6), 'right')); k.all(C15D_HOOKS.rideEnd(), done[0]); } } } // まだ 遠い 人は 丘へ よせる（後ろの 方の 草の 中で「丘のてっぺん」に ならない ように）
+    if (done.length) { st.sun ??= k.world.now(); st.end += dt; st.here = done.length === k.parts.length ? st.here + dt : 0; if ((st.here >= RIDE_ALL || st.end >= RIDE_WAIT) && !st.fin) { st.fin = true; if (g.os.qvAgain === 'c15d_ride' && has(g.os.char, C15D_MARK.goal)) k.finish(C15D_HOOKS.rideAgainEnd()); else { k.parts.filter((m) => m.x < R.goal - 8).forEach((m, i) => k.put(m, R.goal - 1.5 - i * 1.6, runMid(R.goal - 2 - i * 1.6), 'right')); k.all(C15D_HOOKS.rideEnd(), done[0]); } } } // まだ 遠い 人は 丘へ よせる（後ろの 方の 草の 中で「丘のてっぺん」に ならない ように）
   },
   use(g, s, p, k) {
     const st = g.st;
     if (!st.up.has(s.id)) { const i = R.saddles.findIndex((q) => dist({ x: q.x + 0.5, y: q.y + 0.9 }, s) < 1.5); if (i < 0) return false; mount(g, s, i + 1, k); return true; }
     if (st.roar.get(s.id) > 0) return true;
+    // 先に 着いた 人: まだ 走って いる 人を 応援
+    const late = s.x >= R.goal ? running(k) : [];
+    if (late.length) { st.roar.set(s.id, 1600); k.sfx('c15d_call'); k.pop(s.x, s.y - 2.6, 'がんばれー！', 1100); for (const m of late) { st.cheer.set(m.id, { n: s.char.name, t: 2600 }); k.pop(m.x, m.y - 2.6, 'もうちょっとだ！', 1300); } return true; }
     st.roar.set(s.id, 1600); const n = sadNo(s) - 1;
     k.sfx('c15d_call'); k.pop(s.x, s.y - 2.6, CALL[Math.max(0, n)], 900);
     // 遠くの 首長が 返事を する
@@ -147,14 +153,18 @@ const RIDE = {
     return out;
   },
   // 時こく（0 ＝ 朝6時。光と 曲が 読む）: くらを えらぶ 前 0.965 → 走り出す 0.98〜0.999 → 首長の 群れから 0〜0.06（朝日）→ 丘で 0.1 まで
-  light: (g) => { const st = g.st, u = Math.max(0, (st.far - R.line) / (R.goal - R.line)); return !st.up.size ? 0.965 : u < 0.6 ? 0.98 + 0.019 * u / 0.6 : st.end > 0 ? Math.min(0.1, 0.06 + st.end / 140000) : Math.min(0.06, (u - 0.6) * 0.15); },
+  light: (g) => { const st = g.st, u = Math.max(0, (st.far - R.line) / (R.goal - R.line)); return !st.up.size ? 0.965 : u < 0.6 ? 0.98 + 0.019 * u / 0.6 : st.sun ? Math.min(0.1, 0.06 + (g.k.world.now() - st.sun) / 140000) : Math.min(0.06, (u - 0.6) * 0.15); },
   wind: (g, s) => (s && g.st.up.has(s.id) ? (g.st.wind.get(s.id) ? 2 : 1) : 0),
   tag(g, s) { const st = g.st; if (st.up.has(s.id)) return null; const q = R.saddles.map((p, i) => ({ p, i, d: dist({ x: p.x + 0.5, y: p.y + 0.9 }, s) })).filter((o) => o.d < 2.6).sort((a, b) => a.d - b.d)[0]; return q ? [q.p.x + 0.5, q.p.y - 0.9, SADDLES[q.i + 1].name] : null; },
   hud(g, k, s) {
     if (!s) return {};
     const st = g.st, u = Math.max(0, Math.min(1, (s.x - R.line) / (R.goal - R.line)));
     if (!st.up.has(s.id)) return { t: '朝の草の海', s: 'くらを選ぼう（このままでも、いいよ）' };
-    if (s.x >= R.goal) return { t: '着いた！', s: '東の空を、見てみよう' };
+    if (s.x >= R.goal) {
+      const late = running(k), last = late.length ? Math.max(0, (Math.min(...late.map((m) => m.x)) - R.line) / (R.goal - R.line)) : 1;
+      return late.length ? { t: '着いた！', n: `あと${late.length}人`, g: last, c: '#ffd86a', s: `${late.length > 2 ? 'みんな' : late.map((m) => m.char.name).join('と')}が、走っているよ\nボタンで、応援しよう！` } : { t: '着いた！', s: '東の空を、見てみよう' };
+    }
+    const cheer = st.cheer.get(s.id); if (cheer) return { t: '応援が、聞こえた！', g: u, c: '#8ae8ff', s: `${cheer.n}「もうちょっとだ！」` };
     return { t: st.wind.get(s.id) ? '風に、乗った！' : '{buddy}と、走ろう', g: u, c: st.wind.get(s.id) ? '#8ae8ff' : '#ffd86a', s: WORD.find(([x]) => s.x < x)[1] };
   },
 };

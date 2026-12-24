@@ -67,7 +67,7 @@ const POOL = {
     k.sfx('splash'); k.sfx('shake:90'); st.on = []; st.t = REST + st.wet * 300;
   },
   objs: (g) => g.st.on.map((q, i) => ({ id: `g${i}`, s: 'c15bx_ring', x: q.x, y: q.y + 0.9, k: 0.8 })),
-  hud(g, k, s) { const st = g.st; if (!s || Math.abs(s.x - 22) > 3 || s.y > 38 || s.y < 18.5) return {}; return st.on.length ? { t: '滝の飛び石', g: Math.max(0, st.t / WARN), c: '#58c4ff', s: '輪の所に、水が落ちてくる！' } : { t: '滝の飛び石', s: '↑　石を渡って、滝の裏へ行こう' }; },
+  hud(g, k, s) { const st = g.st; if (!s || Math.abs(s.x - 22) > 3 || s.y > 38 || s.y < 18.5) return {}; return st.on.length ? { t: '滝の飛び石', g: Math.max(0, st.t / WARN), c: '#58c4ff', s: '輪の所に、水が落ちてくる！' } : { t: '滝の飛び石', s: s.char?.flags?.[C15C.boss] ? '↓　石を渡って、岸へもどろう' : '↑　石を渡って、滝の裏へ行こう' }; },
 };
 addScenes({ c15c_wild: WILD, c15c_pool: POOL });
 void arrowTo;

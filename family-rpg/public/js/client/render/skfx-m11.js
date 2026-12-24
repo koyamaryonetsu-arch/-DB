@@ -23,11 +23,12 @@ const chips = (x, t, at, px, py, n = 10, col = '#fff6e4') => { const v = seg(t, 
 const runner = (x, c, px, py, s, d, a, f = 0) => ART(x, c, 'c15d_raptor', 'm11kage', px, py, s, { a, sx: c.art10?.c15d_raptor === false ? d : -d, f }); // d 1 … 右へ（細かい 絵は 左むき・小物は 右むき）
 // 相棒の 絵（1回だけ かく）
 export const BUD = new Map();
-export function buddyPic(word = '') {
-  if (BUD.has(word)) return BUD.get(word);
+export function buddyPic(word = '', stage = 3) {
+  const key = stage === 3 ? word : `${stage}_${word}`;
+  if (BUD.has(key)) return BUD.get(key);
   let im = null;
-  try { im = paintC15Buddy(`c15_buddy_3${word ? `_${word}` : ''}`, 'right', 0)?.done?.toCanvas?.() || null; } catch { im = null; }
-  BUD.set(word, im);
+  try { im = paintC15Buddy(`c15_buddy_${stage}${word ? `_${word}` : ''}`, 'right', 0)?.done?.toCanvas?.() || null; } catch { im = null; }
+  BUD.set(key, im);
   return im;
 }
 const pal = (x, word, cx, by, h, o = {}) => { const im = buddyPic(word); x.save(); x.translate(cx, by); x.scale(o.sx ?? 1, o.sy ?? 1); x.globalAlpha = Math.max(0, Math.min(1, o.a ?? 1)); if (im) { const w = h * im.width / im.height; x.drawImage(im, -w / 2, -h, w, h); } else { x.scale(-1, 1); P(x, 'm11aibou', 0, -h * 0.45, h * 0.9, { a: o.a ?? 1 }); } x.restore(); };

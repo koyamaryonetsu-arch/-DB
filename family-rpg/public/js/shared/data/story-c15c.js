@@ -7,6 +7,7 @@ import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15B_MAP } from '../maps/c15b-flags.js';
 import { NEST_POS15B } from '../maps/c15b-rows.js';
+import { PART5_C15D_OPEN, C15D_GO_OBJ } from '../maps/c15d-flags.js';
 import { C15C, C15C_NEED, C15C_MAP, C15C_BATTLE, C15C_TRACKS, C15C_ACT_TITLE, C15C_GO_OBJ, C15C_END_OBJ } from '../maps/c15c-flags.js';
 import { C15C_MARK, C15C_FOLK } from '../maps/c15c-names.js';
 import { VIL_POS15C as V, JUN_POS15C as J, FALL_POS15C as F, COVE_POS15C as P } from '../maps/c15c-rows.js';
@@ -40,7 +41,7 @@ export const C15C_OBJ = {
   sneak: '船着き場の方へ行こう',
   mid: '船着き場の、船の前へ行こう',
   boss: '村の広場へもどろう',
-  act3: C15C_END_OBJ,
+  act3: PART5_C15D_OPEN ? C15D_GO_OBJ : C15C_END_OBJ, // 第156回: 第4幕が 開いて いれば 第4幕の はじまりの 文（前の 文は ログインの 時に repairObjective が なおす）
 };
 export const C15C_OBJ_ALL = Object.values(C15C_OBJ);
 const ORDER = [[C15C.act3, 'act3'], [C15C.boss, 'boss'], [C15C.mid, 'mid'], [C15C.sneak, 'sneak'], [C15C.jungle, 'jungle'], [C15C_MARK.fall, 'behind'], [C15C_MARK.wild, 'trail'], [C15C.feast, 'feast'], [C15C.words, 'words'], [C15C.start, 'start']];

@@ -5,6 +5,7 @@ export const C16D_MARK = {
   swamp: 'c16d_m1', // 暗い 沢を はじめて 見た
   b1: 'c16d_m2', b2: 'c16d_m3', // 太鼓: 3分の1・3分の2 そろった（とちゅうで 切れても ここから）
   calm: 'c16d_m4', // ヒエモエに 勝った（とちゅうで 切れても ここから）
+  g1: 'c16d_g1', g2: 'c16d_g2', g3: 'c16d_g3', // お礼の 品（ぬいぐるみ・ばち・ぼうし。1人 1回）
 };
 export const C16D_LAMPS = ['c16d_l1', 'c16d_l2', 'c16d_l3', 'c16d_l4', 'c16d_l5']; // さわると つく きのこの 灯り
 export const C16D_CHEST_IDS = ['c16d_b1', 'c16d_b2', 'c16d_b3', 'c16d_b4', 'c16d_b5', 'c16d_b6'];

@@ -111,6 +111,12 @@ export function drawFar16(f, g, W, H, P) { // P … せかい → 画面（人�
     const s = W / 172, w = BW * s, h = 96 * s, y = Math.max(0, H * 0.42 - h), was = g.imageSmoothingEnabled; g.imageSmoothingEnabled = true;
     g.fillStyle = '#5cace4'; g.fillRect(0, 0, W, y + 14 * s); g.drawImage(far[2], (W - w) / 2, y, w, h); g.imageSmoothingEnabled = was; return;
   }
+  if (!bow && W < H) { // たて長の 画面（ふだん）: 2つの 山が よこに ならんで 入る 大きさ。山の 上は 空の 色（けむりと 星は とけて 消える）
+    const s = W / 210, w = BW * s, h = 96 * s, low = Math.min(H * 0.4, P(f.me.x, f.me.y).y - 34) - h, y = low - (1 - k) * (h + Math.max(0, low)), X = (W - w) / 2 + (f.map.half ? Math.max(-1, Math.min(1, (f.map.half.x - f.me.x) / 30)) * (w - W) / 2 : 0), a = g.globalAlpha, was = g.imageSmoothingEnabled;
+    g.globalAlpha = Math.min(1, k * 5); g.imageSmoothingEnabled = true; g.drawImage(far[n], X, y, w, h);
+    if (y > 0) { const c = n ? '14,20,64' : '92,172,228', m = g.createLinearGradient(0, y, 0, y + h * 0.2); m.addColorStop(0, `rgba(${c},1)`); m.addColorStop(1, `rgba(${c},0)`); g.fillStyle = m; g.fillRect(0, 0, W, y + h * 0.2); }
+    g.globalAlpha = a; g.imageSmoothingEnabled = was; return;
+  }
   const top = bow ? 0.62 : 0.4, s = bow ? Math.max(W / 236, H * 0.4 / 94) : Math.max(W / 210, H * 0.4 / 94), w = BW * s, h = 96 * s, a = g.globalAlpha, was = g.imageSmoothingEnabled; g.globalAlpha = Math.min(1, k * 5); g.imageSmoothingEnabled = true; g.drawImage(far[n + bow], (W - w) / 2 + (f.map.half ? Math.max(-1, Math.min(1, (f.map.half.x - f.me.x) / 30)) * (w - W) / 2 : 0), Math.min(0, Math.min(H * top, P(f.me.x, f.me.y).y - 34) - h) - (1 - k) * h, w, h); g.globalAlpha = a; g.imageSmoothingEnabled = was;
 }
 export function drawC16aBg(x, d, hor) { ({ c16a_valley: drawValley, c16a_cave: drawCave })[d.deco](x, hor, !!d.night); }

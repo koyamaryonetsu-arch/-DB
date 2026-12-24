@@ -341,6 +341,7 @@ const HATS = {
     const side = view === 'side', q = side ? -0.6 : 0, m = C.em || (C.em = fab(C.S.a)), w = C.es || (C.es = white6()); cv.part({ ol: 'line' }); const id = cv.cur;
     cv.poly(at(H, [[q - 11.6, -3.4], [q - 10.4, -8.4], [q - 6.0, -12.0], [q, -13.2], [q + 6.0, -12.0], [q + 10.4, -8.4], [q + 11.6, -3.4], ...arc(q, -3.4, 11.6, 1.7, 0, 180, 14)]), m, { n: 'sphere', sph: [H.X(q - 1), H.y - 7, 13, 11], cx: 0.95 });
     for (const [u, v, r] of [[-8.6, -5.2, 0.95], [-3.4, -4.2, 1.1], [2.6, -4.4, 1.0], [8.2, -5.4, 0.95]]) { cv.part({ ol: 'none', clip: id, cast: false }); cv.ell(H.X(q + u), H.y + v, r, r * 0.85, silk6(C.S.b)); }
+    if (C.S.lit) { for (const [u, v, r] of [[-5.2, -9.2, 1.7], [1.2, -11.0, 1.5], [6.0, -8.4, 1.8]]) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(H.X(q + u), H.y + v, r, r * 0.85, silk6(C.S.b)); } return; } // 光る きのこ（第158回）
     cv.part({ ol: 'line' }); cv.poly(at(H, [[q - 9.2, -7.4], [q - 7.4, -12.4], [q - 2.8, -15.4], [q + 2.8, -15.4], [q + 7.4, -12.4], [q + 9.2, -7.4], [q + 6.0, -6.6], [q + 3.4, -8.4], [q, -6.4], [q - 3.6, -8.2], [q - 6.4, -6.4]]), w, { n: 'sphere' });
   },
   // 湯上がり手ぬぐい（たたんで 頭に ちょこん。青い すじ）

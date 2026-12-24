@@ -7,7 +7,9 @@ import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { PART5_C15D_OPEN, C15D, C15D_LINE, C15D_MAP, C15D_MAP_IDS, C15D_GO_OBJ, C15D_END_OBJ, C15D_SHOP } from '../public/js/shared/maps/c15d-flags.js';
 import { C15D_CHEST_IDS, C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
-import { C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
+import { C15C, C15C_MAP, C15C_END_OBJ } from '../public/js/shared/maps/c15c-flags.js';
+import { C15C_OBJ, objective15c } from '../public/js/shared/data/story-c15c.js';
+import { repairObjective } from '../public/js/shared/data/progress.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
 import { c15dScripts, objective15d, C15D_OBJ_ALL, CH15D_OBJECTIVE_TARGETS, CH15D_OBJECTIVE_TALK, TALK15D } from '../public/js/shared/data/story-c15d.js';
 import { C15C_FOLK } from '../public/js/shared/maps/c15c-names.js';
@@ -17,6 +19,12 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 
 const FILES = ['maps/c15d-flags', 'maps/c15d-names', 'maps/c15d', 'data/story-c15d', 'data/c15d-crew', 'world/qv-scenes-c15d'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+test('第3幕の 終わりの 目標: 第4幕が 開いて いれば 第4幕の はじまりへ。前の「続きは…」の ままの 人は ログインの 時に なおる', () => {
+  assert.equal(objective15c((f) => f === C15C.act3), PART5_C15D_OPEN ? C15D_GO_OBJ : C15C_END_OBJ); assert.equal(C15C_OBJ.act3, PART5_C15D_OPEN ? C15D_GO_OBJ : C15C_END_OBJ);
+  if (!PART5_C15D_OPEN) return;
+  const c = { flags: { [C15C.act3]: true }, objective: C15C_END_OBJ }; assert.equal(repairObjective(c), true); assert.equal(c.objective, C15D_GO_OBJ);
+});
 
 test('下じき: 名前の 約束・旗と 道が 合う・目標の 文と 行き先と ひとこと', () => {
   assert.deepEqual(C15D_LINE, ['c15d_start', 'c15d_hide', 'c15d_nest', 'c15d_egg', 'c15d_king', 'c15d_ride', 'c15_act4', 'c15_clear']);
@@ -72,3 +80,4 @@ test('通し: 1人で かくれて・3人で かくれずに、はじめから �
   assert.equal(l[0].road.found, 0, '骨の かげに いれば 見つからない'); assert.ok(l.every((q) => q.ride >= 58 && q.ride <= 95), `走る 時間 ${l.map((q) => q.ride)}`); assert.deepEqual([...l[1].sad].sort(), [1, 2, 3], '3人は ちがう 色');
 });
 test('とちゅうで 切れても つづきから・負けても また いどめる', () => { const r = run('cut'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 4); });
+test('朝の 走りの 待ち: そろったら すぐ（1人も）・25びょうで 始まる・先に 着いた 人は 応援・切れた 人と 動かない 人が 止めない', () => { const r = run('wait'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 4); });
