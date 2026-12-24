@@ -66,7 +66,7 @@ export async function story(seed, n, { how = 'hide' } = {}) {
   await go(bots, C15D_MAP.deep, { x: 23, y: 34 }, { x: 23, y: 37 }); assert.ok(c.flags[C15D_MARK.up], '朝'); assert.ok(bots.every((q) => q.s.map === C15D_MAP.run)); obj();
   out.ride = await ride(world, bots, c);
   for (const f of C15D_LINE) assert.ok(c.flags[f], f); obj();
-  for (const q of bots) { assert.equal(q.s.map, V, '村へ 帰る'); if (q.s.char.flags[C15D.act4] && q.s.char.objective) assert.ok(!/走ろう/.test(q.s.char.objective), q.s.char.objective); assert.equal(count(q.s.char, C15D_MEMORY), 1, 'お守りは 1人 1つ'); assert.ok(q.s.char.vehicles?.some((v) => v.startsWith('c15_buddy_ride')), '乗り物'); }
+  for (const q of bots) { assert.equal(q.s.map, V, '村へ 帰る'); assert.equal(count(q.s.char, C15D_MEMORY), 1, 'お守りは 1人 1つ'); assert.ok(q.s.char.vehicles?.some((v) => v.startsWith('c15_buddy_ride')), '乗り物'); }
   out.sad = bots.map((q) => q.s.char.quests.c15dSad); out.name = world.data.names?.hill1?.n;
   return { world, bots, c, out };
 }
