@@ -87,6 +87,8 @@ const world = new GameWorld({
   offline: false,
   // 第105回: 戦いの 会話は 家族が 読み終わるまで 待つ（shared/battle-talk.js）
   talkWait: true,
+  // 第143回: 天気（shared/world/weather.js）
+  weather: true,
   familyName: config.familyName,
   checkPassword: (pw) => safeEqual(pw.normalize('NFKC').trim(), PASSWORD.normalize('NFKC').trim()),
   log: (...a) => console.log(...a),

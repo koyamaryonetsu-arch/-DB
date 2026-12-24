@@ -2,6 +2,8 @@
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MONSTERS } from '../data/monsters.js';
 import { MAPS, isBlocked } from '../maps/index.js';
+import { wxGroup } from '../data/weather-mons.js';
+import { weatherAtPlace } from './weather.js';
 import { NIGHT_ZONES, NIGHT_MORE } from '../data/night.js';
 import { cursedOn, CURSE_SPAWN, CURSE_SPAWN_MS, CURSE_CHASE } from './pyramid.js';
 import { LURE } from '../data/abilities-field27.js';
@@ -113,6 +115,12 @@ export function spawnSymbols(world, ms, dt, playersOnMap) {
       if (s.tod && !s.busy && (s.tod === 'day' ? !wantDay : !wantNight)) { ms.symbols.delete(s.id); n++; }
     }
   }
+  // 第143回: 天気が かわったら、前の 天気の 魔物は 少しずつ いなくなる
+  if (world.weatherOn) {
+    const flags = playersOnMap[0] && world.worldFlags(playersOnMap[0]);
+    ms.wxHas = (f) => !!flags?.[f];
+    for (const s of ms.symbols.values()) if (s.wx && !s.busy && wxAt(world, ms, s.hx, s.hy) !== s.wx) { ms.symbols.delete(s.id); break; }
+  }
   const counts = {};
   for (const s of ms.symbols.values()) counts[key(s.zone, s.tod)] = (counts[key(s.zone, s.tod)] || 0) + 1;
   const near = (x, y, r) => playersOnMap.some((p) => Math.hypot(p.x - x, p.y - y) < r);
@@ -143,13 +151,19 @@ export function spawnSymbols(world, ms, dt, playersOnMap) {
   }
 }
 
+// その マスの 今の 天気（天気の ない 世界・場所は null。うつり変わりの 間は まだ）
+function wxAt(world, ms, x, y) {
+  const w = world.weatherOn && MAPS[ms.id].kind === 'field' ? weatherAtPlace(MAPS[ms.id], x, y, world.now(), ms.wxHas) : null;
+  return w && w.k > 0.4 ? w.kind : null;
+}
+
 function spawnIn(world, ms, zone, tod, loads, near, table = null) {
   for (const { c } of loads.slice(0, 2)) {
     for (let tries = 0; tries < 6; tries++) {
       const [x, y] = world.rng.pick(c.tiles);
       // プレイヤーの めの まえには でない
       if (near(x, y, 9)) continue;
-      const [sid, sym] = newSymbol(world, zone, x, y, tod, table);
+      const [sid, sym] = newSymbol(world, zone, x, y, tod, table, table ? null : wxAt(world, ms, x, y));
       // 第90回 A班: くらやみ虫は 光って いる マスには 出ない（map.symBlock。world/c9a-steps.js）
       if (MAPS[ms.id].symBlock?.(world, sym, sym.x, sym.y)) continue;
       ms.symbols.set(sid, sym);
@@ -182,13 +196,15 @@ function rebalance(world, ms, zc, near) {
 }
 
 // tod: 'day' / 'night'（昼と 夜で かわる ちいき）/ null（いつでも）
-function newSymbol(world, zone, x, y, tod = null, forced = null) {
+function newSymbol(world, zone, x, y, tod = null, forced = null, wx = null) {
   let table = forced || (tod === 'night' ? NIGHT_ZONES[zone] || zone : zone);
   if (tod !== 'night' && (zone === 'plains' || zone === 'outskirts') && world.rng.chance(0.025)) table = 'rare';
-  const group = rollGroup(world.rng, table);
+  // 第143回: 天気で 会いやすい 魔物（data/weather-mons.js）
+  const special = wx && table !== 'rare' ? wxGroup(world.rng, zone, wx) : null;
+  const group = special || rollGroup(world.rng, table);
   const lead = group[0];
   const sym = {
-    id: 'm' + (symSeq++), sp: lead, group, table, zone, tod: tod || undefined,
+    id: 'm' + (symSeq++), sp: lead, group, table, zone, tod: tod || undefined, ...(special ? { wx } : {}),
     x: x + 0.5, y: y + 0.5, hx: x + 0.5, hy: y + 0.5, dir: 'down',
     vx: 0, vy: 0, t: 0, state: 'wander', busy: false, stun: 0,
     speed: lead === 'kirakira' ? 3.6 : 1.4 + Math.min(1.2, (MONSTERS[lead].agi || 10) / 40),

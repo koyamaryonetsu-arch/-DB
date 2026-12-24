@@ -43,6 +43,15 @@ export const VARIANT_KINDS = {
     k: { hp: 1.25, str: 1.2, def: 1.25, agi: 1.05, mag: 1.15 }, exp: 1.7, gold: 1.6,
     resist: { bolt: 1.2, poison: 0.5 }, desc: '時計塔のぜんまいで動く、真ちゅう色の色違い。体がかたく、雷に少し弱い。',
   },
+  // 第143回: 天気の 日だけ 会える 色ちがい（data/weather-mons.js）。もとより 少し 強く、もらえる 物が 多い
+  ...Object.fromEntries(Object.entries({
+    rain: ['レイン', { hueTo: 205, sat: 1.15, light: 1.08 }, { water: 0.5, bolt: 1.2 }, '雨粒の色に染まった色違い。雨の日にだけ、姿を見せる。'],
+    thunder: ['サンダー', { hueTo: 52, sat: 1.35, light: 1.02 }, { bolt: 0.5, ice: 1.2 }, '雷の光をためこんだ色違い。雷雨の日にだけ、姿を見せる。'],
+    mist: ['ミスト', { hueTo: 190, sat: 0.32, light: 1.24 }, { dark: 0.7, light: 1.2 }, '霧のように、うすく白い色違い。霧の日にだけ、姿を見せる。'],
+    wind: ['ウィンド', { hueTo: 150, sat: 1.1, light: 1.1 }, { wind: 0.5, fire: 1.2 }, '風の色に染まった色違い。風の強い日にだけ、姿を見せる。'],
+    snow: ['スノー', { hueTo: 212, sat: 0.4, light: 1.3 }, { ice: 0.5, fire: 1.2 }, '新しい雪のように白い色違い。雪の日にだけ、姿を見せる。'],
+    sand: ['サンド', { hueTo: 34, sat: 0.8, light: 1.12 }, { wind: 0.7, water: 1.2 }, '砂の色に染まった色違い。砂ぼこりの日にだけ、姿を見せる。'],
+  }).map(([k, [prefix, tint, resist, desc]]) => [k, { prefix, tint, k: { hp: 1.25, str: 1.15, def: 1.1, agi: 1.1, mag: 1.2 }, exp: 1.8, gold: 1.8, resist, desc, weather: true }])),
 };
 export const VARIANT_PREFIX = 'v_';
 export const variantId = (baseId, kind) => `${VARIANT_PREFIX}${kind}_${baseId}`;

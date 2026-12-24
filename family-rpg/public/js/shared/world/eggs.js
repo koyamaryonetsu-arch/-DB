@@ -9,6 +9,7 @@ import { VARIANT_KINDS, colorMon } from '../data/variants.js';
 import { companionOf, ensureStorage } from './party.js';
 import { grantPrizeMonster } from './prizes-r50.js';
 import { runSteps } from './scripts.js';
+import { isNightFor } from './clock.js';
 
 const warmOf = (c) => (Array.isArray(c.eggs) ? c.eggs : (c.eggs = []));
 const boxOf = (c) => (Array.isArray(c.eggBox) ? c.eggBox : (c.eggBox = []));
@@ -62,9 +63,17 @@ function parseLv(mapId) {
 
 // ───────────── 歩いて あたためる（world.js の onMove）─────────────
 // n … 歩いた マスの 数。かえる 卵が あれば かえす（1回に 1こ）。ひびが ふえたら 画面へ 知らせる
-export function eggSteps(world, s, n) {
+// sky … 今の 所の 天気（world/weather.js）。晴れの 昼は 1わり 早く たまる（10歩ごとに ＋1。はしたは セーブに 入れない）
+export const EGG_SUN = 0.1;
+export function eggSteps(world, s, n, sky = null) {
   const c = s?.char;
   if (!c || !Array.isArray(c.eggs) || !c.eggs.length || !(n > 0)) return;
+  if (sky?.kind === 'clear' && n > 0 && !isNightFor(world, s)) {
+    s.eggSun = (s.eggSun || 0) + n * EGG_SUN;
+    const more = Math.floor(s.eggSun + 1e-9);
+    s.eggSun -= more;
+    n += more;
+  }
   let changed = false, ready = null;
   for (const egg of c.eggs) {
     const before = eggStage(egg);

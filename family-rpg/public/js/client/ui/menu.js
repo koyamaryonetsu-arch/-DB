@@ -1,4 +1,5 @@
 // フィールドの メニュー
+import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
 import { layoutEditor, loadLayout, saveLayout } from './layout.js';
 import { fxText, fxListOf, fxShort } from '../../shared/data/gear-fx.js';
@@ -2073,6 +2074,8 @@ export class FieldMenu {
       } else join.append(el('span', { text: '仲間にならない' }));
       if (s.friend) join.append(el('span', { class: 'good', text: '★仲間にした' }));
       if (s.bred) join.append(el('span', { class: 'good', text: '★配合で生んだ' }));
+      // 第143回: 天気で 会いやすい 魔物
+      if (wxMonHint(sp)) join.append(el('span', { class: 'wx-hint', text: wxMonHint(sp) }));
       // 第53回 D: 配合で 生んだ 色ちがい（図鑑の color_<しゅるい>）
       const colors = Object.keys(VARIANT_KINDS).filter((k) => s.raw[`color_${k}`] > 0);
       if (colors.length) join.append(el('span', { class: 'good', text: `★色違い：${colors.map((k) => VARIANT_KINDS[k].prefix).join('・')}` }));

@@ -15,6 +15,7 @@ import { MONSTERS } from '../data/monsters.js';
 import { shareBefriend, dropBefriendWait } from './recruit-share.js';
 import { openService } from './services.js';
 import { isNightFor, advanceClock, fracFor } from './clock.js';
+import { skyCtx } from './weather.js';
 import { grantWagon, wagonChars, wagonHere } from './wagon.js';
 import { GUESTS } from '../data/shops.js';
 import { unstickAll } from './hazards.js';
@@ -37,6 +38,8 @@ export function scriptCtx(s, owner = s, world = null) {
     name: c.name,
     night: world ? isNightFor(world, owner) : false,
     clock: world ? fracFor(world, owner) : null,
+    // 第143回: 今の 所の 天気（world/weather.js の skyCtx。ない 所は null）
+    get sky() { return skyCtx(world, s); },
     helper: s !== owner,
     flag: (f) => !!o.flags[f],
     has: (id) => hasKeyItem(o, id) || (ITEMS[id]?.type !== 'key' && itemCount(c, id) > 0),

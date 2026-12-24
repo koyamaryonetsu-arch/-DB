@@ -25,6 +25,8 @@ import { attachCastleTop } from './castle-top.js';
 import { attachFamilyQuests } from './family-quests.js';
 // より道 2.0（攻めの クエスト）: 出会いの 人・しらべる 所・手配書の 板（maps/quests-v2.js）
 import { attachQuestsV2 } from './quests-v2.js';
+// 第143回: 天気の 人（maps/weather-npcs.js）
+import { attachWeather } from './weather-npcs.js';
 // 職業クエスト 2.0: 人・調べる 物・小さな ダンジョン（maps/job-quests.js）
 import { attachJobQuests } from './job-quests.js';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
@@ -438,6 +440,7 @@ function buildMaps() {
   attachC9cdSide(maps);
   // より道 2.0: 出会いの 人・しらべる 所・手配書の 板（maps/quests-v2.js。町が ぜんぶ できた あと）
   attachQuestsV2(maps);
+  attachWeather(maps);
   // 職業クエスト 2.0（docs/plan-job-quests-v2.md の 1）
   attachJobQuests(maps);
   // 第117回 G1班: 物語の 宝箱から 装備を 出さない（宝の地図の 洞窟・ひみつのダンジョンは ここを 通らない）

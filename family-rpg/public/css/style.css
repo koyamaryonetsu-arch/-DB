@@ -309,6 +309,9 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
 /* 昼・夜の 時計（ちずの 左下に かさねる。ui/clock.js） */
 .hud-clock { position: absolute; left: -10px; bottom: -10px; width: clamp(30px, 6.5vmin, 42px); height: clamp(30px, 6.5vmin, 42px); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
 .hud-map .hud-clock canvas { width: 100%; height: 100%; border-radius: 0; image-rendering: pixelated; }
+/* 第143回: 時計の 左どなりの 天気の しるし（天気の ある 所だけ。地図の 外がわなので、ふちの 矢印と 重ならない） */
+.hud-map .hud-clock canvas.hud-wx { position: absolute; left: -58%; bottom: 4%; width: 70%; height: 70%; }
+.hud-map .hud-clock canvas.hud-wx[hidden] { display: none; }
 /* 仲間の粉の のこり（ちずの 上の はしに 小さく。ui/hud.js） */
 .hud-powder { position: absolute; left: 3px; right: 3px; top: 3px; padding: 1px 2px; font-size: clamp(9px, 1.6vmin + 3px, 13px); line-height: 1.25; text-align: center; color: #ffe0f4; background: rgba(70, 20, 70, 0.82); border-radius: 4px 4px 0 0; pointer-events: none; white-space: pre-line; overflow: hidden; }
 .hud-powder[hidden] { display: none; }

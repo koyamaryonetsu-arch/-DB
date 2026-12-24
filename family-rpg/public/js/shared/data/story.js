@@ -51,6 +51,7 @@ import { wagonEventSteps } from './wagon.js';
 import { JOB_GREET } from './job-talk.js';
 import { LAB_SCRIPTS, LAB_STORY_SCRIPTS } from './story-lab.js';
 import { QUEST_SCRIPTS, QUEST_STORY_SCRIPTS, wrapSideQuests } from './sidequests.js';
+import { wrapWeatherTalk } from './weather-talk.js';
 // 第37回 A: サファラ闘技場（しょりは world/arena.js）
 import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js';
 // 第67回 A班: モンスター闘技場の 人（story-monarena-a.js）
@@ -654,6 +655,7 @@ Object.assign(SCRIPTS, SD_SCRIPTS);
 // 第4章クリアの あとの より道: 古代の大迷宮（story-lab.js）と たのまれごと（sidequests.js）
 Object.assign(SCRIPTS, LAB_SCRIPTS, QUEST_SCRIPTS);
 wrapSideQuests(SCRIPTS);
+wrapWeatherTalk(SCRIPTS); // 第143回: 雨の日の ひとこと など（data/weather-talk.js）
 for (const id of [...LAB_STORY_SCRIPTS, ...QUEST_STORY_SCRIPTS]) STORY_SCRIPTS.add(id);
 // 第37回 A: サファラ闘技場（第4章クリアの あと。受付は パーティー みんなで）
 Object.assign(SCRIPTS, ARENA_SCRIPTS);
