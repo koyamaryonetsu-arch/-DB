@@ -109,7 +109,7 @@ function buildCove() {
   for (const d of P.west) warp(m, d, C15C_MAP.fall, FALL_POS15C.eastIn, 'left');
   putChests(m, [[56, 26]], ['c15c_o1']);
   trig(m, 'c15c_cage_event', { x: 39, y: 23, w: 16, h: 9 }, { all: [C15C.sneak], not: [C15C.mid] });
-  trig(m, 'c15c_captain_event', { x: 44, y: 32, w: 8, h: 2 }, { all: [C15C.mid], not: [C15C.boss] });
+  trig(m, 'c15c_captain_event', { x: 40, y: 32, w: 12, h: 6 }, { all: [C15C.mid], not: [C15C.boss] });
   m.npcs.push(npc('c15c_cage_npc', 'からくりおり', [48, 28], `mon:${C15C_BATTLE.cage}`, 'c15c_cage_event', { big: true, show: { all: [C15C.sneak], not: [C15C.mid] } }));
   m.npcs.push(npc('c15c_drop_hat', '羽のついたぼうし', [45, 37], 'c15cx_hat', 'c15c_drop_hat', { solid: false, show: { all: [C15C.boss], not: [C15C_MARK.hat] } })); // さんばしの 先に 船長の 忘れ物
   // 魔物: ボスの あと だけ（見はりの 灯りを よける 遊びの 間と、おり・船長の 場面の 間は 出ない … world/c15c-steps.js の symBlock）

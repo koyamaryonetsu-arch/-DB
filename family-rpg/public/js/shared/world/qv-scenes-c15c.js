@@ -102,7 +102,8 @@ const WORDS = {
   hide: (g) => Object.entries(WHO).filter(([n]) => !flagOf(g, sigFlag(n))).map(([, w]) => `c15c_v_${w}`),
   hud(g, k, s) {
     if (!s) return {};
-    const st = g.st, done = SIGS.filter((q) => flagOf(g, sigFlag(q.n))).length, n = SIGS.map((q) => q.n).filter((q) => open(g, q)).sort((a, b) => dist(s, at5(g, a)) - dist(s, at5(g, b)))[0];
+    const st = g.st, done = SIGS.filter((q) => flagOf(g, sigFlag(q.n))).length; let n = SIGS.map((q) => q.n).filter((q) => open(g, q)).sort((a, b) => dist(s, at5(g, a)) - dist(s, at5(g, b)))[0];
+    if (n && n !== 3 && open(g, 3) && st.s[3].by?.has(s.id) && dist(s, at5(g, n)) > HEAR) n = 3; // ドコを 追いかけて いる 人の 札は ドコの まま（はしごで 消えても）
     if (!n) return { t: '太鼓の言葉', n: `${done}/5` };
     const q = st.s[n], T = at5(g, n), d = dist(s, T), beat = sigOf(n).beat, l = st.tap.get(s.id);
     if (st.hold.has(s.id)) return { t: '木の実を、拾った', n: `${q.got}/4`, s: `${arrowTo(s, via(s, T))}　返してあげよう` };
@@ -130,7 +131,7 @@ function answer(g, k, s, n, r) { const q = g.st.s[n]; if (r.n || q.miss >= 2) go
 const EVENT = {
   3(g, k, q, near, dt) { // ドコを 追いかける: 近づくと、つぎの 所へ 走る（はしごを 登る 所は 消えて 現れる）
     if (q.run) { q.run -= dt; if (q.run <= 0) { q.run = 0; q.gone = false; q.dx = q.dy = q.dd = undefined; q.hop++; if (q.hop >= P.hide.length - 1) q.ready = true; } else { q.dd = q.hop === 0 ? 'up' : 'right'; const T = at(P.hide[q.hop]); q.dx = T.x + (q.hop ? (900 - q.run) / 260 : 0); q.dy = T.y - (q.hop ? 0 : (900 - q.run) / 420); } q.i = -1; q.t = 700; return; }
-    if (!q.ready && q.heard && near.some((s) => dist(s, at5(g, 3)) < 2.3)) { q.run = 900; q.heard = false; k.sfx('jump'); k.pop(at5(g, 3).x, at5(g, 3).y - 2.4, 'きゃはは！', 900); return; }
+    if (!q.ready && q.heard && near.some((s) => dist(s, at5(g, 3)) < 2.3)) { q.by = new Set(near.filter((s) => dist(s, at5(g, 3)) < 5).map((s) => s.id)); q.run = 900; q.heard = false; k.sfx('jump'); k.pop(at5(g, 3).x, at5(g, 3).y - 2.4, 'きゃはは！', 900); return; }
     if (q.i === 2) q.heard = true; // 「こっち」を 1回 聞いてから 走る
   },
   4(g, k, q, near, dt) { // つり橋: 真ん中まで 来ると「危ない！」→ 前に 実が 落ちる
@@ -217,7 +218,7 @@ const FEAST = {
     return out;
   },
   // つぎに あげる 人の 頭の 上に「▼」（その 人の 料理の 絵の 上）
-  tag(g, s) { const h = g.st.hold.get(s.id); if (!h || g.st.bite.has(s.id)) return null; const q = nextSeat(g, s, h); return q ? [q.x, q.y - 3.1, 'つぎは、この人 ▼'] : null; },
+  tag(g, s) { const h = g.st.hold.get(s.id); if (!h || g.st.bite.has(s.id)) return null; const q = nextSeat(g, s, h); return q ? [q.x, q.y - 3.1, `つぎは、${C15C_FOLK[EATERS[SEAT.indexOf(q)].who].name} ▼`] : null; },
   hide: () => EATERS.flatMap((e) => [`c15c_v_${e.who}`, `c15c_x_${e.who}`]),
   hud(g, k, s) {
     if (!s) return {};

@@ -2,7 +2,7 @@
 // ・メインの 目標は objective の 文から 行き先を きめる（前の セーブでも そのまま 使える）
 // ・たのまれごとは 報告する 人（と さがす 物）
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
-//   need: 'フラグ' … その フラグが たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
+//   need: 'フラグ' か ['フラグ', …] … その フラグが（ぜんぶ）たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
 import { MAPS, condOk } from '../maps/index.js';
@@ -130,7 +130,7 @@ function npcPos(id) {
 // unless の ついた 行き先を、もう すんだ ぶんだけ はぶく
 export function liveTargets(c, specs) {
   const has = (f) => !!c?.flags?.[f];
-  const base = specs.filter((s) => !s.need || has(s.need));
+  const base = specs.filter((s) => !s.need || [].concat(s.need).every(has));
   const left = base.filter((s) => !(s.unless && has(s.unless)) && !(s.away && has(s.away.from) && !s.away.until.every(has)));
   return left.length ? left : base;
 }

@@ -537,7 +537,8 @@ export class ScriptPlayer {
     const fx = document.getElementById('fx');
     const card = el('div', { class: 'chapter' }, el('div', { class: 'c1', text: title }), el('div', { class: 'c2', text: sub }));
     fx.append(card);
-    return new Promise((resolve) => setTimeout(() => { card.remove(); resolve(); }, 4200));
+    document.body.classList.add('titling'); // 遊びの 札を 題に 重ねない（qv-scene-view.js）
+    return new Promise((resolve) => setTimeout(() => { card.remove(); document.body.classList.remove('titling'); resolve(); }, 4200));
   }
 }
 

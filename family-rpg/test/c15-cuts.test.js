@@ -19,12 +19,14 @@ import { RUN_POS15D as R, BONE_POS15D as BONE } from '../public/js/shared/maps/c
 import { sigFlag } from '../public/js/shared/drum-talk.js';
 import { MAPS, canStand } from '../public/js/shared/maps/index.js';
 import { C15B_OBJ, objective15b } from '../public/js/shared/data/story-c15b.js';
-import { objective15c } from '../public/js/shared/data/story-c15c.js';
-import { c15StaleObjective, CH15_PROGRESS } from '../public/js/shared/data/story-c15.js';
+import { objective15c, C15C_OBJ } from '../public/js/shared/data/story-c15c.js';
+import { c15StaleObjective, CH15_PROGRESS, CH15_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c15.js';
 import { repairObjective, objectiveFromFlags } from '../public/js/shared/data/progress.js';
 import { EVE_WAIT } from '../public/js/shared/world/qv-scenes-c15b.js';
 import { EATERS } from '../public/js/shared/world/qv-scenes-c15c.js';
+import { slow, size } from '../public/js/shared/world/qv-scenes-c15c2.js';
 import { sceneUse } from '../public/js/shared/world/qv-scenes.js';
+import { liveTargets } from '../public/js/shared/data/quest-targets.js';
 import { rareTextHtml, paintRare, useNames, gameNames } from '../public/js/client/ui/rarity.js';
 
 const SIG = [1, 2, 3, 4, 5].map(sigFlag);
@@ -144,12 +146,26 @@ test('食べっこ: 食べかけで 切れた・立って いる 人が いて�
   }
 });
 
-test('入り江: 恐竜の子を つれた まま 切れたら、子どもは 自分で にげて、先へ 進める', async () => {
-  const { world, P, c } = await family(15850, 2, [...ACT2, ...C15C_LINE.slice(0, C15C_LINE.indexOf(C15C.jungle) + 1), ...SIG]), [a, b] = P;
-  await put([a], C15C_MAP.cove, COVE.arrive.x, COVE.arrive.y); const m = MAPS[C15C_MAP.cove], y = [...Array(m.h).keys()].find((q) => q > 3 && canStand(m, 12.5, q + 0.5, () => false)); await place(b.bot, C15C_MAP.cove, 12, y, 'up', { bots: [a.bot] }); await step(world, bots(P), 5);
-  const g = sc(world, c, 'c15c_sneak'); assert.ok(g, '入り江の 遊び'); g.st.howl = 1e9; g.st.home = 4; g.st.tail.set(b.bot.s.id, [4]);
-  await step(world, bots(P), 10); assert.equal(g.st.home, 4);
-  cut(world, b); assert.ok(await wait(world, [a], () => c.flags[C15C.sneak]), '5匹');
+test('入り江: 恐竜の子を つれた まま 切れた・やめた・ほかの 地図へ 行った・パーティーを 抜けたら、子どもは その 場から 自分で にげて、先へ 進める', async () => {
+  for (const how of ['切れた', 'やめた', 'ほかの 地図', '抜けた']) {
+    const { world, P, c } = await family(15850, 2, [...ACT2, ...C15C_LINE.slice(0, C15C_LINE.indexOf(C15C.jungle) + 1), ...SIG]), [a, b] = P;
+    await put([a], C15C_MAP.cove, COVE.arrive.x, COVE.arrive.y); const m = MAPS[C15C_MAP.cove], y = [...Array(m.h).keys()].find((q) => q > 3 && canStand(m, 12.5, q + 0.5, () => false)); await place(b.bot, C15C_MAP.cove, 12, y, 'up', { bots: [a.bot] }); await step(world, bots(P), 5);
+    const g = sc(world, c, 'c15c_sneak'); assert.ok(g, '入り江の 遊び'); g.st.howl = 1e9; g.st.home = 4; g.st.tail.set(b.bot.s.id, [4]);
+    await step(world, bots(P), 10); assert.equal(g.st.home, 4);
+    let rest = P;
+    if (how === '切れた') { cut(world, b); rest = [a]; }
+    if (how === 'やめた') { b.bot.send({ t: 'quit' }); rest = [a]; }
+    if (how === 'ほかの 地図') world.placeSession(b.bot.s, C15C_MAP.village, V.arrive.x + 0.5, V.arrive.y + 0.5, 'up', true);
+    if (how === '抜けた') b.bot.send({ t: 'party', action: 'leave' });
+    for (let i = 0; i < 4000 && !g.st.gone.length; i++) await step(world, rest.map((p) => p.bot));
+    assert.ok(g.st.gone.length === 1 && Math.abs(g.st.gone[0].x - 12.5) < 2.5, `${how}: いた 所から（${g.st.gone[0]?.x}）`);
+    assert.ok(await wait(world, [a], () => c.flags[C15C.sneak]), `${how}: 5匹`);
+  }
+});
+
+test('入り江の 灯り: 5回までは 前と 同じ、そのあと 2倍で やさしく（速さ 4割・大きさ 6割まで）', () => {
+  const v = (f) => [slow({ found: f }), size({ found: f })].map((x) => +x.toFixed(2));
+  assert.deepEqual([0, 1, 5, 6, 7, 30].map(v), [[1, 1], [0.9, 0.94], [0.5, 0.7], [0.4, 0.6], [0.4, 0.6], [0.4, 0.6]]);
 });
 
 test('出前: 料理を 持ったまま 切れたら、また なべで 受け取れる', async () => {
@@ -185,6 +201,24 @@ test('古い 目標: しるしと 合わない 第5部の 文だけ、入り直�
   for (const f of [C15A.start, ...C15B_LINE]) { d.flags[f] = true; d.objective = objectiveFromFlags(d); assert.ok(!c15StaleObjective(d), f); }
   assert.ok(!c15StaleObjective({ flags: {}, objective: CH15_PROGRESS[3][1] }), '第5部を まだ 始めて いない 人には 何も しない');
   assert.ok(!c15StaleObjective({ flags: c.flags, objective: 'ほかの 文' }));
+});
+
+test('古い 目標: 第3・4幕の どの しるしの あとで 切れても（食べっこ・密林・おり・船長・夜 など）、入り直すと 今の 文に なる', () => {
+  const flags = { [C15A.start]: true }, chests = {}; for (const f of [...ACT2, ...SIG, C15C_MARK.call]) flags[f] = true;
+  let old = objectiveFromFlags({ flags, chests }), n = 0;
+  for (const f of [...C15C_LINE, ...C15D_LINE]) {
+    flags[f] = true;
+    const now = objectiveFromFlags({ flags, chests });
+    if (now === old) continue;
+    const c = { flags: { ...flags }, chests, objective: old }; assert.ok(c15StaleObjective(c), f); repairObjective(c); assert.equal(c.objective, now, f);
+    assert.ok(!c15StaleObjective({ flags, objective: now }), f); old = now; n++;
+  }
+  assert.ok(n >= 12, `${n}か所`);
+});
+
+test('太鼓の 合図を 習う 間、地図の しるしは 今 習える 先生だけ', () => {
+  const T = CH15_OBJECTIVE_TARGETS[C15C_OBJ.start], at = (...f) => liveTargets({ flags: Object.fromEntries(f.map((k) => [k, true])) }, T).map((q) => T.indexOf(q) + 1);
+  assert.deepEqual(at(), [1]); assert.deepEqual(at(SIG[0]), [2, 3, 4]); assert.deepEqual(at(SIG[0], SIG[2]), [2, 4]); assert.deepEqual(at(...SIG.slice(0, 4)), [5]);
 });
 
 test('文の 中の 装備の 色: 人・仲間・土地・相棒の 名前の 中には 付けない。名前が ない 文は 前と 同じ', () => {
