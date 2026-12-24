@@ -69,6 +69,12 @@ for (const [n, skills] of [[1, [1]], [1, [0]], [2, [1, 0]], [5, [1, 0.5, 0, 1, 0
   assert.ok(P[1].R.fin && P[1].R.lost <= RACE16.LOST, '止まっても 着く'); assert.ok(r.ms <= RACE_MS + RACE16.LOST + 2700, `待つのは ここまで ${r.ms}`); await home(E); assert.ok(E.c.flags[qvFlag.done('a27')]);
   out['止まる・切れる'] = r.list.map((e) => `${e.name}${e.n}/${e.lost}`).join(' ');
 }
+// 読みこみの 遅い 人が いる 間は 始まらない・ずっと 止まって いても 12秒で 始まる
+{
+  const E = await family(15822, 2); await accept(E, 'a27'); await talkTo(E.bot, RIVER, 'qv_a27_host', 0, { bots: others(E, E.bot) }); const slow = E.bots[1].s, t0 = E.world.now(); slow.busy = true;
+  while (E.world.now() - t0 < 9000) await step(E.world, E.bots); assert.equal(st(E, 'a27r').ph, 'ready', '待つ'); while (E.world.now() - t0 < 17000) await step(E.world, E.bots); assert.equal(st(E, 'a27r').ph, 'go', '待つのは 12秒まで');
+  slow.busy = false; const P = [pad(E.bot), pad(E.bots[1])], r = await race(E, P); assert.ok(r.list.filter((e) => e.human).length === 2 && P[1].R.fin, 'あとから でも 走れる'); await home(E);
+}
 // 遊びの 外で 川に いても（つなぎ直し など）、歩いて 帰れる
 {
   const E = await family(15821, 1), m = MAPS[RACE_MAP16]; const seen = new Set(), q = [[12, 150]];

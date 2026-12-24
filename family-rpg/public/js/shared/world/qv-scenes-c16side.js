@@ -27,6 +27,8 @@ const RACE = {
   tick(g, dt, k) {
     const st = g.st; st.t += dt;
     if (st.ph === 'ready') {
+      // 遅い 端末: 全員の 画面が 川に 着くまで 待つ（だれかが 止まって いても 12秒で 始める）
+      st.hold = (st.hold || 0) + dt; if (st.hold < 12000 && g.people.some((s) => !s.away && (s.busy || s.battleId))) { st.t = 0; st.set = false; return; }
       if (!st.set) { st.set = true; k.parts.forEach((s, i) => k.put(s, MID + LANES[i % 5], Y0 + 0.02, 'up')); }
       const people = g.people.length; if (st.n !== people) { st.n = people; st.t = 0; st.set = false; } // あとから 着いた 人も ならぶ
       if (st.t > 1500) { st.ph = 'count'; st.t = 0; st.c = -1; }
@@ -36,7 +38,6 @@ const RACE = {
       const c = Math.floor(st.t / COUNT); if (c === st.c) return; st.c = c;
       if (c < 3) { k.tone(523, 0.18); for (const s of k.parts) k.pop(s.x, s.y - 2.2, `${3 - c}`, COUNT - 60); return; }
       st.ph = 'go'; st.go = k.world.now(); k.tone(1046, 0.5); k.say('すべれーっ！', 1500);
-      for (const s of k.parts) st.run.set(cid(s), { sid: s.id, n: 0, lost: 0, hits: 0, fin: false });
       const C = course16(st.sd), n = Math.max(1, 4 - k.parts.length), free = LANES.slice(k.parts.length).concat(LANES);
       st.riv = RIVALS.slice(0, n).map(([name, v, w], i) => ({ name, v: v * (0.9 + k.rng.next() * 0.25), w, i, C, p: k.rng.next() * 6, R: makeRun16(MID + free[i]) }));
       return;
@@ -45,6 +46,7 @@ const RACE = {
       st.wait = (st.wait || 0) + dt; if (st.wait > 2500) { st.wait = 0; finish27(g, k); } return;
     }
     const ms = k.world.now() - st.go;
+    for (const s of k.parts) if (!st.run.has(cid(s))) st.run.set(cid(s), { sid: s.id, n: 0, lost: 0, hits: 0, fin: false }); // あとから 来た 人は、今の 所から
     for (const q of st.riv) {
       const R = q.R, C = q.C, to = C.gems.find((e, i) => e.d > R.d + 0.5 && !R.got.has(i)), aim = (to ? to.x : MID) + Math.sin(ms / 900 + q.p) * q.w * 1.6, mv = q.v * dt / 1000;
       stepRun16(R, C, ms, R.x + Math.max(-mv, Math.min(mv, aim - R.x)), 50);
