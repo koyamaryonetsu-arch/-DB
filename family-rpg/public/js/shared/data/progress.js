@@ -84,8 +84,7 @@ export function objectiveFromFlags(c) {
 // 目標が ない・今の 版に ない 文 なら、すすみぐあいから なおす（なおしたら true）
 export function repairObjective(c) {
   // 第6章: 前の 版の Step 2 の さいごの 文は、今の Step 4 の さいごの 文と おなじ（すすみぐあいで なおす。story-ch6b.js）
-  // 第148回: 第4部 第3章 第4幕は、場面の とちゅうで 切れて しるしだけ 進んだ 時も なおす（story-c14d.js の c14dStaleObjective）
-  // 第5部 第1章も 同じ（story-c15.js の c15StaleObjective）
+  // 第148回: 第4部 第3章 第4幕は、場面の とちゅうで 切れて しるしだけ 進んだ 時も なおす（story-c14d.js の c14dStaleObjective・第5部 第1章は story-c15.js の c15StaleObjective）
   // 第125回 A班: 第4部 第2章の「四つの王国をめぐろう（…）」が 今の 国の 表と ちがう 時も なおす
   if (c.objective && KNOWN_OBJECTIVES.has(c.objective) && !ch6StaleObjective(c) && !kingdomsStaleObjective(c) && !c14dStaleObjective(c) && !c15StaleObjective(c)) return false;
   c.objective = objectiveFromFlags(c);

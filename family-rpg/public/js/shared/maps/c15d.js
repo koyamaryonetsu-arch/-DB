@@ -65,7 +65,7 @@ function buildBone() {
   for (const d of P.south) warp(m, d, C15B_MAP.sea, { x: 90, y: 40 }, 'left');
   for (const d of P.north) warp(m, d, C15D_MAP.deep, DEEP_POS15D.arrive, 'up', after(C15D.hide));
   putChests(m, BONE_CHESTS15D, C15D_CHEST_IDS.slice(0, 6));
-  trig(m, 'c15d_gate_event', P.gateScene, after(C15D.start, C15D_MARK.gate));
+  trig(m, 'c15d_gate_event', { ...P.gateScene, x: 0, w: 32 }, after(C15D.start, C15D_MARK.gate));
   trig(m, 'c15d_road_event', P.roadScene, after(C15D.start, C15D_MARK.road));
   trig(m, 'c15d_ship_event', { x: P.ship.x - 4, y: P.ship.y - 9, w: 10, h: 4 }, after(C15D.nest, C15D.egg));
   trig(m, 'c15d_pack_event', P.packScene, after(C15D.egg, [C15D_MARK.pack, C15D.king]));

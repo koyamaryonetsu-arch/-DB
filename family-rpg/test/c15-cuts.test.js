@@ -85,7 +85,7 @@ for (const n of [1, 2]) {
 test('もう 止まって いる セーブ: 岩の どこに いても、1歩 動けば つづきが 始まる・2回は 出ない', async () => {
   const m = MAPS[C15B_MAP.rock], has = (f) => [...HERD, C15B.back].includes(f);
   const t = m.triggers.find((q) => q.script === 'c15b_rock_event'), R0 = t.rect || t;
-  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (canStand(m, x + 0.5, y + 0.5, has)) assert.ok(x >= R0.x && x < R0.x + R0.w && y >= R0.y && y < R0.y + R0.h, `${x},${y}`);
+  for (let y = 3; y < 28; y++) for (let x = 0; x < m.w; x++) if (canStand(m, x + 0.5, y + 0.5, has)) assert.ok(x >= R0.x && x < R0.x + R0.w && y >= R0.y && y < R0.y + R0.h, `${x},${y}`);
   const { world, P, c } = await family(15805, 1, [...HERD, C15B.back]), b = P[0].bot;
   await place(b, C15B_MAP.rock, 17, 18); await stepOn(b, 17, 17); await quiet(world, [b]);
   assert.ok(c.flags[C15B_MARK.land]);

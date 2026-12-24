@@ -36,6 +36,8 @@ const WORDS = {
   tick(g, dt, k) {
     const st = g.st;
     for (const [id, t] of st.hush) { if (t <= dt) st.hush.delete(id); else st.hush.set(id, t - dt); }
+    // 5つめの 場面の とちゅうで 切れた: 合図は そろったのに 食べっこへ 進んで いない → 5つめの 場面を もう一度
+    if (SIGS.every(({ n }) => flagOf(g, sigFlag(n)))) { if (!g.queue && k.parts.length && k.parts.length === g.people.length) k.all(C15C_HOOKS.sig(5)); return; }
     // たたき おわったか
     for (const [id, l] of st.tap) {
       const s = k.parts.find((q) => q.id === id), beat = sigOf(l.n).beat;
@@ -43,9 +45,6 @@ const WORDS = {
       if (l.t.length >= hitsOf(beat) || g.t - l.t[l.t.length - 1] > QUIET) { st.tap.delete(id); st.hush.set(id, 700); answer(g, k, s, l.n, judgeBeat(beat, l.t)); }
     }
     for (const [id, i] of st.hold) if (!k.here(id)) { st.hold.delete(id); st.s[2].fruit[i] = at(P.fruits[i]); } // 木の 実を 持った まま いなく なった: 実は もとの 所へ
-    // 5つ おぼえた すぐ あとで 切れた: 残った 人・もどった 人で、村中が 集まる ところから
-    st.rest = SIGS.every((q) => flagOf(g, sigFlag(q.n))) && !k.talking() ? (st.rest || 0) + dt : 0;
-    if (st.rest > 1500) { st.rest = 0; k.all(C15C_HOOKS.call()); return; }
     for (const { n } of SIGS) {
       const q = st.s[n]; if (q.faceT > 0 && (q.faceT -= dt) <= 0) q.face = null;
       q.z = Math.max(0, q.z - dt / 260);

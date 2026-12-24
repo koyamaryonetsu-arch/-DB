@@ -23,7 +23,9 @@ function along(path, d) {
   for (const l of L) { if (r <= l.n) { const t = r / l.n; return { x: l.p[0] + (l.q[0] - l.p[0]) * t + 0.5, y: l.p[1] + (l.q[1] - l.p[1]) * t + 0.5, dx: l.q[0] - l.p[0], dy: l.q[1] - l.p[1] }; } r -= l.n; }
   return { x: path[0][0], y: path[0][1], dx: 1, dy: 0 };
 }
-const slow = (st) => Math.max(0.5, 1 - st.found * 0.1), size = (st) => Math.max(0.7, 1 - st.found * 0.06);
+// 見つかるほど、灯りは おそく・小さく。5回を こえたら 2倍ずつ（速さは 4割・大きさは 6割まで）
+const eased = (st) => Math.min(5, st.found) + Math.max(0, st.found - 5) * 2;
+export const slow = (st) => Math.max(0.4, 1 - eased(st) * 0.1), size = (st) => Math.max(0.6, 1 - eased(st) * 0.06);
 const SNEAK = {
   map: C15C_MAP.cove,
   want: (c) => !!c.flags?.[C15C.jungle] && !c.flags?.[C15C.sneak],
@@ -43,7 +45,7 @@ const SNEAK = {
       // つれて きた 子は 入口で にげて いく
       const t = st.tail.get(s.id); if (t?.length && dist(s, HOME) < 3.2) { run(g, k, s, t); st.tail.delete(s.id); k.say(`恐竜の子を、逃がした！（${st.home}/5）`, 2600); }
     }
-    for (const [id, t] of st.tail) if (!k.here(id)) { run(g, k, HOME, t); st.tail.delete(id); } // つれた まま いなく なった: 子どもは 自分で にげる
+    for (const [id, t] of st.tail) if (!k.here(id)) { run(g, k, st.way.get(id)?.at(-1) || HOME, t); st.tail.delete(id); k.say(`恐竜の子が、自分で逃げていった！（${st.home}/5）`, 2600); } // つれた 人が いなく なった: その 場から、自分で にげる
     for (const q of st.gone) { q.t += dt; q.x -= dt / 130; q.y += Math.sin(q.t / 90) * 0.02; } st.gone = st.gone.filter((q) => q.x > -1);
     if (st.home >= 5 && !st.fin && !st.gone.length) { st.fin = true; k.all(C15C_HOOKS.sneakEnd()); }
   },

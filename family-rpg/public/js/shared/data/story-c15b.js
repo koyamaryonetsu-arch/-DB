@@ -441,7 +441,7 @@ export function c15bScripts(open, OLD = {}) {
     c15b_herd_event: on((x) => (x.flag(C15B.view) && !x.flag(C15B_MARK.near) ? herdScene() : [])),
     ...Object.fromEntries(DIGS.map((_, i) => [`c15b_dig${i}`, digSteps(i)])), c15b_baby_camp: babyCamp,
     c15b_mother: motherTalk, c15b_ride: rideTalk, c15b_chizu_b: chizuBack, c15b_head: headLook,
-    c15b_rock_event: on((x) => (x.flag(C15B.back) && !x.flag(C15B_MARK.land) ? rockScene() : [])), // 朝の 場面の とちゅうで 切れた 人: 岩に 着いたら つづきから
+    c15b_rock_event: on((x) => (x.flag(C15B.back) && !x.flag(C15B_MARK.land) ? rockScene() : [])), // 岩に 着いた 場面の とちゅうで 切れた 時の つづき
     c15b_wing_event: on((x) => (x.flag(C15B_MARK.land) && !x.flag(C15B.mid) ? [see('wing'), ...wingScene(!seen(x, 'wing'))] : [])),
     c15b_dosun_event: on((x) => (x.flag(C15B.boss) ? [...S(DO, '…すう。　…ぐう。'), ...((Number(x.c?.quests?.c15bFun) || 0) & (1 << C15B_FUN.indexOf('c15bf_plush')) ? [] : [...N('いびきに合わせて何かが転がってきた。\n…ドスンにそっくりだ。'), giveFun('c15bf_plush')])] : x.flag(C15B.mid) ? [see('dosun'), ...dosunScene(!seen(x, 'dosun'))] : [])),
     c15b_smoke_event: on((x) => (x.flag(C15B.boss) && !x.flag(C15B.act2) ? smokeScene() : [])),

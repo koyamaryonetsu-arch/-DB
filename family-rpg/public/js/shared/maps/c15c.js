@@ -74,7 +74,7 @@ function buildJungle() {
   for (const d of P.west) warp(m, d, C15C_MAP.village, VIL_POS15C.eastIn, 'left');
   for (const d of P.north) warp(m, d, C15C_MAP.fall, FALL_POS15C.arrive, 'up');
   putChests(m, JUN_CHESTS15C, ['c15c_j1c', 'c15c_j2c', 'c15c_j3c', 'c15c_j4c', 'c15c_j5c']);
-  trig(m, 'c15c_wild_event', { x: 5, y: 47, w: 1, h: 7 }, { all: [C15C.feast], not: [C15C_MARK.wild] });
+  trig(m, 'c15c_wild_event', { x: 5, y: 40, w: 1, h: 22 }, { all: [C15C.feast], not: [C15C_MARK.wild] });
   P.clues.forEach((c, i) => { const id = `c15c_clue${i + 1}`; if (i < 2) act(m, c.x, c.y, id, after(C15C.feast)); trig(m, id, { x: c.x - 2, y: c.y - 1, w: 5, h: 4 }, { all: [C15C_MARK.wild], not: [C15C_MARK[`clue${i + 1}`]] }); });
   const quiet = [P.arrive, P.northIn, ...P.vines.flatMap((v) => [v.a, v.b]), ...P.blooms];
   m.zoneAt = (x, y) => ('m*'.includes(rows[y]?.[x]) && !quiet.some((q) => Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 3) ? tableOr(C15C_TABLE.jungle, 'safe:wait') : 'safe:c15c');
@@ -91,8 +91,8 @@ function buildFall() {
   for (const d of P.out) warp(m, d, m.id, P.back, 'down');
   for (const d of P.east) warp(m, d, C15C_MAP.cove, COVE_POS15C.arrive, 'right', after(C15C.jungle));
   putChests(m, FALL_CHESTS15C, ['c15c_f1', 'c15c_f2', 'c15c_f3']);
-  trig(m, 'c15c_fall_event', { x: 16, y: 43, w: 13, h: 2 }, { all: [C15C.feast], not: [C15C_MARK.fall] });
-  trig(m, 'c15c_peek_event', P.scene, { all: [C15C_MARK.fall], not: [C15C.jungle] });
+  trig(m, 'c15c_fall_event', { x: 0, y: 43, w: 44, h: 2 }, { all: [C15C.feast], not: [C15C_MARK.fall] });
+  trig(m, 'c15c_peek_event', { ...P.scene, y: 6, h: 11 }, { all: [C15C_MARK.fall], not: [C15C.jungle] });
   act(m, 33, 38, 'c15c_plate_fall1', after(C15C_MARK.fall));
   for (const p of P.spring) act(m, p.x, p.y, 'c15c_spring', after(C15C_MARK.fall)); // 入江の 手前で 休める 水場（ボスの 前と 帰り道）
   m.areaName = (x) => (x >= 44 ? C15C_CAVE_NAME : landEntry('fall1') ? landName('fall1') : C15C_FALL_NAME);
@@ -109,7 +109,7 @@ function buildCove() {
   for (const d of P.west) warp(m, d, C15C_MAP.fall, FALL_POS15C.eastIn, 'left');
   putChests(m, [[56, 26]], ['c15c_o1']);
   trig(m, 'c15c_cage_event', { x: 39, y: 23, w: 16, h: 9 }, { all: [C15C.sneak], not: [C15C.mid] });
-  trig(m, 'c15c_captain_event', { x: 44, y: 32, w: 3, h: 2 }, { all: [C15C.mid], not: [C15C.boss] });
+  trig(m, 'c15c_captain_event', { x: 44, y: 32, w: 8, h: 2 }, { all: [C15C.mid], not: [C15C.boss] });
   m.npcs.push(npc('c15c_cage_npc', 'からくりおり', [48, 28], `mon:${C15C_BATTLE.cage}`, 'c15c_cage_event', { big: true, show: { all: [C15C.sneak], not: [C15C.mid] } }));
   m.npcs.push(npc('c15c_drop_hat', '羽のついたぼうし', [45, 37], 'c15cx_hat', 'c15c_drop_hat', { solid: false, show: { all: [C15C.boss], not: [C15C_MARK.hat] } })); // さんばしの 先に 船長の 忘れ物
   // 魔物: ボスの あと だけ（見はりの 灯りを よける 遊びの 間と、おり・船長の 場面の 間は 出ない … world/c15c-steps.js の symBlock）

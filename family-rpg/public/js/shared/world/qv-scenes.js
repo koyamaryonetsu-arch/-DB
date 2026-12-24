@@ -97,8 +97,6 @@ function kit(world, g) {
     // みんなで 見る 台本
     //   すぐ では なく、みんなの 手が あいてから（待って いる 人と 話し終わった 人も いっしょに 見る）。いつも true
     all(steps, s = null) { g.queue = steps; g.lead = s || g.lead; g.wait = 0; return true; },
-    // この 場面の 話が まだ 動いて いる（通信が 切れた 人の つづきを 待って いる 間も）
-    talking: () => g.people.some((s) => s.busy || s.battleId) || [...world.runs.values()].some((r) => r.meta.scriptId === `qvs_${g.id}` && r.owner === g.os),
     // いま ここに いる（切れて いない）人か。持ち物は、いない 人の ぶんを もどす
     here: (id) => g.people.some((s) => s.id === id && !s.away),
     // おわり: みんなで 見る 場面 → ごほうび（もう 一度 遊んだ 時は ごほうび なし）
