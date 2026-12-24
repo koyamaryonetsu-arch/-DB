@@ -1,0 +1,65 @@
+// 第5部 第2章 第1幕「湯けむりの谷」の 空気（第156回）: 湯気・右がわだけの 雪・左がわの 花びら。field.js の drawWeather から、2D と 2.5D で おなじ 物を 上に かさねる
+//   ・どこに 何が うかぶかは 場所の 雪の 量（shared/c16a-half.js）で きまる ＝ 雪は 境目より 右にだけ ふる
+//   ・湯気の 出る 所: 湯だまり（MILK・CPOOL）・湯気の 口（VENT）・赤い 川の ところどころ（ほのおの 形）と、地図の steam: [{ x, y, r?（大きさ）, k?: 'hot'|'cold', flag?, not? }]
+//   ・つぶの 場所は 時こくの 式だけで きまる（覚えて おく 物が 無い ＝ 軽い）。絵は 5まいを 使いまわす。画面の 中の 物だけ かく
+//   ・half.air === false … 雪と 花びらは 出さない（洞くつ）
+import { T } from '../../shared/tiles.js';
+import { hash2 } from '../../shared/rng.js';
+import { snowAt } from '../../shared/c16a-half.js';
+import { makeCanvas } from './pixel.js';
+
+const H = (i, s) => hash2(i, s, 1561), TAU = Math.PI * 2, mod = (a, n) => ((a % n) + n) % n;
+let art = null;
+// 湯気 1かたまり: まるい こぶを かさねて、ふちは やわらかく
+function puff(w, h, l, C) {
+  const c = makeCanvas(w * 2, h * 2), g = c.getContext('2d'); g.scale(2, 2);
+  for (const [x, y, r] of l) for (const [k, a, col] of [[1.24, 0.2, C[0]], [1, 0.34, C[1]], [0.72, 0.4, C[2]]]) { const q = g.createRadialGradient(x - r * 0.12, y - r * 0.16, r * k * 0.35, x, y, r * k); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(0.72, `rgba(${col},${a * 0.8})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(x - r * k, y - r * k, r * k * 2, r * k * 2); }
+  c.w = w; c.h = h; return c;
+}
+function arts() {
+  if (art) return art;
+  const W = ['255,250,244', '255,255,255', '255,255,255'], R = ['255,178,120', '255,206,150', '255,236,196'], a = [];
+  a.push(puff(48, 36, [[16, 21, 10], [27, 17, 12], [35, 22, 8], [24, 25, 9]], W), puff(44, 40, [[18, 26, 9], [25, 18, 11], [31, 26, 8], [20, 14, 7]], W));
+  a.push(puff(28, 48, [[14, 36, 9], [12, 27, 7.4], [15, 19, 5.6], [12.4, 12, 3.8], [14.6, 7, 2.2]], R)); // 赤い 湯気: ほのおの 形
+  const flake = makeCanvas(18, 18), f = flake.getContext('2d'); f.translate(9, 9); f.lineCap = 'round'; for (const [w, c] of [[3.4, 'rgba(120,170,220,0.55)'], [1.7, '#ffffff']]) { f.strokeStyle = c; f.lineWidth = w; f.beginPath(); for (let i = 0; i < 6; i++) { const q = i / 6 * TAU, x = Math.cos(q), y = Math.sin(q); f.moveTo(0, 0); f.lineTo(x * 7, y * 7); for (const d of [-0.7, 0.7]) { f.moveTo(x * 4, y * 4); f.lineTo(x * 4 + Math.cos(q + d) * 2.6, y * 4 + Math.sin(q + d) * 2.6); } } f.stroke(); }
+  const petal = ['#ff9a84', '#ffc4d4', '#ffe08c'].map((c) => { const q = makeCanvas(12, 12), g = q.getContext('2d'); g.translate(6, 6); g.rotate(0.7); g.fillStyle = 'rgba(120,40,40,0.35)'; g.beginPath(); g.ellipse(0, 0.6, 5, 3, 0, 0, TAU); g.fill(); g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, 4.4, 2.5, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,255,255,0.65)'; g.beginPath(); g.ellipse(-1.2, -0.7, 1.7, 0.8, 0, 0, TAU); g.fill(); return q; });
+  return (art = { puffs: a, flake, petal });
+}
+// 湯気の 出る 所（地図 1まいに 1回 だけ 数える）
+const mem = new WeakMap();
+function vents(m) {
+  let l = mem.get(m); if (l) return l; l = [];
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
+    const id = m.tiles[y * m.w + x], h = hash2(x, y, 1563);
+    if ((id === T.C16A_MILK || id === T.C16A_CPOOL) && h < 0.2) l.push({ x: x + 0.5, y: y + 0.7, r: 1.15 + h * 2, a: 0.62 });
+    else if (id === T.C16A_VENT) l.push({ x: x + 0.5, y: y + 0.4, r: 1.1, a: 0.85, fast: 1 }, { x: x + 0.55, y: y + 0.4, r: 0.9, a: 0.7, fast: 1 });
+    else if (id === T.C16A_RED && h < 0.1) l.push({ x: x + 0.5, y: y + 0.7, r: 0.8, a: 0.6, k: 'hot' });
+  }
+  for (const s of m.steam || []) l.push({ r: 1.2, a: 0.75, ...s });
+  mem.set(m, l); return l;
+}
+export function drawAir16(f, ctx, P, flat) {
+  const m = f.map; if (!m || (!m.half && !m.steam)) return;
+  const A = arts(), t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, at = (x, y, up) => { if (flat) { const p = P(x, y); p.y -= up * p.k; return p; } return P(x, y, up); };
+  const was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha; ctx.imageSmoothingEnabled = true;
+  // 湯気: 2つの かたまりが かわりばんこに のぼって きえる
+  vents(m).forEach((s, i) => {
+    if (Math.abs(s.x - cx) > 15 || s.y - cy > 11 || cy - s.y > 17 || (s.flag && !f.hasFlag(s.flag)) || (s.not && f.hasFlag(s.not))) return;
+    for (const q of [0, 0.5]) {
+      const T0 = s.fast ? 2300 : 4200 + H(i, 1) * 1600, u = (t / T0 + H(i, 2) + q) % 1, c = s.k === 'hot' ? A.puffs[2] : A.puffs[(i + (q ? 1 : 0)) & 1];
+      const p = at(s.x + Math.sin(u * 3 + i) * 0.22 + u * 0.3, s.y, 0.15 + u * (s.k === 'hot' ? 1.1 : 1.9) * s.r), z = p.k / 16 * s.r * (0.5 + u * 0.75), w = c.w * z, h = c.h * z;
+      if (p.x + w < 0 || p.x - w > vw || p.y + h < 0 || p.y - h > vh) continue;
+      ctx.globalAlpha = Math.sin(Math.PI * Math.min(1, u * 1.04)) * s.a; ctx.drawImage(c, p.x - w / 2, p.y - h * 0.7, w, h);
+    }
+  });
+  // 右: 雪の つぶ（7つに 1つは けっしょうの 形）・左: 花びらと 光る 綿毛
+  if (m.half && m.half.air !== false) {
+    const N = 120, RX = 26, RY = 20;
+    for (let i = 0; i < N; i++) {
+      const h = H(i, 7), T0 = 5200 + H(i, 5) * 4200, u = (t / T0 + H(i, 6)) % 1, x = cx - RX / 2 + mod(H(i, 3) * RX - cx + Math.sin(u * 5 + i) * 0.35, RX), y = cy - RY * 0.62 + mod(H(i, 4) * RY - cy, RY), s = snowAt(m, x, y);
+      if (s > 0.25 + h * 0.6) { const p = at(x, y, 6.5 * (1 - u)); if (p.x < -8 || p.x > vw + 8 || p.y < -8 || p.y > vh + 8) continue; ctx.globalAlpha = Math.min(1, (1 - u) * 7) * 0.95; const k = p.k / 16; if (i % 7 === 0) { const z = 7 * k; ctx.drawImage(A.flake, p.x - z / 2, p.y - z / 2, z, z); } else { const z = (i % 3 ? 1.2 : 1.9) * k; ctx.fillStyle = i % 2 ? '#ffffff' : '#dcecfb'; ctx.beginPath(); ctx.arc(p.x, p.y, z / 2 + 0.25, 0, TAU); ctx.fill(); } }
+      else if (i % 5 === 0 && s < 0.3) { const p = at(x + u * 1.6, y, 0.6 + Math.sin(u * TAU + i) * 0.3 + (1 - u) * 2.2), z = 4.2 * p.k / 16; if (p.x < -8 || p.x > vw + 8 || p.y < -8 || p.y > vh + 8) continue; ctx.globalAlpha = Math.sin(Math.PI * u); ctx.drawImage(A.petal[i % 3], p.x - z / 2, p.y - z / 2, z, z * (0.5 + 0.5 * Math.abs(Math.sin(t / 300 + i)))); }
+    }
+  }
+  ctx.globalAlpha = op; ctx.imageSmoothingEnabled = was;
+}

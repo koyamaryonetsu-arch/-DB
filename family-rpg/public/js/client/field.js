@@ -7,6 +7,7 @@ import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 // 第150回: 第5部の 立って いる 物・草・大足あと（c15-scenery.js）・朝夕と 夜の 光・首長の 群れ
 import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './render/c15-scenery.js';
 import { c15Light, light2D } from './render/c15-light.js';
+import { drawAir16 } from './render/c16a-air.js';
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
 import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
@@ -1469,6 +1470,7 @@ export class Field {
     this.skyFx.drawSpot(ctx, P, flat);
     this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
+    if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 
   // ───────────── 2.5D で かく ─────────────

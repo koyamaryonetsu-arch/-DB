@@ -8,6 +8,7 @@ import { ironSheet, kingNestSheet, shadeSheet } from './c15d-ground.js'; // 第1
 import { T } from '../../shared/tiles.js';
 import { effectiveTile } from '../../shared/maps/index.js';
 import { hash2, fbm } from '../../shared/rng.js';
+import { snowAt } from '../../shared/c16a-half.js';
 import { SCENE_PARTS } from './c15-scene-parts.js';
 import { DinoSet, herdOf } from './c15-dino.js';
 import { herdCovers } from '../../shared/c15-herd.js';
@@ -16,7 +17,9 @@ import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
-const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`];
+const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`];
+// 第2章: 絵を 場所の 雪の 量（0 夏〜1 冬）で えらぶ。いちばん おわりの 物が、ならびの 番号を かえす
+const by3 = (s) => (s < 0.3 ? 0 : s < 0.72 ? 1 : 2);
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
 export const SCENE_OF = {
   [t('TALL')]: [['tall0', 'tall1', 'tall3', 'tall1', 'tall3', 'tall2', 'tall1', 'tall3', 'tall1', 'tall3'], 0.5, 0.72, 0.2], [t('THICK')]: [['thick0', 'thick1', 'thick1', 'thick1'], 0.5, 0.72, 0.2], [t('REED')]: [['reed'], 0.5, 0.8, 0.12], [t('FERN')]: [['fern0', 'fern1'], 0.5, 0.86, 0.14],
@@ -32,14 +35,19 @@ export const SCENE_OF = {
   [c('BARREL')]: [['barrel'], 0.5, 0.88, 0], [c('BARRELS')]: [['barrels'], 1, 0.9, 0], [c('SCRATE')]: [['cargo'], 0.5, 0.88, 0], [c('SPOT')]: [['spot'], 0.5, 0.86, 0], [c('POSTER')]: [['poster'], 0.5, 0.86, 0], [c('ANCHOR')]: [['anchor'], 0.5, 0.88, 0],
   // 第154回 第4幕（絵は c15d-scene-parts.js。門 bonegate・アーチ ribs0・ribs1・巣 nestback・nestfront は map.scenery で）
   [d('BONES')]: [['bones'], 0.5, 0.88, 0.05], [d('VERT')]: [['vert'], 0.5, 0.88, 0], [d('FEMUR')]: [['femur'], 1, 0.88, 0], [d('HIDE')]: [['hide'], 1, 0.9, 0], [d('AMMON')]: [['ammon'], 0.5, 0.88, 0], [d('BTREE')]: [['dtree0', 'dtree1'], 0.5, 0.86, 0.1], [d('BUSH')]: [['redbush'], 0.5, 0.86, 0.08],
+  // 第156回 第2章 第1幕（絵は c16a-scene-parts.js。入り口 cavemouth・湯の ふち bathfront は map.scenery で）
+  [e16('TREE')]: [['vtree0', 'vtree1', 'vtree2', 'vpine'], 0.5, 0.86, 0.1, (s, z) => (s > 0.8 && z > 0.42 ? 3 : by3(s))], [e16('BUSH')]: [['vbush0', 'vbush1', 'vbush2'], 0.5, 0.86, 0.08, by3], [e16('ROCK')]: [['vrock0', 'vrock1', 'vrock2'], 0.5, 0.88, 0.06, by3],
+  [e16('BLOOM')]: [['vbloom0', 'vbloom1', 'vbloom2', 'vbloom3', 'vbloom4'], 0.5, 0.8, 0.14, (s) => Math.min(4, Math.floor(s * 5.2))], [e16('STUMP')]: [['vstump0', 'vstump1'], 0.5, 0.86, 0, (s) => (s > 0.5 ? 1 : 0)], [e16('VENT')]: [['vent'], 0.5, 0.86, 0],
+  [e16('REDGEM')]: [['redgem'], 0.5, 0.88, 0.04], [e16('ICEGEM')]: [['icegem'], 0.5, 0.88, 0.04], [e16('STAL')]: [['ystal0', 'ystal1'], 0.5, 0.88, 0.06], [e16('SHARD')]: [['yshard'], 0.5, 0.88, 0.04], [e16('TENT')]: [['vtent'], 1, 1.85, 0], [e16('TOWEL')]: [['ytowel'], 0.5, 0.86, 0], [e16('OKE')]: [['yoke'], 0.5, 0.88, 0],
+  [e16('SIGN')]: [['ysign'], 0.5, 0.86, 0], [e16('LAMP')]: [['ylamp0'], 0.5, 0.88, 0], [e16('WEIR_R')]: [['weirr0'], 1.5, 0.9, 0], [e16('WEIR_R_ON')]: [['weirr1'], 1.5, 0.9, 0], [e16('WEIR_B')]: [['weirb0'], 1.5, 0.9, 0], [e16('WEIR_B_ON')]: [['weirb1'], 1.5, 0.9, 0], // せきは よこ 3マス（左の マスに。のこり 2つは FILL）
   [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['glowshroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
 };
-const ANIM = { blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
-const SIZE = { palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
+const ANIM = { ylamp0: [2, 660], blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
+const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
-const FLIPS = /^(jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
+const FLIPS = /^(vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
-const FIRST = /^(fire|pearl|fall|pot|lamp|blamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
+const FIRST = /^(fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
 export function sceneSet() { return last || set || (set = setOf(Object.keys(SCENE_PARTS).filter((k) => !SCENE_PARTS[k].c))); }
 // 第3・4幕の 絵（大きい）が ある 地図は、その 地図で つかう 絵だけを 1まいに ならべる（とびら・旗で あとから 出る 物も 入れて おく）。さいきんの 3まいまで
@@ -72,7 +80,7 @@ export function sceneOf(f) {
     const o = SCENE_OF[id];
     if (!o) continue;
     const hay = id === T.C15A_TALL || id === T.C15A_THICK, hx = hay ? x & 15 : x, hy = hay ? y & 3 : y; // 草の ならびは 16×4マスで くり返す（2D で たばを 使いまわす）
-    const [ks, dx, dy, j] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[Math.floor(z * ks.length) % ks.length];
+    const [ks, dx, dy, j, pick] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[pick ? pick(snowAt(m, x + 0.5, y + 0.5) ?? 0, z) : Math.floor(z * ks.length) % ks.length];
     list.push({ k, x: x + dx + (r - 0.5) * 2 * j, y: y + dy + (q - 0.5) * 2 * j, s: (SIZE[k] || 1) * (j ? 0.9 + hash2(hx, hy, 304) * 0.2 : 1), hay: hay ? [x, y, id === T.C15A_THICK] : null, flip: FLIPS.test(k) && z * 97 % 1 > 0.5 });
   }
   for (const s0 of m.scenery || []) if ((!s0.flag || f.hasFlag(s0.flag)) && !(s0.not && f.hasFlag(s0.not))) { any = true; if (SCENE_PARTS[s0.k]) list.push({ s: 1, ...s0 }); } // まだ 無い 絵は 出さない
