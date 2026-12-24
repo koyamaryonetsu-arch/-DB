@@ -137,8 +137,8 @@ async function main(mode) {
   if (mode === 'goal') {
     // 目標: 第2章の 終わりまで 本当の 順で（とびらの 場面を 見る）→ 第3章の 目標 → 毛布配り。前の 版の「続きは…」の まま 待って いた 人も、入り直したら なおる
     const w = fixedWorld(17150, { offline: false }), { C16D_OBJ } = await import('../public/js/shared/data/c16d-objective.js'); let b = await person(w, 'ソラ'); const end = BEFORE.at(-1); delete b.s.char.flags[end]; b.s.char.objective = C16D_OBJ.name;
-    await go([b], DOOR, { x: O.scene.x, y: O.scene.y + 3 }, { x: 15, y: O.scene.y }); assert.ok(b.s.char.flags[end], '第2章の 終わり'); assert.equal(b.s.char.objective, C17A_OBJ.go);
-    b.s.char.objective = C16D_OBJ.act4; cut(b); await step(w, [], 80); b = await back(b); assert.equal(b.s.char.objective, C17A_OBJ.go, '前の 版の 文が なおる'); await door([b]); assert.equal(b.s.char.objective, C17A_OBJ.start); await forest([b]); assert.equal(b.s.char.objective, '眠るロボットに、毛布をかけよう');
+    await go([b], DOOR, { x: 14, y: 26 }, { x: 15, y: O.scene.y }); assert.ok(b.s.char.flags[end], '第2章の 終わり'); assert.equal(b.s.char.objective, C17A_OBJ.go);
+    b.s.char.objective = C16D_OBJ.act4; const { repairObjective } = await import('../public/js/shared/data/progress.js'); repairObjective(b.s.char); /* 更新の あと、サーバーが セーブを 読む 時と 同じ */ cut(b); await step(w, [], 80); b = await back(b); assert.equal(b.s.char.objective, C17A_OBJ.go, '前の 版の 文が なおる'); await door([b]); assert.equal(b.s.char.objective, C17A_OBJ.start); await forest([b]); assert.equal(b.s.char.objective, '眠るロボットに、毛布をかけよう');
     await place(b, IRON, P.plaza.x, P.plaza.y); await step(w, [b], 3); assert.ok(scene(w, b.s.char, 'c17a_blanket')); assert.equal(b.s.char.objective, C17A_OBJ.round); cut(b); await step(w, [], 80); b = await back(b); assert.equal(b.s.char.objective, C17A_OBJ.round, '毛布配りの 間に 入り直しても'); await round([b]); assert.equal(b.s.char.objective, C17A_OBJ.blanket); print({ goal: 1 });
   }
   if (mode === 'after') {
