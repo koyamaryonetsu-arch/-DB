@@ -19,6 +19,7 @@ const S = { sp: SHARP };
 const F = { sp: FLAT };
 const R = 'r:16';
 const octDown = (x) => x.replace(/([A-G][#b]?)(\d):/g, (_, k, o) => `${k}${o - 1}:`);
+const soft = (list) => list.map((b) => b.replace(/([A-G][#b]?\d:\d+)!?/g, '$1?')); // その 小節の 音を ぜんぶ 弱く
 const LAND_A = C15A_LINES.landA;
 const LAND_B = [...C15A_LINES.landB.slice(0, 7), 'C6:4 D6:4 E6:4 D6:4'];
 const LAND_A2 = [...LAND_A.slice(0, 7), 'D6:16'];
@@ -61,9 +62,9 @@ const c17c = {
     { i: 'choir', v: 0.065, role: 'harmony', minIntensity: 0, pan: 0 },
     { i: 'marimba', v: 0.11, role: 'harmony', minIntensity: 0, pan: 0.25, tag: 'camp' },
     { i: 'strings', v: 0.062, role: 'harmony', minIntensity: 0, pan: -0.32, tag: 'beach' },
-    { i: 'wood_flute', v: 0.19, role: 'lead', minIntensity: 0, tag: 'river' },
-    { i: 'brass', v: 0.058, role: 'harmony', minIntensity: 0, pan: 0.36, tag: 'hill1' },
-    { i: 'soft_lead', v: 0.066, role: 'harmony', minIntensity: 0, pan: -0.2, tag: 'cave' },
+    { i: 'wood_flute', v: 0.2, role: 'lead', minIntensity: 0, tag: 'river' },
+    { i: 'brass', v: 0.054, role: 'harmony', minIntensity: 0, pan: 0.36, tag: 'hill1' },
+    { i: 'soft_lead', v: 0.06, role: 'harmony', minIntensity: 0, pan: -0.2, tag: 'cave' },
     { drums: true, v: 0.44, minIntensity: 0, tag: 'valley1' },
     { i: 'bell', v: 0.135, role: 'harmony', minIntensity: 0, pan: 0.05, tag: 'mt' },
     { i: 'strings', v: 0.055, role: 'bass', minIntensity: 0, pan: 0, tag: 'mt' },
@@ -73,8 +74,8 @@ const c17c = {
     B: nameSec(NA.B, FAR_B, sevenParts(NA.B, LAND_B, HORN_B, CONCH_B, { log: RUNLOG, peal: '2:8 3:8?', low: '1:8 5:8' })),
     A2: nameSec(NA.A, FAR_A, sevenParts(NA.A, LAND_A2, HORN_A, CONCH_A, { log: RUNLOG, tap: ['dk:4! dk:2 dk:2 dk:8', 'dk:4? r:4 dk:2? dk:2? dk:4'], low: '1:8 5:8' })),
     song: [SONG, octDown(SONG), ...Array(8).fill(rest(6))],
-    go: nameSec(NA.A, Array(8).fill(R), sevenParts(NA.A, LAND_A2, HORN_GO, '1:4!. r:4 5:4. r:4', { log: '0:2 1:1? 2:1? 3:2 2:2? 0:2 1:1? 2:1? 3:2 2:2?', wave: '0:2. 2:2.? 1:2. 2:2.? 0:2. 2:2.? 1:2. 2:2.?', tap: 'dn:4! dk:2 dk:2 dn:4 dk:2? dk:2', peal: '3:4 2:4? 4:4 2:4?', low: '1:4! 8:2 5:2 1:4 5:4', last: 'dn:4! dk:2 dk:2 dn:8!' }), ''),
-    goB: nameSec(NA.B, Array(8).fill(R), sevenParts(NA.B, LAND_B, HORN_B, '1:4!. r:4 5:4. r:4', { log: '0:2 1:1? 2:1? 3:2 2:2? 0:2 1:1? 2:1? 3:2 2:2?', wave: '0:2. 2:2.? 1:2. 2:2.? 0:2. 2:2.? 1:2. 2:2.?', tap: 'dn:3! dk:3 dk:2 dn:3 dk:3 dk:2', peal: '3:4 2:4? 4:4 2:4?', low: '1:4! 8:2 5:2 1:4 5:4', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' }), ''),
+    go: nameSec(NA.A, Array(8).fill(R), sevenParts(NA.A, LAND_A2, soft(HORN_GO), '1:4. r:4 5:4.? r:4', { log: '0:2? 1:1? 2:1? 3:2? 2:2? 0:2? 1:1? 2:1? 3:2? 2:2?', wave: '0:2. 2:2.? 1:2. 2:2.? 0:2. 2:2.? 1:2. 2:2.?', tap: 'dn:4! dk:2 dk:2 dn:4 dk:2? dk:2', peal: '3:4 2:4? 4:4 2:4?', low: '1:4 8:2? 5:2? 1:4 5:4?', last: 'dn:4! dk:2 dk:2 dn:8!' })),
+    goB: nameSec(NA.B, Array(8).fill(R), sevenParts(NA.B, LAND_B, soft(HORN_B), '1:4. r:4 5:4.? r:4', { log: '0:2? 1:1? 2:1? 3:2? 2:2? 0:2? 1:1? 2:1? 3:2? 2:2?', wave: '0:2. 2:2.? 1:2. 2:2.? 0:2. 2:2.? 1:2. 2:2.?', tap: 'dn:3! dk:3 dk:2 dn:3 dk:3 dk:2', peal: '3:4 2:4? 4:4 2:4?', low: '1:4 8:2? 5:2? 1:4 5:4?', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' })),
   },
   form: ['A', 'B', 'A2'],
   loopFrom: 0,
@@ -113,17 +114,17 @@ const FR3 = {
 // 相棒の ふしが まん中（笛）。ラッパは 大地の ふし（レ・ソ・ラ）を 下で ささえる
 const PAL = {
   flute: BUDDY5,
-  brass: ['F5:4! Bb5:4 C6:8', 'E5:8 G5:8', 'F5:4! Bb5:4 C6:8', 'F6:8 D6:8', 'A5:8 F5:8', 'D5:8 Bb4:8', 'C5:8 C5:8', 'A4:4 C5:4 F5:8'],
-  bell: [R, 'r:8 E6:4 G6:4', R, 'r:8 D6:4 F6:4', 'F6:8 C6:8', 'D6:8 G6:8', 'C6:4 F6:4 E6:4 G6:4', 'F6:4 C6:4 A5:4 r:4'],
+  brass: soft(['F5:4! Bb5:4 C6:8', 'E5:8 G5:8', 'F5:4! Bb5:4 C6:8', 'F6:8 D6:8', 'A5:8 F5:8', 'D5:8 Bb4:8', 'C5:8 C5:8', 'A4:4 C5:4 F5:8']),
+  bell: soft([R, 'r:8 E6:4 G6:4', R, 'r:8 D6:4 F6:4', 'F6:8 C6:8', 'D6:8 G6:8', 'C6:4 F6:4 E6:4 G6:4', 'F6:4 C6:4 A5:4 r:4']),
 };
 const PALB = {
   flute: ['Bb5:4! D6:4 F6:8', 'G6:6 E6:2 C6:8', 'E6:4 C6:4 A5:8', 'F6:6 D6:2 A5:8', 'D6:4! F6:4 Bb5:8', 'E6:4 G6:4 C6:8', 'C5:2! F5:6 F5:2 A5:6', 'C6:4 A5:4 F5:4 r:4'],
-  brass: ['D5:8 F5:8', 'E5:8 G5:8', 'C5:8 E5:8', 'D5:8 F5:8', 'Bb4:8 D5:8', 'C5:8 E5:8', R, 'F5:4! A5:4 C6:4 r:4'],
-  bell: ['F6:4 D6:4 Bb5:8', 'C6:4 E6:4 G6:8', R, R, R, 'r:8 G6:4 E6:4', 'A6:8 F6:8', 'r:8 F6:4 A6:4'],
+  brass: soft(['D5:8 F5:8', 'E5:8 G5:8', 'C5:8 E5:8', 'D5:8 F5:8', 'Bb4:8 D5:8', 'C5:8 E5:8', R, 'F5:4! A5:4 C6:4 r:4']),
+  bell: soft(['F6:4 D6:4 Bb5:8', 'C6:4 E6:4 G6:8', R, R, R, 'r:8 G6:4 E6:4', 'A6:8 F6:8', 'r:8 F6:4 A6:4']),
 };
 // 同じ 音 4つ（番号）が、うたに なる
 const ZERO_CALM = ['C6:4! C6:4 C6:4 C6:4', 'C6:4 C6:4 F6:8', 'D6:4! D6:4 D6:4 D6:4', 'D6:4 C6:4 E6:8', 'F6:4! F6:4 F6:4 F6:4', 'F6:4 E6:4 D6:4 A5:4', 'Bb5:4 D6:4 C6:4 G5:4', 'A5:12 r:4'];
-const zeroSec = (prog, { brass, flute, bell, bass = '1:3! 8:3 5:2 1:3 8:3 5:2', log = '0:2 2:2? 3:2 2:2? 0:2 2:2? 3:2 2:2?', choir = '?', big = 'dn:3! dk:3 dk:2 dn:4 dk:4', air, last } = {}) => [
+const zeroSec = (prog, { brass, flute, bell, bass = '1:3 8:3? 5:2? 1:3 8:3? 5:2?', log = '0:2? 2:2? 3:2? 2:2? 0:2? 2:2? 3:2? 2:2?', choir = '?', big = 'dn:3! dk:3 dk:2 dn:4 dk:4', air, last } = {}) => [
   brass ? bars(brass) : rest(prog.length),
   bassLine(prog, bass, { lo: 38, ...F }),
   log ? arp(prog, log, { center: 66, ...F }) : rest(prog.length),
@@ -133,14 +134,14 @@ const zeroSec = (prog, { brass, flute, bell, bass = '1:3! 8:3 5:2 1:3 8:3 5:2', 
   drums(prog.length, big, { last }),
   air ? drums(prog.length, air) : rest(prog.length),
 ];
-const EVEN = 'dn:2! dk:2 dk:2 dk:2 dn:2 dk:2 dk:2 dk:2', ONES = '1:2. 1:2. 1:2. 1:2. 1:2. 1:2. 1:2. 1:2.', TICK = '0:2. 2:2.? 0:2. 2:2.? 0:2. 2:2.? 0:2. 2:2.?';
+const EVEN = 'dn:2! dk:2 dk:2 dk:2 dn:2 dk:2 dk:2 dk:2', ONES = '1:2! 1:2 1:2 1:2 1:2! 1:2 1:2 1:2', TICK = '0:2. 2:2.? 0:2. 2:2.? 0:2. 2:2.? 0:2. 2:2.?';
 const c17Boss = {
   bpm: 138, bar: 16, reverb: 0.4, fill: 0, night: {},
   parts: [
-    { i: 'brass', v: 0.155, role: 'lead', pan: -0.12 },
+    { i: 'brass', v: 0.18, role: 'lead', pan: -0.12 },
     { i: 'bass', v: 0.155, role: 'bass' },
     { i: 'marimba', v: 0.11, role: 'harmony', minIntensity: 0, pan: 0.26 },
-    { i: 'wood_flute', v: 0.2, role: 'harmony', minIntensity: 0, pan: 0 },
+    { i: 'wood_flute', v: 0.215, role: 'harmony', minIntensity: 0, pan: 0 },
     { i: 'bell', v: 0.15, role: 'harmony', minIntensity: 0, pan: 0.2 },
     { i: 'choir', v: 0.1, role: 'harmony', minIntensity: 0, pan: 0 },
     { drums: true, v: 0.35, minIntensity: 0 },
@@ -148,13 +149,13 @@ const c17Boss = {
   ],
   sections: {
     num: zeroSec(ZR.num, { brass: NUM_A, bell: '2:16?', bass: ONES, log: TICK, choir: null, big: EVEN }),
-    numB: zeroSec(ZR.numB, { brass: NUM_B, bell: '2:16?', bass: ONES, log: TICK, choir: '!', big: EVEN }),
+    numB: zeroSec(ZR.numB, { brass: NUM_B, bell: '2:16?', bass: ONES, log: TICK, big: EVEN }),
     f1: zeroSec(ZR.f1, { ...FR1, air: 'r:4 p:4? r:4 p:4?', last: 'dn:4! dk:2 dk:2 dn:8!' }),
-    f2: zeroSec(ZR.f2, { ...FR2, bass: '1:4! 8:4 5:4 8:4', choir: '', air: 'r:4 p:4 r:4 p:4', last: 'dn:4! dk:2 dk:2 dn:8!' }),
-    f3: zeroSec(ZR.f3, { ...FR3, choir: '', air: 'r:4 p:4 r:4 p:4', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' }),
+    f2: zeroSec(ZR.f2, { ...FR2, bass: '1:4 8:4? 5:4 8:4?', air: 'r:4 p:4? r:4 p:4?', last: 'dn:4! dk:2 dk:2 dn:8!' }),
+    f3: zeroSec(ZR.f3, { ...FR3, air: 'r:4 p:4? r:4 p:4?', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' }),
     stop: Array(8).fill(rest(2)),
-    pal: zeroSec(ZR.pal, { ...PAL, choir: '', bass: '1:4! 8:4 5:4 8:4', big: 'dn:3! dk:3 dk:2 dn:3 dk:3 dk:2', air: 'r:4 p:4 r:4 p:4', last: 'dn:4! dk:2 dk:2 dn:8!' }),
-    palB: zeroSec(ZR.palB, { ...PALB, choir: '', big: 'dn:3! dk:3 dk:2 dn:3 dk:3 dk:2', air: 'r:4 p:4 r:4 p:4', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' }),
+    pal: zeroSec(ZR.pal, { ...PAL, bass: '1:4 8:4? 5:4 8:4?', big: 'dn:3 dk:3? dk:2? dn:3 dk:3? dk:2?', air: 'r:4 p:4? r:4 p:4?', last: 'dn:4! dk:2 dk:2 dn:8!' }),
+    palB: zeroSec(ZR.palB, { ...PALB, big: 'dn:3 dk:3? dk:2? dn:3 dk:3? dk:2?', air: 'r:4 p:4? r:4 p:4?', last: 'dn:4! dk:2 dk:2 dn:2 dk:2 dk:2 dk:2' }),
     calm: zeroSec(ZR.calm, { flute: ZERO_CALM, bell: 'r:8 2:8?', bass: '1:8 5:8', log: '0:4? 2:4? 3:4? 2:4?', big: ['dn:4? r:12', R] }),
   },
   form: ['num', 'numB'],
@@ -196,16 +197,16 @@ const c17End = {
   bpm: 84, bar: 16, reverb: 0.55, fill: 0, night: {},
   parts: [
     // 七つの 音（SEVEN5 と 同じ ならび）
-    { i: 'marimba', v: 0.105, role: 'harmony', minIntensity: 0, pan: 0.25 },
+    { i: 'marimba', v: 0.095, role: 'harmony', minIntensity: 0, pan: 0.25 },
     { i: 'strings', v: 0.056, role: 'harmony', minIntensity: 0, pan: -0.32 },
-    { i: 'wood_flute', v: 0.2, role: 'lead', minIntensity: 0 },
-    { i: 'brass', v: 0.054, role: 'harmony', minIntensity: 0, pan: 0.34 },
-    { i: 'soft_lead', v: 0.06, role: 'harmony', minIntensity: 0, pan: -0.2 },
+    { i: 'wood_flute', v: 0.205, role: 'lead', minIntensity: 0 },
+    { i: 'brass', v: 0.046, role: 'harmony', minIntensity: 0, pan: 0.34 },
+    { i: 'soft_lead', v: 0.05, role: 'harmony', minIntensity: 0, pan: -0.2 },
     { drums: true, v: 0.4, minIntensity: 0 },
     { i: 'bell', v: 0.11, role: 'harmony', minIntensity: 0, pan: 0.05 },
     { i: 'strings', v: 0.052, role: 'bass', minIntensity: 0, pan: 0 },
     // 名前が ふえると
-    { i: 'choir', v: 0.075, role: 'harmony', minIntensity: 0.3, pan: -0.1 },
+    { i: 'choir', v: 0.065, role: 'harmony', minIntensity: 0.3, pan: -0.1 },
     { i: 'choir', v: 0.065, role: 'harmony', minIntensity: 0.75, pan: 0.12 },
     { drums: true, v: 0.4, minIntensity: 0.45 },
     { drums: true, v: 0.36, minIntensity: 0.6 },
@@ -215,8 +216,8 @@ const c17End = {
     end: { bpm: 72, ch: endSec(sevenParts(EN.end, TITLE_END, HORN_E, ['D4:16', 'E4:16', 'D4:16', 'D4:16', 'D4:16', 'E4:16', 'D4:16', 'D4:16', 'D4:8? r:8', R], { log: [...Array(7).fill(RUNLOG), '0:4 2:4? 3:4? 2:4?', '0:4? r:12', R], wave: [...Array(8).fill('0:4? 1:4 2:4! 1:4?'), '1:16?', '0:12? r:4'], peal: [...Array(8).fill('2:8 3:8?'), '3:16?', '4:16?'], low: [...Array(7).fill('1:8! 5:8'), '1:16!', '1:16', '1:12? r:4'], tap: [...Array(7).fill('r:8 dk:2? dk:2? dk:4?'), R, R, R] }), EN.end, { low: '', high: bars(TITLE_END), claps: [...Array(6).fill('r:8 p:4? r:4'), R, R, R, R], big: ['dn:8! dn:8', 'dn:8! dk:2 dk:2 dk:2 dk:2', 'dn:16!', 'dn:8? dk:4? dk:4?', 'dn:8! dn:8', 'dn:8! dk:2 dk:2 dk:2 dk:2', 'dn:16!', DONDOKO, 'dn:16?', R] }) },
     // 灯台の 明かりが、ゆっくり 回る
     lamp: { bpm: 72, ch: endSec(quietSeven(4, { prog: EN.lamp, bell: ['D6:16?', 'A5:16?', 'B5:16?', 'A5:16?'], low: '1:16?' }), EN.lamp) },
-    names: endSec(sevenParts(NA.A, LAND_A2, HORN_A, CONCH_A, { log: RUNLOG, peal: '2:8 3:8?', low: '1:8 5:8' }), NA.A, { low: '', high: bars(LAND_A2), claps: 'r:4 p:4? r:4 p:4?', big: ['dn:8! r:8', 'dn:8 dk:4 dk:4'], last: 'dn:4! dk:2 dk:2 dn:8!' }),
-    namesB: endSec(sevenParts(NA.B, LAND_B, HORN_B, CONCH_B, { log: RUNLOG, peal: '3:4 2:4? 4:4 2:4?', low: '1:8 5:8' }), NA.B, { low: '', high: bars(LAND_B), claps: 'r:4 p:4 r:4 p:4', big: ['dn:4! r:4 dn:4 dk:4', 'dn:4! dk:2 dk:2 dn:4 dk:4'], last: 'dn:4! dk:2 dk:2 dn:8!' }),
+    names: endSec(sevenParts(NA.A, LAND_A2, soft(HORN_A), CONCH_A, { log: RUNLOG, peal: '2:8 3:8?', low: '1:8 5:8' }), NA.A, { low: '?', high: bars(LAND_A2), claps: 'r:4 p:4? r:4 p:4?', big: ['dn:8! r:8', 'dn:8 dk:4 dk:4'], last: 'dn:4! dk:2 dk:2 dn:8!' }),
+    namesB: endSec(sevenParts(NA.B, LAND_B, soft(HORN_B), CONCH_B, { log: RUNLOG, peal: '3:4 2:4? 4:4? 2:4?', low: '1:8 5:8' }), NA.B, { low: '?', high: bars(LAND_B), claps: 'r:4 p:4? r:4 p:4?', big: ['dn:4! r:4 dn:4 dk:4', 'dn:4! dk:2 dk:2 dn:4 dk:4'], last: 'dn:4! dk:2 dk:2 dn:8!' }),
     hush: endSec(quietSeven(8, { prog: EN.hush, log: HUSH_LOG, bell: HUSH_BELL, low: '1:16?' }), EN.hush),
     // ドン、ドコ、ドン … 貝の 笛 … 角笛 … ぽふん、ぽふん
     reply: endSec(quietSeven(4, { prog: EN.reply, conch: [R, 'D4:4! A4:12', R, R], horn: [R, R, 'D4:4! G4:4 A4:8', R], log: [R, R, R, 'D4:4 D4:4 r:8'], flute: [R, R, R, 'r:12 D5:2 F#5:2'], low: '1:16?' }), EN.reply, { big: [DONDOKO, 'dn:16?', 'dn:16?', 'dk:4 dk:4 dn:8?'] }),

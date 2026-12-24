@@ -8,4 +8,4 @@ export function hideC17a(table, add, open = PART5_C17A_OPEN) {
   return table;
 }
 export const C17A_MAP = { iron: 'c17a_iron' };
-export const C17A_TRACKS = { iron: 'c17a', mid: 'c17_mid' }; // c17_mid は 第1〜3幕の 中ボスで おなじ 曲（戦いの pub を 見て 形が かわる。audio-scene.js の count17Phase）
+export const C17A_TRACKS = { iron: 'c17a', mid: 'c17_mid' }; // c17_mid は 第1〜3幕の 中ボスで おなじ 曲（戦いの pub を 見て 形が かわる。audio-scene.js の lord17Phase）
