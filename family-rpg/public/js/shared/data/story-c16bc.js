@@ -13,6 +13,8 @@ import { PART5_C16D_OPEN } from '../maps/c16d-flags.js';
 import { applyCh16b, CH16B_OBJECTIVE_TARGETS, CH16B_OBJECTIVE_TALK } from './story-c16b.js';
 import { applyCh16c, CH16C_OBJECTIVE_TARGETS, CH16C_OBJECTIVE_TALK } from './story-c16c.js';
 import { applyCh16d, CH16D_OBJECTIVE_TARGETS, CH16D_OBJECTIVE_TALK } from './story-c16d.js'; // 第158回 第4幕
+import { applyCh17a, CH17A_OBJECTIVE_TARGETS, CH17A_OBJECTIVE_TALK } from './story-c17a.js'; // 第159回 第3章 第1幕
+import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 
 import { applyFinds16 } from './story-c16-finds.js'; // 第158回: 発見帳のつづき
 
@@ -20,9 +22,9 @@ import { applyFinds16 } from './story-c16-finds.js'; // 第158回: 発見帳の�
 const at = (map, p) => ({ map, x: p.x, y: p.y }), W = at(C16A_MAP.valley, { x: 1, y: 36 }), E = at(C16A_MAP.valley, { x: 70, y: 36 }), outB = at(C16B_MAP.foot, { x: 27, y: 58 }), outC = at(C16C_MAP.foot, { x: 1, y: 14 });
 const GO = { [C16BC_GO]: [W], [C16B_OBJ.go]: [outC, W, at(C16B_MAP.foot, FB.arrive)], [C16C_OBJ.go]: [outB, E, at(C16C_MAP.foot, FC.arrive)] };
 const GO_TALK = { [C16BC_GO]: { self: '谷の西が赤い山、東が青い山。', bold: 'どっちからでも、いいぜ！', kind: '好きな方から、行きましょう。', kid: 'あかと、あお！　どっちにする？' } };
-export function ch16bcTables(openB = PART5_C16B_OPEN, openC = PART5_C16C_OPEN, openD = PART5_C16D_OPEN) {
+export function ch16bcTables(openB = PART5_C16B_OPEN, openC = PART5_C16C_OPEN, openD = PART5_C16D_OPEN, openE = PART5_C17A_OPEN) {
   if (!openB && !openC) return { progress: [], targets: {}, talk: {} };
-  return { progress: ALL, targets: { ...GO, ...(openB ? CH16B_OBJECTIVE_TARGETS : {}), ...(openC ? CH16C_OBJECTIVE_TARGETS : {}), ...(openD ? CH16D_OBJECTIVE_TARGETS : {}) }, talk: { ...GO_TALK, ...(openB ? CH16B_OBJECTIVE_TALK : {}), ...(openC ? CH16C_OBJECTIVE_TALK : {}), ...(openD ? CH16D_OBJECTIVE_TALK : {}) } };
+  return { progress: ALL, targets: { ...GO, ...(openB ? CH16B_OBJECTIVE_TARGETS : {}), ...(openC ? CH16C_OBJECTIVE_TARGETS : {}), ...(openD ? CH16D_OBJECTIVE_TARGETS : {}), ...(openE ? CH17A_OBJECTIVE_TARGETS : {}) }, talk: { ...GO_TALK, ...(openB ? CH16B_OBJECTIVE_TALK : {}), ...(openC ? CH16C_OBJECTIVE_TALK : {}), ...(openD ? CH16D_OBJECTIVE_TALK : {}), ...(openE ? CH17A_OBJECTIVE_TALK : {}) } };
 }
 const T = ch16bcTables();
 export const CH16BC_PROGRESS = T.progress;
@@ -34,4 +36,5 @@ export function applyCh16bc(SCRIPTS, STORY_SCRIPTS) {
   applyCh16c(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16C_OPEN });
   applyCh16d(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16D_OPEN });
   applyFinds16(SCRIPTS);
+  applyCh17a(SCRIPTS, STORY_SCRIPTS, { open: PART5_C17A_OPEN });
 }
