@@ -27,6 +27,13 @@ import { sceneTick, sceneUse, sceneSnap, sceneLive, sceneOpens } from './qv-scen
 import './qv-scenes-a.js';
 import './qv-scenes-b.js';
 import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
+import './qv-scenes-c15b2.js'; // 第151回: 水遊び・かけっこ・夜の 灯り
+import './qv-scenes-c15c.js'; // 第153回: 太鼓の 合図・食べっこ
+import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
+import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
+import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
+import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
+import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
@@ -1377,6 +1384,7 @@ export class GameWorld {
       nushiTick(this, ms, players, dt);
     }
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
+    tickC15b(this);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
@@ -1413,8 +1421,8 @@ export class GameWorld {
           const c11b = c11bSnap(this, p); // 第102回 A班: おもてと うらの 助け（ホタルが 光らせる 所）
           const c11c = c11cSnap(this, p); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
           const c11d = c11dSnap(this, p); // 第104回 A班: 音の 間（鳴らした 数・次の 台・じゅんが 光る）
-          const bd = buddyAt(this, p); // 第150回: 第5部の 相棒（大きさ）
           const c14 = c14cBoard(this, p); // 第147回 A役: 家族が 分かれて いる 時の、四つの 国の ようす
+          const bd = buddyAt(this, p); // 第150回: 第5部の 相棒（大きさ）
           const qs = sceneSnap(this, p); // 第142回 Q: サブクエストの その場で 遊ぶ 場面（物・上の 帯・音）
           this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}), ...(bd ? { bd } : {}) });
         }

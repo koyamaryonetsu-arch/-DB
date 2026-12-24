@@ -63,6 +63,7 @@ import { mapIconCanvas, boardIconURL } from '../render/boards.js';
 import { medalItemRow, walletView } from './casino.js';
 import { compareTeam, whoItems } from './counter.js';
 import { faceURL } from '../field.js';
+import { pressed } from '../c15b-view.js'; // 第151回: 草の 海の 道（小さい 地図）
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { partyRows } from './hud.js';
 import { questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
@@ -2680,7 +2681,7 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       if (mx < 0 || my < 0 || mx >= m.w || my >= m.h) continue;
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
-      ctx.fillStyle = themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
+      ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
       ctx.fillRect(x, y, 1, 1);
     }
   }

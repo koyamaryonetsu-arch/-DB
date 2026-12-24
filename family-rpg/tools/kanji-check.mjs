@@ -836,6 +836,8 @@ export function gameFiles() {
     // 第147回 A役: 第4部 第3章 第3幕
     'public/js/shared/maps/c14c-names.js', 'public/js/shared/maps/c14c-rows.js', 'public/js/shared/maps/c14c.js', 'public/js/shared/data/story-c14c.js', 'public/js/shared/world/qv-scenes-c14c.js',
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
+    // 第151回: 第5部 第1章 第2幕（物語の 係）
+    ...['maps/c15b-flags', 'maps/c15b-names', 'maps/c15b', 'data/story-c15b', 'world/qv-scenes-c15b', 'world/qv-scenes-c15b2', 'data/quests-c15b', 'data/quests-c15b-scripts', 'data/items-c15b', 'maps/c15c-flags', 'maps/c15c-names', 'maps/c15c', 'data/story-c15c', 'data/c15c-crew', 'world/qv-scenes-c15c', 'world/qv-scenes-c15c2', 'world/qv-scenes-c15c3', 'world/qv-scenes-c15c4', 'data/quests-c15c', 'data/quests-c15c-scripts', 'drum-talk'].map((f) => `public/js/shared/${f}.js`),
     'public/js/shared/data/sidequests-work18.js', 'public/js/shared/maps/work-quests18.js',
     // より道 2.0（攻めの クエスト。出会い・手配書・先回りの わく）
     'public/js/shared/data/quests-v2.js', 'public/js/shared/data/quests-v2-c14c.js', 'public/js/shared/data/quests-v2-scripts.js', 'public/js/shared/data/qv-items.js', 'public/js/shared/data/qv-monsters.js',

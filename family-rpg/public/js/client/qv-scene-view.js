@@ -55,10 +55,15 @@ export function noteQs(f, qs) {
   for (const [n, name] of qs.x || []) {
     if (n <= v.last) continue;
     v.last = n;
+    if (name.startsWith('shake:')) { f.shakeT = Math.max(f.shakeT || 0, Number(name.slice(6)) || 0); continue; } // 地面が ゆれる（第151回）
+    if (name.includes('@')) { const [a, sid] = name.split('@'); if (sid !== f.game.sid) playQs(f.game.audio, a); continue; } // 自分の 音は もう 鳴らした
     playQs(f.game.audio, name);
   }
   v.lines = qs.l || [];
-  v.pops = f.game.battle ? [] : qs.p || [];
+  v.pops = f.game.battle ? [] : [...(qs.p || []), ...(qs.tg ? [qs.tg] : [])];
+  v.glow = qs.gl || null;
+  v.face = f.game.battle ? 0 : qs.fc || 0;
+  v.lt = qs.lt; // その 場面の 時こく（render/c15-light.js）
   v.hide = qs.n ? new Set(qs.n) : null;
   v.block = qs.b ? new Set(qs.b.map(([x, y]) => `${x},${y}`)) : null;
   v.look = qs.c || null;
@@ -84,6 +89,9 @@ export function clearQs(f) {
   if (!v) return;
   v.objs.clear();
   v.id = null;
+  v.lt = undefined;
+  v.face = 0;
+  v.glow = null;
   v.lines = [];
   v.hide = null;
   v.block = null;
@@ -154,7 +162,8 @@ function holder(f, o) {
 }
 const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
 const lay = (o) => o.s.startsWith('c14cx_f_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
-const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_'); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
+const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
+const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
 function dots(v) {
   const out = [];
@@ -173,7 +182,7 @@ export function drawQs2D(f, objs, camX, camY) {
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
-    objs.push({ y: flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
+    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
   }
 }
 // 2.5D: たてて かく 物
@@ -184,7 +193,7 @@ export function addQs3D(f, out) {
     const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (lay(o)) { out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y, lay: true, lift: o.z || 0, shadow: false }); continue; }
-    out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on ? { shadow: false } : {}) });
+    out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on || o.s === 'c15bx_puddle' ? { shadow: false } : {}) });
   }
 }
 // ふきだし（画面の 上の 所に 文字）

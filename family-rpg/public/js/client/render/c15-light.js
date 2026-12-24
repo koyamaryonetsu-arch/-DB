@@ -3,6 +3,7 @@
 //   小さな 紙（画面の 1/3）に 光の 地図を かいて、のばして のせる。2D は 'multiply'、2.5D は 画面いっぱいの 板（Light3D）
 import { makeCanvas } from './pixel.js';
 import { sceneOf } from './c15-scenery.js';
+import { condOk } from '../../shared/maps/index.js';
 
 const C = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const DAY = C('#ffffff'), GOLD = C('#ffd9a0'), ROSE = C('#f09a88'), NIGHT = C('#4c5fb0'), DAWN = C('#ffd2c4');
@@ -19,6 +20,9 @@ export function lightColor(frac) {
 export function c15Light(f) {
   if (f.map?.kind !== 'field' || !sceneOf(f)?.any) return null;
   if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? NIGHT : null;
+  if (f.map.night15) return NIGHT; // 第153回: いつも 夜の 地図（船の 入江）
+  if (f.map.morning && condOk(f.map.morning, (k) => f.hasFlag(k))) return lightColor(0.035); // 第151回: 群れの 場面の 朝
+  if (f.qs?.lt !== undefined) return lightColor(f.qs.lt); // 第151回: 背中の 上の 1日
   return lightColor(f.game.sky?.frac?.() ?? 0.3);
 }
 const K = 3;

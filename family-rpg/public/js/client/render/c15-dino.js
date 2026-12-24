@@ -5,6 +5,7 @@
 import { MONS } from './mon-fine-cache.js';
 import { DINO_PARTS, CUT } from './c15-dino-parts.js';
 import { herdNow, LONGNECK } from '../../shared/c15-herd.js';
+import { condOk } from '../../shared/maps/index.js';
 import { makeCanvas } from './pixel.js';
 
 const TS = 16, TAU = Math.PI * 2, mix = (a, b, t) => a + (b - a) * t;
@@ -37,7 +38,7 @@ export function chain(p, len, n, a) { const out = [p]; let [x, y] = p; for (let 
 
 // d … herdNow の 1ぴき、dz … 手前・おくの 足の、画面での 上下の ずれ（ドット。2.5D は すこし ちぢむ）、dip … 頭を さげて 人を 見る 0〜1
 export function poseLongneck(d, dz, dip = 0) {
-  const L = LONGNECK, s = d.s, out = [], t = d.t / 1000, w = d.stand ? 0 : 1, big = s < 0.45 ? 1.35 : 1;
+  const L = LONGNECK, s = d.s, out = [], t = d.t / 1000, w = d.stand && !d.walk ? 0 : 1, big = s < 0.45 ? 1.35 : 1;
   const bob = (w ? Math.sin((d.t / d.C) * TAU * 2 + 0.6) * 1.8 : 0) + Math.sin(t * 1.3) * 0.8, roll = w * Math.sin((d.t / d.C) * TAU) * 0.012, H = (L.h + bob) * s, cr = Math.cos(roll), sr = Math.sin(roll);
   const B = (x, y) => [(x * cr + y * sr) * s, H + (x * sr - y * cr) * s]; // 体の 中の 場所（y は 下が ＋）
   const leg = (f, g) => {
@@ -61,7 +62,8 @@ export function poseLongneck(d, dz, dip = 0) {
   rigid(out, 'longneck', part, 'body', N[12], mix(a1, a0, 0.12) * 0.62 + 0.02, s * big);
   for (const f of d.feet) if (f.side > 0) leg(f, 'near');
   // 足が ついた 時の 砂ぼこり
-  for (const f of d.feet) if (f.k >= 0 && f.k < 620 && w) { const k = f.k / 620, x = (f.leg === 'F' ? L.hipF : L.hipH)[0] * s - f.dx, y = f.side > 0 ? -dz : dz; for (const q of [-1, 1]) { const r = (6 + 9 * k) * s * 1.3, cx = x + q * (13 + 15 * k) * s, cy = y + (3 + 5 * k) * s; out.push({ part: 'dust', g: f.side > 0 ? 'near' : 'far', sh: '', a: 0.62 * (1 - k), p: [[cx - r, cy + r * 0.7], [cx - r, cy - r * 0.7], [cx + r, cy - r * 0.7], [cx + r, cy + r * 0.7]], uv: [0, 0, 1, 1] }); } }
+  for (const f of d.feet) if (f.k >= 0 && f.k < 620 && !d.sunk && !d.walk) { const k = f.k / 620, x = (f.leg === 'F' ? L.hipF : L.hipH)[0] * s - f.dx, y = f.side > 0 ? -dz : dz; for (const q of [-1, 1]) { const r = (6 + 9 * k) * s * 1.3, cx = x + q * (13 + 15 * k) * s, cy = y + (3 + 5 * k) * s; out.push({ part: 'dust', g: f.side > 0 ? 'near' : 'far', sh: '', a: 0.62 * (1 - k), p: [[cx - r, cy + r * 0.7], [cx - r, cy - r * 0.7], [cx + r, cy - r * 0.7], [cx + r, cy + r * 0.7]], uv: [0, 0, 1, 1] }); } }
+  if (d.sunk) { for (const q of out) q.p = q.p.map(([x, y]) => [x, y - L.h * 0.5 * s]); out.splice(0, out.length, ...out.filter((q) => q.g === 'body')); } // ぬかるみ: 足は 見えない
   if (d.dir > 0) for (const q of out) q.p = q.p.map(([x, y]) => [-x, y]);
   return out;
 }
@@ -128,10 +130,10 @@ export function herdOf(f) {
   if (!h || (h.flag && !f.hasFlag(h.flag))) return [];
   const now = f.game?.sky?.now?.() ?? Date.now();
   if (f.herdMem?.now === now && f.herdMem.m === m) return f.herdMem.list;
-  const list = herdNow(h, now), old = f.herdMem?.m === m ? f.herdMem.list : [], dt = Math.min(200, now - (f.herdMem?.now ?? now));
+  const list = herdNow(h, now).filter((d) => !d.show || condOk(d.show, (k) => f.hasFlag(k))), old = f.herdMem?.m === m ? f.herdMem.list : [], dt = Math.min(200, now - (f.herdMem?.now ?? now));
   for (const d of list) {
     // 前を 人が 通ると 頭を さげて のぞきこむ（こわく ない。ゆっくり）
-    const hx = d.x + d.dir * 9.5 * d.s, near = Math.abs(f.me.x - hx) < 4.2 && Math.abs(f.me.y - d.y) < 4 && d.s > 0.5 ? 1 : 0, was = old[d.i]?.dip ?? 0;
+    const hx = d.x + d.dir * 9.5 * d.s, near = Math.abs(f.me.x - hx) < 4.2 && Math.abs(f.me.y - d.y) < 4 && d.s > 0.5 ? 1 : 0, was = old.find((o) => o.i === d.i)?.dip ?? 0;
     d.dip = was + (near - was) * Math.min(1, dt / 900);
   }
   f.herdMem = { m, now, list };
@@ -169,7 +171,7 @@ export function herdObjs2D(f, ctx, objs, camX, camY, vw) {
   for (const d of list) {
     const X = d.x * TS - camX, Y = d.y * TS - camY; if (X < -230 || X > vw + 230) continue;
     const gz = LONGNECK.gap * d.s, Q = poseLongneck(d, gz * TS * DZ, d.dip), of = (g) => Q.filter((q) => q.g === g);
-    objs.push({ y: d.y - gz, draw: () => drawQuads2D(ctx, A, of('far'), X, Y) }, { y: d.y - 0.1, draw: () => drawQuads2D(ctx, A, of('body'), X, Y) }, { y: d.y + gz, draw: () => drawQuads2D(ctx, A, of('near'), X, Y) });
+    objs.push({ y: d.y - gz, draw: () => drawQuads2D(ctx, A, of('far'), X, Y) }, { y: d.y - 0.1, draw: () => { if (d.sunk) { ctx.save(); ctx.beginPath(); ctx.rect(X - 120, Y - 200, 240, 204); ctx.clip(); } drawQuads2D(ctx, A, of('body'), X, Y); if (d.sunk) ctx.restore(); } }, { y: d.y + gz, draw: () => drawQuads2D(ctx, A, of('near'), X, Y) });
   }
 }
 
@@ -221,4 +223,17 @@ export class Herd3D {
   // 体に かくれて いるか（人の 影を 出す）
   covers(x, y) { return this.list.some((d) => { const u = (x - d.x) * d.dir / d.s, w = (d.y - y) / d.s; return w > 0.9 && ((Math.abs(u) < 4.8 && w < 8.8) || (u >= 4.8 && u < 10.4 && Math.abs(w - 7.4 - (u - 4.8) * 0.8) < 1.8)); }); }
   clear() { this.list = []; this.mesh.visible = false; for (const m of this.shades) m.visible = false; }
+}
+
+// ───────────── のぞきこむ 大きな 顔（第151回。画面の 上に かさねる 紙。client/c15b-view.js の updateFace）─────────────
+// k … 0（画面の 外）〜 1（右上から くびを のばして、まん中の 上に 顔）
+export function drawFace(g, W, H, k, time) {
+  const A = dinoSet(); if (!A.has('head') || !A.has('neck')) return;
+  const t = time / 1000, s = Math.min(W * 0.56, H * 0.42) / DINO_PARTS.longneck.head.w, Q = [], e = 1 - k;
+  const X = W * 0.52 + e * W * 0.75 + Math.sin(t * 0.8) * 3, Y = Math.min(H * 0.36, W * 0.62) - e * H * 0.5 + Math.sin(t * 1.1) * 4;
+  // 顔の つけ根（0, 0）から、右上へ くびを たどる（ねもと → 先 の じゅんに ならべなおす）
+  const up = chain([0, 0], 150 * s, 12, (u) => 0.2 + u * 0.95 + Math.sin(t * 0.8 + u) * 0.02).reverse();
+  strip(Q, 'longneck', 'neck', 'body', up, s * 1.15, true);
+  rigid(Q, 'longneck', time % 4300 < 160 && A.has('head_shut') ? 'head_shut' : 'head', 'body', [0, 0], 0.02 + Math.sin(t * 0.8) * 0.02, s * 1.2);
+  drawQuads2D(g, A, Q, X, Y);
 }

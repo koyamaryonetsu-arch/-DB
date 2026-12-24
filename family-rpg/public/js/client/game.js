@@ -20,6 +20,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { MAPS } from '../shared/maps/index.js';
+import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
 import { applyBattlePrefs, applyUiFont } from './prefs.js';
 import { SkyClient } from './sky.js';
 // 第50回 N3: 大事な物の すぐ使う ボタン
@@ -537,6 +538,9 @@ export class Game {
         break;
       case 'snap':
         this.field.onSnap(m);
+        break;
+      case 'trail':
+        noteTrail(this.field, MAPS, m);
         break;
       case 'hurt':
         // ようがんの 地面（第3章。shared/world/hazards.js）

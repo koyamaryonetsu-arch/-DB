@@ -8,6 +8,7 @@ import { TS } from './render/tiles.js';
 import { isBlocked } from '../shared/maps/index.js';
 import { npcSprite, trailAt } from './field.js';
 import { makeCanvas } from './render/pixel.js';
+import { drumTo, digTo } from './c15b-view.js';
 
 const SIDE = 0.98, BACK = 0.5, WALK = 4.4, RUN = 7.5;
 const ACTS = [['sit', 3200], ['sniff', 2200], ['spin', 1300], ['look', 1600], ['sniff', 1800], ['yawn', 1500], ['nemui', 5200], ['sit', 2600], ['sleep', 9000]];
@@ -18,11 +19,12 @@ export function noteBuddy(f, msg) {
 }
 const free = (f, x, y) => !isBlocked(f.map, Math.floor(x), Math.floor(y), (k) => f.gateFlag(k)) && !f.warpBlocks?.(x, y);
 
-function step(f, key, o, moving, dt) {
+function step(f, key, o, moving, dt, stage = 1) {
+  const big = stage >= 3 ? 1.75 : 1; // 第153回: 肩の 高さの 相棒は、すこし はなれて・人の 後ろがわ（北）を 歩く（人が かくれない ように）
   const M = stateOf(f);
   let b = M.get(key);
   if (!b || b.map !== f.mapId || Math.hypot(b.x - o.x, b.y - o.y) > 7) M.set(key, b = { map: f.mapId, x: o.x, y: o.y + 0.02, dir: 'down', side: 1, still: 0, act: null, n: key.length * 3, moving: false });
-  const S = (f.map.sniff || []).find((r) => o.x >= r.x && o.x < r.x + r.w && o.y >= r.y && o.y < r.y + r.h);
+  const S = (f.map.sniff || []).find((r) => o.x >= r.x && o.x < r.x + r.w && o.y >= r.y && o.y < r.y + r.h) || ((to) => (to ? { to } : null))(digTo(f) || drumTo(f)); // 第2幕: 太鼓の 方・埋まった 品
   let tx, ty;
   if (S) {
     const d = Math.hypot(S.to.x + 0.5 - o.x, S.to.y + 0.5 - o.y) || 1, k = Math.min(1.7, d);
@@ -31,8 +33,9 @@ function step(f, key, o, moving, dt) {
     b.sniff = S;
   } else {
     b.sniff = null;
-    const t = trailAt(o, BACK), flat = t.dir === 'left' || t.dir === 'right';
-    const at = (s) => (flat ? [t.x, t.y + s * 0.62] : [t.x + s * SIDE, t.y]);
+    const t = trailAt(o, BACK * big), flat = t.dir === 'left' || t.dir === 'right';
+    const at = (s) => (flat ? [t.x, t.y + s * 0.62] : [t.x + s * SIDE * big, t.y - (big > 1 ? 0.3 : 0)]);
+    if (big > 1 && flat) b.side = -1;
     let p = at(b.side);
     if (!free(f, ...p)) { b.side = -b.side; p = at(b.side); if (!free(f, ...p)) p = [t.x, t.y]; }
     [tx, ty] = p;
@@ -65,7 +68,7 @@ export function buddies(f) {
   const out = [];
   const add = (key, o, stage, moving) => {
     if (!stage) { M.delete(key); return; }
-    const b = run || !M.has(key) ? step(f, key, o, moving, dt) : M.get(key);
+    const b = run || !M.has(key) ? step(f, key, o, moving, dt, stage) : M.get(key);
     if (!f.isOnWater(b.x, b.y)) out.push({ key, b, stage });
   };
   const hide = f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;

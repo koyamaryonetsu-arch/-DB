@@ -34,4 +34,22 @@ export const C15B_MAP = {
   nest: 'c15b_nest', // 草が たおれた 丸い 所（ボス）
 };
 export const C15B_MAP_IDS = Object.values(C15B_MAP);
-export const C15B_TRACKS = { sea: 'c15b_sea', back: 'c15b_back', boss: 'c15b_boss', wing: 'c13_nibble', title: 'c15_title', buddy: 'c15_buddy' };
+export const C15B_ACT_TITLE = '草の海';
+export const C15B_GO_OBJ = '草の海の入口の北へ、太鼓の鳴る方へ行こう';
+export const C15B_END_OBJ = '煙の立つ、太鼓の村へ（続きはアップデートで！）';
+
+// ───── 魔物・戦い（戦いの 係。名前は scratchpad/r151/common.md）─────
+export const C15B_REGION = 8;
+export const C15B_MON_PREFIX = 'c15b_';
+export const C15B_MON_NAMES = {
+  c15b_ostrich: 'スタコラドリ', c15b_lizard: 'カクレンボウ', c15b_flower: 'ハナセオイ', c15b_mole: 'モグモグラン', c15b_seed: 'ワタゲマル', c15b_kite: 'スケルトンボ',
+  c15b_wing: '風切りのオオツバサ', c15b_dosun: '草山のドスン',
+};
+// 決まった 戦いの id（台本は ['battle', id]。魔物の id も 同じ）。どちらも たおさない（wing … 飛んで 帰る / dosun … また ねむる）
+export const C15B_BATTLE = { wing: 'c15b_wing', dosun: 'c15b_dosun' };
+export const C15B_SHOWMON = { wing: 'c15b_wing', dosun: 'c15b_dosun' };
+export const C15B_TABLE = { sea: 't15b_sea', back: 't15b_back', rock: 't15b_rock' }; // 草の 海・背中の 虫（すきに）・渡り鳥の 岩
+export const C15B_LV = { sea: 157, back: 157, rock: 158, wing: 158, dosun: 159 };
+export const C15B_BG = { sea: 'c15b_sea', rock: 'c15b_rock', nest: 'c15b_nest', back: 'c15b_back' };
+export const C15B_SHOP_OPEN = C15B.start;
+export const C15B_TRACKS = { sea: 'c15b_sea', back: 'c15b_back', boss: 'c15b_boss', wing: 'battle5', title: 'c15_title', buddy: 'c15_buddy' };
