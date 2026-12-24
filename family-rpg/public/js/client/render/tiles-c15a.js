@@ -113,7 +113,7 @@ const GROUND = {
 const named = (o) => Object.fromEntries(Object.entries(o).map(([k, f]) => [T[`C15A_${k}`], f])), of = (...l) => new Set(l.map((k) => T[`C15A_${k}`]));
 export const C15A_PAINTERS = { ...named(SMALL), ...named(GROUND) };
 export const C15A_FRAMES = named({ SEA: 4, FOAM: 4, RIVER: 4, STONE: 4 }), C15A_SPEED = named({ SEA: 460, FOAM: 460, RIVER: 460, STONE: 460 });
-export const isC15a = (t) => (t >= 1301 && t <= 1360) || (t >= 1521 && t <= 1590) || (t >= 1611 && t <= 1660) || (t >= 1681 && t <= 1730) || (t >= 1751 && t <= 1850);
+export const isC15a = (t) => (t >= 1301 && t <= 1360) || (t >= 1521 && t <= 1590) || (t >= 1611 && t <= 1660) || (t >= 1681 && t <= 1730) || (t >= 1751 && t <= 1850) || (t >= 1851 && t <= 1881);
 export const C15A_EXT = { look: null, under: [], map: null }; // 後の 幕（tiles-c15d.js など）が ここに 足す（読みこみの 輪を 作らない ため）
 export const C15A_STAND = new Set(Object.keys(SMALL).map((k) => T[`C15A_${k}`])); // 立って いる 物（下は まわりの 地面）
 export const C15A_MOVE = of('SEA', 'FOAM', 'RIVER', 'STONE'); // 動く 地面

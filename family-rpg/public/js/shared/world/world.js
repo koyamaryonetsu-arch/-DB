@@ -33,6 +33,7 @@ import './qv-scenes-c16a.js'; // 第156回: 湯かげん
 import './qv-scenes-c15d.js'; // 第154回: 足音の 道・相棒の 背中
 import './qv-scenes-c16b.js'; // 第157回: 第2章 第2幕（渡し台・石の 道）
 import './qv-scenes-c16c.js'; // 第157回: 第2章 第3幕（渡し台・灯りの 坂）
+import './qv-scenes-c16d.js'; // 第158回: 第2章 第4幕（暗い 沢・太鼓）
 import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとから
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石

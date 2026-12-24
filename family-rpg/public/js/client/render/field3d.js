@@ -4,6 +4,7 @@
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
 import { SeaShade3D } from './c15ax-shade.js'; // 第150回: 第5部の 海の 影
+import { Steps3D } from './c16d-steps.js'; // 第158回: 光る 足あと
 import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
 import * as THREE from '../../../vendor/three.min.js';
 import { T } from '../../shared/tiles.js';
@@ -1103,6 +1104,7 @@ export class Field3D {
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
     if (this.shade3 || SeaShade3D.need(f)) (this.shade3 || (this.shade3 = new SeaShade3D(THREE, this.scene))).update(f); // 第150回: 船の 下を 通る 影
+    if (this.steps3 || Steps3D.need(f)) (this.steps3 || (this.steps3 = new Steps3D(THREE, this.scene))).update(f, (x, y) => this.floorAt(x, y)); // 第158回: 光る 足あと
     // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);

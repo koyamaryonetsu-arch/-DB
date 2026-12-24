@@ -243,7 +243,7 @@ const goNorth = () => [['choice', '北への道へ、出かける？', ['出か�
 const rest = (after = []) => ['choice', '少し、休んでいく？', ['休む', 'やめる'], [[['fade', 'out'], ['sfx', 'heal'], ['heal'], ['wait', 700], ['fade', 'in'], ...after], []]];
 const doko = (x) => {
   if (!x.flag(C16A.drum)) return drumScene();
-  const say = x.flag(C16A.act1) ? 'わたしね、ここの温泉番になる！\n左の耳だけ、日焼けしたけど！' : x.flag(C16A.cave) ? 'のぼーって子、寝てたよ！\nすっごく、いい顔で！' : '「のぼー」って、聞こえるたびに、\nお湯が、熱くなるの！';
+  const say = x.flag('c16d_name') ? '二つの山と、三人で合奏だよ！\nドコだけ、時々ずれるの！' : x.flag(C16A.act1) ? 'わたしね、ここの温泉番になる！\n左の耳だけ、日焼けしたけど！' : x.flag(C16A.cave) ? 'のぼーって子、寝てたよ！\nすっごく、いい顔で！' : '「のぼー」って、聞こえるたびに、\nお湯が、熱くなるの！';
   const gift = !x.flag(C16A.act1) ? [] : !gotFun(x, 'c16af_milk') ? [...D('doko', 'お湯の後は、これ！\n冬の方に置いておくと、冷えるの！'), giveFun16a('c16af_milk')] : !gotFun(x, 'c16af_yugemaru') ? [...D('doko', '丸い湯気の子、作ってみた！\nだいて寝ると、ぽかぽか！'), giveFun16a('c16af_yugemaru')] : [];
   return [...D('doko', say), ...gift];
 };

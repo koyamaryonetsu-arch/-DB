@@ -100,6 +100,15 @@ export function landIdeas(key, round = 0, not = []) {
   return all.length <= 3 ? all : [0, 1, 2].map((i) => all[(round * 3 + i) % all.length]);
 }
 
+// 2つで 1組の 名前（第158回。LAND[a].pair = b。案は 同じ 番めどうしが 1組）: 画面の 答え '赤い方|青い方' ↔ [名前, 名前]。書かなかった 方は、はじめの 案
+export const pairKey = (key) => (LAND[LAND[key]?.pair] ? LAND[key].pair : null);
+export const joinPair = (a, b) => `${cleanLandName(a).replace(/\|/g, '')}|${cleanLandName(b).replace(/\|/g, '')}`;
+export function splitPair(key, text) {
+  const [a, b] = String(text ?? '').split('|');
+  return [cleanLandName(a) || landDefault(key), cleanLandName(b) || landDefault(pairKey(key))];
+}
+export const pairIdea = (key, n) => LAND[pairKey(key)]?.ideas[LAND[key].ideas.indexOf(n)] || '';
+
 // 立て札の 文（1行め 名前 / 2行め つけた 人 / 3行め またの名）
 export function landPlate(key, land = current) {
   const e = landEntry(key, land);

@@ -251,6 +251,8 @@ export const T = {
   C16C_WALL: 1810, C16C_ICE: 1811, C16C_GEM: 1812, C16C_TREE: 1813, C16C_ROCK: 1814, C16C_PILLAR: 1815, C16C_SPIKE: 1816, C16C_DRIFT: 1817, C16C_FOSSIL: 1818,
   C16C_SIGN: 1819, C16C_FILL: 1820, C16C_DOOR: 1821, C16C_DOOR_ON: 1822, C16C_LAMP: 1823, C16C_LAMP_ON: 1824, C16C_WORD: 1825, C16C_WORD_L: 1826, C16C_WORD_R: 1827,
   C16C_WORD_U: 1828, C16C_WORD_D: 1829, C16C_OVEN: 1830, C16C_OVEN_ON: 1831, C16C_TABLE: 1832, C16C_TABLE_ON: 1833, C16C_ROOT: 1834, C16C_ROOT_ON: 1835,
+  // 第5部 第2章 第4幕「燃える氷」1851〜1881（第158回。render/tiles-c16d.js）
+  C16D_GROUND: 1851, C16D_MOSS: 1852, C16D_PATH: 1853, C16D_ROOTR: 1854, C16D_ROOTB: 1855, C16D_MEET: 1856, C16D_HALL: 1857, C16D_GEMFLOOR: 1858, C16D_POOL: 1859, C16D_PALE: 1860, C16D_CLIFF: 1861, C16D_WALL: 1862, C16D_SHROOM: 1863, C16D_SHROOMS: 1864, C16D_FERN: 1865, C16D_BELL: 1866, C16D_ROCK: 1867, C16D_GEMR: 1868, C16D_GEMB: 1869, C16D_TWIN: 1870, C16D_PILLAR: 1871, C16D_LAMP: 1872, C16D_LAMP_ON: 1873, C16D_DRUM: 1874, C16D_DRUM_ON: 1875, C16D_HEART1: 1876, C16D_HEART2: 1877, C16D_HEART3: 1878, C16D_DOOR: 1879, C16D_FILL: 1880, C16D_SIGN: 1881,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1500,6 +1502,38 @@ def(T.C16C_TABLE, 'c16c_table', { solid: true, talkThrough: true, mapColor: '#dc
 def(T.C16C_TABLE_ON, 'c16c_table_on', { solid: true, talkThrough: true, mapColor: '#ff9c5c' }); // 渡し台（消えない 火種）
 def(T.C16C_ROOT, 'c16c_root', { solid: true, talkThrough: true, mapColor: '#3c68a4' }); // 氷の 根の 口（とじた。よこ 3マスの まん中）
 def(T.C16C_ROOT_ON, 'c16c_root_on', { mapColor: '#a4f0ff' }); // 氷の 根の 口（ひらいた）
+// 第5部 第2章 第4幕「燃える氷」（第158回）
+def(T.C16D_GROUND, 'c16d_ground', { mapColor: '#414f75' }); // 森の 土
+def(T.C16D_MOSS, 'c16d_moss', { mapColor: '#54bca4' }); // 光る こけ
+def(T.C16D_PATH, 'c16d_path', { mapColor: '#7b74a0' }); // ふみならした 道
+def(T.C16D_ROOTR, 'c16d_rootr', { mapColor: '#a86058' }); // 赤い 根の 上
+def(T.C16D_ROOTB, 'c16d_rootb', { mapColor: '#6094cc' }); // 青い 根の 上
+def(T.C16D_MEET, 'c16d_meet', { mapColor: '#8468a8' }); // 2色の 根が より合う 所
+def(T.C16D_HALL, 'c16d_hall', { mapColor: '#645a92' }); // 心ぞうの 広間の 床
+def(T.C16D_GEMFLOOR, 'c16d_gemfloor', { mapColor: '#6c6494' }); // 水晶の かけらの 地面
+def(T.C16D_POOL, 'c16d_pool', { solid: true, anim: true, mapColor: '#38b8b8' }); // 光る 池（入れない）
+def(T.C16D_PALE, 'c16d_pale', { mapColor: '#c0c4dc' }); // 光の 下の 白い すな
+def(T.C16D_CLIFF, 'c16d_cliff', { solid: true, mapColor: '#40426c' }); // 土の がけ
+def(T.C16D_WALL, 'c16d_wall', { solid: true, mapColor: '#302a54' }); // 広間の かべ
+def(T.C16D_SHROOM, 'c16d_shroom', { solid: true, talkThrough: true, mapColor: '#5cc8d8' }); // 大きな 光る きのこ
+def(T.C16D_SHROOMS, 'c16d_shrooms', { solid: true, talkThrough: true, mapColor: '#f09cd0' }); // 小さな きのこの むれ
+def(T.C16D_FERN, 'c16d_fern', { mapColor: '#6cd8a8' }); // しだ（通れる）
+def(T.C16D_BELL, 'c16d_bell', { mapColor: '#c8a4ff' }); // 光る つりがねの 花（通れる）
+def(T.C16D_ROCK, 'c16d_rock', { solid: true, talkThrough: true, mapColor: '#2c3054' }); // こけの 岩
+def(T.C16D_GEMR, 'c16d_gemr', { solid: true, talkThrough: true, mapColor: '#d03c4c' }); // 赤い 水晶
+def(T.C16D_GEMB, 'c16d_gemb', { solid: true, talkThrough: true, mapColor: '#3c84d0' }); // 青い 水晶
+def(T.C16D_TWIN, 'c16d_twin', { solid: true, talkThrough: true, mapColor: '#a070c8' }); // 赤と 青の 水晶
+def(T.C16D_PILLAR, 'c16d_pillar', { solid: true, talkThrough: true, mapColor: '#88464c' }); // 2色の 根の 柱
+def(T.C16D_LAMP, 'c16d_lamp', { solid: true, talkThrough: true, mapColor: '#5c5888' }); // きのこの 灯り（消えて いる）
+def(T.C16D_LAMP_ON, 'c16d_lamp_on', { solid: true, talkThrough: true, mapColor: '#ffe48c' }); // きのこの 灯り（ついた）
+def(T.C16D_DRUM, 'c16d_drum', { solid: true, talkThrough: true, mapColor: '#a094c8' }); // 打つ 石
+def(T.C16D_DRUM_ON, 'c16d_drum_on', { solid: true, talkThrough: true, mapColor: '#fff0c8' }); // 打つ 石（ひびいて いる）
+def(T.C16D_HEART1, 'c16d_heart1', { solid: true, talkThrough: true, mapColor: '#a070c8' }); // 山の 心ぞう 1 ばらばら（よこ 5マス・たて 2マス。まん中の 下の マス）
+def(T.C16D_HEART2, 'c16d_heart2', { solid: true, talkThrough: true, mapColor: '#d0a0f0' }); // 山の 心ぞう 2 だんだん 合う
+def(T.C16D_HEART3, 'c16d_heart3', { solid: true, talkThrough: true, mapColor: '#ffffff' }); // 山の 心ぞう 3 そろう
+def(T.C16D_DOOR, 'c16d_door', { solid: true, talkThrough: true, mapColor: '#bcc4d8' }); // 光の 下の とびら（よこ 3マスの まん中）
+def(T.C16D_FILL, 'c16d_fill', { solid: true, talkThrough: true, mapColor: '#414f75' }); // 大きな 物の のこりの マス
+def(T.C16D_SIGN, 'c16d_sign', { solid: true, talkThrough: true, mapColor: '#b0a0c8' }); // 立て札
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

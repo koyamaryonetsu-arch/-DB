@@ -10,6 +10,7 @@ import { c15Light, light2D } from './render/c15-light.js';
 import { drawAir16, bathLamps } from './render/c16a-air.js';
 import { drawFar16 } from './render/c16a-bg.js';
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
+import { stepC16d, drawSteps2D } from './render/c16d-steps.js'; // 第158回: 光る 森の 足あと
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
 import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
@@ -48,6 +49,8 @@ import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 import { breathWord } from './render/c16x-word.js';
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
+import { grownRide } from './render/vehicle-fine-buddy.js'; // 第158回: 相棒が 5段めに 育ったら、乗った 時の 顔も
+import { buddyStage } from '../shared/world/c15a-steps.js';
 import { mount15, speed15, stepC15d, hop15, coarseBuddy, kingHere } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
@@ -1260,6 +1263,7 @@ export class Field {
     if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.covered()) return;
     stepSnow16(this, this.lastDt || 16); // 第156回: さかい目で 体の 半分に 雪
+    if (this.map?.steps16 || this.stepMem16 || this.runs16?.length) stepC16d(this); // 第158回
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1290,6 +1294,7 @@ export class Field {
     }
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
+    if (this.stepMem16 || this.runs16?.length) drawSteps2D(this, ctx, camX, camY, this.vw, this.vh); // 第158回: 光る 足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
     if (kingHere(this)) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
@@ -1801,12 +1806,18 @@ export class Field {
     return this.heroes.res === 8 && hasFine(id) ? this.mounts.ride(id, '', null, dir, time) : null;
   }
 
+  // 第158回: 相棒の 乗り物は、見て いる 人の 物語で 5段めに 育って いたら その 顔の 絵に（くら・乗る 場所は おなじ）
+  grown15(id) {
+    if (!id?.startsWith?.('c15_buddy_')) return id;
+    return grownRide(id, buddyStage(new Proxy({}, { get: (_, k) => typeof k === 'string' && this.hasFlag(k) })));
+  }
+
   // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
   // まだ かけて いない 間は これまでの 2コマの 絵
   personSprite(key, look, job, dir, moving, eq) {
     if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) {
       this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
-      this.mounts.want(chosenVehicle(this.game.me));
+      this.mounts.want(this.grown15(chosenVehicle(this.game.me)));
     }
     return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
   }
@@ -1917,6 +1928,7 @@ export class Field {
 
   // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）。who・moving … holdRide（乗った すぐ あと）
   vehicleSprite(id, look, job, eq, dir, who = null, moving = 'run') {
+    id = this.grown15(id);
     const fine = this.holdRide(who, id, () => this.fineRide(id, look, job, eq, dir || 'down', !moving && this.map?.ride15 ? 0 : this.time)
       || (hasFine(id) ? null : this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => tag && vehicleCanvas(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf, dir || 'down', Math.floor(this.time / 120) % vehicleFrames(id)))),
     () => this.heroes.sprite(who, look, job, dir || 'down', moving, eq, this.time));

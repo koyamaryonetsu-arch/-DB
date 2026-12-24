@@ -19,6 +19,7 @@ export function lightColor(frac) {
 }
 // この 地図・この 時間に つかう 色（第5部の 野外だけ。ほかの 地図は これまでの 夜）
 export function c15Light(f) {
+  if (f.map?.under16) return f.qs?.lt === undefined || f.game.battle ? null : lightColor(f.qs.lt); // 第158回: 地面の 下（光る 森の 暗い 沢の 間だけ 暗い）
   if (f.map?.kind !== 'field' || !sceneOf(f)?.any) return null;
   if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? NIGHT : null;
   if (f.map.ride15) return dawn15(f); // 第154回: 相棒の 背中で 走る 朝

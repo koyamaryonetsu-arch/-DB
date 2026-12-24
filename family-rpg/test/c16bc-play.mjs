@@ -12,6 +12,7 @@ import { C16C_MARK, C16C_LAMPS } from '../public/js/shared/maps/c16c-names.js';
 import { FOOT_POS16B as F, RIVERS16B, HALL_POS16B as H, RIVER_POS16B as R } from '../public/js/shared/maps/c16b-rows.js';
 import { FOOT_POS16C as G, LAMPS16C, CAVE_POS16C as V, HALL_POS16C as I } from '../public/js/shared/maps/c16c-rows.js';
 import { C16B_OBJ, C16C_OBJ, objective16b, objective16c } from '../public/js/shared/data/c16bc-objective.js';
+import { C16D_OBJ } from '../public/js/shared/data/c16d-objective.js'; // 両方 終わったら 第4幕（ここでは 開けて いる）
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { itemCount } from '../public/js/shared/stats.js';
 import { inHand16, onTable16 } from '../public/js/shared/world/pass16.js';
@@ -116,7 +117,7 @@ async function main(mode) {
   if (mode === 'order') {
     // 1人で 順番に: 先に 送った 物が、つぎの 山で 待って いる。2つめの 山の おわりで 目標が 第4幕へ
     const world = fixedWorld(15714), b = await person(world, 'ソラ'); await fireTop([b]); await fireRest([b]); assert.equal(b.s.char.objective, C16C_OBJ.go);
-    const w = await iceTop([b]); assert.equal(w, 0, '待たない'); await iceRest([b], { speed: 2.2 }); assert.equal(b.s.char.objective, C16B_OBJ.act2); say({ order: 1 });
+    const w = await iceTop([b]); assert.equal(w, 0, '待たない'); await iceRest([b], { speed: 2.2 }); assert.equal(b.s.char.objective, C16D_OBJ.go); say({ order: 1 });
     // 3人・のんびり（道が 出てから 9びょう 立ち止まる・ゆっくり 歩く）でも 必ず わたれる
     const w3 = fixedWorld(15715), L = []; for (const n of ['ソラ', 'ハナ', 'リク']) L.push(await person(w3, n)); for (const q of L.slice(1)) await joinParty(w3, L[0], q); await fireTop(L); const slow = await fireRest(L, { speed: 2, late: 9000 }); say({ slow });
   }

@@ -138,13 +138,13 @@ function windFx(f, dt) {
 //   わくと 人の いちは render/vehicle-r154.js と おなじ（よこ 104×89・じめん 85）
 const coarse = new Map(), PAD = { c15_buddy_ride: ['#d8323e', '#ffd05a'], c15_buddy_ride_ao: ['#2f6fd0', '#ffe28a'], c15_buddy_ride_mi: ['#2f9a58', '#fff0c0'] };
 export function coarseBuddy(id, key, dir, frame, body, person) {
-  const b = body?.('c15_buddy_4', dir, frame); if (!b?.width) return null;
+  const g5 = id.endsWith('_5'), b = body?.(g5 ? 'c15_buddy_5' : 'c15_buddy_4', dir, frame); if (!b?.width) return null;
   const k = `${id}|${key}|${dir}|${frame}`, hit = coarse.get(k); if (hit?.b === b) return hit.c;
   const Z = 8, W = 104, TOP = 26, H = TOP + 85, c = makeCanvas(W * Z, H * Z), g = c.getContext('2d'), r = b.res || 1, w = b.width / r, h = b.height / r, side = dir === 'left' || dir === 'right', bob = frame % 2 ? 1.4 : 0;
   c.res = Z; g.scale(Z, Z); g.imageSmoothingEnabled = true;
   const p = person(dir, 0), pr = p?.res || 4, px = side ? (dir === 'right' ? W - 55 : 55) : W / 2, seat = TOP + (side ? 47 : dir === 'up' ? 52 : 45) - bob;
   const rider = () => { if (!p?.width) return; const cut = 0.76, ph = p.height / pr; g.drawImage(p, 0, 0, p.width, p.height * cut, px - p.width / pr / 2, seat - ph * cut, p.width / pr, ph * cut); };
-  const pad = () => { const q = PAD[id]; if (!q) return; g.fillStyle = q[0]; g.strokeStyle = '#4a2430'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 8, seat - 3); g.quadraticCurveTo(px, seat - 1, px + 8, seat - 3); g.lineTo(px + 7, seat + 9); g.quadraticCurveTo(px, seat + 12, px - 7, seat + 9); g.closePath(); g.fill(); g.stroke(); g.fillStyle = q[1]; g.fillRect(px - 6.4, seat + 7.4, 12.8, 1.4); };
+  const pad = () => { const q = PAD[g5 ? id.slice(0, -2) : id]; if (!q) return; g.fillStyle = q[0]; g.strokeStyle = '#4a2430'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 8, seat - 3); g.quadraticCurveTo(px, seat - 1, px + 8, seat - 3); g.lineTo(px + 7, seat + 9); g.quadraticCurveTo(px, seat + 12, px - 7, seat + 9); g.closePath(); g.fill(); g.stroke(); g.fillStyle = q[1]; g.fillRect(px - 6.4, seat + 7.4, 12.8, 1.4); };
   if (dir === 'down') { rider(); g.drawImage(b, W / 2 - w / 2, H - h, w, h); } else { g.drawImage(b, W / 2 - w / 2, H - h, w, h); pad(); rider(); }
   if (coarse.size > 60) coarse.clear(); coarse.set(k, { b, c }); return c;
 }
