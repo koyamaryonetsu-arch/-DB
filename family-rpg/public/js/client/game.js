@@ -696,7 +696,8 @@ export class Game {
     this.waitNote(since('note', waiting && !shown && !this.battleClosing) > 2000);
     const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
-    else if (canMove && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
+    // 動ける・文が また 出た（場面が 進んだ）なら 止まって いない。大事な 場面の 絵の 上に のこさない
+    else if ((canMove || (shown && this.busy)) && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
   }
 
   // 戦いの 見張り: 自分の 番なのに コマンドの まどが 出ない まま → 出しなおす。それでも だめなら 立てなおす
@@ -763,6 +764,22 @@ export class Game {
     this.field?.actors?.clear();
     this.field?.scriptHidden?.clear();
     if (this.field) this.field.stageView = null;
+  }
+
+  // つなぎなおして もう その 台本が ない 時（家族サーバーが 動き直した など）: 場面の のこりを ぜんぶ かたづける
+  //   カメラが 場面の 所を 向いた まま（自分が 見えない）・暗転の まま（まっ暗）・題や スタッフロールが のこる、を ふせぐ
+  dropScene() {
+    this.clearScene();
+    const f = this.field;
+    if (f) {
+      const r = f.riding;
+      Object.assign(f, { riding: null, slide: null, lookAt: null, nightOverride: null, hideGuests: false, followSeats: null, hideMe: false, weatherOverride: null });
+      r?.resolve?.();
+    }
+    this.scriptBgm = null;
+    this.sky?.scriptEnd?.();
+    document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
+    document.getElementById('curtain')?.classList.remove('on', 'flash');
   }
 
   // 見て いる 人が リーダーを 待って いる 間の 小さな 知らせ（トーストと 同じ 所・同じ 形。待ち おわったら すぐ 消える。第135回 F6）
@@ -861,12 +878,8 @@ export class Game {
     this.busy = false;
     this.state = 'field';
     this.field.setMap(m.map, m.x, m.y, m.dir);
-    if (!m.inScript) this.clearScene();
-    // 第152回: 台本の 待ちから 放された: 暗く した 幕・題も のこさない
-    if (m.freed) {
-      document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
-      document.getElementById('curtain')?.classList.remove('on', 'flash');
-    }
+    // 第152回: 台本の 待ちから 放された 時も おなじ（暗く した 幕・題も のこさない）
+    if (!m.inScript || m.freed) this.dropScene();
     this.hud.show(true);
     this.hud.renderParty();
     this.refreshObjective();

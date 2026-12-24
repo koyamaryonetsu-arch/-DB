@@ -88,18 +88,17 @@ function flask(f) {
   steam(p, [8, 11], 3, f);
   return { p, oc: '#3a1a18' };
 }
-// 仕込みの 大なべ（三人は 入れそう。まきの 火・湯気・ぐつぐつ）
+// 仕込みの 大なべ（三人は 入れそう。まきの 火・湯気・ぐつぐつ）。はばは 47ドットまで（となりの 席の 人を かくさない）
 function pot(f) {
-  const p = new Painter(58, 54), cx = 29;
-  p.ellipse(cx, 50, 24, 3.4, '#2a2028');
-  for (const [x, y, w] of [[12, 47, 15], [30, 48, 16], [20, 45, 18]]) { p.rect(x, y, w, 4, '#6a4526'); p.hline(x, x + w - 1, y, '#a87c44'); p.ellipse(x + 1, y + 2, 2, 2.2, '#e8c088'); }
-  for (let i = 0; i < 9; i++) { const x = 9 + i * 5, h = 5 + ((i * 3 + f * 2) % 5); for (let k = 0; k < h; k++) { const w = (1 - k / h) * 2.6; p.rect(x - w, 46 - k, w * 2 + 1, 1, k < h * 0.4 ? '#ffe078' : k < h * 0.7 ? '#ff9a3a' : '#e8582a'); } }
-  p.ellipse(cx, 30, 25.4, 15.6, '#24222e'); p.ellipse(cx - 1, 29, 24, 14.4, '#46424e'); p.ellipse(cx - 9, 25, 9, 9, '#5e5a68'); p.ellipse(cx - 14, 22, 3, 5, '#8c8896');
-  p.ellipse(cx, 17, 25, 7.4, '#5e5a68'); p.ellipse(cx, 16.4, 24, 6.6, '#8c8896'); p.ellipse(cx, 16.6, 21.6, 5.4, '#2a2028'); p.ellipse(cx, 17, 20.8, 4.8, '#c8622a'); p.ellipse(cx, 16.6, 20, 4, '#f0a040');
-  for (const [x, y, c] of [[17, 16, '#f07a30'], [24, 18, '#5ab048'], [31, 15, '#fff2d0'], [38, 17, '#e84a3a'], [43, 16, '#5ab048'], [21, 14, '#ffd870'], [35, 19, '#f07a30'], [28, 17, '#ffd870']]) { p.ellipse(x, y, 2.4, 1.2, c); p.set(x - 1, y - 1, '#fff8e0'); }
-  for (let i = 0; i < 4; i++) { const x = 16 + ((i * 9 + f * 5) % 26); p.ellipse(x, 15.4 + (i % 2) * 2, 1.4, 1, '#ffd890'); }
-  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) { const a = i / 6 * Math.PI; p.set(cx + s * (25 + Math.sin(a) * 4), 20 + i * 1.3, '#8c8896'); p.set(cx + s * (25 + Math.sin(a) * 4) + 1, 20 + i * 1.3, '#46424e'); }
-  steam(p, [18, 27, 37], 10, f);
+  const p = new Painter(50, 46), cx = 25;
+  p.ellipse(cx, 42.4, 20, 2.6, '#2a2028'); p.rect(9, 40, 32, 3, '#5e3c22'); p.hline(9, 40, 40, '#8a5e34');
+  for (let i = 0; i < 8; i++) { const x = 6.4 + i * 5.3, h = 7 + ((i * 3 + f * 2) % 3), c = i % 2 ? ['#ffa43c', '#ffd868'] : ['#e8682c', '#ff9a4a']; p.ellipse(x, 40, 2.6, 2.6, c[0]); for (let k = 0; k < h; k++) { const w = (1 - k / h) * 2.4; p.rect(x - w, 39 - k, w * 2 + 1, 1, k < h * 0.45 ? c[1] : c[0]); } }
+  p.ellipse(cx, 25, 20.4, 12.8, '#26242e'); p.ellipse(cx - 0.8, 24, 19.2, 11.8, '#46434e'); p.ellipse(cx - 8, 21, 7, 7, '#625e6c'); p.ellipse(cx - 12, 19, 2.6, 4, '#8c8896');
+  for (const d of [-1, 1]) { p.rect(d > 0 ? cx + 17 : cx - 20, 14, 4, 8, '#8c8a9c'); p.vline(d > 0 ? cx + 20 : cx - 20, 15, 20, '#5e5a68'); } // 取っ手
+  p.ellipse(cx, 13.4, 20.4, 6, '#625e6c'); p.ellipse(cx, 12.8, 19.6, 5.4, '#9694a4'); p.ellipse(cx, 13.2, 17.4, 4.4, '#a8501e'); p.ellipse(cx, 13, 16.6, 3.6, '#f0a040');
+  for (const [x, y, c] of [[15, 13, '#f07a30'], [20, 15, '#5ab048'], [25, 12, '#e84a3a'], [31, 13, '#fff2d0'], [36, 14, '#f07a30'], [28, 15.4, '#ffd870'], [18, 11.4, '#ffd870']]) { p.ellipse(x, y, 2, 1, c); p.set(x - 1, y - 1, '#fff8e0'); }
+  for (let i = 0; i < 3; i++) { const x = 14 + ((i * 9 + f * 5) % 22); p.ellipse(x, 12.4 + (i % 2) * 2, 1.2, 0.8, '#ffd890'); }
+  steam(p, [16, 24, 33], 8, f);
   return { p, oc: '#17141e' };
 }
 // 荷車の 山もりの 荷物（四つの 国。荷車の 上に のせる）
