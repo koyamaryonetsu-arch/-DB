@@ -1,7 +1,7 @@
 // 第5部 第1章 第4幕「大あごの王」（第154回）: 立って いる 物の こまかい 絵。c15-scene-parts.js の SCENE_PARTS に まざる（1マス = 16、原点は 根もとの まん中。光は ひだりうえ）
 //   骨は 化石: 白く・大きく・まるく。こけ・花・鳥の 巣が ついて、こわく ない「景色」に
 //   bonegate（山の ような 骨の 門。まん中を くぐる）／ribs0・1（道を またぐ あばら骨の アーチ）／tusk0〜2（空へ のびる 骨）／bones・vert・femur・hide（かくれる 骨の 板）／skullrock／ammon
-//   dtree0・1・redbush・drock0・1・shroom（ひかる きのこ）・blamp0・1（骨の 明かり）・fsign ／ 巣: nestback・nestfront（王の 巣の おくと 手前の ふち）
+//   dtree0・1・redbush・drock0・1・glowshroom（ひかる きのこ）・blamp0・1（骨の 明かり）・fsign ／ 巣: nestback・nestfront（王の 巣の おくと 手前の ふち）
 import { M6, at } from './mon-fine-kit.js';
 import { hash2 } from '../../shared/rng.js';
 import { kit } from './c15-buddy-art.js';
@@ -79,5 +79,5 @@ const S = (w, h, paint, o = {}) => ({ w, h, x: w / 2, y: h - 6, paint, c: 1, ...
 export const SCENE_PARTS_D = {
   bonegate: S(256, 226, bonegate), ribs0: S(132, 126, ribs(0)), ribs1: S(132, 126, ribs(1)), tusk0: S(50, 96, tusk(82, 16, 8)), tusk1: S(44, 66, tusk(54, 12, 6.4)), tusk2: S(56, 116, tusk(102, -18, 9)),
   bones: S(42, 34, bones), vert: S(42, 38, vert), femur: S(60, 28, femur), hide: S(60, 52, hide), skullrock: S(88, 64, skullrock), ammon: S(40, 42, ammon), drock0: S(40, 28, drock(0)), drock1: S(44, 32, drock(1)),
-  dtree0: S(76, 92, dtree(0), { sway: 0.08 }), dtree1: S(76, 92, dtree(1), { sway: 0.08 }), redbush: S(42, 32, redbush, { sway: 0.2 }), shroom: S(44, 40, shroom), blamp0: S(40, 50, blamp(0)), blamp1: S(40, 50, blamp(1)), fsign: S(40, 46, fsign), nestback: S(174, 56, nestback), nestfront: S(174, 44, nestfront),
+  dtree0: S(76, 92, dtree(0), { sway: 0.08 }), dtree1: S(76, 92, dtree(1), { sway: 0.08 }), redbush: S(42, 32, redbush, { sway: 0.2 }), glowshroom: S(44, 40, shroom), blamp0: S(40, 50, blamp(0)), blamp1: S(40, 50, blamp(1)), fsign: S(40, 46, fsign), nestback: S(174, 56, nestback), nestfront: S(174, 44, nestfront),
 };

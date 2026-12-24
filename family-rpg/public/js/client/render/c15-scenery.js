@@ -27,12 +27,12 @@ export const SCENE_OF = {
   [t('PEARL')]: [['pearl0'], 0.5, 0.86, 0], [t('CORAL')]: [['coral'], 0.5, 0.86, 0.06], [t('DRUM')]: [['drum'], 0.5, 0.86, 0], [t('HORN')]: [['horn'], 0.5, 0.92, 0], [T.C15B_SPIRE]: [['spire0', 'spire1', 'spire2'], 0.5, 0.86, 0], [T.C15B_PERCH]: [['perch'], 0.5, 0.86, 0],
   // 第154回 第4幕（絵は c15d-scene-parts.js。門 bonegate・アーチ ribs0・ribs1・巣 nestback・nestfront は map.scenery で）
   [d('BONES')]: [['bones'], 0.5, 0.88, 0.05], [d('VERT')]: [['vert'], 0.5, 0.88, 0], [d('FEMUR')]: [['femur'], 1, 0.88, 0], [d('HIDE')]: [['hide'], 1, 0.9, 0], [d('AMMON')]: [['ammon'], 0.5, 0.88, 0], [d('BTREE')]: [['dtree0', 'dtree1'], 0.5, 0.86, 0.1], [d('BUSH')]: [['redbush'], 0.5, 0.86, 0.08],
-  [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['shroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
+  [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['glowshroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
 };
 const ANIM = { blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900] }; // 名前の おわりの 数字が コマ
 const SIZE = { palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
-const FLIPS = /^(bones|dtree|redbush|drock|tusk|shroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
+const FLIPS = /^(bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(fire|pearl|fall|pot|lamp|blamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
@@ -70,7 +70,7 @@ export function sceneOf(f) {
     const [ks, dx, dy, j] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[Math.floor(z * ks.length) % ks.length];
     list.push({ k, x: x + dx + (r - 0.5) * 2 * j, y: y + dy + (q - 0.5) * 2 * j, s: (SIZE[k] || 1) * (j ? 0.9 + hash2(hx, hy, 304) * 0.2 : 1), hay: hay ? [x, y, id === T.C15A_THICK] : null, flip: FLIPS.test(k) && z * 97 % 1 > 0.5 });
   }
-  for (const s0 of m.scenery || []) if ((!s0.flag || f.hasFlag(s0.flag)) && !(s0.not && f.hasFlag(s0.not))) { const s = SCENE_PARTS[s0.k] ? s0 : LIKE[s0.k] && { ...s0, k: LIKE[s0.k] }; any = true; if (s) list.push({ s: 1, ...s }); } // まだ 無い 絵は 出さない
+  for (const s0 of m.scenery || []) if ((!s0.flag || f.hasFlag(s0.flag)) && !(s0.not && f.hasFlag(s0.not))) { any = true; if (SCENE_PARTS[s0.k]) list.push({ s: 1, ...s0 }); } // まだ 無い 絵は 出さない
   if (!any && !m.prints) { f.sceneMem = { m, none: true }; return null; }
   list.sort((a, b) => a.y - b.y);
   const rows = Array.from({ length: m.h + 1 }, () => []);

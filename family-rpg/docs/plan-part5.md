@@ -310,3 +310,4 @@
 
 - 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
 - テスト: `test/c15b-art.test.js`
+- 立っている物の名前 `glowshroom`（第4幕のひかるきのこ）は、第2幕の `shroom`（赤いきのこ）とかち合わないように変えた
