@@ -94,6 +94,7 @@ function buildFall() {
   trig(m, 'c15c_fall_event', { x: 16, y: 43, w: 13, h: 2 }, { all: [C15C.feast], not: [C15C_MARK.fall] });
   trig(m, 'c15c_peek_event', P.scene, { all: [C15C_MARK.fall], not: [C15C.jungle] });
   act(m, 33, 38, 'c15c_plate_fall1', after(C15C_MARK.fall));
+  for (const p of P.spring) act(m, p.x, p.y, 'c15c_spring', after(C15C_MARK.fall)); // 入江の 手前で 休める 水場（ボスの 前と 帰り道）
   m.areaName = (x) => (x >= 44 ? C15C_CAVE_NAME : landEntry('fall1') ? landName('fall1') : C15C_FALL_NAME);
   m.zoneAt = (x, y) => (x >= 44 && rows[y]?.[x] === 'g' && !(Math.abs(x - P.cave.x) <= 5 && y > 40) && x < 74 ? tableOr(C15C_TABLE.fall, 'safe:wait') : 'safe:c15c');
   if (ENCOUNTER_TABLES[C15C_TABLE.fall]) m.spawnCounts = { [C15C_TABLE.fall]: 6 };

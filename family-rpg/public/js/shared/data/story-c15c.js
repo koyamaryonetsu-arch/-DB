@@ -198,6 +198,7 @@ const peekScene = () => [
   ...S(NO, '灯りに当たるな。\nたるのかげなら、見つからない。'),
   ...S(CZ, '入口まで連れて来てくれたら、\nドコと、わたしで、逃がします！'),
   ...D('doko', '見つかったら、走ってもどる！\n何回でも、やり直し！'),
+  ...D('doko', 'つかれたら、そこの水！\n冷たくて、元気、出る！'),
   ...mark(C15C.jungle), objStep(),
   ['spawn', FALL, 77, 10], // 負けたら、入江の すぐ 手前（滝の 裏の 出口）で 目を 覚ます。太鼓の 夜で 村に もどす
   ['bgm', 'resume'],
@@ -353,6 +354,7 @@ export function c15cScripts(open) {
     c15c_fall_event: on((x) => (x.flag(C15C.feast) && !x.flag(C15C_MARK.fall) ? fallScene() : [])),
     c15c_drop_hat: on(() => [...N('さんばしの先にぼうしが落ちている。\n内側に「せんちょう」と、ぬってある。'), ...S(NO, '次に会ったら、返してやるか。\n…それまで、だれか、かぶってろ。'), giveFun15c('c15cf_captain'), ...mark(C15C_MARK.hat)]),
     c15c_drop_hook: on(() => [...N('岩のすき間に大きな釣り針が一本。\nさわるとふにゃりと曲がった。'), ...S(CZ, '…布です。中身は、わたです。\nかっこつけるための、予備ですね。'), giveFun15c('c15cf_hook'), ...mark(C15C_MARK.hook)]),
+    c15c_spring: on(() => [...N('岩のくぼみに滝の水がたまっている。\nひんやりして、いい匂いがする。'), ['choice', '水を飲んで、一休みする？', ['休む', 'やめる'], [[['fade', 'out'], ['sfx', 'heal'], ['heal'], ['wait', 700], ['fade', 'in'], ...N('冷たくて、おいしい！\nみんなの元気が、もどった！')], []]]]),
     c15c_plate_fall1: () => [['nameLand', 'fall1', { rename: true }]],
     c15c_peek_event: on((x) => (x.flag(C15C_MARK.fall) && !x.flag(C15C.jungle) ? peekScene() : [])),
     c15c_cage_event: on((x) => (x.flag(C15C.sneak) && !x.flag(C15C.mid) ? [see('cage'), ...cageScene(!seen(x, 'cage'))] : [])),
