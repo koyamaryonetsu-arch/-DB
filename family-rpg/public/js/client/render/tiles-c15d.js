@@ -4,8 +4,7 @@
 //   ・CLIFF・DCLIFF の mask は 64 ＋ あいて いる 向き。立って いる 物の 絵は c15d-scene-parts.js
 import { T } from '../../shared/tiles.js';
 import { mix } from './pixel.js';
-import { C15A_EXT, C15A_STAND, C15A_MOVE, blend, wide, at64, mod, put, near, H, grassPx } from './tiles-c15a.js';
-import { wall, strata, C15C_WALLS } from './tiles-c15c.js';
+import { C15A_EXT, C15A_STAND, C15A_MOVE, blend, cell, wide, at64, mod, put, near, H, grassPx } from './tiles-c15a.js';
 
 const t = (k) => T[`C15D_${k}`], of = (...l) => new Set(l.map(t)), TOP = 17, SIDE = 18;
 const wave = (X, Y, k) => Math.sin(X * Math.PI / 32) * k + Math.sin(X * Math.PI / 16 + 1) * k * 0.4;
@@ -31,6 +30,13 @@ const straw = blend(strawPx, slatePx, ['#8c6634', 0.12, '#a87c40', 0.1]);
 const pondPx = (v, f) => at64((X, Y) => { const n = wide(X, Y, 8, 551) * 0.6 + wide(X, Y, 16, 553) * 0.4, a = Math.sin((n * 2.6 + f / 4) * Math.PI * 2); return a > 0.985 ? '#e8fcff' : a > 0.93 ? '#8cd4e6' : n > 0.55 ? '#5cb4d0' : '#469cc4'; })(v);
 const pond = blend(pondPx, slatePx, ['#c8f0f4', 0.09, '#2c6c98', 0.17]);
 // ───── がけ: しまの 地そう ＋ 化石 ─────
+// 上の 面・よこの 面・ふちの 色 → かべの 絵（第3幕の tiles-c15c.js と おなじ 作り方）
+const wall = (topPx, face, lip, lip2) => (p, v, f, m) => {
+  const e = m >= 64 ? m & 15 : 0;
+  if (m === SIDE || (m < 64 && m !== TOP) || (!(m & 128) && e & 4 && m !== TOP)) { put(p, face(v)); if (m !== SIDE) { p.hline(0, 15, 0, lip); p.hline(0, 15, 1, lip2); p.hline(0, 15, 15, '#20242e'); if (e & 2) p.vline(15, 0, 15, '#2a3038'); if (e & 8) p.vline(0, 0, 15, '#3a4450'); } return; }
+  put(p, topPx(v)); if (e & 1) { p.hline(0, 15, 0, lip); p.hline(0, 15, 1, lip2); } if (e & 4) { p.hline(0, 15, 15, lip); p.hline(0, 15, 14, lip2); } if (e & 2) { p.vline(15, 0, 15, lip); p.vline(14, 0, 15, lip2); } if (e & 8) { p.vline(0, 0, 15, lip); p.vline(1, 0, 15, lip2); }
+};
+const strata = (C, dk) => (v) => (x, y) => { const X = x + (v & 3) * 16, w = y + Math.sin(X * Math.PI / 32) * 1.4 + cell(x, y, 4, 381) * 1.6, i = Math.floor(w / 4), e = w / 4 - i, c = C[mod(i, 4)]; return mod(X + (i & 1) * 9 + i * 5, 21) < 1 && e > 0.16 ? mix(c, dk, 0.45) : e < 0.2 ? mix(c, '#ffffff', 0.26) : e > 0.84 ? mix(c, dk, 0.4) : c; };
 const bone = (C, dk) => { const S = strata(C, dk); return (v) => (x, y) => { const X = x + (v & 3) * 16; const row = v >> 2; for (const [a, b, r] of row === 0 ? [[37, 7, 3.4]] : row === 2 ? [[9, 9, 2.8]] : []) { const d = Math.hypot(X - a, (y - b) * 1.05), an = Math.atan2(y - b, X - a); if (d < r) return mod(d * 1.1 - an / 6.283 * 1.3, 1.3) < 0.42 ? mix(C[0], '#fff4dc', 0.35) : '#f4e6cc'; if (d < r + 0.9) return mix(C[1], dk, 0.5); } if (row === 1 && X > 20 && X < 29 && y > 5 && y < 13 && (X & 1) && Math.abs(X - 24.5) * 0.7 + Math.abs(y - 9) * 0.5 < 3.4) return '#f4e6cc'; return S(v)(x, y); }; };
 const cliff = wall(dustPx, bone(['#e0a48c', '#cc8878', '#f0c4a4', '#bc7a72'], '#6a3c48'), '#fff2d4', '#d8b890'), dcliff = wall(at64((X, Y) => { const n = wide(X, Y, 8, 561), g = mod(X * 0.5 + Y + wave(X, Y, 5), 21); return g < 1 ? '#332c56' : n > 0.62 ? '#5a5084' : n < 0.3 ? '#443c6a' : '#4e4476'; }), bone(['#7a6ea0', '#685c90', '#8a7eae', '#584e80'], '#201a3c'), '#b8b0dc', '#8076a8');
 
@@ -61,8 +67,9 @@ const prev = C15A_EXT.look;
 C15A_EXT.look = (k, at, x, y) => (k >= 1611 && k <= 1660 ? look(k, at, x, y) : prev?.(k, at, x, y));
 C15A_EXT.under.push([of('DUST', 'FOSSIL', 'SCRUB', 'CLIFF'), t('DUST')], [of('PATH'), t('PATH')], [of('SLATE', 'DCLIFF', 'POND'), t('SLATE')], [of('STRAW', 'NESTRIM'), t('STRAW')]);
 for (const k of Object.keys(SMALL)) C15A_STAND.add(t(k));
-C15A_MOVE.add(t('POND')); for (const k of WALLS) C15C_WALLS.add(k);
+C15A_MOVE.add(t('POND'));
 
 // ───── 2.5D ─────
 const HI = named({ CLIFF: 1.8, DCLIFF: 2 });
 export function c15dBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 3, TOP], side: ['t', id, v & 3, SIDE], south: ['t', id, v & 3, SIDE] } : null; }
+export const C15D_WALLS = WALLS; // field3d.js の shellTop（かべの 上の 面）で C15C_WALLS と いっしょに 見る
