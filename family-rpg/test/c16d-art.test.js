@@ -29,6 +29,8 @@ test('乗った 時の 絵の 5段め: 頭だけ ちがい、くら・足・乗�
     assert.ok(BUDDY_RIDES[`${id}_5`]); assert.equal(grownRide(id, 5), `${id}_5`); for (const n of [0, 1, 4]) assert.equal(grownRide(id, n), id);
     for (const v of ['side', 'front', 'back']) assert.deepEqual(fineSeat(`${id}_5`, v, stateOf(1), VEHICLE_ART[`${id}_5`].rider(v, 0)), fineSeat(id, v, stateOf(1), VEHICLE_ART[id].rider(v, 0)));
   }
+  // うしろ姿の えりが、わくの 上で 平らに 切れない（4段め・5段め とも）
+  for (const id of ['c15_buddy_ride', 'c15_buddy_ride_5']) for (const v of ['side', 'front', 'back']) for (const f of [0, 1, 2, 3, 4, 5]) { const m = paintMount({ id, view: v, f }), top = Math.min(m.lo.y, m.hi.y); for (const l of [m.lo, m.hi]) if (l.y === top) { let n = 0; for (let x = 0; x < l.w; x++) if (l.rgba[x * 4 + 3] > 200) n++; assert.ok(n < 20, `${id} ${v} ${f} ${n}`); } }
   assert.equal(grownRide('horse', 5), 'horse'); assert.equal(grownRide(null, 5), null); assert.equal(grownRide('c15_buddy_run_5', 5), 'c15_buddy_run_5');
   // 画素: ちがう 所は 頭の まわりだけ（くらより うしろ・足もとは 0）
   for (const f of [0, 3]) {
