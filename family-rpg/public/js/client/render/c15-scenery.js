@@ -32,11 +32,7 @@ export const SCENE_OF = {
 const ANIM = { blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900] }; // 名前の おわりの 数字が コマ
 const SIZE = { palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
-<<<<<<< HEAD
-const FLIPS = /^(bones|dtree|redbush|drock|tusk|shroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
-=======
 const FLIPS = /^(bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
->>>>>>> rec-c15b-art
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(fire|pearl|fall|pot|lamp|blamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
