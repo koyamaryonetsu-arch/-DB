@@ -291,6 +291,10 @@ export const TRACK_NAMES = {
   // 第2章 第4幕（audio-c16d.js）
   c16d_forest: '光る足音',
   c16d_hiemoe: '赤い歌、青い歌',
+  // 第3章（audio-c17ab.js・audio-c17cd.js）
+  c17a: '風が鳴らす葉',
+  c17b: 'ゆらゆら、おやすみ',
+  c17_mid: '一つ、二つ、三つ',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

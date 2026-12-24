@@ -466,6 +466,14 @@ export function lord16Phase(enemies = [], track = '') {
   }
   return null;
 }
+// 第3章の 主（HP の だんは 使わない。戦いの pub だけを 見る）
+//   中ボスの 曲（c17_mid。c17Kind 'cleaner'・'counter'・'claw'）: たおれた down17 3 ／ 目が 回った・荷物が 落ちた（チャンス）dizzy17 2 ／ 数が ずれた slip17 1 ／ ふつう 0
+export function lord17Phase(enemies = [], track = '') {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c17Kind);
+  if (!e) return null;
+  if (track === 'c17_mid') return swarmFlag(e.down17) ? 3 : swarmFlag(e.dizzy17) ? 2 : swarmFlag(e.slip17) ? 1 : 0;
+  return null;
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -659,6 +667,12 @@ export function land16Intensity(mapId, hasFlag = () => false) {
   const on = (f) => { try { return !!hasFlag(f); } catch { return false; } };
   return { c16b_volcano: on('c16_act2') ? 1 : 0.7, c16c_ice: ICE16_LEVELS[[1, 2, 3, 4, 5].filter((i) => on(`c16c_l${i}`)).length], c16d_forest: FOREST16_LEVELS[mapId] ?? 0.6 };
 }
+// 第3章の 土地の 曲: 風鈴の 森（c17a）は 第1幕の あと（c17_act1）声と 遠い 太鼓 ／ 子守り歌（c17b）は ゆりかごの 間 0.6・船の 庭 1（みんなの 声）
+export const LAND17_TRACKS = ['c17a', 'c17b'];
+export function land17Intensity(mapId, hasFlag = () => false) {
+  const on = (f) => { try { return !!hasFlag(f); } catch { return false; } };
+  return { c17a: on('c17_act1') ? 1 : 0.7, c17b: mapId === 'c17b_garden' ? 1 : 0.6 };
+}
 export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
 
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
@@ -807,7 +821,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? lord16Phase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? lord16Phase(foes, this.audio.music?.id) ?? lord17Phase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
@@ -849,6 +863,7 @@ export class SceneAudio {
     else if (id === STEAM5_TRACK && Number.isFinite(st.steamIntensity)) this.send('intensity', st.steamIntensity, (v) => this.audio.setIntensity(v));
     else if (id === STEAMCAVE5_TRACK && Number.isFinite(st.steamCaveIntensity)) this.send('intensity', st.steamCaveIntensity, (v) => this.audio.setIntensity(v));
     else if (LAND16_TRACKS.includes(id) && Number.isFinite(st.land16Intensity?.[id])) this.send('intensity', st.land16Intensity[id], (v) => this.audio.setIntensity(v));
+    else if (LAND17_TRACKS.includes(id) && Number.isFinite(st.land17Intensity?.[id])) this.send('intensity', st.land17Intensity[id], (v) => this.audio.setIntensity(v));
     if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
     if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
     if (id === BACK5_TRACK && st.backPhase !== null && st.backPhase !== undefined) this.send('phase', st.backPhase, (v) => this.audio.setPhase(v));
@@ -897,6 +912,7 @@ export class SceneAudio {
     else if (areaTrack === STEAM5_TRACK) intensity = steamIntensity(hasFlag);
     else if (areaTrack === STEAMCAVE5_TRACK) intensity = steamCaveIntensity(mapId);
     else if (LAND16_TRACKS.includes(areaTrack)) intensity = land16Intensity(mapId, hasFlag)[areaTrack];
+    else if (LAND17_TRACKS.includes(areaTrack)) intensity = land17Intensity(mapId, hasFlag)[areaTrack];
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -975,6 +991,7 @@ export class SceneAudio {
       steamIntensity: steamIntensity(hasFlag),
       steamCaveIntensity: steamCaveIntensity(mapId),
       land16Intensity: land16Intensity(mapId, hasFlag),
+      land17Intensity: land17Intensity(mapId, hasFlag),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };
