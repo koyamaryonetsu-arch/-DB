@@ -121,7 +121,7 @@ export const EMPTY_STEPS = [
   ...EMPTY_LEVELS.map((level) => ['bgm', 'c14b_empty', { level }]),
   ['bgm', 'c14b_empty', { level: 0.2, phase: 1 }],
 ];
-const emptySec = (prog, mel, { hop = 'r:4 1:2? 2:2? r:4 3:2? 2:2?', sway = '0:2? 2:2? 3:2? 2:2? 1:2? 2:2? 3:2? 2:2?', bassPat = '1:8 5:8', dr = 'r:4 p:4? r:4 p:4?', last } = {}) => [
+const emptySec = (prog, mel, { hop = 'r:4 1:2? 2:2? r:4 3:2? 2:2?', sway = '0:2? 2:2? 3:2? 2:2? 1:2? 2:2? 3:2? 2:2?', bassPat = '1:8 5:8', dr = 'r:4 p:4! r:4 p:4', last } = {}) => [
   bars(mel),
   bassLine(prog, bassPat, { lo: 38, ...S }),
   arp(prog, sway, { center: 62, ...S }),
@@ -139,7 +139,7 @@ const c14bEmpty = {
   ],
   sections: {
     A: emptySec(EM.A, SONG_A),
-    B: emptySec(EM.B, SONG_B, { sway: '0:2? 1:2? 2:2? 3:2? 2:2? 1:2? 2:2? 3:2?', last: 'r:4 p:4? r:8' }),
+    B: emptySec(EM.B, SONG_B, { sway: '0:2? 1:2? 2:2? 3:2? 2:2? 1:2? 2:2? 3:2?', last: 'r:4 p:4! r:8' }),
     one: [LAST_NOTE, ...Array(3).fill('r:16'), 'r:16'],
     hush: Array(5).fill('r:16'),
   },
