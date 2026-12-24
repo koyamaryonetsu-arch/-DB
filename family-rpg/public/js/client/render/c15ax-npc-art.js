@@ -51,19 +51,6 @@ export function paintC15axSpecial(kind, dir, f) {
 export const C15AX_SPECIALS = [...Object.keys(FLOWERS), ...Object.keys(BUGS), ...Object.keys(FISH), 'wood', 'smoke', 'iron', 'track'].map((k) => `c15ax_${k}`);
 
 // ───── 絵の 係の 絵が ない 間の かわり ─────
-const B = { d: '#3e7a68', b: '#5aa88e', l: '#8ad4b4', y: '#fff0c8', o: '#f0a85a' };
-function buddy(dir, f, mood) {
-  const p = new Painter(20, 18), k = f % 2, sit = mood === 'sit' || mood === 'nemui';
-  const flip = dir === 'right', X = (x) => (flip ? 19 - x : x), R = (x, y, w, h, c) => p.rect(flip ? 20 - x - w : x, y, w, h, c), E = (x, y, rx, ry, c) => p.ellipse(X(x), y, rx, ry, c);
-  E(16, 12, 3, 1.5, B.b); E(11, sit ? 13 : 11, 5, 3.8, B.b); E(11, sit ? 14.4 : 12.6, 3.6, 2, B.y);
-  if (!sit) { R(8 - k, 14, 2, 3, B.d); R(13 + k, 14, 2, 3, B.d); }
-  E(6, 8, 4.4, 4, B.b); E(8.4, 5.4, 3, 3.4, B.o); E(8.4, 5.6, 2, 2.4, '#ffd08a'); E(5.4, 7.6, 3.4, 3, B.b); E(4, 10, 2.4, 1.6, B.l);
-  p.set(X(2), 7, '#fff6e0'); p.set(X(5), 3, '#fff6e0'); p.set(X(7), 3, '#fff6e0'); // 小さな つの 3本
-  if (mood === 'nemui') p.hline(Math.min(X(4), X(5)), Math.max(X(4), X(5)), 8, '#20303a'); else { p.rect(flip ? X(5) : 4, 7, 2, 2, '#20303a'); p.set(X(4), 7, '#fff'); }
-  if (mood === 'roar') p.ellipse(X(3), 11, 1.6, 1.4, '#c8484a');
-  return { p, oc: '#1a2c30' };
-}
-function egg(crack) { const p = new Painter(14, 17); p.ellipse(7, 9.5, 5.4, 6.6, '#e8dcc0'); p.ellipse(6, 8, 3.6, 4.6, '#fbf4e0'); for (const [x, y] of [[4, 5], [9, 7], [6, 12], [10, 12]]) p.ellipse(x, y, 1.2, 1.1, '#6ab8a0'); if (crack) for (const [x, y] of [[4, 8], [5, 9], [6, 8], [7, 9], [8, 8], [9, 9], [10, 8]]) p.set(x, y, '#4a3a2a'); return { p, oc: '#3a2e24' }; }
 function leaf() { const p = new Painter(92, 46); p.ellipse(45, 26, 42, 17, '#2f7a46'); p.ellipse(44, 24, 40, 15.4, '#4aa458'); p.ellipse(38, 20, 26, 7, '#78c662'); p.rect(4, 24, 84, 2, '#b0e684'); for (let i = 0; i < 7; i++) for (const d of [-1, 1]) for (let k = 0; k < 12; k++) p.set(16 + i * 10 + Math.round(k * 0.6), 25 + d * k, '#98d464'); return { p, oc: '#163e2c' }; }
 function chizu(dir, f, mood) {
   const p = new Painter(16, 22), k = f % 2;
@@ -76,8 +63,6 @@ function chizu(dir, f, mood) {
 export function paintC15aStub(kind, dir, f) {
   if (!kind.startsWith('c15_')) return null;
   const [name, a = '', b = ''] = kind.slice(4).split('_'), mood = a === 'face' ? b : a;
-  if (name === 'buddy') return buddy(mood === 'spin' ? ['left', 'right'][f % 2] : dir, f, mood);
-  if (name === 'egg') return egg(mood === 'crack' || mood === 'hatch');
   if (name === 'leaf') return leaf();
   if (name === 'chizu') return chizu(dir, f, mood);
   return null;
