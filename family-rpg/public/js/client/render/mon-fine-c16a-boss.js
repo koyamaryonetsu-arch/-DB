@@ -12,7 +12,7 @@ const SOFT = so(['#f0983c', '#ffbc50', '#ffdc78', '#fff0a8', '#fffbe0', '#ffffff
 // とぐろの だんの 色（りんかくは どれも おなじ むらさき。色の さかいに 線が のこらない）
 const tint = (...c) => so([...c, c[4]], '#5c4e80'), BEL = tint('#c88c90', '#e2aca0', '#f4c8b4', '#fcdcc8', '#fff0e4'), BELH = tint('#c4502c', '#e47438', '#f89a4c', '#ffb870', '#ffdca8'), BELC = tint('#3c78c4', '#5c9ce0', '#84bef4', '#acd8fc', '#d6f0ff');
 const nobose = (v = '') => (cv, S) => {
-  const dn = S.down, calm = v === 'calm', hot = v === 'hot', cold = v === 'cold', K = stand(cv, S, { go: 10, rot: 0 }), br = S.breath, w = S.sway, puff = hot || cold ? 1 : 0, low = calm || dn, shiver = cold && S.idle ? (S.f % 2 ? 0.8 : -0.8) : 0, M = STM, B2 = hot ? BELH : cold ? BELC : BEL, HN = hot ? HOT : cold ? COLD : STC;
+  const dn = S.down, calm = v === 'calm', hot = v === 'hot', cold = v === 'cold', K = stand(cv, S, { go: 10, rot: 0, fall: 0 }), br = S.breath, w = S.sway, puff = hot || cold ? 1 : 0, low = calm || dn, shiver = cold && S.idle ? (S.f % 2 ? 0.8 : -0.8) : 0, M = STM, B2 = hot ? BELH : cold ? BELC : BEL, HN = hot ? HOT : cold ? COLD : STC;
   const hx = (low ? -40 : -34) - S.hit * 14 + S.wind * 12 + w * (v ? 1 : 3) + shiver, hy = (calm ? -72 : dn ? -34 : -108) + br * 1.6 + S.wind * -3 + S.hit * 16;
   // 体 ＝ 1本の 長い くだ。うしろ → 前 → 首の じゅんに かく。おなかは 色の おび、せなかは もこもこ
   const seg = (P, R, side, o = {}) => { const C = curve(P, 8), n = C.length - 1, rr = (i) => { const u = i / n * (R.length - 1), k = Math.min(R.length - 2, Math.floor(u)); return R[k] + (R[k + 1] - R[k]) * (u - k); }, nm = (i) => { const a = C[Math.max(0, i - 1)], b = C[Math.min(n, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / d, -(b[0] - a[0]) / d]; };
