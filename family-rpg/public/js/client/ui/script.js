@@ -80,8 +80,9 @@ export class ScriptPlayer {
           if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand') choice = r;
         }
         if (!msg.spectator) {
-          this.game.ackRun = msg.runId; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
-          this.game.net.send({ t: 'ack', runId: msg.runId, choice });
+          const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
+          this.game.ackRun = ack; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
+          this.game.net.send(ack);
         }
       }
     } finally {
