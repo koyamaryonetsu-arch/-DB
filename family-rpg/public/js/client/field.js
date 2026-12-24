@@ -79,6 +79,7 @@ import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view
 import { dishSeat, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
 import { noteBuddy, buddyObjs2D, buddyObjs3D, buddyFacing } from './c15-view.js';
+import { updateFar, updateFace, stepTrail, trailSlow, trailGround2D, updateDrum, drift2D, far2D, HIDDEN15 } from './c15b-view.js'; // 第151回: 草の 道・太鼓の 方・流れる けしき
 import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
@@ -606,7 +607,7 @@ export class Field {
         if (!this.solidAt(Math.floor(me.x) + d[0], Math.floor(me.y) + d[1])) this.startSlide(d[0], d[1]);
         me.moving = false;
       } else {
-        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : 1);
+        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y));
         let moved = false;
         // 大鳥で とんでいる ときは マップの はし まで どこでも（sky.js）
         if (flying) {
@@ -642,6 +643,7 @@ export class Field {
     this.updateNpcs(dt);
     this.updateActors(dt);
     updateQs(this, dt);
+    stepTrail(this); updateDrum(this); updateFace(this, dt); updateFar(this, dt); // 第151回
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);
@@ -1184,6 +1186,7 @@ export class Field {
       const p = P(x + 0.5, y + 0.8, 0.4);
       out.push({ x: p.x, y: p.y, r: 3.4 * r * p.k, col: NIGHT_GLOW[id] ? null : this.glowOf(x, y)?.col });
     }
+    for (const [x, y, r] of this.qs?.glow || []) { const p = P(x, y, 0.4); out.push({ x: p.x, y: p.y, r: r * p.k, col: null }); } // 第151回: 遊びの 場面の 明かり
     return out;
   }
 
@@ -1236,6 +1239,7 @@ export class Field {
     }
     ctx.fillStyle = m.bg2d || (m.kind === 'dungeon' ? '#0a0806' : '#1c3d6e');
     ctx.fillRect(0, 0, this.vw, this.vh);
+    if (m.drift) drift2D(this, ctx, camX, camY, this.vw, this.vh); else if (m.far15) far2D(ctx, camX, camY, this.vw, this.vh); // 第151回: 首長の 背中・高い 岩の 下
     const r = prepareMap(m);
     const x0 = Math.max(0, Math.floor(camX / TS)), y0 = Math.max(0, Math.floor(camY / TS));
     const x1 = Math.min(m.w - 1, Math.floor((camX + this.vw) / TS)), y1 = Math.min(m.h - 1, Math.floor((camY + this.vh) / TS));
@@ -1244,6 +1248,7 @@ export class Field {
       for (let x = x0; x <= x1; x++) {
         const i = y * m.w + x;
         let id = m.gates.length ? effectiveTile(m, x, y, gate) : m.tiles[i];
+        if ((m.drift && HIDDEN15.has(id)) || id === T.C15B_BELOW) continue; // 第151回: 下の けしきが 見える
         if (r.under && C15A_STAND.has(id)) id = r.under[i]; // 第150回: 立って いる 物の 下は まわりの 地面
         const c = tileCanvas(id, r.variant[i], frameOf(id, t), r.mask[i], m.theme);
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
@@ -1251,6 +1256,7 @@ export class Field {
     }
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
+    if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
     this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら

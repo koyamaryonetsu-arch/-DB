@@ -154,6 +154,8 @@ export function updateFace(f, dt) {
   const g = c.getContext('2d'), k = f.faceK * f.faceK * (3 - 2 * f.faceK);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(r, 0, 0, r, 0, 0);
   drawFace(g, W, H, k, f.time);
+  const lt = c15Light(f); // 夜は 顔も くらく
+  if (lt) { const d = 1 - (lt[0] + lt[1]) / 510; g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(20,34,80,${(d * 0.8).toFixed(2)})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
 }
 // ───── 遠くの けしき（役者 'far' が いる 間、画面の 上に 1まい絵。向き left … 白い 大きな 輪・right … 赤い 山と 青い 山）─────
 export function updateFar(f, dt) {
