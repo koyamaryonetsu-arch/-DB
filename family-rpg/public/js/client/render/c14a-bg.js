@@ -99,3 +99,4 @@ function atticFloor(x, hor, n) {
 }
 export function drawC14aBg(x, d, hor) { ({ c14a_road: drawRoad, c14a_store: drawStore, c14a_attic: drawAttic })[d.deco](x, hor, !!d.night); }
 export function drawC14aFloorBg(x, d, hor) { ({ c14a_road: roadFloor, c14a_store: storeFloor, c14a_attic: atticFloor })[d.deco](x, hor, !!d.night); }
+export { rnd, disc, oval, poly, box, grad, glow, hills, mistBand, boards }; // 第2幕（c14b-bg.js）も おなじ どうぐで かく

@@ -192,7 +192,8 @@ export function giantHead(cv, H, side, back, o = {}) {
     for (const d of side ? [-1] : [-1, 1]) {
       const X = side ? -8 : d * 6.6, p = H([X, -0.4]), big = mood === 'odoroku' ? 1.3 : 1, w = 5.2 * H.s * big, h = 5.4 * H.s * big, z = Math.max(3, Math.round(3.6 * H.s));
       if (o.ouch) ink(cv, H.all([[X + d * 2.4, -2.2], [X - d * 2, -0.2], [X + d * 2.4, 1.8]]), LINE, z + 1);
-      else if (o.shut || mood === 'warau') ink(cv, curve([[p[0] - w * 0.52, p[1] + h * 0.18], [p[0], p[1] - h * 0.3], [p[0] + w * 0.52, p[1] + h * 0.18]], 6), LINE, z + 1);
+      else if (o.shut) ink(cv, curve([[p[0] - w * 0.52, p[1]], [p[0], p[1] + h * 0.34], [p[0] + w * 0.52, p[1]]], 6), LINE, z + 1);
+      else if (mood === 'warau') ink(cv, curve([[p[0] - w * 0.52, p[1] + h * 0.18], [p[0], p[1] - h * 0.3], [p[0] + w * 0.52, p[1] + h * 0.18]], 6), LINE, z + 1);
       else {
         const lk = o.look || [side ? -0.5 : 0, 0.1]; cv.part({ ol: 'line', cast: false }); cv.ell(p[0], p[1], w * 0.5, h * 0.5, WHITE); cv.part({ ol: 'none', cast: false }); const q = [p[0] + lk[0] * w * 0.16, p[1] + lk[1] * h * 0.16];
         dot(cv, q[0], q[1], w * 0.36, h * 0.4, '#4a2a1c'); dot(cv, q[0], q[1] + h * 0.12, w * 0.25, h * 0.2, '#a8683c'); dot(cv, q[0], q[1], w * 0.17, h * 0.2, '#1c0e0c'); dot(cv, q[0] - w * 0.14, q[1] - h * 0.16, w * 0.13, h * 0.13, '#ffffff'); dot(cv, q[0] + w * 0.14, q[1] + h * 0.16, w * 0.06, h * 0.06, '#ffffff');
