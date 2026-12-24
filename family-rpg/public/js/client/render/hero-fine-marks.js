@@ -19,6 +19,8 @@ export const MARKS = parse(`
 // ── 剣・刀 ──
 c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
+c17cs_sword o=tetsuha form=ken c=#ff9a5c b=#5cc8f0 g=#ffe04a ax=-5 ay=5 hold=0.62
+c17ccs_sword o=yamayama form=ken c=#7cc460 b=#f0b048 ax=-5 ay=5 hold=0.62
 c17as_sword o=tetsuha form=ken ax=-5 ay=5 hold=0.62
 c16ds_sword o=hikamori form=ken ax=-5 ay=5 hold=0.62
 c16as_sword o=kotatani form=ken ax=-5 ay=5 hold=0.62
@@ -51,6 +53,7 @@ r88_milina pink heart b=0 | pz_seven_sword red clover b=0 | r88_dq_dragonkiller 
 j5_hatarakikata yel clock b=0 | j5_magic_swordsman red skull b=0 | j5_sun_hokage red leaf b=0 | j5_super_hero yel bolt
 // ── オノ ──
 c14ds_axe #f0a83c lamp b=0 | c14d_t_axe #ffcf5a heart b=#fff0c8
+c17cs_axe o=tetsuha form=ono c=#f0804c b=#ffd05c ax=-5 ay=5 hold=0.6
 c17as_axe o=tetsuha form=ono ax=-5 ay=5 hold=0.6
 c16ds_axe o=hikamori form=ono ax=-5 ay=5 hold=0.6
 c15as_axe o=kaigan form=dome c=#d0c0a4 b=#e8543c ax=-5 ay=5 hold=0.6
@@ -65,6 +68,7 @@ tmd_red_dragon_axe red flame | r88_iy_banryu gry dragon | j5_chaos_creator mag t
 rock_axe org mount b=0 | magma_pan red flame b=#e85a2a | j5_setsubiya sky flake b=0 | lava_axe org flame | goldsilver_axe gol twin b=0 | magma_hammer red flame | r88_nr_kubikiri nav drop b=0 | r88_db_gyumao rose crown | j5_firefighter red drop b=0 | r88_fz_pick sky flake b=0
 // ── 短剣 ──
 c14d_t_dagger #ffcf5a heart b=#fff0c8
+c17cs_dagger o=tetsuha form=naifu b=#3ca4dc ax=-5 ay=5 hold=0.5
 c17as_dagger o=tetsuha form=naifu ax=-5 ay=5 hold=0.5
 c16ds_dagger o=hikamori form=naifu ax=-5 ay=5 hold=0.5
 c15as_dagger #9ae0e8 shell
@@ -79,6 +83,8 @@ r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red sku
 c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
 c17bf_mobile o=fune form=mobile ax=-5 ay=5 hold=0.56
+c17cs_staff o=tetsuha form=tsue c=#ff9c8c b=#ffd86c g=#ff7a4a ax=-5 ay=5 hold=0.58
+c17ccs_staff o=yamayama form=tsue c=#7cc460 b=#f0b048 ax=-5 ay=5 hold=0.58
 c17as_staff o=tetsuha form=tsue ax=-5 ay=5 hold=0.58
 c16ds_staff o=hikamori form=tsue ax=-5 ay=5 hold=0.58
 c16as_staff o=kotatani form=tsue ax=-5 ay=5 hold=0.58
@@ -119,6 +125,7 @@ j5_civil_local grn shield | j5_career blu arrow | j5_keikyu_president red crown
 r88_op_murakumo sky cloud b=0 | j5_guardian gry tower | j5_hyper_rescue org cross | pz_comet_spear yel star | r88_da_masou pur skull | fang_spear wht fang b=0 | gae_bolg red bolt | r88_nr_nuibari sky web b=0 | j5_hikeshi_god red flame | j5_fullmetal gry gear
 // ── ツメ・こぶし ──
 c14d_t_claw o=glove c=#fff0d0 b=#f0a83c e=heart em=#e8506a
+c17cs_claw o=tetsuha form=tsume c=#ff9ac4 g=#ffe04a hold=0.5
 c17as_claw o=tetsuha form=tsume hold=0.5
 c16ds_claw o=hikamori form=tsume hold=0.5
 c16as_claw o=kotatani form=tsume hold=0.5
@@ -138,6 +145,7 @@ c9at_star_claw org star | r88_dr_kuuki o=tube c=#48b0e8 b=#ffffff
 // ── ムチ ──
 c14d_t_whip #ffcf5a heart
 c15as_whip o=kaigan form=tail c=#6aa870 b=#e8f0b8 ax=-5 ay=5 hold=0.56
+c17cs_whip o=tetsuha form=muchi c=#ff8a7a b=#6cb8f0 g=#ffe04a ax=-5 ay=5 hold=0.56
 c17as_whip o=tetsuha form=muchi ax=-5 ay=5 hold=0.56
 c16ds_whip o=hikamori form=muchi ax=-5 ay=5 hold=0.56
 c15ds_whip o=tani form=sebone ax=-5 ay=5 hold=0.56
@@ -197,6 +205,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 // ── たて ──
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
+c17cs_shield o=tetsuha form=tate c=#b08ae8 g=#ffe04a | c17ccs_shield o=tetsuha form=tate c=#c89850 g=#6cd068
 c17as_shield o=tetsuha form=tate | c17af_kasa o=tetsuha form=kasa
 c16ds_shield o=hikamori form=tate
 c16as_shield o=kotatani form=yuyake

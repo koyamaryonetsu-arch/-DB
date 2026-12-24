@@ -59,8 +59,8 @@ export const MONSTERS_C17B = {
 
   // ── ボス「カゾエール」（出口の 前）──
   [C17B_KAZO]: {
-    name: 'カゾエール', lv: 175, hp: 52000, mp: 9999, str: 3140, def: 650, agi: 330, mag: 1720, exp: 182000, gold: 57000,
-    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.6, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
+    name: 'カゾエール', lv: 175, hp: 50000, mp: 9999, str: 3140, def: 650, agi: 330, mag: 1720, exp: 182000, gold: 57000,
+    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.45, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c17b_bead', 'star_iron'], medal: C17B_MEDAL[C17B_KAZO] }, resist: RES({}), c17: KAZO,
     actions: [{ w: 3, id: 'm17k_stamp' }, { w: 2, id: 'm17k_memo', cond: 'notRecent:m17k_memo' }, { w: 1, id: 'm17k_beads', cond: 'notRecent:m17k_beads' }],
     desc: '庭の木のように背の高い、数え係のロボット。うでが、たくさんある。数が合わないと、ねむれない。もう何百年も、ねていない。',

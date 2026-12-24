@@ -5,16 +5,24 @@
 // ・ようすの 絵（c17a_pikapikan~foam など）は battle-mon-state.js
 import { RAISE } from '../shared/data/abilities-c17a.js';
 import { SAY } from '../shared/data/abilities-c17b.js';
+import { CALL } from '../shared/data/abilities-c17c.js';
 import { P } from './render/skfx-k1-kit.js';
 import './render/skfx-m15-props.js';
 import './render/skfx-m15b-props.js';
+import './render/skfx-m15c-props.js';
+import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js';
 import { warmArt } from './render/skfx-m10.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
 
-export const C17_RAISE = 'c17raise', C17_SAY = 'c17say';
-const SEND = { [C17_RAISE]: RAISE, [C17_SAY]: SAY };
+export const C17_RAISE = 'c17raise', C17_SAY = 'c17say', C17_CALL = 'c17call';
+const SEND = { [C17_RAISE]: RAISE, [C17_SAY]: SAY, [C17_CALL]: CALL };
 export const C17_CMDS = new Set(Object.keys(SEND)); // ある 時は カーソルを はじめから ここ（battle.js の cmdAt）
-export const C17_POSES = { cleaner: ['foam', 'shine', 'clean'], counter: ['count', 'dizzy', 'calm'] };
+export const C17_POSES = { cleaner: ['foam', 'shine', 'clean'], counter: ['count', 'dizzy', 'calm'], claw: ['hold', 'drop', 'calm'] };
+// つままれた 人の まどの しるし「荷物　4」（地われと おなじ data-trap）・「手をのばす」は 出さない
+const CLAW = 'c17claw';
+TRAP_LABEL[CLAW] = '荷物';
+NO_REACH_TRAPS.add(CLAW);
+const nameOf = (scene, id) => (scene.allies?.() || []).find((a) => a.id === id)?.name || '仲間';
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
 const bodyOf = (scene) => (scene.enemies?.() || []).find((e) => e.c17Kind && e.alive) || null;
 const NOW = ['#3a2a08', '#ffe9a0'];
@@ -64,6 +72,23 @@ const KIT = {
     },
     down: '指が、ぴたりと止まった',
   },
+  // ツマミーア: つままれた 人の 番号の 札
+  claw: {
+    mark: (c) => (c.rest17 ? { text: '荷物の下：今だ！', col: NOW, art: 'm15chako' } : c.held17 ? { text: `荷物「${c.num17}」！名前をよぼう`, col: ['#5c3010', '#fff0c8'], art: 'm15cfuda' } : null),
+    state: (c, me) => (c.rest17 ? 'rest' : c.held17 ? `${c.held17 === me ? 'me' : 'held'}${c.held17}` : ''),
+    items: (c, me, scene) => {
+      if (c.rest17) return { items: [], info: '自分の荷物が、頭に落ちて、すきだらけだ！今のうちに、思い切り攻撃しよう！' };
+      if (!c.held17 || c.held17 === me) return { items: [], info: '' };
+      return { items: [item('名前をよぶ', C17_CALL)], info: `${nameOf(scene, c.held17)}が、つままれた！「名前をよぶ」と、びっくりして、手がすべるぞ！` };
+    },
+    say: (ev, warn, good) => {
+      if (ev.c17cSlip) return good('荷物が、ごちん！今だ！');
+      if (ev.c17cDrop) return warn('おとどけでーす！', 'smash');
+      if (ev.c17cPinch) return warn('名前をよんで、助けよう！');
+      return false;
+    },
+    down: 'つめが、そっと開いた',
+  },
 };
 
 // いまの 札。ない 時 null
@@ -95,6 +120,7 @@ export function c17Draw(scene, x, m, c, px, py, w, h, base) {
   if (scene) {
     boxes(scene, c);
     refresh17(scene, c);
+    if (c.held17) TRAP_LABEL[CLAW] = `荷物　${c.num17}`;
     // 先に 絵を たのむ（技の とちゅうで 止まらない・姿が おくれない ように）
     if (!scene.c17Warm && now > 1) { scene.c17Warm = 1; warmArt(c.species, [0]); }
     if (now > 3 && !scene.c17Pose) { scene.c17Pose = 1; for (const k of C17_POSES[c.c17Kind]) if (MONS.on() && fineOf(`${c.species}~${k}`)) MONS.battle(`${c.species}~${k}`, 0); }
@@ -124,7 +150,7 @@ export function refresh17(scene, c) {
 // ───────────── コマンド（battle-c9b.js の c9bCmdItems・c9bCmdPick）─────────────
 export function c17CmdItems(scene, a) {
   const g = a && bodyOf(scene);
-  return g && !g.down17 ? KIT[g.c17Kind].items(g, a.id) : { items: [], info: '' };
+  return g && !g.down17 ? KIT[g.c17Kind].items(g, a.id, scene) : { items: [], info: '' };
 }
 export function c17CmdPick(scene, a, value) {
   void a;

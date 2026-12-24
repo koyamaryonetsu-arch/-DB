@@ -101,7 +101,7 @@ function call(b, c, ev, st, cf) {
   selfFx(c, ev, 'ally');
   if (CALL_ON[st?.kind]) { CALL_ON[st.kind](b, c, ev, st, cf); return; }
   const t = live17(b) ? heldOf(b) : null;
-  if (!t || t.id === c.id) { c.defending = true; ev.lines.push(`${c.name}は、みんなの名前を思いうかべて、身を守った。`); ev.upd.push(c); return; }
+  if (!t || t.id === c.id) { c.defending = true; ev.lines.push(`${c.name}は、みんなの名前を思い浮かべて、身を守った。`); ev.upd.push(c); return; }
   ev.fx.targets = [st.body];
   st.calls++;
   ev.lines.push(`${c.name}「${t.name}ーーっ！」`);
