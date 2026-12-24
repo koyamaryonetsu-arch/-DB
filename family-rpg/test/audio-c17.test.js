@@ -143,6 +143,8 @@ test('第5部 第3章: 子守り歌は 船団の ふしと 同じ 形（短調 �
   assert.deepEqual(up(b), up(a), '同じ 上がり下がり');
   const d = b.map((e, i) => (e.m === null ? 0 : e.m - b[0].m - (a[i].m - a[0].m)));
   assert.ok(d.every((x) => x >= 0 && x <= 1), `短い 3度・6度が 長く なるだけ: ${d}`); assert.ok(d.filter((x) => x === 1).length >= 5);
+  const song = melOf(AB.C17AB_LINES.leafSong).filter((e) => e.m !== null).map((e) => e.m).slice(1), lull = melOf(AB.C17AB_LINES.lullA.slice(0, 4)).filter((e) => e.m !== null).map((e) => e.m);
+  assert.deepEqual(song.slice(0, lull.length).map((m) => m - song[0]), lull.map((m) => m - lull[0]), '森の 葉も 同じ ふし');
   const spd = (id) => _TRACKS[id].bpm; assert.ok(spd('c17b') < spd('c15c_boss') / 2, 'ずっと ゆっくり');
 });
 
