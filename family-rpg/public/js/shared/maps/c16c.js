@@ -50,7 +50,7 @@ function buildHall() {
   for (const d of P.south) warp(m, d, C16C_MAP.cave, CAVE_POS16C.northIn, 'down');
   chests(m, HALL_CHESTS16C, C16C_CHEST_IDS.slice(4), C16C_CHESTS);
   trig(m, 'c16c_boss_event', P.scene, after(C16C.cave, C16C.act3));
-  gate(m, P.root, TC.ROOT, TC.ROOT_ON, C16C.act3);
+  gate(m, P.root, TC.ROOT, TC.ROOT_ON, C16C_MARK.root);
   trig(m, 'c16c_x_root', P.root, after(C16C.act3));
   for (const x of [-1, 0, 1]) act(m, P.letter.x + x, P.letter.y, 'c16c_x_word4');
   m.npcs.push(npc('c16c_mofu_npc', 'モフ大王', [28, 16], 'mon:c16c_mofu~calm', 'c16c_x_mofu', { dir: 'left', big: true, show: after(C16C.act3) }));

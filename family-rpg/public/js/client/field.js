@@ -44,6 +44,7 @@ import { isWet } from '../shared/world/weather.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
+import { breathWord } from './render/c16x-word.js';
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
 import { mount15, speed15, stepC15d, hop15, coarseBuddy, kingHere } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
@@ -242,6 +243,7 @@ function fineFace(sp, k, old) {
 }
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
+  if (kind.startsWith('breath:')) return breathWord(kind.slice(7)); // 第157回: 息の 文字
   if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
   if (kind.startsWith('dish:')) return dishSprite(Number(kind.slice(5))); // 第147回: 祭りの 食卓の わが家の一品
   // 大鳥・夜の 人（render/sky-art.js）
