@@ -674,8 +674,9 @@ export class FieldMenu {
     // 第50回 N3: すぐ使う ボタンの 大事な物には「ボタン」の しるし
     const qk = quickItemOf(c);
     for (const k of mode === 'got' && !gotOldPref() ? [...c.keyItems].reverse() : c.keyItems) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
-    items.push(...treasureRows(c)); // 宝の地図
-    items.push(...eggRows(c)); // 第117回: 魔物の 卵
+    const oldTop = mode === 'got' && gotOldPref(); // 第141回: 地図・卵も 入手順に（ほかの ならびの 時は 新しい 物が 上）
+    items.push(...treasureRows(c, oldTop)); // 宝の地図
+    items.push(...eggRows(c, oldTop)); // 第117回: 魔物の 卵
     const medal = medalItemRow(c);
     if (medal) items.push(medal);
     if (!items.length) {

@@ -1,4 +1,5 @@
 // おんがくと こうかおん（Web Audio で その場で つくる。きょくは すべて オリジナル）
+import { hideC14a } from '../shared/maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { SFX_R26 } from './sfx-r26.js';
 import { SFX_R27 } from './sfx-r27.js';
 import { SFX_R29 } from './sfx-r29.js';
@@ -953,6 +954,7 @@ overlayTracks(TRACKS, C13C_TRACKS);
 overlayTracks(TRACKS, C13D_TRACKS);
 // 第4部 F班: 第4部 第3章 第1幕「霧の向こう」の 曲（audio-c14a.js。新しい id だけ）
 overlayTracks(TRACKS, C14A_TRACKS);
+hideC14a(TRACKS, C14A_TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;

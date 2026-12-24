@@ -3,6 +3,7 @@
 //   ・卵の 絵は 歩くと ひびが 入る（eggStage。0〜4）。ようすは ことばで（あと 何歩 かは 数で 出さない）
 //   ・あたためる 卵は 3こ まで。ほかは 卵の 預かり所（ここで あたためる・預ける を えらぶ）
 //   サーバーの しくみは shared/world/eggs.js、きまりは shared/data/eggs.js
+import { byAt } from '../../shared/got-order.js';
 import { el, ListMenu, esc } from './dom.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
 import { hash2 } from '../../shared/rng.js';
@@ -81,7 +82,8 @@ export function eggCanvas(egg, scale = 3) {
 }
 
 // ───────────── メニューの「道具」の 行 ─────────────
-export function eggRows(c) {
+// 第141回: 入手順（新しい 卵が 上。old なら 古い 卵が 上。温め中と 預かり所は まぜて ならべる）
+export function eggRows(c, old = false) {
   ensureCss();
   const row = (egg, warm) => {
     const name = eggName(egg);
@@ -91,7 +93,8 @@ export function eggRows(c) {
       label: name, value: `egg:${egg.id}`, egg: egg.id,
     };
   };
-  return [...(Array.isArray(c?.eggs) ? c.eggs : []).map((e) => row(e, true)), ...(Array.isArray(c?.eggBox) ? c.eggBox : []).map((e) => row(e, false))];
+  const warm = Array.isArray(c?.eggs) ? c.eggs : [];
+  return byAt([...warm, ...(Array.isArray(c?.eggBox) ? c.eggBox : [])], old).map((e) => row(e, warm.includes(e)));
 }
 const findEgg = (game, id) => {
   const c = game.me || {};

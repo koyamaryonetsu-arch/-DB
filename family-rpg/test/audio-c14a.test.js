@@ -2,6 +2,7 @@
 //   曲が ある・id が 約束どおり・区切りの 長さ・ひとまわりの 秒・音の 高さ・強拍の ぶつかり・大きさの そろえ・名前（ネタバレなし）・
 //   わけあう日の うた（4つの 国の ふしが 1つに・1オクターブ・歌詞と 音の 数）・短い 形と にぎやかな 形が 同じ 歌・
 //   村の ワルツの 空いた 席・大倉は 上の 階ほど 笛が 近づく・ボスの 3つの ふしと 合図・曲の 切りかわりと もどり・今の 曲が かわって いない
+import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js'; // 第141回: 幕が 開くまで 一覧に 出ない
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { _TRACKS, TRACK_IDS, GameAudio } from '../public/js/client/audio.js';
@@ -105,7 +106,7 @@ test('第4部 F 第3章 第1幕: 約束の 6曲 ＋ うたの 短い 形・に�
     const tr = _TRACKS[id];
     assert.equal(tr.parts, C14A_TRACKS[id].parts, `${id}: 入って いる`);
     assert.ok(!(id in C13D_TRACKS), id);
-    assert.ok(tr.sections && tr.form && TRACK_IDS.includes(id), id);
+    assert.ok(tr.sections && tr.form && TRACK_IDS.includes(id) === PART4_C14A_OPEN, id); // 開くまで「音楽を聞く」に 数えない
     assert.ok(isPart4Track(id) && !isPart3Track(id), `${id}: 第4部の 曲`);
     const name = TRACK_NAMES[id];
     assert.ok(name, `${id}: 名前`);

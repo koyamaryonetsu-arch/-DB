@@ -2,6 +2,7 @@
 // group: [[モンスターID, 最小数, 最大数], ...]
 // フィールドでは 先頭の モンスターの すがたで うろうろしている（シンボルエンカウント）
 
+import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
 import { ENCOUNTERS_CH2, FIXED_CH2, ZONE_BG_CH2 } from './encounters-ch2.js';
 import { NIGHT_ENCOUNTERS, NIGHT_ZONE_BG, NIGHT_ZONES } from './night.js';
 import { ENCOUNTERS_CH3, FIXED_CH3, ZONE_BG_CH3 } from './encounters-ch3.js';
@@ -333,6 +334,7 @@ Object.assign(FIXED_ENCOUNTERS, FIXED_C14A);
 Object.assign(ZONE_BG, ZONE_BG_C14A);
 // 第140回 A班: 第4部 第3章 第1幕の おみやげ集めの 少し 強めの 魔物（encounters-c14a-gift.js）
 Object.assign(FIXED_ENCOUNTERS, FIXED_C14A_GIFT);
+hideC14a(ENCOUNTER_TABLES, ENCOUNTERS_C14A);
 
 // 第67回 B: モンスター闘技場の 王者（色ちがい）を とうろく（画面でも 名前と 絵が 引けるように。data/monarena.js）
 import './monarena.js';

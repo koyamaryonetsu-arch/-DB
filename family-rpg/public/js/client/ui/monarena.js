@@ -33,10 +33,15 @@ import { gearSync, gearItems, gearHint, gearAct, gearMon, gearTag } from './mona
 //   value が 'live' の ものが あれば「じゅんび中」の 行の かわりに 出る
 export const MONARENA_EXTRA = [];
 
+// .mona-mon .l … 顔は いつも 左（「貸し出し装備」の 札で 長い 行でも 折り返さない。第141回）
 const CSS = `
 .monarena-panel .ct-list .menu .item.mona-mon { min-height: 2.55em; padding-top: 0.12em; padding-bottom: 0.12em; }
 .monarena-panel .ct-list .menu .item .face { width: 2em; height: 2em; }
-.mona-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.monarena-panel .menu .item.mona-mon .l { display: flex; flex-wrap: nowrap; align-items: center; min-width: 0; flex: 1 1 auto; }
+.mona-t { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; line-height: 1.2; }
+.mona-t .nl { display: flex; align-items: center; min-width: 0; }
+.mona-t .nl .lv { flex: none; margin-left: 0.7em; }
+.mona-t .nl .mona-loan { flex: none; margin-left: 0.3em; }
 .mona-t .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mona-st { font-size: var(--fs-small); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mona-no { display: inline-block; min-width: 1.3em; color: var(--accent); font-weight: bold; }
@@ -119,7 +124,7 @@ const statLine = (m) => `HP${n0(m.hp)}　攻${n0(m.atk)}　守${n0(m.def)}　速
 
 // 一覧の 1行（名前・レベル・強さ）
 function monHtml(m, no = null) {
-  return `<span class="mona-t"><span class="nm">${no !== null ? `<span class="mona-no">${no}</span>` : ''}${esc(m.name)}<span class="muted small">　Lv${n0(m.level)}</span>${gearTag(m)}</span>`
+  return `<span class="mona-t"><span class="nl"><span class="nm">${no !== null ? `<span class="mona-no">${no}</span>` : ''}${esc(m.name)}</span><span class="muted small lv">Lv${n0(m.level)}</span>${gearTag(m)}</span>`
     + `<span class="mona-st">${esc(statLine(m))}</span></span>`;
 }
 

@@ -1,5 +1,6 @@
 // ゲーム ぜんたいの しんこう
 import { updateTreasureAsk } from './ui/treasure.js';
+import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
 import { applyHand } from './ui/hand.js';
 import { bindLayout } from './ui/layout.js';
 import { Input } from './input.js';
@@ -698,8 +699,8 @@ export class Game {
     // 第105回: 会話を 読んで いる・ほかの 人を 待って いる 間は コマンドの まどを 出さない（client/battle-talk.js）
     const lost = !!b && !b.ended && !b.destroyed && !this.battleClosing && !b.menu && !b.invite && !b.talkBusy?.() && b.readyQ.some((id) => {
       const a = b.c.get(id);
-      return a && a.alive && a.ready && !a.auto && !(a.status || []).some((x) => x === 'sleep' || x === 'paralyze' || x === 'okashi' || x === 'nobose' || x === 'kinoko');
-    });
+      return a && a.alive && a.ready && !a.auto && !stuckNow(b, a);
+    }) || (!!b && !b.destroyed && !this.battleClosing && !b.talkBusy?.() && turnLost(b));
     if (!lost) {
       this.cmdLostAt = 0;
       this.cmdRetried = false;
@@ -715,7 +716,7 @@ export class Game {
     } else if (t > 2500 && !this.cmdRetried) {
       this.cmdRetried = true;
       reportError(this, new Error('command window lost'), 'stuck:battlecmd');
-      b.nextCommand();
+      if (!recallTurns(b)) b.nextCommand();
     }
   }
 
