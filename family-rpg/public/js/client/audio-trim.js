@@ -156,6 +156,7 @@ export const TRACK_TRIM = {
   c16c_mofu: -1.6,
   c16d_forest: 0.4,
   c16d_hiemoe: -2.3,
+  c17_mid: -0.4,
   c17a: 0.2,
   c17b: -0.8,
   c7_temple: 0.6,

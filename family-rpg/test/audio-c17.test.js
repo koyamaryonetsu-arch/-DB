@@ -7,15 +7,15 @@ import * as AB from '../public/js/client/audio-c17ab.js';
 import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
 import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
 import { C15C_LINES } from '../public/js/client/audio-c15c.js';
-import { compileTrack, midiOf, MusicEngine, parseNotes } from '../public/js/client/music-engine.js';
+import { compileTrack, midiOf, MusicEngine, parseNotes, formOfPhase } from '../public/js/client/music-engine.js';
 import { TRACK_NAMES } from '../public/js/client/audio-names.js';
 import { TRACK_TRIM } from '../public/js/client/audio-trim.js';
 import { checkText, gameFiles } from '../tools/kanji-check.mjs';
-import { SceneAudio, land17Intensity, LAND17_TRACKS } from '../public/js/client/audio-scene.js';
+import { SceneAudio, land17Intensity, lord17Phase, LAND17_TRACKS } from '../public/js/client/audio-scene.js';
 
 const MUSIC = { ...AB.C17A_MUSIC, ...AB.C17B_MUSIC };
-const OPEN = { c17a: PART5_C17A_OPEN, c17b: PART5_C17B_OPEN };
-const RANGE = { c17a: [80, 88], c17b: [55, 65] }; // くり返しの ひとまわり（秒）
+const OPEN = { c17a: PART5_C17A_OPEN, c17b: PART5_C17B_OPEN, c17_mid: PART5_C17A_OPEN };
+const RANGE = { c17a: [80, 88], c17b: [55, 65], c17_mid: [42, 49] }; // くり返しの ひとまわり（秒）
 const IDS = Object.keys(OPEN);
 const secOf = (c, nm) => (c.segs[nm].steps * 60) / (c.segs[nm].bpm || c.bpm) / 4;
 const formSec = (c, form, from = 0) => form.slice(from).reduce((a, n) => a + secOf(c, n), 0);
@@ -144,6 +144,35 @@ test('第5部 第3章: 子守り歌は 船団の ふしと 同じ 形（短調 �
   const d = b.map((e, i) => (e.m === null ? 0 : e.m - b[0].m - (a[i].m - a[0].m)));
   assert.ok(d.every((x) => x >= 0 && x <= 1), `短い 3度・6度が 長く なるだけ: ${d}`); assert.ok(d.filter((x) => x === 1).length >= 5);
   const spd = (id) => _TRACKS[id].bpm; assert.ok(spd('c17b') < spd('c15c_boss') / 2, 'ずっと ゆっくり');
+});
+
+test('第5部 第3章: 主の 曲は 戦いの ようすで 形が かわる', () => {
+  const foe = (o) => [{ side: 'enemy', ...o }];
+  const P = AB.COUNT5_PHASES;
+  const T = [
+    ['c17_mid', { c17Kind: 'counter' }, [[{}, 0], [{ slip17: 2 }, P.slip], [{ slip17: 2, dizzy17: 1 }, P.dizzy], [{ dizzy17: 1, down17: 1 }, P.bow], [{ slip17: 0 }, 0]], ['A', 'slip', 'dizzy', 'bow']],
+  ];
+  for (const [id, base, cases, forms] of T) {
+    const c = compileTrack(_TRACKS[id]);
+    assert.deepEqual(forms.map((_, n) => formOfPhase(c, n).form[0]), forms, id);
+    for (const [o, want] of cases) assert.equal(lord17Phase(foe({ ...base, ...o }), id), want, `${id} ${JSON.stringify(o)}`);
+    assert.equal(lord17Phase(foe({ species: 'x' }), id), null); assert.equal(lord17Phase(foe(base), 'battle5'), null); assert.equal(lord17Phase([{ side: 'ally', ...base }], id), null);
+    const log = [], sa = new SceneAudio({ music: { id }, setPhase: (x) => log.push(x), setPinch() {}, setTimeOfDay() {}, playAmbience() {}, stopAmbience() {} }, { tracks: _TRACKS });
+    sa.battleStart();
+    const list = cases.slice(0, 4);
+    for (const [o] of list) sa.battleTick({ combatants: [{ side: 'ally', alive: true, hp: 9, maxHp: 9 }, { side: 'enemy', alive: true, boss: true, species: id, ...base, hp: 900, maxHp: 1000, ...o }], boss: true });
+    assert.deepEqual(log, list.map((x) => x[1]), id);
+    forms.forEach((_, phase) => assert.ok(longestRest(run(id, { phase }, 24), 2, 22) <= 0.8, `${id} だん ${phase}: とぎれない`));
+  }
+});
+
+test('第5部 第3章: 数え係 … ふしが 数を かぞえて、太鼓が たしかめる・ずれると 3拍と 5拍', () => {
+  assert.deepEqual(AB.C17AB_LINES.countA.slice(0, 4).map((b) => melOf(b).filter((e) => e.m !== null).length), [1, 2, 3, 4]);
+  const seg = compileTrack(_TRACKS.c17_mid).segs;
+  const hits = (nm, i, kind) => timeline(seg[nm].parts[i]).filter((e) => (kind ? e.drum === kind : e.m !== null)).map((e) => e.t);
+  assert.deepEqual([0, 1, 2, 3].map((b) => hits('A', 6, 'dk').filter((t) => t >= b * 16 && t < b * 16 + 16).length), [1, 2, 3, 4]);
+  assert.deepEqual(hits('slip', 5, 'dn'), [0, 12, 32, 44, 64, 76, 96, 108], '3拍・5拍');
+  assert.equal(seg.slip.steps % 16, 0);
 });
 
 test('第5部 第3章: 土地の 曲の 強さは イベントの 曲の 時も 送る', () => {

@@ -466,6 +466,14 @@ export function lord16Phase(enemies = [], track = '') {
   }
   return null;
 }
+// 第3章の 主（HP の だんは 使わない。戦いの pub だけを 見る）
+//   中ボスの 曲（c17_mid。c17Kind 'cleaner'・'counter'・'claw'）: たおれた down17 3 ／ 目が 回った・荷物が 落ちた（チャンス）dizzy17 2 ／ 数が ずれた slip17 1 ／ ふつう 0
+export function lord17Phase(enemies = [], track = '') {
+  const e = (enemies || []).find((x) => x && x.side !== 'ally' && x.c17Kind);
+  if (!e) return null;
+  if (track === 'c17_mid') return swarmFlag(e.down17) ? 3 : swarmFlag(e.dizzy17) ? 2 : swarmFlag(e.slip17) ? 1 : 0;
+  return null;
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -813,7 +821,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? lord16Phase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? lord16Phase(foes, this.audio.music?.id) ?? lord17Phase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));

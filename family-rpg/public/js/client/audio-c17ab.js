@@ -5,11 +5,14 @@
 //     はじめに 1回だけ、中からの 返事（へたな「ドン、ドコ、ドン」）→ 葉が 一斉に 鳴る
 // ・c17b … 子守り歌（ト長調 8分の6 72）。ふしは 船団の 曲 c15c_boss（CREW5_MOTIF）と 同じ 形・同じ きざみで、短調を 長調に、はやさを 半分より ゆっくりに した 物。
 //     船長が 毎晩 歌って いた うた。場面でも 家族への 文でも 言わない（後で 気づく 人だけ 気づく）。庭では みんなの 声が いっしょに 歌う
+// ・c17_mid … 第1〜3幕の 中ボス（ヘ長調 126）。まじめで、少し おかしい。ふしが 音の 数を かぞえる（1つ・2つ・3つ・4つ）と、太鼓が 同じ 数だけ たしかめる（COUNT5_PHASES）
+//     1 数が ずれた … 3拍・5拍・3拍・5拍に くずれる（2小節の 長さは 同じなので、もどる時は きれいに もどる）／ 2 目が 回った ／ 3 おじぎ
 import { C9A_TOOLS } from './audio-c9a.js';
 import { drone } from './audio-c15a.js';
 
-const { SHARP, bassLine, arp, drums, rest, bars, oldView } = C9A_TOOLS;
+const { SHARP, FLAT, bassLine, comp, arp, drums, rest, bars, oldView } = C9A_TOOLS;
 const S = { sp: SHARP };
+const F = { sp: FLAT };
 const R = 'r:16';
 
 // 風鈴: off 歩めから gap 歩ごとに 1つ鳴る（n 小節ぶんの 型。degs は 和音の 下から 何番目。3つに 1つは 少し 強い）
@@ -114,9 +117,66 @@ const c17b = {
   loopFrom: 0,
 };
 
-for (const tr of [c17a, c17b]) tr.ch = oldView(tr);
-export const C17AB_LINES = { leafA: LEAF_A, lullA: LULL_A };
+// ═════════════ c17_mid: まじめな 数え係（ヘ長調 126）═════════════
+export const COUNT5_PHASES = { count: 0, slip: 1, dizzy: 2, bow: 3 };
+const CT = {
+  A: ['F', 'F', 'Bb', 'C', 'F', 'Dm', 'Gm C', 'F'],
+  B: ['Dm', 'Am', 'Bb', 'F', 'Gm', 'C', 'F', 'C'],
+  dizzy: ['F', 'Dm', 'Bb', 'C', 'F', 'Dm', 'Gm', 'C'],
+  bow: ['F', 'C', 'Dm', 'Bb', 'F', 'C', 'F', 'F'],
+};
+// 1つ。2つ。3つ。4つ（ちゃんと かぞえられたので、得意そうに かけおりる）
+const COUNT_A = ['C6:4! r:12', 'A5:4! C6:4 r:8', 'Bb5:4! C6:4 D6:4 r:4', 'C6:4! D6:4 E6:4 G6:4', 'A6:2! G6:2 F6:2 E6:2 F6:4 C6:4', 'D6:2 C6:2 A5:2 C6:2 D6:4 F6:4', 'G6:4 Bb5:4 E6:4 C6:4', 'F6:4! C6:4 F5:4 r:4'];
+const CHECK = ['r:8 dk:4! r:4', 'r:8 dk:4! dk:4', 'r:12 dk:1! dk:1 dk:2', 'dk:4 dk:4 dk:4 dk:4']; // 太鼓が、同じ 数だけ たしかめる
+const COUNT_B = ['A5:3! A5:3 D6:2 F6:4 D6:4', 'E6:3 E6:3 C6:2 A5:8', 'D6:3 D6:3 F6:2 Bb5:4 D6:4', 'C6:4 A5:4 F5:4 r:4', 'G5:3! A5:3 Bb5:2 D6:4 G6:4', 'E6:4 C6:4 G5:8', 'A5:4 C6:4 F6:4 A6:4', 'G6:4 E6:4 C6:4 r:4'];
+// 数が 合わない: 2小節（32歩）を 3拍 ＋ 5拍 に 切る。ふし・低音・合いの手・太鼓が、みんな いっしょに ずれる
+const SLIP = [
+  'F5:4! G5:4 A5:4 F5:4! A5:4 C6:4 A5:4 r:4', 'G5:4! A5:4 Bb5:4 G5:4! Bb5:4 D6:4 Bb5:4 r:4',
+  'A5:4! Bb5:4 C6:4 A5:4! C6:4 E6:4 C6:4 r:4', 'Bb5:4! C6:4 D6:4 E6:3! E6:3 E6:3 G6:3 C6:4 r:4',
+];
+const slipBass = [['F2', 'C3'], ['G2', 'D3'], ['A2', 'E3'], ['C3', 'G3']].map(([a, b]) => `${a}:4! ${b}:4? ${b}:4? ${a}:4! ${b}:4? ${b}:4? ${b}:4? ${b}:4?`);
+const slipStab = [['A4', 'C5'], ['Bb4', 'D5'], ['C5', 'E5'], ['C5', 'E5']].map((v) => { const x = `[${v.join(' ')}]:2. r:2`; return `r:4 ${x} ${x} r:4 ${x} ${x} ${x} ${x}`; });
+const SLIP_DRUM = Array(4).fill('dn:4! dk:4? dk:4? dn:4! dk:4? dk:4? dk:4? dk:4?').join(' ');
+// ぐるぐる（3つずつ まわる ふしが、手びょうしに 合わない）
+const DIZZY = ['A5:3! C6:3 F6:3 C6:3 A5:2 C6:2', 'A5:3! D6:3 F6:3 D6:3 A5:2 D6:2', 'Bb5:3! D6:3 F6:3 D6:3 Bb5:2 D6:2', 'C6:3! E6:3 G6:3 E6:3 C6:2 E6:2', 'C6:3! F6:3 A6:3 F6:3 C6:2 F6:2', 'D6:3! F6:3 A6:3 F6:3 D6:2 A5:2', 'Bb5:3! D6:3 G6:3 D6:3 Bb5:2 D6:2', 'G6:4! E6:4 C6:4 r:4'];
+const BOW5 = ['C6:4! A5:4 F5:8', 'G5:4 C6:4 E6:8', 'D6:4 A5:4 F5:8', 'Bb5:4 D6:4 F6:8', 'A5:4! C6:4 F6:8', 'E6:4 D6:4 C6:4 G5:4', 'A5:4 G5:4 F5:8', 'r:4 C6:2 A5:2 F5:4 r:4'];
+const countSec = (prog, { brass, flute, bass = '1:4! 5:4? 1:4 5:4?', stab = 'r:2 x:2. r:2 x:2.? r:2 x:2. r:2 x:2.?', choir, big = 'dn:4! r:4 dn:4 r:4', check, last } = {}) => [
+  brass ? bars(brass) : rest(prog.length),
+  bassLine(prog, bass, { lo: 41, ...F }),
+  comp(prog, stab, { center: 65, ...F }),
+  flute ? bars(flute) : rest(prog.length),
+  choir ? drone(prog, 48, { ...F, mods: choir }) : rest(prog.length),
+  drums(prog.length, big, { last }),
+  check || rest(prog.length),
+];
+const c17Mid = {
+  bpm: 126, bar: 16, reverb: 0.28, fill: 0, night: {},
+  parts: [
+    { i: 'brass', v: 0.15, role: 'lead' },
+    { i: 'bass', v: 0.155, role: 'bass' },
+    { i: 'pluck', v: 0.12, role: 'harmony', minIntensity: 0, pan: 0.22 },
+    { i: 'wood_flute', v: 0.185, role: 'harmony', minIntensity: 0, pan: 0 },
+    { i: 'choir', v: 0.085, role: 'harmony', minIntensity: 0, pan: -0.12 },
+    { drums: true, v: 0.36, minIntensity: 0 },
+    { drums: true, v: 0.42, minIntensity: 0 }, // たしかめる 太鼓
+  ],
+  sections: {
+    A: countSec(CT.A, { brass: COUNT_A, check: [...CHECK, 'p:4 r:4 p:4 r:4', 'p:4 r:4 p:4 r:4', 'p:4 r:4 p:4 r:4', 'r:4 p:4 r:4 dk:4!'].join(' ') }),
+    B: countSec(CT.B, { flute: COUNT_B, bass: '1:3! 1:3 5:2 1:4 5:4', choir: '?', check: drums(8, 'r:4 dk:4? r:4 dk:2? dk:2?', { last: 'dk:4! dk:4 dk:4 dk:4!' }) }),
+    A2: countSec(CT.A, { brass: COUNT_A, bass: '1:2! 1:2 5:2 5:2 1:2 1:2 5:2 5:2', choir: '?', big: 'dn:4! dk:2? dk:2? dn:4 dk:4?', last: 'dn:4! r:4 dn:4! r:4', check: [...CHECK, ...Array(3).fill('p:4 p:4 p:4 p:4'), 'r:4 p:4 r:4 dk:4!'].join(' ') }),
+    slip: [bars(SLIP), bars(slipBass), bars(slipStab), rest(8), rest(8), SLIP_DRUM, rest(8)],
+    dizzy: countSec(CT.dizzy, { flute: DIZZY, bass: '1:4! 8:4 5:4 8:4', choir: '?', big: 'dn:3! dk:3 dk:2 dn:3 dk:3 dk:2', check: drums(8, 'r:4 p:4 r:4 p:4') }),
+    bow: countSec(CT.bow, { flute: BOW5, bass: '1:8 5:8', stab: 'r:4 x:4? r:4 x:4?', choir: '?', big: ['dn:4? r:12', R] }),
+  },
+  form: ['A', 'B', 'A2'],
+  loopFrom: 0,
+  phases: [{ transpose: 0, tempo: 1 }, { transpose: 0, tempo: 1, form: ['slip'], loopFrom: 0 }, { transpose: 0, tempo: 1.1, form: ['dizzy'], loopFrom: 0 }, { transpose: 0, tempo: 0.72, form: ['bow'], loopFrom: 0 }],
+  pinch: { n: 'F6:2 F#6:2 F6:2 C6:2 F6:2 F#6:2 F6:2 C6:2', i: 'chip_arp', v: 0.026 },
+};
+
+for (const tr of [c17a, c17b, c17Mid]) tr.ch = oldView(tr);
+export const C17AB_LINES = { leafA: LEAF_A, lullA: LULL_A, countA: COUNT_A, slip: SLIP };
 // 曲の id は 第5部 第3章の 約束の 名前（かえない）
-export const C17A_MUSIC = { c17a };
+export const C17A_MUSIC = { c17a, c17_mid: c17Mid };
 export const C17B_MUSIC = { c17b };
 export const C17AB_MUSIC_IDS = [...Object.keys(C17A_MUSIC), ...Object.keys(C17B_MUSIC)];
