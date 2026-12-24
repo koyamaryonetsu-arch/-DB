@@ -21,11 +21,13 @@ import { C15D_SHOP_ADD, C15D_FUN, C15D_MEMORY, C15D_SHOP_K, NIGHT_MANE, KING_SCA
 import { bareBacks, body15d, c15dAfter, c15dDamage, c15dEffect, c15dPlan, c15dPub, c15dTell, c15dTurnStart, jawNow } from '../public/js/shared/battle-c15d.js';
 import { ch9Party } from '../tools/sim-ch9.mjs';
 import { CH15_IDS, CH15_FLAGS, ch15Ready, ch15Run } from '../tools/sim-ch15.mjs';
-import { m11Def, m11Ids, M11_STAR } from '../public/js/client/render/skfx-m11.js';
+import { BUD, m11Def, m11Ids, M11_STAR } from '../public/js/client/render/skfx-m11.js';
 import { foeDef, skDef } from '../public/js/client/render/skfx-k2.js';
 import { PROPS } from '../public/js/client/render/skfx-k1-props.js';
+import { playK1 } from '../public/js/client/render/skfx-k1.js';
+import { Effects } from '../public/js/client/render/battlefx.js';
 import { BG } from '../public/js/client/render/skfx-k1-kit.js';
-import { C15D_BACK, C15D_RAISE, buddySay, c15dCmdItems, c15dMark, c15dPresent, refresh15d } from '../public/js/client/battle-c15d.js';
+import { C15D_BACK, C15D_RAISE, buddySay, c15dCmdItems, c15dMark, c15dPresent, pal, palRoars, refresh15d } from '../public/js/client/battle-c15d.js';
 import { monState } from '../public/js/client/battle-mon-state.js';
 import { fineOf } from '../public/js/client/render/mon-fine-cache.js';
 import { c8rCmdItems, c8rCmdPick } from '../public/js/client/battle-c8r.js';
@@ -197,4 +199,23 @@ test('負けた 時の ヒント・技の 絵（主役・小物・景色が そ�
   const src = readFileSync(new URL('../public/js/client/render/skfx-m11.js', import.meta.url), 'utf8');
   for (const [, n] of src.matchAll(/'(m1[01][a-z]+)'/g)) assert.ok(PROPS[n] || BG[n], n);
   for (const f of [...['monsters', 'abilities', 'encounters', 'companions', 'boss-hints', 'items'].map((k) => `shared/data/${k}-c15d.js`), 'shared/battle-c15d.js', 'client/battle-c15d.js', 'client/render/skfx-m11.js', 'client/render/skfx-m11-props.js']) { const res = checkFile(new URL(`../public/js/${f}`, import.meta.url).pathname); assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 3))}`); }
+});
+
+test('相棒は いつも 1ぴき: ほえて いる 間は 左下に かかない → おわったら すぐ 左下に 立つ（速い 表示・戻って きた 時も）', () => {
+  const x = { n: 0, getTransform: () => ({ a: 2, d: 2, e: 0, f: 0 }), save() {}, restore() {}, drawImage() { this.n++; } };
+  BUD.set('', { width: 100, height: 100 });
+  for (const tempo of [0.5, 1, 2]) for (const step of [16, 200]) {
+    const fx = new Effects(); fx.tempo = tempo;
+    const sc = { time: 5000, fx, c15dPal: null };
+    assert.ok(playK1(fx, m11Def('m15k_buddy'), { foe: true, user: C15D_KING, from: { x: 128, y: 100 }, foes: [], allies: [{ x: 128, y: 100 }], dmg: false, dur: 1500, tempo }));
+    assert.ok(palRoars(sc) && !pal(sc, x, 20, 100, 1) && x.n === 0, 'ほえて いる 間は かかない');
+    let t = 0;
+    while (palRoars(sc) && t < 9000) { fx.update(step); sc.time += step; t += step; const on = palRoars(sc); assert.equal(pal(sc, x, 20, 100, 1), !on, 'どちらか 1ぴき'); }
+    assert.ok(t < 9000 && x.n === 1, '終わった コマから 左下に 立つ'); x.n = 0;
+  }
+  // 画面を 閉じて もどった 時（技の 絵は ない）: 左から 歩いて きて 1ぴき
+  const back = { time: 100, fx: new Effects() };
+  pal(back, x, 20, 100, 1); back.time = 900; x.n = 0;
+  assert.ok(pal(back, x, 20, 100, 1) && x.n === 1);
+  BUD.delete('');
 });

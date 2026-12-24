@@ -6,7 +6,7 @@
 // ・ようすの 絵（c15d_king~open など）は battle-mon-state.js
 import { BACK, RAISE } from '../shared/data/abilities-c15d.js';
 import { P } from './render/skfx-k1-kit.js';
-import { buddyPic, KING_POSES } from './render/skfx-m11.js';
+import { buddyPic, setBudHome, KING_POSES } from './render/skfx-m11.js';
 import { warmArt } from './render/skfx-m10.js';
 import { F } from './render/mon-fine.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
@@ -49,14 +49,20 @@ function boxes(scene, on, backs) {
 // 画面の 左の はし（いまの 座標で）
 const leftEdge = (x) => { const m = x.getTransform?.(); return m?.a ? -m.e / m.a : 0; };
 const ease = (v) => 1 - (1 - Math.max(0, Math.min(1, v))) ** 3;
-// 相棒の 声の あと: 左の はしに 立つ（王と 向きあう 右むき）
-function pal(scene, x, py, h, base) {
-  const now = scene.time ?? 0, on = scene.c15dPal ||= { at: now }, u = ease((now - on.at - 900) / 600);
-  if (!(u > 0)) return;
-  const im = buddyPic('');
-  if (!im) return;
-  const H = Math.min(h * 0.56, 92), w = H * im.width / im.height, sy = 1 + Math.sin(now / 420) * 0.012;
-  x.save(); x.globalAlpha = base; x.drawImage(im, leftEdge(x) - w * 0.16 - w * (1 - u), py + h - H * sy + 4, w, H * sy); x.restore();
+// 前に 出て ほえて いる 大きい 相棒の 絵が、いま 出て いるか（技の 絵の ならびを 見る。速い 表示・オート・画面を 閉じて いた 間も 同じ 時計）
+export const palRoars = (scene) => (scene?.fx?.parts || []).some((p) => p.tag === 'buddyroar');
+// 相棒の 声の あと: 左の はしに 立つ（王と 向きあう 右むき）。いつも 1ぴき: ほえて いる 間は かかず、大きい 相棒が ここへ もどって きたら かわる。
+// 技の 絵が ない 時（とちゅうで もどって きた 時など）は、左から 歩いて くる
+export function pal(scene, x, py, h, base) {
+  const now = scene.time ?? 0, im = buddyPic('');
+  if (!im) return false;
+  const H = Math.min(h * 0.56, 92), w = H * im.width / im.height, cx = leftEdge(x) + w * 0.34, by = py + h + 4;
+  setBudHome(x, cx, by, H);
+  if (palRoars(scene)) { scene.c15dPal = { at: now, home: 1 }; return false; }
+  const on = scene.c15dPal ||= { at: now }, u = on.home ? 1 : ease((now - on.at) / 600), sy = 1 + Math.sin((now - on.at) / 420) * 0.012;
+  if (!(u > 0)) return false;
+  x.save(); x.globalAlpha = base; x.drawImage(im, cx - w / 2 - w * (1 - u), by - H * sy, w, H * sy); x.restore();
+  return true;
 }
 
 // ───────────── たたかいの え（battle-c9b.js の c9bDraw の さいご）─────────────

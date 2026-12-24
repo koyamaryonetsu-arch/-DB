@@ -22,7 +22,7 @@ const sand = (x, t, a0, n, y0, y1, dir = 1, col = '#ecd8ac', a = 0.65) => { for 
 const chips = (x, t, at, px, py, n = 10, col = '#fff6e4') => { const v = seg(t, at, at + 620); if (v > 0 && v < 1) for (let i = 0; i < n; i++) { const b = -PI * (0.1 + 0.8 * hash(i * 3)), r = v * (34 + hash(i) * 40); fill(x, `E${px + cos(b) * r} ${py + sin(b) * r * 0.8 + v * v * 46} ${2 + hash(i * 5) * 2.4} ${1.8 + hash(i * 7) * 2}`, col, 1 - v); } };
 const runner = (x, c, px, py, s, d, a, f = 0) => ART(x, c, 'c15d_raptor', 'm11kage', px, py, s, { a, sx: c.art10?.c15d_raptor === false ? d : -d, f }); // d 1 … 右へ（細かい 絵は 左むき・小物は 右むき）
 // 相棒の 絵（1回だけ かく）
-const BUD = new Map();
+export const BUD = new Map();
 export function buddyPic(word = '') {
   if (BUD.has(word)) return BUD.get(word);
   let im = null;
@@ -31,6 +31,10 @@ export function buddyPic(word = '') {
   return im;
 }
 const pal = (x, word, cx, by, h, o = {}) => { const im = buddyPic(word); x.save(); x.translate(cx, by); x.scale(o.sx ?? 1, o.sy ?? 1); x.globalAlpha = Math.max(0, Math.min(1, o.a ?? 1)); if (im) { const w = h * im.width / im.height; x.drawImage(im, -w / 2, -h, w, h); } else { x.scale(-1, 1); P(x, 'm11aibou', 0, -h * 0.45, h * 0.9, { a: o.a ?? 1 }); } x.restore(); };
+// 相棒が 立つ 所（左の はし。battle-c15d.js の pal が 毎コマ おく。画面の 点で おぼえる）。ほえ終わった 大きい 相棒は ここへ もどる ＝ いつも 1ぴき
+export const BUD_HOME = { x: null, y: 0, h: 0 };
+export function setBudHome(x, cx, by, h) { const m = x.getTransform?.(); if (m?.a) Object.assign(BUD_HOME, { x: m.a * cx + m.e, y: m.d * by + m.f, h: h * m.d }); }
+function budHome(x) { const m = x.getTransform?.(); return m?.a && BUD_HOME.x !== null ? { x: (BUD_HOME.x - m.e) / m.a, y: (BUD_HOME.y - m.f) / m.d, h: BUD_HOME.h / m.d } : { x: -8, y: 140, h: 60 }; }
 const footY = (c) => (c.foe ? c.C.y : c.A?.[0]?.y ?? 124); // 味方の 足もと
 const jaws = (x, cx, cy, s, k, a, r = 0) => { P(x, 'm11ue', cx, cy - s * 0.26 - k, s, { a, r }); P(x, 'm11shita', cx, cy + s * 0.2 + k, s * 0.94, { a, r: -r }); }; // k … 開き
 // 王の 顔を 大きく 写す: 姿の 絵（c15d_king・~open・~bone）の 口の まん中が (cx, cy) に 来る ように かく。W … 絵 ぜんぶの はば。使えない 時 false（正面の あごの 小物で 出す）
@@ -181,7 +185,7 @@ export const M11 = {
   // 相棒の 声: 前に 出る → 息を すう → 大きく ほえる
   m15k_buddy: ['buddyroar', 'gold', { bg: 'm11oku', h: 760, len: 1560 }, {
     u(x, t, c) { bg(x, t, c); const f = fin(t, c); rays(x, 100, 84, 170 * seg(t, c.hit, c.hit + 260), '#ffe08a', 0.5 * f, { r: t / 2600, n: 18 }); },
-    f(x, t, c) { const f = fin(t, c), u = easeOut(seg(t, 0, 380)), q = seg(t, 420, c.hit - 30), ho = t < 380 ? Math.abs(sin(t / 62)) * 5 : 0, R = t > c.hit - 30, sh = R && t < 1300 ? sin(t / 18) * 1.4 : 0, px = lerp(-50, 88, u) + sh; if (R) for (let i = 0; i < 7; i++) { const v = seg(t, c.hit + i * 80, c.hit + 620 + i * 80); if (v > 0 && v < 1) for (const r of [0, 8]) ring(x, px + 34, 84, 16 + v * 200 + r, i % 2 ? '#fff4c8' : '#ffb84a', (1 - v) * (r ? 0.5 : 1), { sy: 0.8 }); } if (q > 0 && !R) for (let i = 0; i < 10; i++) { const v = (t / 260 + hash(i)) % 1, a = -0.9 + hash(i * 3) * 1.8; line(x, `M${px + 34 + cos(a) * (70 - v * 50)} ${84 + sin(a) * (70 - v * 50)}L${px + 34 + cos(a) * (82 - v * 50)} ${84 + sin(a) * (82 - v * 50)}`, '#ffffff', 2.4, sin(v * PI) * 0.8); } const k = R ? 1.06 : 1 + q * 0.1; pal(x, R ? 'roar' : '', px, 138 - ho, 104, { a: f, sx: k, sy: R ? 1.02 : 1 + q * 0.04 }); if (R) for (let i = 0; i < 5; i++) { const v = seg(t, c.hit + 60 + i * 70, c.hit + 620 + i * 70), a = -0.7 + i * 0.35; if (v > 0 && v < 1) line(x, `M${px + 48 + cos(a) * (24 + v * 90)} ${82 + sin(a) * (24 + v * 90)}L${px + 48 + cos(a) * (50 + v * 110)} ${82 + sin(a) * (50 + v * 110)}`, '#fff8d8', 6, 1 - v); } },
+    f(x, t, c) { const f = fin(t, c), u = easeOut(seg(t, 0, 380)), q = seg(t, 420, c.hit - 30), ho = t < 380 ? Math.abs(sin(t / 62)) * 5 : 0, R = t > c.hit - 30, B = easeOut(seg(t, 1200, 1530)), sh = R && t < 1300 ? sin(t / 18) * 1.4 : 0, px = lerp(-50, 88, u) + sh; if (R) for (let i = 0; i < 7; i++) { const v = seg(t, c.hit + i * 80, c.hit + 620 + i * 80); if (v > 0 && v < 1) for (const r of [0, 8]) ring(x, px + 34, 84, 16 + v * 200 + r, i % 2 ? '#fff4c8' : '#ffb84a', (1 - v) * (r ? 0.5 : 1), { sy: 0.8 }); } if (q > 0 && !R) for (let i = 0; i < 10; i++) { const v = (t / 260 + hash(i)) % 1, a = -0.9 + hash(i * 3) * 1.8; line(x, `M${px + 34 + cos(a) * (70 - v * 50)} ${84 + sin(a) * (70 - v * 50)}L${px + 34 + cos(a) * (82 - v * 50)} ${84 + sin(a) * (82 - v * 50)}`, '#ffffff', 2.4, sin(v * PI) * 0.8); } const k = R ? 1.06 : 1 + q * 0.1; { const o = budHome(x), hop = B > 0 && B < 1 ? Math.abs(sin(t / 50)) * 3 : 0; pal(x, R && B <= 0 ? 'roar' : '', lerp(px, o.x, B), lerp(138, o.y, B) - ho - hop, lerp(104, o.h, B), { sx: lerp(k, 1, B), sy: lerp(R ? 1.02 : 1 + q * 0.04, 1, B) }); } if (R) for (let i = 0; i < 5; i++) { const v = seg(t, c.hit + 60 + i * 70, c.hit + 620 + i * 70), a = -0.7 + i * 0.35; if (v > 0 && v < 1) line(x, `M${px + 48 + cos(a) * (24 + v * 90)} ${82 + sin(a) * (24 + v * 90)}L${px + 48 + cos(a) * (50 + v * 110)} ${82 + sin(a) * (50 + v * 110)}`, '#fff8d8', 6, 1 - v); } },
   }],
   // 巣の ほうを 見る（しずかに）
   m15k_look: ['emptynest', 'blue', { bg: 'm11oku', h: 700, len: 1560 }, {
