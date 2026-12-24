@@ -8,6 +8,7 @@ import { C16B, C16B_NEED, C16B_MAP, C16B_BATTLE, C16B_TRACKS, C16B_ACT_TITLE } f
 import { C16B_MARK } from '../maps/c16b-names.js';
 import { FOOT_POS16B as F, RIVER_POS16B as R, HALL_POS16B as H } from '../maps/c16b-rows.js';
 import { MONSTERS } from './monsters.js';
+import { ITEMS } from './items.js';
 import { C16B_OBJ, objective16b, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
@@ -175,6 +176,12 @@ export function bothScene16(side) {
 // ───── あとの ひとこと ─────
 const LAMPER = (x) => (x.flag(C16B.act2) ? N('竜は水晶を一つずつともしていく。\n林はもう暗くない。') : N('竜がふるえながら\n胸の火に手を入れた。'));
 let step = 0;
+// お礼の 見た目の 品（品は 戦いの 係の 物。まだ ない 間は 何も 起きない）。話しかけた 人だけ・家族は それぞれ 1回
+export const gift16 = (flag, item, text) => ['call', async (run) => {
+  const me = run.init.char, parts = run.parts; if (!ITEMS[item] || me.flags[flag]) return;
+  run.parts = [run.init];
+  try { await run.runSteps([...N(text), ['item', item, 1]]); if (!run.aborted) me.flags[flag] = true; } finally { run.parts = parts; }
+}];
 export function c16bScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);
   return {
@@ -184,9 +191,9 @@ export function c16bScripts(open) {
     c16b_river_event: on((x) => (x.flag(C16B.lamp) && !x.flag(C16B_MARK.river) ? riverScene() : [])),
     c16b_cross_event: on((x) => (x.flag(C16B.ice) && !x.flag(C16B.cross) ? crossScene() : [])),
     c16b_boss_event: on((x) => (!x.flag(C16B.cross) || x.flag(C16B.act2) ? [] : x.flag(C16B_MARK.calm) ? calmScene(true) : [...seen(), ...bossScene(!x.c?.__c16bDoro)])),
-    c16b_x_lamper: on((x) => (!x.flag(C16B.lamp) ? [] : [...LAMPER(x), giveEmber(true)])),
-    c16b_x_kid: on((x) => (!x.flag(C16B.lamp) ? [] : x.flag(C16B.act2) ? [['sfx', 'fire'], ...N('ぼうっ！\n…まゆ毛がちょっとこげた。')] : [['sfx', 'click'], ...N(['ちょん。\nマッチの火が出た。', '子どもの竜は息をためている。\n…くしゃみだった。', '…ちょん。\nどうだ、という顔をしている。'][step++ % 3])])),
-    c16b_x_doro: on(() => N('ドロドンのこうらはつやつやだ。\nさっきから、ずっと足踏みしている。')),
+    c16b_x_lamper: on((x) => (!x.flag(C16B.lamp) ? [] : [...LAMPER(x), giveEmber(true), ...(x.flag(C16B.act2) ? [gift16(C16B_MARK.g1, 'c16bf_hanabi', '竜が、つのに服をかけてきた。\n雪と花火の、模様だ。')] : [])])),
+    c16b_x_kid: on((x) => (!x.flag(C16B.lamp) ? [] : x.flag(C16B.act2) ? [['sfx', 'fire'], ...N('ぼうっ！\n…まゆ毛がちょっとこげた。'), gift16(C16B_MARK.g2, 'c16bf_match', '子どもの竜が、何かくれた。\n昔の自分くらいの、小さな火だ。')] : [['sfx', 'click'], ...N(['ちょん。\nマッチの火が出た。', '子どもの竜は息をためている。\n…くしゃみだった。', '…ちょん。\nどうだ、という顔をしている。'][step++ % 3])])),
+    c16b_x_doro: on(() => [...N('ドロドンのこうらはつやつやだ。\nさっきから、ずっと足踏みしている。'), gift16(C16B_MARK.g3, 'c16bf_koura', 'ドロドンが、すごい速さで来て、\nすごい速さで、何か置いていった。')]),
     c16b_x_bath: () => [], // 谷の 湯に ならんで つかる 竜たち（両方の 山の あと。せりふなし）
     c16b_x_root: on(() => [...N('穴の底から風が吹き上がる。\n赤い光が遠くでゆれた。'), ...S(NO, C16B_WAIT)]),
   };

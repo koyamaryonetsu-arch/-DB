@@ -12,9 +12,13 @@ import { C16C_MARK, C16C_LAMPS } from '../public/js/shared/maps/c16c-names.js';
 import { FOOT_POS16B as F, RIVERS16B, HALL_POS16B as H, RIVER_POS16B as R } from '../public/js/shared/maps/c16b-rows.js';
 import { FOOT_POS16C as G, LAMPS16C, CAVE_POS16C as V, HALL_POS16C as I } from '../public/js/shared/maps/c16c-rows.js';
 import { C16B_OBJ, C16C_OBJ, objective16b, objective16c } from '../public/js/shared/data/c16bc-objective.js';
+import { ITEMS } from '../public/js/shared/data/items.js';
+import { itemCount } from '../public/js/shared/stats.js';
 import { inHand16, onTable16 } from '../public/js/shared/world/pass16.js';
 
 for (const id of [C16B_BATTLE.dorodon, C16C_BATTLE.mofu]) FIXED_ENCOUNTERS[id] ||= { group: [['pururin', 1]], canFlee: false };
+for (const id of ['c16bf_hanabi', 'c16bf_match', 'c16bf_koura', 'c16cf_kasa', 'c16cf_sori', 'c16cf_kigurumi']) ITEMS[id] ||= { ...ITEMS.star_shard, id, name: 'ためしの品' }; // 品は 戦いの 係の 物
+const gifts = (c, ...ids) => assert.deepEqual(ids.map((id) => itemCount(c, id)), ids.map(() => 1));
 const scene = (w, c, id) => w.qvScenes?.get(`${c.id}:${id}`), sec = (w, t0) => Math.round((w.now() - t0) / 1000);
 export async function person(world, name, flags = []) { const P = await player15(world, name, 'c15_act2', [...C15D_LINE, C16B_NEED, ...flags]); P.bot.s.repelUntil = world.now() + 1e9; return P.bot; }
 const all = async (bots, map, x, y) => { for (const [i, b] of bots.entries()) await place(b, map, x + (i % 2), y, 'up', { bots: bots.filter((q) => q !== b) }); };
@@ -95,8 +99,8 @@ export async function iceRest(bots, o = {}) {
 }
 const say = (o) => console.log(JSON.stringify({ ok: true, ...o }));
 async function main(mode) {
-  if (mode === 'fire') { const world = fixedWorld(15710), b = await person(world, 'ソラ'), wait = await fireTop([b]), rivers = await fireRest([b]); assert.equal(b.s.char.objective, C16B_OBJ_NEXT()); for (const id of ['c16b_lamper', 'c16b_kid']) await talkTo(b, C16B_MAP.foot, id, 0); assert.equal(inHand16(world, b.s)?.k, 'ember', 'あとからも もらえる'); await talkTo(b, C16B_MAP.hall, 'c16b_doro', 0); say({ wait, rivers }); }
-  if (mode === 'ice') { const world = fixedWorld(15711), b = await person(world, 'ソラ'), wait = await iceTop([b]), r = await iceRest([b]); await talkTo(b, C16C_MAP.foot, 'c16c_kid', 0); await examine(b, G.kiln.x, G.kiln.y); await quiet(world, [b]); for (const i of [0, 1, 2]) await use(b, C16C_MAP.cave, V.walls[i], [b]); await talkTo(b, C16C_MAP.hall, 'c16c_mofu_npc', 0); say({ wait, r }); }
+  if (mode === 'fire') { const world = fixedWorld(15710), b = await person(world, 'ソラ'), wait = await fireTop([b]), rivers = await fireRest([b]); assert.equal(b.s.char.objective, C16B_OBJ_NEXT()); for (const id of ['c16b_lamper', 'c16b_kid']) await talkTo(b, C16B_MAP.foot, id, 0); assert.equal(inHand16(world, b.s)?.k, 'ember', 'あとからも もらえる'); for (let i = 0; i < 2; i++) await talkTo(b, C16B_MAP.hall, 'c16b_doro', 0); await talkTo(b, C16B_MAP.foot, 'c16b_kid', 0); gifts(b.s.char, 'c16bf_hanabi', 'c16bf_match', 'c16bf_koura'); say({ wait, rivers }); }
+  if (mode === 'ice') { const world = fixedWorld(15711), b = await person(world, 'ソラ'), wait = await iceTop([b]), r = await iceRest([b]); await talkTo(b, C16C_MAP.foot, 'c16c_kid', 0); await examine(b, G.kiln.x, G.kiln.y); await quiet(world, [b]); for (const i of [0, 1, 2]) await use(b, C16C_MAP.cave, V.walls[i], [b]); for (let i = 0; i < 2; i++) await talkTo(b, C16C_MAP.hall, 'c16c_mofu_npc', 0); await talkTo(b, C16C_MAP.foot, 'c16c_wool0', 0); gifts(b.s.char, 'c16cf_kasa', 'c16cf_sori', 'c16cf_kigurumi'); say({ wait, r }); }
   if (mode === 'split') {
     // 家族が 2つの 山に 分かれる（べつべつの パーティー）: 片方が 置いた 物が、もう片方に 出る。待たない
     const world = fixedWorld(15712), a = await person(world, 'ソラ'), b = await person(world, 'ママ'), bots = [a, b];

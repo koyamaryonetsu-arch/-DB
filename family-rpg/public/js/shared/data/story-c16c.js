@@ -11,7 +11,7 @@ import { MONSTERS } from './monsters.js';
 import { C16C_OBJ, objective16c, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
-import { C16_CHAPTER, C16B_WAIT, bothScene16 } from './story-c16b.js';
+import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16 } from './story-c16b.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -202,13 +202,13 @@ export function c16cScripts(open) {
     c16c_wool_event: on((x) => (x.flag(C16C.start) && !x.flag(C16C.wool) ? woolScene() : [])),
     c16c_crack_event: on((x) => (x.flag(C16C.slope) && !x.flag(C16C.cave) ? crackScene() : [])),
     c16c_boss_event: on((x) => (!x.flag(C16C.cave) || x.flag(C16C.act3) ? [] : x.flag(C16C_MARK.calm) ? calmScene(true) : [...seen(), ...bossScene(!x.c?.__c16cMofu)])),
-    c16c_x_wool: on((x) => (x.flag(C16C.act3) ? N('毛がすっきり三まいになった。\n…それでも、三まい。') : N('はあ、はあ。\n雪の上で、とけたように伸びている。'))),
-    c16c_x_kid: on((x) => (x.flag(C16C.act3) ? N('子どもの竜が、かまどに座っている。\n…ただ、好きらしい。') : N(['子どもの竜が、かまどを指した。\n雪をつめて、ふたをして、座る！', '早く早く、としっぽが鳴っている。'][step++ % 2]))),
+    c16c_x_wool: on((x) => (x.flag(C16C.act3) ? [...N('毛がすっきり三まいになった。\n…それでも、三まい。'), gift16(C16C_MARK.g1, 'c16cf_kasa', '毛の中から、ぼうしが出てきた。\n…ずっと、なくしていたらしい。')] : N('はあ、はあ。\n雪の上で、とけたように伸びている。'))),
+    c16c_x_kid: on((x) => (x.flag(C16C.act3) ? [...N('子どもの竜が、かまどに座っている。\n…ただ、好きらしい。'), gift16(C16C_MARK.g2, 'c16cf_sori', '子どもの竜が、そりを引いてきた。\n「乗せて」ではなく、くれるらしい。')] : N(['子どもの竜が、かまどを指した。\n雪をつめて、ふたをして、座る！', '早く早く、としっぽが鳴っている。'][step++ % 2]))),
     c16c_x_kiln: on((x) => (!x.flag(C16C.wool) ? [] : [['choice', '雪をつめて、ふたをして、座る？', ['座る', 'やめておく'], [[...kilnPop(), ...N('ぽんっ！'), giveIce(true)], []]]])),
     c16c_x_door: on((x) => (x.flag(C16C.door) ? [] : N('厚い厚い氷の戸だ。\nとなりに、消えた灯りがある。'))),
     c16c_x_word1: on((x) => WORDS[0](x)), c16c_x_word2: on((x) => WORDS[1](x)), c16c_x_word3: on((x) => WORDS[2](x)), c16c_x_word4: on((x) => WORDS[3](x)),
     c16c_x_fossil: on(() => N('氷の中で大きな魚がねむっている。\n…いびきの、あぶくが見えた。')),
-    c16c_x_mofu: on(() => N(['大王は、来た人の顔を\n順番に、じっくり見ている。', '大王が、ぺこりとおじぎをした。\n今日は、ちゃんとこっちを向いて。'][step++ % 2])),
+    c16c_x_mofu: on(() => [...N(['大王は、来た人の顔を\n順番に、じっくり見ている。', '大王が、ぺこりとおじぎをした。\n今日は、ちゃんとこっちを向いて。'][step++ % 2]), gift16(C16C_MARK.g3, 'c16cf_kigurumi', '大王の、抜けた毛で作った服だ。\n着ると、みんな、群れの一ぴきだ。')]),
     c16c_x_root: on(() => [...N('穴の底から、冷たい風が来る。\n青い光が、遠くでゆれた。'), ...S(NO, C16B_WAIT)]),
   };
 }
