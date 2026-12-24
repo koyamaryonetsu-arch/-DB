@@ -7,8 +7,9 @@ import { M6 } from './mon-fine-kit.js';
 const so = (r, l) => M6(r, l, [-0.48, -0.16, 0.18, 0.54, 0.88]), TAU = Math.PI * 2;
 export const MET = so(['#6c7c68', '#8a9a80', '#acb89a', '#ced4b4', '#eeeed2', '#ffffff'], '#364438'), LIMB = so(['#4c5a4e', '#64745f', '#839278', '#a6b294', '#ccd4b4', '#f0f0d8'], '#2a362e'), MOS = so(['#4c7c44', '#689c4c', '#8cbc5c', '#b4d878', '#dcf4a4', '#fcffdc'], '#30543c'), PANE = so(['#26342f', '#2e3e38', '#384a42', '#465a50', '#5e7466', '#8aa090'], '#1a2420');
 const UMB = so(['#4a7c58', '#649c68', '#88bc7c', '#b0d898', '#d8f0bc', '#fcffe8'], '#2c5040'), LEAFM = so(['#4c7468', '#66907e', '#88b498', '#b0d6b4', '#dcf4d4', '#ffffff'], '#30504c'), PET = so(['#e8d8c0', '#f4e8d4', '#fffaf0', '#ffffff', '#ffffff', '#ffffff'], '#8c7058');
+export { so, LEAFM, PET };
 export const box = (w, y0, y1, c = 1.6) => [[-w + c, y1], [-w, y1 - c], [-w, y0 + c], [-w + c, y0], [w - c, y0], [w, y0 + c], [w, y1 - c], [w - c, y1]];
-const riv = (K, x, y) => { K.dot(x + 0.25, y + 0.3, 0.62, 0.62, '#5a6856'); K.dot(x, y, 0.5, 0.5, '#fbfbe4'); };
+export const riv = (K, x, y) => { K.dot(x + 0.25, y + 0.3, 0.62, 0.62, '#5a6856'); K.dot(x, y, 0.5, 0.5, '#fbfbe4'); };
 // 目: だいだい色の 灯り。open 1 … あく・0 … 閉じる（やさしい 弓）
 const eye = (K, x, y, open, s = 1) => { if (!open) { K.ink([[x - 1.7 * s, y + 0.2], [x, y + 1.2], [x + 1.7 * s, y + 0.2]], 3, '#e8a868', 4); return; } K.glow(x, y, 3.4, 3.6, '#ff9c40', 0.5); K.dot(x, y, 1.45 * s, 2, '#ffac4c'); K.dot(x, y + 0.2, 1 * s, 1.5, '#ffdc90'); K.dot(x - 0.4 * s, y - 0.8, 0.5 * s, 0.6, '#ffffff'); };
 export const moss = (K, l, ol = 'line') => { K.part({ cast: false, ol }); for (const [x, y, r, q = 0.62] of l) K.cv.ell(...K.F([x, y]), r * K.s, r * q * K.s, MOS, { bulge: 0.8 }); };
@@ -42,7 +43,7 @@ function stand(K, v, f, o = {}) {
   if (o.back) o.back(y); const far = v !== 's'; if (far && !o.noL) arm(K, [-w, y - 9], [-w - 2.6, y - 6.4 + s], [-w - 2, y - 2.6 + s]); if (far && !o.noR) arm(K, [w, y - 9], [w + 2.6, y - 6.4 - s], [w + 2, y - 2.6 - s]);
   body(K, v, { y, sw: (l - r) * 0.06, ...o }); if (!far && !o.noL) arm(K, [2, y - 7.6], [2.6 + s, y - 4.6], [1.6 + s * 1.6, y - 1.6]); if (o.front) o.front(y);
 }
-const fold = (K, x, y) => { const id = K.poly([[x - 8, y], [x - 8.6, y - 2.6], [x - 7, y - 5.4], [x + 7, y - 5.4], [x + 8.6, y - 2.6], [x + 8, y]], MOS, {}, 3); K.crease([[x - 8, y - 3.4], [x + 8, y - 3.4]], 0.7, -0.5, [id]); K.crease([[x - 8, y - 2.8], [x + 8, y - 2.8]], 0.5, 0.3, [id]); for (const [a, b] of [[-5, -4.3], [0, -4.6], [5, -4], [-3, -1.4], [3, -1.6]]) K.dot(x + a, y + b, 0.5, 0.42, '#fbffd4'); };
+export const fold = (K, x, y) => { const id = K.poly([[x - 8, y], [x - 8.6, y - 2.6], [x - 7, y - 5.4], [x + 7, y - 5.4], [x + 8.6, y - 2.6], [x + 8, y]], MOS, {}, 3); K.crease([[x - 8, y - 3.4], [x + 8, y - 3.4]], 0.7, -0.5, [id]); K.crease([[x - 8, y - 2.8], [x + 8, y - 2.8]], 0.5, 0.3, [id]); for (const [a, b] of [[-5, -4.3], [0, -4.6], [5, -4], [-3, -1.4], [3, -1.6]]) K.dot(x + a, y + b, 0.5, 0.42, '#fbffd4'); };
 const P = {
   '': [[36, 34], (K, v, f) => stand(K, v, f)],
   // 手を 上げる: 前・後ろは 絵の 右の 手、よこは 前の 手。ゆっくり ゆれる
@@ -61,10 +62,11 @@ const P = {
   // ねむる: 目の 灯りが 消えて、首を かたむける。息で ゆっくり 上下
   _sleep: [[40, 34], (K, v, f) => { const q = f % 2 ? 0.7 : 0; arm(K, [-10, -8 + q], [-12.6, -4.6], [-10.6, -0.8]); arm(K, [10, -8 + q], [13, -5], [12, -1]); body(K, v, { y: -0.6, sq: q, open: 0, tilt: -0.09, sw: -0.12 }); for (const d of [-1, 1]) { const T = K.sub(d * 5.6, 1.4); T.poly(box(3.6, -5, 0, 1), LIMB, {}, 2); T.poly(box(2.4, -4, -1, 0.8), MET, { ol: 'soft', cast: false }, 2); } }],
   // こけの 毛布を かけて もらって ねむる
-  _tuck: [[44, 34], (K, v, f) => { const q = f % 2 ? 0.7 : 0; body(K, 'f', { y: -0.6, sq: q, open: 0, tilt: -0.07, sw: -0.12 }); const id = K.poly([[-15, 2], [-14.6, -3], [-11.4, -7.6 + q], [0, -9 + q], [11.4, -7.6 + q], [14.6, -3], [15, 2], [8, 2.8], [0, 2.2], [-8, 2.8]], MOS, { sph: [-4, -4, 20, 12] }, 4); K.crease([[-11, -5.4 + q], [0, -6.6 + q], [11, -5.4 + q]], 0.7, -0.36, [id]); for (const [x, y, r] of [[-8, -7.6, 3], [-2.6, -8.6, 3.2], [3, -8.5, 3.2], [8.4, -7.4, 3]]) K.ball(x, y + q, r, 1.9, MOS, { cast: false }); for (const [x, y] of [[-9, -2], [-3, -4], [4, -1.6], [9, -3.4], [0, 0.4]]) { K.dot(x, y + q * 0.5, 0.6, 0.5, '#fbffd4'); } for (const x of [-10, -4, 3, 9]) K.crease([[x, -4 + q], [x + 0.8, 1.6]], 0.6, -0.2, [id]); }],
+  _tuck: [[44, 34], (K, v, f) => { const q = f % 2 ? 0.7 : 0; body(K, 'f', { y: -0.6, sq: q, open: 0, tilt: -0.07, sw: -0.12 }); K = K.sub(0, 1.2); const id = K.poly([[-15, 1], [-14.6, -3], [-11.4, -7.6 + q], [0, -9 + q], [11.4, -7.6 + q], [14.6, -3], [15, 1], [8, 1.8], [0, 1.2], [-8, 1.8]], MOS, { sph: [-4, -4, 20, 12] }, 4); K.crease([[-11, -5.4 + q], [0, -6.6 + q], [11, -5.4 + q]], 0.7, -0.36, [id]); for (const [x, y, r] of [[-8, -7.6, 3], [-2.6, -8.6, 3.2], [3, -8.5, 3.2], [8.4, -7.4, 3]]) K.ball(x, y + q, r, 1.9, MOS, { cast: false }); for (const [x, y] of [[-9, -2], [-3, -4], [4, -1.6], [9, -3.4], [0, 0.4]]) { K.dot(x, y + q * 0.5, 0.6, 0.5, '#fbffd4'); } for (const x of [-10, -4, 3, 9]) K.crease([[x, -4 + q], [x + 0.8, 0.8]], 0.6, -0.2, [id]); }],
 };
+const SITS = new Set(['_sit', '_sleep', '_tuck']); // 足や 毛布が 前に 出る ぶん、上に おく
 export function paintC17aSpecial(kind, dir, f0 = 0) {
   if (kind === 'c17x_umb') return { done: renderNpc([56, 32], 2, (cv, F) => { const K = kit(cv, F).sub(0, -1, 0, 2), T = K.sub(0, 0, 0.1); stem(T, [1, 0], [2.4, -15]); umb(T.sub(0.6, -14)); }) };
   if (!kind.startsWith('c17x_keeper')) return null; const p = P[kind.slice(11)]; if (!p) return null;
-  const v = V(dir), d = renderNpc(p[0], 2, (cv, F) => p[1](kit(cv, F).sub(0, -1.4, 0, 2), v, ((f0 % 4) + 4) % 4)); return { done: v === 's' && dir === 'right' ? d.flipX() : d };
+  const v = V(dir), d = renderNpc(p[0], 2, (cv, F) => p[1](kit(cv, F).sub(0, SITS.has(kind.slice(11)) ? -4.4 : -1.4, 0, 2), v, ((f0 % 4) + 4) % 4)); return { done: v === 's' && dir === 'right' ? d.flipX() : d };
 }
