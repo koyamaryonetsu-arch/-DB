@@ -132,6 +132,7 @@ export function folk(cv, B, H, dir, f, mood, o, bust) {
   if (o.cape && back) { // 裏返しの マント: ぬい目と しるしの 布が 外に 見える
     const id = K.poly([[-6, y(-25)], [-9.4, -14], [-11.6 + w, -1.4, 1], [11.6 + w, -1.4, 1], [9.4, -14], [6, y(-25)]], ram(o.cape)); for (const [p, r] of [[[-9.4, -5], [9.6, -5]], [[-5, -22], [-8.6, -5]], [[5, -22], [8.8, -5]]]) for (let i = 0; i < 7; i++) { const q = (u) => B([p[0] + (r[0] - p[0]) * u, p[1] + (r[1] - p[1]) * u]); cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke([q((i + 0.3) / 7), q((i + 0.8) / 7)], 0.4 * B.s, ram('#8a6a3a')); } K.slab([[-1.8, -20], [1.8, -20], [1.8, -16.4], [-1.8, -16.4]], WHITE, { r: 0.3 }); }
   if (o.cape && !back) { const k = side ? 0.8 : 1; K.limb(curve([[-5 * k, y(-24.4)], [0, y(-22.6)], [5 * k, y(-24.4)]], 4), 1.3, ram(o.cape)); K.slab([[5.4 * k, y(-23.8)], [8 * k, y(-23.2)], [7.6 * k, y(-20)], [5 * k, y(-20.6)]], WHITE, { r: 0.3 }); }
+  o.deco?.(cv, K, side, back, w, bust); // 服の 上の かざり（第150回: 恐竜の 足の 靴 など）
   head(cv, H, dir, f, mood, o);
   // まえの 手
   if (!back) {
@@ -293,3 +294,4 @@ export function paintC14bSpecial(kind, dir, f) {
 }
 export const C14B_SPECIALS = [...Object.keys(STALK_ACTOR), ...Object.keys(WHO).flatMap((id) => C14A_MOODS.flatMap((m) => [m ? `${id}_${m}` : id, m ? `${id}_face_${m}` : `${id}_face`]))];
 void [thicken];
+export { folkArt, HAT }; // 第5部の 人（c15a-npc-art.js）も おなじ 作り方
