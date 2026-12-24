@@ -10,7 +10,7 @@ const PART2_PREFIX = ['overworld_past', 'toki_shrine', 'toki_ruin', 'hoshimichi'
 PART2_PREFIX.push('c8r_');
 
 export function isPart2Map(mapId, map = null) {
-  if (isPart3Map(mapId, map) || isPart4Map(mapId, map)) return false;
+  if (isPart3Map(mapId, map) || isPart4Map(mapId, map) || isPart5Map(mapId, map)) return false;
   if (map && typeof map.past === 'boolean') return true;
   const id = String(mapId || map?.id || '');
   return PART2_PREFIX.some((p) => id.startsWith(p));
@@ -33,6 +33,8 @@ export const PART3_BATTLE = 'battle3';
 //   F班は client/audio-c12a.js の C12A_TRACKS を client/audio.js の さいご〈overlayTracks(TRACKS, C11D_TRACKS) の あと〉で まぜる）。
 //   今は 第4部の マップが ない ので、鳴り方は かわらない
 export const PART4_PREFIX = ['c12', 'c13', 'c14'];
+// 第150回: 第5部（c15）の 場所。ふつうの 戦いの 曲・夜の 鳴り方は 第4部と 同じ
+export const isPart5Map = (mapId, map = null) => String(mapId || map?.id || '').startsWith('c15');
 export function isPart4Map(mapId, map = null) {
   const id = String(mapId || map?.id || '');
   return PART4_PREFIX.some((p) => id.startsWith(p));
@@ -62,7 +64,7 @@ export function battleBgm({ snapBgm = null, boss = false, story = false, mapId =
   if (!snapBgm && boss) return 'boss';
   if (isStrongBattle({ mapId, boss, story, enemies, monsters }) && has('battle_strong')) return 'battle_strong';
   // 第4部（第120回 Z班。曲が できるまでは battle。第3部の battle3 には しない）
-  if (isPart4Map(mapId, map)) return has(PART4_BATTLE) ? PART4_BATTLE : 'battle';
+  if (isPart4Map(mapId, map) || isPart5Map(mapId, map)) return has(PART4_BATTLE) ? PART4_BATTLE : 'battle';
   // 第3部（曲が できるまでは battle。第2部の battle2 には しない）
   if (isPart3Map(mapId, map)) return has(PART3_BATTLE) ? PART3_BATTLE : 'battle';
   if (isPart2Map(mapId, map) && has('battle2')) return 'battle2';

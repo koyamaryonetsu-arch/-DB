@@ -3,6 +3,10 @@
 // クライアントとは メッセージ（JSON）で やりとりする。
 // つなぎかたは なんでも よい（WebSocket でも ブラウザ内の ちょくせつ呼び出しでも）。
 import { dishMessage } from './dish.js'; // 第147回: わが家の一品
+// 第150回: 名前をつける（家族が つけた 場所の 名前・相棒の 名前。world/land.js）と、第5部の 相棒・首長の 足（world/c15a-steps.js）
+import { loadLand, landOf, landMsg, mergeLandInto } from './land.js';
+import { fillLand } from '../land-names.js';
+import { buddyAt, buddyNear, tickC15a } from './c15a-steps.js';
 import { vehicleSnap } from './vehicles.js';
 import { makeRng } from '../rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
@@ -142,6 +146,7 @@ export class GameWorld {
     const up = upgradeSave(opts.data || this.storage?.load?.() || {});
     this.data = up.data;
     this.saveUpgradedFrom = up.from;
+    loadLand(this); // 第150回: 家族が つけた 名前
     this.sessions = new Map();
     this.parties = new Map();
     this.battles = new Map();
@@ -208,6 +213,7 @@ export class GameWorld {
     s.invitedBy = null;
     battleLeave(this, s);
     resultDone(this, s); // 第61回: けっかを 読んでいる 時に 切れた リーダー → 仲間の まども とじる
+    for (const run of [...this.runs.values()]) run.turnGone(s); // 名前を つけて いる とちゅうで 切れた → 台本を 始めた 人が かわりに
     const p = partyOf(this, s);
     if (p && p.members.length > 1) {
       this.broadcastToParty(p, { t: 'toast', text: `${s.char.name}の通信がとぎれた…\nもどってくるまでオートで戦うよ` });
@@ -238,7 +244,7 @@ export class GameWorld {
     const p = partyOf(this, s);
     this.send(s, {
       t: 'enter', sid: s.id, char: s.char, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
-      party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(),
+      party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), ...(freed ? { freed: true } : { resumed: true, rescued: true }), inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
     const ctx = s.battleId && this.battles.get(s.battleId);
@@ -298,7 +304,7 @@ export class GameWorld {
     const p = partyOf(this, t);
     this.send(t, {
       t: 'enter', sid: t.id, char: t.char, map: t.map, x: t.x, y: t.y, dir: t.dir, posSeq: t.posSeq,
-      party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(),
+      party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(t.char), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(t), resumed: true, inScript: !!(t.runId && this.runs.get(t.runId)), fly: !!t.flying,
     });
     if (ctx && !ctx.battle.over) {
@@ -322,6 +328,7 @@ export class GameWorld {
     resultDone(this, s);
     for (const run of this.runs.values()) {
       if (run.init.id === s.id) run.abort();
+      else run.turnGone(s);
     }
     if (s.char) {
       if (!s.busy || s.busy === 'battle') s.char.pos = posOf(s);
@@ -439,7 +446,7 @@ export class GameWorld {
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
       t: 'welcome', v: PROTOCOL_VERSION, offline: this.offline, family: this.familyName,
-      chars: this.charList(), board: this.data.board || [], serverTime: this.now(),
+      chars: this.charList(), board: this.data.board || [], serverTime: this.now(), ...landMsg(this),
     });
   }
 
@@ -447,7 +454,7 @@ export class GameWorld {
   charList() {
     return Object.values(this.data.characters)
       .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
-      .map((c) => ({ id: c.id, name: c.name, job: c.job, level: c.level, look: c.look, equip: c.equip, lookEquip: c.lookEquip, objective: c.objective, ...(c.dish ? { dish: c.dish } : {}) }));
+      .map((c) => ({ id: c.id, name: c.name, job: c.job, level: c.level, look: c.look, equip: c.equip, lookEquip: c.lookEquip, objective: fillLand(c.objective, landOf(this)), ...(c.dish ? { dish: c.dish } : {}) }));
   }
 
   onCreateChar(s, msg) {
@@ -475,7 +482,7 @@ export class GameWorld {
     for (const x of this.sessions.values()) {
       if (x.inWorld && x.charId === c.id && !x.busy) c.pos = posOf(x);
     }
-    this.send(s, { t: 'exportCode', ok: true, id: c.id, name: c.name, code: exportCode(c, this.now()) });
+    this.send(s, { t: 'exportCode', ok: true, id: c.id, name: c.name, code: exportCode(c, this.now(), landMsg(this).land) });
   }
 
   onImportChar(s, msg) {
@@ -489,6 +496,7 @@ export class GameWorld {
       updated: `${res.name}を、引っ越しコードの新しいデータにしました。`,
       kept: `${res.name}は、こちらのデータが同じか新しいので、そのままにしました。`,
     }[res.mode];
+    const land = mergeLandInto(this, r.land); // 第150回: 家族が つけた 名前も
     if (res.mode !== 'kept') {
       // 入れかえる まえの セーブを とっておく
       if (res.mode === 'updated') this.storage?.backup?.('before-import', before);
@@ -496,7 +504,7 @@ export class GameWorld {
       this.saveNow({ urgent: true });
       this.broadcast({ t: 'chars', chars: this.charList() });
     }
-    this.send(s, { t: 'importResult', ok: true, mode: res.mode, name: res.name, text });
+    this.send(s, { t: 'importResult', ok: true, mode: res.mode, name: res.name, text: [text, ...land].join('\n') });
   }
 
   // 家族サーバー ⇄ スマホ: キャラを 送る（ids が なければ ぜんぶ）
@@ -532,8 +540,9 @@ export class GameWorld {
       this.saveNow({ urgent: true });
       this.broadcast({ t: 'chars', chars: this.charList() });
     }
+    const land = mergeLandInto(this, r.data.land); // 第150回: 家族が つけた 名前も 合わせる
     const place = this.offline ? 'このスマホ' : '家族サーバー';
-    this.send(s, { t: 'syncResult', ok: true, changed, results, lines: syncSummary(results, place) });
+    this.send(s, { t: 'syncResult', ok: true, changed: changed || land.length > 0, results, lines: [...syncSummary(results, place), ...land] });
   }
 
   onDeleteChar(s, msg) {
@@ -614,7 +623,7 @@ export class GameWorld {
     c.supportLog = [];
     this.send(s, {
       t: 'enter', sid: s.id, char: c, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
-      party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(),
+      party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), fly: !!s.flying,
     });
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
@@ -989,6 +998,8 @@ export class GameWorld {
       runScript(this, s, n.script);
       return;
     }
+    // 第150回: 第5部の 相棒（むいて 調べると 遊べる）
+    if (msg.kind === 'buddy') { if (buddyNear(this, s)) runScript(this, s, 'c15a_buddy'); return; }
     if (msg.kind !== 'tile') return;
     const tx = Math.floor(msg.x), ty = Math.floor(msg.y);
     if (Math.hypot(tx + 0.5 - s.x, ty + 0.5 - s.y) > 3) return;
@@ -1352,6 +1363,7 @@ export class GameWorld {
     tickC11c(this, dt);
     // 第104回 A班: だれも いなく なった パーティーの 音の 間を わすれる（world/c11d-steps.js）
     tickC11d(this);
+    tickC15a(this); // 第150回: 首長の 足（しりもち・くぐりぬけ）
     // モンスター（とぎれている 人は おいかけない）
     for (const [mapId, players] of byMap) {
       const ms = mapState(this, mapId);
@@ -1388,6 +1400,7 @@ export class GameWorld {
           ...(p.flying && p.char.flags?.c3_dragon ? { mt: p.char.flags?.c5_wings ? 'star_dragon' : 'dragon' } : {}),
           // 走って 乗り物に 乗っている（第37回。client/field.js が その 乗り物の 絵に する）
           ...(vehicleSnap(p) ? { vh: vehicleSnap(p) } : {}),
+          ...(buddyAt(this, p) ? { bd: buddyAt(this, p) } : {}), // 第150回: 相棒（大きさ）
         }));
         for (const p of players) {
           const fc = fieldChestSnap(p, ms);
@@ -1401,8 +1414,9 @@ export class GameWorld {
           const c11c = c11cSnap(this, p); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
           const c11d = c11dSnap(this, p); // 第104回 A班: 音の 間（鳴らした 数・次の 台・じゅんが 光る）
           const c14 = c14cBoard(this, p); // 第147回 A役: 家族が 分かれて いる 時の、四つの 国の ようす
+          const bd = buddyAt(this, p); // 第150回: 第5部の 相棒（大きさ）
           const qs = sceneSnap(this, p); // 第142回 Q: サブクエストの その場で 遊ぶ 場面（物・上の 帯・音）
-          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}) });
+          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}), ...(bd ? { bd } : {}) });
         }
       }
     }

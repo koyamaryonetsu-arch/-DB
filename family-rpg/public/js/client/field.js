@@ -73,6 +73,9 @@ import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBl
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
+// 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
+import { noteBuddy, buddyObjs2D, buddyObjs3D, buddyFacing } from './c15-view.js';
+import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
@@ -993,6 +996,7 @@ export class Field {
     noteC11dSnap(this, msg.c11d); // 第104回 A班: 音の 間
     noteQs(this, msg.qs);
     noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
+    noteBuddy(this, msg); // 第150回: 相棒
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set();
     for (const p of msg.players) {
@@ -1004,6 +1008,7 @@ export class Field {
       }
       Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, dir: p.dir, moving: !!p.mv, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg, vh: p.vh || null });
       o.mt = p.mt || null; // のりもの（'dragon' … 星の竜。sky.js）
+      o.bd = p.bd || 0; // 第150回: 第5部の 相棒（大きさ）
       o.fp = !!p.fp; // 第92回 A班: さかさのピラミッドで さかさ（client/c9c-view.js）
       // リーダーの とおった みちを おぼえる（ついていく ため）
       if (this.game.follow && p.sid === this.game.party?.leader) {
@@ -1054,6 +1059,7 @@ export class Field {
       this.game.net.send({ t: 'interact', kind: 'npc', id: npc.id });
       return true;
     }
+    if (buddyFacing(this, fx, fy)) { this.game.net.send({ t: 'interact', kind: 'buddy' }); return true; } // 第150回: 相棒と 遊ぶ
     this.game.net.send({ t: 'interact', kind: 'tile', x: tx, y: ty });
     return true;
   }
@@ -1246,6 +1252,7 @@ export class Field {
         }
       }
     }
+    if (m.c15) seaShade2D(this, ctx, camX, camY); // 第150回: 船の 下を 通る 影
     if (m.c9aCrater) drawC9aCraterFloor2D(this, camX, camY); // 第90回 A班: ながれ星のくぼ地の ゆか
     if (m.c9bDecor) drawC9bShade2D(this, camX, camY); // 第91回 A班: 天じょうの かざりの かげ
     if (m.c11c) drawC11cFloor2D(this, camX, camY); // 第103回 A班: かげの 台の 輪
@@ -1294,8 +1301,10 @@ export class Field {
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
+      if (a.sprite === SHADE_SPRITE) continue;
       objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.actorFrame(a)), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
+    if (m.c15) buddyObjs2D(this, objs, camX, camY); // 第150回: 相棒
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     if (!hideMe) objs.push({ y: this.me.y, draw: () => this.drawPlayer(this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
@@ -1674,8 +1683,10 @@ export class Field {
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
+      if (a.sprite === SHADE_SPRITE) continue; // 海の 面に 描く（render/c15ax-shade.js）
       out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.actorFrame(a)), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
+    if (this.map.c15) buddyObjs3D(this, out); // 第150回: 相棒
     addQs3D(this, out);
     this.game.sky?.extra3d(this, out);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);

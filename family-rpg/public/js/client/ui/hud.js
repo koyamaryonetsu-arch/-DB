@@ -1,4 +1,5 @@
 // フィールドの がめんの かざり（HP・ばしょ・もくひょう・ちず・チャット）
+import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { el, bar, askText, ListMenu } from './dom.js';
 import { computeStats } from '../../shared/stats.js';
 import { JOBS } from '../../shared/data/jobs.js';
@@ -144,7 +145,7 @@ export class Hud {
   // leader … さそわれて 手伝っている リーダーの 名前（その人の 目標を 出す）
   setObjective(text, leader = '') {
     this.obj.innerHTML = '';
-    this.obj.append(el('b', { text: leader ? `${leader}の目標　` : '目標　' }), document.createTextNode(text || '（自由に冒険できる）'));
+    this.obj.append(el('b', { text: leader ? `${leader}の目標　` : '目標　' }), document.createTextNode(fillLand(text) || '（自由に冒険できる）'));
   }
 
   addChat(from, text, stamp) {
