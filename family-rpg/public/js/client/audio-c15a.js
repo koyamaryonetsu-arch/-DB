@@ -28,7 +28,7 @@ export const BUDDY5_MOTIF = [0, 5, 5, 9];
 export const DONDOKO = 'dn:4! dk:2 dk:2 dn:8!';
 
 // 5度だけの ひらいた 声（根音と 5度。下の 根音は lo から 上）
-const drone = (prog, lo, { sp = SHARP, mods = '', len = 16 } = {}) => {
+export const drone = (prog, lo, { sp = SHARP, mods = '', len = 16 } = {}) => {
   const one = bassLine(prog, len === 16 ? '1:16' : '1:8 1:8', { lo, sp }).split(' ');
   const five = bassLine(prog, len === 16 ? '5:16' : '5:8 5:8', { lo, sp }).split(' ');
   return one.map((x, i) => `[${x.split(':')[0]} ${five[i].split(':')[0]}]:${x.split(':')[1]}${mods}`).join(' ');

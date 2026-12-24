@@ -266,6 +266,10 @@ export const TRACK_NAMES = {
   c15_hermit: 'ガチャガチャ横歩き',
   c15_buddy: 'よちよち、きゅう',
   battle5: '戦い・その5',
+  // 第1章 第2幕（audio-c15b.js）
+  c15b_sea: '太鼓の鳴る方へ',
+  c15b_back: 'ゆらゆら野原',
+  c15b_boss: 'むにゃむにゃドスン',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

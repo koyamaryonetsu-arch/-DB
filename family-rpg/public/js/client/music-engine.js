@@ -1151,13 +1151,13 @@ export class MusicEngine {
       // 第150回 F: 大きな 太鼓（低い 胴 ＋ 皮を たたく 音 ＝ スマホでも 聞こえる）・小さな 太鼓
       case 'dn':
         tone('sine', 150, 58, 0.16, vel * 1.15, 0.5);
-        tone('triangle', 430, 190, 0.07, vel * 0.42, 0.13);
-        if (!light) env(this.noise(t, 0.05, { type: 'bandpass', f: 1000, q: 0.9 }), vel * 0.4, 0.045);
+        tone('triangle', 460, 300, 0.1, vel * 0.8, 0.24);
+        if (!light) env(this.noise(t, 0.05, { type: 'bandpass', f: 900, q: 0.8 }), vel * 0.85, 0.07);
         break;
       case 'dk':
         tone('sine', 250, 168, 0.07, vel * 0.9, 0.17);
-        tone('triangle', 700, 420, 0.04, vel * 0.32, 0.07);
-        if (!light) env(this.noise(t, 0.03, { type: 'bandpass', f: 1900, q: 1 }), vel * 0.3, 0.028);
+        tone('triangle', 720, 520, 0.06, vel * 0.6, 0.12);
+        if (!light) env(this.noise(t, 0.03, { type: 'bandpass', f: 1700, q: 0.9 }), vel * 0.6, 0.04);
         break;
       case 't': tone('sine', 150, 96, 0.12, vel * 0.95, 0.28); break;
       case 'th': tone('sine', 215, 140, 0.11, vel * 0.9, 0.24); break;
