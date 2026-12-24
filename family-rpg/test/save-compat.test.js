@@ -51,6 +51,6 @@ test('前の 版の セーブ（第1部〜第4部 第3章）を 今の 版で �
   assert.deepEqual(r.lost, []);
   assert.deepEqual(r.bad, []);
   // 更新が 戻った 時: 仲間・品・印は へらない（パーティーの ならびから はずれる ことは ある）
-  assert.deepEqual(r.back.lost.filter((t) => !/ (partyKeys|wagonKeys): /.test(t)), []);
+  assert.deepEqual(r.back.lost.filter((t) => !/）(partyKeys|wagonKeys): /.test(t)), []);
   assert.deepEqual(r.back.bad, []);
 });
