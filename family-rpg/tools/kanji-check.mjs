@@ -883,7 +883,7 @@ export function gameFiles() {
     'public/js/client/audio-c14b.js', 'public/js/client/sfx-c14b.js',
     'public/js/client/audio-c14c.js', 'public/js/client/audio-c14d.js',
     // 第5部 F班: 第1章 第1幕の 曲
-    'public/js/client/audio-c15a.js', 'public/js/client/audio-c15b.js', 'public/js/client/audio-c15c.js', 'public/js/client/audio-c15d.js', 'public/js/client/audio-c16a.js',
+    'public/js/client/audio-c15a.js', 'public/js/client/audio-c15b.js', 'public/js/client/audio-c15c.js', 'public/js/client/audio-c15d.js', 'public/js/client/audio-c16a.js', 'public/js/client/audio-c16bc.js', 'public/js/client/audio-c16d.js',
     // 第101回 B班: 第3部 第3章 第1幕（魔物・星座のけもの・いかり船長・品・ヒント・絵・背景・えんしゅつ。かりの 置き場 c11a-names-b.js は A班が 消した）
     'public/js/shared/data/monsters-c11a.js', 'public/js/shared/data/abilities-c11a.js',
     'public/js/shared/data/encounters-c11a.js', 'public/js/shared/data/companions-c11a.js', 'public/js/shared/data/items-c11a.js', 'public/js/shared/data/boss-hints-c11a.js',
