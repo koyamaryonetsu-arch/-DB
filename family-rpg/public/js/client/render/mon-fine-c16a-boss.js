@@ -9,26 +9,37 @@ const { MAW, TON, so } = C15M, LINE = '#2a1a30', TAU = Math.PI * 2;
 const WOOD = so(['#8a5228', '#b0743c', '#d89c58', '#f4c484', '#ffe6b8', '#fffaec'], '#4c2a18'), HOOP = so(['#8a6a2c', '#b8923c', '#e4c058', '#ffe48c', '#fff8cc', '#ffffff'], '#4c3618');
 const FACE = so(['#b4404c', '#d8605c', '#f48a78', '#ffb4a0', '#ffdcc8', '#fff6ee'], '#6a2038'), BATH = so(['#3a94a8', '#58b8c0', '#88dcd4', '#bcf4e4', '#ecfff6', '#ffffff'], '#246074');
 const SOFT = so(['#f0983c', '#ffbc50', '#ffdc78', '#fff0a8', '#fffbe0', '#ffffff'], '#a05024'), ICE = so(['#3c78c4', '#5c9ee4', '#94ccf8', '#c8ecff', '#f2fcff', '#ffffff'], '#24487c');
+// とぐろの だんの 色（りんかくは どれも おなじ むらさき。色の さかいに 線が のこらない）
+const tint = (...c) => so([...c, c[4]], '#5c4e80'), BEL = tint('#c88c90', '#e2aca0', '#f4c8b4', '#fcdcc8', '#fff0e4'), BELH = tint('#c4502c', '#e47438', '#f89a4c', '#ffb870', '#ffdca8'), BELC = tint('#3c78c4', '#5c9ce0', '#84bef4', '#acd8fc', '#d6f0ff');
 const nobose = (v = '') => (cv, S) => {
-  const dn = S.down, calm = v === 'calm', hot = v === 'hot', cold = v === 'cold', K = stand(cv, S, { go: 10, rot: 0.4 }), br = S.breath, w = S.sway, puff = hot || cold ? 1 : 0, low = calm || dn, shiver = cold && S.idle ? (S.f % 2 ? 0.8 : -0.8) : 0, M = STM, B2 = hot ? HOT : cold ? COLD : STW, HN = hot ? HOT : cold ? COLD : STC;
-  const hx = (low ? -40 : -34) - S.hit * 14 + S.wind * 12 + w * (v ? 1 : 3) + shiver, hy = (calm ? -62 : dn ? -34 : -104) + br * 1.6 + S.wind * -3 + S.hit * 16;
+  const dn = S.down, calm = v === 'calm', hot = v === 'hot', cold = v === 'cold', K = stand(cv, S, { go: 10, rot: 0.4 }), br = S.breath, w = S.sway, puff = hot || cold ? 1 : 0, low = calm || dn, shiver = cold && S.idle ? (S.f % 2 ? 0.8 : -0.8) : 0, M = STM, B2 = hot ? BELH : cold ? BELC : BEL, HN = hot ? HOT : cold ? COLD : STC;
+  const hx = (low ? -40 : -34) - S.hit * 14 + S.wind * 12 + w * (v ? 1 : 3) + shiver, hy = (calm ? -72 : dn ? -34 : -108) + br * 1.6 + S.wind * -3 + S.hit * 16;
   // 体 ＝ 1本の 長い くだ。うしろ → 前 → 首の じゅんに かく。おなかは 色の おび、せなかは もこもこ
   const seg = (P, R, side, o = {}) => { const C = curve(P, 8), n = C.length - 1, rr = (i) => { const u = i / n * (R.length - 1), k = Math.min(R.length - 2, Math.floor(u)); return R[k] + (R[k + 1] - R[k]) * (u - k); }, nm = (i) => { const a = C[Math.max(0, i - 1)], b = C[Math.min(n, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / d, -(b[0] - a[0]) / d]; };
-    const st = o.step || 5; for (let i = o.from ?? 2; i <= n - (o.to ?? 1); i += st) { const [nx, ny] = nm(i), r = rr(i); K.ball(C[i][0] + nx * side * r * 0.82, C[i][1] + ny * side * r * 0.82, r * 0.5, r * 0.46, M, { bias: o.bias || 0 }); }
-    const id = K.tube(P, R, M, { root: o.root !== false, bias: o.bias || 0 }); const l1 = [], l2 = []; for (let i = 0; i <= n; i++) { const [nx, ny] = nm(i), r = rr(i); l1.push([C[i][0] - nx * side * r * 0.3, C[i][1] - ny * side * r * 0.3]); l2.push([C[i][0] - nx * side * r * 1.4, C[i][1] - ny * side * r * 1.4]); }
-    K.poly([...l1, ...l2.reverse()], B2, { ol: 'none', clip: id, cast: false, bias: (o.bias || 0) + 0.06 }, 0); for (let i = 5; i < n - 1; i += 5) K.crease([l1[i], [C[i][0] - nm(i)[0] * side * rr(i) * 0.95, C[i][1] - nm(i)[1] * side * rr(i) * 0.95]], 0.8, -0.18, [id]); return id; };
+    const M = o.m || STM, st = o.step || 5; for (let i = o.from ?? 2; i <= n - (o.to ?? 1); i += st) { const [nx, ny] = nm(i), r = rr(i); K.ball(C[i][0] + nx * side * r * 0.82, C[i][1] + ny * side * r * 0.82, r * 0.5, r * 0.46, M, { bias: o.bias || 0 }); }
+    const id = K.tube(P, R, M, { root: !!o.root, bias: o.bias || 0 }); const l1 = [], l2 = []; for (let i = 0; i <= n; i++) { const [nx, ny] = nm(i), r = rr(i); l1.push([C[i][0] - nx * side * r * 0.3, C[i][1] - ny * side * r * 0.3]); l2.push([C[i][0] - nx * side * r * 1.4, C[i][1] - ny * side * r * 1.4]); }
+    K.poly([...l1, ...l2.reverse()], B2, { ol: 'none', clip: id, cast: false, bias: (o.bias || 0) + 0.06 }, 0); for (let i = 3; i < n - 2; i += 4) { const [ax, ay] = nm(i), [tx, ty] = [-ay, ax], R0 = rr(i), at = (u, z) => [C[i][0] + ax * side * R0 * u + tx * z, C[i][1] + ay * side * R0 * u + ty * z]; for (const [u, z] of [[0.5, 0], [0.06, 4]]) K.crease([at(u + 0.2, z - 2.4), at(u + 0.06, z + 1), at(u - 0.12, z + 1.4), at(u - 0.24, z - 1.6)], 0.9, -0.16, [id]); } // うろこ
+    for (let i = 4; i < n - 1; i += 3) K.crease([l1[i], [C[i][0] - nm(i)[0] * side * rr(i) * 0.95, C[i][1] - nm(i)[1] * side * rr(i) * 0.95]], 0.8, -0.18, [id]); return id; };
+  // とぐろは 2だん + 首。下の だん ＝ うすい 水色、上の だん ＝ うすい 桃色、首 ＝ 白（だんの あいだに かげ）
+  const LO = hot ? tint('#b0787c', '#cc9488', '#e8b49c', '#f8cfb4', '#ffe8d2') : cold ? tint('#5a80c4', '#7ca4de', '#a0c8f2', '#c2e0fa', '#e0f2ff') : tint('#6c80bc', '#88a4d4', '#a8c8ea', '#c6e0f6', '#e2f2fe'), UP = hot ? tint('#bc8480', '#dca48e', '#f4c4a4', '#fddcbe', '#fff0da') : cold ? tint('#7890cc', '#98b4e4', '#bcd6f6', '#d8eafc', '#eef8ff') : tint('#a07cb0', '#c49cc4', '#e2bcd4', '#f4d4e2', '#fdeaf0');
+  const shade = (x, y, a, b, k) => { K.glow(x, y, a, b, '#7466a8', k * 0.5); K.glow(x, y - 1, a * 0.94, b * 0.62, '#5c4e94', k * 0.5); };
   // しっぽ（先は 湯気に なって ほどける）
-  { const T = [[48, -14], [74, -17], [92, -34 + w], [88, -58 + w * 2], [74, -64 + w * 2.6]]; for (const [x, y, d, h] of [[74, -62, -1, 20], [80, -64, 1, 16]]) wisp(K, x, y + w * 2.4, h, d, 5, HN, w * 1.4, { root: true }); seg(T, [17, 14, 11.6, 8.4, 4], -1, { from: 6, step: 7 }); }
-  // うしろの わ → 前の わ
-  seg([[64, -26], [52, -42], [8, -50], [-38, -43], [-54, -26]], [16, 17.6, 18, 17, 16], -1, { bias: -0.08, from: 6, step: 5, to: 4 });
-  if (!low) seg([[22, -16], [42, -48], [34, -78], [4, -84], [hx + 16, hy + 16]], [19, 18.4, 17, 15.6, 14], -1, { from: 4, step: 6, to: 5 });
-  else seg([[32, -14], [30, -48 + (dn ? 14 : 0)], [-4, -58 + (dn ? 20 : 0)], [hx + 10, hy + 9]], [18, 17, 16, 14], -1, { from: 4, step: 6, to: 8 });
-  { const F = K.tube([[-55, -31], [-51, -20], [-26, -16.4], [6, -15.6], [40, -17], [61, -22], [65, -32]], [15.4, 16.4, 17, 17.4, 17, 16.4, 15], M, {}); for (const [x, y] of [[-46, -29], [-22, -25], [4, -22], [30, -25], [54, -29], [-34, -14], [-8, -12], [18, -11], [44, -15]]) K.crease([[x - 5, y + 1], [x - 3, y - 3], [x + 1, y - 4], [x + 4, y - 1], [x + 7, y - 2.6], [x + 9, y + 0.6]], 0.9, -0.12, [F]); }
-  if (hot && !dn) for (const [x, y, h, a] of [[52, -78, 26, 0.7], [62, -56, 22, 1.2], [90, -62, 30, 0.1]]) flame(K, x, y, h, a, HOT, SOFT, w * 2);
-  if (cold && !dn) for (const [x, y, q] of [[58, -84, 12], [70, -56, 9], [84, -74, 13]]) snow(K, x + w * 0.6, y, q, 0.3 + w * 0.05, ICE);
-  for (const [x, y, r] of [[-60, -38, 9], [-48, -44, 8.4], [66, -40, 9], [56, -45, 7.6]]) K.ball(x + w * 0.2, y, r, r * 0.88, M, { cast: false }); // かたの もこもこ
+  { const T = [[46, -20], [74, -19], [93, -34 + w], [90, -56 + w * 2], [76, -63 + w * 2.6]]; for (const [x, y, d, h] of [[75, -62, -1, 20], [81, -63, 1, 16]]) wisp(K, x, y + w * 2.4, h, d, 5, HN, w * 1.4, { root: true }); seg(T, [16, 14, 11.6, 8.4, 4], -1, { from: 6, step: 5, m: LO }); }
+  // 下の だん（うしろ → 前）
+  seg([[60, -34], [40, -48], [0, -52], [-40, -46], [-58, -32]], [15, 15, 15, 15, 15], -1, { bias: -0.2, from: 99, m: LO });
+  seg([[-46, -46], [-61, -36], [-55, -23], [-28, -17.6], [6, -17], [38, -17.6], [60, -24], [64, -37], [50, -46]], [12, 14.4, 15.4, 16, 16.2, 16, 15.4, 14, 12], 1, { from: 3, step: 4, to: 3, m: LO });
+  shade(0, -28, 50, 10, 0.8);
+  // 上の だんの うしろ・首・上の だんの 前
+  const ty = dn ? 6 : 0;
+  seg([[42, -52 + ty], [22, -65 + ty], [-8, -66 + ty], [-34, -58 + ty], [-42, -50 + ty]], [12, 13, 13, 13, 12], -1, { bias: -0.2, from: 99, m: UP });
+  shade(2, -52 + ty, 34, 8, 0.7);
+  seg([[-30, -62 + ty], [-44, -53 + ty], [-38, -41 + ty], [-14, -35.6 + ty], [12, -35.6 + ty], [36, -40 + ty], [47, -52 + ty], [47, -62 + ty]], [10.4, 12.4, 13.6, 14, 14, 14, 14, 13.6], 1, { from: 3, step: 4, to: 6, m: UP });
+  seg(low ? (dn ? [[47, -44], [42, -60], [12, -66], [hx + 12, hy + 6]] : [[47, -50], [43, -68], [16, -78], [hx + 12, hy + 10]]) : [[47, -50], [48, -72], [32, -89], [8, -93], [hx + 16, hy + 17]], [14, 15, 15, 14.4, 13.4], -1, { from: 5, step: 4, to: 6 });
+  for (const [x, y, q] of [[59, -54, 6.4], [35, -50, 6], [53, -46, 7.4], [43, -44, 7.6]]) K.ball(x, y + ty, q, q * 0.88, M, { cast: false }); // 首の つけねの もこもこ
+  if (hot && !dn) for (const [x, y, h, a] of [[52, -84, 26, 0.7], [64, -64, 22, 1.1], [90, -60, 30, 0.1]]) flame(K, x, y, h, a, HOT, SOFT, w * 2);
+  if (cold && !dn) for (const [x, y, q] of [[58, -88, 12], [66, -64, 9], [84, -74, 13]]) snow(K, x + w * 0.6, y, q, 0.3 + w * 0.05, ICE);
   // 小さな 手
-  for (const d of [1, -1]) { const s = low ? [hx + 22 + d * 13, hy + 26 + (dn ? -2 : 0)] : [hx + 38 + d * -11, hy + 33], a = S.wind ? [-14, -14] : S.hit ? [-22, 4] : hot || cold ? [-13, 1 + d * 2] : calm ? [-8, 5] : [-12, 9 + S.flap * d * 2]; if (dn && d > 0) continue; K.tube([s, [s[0] + a[0] * 0.5 + 1, s[1] + a[1] * 0.5 + 3], [s[0] + a[0], s[1] + a[1]]], [5.6, 5, 4.6], M, { root: true, bias: d > 0 ? -0.08 : 0 }); for (const q of [-0.8, 0, 0.8]) K.ball(s[0] + a[0] - 4 + Math.abs(q), s[1] + a[1] + q * 4.4, 2.6, 2.2, B2, { cast: false }); }
+  for (const d of [1, -1]) { const s = low ? [hx + 22 + d * 13, hy + 26] : [hx + 38 + d * -11, hy + 33], a = S.wind ? [-14, -14] : S.hit ? [-22, 4] : hot || cold ? [-13, 1 + d * 2] : calm ? [-8, 5] : [-12, 9 + S.flap * d * 2]; if (dn) continue; K.tube([s, [s[0] + a[0] * 0.5 + 1, s[1] + a[1] * 0.5 + 3], [s[0] + a[0], s[1] + a[1]]], [5.6, 5, 4.6], M, { ol: 'soft', bias: d > 0 ? -0.08 : 0 }); K.ball(s[0] + 1, s[1] - 1, 7.4, 6.6, M, { ol: 'soft', cast: false }); for (const q of [-0.8, 0, 0.8]) K.ball(s[0] + a[0] - 4 + Math.abs(q), s[1] + a[1] + q * 4.4, 2.6, 2.2, B2, { cast: false }); }
   // ───── 頭 ─────
   const H = K.sub(hx, hy, (calm ? 0.04 : v ? 0 : w * 0.07) + S.hit * 0.12 - S.wind * 0.12 + dn * -0.05, 1.12), op = Math.max(S.open, 0);
   // たてがみ（もこもこ）・湯気の 角
@@ -58,8 +69,9 @@ const nobose = (v = '') => (cv, S) => {
   // 頭の 湯おけ
   if (calm && !dn) { const O = H.sub(6, -21, 0.1 + w * 0.02); const o = O.poly([[-12, -9], [12, -9], [10.4, 2], [-10.4, 2]], WOOD, { cx: 0.5, cy: 0.5 }, 0); for (const x of [-6.4, -1.4, 3.6, 8]) O.crease([[x * 1.1, -9], [x * 0.92, 2]], 0.6, -0.22, [o]); O.poly([[-12.2, -5], [12.2, -5], [11.6, -2.4], [-11.6, -2.4]], HOOP, { cast: false }, 0); O.ball(0, -9, 12, 2.6, WOOD, { cast: false, bias: 0.12 }); O.ball(0, -8.8, 10, 1.7, BATH, { ol: 'none', cast: false }); }
   // 足もと: もくもくの 湯気（~calm は ちょうどよい 湯）
-  if (calm) { const y = -4; K.poly([[-94, y], [-86, -12], [-60, -15 - br * 0.6], [-20, -13.6], [30, -15 + br * 0.6], [70, -13], [95, y - 1], [80, 3], [-80, 3]], BATH, { cast: false, bias: 0.05 }, 5); for (const [a, b] of [[-66, -36], [-20, 16], [40, 72]]) K.ink([[a, -7.4 + br * 0.4], [(a + b) / 2, -9 + br * 0.4], [b, -7.4 + br * 0.4]], 3, '#f4fffa'); }
-  else for (const [x, r] of [[-78, 6], [-30, 7], [42, 8], [88, 6], [-66, 12], [-48, 9], [-14, 9], [4, 6], [58, 9], [74, 12]]) K.ball(x + w * (x > 0 ? 1 : -1), -r * 0.42, r * 1.1, r * 0.72, hot ? STW : cold ? STC : M, { cast: false });
+  if (calm) { K.poly([[-95, -8], [-88, -14], [-60, -17 - br * 0.6], [-20, -15.6], [30, -17 + br * 0.6], [70, -15], [90, -12], [96, -7], [82, -3], [40, -1.4], [-40, -1.4], [-84, -3]], BATH, { cast: false, bias: 0.05 }, 5); for (const [p, q, y] of [[-70, -40, -10], [-22, 14, -8], [38, 70, -10], [-50, -30, -5.4], [20, 40, -5]]) K.ink([[p, y + br * 0.4], [(p + q) / 2, y - 1.6 + br * 0.4], [q, y + br * 0.4]], 3, '#f4fffa'); }
+  const PF = calm ? [[-90, 6], [-79, 5], [92, 5.4], [83, 6.4], [-66, 3.4], [70, 3.6]] : [[-82, 7], [-24, 7], [32, 7.4], [90, 7], [-68, 12], [-46, 10], [-6, 9], [12, 7], [52, 10], [74, 12.4], [-57, 5], [-34, 5.4], [40, 5], [62, 5.4], [4, 4.4], [23, 6], [-15, 5.6]];
+  for (const [x, r] of PF) K.ball(x + w * (x > 0 ? 0.8 : -0.8), -r * 0.74 - 1, r * 1.14, r * 0.74, hot ? STW : cold ? STC : M, { cast: false });
 };
 const vap = (c, n = 5) => (g, S) => { const T = S.idle ? S.t : 0.4; for (let i = 0; i < n; i++) { const q = (T + i / n) % 1, x = -72 + i * (140 / (n - 1)); g.ell(x + Math.sin(q * 6 + i) * 4, -20 - q * 80, 3 + q * 5, 2.4 + q * 4, c, 0.5 * (1 - q)); } };
 const dizzy = (g, S) => { vap('#ffffff')(g, S); if (S.down || S.hit) return; for (let i = 0; i < 3; i++) { const a = (S.idle ? S.t : 0.2) * TAU + i * TAU / 3; g.star(-28 + Math.cos(a) * 24, -140 + Math.sin(a) * 5, 3, i ? '#ffd860' : '#ff9ab0', 0.95); } };
