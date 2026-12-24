@@ -114,3 +114,11 @@
 - 戦いの背景: `render/c15a-bg.js`（`c15a_beach`・`c15a_grass`・`c15a_shell`。夜は `_night`）
 - 重さ: 2Dの草は4×4マスを1まいにまとめ、よこの帯でゆらす（ななめの変形は使わない）。見えている枚数より作りおきを少なくしない（少ないと毎回作りなおして重くなる）
 - テスト: `test/c15a-art.test.js`
+
+## 実装メモ: 船団の絵（第1章 第3幕。第153回 C2係。幕は閉じたまま）
+- 船団の絵（C2係）: 名前と色は `render/c15c-crew-look.js` の1か所（`CREW_NAME`・`CREW_LOOK`）。形は `c15c-crew-parts.js`（地図の人と戦いで同じ形を使う）
+  - 地図の人・顔 `c15c-crew-art.js`: `c15c_captain`・`c15c_ukio`・`c15c_omori`・`c15c_reel`・`c15c_tick`（うしろに `_odoroku`・`_warau`・`_sabishii`・`_gaman`、顔は `_face`・`_face_<気もち>`）。`c15c_tick_hug`（船長へ うでをのばす）。転がるたる `c15c_barrel`（2コマ）・`c15c_barrel_0`〜`7`（1周を8つに分けた絵）
+  - ボス `mon-fine-c15c-crew.js`: `c15c_captain`（ふだん）・`~barrel`（たるを けり出す）・`~tick`（音におどろいてとび上がる）・`~run`（にげ回る）・`~tangle`（釣り針がからまる）。5つとも同じわく128×116。うしろの船から子分3人が顔を出し、船長に合わせて顔が変わる。倒れた形は、すわって目がぐるぐる
+  - ほかに `c15c_ship`（船だけ）・`c15c_barrel`（転がるたる1こ）と `~back`（打ち返されたたる）・`c15c_tick`（右から顔を出すチクタク。わくの右のはしで体が切れるので、画面の右のはしにつけて出す）
+  - 絵のどうぐは `render/c15-kit.js`（相棒の絵 `c15-buddy-art.js` の `kit` と同じ物）、これまでの絵（res 4）の代わりは `c15c-crew-coarse.js`
+- テスト: `test/c15c-crew-art.test.js`

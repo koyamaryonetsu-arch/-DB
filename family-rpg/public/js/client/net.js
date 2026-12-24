@@ -24,7 +24,7 @@ export class Net {
       net.connectWS();
       watchDownPage(net.site);
       // iPhone: アプリに もどってきたら すぐに つなぎなおす（きれた つなぎが のこっている ことも ある）
-      document.addEventListener('visibilitychange', () => net.onVisible());
+      document.addEventListener('visibilitychange', () => { net.send({ t: 'vis', hidden: document.hidden }); net.onVisible(); });
       addEventListener('pageshow', () => net.onVisible());
     } else {
       net.mode = 'offline';

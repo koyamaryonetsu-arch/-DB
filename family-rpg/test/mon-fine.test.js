@@ -15,7 +15,8 @@ const ids = Object.keys(MON_FINE);
 const C14A = { c14a_plate: [36, 32], c14a_mist: [36, 34], c14a_sack: [36, 34], c14a_mouse: [36, 34], c14a_spoon: [34, 38], c14a_barrel: [38, 36], c14a_bigrat: [72, 62], c14a_piper: [56, 84],
   c14b_bean: [40, 32], c14b_vine: [38, 38], c14b_beetle: [38, 34], c14b_teapot: [42, 36], c14b_cushion: [42, 36], c14b_clock: [34, 38], c14b_goose: [72, 64], c14b_egg: [18, 18], c14b_gosling: [22, 26], c14b_giant: [84, 98],
   c14c_m_water: [38, 34], c14c_m_bread: [36, 28], c14c_m_lamp: [36, 36], c14c_m_wind: [38, 40], c14c_hw: [68, 78], c14c_hb: [68, 78], c14c_hl: [68, 78], c14c_hf: [68, 78], // 第2幕（第146回 C）・第3幕も おなじ
-  c14d_m_plate: [40, 38], c14d_m_page: [46, 34], c14d_m_chair: [38, 34], c14d_m_mist: [40, 34], c14d_big: [128, 116] }; // 第4幕（第148回 C）も おなじ
+  c14d_m_plate: [40, 38], c14d_m_page: [46, 34], c14d_m_chair: [38, 34], c14d_m_mist: [40, 34], c14d_big: [128, 116], // 第4幕（第148回 C）も おなじ
+  c15c_captain: [128, 116], c15c_ship: [128, 116], c15c_barrel: [34, 28], c15c_tick: [90, 88] }; // 第5部 第1章 第3幕の 船団（第153回 C2）
 const waiting = (id) => !MONSTERS[id.replace(/~\w+$/, '')] && C14A[id.replace(/~\w+$/, '')];
 const same = (a, b) => a.rgba.length === b.rgba.length && Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer));
 
@@ -40,7 +41,7 @@ for (const part of [0, 1, 2, 3]) {
         const m = paintMon({ art: id, f });
         assert.equal(m.w, B.w); assert.equal(m.h, B.h);
         let n = 0, edge = 0;
-        for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.rgba[(y * m.w + x) * 4 + 3] >= solid) { n++; if (!x || !y || x === m.w - 1) edge++; }
+        for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.rgba[(y * m.w + x) * 4 + 3] >= solid) { n++; if (!x || !y || (x === m.w - 1 && id !== 'c15c_tick')) edge++; } // チクタクは 画面の 右の はしから 顔を 出す 絵
         assert.ok(n > m.w * m.h * 0.08, `${id} ${f} からっぽ`);
         assert.equal(edge, 0, `${id} コマ ${f} が わくで 切れて いる`);
         seen.push(m);
