@@ -46,7 +46,7 @@ export function drawAir16(f, ctx, P, flat) {
   const wx = flat ? vw / 32 + 2 : 11, up = flat ? vh / 32 + 1 : 14, dn = flat ? vh / 32 + 3 : 8;
   let l = vents(m).filter((s) => Math.abs(s.x - cx) < wx && s.y - cy < dn && cy - s.y < up && (!s.flag || f.hasFlag(s.flag)) && !(s.not && f.hasFlag(s.not)));
   if (l.length > 18) l = l.map((s) => [Math.hypot(s.x - cx, s.y - cy), s]).sort((a, b) => a[0] - b[0]).slice(0, 18).map((q) => q[1]);
-  // 湯気は 小さな 紙（せかいの 1ドット = 1画素）に まとめて かいて、かいた 所だけを 1回で のせる ＝ 重なっても 軽い
+  // 湯気は 小さな 紙（せかいの 1ドット = 1画素）に まとめて かいて、かいた 所だけを 1回で のせる（なめらかに ひろげない ＝ 見た目は かわらず 10ばい 軽い）
   const W = Math.ceil(vw), Hh = Math.ceil(vh); if (!paper || paper.width !== W || paper.height !== Hh) paper = makeCanvas(W, Hh);
   const g = paper.getContext('2d'); g.globalAlpha = 1; if (dirty) g.clearRect(0, 0, W, Hh); g.imageSmoothingEnabled = true; let x0 = W, y0 = Hh, x1 = 0, y1 = 0;
   l.forEach((s) => {
@@ -60,7 +60,7 @@ export function drawAir16(f, ctx, P, flat) {
     }
   });
   x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(Hh, Math.ceil(y1)); dirty = x1 > x0 && y1 > y0;
-  if (dirty) { ctx.imageSmoothingEnabled = true; ctx.drawImage(paper, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0); }
+  if (dirty) { ctx.imageSmoothingEnabled = false; ctx.drawImage(paper, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0); }
   ctx.imageSmoothingEnabled = false;
   // 右: 雪の つぶ（7つに 1つは けっしょうの 形）・左: 花びらと 光る 綿毛
   if (m.half && m.half.air !== false) {
