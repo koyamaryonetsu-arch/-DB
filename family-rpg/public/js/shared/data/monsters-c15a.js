@@ -48,7 +48,7 @@ const crab = (name, side, o) => ({
 //   shell … every … 着がえまでの 本体の 番・wait … きゅうくつの 間 のびる ゲージ・bare … はだかの 間 のびる ゲージ〈1回 攻撃して、1回 守れる 長さ〉・
 //     weak・hard … 貝に 合う 攻撃・合わない 攻撃の 倍・naked … はだかの 倍・drop … ドスーンの 力〈最大HP の わりあい。みんな〉・guardCut … 守った 人の わりあい
 const HERMIT = (o = {}) => ({
-  kind: 'hermit', shell: { every: 4, wait: 60, bare: 440, weak: 1.15, hard: 0.55, naked: 1.5, drop: 0.8, guardCut: 0.36 },
+  kind: 'hermit', shell: { every: 4, wait: 60, bare: 440, weak: 1.15, hard: 0.7, naked: 1.5, drop: 0.65, guardCut: 0.45 },
   few: { hp: [0.85, 0.72, 0.8, 0.92, 1], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.8, 0.72], atk: [0.95, 1] },
   solo: { hp: 0.42, atk: 1 },
@@ -131,9 +131,9 @@ export const MONSTERS_C15A = {
 
   // ── ボス「大ヤドカリのヤドロック」（どうくつ 3階）──
   [C15A_HERMIT]: {
-    name: '大ヤドカリのヤドロック', short: HERMIT_SHORT, lv: 157, mp: 9999, hp: 22000, str: 2640, def: 520, agi: 300, mag: 1500, speed: 5.2, exp: 126000, gold: 44000,
+    name: '大ヤドカリのヤドロック', short: HERMIT_SHORT, lv: 157, mp: 9999, hp: 23500, str: 2640, def: 520, agi: 300, mag: 1500, speed: 5.2, exp: 126000, gold: 44000,
     race: 'beast', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: { solo: 0.5, bare: [0.75, 0.9] },
-    dmgK: { k: 1.7, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.78], solo: 0.53 },
+    dmgK: { k: 1.77, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.78], solo: 0.51 },
     resist: { ...BOSS_STATUS, fire: 1.0, ice: 1.0, wind: 1.0, blast: 1.0, bolt: 1.2, light: 1.0, dark: 1.0 }, c15a: HERMIT(),
     drops: { bonus: ['c15a_shell_flute', 'star_iron'], medal: C15A_MEDAL[C15A_HERMIT] },
     actions: [{ w: 3, id: 'm15h_punch' }, { w: 2, id: 'm15h_spin', cond: 'notRecent:m15h_spin' }],
