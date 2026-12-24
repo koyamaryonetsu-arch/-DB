@@ -2,11 +2,12 @@
 //
 // キャラの セーブ: c.treasureMaps = [{ id, seed, lv, map, x, y, found, cleared, known, at }]（なくても よい）
 //   seed … 洞窟の 形・宝・主・テーマ・金の 地図・謎の 地図が きまる 数 / lv … 地図の レベル（魔物の 強さ・階の 数・宝）
-//   map, x, y … ほる 場所（ミドリナ地方 か 風の海の 島）/ found … ほって 入り口を 見つけた / cleared … 主を たおした
+//   map, x, y … ほる 場所（地方の 表は data/treasure-regions.js）/ found … ほって 入り口を 見つけた / cleared … 主を たおした
 //   known … 第117回: 謎の 地図の 洞窟に 入った（テーマが 分かった）
+//   第142回 T: ask … 主を たおした 洞窟から 出た（「地図をどうする？」を まだ 聞いて いない）/ keep …「残す」を えらんだ（もう 聞かない）/ moved … 場所を ほかの 地方へ 移した
 //   （第75回の「あずかり」c.tmPending は 第117回で なくした。前の セーブの あずかりの 地図は 持って いる 地図に 入れる〈repairTreasureMaps〉）
 //
-// 洞窟の マップ ID: tm_<seed36>_<lv>_<o|s><x>x<y>_<階>（たとえば tm_k3f9a2_3_o120x45_2）
+// 洞窟の マップ ID: tm_<seed36>_<lv>_<地方の1文字><x>x<y>_<階>（たとえば tm_k3f9a2_3_o120x45_2）
 //   ID だけで 洞窟が つくれる（サーバーと 画面で おなじ 形。とちゅうで ログインしなおしても おなじ 洞窟）
 //
 // 第117回 T班（宝の地図 2.0。docs/plan-treasure-v2.md）:
@@ -25,6 +26,7 @@ import { r88TmLoot } from './gacha-r88.js';
 // 第117回 T班: テーマ（data/tm-themes.js）・めずらしい 魔物（色ちがいの ゴールド。data/variants.js）
 import { TM_THEME_DEFS } from './tm-themes.js';
 import { registerVariant } from './variants.js';
+import { TM_REGIONS } from './treasure-regions.js';
 import { C7I_MINIONS } from './monsters-c7i.js';
 import { C8A_MINIONS } from './monsters-c8a.js';
 import { C8B_MINIONS } from './monsters-c8b.js';
@@ -73,9 +75,9 @@ const MON_FROM = new Map([
 ]);
 export const tmMonFrom = (sp) => MON_FROM.get(sp) ?? 1;
 
-// ほる 場所の ある マップ（ID の 1文字）
-export const SPOT_MAPS = { o: 'overworld', s: 'sea' };
-const SPOT_CODE = { overworld: 'o', sea: 's' };
+// ほる 場所の ある マップ（ID の 1文字）。第142回 T: 地方の 表は data/treasure-regions.js
+export const SPOT_MAPS = Object.fromEntries(TM_REGIONS.map((r) => [r.code, r.map]));
+const SPOT_CODE = Object.fromEntries(TM_REGIONS.map((r) => [r.map, r.code]));
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const seed36 = (seed) => (seed >>> 0).toString(36);
@@ -87,7 +89,7 @@ export function caveKey(tm) {
 export function floorMapId(tm, floor) {
   return `${caveKey(tm)}_${floor}`;
 }
-const FLOOR_ID = /^tm_([0-9a-z]{1,7})_(\d{1,2})_([os])(\d{1,3})x(\d{1,3})_(\d{1,2})$/;
+const FLOOR_ID = /^tm_([0-9a-z]{1,7})_(\d{1,2})_([a-z])(\d{1,3})x(\d{1,3})_(\d{1,2})$/;
 export function isTreasureMapId(id) {
   return typeof id === 'string' && id.startsWith('tm_');
 }
@@ -98,6 +100,7 @@ export function parseFloorId(id) {
   const seed = parseInt(m[1], 36);
   const lv = Number(m[2]);
   const floor = Number(m[6]);
+  if (!SPOT_MAPS[m[3]]) return null;
   if (!Number.isFinite(seed) || seed < 0 || seed > 0x7fffffff || lv < 1 || lv > TM_LV_MAX || floor < 1) return null;
   return { seed, lv, spot: { map: SPOT_MAPS[m[3]], x: Number(m[4]), y: Number(m[5]) }, floor };
 }
@@ -511,6 +514,9 @@ export function repairTreasureMaps(c) {
       seen.add(seed);
       const rec = { id: seed36(seed), seed, lv: clamp(Math.floor(Number(tm.lv) || 1), 1, TM_LV_MAX), map: tm.map, x: tm.x, y: tm.y, found: !!tm.found, cleared: !!tm.cleared };
       if (tm.known) rec.known = true;
+      if (tm.keep) rec.keep = true;
+      else if (tm.ask && tm.cleared) rec.ask = true;
+      if (tm.moved) rec.moved = true;
       if (Number.isFinite(tm.at)) rec.at = tm.at;
       out.push(rec);
     }
@@ -537,6 +543,14 @@ export function mergeTreasureMaps(b, a, t) {
     if (B.has(id) && (!A.has(id) || !T.has(id))) continue;
     const ea = A.get(id), et = T.get(id);
     const m = { ...(ea || et) };
+    // 第142回 T: 場所が ちがう 時（片方だけ 別の 地方へ 移した）は、もう ほった ほう → 移した ほう の 場所に そろえる
+    const at = (k) => (ea?.[k] && !et?.[k] ? ea : et?.[k] && !ea?.[k] ? et : null);
+    const place = ea && et ? at('found') || at('moved') || ea : m;
+    Object.assign(m, { map: place.map, x: place.x, y: place.y });
+    if (ea?.moved || et?.moved) m.moved = true;
+    delete m.ask;
+    if (ea?.keep || et?.keep) m.keep = true;
+    else if (ea?.ask || et?.ask) m.ask = true;
     m.found = !!(ea?.found || et?.found);
     m.cleared = !!(ea?.cleared || et?.cleared);
     if (ea?.known || et?.known) m.known = true;

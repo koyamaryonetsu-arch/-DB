@@ -6,7 +6,7 @@ import { ABILITIES } from '../data/abilities.js';
 import { ITEMS, SLOTS } from '../data/items.js';
 import { MONSTER_FRIENDS, BREED_MIN_LEVEL, BREED_INHERIT_MAX, BREED_INHERIT_TOTAL, breedOutcome, bestiaryKnow, RANKS } from '../data/companions.js';
 import { ougiLearn } from '../data/abilities-ougi.js';
-import { computeStats, learnedAbilities, newMonsterCompanion, addItem, removeItem, itemCount } from '../stats.js';
+import { computeStats, learnedAbilities, newMonsterCompanion, returnItem, removeItem, itemCount } from '../stats.js';
 // 第43回 A: 配合の あとの 追いつき
 import { catchUpLevel } from '../stats.js';
 // 第44回: 大事な物を 使う 素材配合（ミュウ）
@@ -133,7 +133,7 @@ export function breedMonsters(world, s, { a, b, child, inherit, name, color } = 
   else if (pv.item) removeItem(c, pv.item, 1);
   if (color) removeItem(c, COLOR_STONE, 1);
   // おやは たびだっていく（そうびは ふくろへ）
-  for (const p of [A, B]) for (const slot of SLOTS) if (p.char.equip?.[slot]) addItem(c, p.char.equip[slot], 1);
+  for (const p of [A, B]) for (const slot of SLOTS) if (p.char.equip?.[slot]) returnItem(c, p.char.equip[slot], 1);
   c.companions = c.companions.filter((e) => e !== A && e !== B);
   if (fromStore) c.storage = c.storage.filter((e) => e !== A && e !== B);
   c.partyKeys = c.partyKeys.filter((k) => k !== a && k !== b);

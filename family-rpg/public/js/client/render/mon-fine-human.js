@@ -76,7 +76,7 @@ function skeleton(cv, S) {
   if (sw > 0) armed();
   // 左うでと たて
   const l = U(-11, -45), lh = U(-18 - S.hit * -4 + S.wind * -1, -31 + dn * 8), le = [mix(l[0], lh[0], 0.55) - 2.4, mix(l[1], lh[1], 0.5) + 3]; boneBar(cv, l, le, 1.7); boneBar(cv, le, lh, 1.5);
-  const q = [lh[0] - 3, lh[1] + 0.6]; cv.part({ ol: 'line' }); cv.ell(q[0], q[1], 13, 13.4, silver); cv.part({ ol: 'soft', cast: false }); cv.ell(q[0], q[1], 10.8, 11.2, tone('board'), { bulge: 0.55 }); const bid = cv.cur;
+  const q = [lh[0] - 3, lh[1] + 0.6]; cv.part({ ol: 'line' }); cv.ell(q[0], q[1], 13, 13.4, silver); cv.part({ ol: 'soft', cast: false }); cv.ell(q[0], q[1], 10.8, 11.2, RED, { bulge: 0.55 }); const bid = cv.cur;
   for (const x of [-6, -2, 2, 6]) cv.crease([[q[0] + x, q[1] - 10], [q[0] + x, q[1] + 10]], 0.34, -0.42, { parts: [bid] });
   cv.part({ ol: 'line' }); cv.poly(starPts(q[0], q[1], 7.4, 0.48, -0.1), gold, { n: 'bevel', bw: 2.2 }); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + 0.39; dot(cv, q[0] + Math.cos(a) * 11.8, q[1] + Math.sin(a) * 12.2, 0.7, 0.7, '#ffffff'); }
   // えりまき
@@ -86,8 +86,8 @@ function skeleton(cv, S) {
   skull(cv, H, S, { glow: ['#1fc8a8', '#a8ffe4'], crack: true, gape: 1.6 });
 }
 
-// ───── がいこつ王: むらさきの 火の 心ぞうを もつ 王。やぶれた 王のマント、毛がわの えり
-const ROYAL = M6(['#2a0a3c', '#451458', '#6a2280', '#9040a4', '#bc78c8', '#f0c8f4'], '#1a0628'), ERM = M6(['#807894', '#b4aec4', '#dcd8e6', '#f6f4fa', '#ffffff', '#ffffff'], '#4a4460'), DARK = M6(['#120818', '#1c0e26', '#281636', '#362048', '#4c3062', '#7c5c94'], '#0c0612');
+// ───── がいこつ王: 赤い 火の 心ぞうを もつ 王。やぶれた 赤い 王のマント（前の 絵と おなじ 赤）、毛がわの えり
+const ROYAL = M6(['#3e0818', '#640e22', '#94182c', '#bc3038', '#e0645a', '#ffc0ac'], '#280410'), ERM = M6(['#807894', '#b4aec4', '#dcd8e6', '#f6f4fa', '#ffffff', '#ffffff'], '#4a4460'), DARK = M6(['#120818', '#1c0e26', '#281636', '#362048', '#4c3062', '#7c5c94'], '#0c0612');
 function king(cv, S) {
   const dn = S.down, by = -S.breath * 0.9 + S.wind * 3 + S.hurt * 2 + dn * 22, lx = S.hurt * 3.4 - S.hit * 1, U = (x, y) => [x + lx * Math.min(1, -y / 70), y + by * Math.min(1, Math.max(0, (-y - 4) / 36))], w = S.sway * 1.6;
   // マント（うしろ）
@@ -96,11 +96,11 @@ function king(cv, S) {
   for (const d of [-1, 1]) for (const [a, b, c] of [[22, 30, 36], [27, 37, 45], [18, 22, 26]]) { cv.crease(curve([U(d * a, -76), U(d * b, -40), U(d * c + w, -7)], 6), 0.9, -0.24, { parts: [id] }); cv.crease(curve([U(d * a + 1.6, -76), U(d * b + 1.8, -40), U(d * c + w + 2, -7)], 6), 0.5, 0.24, { parts: [id] }); }
   cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(shape([U(-19, -84), U(19, -84), U(22, -44), U(26 + w * 0.5, -4), U(-26 + w * 0.5, -4), U(-22, -44)], 3), DARK, { n: [0, -0.1] });
   // 足
-  for (const d of [-1, 1]) { const h = U(d * 8, -44), k = [d * (10 + dn * 12), -24 + by * 0.35], f = [d * 10 - (d < 0 ? S.hit * 3 : 0), -4]; boneBar(cv, h, k, 3); boneBar(cv, k, f, 2.7); cv.part({ ol: 'line' }); cv.poly(shape([[f[0] - 8, 0], [f[0] - 6.4, -5], [f[0], -8], [f[0] + 6, -4.4], [f[0] + 6.4, 0]], 3), gold, { n: 'sphere' }); cv.part({ ol: 'line' }); cv.ell(k[0], k[1], 4.4, 4.8, gold); cv.part({ ol: 'soft', cast: false }); cv.ell(k[0], k[1], 1.9, 2.1, gem6('#b45af0')); }
+  for (const d of [-1, 1]) { const h = U(d * 8, -44), k = [d * (10 + dn * 12), -24 + by * 0.35], f = [d * 10 - (d < 0 ? S.hit * 3 : 0), -4]; boneBar(cv, h, k, 3); boneBar(cv, k, f, 2.7); cv.part({ ol: 'line' }); cv.poly(shape([[f[0] - 8, 0], [f[0] - 6.4, -5], [f[0], -8], [f[0] + 6, -4.4], [f[0] + 6.4, 0]], 3), gold, { n: 'sphere' }); cv.part({ ol: 'line' }); cv.ell(k[0], k[1], 4.4, 4.8, gold); cv.part({ ol: 'soft', cast: false }); cv.ell(k[0], k[1], 1.9, 2.1, gem6('#e8405a')); }
   // せぼね・こし
   cv.part({ ol: 'line' }); cv.stroke([U(0, -62), U(0, -42)], 3, bone); for (let y = -58; y < -44; y += 4) cv.crease([U(-3.4, y), U(3.4, y)], 0.5, -0.45, { parts: [cv.cur] });
   // 心ぞうの 火
-  { const f = S.breath * 1.2, p = U(0, -70); for (const [r, m] of [[8, M6(['#5a1ab0', '#7a30d8', '#9a50f4', '#b87cff', '#dcb8ff', '#ffffff'], '#3a1080')], [4.6, M6(['#c070ff', '#d898ff', '#ecc0ff', '#f8dcff', '#ffffff', '#ffffff'], '#7a30d8')]]) { cv.part({ ol: 'soft', cast: false }); cv.poly(shape([[p[0], p[1] - r * 1.5 - f], [p[0] + r * 0.6, p[1] - r * 0.4], [p[0] + r, p[1] + r * 0.4], [p[0], p[1] + r], [p[0] - r, p[1] + r * 0.4], [p[0] - r * 0.7, p[1] - r * 0.5]], 3), m, { n: 'sphere' }); } }
+  { const f = S.breath * 1.2, p = U(0, -70); for (const [r, m] of [[8, M6(['#8a0c1c', '#b81c28', '#e03a34', '#f86a50', '#ffb090', '#ffffff'], '#5a0814')], [4.6, M6(['#ff8a60', '#ffac7c', '#ffcca0', '#ffe6cc', '#ffffff', '#ffffff'], '#b81c28')]]) { cv.part({ ol: 'soft', cast: false }); cv.poly(shape([[p[0], p[1] - r * 1.5 - f], [p[0] + r * 0.6, p[1] - r * 0.4], [p[0] + r, p[1] + r * 0.4], [p[0], p[1] + r], [p[0] - r, p[1] + r * 0.4], [p[0] - r * 0.7, p[1] - r * 0.5]], 3), m, { n: 'sphere' }); } }
   ribs(cv, U, -78, 5, 15.6, bone, 5);
   cv.part({ ol: 'line' }); cv.poly(shape([U(-13, -47), U(-5, -45), U(0, -46.4), U(5, -45), U(13, -47), U(12, -39.6), U(4, -34), U(-4, -34), U(-12, -39.6)], 4), bone, { n: 'sphere' });
   cv.part({ ol: 'line' }); cv.stroke(curve([U(-13.4, -46), U(0, -42.6), U(13.4, -46)], 5), 2, gold); cv.part({ ol: 'line' }); cv.poly(starPts(...U(0, -42.6), 5.6, 0.5), gold, { n: 'bevel', bw: 1.8 }); cv.part({ ol: 'none', cast: false }); cv.ell(...U(0, -42.6), 1.9, 1.9, gem6('#e8405a'));
@@ -110,23 +110,23 @@ function king(cv, S) {
   const sw = S.swing, s = U(19, -80), h = U(35 - Math.max(0, sw) * 8, -52 - (sw < 0 ? 24 * -sw : 0) + dn * 14), e = [mix(s[0], h[0], 0.6) + 5, mix(s[1], h[1], 0.5) + 3], R = 0.06 + (sw < 0 ? 0.42 * -sw : -1.0 * sw) + dn * 0.05;
   boneBar(cv, s, e, 2.6); boneBar(cv, e, h, 2.3);
   const T = at(h[0], h[1], R); sword(cv, T, { L: 62, w: 5.2, gw: 11, grip: 11, m: silver, handle: DARK });
-  ink(cv, T.all([[0, -20], [0, -44]]), '#b45af0', 2); for (const y of [-22, -32, -42]) { cv.part({ ol: 'none', cast: false }); cv.poly(starPts(...T([0, y]), 2.6, 0.44, R), M6(['#8a3ad8', '#a45af0', '#c084ff', '#dcb4ff', '#f4e0ff', '#ffffff']), { n: [-0.2, -0.4] }); }
+  ink(cv, T.all([[0, -20], [0, -44]]), '#e0403c', 2); for (const y of [-22, -32, -42]) { cv.part({ ol: 'none', cast: false }); cv.poly(starPts(...T([0, y]), 2.6, 0.44, R), M6(['#b8202c', '#e0403c', '#f87058', '#ffa890', '#ffe0d4', '#ffffff']), { n: [-0.2, -0.4] }); }
   cv.part({ ol: 'line', cast: false }); cv.ell(...T([0, -3.4]), 2.6, 2.6, gem6('#e8405a')); boneHand(cv, h, 2.9, 4);
   // えり・かた
   for (const d of [-1, 1]) { cv.part({ ol: 'line' }); cv.ell(...U(d * 21, -83), 9.4, 7.6, gold, { rot: d * 0.4 }); const i = cv.cur; cv.crease(arc(...U(d * 21, -82), 6.4, 4.6, 200, 340, 8), 0.5, -0.4, { parts: [i] }); cv.part({ ol: 'line', cast: false }); lock(cv, U(d * 26, -86), U(d * 32, -91), U(d * 33, -98), 2.6, gold, { ol: 'line', root: false }); }
   const fur = []; for (let i = 0; i <= 8; i++) { const u = i / 8 * 2 - 1; fur.push([u * 21, -88 + (1 - u * u) * 7.4, 5.2 + (i % 2) * 0.8]); } cv.part({ ol: 'line' }); for (const [x, y, r] of fur) cv.ell(...U(x, y), r, r * 0.95, ERM, { bulge: 0.9 }); for (const [x, y] of [[-15, -83], [-7, -80], [3, -79.6], [11, -82]]) { const p = U(x, y); dot(cv, p[0], p[1], 0.9, 1.6, '#3a2a4c'); }
   // 頭
   const H = at(...U(0, -98 + S.hit * 1.6 + dn * 5), S.hurt * 0.1 + dn * 0.2, 1.08);
-  skull(cv, H, S, { glow: ['#c03af0', '#f4b8ff'], angry: true });
+  skull(cv, H, S, { glow: ['#e8202c', '#ffb0a0'], angry: true });
   // かんむり
   const K = (x, y) => H([x, y - 11.4]); cv.part({ ol: 'line' }); cv.poly([[-13.6, 3], [-15.6, -8], [-9.4, -2.6], [-6.6, -11.6], [-2.8, -4], [0, -14.6], [2.8, -4], [6.6, -11.6], [9.4, -2.6], [15.6, -8], [13.6, 3], [6, 5], [0, 5.6], [-6, 5]].map((p) => K(...p)), gold, { n: 'sphere', cx: 0.75, cy: 0.6 });
   cv.part({ ol: 'soft', cast: false }); cv.stroke(curve([K(-13.4, 2.4), K(0, 4.8), K(13.4, 2.4)], 5), 1.1, gold); for (const [x, y] of [[-15.6, -8.6], [15.6, -8.6], [-6.6, -12.4], [6.6, -12.4]]) { cv.part({ ol: 'line', cast: false }); cv.ell(...K(x, y), 1.7, 1.7, gem6('#e8405a')); }
-  cv.part({ ol: 'line', cast: false }); cv.ell(...K(0, -0.6), 2.7, 3.1, gem6('#b45af0')); cv.part({ ol: 'line', cast: false }); cv.poly(starPts(...K(0, -15), 3.6, 0.5), gold, { n: 'bevel', bw: 1.3 });
+  cv.part({ ol: 'line', cast: false }); cv.ell(...K(0, -0.6), 2.7, 3.1, gem6('#3ab8e0')); cv.part({ ol: 'line', cast: false }); cv.poly(starPts(...K(0, -15), 3.6, 0.5), gold, { n: 'bevel', bw: 1.3 });
 }
-const soul = (g, S) => { for (const [x, y, p] of [[-44, -40, 0], [46, -70, 0.4], [-30, -108, 0.7]]) { const k = (S.t + p) % 1; g.ell(x, y - k * 9, 2.4 * (1 - k * 0.5), 3.4 * (1 - k * 0.5), '#b060ff', 0.75 * Math.sin(k * Math.PI), true); g.ell(x, y - k * 9 + 0.6, 1.1, 1.6, '#ffffff', 0.8 * Math.sin(k * Math.PI)); } };
+const soul = (g, S) => { for (const [x, y, p] of [[-44, -40, 0], [46, -70, 0.4], [-30, -108, 0.7]]) { const k = (S.t + p) % 1; g.ell(x, y - k * 9, 2.4 * (1 - k * 0.5), 3.4 * (1 - k * 0.5), '#ff5a4c', 0.75 * Math.sin(k * Math.PI), true); g.ell(x, y - k * 9 + 0.6, 1.1, 1.6, '#ffffff', 0.8 * Math.sin(k * Math.PI)); } };
 
 // ───── ペンギン騎士: まじめで 気取りや。銀の かぶとに 赤い 羽かざり、魚の もんの たて、細い 剣
-const PG = M6(['#0e1430', '#18204a', '#26326a', '#3c4c8e', '#6478b8', '#b4c4ec'], '#0a0e24'), BEAK = M6(['#a84a14', '#d87420', '#f8a030', '#ffc458', '#ffe498', '#fffbe0'], '#6a2c10'), NAVY = M6(['#122a6a', '#1c4298', '#2c60c4', '#4c88e4', '#88b8fa', '#dcecff'], '#0c1c48');
+const PG = M6(['#0c1020', '#161c32', '#222b48', '#36426a', '#5c6c98', '#b0bede'], '#080a18'), BEAK = M6(['#a84a14', '#d87420', '#f8a030', '#ffc458', '#ffe498', '#fffbe0'], '#6a2c10'), NAVY = M6(['#122a6a', '#1c4298', '#2c60c4', '#4c88e4', '#88b8fa', '#dcecff'], '#0c1c48');
 function penguin(cv, S) {
   const dn = S.down, by = -S.breath * 0.8 + S.wind * 2.4 + S.hurt * 1.4 + dn * 12, sq = 1 + S.breath * 0.012 + dn * 0.14, lx = S.hurt * 2.6 - S.hit * 2, U = (x, y) => [x * sq + lx * Math.min(1, -y / 40), y + by * Math.min(1, Math.max(0, (-y - 3) / 34))];
   for (const d of [-1, 1]) { const f = d * 9 + (d < 0 ? -S.hit * 3 : 0); cv.part({ ol: 'line' }); cv.poly(shape([[f - 8, -1.4], [f - 5, -5.4], [f + 2, -6.4], [f + 7, -4], [f + 7.4, -1], [f + 3, 0], [f - 5, 0]], 4), BEAK, { n: 'sphere' }); for (const k of [-3, 1]) cv.crease([[f + k, -4], [f + k - 0.8, -0.6]], 0.4, -0.4, { parts: [cv.cur] }); }
@@ -145,7 +145,7 @@ function penguin(cv, S) {
   for (const [x, y] of [[-6, -24], [4, -20], [-2, -14], [8, -28], [-9, -32]]) cv.crease([U(x - 1.6, y), U(x, y + 1.2), U(x + 1.6, y)], 0.34, -0.2, { parts: [b] });
   // 顔
   const F = at(...U(0, -48 + S.hit * 0.8), S.hurt * 0.08, 1);
-  cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(shape(F.all([[-13.6, 1], [-11, -6.4], [-4.6, -6], [0, -2], [4.6, -6], [11, -6.4], [13.6, 1], [10, 6.6], [0, 8.4], [-10, 6.6]]), 4), softWhite, { n: 'sphere', cx: 0.7 });
+  for (const d of [-1, 1]) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.ell(...F([d * 6.8, -0.8]), 5.6, 5.8, softWhite); }
   for (const d of [-1, 1]) { const p = F([d * 7, -0.6]); blush(cv, ...F([d * 9.6, 4.8]), 3, 1.8, '#ff7a90', 0.6); if (S.hurt && !S.shut) ouch(cv, p[0], p[1], 3, d); else eye(cv, p[0], p[1], 6.6, 7.6, { side: d, iris: ['#1a2a6a', '#3a60c0', '#9ac8ff'], lid: 0.26, tilt: 0.16, pr: 0.5, ir: 0.86, shut: S.shut, look: [-d * 0.25, 0.1], bold: true }); }
   if (S.open > 0.25) { cv.part({ ol: 'line' }); cv.poly(shape(F.all([[-4, 3.6], [4, 3.6], [2.4, 7.4 + S.open * 2.4], [-2.4, 7.4 + S.open * 2.4]]), 3), BEAK, { n: 'sphere', bias: -0.16 }); cv.part({ ol: 'none', cast: false }); cv.ell(...F([0, 5.8 + S.open]), 2.2, 1.4 * S.open + 0.4, mouthIn); }
   cv.part({ ol: 'line' }); cv.poly(shape(F.all([[-5, 2.6], [0, -1.4], [5, 2.6], [2.4, 5], [0, 7], [-2.4, 5]]), 3), BEAK, { n: 'sphere' }); for (const d of [-1, 1]) dot(cv, ...F([d * 1.3, 1.6]), 0.4, 0.3, '#8a3c10');

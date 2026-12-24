@@ -520,11 +520,11 @@ test('クエストのメニュー・地図のしるし・はなすのヒント',
   const list = labSubQuests(c, (f) => !!c.flags[f], (id) => c.keyItems.includes(id));
   assert.deepEqual(list.map((q) => q.name).sort(), ['船大工の鉄木', '迷宮の探検家'].sort());
   for (const q of list) assert.ok(q.text && q.hint && q.who, q.name);
-  // 地図: 地下4階に 鉄木の しるし、地下6階に ダイゴの しるし
+  // 地図: 地下4階に 鉄木の しるし、地下7階に さがす コンパスの しるし（第142回 M: 1つの たのまれごとに しるしは 1つ。見つけたら 地下6階の ダイゴへ）
   const m4 = questMarks(c, 'lab_b4', c.objective);
   assert.ok(m4.some((m) => m.kind === 'sub' && m.label === '船大工の鉄木' && !m.via));
-  const m6 = questMarks(c, 'lab_b6', c.objective);
-  assert.ok(m6.some((m) => m.label === '迷宮の探検家' && !m.via));
+  assert.ok(questMarks(c, 'lab_b7', c.objective).some((m) => m.label === '迷宮の探検家' && !m.via));
+  assert.ok(questMarks(c, 'lab_b6', c.objective).some((m) => m.label.startsWith('迷宮の探検家') && m.via), '地下6階では 下への 階段に 道しるべ');
   // 別の マップからは 出入り口の 道しるべ
   const mc = questMarks(c, 'lab_city', c.objective);
   assert.ok(mc.some((m) => m.via && m.x === CITY_POS.down[0].x && m.y === CITY_POS.down[0].y), '古代都市では 地下への 階段に 道しるべ');

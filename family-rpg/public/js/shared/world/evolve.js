@@ -20,7 +20,7 @@ import { MONSTERS } from '../data/monsters.js';
 import { ITEMS, SLOTS } from '../data/items.js';
 import { MONSTER_FRIENDS, levelEvolveTo, stoneEvolveTo, monsterLevelCap, evolveLosesRecipe } from '../data/companions.js';
 import { ABILITIES } from '../data/abilities.js';
-import { addItem, removeItem, canEquipMonster, fullHeal, learnedAbilities, MAX_LEVEL } from '../stats.js';
+import { returnItem, removeItem, canEquipMonster, fullHeal, learnedAbilities, MAX_LEVEL } from '../stats.js';
 import { ensureCompanions, partyOf } from './party.js';
 
 // 進化した あとの 名前（もとの しゅぞくの 名前の ままなら 新しい しゅぞくの 名前。自分で つけた 名前は そのまま）
@@ -48,7 +48,7 @@ export function evolveEntry(c, e, to) {
   for (const slot of SLOTS) {
     const id = ch.equip[slot];
     if (!id || canEquipMonster(to, id)) continue;
-    addItem(c, id, 1);
+    returnItem(c, id, 1);
     ch.equip[slot] = null;
     stowed.push(id);
   }

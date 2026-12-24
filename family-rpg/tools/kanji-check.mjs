@@ -334,6 +334,8 @@ export function gameFiles() {
     'public/js/client/ui/roulette.js', 'public/js/client/ui/sugoroku.js', 'public/js/client/render/sugoroku.js',
     // 第50回 D2: すごろくを 豪華に（すごろくだけの 装備・えんしゅつ・盤の かざり）
     'public/js/shared/data/items-sugoroku-r50.js', 'public/js/client/render/sugoroku-fx.js', 'public/js/client/render/sugoroku-deco.js',
+    // 第141回 B組
+    'public/js/client/ui/sugoroku-cards.js', 'public/js/client/ui/monarena-fx.js', 'public/js/client/render/sugoroku-scene.js',
     // めずらしい 強い 魔物（ぷるりん騎士・ヴァルドラゴン など）
     'public/js/shared/data/monsters-rare.js', 'public/js/client/render/rare-art.js',
     // 第50回 D3: 景品を 豪華に（カジノ・小さなメダル・星のかけら）
@@ -621,7 +623,7 @@ export function gameFiles() {
     // 第90回 Z班: 第3部の 下じき（章の まとめ・名前の 約束。かりの c9a-stub.js は A・B を 合わせた 時に 消した）
     'public/js/shared/data/story-c9.js', 'public/js/shared/maps/c9a-flags.js',
     // 第50回 N4: 困っている人（まだ 受けていない たのまれごとの お知らせ）
-    'public/js/shared/data/subquest-hints.js', 'public/js/client/ui/subquest-hints.js', 'public/js/client/ui/casino-fx.js',
+    'public/js/shared/data/subquest-hints.js', 'public/js/client/ui/subquest-hints.js', 'public/js/shared/data/quest-offers.js', 'public/js/client/quest-eyes.js', 'public/js/client/render/map-marks.js', 'public/js/client/ui/casino-fx.js',
     // 第51回 B: 家族のけいじ板
     'public/js/shared/world/family-board.js', 'public/js/client/ui/family-board.js',
     // 第51回 F: 幻の職業の 条件・記録・幻の書

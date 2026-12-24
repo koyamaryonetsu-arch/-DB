@@ -13,9 +13,11 @@
 // ・家族の 登録チームとの 対戦: 記録だけ（勝ち・負け）。はじめて その 家族に 勝った 時だけ 小さなメダル 1まい（くりかえして もらえる 品は ない）
 // ・キャラに のこす もの（なくても よい。むかしの セーブも そのまま）
 //   c.monArena = { r: { [ランク]: { n: 勝ちぬいた 回数, at: はじめての 時こく } }, team: [key…]（前回）, reg: [key…]（登録）,
-//                  regSnap: [写し…]（battle-monarena.js の monSnapshot）, regAt, fam: { [charId]: { w, l } }, rep: 2回目からの メダルの 通し番号 }
+//                  regSnap: [写し…]（battle-monarena.js の monSnapshot）, regAt, fam: { [charId]: { w, l } }, rep: 2回目からの メダルの 通し番号,
+//                  gear: { [魔物の key]: { [部位]: 品の id か null } }（第142回 E: 闘技場だけの 貸し出し装備。shared/monarena-gear.js） }
 import { registerVariant } from './variants.js';
 import { MONSTERS } from './monsters.js';
+import { SLOTS } from './items.js';
 
 // 登録チームの 写しに のこす もの（stats.js の monsterCompanionStats・monsterAbilities・戦いの 作戦が 使う もの。battle-monarena.js）
 export const SNAP_KEYS = ['species', 'name', 'level', 'plus', 'color', 'bonus', 'seeds', 'equip', 'gearFx', 'inherit', 'tactics', 'autoOff', 'ranked'];
@@ -143,6 +145,18 @@ const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const keyList = (x) => (Array.isArray(x) ? [...new Set(x.filter((k) => typeof k === 'string' && k))].slice(0, MONARENA_TEAM_MAX) : []);
 const cnt = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 
+// 第142回 E: 貸し出し装備の 覚え（読めない ものは すてる。ない 部位は「いつもの装備」・null は つけない）
+function cleanMonGear(x) {
+  const out = {};
+  for (const [k, g] of Object.entries(obj(x))) {
+    if (!k || k.length > 40) continue;
+    const eq = {};
+    for (const s of SLOTS) if (obj(g)[s] === null || (typeof obj(g)[s] === 'string' && g[s] && g[s].length <= 60)) eq[s] = g[s];
+    if (Object.keys(eq).length) out[k] = eq;
+  }
+  return out;
+}
+
 // 写しの 1ぴき（こわれた ものは null）
 function cleanSnap(s) {
   if (!s || typeof s !== 'object' || typeof s.species !== 'string' || !MONSTERS[s.species] || typeof s.key !== 'string') return null;
@@ -175,7 +189,7 @@ export function monArenaRecord(c) {
   const regSnap = (Array.isArray(a.regSnap) ? a.regSnap : []).map(cleanSnap).filter(Boolean).slice(0, MONARENA_TEAM_MAX);
   return {
     r, team: keyList(a.team), reg: keyList(a.reg), regSnap, regAt: Number.isFinite(a.regAt) ? a.regAt : 0,
-    fam, rep: cnt(a.rep), live,
+    fam, rep: cnt(a.rep), live, gear: cleanMonGear(a.gear),
   };
 }
 
@@ -198,6 +212,7 @@ export function repairMonArena(c) {
   if (Object.keys(a.fam).length) out.fam = a.fam;
   if (a.rep) out.rep = a.rep;
   if (Object.keys(a.live).length) out.live = a.live;
+  if (Object.keys(a.gear).length) out.gear = a.gear;
   c.monArena = out;
 }
 

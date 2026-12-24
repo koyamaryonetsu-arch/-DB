@@ -5,7 +5,7 @@
 // ・全滅すると 持っている お金が 半分に なる（はしたは 切りすて）。預けた お金は へらない
 import { ITEMS } from '../data/items.js';
 import { BANKS, BANK_GOLD_MAX, BANK_KINDS, BANK_STACK } from '../data/facilities.js';
-import { addItem, removeItem, itemCount } from '../stats.js';
+import { returnItem, removeItem, itemCount } from '../stats.js';
 
 // ふくろに 入る 1しゅるいの 数（stats.js の addItem と おなじ）
 export const BAG_STACK = 99;
@@ -99,7 +99,7 @@ export function bankAction(world, s, msg, reply) {
       const e = b.items.find((x) => x.id === msg.id);
       e.n -= qty;
       if (e.n <= 0) b.items = b.items.filter((x) => x !== e);
-      addItem(c, msg.id, qty);
+      returnItem(c, msg.id, qty);
       return reply(true, `${it.name}${qty > 1 ? `を${qty}個` : 'を'}引き出した。`);
     }
     default:

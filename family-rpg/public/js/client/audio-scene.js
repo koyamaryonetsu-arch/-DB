@@ -525,10 +525,10 @@ const DRIP_MAPS = new Set(['north_well', 'ice_cave1', 'ice_cave2', 'peak2', 'pea
 
 // weather … 今の 天気（field.weatherKind()）。雨は 'rain'、ふぶき・砂あらしは 'wind'
 export function ambienceFor({ mapId = '', map = null, area = '', weather = null } = {}) {
+  if (weather === 'rain') return 'rain'; // 第143回: 雨の 日は どこの 町でも 雨の 音
   if (area && Object.prototype.hasOwnProperty.call(AMBIENCE_BY_AREA, area)) return AMBIENCE_BY_AREA[area];
-  if (weather === 'rain') return 'rain';
   if (Object.prototype.hasOwnProperty.call(AMBIENCE_BY_MAP, mapId)) return AMBIENCE_BY_MAP[mapId];
-  if (weather === 'blizzard' || weather === 'sandstorm') return 'wind';
+  if (weather === 'blizzard' || weather === 'sandstorm' || weather === 'wind') return 'wind';
   if (map?.kind === 'dungeon' && !map.indoor && (DRIP_MAPS.has(mapId) || (DRIP_BGM.has(map.bgm) && !String(mapId).startsWith('fq_')))) return 'cave_drip';
   return null;
 }
@@ -587,11 +587,12 @@ export class SceneAudio {
   }
 
   // 戦いが はじまった（曲を 鳴らした あと）
-  battleStart() {
+  // look … その 日の 天気の 絵（第143回。雨の 日の 戦いは 雨の 音を つづける）
+  battleStart(look = null) {
     this.pinch = false;
     this.phase = 0;
     this.watchTrack();
-    this.setAmbience(null);
+    this.setAmbience(look === 'rain' || look === 'thunder' ? 'rain' : null);
     this.send('tod', 'day', (v) => this.audio.setTimeOfDay(v));
   }
 

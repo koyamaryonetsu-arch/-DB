@@ -2,7 +2,6 @@
 // ・addQvArt(ART) … 物の 絵（'mon:<id>' の NPC。render/monsters.js が よぶ）: 手配書の 板・雪の やま
 // ・addQvVehicleArt(ART, kit) … 出会いクエストの 乗り物（render/vehicle-art.js が よぶ）: 灯台の ランプカー・家族の 三人乗り自転車
 // ・wantedCanvas(c, color) … 手配の 魔物（フィールド）: まわりが 光り、ふつうの 魔物より 少し 大きい（2D・2.5D どちらも。client/field.js）
-// ・bangCanvas(c) … 「あとで」で 待って いる 人の 頭の 上の「！」（client/field.js）
 // かきかたは family-art.js と おなじ（g … w・h の わりあいで かく。f … 0 か 1 の コマ）
 import { spark } from './ch3-draw.js';
 
@@ -134,33 +133,5 @@ export function wantedCanvas(c, color) {
   x.restore();
   x.drawImage(c, pad, pad / 2, w, h);
   byColor.set(color, out);
-  return out;
-}
-
-// ───────────── 「！」（待って いる 人）─────────────
-const bangCache = new Map();
-export function bangCanvas(c) {
-  if (!c || typeof document === 'undefined') return c;
-  const hit = bangCache.get(c);
-  if (hit) return hit;
-  const r = c.res || 1;
-  const top = Math.round(9 * r);
-  const out = document.createElement('canvas');
-  out.width = c.width;
-  out.height = c.height + top;
-  if (c.res) out.res = c.res;
-  const x = out.getContext('2d');
-  x.imageSmoothingEnabled = false;
-  x.drawImage(c, 0, top);
-  // 黄色い ふきだしに 赤い「！」
-  const cx = Math.round(c.width / 2), bw = Math.round(6 * r), bh = Math.round(8 * r);
-  x.fillStyle = '#3a2a1a';
-  x.fillRect(cx - bw / 2 - r, 0, bw + 2 * r, bh + r);
-  x.fillStyle = '#ffd84a';
-  x.fillRect(cx - bw / 2, Math.round(r / 2), bw, bh);
-  x.fillStyle = '#d83a2a';
-  x.fillRect(cx - r, Math.round(1.5 * r), 2 * r, Math.round(4 * r));
-  x.fillRect(cx - r, Math.round(6.5 * r), 2 * r, Math.max(1, Math.round(1.2 * r)));
-  bangCache.set(c, out);
   return out;
 }

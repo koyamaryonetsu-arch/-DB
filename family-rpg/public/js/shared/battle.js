@@ -64,6 +64,7 @@ import { classmateMult } from './battle-r33.js';
 // 第51回 C3: 幻の職業の しかる・消す・装備の 作りかえ・観客（battle-phantom-c.js）と 戦いの 天気（battle-weather.js）
 import { phantomCEffect, phantomCDamage } from './battle-phantom-c.js';
 import { weatherMult, weatherTick, weatherSnap, skillWeather } from './battle-weather.js';
+import { skyDamage } from './battle-sky.js';
 // 第66回 C班: 会長の 黄金のボディーガード（お金で 守る）・働き方改革の星の 定時の 回復（battle-r66c.js）
 import { goldGuard, r66cTurnStart } from './battle-r66c.js';
 // 第37回 A: サファラ闘技場の 王者の しかけ（属性の よろい。battle-arena.js）
@@ -349,6 +350,9 @@ export class Battle {
     this.talkWait = !!opts.talkWait;
     this.talk = null;
     this.talkSeq = 0;
+    // 第143回: フィールドの 天気（ふつうの 魔物との 戦いだけ。sky … 少しだけ 効く 天気・skyLook … 絵。battle-sky.js）
+    this.sky = opts.sky || null;
+    this.skyLook = opts.skyLook || null;
     this.canFlee = opts.canFlee !== false;
     this.boss = !!opts.boss;
     // 呪文が ふうじられた 場所（第4章 Step 4 の 王家のピラミッド 2階）: みかたも 敵も 呪文が 使えない（特技・道具は 使える）
@@ -2150,6 +2154,8 @@ export class Battle {
     dmg = yd;
     // 第51回 C3: 天気（味方と 敵で 属性の 強さが かわる）・夢のスタジアム鉄道の 観客（battle-phantom-c.js）
     dmg = phantomCDamage(this, c, t, dmg, info, ev);
+    // 第143回: その 日の 天気の 属性が 1わり 強い（battle-sky.js）
+    dmg = skyDamage(this, c, t, dmg, info);
     // 第85回 B班: 晴れの 天気で 烈火の炎の 系統の 炎の 技が ×1.3（今の 天気の 倍と 足さない。battle-r85b.js）
     dmg = r85bDamage(this, c, t, dmg, info, ev);
     // 第3部 第1章 第4幕: おかしの 人は 受ける ダメージが ふえる（battle-c9d.js）
@@ -2892,6 +2898,9 @@ export class Battle {
       temple: templeSnap(this),
       // 第51回 C3: 戦いの 天気（battle-weather.js）
       weather: weatherSnap(this),
+      // 第143回: フィールドの 天気（battle-sky.js）
+      sky: this.sky || undefined,
+      skyLook: this.skyLook || undefined,
       // 第3部 第1章 第1幕: 星の子の光（{ light, max }。いない 戦いは null。battle-c9a.js）
       spica: c9aSnap(this),
       // 敵の 強さ（1 … ふつう。ハードなどの ときは 画面に しるし）

@@ -32,6 +32,8 @@ import { monFrameAt, monPut, monWhite } from './battle-mon.js';
 import { allyFxKind } from './battle-allyfx.js'; // 味方の らんの しるし
 import { heavyLimit } from './frame-meter.js';
 import { whiteCopy, ctxOf, makeCanvas } from './render/pixel.js';
+import { skyLines } from '../shared/battle-sky.js';
+import { SkyBattle } from './render/sky-battle.js';
 import { battleBackground, Effects, BW, BH, BRES, glowSprite } from './render/battlefx.js';
 import { playK1 } from './render/skfx-k1.js'; // 第137回 K1: 超級・伝説の ふつうの 技の 絵
 import { warmBodies } from './render/skfx-m1-body.js';
@@ -438,6 +440,9 @@ export class BattleScene {
     this.talkWait = !!msg.snap.talkWait;
     this.fx = new Effects();
     this.bg = battleBackground(msg.snap.bg);
+    // 第143回: 背景の 天気（フィールドの 天気と 同じ。render/sky-battle.js）
+    const wx = msg.snap.skyLook;
+    this.skyBg = wx && wx !== 'clear' ? new SkyBattle(wx, BW, BH, this.game.field?.skyFx?.quality ?? 1) : null;
     this.queue = [];
     this.showing = null;
     this.time = 0;
@@ -456,11 +461,12 @@ export class BattleScene {
     const f = this.game.field;
     const bgm = sa ? sa.battleTrack({ snap: msg.snap, boss: this.boss, story: !!msg.story, mapId: f?.mapId, map: f?.map }) : msg.snap.bgm || (this.boss ? 'boss' : 'battle');
     this.game.audio.play(bgm, { force: true });
-    sa?.battleStart();
+    sa?.battleStart(msg.snap.skyLook);
     const names = this.enemyNames();
     if (msg.resume) this.say(['つなぎ直した！戦いの続きだ！']);
     else if (msg.joined) this.say([`${names}との戦いにかけつけた！`]);
-    else this.say([msg.preemptive === 'ally' ? '魔物はまだこちらに気づいていない！' : msg.preemptive === 'enemy' ? '魔物たちがいきなりおそいかかってきた！' : `${names}が現れた！`]);
+    else this.say([msg.preemptive === 'ally' ? '魔物はまだこちらに気づいていない！' : msg.preemptive === 'enemy' ? '魔物たちがいきなりおそいかかってきた！' : `${names}が現れた！`, ...skyLines(msg.snap, this.game.lastSky)]);
+    if (!msg.resume) this.game.lastSky = msg.snap.sky || null; // 第143回: 天気の 文（shared/battle-sky.js）
     // はじまった ときに もう 番が きている 自分の キャラ（つなぎ直し・かけつけ など）
     for (const id of this.mine) {
       const c = this.c.get(id);
@@ -2486,9 +2492,12 @@ export class BattleScene {
     }
     x.setTransform(1, 0, 0, 1, Math.round(so.x * R), Math.round(so.y * R));
     // 第138回: 大技の 背景が 前の コマで ぜんぶ おおって いたら、下に かくれる 背景は かかない（軽く する）
-    if (!this.fx.covered || so.x || so.y) x.drawImage(this.bgHi, 0, 0);
+    const hid = this.fx.covered && !so.x && !so.y;
+    if (!hid) x.drawImage(this.bgHi, 0, 0);
     this.fx.covered = false;
     x.setTransform(R, 0, 0, R, so.x * R, so.y * R);
+    const skyDt = Math.min(100, this.time - (this.skyT ?? this.time)); this.skyT = this.time;
+    if (this.skyBg && !hid) this.skyBg.drawBack(x, skyDt, this.game.audio);
     drawAxBack(x, this.fx);
     const snap = (v) => Math.round(v * R) / R;
     this.layout = this.computeLayout();
@@ -2640,6 +2649,7 @@ export class BattleScene {
       // バフ・デバフ・じわじわ回復の 札（足もと。のこりの 行動の 回数。battle-buffs.js）
       drawEnemyMarks(x, m, c, this.hudMarkBottom(), wk ? { below: WK_TAG_H + 1.5, rows: 1 } : undefined);
     }
+    this.skyBg?.drawFront(x, skyDt);
     this.fx.draw(x);
     x.setTransform(1, 0, 0, 1, 0, 0);
   }

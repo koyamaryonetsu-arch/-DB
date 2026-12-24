@@ -5,6 +5,7 @@
 //   kind … 'dash'（前に 出る）・'bite'（かみつく）・'swing'（ふる）・'cast'（となえる）
 import { MonCanvas, MonGlow, thicken, tintPixels, wave } from './mon-fine-kit.js';
 import { PURURINS } from './mon-fine-pururin.js';
+import { PURURIN_KNIGHT } from './mon-fine-pururin-knight.js';
 import { BEASTS } from './mon-fine-beast.js';
 import { DRAGONS } from './mon-fine-dragon.js';
 import { HUMANS } from './mon-fine-human.js';
@@ -42,7 +43,7 @@ import { NUSHI_DRAGON } from './mon-fine-nushi-dragon.js';
 import { NUSHI_ROBO } from './mon-fine-nushi-robo.js';
 
 export const MON_FINE = {
-  ...PURURINS, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
+  ...PURURINS, ...PURURIN_KNIGHT, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
   ...D1, // 第139回 けもの・鳥・虫・竜
   ...D2, // 第139回 人の形・よろい・ゴーレム
   ...D3A, ...D3B, ...D3C, // 第139回 せいれい・ゆうれい・植物・海

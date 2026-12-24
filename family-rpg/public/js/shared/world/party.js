@@ -7,7 +7,7 @@
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
 import { offList } from '../cmd-off.js';
 import { expGain } from '../data/exp-slow.js';
-import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, addItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js';
+import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, returnItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js';
 import { jobBattlesForLevel, JOBS } from '../data/jobs.js';
 import { NPC_SUPPORTS, GUESTS } from '../data/shops.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -285,7 +285,7 @@ export function stowGear(c, key) {
   for (const slot of SLOTS) {
     const id = e.char.equip[slot];
     if (!id) continue;
-    addItem(c, id, 1);
+    returnItem(c, id, 1);
     e.char.equip[slot] = null;
     out.push(ITEMS[id]?.name || id);
   }
@@ -415,7 +415,7 @@ export function companionRelease(world, s, key) {
   const e = companionOf(c, key);
   if (!e) return { ok: false, reason: '見つかりません' };
   if (e.kind !== 'monster' && e.kind !== 'npc') return { ok: false, reason: 'この仲間は酒場でずっと待っていてくれるよ' };
-  for (const slot of SLOTS) if (e.char.equip?.[slot]) addItem(c, e.char.equip[slot], 1);
+  for (const slot of SLOTS) if (e.char.equip?.[slot]) returnItem(c, e.char.equip[slot], 1);
   c.companions = c.companions.filter((x) => x !== e);
   c.partyKeys = c.partyKeys.filter((k) => k !== key);
   if (Array.isArray(c.wagonKeys)) c.wagonKeys = c.wagonKeys.filter((k) => k !== key);

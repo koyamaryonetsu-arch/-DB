@@ -617,8 +617,8 @@ export function itemTypeRank(id) {
   return t >= 0 ? 10 + t : 20;
 }
 
-// ならべかえ: 'got'（手に入れた順）/ 'kana'（あいうえお順）/ 'type'（種類順）
-export const ITEM_SORTS = { got: '手に入れた順', kana: 'あいうえお順', type: '種類順' };
+// ならべかえ: 'got'（入手順。ids を shared/got-order.js の byGot で ならべてから わたす）/ 'kana'（あいうえお順）/ 'type'（種類順）
+export const ITEM_SORTS = { got: '入手順', kana: 'あいうえお順', type: '種類順' };
 const ITEM_POS = new Map(Object.keys(ITEMS).map((id, i) => [id, i]));
 // きたえた 装備は もとの 装備の すぐ うしろ
 const itemPos = (id) => (ITEMS[id]?.base ? (ITEM_POS.get(ITEMS[id].base) ?? 0) + ITEMS[id].plus / 10 : ITEM_POS.get(id) ?? 0);

@@ -11,8 +11,11 @@ import { HeroCache } from './render/hero-cache.js';
 import { heroFace } from './render/hero-preview.js';
 import { shownEquip } from '../shared/look-equip.js';
 import { monsterCanvas, bigNpcCanvas, bigNpcScale } from './render/monsters.js';
-// より道 2.0: 手配の 魔物の 光・待って いる 人の「！」（render/qv-art.js）
-import { wantedCanvas, bangCanvas } from './render/qv-art.js';
+// より道 2.0: 手配の 魔物の 光（render/qv-art.js）
+import { wantedCanvas } from './render/qv-art.js';
+// 第142回 M: 人の 頭の 上の しるし（地図と 同じ 色と 形）
+import { headMark } from './render/map-marks.js';
+import { marksFor } from './quest-eyes.js';
 import { MONSTERS } from '../shared/data/monsters.js';
 // 第53回 D: 色ちがいの 仲間の 絵
 import { colorMon } from '../shared/data/variants.js';
@@ -20,14 +23,17 @@ import { makeCanvas, ctxOf, shade, flipCanvas, flipCanvasV } from './render/pixe
 import { chestCanvas as chestCanvas3d } from './render/tex3d.js';
 import { chestVanishes } from '../shared/data/fieldchests.js';
 import { boardCanvas } from './render/boards.js';
-import { el } from './ui/dom.js';
+import { el, toast } from './ui/dom.js';
 import { syncTreasureGates } from './ui/treasure.js';
 import { skyNpcSprite } from './render/sky-art.js';
 import { wagonDraws } from './render/wagon.js';
 import { drawTreasureGlow } from './render/treasure-glow.js';
+import { drawStairShine, tmFlagCanvas } from './render/tiles-tmap.js'; // 第142回 T: 宝の地図の 階段
 import { Weather } from './render/weather.js';
 import { flySpeed } from '../shared/data/sky.js';
 import { timeFlag } from '../shared/world/clock.js';
+import { SkyFx } from './render/sky-fx.js';
+import { isWet } from '../shared/world/weather.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
@@ -296,6 +302,9 @@ export class Field {
     this.stageView = null; // 芸の 舞台（台本の 'stage'）
     // 雪・ふぶき・火の粉（render/weather.js）
     this.weather = new Weather();
+    // 第143回: 雨・霧・風・虹（時計と 地方の 天気。render/sky-fx.js）
+    this.skyFx = new SkyFx(this);
+    this.skyFx.say = (text) => toast(text);
     addEventListener('resize', () => this.resize());
     this.resize();
   }
@@ -434,6 +443,7 @@ export class Field {
     if (f[0] === '@') { const r = c10cFieldFlag(this, f); if (r !== undefined) return r; }
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。client/c11c-view.js）
     if (f[0] === '@') { const r = c11cFieldFlag(this, f); if (r !== undefined) return r; }
+    if (f === '@rain') return isWet(this.skyFx.w?.kind) && this.skyFx.w.k > 0.3; // 第143回: 今 いる 所が 雨
     if (f[0] === '@') return this.game.sky ? timeFlag(f, this.game.sky.frac()) : false;
     const world = this.game.worldFlagSet;
     if (world && this.game.visitingLeader()) return world.has(f);
@@ -1153,6 +1163,7 @@ export class Field {
     noteC11cStage(this); // 第103回 A班: 曲の pairStage
     noteC11dStage(this); // 第104回 A班: 曲の towerStage
     this.heroes.tick();
+    if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1179,6 +1190,7 @@ export class Field {
       }
     }
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap); // 第140回 A班: 谷の 霧の海
+    this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら
     if (m.sparkles) {
       const now = Date.now();
@@ -1207,9 +1219,11 @@ export class Field {
       if (sp.x < x0 - 2 || sp.x > x1 + 2 || sp.y < y0 - 1 || sp.y > y1 + 4) continue;
       drawTreasureGlow(ctx, sp.x * TS + 8 - camX, sp.y * TS + 11 - camY, t, 1);
     }
+    for (const g of this.tmStairs(T.TM_STAIRS_NEW)) if (this.inSight(g.x, g.y, 1)) drawStairShine(ctx, g.x * TS + 8 - camX, g.y * TS + 8 - camY, t, 1);
     // ものを y の じゅんに ならべて かく
     const objs = [];
     const hasF = (f) => this.hasFlag(f);
+    for (const g of this.tmStairs(T.TM_STAIRS_DONE)) objs.push({ y: g.y + 0.1, draw: () => ctx.drawImage(tmFlagCanvas(), g.x * TS + 10 - camX, g.y * TS - 12 - camY) });
     for (const ch of m.chests) {
       if (!condOk(ch.show, hasF) || this.chestGone(ch)) continue;
       const ca = c9cChestAlpha(this, ch); // 第92回 A班: 天じょうの 宝箱・ゆかの 宝箱
@@ -1319,7 +1333,7 @@ export class Field {
       ctx.globalCompositeOperation = 'source-over';
     }
     // 雪・ふぶき・火の粉（第3章）・砂ぼこり・砂嵐（第4章。夜は かすみを くらく）。render/weather.js
-    this.weather.draw(ctx, this.vw, this.vh, this.lastDt || 16, this.weatherKind(), camX, camY, na);
+    this.drawWeather(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), camX, camY, na, true);
     this.renderLabels(camX, camY);
   }
 
@@ -1328,8 +1342,30 @@ export class Field {
     if (this.weatherOverride !== undefined && this.weatherOverride !== null) return this.weatherOverride || null;
     const m = this.map;
     if (!m) return null;
+    // 第143回: 時計で かわる 天気（world/weather.js）
+    if (this.skyFx.w) return this.skyFx.kind() || (this.flakes()[1] > 0.3 ? this.flakes()[0] : null);
+    return this.mapWeather();
+  }
+  // マップに 決まって いる 天気
+  mapWeather() {
+    const m = this.map;
     if (m.weatherAt) return m.weatherAt(Math.floor(this.me.x), Math.floor(this.me.y));
     return m.weather || null;
+  }
+
+  // 雪・砂などの つぶの しゅるいと 量（0〜1）。物語の 場面の 間は マップに 決まって いる 天気の まま
+  flakes() {
+    const fx = this.skyFx, own = this.mapWeather();
+    if (!fx.w || (this.weatherOverride !== undefined && this.weatherOverride !== null)) return [this.weatherKind(), 1];
+    const [kind, k] = fx.flake();
+    return own && !fx.inHouse && fx.show < 1 ? [own, k + (1 - fx.show)] : [kind, k];
+  }
+  // 空の 天気（人の 上）: 虹の ふもと → 雪・砂 → 雨・霧・風
+  drawWeather(ctx, P, camX, camY, na, flat) {
+    const dt = this.lastDt || 16, [kind, k] = this.flakes();
+    this.skyFx.drawSpot(ctx, P, flat);
+    this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
+    this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
   }
 
   // ───────────── 2.5D で かく ─────────────
@@ -1371,6 +1407,11 @@ export class Field {
       if (Math.abs(sp.x - this.me.x) > 26 || Math.abs(sp.y - this.me.y) > 26) continue;
       const p = P(sp.x + 0.5, sp.y + 0.55, 0.02);
       drawTreasureGlow(ctx, p.x, p.y, t, Math.max(0.6, p.k / 16));
+    }
+    for (const g of this.tmStairs(T.TM_STAIRS_NEW)) {
+      if (Math.abs(g.x - this.me.x) > 26 || Math.abs(g.y - this.me.y) > 26) continue;
+      const p = P(g.x + 0.5, g.y + 0.5, 0.02);
+      drawStairShine(ctx, p.x, p.y, t, Math.max(0.6, p.k / 16));
     }
     // なかまの しるし（たたかいちゅう・つうしんまち）
     const myParty = this.game.party?.id;
@@ -1491,7 +1532,7 @@ export class Field {
       }
       ctx.globalCompositeOperation = 'source-over';
     }
-    this.weather.draw(ctx, this.vw, this.vh, this.lastDt || 16, this.weatherKind(), this.me.x * TS, this.me.y * TS, na);
+    this.drawWeather(ctx, P, this.me.x * TS, this.me.y * TS, na, false);
     this.renderLabels(0, 0);
   }
 
@@ -1546,7 +1587,10 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'sand_ship'), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
-      out.push({ key: 'n:' + n.id, canvas: this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
+      const nc = npcSprite(n.sprite, s.dir, frame);
+      const hm = this.headOf(n);
+      if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
+      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
     }
     for (const s of this.syms.values()) {
       if (!this.inSight(s.x, s.y)) continue;
@@ -1861,13 +1905,24 @@ export class Field {
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
-    this.drawAt(this.bangOf(n, npcSprite(n.sprite, s.dir, frame)), s.x, s.y - (n.lift || 0), camX, camY, !n.deco);
+    const c = npcSprite(n.sprite, s.dir, frame);
+    this.drawAt(c, s.x, s.y - (n.lift || 0), camX, camY, !n.deco);
+    const hm = this.headOf(n);
+    if (hm) {
+      const k = headMark(hm), w = k.width / k.res;
+      this.drawFine(k, Math.round(s.x * TS - w / 2 - camX), Math.round((s.y - (n.lift || 0) - this.headBob()) * TS - c.height / (c.res || 1) - w + 4 - camY), w, w);
+    }
   }
 
-  // より道 2.0: 「あとで」で 待って いる 人の 頭の 上に「！」（n.bang … 出す 条件。maps/quests-v2.js）
-  bangOf(n, c) {
-    return n.bang && condOk(n.bang, (f) => this.hasFlag(f)) ? bangCanvas(c) : c;
+  // 第142回 M: 人（と しらべる 物）の 頭の 上の しるし。地図と 同じ 色と 形（赤の ひし形・青の 丸・青の ✓・黄色の「！」）
+  //   場面の 間は 出さない。「あとで」で 待って いる 人の「！」（n.bang … 出す 条件。maps/quests-v2.js）は、しるしを 出さない 設定でも 出す（前から）
+  headOf(n) {
+    if (this.stageView || this.game.script?.running) return null;
+    return marksFor(this.game).heads.get(n.id) || (n.bang && condOk(n.bang, (f) => this.hasFlag(f)) ? 'ask' : null);
   }
+
+  // 少し 上下に ゆれる（マスの 大きさで）
+  headBob() { return 0.05 + 0.05 * Math.sin(this.time / 260); }
 
   // 第64回 ⑥a: さがしている 魔物（素材の 入手先で えらんだ。ui/sources.js）は 赤く 点めつ
   huntTint(s, c) {
@@ -1919,6 +1974,11 @@ export class Field {
     const list = helper ? g.worldTreasure : (g.me?.treasureMaps || []).filter((tm) => !tm.found);
     const id = this.mapId;
     return list.filter((tm) => tm.map === id);
+  }
+
+  // 見つけた 宝の洞窟の 階段（この マップの もの。id … まだ〈TM_STAIRS_NEW〉か クリア済み〈TM_STAIRS_DONE〉）
+  tmStairs(id) {
+    return (this.map?.gates || []).filter((g) => g.tm && g.open === id && this.gateFlag(g.flag));
   }
 
   // まだ ひろって いない（光っている）きらきら

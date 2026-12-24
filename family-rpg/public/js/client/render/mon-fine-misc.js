@@ -61,7 +61,7 @@ function owl(cv, S) {
 const moonFx = (g, S) => { for (const [x, y, p] of [[-34, -52, 0], [32, -56, 0.5], [38, -14, 0.25]]) g.star(x, y, 2.2 * (0.3 + 0.8 * Math.sin(((S.t + p) % 1) * Math.PI)), '#ffeeb0'); };
 
 // ───── ひとくい箱: くいしんぼうの たびの 長持。ふたが 大きな 口、金具の 小さな 足、星の じょうまえ
-const PLUM = M6(['#3a1030', '#5c1c42', '#8c2e54', '#b84a68', '#e07c8c', '#ffd0cc'], '#220820'), PLUM2 = M6(['#4a1838', '#702848', '#a03c5c', '#cc5c74', '#f0929c', '#ffe0dc'], '#2a0c26'), TOOTH = M6(['#8c7a68', '#bcaa8c', '#e4d6b4', '#f8f0d8', '#ffffff', '#ffffff'], '#3e2c30');
+const PLUM = M6(['#420a16', '#6c121e', '#9c2028', '#c43832', '#ea7460', '#ffd0bc'], '#280610'), PLUM2 = M6(['#50101a', '#801a24', '#b22a2e', '#d84a3e', '#f68c74', '#ffe0cc'], '#300812'), TOOTH = M6(['#8c7a68', '#bcaa8c', '#e4d6b4', '#f8f0d8', '#ffffff', '#ffffff'], '#3e2c30');
 function box(cv, S) {
   const dn = S.down, op = dn ? 0.2 : 1 + S.breath * 0.12 + S.open * 0.75 - S.wind * 0.75, by = S.wind * 2.2 - S.hit * 3 + S.hurt * 1 + dn * 3, lx = S.hurt * 2.4, gap = 15 * op, t = -S.hit * 0.06 + S.hurt * 0.09 + S.sway * 0.012;
   const D = (x, y) => [x + lx, y + by], T = at(lx, -29 + by - gap, t, 1); // T … ふたの ふち

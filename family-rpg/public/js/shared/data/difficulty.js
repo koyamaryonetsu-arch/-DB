@@ -1,6 +1,6 @@
 // ゲームの むずかしさ（メニューの「設定」。キャラごとに のこる）
-// ・mainMarks … メインの 目標の 行き先（ピンクの しるし・仲間の「行き先は 北東の ほう」）を 出す
-// ・subMarks … たのまれごとの 行き先（水色・みどりの しるし）を 出す
+// ・mainMarks … メインの 目標の 行き先（赤の しるし・仲間の「行き先は 北東の ほう」）を 出す
+// ・subMarks … たのまれごとの 行き先（青の しるし）と、これから 受けられる 所（黄色の「！」）を 出す
 // ・exp … 戦いで もらえる 経験値の 倍率（1・0.75・0.5・0.25・0.1）。仲間・馬車の 仲間も おなじ 倍率
 // ・enemy … 敵の 強さの 倍率（1・1.2・1.5・2）。魔物の HP・MP・攻撃・守り・素早さ・魔力が この 倍に なる
 //   （もらえる 経験値・ゴールド・落とす 物は かわらない）。パーティーでは リーダーの 設定で 戦う（world/battles.js）
@@ -65,11 +65,11 @@ export function scaleExp(c, exp) {
   return Math.max(1, Math.round(exp * difficultyOf(c).exp));
 }
 
-// 地図の しるしを むずかしさで しぼる（kind: main / sub / subReady）
+// 地図の しるしを むずかしさで しぼる（kind: main / sub / subReady / ask）
 export function visibleMarks(c, marks) {
   const d = difficultyOf(c);
-  // ask … クエストの 画面で 自分で えらんだ 困っている人（第50回 N4）は いつも 出す
-  return marks.filter((m) => (m.kind === 'main' ? d.mainMarks : m.kind === 'ask' || d.subMarks));
+  // ask（これから 受けられる「！」）も subMarks。クエストの 画面で 自分で えらんだ 人（pin。第50回 N4）は いつも 出す
+  return marks.filter((m) => (m.kind === 'main' ? d.mainMarks : (m.kind === 'ask' && m.pin) || d.subMarks));
 }
 
 // 敵の 強さ（設定の「敵の強さ」）: 魔物 1体の HP（最大と 今）・MP・攻撃・守り・素早さ・魔力（回復の 力も）を rate 倍に する。

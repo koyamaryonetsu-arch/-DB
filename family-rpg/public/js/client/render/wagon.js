@@ -179,7 +179,7 @@ export function wagonSprite(dir, frame) {
 
 // ───────────── ついてくる うごき ─────────────
 // 町の 中・たてものの 中・船の 上・桟橋には 入らない（門の そとで 待つ）
-const NO_TILES = new Set([T.FLOOR_WOOD, T.FLOOR_STONE, T.DOOR, T.CARPET, T.PIER, T.STEPPING, T.STAIRS_DOWN, T.STAIRS_UP, T.CAVE_ENTRANCE, T.WATER, T.DEEP]);
+const NO_TILES = new Set([T.FLOOR_WOOD, T.FLOOR_STONE, T.DOOR, T.CARPET, T.PIER, T.STEPPING, T.STAIRS_DOWN, T.STAIRS_UP, T.TM_STAIRS_NEW, T.TM_STAIRS_DONE, T.CAVE_ENTRANCE, T.WATER, T.DEEP]);
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
 function townRects(mapId) {
   const out = [];

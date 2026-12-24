@@ -4,9 +4,12 @@ import { MAPS, tileAt } from '../../shared/maps/index.js';
 import { T } from '../../shared/tiles.js';
 import { hash2 } from '../../shared/rng.js';
 import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js';
-import { treasureHintLines, fromHereLine, tmPlaceShort } from '../../shared/data/treasure-hint.js';
+import { treasureHintLines, fromHereLine, tmPlaceShort, howToGoLine } from '../../shared/data/treasure-hint.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
+import { TM_REGIONS, TM_REGION } from '../../shared/data/treasure-regions.js';
+import { caveLeft } from '../../shared/maps/treasure-cave.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
+import { drawTmapDot, TM_NEW_COLOR, TM_DONE_COLOR } from '../render/tiles-tmap.js';
 
 // 第117回 T班: 金の 地図（金色）・謎の 地図（「？」）・テーマの しるし（地図の 一覧）
 //   （第75回・第89回の 地図が いっぱいの ときに どれを 捨てるか えらぶ まど〈askTreasureFull〉は なくした。持てる 地図は 99まい）
@@ -19,12 +22,17 @@ const CSS = `
 .tmap-view .tm-info { align-self: stretch; white-space: pre-wrap; line-height: 1.55; }
 .tmap-view .tm-hint { align-self: stretch; color: #ffd66b; }
 .tmap-view .menu { align-self: stretch; }
-.menu .tag.tm-new { color: #ffd66b; }
-.menu .tag.tm-found { color: #8fd0ff; }
-.menu .tag.tm-clear { color: var(--muted); }
+.menu .tag.tm-new { color: #ff9ccb; }
+.menu .tag.tm-found { color: ${TM_NEW_COLOR}; }
+.menu .tag.tm-clear { color: ${TM_DONE_COLOR}; }
+.map-legend .lg canvas.tm-dot { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.25em; }
+.tmap-ask .q { white-space: pre-line; color: var(--text, #fff); font-size: 1em; }
 .menu .tag.tm-th { color: #e8e4ff; border-color: rgba(232, 228, 255, 0.45); }
 .menu .tag.tm-myst { color: #d8a8ff; border-color: rgba(216, 168, 255, 0.6); }
 .menu .tag.tm-gold { color: #2a1c00; background: linear-gradient(180deg, #ffe98a, #e8b830); border-color: #ffe27a; }
+.menu .item.tm-row .r { color: var(--muted); font-size: 0.82em; white-space: nowrap; }
+.menu .item.tm-row { flex-shrink: 0; }
+.menu .item.tm-row .tag { white-space: nowrap; display: inline-block; }
 .tm-goldname { color: #ffe27a; text-shadow: 0 0 5px rgba(255, 210, 80, 0.6); }
 @media (orientation: landscape) and (max-height: 520px) {
   .tmap-view { width: min(94vw, 720px); display: grid; grid-template-columns: auto 1fr; align-items: start; }
@@ -39,7 +47,8 @@ function ensureCss() {
   document.head.append(el('style', { text: CSS }));
 }
 
-const STATE = (tm) => (tm.cleared ? ['tm-clear', 'クリア'] : tm.found ? ['tm-found', '発見'] : ['tm-new', '未発見']);
+// 第142回 T: フィールドの 階段・地図の 点と 同じ 色（発見 ＝ 金色・クリア ＝ 青い 灰色と 旗。未発見は 宝の 場所の 光の 赤むらさき）
+const STATE = (tm) => (tm.cleared ? ['tm-clear', '⚑クリア'] : tm.found ? ['tm-found', '発見'] : ['tm-new', '未発見']);
 
 // 道具の 一覧に ならべる 行
 // 第117回: テーマの しるし（炎・氷 …。謎の 地図は 入るまで「？」）・金の 地図は 金色
@@ -57,7 +66,8 @@ export function treasureRows(c) {
       `<span class="tag ${cls}">${label}</span>`,
     ].join('');
     const nameHtml = cave.gold ? `<span class="tm-goldname">${esc(name)}</span>` : esc(name);
-    return { html: `${nameHtml}${tags}`, label: name, value: `tm:${tm.id}`, tmap: tm.id };
+    // 第142回 T: どの 地方の 地図か（右に みじかく）
+    return { html: `${nameHtml}${tags}`, label: name, right: TM_REGION[tm.map]?.short || '', value: `tm:${tm.id}`, tmap: tm.id, cls: 'tm-row' };
   });
 }
 
@@ -72,7 +82,8 @@ function whereText(tm) {
 function nearHint(game, tm) {
   const f = game.field;
   if (!f?.me) return '';
-  return fromHereLine(tm, f.mapId, f.me.x, f.me.y);
+  // 第142回 T: ほかの 地方の 地図は、いちばん 近い ルーラの 行き先（千年前なら 時の砂時計）
+  return fromHereLine(tm, f.mapId, f.me.x, f.me.y) || (tm.found && tm.cleared ? '' : howToGoLine(tm, game.me, f.mapId));
 }
 
 // 第117回: どんな 洞窟か（テーマ・形・階の 数。謎の 地図は 入るまで ひみつ・金の 地図の しるし）
@@ -116,6 +127,21 @@ function tileLook(t) {
     case T.SWAMP: return ['#baa9a2', 'dot'];
     case T.BRIDGE_H: case T.BRIDGE_V: case T.PIER: return ['#b08a58', null];
     case T.CAVE_ENTRANCE: case T.STAIRS_DOWN: return ['#6a4a30', null];
+    // 第142回 T: 新しい 地方の 地形（雪・砂ばく・雲の上・第4部）
+    case T.SNOW: case T.DEEP_SNOW: return ['#f3ead0', 'dot'];
+    case T.SNOW_PATH: case T.C14A_ROAD: case T.STONE_PATH: return ['#d2b27c', null];
+    case T.SNOW_PINE: case T.PALM: case T.CACTUS: return ['#c9c58c', 'tree'];
+    case T.SNOW_ROCK: case T.ASH_ROCK: case T.SANDSTONE: case T.C14A_CLIFF: return ['#cdae84', 'mtn'];
+    case T.ASH: return ['#c9b08c', 'dot'];
+    case T.ICE: case T.CANAL_WATER: return ['#b9d2d2', 'wave'];
+    case T.LAVA: return ['#d8906a', 'wave'];
+    case T.DESERT: return ['#f0e1b6', 'dot'];
+    case T.DUNE: return ['#dcc08a', 'hill'];
+    case T.SAND_SEA: return ['#e0c48c', 'wave'];
+    case T.CLOUD_SEA: case T.C14A_MIST: return ['#dfe0d2', 'wave'];
+    case T.CLOUD_RIM: case T.C14A_MIST_THIN: return ['#e6dcb8', 'dot'];
+    case T.C13A_WHEAT: return ['#e8cc84', 'dot'];
+    case T.C12B_DRY_RIVER: return ['#cbb088', 'dot'];
     case T.FLOWERS: case T.TOWN_FLOWERS: return ['#ecd6a8', 'dot'];
     default:
       if (t >= 30 && t < 70) return ['#c29c6a', 'house'];
@@ -294,12 +320,12 @@ export function openTreasureMap(menu, id) {
 let gateSig = '';
 export function syncTreasureGates(game) {
   const list = (game?.me?.treasureMaps || []).filter((t) => t.found && MAPS[t.map]);
-  const sig = list.map((t) => `${t.map}:${t.x}:${t.y}:${t.seed}`).join('|');
+  const sig = list.map((t) => `${t.map}:${t.x}:${t.y}:${t.seed}:${t.cleared ? 1 : 0}`).join('|');
   if (sig === gateSig) return;
   gateSig = sig;
-  for (const id of ['overworld', 'sea']) {
+  for (const { map: id } of TM_REGIONS) {
     const m = MAPS[id];
-    if (!m) continue;
+    if (!m || !m.gates.some((gt) => gt.tm)) continue;
     m.gates = m.gates.filter((gt) => !gt.tm);
     m.gateAt = undefined;
   }
@@ -307,8 +333,111 @@ export function syncTreasureGates(game) {
     const m = MAPS[t.map];
     const closed = tileAt(m, t.x, t.y);
     if (closed === T.STAIRS_DOWN) continue;
-    m.gates.push({ x: t.x, y: t.y, closed, open: T.STAIRS_DOWN, flag: foundFlag(t.seed), tm: true });
+    // 第142回 T: まだ ＝ 金色に 光る 階段 / クリア済み ＝ 青い 灰色の 階段と 旗（render/tiles-tmap.js）
+    m.gates.push({ x: t.x, y: t.y, closed, open: t.cleared ? T.TM_STAIRS_DONE : T.TM_STAIRS_NEW, flag: foundFlag(t.seed), tm: true });
+    m.gateAt = undefined;
   }
+}
+
+// ───────────── 第142回 T: 地図の 画面の 点（見つけた 洞窟。フィールドの 階段と 同じ 色と 形。menu.js の renderMiniMap から）─────────────
+export function drawTreasureDots(game, ctx, canvas, x0, y0, pxPer, full) {
+  const f = game.field;
+  for (const g of f.map?.gates || []) {
+    if (!g.tm || !f.gateFlag(g.flag)) continue;
+    const px = (g.x + 0.5 - x0) * pxPer, py = (g.y + 0.5 - y0) * pxPer, r = full ? Math.max(4, pxPer * 1.2) : 3;
+    if (px < -r || py < -r || px > canvas.width + r || py > canvas.height + r) continue;
+    drawTmapDot(ctx, px, py, r, g.open === T.TM_STAIRS_DONE);
+  }
+}
+// 大きい 地図の 説明（この マップに ある 物だけ）
+export function treasureLegend(game) {
+  const f = game.field;
+  const list = (f.map?.gates || []).filter((g) => g.tm && f.gateFlag(g.flag));
+  if (!list.length) return null;
+  ensureCss();
+  const box = el('div', { class: 'map-legend small' });
+  for (const [id, name] of [[T.TM_STAIRS_NEW, '宝の洞窟（まだ）'], [T.TM_STAIRS_DONE, '宝の洞窟（クリア）']]) {
+    if (!list.some((g) => g.open === id)) continue;
+    const cv = makeCanvas(24, 24);
+    cv.className = 'tm-dot';
+    drawTmapDot(ctxOf(cv), 12, 13, 8, id === T.TM_STAIRS_DONE);
+    box.append(el('span', { class: 'lg' }, cv, name));
+  }
+  return box;
+}
+
+// ───────────── 第142回 T:「この地図をどうする？」─────────────
+// クリアした 洞窟から 外へ 出ると、サーバーが 地図に しるし（ask）を つける（world/treasure.js の askOnLeave）。
+// フィールドで 手が あいて いる ときに 1回だけ 聞く（だいほんでは ないので、家族の 戦いや 移動を 止めない。戦いが 始まったら とじて、あとで 聞く）
+let askBox = null;
+let gateMe = null;
+export function treasureAskText(me, tm) {
+  const left = caveLeft(me?.chests, tm);
+  const rest = [left.chests ? `まだ開けていない宝箱が${left.chests}こ` : '', left.eggs ? '魔物の卵の宝箱が1こ' : ''].filter(Boolean).join('と、');
+  return {
+    left: left.chests + left.eggs,
+    text: `この地図の洞窟は、もうクリアした。\n（${tmTitle(tm)}）${rest ? `\n★${rest}、残っている！` : ''}\n地図をどうする？`,
+  };
+}
+function closeTreasureAsk(game) {
+  if (!askBox) return;
+  askBox.menu?.blur();
+  askBox.box.remove();
+  askBox = null;
+  game.menuOpen = false;
+}
+// まいフレーム（game.js の update から）
+export function updateTreasureAsk(game) {
+  // 地図を 手ばなした あとなど、同じ マップに いる まま 階段が かわる
+  if (game.me !== gateMe) {
+    gateMe = game.me;
+    if (game.field?.map) syncTreasureGates(game);
+  }
+  const free = game.state === 'field' && !game.busy;
+  if (askBox) {
+    if (!free && !askBox.confirm) closeTreasureAsk(game);
+    return;
+  }
+  if (!free || game.menuOpen || !game.me || game.sky?.flying || MAPS[game.field?.mapId]?.tm) return;
+  const tm = (game.me.treasureMaps || []).find((t) => t.ask && t.cleared && !t.keep && t.id !== askSent.id);
+  if (!tm || document.querySelector('.choice, .modal-back')) return;
+  showTreasureAsk(game, tm);
+}
+const askSent = { id: null };
+function showTreasureAsk(game, tm) {
+  ensureCss();
+  const sfx = (x) => game.audio.sfx(x);
+  const { text, left } = treasureAskText(game.me, tm);
+  const box = el('div', { class: 'win choice sky-choice tmap-ask' }, el('div', { class: 'q', text }));
+  const send = (op) => {
+    closeTreasureAsk(game);
+    askSent.id = tm.id; // 返事が とどくまで もう 1回 出さない
+    setTimeout(() => { if (askSent.id === tm.id) askSent.id = null; }, 4000);
+    game.net.send({ t: 'menu', action: 'tmap', op, id: tm.id });
+  };
+  const menu = new ListMenu(game.input, {
+    items: [{ label: '残す（また入れる）', value: 'keep' }, { label: '無くす', value: 'discard' }],
+    sound: sfx,
+    back: null,
+    onCancel: () => send('keep'),
+    onSelect: async (it) => {
+      if (it.value === 'keep' || !left) return send(it.value);
+      // 宝箱が のこって いる ときだけ、もう 1回 たしかめる
+      menu.blur();
+      askBox.confirm = true;
+      const ok = await confirmBox(game.input, 'まだ開けていない宝箱がある。\nそれでも、この地図を無くしますか？', '無くす', 'やめる', sfx);
+      if (!askBox) return;
+      askBox.confirm = false;
+      if (ok) send('discard');
+      else menu.focus();
+    },
+  });
+  box.append(menu.root);
+  document.getElementById('ui').append(box);
+  askBox = { box, menu, confirm: false };
+  game.menuOpen = true;
+  sfx('sparkle');
+  menu.focus();
 }
 
 // ───────────── 地図の みじかい 説明 ─────────────

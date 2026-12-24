@@ -6,51 +6,55 @@
 //   ・止まった マスの えんしゅつ（金貨・宝箱・わな・ワープの うず・回復の きらきら・星・戦いの ひかり）
 //   ・盤ごとの 背景と かざり（草原・砂ばく・空・黄金・伝説）・地下の 道の ほらあな・のこりの 回数と ゴールまでの マス
 //   ・ルーレット・竜に 乗って 飛ぶ・落とし穴・はしご・ゴールの 花火と 紙ふぶき
+// 第141回 B組: マスは 全部 絵（sugoroku-icons.js）・地面と 景色は 1まいの 絵（sugoroku-scene.js。毎コマは おくだけ）・竜は こまかい 魔物の 絵
 //   ・speed … タップ／A で 3倍の 早さ（ui/sugoroku.js）。時間は ぜんぶ vt（早さを かけた 時間）で すすむ
 import { monsterCanvas } from './monsters.js';
 import { miniNow, putMini } from './mon-mini.js';
 import { riderPart } from './rider.js';
 import { nextOptions } from '../../shared/data/sugoroku.js';
 import { drawDie3D, dieOrient, rotAxis, mul3, Sparks, drawWheel, firework, rocket, confetti } from './sugoroku-fx.js';
-import { drawTile, drawIcon, drawBackdrop, drawProps, drawCave, roundRect } from './sugoroku-deco.js';
+import { drawTile, drawIcon, roundRect } from './sugoroku-deco.js';
+import { buildScene, drawMovers, drawCaveLight } from './sugoroku-scene.js';
 
 const FONT = "'KizunaDot', 'DotGothic16', monospace";
 
-// マスの 色と しるし
+// マスの 色（絵は sugoroku-icons.js。覚えた 色は 変えない）
 export const SQ_LOOK = {
-  start: { c: '#3a6ad0', t: 'スタート', small: true },
-  goal: { c: '#e0a818', t: 'ゴール', small: true },
-  none: { c: '#7a7a8e', t: '・' },
-  gold: { c: '#d8a828', t: 'G' },
-  item: { c: '#3a9a5a', t: '道具', small: true },
-  inn: { c: '#d85a8a', t: '宿' },
-  trap: { c: '#6a2aa0', t: '！' },
-  fwd: { c: '#2a8ad8', t: '→' },
-  back: { c: '#b85a2a', t: '←' },
-  warp: { c: '#18a8b0', t: '◎' },
-  event: { c: '#8a5ad8', t: '？' },
-  battle: { c: '#c02a2a', t: '戦' },
-  chest: { c: '#9a6020', t: '宝' },
-  switch: { c: '#4a4a5a', t: '切' },
-  dice: { c: '#e8e8f0', t: '' },
-  slot: { c: '#d8307a', t: '7' },
-  boss: { c: '#4a0818', t: 'ボス', small: true },
-  vault: { c: '#c89018', t: '宝部屋', small: true },
-  shop: { c: '#1a7a7a', t: '店' },
-  star: { c: '#e8c838', t: '★' },
-  dragon: { c: '#1f6a3a', t: '竜' },
-  sand: { c: '#b89858', t: '砂' },
+  start: { c: '#3a6ad0' },
+  goal: { c: '#e0a818' },
+  none: { c: '#7a7a8e' },
+  gold: { c: '#d8a828' },
+  item: { c: '#3a9a5a' },
+  inn: { c: '#d85a8a' },
+  trap: { c: '#6a2aa0' },
+  fwd: { c: '#2a8ad8' },
+  back: { c: '#b85a2a' },
+  warp: { c: '#18a8b0' },
+  event: { c: '#8a5ad8' },
+  battle: { c: '#c02a2a' },
+  chest: { c: '#9a6020' },
+  switch: { c: '#4a4a5a' },
+  dice: { c: '#e8e8f0' },
+  slot: { c: '#d8307a' },
+  boss: { c: '#4a0818' },
+  vault: { c: '#c89018' },
+  shop: { c: '#1a7a7a' },
+  star: { c: '#e8c838' },
+  dragon: { c: '#1f6a3a' },
+  sand: { c: '#b89858' },
   // 第50回 D2
-  bonus: { c: '#e04a9a', t: '×2' },
-  wheel: { c: '#3a2a6a', t: '回' },
-  hunt: { c: '#7a4a1a', t: '？' },
-  merchant: { c: '#2a8a6a', t: '商' },
-  gift: { c: '#5aa8c8', t: '品' },
-  cheer: { c: '#f08aa8', t: '応' },
-  hole: { c: '#5a4a3a', t: '穴' },
-  ladder: { c: '#6a4a2a', t: '上' },
+  bonus: { c: '#e04a9a' },
+  wheel: { c: '#3a2a6a' },
+  hunt: { c: '#7a4a1a' },
+  merchant: { c: '#2a8a6a' },
+  gift: { c: '#5aa8c8' },
+  cheer: { c: '#f08aa8' },
+  hole: { c: '#5a4a3a' },
+  ladder: { c: '#6a4a2a' },
 };
 
+// 景色の 外（ゆれた 時に すこし 見える）の 色
+const BASE = { grass: '#74c556', desert: '#eec27a', sky: '#b8e4ff', gold: '#4a1668', legend: '#171150' };
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeOut = (k) => 1 - Math.pow(1 - k, 3);
 // 1だん目の 上の よはく（こまの 頭が マスから はみ出す 分）
@@ -58,6 +62,9 @@ const TOP_PAD = 0.5;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // さいころの はね（[はじめ, おわり, 高さ]）
 const BOUNCE = [[0, 0.42, 1], [0.42, 0.68, 0.42], [0.68, 0.86, 0.16], [0.86, 1, 0]];
+
+// 竜の背の 竜（こまかい 魔物の 絵）
+export const DRAGON = 'star_wyvern';
 
 export class SgBoardView {
   constructor(canvas, board, { sprite } = {}) {
@@ -110,6 +117,8 @@ export class SgBoardView {
     this.alive = false;
     cancelAnimationFrame(this.raf);
     this.ro?.disconnect();
+    this.sceneIs = null;
+    this.sceneKey = '';
     // まっている うごきは ぜんぶ おわらせる（まどを とじても 止まらない）
     for (const a of this.anims.splice(0)) { try { a.fn?.(1); } catch { /* */ } a.resolve(); }
   }
@@ -171,9 +180,10 @@ export class SgBoardView {
     const b = this.board;
     const { w, h } = this.size;
     const all = Math.min(w / (b.w + 0.5), (h - this.hudH()) / (b.h + TOP_PAD + this.botPad()));
-    if (this.mode === 'all') return all;
-    // 入りきる 盤でも スマホでは 少し 大きく（こまを 追う）
-    const base = all >= 34 ? clamp(all, 46, 72) : Math.max(40, Math.min(52, all * 1.6));
+    if (this.mode === 'all') return Math.min(all, 96);
+    // 入りきる 盤でも スマホでは 少し 大きく（こまを 追う）。PC の 広い 画面では もっと 大きく
+    const big = w >= 620 && h >= 480;
+    const base = all >= 34 ? clamp(all, big ? 58 : 46, big ? 88 : 72) : Math.max(40, Math.min(big ? 72 : 52, all * 1.7));
     return base * this.zoom;
   }
 
@@ -196,6 +206,25 @@ export class SgBoardView {
     };
     return [want(b.w, w, this.tok.x + 0.5, 0.3, 0.3),
       want(b.h, h, this.tok.y + 0.5 + Math.min(0, this.tok.lift) * 0.5, this.hudH() / c + TOP_PAD, this.botPad())];
+  }
+
+  // 地面と 景色の 1まい（大きさ・スイッチが かわった 時だけ かきなおす）
+  scene(sw = 0) {
+    const { w, h } = this.size, b = this.board, z = this.zoom;
+    this.zoom = 1;
+    const c = this.cell();
+    this.zoom = z;
+    const key = `${w}|${h}|${this.dpr}|${this.mode}|${sw}|${c.toFixed(1)}`;
+    if (this.sceneKey === key) return this.sceneIs;
+    // 盤の まわり: 画面の はしまで ＋ ゆれ・ひきの カメラの 分
+    const mx = Math.max(1, (w / c - b.w) / 2) + 0.8, my = Math.max(0.6, h / c - b.h) + 0.8;
+    const top = this.hudH() / c + TOP_PAD + 0.8;
+    // かざりを おく 所（入りきる 盤は あいた 所 ぜんぶ）
+    const side = Math.max(0.25, (w / c - b.w) / 2 - 0.05), free = Math.max(0, (h - this.hudH()) / c - TOP_PAD - b.h - this.botPad()) / 2;
+    this.sceneIs = buildScene(b, c, this.dpr, { l: mx, r: mx, t: Math.max(top, my), b: Math.max(1.4, my) }, sw,
+      { l: side, r: side, t: TOP_PAD + free + 0.25, b: this.botPad() + free });
+    this.sceneKey = key;
+    return this.sceneIs;
   }
 
   setRun(run, { snap = false } = {}) {
@@ -444,8 +473,8 @@ export class SgBoardView {
         break;
       case 'gift':
         if (opt.sp) {
-          const img = miniNow(opt.sp, 32) || monsterCanvas(opt.sp, 0, 32);
-          if (img) sp.add({ x: x + 0.85, y: y + 0.3, max: 1800, size: 0.5, kind: 'img', img });
+          const img = miniNow(opt.sp, 40) || monsterCanvas(opt.sp, 0, 32), side = this.tok.x > this.board.w - 2.2 ? -1 : 1;
+          if (img) sp.add({ x: x + 1.05 * side, y: y + 0.4, max: 2400, size: 0.95, kind: 'img', img });
         }
         for (let i = 0; i < 5; i++) sp.add({ x: x + 0.85, y: y - 0.4, vx: (R() - 0.5) * 0.6, vy: -0.7, max: 1000, size: 0.09, color: '#ff8ab0', kind: 'heart' });
         break;
@@ -472,12 +501,18 @@ export class SgBoardView {
     this.party = true;
     confetti(this.sp, w, 60);
     for (let i = 0; i < 6; i++) {
-      setTimeout(() => {
+      this.sleep(i * 380).then(() => { // 早おくりで いっしょに 早く
         if (!this.alive) return;
         const x = w * (0.15 + Math.random() * 0.7);
         rocket(this.sp, x, h, h * (0.15 + Math.random() * 0.25), (fx, fy) => { firework(this.sp, fx, fy, 0.8 + Math.random() * 0.5); this.onPop?.(); });
-      }, i * 380);
+      });
     }
+  }
+
+  // こまが 画面の 上の 半分に いる（カードは 下に 出す）
+  tokenHigh() {
+    const { oy, c } = this.view || {};
+    return !c || oy + (this.tok.y + 0.5) * c < this.size.h * 0.52;
   }
 
   // 画面の 点 → マス（タップで 分かれ道を 選ぶ）
@@ -515,76 +550,37 @@ export class SgBoardView {
       else { ox += (Math.random() - 0.5) * this.shake.amp * 2 * (1 - k); oy += (Math.random() - 0.5) * this.shake.amp * 2 * (1 - k); }
     }
     this.view = { ox, oy, c };
-    drawBackdrop(ctx, w, h, now, b.theme, ox, oy);
-    drawProps(ctx, b, this.occ, ox, oy, c, now, w, h);
-    drawCave(ctx, this.under, ox, oy, c, now);
     const run = this.run;
     const sw = run?.sw || 0;
-    const cx = (s) => ox + (s.x + 0.5) * c, cy = (s) => oy + (s.y + 0.5) * c;
-    // 道（ふちどり → 道 → まん中の 点線）
-    ctx.lineCap = 'round';
-    const roads = [];
-    for (const s of b.sq) {
-      s.next.forEach((n, k) => {
-        let closed = false;
-        if (s.gate !== undefined && s.next.length > 1) closed = k !== ((s.gate === 1) === !!sw ? 1 : 0);
-        roads.push([s, b.sq[n], closed]);
-      });
-    }
-    for (const pass of [0, 1, 2]) {
-      for (const [s, t, closed] of roads) {
-        if (closed && pass !== 1) continue;
-        ctx.setLineDash(pass === 2 ? [c * 0.08, c * 0.14] : closed ? [c * 0.12, c * 0.12] : []);
-        ctx.strokeStyle = pass === 0 ? 'rgba(60,30,10,0.45)' : pass === 2 ? 'rgba(255,255,255,0.55)' : closed ? 'rgba(40,20,20,0.45)' : s.under ? '#a88a6a' : 'rgba(255,244,214,0.95)';
-        ctx.lineWidth = pass === 0 ? c * 0.34 : pass === 1 ? c * 0.24 : Math.max(1.5, c * 0.04);
-        ctx.beginPath();
-        ctx.moveTo(cx(s), cy(s));
-        ctx.lineTo(cx(t), cy(t));
-        ctx.stroke();
-        if (closed && pass === 1) {
-          ctx.setLineDash([]);
-          const mx = (cx(s) + cx(t)) / 2, my = (cy(s) + cy(t)) / 2;
-          ctx.strokeStyle = '#ff5a4a';
-          ctx.lineWidth = Math.max(2, c * 0.08);
-          const r = c * 0.13;
-          ctx.beginPath();
-          ctx.moveTo(mx - r, my - r); ctx.lineTo(mx + r, my + r);
-          ctx.moveTo(mx + r, my - r); ctx.lineTo(mx - r, my + r);
-          ctx.stroke();
-        }
-      }
-    }
-    ctx.setLineDash([]);
+    const sc = this.scene(sw);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'low'; // どの 絵も 画面の 大きさで かいて ある
+    ctx.fillStyle = BASE[b.theme] || BASE.grass;
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(sc.cv, ox - sc.ext.l * c, oy - sc.ext.t * c, sc.gw * c, sc.gh * c);
+    drawMovers(ctx, b.theme, sc, w, h, now, ox, oy, c);
+    drawCaveLight(ctx, this.under, ox, oy, c, now);
     // マス
     const pulse = 0.5 + 0.5 * Math.sin(now / 160);
     for (const s of b.sq) {
       const L = SQ_LOOK[s.t] || SQ_LOOK.none;
       const x = ox + s.x * c, y = oy + s.y * c;
-      if (x < -c || y < -c || x > w + c || y > h + c) continue;
+      if (x < -c * 1.1 || y < -c * 1.1 || x > w + c * 0.1 || y > h + c * 0.1) continue;
       const pad = c * 0.07, sz = c - pad * 2;
       const done = (s.t === 'star' && run?.stars?.includes(s.i)) || (s.t === 'boss' && run?.bosses?.includes(s.boss));
-      drawTile(ctx, s, x, y, c, L, { done, now, under: s.under });
-      if (s.t === 'dice') drawDieFace(ctx, x + c / 2, y + c / 2, sz * 0.62, 5, '#fff', '#2a2a3a');
-      else if (s.t === 'boss' && !done) {
+      drawTile(ctx, s, x, y, c, L, { done, now, res: this.dpr });
+      if (s.t === 'boss' && !done) {
         const sp = b.bosses?.[s.boss]?.group?.[0]?.[0];
-        const bob = Math.floor(now / 400) % 2, mini = sp ? miniNow(sp, 24) : null; // こまかい 絵は 1まい。ふわっと うごかす
-        const img = sp && !mini ? monsterCanvas(sp, bob, 24) : null;
-        if (mini) putMini(ctx, mini, x + c / 2, y + c / 2 - Math.sin(now / 300) * sz * 0.025, sz * 0.9);
+        const mini = sp ? miniNow(sp, 40) : null; // こまかい 絵は 1まい。ふわっと うごかす
+        const img = sp && !mini ? monsterCanvas(sp, Math.floor(now / 400) % 2, 24) : null;
+        if (mini) putMini(ctx, mini, x + c / 2, y + c * 0.44 - Math.sin(now / 300) * sz * 0.03, sz * 1.12);
         else if (img) {
           const k = (sz * 0.86) / Math.max(img.width, img.height);
           ctx.imageSmoothingEnabled = false;
           ctx.drawImage(img, x + c / 2 - (img.width * k) / 2, y + c / 2 - (img.height * k) / 2, img.width * k, img.height * k);
+          ctx.imageSmoothingEnabled = true;
         }
-      } else if (done || !drawIcon(ctx, s.t, x + c / 2, y + c / 2, sz, now, s)) {
-        let t = L.t;
-        if ((s.t === 'fwd' || s.t === 'back') && s.n) t = s.t === 'fwd' ? `→${s.n}` : `${s.n}←`;
-        ctx.fillStyle = s.t === 'star' && !done ? '#7a4a08' : s.t === 'goal' || s.t === 'gold' || s.t === 'sand' ? '#3a2208' : '#fff';
-        const fs = L.small || t.length > 1 ? Math.max(9, sz * (t.length >= 3 ? 0.27 : 0.36)) : sz * 0.56;
-        ctx.font = `${Math.round(fs)}px ${FONT}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(t, x + c / 2, y + c / 2 + 1);
-      }
+      } else drawIcon(ctx, s.t, x + c / 2, y + c / 2, sz, now, s, { done, res: this.dpr });
       // 分かれ道・竜の背の 行き先
       const k = this.hl.indexOf(s.i);
       if (k >= 0) {
@@ -604,6 +600,7 @@ export class SgBoardView {
       }
     }
     const toPx = (gx, gy) => [ox + gx * c, oy + gy * c];
+    this.drawGuest(ctx, ox, oy, c, now);
     this.drawToken(ctx, ox, oy, c, now);
     this.sp.draw(ctx, toPx, c, false);
     this.drawHud(ctx, w, h, now);
@@ -648,6 +645,30 @@ export class SgBoardView {
     }
   }
 
+  // 竜の 絵（まんなかが x, y・長い 辺が s）。こまかい 絵が まだの 間は これまでの 絵
+  putDragon(ctx, x, y, s) {
+    const mini = miniNow(DRAGON, 40);
+    if (mini) { putMini(ctx, mini, x, y, s); return; }
+    const im = monsterCanvas(DRAGON, 0, 64);
+    if (!im) return;
+    const k = s / Math.max(im.width, im.height);
+    ctx.drawImage(im, x - (im.width * k) / 2, y - (im.height * k) / 2, im.width * k, im.height * k);
+  }
+
+  // 竜の背の マス: 乗せて くれる 竜が となりで まっている
+  drawGuest(ctx, ox, oy, c, now) {
+    const on = this.run?.pending?.kind === 'dragon' && !this.riding;
+    this.guest = clamp((this.guest || 0) + (on ? 0.05 : -0.12), 0, 1);
+    if (!this.guest) return;
+    const k = easeOut(this.guest), s = c * (this.mode === 'all' ? 3.4 : 2.6), side = this.tok.x > this.board.w / 2 ? -1 : 1;
+    const x = ox + (this.tok.x + 0.5 + side * (this.mode === 'all' ? 1.9 : 1.5)) * c, y = oy + (this.tok.y - 0.1) * c - (1 - k) * c * 3 + Math.sin(now / 420) * c * 0.06;
+    ctx.globalAlpha = k;
+    ctx.fillStyle = 'rgba(10,4,30,0.3)';
+    ctx.beginPath(); ctx.ellipse(x, y + s * 0.47, s * 0.3, s * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+    this.putDragon(ctx, x, y, s);
+    ctx.globalAlpha = 1;
+  }
+
   drawToken(ctx, ox, oy, c, now) {
     const t = this.tok;
     if (!this.sprite || t.i === undefined) return;
@@ -679,12 +700,14 @@ export class SgBoardView {
     ctx.save();
     ctx.translate(gx, by);
     if (this.riding) {
-      // 竜の 上に 乗る
+      // 竜の 上に 乗る（はばたいて 上下）
+      const flap = Math.sin(this.vt / 95);
       ctx.save();
-      ctx.translate(0, -c * 0.05);
-      drawDragonUnder(ctx, c * 0.62, this.vt, t.dir === 'left');
+      ctx.rotate((t.dir === 'left' ? -1 : 1) * 0.1);
+      ctx.scale(1 + flap * 0.05, 1 - flap * 0.07);
+      this.putDragon(ctx, 0, -c * 0.22, c * 2.3);
       ctx.restore();
-      ctx.translate(0, -c * 0.18);
+      ctx.translate(0, -c * (0.62 - flap * 0.05));
     }
     if (t.rot) ctx.rotate(t.rot);
     ctx.imageSmoothingEnabled = p.k > 2;
@@ -806,31 +829,6 @@ export class SgBoardView {
   }
 }
 
-// 竜（こまの 下）
-function drawDragonUnder(ctx, sz, t, flip) {
-  ctx.save();
-  if (flip) ctx.scale(-1, 1);
-  const flap = Math.sin(t / 90);
-  ctx.lineWidth = Math.max(1, sz * 0.05);
-  ctx.strokeStyle = '#0a3a1a';
-  for (const s of [1, -1]) {
-    ctx.fillStyle = s > 0 ? '#1f7a44' : '#3aba6a';
-    ctx.beginPath();
-    ctx.moveTo(-sz * 0.1, -sz * 0.05);
-    ctx.quadraticCurveTo(-sz * 0.5, -sz * (0.6 + flap * 0.5), -sz * 1.0, -sz * (0.45 + flap * 0.6));
-    ctx.lineTo(-sz * 0.55, -sz * 0.02);
-    ctx.closePath();
-    ctx.fill(); ctx.stroke();
-  }
-  ctx.fillStyle = '#2a9a5a';
-  ctx.beginPath(); ctx.ellipse(0, 0, sz * 0.7, sz * 0.26, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-sz * 0.6, 0); ctx.quadraticCurveTo(-sz * 1.05, sz * 0.2, -sz * 1.25, -sz * 0.12); ctx.lineTo(-sz * 0.55, -sz * 0.1); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(sz * 0.8, -sz * 0.16, sz * 0.26, sz * 0.18, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffe84a';
-  ctx.beginPath(); ctx.arc(sz * 0.88, -sz * 0.21, sz * 0.05, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-}
-
 // ゴールまでの マス数（スイッチ sw のとき。落とし穴・はしごは 0マスで とぶ）
 function goalDist(b, sw) {
   const d = b.sq.map(() => Infinity);
@@ -871,19 +869,4 @@ export function drawDieFace(ctx, cx, cy, size, n, face = '#fff', pip = '#c0202a'
     ctx.textBaseline = 'middle';
     ctx.fillText(String(n), cx, cy + 1);
   }
-}
-
-// さいころの 絵（ボタンに つかう 小さな 画像）
-const dieCache = new Map();
-export function dieURL(n = 5, gold = false) {
-  const key = `${n}:${gold}`;
-  if (dieCache.has(key)) return dieCache.get(key);
-  if (typeof document === 'undefined') return '';
-  const cv = document.createElement('canvas');
-  cv.width = 40;
-  cv.height = 40;
-  drawDieFace(cv.getContext('2d'), 20, 20, 34, n, gold ? '#ffd84a' : '#fff');
-  const u = cv.toDataURL();
-  dieCache.set(key, u);
-  return u;
 }
