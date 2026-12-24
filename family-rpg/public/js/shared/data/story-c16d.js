@@ -13,6 +13,7 @@ import { ROOT_POS16D as R, FOREST_POS16D as F, SWAMP16D as W, HEART_POS16D as H,
 import { MONSTERS } from './monsters.js';
 import { C16D_OBJ, objective16d } from './c16d-objective.js';
 import { D } from './story-c15c.js';
+import { gift16 } from './story-c16b.js';
 import { mergeBossHints } from './boss-hints.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -193,7 +194,7 @@ const fight = () => [...showMon(C16D_BATTLE.hiemoe), ['battle', C16D_BATTLE.hiem
 // ───── 5 そろう ─────
 const calmScene = (again) => [
   ['bgm', null], ...(again ? stage('~steam') : [hie('~steam')]), bd(SIDE[0], SIDE[1], 'up', 5),
-  sfx('c15_sneeze'), ...N('ぽふん。\n炎が、まるい湯気になった。'),
+  ...(again ? [sfx('c15_sneeze'), ...N('ぽふん。\n炎が、まるい湯気になった。')] : []), // 勝った 時は、戦いの さいごの 文が 同じ 言葉
   w(500), hie('~calm'), ...N('竜は、目をこすって\nくるんと、丸くなった。'),
   w(600), ...N('すう。…すう。'),
   ...S(SP, '寝ちゃった。'),
@@ -283,11 +284,11 @@ export function c16dScripts(open) {
     c16d_north_event: on((x) => (x.flag(C16D.name) ? [] : [...N('奥の光が、まぶしくて、\n前が見えない。'), ['teleport', HEART, H.light.x + 3, H.light.y + 3, 'down']])),
     c16d_door_event: on((x) => (x.flag(C16D.name) && !x.flag(C16D.act4) ? doorScene() : [])),
     c16d_x_plate: on((x) => (x.flag(C16D.name) ? plateSteps() : [])),
-    c16d_x_hiemoe: on(() => N('竜は、丸くなって寝ている。\n時々、しっぽが燃えて、凍る。')),
+    c16d_x_hiemoe: on((x) => [...N('竜は、丸くなって寝ている。\n時々、しっぽが燃えて、凍る。'), ...(x.flag(C16D.boss) ? [gift16(C16D_MARK.g1, 'c16df_hiemoe', '竜が、寝たまま、しっぽをふった。\nまるい物が、ころんと転がってきた。')] : [])]),
     c16d_x_heart: on((x) => (x.flag(C16D.boss) ? [...heartBeat(), ...N('ドン、ドコ、ドン。\n…こっちの胸の音と、同じだ。')] : N('赤い光と、青い光が\n別々に、打っている。'))),
-    c16d_x_drum: on((x) => (x.flag(C16D.boss) ? [sfx('c15_don'), ...N('軽く、打ってみた。\n心臓が、一回おまけをくれた。'), sfx('c15_doko')] : N('平たい石だ。\n真ん中が、少しへこんでいる。'))),
+    c16d_x_drum: on((x) => (x.flag(C16D.boss) ? [sfx('c15_don'), ...N('軽く、打ってみた。\n心臓が、一回おまけをくれた。'), sfx('c15_doko'), gift16(C16D_MARK.g2, 'c16df_bachi', '太鼓のうらに、大きなばちがあった。\n山が「ドン」と鳴った。くれるらしい。')] : N('平たい石だ。\n真ん中が、少しへこんでいる。'))),
     c16d_x_door: on((x) => (x.flag(C16D.act4) ? [sfx('c15_knock'), w(900), ...N('こつん、と打ってみた。\n……。')] : [])),
-    c16d_x_mouse: on(() => N('ねずみが、足跡の上で\nせなかを丸めて寝ている。')),
+    c16d_x_mouse: on((x) => [...N('ねずみが、足跡の上で\nせなかを丸めて寝ている。'), ...(x.flag(C16D.boss) ? [gift16(C16D_MARK.g3, 'c16df_kinoko', 'ねずみが、片目を開けた。\nきのこのぼうしを、鼻でおしてくる。')] : [])]),
     ...Object.fromEntries(C16D_LAMPS.map((f, i) => [`c16d_x_lamp${i + 1}`, on((x) => (x.flag(f) ? N('きのこの灯りが、ぽうっと\n周りを照らしている。') : [...mark(f), sfx('sparkle'), ...N('きのこに、さわってみた。\nぽうっと、灯りがついた。')]))])),
   };
 }

@@ -1,4 +1,4 @@
-// 第158回（まとめ役）: 第2章を つないだ 形で、ほんとうの 世界を うごかして たしかめる（node --import ./test/c16-open-hook.mjs test/c16-int-play.mjs [round|party|plate|shore]。c16-int.test.js から）
+// 第158回（まとめ役）: 第2章を つないだ 形で、ほんとうの 世界を うごかして たしかめる（node --import ./test/c16-open-hook.mjs test/c16-int-play.mjs [round|party|plate|shore|marks|gift]。c16-int.test.js から）
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, examine, talkTo, fixedWorld } from './c9a-play.js';
@@ -76,4 +76,15 @@ if (mode === 'marks') {
   const c = { flags: Object.fromEntries(ALL.map((f) => [f, true])), quests: {}, visited: [] };
   for (const o of new Set([...C16A_OBJ_ALL, ...CH16BC_TEXTS])) for (const id of Object.keys(MAPS).filter((k) => /^c16[abcd]_/.test(k) && k !== 'c16b_race')) { const l = Q.questMarks(c, id, o, []).filter((m) => m.kind === 'main'); n += l.length; if (l.length > (o === C16BC_GO && id === V ? 2 : 1)) bad.push(`${o}｜${id} ${l.map((m) => `${m.x},${m.y}`).join(' ')}`); }
   say({ n, bad });
+}
+if (mode === 'gift') { // 第4幕の お礼の 品: 1人 1回ずつ・家族は それぞれ もらえる
+  const { itemCount } = await import('../public/js/shared/stats.js');
+  const w = fixedWorld(15920), a = await person(w, 'ソラ', ALL), b = await person(w, 'ママ', ALL); await invite(w, a, b); const n = (q) => ['c16df_hiemoe', 'c16df_bachi', 'c16df_kinoko'].map((id) => itemCount(q.s.char, id));
+  for (const q of [a, b]) for (let k = 0; k < 2; k++) {
+    const near = async (map, x, y) => { const d = [[0, 1], [1, 0], [-1, 0], [0, -1]].find(([i, j]) => !isBlocked(MAPS[map], x + i, y + j, w.hasFlagFn(q.s))); assert.ok(d, `${map} ${x},${y} の となり`); await place(q, map, x + d[0], y + d[1]); await examine(q, x, y); await quiet(w, [a, b]); };
+    await talkTo(q, 'c16d_3', 'c16d_sleeper', 0); await quiet(w, [a, b]);
+    const dr = MAPS.c16d_3.actions.find((e) => e.script === 'c16d_x_drum'); await near('c16d_3', dr.x, dr.y);
+    await talkTo(q, 'c16d_2', 'c16d_nap', 0); await quiet(w, [a, b]);
+  }
+  assert.deepEqual([n(a), n(b)], [[1, 1, 1], [1, 1, 1]]); say({ gift: 1 });
 }
