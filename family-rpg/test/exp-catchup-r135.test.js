@@ -8,6 +8,7 @@ import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
 import { PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
 import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
+import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
@@ -67,6 +68,7 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     if (!PART5_C15B_OPEN && name === '第5部 第1章 第2幕') continue; // 第151回
     if (!PART5_C15C_OPEN && name === '第5部 第1章 第3幕') continue; // 第153回
     if (!PART5_C15D_OPEN && name === '第5部 第1章 第4幕') continue; // 第154回
+    if (!PART5_C16A_OPEN && name === '第5部 第2章 第1幕') continue; // 第156回
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     // 第146回: 2レベルだけの 短い 幕（第4部 第3章 第2幕。25回 → 39回）は、ふえる 数が 15回 まで なら よい
     assert.ok((now <= was * 1.4 || now - was <= 15) && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);

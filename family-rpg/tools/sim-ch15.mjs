@@ -35,14 +35,17 @@ const { C15C_BATTLE, C15C_LV } = await import('../public/js/shared/maps/c15c-fla
 const { c15cState, body15c, needs15c } = await import('../public/js/shared/battle-c15c.js');
 const { C15D_BATTLE, C15D_LV } = await import('../public/js/shared/maps/c15d-flags.js');
 const { c15dState, body15d, needs15d } = await import('../public/js/shared/battle-c15d.js');
+const { C16A_BATTLE, C16A_LV } = await import('../public/js/shared/maps/c16a-flags.js');
+const { c16aState, body16a, needs16a } = await import('../public/js/shared/battle-c16a.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 
 // 決まった 戦いの id … twin 中ボス「きょうだいの大ガニ」（Lv156）・hermit ボス「大ヤドカリのヤドロック」（Lv157）
 //   第2幕 … wing 中ボス「風切りのオオツバサ」（Lv158）・dosun ボス「草山のドスン」（Lv159）
 //   第3幕 … cage 中ボス「からくりおり」（Lv160）・captain ボス「船長と 大だる船」（Lv161）
 //   第4幕 … pack 中ボス「カゲバシリの長」（Lv162）・king15 ボス「大あごの王」（Lv163）
-export const CH15_IDS = { twin: C15A_BATTLE.twin, hermit: C15A_BATTLE.hermit, wing: C15B_BATTLE.wing, dosun: C15B_BATTLE.dosun, cage: C15C_BATTLE.cage, captain: C15C_BATTLE.captain, pack: C15D_BATTLE.pack, king15: C15D_BATTLE.king };
-export const CH15_LV = { twin: C15A_LV.twin, hermit: C15A_LV.hermit, wing: C15B_LV.wing, dosun: C15B_LV.dosun, cage: C15C_LV.cage, captain: C15C_LV.captain, pack: C15D_LV.pack, king15: C15D_LV.king };
+//   第2章 第1幕 … nobose 中ボス「ノボセ」（Lv165）
+export const CH15_IDS = { twin: C15A_BATTLE.twin, hermit: C15A_BATTLE.hermit, wing: C15B_BATTLE.wing, dosun: C15B_BATTLE.dosun, cage: C15C_BATTLE.cage, captain: C15C_BATTLE.captain, pack: C15D_BATTLE.pack, king15: C15D_BATTLE.king, nobose: C16A_BATTLE.nobose };
+export const CH15_LV = { twin: C15A_LV.twin, hermit: C15A_LV.hermit, wing: C15B_LV.wing, dosun: C15B_LV.dosun, cage: C15C_LV.cage, captain: C15C_LV.captain, pack: C15D_LV.pack, king15: C15D_LV.king, nobose: C16A_LV.nobose };
 export const CH15_KIT = {};
 for (const k of Object.keys(CH15_IDS)) CH15_KIT[k] = Object.fromEntries(Object.entries(S14.CH14_KIT.piper).map(([job, kit]) => [job, [...kit]]));
 export const CH15_FLAGS = [...S14.CH14_FLAGS, 'c14_act1', 'c14_act2', 'c14_act3', 'c14_act4'];
@@ -62,6 +65,8 @@ export function ch15Run(boss, lv, mode, seed, opts = {}) {
 // 知って いる 人の 合体技: 大ガニ … HP の 少ない カニへ（前ぶれの 間も。2人分 数える）／ ヤドロック … はだかの 間は しない（落ちて くる 前に 守れなく なる）
 const act14 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  const sn = c16aState(b);
+  if (sn && !sn.won) return !needs16a(b) ? dualPlan(b, a, body16a(b).species, null) : false; // 湯気が たまって いる 間は 合体技を しない
   const sd = c15dState(b);
   if (sd && !sd.won) return !needs15d(b, a) && !sd.circle ? dualPlan(b, a, body15d(b).species, null) : false; // 群れが 走る 間・大口の 間は 合体技を しない
   const sc = c15cState(b);
@@ -77,6 +82,7 @@ MODES9.know.act = (b, a, boss) => {
   return act14(b, a, boss);
 };
 // しくみの 用: 前ぶれの 間に そなえる
+NEED9_HOOKS.push((b) => !!c16aState(b) && needs16a(b));
 NEED9_HOOKS.push((b, a) => !!c15dState(b) && !c15dState(b).won && !!needs15d(b, a));
 NEED9_HOOKS.push((b, a) => !!c15cState(b) && !c15cState(b).won && !!needs15c(b, a));
 NEED9_HOOKS.push((b, a) => !!c15bState(b) && !c15bState(b).won && !!needs15b(b, a));
@@ -106,8 +112,13 @@ STATS9_HOOKS.push((b) => {
   const st = c15dState(b), g = st && body15d(b);
   return st ? { dCall: st.calls, dBreak: st.breaks, dHit: st.bites, dOpen: st.opens, dBone: st.bones, dLook: st.looks, dHalf: st.half === 2 ? 1 : 0, dHp: st.won ? 0 : Math.max(0, g.hp) / g.maxHp } : {};
 });
+STATS9_HOOKS.push((b) => {
+  const st = c16aState(b), g = st && body16a(b);
+  return st ? { nHeat: st.heats, nOke: st.okes, nElem: st.elems, nBurst: st.bursts, nCalm: st.calms, nHp: st.won ? 0 : Math.max(0, g.hp) / g.maxHp } : {};
+});
 export function c15aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
+  if (res.some((r) => r.nHeat !== undefined)) return `  湯気${avg('nHeat').toFixed(1)} 湯おけ${avg('nOke').toFixed(1)} 反対の技${avg('nElem').toFixed(1)} ぶわっ${avg('nBurst').toFixed(1)} いい湯かげん${avg('nCalm').toFixed(1)} のこりHP${(avg('nHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.dCall !== undefined)) return `  呼んだ${avg('dCall').toFixed(1)} 背中がうまった${avg('dBreak').toFixed(1)} かまれた${avg('dHit').toFixed(1)} 大口${avg('dOpen').toFixed(1)} 骨${avg('dBone').toFixed(1)} 巣を見た${avg('dLook').toFixed(1)} 相棒${avg('dHalf').toFixed(2)} のこりHP${(avg('dHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.cTrap !== undefined)) return `  入れられた${avg('cTrap').toFixed(1)} 開けた${avg('cBurst').toFixed(1)} げふっ${avg('cSpit').toFixed(1)} たる${avg('cRoll').toFixed(1)}回（打ち返し${avg('cBack').toFixed(1)} 受け流し${avg('cParry').toFixed(1)} 当たった${avg('cBonk').toFixed(1)}） 失敗${avg('cFlub').toFixed(1)} のこりHP${(avg('cHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.bRise !== undefined)) return `  前ぶれ${avg('bRise').toFixed(1)} 声で落とした${avg('bScare').toFixed(1)} 急降下${avg('bDive').toFixed(1)} 転がり${avg('bRoll').toFixed(1)} よけた${(avg('bKept') * 100).toFixed(0)}% のこり${(avg('bHp') * 100).toFixed(0)}%`;
