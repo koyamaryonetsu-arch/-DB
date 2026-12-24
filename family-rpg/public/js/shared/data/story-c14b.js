@@ -178,16 +178,22 @@ const cartIn = (i) => {
 };
 // 大皿（台の タイル）: 山もり → 半分 → から → なくなる。場面の 間だけの しるし（maps/c14b.js の gates）
 const dish = (n) => [['flag', C14B_MARK[n]], ['sync']];
+const CART_SEATS = [[18.5, 18.6, 'right'], [17.1, 18.6, 'right'], [16.6, 17.5, 'right'], [15.7, 18.6, 'right'], [15.2, 17.5, 'right'], [14.3, 18.6, 'right']];
 const HALF_OFF = [['unflag', C14B_MARK.eve], ['unflag', C14B_MARK.half], ['unflag', C14B_MARK.bare], ['unflag', C14B_MARK.gone]];
 function emptyScene() {
   const C = TP.child, B = TP.big;
   const table = ['look', B.x + 1, B.y + 0.5];
   const carts = ['look', 21.5, 12.2];
   return [
+    ['fade', 'out'],
     ...HALF_OFF, ['sync'], // とちゅうで 切れた 時の しるしが のこって いても、山盛りの 昼から
+    // 大皿の 左に ならぶ（話した 向きに よって、仲間の 列が 子や 大皿を かくさない ように）
+    ['teleport', PAST, 18.5, 17.6, 'right'],
+    ['followSeats', CART_SEATS],
     ['look', C.x + 0.5, C.y],
     ['hideNpc', 'c14b_owan'],
     ...kid('ow', C.x + 1.6, C.y + 0.3, 'warau'),
+    ['fade', 'in'],
     ...N('四人の子に教わった歌を、\n順番に、歌った。'),
     ...S(SP, '♪　水をひとくち\n♪　パンを半分こ'),
     ...S(NO, '♪　明かりを一つ\n♪　風が運ぶよ'),
@@ -300,6 +306,7 @@ function beanSteps() {
     ...S(OW, '…植えたら、増えるかな。'),
     ['fade', 'out'],
     ['remove', 'ow'],
+    ['followSeats'],
     ['teleport', FOOT, P.x + 0.5, P.y + 0.5, 'up'],
     ...kid('ow', R.x + 1, R.y + 1.9, '', 'up'),
     ['look', R.x + 1, R.y + 1],
