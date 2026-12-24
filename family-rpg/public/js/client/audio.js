@@ -64,6 +64,8 @@ import { hideC15c } from '../shared/maps/c15c-flags.js'; // 第1章 第3幕・�
 import { C15C_MUSIC } from './audio-c15c.js';
 import { hideC15d } from '../shared/maps/c15d-flags.js';
 import { C15D_MUSIC } from './audio-c15d.js';
+import { hideC16a } from '../shared/maps/c16a-flags.js';
+import { C16A_MUSIC } from './audio-c16a.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -1000,6 +1002,9 @@ overlayTracks(TRACKS, C15C_MUSIC);
 hideC15c(TRACKS, C15C_MUSIC);
 overlayTracks(TRACKS, C15D_MUSIC);
 hideC15d(TRACKS, C15D_MUSIC);
+// 第5部: 第2章 第1幕「湯けむりの谷」の 曲（audio-c16a.js。新しい id だけ）
+overlayTracks(TRACKS, C16A_MUSIC);
+hideC16a(TRACKS, C16A_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
