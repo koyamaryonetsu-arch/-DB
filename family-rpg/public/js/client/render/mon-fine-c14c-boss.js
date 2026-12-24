@@ -106,6 +106,6 @@ const fit = (size, k, z, o) => ({ size, u: 2 * k, pad: o.pad, kind: o.kind, pain
 const under = (w) => (g) => g.ell(0, 0.3, w, 3, '#0c0818', 0.42, true);
 const KIND = { hw: 'cast', hb: 'bite', hl: 'cast', hf: 'swing' };
 export const C14C_BOSS = Object.fromEntries(['hw', 'hb', 'hl', 'hf'].flatMap((id) => [
-  [`c14c_${id}`, fit([68, 78], 0.8, 0.96, { pad: [12, 5], kind: KIND[id], paint: feet(hoshi(id)), under: under(52), over: hoshiFx(id) })],
-  [`c14c_${id}~weak`, fit([68, 78], 0.8, 0.96, { pad: [12, 5], kind: 'cast', paint: feet(weak(id)), under: under(44), over: weakFx(id) })],
+  [`c14c_${id}`, fit([68, 78], 0.8, 0.96, { pad: [14, 5], kind: KIND[id], paint: feet(hoshi(id)), under: under(52), over: hoshiFx(id) })],
+  [`c14c_${id}~weak`, fit([68, 78], 0.8, 0.96, { pad: [14, 5], kind: 'cast', paint: feet(weak(id)), under: under(44), over: weakFx(id) })],
 ]));
