@@ -12,16 +12,16 @@ import { landPx, C16A_WALLS } from './tiles-c16a.js';
 const tb = (k) => T[`C16B_${k}`], tc = (k) => T[`C16C_${k}`], ofB = (...l) => new Set(l.map(tb)), ofC = (...l) => new Set(l.map(tc)), TOP = 17, SIDE = 18, TAU = Math.PI * 2;
 const place = (v) => [(v & 3) * 16, ((v >> 2) & 3) * 16], wob = (x, y, v) => (cell(x, y, 4, 111 + (v & 1)) - 0.5) * 0.24;
 // 64×64 で つながる われ目: いちばん 近い 点と 2ばんめの 点までの きょりの 差（0 … われ目）・点の 番号
-const crack = (X, Y, n, s, k = 0.9) => {
+export const crack = (X, Y, n, s, k = 0.9) => {
   const c = 64 / n, A = Math.floor(X / c), B = Math.floor(Y / c); let d1 = 99, d2 = 99, id = 0, px = 0, py = 0;
   for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const u = mod(A + i, n), w = mod(B + j, n), x = (A + i + 0.5 + (H(u, w, s) - 0.5) * k) * c, y = (B + j + 0.5 + (H(u, w, s + 1) - 0.5) * k) * c, d = Math.hypot(X - x, Y - y); if (d < d1) { d2 = d1; d1 = d; id = w * n + u; px = x; py = y; } else if (d < d2) d2 = d; }
   return [d2 - d1, id, X - px, Y - py];
 };
 // 六角の 石（よこ 16・たて 64/6）: [ふちまでの きょり, 番号, 中心からの よこ, たて]
-const hex = (X, Y) => { const h = 64 / 6; let d1 = 99, d2 = 99, id = 0, px = 0, py = 0; const B = Math.floor(Y / h); for (let j = -1; j < 3; j++) { const J = B + j, o = J & 1 ? 8 : 0, A = Math.round((X - o) / 16); for (let i = -1; i < 2; i++) { const x = (A + i) * 16 + o, y = J * h, d = Math.hypot(X - x, (Y - y) * 1.3); if (d < d1) { d2 = d1; d1 = d; id = mod(J, 6) * 4 + mod(A + i, 4); px = x; py = y; } else if (d < d2) d2 = d; } } return [d2 - d1, id, X - px, Y - py]; };
+export const hex = (X, Y) => { const h = 64 / 6; let d1 = 99, d2 = 99, id = 0, px = 0, py = 0; const B = Math.floor(Y / h); for (let j = -1; j < 3; j++) { const J = B + j, o = J & 1 ? 8 : 0, A = Math.round((X - o) / 16); for (let i = -1; i < 2; i++) { const x = (A + i) * 16 + o, y = J * h, d = Math.hypot(X - x, (Y - y) * 1.3); if (d < d1) { d2 = d1; d1 = d; id = mod(J, 6) * 4 + mod(A + i, 4); px = x; py = y; } else if (d < d2) d2 = d; } } return [d2 - d1, id, X - px, Y - py]; };
 // 地面の 上に となりが 入りこむ: next(X, Y) … となりの 色・rim [色, はば, かげ, はば]
 //   next が [床, 雪, 坂の 氷] なら、まわりに いちばん 多い 物（variant の 16・32）
-const over = (base, nx, rim, cut = 0.46) => (p, v, f, m) => { const [X, Y] = place(v), next = Array.isArray(nx) ? nx[(v >> 4) & 3] : nx; put(p, (x, y) => { const B = () => base(X + x, Y + y, f); if (!m) return B(); const q = depth(m, x, y) + wob(x, y, v); if (q > cut) return next(X + x, Y + y, f); if (q > cut - rim[1]) return rim[0]; if (q > cut - rim[1] - rim[3]) return mix(B(), rim[2], 0.5); return B(); }); };
+export const over = (base, nx, rim, cut = 0.46) => (p, v, f, m) => { const [X, Y] = place(v), next = Array.isArray(nx) ? nx[(v >> 4) & 3] : nx; put(p, (x, y) => { const B = () => base(X + x, Y + y, f); if (!m) return B(); const q = depth(m, x, y) + wob(x, y, v); if (q > cut) return next(X + x, Y + y, f); if (q > cut - rim[1]) return rim[0]; if (q > cut - rim[1] - rim[3]) return mix(B(), rim[2], 0.5); return B(); }); };
 
 // ═════ 火の 山 ═════
 // 黒い 岩: 大きな われ目。ところどころ、われ目の おくが 赤い
@@ -67,7 +67,7 @@ const iface = (X, Y, y, w) => { // 氷: たての 光と、よこの しま
   const n = wide(X, Y, 8, 911), a = X + (Y * 0.4), r = mod(a, 16), q = mod(Y + wide(X, Y, 16, 913) * 6, 8); const dr = 2 + Math.floor(H(X >> 1, 5, 915) * (w ? 5 : 8)); if (y < dr) return y < 2 ? '#ffffff' : X & 1 ? '#e4f2fd' : '#c0def4';
   const c = w ? ['#3c68a4', '#5488c4', '#78b0e0', '#b8e4fa'] : ['#50689a', '#6a8cc0', '#8cb4de', '#c8e8fa']; return r < 1.4 ? c[3] : r < 4 && n > 0.45 ? c[2] : q < 1 ? c[0] : y > 12 ? mix(c[1], c[0], 0.5) : n > 0.64 ? c[2] : n < 0.32 ? mix(c[0], c[1], 0.5) : c[1];
 };
-const wallOf = (face, top, L) => (p, v, f, m) => {
+export const wallOf = (face, top, L) => (p, v, f, m) => {
   const [X, Y] = place(v), e = m >= 64 ? m & 15 : 0;
   if (m === SIDE || (m < 64 && m !== TOP) || (!(m & 128) && e & 4 && m !== TOP)) { put(p, (x, y) => face(X + x, Y + y, y)); if (m !== SIDE) { p.hline(0, 15, 15, L[2]); if (e & 2) p.vline(15, 0, 15, L[2]); if (e & 8) p.vline(0, 0, 15, L[2]); } return; }
   put(p, (x, y) => top(X + x, Y + y)); if (e & 1) { p.hline(0, 15, 0, L[0]); p.hline(0, 15, 1, L[1]); } if (e & 4) { p.hline(0, 15, 15, L[0]); p.hline(0, 15, 14, L[1]); } if (e & 2) p.vline(15, 0, 15, L[1]); if (e & 8) p.vline(0, 0, 15, L[0]);
