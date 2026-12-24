@@ -72,8 +72,8 @@ if (mode === 'shore') { // 足元が 通れない マスに 変わっても、�
   say({ shore: n });
 }
 if (mode === 'marks') {
-  const Q = await import('../public/js/shared/data/quest-targets.js'), { C16A_OBJ_ALL } = await import('../public/js/shared/data/story-c16a.js'), { CH16BC_TEXTS } = await import('../public/js/shared/data/c16bc-objective.js'), bad = []; let n = 0;
+  const Q = await import('../public/js/shared/data/quest-targets.js'), { C16A_OBJ_ALL } = await import('../public/js/shared/data/story-c16a.js'), { CH16BC_TEXTS, C16BC_GO } = await import('../public/js/shared/data/c16bc-objective.js'), bad = []; let n = 0;
   const c = { flags: Object.fromEntries(ALL.map((f) => [f, true])), quests: {}, visited: [] };
-  for (const o of new Set([...C16A_OBJ_ALL, ...CH16BC_TEXTS])) for (const id of Object.keys(MAPS).filter((k) => /^c16[abcd]_/.test(k) && k !== 'c16b_race')) { const l = Q.questMarks(c, id, o, []).filter((m) => m.kind === 'main'); n += l.length; if (l.length > 1) bad.push(`${o}｜${id} ${l.map((m) => `${m.x},${m.y}`).join(' ')}`); }
+  for (const o of new Set([...C16A_OBJ_ALL, ...CH16BC_TEXTS])) for (const id of Object.keys(MAPS).filter((k) => /^c16[abcd]_/.test(k) && k !== 'c16b_race')) { const l = Q.questMarks(c, id, o, []).filter((m) => m.kind === 'main'); n += l.length; if (l.length > (o === C16BC_GO && id === V ? 2 : 1)) bad.push(`${o}｜${id} ${l.map((m) => `${m.x},${m.y}`).join(' ')}`); }
   say({ n, bad });
 }

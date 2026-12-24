@@ -17,8 +17,8 @@ import { applyCh16d, CH16D_OBJECTIVE_TARGETS, CH16D_OBJECTIVE_TALK } from './sto
 import { applyFinds16 } from './story-c16-finds.js'; // 第158回: 発見帳のつづき
 
 // 山へ 行く 目標の 行き先: 谷の 西の 出口・東の 出口。もう 1つの 山からは、谷を 通って
-const at = (map, p) => ({ map, x: p.x, y: p.y }), W = at(C16A_MAP.valley, { x: 1, y: 36 }), E = at(C16A_MAP.valley, { x: 70, y: 36 }), outB = at(C16B_MAP.foot, { x: 27, y: 58 }), outC = at(C16C_MAP.foot, { x: 1, y: 14 });
-const GO = { [C16BC_GO]: [W], [C16B_OBJ.go]: [outC, W, at(C16B_MAP.foot, FB.arrive)], [C16C_OBJ.go]: [outB, E, at(C16C_MAP.foot, FC.arrive)] };
+const at = (map, p) => ({ map, x: p.x, y: p.y }), W = at(C16A_MAP.valley, { x: 0, y: 36 }), E = at(C16A_MAP.valley, { x: 71, y: 36 }), outB = at(C16B_MAP.foot, { x: 27, y: 59 }), outC = at(C16C_MAP.foot, { x: 0, y: 14 }), inB = at(C16B_MAP.foot, { x: FB.arrive.x, y: FB.startScene.y }), inC = at(C16C_MAP.foot, { x: FC.startScene.x, y: FC.arrive.y }); // in … 着いて すぐの 場面
+const GO = { [C16BC_GO]: [W, E, inB, inC], [C16B_OBJ.go]: [outC, W, inB], [C16C_OBJ.go]: [outB, E, inC] };
 const GO_TALK = { [C16BC_GO]: { self: '谷の西が赤い山、東が青い山。', bold: 'どっちからでも、いいぜ！', kind: '好きな方から、行きましょう。', kid: 'あかと、あお！　どっちにする？' } };
 export function ch16bcTables(openB = PART5_C16B_OPEN, openC = PART5_C16C_OPEN, openD = PART5_C16D_OPEN) {
   if (!openB && !openC) return { progress: [], targets: {}, talk: {} };

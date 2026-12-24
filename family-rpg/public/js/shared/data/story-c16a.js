@@ -282,10 +282,10 @@ export function c16aScripts(open) {
 export const CH16A_STORY_SCRIPTS = ['c16a_start_event', 'c16a_hot_event', 'c16a_cold_event', 'c16a_see_event', 'c16a_doko', 'c16a_nobose_event', 'c16a_hole_event'];
 
 const at = (map, p, o = {}) => ({ map, x: p.x, y: p.y, ...o });
-const road = at(ROAD, R.north[1]), val = [road, at(VAL, V.edge)], camp = [road, at(VAL, V.bath)], cave = [road, at(VAL, V.caveIn), at(CV1, K.up1[0]), at(CV2, { x: K.boss.x, y: K.boss.y + 5 })];
+const road = at(ROAD, R.north[1]), val = [road, at(VAL, V.edge)], camp = [road, at(VAL, V.bath)], cave = [road, at(VAL, V.cave), at(CV1, K.up1[0]), at(CV2, { x: K.boss.x, y: K.boss.y + 5 })];
 export const CH16A_OBJECTIVE_TARGETS = {
   [C16A_OBJ.go]: [at(VIL, { x: 28, y: 41 })], [C16A_OBJ.start]: val, [C16A_OBJ.valley]: val, [C16A_OBJ.name]: camp, [C16A_OBJ.dig]: camp,
-  [C16A_OBJ.bath]: [road, at(VAL, { x: V.stall.x + 1, y: V.stall.y })], [C16A_OBJ.drum]: cave, [C16A_OBJ.cave]: [at(CV2, K.in2[0]), at(CV1, K.in1[0]), road, at(VAL, V.holeStand)], [C16A_OBJ.act1]: [road, at(VAL, V.fire)],
+  [C16A_OBJ.bath]: [road, { npc: 'c16a_doko' }], [C16A_OBJ.drum]: cave, [C16A_OBJ.cave]: [at(CV2, K.in2[0]), at(CV1, K.in1[0]), road, at(VAL, V.holeStand)], [C16A_OBJ.act1]: [road, at(VAL, V.fire)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH16A_OBJECTIVE_TALK = {
