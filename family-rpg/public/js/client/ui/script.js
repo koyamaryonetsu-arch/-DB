@@ -175,7 +175,12 @@ export class ScriptPlayer {
       case 'bgm':
         if (a[0] === null) g.audio.stop(0.4);
         else if (a[0] === 'resume') g.audio.play(g.field.areaBgm());
-        else g.audio.play(a[0]);
+        else {
+          g.audio.play(a[0]);
+          // 第146回 F班: ['bgm', 曲, { level, phase }] … 曲を 止めずに 楽器の 数（強さ 0〜1）・だんを かえる（空の 荷車の 曲。次の 小節の 頭から）
+          if (Number.isFinite(a[1]?.level)) g.audio.setIntensity(a[1].level);
+          if (Number.isFinite(a[1]?.phase)) g.audio.setPhase(a[1].phase);
+        }
         g.scriptBgm = a[0];
         return null;
       case 'sfx':

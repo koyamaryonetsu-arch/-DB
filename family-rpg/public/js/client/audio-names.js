@@ -241,6 +241,13 @@ export const TRACK_NAMES = {
   c14_share: 'わけあう日の歌',
   c14_share_flute: 'わけあう日の歌（笛）',
   c14_share_festa: 'わけあう日の歌（みんなで）',
+  // 第4部 F班: 第4部 第3章 第2幕（audio-c14b.js。ボス・村・谷の子・五十年前・約束・この あとの 話は 出さない）
+  c14b_fair: '太鼓と笛とごちそう',
+  c14b_empty: '夕暮れの車輪',
+  c14b_stalk: '空まで登れ',
+  c14b_house: '大きな大きな足音',
+  c14b_giant: '重い足取り',
+  c14b_vow: '夜のオルゴール',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

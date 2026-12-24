@@ -45,6 +45,10 @@ import { C13D_TRACKS } from './audio-c13d.js';
 import { C14A_TRACKS } from './audio-c14a.js';
 // 第4部 第3章 第1幕: 笛ふきの ボス戦の 前ぶれの 合図（sfx-c14a.js）
 import { SFX_C14A } from './sfx-c14a.js';
+// 第4部 第3章 第2幕（第146回 F班）: 曲と 場面の 音。幕が 開くまで 一覧に 出さない
+import { hideC14b } from '../shared/maps/c14b-flags.js';
+import { C14B_TRACKS } from './audio-c14b.js';
+import { SFX_C14B } from './sfx-c14b.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -888,6 +892,8 @@ export class GameAudio {
         else if (SFX_AX[id]) SFX_AX[id](this, T);
         // 第4部 第3章 第1幕の 笛の 合図（sfx-c14a.js）
         else if (SFX_C14A[id]) SFX_C14A[id](this, T);
+        // 第4部 第3章 第2幕の 場面の 音（sfx-c14b.js）
+        else if (SFX_C14B[id]) SFX_C14B[id](this, T);
     }
   }
 }
@@ -955,6 +961,9 @@ overlayTracks(TRACKS, C13D_TRACKS);
 // 第4部 F班: 第4部 第3章 第1幕「霧の向こう」の 曲（audio-c14a.js。新しい id だけ）
 overlayTracks(TRACKS, C14A_TRACKS);
 hideC14a(TRACKS, C14A_TRACKS);
+// 第4部 F班: 第4部 第3章 第2幕「五つめの国」の 曲（audio-c14b.js。新しい id だけ）
+overlayTracks(TRACKS, C14B_TRACKS);
+hideC14b(TRACKS, C14B_TRACKS);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;
