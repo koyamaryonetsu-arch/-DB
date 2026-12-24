@@ -160,7 +160,7 @@ function sleeping(G, S, st, D) {
   for (const [x, y, r] of [[1, -12, 2.2], [6.4, -11.6, 2], [10.6, -8.6, 1.6], [3.6, -8.4, 1.3]]) K.ball(x, y - b, r, r * 0.8, D.spot, { ol: 'none', clip: id, cast: false, bulge: 0.35 });
   for (let i = 0; i < 3; i++) K.lock([i * 4.4 - 0.6, -14 - b + i * 0.4], [i * 4.4, -16 - b + i * 0.4], [i * 4.6 + 1.6, -17.6 - b + i * 0.6], 1.4, LEAF);
   if (D.neck) K.tube([[-5, -7], [-10, -7], [-12, -4]], [5, 4.6, 4.4], D.skin, { root: true });
-  D.side(K.sub(-9.4 - (st.head - 1) * 3, -5.6 * st.head - 0.4, -0.12, st.head * 0.98), { ...S, shut: 1, mood: '' }, st);
+  D.side(K.sub(-9.4 - (st.head - 1) * 3, -5.6 * st.head - 0.4, -0.12, st.head * 0.98), { ...S, shut: S.act === 'fuse' ? 0 : 1, mood: '' }, st);
   K.tube([[14, -4], [13, -0.6], [5, 0.2], [-2, -0.6]], [3.8, 3, 2.2, 1.2], D.skin); K.lock([-1.4, -0.6], [-4, -2.2], [-5.4, -1.4], 1.4, LEAF);
   if (S.act !== 'fuse') for (const [x, y, k] of S.f ? [[-16, -21, 1], [-12, -27, 1.4]] : [[-15, -19, 0.8], [-13, -24, 1.2]]) K.ink([[x - 1.6 * k, y - 1.6 * k], [x + 1.6 * k, y - 1.6 * k], [x - 1.6 * k, y + 1.6 * k], [x + 1.6 * k, y + 1.6 * k]], 3, '#6a7ad8', 0);
 }

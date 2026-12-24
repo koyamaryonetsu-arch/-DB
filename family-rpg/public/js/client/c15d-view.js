@@ -2,7 +2,8 @@
 //   ・乗る（map.ride15）: くらを えらんだ 人（quests.c15dSad）は、止まって いても 乗った まま。足は 速い（家族・竜と ならぶと もう 少し）
 //   ・風: 画面の 上に かさねる 紙。速さに 合わせて 白い すじ・草の 切れはし・花びらが 後ろへ 流れる
 //   ・王（snap の qs の kg = [x, y, 向き, 歩いた 長さ, しぐさ, 大きさ]）: 足あとが すべらない ように、場所と 長さを いっしょに なめらかに
-import { SADDLES, saddleOf } from '../shared/maps/c15d-names.js';
+import { SADDLES, saddleOf, C15D_MARK } from '../shared/maps/c15d-names.js';
+import { C15D } from '../shared/maps/c15d-flags.js';
 import { RUN_POS15D as R } from '../shared/maps/c15d-rows.js';
 import { SHADE15D } from '../shared/c15d-shade.js';
 import { T } from '../shared/tiles.js';
@@ -12,7 +13,10 @@ import { peaks, drawC15dBg } from './render/c15d-bg.js';
 const GAIT = 1.2, WIND = 1.36; // 走る はやさ（歩く 速さの 何ばい。ふつうの 走りは 1.35）
 export const riding15 = (f) => !!f.map?.ride15 && !!saddleOf(f.game.me) && !!f.qs?.wd;
 // 自分の 乗り物（null … ふつうの 決まり）
-export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (!f.nightOverride && (riding15(f) || f.rode15 && f.game.busy) ? saddleOf(f.game.me) : null) : null);
+// 丘に 着いた あと、夜の 場面までに 画面を 閉じた 人も、もどったら 背中の 上から
+const atHill = (f) => !!f.hasFlag?.(C15D_MARK.goal) && !f.hasFlag(C15D.act4);
+// 台本の 役者 'up15'（絵なし）が いる 間 … くらの ない 相棒の 背中（はじめて 乗った 朝）
+export const mount15 = (f) => (f.map?.ride15 && !f.stageView && !f.hideMe ? (f.actors?.get('up15')?.sprite === 'c15dx_sky' ? 'c15_buddy_run' : !f.nightOverride && (riding15(f) || f.rode15 && f.game.busy || atHill(f)) ? saddleOf(f.game.me) : null) : null);
 export const speed15 = (f) => (riding15(f) ? (f.qs.wd > 1 ? WIND : GAIT) * (f.me.running ? 1 : 1.35) : 1); // ボタンを おして いなくても 走る 速さに
 
 export function noteKing(v, qs) {
@@ -32,7 +36,7 @@ export function stepC15d(f, dt) {
   const z = riding15(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : 1; f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
   if (f.far15d !== z > 1) { f.far15d = z > 1; if (f.view !== '3d') f.resize?.(); }
   // くらを えらぶ 前から、乗った 絵を うらで 用意
-  if (f.map?.ride15 && f.ride15Pre !== f.mapId && f.game.me && f.heroes.res === 8) { f.ride15Pre = f.mapId; for (const s of SADDLES) if (s) f.mounts.ask(s.id, 'side', 0, true); }
+  if (f.map?.ride15 && f.ride15Pre !== f.mapId && f.game.me && f.heroes.res === 8) { f.ride15Pre = f.mapId; for (const s of [{ id: 'c15_buddy_run' }, ...SADDLES]) if (s) f.mounts.ask(s.id, 'side', 0, true); }
   windFx(f, dt);
 }
 // 台本の 王: 役者 'king'（絵の 名前 c15dx_king・c15dx_king_roar …。動かす 長さで 足が すすむ）

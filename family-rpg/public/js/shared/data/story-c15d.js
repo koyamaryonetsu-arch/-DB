@@ -167,7 +167,7 @@ const hideEnd = () => [
 const nestScene = () => {
   const n = E.nest, f = E.fish;
   return [
-    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', DEEP, E.peek.x, E.peek.y, 'up'], ['look', n.x + 1, n.y + 5], ['fade', 'in'],
+    ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', DEEP, E.peek.x, E.peek.y, 'up'], ['look', n.x + 2, n.y + 2.6], ['fade', 'in'],
     ...N('骨のかげからそっとのぞいた。\n草をしいた大きな丸い床がある。'),
     ...N('真ん中が丸くくぼんでいる。\nそこには何もない。'),
     ...STEP(), ['wait', 600], ...STEP(),
@@ -237,7 +237,9 @@ const packScene = (first) => [
 
 // ───── 3 大あごの王 ─────
 const KG = [31, E.nest.y + 7.4], BD = [21.6, 28.4], EG = [23.4, 29.4];
-const kingStage = () => [['fade', 'out'], ['guestHide', true], ['teleport', DEEP, 24, 26, 'up'], ['look', 26.4, 21.4], king(...KG, 'left'), bd(...BD, 'up'), put('eg', 'c15d_egg_item', ...EG), ['fade', 'in']];
+const TALL = ['look', 27, 17.2], LOWC = ['look', 25.4, 20.6]; // 立った 王の 顔まで / 頭を 下げた 王と 卵
+const NOSE = [20.9, 21.9]; // 頭を 下げた 王の 鼻の すぐ 前
+const kingStage = () => [['fade', 'out'], ['guestHide', true], ['teleport', DEEP, 24, 26, 'up'], TALL, king(...KG, 'left'), bd(...BD, 'up'), put('eg', 'c15d_egg_item', ...EG), ['fade', 'in']];
 const kingScene = (first) => [
   ['bgm', null], ...kingStage(),
   ...(first ? [
@@ -252,8 +254,8 @@ const kingScene = (first) => [
     ...S(CZ, 'き、聞こえてません！\n聞ける、お顔じゃ、ないです！'),
     ...S(NO, '当たり前だ。知らないやつらが、\n大事な物を、持ってるんだからな。'),
     ...S(NO, '卵は、{buddy}に任せる。\n下がって、守っててくれ！'),
-    bd(...BD, 'right', 'fuse'), ...N('{buddy}は卵のそばで\nぴたりと体をふせた。'),
-    king(...KG, 'left'), ...S(NO, '口を開けたら、あの骨だ。\nかまれる前に、みんなで立てるぞ！'),
+    ['look', 24, 27], bd(...BD, 'right', 'fuse'), ...N('{buddy}は卵のそばで\nぴたりと体をふせた。'),
+    TALL, king(...KG, 'left'), ...S(NO, '口を開けたら、あの骨だ。\nかまれる前に、みんなで立てるぞ！'),
   ] : N('王はまだこちらをにらんでいる。\n卵は{buddy}が守っている。')),
   ...showMon(C15D_BATTLE.king), ['battle', C15D_BATTLE.king], ['showMon', null],
   ...mark(C15D_MARK.roar),
@@ -262,39 +264,37 @@ const kingScene = (first) => [
 // 戦いの あと（とちゅうで 切れても ここから）
 const returnScene = (again) => [
   ['bgm', null], ...(again ? kingStage() : []),
-  king(...KG, 'left', 'kneel'), bd(...BD, 'right'),
+  LOWC, king(...KG, 'left', 'kneel'), bd(...BD, 'right'),
   ...N('だれも動かなかった。\n王の息の音だけが聞こえる。'),
   ['wait', 900],
   ...S(SP, '…今なら、きっと、分かるよ。'),
   ['choice', '卵を、返しに行こう。', ['だきかかえて、行く', '{buddy}と、一緒に行く'], [
-    [...N('毛布ごと持ち上げた。\nとくん、と手の中で音がする。'), ['move', 'eg', [[24.6, 25], [26.2, 22.4]], { speed: 1.5 }]],
-    [...N('{buddy}が鼻の先で\nそっと、そっと、押していく。'), ['move', 'bd', [[22.6, 27], [24, 23.4]], { speed: 1.5, nowait: true }], ['move', 'eg', [[24.6, 25], [26.2, 22.4]], { speed: 1.5 }]],
+    [...N('毛布ごと持ち上げた。\nとくん、と手の中で音がする。'), ['move', 'eg', [[22, 25], NOSE], { speed: 1.5 }]],
+    [...N('{buddy}が鼻の先で\nそっと、そっと、押していく。'), ['move', 'bd', [[20, 26], [18.6, 22.8]], { speed: 1.5, nowait: true }], ['move', 'eg', [[22, 25], NOSE], { speed: 1.5 }]],
   ]],
   ...N('王の鼻のすぐ前に\n卵を置いて。三歩、下がった。'),
   ['wait', 1300],
-  king(...KG, 'left', 'sniff'), ['wait', 1200],
+  ['wait', 500],
   ...N('くん。\n…くん、くん。'),
-  ['wait', 700],
-  ...showMon(`${C15D_BATTLE.king}~egg`),
+  ['wait', 700], ['move', 'king', [[KG[0] - 1.3, KG[1]]], { speed: 0.8 }],
   ...N('大きな、大きな口が\n羽がふれるみたいに卵をなでた。'),
   ['wait', 900], ['sfx', 'c15_knock'],
   ...N('こつん。'),
   ['wait', 1100],
   ...N('卵の中からの返事だった。\n王は長い長い息をはいた。'),
-  ['showMon', null], ['fade', 'out'],
-  put('eg', 'c15d_egg_item', E.nest.x + 0.5, E.nest.y + 0.6), king(31, E.nest.y + 5, 'left'), bd(21.6, 26.4, 'up'), ['look', 26, 19.4], ['fade', 'in'],
+  ['fade', 'out'],
+  put('eg', 'c15d_egg_item', E.nest.x + 0.5, E.nest.y + 0.6), king(31, E.nest.y + 5, 'left'), bd(21.6, 26.4, 'up'), ['look', 27, 15.6], ['fade', 'in'],
   ...N('卵は草の床の真ん中へ帰った。\nくぼみは、ぴったりの形だった。'),
   ['wait', 1300],
   ...N('王がこちらへ向き直る。'),
-  king(...KG, 'left'), ['wait', 700], king(...KG, 'left', 'kneel'), ['wait', 900],
-  ...showMon(`${C15D_BATTLE.king}~kneel`),
+  TALL, king(...KG, 'left'), ['wait', 1100], LOWC, king(...KG, 'left', 'kneel'), ['wait', 900],
   ...N('山みたいな背中が\nゆっくり、ゆっくり、低くなる。', '地面につくほど深く。\n王が頭を下げた。'),
-  ['wait', 1500], ['showMon', null],
+  ['wait', 1500],
   ...S(NO, '…こういう時は、こっちもだ。'),
   bd(21.6, 26.4, 'right', 'fuse'),
   ...N('みんなで頭を下げた。\n{buddy}もまねして、ぺたんとふせた。'),
   ['wait', 900],
-  king(...KG, 'left', 'sniff'), put('fs', 'c15d_fish', 25.4, 24.6), ['sfx', 'c15d_plop'],
+  put('fs', 'c15d_fish', 20.8, 22.6), ['sfx', 'c15d_plop'],
   ...N('ぽとり。\n足元に魚が一ぴき置かれた。'),
   ...S(SP, '…くれるの？'),
   ...S(CZ, 'これ、絶対、\n「ありがとう」、ですよね。'),
@@ -329,7 +329,7 @@ const morningScene = () => {
       [['sfx', 'c15_kyu'], ...N('しっぽがとんと鳴った。\n早く、と言っているみたいだ。')],
       [['sfx', 'c15_kyu'], ...N('{buddy}のほっぺたが\nぐいぐい押し返してきた。')],
     ]],
-    ['fade', 'out'], ['remove', 'bd'], ['actor', 'bd', { sprite: 'ride:c15_buddy_run', x, y, dir: 'right' }], ['fade', 'in'],
+    ['fade', 'out'], ['remove', 'bd'], ['teleport', RUN, x - 0.5, y - 0.5, 'right'], ['look', p.x + 3, p.y], put('up15', 'c15dx_sky', x, y), ['fade', 'in'],
     ...N('背中は思ったより高くて\n思ったよりずっと温かい。'),
     ...S(NO, '砂浜じゃ、おれが、\n片手で運んでたのにな。'),
     ['actor', 'dk', { sprite: 'c15c_doko', x: p.x - 4, y: p.y + 1, dir: 'right' }], ['move', 'dk', [[p.x + 1.6, p.y + 1.6]], { speed: 6 }],
@@ -338,9 +338,10 @@ const morningScene = () => {
     ...D('doko', 'いるよ！　後ろ、見て！'),
     ['actor', 'k1', { sprite: 'ride:c15_buddy_run', x: p.x - 5, y: p.y - 1.4, dir: 'right' }], ['actor', 'k2', { sprite: 'ride:c15_buddy_run', x: p.x - 6, y: p.y + 2.4, dir: 'right' }],
     ['move', 'k1', [[p.x - 1.6, p.y - 1.4]], { speed: 4, nowait: true }], ['move', 'k2', [[p.x - 2.2, p.y + 2.4]], { speed: 4 }],
+    ['actor', 'k1', { sprite: 'c15_buddy_4_fuse', x: p.x - 1.6, y: p.y - 1.4, dir: 'right' }], ['actor', 'k2', { sprite: 'c15_buddy_4_fuse', x: p.x - 2.2, y: p.y + 2.4, dir: 'right' }],
     ...N('村の三本角たちがならんで\n同じように体を低くしていた。'),
     ...S(CZ, 'え、わ、わたしもですか！？\nまだ、心の、準備が…ひゃあっ！'),
-    ['fade', 'out'], ...['bd', 'dk', 'k1', 'k2'].map((k) => ['remove', k]), ['guestHide', false], ['look'],
+    ['fade', 'out'], ...['up15', 'dk', 'k1', 'k2'].map((k) => ['remove', k]), ['guestHide', false], ['teleport', RUN, p.x, p.y, 'right'], ['look'],
     ...mark(C15D_MARK.up), objStep(), ['fade', 'in'],
     ['bgm', 'resume'],
   ];
