@@ -45,8 +45,10 @@ function drive(E, p) {
 const seen16 = (E, bots = E.bots) => { const S = st(E, 'a27r'); if (S?.ph === 'ready') for (const b of bots) if (!b.s.busy && b.s.map === RACE_MAP16) b.send({ t: 'race16', k: S.key, r: 1 }); }; // 川が 見えた
 async function race(E, pads, { until = () => false, max = 3000 } = {}) {
   let t = 0; for (; t < 200 && st(E, 'a27r')?.ph !== 'go'; t++) { seen16(E); await step(E.world, E.bots); } assert.equal(st(E, 'a27r')?.ph, 'go', 'スタート'); const t0 = E.world.now();
-  for (t = 0; t < max && st(E, 'a27r')?.ph === 'go' && !until(E); t++) { for (const p of pads) drive(E, p); await step(E.world, E.bots); }
-  return { ms: E.world.now() - t0, list: st(E, 'a27r')?.list };
+  const last = new Map(); // さいごに 出て いた 帯
+  for (t = 0; t < max && st(E, 'a27r')?.ph === 'go' && !until(E); t++) { for (const p of pads) drive(E, p); for (const b of E.bots) { const h = b.s.map === RACE_MAP16 && sceneSnap(E.world, b.s)?.h?.t; if (h) last.set(b, h); } await step(E.world, E.bots); }
+  const list = st(E, 'a27r')?.list; if (list) for (const b of E.bots) { const e = list.find((q) => q.id === b.s.id), t = last.get(b); if (e?.fin && t) assert.ok(t.includes(`今、${e.place}番`), `帯「${t}」と 結果 ${e.place}番 が 同じ`); }
+  return { ms: E.world.now() - t0, list };
 }
 const home = async (E) => { for (let i = 0; i < 40; i++) { await step(E.world, E.bots, 3); await quiet(E.world, E.bots); if (E.bots.every((b) => b.s.map !== RACE_MAP16)) return; } assert.fail('大会から 帰れない'); };
 

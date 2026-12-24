@@ -45,9 +45,9 @@ test('左右に 動かなくても 最後まで 行ける・動くと 水晶が 
 test('カメの 強さ: 左右に 動かない 小さい 子でも、どの コースでも ときどき 1番に なる（いつもでは ない）', () => {
   let v = 7; const rnd = () => (v = (v * 48271) % 2147483647) / 2147483647, all = [];
   for (let s = 0; s < COURSES16; s++) {
-    const C = course16(s), me = run(s, 50, () => 0).R; let win = 0;
+    const C = course16(s), { R: me, t } = run(s, 50, () => 0); let win = 0;
     for (let k = 0; k < 120; k++) {
-      const riv = [[-2, 0.4], [2, 1.1], [-4, 0.7]].map(([x, w]) => { const q = rival16(rnd, C, 12.5 + x, w); for (let ms = 0; ms < 50000 && !q.R.fin; ms += 50) stepRival16(q, ms, 50); assert.ok(q.R.fin); return q.R; });
+      const riv = [[-2, 0.4], [2, 1.1], [-4, 0.7]].map(([x, w]) => { const q = rival16(rnd, C, 12.5 + x, w); for (let ms = 0; ms <= t; ms += 50) stepRival16(q, ms, 50); return q.R; }); // 人が 着いた 時の 数で 決まる
       win += rank16([me, ...riv].map((R) => ({ n: R.got.size, lost: R.lost })))[0].place === 1 ? 1 : 0;
     }
     all.push(win / 120); assert.ok(win > 6 && win < 72, `コース${s}: 120回の うち ${win}回`);
