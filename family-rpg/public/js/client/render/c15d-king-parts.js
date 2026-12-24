@@ -13,6 +13,6 @@ const head = (o) => (cv) => kHead(kOf(cv, 1.04), { sad: true, look: [-0.18, 0.08
 export const KING_PARTS = {
   torso: P(182, 122, 118, 80, torso('torso')), low: P(188, 146, 124, 80, torso('low')),
   head: P(122, 88, 88, 52, head({ open: 0.06 })), head_shut: P(122, 88, 88, 52, head({ open: 0.02, shut: 1 })), head_roar: P(122, 122, 88, 52, head({ open: 0.98, mad: true, sad: false })),
-  tail: P(122, 52, 6, 26, (cv) => kTail(kOf(cv), [0, 0.27, 0.54, 0.79, 1].map((u) => [u * KING_TAIL, 0]))),
+  tail: P(140, 54, 24, 27, (cv) => kTail(kOf(cv), [0, 0.27, 0.54, 0.79, 1].map((u) => [u * KING_TAIL, 0]))),
   thigh: P(66, 90, 34, 30, (cv) => kThigh(kOf(cv))), shin: P(38, 66, 19, 17, (cv) => kShin(kOf(cv))), foot: P(66, 34, 44, 13, (cv) => kFoot(kOf(cv))), arm: P(48, 38, 31, 17, (cv) => kArm(kOf(cv))),
 };
