@@ -13,6 +13,7 @@ import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '..
 import { QV_HOOKS, rewardSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun } from './scripts.js';
 import { partyOf } from './party.js';
+import { computeStats } from '../stats.js';
 import { jobLine, inLine } from '../data/fq-common.js';
 
 export const SCENES = {};
@@ -92,8 +93,7 @@ function kit(world, g) {
     // おわり: みんなで 見る 場面 → ごほうび（もう 一度 遊んだ 時は ごほうび なし）
     finish(steps, after = []) {
       const q = QV_MEET_BY_ID[g.id];
-      g.over = true;
-      g.live = false;
+      g.over = true; // 場面の おわりまで 物は そのまま・魔物も 出ない
       const again = !g.os.char.flags?.[qvFlag.on(g.id)];
       g.ending = [...steps, ...(again ? [['sfx', 'sparkle'], ['say', null, '（楽しく遊んだ！）']] : [...rewardSteps(q), ...after]), ['call', () => { g.os.qvAgain = null; g.dead = true; }]];
       return true;
@@ -101,6 +101,8 @@ function kit(world, g) {
     // 同じ マップの 中で 動かす（だるまさんがころんだの 最初の 線 など）
     put(s, x, y, dir = 'up') { world.placeSession(s, g.map, x, y, dir, true); },
     free: (x, y) => { const m = MAPS[g.map]; return x > 0 && y > 0 && x < m.w - 1 && y < m.h - 1 && !isBlocked(m, x, y, world.hasFlagFn(g.os)) && !m.warpAt?.has(y * m.w + x) && !m.chestAt?.has(y * m.w + x); },
+    // HP を ぜんぶ もどす（家族・仲間も。卵の 巣の ぬくもり）
+    healHp() { for (const c of chars(world, g)) c.hp = computeStats(c).maxHp; for (const s of g.people) world.sendSelf(s); k.sync(); },
     // いっしょに いる 人（家族・仲間）に、その 系統の 人・その 種族の 魔物が いるか
     line: (...roots) => chars(world, g).find((c) => inLine(c, roots)) || null,
     nowLine: (...roots) => chars(world, g).find((c) => !c.species && jobLine(roots).has(c.job)) || null,

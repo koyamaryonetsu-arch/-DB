@@ -84,7 +84,7 @@ const ALL = [
     reward: { items: [[SEED, 3], ['star_shard', 3]], gold: 2000, title: '星座の名付け親' },
   },
 ];
-const OPEN = 6; // 1回目は b1〜b6
+const OPEN = 12;
 export const QB_MEET = ALL.slice(0, OPEN);
 export const QB_BY_ID = Object.fromEntries(QB_MEET.map((q) => [q.id, q]));
 export const isQb = (id) => !!QB_BY_ID[id];

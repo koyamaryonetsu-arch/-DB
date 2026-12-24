@@ -8,11 +8,12 @@ import { el } from './ui/dom.js';
 const CSS = `
 .qs-hud { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 3.6em); transform: translateX(-50%); z-index: 6; pointer-events: none; padding: 0.35em 0.8em 0.4em; min-width: 11em; max-width: min(92vw, 26em); text-align: center; }
 .qs-hud .qt { display: flex; justify-content: space-between; gap: 1em; font-size: 0.85em; color: var(--gold, #ffd86a); }
-.qs-hud .ql { white-space: pre-line; line-height: 1.35; margin-top: 0.1em; }
+.qs-hud .ql { white-space: pre-line; line-height: 1.35; margin-top: 0.1em; word-break: auto-phrase; }
 .qs-hud .qb { position: relative; height: 0.6em; border-radius: 0.3em; background: rgba(255,255,255,0.18); overflow: hidden; margin-top: 0.3em; }
 .qs-hud .qb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0.3em; transition: width 0.12s linear; }
 .qs-hud .qb b { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.28); }
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
+@media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
 body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
 `;
 function css() {
@@ -126,8 +127,8 @@ const flat = (o) => o.s.startsWith('mon:qv_f_'); // 地面の 物（矢印の �
 function dots(v) {
   const out = [];
   (v.lines || []).forEach(([x1, y1, x2, y2, z1 = 0.5, z2 = z1], i) => {
-    const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1, z2 - z1) / 0.42));
-    for (let k = 1; k < n; k++) { const t = k / n; out.push({ id: `d${i}_${k}`, s: 'mon:qv_f_dot', d: 'down', x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, z: z1 + (z2 - z1) * t, k: 1 }); }
+    const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1, z2 - z1) / 0.4));
+    for (let k = 1; k < n; k++) { const t = k / n; out.push({ id: `d${i}_${k}`, s: 'mon:qv_f_dot', d: 'down', x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, z: z1 + (z2 - z1) * t, k: 0.4 }); }
   });
   return out;
 }
@@ -138,6 +139,7 @@ export function drawQs2D(f, objs, camX, camY) {
   for (const o of [...v.objs.values(), ...dots(v)]) {
     const p = holder(f, o.on) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
+    if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     objs.push({ y: flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
   }
 }

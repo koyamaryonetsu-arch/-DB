@@ -233,7 +233,7 @@ export const B3_BASE = [at(15, 25), at(16, 25), at(17, 24)];
 export const B3_NEST = at(23, 3);
 const B3_START = 0.5;
 // 1びょうに 温まる・冷める（溶岩の 川は 12マス ある ので、熱い まま 入ると わたりきれない。すずしい 所で 冷ましてから わたる）。竜の 仲間が いると どちらも ゆっくり
-export const B3_HEAT = 0.3, B3_COOL = 0.12;
+export const B3_HEAT = 0.26, B3_COOL = 0.12;
 export const b3Hot = (g, s, k) => !!TILE_INFO[effectiveTile(MAPS[g.map], Math.floor(s.x), Math.floor(s.y), k.world.hasFlagFn(s))]?.hurt;
 const EGG_SAY = { cold: ['さ、さむい…', 'ねむく、なってきた…', 'おふとん…'], hot: ['あちちち！', 'ゆでたまごに、なる！', 'あついー！'], ok: ['ほかほか〜', 'まだー？', 'ゆれるー', 'ごはん、ある？', 'ぴ？'] };
 const b3 = {
@@ -279,6 +279,7 @@ const b3 = {
   },
   objs(g) {
     const out = [{ id: 'nest', s: 'mon:jq_nest', x: B3_NEST.x, y: B3_NEST.y + 0.2 }, { id: 'fire0', s: 'mon:fq_lit_fire', x: 14.4, y: 24.4 }];
+    if (g.st.born) return out; // 生まれた あと
     g.st.e.forEach((e, i) => {
       const s = `mon:qv_egg${i}_${e.t < 0.28 ? 0 : e.t > 0.82 ? 2 : 1}`;
       if (e.done) out.push({ id: `egg${i}`, s: `mon:qv_egg${i}_1`, x: B3_NEST.x - 0.7 + i * 0.7, y: B3_NEST.y + 0.25, z: 0.25 });
@@ -307,14 +308,15 @@ function b3Put(g, k, i) {
   e.on = null; e.done = true;
   k.addBit(1 << i);
   k.sfx('heal');
+  k.healHp(); // 溶岩の やけどは、巣の ぬくもりで なおる
   const n = g.st.e.filter((o) => o.done).length;
-  if (n < 3) { k.say(`巣に、もどした！　あと${3 - n}つ`, 3000); return; }
+  if (n < 3) { k.say(`巣に、もどした！　あと${3 - n}つ\n（巣のぬくもりで、HPがもどった！）`, 3400); return; }
   const d = [0, 1, 2].map((q) => ({ x: B3_NEST.x - 1 + q, y: B3_NEST.y + 0.4 + (q === 1 ? -0.4 : 0) }));
   k.finish([
     ['look', B3_NEST.x, B3_NEST.y], ['shake'],
     ['heal'],
     ...N('3つの卵が、ぐらぐら、ゆれはじめた…！'),
-    ['sfx', 'smash'], ['flash'],
+    ['sfx', 'smash'], ['flash'], ['call', () => { g.st.born = true; }],
     ...d.map((p, q) => ['actor', `qs_d${q}`, { sprite: 'mon:chibi_dragon', x: p.x, y: p.y }]),
     ...d.map((p, q) => ['move', `qs_d${q}`, [[p.x, p.y, 0.7], [p.x, p.y, 0]], { speed: 4, keepDir: true, nowait: q < 2 }]),
     ...N('ぱかっ！　竜の赤ちゃんが、3びき生まれた！'),
@@ -398,9 +400,9 @@ const b4 = {
   objs(g) {
     const st = g.st;
     if (!st.on) return [];
-    const p = B4_GHOST[st.win % 3];
+    const p = B4_GHOST[Math.min(2, st.win)];
     const out = [{ id: 'hyu', s: 'mon:lantern_ghost', x: p.x, y: p.y, z: 0.25, k: st.ph === 'look' ? 1.25 : 1, d: st.ph === 'look' ? 'down' : 'right' }];
-    if (st.ph !== 'look') out.push({ id: 'wall', s: 'mon:jq_smoke', x: p.x, y: p.y + 0.12, z: 0.35 }); // 顔を かくして いる
+    if (st.ph !== 'look' && st.win < 3) out.push({ id: 'wall', s: 'mon:jq_smoke', x: p.x, y: p.y + 0.12, z: 0.35 }); // 顔を かくして いる
     return out;
   },
   hud(g) {

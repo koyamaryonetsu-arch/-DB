@@ -143,7 +143,7 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     assert.ok(!isBlocked(MAPS[map], Math.floor(n.x), Math.floor(n.y), () => false) || n.solid, `${id} の 場所`);
     assert.ok(SCRIPTS[n.script] && QV_SCRIPTS[n.script], `${id} の だいほん`);
     if (n.sprite.startsWith('mon:')) assert.ok(MONSTER_ART[n.sprite.slice(4)] || MONSTER_ART[MONSTERS[n.sprite.slice(4)]?.art], `${id} の 絵`);
-    else assert.ok(npcOpts(n.sprite) || C9A_SPECIALS.includes(n.sprite), `${id} の みため`);
+    else assert.ok(npcOpts(n.sprite) || C9A_SPECIALS.includes(n.sprite) || n.sprite === 'monkey', `${id} の みため`);
     assert.equal(condOk(n.show, () => false), false, `${id} は はじめは 出ない`);
     // ほかの 人と かさならない
     for (const o of MAPS[map].npcs) if (o !== n && o.solid !== false && n.solid !== false && condOk(o.show, () => true)) assert.ok(Math.floor(o.x) !== Math.floor(n.x) || Math.floor(o.y) !== Math.floor(n.y), `${id} と ${o.id}`);

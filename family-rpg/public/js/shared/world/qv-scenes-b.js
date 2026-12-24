@@ -138,7 +138,7 @@ function b7End(g, k) {
 //   地面の 光の 輪に 落ちて くる 星を、走って 受ける（60びょう）。金は 3点・青の いたずら星は 1点 へる
 const V = PLACES.village;
 export const B8_AREA = [V.x + 3, V.y + 7, V.w - 7, V.h - 9];
-export const B8_MS = 60000, B8_FALL = 2100;
+export const B8_MS = 60000, B8_FALL = 2600;
 export const b8Goal = (people, miss = 0) => Math.max(6, 11 + (Math.min(5, people) - 1) * 5 - miss * 3);
 const WISH = ['明日も、晴れますように', 'おねしょ、ばれませんように', '足が、速くなりますように', 'ばあちゃんが、長生きしますように', 'ポチが、しゃべりますように', 'おかわりが、できますように', 'なくした、くつした、出てこい', '背が、のびますように', 'にんじんが、消えますように', '家族が、なかよしでいますように'];
 const b8 = {
@@ -165,7 +165,7 @@ const b8 = {
     if (st.next <= 0 && st.t < B8_MS - 2000 && k.parts.length) {
       st.next = (2100 - Math.min(700, st.t / 60)) / (0.55 + n * 0.45);
       const s = k.rng.pick(k.parts);
-      const near = g.tiles.filter((p) => { const d = dist(p, s); return d > 2 && d < 9.5 && !st.stars.some((o) => dist(o, p) < 2); });
+      const near = g.tiles.filter((p) => { const d = dist(p, s); return d > 2 && d < 8 && !st.stars.some((o) => dist(o, p) < 2); });
       if (near.length) { const r = k.rng.next(); const kind = r < 0.12 ? 'g' : r < 0.28 && st.t > 8000 ? 'b' : 'y'; st.stars.push({ id: st.seq++, ...k.rng.pick(near), k: kind, t: 0 }); k.sfx('tone:1400:0.12'); }
     }
     for (const o of st.stars) {
@@ -230,7 +230,7 @@ export const B9_CLUES = [
 const B9_WHO = [
   { ...at(97, 82), n: '湯治の客ドテラ', s: 'onsen_m', lines: ['朝から、ずーっと、湯につかっとった。', '外へは、一歩も、出とらんぞ。', 'わしは今、食べすぎに気をつけとるんじゃ。'], bad: 1, clue: 0,
     ok: ['げ、げたのあと！？　うっ…！', 'す、すまん！　温泉卵を、食べに行った！\n…十こ。…お医者様には、内緒に…！', '帰りのあとが深いのは、\n…卵のぶん、重くなったからじゃ。'] },
-  { ...at(98, 84), n: 'おばあさんのキク', s: 'onsen_granny', lines: ['夕べは、早くに、ねましたよ。', 'しーんと静かで、何の音も、しなくてねえ。', '湯おけ？　はて、見てませんねえ。'], bad: 1, clue: 2,
+  { ...at(96, 84), n: 'おばあさんのキク', s: 'onsen_granny', lines: ['夕べは、早くに、ねましたよ。', 'しーんと静かで、何の音も、しなくてねえ。', '湯おけ？　はて、見てませんねえ。'], bad: 1, clue: 2,
     ok: ['え？　ゴロゴロ、ガラガラ？　…え？', '…え？　もう少し、大きい声で…。', 'ああ！　わたし、耳が遠いんでしたよ。\nおほほほ。じゃあ、鳴ってたんですねえ。'] },
   { ...at(102, 84), n: '見習いのサスケ', s: 'boy', lines: ['ゆ、湯おけなんて、知りません！', '動物なんて、絶対、見てません！', 'ミ、ミカンも、あげてません！'], bad: 1, clue: 1, real: true,
     ok: ['そ、その手ぬぐいは…！', '（…だれも、「動物」なんて、聞いていない）'] },
@@ -293,7 +293,7 @@ function b9End(g, k) {
     ...S(K, '…ごめんなさい！　雪の中で、\n子ザルたちが、ふるえてたんだ。', '湯おけに、お湯を入れたら、\nおふろにも、ベッドにもなるから…。\n三十びき、いたから…三十こ…。'),
     ...N('キーキー！　…ちゃぷん。'),
     ['look', p.x - 2, p.y - 2],
-    ...[0, 1, 2, 3].flatMap((i) => [['actor', `qs_o${i}`, { sprite: 'mon:c9cd_bucket', x: p.x - 5 + i * 1.6, y: p.y - 1.4 }], ['actor', `qs_m${i}`, { sprite: 'monkey', x: p.x - 5 + i * 1.6, y: p.y - 1.45, lift: 0.35 }]]),
+    ...[0, 1, 2, 3].flatMap((i) => [['actor', `qs_o${i}`, { sprite: 'mon:c9cd_bucket', x: p.x - 5 + i * 1.6, y: p.y - 1.3 }], ['actor', `qs_m${i}`, { sprite: 'monkey', x: p.x - 5 + i * 1.6, y: p.y - 1.45, lift: 0.5 }]]),
     ...N('湯おけが、ぷかぷか、ゆれている。\n中には、手ぬぐいを頭に乗せた、子ザルが一ぴきずつ！'),
     ...S('はだかのお客さんたち', '…か、かわいい。', '…おれ、寒くなくなってきた。'),
     ...S(Y, 'サスケ。…なんで、早く言わないの！\nここは、温泉の里よ？　だれが来たって、\n「いらっしゃいませ」でしょ！'),
@@ -389,8 +389,9 @@ function b10Taste(g, k) {
   st.tries++;
   const steps = [
     ...S(M, `できた！　名前は…\n「${name}」！　…すごい名前。`, 'お客さーん！　味見を、お願いします！'),
-    ['call', () => { st.last = hs; }],
+    ['call', () => { st.last = hs; }], ['look', 40.5, 96.5],
     ...st.js.flatMap((j, n) => S(`${B10_JUDGE[j].n}（${'♥'.repeat(hs[n]) || 'ハートなし'}）`, B10_JUDGE[j].say[hs[n]])),
+    ['look'],
   ];
   if (!good) {
     const worst = hs.indexOf(Math.min(...hs));
@@ -514,7 +515,7 @@ function b11Stop(g, k) {
 
 // ═════════════ b12 星をつなぐ（星読みの里）═════════════
 //   広場に うかぶ 星を さわった 順に 線で 結ぶ（答えは ない）。名前を 付けると、里の 空に ずっと うかぶ
-export const B12_STARS = [[12, 19], [16, 18], [21, 18], [26, 18], [29, 20], [25, 22], [15, 23], [20, 24], [27, 25], [23, 27], [15, 26], [18, 27], [31, 18], [11, 23], [9, 25]].map(([x, y]) => at(x, y));
+export const B12_STARS = [[12, 19], [16, 18], [21, 18], [26, 18], [24, 20], [24, 23], [15, 23], [20, 24], [27, 25], [22, 27], [15, 26], [18, 27], [31, 18], [11, 23], [9, 25]].map(([x, y]) => at(x, y));
 export const B12_MAX = 15; // 結べる 数（さわる 回数）
 const b12 = {
   init(g, k) { g.st = { path: [], n: k.line('fortune') || k.race('spirit') ? 15 : 12, off: null }; },
@@ -574,7 +575,7 @@ function b12End(g, k, name) {
     ['night', true], ['sfx', 'spell'],
     ...N(`「${name}」！\n…名前を呼ぶと、星が、ふわりと浮かび上がった！`),
     ['call', (run) => { const c = run.owner.char; c.quests = c.quests || {}; c.quests.qb12n = name; c.quests.qb12p = path; }],
-    ['flash'], ['sfx', 'sparkle'], ['look', 20, 12], ['wait', 1600],
+    ['flash'], ['sfx', 'sparkle'], ['look', 20.5, 15.5], ['wait', 1600],
     ...N('線でつながった星たちが、空へ上っていく…。', `里の夜空に、「${name}」が、かがやいた！`),
     ...S('里の人たち', 'わあ…！', `あれは、${name}っていうの？\nいい名前だねえ。`),
     ['look'],
@@ -589,7 +590,7 @@ export const b12Sky = (c) => {
   const path = String(c?.quests?.qb12p || '');
   if (!c?.flags?.qb12d || !/^[0-9a-e]{3,15}$/.test(path)) return null;
   const P = [...path].map((d) => B12_STARS[parseInt(d, 36)]);
-  const cx = 20.5, cy = 22.5, put = (p) => [20.5 + (p.x - cx) * 0.42, 10.2, 5.2 - (p.y - cy) * 0.36];
+  const cx = 20.5, cy = 22.5, put = (p) => [20.5 + (p.x - cx) * 0.36, 15.8, 3.3 - (p.y - cy) * 0.28];
   const seen = new Set();
   return {
     id: 'sky',
