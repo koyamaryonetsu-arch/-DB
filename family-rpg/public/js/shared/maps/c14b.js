@@ -194,6 +194,7 @@ function buildStalk(n) {
   if (n === 2) {
     m.npcs.push(npc('c14b_goose_npc', C14B_GOOSE_FULL, [P.boss.x, P.boss.y], 'mon:c14b_goose', 'c14b_goose_event', { big: true, show: { all: [C14B.empty], not: [C14B.goose] } }));
     m.npcs.push(npc('c14b_goose_after', C14B_GOOSE_FULL, [P.boss.x + 5, P.boss.y - 1], 'mon:c14b_goose', 'c14b_goose_after', { big: true, show: { all: [C14B.goose] } }));
+    m.npcs.push(npc('c14b_dew', '朝つゆのつぼ', [P.dew.x, P.dew.y], 'c14bx_jar_2', 'c14b_dew', { solid: true }));
     trig(m, 'c14b_goose_event', P.scene, { all: [C14B.empty], not: [C14B.goose] });
   }
   return m;
@@ -213,7 +214,7 @@ function buildHouse(n) {
   for (const o of P.out || []) warp(m, o, M.stalk2, STALK_POS14B[1].back, 'down');
   putChests(m, rows);
   if (P.item) plantHere(m, 2, P, T.C14B_VINE, T.C14B_SPROUT);
-  for (const [ch, k] of [['L', 'leg'], ['s', 'spoon'], ['u', 'cup'], ['l', 'candle'], ['w', 'window']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, `c14b_h_${k}`);
+  for (const [ch, k] of [['L', 'leg'], ['s', 'spoon'], ['u', 'cup'], ['l', 'candle'], ['w', 'window']]) for (const q of cells14a(rows, ch)) act(m, q.x, q.y, k === 'cup' && n === 2 ? 'c14b_tea' : `c14b_h_${k}`);
   for (const [k, x, y, w, d] of HOUSE_BIG14B[n - 1]) {
     const x0 = x - Math.floor(w / 2), q = npc(`c14b_big${n}_${k}_${x}`, '大きな物', [x0 + w / 2 - 0.5, y - 0.1], `c14bx_big_${k}`, `c14b_h_${k}`, { solid: false });
     q.deco = true;

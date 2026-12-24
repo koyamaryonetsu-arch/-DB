@@ -635,6 +635,12 @@ const HOUSE_LOOK = {
   cup: ['おふろになりそうな、カップだ。\n落ちたら、上がれない。'],
   candle: ['柱みたいな、ろうそくだ。\n近くにいるだけで、ぽかぽかする。'],
 };
+// ひと休み（中ボスと ボスの 手前。何度でも ぜんぶ 回復）
+const REST = [['fade', 'out'], ['sfx', 'heal'], ['heal'], ['wait', 700], ['fade', 'in']];
+const dewTalk = () => [...N('大きな葉っぱから、朝つゆが、ぽたん、ぽたん。\nつぼに、いっぱい、たまっている。'),
+  ['choice', '一口、飲んでいく？', ['飲む', 'やめておく'], [[...REST, ...N('冷たくて、少し甘い。\nHPとMPが、すっかり回復した！')], []]]];
+const teaTalk = () => [...N('おふろになりそうな、カップだ。\n中のお茶から、湯気が、立っている。'),
+  ['choice', '一口、もらう？', ['もらう', 'やめておく'], [[...REST, ...N('体の中から、ぽかぽかする。\nHPとMPが、すっかり回復した！')], []]]];
 const windowTalk = (x) => N('大きな窓だ。下に、雲。\n雲のすきまに、小さな、小さな村。', ...(x.flag(C14B.giant) ? ['窓の下のゆかが、寝そべった形に、へこんでいる。'] : ['窓の下のゆかが、大きな人の形に、へこんでいる。\n…いつも、ここで、何をしているんだろう。']));
 const gateTalk = () => N('雲の上の、大きな門だ。\n門番に、話を通さないと、開きそうにない。');
 const gooseAfter = (x) => S('大ガチョウ', ...(x.flag(C14B.act2) ? ['旦那さまね、このごろ、鼻歌を歌うのさ。\n…へたくそでねえ。グワッ、グワッ！'] : x.flag(C14B.giant) ? ['旦那さまが、笑ったって？\n…今日は、卵が、二つ、生まれそうだよ。'] : ['旦那さまは、奥の広間さ。\n…お皿を、磨いてる。ずうっとね。']));
@@ -689,6 +695,8 @@ export function c14bScripts(open, OLD = {}) {
     c14b_goose_after: gooseAfter,
     c14b_gap: gapTalk,
     c14b_gate: gateTalk,
+    c14b_dew: dewTalk,
+    c14b_tea: teaTalk,
     c14b_h_window: windowTalk,
     ...Object.fromEntries(Object.entries(HOUSE_LOOK).map(([k, l]) => [`c14b_h_${k}`, () => N(...l)])),
     ...Object.fromEntries([0, 1, 2].flatMap((i) => [[`c14b_item${i + 1}`, itemSteps(i)], [`c14b_put${i + 1}`, soilSteps(i)]])),

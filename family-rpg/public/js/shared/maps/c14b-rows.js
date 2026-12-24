@@ -129,7 +129,7 @@ export const STALK_POS14B = [
   { up: cellsWith(STALK1_ROWS14B, '<'), down: cellsWith(STALK1_ROWS14B, '>'), arrive: { x: 14, y: 34 }, back: { x: 14, y: 5 },
     item: { x: 24, y: 31 }, soil: cellsWith(STALK1_ROWS14B, 'P')[0], gap: cellsWith(STALK1_ROWS14B, 'g') },
   { up: cellsWith(STALK2_ROWS14B, 'D'), down: cellsWith(STALK2_ROWS14B, '>'), arrive: { x: 14, y: 31 }, back: { x: 14, y: 4 },
-    item: { x: 5, y: 31 }, soil: cellsWith(STALK2_ROWS14B, 'P')[0], gap: cellsWith(STALK2_ROWS14B, 'g'), scene: { x: 3, y: 8, w: 24, h: 1 }, boss: { x: 15, y: 5 } },
+    item: { x: 5, y: 31 }, soil: cellsWith(STALK2_ROWS14B, 'P')[0], gap: cellsWith(STALK2_ROWS14B, 'g'), scene: { x: 3, y: 8, w: 24, h: 1 }, boss: { x: 15, y: 5 }, dew: { x: 17, y: 12 } }, // dew … 朝つゆの つぼ（ぜんぶ 回復。中ボスの 手前）
 ];
 
 // 屋敷の 大きな 物（絵は 人の しくみで 大きい まま 出す … maps/c14b.js）: [物, まん中の x, 足もとの y, 足もとの はば, おくゆき]
@@ -162,7 +162,7 @@ export const HOUSE2_ROWS14B = (() => {
   fill(g, 12, 2, 15, 21, 'r');
   put(g, [[13, 23], [14, 23]], '>');
   bigThings(g, HOUSE_BIG14B[1]);
-  put(g, [[10, 2], [17, 2], [10, 13], [17, 13], [10, 16], [17, 16]], 'l'); put(g, [[24, 16]], 'u'); put(g, [[4, 16]], 's');
+  put(g, [[10, 2], [17, 2], [10, 13], [17, 13], [10, 16], [17, 16]], 'l'); put(g, [[11, 18]], 'u'); put(g, [[4, 16]], 's');
   put(g, [[6, 0], [7, 0], [20, 0], [21, 0]], 'w');
   put(g, [[1, 22], [26, 1]], 'c');
   return toRows(g);
