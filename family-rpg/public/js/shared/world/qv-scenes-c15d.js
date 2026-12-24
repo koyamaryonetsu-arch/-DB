@@ -32,7 +32,7 @@ const HIDE = {
     for (const s of k.parts) { const i = SHADE15D.findIndex((q) => Math.abs(q.x - s.x) < 2.7 && Math.abs(q.y - s.y) < 1.4); if (i >= 0) st.last.set(s.id, i); }
     // 東の はしに 着いた: みんな そろうか、12びょうで
     const done = k.parts.filter((s) => s.x >= B.goal.x - 0.5);
-    if (done.length) { st.goal += dt; if ((done.length === k.parts.length || st.goal > 12000) && !st.fin) { st.fin = true; k.all(C15D_HOOKS.hideEnd(), done[0]); return; } }
+    if (done.length) { st.goal += dt; if ((done.length === k.parts.length || st.goal > 12000) && !st.fin) { st.fin = true; k.parts.forEach((s, i) => { if (s.x < B.goal.x - 0.5) k.put(s, B.goal.x + 0.5, B.goal.y + 0.5 + (i % 3) * 0.8, 'right'); }); k.all(C15D_HOOKS.hideEnd(), done[0]); return; } }
     if (st.ph === 'rest') {
       if (st.t > 0 || !on.length) return;
       st.ph = 'near'; st.t = NEAR15D; st.step = 0; st.n++;
