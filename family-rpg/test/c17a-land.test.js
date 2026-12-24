@@ -21,7 +21,7 @@ test('タイル 1911〜1937: 番号が ほかと 重ならない・絵が ある
   for (const k of ['TREE', 'TRUNK', 'ROCK', 'WORD', 'PILE', 'GATE', 'GATE_ON']) assert.ok(SCENE_OF[T[`C17A_${k}`]], k); for (const id of ['c17a_iron', 'c17a_room']) assert.ok(C15A_OUTSIDE[MAPS[id].outside], id);
 });
 test('立って いる 物: わくから はみ出さない・木は 仮の 木（92）より 高く ない', () => {
-  for (const k of Object.keys(SCENE_PARTS_17A)) { const m = paintDinoPart({ kind: 'scene', part: k }), at = (x, y) => m.rgba[(y * m.w + x) * 4 + 3] > 200; let e = 0; for (let x = 0; x < m.w; x++) e += at(x, 0); for (let y = 0; y < m.h; y++) e += at(0, y) + at(m.w - 1, y); assert.equal(e, 0, k); assert.ok(SCENE_PARTS_17A[k].h <= 98, k); }
+  for (const k of Object.keys(SCENE_PARTS_17A)) { if (k.startsWith('ilines')) continue; /* よこに つながる かべ */ const m = paintDinoPart({ kind: 'scene', part: k }), at = (x, y) => m.rgba[(y * m.w + x) * 4 + 3] > 200; let e = 0; for (let x = 0; x < m.w; x++) e += at(x, 0); for (let y = 0; y < m.h; y++) e += at(0, y) + at(m.w - 1, y); assert.equal(e, 0, k); assert.ok(SCENE_PARTS_17A[k].h <= 98, k); }
 });
 test('森が 鳴る 14秒: 1枚 → 広がる → ぜんぶ → さいごの 1枚。なめらかで 点めつしない', () => {
   const far = [6, 15, 30, 55]; assert.ok(ringGlow(0.4, 0.4) > 0.9); for (const d of far) assert.equal(ringGlow(1.5, d), 0); assert.ok(ringGlow(3.6, 4) > 0.2 && ringGlow(3.6, 40) === 0, '近い 木から');
@@ -40,4 +40,15 @@ test('かく 回数: 画面の 中の 立つ 物・空気の 重ね（力の 弱
     for (const q of [1, 0.5]) { const log = [], f = { map: m, time: 8000, me: { x, y }, vw: 390, vh: 844, skyFx: { quality: q }, actors: new Map([['ring17', { x: 36.5, y: 70.5 }]]) }; ringNow(f); f.time += 8000; drawAir17(f, ctxOf(log), (a, b) => ({ x: 195 + (a - x) * 32, y: 480 + (b - y) * 32, k: 32 }), true); if (q === 1) air = Math.max(air, log.length); else weak = Math.max(weak, log.length); }
   }
   console.log(`# 立つ 物 ${most}・空気 ${air}・弱い きかい ${weak}`); assert.ok(most <= 220, `${most}`); assert.ok(air <= 116, `${air}`); assert.ok(weak <= 95, `${weak}`);
+});
+test('卵番・ロボット・小物: ぜんぶ 本物の 絵。はしで 切れない・4つの 向き・動く', async () => {
+  const { paintC17xSpecial } = await import('../public/js/client/render/c17x-npc-art.js'), seen = new Set();
+  for (const k of C17X_SPECIALS) { if (/_pika|_wave/.test(k)) continue; for (const dir of ['down', 'left', 'up', 'right']) for (const f of [0, 1, 3]) { const p = paintC17xSpecial(k, dir, f).done; assert.ok(p && p.res === 8, k); let e = 0, h = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[(y + 1) * p.w - 1]; assert.equal(e, 0, `${k} ${dir} ${f}`); if (dir === 'down' && !f) { for (let i = 0; i < p.px.length; i += 3) h = (h * 31 + parseInt((p.px[i] || '#0').slice(1), 16)) >>> 0; seen.add(`${p.w}|${h}`); } } }
+  assert.ok(seen.size >= C17X_SPECIALS.length - 6, `${seen.size}`); // hold2 と fold などは おなじで よい
+});
+test('手前の 木が すける: 主人公が 木の 後ろに いる 時だけ', async () => {
+  const { seeThrough } = await import('../public/js/client/render/c15-scenery.js'), P = { w: 82, h: 98 }; assert.ok(seeThrough(100, 200, P, 1, 100, 160) < 0.45); assert.equal(seeThrough(100, 200, P, 1, 100, 210), 1, '木の 前'); assert.equal(seeThrough(100, 200, P, 1, 260, 160), 1, 'よこに はなれて いる'); assert.equal(seeThrough(100, 200, P, 1, 100, 60), 1, 'ずっと 後ろ');
+});
+test('四角い 足跡: 第1〜3章で おなじ 絵。よこも たても まん中で つりあい、つめが 無い', async () => {
+  const { squareAt } = await import('../public/js/client/render/square-print.js'); let n = 0, box = 0; for (let y = -1.4; y <= 1.4; y += 0.05) for (let x = -0.95; x <= 0.95; x += 0.05) { const c = squareAt(x, y), a = !!c; assert.equal(a, !!squareAt(-x, y)); assert.equal(a, !!squareAt(x, -y)); if (Math.abs(x) < 0.44 && Math.abs(y) < 0.38) { box++; n += a && c[3] > 0.28; } if (Math.abs(x) > 0.68 || Math.abs(y) > 0.62) assert.ok(!a, `${x} ${y}`); } assert.equal(n, box);
 });
