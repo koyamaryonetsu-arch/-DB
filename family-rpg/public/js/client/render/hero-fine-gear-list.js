@@ -117,6 +117,7 @@ r88_nb_yoroi plate #a03468 #48142c #ffd8e8 k=#c85c7c p2=#5a2c54 t=gold g=#ffd04a
 c15as_robe robe #e8f8fc #3a94c0 #ffffff t=silver g=#8af0ff e=wave band=wave cape=#4ab0d8 in=#f4feff hem=scallop p2=#8ad4ec
 c15cs_robe robe #3c8a4c #1c4c34 #f4f8c8 t=gold g=#ffb0d8 e=leaf band=leaf cape=#5cac50 in=#d8f0a0 hem=jag p2=#8ac858
 c16as_robe robe #e8f2ff #5a8ccc #ffffff t=silver g=#8ae0ff e=flake band=wave cape=#7cb0ea in=#f4faff hem=scallop p2=#b4d8f8
+c16bcs_mantle robe #fff4e4 #a8604c #ffffff t=gold g=#ff8a5a band=wave cape=#d8483c in=#6cb0f0 hem=scallop p2=#ffd0b0
 c15ds_robe robe #b8e08c #3c8a78 #fffce0 t=gold g=#c8fcff e=dawn band=wave cape=#f8c890 in=#fff4c8 hem=scallop p2=#e8f4a8
 c11dt_moon_robe robe #38386e #1a1a40 #eceaff t=silver g=#fff2a0 e=moon band=dot cape=#23234e in=#8c8cd8 hem=scallop stars=1 p2=#9c9cd8
 r88_keisei robe #f6c8dc #a04c8c #fff6fa t=gold g=#8af0e0 e=swirl band=wave cape=#c878b8 in=#fff0f8 hem=scallop capelet=1 p2=#b890e0
@@ -204,6 +205,7 @@ r88_mr_penguin kigu #3c5c9c #1f3060 #ffffff t=gold g=#ffb03a
 c15bf_fluff fur #f4f8ff #a8b8d8 #ffffff t=silver g=#8ad058 fur=#ffffff e=leaf
 c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
 c15df_kigu kigu #2c2438 #14101c #fff8ea t=silver g=#ff9a5a bones=1
+c16cf_kigurumi kigu #f0dcb4 #a8784c #ffffff t=silver g=#8ad4ff
 // ── 道着 ──
 c15as_gi gi #f8ecd4 #a8683a #ffffff t=bronze g=#ffb04a e=paw muf=#5aa868 trim=#5aa868 mon=paw
 c15cs_gi gi #f8e8d0 #b8402c #fff8e8 t=gold g=#ffc84a e=swirl muf=#e8a03a trim=#b8402c mon=swirl
@@ -322,6 +324,7 @@ invisible_cloak trav #5c6880 #2c3448 #e8f0fa t=silver g=#c0e0ff e=0 cape=#8c9cb4
 r88_naga_spike trav #3c2c50 #181020 #e0c0f0 t=gold g=#ff6a9a e=0 cape=#2c1c3c in=#8c2c5c hem=jag pad=spike k=#54485c horn=#e8e0d0
 r88_km_ichimatsu haori #2c2838 #1a1622 #ffffff t=silver hc=lattice under=#2c2838
 c16af_half haori #ff8a3a #8c3a20 #fff0c8 t=gold g=#ffd84a hc=#7cc4f4 m2=#ff9a3a sl2=1 trimh=#ffffff under=#ffffff
+c16bf_hanabi haori #cfe8fc #4a6cb0 #ffffff t=silver g=#8ae0ff hc=#2c2a5c m2=#dceefc sl2=1 trimh=#ffd84a mon=orbit under=#ffffff
 r88_km_katami haori #2c2838 #1a1622 #ffffff t=silver hc=#8c2c3c m2=#3c7c5c under=#2c2838
 r88_km_uroko haori #2c2838 #1a1622 #ffffff t=silver hc=uroko under=#2c2838
 r88_km_chou haori #2c2838 #1a1622 #ffffff t=silver hc=#f0e4f4 mon=leaf under=#2c2838 trimh=#8c5cb4
@@ -414,6 +417,7 @@ c15df_crown flower a=#6cbc50 b=#3c8a48 p=#ffb0c8 p2=#fff8e0 leaf=#5cb048 g=#c8fc
 c15cf_captain captain a=#2c7484 b=#f4e4cc t=gold g=#ffd048 e=fish plume=#ffd8dc
 c16af_towel tenugui a=#ffffff b=#4a8ae0
 c16af_oke okehat a=#dca464 b=#f0c040
+c16cf_kasa kinokohat a=#7ca4dc b=#ffffff
 c16af_tsurara crown t=silver pm=#c8ecff g=#6ad0ff g2=#ffffff peak=ice e=flake
 c15as_hat eggshell a=#fff8e8 b=#8ac8b0
 c15af_hood dinohood a=#5ab878 b=#ff9a5a
