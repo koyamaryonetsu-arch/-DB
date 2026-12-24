@@ -3,7 +3,7 @@
 //   （前は 止まっても 黒い 画面が 開いた ままで、動いている ように 見えて いた）
 // ・Ctrl + C などの ふつうの 終わり（コード 0）・ポートの 取りあい（コード 3）では もう一度 動かさない
 // ・新しい 版を 入れた ばかりで、起動の とちゅうで 止まった ときは 前の 版に もどす（update.js の rollback）
-// ・起動の とちゅうで 何回も 止まる ときは あきらめる（黒い 画面に 理由を 出す）
+// ・起動の とちゅうで 何回も 止まる ときは、1回だけ アプリを 入れなおして みる（repair。update.js の repairApp）。それでも だめなら あきらめる（黒い 画面に 理由を 出す）
 // ・本体は 起動できたら { t: 'ready' } を 送ってくる（来ない 古い 版は 20秒 動いたら 起動できた ことに する）
 import { fork } from 'node:child_process';
 
@@ -16,6 +16,7 @@ export function supervise({
   env = process.env,
   justUpdated = false, // 新しい 版を 入れた ばかり
   rollback = null, // () => boolean（前の 版に もどせたら true）。ない ときは 止まった コードで 終わる（前の 版の 見はり役が もどす）
+  repair = null, // async () => 'updated' | 'previous' | null（アプリを 入れなおす。起動の とちゅうで 何回も 止まった 時に 1回だけ）
   log = (t) => console.log(t),
   note = () => {}, // error-log.txt に 書く
   exit = (code) => process.exit(code),
@@ -96,16 +97,31 @@ export function supervise({
         if (rollback) {
           log('\n  新しい版がうまく動かなかったので、前の版にもどします…\n');
           note(`新しい版が起動の途中で止まりました（${why}）。前の版にもどします`);
-          if (rollback()) return start();
+          let back = false;
+          try { back = rollback(); } catch (e) { log(`  前の版にもどせませんでした: ${e.message}`); }
+          if (back) return start();
         }
-        return exit(code || 1);
+        if (!repair) return exit(code || 1);
       }
       startFails++;
-      if (startFails >= maxStartFails) {
-        log(`\n  ★ 家族サーバーを動かせませんでした（${why}）。上のエラーを見てね${logHint}\n`);
-        note(`家族サーバーを動かせませんでした（${why}。${maxStartFails}回続けて起動の途中で止まりました）`);
-        return exit(code || 1);
+      if (startFails >= maxStartFails && repair) {
+        const fix = repair;
+        repair = null;
+        startFails = 0;
+        log(`\n  ★ 家族サーバーが起動できないので、アプリを入れなおします（セーブはそのままです）${logHint}\n`);
+        note(`起動の途中で${maxStartFails}回止まりました（${why}）。アプリを入れなおします`);
+        Promise.resolve().then(fix).catch(() => null).then((how) => {
+          if (stopping) return exit(0);
+          if (how) {
+            note(how === 'updated' ? 'アプリを入れなおしました' : '前の版にもどしました');
+            if (how === 'updated' && rollback) updated = true;
+            return start();
+          }
+          return giveUp(code, why);
+        });
+        return;
       }
+      if (startFails >= maxStartFails) return giveUp(code, why);
     } else {
       startFails = 0;
     }
@@ -117,6 +133,12 @@ export function supervise({
     log(`\n  ★ 家族サーバーが止まったので、自動でもう一度動かします（${restarts}回目）${logHint}\n`);
     note(`家族サーバーが止まりました（${why}）。もう一度動かします（${restarts}回目）`);
     timer = setTimeout(start, wait);
+  }
+
+  function giveUp(code, why) {
+    log(`\n  ★ 家族サーバーを動かせませんでした（${why}）。上のエラーを見てね${logHint}\n`);
+    note(`家族サーバーを動かせませんでした（${why}。${maxStartFails}回続けて起動の途中で止まりました）`);
+    return exit(code || 1);
   }
 
   // Ctrl + C など: 本体が セーブして 終わるのを まつ（もう一度 動かさない）

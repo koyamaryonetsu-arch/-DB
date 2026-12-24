@@ -17,6 +17,8 @@ import {
   shouldRepairFunnel, repairFunnel, funnelRepairLines, REPAIR_WAIT_MS,
 } from './funnel.js';
 import { defaultDataDir, handOverOldSaves } from './savedir.js';
+import { openConfig, writeSafe } from './datadir.js';
+import { openSave, openSaveLines } from './savefile.js';
 import { readVersion } from './update.js';
 import { createErrorLog, captureConsole } from './errlog.js';
 import { requestPath, decodePath } from './reqpath.js';
@@ -43,6 +45,20 @@ watchStalls((sec) => {
 });
 captureConsole(errlog);
 
+// せってい（合言葉 など）と セーブが 読めるか、いちばん はじめに 見る。こわれていたら 前の 物・控えから もどす
+// （ひっこしより 先に。こわれた ままだと、むかしの フォルダの 古い セーブが 今の セーブに なって しまう）
+const opened = openConfig(DATA_DIR);
+if (opened.state === 'restored') console.error(`★ config.json が読めなかったので、前の設定（合言葉など）で動かします${opened.kept ? `（読めなかったファイル: ${opened.kept}）` : ''}`);
+if (opened.state === 'unreadable') console.error(`★ config.json が読めないので、新しい合言葉を作りました（読めなかったファイル: ${opened.kept}）`);
+const recovered = openSave(DATA_DIR);
+for (const line of openSaveLines(recovered)) console.error(line);
+if (opened.state === 'locked') console.error('★ ほかのソフトが config.json（合言葉）を使っていて、読めませんでした。少し待ってから、もう一度起動してね');
+// 3 … 新しい 版の せいでは ない（前の 版に もどさない・入れなおさない）
+if (recovered.state === 'locked' || opened.state === 'locked') {
+  await new Promise((r) => { setTimeout(r, 300); }); // 上の 文字が 黒い 画面に 出るまで
+  process.exit(3);
+}
+
 // むかしの 版の セーブ（アプリの フォルダの 中の data）を ひっこす
 let handOver = { moved: [], from: [], config: false };
 if (!CUSTOM_DIR) {
@@ -55,12 +71,8 @@ if (!CUSTOM_DIR) {
 
 // ───────────── せってい ─────────────
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
-let config = {};
-try {
-  if (fs.existsSync(CONFIG_FILE)) config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-} catch (e) {
-  console.error('config.json の読み込みに失敗しました:', e.message);
-}
+// （ひっこしで 入った 時の ために、ない 時だけ もう一度 読む）
+const config = opened.state === 'new' ? openConfig(DATA_DIR).config : opened.config;
 let changed = false;
 if (!config.password) {
   config.password = String(crypto.randomInt(100000, 999999));
@@ -69,13 +81,19 @@ if (!config.password) {
 if (!config.port) { config.port = 3000; changed = true; }
 if (!config.familyName) { config.familyName = 'わが家'; changed = true; }
 if (changed) {
-  fs.writeFileSync(CONFIG_FILE, JSON.stringify({
+  const text = JSON.stringify({
     ...config,
     _memo: 'password = 家族の合言葉（好きな言葉に変えてOK）。port = ポート番号。変えたらサーバーを再起動してね。',
-  }, null, 2));
+  }, null, 2);
+  writeSafe(CONFIG_FILE, text);
+  try { writeSafe(`${CONFIG_FILE}.bak`, text); } catch { /* */ }
 }
 const PASSWORD = String(process.env.FAMILY_PASSWORD || config.password);
-const PORT = Number(process.env.PORT || config.port || 3000);
+let PORT = Number(process.env.PORT || config.port || 3000);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  console.error(`★ config.json の port（${config.port}）は使えない番号なので、3000 で動かします`);
+  PORT = 3000;
+}
 const HOST = process.env.HOST || '0.0.0.0';
 
 // ───────────── せかい ─────────────
@@ -91,7 +109,10 @@ const world = new GameWorld({
   weather: true,
   familyName: config.familyName,
   checkPassword: (pw) => safeEqual(pw.normalize('NFKC').trim(), PASSWORD.normalize('NFKC').trim()),
-  log: (...a) => console.log(...a),
+  log: (...a) => {
+    if (a[0] === 'save error') console.error('★ セーブを書けませんでした。すぐにもう一度書きます（続く時は、PCのディスクの空きを見てね）', a[1]?.message || a[1]);
+    else console.log(...a);
+  },
 });
 
 function safeEqual(a, b) {
@@ -343,6 +364,12 @@ server.on('error', (e) => {
     // 3 … 新しい 版の せいでは ない（前の 版に もどさない）
     process.exit(3);
   }
+  // Windows が その ポートを 使わせない・ポート番号が まちがい など（アプリを 入れなおしても なおらない）
+  if (e.syscall === 'listen') {
+    console.error(`\n  ポート${PORT}を使えませんでした（${e.code}）。PCを再起動してから、もう一度起動してね。`);
+    console.error(`  それでもだめな時は、${CONFIG_FILE} の port を別の番号（3000〜9000）に変えてね。\n`);
+    process.exit(3);
+  }
   throw e;
 });
 
@@ -506,6 +533,7 @@ function shutdown() {
   console.log('\n  セーブして終わります…');
   world.markDirty();
   world.saveNow();
+  storage.flush();
   process.exit(0);
 }
 process.on('SIGINT', shutdown);

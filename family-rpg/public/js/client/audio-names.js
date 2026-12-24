@@ -270,6 +270,15 @@ export const TRACK_NAMES = {
   c15b_sea: '太鼓の鳴る方へ',
   c15b_back: 'ゆらゆら野原',
   c15b_boss: 'むにゃむにゃドスン',
+  // 第1章 第3幕（audio-c15c.js）
+  c15c_village: '木もれ日のあいさつ',
+  c15c_jungle: '緑のトンネル',
+  c15c_feast: 'おなかにひびく夜',
+  c15c_boss: 'いばりんぼの船',
+  // 第1章 第4幕（audio-c15d.js）
+  c15d_bone: 'ずしん、と遠くで',
+  c15d_king: '大地がほえる',
+  c15d_run: '風になる朝',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）

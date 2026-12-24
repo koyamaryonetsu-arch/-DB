@@ -1468,6 +1468,8 @@ export class GameWorld {
     try {
       this.storage?.save?.(this.data, opts);
     } catch (e) {
+      // 書けなかった（ディスクが いっぱい・ほかの ソフトが つかんでいる など）: 3びょう あとに もう一度
+      this.dirty = true;
       this.log('save error', e);
     }
   }
