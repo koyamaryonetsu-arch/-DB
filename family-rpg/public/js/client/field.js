@@ -71,7 +71,7 @@ import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOn
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
-import { dishAt, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
+import { dishSeat, dishSprite } from './dish-field.js'; // 第147回: わが家の一品
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
@@ -476,7 +476,7 @@ export class Field {
   npcVisible(n) {
     if (this.scriptHidden.has(n.id) || qsHides(this, n.id)) return false;
     if (!condOk(n.show, (f) => this.hasFlag(f))) return false;
-    if (n.dish !== undefined && !dishAt(n.dish)) return false; // 第147回: まだ 一品の ない 席
+    if (n.dish !== undefined && !dishSeat(n.dish, this.game.me)) return false; // 第147回: まだ 一品の ない 席
     if (n.id === 'star_stone') return !this.hasFlag('p_attack') || this.hasFlag('c1_clear');
     return true;
   }
@@ -1050,11 +1050,11 @@ export class Field {
   }
 
   npcNear(x, y) {
-    let best = null, bd = 0.85;
+    let best = null, bd = 1.25;
     for (const n of this.map.npcs) {
       if (n.deco || !this.npcVisible(n)) continue; // deco … かざり（光の すじ・糸・空の 凧 など。第135回 F3。話せない）。影だけ 消す 人は noShadow（第145回）
       const s = this.npcState.get(n.id);
-      const r = n.big ? 1.9 : 0.85;
+      const r = n.big ? 1.9 : n.dish !== undefined ? 1.25 : 0.85; // 第147回: 食卓の 料理は 絵が 大きいので、少し 横からでも
       const d = Math.hypot(s.x - x, s.y - 0.2 - y);
       if (d < r && d < (n.big ? 1.9 : bd)) {
         best = n;

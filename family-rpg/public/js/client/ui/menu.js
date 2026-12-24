@@ -1857,8 +1857,6 @@ export class FieldMenu {
       // 第112回 B班: 今 ついて いる 職業の ボーナスの 合計（1つの 一覧。わけの 言葉は 出さない。client/ui/job-bonus-view.js）
       const bb = nowBonusBox(c);
       if (bb) box.append(bb);
-      const fd = dishBox(c, this.game); // 第147回: わが家の一品（決めた 人だけ）
-      if (fd) box.append(fd);
       // ひみつのダンジョンの 最高の 階（自分の キャラだけ。仲間には ない）
       const sd = sdRecordOf(c);
       if (sd.best > 0) box.append(el('div', { class: 'kv small' }, el('span', { class: 'k', text: 'ひみつのダンジョン' }), el('span', { class: 'gold', text: `最高は地下${sd.best}階` })));
@@ -1867,6 +1865,8 @@ export class FieldMenu {
     //   本当の 戦いと 大きく ちがうので 書かない
     const speedNote = el('div', { class: 'detail', text: '素早さが高い人から、先に動く\n強化の技がなければ、行動の回数はほとんど同じ（一番速い人でも、約7回に1回、1回多く動けるくらい）。ピオリムなどの効き目は約1.25倍' });
     box.append(speedNote);
+    const fd = dishBox(c, this.game); // 第147回: わが家の一品（決めた 人だけ。いちばん さいご）
+    if (fd) box.append(fd);
     // 第50回 C: コントローラーの 上下で 画面を スクロール
     return active ? this.readOnly(box) : box;
   }

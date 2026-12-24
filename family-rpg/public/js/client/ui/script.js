@@ -162,6 +162,7 @@ export class ScriptPlayer {
       // 第147回: わが家の一品（家族 ひとりずつ。見て いる 人も 自分の 分を 決める）
       case 'dish':
         this.closeDialog();
+        if (a[0] === 'new' && g.me?.dish) return null;
         return openDish(g, { sp: this });
       case 'fade': return g.fade(a[0] === 'out');
       case 'flash': return g.flash();

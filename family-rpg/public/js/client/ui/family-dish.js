@@ -31,13 +31,15 @@ function sendDish(g, dish) {
 }
 
 // 開く。sp … 台本の 人（戦いなどで 閉じる 時の popClose）。決まったら（やめたら）おわる Promise
+//   とちゅうで 切れた・戦いが 始まった 時は、作りかけを おぼえて おいて、つぎに 開いた 時に つづきから（この 画面を 開いて いる 間だけ）
+let draft = null;
 export function openDish(g, { sp = null } = {}) {
   dishCss();
-  const mine = g.me?.dish || null;
+  const mine = g.me?.dish || null, keep = draft?.id === g.me?.id ? draft : null;
   return new Promise((resolve) => {
     const sfx = (x) => g.audio?.sfx(x);
-    let d = normDish(mine || DEFAULT_DISH), name = mine?.n || '', at = 0, from = 0, menu = null, over = false, busy = false, shown = '';
-    let auto = !mine; // 名前を まだ 自分で えらんで いない（中みを かえたら 案も かわる）
+    let d = normDish(keep?.d || mine || DEFAULT_DISH), name = keep ? keep.name : mine?.n || '', at = keep?.at || 0, from = 0, menu = null, over = false, busy = false, shown = '';
+    let auto = keep ? keep.auto : !mine; // 名前を まだ 自分で えらんで いない（中みを かえたら 案も かわる）
 
     const back = el('div', { class: 'modal-back' }) /* 名前の 入力・確かめの まどが 上に 出る ように、重なりの 順は 決めない */;
     const big = el('img', { class: 'fd-big', alt: '', draggable: 'false' });
@@ -65,6 +67,7 @@ export function openDish(g, { sp = null } = {}) {
       if (auto) name = '';
       label.textContent = dishLabel(d);
       title.textContent = name ? `『${name}』` : '';
+      draft = { id: g.me?.id, d, name, at, auto };
     };
     const set = (v) => { d = normDish(v); paint(); };
     const go = (n) => {
@@ -121,9 +124,10 @@ export function openDish(g, { sp = null } = {}) {
       }
       if (it.value === 'more') { from += SHOW; sfx('cursor'); redraw(); return; }
       if (it.value === 'write') {
-        const v = await askText(g.input, { title: `料理の名前（${DISH_NAME_MAX}文字まで）`, max: DISH_NAME_MAX, initial: name, placeholder: dishNames(d, g.me?.name || '')[0] });
+        const hint = dishNames(d, g.me?.name || '')[0]; // 何も 書かずに「決定」なら、うすい 字の 名前に
+        const v = await askText(g.input, { title: `料理の名前（${DISH_NAME_MAX}文字まで）`, max: DISH_NAME_MAX, initial: name, placeholder: hint });
         if (over) return;
-        const n = cleanDishName(v);
+        const n = v === null ? '' : cleanDishName(v) || hint;
         if (n) { name = n; auto = false; paint(); redraw(); finish(); }
         return;
       }
@@ -168,7 +172,7 @@ export function openDish(g, { sp = null } = {}) {
           const r = await sendDish(g, { ...d, n: name });
           busy = false;
           if (over) return;
-          if (r?.ok) { sfx('item'); m.blur(); close(); return; }
+          if (r?.ok) { sfx('item'); m.blur(); close(true); return; }
           m.root.children[0].classList.remove('wait');
           toast('まだ届いていないみたい。もう一度「できあがり！」を押してね。', 4500);
         },
@@ -182,14 +186,23 @@ export function openDish(g, { sp = null } = {}) {
       m.focus();
     };
     const quit = async () => {
-      if (!mine && !await confirmBox(g.input, 'やめて、「おにぎり」にする？', 'おにぎりにする', '作るのを続ける', sfx)) return;
-      if (over) return;
-      if (!mine) await sendDish(g, null);
-      if (!over) close();
+      if (!mine) {
+        const yes = await (ask1 = confirmBox(g.input, 'やめて、「おにぎり」にする？\n（後から、祭りの食卓で作り直せるよ）', 'おにぎりにする', '作るのを続ける', sfx));
+        ask1 = null;
+        if (over || !yes) return;
+        busy = true;
+        await sendDish(g, null); // 返事が なくても 進む（後から 食卓で 作れる）
+      }
+      close(true);
     };
-    function close() {
+    let ask1 = null; // たしかめる まど
+    // done … 決まった・やめた（作りかけは すてる）。外から 閉じた（戦い・つなぎなおし）時は 作りかけを のこす
+    function close(done = false) {
       if (over) return;
       over = true;
+      if (done === true) draft = null;
+      ask1?.close();
+      document.querySelector('.center-panel .textin')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); // 名前の 入力も 閉じる
       if (sp?.popClose === close) sp.popClose = null;
       menu?.blur();
       back.remove();
