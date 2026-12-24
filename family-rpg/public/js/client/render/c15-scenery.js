@@ -376,9 +376,10 @@ export class Scene3D {
     L.forEach((e, i) => {
       const { P } = e, [ax, ay, w, h] = A.at[e.k], z = e.s / TS, a = ANIM[e.k], du = a ? (A.at[e.k.replace(/0$/, 1)][0] - ax) / A.w : 0, l = e.flip ? w - P.x : P.x, by = LOW.has(e.k) ? e.y - 0.9 : e.y, lift = LOW.has(e.k) ? 0.9 * 0.82 : 0;
       [[-l, P.y, 0, 0], [-l, P.y - h, 0, 1], [w - l, P.y - h, 1, 1], [w - l, P.y, 1, 0]].forEach(([sx, up, u, v], k) => { const o = i * 16 + k * 4; base.set([e.x, by, up * z - lift, P.sway || 0], o); side.set([sx * z, du, a ? a[0] : 1, a ? a[1] : 1], o); const U = e.flip ? 1 - u : u; uv.set([(ax + 0.2 + U * (w - 0.4)) / A.w, 1 - (ay + 0.2 + v * (h - 0.4)) / A.h], i * 8 + k * 2); });
-      idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
       if (P.h > 60 && !e.hay && !e.outer) tall.push([e.x, e.y, (P.w / 2.4) * z, P.h * z]);
     });
+    // 手前（南）の 草から かく: 後ろに かくれる 所を ぬらずに すむ（草は 何まいも 重なる。奥からだと、同じ 点を 何回も ぬって 重い）
+    for (const i of L.map((_, i) => i).sort((a, b) => L[b].y - L[a].y)) idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aBase', new THREE.Float32BufferAttribute(base, 4)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 4)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);
