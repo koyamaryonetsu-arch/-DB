@@ -104,12 +104,12 @@ function pot(f) {
 }
 // 荷車の 山もりの 荷物（四つの 国。荷車の 上に のせる）
 function load(f) {
-  const p = new Painter(44, 27);
-  p.ellipse(22, 22, 19, 4.4, '#8a5e30');
-  for (const [x, y, c, h] of [[9, 18, '#e0b478', '#fff0c4'], [34, 18, '#c8a068', '#f0dcb0'], [21, 19, '#b88858', '#e8c898']]) { p.ellipse(x, y, 7.4, 6, c); p.ellipse(x - 1.6, y - 2, 4, 2.6, h); p.hline(x - 2, x + 2, y - 6, '#7a5228'); }
+  const p = new Painter(44, 35); // 下の 8だんは 空き（荷台の 高さに のる）
+  p.ellipse(22, 23, 14, 3.4, '#8a5e30');
+  for (const [x, y, c, h] of [[13, 19, '#e0b478', '#fff0c4'], [31, 19, '#c8a068', '#f0dcb0'], [21, 19, '#b88858', '#e8c898']]) { p.ellipse(x, y, 6, 5, c); p.ellipse(x - 1.4, y - 1.8, 3.4, 2.2, h); p.hline(x - 2, x + 2, y - 5, '#7a5228'); }
   for (const [x, y, c, h] of [[15, 11, '#e84a3a', '#ffb0a0'], [22, 10, '#f0a030', '#ffe0a0'], [29, 11, '#6ab848', '#c8f0a0'], [18.5, 6, '#f0d040', '#fff8c0'], [25.6, 6, '#e8607c', '#ffc0d0'], [22, 2.8, '#a860c8', '#e8c0f8']]) { p.ellipse(x, y, 3.8, 3.5, c); p.ellipse(x - 1.2, y - 1.3, 1.3, 1, h); p.set(x, y - 3.4, '#4a7a30'); }
-  p.ellipse(6, 11, 5, 2.6, '#6aa8dc'); p.ellipse(5.6, 10.4, 4, 1.6, '#c4e4f8'); p.set(2, 10, '#22304a'); for (let i = 0; i < 3; i++) p.vline(11 + i, 9 + i % 2, 13 - i % 2, '#4a88bc');
-  p.rect(34, 6, 6, 8, '#5a4030'); p.rect(35, 7, 4, 6, f % 2 ? '#fff0a0' : '#ffd860'); p.hline(34, 39, 5, '#a87c44');
+  p.ellipse(8, 11, 5, 2.6, '#6aa8dc'); p.ellipse(7.6, 10.4, 4, 1.6, '#c4e4f8'); p.set(4, 10, '#22304a'); for (let i = 0; i < 3; i++) p.vline(13 + i, 9 + i % 2, 13 - i % 2, '#4a88bc');
+  p.rect(32, 6, 6, 8, '#5a4030'); p.rect(33, 7, 4, 6, f % 2 ? '#fff0a0' : '#ffd860'); p.hline(32, 37, 5, '#a87c44');
   return { p, oc: '#3a2414' };
 }
 // 地面に 光る 輪（落ちて くる 所・光った 所。ねかせて かく … qv-scene-view.js の lay）
