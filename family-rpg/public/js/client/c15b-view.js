@@ -148,7 +148,7 @@ export function updateFace(f, dt) {
   f.faceK = Math.max(0, Math.min(1, (f.faceK || 0) + (to ? dt / 1300 : -dt / 900)));
   if (f.faceK <= 0) { f.faceEl?.remove(); f.faceEl = null; return; }
   const ui = document.getElementById('ui');
-  if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2'; ui.prepend(f.faceEl); }
+  if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; ui.prepend(f.faceEl); }
   const W = ui.clientWidth, H = ui.clientHeight, r = Math.min(2, globalThis.devicePixelRatio || 1), c = f.faceEl;
   if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
   const g = c.getContext('2d'), k = f.faceK * f.faceK * (3 - 2 * f.faceK);
@@ -166,7 +166,7 @@ export function updateFar(f, dt) {
   const ui = document.getElementById('ui');
   if (!f.farEl) {
     const c = f.farEl = document.createElement('canvas'); c.width = 640; c.height = 300;
-    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
+    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
     ui.prepend(c); drawFar(c.getContext('2d'), f.farDir);
   }
   f.farEl.style.opacity = String(f.farK);

@@ -193,6 +193,7 @@ r88_oboro robe #7c8ca4 #3c4a5c #eef4fa t=silver g=#b0e0ff e=cloud band=wave cape
 r88_cn_hakui coat #f4f6fa #8c98b0 #ffffff t=silver g=#7ac0ff e=0 band=0 shirt=#a83c4c
 r88_dr_kakure coat #5c8c7c #2c4a40 #e8fff0 t=bronze g=#8affc0 e=0 band=0 cape=#4c7c6c in=#8cc4ac hem=scallop
 r88_mr_penguin kigu #3c5c9c #1f3060 #ffffff t=gold g=#ffb03a
+c15bf_fluff fur #f4f8ff #a8b8d8 #ffffff t=silver g=#8ad058 fur=#ffffff e=leaf
 c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
 // ── 道着 ──
 c15as_gi gi #f8ecd4 #a8683a #ffffff t=bronze g=#ffb04a e=paw muf=#5aa868 trim=#5aa868 mon=paw
@@ -386,6 +387,8 @@ c8rt_last_hat wizard a=#3c2c74 b=#7c5cc4 t=gold g=#8ae0ff e=clock
 c10ds_hat hat a=#8c2c3c b=#e8b84c t=gold g=#ff8a5a d=note feather=#ffe0a0
 p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=none c=#7c7464 sh=block tex=stone
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
+c15bf_leaf leafone a=#4aa040 b=#b8e884
+c15bs_hat hat a=#d8b868 b=#4aa0c8 t=gold g=#8ae0ff d=feather soft=1
 c15as_hat eggshell a=#fff8e8 b=#8ac8b0
 c15af_hood dinohood a=#5ab878 b=#ff9a5a
 c15af_star starfish a=#ff8a5a b=#ffe0b0
