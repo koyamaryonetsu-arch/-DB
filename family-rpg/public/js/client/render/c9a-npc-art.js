@@ -46,6 +46,7 @@ import { paintC13dSpecial, C13D_SPECIALS, C13D_NPC_LOOKS } from './c13d-npc-art.
 import { paintC14aSpecial, C14A_SPECIALS } from './c14a-npc-art.js';
 // 第140回 A班: 第4部 第3章 第1幕の A班の 分（render/c14a-npc-x.js）
 import { paintC14axSpecial, C14AX_SPECIALS } from './c14a-npc-x.js';
+import { paintC14bSpecial, C14B_SPECIALS } from './c14b-npc-art.js'; // 第146回 第2幕（祭りの 人・4人の 子・ガリガン）
 
 
 export const C9A_NPC_LOOKS = {
@@ -149,7 +150,7 @@ export function paintC9aSpecial(kind, dir, f) {
     case 'c9a_spica': return paintSpica(dir, f);
     case 'c9a_owl': return paintOwl(f);
     case 'c9a_signpost': return paintSignpost(f);
-    default: return paintC9bSpecial(kind, dir, f) || paintC9cSpecial(kind, dir, f) || paintC9dSpecial(kind, dir, f) || paintC10aSpecial(kind, dir, f) || paintC10bSpecial(kind, dir, f) || paintC10cSpecial(kind, dir, f) || paintC10dSpecial(kind, dir, f) || paintC11aSpecial(kind, dir, f) || paintC11bSpecial(kind, dir, f) || paintC11cSpecial(kind, dir, f) || paintC11dSpecial(kind, dir, f) || paintC12aSpecial(kind, dir, f) || paintC12bSpecial(kind, dir, f) || paintC12cSpecial(kind, dir, f) || paintC12dSpecial(kind, dir, f) || paintC13aSpecial(kind, dir, f) || paintC13bSpecial(kind, dir, f) || paintC13cSpecial(kind, dir, f) || paintC13dSpecial(kind, dir, f) || paintC14aSpecial(kind, dir, f) || paintC14axSpecial(kind, dir, f);
+    default: return paintC9bSpecial(kind, dir, f) || paintC9cSpecial(kind, dir, f) || paintC9dSpecial(kind, dir, f) || paintC10aSpecial(kind, dir, f) || paintC10bSpecial(kind, dir, f) || paintC10cSpecial(kind, dir, f) || paintC10dSpecial(kind, dir, f) || paintC11aSpecial(kind, dir, f) || paintC11bSpecial(kind, dir, f) || paintC11cSpecial(kind, dir, f) || paintC11dSpecial(kind, dir, f) || paintC12aSpecial(kind, dir, f) || paintC12bSpecial(kind, dir, f) || paintC12cSpecial(kind, dir, f) || paintC12dSpecial(kind, dir, f) || paintC13aSpecial(kind, dir, f) || paintC13bSpecial(kind, dir, f) || paintC13cSpecial(kind, dir, f) || paintC13dSpecial(kind, dir, f) || paintC14aSpecial(kind, dir, f) || paintC14axSpecial(kind, dir, f) || paintC14bSpecial(kind, dir, f);
   }
 }
-export const C9A_SPECIALS = ['c9a_spica', 'c9a_owl', 'c9a_signpost', ...C9B_SPECIALS, ...C9C_SPECIALS, ...C9D_SPECIALS, ...C10A_SPECIALS, ...C10B_SPECIALS, ...C10C_SPECIALS, ...C10D_SPECIALS, ...C11A_SPECIALS, ...C11B_SPECIALS, ...C11C_SPECIALS, ...C11D_SPECIALS, ...C12A_SPECIALS, ...C12B_SPECIALS, ...C12C_SPECIALS, ...C12D_SPECIALS, ...C13A_SPECIALS, ...C13B_SPECIALS, ...C13C_SPECIALS, ...C13D_SPECIALS, ...C14A_SPECIALS, ...C14AX_SPECIALS];
+export const C9A_SPECIALS = ['c9a_spica', 'c9a_owl', 'c9a_signpost', ...C9B_SPECIALS, ...C9C_SPECIALS, ...C9D_SPECIALS, ...C10A_SPECIALS, ...C10B_SPECIALS, ...C10C_SPECIALS, ...C10D_SPECIALS, ...C11A_SPECIALS, ...C11B_SPECIALS, ...C11C_SPECIALS, ...C11D_SPECIALS, ...C12A_SPECIALS, ...C12B_SPECIALS, ...C12C_SPECIALS, ...C12D_SPECIALS, ...C13A_SPECIALS, ...C13B_SPECIALS, ...C13C_SPECIALS, ...C13D_SPECIALS, ...C14A_SPECIALS, ...C14AX_SPECIALS, ...C14B_SPECIALS];
