@@ -59,6 +59,8 @@ import { c15aDraw, c15aPresent } from './battle-c15a.js';
 import { c15bDraw, c15bPresent, c15bCmdItems, c15bCmdPick } from './battle-c15b.js';
 // 第5部 第1章 第3幕: からくりおり・船長と 大だる船（battle-c15c.js。技の 絵は render/skfx-m10.js）
 import { c15cDraw, c15cPresent, c15cCmdItems, c15cCmdPick } from './battle-c15c.js';
+// 第5部 第1章 第4幕: カゲバシリの長・大あごの王（battle-c15d.js。技の 絵は render/skfx-m11.js）
+import { c15dDraw, c15dPresent, c15dCmdItems, c15dCmdPick } from './battle-c15d.js';
 
 // 前ぶれの バナーを 自分で 出す（client/battle-c9a.js の C9A_OWN_TELE に まぜる）
 export const C9B_OWN_TELE = [C9B_DEDEDON];
@@ -273,6 +275,8 @@ export function c9bDraw(scene, x, m, c, px, py, w, h, base) {
   c15bDraw(scene, x, m, c, px, py, w, h, base);
   // 第5部 第1章 第3幕: おり・たる・チクタクの しるし（battle-c15c.js）
   c15cDraw(scene, x, m, c, px, py, w, h, base);
+  // 第5部 第1章 第4幕: 群れ・大口の しるし（battle-c15d.js）
+  c15dDraw(scene, x, m, c, px, py, w, h, base);
   // 大王
   if (c?.species === C9B_DEDEDON) {
     darkLayer(scene, c.alive && c.kDark, c.alive && c.kLit);
@@ -402,6 +406,8 @@ export function c9bPresent(scene, ev) {
   c15bPresent(scene, ev);
   // 第5部 第1章 第3幕（battle-c15c.js）
   c15cPresent(scene, ev);
+  // 第5部 第1章 第4幕（battle-c15d.js）
+  c15dPresent(scene, ev);
 }
 
 // ───────────── コマンド（client/battle-c9a.js の c9aCmdItems・c9aCmdPick）─────────────
@@ -437,11 +443,13 @@ export function c9bCmdItems(scene, a) {
   const cu = c15bCmdItems(scene, a);
   // 第5部 第1章 第3幕: 中からたたく・歌う・打ち返す・受け流す（battle-c15c.js。いちばん 上）
   const cv = c15cCmdItems(scene, a);
+  // 第5部 第1章 第4幕: 背中を合わせる・骨を立てる（battle-c15d.js。いちばん 上）
+  const cw = c15dCmdItems(scene, a);
   // 第3部 第3章 第4幕: 中ボスの 戦いでは「よびかける」を この 幕の 物（前に いる 方の じゅん）だけに する（同じ 行き先の コマンドは 1つ）
   // 第4部 第3章 第4幕: わける（battle-c14d.js。いちばん 上）
   const cs = c14dCmdItems(scene, a);
-  const items = [...cs.items, ...cv.items, ...cu.items, ...c4.items, ...ce.items, ...cy.items, ...cp.items, ...cn.items, ...ck.items, ...cx.items, ...cc.items, ...cd.items].filter((it, i, arr) => arr.findIndex((x) => x.value === it.value) === i);
-  let info = cs.info || cv.info || cu.info || c4.info || ce.info || cy.info || cp.info || cn.info || ck.info || cx.info || cc.info || cd.info || c10aCmdInfo(scene, a);
+  const items = [...cs.items, ...cw.items, ...cv.items, ...cu.items, ...c4.items, ...ce.items, ...cy.items, ...cp.items, ...cn.items, ...ck.items, ...cx.items, ...cc.items, ...cd.items].filter((it, i, arr) => arr.findIndex((x) => x.value === it.value) === i);
+  let info = cs.info || cw.info || cv.info || cu.info || c4.info || ce.info || cy.info || cp.info || cn.info || ck.info || cx.info || cc.info || cd.info || c10aCmdInfo(scene, a);
   const t = scene.c9spica?.teru;
   if (!a || !t || t.charge < t.max || !(a.abilities || []).includes(TERU) || !teruUseful(scene)) return { items, info };
   items.push({ html: '<span class="dual-cmd">スピカ：照らす</span>', value: 'c9bteru', cls: 'k-dual' });
@@ -450,7 +458,7 @@ export function c9bCmdItems(scene, a) {
 }
 export function c9bCmdPick(scene, a, value) {
   // 第3部 第3章 第4幕: 手をつなぐ・八つの音・中ボスの 戦いの 音を鳴らす／よびかける（battle-c11d.js。先に 受ける）
-  if (c11dCmdPick(scene, a, value) || c14dCmdPick(scene, a, value) || c15bCmdPick(scene, a, value) || c15cCmdPick(scene, a, value)) return true;
+  if (c11dCmdPick(scene, a, value) || c14dCmdPick(scene, a, value) || c15bCmdPick(scene, a, value) || c15cCmdPick(scene, a, value) || c15dCmdPick(scene, a, value)) return true;
   if (value === 'c9canswer' || value === 'c9cflip') return c9cCmdPick(scene, a, value);
   if (value === 'c9dsong') return c9dCmdPick(scene, a, value);
   if (value === 'c10bring') return c10bCmdPick(scene, a, value);

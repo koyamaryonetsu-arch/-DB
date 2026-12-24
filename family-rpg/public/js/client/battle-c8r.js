@@ -318,7 +318,7 @@ export function c8rCmdItems(scene, a) {
 }
 export function c8rCmdPick(scene, a, value) {
   // 第97回: 水の音を鳴らす（第2幕）・うつる（第3幕）も c9aCmdPick へ。第99回: 音を鳴らす（第4幕）も
-  if (value === 'c9ashare' || value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || /^c15c(knock|sing|hit|parry)$/.test(value)) return c9aCmdPick(scene, a, value);
+  if (value === 'c9ashare' || value === 'c9bteru' || value === 'c9canswer' || value === 'c9cflip' || value === 'c9dsong' || value === 'c10bring' || value === 'c10cmove' || value === 'c10dring' || value === 'c11apass' || value === 'c11bcall' || value === 'c11ceat' || value === 'c11dhold' || value === 'c11deight' || value === 'c14dshare' || value === 'c15bvoice' || value === 'c15bhop' || /^c15(c(knock|sing|hit|parry)|d(back|raise))$/.test(value)) return c9aCmdPick(scene, a, value);
   const s = solOf(scene);
   if (value === 'c8rcall') return scene.send({ type: 'ability', id: CALL, target: s?.id });
   if (value === 'c8rpromise') return scene.send({ type: 'ability', id: PROMISE, target: s?.id });
