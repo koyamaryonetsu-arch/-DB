@@ -149,6 +149,7 @@ const calmScene = (again) => [
   ...N('すずしい風がぬけていく。\n林の竜たちもやって来た。'),
   ...N('子どもの竜が前に出た。\n思い切り息をすって…'),
   ['wait', 1100], ['actor', 'fl', { sprite: 'c16x_bigflame', x: 19.6, y: 23.6, dir: 'down' }], ['flash'], ['sfx', 'blast'],
+  ['actor', 'ki', { sprite: 'c16b_lamper_kid_warm', x: 19.6, y: 25.4, dir: 'up' }], ['actor', 'la', { sprite: 'c16b_lamper_warm', x: 25, y: 25.6, dir: 'up' }], // 火が もどって 元気に なる
   ...N('ぼうっ！！\n広間の水晶が全部ともった。'),
   ...S(SP, 'マッチじゃ、なくなった！'), ['remove', 'fl'],
   ...N('一番おどろいたのは本人だった。\n…しりもちをついている。'),

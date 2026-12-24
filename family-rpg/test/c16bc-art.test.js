@@ -24,7 +24,7 @@ test('動く・姿ちがいは わくが おなじで 絵が ちがう・わく�
   }
 });
 test('住む 者: 名前が とうろくされて いて 2コマで 動く', () => {
-  assert.deepEqual(C16BC_SPECIALS, ['c16b_lamper', 'c16b_lamper_kid', 'c16b_lamper_bath', 'c16b_turtle', 'c16c_wool', 'c16c_wool_kid']);
+  assert.deepEqual(C16BC_SPECIALS, ['c16b_lamper', 'c16b_lamper_kid', 'c16b_lamper_bath', 'c16b_lamper_warm', 'c16b_lamper_kid_warm', 'c16b_turtle', 'c16c_wool', 'c16c_wool_kid']);
   for (const k of C16BC_SPECIALS) { assert.ok(C9A_SPECIALS.includes(k), k); const a = paintC16bcSpecial(k, 'down', 0).done.px, b = paintC16bcSpecial(k, 'down', 1).done.px; assert.ok(a.some(Boolean)); assert.notEqual(a.join(), b.join(), k); }
   assert.equal(paintC16bcSpecial('c16b_none', 'down', 0), null);
 });

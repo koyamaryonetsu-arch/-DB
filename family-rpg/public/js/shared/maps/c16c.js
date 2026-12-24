@@ -23,9 +23,10 @@ function buildFoot() {
   act(m, P.kiln.x, P.kiln.y, 'c16c_x_kiln', after(C16C.wool)); act(m, P.kiln.x + 1, P.kiln.y, 'c16c_x_kiln', after(C16C.wool));
   act(m, P.door.x, P.door.y, 'c16c_x_door', after([], C16C.door));
   gate(m, P.door, TC.DOOR, TC.DOOR_ON, C16C.door); gate(m, P.lamp0, TC.LAMP, TC.LAMP_ON, C16C.door);
-  // 坂の 灯り: ともると、まわりの 雪が とけて 草の 芽が 出る
-  LAMPS16C.forEach((q, i) => { gate(m, q, TC.LAMP, TC.LAMP_ON, C16C_LAMPS[i]); for (let y = 0; y <= 2; y++) for (let x = -2; x <= 2; x++) if ((x || y) && rows[q.y + y]?.[q.x + x] === 's' && Math.abs(x) + y < 4) gate(m, { x: q.x + x, y: q.y + y }, TC.SNOW, TC.MELT, C16C_LAMPS[i]); });
-  for (const d of P.gate) gate(m, d, TC.ICE, TC.MELT, C16C.slope);
+  // 坂の 灯り: ともると、まわりの 雪が まるく とけて 草の 芽が 出る（地面に しく 絵。render/c16bc-ground.js）
+  LAMPS16C.forEach((q, i) => gate(m, q, TC.LAMP, TC.LAMP_ON, C16C_LAMPS[i]));
+  m.prints = [{ ...P.lamp0, flag: C16C.door }, ...LAMPS16C.map((q, i) => ({ ...q, flag: C16C_LAMPS[i] }))].map((q, i) => ({ art: 'melt16', x: q.x, y: q.y + 0.4, w: 6, h: 4, seed: i * 7, flag: q.flag })); m.land16 = true;
+  for (const d of P.gate) gate(m, d, TC.ICE, TC.SNOW, C16C.slope);
   m.areaName = (x, y) => (y > 27 ? C16C_SLOPE_NAME : C16C_FOOT_NAME);
   const quiet = [P.arrive, P.table, P.kid, P.kiln, P.lamp0, { x: 32, y: 24 }];
   m.zoneAt = (x, y) => ('s'.includes(rows[y]?.[x]) && y < 27 && !near(quiet, x, y, 5) ? tableOr(C16C_TABLE.slope, SAFE) : SAFE);
@@ -62,6 +63,7 @@ export function attachC16c(maps, open = PART5_C16C_OPEN) {
   const v = open && maps.c16a_valley, back = v?.ice16;
   // 両方の 山が 終わった あとの 谷: 火を ともす 竜と 毛の 竜が、ならんで 湯に つかる（谷の マップの bath16: [[x, y], …] が あれば。左から 火・毛・火・毛）
   (v?.bath16 || []).forEach((q, i) => v.npcs.push(npc(`c16_bath${i}`, i % 2 ? '毛の竜' : '火をともす竜', q, i % 2 ? 'c16a_bather' : 'c16b_lamper_bath', 'c16b_x_bath', { show: after(['c16_act2', 'c16_act3']), noShadow: true })));
+  for (const d of v?.out16?.ice || []) warp(v, d, C16C_MAP.foot, C16C_FROM_VALLEY.to, 'right', after('c16_act1')); // 谷 → ふもと
   if (back) for (const d of FOOT_POS16C.west) warp(maps[C16C_MAP.foot], d, v.id, back, back.dir || 'left');
 }
 void C16C_MARK;

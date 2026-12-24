@@ -19,7 +19,9 @@ function buildFoot() {
   trig(m, 'c16b_start_event', P.startScene, after([], C16B.start));
   trig(m, 'c16b_lamp_event', P.lampScene, after(C16B.start, C16B.lamp));
   trig(m, 'c16b_north_event', { x: 24, y: 4, w: 8, h: 1 }, after(C16B.start, C16B.lamp));
-  m.npcs.push(npc('c16b_lamper', '火をともす竜', [P.lamper.x, P.lamper.y], 'c16b_lamper', 'c16b_x_lamper', { show: after(C16B.lamp) }), npc('c16b_kid', '小さな火の竜', [P.kid.x, P.kid.y], 'c16b_lamper_kid', 'c16b_x_kid', { dir: 'left', show: after(C16B.lamp) }));
+  m.npcs.push(npc('c16b_lamper', '火をともす竜', [P.lamper.x, P.lamper.y], 'c16b_lamper', 'c16b_x_lamper', { show: after(C16B.lamp, C16B.act2) }), npc('c16b_kid', '小さな火の竜', [P.kid.x, P.kid.y], 'c16b_lamper_kid', 'c16b_x_kid', { dir: 'left', show: after(C16B.lamp, C16B.act2) }));
+  // 元気に なった あと（同じ 所・同じ 台本。絵だけ ちがう）
+  m.npcs.push(npc('c16b_lamper_w', '火をともす竜', [P.lamper.x, P.lamper.y], 'c16b_lamper_warm', 'c16b_x_lamper', { show: after(C16B.act2) }), npc('c16b_kid_w', '小さな火の竜', [P.kid.x, P.kid.y], 'c16b_lamper_kid_warm', 'c16b_x_kid', { dir: 'left', show: after(C16B.act2) }));
   m.areaName = (x, y) => (y < 38 && y > 14 ? C16B_GROVE_NAME : C16B_FOOT_NAME);
   const quiet = [P.lamper, P.kid, P.table, P.arrive, P.northIn];
   m.zoneAt = (x, y) => ('kg*'.includes(rows[y]?.[x]) && y < 48 && !near(quiet, x, y, 6) ? tableOr(C16B_TABLE.foot, SAFE) : SAFE);
@@ -55,6 +57,7 @@ export function attachC16b(maps, open = PART5_C16B_OPEN) {
   add(maps, [buildFoot(), buildRiver(), buildHall()]);
   // ふもと → 谷（谷の マップ・入る 所は 第1幕の 係の 物。両方 開いた 時だけ）
   const v = open && maps.c16a_valley, back = v?.fire16;
+  for (const d of v?.out16?.fire || []) warp(v, d, C16B_MAP.foot, C16B_FROM_VALLEY.to, 'up', after('c16_act1')); // 谷 → ふもと
   if (back) for (const d of FOOT_POS16B.south) warp(maps[C16B_MAP.foot], d, v.id, back, back.dir || 'right');
 }
 void act;
