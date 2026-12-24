@@ -2860,6 +2860,29 @@
 - まつりの 村の あそび: 屋台・歌（楽器を 1つずつ 足す）・毎日 1回「おすそわけ」（家族に 品を 1つ おくると、両方に 小さな お返し）
 - Lv168〜180 の めあては 20 で 別に
 
+### 実装メモ（第3章 第4幕 C班 … 絵。第148回。幕は 閉じた まま）
+**ファイル**: `client/render/` の `mon-fine-c14d.js`（魔物 4）・`mon-fine-c14d-boss.js`（ボスと 4つの 姿）・`c14d-art.js`（粗い 絵の 代わり）・`c14d-bg.js`（背景 3・どれも `_night` あり）・`tiles-c14d.js`（タイル 1241〜1280）、`test/c14d-art.test.js`
+
+**B班（戦い）へ**
+- わく: `c14d_m_plate` 40×38（cast）・`c14d_m_page` 46×34（dash）・`c14d_m_chair` 38×34（dash）・`c14d_m_mist` 40×34（cast）・`c14d_big` 128×116（cast）。データの 大きさは 絵から きまる（`test/mon-fine.test.js` の 表は、データが 入ったら しぜんに ふだんの たしかめに なる）
+- ボスの ようすの 絵: `c14d_big~grow1`・`~grow2`・`~calm`・`~small`。わくは 5つとも おなじなので、入れかえても 場所が ずれない。名前の えらびは `client/battle-mon-state.js` に たす（絵の がわでは つないで いない）
+
+**A班（物語）へ**（`T.C14D_…`）
+| 所 | タイル |
+|---|---|
+| 谷の いちばん下の 地面 | `FLOOR`・`FLOOR_MIST`（もやが ながれる）・`STAIR`・`ABYSS`（霧の 底。おりられない。となりの 床の ふちは 自動で かかれる） |
+| かべ | `WALL`・`NICHE`（お皿 1まいの くぼみ）・`NICHE_BOOK`（帳面の くぼみ）。くぼみは **南に 面した 所**に 置く |
+| 1年ごとの お皿 | `PLATE`・`PLATE_FEATHER`（「きょうは、鳥が 来た」）・`PLATE_LEAF`（「きょうは、風が 強い」）・`PLATE_LAST`（あたたかい パン）・`STACK` |
+| 帳面 | `BOOK`・`BOOK_LAST`（「きょう、来た。」の 1さつ。ひかる）・`SHELF`・`SHELF_GAP` |
+| 灯り・かぐ | `LAMP`・`LAMP_ON`・`CANDLES`・`CHAIR`・`DESK`・`PILLAR` |
+| おくへの 門 | `GATE`（はば 3マス。まん中に 1つ 置く。**うしろの 床を 2マス 空ける**。空けないと かべに かくれる） |
+| ボスの 部屋の 床 | `BIGPLATE`（**x・y が 8の 倍数の 所から 8×8** に しくと、1まいの 大きな お皿に なる） |
+| 夜明けの 食卓 | `TABLE_L`・`TABLE`・`TABLE_R`・`DISH_NW〜SE`（大皿 2×2）・`SEAT`・`PETAL`（地面）。第2幕の 祭りの 食卓・大皿・石だたみと 同じ 場所に そのまま 入れかえられる |
+| 夜明けの かざり | `ARCH`・`GARLAND`（どちらも はば 3マス・まん中に 置く）・`BALLOON`・`WELCOME`（字は ない）・`VASE`・`BASIN`（「あらうの、手伝うよ」の たらい）・`MUSIC`（太鼓・笛・すず） |
+
+- 家族の 一品は `render/dish-art.js` の 絵を その 場で 出す（タイルには 入れて いない）。`DISH_…` の 山もりは きまった 絵
+- 戦いの 背景: `c14d_deep`（階段と 小さな 部屋）・`c14d_big`（大皿の もようの 広間）・`c14d_dawn`（夜明けの 食卓。`_night` は 日の 出る 少し前）
+
 ### 実装メモ（第3章 第2幕 B班 … 戦いと 品。第146回。幕は 閉じた まま）
 **ファイル**: `shared/data/` の `monsters-c14b.js`・`abilities-c14b.js`・`encounters-c14b.js`・`companions-c14b.js`・`items-c14b.js`・`boss-hints-c14b.js`、`shared/battle-c14b.js`、`client/battle-c14b.js`、`client/render/skfx-m5.js`・`skfx-m5-props.js`、`shared/maps/c14b-flags.js`（戦いの 分だけの 小さい 形。A班の 物と 合わせる 時は export の 名前を のこす）、`test/c14b-b.test.js`・`test/c14b-hidden-r146.test.js`
 
