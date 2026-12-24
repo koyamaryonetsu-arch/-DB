@@ -57,6 +57,7 @@ export function nameLandUI(g, key, o = {}) {
   const two = o.pair && LAND[o.pair]; // 2つで 1組の 名前（第158回）。答えは '赤い方|青い方'
   const what = two ? '二つの山' : key === 'buddy' ? 'この子' : `この${L.kind}`;
   const both = (n) => (two ? `${n}・${pairIdea(key, n)}` : n);
+  const old = two && o.now ? o.now.split('・') : null; // かえる 時: 今の 2つの 名前
   return new Promise((resolve) => {
     const b = board(key, o.who);
     b.set(o.now || '', true);
@@ -86,7 +87,7 @@ export function nameLandUI(g, key, o = {}) {
     const pick = () => {
       name = '';
       b.set('', true);
-      const ideas = landIdeas(key, round, o.now ? [o.now] : []);
+      const ideas = landIdeas(key, round, o.now ? [old ? old[0] : o.now] : []);
       show([
         ...ideas.map(both).map((n) => ({ label: n, value: { n }, idea: n, cls: 'land-idea' })),
         { label: 'ほかの案を見る', value: { more: true }, cls: 'land-sub' },
@@ -94,7 +95,7 @@ export function nameLandUI(g, key, o = {}) {
         ...(o.skip || o.rename ? [{ label: o.rename ? 'やっぱり、変えない' : '後で', value: { skip: true }, cls: 'land-sub' }] : []),
       ], async (v) => {
         if (v.more) { round += 1; pick(); return; }
-        if (v.skip) { finish(o.rename ? o.now : ''); return; }
+        if (v.skip) { finish(o.rename ? (old ? joinPair(...old) : o.now) : ''); return; }
         if (v.write) { await write(); return; }
         sure(v.n);
       }, () => {});
@@ -104,15 +105,15 @@ export function nameLandUI(g, key, o = {}) {
       drop();
       panel.hidden = true;
       if (two) { // 1つずつ 書く（書かなかった 方は、その 山の はじめの 案）
-        const was = name.split('・'), out = [];
+        const was = name ? name.split('・') : old || [], out = [];
         for (const [i, l] of [L, two].entries()) {
-          const t = await askText(g.input, { title: `${l.word || l.kind}の名前（${NAME_MAX}文字まで）`, max: NAME_MAX, initial: was[i] || '', placeholder: l.ideas[0] });
+          const t = await askText(g.input, { title: `${l.word || l.kind}の名前（${NAME_MAX}文字まで）`, max: NAME_MAX, initial: was[i] || '', placeholder: old?.[i] || l.ideas[0] });
           if (gone) return;
           out.push(cleanLandName(t ?? '').replace(/[・|]/g, ''));
         }
         panel.hidden = false;
         if (!out[0] && !out[1]) { pick(); return; }
-        sure(out.map((n, i) => n || [L, two][i].ideas[0]).join('・'));
+        sure(out.map((n, i) => n || old?.[i] || [L, two][i].ideas[0]).join('・'));
         return;
       }
       const t = await askText(g.input, { title: `${what}の名前（${NAME_MAX}文字まで）`, max: NAME_MAX, initial: name, placeholder: L.ideas[0] });

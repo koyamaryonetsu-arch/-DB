@@ -84,4 +84,4 @@ export const DOOR_ROWS16D = (() => {
   return toRows(g);
 })();
 
-export const VALLEY_POS16D = { stand: { x: 36, y: 24 }, scene: { x: 29, y: 20, w: 14, h: 11 } }; // 谷で 2つの 山を 見る 所
+export const VALLEY_POS16D = { stand: { x: 36, y: 24 }, scene: { x: 29, y: 20, w: 14, h: 11 }, plate: { x: 39, y: 36 } }; // 谷で 2つの 山を 見る 所・2つの 山の 名前の 立て札（谷の 立て札と 道を はさんで 反対がわ）

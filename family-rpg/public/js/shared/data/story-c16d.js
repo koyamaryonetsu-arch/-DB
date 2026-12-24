@@ -232,6 +232,15 @@ const nameScene = () => {
   ];
 };
 
+// 谷の 立て札: 2つの 名前を 見る・1回だけ かえる（第1章の 立て札と 同じ。world/land.js の rename）
+const plateSteps = () => [['call', async (run) => {
+  const names = run.world.data.names || {}, [a, b] = [names.mt_red, names.mt_blue];
+  if (!a || !b) { await run.runSteps([['nameLand', 'mt_red', { skip: true }]]); return; }
+  const alt = [a, b].filter((e) => e.alt).map((e) => `またの名「${e.alt.n}」`);
+  await run.runSteps([...N(`左＝「${a.n}」\n右＝「${b.n}」`, `名前を付けた人：${a.by || 'だれか'}`), ...(alt.length ? N(alt.join('\n')) : []),
+    ...(a.ch || b.ch ? [] : [['choice', '名前は一回だけ変えられる。', ['このまま', '変える'], [[], [['nameLand', 'mt_red', { rename: true }]]]]])]);
+}]];
+
 // ───── 6 光の 下・とびら ─────
 const doorScene = () => {
   const { x, y } = O.stand, G = [O.door.x + 0.5, O.door.y + 1];
@@ -273,6 +282,7 @@ export function c16dScripts(open) {
     c16d_name_event: on((x) => (x.flag(C16D.boss) && !x.flag(C16D.name) ? nameScene() : [])),
     c16d_north_event: on((x) => (x.flag(C16D.name) ? [] : [...N('奥の光が、まぶしくて、\n前が見えない。'), ['teleport', HEART, H.light.x + 3, H.light.y + 3, 'down']])),
     c16d_door_event: on((x) => (x.flag(C16D.name) && !x.flag(C16D.act4) ? doorScene() : [])),
+    c16d_x_plate: on((x) => (x.flag(C16D.name) ? plateSteps() : [])),
     c16d_x_hiemoe: on(() => N('竜は、丸くなって寝ている。\n時々、しっぽが燃えて、凍る。')),
     c16d_x_heart: on((x) => (x.flag(C16D.boss) ? [...heartBeat(), ...N('ドン、ドコ、ドン。\n…こっちの胸の音と、同じだ。')] : N('赤い光と、青い光が\n別々に、打っている。'))),
     c16d_x_drum: on((x) => (x.flag(C16D.boss) ? [sfx('c15_don'), ...N('軽く、打ってみた。\n心臓が、一回おまけをくれた。'), sfx('c15_doko')] : N('平たい石だ。\n真ん中が、少しへこんでいる。'))),

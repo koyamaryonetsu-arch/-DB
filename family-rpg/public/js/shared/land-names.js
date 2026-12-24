@@ -102,6 +102,7 @@ export function landIdeas(key, round = 0, not = []) {
 
 // 2つで 1組の 名前（第158回。LAND[a].pair = b。案は 同じ 番めどうしが 1組）: 画面の 答え '赤い方|青い方' ↔ [名前, 名前]。書かなかった 方は、はじめの 案
 export const pairKey = (key) => (LAND[LAND[key]?.pair] ? LAND[key].pair : null);
+export const pairHead = (key) => Object.keys(LAND).find((k) => LAND[k].pair === key) || key; // 1組の どちらから 聞いても、はじめの 方
 export const joinPair = (a, b) => `${cleanLandName(a).replace(/\|/g, '')}|${cleanLandName(b).replace(/\|/g, '')}`;
 export function splitPair(key, text) {
   const [a, b] = String(text ?? '').split('|');

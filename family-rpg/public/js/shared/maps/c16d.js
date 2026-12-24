@@ -1,6 +1,7 @@
 // 第5部 第2章 第4幕「燃える氷」（第158回 物語の 係）の マップを まとめる（maps/index.js の buildMaps で まぜる）※ ネタバレ注意（docs/plan-part5-ch2.md）
 //   根の 道 c16d_1（赤い 山・青い 山の 両方から 下りられる。まん中で いっしょに なる）→ 光る 森 c16d_2（暗い 沢 … world/qv-scenes-c16d.js）→ 山の 心ぞう c16d_3（太鼓も 同じ ファイル）→ 光の 下 c16d_4
 //   ・下りる 所: 2つの 山の 主の 広間の「根の 口」（どちらの 幕も 終わったら。1人ずつ 下りるので、家族が べつべつの 山から 来て よい）
+import { T } from '../tiles.js';
 import { TD } from './c16-tiles.js';
 import { npc, tableOr, after, warp, trig, act, gate, near, base, chests, add } from './c16-kit.js';
 import { C16B_MAP } from './c16b-flags.js';
@@ -82,5 +83,9 @@ export function attachC16d(maps, open = PART5_C16D_OPEN) {
     for (const d of up) warp(maps[C16D_MAP.root], d, map, { x: H.root.x, y: H.root.y + 2 }, 'down');
   }
   // 名前を つける とちゅうで 切れて、谷に いる 人も つづきから
-  const v = maps.c16a_valley; if (v) trig(v, 'c16d_name_event', VALLEY_POS16D.scene, after(C16D.boss, C16D.name));
+  const v = maps.c16a_valley, p = VALLEY_POS16D.plate; if (!v) return;
+  trig(v, 'c16d_name_event', VALLEY_POS16D.scene, after(C16D.boss, C16D.name));
+  // 名前が ついたら、立て札が 立つ（名前を 見る・1回だけ かえる）
+  const g = { ...p, open: T.C16A_SIGN, closed: v.tiles[p.y * v.w + p.x], flag: C16D.name };
+  v.gates.push(g); v.gateAt?.set(p.y * v.w + p.x, g); act(v, p.x, p.y, 'c16d_x_plate', after(C16D.name));
 }
