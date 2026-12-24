@@ -50,6 +50,7 @@ function roar(b, t, ev) {
   const st = b.c17;
   ev.lines.push(`${palName(b)}「ぐおおおん！」${t.name}を、大きな声でよんだ！`);
   st.roars++;
+  ev.fxAs = CALL;
   slipHand(b, ev, st, confNow(b));
 }
 

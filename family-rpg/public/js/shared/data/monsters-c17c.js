@@ -14,7 +14,7 @@ export const C17C_MEDAL = { [C17C_TSUMA]: 'boss_c17c_tsumamia' };
 //   claw … drop よばない 時の ダメージ（最大HP の わりあい）
 //   rest … 荷物の 下に いる 番の 数・restWait・rested・few・bare・solo・monK … ピカピカンと おなじ
 const TSUMA = {
-  kind: 'claw', warn: { first: 2, every: 3, wait: 230 }, claw: { drop: 0.3 }, big: 1, rest: 2, restWait: 110, rested: 1.8,
+  kind: 'claw', warn: { first: 2, every: 3, wait: 420 }, claw: { drop: 0.3 }, big: 1, rest: 3, restWait: 110, rested: 1.9,
   few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
