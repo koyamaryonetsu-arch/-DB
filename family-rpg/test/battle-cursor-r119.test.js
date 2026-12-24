@@ -402,7 +402,7 @@ test('R7 カーソル: 画面の つなぎ（client/battle.js・battle-dual.js�
   assert.match(menu, /const start = pickStart\(items, last, used && used\.tab === cur\.id \? used\.idx : -1\);/);
   assert.match(menu, /rememberUsed\(a, page, cur\.id, it\.value, items\.indexOf\(it\)\);/);
   const cmd = b.slice(b.indexOf('  openCommand() {'), b.indexOf('  // keep: { off }'));
-  assert.match(cmd, /const cmdAt = (?:items\[0\]\?\.value === C14D_CMD \? 0 : )?cmdStart\(items, lastCmd\(a\)\);/); // 第148回:「わける」の 時は そこから
+  assert.match(cmd, /const cmdAt = (?:items\[0\]\?\.value === C14D_CMD(?: \|\| items\[0\]\?\.value === C15D_RAISE)? \? 0 : )?cmdStart\(items, lastCmd\(a\)\);/); // 第148回:「わける」・第154回:「骨を立てる」の 時は そこから
   assert.match(cmd, /rememberCmd\(a, it\.value\);/);
   assert.match(cmd, /if \(cmdAt >= 0 && this\.menu\) \{\n      this\.menu\.idx = cmdAt;\n      this\.menu\.updateSel\(\);/);
   // 合体技・魔法剣 も 前の 技

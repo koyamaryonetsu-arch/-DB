@@ -229,7 +229,8 @@ test('家族サーバー: 圧縮・ETag／304・版つきの キャッシュ・�
     assert.match(pk.headers['content-encoding'], /^(br|gzip)$/, 'br が まだ なら gzip');
     // 見はり: gzip の 時の 大きさ（br なら もっと 小さい）。第99回（第3部 第2章 第4幕）で 6.03MB に なったので 6MB → 7MB に 上げた（もとの 22.7MB）
     // 第126回 A班: 第4部 第2章 第3幕（風の国）で gzip の 時 7.01MB に なったので 7MB → 8MB に 上げた（br の 時は もっと 小さい）
-    assert.ok(pk.body.length < 8e6, `縮んだ パック ${pk.body.length}`);
+    // 第154回: 第5部 第1章（4幕ぶん）で gzip の 時 8.02MB に なったので 8MB → 9MB に 上げた（br の 時は もっと 小さい）
+    assert.ok(pk.body.length < 9e6, `縮んだ パック ${pk.body.length}`);
     const p = JSON.parse(unzip(pk));
     assert.equal(p.v, v);
     assert.deepEqual(Object.keys(p.files), Object.keys(m.files));
