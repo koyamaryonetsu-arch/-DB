@@ -14,7 +14,7 @@ export const C16B_NEED = 'c16_act1';
 export const C16B = {
   start: 'c16b_start', // 火の 山に 来た（題）
   lamp: 'c16b_lamp', // 火を ともす 竜の 家族に 会った
-  ice: 'c16b_ice', // とけない 氷を 受けとった
+  ice: 'c16b_ice', // とけない 氷を 川の 台に おいた
   cross: 'c16b_cross', // よう岩の 川を わたった
   boss: 'c16b_boss', // ドロドン
   act2: 'c16_act2', // 火の 根が 開いた（第2幕 クリア）

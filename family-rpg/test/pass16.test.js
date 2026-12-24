@@ -21,9 +21,11 @@ test('火の 山の 人が 置いた 火種が、氷の 山の 台に 出る。�
   assert.equal(onTable16(world, 'fire').length, 0); assert.equal(onTable16(world, 'ice').length, 1);
   assert.equal(take16(world, A.s, 'fire'), null); assert.ok(take16(world, B.s, 'ice'));
   assert.ok(make16(world, A.s, 'ember').ok, '送った あとは また もらえる');
-  let done = 0; assert.equal(use16(world, B.s, 'ice', () => done++), false, 'ちがう 物では 使えない'); assert.equal(use16(world, A.s, 'ember', () => done++), false, '送る 物は 使えない');
+  let done = 0; assert.equal(use16(world, B.s, 'ice', () => done++), false, 'ちがう 物では 使えない'); 
   assert.ok(use16(world, B.s, 'ember', () => done++)); assert.equal(use16(world, B.s, 'ember', () => done++), false); assert.equal(done, 1);
   assert.equal(all(world).length, 1);
+  // 自分で 山を こえて 持って いっても 使える・受けとった 物を 持った まま 作る 時は、台に もどる（消えない）
+  assert.ok(use16(world, A.s, 'ember')); buddyBring16(world, 'fire'); take16(world, A.s, 'fire'); assert.ok(make16(world, A.s, 'ice').ok); assert.equal(onTable16(world, 'fire').length, 1); assert.equal(all(world).length, 2);
 });
 test('2人が 同時に 手を のばしても 1つ・もどせば 次の 人が とれる', async () => {
   const { world, A, B } = await two(15702);
@@ -41,7 +43,8 @@ test('どの とちゅうで 切れても・電気が 落ちても、同じ 物�
     assert.equal(l.length, 1); assert.deepEqual([l[0].i, l[0].at, l[0].who], [all(world)[0].i, all(world)[0].at, all(world)[0].who]);
   }
   // 通信が 切れて もどっても、手の 中に ある
-  const id = B.s.charId; world.leaveWorld(B.s); assert.equal(all(world)[0].who, id); assert.ok(lack16(world, 'fire'), 'その 人が いない 間は 相棒が 運べる');
+  B.s.map = 'c16b_2'; assert.ok(!lack16(world, 'fire'), 'この 山に いる 人が 持って いる'); B.s.map = 'overworld';
+  const id = B.s.charId; assert.ok(lack16(world, 'fire'), 'ほかの 所へ 行った 時も 相棒が 運べる'); world.leaveWorld(B.s); assert.equal(all(world)[0].who, id); assert.ok(lack16(world, 'fire'), 'その 人が いない 間は 相棒が 運べる');
   assert.ok(buddyBring16(world, 'fire')); assert.equal(buddyBring16(world, 'fire'), null, '台に ある 間は ふえない'); assert.equal(all(world).length, 2);
 });
 test('使った 時は、印と 記録が 同じ セーブに 入る', async () => {

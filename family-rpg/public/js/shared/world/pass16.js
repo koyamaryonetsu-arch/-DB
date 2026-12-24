@@ -6,7 +6,7 @@
 //   ・持って いる 人の セーブには 何も 書かない（通信が 切れても、引っこし・スマホとの 合わせを しても、ふえない・へらない）
 //   ・相手が いない・送って こない 時は、少し まつと 相棒が 運んで くる（ここでは 作る だけ。待つ 時間は 場面 qv-scenes-c16.js が はかる）
 export const KIND16 = { ice: { name: 'とけない氷', to: 'fire' }, ember: { name: '消えない火種', to: 'ice' } };
-export const SIDE16 = { fire: { gets: 'ice', gives: 'ember', name: '火の山' }, ice: { gets: 'ember', gives: 'ice', name: '氷の山' } };
+export const SIDE16 = { fire: { gets: 'ice', gives: 'ember', name: '火の山', maps: 'c16b_' }, ice: { gets: 'ember', gives: 'ice', name: '氷の山', maps: 'c16c_' } };
 export const MAX16 = 8; // 1つの しゅるいで、とちゅうの 物の 上限（作る人が ことわる。置くのは ことわらない）
 const AT = new Set(['send', 'table', 'have']);
 
@@ -39,10 +39,11 @@ const kept = (world) => { world.markDirty(); world.saveNow?.({ urgent: true }); 
 export const inHand16 = (world, s) => box(world).l.find((e) => e.at !== 'table' && e.who === s.charId) || null;
 export const onTable16 = (world, side) => box(world).l.filter((e) => e.at === 'table' && e.k === SIDE16[side].gets);
 export const count16 = (world, k) => box(world).l.filter((e) => e.k === k && e.at !== 'have').length;
-// 作る 人（火を ともす 竜・氷の かまど）から もらう。もう 何か 持って いる・相手の 台が いっぱいなら だめ
+// 作る 人（火を ともす 竜・氷の かまど）から もらう。もう 作った 物を 持って いる・台が いっぱいなら だめ（受けとった 物が 手に 残って いたら、台に もどして から）
 export function make16(world, s, k) {
-  if (inHand16(world, s)) return { ok: false, why: 'hand' };
+  if (inHand16(world, s)?.at === 'send') return { ok: false, why: 'hand' };
   if (count16(world, k) >= MAX16) return { ok: false, why: 'full' };
+  back16(world, s);
   const b = own(world), it = { i: b.n++, k, at: 'send', who: s.charId, by: s.char.name, t: world.now() };
   b.l.push(it); kept(world);
   return { ok: true, it };
@@ -69,17 +70,17 @@ export function back16(world, s) {
   it.at = 'table'; delete it.who; kept(world);
   return it;
 }
-// 使う。done … 進みの 印を つける（記録が 消えるのと 同じ 時に ＝ セーブの 中で ずれない）
+// 使う（作った 人が 自分で 山を こえて 持って いっても よい）。done … 進みの 印を つける（記録が 消えるのと 同じ 時に ＝ セーブの 中で ずれない）
 export function use16(world, s, k, done) {
   const b = box(world), it = inHand16(world, s);
-  if (it?.at !== 'have' || it.k !== k) return false;
+  if (it?.k !== k) return false;
   b.l.splice(b.l.indexOf(it), 1); done?.(); kept(world);
   return true;
 }
-// 相棒が 運んで くる: この 山で 今 使える 物（台の 上・今 遊んで いる 人の 手の 中）が ない 時だけ 1つ
+// 相棒が 運んで くる: この 山で 今 使える 物（台の 上・この 山に いる 人の 手の 中）が ない 時だけ 1つ
 export function lack16(world, side) {
-  const k = SIDE16[side].gets, live = new Set([...world.sessions.values()].filter((s) => s.inWorld && !s.away).map((s) => s.charId));
-  return !box(world).l.some((e) => e.k === k && (e.at === 'table' || (e.at === 'have' && live.has(e.who))));
+  const k = SIDE16[side].gets, live = new Set([...world.sessions.values()].filter((s) => s.inWorld && !s.away && s.map?.startsWith(SIDE16[side].maps)).map((s) => s.charId));
+  return !box(world).l.some((e) => e.k === k && (e.at === 'table' || live.has(e.who)));
 }
 export function buddyBring16(world, side) {
   if (!lack16(world, side)) return null;

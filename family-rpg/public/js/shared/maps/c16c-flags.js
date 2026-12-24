@@ -14,7 +14,7 @@ export const C16C_NEED = 'c16_act1';
 export const C16C = {
   start: 'c16c_start', // 氷の 山に 来た（題）
   wool: 'c16c_wool_met', // 毛の 竜の 群れに 会った
-  door: 'c16c_door', // 氷の 戸が 開いた
+  door: 'c16c_door', // 火種を ともして、氷の 戸が 開いた
   slope: 'c16c_slope', // 灯りの 坂を 下りた
   cave: 'c16c_cave', // 息の 文字の 洞くつを ぬけた
   boss: 'c16c_boss', // モフ大王
