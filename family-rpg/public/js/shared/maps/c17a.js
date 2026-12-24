@@ -48,8 +48,8 @@ function buildIron() {
   m.npcs.push(npc('c17a_bug', 'さびを食べる虫', [P.bug.x, P.bug.y], 'c17x_bug', 'c17a_x_bug', { wander: 1 }));
   m.npcs.push(npc('c17a_hat', '船長のぼうし', [P.hat.x, P.hat.y], 'c17x_hat', 'c17a_x_hat', { solid: false }));
   P.folds.forEach((q, i) => m.npcs.push(npc(`c17a_fold${i + 1}`, 'たたんだ毛布', [q.x, q.y], 'c17x_fold', 'c17a_x_fold', { show: after(C17A.blanket) })));
-  m.npcs.push(npc('c17a_pika_nap', PIKA17, [P.pika.x, P.pika.y], 'c17x_pika_sleep', 'c17a_x_pika', { show: after(C17A.pika, C17A.act1) }));
-  m.npcs.push(npc('c17a_pika_fix', PIKA17, [P.after.x, P.after.y], 'c17x_pika', 'c17a_x_pika', { show: after(C17A.act1) }));
+  m.npcs.push(npc('c17a_pika_nap', PIKA17, [P.pika.x, P.pika.y], 'monf:c17a_pikapikan~sleep@84', 'c17a_x_pika', { show: after(C17A.pika, C17A.act1) }));
+  m.npcs.push(npc('c17a_pika_fix', PIKA17, [P.after.x, P.after.y], 'monf:c17a_pikapikan~clean@84', 'c17a_x_pika', { show: after(C17A.act1) }));
   // 調べられる 物
   act(m, P.leaf.x, P.leaf.y, 'c17a_x_leaf'); act(m, P.trunk.x, P.trunk.y, 'c17a_x_trunk'); act(m, P.word.x, P.word.y, 'c17a_x_word'); act(m, DEEP17A.x, DEEP17A.y, 'c17a_x_deep');
   for (const [x, y] of PLATES17A) act(m, x, y, 'c17a_x_plate'); for (const q of PILES17A) act(m, q.x, q.y, 'c17a_x_pile'); for (const [x, y] of DENTS17A) act(m, x, y, 'c17a_x_dent'); for (const q of P.crack) act(m, q.x - 1, q.y, 'c17a_x_crack');

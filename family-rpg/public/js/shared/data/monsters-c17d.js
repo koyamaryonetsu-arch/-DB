@@ -15,8 +15,8 @@ export const C17D_MEDAL = { [C17D_ZERO]: 'boss_c17d_zeroban' };
 //   stages … 段が かわる HP の わりあい ／ friend … every 家族が（every ＋ 人数 − 1）回 動く たびに 友だちが 1人・hit ぶつかる ダメージ（最大HP の わりあい）・heal 回復
 //   big よばれた 人の つぎの 技・rest 王が ほえた 時の 休み・restWait・rested・few・bare・solo・monK … ピカピカンと おなじ
 const ZERO = {
-  kind: 'zero', warn: { first: 1, every: 3, wait: 300 }, tag: { n: [[1, 1, 1, 1, 2], [1, 1, 1, 2, 2], [1, 1, 2, 2, 3]], weak: 0.5 }, stages: [0.68, 0.36], friend: { every: 4, hit: 0.008, heal: 0.4 },
-  big: 1.8, rest: 1, restWait: 110, rested: 1.3,
+  kind: 'zero', warn: { first: 1, every: 3, wait: 300 }, tag: { n: [[1, 1, 1, 1, 2], [1, 1, 1, 2, 2], [1, 1, 2, 2, 3]], weak: 0.5 }, stages: [0.68, 0.36], friend: { every: 3, hit: 0.008, heal: 0.4 },
+  big: 2.5, rest: 1, restWait: 110, rested: 1.3,
   few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
@@ -39,8 +39,8 @@ export const MONSTERS_C17D = {
 
   // ── ボス「ゼロバン」（星の 甲板）──
   [C17D_ZERO]: {
-    name: 'ゼロバン', lv: 180, hp: 74000, mp: 9999, str: 3260, def: 670, agi: 340, mag: 1780, exp: 260000, gold: 80000,
-    speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.1, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.45 },
+    name: 'ゼロバン', lv: 180, hp: 42000, mp: 9999, str: 3260, def: 670, agi: 340, mag: 1780, exp: 260000, gold: 80000,
+    speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.8, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.45 },
     drops: { bonus: ['c17d_lamp', 'star_iron'], medal: C17D_MEDAL[C17D_ZERO] }, resist: RES({}), c17: ZERO,
     actions: [{ w: 3, id: 'm17z_nose' }, { w: 2, id: 'm17z_wing', cond: 'notRecent:m17z_wing' }, { w: 1, id: 'm17z_lamp', cond: 'notRecent:m17z_lamp' }],
     desc: '船を守る、首の長い機械の竜。体じゅうに、こけが生えている。胸の番号は、0。番号でよばれた事も、一度もない。',
