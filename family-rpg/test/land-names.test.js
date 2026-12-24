@@ -159,6 +159,25 @@ test('引っこしの コード・スマホとの 合わせ・セーブの 読�
   useLand(null);
 });
 
+test('名前の 番が 始めた 人で ない 時の 聞き直し: 始めた 人には 見て いる 画面の まま もう一度・二重の 返事では 進まない・番の 人は 名前の あと 見る 側に もどる', async () => {
+  const world = fixedWorld(15106), A = await join(world, 'ソラ'), H = await join(world, 'ハナ'), tick = () => new Promise((r) => setImmediate(r));
+  await party(world, A, H); putLandName(world, 'beach', 'ア', 'ソラ');
+  const got = { A: [], H: [] }, send0 = world.send.bind(world); world.send = (to, m) => { if (m.t === 'script' && !m.skip) (to === A.s ? got.A : got.H).push(m); if (m.t !== 'script') send0(to, m); };
+  run(world, [A, H], [['say', null, '一'], ['nameLand', 'camp'], ['say', null, '二'], ['sync']]); await tick();
+  const ask = got.A.at(-1); assert.ok(ask.n === 1 && !ask.spectator && got.H.at(-1).spectator); // 文と「だれが 名前を 付ける？」
+  A.send({ t: 'ack', runId: ask.runId, n: 1, choice: 0 }); await tick();
+  const nm = got.H.at(-1); assert.ok(nm.n === 2 && !nm.spectator && got.A.at(-1).spectator && nm.steps.at(-1)[0] === 'nameLand');
+  A.send({ t: 'ack', runId: ask.runId, n: 1, choice: 0 }); await tick(); assert.ok(!world.data.names.camp, '始めた 人の 二重の 返事で 名前が 決まらない');
+  const k = got.A.length; A.send({ t: 'ack', runId: ask.runId, n: 1, choice: 0, again: true }); await tick();
+  assert.deepEqual([got.A.length, got.A.at(-1).n, got.A.at(-1).spectator, got.A.at(-1).again, !!world.data.names.camp], [k + 1, 2, true, true, false]);
+  H.send({ t: 'ack', runId: ask.runId, n: 2, choice: 'ハナの村' }); await tick();
+  assert.equal(world.data.names.camp.n, 'ハナの村');
+  const j = got.H.length; H.send({ t: 'ack', runId: ask.runId, n: 2, choice: '別の名', again: true }); await tick();
+  assert.deepEqual([got.H.length, got.H.at(-1).n, got.H.at(-1).spectator, world.data.names.camp.n, world.runs.size], [j + 1, 3, true, 'ハナの村', 1]);
+  A.send({ t: 'ack', runId: ask.runId, n: 3 }); await tick();
+  assert.ok(!world.runs.size && !A.s.busy && !H.s.busy);
+});
+
 test('知らない かぎ（後の 章の 名前）: 読んで 保存しても・引っこしの コードでも・合わせでも 残る。画面と 数には 出ない。変な かぎは すてる', () => {
   const far = { zz_far1: E('大地の名前', 'ハナ', 7, { ch: 1, alt: { n: '前の名前', by: 'ソラ' } }), a9_new: E('先の丘', 'ソラ', 3) };
   const load = (data, offline = true) => new GameWorld({ offline, rng: makeRng(2), rateLimit: false, now: () => 5e6, checkPassword: () => true, data: JSON.parse(JSON.stringify(data)) });
