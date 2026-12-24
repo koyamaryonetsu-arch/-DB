@@ -38,10 +38,10 @@ const DARK = {
         const back = s.y > (W.y0 + W.y1) / 2 + 2 && st.top < 0, c = st.top >= 0 ? mid({ x: W.cells[st.top][0], y: W.cells[st.top][1] }) : back ? W.far : W.near;
         st.miss++; k.sfx('c15_splash'); k.pop(s.x, s.y - 1.2, 'ちゃぷん！', 1000); k.say('ちゃぷん！　ここは、深い', 1800); k.put(s, c.x, c.y, 'down'); continue;
       }
-      if (st.lit.has(i)) continue;
+      st.top = Math.max(st.top, i); if (st.lit.has(i) && st.lit.get(i) < 4) continue; // ねずみの 足跡は、人が ふむと その 人の 足跡に
       if (!st.lit.size) k.say('足跡が光った！　後の人の、道になる', 3000);
       if (st.lit.size % 6 === 0) k.sfx('sparkle');
-      st.lit.set(i, slot(g, s)); st.top = Math.max(st.top, i);
+      st.lit.set(i, slot(g, s));
     }
     if (!st.mouse && (st.miss >= DARK16.miss || st.t > DARK16.wait)) { st.mouse = { i: 0, x: W.near.x - 0.5, y: W.near.y, t: 0 }; k.sfx('c15_kyu'); k.say('ねずみが、先に立ってくれた。\n足跡の上を、行こう', 4200); }
     const m = st.mouse;
@@ -65,7 +65,7 @@ const slot = (g, s) => Math.max(0, g.people.map((m) => String(m.id)).sort().inde
 const turn = (i) => { const [x, y] = W.cells[i], n = W.cells[Math.min(KEYS.length - 1, i + 2)]; return n[1] > y ? 'down' : n[0] > x ? 'right' : n[0] < x ? 'left' : 'down'; };
 
 // ───── 太鼓 ─────
-export const BEAT16 = { u: 620, need: 74, near: 2.1, ok: [150, 280], pt: [1.8, 1.3, 0.8], both: 220, more: 0.75, buddy: 0.35, grow: 0.05 };
+export const BEAT16 = { u: 620, need: 118, near: 2.1, ok: [150, 280], pt: [1.8, 1.3, 0.8], both: 220, more: 0.85, buddy: 0.5, grow: 0.08 };
 const U = BEAT16.u, LONG = U * 4;
 export const EV16 = [{ t: 0, w: 'ドン', c: 'red' }, { t: U, w: 'ドコ', c: 'blue' }, { t: U * 1.5, c: 'blue' }, { t: U * 2, w: 'ドン', c: 'red' }]; // 1まわり（さいごの 1つは 休み）
 // いちばん 近い「打つ 時」からの ずれ（ミリ秒。早い ＝ −）
