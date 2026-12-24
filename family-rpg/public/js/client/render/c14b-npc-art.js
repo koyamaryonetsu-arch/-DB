@@ -3,9 +3,11 @@
 //   c14b_fair_1〜12 … 祭りの 人（四つの 国と 谷の 村。はじめから わらって いる）。色ちがいは うしろに b・c（c14b_fair_1b など。ぜんぶで 36人）
 //   c14b_king_water / _bread / _lamp / _wind … 50年前の 4人（5〜7さい。かんむり なし）
 //   c14b_giant_npc（若い）・c14b_giant_old（年より）。うしろに _sara … 大皿を かついだ すがた
-//   どれも <ID>_odoroku / _warau / _sabishii / _gaman、顔は <ID>_face・<ID>_face_<気もち>（40×40）
+//   c14b_grow_1〜5 … 豆の木が のびる 動き（役者で じゅんに 出す）→ c14b_stalk_new（のびたて）・c14b_stalk_old（50年）。はば 100・高さ 118ドット、まん中が 幹
+//   人は どれも <ID>_odoroku / _warau / _sabishii / _gaman、顔は <ID>_face・<ID>_face_<気もち>（40×40）
 import { M6, shape, at, curve, mirror, lock, ink, dot, blush, starPts, thicken } from './mon-fine-kit.js';
-import { mix as mixc } from './pixel.js';
+import { mix as mixc, Painter } from './pixel.js';
+import { STALK_ACTOR, paintStalkActor } from './tiles-c14b.js';
 import { soft, crisp, gold } from './mon-fine-d3.js';
 import { slab, lump, limb, ball, folds, crack } from './mon-fine-d2-kit.js';
 import { texture } from './mon-fine-nushi-kit.js';
@@ -272,6 +274,7 @@ const WHO = { ...Object.fromEntries(Object.entries({ ...FOLK, ...KINGS }).map(([
 const IDS = Object.keys(WHO).sort((a, b) => b.length - a.length); // 長い 名前から（_sara が 先）
 export function paintC14bSpecial(kind, dir, f) {
   if (!kind.startsWith('c14b_')) return null;
+  if (STALK_ACTOR[kind]) return { done: paintStalkActor(new Painter(100, 118), kind) };
   const id = IDS.find((k) => kind === k || kind.startsWith(`${k}_`));
   if (!id) return null;
   const l = kind.slice(id.length + 1).split('_').filter(Boolean), face = l[0] === 'face', mood = (face ? l[1] : l[0]) || '', o = WHO[id];
@@ -279,5 +282,5 @@ export function paintC14bSpecial(kind, dir, f) {
   if (face) return { done: render([40, 40], 1, (cv) => o.bust(cv, mood)) };
   const p = render(o.size, 1, (cv) => o.paint(cv, dir === 'right' ? 'left' : dir, f % 2, mood || o.mood || '')); return { done: dir === 'right' ? p.flipX() : p };
 }
-export const C14B_SPECIALS = Object.keys(WHO).flatMap((id) => C14A_MOODS.flatMap((m) => [m ? `${id}_${m}` : id, m ? `${id}_face_${m}` : `${id}_face`]));
-void [crack, thicken, blush];
+export const C14B_SPECIALS = [...Object.keys(STALK_ACTOR), ...Object.keys(WHO).flatMap((id) => C14A_MOODS.flatMap((m) => [m ? `${id}_${m}` : id, m ? `${id}_face_${m}` : `${id}_face`]))];
+void [thicken];
