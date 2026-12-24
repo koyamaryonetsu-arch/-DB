@@ -1101,6 +1101,7 @@ export class Field3D {
       if (!e.canvas) continue;
       if (!e.air && this.hiddenByRoof(e.x, e.y)) continue;
       used.add(e.key);
+      if (e.lay) { this.layFlat(e); continue; } // 地面に ねかせた 絵（水路の 水・空の 凧。第147回 A役）
       let sp = this.sprites.get(e.key);
       if (!sp) {
         sp = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.5, fog: true }));
@@ -1158,6 +1159,7 @@ export class Field3D {
     for (const [key, sp] of this.sprites) {
       if (!used.has(key)) sp.visible = false;
     }
+    for (const [key, q] of this.lays || []) if (!used.has(key)) { this.scene.remove(q); q.material.dispose(); this.lays.delete(key); }
     this.shadows.count = ns;
     this.shadows.instanceMatrix.needsUpdate = true;
   }
@@ -1172,7 +1174,25 @@ export class Field3D {
     return false;
   }
 
+  // 地面に ねかせた 絵（まん中が (x, y)。人の 足もとの 下）
+  layFlat(e) {
+    this.lays ||= new Map();
+    this.layGeo ||= new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+    let q = this.lays.get(e.key);
+    if (!q) {
+      q = new THREE.Mesh(this.layGeo, new THREE.MeshBasicMaterial({ alphaTest: 0.5, fog: true }));
+      this.lays.set(e.key, q);
+      this.scene.add(q);
+    }
+    const map = this.tex(e.canvas);
+    if (q.material.map !== map) { q.material.map = map; q.material.needsUpdate = true; }
+    const r = e.canvas.res || 1;
+    q.scale.set(e.canvas.width / r / 16, 1, e.canvas.height / r / 16);
+    q.position.set(e.x, this.floorAt(e.x, e.y) + (e.lift || 0) + 0.03, e.y);
+  }
+
   floorAt(x, y) {
+    if (this.field.map?.c14c === 'wind') return 0; // 空の 上でも、凧と 人は がけと 同じ 高さ（第147回 A役）
     const hh = this.topH?.(Math.floor(x), Math.floor(y));
     if (hh === null || hh === undefined) return 0;
     return hh === WATER_Y ? 0 : hh;

@@ -14,6 +14,7 @@
 import {
   C14B, C14B_NEED, C14B_VERSES, C14B_TRACKS, C14B_BATTLE, C14B_ACT_TITLE, C14B_GO_OBJ, C14B_END_OBJ,
 } from '../maps/c14b-flags.js';
+import { PART4_C14C_OPEN, C14C_GO_OBJ } from '../maps/c14c-flags.js';
 import {
   C14B_MAP, C14B_NOW, C14B_MARK, C14B_KEY, C14B_SAY, C14B_GIANT, C14B_ART, C14B_BOSS_MON,
 } from '../maps/c14b-names.js';
@@ -61,7 +62,7 @@ export const C14B_OBJ = {
   goose: '雲の上の屋敷で、大皿を探そう',
   giant: '村の、長い食卓へもどろう',
   vow: '今の村の、長い食卓へもどろう',
-  act2: C14B_END_OBJ,
+  act2: PART4_C14C_OPEN ? C14C_GO_OBJ : C14B_END_OBJ, // 第147回: 第3幕が 開いて いれば 第3幕の はじまりの 文
 };
 export const C14B_OBJ_ALL = [...Object.values(C14B_OBJ), ...SONG_OBJ_ALL];
 export function objective14b(has) {
