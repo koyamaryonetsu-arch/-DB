@@ -178,7 +178,7 @@ const cartIn = (i) => {
 };
 // 大皿（台の タイル）: 山もり → 半分 → から → なくなる。場面の 間だけの しるし（maps/c14b.js の gates）
 const dish = (n) => [['flag', C14B_MARK[n]], ['sync']];
-const CART_SEATS = [[18.5, 18.6, 'right'], [17.1, 18.6, 'right'], [16.6, 17.5, 'right'], [15.7, 18.6, 'right'], [15.2, 17.5, 'right'], [14.3, 18.6, 'right']];
+const CART_SEATS = [[18.5, 18.2, 'right'], [17.1, 18.2, 'right'], [16.6, 17.4, 'right'], [15.7, 18.2, 'right'], [15.2, 17.4, 'right'], [14.3, 18.2, 'right']];
 const HALF_OFF = [['unflag', C14B_MARK.eve], ['unflag', C14B_MARK.half], ['unflag', C14B_MARK.bare], ['unflag', C14B_MARK.gone]];
 function emptyScene() {
   const C = TP.child, B = TP.big;
