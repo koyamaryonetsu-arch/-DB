@@ -119,10 +119,7 @@ function drawHud(f, v) {
     v.t = el('span'); v.n = el('span'); v.l = el('div', { class: 'ql' }); v.fill = el('i'); v.good = el('b'); v.bar = el('div', { class: 'qb' }, v.good, v.fill);
     v.box = el('div', { class: 'win qs-hud' }, el('div', { class: 'qt' }, v.t, v.n), v.l, v.bar);
     document.getElementById('ui').append(v.box);
-    v.fitKey = '';
-    // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）
-    const pr = innerWidth <= 640 && f.game.hud?.party?.getBoundingClientRect();
-    v.box.style.top = pr?.height ? `${Math.round(pr.bottom) + 4}px` : '';
+    v.fitKey = ''; v.spotAt = 0; v.spot = '';
   }
   const set = (e, t0) => { const t = fillLand(t0); if (e.textContent !== t) e.textContent = t; };
   set(v.t, h.t || '');
@@ -130,13 +127,27 @@ function drawHud(f, v) {
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
   v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
-  // せまい 画面: 長い 文が 右上の 地図・時計に かかる 時だけ、字を 少し 小さく
+  // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）。
+  //   出て いる 間に 仲間や 右の ボタンが 増える ことも あるので、0.5秒ごとに 見なおす（第5部 第1章の 通しで 気づいた）
+  const small = innerWidth <= 640, now = performance.now();
+  if (!small && v.spot) { v.spot = v.box.style.top = v.box.style.maxWidth = v.box.style.minWidth = ''; v.spotAt = 0; } // 横向きに した
+  if (small && now - v.spotAt > 500) {
+    v.spotAt = now;
+    const pr = f.game.hud?.party?.getBoundingClientRect(), br = f.game.hud?.btns?.getBoundingClientRect(), top = pr?.height ? `${Math.round(pr.bottom) + 4}px` : '';
+    const spot = [top, innerWidth, Math.round(br?.left || 0), Math.round(br?.bottom || 0)].join();
+    if (spot !== v.spot) { v.spot = spot; v.box.style.top = top; v.fitKey = ''; }
+  }
+  // せまい 画面: 長い 文が 右上の 地図・時計・ボタンに かかる 時だけ、字を 少し 小さく。それでも かかる 時は、手前で 折り返す
   const key = `${h.t}|${h.n}|${h.l || h.s}`;
-  if (innerWidth <= 640 && key !== v.fitKey) {
+  if (small && key !== v.fitKey) {
     v.fitKey = key;
-    v.box.classList.remove('tight');
-    const a = v.box.getBoundingClientRect(), hit = (e) => { const r = e?.getBoundingClientRect(); return !!r?.width && a.right > r.left && a.bottom > r.top && a.top < r.bottom; };
-    v.box.classList.toggle('tight', hit(f.game.hud?.mapBox) || hit(f.game.hud?.clock?.el));
+    v.box.classList.remove('tight'); v.box.style.maxWidth = v.box.style.minWidth = '';
+    const hud = f.game.hud, side = [hud?.mapBox, hud?.clock?.el, ...(hud?.btns?.children || [])];
+    const hits = () => { const a = v.box.getBoundingClientRect(); return side.map((e) => e?.getBoundingClientRect()).filter((r) => r?.width && a.right > r.left && a.bottom > r.top && a.top < r.bottom).map((r) => r.left - a.left - 4); };
+    if (hits().length) {
+      v.box.classList.add('tight');
+      for (let i = 0, w; i < 3 && (w = hits()).length; i++) { v.box.style.minWidth = '0'; v.box.style.maxWidth = `${Math.max(120, Math.floor(Math.min(...w)))}px`; } // 折り返して 下の ボタンに とどいたら もう一度
+    }
   }
   if (h.g !== undefined) {
     v.fill.style.width = `${Math.round(Math.max(0, Math.min(1, h.g)) * 100)}%`;
