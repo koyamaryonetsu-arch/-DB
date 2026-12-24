@@ -29,7 +29,7 @@ import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
 // 第89回: 同じ ことわりの 文を 何回も 出さない 間
 import { JOIN_COOLDOWN_MS } from '../join-rule.js';
-import { runScript, runSteps } from './scripts.js';
+import { runScript, runSteps, tickWaits, sceneWake } from './scripts.js';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
 import { checkEvolve } from './scripts.js';
 import { serviceAction, menuAction } from './services.js';
@@ -203,6 +203,7 @@ export class GameWorld {
     s.awayAt = this.now();
     s.conn = null;
     s.moving = false;
+    s.hidden = s.napping = false;
     s.invitedBy = null;
     battleLeave(this, s);
     resultDone(this, s); // 第61回: けっかを 読んでいる 時に 切れた リーダー → 仲間の まども とじる
@@ -218,10 +219,11 @@ export class GameWorld {
 
   // 立てなおし: のこった「とちゅう」の しるし（もう ない だいほん・たたかい）を かたづけて、
   // いまの ようす（いち・パーティー・たたかい・まっている だいほん）を つなぎなおしと おなじように おくりなおす
-  resync(s) {
+  //   freed … 台本の 待ちから 放した 時（world/scripts.js の letGo。知らせの 文は そちらで 出す）
+  resync(s, { freed = false } = {}) {
     if (!s.inWorld || !s.char) return;
     const now = this.now();
-    if (s.lastResync && now - s.lastResync < 1500) return;
+    if (!freed && s.lastResync && now - s.lastResync < 1500) return;
     s.lastResync = now;
     if (s.busy === 'script' && !(s.runId && this.runs.get(s.runId))) {
       s.busy = null;
@@ -236,7 +238,7 @@ export class GameWorld {
     this.send(s, {
       t: 'enter', sid: s.id, char: s.char, map: s.map, x: s.x, y: s.y, dir: s.dir, posSeq: s.posSeq,
       party: p ? partyState(this, p) : null, board: this.data.board || [], supportLog: [], tavernNews: takeTavernNews(s.char), serverTime: this.now(),
-      players: this.playerList(s), resumed: true, rescued: true, inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
+      players: this.playerList(s), ...(freed ? { freed: true } : { resumed: true, rescued: true }), inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
     const ctx = s.battleId && this.battles.get(s.battleId);
     if (ctx && !ctx.battle.over) {
@@ -305,6 +307,7 @@ export class GameWorld {
     }
     const run = t.runId && this.runs.get(t.runId);
     if (run) run.resend(t);
+    sceneWake(this, t);
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -367,6 +370,7 @@ export class GameWorld {
       if (msg.t === 'hello') return this.onHello(s, msg);
       return;
     }
+    if (s.napping && msg.t !== 'ping' && msg.t !== 'vis') sceneWake(this, s);
     switch (msg.t) {
       case 'hello': return this.onHello(s, msg);
       case 'createChar': return this.onCreateChar(s, msg);
@@ -377,6 +381,11 @@ export class GameWorld {
       case 'syncIn': return this.onSyncIn(s, msg);
       case 'play': return this.onPlay(s, msg);
       case 'quit': this.leaveWorld(s); return this.send(s, { t: 'chars', chars: this.charList() });
+      // 第152回: 画面が 閉じた・もどった（client/net.js）
+      case 'vis':
+        s.hidden = !!msg.hidden;
+        if (!s.hidden) sceneWake(this, s);
+        return;
       case 'ping': return this.send(s, { t: 'pong', at: msg.at });
     }
     if (!s.inWorld) return;
@@ -1299,6 +1308,7 @@ export class GameWorld {
     // 第67回 C: モンスター闘技場の その場の 対戦（申しこみの 時間切れ・2人が そろったら 戦いを はじめる。world/monarena-live.js）
     tickMonLive(this);
     // つうしんが とぎれた まま もどってこない人
+    tickWaits(this, dt); // 第152回: 進める 人の 通信が 切れた 台本で 待って いる 人を 放す
     const now = this.now();
     for (const s of [...this.sessions.values()]) {
       if (s.away && now - s.awayAt > this.awayMs) {
