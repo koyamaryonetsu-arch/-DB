@@ -46,16 +46,24 @@ function cleanEntry(e) {
   const alt = isObj(e.alt) && cleanLandName(e.alt.n) ? { n: cleanLandName(e.alt.n), by: cleanLandName(e.alt.by) } : null;
   return { n, by: cleanLandName(e.by), t: Number.isFinite(e.t) ? e.t : 0, ch: e.ch ? 1 : 0, ...(alt && alt.n !== n ? { alt } : {}) };
 }
-// 読んだ セーブ・とどいた データを 正しい 形に（知らない かぎは すてる）。何も なければ null
+// 第156回: 下の LAND に ない かぎも、形が 正しければ すてない（後の 章で つけた 名前が、前の 版で 1度 開いても 消えない ように）。
+//   画面・一覧・ルーラ・数に 出すのは、今まで どおり LAND に ある かぎだけ。全部で NAMES_CAP まで（こわれた データで ふくらまない ように。知っている 名前が 先）
+export const NAMES_CAP = 120;
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const okKey = (k) => /^[a-z0-9_]{1,24}$/.test(k) && !(k in {}) && k !== 'buddy'; // k in {} … __proto__・constructor など
+const knownKeys = () => Object.keys(LAND).filter((k) => k !== 'buddy');
+const otherKeys = (names) => (isObj(names) ? Object.keys(names).filter((k) => okKey(k) && !has(LAND, k)).sort() : []);
+// 読んだ セーブ・とどいた データを 正しい 形に。何も なければ null
 export function cleanLand(raw) {
-  const names = {};
-  for (const k of Object.keys(LAND)) {
-    if (k === 'buddy') continue;
-    const e = cleanEntry(raw?.names?.[k]);
-    if (e) names[k] = e;
+  const names = {}, src = isObj(raw?.names) ? raw.names : {};
+  let n = 0;
+  for (const k of [...knownKeys(), ...otherKeys(src)]) {
+    if (n >= NAMES_CAP && !has(LAND, k)) break;
+    const e = has(src, k) ? cleanEntry(src[k]) : null;
+    if (e) { names[k] = e; n++; }
   }
   const buddy = cleanEntry(raw?.buddy);
-  return Object.keys(names).length || buddy ? { names, buddy } : null;
+  return n || buddy ? { names, buddy } : null;
 }
 
 // 2つの 名前を 合わせる（どちらの 順で 合わせても 同じに なる）: かえた 方 → 先に つけた 方 → 字の じゅん
@@ -68,13 +76,15 @@ function mergeEntry(a, b) {
   const other = lose.n !== win.n ? { n: lose.n, by: lose.by } : both[0];
   return other ? { ...e, alt: other } : e;
 }
+// 知らない かぎも 同じ 決まりで 合わせる。NAMES_CAP を こえる 時は、知っている 名前 → a（自分の 所）に ある 名前 → とどいた 名前 の じゅんに 残す
 export function mergeLand(a, b) {
-  const names = {};
-  for (const k of Object.keys(LAND)) {
-    if (k === 'buddy') continue;
-    const e = mergeEntry(a?.names?.[k], b?.names?.[k]);
+  const A = isObj(a?.names) ? a.names : {}, B = isObj(b?.names) ? b.names : {}, names = {}, at = (o, k) => (has(o, k) ? o[k] : null);
+  for (const k of knownKeys()) {
+    const e = mergeEntry(at(A, k), at(B, k));
     if (e) names[k] = e;
   }
+  const mine = otherKeys(A), more = [...mine, ...otherKeys(B).filter((k) => !has(A, k))].slice(0, Math.max(0, NAMES_CAP - Object.keys(names).length)).sort();
+  for (const k of more) names[k] = mergeEntry(at(A, k), at(B, k));
   return { names, buddy: mergeEntry(a?.buddy, b?.buddy) };
 }
 

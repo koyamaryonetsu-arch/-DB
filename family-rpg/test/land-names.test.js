@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { ScriptRun } from '../public/js/shared/world/scripts.js';
-import { LAND, NAME_MAX, PLACE_KEYS, FIND_KEYS, cleanLandName, cleanLand, mergeLand, useLand, landName, landEntry, landDefault, landIdeas, landPlate, fillLand } from '../public/js/shared/land-names.js';
+import { LAND, NAME_MAX, NAMES_CAP, PLACE_KEYS, FIND_KEYS, cleanLandName, cleanLand, mergeLand, useLand, landName, landEntry, landDefault, landIdeas, landPlate, fillLand } from '../public/js/shared/land-names.js';
 import { putLandName, landMsg, landOf, namedBy } from '../public/js/shared/world/land.js';
 import { exportCode, parseCode } from '../public/js/shared/world/transfer.js';
 import { buildSyncOut, encodeSync } from '../public/js/shared/world/sync.js';
@@ -65,7 +65,7 @@ test('合わせる 決まり: かえた 方 → 先に つけた 方 → 字の 
   assert.deepEqual(mergeLand(b, a), m);
   assert.deepEqual(mergeLand(m, b), mergeLand(b, m));
   assert.deepEqual(mergeLand(m, m), m);
-  assert.deepEqual(cleanLand({ names: { beach: E('ア', 'ソラ'), nai: E('x', 'y'), camp: 'こわれた' }, buddy: { n: '' } }), { names: { beach: E('ア', 'ソラ') }, buddy: null });
+  assert.deepEqual(cleanLand({ names: { beach: E('ア', 'ソラ'), Nai: E('x', 'y'), camp: 'こわれた' }, buddy: { n: '' } }), { names: { beach: E('ア', 'ソラ') }, buddy: null });
   assert.equal(cleanLand({}), null);
 });
 
@@ -157,6 +157,49 @@ test('引っこしの コード・スマホとの 合わせ・セーブの 読�
   srv.data.characters[c.id].objective = '{n:beach}へ行こう';
   assert.equal(srv.charList()[0].objective, 'パパの浜へ行こう');
   useLand(null);
+});
+
+test('知らない かぎ（後の 章の 名前）: 読んで 保存しても・引っこしの コードでも・合わせでも 残る。画面と 数には 出ない。変な かぎは すてる', () => {
+  const far = { zz_far1: E('大地の名前', 'ハナ', 7, { ch: 1, alt: { n: '前の名前', by: 'ソラ' } }), a9_new: E('先の丘', 'ソラ', 3) };
+  const load = (data, offline = true) => new GameWorld({ offline, rng: makeRng(2), rateLimit: false, now: () => 5e6, checkPassword: () => true, data: JSON.parse(JSON.stringify(data)) });
+  // 読む → 保存 → 読む
+  const w = load({ names: { beach: E('ソラの浜', 'ソラ'), ...far } }), saved = JSON.parse(JSON.stringify(w.data));
+  assert.deepEqual(saved.names, { beach: E('ソラの浜', 'ソラ'), ...far });
+  putLandName(w, 'river', '川', 'ソラ');
+  assert.deepEqual([load(w.data).data.names.zz_far1, load(w.data).data.names.a9_new, load(w.data).data.names.river.n], [far.zz_far1, far.a9_new, '川']);
+  assert.deepEqual([...namedBy(landOf(w))], [['ソラ', 2]], '数えるのは 知っている 場所だけ');
+  assert.ok(!PLACE_KEYS.includes('zz_far1') && !LAND.zz_far1);
+  // 知らない 名前だけの セーブ
+  assert.deepEqual(load({ names: far }).data.names, far);
+  // 引っこしの コード・家族サーバーとの 合わせ（同じ 決まり。まけた 名前は またの名）
+  const join2 = (srv) => { const out = [], conn = { send: (m) => out.push(m) }, s = srv.connect(conn); srv.handle(s, { t: 'hello', pw: 'x' }, conn); return { out, conn, s }; };
+  const hero = fixedWorld(15105), srv = load({ names: { a9_new: E('遅い丘', 'パパ', 9) } }, false), J = join2(srv);
+  return join(hero, 'ソラ').then((A) => {
+    const c = hero.data.characters[A.char.id];
+    srv.handle(J.s, { t: 'importChar', code: exportCode(c, 5, landMsg(w).land) }, J.conn);
+    assert.ok(J.out.find((m) => m.t === 'importResult').ok);
+    assert.deepEqual([srv.data.names.zz_far1, srv.data.names.a9_new], [far.zz_far1, { ...far.a9_new, alt: { n: '遅い丘', by: 'パパ' } }]);
+    hero.data.names = { zz_far2: E('もっと先', 'ハナ', 2) };
+    srv.handle(J.s, { t: 'syncIn', text: encodeSync(buildSyncOut(hero).data) }, J.conn);
+    assert.deepEqual([srv.data.names.zz_far2.n, srv.data.names.zz_far1.n], ['もっと先', '大地の名前']);
+    // 何回 合わせても・どちらの 順でも 同じ
+    const a = cleanLand({ names: far }), b = cleanLand({ names: { a9_new: E('遅い丘', 'パパ', 9), k: E('か', 'パパ') } }), m = mergeLand(a, b);
+    assert.deepEqual(mergeLand(b, a), m); assert.equal(JSON.stringify(mergeLand(m, b)), JSON.stringify(m)); assert.equal(JSON.stringify(cleanLand(m)), JSON.stringify(m));
+    // 変な かぎ・こわれた 中身
+    const bad = JSON.parse('{"names":{"__proto__":{"n":"x","by":"y"},"constructor":{"n":"x","by":"y"},"buddy":{"n":"x"},"A_b":{"n":"x"},"a-b":{"n":"x"},"":{"n":"x"},"aaaaaaaaaaaaaaaaaaaaaaaaa":{"n":"x"},"ok_1":{"n":"","by":"y"},"ok_2":5,"ok_3":[1],"ok_4":{"n":"よい","by":"ソラ","t":1,"zzz":"x"}}}'), g = cleanLand(bad);
+    assert.deepEqual([Object.keys(g.names), g.names.ok_4], [['ok_4'], E('よい', 'ソラ')]); assert.equal(Object.getPrototypeOf(g.names), Object.prototype); assert.equal({}.n, undefined);
+    assert.deepEqual(Object.keys(mergeLand(cleanLand(bad), { names: { ok_4: E('よい', 'ソラ') } }).names), ['ok_4'], '合わせる 時も');
+    assert.deepEqual([cleanLand({ names: [E('x', 'y')] }), cleanLand({ names: 'abc' }), cleanLand(null)], [null, null, null]);
+    useLand(null);
+  });
+});
+
+test('名前の 数の 上限: 知っている 名前を 先に、次に 自分の 所の 名前を 残す', () => {
+  const many = (h, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${h}${String(i).padStart(3, '0')}`, E(`${h}${i}`, 'ソラ')])), known = Object.keys(LAND).filter((k) => k !== 'buddy');
+  const c = cleanLand({ names: { ...many('a', 500), ...Object.fromEntries(known.map((k) => [k, E('名', 'ソラ')])) } });
+  assert.equal(Object.keys(c.names).length, NAMES_CAP); assert.ok(known.every((k) => c.names[k]));
+  const m = mergeLand({ names: many('z', 100) }, { names: { ...many('a', 100), beach: E('浜', 'ハナ') } });
+  assert.equal(Object.keys(m.names).length, NAMES_CAP); assert.ok(m.names.beach && Object.keys(many('z', 100)).every((k) => m.names[k]), 'とどいた 名前で、自分の 所の 名前が おし出されない');
 });
 
 test('地図の 名前: 近い 所は 上下に ずれて 重ならない・はしから はみ出さない', () => {

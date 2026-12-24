@@ -84,10 +84,10 @@ function usedBy(world, key, n) {
   return PLACE_KEYS.find((k) => k !== key && names[k]?.n === n) || null;
 }
 
-// その 人が 名前を つけた 数（まけて「またの名」に なった 名前・かえる 前の 名前も 数える）
+// その 人が 名前を つけた 数（知っている 場所だけ。まけて「またの名」に なった 名前・かえる 前の 名前も 数える）
 export function namedBy(land) {
   const out = new Map();
-  for (const e of [...Object.values(land.names || {}), land.buddy]) for (const by of e ? [e.by, e.alt?.by] : []) if (by) out.set(by, (out.get(by) || 0) + 1);
+  for (const e of [...Object.entries(land.names || {}).filter(([k]) => LAND[k]).map(([, v]) => v), land.buddy]) for (const by of e ? [e.by, e.alt?.by] : []) if (by) out.set(by, (out.get(by) || 0) + 1);
   return out;
 }
 
