@@ -49,7 +49,7 @@ const c16aValley = {
   parts: [
     { i: 'brass', v: 0.15, role: 'lead', minIntensity: 0, pan: -0.26 }, // 熱い（左）
     { i: 'bass', v: 0.14, role: 'bass', minIntensity: 0 },
-    { i: 'bell', v: 0.2, role: 'harmony', minIntensity: 0, pan: 0.3 }, // 冷たい（右）
+    { i: 'bell', v: 0.225, role: 'harmony', minIntensity: 0, pan: 0.3 }, // 冷たい（右）
     { i: 'wood_flute', v: 0.19, role: 'harmony', minIntensity: 0, pan: -0.06 },
     { i: 'marimba', v: 0.085, role: 'harmony', minIntensity: 0, pan: 0.12 },
     { i: 'choir', v: 0.075, role: 'harmony', minIntensity: 0, pan: 0 },
@@ -89,8 +89,8 @@ const c16aCave = {
   parts: [
     { i: 'wood_flute', v: 0.17, role: 'lead', minIntensity: 0 },
     { i: 'bass', v: 0.15, role: 'bass', minIntensity: 0 },
-    { i: 'bell', v: 0.12, role: 'harmony', minIntensity: 0, pan: 0.36 }, // しずくが 高い 所から
-    { i: 'marimba', v: 0.11, role: 'harmony', minIntensity: 0, pan: -0.3 }, // 湯だまりへ ぽこん
+    { i: 'bell', v: 0.175, role: 'harmony', minIntensity: 0, pan: 0.36 }, // しずくが 高い 所から
+    { i: 'marimba', v: 0.16, role: 'harmony', minIntensity: 0, pan: -0.3 }, // 湯だまりへ ぽこん
     { i: 'choir', v: 0.095, role: 'harmony', minIntensity: 0.9, pan: 0 },
     { drums: true, v: 0.34, minIntensity: 0.9 },
   ],
@@ -138,7 +138,7 @@ const c16aNobose = {
     { i: 'marimba', v: 0.08, role: 'harmony', minIntensity: 0, pan: 0.24 },
     { i: 'choir', v: 0.08, role: 'harmony', minIntensity: 0, pan: -0.12 },
     { drums: true, v: 0.36, minIntensity: 0 },
-    { drums: true, v: 0.4, minIntensity: 0 },
+    { drums: true, v: 0.34, minIntensity: 0 },
   ],
   sections: {
     A: nobSec(NB.A, { brass: NOB_A, last: ROLL }),
