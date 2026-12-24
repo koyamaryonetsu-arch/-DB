@@ -86,6 +86,7 @@ test('ヒエモエ: 赤 → 冷たく（need 回）→ 青に かわる → 熱�
   assert.deepEqual(firsts, ['red', 'blue', 'red', 'blue']);
   // 氷・炎の 技でも 落ち着く。1つの 行動で 1回
   until(b); assert.equal(hueNow(b), 'red'); const ev = ev0(); c16dDamage(b, b.allies[0], g, 10, { element: 'ice' }, ev); c16dDamage(b, b.allies[0], g, 10, { element: 'ice' }, ev); assert.ok(ev.c16dCalm.how === 'elem' && b.c16d.held === 1);
+  for (const hue of ['red', 'blue']) for (const [id, i] of [[SNOW, 0], [STONE, 3]]) { const q = battle(), a = q.allies[i]; q.c16d.hue = hue; a.status.blind = 9; const hp = body16d(q).hp, e = ev0(); c16dEffect(q, a, ABILITIES[id], ABILITIES[id].effect, e); assert.ok(body16d(q).hp === hp && !e.results.length && !/ミス|ダメージ/.test(lines(e)) && (e.c16dCalm || e.c16dWrong), '効き目の 文だけ'); }
   const n = battle(); use(n, SNOW, n.allies[0]); assert.ok(n.allies[0].defending && !n.c16d.held, '色が ない 時は ただの 防御');
 });
 

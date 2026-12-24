@@ -88,6 +88,7 @@ test('ドロドン: 黒い 所は かたい → 赤い 所を たたく（命令
   assert.ok(hard[1] > hard[0] && hard[2] > hard[1] && hard[3] === hard[2]);
   const soon = ev0(), c = body16bc(b); b.c16bc.acts = 0; c.telegraph = null; c16bcTurnStart(b, c, soon, false); assert.ok(soon.atbAfter > 0, '軽く なると 早い');
   let dash = 0; for (let i = 0; i < 24; i++) { b.c16bc.acts = 0; if (turn(b) === DASH) dash++; } assert.ok(dash >= 4);
+  const w = battle('dorodon'); until(w, RED); w.allies[3].status.blind = 9; const wh = body16bc(w).hp, we = use(w, TAP, w.allies[3]); assert.ok(we.c16bTap.left === 3 && body16bc(w).hp === wh && !we.results.length && !/ミス|ダメージ/.test(lines(we)), '岩が われる 文だけ');
   const q = battle('dorodon'); use(q, TAP, q.allies[0]); assert.ok(q.allies[0].defending && !q.c16bc.held, '赤い 所が ない 時は ただの 防御');
 });
 

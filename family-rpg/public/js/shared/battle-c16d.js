@@ -151,7 +151,6 @@ function hueOut(b, c, ev, st, cf, a) {
   ev.atbAfter = -cf.hue.wait;
   ev.upd.push(c);
 }
-export const throwMin = (c) => Math.round(20 + Math.max(c.mag || 0, c.healPow || 0) * 0.12 + (c.atk || 0) * 0.08);
 function toss(b, c, ev, st, cf, a) {
   void cf;
   const snow = a?.name === ABILITIES[SNOW].name, what = snow ? '雪玉' : '焼き石';
@@ -160,10 +159,8 @@ function toss(b, c, ev, st, cf, a) {
   selfFx(c, ev, 'ally', [g]);
   ev.lines.push(`それっ！${c.name}は、${what}を、${g.name}に投げた！`);
   hide(ev, '_c16dThrow', true);
-  // 大きな 物を 投げるので、かならず 当たる。力の 弱い 人でも、ちゃんと 数が 出る（「ミス！」と「落ち着いた」が いっしょに 出ない）
-  const el = snow ? 'ice' : 'fire', r = b.calcPhys(c, g, { mult: 0.8, acc: 9 }, 1, el);
-  b.damage(c, g, Math.max(r.miss ? 0 : r.dmg, throwMin(c)), ev, { crit: !r.miss && r.crit, element: el, phys: true });
-  if (!ev._c16dOnce && !st.won && st.hue) react(b, c, ev, el);
+  // ダメージは なし（「ミス！」や 小さい 数字が 出ると、うまく いったのに しっぱいに 見える）。効き目の 文だけ。目かくしでも かならず 当たる
+  react(b, c, ev, snow ? 'ice' : 'fire');
   ev.upd.push(c);
 }
 function burst(b, c, ev, st, cf) {

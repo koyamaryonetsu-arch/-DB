@@ -167,10 +167,10 @@ function tapCmd(b, c, ev, st) {
   if (!redNow(b)) { selfFx(c, ev, 'ally'); c.defending = true; ev.lines.push(`かんっ！黒い所は、かたい。${c.name}は、手がしびれたので、身を守った。`); ev.upd.push(c); return; }
   const g = body16bc(b);
   selfFx(c, ev, 'ally', [g]);
-  hide(ev, '_c16bN', 2);
   ev.lines.push(`${c.name}は、赤くてやわらかい岩を、ねらってたたいた！`);
-  b.physHit(c, g, { mult: 0.95, acc: 9 }, ev, 'phys');
-  if (!ev._c16bOnce && !st.won && st.red) { hide(ev, '_c16bOnce', true); tap(b, c, ev, 2); } // 目かくしで 外れても、岩は われる
+  // ダメージは なし（「ミス！」や 小さい 数字が 出ると、うまく いったのに しっぱいに 見える）。岩が われる 文だけ。目かくしでも かならず 当たる
+  hide(ev, '_c16bOnce', true);
+  tap(b, c, ev, 2);
   ev.upd.push(c);
 }
 function thud(b, c, ev, st, cf) {
