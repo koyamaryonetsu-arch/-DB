@@ -66,11 +66,19 @@ const cface = (X, Y, y) => {
   const u = X & 31, n = wide(X, Y, 8, 1763); if (u === 0) return '#3c4a3c'; if (u === 1) return '#90a088'; if (y === 11) return '#ece4c0'; if (y === 12) return '#c0b48c'; if (y === 13) return '#4a5846'; if ((u === 4 || u === 27) && y === 9) return '#b4c0a4'; if ((u === 5 || u === 28) && y === 10) return '#46543f';
   if (n > 0.7) return '#a0725a'; return y > 13 ? '#4e5e4c' : n > 0.5 ? '#74866c' : '#687a62';
 };
-const ctop = (X, Y) => { const n = wide(X, Y, 16, 1765); return mix(mossPx(X, Y), '#4c6c48', n > 0.6 ? 0.24 : 0.38); };
+// 上の 面（歩けない 所・地図の 外）: 歩ける 所より ずっと くらい、厚い こけ。めくれた 所に 鉄の 板の つぎ目と びょう、太い 管が のぞく
+const DM = ['#2c4636', '#34523e', '#3e6048'], pipeY = (X) => 47 + Math.round(Math.sin(X * Math.PI / 32) * 2);
+const dmoss = (X, Y) => { const n = wide(X, Y, 16, 1765) * 0.6 + wide(X, Y, 8, 1766) * 0.4, k = n > 0.6 ? 2 : n < 0.4 ? 0 : 1, A = mod(X >> 2, 16), B = mod(Y >> 2, 16), h = H(A, B, 1767), x = X & 3, y = Y & 3; return h > 0.62 && y === 0 && (x === 1 || x === 2) ? ['#3c5e46', '#4a7050', '#58825a'][k] : h > 0.62 && y === 2 ? ['#243a2e', '#2a4434', '#32503c'][k] : DM[k]; };
+const ctop = (X, Y, few = 0) => { // few … 板の のぞかない 所（同じ もようが ならばない ように）
+  const x = mod(X, 64), y = mod(Y, 64), w = (wide(X, Y, 8, 1768) - 0.5) * 9;
+  if (few < 2) { const d = y - pipeY(x), u = Math.abs(x - 40) + w; if (d >= -4 && d <= 4 && u < 19) { const c = ['#1a2620', '#6c7c6c', '#94a48c', '#7c8c78', '#66766a', '#52625a', '#44534c', '#36443e', '#18221e'][d + 4], r = mod(x, 16); return r === 6 ? '#26322c' : r === 7 || r === 5 ? mix(c, '#a4b094', 0.45) : c; } } // 太い 管（つぎ目の わ）
+  if (!few) { const u = Math.max(Math.abs(x - 14), Math.abs(y - 15) * 1.1) + w; if (u < 11) { if (u > 9.4) return '#1c2a24'; const n = wide(X, Y, 8, 1769); if (x === 14 || y === 17) return '#26302c'; if (x === 15 || y === 18) return '#6c786a'; for (const a of [9, 19]) for (const b of [11, 22]) { if (x === a && y === b) return '#98a48e'; if (x === a + 1 && y === b + 1) return '#26302c'; } return n > 0.6 ? '#6a5044' : n < 0.36 ? '#465248' : '#505c50'; } } // めくれて 見える 鉄の 板
+  return dmoss(X, Y);
+};
 // 部屋の かべ: あたたかい 明かりの あたる 板。よこの すじと びょう
 const wface = (X, Y, y) => { const u = X & 31, n = wide(X, Y, 8, 1771); if (y < 2) return y ? '#a88a60' : '#ecd09c'; if (u === 0) return '#5a4030'; if (u === 1) return '#c49c6c'; if (y === 8) return '#6c4e38'; if (y === 9) return '#c8a070'; if ((u === 5 || u === 26) && (y === 4 || y === 12)) return '#e4c08c'; if ((u === 6 || u === 27) && (y === 5 || y === 13)) return '#5e4432'; return y > 13 ? '#5c4434' : n > 0.62 ? '#a27c56' : n < 0.34 ? '#7e5e44' : '#906e4e'; };
 const wtop = (X, Y) => { const n = wide(X, Y, 8, 1773); return n > 0.62 ? '#5a4a3c' : n < 0.32 ? '#443830' : '#4e4036'; };
-const cliff = wallOf(cface, ctop, ['#c8e494', '#587c40', '#2c3830']), wall = wallOf(wface, wtop, ['#ecd09c', '#7c6044', '#2c221c']);
+const cliffs = [0, 1, 2].map((q) => wallOf(cface, (X, Y) => ctop(X, Y, q), ['#c8e494', '#587c40', '#1c2820'])), cliff = (p, v, f, m) => cliffs[Math.min(2, v >> 4)](p, v & 15, f, m), wall = wallOf(wface, wtop, ['#ecd09c', '#7c6044', '#2c221c']);
 // 部屋の 床: 橙の 明かりの 色の 大きな 板
 const roomPx = (X, Y) => { const r = Y >> 4, u = mod(X + (r & 1) * 16, 32), y = Y & 15, n = wide(X, Y, 16, 1781) * 0.6 + wide(X, Y, 8, 1783) * 0.4; if (u === 0 || y === 0) return '#8a6444'; if (u === 1 || y === 1) return '#e4bc88'; if ((u === 4 || u === 28) && (y === 4 || y === 12)) return '#ecc894'; if ((u === 5 || u === 29) && (y === 5 || y === 13)) return '#8c6648'; return n > 0.62 ? '#cea070' : n < 0.36 ? '#b08258' : '#c09264'; };
 const rugPx = (X, Y) => mix(mossPx(X, Y), '#e0a85c', 0.16), room = over(roomPx, rugPx, ['#b8cc74', 0.1, '#7c5a3c', 0.14]), rug = all(rugPx);
@@ -88,7 +96,7 @@ export const C17A_PAINTERS = Object.fromEntries([...Object.entries(S16), ...Obje
 const W = of('CLIFF', 'WALL'), SOIL = of('GROUND', 'LEAVES', 'PLATE'), WILD = of('GROUND', 'LEAVES', 'PLATE', 'MOSS', 'CLIFF'), IDS = new Set(Object.keys(G16).map(t));
 function look(k, at, x, y) {
   const p = ((y & 3) << 2) | (x & 3);
-  if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; return [p, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
+  if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; const z = k === t('CLIFF') ? Math.floor(H((x >> 2) & 15, (y >> 2) & 15, 1770) * 3) << 4 : 0; return [p | z, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
   if (SOIL.has(k)) return [p, near(at, x, y, (q) => q === t('MOSS'))]; if (k === t('ROOM')) return [p, near(at, x, y, (q) => q === t('RUG'))]; if (k === t('MOSS') || k === t('RUG') || !IDS.has(k)) return [p, 0];
   let m = 0, g = 0.5; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const q = at(x + i, y + j); if (q === t('MOSS')) m++; else if (WILD.has(q)) g++; }
   return [p | (m > g ? 16 : 0), near(at, x, y, k === t('WATER') ? (q) => q !== -1 && q !== k : (q) => WILD.has(q))];
@@ -99,4 +107,4 @@ C15A_EXT.under.push([of('GROUND', 'LEAVES', 'PLATE', 'CLIFF'), t('GROUND')], [of
 for (const k of Object.keys(S16)) C15A_STAND.add(t(k)); C15A_MOVE.add(t('WATER')); for (const k of W) C16A_WALLS.add(k);
 
 const HI = { [t('CLIFF')]: 1.8, [t('WALL')]: 2.2 };
-export function c17aBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 3, TOP], side: ['t', id, v & 3, SIDE], south: ['t', id, v & 3, SIDE] } : null; }
+export function c17aBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 63, TOP], side: ['t', id, v & 3, SIDE], south: ['t', id, v & 3, SIDE] } : null; }

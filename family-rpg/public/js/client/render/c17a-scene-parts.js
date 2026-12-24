@@ -30,8 +30,10 @@ const hang = (K, T, s, back) => { // 葉を つる。back … うしろ（くら
     leaf(K, X, Y, (back ? 0.86 : 0.84) + j * 0.24, u * -0.36 + (R(q, 42 + s + back) - 0.5) * 0.3, back ? LBACK : R(q, 43 + s) > 0.82 ? LGOLD : LEAF, (R(q, 44 + s) - 0.5) * 0.3);
   } }
 };
-// 幹: 鉄の 板を 巻いた 太い つつ。ふしの 帯・びょう。はがれた 所は なく、丸い
-const bands = (K, id, l) => { for (const [x, y, w] of l) { K.crease([[x - w, y - 0.6], [x, y + 1], [x + w, y - 0.6]], 1.1, -0.3, [id]); for (const d of [-0.5, 0.1]) K.dot(x + w * d, y - 2.4, 0.8, 0.8, '#ffe4b8'); } };
+// 幹: 鉄の 板を 巻いた 太い つつ。わの つぎ目（くらい 線の 下に 明るい へり）と、大きな びょうの れつ・たての つぎ目が 段ちがい
+const bands = (K, id, l) => { l.forEach(([x, y, w], i) => {
+  K.crease([[x - w, y - 0.8], [x, y + 1], [x + w, y - 0.8]], 0.9, -0.62, [id]); K.crease([[x - w, y + 1], [x, y + 2.8], [x + w, y + 1]], 0.8, 0.3, [id]); const n = l[i + 1]; if (n) { const d = i % 2 ? -0.34 : 0.3; K.crease([[x + w * d, y - 0.6], [n[0] + n[2] * d, n[1] + 2]], 0.7, -0.5, [id]); }
+  for (const d of w > 8 ? [-0.7, -0.36, 0, 0.36, 0.7] : [-0.56, 0, 0.56]) { const u = x + w * d, v = y - 2.8 + (1 - Math.abs(d)) * 1.2; K.dot(u + 0.5, v + 0.6, 1.2, 1.2, '#5c3230'); K.dot(u, v, 1, 1, d > 0.3 ? '#e8b890' : '#ffecc8'); } }); };
 const itrunk = (s) => (cv) => {
   const K = kOf(cv), T = TREES[s]; hang(K, T, s * 3, 1);
   for (const a of T.arms) { K.tube(a, [3.4, 2.6, 2, 1.1], RUST, { bias: -0.06 }); }
@@ -62,8 +64,47 @@ const igate = (on) => (cv) => {
   cushion(K, [[-20, -33, 7], [-9, -40, 8], [3, -42, 8], [15, -37, 7]]); for (const [x, h] of [[-22, 9], [-14, 6], [9, 6], [21, 8]]) K.poly([[x - 2.4, -34], [x + 2.4, -34], [x + 1, -34 + h], [x - 0.6, -34 + h * 0.9]], MOSS, { ol: 'soft', cast: false }, 3); if (!on) tuft(K, 0, 3, 5);
 };
 
+// ═════ 明かりの 部屋 ═════
+const WARM = so(['#7c5434', '#a07048', '#c49464', '#e4bc88', '#fce4b4', '#fffae0'], '#4c3224'), HOT = so(['#a0503c', '#c87450', '#ec9c64', '#ffc488', '#ffe8b8', '#fffce8'], '#64302c'), AMBER = so(['#d87c34', '#f09c44', '#ffc05c', '#ffdc8c', '#fff4c8', '#ffffff'], '#7c4828');
+// 線の ある かべ（1マスずつ、5まいで 1つづき）: 短い 線が びっしり。さいごの 1つだけ 丸
+const ilines = (n) => (cv) => {
+  const K = kOf(cv); K.poly([[-8.4, -1], [-8.4, -32], [8.4, -32], [8.4, -1]], WARM, { ol: 'none', cast: false, bias: -0.1, n: 'flat' }, 0); K.ink([[-8.4, -32], [8.4, -32]], 3, '#fff0c4', 0); K.ink([[-8.4, -1.4], [8.4, -1.4]], 3, '#7c5434', 0);
+  for (let r = 0; r < 5; r++) for (let i = 0; i < 6; i++) { const end = n === 4 && r === 4, x = -6.8 + i * 2.7, y = -28.6 + r * 5.6, j = R(i + n * 6, 60 + r); if (end && i > 2) continue; K.ink([[x + (j - 0.5) * 0.5, y], [x + (R(i, 61 + r + n) - 0.5) * 0.7, y + 3.2 + j * 0.7]], 3, r < 2 && n < 2 ? '#8c6444' : '#64402c', 0); }
+  if (n === 4) { const l = Array.from({ length: 13 }, (_, i) => [3.4 + Math.cos(i / 12 * TAU) * 2.3, -4.6 + Math.sin(i / 12 * TAU) * 2]); K.ink(l, 4, '#64402c', 0); K.glow(3.4, -4.6, 5, 4.4, '#ffe0a0', 0.5); }
+};
+// 温かい 石: 中から ぼんやり 赤い。上は 平らで、手を おける
+const istone = (s) => (cv) => { const K = kOf(cv); K.glow(0, -6, 17, 13, '#ff9450', 0.34); const id = K.poly(s ? [[-10, 1], [-11, -6], [-6, -11], [4, -11.6], [10, -7], [10, 0], [4, 2.8], [-5, 2.8]] : [[-9, 1], [-11, -5], [-7, -12], [2, -13], [9, -9], [11, -2], [6, 2.8], [-4, 2.8]], HOT, {}, 4); K.glow(-1, -5, 7, 5.4, '#ffdc98', 0.5); K.crease([[-7, -1], [-1, 0.6], [5, -0.6]], 0.9, -0.24, [id]); cushion(K, [[s ? 8 : -9, 2, 4], [s ? -7 : 7, 2.8, 3.4]]); };
+// こけの かご: 細い 鉄の 帯を あんだ かご。中は ふわふわの こけ（まん中が 丸く へこむ）
+function ibasket(cv) {
+  const K = kOf(cv); cushion(K, [[-10, -11, 6], [10, -11, 6], [-4, -14, 7], [5, -14, 7]]); K.ball(0, -11, 7, 3.4, so(['#3c6438', '#4c7c44', '#689c4c', '#8cbc5c', '#a8cc70', '#c8e494'], '#30543c'), { cast: false, ol: 'none' });
+  const id = K.poly([[-15, -10], [15, -10], [12, 1], [6, 3], [-6, 3], [-12, 1]], WARM, { bias: -0.14 }, 3); for (const y of [-6.6, -2.6]) K.crease([[-15, y], [0, y + 1.6], [15, y]], 0.8, -0.34, [id]); for (let i = -4; i <= 4; i++) K.crease([[i * 3.3, -9], [i * 2.8, 2]], 0.7, i % 2 ? -0.2 : 0.26, [id]); K.tube([[-15.6, -10], [0, -7.4], [15.6, -10]], [2, 2.2, 2], WARM); cushion(K, [[-9, -9.4, 5], [0, -8.2, 5.4], [9, -9.4, 5]]);
+}
+// だいだい色の 灯り: 鉄の 茎の 先に、葉の かさ。下に まるい 灯り
+function olamp(cv) {
+  const K = kOf(cv); K.glow(3, -25, 24, 23, '#ff9c44', 0.42); K.glow(3, -25, 13, 13, '#ffd488', 0.5); K.poly([[-9, 2], [-7, -3], [7, -3], [9, 2], [0, 4]], PLATE, {}, 3); K.tube([[-1, -1], [-4, -16], [-3, -31], [3, -36]], [2.6, 2, 1.8, 1.6], RUST);
+  K.ball(3, -24, 7, 7.6, AMBER, { sph: [1, -27, 9, 10] }); K.glow(3, -24, 6, 6.4, '#fffbe0', 0.6); const id = K.poly([[-10, -30], [-5, -37], [3, -40], [12, -36], [16, -29], [3, -32]], LEAF, {}, 3); K.crease([[3, -40], [3, -32]], 0.9, -0.36, [id]); cushion(K, [[-6, 2.4, 4], [5, 3, 4.4]]);
+}
+// 奥の 戸: まるい 戸。まん中の 札に 字の ならび（調べると「1から 1024」）
+function iback(cv) {
+  const K = kOf(cv), Y = -18; K.poly([[-24, 2], [-25, -20], [-18, -35], [0, -41], [18, -35], [25, -20], [24, 2]], PLATE, { bias: -0.24 }, 4); K.poly(ring(18, Y), WARM, { bias: -0.3 }, 0); const id = K.poly(ring(16, Y), CREAM, { cast: false, bias: -0.16 }, 0); K.crease([[0, Y - 16], [0, Y + 16]], 1, -0.4, [id]);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + 0.39; K.dot(Math.cos(a) * 13.6, Y + Math.sin(a) * 13.6, 1.1, 1.1, '#9c8c68'); } const p = K.poly([[-10, Y - 4.4], [10, Y - 4.4], [10, Y + 4.4], [-10, Y + 4.4]], WARM, { bias: 0.1 }, 0); for (const [x, w] of [[-7.6, 1], [-2.6, 3], [3.4, 5]]) for (let i = 0; i < w; i++) K.crease([[x + i * 1.5, Y - 2.4], [x + i * 1.5, Y + 2.2]], 0.8, -0.6, [p]); cushion(K, [[-19, 3, 5], [18, 3.4, 5.4], [-15, -36, 5], [-7, -39, 5.4]]);
+}
+// 開いた 大とびら（第2章の 銀色の まるい とびら gdoor と おなじ わく・おなじ 大きさ）: 半分ずつ 左右に すべって、間から 緑の 光
+const SILV = so(['#8c94b4', '#a8b0cc', '#c4cce0', '#dce4f0', '#f4f8ff', '#ffffff'], '#4c5478'), GREY = so(['#30345c', '#444a78', '#606894', '#848cb4', '#b4bcd8', '#e8ecfc'], '#1a1c3c'), MINT = so(['#28788c', '#3c9c98', '#60ccac', '#9cf4c8', '#e0ffe8', '#ffffff'], '#184860');
+const halfDisc = (r, y, d, x0) => Array.from({ length: 15 }, (_, i) => { const a = -Math.PI / 2 + i / 14 * Math.PI; return [x0 + d * Math.cos(a) * r, y + Math.sin(a) * r]; });
+function gdooron(cv) {
+  const K = kOf(cv), Y = -30; K.glow(0, Y, 60, 44, '#f0ffd0', 0.26);
+  K.poly([[-38, 3], [-41, -14], [-38, -36], [-29, -54], [-14, -66], [4, -68], [21, -62], [35, -47], [41, -26], [38, 3], [18, 5], [-18, 5]], GREY, { bias: -0.16 }, 0); K.poly(ring(31, Y, 30), SILV, { bias: -0.3 }, 0);
+  const id = K.poly(ring(28.4, Y, 30), so(['#28483c', '#38604c', '#4c7c5c', '#6c9c70', '#94bc88', '#c0dca4'], '#1c342c'), { cast: false, bias: -0.1, n: 'flat' }, 0); // 中: 森の けしき。遠い 木の かげと、上からの 光
+  for (const [x, h, w] of [[-17, 34, 2.4], [-8, 40, 2], [9, 42, 2.2], [18, 36, 2.6]]) { clip(K, id, [[x - w, 0], [x - w * 0.7, -h - 8], [x + w * 0.7, -h - 8], [x + w, 0]], RUST, { bias: -0.3 }, 0); K.part({ cast: false, clip: id }); K.cv.ell(x, -h - 8, 9, 5, LBACK, { bulge: 0.5 }); }
+  clip(K, id, [[-30, 3], [-30, -9], [0, -14], [30, -9], [30, 3]], MOSS, { bias: -0.06 }, 3); clip(K, id, [[-7, 3], [-3.4, -13], [3.4, -13], [7, 3]], CREAM, { bias: -0.06 }, 0);
+  K.glow(0, Y - 4, 19, 27, '#f8ffd0', 0.5); K.glow(0, -15, 10, 13, '#fffff0', 0.5);
+  for (const d of [-1, 1]) { const p = K.poly(halfDisc(28.4, Y, d, d * 24), SILV, { bias: d < 0 ? 0.04 : -0.14 }, 0); K.crease([[d * 24.8, Y - 27], [d * 24.8, Y + 27]], 1, 0.3, [p]); K.crease(halfDisc(24.6, Y, d, d * 25).slice(1, -1), 0.9, -0.3, [p]); K.glow(d * 36, -40, 8, 5, '#ffffff', 0.3); }
+  K.part({ cast: true }); for (const [x, y, r] of [[-30, -56, 6], [-20, -63, 8], [-8, -68, 8], [27, -59, 6]]) K.cv.ell(x, y, r, r * 0.55, MINT, { bulge: 0.8 }); K.poly([[-26, 5], [-24, -2], [24, -2], [26, 5], [0, 7]], SILV, { bias: -0.1 }, 0);
+}
+
 const S = (w, h, paint, o = {}) => ({ w, h: h + 6, x: w / 2, y: h - 6, paint, c: 1, ...o }), set = (n, k, w, h, fn, o) => Object.fromEntries(Array.from({ length: k }, (_, f) => [`${n}${f}`, S(w, h, fn(f), o)]));
 export const SCENE_PARTS_17A = {
   ...set('itrunk', 3, 82, 92, itrunk), ...set('ileaf', 3, 88, 92, ileaf, { sway: 0.16, glint: 1 }), ibig: S(94, 92, ibig), ibigleaf: S(94, 92, (cv) => hang(kOf(cv), BIG, 31, 0), { sway: 0.16, glint: 1 }),
-  ...set('irock', 2, 38, 32, irock), iword17: S(46, 46, iword), imoss: S(46, 32, imoss), igate: S(60, 56, igate(0)), igateon: S(72, 58, igate(1)),
+  ...set('irock', 2, 38, 32, irock), iword17: S(46, 46, iword), imoss: S(46, 32, imoss), ...set('ilines', 5, 17, 34, ilines), ...set('istone', 2, 36, 26, istone), ibasket: S(38, 30, ibasket), olamp: S(56, 54, olamp), iback: S(62, 50, iback), gdooron: S(128, 84, gdooron), igate: S(60, 56, igate(0)), igateon: S(72, 58, igate(1)),
 };

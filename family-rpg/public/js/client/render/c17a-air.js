@@ -21,10 +21,16 @@ function art(tint) {
 }
 const LISTS = new WeakMap(), TREE = new Set([T.C17A_TREE, T.C17A_TRUNK]);
 function trees(m) { let l = LISTS.get(m); if (!l) { l = []; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (TREE.has(m.tiles[y * m.w + x])) l.push({ x: x + 0.5, y: y + 0.86 }); LISTS.set(m, l); } return l; }
+const LIT = new WeakMap(), GL = { [T.C17A_LAMP]: [3.8, 0.8], [T.C17A_STONE]: [1.9, 0.4], [T.C17A_LINES]: [1.6, 0.16] };
+function lights(m) { let l = LIT.get(m); if (!l) { l = []; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const g = GL[m.tiles[y * m.w + x]]; if (g) l.push({ x: x + 0.5, y: y + 0.9, r: g[0], a: g[1] }); } LIT.set(m, l); } return l; }
 export function drawAir17(f, ctx, P, flat) {
   const o = f.map?.air17; if (!o) return;
   const A = art(o.tint || '255,240,190'), Q = f.skyFx?.quality ?? 1, t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha, ring = ringNow(f);
   ctx.imageSmoothingEnabled = true;
+  // 部屋: うすい 橙の かげ → 灯りと 温かい 石の まわりが 明るい → 天井の 穴の 光
+  if (o.shade) { ctx.fillStyle = `rgba(${o.shade})`; ctx.fillRect(0, 0, vw, vh); }
+  if (o.lamps) { const G = art('255,176,84').pool; for (const q of lights(f.map)) { const p = P(q.x, q.y), z = q.r * p.k; if (p.x + z < 0 || p.x - z > vw || p.y + z < 0 || p.y - z > vh) continue; ctx.globalAlpha = q.a * (0.92 + 0.08 * Math.sin(t / 700 + q.x * 2)); ctx.drawImage(G, p.x - z, p.y - z * 0.5, z * 2, z); } ctx.globalAlpha = op; }
+  if (o.spots) { const G = art('255,246,206'); for (const q of o.spots) { const p = P(q.x + 0.5, q.y + 0.6), k = p.k / 16; if (p.x < -60 * k || p.x > vw + 60 * k || p.y < 0 || p.y > vh + 200 * k) continue; ctx.globalAlpha = 0.5 + 0.05 * Math.sin(t / 2100); ctx.drawImage(G.beam, p.x - 24 * k, p.y - 118 * k, 78 * k, 124 * k); ctx.drawImage(G.pool, p.x - 27 * k, p.y - 13 * k, 54 * k, 26 * k); } ctx.globalAlpha = op; }
   // 森が 鳴る 間: 少し くらく して、木ごとに 金色の にじみ（画面の 中の 木だけ。多くて 24）
   const dim = ringDim(ring.t); if (dim > 0.004) { ctx.fillStyle = `rgba(22,34,58,${dim.toFixed(3)})`; ctx.fillRect(0, 0, vw, vh); }
   if (ring.t >= 0) {

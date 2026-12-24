@@ -59,7 +59,7 @@ function buildIron() {
   return m;
 }
 function buildRoom() {
-  const P = ROOM_POS17A, m = base(C17A_MAP.room, C17A_ROOM_NAME, ROOM_ROWS17A, LEG, SAFE, { ...look, ground: TE.ROOM, outside: 'c17room', bg2d: '#2c2018', bgm: C17A_TRACKS.room, air17: { motes: 1, tint: '255,196,120' } });
+  const P = ROOM_POS17A, m = base(C17A_MAP.room, C17A_ROOM_NAME, ROOM_ROWS17A, LEG, SAFE, { ...look, ground: TE.ROOM, outside: 'c17room', bg2d: '#2c2018', bgm: C17A_TRACKS.room, air17: { motes: 1, tint: '255,196,120', shade: '58,26,10,0.14', spots: [ROOM_POS17A.hole], lamps: 1 } });
   for (const d of P.south) warp(m, d, C17A_MAP.iron, IRON_POS17A.doorIn, 'down');
   chests(m, ROOM_CHESTS17A, C17A_CHEST_IDS.slice(4), C17A_CHESTS);
   trig(m, 'c17a_work_event', P.scene, after(C17A.pika, [C17A_MARK.told, C17A.act1]));
