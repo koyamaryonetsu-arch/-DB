@@ -28,6 +28,9 @@ export function monState(c) {
   // 第5部 第1章 第1幕: 大ガニ「c15a_twin~up」（はさみを ふり上げる）・「~dizzy」（twin2 も）・大ヤドカリ「c15a_hermit~mirror」・「~naked」・「~tight」（かがみの貝の 時に きゅうくつなら「~mirror」で 代わり）
   const s15 = c.alive && c.c15aKind && state15a(c);
   if (s15) { const sp = `${c.species}~${s15 === 'tight' && c.shell15 === 'mirror' ? 'mirror' : s15}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  // 第5部 第1章 第2幕: オオツバサ「c15b_wing~dive」・「~tired」・ドスン「c15b_dosun~ball」・「~dizzy」・「~sleep」
+  const s15b = c.c15bKind === 'wing' ? (c.up15b ? 'dive' : c.rest15b || c.down15b ? 'tired' : '') : c.c15bKind ? (c.down15b ? 'sleep' : c.ball15b ? 'ball' : c.rest15b ? 'dizzy' : '') : '';
+  if (s15b) { const sp = `${c.species}~${s15b}`; if (fineOf(sp)) return { sp, k: 1 }; }
   if (c.giga && fineOf(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }
@@ -35,7 +38,7 @@ export function monState(c) {
 export const monNames = (list) => list.filter((c) => !c.mirror && !(c.person && c.look)).map((c) => monState(c)?.sp || battleArt(c.species));
 const NEXT_14B = { goose: ['c14b_goose~shake', 'c14b_egg', 'c14b_egg~crack', 'c14b_gosling'], giant: ['nabe', 'saji', 'mame', 'sara'].map((k) => `c14b_giant~${k}`) };
 // とちゅうで 出る 物（水のろう・おこった うつぼ）: 1まい目だけ 先に
-export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : c.c14aKind === 'piper' ? ['march', 'lull', 'dance'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14bKind ? NEXT_14B[c.c14bKind].filter((sp) => fineOf(sp)) : c.c14cKind ? [`${c.species}~weak`].filter((sp) => fineOf(sp)) : c.c15aKind ? (c.c15aKind === 'twin' ? ['up', 'dizzy'] : ['mirror', 'naked', 'tight']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : [])))];
+export const monNext = (list) => [...new Set(list.flatMap((c) => (/^(morgana|phantom_morgana)/.test(c.species) ? ['water_prison'] : /^c12b_n?y?ururi$/.test(c.species) ? [`${c.species}_mad`] : c.c14aKind === 'piper' ? ['march', 'lull', 'dance'].map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14bKind ? NEXT_14B[c.c14bKind].filter((sp) => fineOf(sp)) : c.c15bKind ? (c.c15bKind === 'wing' ? ['dive', 'tired'] : ['ball', 'dizzy', 'sleep']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : c.c14cKind ? [`${c.species}~weak`].filter((sp) => fineOf(sp)) : c.c15aKind ? (c.c15aKind === 'twin' ? ['up', 'dizzy'] : ['mirror', 'naked', 'tight']).map((k) => `${c.species}~${k}`).filter((sp) => fineOf(sp)) : [])))];
 
 // 人（look・職業・見た目装備）の こまかい 絵（正面）。魔物の 仲間は こまかい 魔物の 絵。出せない 時は これまでの 絵
 const OLD_RES = 10, SHOW = 4;

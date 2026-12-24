@@ -18,6 +18,7 @@ const parse = (t) => new Map(t.trim().split('\n').filter((l) => l && l[0] !== '/
 export const MARKS = parse(`
 // ── 剣・刀 ──
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
+c15bs_sword o=sougen form=blade ax=-5 ay=5 hold=0.62
 masamune sky spark | r88_kikuichi pur flower | r88_zansen gry bolt b=0 | r88_hyoma aqu flake | r88_iy_bakusaiga grn dragon | r88_yh_hiei blk eye b=0 | r88_yh_makoku red moon | r88_km_tsuba red flame b=#4a4456
 r88_km_kasumi aqu cloud | r88_km_kaminari yel bolt | r88_km_hajimari red sun b=#6a2a34 | r88_op_wado wht - | r88_op_kitetsu red skull b=#f0a8a8 | r88_op_shusui rose - b=#4a3a50 | r88_op_enma pur flame | r88_op_amenohabakiri sky feather
 r88_ks_gatotsu nav claw b=0 | r88_ks_kikuichi gol flower b=0 | r88_ks_fuyutsuki sky moon | r88_dr_denko yel bolt | r88_ab_meito red leaf b=0 | j5_rurouni org heart b=0 | j5_samurai blk swirl b=0 | j5_kisatsu blu wave
@@ -44,6 +45,7 @@ r88_milina pink heart b=0 | pz_seven_sword red clover b=0 | r88_dq_dragonkiller 
 j5_hatarakikata yel clock b=0 | j5_magic_swordsman red skull b=0 | j5_sun_hokage red leaf b=0 | j5_super_hero yel bolt
 // ── オノ ──
 c15as_axe o=kaigan form=dome c=#d0c0a4 b=#e8543c ax=-5 ay=5 hold=0.6
+c15bs_axe o=sougen form=kuwa ax=-5 ay=5 hold=0.6
 p6_kodai_axe brn leaf b=0 | p6_beetle_axe pur gear | p6t_bell_axe yel lamp b=0 | c7t_whirl_axe blu swirl | c7s_island_axe san wheel b=#e8d0a0 | c7r_anchor_axe nav anchor b=0 | c7i_snow_axe sky flake | c8ct_iron_axe blk gear b=#6a6678
 c9bt_mole_axe brn mount | c12as_axe tea wave | c14as_axe gry cloud b=0 | tmd_sun_axe org sun | tmd_mountain_king_axe grn mount | j5_kaichou gol crown | j5_hyakki_taishou vio skull
 tmd_quake_hammer brn mount | thunder_hammer yel bolt b=0 | r88_bodigar red dragon | r88_nr_kabutowari gry - b=0 | r88_dq_majin vio eye | r88_mr_hammer red star b=0 | j5_plumber grn clover b=0 | j5_kinniku_kappa lim drop b=0 | j5_pta_kaichou pink heart b=0
@@ -61,6 +63,7 @@ r88_shinryo grn spark | r88_ab_shinobi grn leaf b=0 | mem_shadowsew_dagger vio m
 r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red skull b=0 | c9cs_dagger yel star | r88_ks_renjin brn gear b=0 | r88_km_gizagiza sky cloud b=0 | j5_konoha grn leaf b=0 | j5_black_star red - b=0
 // ── つえ ──
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
+c15bs_staff o=sougen form=bouquet ax=-5 ay=5 hold=0.58
 c14bf_candy o=matsuri form=cotton c=#ffb8d8
 hoshi_great_staff nav star | shiraha_staff wht feather | p6_bell_staff yel lamp | p6_sand_staff san glass | p6r_witch_staff pur clock | p6z_heart_staff rose heart | c7_kingdom_staff grn leaf | c7s_island_staff cre shell | c7st_lamp_staff org lamp
 c8at_moon_staff vio moon | c8j_snake_staff lim snake | c8bt_lantern_staff sky lamp | c8k_magic_staff mag spark | c8rt_sand_staff gol clock | c9b_owl_staff brn bird | c12as_staff tea wave | c14as_staff gry cloud | f10k_lake_staff blu drop
@@ -81,6 +84,7 @@ r88_sm_stecki rose moon | j5_kaito_kid sky moon | r88_hp_holly red feather | r88
 r88_op_tact4 yel bolt | j5_kishou sky drop | r88_sm_pinkstick pink heart
 // ── やり ──
 c15as_spear #d88a3a mount
+c15bf_net o=sougen form=net ax=-5 ay=5 hold=0.6
 garuda_spear gol bird | hoshimori_spear nav star | p6_kodai_spear grn leaf | p6_antler_spear brn root b=0 | p6_minute_spear cop clock b=0 | p6r_guide_spear yel compass | p6z_bell_spear org lamp b=0 | c7i_snow_spear sky flake | c8h_bident red skull
 c9bt_crystal_spear aqu gem | c12as_spear tea wave | c14as_spear gry cloud | tmd_phoenix_spear red flame | tmd_aurora_lance mag swirl | tmd_ancient_king_spear san eye b=0 | allfather_spear blu crown b=0 | f9_root_spear brn mount | r88_kasenso org flame | j5_guard_god wht shield b=0
 cs_tide_spear tea drop | c7t_trident sky wave b=0 | c7s_island_spear san anchor b=0 | sea_trident blu shell | r88_snake_spear lim snake | r88_sansento gol eye b=0 | r88_taishaku pur bolt | j5_kappa_king lim lotus
@@ -104,6 +108,7 @@ tiger_claw yel paw b=0 | f6_frost_claw sky flake | r88_da_hellclaw vio flame | r
 c9at_star_claw org star | r88_dr_kuuki o=tube c=#48b0e8 b=#ffffff
 // ── ムチ ──
 c15as_whip o=kaigan form=tail c=#6aa870 b=#e8f0b8 ax=-5 ay=5 hold=0.56
+c15bf_jarashi o=sougen form=jarashi ax=-5 ay=5 hold=0.56
 steel_whip blu gear | r88_bakuryu grn dragon | r88_kuchibashi yel bird | r88_kougon_ryu red dragon | r88_iy_kusarigama o=sickle c=#5a4030 chain=1 | r88_rm_anki sky spark | r88_nr_koukin gol lotus | r88_ks_zankousen blk web | r88_sm_chain pink heart | r88_os_tejou o=cuffs m=silver c=#c8ccd8 | j5_ano_kata blk bird
 p6_pendulum_whip cop clock b=0 | c7_kingdom_whip grn leaf | c7t_current_whip aqu swirl | c7g_eel_whip vio wave | c7it_icicle_whip wht flake | c8at_moon_whip yel moon | c9ct_river_whip nav drop | c14as_whip gry cloud | f9_shade_whip blk drop | j5_monster_master red paw | cs_ripple_whip blu wave
 p6_kodai_whip grn leaf | p6r_warp_whip pur swirl | p6t_spring_whip gry gear | c8g_gate_whip cop door | c12as_whip tea wave | kizuna_whip rose heart
@@ -147,6 +152,7 @@ r88_rm_hera_big o=spatula c=#c8ccd8 | r88_ks_kusarigama o=sickle c=#3a3040 | r88
 r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op_jitte o=jitte c=#7a2a34 | r88_nb_sasumata o=fork c=#5a4030 | j5_keikyu_driver o=rail c=#d8302a | r88_monohoshi o=pole c=#8ab04a
 // ── たて ──
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
+c15bs_shield o=sougen form=leafs
 yata_mirror red sun | r88_iy_kanna wht moon | r88_rm_nanban cop dragon | r88_nr_yata org flame | r88_sm_mirror tea wave | r88_da_shahal blu spark | r88_dq_mikagami sky drop | r88_hp_mirror rose heart
 sg_cloud_shield wht cloud | pz_medal_shield gol coin | f9_root_shield brn root | r88_rm_hadoku grn skull | r88_dr_yamabiko org note | r88_hg_tate blk ring | r88_dq_roto_shield blu bird
 c14bf_tray o=matsuri form=tray c=#c8342c

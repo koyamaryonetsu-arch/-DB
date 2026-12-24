@@ -29,11 +29,14 @@ const { dualPlan } = await import('./sim-ch6.mjs');
 const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
 const { C15A_BATTLE, C15A_LV } = await import('../public/js/shared/maps/c15a-flags.js');
 const { c15aState, bodies15, snapWarn, nakedNow, guarded15, knowTarget15 } = await import('../public/js/shared/battle-c15a.js');
+const { C15B_BATTLE, C15B_LV } = await import('../public/js/shared/maps/c15b-flags.js');
+const { c15bState, body15b, shadowNow, ballNow, needs15b } = await import('../public/js/shared/battle-c15b.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 
 // 決まった 戦いの id … twin 中ボス「きょうだいの大ガニ」（Lv156）・hermit ボス「大ヤドカリのヤドロック」（Lv157）
-export const CH15_IDS = { twin: C15A_BATTLE.twin, hermit: C15A_BATTLE.hermit };
-export const CH15_LV = { twin: C15A_LV.twin, hermit: C15A_LV.hermit };
+//   第2幕 … wing 中ボス「風切りのオオツバサ」（Lv158）・dosun ボス「草山のドスン」（Lv159）
+export const CH15_IDS = { twin: C15A_BATTLE.twin, hermit: C15A_BATTLE.hermit, wing: C15B_BATTLE.wing, dosun: C15B_BATTLE.dosun };
+export const CH15_LV = { twin: C15A_LV.twin, hermit: C15A_LV.hermit, wing: C15B_LV.wing, dosun: C15B_LV.dosun };
 export const CH15_KIT = {};
 for (const k of Object.keys(CH15_IDS)) CH15_KIT[k] = Object.fromEntries(Object.entries(S14.CH14_KIT.piper).map(([job, kit]) => [job, [...kit]]));
 export const CH15_FLAGS = [...S14.CH14_FLAGS, 'c14_act1', 'c14_act2', 'c14_act3', 'c14_act4'];
@@ -53,6 +56,8 @@ export function ch15Run(boss, lv, mode, seed, opts = {}) {
 // 知って いる 人の 合体技: 大ガニ … HP の 少ない カニへ（前ぶれの 間も。2人分 数える）／ ヤドロック … はだかの 間は しない（落ちて くる 前に 守れなく なる）
 const act14 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  const sb = c15bState(b);
+  if (sb && !sb.won) return !shadowNow(b) && !ballNow(b) ? dualPlan(b, a, body15b(b).species, null) : false; // 影・玉の 間は 合体技を しない
   const st = c15aState(b);
   if (st && !st.won) {
     if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
@@ -62,6 +67,11 @@ MODES9.know.act = (b, a, boss) => {
   return act14(b, a, boss);
 };
 // しくみの 用: 前ぶれの 間に そなえる
+NEED9_HOOKS.push((b, a) => !!c15bState(b) && !c15bState(b).won && !!needs15b(b, a));
+STATS9_HOOKS.push((b) => {
+  const st = c15bState(b), g = st && body15b(b);
+  return st ? { bRise: st.rises, bScare: st.scares, bDive: st.dives, bRoll: st.rolls, bKept: st.hits ? st.kept / st.hits : 0, bHp: st.won ? 0 : Math.max(0, g.hp) / g.maxHp } : {};
+});
 NEED9_HOOKS.push((b, a) => {
   const st = c15aState(b);
   if (!st || st.won) return false;
@@ -78,6 +88,7 @@ STATS9_HOOKS.push((b) => {
 });
 export function c15aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
+  if (res.some((r) => r.bRise !== undefined)) return `  前ぶれ${avg('bRise').toFixed(1)} 声で落とした${avg('bScare').toFixed(1)} 急降下${avg('bDive').toFixed(1)} 転がり${avg('bRoll').toFixed(1)} よけた${(avg('bKept') * 100).toFixed(0)}% のこり${(avg('bHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.kRaise !== undefined)) return `  前ぶれ${avg('kRaise').toFixed(1)} ぶつけた${avg('kBump').toFixed(1)} はさまれた${avg('kSnap').toFixed(1)}（守った${(avg('kKept') * 100).toFixed(0)}%） のこり${(avg('kHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.hChange !== undefined)) return `  着がえ${avg('hChange').toFixed(1)} 守った${(avg('hKept') * 100).toFixed(0)}% 通りにくい攻撃${(avg('hWeak') * 100).toFixed(0)}% はだかに当てた${avg('hNaked').toFixed(1)} のこり${(avg('hHp') * 100).toFixed(0)}%`;
   return '';
