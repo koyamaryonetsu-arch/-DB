@@ -9,6 +9,7 @@ import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './
 import { c15Light, light2D } from './render/c15-light.js';
 import { drawAir16 } from './render/c16a-air.js';
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
+import { stepC16d, drawSteps2D } from './render/c16d-steps.js'; // 第158回: 光る 森の 足あと
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
 import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
@@ -1250,6 +1251,7 @@ export class Field {
     if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.covered()) return;
     stepSnow16(this, this.lastDt || 16); // 第156回: さかい目で 体の 半分に 雪
+    if (this.map?.steps16 || this.stepMem16 || this.runs16?.length) stepC16d(this); // 第158回
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1280,6 +1282,7 @@ export class Field {
     }
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
+    if (this.stepMem16 || this.runs16?.length) drawSteps2D(this, ctx, camX, camY, this.vw, this.vh); // 第158回: 光る 足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
     if (kingHere(this)) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
