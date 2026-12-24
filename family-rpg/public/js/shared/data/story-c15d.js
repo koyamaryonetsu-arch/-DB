@@ -239,7 +239,7 @@ const packScene = (first) => [
 const KG = [31, E.nest.y + 7.4], BD = [21.6, 28.4], EG = [23.4, 29.4];
 const TALL = ['look', 27, 17.2], LOWC = ['look', 25.4, 20.6]; // 立った 王の 顔まで / 頭を 下げた 王と 卵
 const NOSE = [20.9, 21.9]; // 頭を 下げた 王の 鼻の すぐ 前
-const kingStage = () => [['fade', 'out'], ['guestHide', true], ['teleport', DEEP, 24, 26, 'up'], TALL, king(...KG, 'left'), bd(...BD, 'up'), put('eg', 'c15d_egg_item', ...EG), ['fade', 'in']];
+const kingStage = () => [['fade', 'out'], ['guestHide', true], ['teleport', DEEP, 24, 26, 'up'], TALL, king(...KG, 'left'), bd(...BD, 'up'), put('eg', 'c15d_egg_item', ...EG), put('f2', 'c15d_fish', E.fish.x - 1.4, E.fish.y + 0.9), ['fade', 'in']]; // f2 … 増えた 魚
 const kingScene = (first) => [
   ['bgm', null], ...kingStage(),
   ...(first ? [
@@ -301,7 +301,7 @@ const returnScene = (again) => [
   ...S(NO, '太鼓が無くても、分かるもんだな。'),
   ['item', 'star_shard', 15], ['item', 'silver_shard', 15],
   ...mark(C15D_MARK.kneel), ...mark(C15D.king), objStep(),
-  ['fade', 'out'], ...['king', 'bd', 'eg', 'fs'].map((k) => ['remove', k]), ['guestHide', false], ['look'], ['fade', 'in'],
+  ['fade', 'out'], ...['king', 'bd', 'eg', 'fs', 'f2'].map((k) => ['remove', k]), ['guestHide', false], ['look'], ['fade', 'in'],
   ['bgm', 'resume'],
 ];
 

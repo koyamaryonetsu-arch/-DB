@@ -6,7 +6,7 @@
 import { addScenes, arrowTo } from './qv-scenes.js';
 import { C15D, C15D_MAP } from '../maps/c15d-flags.js';
 import { C15D_MARK, SADDLES } from '../maps/c15d-names.js';
-import { BONE_POS15D as B, RUN_POS15D as R } from '../maps/c15d-rows.js';
+import { BONE_POS15D as B, RUN_POS15D as R, runMid } from '../maps/c15d-rows.js';
 import { KING, KING_STEP } from '../c15d-king.js';
 import { herdNow } from '../c15-herd.js';
 import { SHADE15D, inShade15d } from '../c15d-shade.js';
@@ -126,7 +126,7 @@ const RIDE = {
     }
     // 丘に 着いた: みんな そろうか、10びょうで
     const done = k.parts.filter((s) => s.x >= R.goal);
-    if (done.length) { st.end += dt; if ((done.length === k.parts.length ? st.end > 5600 : st.end > 12000) && !st.fin) { st.fin = true; if (g.os.qvAgain === 'c15d_ride' && has(g.os.char, C15D_MARK.goal)) k.finish(C15D_HOOKS.rideAgainEnd()); else k.all(C15D_HOOKS.rideEnd(), done[0]); } }
+    if (done.length) { st.end += dt; if ((done.length === k.parts.length ? st.end > 5600 : st.end > 12000) && !st.fin) { st.fin = true; if (g.os.qvAgain === 'c15d_ride' && has(g.os.char, C15D_MARK.goal)) k.finish(C15D_HOOKS.rideAgainEnd()); else { k.parts.filter((m) => m.x < R.goal - 8).forEach((m, i) => k.put(m, R.goal - 1.5 - i * 1.6, runMid(R.goal - 2 - i * 1.6), 'right')); k.all(C15D_HOOKS.rideEnd(), done[0]); } } } // まだ 遠い 人は 丘へ よせる（後ろの 方の 草の 中で「丘のてっぺん」に ならない ように）
   },
   use(g, s, p, k) {
     const st = g.st;
