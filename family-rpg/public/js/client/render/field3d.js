@@ -25,6 +25,7 @@ import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js';
 import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
+import { c14bVariant } from './tiles-c14b.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
@@ -88,7 +89,7 @@ const DUNE_H = 0.46, DUNE_DOME = 0.15;
 
 // かべ・かぐ などの たかさと え
 function blockSpec(id, x, y) {
-  const v = Math.floor(hash2(x, y, 17) * 4);
+  const v = c14bVariant(id, x, y, Math.floor(hash2(x, y, 17) * 4)); // 第146回: 祭りの 食卓の ごちそうは 場所で きめる
   switch (id) {
     case T.MOUNTAIN: {
       const h = 1.1 + hash2(x, y, 5) * 0.75;
@@ -1365,12 +1366,20 @@ class PropAtlas {
     this.slots = new Map();
     this.cx = 0;
     this.cy = 0;
+    this.tx = 0; // せの 高い え（第146回: 豆の木）は 下の はしに べつに ならべる
   }
 
   uv(key, c) {
     let r = this.slots.get(key);
     if (r) return r;
     const W = 512, H = 512, e = 0.01;
+    if (c.height > PROP_ROW && c.height <= 128 && this.tx + c.width <= W) {
+      const x = this.tx, y = H - c.height;
+      this.ctx.clearRect(x, y, c.width + 1, c.height); this.ctx.drawImage(c, x, y); this.tx += c.width + 1;
+      r = { u0: (x + e) / W, u1: (x + c.width - e) / W, v0: e / H, v1: 1 - (y + e) / H };
+      this.slots.set(key, r);
+      return r;
+    }
     const cw = Math.min(W, c.width), ch = Math.min(PROP_ROW, c.height);
     if (this.cx + cw > W) { this.cx = 0; this.cy += PROP_ROW; }
     if (this.cy + PROP_ROW > H) this.cy = 0; // いっぱい（ふつうは ない）

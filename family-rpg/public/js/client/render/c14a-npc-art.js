@@ -2,7 +2,7 @@
 // ※ ネタバレ注意（docs/plan-part4.md の 15・16）
 // はじめから こまかい 絵（res 8。魔物の こまかい 絵と おなじ どうぐ mon-fine-kit.js で かく）
 //   名前: <ID>            … ふつうの 顔（4方向 × 2コマ）
-//         <ID>_odoroku / _warau / _sabishii … おどろく・笑う・さびしい（おなじく 4方向 × 2コマ）
+//         <ID>_odoroku / _warau / _sabishii / _gaman … おどろく・笑う・さびしい・がまんする（おなじく 4方向 × 2コマ）
 //         <ID>_face ・ <ID>_face_odoroku / _face_warau / _face_sabishii … 台本の 大きい 顔（showMon の 'npc:<名前>' で 出す。40×40ドット）
 //   オワンの 足もとの 影は 絵には ない。地図に 立たせる 時は shadow: false（役者 spawnActor）・deco（人）で 影を 出さない
 import { MonCanvas, thicken, M6, tone, shape, at, curve, mirror, lock, eye, ink, dot, blush, mix, starPts } from './mon-fine-kit.js';
@@ -13,23 +13,25 @@ import { texture } from './mon-fine-nushi-kit.js';
 
 const SKIN = soft(['#c08468', '#dca488', '#f4c8a8', '#ffe2c8', '#fff4e4', '#ffffff'], '#6a3c30', [-0.5, -0.18, 0.16, 0.54, 0.88]), HAIR = soft(['#1c141c', '#2c202c', '#40303c', '#5a4650', '#806872', '#c0a8ac'], '#120a12', [-0.44, -0.06, 0.34, 0.72, 0.94]), APRON = soft(['#b0a290', '#d2c6b2', '#eee6d6', '#fffaf0', '#ffffff', '#ffffff'], '#5a4c40', [-0.5, -0.16, 0.18, 0.54, 0.88]), SMOCK = soft(['#2c5470', '#3e7090', '#5692b0', '#78b4cc', '#acd8e6', '#ecfaff'], '#1a3044'), CLOTH = M6(['#a8b4d0', '#cdd6e8', '#eef2fa', '#ffffff', '#ffffff', '#ffffff'], '#4c5878'), STRIPE = M6(['#2c58a0', '#3c70c4', '#5490e4', '#7cb0f8', '#b8d8ff', '#ffffff'], '#1c3460'), WOOD = soft(['#7a4a24', '#a06a38', '#c88e52', '#e8b478', '#fbd8a4', '#fff4dc'], '#44260f'), CHINA = soft(['#8a90b4', '#b4bcd8', '#dce2f0', '#f6f8fc', '#ffffff', '#ffffff'], '#3c4468', [-0.5, -0.18, 0.16, 0.5, 0.84]);
 const LINE = '#4a2630';
-export const C14A_MOODS = ['', 'odoroku', 'warau', 'sabishii'];
+export const C14A_MOODS = ['', 'odoroku', 'warau', 'sabishii', 'gaman']; // gaman … なきたいのを がまんする（第146回）
 
 // ───── 目・口・まゆ（2人で つかう）─────
-function faceBits(cv, H, side, mood, o) {
+export function faceBits(cv, H, side, mood, o) {
+  const hold = mood === 'gaman';
   const s = H.s, two = side ? [-1] : [-1, 1], ex = side ? -4.6 : 0;
   for (const d of two) {
     const p = H([ex + (side ? 0 : d * o.ex), o.ey]), w = o.ew * s * (side ? 0.8 : 1) * (mood === 'odoroku' ? 1.12 : 1), h = o.eh * s * (mood === 'odoroku' ? 1.14 : 1), z = Math.max(4, Math.round(3.4 * s));
     if (mood === 'warau') ink(cv, curve([[p[0] - w * 0.5, p[1] + h * 0.16], [p[0], p[1] - h * 0.26], [p[0] + w * 0.5, p[1] + h * 0.16]], 6), o.line, z + 1);
-    else eye(cv, p[0], p[1], w, h, { side: side ? 1 : d, iris: o.iris, lid: (mood === 'odoroku' ? 0 : mood === 'sabishii' ? 0.24 : o.lid), tilt: mood === 'sabishii' ? -0.2 : o.tilt, pupil: 'round', pr: mood === 'odoroku' ? 0.36 : 0.52, look: side ? [-0.3, 0] : mood === 'sabishii' ? [0, 0.34] : [0, 0.05], ir: mood === 'odoroku' ? 0.74 : 0.9, bold: true });
+    else eye(cv, p[0], p[1], w, h, { side: side ? 1 : d, iris: o.iris, lid: (mood === 'odoroku' || hold ? 0.02 : mood === 'sabishii' ? 0.24 : o.lid), tilt: mood === 'sabishii' ? -0.2 : hold ? -0.12 : o.tilt, pupil: 'round', pr: mood === 'odoroku' ? 0.36 : 0.52, look: side ? [-0.3, 0] : mood === 'sabishii' ? [0, 0.34] : [0, 0.05], ir: mood === 'odoroku' ? 0.74 : 0.9, bold: true });
     if (o.spark && s > 1.05 && mood !== 'warau') { const q = mood === 'sabishii' ? 0.12 : 0; cv.part({ ol: 'none', cast: false }); dot(cv, p[0] - w * 0.2, p[1] + h * (q - 0.2), w * 0.15, h * 0.13, '#ffffff'); dot(cv, p[0] + w * 0.16, p[1] + h * (q + 0.2), w * 0.08, h * 0.07, '#ffffff'); }
+    if (hold) { cv.part({ ol: 'none', cast: false }); if (s > 1.05) { dot(cv, p[0] + w * 0.04, p[1] + h * 0.27, w * 0.3, h * 0.08, '#d8f2ff'); dot(cv, p[0] - w * 0.2, p[1] + h * 0.3, w * 0.12, h * 0.06, '#ffffff'); } dot(cv, p[0] + (side ? 1 : d) * w * 0.4, p[1] + h * 0.4, w * 0.13, h * 0.13, '#9adcff'); if (s > 1.05) dot(cv, p[0] + (side ? 1 : d) * w * 0.38, p[1] + h * 0.37, w * 0.05, h * 0.05, '#ffffff'); } // 目に たまった なみだ（こぼさない）
     // まゆ
-    const by = o.by - (mood === 'odoroku' ? 1.7 : mood === 'warau' ? 0.6 : 0), k = mood === 'sabishii' ? 1.5 : o.bt; ink(cv, curve([H([ex + (side ? 2.4 : d * (o.ex - 2.2)), by - k]), H([ex + (side ? 0 : d * o.ex), by - 0.5]), H([ex + (side ? -2.2 : d * (o.ex + 2.4)), by + k * 0.8])], 4), o.brow, z);
+    const by = o.by - (mood === 'odoroku' ? 1.7 : mood === 'warau' ? 0.6 : 0), k = mood === 'sabishii' || hold ? (hold ? 1.9 : 1.5) : o.bt; ink(cv, curve([H([ex + (side ? 2.4 : d * (o.ex - 2.2)), by - k]), H([ex + (side ? 0 : d * o.ex), by - 0.5]), H([ex + (side ? -2.2 : d * (o.ex + 2.4)), by + k * 0.8])], 4), o.brow, z);
     if (mood === 'sabishii' && s > 2 && d === -1) { const q = H([ex + (side ? 0 : d * (o.ex + 1.4)), o.ey + o.eh * 0.62]); cv.part({ ol: 'none', cast: false }); dot(cv, q[0], q[1], 0.7 * s, 0.9 * s, '#8ad0ff'); dot(cv, q[0] - 0.2 * s, q[1] - 0.2 * s, 0.26 * s, 0.3 * s, '#ffffff'); }
   }
-  for (const d of two) blush(cv, ...H([ex + (side ? 1.6 : d * (o.ex + 1.8)), o.ey + o.eh * 0.62]), 2 * s, 1.2 * s, '#ff8a90', mood === 'warau' ? 0.8 : 0.55);
+  for (const d of two) blush(cv, ...H([ex + (side ? 1.6 : d * (o.ex + 1.8)), o.ey + o.eh * 0.62]), 2 * s, 1.2 * s, '#ff8a90', mood === 'warau' || hold ? 0.8 : 0.55);
   const m = [side ? -6.6 : o.mx || 0, o.my], z = Math.max(3, Math.round(2.8 * s));
-  if (mood === 'odoroku') { cv.part({ ol: 'soft', cast: false }); cv.ell(...H(m), 1.1 * s, 1.5 * s, M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18')); } else if (mood === 'warau') maw(cv, H, m[0] + (side ? 1 : 0), m[1] - 0.8, side ? 1.8 : 2.4, 2.7); else ink(cv, curve(H.all(mood === 'sabishii' ? [[m[0] - 1.5, m[1] + 0.8], [m[0], m[1]], [m[0] + 1.5, m[1] + 0.8]] : [[m[0] - 1.6, m[1] - 0.2], [m[0], m[1] + 0.6], [m[0] + 1.6, m[1] - 0.2]]), 4), o.line, z);
+  if (mood === 'odoroku') { cv.part({ ol: 'soft', cast: false }); cv.ell(...H(m), 1.1 * s, 1.5 * s, M6(['#5a1828', '#7a2438', '#a03a4c', '#c85a68', '#e88890', '#ffc0c0'], '#3a0c18')); } else if (mood === 'warau') maw(cv, H, m[0] + (side ? 1 : 0), m[1] - 0.8, side ? 1.8 : 2.4, 2.7); else if (hold) { ink(cv, curve(H.all([[m[0] - 2.4, m[1] + 0.8], [m[0] - 1.3, m[1] - 0.1], [m[0], m[1] + 0.3], [m[0] + 1.3, m[1] - 0.1], [m[0] + 2.4, m[1] + 0.8]]), 8), o.line, z + 1); if (s > 1.6) ink(cv, curve(H.all([[m[0] - 1.1, m[1] + 2.3], [m[0], m[1] + 2.7], [m[0] + 1.1, m[1] + 2.3]]), 4), '#d8907a', z - 2); } else ink(cv, curve(H.all(mood === 'sabishii' ? [[m[0] - 1.5, m[1] + 0.8], [m[0], m[1]], [m[0] + 1.5, m[1] + 0.8]] : [[m[0] - 1.6, m[1] - 0.2], [m[0], m[1] + 0.6], [m[0] + 1.6, m[1] - 0.2]]), 4), o.line, z);
 }
 
 // ───── オワン: おかっぱ・大きな エプロン・木の おさじの かんざし。手には お皿と みがく 布
@@ -101,7 +103,7 @@ function piperBust(cv, mood) {
 }
 
 // 絵 → ペインター（すきとおる ふちは 切る。3D の 人の 絵も おなじ）
-function render(size, k, fn) {
+export function render(size, k, fn) {
   const u = 2 * k, W = Math.round((size[0] + 2) * u / 2) * 2, H = Math.round((size[1] + 2) * u), cv = new MonCanvas(W, H, u); if (k !== 1) cv.zoom(k, 0, 0); fn(cv);
   const m = thicken(cv.finish({ cast: 0.7 })), p = new Painter(m.w, m.h), memo = new Map(), px = new Uint32Array(m.rgba.buffer); p.res = m.w / (size[0] + 2);
   for (let i = 0; i < px.length; i++) { const v = px[i]; if ((v >>> 24) < 128) continue; const c = v & 0xffffff; let s = memo.get(c); if (!s) memo.set(c, s = `#${(((c & 255) << 16) | (c & 0xff00) | (c >> 16)).toString(16).padStart(6, '0')}`); p.px[i] = s; }
