@@ -10,6 +10,8 @@
 import { askAgain, S, N, proOf } from './fq-common.js';
 import { PART5_C15A_OPEN } from '../maps/c15a-flags.js';
 import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
+import { PART5_C15C_OPEN } from '../maps/c15c-flags.js';
+import { TALK_C15C, C15C_QV_STORY, c15cQvScripts } from './quests-c15c-scripts.js'; // 第153回
 import { TALK_C15B, C15B_QV_STORY, c15bQvScripts } from './quests-c15b-scripts.js'; // 第151回
 import { TALK_C15A, C15A_QV_STORY, c15aQvScripts } from './quests-c15a-scripts.js';
 import { ITEMS } from './items.js';
@@ -163,7 +165,7 @@ const MEET_TALK = {
     later: ['そうか…。\nわしは、ここで、ふうふう、しとるよ。', '（気が向いたら、「！」のウツシに話しかけよう）'],
   },
 };
-Object.assign(MEET_TALK, QB_TALK, TALK_C15A, TALK_C15B);
+Object.assign(MEET_TALK, QB_TALK, TALK_C15A, TALK_C15B, TALK_C15C);
 // 今回は やめておく（自分からは もう 来ない。「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const neverSteps = (q) => [
   ['flag', qvFlag.met(q.id)],
@@ -882,6 +884,7 @@ export const QV_SCRIPTS = {
   // 第147回 A役
   qv_a11_host: a11Host, qv_a12_host: a12Host, ...Object.fromEntries(A11.flatMap((e) => [[e.id, a11Door(e)], [`${e.id}_to`, a11To(e)]])),
   qv_a8_host: a8Host, qv_a8_spot1: a8Spot1, qv_a8_spot2: a8Spot2, qv_a8_spot3: a8Spot3,
+  ...(PART5_C15C_OPEN ? c15cQvScripts({ hostScript, hooks: QV_HOOKS }) : {}), // 第153回
   ...(PART5_C15B_OPEN ? c15bQvScripts({ hostScript, hooks: QV_HOOKS }) : {}), // 第151回 第2幕（quests-c15b-scripts.js）
   ...(PART5_C15A_OPEN ? c15aQvScripts({ hostScript, rewardSteps, bitOn, dirty }) : {}), // 第150回 第5部（quests-c15a-scripts.js）
   ...qbScripts({ QV_HOOKS, askSteps, acceptSteps, talk: MEET_TALK }),
@@ -891,5 +894,5 @@ export const QV_SCRIPTS = {
   ...Object.fromEntries(QV_WANTED.map((w) => [`qv_fight_${w.id}`, wantedFight(w)])),
 };
 // パーティーの みんなで 見る（戦いが ある・家族の 出し物・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
-export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', 'qv_a11_host', 'qv_a12_host', ...(PART5_C15A_OPEN ? C15A_QV_STORY : []), ...(PART5_C15B_OPEN ? C15B_QV_STORY : []), ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
+export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', 'qv_a11_host', 'qv_a12_host', ...(PART5_C15A_OPEN ? C15A_QV_STORY : []), ...(PART5_C15B_OPEN ? C15B_QV_STORY : []), ...(PART5_C15C_OPEN ? C15C_QV_STORY : []), ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
 export const QV_SPOTS = { snow: SNOW.map((s) => s[1]), star: STAR_ITEMS.map((s) => s[1]), pail: PAILS.map((s) => s[1]), kid: KIDS.map((s) => s[1]) };

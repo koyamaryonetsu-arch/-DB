@@ -394,7 +394,7 @@ const smokeScene = () => {
     ...N('近い。\nすぐそこだ。'),
     ['wait', 700],
     ...N('がさ。\n草がゆれた。'),
-    ['actor', 'dk', { sprite: 'c15_dondoko_3', x: 17.5, y: y - 1.5, dir: 'down' }],
+    ['actor', 'dk', { sprite: 'c15c_doko', x: 17.5, y: y - 1.5, dir: 'down' }],
     ['look', 17.5, y - 0.5],
     ...N('大きな葉っぱの下から\n丸い目が二つのぞいた。'),
     ['wait', 900],

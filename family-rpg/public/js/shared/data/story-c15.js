@@ -12,17 +12,21 @@ import { PART5_C15A_OPEN, C15_CHAPTER_TITLE } from '../maps/c15a-flags.js';
 import { applyCh15a, c15aTitleSteps, CH15A_PROGRESS, CH15A_OBJECTIVE_TARGETS, CH15A_OBJECTIVE_TALK } from './story-c15a.js';
 // 第151回: 第2幕「草の海」
 import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
+import { PART5_C15C_OPEN } from '../maps/c15c-flags.js';
+import { applyCh15c, CH15C_PROGRESS, CH15C_OBJECTIVE_TARGETS, CH15C_OBJECTIVE_TALK } from './story-c15c.js'; // 第3幕（第153回）
 import { applyCh15b, CH15B_PROGRESS, CH15B_OBJECTIVE_TARGETS, CH15B_OBJECTIVE_TALK } from './story-c15b.js';
 
 export const C15_CHAPTER = 15; // 中の 番号（しおりの 表示は「第5部 第1章」）
 export const C15_TITLE_TEXT = C15_CHAPTER_TITLE;
 
-export function ch15Tables(open = PART5_C15A_OPEN, open2 = PART5_C15B_OPEN) {
+export function ch15Tables(open = PART5_C15A_OPEN, open2 = PART5_C15B_OPEN, open3 = PART5_C15C_OPEN) {
   if (!open) return { progress: [], targets: {}, talk: {} };
   const progress = CH15A_PROGRESS.map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]);
   if (!open2) return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK } };
   progress.push(...CH15B_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
-  return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK } };
+  if (!open3) return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK } };
+  progress.push(...CH15C_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
+  return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS, ...CH15C_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK, ...CH15C_OBJECTIVE_TALK } };
 }
 const TABLES = ch15Tables();
 export const CH15_PROGRESS = TABLES.progress;
@@ -32,4 +36,5 @@ export const CH15_OBJECTIVE_TALK = TABLES.talk;
 export function applyCh15(SCRIPTS, STORY_SCRIPTS) {
   applyCh15a(SCRIPTS, STORY_SCRIPTS, { title: c15aTitleSteps, open: PART5_C15A_OPEN });
   applyCh15b(SCRIPTS, STORY_SCRIPTS, { open: PART5_C15B_OPEN });
+  applyCh15c(SCRIPTS, STORY_SCRIPTS, { open: PART5_C15C_OPEN });
 }

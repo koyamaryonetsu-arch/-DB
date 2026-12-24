@@ -28,6 +28,10 @@ import './qv-scenes-a.js';
 import './qv-scenes-b.js';
 import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
 import './qv-scenes-c15b2.js'; // 第151回: 水遊び・かけっこ・夜の 灯り
+import './qv-scenes-c15c.js'; // 第153回: 太鼓の 合図・食べっこ
+import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
+import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
+import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び

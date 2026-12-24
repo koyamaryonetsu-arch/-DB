@@ -44,7 +44,7 @@ export function sceneOf(f) {
   if (!m || m.c15 === false) return null;
   const mem = f.sceneMem;
   if (mem?.m === m && mem.none) return null;
-  const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => +!!f.gateFlag(fl)).join('') : +!!f.gateFlag(g.flag))).join('') + (m.scenery || []).map((s) => +(!s.flag || !!f.hasFlag(s.flag))).join('');
+  const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => +!!f.gateFlag(fl)).join('') : +!!f.gateFlag(g.flag))).join('') + (m.scenery || []).map((s) => +((!s.flag || !!f.hasFlag(s.flag)) && !(s.not && f.hasFlag(s.not)))).join('');
   if (mem?.m === m && mem.sig === sig) return mem;
   const list = [], gate = (fl) => f.gateFlag(fl);
   let any = false;
@@ -58,7 +58,7 @@ export function sceneOf(f) {
     const [ks, dx, dy, j] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[Math.floor(z * ks.length) % ks.length];
     list.push({ k, x: x + dx + (r - 0.5) * 2 * j, y: y + dy + (q - 0.5) * 2 * j, s: (SIZE[k] || 1) * (j ? 0.9 + hash2(hx, hy, 304) * 0.2 : 1), hay: hay ? [x, y, id === T.C15A_THICK] : null, flip: FLIPS.test(k) && z * 97 % 1 > 0.5 });
   }
-  for (const s0 of m.scenery || []) if (!s0.flag || f.hasFlag(s0.flag)) { const s = SCENE_PARTS[s0.k] ? s0 : LIKE[s0.k] && { ...s0, k: LIKE[s0.k] }; any = true; if (s) list.push({ s: 1, ...s }); } // まだ 無い 絵は 出さない
+  for (const s0 of m.scenery || []) if ((!s0.flag || f.hasFlag(s0.flag)) && !(s0.not && f.hasFlag(s0.not))) { const s = SCENE_PARTS[s0.k] ? s0 : LIKE[s0.k] && { ...s0, k: LIKE[s0.k] }; any = true; if (s) list.push({ s: 1, ...s }); } // まだ 無い 絵は 出さない
   if (!any && !m.prints) { f.sceneMem = { m, none: true }; return null; }
   list.sort((a, b) => a.y - b.y);
   const rows = Array.from({ length: m.h + 1 }, () => []);
@@ -310,7 +310,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 } };
+export const C15A_OUTSIDE = { c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 0.7 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {

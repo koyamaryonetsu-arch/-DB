@@ -19,7 +19,8 @@ export function noteBuddy(f, msg) {
 }
 const free = (f, x, y) => !isBlocked(f.map, Math.floor(x), Math.floor(y), (k) => f.gateFlag(k)) && !f.warpBlocks?.(x, y);
 
-function step(f, key, o, moving, dt) {
+function step(f, key, o, moving, dt, stage = 1) {
+  const big = stage >= 3 ? 1.75 : 1; // 第153回: 肩の 高さの 相棒は、すこし はなれて・人の 後ろがわ（北）を 歩く（人が かくれない ように）
   const M = stateOf(f);
   let b = M.get(key);
   if (!b || b.map !== f.mapId || Math.hypot(b.x - o.x, b.y - o.y) > 7) M.set(key, b = { map: f.mapId, x: o.x, y: o.y + 0.02, dir: 'down', side: 1, still: 0, act: null, n: key.length * 3, moving: false });
@@ -32,8 +33,9 @@ function step(f, key, o, moving, dt) {
     b.sniff = S;
   } else {
     b.sniff = null;
-    const t = trailAt(o, BACK), flat = t.dir === 'left' || t.dir === 'right';
-    const at = (s) => (flat ? [t.x, t.y + s * 0.62] : [t.x + s * SIDE, t.y]);
+    const t = trailAt(o, BACK * big), flat = t.dir === 'left' || t.dir === 'right';
+    const at = (s) => (flat ? [t.x, t.y + s * 0.62] : [t.x + s * SIDE * big, t.y - (big > 1 ? 0.3 : 0)]);
+    if (big > 1 && flat) b.side = -1;
     let p = at(b.side);
     if (!free(f, ...p)) { b.side = -b.side; p = at(b.side); if (!free(f, ...p)) p = [t.x, t.y]; }
     [tx, ty] = p;
@@ -66,7 +68,7 @@ export function buddies(f) {
   const out = [];
   const add = (key, o, stage, moving) => {
     if (!stage) { M.delete(key); return; }
-    const b = run || !M.has(key) ? step(f, key, o, moving, dt) : M.get(key);
+    const b = run || !M.has(key) ? step(f, key, o, moving, dt, stage) : M.get(key);
     if (!f.isOnWater(b.x, b.y)) out.push({ key, b, stage });
   };
   const hide = f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;

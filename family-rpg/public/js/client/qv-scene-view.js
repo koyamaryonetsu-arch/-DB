@@ -56,6 +56,7 @@ export function noteQs(f, qs) {
     if (n <= v.last) continue;
     v.last = n;
     if (name.startsWith('shake:')) { f.shakeT = Math.max(f.shakeT || 0, Number(name.slice(6)) || 0); continue; } // 地面が ゆれる（第151回）
+    if (name.includes('@')) { const [a, sid] = name.split('@'); if (sid !== f.game.sid) playQs(f.game.audio, a); continue; } // 自分の 音は もう 鳴らした
     playQs(f.game.audio, name);
   }
   v.lines = qs.l || [];
@@ -161,7 +162,7 @@ function holder(f, o) {
 }
 const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
 const lay = (o) => o.s.startsWith('c14cx_f_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
-const under = (o) => /^c15bx_(ring|goal)$/.test(o.s); // 第151回: 地面の 大きな 輪
+const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
 function dots(v) {

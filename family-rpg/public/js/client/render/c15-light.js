@@ -20,6 +20,7 @@ export function lightColor(frac) {
 export function c15Light(f) {
   if (f.map?.kind !== 'field' || !sceneOf(f)?.any) return null;
   if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? NIGHT : null;
+  if (f.map.night15) return NIGHT; // 第153回: いつも 夜の 地図（船の 入江）
   if (f.map.morning && condOk(f.map.morning, (k) => f.hasFlag(k))) return lightColor(0.035); // 第151回: 群れの 場面の 朝
   if (f.qs?.lt !== undefined) return lightColor(f.qs.lt); // 第151回: 背中の 上の 1日
   return lightColor(f.game.sky?.frac?.() ?? 0.3);

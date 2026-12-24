@@ -51,6 +51,7 @@ import { C14BX_PAINTERS, C14BX_FRAMES, C14BX_SPEED, C14BX_FLOOR_H, c14bxBlockSpe
 // 第150回: 第5部 第1章 第1幕の 物語の 係の 分（render/tiles-c15ax.js）
 import { C15AX_PAINTERS, C15AX_FRAMES, C15AX_SPEED, C15AX_FLOOR_H, c15axBlockSpec, C15AX_PROPS, C15AX_PROPS_KEEP, C15AX_THEMES } from './tiles-c15ax.js';
 import { C15B_STUBS, C15BX_PAINTERS } from './tiles-c15bx.js'; // 第151回 第2幕
+import { C15C_STUBS, C15C_STUB_FRAMES, C15C_STUB_SPEED, C15C_STUB_PROPS, c15cBlockSpec } from './tiles-c15cx.js'; // 第153回 第3幕（仮の 絵）
 import { C14B_PAINTERS, C14B_FRAMES, C14B_SPEED, C14B_FLOOR_H, c14bBlockSpec, C14B_PROPS, C14B_PROPS_KEEP, C14B_THEMES } from './tiles-c14b.js';
 import { C15A_PAINTERS, C15A_FRAMES, C15A_SPEED, C15A_FLOOR_H, c15aBlockSpec } from './tiles-c15a.js'; // 第150回 第5部
 import { C14C_PAINTERS, C14C_FRAMES, C14C_SPEED, C14C_FLOOR_H, c14cBlockSpec, C14C_PROPS, C14C_PROPS_KEEP, C14C_THEMES } from './tiles-c14c.js';
@@ -294,13 +295,13 @@ export const C9A_PAINTERS = {
   ...C13A_PAINTERS,
   ...C13B_PAINTERS,
   ...C13C_PAINTERS,
-  ...C13D_PAINTERS, ...C14A_PAINTERS, ...C14AX_PAINTERS, ...C14B_PAINTERS, ...C14BX_PAINTERS, ...C14C_PAINTERS, ...C14CX_PAINTERS, ...C14D_PAINTERS, ...C15A_PAINTERS, ...C15AX_PAINTERS, ...C15B_STUBS, ...C15BX_PAINTERS,
+  ...C13D_PAINTERS, ...C14A_PAINTERS, ...C14AX_PAINTERS, ...C14B_PAINTERS, ...C14BX_PAINTERS, ...C14C_PAINTERS, ...C14CX_PAINTERS, ...C14D_PAINTERS, ...C15A_PAINTERS, ...C15AX_PAINTERS, ...C15B_STUBS, ...C15BX_PAINTERS, ...C15C_STUBS,
 };
 export const C9A_FRAMES = {
-  [T.C9A_SOURCE]: SOURCE_FRAMES9A, [T.C9A_CRYSTAL_ON]: 2, [T.C9A_SHARD]: SHARD_FRAMES9A, [T.C9A_STARROCK]: ROCK_FRAMES9A, [T.C9A_LANTERN_ON]: LANTERN_FRAMES9A, ...C9B_FRAMES, ...C9C_FRAMES, ...C9D_FRAMES, ...C10A_FRAMES, ...C10B_FRAMES, ...C10C_FRAMES, ...C10D_FRAMES, ...C11A_FRAMES, ...C11B_FRAMES, ...C11C_FRAMES, ...C11D_FRAMES, ...C12B_FRAMES, ...C12C_FRAMES, ...C12D_FRAMES, ...C13A_FRAMES, ...C13B_FRAMES, ...C13C_FRAMES, ...C13D_FRAMES, ...C14A_FRAMES, ...C14AX_FRAMES, ...C14B_FRAMES, ...C14BX_FRAMES, ...C14C_FRAMES, ...C14CX_FRAMES, ...C14D_FRAMES, ...C15A_FRAMES, ...C15AX_FRAMES,
+  [T.C9A_SOURCE]: SOURCE_FRAMES9A, [T.C9A_CRYSTAL_ON]: 2, [T.C9A_SHARD]: SHARD_FRAMES9A, [T.C9A_STARROCK]: ROCK_FRAMES9A, [T.C9A_LANTERN_ON]: LANTERN_FRAMES9A, ...C9B_FRAMES, ...C9C_FRAMES, ...C9D_FRAMES, ...C10A_FRAMES, ...C10B_FRAMES, ...C10C_FRAMES, ...C10D_FRAMES, ...C11A_FRAMES, ...C11B_FRAMES, ...C11C_FRAMES, ...C11D_FRAMES, ...C12B_FRAMES, ...C12C_FRAMES, ...C12D_FRAMES, ...C13A_FRAMES, ...C13B_FRAMES, ...C13C_FRAMES, ...C13D_FRAMES, ...C14A_FRAMES, ...C14AX_FRAMES, ...C14B_FRAMES, ...C14BX_FRAMES, ...C14C_FRAMES, ...C14CX_FRAMES, ...C14D_FRAMES, ...C15A_FRAMES, ...C15AX_FRAMES, ...C15C_STUB_FRAMES,
 };
 export const C9A_SPEED = {
-  [T.C9A_SOURCE]: 260, [T.C9A_CRYSTAL_ON]: 400, [T.C9A_SHARD]: 220, [T.C9A_STARROCK]: 320, [T.C9A_LANTERN_ON]: 300, ...C9B_SPEED, ...C9C_SPEED, ...C9D_SPEED, ...C10A_SPEED, ...C10B_SPEED, ...C10C_SPEED, ...C10D_SPEED, ...C11A_SPEED, ...C11B_SPEED, ...C11C_SPEED, ...C11D_SPEED, ...C12B_SPEED, ...C12C_SPEED, ...C12D_SPEED, ...C13A_SPEED, ...C13B_SPEED, ...C13C_SPEED, ...C13D_SPEED, ...C14A_SPEED, ...C14AX_SPEED, ...C14B_SPEED, ...C14BX_SPEED, ...C14C_SPEED, ...C14CX_SPEED, ...C14D_SPEED, ...C15A_SPEED, ...C15AX_SPEED,
+  [T.C9A_SOURCE]: 260, [T.C9A_CRYSTAL_ON]: 400, [T.C9A_SHARD]: 220, [T.C9A_STARROCK]: 320, [T.C9A_LANTERN_ON]: 300, ...C9B_SPEED, ...C9C_SPEED, ...C9D_SPEED, ...C10A_SPEED, ...C10B_SPEED, ...C10C_SPEED, ...C10D_SPEED, ...C11A_SPEED, ...C11B_SPEED, ...C11C_SPEED, ...C11D_SPEED, ...C12B_SPEED, ...C12C_SPEED, ...C12D_SPEED, ...C13A_SPEED, ...C13B_SPEED, ...C13C_SPEED, ...C13D_SPEED, ...C14A_SPEED, ...C14AX_SPEED, ...C14B_SPEED, ...C14BX_SPEED, ...C14C_SPEED, ...C14CX_SPEED, ...C14D_SPEED, ...C15A_SPEED, ...C15AX_SPEED, ...C15C_STUB_SPEED,
 };
 
 // ───── 2.5D ─────
@@ -313,7 +314,7 @@ export function c9aBlockSpec(id, v) {
       return { h: 1.6, top: ['x', 'cave_top', v], side: ['x', 'cave_side', v], south: ['t', id, 0, 0] };
     case T.C9A_LOG: return { h: 0.55, top: ['t', T.C9A_LOG, v, 0], side: ['t', T.C9A_LOG, v, 0] };
     case T.C9A_RIM: return { h: 0.42, top: ['t', T.C9A_RIM, v, 0], side: ['t', T.C9A_RIM, v, 0] }; // くぼ地の ふち（ひくい 土の もり上がり）
-    default: return c9bBlockSpec(id, v) || c9cBlockSpec(id, v) || c9dBlockSpec(id, v) || c10aBlockSpec(id, v) || c10bBlockSpec(id, v) || c10cBlockSpec(id, v) || c10dBlockSpec(id, v) || c11aBlockSpec(id, v) || c11bBlockSpec(id, v) || c11cBlockSpec(id, v) || c11dBlockSpec(id, v) || c12bBlockSpec(id, v) || c12cBlockSpec(id, v) || c12dBlockSpec(id, v) || c13aBlockSpec(id, v) || c13bBlockSpec(id, v) || c13cBlockSpec(id, v) || c13dBlockSpec(id, v) || c14aBlockSpec(id, v) || c14axBlockSpec(id, v) || (c14bBlockSpec(id, v) || c14bxBlockSpec(id, v) || c14cBlockSpec(id, v) || c14cxBlockSpec(id, v) || c14dBlockSpec(id, v)) || c15axBlockSpec(id, v) || c15aBlockSpec(id, v);
+    default: return c9bBlockSpec(id, v) || c9cBlockSpec(id, v) || c9dBlockSpec(id, v) || c10aBlockSpec(id, v) || c10bBlockSpec(id, v) || c10cBlockSpec(id, v) || c10dBlockSpec(id, v) || c11aBlockSpec(id, v) || c11bBlockSpec(id, v) || c11cBlockSpec(id, v) || c11dBlockSpec(id, v) || c12bBlockSpec(id, v) || c12cBlockSpec(id, v) || c12dBlockSpec(id, v) || c13aBlockSpec(id, v) || c13bBlockSpec(id, v) || c13cBlockSpec(id, v) || c13dBlockSpec(id, v) || c14aBlockSpec(id, v) || c14axBlockSpec(id, v) || (c14bBlockSpec(id, v) || c14bxBlockSpec(id, v) || c14cBlockSpec(id, v) || c14cxBlockSpec(id, v) || c14dBlockSpec(id, v)) || c15axBlockSpec(id, v) || c15aBlockSpec(id, v) || c15cBlockSpec(id, v);
   }
 }
 const crystalProp = (c, h = 24) => [16, h, (p) => {
@@ -377,7 +378,7 @@ export const C9A_PROPS = {
   ...C13A_PROPS,
   ...C13B_PROPS,
   ...C13C_PROPS,
-  ...C13D_PROPS, ...C14A_PROPS, ...C14AX_PROPS, ...C14B_PROPS, ...C14BX_PROPS, ...C14C_PROPS, ...C14CX_PROPS, ...C14D_PROPS, ...C15AX_PROPS,
+  ...C13D_PROPS, ...C14A_PROPS, ...C14AX_PROPS, ...C14B_PROPS, ...C14BX_PROPS, ...C14C_PROPS, ...C14CX_PROPS, ...C14D_PROPS, ...C15AX_PROPS, ...C15C_STUB_PROPS,
 };
 // たてた ものでも 色を かえない
 export const C9A_PROPS_KEEP = new Set([T.C9A_SOURCE, T.C9A_CRYSTAL, T.C9A_CRYSTAL_ON, T.C9A_STARROCK, T.C9A_TENT, T.C9A_BOARD, T.C9A_PEDESTAL, T.C9A_LANTERN, T.C9A_LANTERN_ON, ...C9B_PROPS_KEEP, ...C9C_PROPS_KEEP, ...C9D_PROPS_KEEP, ...C10A_PROPS_KEEP, ...C10B_PROPS_KEEP, ...C10C_PROPS_KEEP, ...C10D_PROPS_KEEP, ...C11A_PROPS_KEEP, ...C11B_PROPS_KEEP, ...C11C_PROPS_KEEP, ...C11D_PROPS_KEEP, ...C12B_PROPS_KEEP, ...C12C_PROPS_KEEP, ...C12D_PROPS_KEEP, ...C13A_PROPS_KEEP, ...C13B_PROPS_KEEP, ...C13C_PROPS_KEEP, ...C13D_PROPS_KEEP, ...C14A_PROPS_KEEP, ...C14AX_PROPS_KEEP, ...C14B_PROPS_KEEP, ...C14BX_PROPS_KEEP, ...C14C_PROPS_KEEP, ...C14CX_PROPS_KEEP, ...C14D_PROPS_KEEP, ...C15AX_PROPS_KEEP]);

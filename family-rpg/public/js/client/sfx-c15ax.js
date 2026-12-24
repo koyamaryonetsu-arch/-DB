@@ -11,6 +11,7 @@ const dondoko = (a, T, v = 1, far = false) => { don(a, T, 0, v, far); doko(a, T,
 const kyu = (a, T, t = 0, v = 1) => { T(880, 0.1, { vol: 0.15 * v, delay: t, type: 'triangle', slide: 1320 }); T(1320, 0.12, { vol: 0.13 * v, delay: t + 0.08, type: 'triangle', slide: 990 }); };
 
 export const SFX_C15AX = {
+  c15c_tap: (a, T) => { T(210, 0.2, { vol: 0.34, type: 'triangle', slide: 96, attack: 0.002 }); a.noise(0.035, { vol: 0.16, type: 'bandpass', from: 1600, to: 600, q: 1 }); }, // 第153回: 自分の 小さい 太鼓
   c15b_rustle: (a) => { a.noise(0.09, { vol: 0.035 }); }, // 第151回: 草を かき分ける
   c15_far: (a, T) => { T(70, 0.7, { vol: 0.16, type: 'triangle', slide: 30, attack: 0.01 }); }, // 首長の 一歩（背中の 上で）
   c15_don: (a, T) => don(a, T),
