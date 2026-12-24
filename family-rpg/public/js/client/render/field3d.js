@@ -25,6 +25,7 @@ import { MEMORY_FLOOR_H, MEMORY_LIQUIDS } from './tiles-memory.js';
 import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
+import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
@@ -88,7 +89,7 @@ const DUNE_H = 0.46, DUNE_DOME = 0.15;
 
 // かべ・かぐ などの たかさと え
 function blockSpec(id, x, y) {
-  const v = Math.floor(hash2(x, y, 17) * 4);
+  const v = c14bVariant(id, x, y, Math.floor(hash2(x, y, 17) * 4)); // 第146回: 祭りの 食卓の ごちそうは 場所で きめる
   switch (id) {
     case T.MOUNTAIN: {
       const h = 1.1 + hash2(x, y, 5) * 0.75;
@@ -416,7 +417,7 @@ export class Field3D {
       if (PROP_TILES.has(id) || TREE_TILES.has(id)) return groundKey(x, y);
       // 地下水路の まわりの かいだん・がれき・ボスの ゆかは 水路の え（mask の CANAL_CTX）
       const cm = canalMask(id, idAt, x, y);
-      return ['t', id, Math.floor(hash2(x, y, 17) * 4), cm === CANAL_CTX ? cm : 0];
+      return ['t', id, c14bVariant(id, x, y, Math.floor(hash2(x, y, 17) * 4)), cm === CANAL_CTX ? cm : 0];
     };
     // まわりで いちばん 多い ゆかの え（もの・き・立体の 階段の した）
     const groundKey = (x, y) => {
@@ -429,7 +430,7 @@ export class Field3D {
       }
       let best = dungeon ? T.CAVE_FLOOR : map.ground || T.GRASS, bn = 0;
       for (const [n, c] of cnt) if (c > bn) { bn = c; best = n; }
-      return ['t', best, Math.floor(hash2(x, y, 17) * 4), 0];
+      return ['t', best, c14bVariant(best, x, y, Math.floor(hash2(x, y, 17) * 4)), 0];
     };
 
     // チャンク（16×16）ごとに まとめる
@@ -437,7 +438,7 @@ export class Field3D {
     const cw = Math.ceil(w / CH), chh = Math.ceil(h / CH);
     const chunks = [];
     for (let i = 0; i < cw * chh; i++) chunks.push(newGeo());
-    const props = newGeo();
+    const props = newGeo(), tall = this.tall = []; // tall … せの 高い え（豆の木）: うしろの 人も シルエットで 見せる
     const water = newGeo();
     const liquids = {};
     const trees = [], pines = [], snowPines = [], palms = [];
@@ -505,11 +506,11 @@ export class Field3D {
           else quad(g, [x, hh, y], [x, hh, y + 1], [x + 1, hh, y + 1], [x + 1, hh, y], uvOf(floorKey(x, y, id)), [ao(x, y), ao(x, y + 1), ao(x + 1, y + 1), ao(x + 1, y)]);
           // よこの め（水路の となりは 水路の 岸の 石）
           const sideName = SIDE_OF[id] || (troughNear(x, y) ? 'canal_side' : dungeon ? 'cave_side' : 'shore_side');
-          sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
+          sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(C14B_SIDES.has(id) ? ['t', id, 0, 2] : ['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
           if (id === T.C8C_CHAIN) climbs.push([x, y]);
           else if (PROP_TILES.has(id) && !roomHides(map, id)) {
             const c = propCanvas(id);
-            if (c) this.addProp(props, map.theme ? themedCanvas(c, map.theme, partOfProp(id, map.theme)) : c, x + 0.5, y + 0.78, id);
+            if (c) { this.addProp(props, map.theme ? themedCanvas(c, map.theme, partOfProp(id, map.theme)) : c, x + 0.5, y + 0.78, id); if (c.height > PROP_ROW) tall.push([x + 0.5, y + 0.78, c.width / 32, c.height / 16]); }
           } else if (id === T.TREE) trees.push([x, y]);
           else if (id === T.PINE) pines.push([x, y]);
           else if (id === T.SNOW_PINE) snowPines.push([x, y]);
@@ -1129,13 +1130,14 @@ export class Field3D {
       sp.visible = true;
       if (e.shadow !== false) shadowAt(e.x, e.y, e.shadowScale || 1);
       // じぶん・なかまは かべや やまの うしろでも シルエットで みえる
-      if (e.ghost) {
+      const ghost = e.ghost || (this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) ? '#fff2c8' : null);
+      if (ghost) {
         const gk = 'g:' + e.key;
         used.add(gk);
         let gs = this.sprites.get(gk);
         if (!gs) {
           gs = new THREE.Sprite(new THREE.SpriteMaterial({ alphaTest: 0.5, transparent: true, opacity: 0.55, depthWrite: false, depthFunc: GREATER_DEPTH, fog: false }));
-          flatColor(gs.material, e.ghost);
+          flatColor(gs.material, ghost);
           gs.renderOrder = 10;
           this.sprites.set(gk, gs);
           this.scene.add(gs);
@@ -1365,12 +1367,20 @@ class PropAtlas {
     this.slots = new Map();
     this.cx = 0;
     this.cy = 0;
+    this.tx = 0; // せの 高い え（第146回: 豆の木）は 下の はしに べつに ならべる
   }
 
   uv(key, c) {
     let r = this.slots.get(key);
     if (r) return r;
     const W = 512, H = 512, e = 0.01;
+    if (c.height > PROP_ROW && c.height <= 128 && this.tx + c.width <= W) {
+      const x = this.tx, y = H - c.height;
+      this.ctx.clearRect(x, y, c.width + 1, c.height); this.ctx.drawImage(c, x, y); this.tx += c.width + 1;
+      r = { u0: (x + e) / W, u1: (x + c.width - e) / W, v0: e / H, v1: 1 - (y + e) / H };
+      this.slots.set(key, r);
+      return r;
+    }
     const cw = Math.min(W, c.width), ch = Math.min(PROP_ROW, c.height);
     if (this.cx + cw > W) { this.cx = 0; this.cy += PROP_ROW; }
     if (this.cy + PROP_ROW > H) this.cy = 0; // いっぱい（ふつうは ない）

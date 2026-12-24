@@ -195,6 +195,16 @@ export const T = {
   C14AX_TABLE_LAMP: 1041, C14AX_TABLE_USED: 1042, C14AX_TABLE_BOWL: 1043, C14AX_POST4: 1044, C14AX_SEAT: 1045, C14AX_WASH: 1046, C14AX_STOOL: 1047,
   C14AX_APRON: 1048, C14AX_LOOM: 1049, C14AX_MIRROR: 1050, C14AX_HEIGHT: 1051, C14AX_TOYS: 1052, C14AX_UMBRELLA: 1053, C14AX_BELL: 1054,
   C14AX_LETTERS: 1055, C14AX_STORE_OUT: 1056,
+  // 第4部 第3章 第2幕「五つめの国」（第146回 C。わくは 1061〜1120。maps/c14b*.js・render/tiles-c14b.js）
+  C14B_TABLE_L: 1061, C14B_TABLE: 1062, C14B_TABLE_R: 1063, C14B_EMPTY_L: 1064, C14B_EMPTY: 1065, C14B_EMPTY_R: 1066, C14B_TABLE_ONE: 1067,
+  C14B_DISH_NW: 1068, C14B_DISH_NE: 1069, C14B_DISH_SW: 1070, C14B_DISH_SE: 1071, C14B_HALF_NW: 1072, C14B_HALF_NE: 1073, C14B_HALF_SW: 1074,
+  C14B_HALF_SE: 1075, C14B_BARE_NW: 1076, C14B_BARE_NE: 1077, C14B_BARE_SW: 1078, C14B_BARE_SE: 1079, C14B_FLAG_W: 1080, C14B_FLAG_B: 1081,
+  C14B_FLAG_L: 1082, C14B_FLAG_I: 1083, C14B_LANTERN: 1084, C14B_LANTERN_ON: 1085, C14B_GARLAND: 1086, C14B_STRING: 1087, C14B_STRING_ON: 1088,
+  C14B_STALL_BREAD: 1089, C14B_STALL_FRUIT: 1090, C14B_STALL_SWEET: 1091, C14B_STALL_GAME: 1092, C14B_DRUM: 1093, C14B_POT: 1094, C14B_CART: 1095,
+  C14B_CART_W: 1096, C14B_CART_B: 1097, C14B_CART_L: 1098, C14B_CART_I: 1099, C14B_CRATE_FRUIT: 1100, C14B_CONFETTI: 1101, C14B_HOUSE_WIN: 1102,
+  C14B_HOUSE: 1103, C14B_SOIL: 1104, C14B_SPROUT: 1105, C14B_LADDER: 1106, C14B_STALK: 1107, C14B_LEAF: 1108, C14B_VINE: 1109, C14B_SKY: 1110,
+  C14B_STALK_NEW: 1111, C14B_CLOUD: 1112, C14B_H_FLOOR: 1113, C14B_H_RUG: 1114, C14B_H_WALL: 1115, C14B_H_LEG: 1116, C14B_H_SPOON: 1117,
+  C14B_H_CUP: 1118, C14B_H_CANDLE: 1119, C14B_STALK_OLD: 1120,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1147,6 +1157,67 @@ def(T.C14AX_UMBRELLA, 'c14ax_umbrella', { solid: true, talkThrough: true, mapCol
 def(T.C14AX_BELL, 'c14ax_bell', { solid: true, talkThrough: true, mapColor: '#d8b040' }); // 小さな かね（ごはんだよ）
 def(T.C14AX_LETTERS, 'c14ax_letters', { solid: true, talkThrough: true, mapColor: '#c06048' }); // 手紙の 箱
 def(T.C14AX_STORE_OUT, 'c14ax_store_out', { solid: true, mapColor: '#8a7050' }); // 外から 見た 大倉
+// 第4部 第3章 第2幕（第146回 C）
+def(T.C14B_TABLE_L, 'c14b_table_l', { solid: true, talkThrough: true, anim: true, mapColor: '#f0c890' }); // ごちそうで いっぱいの 長い 食卓の 左はし
+def(T.C14B_TABLE, 'c14b_table', { solid: true, talkThrough: true, anim: true, mapColor: '#f0c890' }); // ごちそうで いっぱいの 長い 食卓（湯気。2コマ・8しゅ）
+def(T.C14B_TABLE_R, 'c14b_table_r', { solid: true, talkThrough: true, anim: true, mapColor: '#f0c890' }); // その 右はし
+def(T.C14B_EMPTY_L, 'c14b_empty_l', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 食べおわった 食卓（夕方）の 左はし
+def(T.C14B_EMPTY, 'c14b_empty', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 食べおわった 食卓（からの お皿）
+def(T.C14B_EMPTY_R, 'c14b_empty_r', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // その 右はし
+def(T.C14B_TABLE_ONE, 'c14b_table_one', { solid: true, talkThrough: true, anim: true, mapColor: '#c8b89c' }); // 夜の 食卓に、1まいだけ ふいた お皿と 小さな ろうそく（2コマ）
+def(T.C14B_DISH_NW, 'c14b_dish_nw', { solid: true, talkThrough: true, anim: true, mapColor: '#e8a850' }); // 大皿（山もりの ごちそう。2×2 の 左上）
+def(T.C14B_DISH_NE, 'c14b_dish_ne', { solid: true, talkThrough: true, anim: true, mapColor: '#e8a850' }); // 大皿の 右上
+def(T.C14B_DISH_SW, 'c14b_dish_sw', { solid: true, talkThrough: true, mapColor: '#e8a850' }); // 大皿の 左下
+def(T.C14B_DISH_SE, 'c14b_dish_se', { solid: true, talkThrough: true, mapColor: '#e8a850' }); // 大皿の 右下
+def(T.C14B_HALF_NW, 'c14b_half_nw', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 大皿（半分に へった。左上）
+def(T.C14B_HALF_NE, 'c14b_half_ne', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 右上
+def(T.C14B_HALF_SW, 'c14b_half_sw', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 左下
+def(T.C14B_HALF_SE, 'c14b_half_se', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 右下
+def(T.C14B_BARE_NW, 'c14b_bare_nw', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 大皿（からに なった。左上）
+def(T.C14B_BARE_NE, 'c14b_bare_ne', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 右上
+def(T.C14B_BARE_SW, 'c14b_bare_sw', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 左下
+def(T.C14B_BARE_SE, 'c14b_bare_se', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 右下
+def(T.C14B_FLAG_W, 'c14b_flag_w', { solid: true, talkThrough: true, anim: true, mapColor: '#4a9ae0' }); // 水の国の 旗
+def(T.C14B_FLAG_B, 'c14b_flag_b', { solid: true, talkThrough: true, anim: true, mapColor: '#e0a83a' }); // 食べ物の国の 旗
+def(T.C14B_FLAG_L, 'c14b_flag_l', { solid: true, talkThrough: true, anim: true, mapColor: '#f8e070' }); // 明かりの国の 旗
+def(T.C14B_FLAG_I, 'c14b_flag_i', { solid: true, talkThrough: true, anim: true, mapColor: '#6ad8b8' }); // 風の国の 旗
+def(T.C14B_LANTERN, 'c14b_lantern', { solid: true, talkThrough: true, mapColor: '#e85a4a' }); // 祭りの ちょうちん（昼）
+def(T.C14B_LANTERN_ON, 'c14b_lantern_on', { solid: true, talkThrough: true, anim: true, mapColor: '#ffb060' }); // 祭りの ちょうちん（灯った。2コマ）
+def(T.C14B_GARLAND, 'c14b_garland', { solid: true, talkThrough: true, mapColor: '#e8785a' }); // 三角の 旗を つるした ひも（はば 3マス）
+def(T.C14B_STRING, 'c14b_string', { solid: true, talkThrough: true, mapColor: '#e88a5a' }); // ちょうちんを つるした ひも（昼。はば 3マス）
+def(T.C14B_STRING_ON, 'c14b_string_on', { solid: true, talkThrough: true, anim: true, mapColor: '#ffc070' }); // ちょうちんを つるした ひも（灯った）
+def(T.C14B_STALL_BREAD, 'c14b_stall_bread', { solid: true, talkThrough: true, mapColor: '#e0a040' }); // 祭りの 屋台（パン）
+def(T.C14B_STALL_FRUIT, 'c14b_stall_fruit', { solid: true, talkThrough: true, mapColor: '#6ab84a' }); // 祭りの 屋台（くだもの）
+def(T.C14B_STALL_SWEET, 'c14b_stall_sweet', { solid: true, talkThrough: true, mapColor: '#e87aa8' }); // 祭りの 屋台（あまい物）
+def(T.C14B_STALL_GAME, 'c14b_stall_game', { solid: true, talkThrough: true, mapColor: '#5a8ae0' }); // 祭りの 屋台（まとあて）
+def(T.C14B_DRUM, 'c14b_drum', { solid: true, talkThrough: true, mapColor: '#b8402a' }); // 祭りの 太鼓
+def(T.C14B_POT, 'c14b_pot', { solid: true, talkThrough: true, anim: true, mapColor: '#4a4450' }); // 大なべ（湯気。2コマ）
+def(T.C14B_CART, 'c14b_cart', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 荷物で いっぱいの 荷車
+def(T.C14B_CART_W, 'c14b_cart_w', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 水の国の 空の 荷車
+def(T.C14B_CART_B, 'c14b_cart_b', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 食べ物の国の 空の 荷車
+def(T.C14B_CART_L, 'c14b_cart_l', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 明かりの国の 空の 荷車
+def(T.C14B_CART_I, 'c14b_cart_i', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // 風の国の 空の 荷車
+def(T.C14B_CRATE_FRUIT, 'c14b_crate_fruit', { solid: true, talkThrough: true, mapColor: '#c8b89c' }); // くだものと 野菜の 木箱
+def(T.C14B_CONFETTI, 'c14b_confetti', { mapColor: '#e8d8c8' }); // 紙ふぶきの 落ちた 石だたみ
+def(T.C14B_HOUSE_WIN, 'c14b_house_win', { solid: true, talkThrough: true, mapColor: '#e8c8b8' }); // 祭りの 家の まど（花と 小旗）
+def(T.C14B_HOUSE, 'c14b_house', { solid: true, mapColor: '#f0e6d0' }); // 祭りの 家の かべ（花かざり）
+def(T.C14B_SOIL, 'c14b_soil', { solid: true, talkThrough: true, mapColor: '#7a5030' }); // 豆を うえる 土（しるし）
+def(T.C14B_SPROUT, 'c14b_sprout', { solid: true, talkThrough: true, mapColor: '#7ab048' }); // 豆の 芽が 出た 土
+def(T.C14B_LADDER, 'c14b_ladder', { mapColor: '#5aa040' }); // 上まで のびた つる（登れる）
+def(T.C14B_STALK, 'c14b_stalk', { solid: true, talkThrough: true, mapColor: '#3a7a34' }); // 豆の木の 太い 幹
+def(T.C14B_LEAF, 'c14b_leaf', { mapColor: '#78c050' }); // 大きな 葉の 足場
+def(T.C14B_VINE, 'c14b_vine', { mapColor: '#5aa040' }); // 太い つるの 道
+def(T.C14B_SKY, 'c14b_sky', { solid: true, mapColor: '#8ac4f0' }); // 豆の木の 下の 空
+def(T.C14B_STALK_NEW, 'c14b_stalk_new', { solid: true, talkThrough: true, mapColor: '#58b040' }); // のびたての 豆の木（50年前。はば 4マス。左から 2マスめに 置く）
+def(T.C14B_CLOUD, 'c14b_cloud', { mapColor: '#f4f8ff' }); // 雲の 足場
+def(T.C14B_H_FLOOR, 'c14b_h_floor', { mapColor: '#a87a4c' }); // 雲の上の 屋敷の ゆか（板が 大きい）
+def(T.C14B_H_RUG, 'c14b_h_rug', { mapColor: '#a83a4a' }); // 屋敷の じゅうたん（大きな もよう）
+def(T.C14B_H_WALL, 'c14b_h_wall', { solid: true, mapColor: '#8a7a90' }); // 屋敷の かべ
+def(T.C14B_H_LEG, 'c14b_h_leg', { solid: true, talkThrough: true, mapColor: '#6a4428' }); // 大きな いすと 机の 足
+def(T.C14B_H_SPOON, 'c14b_h_spoon', { solid: true, talkThrough: true, mapColor: '#d8b060' }); // 大きな さじ
+def(T.C14B_H_CUP, 'c14b_h_cup', { solid: true, talkThrough: true, mapColor: '#e8eef8' }); // 大きな カップ
+def(T.C14B_H_CANDLE, 'c14b_h_candle', { solid: true, talkThrough: true, anim: true, mapColor: '#ffe0a0' }); // 大きな ろうそく（2コマ）
+def(T.C14B_STALK_OLD, 'c14b_stalk_old', { solid: true, talkThrough: true, mapColor: '#4a7a3a' }); // 50年 育った 豆の木（今。はば 4マス。左から 2マスめに 置く）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

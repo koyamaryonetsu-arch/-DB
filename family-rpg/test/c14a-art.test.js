@@ -32,12 +32,12 @@ test('フエフキンの 曲ごとの 構え 3つは、ふだんの 絵と ち�
   for (const id of Object.keys(MON_FINE).filter((k) => k.startsWith('c14a_'))) { let n = 0; assert.deepEqual(MONSTER_ART[id].size, MON_FINE[id].size, id); MONSTER_ART[id].draw({ w: 24, h: 24, rect(x, y, w, h, c) { assert.match(c, /^#[0-9a-f]{6}$/); n++; } }, 1); assert.ok(n > 60, id); }
 });
 test('人の 絵: オワン・フエフキンの 4方向と 表情・大きい 顔', () => {
-  assert.equal(C14A_SPECIALS.length, 16);
+  assert.equal(C14A_SPECIALS.length, 20); // 第146回で「がまんする」が ふえた
   for (const k of C14A_SPECIALS) assert.ok(C9A_SPECIALS.includes(k), k);
   for (const id of ['c14a_owan', 'c14a_piper_npc']) {
     const seen = new Set();
     for (const m of C14A_MOODS) for (const d of ['down', 'left', 'right', 'up']) { const p = paintSpecial(m ? `${id}_${m}` : id, d, 0); assert.equal(p.res, 8); assert.ok(p.px.some(Boolean)); if (d === 'down') seen.add(p.px.join()); }
-    assert.equal(seen.size, 4, `${id} 表情`);
+    assert.equal(seen.size, C14A_MOODS.length, `${id} 表情`);
     const l = paintSpecial(id, 'left', 1), r = paintSpecial(id, 'right', 1); assert.equal(l.px[l.w * 60 + 20], r.px[r.w * 60 + r.w - 21]);
     for (const m of C14A_MOODS) assert.equal(paintSpecial(m ? `${id}_face_${m}` : `${id}_face`, 'down', 0).w, 336);
   }
