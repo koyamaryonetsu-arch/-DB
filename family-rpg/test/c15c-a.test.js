@@ -80,5 +80,5 @@ test('遊び: 合図は きちんと・連打・絵の どれでも 進む・お
 test('クエスト a24〜a26: 1人でも 2人でも 終わる・でたらめに たたいても 進む', () => {
   const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c15c-quests-play.mjs'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 });
   assert.equal(r.status, 0, r.stderr.slice(-800));
-  assert.equal(Object.keys(JSON.parse(r.stdout.trim().split('\n').pop())).length, 7);
+  assert.equal(Object.keys(JSON.parse(r.stdout.trim().split('\n').pop())).length, 8);
 });

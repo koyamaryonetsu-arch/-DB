@@ -6,6 +6,7 @@ import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A, C15A_MAP } from '../maps/c15a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { GRASS_POS15A } from '../maps/c15a-rows.js';
+import { PART5_C15C_OPEN, C15C_GO_OBJ } from '../maps/c15c-flags.js';
 import { C15B, C15B_NEED, C15B_MAP, C15B_BATTLE, C15B_SHOWMON, C15B_MON_NAMES, C15B_TRACKS, C15B_ACT_TITLE, C15B_GO_OBJ, C15B_END_OBJ } from '../maps/c15b-flags.js';
 import { QV_ITEM } from './qv-items.js';
 import { C15B_MARK, C15B_LOOK, C15B_DIG } from '../maps/c15b-names.js';
@@ -36,7 +37,7 @@ export const C15B_OBJ = {
   back: '渡り鳥の岩の、上へ行こう',
   mid: '岩の北の、草が倒れた所へ行こう',
   boss: '北の草の向こうの、煙を見に行こう',
-  act2: C15B_END_OBJ,
+  act2: PART5_C15C_OPEN ? C15C_GO_OBJ : C15B_END_OBJ, // 第153回: 第3幕が 開いて いれば 第3幕の はじまりの 文
 };
 export const C15B_OBJ_ALL = Object.values(C15B_OBJ);
 const ORDER = [[C15B.act2, 'act2'], [C15B.boss, 'boss'], [C15B.mid, 'mid'], [C15B.back, 'back'], [C15B_MARK.climb, 'climb'], [C15B.herd, 'herd'], [C15B_MARK.calm, 'calm'], [C15B_MARK.near, 'near'], [C15B.view, 'view'], [C15B.start, 'start']];

@@ -2,19 +2,20 @@
 //   つかいかた: node --import ./test/c15a-open-hook.mjs test/c15b-quests-play.mjs
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
-import { said, place, talkTo, fixedWorld } from './c9a-play.js';
+import { said, place, stepOn, talkTo, fixedWorld } from './c9a-play.js';
 import { step, quiet, pathTo, stride, press, joinParty } from './qb-helpers.js';
 import { C15A } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C15B_OPEN, C15B, C15B_MAP } from '../public/js/shared/maps/c15b-flags.js';
 import { QV_MEET_BY_ID, qvFlag } from '../public/js/shared/data/quests-v2.js';
 import { BABY21, COURSE22, FLOWER23 } from '../public/js/shared/world/qv-scenes-c15b2.js';
 import { isTall, hasBit } from '../public/js/shared/c15b-trail.js';
+import { objective15b } from '../public/js/shared/data/story-c15b.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 assert.ok(PART5_C15B_OPEN);
 const SEA = C15B_MAP.sea, m = MAPS[SEA], dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const LINE = [C15B.start, C15B.view, 'c15b_h1', 'c15b_h2', C15B.herd, 'c15b_h3', C15B.back, 'c15b_b9'];
 const sc = (w, c, id) => w.qvScenes?.get(`${c.id}:${id}`)?.st;
-const out = {};
+const out = {}, qvAny = (c) => ['a21', 'a22', 'a23'].find((id) => c.flags[qvFlag.met(id)] || c.flags[qvFlag.on(id)]);
 async function begin(seed, id, two = false) {
   const world = fixedWorld(seed), { bot, c } = await player15(world, 'ソラ', C15A.act1, ['c15a_hl', ...LINE]), bots = [bot];
   if (two) { const P2 = await player15(world, 'ハナ', C15A.act1, ['c15a_hl', ...LINE]); joinParty(world, bot, P2.bot); bots.push(P2.bot); }
@@ -60,6 +61,14 @@ for (const [v, max] of [[6.2, 1], [4.6, 4]]) {
 }
 for (const p of COURSE22) assert.ok(!isBlocked(m, Math.floor(p.x), Math.floor(p.y), () => false), `目じるし ${p.x},${p.y}`);
 COURSE22.forEach((p, i) => { const q = COURSE22[(i + 1) % COURSE22.length]; for (let k = 0; k <= 60; k++) assert.ok(!isBlocked(m, Math.floor(p.x + (q.x - p.x) * k / 60), Math.floor(p.y + (q.y - p.y) * k / 60), () => false), `相手の 道 ${i}`); });
+// 歩いて 入ると、出会いが 始まる（話しかけなくても。となりの 地図から 1マスずつ 歩く）
+{
+  const world = fixedWorld(15230), { bot, c } = await player15(world, 'ソラ', C15A.act1, ['c15a_hl', ...LINE]);
+  c.objective = objective15b((k) => !!c.flags[k]); // 物語の 行き先が 出て いても
+  await place(bot, 'c15a_grass', 39, 30); await stepOn(bot, 39, 29); assert.ok(!bot.s.qvAt);
+  await place(bot, SEA, 47, 92); for (let i = 0; i < 40 && !qvAny(c); i++) { await stepOn(bot, 47, 91 - (i % 4)); await step(world, [bot]); await quiet(world, [bot]); }
+  assert.ok(qvAny(c), '草の海に 入ると、出会いが 1つ 始まる'); out['歩いて入る'] = qvAny(c);
+}
 // a23: 歩いて 虫を 2ひきずつ 花へ
 {
   const E = await begin(15220, 'a23'), { world, bot, bots, c } = E; let t = 0;

@@ -85,7 +85,7 @@ export class DinoSet {
   get ready() { return this.need().every((n) => this.done.has(n) || this.bad.has(n)); }
   need() { return this.lazy ? [...this.wants] : this.names; }
   has(n) { return this.done.has(n); }
-  want(n) { if (!DINO_PARTS[this.kind][n] || this.wants.has(n)) return; this.wants.add(n); if (this.canvas) this.start(); }
+  want(n) { if (!this.at[n] || !DINO_PARTS[this.kind][n] || this.wants.has(n)) return; this.wants.add(n); if (this.canvas) this.start(); }
   // 絵を たのむ（うらの はたらき手。いなければ 手の あいた 時に ここで）
   start() {
     if (!this.canvas) {

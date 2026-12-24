@@ -38,6 +38,7 @@ const ANIM = { blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 1
 const SIZE = { palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 const FLIPS = /^(jtree|broad|orchid|bones|dtree|redbush|drock|tusk|shroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
+const LIKE = { birdnest: 'nest' }; // 絵の 係の 物が できる までの かわり
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(fire|pearl|fall|pot|lamp|blamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
@@ -47,7 +48,7 @@ function setFor(m) {
   const names = new Set(), add = (id) => { for (const k of SCENE_OF[id]?.[0] || []) names.add(k); };
   for (const id of new Set(m.tiles)) add(id);
   for (const g of m.gates || []) { add(g.open); add(g.closed); for (const [, id] of g.levels || []) add(id); }
-  for (const s of m.scenery || []) names.add(s.k);
+  for (const s of m.scenery || []) names.add(SCENE_PARTS[s.k] ? s.k : LIKE[s.k] || s.k);
   if (![...names].some((k) => SCENE_PARTS[k]?.c)) { last = null; return sceneSet(); }
   for (const k of [...names]) if (ANIM[k]) for (let i = 1; i < ANIM[k][0]; i++) names.add(k.replace(/0$/, i));
   const key = [...names].sort().join(); let S = sets.get(key);

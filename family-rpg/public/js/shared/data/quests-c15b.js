@@ -4,7 +4,7 @@
 import { C15B, C15B_MAP } from '../maps/c15b-flags.js';
 import { QV_ITEM } from './qv-items.js';
 
-const PLACE = { part: 5, place: C15B_MAP.sea, map: C15B_MAP.sea, town: '草の海', calm: true };
+const PLACE = { part: 5, place: C15B_MAP.sea, map: C15B_MAP.sea, town: '草の海', calm: true, rect: [34, 68, 28, 28] }; // rect … 歩いて 入ると 出会いが 始まる わく（南の 入り口の まわり。物語の 行き先〈岩・群れの 広場〉は 入れない ＝ calm で 止まらない ように。ルーラの 行き先には しない）
 export const QV_MEET_C15B = [
   {
     id: 'a21', ...PLACE, name: '首長の子と水遊び', need: C15B.back, wait: C15B.back,

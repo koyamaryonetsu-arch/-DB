@@ -4,7 +4,7 @@
 import { C15C, C15C_MAP } from '../maps/c15c-flags.js';
 import { QV_ITEM } from './qv-items.js';
 
-const PLACE = { part: 5, place: C15C_MAP.village, map: C15C_MAP.village, town: '太鼓の村', calm: true };
+const PLACE = { part: 5, place: C15C_MAP.village, map: C15C_MAP.village, town: '太鼓の村', calm: true, rect: [38, 30, 9, 14] }; // rect … 歩いて 入ると 出会いが 始まる わく（密林からの 東の 道。物語の 行き先〈大太鼓・東の 出口〉は 入れない ＝ calm で 止まらない ように。ルーラの 行き先には しない）
 export const QV_MEET_C15C = [
   {
     id: 'a24', ...PLACE, name: '太鼓のセッション', need: C15C.feast, wait: C15C.feast,
