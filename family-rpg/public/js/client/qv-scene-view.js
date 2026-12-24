@@ -72,6 +72,7 @@ export function noteQs(f, qs) {
   v.look = qs.c || null;
   v.open = qs.w ? new Set(qs.w.map(([x, y]) => `${x},${y}`)) : null;
   v.flow = qs.f || null;
+  if (qs.f?.yu) f.yu16 = qs.f.yu; // 第156回: 湯かげん（場面が おわった あとの 話の 間も、さいごの ぐあいの 絵の まま）
   noteKing(v, qs);
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);

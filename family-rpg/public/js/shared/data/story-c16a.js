@@ -89,7 +89,7 @@ const seeScene = () => {
     ...N('景色が真ん中で\n半分に分かれている。'),
     ...S(CZ, '左は、夏です。\n右は、…冬です。'),
     ...S(NO, '何を言って…。\n……本当だな。'),
-    ['fade', 'out'], ['teleport', VAL, x, y, 'down'], ['look', x, y - 0.6], ['guestHide', true], bd(x - 2.7, y - 0.4, 'down'), snow(true), ['wait', 500], ['fade', 'in'], ['wait', 900],
+    ['fade', 'out'], ['teleport', VAL, x, y, 'down'], ['night', 'day'], ['look', x, y - 0.6], ['guestHide', true], bd(x - 2.7, y - 0.4, 'down'), snow(true), ['wait', 500], ['fade', 'in'], ['wait', 900],
     ...N('さかい目をまたいで立ってみた。\n右の肩にだけ、雪がつもった。'),
     ...S(SP, '見て見て！\n半分だけ、雪だるま！'),
     ...S(NO, '笑ってるがな。\nお前も、半分だぞ。'),
@@ -99,7 +99,7 @@ const seeScene = () => {
     ...N('そのさかい目の真ん中で\n小さな竜が丸くなって寝ている。'),
     ...S(SP, '…ここが、一番いいんだって。'),
     ...S(NO, '決まりだ。おれたちも、ここで寝る。\n暑ければ右、寒ければ左へ転がれ。'),
-    ['look'], ['remove', 'bd'], ['guestHide', false], ...mark(C16A.valley), objStep(),
+    ['fade', 'out'], ['look'], ['remove', 'bd'], ['guestHide', false], ['night'], ['wait', 300], ['fade', 'in'], ...mark(C16A.valley), objStep(),
     ...nameScene(),
   ];
 };
