@@ -8,7 +8,7 @@
 //   → 第4部の さいごの 目標の 文は、開いて いれば C15A_GO_OBJ に する
 // ★ 第2幕からの 足し方: maps/c15b-flags.js・data/story-c15b.js を 作り、下の 表に 1つ・applyCh15 に 1行
 // story.js・story-c12*.js〜c14*.js を import しない こと
-import { PART5_C15A_OPEN, C15_CHAPTER_TITLE } from '../maps/c15a-flags.js';
+import { PART5_C15A_OPEN, C15_CHAPTER_TITLE, C15A } from '../maps/c15a-flags.js';
 import { applyCh15a, c15aTitleSteps, CH15A_PROGRESS, CH15A_OBJECTIVE_TARGETS, CH15A_OBJECTIVE_TALK } from './story-c15a.js';
 // 第151回: 第2幕「草の海」
 import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
@@ -35,6 +35,8 @@ export function ch15Tables(open = PART5_C15A_OPEN, open2 = PART5_C15B_OPEN, open
 const TABLES = ch15Tables();
 export const CH15_PROGRESS = TABLES.progress;
 export const CH15_OBJECTIVE_TARGETS = TABLES.targets;
+// 場面の とちゅうで 切れて、しるしだけ 進んだ 人の 古い 目標（入り直した 時に progress.js の repairObjective が なおす。第1章の 目標は 全部 しるしだけで 決まる）
+export const c15StaleObjective = (c) => !!c?.flags?.[C15A.start] && CH15_PROGRESS.some(([, t]) => t === c.objective) && c.objective !== CH15_PROGRESS.filter(([k]) => k(c)).pop()?.[1];
 export const CH15_OBJECTIVE_TALK = TABLES.talk;
 
 export function applyCh15(SCRIPTS, STORY_SCRIPTS) {
