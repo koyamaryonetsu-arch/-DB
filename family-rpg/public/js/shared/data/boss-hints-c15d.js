@@ -12,8 +12,8 @@ export const C15D_BOSS_HINTS = {
   ],
   [C15D_BATTLE.king]: [
     '大口は、こわい。だが、開いている間なら、「骨を立てる」ことができる。',
-    '1回で立たなくても、いい。持ち上げた分は、次に残る。みんなで続けろ。',
-    '口に骨が立てば、口は閉じない。そこで一気に攻めろ。半分をこえたら、相棒を信じろ。',
+    '立たなくても、いい。持ち上げた分は次に残る。HPが減ったら、強い回復も使おう。',
+    '口に骨が立てば、口は閉じない。そこで強い技だ。半分をこえたら、相棒を信じろ。',
   ],
 };
 mergeBossHints(C15D_BOSS_HINTS, { who: Object.fromEntries(Object.keys(C15D_BOSS_HINTS).map((id) => [id, C15D_HINT_WHO])) });
