@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { _TRACKS, TRACK_IDS, GameAudio } from '../public/js/client/audio.js';
 import { C14C_TRACKS, C14C_IDS, C14C_LINES, LANDS, LAND_INST, HOLLOW_MOTIF, CHILD, CHILD_WEAK, landBar, hoshiSong, hoshiReply } from '../public/js/client/audio-c14c.js';
 import {
-  C14D_TRACKS, C14D_IDS, C14D_LINES, LAST_LINE, LAST_LYRICS, LETTER_LEVELS, DEEP_DARK, DEEP_LIGHT, SONG_FORM, SONG_LAST_AT, PARTY_FORM, PARTY_LAST_FORM,
+  C14D_TRACKS, C14D_IDS, C14D_LINES, LAST_LINE, LAST_LYRIC, LETTER_LEVELS, DEEP_DARK, DEEP_LIGHT, SONG_FORM, SONG_LAST_AT, PARTY_FORM, PARTY_LAST_FORM,
 } from '../public/js/client/audio-c14d.js';
 import { C14A_LINES, shift } from '../public/js/client/audio-c14a.js';
 import { C14B_LINES, LAST_NOTE } from '../public/js/client/audio-c14b.js';
@@ -297,17 +297,14 @@ test('第4部 F 第3章 第3幕: 四人の 王の 食卓 … 約束の 夜の �
   assert.equal(pcOf(notesOf(c.segs.C.parts[0]).at(-1)), 7);
 });
 
-test('第4部 F 第3章 第4幕: 歌の さいごの 1行 … 残って いた 1音（レ5）から はじまり、いちばん 高い ソで おわる・歌詞の 案は どれも 音の 数が あう', () => {
+test('第4部 F 第3章 第4幕: 歌の さいごの 1行 … 残って いた 1音（レ5）から はじまり、いちばん 高い ソで おわる・歌詞と 音の 数が あう', () => {
   const ns = lineNotes(LAST_LINE).slice(0, 8);
   assert.equal(ns[0], lineNotes([LAST_NOTE])[0], 'レ5 から');
   assert.equal(ns.at(-1), Math.max(...lineNotes([...C14A_LINES.shareA, ...C14A_LINES.shareB])), '歌の いちばん 高い ソ');
   assert.ok(Math.min(...ns) >= 67);
-  assert.equal(LAST_LYRICS.length, 3);
-  for (const l of LAST_LYRICS) {
-    assert.equal(l.kana.replace(/[ゃゅょ]/g, '').length, 8, l.text);
-    assert.deepEqual(checkText(l.text).filter((p) => p.kind !== 'kana'), [], l.text);
-    assert.ok(!/影|ほしい/.test(l.text));
-  }
+  assert.equal(LAST_LYRIC.text, 'あなたの席だよ');
+  assert.equal(LAST_LYRIC.kana.length, 8);
+  assert.deepEqual(checkText(LAST_LYRIC.text).filter((p) => p.kind !== 'kana'), []);
   // 食卓の 曲: だん 1 は さいごの 1行を 1回だけ → 音が ない
   const c = compileTrack(_TRACKS.c14d_party);
   assert.deepEqual([c.form, formOfPhase(c, 1).form], [PARTY_FORM, PARTY_LAST_FORM]);
@@ -326,10 +323,10 @@ test('第4部 F 第3章 第4幕: 完全な 形（約5分）… ひとりの 笛 
   // だれも 来なかった 日々 → 言いかけた 1音 → 音が ない → …
   const { log } = run('c14d_roll', {}, at('c3') + 2);
   const hold = log.filter((x) => x.t >= at('hold') - 0.01 && x.t < at('c3') - 0.01);
-  assert.equal(hold.length, 1, '1音だけ');
-  assert.ok(Math.abs(midiOf(hold[0].f) - 74) < 0.01);
+  assert.deepEqual([...new Set(hold.map((x) => Math.round(midiOf(x.f))))], [74], '1音（レ5）だけ');
+  assert.ok(longestRest(log, at('hold') - 1, at('c3')) <= 0.5, '小さく のばして、音は 止めない（こわれたと 思われない）');
   assert.ok(new Set(log.filter((x) => x.t >= at('c3') - 0.01).map((x) => x.inst || x.d)).size >= 6, 'みんなで');
-  assert.ok(longestRest(log, 0, at('hold')) <= 1.2, 'そこまでは 途切れない');
+  assert.ok(longestRest(log, 0, at('hold')) <= 1.2, 'そこまでも 途切れない');
   // さいごの 1行は さいごまで とって おく
   const last = shape(lineNotes(LAST_LINE).slice(0, 8));
   for (const nm of SONG_LAST_AT) {
