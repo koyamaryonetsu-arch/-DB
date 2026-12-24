@@ -262,6 +262,17 @@
 - 重さ: 2Dの草は4×4マスを1まいにまとめ、よこの帯でゆらす（ななめの変形は使わない）。見えている枚数より作りおきを少なくしない（少ないと毎回作りなおして重くなる）
 - テスト: `test/c15a-art.test.js`
 
+## 実装メモ: 絵（第1章 第3幕「ドンドコ村」。第153回 絵の係）
+
+- 地面: `render/tiles-c15c.js`（1521〜1564）。第1幕の `tiles-c15a.js` の `C15A_EXT` に、となりの見方と下の地面を足す（読みこみの輪を作らないため）。壁3つ（岩・がけ・しげみ）の mask は、貝の壁と同じ
+- 立っている物: `render/c15c-scene-parts.js`。2マス以上の物は左上のマスだけに絵、残りは `FILL`。第3幕の絵（`c: 1`）がある地図は、その地図で使う絵だけを1まいにならべる（`c15-scenery.js` の `setFor`。最近の3枚まで）
+- 地図に書く値: `scenery` の `bigtree`・`fall0`（はば4マス。となりは x+4）・`ship15c`、`outside: 'c15leaf'`（上から見た木のてっぺん）
+- 人と太鼓の合図: `render/c15c-npc-art.js`。たたき方は `C15C_SIG_BEAT` の1か所で、絵の下の丸もここから作る。ふきだしつきは `c15c_sig_1_say`〜`5_say`
+- 魔物: `render/mon-fine-c15c.js`。中ボス: `render/mon-fine-c15c-boss.js`（`c15c_cage`・`~open` つかまえる前・`~full` 中にだれかいる）。船長と子分は `mon-fine-c15c-crew.js`
+- 戦いの背景: `render/c15c-bg.js`（`c15c_village`・`c15c_jungle`・`c15c_fall`・`c15c_cove`。夜は `_night`）
+- ゆれるつる: 人物の絵 `c15c_vine`（足もと＝下の輪の底。高さは約4マス半）。タイル `LIANA` は木と枝だけ。ゆれは台本が場所で付ける
+- テスト: `test/c15a-art.test.js` のおわり
+
 ## 実装メモ: 船団の絵（第1章 第3幕。第153回 C2係。幕は閉じたまま）
 - 船団の絵（C2係）: 名前と色は `render/c15c-crew-look.js` の1か所（`CREW_NAME`・`CREW_LOOK`）。形は `c15c-crew-parts.js`（地図の人と戦いで同じ形を使う）
   - 地図の人・顔 `c15c-crew-art.js`: `c15c_captain`・`c15c_ukio`・`c15c_omori`・`c15c_reel`・`c15c_tick`（うしろに `_odoroku`・`_warau`・`_sabishii`・`_gaman`、顔は `_face`・`_face_<気もち>`）。`c15c_tick_hug`（船長へ うでをのばす）。転がるたる `c15c_barrel`（2コマ）・`c15c_barrel_0`〜`7`（1周を8つに分けた絵）
