@@ -249,3 +249,15 @@
 - **たしかめ方**: `test/c15c-a.test.js`。開けた 形は `node --import ./test/c15a-open-hook.mjs test/c15c-play.mjs check`・`test/c15c-quests-play.mjs`
 - **仮の 物（絵の 係が 入れかえる）**: `render/tiles-c15cx.js`（1521〜1564 の タイル）・`render/c15c-npc-art.js`（村の 人・船団・合図の 絵。出す 名前は `paintC15cSpecial`・`C15C_SPECIALS`・`C15C_SIG_BEAT`）・大きな 絵 `bigtree`・`ship15c`・`fall0`（`SCENE_PARTS`。ない 間は 出ない）
 - **戦い**: `c15c_cage`（からくりおり）・`c15c_captain`（船長）と 出る 表 `C15C_TABLE` は 戦いの 係。表が ない 間は 魔物が 出ない
+## 実装メモ: 絵（第1章 第1幕。第150回 絵の係）
+
+- 地面: `render/tiles-c15a.js`（1301〜1360）。となりの地面は、かど4つの濃さ（mask）でまるく入りこむ。貝の床・壁・てっぺん・空は、4×4マスでつながる大きなもよう（variant = 場所）。貝の壁の mask は 64＋あいている向き（1北・2東・4南・8西）、128を足すといつも上の面（2.5D）
+- 立っている物: `render/c15-scenery.js` の `SCENE_OF`（タイル → 絵の名前）と `c15-scene-parts.js` の `SCENE_PARTS`（絵）。タイルを1つ足す時は、この2つと `C15A_STAND`（下は周りの地面）に足す
+- 地図に書く値: `herd`（首長の群れ。場所は時刻だけで決まり、全員に同じに見える。`shared/c15-herd.js`）・`prints`（大足あと。`dry` は水なし）・`scenery`（`k: 'tower'` など大きな絵）・`outside`（`c15sea`・`c15grass`・`c15sky`）・`nightGlow`（夜の明かり。`flag` つき）
+- 夜の明るさ: `render/c15-light.js`（`kind: 'field'` の地図だけ。かけ算の1まい）
+- 相棒: `render/c15-buddy-art.js`。形は `KIND` の1行で変わる（`'trike'` 三本角・`'longneck'` 首長）。4段の体つきは `STAGES`。頭・首・体は別の部品
+- 人・卵・葉・島の影: `render/c15a-npc-art.js`
+- 魔物とボス: `render/mon-fine-c15a.js`・`mon-fine-c15a-boss.js`。姿ちがいは `~up`・`~dizzy`・`~mirror`・`~naked`・`~tight`。どちらのボスもたおれず、座りこむ
+- 戦いの背景: `render/c15a-bg.js`（`c15a_beach`・`c15a_grass`・`c15a_shell`。夜は `_night`）
+- 重さ: 2Dの草は4×4マスを1まいにまとめ、よこの帯でゆらす（ななめの変形は使わない）。見えている枚数より作りおきを少なくしない（少ないと毎回作りなおして重くなる）
+- テスト: `test/c15a-art.test.js`
