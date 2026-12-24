@@ -38,3 +38,12 @@ test('乗った 時の 絵の 5段め: 頭だけ ちがい、くら・足・乗�
     assert.ok(n > 500, `${n}`); assert.deepEqual([rear, low], [0, 0]);
   }
 });
+test('森の 魔物 4ひき: 動く・はしで 切れない・古い 絵の 代わりが ボスにも ある', async () => {
+  const { C16D } = await import('../public/js/client/render/mon-fine-c16d.js'), { C16D_BOSS } = await import('../public/js/client/render/mon-fine-c16d-boss.js'), { MONSTER_ART } = await import('../public/js/client/render/monsters.js'), F = await import('../public/js/client/render/mon-fine.js');
+  assert.deepEqual(Object.keys(C16D), ['c16d_mouse', 'c16d_shroom', 'c16d_moleling', 'c16d_jelly']);
+  for (const id of [...Object.keys(C16D), ...Object.keys(C16D_BOSS)]) assert.deepEqual(MONSTER_ART[id].size, F.MON_FINE[id].size, id);
+  for (const id of Object.keys(C16D)) {
+    const a = F.paintMon({ art: id, f: 0 }), b = F.paintMon({ art: id, f: 2 }); assert.ok(!Buffer.from(a.rgba.buffer).equals(Buffer.from(b.rgba.buffer)), id);
+    for (let f = 0; f < F.FRAMES; f++) { const m = F.paintMon({ art: id, f }); for (let y = 0; y < m.h; y++) assert.ok(m.rgba[y * m.w * 4 + 3] < 255 && m.rgba[((y + 1) * m.w - 1) * 4 + 3] < 255, `${id} ${f} よこ`); for (let x = 0; x < m.w; x++) assert.ok(m.rgba[x * 4 + 3] < 255, `${id} ${f} 上`); }
+  }
+});
