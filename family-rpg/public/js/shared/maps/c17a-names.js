@@ -18,5 +18,5 @@ export const KP17 = '{n:keeper}'; // 話す 人の 名前にも つかえる（w
 if (!LAND.keeper) LAND.keeper = { kind: 'ひと', before: '四角いひと', ideas: ['コツン', 'ドスンコ', 'こけまる', 'ハッパ', 'トコトコ', 'しかっくん', 'もこけ', 'コロリン', 'フワドス', 'トントン', 'チリン'] };
 // ねむる ロボットは 4しゅ（四角・背が 高い・まるい・小さい）。後ろに '_b' 毛布・'_nest' 鳥の 巣・'_walk' 歩く
 export const roboArt17 = (i, s = '') => `c17x_robo${['', '2', '3', '4'][i % 4]}${s}`;
-// 森が 鳴る 場面: 絵の 係の c17x_wave（役者 1人で 地図じゅうの 葉が ゆれる）が できたら true に。false の 間は c17x_ring を 木ごとに 出す
-export const C17A_WAVE = false;
+// 森が 鳴る 場面: 絵の 係の c17x_wave（役者 1人で 地図じゅうの 葉が ゆれる）が できたので true（第159回）。false に すると c17x_ring を 木ごとに 出す
+export const C17A_WAVE = true;

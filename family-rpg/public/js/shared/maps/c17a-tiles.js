@@ -7,5 +7,7 @@ const OLD = {
   WALL: 'C16D_WALL', ROOM: 'C15D_SLATE', RUG: 'C15D_STRAW', LINES: 'C16D_SIGN', STONE: 'C16D_ROCK', BASKET: 'C15C_BASKET', LAMP: 'C16D_LAMP_ON', BACK: 'C16D_DOOR', OPEN: 'C16D_PALE',
 };
 export const TE = Object.fromEntries(Object.entries(OLD).map(([k, old]) => [k, T[`C17A_${k}`] ?? T[old]]));
+// 大きな 物の よこの マス（まん中の マスの 絵が 3マスぶん ある）: 部屋の 入り口・開いた 大とびら
+TE.GATE_SIDE = T.C17A_GROUND !== undefined ? TE.PATH : TE.GATE_ON; TE.OPEN_SIDE = T.C16D_PALE;
 export const TE_OLD = OLD;
 export const C17A_TILES_READY = T.C17A_GROUND !== undefined;

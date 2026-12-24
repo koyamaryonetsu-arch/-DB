@@ -1,6 +1,8 @@
 // 第5部 第3章 第1幕（第159回 物語の 係）: 卵番・ねむる ロボット・毛布・小物の【仮の 形】。本物の 絵は 絵の 係が 同じ 名前で かく（一覧は docs/part5-c17a.md）
 //   paintC17aSpecial（render/c17a-npc-art.js）が できたら、そちらを 先に つかう ように 1行 つなぐ
 import { Painter } from './pixel.js';
+import { paintC17aSpecial } from './c17a-npc-art.js';
+import { paintC17aRobo } from './c17a-robo-art.js';
 
 const L = '#2c3a34', MET = '#c8ccb0', MET2 = '#a0a890', MET3 = '#e6e8d0', MOSS = '#6fa860', MOSS2 = '#8cc474', MOSS3 = '#4f8450', EYE = '#ffb858', DARK = '#4a5648', IRON = '#8c9c94';
 const done = (p, oc = L) => ({ p, oc });
@@ -31,6 +33,7 @@ function pika(p, x, y, { sleep = 0, clean = 0, f = 0 } = {}) {
 }
 export function paintC17xSpecial(kind, dir, f0) {
   if (!kind.startsWith('c17x_')) return null;
+  const fine = paintC17aSpecial(kind, dir, f0) || paintC17aRobo(kind, dir, f0); if (fine) return fine; // 本物の 絵が ある 物は そちら
   const f = f0 % 2, k = kind.slice(5), flip = dir === 'left';
   if (k.startsWith('keeper')) {
     const s = k.slice(7);
@@ -53,7 +56,8 @@ export function paintC17xSpecial(kind, dir, f0) {
   if (k === 'hat') { const p = new Painter(20, 12); p.ellipse(10, 8, 9, 3, '#38406c'); p.rect(4, 2, 12, 6, '#4a5490'); p.hline(4, 15, 7, '#e8c860'); p.rect(9, 3, 3, 3, '#f4ecd8'); return done(p); }
   if (k === 'bird') { const p = new Painter(12, 10); p.ellipse(6, 6, 4, 3, '#e8d070'); p.ellipse(flip ? 3 : 9, 3, 2, 2, '#f4e294'); p.rect(4, f ? 3 : 5, 4, 2, '#c8a848'); return done(p); }
   if (k === 'dent') { const p = new Painter(20, 12); p.rect(2, 2, 16, 8, '#3c4844'); p.rect(3, 3, 14, 6, '#55625c'); return done(p, null); }
+  if (k === 'wave') return done(new Painter(2, 2), null); // 見えない。葉の 絵が じぶんで 光る（c17a-ring.js の ringNow が 'ring17' の 場所と 始まりの 時を 見る）
   if (k === 'ring') { const p = new Painter(16, 16); for (let a = 0; a < 24; a++) p.set(8 + Math.cos(a / 24 * 6.29) * (f ? 7 : 5), 8 + Math.sin(a / 24 * 6.29) * (f ? 7 : 5), '#fff2c0'); p.rect(6, 5, 4, 5, '#dfeedd'); p.rect(7, 10, 2, 2, '#fff8dc'); return done(p, null); } // 葉が 鳴る 光
   return null;
 }
-export const C17X_SPECIALS = ['', '_fly', '_hand', '_leaf', '_roll', '_hold', '_sit', '_sleep', '_tuck', '_knock', '_land'].map((s) => `c17x_keeper${s}`).concat(['robo', 'robo_b', 'robo_nest', 'robo_walk', ...['2', '3', '4'].flatMap((n) => ['', '_b', '_nest', '_walk'].map((s) => `robo${n}${s}`)), 'shop', 'pika', 'pika_clean', 'pika_sleep', 'hold1', 'hold2', 'hold3', 'blanket_open', 'fold', 'corner', 'umb', 'egg', 'bug', 'hat', 'bird', 'dent', 'ring'].map((s) => `c17x_${s}`));
+export const C17X_SPECIALS = ['', '_fly', '_hand', '_leaf', '_roll', '_hold', '_sit', '_sleep', '_tuck', '_knock', '_land'].map((s) => `c17x_keeper${s}`).concat(['wave', 'robo', 'robo_b', 'robo_nest', 'robo_walk', ...['2', '3', '4'].flatMap((n) => ['', '_b', '_nest', '_walk'].map((s) => `robo${n}${s}`)), 'shop', 'pika', 'pika_clean', 'pika_sleep', 'hold1', 'hold2', 'hold3', 'blanket_open', 'fold', 'corner', 'umb', 'egg', 'bug', 'hat', 'bird', 'dent', 'ring'].map((s) => `c17x_${s}`));

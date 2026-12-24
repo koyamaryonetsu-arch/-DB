@@ -18,9 +18,10 @@ import { makeCanvas } from './pixel.js';
 import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
 import { meltSheet } from './c16bc-ground.js';
+import { ringNow, glint, glintLean, goldLeaf, GLINT_VERT, GLINT_FRAG } from './c17a-ring.js'; // 第159回: 鉄の 葉
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
-const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`];
+const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`], g16 = (k) => T[`C16D_${k}`], a17 = (k) => T[`C17A_${k}`];
 // 第2章: 絵を 場所の 雪の 量（0 夏〜1 冬）で えらぶ。いちばん おわりの 物が、ならびの 番号を かえす
 const by3 = (s) => (s < 0.3 ? 0 : s < 0.72 ? 1 : 2);
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
@@ -51,21 +52,25 @@ export const SCENE_OF = {
   [c16('OVEN')]: [['ioven'], 1, 0.9, 0], [c16('OVEN_ON')]: [['iovenon0'], 1, 0.9, 0], [c16('TABLE')]: [['itable'], 0.5, 0.88, 0], [c16('TABLE_ON')]: [['itableem0'], 0.5, 0.88, 0], [c16('ROOT')]: [['iroot'], 0.5, 0.9, 0], [c16('ROOT_ON')]: [['irooton0'], 0.5, 0.9, 0],
   // 第158回 第2章 第4幕（絵は c16d-scene-parts.js。心ぞうは よこ 5マス・たて 2マスの 下の まん中、とびらは よこ 3マスの まん中。のこりは FILL。根の アーチ grootr・grootb は map.scenery で）
   [g16('SHROOM')]: [['gshroom0', 'gshroom1', 'gshroom2'], 0.5, 0.86, 0.1], [g16('SHROOMS')]: [['gcaps0', 'gcaps1'], 0.5, 0.86, 0.12], [g16('FERN')]: [['gfern0', 'gfern1'], 0.5, 0.86, 0.12], [g16('BELL')]: [['gbell0', 'gbell1'], 0.5, 0.86, 0.12], [g16('ROCK')]: [['gstone0', 'gstone1'], 0.5, 0.88, 0.06], [g16('GEMR')]: [['fgem'], 0.5, 0.88, 0.04], [g16('GEMB')]: [['icegem'], 0.5, 0.88, 0.04], [g16('TWIN')]: [['gtwin'], 0.5, 0.88, 0.04], [g16('PILLAR')]: [['gpillar'], 0.5, 0.88, 0], [g16('LAMP')]: [['glamp'], 0.5, 0.88, 0], [g16('LAMP_ON')]: [['glampon0'], 0.5, 0.88, 0], [g16('DRUM')]: [['gdrum'], 0.5, 0.86, 0], [g16('DRUM_ON')]: [['gdrumon0'], 0.5, 0.86, 0], [g16('HEART1')]: [['hearta0'], 0.5, 0.88, 0], [g16('HEART2')]: [['heartb0'], 0.5, 0.88, 0], [g16('HEART3')]: [['heartc0'], 0.5, 0.88, 0], [g16('DOOR')]: [['gdoor'], 0.5, 0.88, 0], [g16('SIGN')]: [['gsign16'], 0.5, 0.86, 0],
+  // 第159回 第3章 第1幕（絵は c17a-scene-parts.js。木の 葉は WITH で 幹と おなじ 所に かさねる）
+  [a17('TREE')]: [['itrunk0', 'itrunk1', 'itrunk2'], 0.5, 0.86, 0.1], [a17('TRUNK')]: [['ibig'], 0.5, 0.88, 0], [a17('ROCK')]: [['irock0', 'irock1'], 0.5, 0.88, 0.06], [a17('WORD')]: [['iword17'], 0.5, 0.9, 0], [a17('PILE')]: [['imoss'], 0.5, 0.88, 0], [a17('GATE')]: [['igate'], 0.5, 0.9, 0], [a17('GATE_ON')]: [['igateon'], 0.5, 0.9, 0], [a17('LINES')]: [[0, 1, 2, 3, 4].map((i) => `ilines${i}`), 0.5, 1.02, 0, (n, z, x) => Math.max(0, Math.min(4, x - 4))], [a17('STONE')]: [['istone0', 'istone1'], 0.5, 0.84, 0, (n, z, x) => x & 1],
+  [a17('BASKET')]: [['ibasket'], 0.5, 0.84, 0], [a17('LAMP')]: [['olamp'], 0.5, 0.86, 0], [a17('BACK')]: [['iback'], 0.5, 1.02, 0], [a17('OPEN')]: [['gdooron'], 0.5, 0.96, 0],
   [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['glowshroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
 };
+const WITH = { itrunk0: 'ileaf0', itrunk1: 'ileaf1', itrunk2: 'ileaf2', ibig: 'ibigleaf' }; // 第159回: いっしょに 出す 絵（手前に かさねる）
 const ANIM = { glampon0: [2, 760], gdrumon0: [2, 420], hearta0: [4, 560], heartb0: [4, 560], heartc0: [4, 560], flampon0: [2, 640], ftableice0: [2, 900], frooton0: [2, 900], ilampon0: [2, 640], iovenon0: [2, 520], itableem0: [2, 640], irooton0: [2, 900], ylamp0: [2, 660], blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 // 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
-const WALLY = /^(gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^(froot|iroot)on/;
-const FLIPS = /^(gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
+const WALLY = /^(igate|ilines|iback|gdoor|froot|iroot|idoor|iword|ifossil)/, OPEN = /^((froot|iroot)on|igateon|gdooron)/;
+const FLIPS = /^(irock|gshroom|gcaps|gfern|gbell|gstone|fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
 const FIRST = /^(glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
 export function sceneSet() { return last || set || (set = setOf(Object.keys(SCENE_PARTS).filter((k) => !SCENE_PARTS[k].c))); }
 // 第3・4幕の 絵（大きい）が ある 地図は、その 地図で つかう 絵だけを 1まいに ならべる（とびら・旗で あとから 出る 物も 入れて おく）。さいきんの 3まいまで
 function setFor(m) {
-  const names = new Set(), add = (id) => { for (const k of SCENE_OF[id]?.[0] || []) names.add(k); };
+  const names = new Set(), add = (id) => { for (const k of SCENE_OF[id]?.[0] || []) { names.add(k); if (WITH[k]) names.add(WITH[k]); } };
   for (const id of new Set(m.tiles)) add(id);
   for (const g of m.gates || []) { add(g.open); add(g.closed); for (const [, id] of g.levels || []) add(id); }
   for (const s of m.scenery || []) names.add(s.k);
@@ -93,8 +98,9 @@ export function sceneOf(f) {
     const o = SCENE_OF[id];
     if (!o) continue;
     const hay = id === T.C15A_TALL || id === T.C15A_THICK, hx = hay ? x & 15 : x, hy = hay ? y & 3 : y; // 草の ならびは 16×4マスで くり返す（2D で たばを 使いまわす）
-    const [ks, dx, dy, j, pick] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[pick ? pick(snowAt(m, x + 0.5, y + 0.5) ?? 0, z) : Math.floor(z * ks.length) % ks.length];
+    const [ks, dx, dy, j, pick] = o, r = hash2(hx, hy, 301), q = hash2(hx, hy, 302), z = hash2(hx, hy, 303), k = ks[pick ? pick(snowAt(m, x + 0.5, y + 0.5) ?? 0, z, x) : Math.floor(z * ks.length) % ks.length];
     list.push({ k, x: x + dx + (r - 0.5) * 2 * j, y: y + dy + (q - 0.5) * 2 * j, s: (SIZE[k] || 1) * (j ? 0.9 + hash2(hx, hy, 304) * 0.2 : 1), hay: hay ? [x, y, id === T.C15A_THICK] : null, flip: FLIPS.test(k) && z * 97 % 1 > 0.5 });
+    if (WITH[k]) { const e = list[list.length - 1]; list.push({ ...e, k: WITH[k], y: e.y + 0.004 }); }
   }
   for (const s0 of m.scenery || []) if ((!s0.flag || f.hasFlag(s0.flag)) && !(s0.not && f.hasFlag(s0.not))) { any = true; if (SCENE_PARTS[s0.k]) list.push({ s: 1, ...s0 }); } // まだ 無い 絵は 出さない
   if (!any && !m.prints) { f.sceneMem = { m, none: true }; return null; }
@@ -223,19 +229,29 @@ export function scenePrints2D(f, ctx, camX, camY, vw, vh) {
     ctx.imageSmoothingEnabled = true; ctx.drawImage(c, x, y, w, h); ctx.imageSmoothingEnabled = false;
   }
 }
+// 第159回: 鉄の 森は 木が 高い。主人公の 手前に 立つ 木は、2D では うすく・2.5D では 主人公の まわりだけ あみ目に すける（SEE17）。ほかの 地図は かわらない
+const SEE = /^(itrunk|ileaf|ibig)/, u01 = (v) => Math.max(0, Math.min(1, v));
+export function seeThrough(X, Y, P, z, mx, my) { return 1 - 0.58 * Math.min(u01((P.w * z / 2 + 8 - Math.abs(X - mx)) / 12), u01((Y - my) / 8), u01((my - (Y - P.h * z)) / 14)); }
+const SEE17 = `if (vMe17.z > 0.0) { vec2 s17 = (vPos17.xy / vPos17.w - vMe17.xy) * vMe17.zw; float r17 = length(s17 * vec2(0.62, 0.8)), k17 = 0.34 + 0.7 * smoothstep(1.1, 2.0, r17); vec2 c17 = mod(floor(gl_FragCoord.xy), 2.0); if ((c17.x + c17.y == 1.0 ? 0.62 : 0.12) + c17.y * 0.25 > k17) discard; }`;
+const ME17 = `
+  vPos17 = gl_Position; vMe17 = vec4(0.0);
+  if (uFolk[0].z > 0.5 && b15.z > uFolk[0].y + 0.3) { vec3 m17 = vec3(uFolk[0].x, 0.0, uFolk[0].y) + uUp * 0.7; mat4 v17 = projectionMatrix * viewMatrix; vec4 a17 = v17 * vec4(m17, 1.0), x17 = v17 * vec4(m17 + vec3(1.0, 0.0, 0.0), 1.0), y17 = v17 * vec4(m17 + uUp, 1.0); vMe17 = vec4(a17.xy / a17.w, 1.0 / max(0.001, abs(x17.x / x17.w - a17.x / a17.w)), 1.0 / max(0.001, abs(y17.y / y17.w - a17.y / a17.w))); }`;
 export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
   const S = sceneOf(f);
   if (!S?.list) return;
   layGrass(f);
-  const A = S.set || sceneSet(), now = f.time, folk = sceneFolk(f), y0 = Math.max(0, Math.floor(camY / TS) - 1), y1 = Math.min(S.rows.length - 1, Math.floor((camY + vh) / TS) + 12);
+  const A = S.set || sceneSet(), ring = ringNow(f), now = f.time, folk = sceneFolk(f), y0 = Math.max(0, Math.floor(camY / TS) - 1), y1 = Math.min(S.rows.length - 1, Math.floor((camY + vh) / TS) + 12);
   const all = [f.me, ...f.others.values(), ...f.actors.values(), ...f.syms.values(), ...f.npcState.values(), ...folk];
   const one = (e) => {
     if (e.done === 2) return;
     const a = ANIM[e.k], k = a ? e.k.replace(/0$/, Math.floor(now / a[1]) % a[0]) : e.k, X = e.x * TS - camX, Y = e.y * TS - camY, { P } = e;
     if (X + P.w * e.s < 0 || X - P.w * e.s > vw || Y - P.h * e.s > vh || Y + 8 < 0 || !A.has(k)) return;
     objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : OPEN.test(e.k) ? e.y - 0.6 : e.y, draw: () => {
-      const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [lean, low] = bend(e, folk, now);
-      ctx.save(); ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); ctx.restore();
+      const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [l0, low] = bend(e, folk, now), gl = P.glint ? glint(ring, e.x, e.y, now / 1000) : 0, lean = l0 + glintLean(gl, e.x, now / 1000);
+      ctx.save(); const see = SEE.test(e.k) ? seeThrough(X, Y, P, z, f.me.x * TS - camX, f.me.y * TS - camY) : 1; if (see < 1) ctx.globalAlpha = see;
+      ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h);
+      if (gl > 0.03) { const g = (A.gold ||= new Map()); let o = g.get(k); if (!o) g.set(k, o = goldLeaf(A.canvas, ax * K, ay * K, w * K, h * K)); ctx.globalAlpha = Math.min(1, gl) * see; ctx.drawImage(o, -P.x, -P.y, w, h); } // 光る 葉
+      ctx.restore();
     } });
   };
   let nh = 0, nb = 0;
@@ -371,7 +387,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c17iron: { tile: T.C17A_CLIFF, v: 0, m: 17, big: 16, mixed: 6, y: -0.03, light: 0.86 }, c17room: { tile: T.C17A_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16forest: { tile: T.C16D_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16heart: { tile: T.C16D_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
@@ -387,15 +403,20 @@ const VERT = `
   if (w15 <= 0.0 && aLay.y > 0.0) { vec3 q15 = cameraPosition - transformed; transformed += q15 * (aLay.y * up15 - aLay.x) / length(q15); }
 `;
 export class Scene3D {
-  constructor(THREE, UP, pull) { this.THREE = THREE; this.UP = UP; this.pull = pull; this.now = { value: 0 }; this.folk = { value: Array.from({ length: 8 }, () => new THREE.Vector3()) }; }
+  constructor(THREE, UP, pull) { this.THREE = THREE; this.UP = UP; this.pull = pull; this.now = { value: 0 }; this.ring = { value: new THREE.Vector3(0, 0, -1) }; this.folk = { value: Array.from({ length: 8 }, () => new THREE.Vector3()) }; }
   texOf(canvas, mip) { const { THREE } = this, x = new THREE.CanvasTexture(canvas); x.magFilter = 1006; x.minFilter = mip ? 1008 : 1006; x.generateMipmaps = !!mip; x.colorSpace = THREE.SRGBColorSpace; return x; }
-  material(S) {
+  material(S, gl) { // gl … 光る 葉が ある 地図だけ、しきを 足す
     const { THREE } = this, m = new THREE.MeshBasicMaterial({ map: this.texOf(S.canvas, true), alphaTest: 0.5, side: 2 });
+    if (gl) m.customProgramCacheKey = () => 'scene15gl17';
     m.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, { uNow: this.now, uFolk: this.folk, uUp: { value: this.UP }, uPull: { value: this.pull } });
+      Object.assign(s.uniforms, { uNow: this.now, uFolk: this.folk, uUp: { value: this.UP }, uPull: { value: this.pull }, ...(gl ? { uRing: this.ring } : {}) });
       s.vertexShader = `attribute vec4 aBase; attribute vec4 aSide; attribute vec2 aLay; uniform float uNow; uniform vec3 uFolk[8]; uniform vec3 uUp; uniform float uPull;\n${s.vertexShader}`
         .replace('#include <uv_vertex>', '#include <uv_vertex>\n  if (aSide.y > 0.0) vMapUv.x += aSide.y * mod(floor(uNow * 1000.0 / aSide.w), aSide.z);')
         .replace('#include <begin_vertex>', VERT);
+      if (gl) {
+        s.vertexShader = s.vertexShader.replace('void main() {', `uniform vec3 uRing; varying vec3 vGl17;${GLINT_VERT}\nvoid main() {`).replace('  up15 *= low15;', '  vGl17 = vec3(aSide.x, aBase.z, 0.0); if (aLay.y < -0.5 && aLay.x <= 0.0) { vGl17.z = gl17(b15.xz, uNow, uRing); lean15 += vGl17.z * 0.045 * sin(uNow * 5.2 + b15.x * 1.7); }\n  up15 *= low15;').replace('varying vec3 vGl17;', 'varying vec3 vGl17; varying vec4 vPos17; varying vec4 vMe17;').replace('#include <project_vertex>', `#include <project_vertex>${ME17}`);
+        s.fragmentShader = `uniform float uNow; varying vec3 vGl17; varying vec4 vPos17; varying vec4 vMe17;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>\n  ${SEE17}\n  ${GLINT_FRAG}`);
+      }
     };
     return m;
   }
@@ -427,7 +448,8 @@ export class Scene3D {
     this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);
     L.forEach((e, i) => { if (WALLY.test(e.k)) for (let k = 0; k < 4; k++) this.lay.array.set(OPEN.test(e.k) ? [0.5, 0.65] : [0, 0.4], (i * 4 + k) * 2); });
     L.forEach((e, i) => { if (e.flat) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); });
-    this.mat = this.material(A); this.ver = A.ver; this.set = A;
+    const gl = L.some((e) => e.P.glint); if (gl) L.forEach((e, i) => { if (e.P.glint) for (let k = 0; k < 4; k++) this.lay.array.set([0, -1], (i * 4 + k) * 2); });
+    this.mat = this.material(A, gl); this.ver = A.ver; this.set = A;
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; group.add(this.mesh); materials.push(this.mat);
   }
   update(f, dt) {
@@ -436,7 +458,7 @@ export class Scene3D {
     if (!this.mesh) return;
     const laid = layGrass(f);
     if (laid.length) { const S = sceneOf(f); for (const j of laid) { const e = S.list[j], i = this.where.get(e); if (i !== undefined) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); } this.lay.needsUpdate = true; }
-    const l = sceneFolk(f);
+    const l = sceneFolk(f), rg = ringNow(f); this.ring.value.set(rg.x, rg.y, rg.t);
     this.folk.value.forEach((v, i) => (l[i] ? v.set(l[i].x, l[i].y, 1) : v.set(0, 0, 0)));
     // 絵が とどいたら 送りなおす（いっきに そろうまで 少し まつ）
     if (this.ver !== this.set.ver) { this.wait = (this.wait || 0) + dt; if (this.set.ready || this.wait > 350) { this.wait = 0; this.ver = this.set.ver; this.mat.map.needsUpdate = true; } }

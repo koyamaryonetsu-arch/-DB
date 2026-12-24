@@ -23,12 +23,12 @@ const LEG = {
   '%': TE.WALL, o: TE.ROOM, h: TE.RUG, L: TE.LINES, S: TE.STONE, B: TE.BASKET, l: TE.LAMP, D: TE.BACK,
 };
 const SAFE = 'safe:c17a';
-const look = { kind: 'dungeon', indoor: true, under16: 1, ground: TE.GROUND, outside: 'c16rock', bg2d: '#1e2c28' };
+const look = { kind: 'dungeon', indoor: true, under16: 1, ground: TE.GROUND, outside: 'c17iron', bg2d: '#1e2c28' };
 const inside = ([x0, y0, w, h], x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h;
 
 function buildIron() {
-  const P = IRON_POS17A, rows = IRON_ROWS17A, m = base(C17A_MAP.iron, C17A_IRON_NAME, rows, LEG, SAFE, { ...look, bgm: C17A_TRACKS.iron });
-  for (const x of [-1, 0, 1]) { const q = { x: P.door.x + x, y: P.door.y }; gate(m, q, TE.GATE, TE.GATE_ON, C17A.pika); warp(m, q, C17A_MAP.room, ROOM_POS17A.arrive, 'up', after(C17A.pika)); act(m, q.x, q.y, 'c17a_x_gate', after([], C17A.pika)); }
+  const P = IRON_POS17A, rows = IRON_ROWS17A, m = base(C17A_MAP.iron, C17A_IRON_NAME, rows, LEG, SAFE, { ...look, bgm: C17A_TRACKS.iron, air17: { shafts: 1, motes: 1, tint: '255,238,184' } });
+  for (const x of [-1, 0, 1]) { const q = { x: P.door.x + x, y: P.door.y }; gate(m, q, x ? TE.FILL : TE.GATE, x ? TE.GATE_SIDE : TE.GATE_ON, C17A.pika); warp(m, q, C17A_MAP.room, ROOM_POS17A.arrive, 'up', after(C17A.pika)); act(m, q.x, q.y, 'c17a_x_gate', after([], C17A.pika)); }
   chests(m, IRON_CHESTS17A, C17A_CHEST_IDS.slice(0, 4), C17A_CHESTS);
   trig(m, 'c17a_forest_event', P.scene, after(C17A.start, C17A.forest));
   trig(m, 'c17a_robot_event', P.robotScene, after(C17A.forest, C17A.robot));
@@ -59,7 +59,7 @@ function buildIron() {
   return m;
 }
 function buildRoom() {
-  const P = ROOM_POS17A, m = base(C17A_MAP.room, C17A_ROOM_NAME, ROOM_ROWS17A, LEG, SAFE, { ...look, ground: TE.ROOM, outside: 'c16hall', bg2d: '#2c2018', bgm: C17A_TRACKS.room });
+  const P = ROOM_POS17A, m = base(C17A_MAP.room, C17A_ROOM_NAME, ROOM_ROWS17A, LEG, SAFE, { ...look, ground: TE.ROOM, outside: 'c17room', bg2d: '#2c2018', bgm: C17A_TRACKS.room, air17: { motes: 1, tint: '255,196,120', shade: '58,26,10,0.14', spots: [ROOM_POS17A.hole], lamps: 1 } });
   for (const d of P.south) warp(m, d, C17A_MAP.iron, IRON_POS17A.doorIn, 'down');
   chests(m, ROOM_CHESTS17A, C17A_CHEST_IDS.slice(4), C17A_CHESTS);
   trig(m, 'c17a_work_event', P.scene, after(C17A.pika, [C17A_MARK.told, C17A.act1]));
@@ -77,7 +77,7 @@ export function attachC17a(maps, open = PART5_C17A_OPEN) {
   for (const a of m.actions) if (a.script === 'c16d_x_door') { a.script = 'c17a_knock_event'; a.show = after(C17A_NEED, C17A.start); }
   trig(m, 'c17a_knock_event', { x: P.door.x - 1, y: P.door.y + 2, w: 3, h: 1 }, after(C17A_NEED, C17A.start));
   for (const x of [-1, 0, 1]) {
-    const q = { x: P.door.x + x, y: P.door.y }, i = q.y * m.w + q.x, g = { ...q, open: TE.OPEN, closed: m.tiles[i], flag: C17A.start };
+    const q = { x: P.door.x + x, y: P.door.y }, i = q.y * m.w + q.x, g = { ...q, open: x ? TE.OPEN_SIDE : TE.OPEN, closed: m.tiles[i], flag: C17A.start };
     m.gates.push(g); m.gateAt?.set(i, g); warp(m, q, C17A_MAP.iron, IRON_POS17A.arrive, 'up', after(C17A.start));
   }
   for (const x of [-2, 2]) act(m, P.door.x + x, P.door.y, 'c17a_x_door', after(C17A.start));
