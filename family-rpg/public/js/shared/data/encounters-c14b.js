@@ -25,7 +25,7 @@ export const C14B_ZONES = Object.keys(ENCOUNTERS_C14B);
 // きまった 戦い。台本は ['battle', 'c14b_goose']・['battle', 'c14b_giant']
 //   どちらも たおさない（HP 1 で 座りこむ ＝ 勝ち）。にげられない。スピカは かならず 出る
 export const FIXED_C14B = {
-  [C14B_BATTLE.goose]: { group: [[C14B_GOOSE, 1, 1]], bg: C14B_BG.house, bgm: C14B_TRACKS.goose, canFlee: false, boss: true },
+  [C14B_BATTLE.goose]: { group: [[C14B_GOOSE, 1, 1]], bg: C14B_BG.stalk, bgm: C14B_TRACKS.goose, canFlee: false, boss: true },
   [C14B_BATTLE.giant]: { group: [[C14B_GIANT, 1, 1]], bg: C14B_BG.hall, bgm: C14B_TRACKS.giant, canFlee: false, boss: true },
 };
 // 出現表 → 戦いの 背景（client/render/c14b-bg.js）

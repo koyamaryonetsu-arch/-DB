@@ -385,5 +385,34 @@ const qv_dish_sled = {
   },
 };
 
-export const FLOATS = { qv_dish_sled, carpet: carpetA, gold_carpet: goldCarpet, rainbow_carpet: rainbowCarpet, medal_carpet: medalCarpet, cloud, gold_cloud: goldCloud, comet_cloud: cometCloud, typhoon_eye: typhoon, book, flying_card, lotus, broom, shooting_star, crescent, silk_hat, magic_disc, tiny_planet };
+// ───────────── 大男の おさじ（第146回 A班）: みがいた 金の 大きな さじ。すくう 所に すわって、柄が うしろへ 上がる ─────────────
+const spoonM = fineMat({ r: ['#6a4210', '#a06c1c', '#d0983a', '#f0c868', '#fff0b4', '#ffffff'], th: [-0.3, 0.02, 0.4, 0.74, 0.92], ln: '#3a2208' });
+const bowlS = (cv, cx, y, rx) => {
+  cv.part({ ol: 'line' }); cv.poly(shape([[cx - rx, y], [cx - rx * 0.8, y + 5.4], [cx - rx * 0.36, y + 8.6], [cx + rx * 0.36, y + 8.6], [cx + rx * 0.8, y + 5.4], [cx + rx, y]], 4), spoonM, { n: 'sphere', bias: -0.1 });
+  ball(cv, cx, y, rx, 5, spoonM, { bulge: 0.3 }); const id = ball(cv, cx, y + 0.6, rx - 2, 3.8, cloth6('#a8324a'), { bias: -0.1 });
+  for (let i = 0; i < 5; i++) { cv.part({ ol: 'none', clip: id, cast: false }); ball(cv, cx - rx * 0.7 + i * rx * 0.35, y + 1.4 + (i % 2) * 0.8, 1, 0.6, starM, { ol: 'none', clip: id }); }
+};
+const qv_big_spoon = {
+  dim: [96, 96], hopY: (S) => zY(S) + 0.4, crop: () => 33,
+  paint(cv, v, l, S) {
+    const y = 46.4, sw = wave(S.t, 0.2) * 0.8;
+    cv.home(0, zY(S));
+    if (v === 'side') {
+      if (l === 'back') { rod(cv, curve([[42, y + 1], [49, y - 6], [54, y - 17], [56 + sw * 0.3, y - 28]], 6), 1.7, spoonM); ball(cv, 56 + sw * 0.3, y - 30, 3.4, 4, spoonM); ball(cv, 56 + sw * 0.3, y - 30, 1.3, 1.6, gem6('#3aa86a'), { ol: 'soft' }); bowlS(cv, 25, y, 21); return; }
+      cv.part({ ol: 'soft' }); cv.stroke(curve([[4.4, y + 1.6], [14, y + 5.4], [25, y + 6.2], [36, y + 5.4], [45.6, y + 1.6]], 6), 0.7, spoonM, { n: [-0.2, -0.6] });
+      return;
+    }
+    const cx = 23, fr = v === 'front';
+    const handle = () => { rod(cv, curve([[cx, y], [cx + 0.6, y - 12], [cx, y - 28]], 5), 1.8, spoonM); ball(cv, cx, y - 30, 3.6, 4.2, spoonM); ball(cv, cx, y - 30, 1.4, 1.7, gem6('#3aa86a'), { ol: 'soft' }); };
+    if (l === 'back') { if (fr) handle(); bowlS(cv, cx, y, 18); return; }
+    cv.part({ ol: 'soft' }); cv.stroke(curve([[cx - 17, y + 1.8], [cx - 8, y + 5.8], [cx, y + 6.6], [cx + 8, y + 5.8], [cx + 17, y + 1.8]], 6), 0.7, spoonM, { n: [-0.2, -0.6] });
+    if (!fr) handle();
+  },
+  fx(g, v, S, l) {
+    const cx = v === 'side' ? 25 : 23; if (l === 'under') { g.ell(cx, 56.4, v === 'side' ? 22 : 16, 1.3, '#1a1440', 0.22, true); return; }
+    const q = S.t, a = 1.8 * Math.sin(q * Math.PI); g.star(cx - 12 + q * 22, 46 + zY(S), Math.max(0.1, a), '#ffffff');
+  },
+};
+
+export const FLOATS = { qv_big_spoon, qv_dish_sled, carpet: carpetA, gold_carpet: goldCarpet, rainbow_carpet: rainbowCarpet, medal_carpet: medalCarpet, cloud, gold_cloud: goldCloud, comet_cloud: cometCloud, typhoon_eye: typhoon, book, flying_card, lotus, broom, shooting_star, crescent, silk_hat, magic_disc, tiny_planet };
 void [rubber, cream, chrome, gold, steel, inside, leather, crest, text, Glow, cloudBank];

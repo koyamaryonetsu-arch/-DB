@@ -49,7 +49,7 @@ test('戦いの 背景 3つ（昼と 夜）', () => { for (const id of ['c14a_ro
 test('霧の海: 通れない 所は こい 霧・道の まん中は 晴れて いる・しらべる 物は うもれない・まんなかの湖の 南の 岸は 晴れると 道・ほかの マップには ない', async () => {
   const { fogField, fogAlpha, FOG_PAD, FOG_RES } = await import('../public/js/client/render/fog-sea.js');
   const { MAPS } = await import('../public/js/shared/maps/index.js');
-  assert.deepEqual(Object.values(MAPS).filter((m) => m.fogSea).map((m) => m.id).sort(), ['c13d_lake', 'c14a_road', 'c14a_town']);
+  assert.deepEqual(Object.values(MAPS).filter((m) => m.fogSea).map((m) => m.id).sort(), ['c13d_lake', 'c14a_road', 'c14a_town', 'c14b_foot']);
   const m = MAPS.c14a_road, f = fogField(m);
   const at = (x, y) => { const X = Math.floor((x + 0.5 + FOG_PAD) * FOG_RES), Y = Math.floor((y + 0.5 + FOG_PAD) * FOG_RES); return fogAlpha(f.v[Y * f.W + X], X, Y); };
   let fog = 0, thin = 0, road = 0, hid = 0;

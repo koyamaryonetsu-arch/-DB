@@ -78,4 +78,4 @@ test('幕を 開けた 時: ぜんぶ 出る', async () => {
   assert.equal(o.sources, 1);
 });
 
-test('今の 旗: 幕は まだ 閉じて いる（開ける のは メイン。開けたら この 行を なおす）', () => assert.equal(PART4_C14B_OPEN, false));
+test('今の 旗: 幕は 開いて いる（第146回 A班が まとめて 開けた）', () => assert.equal(PART4_C14B_OPEN, true));

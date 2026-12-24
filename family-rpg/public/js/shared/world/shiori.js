@@ -49,6 +49,7 @@ import { C13_CHAPTER, C13_TITLE_TEXT, C13_KINGDOMS, C13_STARTS } from '../maps/c
 import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js';
 // 第140回 A班: 第4部 第3章（maps/c14a-flags.js）
 import { C14A, C14_CHAPTER_TITLE, C14A_ACT_TITLE } from '../maps/c14a-flags.js';
+import { C14B, C14B_ACT_TITLE } from '../maps/c14b-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -161,6 +162,7 @@ export const CHAPTERS = [
     n: 14, part: 4, start: C14A.start, clear: null, title: C14_CHAPTER_TITLE,
     acts: [
       { n: 1, start: C14A.start, title: C14A_ACT_TITLE, seen: C14A.start, clear: C14A.act1 },
+      { n: 2, start: C14B.start, title: C14B_ACT_TITLE, seen: C14B.start, clear: C14B.act2 }, // 第146回 A班
     ],
   },
 ];

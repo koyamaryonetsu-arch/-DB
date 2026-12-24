@@ -14,16 +14,19 @@
 // story.js・story-c12*.js を import しない こと
 import { PART4_C14A_OPEN, C14_CHAPTER_TITLE } from '../maps/c14a-flags.js';
 import { applyCh14a, c14aTitleSteps, CH14A_PROGRESS, CH14A_OBJECTIVE_TARGETS, CH14A_OBJECTIVE_TALK } from './story-c14a.js';
+// 第146回 A班: 第2幕「五つめの国」（開いて いると、第1幕 クリアの あとの 文が 第2幕の はじまりに かわる … story-c14a.js の C14A_OBJ.act1）
+import { PART4_C14B_OPEN } from '../maps/c14b-flags.js';
+import { applyCh14b, CH14B_PROGRESS, CH14B_OBJECTIVE_TARGETS, CH14B_OBJECTIVE_TALK } from './story-c14b.js';
 
 export const C14_CHAPTER = 14; // 中の 番号（しおりの 表示は「第4部 第3章」）
 export const C14_TITLE_TEXT = C14_CHAPTER_TITLE;
 export const CH14_STEPS = [];
 
 // ───── 目標の 文の 表（幕が 開いて いる 時だけ まぜる）─────
-export function ch14Tables(open = PART4_C14A_OPEN) {
+export function ch14Tables(open = PART4_C14A_OPEN, open2 = PART4_C14B_OPEN) {
   if (!open) return { progress: [], targets: {}, talk: {} };
-  const progress = CH14A_PROGRESS.map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]);
-  return { progress, targets: { ...CH14A_OBJECTIVE_TARGETS }, talk: { ...CH14A_OBJECTIVE_TALK } };
+  const progress = [...CH14A_PROGRESS, ...(open2 ? CH14B_PROGRESS : [])].map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]);
+  return { progress, targets: { ...CH14A_OBJECTIVE_TARGETS, ...(open2 ? CH14B_OBJECTIVE_TARGETS : {}) }, talk: { ...CH14A_OBJECTIVE_TALK, ...(open2 ? CH14B_OBJECTIVE_TALK : {}) } };
 }
 const TABLES = ch14Tables();
 export const CH14_PROGRESS = TABLES.progress;
@@ -34,4 +37,6 @@ export const CH14_OBJECTIVE_TALK = TABLES.talk;
 export function applyCh14(SCRIPTS, STORY_SCRIPTS) {
   // 第140回 A班: 第1幕「霧の向こう」（PART4_C14A_OPEN が false の 間は、湖の 南の 岸へ 行っても 始まらない）
   applyCh14a(SCRIPTS, STORY_SCRIPTS, { title: c14aTitleSteps, open: PART4_C14A_OPEN });
+  // 第146回 A班: 第2幕「五つめの国」（PART4_C14B_OPEN が false の 間は、空の 台を しらべても 始まらない）
+  applyCh14b(SCRIPTS, STORY_SCRIPTS, { open: PART4_C14B_OPEN });
 }

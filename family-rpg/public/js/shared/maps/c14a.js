@@ -14,6 +14,8 @@ import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
 import { C14A_SHOP_ADD, C14A_SHOP_TOOLS } from '../data/items-c14a.js';
+import { C14B_SHOP_ADD } from '../data/items-c14b.js';
+import { C14B } from './c14b-flags.js';
 import { LAKE_POS13D, VALLEY_BLOCK13D } from './c13d-rows.js';
 import { C13D_GANG_NAMES, C13D_GANG_ART } from './c13d-names.js';
 import { C14A, C14A_NEED, C14A_GIFT, C14A_TRACKS, C14A_TABLE, C14A_SHOP_OPEN } from './c14a-flags.js';
@@ -74,6 +76,11 @@ if (!SHOPS.c14a_stall) {
 for (const id of ['c12c_city_arms', 'c13a_town_arms', 'c13b_town_arms', 'c13c_town_arms']) {
   const shop = SHOPS[id];
   if (shop && !(shop.more || []).some((e) => e.show?.all?.[0] === C14A_SHOP_OPEN)) (shop.more ||= []).push({ show: { all: [C14A_SHOP_OPEN] }, items: [...C14A_SHOP_ADD], hello: 'いらっしゃい！\n霧の谷へ行くなら、朝霧の品は、どうだい？' });
+}
+// 第146回: 第2幕が 始まったら（c14b_start）、豆の木の 品が ポケット屋と 四つの 国の 武具屋に ならぶ
+for (const id of ['c14a_stall', 'c12c_city_arms', 'c13a_town_arms', 'c13b_town_arms', 'c13c_town_arms']) {
+  const shop = SHOPS[id];
+  if (shop && !(shop.more || []).some((e) => e.show?.all?.[0] === C14B.start)) (shop.more ||= []).push({ show: { all: [C14B.start] }, items: [...C14B_SHOP_ADD], hello: 'いらっしゃい！\n葉っぱのにおいの、新しい品だよ。' });
 }
 
 const tableOr = (t, safe) => (ENCOUNTER_TABLES[t] ? t : safe);
@@ -149,7 +156,8 @@ function buildTown() {
     if (tb.y === P.wet.y && !special.has(tb.y * m.w + x) && x > tb.x0 + 1 && x < tb.x1 - 1) m.gates.push({ x, y: tb.y, open: T.C14AX_TABLE_USED, flag: C14A.act1 });
   }
   // ぬれた お皿 → 半分この パンと スープ（場面 3 の あと）
-  m.gates.push({ x: P.wet.x, y: P.wet.y, open: T.C14A_TABLE_SHARE, flag: C14A.child });
+  // 第1幕の あと … 1枚だけ ぬれた お皿に もどる（第146回）・第2幕の あと … お皿は スピカが 持って いる
+  m.gates.push({ x: P.wet.x, y: P.wet.y, levels: [['c14_act2', T.C14AX_TABLE_USED], [C14A.act1, T.C14A_TABLE_WET], [C14A.child, T.C14A_TABLE_SHARE]] });
   act(m, P.wet.x, P.wet.y, 'c14a_wet');
   m.gates.push({ x: P.lamp.x, y: P.lamp.y, open: T.C14AX_TABLE_LAMP, flag: C14A.child });
   act(m, P.lamp.x, P.lamp.y, 'c14a_lampseat');

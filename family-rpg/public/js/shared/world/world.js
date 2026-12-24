@@ -22,6 +22,7 @@ import { qvMove, qvTick, qvSyms, qvTouch } from './quests-v2.js';
 import { sceneTick, sceneUse, sceneSnap, sceneLive } from './qv-scenes.js';
 import './qv-scenes-a.js';
 import './qv-scenes-b.js';
+import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
@@ -748,7 +749,9 @@ export class GameWorld {
     const map = MAPS[s.map];
     // 第90回 A班: フラグで 出てくる 出入り口（warp.show。守り星の石の 南の 階段 など）
     const w0 = !guarded && map.warpAt.get(ty * map.w + tx);
-    const warp = w0 && (!w0.show || condOk(w0.show, this.hasFlagFn(s))) ? w0 : null;
+    const w1 = w0 && (!w0.show || condOk(w0.show, this.hasFlagFn(s))) ? w0 : null;
+    // 第146回 A班: alt … その しるしが ある 間は 別の 所へ（谷の 奥: 50年前の 夕方は 昔の 村）
+    const warp = w1?.alt && this.hasFlagFn(s)(w1.alt.flag) ? { ...w1, to: w1.alt.to } : w1;
     if (warp) {
       const to = warp.to;
       const fromMap = s.map, fx = s.x, fy = s.y;

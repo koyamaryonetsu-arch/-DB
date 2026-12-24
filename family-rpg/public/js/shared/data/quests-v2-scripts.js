@@ -14,7 +14,7 @@ import { colorMon, VARIANT_KINDS } from './variants.js';
 import { QV_VEHICLES } from './qv-items.js';
 import {
   QV_MEET_BY_ID, QV_WANTED, QV_SNOOZE, QV_NEVER, QV_TAKEN, qvFlag, qvKey, qvStep, qvBits, setQv, bitCount, racesOf, needJobText, meetText, wantedOpen,
-  QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierSkipped, tierLv, TIER_SKIP_LV, wantedEnc, wantedTierReward,
+  QV_TIERS, QV_TIER_TOP, tierName, tierClearedOf, tierOpen, tierSkipped, tierLv, TIER_SKIP_LV, wantedEnc, wantedTierReward, QV_MEET_C14B,
 } from './quests-v2.js';
 
 // 第142回 Q: サブクエスト 12この せりふと だいほん
@@ -130,6 +130,19 @@ const MEET_TALK = {
     q: 'お皿の持ち主を、探す？',
     yes: ['青い波のお皿は「ナミ」。\nこれは、水の国の絵ニャ。', '麦の絵のお皿は「ムギ」。\nふちに、歯形が、ついてるニャ。', '最後の一枚は…名前が、二つあるニャ。\n「ヒカリ」と「フウ」。半分ずつニャ！', '急がなくて、いいニャ。\nお皿は、くさらないニャ。'],
     later: ['そうかニャ…。\nニャンジは、ここで、みがいてるニャ。', '（気が向いたら、「！」のニャンジに話しかけよう）'],
+  },
+  // 第146回 A班: 第4部 第3章 第2幕
+  a9: {
+    ask: ['おう。いい所に来た。\n…ちっこいのの、たなを、掃除しとったらな。', '忘れ物が、三つ、とってあった。\nくつが片方。麦わら帽子。水がめの、ふた。', '持ち主に、返してやりてえが、\nおらには、だれのか、分からねえ。'],
+    q: '忘れ物の持ち主を、探す？',
+    yes: ['五十年前の祭りへ行って、\n同じ物を持っている人を、見つけてくれ。', '見つけたら、今のその人に、届けてくれ。\n…急がなくて、いい。五十年、待ったんだ。'],
+    later: ['そうか。\nなら、もう少し、磨いとく。', '（気が向いたら、「！」のガリガンに話しかけよう）'],
+  },
+  a10: {
+    ask: ['た、助けてくださーい！\nおなべが、言うことを、聞かないんです！', '四つの国のお客さんのために、大なべを、\n三つ、いっぺんに、火にかけたら…', '…あっ！　あなた、料理人さんですね！\nだしの、においがします！'],
+    q: '暴れなべを、静かにさせる？',
+    yes: ['ありがとうございます！\nふきこぼれそうななべを、かき混ぜてください！', '準備ができたら、\nもう一度、わたしに声をかけてくださいね。'],
+    later: ['うう…。\nわたし、一人で、走ってます…！', '（気が向いたら、「！」のトロミに話しかけよう）'],
   },
   a7: {
     ask: ['うわーん！\nお弁当が、飛んでいっちゃった！', '今日は、楽しみにしてた、遠足なのに。\nお昼の前に、風が、びゅーって。', 'あっ、そこの人、先生でしょ？\nえんぴつの、においがするもん！'],
@@ -524,6 +537,97 @@ const a7Box3 = a7Box(4, '', (b) => [
   }],
 ]);
 
+// ───────────── A9. 忘れ物は、五十年前（第146回 A班。第4部 第3章 第2幕）─────────────
+//   しるし: 8・16・32 … 50年前の 祭りで 持ち主を 見つけた（ナミ・ムギ・水の国の子）/ 1・2・4 … 今の その 人に 届けた
+//   行き来は 空の 台の 時の砂時計。50年前の 人と 今の 王の 台本を つつむ（a9Wrap … data/story.js の さいごで）
+const Q9 = QV_MEET_C14B[0];
+const A9 = [
+  { found: 8, k: 1, what: '小さなくつ' }, { found: 16, k: 2, what: '麦わら帽子' }, { found: 32, k: 4, what: '水がめのふた' },
+];
+const a9Bits = (x) => (x.flag(qvFlag.on(Q9.id)) ? x.quest(qvKey(Q9.id, 'b')) || 0 : -1);
+const a9Host = hostScript(Q9, {
+  thanks: ['下に来たのは、五十年ぶりだ。\n…いすが、小せえな。', '帳面にな、続きを、書いてきた。\n「スープ、まだか」', '皿が空なのは、いやなもんだ。\n早く、山盛りに、してやってくれ。'],
+  during: (x, p, b) => {
+    const left = A9.filter((q) => !(b & q.k));
+    if (left.length) return S(Q9.who, `残りは、${left.map((q) => q.what).join('と、')}だ。`, ...left.slice(0, 1).map((q) => (b & q.found ? '持ち主は、見つけたんだな。\n今は、どこに、いるかねえ。' : '五十年前の祭りで、同じ物を、\n身に付けた人を、探してくれ。')));
+    return [
+      ...S(Q9.who, 'そうか。\n三人とも、いたか。', '…忘れ物ってのはな。\nもどって来る、わけになる。', 'あいつ、分かっとって、\nとっといたのかもしれねえな。'),
+      ...S(Q9.who, 'よし、礼だ。おらの、さじをやる。\n二本あるから、気にするな。'),
+      ...N('大きな、大きな、おさじ。\n…座ったら、うかんだ。'),
+      ...rewardSteps(Q9),
+    ];
+  },
+});
+const a9Found = (i, who, lines, note) => [...S(who, ...lines), ...N(note), bitOn(Q9, A9[i].found), dirty, ['sfx', 'item']];
+const a9Give = (i, steps) => { const q = A9[i]; return (b) => [...steps, bitOn(Q9, q.k), dirty, ['sfx', 'item'], ...N(`${q.what}を、届けた！（${bitCount(b | q.k)}/3）`)]; };
+const a9Old = (i, who, before, give, after) => (x) => {
+  const b = a9Bits(x), q = A9[i];
+  if (b < 0) return S(who, before);
+  if (b & q.k) return S(who, after);
+  if (!(b & q.found)) return S(who, before);
+  return give(b);
+};
+const a9Nami = a9Old(0, 'ナミばあさん', '編み物をしているのよ。\n…小さな、靴下。だれのかしらね。', a9Give(0, [
+  ...N('小さなくつを、見せた。'),
+  ...S('ナミばあさん', '…まあ。'),
+  ...N('ナミばあさんは、たなの上から、箱を下ろした。\n中に、小さなくつが、片方。'),
+  ...N('二つを、並べる。\n五十年ぶりに、一足に、なった。'),
+  ...S('ナミばあさん', 'あの日ね、片方だけ、はいて帰ったの。\n足は、平気だったのよ。', '平気じゃ、なかったのは…\nさよならを、言わなかったこと。'),
+]), '今度行く時は、\nひもを、二回、結んでいくわ。');
+const a9Mugi = a9Old(1, 'ムギじいさん', '荷車を、直しとるんじゃ。\n…父ちゃんの、荷車をな。', a9Give(1, [
+  ...N('麦わら帽子を、見せた。'),
+  ...S('ムギじいさん', '父ちゃんの、ぼうしじゃ！\nわしが、借りて…そのまんまじゃった。'),
+  ...N('ムギじいさんは、ぼうしを、かぶった。\n…ぴったりだった。'),
+  ...S('ムギじいさん', '大きい、大きい、ぼうしじゃと、\n思っとったがのう。', '…父ちゃんの年を、\nいつの間にか、追いこしとったわい。'),
+]), '次の祭りには、これをかぶって、\n荷車を、引いていくぞ。');
+const a9King = a9Give(2, [
+  ...N('水がめの、ふたを、見せた。'),
+  ...S('ミズハ王', 'む。それは…\n…それは、わしの、かんむりじゃ。'),
+  ...N('ミズハ王は、金のかんむりを、そっと外した。\nそして、ふたを、頭に、乗せた。'),
+  ...S('ミズハ王', 'うむ。…これじゃ、これじゃ。', 'あの日、水がめを、一緒に運んでくれた人がな。\n「はなさないで」と、言うたら、', '…本当に、最後まで、\nはなさなかったのじゃ。'),
+  ['wait', 700],
+  ...N('ミズハ王は、こちらを、じっと見た。\nそして、何も言わずに、にっこりした。'),
+]);
+// 50年前の 人・今の 王の 台本を つつむ（受けて いる 間だけ）
+export function wrapA9(SCRIPTS) {
+  const wrap = (id, f) => {
+    const old = SCRIPTS[id];
+    if (!old || old.a9) return;
+    const g = (x) => { const b = a9Bits(x); return (b >= 0 && f(b, x)) || old(x); };
+    Object.assign(g, old, { a9: true });
+    SCRIPTS[id] = g;
+  };
+  const past = (i, who, lines, note) => (b) => (b & A9[i].found ? null : a9Found(i, who, lines, note));
+  wrap('c14b_f_u2', past(0, 'ナミ', ['このくつ？　おばあちゃんが、\n編んでくれたの！', 'ひもがね、すぐ、ほどけるの。'], '片方だけのくつと、同じ編み目だ！\n（今のナミは、水の都にいるはずだ）'));
+  wrap('c14b_f_o0', past(1, 'ムギ', ['このぼうし、父ちゃんの！\n大きいだろ。前が、見えない！'], '忘れ物のぼうしと、同じ、赤いリボンだ！\n（今のムギは、ハーベスタにいるはずだ）'));
+  wrap('c14b_kid_water', (b, x) => (b & 32 ? null : [...S('水の国の子', 'む？　この水がめの、ふたか。\nこれは、わしの、かんむりなのじゃ！', 'おおきくなったら、もっと、\nぴかぴかのを、かぶるのじゃ。'), ...N('…忘れ物のふたと、同じ波の絵だ。\n（この子は、今…もしかして？）'), bitOn(Q9, 32), dirty, ['sfx', 'item']]));
+  wrap('c12c_king', (b) => (b & 32 && !(b & 4) ? a9King(b) : null));
+}
+
+// ───────────── A10. ハーベスタの、暴れなべ（第146回 A班。料理人の 系統）─────────────
+//   3つの 大なべが つぎつぎに ふきこぼれそうに なる。走って 行って かき混ぜる（遊びは world/qv-scenes-c14b.js の a10）
+const Q10 = QV_MEET_C14B[1];
+const a10Host = hostScript(Q10, {
+  thanks: ['おなべ、すっかり、いい子になりました！', '「かき混ぜる時は、ほめながら」。\n教わったとおりです！'],
+  during: (x) => {
+    const pro = proOf(x, Q10);
+    if (!pro) return [...S(Q10.who, 'ふ、ふきこぼれるー！\n…わたし一人じゃ、無理ですー！'), ...N(needJobText(Q10))];
+    return [
+      ...S(Q10.who, '準備は、いいですか？\nふたが、カタカタいったら、合図です！'),
+      ['choice', 'おなべを、火にかける？', ['始める', 'まだ'], [[['call', (run) => QV_HOOKS.scene?.(run, 'a10', 'start')]], S(Q10.who, '火は、待ってくれませんよう…！')]],
+    ];
+  },
+});
+export const a10End = (pro) => [
+  ['sfx', 'sparkle'],
+  ...N('三つのおなべが、\nことこと、ことこと、おとなしくなった。'),
+  ...S(Q10.who, 'す、すごい…！\nおなべが、歌ってるみたいです！'),
+  ...S(pro || '通りがかりの料理人', '強い火で、急がせるから、おこるんだ。\n弱い火で、待ってあげればいい。'),
+  ...S(Q10.who, '待って、あげる…。\n…わたし、ふたを開けて、見すぎでした。'),
+  ...N('町じゅうの人が、おわんを持って、ならんだ。\n「おかわりは、順番ですよー！」'),
+  ...S(Q10.who, 'ありがとうございました！\nこれ、お店のたなで、見つけた種です！'),
+];
+
 // ───────────── A8. ランプールの、消える幻灯会（第140回 A班。設備屋の 系統）─────────────
 //   幻灯機（熱い）・空気の 筒の 口（風が 出ない）・けむり出し（コウモリの 巣。戦い）→ 設備屋が 直す → 夜の 幻灯会
 const Q8 = A.a8;
@@ -712,6 +816,7 @@ export const QV_SCRIPTS = {
   // 第140回 A班
   qv_a6_host: a6Host, qv_a6_nami: a6Nami, qv_a6_mugi: a6Mugi, qv_a6_hikari: a6Hikari, qv_a6_fuu: a6Fuu, qv_a6_pair: a6Pair,
   qv_a7_host: a7Host, qv_a7_box1: a7Box1, qv_a7_box2: a7Box2, qv_a7_box3: a7Box3,
+  qv_a9_host: a9Host, qv_a9_nami: a9Nami, qv_a9_mugi: a9Mugi, qv_a10_host: a10Host,
   qv_a8_host: a8Host, qv_a8_spot1: a8Spot1, qv_a8_spot2: a8Spot2, qv_a8_spot3: a8Spot3,
   ...qbScripts({ QV_HOOKS, askSteps, acceptSteps, talk: MEET_TALK }),
   qv_board: (x) => qvBoard(x),
@@ -720,5 +825,5 @@ export const QV_SCRIPTS = {
   ...Object.fromEntries(QV_WANTED.map((w) => [`qv_fight_${w.id}`, wantedFight(w)])),
 };
 // パーティーの みんなで 見る（戦いが ある・家族の 出し物・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
-export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
+export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
 export const QV_SPOTS = { snow: SNOW.map((s) => s[1]), star: STAR_ITEMS.map((s) => s[1]), pail: PAILS.map((s) => s[1]), kid: KIDS.map((s) => s[1]) };

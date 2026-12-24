@@ -5,6 +5,7 @@
 // ・しらべる 所は 受けて いる 間（q<id>s）だけ 出る（やめると 消える）
 // ・手配書の 板: ルミナの町（お仕事いらい板の となり）・しおさいの港（大陸。手配書の 係の 人）
 import { npc } from './npc.js';
+import { PART4_C14B_OPEN } from './c14b-flags.js';
 import { openSpot } from './labyrinth.js';
 import { QV_MEET, qvFlag } from '../data/quests-v2.js';
 import { QB_EXTRA } from '../data/quests-b.js'; // 第142回 Q: おわった あとの 町と 洞窟
@@ -55,6 +56,11 @@ export const QV_NPCS = [
   ['c13b_town', 'qv_a8_spot1', '熱い幻灯機', 'mon:c9ad_glint', 'qv_a8_spot1', 27, 24, { show: on('a8'), solid: false }],
   ['c13b_town', 'qv_a8_spot2', '空気の筒の口', 'mon:c9ad_glint', 'qv_a8_spot2', 22, 27, { show: on('a8'), solid: false }],
   ['c13b_town', 'qv_a8_spot3', '劇場のうらのけむり出し', 'mon:c9ad_glint', 'qv_a8_spot3', 31, 28, { show: on('a8'), solid: false }],
+  // A9. 忘れ物の 持ち主（今。受けて いる 間。第146回 A班）
+  ...(PART4_C14B_OPEN ? [
+    ['c12c_capital', 'qv_a9_nami', '編み物のナミばあさん', 'onsen_granny', 'qv_a9_nami', 9, 25, { show: on('a9') }],
+    ['c13a_town', 'qv_a9_mugi', 'ひなたのムギじいさん', 'oldman', 'qv_a9_mugi', 16, 28, { show: on('a9') }],
+  ] : []),
   // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
   ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
   ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],
@@ -69,6 +75,7 @@ export function attachQuestsV2(maps) {
     const [x, y] = openSpot(m, q.spot[0], q.spot[1]);
     const n = npc(q.npc, q.who, [x, y], q.sprite, q.npc, { dir: 'down', show: here(q) });
     n.bang = waiting(q);
+    if (q.scale) { n.scale = q.scale; n.big = true; } // 大きい 人（ガリガン。第146回）
     m.npcs.push(n);
   }
   for (const [mid, id, name, sprite, script, dx, dy, o] of QV_NPCS) {

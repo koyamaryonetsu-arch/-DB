@@ -72,5 +72,7 @@ export const QV_VEHICLES = {
   qv_drill_sled: { name: 'モグラのドリルそり', price: 9000, jobs: [], gift: true, desc: 'モグラ盗賊ホリゾウがくれた、先にドリルの付いたそり。何もほらずに、くるくる回る。' },
   qv_star_sled: { name: '流れ星のそり', price: 9000, jobs: [], gift: true, desc: 'つかまえた流れ星が引っ張ってくれる、夜の色のそり。星は、今日もごきげん。' },
   qv_mini_cart: { name: 'ちびトロッコ', price: 9000, jobs: [], gift: true, desc: 'カナトコの見習い鉱夫リクが、止め方を習ったトロッコ。わらが、少し残っている。' },
+  // 第146回 A班: 忘れ物は、五十年前（第4部 第3章 第2幕）
+  qv_big_spoon: { name: '大男のおさじ', price: 9000, jobs: [], gift: true, desc: '雲の上のガリガンがくれた、大きなおさじ。すくう所に座ると、ふわりとうかんで進む。' },
   qv_dish_sled: { name: '大なべのふたのそり', price: 9000, jobs: [], gift: true, desc: 'お皿の持ち主を探したお礼に、ニャンジがくれた、ぴかぴかのそり。後ろの大きなおたまに、ランプがゆれる。' },
 };

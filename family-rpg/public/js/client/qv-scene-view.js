@@ -12,7 +12,7 @@ const CSS = `
 .qs-hud .ql { white-space: pre-line; line-height: 1.35; margin-top: 0.1em; word-break: auto-phrase; }
 .qs-hud .qb { position: relative; height: 0.6em; border-radius: 0.3em; background: rgba(255,255,255,0.18); overflow: hidden; margin-top: 0.3em; }
 .qs-hud .qb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0.3em; transition: width 0.12s linear; }
-.qs-hud .qb b { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.28); }
+.qs-hud .qb b { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.28); z-index: 1; box-shadow: inset 2px 0 #fff, inset -2px 0 #fff; }
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
@@ -155,7 +155,7 @@ export function drawQs2D(f, objs, camX, camY) {
     const p = holder(f, o.on) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
-    objs.push({ y: flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
+    objs.push({ y: flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
   }
 }
 // 2.5D: たてて かく 物

@@ -98,8 +98,8 @@ export const C14B_ABILITIES = {
     desc: '大きな羽で風を起こして、敵みんなに風のダメージ。',
   },
   m14o_honk: {
-    name: 'ガアガア大声', kind: 'monster', mp: 0, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', base: [226, 246], thr: 99, element: 'light' }, { type: 'debuff', stat: 'def', mult: 0.85, chance: 0.2 }] }, cast: '{a}「ガアーーッ！ガアーーッ！」\n屋敷じゅうが、びりびりとふるえた！', anim: 'void',
+    name: 'グワグワ大声', kind: 'monster', mp: 0, target: 'enemies',
+    effect: { type: 'multi', parts: [{ type: 'magic', base: [226, 246], thr: 99, element: 'light' }, { type: 'debuff', stat: 'def', mult: 0.85, chance: 0.2 }] }, cast: '{a}「グワーーッ！グワーーッ！」\n屋敷じゅうが、びりびりとふるえた！', anim: 'void',
     desc: '泥棒よけの大声で、敵みんなに光のダメージ。守りを下げることがある。',
   },
   [SHAKE]: {

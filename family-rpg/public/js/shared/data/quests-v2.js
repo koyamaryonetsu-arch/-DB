@@ -27,6 +27,8 @@ import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flag
 import { C13D } from '../maps/c13d-flags.js';
 // 第4部 第3章 第1幕「霧の向こう」の 出会いクエスト（第140回 A班。お皿の 持ち主さがし・家族の 職業の いらい 2つ）
 import { C14A } from '../maps/c14a-flags.js';
+import { C14B, PART4_C14B_OPEN } from '../maps/c14b-flags.js';
+import { C14B_ART } from '../maps/c14b-names.js';
 // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（表は quests-b.js。遊びの 中みは world/qv-scenes*.js）
 import { QB_MEET, isQb, qbText } from './quests-b.js';
 
@@ -126,6 +128,25 @@ export const QV_MEET = [
     reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '幻灯会の名技術者' },
   },
 ];
+// 第146回 A班: 第4部 第3章 第2幕（幕が 開くまでは 表に 入れない）
+export const QV_MEET_C14B = [
+  {
+    id: 'a9', part: 4, name: '忘れ物は、五十年前', place: 'c14a_town', map: 'c14a_town', town: '谷の村ナカツ',
+    need: C14B.act2, wait: C14B.act2,
+    who: 'ガリガン', npc: 'qv_a9_host', sprite: C14B_ART.giantOld, scale: 1.3, spot: [25, 17],
+    cond: '第4部第3章第2幕をクリアしたあと、谷の村に入る',
+    reward: { vehicle: 'qv_big_spoon', items: [[QV_ITEM.jobSeed, 3]], gold: 8000, title: '時を越えた届け人' },
+  },
+  // 家族の 職業の いらい（食べ物の 国 … 料理人）。遊びの 中みは world/qv-scenes-c14b.js
+  {
+    id: 'a10', part: 4, name: 'ハーベスタの、暴れなべ', place: 'c13a_town', map: 'c13a_town', town: 'ハーベスタ',
+    need: C14B.start, wait: C14B.start, roots: ['cook'], job: '料理人',
+    who: 'スープ番のトロミ', npc: 'qv_a10_host', sprite: 'girl', spot: [16, 19],
+    cond: '料理人の系統の人がパーティーにいて、ハーベスタに入る（第4部第3章第2幕が始まったあと）',
+    reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '暴れなべの名料理人' },
+  },
+];
+if (PART4_C14B_OPEN) QV_MEET.push(...QV_MEET_C14B);
 QV_MEET.push(...QB_MEET);
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
 export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, q]));

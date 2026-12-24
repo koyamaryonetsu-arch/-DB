@@ -80,7 +80,7 @@ export function setupC14b(b, lines) {
   if (cf.kind === 'goose') {
     b.c14b = { kind: 'goose', won: false, body: body.id, acts: 0, next: cf.egg.first, warn: false, laid: 0, broke: 0, hatched: 0, shooed: 0, noises: 0, kept: 0, autoBreak: 0 };
     lines.push(
-      `${GOOSE_SHORT}「ガアーーッ！泥棒ガア！？」`,
+      `${GOOSE_SHORT}「グワーーッ！泥棒だよ、泥棒！」`,
       '屋敷の番をしている、大きな大きなガチョウだ！',
       '（おしりをふりはじめたら、金の卵を産むぞ！わるか、とっておくか…よく考えよう！）',
     );
@@ -246,7 +246,7 @@ function piyo(b, c, ev) {
   st.noises++;
   ev.lines.push(`${c.name}「ピヨピヨピヨピヨ！！」\n耳が、きんきんする！`);
   for (const t of ts) b.damage(c, t, Math.max(1, Math.round(t.maxHp * cf.egg.noise * (t.defending ? 0.5 : 1))), ev, {});
-  if (g?.alive && !g.buffs.atk) { g.buffs.atk = { mult: cf.egg.cheer, left: 3 }; ev.lines.push(`${GOOSE_SHORT}が、「その調子ガア！」と、はりきり出した！`); ev.upd.push(g); }
+  if (g?.alive && !g.buffs.atk) { g.buffs.atk = { mult: cf.egg.cheer, left: 3 }; ev.lines.push(`${GOOSE_SHORT}が、「その調子だよ！」と、はりきり出した！`); ev.upd.push(g); }
   ev.c14bPiyo = { id: c.id };
   // cries 回 さわぐと、つかれて ねむる（いつまでも ふえない ように）
   c.piyo14 = (c.piyo14 || 0) + 1;
@@ -421,9 +421,9 @@ function gooseDown(b, body, ev) {
   for (const e of nest) Object.assign(e, { alive: false, hp: 0, gone14: true, ready: false, queued: false, telegraph: null, status: {}, buffs: {}, debuffs: {} });
   if (ev) {
     post(ev).push(
-      `${GOOSE_SHORT}「ガ、ガア…つかれたガア…」`,
+      `${GOOSE_SHORT}「グ、グワ…。もう、くたくただよ…」`,
       `${GOOSE_SHORT}は、どすんと、その場に座りこんだ！`,
-      ...(n ? [`${GOOSE_SHORT}「わらずに、いてくれたガア。…お礼に、持っていくガア」`] : []),
+      ...(n ? [`${GOOSE_SHORT}「わらずに、いてくれたね。…お礼だよ、持っておいき」`] : []),
     );
     ev.c14bDown = { kind: 'goose', id: body.id, n };
     ev.upd.push(body, ...nest);
@@ -442,8 +442,8 @@ function giantDown(b, body, ev) {
   if (ev) {
     post(ev).push(
       `${GIANT_SHORT}のひざが、がくんと曲がった！どすーーん！`,
-      `${GIANT_SHORT}「…小さいのに、強いな」`,
-      `${GIANT_SHORT}は、大きな手で、大皿をそっとなでた。…傷1つ、ついていない。`,
+      `${GIANT_SHORT}「…小さいのに、強えな」`,
+      `${GIANT_SHORT}は、大きな手で、大皿をそっとなでた…。`,
     );
     ev.c14bDown = { kind: 'giant', id: body.id };
     ev.upd.push(body);

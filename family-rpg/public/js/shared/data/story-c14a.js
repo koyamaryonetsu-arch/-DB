@@ -22,6 +22,7 @@ import { LAKE_POS13D } from '../maps/c13d-rows.js';
 import { C13D_KINGS, C13D_GANG_NAMES, C13D_GANG_ART } from '../maps/c13d-names.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { MONSTERS } from './monsters.js';
+import { PART4_C14B_OPEN, C14B_GO_OBJ } from '../maps/c14b-flags.js';
 import { mergeBossHints } from './boss-hints.js';
 import { giftScripts, giftsObjective, GIFT_OBJ_ALL, GIFT_TARGETS, GIFT_TALK, GIFT_PROGRESS, GIFT_WRAPPED } from './story-c14a-gifts.js';
 
@@ -60,7 +61,7 @@ export const C14A_OBJ = {
   child: '村の大倉で、消えていく食べ物を、追いかけよう',
   rat: '大倉の屋根裏へ。笛の音は、上からだ',
   piper: '谷の村の、長い食卓へもどろう',
-  act1: C14A_END_OBJ,
+  act1: PART4_C14B_OPEN ? C14B_GO_OBJ : C14A_END_OBJ, // 第146回: 第2幕が 開いて いれば 第2幕の はじまりの 文
 };
 export const C14A_OBJ_ALL = [...Object.values(C14A_OBJ), ...GIFT_OBJ_ALL];
 export function objective14a(has) {
@@ -612,7 +613,8 @@ const tableTalk = (i) => (x) => {
 const wetTalk = (x) => {
   if (!x.flag(C14A.open)) return [];
   if (!x.flag(C14A.child)) return childScene(x);
-  return N(x.flag(C14A.act1) ? `${OW}のお皿だ。\nパンくずが、少し、ついている。` : '…もう、すっかり、かわいている。\nちゃんと、ふいたんだ。');
+  // 第1幕の あと: よごれた お皿の 中で、これだけ あらって ある（わけは 書かない。第2幕の さいごに つながる）
+  return N(x.flag(C14A.act1) ? 'よごれたお皿の中に、一枚だけ。\nあらったお皿がある。…まだ、ぬれている。' : '…もう、すっかり、かわいている。\nちゃんと、ふいたんだ。');
 };
 // 食卓の ランプ（ここだけ、よく 見ると 気づける）
 const lampTalk = (x) => {
