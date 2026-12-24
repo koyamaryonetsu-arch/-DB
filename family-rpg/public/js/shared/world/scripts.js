@@ -3,7 +3,7 @@ import { clearWake } from './wake.js';
 import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js';
 import { ITEMS } from '../data/items.js';
 import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js';
-import { startFixedBattle } from './battles.js';
+import { startFixedBattle, readingResult } from './battles.js';
 import { FIXED_ENCOUNTERS } from '../data/encounters.js';
 import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js';
 import { sayFarewell } from './farewell.js';
@@ -79,6 +79,40 @@ export function setStoryFlag(c, f) {
   if (i > 0) for (let j = 0; j < i; j++) c.flags[STORY_STEPS[j]] = true;
 }
 
+// ───── 第152回: 進める 人（リーダーなど）の 通信が 切れた 時、待って いる 家族を 放す ─────
+//   つながって いて 画面も 開いて いる 人は、どんなに ゆっくり 読んで いても 待つ（急がせない）
+export const WAIT_AWAY_MS = 22000; // 通信が 切れてから
+export const WAIT_QUIET_MS = 24000; // 切れた 知らせは ないが、何も とどかない（スマホが ねむった）
+export const WAIT_HIDDEN_MS = 60000; // つながった まま、画面だけ 閉じて いる（ほかの アプリを 見て いる など）
+const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（client/net.js）
+// 見せる だけの 段。これしか 出して いない 台本は、頭から やり直しても 何も 二重に ならない
+const SHOW_ONLY = new Set(['if', 'choice', 'sync', 'say', 'fade', 'flash', 'shake', 'night', 'bgm', 'sfx', 'wait', 'actor', 'move', 'face', 'remove', 'chapter', 'guestHide',
+  'followSeats', 'chestOpen', 'hideNpc', 'showMon', 'crest', 'hideMe', 'weather', 'roll', 'look', 'stage', 'timeShift', 'showEgg', 'monReady', 'c10Wide']);
+// 舞台の ようす（役者・夜・カメラ など）。もどった 人の 画面に、つづきの 前に ならべ直す
+const STAGE_SETS = new Set(['actor', 'move', 'face', 'remove', 'hideNpc', 'guestHide', 'followSeats', 'hideMe', 'stage', 'night', 'weather', 'look', 'c10Wide']);
+const STAGE_STAYS = new Set(['guestHide', 'followSeats', 'hideMe', 'night', 'weather']); // マップが かわっても のこる 物
+export function tickWaits(world, dt) {
+  if (world.offline) return;
+  const d = Math.min(dt, 1000); // サーバーが 止まって いた 時間は 数えない
+  for (const run of [...world.runs.values()]) {
+    const s = run.init;
+    if (!run.waiting || !run.watchers.length) { run.goneMs = run.quietMs = 0; continue; }
+    run.quietMs = !s.away && (s.conn?.quietMs?.() || 0) > QUIET_FROM ? run.quietMs + d : 0;
+    run.goneMs = s.away || s.hidden ? run.goneMs + d : 0;
+    if (run.watchers.some(readingResult)) continue; // 戦いの けっかを まだ 読んで いる（待たされて いない）
+    if (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM) { s.conn?.drop?.(); run.letGo(); } // つなぎを 閉じる → 画面が 目を 覚ましたら、つなぎ直して つづきから
+    else if (run.goneMs >= (s.away ? WAIT_AWAY_MS : WAIT_HIDDEN_MS)) run.letGo();
+  }
+}
+// 閉じて いた 画面が もどった（world.js から）
+export function sceneWake(world, s) {
+  s.napping = false;
+  for (const run of world.runs.values()) if (run.paused && run.init === s) for (const m of run.rejoin()) run.sendLast(m); // 画面は その まま。家族も また いっしょに
+  if (!s.sceneCut) return;
+  s.sceneCut = false;
+  world.send(s, { t: 'toast', text: '話が、途中で止まっています。\nもう一度、話しかけるか、近づいてみよう' });
+}
+
 export class ScriptRun {
   constructor(world, initiator, participants, steps, meta = {}) {
     this.id = 'r' + (runSeq++);
@@ -92,15 +126,100 @@ export class ScriptRun {
     this.batch = [];
     this.waiting = null;
     this.aborted = false;
+    this.goneMs = this.quietMs = 0;
+    this.progressed = false; // 見せる だけで ない 段（しるし・ごほうび・戦い・移動 など）に 入った
+    this.let = []; // 放した 人（進める 人が もどったら また いっしょに）
+    this.paused = false;
+    this.stage = [];
+    this.bgm = null;
   }
 
   get everyone() { return this.parts.filter((m) => this.world.sessions.has(m.id)); }
+
+  // 進める 人の へんじを 待って いる 人（つながって いる 人だけ）
+  get watchers() { return this.everyone.filter((m) => m !== this.init && m.runId === this.id && m.inWorld && !m.away); }
+
+  // 待って いる 人を 自由に する
+  //   まだ 見せる だけ … 台本ごと やめる（もどった 人は、話しかける・近づくと 頭から）
+  //   しるし・ごほうび・戦い・移動が あった … 台本は 止めた まま。もどった 人は その 続きから（やり直すと ごほうびが 二重に なる・しるしだけ 立って 進めなく なる ため）
+  letGo() {
+    const s = this.init, freed = this.watchers;
+    s.napping = !s.away;
+    if (this.meta.restart && !this.progressed) {
+      s.sceneCut = true;
+      this.freed = freed;
+      this.abort(); // 知らせは finish で
+      return;
+    }
+    this.paused = true;
+    this.let.push(...freed);
+    this.parts = this.parts.filter((m) => !freed.includes(m));
+    for (const m of freed) {
+      m.runId = null;
+      if (m.busy === 'script') m.busy = null;
+      this.world.send(m, { t: 'scriptEnd', runId: this.id, cut: true });
+      this.freeNote(m);
+    }
+  }
+
+  freeNote(m) {
+    this.world.resync(m, { freed: true });
+    this.world.send(m, { t: 'toast', ms: 7000, text: `${this.init.char.name}の${this.init.away ? '通信が切れました' : '画面が閉じています'}。\nもどるまで、自由に歩けます` });
+  }
+
+  // 進める 人が もどった: 近くに いて、手の あいて いる 人は また いっしょに
+  rejoin() {
+    const w = this.world, s = this.init, back = [];
+    this.paused = false;
+    for (const m of this.let.splice(0)) {
+      if (!w.sessions.has(m.id) || !m.inWorld || m.away || m.busy || m.battleId || m.flying || m.map !== s.map || !s.partyId || m.partyId !== s.partyId) continue;
+      m.busy = 'script';
+      m.runId = this.id;
+      this.parts.push(m);
+      back.push(m);
+      // この 段で うつった 所へ（歩いて いた 人も、もとの ならびに）
+      const land = this.lastSteps.filter((st) => st[0] === 'teleport').pop(), mine = land?.[5].find((e) => e[0] === m.id);
+      if (mine) w.placeSession(m, land[1], mine[1], mine[2], land[4], true);
+    }
+    return back;
+  }
+
+  // 送り終わった 段から、舞台の ようすを おぼえる
+  noteStage(steps) {
+    for (const st of steps) {
+      if (st[0] === 'bgm') this.bgm = st;
+      else if (st[0] === 'teleport') {
+        if (st[1] !== this.stageMap) this.stage = this.stage.filter((q) => STAGE_STAYS.has(q[0]));
+        this.stage = this.stage.filter((q) => q[0] !== 'look');
+        this.stageMap = st[1];
+      } else if (STAGE_SETS.has(st[0])) this.stage.push(st);
+    }
+  }
+
+  sendStage(m, stage = this.stage) {
+    const o = { t: 'script', runId: this.id, spectator: true, who: this.init.char.name, by: this.init.id };
+    if (stage.length) this.world.send(m, { ...o, steps: stage, skip: true }); // skip … 動かさずに、すぐ おわりの 形に
+    if (this.bgm) this.world.send(m, { ...o, steps: [this.bgm] });
+  }
+
+  sendLast(m) {
+    // いまの 段の 中で べつの マップへ うつって いる: 前の マップの 役者は ならべない
+    const moved = this.lastSteps.some((st) => st[0] === 'teleport' && st[1] !== this.stageMap);
+    this.sendStage(m, moved ? this.stage.filter((q) => STAGE_STAYS.has(q[0])) : this.stage);
+    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps.map((st) => this.landStep(st, m)), spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
+  }
+
+  // もう いちど 送る ['teleport']: いちの 番号を 今の 物に（古い 番号だと、そのあと 歩いても サーバーが うけつけない）
+  landStep(st, m) {
+    return st[0] !== 'teleport' ? st : [...st.slice(0, 5), st[5].map((e) => (e[0] === m.id ? [e[0], e[1], e[2], m.posSeq] : e))];
+  }
 
   // パーティーの イベントは リーダー（さそった 人）の ものがたり（this.owner）。
   // さそわれて 来ている なかまの ものがたり（フラグ・目標・大事な物・ゲスト・いのりの場所）は かえない。
   // ごほうび（ゴールド・ふつうの 道具・たたかいの 経験値）は みんなで もらえる
 
   async start() {
+    this.stageMap = this.init.map;
     for (const m of this.everyone) {
       m.busy = 'script';
       m.runId = this.id;
@@ -142,6 +261,8 @@ export class ScriptRun {
         this.world.sendSelf(m);
       }
     }
+    for (const m of this.freed || []) if (this.world.sessions.has(m.id) && !m.busy) this.freeNote(m);
+    if (this.freed && !this.init.away && this.world.sessions.has(this.init.id)) this.world.resync(this.init, { freed: true });
     // 手伝いの 人が リーダーの 世界を かえた（レバー など）: リーダーの 画面も あわせる
     if (this.owner !== this.init && !this.everyone.includes(this.owner) && this.world.sessions.has(this.owner.id)) this.world.sendSelf(this.owner);
     this.world.markDirty();
@@ -160,6 +281,12 @@ export class ScriptRun {
   ack(s, msg) {
     if (!this.waiting) return;
     if (s.id !== this.init.id) return;
+    const back = this.rejoin();
+    if (back.length) {
+      this.noteStage(this.lastSteps); // いまの 段は 読み終わった
+      this.lastSteps = null;
+      for (const m of back) this.sendStage(m);
+    }
     const w = this.waiting;
     this.waiting = null;
     w.resolve(msg);
@@ -169,6 +296,7 @@ export class ScriptRun {
     if (!this.batch.length) return Promise.resolve({});
     const steps = this.batch;
     this.batch = [];
+    if (this.lastSteps) this.noteStage(this.lastSteps);
     this.lastSteps = steps;
     for (const m of this.everyone) {
       this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
@@ -180,7 +308,8 @@ export class ScriptRun {
   // つなぎなおした 人に、いま まっている ところを もういちど おくる
   resend(m) {
     if (!this.waiting || !this.lastSteps) return;
-    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
+    if (m === this.init) for (const q of this.rejoin()) this.sendLast(q);
+    this.sendLast(m);
   }
 
   // パーティーの いま（だいほんの 'call' から つかう。第3章の きずなの間）
@@ -206,6 +335,7 @@ export class ScriptRun {
     for (const step of steps) {
       if (this.aborted) return;
       const [op, ...a] = step;
+      if (!SHOW_ONLY.has(op)) this.progressed = true;
       const all = this.everyone;
       switch (op) {
         case 'if': {
@@ -575,7 +705,7 @@ export function runScript(world, s, scriptId, opts = {}) {
     const leader = world.sessions.get(p.leader);
     if (leader?.inWorld) {
       // fn.sameMap … 同じ マップなら 遠くても（第4章の 砂の古城の 2つの 石の 板。家族が はなれた 板を べつべつに ふむ）
-      const near = leader.map === s.map && !leader.busy && !leader.away && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
+      const near = leader.map === s.map && !leader.busy && !leader.away && !leader.napping && (fn.sameMap || Math.hypot(leader.x - s.x, leader.y - s.y) <= STORY_NEAR);
       // 第120回 A班: fn.split … 家族が 分かれて 同時に 進めて よい 場面（第4部 第1章 第1幕の 材料 集め）。
       //   リーダーが そばに いなくても、その 場に いる 人で 見て 戦う。物語の フラグは リーダーの もの（owner）
       // 第146回: fn.splitIf … その 時だけ（50年前と 今の 行き来。後から 来た 人・残った 人が、リーダーの いる 方へ 自分で 行ける）
@@ -594,6 +724,13 @@ export function runScript(world, s, scriptId, opts = {}) {
   }
   // さそわれて 手伝っている 人が 町の 人に 話しかけた ときも、リーダーの 世界（ものがたり）で
   const owner = story ? (splitOwner || init) : (world.hostOf?.(init) || init);
+  // 第152回: 同じ 場面が、進める 人の 通信が 切れて 止まって いる: 二重に 始めない
+  for (const r of world.runs.values()) {
+    if (!r.paused || r.owner !== owner || r.meta.scriptId !== scriptId) continue;
+    const now = world.now();
+    if (!(s.storyHintAt > now - 8000)) { s.storyHintAt = now; world.send(s, { t: 'toast', text: `${r.init.char.name}がもどったら、一緒に続きを見よう` }); }
+    return false;
+  }
   const steps = fn(scriptCtx(init, owner, world));
   if (!steps || !steps.length) return false;
   const participants = [init];
@@ -601,10 +738,10 @@ export function runScript(world, s, scriptId, opts = {}) {
   if (story) {
     for (const sid of p?.members || []) {
       const m = world.sessions.get(sid);
-      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away) participants.push(m);
+      if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping) participants.push(m);
     }
   }
-  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner });
+  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, restart: true });
   run.start();
   return true;
 }

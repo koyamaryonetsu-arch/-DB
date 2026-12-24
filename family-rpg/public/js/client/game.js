@@ -603,7 +603,7 @@ export class Game {
         });
         else {
           if (m.sfx) this.audio.sfx(m.sfx);
-          toast(m.text, m.afterBattle ? 6000 : undefined);
+          toast(m.text, m.afterBattle ? 6000 : m.ms);
         }
         break;
       case 'chat':
@@ -862,6 +862,11 @@ export class Game {
     this.state = 'field';
     this.field.setMap(m.map, m.x, m.y, m.dir);
     if (!m.inScript) this.clearScene();
+    // 第152回: 台本の 待ちから 放された: 暗く した 幕・題も のこさない
+    if (m.freed) {
+      document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
+      document.getElementById('curtain')?.classList.remove('on', 'flash');
+    }
     this.hud.show(true);
     this.hud.renderParty();
     this.refreshObjective();

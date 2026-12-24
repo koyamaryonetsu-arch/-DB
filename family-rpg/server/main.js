@@ -266,6 +266,9 @@ function upgradeWs(req, socket, head) {
         if (msg.t === 'welcome') guard.success(ip);
         ws.send(JSON.stringify(msg));
       },
+      // 第152回: 何も とどいて いない 時間・つなぎを 閉じる（ねむった スマホ。shared/world/scripts.js の tickWaits）
+      quietMs: () => Date.now() - ws.lastSeen,
+      drop: () => ws.close(1001),
     };
     let session;
     try {
