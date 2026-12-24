@@ -228,7 +228,7 @@ export const C15B_HOOKS = {
   ],
 };
 const motherTalk = (x) => (x.flag(C15B.back)
-  ? [...N('母さん首長が頭を下げてくれた。'), ['choice', '背中に、乗せてもらう？', ['渡り鳥の岩へ', '背中で、のんびりする', 'やめておく'], [[['fade', 'out'], ['sfx', 'c15_stomp'], ['teleport', ROCK, RP.arrive.x + 0.5, RP.arrive.y + 0.5, 'up'], ['fade', 'in']], [['fade', 'out'], ['call', (run) => { run.owner.qvAgain = 'c15b_day'; }], ['teleport', BACK, BP.arrive.x + 0.5, BP.arrive.y + 0.5, 'left'], ['fade', 'in'], ['bgm', C15B_TRACKS.back]], []]]]
+  ? [...N('母さん首長が頭を下げてくれた。'), ['choice', '背中に、乗せてもらう？', ['渡り鳥の岩へ', '背中で、のんびりする', 'やめておく'], [[['fade', 'out'], ['sfx', 'c15_stomp'], ['teleport', ROCK, RP.arrive.x + 0.5, RP.arrive.y + 0.5, 'up'], ['fade', 'in'], ...(x.flag(C15B_MARK.land) ? [] : rockScene())], [['fade', 'out'], ['call', (run) => { run.owner.qvAgain = 'c15b_day'; }], ['teleport', BACK, BP.arrive.x + 0.5, BP.arrive.y + 0.5, 'left'], ['fade', 'in'], ['bgm', C15B_TRACKS.back]], []]]]
   : [
     ...N('母さん首長は、頭を地面にぺたりと付けた。\n首が、長い長い坂道になった。'),
     ...S(SP, '…乗っていいの？'),

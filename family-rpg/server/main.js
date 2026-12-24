@@ -288,6 +288,7 @@ function upgradeWs(req, socket, head) {
     const openedAt = Date.now();
     if (fromInternet) connlog.note(`外出先からゲームにつながりました（${maskIp(ip)}）`);
     const conn = {
+      web: true, // 本物の 画面（古い 版の ことが ある。shared/screen-maps.js）
       send: (msg) => {
         if (msg.t === 'helloFail' && !msg.code) guard.fail(ip);
         if (msg.t === 'welcome') guard.success(ip);

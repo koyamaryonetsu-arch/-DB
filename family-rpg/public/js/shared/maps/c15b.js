@@ -76,7 +76,7 @@ function buildSea() {
   SEA_DIGS15B.forEach((p, i) => { for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) if ('ag*'.includes(at(p.x + x, p.y + y))) act(m, p.x + x, p.y + y, `c15b_dig${i}`, after(C15B.start)); });
   putChests(m, SEA_CHESTS15B, ['c15b_t1', 'c15b_t2', 'c15b_t3', 'c15b_t4', 'c15b_t5', 'c15b_t6']);
   P.south.forEach((d, i) => warp(m, d, C15A_MAP.grass, { x: 39 + (i > 1 ? 1 : 0), y: 3 }, 'down'));
-  trig(m, 'c15b_drum_event', P.drum, { all: [C15B_NEED], not: [C15B.start] });
+  trig(m, 'c15b_drum_event', { x: 0, y: P.drum.y, w: m.w, h: 1 }, { all: [C15B_NEED], not: [C15B.start] });
   P.looks.forEach((r, i) => {
     const k = C15B_LOOK[i], R = { x: r.x - 4, y: r.y - 2, w: 9, h: 5 };
     trig(m, `c15b_${k}_event`, R, i ? { all: [C15B.start], not: [C15B_MARK[`rock${i + 1}`]] } : { all: [C15B.start], not: [C15B.view] });
@@ -122,7 +122,7 @@ function buildRock() {
   m.npcs.push(npc('c15b_ride', '母さん首長', [P.neck.x, P.neck.y], 'c15bx_none', 'c15b_ride', { dir: 'down', noShadow: true }));
   m.npcs.push(npc('c15b_wing_npc', C15B_MON_NAMES[C15B_BATTLE.wing], [P.boss.x, P.boss.y], `mon:${C15B_SHOWMON.wing}`, 'c15b_wing_event', { big: true, show: { all: [C15B_MARK.land], not: [C15B.mid] } }));
   trig(m, 'c15b_rock_event', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, { all: [C15B.back], not: [C15B_MARK.land] }); // 着いた 場面の とちゅうで 切れた 時も、つづきから
-  trig(m, 'c15b_wing_event', P.scene, { all: [C15B_MARK.land], not: [C15B.mid] });
+  trig(m, 'c15b_wing_event', { ...P.scene, x: 0, w: m.w }, { all: [C15B_MARK.land], not: [C15B.mid] });
   for (const u of P.up) warp(m, u, C15B_MAP.nest, NEST_POS15B.arrive, 'up', after(C15B.mid));
   return m;
 }

@@ -400,15 +400,19 @@ const nightScene = () => {
     ...S(SP, '…行きたいんだね。'),
     ...S(NO, 'なら、決まりだ。'),
     ['wait', 900],
-    ['sync'], ['flag', C15D.act4], ...mark(C15D.clear), objStep(), // 2つの しるしは いっしょに（間で 切れると 章の クリアが 立たない）。夜の とちゅうで 切れたら、夜の はじめから
-    ['bgm', C15D_TRACKS.title],
-    ['chapter', C15D_TITLE.chapter, '完'],
-    ['fade', 'out'], ...['bd', 'sky15', 'star15'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['night'],
-    ['teleport', VIL, 23, 36, 'down'], ['spawn', VIL, V.arrive.x, V.arrive.y], ['fade', 'in'],
-    ...D('oodon', 'よく帰った、客人！\nわしらは、もう、足音の主を知っている。'),
-    ['bgm', 'resume'],
+    ['sync'], ['flag', C15D.act4], ...clearScene(), // 2つの しるしは いっしょに（間で 切れると 章の クリアが 立たない）。夜の とちゅうで 切れたら、夜の はじめから
   ];
 };
+// 章の おわり → 村へ（しるしだけ 先に 付いて 切れた 人も ここから）
+const clearScene = () => [
+  ...mark(C15D.clear), objStep(),
+  ['bgm', C15D_TRACKS.title],
+  ['chapter', C15D_TITLE.chapter, '完'],
+  ['fade', 'out'], ...['bd', 'sky15', 'star15'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['night'],
+  ['teleport', VIL, 23, 36, 'down'], ['spawn', VIL, V.arrive.x, V.arrive.y], ['fade', 'in'],
+  ...D('oodon', 'よく帰った、客人！\nわしらは、もう、足音の主を知っている。'),
+  ['bgm', 'resume'],
+];
 const rideAgainEnd = () => [
   ...N('丘に着いた。\n今日の朝日も一番だ。'),
   ['if', (x) => gotFun(x, 'c15df_crown'), [], [...S(SP, 'お花、つんできたよ！\nつゆが、きらきらしてる！'), giveFun15d('c15df_crown')]],
@@ -478,7 +482,7 @@ export function c15dScripts(open) {
     c15d_pack_event: on((x) => (x.flag(C15D.egg) && !x.flag(C15D_MARK.pack) ? [see('pack'), ...packScene(!seen(x, 'pack'))] : [])),
     c15d_king_event: on((x) => (!x.flag(C15D.egg) || x.flag(C15D.king) ? [] : x.flag(C15D_MARK.roar) ? returnScene(true) : [see('king'), ...kingScene(!seen(x, 'king'))])),
     c15d_morning_event: on((x) => (x.flag(C15D.king) && !x.flag(C15D_MARK.up) ? morningScene() : [])),
-    c15d_hill_event: on((x) => (!x.flag(C15D_MARK.goal) || x.flag(C15D.act4) ? [] : x.flag(C15D.ride) ? nightScene() : hillScene())),
+    c15d_hill_event: on((x) => (!x.flag(C15D_MARK.goal) || x.flag(C15D.clear) ? [] : x.flag(C15D.act4) ? clearScene() : x.flag(C15D.ride) ? nightScene() : hillScene())),
     c15d_plate_hill1: () => [['nameLand', 'hill1', { rename: true }]],
     c15d_doko: on((x) => [...D('doko', '朝の草の海、全部、わたしたちのだ！\n…競走、する？'), ...rideAsk(x, true)]),
     c15d_x_sign: on(() => [...N('板に足跡の絵が三つ。\n大、もっと大、とても大。'), ...N('とても大、の所にだけ\nたくさんの丸が付いている。'), ...homeAsk()]),

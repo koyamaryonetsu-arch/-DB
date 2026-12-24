@@ -101,6 +101,7 @@ function backTo(k, a, far) { for (let r = Math.min(RING + 1, far); r > 4; r -= 0
 //   夕方 … すきな ことを 2つ（虫を つかまえて ひなに・水たまりで つり・首の 先で 遠くを 見る・チズと 話す）→ 夜 … 星・昼寝の 草で ねる → 朝（さいごの 場面）
 const gotFun = (s, id) => !!((Number(s.char?.quests?.c15bFun) || 0) & (1 << C15B_FUN.indexOf(id))); // おもしろ装備を もう もらった 人（文も くりかえさない）
 const D = { ...BACK_POS15B, nest: at(BACK_POS15B.nest), pond: at(BACK_POS15B.pond), bed: at(BACK_POS15B.bed), head: at(BACK_POS15B.head) };
+export const EVE_WAIT = 20000;
 const LIGHT = { eve: 0.615, night: 0.76, morn: 0.995 };
 const FISH = [['小さな貝を、つり上げた', '貝'], ['葉っぱを、つり上げた', '葉'], ['だれかのくつを、つり上げた', 'くつ'], ['ぴちぴちの魚を、つり上げた！', '魚']];
 const DAY = {
@@ -113,7 +114,10 @@ const DAY = {
     st.step += dt; if (st.step > 2700) { st.step = 0; k.sfx('c15_far'); k.sfx('shake:90'); } // 首長の 一歩（遠くで ずしん・体が 少し ゆれる）
     for (const b of st.bugs) { if (!b.on) continue; b.a += dt / 700; const s = k.near(b.x, b.y, 1.5); if (s && s.running) { b.hx += Math.sign(b.x - s.x) * dt / 300; } b.x = b.hx + Math.cos(b.a) * 0.5; b.y = b.hy + Math.sin(b.a * 1.3) * 0.35; if (Math.abs(b.hx - D.bugs[b.i].x) > 4) b.hx = D.bugs[b.i].x + 0.5; }
     for (const [id, l] of st.line) { const s = k.parts.find((q) => q.id === id); if (!s || dist(s, l) > 0.4) { st.line.delete(id); continue; } l.t -= dt; if (l.t <= 0 && !l.bite) { l.bite = true; l.t = 1500; k.sfx('splash'); k.pop(D.pond.x, D.pond.y - 0.4, '！', 1300); } else if (l.t <= 0) { l.bite = false; l.t = 1600 + k.rng.next() * 1600; k.say('…にげられた。もう一度、待とう', 1500); } }
-    if (st.ph === 'eve' && !st.free && st.did.size >= 2 && !st.line.size && !st.hold.size) { st.ph = 'night'; k.all(C15B_HOOKS.night()); }
+    for (const [id, i] of st.hold) if (!k.here(id)) { st.hold.delete(id); st.bugs[i].on = true; } // 虫を 持った まま いなく なった: 虫は 花へ もどる
+    // 夜へ: つり・虫の とちゅうの 人を 少し 待つ（持った まま 立って いるだけの 人は、ずっとは 待たない。夜でも ひなに あげられる）
+    st.late = st.did.size >= 2 && (st.line.size || st.hold.size) ? (st.late || 0) + dt : 0;
+    if (st.ph === 'eve' && !st.free && st.did.size >= 2 && (!(st.line.size || st.hold.size) || st.late > EVE_WAIT)) { st.ph = 'night'; k.all(C15B_HOOKS.night()); }
   },
   use(g, s, p, k) {
     const st = g.st, did = (key) => { if (!st.did.has(key)) { st.did.add(key); k.sfx('sparkle'); if (st.did.size === 1) k.say('空が、少しずつ、赤くなってきた', 3200); } };
