@@ -12,8 +12,9 @@ export const GLOS = so(['#8a2c3c', '#b84444', '#e4684c', '#ff9a64', '#ffc890', '
 // こうらの 板（x, y, はば, たかさ, ゆがみの たね）。うしろの だんから 前へ
 const PLATES = [[-22, -86, 17, 13, 1], [10, -93, 18, 12, 2], [42, -83, 17, 13, 3], [-46, -64, 16, 14, 4], [-14, -65, 18, 14, 5], [19, -68, 18, 14, 6], [51, -60, 17, 14, 7], [-61, -40, 13, 12, 8], [-33, -41, 17, 13, 9], [2, -42, 19, 13, 10], [36, -41, 17, 13, 11], [66, -37, 13, 12, 12]];
 const plate = ([x, y, a, b, q], k) => Array.from({ length: 6 }, (_, i) => { const t = (i + 0.5) * TAU / 6 + Math.sin(q * 5 + i * 2.3) * 0.12, r = (1 + Math.sin(q * 3.7 + i * 4.1) * 0.08) * 1.12 * k; return [x + Math.cos(t) * a * r, y + Math.sin(t) * b * r]; });
+const SC = 1.14; // 主の 大きさ（ほかの ボスと おなじ くらいの 高さ）
 const dorodon = (v = '') => (cv, S) => {
-  const lv = v === 'crack1' ? 1 : v === 'crack2' ? 2 : v === 'calm' ? 3 : 0, dn = S.down, K = stand(cv, S, { go: lv > 1 ? 7 : 6, rot: 0.3, fall: 0 }), br = S.breath, w = S.sway;
+  const lv = v === 'crack1' ? 1 : v === 'crack2' ? 2 : v === 'calm' ? 3 : 0, dn = S.down, K = stand(cv, S, { go: lv > 1 ? 4 : 5, rot: 0.3, fall: 0, k: SC }), br = S.breath, w = S.sway;
   const lift = (dn && lv < 3 ? 0 : [0, 7, 19, 12][lv]) + (lv === 2 && S.idle ? Math.abs(w) * 3 : 0) + S.wind * -2 + (lv ? 0 : br * 0.8), B = K.sub(0, -lift, (lv > 1 ? w * 0.012 : 0) + S.wind * 0.03 - S.hit * 0.03);
   const heavy = lv === 0;
   // しっぽ・うしろ足（おくの 2本）
@@ -24,8 +25,8 @@ const dorodon = (v = '') => (cv, S) => {
   const bd = B.poly([[-66, -30], [-56, -14], [-20, -5], [30, -5], [66, -14], [76, -30], [40, -40], [-40, -40]], SKNB, { sph: [-6, -30, 76, 28] }, 4); for (const x of [-34, -8, 18, 44]) B.crease([[x, -26], [x + 1, -14], [x - 2, -5]], 1, -0.18, [bd]);
   leg(-48, false, -1); leg(56, false, 1);
   // くび・頭の いち
-  const hx = [-88, -90, -92, -88][lv] - S.hit * 5 + S.wind * 9, hy = (dn && lv < 3 ? -20 : [-25, -40, -66, -52][lv]) + (heavy ? br * 0.6 : br * 1.4) + S.wind * -4 + S.hit * (heavy ? -9 : 5) - (lv === 2 && S.idle ? Math.abs(w) * 3 : 0);
-  B.tube([[-44, -30], [-62, -32], [hx + 12, hy + 6 + lift]], [17, 15, 13], SKN); const nk = cv.cur; for (const q of [0.3, 0.6]) { const x = -56 + (hx + 12 + 56) * q, y = -31 + (hy + lift + 37) * q; B.crease([[x + 3, y - 13], [x, y], [x + 3, y + 12]], 1.2, -0.2, [nk]); }
+  const hx = [-89, -91, -92, -89][lv] - S.hit * 5 + S.wind * 9, hy = (dn && lv < 3 ? -28 : [-29, -46, -72, -58][lv]) + (heavy ? br * 0.6 : br * 1.4) + S.wind * -4 + S.hit * (heavy ? -9 : 5) - (lv === 2 && S.idle ? Math.abs(w) * 3 : 0);
+  B.tube([[-44, -30], [-62, -32], [hx + 14, hy + 4 + lift]], [21, 19.4, 18], SKN); const nk = cv.cur; for (const q of [0.3, 0.6]) { const x = -56 + (hx + 12 + 56) * q, y = -31 + (hy + lift + 37) * q; B.crease([[x + 3, y - 13], [x, y], [x + 3, y + 12]], 1.2, -0.2, [nk]); }
   // こうら
   const dome = [[-70, -31], [-72, -46], [-60, -72], [-36, -94], [6, -106], [44, -97], [70, -70], [80, -44], [78, -30], [40, -25], [0, -24], [-40, -25]], sh = B.poly(dome, lv === 3 ? SEAM : lv === 0 ? DEEP : LAVA, { sph: [-14, -62, 92, 60], cast: true, bias: lv === 1 || lv === 2 ? -0.3 : 0 }, 5);
   PLATES.forEach((p, i) => {
@@ -42,9 +43,9 @@ const dorodon = (v = '') => (cv, S) => {
   // こうらの ふち
   { const R = [[-73, -33], [-50, -26], [-10, -22.6], [30, -22.6], [62, -25.6], [82, -33]]; B.tube(R, [5, 6.4, 7, 7, 6.4, 5], lv === 3 ? SEAM : lv === 2 ? RED : SLAG); const id = cv.cur; for (const x of [-56, -36, -14, 8, 30, 52, 70]) B.crease([[x, -36], [x + 1.4, -16]], 1.2, -0.3, [id]); if (lv === 1) B.tube([[-73, -33], [-50, -26], [-10, -22.6], [2, -22.6]], [1.4, 2, 2, 1], LAVA, { ol: 'soft', cast: false, clip: id, bias: 0.4 }); }
   // ───── 頭 ─────
-  const H = K.sub(hx, hy, (heavy ? 0.1 : lv === 2 ? w * 0.06 : 0) + S.wind * 0.14 - S.hit * 0.06), op = S.open;
-  if (op > 0.2) { H.poly([[-20, 6], [-6, 9], [8, 7], [6, 14 + op * 4], [-6, 18 + op * 4], [-17, 13 + op * 4]], MAW); H.ball(-7, 15 + op * 3, 7, 3, TON, { ol: 'none', clip: cv.cur, cast: false }); H.poly([[-18, 13 + op * 4], [-6, 15.4 + op * 5], [8, 11 + op * 3], [10, 15 + op * 3], [-4, 21 + op * 5], [-17, 17 + op * 5]], SKNB, { cast: false }); }
-  const hd = H.poly([[-24, 5], [-25.6, -2], [-21, -9], [-14, -17], [0, -22], [14, -18], [21, -6], [19, 7], [8, op > 0.2 ? 11 : 15], [-8, op > 0.2 ? 11 : 16], [-19, 12]], SKN, { sph: [-6, -6, 28, 23] }, 5);
+  const H = K.sub(hx, hy, (heavy ? 0.1 : lv === 2 ? w * 0.06 : 0) + S.wind * 0.14 - S.hit * 0.06, 1.24), op = S.open;
+  if (op > 0.2) { H.poly([[-20, 6], [-6, 9], [8, 7], [6, 14 + op * 4], [-6, 18 + op * 4], [-17, 13 + op * 4]], MAW); H.ball(-7, 15 + op * 3, 7, 3, TON, { ol: 'none', clip: cv.cur, cast: false }); H.poly([[-22, 12 + op * 4], [-6, 15.4 + op * 5], [14, 10 + op * 3], [17, 15 + op * 3], [-2, 23 + op * 5], [-21, 18 + op * 5]], SKNB, { cast: false }); }
+  const hd = H.poly([[-25, 6], [-26, -2], [-21, -9], [-14, -17], [0, -22], [14, -18], [21, -6], [22, 7], [16, op > 0.2 ? 12 : 16.4], [0, op > 0.2 ? 12 : 19.4], [-16, op > 0.2 ? 12 : 18.4], [-24, 13]], SKN, { sph: [-6, -6, 28, 23] }, 5);
   H.poly([[-34, 3], [-20, 3], [-6, 6], [8, 5], [24, 4], [20, 24], [-28, 24]], SKNB, { ol: 'none', clip: hd, cast: false }, 4);
   for (const [x, y, r] of [[13, -12, 2.6], [17, -5, 2], [7, -17, 2]]) H.ball(x, y, r, r * 0.8, heavy || lv === 1 ? SLAG : GLOS, { ol: 'soft', cast: false });
   // ひたいの 岩の かんむり（主の しるし）。~calm では つやつやの つの
@@ -65,5 +66,6 @@ const dorodon = (v = '') => (cv, S) => {
 const fire = (n, c1, c2) => (g, S) => { const T = S.idle ? S.t : 0.4; for (let i = 0; i < n; i++) { const q = (T + i * 0.41) % 1, x = -62 + i * (140 / Math.max(1, n - 1)); g.ell(x + Math.sin(q * 6 + i) * 4, -84 - q * 34, 1.8, 1.8, q < 0.5 ? c1 : c2, 0.95 * (1 - q)); } if (S.hit) for (const y of [-34, -46, -58]) g.line([[-118, y], [-104, y + 1]], '#ffffff', 0.9, 4); };
 const shine = (g, S) => { const T = S.idle ? S.t : 0.2; for (const [x, y, p] of [[-40, -84, 0], [26, -92, 0.35], [62, -60, 0.7]]) g.star(x, y - 12, 2 + 3 * Math.abs(Math.sin((T + p) * Math.PI)), '#fff4b0', 0.95); };
 const sigh = (g, S) => { if (S.down) return; const q = S.idle ? S.t : 0.3; g.ell(-112 - q * 3, -14 - q * 8, 3 + q * 2, 2.4 + q * 1.6, '#e8e0f0', 0.7 * (1 - q)); void curve; };
-const box = { size: [118, 70], u: 2, pad: [8, 4], kind: 'dash' };
-export const C16B_BOSS = { c16b_dorodon: { ...box, paint: dorodon(), over: sigh }, 'c16b_dorodon~crack1': { ...box, paint: dorodon('crack1'), over: fire(4, '#ffd860', '#ff8038') }, 'c16b_dorodon~crack2': { ...box, paint: dorodon('crack2'), over: fire(9, '#ffe880', '#ff8a40') }, 'c16b_dorodon~calm': { ...box, paint: dorodon('calm'), over: shine } };
+const big = (fn) => (g, S) => fn({ ell: (x, y, a, b, ...r) => g.ell(x * SC, y * SC, a * SC, b * SC, ...r), line: (l, ...r) => g.line(l.map(([x, y]) => [x * SC, y * SC]), ...r), star: (x, y, r0, ...r) => g.star(x * SC, y * SC, r0, ...r) }, S);
+const box = { size: [136, 80], u: 2, pad: [8, 4], kind: 'dash' };
+export const C16B_BOSS = { c16b_dorodon: { ...box, paint: dorodon(), over: big(sigh) }, 'c16b_dorodon~crack1': { ...box, paint: dorodon('crack1'), over: big(fire(4, '#ffd860', '#ff8038')) }, 'c16b_dorodon~crack2': { ...box, paint: dorodon('crack2'), over: big(fire(9, '#ffe880', '#ff8a40')) }, 'c16b_dorodon~calm': { ...box, paint: dorodon('calm'), over: big(shine) } };
