@@ -2128,6 +2128,7 @@ export class BattleScene {
       who = (ev.dual.m || [ev.dual.a, ev.dual.b]).map((id) => this.c.get(id)?.name || '').join('＆');
       what = ev.dual.name;
     } else if (ev.hirameki) cls = 'hira';
+    else if (ev.c15dBuddy) { cls = 'ally'; who = ev.c15dBuddy.name || '相棒'; } // 第154回: 相棒が ほえる 場面（王の 名札に しない）
     const ai = a.side === 'ally' && (!a.controller || a.auto);
     this.plateEl?.remove();
     const e = el('div', { class: `b-plate ${cls}` }, el('span', { class: 'who', text: who }), ai ? el('span', { class: 'ai', text: 'オート' }) : null, el('span', { class: 'what', text: what }));

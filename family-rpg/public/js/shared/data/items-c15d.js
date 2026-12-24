@@ -31,7 +31,7 @@ const SHOP = {
   c15ds_robe: { ...A('robe', 10, 0, SK.mid), name: '朝の草の海のローブ', price: 84600, bonus: { mag: 14, mp: 24 }, desc: '朝日にかがやく草の海の色をうつしたローブ。すそに、つゆの玉が光る。魔力とMPが少し上がる。' },
   c15ds_gi: { ...A('gi', 10, 0, SK.mid), name: '影走りの道着', price: 84000, bonus: { agi: 16, str: 5 }, desc: '夜の色をした、軽い道着。着て走ると、足音がしない。くしゃみの音は、する。素早さと力が少し上がる。' },
   c15ds_shield: { ...S(10, 0, SK.mid), name: 'あばら骨のたて', price: 82200, bonus: { hp: 24, def: 3 }, desc: 'あばら骨をならべた形のたて。すき間から、向こうがよく見える。HPと守りが少し上がる。' },
-  c15ds_helm: { ...H(true, 10, 0, SK.hi), name: '王の背びれのかぶと', price: 82800, bonus: { def: 4, mag: 8 }, desc: 'だいだい色の背びれがついた、強そうなかぶと。後ろの席の人は、前が見えない。守りと魔力が少し上がる。' },
+  c15ds_helm: { ...H(true, 10, 0, SK.hi), def: 85, name: '王の背びれのかぶと', price: 82800, bonus: { def: 5, mag: 8 }, desc: 'だいだい色の背びれがついた、強そうなかぶと。後ろの席の人は、前が見えない。守りと魔力が少し上がる。' }, // def は 85 まで（86 だと 前から ある 天空のかぶとの 数字が 1 上がる。items-r88.js の fitR88Legends）
 };
 
 const F = { src: 'c15df', price: 0 };
