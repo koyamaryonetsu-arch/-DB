@@ -366,7 +366,7 @@ const b10 = {
         return true;
       }
       if (!st.pot.length) { k.pop(B10_POT.x, B10_POT.y, '（ただの、お湯だ）', 1100); return true; }
-      return k.run([['choice', `「${juiceName(st.pot)}」を、どうする？`, ['このまま', 'すてて、作り直す'], [[], [['call', () => { st.pot = []; st.last = null; k.sfx('splash'); }]]]]], s);
+      return k.run([['choice', `「${juiceName(st.pot)}」を、どうする？`, ['そのまま', 'すてて、作り直す'], [[], [['call', () => { st.pot = []; st.last = null; k.sfx('splash'); }]]]]], s);
     }
     const o = pick(B10_TAN.map((q, i) => ({ i, ...q })), s, p, 1.15);
     if (!o) return false;

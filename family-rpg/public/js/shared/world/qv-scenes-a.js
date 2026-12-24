@@ -61,7 +61,7 @@ const b1 = {
     return k.run([
       ...S(b.n, b.call, `証拠を言うぜ。\n「${b1Line(c)}」`.replace('ぜ', i === 0 ? 'ぜ' : i === 1 ? 'わ' : 'ね')),
       ...(sweat ? N('（仲間の魔物が、じーっと見ると、\n宝箱は、だらだらと冷や汗をかいた）') : []),
-      ['choice', `${b.n}を、開ける？`, ['開ける', 'まだ（見に行く）'], [[['call', () => b1Open(g, k, i)]], []]],
+      ['choice', `${b.n}を、開ける？`, ['開ける', 'まだ'], [[['call', () => b1Open(g, k, i)]], []]],
     ], s);
   },
 };
@@ -502,7 +502,7 @@ const b5 = {
     const o = pick(st.pos.map((q, j) => ({ j, x: b5X(n, q), y: B5_Y })), s, p, 1.15);
     if (!o) return false;
     const left = st.pos[o.j] + 1;
-    return k.run([['choice', `左から${left}番目のつぼにする？`, ['これにする', '待って、考える'], [[['call', () => { if (st.ph !== 'pick') return; st.ph = 'open'; st.t = 0; st.open = o.j; k.sfx('chest'); }]], []]]], s);
+    return k.run([['choice', `左から${left}番目のつぼにする？`, ['これにする', '考え直す'], [[['call', () => { if (st.ph !== 'pick') return; st.ph = 'open'; st.t = 0; st.open = o.j; k.sfx('chest'); }]], []]]], s);
   },
 };
 function b5Result(g, k) {
