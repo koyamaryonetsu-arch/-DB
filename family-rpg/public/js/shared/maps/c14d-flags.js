@@ -78,10 +78,11 @@ export const letterLevel = (n) => (n >= 9 ? 1 : n >= 5 ? 0.8 : n >= 3 ? 0.6 : 0.
 
 // ───── ごほうび（称号・乗り物・家族 ひとりずつの 大事な 装備）─────
 export const C14D_TITLE_NAME = 'わけあう人';
-export const C14D_VEHICLE = 'c14d_plate_ship'; // 大皿のふね（B班。shared/data/vehicles-c14d.js）
-// 大事な 装備「わけあう日の…」（★5・1人 1つ・鍛えられる）: 武器の 種類 → 名前。素手の 人は エプロン。品は B班（id は c14d_t_<種類>。えらぶのは shared/wakeau-gear.js）
+export const C14D_VEHICLE = 'c14d_plate_ship';
+// 大事な 装備「わけあう日の…」: 武器の 種類 → 名前（id は c14d_t_<種類>。品は data/items-c14d.js、えらび方は shared/wakeau-gear.js）
 export const C14D_TREASURE = {
-  sword: 'わけあう日の剣', axe: 'わけあう日の大おの', dagger: 'わけあう日の短剣', staff: 'わけあう日のつえ', spear: 'わけあう日のやり',
-  claw: 'わけあう日のつめ', whip: 'わけあう日のムチ', fan: 'わけあう日のおうぎ', bat: 'わけあう日のバット', boomerang: 'わけあう日のブーメラン', apron: 'わけあう日のエプロン',
+  sword: 'わけあう日の剣', axe: 'わけあう日のおの', dagger: 'わけあう日の小刀', claw: 'わけあう日の手袋', staff: 'わけあう日の大さじ',
+  spear: 'わけあう日の大フォーク', fan: 'わけあう日のおうぎ', whip: 'わけあう日のむち', boomerang: 'わけあう日の回るお皿', bat: 'わけあう日のめんぼう',
+  apron: 'わけあう日のエプロン', // 素手の 人
 };
-export const C14D_TREASURE_ID = (kind) => `c14d_t_${C14D_TREASURE[kind] ? kind : 'apron'}`;
+export const C14D_TREASURE_ID = Object.fromEntries(Object.keys(C14D_TREASURE).map((k) => [k, `c14d_t_${k}`]));

@@ -40,6 +40,7 @@ import { reachFor, falloffCat, multiAttackLine, applyPartySets } from './battle-
 import { r88Endure, r88BattleStart, r88ActEnd, r88StatusBlock } from './battle-r88.js';
 // 第4章 Step 6 の 砂に もぐる（ねらえない。battle-ch4.js）
 import { scoldBlock } from './battle-c14b.js';
+import { shareBlock } from './battle-c14d.js';
 import { burrowStart, burrowWarn, burrowBlock, hiddenFrom } from './battle-ch4.js';
 import { shownEquipKey } from './look-equip.js';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（呪文を はね返す・鏡写し・水の衣・大波・水のろう・水の守りの歌・鏡のうつし身。battle-temple.js）
@@ -1020,6 +1021,8 @@ export class Battle {
     if (burrowBlock(this, c, cmd, ev)) return;
     // 第4部 第3章 第2幕: 大皿を かばって いる 間に なぐると しかられる（battle-c14b.js）
     if (this.c14b && scoldBlock(this, c, cmd, ev)) return;
+    // 第4部 第3章 第4幕: わける 番は もう 戦わない（battle-c14d.js）
+    if (this.c14d && shareBlock(this, c, cmd, ev)) return;
     // ためてから 出す 大技（ai.js の decideMonster が big を つける）。天才しせつ管理者が いると ダメージが へる（foreseeCut）
     if (cmd.big && c.side === 'enemy') ev.big = true;
     const cast = (tmpl, t) => tmpl.replaceAll('{a}', c.name).replaceAll('{t}', t ? t.name : '');

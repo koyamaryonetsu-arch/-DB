@@ -17,6 +17,8 @@ const { C14A_BATTLE, C14A_LV, C14A_LINE } = await import('../public/js/shared/ma
 const { C14B_BATTLE, C14B_LV } = await import('../public/js/shared/maps/c14b-flags.js');
 const { C14C_BATTLE, C14C_BOSS_LV } = await import('../public/js/shared/maps/c14c-flags.js');
 const { c14cState, body14c, needs14c } = await import('../public/js/shared/battle-c14c.js');
+const { C14D_BATTLE, C14D_LV } = await import('../public/js/shared/maps/c14d-flags.js');
+const { c14dState, body14d, needs14d, sharing } = await import('../public/js/shared/battle-c14d.js');
 const { c14bState, body14b, covering, toolNow, guarded14b, breakTarget, knowTarget14b } = await import('../public/js/shared/battle-c14b.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { c14aState, knowTarget, bodyOf, songNow, listenWarn, guardedNow } = await import('../public/js/shared/battle-c14a.js');
@@ -26,11 +28,12 @@ const { c14aState, knowTarget, bodyOf, songNow, listenWarn, guardedNow } = await
 //   第3幕 … hw 水がめ・hb 荷車・hl ランプ・hf 風車の ほしがり（Lv152〜153）
 export const CH14B_KEYS = ['goose', 'giant'];
 export const CH14C_KEYS = ['hw', 'hb', 'hl', 'hf'];
-export const CH14_IDS = { rat: C14A_BATTLE.rat, piper: C14A_BATTLE.piper, goose: C14B_BATTLE.goose, giant: C14B_BATTLE.giant, hw: C14C_BATTLE.water, hb: C14C_BATTLE.bread, hl: C14C_BATTLE.lamp, hf: C14C_BATTLE.wind };
+//   第4幕 … big 大きなほしがり（Lv155）
+export const CH14_IDS = { rat: C14A_BATTLE.rat, piper: C14A_BATTLE.piper, goose: C14B_BATTLE.goose, giant: C14B_BATTLE.giant, hw: C14C_BATTLE.water, hb: C14C_BATTLE.bread, hl: C14C_BATTLE.lamp, hf: C14C_BATTLE.wind, big: C14D_BATTLE.big };
 export const CH14A_LV = { rat: C14A_LV.rat, piper: C14A_LV.piper };
 export const CH14B_LV = { goose: C14B_LV.goose, giant: C14B_LV.giant };
 export const CH14C_LV = { hw: C14C_BOSS_LV.water, hb: C14C_BOSS_LV.bread, hl: C14C_BOSS_LV.lamp, hf: C14C_BOSS_LV.wind };
-export const CH14_LV = { ...CH14A_LV, ...CH14B_LV, ...CH14C_LV };
+export const CH14_LV = { ...CH14A_LV, ...CH14B_LV, ...CH14C_LV, big: C14D_LV.big };
 export const CH14_KIT = {};
 for (const k of Object.keys(CH14_IDS)) CH14_KIT[k] = Object.fromEntries(Object.entries(S13.CH13_KIT.pocket).map(([job, kit]) => [job, [...kit]]));
 export const CH14_FLAGS = [...C14A_LINE, ...S13.CH13_FLAGS, 'c13_act1', 'c13_act2', 'c13_act3', 'c13_act4'];
@@ -52,8 +55,16 @@ export function ch14Run(boss, lv, mode, seed, opts = {}) {
   return ch9Run(boss, lv ?? CH14_LV[boss], mode, seed, { flags: CH14_FLAGS, kit: KIT14, react: 2000, ...opts });
 }
 // 知って いる 人の 合体技: ガブロク … 子ネズミが いる 間は しない（いなければ 本体）／ フエフキン … 曲の 間は しない
+// 第4幕の わける 番: 知らない 人も、がめんの 文の とおりに「わける」（合体技は しない）
+const blind13 = MODES9.blind.act;
+MODES9.blind.act = (b, a, boss) => (sharing(b) ? false : blind13(b, a, boss));
 const act13 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  const sd = c14dState(b);
+  if (sd && !sd.won) {
+    const t = body14d(b);
+    return !needs14d(b, a) && t?.alive ? dualPlan(b, a, t.species, null) : false;
+  }
   const sc = c14cState(b);
   if (sc && !sc.won) {
     const t = body14c(b);
@@ -110,9 +121,16 @@ STATS9_HOOKS.push((b) => {
   const body = body14c(b);
   return { hAsk: st.asks, hOk: st.oks, hBad: st.bads, hHp: body ? Math.max(0, body.hp) / body.maxHp : 0 };
 });
+NEED9_HOOKS.push((b, a) => !!c14dState(b) && !c14dState(b).won && needs14d(b, a));
+STATS9_HOOKS.push((b) => {
+  const st = c14dState(b);
+  if (!st) return {};
+  return { oGrow: st.grow, oAsk: st.asks, oOk: st.oks, oBad: st.bads, oLeft: st.left.length, oShare: st.shared.length };
+});
 export function c14bText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
   if (res.some((r) => r.hAsk !== undefined)) return `  前ぶれ${avg('hAsk').toFixed(1)} 返せた${avg('hOk').toFixed(1)} しくじった${avg('hBad').toFixed(1)} のこり${(avg('hHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.oAsk !== undefined)) return `  大きくなった${avg('oGrow').toFixed(1)} 言葉${avg('oAsk').toFixed(1)} 返せた${avg('oOk').toFixed(1)} しくじった${avg('oBad').toFixed(1)} まだの言葉${avg('oLeft').toFixed(1)} わけた${avg('oShare').toFixed(1)}`;
   if (res.some((r) => r.gLaid !== undefined)) return `  卵${avg('gLaid').toFixed(1)} わった${avg('gBroke').toFixed(1)} かえった${avg('gHatch').toFixed(1)} さわいだ${avg('gNoise').toFixed(1)} もらった${avg('gKept').toFixed(1)} のこり${(avg('gHp') * 100).toFixed(0)}%`;
   if (res.some((r) => r.dTake !== undefined)) return `  手に取った${avg('dTake').toFixed(1)} 守った${(avg('dKept') * 100).toFixed(0)}% 大皿${avg('dCover').toFixed(1)} しかられた${avg('dScold').toFixed(1)} 待てた${avg('dWait').toFixed(1)} のこり${(avg('dHp') * 100).toFixed(0)}%`;
   return '';
