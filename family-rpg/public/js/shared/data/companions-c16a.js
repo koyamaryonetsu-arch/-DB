@@ -48,7 +48,7 @@ export const FRIENDS_C16A = {
     rate: 1 / 16, mix: ['undead'], names: ['ノボさん', 'ゲコ吉', 'ながゆ', 'ひゃくかぞえ'],
     growth: { hp: 1.6, mp: 0.8, str: 1.3, def: 1.1, agi: 0.6, mag: 0.8, heal: 0.4 },
     learn: [[1, 'm_tackle'], [10, 'm16_td_towel'], [28, 'chikaratame'], [44, 'm16_td_croak'], [63, 'baikiruto'], [82, 'gd_wall']],
-    gear: { weapons: ['bat'], armor: ['cloth'], shield: false, head: true },
+    gear: { weapons: ['bat'], armor: ['cloth'], shield: false, head: false },
     note: 'ノボセガエル。仲間になると、おふろから、なかなか出てこない。みんなで、外から百まで数える。',
   },
 };
