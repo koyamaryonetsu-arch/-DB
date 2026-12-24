@@ -17,16 +17,19 @@ import { applyCh14a, c14aTitleSteps, CH14A_PROGRESS, CH14A_OBJECTIVE_TARGETS, CH
 // 第146回 A班: 第2幕「五つめの国」（開いて いると、第1幕 クリアの あとの 文が 第2幕の はじまりに かわる … story-c14a.js の C14A_OBJ.act1）
 import { PART4_C14B_OPEN } from '../maps/c14b-flags.js';
 import { applyCh14b, CH14B_PROGRESS, CH14B_OBJECTIVE_TARGETS, CH14B_OBJECTIVE_TALK } from './story-c14b.js';
+// 第147回 A役: 第3幕「四つのほしがり」
+import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
+import { applyCh14c, CH14C_PROGRESS, CH14C_OBJECTIVE_TARGETS, CH14C_OBJECTIVE_TALK } from './story-c14c.js';
 
 export const C14_CHAPTER = 14; // 中の 番号（しおりの 表示は「第4部 第3章」）
 export const C14_TITLE_TEXT = C14_CHAPTER_TITLE;
 export const CH14_STEPS = [];
 
 // ───── 目標の 文の 表（幕が 開いて いる 時だけ まぜる）─────
-export function ch14Tables(open = PART4_C14A_OPEN, open2 = PART4_C14B_OPEN) {
+export function ch14Tables(open = PART4_C14A_OPEN, open2 = PART4_C14B_OPEN, open3 = open2 && PART4_C14C_OPEN) {
   if (!open) return { progress: [], targets: {}, talk: {} };
-  const progress = [...CH14A_PROGRESS, ...(open2 ? CH14B_PROGRESS : [])].map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]);
-  return { progress, targets: { ...CH14A_OBJECTIVE_TARGETS, ...(open2 ? CH14B_OBJECTIVE_TARGETS : {}) }, talk: { ...CH14A_OBJECTIVE_TALK, ...(open2 ? CH14B_OBJECTIVE_TALK : {}) } };
+  const progress = [...CH14A_PROGRESS, ...(open2 ? CH14B_PROGRESS : []), ...(open3 ? CH14C_PROGRESS : [])].map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]);
+  return { progress, targets: { ...CH14A_OBJECTIVE_TARGETS, ...(open2 ? CH14B_OBJECTIVE_TARGETS : {}), ...(open3 ? CH14C_OBJECTIVE_TARGETS : {}) }, talk: { ...CH14A_OBJECTIVE_TALK, ...(open2 ? CH14B_OBJECTIVE_TALK : {}), ...(open3 ? CH14C_OBJECTIVE_TALK : {}) } };
 }
 const TABLES = ch14Tables();
 export const CH14_PROGRESS = TABLES.progress;
@@ -39,4 +42,6 @@ export function applyCh14(SCRIPTS, STORY_SCRIPTS) {
   applyCh14a(SCRIPTS, STORY_SCRIPTS, { title: c14aTitleSteps, open: PART4_C14A_OPEN });
   // 第146回 A班: 第2幕「五つめの国」（PART4_C14B_OPEN が false の 間は、空の 台を しらべても 始まらない）
   applyCh14b(SCRIPTS, STORY_SCRIPTS, { open: PART4_C14B_OPEN });
+  // 第147回 A役: 第3幕「四つのほしがり」（PART4_C14C_OPEN が false の 間は、荷車を しらべても 始まらない）
+  applyCh14c(SCRIPTS, STORY_SCRIPTS, { open: PART4_C14C_OPEN });
 }

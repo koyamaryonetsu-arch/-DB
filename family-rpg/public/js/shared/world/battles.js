@@ -597,7 +597,9 @@ function finishBattle(world, ctx) {
       const myExp = pkX > 1 ? Math.round(scaleExp(c, exp) * hm * pkX) : scaleExp(c, exp) * hm;
       const myGold = pkG > 1 ? Math.round(gold * pkG) : gold;
       const lines = [];
-      lines.push(res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
+      // 第148回: たおさない ボス（第4部 第3章）は「やっつけた」と 言わない
+      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d; });
+      lines.push(calm ? '戦いは、終わった。' : res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
       // 実際に 入る 数（Lv100 から 上は へる。gainExp の 前に きめる）
       const gotExp = expGain(c, myExp, catchLv);
       if (gotExp > 0) lines.push(`${c.name}は${gotExp}ポイントの経験値をかくとく！${hm > 1 ? '（しあわせのぼうしで2倍）' : ''}${pkX > 1 ? '（がくしゅうそうちでふえた）' : ''}`);

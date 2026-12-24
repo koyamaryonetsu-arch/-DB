@@ -7,6 +7,7 @@
 //   ・遊んで いる 間（g.live）は、まわりの 魔物は 見えない・ふれない
 //   ・場面の 中み（SCENES）は qv-scenes-a.js・qv-scenes-b.js。形:
 //       { area（広い マップの わく）, init(g, k), tick(g, dt, k), objs(g), hud(g), use(g, s, p, k) … しらべた（true で 使った）, cmd(g, name, run, k) … 待って いる 人から, hide(g) … その 間 かくす 人, block(g) … その 間 とおれない マス [[x, y]], look(g) … カメラが すこし 向く 所 { x, y }, perHud … 帯が 人ごとに ちがう }
+//         第147回: open(g) … その 間だけ 立てる マス [[x, y]]（空の 上の 凧）・flow(g) … 水の ようす（client/c14c-view.js が かく）・liveFor(g, s) … その 人の 所に 魔物を 出さないか（ない 時は g.live）。objs の ox・oy … on の 人からの ずれ
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
 import { MAPS, isBlocked } from '../maps/index.js';
 import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
@@ -191,7 +192,7 @@ function step(world, g, dt) {
     return;
   }
   if (!k.parts.length) return;
-  if (g.live) for (const s of g.people) s.invuln = Math.max(s.invuln || 0, 400);
+  for (const s of g.people) if (g.d.liveFor ? g.d.liveFor(g, s) : g.live) s.invuln = Math.max(s.invuln || 0, 400);
   g.t += dt;
   if (g.lineT > 0) { g.lineT -= dt; if (g.lineT <= 0) g.line = null; }
   for (const p of g.pops) p.t -= dt;
@@ -227,14 +228,16 @@ export function sceneSnap(world, s) {
   if (g.snapAt !== world.qvTickN || g.d.perHud) {
     g.snapAt = world.qvTickN;
     const h = g.d.hud?.(g, g.k, s) || {}; // perHud … 人ごとに ちがう 帯（卵の 温かさ など）
-    const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g);
+    const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
     g.snap = {
       id: g.id,
-      o: (g.d.objs?.(g, g.k) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0]),
+      o: (g.d.objs?.(g, g.k) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
       ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
       ...(h.t || g.line ? { h: { ...h, ...(g.line ? { l: g.line } : {}) } } : {}),
       ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
       ...(block.length ? { b: block } : {}), // その 間 とおれない マス
+      ...(open.length ? { w: open } : {}), // その 間だけ 立てる マス
+      ...(flow ? { f: flow } : {}),
       ...(look ? { c: [r2(look.x), r2(look.y)] } : {}), // カメラが すこし 向く 所
       ...(g.fx.length ? { x: g.fx } : {}),
       ...(g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
@@ -243,7 +246,9 @@ export function sceneSnap(world, s) {
   return g.snap;
 }
 // 遊んで いる 間は 魔物を 出さない（world.js の snap）
-export const sceneLive = (world, s) => !!s.qvEnd || !!sceneOf(world, s)?.live;
+export const sceneLive = (world, s) => { if (s.qvEnd) return true; const g = sceneOf(world, s); return !!g && (g.d.liveFor ? g.d.liveFor(g, s) : !!g.live); };
+// その 間だけ 立てる マス（空の 上の 凧。world.js の onMove）
+export const sceneOpens = (world, s, x, y) => { const g = sceneOf(world, s); const tx = Math.floor(x), ty = Math.floor(y); return !!g?.d.open && g.d.open(g).some(([a, b]) => a === tx && b === ty); };
 
 // 待って いる 人の 台本から（['call', run => QV_HOOKS.scene(run, id, 'start')]）。場面が ない 時は 作られるまで すこし まつ
 QV_HOOKS.scene = (run, id, cmd) => {
@@ -252,5 +257,7 @@ QV_HOOKS.scene = (run, id, cmd) => {
   const g = world.qvScenes?.get(keyOf(os.char, id));
   if (g && !g.over) { g.lead = run.init; g.d.cmd?.(g, cmd, run, g.k); }
 };
+// いま 遊んで いる 最中か（待って いる 人の 台本が、もう 一度「始める？」と 聞かない ため）
+QV_HOOKS.playing = (run, id) => run.world.qvScenes?.get(keyOf(ownerOf(run.world, run.init).char, id))?.st.ph === 'go';
 // もう 一度 遊ぶ（おわった あと）。つぎの tick で 場面が できる
 QV_HOOKS.again = (run, id) => { ownerOf(run.world, run.init).qvAgain = id; };

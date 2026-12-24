@@ -50,6 +50,7 @@ import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js';
 // 第140回 A班: 第4部 第3章（maps/c14a-flags.js）
 import { C14A, C14_CHAPTER_TITLE, C14A_ACT_TITLE } from '../maps/c14a-flags.js';
 import { C14B, C14B_ACT_TITLE } from '../maps/c14b-flags.js';
+import { C14C, C14C_ACT_TITLE } from '../maps/c14c-flags.js'; // 第147回 A役
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -163,6 +164,7 @@ export const CHAPTERS = [
     acts: [
       { n: 1, start: C14A.start, title: C14A_ACT_TITLE, seen: C14A.start, clear: C14A.act1 },
       { n: 2, start: C14B.start, title: C14B_ACT_TITLE, seen: C14B.start, clear: C14B.act2 }, // 第146回 A班
+      { n: 3, start: C14C.start, title: C14C_ACT_TITLE, seen: C14C.start, clear: C14C.act3 }, // 第147回 A役
     ],
   },
 ];
