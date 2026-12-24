@@ -35,8 +35,8 @@ export const PAL_ART = { snow: 'm13yukidama', stone: 'm14ishi', carry: 'leaf', g
 export function pal16(scene, x, py, h, base) {
   const now = scene.time ?? 0, act = scene.pal16Act, v = act ? (now - act.at) / PAL_ACT : 1, on = v >= 0 && v < 1, im = (on && act.kind === 'roar' && buddyPic('roar', PAL_STAGE)) || buddyPic('', PAL_STAGE);
   if (!im) return false;
-  // 立つ 所は はじめに きめたまま（敵が へっても 動かない）
-  const at = scene.pal16At ||= { t: now, by: py + h + 4, H: Math.max(64, Math.min(h * 0.62, 104)) }, H = at.H, w = H * im.width / im.height, u = ease((now - at.t) / 700), hop = on ? Math.sin(v * Math.PI) : 0;
+  // 立つ 所は はじめに きめたまま（敵が へっても 動かない）。3びき いじょうの 時は、かさならない ように 少し 小さく
+  const at = scene.pal16At ||= { t: now, by: py + h + 4, H: Math.max(64, Math.min(h * 0.62, 104)) * ((scene.enemies?.() || []).length > 2 ? 0.8 : 1) }, H = at.H, w = H * im.width / im.height, u = ease((now - at.t) / 700), hop = on ? Math.sin(v * Math.PI) : 0;
   const cx = leftEdge(x) + w * 0.36 - w * (1 - u) + hop * w * 0.3, by = at.by - hop * H * 0.1, sy = 1 + Math.sin((now - at.t) / 420) * 0.012;
   x.save(); x.globalAlpha = base; x.drawImage(im, cx - w / 2, by - H * sy, w, H * sy);
   const art = on && PAL_ART[act.kind];
