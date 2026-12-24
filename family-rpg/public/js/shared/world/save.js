@@ -11,9 +11,10 @@ import { ITEMS, SLOTS } from '../data/items.js';
 import { JOBS } from '../data/jobs.js';
 import { MONSTERS } from '../data/monsters.js';
 import { migrateJobs, oldComboUnlocks, addItem, fixBodyJob } from '../stats.js';
-import { repairTreasureMaps } from '../data/treasure.js';
+import { repairTreasureMaps, SPOT_MAPS, TM_THEMES } from '../data/treasure.js';
 // 第117回 T班: 魔物の 卵（data/eggs.js）
-import { repairEggs } from '../data/eggs.js';
+import { repairEggs, EGG_RARITIES } from '../data/eggs.js';
+import { RECIPE_BY_ID } from '../data/alchemy.js';
 import { ensureTmClears } from '../data/casino-tier.js';
 import { repairSecret } from '../data/secret.js';
 import { repairAlchemy } from './alchemy.js';
@@ -97,15 +98,58 @@ function stashOf(c) {
 
 function cleanStash(c) {
   const st = c.stash;
-  if (st && !st.items.length && !st.keyItems.length && !st.companions.length && !st.job && !st.storage?.length) delete c.stash;
+  if (st) for (const k of STASH_MORE) if (st[k] && !(Array.isArray(st[k]) ? st[k].length : Object.keys(st[k]).length)) delete st[k];
+  if (st && !STASH_MORE.some((k) => st[k]) && !st.items.length && !st.keyItems.length && !st.companions.length && !st.job && !st.storage?.length) delete c.stash;
 }
+
+// 装備に つけた 効果・れん金の レシピと 上限・宝の地図・卵 も、知らない 物は しまう・知っている 物に なったら もどす
+// （新しい 版で 遊んだ あと 前の 版に もどった 時に、前の 版が けさない ように）
+const STASH_MORE = ['gearFx', 'recipes', 'cap', 'maps', 'eggs'];
+function stashMore(c, st) {
+  // 表（id → 中み）。今の 物が 先
+  const table = (cur, key, ok) => {
+    const all = { ...obj(st[key]), ...obj(cur) };
+    st[key] = Object.fromEntries(Object.entries(all).filter(([k]) => !ok(k)));
+    return Object.fromEntries(Object.entries(all).filter(([k]) => ok(k)));
+  };
+  // ならび
+  const list = (cur, key, ok) => {
+    const all = [...(Array.isArray(cur) ? cur : []), ...(Array.isArray(st[key]) ? st[key] : [])];
+    st[key] = all.filter((e) => !ok(e));
+    return all.filter(ok);
+  };
+  const item = (id) => known(ITEMS, id);
+  if (Object.keys(obj(c.gearFx)).length || st.gearFx) c.gearFx = table(c.gearFx, 'gearFx', item);
+  const a = obj(c.alchemy);
+  if (Array.isArray(a.known) || st.recipes) {
+    const l = list(a.known, 'recipes', (id) => typeof id !== 'string' || known(RECIPE_BY_ID, id));
+    st.recipes = [...new Set(st.recipes)];
+    if (l.length || a.known) c.alchemy = Object.assign(a, { known: l });
+  }
+  if (Object.keys(obj(a.cap)).length || st.cap) {
+    const t = table(a.cap, 'cap', item);
+    if (Object.keys(t).length || a.cap) c.alchemy = Object.assign(a, { cap: t });
+  }
+  // 地図: 形は 正しいのに、知らない 地方の 物だけ しまう（こわれた 物は repairTreasureMaps が すてる）
+  if (Array.isArray(c.treasureMaps) || st.maps) {
+    const l = list(c.treasureMaps, 'maps', (m) => !(m && typeof m === 'object' && typeof m.map === 'string' && Number.isInteger(m.seed)) || TM_MAPS.has(m.map));
+    if (l.length || c.treasureMaps) c.treasureMaps = l;
+  }
+  const egg = (e) => !(e && typeof e === 'object' && typeof e.id === 'string' && typeof e.theme === 'string' && typeof e.rar === 'string') || (known(TM_THEMES, e.theme) && known(EGG_RARITIES, e.rar));
+  if (Array.isArray(c.eggs) || Array.isArray(c.eggBox) || st.eggs) {
+    const warm = Array.isArray(c.eggs) ? c.eggs : [];
+    const back = list([...(Array.isArray(c.eggBox) ? c.eggBox : []), ...warm.filter((e) => !egg(e))], 'eggs', egg);
+    if (c.eggs) c.eggs = warm.filter(egg);
+    if (back.length || c.eggBox) c.eggBox = back;
+  }
+}
+const TM_MAPS = new Set(Object.values(SPOT_MAPS));
 
 // 1人ぶんを 読める 形に ととのえる（何回 よんでも おなじ けっか）
 export function repairChar(c, id) {
   if (!c || typeof c !== 'object') return null;
   if (!c.id && id) c.id = id;
   c.name = typeof c.name === 'string' && c.name ? c.name : '勇者';
-  repairGearFx(c); // 第64回 ⑥c: れん金で つけた 装備の 効果
   c.level = Math.max(1, Math.floor(num(c.level, 1)));
   c.exp = Math.max(0, num(c.exp, 0));
   c.gold = Math.max(0, Math.floor(num(c.gold, 0)));
@@ -127,6 +171,10 @@ export function repairChar(c, id) {
   // 第135回 F4班: 全滅で 目を 覚ます 町（ない ことも ある。新しい 項目なので 版は 上げない。world/wake.js）
   if (c.wake !== undefined && (typeof c.wake !== 'string' || c.wake.length > 24)) delete c.wake;
   const st = stashOf(c);
+  stashMore(c, st);
+  repairGearFx(c); // 第64回 ⑥c: れん金で つけた 装備の 効果
+  // 仲間の ならびが 読めない 形（配列で ない）だと、家族 みんなの セーブが 読めなく なるので 空から
+  if (c.companions !== undefined && !Array.isArray(c.companions)) delete c.companions;
 
   // ふくろ（おなじ 品物は まとめる。知らない 品物は しまう）
   const bag = new Map();

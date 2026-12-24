@@ -43,5 +43,6 @@ export const C15C_BATTLE = { cage: 'c15c_cage', captain: 'c15c_captain' };
 export const C15C_TABLE = { jungle: 't15c_jungle', fall: 't15c_fall', cove: 't15c_cove' };
 export const C15C_LV = { jungle: 159, fall: 160, cove: 160, cage: 160, captain: 161 };
 export const C15C_BG = { village: 'c15c_village', jungle: 'c15c_jungle', fall: 'c15c_fall', cove: 'c15c_cove' };
-export const C15C_TRACKS = { village: 'c15c_village', jungle: 'c15c_jungle', cove: 'c15c_cove', boss: 'c15c_boss', feast: 'c15c_feast', title: 'c15_title' };
+// 入江と 船団の 戦いは 同じ 曲（入江では 自動で しのび足の 形・チクタクの 間は チクタクの 形になる。曲の 係・第153回）
+export const C15C_TRACKS = { village: 'c15c_village', jungle: 'c15c_jungle', cove: 'c15c_boss', boss: 'c15c_boss', feast: 'c15c_feast', title: 'c15_title' };
 export const C15C_SHOP_OPEN = C15C.start; // 店の ランク 20 の 終わりの 品を 足す 時の しるし

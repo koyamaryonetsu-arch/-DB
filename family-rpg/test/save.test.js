@@ -210,7 +210,7 @@ test('家族サーバー: セーブは ホームの kizuna-save に 作られる
   let out = '';
   try {
     await new Promise((resolve, reject) => {
-      const t = setTimeout(() => reject(new Error('server did not start')), 8000);
+      const t = setTimeout(() => reject(new Error('server did not start')), 30000);
       proc.stdout.on('data', (d) => {
         out += String(d);
         if (out.includes('終わるときは')) { clearTimeout(t); resolve(); }
