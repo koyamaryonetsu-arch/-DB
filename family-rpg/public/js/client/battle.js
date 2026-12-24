@@ -409,6 +409,9 @@ const BULB_SVG = '<svg viewBox="0 0 16 20" width="100%" height="100%" shape-rend
 export const FOLLOW_MAX_MS = 45000;
 export const FOLLOW_SHOW_MS = 1200;
 
+// 味方の 番に べつの 絵を 出す（shared の ev.fxAs）: 骨が 立った 時（第154回 大あごの王）・湯おけの 湯（第156回。水と ちがう 絵）
+export const ALLY_FX_AS = new Set(['m15k_prop', 'm16n_okehot']);
+
 export class BattleScene {
   constructor(game, msg) {
     this.game = game;
@@ -1744,7 +1747,7 @@ export class BattleScene {
     const tempo = this.fxTempo();
     const allyTargets = targets.filter((t) => t.side === 'ally');
     // 第137回 K1: 超級・伝説の ふつうの 技の 絵（味方が 使った 時だけ。音は 前の まま。render/skfx-k1.js）
-    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.fxAs === 'm16n_okehot' ? ev.fxAs : ev.ability, ev.sub) : null; // 湯おけの 湯（第156回。水と ちがう 絵）
+    const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ALLY_FX_AS.has(ev.fxAs) ? ev.fxAs : ev.ability, ev.sub) : null;
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
     // （第146回: ガリガンに しかられた 時は、味方の 番でも ガリガンの 絵。shared/battle-c14b.js の scoldBlock）
