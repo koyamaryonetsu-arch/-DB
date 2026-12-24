@@ -48,7 +48,7 @@ export const MONSTERS_C16A = {
     race: 'beast', size: 'm', hit: 'claw', region: 8,
     resist: { fire: 0.8, ice: 0.8, wind: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm16_hf_tail' }, { w: 1, id: 'm16_hf_which', cond: 'notRecent:m16_hf_which' }, { w: 2, id: 'attack' }],
-    desc: '体の左半分が夏毛、右半分が冬毛のきつね。毎ばん、どっちがわで寝るか、なやんでいる。雷がよく効く。',
+    desc: '体の半分が夏毛、もう半分が冬毛のきつね。毎ばん、どっちがわで寝るか、なやんでいる。雷がよく効く。',
   },
   c16a_bird: {
     name: 'ユザメドリ', lv: 163, hp: 6040, mp: 280, str: 860, def: 610, agi: 420, mag: 650, exp: 27300, gold: 5650,

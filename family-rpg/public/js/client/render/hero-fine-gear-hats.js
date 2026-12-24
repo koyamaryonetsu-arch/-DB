@@ -14,7 +14,7 @@ import { mixC } from './hero-raster.js';
 
 const at = (H, l) => l.map(([u, v]) => [H.X(u), H.y + v]);
 const dk = (c, t) => mixC(c, '#140c26', t), lt = (c, t) => mixC(c, '#ffffff', t);
-const BAND = new Set(['crown', 'tiara', 'band', 'plateband', 'glasses', 'mask', 'horns', 'halo', 'ribbon', 'pin', 'plume', 'bunny', 'scouter', 'leafone', 'starfish']);
+const BAND = new Set(['crown', 'tiara', 'band', 'plateband', 'glasses', 'mask', 'horns', 'halo', 'ribbon', 'pin', 'plume', 'bunny', 'scouter', 'leafone', 'starfish', 'tenugui']);
 const SOFT = new Set(['turban', 'hat', 'leaf', 'flower', 'wizard', 'cowl', 'bandana', 'band', 'ribbon', 'plume', 'knit', 'fedora', 'straw', 'kasa', 'cowboy', 'plateband']); // ぬの・わら: すこし ゆれる
 const star = (x, y, r0, r1, n = 5, a0 = -90) => Array.from({ length: n * 2 }, (_, i) => { const a = (a0 + (i * 180) / n) * DEG, r = i % 2 ? r1 : r0; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; });
 // 1まいの 羽（ねもと a・まんなか b・さき c）
@@ -327,6 +327,21 @@ const HATS = {
     fish(1.6, -4.6, 1, 1); if (!side) fish(-2.6, -6.3, -1, 0.7);
     cv.part({ ol: 'line' }); cv.ell(x, y - 11.4, 6.0, 1.2, w, { bulge: 0.3 }); cv.part({ ol: 'soft' }); cv.stroke(at(H, arc(0, -11.4, 6.0, 1.2, 0, 360, 24)), 0.62, C.trim, { lw: 0.8 });
     cv.glaze(H.X(-5.0), H.y - 8.4, 1.2, 2.1, '#ffffff', 0.7, { parts: [id] });
+  },
+  // 湯おけの かぶと（第156回。さかさに かぶった 木の おけ。金の たが 2本）
+  okehat(cv, H, view, C) {
+    const side = view === 'side', q = side ? -0.6 : 0, m = C.em || (C.em = fab(C.S.a)), dkm = C.es || (C.es = fab(dk(C.S.a, 0.3))), g = C.eg || (C.eg = metalOf(C.S.b)); cv.part({ ol: 'line' }); const id = cv.cur;
+    cv.poly(at(H, [[q - 9.4, -2.6], [q - 7.6, -11.6], ...arc(q, -11.6, 7.6, 1.5, 180, 360, 14), [q + 9.4, -2.6], ...arc(q, -2.6, 9.4, 1.6, 0, 180, 14)]), m, { n: 'sphere', sph: [H.X(q - 1), H.y - 6, 11, 12], cx: 0.95 });
+    for (let i = -2; i <= 2; i++) cv.crease(at(H, [[q + i * 3.0, -11.6], [q + i * 3.7, -1.6]]), 0.2, -0.4, { parts: [id] });
+    for (const [v, r] of [[-9.0, 8.2], [-3.4, 9.35]]) { cv.part({ ol: 'soft' }); cv.stroke(at(H, arc(q, v, r, 1.5, 180, 0, 16)), 0.62, g, { lw: 0.8 }); }
+    cv.part({ ol: 'line' }); cv.ell(H.X(q), H.y - 11.7, 7.6, 1.5, dkm, { bulge: 0.3 }); shineAt(cv, H, id, side ? 2.2 : -4.0, -7.4, 1.2, 1.4, 0.4);
+  },
+  // 湯あがり手ぬぐい（たたんで 頭に ちょこん。青い すじ）
+  tenugui(cv, H, view, C) {
+    const side = view === 'side', q = side ? -0.4 : 0, m = C.em || (C.em = white6()), b = C.es || (C.es = silk6(C.S.b)), w = side ? 4.6 : 5.8; cv.part({ ol: 'line' }); cv.poly(at(H, [[q - w, -8.4], [q - w - 0.6, -5.8], [q, -6.8], [q + w + 0.6, -5.8], [q + w, -8.4]]), m, { n: 'sphere' });
+    cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(at(H, [[q - w - 0.2, -8.2], [q - w + 0.4, -11.6], [q, -12.4], [q + w - 0.4, -11.6], [q + w + 0.2, -8.2], [q, -9.0]]), m, { n: 'sphere' });
+    for (const v of [-10.6, -9.6]) { cv.part({ ol: 'none', clip: id, cast: false }); cv.stroke(at(H, [[q - w, v + 0.4], [q, v - 0.4], [q + w, v + 0.4]]), 0.3, b); }
+    if (view !== 'back') { cv.part({ ol: 'none', cast: false }); cv.stroke(at(H, [[q - w - 0.2, -6.7], [q, -7.6], [q + w + 0.2, -6.7]]), 0.3, b); }
   },
   halo(cv, H, view, C) { cv.part({ ol: 'line', cast: false }); cv.stroke(at(H, arc(view === 'side' ? -0.6 : 0, -12.6, 5.4, 1.5, 0, 360, 26)), 0.62, C.hm || (C.hm = metalOf('gold')), { lw: 0.8 }); },
   ribbon(cv, H, view, C) { const side = view === 'side', u = side ? -2.4 : view === 'back' ? -4.6 : 4.6, v = -7.6; for (const s of [-1, 1]) { cv.part({ ol: 'line' }); const id = cv.cur; cv.poly(at(H, [[u, v], [u + s * 2.6, v - 2.6], [u + s * 4.4, v - 1.8], [u + s * 4.4, v + 1.6], [u + s * 2.6, v + 2.0]]), C.m, { n: 'sphere', cx: 0.8, cy: 0.8 }); cv.crease(at(H, [[u + s * 0.8, v], [u + s * 3.4, v - 0.5]]), 0.2, -0.46, { parts: [id] }); } cv.part({ ol: 'line' }); cv.ell(H.X(u), H.y + v, 1.15, 1.25, C.m, { bulge: 0.9 }); },

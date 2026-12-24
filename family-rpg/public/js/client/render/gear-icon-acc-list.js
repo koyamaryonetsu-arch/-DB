@@ -572,6 +572,7 @@ c15bf_plush sougen form=dosun
 c15cs_neck mitsurin form=kubi
 c15cf_clock mitsurin form=tokei
 c15df_plush tani form=aibou
+c16af_yugemaru kotatani form=yugemaru
 c15d_first_step tani form=ashiato
 c15af_float kaigan form=float c=#e8442c
 c15af_foot kaigan form=foot c=#5aa868 b=#c8e87a

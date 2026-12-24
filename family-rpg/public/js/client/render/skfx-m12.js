@@ -13,6 +13,7 @@ import { KIT } from './skfx-m5.js';
 import { ART } from './skfx-m10.js';
 
 const { fin, imp, mark, heal, pop, from, BR, Q, arc, speed, stars } = KIT;
+// ・ノボセが 使う 技では 体を もう 1つ かかない（画面に 同時に 2ひき 出ない ように）
 const targets = (c) => (c.all && c.T.length > 1 ? c.T.map((p) => p.x) : c.all ? [70, 128, 186] : [c.C.x]);
 const footY = (c) => (c.foe ? c.C.y : c.A?.[0]?.y ?? 124); // 味方の 足もと
 const people = (c) => (c.A?.length > 1 ? c.A : [44, 100, 156, 212].map((x) => ({ x, y: footY(c) })));
@@ -100,7 +101,7 @@ export const M12 = {
   }],
   m16n_spin: ['dizzyspin', 'purple', { bg: 'm12ana', h: 700, len: 1520, r: 32, bits: 'star', bc: '#ffe8f0', dust: '#e4dcf4' }, {
     u(x, t, c) { bg(x, t, c); },
-    f(x, t, c) { const f = fin(t, c), Y = c.C.y, u = seg(t, 140, 1180), a = u * TAU * 2 - PI / 2, k = Math.min(1, u * 8) * (1 - seg(t, 1100, 1240)); for (let i = 26; i > 0; i--) { const q = a - i * 0.09, px = 128 + cos(q) * 100, py = Y - 40 + sin(q) * 40; if (u > i * 0.007) mist(x, px, py, 15 - i * 0.3, STEAM[i % 3], k * (0.7 - i * 0.022), i); } const px = 128 + cos(a) * 100, py = Y - 40 + sin(a) * 40; if (k > 0) RYU(x, c, '', px, py, 78, { a: k, sx: sin(a) > 0 ? 1 : -1, r: sin(t / 130) * 0.16 }); P(x, 'spiral', 128, Y - 40, 40 * pop(t, 260), { a: 0.75 * f, c: '#ffb0c0', r: t / 300 }); impact(x, t, c, imp(c)); },
+    f(x, t, c) { const f = fin(t, c), Y = c.C.y, u = seg(t, 140, 1180), a = u * TAU * 2 - PI / 2, k = Math.min(1, u * 8) * (1 - seg(t, 1100, 1240)); for (let i = 26; i > 0; i--) { const q = a - i * 0.09, px = 128 + cos(q) * 100, py = Y - 40 + sin(q) * 40; if (u > i * 0.007) mist(x, px, py, 15 - i * 0.3, STEAM[i % 3], k * (0.7 - i * 0.022), i); } const px = 128 + cos(a) * 100, py = Y - 40 + sin(a) * 40; if (k > 0) { for (let i = 0; i < 10; i++) mist(x, px + cos(i * 0.63) * 17, py + sin(i * 0.63) * 13, 14, STEAM[i % 3], 0.8 * k, i); P(x, 'spiral', px, py, 34, { a: k, c: '#ff9ab0', r: t / 160 }); } for (let i = 0; i < 3; i++) P(x, 'bigstar', 128 + cos(t / 260 + i * 2.1) * 30, 22 + sin(t / 260 + i * 2.1) * 8, 15 * pop(t, 220 + i * 60), { a: f, c: '#ffe06a', r: t / 400 }); impact(x, t, c, imp(c)); },
   }],
   // 前ぶれ: 熱い 湯気（ほのおの 形）
   m16n_hot: ['heathot', 'fire', { bg: 'm12ana', h: 520, len: 1540 }, {
@@ -115,7 +116,7 @@ export const M12 = {
   // 湯気ぶわっ
   m16n_burst: ['steamburst', 'white', { bg: 'm12ana', h: 600, len: 1480, r: 40, bits: 'star', bc: '#ffffff', dust: '#f4eefc' }, {
     u(x, t, c) { bg(x, t, c); },
-    f(x, t, c) { const [cx, cy] = from(c, 128, 56), Y = c.C.y, s = seg(t, 100, 420); if (s > 0 && t < 460) for (let i = 0; i < 14; i++) { const b = i / 14 * TAU, r = 62 - s * 34 + sin(t / 26 + i) * 2; mist(x, cx + cos(b) * r, cy + sin(b) * r * 0.7, 15, STEAM[i % 3], 0.75 * s, i); } for (let i = 0; i < 54; i++) { const s0 = 440 + hash(i) * 120, v = easeOut(seg(t, s0, s0 + 720)), b = hash(i * 3) * TAU, R = 60 + hash(i * 5) * 130; if (v > 0 && v < 1) mist(x, cx + cos(b) * R * v, lerp(cy, Y, v * 0.8) + sin(b) * R * 0.45 * v, 10 + v * 26, STEAM[i % 3], sin(v * PI) * 0.8, i); } for (let i = 0; i < 3; i++) { const v = seg(t, 450 + i * 90, 1080 + i * 90); if (v > 0 && v < 1) ring(x, lerp(cx, 128, v), lerp(cy, Y - 10, v), 20 + v * 150, i % 2 ? '#ffffff' : '#ffc8d0', (1 - v) * 0.9, { sy: 0.5 }); } impact(x, t, c, imp(c)); },
+    f(x, t, c) { const [cx, cy] = from(c, 128, 56), Y = c.C.y, s = seg(t, 100, 420); if (s > 0 && t < 460) for (let i = 0; i < 14; i++) { const b = i / 14 * TAU, r = 62 - s * 34 + sin(t / 26 + i) * 2; mist(x, cx + cos(b) * r, cy + sin(b) * r * 0.7, 15, STEAM[i % 3], 0.75 * s, i); } for (let i = 0; i < 54; i++) { const s0 = 440 + hash(i) * 120, v = easeOut(seg(t, s0, s0 + 720)), b = hash(i * 3) * TAU, R = 60 + hash(i * 5) * 130; if (v > 0 && v < 1) mist(x, cx + cos(b) * R * v, lerp(cy, Y, v * 0.8) + sin(b) * R * 0.45 * v, 10 + v * 26, ['#f4eefc', '#e4dcf4', '#ffe4e0'][i % 3], sin(v * PI) * 0.52, i); } for (let i = 0; i < 3; i++) { const v = seg(t, 450 + i * 90, 1080 + i * 90); if (v > 0 && v < 1) ring(x, lerp(cx, 128, v), lerp(cy, Y - 10, v), 20 + v * 150, i % 2 ? '#ffffff' : '#ffc8d0', (1 - v) * 0.9, { sy: 0.5 }); } impact(x, t, c, imp(c)); },
   }],
   // いい湯かげん（休み）
   m16n_calm: ['justright', 'pink', { bg: 'm12ana', h: 480, len: 1300 }, {
@@ -136,7 +137,9 @@ export const M12 = {
 // 湯おけを かたむけて ざぶーん → 相手（まん中の 上）に かかる
 function pour(x, t, c, water, cols, kind) {
   const f = fin(t, c), u = easeInOut(seg(t, 200, 460)), px = 70, py = lerp(118, 100, u), r = u * 1.15, at = c.hit, B = [128, 62], n = 26;
-  for (let i = 0; i < n; i++) { const s0 = 330 + i * 11, v = seg(t, s0, s0 + 250); if (v > 0 && v < 1) { const e = arc([px + 22, py - 14], [B[0] + (hash(i) - 0.5) * 44, B[1] - 12 + hash(i * 3) * 26], v, 46); fill(x, `E${e[0]} ${e[1]} ${6 + hash(i * 5) * 5} ${5 + hash(i * 7) * 4}`, cols[i % 3], 0.92); } }
+  const g0 = seg(t, 640, 900), g1 = seg(t, 340, at), M = [px + 24, py - 20], N = [B[0] + 4, B[1] + 4]; // 1本の 水の おび（しっぽが あとから ついて くる）
+  if (g1 > g0) { const pts = Array.from({ length: 16 }, (_, j) => arc(M, N, lerp(g0, g1, j / 15), 44)); ribbon(x, pts, 34, [cols[2], cols[0], '#ffffff'], 0.95); const e = pts.at(-1); for (let i = 0; i < 6; i++) fill(x, `E${e[0] + cos(i) * 13} ${e[1] + sin(i) * 11} ${6 + (i % 3)} ${6 + (i % 2) * 2}`, cols[i % 2], 0.9); }
+  for (let i = 0; i < n; i++) { const s0 = 340 + i * 12, v = seg(t, s0, s0 + 260); if (v > 0 && v < 1) { const e = arc(M, [N[0] + (hash(i) - 0.5) * 60, N[1] + (hash(i * 3) - 0.5) * 34], v, 40 + hash(i * 7) * 26); fill(x, `E${e[0]} ${e[1]} ${2 + hash(i * 5) * 2.4} ${2.4 + hash(i * 7) * 3}`, cols[i % 3], 0.92); } }
   x.save(); x.translate(px, py); x.rotate(r); const s = 74 * pop(t, 0); P(x, 'm12oke', 0, 0, s, { a: f }); if (u < 0.7) P(x, water, 0, 0, s, { a: f }); x.restore();
   splash(x, t, at, B[0], B[1], 1.15, cols);
   steam(x, Math.max(0, t - at), B[0], B[1] + 20, 20, 0.7 * f * seg(t, at, at + 160), { w: 58, h: 78, c: STEAM, r: 11 });
@@ -148,7 +151,7 @@ export const M12_STAR = {
   m16_pb_roll: ['c16a_pebble', '全身（転がる）と、小さい石'], m16_pb_warm: ['c16a_pebble', '全身と、ならぶ石の子'], m16_ic_drop: ['c16a_icicle', '全身（さかさま）'], m16_ic_drip: ['c16a_icicle', '全身と、しずく'],
   m16_hf_tail: ['c16a_half', '半分ずつのしっぽ'], m16_hf_which: ['c16a_half', '全身（行ったり来たり）'], m16_bd_sneeze: ['c16a_bird', '全身と、羽'], m16_bd_wing: ['c16a_bird', '湯気のつばさ'],
   m16_st_fog: ['c16a_steam', '全身（広がる）'], m16_st_cheek: ['c16a_steam', '全身と、赤いほっぺ'], m16_td_towel: ['c16a_toad', '全身と、手ぬぐい'], m16_td_croak: ['c16a_toad', '全身と、声の輪'],
-  m16n_tail: ['c16a_nobose', '湯気のしっぽ'], m16n_breath: ['c16a_nobose', '湯けむり'], m16n_spin: ['c16a_nobose', '回る全身'], m16n_hot: ['c16a_nobose', 'ほのおの形の湯気'], m16n_cold: ['c16a_nobose', '雪の形の湯気'],
+  m16n_tail: ['c16a_nobose', '湯気のしっぽ'], m16n_breath: ['c16a_nobose', '湯けむり'], m16n_spin: ['c16a_nobose', '回る湯気（体は 魔物の 絵 1つだけ）'], m16n_hot: ['c16a_nobose', 'ほのおの形の湯気'], m16n_cold: ['c16a_nobose', '雪の形の湯気'],
   m16n_burst: ['c16a_nobose', 'あふれる湯気'], m16n_calm: ['c16a_nobose', '湯のしるし'], m16n_oke: ['c16a_nobose', '湯おけと、水'], m16n_okehot: ['c16a_nobose', '湯おけと、湯'],
 };
 const HEAVY = { m16_pb_roll: 'drive', m16_ic_drop: 'drop', m16n_burst: 'drop' };
