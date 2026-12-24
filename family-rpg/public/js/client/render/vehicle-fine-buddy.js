@@ -79,7 +79,7 @@ function make(color, grown) {
       D.front(K.sub(0, -13.4 + n * 0.6, 0, st.head * 1.06), { shut: S.shut, mood: '', act: 'joy', open: 0, eye: st.eye }, st);
       return;
     }
-    if (l === 'back') { for (const d of [-1, 1]) leg(d < 0 ? 0.5 : 0.62, d * 5.4, 13, D.far, -0.12); D.back(K.sub(0, -25 + n * 0.5, 0, st.head * 1.1), { act: '', mood: '' }, st); collar(); return; }
+    if (l === 'back') { for (const d of [-1, 1]) leg(d < 0 ? 0.5 : 0.62, d * 5.4, 13, D.far, -0.12); D.back(K.sub(0, -25 + n * 0.5 + (grown ? 3.6 : 0), 0, st.head * 1.1), { act: '', mood: '' }, grown ? { ...st, horn: 1.4 } : st); collar(); return; }
     for (const d of [-1, 1]) leg(d < 0 ? 0 : 0.12, d * 7, 13, D.skin, 0);
     const id = K.poly([[0, -21.6], [7.4, -20.6], [12.4, -13.4], [11.8, -6.4], [6.4, -3], [0, -2.4], [-6.4, -3], [-11.8, -6.4], [-12.4, -13.4], [-7.4, -20.6]], D.skin, { sph: [-1, -13, 13, 11] });
     for (const [x, y, r] of [[-6.4, -9.6, 1.7], [6.6, -8.6, 1.6], [3, -5.8, 1.2], [-3.4, -6, 1.1]]) K.ball(x, y, r, r * 0.8, D.spot, { ol: 'none', clip: id, cast: false, bulge: 0.35 });
