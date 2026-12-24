@@ -16,16 +16,16 @@ export const ENCOUNTERS_C15D = {
   [C15D_TABLE.deep]: [
     { w: 5, group: [['c15d_raptor', 1, 2]] },
     { w: 3, group: [['c15d_beetle', 1, 1]] },
-    { w: 2, group: [['c15d_skull', 1, 1], ['c15d_beetle', 1, 1]] },
-    { w: 2, group: [['c15d_raptor', 1, 1], ['c15d_club', 1, 1]] },
+    { w: 1, group: [['c15d_skull', 1, 1], ['c15d_beetle', 1, 1]] },
+    { w: 1, group: [['c15d_raptor', 1, 1], ['c15d_club', 1, 1]] },
   ],
 };
 export const C15D_ZONES = Object.keys(ENCOUNTERS_C15D);
 
 // きまった 戦い。台本は ['battle', 'c15d_pack']・['battle', 'c15d_king']
-//   どちらも たおさない（HP 1 で 頭を 下げる ＝ 勝ち）。にげられない。スピカは かならず 出る
+//   長の 曲は 第5部の ふつうの 戦い（battle5。王の 曲は 王まで 取って おく）。どちらも たおさない（HP 1 で 頭を 下げる ＝ 勝ち）。にげられない。スピカは かならず 出る
 export const FIXED_C15D = {
-  [C15D_BATTLE.pack]: { group: [[C15D_PACK, 1, 1]], bg: C15D_BG.bone, bgm: C15D_TRACKS.king, canFlee: false, boss: true },
+  [C15D_BATTLE.pack]: { group: [[C15D_PACK, 1, 1]], bg: C15D_BG.bone, bgm: 'battle5', canFlee: false, boss: true },
   [C15D_BATTLE.king]: { group: [[C15D_KING, 1, 1]], bg: C15D_BG.deep, bgm: C15D_TRACKS.king, canFlee: false, boss: true },
 };
 // 出現表 → 戦いの 背景
