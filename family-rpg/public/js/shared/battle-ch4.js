@@ -378,7 +378,7 @@ export function burrowSurface(b, m) {
 }
 
 // 敵を ねらう 行動か（ねらえる 敵が いないと 空ぶり）
-function aimsAtFoes(cmd) {
+export function aimsAtFoes(cmd) {
   if (['attack', 'mahouken'].includes(cmd.type)) return true;
   if (cmd.type === 'ability') return ['enemy', 'group', 'enemies'].includes(ABILITIES[cmd.id]?.target);
   if (cmd.type === 'dual') return ['enemy', 'group', 'enemies'].includes(DUAL_TECHS[cmd.id]?.target);

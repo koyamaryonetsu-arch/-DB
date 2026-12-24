@@ -70,6 +70,6 @@ export const C14B_TRACKS = {
   house: 'c14b_house', // 雲の上の 屋敷
   giant: 'c14b_giant', // ボス（ドン・ガリガン）
   vow: 'c14b_vow', // 約束の 夜（場面 7・8）
-  goose: 'boss', // 中ボス（B班が 決める。今 ある 曲）
+  goose: 'c13_nibble', // 中ボス（今 ある 曲。第1幕の 中ボスと 同じ）
 };
 export const C14B_TRACK_IDS = [...new Set(Object.values(C14B_TRACKS))];

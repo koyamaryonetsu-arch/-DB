@@ -1744,13 +1744,15 @@ export class BattleScene {
     const k1 = ev.t === 'act' && (fx.type === 'ability' ? fromAlly : fx.type === 'stance' && actor?.side === 'ally') && !ev.axAnim ? skDef(ev.ability, ev.sub) : null;
     let k1T = null;
     // 第139回 M1: 幻の主（敵）の 自分だけの 技も 同じ 絵で。的は 味方の いる 下の はし・自分に かける 技は その 体（render/skfx-m3.js）
-    const foeK = !k1 && ev.t === 'act' && actor?.side === 'enemy' && ev.ability && !ev.axAnim ? foeDef(ev.fxAs || ev.ability, !!MONSTERS[actor.species]?.nushi) : null;
-    const foeAt = foeK && this.center(actor);
+    // （第146回: ガリガンに しかられた 時は、味方の 番でも ガリガンの 絵。shared/battle-c14b.js の scoldBlock）
+    const foeA = ev.c14bScold ? this.c.get(ev.c14bScold.id) : actor;
+    const foeK = !k1 && ev.t === 'act' && foeA?.side === 'enemy' && (ev.ability || ev.c14bScold) && !ev.axAnim ? foeDef(ev.fxAs || ev.ability, !!MONSTERS[foeA.species]?.nushi) : null;
+    const foeAt = foeK && this.center(foeA);
     if (foeAt) {
       const per = new Map(), hurt = allyTargets.length > 0;
       for (const r of ev.results || []) per.set(r.id, (per.get(r.id) || 0) + 1);
       k1T = playK1(this.fx, foeK, {
-        foe: true, user: actor.species.replace(/_w$/, ''), from: foeAt, foes: hurt ? allyTargets.map((t) => partyPt(this, t)) : [], allies: hurt ? [] : [foeAt], crit,
+        foe: true, user: foeA.species.replace(/_w$/, ''), from: foeAt, foes: hurt ? allyTargets.map((t) => partyPt(this, t)) : [], allies: hurt ? [] : [foeAt], crit,
         pops: Math.max(1, ...per.values()), dmg: hurt, dur: ev.dur, tempo,
       });
     }
@@ -1897,7 +1899,7 @@ export class BattleScene {
     if (ev.combo >= 2 && !ev.dual) this.banner(`れんけい ${ev.combo}！`, 'combo');
     if (anim === 'minadein') g.audio.sfx('bolt');
     // 大技（第48回）の 音は render/axfx.js が ためる とき・はなつ ときに ならす
-    const sfxId = axT || ev.c14aSong ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
+    const sfxId = axT || ev.c14aSong || ev.c14bScold ? null : (fx.type !== 'attack' && r27Sfx(anim, ev.ability)) || ANIM_SFX[anim];
     // K1 の 絵に かわった 技: 当たる 時間が おくれた ぶんだけ 音も あとに
     const sfxLate = k1T && enemyPts.length && sfxId ? Math.max(0, k1T.hitAt - (r27Hit(anim, ev.ability) ?? HIT_DELAY[anim] ?? 0)) / tempo : 0;
     if (sfxLate > 30) setTimeout(() => { if (!this.destroyed) g.audio.sfx(sfxId); }, sfxLate);

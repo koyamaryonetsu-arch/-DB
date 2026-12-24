@@ -12,6 +12,7 @@ import { ABILITIES } from '../../shared/data/abilities.js';
 import { m1Def } from './skfx-m1.js'; // 第139回 M1: 進化した 仲間の 技（ev_〜）
 import { m2Def } from './skfx-m2.js'; // 第139回 M1: 配合だけの 8しゅの 技（bd_〜）
 import { m3Def } from './skfx-m3.js'; // 第139回 M1: 幻の主の 技（nu_〜。敵が 使っても 出る: foeDef）
+import { m5Def } from './skfx-m5.js'; // 第4部 第3章 第2幕 B班: 豆の木・屋敷の 魔物・大ガチョウ・ガリガン
 import { m4Def } from './skfx-m4.js'; // 第4部 第3章 B班: 谷の 魔物・ガブロク・フエフキン（m14_〜。敵が 使っても 出る）
 
 const end = (c) => c.hit + (c.pops - 1) * 200;
@@ -68,6 +69,6 @@ for (const [ph, T] of [[false, K2_LEGEND], [true, K2_PHANTOM]]) for (const [id, 
 for (const id of ['hyk_y_kappa', 'hyk_y_inu', 'hyk_y_ishi']) SUB.set(`hyk_yobu|${ABILITIES[id]?.name}`, id);
 export const k2Def = (id, sub) => (typeof id === 'string' && DEF.get((sub && SUB.get(`${id}|${sub}`)) || id)) || null;
 export const k2Ids = () => [...DEF.keys()];
-export const skDef = (id, sub) => k2Def(id, sub) || k1Def(id) || m1Def(id) || m2Def(id) || m3Def(id) || m4Def(id);
+export const skDef = (id, sub) => k2Def(id, sub) || k1Def(id) || m1Def(id) || m2Def(id) || m3Def(id) || m4Def(id) || m5Def(id);
 // 敵が 使った 時に 出す 絵（幻の主・第4部 第3章から。nushi … 幻の主が 使った）
-export const foeDef = (id, nushi = true) => (nushi && m3Def(id)) || m4Def(id);
+export const foeDef = (id, nushi = true) => (nushi && m3Def(id)) || m4Def(id) || m5Def(id);

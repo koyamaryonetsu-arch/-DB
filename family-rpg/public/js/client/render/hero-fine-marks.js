@@ -50,12 +50,14 @@ r88_ks_zanbato red wheel b=0 | r88_da_shinku grn swirl | r88_fr_stark blu shield
 tmd_red_dragon_axe red flame | r88_iy_banryu gry dragon | j5_chaos_creator mag twin
 rock_axe org mount b=0 | magma_pan red flame b=#e85a2a | j5_setsubiya sky flake b=0 | lava_axe org flame | goldsilver_axe gol twin b=0 | magma_hammer red flame | r88_nr_kubikiri nav drop b=0 | r88_db_gyumao rose crown | j5_firefighter red drop b=0 | r88_fz_pick sky flake b=0
 // ── 短剣 ──
+c14bs_dagger grn leaf
 p6_sand_dagger san glass | p6_second_dagger red clock b=0 | p6r_fang_dagger vio star | p6t_wind_dagger cop gear | c6w_dagger nav clock b=0 | c7_kingdom_dagger gry mount | c7t_fang_dagger tea fang | c7s_island_dagger pink shell | c7st_coral_dagger rose root
 c7i_snow_dagger sky flake | c9cb_sand_dagger gol glass b=0 | tmd_snowwolf_fang wht paw | tmd_haze_dagger mag cloud | f10_sand_dagger yel glass | a7_crest_dagger blu drop | j5_assassin blk skull b=#5a5468 | p6_kodai_dagger org gem
 j5_cook red leaf b=0 | j5_five_star_chef gol star b=0 | shinobi_knife vio swirl b=0 | r88_hg_lankunai red dragon b=0 | r88_niten blk twin b=0 | r88_ks_kodachi blu twin
 r88_shinryo grn spark | r88_ab_shinobi grn leaf b=0 | mem_shadowsew_dagger vio moon b=0 | c8bt_yomi_dagger sky flame | j5_black_org gry eye b=0
 r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red skull b=0 | c9cs_dagger yel star | r88_ks_renjin brn gear b=0 | r88_km_gizagiza sky cloud b=0 | j5_konoha grn leaf b=0 | j5_black_star red - b=0
 // ── つえ ──
+c14bf_candy o=matsuri form=cotton c=#ffb8d8
 hoshi_great_staff nav star | shiraha_staff wht feather | p6_bell_staff yel lamp | p6_sand_staff san glass | p6r_witch_staff pur clock | p6z_heart_staff rose heart | c7_kingdom_staff grn leaf | c7s_island_staff cre shell | c7st_lamp_staff org lamp
 c8at_moon_staff vio moon | c8j_snake_staff lim snake | c8bt_lantern_staff sky lamp | c8k_magic_staff mag spark | c8rt_sand_staff gol clock | c9b_owl_staff brn bird | c12as_staff tea wave | c14as_staff gry cloud | f10k_lake_staff blu drop
 r88_sm_stick5 pink heart | r88_or_ochita yel cross | j5_daikenja red ring
@@ -101,17 +103,20 @@ p6_kodai_whip grn leaf | p6r_warp_whip pur swirl | p6t_spring_whip gry gear | c8
 explorer_whip san compass | r88_rm_ribbon o=wand c=#f070a8 | r88_cn_suspender o=suspend c=#c83a3a | bewitch_whip mag eye | r88_kontenryo red cloud | r88_iy_jakotsu gry snake
 r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | j5_tamer pink paw | r88_shikigami wht bird | ocean_whip blu whale | milkyway_whip aqu orbit | scorpion_whip red claw | j5_chaos_gunshi vio twin | j5_taikobo sky swirl | j5_top_streamer mag note | j5_fishing_doshi o=rod c=#8a5a30 b=#e8f4ff
 // ── おうぎ ──
+c14bs_fan #4c9c3c leaf | c14bf_uchiwa o=matsuri form=uchiwa c=#e0342c
 cs_phoenix_fan red flame | p6_kodai_fan grn leaf | p6_amber_fan org gem | p6t_cog_fan cop gear | c7_kingdom_fan tea lotus | c7t_shell_fan pink shell | c7s_island_fan lim leaf | c7sl_sail_fan blu anchor | c8bt_pearl_fan wht drop | c8ct_propeller_fan gry swirl | c9b_kirajo_fan mag star | et_akane_fan rose dawn
 sphinx_fan san eye | wingbeat_fan sky feather | amanoha_fan wht star | sg_rainbow_fan pink cloud | haze_fan mag cloud | f7_pearl_fan wht shell | j5_kaito o=cards e=crown em=#3a5ab8 | ripple_fan blu wave
 r88_or_taifu blu swirl | j5_storm_idol pur note | j5_tenkou_tsukai sky eye | vane_fan yel bird | r88_rm_fujinsen grn swirl | r88_ab_ougi gol leaf | royal_fan red crown
 mem_shadow_fan vio twin | r88_sm_harp o=harp c=#58b0f0 | j5_gold_cardman o=cards met=1 e=coin em=#8a4a10 | j5_oogosho red note | j5_shacho gol coin | baku_pillow pur moon | j5_hoshin_gunshi wht swirl | r88_nr_oougi yel moon | j5_kuni_saishou grn scale | j5_world_streamer blu orbit
 // ── バット ──
+c14bs_bat lim leaf | c14bf_apple o=matsuri form=apple c=#e0202c
 sg_jackpot_bat red coin | akatsuki_bat org dawn | p6_kodai_bat brn root | p6_oldwood_bat grn leaf | p6r_owl_bat vio clock | p6z_cog_bat cop gear | c9bb_king_mallet o=mallet c=#c88a48 e=crown | homerun_king_bat blu crown | j5_major_leaguer nav star | j5_nitoryu yel twin | j5_hall_of_fame pur arrow | j5_dream_stadium red lamp
 yeti_club sky flake | r88_sekkon gry mount | r88_iy_kanazuchi o=mallet c=#8a5a34 head=#8a90a0 | r88_ks_tonfa o=tonfa c=#5a3424 | r88_hp_club red ball
 fireball_bat red flame b=0 | cleanup_bat blu star b=0 | r88_rm_club o=club c=#f07ab0 | r88_dr_bat org crown b=0
 c8i_imp_club red skull | r88_gomasho gol spark | r88_rm_sosui o=mace c=#e070b0 | r88_sf_racket o=racket c=#d83a3a
 r88_shinai red - b=0 | r88_ks_shinai blu sword b=0 | r88_cn_shinai grn sun b=0 | steel_bat blu arrow b=0 | thunderhead_bat yel bolt b=0 | r88_op_hassaikai pur dragon | j5_middleschooler grn arrow b=0
 // ── ブーメラン ──
+c14bs_boomerang #6cb83c leaf
 p6_gear_boomerang cop gear | p6t_hand_boomerang nav clock | c7t_reed_boomerang lim leaf | c7l_river_boomerang blu drop | c7s_island_boomerang grn leaf | c7i_snow_boomerang wht flake | c8rt_fire_boomerang sky flame | c9cb_riddle_boomerang pur eye | tmd_glacier_boomerang aqu flake | f10_gear_boomerang gry gear | r88_galvaira red bird | p6_kodai_boomerang brn root
 r88_sanshin o=knives c=#c8a050 | r88_iy_koma o=star form=top m=#c86a3a b=#e8c040 | r88_yh_yoyo o=yoyo c=#5a2a8a e=skull | r88_rm_ball o=ball kind=gym c=#f07ab0 | r88_nb_ball o=ball kind=soccer c=#ffffff e=ofuda | r88_ks_kunai o=knives c=#3a5a9a k=1 | r88_sm_lunap o=ball kind=moon c=#e8c8e8 | r88_hg_meikunai o=knives c=#e07aa0 k=1
 comet_boomerang sky orbit | p6r_dust_boomerang gry star | shooting_boomerang yel spark | pz_star_boomerang pink star | j5_jester mag dice | j5_mario org star | c9cs_boomerang yel - 
@@ -133,6 +138,7 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 // ── たて ──
 yata_mirror red sun | r88_iy_kanna wht moon | r88_rm_nanban cop dragon | r88_nr_yata org flame | r88_sm_mirror tea wave | r88_da_shahal blu spark | r88_dq_mikagami sky drop | r88_hp_mirror rose heart
 sg_cloud_shield wht cloud | pz_medal_shield gol coin | f9_root_shield brn root | r88_rm_hadoku grn skull | r88_dr_yamabiko org note | r88_hg_tate blk ring | r88_dq_roto_shield blu bird
+c14bf_tray o=matsuri form=tray c=#c8342c
 c8rt_iron_shield gry gear | c9at_stone_shield san mount | c9dt_twin_shield mag twin | c10ft_star_shield yel spark | c11at_gate_shield pur door | p6r_crab_shield red claw
 c7t_jade_shield grn gem | c9bt_table_shield wht paw | c10dt_summit_shield cre mount | pz_gear_shield red gear | r88_dr_hirari o=cape c=#e03a4a | r88_dq_tenku_shield sky feather
 p6_kodai_shield san eye | c10as_shield mag twin | c10bs_shield sky cross | c12as_shield tea wave | kira_shield yel spark

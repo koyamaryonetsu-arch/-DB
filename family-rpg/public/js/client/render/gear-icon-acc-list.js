@@ -561,6 +561,8 @@ r88_sk_aura aura c=#ffc83a
 r88_sk_juzu beads beads=#a8683a,#e8c868 n=18 tas=#c83a5a
 r88_sk_suisho orb g=#b8a0e8 st=wood
 r88_sk_memo paper form=sheet e=eye em=#3a5a8a
+// ── 第4部 第3章 第2幕（第146回） ──
+c14bf_ring matsuri form=rings
 `);
 
 // 表に ない 品（これから ふえる もの）: 名前の ことばから
