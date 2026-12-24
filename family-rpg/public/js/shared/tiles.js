@@ -255,6 +255,8 @@ export const T = {
   C16D_GROUND: 1851, C16D_MOSS: 1852, C16D_PATH: 1853, C16D_ROOTR: 1854, C16D_ROOTB: 1855, C16D_MEET: 1856, C16D_HALL: 1857, C16D_GEMFLOOR: 1858, C16D_POOL: 1859, C16D_PALE: 1860, C16D_CLIFF: 1861, C16D_WALL: 1862, C16D_SHROOM: 1863, C16D_SHROOMS: 1864, C16D_FERN: 1865, C16D_BELL: 1866, C16D_ROCK: 1867, C16D_GEMR: 1868, C16D_GEMB: 1869, C16D_TWIN: 1870, C16D_PILLAR: 1871, C16D_LAMP: 1872, C16D_LAMP_ON: 1873, C16D_DRUM: 1874, C16D_DRUM_ON: 1875, C16D_HEART1: 1876, C16D_HEART2: 1877, C16D_HEART3: 1878, C16D_DOOR: 1879, C16D_FILL: 1880, C16D_SIGN: 1881,
   // 第5部 第3章 第1幕「とびらの中」1911〜1937（第159回。render/tiles-c17a.js。1900・1901 は 時の 塔）
   C17A_GROUND: 1911, C17A_MOSS: 1912, C17A_PATH: 1913, C17A_FLOOR: 1914, C17A_PLATE: 1915, C17A_DENT: 1916, C17A_DEEP: 1917, C17A_LEAVES: 1918, C17A_TREE: 1919, C17A_TRUNK: 1920, C17A_ROCK: 1921, C17A_WORD: 1922, C17A_PILE: 1923, C17A_WATER: 1924, C17A_CLIFF: 1925, C17A_FILL: 1926, C17A_GATE: 1927, C17A_GATE_ON: 1928, C17A_WALL: 1929, C17A_ROOM: 1930, C17A_RUG: 1931, C17A_LINES: 1932, C17A_STONE: 1933, C17A_BASKET: 1934, C17A_LAMP: 1935, C17A_BACK: 1936, C17A_OPEN: 1937,
+  // 第5部 第3章 第2幕「ねむる卵の船」1941〜1960（第159回。render/tiles-c17b.js）
+  C17B_FLOOR: 1941, C17B_AISLE: 1942, C17B_CLEAR: 1943, C17B_CRADLE: 1944, C17B_SHELL: 1945, C17B_WALL: 1946, C17B_RIB: 1947, C17B_LAMP: 1948, C17B_DOOR: 1949, C17B_DOOR_ON: 1950, C17B_FILL: 1951,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1564,6 +1566,17 @@ def(T.C17A_BASKET, 'c17a_basket', { solid: true, mapColor: '#a8c870' }); // こ�
 def(T.C17A_LAMP, 'c17a_lamp', { solid: true, talkThrough: true, mapColor: '#ffc46c' }); // だいだい色の 灯り
 def(T.C17A_BACK, 'c17a_back', { solid: true, talkThrough: true, mapColor: '#98a48c' }); // 奥の 戸（よこ3の まん中）
 def(T.C17A_OPEN, 'c17a_open', { mapColor: '#dcdeee' }); // 開いた 大とびら（通れる。よこ3の まん中）
+def(T.C17B_FLOOR, 'c17b_floor', { mapColor: '#566e76' }); // ふかふかの 床
+def(T.C17B_AISLE, 'c17b_aisle', { mapColor: '#a09888' }); // 通り道
+def(T.C17B_CLEAR, 'c17b_clear', { mapColor: '#7c7698' }); // 一番 奥の 敷物
+def(T.C17B_CRADLE, 'c17b_cradle', { solid: true, mapColor: '#c4c8b4' }); // ゆりかご
+def(T.C17B_SHELL, 'c17b_shell', { mapColor: '#a8b0bc' }); // からの かけら（通れる）
+def(T.C17B_WALL, 'c17b_wall', { solid: true, mapColor: '#2c3a48' }); // かべ
+def(T.C17B_RIB, 'c17b_rib', { solid: true, mapColor: '#c4baa0' }); // 船の あばら
+def(T.C17B_LAMP, 'c17b_lamp', { solid: true, talkThrough: true, mapColor: '#ffc878' }); // 足もとの 灯り
+def(T.C17B_DOOR, 'c17b_door', { solid: true, talkThrough: true, mapColor: '#ccd4cc' }); // 庭への 戸（よこ3の まん中）
+def(T.C17B_DOOR_ON, 'c17b_door_on', { mapColor: '#9080d0' }); // 開いた 戸（通れる）
+def(T.C17B_FILL, 'c17b_fill', { solid: true, talkThrough: true, mapColor: '#a09888' }); // 戸の のこりの マス
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

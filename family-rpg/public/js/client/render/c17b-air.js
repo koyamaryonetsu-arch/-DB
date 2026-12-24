@@ -6,7 +6,8 @@
 // 点めつは しない（どれも ゆっくり 変わる）。白は まぶしすぎない ように 少し 灰色・あたたかい 白
 import { makeCanvas } from './pixel.js';
 import { hash2 } from '../../shared/rng.js';
-import { CRADLES17B, HALL_POS17B as P0 } from '../../shared/maps/c17b-rows.js';
+import { CRADLES17B, HALL_POS17B as P0, HALL_ROWS17B } from '../../shared/maps/c17b-rows.js';
+import { stud17 } from './tiles-c17b.js';
 import { C17B } from '../../shared/maps/c17b-flags.js';
 import { white17 } from '../../shared/maps/c17b-names.js';
 
@@ -14,18 +15,24 @@ const WHITE = '236,238,234', TAU = Math.PI * 2, clamp = (v) => Math.max(0, Math.
 const arts = new Map();
 const pool = (c) => { if (!arts.has(c)) { const a = makeCanvas(64, 64), g = a.getContext('2d'), z = g.createRadialGradient(32, 32, 1, 32, 32, 32); z.addColorStop(0, `rgba(${c},1)`); z.addColorStop(0.4, `rgba(${c},0.5)`); z.addColorStop(1, `rgba(${c},0)`); g.fillStyle = z; g.fillRect(0, 0, 64, 64); arts.set(c, a); } return arts.get(c); };
 // 役者が 出てからの 時間（びょう）。いない 時は -1
-function since(f, id) { const m = (f.b17 ||= new Map()); if (!f.actors?.has?.(id)) { m.delete(id); return -1; } if (!m.has(id)) m.set(id, f.time); return (f.time - m.get(id)) / 1000; }
+function since(f, id) { const m = (f.b17 ||= new Map()); if (!f.actors?.has?.(id)) { m.delete(id); return -1; } const t = f.clock17 ?? performance.now(); if (!m.has(id)) m.set(id, t); return (t - m.get(id)) / 1000; } // 時計は 本当の 時間（台本の 待つ 時間と おなじ。f.time は おそい 画面で おくれる）
 // 灯りが 走る 道: 通り道の かどを むすぶ 線の 上に、2.6マスごと
 const WAY = (() => { const R = [...P0.run].reverse(), l = []; let n = 0; for (let i = 1; i < R.length; i++) { const a = R[i - 1], b = R[i], L = Math.hypot(b.x - a.x, b.y - a.y); for (let d = n; d < L; d += 2.6) l.push({ x: a.x + 0.5 + ((b.x - a.x) * d) / L, y: a.y + 0.5 + ((b.y - a.y) * d) / L, d: 0 }); n = 0; } let s = 0; l.forEach((q, i) => { if (i) s += Math.hypot(q.x - l[i - 1].x, q.y - l[i - 1].y); q.d = s; }); return l; })();
 
+// 足もとの 灯りの 玉（床の 絵 AISLE の はし。tiles-c17b.js の stud17）と、灯りが 走って くる 順（d）
+const STUDS = (() => { const R = HALL_ROWS17B, soft = (x, y) => 'ocs'.includes(R[y]?.[x] || '?'), l = []; R.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (r[x] === 'a' && stud17(x, y, soft)) { let q = WAY[0], b = 1e9; for (const w of WAY) { const d = (w.x - x) ** 2 + (w.y - y) ** 2; if (d < b) { b = d; q = w; } } l.push({ x: x + 0.5, y: y + 0.48, d: q.d }); } }); return l; })();
 function hall(f, g, P, W, H) {
   const dark = since(f, 'dark17'), lit = since(f, 'lit17'), bed = since(f, 'bed17'), on = f.hasFlag(C17B.guess), last = f.hasFlag(C17B.last), open = f.hasFlag(C17B.found) || lit >= 0, q = f.skyFx?.quality ?? 1;
   const A = dark < 0 ? 0.36 : lit < 0 ? 0.93 : 0.93 - 0.57 * ease(lit / 2.6), me = P(f.me.x, f.me.y - 0.5), z = g.createRadialGradient(me.x, me.y, me.k * 0.6, me.x, me.y, me.k * 5); z.addColorStop(0, `rgba(8,16,24,${(A * 0.45).toFixed(3)})`); z.addColorStop(1, `rgba(8,16,24,${A.toFixed(3)})`); g.fillStyle = z; g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'lighter';
   const spot = (x, y, r, a, c) => { const p = P(x, y), s = r * p.k; if (p.x + s < 0 || p.x - s > W || p.y + s < 0 || p.y - s > H) return; g.globalAlpha = a; g.drawImage(pool(c), p.x - s, p.y - s * 0.62, s * 2, s * 1.24); };
-  if (open) for (const w of WAY) { const a = lit < 0 ? 1 : clamp((lit * 26 - w.d + 3) / 4); if (a > 0) spot(w.x, w.y, 2, 0.32 * a, '255,190,110'); }
-  if (on) { let n = 0; const max = Math.round(170 * (0.5 + q * 0.5)); for (const c of CRADLES17B) { if (Math.abs(c.x - f.me.x) > 22 || Math.abs(c.y - f.me.y) > 20) continue; if (++n > max) break; spot(c.x + 0.5, c.y + 0.4, 1.3, 0.5 + 0.05 * Math.sin(f.time / 900 + c.x * 1.7 + c.y), '255,196,110'); spot(c.x + 0.5, c.y + 0.55, 0.34, 0.95, '255,236,190'); } }
-  const b = bed >= 0 ? ease(bed / 2.4) : last ? 1 : 0; if (b > 0) spot(P0.last.x + 0.5, P0.last.y + 0.2, 1.4 + b * 1.6, b * 0.62, '255,216,140');
+  if (open) for (const w of WAY) { const a = lit < 0 ? 1 : clamp((lit * 26 - w.d + 3) / 4); if (a > 0) spot(w.x, w.y, 2.4, 0.2 * a, '255,190,110'); }
+  if (open) for (const w of STUDS) { const a = lit < 0 ? 1 : clamp((lit * 26 - w.d + 3) / 3); if (a > 0) spot(w.x, w.y, 0.8, 0.8 * a, '255,206,130'); }
+  if (on) { // 1つずつの 小さな 灯り。画面に 入る 物だけ（主人公に 近い 列から）。力の 弱い 機械では へらす
+    const w = W / me.k / 2 + 1.5, up = me.y / me.k * 1.5 + 2, dn = (H - me.y) / me.k + 1, max = Math.round(110 * Math.max(0.4, q)), l = CRADLES17B.filter((c) => Math.abs(c.x - f.me.x) < w * (c.y < f.me.y ? 1.4 : 1) && c.y > f.me.y - up && c.y < f.me.y + dn); if (l.length > max) l.sort((a, b) => Math.abs(a.y - f.me.y) - Math.abs(b.y - f.me.y));
+    for (const c of l.slice(0, max)) spot(c.x + 0.5, c.y + 0.42, 1.15, 0.62 + 0.06 * Math.sin(f.time / 900 + c.x * 1.7 + c.y), '255,204,120');
+  }
+  const b = bed >= 0 ? ease(bed / 2.4) : last ? 1 : 0; if (b > 0) spot(P0.last.x + 0.5, P0.last.y + 0.5, 1.2 + b * 1.2, b * 0.5, '255,210,130');
 }
 
 // ───── 庭の うその 空 ─────

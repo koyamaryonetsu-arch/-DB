@@ -3,6 +3,7 @@
 //     paw1 前足 1つ / paw2 前足 2つ / front まえ向きに すわろうと する / push おして みる / back うしろ向き / sink おしりを しずめる / chin ふちに あごだけ
 import { Painter } from './pixel.js';
 import { paintC15Buddy } from './c15-buddy-art.js';
+import { paintC17bFine, tryLayers } from './c17b-npc-art.js';
 
 const Q = 4; // 1たんい ＝ 4ドット（相棒の 絵と おなじ こまかさ）
 const IN = ['#2c3a38', '#3a4a46', '#4c5e56'], RIM = ['#7c8c7c', '#a4b29a', '#ccd6b8', '#eef2da'], LEAF = ['#4c7c44', '#6c9c50', '#94c06c', '#c0dc94'], SHELL = ['#cfc8b4', '#ece6d2', '#fffaf0'], LINE = '#2a362e';
@@ -41,7 +42,7 @@ const TRY = {
   back: ['', 'up', 0, -5, 1, [0.3, 0, -0.012]], sink: ['_sit', 'up', 0, -3.2, 0.95, [-0.4, 0.4, -0.02]],
   chin: ['_fuse', 'left', 25, 0, 1, [0, 0, 0.022]],
 };
-function tryArt(k, f) { const [w, d, x, y, s, [a, b, e]] = TRY[k], p = mk(TW, TH), g = f % 2; cradle(p, TX, TY, 'back', { dent: k === 'chin' }); if (k === 'chin') { cradle(p, TX, TY, 'front'); stampB(p, buddy(w, d, g), TX + x, TY + y, s + e * g, 1, 7.4); return p; } stampB(p, buddy(w, d, k.startsWith('paw') ? 0 : g), TX + x + a * g, TY + y + b * g, s + e * g); cradle(p, TX, TY, 'front'); return p; }
+function tryArt(k, f) { const [w, d, x, y, s, [a, b, e]] = TRY[k], p = mk(TW, TH), g = f % 2; tryLayers(p, k, TX, TY + 1, () => (k === 'chin' ? stampB(p, buddy(w, d, g), TX + x, TY + y, s + e * g, 1, 7.4) : stampB(p, buddy(w, d, k.startsWith('paw') ? 0 : g), TX + x + a * g, TY + y + b * g, s + e * g))); return p; }
 
 // ───── ご先祖の 影（形だけ）─────
 const SH = '#2a3440', SHL = '#ffd890';
@@ -75,7 +76,7 @@ const ART = {
   none: () => new Painter(2, 2),
 };
 export function paintC17bxSpecial(kind, dir, f0) {
-  if (!kind.startsWith('c17bx_')) return null; const f = (f0 || 0) % 2, k = kind.slice(6);
+  if (!kind.startsWith('c17bx_')) return null; const f = (f0 || 0) % 2, k = kind.slice(6), fine = paintC17bFine(k, f0 || 0); if (fine) return fine;
   if (k.startsWith('try_')) return TRY[k.slice(4)] ? { done: tryArt(k.slice(4), f) } : null; if (k.startsWith('sh_')) return SHAPE[k.slice(3)] ? { done: shade(k.slice(3)) } : null;
   if (k === 'armtree') return { done: armtree(f) }; if (k === 'boat2' || k === 'boat3') return { done: ART.boat(f, +k.slice(4)) };
   return ART[k] ? { done: ART[k](f) } : null;

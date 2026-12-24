@@ -26,7 +26,7 @@ const keeper = (id, x, y, show) => { const k = npc(id, '四角いひと', [x, y]
 const QUIET = GUESS17B.map((q) => cradle17(q.n));
 
 function buildHall() {
-  const rows = HALL_ROWS17B, m = base(C17B_MAP.cradle, C17B_CRADLE_NAME, rows, LEG, SAFE, { ...look, ground: TB.FLOOR, outside: 'c17room', bg2d: '#141c20', bgm: C17B_TRACKS.cradle, air17: { motes: 1, tint: '255,214,150' }, cradles17: 1 });
+  const rows = HALL_ROWS17B, m = base(C17B_MAP.cradle, C17B_CRADLE_NAME, rows, LEG, SAFE, { ...look, ground: TB.FLOOR, outside: 'c17hall', bg2d: '#141c20', bgm: C17B_TRACKS.cradle, air17: { motes: 1, tint: '255,214,150' }, cradles17: 1 });
   for (const d of H.south) warp(m, d, C17A_MAP.room, { x: ROOM_POS17A.back.x, y: ROOM_POS17A.back.y + 2 }, 'down', after([], C17B.wake)); // 走る 間は、みんなが 着くまで 出ない（world/qv-scenes-c17b.js）
   for (const d of H.south) warp(m, { x: d.x, y: d.y - 1 }, C17A_MAP.room, { x: ROOM_POS17A.back.x, y: ROOM_POS17A.back.y + 2 }, 'down', after(C17B.act2));
   for (const x of [-1, 0, 1]) { const q = { x: H.door.x + x, y: H.door.y }; gate(m, q, x ? TB.FILL : TB.DOOR, x ? TB.DOOR_SIDE : TB.DOOR_ON, C17B.last); warp(m, q, C17B_MAP.garden, Y.arrive, 'up', after(C17B.last)); }
