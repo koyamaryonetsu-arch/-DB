@@ -9,6 +9,7 @@
 //   ・夜明けの 場面の「間」は ボタンで 飛ばない（['wait']）。文を 足さない
 //   ・カイは 出さない・第1部と 第2部の ひみつに ふれない
 import { PART4_C14D_OPEN, C14D, C14D_NEED, C14D_GUEST, C14D_GUEST_KEYS, C14D_GUEST_MIN, guestCount14d, C14D_ACT_TITLE, C14D_GO_OBJ, C14D_END_OBJ, C14D_BATTLE, C14D_TRACKS, C14D_TITLE_NAME, C14D_VEHICLE } from '../maps/c14d-flags.js';
+import { PART5_C15A_OPEN, C15A_GO_OBJ } from '../maps/c15a-flags.js';
 import { C14D_MAP, C14D_NOW, C14D_FOOT, C14D_MARK, C14D_GUESTS, C14D_ART } from '../maps/c14d-names.js';
 import { DEEP_POS, FOOT_POS14D } from '../maps/c14d-rows.js';
 import { PARTY_FOLK, PARTY_FILL } from '../maps/c14d-folk.js';
@@ -59,7 +60,7 @@ export const C14D_OBJ = {
   dish: '谷の奥の、霧の割れ目を、下りよう',
   deep: '谷の一番下の、門の向こうへ行こう',
   big: '谷の村の、長い食卓へもどろう',
-  act4: C14D_END_OBJ,
+  act4: PART5_C15A_OPEN ? C15A_GO_OBJ : C14D_END_OBJ, // 第5部が 開いて いれば、その はじまりの 文（もう クリアした 人も、入った 時に なおる … progress.js の repairObjective）
 };
 export const C14D_OBJ_ALL = [...Object.values(C14D_OBJ), ...INVITE_LEFT];
 export function objective14d(has) {
