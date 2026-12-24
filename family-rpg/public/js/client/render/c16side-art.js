@@ -6,6 +6,7 @@
 import { Painter, makeCanvas } from './pixel.js';
 import { M6 } from './mon-fine-kit.js';
 import { kit, renderNpc } from './c15-buddy-art.js';
+import { lamper } from './c16bc-npc-art.js';
 import { SHADOW28 } from '../../shared/data/quests-c16-scripts.js';
 
 const so = (r, l) => M6(r, l, [-0.48, -0.16, 0.18, 0.54, 0.88]), TAU = Math.PI * 2;
@@ -41,7 +42,7 @@ function arch(K, f) { // 川を またぐ 旗（はば 12マス）
   const sag = (x) => -50 + 12 * (1 - (x / 94) ** 2); K.tube(Array.from({ length: 13 }, (_, i) => { const x = -94 + i * 94 / 6; return [x, sag(x)]; }), Array(13).fill(0.9), GOLD);
   for (let i = 0; i < 12; i++) { const x = -86 + i * 15.6, y = sag(x), w = (f ? 1 : -1) * (i % 2 ? 1 : -1); K.poly([[x - 5, y], [x + 5, y], [x + w, y + 12]], [RED, WHITE, GOLD, MAT][i % 4], { cast: false }, 0); }
 }
-const FINE = { c16sx_ride: [[60, 54], (K, f) => shell(K, f, 0)], c16sx_racer1: [[60, 54], (K, f) => shell(K, f, 1)], c16sx_racer2: [[60, 54], (K, f) => shell(K, f, 2)], c16sx_racer3: [[60, 54], (K, f) => shell(K, f, 3)], c16sx_gem: [[24, 24], gem], c16sx_rock: [[34, 26], rock], c16sx_arch: [[206, 64], arch] };
+const FINE = { c16sx_tub: [[70, 74], (K, f) => lamper(K.sub(0, 0, 0, 0.7), f, true, true)], /* 岸の 小さな お湯で 応援する 竜 */ c16sx_ride: [[60, 54], (K, f) => shell(K, f, 0)], c16sx_racer1: [[60, 54], (K, f) => shell(K, f, 1)], c16sx_racer2: [[60, 54], (K, f) => shell(K, f, 2)], c16sx_racer3: [[60, 54], (K, f) => shell(K, f, 3)], c16sx_gem: [[24, 24], gem], c16sx_rock: [[34, 26], rock], c16sx_arch: [[206, 64], arch] };
 
 // ───── 発見帳のつづき ─────
 const GN = '#3f8a4a', GL = '#6cc06a', stem = (p, y0 = 9, c = GN, l = GL) => { p.vline(8, y0, 16, c); p.rect(5, 13, 3, 1, l); p.rect(9, 12, 3, 1, l); };

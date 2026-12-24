@@ -15,7 +15,7 @@ const fire = (K, x, y, h, a = 0, w = 0) => { const Q = K.sub(x, y, a), z = h * 0
 const eyeAt = (H, x, y, r, sad, look = 0) => { H.ball(x, y, r, r * 1.14, EYE, { cast: false }); H.ball(x + look, y + r * 0.12, r * 0.72, r * 0.86, IRI, { ol: 'none', cast: false }); H.dot(x + look, y + r * 0.2, r * 0.4, r * 0.5, '#241018'); H.dot(x + look - r * 0.3, y - r * 0.24, r * 0.26, r * 0.28, '#ffffff'); H.dot(x + look + r * 0.3, y + r * 0.5, r * 0.14, r * 0.14, '#ffffff'); if (sad) H.ink([[x - r * 1.1, y - r * 1.5 - sad * 1.2], [x, y - r * 1.8], [x + r * 1.1, y - r * 1.5 + sad * 1.2]], 4, '#7a2830'); };
 
 // 火を ともす 竜。頭の 2本の つのが ろうそくの ように ともる。寒いので じぶんを だいて ふるえる（bath … 湯で ほっと する。火が 大きく もどる）
-function lamper(K0, f, kid, bath) {
+export function lamper(K0, f, kid, bath) {
   const cold = !bath, sh = cold ? (f ? 0.7 : -0.7) : 0, y = bath ? (f ? 0.8 : 0) : f ? 0.5 : 0, K = K0.sub(sh, 0, 0), m = kid ? REDK : RED;
   if (bath) K0.poly([[-43, -8], [-32, -15], [0, -18], [32, -15], [43, -8], [32, -1.6], [0, 0], [-32, -1.6]], BATH, { cast: false }, 5);
   // 羽（寒いと ちぢこまる）・しっぽ（先に 小さな 火）

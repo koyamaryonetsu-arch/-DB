@@ -94,7 +94,7 @@ function finish27(g, k) {
   const Q = QV_MEET_BY_ID.a27, on = !!g.os.char.flags?.[qvFlag.on('a27')];
   k.all([
     ['fade', 'out'], ['teleport', RACE_MAP16, RACE_GOAL16.x, RACE_GOAL16.y, 'down'],
-    ...st.riv.map((_, i) => ['actor', `goal${i}`, { sprite: 'c16b_turtle', x: RACE_GOAL16.x + [-4, 4, 0][i], y: RACE_GOAL16.y + [0.4, 0.6, -2.2][i], dir: i === 1 ? 'left' : 'right' }]), // ゴールで 待つ カメたち
+    ...st.riv.map((_, i) => ['actor', `goal${i}`, { sprite: 'c16b_turtle', x: RACE_GOAL16.x + [-5, 5, 0][i], y: RACE_GOAL16.y + [1, 1.2, -2.6][i], dir: i === 1 ? 'left' : 'right' }]), // ゴールで 待つ カメたち
     ['wait', 300], ['fade', 'in'],
     ...result27(st.list), ...END_C16B.a27(),
     ...(on ? rewardSteps(Q) : [['sfx', 'sparkle'], ...N('（楽しく遊んだ！）'), ['call', () => { g.os.qvAgain = null; }]]),
