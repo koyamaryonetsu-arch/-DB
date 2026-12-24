@@ -133,7 +133,7 @@ export function shipSprite(dir, frame, kind = null) {
 
 // 夜に 光る もの（町の あかり・だんろ・さいだん・家の 入り口から もれる 光）と その 大きさ
 const GLOW_WARM = [255, 224, 150]; // ランプの 色
-const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55, [T.C15A_FIRE]: 1.7, [T.C15A_PEARL]: 0.7 };
+const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55, [T.C15A_FIRE]: 1.7, [T.C15A_PEARL]: 0.7, [T.C15C_LANTERN]: 1.3, [T.C15C_POT]: 1.4, [T.C15C_SPOT]: 1.7 };
 
 // 2.5D の 船は 水に すこし しずめる（かげ なし）
 const SHIP3D = { lift: -0.26, shadow: false };

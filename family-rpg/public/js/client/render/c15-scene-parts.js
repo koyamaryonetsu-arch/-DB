@@ -3,6 +3,7 @@
 //   草の 海: tall0〜3（背より 高い 草）・thick0・1（もっと 深い 草）／reed（岸の 草）・fern0・1・tree・umbrella（かさの 木）・palm・bud・rock0・1・bone
 //   海岸: drift・bigshell・shell2（水の たまった 貝）／野営地: tent・tent2・hut・pit・fire0〜3・log・board・stall・nest・crates・tentroll（たたんだ テント）・stake（くい）・washing（物ほし）
 //   貝: pearl0・1・coral・drum・horn・tower（どうくつの 外から 見た 大きな 巻き貝）
+import { SCENE_PARTS_C } from './c15c-scene-parts.js'; // 第153回 第3幕
 import { SCENE_PARTS_D } from './c15d-scene-parts.js'; // 第154回 第4幕
 import { M6, at, curve, mix } from './mon-fine-kit.js';
 import { hash2 } from '../../shared/rng.js';
@@ -141,4 +142,5 @@ export const SCENE_PARTS = {
   tentroll: S(46, 28, tentroll, { z: 0.9 }), stake: S(42, 30, stake), washing: S(60, 46, washing, { z: 0.86 }), coral: S(44, 40, coral), drum: S(58, 36, drum), horn: S(62, 46, horn, { z: 0.9 }), tower: S(200, 208, tower, { y: 196 }),
   ...SCENE_PARTS_D, // c: 1 … つかう 地図だけで 読む（c15-scenery.js の setFor）
   ...SCENE_PARTS_B,
+  ...SCENE_PARTS_C, ...SCENE_PARTS_D, // c: 1 … つかう 地図だけで 読む（c15-scenery.js の setFor）
 };

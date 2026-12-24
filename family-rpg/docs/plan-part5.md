@@ -247,7 +247,6 @@
 - **物語**: `data/story-c15c.js`。船団の 名前と せりふは `data/c15c-crew.js` だけに ある（仮の 決定。変える 時は ここ 1つ）
 - **その場で 遊ぶ**: `world/qv-scenes-c15c.js`（太鼓の 合図 5つ・食べっこ）・`c15c2`（見はりの 灯りを よけて おりを 開ける）・`c15c3`（つる・乗れる 花・滝の とび石。`['ride', 点, 速さ, 'flower'|'vine'|'splash']`）・`c15c4`（クエスト a24〜a26）。合図の ことば は `shared/drum-talk.js`
 - **たしかめ方**: `test/c15c-a.test.js`。開けた 形は `node --import ./test/c15a-open-hook.mjs test/c15c-play.mjs check`・`test/c15c-quests-play.mjs`
-- **仮の 物（絵の 係が 入れかえる）**: `render/tiles-c15cx.js`（1521〜1564 の タイル）・`render/c15c-npc-art.js`（村の 人・船団・合図の 絵。出す 名前は `paintC15cSpecial`・`C15C_SPECIALS`・`C15C_SIG_BEAT`）・大きな 絵 `bigtree`・`ship15c`・`fall0`（`SCENE_PARTS`。ない 間は 出ない）
 - **戦い**: `c15c_cage`（からくりおり）・`c15c_captain`（船長）と 出る 表 `C15C_TABLE` は 戦いの 係。表が ない 間は 魔物が 出ない
 
 ## 実装メモ: 絵（第1章 第1幕。第150回 絵の係）
@@ -262,6 +261,7 @@
 - 戦いの背景: `render/c15a-bg.js`（`c15a_beach`・`c15a_grass`・`c15a_shell`。夜は `_night`）
 - 重さ: 2Dの草は4×4マスを1まいにまとめ、よこの帯でゆらす（ななめの変形は使わない）。見えている枚数より作りおきを少なくしない（少ないと毎回作りなおして重くなる）
 - テスト: `test/c15a-art.test.js`
+
 ## 実装メモ: 船団の絵（第1章 第3幕。第153回 C2係。幕は閉じたまま）
 - 船団の絵（C2係）: 名前と色は `render/c15c-crew-look.js` の1か所（`CREW_NAME`・`CREW_LOOK`）。形は `c15c-crew-parts.js`（地図の人と戦いで同じ形を使う）
   - 地図の人・顔 `c15c-crew-art.js`: `c15c_captain`・`c15c_ukio`・`c15c_omori`・`c15c_reel`・`c15c_tick`（うしろに `_odoroku`・`_warau`・`_sabishii`・`_gaman`、顔は `_face`・`_face_<気もち>`）。`c15c_tick_hug`（船長へ うでをのばす）。転がるたる `c15c_barrel`（2コマ）・`c15c_barrel_0`〜`7`（1周を8つに分けた絵）
@@ -269,6 +269,7 @@
   - ほかに `c15c_ship`（船だけ）・`c15c_barrel`（転がるたる1こ）と `~back`（打ち返されたたる）・`c15c_tick`（右から顔を出すチクタク。わくの右のはしで体が切れるので、画面の右のはしにつけて出す）
   - 絵のどうぐは `render/c15-kit.js`（相棒の絵 `c15-buddy-art.js` の `kit` と同じ物）、これまでの絵（res 4）の代わりは `c15c-crew-coarse.js`
 - テスト: `test/c15c-crew-art.test.js`
+
 ## 実装メモ: 絵（第1章 第4幕「大あごの王」。第154回 絵の係）
 
 - 王: 部品 `render/c15d-king-art.js`、戦い `render/mon-fine-c15d-boss.js`（`c15d_king` と `~open ~bone ~roar ~kneel ~egg`）、フィールド `shared/c15d-king.js`（場所・足音・見つかる所。時刻だけで決まる）と `render/c15d-king.js`（描く）。台本は `field.king15`、地図は `map.king`
@@ -311,3 +312,25 @@
 - 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
 - テスト: `test/c15b-art.test.js`
 - 立っている物の名前 `glowshroom`（第4幕のひかるきのこ）は、第2幕の `shroom`（赤いきのこ）とかち合わないように変えた
+### 実装メモ（第1章 第2幕 戦いと 品。第151回。幕は 閉じた まま）
+**ファイル**: `shared/data/` の `monsters-`・`abilities-`・`encounters-`・`companions-`・`items-`・`boss-hints-c15b.js`、`shared/maps/c15b-flags.js`（戦いの分だけ。物語の係が足す）、`shared/battle-c15b.js`、`client/battle-c15b.js
+
+**物語の係へ**
+- 台本: `['battle', 'c15b_wing']`・`['battle', 'c15b_dosun']`。どちらもたおさない（オオツバサは地面に下りて、おそう気がなくなる／ドスンは、また丸くなってねむる）
+- 出現表: `t15b_sea`（草の海。Lv157）・`t15b_back`（背中の虫。Lv158。すきに戦う）・`t15b_rock`（渡り鳥の岩。Lv158）
+- 店: `C15B_SHOP_ADD` 8こ（しるし `C15B_SHOP_OPEN` ＝ `c15b_start`）。見た目の品 `C15B_FUN` 6こは、店では売らない（草の海に埋まった品・背中の上の拾い物など）
+
+**しかけ**（前の幕までとの違い: 影は地面と、ねらわれた人のまどに出る・命令が2つふえる・用意は1度すれば続く）
+| | 前ぶれ | 返し方 | うまくいくと |
+|---|---|---|---|
+| オオツバサ | 空へ舞い上がり、1人の上に影（HPが半分を切ると、影が1度だけべつの人へ動く） | 影の人が「防御」、または2人で命令「声を出す」（1人の時は1人。身も守る） | 防御 … 地面にささって1回休み（1.4倍）／ 声 … 攻撃が来ない・2回休み |
+| ドスン | 丸まる（ダメージ0.3倍）→ ぐらぐら → 転がる（HPが半分を切ると、跳ね返ってもう1回） | 命令「横へ飛ぶ」（中みは「防御」と同じ） | 当たらない。みんなよけると2回、だれか当たると1回、目を回す（1.7倍） |
+
+- pub: `c15bKind`・`up15b`・`who15b`・`voice15b`・`need15b`・`ball15b`（2・1）・`again15b`・`guard15b`・`rest15b`・`down15b`
+- 絵の係の姿ちがい（`~dive`・`~tired`・`~ball`・`~dizzy`・`~sleep`）は `client/battle-mon-state.js` でつないだ（絵がある時だけ出る）
+
+**強さ**（40回ずつ。店の品・2秒）
+| | 4人 知っている | 4人 知らない | 4人 オート | 1人 知っている | 5人 知っている |
+|---|---|---|---|---|---|
+| オオツバサ | 98%（5.6分） | 83%（6.2分） | 100%（4.7分） | 93%（4.9分） | 100%（5.5分） |
+| ドスン | 100%（6.5分） | 95%（8.3分） | 100%（7.8分） | 98%（5.6分） | 100%（7.7分） |
