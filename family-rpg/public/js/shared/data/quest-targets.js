@@ -2,6 +2,7 @@
 // ・メインの 目標は objective の 文から 行き先を きめる（前の セーブでも そのまま 使える）
 // ・たのまれごとは 報告する 人（と さがす 物）
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
+//   need: 'フラグ' … その フラグが たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
 import { MAPS, condOk } from '../maps/index.js';
@@ -125,8 +126,10 @@ function npcPos(id) {
 
 // unless の ついた 行き先を、もう すんだ ぶんだけ はぶく
 export function liveTargets(c, specs) {
-  const left = specs.filter((s) => !s.unless || !c?.flags?.[s.unless]);
-  return left.length ? left : specs;
+  const has = (f) => !!c?.flags?.[f];
+  const base = specs.filter((s) => !s.need || has(s.need));
+  const left = base.filter((s) => !(s.unless && has(s.unless)) && !(s.away && has(s.away.from) && !s.away.until.every(has)));
+  return left.length ? left : base;
 }
 
 // 第142回 M: その 人が 立つ 所 ぜんぶ（同じ id の 人が いくつかの 地図に いる 時も。n … 人の データ。出る 条件 show を 見る ため）

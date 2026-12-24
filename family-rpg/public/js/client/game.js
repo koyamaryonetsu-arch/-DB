@@ -775,6 +775,7 @@ export class Game {
     this.scriptBgm = null;
     this.field.nightOverride = null;
     this.field.hideGuests = false;
+    this.field.followSeats = null;
     this.field.hideMe = false;
     this.field.stageView = null;
     this.field.weatherOverride = null;

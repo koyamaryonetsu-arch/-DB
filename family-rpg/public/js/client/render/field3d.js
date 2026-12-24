@@ -900,7 +900,7 @@ export class Field3D {
   // たてた え（もの）を アトラスに いれて かたむけた しかくを つくる
   // 霧の海（render/fog-sea.js）: 足もとの 高さの 平らな 板 2まい（霧・流れる むら）。外は 遠くまで 霧
   buildFogSea(map, group, materials, frames) {
-    const f = fogSeaCanvases(map), P = FOG_PAD, x0 = -P, z0 = -P, x1 = map.w + P, z1 = map.h + P, M = 90;
+    const f = fogSeaCanvases(map, (fl) => this.field.gateFlag(fl)), P = FOG_PAD, x0 = -P, z0 = -P, x1 = map.w + P, z1 = map.h + P, M = 90;
     const tex = (c, repeat) => {
       const t = new THREE.CanvasTexture(c);
       t.magFilter = t.minFilter = THREE.LinearFilter;

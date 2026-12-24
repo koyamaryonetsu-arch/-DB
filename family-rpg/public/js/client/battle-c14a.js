@@ -49,8 +49,20 @@ export function c14aDraw(scene, x, m, c, px, py, w, h, base) {
   x.globalAlpha = base;
   for (let i = -1; i < 2; i++) P(x, k.art, cx + i * 19, top + Math.sin(now * 5 + i * 1.3) * 2.4 - (i ? 0 : 3), i ? 13 : 18, { a: base, c: k.art === 'quest' ? '#ffe9a0' : NOTE[i + 1], r: Math.sin(now * 4 + i) * 0.14 });
   x.restore();
-  tag(x, cx, portrait() ? py + h * 0.62 : py + h + 4, k.text, base, k.col);
+  // 札は 技の 絵（ひつじ など）より 手前に: ここでは おぼえるだけ。c14aFront が さいごに かく
+  scene.c14Tag = { m: x.getTransform?.(), x: cx, y: portrait() ? py + h * 0.62 : py + h + 4, text: k.text, base, col: k.col };
   x.globalAlpha = base;
+}
+
+// 札（battle.js が 技の 絵の あとに よぶ）
+export function c14aFront(scene, x) {
+  const t = scene?.c14Tag;
+  if (!t) return;
+  scene.c14Tag = null;
+  x.save();
+  if (t.m) x.setTransform(t.m);
+  tag(x, t.x, t.y, t.text, t.base, t.col);
+  x.restore();
 }
 
 // ───────────── イベントを 見せる とき（battle-c9b.js の c9bPresent の さいご）─────────────

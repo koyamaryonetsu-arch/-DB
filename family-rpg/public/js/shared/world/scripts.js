@@ -525,7 +525,7 @@ export class ScriptRun {
         }
         case 'say':
         case 'fade': case 'flash': case 'shake': case 'night': case 'bgm': case 'sfx': case 'wait':
-        case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':
+        case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'followSeats': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':
         // 第3章: トロッコに のる・自分を かくす・天気・大きな 役者
         case 'ride': case 'hideMe': case 'weather':
         // 第5章 Step 9: エンディングの ふりかえり（スタッフロールふう。client/ui/script.js の roll）

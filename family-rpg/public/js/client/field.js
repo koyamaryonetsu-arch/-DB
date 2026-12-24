@@ -121,6 +121,7 @@ export function shipSprite(dir, frame, kind = null) {
 }
 
 // 夜に 光る もの（町の あかり・だんろ・さいだん・家の 入り口から もれる 光）と その 大きさ
+const GLOW_WARM = [255, 224, 150]; // ランプの 色
 const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55 };
 
 // 2.5D の 船は 水に すこし しずめる（かげ なし）
@@ -284,6 +285,7 @@ export class Field {
     this.lastSent = { x: 0, y: 0 };
     this.touchCooldown = new Map();
     this.hideGuests = false;
+    this.followSeats = null;
     this.scriptHidden = new Set(); // イベント中に けした NPC（マップを かえると もどる）
     this.leaderCrumbs = [];
     this.darkCanvas = makeCanvas(64, 64);
@@ -1045,7 +1047,7 @@ export class Field {
   npcNear(x, y) {
     let best = null, bd = 0.85;
     for (const n of this.map.npcs) {
-      if (n.deco || !this.npcVisible(n)) continue; // deco … かざり（光の すじ・糸・空の 凧 など。第135回 F3）
+      if (n.deco || !this.npcVisible(n)) continue; // deco … かざり（光の すじ・糸・空の 凧 など。第135回 F3。話せない）。影だけ 消す 人は noShadow（第145回）
       const s = this.npcState.get(n.id);
       const r = n.big ? 1.9 : 0.85;
       const d = Math.hypot(s.x - x, s.y - 0.2 - y);
@@ -1132,11 +1134,13 @@ export class Field {
     return (this.game.sky?.darkness() || 0) * 0.5;
   }
 
-  // 夜に 光る 場所（map.nightGlow = [{ x, y, r, flag }]。flag … たってから。第140回 A班: 谷の村の 食卓の ランプ）
-  glowAt(x, y) {
+  // 夜に 光る 場所（map.nightGlow = [{ x, y, r, flag, col }]。flag … たってから・col … 色〈[赤, 緑, 青]。ない 時は ランプの 色〉。第140回 A班）
+  glowOf(x, y) {
     const g = this.map.nightGlow?.find((q) => q.x === x && q.y === y);
-    return g && (!g.flag || this.hasFlag(g.flag)) ? g.r || 1 : 0;
+    return g && (!g.flag || this.hasFlag(g.flag)) ? g : null;
   }
+  glowAt(x, y) { const g = this.glowOf(x, y); return g ? g.r || 1 : 0; }
+  glowColor(x, y) { return this.glowOf(x, y)?.col || GLOW_WARM; }
 
   // ───────────── かく ─────────────
   // 2D が おそい きかいでは がめんの こまかさを 2 に もどす（150コマの うち 3/4 が 28ms より おそい とき）
@@ -1199,7 +1203,7 @@ export class Field {
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
       }
     }
-    if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap); // 第140回 A班: 谷の 霧の海
+    if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     this.skyFx.ground2D(ctx, camX, camY, x0, y0, x1, y1); // 第143回: 水たまり・波紋・虹
     // きらきら
     if (m.sparkles) {
@@ -1256,20 +1260,20 @@ export class Field {
       objs.push({ y: o.y, draw: () => this.drawPlayer(o, camX, camY, o.look, o.job, false, o.eq) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
-        const tp = this.trailPos(o, i + 1);
+        const tp = this.followPos(o, i);
         if (tp && !o.air && !this.otherVehicle(o) && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), tp.x, tp.y, camX, camY) });
       });
     }
     // じぶんの なかま（酒場の なかま・モンスター・ゲスト）
     const fl = this.stageView || this.myVehicle() ? [] : this.myFollowers(); // 乗り物に 乗っている 間は みんなで 乗っている（第37回）
     fl.forEach((f, i) => {
-      const tp = this.trailPos(this.me, i + 1);
+      const tp = this.followPos(this.me, i);
       if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) objs.push({ y: tp.y, draw: () => this.drawAt(this.followSprite('mf:' + i, f, tp.dir, this.myStep), tp.x, tp.y, camX, camY) });
     });
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.walkFrame(true)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
+      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.actorFrame(a)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
     }
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
@@ -1324,9 +1328,10 @@ export class Field {
         if (rr) {
           const R = rr * 40;
           const g = ctx.createRadialGradient(x * TS + 8 - camX, y * TS + 6 - camY, 1, x * TS + 8 - camX, y * TS + 6 - camY, R);
-          g.addColorStop(0, `rgba(255, 214, 130, ${na * (rr < 1 ? 0.7 : 1.4)})`);
-          g.addColorStop(0.18, `rgba(255, 200, 110, ${na * 0.7})`);
-          g.addColorStop(1, 'rgba(255, 200, 110, 0)');
+          const [cr, cg, cb] = NIGHT_GLOW[id] ? [255, 200, 110] : this.glowOf(x, y)?.col || [255, 200, 110];
+          g.addColorStop(0, `rgba(${cr}, ${Math.min(255, cg + 14)}, ${Math.min(255, cb + 20)}, ${na * (rr < 1 ? 0.7 : 1.4)})`);
+          g.addColorStop(0.18, `rgba(${cr}, ${cg}, ${cb}, ${na * 0.7})`);
+          g.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
           ctx.fillStyle = g;
           ctx.fillRect(x * TS + 8 - R - camX, y * TS + 6 - R - camY, R * 2, R * 2);
         }
@@ -1513,33 +1518,38 @@ export class Field {
     if (na > 0) {
       ctx.fillStyle = `rgba(12, 18, 60, ${na})`;
       ctx.fillRect(0, 0, this.vw, this.vh);
-      ctx.globalCompositeOperation = 'lighter';
+      // 第145回: この 画面は 立体の 絵の 上に かさねる べつの 紙なので、'lighter' では 下の 絵が 明るく ならず 茶色い もやに なる
+      //   → 明かりの まわりの 夜の 色を 丸く ぬいて（destination-out）、うすい 黄色を 少しだけ のせる
+      const lamp = (px, py, r, k, [cr, cg, cb]) => {
+        const g = ctx.createRadialGradient(px, py, 1, px, py, r);
+        g.addColorStop(0, `rgba(0, 0, 0, ${Math.min(1, k)})`);
+        g.addColorStop(0.4, `rgba(0, 0, 0, ${Math.min(1, k * 0.72)})`);
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = g;
+        ctx.fillRect(px - r, py - r, r * 2, r * 2);
+        const w = ctx.createRadialGradient(px, py, 1, px, py, r * 0.8);
+        w.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${Math.min(0.42, k * 0.42)})`);
+        w.addColorStop(0.25, `rgba(${cr}, ${cg}, ${cb}, ${Math.min(0.14, k * 0.14)})`);
+        w.addColorStop(1, `rgba(${cr}, ${cg}, ${cb}, 0)`);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = w;
+        ctx.fillRect(px - r, py - r, r * 2, r * 2);
+      };
       const x0 = Math.max(0, Math.floor(this.me.x - 18)), x1 = Math.min(m.w - 1, Math.floor(this.me.x + 18));
       const y0 = Math.max(0, Math.floor(this.me.y - 14)), y1 = Math.min(m.h - 1, Math.floor(this.me.y + 20));
       for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
         const id = m.tiles[yy * m.w + xx];
         const rr = NIGHT_GLOW[id] || this.glowAt(xx, yy);
-        if (rr) {
-          const p = P(xx + 0.5, yy + 0.7, id === T.DOOR ? 0.6 : NIGHT_GLOW[id] ? 1 : 0.45);
-          const r = 2.6 * rr * p.k;
-          const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
-          g.addColorStop(0, `rgba(255, 214, 130, ${na * (rr < 1 ? 0.7 : 1.4)})`);
-          g.addColorStop(0.18, `rgba(255, 200, 110, ${na * 0.7})`);
-          g.addColorStop(1, 'rgba(255, 200, 110, 0)');
-          ctx.fillStyle = g;
-          ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
-        }
+        if (!rr) continue;
+        const p = P(xx + 0.5, yy + 0.7, id === T.DOOR ? 0.6 : NIGHT_GLOW[id] ? 1 : 0.45);
+        lamp(p.x, p.y, 2.6 * rr * p.k, na * 2 * (rr < 1 ? 0.6 : 0.95), NIGHT_GLOW[id] ? GLOW_WARM : this.glowColor(xx, yy));
       }
       // きらきらは 夜でも 光って 見える
       for (const sp of this.litSparkles()) {
         if (Math.abs(sp.x - this.me.x) > 24 || Math.abs(sp.y - this.me.y) > 24) continue;
         const p = P(sp.x + 0.5, sp.y + 0.5, 0.25);
-        const r = 0.75 * p.k;
-        const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
-        g.addColorStop(0, `rgba(255, 246, 176, ${Math.min(1, na * 2.2)})`);
-        g.addColorStop(1, 'rgba(255, 246, 176, 0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
+        lamp(p.x, p.y, 0.75 * p.k, na * 1.7, [255, 246, 176]);
       }
       ctx.globalCompositeOperation = 'source-over';
     }
@@ -1601,7 +1611,7 @@ export class Field {
       const nc = npcSprite(n.sprite, s.dir, frame);
       const hm = this.headOf(n);
       if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
-      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
+      out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.lift ? { lift: n.lift } : {}) });
     }
     for (const s of this.syms.values()) {
       if (!this.inSight(s.x, s.y)) continue;
@@ -1625,7 +1635,7 @@ export class Field {
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
-        const tp = this.trailPos(o, i + 1);
+        const tp = this.followPos(o, i);
         if (tp && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: `pf:${o.sid}:${i}`, canvas: this.followSprite(`pf:${o.sid}:${i}`, f, tp.dir, o.moving), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
       });
     }
@@ -1637,12 +1647,12 @@ export class Field {
     const alg = c11cAlgolOnPed(this);
     if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
     (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
-      const tp = this.trailPos(this.me, i + 1);
+      const tp = this.followPos(this.me, i);
       if (tp && !this.riding && !this.game.sky?.hidesFollowers() && !this.isOnWater(tp.x, tp.y) && !raftAt9c(this, tp.x, tp.y)) out.push({ key: 'mf:' + i, canvas: this.followSprite('mf:' + i, f, tp.dir, this.myStep), x: tp.x, y: tp.y, anchor: f.mon ? 2 : undefined });
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
-      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.walkFrame(true)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
+      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.actorFrame(a)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
     addQs3D(this, out);
     this.game.sky?.extra3d(this, out);
@@ -1700,6 +1710,17 @@ export class Field {
   // 2コマの 絵の コマ（町の 人・魔物・馬車 など）
   walkFrame(moving) {
     return Math.floor(this.time / (moving ? (moving === 'run' ? 110 : 170) : 420)) % 2;
+  }
+
+  // 役者の コマ（'…_roll' … ころがる 物。すすんだ 分だけ 4コマで まわる。止まると 止まる）
+  actorFrame(a) {
+    if (String(a.sprite).endsWith('_roll')) return ((Math.floor((a.x + a.y * 0.7) * 3.2) % 4) + 4) % 4;
+    return this.walkFrame(true);
+  }
+  // ついて くる 仲間の いち（followSeats … 台本の ['followSeats', [[x, y, 向き], …]]。その 間は 席に つく）
+  followPos(o, i) {
+    const s = this.followSeats;
+    return s ? (s[i] ? { x: s[i][0], y: s[i][1], dir: s[i][2] || 'down' } : null) : this.trailPos(o, i + 1);
   }
 
   // じぶんと なかまの あしぶみ（はしると はやい）
@@ -1918,7 +1939,7 @@ export class Field {
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
     const c = npcSprite(n.sprite, s.dir, frame);
-    this.drawAt(c, s.x, s.y - (n.lift || 0), camX, camY, !n.deco);
+    this.drawAt(c, s.x, s.y - (n.lift || 0), camX, camY, !n.deco && !n.noShadow);
     const hm = this.headOf(n);
     if (hm) {
       const k = headMark(hm), w = k.width / k.res;

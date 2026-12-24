@@ -1,7 +1,8 @@
 // 霧の海（第140回 A班。第4部 第3章 第1幕の 谷）: 足もとに ひろがる 霧。かべの ように 立てない
 //   map.fogSea = { tiles: [タイル …] } の ある マップだけ（ほかの マップの 雪・海・雲は かわらない）
 //   ・下の じめんは つづいて いて、その上に 霧の え を 1まい（マップの 形に 合わせて 1回だけ 焼く。ふちは むらの ある うすい 霧で とける）
-//   clear … しらべる 物の マス（まわりの 霧を うすく）
+//   clear … しらべる 物の マス（まわりの 霧を うすく）・more … 霧を 足す マス・hole { flag, cells } … その フラグで 晴れる マス・
+//   inside … マップの 外は 霧に しない（まんなかの湖の 南の 岸。第145回）
 //   ・もう 1まい、ゆっくり 流れる むら（白い すじと うすい かげ）
 //   2D … drawFogSea2d（field.js）／ 2.5D … fogSeaCanvases を 平らな 板 2まいに（field3d.js）
 import { hash2, fbm } from '../../shared/rng.js';
@@ -15,12 +16,13 @@ const sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
 
 // 霧の こさの もと（0 … 晴れた 道 〜 1 … 霧の 中。0.5 が 通れる・通れないの さかい）
 //   マップの はしの 出口は、外へ 1マスだけ 道が つづいて 霧に 消える
-export function fogField(map) {
-  const { w, h } = map, set = new Set(map.fogSea.tiles), P = FOG_PAD, S = FOG_RES, W = (w + P * 2) * S, H = (h + P * 2) * S;
+export function fogField(map, open = false) {
+  const { w, h } = map, set = new Set(map.fogSea.tiles), more = new Set((map.fogSea.more || []).map((c) => c.y * w + c.x)), hole = new Set(open ? map.fogSea.hole.cells.map((c) => c.y * w + c.x) : []), P = FOG_PAD, S = FOG_RES, W = (w + P * 2) * S, H = (h + P * 2) * S;
   const cell = (x, y) => {
     const cx = Math.max(0, Math.min(w - 1, x)), cy = Math.max(0, Math.min(h - 1, y)), out = Math.max(Math.abs(cx - x), Math.abs(cy - y));
-    if (out > 1) return 1;
-    if (set.has(map.tiles[cy * w + cx])) return 1;
+    if (map.fogSea.inside) { if (out) return 0; } else if (out > 1) return 1;
+    if (hole.has(cy * w + cx)) return 0;
+    if (set.has(map.tiles[cy * w + cx]) || more.has(cy * w + cx)) return 1;
     return 0;
   };
   let a = new Float32Array(W * H), b = new Float32Array(W * H);
@@ -49,10 +51,12 @@ export const fogAlpha = (v, x, y) => sm(0.14, 0.6, v + (fbm(x / 13, y / 9, 71, 3
 
 const cache = new WeakMap();
 // base … 霧の え / mask … 流れる むらを 出す 所（アルファ）/ gray … その 白黒（2.5D の alphaMap）/ flow … くり返しの むら
-export function fogSeaCanvases(map) {
-  const old = cache.get(map);
-  if (old) return old;
-  const { W, H, v } = fogField(map);
+export function fogSeaCanvases(map, has = null) {
+  const open = !!(map.fogSea.hole && has?.(map.fogSea.hole.flag));
+  let mine = cache.get(map);
+  if (!mine) cache.set(map, (mine = {}));
+  if (mine[open]) return mine[open];
+  const { W, H, v } = fogField(map, open);
   const base = canvasOf(W, H, (x, y) => {
     const q = v[y * W + x];
     if (q < 0.005) return [240, 244, 252, 0];
@@ -63,7 +67,7 @@ export function fogSeaCanvases(map) {
   const gray = makeCanvas(W, H), g = gray.getContext('2d');
   g.fillStyle = '#000000'; g.fillRect(0, 0, W, H); g.drawImage(mask, 0, 0);
   const out = { base, mask, gray, flow: flowCanvas(), w: W, h: H };
-  cache.set(map, out);
+  mine[open] = out;
   return out;
 }
 let flow = null;
@@ -80,17 +84,19 @@ function flowCanvas() {
 
 // ───── 2D（じめんの 上・人の 下）─────
 let scratch = null;
-export function drawFogSea2d(ctx, map, camX, camY, vw, vh, t, still = false, TS = 16) {
-  const f = fogSeaCanvases(map), k = TS / FOG_RES, ox = -FOG_PAD * TS - camX, oy = -FOG_PAD * TS - camY;
+export function drawFogSea2d(ctx, map, camX, camY, vw, vh, t, still = false, has = null, TS = 16) {
+  const f = fogSeaCanvases(map, has), k = TS / FOG_RES, ox = -FOG_PAD * TS - camX, oy = -FOG_PAD * TS - camY;
   const smooth = ctx.imageSmoothingEnabled;
   ctx.imageSmoothingEnabled = true;
   // 焼いた 分より 外は べた ぬり
   ctx.fillStyle = map.bg2d || '#e6ecf6';
   const x1 = ox + f.w * k, y1 = oy + f.h * k;
-  if (ox > 0) ctx.fillRect(0, 0, ox, vh);
-  if (oy > 0) ctx.fillRect(0, 0, vw, oy);
-  if (x1 < vw) ctx.fillRect(x1, 0, vw - x1, vh);
-  if (y1 < vh) ctx.fillRect(0, y1, vw, vh - y1);
+  if (!map.fogSea.inside) {
+    if (ox > 0) ctx.fillRect(0, 0, ox, vh);
+    if (oy > 0) ctx.fillRect(0, 0, vw, oy);
+    if (x1 < vw) ctx.fillRect(x1, 0, vw - x1, vh);
+    if (y1 < vh) ctx.fillRect(0, y1, vw, vh - y1);
+  }
   ctx.drawImage(f.base, ox, oy, f.w * k, f.h * k);
   if (still) { ctx.imageSmoothingEnabled = smooth; return; } // おそい きかいでは 流さない
   // 流れる むら（半分の こまかさで 作って のばす）

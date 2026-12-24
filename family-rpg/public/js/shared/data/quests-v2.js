@@ -120,9 +120,9 @@ export const QV_MEET = [
   },
   {
     id: 'a8', part: 4, name: 'ランプールの、消える幻灯会', place: 'c13b_town', map: 'c13b_town', town: 'ランプール',
-    need: C14A.start, wait: C14A.start, roots: ['setsubiya'], job: '設備屋',
+    need: C14A.child, wait: C14A.child, roots: ['setsubiya'], job: '設備屋',
     who: '幻灯師のウツシ', npc: 'qv_a8_host', sprite: 'oldman', spot: [28, 23],
-    cond: '設備屋の系統の人がパーティーにいて、ランプールに入る（第4部第3章第1幕が始まったあと）',
+    cond: '設備屋の系統の人がパーティーにいて、ランプールに入る（第4部第3章第1幕で、谷の村の子に会ったあと）',
     reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '幻灯会の名技術者' },
   },
 ];

@@ -35,11 +35,6 @@ function towerOuter(p, v) {
   const k = [KC.water, KC.food, KC.light, KC.wind][v % 4];
   if (v % 3 === 0) { p.vline(7, 1, 6, '#5a4a3a'); p.rect(8, 1, 4, 3, k); }
 }
-function mist(p, v, f) {
-  p.rect(0, 0, 16, 16, '#d8d8e4');
-  const r = prand(v * 9 + 4);
-  for (let i = 0; i < 4; i++) p.ellipse(2 + Math.floor(r() * 12) + (f % 2), 2 + Math.floor(r() * 12), 4, 1.6, '#f4f4fa');
-}
 function valley(p, v) {
   p.rect(0, 0, 16, 16, '#9a9488');
   const r = prand(v * 7 + 6);
@@ -140,7 +135,7 @@ export const C13D_PAINTERS = {
   [T.C13D_PIER]: (p, v) => pier(p, v),
   [T.C13D_BOAT]: (p, v) => boat(p, v),
   [T.C13D_TOWER_OUTER]: (p, v) => towerOuter(p, v),
-  [T.C13D_MIST]: (p, v, f) => mist(p, v, f),
+  [T.C13D_MIST]: (p, v) => valley(p, v), // じめんだけ。霧は render/fog-sea.js が 上に かく（第145回。前は 白い 積み木に 見えた）
   [T.C13D_VALLEY]: (p, v) => valley(p, v),
   [T.C13D_FLOOR]: (p, v) => floor(p, v),
   [T.C13D_WALL]: (p, v) => wall(p, v),
@@ -164,9 +159,9 @@ export const C13D_PAINTERS = {
   [T.C13D_WINDOW]: (p, v) => windowWall(p, v),
   [T.C13D_RUG]: (p, v) => rug(p, v),
 };
-const ANIM = [T.C13D_MIST, T.C13D_DECO_WATER, T.C13D_DECO_LIGHT, T.C13D_DECO_WIND];
+const ANIM = [T.C13D_DECO_WATER, T.C13D_DECO_LIGHT, T.C13D_DECO_WIND];
 export const C13D_FRAMES = Object.fromEntries(ANIM.map((id) => [id, ANIM_FRAMES13D]));
-export const C13D_SPEED = Object.fromEntries(ANIM.map((id) => [id, id === T.C13D_MIST ? 700 : 320]));
+export const C13D_SPEED = Object.fromEntries(ANIM.map((id) => [id, 320]));
 
 // ───── 2.5D ─────
 // 船は 水の 高さに（少し ひくく）
@@ -178,7 +173,6 @@ export function c13dBlockSpec(id, v) {
     case T.C13D_TOWER_OUTER: return { h: 2.2, top: t(), side: t(), south: t() };
     case T.C13D_DOOR_SHUT: return { h: 1.6, top: t(), side: t() };
     case T.C13D_STAIR_SHUT: return { h: 0.2, top: t(), side: t() };
-    case T.C13D_MIST: return { h: 1.2, top: t(), side: t() };
     case T.C13D_PEDESTAL: case T.C13D_PED_WATER: case T.C13D_PED_FOOD: case T.C13D_PED_LIGHT: case T.C13D_PED_WIND: return { h: 0.6, top: t(), side: t() };
     case T.C13D_TABLE: case T.C13D_TABLE_NE: case T.C13D_TABLE_SW: case T.C13D_TABLE_SE: return { h: 0.55, top: t(), side: t() };
     case T.C13D_DECO_FOOD: return { h: 0.5, top: t(), side: t() };

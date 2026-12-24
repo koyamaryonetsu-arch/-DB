@@ -46,10 +46,10 @@ test('人の 絵: オワン・フエフキンの 4方向と 表情・大きい �
 test('戦いの 背景 3つ（昼と 夜）', () => { for (const id of ['c14a_road', 'c14a_store', 'c14a_attic']) { assert.equal(battleBgSpec(id).hi, 3); assert.ok(battleBgSpec(`${id}_night`).night && battleBgSpec(`${id}_night`).deco === id); } });
 
 // 第140回 A班: 谷の 霧の海（render/fog-sea.js）
-test('霧の海: 通れない 所は こい 霧・道の まん中は 晴れて いる・しらべる 物は うもれない・ほかの マップには ない', async () => {
+test('霧の海: 通れない 所は こい 霧・道の まん中は 晴れて いる・しらべる 物は うもれない・まんなかの湖の 南の 岸は 晴れると 道・ほかの マップには ない', async () => {
   const { fogField, fogAlpha, FOG_PAD, FOG_RES } = await import('../public/js/client/render/fog-sea.js');
   const { MAPS } = await import('../public/js/shared/maps/index.js');
-  assert.deepEqual(Object.values(MAPS).filter((m) => m.fogSea).map((m) => m.id).sort(), ['c14a_road', 'c14a_town']);
+  assert.deepEqual(Object.values(MAPS).filter((m) => m.fogSea).map((m) => m.id).sort(), ['c13d_lake', 'c14a_road', 'c14a_town']);
   const m = MAPS.c14a_road, f = fogField(m);
   const at = (x, y) => { const X = Math.floor((x + 0.5 + FOG_PAD) * FOG_RES), Y = Math.floor((y + 0.5 + FOG_PAD) * FOG_RES); return fogAlpha(f.v[Y * f.W + X], X, Y); };
   let fog = 0, thin = 0, road = 0, hid = 0;
@@ -59,5 +59,11 @@ test('霧の海: 通れない 所は こい 霧・道の まん中は 晴れて 
   }
   assert.ok(fog > 900 && thin / fog < 0.03, `うすすぎる 霧 ${thin}/${fog}`);
   assert.ok(road > 100 && hid === 0, `霧に かくれた 道 ${hid}/${road}`);
+  // まんなかの湖: 霧の 間は こい・晴れたら まん中の 2マス・岸や 湖には かからない
+  const L = MAPS.c13d_lake, [f0, f1] = [fogField(L), fogField(L, true)];
+  const k0 = (c) => c.x === 27 || c.x === 28;
+  const on = (g, x, y) => { const X = Math.floor((x + 0.5 + FOG_PAD) * FOG_RES), Y = Math.floor((y + 0.5 + FOG_PAD) * FOG_RES); return fogAlpha(g.v[Y * g.W + X], X, Y); };
+  for (const c of L.fogSea.hole.cells.filter((k) => k.y < 43)) assert.ok(on(f0, c.x, c.y) > 0.5 && on(f1, c.x, c.y) < 0.3 + (k0(c) ? 0 : 0.35), `${c.x},${c.y} ${on(f0, c.x, c.y)} ${on(f1, c.x, c.y)}`);
+  assert.ok(on(f0, 27, 38) === 0 && on(f0, 27, 24) === 0 && on(f0, 2, 2) === 0);
   for (const a of m.actions) assert.ok(at(a.x, a.y) < 0.3, `${a.script} ${at(a.x, a.y)}`);
 });

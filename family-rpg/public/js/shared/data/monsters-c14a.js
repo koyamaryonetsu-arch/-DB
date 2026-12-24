@@ -48,8 +48,8 @@ export const C14A_MEDAL = { [C14A_RAT]: 'boss_c14a_rat', [C14A_PIPER]: 'boss_c14
 //   dmgK … ボスの ダメージの 倍率（battle.js の damage。人数の 表 few・bare・solo）・spdK … 人数で かわる 速さ
 const RAT = (o) => ({
   kind: 'rat', call: { first: 2, every: 3, wait: 300, n: 2, max: 4, hp: 0.07, cheer: 1.2 },
-  few: { hp: [0.8, 0.8, 0.9, 1, 1.1], atk: [1, 0.9, 0.95, 1, 1] },
-  bare: { hp: [0.3, 0.64], atk: [0.8, 0.95] },
+  few: { hp: [0.8, 0.72, 0.81, 0.9, 0.99], atk: [1, 0.9, 0.95, 1, 1] },
+  bare: { hp: [0.27, 0.58], atk: [0.8, 0.95] },
   solo: { hp: 0.48, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,
@@ -63,8 +63,8 @@ const RAT_RES = { ...BOSS_STATUS, fire: 1.2, ice: 1.0, wind: 1.0, blast: 1.0, bo
 //     march … 行進の 力〈物理。みんな〉・guardCut … 守った 人の わりあい・sleep … 子守歌で ねむる 番の 数・dance … 踊りで 仲間を なぐる 力〈物理。1人〉）
 const PIPER = (o) => ({
   kind: 'piper', song: { first: 2, every: 3, wait: 420, march: 0.62, guardCut: 0.35, sleep: [2, 3], dance: 0.44 },
-  few: { hp: [0.9, 0.8, 0.9, 1, 1.15], atk: [1, 0.9, 0.95, 1, 1] },
-  bare: { hp: [0.52, 0.76], atk: [1, 1] },
+  few: { hp: [0.9, 0.68, 0.77, 0.85, 0.98], atk: [1, 0.9, 0.95, 1, 1] },
+  bare: { hp: [0.44, 0.65], atk: [1, 1] },
   solo: { hp: 0.42, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
   ...o,

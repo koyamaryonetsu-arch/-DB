@@ -40,6 +40,7 @@ import { storyPlace, chapterLabel, partOfChapter, CHAPTERS } from '../public/js/
 import { retrySpot } from '../public/js/shared/world/boss-hints.js';
 import { C9A_SPECIALS, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
 import { C9A_PAINTERS } from '../public/js/client/render/tiles-c9a.js';
+import { liveTargets } from '../public/js/shared/data/quest-targets.js';
 import { isPart4Map, battleBgm } from '../public/js/client/audio-scene.js';
 import { C14A_TRACKS as AUDIO_C14A } from '../public/js/client/audio-c14a.js';
 import { C13A_TRACKS as AUDIO_C13A } from '../public/js/client/audio-c13a.js';
@@ -151,7 +152,8 @@ test('名前の 約束: マップ・決まった 戦い・出現表・曲・宝�
   const sprites = new Set(C14A_MAP_IDS.flatMap((id) => MAPS[id].npcs.map((n) => n.sprite)).concat(GIFT_NPCS14A.map((r) => r[3]), ['c14a_owan_warau', 'c14a_owan_odoroku', 'c14a_owan_face_warau', 'c14a_owan_face_sabishii', 'c14a_owan_face_odoroku']));
   const generic = new Set(['onsen_granny', 'boy', 'woman', 'oldman']);
   for (const s of sprites) if (!s.startsWith('mon:')) assert.ok(generic.has(s) || C9A_SPECIALS.includes(s) || C9A_NPC_LOOKS[s], `絵: ${s}`);
-  assert.equal(MAPS[C14A_MAP.town].npcById.c14a_owan.deco, true, '足もとに 影を かかない');
+  const ow = MAPS[C14A_MAP.town].npcById.c14a_owan;
+  assert.ok(ow.noShadow === true && !ow.deco, '足もとに 影を かかない（話せる ように、deco には しない）');
   // 字の きまり・せりふ（1行 32字・2行 まで。ファイルの 中の せりふを 全部 見る）
   for (const f of FILES) {
     assert.ok(gameFiles().some((x) => x.endsWith(f)), `kanji-check が 見る: ${f}`);
@@ -237,7 +239,16 @@ test('目標: 開くと「空っぽの谷へ（続きは…）」が なおる�
     const t = last([...UPTO(C13D_ACT0), ...CH2, C14A.start, ...got]);
     assert.equal(t, giftsObjective(hasOf(got)), String(got));
     const tg = T14.targets[t];
-    assert.equal(tg.filter((s) => !(s.unless && got.includes(s.unless))).length, 4 - got.length, '行き先は のこりの 国だけ');
+    const live = (extra = []) => liveTargets({ flags: flagsOf(C14A.start, ...got, ...extra) }, tg);
+    assert.equal(live().length, 4 - got.length, '行き先は のこりの 国だけ');
+    // 頼まれた あと: まだ 会って いない 人（調べて いない 所）だけ → 3つ そろったら たのんだ 人
+    for (const [k, pre] of [['water', 'w'], ['bread', 'b'], ['lamp', 'l']]) if (!got.includes(C14A_GIFT[k])) {
+      const [q0, q1, q2, q3] = C14A_ASK[k], ids = (f) => live(f).map((p) => p.npc);
+      assert.ok(ids([]).includes(GIFT_GIVER[k]) && !ids([]).includes(`c14a_${pre}1`), k);
+      assert.ok([1, 2, 3].every((i) => ids([q0]).includes(`c14a_${pre}${i}`)) && !ids([q0]).includes(GIFT_GIVER[k]), `${k} 頼まれた`);
+      assert.ok(!ids([q0, q2]).includes(`c14a_${pre}2`) && ids([q0, q2]).includes(`c14a_${pre}3`), `${k} 1人 会った`);
+      assert.ok(ids([q0, q1, q2, q3]).includes(GIFT_GIVER[k]) && !ids([q0, q1, q2, q3]).some((n) => new RegExp(`^c14a_${pre}[123]$`).test(n)), `${k} そろった`);
+    }
   }
   // 第2章の とちゅうの 人は かわらない
   assert.ok(!C14A_OBJ_ALL.includes(last([...UPTO(C13D_ACT0), ...CH2.slice(0, -1)])));
@@ -322,6 +333,47 @@ test('開いた あとの 目標: 前の 章の とちゅうの 人は かわら
   await tickN(world, 3);
   await relogin(world, A);
   assert.equal(A.c.objective, C14A_OBJ.child, '先に 進んだ 人の 目標も そのまま');
+});
+
+// ───── 5の3（画面の がわ。サーバーに 直に 送る テストでは 気づけない 所。第145回）─────
+test('話せる: 村の 人・おみやげの 人は、画面で 話す 相手に 選ばれる（影だけ 消す noShadow）・どの マップにも「かざりなのに、ほかに 話す 所が ない」人は いない', async () => {
+  const { Field } = await import('../public/js/client/field.js');
+  const talks = (map, id) => {
+    const n = map.npcById[id], f = Object.assign(Object.create(Field.prototype), { map, npcState: new Map(map.npcs.map((k) => [k.id, { x: k.x, y: k.y }])) });
+    f.npcVisible = (k) => k.id === id;
+    return f.npcNear(n.x, n.y - 0.2)?.id === id;
+  };
+  for (const id of C14A_MAP_IDS) for (const n of MAPS[id].npcs) assert.ok(talks(MAPS[id], n.id), `${id} ${n.id}`);
+  for (const r of GIFT_NPCS14A) assert.ok(talks(MAPS[r[0]], r[1]), r[1]);
+  const live = new Set(Object.values(MAPS).flatMap((m) => [...m.npcs.filter((n) => !n.deco), ...(m.actions || []), ...(m.triggers || [])].map((e) => e.script)));
+  for (const m of Object.values(MAPS)) for (const n of m.npcs) assert.ok(!n.deco || live.has(n.script), `${m.id} ${n.id} は 話せない`);
+  // オワンの ことば 4通り（昼・夜・中ボスの あと・ボスの あと）
+  const say = (fl, night = false) => SCRIPTS.c14a_owan(ctx(flagsOf(...fl), { night })).map((q) => q[2]).join('');
+  const four = [say([C14A.child]), say([C14A.child], true), say([C14A.child, C14A.rat]), say([C14A.child, C14A.rat, C14A.piper])];
+  assert.ok(new Set(four).size === 4 && four.every((t) => t.length > 9));
+});
+
+// ───── 5の4 ─────
+test('場面の 役者: 4人の 王は 陸に 立つ・行列の ネズミと ころがる 食べ物は 絵が あり、道を 通り、のこらない・席', () => {
+  const lake = MAPS[C14A_LAKE], all = (q, out = []) => { for (const e of q) if (Array.isArray(e)) out.push(e); return out; };
+  const st = all(SCRIPTS.c14a_start_event(ctx(flagsOf(C14A_NEED))));
+  const kings = st.filter((q) => q[0] === 'actor' && q[1].startsWith('k0_'));
+  assert.equal(kings.length, 4);
+  for (const [, id, o] of kings) assert.ok(!isBlocked(lake, Math.floor(o.x), Math.floor(o.y), () => false), `${id} ${o.x},${o.y} は 陸`);
+  for (const [ev, fl, map, re, n] of [['c14a_rat_event', [C14A.child], C14A_MAP.store2, /^mz/, 5], ['c14a_piper_event', [C14A.child, C14A.rat], C14A_MAP.store3, /^rl/, 10]]) {
+    const q = all(SCRIPTS[ev](ctx(flagsOf(...fl)))), m = MAPS[map], on = new Set();
+    for (const e of q) {
+      if (!re.test(e[1])) { if (e[0] === 'battle') assert.equal(on.size, 0, '戦いの 前に かたづける'); continue; }
+      if (e[0] === 'actor') { on.add(e[1]); assert.ok(C9A_SPECIALS.includes(e[2].sprite), e[2].sprite); }
+      if (e[0] === 'remove') on.delete(e[1]);
+      if (e[0] === 'move') { assert.ok(on.has(e[1])); for (const [x, y] of e[2]) assert.ok(!isBlocked(m, Math.floor(x), Math.floor(y), () => true), `${e[1]} ${x},${y}`); }
+    }
+    assert.equal(on.size, 0, 'のこらない');
+    assert.equal(new Set(q.filter((e) => e[0] === 'actor' && re.test(e[1])).map((e) => e[1])).size, n);
+  }
+  const feast = all(SCRIPTS.c14a_feast_event(ctx(flagsOf(C14A.piper))));
+  const seats = feast.filter((e) => e[0] === 'followSeats');
+  assert.ok(seats[0][1].length >= 5 && seats.at(-1).length === 1, '仲間も 席に つく・さいごに もどす');
 });
 
 // ───── 6 ─────

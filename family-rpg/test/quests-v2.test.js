@@ -441,7 +441,7 @@ test('A6 お皿の持ち主探し（第140回 A班）: 谷の村に 入ると �
 });
 
 test('A7 飛んだお弁当（小学校の先生）・A8 消える幻灯会（設備屋）: 向こうから 来る・系統が いない 時も 話は 聞ける・まちがえても やり直せる・負けても やり直せる', async () => {
-  const F = ['c13_act4', 'c14a_start'];
+  const F = ['c13_act4', 'c14a_start', 'c14a_open', 'c14a_seen', 'c14a_child']; // 設備屋の 依頼は 谷の 村の 子に 会った あと（第145回）
   for (const [seed, id, root, spots, place14, wrong, right, re] of [
     [232, 'a7', 'elem_teacher', ['qv_a7_box3', 'qv_a7_box1', 'qv_a7_box2'], 'c13c_town', [1, 1], 0, /一番、ごうかだ/],
     [233, 'a8', 'setsubiya', ['qv_a8_spot3', 'qv_a8_spot2', 'qv_a8_spot1'], 'c13b_town', [0, 1], 0, /こわれていたんじゃ、なかった/],

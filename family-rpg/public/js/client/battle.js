@@ -1,4 +1,5 @@
 // たたかいの がめん（むかしの RPG ふう 1がめん）
+import { c14aFront } from './battle-c14a.js';
 import { el, esc, ListMenu, toast } from './ui/dom.js';
 import { favApply, favFullText } from '../shared/favorites.js';
 // 第120回 R10: ★お気に入りは 呪文・技の 2つの まとまり・戦いの 中の 並び替え（battle-fav.js）
@@ -2659,6 +2660,7 @@ export class BattleScene {
     }
     this.skyBg?.drawFront(x, skyDt);
     this.fx.draw(x);
+    c14aFront(this, x); // 第145回: 曲の 札は 技の 絵より 手前
     x.setTransform(1, 0, 0, 1, 0, 0);
   }
 

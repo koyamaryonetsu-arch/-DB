@@ -55,7 +55,8 @@ export const c14aTitleSteps = () => [['chapter', C14A_TITLE.chapter, C14A_TITLE.
 export const C14A_OBJ = {
   go: C14A_GO_OBJ,
   gifts: '湖の南の岸の、四つの台に、お土産を乗せよう',
-  open: '霧の谷を抜けて、向こうの村を、調べてみよう',
+  open: '霧の谷の道を、たどってみよう',
+  look: 'だれもいない村を、調べてみよう',
   child: '村の大倉で、消えていく食べ物を、追いかけよう',
   rat: '大倉の屋根裏へ。笛の音は、上からだ',
   piper: '谷の村の、長い食卓へもどろう',
@@ -63,13 +64,16 @@ export const C14A_OBJ = {
 };
 export const C14A_OBJ_ALL = [...Object.values(C14A_OBJ), ...GIFT_OBJ_ALL];
 export function objective14a(has) {
-  for (const k of ['act1', 'piper', 'rat', 'child', 'open', 'gifts']) if (has(C14A[k])) return C14A_OBJ[k];
+  for (const k of ['act1', 'piper', 'rat', 'child']) if (has(C14A[k])) return C14A_OBJ[k];
+  if (has(C14A_MARK.seen)) return C14A_OBJ.look; // 村を はじめて 見た あと（線に 入れない 小さな しるし）
+  for (const k of ['open', 'gifts']) if (has(C14A[k])) return C14A_OBJ[k];
   return has(C14A.start) ? giftsObjective(has) : C14A_OBJ.go;
 }
 const objStep = () => ['call', async (run) => { await run.runSteps([['objective', objective14a((f) => !!run.owner.char.flags?.[f])]]); }];
 
 // ───── 0 霧の 前（湖の 南の 岸）─────
-const kingsIn = (id, y = 0) => KING_KEYS.map((k, i) => ['actor', `${id}_${k}`, { sprite: C13D_KINGS[k][1], x: LAKE_POS13D.view.x - 3 + i * 2 + 0.5, y: LAKE_POS13D.view.y - 4 + y + 0.5, dir: 'down' }]);
+const KING_X = [24, 26, 29, 31]; // 南の 岸の 砂の 上（まん中の 27・28 の 北は 水。第145回）
+const kingsIn = (id) => KING_KEYS.map((k, i) => ['actor', `${id}_${k}`, { sprite: C13D_KINGS[k][1], x: KING_X[i] + 0.5, y: LAKE_POS13D.view.y - 3 + 0.5, dir: 'down' }]);
 const kingsOut = (id) => KING_KEYS.map((k) => ['remove', `${id}_${k}`]);
 function startScene(title) {
   const V = LAKE_POS13D.view;
@@ -187,6 +191,7 @@ function emptyScene() {
     ...S(NO, 'ほこりが、ない。\nだれかが、毎日、ふいているんだ。'),
     ['look'],
     ['flag', C14A_MARK.seen], ['sync'],
+    objStep(),
     ['bgm', 'resume'],
   ];
 }
@@ -318,14 +323,41 @@ const BOX_TALK = [
 const atticTalk = () => N('小さな窓だ。\n下に、長い食卓が見える。…小さな人影も。');
 
 // ───── 4 中ボス（笛に つられた 大ネズミ）─────
+// ネズミの 行列: ねむった まま、食べ物を 頭に のせて、足元を 通って いく（一番 うしろの 小さいのだけ、立ち止まる）
+const PARADE = ['apple', 'carrot', 'bread', 'fish', 'cheese'];
+const PARADE_Y = 11.7;
+const mouseIn = () => PARADE.map((k, i) => ['actor', `mz${i}`, { sprite: `c14ax_mz_${k}`, x: 10.6 - i * 1.2, y: PARADE_Y, dir: 'right' }]);
+const mouseGo = () => {
+  const out = [], T0 = STORE_POS14A[1].scene.x + 0.5; // 足元
+  PARADE.forEach((k, i) => {
+    const last = i === PARADE.length - 1;
+    out.push(['move', `mz${i}`, last ? [[T0 + 0.6, PARADE_Y]] : [[26.4, PARADE_Y], [26.4, 3.4]], { speed: 3.4, nowait: true }]);
+  });
+  return out;
+};
 function ratScene(first) {
   const B = STORE_POS14A[1].boss;
   return [
     ['bgm', null],
     ['look', B.x - 1, B.y],
     ...(first ? [
+      ['look', STORE_POS14A[1].scene.x + 0.5, B.y + 0.5],
+      ...mouseIn(),
+      ...mouseGo(),
+      ['wait', 900],
       ...N('ちゅう。ちゅう。ちゅうちゅう。\nネズミの行列が、足元を通っていく。'),
       ...N('みんな、前を向いて、同じ足で。\n…ねむったまま、歩いている。'),
+      // 一番 うしろの 小さいの
+      ['move', 'mz4', [[STORE_POS14A[1].scene.x + 1.1, PARADE_Y]], { speed: 3.4 }],
+      ['face', 'mz4', 'down'],
+      ['wait', 600],
+      ...N('一番後ろの、小さいのが、立ち止まった。'),
+      ...S('子ネズミ', '…むにゃ。どうぞ。'),
+      ...N('寝言だった。'),
+      ['move', 'mz4', [[26.4, PARADE_Y], [26.4, 3.4]], { speed: 6, nowait: true }],
+      ['wait', 900],
+      ['look', B.x - 1, B.y],
+      ...PARADE.map((_, i) => ['remove', `mz${i}`]),
       ...S('？？？', 'おう、どこの、どいつだ。\nここは、おれさまの、なわばりでい！'),
       ...S(NO, '食べ物を、どこへ運んでいる？'),
       ...S(GB, '運んでる？　ちがわあ。\n足が、勝手に、歩くんでい！'),
@@ -355,14 +387,30 @@ function ratScene(first) {
 }
 
 // ───── 5 笛ふき（屋根うら）─────
+// 笛に ついて いく 食べ物（かぼちゃ 3つ・いも 7つ）。ころがって 出て きて、笛ふきの うしろで 列に なる
+const ROLL = ['pumpkin', 'pumpkin', 'pumpkin', ...Array(7).fill('potato')].map((k, i) => ({ id: `rl${i}`, k, to: [8.6 + i * 1.05 + (i > 2 ? 0.2 : 0), 5.4 + (i % 2) * 0.25] }));
+const rollAt = (list = ROLL) => list.map((r) => ['actor', r.id, { sprite: `c14ax_${r.k}_roll`, x: r.to[0], y: r.to[1], dir: 'left' }]);
+const rollOut = () => ROLL.map((r) => ['remove', r.id]);
+const rollIn = () => ROLL.flatMap((r, i) => [
+  ['actor', r.id, { sprite: `c14ax_${r.k}_roll`, x: Math.min(26, 21.5 + i * 1.15), y: 6.9 + Math.max(0, i - 4) * 0.9, dir: 'left' }],
+  ['move', r.id, [...(i > 4 ? [[26, 6.9]] : []), [6.4, 6.9], [6, 6.2], [6.4, 5.5], r.to], { speed: 5.2, keepDir: true, nowait: true }],
+]);
+// 笛が 変わると、向きを 変えて 階段の 方へ 帰って いく（うしろの 物から）
+const rollHome = () => [...ROLL].reverse().map((r, i) => ['move', r.id, [[r.to[0] - 0.5, 6.8], [6 - i * 0.2, 7], [2 + (i % 5) * 0.8, 10.8 - Math.floor(i / 5) * 0.7]], { speed: 4.4, keepDir: true, nowait: true }]);
 function piperScene(first) {
   const B = STORE_POS14A[2].boss;
   return [
     ['bgm', null],
+    ['night', true],
     ['look', B.x + 0.5, B.y + 2],
     ...(first ? [
+      ...N('いつのまにか、日が暮れていた。'),
       ...N('月明かりの窓の前で、\nだれかが、笛をふいている。'),
+      ...rollIn(),
+      ['sfx', 'step'],
+      ['wait', 1100],
       ...N('その後ろを、かぼちゃが三つ。いもが七つ。\nころころ、ころころと、ついていく。'),
+      ['wait', 500],
       ...S(SP, '…ほんとに、歩いてる。'),
       ...S(FF, 'しっ。今、いいところなんだ。'),
       ...S(NO, '食べ物を、返してもらおう。'),
@@ -375,19 +423,22 @@ function piperScene(first) {
       ...S(FF, '利息だよ。'),
       ...S(FF, 'さあ、おどっておくれ。\n足が、すりへるまで！'),
     ] : [
+      ...rollAt(),
       ...S(FF, 'まだ、足が残っていたのか。\nでは、もう一曲！'),
     ]),
     ['bgm', C14A_TRACKS.piper],
     ...showMon(C14A_BOSS_MON.piper),
+    ...rollOut(),
     ['battle', C14A_BATTLE.piper],
     ['showMon', null],
     ['bgm', null],
+    ...rollAt(),
     ...S(FF, '…きみたち、耳がいいね。\n一曲も、聞きのがさなかった。'),
     ...S(SP, `ねえ。あなたが持っていったの、\n${OW}が、とっておいた分だよ。`),
     ...S(FF, '…だれだって？'),
     ...S(SP, '毎日、お皿をあらってる子。\n今日、だれか来るかもしれないから、って。'),
     ...N('笛吹きは、しばらく、だまっていた。'),
-    ...S(FF, 'この谷に…まだ、だれか、いたのか。'),
+    ...S(FF, '窓の下の、小さな明かり…。\nあれは、霧の見まちがいだと、思っていたよ。'),
     ...S(NO, 'それから、これを。\nとびらの前の台で、見つけた。'),
     ...N('ふた付きの、古いおわん。\n笛吹きは、ふたの字を、指でなぞった。'),
     ...N('「笛の人の分。必ず、残しておくこと」'),
@@ -400,10 +451,13 @@ function piperScene(first) {
     ['bgm', C14A_TRACKS.flute],
     ['wait', 1600],
     ...N('水が流れるような音。麦がゆれるような音。\n明かりがともるような音。風が渡る音。'),
+    ...rollHome(),
     ...N('かぼちゃが、くるりと、向きを変えた。\nころころ、ころころ。'),
     ...N('いもも、りんごも、チーズも。\nみんな、大倉へ、帰っていく。'),
     ['fade', 'out'],
+    ...rollOut(),
     ['teleport', TOWN, TP.feastSpot.x + 0.5, TP.feastSpot.y + 0.5, 'up'],
+    ['followSeats', FAMILY_SEATS],
     ['night', true],
     ['hideNpc', 'c14a_owan'],
     ...seated('sabishii'),
@@ -426,6 +480,9 @@ function piperScene(first) {
 // 夜の 食卓の、子の 席（役者。足もとの 影は かかない）
 const seated = (mood = '') => [['actor', 'ow2', { sprite: `${C14A_ART.child}${mood ? `_${mood}` : ''}`, x: TP.seat.x + 0.5, y: TP.seat.y + 0.6, dir: 'down', shadow: false }]];
 
+// ついて くる 仲間の 席（食卓の 南がわ。1人で 遊んで いる 時も、みんなで 囲む。まん中は 家族）
+const FAMILY_SEATS = [[18.5, 21.5, 'up'], [24.5, 21.5, 'up'], [17.2, 21.5, 'up'], [25.8, 21.5, 'up'], [16, 21.5, 'up'], [27, 21.5, 'up']];
+
 // ───── 6 夜の 食卓（とちゅうで 切れても、食卓の 前の マスで つづきから）─────
 function feastSteps() {
   const C = TP.seat, B = TP.big;
@@ -434,6 +491,7 @@ function feastSteps() {
   return [
     ['fade', 'out'],
     ['teleport', TOWN, TP.feastSpot.x + 0.5, TP.feastSpot.y + 0.5, 'up'], // とちゅうで 切れて、つづきから の 時も 席へ
+    ['followSeats', FAMILY_SEATS],
     ['night', true],
     ...['c14a_musa', 'c14a_koji', 'qv_a6_host', 'c14a_ratman', 'c14a_owan'].map((id) => ['hideNpc', id]),
     ...seated(),
@@ -504,6 +562,7 @@ function feastSteps() {
     ['chapter', C14A_TITLE.end, 'クリア！'],
     ['night', false],
     ...['c14a_musa', 'c14a_koji', 'qv_a6_host', 'c14a_ratman', 'c14a_owan'].map((id) => ['hideNpc', id, false]),
+    ['followSeats'],
     ['objective', C14A_OBJ.act1],
     ['bgm', 'resume'],
   ];
@@ -640,7 +699,7 @@ function capitalKing(open, old) {
     if (!open || !x.flag(C14A_NEED)) return old ? old(x) : [];
     if (!x.flag(C14A.start)) return S(KW, '谷の霧が、動いたそうじゃ！\n湖の南の岸へ、急ごう。わしも、すぐに行く。');
     if (x.flag(C14A.act1)) return S(KW, '五十年前の、わけあう日…。\nわしも、その言葉、どこかで聞いたはずじゃ。');
-    if (x.flag(C14A.open)) return S(KW, '霧の向こうに、村があったとな！\n…なぜ、だれも、覚えておらんのじゃ。');
+    if (x.flag(C14A.open)) return S(KW, '霧の向こうに、村があったとな！\n…年寄りたちは、なぜ、だまっておったのじゃ。');
     return S(KW, 'みなもとの水は、山の上の湖じゃ。\n水くみ番のイズミに、会ってくれ。');
   };
 }
@@ -717,7 +776,8 @@ export const CH14A_OBJECTIVE_TARGETS = {
   [C14A_OBJ.go]: [at(C14A_LAKE, V)],
   ...GIFT_TARGETS,
   [C14A_OBJ.gifts]: [at(C14A_LAKE, V)],
-  [C14A_OBJ.open]: [at(C14A_LAKE, LAKE_POS14A.out[0]), at(C14A_MAP.road, ROAD_POS14A.south[0]), at(TOWN, TP.wet)],
+  [C14A_OBJ.open]: [at(C14A_LAKE, LAKE_POS14A.out[0]), at(C14A_MAP.road, ROAD_POS14A.south[0]), at(TOWN, { x: TP.first.x + 2, y: TP.first.y })],
+  [C14A_OBJ.look]: [at(C14A_LAKE, LAKE_POS14A.out[0]), at(C14A_MAP.road, ROAD_POS14A.south[0]), at(TOWN, TP.wet)],
   [C14A_OBJ.child]: [at(C14A_LAKE, LAKE_POS14A.out[0]), at(C14A_MAP.road, ROAD_POS14A.south[0]), at(TOWN, TP.storeDoor[0]), ...keyAt(M1, ST1, 0), at(M1, ST1.up[0]), ...keyAt(M2, ST2, 1), at(M2, { x: ST2.scene.x, y: 10 })],
   [C14A_OBJ.rat]: [at(C14A_LAKE, LAKE_POS14A.out[0]), at(C14A_MAP.road, ROAD_POS14A.south[0]), at(TOWN, TP.storeDoor[0]), at(M1, ST1.up[0]), at(M2, ST2.up[0]), ...keyAt(M3, ST3, 2), at(M3, { x: ST3.boss.x, y: ST3.scene.y })],
   [C14A_OBJ.piper]: [at(C14A_LAKE, LAKE_POS14A.out[0]), at(C14A_MAP.road, ROAD_POS14A.south[0]), at(TOWN, { x: TP.feast.x + 2, y: TP.feast.y })],
@@ -732,7 +792,9 @@ export const CH14A_OBJECTIVE_TALK = {
   ...GIFT_TALK,
   [C14A_OBJ.gifts]: T4('お土産が、そろった。湖の南の岸の、石の台へ。', '四つ、そろったぜ！　台に乗せに行こう！',
     '湖の南の岸に、四つの台がありましたね。', 'おみやげ、ぜんぶ、そろった！'),
-  [C14A_OBJ.open]: T4('お皿の中に、一枚、ぬれているのがある気がする。', 'だれもいない村か…。な、何が出ても平気だぜ！',
+  [C14A_OBJ.open]: T4('霧の中に、道しるべがある。たどってみよう。', '白くて、何にも見えねえ…。はぐれるなよ！',
+    '古い石の道が、続いています。ゆっくり、行きましょう。', 'もくもく！　さわっても、つかめないよ！'),
+  [C14A_OBJ.look]: T4('お皿の中に、一枚、ぬれているのがある気がする。', 'だれもいない村か…。な、何が出ても平気だぜ！',
     '家の中も、見せてもらいましょう。戸は、開いているようです。', 'おさら、いっぱい！　だれの、おさら？'),
   [C14A_OBJ.child]: T4('大倉のとびらは、台に物を乗せると、開くようだ。', '歩くかぼちゃ、つかまえてやるぜ！',
     '台の字を、読んでみましょう。だれの分か、書いてあります。', 'かぼちゃ、ころころ、みたい！'),
@@ -748,7 +810,9 @@ export const CH14A_OBJECTIVE_TALK = {
 export const CH14A_PROGRESS = [
   [C14A_NEED, C14A_OBJ.go],
   ...GIFT_PROGRESS,
-  ...['gifts', 'open', 'child', 'rat', 'piper', 'act1'].map((k) => [C14A[k], C14A_OBJ[k]]),
+  ...['gifts', 'open'].map((k) => [C14A[k], C14A_OBJ[k]]),
+  [C14A_MARK.seen, C14A_OBJ.look],
+  ...['child', 'rat', 'piper', 'act1'].map((k) => [C14A[k], C14A_OBJ[k]]),
 ];
 
 // ───── story-c14.js の applyCh14 から: だいほんを まぜる ─────

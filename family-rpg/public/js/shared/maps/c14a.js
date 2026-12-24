@@ -14,7 +14,7 @@ import { swapMedalId } from '../data/chest-swap.js';
 import { SEA_PLACES } from './ch2.js';
 import { SHOPS } from '../data/shops.js';
 import { C14A_SHOP_ADD, C14A_SHOP_TOOLS } from '../data/items-c14a.js';
-import { LAKE_POS13D } from './c13d-rows.js';
+import { LAKE_POS13D, VALLEY_BLOCK13D } from './c13d-rows.js';
 import { C13D_GANG_NAMES, C13D_GANG_ART } from './c13d-names.js';
 import { C14A, C14A_NEED, C14A_GIFT, C14A_TRACKS, C14A_TABLE, C14A_SHOP_OPEN } from './c14a-flags.js';
 import {
@@ -175,7 +175,7 @@ function buildTown() {
   for (const h of Object.values(H)) act(m, h.x + 2, h.y + 5, 'c14a_x_door');
   // 人（ひとりの 子に 会うまでは、だれも いない）
   const owan = npc('c14a_owan', C14A_CHILD, [P.child.x, P.child.y], C14A_ART.child, 'c14a_owan', { dir: 'down', show: CHILD_HERE });
-  owan.deco = true; // 足もとの 影を かかない（client/field.js）
+  owan.noShadow = true; // 足もとの 影を かかない（client/field.js。deco に すると 話せなく なる）
   m.npcs.push(owan);
   m.npcs.push(npc('c14a_apronseat', 'たたんだエプロン', [P.seat.x, P.seat.y], 'c14ax_apron', 'c14a_apronseat', { dir: 'down', show: AFTER }));
   m.npcs.push(npc('c14a_ratman', C14A_RAT, [P.rat.x, P.rat.y], C14A_ART.rat, 'c14a_ratman', { dir: 'left', show: { all: [C14A.rat] } }));
@@ -225,6 +225,7 @@ function buildStore(n) {
     trig(m, 'c14a_rat_event', P.scene, { all: [C14A.child], not: [C14A.rat] });
   }
   if (n === 3) {
+    m.nightGlow = [[13, 1], [14, 1], [6, 1], [21, 1]].map(([x, y]) => ({ x, y, r: 1.3, col: [190, 214, 255] })); // 月明かり（場面 5 は 夜）
     m.npcs.push(npc('c14a_piper_npc', C14A_PIPER_FULL, [P.boss.x + 0.5, P.boss.y], C14A_ART.piper, 'c14a_piper_event', { big: true, show: { all: [C14A.rat], not: [C14A.piper] } }));
     trig(m, 'c14a_piper_event', P.scene, { all: [C14A.rat], not: [C14A.piper] });
   }
@@ -251,6 +252,11 @@ function attachLake(maps) {
   for (const p of L.path) m.gates.push({ x: p.x, y: p.y, open: T.DIRT, flag: C14A.open });
   // 晴れた 道の 上の「白い霧が…」は しらべられなく なる
   for (const a of m.actions) if (a.script === 'c13d_mist' && L.path.some((p) => p.x === a.x && p.y === a.y)) a.show = { not: [C14A.open] };
+  // 南の 岸の 霧（山の きれめから、谷の 方まで。晴れると 山の きれめが 道に なる）
+  const more = [];
+  for (let x = 24; x <= 31; x++) for (const y of [42, 43]) more.push({ x, y });
+  for (let x = VALLEY_BLOCK13D.x0; x <= VALLEY_BLOCK13D.x1; x++) for (let y = VALLEY_BLOCK13D.y0; y <= VALLEY_BLOCK13D.y1; y++) more.push({ x, y }); // 山の 向こうの 谷は 霧の 海
+  m.fogSea = { tiles: [T.C13D_MIST], more, hole: { flag: C14A.open, cells: [...L.path, ...[27, 28].map((x) => ({ x, y: 44 }))] }, inside: true };
   for (const p of L.out) warp(m, p, C14A_MAP.road, { x: ROAD_POS14A.arrive.x + (p.x - L.out[0].x), y: ROAD_POS14A.arrive.y }, 'down', { all: [C14A.open] });
   const R = { x: V.x - 2, y: V.y - 2, w: 6, h: 3 };
   trig(m, 'c14a_start_event', R, { all: [C14A_NEED], not: [C14A.start] });

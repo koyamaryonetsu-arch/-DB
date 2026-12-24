@@ -175,17 +175,26 @@ export function retrySpot(id, mapId, hasFlag = () => false) {
 }
 
 // ───── ヒントの 台本 ─────
-const LEADS = [
-  'さっきの戦い、くやしかったね…。\nヒントを1つ、思いついたよ。',
-  'もう一度、よく考えてみたよ。',
-  'こうすれば、きっと勝てるよ！',
-];
+//   言う 人ごとの 口ぶり（ない 人は VOICE_BASE … トキネ・神父様 など）。leads … 1〜3回めの はじめの ひとこと・later … あとにする・again … ボスの 前
+const VOICE_BASE = {
+  leads: ['さっきの戦い、くやしかったね…。\nヒントを1つ、思いついたよ。', 'もう一度、よく考えてみたよ。', 'こうすれば、きっと勝てるよ！'],
+  later: '準備を整えてから、また行こうね。',
+  again: 'この先に、さっきの相手がいるよ。\nヒントを思い出して、がんばろう！',
+};
+export const HINT_VOICE = {
+  ノクト: {
+    leads: ['…くやしいな。だが、分かった事がある。\n聞いてくれ。', 'もう一度、よく思い返してみた。', 'いいか。これで、勝てる。'],
+    later: '準備を整えてから、また行こう。',
+    again: 'この先に、さっきの相手がいる。\nヒントを思い出せ。次は、勝てるぞ。',
+  },
+};
+const voiceOf = (who) => ({ ...VOICE_BASE, ...(Object.hasOwn(HINT_VOICE, who) ? HINT_VOICE[who] : {}) });
 
 export function bossHintSteps(h, dest) {
   const hint = bossHintAt(h.id, h.n);
   if (!hint) return [];
   const steps = [
-    ['say', h.who, LEADS[Math.min(h.n, LEADS.length) - 1]],
+    ['say', h.who, voiceOf(h.who).leads[Math.min(h.n, 3) - 1]],
     ['say', h.who, hint],
     // 第101回 R1班: パーティーの ひとこと（partyNote）
     ...(h.note ? [['say', h.who, h.note]] : []),
@@ -197,7 +206,7 @@ export function bossHintSteps(h, dest) {
   }
   steps.push(['choice', 'どうする？', ['もう一度いどむ', 'あとにする'], [
     [['call', (run) => retryNow(run, h)]],
-    [['say', h.who, '準備を整えてから、また行こうね。\n（ヒントは、冒険のしおりの「物語」でも見られるよ）']],
+    [['say', h.who, `${voiceOf(h.who).later}\n（ヒントは、冒険のしおりの「物語」でも見られる）`]],
   ]]);
   return steps;
 }
@@ -216,7 +225,7 @@ async function retryNow(run, h) {
     w.placeSession(m, dest.map, at.x, at.y, dest.dir, true);
   }
   if (others.length) w.broadcastPlayers?.();
-  await run.runSteps([['fade', 'in'], ['say', h.who, 'この先に、さっきの相手がいるよ。\nヒントを思い出して、がんばろう！'], ['sync']]);
+  await run.runSteps([['fade', 'in'], ['say', h.who, voiceOf(h.who).again], ['sync']]);
   // 第135回 F4班: 着いて すぐ まわりの 魔物に ぶつかって、せっかくの HP・MPが へらない ように（ボスは かわらない）
   for (const m of [s, ...others]) m.invuln = Math.max(m.invuln || 0, 5000);
 }

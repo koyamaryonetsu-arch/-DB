@@ -1057,7 +1057,7 @@ def(T.C13C_ROOF, 'c13c_roof', { mapColor: '#a8b4bc' }); // 塔の 上の 屋上�
 def(T.C13D_PIER, 'c13d_pier', { mapColor: '#b8905a' }); // 湖の さん橋（木の 板。歩ける）
 def(T.C13D_BOAT, 'c13d_boat', { mapColor: '#8a5a2a' }); // 小さな 船（のると 向こう岸へ。ワープ）
 def(T.C13D_TOWER_OUTER, 'c13d_tower_outer', { solid: true, mapColor: '#c8c0b0' }); // 外から 見た 四つ角の 塔
-def(T.C13D_MIST, 'c13d_mist', { solid: true, anim: true, mapColor: '#e8e8f0' }); // からっぽの 谷の 白い きり（まだ 入れない）
+def(T.C13D_MIST, 'c13d_mist', { solid: true, mapColor: '#e8e8f0' }); // からっぽの 谷の 白い きり（まだ 入れない）
 def(T.C13D_VALLEY, 'c13d_valley', { mapColor: '#9a9488' }); // からっぽの 谷の 何も ない 地面（見える だけ）
 def(T.C13D_FLOOR, 'c13d_floor', { mapColor: '#c8c0b0' }); // 四つ角の 塔の ゆか
 def(T.C13D_WALL, 'c13d_wall', { solid: true, mapColor: '#6a6a7a' }); // 塔の かべ

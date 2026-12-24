@@ -99,7 +99,7 @@ export class ScriptPlayer {
     const g = this.game;
     const [op, ...a] = st;
     switch (op) {
-      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
+      case 'actor': case 'face': case 'remove': case 'hideNpc': case 'guestHide': case 'followSeats': case 'hideMe': case 'stage': case 'night': case 'weather': case 'objective': case 'teleport': case 'clock':
         this.step(st, msg);
         return;
       case 'move':
@@ -213,6 +213,10 @@ export class ScriptPlayer {
           if (g.party) g.party.objective = a[0];
           g.refreshObjective();
         } else g.setObjective(a[0]);
+        return null;
+      // 第145回: ついて くる 仲間を 席に つける（['followSeats', [[x, y, 向き], …]]・['followSeats'] で もどす。台本の おわりにも もどる）
+      case 'followSeats':
+        g.field.followSeats = a[0] || null;
         return null;
       case 'guestHide':
         g.field.hideGuests = !!a[0];

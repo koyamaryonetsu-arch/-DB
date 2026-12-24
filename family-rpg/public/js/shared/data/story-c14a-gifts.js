@@ -46,8 +46,13 @@ export const GIFT_TALK = Object.fromEntries(GIFT_OBJ_ALL.map((t) => [t, TALK]));
 // 行き先（もう もらった 国には 出さない）
 const GIVER = { water: 'c14a_izumi', bread: 'c13a_baker', lamp: 'c14a_hota', wind: 'c13c_tfolk1' };
 export const GIFT_GIVER = GIVER;
-const TARGET = Object.fromEntries(C14A_GIFT_KEYS.map((k) => [k, { npc: GIVER[k], unless: C14A_GIFT[k] }]));
-export const GIFT_TARGETS = Object.fromEntries(LEFTS.map((L) => [leftText(L), L.map((k) => TARGET[k])]));
+// お願いを 聞いた あとは、まだ 会って いない 3人（調べて いない 3か所）→ そろったら たのんだ 人（第145回）
+const CLUE = { water: 'w', bread: 'b', lamp: 'l' };
+const targetOf = (k) => [
+  ...(CLUE[k] ? [1, 2, 3].map((i) => ({ npc: `c14a_${CLUE[k]}${i}`, need: C14A_ASK[k][0], unless: C14A_ASK[k][i] })) : []),
+  { npc: GIVER[k], unless: C14A_GIFT[k], ...(CLUE[k] ? { away: { from: C14A_ASK[k][0], until: C14A_ASK[k].slice(1) } } : {}) },
+];
+export const GIFT_TARGETS = Object.fromEntries(LEFTS.map((L) => [leftText(L), L.flatMap((k) => targetOf(k))]));
 
 // ───── もらう（4つ そろうと c14a_gifts。家族が 分かれて いても フラグは リーダー）─────
 const giftSteps = (k, objStep) => ['call', async (run) => {
@@ -200,7 +205,7 @@ const hota = (obj) => (x) => {
   if (x.flag(C14A_GIFT.lamp)) return S(HO, '夜はね、星を数えるの。\n十まで数えると、ねちゃうんだ。');
   const pro = proFor(x, 'lamp');
   const intro = x.flag(Q.lamp[0]) ? [] : [
-    ...N('小さな子が、昼間から、\nランプを、だきしめている。'),
+    ...N(`小さな子が、${x.night ? '道のすみで' : '昼間から'}、\nランプを、だきしめている。`),
     ...S(HO, 'このランプは、だめ。\nこれがないと、ねむれないの。'),
     ...S(HO, 'だって、暗い所に、いるんだもん。\n…「何か」が。'),
     ...take(Q.lamp[0]),
