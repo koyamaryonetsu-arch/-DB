@@ -6,7 +6,7 @@ import { MONS, fineOf } from './render/mon-fine-cache.js';
 import { F } from './render/mon-fine.js';
 import { heroCanvas } from './render/hero.js';
 import { equipKey } from './render/chars.js';
-import { monsterCanvas } from './render/monsters.js';
+import { MONSTER_ART, monsterCanvas } from './render/monsters.js';
 import { makeCanvas } from './render/pixel.js';
 import { NOTE_COLORS } from '../shared/battle-c10d.js';
 import { battleArt } from './battle-gaia.js';
@@ -14,23 +14,25 @@ import { battleArt } from './battle-gaia.js';
 const GIGA_K = 1.8; // battle-c8c.js と おなじ
 const state14b = (c) => (c.shake14 ? 'shake' : c.cover14 ? 'sara' : c.tool14 || (c.egg14 === 1 ? 'crack' : ''));
 const state14d = (c) => (c.small14d ? 'small' : c.calm14d ? 'calm' : c.grow14d ? `grow${Math.min(2, c.grow14d)}` : '');
-// いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null
-export function monState(c) {
-  if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return fineOf(sp) ? { sp, k: 1 } : null; }
-  if (c.mad12b && c.alive) { const sp = `${c.species}_mad`; return fineOf(sp) ? { sp, k: 1 } : null; }
+// いまの ようすの 絵の 名前と 大きさ。ふだんの 絵なら null。has … その 名前の 絵が あるか（ふつうは こまかい 絵。formOf は これまでの 絵）
+export function monState(c, has = fineOf) {
+  if (c.veil10?.length && c.c10Kind === 'gate') { const sp = `${c.species}~${NOTE_COLORS[c.veil10[0]]?.id}`; return has(sp) ? { sp, k: 1 } : null; }
+  if (c.mad12b && c.alive) { const sp = `${c.species}_mad`; return has(sp) ? { sp, k: 1 } : null; }
   // 第4部 第3章 第1幕: 笛吹きフエフキンの 曲ごとの 構え「c14a_piper~march」・〜lull・〜dance
-  if (c.song14 && c.alive) { const sp = `${c.species}~${c.song14}`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (c.song14 && c.alive) { const sp = `${c.species}~${c.song14}`; return has(sp) ? { sp, k: 1 } : null; }
   // 第4部 第3章 第2幕: 大ガチョウの おしり「c14b_goose~shake」・ガリガンの 手の 物「c14b_giant~nabe」・〜saji・〜mame・大皿「〜sara」・かえりそうな 卵「c14b_egg~crack」
   const s14 = c.alive && state14b(c);
-  if (s14) { const sp = `${c.species}~${s14}`; if (fineOf(sp)) return { sp, k: 1 }; }
+  if (s14) { const sp = `${c.species}~${s14}`; if (has(sp)) return { sp, k: 1 }; }
   // 第4部 第3章 第3幕: ほしがりの 弱った すがた「c14c_hw~weak」など（わくは ふだんと 同じ）
-  if (c.down14c) { const sp = `${c.species}~weak`; return fineOf(sp) ? { sp, k: 1 } : null; }
+  if (c.down14c) { const sp = `${c.species}~weak`; return has(sp) ? { sp, k: 1 } : null; }
   // 第4部 第3章 第4幕: 大きなほしがり「c14d_big~grow1」・〜grow2・静まる「〜calm」・小さく なる「〜small」（わくは 同じ）
   const s14d = c.phase14d && state14d(c);
-  if (s14d) { const sp = `${c.species}~${s14d}`; return fineOf(sp) ? { sp, k: 1 } : null; }
-  if (c.giga && fineOf(c.species)) return { sp: c.species, k: GIGA_K };
+  if (s14d) { const sp = `${c.species}~${s14d}`; return has(sp) ? { sp, k: 1 } : null; }
+  if (c.giga && has(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }
+// 第156回: こまかい 絵を 出さない・とちゅうで やめた 機械でも 出す「かわった 姿」の 名前（これまでの 絵が ある 物だけ）。ふだんの 姿・絵が ない 時は ''
+export const formOf = (c) => { const sp = monState(c, (n) => Object.hasOwn(MONSTER_ART, n))?.sp; return sp && sp !== battleArt(c.species) ? sp : ''; };
 // 先に たのむ 絵の 名前。人の 絵に なる 敵（鏡のうつし身）は なし
 export const monNames = (list) => list.filter((c) => !c.mirror && !(c.person && c.look)).map((c) => monState(c)?.sp || battleArt(c.species));
 const NEXT_14B = { goose: ['c14b_goose~shake', 'c14b_egg', 'c14b_egg~crack', 'c14b_gosling'], giant: ['nabe', 'saji', 'mame', 'sara'].map((k) => `c14b_giant~${k}`) };

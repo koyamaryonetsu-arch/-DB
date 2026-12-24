@@ -156,7 +156,7 @@ import { templeSprite, templeDraw, templeStart, TEMPLE_SFX } from './battle-temp
 import { towerDraw, TOWER_SFX } from './battle-ch5.js';
 // 第5章 Step 4 の ガイアイーター（部位の え・音。battle-gaia.js）
 import { battleArt, GAIA_SFX } from './battle-gaia.js';
-import { monState, monNames, monNext } from './battle-mon-state.js';
+import { formOf, monState, monNames, monNext } from './battle-mon-state.js';
 // 第5章 Step 5 の ノクトの影（まねた 人の 影を かさねた え。battle-nocto.js）
 import { noctoSprite, NOCTO_SFX } from './battle-nocto.js';
 // 第5章 Step 6・7 の ノクト（1回目）と 大地の神殿の 魔物（音・コマンド「手をのばす」。battle-earth.js）
@@ -2436,6 +2436,15 @@ export class BattleScene {
 
   // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
   oldSprite(c, frame) {
+    // 第156回: こまかい 絵を 出さない 機械でも、かわった 姿（曲の 構え・持って いる 物・大きく なった など）の 絵を 出す。かけない 時は 下の ふだんの 絵
+    const form = this.monOn ? '' : formOf(c);
+    if (form && !this.badForm?.has(form)) {
+      try {
+        if (monsterDrawn(form, frame)) return monsterCanvas(form, frame);
+        if (!this.drewOld) { const img = monsterCanvas(form, frame); this.drewOld = true; return img; }
+        if (monsterDrawn(form, 1 - frame)) return monsterCanvas(form, 1 - frame);
+      } catch { (this.badForm ||= new Set()).add(form); }
+    }
     const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : battleArt(c.species); // 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
     // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
     if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
@@ -2462,7 +2471,10 @@ export class BattleScene {
       if (own) return { c, img: own, iw: own.width / (own.res || 1), ih: own.height / (own.res || 1), over: null };
       const sp = battleArt(c.species), [iw, ih] = monsterBox(sp);
       // こまかい 絵: ならべかたは これまでの わくの まま、絵だけ さしかえる（over … わくの 外へ はみ出す 分）
-      const fine = this.monAll || (this.monOn && !c.oldPic) ? MONS.battle(sp, monFrameAt(c, this.time)) : null;
+      // 第156回: とちゅうで こまかい 絵を やめた 機械（monAll の まま）でも、かわった 姿を 出す。まだの 間は ふだんの 姿・かけなかった 時は これまでの 絵の 姿
+      const form = this.monAll && !this.monOn ? formOf(c) : '', f2 = form && MONS.has(form) ? MONS.battle(form, monFrameAt(c, this.time)) : null;
+      if (f2) return { c, img: f2, iw, ih, over: MONS.over(form) };
+      const fine = !(form && MONS.ready(form)) && (this.monAll || (this.monOn && !c.oldPic)) ? MONS.battle(sp, monFrameAt(c, this.time)) : null;
       if (fine) return { c, img: fine, iw, ih, over: MONS.over(sp) };
       const img = this.oldSprite(c, frame0);
       if (img) c.oldPic = true;
