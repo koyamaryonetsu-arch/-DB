@@ -33,3 +33,10 @@ test('立つ 物は ぜんぶ 部品の 絵が あり、つかわない 部品�
 test('戦いの 背景: 2つの 山と、6つの 場所の 名前', () => {
   for (const k of ['c16b_volcano', 'c16c_icecave', 'c16b_foot', 'c16b_river', 'c16b_hall', 'c16c_slope', 'c16c_cave', 'c16c_hall']) assert.ok(C16BC_DECOS.has(C16BC_BG[k]?.deco), k);
 });
+test('すべる 所は SLIDE だけ・手に もつ 物と 石の 絵', async () => {
+  const { paintC16bcItem } = await import('../public/js/client/render/c16bc-item-art.js');
+  assert.ok(TILES[T.C16C_SLIDE].slide); assert.ok(!TILES[T.C16C_ROUGH].slide);
+  for (const k of ['c16x_ice', 'c16x_ember']) for (const f of [0, 1]) assert.ok(paintC16bcItem(k, f).done.w > 0);
+  for (const n of [1, 2, 3]) assert.equal(paintC16bcItem(`c16x_stone${n}`).p.w, 16);
+  assert.equal(paintC16bcItem('c16x_breath'), null);
+});

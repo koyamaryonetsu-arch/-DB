@@ -1467,7 +1467,7 @@ def(T.C16B_ROOT, 'c16b_root', { solid: true, talkThrough: true, mapColor: '#7c34
 def(T.C16B_ROOT_ON, 'c16b_root_on', { mapColor: '#ffb04c' }); // 火の 根の 口（ひらいた）
 def(T.C16C_SNOW, 'c16c_snow', { mapColor: '#eaf2fa' }); // 氷の 山の 雪（谷の 雪と おなじ 絵）
 def(T.C16C_PATH, 'c16c_path', { mapColor: '#c2d3e6' }); // ふみかためた 道
-def(T.C16C_SLIDE, 'c16c_slide', { mapColor: '#80cef0' }); // すべる 氷
+def(T.C16C_SLIDE, 'c16c_slide', { slide: true, mapColor: '#80cef0' }); // すべる 氷
 def(T.C16C_ROUGH, 'c16c_rough', { mapColor: '#d4dfea' }); // すべらない 氷（ざらざら）
 def(T.C16C_FLOOR, 'c16c_floor', { mapColor: '#94b8dc' }); // 氷の 洞くつの 床
 def(T.C16C_HALL, 'c16c_hall', { mapColor: '#a8c8ea' }); // 大王の 広間の 床

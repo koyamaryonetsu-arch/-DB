@@ -54,12 +54,13 @@ const ICE1 = ['#5c6c8c', '#8ca4c4', '#b8d0e4', '#ecf8ff'];
 const slab = (p, l, h, C) => { // l … [左, 上, 右, 下, かど]（ドット）。h … あつみ
   for (const [x0, y0, x1, y1, r] of l) for (let y = y0; y <= y1 + h; y++) for (let x = x0; x <= x1; x++) { const T1 = Math.min(y, y1), cx = Math.min(x - x0, x1 - x), cy = Math.min(T1 - y0, y1 - T1); if (cx + cy < r) continue; p.set(x, y, y > y1 ? C[0] : cx + cy === r || x === x0 || y === y0 ? C[3] : x === x1 || y === y1 ? C[1] : C[2]); }
 };
-const stone = (k) => (p, v, f) => {
-  lava(p, v, f, 0); const s = v & 3;
+export const c16bcStone = (p, k, f = 0, v = 0) => { // 石だけ（よう岩なし）。遊びの 間に 地面へ ねかせる 絵にも つかう（c16bc-item-art.js）
+  const s = v & 3;
   if (k === 1) { slab(p, [[0, 0, 15, 13, 2]], 2, ICE1); for (const [x, y] of [[3, 3], [11, 9]]) { p.set(x, y, '#ffffff'); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) p.set(x + a, y + b, '#f4fcff'); for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) p.set(x + a, y + b, '#9cc4e0'); } for (const [x, y] of [[9, 3], [5, 10], [12, 5], [7, 6]]) p.set(x, y, '#ffffff'); }
   else if (k === 2) { const C = ['#40384c', '#6c647c', '#908ca4', '#ccd4e4']; slab(p, s & 1 ? [[0, 0, 6, 6, 2], [9, 0, 15, 5, 1], [0, 9, 8, 13, 1], [10, 8, 15, 13, 2]] : [[0, 0, 8, 5, 2], [11, 0, 15, 7, 1], [0, 8, 5, 13, 1], [8, 9, 15, 13, 2]], 2, C); p.set(3, 3, '#ecf8ff'); p.set(12, 11, '#ecf8ff'); }
   else { const C = ['#4a2430', '#6c3c44', '#7c5058', '#ff9c5c']; const b = f === 1 || f === 2 ? 1 : 0; slab(p, s & 1 ? [[2, 2 + b, 5, 4 + b, 1], [10, 6, 13, 8, 1], [3, 10 + b, 6, 12 + b, 1]] : [[9, 2, 12, 4, 1], [2, 6 + b, 5, 8 + b, 1], [9, 11, 12, 13, 1]], 1, C); }
 };
+const stone = (k) => (p, v, f) => { lava(p, v, f, 0); c16bcStone(p, k, f, v); };
 // がけと かべ: 柱の ように われた 黒い 岩。すきまに よう岩の すじ
 const bface = (X, Y, y, w) => { const a = X + Math.sin(Y * 0.18) * 0.8, k = Math.floor(a / 5.334), r = mod(a, 5.334), h = Math.floor(H(mod(k, 12), 1, 861) * 9), L = mod(y + h, 11), hot = H(mod(k, 12), 3, 863) > 0.78; if (y < 2) return y ? '#5a4e64' : '#a494a8'; if (r < 1) return hot ? (y > 4 ? '#f0703c' : '#a83c3c') : '#241c2c'; if (L < 1) return '#2c2436'; const c = w ? ['#5c4a60', '#6c5870', '#4c3c52'] : ['#6a4e58', '#7c5c62', '#543e4c']; if (r < 2) return c[1]; return r > 4.3 ? c[2] : L < 2 ? c[1] : y > 12 ? mix(c[0], '#2c2436', 0.4) : c[0]; };
 const iface = (X, Y, y, w) => { // 氷: たての 光と、よこの しま
