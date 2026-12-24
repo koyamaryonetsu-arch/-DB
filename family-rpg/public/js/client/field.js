@@ -1853,7 +1853,7 @@ export class Field {
 
   // ほかの 人: サーバーの いちの じょうほう（vh … 走って 乗っている 時だけ とどく）
   otherVehicle(o) {
-    if (this.map?.ride15 && o?.vh && !o.air) return o.vh; // 第154回: 止まって いても
+    if (this.map?.ride15 && o?.vh && !o.air) return this.nightOverride ? null : o.vh; // 第154回: 止まって いても
     return rideShown(o?.vh, { running: !!o?.moving, ship: !!this.map && this.isOnWater(o.x, o.y), air: !!o?.air, past: !!this.map?.past });
   }
 

@@ -50,7 +50,11 @@ export const C15D_OBJ = {
 export const C15D_OBJ_ALL = Object.values(C15D_OBJ);
 const ORDER = [[C15D.act4, 'act4'], [C15D_MARK.goal, 'goal'], [C15D_MARK.up, 'up'], [C15D.king, 'king'], [C15D.egg, 'egg'], [C15D.nest, 'nest'], [C15D.hide, 'hide'], [C15D_MARK.road, 'road'], [C15D_MARK.gate, 'gate'], [C15D.start, 'start']];
 export const objective15d = (has) => C15D_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
-const objStep = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective15d((f) => !!c.flags?.[f])]]); }];
+// いっしょに 進んだ 家族の 目標も そろえる（この 幕の 目標を 出して いる 人だけ。先の 話へ 進んだ 人の 目標は さわらない）
+const objStep = () => ['call', async (run) => {
+  const c = run.owner.char; await run.runSteps([['objective', objective15d((f) => !!c.flags?.[f])]]);
+  for (const m of run.everyone) if (m.char !== c && C15D_OBJ_ALL.includes(m.char.objective)) m.char.objective = objective15d((f) => !!m.char.flags?.[f]);
+}];
 
 // 見た目の 品 6こ（C15D_FUN。別々の 所で 1つずつ・いっしょに いる 人 みんな・1人 1回。c.quests.c15dFun に 1ビットずつ）と、記念の お守り（7ビット目）
 //   発掘隊のぼうし … うずまき化石 / きぐるみ … 頭の 化石 / 肉のバット … 村の 料理の 人 / 大あごのぼうし・ぬいぐるみ … クリアの あとの 村 / 花かんむり … もう一度 走った 丘
