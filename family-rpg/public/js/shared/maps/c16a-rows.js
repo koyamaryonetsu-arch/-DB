@@ -8,8 +8,8 @@ const put = (g, list, ch) => { for (const [x, y] of list) g[y][x] = ch; };
 const big = (g, x, y, w, h, ch) => { fill(g, x, y, x + w - 1, y + h - 1, 'x'); g[y][x] = ch; };
 const disc = (g, cx, cy, rx, ry, ch, only = null) => { for (let y = 0; y < g.length; y++) for (let x = 0; x < g[0].length; x++) if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1 && (!only || only.includes(g[y][x]))) g[y][x] = ch; };
 const rnd = (x, y) => ((x * 73 + y * 151 + x * y * 19 + (x ^ y) * 7) >>> 0) % 101;
-// 草木: 道・川・あける 所（keep）から はなして まく
-const plants = (g, keep) => { const H = g.length, W = g[0].length; for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { if (g[y][x] !== 'g') continue; const r = rnd(x, y), open = !keep.some(([kx, ky, kr]) => Math.hypot(kx - x, ky - y) < kr) && ![-1, 0, 1].some((a) => [-1, 0, 1].some((b) => 'p=dRV'.includes(g[y + b][x + a]))); g[y][x] = r < 6 && open ? 'T' : r < 9 && open ? 'B' : r < 11 && open ? 'K' : r < 19 ? 'f' : r < 24 ? 'F' : 'g'; } };
+// 草木: 道・川・あける 所（keep）から はなして まく（木は 高いので、道の すぐ 南には 立てない・ならべない）
+const plants = (g, keep) => { const H = g.length, W = g[0].length; for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { if (g[y][x] !== 'g') continue; const r = rnd(x, y), open = !keep.some(([kx, ky, kr]) => Math.hypot(kx - x, ky - y) < kr) && ![-1, 0, 1].some((a) => [-1, 0, 1].some((b) => 'p=dRV'.includes(g[y + b][x + a]))); const tall = open && !(g[y][x - 1] === 'T' || g[y][x - 2] === 'T' || [-2, -1, 0, 1, 2].some((q) => g[y - 1][x + q] === 'T' || [2, 3, 4, 5].some((u) => 'p='.includes(g[y - u]?.[x + q] || '#')))); g[y][x] = r < 6 && tall ? 'T' : r < 9 && open ? 'B' : r < 11 && open ? 'K' : r < 19 ? 'f' : r < 24 ? 'F' : 'g'; } };
 // g 草（右は 雪）/ f 小花 / F 高い 花 / p 道 / d 土 / # がけ / r 赤い 川 / b 青い 川 / m まざった 湯 / = 丸太の 橋 / T 木 / B しげみ / K 岩 / x 大きな 物の 足もと / N テント / w 手ぬぐい / o 湯おけ / S 立て札 / L 明かり / s いす / Q たき火 / R 穴の ふち / O 穴 / H 光る 石 / V 湯気の 口
 
 // ───── 北への 道（46×92。南から 北へ。北へ 行くほど、左が 夏・右が 冬に なる）─────

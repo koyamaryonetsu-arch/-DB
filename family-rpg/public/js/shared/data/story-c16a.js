@@ -56,7 +56,7 @@ const gotFun = (x, id) => gotBit(x.c, id);
 
 // ───── 0 北へ ─────
 const startScene = () => [
-  ...N('朝。{buddy}が起きてからずっと\n北ばかり見ている。'),
+  ['night', 'day'], ...N('朝。{buddy}が起きてからずっと\n北ばかり見ている。'),
   ...S(CZ, '赤い山と、青い山の間…。\n地図は、まだ、真っ白です。'),
   ...D('oodon', 'あの間には、だれも住まん。\n暑い日と寒い日が、一度に来るのだ。'),
   ...S(NO, '上着は、いるのか？\nいらないのか？'),
@@ -65,7 +65,7 @@ const startScene = () => [
   ...D('oodon', '…小さい方に、しておけ。'),
   ...mark(C16A.start), objStep(),
   ['bgm', C16A_TRACKS.valley], ['chapter', C16A_TITLE.chapter, C16A_TITLE.act],
-  ['fade', 'out'], ['teleport', ROAD, R.arrive.x + 0.5, R.arrive.y + 0.5, 'up'], ['fade', 'in'], ['bgm', 'resume'],
+  ['fade', 'out'], ['teleport', ROAD, R.arrive.x + 0.5, R.arrive.y + 0.5, 'up'], ['night'], ['fade', 'in'], ['bgm', 'resume'],
 ];
 const hotScene = () => [
   ...N('左から来る風が熱い。\n{buddy}が左を向いた。'),
@@ -143,8 +143,8 @@ const bathScene = () => {
     ...N('小さいのも、いた。\nこちらを見て、鼻まで、もぐった。'),
     ...N('大きな竜が、長い長い息をはいて\n谷じゅうの湯気がゆれた。'),
     ...S(NO, '…一番乗りを、取られたな。'),
-    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ['guestHide', false], ['look'], ['heal'], ['night'], ['wait', 500], objStep(), ['fade', 'in'],
-    ...N('朝。\n太鼓の音が、谷に近づいてきた。'),
+    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ['guestHide', false], ['look'], ['heal'], ['night', 'day'], ['wait', 500], objStep(), ['fade', 'in'],
+    ...N('朝。\n太鼓の音が、谷に近づいてきた。'), ['night'],
   ];
 };
 
@@ -166,7 +166,7 @@ const drumScene = () => [
 ];
 
 // ───── 4 湯気の 洞くつ・ノボセ ─────
-const no = (x, y, art = '') => act('no', `mon:${C16A_BATTLE.nobose}${art ? `~${art}` : ''}`, x, y, 'down', { big: true });
+const no = (x, y, art = '') => act('no', `monf:${C16A_BATTLE.nobose}${art ? `~${art}` : ''}@132`, x, y, 'down');
 const noboseScene = (first) => {
   const { x, y } = K.boss, talk = first ? [
     ...N('湯気の奥に\n白くて長いものがういている。'),
@@ -179,24 +179,24 @@ const noboseScene = (first) => {
     ...S(NO, '湯かげんか。\nそれなら、昨日、さんざんやった！'),
   ] : [...S(NO, '熱い湯気は冷やす。冷たい湯気は温める。\nそれだけだ。行くぞ！')];
   return [
-    ['look', x + 0.5, y + 2], no(x + 0.5, y), ['wait', 700], ...talk,
-    ['battle', C16A_BATTLE.nobose], ...mark(C16A_MARK.won), ...afterNobose(),
+    ['guestHide', true], ['look', x + 0.5, y + 2], no(x + 0.5, y), ['wait', 700], ...talk,
+    ['showMon', C16A_BATTLE.nobose], ['battle', C16A_BATTLE.nobose], ['showMon', null], ...mark(C16A_MARK.won), ...afterNobose(),
   ];
 };
 const afterNobose = () => {
   const { x, y } = K.boss;
   return [
-    ['look', x + 0.5, y + 2], no(x + 0.5, y, 'calm'), ['wait', 600],
+    ['guestHide', true], ['look', x + 0.5, y + 2], no(x + 0.5, y, 'calm'), ['wait', 600],
     ...N('ふうーーっ。\n竜が、長い息をはいた。'),
     ...N('真っ赤だった顔が\nほんのり、桃色になっている。'),
     ...S(SP, 'いいお湯だった？'),
     ...N('「…のぼー」'),
     ...S(CZ, 'あっちが熱くなったり、\nこっちが冷たくなったり、したんです。', 'この子だって、\nどうしていいか、分からなかったんですよ。'),
-    ['fade', 'out'], ['remove', 'no'], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ['hideNpc', 'c16a_doko'], ...mark(C16A.cave), ['wait', 500], ['fade', 'in'],
+    ['fade', 'out'], ['remove', 'no'], ['guestHide', false], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ['hideNpc', 'c16a_doko'], ...mark(C16A.cave), ['wait', 500], ['fade', 'in'],
     ...N('外へ出ると、谷の空気が\nすっきりと、すんでいた。'),
     ...S(CZ, '見てください！\n谷の北の湯気が、晴れてます！'),
-    ['look', V.hole.x + 0.5, V.hole.y + 4], ['wait', 1600], ['look'], ['wait', 400],
-    ...S(NO, '…何だ、あれは。\n地面が、無いぞ。'),
+    ['look', V.hole.x + 0.5, V.hole.y + 4], ['wait', 1600],
+    ...S(NO, '…何だ、あれは。\n地面が、無いぞ。'), ['look'],
     ['item', 'land_shard', 16], ['item', 'silver_shard', 16],
     objStep(),
   ];
@@ -229,9 +229,10 @@ const holeScene = () => {
       S(NO, '手袋がいるな。\n…今は、汗だくだが。'),
       S(NO, '…賛成だ。\n考えるのは、湯の中でもできる。'),
     ]],
+    act('far16', 'c15dx_sky', h.x + 0.5, h.y, 'down', { shadow: false }), ['look', h.x + 0.5, h.y - 3], ['wait', 1800],
     ...N('湯気の向こうで、赤い山と青い山が\n並んで、こちらを見下ろしていた。'),
     ['wait', 500], ['chapter', C16A_TITLE.act, '完'],
-    ['fade', 'out'], ['remove', 'bd'], ['guestHide', false], ['look'], ['wait', 300], ...mark(C16A.act1), objStep(), ['fade', 'in'], ['bgm', 'resume'],
+    ['fade', 'out'], ['remove', 'bd'], ['remove', 'far16'], ['guestHide', false], ['look'], ['wait', 300], ...mark(C16A.act1), objStep(), ['fade', 'in'], ['bgm', 'resume'],
     ['item', 'star_shard', 18], ['item', 'land_shard', 18],
   ];
 };
