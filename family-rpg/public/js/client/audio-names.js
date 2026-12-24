@@ -283,6 +283,14 @@ export const TRACK_NAMES = {
   c16a_valley: '夏と冬のかけ合い',
   c16a_cave: 'ぽたん、ぽこん',
   c16a_nobose: 'ふらふら、ほかほか',
+  // 第2章 第2幕・第3幕（audio-c16bc.js）
+  c16b_volcano: '赤い山の足音',
+  c16b_dorodon: '重たいせなか',
+  c16c_ice: 'すべって、ぽん',
+  c16c_mofu: '大きなおじぎ',
+  // 第2章 第4幕（audio-c16d.js）
+  c16d_forest: '光る足音',
+  c16d_hiemoe: '赤い歌、青い歌',
 };
 
 // 曲の 名前（heard … 聞いた 曲の { id: 場所の 名前 }）
