@@ -681,6 +681,8 @@ export class Game {
     const curtain = document.getElementById('curtain');
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
+    // 鉄の森が 鳴る 場面（文の 出ない 14.5びょう。本当の 時間で かならず おわる）の 間は、止まって いる 時間を 数えない（第159回）
+    if (this.busy && this.script.running && ringNow(this.field).t >= 0) w.still = w.push = 0;
     // 見て いる 人が リーダーを 待って いる 間（台本の つぎの ところが まだ 来て いない）は 止まって いない。
     //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
@@ -723,10 +725,8 @@ export class Game {
     }
     // だいほんの とちゅうで 何も 出ないまま 長く とまっている・うごこうと しても うごけない: たすけの ボタン
     // （エンディングの ふりかえり〈ui/script.js の roll〉が 流れている 間は 止まっていない）
-    // 鉄の森が 鳴る 場面（文の 出ない 14.5びょう。本当の 時間で かならず おわる）の 間も 止まって いない（第159回）
-    const ringing = this.busy && this.script.running && ringNow(this.field).t >= 0;
-    const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling && !ringing);
-    const push = since('push', !canMove && !shown && !ringing && !!(this.input.dir.x || this.input.dir.y));
+    const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
+    const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
     this.waitNote(since('note', (waiting || asked) && !shown && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
     const wait30 = since('waiting', waiting && !shown && !this.battleClosing);

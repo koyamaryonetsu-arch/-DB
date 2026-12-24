@@ -53,6 +53,6 @@ test('四角い 足跡: 第1〜3章で おなじ 絵。よこも たても ま�
   const { squareAt } = await import('../public/js/client/render/square-print.js'); let n = 0, box = 0; for (let y = -1.4; y <= 1.4; y += 0.05) for (let x = -0.95; x <= 0.95; x += 0.05) { const c = squareAt(x, y), a = !!c; assert.equal(a, !!squareAt(-x, y)); assert.equal(a, !!squareAt(x, -y)); if (Math.abs(x) < 0.44 && Math.abs(y) < 0.38) { box++; n += a && c[3] > 0.28; } if (Math.abs(x) > 0.68 || Math.abs(y) > 0.62) assert.ok(!a, `${x} ${y}`); } assert.equal(n, box);
 });
 test('「動けない時はここ」の 見張り: 森が 鳴る 間だけ 休み、おわれば また 見る', async () => {
-  const src = (await import('node:fs')).readFileSync(new URL('../public/js/client/game.js', import.meta.url), 'utf8'); for (const k of ['still', 'push']) assert.match(src.match(new RegExp(`since\\('${k}'.*`))[0], /!ringing/); assert.match(src, /const ringing = this\.busy && this\.script\.running && ringNow\(this\.field\)\.t >= 0;/);
+  const src = (await import('node:fs')).readFileSync(new URL('../public/js/client/game.js', import.meta.url), 'utf8'); assert.match(src, /if \(this\.busy && this\.script\.running && ringNow\(this\.field\)\.t >= 0\) w\.still = w\.push = 0;/);
   const f = { map: {}, clock17: 100, actors: new Map([['ring17', { x: 1, y: 1 }]]) }; ringNow(f); f.clock17 += RING17.end * 1000 + 1; assert.equal(ringNow(f).t, -1, '役者が のこって いても おわる'); assert.ok(RING17.end < 15);
 });
