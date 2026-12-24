@@ -29,6 +29,7 @@ import './qv-scenes-b.js';
 import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
 import './qv-scenes-c15b2.js'; // 第151回: 水遊び・かけっこ・夜の 灯り
 import './qv-scenes-c15c.js'; // 第153回: 太鼓の 合図・食べっこ
+import './qv-scenes-c16a.js'; // 第156回: 湯かげん
 import './qv-scenes-c15d.js'; // 第154回: 足音の 道・相棒の 背中
 import './qv-scenes-c16b.js'; // 第157回: 第2章 第2幕（渡し台・石の 道）
 import './qv-scenes-c16c.js'; // 第157回: 第2章 第3幕（渡し台・灯りの 坂）

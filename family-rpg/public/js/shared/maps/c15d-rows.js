@@ -117,7 +117,7 @@ export const RUN_ROWS15D = (() => {
   for (let x = G.x0 - 8; x < G.x1 + 8; x++) for (let y = 2; y < H - 2; y++) if (Math.abs(y + 0.5 - runMid(x)) < 1.7 && 'g*'.includes(g[y][x])) g[y][x] = 't';
   for (const sx of P.streams) for (let y = 2; y < H - 2; y++) { const c = Math.round(sx + Math.sin(y / 5 + sx) * 1.6); for (let x = c - 1; x <= c + 1; x++) if (g[y][x] !== 'K') g[y][x] = '~'; }
   for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) if (g[y][x] === 'K' && y < runMid(x) && (x < G.x0 - 6 || x > G.x1 + 6) && rnd(x, y) > 95) g[y][x] = 'U';
-  put(g, [[424, 12], [431, 34], [446, 13], [452, 33], [470, 14], [468, 32], [438, 11]], 'R'); put(g, [[428, 13], [442, 33], [456, 12]], 'b');
+  put(g, [[424, 12], [431, 34], [446, 13], [452, 33], [470, 14], [468, 32], [438, 11]], 'R'); put(g, [[428, 13], [442, 33]], 'b');
   fill(g, 6, P.arrive.y - 2, 20, P.arrive.y + 2, 'g'); fill(g, 452, P.hill.y - 3, 472, P.hill.y + 3, 'g'); for (let x = 452; x < 474; x++) for (let y = P.hill.y - 6; y < P.hill.y + 7; y++) if (g[y][x] === 'g' && rnd(x, y) < 30) g[y][x] = '*';
   return toRows(g);
 })();
