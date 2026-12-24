@@ -29,7 +29,6 @@ import { PART4_C14D_OPEN } from '../public/js/shared/maps/c14d-flags.js'; // 第
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
 import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
 import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
-import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
 import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
