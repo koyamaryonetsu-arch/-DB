@@ -8,6 +8,7 @@ import { C15B_PAINTERS } from '../public/js/client/render/tiles-c15b.js';
 import { SCENE_OF } from '../public/js/client/render/c15-scenery.js';
 import { SCENE_PARTS } from '../public/js/client/render/c15-scene-parts.js';
 import { SCENE_PARTS_B } from '../public/js/client/render/c15b-scene-parts.js';
+import { SCENE_PARTS_D } from '../public/js/client/render/c15d-scene-parts.js';
 import { paintDinoPart } from '../public/js/client/render/c15-dino-parts.js';
 import { MON_FINE, paintMon } from '../public/js/client/render/mon-fine.js';
 import { MONSTER_ART } from '../public/js/client/render/monsters.js';
@@ -23,6 +24,7 @@ test('タイル 1441〜1444: どれも 絵が あり、すける 所が ない�
 test('立って いる 物 8つ: 絵が わくから はみ出さない。第2幕の 地図の scenery は ぜんぶ 絵が ある', () => {
   assert.deepEqual(Object.keys(SCENE_PARTS_B).sort(), ['bigfeather', 'birdnest', 'daisies', 'perch', 'shroom', 'spire0', 'spire1', 'spire2']);
   for (const k of Object.keys(SCENE_PARTS_B)) {
+    assert.ok(SCENE_PARTS[k] === SCENE_PARTS_B[k] && !SCENE_PARTS_D[k], `${k} の 名前が ほかの 幕と かち合わない`);
     const m = paintDinoPart({ kind: 'scene', part: k }), a = (x, y) => m.rgba[(y * m.w + x) * 4 + 3]; let n = 0; for (let i = 3; i < m.rgba.length; i += 4) n += m.rgba[i] > 0; assert.ok(n > 1500, k);
     for (let x = 0; x < m.w; x++) assert.ok(!a(x, 0) && !a(x, m.h - 1), `${k} たて`); for (let y = 0; y < m.h; y++) assert.ok(!a(0, y) && !a(m.w - 1, y), `${k} よこ`);
   }
