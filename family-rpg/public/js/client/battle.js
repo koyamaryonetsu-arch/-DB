@@ -28,7 +28,7 @@ import { TACTICS, tacticsItemHtml } from '../shared/ai.js';
 import { faceURL } from './field.js';
 import { monsterCanvas, monsterFine, monsterBox, monsterDrawn } from './render/monsters.js';
 // 第138回: こまかい 魔物（render/mon-fine-cache.js・battle-mon.js）
-import { MONS } from './render/mon-fine-cache.js';
+import { MONS, fineOf } from './render/mon-fine-cache.js';
 import { monFrameAt, monPut, monWhite } from './battle-mon.js';
 import { allyFxKind } from './battle-allyfx.js'; // 味方の らんの しるし
 import { heavyLimit } from './frame-meter.js';
@@ -2435,7 +2435,7 @@ export class BattleScene {
 
   // これまでの 絵。まだ かいて いない 絵は 1コマに 1まいだけ かく（5ひき いっぺんに かくと 始まりが 引っかかる）。へんじ null … この コマは まだ
   oldSprite(c, frame) {
-    const sp = battleArt(c.species);
+    const sp = c.down14c && fineOf(`${c.species}~weak`) ? `${c.species}~weak` : battleArt(c.species); // 第147回: ほしがりの 弱った すがた（こまかい 絵を 出さない 機械でも）
     // こまかい 絵が すぐ とどきそうな 間は まつ（できた 敵から 出る）。おそい 時だけ これまでの 絵の 1コマ目を 出し、ぜんいん そろってから 切りかえる
     if (this.monOn && !this.monAll && MONS.has(sp)) { if (this.time < 700) return null; frame = 0; }
     if (monsterDrawn(sp, frame)) return monsterCanvas(sp, frame);

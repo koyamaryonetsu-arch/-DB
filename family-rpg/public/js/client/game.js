@@ -1,4 +1,6 @@
 // ゲーム ぜんたいの しんこう
+import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
+import { closeNameLand } from './ui/name-land.js';
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -18,6 +20,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { MAPS } from '../shared/maps/index.js';
+import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
 import { applyBattlePrefs, applyUiFont } from './prefs.js';
 import { SkyClient } from './sky.js';
 // 第50回 N3: 大事な物の すぐ使う ボタン
@@ -446,6 +449,7 @@ export class Game {
         break;
       case 'welcome':
         this.welcomed = true;
+        useLand(m.land); // 第150回
         this.chars = m.chars;
         setDishes(m.chars); // 第147回: 祭りの 食卓の わが家の一品
         this.timeOffset = (m.serverTime || Date.now()) - Date.now();
@@ -463,6 +467,14 @@ export class Game {
         }
         if (this.state !== 'title') showLogin(this, m.reason, m.code);
         break;
+      case 'land': // 第150回: 家族が つけた 名前（地図・場所の 名前・目標の 文に 入る）
+        useLand(m.land);
+        this.refreshObjective();
+        if (this.hud) this.hud.lastArea = null;
+        break;
+      case 'landClose': // 名前を つける 人の 通信が 切れた（待って いる 窓を とじる）
+        closeNameLand();
+        break;
       case 'chars':
         this.chars = m.chars;
         setDishes(m.chars);
@@ -478,7 +490,9 @@ export class Game {
           this.net.send({ t: 'play', id: m.id });
         }
         break;
-      case 'enter': return this.onEnter(m);
+      case 'enter':
+        useLand(m.land); // 第150回: 家族が つけた 名前
+        return this.onEnter(m);
       case 'self': {
         const prevJob = this.me?.job;
         this.me = m.char;
@@ -524,6 +538,9 @@ export class Game {
         break;
       case 'snap':
         this.field.onSnap(m);
+        break;
+      case 'trail':
+        noteTrail(this.field, MAPS, m);
         break;
       case 'hurt':
         // ようがんの 地面（第3章。shared/world/hazards.js）
@@ -775,6 +792,7 @@ export class Game {
 
   endScript() {
     this.waitNote(false);
+    closeNameLand(); // 第150回: 待って いる 立て札
     this.busy = false;
     if (this.field) this.field.lookAt = null;
     this.sky.scriptEnd();

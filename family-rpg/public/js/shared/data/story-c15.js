@@ -1,0 +1,40 @@
+// 第5部「名もない大地」第1章の まとめ（第150回 物語の 係 … 第5部の 下じき。docs/plan-part5.md）
+// ※ ネタバレ注意。幕が 開くまで（maps/c15a-flags.js の PART5_C15A_OPEN が false の 間）は、遊ぶ 人から 見て 何も かわらない
+//
+// ここに ある もの（第4部 第3章の story-c14.js と 同じ 形）:
+//   ・CH15_PROGRESS・CH15_OBJECTIVE_TARGETS・CH15_OBJECTIVE_TALK … 目標の 文の 表（progress.js・quest-targets.js・party-talk.js に つないで ある）
+//   ・applyCh15 … だいほんを まぜる 入口（story.js が よぶ）
+// 幕を 開ける 時に かえる 所: maps/c15a-flags.js の PART5_C15A_OPEN（と、第4部の さいごの フラグに 合わせる C14_CLEAR）
+//   → 第4部の さいごの 目標の 文は、開いて いれば C15A_GO_OBJ に する
+// ★ 第2幕からの 足し方: maps/c15b-flags.js・data/story-c15b.js を 作り、下の 表に 1つ・applyCh15 に 1行
+// story.js・story-c12*.js〜c14*.js を import しない こと
+import { PART5_C15A_OPEN, C15_CHAPTER_TITLE } from '../maps/c15a-flags.js';
+import { applyCh15a, c15aTitleSteps, CH15A_PROGRESS, CH15A_OBJECTIVE_TARGETS, CH15A_OBJECTIVE_TALK } from './story-c15a.js';
+// 第151回: 第2幕「草の海」
+import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
+import { PART5_C15C_OPEN } from '../maps/c15c-flags.js';
+import { applyCh15c, CH15C_PROGRESS, CH15C_OBJECTIVE_TARGETS, CH15C_OBJECTIVE_TALK } from './story-c15c.js'; // 第3幕（第153回）
+import { applyCh15b, CH15B_PROGRESS, CH15B_OBJECTIVE_TARGETS, CH15B_OBJECTIVE_TALK } from './story-c15b.js';
+
+export const C15_CHAPTER = 15; // 中の 番号（しおりの 表示は「第5部 第1章」）
+export const C15_TITLE_TEXT = C15_CHAPTER_TITLE;
+
+export function ch15Tables(open = PART5_C15A_OPEN, open2 = PART5_C15B_OPEN, open3 = PART5_C15C_OPEN) {
+  if (!open) return { progress: [], targets: {}, talk: {} };
+  const progress = CH15A_PROGRESS.map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]);
+  if (!open2) return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK } };
+  progress.push(...CH15B_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
+  if (!open3) return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK } };
+  progress.push(...CH15C_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
+  return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS, ...CH15C_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK, ...CH15C_OBJECTIVE_TALK } };
+}
+const TABLES = ch15Tables();
+export const CH15_PROGRESS = TABLES.progress;
+export const CH15_OBJECTIVE_TARGETS = TABLES.targets;
+export const CH15_OBJECTIVE_TALK = TABLES.talk;
+
+export function applyCh15(SCRIPTS, STORY_SCRIPTS) {
+  applyCh15a(SCRIPTS, STORY_SCRIPTS, { title: c15aTitleSteps, open: PART5_C15A_OPEN });
+  applyCh15b(SCRIPTS, STORY_SCRIPTS, { open: PART5_C15B_OPEN });
+  applyCh15c(SCRIPTS, STORY_SCRIPTS, { open: PART5_C15C_OPEN });
+}

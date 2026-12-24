@@ -52,4 +52,4 @@ export const C15B_TABLE = { sea: 't15b_sea', back: 't15b_back', rock: 't15b_rock
 export const C15B_LV = { sea: 157, back: 157, rock: 158, wing: 158, dosun: 159 };
 export const C15B_BG = { sea: 'c15b_sea', rock: 'c15b_rock', nest: 'c15b_nest', back: 'c15b_back' };
 export const C15B_SHOP_OPEN = C15B.start;
-export const C15B_TRACKS = { sea: 'c15b_sea', back: 'c15b_back', boss: 'c15b_boss', wing: 'c13_nibble', title: 'c15_title', buddy: 'c15_buddy' };
+export const C15B_TRACKS = { sea: 'c15b_sea', back: 'c15b_back', boss: 'c15b_boss', wing: 'battle5', title: 'c15_title', buddy: 'c15_buddy' };

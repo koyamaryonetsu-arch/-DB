@@ -207,6 +207,15 @@ export const T = {
   C14B_H_CUP: 1118, C14B_H_CANDLE: 1119, C14B_STALK_OLD: 1120,
   // 第4部 第3章 第2幕の A班の 物（第146回 A班。1121〜1140。render/tiles-c14bx.js）
   C14BX_MILL: 1121, C14BX_MILL_ON: 1122, C14BX_JUG: 1123, C14BX_GATE: 1124, C14BX_WINDOW: 1125, C14BX_BLOCK: 1126,
+  // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
+  C15A_SAND: 1301, C15A_WET: 1302, C15A_FOAM: 1303, C15A_SEA: 1304, C15A_PRINT: 1305, C15A_POOL: 1306, C15A_POOLRIM: 1307, C15A_GRASS: 1308,
+  C15A_FLOWER: 1309, C15A_FERN: 1310, C15A_TREE: 1311, C15A_ROCK: 1312, C15A_CLIFF: 1313, C15A_RIVER: 1314, C15A_STONE: 1315, C15A_DRIFT: 1316,
+  C15A_SHELL: 1317, C15A_TRAIL: 1318, C15A_TALL: 1319, C15A_THICK: 1320, C15A_HILLROCK: 1321, C15A_GPRINT: 1322, C15A_BONE: 1323,
+  C15A_BIGSHELL: 1324, C15A_SHELL2: 1325, C15A_PALM: 1326, C15A_UMBRELLA: 1327, C15A_BUD: 1328, C15A_REED: 1329,
+  C15A_TENT_NW: 1330, C15A_TENT_NE: 1331, C15A_TENT_SW: 1332, C15A_TENT_SE: 1333, C15A_PIT: 1334, C15A_FIRE: 1335, C15A_LOG: 1336, C15A_BOARD: 1337,
+  C15A_STALL: 1338, C15A_NEST: 1339, C15A_CRATES: 1340, C15A_TENT2: 1341, C15A_HUT: 1342,
+  C15A_SFLOOR: 1350, C15A_SWALL: 1351, C15A_SRAMP: 1352, C15A_PEARL: 1353, C15A_CORAL: 1354, C15A_UPHOLE: 1355, C15A_ASH: 1356, C15A_DRUM: 1357,
+  C15A_STOP: 1358, C15A_SKY: 1359, C15A_HORN: 1360,
   // 第4部 第3章 第3幕「四つのほしがり」（第147回 C班。1141〜1200。render/tiles-c14c.js）
   C14C_W_BED: 1141, C14C_W_BANK: 1142, C14C_W_WALL: 1143, C14C_W_STREAM: 1144, C14C_W_DEEP: 1145, C14C_W_GATE: 1146, C14C_W_GATE_ON: 1147, C14C_B_BOARD: 1148, C14C_B_CREAK: 1149, C14C_B_STRAW: 1150, C14C_B_WALL: 1151, C14C_B_SHELF: 1152, C14C_B_SACK: 1153, C14C_L_PAVE: 1154, C14C_L_HOUSE: 1155, C14C_L_WIN: 1156, C14C_L_POST: 1157, C14C_L_POST_ON: 1158, C14C_L_STEP: 1159, C14C_I_GRASS: 1160, C14C_I_SKY: 1161, C14C_I_ROCK: 1162, C14C_I_BELL: 1163, C14C_I_BELL_ON: 1164, C14C_I_MILL: 1165, C14C_I_MILL_ON: 1166, C14C_HATCH: 1167, C14C_KTABLE_NW: 1168, C14C_KTABLE_NE: 1169, C14C_KTABLE_SW: 1170, C14C_KTABLE_SE: 1171,
   // 第148回 第4部 第3章 第4幕（C14D_ … 絵の 係 1241〜1280）
@@ -216,6 +225,21 @@ export const T = {
   C14D_CHAIR: 1261, C14D_DESK: 1262, C14D_PILLAR: 1263, C14D_GATE: 1264, C14D_SEAT: 1265, C14D_TABLE_L: 1266, C14D_TABLE: 1267,
   C14D_TABLE_R: 1268, C14D_DISH_NW: 1269, C14D_DISH_NE: 1270, C14D_DISH_SW: 1271, C14D_DISH_SE: 1272, C14D_ARCH: 1273, C14D_GARLAND: 1274,
   C14D_BALLOON: 1275, C14D_PETAL: 1276, C14D_WELCOME: 1277, C14D_VASE: 1278, C14D_BASIN: 1279, C14D_MUSIC: 1280,
+  // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
+  C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
+  // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
+  C15AX_TENTSPOT: 1401, C15AX_ROPE: 1402, C15AX_LID: 1403, C15AX_BATH: 1404, C15AX_PICTURE: 1405, C15AX_BIGDRUM: 1406, C15AX_DOWNHOLE: 1407, C15AX_LINE: 1408, C15AX_BASE: 1409,
+  // 第5部 第1章 第2幕の 絵の 係の 物（第151回。1441〜1500。render/tiles-c15b.js）
+  C15B_BELOW: 1441, C15B_RTOP: 1442, C15B_SPIRE: 1443, C15B_PERCH: 1444,
+  // 第5部 第1章 第2幕の 物語の 係の 物（第151回。1501〜1520。render/tiles-c15bx.js）
+  C15BX_HIDE: 1501, C15BX_HIDE_EDGE: 1502, C15BX_MUD: 1503, C15BX_FLAT: 1504,
+  // 第5部 第1章 第3幕「ドンドコ村」の 絵の 係の 物（第153回。1521〜1590。render/tiles-c15c.js。仮の 絵は render/tiles-c15cx.js）
+  C15C_MOSS: 1521, C15C_EARTH: 1522, C15C_ROOTS: 1523, C15C_DECK: 1524, C15C_BRIDGE_H: 1525, C15C_BRIDGE_V: 1526, C15C_CANOPY: 1527, C15C_WATER: 1528,
+  C15C_FOAMW: 1529, C15C_WETROCK: 1530, C15C_CAVEWALL: 1531, C15C_JCLIFF: 1532, C15C_JWALL: 1533, C15C_PIER: 1534, C15C_FILL: 1535, C15C_JTREE: 1536,
+  C15C_BROAD: 1537, C15C_ORCHID: 1538, C15C_LIANA: 1539, C15C_RIDEBUD: 1540, C15C_RIDEOPEN: 1541, C15C_HOUSE1: 1542, C15C_HOUSE2: 1543, C15C_HOUSE3: 1544,
+  C15C_BIGDRUM: 1545, C15C_DRUMS: 1546, C15C_LANTERN: 1547, C15C_TABLE: 1548, C15C_POT: 1549, C15C_LADDER: 1550, C15C_POST: 1551, C15C_GARDEN: 1552,
+  C15C_SIGN: 1553, C15C_BASKET: 1554, C15C_CAGE: 1555, C15C_CAGE_OPEN: 1556, C15C_BARREL: 1557, C15C_BARRELS: 1558, C15C_SCRATE: 1559, C15C_SPOT: 1560,
+  C15C_POSTER: 1561, C15C_ANCHOR: 1562, C15C_STEP: 1563, C15C_FLOWERS: 1564,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1237,6 +1261,60 @@ def(T.C14BX_GATE, 'c14bx_gate', { solid: true, talkThrough: true, mapColor: '#b8
 def(T.C14BX_BLOCK, 'c14bx_block', { solid: true, talkThrough: true, mapColor: '#8a6a48' }); // 屋敷の 大きな 物の 足もと（ゆかと 同じ 絵。通れない）
 def(T.C14BX_WINDOW, 'c14bx_window', { solid: true, talkThrough: true, mapColor: '#c8e4ff' }); // 屋敷の 大きな 窓（下に 雲）
 // 第147回: 第4部 第3章 第3幕
+// 第150回: 第5部 第1章 第1幕（1301〜1360）
+def(T.C15A_SAND, 'c15a_sand', { mapColor: '#f4e6c4' }); // 白い 砂
+def(T.C15A_WET, 'c15a_wet', { mapColor: '#dcc99e' }); // ぬれた 砂
+def(T.C15A_FOAM, 'c15a_foam', { anim: true, mapColor: '#d8f6f0' }); // 波打ちぎわ
+def(T.C15A_SEA, 'c15a_sea', { solid: true, anim: true, mapColor: '#3a96c4' }); // はじまりの 海
+def(T.C15A_PRINT, 'c15a_print', { mapColor: '#e8d6ac' }); // 砂の 足跡
+def(T.C15A_POOL, 'c15a_pool', { mapColor: '#66d4d8' }); // 大足跡の 水たまり
+def(T.C15A_POOLRIM, 'c15a_poolrim', { mapColor: '#c4ac7a' }); // 大足跡の ふち
+def(T.C15A_GRASS, 'c15a_grass', { mapColor: '#86c85c' }); // 名もない 草
+def(T.C15A_FLOWER, 'c15a_flower', { mapColor: '#9ad070' }); // 小さな 花の さく 草
+def(T.C15A_FERN, 'c15a_fern', { solid: true, mapColor: '#3c9a5c' }); // 大きな しだ
+def(T.C15A_TREE, 'c15a_tree', { solid: true, mapColor: '#1f6a50' }); // 太い 幹の 木
+def(T.C15A_ROCK, 'c15a_rock', { solid: true, mapColor: '#8a8684' }); // こけの ついた 岩
+def(T.C15A_CLIFF, 'c15a_cliff', { solid: true, mapColor: '#b07c4c' }); // しまの がけ
+def(T.C15A_RIVER, 'c15a_river', { solid: true, anim: true, mapColor: '#48a4d2' }); // 川
+def(T.C15A_STONE, 'c15a_stone', { anim: true, mapColor: '#b8b2a4' }); // 川の とび石
+def(T.C15A_DRIFT, 'c15a_drift', { solid: true, talkThrough: true, mapColor: '#d8bc90' }); // 流木
+def(T.C15A_SHELL, 'c15a_shell', { mapColor: '#f4ddc0' }); // 貝がらの 落ちて いる 砂
+def(T.C15A_TRAIL, 'c15a_trail', { mapColor: '#caaa76' }); // ふみ分け道
+def(T.C15A_TALL, 'c15a_tall', { mapColor: '#4c9a4c' }); // 背より 高い 草（歩ける）
+def(T.C15A_THICK, 'c15a_thick', { solid: true, mapColor: '#2c6a44' }); // もっと 深い 草（通れない）
+def(T.C15A_HILLROCK, 'c15a_hillrock', { mapColor: '#98cc78' }); // 丘の 白い 石
+def(T.C15A_GPRINT, 'c15a_gprint', { mapColor: '#8e6e42' }); // 草原の 大足跡
+def(T.C15A_BONE, 'c15a_bone', { solid: true, talkThrough: true, mapColor: '#f3ead0' }); // 古い 骨
+def(T.C15A_BIGSHELL, 'c15a_bigshell', { solid: true, talkThrough: true, mapColor: '#7c5cae' }); // 大きな 二枚貝
+def(T.C15A_SHELL2, 'c15a_shell2', { solid: true, talkThrough: true, mapColor: '#8c70bc' }); // 水の たまった 二枚貝（真珠つき）
+def(T.C15A_PALM, 'c15a_palm', { solid: true, mapColor: '#2c7c5c' }); // くるりと 巻いた ヤシ
+def(T.C15A_UMBRELLA, 'c15a_umbrella', { solid: true, mapColor: '#2c7c4c' }); // かさの 木
+def(T.C15A_BUD, 'c15a_bud', { solid: true, talkThrough: true, mapColor: '#e07040' }); // 大きな つぼみ
+def(T.C15A_REED, 'c15a_reed', { mapColor: '#a8c070' }); // 岸の 草（歩ける）
+def(T.C15A_TENT_NW, 'c15a_tent_nw', { solid: true, talkThrough: true, mapColor: '#f0b060' }); // 小さな テント（2×2マス。絵は 左上の マスから）
+def(T.C15A_TENT_NE, 'c15a_tent_ne', { solid: true, talkThrough: true, mapColor: '#f0b060' }); // 小さな テント
+def(T.C15A_TENT_SW, 'c15a_tent_sw', { solid: true, talkThrough: true, mapColor: '#f0b060' }); // 小さな テント
+def(T.C15A_TENT_SE, 'c15a_tent_se', { solid: true, talkThrough: true, mapColor: '#f0b060' }); // 小さな テント
+def(T.C15A_PIT, 'c15a_pit', { solid: true, talkThrough: true, mapColor: '#8a8684' }); // 火を おこす 前の 石の わ
+def(T.C15A_FIRE, 'c15a_fire', { solid: true, talkThrough: true, anim: true, mapColor: '#ff9a3c' }); // たき火
+def(T.C15A_LOG, 'c15a_log', { solid: true, talkThrough: true, mapColor: '#7a5038' }); // 丸太の いす
+def(T.C15A_BOARD, 'c15a_board', { solid: true, talkThrough: true, mapColor: '#d8b080' }); // 立て札
+def(T.C15A_STALL, 'c15a_stall', { solid: true, talkThrough: true, mapColor: '#4aa454' }); // 葉の 屋根の 店
+def(T.C15A_NEST, 'c15a_nest', { mapColor: '#d8b45c' }); // 相棒の 寝床
+def(T.C15A_CRATES, 'c15a_crates', { solid: true, talkThrough: true, mapColor: '#b08860' }); // 積んだ 木箱
+def(T.C15A_TENT2, 'c15a_tent2', { solid: true, talkThrough: true, mapColor: '#2c8c80' }); // 大きな テント（絵は 左上の マスから）
+def(T.C15A_HUT, 'c15a_hut', { solid: true, talkThrough: true, mapColor: '#c89a64' }); // 葉の 小屋（絵は 左上の マスから）
+def(T.C15A_SFLOOR, 'c15a_sfloor', { mapColor: '#f4e6da' }); // 貝の 中の 床
+def(T.C15A_SWALL, 'c15a_swall', { solid: true, mapColor: '#8c5e82' }); // 貝の 中の かべ
+def(T.C15A_SRAMP, 'c15a_sramp', { mapColor: '#eebfb4' }); // うずの 帯
+def(T.C15A_PEARL, 'c15a_pearl', { solid: true, talkThrough: true, anim: true, mapColor: '#f0e4f4' }); // 光る 真珠
+def(T.C15A_CORAL, 'c15a_coral', { solid: true, talkThrough: true, mapColor: '#f08070' }); // さんご
+def(T.C15A_UPHOLE, 'c15a_uphole', { mapColor: '#fff0b8' }); // 上の 階へ
+def(T.C15A_ASH, 'c15a_ash', { solid: true, talkThrough: true, mapColor: '#8a7c78' }); // たき火の あと
+def(T.C15A_DRUM, 'c15a_drum', { solid: true, talkThrough: true, mapColor: '#c89058' }); // 木の 太鼓
+def(T.C15A_STOP, 'c15a_stop', { mapColor: '#f9e8d6' }); // 貝の てっぺん
+def(T.C15A_SKY, 'c15a_sky', { solid: true, mapColor: '#a8dcf4' }); // 貝の ふちの 外
+def(T.C15A_HORN, 'c15a_horn', { solid: true, talkThrough: true, mapColor: '#e88a78' }); // 貝の 笛
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ
@@ -1309,6 +1387,78 @@ def(T.C14D_WELCOME, 'c14d_welcome', { solid: true, talkThrough: true, mapColor: 
 def(T.C14D_VASE, 'c14d_vase', { solid: true, talkThrough: true, mapColor: '#ff9ab8' }); // 大きな 花びん
 def(T.C14D_BASIN, 'c14d_basin', { solid: true, talkThrough: true, mapColor: '#5aa8e0' }); // お皿を あらう たらい
 def(T.C14D_MUSIC, 'c14d_music', { solid: true, talkThrough: true, mapColor: '#c03a28' }); // 太鼓と 笛と すず
+// 第4部 第3章 第3幕の A役の 物（第147回 A役）
+def(T.C14CX_CREAK, 'c14cx_creak', { mapColor: '#b4703c' }); // ぎしぎし 鳴る 板
+def(T.C14CX_STRAW, 'c14cx_straw', { mapColor: '#d8b050' }); // わら（足音が しない）
+def(T.C14CX_STREAM, 'c14cx_stream', { anim: true, mapColor: '#4a94c4' }); // 浅い 流れ（歩ける。4コマ）
+def(T.C14CX_BELL, 'c14cx_bell', { solid: true, mapColor: '#b8dcf4' }); // 谷の 空の 風鈴の 柱
+def(T.C14CX_BELL_ON, 'c14cx_bell_on', { solid: true, anim: true, mapColor: '#ffe890' }); // 鳴った 風鈴
+def(T.C14CX_ROCK, 'c14cx_rock', { solid: true, mapColor: '#8a909e' }); // 石の ゆかの 上の 岩（T.ROCK は 下が 草）
+def(T.C14CX_LEDGE, 'c14cx_ledge', { solid: true, mapColor: '#5a6272' }); // 水路の 手前の ひくい 石（2.5Dで 水と 人が かくれない）
+// 第5部 第1章 第1幕（第150回。絵は render/tiles-c15a.js・tiles-c15ax.js）
+def(T.C15AX_TENTSPOT, 'c15ax_tentspot', { solid: true, talkThrough: true, mapColor: '#c8a070' }); // たたんだ テント
+def(T.C15AX_ROPE, 'c15ax_rope', { solid: true, talkThrough: true, mapColor: '#c8a878' }); // つなと くい
+def(T.C15AX_LID, 'c15ax_lid', { solid: true, talkThrough: true, mapColor: '#d8b8a8' }); // 貝の ふた
+def(T.C15AX_BATH, 'c15ax_bath', { solid: true, talkThrough: true, anim: true, mapColor: '#d8b8e8' }); // 貝の おふろ
+def(T.C15AX_PICTURE, 'c15ax_picture', { solid: true, talkThrough: true, mapColor: '#d8b0a8' }); // かべの 絵
+def(T.C15AX_BIGDRUM, 'c15ax_bigdrum', { solid: true, talkThrough: true, mapColor: '#d8954a' }); // 大きな 太鼓
+def(T.C15AX_DOWNHOLE, 'c15ax_downhole', { mapColor: '#6a5068' }); // 下への 口・外への 口
+def(T.C15AX_LINE, 'c15ax_line', { solid: true, talkThrough: true, mapColor: '#f0ece0' }); // ほした 服
+def(T.C15AX_BASE, 'c15ax_base', { solid: true, mapColor: '#f0e4c8' }); // 巻き貝の 下の 砂（入れない）
+// 第5部 第1章 第2幕（第151回）
+def(T.C15BX_HIDE, 'c15bx_hide', { mapColor: '#8fa6b8' }); // 首長の 背中の 肌（歩ける）
+def(T.C15BX_HIDE_EDGE, 'c15bx_hide_edge', { solid: true, mapColor: '#64798c' }); // 背中の ふち
+def(T.C15BX_MUD, 'c15bx_mud', { mapColor: '#8a6a48' }); // ぬかるみ
+def(T.C15BX_FLAT, 'c15bx_flat', { mapColor: '#b8c468' }); // たおれた 草
+def(T.C15B_BELOW, 'c15b_below', { solid: true, mapColor: '#5f9f4c' }); // 高い 岩の 下（下の けしきが 見える。map.far15）
+def(T.C15B_RTOP, 'c15b_rtop', { mapColor: '#dcc49a' }); // 渡り鳥の 岩の 上
+def(T.C15B_SPIRE, 'c15b_spire', { solid: true, mapColor: '#a07c5a' }); // 岩の 柱（上に 草と 巣）
+def(T.C15B_PERCH, 'c15b_perch', { solid: true, mapColor: '#4c9a4c' }); // 小さな 木と 小鳥（首長の 背中）
+// 第5部 第1章 第3幕（第153回）
+def(T.C15C_MOSS, 'c15c_moss', { mapColor: '#4a9454' }); // 密林の こけの 地面
+def(T.C15C_EARTH, 'c15c_earth', { mapColor: '#cfa272' }); // 村の 広場の 土
+def(T.C15C_ROOTS, 'c15c_roots', { mapColor: '#b88a5c' }); // 木の 根の 道
+def(T.C15C_DECK, 'c15c_deck', { mapColor: '#d8a868' }); // 木の 上の 板の 床
+def(T.C15C_BRIDGE_H, 'c15c_bridge_h', { mapColor: '#c08c50' }); // つり橋（よこ）
+def(T.C15C_BRIDGE_V, 'c15c_bridge_v', { mapColor: '#c08c50' }); // つり橋（たて）
+def(T.C15C_CANOPY, 'c15c_canopy', { solid: true, mapColor: '#2f7250' }); // 上から 見た 木の てっぺん（木の 上の まわり）
+def(T.C15C_WATER, 'c15c_water', { solid: true, anim: true, mapColor: '#4ab8b0' }); // 密林の 川
+def(T.C15C_FOAMW, 'c15c_foamw', { solid: true, anim: true, mapColor: '#bff0ec' }); // 滝つぼの あわ
+def(T.C15C_WETROCK, 'c15c_wetrock', { mapColor: '#8296a8' }); // 滝の うらの ぬれた 岩
+def(T.C15C_CAVEWALL, 'c15c_cavewall', { solid: true, mapColor: '#485a70' }); // 滝の うらの 岩かべ
+def(T.C15C_JCLIFF, 'c15c_jcliff', { solid: true, mapColor: '#6a7a58' }); // 密林の がけ
+def(T.C15C_JWALL, 'c15c_jwall', { solid: true, mapColor: '#1f5a3c' }); // 木が しげった かべ
+def(T.C15C_PIER, 'c15c_pier', { mapColor: '#b0a08c' }); // 入江の さんばし
+def(T.C15C_FILL, 'c15c_fill', { solid: true, talkThrough: true, mapColor: '#8a6a48' }); // 大きな 物の 足もと（絵は 左上の マスから）
+def(T.C15C_JTREE, 'c15c_jtree', { solid: true, mapColor: '#2a6a44' }); // 密林の 木
+def(T.C15C_BROAD, 'c15c_broad', { solid: true, mapColor: '#3a8a50' }); // 大きな 葉の 草
+def(T.C15C_ORCHID, 'c15c_orchid', { solid: true, mapColor: '#d878b0' }); // 密林の 花
+def(T.C15C_LIANA, 'c15c_liana', { solid: true, talkThrough: true, mapColor: '#7cb444' }); // つかまって わたる つる
+def(T.C15C_RIDEBUD, 'c15c_ridebud', { solid: true, talkThrough: true, mapColor: '#e88a4a' }); // 乗れる 大きな 花（つぼみ）
+def(T.C15C_RIDEOPEN, 'c15c_rideopen', { solid: true, talkThrough: true, mapColor: '#ffb868' }); // 乗れる 大きな 花（ひらいた）
+def(T.C15C_HOUSE1, 'c15c_house1', { solid: true, talkThrough: true, mapColor: '#58b04a' }); // 葉の 家（まるい）
+def(T.C15C_HOUSE2, 'c15c_house2', { solid: true, talkThrough: true, mapColor: '#e0a040' }); // 葉の 家（木の実）
+def(T.C15C_HOUSE3, 'c15c_house3', { solid: true, talkThrough: true, mapColor: '#8a7ad8' }); // 葉の 家（花）
+def(T.C15C_BIGDRUM, 'c15c_bigdrum', { solid: true, talkThrough: true, mapColor: '#c8643c' }); // 大きな 太鼓
+def(T.C15C_DRUMS, 'c15c_drums', { solid: true, talkThrough: true, mapColor: '#e08a4c' }); // ならんだ 太鼓
+def(T.C15C_LANTERN, 'c15c_lantern', { solid: true, mapColor: '#ffd060' }); // ひょうたんの 明かり
+def(T.C15C_TABLE, 'c15c_table', { solid: true, talkThrough: true, mapColor: '#c89058' }); // ごちそうの 食卓
+def(T.C15C_POT, 'c15c_pot', { solid: true, talkThrough: true, anim: true, mapColor: '#e8743c' }); // 大なべ
+def(T.C15C_LADDER, 'c15c_ladder', { mapColor: '#a8703c' }); // 木の 上へ のぼる はしご
+def(T.C15C_POST, 'c15c_post', { solid: true, mapColor: '#a8703c' }); // なわの くい
+def(T.C15C_GARDEN, 'c15c_garden', { solid: true, mapColor: '#7a9a4a' }); // 畑
+def(T.C15C_SIGN, 'c15c_sign', { solid: true, talkThrough: true, mapColor: '#c89a64' }); // 合図の 絵の 立て札
+def(T.C15C_BASKET, 'c15c_basket', { solid: true, mapColor: '#d8a860' }); // 木の実の かご
+def(T.C15C_CAGE, 'c15c_cage', { solid: true, talkThrough: true, mapColor: '#7a6a80' }); // 船団の おり（中に 恐竜の 子）
+def(T.C15C_CAGE_OPEN, 'c15c_cage_open', { solid: true, talkThrough: true, mapColor: '#a89aa8' }); // 開いた おり
+def(T.C15C_BARREL, 'c15c_barrel', { solid: true, talkThrough: true, mapColor: '#a8683c' }); // たる
+def(T.C15C_BARRELS, 'c15c_barrels', { solid: true, talkThrough: true, mapColor: '#a8683c' }); // つんだ たる
+def(T.C15C_SCRATE, 'c15c_scrate', { solid: true, talkThrough: true, mapColor: '#b0885c' }); // 船の 荷物
+def(T.C15C_SPOT, 'c15c_spot', { solid: true, mapColor: '#ffe890' }); // 見はりの 灯り
+def(T.C15C_POSTER, 'c15c_poster', { solid: true, talkThrough: true, mapColor: '#d85a5a' }); // 見せ物の はり紙
+def(T.C15C_ANCHOR, 'c15c_anchor', { solid: true, mapColor: '#5a6680' }); // いかり
+def(T.C15C_STEP, 'c15c_step', { mapColor: '#a8a890' }); // 川の とび石
+def(T.C15C_FLOWERS, 'c15c_flowers', { mapColor: '#7ab868' }); // 小さな 花の さく こけ
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

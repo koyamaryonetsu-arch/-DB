@@ -35,7 +35,8 @@ export function legacyParse(str) {
 }
 
 // たいこの 名前（rim は R と 同じ）。第95回 F: sh（シェイカー。さらさら した 砂の 音）
-export const DRUMS = ['k', 's', 'h', 'o', 'c', 'p', 't', 'th', 'tl', 'R', 'sh'];
+// 第150回 F: dn（大きな 太鼓「ドン」）・dk（小さな 太鼓「ドコ」の 1打）
+export const DRUMS = ['k', 's', 'h', 'o', 'c', 'p', 't', 'th', 'tl', 'R', 'sh', 'dn', 'dk'];
 const DRUM_SET = new Set([...DRUMS, 'rim']);
 const ACCENT = 1.35;
 const GHOST = 0.5;
@@ -460,6 +461,8 @@ const WAVE_HARM = {
   soft: [1, 0.28, 0.1, 0.04],
   organ: [1, 0.7, 0.45, 0, 0.3, 0, 0, 0.22],
   warm: [1, 0.42, 0.22, 0.12, 0.07, 0.04, 0.02],
+  // 声（「お」。3〜4ばんめの 倍音が 強い ＝ 小さな スピーカーでも 低い 声と 分かる）
+  voice: [0.8, 0.75, 1, 0.7, 0.28, 0.12, 0.05, 0.03],
 };
 
 function legacyWaveType(w) {
@@ -577,7 +580,7 @@ export function createBus(ctx, dest, quality = 'fine') {
 // ───────────── 新しい音の 曲 ─────────────
 const DRUM_GAIN = 1;
 // たいこごとの 大きさ（前の 音より 少し 大きく。--calib で はかった）
-const DRUM_LEVEL = { k: 0.6, s: 0.45, h: 0.5, o: 0.45, c: 0.45, p: 0.5, t: 0.6, th: 0.6, tl: 0.6, R: 0.6, sh: 0.5 };
+const DRUM_LEVEL = { k: 0.6, s: 0.45, h: 0.5, o: 0.45, c: 0.45, p: 0.5, t: 0.6, th: 0.6, tl: 0.6, R: 0.6, sh: 0.5, dn: 0.62, dk: 0.5 };
 
 class NewPlayer {
   constructor(eng, id, tr, at) {
@@ -1144,6 +1147,17 @@ export class MusicEngine {
       // 第95回 F: シェイカー（さらさら。少し おそく 立ち上がる 高い ノイズ）
       case 'sh':
         env(this.noise(t, 0.1, { type: 'bandpass', f: 6200, q: 0.9 }), vel * 0.4, 0.075, 0.012);
+        break;
+      // 第150回 F: 大きな 太鼓（低い 胴 ＋ 皮を たたく 音 ＝ スマホでも 聞こえる）・小さな 太鼓
+      case 'dn':
+        tone('sine', 150, 58, 0.16, vel * 1.15, 0.5);
+        tone('triangle', 460, 300, 0.1, vel * 0.8, 0.24);
+        if (!light) env(this.noise(t, 0.05, { type: 'bandpass', f: 900, q: 0.8 }), vel * 0.85, 0.07);
+        break;
+      case 'dk':
+        tone('sine', 250, 168, 0.07, vel * 0.9, 0.17);
+        tone('triangle', 720, 520, 0.06, vel * 0.6, 0.12);
+        if (!light) env(this.noise(t, 0.03, { type: 'bandpass', f: 1700, q: 0.9 }), vel * 0.6, 0.04);
         break;
       case 't': tone('sine', 150, 96, 0.12, vel * 0.95, 0.28); break;
       case 'th': tone('sine', 215, 140, 0.11, vel * 0.9, 0.24); break;

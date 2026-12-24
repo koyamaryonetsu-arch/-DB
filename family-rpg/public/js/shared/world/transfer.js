@@ -530,8 +530,9 @@ const packBody = (prefix, body) => {
 };
 
 // キャラクター → コード（いつも KIZUNA-6。長い ときは splitCode で 分ける）
-export function exportCode(char, now = Date.now()) {
-  return packBody(PREFIX_V6, { v: SAVE_VERSION, at: now, char: slimChar6(char) });
+// 第150回: land … 家族が つけた 名前（world/land.js の landOf。何も なければ 入れない ＝ 前と 同じ コード）
+export function exportCode(char, now = Date.now(), land = null) {
+  return packBody(PREFIX_V6, { v: SAVE_VERSION, at: now, char: slimChar6(char), ...(land ? { land } : {}) });
 }
 // 前の 形の コード（第78回〜第120回の exportCode。KIZUNA-5）。今は 出さない。前の 版で 作った コードが 読めるかの テストに 使う
 export function exportCodeV5(char, now = Date.now()) {
@@ -655,7 +656,7 @@ function finishParse(json, unslim) {
   const up = upgradeSave({ version: Number(body.v) || 1, characters: { [c.id]: c } });
   const char = up.data.characters[c.id];
   if (!char) return { ok: false, reason: 'キャラクターが読めませんでした' };
-  return { ok: true, char, at: body.at || 0 };
+  return { ok: true, char, at: body.at || 0, ...(body.land ? { land: body.land } : {}) };
 }
 
 // data（セーブ）に キャラを 入れる。もどりち: { ok, mode: 'new'|'updated'|'kept', name, reason }

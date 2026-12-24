@@ -19,6 +19,7 @@ import { CH11_OBJECTIVE_TALK } from './story-c11.js';
 import { CH12_OBJECTIVE_TALK } from './story-c12.js';
 import { CH13_OBJECTIVE_TALK } from './story-c13.js';
 import { CH14_OBJECTIVE_TALK } from './story-c14.js';
+import { CH15_OBJECTIVE_TALK } from './story-c15.js';
 import { nextPartyHint } from './secret-hints.js';
 
 // 仲間の key（NPC の id）→ 話し方
@@ -211,6 +212,8 @@ Object.assign(OBJECTIVE_TALK, CH12_OBJECTIVE_TALK);
 Object.assign(OBJECTIVE_TALK, CH13_OBJECTIVE_TALK);
 // 第4部 第3章（story-c14.js。幕が 開いて いる 時だけ。第140回 A班）
 Object.assign(OBJECTIVE_TALK, CH14_OBJECTIVE_TALK);
+// 第5部 第1章（story-c15.js。幕が 開いて いる 時だけ。第150回）
+Object.assign(OBJECTIVE_TALK, CH15_OBJECTIVE_TALK);
 
 // 目標の 文の 章（第3〜5章の 表に あれば その章。ほかは 第2章まで あつかい）
 export function objectiveChapter(objective) {
@@ -221,7 +224,7 @@ export function objectiveChapter(objective) {
   // 第3部も 第5章 あつかい（かくし要素の ヒントは ぜんぶ 出して よい だん）
   if (CH9_OBJECTIVE_TALK[o] || CH10_OBJECTIVE_TALK[o]) return 5;
   // 第4部も 第5章 あつかい（第120回 Z班）
-  if (CH12_OBJECTIVE_TALK[o] || CH13_OBJECTIVE_TALK[o] || CH14_OBJECTIVE_TALK[o]) return 5;
+  if (CH12_OBJECTIVE_TALK[o] || CH13_OBJECTIVE_TALK[o] || CH14_OBJECTIVE_TALK[o] || CH15_OBJECTIVE_TALK[o]) return 5;
   if (CH4_OBJECTIVE_TALK[o]) return 4;
   if (CH3_OBJECTIVE_TALK[o] || o === C3_LEAD_OBJECTIVE) return 3;
   return 2;
