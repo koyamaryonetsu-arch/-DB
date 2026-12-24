@@ -228,6 +228,10 @@ export const T = {
   C15A_SFLOOR: 1350, C15A_SWALL: 1351, C15A_SRAMP: 1352, C15A_PEARL: 1353, C15A_CORAL: 1354, C15A_UPHOLE: 1355, C15A_ASH: 1356, C15A_DRUM: 1357,
   C15A_STOP: 1358, C15A_SKY: 1359, C15A_HORN: 1360,
   C15AX_TENTSPOT: 1401, C15AX_ROPE: 1402, C15AX_LID: 1403, C15AX_BATH: 1404, C15AX_PICTURE: 1405, C15AX_BIGDRUM: 1406, C15AX_DOWNHOLE: 1407, C15AX_LINE: 1408, C15AX_BASE: 1409,
+  // 第5部 第1章 第2幕の 絵の 係の 物（第151回。1441〜1500。render/tiles-c15b.js）
+  C15B_BELOW: 1441, C15B_RTOP: 1442, C15B_SPIRE: 1443, C15B_PERCH: 1444,
+  // 第5部 第1章 第2幕の 物語の 係の 物（第151回。1501〜1520。render/tiles-c15bx.js）
+  C15BX_HIDE: 1501, C15BX_HIDE_EDGE: 1502, C15BX_MUD: 1503, C15BX_FLAT: 1504,
   // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
   TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
@@ -1392,6 +1396,15 @@ def(T.C15AX_BIGDRUM, 'c15ax_bigdrum', { solid: true, talkThrough: true, mapColor
 def(T.C15AX_DOWNHOLE, 'c15ax_downhole', { mapColor: '#6a5068' }); // 下への 口・外への 口
 def(T.C15AX_LINE, 'c15ax_line', { solid: true, talkThrough: true, mapColor: '#f0ece0' }); // ほした 服
 def(T.C15AX_BASE, 'c15ax_base', { solid: true, mapColor: '#f0e4c8' }); // 巻き貝の 下の 砂（入れない）
+// 第5部 第1章 第2幕（第151回）
+def(T.C15BX_HIDE, 'c15bx_hide', { mapColor: '#8fa6b8' }); // 首長の 背中の 肌（歩ける）
+def(T.C15BX_HIDE_EDGE, 'c15bx_hide_edge', { solid: true, mapColor: '#64798c' }); // 背中の ふち
+def(T.C15BX_MUD, 'c15bx_mud', { mapColor: '#8a6a48' }); // ぬかるみ
+def(T.C15BX_FLAT, 'c15bx_flat', { mapColor: '#b8c468' }); // たおれた 草
+def(T.C15B_BELOW, 'c15b_below', { solid: true, mapColor: '#5f9f4c' }); // 高い 岩の 下（下の けしきが 見える。map.far15）
+def(T.C15B_RTOP, 'c15b_rtop', { mapColor: '#dcc49a' }); // 渡り鳥の 岩の 上
+def(T.C15B_SPIRE, 'c15b_spire', { solid: true, mapColor: '#a07c5a' }); // 岩の 柱（上に 草と 巣）
+def(T.C15B_PERCH, 'c15b_perch', { solid: true, mapColor: '#4c9a4c' }); // 小さな 木と 小鳥（首長の 背中）
 
 export function isSolid(id) {
   return TILE_INFO[id]?.solid ?? true;

@@ -431,7 +431,7 @@ const seen = (x, k) => !!x.c?.[SEEN[k]];
 const see = (k) => ['call', async (run) => { for (const m of [run.init, ...run.everyone]) if (m?.char) Object.defineProperty(m.char, SEEN[k], { value: true, enumerable: false, configurable: true, writable: true }); }];
 export function c15bScripts(open, OLD = {}) {
   const on = (f) => (x) => (open ? f(x) : []);
-  return {
+  const out = {
     c15a_deep: (x) => (open && x.flag(C15B_NEED) ? [] : OLD.c15a_deep?.(x) || []),
     c15b_drum_event: on((x) => (x.flag(C15B_NEED) && !x.flag(C15B.start) ? drumScene() : [])),
     c15b_look1_event: on((x) => (x.flag(C15B.start) && !x.flag(C15B.view) ? look1Scene(x) : [])),
@@ -444,6 +444,11 @@ export function c15bScripts(open, OLD = {}) {
     c15b_dosun_event: on((x) => (x.flag(C15B.boss) ? [...S(DO, '…すう。　…ぐう。'), ...((Number(x.c?.quests?.c15bFun) || 0) & (1 << C15B_FUN.indexOf('c15bf_plush')) ? [] : [...N('いびきに合わせて何かが転がってきた。\n…ドスンにそっくりだ。'), giveFun('c15bf_plush')])] : x.flag(C15B.mid) ? [see('dosun'), ...dosunScene(!seen(x, 'dosun'))] : [])),
     c15b_smoke_event: on((x) => (x.flag(C15B.boss) && !x.flag(C15B.act2) ? smokeScene() : [])),
   };
+  // 行き来は、リーダーが もう むこうに いても できる（後から 来た 人・残った 人が、背中や 岩へ 追いつける・岩から もどれる）。はじめて 登る 場面だけは いっしょに
+  out.c15b_mother.splitIf = (x) => x.flag(C15B_MARK.climb);
+  out.c15b_ride.splitIf = () => true;
+  out.c15b_head.split = true; // 背中の 1日: すきな ことを 分かれて（首の 先は、池や 巣から 遠い）
+  return out;
 }
 export const CH15B_STORY_SCRIPTS = ['c15b_drum_event', 'c15b_look1_event', 'c15b_look2_event', 'c15b_look3_event', 'c15b_herd_event', 'c15b_mother', 'c15b_ride', 'c15b_head', 'c15b_wing_event', 'c15b_dosun_event', 'c15b_smoke_event'];
 

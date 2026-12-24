@@ -88,6 +88,7 @@ import { attachC14b } from './c14b.js';
 import { attachC14c } from './c14c.js'; // 第147回 A役: 第4部 第3章 第3幕
 // 第150回: 第5部 第1章 第1幕「大きな足跡」（maps/c15a.js）
 import { attachC15a } from './c15a.js';
+import { attachC15b } from './c15b.js'; // 第151回: 第2幕「草の海」
 
 const V = (x, y) => [PLACES.village.x + x, PLACES.village.y + y];
 const TW = (x, y) => [PLACES.town.x + x, PLACES.town.y + y];
@@ -443,6 +444,7 @@ function buildMaps() {
   attachC14c(maps);
   // 第5部 第1章 第1幕: 遠い 海・はじまりの 海岸・草の 海の 入口・貝がらの どうくつ・まつりの 村の 大きな 葉（maps/c15a.js。第4部の あと）
   attachC15a(maps);
+  attachC15b(maps); // 第2幕: 草の 海・首長の 背中・渡り鳥の 岩・丸い 所（maps/c15b.js）
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);
   // 第92回 D班: 第2幕の あとの より道と お仕事いらい 39〜41（大地の下が できた あと。maps/c9bd-side.js）

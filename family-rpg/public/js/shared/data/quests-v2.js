@@ -31,6 +31,11 @@ import { C14B, PART4_C14B_OPEN } from '../maps/c14b-flags.js';
 import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
 import { QV_MEET_C14C, A11, a11Count } from './quests-v2-c14c.js';
 import { C14B_ART } from '../maps/c14b-names.js';
+// 第150回: 第5部 第1章 第1幕の 出会いクエスト 3つ（表は quests-c15a.js。幕が 開いて いる 間だけ）
+import { PART5_C15A_OPEN } from '../maps/c15a-flags.js';
+import { QV_MEET_C15A } from './quests-c15a.js';
+import { PART5_C15B_OPEN } from '../maps/c15b-flags.js';
+import { QV_MEET_C15B } from './quests-c15b.js'; // 第151回 第2幕（a21〜a23）
 // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（表は quests-b.js。遊びの 中みは world/qv-scenes*.js）
 import { QB_MEET, isQb, qbText } from './quests-b.js';
 
@@ -151,6 +156,8 @@ export const QV_MEET_C14B = [
 if (PART4_C14B_OPEN) QV_MEET.push(...QV_MEET_C14B);
 // 第147回 A役: 第4部 第3章 第3幕（data/quests-v2-c14c.js）
 if (PART4_C14C_OPEN) QV_MEET.push(...QV_MEET_C14C);
+if (PART5_C15A_OPEN) QV_MEET.push(...QV_MEET_C15A);
+if (PART5_C15B_OPEN) QV_MEET.push(...QV_MEET_C15B);
 QV_MEET.push(...QB_MEET);
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
 export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, q]));
@@ -342,6 +349,7 @@ export function qvTitles(c) {
 // 受けている（A の すすみの 文・B の 手がかり）
 export function meetText(q, c) {
   const p = qvStep(c, q.id), b = qvBits(c, q.id);
+  if (q.text) return q.text(p, b, (k) => !!c?.flags?.[k]);
   switch (q.id) {
     case 'a1': return p <= 2 ? '灯台島の発電機を調べよう' : p === 3 ? '発電機を直そう（設備屋の出番）' : p === 4 ? '灯台島の配電盤を調べよう' : 'カモメ港のミナトに知らせよう';
     case 'a2': return p <= 2 ? `里の雪を集めよう ${bitCount(b)}/3` : 'ユキマルと、雪の竜を作ろう';
@@ -398,6 +406,7 @@ export function qvSubQuests(c) {
     const base = { qv: true, name: q.name, text: meetText(q, c), hint: meetText(q, c) };
     // 第142回 Q: 遊ぶ 所は どれも 待って いる 人の そば（くわしい 所は 場面の 中で 分かる）
     if (isQb(q.id)) { out.push({ ...base, who: q.npc, ready: false }); continue; }
+    if (q.find) { const to = q.find(p, b, f); out.push(to ? { ...base, who: q.npc, find: to, ready: false } : { ...base, who: q.npc, ready: true }); continue; }
     if (q.id === 'a1') out.push(p >= 5 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: p >= 4 ? 'qv_a1_panel' : 'qv_a1_gen', ready: false });
     if (q.id === 'a2') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a2_snow${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a3') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a3_item${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });

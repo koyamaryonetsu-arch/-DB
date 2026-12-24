@@ -32,6 +32,8 @@ function wood() { const p = new Painter(18, 12); p.rect(2, 6, 14, 4, '#a88860');
 function smoke(f) { const p = new Painter(20, 44); for (let i = 0; i < 9; i++) { const y = 40 - ((i * 5 + (f % 2) * 2.5) % 42), t = (40 - y) / 42; p.ellipse(10 + Math.sin(y / 6) * (1 + t * 3), y, 2 + t * 3, 2 + t * 2, `rgba(236,240,246,${(0.75 - t * 0.55).toFixed(2)})`); } return { p, oc: null }; }
 // 四角い 足跡（だれの 物かは だれも 言わない）
 function iron() { const p = new Painter(18, 24); p.rect(2, 2, 14, 12, '#9a8a8e'); p.rect(3, 3, 12, 10, '#6e6066'); p.rect(4, 16, 10, 6, '#9a8a8e'); p.rect(5, 17, 8, 4, '#6e6066'); for (const [x, y] of [[4, 4], [13, 4], [4, 11], [13, 11]]) p.set(x, y, '#4a4046'); return { p, oc: null }; }
+// 小さな 三本指の 足跡（攻めの クエスト「夜食どろぼうの足跡」）
+function track() { const p = new Painter(24, 18), C = '#a8855a', D = '#8a6a44'; for (const [x, y] of [[4, 13], [11, 8], [18, 4]]) { p.rect(x, y, 3, 3, C); p.hline(x, x + 2, y + 2, D); for (const [a, b] of [[-1, -2], [1, -3], [3, -2]]) p.set(x + a, y + b, C); p.set(x + 1, y - 2, D); } return { p, oc: null }; }
 const small = (fn, f) => { const p = new Painter(17, 18); p.ellipse(8, 16.4, 4.5, 1.1, 'rgba(20,30,20,0.25)'); fn(p, f); return { p, oc: '#2a2430' }; };
 
 export function paintC15axSpecial(kind, dir, f) {
@@ -43,9 +45,10 @@ export function paintC15axSpecial(kind, dir, f) {
   if (k === 'wood') return wood();
   if (k === 'smoke') return smoke(f);
   if (k === 'iron') return iron();
+  if (k === 'track') return track();
   return null;
 }
-export const C15AX_SPECIALS = [...Object.keys(FLOWERS), ...Object.keys(BUGS), ...Object.keys(FISH), 'wood', 'smoke', 'iron'].map((k) => `c15ax_${k}`);
+export const C15AX_SPECIALS = [...Object.keys(FLOWERS), ...Object.keys(BUGS), ...Object.keys(FISH), 'wood', 'smoke', 'iron', 'track'].map((k) => `c15ax_${k}`);
 
 // ───── 絵の 係の 絵が ない 間の かわり ─────
 const B = { d: '#3e7a68', b: '#5aa88e', l: '#8ad4b4', y: '#fff0c8', o: '#f0a85a' };
