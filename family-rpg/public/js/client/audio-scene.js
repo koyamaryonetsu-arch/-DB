@@ -659,11 +659,11 @@ export function land16Intensity(mapId, hasFlag = () => false) {
   const on = (f) => { try { return !!hasFlag(f); } catch { return false; } };
   return { c16b_volcano: on('c16_act2') ? 1 : 0.7, c16c_ice: ICE16_LEVELS[[1, 2, 3, 4, 5].filter((i) => on(`c16c_l${i}`)).length], c16d_forest: FOREST16_LEVELS[mapId] ?? 0.6 };
 }
-// 第3章の 土地の 曲: 風鈴の 森（c17a）は 第1幕の あと（c17_act1）声と 遠い 太鼓
-export const LAND17_TRACKS = ['c17a'];
+// 第3章の 土地の 曲: 風鈴の 森（c17a）は 第1幕の あと（c17_act1）声と 遠い 太鼓 ／ 子守り歌（c17b）は ゆりかごの 間 0.6・船の 庭 1（みんなの 声）
+export const LAND17_TRACKS = ['c17a', 'c17b'];
 export function land17Intensity(mapId, hasFlag = () => false) {
   const on = (f) => { try { return !!hasFlag(f); } catch { return false; } };
-  return { c17a: on('c17_act1') ? 1 : 0.7 };
+  return { c17a: on('c17_act1') ? 1 : 0.7, c17b: mapId === 'c17b_garden' ? 1 : 0.6 };
 }
 export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
 

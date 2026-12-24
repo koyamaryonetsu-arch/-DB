@@ -72,7 +72,8 @@ import { C16B_MUSIC, C16C_MUSIC } from './audio-c16bc.js';
 import { hideC16d } from '../shared/maps/c16d-flags.js';
 import { C16D_MUSIC } from './audio-c16d.js';
 import { hideC17a } from '../shared/maps/c17a-flags.js';
-import { C17A_MUSIC } from './audio-c17ab.js';
+import { hideC17b } from '../shared/maps/c17b-flags.js';
+import { C17A_MUSIC, C17B_MUSIC } from './audio-c17ab.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -1023,6 +1024,8 @@ hideC16d(TRACKS, C16D_MUSIC);
 // 第5部: 第3章の 曲（audio-c17ab.js・audio-c17cd.js。新しい id だけ）
 overlayTracks(TRACKS, C17A_MUSIC);
 hideC17a(TRACKS, C17A_MUSIC);
+overlayTracks(TRACKS, C17B_MUSIC);
+hideC17b(TRACKS, C17B_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;

@@ -3,6 +3,8 @@
 //
 // ・c17a … 板の 葉が 風で 鳴る 森（ニ長調 80）。右と 左の 風鈴は 7歩ごとと 5歩ごと。はやさが ちがうので、同じ 鳴り方に なかなか もどらない。はぐるまや 工場の 音は つかわない
 //     はじめに 1回だけ、中からの 返事（へたな「ドン、ドコ、ドン」）→ 葉が 一斉に 鳴る
+// ・c17b … 子守り歌（ト長調 8分の6 72）。ふしは 船団の 曲 c15c_boss（CREW5_MOTIF）と 同じ 形・同じ きざみで、短調を 長調に、はやさを 半分より ゆっくりに した 物。
+//     船長が 毎晩 歌って いた うた。場面でも 家族への 文でも 言わない（後で 気づく 人だけ 気づく）。庭では みんなの 声が いっしょに 歌う
 import { C9A_TOOLS } from './audio-c9a.js';
 import { drone } from './audio-c15a.js';
 
@@ -71,8 +73,50 @@ const c17a = {
   loopFrom: 1,
 };
 
-for (const tr of [c17a]) tr.ch = oldView(tr);
-export const C17AB_LINES = { leafA: LEAF_A };
+// ═════════════ c17b: 子守り歌（ト長調 8分の6 72）═════════════
+export const LULL5_LEVELS = { c17b_cradle: 0.6, c17b_garden: 1 }; // ゆりかごの 間・船の 庭
+export const LULL5_LAYERS = [['wood_flute', 'bass', 'marimba', 'choir'], ['bell', 'choir']];
+const LL = {
+  A: ['G', 'G', 'D', 'G', 'C', 'G', 'D', 'G'],
+  B: ['Em', 'Bm', 'C', 'G', 'Am', 'Em', 'D', 'D'],
+};
+// 1〜6小節めは 船団の ふし（CREW_A）と 音の 上がり下がりも 長さも 同じ。船団は 7小節めで つまずくが、こちらは つまずかない
+const LULL_A = ['G5:4! D5:2 G5:4 A5:2', 'B5:4 A5:2 G5:6', 'F#5:4 A5:2 D6:4 C6:2', 'B5:4 G5:2 D5:4 r:2', 'E5:4! G5:2 C6:4 B5:2', 'B5:4 A5:2 G5:4 D5:2', 'D5:4 E5:2 F#5:4 A5:2', 'G5:9 r:3'];
+const LULL_B = ['G5:4! B5:2 E6:6', 'D6:4 B5:2 F#5:6', 'E5:4 G5:2 C6:6', 'B5:4 G5:2 D5:6', 'C6:4! E6:2 A5:6', 'B5:4 G5:2 E5:6', 'F#5:4 A5:2 D6:4 C6:2', 'A5:9 r:3'];
+const LULL_A2 = [...LULL_A.slice(0, 6), 'D5:4 F#5:2 A5:4 F#5:2', 'G5:9 r:3'];
+const octDown = (list) => bars(list).replace(/([A-G]#?)(\d):/g, (_, k, o) => `${k}${o - 1}:`);
+const S12 = { sp: SHARP, bar: 12 };
+const drone12 = (prog, lo, mods) => drone(prog, lo, { mods }).replace(/:16/g, ':12');
+const lullSec = (prog, mel, { bass = '1:12', rock = '0:2 2:2? 1:2? 2:2 3:2? 1:2?', star = ['r:8 4:4?', 'r:2 3:4? r:6', 'r:12', 'r:6 2:2? 3:4?'] } = {}) => [
+  bars(mel),
+  bassLine(prog, bass, { lo: 38, ...S12 }),
+  arp(prog, rock, { center: 62, ...S12 }), // ゆりかごが ゆれる
+  drone12(prog, 50, '?'),
+  arp(prog, star, { center: 78, ...S12 }), // 天井の 空の、小さな 光
+  octDown(mel), // みんなの 声
+];
+const c17b = {
+  bpm: 72, bar: 12, reverb: 0.55, fill: 0, night: {},
+  parts: [
+    { i: 'wood_flute', v: 0.155, role: 'lead', minIntensity: 0 },
+    { i: 'bass', v: 0.12, role: 'bass', minIntensity: 0 },
+    { i: 'marimba', v: 0.13, role: 'harmony', minIntensity: 0, pan: -0.2 },
+    { i: 'choir', v: 0.075, role: 'harmony', minIntensity: 0, pan: 0 },
+    { i: 'bell', v: 0.11, role: 'harmony', minIntensity: 0.95, pan: 0.3 },
+    { i: 'choir', v: 0.095, role: 'harmony', minIntensity: 0.95, pan: 0.1 },
+  ],
+  sections: {
+    A: lullSec(LL.A, LULL_A),
+    B: lullSec(LL.B, LULL_B, { bass: '1:6 5:6' }),
+    A2: lullSec(LL.A, LULL_A2, { bass: '1:6 5:6?' }),
+  },
+  form: ['A', 'B', 'A2'],
+  loopFrom: 0,
+};
+
+for (const tr of [c17a, c17b]) tr.ch = oldView(tr);
+export const C17AB_LINES = { leafA: LEAF_A, lullA: LULL_A };
 // 曲の id は 第5部 第3章の 約束の 名前（かえない）
 export const C17A_MUSIC = { c17a };
-export const C17AB_MUSIC_IDS = [...Object.keys(C17A_MUSIC)];
+export const C17B_MUSIC = { c17b };
+export const C17AB_MUSIC_IDS = [...Object.keys(C17A_MUSIC), ...Object.keys(C17B_MUSIC)];

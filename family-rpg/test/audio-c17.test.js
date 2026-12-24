@@ -5,18 +5,21 @@ import assert from 'node:assert/strict';
 import { _TRACKS, TRACK_IDS } from '../public/js/client/audio.js';
 import * as AB from '../public/js/client/audio-c17ab.js';
 import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
-import { compileTrack, midiOf, MusicEngine } from '../public/js/client/music-engine.js';
+import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
+import { C15C_LINES } from '../public/js/client/audio-c15c.js';
+import { compileTrack, midiOf, MusicEngine, parseNotes } from '../public/js/client/music-engine.js';
 import { TRACK_NAMES } from '../public/js/client/audio-names.js';
 import { TRACK_TRIM } from '../public/js/client/audio-trim.js';
 import { checkText, gameFiles } from '../tools/kanji-check.mjs';
 import { SceneAudio, land17Intensity, LAND17_TRACKS } from '../public/js/client/audio-scene.js';
 
-const MUSIC = { ...AB.C17A_MUSIC };
-const OPEN = { c17a: PART5_C17A_OPEN };
-const RANGE = { c17a: [80, 88] }; // くり返しの ひとまわり（秒）
+const MUSIC = { ...AB.C17A_MUSIC, ...AB.C17B_MUSIC };
+const OPEN = { c17a: PART5_C17A_OPEN, c17b: PART5_C17B_OPEN };
+const RANGE = { c17a: [80, 88], c17b: [55, 65] }; // くり返しの ひとまわり（秒）
 const IDS = Object.keys(OPEN);
 const secOf = (c, nm) => (c.segs[nm].steps * 60) / (c.segs[nm].bpm || c.bpm) / 4;
 const formSec = (c, form, from = 0) => form.slice(from).reduce((a, n) => a + secOf(c, n), 0);
+const melOf = (list) => parseNotes([list].flat().join(' ')).map((e) => ({ len: e.len, m: e.f ? Math.round(midiOf(e.f)) : null }));
 const pcOf = (m) => ((m % 12) + 12) % 12;
 const timeline = (p) => {
   let t = 0;
@@ -129,6 +132,18 @@ test('第5部 第3章: 風鈴の 森 … 左右の 風鈴が ずれて 鳴る・
   const seg = compileTrack(_TRACKS.c17a).segs.A, [l, r] = [2, 3].map((i) => timeline(seg.parts[i]).filter((e) => e.m !== null).map((e) => e.t));
   assert.ok(l.length > 14 && r.length > 20); assert.ok(l.filter((t) => r.includes(t)).length <= 5, '同時に 鳴るのは たまに');
   assert.ok(!_TRACKS.c17a.sections.A.some((x) => / R:| h:/.test(` ${x}`)), 'かたい 機械の 音は 入れない');
+});
+
+test('第5部 第3章: 子守り歌は 船団の ふしと 同じ 形（短調 → 長調）・庭では みんなの 声', () => {
+  layersOf('c17b', [0.6, 1], AB.LULL5_LAYERS, []);
+  for (const [m, v] of Object.entries(AB.LULL5_LEVELS)) assert.equal(land17Intensity(m).c17b, v, m);
+  const a = melOf(C15C_LINES.crewA.slice(0, 6)), b = melOf(AB.C17AB_LINES.lullA.slice(0, 6));
+  assert.deepEqual(b.map((e) => e.len), a.map((e) => e.len), '同じ きざみ');
+  const up = (l) => l.filter((e) => e.m !== null).map((e, i, x) => (i ? Math.sign(e.m - x[i - 1].m) : 0));
+  assert.deepEqual(up(b), up(a), '同じ 上がり下がり');
+  const d = b.map((e, i) => (e.m === null ? 0 : e.m - b[0].m - (a[i].m - a[0].m)));
+  assert.ok(d.every((x) => x >= 0 && x <= 1), `短い 3度・6度が 長く なるだけ: ${d}`); assert.ok(d.filter((x) => x === 1).length >= 5);
+  const spd = (id) => _TRACKS[id].bpm; assert.ok(spd('c17b') < spd('c15c_boss') / 2, 'ずっと ゆっくり');
 });
 
 test('第5部 第3章: 土地の 曲の 強さは イベントの 曲の 時も 送る', () => {
