@@ -295,3 +295,18 @@
 - 第1幕の絵（rec-c15a-art）につないである: `c15-dino-parts.js`（`king`）・`c15-scene-parts.js`・`c15-scenery.js`（`SCENE_OF`・地図ごとの1まい `setFor`・`printCanvas` の `kingnest`/`iron`）・`tiles-c15a.js`（`isC15a`・`C15A_EXT`）・`tiles-c9a.js`・`field.js`・`field3d.js`（`King3D`・`C15D_WALLS`）
 - 第2・3幕の絵がなくても動く形にした: `c15d-kit.js`（`mon-fine-c15a.js` の道具と同じ）・`c15d-bg-kit.js`（`c15c-bg.js` の道具と同じ）・`c15-fine-fallback.js`（これまでの絵の代わり）
 - 王の部品の絵（`c15d-king-art.js`・`c15d-egg-art.js`・`c15d-king-parts.js`）と `render/c15d-king.js` は、消えたので合格した画像を見本に描き直した
+
+## 実装メモ: 絵（第1章 第2幕「草の海」。第151回 絵の係）
+
+※ 12/24に枝ごと消えたので、合格した画像と記録から作り直した（魔物・背景・立っている物は、画像を見本に描き直し。岩の絵 `rockSheet` は記録のとおり）。
+
+| ファイル（`client/render/`） | 中身 |
+|---|---|
+| `mon-fine-c15b.js`・`mon-fine-c15b-boss.js`・`c15b-art.js` | 魔物6・中ボス（`~dive` `~tired`）・ボス（`~ball` `~dizzy` `~sleep`）。わく: スタコラドリ40×46・カクレンボウ46×30・ハナセオイ46×38・モグモグラン44×36・ワタゲマル38×38・スケルトンボ50×36・オオツバサ132×100・ドスン140×98。花・草・羽の道具（`flower` `blade` `spots` `toes`）と色（`TEAL` `CORAL` `CREAM` `GRASS` `LEAF` `STRAW` `PETALS`）は第3幕でも使う |
+| `c15b-bg.js` | 戦いの背景 `c15b_sea`・`c15b_rock`・`c15b_nest`・`c15b_back`（どれも `_night`。夜は同じ絵の色を `tone` でしずめる） |
+| `c15b-ground.js` | 地面にしく大きな1枚の絵。`map.prints` に `{ art: 'look' ｜ 'rock' ｜ 'nest', x, y（まん中）, w, h（マス）, dry: true }`。`rock` は `cells`（岩のマス）・`drop(x, y)`（南が高いがけ）・`edge`（地図の南のはしの列）も |
+| `c15b-scene-parts.js` | 立っている物: `spire0〜2`（岩の柱）・`perch`（小鳥の木）・`bigfeather`・`birdnest`（ひなとたまご。人が上にのれる）・`daisies`・`shroom`。`map.scenery` に名前で置く |
+| `tiles-c15b.js` | 1441 `C15B_BELOW`（高い岩の下。絵はかかず、下のけしきが見える。`map.far15: true` といっしょに）・1442 `C15B_RTOP`・1443 `C15B_SPIRE`・1444 `C15B_PERCH` |
+
+- 首長の背中の体は `client/c15b-view.js` の `bodyCanvas`
+- テスト: `test/c15b-art.test.js`

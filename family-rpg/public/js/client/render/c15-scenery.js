@@ -24,14 +24,14 @@ export const SCENE_OF = {
   [t('DRIFT')]: [['drift'], 0.5, 0.86, 0], [t('BONE')]: [['bone'], 0.5, 0.9, 0], [t('BIGSHELL')]: [['bigshell'], 0.5, 0.92, 0], [t('SHELL2')]: [['shell2'], 0.5, 0.92, 0],
   [t('TENT_NW')]: [['tent'], 1, 1.8, 0], [t('TENT2')]: [['tent2'], 1, 1.85, 0], [t('HUT')]: [['hut'], 1, 1.85, 0], [t('PIT')]: [['pit'], 0.5, 0.9, 0], [t('FIRE')]: [['fire0'], 0.5, 0.9, 0], [t('LOG')]: [['log'], 0.5, 0.84, 0],
   [t('BOARD')]: [['board'], 0.5, 0.84, 0], [t('STALL')]: [['stall'], 0.5, 0.9, 0], [t('NEST')]: [['nest'], 0.5, 0.78, 0], [t('CRATES')]: [['crates'], 0.5, 0.9, 0], [T.C15AX_TENTSPOT]: [['tentroll'], 0.5, 0.9, 0], [T.C15AX_ROPE]: [['stake'], 0.5, 0.9, 0], [T.C15AX_LINE]: [['washing'], 0.5, 0.9, 0],
-  [t('PEARL')]: [['pearl0'], 0.5, 0.86, 0], [t('CORAL')]: [['coral'], 0.5, 0.86, 0.06], [t('DRUM')]: [['drum'], 0.5, 0.86, 0], [t('HORN')]: [['horn'], 0.5, 0.92, 0],
+  [t('PEARL')]: [['pearl0'], 0.5, 0.86, 0], [t('CORAL')]: [['coral'], 0.5, 0.86, 0.06], [t('DRUM')]: [['drum'], 0.5, 0.86, 0], [t('HORN')]: [['horn'], 0.5, 0.92, 0], [T.C15B_SPIRE]: [['spire0', 'spire1', 'spire2'], 0.5, 0.86, 0], [T.C15B_PERCH]: [['perch'], 0.5, 0.86, 0],
   // 第154回 第4幕（絵は c15d-scene-parts.js。門 bonegate・アーチ ribs0・ribs1・巣 nestback・nestfront は map.scenery で）
   [d('BONES')]: [['bones'], 0.5, 0.88, 0.05], [d('VERT')]: [['vert'], 0.5, 0.88, 0], [d('FEMUR')]: [['femur'], 1, 0.88, 0], [d('HIDE')]: [['hide'], 1, 0.9, 0], [d('AMMON')]: [['ammon'], 0.5, 0.88, 0], [d('BTREE')]: [['dtree0', 'dtree1'], 0.5, 0.86, 0.1], [d('BUSH')]: [['redbush'], 0.5, 0.86, 0.08],
   [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['shroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
 };
 const ANIM = { blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900] }; // 名前の おわりの 数字が コマ
 const SIZE = { palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
-const LOW = new Set(['nest']); // 人が 上に のる
+const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
 const FLIPS = /^(bones|dtree|redbush|drock|tusk|shroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 const LIKE = { birdnest: 'nest' }; // 絵の 係の 物が できる までの かわり
 let set = null, last = null; const sets = new Map();
