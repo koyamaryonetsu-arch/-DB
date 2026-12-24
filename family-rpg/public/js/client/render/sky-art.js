@@ -1,6 +1,8 @@
 // 空の 旅と 夜の 人の ドット絵（すべて オリジナル）
 // ・風の大鳥フウラ（ひとりで とぶ すがた・人を のせた すがた）
 // ・ゆうれいの 女の子・星見の丘で 光る もの
+import { slotMachineFrame } from './casino-symbols.js';
+import { symbolCanvas } from './casino.js';
 import { Painter, scale2x, rimShade, outline2, makeCanvas, ctxOf, flipCanvas } from './pixel.js';
 import { paintHuman, npcOpts, CW, CH } from './chars.js';
 import { drawRider, CanvasLru } from './rider.js';
@@ -228,6 +230,8 @@ export function skyNpcSprite(kind, dir, frame) {
     // 第5章: 星の羽を えた アステル（render/ch5-dragon.js）
     case 'star_dragon': return starDragonCanvas(dir, frame);
     case 'ghost_girl': return ghostCanvas(dir, frame);
+    // 第141回: カジノの スロット台（こまかい 絵・ランプと 絵がらが 動く。render/casino-symbols.js）
+    case 'slot': return slotMachineFrame(symbolCanvas, performance.now());
     case 'night_glint': return glintCanvas(frame);
     default: return null;
   }

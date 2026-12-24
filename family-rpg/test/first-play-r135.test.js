@@ -85,7 +85,7 @@ function allChoices() {
   for (const d of dirs) for (const f of readdirSync(join(ROOT, d))) {
     if (!f.endsWith('.js')) continue;
     const s = readFileSync(join(ROOT, d, f), 'utf8');
-    const re = /\[\s*'choice'\s*,/g;
+    const re = /\[\s*'choice'\s*,|(?<!function )\baskAgain\(/g; // askAgain … まちがえた 答えが へる 問い（fq-common.js。第140回）
     for (let m = re.exec(s); m; m = re.exec(s)) {
       const [ask, a] = readArg(s, m.index + m[0].length);
       const [opts, b] = readArg(s, a);

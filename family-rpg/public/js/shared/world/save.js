@@ -29,6 +29,7 @@ import { repairFeats } from './phantom.js';
 // 第114回 A2班: 弱点の しるしの きろく
 import { wkSet, wkJoin } from '../skill-identity.js';
 // 第67回 B: モンスター闘技場の 記録
+import { repairGot } from '../got-order.js';
 import { repairMonArena } from '../data/monarena.js';
 // 第88回 G3班: まぼろしの回廊の 勝った 記録（data/rivals-r88.js）
 import { repairRivals } from '../data/rivals-r88.js';
@@ -222,6 +223,8 @@ export function repairChar(c, id) {
   // 第37回 B: 宝の地図の クリア数（カジノの 段）。むかしの セーブは 1回だけ のこっている きろくから 数える（版は 上げない）
   if (id && !c.species) ensureTmClears(c);
   repairSecret(c); // ひみつのダンジョンの 記録（なくても よい。新しい 項目なので 版は 上げない）
+  // 第144回: 入手順（自分の キャラだけ。ない ときは 今の ならびから。新しい 項目なので 版は 上げない。shared/got-order.js）
+  if (!c.species && (c.got !== undefined || (c.id && !String(c.id).includes(':')))) repairGot(c);
   repairAlchemy(c); // れん金がま（第32回。なくても よい）・もう たおした ボスの 品
   repairMonArena(c); // 第67回 B: モンスター闘技場の 記録（なくても よい。data/monarena.js）
   repairRivals(c); // 第88回 G3班: まぼろしの回廊の 勝った 記録（なくても よい。data/rivals-r88.js）

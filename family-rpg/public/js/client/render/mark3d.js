@@ -5,7 +5,7 @@
 //   ・行き来する 所（階段・くさり・縄ばしご）… 立体の 形で 見せる（上りは 段・下りは 穴。くさりは 太く 明るい 絵）。
 //     階段の 手前の 高い かべは ひくく して かくさない。矢印などの 目じるしは つけない
 //   ・宝箱・とびら・しかけ … これまでどおり 立てた 絵（ふちどり つき）で 見せる
-//   ・ほかの しるしと まぜない: きらきら（白と 黄色の 十字）・宝の地図（赤むらさきの 光の 柱）
+//   ・ほかの しるしと まぜない: きらきら（白と 黄色の 十字）・宝の地図（赤むらさきの 光の 柱）・宝の地図の 階段（金色／青い 灰色と 旗。render/tiles-tmap.js）
 //
 // ここは 絵と きまり だけ（three.js は つかわない。テストで しらべる）
 import { T } from '../../shared/tiles.js';
@@ -33,7 +33,7 @@ export function stairCuts(w, h, idAt, blockH) {
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const id = idAt(x, y);
-      if (id !== T.STAIRS_UP && id !== T.STAIRS_DOWN) continue;
+      if (id !== T.STAIRS_UP && id !== T.STAIRS_DOWN && id !== T.TM_STAIRS_NEW && id !== T.TM_STAIRS_DONE) continue;
       for (let k = 1; k <= CUT_H.length; k++) {
         const yy = y + k;
         if (yy >= h) break;

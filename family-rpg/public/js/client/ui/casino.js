@@ -5,8 +5,9 @@ import { el } from './dom.js';
 import { Counter, itemInfo } from './counter.js';
 import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
-import { putSymbol, symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js';
-import { celebrate, stopFx, winLevel, casinoSfx } from './casino-fx.js';
+import { symbolURL, cardCanvas, iconURL, CARD_SIZE } from '../render/casino.js';
+import { SlotMachine, MW, MH } from '../render/slot-machine.js';
+import { celebrate, stopFx, winTier, casinoSfx } from './casino-fx.js';
 import { ITEMS } from '../../shared/data/items.js';
 import { itemCount } from '../../shared/stats.js';
 import { TICKET_COINS } from '../../shared/data/sugoroku.js';
@@ -271,11 +272,10 @@ class Focus {
 }
 
 // ───────────── スロット ─────────────
-const RW = 296, RH = 248, CELL_W = 80, CELL_H = 72, FR = 16, GAP = 12;
 const SPIN_V = 16; // 1びょうに すすむ 絵がらの 数
 // 第50回 N5: 当たりの 大きさ（役の 倍率）→ 演出（チェリー1つは 光るだけ・7が3つは ジャックポット）
-const SLOT_FX = (p) => (p.mult >= 30 ? 'jackpot' : p.mult >= 10 ? 'big' : p.mult >= 3 ? 'small' : 'tiny');
-const SLOT_FX_MS = { tiny: 1000, small: 1500, big: 2200, jackpot: 2800 };
+// 第141回: 4段（×3〜5・×10〜18・×30と50・×250）。きまりは casino-fx.js の winTier（ポーカーと おなじ）
+const SLOT_FX_MS = { tiny: 1000, small: 1500, big: 2200, mega: 2800, jackpot: 2800 };
 
 function slotUI(game, data) {
   return new Promise((resolve) => {
@@ -289,15 +289,15 @@ function slotUI(game, data) {
     let closed = false;
     let reachOn = false; // さいごの リールが リーチで 回っている
     let beat = 0;
+    let tickAt = 0;
     let fxLevel = null;
     sh.setCoins(coins);
 
-    // スマホ（画素比 2 以上）は 2ばいの こまかさで（ぷるりんの こまかい 絵が つぶれない ように。第139回 D1）
-    const rk = (globalThis.devicePixelRatio || 1) >= 2 ? 2 : 1;
-    const cv = el('canvas', { class: 'cs-reels', width: RW * rk, height: RH * rk });
-    const ctx = cv.getContext('2d');
-    ctx.scale(rk, rk);
-    ctx.imageSmoothingEnabled = false;
+    // 台の 絵（render/slot-machine.js）。動かない 所は 1まいに かいて おく。スマホ（画素比 2 より 上）は 3ばい・ほかは 2ばいの こまかさ
+    const mach = new SlotMachine((globalThis.devicePixelRatio || 1) > 2 ? 3 : 2);
+    const cv = mach.cv;
+    // 台の 右の レバーを タップしても 回せる（ボタンの 場所は まえと おなじ）
+    cv.addEventListener('click', (e) => { const b = cv.getBoundingClientRect(); if ((e.clientX - b.left) / b.width > 0.87) press(); });
     const msg = el('div', { class: 'cs-msg', text: 'かけるコインを選んで、スタート！' });
     const betBtns = bets.map((b) => el('button', { class: 'btn cs-bet', text: `${b}枚`, onclick: () => setBet(b) }));
     const spinBtn = el('button', { class: 'btn primary cs-big', text: 'スタート', onclick: () => press() });
@@ -345,6 +345,7 @@ function slotUI(game, data) {
         return;
       }
       spinning = true;
+      mach.pull(performance.now());
       sh.lock(true);
       result = null;
       flashUntil = 0;
@@ -417,15 +418,16 @@ function slotUI(game, data) {
       reachOn = false;
       machine.classList.remove('reach');
       if (res.pay) {
-        fxLevel = SLOT_FX(res.pay);
+        fxLevel = winTier(res.pay.mult);
         flashUntil = performance.now() + SLOT_FX_MS[fxLevel];
         const back = res.pay.mult === 1;
         msg.textContent = back ? 'チェリーが1つ！\nかけたコインがもどってきた。' : `${res.pay.name}！${res.pay.id === 'seven3' ? '\n大当たり！' : ''}\nコインを${fmt(res.win)}枚手に入れた！`;
-        const title = res.pay.id === 'seven3' ? 'ジャックポット！' : { tiny: '', small: '当たり！', big: '大当たり！', jackpot: '超大当たり！' }[fxLevel];
+        const title = res.pay.id === 'seven3' ? 'ジャックポット！' : { tiny: '', small: '当たり！', big: '大当たり！', mega: '超大当たり！' }[fxLevel];
         celebrate(game, { level: fxLevel, title, sub: back ? '' : `${res.pay.name}！コイン${fmt(res.win)}枚`, at: msg });
         countUp(sh, coins, res.coins, () => game.audio.sfx('coin'));
       } else {
         msg.textContent = 'はずれ…';
+        casinoSfx(game, 'lose');
         sh.setCoins(res.coins);
       }
       coins = res.coins;
@@ -475,9 +477,12 @@ function slotUI(game, data) {
         }
       });
       reels.forEach((r) => { r.v = dt > 0 ? Math.abs(r.pos - r.prev) / dt : 0; });
+      // 回って いる 間の 小さい 音（カチカチ。止まりかけは ゆっくり）
+      const vmax = Math.max(...reels.map((r) => r.v));
+      if (spinning && vmax > 1.5 && now - tickAt > Math.max(105, 1300 / vmax)) { tickAt = now; casinoSfx(game, 'tick'); }
       if (reachOn && now - beat > 480) { beat = now; casinoSfx(game, 'heart'); }
       if (spinning && result && allIdle) finish();
-      drawReels(ctx, reels, now, { flash: now < flashUntil ? fxLevel : null, spinning, reach: reachOn, pay: result?.pay || null });
+      mach.draw(reels, now, { flash: now < flashUntil ? fxLevel : null, spinning, reach: reachOn, pay: result?.pay || null });
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -508,137 +513,6 @@ function slotUI(game, data) {
     };
     sh.onClose = close;
   });
-}
-
-// リールを かく（まん中の 列が 当たりの 線）
-//   fx: { flash: 当たりの 演出（'tiny'〜'jackpot'・null）, spinning, reach: リーチ中, pay: 役 }
-const RAINBOW = ['#ffd84a', '#ff6a8a', '#5ae0ff', '#8aff6a', '#c08aff'];
-function drawReels(ctx, reels, now, fx = {}) {
-  const flash = fx.flash;
-  const big = flash === 'big' || flash === 'jackpot';
-  // リーチ中は 赤く ドクン、ジャックポットは 色が かわる
-  const pulse = 0.5 + 0.5 * Math.sin(now / 76);
-  ctx.fillStyle = fx.reach ? `rgb(${42 + Math.round(pulse * 50)}, 12, 30)` : flash === 'jackpot' ? ['#3a0c3e', '#2a1050', '#401028'][Math.floor(now / 140) % 3] : '#2a0c2e';
-  ctx.fillRect(0, 0, RW, RH);
-  // わくの ランプ（ふだんは こうご・回る 間は 追いかけっこ・リーチは 赤く はやく・当たりは にじ色）
-  for (let i = 0; i < 18; i++) {
-    const x = 8 + i * ((RW - 16) / 17);
-    let col;
-    if (flash && flash !== 'tiny') col = (i + Math.floor(now / (big ? 60 : 110))) % 3 ? RAINBOW[(i + Math.floor(now / 90)) % RAINBOW.length] : '#5a2a2a';
-    else if (fx.reach) col = Math.floor(now / 90) % 2 ? '#ff4a4a' : '#ffd84a';
-    else if (fx.spinning) col = (i + Math.floor(now / 70)) % 4 === 0 ? '#fff6c0' : (i + Math.floor(now / 70)) % 4 === 1 ? '#ffd84a' : '#8a3a2a';
-    else col = (i + Math.floor(now / 260) % 2) % 2 ? '#ffd84a' : '#8a3a2a';
-    ctx.fillStyle = col;
-    ctx.fillRect(Math.round(x) - 2, 4, 4, 4);
-    ctx.fillRect(Math.round(x) - 2, RH - 8, 4, 4);
-  }
-  ctx.strokeStyle = fx.reach ? '#ff6a5a' : '#f2c14e';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(FR - 5, FR - 5, RW - 2 * FR + 10, RH - 2 * FR + 10);
-  // 第57回: サーバーの 当たりは { id, name, mult } だけ（line が ない）ので、役の 表から 形を さがす。ない ときは 3つとも 光らせる
-  const payLine = fx.pay ? (fx.pay.line || SLOT_PAYS.find((x) => x.id === fx.pay.id)?.line || [true, true, true]) : null;
-  const winCells = flash && payLine ? payLine.map((sym) => sym !== null) : [false, false, false];
-  reels.forEach((r, i) => {
-    const x0 = FR + i * (CELL_W + GAP), y0 = FR;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x0, y0, CELL_W, CELL_H * 3);
-    ctx.clip();
-    ctx.fillStyle = '#f4f2fa';
-    ctx.fillRect(x0, y0, CELL_W, CELL_H * 3);
-    // 当たった 目の うしろを 光らせる
-    if (winCells[i]) {
-      ctx.fillStyle = `rgba(255, 216, 74, ${0.35 + 0.35 * pulse})`;
-      ctx.fillRect(x0, y0 + CELL_H, CELL_W, CELL_H);
-    }
-    const p = r.draw ?? r.pos;
-    const base = Math.floor(p);
-    const n = r.strip.length;
-    const fast = (r.v || 0) > 7; // はやく 回っている ときは ぶれて 見える
-    for (let k = base - 2; k <= base + 2; k++) {
-      const sym = r.strip[((k % n) + n) % n];
-      const dy = (p - k) * CELL_H;
-      const sx = x0 + (CELL_W - 64) / 2, sy = Math.round(y0 + CELL_H + dy + (CELL_H - 64) / 2);
-      if (fast) {
-        ctx.globalAlpha = 0.3;
-        putSymbol(ctx, sym, sx, sy - 18);
-        putSymbol(ctx, sym, sx, sy + 18);
-        ctx.globalAlpha = 0.55;
-        putSymbol(ctx, sym, sx, sy);
-        ctx.globalAlpha = 1;
-      } else if (winCells[i] && Math.abs(dy) < 1 && big) {
-        // 大当たりは 目が ドクンと 大きく
-        const sc = 1 + 0.12 * pulse;
-        putSymbol(ctx, sym, x0 + CELL_W / 2 - 32 * sc, y0 + CELL_H * 1.5 - 32 * sc, 64 * sc);
-      } else putSymbol(ctx, sym, sx, sy);
-    }
-    // 回っている 間の 光の すじ
-    if (fast) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-      for (let k = 0; k < 3; k++) ctx.fillRect(x0 + 10 + k * 26, y0, 2, CELL_H * 3);
-    }
-    // リールの まるみ（上と 下を くらく）
-    const g = ctx.createLinearGradient(0, y0, 0, y0 + CELL_H * 3);
-    g.addColorStop(0, 'rgba(20, 10, 40, 0.55)');
-    g.addColorStop(0.22, 'rgba(20, 10, 40, 0)');
-    g.addColorStop(0.78, 'rgba(20, 10, 40, 0)');
-    g.addColorStop(1, 'rgba(20, 10, 40, 0.55)');
-    ctx.fillStyle = g;
-    ctx.fillRect(x0, y0, CELL_W, CELL_H * 3);
-    ctx.restore();
-    ctx.strokeStyle = '#140818';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(x0 - 1.5, y0 - 1.5, CELL_W + 3, CELL_H * 3 + 3);
-    // リーチの リールは 赤と 金で 光る
-    if (fx.reach && i === 2) {
-      ctx.save();
-      ctx.strokeStyle = Math.floor(now / 120) % 2 ? '#ff4a4a' : '#ffd84a';
-      ctx.lineWidth = 3 + pulse * 2;
-      ctx.shadowColor = '#ff4a4a';
-      ctx.shadowBlur = 8 + pulse * 10;
-      ctx.strokeRect(x0 - 3, y0 - 3, CELL_W + 6, CELL_H * 3 + 6);
-      ctx.restore();
-    }
-    // 当たった 目の わく
-    if (winCells[i]) {
-      ctx.save();
-      ctx.strokeStyle = Math.floor(now / 120) % 2 ? '#fff6a0' : '#ffb020';
-      ctx.lineWidth = 3;
-      ctx.shadowColor = '#ffd84a';
-      ctx.shadowBlur = big ? 14 : 6;
-      ctx.strokeRect(x0 + 1.5, y0 + CELL_H + 1.5, CELL_W - 3, CELL_H - 3);
-      ctx.restore();
-    }
-  });
-  // 当たりの 線
-  const ly = FR + CELL_H * 1.5;
-  const lit = flash && Math.floor(now / 120) % 2 === 0;
-  ctx.fillStyle = lit ? '#fff080' : fx.reach ? '#ff4a4a' : 'rgba(232, 48, 58, 0.85)';
-  ctx.fillRect(FR - 2, ly - 2, RW - 2 * FR + 4, 4);
-  for (const [x, d] of [[FR - 12, 1], [RW - FR + 12, -1]]) {
-    ctx.beginPath();
-    ctx.moveTo(x, ly - 8);
-    ctx.lineTo(x + d * 9, ly);
-    ctx.lineTo(x, ly + 8);
-    ctx.closePath();
-    ctx.fill();
-  }
-  // リーチの 文字
-  if (fx.reach) {
-    ctx.save();
-    ctx.font = 'bold 22px DotGothic16, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const sc = 1 + 0.08 * pulse;
-    ctx.translate(FR + CELL_W + GAP / 2, FR + CELL_H * 0.5);
-    ctx.scale(sc, sc);
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = '#5a0010';
-    ctx.strokeText('リーチ！', 0, 0);
-    ctx.fillStyle = Math.floor(now / 120) % 2 ? '#fff06a' : '#ff8a6a';
-    ctx.fillText('リーチ！', 0, 0);
-    ctx.restore();
-  }
 }
 
 // ───────────── ポーカー ─────────────
@@ -825,14 +699,15 @@ function pokerUI(game, data) {
       doubles = 0;
       if (r.win > 0) {
         msg.textContent = `${r.result.name}！\nコインを${fmt(r.win)}枚手に入れた！`;
-        // 役の 大きさで 演出を かえる（フルハウスから 大当たり・ストレートフラッシュから ジャックポット）
-        const level = winLevel(r.result.mult, { big: 10, jackpot: 50 });
-        celebrate(game, { level, title: { tiny: '', small: '当たり！', big: '大当たり！', jackpot: 'ジャックポット！' }[level], sub: `${r.result.name}！コイン${fmt(r.win)}枚`, at: msg });
+        // 役の 大きさで 演出を かえる（フルハウスから 大当たり・ストレートフラッシュは 超大当たり・ファイブカードから ジャックポット）
+        const level = winTier(r.result.mult);
+        celebrate(game, { level, title: { tiny: '', small: '当たり！', big: '大当たり！', mega: '超大当たり！', jackpot: 'ジャックポット！' }[level], sub: `${r.result.name}！コイン${fmt(r.win)}枚`, at: msg });
         cardEls.forEach((e) => e.box.classList.add('pk-win'));
         countUp(sh, coins, r.coins, () => game.audio.sfx('coin'));
         stage = r.stage === 'won' ? 'won' : 'done';
       } else {
         msg.textContent = `${r.result.name}…\nざんねん。`;
+        casinoSfx(game, 'lose');
         sh.setCoins(r.coins);
         stage = 'done';
       }
@@ -887,15 +762,15 @@ function pokerUI(game, data) {
       const pc = cardName(r.cards[i]);
       if (r.outcome === 'win') {
         msg.textContent = `${pc}！勝ち！\nコインが${fmt(r.win)}枚になった！`;
-        const level = winLevel(r.win / bet, { big: 8, jackpot: 64 });
-        celebrate(game, { level: level === 'tiny' ? 'small' : level, title: level === 'jackpot' ? 'ジャックポット！' : level === 'big' ? '大勝ち！' : '勝ち！', sub: `${pc}！コイン${fmt(r.win)}枚`, at: msg });
+        const level = winTier(r.win / bet);
+        celebrate(game, { level: level === 'tiny' ? 'small' : level, title: level === 'jackpot' ? 'ジャックポット！' : level === 'mega' ? '超大勝ち！' : level === 'big' ? '大勝ち！' : '勝ち！', sub: `${pc}！コイン${fmt(r.win)}枚`, at: msg });
         countUp(sh, coins, r.coins, () => game.audio.sfx('coin'));
       } else if (r.outcome === 'draw') {
         msg.textContent = `${pc}…引き分け。\nコイン${fmt(r.win)}枚はそのまま。`;
         sh.setCoins(r.coins);
       } else {
         msg.textContent = `${pc}…負け。\nかけたコインはなくなってしまった。`;
-        game.audio.sfx('buzz');
+        casinoSfx(game, 'lose');
         sh.setCoins(r.coins);
       }
       coins = r.coins;
@@ -988,7 +863,8 @@ export function ensureStyle() {
 .casino-counter .ct-qty .row + .row { margin-top: 0.1em; }
 .cs-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px; }
 .cs-machine, .cs-table { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45em; min-height: 0; }
-.cs-reels { display: block; width: min(100%, 440px); height: auto; aspect-ratio: ${RW} / ${RH}; image-rendering: pixelated; border-radius: 4px; }
+.casino-panel .cs-table { background: radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1.6px) 0 0 / 5px 5px, radial-gradient(ellipse at 50% 30%, #1c7a4e, #0f5236 62%, #093523); box-shadow: inset 0 0 0 3px #5a3410, inset 0 0 0 4px #c8903a; }
+.cs-reels { display: block; width: min(100%, 500px); height: auto; aspect-ratio: ${MW} / ${MH}; }
 .cs-msg { min-height: 4.35em; width: 100%; text-align: center; white-space: pre-line; line-height: 1.45; }
 body:has(#ui .casino-panel) #hud { visibility: hidden; }
 .cs-side { display: flex; flex-direction: column; gap: 0.45em; min-height: 0; }
@@ -1007,7 +883,7 @@ body:has(#ui .casino-panel) #hud { visibility: hidden; }
 .cs-pay { display: grid; grid-template-columns: auto auto 1fr; gap: 0.1em 0.7em; align-items: center; font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
 .cs-pay > span { padding: 0.05em 0.2em; border-radius: 3px; }
 .cs-pay .syms { display: inline-flex; gap: 0.1em; align-items: center; }
-.cs-pay .syms img { width: 1.7em; height: 1.7em; image-rendering: pixelated; }
+.cs-pay .syms img { width: 1.7em; height: 1.7em; image-rendering: auto; }
 .cs-pay .syms .any { width: 1.7em; text-align: center; color: var(--muted); }
 .cs-pay .m { color: var(--accent); text-align: right; }
 .cs-pay .c { text-align: right; color: var(--muted); }
@@ -1024,7 +900,7 @@ body:has(#ui .casino-panel) #hud { visibility: hidden; }
 .menu .item.cs-rw .r { margin-left: auto; }
 .pk-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45em; width: min(100%, 520px); }
 .pk-card { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; padding-top: 1.6em; touch-action: manipulation; }
-.pk-card canvas { display: block; width: 100%; height: auto; aspect-ratio: ${CARD_SIZE.w} / ${CARD_SIZE.h}; image-rendering: pixelated; transition: transform 0.12s; border-radius: 3px; }
+.pk-card canvas { display: block; width: 100%; height: auto; aspect-ratio: ${CARD_SIZE.w} / ${CARD_SIZE.h}; transition: transform 0.12s; border-radius: 7px; }
 .pk-card.held canvas { transform: translateY(-5px); box-shadow: 0 0 0 2px var(--accent); }
 .pk-card.flip canvas { transform: scaleX(0.08); }
 .pk-card.picked canvas { box-shadow: 0 0 0 3px #fff; }
@@ -1039,13 +915,13 @@ body:has(#ui .casino-panel) #hud { visibility: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .cs-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .cs-side { overflow-y: auto; }
-  .cs-reels { width: min(100%, 310px); }
+  .cs-reels { width: min(100%, 372px); }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .casino-panel { top: calc(var(--safe-t) + 4px); max-height: calc(100% - 8px - var(--safe-t) - var(--safe-b)); height: calc(100% - 8px - var(--safe-t) - var(--safe-b)); width: min(96vw, 860px); }
   .cs-head, .casino-counter .svc-head { min-height: max(2.3em, 40px); padding-top: 0.15em; padding-bottom: 0.15em; }
   .cs-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .cs-reels { width: auto; height: min(56vh, 230px); max-width: 100%; }
+  .cs-reels { width: auto; height: min(66vh, 271px); max-width: 100%; }
   .cs-msg { min-height: 4.05em; font-size: 0.95em; line-height: 1.35; }
   .cs-machine, .cs-table { padding-top: 0.35em; padding-bottom: 0.35em; gap: 0.3em; }
   .cs-bet { min-height: 38px; }

@@ -433,6 +433,7 @@ function feastSteps() {
   const G = [['ff_r', C14A_ART.rat, 17.4, 19.6, 'down'], ['ff_k', C13D_GANG_ART.mate, 19, 19.6, 'down'], ['ff_m', C13D_GANG_ART.boss, 24, 19.6, 'down'], ['ff_n', C13D_GANG_ART.cat, 25.5, 19.6, 'down']];
   return [
     ['fade', 'out'],
+    ['teleport', TOWN, TP.feastSpot.x + 0.5, TP.feastSpot.y + 0.5, 'up'], // とちゅうで 切れて、つづきから の 時も 席へ
     ['night', true],
     ...['c14a_musa', 'c14a_koji', 'qv_a6_host', 'c14a_ratman', 'c14a_owan'].map((id) => ['hideNpc', id]),
     ...seated(),

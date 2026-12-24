@@ -72,7 +72,7 @@ test('b8 流れ星: 1人・家族 4人で 目標に とどく・だれも 走ら
     await place(bot, 'overworld', 26, 104);
     const bots = [bot, ...(fam ? await family(world, bot, ['ママ', 'パパ', 'ばあば']) : [])];
     if (!fam) {
-      assert.ok(said(await start(world, bots, bot, 'b8'), /夜になったら/), '昼は 遊べない');
+      await start(world, bots, bot, 'b8'); // 昼は その 人が いない
       assert.equal(scene(world, c, 'b8').st.ph, 'idle');
     }
     advanceClock(world, bot.s, 'night');

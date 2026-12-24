@@ -17,11 +17,15 @@ import { faceURL } from '../field.js';
 import { boardIconURL } from '../render/boards.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
+import { crestURL } from '../render/mona-crest.js';
+import { monaFx } from './monarena-fx.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
+import { monRankInfo } from '../../shared/data/monarena.js';
 import {
   TEAM_MAX, whereLabel, normTeam, sortStrong, presetTeam, initialTeam, placeInSlot, removeAt, moveUp,
   rankState, rankName, familyRows, teamStats, avgLevel,
 } from './monarena-team.js';
+import { gearSync, gearItems, gearHint, gearAct, gearMon, gearTag } from './monarena-gear.js'; // 第142回 E: 闘技場だけの 貸し出し装備
 
 // C班（その場の 対戦）など、受付の はじめの えらびしを 足す ところ。
 //   { value, label, hint, show?: (ctx) => bool, run: async (ctx) => 'started' | void }
@@ -58,6 +62,18 @@ const CSS = `
 .mona-big { display: flex; gap: 0.6em; align-items: center; }
 .mona-stats { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 1em; margin-top: 0.2em; font-variant-numeric: tabular-nums; }
 .mona-stats .k { color: var(--muted); }
+
+.monarena-panel .menu .item.mona-rank .face { width: 1.9em; height: 1.9em; border: 0; background: none; border-radius: 0; image-rendering: auto; }
+.monarena-panel .menu .item.mona-rank.locked .face, .mona-crest.locked { filter: grayscale(1) brightness(0.62); }
+.monarena-panel .hd.mona-rk { display: flex; align-items: center; column-gap: 0.4em; min-height: 2.7em; }
+.mona-crest { width: 2.8em; height: 2.8em; flex: none; margin: -0.2em 0; }
+.mona-foes { display: flex; align-items: flex-end; gap: 0.5em; margin: 0.2em 0 0.3em; padding: 0.35em 0.5em; border-radius: 10px; background: linear-gradient(rgba(255, 220, 140, 0.05), rgba(214, 160, 84, 0.34)); border: 1px solid rgba(255, 214, 107, 0.35); }
+.mona-foes canvas { display: block; image-rendering: pixelated; }
+.mona-champ { flex: none; display: flex; flex-direction: column; align-items: center; }
+.mona-champ .nm { display: inline-flex; align-items: center; gap: 0.35em; margin-top: 0.15em; font-size: var(--fs-small); white-space: nowrap; }
+.mona-champ .tag { padding: 0 0.6em; border-radius: 1em; background: #ffcf4a; color: #3a2208; font-size: 0.9em; }
+.mona-rest { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: flex-end; gap: 0.2em; }
+.mona-foes.dark canvas { filter: brightness(0) drop-shadow(0 0 1.5px rgba(255, 226, 150, 0.75)); }
 .mona-rank-st { display: inline-block; margin-left: 0.5em; font-size: var(--fs-small); }
 .mona-rank-st.cleared { color: #ffd66b; }
 .mona-rank-st.locked { color: #6d6c88; }
@@ -103,7 +119,7 @@ const statLine = (m) => `HP${n0(m.hp)}　攻${n0(m.atk)}　守${n0(m.def)}　速
 
 // 一覧の 1行（名前・レベル・強さ）
 function monHtml(m, no = null) {
-  return `<span class="mona-t"><span class="nm">${no !== null ? `<span class="mona-no">${no}</span>` : ''}${esc(m.name)}<span class="muted small">　Lv${n0(m.level)}</span></span>`
+  return `<span class="mona-t"><span class="nm">${no !== null ? `<span class="mona-no">${no}</span>` : ''}${esc(m.name)}<span class="muted small">　Lv${n0(m.level)}</span>${gearTag(m)}</span>`
     + `<span class="mona-st">${esc(statLine(m))}</span></span>`;
 }
 
@@ -211,10 +227,13 @@ const RULES = [
   'ここで戦うのは、きみが育てた魔物だけ。\n人は、戦いには出ないよ。',
   '魔物は4ひきまで。ふだんと同じように、その魔物の作戦で動く。\n作戦が「命令させろ」なら、きみがコマンドを選ぶんだ。',
   'パーティーの魔物でも、馬車の魔物でも、預かり所の魔物でも出られるよ。\n戦う前に、いつでもチームを選びなおせる。',
+  '持っている装備は、闘技場の間だけ、魔物に貸し出せるよ。\nほかの仲間が装備している物でも大丈夫。本当の装備は、そのまま変わらない。',
 ];
 
 // ───────────── 受付の 画面 ─────────────
 export async function monArenaUI(game, data = {}) {
+  // 王者の 登場・勝ちぬきの 絵（まどは 開かない。すぐ もどる）
+  if (data.fx) { monaFx(game, data); return; }
   addCss();
   const mode = ['rank', 'family', 'reg'].includes(data.mode) ? data.mode : 'rank';
   const ct = new Counter(game, { title: data.name || 'モンスター闘技場', keeper: data.keeper || '闘技場の受付', icon: boardIconURL('arena'), cls: 'monarena-panel' });
@@ -268,14 +287,23 @@ export async function monArenaUI(game, data = {}) {
 }
 
 // ───────────── ランク戦 ─────────────
+// 出て くる 相手（王者は 大きく。まだの 部は 影だけ）
+function rankFoes(r, s) {
+  const champ = r.champSp, dark = s === 'locked';
+  const rest = [...new Set((monRankInfo(r.rank)?.fights || []).flat())].filter((sp) => sp !== champ && MONSTERS[sp]).slice(0, 5);
+  const px = picSize();
+  return el('div', { class: `mona-foes ${dark ? 'dark' : ''}` },
+    MONSTERS[champ] ? el('div', { class: 'mona-champ' }, monPic(champ, Math.round(px * 1.6)), el('span', { class: 'nm' }, el('span', { class: 'tag', text: '王者' }), dark ? '？？？' : r.champ || MONSTERS[champ].name)) : '',
+    el('div', { class: 'mona-rest' }, ...rest.map((sp) => monPic(sp, Math.round(px * 0.85)))));
+}
 const RANK_RIGHT = { locked: 'まだ', cleared: '★勝ち抜いた', open: '' };
 function rankInfo(r) {
   const s = rankState(r);
   const box = el('div', { class: 'ct-item' });
-  box.append(el('div', { class: 'hd' }, el('span', { class: 'gold', text: rankName(r) }),
+  box.append(el('div', { class: 'hd mona-rk' }, el('img', { class: `mona-crest ${s}`, src: crestURL(r.rank), alt: '' }), el('span', { class: 'gold', text: rankName(r) }),
     el('span', { class: `mona-rank-st ${s}`, text: s === 'locked' ? 'まだ開いていない' : s === 'cleared' ? '★勝ち抜いた' : '挑戦できる' })));
-  if (r.lv) box.append(el('div', { class: 'bank-row' }, el('span', { text: '目安のレベル' }), el('span', { class: 'gold', text: `Lv${r.lv}くらい` })));
-  box.append(el('div', { class: 'bank-row' }, el('span', { text: '戦い方' }), el('span', { text: '休みなしの3連戦' })));
+  box.append(rankFoes(r, s));
+  box.append(el('div', { class: 'bank-row' }, el('span', { text: '休みなしの3連戦' }), r.lv ? el('span', {}, '目安 ', el('span', { class: 'gold', text: `Lv${r.lv}くらい` })) : ''));
   if (r.hint) box.append(el('div', { class: 'mona-note small', text: s === 'locked' ? `ヒント: ${r.hint}` : r.hint }));
   return box;
 }
@@ -293,7 +321,7 @@ async function rankFlow(ctx) {
     await ct.say('どの部に挑戦する？');
     const items = st.ranks.map((r, i) => {
       const s = rankState(r);
-      return { value: i, label: rankName(r), right: s === 'open' ? (r.lv ? `Lv${r.lv}くらい` : '') : RANK_RIGHT[s], rightCls: s, cls: `mona-rank ${s}` };
+      return { value: i, label: rankName(r), right: s === 'open' ? (r.lv ? `Lv${r.lv}くらい` : '') : RANK_RIGHT[s], rightCls: s, cls: `mona-rank ${s}`, face: crestURL(r.rank) };
     });
     ct.info(rankInfo(st.ranks[idx]));
     const it = await ct.pick(items, { start: idx, onMove: (x) => ct.info(rankInfo(st.ranks[x.value])) });
@@ -427,7 +455,8 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
       note = keys.length ? '選ぶと、このチームになる。' : v === 'p:reg' ? 'まだ、チームを登録していない。' : '前回のチームは、まだない。';
     } else if (v.startsWith('slot:')) {
       note = team[+v.slice(5)] ? '選ぶと、この魔物を入れ替えたり、外したり、順番を変えたりできる。' : '選ぶと、ここに入れる魔物を選べる。';
-    } else if (v === 'ok') {
+    } else if (v.startsWith('g:')) note = gearHint(v);
+    else if (v === 'ok') {
       note = team.length ? (purpose === 'reg' ? `この${team.length}ひきを登録する。` : `この${team.length}ひきで戦う！`) : 'まず、魔物を1ぴき以上入れてね。';
     }
     const s = teamStats(keys, mons);
@@ -437,6 +466,8 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
     return box;
   };
   while (!ct.closed) {
+    await gearSync(ctx, team);
+    if (ct.closed) return null;
     const by = new Map(mons.map((m) => [m.key, m]));
     const items = [{ header: true, label: `${title}（${team.length}／${TEAM_MAX}ひき）` }];
     for (let i = 0; i < TEAM_MAX; i++) {
@@ -444,6 +475,7 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
       if (m) items.push({ value: `slot:${i}`, face: face(m), html: monHtml(m, i + 1), right: whereLabel(m.where), cls: 'mona-mon' });
       else items.push({ value: `slot:${i}`, label: `${i + 1}　あき（魔物を入れる）`, cls: 'mona-empty', disabled: i > team.length || team.length >= mons.length });
     }
+    items.push(...gearItems(ctx, team));
     items.push({ header: true, label: '1回で選ぶ' });
     for (const [k, n] of PRESETS) {
       const t = presetTeam(k, st);
@@ -462,6 +494,12 @@ async function pickTeam(ctx, { purpose = 'fight', title = 'チーム', vs = null
     if (ct.closed || !it) return null;
     const v = String(it.value);
     if (v === 'ok') return [...team];
+    if (v.startsWith('g:')) {
+      await gearAct(ctx, team, v);
+      cur = v;
+      if (v === 'g:each') said = '';
+      continue;
+    }
     if (v.startsWith('p:')) {
       const t = presetTeam(v.slice(2), st);
       if (!t.length) continue;
@@ -495,6 +533,7 @@ async function chooseMon(ctx, team, i) {
   const cur = team[i];
   const items = [];
   if (cur) {
+    items.push({ value: '@gear', label: '装備を選ぶ（貸し出し）' });
     items.push({ value: '@up', label: '↑ 1つ前にする', disabled: i === 0 });
     items.push({ value: '@rm', label: 'チームからはずす' });
     items.push({ header: true, label: '入れ替える魔物（強い順）' });
@@ -511,7 +550,7 @@ async function chooseMon(ctx, team, i) {
     const m = by.get(x?.value);
     if (m) return monInfo(m, team);
     const box = el('div', { class: 'ct-item' }, el('div', { class: 'mona-h', text: 'チーム' }), teamCards(team, mons, i));
-    box.append(el('div', { class: 'mona-note small', text: x?.value === '@up' ? `${by.get(cur)?.name || ''}を、1つ前にする。` : x?.value === '@rm' ? `${by.get(cur)?.name || ''}を、チームからはずす。` : '' }));
+    box.append(el('div', { class: 'mona-note small', text: x?.value === '@gear' ? gearHint('g:each') : x?.value === '@up' ? `${by.get(cur)?.name || ''}を、1つ前にする。` : x?.value === '@rm' ? `${by.get(cur)?.name || ''}を、チームからはずす。` : '' }));
     return box;
   };
   await ct.say(cur ? `${by.get(cur)?.name || ''}を、どうする？` : `${i + 1}ばんめに入れる魔物を選んでね。`);
@@ -522,6 +561,7 @@ async function chooseMon(ctx, team, i) {
   ct.info(info(items[start]));
   const it = await ct.pick(items, { start, onMove: (x) => ct.info(info(x)) });
   if (ct.closed || !it) return null;
+  if (it.value === '@gear') return gearMon(ctx, team, cur).then(() => null);
   if (it.value === '@up') return moveUp(team, i);
   if (it.value === '@rm') return removeAt(team, i);
   return placeInSlot(team, i, it.value);

@@ -3,6 +3,7 @@
 // ・ひと・まもの・もの は ドット絵を カメラに むけて たてる（ビルボード）
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
+import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
 import * as THREE from '../../../vendor/three.min.js';
 import { T } from '../../shared/tiles.js';
 import { effectiveTile } from '../../shared/maps/index.js';
@@ -25,9 +26,13 @@ import { EARTH_FLOOR_H, EARTH_LIQUIDS, earthBlockSpec } from './tiles-earth.js';
 import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
+import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
 import { flipCanvas, makeCanvas, ctxOf, whiteCopy } from './pixel.js';
 import { themedCanvas, partOfTile, partOfExtra, partOfProp } from './themes.js';
 // 第78回: 階段・くさりの 立体・手前の かべを ひくく（render/mark3d.js。▲▼ の 目じるしは 第82回で やめた）
+import { Sky3D } from './sky-3d.js';
+// 第141回: カジノと すごろく場の こまかい へや（map.room の ある マップだけ）
+import { buildRoom, roomHides } from './room-casino.js';
 import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js';
 
 const PITCH = 55 * Math.PI / 180;
@@ -212,6 +217,7 @@ export class Field3D {
   dispose() {
     removeEventListener('resize', this.onResize);
     this.disposeStatic();
+    this.sky3?.dispose();
     for (const s of this.sprites.values()) s.material.dispose();
     this.sprites.clear();
     this.renderer.dispose();
@@ -232,6 +238,7 @@ export class Field3D {
     this.camera.updateProjectionMatrix();
     this.W = w;
     this.H = h;
+    this.hold = 1e9; // 大きさが かわったら すぐ かく（キャンバスが 消えるため）
     this.updateFog();
   }
 
@@ -291,6 +298,8 @@ export class Field3D {
     }
     for (const t of this.static.waterFrames || []) t.dispose();
     for (const t of this.static.liquidFrames || []) t.dispose();
+    this.room?.dispose();
+    this.room = null;
     this.static = null;
     this.storm = null;
   }
@@ -415,7 +424,7 @@ export class Field3D {
       for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
         // 砂丘・砂嵐の となりは 砂ばくの 地面（第4章）
         const n0 = idAt(x + dx, y + dy), n = n0 === T.DUNE || n0 === T.SANDSTORM ? T.DESERT : n0;
-        if (n === -1 || kindOf(n) !== FLOOR || PROP_TILES.has(n) || TREE_TILES.has(n) || n === T.DOOR || TROUGH.has(n) || n === T.STAIRS_UP || n === T.STAIRS_DOWN) continue;
+        if (n === -1 || kindOf(n) !== FLOOR || PROP_TILES.has(n) || TREE_TILES.has(n) || n === T.DOOR || TROUGH.has(n) || n === T.STAIRS_UP || n === T.STAIRS_DOWN || TM_STAIR_TILES.has(n)) continue;
         cnt.set(n, (cnt.get(n) || 0) + 1);
       }
       let best = dungeon ? T.CAVE_FLOOR : map.ground || T.GRASS, bn = 0;
@@ -486,14 +495,19 @@ export class Field3D {
             return 1;
           };
           const stairs = id === T.STAIRS_UP || id === T.STAIRS_DOWN;
+          // 第142回 T: 宝の地図の 階段（金色・青い 灰色。クリア済みは おくの かどに 小さい 旗）
+          const tmx = tmStairTex(id);
           // 第78回: 階段は 立体（上りは 段が 上がる・下りは 床に 穴と 下りる 段）。下の ゆかは まわりの ゆか
-          if (stairs) addStairs(g, x, y, hh, id, idAt, uvOf(groundKey(x, y)), uvOf(['x', 'stone_top', 0]), uvOf(['x', 'stone_side', 0]), uvOf(['x', dungeon ? 'cave_side' : 'stone_side', 0]));
+          if (tmx) {
+            addStairs(g, x, y, hh, id, idAt, uvOf(groundKey(x, y)), uvOf(['x', `${tmx}_top`, 0]), uvOf(['x', `${tmx}_side`, 0]), uvOf(['x', `${tmx}_side`, 0]), holeDepth(map, hh, dungeon), uvOf(['x', `${tmx}_step`, 0]));
+            if (id === T.TM_STAIRS_DONE) this.addProp(props, tmFlagCanvas(), x + 1.04, y + 0.12, id);
+          } else if (stairs) addStairs(g, x, y, hh, id, idAt, uvOf(groundKey(x, y)), uvOf(['x', 'stone_top', 0]), uvOf(['x', 'stone_side', 0]), uvOf(['x', dungeon ? 'cave_side' : 'stone_side', 0]), holeDepth(map, hh, dungeon));
           else quad(g, [x, hh, y], [x, hh, y + 1], [x + 1, hh, y + 1], [x + 1, hh, y], uvOf(floorKey(x, y, id)), [ao(x, y), ao(x, y + 1), ao(x + 1, y + 1), ao(x + 1, y)]);
           // よこの め（水路の となりは 水路の 岸の 石）
           const sideName = SIDE_OF[id] || (troughNear(x, y) ? 'canal_side' : dungeon ? 'cave_side' : 'shore_side');
           sides(g, x, y, hh, (dx, dy) => topH(x + dx, y + dy), () => uvOf(['x', sideName, sideName === 'canal_side' ? (x * 3 + y) & 3 : 0]));
           if (id === T.C8C_CHAIN) climbs.push([x, y]);
-          else if (PROP_TILES.has(id)) {
+          else if (PROP_TILES.has(id) && !roomHides(map, id)) {
             const c = propCanvas(id);
             if (c) this.addProp(props, map.theme ? themedCanvas(c, map.theme, partOfProp(id, map.theme)) : c, x + 0.5, y + 0.78, id);
           } else if (id === T.TREE) trees.push([x, y]);
@@ -856,7 +870,7 @@ export class Field3D {
       const sandy = map.outside === 'sand';
       // 第5章: 雲の上の 地方（クモイ地方・ハネノの町）は 雲の 海
       const cloudy = map.outside === 'cloud';
-      const oy = snowy ? -0.05 : sandy ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : cloudy ? CLOUD_OUTSIDE.y : WATER_Y - 0.03;
+      const oy = outsideY(map);
       quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : 0.62);
       const seaTex = new THREE.CanvasTexture(tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : T.DEEP, 0, 0, 0));
       seaTex.magFilter = THREE.NearestFilter;
@@ -868,6 +882,9 @@ export class Field3D {
       materials.push(sm);
       group.add(new THREE.Mesh(toGeometry(sea), sm));
     }
+    this.fogFlow = map.fogSea ? this.buildFogSea(map, group, materials, liquidFrames) : null; // 第140回 A班: 谷の 霧の海
+    this.room = buildRoom(map, UP);
+    if (this.room) group.add(this.room.group);
     this.scene.add(group);
     this.static = { group, materials, waterFrames: frames, liquidFrames };
     // 空と きりの 色（マップの sky3d で かえられる。雪の 地方は 白っぽい）
@@ -881,6 +898,41 @@ export class Field3D {
   }
 
   // たてた え（もの）を アトラスに いれて かたむけた しかくを つくる
+  // 霧の海（render/fog-sea.js）: 足もとの 高さの 平らな 板 2まい（霧・流れる むら）。外は 遠くまで 霧
+  buildFogSea(map, group, materials, frames) {
+    const f = fogSeaCanvases(map), P = FOG_PAD, x0 = -P, z0 = -P, x1 = map.w + P, z1 = map.h + P, M = 90;
+    const tex = (c, repeat) => {
+      const t = new THREE.CanvasTexture(c);
+      t.magFilter = t.minFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+      frames.push(t);
+      return t;
+    };
+    const plane = (y, ax, az, bx, bz, uv) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([ax, y, az, ax, y, bz, bx, y, bz, bx, y, az], 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute([uv[0], uv[3], uv[0], uv[1], uv[2], uv[1], uv[2], uv[3]], 2));
+      g.setIndex([0, 1, 2, 0, 2, 3]);
+      return g;
+    };
+    const base = tex(f.base, false), gray = tex(f.gray, false), flow = tex(f.flow, true);
+    base.colorSpace = flow.colorSpace = THREE.SRGBColorSpace;
+    // 外の 分も 1まいで（はしの ドットを のばす）
+    const w = x1 - x0, h = z1 - z0, big = [-M / w, -M / h, 1 + M / w, 1 + M / h];
+    const m0 = new THREE.MeshBasicMaterial({ map: base, transparent: true, depthWrite: false });
+    const a = new THREE.Mesh(plane(0.04, x0 - M, z0 - M, x1 + M, z1 + M, big), m0);
+    a.renderOrder = 1;
+    // 流れる むら: map は くり返し・alphaMap は マップの 形（uv は マップの 形。map の 方を くり返す）
+    flow.repeat.set(w / FLOW_TILES, h / FLOW_TILES);
+    const m1 = new THREE.MeshBasicMaterial({ map: flow, alphaMap: gray, transparent: true, depthWrite: false });
+    const b = new THREE.Mesh(plane(0.1, x0 - M, z0 - M, x1 + M, z1 + M, big), m1);
+    b.renderOrder = 2;
+    materials.push(m0, m1);
+    group.add(a, b);
+    return flow;
+  }
+
   addProp(g, canvas, cx, cz, key) {
     if (!this.propAtlas) this.propAtlas = new PropAtlas();
     const uv = this.propAtlas.uv(key, canvas);
@@ -931,9 +983,16 @@ export class Field3D {
     const f = this.field;
     const m = f.map;
     if (!m || this.lost) return;
+    // 第141回: カジノ・すごろくの まどが 開いて いる 間、うしろの へやは 1びょうに 7回だけ かく（まどの 中の 動きに 力を まわす）
+    if (this.room && this.mapId === f.mapId && document.querySelector('#ui > .casino-panel')) {
+      this.hold = (this.hold ?? 0) + dt;
+      if (this.hold < (document.querySelector('#ui > .rl-stage') ? 1e8 : 140)) return; // 大きな 円ばんの 間は 止めて おく
+      dt = Math.min(200, this.hold);
+    }
+    this.hold = 0;
     this.time += dt;
     // levels の ある とびら（第4章 Step 7 の 水の 高さ）は、どの フラグも 見る。時間で かわる 炎の 柱（TIMED_FLAGS）は 見ない
-    const sig = m.gates.map((g) => (g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('');
+    const sig = m.gates.map((g) => (g.tm ? `t${g.x},${g.y},${g.open}` : g.levels ? g.levels.map(([fl]) => (!TIMED_FLAGS.has(fl) && f.gateFlag(fl) ? 1 : 0)).join('') : f.gateFlag(g.flag) ? 1 : 0)).join('');
     if (this.mapId !== f.mapId || sig !== this.gateSig) {
       this.gateSig = sig;
       this.build(m);
@@ -961,7 +1020,7 @@ export class Field3D {
     if (this.scene.fog && !this.dark) {
       // 砂ぼこり・砂嵐の 中は 黄土色に かすむ（遠くは 見えにくい。自分の まわりは 見える。ほかの 天気は そのまま）
       const base = this.fogBase;
-      const want = WEATHER_FOG[f.weatherKind?.()] || base;
+      const want = f.skyFx?.fog3d(WEATHER_FOG[f.weatherKind?.()] || base, THREE.Color) || base;
       const fn = this.fogNow || (this.fogNow = { near: want.near, far: want.far, color: want.color.clone() });
       const k = Math.min(1, dt / 700);
       fn.near += (want.near - fn.near) * k;
@@ -987,11 +1046,13 @@ export class Field3D {
       b.walls.scale.y = inside ? 0.28 : 1;
       if (inside) this.inside = r;
     }
+    this.room?.update(this.time);
     // みずの うごき
     if (this.waterMat) {
       const fr = this.static.waterFrames[Math.floor(this.time / 420) % 3];
       if (this.waterMat.map !== fr) this.waterMat.map = fr;
     }
+    if (this.fogFlow) this.fogFlow.offset.set(-(this.time * FLOW_SPEED[0]) / FLOW_TILES % 1, (this.time * FLOW_SPEED[1]) / FLOW_TILES % 1);
     for (const l of this.liquids || []) {
       const fr = l.frames[Math.floor(this.time / l.speed) % l.frames.length];
       if (l.mat.map !== fr) l.mat.map = fr;
@@ -1012,6 +1073,8 @@ export class Field3D {
       if (st.puff.map !== pf) st.puff.map = pf;
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
+    // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
+    if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     this.updateSprites();
     const fresh = this.field.heroes.takeFresh();
     if (fresh) this.renderer.initTexture(this.heroTex(fresh));
@@ -1205,7 +1268,12 @@ function subUv(uv, fx0, fx1, fz0, fz1) {
 // 第82回: ▲▼ の 目じるしを やめた かわりに、段の てまえの ふちを すこし 明るく・下りの 穴に 明るい 石の ふち（ひかえめ）
 export const STAIR_N = 3, STAIR_UP_H = 0.56, STAIR_DOWN_D = 0.5;
 export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の てまえの ふちの 明るさ・穴の ふちの はば と 明るさ
-function addStairs(g, x, y, hh, id, idAt, ground, top, side, pit) {
+// フィールドの 下に しいて ある「そとの 海」の 高さ
+const outsideY = (map) => (map.outside === 'snow' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
+// 第142回 T: フィールドの 下り階段の 穴の 深さ。下に しいて ある 海より 浅く する（前は 穴の 中に 青い 海が 見えて いた）
+const holeDepth = (map, hh, dungeon) => (dungeon ? STAIR_DOWN_D : Math.max(0.04, Math.min(STAIR_DOWN_D, hh - outsideY(map) - 0.03)));
+
+function addStairs(g, x, y, hh, id, idAt, ground, top, side, pit, D = STAIR_DOWN_D, tread = top) {
   const L = idAt(x - 1, y) === id, R = idAt(x + 1, y) === id;
   const N = STAIR_N;
   if (id === T.STAIRS_UP) {
@@ -1242,12 +1310,12 @@ function addStairs(g, x, y, hh, id, idAt, ground, top, side, pit) {
   lip(X0 - (L ? 0 : e), X1 + (R ? 0 : e), Z1, Z1 + e, STAIR_EDGE.rimLit); // てまえ（南）
   if (!L) lip(X0 - e, X0, Z0, Z1, STAIR_EDGE.rimLit * 0.92);
   if (!R) lip(X1, X1 + e, Z0, Z1, STAIR_EDGE.rimLit * 0.92);
-  const D = STAIR_DOWN_D, d = (Z1 - Z0) / N;
+  const d = (Z1 - Z0) / N;
   for (let j = 0; j < N; j++) {
     const za = Z1 - (j + 1) * d, zb = Z1 - j * d;
     const hy = hh - D * (j + 1) / N;
     const s = 0.95 - j * 0.22; // おくほど くらい。1だんの 中も おく（北）は かげ
-    quad(g, [X0, hy, za], [X0, hy, zb], [X1, hy, zb], [X1, hy, za], subUv(top, 0, 1, (N - 1 - j) / N, (N - j) / N), [s * 0.55, s, s, s * 0.55]);
+    quad(g, [X0, hy, za], [X0, hy, zb], [X1, hy, zb], [X1, hy, za], subUv(tread, 0, 1, (N - 1 - j) / N, (N - j) / N), [s * 0.55, s, s, s * 0.55]);
   }
   // 穴の おくの かべ（南むき）と よこの かべ
   quad(g, [X0, hh, Z0], [X0, hh - D, Z0], [X1, hh - D, Z0], [X1, hh, Z0], subUv(pit, 0, 1, 0, D), 0.34);

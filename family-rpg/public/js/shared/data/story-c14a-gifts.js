@@ -12,10 +12,9 @@ import { C14A, C14A_GIFT, C14A_GIFT_KEYS, C14A_GIFTS, C14A_GIFT_BATTLE } from '.
 import {
   C14A_PLACES, C14A_ASK, C14A_GIFT_NAME, C14A_GIFT_SHORT, C14A_SPRING_WOMAN, C14A_BAKER, C14A_LAMPMAN, C14A_LAMPKID, C14A_MILLER,
 } from '../maps/c14a-names.js';
-import { S, N, lineMember } from './fq-common.js';
+import { askAgain, S, N, lineMember } from './fq-common.js';
 
 // もう一度 えらぶ（えらぶ文に もどる。まちがえても、何度でも）
-const redo = (get) => ['call', async (run) => { await run.runSteps([get()]); }];
 const Q = C14A_ASK;
 const IZ = C14A_SPRING_WOMAN;
 const BK = C14A_BAKER;
@@ -71,10 +70,11 @@ const waterEnd = (obj) => [
   ...N('そして、透き通った水が、\nどっと、あふれ出した！'),
 ];
 const valveChoice = (x, who, end) => {
-  const ask = ['choice', '空気を、どこからぬく？', ['一番、低い所の栓', '一番、高い所の栓', '岩を、思い切りたたく'], [null, end, null]];
-  ask[3][0] = [['sfx', 'splash'], ...N('ぴゅーっ！\n…くつだけ、ぬれた。'), ...S(who, '下からじゃ、水が出ちまうね。\n空気は、軽いんだよ。'), redo(() => ask)];
-  ask[3][2] = [['sfx', 'hit'], ...N('ごぼぼっ！\n…仕返しの、げっぷが来た。'), redo(() => ask)];
-  return ask;
+  return askAgain('空気を、どこからぬく？', ['一番、低い所の栓', '一番、高い所の栓', '岩を、思い切りたたく'], [
+    { no: [['sfx', 'splash'], ...N('ぴゅーっ！\n…くつだけ、ぬれた。'), ...S(who, '下からじゃ、水が出ちまうね。\n空気は、軽いんだよ。')] },
+    end,
+    { no: [['sfx', 'hit'], ...N('ごぼぼっ！\n…仕返しの、げっぷが来た。')] },
+  ]);
 };
 const izumi = (obj) => (x) => {
   if (x.flag(C14A_GIFT.water)) return S(IZ, 'ここの水はね、だれの物でもないのさ。\nだから、みんなでくめるんだよ。');
@@ -120,7 +120,12 @@ const waterSpots = spots('water', [
 // 焼き上がりの 時（まだ 白い → ふくらむ → きつね色 → まっ黒）
 const bake = (pro, end) => {
   const again = (lines, start) => [...lines, ...S(BK, 'もう一回だ！\nパンは、にげない。'), start];
-  const start = ['call', async (run) => { await run.runSteps([['sfx', 'fire'], ...N('かまどに、大きなパンを入れた。'), stage(0)]); }];
+  const start = ['call', async (run) => {
+    const n = (run.bakes = (run.bakes || 0) + 1);
+    // 3回 しくじったら、おじさんが 横で 待って くれる（小さい 子でも 終わる）
+    const help = n > 3 ? [...N(LOOK[0]), ...S(BK, 'よし、一緒に見よう。\n…まだ。まだ、だぞ。'), ...N(LOOK[1]), ...S(BK, 'ここで、がまん、だ！'), ['wait', 500], stage(2)] : [stage(0)];
+    await run.runSteps([['sfx', 'fire'], ...N('かまどに、大きなパンを入れた。'), ...help]);
+  }];
   const LOOK = [
     'パンは、まだ白い。\nむすっと、だまっている。',
     'むくむく、ふくらんできた。\nいいにおいが、し始めた。',
@@ -218,13 +223,15 @@ const hota = (obj) => (x) => {
   }
   const n = found(x, 'lamp');
   if (n < 3) return [...intro, ...S(HO, n ? `暗い所、あと${3 - n}つ、ある。\n…見てきて、くれる？` : '井戸のうらと、劇場のうらと、灯台の下。\n…見てきて、くれる？')];
-  const ask = ['choice', `${HO.slice(-2)}に、何て話す？`, ['「何もいなかったよ」', '「ねこが三びき、いたよ」'], [null, [
-    ...S(HO, 'ねこ…？'),
-    ...S(HO, '子ねこ、ねむってた？\n…じゃあ、まぶしくしたら、だめだね。'),
-    ...N(`${HO.slice(-2)}は、自分で、\nランプの明かりを、小さくした。`),
-    ...lampEnd(obj),
-  ]]];
-  ask[3][0] = [...S(HO, 'うそだ。いるもん。\n…ごそごそ、って、いったもん。'), redo(() => ask)];
+  const ask = askAgain(`${HO.slice(-2)}に、何て話す？`, ['「何もいなかったよ」', '「ねこが三びき、いたよ」'], [
+    { no: S(HO, 'うそだ。いるもん。\n…ごそごそ、って、いったもん。') },
+    [
+      ...S(HO, 'ねこ…？'),
+      ...S(HO, '子ねこ、ねむってた？\n…じゃあ、まぶしくしたら、だめだね。'),
+      ...N(`${HO.slice(-2)}は、自分で、\nランプの明かりを、小さくした。`),
+      ...lampEnd(obj),
+    ],
+  ]);
   return [...S(HO, '…どう、だった？'), ask];
 };
 const lampSpots = spots('lamp', [
@@ -235,12 +242,11 @@ const lampSpots = spots('lamp', [
 
 // ───── 風の国: よく回る風車（ウィンデル）─────
 const PINS = ['金ぴかの、大きな風車', '羽が十二枚の風車', '小さな、紙の風車'];
-const pinChoice = (end) => {
-  const ask = ['choice', 'どれを、もらっていく？', PINS, [null, null, end]];
-  ask[3][0] = [['sfx', 'wind'], ...N('ふーっ、と、ふいてみた。…ぎぎ。\n半分だけ回って、止まった。立派すぎて、重い。'), redo(() => ask)];
-  ask[3][1] = [['sfx', 'wind'], ...N('ふーっ、と、ふいてみた。くるくる…ぴた。\n羽どうしが、けんかしている。'), redo(() => ask)];
-  return ask;
-};
+const pinChoice = (end) => askAgain('どれを、もらっていく？', PINS, [
+  { no: [['sfx', 'wind'], ...N('ふーっ、と、ふいてみた。…ぎぎ。\n半分だけ回って、止まった。立派すぎて、重い。')] },
+  { no: [['sfx', 'wind'], ...N('ふーっ、と、ふいてみた。くるくる…ぴた。\n羽どうしが、けんかしている。')] },
+  end,
+]);
 const miller = (open, old, obj) => (x) => {
   if (!open || !x.flag(C14A.start)) return old ? old(x) : [];
   if (x.flag(C14A_GIFT.wind)) return S(ML, 'つむじのやつらか？　風を分けてやったら、\n羽の回し番を、始めおったわい。');

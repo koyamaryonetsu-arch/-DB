@@ -106,7 +106,7 @@ export function eggDetail(game, id) {
   if (!f) return '';
   const { egg, warm } = f;
   const where = warm ? `温めている（${EGG_WARM_MAX}こまで）` : '卵の預かり所にある（温めると、また歩数が進む）';
-  return `${eggName(egg)}（${eggRarLabel(egg)}）${egg.gold ? '・金の地図の卵' : ''}\n${eggWords(egg)}\n${where}\n宝の地図Lv${egg.lv}の洞窟で見つけた卵。`;
+  return `${eggName(egg)}（${eggRarLabel(egg)}）${egg.gold ? '・金の地図の卵' : ''}\n${eggWords(egg)}\n${where}\n${egg.bow ? '虹のふもとで見つけた卵。' : `宝の地図Lv${egg.lv}の洞窟で見つけた卵。`}`;
 }
 
 // 卵の ようすの まど（あたためる・預ける）

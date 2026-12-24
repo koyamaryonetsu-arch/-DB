@@ -406,11 +406,12 @@ export function peopleCount(allies) {
   const n = (allies || []).reduce((s, a) => s + (a.kind === 'monster' || a.mon ? 0.5 : 1), 0);
   return Math.max(1, Math.min(5, Math.round(n)));
 }
-export function scaleByPeople(b, monsters = MONSTERS) {
+//   people … 戦い（FIXED_ENCOUNTERS の people）の 表。魔物の 表に ない 時だけ（第140回 A班: 今 ある 魔物を 使う いらいを、ひとりでも 勝てる ように）
+export function scaleByPeople(b, monsters = MONSTERS, people = null) {
   if (!b?.enemies?.length) return 0;
   const n = peopleCount(b.allies);
   for (const e of b.enemies) {
-    const t = monsters[e.species]?.people;
+    const t = monsters[e.species]?.people || people;
     if (!t) continue;
     const k = (key) => Number(t[key]?.[n - 1]) || 1;
     e.maxHp = e.hp = Math.max(1, Math.round(e.maxHp * k('hp')));

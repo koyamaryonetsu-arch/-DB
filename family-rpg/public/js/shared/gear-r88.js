@@ -191,7 +191,7 @@ export function moveShapeFx(char, fromBase, toBase) {
   if (b) fx[fromBase] = b; else delete fx[fromBase];
 }
 // 形を かえる（装備して いる 武器。なければ ふくろの 品を その 形に して 装備する）
-//   dep … { canEquip(char, id), addItem(bag, id, n), removeItem(bag, id, n), equip(char, id, bag) }（stats.js・services.js。ここは import しない）
+//   dep … { canEquip(char, id), addItem(bag, id, n), removeItem(bag, id, n), equip(char, id, bag), renamed?(from, to)〈入手順〉 }（stats.js・services.js。ここは import しない）
 //   かえす もの: { ok, text, id? }
 export function shiftShape(who, bag, toBase, dep) {
   const to = ITEMS[toBase];
@@ -204,6 +204,7 @@ export function shiftShape(who, bag, toBase, dep) {
     if (!nid) return { ok: false, text: 'その形にはかえられない' };
     if (!dep.canEquip(who, nid)) return { ok: false, text: `${who.name}は、その形の武器を持てない` };
     who.equip.weapon = nid;
+    dep.renamed?.(cur, nid);
     moveShapeFx(who, from, toBase);
     return { ok: true, text: `${to.name.split('・')[0]}は、${to.form}に変わった！`, id: nid };
   }
@@ -218,6 +219,7 @@ export function shiftShape(who, bag, toBase, dep) {
   if (nid !== old) {
     if (!dep.removeItem(bag, old, 1)) return { ok: false, text: '' };
     dep.addItem(bag, nid, 1);
+    dep.renamed?.(old, nid);
     moveShapeFx(bag, baseItemId(old), toBase);
     if (who !== bag) moveShapeFx(who, baseItemId(old), toBase);
   }

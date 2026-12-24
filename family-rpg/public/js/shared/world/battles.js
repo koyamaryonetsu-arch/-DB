@@ -34,6 +34,8 @@ import { wipeShare } from '../data/items-r81.js';
 import { battleTactics, battleAutoOff } from './tactics.js';
 // 第6章 Step 3・4: 昼か 夜か（星座の 魔物。battle-road.js）
 import { isNightFor } from './clock.js';
+import { weatherFor } from './weather.js';
+import { skyForBattle } from '../battle-sky.js';
 // 第45回: お金が ふえる 魔物の 仲間（ゴールドぷるりん。data/companions-dqm.js の passive.gold）
 import { MONSTER_FRIENDS } from '../data/companions.js';
 // 第51回 B: 家族のけいじ板（ひらめき技・合体技を はじめて 覚えた）
@@ -248,6 +250,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
     bg: opts.bg,
     bgm: opts.bgm,
     preemptive: opts.preemptive || null,
+    sky: opts.sky, skyLook: opts.skyLook, // 第143回: フィールドの 天気（ふつうの 魔物との 戦いだけ。battle-sky.js）
     // 宝の洞窟: 魔物を 地図の レベルに あわせて 強くする（ひみつのダンジョンの 深い 階は enemyPow 倍）
     // 第40回: 宝の洞窟は その レベルの ふつうの 魔物と おなじ 強さ（enemyCurve。data/tm-curve.js）
     // 職業クエスト 2.0（J2）: opts.enemyMod … べつの 合わせ方（いっしょに 戦う 人の 平均Lv。startFixedBattle の enc.partyLv）
@@ -348,7 +351,12 @@ export function startFieldBattle(world, s, sym) {
   else if (sym.state === 'chase' && r < 0.06) preemptive = 'enemy';
   // 魔物よせ（マモノヨセ・魔物よせの笛）: 強めの 組が 出やすい（world/field27.js の lureGroup）
   if (sessions.some((m) => lureOn(m, world.now()))) sym.group = lureGroup(world, sym);
+  // 第143回: その 場所の 天気（world/weather.js）
+  const wx = world.weatherOn && !MAPS[s.map].enemyLv ? weatherFor(world, s, MAPS[s.map]) : null;
+  const nightNow = !!wx && isNightFor(world, s);
   const ctx = makeBattle(world, sessions, party, sym.group, {
+    sky: skyForBattle(wx, nightNow),
+    skyLook: !wx ? null : wx.bow > 0.3 && !nightNow ? 'bow' : wx.k >= 0.5 ? wx.kind : null,
     bg: ZONE_BG[sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
     bgm: sym.table === 'rare' ? 'battle' : 'battle',
     canFlee: true,
@@ -389,7 +397,7 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
     for (const m of sessions) m.busy = null; // だいほんの あいだは busy='script' だが たたかいに きりかえる
     const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
       // より道 2.0: 手配の 魔物は 戦いの 人数で 強さを 合わせる（魔物の 表の people。data/quests-v2.js）
-      setup: (b) => { if (enc.sureFlee) b.sureFlee = true; if (enc.nushi) nushiScale(b); scaleByPeople(b); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
+      setup: (b) => { if (enc.sureFlee) b.sureFlee = true; if (enc.nushi) nushiScale(b); scaleByPeople(b, undefined, enc.people); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
     // より道 2.0: リーダーが 持って いる 先回りの 品（その ボスが 1回 弱まる。b.prep）
     applyPrep(ctx.battle, encId, (id) => hasKeyItem(world.sessions.get(party.leader)?.char || initiator.char, id));
     ctx.resolve = resolve;

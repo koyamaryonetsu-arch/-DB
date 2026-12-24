@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import '../public/js/shared/data/story.js';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
-import { PART4_C13D_OPEN, C13D, C13D_ACT0, C13D_NEED, C13D_BATTLE, C13D_BRACELET, C13D_GO_OBJ, C13D_END_OBJ, C13_END_TITLE } from '../public/js/shared/maps/c13d-flags.js';
+import { C14A_GO_OBJ } from '../public/js/shared/maps/c14a-flags.js';
+import { PART4_C13D_OPEN, C13D, C13D_ACT0, C13D_NEED, C13D_BATTLE, C13D_BRACELET, C13D_GO_OBJ, C13_END_TITLE } from '../public/js/shared/maps/c13d-flags.js';
 import { C13D_MAP, C13D_MARK, C13D_CAPITAL, C13D_SIGN_ITEMS, C13D_SIGNS } from '../public/js/shared/maps/c13d-names.js';
 import { CAPITAL_SOUTH13D, CAPITAL_BACK13D, LAKE_POS13D, TOWER_POS13D, TOP_POS13D } from '../public/js/shared/maps/c13d-rows.js';
 import { CAPITAL_POS12C } from '../public/js/shared/maps/c12c-rows.js';
@@ -212,7 +213,7 @@ function ending(bot, fam = []) {
   assert.ok(c.flags[C13D.shadow] && said(bot, '五十年前') && said(bot, 'ほしがりの影'), '場面 3〜4');
   assert.ok(c.flags[C13D.act4] && said(bot, '空っぽの谷') && said(bot, C13_END_TITLE), '場面 5');
   assert.equal(bot.s.map, C13D_MAP.lake);
-  assert.equal(c.objective, C13D_END_OBJ);
+  assert.equal(c.objective, C14A_GO_OBJ); // 第140回: 第3章が 開いた（前は C13D_END_OBJ「…続きはアップデートで！」）
   const st = storyPlace(c);
   assert.ok(st.cleared && st.chapterClear && st.label === '第4部 第2章', st.label);
   assert.ok(C13D_SIGNS.every((f) => c.flags[f]), 'しるしの 台 4つ');

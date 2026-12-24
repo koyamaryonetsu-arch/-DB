@@ -731,6 +731,12 @@ export class GameAudio {
   }
 
   stopAmbience() { this.playAmbience(null); }
+  // 第143回: 遠くの かみなり（曲より 小さく。「まわりの音」が なし の 時は 鳴らさない）
+  farThunder(vol = 1, delay = 1.5) {
+    if (!this.ambOn || !this.ctx) return;
+    this.noise(2.4, { vol: 0.12 * vol, delay, from: 260, to: 36 });
+    this.noise(1.4, { vol: 0.07 * vol, delay: delay + 0.6, from: 170, to: 40 });
+  }
 
   // 設定の「まわりの音：あり／なし」（kizuna_audio の amb）
   setAmbienceOn(on) {

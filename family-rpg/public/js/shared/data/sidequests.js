@@ -19,6 +19,9 @@ import { ch6SubQuests, ch6DoneQuests } from './sidequests-ch6.js';
 // より道 2.0（攻めの クエスト）: 出会い・手配・先回り（data/quests-v2.js・quests-v2-scripts.js）
 import { QV_SCRIPTS, QV_STORY_SCRIPTS } from './quests-v2-scripts.js';
 import { qvSubQuests } from './quests-v2.js';
+// 第143回: 天気の せりふ・天気を 当てる 人・雨の日の たのまれごと
+import { WX_SCRIPTS } from './weather-talk.js';
+import { WXQ, WXQ_SCRIPTS, wxSubQuests } from './weather-quest.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -45,7 +48,7 @@ export const SIDE_QUESTS = [
 // 受けている たのまれごと（quest-targets.js の subQuests に たす）
 //   who … 報告する 人（地図の しるし）、find … さがす 物の NPC、ready … 報告できる、text … クエストの 画面、hint … 「はなす」
 export function labSubQuests(c, f, has) {
-  const out = [...ch6SubQuests(c, f, has)];
+  const out = [...ch6SubQuests(c, f, has), ...wxSubQuests(c, f)];
   const q = (o) => out.push(o);
   if (f('q_camel_start') && !f('q_camel_done')) {
     q(f('q_camel_found')
@@ -106,7 +109,7 @@ function countOf(c, id) {
 
 // クリアした たのまれごと（クエストの 画面）
 export function labDoneQuests(c) {
-  return [...SIDE_QUESTS.filter((q) => c?.flags?.[q.done]).map((q) => q.name), ...familyDoneQuests(c), ...ch6DoneQuests(c)];
+  return [...SIDE_QUESTS.filter((q) => c?.flags?.[q.done]).map((q) => q.name), ...familyDoneQuests(c), ...ch6DoneQuests(c), ...(c?.flags?.[WXQ.done] ? [WXQ.name] : [])];
 }
 
 // 「はなす」の さいごに 1つ（受けている たのまれごとの ヒント。なければ null）
@@ -465,6 +468,7 @@ QUEST_STORY_SCRIPTS.push(...FAMILY_STORY_SCRIPTS);
 // より道 2.0（quests-v2-scripts.js）
 Object.assign(QUEST_SCRIPTS, QV_SCRIPTS);
 QUEST_STORY_SCRIPTS.push(...QV_STORY_SCRIPTS);
+Object.assign(QUEST_SCRIPTS, WX_SCRIPTS, WXQ_SCRIPTS);
 
 // 前から いる 人の ことばの 前に、たのまれごとの ことばを はさむ（null の ときは もとの まま）
 //   prepend … もとの だいほんの 前に たす（テツジイは そのあと「ふしぎなかじ屋」が 開く）

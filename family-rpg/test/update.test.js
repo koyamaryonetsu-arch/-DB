@@ -212,13 +212,14 @@ async function launch(root, home, gh, port) {
   let out = '';
   proc.stdout.on('data', (d) => { out += String(d); });
   proc.stderr.on('data', (d) => { out += String(d); });
-  for (let i = 0; i < 150 && !out.includes('終わるときは'); i++) await new Promise((r) => setTimeout(r, 100));
+  // 機械が 混んで いる 時は 起動に 15びょう いじょう かかる（第139回）。起動したら すぐ 先へ 進む
+  for (let i = 0; i < 600 && !out.includes('終わるときは'); i++) await new Promise((r) => setTimeout(r, 100));
   proc.kill('SIGINT');
   await new Promise((r) => proc.on('exit', r));
   return out;
 }
 
-test('自動更新: 起動すると 新しい 版に なって そのまま 動く。こわれた 版なら 前の 版に もどして 動く', { timeout: 60000 }, async () => {
+test('自動更新: 起動すると 新しい 版に なって そのまま 動く。こわれた 版なら 前の 版に もどして 動く', { timeout: 150000 }, async () => {
   const { home, root } = tmpApp({});
   copyApp(root);
   const state = { sha: 'good-1', tar: appTar('good-1', root, { 'family-rpg/public/NEW.txt': 'new version' }) };

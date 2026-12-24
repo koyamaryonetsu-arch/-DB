@@ -252,3 +252,11 @@ test('仲間の 動き: 主人公が 歩くと 仲間も なめらかに（道�
   assert.deepEqual(trailAt(o, 5), { x: 0, y: 0, dir: 'right' }, '道より 遠い ときは 一番 古い 点');
   assert.match(src('js/client/field.js'), /return trailAt\(o, n \* 0\.95\);/);
 });
+
+// 第142回: 枝を 合わせた 時に、2つの お知らせが 1つに くっついて 前の 分が 消えない こと（同じ 名前が 2つ ある 物は JS では だまって 上書きされる）
+test('お知らせ: ファイルに 書いた 数だけ ある（くっついて 消えた 物が ない）', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../public/js/shared/data/news.js', import.meta.url), 'utf8');
+  const { NEWS: list } = await import('../public/js/shared/data/news.js');
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length);
+});

@@ -305,10 +305,13 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
   line-height: 0;
   cursor: pointer;
 }
-.hud-map canvas { width: clamp(90px, 18vmin, 170px); height: clamp(90px, 18vmin, 170px); image-rendering: pixelated; border-radius: 5px; }
+.hud-map canvas { width: clamp(90px, 18vmin, 170px); height: clamp(90px, 18vmin, 170px); border-radius: 5px; }
 /* 昼・夜の 時計（ちずの 左下に かさねる。ui/clock.js） */
 .hud-clock { position: absolute; left: -10px; bottom: -10px; width: clamp(30px, 6.5vmin, 42px); height: clamp(30px, 6.5vmin, 42px); pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
 .hud-map .hud-clock canvas { width: 100%; height: 100%; border-radius: 0; image-rendering: pixelated; }
+/* 第143回: 時計の 左どなりの 天気の しるし（天気の ある 所だけ。地図の 外がわなので、ふちの 矢印と 重ならない） */
+.hud-map .hud-clock canvas.hud-wx { position: absolute; left: -58%; bottom: 4%; width: 70%; height: 70%; }
+.hud-map .hud-clock canvas.hud-wx[hidden] { display: none; }
 /* 仲間の粉の のこり（ちずの 上の はしに 小さく。ui/hud.js） */
 .hud-powder { position: absolute; left: 3px; right: 3px; top: 3px; padding: 1px 2px; font-size: clamp(9px, 1.6vmin + 3px, 13px); line-height: 1.25; text-align: center; color: #ffe0f4; background: rgba(70, 20, 70, 0.82); border-radius: 4px 4px 0 0; pointer-events: none; white-space: pre-line; overflow: hidden; }
 .hud-powder[hidden] { display: none; }
@@ -800,7 +803,7 @@ body.touch .textin { font-size: max(16px, 1em); }
 .wm-head { position: relative; width: 100%; min-height: 2.8em; display: flex; align-items: center; padding-right: 7.4em; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin: 0.35em 0 0.2em; }
 .map-legend .lg { display: inline-flex; align-items: center; gap: 0.3em; white-space: nowrap; }
-.map-legend img { width: 1.4em; height: 1.4em; image-rendering: pixelated; }
+.map-legend img { width: 1.1em; height: 1.1em; image-rendering: pixelated; opacity: 0.8; }
 .stamp-panel { right: calc(12px + var(--safe-r)); top: 38%; width: min(88vw, 340px); max-height: calc(62% - 12px - var(--safe-b)); }
 /* 第50回 N7: スタンプを 変える（client/ui/stamps.js）。さいごの 行は 2列ぶん・せまい 画面では 中で スクロール */
 .stamp-panel .menu, .stamp-editor .menu, .stamp-pick .menu { overflow-y: auto; min-height: 0; }
@@ -1261,7 +1264,7 @@ img[src$="#hero"] { image-rendering: auto !important; }
 
 /* ───── ぜんたいマップ ───── */
 .worldmap { display: flex; flex-direction: column; align-items: center; gap: 0.4em; }
-.worldmap canvas { max-width: 86vw; max-height: calc(72vh - var(--pad-h)); image-rendering: pixelated; border-radius: 6px; }
+.worldmap canvas { max-width: 86vw; max-height: calc(72vh - var(--pad-h)); border-radius: 6px; }
 
 /* ───── ちいさい がめん ───── */
 @media (max-height: 460px) {
@@ -1638,12 +1641,27 @@ body.menu-open #hud { visibility: hidden; }
 .sort-tabs { align-items: center; }
 .sort-tabs .btn { padding: 0.1em 0.7em; min-height: 32px; }
 .sort-tabs .btn.on { border-color: var(--accent); color: var(--accent); }
-.qdot { display: inline-block; width: 0.8em; height: 0.8em; border: 2px solid #000; border-radius: 50%; }
-.qdot.qmain { background: #ff5fd2; transform: rotate(45deg); border-radius: 2px; }
-.qdot.sub { background: #5fd8ff; }
-.qdot.ready { background: #7dff8a; }
+/* 第142回 M: 地図の しるしの 絵（色は 4つだけ・形も ちがう。地図の 絵 render/map-marks.js と 同じ 色と 形） */
+.qdot { display: inline-block; width: 1.25em; height: 1.25em; background: center / contain no-repeat; }
+.qdot.qmain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke-linejoin='round'%3E%3Cpath d='M0-9L9 0L0 9L-9 0Z' stroke='%2310101c' stroke-width='5.6'/%3E%3Cpath d='M0-9L9 0L0 9L-9 0Z' stroke='%23fff' stroke-width='2.8' fill='%23ff3428'/%3E%3C/g%3E%3C/svg%3E"); }
+.qdot.sub { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke-linejoin='round'%3E%3Ccircle r='8' stroke='%2310101c' stroke-width='5.6'/%3E%3Ccircle r='8' stroke='%23fff' stroke-width='2.8' fill='%232f7dff'/%3E%3C/g%3E%3C/svg%3E"); }
+.qdot.ready { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke-linejoin='round'%3E%3Ccircle r='8' stroke='%2310101c' stroke-width='5.6'/%3E%3Ccircle r='8' stroke='%23fff' stroke-width='2.8' fill='%232f7dff'/%3E%3C/g%3E%3Cpath d='M-4 .3L-1 3.5L4.2-3.2' fill='none' stroke='%23fff' stroke-width='2.9' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.qdot.ask { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='9.5' fill='%23ffd21a' stroke='%2310101c' stroke-width='2.4'/%3E%3Cpath d='M-2-6.8L2-6.8L1.1 1.9L-1.1 1.9Z' fill='%2310101c'/%3E%3Ccircle cy='5' r='1.9' fill='%2310101c'/%3E%3C/svg%3E"); }
+.qdot.fam { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke-linejoin='round'%3E%3Cpath d='M-8 9.2C-8 1-4 .6-2.2 0A4.6 4.6 0 1 1 2.2 0C4 .6 8 1 8 9.2Z' stroke='%2310101c' stroke-width='5.6'/%3E%3Cpath d='M-8 9.2C-8 1-4 .6-2.2 0A4.6 4.6 0 1 1 2.2 0C4 .6 8 1 8 9.2Z' stroke='%23fff' stroke-width='2.8' fill='%232fd05c'/%3E%3C/g%3E%3C/svg%3E"); }
+.qdot.other { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M-8 9.2C-8 1-4 .6-2.2 0A4.6 4.6 0 1 1 2.2 0C4 .6 8 1 8 9.2Z' fill='%23a9b0bf' stroke='%2310101c' stroke-width='2.4' transform='scale(.8)'/%3E%3C/svg%3E"); }
+.qdot.me { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M0-10.6L8.8 9L0 4.6L-8.8 9Z' fill='%23fff' stroke='%2310101c' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .q-main { display: flex; gap: 0.45em; align-items: baseline; }
-.kv .qdot, .q-main .qdot { margin-right: 0.4em; vertical-align: -0.05em; flex: none; }
+.kv .qdot, .q-main .qdot, .fam-at .qdot, .qn-name .qdot { margin-right: 0.35em; vertical-align: -0.25em; flex: none; }
+/* 横むきの スマホ: 地図の 右に せつめい */
+@media (orientation: landscape) and (max-height: 520px) {
+  .worldmap { display: grid; grid-template-columns: auto minmax(12em, 18em); grid-auto-rows: min-content; column-gap: 0.8em; row-gap: 0.25em; align-items: start; justify-items: start; }
+  .worldmap canvas { grid-column: 1; grid-row: 1 / span 12; max-width: 62vw; max-height: calc(88vh - var(--pad-h)); }
+  .worldmap > :not(canvas) { grid-column: 2; }
+  .worldmap .wm-head { padding-right: 6.6em; }
+}
+.map-legend.marks .qdot { width: 1.4em; height: 1.4em; }
+.map-legend.marks.col { flex-direction: column; gap: 0.3em; margin-top: 0.6em; }
+.fam-at { font-size: var(--fs-small); color: #aef5c0; }
 /* お店の くらべ: パーティー 全員を 1人 1行で（装備できない 人も 変化なしで 出す） */
 .cmp-list { display: flex; flex-direction: column; }
 .cmp-list .cmp-row { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.5em; padding: 0.1em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); flex-wrap: nowrap; }

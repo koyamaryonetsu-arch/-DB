@@ -28,6 +28,7 @@ import { C8C, LETTER8C } from '../maps/c8c-flags.js';
 import { C8RD_OPEN, LAST9 } from '../maps/c8rd-side.js';
 // 第90回 D班: 第3部 第1章 第1幕の より道（今の ルミナ・ホシフル村）
 import { C9AD_OPEN, LOST9 } from '../maps/c9ad-side.js';
+import { WXQ_HINT } from './weather-quest.js';
 // 第92回 D班: 第3部 第1章 第2幕の あとの より道（大地の下・ヒカリゴケの里）
 import { C9BD_OPEN, LAMP9, MOLE9 } from '../maps/c9bd-side.js';
 import { TOY9, BALL9 } from '../maps/c9cd-side.js';
@@ -65,6 +66,7 @@ const build = () => [
   { id: 'golem', name: 'はぐれマグマゴーレム', open: ['c4_clear'], start: 'q_golem_start', done: 'q_golem_done', place: 'ホシフル村', who: '見張りのドンク', npc: 'q_vguard', hint: '東の平原に、暴れる魔物が出てこまっている。' },
   { id: 'daigo', name: '迷宮の探検家', open: ['c4_clear'], start: 'q_daigo_start', done: 'q_daigo_done', place: '古代の大迷宮の地下6階', who: '宝探しのダイゴ', npc: 'q_daigo', hint: '大事な道具を、迷宮の中でなくしてしまったらしい。' },
   // 第1部クリアの あと: お仕事いらい板（sidequests-family.js・sidequests-work.js。下で 足す）
+  WXQ_HINT, // 第143回: 雨の日の たのまれごと（data/weather-quest.js）
   // 第6章（千年前と 今）
   { id: 'tc1', name: '時のタイムカプセル（ホシフルの里）', open: [C6.flow], start: TC.start(1), done: TC.dug(1), place: '千年前のホシフルの里', who: '里の子ども', npc: 'p_vil2', hint: 'ずっと先の子どもたちのために、何かを残したいらしい。' },
   { id: 'tc2', name: '時のタイムカプセル（泉の里）', open: [C6.flow], start: TC.start(2), done: TC.dug(2), place: '千年前の泉の里', who: '泉の里の子ども', npc: 's_k1', hint: 'ずっと先の子どもたちのために、何かを残したいらしい。' },

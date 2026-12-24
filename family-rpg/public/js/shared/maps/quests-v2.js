@@ -10,7 +10,8 @@ import { QV_MEET, qvFlag } from '../data/quests-v2.js';
 import { QB_EXTRA } from '../data/quests-b.js'; // 第142回 Q: おわった あとの 町と 洞窟
 
 // 第140回 A班: wait の ある 出会いは、その フラグから「！」で 待って いる（出会う 前でも）
-const here = (q) => (q.wait ? { all: [q.wait] } : met(q.id));
+//   第142回 Q: rect・calm の ある 新しい 物で 夜だけの 物（流れ星）は、その 人も 夜だけ 立つ（昼に「！」を 出さない）
+const here = (q) => (q.wait ? { all: q.calm && q.night ? [q.wait, '@night'] : [q.wait] } : met(q.id));
 const waiting = (q) => (q.wait ? { all: [q.wait], not: [qvFlag.on(q.id), qvFlag.done(q.id)] } : bang(q.id));
 const met = (id) => ({ all: [qvFlag.met(id)] });
 const on = (id) => ({ all: [qvFlag.on(id)] });
@@ -44,8 +45,8 @@ export const QV_NPCS = [
   ['c13a_town', 'qv_a6_mugi', 'ひなたのムギじいさん', 'oldman', 'qv_a6_mugi', 16, 28, { show: on('a6') }],
   ['c13b_town', 'qv_a6_hikari', '窓辺のヒカリばあさん', 'onsen_granny', 'qv_a6_hikari', 30, 25, { show: on('a6') }],
   ['c13c_town', 'qv_a6_fuu', '元パン屋のフウじいさん', 'oldman', 'qv_a6_fuu', 24, 25, { show: on('a6') }],
-  ['c13b_town', 'qv_a6_hikari2', 'ヒカリばあさん', 'onsen_granny', 'qv_a6_pair', 30, 25, { show: { all: [qvFlag.done('a6')] } }],
-  ['c13b_town', 'qv_a6_fuu2', 'フウじいさん', 'oldman', 'qv_a6_pair', 31, 25, { show: { all: [qvFlag.done('a6')] } }],
+  ['c13b_town', 'qv_a6_hikari2', 'ヒカリばあさん', 'onsen_granny', 'qv_a6_pair', 31, 26, { show: { all: [qvFlag.done('a6')] } }],
+  ['c13b_town', 'qv_a6_fuu2', 'フウじいさん', 'oldman', 'qv_a6_pair', 32, 26, { show: { all: [qvFlag.done('a6')] } }],
   // A7. ウィンデル: 飛んだ お弁当 3つ（木の 上・花の 中・カラス）
   ['c13c_town', 'qv_a7_box1', '木にひっかかったお弁当', 'mon:c9ad_glint', 'qv_a7_box1', 2, 24, { show: on('a7'), solid: false }],
   ['c13c_town', 'qv_a7_box2', '草の中のお弁当', 'mon:c9ad_glint', 'qv_a7_box2', 36, 15, { show: on('a7'), solid: false }],

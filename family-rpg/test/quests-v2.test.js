@@ -152,9 +152,9 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     const { map, n } = npcAnywhere(q.npc);
     assert.equal(placeAt(map, Math.floor(n.x), Math.floor(n.y)), q.place, `${q.id}: 町の 中`);
     assert.ok(n.bang, `${q.id}: 「！」`);
-    const has = (f) => f === qvFlag.met(q.id) || f === q.wait;
+    const has = (f) => f === qvFlag.met(q.id) || f === q.wait || f === '@night';
     assert.ok(condOk(n.show, has) && condOk(n.bang, has), `${q.id}: あとで → 町で「！」`);
-    const on = (f) => [qvFlag.met(q.id), qvFlag.on(q.id), q.wait].includes(f);
+    const on = (f) => [qvFlag.met(q.id), qvFlag.on(q.id), q.wait, '@night'].includes(f);
     assert.ok(condOk(n.show, on) && !condOk(n.bang, on), `${q.id}: 受けたら「！」は 消える`);
   }
   for (const id of QV_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
@@ -443,8 +443,8 @@ test('A6 お皿の持ち主探し（第140回 A班）: 谷の村に 入ると �
 test('A7 飛んだお弁当（小学校の先生）・A8 消える幻灯会（設備屋）: 向こうから 来る・系統が いない 時も 話は 聞ける・まちがえても やり直せる・負けても やり直せる', async () => {
   const F = ['c13_act4', 'c14a_start'];
   for (const [seed, id, root, spots, place14, wrong, right, re] of [
-    [232, 'a7', 'elem_teacher', ['qv_a7_box3', 'qv_a7_box1', 'qv_a7_box2'], 'c13c_town', [1, 2], 0, /一番、ごうかだ/],
-    [233, 'a8', 'setsubiya', ['qv_a8_spot3', 'qv_a8_spot2', 'qv_a8_spot1'], 'c13b_town', [0, 2], 1, /こわれていたんじゃ、なかった/],
+    [232, 'a7', 'elem_teacher', ['qv_a7_box3', 'qv_a7_box1', 'qv_a7_box2'], 'c13c_town', [1, 1], 0, /一番、ごうかだ/],
+    [233, 'a8', 'setsubiya', ['qv_a8_spot3', 'qv_a8_spot2', 'qv_a8_spot1'], 'c13b_town', [0, 1], 0, /こわれていたんじゃ、なかった/],
   ]) {
     const q = QA[id], { bot, c } = await setup(seed, { job: root, flags: F });
     const msgs = await enter(bot, place14, 0);
@@ -466,6 +466,11 @@ test('A7 飛んだお弁当（小学校の先生）・A8 消える幻灯会（�
     await talkTo(o.bot, q.npc, [0]);
     assert.ok(o.c.flags[qvFlag.on(id)], `${id}: 話せば 受けられる`);
     assert.ok(FIXED_ENCOUNTERS[id === 'a7' ? 'qv_a7_crow' : 'qv_a8_bat'].loseOk);
+    // ひとりの 時は 弱く なる（4人は 前の まま）
+    const enc = FIXED_ENCOUNTERS[id === 'a7' ? 'qv_a7_crow' : 'qv_a8_bat'], foe = () => ({ species: enc.group[0][0], hp: 1000, maxHp: 1000, atk: 100, mag: 100, speed: 1 });
+    const one = { allies: [{}], enemies: [foe()] }, four = { allies: [{}, {}, {}, {}], enemies: [foe()] };
+    scaleByPeople(one, undefined, enc.people); scaleByPeople(four, undefined, enc.people);
+    assert.ok(one.enemies[0].maxHp <= 400 && one.enemies[0].atk === 60 && four.enemies[0].maxHp === 1000 && four.enemies[0].atk === 100, `${id}: 人数`);
   }
 });
 

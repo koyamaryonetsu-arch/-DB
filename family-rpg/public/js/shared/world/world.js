@@ -45,8 +45,10 @@ import { CH1_CLEAR_OBJECTIVE } from '../data/story.js';
 import { upgradeSave, repairChar } from './save.js';
 import { exportCode, parseCode, importChar } from './transfer.js';
 import { memorySyncStore, buildSyncOut, applySyncIn, encodeSync, decodeSync, syncSummary } from './sync.js';
-import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates } from './treasure.js';
+import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneTreasureStates, noteTreasureMove, treasureOnPlay, checkTreasureNote } from './treasure.js';
 import { isNightFor, timeFlag, fracFor } from './clock.js';
+import { rainingFor, weatherFor } from './weather.js';
+import { bowCheck } from './rainbow.js';
 import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js';
 import { walkSteps } from './perks.js';
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
@@ -126,6 +128,8 @@ export class GameWorld {
     this.offline = !!opts.offline;
     // 第105回: 戦いの 会話は 読み終わるまで 待つ（server/main.js・client/offline.js が true。テストの 世界は 待たない）
     this.talkWait = !!opts.talkWait;
+    // 第143回: 天気の うれしい 事・戦いへの 効き目（world/weather.js。家族が 遊ぶ 世界だけ。時こくで かわるので テストの 世界は はじめ なし）
+    this.weatherOn = !!opts.weather;
     this.checkPassword = opts.checkPassword || (() => true);
     this.familyName = opts.familyName || 'わが家';
     this.now = opts.now || (() => Date.now());
@@ -568,6 +572,7 @@ export class GameWorld {
     s.y = pos.y;
     s.dir = pos.dir || 'down';
     s.inWorld = true;
+    treasureOnPlay(this, s, c.pos); // 第142回 T: 宝の地図を ほかの 地方へ 移す（1回だけ）・洞窟の 中で 終わった 人
     // 第92回 A班: さかさのピラミッドで 場所と 向きが 食いちがったら、さいごに ふんだ 台へ（world/c9c-steps.js）
     c9cOnPlay(this, s);
     // 第95回 A班: 水鏡の うら・氷の 下の 道で 回線が 切れて もどった → 階の 入口・部屋の 入口（world/c10b-steps.js）
@@ -706,7 +711,9 @@ export class GameWorld {
     if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
     // 第117回 G1班: れん金がまは なくした（前の かまの 中みは セーブを 読む 時に できあがり。world/alchemy.js）
     // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
-    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
+    if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
+    // 第143回: 虹の ふもとの 光（近づくと 拾う。world/rainbow.js）
+    if (this.weatherOn && (tx !== oldTx || ty !== oldTy)) bowCheck(this, s, map);
     if (tx !== oldTx || ty !== oldTy) this.onEnterTile(s, tx, ty);
     // より道 2.0: 町に 入ると 向こうから 人が 来る（world/quests-v2.js）
     if (tx !== oldTx || ty !== oldTy) qvMove(this, s);
@@ -724,8 +731,9 @@ export class GameWorld {
     // 第92回 A班: '@flip' … その 人の 向きが さかさ（さかさのピラミッド。人ごと。world/c9c-steps.js）
     // 第95回 A班: '@w0'〜'@w2' … パーティーの 水の 高さ（水鏡の うら）・'@&a&b' … a と b の 両方（world/c10b-steps.js）
     // 第97回 A班: '@br<すき間>:<色>' … パーティーの 音の 橋（空の 小島。world/c10c-steps.js）
+    // 第143回: '@rain' … 今 いる 所が 雨・雷雨（world/weather.js）
     // 第103回 A班: '@cf<g>'・'@lb<g>' … パーティーの アルゴルと 家族の 台（はかりの 回ろう。world/c11c-steps.js）
-    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
+    const has = (f) => (f === '@flip' ? !!s.char?.c9cFlip : f[0] === '@' ? (c10bFlag(this, s, f, has) ?? c10cFlag(this, s, f) ?? c11cFlag(this, s, f) ?? (f === '@rain' ? rainingFor(this, s) : undefined) ?? timeFlag(f, fracFor(this, s))) : !!flags[f]);
     return has;
   }
 
@@ -854,6 +862,7 @@ export class GameWorld {
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
+    noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
     notePyramidMove(this, s, mapId);
     // 第92回 A班: さかさのピラミッドの 向きは 階を かわると ふつうに もどる（world/c9c-steps.js）
@@ -866,6 +875,11 @@ export class GameWorld {
     noteSecretMove(this, s, mapId);
     // 第88回 G3班: まぼろしの回廊へ 入る 時、とびらの 光を 持ち物に 合わせる（world/rivals-r88.js）
     rivalHallEnter(this, s, mapId);
+    // 第142回 M: 家族の 地図の「緑の しるし」（いっしょに 冒険して いる 人が どの 地図に いるか。地図が かわった 時だけの 短い 知らせ）
+    if (s.map !== mapId) {
+      const p = partyOf(this, s);
+      if (p?.members.length > 1) for (const sid of p.members) if (sid !== s.id) this.send(this.sessions.get(sid), { t: 'pmap', sid: s.id, map: mapId });
+    }
     s.map = mapId;
     s.x = x;
     s.y = y;
@@ -1302,6 +1316,7 @@ export class GameWorld {
       if (s.bossHint && !s.busy && !s.away && !(s.reading && s.invuln > 0)) bossHintCheck(this, s);
       // 第131回 M: 家族の 冒険で 自分の 酒場が いっぱいだった 魔物（手が あいたら その 人だけに えらぶ まど。world/recruit-share.js）
       if (s.char?.befriendWait !== undefined) checkBefriendWait(this, s);
+      if (s.char?.tmNote) checkTreasureNote(this, s); // 第142回 T: 宝の地図の 場所を 移した 知らせ
       // 夜か（パーティーの 時計。夜の まものが 見える）
       s.night = isNightFor(this, s);
       // さそわれて 来ていた 人が ひとりに なった → 自分の 冒険の 場所へ

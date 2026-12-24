@@ -195,6 +195,8 @@ export const T = {
   C14AX_TABLE_LAMP: 1041, C14AX_TABLE_USED: 1042, C14AX_TABLE_BOWL: 1043, C14AX_POST4: 1044, C14AX_SEAT: 1045, C14AX_WASH: 1046, C14AX_STOOL: 1047,
   C14AX_APRON: 1048, C14AX_LOOM: 1049, C14AX_MIRROR: 1050, C14AX_HEIGHT: 1051, C14AX_TOYS: 1052, C14AX_UMBRELLA: 1053, C14AX_BELL: 1054,
   C14AX_LETTERS: 1055, C14AX_STORE_OUT: 1056,
+  // 第142回 T: 宝の地図の 洞窟の 階段（まだ・クリア済み。画面の しかけ〈ui/treasure.js の gates〉だけで 使う。マップの ならびには 置かない）
+  TM_STAIRS_NEW: 1900, TM_STAIRS_DONE: 1901,
 };
 
 export const TILE_INFO = {};
@@ -252,6 +254,8 @@ def(T.CRATE, 'crate', { solid: true, search: true });
 def(T.TOWN_FLOWERS, 'town_flowers');
 def(T.STAIRS_DOWN, 'stairs_down');
 def(T.STAIRS_UP, 'stairs_up');
+def(T.TM_STAIRS_NEW, 'tm_stairs_new', { mapColor: '#ffc83a' }); // 第142回 T: 宝の地図の 階段（render/tiles-tmap.js）
+def(T.TM_STAIRS_DONE, 'tm_stairs_done', { mapColor: '#9fb4cc' });
 def(T.CAVE_FLOOR, 'cave_floor');
 def(T.CAVE_WALL, 'cave_wall', { solid: true });
 def(T.CAVE_WATER, 'cave_water', { solid: true, water: true, anim: true });
@@ -1077,7 +1081,7 @@ def(T.C13D_TABLE_SE, 'c13d_table_se', { solid: true, talkThrough: true, mapColor
 def(T.C13D_WINDOW, 'c13d_window', { solid: true, talkThrough: true, mapColor: '#9ad0f0' }); // 円い 部屋の 窓（湖が 見える）
 def(T.C13D_RUG, 'c13d_rug', { mapColor: '#a85a8a' }); // 四つの 色の じゅうたん
 // 第4部 第3章 第1幕「霧の向こう」（第140回 C。981〜1040）
-def(T.C14A_MIST, 'c14a_mist', { solid: true, anim: true, mapColor: '#dfe4f0' }); // 谷の 白い 霧（通れない。2コマ）
+def(T.C14A_MIST, 'c14a_mist', { solid: true, mapColor: '#dfe4f0' }); // 谷の 白い 霧（通れない。え は render/fog-sea.js が マップの 形に 合わせて かく … map.fogSea）
 def(T.C14A_MIST_THIN, 'c14a_mist_thin', { anim: true, mapColor: '#cfd6e2' }); // うすい 霧の 地面（歩ける。2コマ）
 def(T.C14A_GRASS, 'c14a_grass', { mapColor: '#8fae7c' }); // 谷の 草（うすい みどり）
 def(T.C14A_TALLGRASS, 'c14a_tallgrass', { mapColor: '#a8a870' }); // のびた 草（まいて いない 麦。歩ける）

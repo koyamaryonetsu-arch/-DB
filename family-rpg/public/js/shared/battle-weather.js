@@ -16,6 +16,8 @@
 //                                                                   その 天気の いちばんの 属性（炎・水・雷）で 敵に 魔力の ダメージ
 // サーバーでも ブラウザでも 使う（canvas・DOM なし）
 
+import { skyGladTurns } from './battle-sky.js';
+
 export const WEATHER_UP = 1.3;
 export const WEATHER_DOWN = 0.7;
 // かけた 側の 行動の 回数（turns を 書かない とき）
@@ -117,7 +119,8 @@ export function nextWeather(b, c, first = 'thunder') {
 export const SKILL_WEATHER_TURNS = 6;
 export function skillWeather(b, c, a, ev) {
   if (!a?.setWeather || !WEATHER_KINDS[a.setWeather] || !c?.alive) return;
-  changeWeather(b, c, a.setWeather, SKILL_WEATHER_TURNS, ev);
+  // 第143回: 外が 自分の 天気の 日なら 少し 長い（battle-sky.js）
+  changeWeather(b, c, a.setWeather, SKILL_WEATHER_TURNS + skyGladTurns(b, c, a.setWeather), ev);
 }
 
 // 技の 効果（battle.js の applyAbility の さいご。わからない type は false）
