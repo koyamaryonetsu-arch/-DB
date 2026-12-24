@@ -2,6 +2,7 @@
 //   前は 追いついた とたんに 8〜12倍 かかった（第4部 第2章の 道で Lv139 → Lv140）
 import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js';
 import { PART4_C14B_OPEN } from '../public/js/shared/maps/c14b-flags.js';
+import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
@@ -16,10 +17,10 @@ test('第135回 F2: 追いつきの 倍率 … 5つ 下までは 1・近づく�
     if (lv + CATCH_FADE <= storyTopLv() + STORY_MARGIN) assert.equal(at(CATCH_FADE), 1, `Lv${lv}`);
     assert.equal(at(0), m);
     assert.equal(at(-20), m);
-    // 第140回: 第4部 第3章で storyTopLv が 148 に なり、Lv150 の さいごの 1つが 2.43倍（表の 倍率が 小さい ほど 大きい）→ 2.5倍 まで
+    // 第140回: 第4部 第3章で storyTopLv が 148 に なり、Lv150 の さいごの 1つが 2.43倍（表の 倍率が 小さい ほど 大きい）→ 2.5倍 まで。第147回: 第3幕を 開けると storyTopLv 152・Lv153 の さいごの 1つが 2.52倍 → 2.6倍 まで
     for (let gap = 1; gap <= CATCH_FADE; gap++) {
       assert.ok(at(gap) >= at(gap - 1), `Lv${lv} 差${gap}: 近いほど 少ない`);
-      assert.ok(at(gap) <= at(gap - 1) * 2.5, `Lv${lv} 差${gap}: 1つで 2.5倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
+      assert.ok(at(gap) <= at(gap - 1) * 2.6, `Lv${lv} 差${gap}: 1つで 2.6倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
     }
   }
   // Lv99 いか・戦い いがい（追いつき なし）は 今までと 同じ
@@ -54,6 +55,7 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     // 第141回: 閉じて いる 幕（第4部 第3章）の 戦いは まだ 出ない（maps/c14a-flags.js の hideC14a）
     if (!PART4_C14A_OPEN && name.startsWith('第4部 第3章')) continue;
     if (!PART4_C14B_OPEN && name === '第4部 第3章 第2幕') continue; // 第146回
+    if (!PART4_C14C_OPEN && name === '第4部 第3章 第3幕') continue; // 第147回
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     // 第146回: 2レベルだけの 短い 幕（第4部 第3章 第2幕。25回 → 39回）は、ふえる 数が 15回 まで なら よい
     assert.ok((now <= was * 1.4 || now - was <= 15) && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);

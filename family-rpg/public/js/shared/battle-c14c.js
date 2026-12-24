@@ -36,16 +36,16 @@ export const PLAYS = {
     ok: '{w}は、立ち止まって、じっと見てあげた！', good: '{n}は、うれしそうに、水がめをかかえ直した。', bad: '…だれも、見てくれなかった。\nザバーーッ！なみだのような大水が、おしよせた！',
   },
   hide: {
-    name: 'かくれる', line: '{n}は、荷車の中に、さっとかくれた！「…見ないで」', aim: '（全体にきく技で見つけよう！なぐるだけでも、{k}回で出てくるぞ！）', tag: 'かくれた：全体の技でさがせ',
+    name: 'かくれる', line: '{n}は、荷車の中に、さっとかくれた！「…見ないで」', aim: '（全体にきく技で見つけよう！なぐるだけでも、{k}回で出てくるぞ！）', tag: 'かくれた：全体の技で探せ',
     ok: '見つけた！{n}が、荷車から、ころんと転がり出た！', good: '{n}は、赤くなって、きょろきょろしている。', bad: '「ばあっ！！」\n荷車から、急に飛び出してきた！',
   },
   dark: {
-    name: '明かりが消える', line: '{n}のランプが、ふっと消えて、まわりが真っ暗になった！「…暗いよ」', aim: '（火・雷・光の技か、「スピカ：照らす」で、明るくしよう！）', tag: '真っ暗：明るくしよう',
-    ok: 'ぱあっと、まわりが明るくなった！{n}は、まぶしくて、ひるんだ！', good: '{n}は、明かりを、ふしぎそうに見つめている。', bad: '真っ暗な中から、たくさんの黒い手が、のびてきた！', after: '…目が、少しずつなれてきた。明るさが、もどってきた。',
+    name: '明かりが消える', line: '{n}のランプが、ふっと消えて、周りが真っ暗になった！「…暗いよ」', aim: '（火・雷・光の技か、「スピカ：照らす」で、明るくしよう！）', tag: '真っ暗：明るくしよう',
+    ok: 'ぱあっと、周りが明るくなった！{n}は、まぶしくて、ひるんだ！', good: '{n}は、明かりを、不思議そうに見つめている。', bad: '真っ暗な中から、たくさんの黒い手が、伸びてきた！', after: '…目が、少しずつなれてきた。明るさが、もどってきた。',
   },
   blame: {
     name: '指さし', line: '{n}が、{w}を、びしっと指さした！「{w}の、せいだ！」', aim: '（{w}が「防御」するか、だれかが守りの技でかばって、受け止めよう！）', tag: '{w}が防御しよう',
-    ok: '{w}は、おこらずに、しっかり受け止めた！', good: '{n}は、指を下ろして、うつむいてしまった。', bad: '「せいだ！せいだ！」\nせめる声が嵐になって、{w}を、ふき飛ばした！',
+    ok: '{w}は、おこらずに、しっかり受け止めた！', good: '{n}は、指を下ろして、うつむいてしまった。', bad: '「せいだ！せいだ！」\nせめる声が嵐になって、{w}を、吹き飛ばした！',
   },
 };
 const say = (t, c, w = '', k = '') => t.replaceAll('{n}', c.name).replaceAll('{w}', w).replaceAll('{k}', k);
@@ -54,7 +54,7 @@ export function c14cConf(species, b = null) {
   const c = MONSTERS[species]?.c14c || {};
   const pick = pickPeople(c, b, peopleOf10);
   const mons = b && (b.allies || []).some((a) => a.kind === 'player') ? b.allies.filter((a) => a.kind === 'monster').length : 0;
-  const play = { first: 1, every: 3, wait: 420, all: 0.5, one: 0.8, side: 0.24, guardCut: 0.4, calm: 1.35, knocks: 3, knocks2: 2, shut: 0.4, ...(c.play || {}) };
+  const play = { first: 1, every: 3, wait: 420, all: 0.5, one: 0.72, side: 0.24, guardCut: 0.4, calm: 1.35, knocks: 3, knocks2: 2, shut: 0.4, ...(c.play || {}) };
   if (b && b.allies.length <= 2) play.knocks = play.knocks2;
   return { kind: c.kind, hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons), play };
 }
@@ -127,8 +127,8 @@ export function c14cTell(b) {
 
 // ───────────── ほかの 国から とどく いい事 ─────────────
 const BOON_LINE = {
-  water: '水の国のほうから、やさしい雨のにおいがする。（HPがへった時、1回だけ、みんなを回復してくれる！）',
-  bread: '実りの国のほうから、パンのいいにおいがする。（だれかがたおれた時、1回だけ、起こしてくれる！）',
+  water: '水の国のほうから、優しい雨のにおいがする。（HPがへった時、1回だけ、みんなを回復してくれる！）',
+  bread: '実りの国のほうから、パンのいいにおいがする。（だれかが倒れた時、1回だけ、起こしてくれる！）',
   lamp: '明かりの国のほうが、ぽっと明るい。（相手の様子が、早く分かる！）',
   wind: '風の国のほうから、追い風がふいてきた。（みんなの番が、早く来る！）',
 };
@@ -151,13 +151,13 @@ function useBoon(b, ev) {
   if (st.boon.bread === 1 && down.length) {
     st.boon.bread = 2;
     for (const t of down) { Object.assign(t, { alive: true, hp: Math.max(1, Math.round(t.maxHp * 0.5)), status: {}, buffs: {}, debuffs: {}, ready: false, queued: false, telegraph: null, stance: null, chant: null }); t.atb = 30; }
-    post(ev).push('ふわっ…焼きたてのパンのにおいがとどいた！', `${down.map((t) => t.name).join('と')}が、起き上がった！`);
+    post(ev).push('ふわっ…焼きたてのパンのにおいが届いた！', `${down.map((t) => t.name).join('と')}が、起き上がった！`);
     ev.c14cGift = { land: 'bread' };
     ev.upd.push(...down);
   } else if (st.boon.water === 1 && al.some((a) => a.alive && a.hp / a.maxHp < 0.5)) {
     st.boon.water = 2;
     for (const t of al) if (t.alive) t.hp = Math.min(t.maxHp, t.hp + Math.round(t.maxHp * 0.35));
-    post(ev).push('さあっ…と、やさしい雨がふってきた！', 'みんなのHPが、回復した！');
+    post(ev).push('さあっ…と、優しい雨がふってきた！', 'みんなのHPが、回復した！');
     ev.c14cGift = { land: 'water' };
     ev.upd.push(...al);
   }
@@ -238,7 +238,7 @@ function tell(b, c, ev) {
   const t = b.c9sp?.teru;
   if (st.kind === 'dark' && t) {
     t.charge = t.max;
-    ev.lines.push('スピカ「だいじょうぶ！わたしの光、使って！」');
+    ev.lines.push('スピカ「大丈夫！わたしの光、使って！」');
     ev.c9Spica = { light: b.c9sp.light, max: b.c9sp.max, teru: { charge: t.charge, max: t.max, lit: t.lit } };
   }
   ev.c14cTell = { id: c.id, kind: st.kind, who: st.who };

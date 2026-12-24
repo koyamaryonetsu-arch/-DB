@@ -15,7 +15,7 @@ export const C14C_ABILITIES = {
   // ── そこぬけバケツ ──
   m14_bk_splash: {
     name: 'ザバーッとひとくみ', kana: 'ざばーっとひとくみ', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'magic', base: [176, 196], thr: 99, element: 'water' }, cast: '{a}が、体いっぱいの水を、{t}にザバーッ！…半分は、足もとにこぼれた。', anim: 'ice2',
+    effect: { type: 'magic', base: [176, 196], thr: 99, element: 'water' }, cast: '{a}が、体いっぱいの水を、{t}にザバーッ！…半分は、足元にこぼれた。', anim: 'ice2',
     desc: 'くんだ水を勢いよくかけて、1体に大きな水のダメージ。',
   },
   m14_bk_spin: {
@@ -31,14 +31,14 @@ export const C14C_ABILITIES = {
   },
   m14_pn_flour: {
     name: '粉まみれ', kana: 'こなまみれ', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.62 }, { type: 'status', status: 'blind', chance: 0.3, turns: [2, 3] }] }, cast: 'ぱふっ！{a}が体をたたくと、真っ白な粉が、もうもうとまい上がった！', anim: 'void',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.62 }, { type: 'status', status: 'blind', chance: 0.3, turns: [2, 3] }] }, cast: 'ぱふっ！{a}が体をたたくと、真っ白な粉が、もうもうと舞い上がった！', anim: 'void',
     desc: '粉をまい上げて、敵みんなにダメージ。目が見えにくくなることがある。',
   },
   // ── ねぼけランタン ──
   m14_ln_spark: {
     name: '寝ぼけ火花', kana: 'ねぼけひばな', kind: 'monster', mp: 7, target: 'enemy',
-    effect: { type: 'multi', parts: [{ type: 'magic', base: [92, 104], thr: 99, element: 'fire' }, { type: 'magic', base: [92, 104], thr: 99, element: 'light' }] }, cast: '「むにゃ…もえろ…」{a}から、寝言といっしょに、火花が飛び出した！', anim: 'fire2',
-    desc: '寝言といっしょに火花を飛ばして、1体に炎と光のダメージ。',
+    effect: { type: 'multi', parts: [{ type: 'magic', base: [92, 104], thr: 99, element: 'fire' }, { type: 'magic', base: [92, 104], thr: 99, element: 'light' }] }, cast: '「むにゃ…もえろ…」{a}から、寝言と一緒に、火花が飛び出した！', anim: 'fire2',
+    desc: '寝言と一緒に火花を飛ばして、1体に炎と光のダメージ。',
   },
   m14_ln_glow: {
     name: 'ぽっと明かり', kana: 'ぽっとあかり', kind: 'monster', mp: 10, target: 'allies', role: 'heal',
@@ -48,35 +48,35 @@ export const C14C_ABILITIES = {
   // ── いとぎれダコ ──
   m14_kt_dive: {
     name: 'まっさか落とし', kana: 'まっさかおとし', kind: 'monster', mp: 4, target: 'enemy',
-    effect: { type: 'phys', mult: 1.3, critBonus: 0.14 }, cast: 'ひゅーーーっ！{a}が、{t}めがけて、まっすぐ落ちてきた！', anim: 'slash_heavy',
+    effect: { type: 'phys', mult: 1.3, critBonus: 0.14 }, cast: 'ひゅーーーっ！{a}が、{t}めがけて、真っ直ぐ落ちてきた！', anim: 'slash_heavy',
     desc: '高い空から急降下して、1体に大きなダメージ。会心が出やすい。',
   },
   m14_kt_whirl: {
     name: 'しっぽつむじ風', kana: 'しっぽつむじかぜ', kind: 'monster', mp: 8, target: 'enemies',
-    effect: { type: 'multi', parts: [{ type: 'magic', base: [112, 126], thr: 99, element: 'wind' }, { type: 'atbSet', sub: 15, chance: 0.3, msg: '{t}は、目が回って、動きが止まった！', failMsg: '{t}は、ふみとどまった！' }] }, cast: '{a}が、長いしっぽをふり回して、つむじ風を起こした！', anim: 'wind_petal',
+    effect: { type: 'multi', parts: [{ type: 'magic', base: [112, 126], thr: 99, element: 'wind' }, { type: 'atbSet', sub: 15, chance: 0.3, msg: '{t}は、目が回って、動きが止まった！', failMsg: '{t}は、ふみとどまった！' }] }, cast: '{a}が、長いしっぽを振り回して、つむじ風を起こした！', anim: 'wind_petal',
     desc: 'しっぽで風を起こして、敵みんなに風のダメージ。次の番を、遅らせることがある。',
   },
 
   // ── 水がめのほしがり ──
-  m14h_w_throw: one('水玉投げ', 0.39, '{a}が、水がめから、大きな水玉を、{t}に投げつけた！', 'smash', '重い水玉を投げて、1人にダメージ。'),
+  m14h_w_throw: one('水玉投げ', 0.36, '{a}が、水がめから、大きな水玉を、{t}に投げつけた！', 'smash', '重い水玉を投げて、1人にダメージ。'),
   m14h_w_wave: all('あふれる水', [236, 258], 'water', '{a}の水がめから、水が、どっとあふれ出した！', 'ice2', '水がめの水をあふれさせて、敵みんなに水のダメージ。'),
-  [TELL.look]: tell('見て！', '水がめを高く上げて、見てほしがる。だれかが防御して見てあげると、よろこんで、すきだらけになる。'),
+  [TELL.look]: tell('見て！', '水がめを高く上げて、見てほしがる。だれかが防御して見てあげると、喜んで、すきだらけになる。'),
   [BAD.look]: bad('なみだの大水', 'enemies', 'ice2', 'だれにも見てもらえずに、大水を流す。敵みんなに大きなダメージ。'),
   // ── 荷車のほしがり ──
-  m14h_b_cart: one('荷車つっこみ', 0.39, 'ガラガラガラッ！{a}が、荷車ごと、{t}につっこんできた！', 'smash', '荷車ごとぶつかって、1人にダメージ。'),
+  m14h_b_cart: one('荷車つっこみ', 0.36, 'ガラガラガラッ！{a}が、荷車ごと、{t}につっこんできた！', 'smash', '荷車ごとぶつかって、1人にダメージ。'),
   m14h_b_straw: all('わらぼこり', [236, 258], 'wind', '{a}が、荷車のわらを、ばさばさとまき上げた！', 'wind_petal', 'わらをまき上げて、敵みんなに風のダメージ。'),
   [TELL.hide]: tell('かくれる', '荷車の中にかくれる。全体にきく技で見つかると、転がり出て、すきだらけになる。なぐるだけでも、何回かで出てくる。'),
   [BAD.hide]: bad('ばあっ！', 'enemies', 'quake', '荷車から急に飛び出して、敵みんなに大きなダメージ。'),
   // ── ランプのほしがり ──
-  m14h_l_hand: one('黒いつめ', 0.39, '{a}の長いつめが、{t}を引っかいた！', 'slash_heavy', '長いつめで引っかいて、1人にダメージ。'),
+  m14h_l_hand: one('黒いつめ', 0.36, '{a}の長いつめが、{t}を引っかいた！', 'slash_heavy', '長いつめで引っかいて、1人にダメージ。'),
   m14h_l_smoke: all('黒いけむり', [236, 258], 'dark', '消えたランプから、黒いけむりが、もくもくと出てきた！', 'void', '黒いけむりで包んで、敵みんなに闇のダメージ。'),
-  [TELL.dark]: tell('明かりが消える', 'まわりを真っ暗にする。火・雷・光の技か、スピカの光で明るくすると、ひるんで、すきだらけになる。'),
-  [BAD.dark]: bad('暗がりの手', 'enemies', 'void', '真っ暗な中から、たくさんの手をのばす。敵みんなに大きなダメージ。その後、明るさがもどる。'),
+  [TELL.dark]: tell('明かりが消える', '周りを真っ暗にする。火・雷・光の技か、スピカの光で明るくすると、ひるんで、すきだらけになる。'),
+  [BAD.dark]: bad('暗がりの手', 'enemies', 'void', '真っ暗な中から、たくさんの手を伸ばす。敵みんなに大きなダメージ。その後、明るさがもどる。'),
   // ── 風車のほしがり ──
-  m14h_f_blade: one('折れた羽根', 0.39, '{a}が、折れた風車の羽根を、{t}にびゅんと投げた！', 'slash_heavy', '風車の羽根を投げて、1人にダメージ。'),
+  m14h_f_blade: one('折れた羽根', 0.36, '{a}が、折れた風車の羽根を、{t}にびゅんと投げた！', 'slash_heavy', '風車の羽根を投げて、1人にダメージ。'),
   m14h_f_gust: all('からっ風', [236, 258], 'wind', '{a}の風車が、ギシギシと回って、冷たい風がふきあれた！', 'wind_petal', '冷たい風をふかせて、敵みんなに風のダメージ。'),
-  [TELL.blame]: tell('指さし', '1人を指さして、「せいだ！」とせめる。その人が防御するか、仲間が守りの技でかばうと、しずかになる。'),
-  [BAD.blame]: bad('せめる嵐', 'enemies', 'wind_petal', '指さした1人を、嵐でふき飛ばす。その人に、とても大きなダメージ。周りの人にも、少しダメージ。'),
+  [TELL.blame]: tell('指さし', '1人を指さして、「せいだ！」とせめる。その人が防御するか、仲間が守りの技でかばうと、静かになる。'),
+  [BAD.blame]: bad('せめる嵐', 'enemies', 'wind_petal', '指さした1人を、嵐で吹き飛ばす。その人に、とても大きなダメージ。周りの人にも、少しダメージ。'),
   // ── 4たい とも ──
-  [CALM]: { name: 'しずまる', ...M, target: 'self', effect: { type: 'c14cCalm' }, cast: '', anim: 'charge', desc: '気もちを受け止めてもらって、しずかになる。攻撃してこない。すきだらけ。' },
+  [CALM]: { name: 'しずまる', ...M, target: 'self', effect: { type: 'c14cCalm' }, cast: '', anim: 'charge', desc: '気もちを受け止めてもらって、静かになる。攻撃してこない。すきだらけ。' },
 };

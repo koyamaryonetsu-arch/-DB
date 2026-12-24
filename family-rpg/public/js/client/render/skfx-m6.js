@@ -87,12 +87,12 @@ export const M6 = {
   }],
   // 前ぶれ: 荷車に ひょいっと かくれて、目だけ 見える
   m14h_b_hide: ['cartpeek', 'orange', { bg: 'm6kura', h: 520, len: 1500 }, {
-    u(x, t, c) { bg(x, t, c); const f = fin(t, c); glow(x, 128, 90, 64, '#ffd08a', 0.45 * f); const d = easeIn(seg(t, 300, 480)), pk = Math.max(sin(seg(t, 800, 1300) * PI), 0) * 0.5; P(x, 'm6kage', 128 + sin(t / 26) * 2 * seg(t, 120, 300) * (1 - d), lerp(48, 100, d - pk), 66 * pop(t, 0), { a: f }); },
-    f(x, t, c) { const f = fin(t, c), k = t > 480 ? sin(t / 34) * 1.6 : 0; P(x, 'm6guruma', 128 + k, 106, 122, { a: f }); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) if (t > 500) line(x, `M${128 + s * (68 + i * 9)} ${92 - i * 4}Q${128 + s * (75 + i * 9)} 106 ${128 + s * (68 + i * 9)} ${120 + i * 4}`, '#ffe8b8', 2.4 - i * 0.6, f * (0.45 + 0.5 * sin(t / 50 + i))); P(x, 'quest', 190, 40 - Math.abs(sin(t / 160)) * 5, 30 * pop(t, 640), { a: f, c: '#ffd84a' }); for (let i = 0; i < 5; i++) { const u = seg(t, 460, 860); if (u > 0 && u < 1) P(x, 'm6wara', 128 + (i - 2) * 34 * u, 74 - sin(u * PI) * 28, 17, { r: u * 6 + i, a: 1 - u }); } },
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c); glow(x, 128, 90, 64, '#ffd08a', 0.45 * f); },
+    f(x, t, c) { const f = fin(t, c), k = t > 480 ? sin(t / 34) * 1.6 : 0, d = easeIn(seg(t, 300, 480)), pk = Math.max(sin(seg(t, 800, 1300) * PI), 0) * 0.5; P(x, 'm6kage', 128 + sin(t / 26) * 2 * seg(t, 120, 300) * (1 - d), lerp(56, 98, d - pk), 92 * pop(t, 0), { a: f }); P(x, 'm6guruma', 128 + k, 106, 122, { a: f }); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) if (t > 500) line(x, `M${128 + s * (68 + i * 9)} ${92 - i * 4}Q${128 + s * (75 + i * 9)} 106 ${128 + s * (68 + i * 9)} ${120 + i * 4}`, '#ffe8b8', 2.4 - i * 0.6, f * (0.45 + 0.5 * sin(t / 50 + i))); P(x, 'quest', 190, 40 - Math.abs(sin(t / 160)) * 5, 30 * pop(t, 640), { a: f, c: '#ffd84a' }); for (let i = 0; i < 5; i++) { const u = seg(t, 460, 860); if (u > 0 && u < 1) P(x, 'm6wara', 128 + (i - 2) * 34 * u, 74 - sin(u * PI) * 28, 17, { r: u * 6 + i, a: 1 - u }); } },
   }],
   m14h_b_boo: ['boojump', 'orange', { bg: 'm6kura', h: 480, len: 1360, r: 38, bits: 'm6wara', bc: '#ffd86a', dust: '#f0d8b0' }, {
-    u(x, t, c) { bg(x, t, c); const u = back(seg(t, 260, 440)); if (t > 250) { rays(x, 128, 60, 130, '#ffc86a', 0.5 * fin(t, c), { r: t / 1600, n: 16 }); P(x, 'm6kage', 128, lerp(110, 50, u), 112 * Math.max(0.3, u), { a: fin(t, c), r: sin(t / 40) * 0.05 }); } },
-    f(x, t, c) { const f = fin(t, c), q = seg(t, 40, 250), j = seg(t, 260, 440); P(x, 'm6guruma', 128 + sin(t / 14) * 3 * q * (1 - j), 116 + sin(j * PI) * -6, 116, { a: f, sy: 1 - q * 0.1 * (1 - j) }); for (const s of [-1, 1]) P(x, 'm6te', 128 + s * lerp(20, 66, easeOut(j)), lerp(100, 58, j), 58 * Math.max(0.01, j), { sx: s, r: -s * 0.6, a: f }); for (const [i, s] of [[0, -1], [1, 1]]) P(x, 'bang', 128 + s * 96, 34, 42 * pop(t, 300 + i * 70, 140), { a: f, c: '#ff8a3a', r: s * 0.26 }); for (let i = 0; i < 16; i++) { const u = seg(t, 270, 760 + hash(i) * 200); if (u > 0 && u < 1) P(x, 'm6wara', 128 + (hash(i * 3) - 0.5) * 250 * easeOut(u), 90 - sin(u * PI) * 70 * hash(i * 5) + u * u * 50, 17, { r: u * 8 + i, a: 1 - u }); } impact(x, t, c, imp(c)); },
+    u(x, t, c) { bg(x, t, c); if (t > 250) { rays(x, 128, 60, 130, '#ffc86a', 0.5 * fin(t, c), { r: t / 1600, n: 16 }); } },
+    f(x, t, c) { const f = fin(t, c), q = seg(t, 40, 250), j = seg(t, 260, 440), up = back(seg(t, 260, 440)); if (t > 250) P(x, 'm6kage', 128, lerp(100, 50, up), 118 * Math.max(0.5, up), { a: f, r: sin(t / 40) * 0.05 }); P(x, 'm6guruma', 128 + sin(t / 14) * 3 * q * (1 - j), 116 + sin(j * PI) * -6, 116, { a: f, sy: 1 - q * 0.1 * (1 - j) }); for (const s of [-1, 1]) P(x, 'm6te', 128 + s * lerp(20, 66, easeOut(j)), lerp(100, 58, j), 58 * Math.max(0.01, j), { sx: s, r: -s * 0.6, a: f }); for (const [i, s] of [[0, -1], [1, 1]]) P(x, 'bang', 128 + s * 96, 34, 42 * pop(t, 300 + i * 70, 140), { a: f, c: '#ff8a3a', r: s * 0.26 }); for (let i = 0; i < 16; i++) { const u = seg(t, 270, 760 + hash(i) * 200); if (u > 0 && u < 1) P(x, 'm6wara', 128 + (hash(i * 3) - 0.5) * 250 * easeOut(u), 90 - sin(u * PI) * 70 * hash(i * 5) + u * u * 50, 17, { r: u * 8 + i, a: 1 - u }); } impact(x, t, c, imp(c)); },
   }],
 
   // ───────────── ランプのほしがり ─────────────
@@ -104,10 +104,10 @@ export const M6 = {
     u(x, t, c) { bg(x, t, c); },
     f(x, t, c) { const f = fin(t, c), A = from(c, 110, 60); P(x, 'm6lampkie', A[0], A[1], 62 * pop(t, 0), { a: f, r: sin(t / 120) * 0.14 }); for (let i = 0; i < 22; i++) { const s0 = 160 + hash(i * 3) * 420, u = seg(t, s0, s0 + 700), tx = hash(i * 7) * 270 - 7; if (u > 0 && u < 1) mist(x, lerp(A[0], tx, easeOut(u)) + sin(u * 6 + i) * 8, lerp(A[1] - 8, c.C.y + (hash(i) - 0.5) * 34, u) - sin(u * PI) * 24, 10 + u * 22, i % 3 ? '#241440' : '#5a3a90', (1 - u) * 0.85 * f, i); } impact(x, t, c, imp(c)); },
   }],
-  // 前ぶれ: ふっと 消えて、金の 目だけが のこる
+  // 前ぶれ: ランプが ふっと 消えて、まっ暗。すみに 小さな 光（スピカ）
   m14h_l_dark: ['lightsout', 'dark', { bg: 'm6toori', h: 560, len: 1560 }, {
-    u(x, t, c) { bg(x, t, c); const f = fin(t, c), k = seg(t, 320, 700); glow(x, 128, 62, 70, '#ffc85a', 0.7 * (1 - seg(t, 300, 420)) * f); P(x, 'm6lampkie', 128, 62, 92 * pop(t, 0), { a: f, r: sin(t / 200) * 0.05 }); fill(x, SCREEN, '#06041a', 0.86 * k * f); },
-    f(x, t, c) { const f = fin(t, c), k = seg(t, 640, 860), bl = t % 900 > 820 ? 0.15 : 1; for (const s of [-1, 1]) if (k > 0) { glow(x, 128 + s * 17, 66, 16, '#ffc83a', 0.6 * k * f); fill(x, `E${128 + s * 17} 66 10 ${12.4 * bl}`, '#ffc83a', k * f); fill(x, `E${128 + s * 16} 67 4 ${7.4 * bl}`, '#1a0a24', k * f); fill(x, `E${128 + s * 17 - 3} 62 2.4 ${2.8 * bl}`, '#ffffff', k * f); } for (let i = 0; i < 3; i++) { const u = seg(t, 320 + i * 60, 760 + i * 60); if (u > 0 && u < 1) mist(x, 128 + sin(u * 6 + i) * 8, 50 - u * 34, 5 + u * 9, '#c8c0e0', (1 - u) * 0.8, i); } P(x, 'm6hikari', 208, 34, 34 * pop(t, 980), { a: f * (0.7 + sin(t / 110) * 0.3) }); },
+    u(x, t, c) { bg(x, t, c); const f = fin(t, c), k = seg(t, 320, 700); glow(x, 52, 62, 84, '#ffc85a', 0.8 * (1 - seg(t, 300, 420)) * f); P(x, 'm6lampkie', 52, 62, 80 * pop(t, 0), { a: f, r: sin(t / 200) * 0.05 }); fill(x, SCREEN, '#06041a', 0.86 * k * f); },
+    f(x, t, c) { const f = fin(t, c); for (let i = 0; i < 3; i++) { const u = seg(t, 320 + i * 60, 760 + i * 60); if (u > 0 && u < 1) mist(x, 52 + sin(u * 6 + i) * 8, 50 - u * 34, 5 + u * 9, '#c8c0e0', (1 - u) * 0.8, i); } P(x, 'm6hikari', 204, 40, 40 * pop(t, 900), { a: f * (0.7 + sin(t / 110) * 0.3) }); },
   }],
   m14h_l_night: ['manyhands', 'dark', { bg: 'm6toori', h: 600, len: 1460, r: 34, bits: 'star', bc: '#a880e0' }, {
     u(x, t, c) { bg(x, t, c); fill(x, SCREEN, '#06041a', 0.82 * (1 - seg(t, c.hit + 360, c.hit + 700))); },
@@ -146,7 +146,7 @@ export const M6_STAR = {
   m14_ln_spark: ['c14c_m_lamp', '火花'], m14_ln_glow: ['c14c_m_lamp', '中の小さな火'], m14_kt_dive: ['c14c_m_wind', '全身（落ちてくる）'], m14_kt_whirl: ['c14c_m_wind', 'しっぽと、つむじ風'],
   m14h_w_throw: ['c14c_hw', '水玉'], m14h_w_wave: ['c14c_hw', '水がめの水'], m14h_w_look: ['c14c_hw', '水がめと、目'], m14h_w_flood: ['c14c_hw', '大水'],
   m14h_b_cart: ['c14c_hb', '荷車'], m14h_b_straw: ['c14c_hb', 'わら'], m14h_b_hide: ['c14c_hb', '荷車にかくれた顔'], m14h_b_boo: ['c14c_hb', '飛び出す顔と手'],
-  m14h_l_hand: ['c14c_hl', '長い手'], m14h_l_smoke: ['c14c_hl', '消えたランプと、けむり'], m14h_l_dark: ['c14c_hl', '消えるランプと、金の目'], m14h_l_night: ['c14c_hl', 'たくさんの手'],
+  m14h_l_hand: ['c14c_hl', '長い手'], m14h_l_smoke: ['c14c_hl', '消えたランプと、けむり'], m14h_l_dark: ['c14c_hl', '消えるランプ'], m14h_l_night: ['c14c_hl', 'たくさんの手'],
   m14h_f_blade: ['c14c_hf', '折れた羽根'], m14h_f_gust: ['c14c_hf', '折れた風車'], m14h_f_blame: ['c14c_hf', '指さす手'], m14h_f_storm: ['c14c_hf', 'せめる嵐'],
   m14h_calm_look: ['c14c_hw', '水がめをかかえる'], m14h_calm_hide: ['c14c_hb', '荷車から顔を出す'], m14h_calm_dark: ['c14c_hl', 'ランプを見る'], m14h_calm_blame: ['c14c_hf', 'うつむく'],
 };

@@ -27,7 +27,7 @@ export const C14C_MEDAL = Object.fromEntries(C14C_BOSSES.map((id) => [id, `boss_
 //   guardCut … 守って いた 人の わりあい・calm … すきだらけの 間の ダメージの 倍・knocks … 荷車を なぐる 回数〈1・2人の 時は knocks2〉・shut … かくれて いる 間の ダメージの 倍
 //   few・bare・solo・monK … 人数で 合わせる（前の 幕と おなじ）
 const CONF = (kind, o = {}) => ({
-  kind, play: { first: 1, every: 3, wait: 420, all: 0.5, one: 0.8, side: 0.24, guardCut: 0.4, calm: 1.35, knocks: 3, knocks2: 2, shut: 0.4 },
+  kind, play: { first: 1, every: 3, wait: 420, all: 0.5, one: 0.72, side: 0.24, guardCut: 0.4, calm: 1.35, knocks: 3, knocks2: 2, shut: 0.4 },
   few: { hp: [0.9, 0.75, 0.82, 0.92, 1], atk: [1, 0.9, 0.95, 1, 1] },
   bare: { hp: [0.5, 0.66], atk: [1, 1] },
   solo: { hp: 0.29, atk: 1 },
@@ -94,7 +94,7 @@ export const MONSTERS_C14C = {
   c14c_hf: boss('c14c_hf', '風車のほしがり', 153, {
     hp: 25500, str: 2560, mag: 1480, speed: 6, exp: 114000, gold: 41000, dmgK: DMGK(), resist: RES({ ice: 1.2, wind: 0.6 }), c14c: CONF('blame'),
     actions: acts('m14h_f_blade', 'm14h_f_gust'),
-    desc: '折れた風車を持った影。だれかを指さしては、自分の足もとを見る。',
+    desc: '折れた風車を持った影。だれかを指さしては、自分の足元を見る。',
   }),
 };
 

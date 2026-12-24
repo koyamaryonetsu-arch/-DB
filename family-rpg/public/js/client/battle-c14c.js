@@ -1,14 +1,14 @@
 // 第4部 第3章 第3幕「四つのほしがり」の ほしがり 4たいの がめん（client/battle-c9b.js から よぶ。サーバーがわは shared/battle-c14c.js）
 // ・技の 絵は ぜんぶ render/skfx-m6.js（敵の 技も。「しずまる」の 国ごとの 絵は ev.fxAs）。ここは「今 どう すれば よいか」の しるしだけ
-// ・しるし: 返し方を 待って いる 間は、頭の 上に 絵（目・荷車・光・指）と 札。荷車は あと 何回か。ランプは 画面が 暗く なる
+// ・しるし: 返し方を 待って いる 間は、頭の 上に 絵（目・はてな・光・指）と 札。荷車は わらに もぐって 目だけ 見える（あと 何回かも）。ランプは 画面が 暗く なる
 //   返せたら「すきだらけ：今だ、攻撃！」（ガリガンと おなじ 札）
 // ・弱った すがた「c14c_hw~weak」などは battle-mon-state.js
 import { PLAYS } from '../shared/battle-c14c.js';
-import { P } from './render/skfx-k1-kit.js';
+import { P, fill } from './render/skfx-k1-kit.js';
 import './render/skfx-m6-props.js';
 import { RELAX_TAG } from './battle-c14b.js';
 
-export const ASK_ART = { look: 'm6me', hide: 'm6guruma', dark: 'm6hikari', blame: 'm6yubisashi' };
+export const ASK_ART = { look: 'm6me', hide: 'quest', dark: 'm6hikari', blame: 'm6yubisashi' };
 const ASK_COL = { look: ['#0e3a6a', '#d8f4ff'], hide: ['#4a2a0e', '#ffe8b8'], dark: ['#fff0b0', '#2a1c4a'], blame: ['#1a3a3a', '#d8fff0'] };
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
 
@@ -40,6 +40,16 @@ export function c14cDraw(scene, x, m, c, px, py, w, h, base) {
     x.fillRect(-40, -40, 360, 260);
     x.restore();
   }
+  // 荷車: わらの 山に もぐって、目だけ のぞいて いる
+  if (c.alive && c.c14cKind === 'hide' && c.ask14c) {
+    const cy = py + h * 0.36, jig = Math.sin(now * 9) * (Math.sin(now * 1.7) > 0.6 ? 1.4 : 0), up = Math.max(0, Math.sin(now * 1.1)) ** 6 * 7;
+    x.save();
+    x.globalAlpha = base;
+    fill(x, `M${cx - 33} ${py + h * 0.66}Q${cx - 34 + jig} ${cy - 20} ${cx - 12} ${cy - 27}Q${cx + jig} ${cy - 36} ${cx + 13} ${cy - 27}Q${cx + 34 + jig} ${cy - 20} ${cx + 33} ${py + h * 0.66}Z`, '#c88a2c', base);
+    for (let i = 0; i < 26; i++) { const u = ((i * 37) % 26) / 25, v = ((i * 17) % 26) / 25; P(x, 'm6wara', cx + (u - 0.5) * 60 * (0.55 + v * 0.45) + jig, cy - 24 + v * 44, 17, { r: (i * 1.9) % 3.1, a: base }); }
+    if (Math.sin(now * 0.9) > -0.5) for (const e of [-1, 1]) { fill(x, `E${cx + e * 9 + jig} ${cy + 3 - up} 5.4 ${Math.sin(now * 2.3) > 0.96 ? 0.8 : 5}`, '#1c1030', base); fill(x, `E${cx + e * 9 + jig} ${cy + 3 - up} 3.6 ${Math.sin(now * 2.3) > 0.96 ? 0.4 : 3.8}`, '#ffc83a', base); fill(x, `E${cx + e * 9 + jig} ${cy + 3.4 - up} 1.5 ${Math.sin(now * 2.3) > 0.96 ? 0.2 : 2.4}`, '#1c1030', base); }
+    x.restore();
+  }
   const k = c14cMark(c, (id) => scene?.c?.get?.(id)?.name || '');
   if (!k) return;
   const top = Math.max(14, py - 6), big = k.n === 1 ? 30 : 16;
@@ -47,7 +57,7 @@ export function c14cDraw(scene, x, m, c, px, py, w, h, base) {
   x.globalAlpha = base;
   for (let i = 0; i < k.n; i++) {
     const o = i - (k.n - 1) / 2;
-    P(x, k.art, cx + o * 19, top + Math.sin(now * 5 + i * 1.3) * 2.2 - (o ? 0 : 2), big, { a: base, c: k.art === 'note' ? '#8af0b0' : undefined, r: k.art === 'm6me' ? 0 : Math.sin(now * 4 + i) * 0.12 });
+    P(x, k.art, cx + o * 19, top + Math.sin(now * 5 + i * 1.3) * 2.2 - (o ? 0 : 2), big, { a: base, c: k.art === 'note' ? '#8af0b0' : k.art === 'quest' ? '#ffd84a' : undefined, r: k.art === 'm6me' ? 0 : Math.sin(now * 4 + i) * 0.12 });
   }
   x.restore();
   // 札は 技の 絵より 手前（battle.js が さいごに battle-c14a.js の c14aFront で かく）
@@ -57,7 +67,7 @@ export function c14cDraw(scene, x, m, c, px, py, w, h, base) {
 
 // ───────────── イベントを 見せる とき（battle-c9b.js の c9bPresent の さいご）─────────────
 const TELL_SAY = { look: () => '見て！…1人が防御しよう！', hide: () => '荷車に、かくれた！', dark: () => '真っ暗だ！明るくしよう！', blame: (w) => `${w}が、指さされた！` };
-const OK_SAY = { look: '見てあげた！よろこんでいる！', hide: '見つけた！', dark: '明るくなった！', blame: '受け止めた！' };
+const OK_SAY = { look: '見てあげた！喜んでいる！', hide: '見つけた！', dark: '明るくなった！', blame: '受け止めた！' };
 export function c14cPresent(scene, ev) {
   const g = scene?.game;
   if (!g || typeof scene.banner !== 'function') return;
@@ -70,7 +80,7 @@ export function c14cPresent(scene, ev) {
     const n = scene.c?.get?.(ev.c14cTell.who)?.name || '';
     warn(TELL_SAY[ev.c14cTell.kind](n.length > 7 ? '仲間' : n));
   } else if (ev.c14cKnock) good(`ゴトン！あと${ev.c14cKnock.left}回！`, 'hit');
-  else if (ev.c14cGift) good(ev.c14cGift.land === 'water' ? 'やさしい雨が、ふってきた！' : '焼きたてのパンがとどいた！');
+  else if (ev.c14cGift) good(ev.c14cGift.land === 'water' ? '優しい雨が、ふってきた！' : '焼きたてのパンが届いた！');
   else if (ev.c14cBoon) good('ほかの国から、いい風！');
   else if (ev.c14cBad) scene.shake?.(500, 6);
 }

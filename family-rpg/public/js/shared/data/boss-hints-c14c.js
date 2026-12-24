@@ -12,7 +12,7 @@ export const C14C_BOSS_HINTS = {
   ],
   [C14C_BATTLE.bread]: [
     '荷車にかくれたら、ねらっても、あまり効かないな。',
-    'かくれた相手は、広くさがせ。全体にきく技だ。',
+    'かくれた相手は、広く探せ。全体にきく技だ。',
     '全体にきく技がなければ、3回なぐれ。びっくりして、出てくるぞ。',
   ],
   [C14C_BATTLE.lamp]: [
@@ -23,7 +23,7 @@ export const C14C_BOSS_HINTS = {
   [C14C_BATTLE.wind]: [
     '指さされたのが、だれか。名前を、よく見ろよ。',
     '名前を呼ばれた1人だけ、防御すればいい。',
-    'おこらずに、受け止めてやれ。そうすれば、あいつは、しずかになる。',
+    'おこらずに、受け止めてやれ。そうすれば、あいつは、静かになる。',
   ],
 };
 mergeBossHints(C14C_BOSS_HINTS, { who: Object.fromEntries(Object.keys(C14C_BOSS_HINTS).map((id) => [id, C14C_HINT_WHO])) });

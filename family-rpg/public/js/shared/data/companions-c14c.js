@@ -7,15 +7,15 @@ export const FRIENDS_C14C = {
     growth: { hp: 1.3, mp: 1.0, str: 0.7, def: 1.15, agi: 0.75, mag: 1.35, heal: 0.8 },
     learn: [[1, 'hoimi'], [6, 'm14_bk_splash'], [27, 'behoimi'], [48, 'm14_bk_spin'], [70, 'kabau']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
-    note: 'そこぬけバケツ。仲間になると、花の水やりを手伝う。花にとどく前に、足もとが全部ぬれている。',
+    note: 'そこぬけバケツ。仲間になると、花の水やりを手伝う。花に届く前に、足元が全部ぬれている。',
   },
   // とても かたい・重い 体当たり
   c14c_m_bread: {
     rate: 1 / 20, mix: ['plant'], names: ['カタパン', 'こんがり', 'ゴツパン', 'ふうま'],
     growth: { hp: 1.45, mp: 0.4, str: 1.45, def: 1.6, agi: 0.45, mag: 0.4, heal: 0.4 },
-    learn: [[1, 'm_harden'], [12, 'm14_pn_roll'], [35, 'm14_pn_flour'], [61, 'gd_wall']],
+    learn: [[1, 'm_harden'], [10, 'm14_pn_roll'], [35, 'm14_pn_flour'], [61, 'gd_wall']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
-    note: 'カチコチパン。仲間になると、スープの日だけ、鍋のそばをはなれない。',
+    note: 'カチコチパン。仲間になると、スープの日だけ、鍋のそばを離れない。',
   },
   // 火花と、ぽっと 回復
   c14c_m_lamp: {
