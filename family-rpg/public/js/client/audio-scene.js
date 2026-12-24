@@ -353,6 +353,12 @@ export const WHIRL_KEYS = ['whirl'];
 export function whirlOn(enemies = []) {
   return (enemies || []).some((e) => e && e.side !== 'ally' && WHIRL_KEYS.some((k) => swarmFlag(e[k])));
 }
+// 第4部 第3章 第2幕 F班: ドン・ガリガンが 大皿を かばって いる 間（B班の 戦いの pub `plateGuard`。true・1 など）も、
+//   送る だんを HP の だん ＋ 4（だん 4〜7 ＝ 曲 c14b_giant の しずかな 所だけの 形 ＝「今は なぐらない」）に する。おわると HP の だんに もどる
+export const PLATE_KEYS = ['plateGuard'];
+export function plateOn(enemies = []) {
+  return (enemies || []).some((e) => e && e.side !== 'ally' && PLATE_KEYS.some((k) => swarmFlag(e[k])));
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -475,6 +481,17 @@ export function hallIntensity(hasFlag = () => false) {
     try { if (hasFlag(f)) n++; } catch { /* */ }
   }
   return Math.round((DEPTH_MIN + ((1 - DEPTH_MIN) * n) / HALL_WING_FLAGS.length) * 1000) / 1000;
+}
+
+// 第4部 第3章 第2幕 F班: まつりの 曲（c14b_fair）の 強さ ＝ 集めた 歌の 行の 数（0〜4）。1行 集める たびに 楽器が 1つ ふえる（audio-c14b.js の FAIR_LAYERS）
+export const FAIR_TRACK = 'c14b_fair';
+export const FAIR_SONG_FLAGS = ['c14b_v_water', 'c14b_v_bread', 'c14b_v_lamp', 'c14b_v_wind'];
+export function fairIntensity(hasFlag = () => false) {
+  let n = 0;
+  for (const f of FAIR_SONG_FLAGS) {
+    try { if (hasFlag(f)) n++; } catch { /* */ }
+  }
+  return Math.round((0.2 + 0.2 * n) * 10) / 10;
 }
 
 // その マップの 階（宝の地図の 洞窟は map.tm に 階と 階の 数が ある）
@@ -611,7 +628,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes));
+    const sent = seals !== null ? sealPhase(this.phase, seals) : swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes));
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
   }
 
@@ -641,6 +658,8 @@ export class SceneAudio {
     else if (id === C11C_HALL_TRACK && st.pairIntensity !== null && st.pairIntensity !== undefined) this.send('intensity', st.pairIntensity, (v) => this.audio.setIntensity(v));
     // 第104回 F: かがやきの塔は イベントの 曲でも 今 いる 階で 強さを 送る
     else if (id === C11D_TOWER_TRACK && st.towerIntensity !== null && st.towerIntensity !== undefined) this.send('intensity', st.towerIntensity, (v) => this.audio.setIntensity(v));
+    // 第4部 第3章 第2幕 F班: まつりの 曲は イベントの 曲でも 集めた 歌の 数で 強さを 送る
+    else if (id === FAIR_TRACK && st.fairIntensity !== null && st.fairIntensity !== undefined) this.send('intensity', st.fairIntensity, (v) => this.audio.setIntensity(v));
     // 第92回 F: 場所で だんが かわる 曲（さかさのピラミッド・第93回 ふたごの道）
     if (id && id === st.areaTrack && st.phase !== null && st.phase !== undefined) this.send('phase', st.phase, (v) => this.audio.setPhase(v));
     // 第93回 F: スピカの歌は イベントの 曲でも 歌える ふしの 数を 送る
@@ -674,6 +693,7 @@ export class SceneAudio {
     }
     let intensity = 1;
     if (areaTrack === HALL_TRACK) intensity = hallIntensity(hasFlag);
+    else if (areaTrack === FAIR_TRACK) intensity = fairIntensity(hasFlag);
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -736,6 +756,8 @@ export class SceneAudio {
       pairIntensity: pairIntensity(pairStageOf(game)),
       // 第104回 F: 今 いる 塔の 階（イベントの 曲の 時も 使う）
       towerIntensity: towerIntensity(towerStageOf(game)),
+      // 第4部 第3章 第2幕 F班: 集めた 歌の 行の 数（イベントの 曲の 時も 使う）
+      fairIntensity: fairIntensity(hasFlag),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };

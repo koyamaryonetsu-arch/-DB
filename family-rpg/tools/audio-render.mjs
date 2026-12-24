@@ -191,7 +191,7 @@ window.introSeconds = (id) => {
   const c = compileTrack(_TRACKS[id]);
   return c.form.slice(0, c.loopFrom).reduce((a, nm) => a + c.segs[nm].steps, 0) * 60 / c.bpm / 4;
 };
-window.trackIds = () => Object.keys(_TRACKS);
+window.trackIds = () => Object.getOwnPropertyNames(_TRACKS); // まだ 開いて いない 幕の 曲（一覧に 出ない）も はかる
 window.isOnce = (id) => !!_TRACKS[id].once;
 
 // script: [{ t, set: 'setPinch', arg }] … その 時間に 場面を かえる（ふだんの ゲームと 同じく 2びょう 先まで 予約）
