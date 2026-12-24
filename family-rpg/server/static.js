@@ -232,7 +232,9 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
   // ・中みは pack.json で だれでも 読める 物の 一部だけ（ファイルの 名前では たのめない。目録の 何番目か だけ）
   // ・少しでも おかしければ ことわる（スマホは 全部の パック → 今までの 読み方 に もどる）
   // ・作るのは 1度に 2つまで・まつのは 4つまで（たくさん たのまれても ゲームを 止めない）。ちぢめた 物は 4つだけ おぼえる
+  // ・送りおわって いない 返事は 12こまで（受けとらない 相手に 1つずつ ちがう 中みを ためて、メモリーを 使いきらない ように）
   let making = 0;
+  let sending = 0;
   const waiting = [];
   async function turn(job) {
     if (making >= 2) {
@@ -273,6 +275,9 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
       const list = readNeed(need, all);
       if (!list) return failPack(res, 400);
       if (list.length > all.length * PART_MAX) return failPack(res, 413);
+      if (sending >= PART_SENDING) return failPack(res);
+      sending++;
+      res.once('close', () => { sending--; }); // 送りおわった・とちゅうで 切れた、どちらでも 1回
       const enc = pickEncoding(req.headers['accept-encoding']);
       const key = `${enc}:${need}`;
       let job = pk.parts.get(key);
@@ -308,6 +313,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
 //   2000この ファイルで 350文字くらい（ふつうの アドレスの 長さ）
 export const NEED_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 export const PART_MAX = 0.6; // これより 多ければ 全部の パックの ほうが よい
+export const PART_SENDING = 12; // 同時に 送って いる 数（家族の スマホ ぜんぶより 多い）
 // 印 → ファイルの 名前。長さ・文字・あまりの 所が 1つでも おかしければ null
 export function readNeed(need, all) {
   if (need.length !== Math.ceil(all.length / 6)) return null;

@@ -11,7 +11,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { stampImports, stampHtml, stampable } from '../server/stamp.js';
-import { createStatic, pickEncoding, fingerprint, IMMUTABLE, buildPack, listPackFiles, slimSource, readNeed, PART_MAX } from '../server/static.js';
+import { createStatic, pickEncoding, fingerprint, IMMUTABLE, buildPack, listPackFiles, slimSource, readNeed, PART_MAX, PART_SENDING } from '../server/static.js';
 import { contentHash } from '../server/stamp.js';
 import { kizunaBoot } from '../server/boot-loader.js';
 import vm from 'node:vm';
@@ -823,6 +823,47 @@ test('変わった 分だけ（サーバー）: こわれた 印・長すぎる 
     assert.equal((await ask(t.needMark(all, all.slice(0, 41)))).status, 200);
     assert.ok(s.st.packFor(s.v).parts.size <= 4);
   } finally {
+    await s.close();
+    fs.rmSync(app.dir, { recursive: true, force: true });
+  }
+});
+
+test('変わった 分だけ（サーバー）: 受けとらない 相手が 多くても、送りかけの 返事を ためすぎない。切れたら また 送れる', async () => {
+  const app = partApp(50);
+  // ソケットに たまりきらない 大きさに する（1つ 2MB くらい）
+  for (let i = 0; i < 50; i++) fs.writeFileSync(path.join(app.b, 'js', `f${i}.js`), `export const a${i} = '${String(i).repeat(200000)}';\n`);
+  const s = await realServer(app.b, 'bbbbbbbbbbbb');
+  const all = relsOf(app.b);
+  const { t } = loadSw({ fetchImpl: s.fetchImpl });
+  const big = all.filter((r) => /f\d\.js$|f[1-4]\d\.js$/.test(r));
+  const url = (i) => `/pack-part.json?v=${s.v}&need=${t.needMark(all, [...big, all.at(-1 - i)].filter((r, k, a) => a.indexOf(r) === k))}`;
+  const port = Number(new URL(s.base).port);
+  const socks = [];
+  try {
+    for (let i = 0; i < PART_SENDING; i++) {
+      await new Promise((ok, ng) => {
+        const c = net.connect(port, '127.0.0.1');
+        c.on('error', ng);
+        c.once('data', () => { c.pause(); ok(); }); // 頭だけ 受けとって 止まる
+        c.write(`GET ${url(i)} HTTP/1.1\r\nHost: x\r\n\r\n`);
+        socks.push(c);
+      });
+    }
+    assert.equal((await raw(s.base + url(20), { 'Accept-Encoding': 'br' })).status, 503, 'いっぱい → スマホは 全部の パックへ');
+    assert.equal((await raw(`${s.base}/pack.json?v=${s.v}`, { 'Accept-Encoding': 'gzip' })).status, 200);
+    for (const c of socks) c.destroy();
+    let st = 0;
+    for (let i = 0; i < 50 && st !== 200; i++) { await new Promise((r) => setTimeout(r, 50)); st = (await raw(s.base + url(20), { 'Accept-Encoding': 'br' })).status; }
+    assert.equal(st, 200, '切れたら また 送れる');
+    // ふつうに 受けとった 分は 数に のこらない（同じ つなぎを 使いつづけても）
+    const agent = new http.Agent({ keepAlive: true, maxSockets: 1 });
+    for (let i = 0; i < PART_SENDING * 2; i++) {
+      const code = await new Promise((ok, ng) => http.get(s.base + url(i % 3), { agent, headers: { 'Accept-Encoding': 'br' } }, (r) => { r.resume(); r.on('end', () => ok(r.statusCode)); }).on('error', ng));
+      assert.equal(code, 200);
+    }
+    agent.destroy();
+  } finally {
+    for (const c of socks) c.destroy();
     await s.close();
     fs.rmSync(app.dir, { recursive: true, force: true });
   }
