@@ -45,7 +45,7 @@ function buildRace() {
 export const FINDS16 = [
   ['c16a_valley', 'flower5', 36, 48], ['c16a_valley', 'bug4', 31, 35], ['c16a_valley', 'fish4', 30, 47],
   [C16B_MAP.foot, 'flower6', 20, 45], [C16B_MAP.river, 'bug5', 31, 47], [C16B_MAP.river, 'fish5', 28, 58],
-  [C16C_MAP.foot, 'flower7', 22, 19], [C16C_MAP.foot, 'bug6', 40, 18], [C16C_MAP.cave, 'fish6', 36, 34],
+  [C16C_MAP.foot, 'flower7', 22, 19], [C16C_MAP.foot, 'bug6', 37, 18], [C16C_MAP.cave, 'fish6', 36, 34],
   ['c16d_2', 'mush1', 33, 9],
 ];
 export function attachC16Side(maps, openB = PART5_C16B_OPEN, openC = PART5_C16C_OPEN) {

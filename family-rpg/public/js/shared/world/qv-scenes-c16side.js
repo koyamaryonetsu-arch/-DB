@@ -13,7 +13,7 @@ import { buddyStage } from './c15a-steps.js';
 import { N } from '../data/fq-common.js';
 
 const { LEN, LOST, Y0, MID, V } = RACE16;
-const RIVALS = [['ツルリ', 1.1, 0.8], ['ノロリ', 0.6, 1.3], ['クルリ', 0.85, 1]]; // 名前・左右の 速さ・気まぐれ
+const RIVALS = [['ツルリ', 0.75, 1], ['ノロリ', 0.6, 1.3], ['クルリ', 0.6, 1]]; // 名前・左右の 速さ・気まぐれ
 const LANES = [0, -2, 2, -4, 4];
 const COUNT = 800;
 const WORDS = ['左右に動いて、赤い水晶を集めよう', '岩は、よけると速い。当たっても、へいき', '岸で、竜たちが応援している！', 'もう半分だ！', 'もうすぐ、ゴール！'];
