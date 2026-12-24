@@ -3,7 +3,7 @@ import { MAPS, effectiveTile } from '../maps/index.js';
 import { TILE_INFO } from '../tiles.js';
 import { S, N } from '../data/fq-common.js';
 import { QB_BY_ID } from '../data/quests-b.js';
-import { addScenes, pick } from './qv-scenes.js';
+import { addScenes, pick, arrowTo } from './qv-scenes.js';
 
 const who = (id) => QB_BY_ID[id].who;
 const at = (x, y) => ({ x: x + 0.5, y: y + 0.5 });
@@ -16,9 +16,9 @@ const nameOf = (s) => s.char.name;
 //   西・北・東の 部屋に、キノコ・コウモリ・ろうそくが いくつか ある（数は その つど かわる）。3つの 箱が 数の 事を 1つずつ 言う。
 //   本当の 事を 言って いるのは 1つだけ（それが 本物）。まちがえると かまれて、数も 本物も 入れかわる
 export const B1_ROOMS = [
-  { key: 'mush', word: '西の部屋のキノコ', unit: '本', s: 'mon:fq_mushroom', spots: [[5, 13], [8, 13], [4, 17], [7, 16], [9, 18], [5, 20]] },
-  { key: 'bat', word: '北の部屋の、ねているコウモリ', unit: 'ひき', s: 'mon:ice_bat', z: 0.9, spots: [[12, 3], [15, 5], [18, 3], [21, 5], [24, 3], [13, 5]] },
-  { key: 'candle', word: '東の部屋のろうそく', unit: '本', s: 'mon:jq_candle', spots: [[41, 14], [42, 15], [40, 18], [43, 20], [39, 21], [42, 12]] },
+  { key: 'mush', word: '西の部屋のキノコ', short: '西のキノコ', unit: '本', s: 'mon:fq_mushroom', spots: [[5, 13], [8, 13], [4, 17], [7, 16], [9, 18], [5, 20]] },
+  { key: 'bat', word: '北の部屋の、ねているコウモリ', short: '北のコウモリ', unit: 'ひき', s: 'mon:ice_bat', z: 0.9, spots: [[12, 3], [15, 5], [18, 3], [21, 5], [24, 3], [13, 5]] },
+  { key: 'candle', word: '東の部屋のろうそく', short: '東のろうそく', unit: '本', s: 'mon:jq_candle', spots: [[41, 14], [42, 15], [40, 18], [43, 20], [39, 21], [42, 12]] },
 ];
 const B1_BOX = [
   { ...at(20, 14), s: 'mon:hitokui_box', n: '左の宝箱', call: 'へっ、おれが本物に決まってらあ！', bite: 'がぶーっ！　はっはっは、ひっかかったな！' },
@@ -37,14 +37,19 @@ export function b1Deal(rng) {
   return { n, real, say };
 }
 const b1Line = (c) => `${B1_ROOMS[c.r].word}は、${c.v}${B1_ROOMS[c.r].unit}だ`;
+const b1Short = (c) => `${B1_ROOMS[c.r].short}は${c.v}${B1_ROOMS[c.r].unit}`;
 const b1 = {
-  init(g, k) { g.st = { ...b1Deal(k.rng), tries: 0, t: 0 }; g.live = true; }, // 箱が うるさくて、魔物は 出て こない
+  init(g, k) { g.st = { ...b1Deal(k.rng), tries: 0, t: 0, heard: [] }; g.live = true; }, // 箱が うるさくて、魔物は 出て こない
   objs(g) {
     const st = g.st, out = B1_BOX.map((b, i) => ({ id: `box${i}`, s: b.s, x: b.x + (st.shake === i ? Math.sin(g.t / 40) * 0.06 : 0), y: b.y }));
     B1_ROOMS.forEach((r, ri) => { for (let i = 0; i < st.n[ri]; i++) { const [x, y] = r.spots[i]; out.push({ id: `${r.key}${i}`, s: r.s, ...at(x, y), z: r.z || 0 }); } });
     return out;
   },
-  hud: () => ({}),
+  // 聞いた 話は、部屋を 見に 行く 間も 上の 帯に のこす
+  hud(g) {
+    const st = g.st, l = ['左', '中', '右'].map((n, i) => (st.heard[i] ? `${n}の箱「${b1Short(st.say[i])}」` : null)).filter(Boolean);
+    return l.length ? { t: '宝箱が言った事', n: l.length < 3 ? `${l.length}/3` : '本当は1つだけ', s: l.join('\n') } : {};
+  },
   use(g, s, p, k) {
     const st = g.st;
     const i = B1_BOX.findIndex((b) => pick([b], s, p, 1.15));
@@ -58,6 +63,7 @@ const b1 = {
     const b = B1_BOX[i], c = st.say[i];
     // 近道: 物質の 種族の 魔物が いると、偽物の 1つが 冷や汗を かく
     const sweat = k.race('material') && i !== st.real && i === [0, 1, 2].find((j) => j !== st.real);
+    st.heard[i] = true;
     return k.run([
       ...S(b.n, b.call, `証拠を言うぜ。\n「${b1Line(c)}」`.replace('ぜ', i === 0 ? 'ぜ' : i === 1 ? 'わ' : 'ね')),
       ...(sweat ? N('（仲間の魔物が、じーっと見ると、\n宝箱は、だらだらと冷や汗をかいた）') : []),
@@ -78,7 +84,7 @@ function b1Open(g, k, i) {
       ['battle', k.avgLv() >= 50 ? 'qv_b1_box2' : 'qv_b1_box'],
       ...N(`（${B1_ROOMS[told.r].word}は、本当は${st.n[told.r]}${B1_ROOMS[told.r].unit}だった…）`),
       ...S('宝箱たち', 'わー！　ばれたー！　入れ替われー！'),
-      ['sfx', 'run'], ['call', () => { Object.assign(st, next); }],
+      ['sfx', 'run'], ['call', () => { Object.assign(st, next, { heard: [] }); }],
       ...N('ドタバタ、ガタガタ…！\n箱も、部屋の物も、入れ替わった！', '（もう一度、部屋を見に行こう）'),
     ];
     return;
@@ -232,8 +238,8 @@ function b2Win(g, k) {
 export const B3_BASE = [at(15, 25), at(16, 25), at(17, 24)];
 export const B3_NEST = at(23, 3);
 const B3_START = 0.5;
-// 1びょうに 温まる・冷める（溶岩の 川は 12マス ある ので、熱い まま 入ると わたりきれない。すずしい 所で 冷ましてから わたる）。竜の 仲間が いると どちらも ゆっくり
-export const B3_HEAT = 0.26, B3_COOL = 0.12;
+// 1びょうに 温まる・冷める（溶岩の 川は 12マス。はじめの 温かさなら わたりきれる。熱い まま 入ると はねる ので、すずしい 所で 冷ましてから）。竜の 仲間が いると どちらも ゆっくり
+export const B3_HEAT = 0.18, B3_COOL = 0.085;
 export const b3Hot = (g, s, k) => !!TILE_INFO[effectiveTile(MAPS[g.map], Math.floor(s.x), Math.floor(s.y), k.world.hasFlagFn(s))]?.hurt;
 const EGG_SAY = { cold: ['さ、さむい…', 'ねむく、なってきた…', 'おふとん…'], hot: ['あちちち！', 'ゆでたまごに、なる！', 'あついー！'], ok: ['ほかほか〜', 'まだー？', 'ゆれるー', 'ごはん、ある？', 'ぴ？'] };
 const b3 = {
@@ -308,9 +314,8 @@ function b3Put(g, k, i) {
   e.on = null; e.done = true;
   k.addBit(1 << i);
   k.sfx('heal');
-  k.healHp(); // 溶岩の やけどは、巣の ぬくもりで なおる
   const n = g.st.e.filter((o) => o.done).length;
-  if (n < 3) { k.say(`巣に、もどした！　あと${3 - n}つ\n（巣のぬくもりで、HPがもどった！）`, 3400); return; }
+  if (n < 3) { k.say(`巣に、もどした！　あと${3 - n}つ`, 3000); return; }
   const d = [0, 1, 2].map((q) => ({ x: B3_NEST.x - 1 + q, y: B3_NEST.y + 0.4 + (q === 1 ? -0.4 : 0) }));
   k.finish([
     ['look', B3_NEST.x, B3_NEST.y], ['shake'],
@@ -332,27 +337,40 @@ function b3Put(g, k, i) {
 }
 
 // ═════════════ b4 幽霊と、だるまさんがころんだ（嵐の塔）═════════════
-//   ヒュウが 後ろを 向いて 数える 間に 近づく。ふり向いた 時に 動いて いたら 最初の 線へ。さわれば 勝ち（3回）
-// 線から 見える 近さに（線の 所で、ふり向くのが 画面に 入る）
-export const B4_GHOST = [at(14, 13), at(18, 16), at(3, 14)];
-export const B4_LINE = [[10, 18], [11, 18], [9, 19], [12, 19], [10, 19], [11, 19]];
+//   ヒュウが 後ろを 向いて 数える 間に 近づく。ふり向いた 時に 動いて いたら 線へ もどる。さわれば 勝ち（3回）
+//   3つの 回は 前の 回に さわった 所から 始まる。どの 回も、走っても 1回目の「ころんだ」までには とどかない 遠さ
+//     1 南の 入口 → 東の かべぎわ・2 そこから 西の かべぎわ・3 そこから 北の 広間の 東の 奥（どれも 19〜26マス）
+export const B4_ROUND = [
+  { gh: at(20, 9), line: [[10, 19], [11, 19], [9, 19], [12, 19], [9, 18], [12, 18]] },
+  { gh: at(1, 14), line: [[19, 9], [19, 10], [18, 9], [18, 10], [17, 9], [17, 10]], mid: { is: (s) => s.x < 11, at: [[10, 11], [10, 9], [9, 11], [9, 9], [11, 11], [11, 9]] } },
+  { gh: at(19, 5), line: [[2, 14], [3, 14], [2, 13], [3, 13], [2, 15], [3, 15]], mid: { is: (s) => s.x > 10.5, at: [[11, 9], [11, 10], [10, 9], [10, 11], [12, 9], [12, 11]] } },
+];
+export const B4_GHOST = B4_ROUND.map((r) => r.gh);
+export const B4_LOOK = 1900;
 const B4_WORD = ['だ', 'る', 'ま', 'さ', 'ん', 'が'];
 const b4 = {
   init(g) { g.st = { on: false, win: 0, ph: 'idle', t: 0, pass: false }; },
   hide: (g) => (g.st.on ? [QB_BY_ID.b4.npc, 'qv_b4_g1', 'qv_b4_g2'] : []),
+  look: (g) => (g.st.on && g.st.win < 3 ? B4_GHOST[g.st.win] : null),
   cmd(g, c, run, k) {
     if (c !== 'start') return;
-    g.st = { on: true, win: 0, ph: 'line', t: 0, pass: !!k.nowLine('ninja') };
+    g.st = { on: true, win: 0, ph: 'line', t: 0, turns: 0, half: new Set(), pass: !!k.nowLine('ninja') };
     g.live = true;
   },
-  line(g, k, list = k.parts) { list.forEach((s) => { const [x, y] = B4_LINE[g.people.indexOf(s) % B4_LINE.length]; k.put(s, x + 0.5, y + 0.5); }); },
+  // 線へ（半分 すぎた 人は 半分の 線へ）
+  line(g, k, list = k.parts) {
+    const R = B4_ROUND[g.st.win];
+    list.forEach((s) => { const l = g.st.half.has(s.id) ? R.mid.at : R.line, [x, y] = l[Math.max(0, g.people.indexOf(s)) % l.length]; k.put(s, x + 0.5, y + 0.5); });
+  },
   turn(g, k) {
-    // 数える 速さ（だんだん ばらばらに）。steps … 1文字ずつの 時間
-    const w = g.st.win;
-    const base = k.rng.pick(w === 0 ? [330, 420] : w === 1 ? [200, 330, 470] : [130, 260, 420, 520]);
-    const seq = B4_WORD.map(() => base * (0.85 + k.rng.next() * 0.3));
-    if (w > 0 && k.rng.chance(0.45)) seq[k.rng.int(2, 5)] += 900; // 止まる フリ
-    Object.assign(g.st, { ph: 'count', t: 0, seq, n: 0, at: null });
+    // 数える 速さ（だんだん ばらばらに）。steps … 1文字ずつの 時間。その 回の 1回目は どの 回も 短め
+    const st = g.st, w = st.win, first = !st.turns;
+    const kind = first ? 'n' : k.rng.pick(w === 0 ? ['n', 'n', 's'] : w === 1 ? ['f', 's', 'x'] : ['f', 'f', 's', 'x']);
+    const base = first ? 240 : { n: 230, s: 340, f: 130, x: 200 }[kind];
+    const seq = B4_WORD.map(() => base * (0.88 + k.rng.next() * 0.24));
+    if (kind === 'x') seq[k.rng.int(2, 5)] += 950; // 止まる フリ
+    st.turns++;
+    Object.assign(st, { ph: 'count', t: 0, seq, n: 0, at: null, kind });
   },
   tick(g, dt, k) {
     const st = g.st;
@@ -361,54 +379,66 @@ const b4 = {
       return;
     }
     st.t += dt;
-    const gh = B4_GHOST[st.win % 3];
+    const gh = B4_GHOST[st.win];
+    if (st.ph === 'touch') {
+      if (st.t < 1500) return;
+      st.ph = 'line';
+    }
     if (st.ph === 'line') {
+      st.half.clear(); st.turns = 0;
       b4.line(g, k);
       st.ph = 'ready'; st.t = 0;
-      k.say(st.win === 0 ? 'ヒュウにさわれたら、勝ち！\n「ころんだ」で、ぴたっと止まって！' : `${st.win + 1}回戦！　今度は、こっちだよー！`, 2600);
+      k.say(['ヒュウにさわれたら、勝ち！\n「ころんだ」で、ぴたっと止まって！', '2回戦！　今度は、西のかべだよー！\n早口と、ゆっくり、どっちかな？', '最後は、北の広間の奥だよー！\n止まるフリに、だまされるなよー！'][st.win], 3200);
       return;
     }
-    if (st.ph === 'ready') { if (st.t > 2600) b4.turn(g, k); return; }
+    if (st.ph === 'ready') { if (st.t > 3200) b4.turn(g, k); return; }
     if (st.ph === 'count') {
       let sum = 0, n = 0;
       for (const v of st.seq) { sum += v; if (st.t >= sum) n++; }
       if (n > st.n) { st.n = n; k.tone(520 + n * 25, 0.09); }
       const hit = k.near(gh.x, gh.y, 1.35);
       if (hit) return void b4Hit(g, k, hit);
-      if (st.t >= sum + 60) { st.ph = 'look'; st.t = 0; st.at = null; k.sfx('encounter'); }
+      if (st.t >= sum + 60) { st.ph = 'look'; st.t = 0; st.at = null; k.sfx('encounter'); st.long = st.win > 0 && k.rng.chance(0.4); if (st.long) k.pop(gh.x, gh.y, 'じーーーっ…', 2600); }
       return;
     }
     if (st.ph === 'look') {
       // ふり向いて すぐは 見のがす（通信の おくれ・足の とまる まで）
       if (st.t > 420 && !st.at) st.at = new Map(k.parts.map((s) => [s.id, [s.x, s.y]]));
       if (st.at) {
+        const mid = B4_ROUND[st.win].mid;
         for (const s of k.parts) {
           const p = st.at.get(s.id);
           if (!p) { st.at.set(s.id, [s.x, s.y]); continue; }
-          if (Math.hypot(s.x - p[0], s.y - p[1]) < 0.22) continue;
+          if (Math.hypot(s.x - p[0], s.y - p[1]) < 0.22) {
+            // 半分の 線を こえて ちゃんと 止まれた
+            if (mid && !st.half.has(s.id) && st.t > 1200 && mid.is(s)) { st.half.add(s.id); k.sfx('item'); k.pop(s.x, s.y, '半分まで来た！', 1300); }
+            continue;
+          }
           st.at.set(s.id, [s.x, s.y]);
           if (st.pass) { st.pass = false; k.pop(gh.x, gh.y, '…あれ？　足音が、しない…？', 1500); continue; }
-          k.pop(gh.x, gh.y, k.rng.pick([`あっ、${nameOf(s)}、動いた！`, `${nameOf(s)}、アウトー！`, `見えたよ、${nameOf(s)}！`]), 1500);
+          k.pop(s.x, s.y, k.rng.pick([`あっ、${nameOf(s)}、動いた！`, `${nameOf(s)}、アウトー！`, `見えたよ、${nameOf(s)}！`]), 1500);
           k.sfx('buzz');
           b4.line(g, k, [s]);
           st.at.delete(s.id);
         }
       }
-      if (st.t > 1900) b4.turn(g, k);
+      if (st.t > B4_LOOK + (st.long ? 1000 : 0)) b4.turn(g, k);
     }
   },
   objs(g) {
     const st = g.st;
     if (!st.on) return [];
-    const p = B4_GHOST[Math.min(2, st.win)];
+    const p = B4_GHOST[Math.min(2, st.ph === 'touch' ? st.win - 1 : st.win)];
     const out = [{ id: 'hyu', s: 'mon:lantern_ghost', x: p.x, y: p.y, z: 0.25, k: st.ph === 'look' ? 1.25 : 1, d: st.ph === 'look' ? 'down' : 'right' }];
-    if (st.ph !== 'look' && st.win < 3) out.push({ id: 'wall', s: 'mon:jq_smoke', x: p.x, y: p.y + 0.12, z: 0.35 }); // 顔を かくして いる
+    if (st.ph === 'count' || st.ph === 'ready') out.push({ id: 'wall', s: 'mon:jq_smoke', x: p.x, y: p.y + 0.12, z: 0.35 }); // 顔を かくして いる
     return out;
   },
-  hud(g) {
+  perHud: true,
+  hud(g, k, s) {
     const st = g.st;
-    if (!st.on) return {};
-    return { t: 'だるまさんがころんだ', n: `${st.win}/3`, s: st.ph === 'count' ? (st.n ? `${B4_WORD.slice(0, st.n).join('・')}…` : '…') : st.ph === 'look' ? 'ころんだ！！' : 'よーい…', c: '#fff' };
+    if (!st.on || st.win > 2) return {};
+    const say = st.ph === 'count' ? (st.n ? `${B4_WORD.slice(0, st.n).join('・')}…` : '…') : st.ph === 'look' ? 'ころんだ！！' : 'よーい…';
+    return { t: 'だるまさんがころんだ', n: `${st.win}/3`, s: `${say}${s ? `　（ヒュウ ${arrowTo(s, B4_GHOST[st.win])}）` : ''}`, c: '#fff' };
   },
 };
 function b4Hit(g, k, s) {
@@ -416,7 +446,7 @@ function b4Hit(g, k, s) {
   st.win++;
   k.sfx('sparkle');
   k.pop(B4_GHOST[(st.win - 1) % 3].x, B4_GHOST[(st.win - 1) % 3].y, k.rng.pick(['わっ！　さわられた！', 'ひゃあ！　くすぐったい！', 'えへへ、つかまった！']), 1600);
-  if (st.win < 3) { k.say(`${nameOf(s)}が、タッチ！`, 1800); st.ph = 'line'; return; }
+  if (st.win < 3) { k.say(`${nameOf(s)}が、タッチ！`, 1800); st.ph = 'touch'; st.t = 0; return; }
   k.finish([
     ...S(who('b4'), 'まけたー！　あはは、あはははは！', '…あれ？　目から、水が出てる。\n幽霊なのに。', 'ずっと、数えるだけだったんだ。\n「だるまさんがころんだ」って、一人で。', '振り向いたら、だれかいるって…\nこんなに、うれしいんだね。'),
     ['sfx', 'dark'],
@@ -539,102 +569,211 @@ function b5End(g, k, all, lost = false) {
 }
 
 // ═════════════ b6 モグラ盗賊と、宝探し競争（氷の洞窟）═════════════
-//   5つの かけらを 集める 競争（先に 3つ）。つららを モグラの 上に 落とせる。終わり方は 3とおり
-export const B6_GEMS = [[17, 15], [30, 19], [29, 15], [15, 21], [17, 3]].map(([x, y]) => at(x, y));
-export const B6_ICE = [[11, 21], [17, 17], [28, 18]].map(([x, y]) => at(x, y));
+//   かけらは いつも 2つ 出て いる。そばに 立って いると ほれる。ほると 別の 部屋に つぎが 出る。先に 7つ（1〜2分）
+//   細い 道の つららは、下で 調べると 落ちて 14びょう 道を ふさぐ（モグラも 人も とおれない）。
+//   とじこめられた モグラを 助けるか、今の うちに 集めるかは 自分で 選ぶ（とちゅうで 1度は かならず つららが 落ちる）
+export const B6_GOAL = 7; // 1人の 時。家族は 手分け できる ので、1人 ふえる ごとに 1つ 多い（10まで）
+export const b6Goal = (people) => B6_GOAL + Math.max(0, Math.min(3, people - 1));
+export const B6_ROOM = { S: '入口の部屋', W: '西の広間', E: '東の広間', NW: '北西の氷の部屋', NE: '北東の氷の部屋' };
+export const B6_GEMS = [['S', 5, 30], ['S', 7, 23], ['W', 15, 21], ['W', 14, 17], ['W', 20, 18], ['E', 30, 19], ['E', 27, 21], ['NW', 17, 4], ['NE', 29, 11]].map(([r, x, y]) => ({ r, ...at(x, y) }));
+export const B6_ICE = [['S', 11, 21], ['NW', 17, 16], ['NE', 29, 16]].map(([r, x, y]) => ({ r, ...at(x, y) })); // 細い 道の 上
+const B6_PLUG = [17, 2]; // 2階への 階段（競争の 間に うっかり のぼらない ように、氷で ふさぐ）
+export const B6_DIG = 2500, B6_MOLE_DIG = 2400, B6_LUMP = 14000, B6_REGROW = 9000;
 const B6_FROM = at(6, 25);
+const tileOf = (p) => [Math.floor(p.x), Math.floor(p.y)];
+const inRoom = { S: (p) => p.x < 9.5, NW: (p) => p.y < 16 && p.x < 24, NE: (p) => p.y < 16 && p.x >= 24 }; // つららの 向こうの 部屋
 const b6 = {
   init(g, k) { g.st = { ph: 'idle' }; if (k.step() >= 3) k.setStep(2); },
   hide: (g) => (g.st.ph === 'idle' ? [] : [QB_BY_ID.b6.npc]),
+  block: (g) => (g.st.ph === 'idle' || g.over ? [] : [B6_PLUG, ...B6_ICE.filter((p, i) => g.st.ice[i].lump > 0).map(tileOf)]),
   cmd(g, c, run, k) {
     if (c !== 'start' || g.st.ph !== 'idle') return;
     const beast = k.race('beast');
-    g.st = { ph: 'ready', t: 0, gem: B6_GEMS.map(() => null), ice: B6_ICE.map(() => 0), m: { ...B6_FROM, path: [], goal: -1, stun: beast ? 5200 : 0, dig: 0, hits: 0 }, beast, me: 0, mole: 0 };
+    g.st = { ph: 'ready', t: 0, goal: b6Goal(g.people.length), gems: [], last: [], ice: B6_ICE.map(() => ({ fall: 0, lump: 0, grow: 0, hp: 3 })), m: { ...B6_FROM, path: [], goal: null, stun: beast ? 5200 : 0, dig: 0, sayT: 0, trap: -1, helped: false }, beast, me: 0, mole: 0, event: false };
+    g.st.gems.push({ i: 2, dig: 0 }, { i: 8, dig: 0 });
     g.live = true;
     k.parts.forEach((s, i) => k.put(s, 4.5 + (i % 3), 27.5 + Math.floor(i / 3)));
-    k.say('かけらを、先に3つ集めた方の勝ち！\nよーい…', 2400);
+    k.say(`かべを開けるかけらを、先に${g.st.goal}つ！\n光る所に立って、ほろう。よーい…`, 3000);
   },
   tick(g, dt, k) {
     const st = g.st;
-    if (st.ph === 'idle') return;
+    if (st.ph === 'idle' || st.ph === 'end') return;
     st.t += dt;
     if (st.ph === 'ready') {
-      if (st.t < 2400) return;
+      if (st.t < 3000) return;
       st.ph = 'go'; k.sfx('horn'); k.say('ドン！', 900);
       if (st.beast) k.pop(st.m.x, st.m.y, 'ひいっ、けもの！？　…こ、転んだ！', 2400);
     }
-    if (st.ph !== 'go') return;
-    // かけらを 取る（走って さわる だけ）
-    B6_GEMS.forEach((p, i) => {
-      if (st.gem[i]) return;
-      const s = k.near(p.x, p.y, 0.85);
-      if (s) { st.gem[i] = 'me'; st.me++; k.sfx('item'); k.pop(p.x, p.y, `${nameOf(s)}が、見つけた！`, 1200); }
-    });
-    st.ice = st.ice.map((v) => (v > 0 && v < 900 ? v + dt : v));
-    const m = st.m;
-    if (m.stun > 0) m.stun -= dt;
-    else b6Mole(g, dt, k);
-    if (st.me >= 3) return void b6End(g, k, m.hits >= 2 ? 'share' : 'win');
-    if (st.mole >= 3) return void b6End(g, k, 'lose');
-    if (m.hits >= 3) return void b6End(g, k, 'share');
+    // かけらを ほる（そばに 立って いると すすむ。家族 2人なら 2ばい 速い）
+    for (const gem of [...st.gems]) {
+      const p = B6_GEMS[gem.i], here = k.parts.filter((s) => dist(s, p) < 0.95);
+      if (!here.length) { gem.dig = Math.max(0, gem.dig - dt / 2); continue; }
+      if (!gem.dig) k.sfx('dig');
+      gem.dig += dt * Math.min(2, here.length);
+      if (gem.dig < B6_DIG) continue;
+      st.me++; k.sfx('item'); k.pop(p.x, p.y, `${nameOf(here[0])}が、見つけた！`, 1300);
+      b6Next(g, k, gem);
+    }
+    b6Ice(g, dt, k);
+    b6Mole(g, dt, k);
+    if (st.me >= st.goal || st.mole >= st.goal) b6End(g, k, st.m.helped ? 'share' : st.me >= st.goal ? 'win' : 'lose');
   },
   objs(g) {
     const st = g.st;
     if (st.ph === 'idle') return [];
-    const out = B6_GEMS.map((p, i) => (st.gem[i] ? null : { id: `gem${i}`, s: 'mon:jq_gem', x: p.x, y: p.y, z: 0.25 + Math.sin(g.t / 260 + i) * 0.12 })).filter(Boolean);
-    B6_ICE.forEach((p, i) => { const v = st.ice[i]; if (v < 900) out.push({ id: `ice${i}`, s: 'mon:qv_icicle', x: p.x, y: p.y, z: v ? Math.max(0, 1.7 - (v / 220) ** 2) : 1.7 + (g.t % 1600 < 120 ? 0.05 : 0) }); });
+    const out = st.gems.map(({ i }) => ({ id: `gem${i}`, s: 'mon:jq_gem', x: B6_GEMS[i].x, y: B6_GEMS[i].y, z: 0.25 + Math.sin(g.t / 260 + i) * 0.12 }));
+    B6_ICE.forEach((p, i) => {
+      const v = st.ice[i];
+      if (v.lump > 0) out.push({ id: `lump${i}`, s: 'mon:qv_icicle', x: p.x + (v.lump < 2500 ? Math.sin(g.t / 40) * 0.05 : 0), y: p.y, z: 0, k: 1.35 });
+      else if (!v.grow) out.push({ id: `ice${i}`, s: 'mon:qv_icicle', x: p.x, y: p.y, z: v.fall ? Math.max(0, 1.7 - (v.fall / 220) ** 2 * 1.7) : 1.7 + (g.t % 1600 < 120 ? 0.05 : 0) });
+    });
+    if (st.ph !== 'end') out.push({ id: 'plug', s: 'mon:qv_icicle', x: B6_PLUG[0] + 0.5, y: B6_PLUG[1] + 0.5, z: 0, k: 1.35 });
     const m = st.m;
-    out.push({ id: 'mole', s: 'mon:mole_miner', x: m.x, y: m.y, d: m.d || 'down', z: m.dig > 0 ? Math.abs(Math.sin(g.t / 70)) * 0.15 : 0 });
+    out.push({ id: 'mole', s: 'mon:mole_miner', x: m.x, y: m.y, d: m.d || 'down', z: m.dig > 0 || m.trap >= 0 ? Math.abs(Math.sin(g.t / 70)) * 0.15 : 0 });
     if (m.stun > 0) out.push({ id: 'dizzy', s: 'mon:jq_dizzy', x: m.x, y: m.y + 0.02, z: 1.2 });
     return out;
   },
-  hud(g) {
+  perHud: true,
+  hud(g, k, s) {
     const st = g.st;
     if (st.ph === 'idle') return {};
-    return { t: '宝探し競争', n: `こちら${st.me}　モグラ${st.mole}`, s: st.ph === 'ready' ? 'よーい…' : 'かけらを、先に3つ！\nつららの下で調べると、落とせる' };
+    const h = { t: `宝探し競争（先に${st.goal}つ）`, n: `こちら${st.me}　モグラ${st.mole}` };
+    if (st.ph === 'ready' || !s) return { ...h, s: 'よーい…' };
+    const dig = st.gems.find((o) => dist(s, B6_GEMS[o.i]) < 0.95);
+    if (dig) return { ...h, g: dig.dig / B6_DIG, c: '#8ad8ff', s: 'ほりほり…！　そのまま！' };
+    const go = `かけら　${st.gems.map((o) => `${arrowTo(s, B6_GEMS[o.i])}${B6_ROOM[B6_GEMS[o.i].r]}`).join('　')}`;
+    return { ...h, s: st.m.trap >= 0 ? `モグラが、つららの向こうに！　${arrowTo(s, B6_ICE[st.m.trap])}\n助ける？　今のうちに、集める？` : go };
   },
   use(g, s, p, k) {
-    const st = g.st;
+    const st = g.st, m = st.m;
     if (st.ph !== 'go') return st.ph !== 'idle';
-    const i = B6_ICE.findIndex((q, n) => !st.ice[n] && pick([q], s, p, 1.7));
+    // 落ちた つらら: 向こうに モグラが いれば たずねる。いなければ 3回 たたくと われる
+    const l = B6_ICE.findIndex((q, n) => st.ice[n].lump > 0 && pick([q], s, p, 1.6));
+    if (l >= 0) {
+      if (m.trap === l) {
+        return k.run([...N('氷の向こうで、ホリゾウが、\nトントン、たたいている…。'), ['choice', 'どうする？', ['助けてあげる', '今のうちに、先へ行く'], [
+          [['call', () => { if (m.trap !== l) return; b6Break(g, k, l); m.helped = true; k.sfx('sparkle'); }], ...N('うんとこしょ、どっこいしょ！\n…ガシャーン！　道が、開いた！'), ...S(who('b6'), 'お、おまえ…競争してたのに…。\n助けてくれるの…？', '…でも、競争は、競争だからな！\n手は、ぬかないぞ！　…ありがと。')],
+          S(who('b6'), 'おーい？　…足音が、遠くなってく。\nおーい！？'),
+        ]]], s);
+      }
+      const v = st.ice[l];
+      v.hp--; k.sfx('hammer'); k.pop(B6_ICE[l].x, B6_ICE[l].y, ['バリーン！', 'ピシッ！', 'カン！'][v.hp] || 'カン！', 700);
+      if (v.hp <= 0) b6Break(g, k, l);
+      return true;
+    }
+    const i = B6_ICE.findIndex((q, n) => !st.ice[n].fall && !st.ice[n].lump && !st.ice[n].grow && pick([q], s, p, 1.8));
     if (i < 0) return false;
-    st.ice[i] = 1;
-    k.sfx('ice');
-    const m = st.m, q = B6_ICE[i];
-    if (dist(m, q) < 1.9) {
-      m.stun = 4500; m.hits++; m.path = [];
-      k.pop(m.x, m.y, ['いてっ！　さわるなって言ったろ！', 'あたたた…！　前が、見えない！', 'ずぼっ。…う、動けない。'][m.hits - 1] || 'いてて！', 1800);
-      k.sfx('smash');
-    } else k.pop(q.x, q.y, 'ガシャーン！', 900);
+    if (k.near(B6_ICE[i].x, B6_ICE[i].y, 1.05, g.people)) { k.pop(B6_ICE[i].x, B6_ICE[i].y, '真下は、危ない！　一歩、離れて', 1300); return true; }
+    b6Fall(g, k, i);
     return true;
   },
 };
-// モグラ: 歩いて 行ける 道（幅ゆうせん）で、いちばん 近い かけらへ。ついたら 1びょう ほる
+function b6Fall(g, k, i) { g.st.ice[i].fall = 1; k.sfx('ice'); }
+function b6Break(g, k, i) { Object.assign(g.st.ice[i], { fall: 0, lump: 0, grow: B6_REGROW, hp: 3 }); if (g.st.m.trap === i) g.st.m.trap = -1; g.st.m.path = []; g.st.m.goal = null; k.sfx('smash'); }
+// つらら: 落ちる → 道を ふさぐ → とける → また のびる
+function b6Ice(g, dt, k) {
+  const st = g.st, m = st.m;
+  // だれも 落とさない 時: なかばで、モグラが 北の 部屋に 入った 所で かならず 1度 落ちる（自分の 鼻歌で）
+  const falling = st.ice.some((v) => v.fall);
+  if (!st.event && !falling && st.me + st.mole >= 3) {
+    const i = B6_ICE.findIndex((q) => q.r !== 'S' && inRoom[q.r](m) && dist(m, q) > 1.5);
+    if (i >= 0 && !g.people.some((s) => inRoom[B6_ICE[i].r](s) || dist(s, B6_ICE[i]) < 1.3) && !st.ice[i].lump) {
+      Object.assign(st.ice[i], { grow: 0 });
+      k.pop(m.x, m.y, 'ふんふふ〜ん♪　…あっ！', 1500);
+      b6Fall(g, k, i);
+    }
+  }
+  st.ice.forEach((v, i) => {
+    const q = B6_ICE[i];
+    if (v.grow > 0) { v.grow = Math.max(0, v.grow - dt); return; }
+    if (v.lump > 0) {
+      v.lump -= dt;
+      if (v.lump <= 0) { const t = m.trap === i; b6Break(g, k, i); if (t) k.pop(m.x, m.y, 'ずぼっ！　自分で、ほれたぜ！', 1500); }
+      return;
+    }
+    if (!v.fall) return;
+    v.fall += dt;
+    if (v.fall < 220) return;
+    Object.assign(v, { fall: 0, lump: B6_LUMP, hp: 3 });
+    k.sfx('smash');
+    k.say('ガシャーン！　つららで、道がふさがった！', 1800);
+    if (dist(m, q) < 1.1) { // 真下に いた: 奥の ほうへ 転がる
+      const b = B6_GEMS.find((e) => e.r === q.r), p = walkPath(g, k, q, b);
+      Object.assign(m, p?.[0] || {}, { stun: 1800 });
+      k.pop(m.x, m.y, 'いてっ！　さわるなって言ったろ！', 1500);
+    }
+    m.path = []; m.goal = null; m.dig = 0; m.lure = null;
+  });
+}
+const b6Wall = (g) => new Set(B6_ICE.filter((q, i) => g.st.ice[i].lump > 0).map((q) => tileOf(q).join()));
+// つぎの かけら: 人からも モグラからも 遠い、別の 部屋に
+function b6Next(g, k, gem) {
+  const st = g.st;
+  st.gems = st.gems.filter((o) => o !== gem);
+  st.last = [...st.last, gem.i].slice(-3);
+  const used = st.gems.map((o) => B6_GEMS[o.i].r);
+  const ok = B6_GEMS.map((p, i) => ({ p, i })).filter((o) => !st.last.includes(o.i) && !used.includes(o.p.r) && o.p.r !== B6_GEMS[gem.i].r);
+  const far = (o) => Math.min(...[...g.people, st.m].map((s) => walkPath(g, k, s, o.p)?.length ?? 99));
+  const list = ok.map((o) => ({ ...o, d: far(o) })).sort((a, b) => b.d - a.d);
+  const good = list.filter((o) => o.d >= 14);
+  // まだ つららが 落ちて いなければ、北の 部屋へ さそう
+  const north = !st.event && st.me + st.mole >= 2 && !used.some((r) => r[0] === 'N') ? list.filter((o) => o.p.r[0] === 'N') : [];
+  const next = north.length ? k.rng.pick(north) : good.length ? k.rng.pick(good) : list[0];
+  if (next) st.gems.push({ i: next.i, dig: 0 });
+}
+// モグラ: 歩いて 行ける 道（幅ゆうせん）で、いちばん 近い かけらへ。ついたら ほる。つららの 向こうに とじこめられたら たすけを よぶ
 function b6Mole(g, dt, k) {
   const st = g.st, m = st.m;
-  if (m.goal < 0 || st.gem[m.goal]) {
-    m.dig = 0;
-    const left = B6_GEMS.map((p, i) => i).filter((i) => !st.gem[i]);
-    if (!left.length) return;
+  if (m.stun > 0) { m.stun -= dt; return; }
+  const wall = b6Wall(g);
+  // なかば すぎても つららが 落ちて いない: 人の いない 北の 部屋へ「近道」しに 行く（そこで とじこめられる）
+  if (!st.event && !m.lure && m.trap < 0 && !(m.wait > st.t) && !st.ice.some((v) => v.fall) && st.me + st.mole >= 3) {
+    const rooms = B6_ICE.filter((q, i) => q.r !== 'S' && !st.ice[i].lump && !g.people.some((s) => inRoom[q.r](s))).map((q) => ({ q, p: walkPath(g, k, m, B6_GEMS.find((e) => e.r === q.r), wall) })).filter((o) => o.p).sort((a, b) => a.p.length - b.p.length);
+    if (rooms.length) { m.lure = rooms[0].q.r; m.goal = null; m.dig = 0; m.path = rooms[0].p; k.pop(m.x, m.y, 'へっへ、こっちが近道だぜ！', 1500); }
+  }
+  if (m.lure && (st.event || !m.path.length || g.people.some((s) => inRoom[m.lure](s)))) { m.lure = null; m.wait = st.t + 5000; m.path = []; m.goal = null; }
+  if (!m.lure && (m.goal === null || !st.gems.some((o) => o.i === m.goal))) {
+    m.dig = 0; m.goal = null;
     let best = null;
-    for (const i of left) { const p = walkPath(g, k, m, B6_GEMS[i]); if (p && (!best || p.length < best.p.length)) best = { i, p }; }
-    if (!best) return;
-    m.goal = best.i; m.path = best.p;
-  } else if (!m.path.length && dist(m, B6_GEMS[m.goal]) > 0.3) m.path = walkPath(g, k, m, B6_GEMS[m.goal]) || [];
-  const speed = 3.5 + (g.people.length > 1 ? 0.5 : 0) + (st.me === 2 ? 0.3 : 0);
+    for (const { i } of st.gems) {
+      const p = walkPath(g, k, m, B6_GEMS[i], wall);
+      const w = p && p.length - (!st.event && st.me + st.mole >= 2 && B6_GEMS[i].r[0] === 'N' ? 40 : 0);
+      if (p && (!best || w < best.w)) best = { i, p, w };
+    }
+    if (best) { m.goal = best.i; m.path = best.p; m.trap = -1; } else {
+      const i = B6_ICE.findIndex((q, n) => st.ice[n].lump > 0 && inRoom[q.r](m));
+      if (i >= 0 && m.trap !== i) {
+        m.trap = i; st.event = true; m.sayT = 0;
+        const to = walkPath(g, k, m, B6_ICE[i]) || [];
+        m.path = to.slice(0, -1);
+        k.sfx('debuff');
+      }
+    }
+  }
+  // 大きく 負けて いる 人には 少し ゆっくり・勝って いる 人には 少し いそぐ
+  const lead = st.me - st.mole;
+  const speed = (4 + (g.people.length > 1 ? 0.5 : 0)) * (lead <= -2 ? 0.7 : lead === -1 ? 0.86 : lead >= 2 ? 1.1 : 1);
   let left = speed * dt / 1000;
   while (left > 0 && m.path.length) {
     const p = m.path[0], d = dist(m, p);
     if (Math.abs(p.x - m.x) > 0.02) m.d = p.x > m.x ? 'right' : 'left';
     if (d <= left) { m.x = p.x; m.y = p.y; m.path.shift(); left -= d; } else { m.x += (p.x - m.x) / d * left; m.y += (p.y - m.y) / d * left; left = 0; }
   }
-  if (!m.path.length) {
-    if (!m.dig) k.pop(m.x, m.y, 'ほりほり…！', 1000);
-    m.dig += dt;
-    if (m.dig > 1100) { st.gem[m.goal] = 'mole'; st.mole++; m.goal = -1; m.dig = 0; k.sfx('dig'); k.pop(m.x, m.y, k.rng.pick(['もらったぜ！', 'へっへーん！', 'おそい、おそい！']), 1300); }
+  if (m.path.length) return;
+  if (m.trap >= 0) {
+    m.sayT -= dt;
+    if (m.sayT <= 0) { m.sayT = 2600; k.pop(m.x, m.y, k.rng.pick(['おーい！　開けてくれー！', '…だれか、いない？　おーい！', 'さ、寒い…。おしりが、冷たい…。']), 1700); }
+    return;
   }
+  if (m.goal === null) return;
+  if (!m.dig) k.pop(m.x, m.y, 'ほりほり…！', 1000);
+  m.dig += dt;
+  if (m.dig <= B6_MOLE_DIG) return;
+  const gem = st.gems.find((o) => o.i === m.goal);
+  st.mole++; m.goal = null; m.dig = 0; k.sfx('dig'); k.pop(m.x, m.y, k.rng.pick(['もらったぜ！', 'へっへーん！', 'おそい、おそい！']), 1300);
+  b6Next(g, k, gem);
 }
-export function walkPath(g, k, a, b) {
+export function walkPath(g, k, a, b, wall = null) {
   const m = MAPS[g.map], W = m.w, key = (x, y) => y * W + x;
   const sx = Math.floor(a.x), sy = Math.floor(a.y), tx = Math.floor(b.x), ty = Math.floor(b.y);
   const prev = new Map([[key(sx, sy), null]]), q = [[sx, sy]];
@@ -642,7 +781,7 @@ export function walkPath(g, k, a, b) {
     const [x, y] = q[n];
     for (const [dx, dy] of [[0, -1], [0, 1], [1, 0], [-1, 0]]) {
       const nx = x + dx, ny = y + dy;
-      if (prev.has(key(nx, ny)) || !k.free(nx, ny)) continue;
+      if (prev.has(key(nx, ny)) || !k.free(nx, ny) || wall?.has(`${nx},${ny}`)) continue;
       prev.set(key(nx, ny), [x, y]);
       q.push([nx, ny]);
     }
@@ -662,11 +801,7 @@ function b6End(g, k, how) {
     ...N('ホリゾウと、頭をくっつけて、宝箱をのぞきこんだ。'),
     ...S(H, 'うわあ…！　きれいだなあ…！\n…決めた！　おれ、盗賊やめて、\nここの案内人になる！　で、これ、やる！'),
   ] : how === 'share' ? [
-    ...S(H, 'うわーん！　もう、動けないよー！\n氷が、おしりに、はまったー！'),
-    ['choice', 'どうする？', ['助けてあげる', '宝を取ってから、助ける'], [
-      [...N('うんとこしょ、どっこいしょ！\n…すぽーん！'), ...S(H, 'お、おまえ…競争してたのに…。\n助けてくれるの…？')],
-      [...N('先に宝箱を開けて、もどってきた。\n…すぽーん！'), ...S(H, 'おそいよー！　おしりが、\nかき氷になるところだったぞ！')],
-    ]],
+    ...S(H, ...(g.st.me >= g.st.goal ? ['くっそー！　負けたー！\n…あれ？　全然、くやしくないぞ。', '…おまえが、助けてくれたからだな。'] : ['へっへーん！　おれの勝ちー！\n…と、言いたいけど。', 'おまえが助けてくれなきゃ、\nおれ、今ごろ、かき氷だ。'])),
     ...box, ['sfx', 'chest'],
     ...S(H, '…なあ。はんぶんこ、しない？', '…いいの！？　やったー！\nじゃあ、おれの、とっておきをやる！\nもう、盗賊じゃないからな。案内人だ！'),
   ] : [

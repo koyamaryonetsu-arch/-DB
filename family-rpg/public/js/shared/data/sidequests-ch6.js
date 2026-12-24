@@ -120,8 +120,12 @@ function cookSteps(x, base) {
       ['flag', RC.done], ['sync'],
     ];
   }
-  if (x.flag(RC.start)) return S('コック', '千年前の泉の里…今のこの町の場所にあった里の料理か。', 'どんな味だったんだろうなあ。');
+  // ゼリーの たのみごとも ふさがない（まだなら いっしょに たのむ・3個 そろったら 先に わたせる）
+  const jelly = !x.flag('q_jelly_start') ? base(x) : [];
+  if (x.flag('q_jelly_start') && !x.flag('q_jelly_done') && x.count('jelly') >= 3) return base(x);
+  if (x.flag(RC.start)) return [...jelly, ...S('コック', '千年前の泉の里…今のこの町の場所にあった里の料理か。', 'どんな味だったんだろうなあ。')];
   return [
+    ...jelly,
     ...S('コック', 'なあ、旅の人。\nこの町の星祭りの料理は、ずっと昔から伝わっているんだ。', '…でも、一番最初の味は、だれも知らない。'),
     ...S('コック', '昔の料理が知りたいんだよ。\nこの町ができる前…この場所にあったっていう「泉の里」の料理をさ。'),
     ['choice', '千年前の料理を聞いてくる？', ['聞いてくる', 'ごめんね'], [

@@ -1,6 +1,7 @@
 // 第142回 Q: サブクエストの その場で 遊ぶ 場面を 画面に 出す（world/qv-scenes.js の snap の qs）
 //   ・物（o）… なめらかに うごかして、2D・2.5D の どちらにも 出す。だれかの 頭の 上の 物（on）は その 人の 今の 所に
 //   ・上の 帯（h）… { t 題, s いつもの 文, l 短い 文, g 目もり 0〜1, c 目もりの 色, n 右の 数, b [目もりの よい 所 はじめ, おわり] }
+//   ・とおれない マス（b）・カメラが すこし 向く 所（c）
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
 import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
@@ -13,6 +14,7 @@ const CSS = `
 .qs-hud .qb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0.3em; transition: width 0.12s linear; }
 .qs-hud .qb b { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.28); }
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
+.qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
 body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
 `;
@@ -53,6 +55,8 @@ export function noteQs(f, qs) {
   v.lines = qs.l || [];
   v.pops = f.game.battle ? [] : qs.p || [];
   v.hide = qs.n ? new Set(qs.n) : null;
+  v.block = qs.b ? new Set(qs.b.map(([x, y]) => `${x},${y}`)) : null;
+  v.look = qs.c || null;
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);
   if (f.game.battle) for (const e of (v.popEls ||= []).splice(0)) e.remove();
@@ -75,6 +79,8 @@ export function clearQs(f) {
   v.id = null;
   v.lines = [];
   v.hide = null;
+  v.block = null;
+  v.look = null;
   v.pops = [];
   v.h = null;
   v.box?.remove();
@@ -105,6 +111,15 @@ function drawHud(f, v) {
 }
 // 遊んで いる 間 かくす マップの 人（field.js の npcVisible）
 export const qsHides = (f, id) => !!f.qs?.hide?.has(id);
+// その 間 とおれない マス（落ちた つらら。field.js の solidAt・stuckTiles）
+export const qsBlocks = (f, tx, ty) => !!f.qs?.block?.has(`${tx},${ty}`);
+// カメラ: 自分と 相手の 間を 見る（自分が 画面の はしに 行かない くらい まで。field.js の targetCam・render/field3d.js）
+export function qsLook(f) {
+  const c = f.qs?.id && f.qs.look, me = f.me;
+  if (!c || !me) return null;
+  const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
+  return { x: me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
+}
 // field.js の update から
 export function updateQs(f, dt) {
   const v = f.qs;
@@ -163,7 +178,7 @@ export function drawQsPops(f, toScreen) {
   list.forEach(([x, y, text], i) => {
     if (!els[i]) { css(); els[i] = el('div', { class: 'qs-pop' }); document.getElementById('ui').append(els[i]); }
     const e = els[i];
-    if (e.textContent !== text) e.textContent = text;
+    if (e.textContent !== text) { e.textContent = text; e.classList.toggle('big', text === '？'); }
     const p = toScreen(x, y);
     e.hidden = !p;
     if (p) { e.style.left = `${Math.round(p.x)}px`; e.style.top = `${Math.round(p.y)}px`; }

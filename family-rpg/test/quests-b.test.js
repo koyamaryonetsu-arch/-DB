@@ -2,8 +2,9 @@
 //   ロボットが 人の 速さで 本当に 遊んで、最後まで 行けるか（1人・家族 2人／4人）・失敗しても やり直せるか・とちゅうで 抜けても こわれないか
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MAPS } from '../public/js/shared/maps/index.js';
-import { b1Deal, B1_ROOMS, B2_STUMP, B3_NEST, B3_HEAT, B4_GHOST, B5_PRIZE, b5X, B6_GEMS, B6_ICE, walkPath, b3Hot } from '../public/js/shared/world/qv-scenes-a.js';
+import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
+import { b1Deal, B1_ROOMS, B2_STUMP, B3_NEST, B3_HEAT, B4_GHOST, B4_ROUND, B5_PRIZE, b5X, B6_GEMS, B6_ICE, B6_GOAL, walkPath, b3Hot } from '../public/js/shared/world/qv-scenes-a.js';
+import { SCENES, sceneSnap } from '../public/js/shared/world/qv-scenes.js';
 import { itemCount } from '../public/js/shared/stats.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { setup, take, scene, isDone, family, step, quiet, goTo, press, answers, pathTo, stride, place } from './qb-helpers.js';
@@ -17,6 +18,7 @@ async function start(world, bots, b, id) {
   await step(world, bots, 4);
 }
 
+const b1Said = (g, i) => `${g.st.say[i].v}${B1_ROOMS[g.st.say[i].r].unit}`;
 test('b1 しゃべる宝箱: 言う事を 部屋で たしかめて 本物を 開ける・まちがえると かまれて 入れかわる・本物は いつも 1つ', async () => {
   const rng = makeRng(5);
   for (let i = 0; i < 300; i++) {
@@ -32,14 +34,22 @@ test('b1 しゃべる宝箱: 言う事を 部屋で たしかめて 本物を �
   const g = scene(world, c, 'b1');
   const wrong = [0, 1, 2].find((i) => i !== g.st.real), boxX = [20, 23, 26];
   await goTo(world, [bot], bot, boxX[wrong], 15);
+  const told = b1Said(g, wrong);
+  answers(bot, [['開ける？', 1]]);
+  await press(world, [bot], bot, 'up'); await quiet(world, [bot]);
+  assert.equal(sceneSnap(world, bot.s).h?.s.includes(told), true, '聞いた 話が 上の 帯に のこる');
+  answers(bot, []);
   await press(world, [bot], bot, 'up');
   await quiet(world, [bot]);
   assert.ok(!isDone(c, 'b1') && g.st.tries === 1, 'かまれて やり直し');
+  await step(world, [bot], 2);
+  assert.ok(!sceneSnap(world, bot.s).h, '入れかわったら 聞き直し');
   await goTo(world, [bot], bot, boxX[g.st.real], 15);
   await press(world, [bot], bot, 'up');
   await quiet(world, [bot]);
   assert.ok(isDone(c, 'b1') && itemCount(c, 'qv_job_seed') === 1);
   assert.equal(scene(world, c, 'b1'), null, '場面は 消える');
+  assert.ok(bot.s.invuln > 1500, 'おわった すぐ あとは 魔物に さわられない');
 });
 
 // 低い 声から 順に 並べる（音の 高さ pitch を 聞いて）
@@ -145,17 +155,18 @@ test('b3 竜の卵: 1人で 3つ 運べる（人の 速さ）・ほうってお�
   assert.deepEqual(g.st.e.map((e) => e.done), [true, false, false]);
   assert.ok(await carryEgg(world, [bot], bot, g, 1) && await carryEgg(world, [bot], bot, g, 2));
   await step(world, [bot], 3); await quiet(world, [bot]);
+  assert.ok(!bot.msgs.some((m) => m.t === 'hurt'), '運ぶ 間は 溶岩で HPが へらない');
   assert.ok(isDone(c, 'b3') && (c.eggs?.length || c.eggBox?.length || JSON.stringify(c).includes('lava')), '卵を もらった');
 });
 
 // だるまさんがころんだ: 数えて いる 間だけ 近づく
-async function daruma(world, bots, players, g, max = 9000) {
+async function daruma(world, bots, players, g, { speed = 4.6, stop = 5, max = 9000 } = {}) {
   for (let n = 0; n < max && !g.over; n++) {
     const st = g.st, gh = B4_GHOST[st.win % 3];
     if (st.ph === 'count') for (const b of players) {
       if (b.s.busy) continue;
       if (b.goal !== st.win || !b.path?.length || near(b.s, b.path[0]) > 1.6) { b.path = pathTo(world, b.s, Math.floor(gh.x), Math.floor(gh.y)) || []; b.goal = st.win; }
-      if (st.n < 5) stride(world, b, b.path, 4.6); // 「が」の 前に 止まる
+      if (st.n < stop) stride(world, b, b.path, speed); // 「が」の 前に 止まる
     }
     await step(world, bots);
   }
@@ -220,32 +231,40 @@ test('b5 つぼの 目くらまし: 勝つたびに 宝が ふえる・やめる
   }
 });
 
-// 競争: いちばん 近い かけらへ 走る（つららは 近くに モグラが いる 時に 落とす）
-async function race(world, bots, players, g, { ice = false, idle = false, speed = 5 } = {}) {
-  for (let n = 0; n < 4000 && !g.over; n++) {
-    if (g.st.ph === 'go' && !idle) for (const [bi, b] of players.entries()) {
+// 競争: かけらへ 走って、そばで ほる。落ちた つららは とおらない。
+//   how … 'win' 自分の かけらだけ・'help' とじこめられた モグラを 助ける・'lose' 見て いるだけ・'drop' 自分で つららを 落として とじこめて、助けない
+async function race(world, bots, players, g, how, speed = 5) {
+  const st = g.st, m = st.m, log = { trap: 0, lumps: 0 };
+  for (let n = 0; n < 6000 && !g.over; n++) {
+    if (st.ph === 'go' && how !== 'lose') for (const [bi, b] of players.entries()) {
       if (b.s.busy) continue;
-      if (ice && bi === 0) {
-        const m = g.st.m;
-        const i = B6_ICE.findIndex((p, k) => !g.st.ice[k] && near(b.s, p) < 1.6 && near(m, p) < 1.8);
-        if (i >= 0) { await press(world, bots, b, 'up'); continue; }
-        const q = B6_ICE.map((p, k) => ({ p, k })).filter((o) => !g.st.ice[o.k]);
-        const next = q.sort((a, z) => near(m, a.p) - near(m, z.p))[0];
-        if (next && near(b.s, next.p) > 1.2 && m.stun <= 0) { b.path = pathTo(world, b.s, Math.floor(next.p.x), Math.floor(next.p.y)); stride(world, b, b.path, speed); }
+      const wall = new Set((b6Block(g) || []).map((q) => q.join()));
+      const to = (p) => (walkPath(g, g.k, b.s, p, wall) || []);
+      if (how === 'help' && bi === 0 && m.trap >= 0) {
+        const q = B6_ICE[m.trap];
+        if (near(b.s, q) < 1.4) { await press(world, bots, b, 'up'); continue; }
+        const p = walkPath(g, g.k, b.s, q); // つららの 手前まで
+        if (p) { b.path = p.slice(0, -1); stride(world, b, b.path, speed); }
         continue;
       }
-      const left = B6_GEMS.map((p, i) => ({ p, i })).filter((o) => !g.st.gem[o.i]);
-      const paths = left.map((o) => pathTo(world, b.s, Math.floor(o.p.x), Math.floor(o.p.y))).filter(Boolean).sort((a, z) => a.length - z.length);
-      b.path = paths[Math.min(paths.length - 1, bi)] || [];
+      if (how === 'drop' && bi === 0 && !m.helped) {
+        const i = B6_ICE.findIndex((q, k) => q.r !== 'S' && !st.ice[k].lump && !st.ice[k].grow && !st.ice[k].fall && near(b.s, q) > 1.1 && near(b.s, q) < 1.7 && b.s.y > q.y && m.y < 15 && Math.abs(m.x - q.x) < 6);
+        if (i >= 0) { await press(world, bots, b, 'up'); log.lumps++; continue; }
+      }
+      const paths = st.gems.map((o) => ({ o, p: near(b.s, B6_GEMS[o.i]) < 0.6 ? [] : to(B6_GEMS[o.i]) })).filter((e) => e.p.length || near(b.s, B6_GEMS[e.o.i]) < 0.6).sort((a, z) => a.p.length - z.p.length);
+      b.path = paths[Math.min(paths.length - 1, bi % 2)]?.p || [];
       stride(world, b, b.path, speed);
     }
+    if (m.trap >= 0) log.trap++;
     await step(world, bots);
   }
-  return g.over;
+  return log;
 }
-test('b6 モグラと 競争: 3とおりの 終わり方（勝つ・つららで 助ける・先を こされる）の どれでも ごほうび・家族 4人', async () => {
-  for (const [how, opt, fam] of [['win', {}, []], ['lose', { idle: true }, []], ['share', { ice: true }, ['ママ', 'パパ', 'ばあば']]]) {
-    const { world, bot, c } = await setup(160 + how.length + fam.length);
+const b6Block = (g) => SCENES.b6.block(g);
+test('b6 モグラと 競争: 勝つ・助ける・先を こされる の どれでも ごほうび・1〜2分・とちゅうで かならず つららが 道を ふさぐ・家族 4人', async () => {
+  const times = [];
+  for (const [how, seed, fam, speed] of [['win', 160, [], 4.6], ['win', 161, [], 6], ['lose', 162, []], ['help', 163, [], 4.6], ['help', 164, ['ママ', 'パパ', 'ばあば'], 4.6], ['drop', 165, [], 5]]) {
+    const { world, bot, c } = await setup(seed);
     take(c, 'b6');
     await place(bot, 'ice_cave1', 6, 26);
     const mates = fam.length ? await family(world, bot, fam) : [];
@@ -253,14 +272,51 @@ test('b6 モグラと 競争: 3とおりの 終わり方（勝つ・つららで
     await start(world, bots, bot, 'b6');
     const g = scene(world, c, 'b6');
     assert.equal(g.st.ph, 'ready');
-    assert.ok(await race(world, bots, how === 'share' ? [bot] : bots, g, opt), how);
-    if (how === 'win') assert.ok(g.st.me >= 3, `こちら${g.st.me} モグラ${g.st.mole}`);
-    if (how === 'lose') assert.ok(g.st.mole >= 3);
-    if (how === 'share') assert.ok(g.st.m.hits >= 1, 'つららが 当たる');
+    const log = await race(world, bots, bots, g, how, speed);
+    assert.ok(g.over, how);
+    times.push(`${how}${fam.length ? '4人' : ''} ${speed || ''}: ${Math.round(g.st.t / 1000)}びょう ${g.st.me}-${g.st.mole} とじこめ${(log.trap / 20).toFixed(1)}`);
+    if (how === 'win') assert.ok(g.st.me >= B6_GOAL, times.at(-1));
+    if (how === 'lose') assert.ok(g.st.mole >= B6_GOAL);
+    assert.ok(log.trap > 0, `${times.at(-1)}: つららの 向こうに とじこめられる`);
+    if (how === 'help') assert.ok(g.st.m.helped, '助けた');
+    assert.equal(g.st.goal, B6_GOAL + fam.length);
+    assert.ok(g.st.t >= 40000 && g.st.t <= 130000, times.at(-1));
     await quiet(world, bots);
     for (const b of bots) assert.ok(world.data.characters[b.char.id].vehicles.includes('qv_drill_sled'), how);
     assert.ok(isDone(c, 'b6'));
+    assert.ok(bot.s.invuln > 1500, 'おわった すぐ あとは さわられない');
   }
+  console.log(times.join(' / '));
+});
+
+test('b4 の 長さ: 走っても 1回目の「ころんだ」までは さわれない・3回で 早い／おそい／止まる フリ・ぜんぶで 1〜2分', async () => {
+  const kinds = new Set(), times = [];
+  for (const [seed, speed, stop] of [[180, 4.6, 5], [181, 6.2, 5], [182, 4.6, 4], [183, 6.2, 3]]) {
+    const { world, bot, c } = await setup(seed);
+    take(c, 'b4');
+    await place(bot, 'tower_1f', 11, 19);
+    await start(world, [bot], bot, 'b4');
+    const g = scene(world, c, 'b4');
+    // 1回目の 数えの 間 走りつづけても とどかない
+    for (let r = 0; r < 3; r++) {
+      for (let i = 0; i < 400 && !(g.st.ph === 'count' && g.st.win === r); i++) await step(world, [bot]);
+      bot.path = pathTo(world, bot.s, Math.floor(B4_GHOST[r].x), Math.floor(B4_GHOST[r].y));
+      while (g.st.ph === 'count') { stride(world, bot, bot.path, 6.2); await step(world, [bot]); }
+      assert.equal(g.st.ph, 'look', `${r + 1}回戦: はじめの「ころんだ」の 前には さわれない`);
+      assert.equal(g.st.win, r);
+      if (r === 2) break;
+      const w = g.st.win;
+      for (let n = 0; n < 4000 && g.st.win === w; n++) {
+        if (g.st.ph === 'count') { kinds.add(g.st.kind); if (g.st.n < stop) { if (!bot.path.length || near(bot.s, bot.path[0]) > 1.6) bot.path = pathTo(world, bot.s, Math.floor(B4_GHOST[w].x), Math.floor(B4_GHOST[w].y)) || []; stride(world, bot, bot.path, speed); } }
+        await step(world, [bot]);
+      }
+    }
+    assert.ok(await daruma(world, [bot], [bot], g, { speed, stop }));
+    times.push(Math.round(g.t / 1000));
+  }
+  console.log('b4', times.join('・'), 'びょう', [...kinds].join());
+  for (const t of times) assert.ok(t >= 40 && t <= 130, `${t}びょう`);
+  for (const [i, R] of B4_ROUND.entries()) for (const [x, y] of [...R.line, ...(R.mid?.at || [])]) assert.ok(!isBlocked(MAPS.tower_1f, x, y, () => true), `${i} ${x},${y}`);
 });
 
 test('とちゅうで 切れる・抜ける・別の町へ 行く・リーダーが いなくなる: 場面が こわれない・うごける・また できる', async () => {

@@ -117,6 +117,8 @@ test('b9 消えた湯おけ: 証拠 3つ → 食い違いを つきつける（�
   assert.equal(c.quests.qb9b, 7);
   await start(world, [bot], bot, 'b9');
   const g = scene(world, c, 'b9');
+  await step(world, [bot], 2);
+  assert.equal(sceneSnap(world, bot.s).p.filter((p) => p[2] === '？').length, 3, '3人の 頭の 上に「？」');
   assert.ok(g.st.on);
   const WHO = [{ x: 97.5, y: 82.5 }, { x: 96.5, y: 84.5 }, { x: 102.5, y: 84.5 }], CLUE = [0, 2, 1];
   // まちがえる（ちがう 話・ちがう 証拠）
@@ -199,6 +201,8 @@ test('b11 暴れトロッコ: 1人・家族 2人で 3台 とも 止められる�
     const bots = [bot, ...(fam ? await family(world, bot, ['ママ']) : [])];
     await start(world, bots, bot, 'b11');
     const g = scene(world, c, 'b11');
+    await step(world, bots, 2);
+    assert.match(sceneSnap(world, bot.s).h.s, /わらの山 [→↘↓↙←↖↑↗]/, 'わらの山の 向き');
     assert.equal(g.st.ph, 'go');
     assert.ok(await carts(world, bots, bots, g), `止めた ${g.st.n}`);
     assert.ok(g.t < 240000, `${Math.round(g.t / 1000)}びょう`);

@@ -65,7 +65,7 @@ const WORK3_NPCS = [
   ['fq_feast_host', '花嫁のライラ', 'fq_bride', 'fq_feast_host', 'south', 31, 33, { show: SHOWN }],
   ['fq_feast_v1', '花婿のおじいさん', 'desert_elder', 'fq_feast_v1', 'south', 37, 41, { show: SHOWN }],
   ['fq_feast_v2', '花嫁の弟ラミ', 'desert_kid', 'fq_feast_v2', 'south', 24, 40, { show: SHOWN }],
-  ['fq_feast_v3', 'キャラバンのお客', 'caravan', 'fq_feast_v3', 'south', 40, 46, { show: SHOWN }],
+  ['fq_feast_v3', 'キャラバンのお客', 'caravan', 'fq_feast_v3', 'south', 43, 46, { show: SHOWN }],
   // 20. 星読みの里: 見習いの ノンタ・ノンタの 師しょう（けいこづくえの そば。星読みの里は 人の 絵だけ なので 引き出しは 師しょうと 開ける）・シズ・旅の ペペ・ゴウタ
   ['fq_dora_host', '星読みの見習いノンタ', 'fq_nonta', 'fq_dora_host', 'hoshiyomi', 29, 24, { show: SHOWN }],
   ['fq_dora_teacher', 'ノンタの師匠', 'hoshi_old', 'fq_dora_teacher', 'hoshiyomi', 32, 24, { show: SHOWN }],

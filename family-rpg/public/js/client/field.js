@@ -1,6 +1,6 @@
 // フィールド（あるく・はなす・みる）
 import { drawFogSea2d } from './render/fog-sea.js';
-import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers } from '../shared/maps/index.js';
+import { MAPS, isBlocked, effectiveTile, condOk, tileAt, onWater, slidesAt, bodyPoints, npcCovers, chokeAt } from '../shared/maps/index.js';
 import { T, TILE_INFO } from '../shared/tiles.js';
 import { PLACES } from '../shared/maps/overworld.js';
 import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
@@ -69,7 +69,7 @@ import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
-import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
+import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
@@ -421,10 +421,12 @@ export class Field {
     this.cam = this.targetCam();
   }
 
+  // カメラが 見る 所: だいほんの ['look', x, y] の 間は その 場所・遊びの 場面では 相手の ほうへ すこし
+  viewAt() { return this.lookAt || qsLook(this) || this.me; }
+
   targetCam() {
     const mw = this.map.w * TS, mh = this.map.h * TS;
-    // だいほんの ['look', x, y] の 間は その 場所を 見る
-    const at = this.lookAt || this.me;
+    const at = this.viewAt();
     let cx = at.x * TS - this.vw / 2;
     let cy = (at.y - 0.5) * TS - this.vh / 2;
     // 第93回 A班: map.camPadR … 右の はしで カメラを その マス数 だけ 外へ 出せる（地下の川の 岸。主人公が 右の ボタンの 下に かくれない）
@@ -477,7 +479,7 @@ export class Field {
   // ───────────── あたり判定 ─────────────
   // pass: この 人たちは とおれる（いま 体が 重なっている 人から はなれる とき）
   solidAt(tx, ty, forNpc = null, pass = null) {
-    if (isBlocked(this.map, tx, ty, (f) => this.gateFlag(f))) return true;
+    if (isBlocked(this.map, tx, ty, (f) => this.gateFlag(f)) || qsBlocks(this, tx, ty)) return true;
     const key = ty * this.map.w + tx;
     const ch = this.map.chestAt.get(key);
     if (ch && condOk(ch.show, (f) => this.hasFlag(f)) && !this.chestGone(ch)) return true;
@@ -513,7 +515,7 @@ export class Field {
     if (!me || !this.map) return out;
     for (const [px, py] of bodyPoints(me.x, me.y)) {
       const tx = Math.floor(px), ty = Math.floor(py);
-      if (isBlocked(this.map, tx, ty, (f) => this.gateFlag(f))) out.add(ty * this.map.w + tx);
+      if (isBlocked(this.map, tx, ty, (f) => this.gateFlag(f)) || qsBlocks(this, tx, ty)) out.add(ty * this.map.w + tx);
     }
     return out;
   }
@@ -884,7 +886,7 @@ export class Field {
         if (Math.abs(tx + 0.5 - s.hx) > n.wander || Math.abs(ty + 0.5 - s.hy) > n.wander) { s.moving = false; continue; }
         // 自分の 体が かかっている マスには 入らない
         const onMe = bodyPoints(this.me.x, this.me.y).some(([px, py]) => Math.floor(px) === tx && Math.floor(py) === ty);
-        if (isBlocked(this.map, tx, ty, () => true) || onMe || this.map.chestAt.has(ty * this.map.w + tx)) { s.moving = false; continue; }
+        if (isBlocked(this.map, tx, ty, () => true) || onMe || chokeAt(this.map, tx, ty) || this.map.chestAt.has(ty * this.map.w + tx)) { s.moving = false; continue; }
         s.dir = d;
         s.goal = { x: tx + 0.5, y: ty + 0.5 };
         s.moving = true;

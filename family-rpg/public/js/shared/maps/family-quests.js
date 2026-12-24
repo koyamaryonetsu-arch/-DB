@@ -297,21 +297,21 @@ const TW = PLACES.town;
 // [id, 名前, 絵, だいほん, マップ, 町の 中の x, y, opts]
 const TOWN_NPCS = [
   // 1. サファラ: 劇場の 前の よびこみ・ならんでいる お客さん（直した あと）
-  ['fq_th_crier', '劇場の呼びこみ', 'merchant', 'fq_th_crier', 'south', SAF, 9, 38, { show: SHOWN, fixed: true }],
+  ['fq_th_crier', '劇場の呼びこみ', 'merchant', 'fq_th_crier', 'south', SAF, 3, 38, { show: SHOWN, fixed: true }],
   ['fq_th_line1', '劇場に並ぶ人', 'woman', 'fq_th_line', 'south', SAF, 1, 38, { show: opened(FQ.acDone), fixed: true }],
   ['fq_th_line2', '劇場に並ぶ人', 'boy', 'fq_th_line', 'south', SAF, 2, 38, { show: opened(FQ.acDone), fixed: true }],
   // 2. ユノハ: 町の 人の 声（4人）
-  ['fq_shop_v1', '旅人のケン', 'merchant', 'fq_shop_voice1', 'north', YUN, 13, 19, { show: SHOWN, wander: 1 }],
+  ['fq_shop_v1', '旅人のケン', 'merchant', 'fq_shop_voice1', 'north', YUN, 10, 19, { show: SHOWN }],
   ['fq_shop_v2', '湯上がりのおばさん', 'woman', 'fq_shop_voice2', 'north', YUN, 10, 11, { show: SHOWN }],
   ['fq_shop_v3', 'ユノハの男の子', 'boy', 'fq_shop_voice3', 'north', YUN, 18, 9, { show: SHOWN, wander: 1 }],
-  ['fq_shop_v4', '行商のおじさん', 'oldman', 'fq_shop_voice4', 'north', YUN, 21, 19, { show: SHOWN }],
+  ['fq_shop_v4', '行商のおじさん', 'oldman', 'fq_shop_voice4', 'north', YUN, 23, 19, { show: SHOWN }],
   // 3. カナトコ: 大会の 係・しんさいん・ミルク売り・うわさの 町の 人・雪の 下の きのこ・岩しおを かかえた モグラ
   ['fq_cook_host', '料理大会の係', 'fq_cook_host', 'fq_cook_host', 'north', KAN, 17, 14, { show: SHOWN }],
   ['fq_cook_judge', 'しんさいんのガンテおばば', 'fq_judge', 'fq_cook_judge', 'north', KAN, 21, 14, { show: SHOWN }],
   ['fq_cook_milk', '牧場のおばさん', 'woman', 'fq_cook_milk', 'north', KAN, 12, 17, { show: SHOWN }],
   ['fq_cook_rumor1', '鉱山の見習い', 'boy', 'fq_cook_rumor1', 'north', KAN, 9, 11, { show: SHOWN, wander: 1 }],
-  ['fq_cook_rumor2', '宿屋のおかみ', 'woman', 'fq_cook_rumor2', 'north', KAN, 5, 23, { show: SHOWN }],
-  ['fq_cook_rumor3', 'ガンテおばばのまご', 'girl', 'fq_cook_rumor3', 'north', KAN, 26, 23, { show: SHOWN, wander: 1 }],
+  ['fq_cook_rumor2', '宿屋のおかみ', 'woman', 'fq_cook_rumor2', 'north', KAN, 1, 23, { show: SHOWN }],
+  ['fq_cook_rumor3', 'ガンテおばばのまご', 'girl', 'fq_cook_rumor3', 'north', KAN, 32, 23, { show: SHOWN, wander: 1 }],
   ['fq_cook_mush', '雪の下のきのこ', 'mon:fq_mushroom', 'fq_cook_mush', 'north', KAN, 3, -1, { show: opened(FQ.cookStart), solid: false, fixed: true }],
   ['fq_cook_mole', 'ほりほりモグラ', 'mon:mole_miner', 'fq_cook_mole', 'north', KAN, 12, 32, { show: { all: [FQ_OPEN, FQ.cookStart], not: [FQ.cookMole] }, fixed: true }],
   // 4. ルミナ: 教会の シスター・かねの 台・羽・どろ・話を 聞く 4人・北西の 木の カラス

@@ -16,6 +16,7 @@ import {
 } from '../maps/c8c-flags.js';
 import { C8C_POS, deviceKind, linkedBy } from '../maps/c8c-fort.js';
 import { C8C_FIELD_POS } from '../maps/c8c-field.js';
+import { CT } from '../maps/ch6-side.js';
 import { MAPS } from '../maps/index.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
 import { MONSTERS } from './monsters.js';
@@ -762,7 +763,8 @@ export function applyCh8c(SCRIPTS, STORY_SCRIPTS) {
   // 今の ほしみの丘の トキネ: 第2幕クリアの あとは まず 第3幕の はじまり
   wrap(SCRIPTS, 'c6_tokine', (x, base) => {
     if (x.flag(C8B.hades) && !x.flag(C8C.sky)) return tokineCh8c();
-    if (x.flag(C8C.sky) && !x.flag(ARRIVE8C)) return S('トキネ', 'ルミナの町の東の門の外で、砂時計を使ってみてね。', '泉の里、大丈夫かしら…。');
+    // 「トキネの砂時計のかざり」を まだ 受けていなければ、つづけて たのむ（頭の上の「！」の とおりに）
+    if (x.flag(C8C.sky) && !x.flag(ARRIVE8C)) return [...S('トキネ', 'ルミナの町の東の門の外で、砂時計を使ってみてね。', '泉の里、大丈夫かしら…。'), ...(x.flag('c6_orn_start') ? [] : base(x))];
     return base(x);
   });
   // 千年前の 泉の里の ミナモ・ちびアステル（第3幕の あいだ・あとの ことば。リオンは 第6章の 剣の けいこの まま）
@@ -771,6 +773,8 @@ export function applyCh8c(SCRIPTS, STORY_SCRIPTS) {
     return base(x);
   });
   wrap(SCRIPTS, 'c6_chibi', (x, base) => {
+    // 「ちびアステルのたからもの」を わたし終えるまでは、その たのみごとを 先に（物語を 進めても 受けられる・わたせる）
+    if (!x.flag(CT.given)) return base(x);
     if (x.flag(C8C.bowser)) return [...S('ちびアステル', 'キュイ！キュイ！'), ...N('（ミナモのまわりを、うれしそうに、とびまわっている…）')];
     if (x.flag(C8C.spring)) return [...S('ちびアステル', 'キュイ…。'), ...N('（空を見上げて、しょんぼりしている…）')];
     return base(x);

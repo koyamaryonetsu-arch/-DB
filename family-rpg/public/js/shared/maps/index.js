@@ -542,6 +542,16 @@ export function npcCovers(n, cx, cy, tx, ty) {
   return Math.floor(cx) === tx && Math.floor(cy) === ty;
 }
 
+// (x, y) に 人が 立つと 道が ふさがるか（幅 1マスの 道・曲がりかど・戸口）。歩きまわる 人は ここへ 入らない（client/field.js の updateNpcs）
+//   まわりの 歩ける 4マスが、ななめの マスを とおって つながって いなければ、ふさがる
+const RING = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+export function chokeAt(map, x, y, hasFlag = () => true) {
+  const f = RING.map(([a, b]) => !isBlocked(map, x + a, y + b, hasFlag));
+  let open = 0, joined = 0;
+  for (let i = 0; i < 8; i += 2) { if (f[i]) open++; if (f[i] && f[i + 1] && f[(i + 2) % 8]) joined++; }
+  return open - joined >= 2;
+}
+
 // (x, y) に 立てるか: 体が かべ・人・宝箱に かからず、ワープの 上でも ない（人は 家の いちで みる）
 export function canStand(map, x, y, hasFlag) {
   for (const [px, py] of bodyPoints(x, y)) {

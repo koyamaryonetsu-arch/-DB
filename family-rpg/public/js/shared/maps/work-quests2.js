@@ -63,7 +63,7 @@ const WORK2_NPCS = [
   ['fq_wx_v3', '言い伝えのおばあさん', 'hoshi_old', 'fq_wx_v3', 'hoshiyomi', 3, 19, { show: SHOWN }],
   // 13. ホシフル村: 3人の 子ども・研究の 物（見えない。ぶつかると 調べられる）
   ['fq_study_k1', '村の子どものハルト', 'boy', 'fq_study_k1', 'overworld', 16, 102, { show: SHOWN }],
-  ['fq_study_k2', '村の子どものミオ', 'girl', 'fq_study_k2', 'overworld', 38, 98, { show: SHOWN }],
+  ['fq_study_k2', '村の子どものミオ', 'girl', 'fq_study_k2', 'overworld', 35, 97, { show: SHOWN }],
   ['fq_study_k3', '村の子どものゲン', 'boy', 'fq_study_k3', 'overworld', 25, 102, { show: SHOWN }],
   ['fq_study_o1', '木の根元', 'none', 'fq_study_o1', 'overworld', STUDY_SPOTS[0].x, STUDY_SPOTS[0].y, { show: SHOWN, fixed: true, solid: false }],
   ['fq_study_o2', '家のかべのアサガオ', 'none', 'fq_study_o2', 'overworld', STUDY_SPOTS[1].x, STUDY_SPOTS[1].y, { show: SHOWN, fixed: true, solid: false }],
