@@ -44,7 +44,7 @@ import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
-import { mount15, speed15, stepC15d, hop15 } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
+import { mount15, speed15, stepC15d, hop15, coarseBuddy } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
 // 第89回: とちゅうから 戦いに 入る きょり・自動追跡で 止まる きょり（サーバーと おなじ 数。shared/join-rule.js）
@@ -1906,6 +1906,7 @@ export class Field {
     if (fine) return fine;
     const f = Math.floor(this.time / 120) % vehicleFrames(id);
     const key = `${heroLookKey(look)}:${job}:${equipKey(eq, job)}`;
+    if (id.startsWith('c15_buddy')) { const c = coarseBuddy(id, key, dir || 'down', f % 2, npcSprite, (d, q) => playerSprite(look, job, d, q, eq)); if (c) return c; }
     return this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => vehicleCanvas(id, key + tag, riderOf, dir || 'down', f));
   }
 
