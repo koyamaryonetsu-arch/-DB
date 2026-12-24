@@ -204,6 +204,18 @@ const peekScene = () => [
 ];
 
 // ───── 3・4 入江 ─────
+// 並び（馬車・人・ゲストは 数えない）に、いちばん 高い 人より 20 いじょう レベルの 低い 仲間が いれば、その名前（いちばん 低い 人）。いなければ null
+export const WEAK_GAP15C = 20;
+export function weakMate15c(world, s) {
+  const p = world.parties.get(s?.partyId), humans = (p?.members || []).map((id) => world.sessions.get(id)?.char).filter(Boolean), sups = (p?.supports || []).map((e) => e.char).filter(Boolean);
+  const top = Math.max(0, ...[...humans, ...sups].map((c) => c.level || 0)), low = sups.filter((c) => top - (c.level || 0) >= WEAK_GAP15C).sort((a, b) => a.level - b.level)[0];
+  return low?.name || null;
+}
+// ひとこと だけ（止めない・1回だけ）。おりを 開けた あと ＝ まだ 並びを かえられる 時に 言う
+const weakHint = () => ['call', async (run) => {
+  const s = run.owner, name = s.char.flags?.[C15C_MARK.weak] ? null : weakMate15c(run.world, s);
+  if (name) await run.runSteps([...S(NO, `${name}は、まだこれからだな。\nこの先の相手は、手ごわいぞ。`, 'メニューの「仲間」から、\n休んでもらう手もある。任せるよ。'), ...mark(C15C_MARK.weak)]);
+}];
 const sneakEnd = () => [
   ...N('五匹目の足音が暗い道を走っていった。\n「ぴい」と一度だけ振り返って。'),
   ...D('doko', 'みんな、いた！　五匹、いた！\nドコ、ドン！　ドコ、ドン！'),
@@ -211,9 +223,11 @@ const sneakEnd = () => [
   ['sfx', 'c15_horn'],
   ...S(CREW.captain.name, 'なんだ、今の太鼓はーっ！？'),
   ...S(NO, '…ほらな。'),
+  weakHint(),
   ...mark(C15C.sneak), objStep(),
 ];
 const cageScene = (first) => [
+  weakHint(), // おりを 開けた 時に いなくて、あとから 入った 時
   ['bgm', null], ['fade', 'out'], ['teleport', COVE, 44, 29, 'right'], ['look', 46, 28], ['fade', 'in'],
   ...(first ? [...CREW_TALK.cage, ...S(NO, 'つかまったら、中からたたけ。\n外のおれたちも、おりをなぐる！')] : [...CREW_TALK.retryCage]),
   ...showMon(C15C_BATTLE.cage),

@@ -7,8 +7,12 @@ import { C15C, C15C_LINE, C15C_MAP, C15C_TABLE, C15C_BATTLE } from '../public/js
 import { C15C_FUN, C15C_SHOP_ADD } from '../public/js/shared/data/items-c15c.js';
 import { SHOPS, shopItems } from '../public/js/shared/data/shops.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
+import { weakMate15c } from '../public/js/shared/data/story-c15c.js';
+import { C15C_MARK } from '../public/js/shared/maps/c15c-names.js';
+import { addMonsterCompanion } from '../public/js/shared/world/party.js';
 import { retrySpot } from '../public/js/shared/world/boss-hints.js';
 
+const C15C_FRIEND = 'c15c_frog';
 const SIG = [1, 2, 3, 4, 5].map((n) => `c15c_sig${n}`), upto = (n) => [...C15C_LINE.slice(0, n), 'c15c_w9', ...SIG, 'c15c_j1', 'c15c_j5'];
 const player = async (seed, n) => { const world = fixedWorld(seed), P = await player15(world, 'ソラ', 'c15_act2', upto(n)); return { world, ...P }; };
 const settle = async (world, bot, n = 60) => { for (let i = 0; i < n; i++) { await step(world, [bot]); await quiet(world, [bot]); } };
@@ -55,5 +59,19 @@ for (const [id, t] of [['jungle', C15C_TABLE.jungle], ['fall', C15C_TABLE.fall],
   for (const f of ['sneak']) c.flags[C15C[f]] = true;
   assert.ok(retrySpot(C15C_BATTLE.cage, C15C_MAP.cove, world.hasFlagFn(bot.s)), 'おりに もう一度');
   c.flags[C15C.mid] = true; assert.ok(retrySpot(C15C_BATTLE.captain, C15C_MAP.cove, world.hasFlagFn(bot.s)), '船長に もう一度');
+}
+// からくりおりの 前の ひとこと: レベルの 低い 仲間が いる 時だけ・1回だけ・戦いは 止めない
+for (const [seed, lv, want] of [[15504, 1, 1], [15505, 'same', 0]]) {
+  const { world, bot, c } = await player(seed, 5); bot.s.repelUntil = world.now() + 1e9;
+  const r = addMonsterCompanion(world, bot.s, C15C_FRIEND, 1); assert.ok(r.joined);
+  const mate = c.companions.find((x) => x.key === r.key).char; if (lv === 'same') mate.level = c.level;
+  assert.equal(weakMate15c(world, bot.s), want ? mate.name : null);
+  let said = 0; const send = world.send.bind(world); world.send = (m, o) => { const j = JSON.stringify(o); if (o?.t === 'script' && j.includes('まだこれからだな')) said++; return send(m, o); };
+  c.flags[C15C.sneak] = true;
+  for (let k = 0; k < 2; k++) { // 2回めは「もう一度」
+    delete c.flags[C15C.mid]; await place(bot, C15C_MAP.cove, 37, 27, 'right');
+    for (let i = 0; i < 300 && !c.flags[C15C.mid]; i++) { if (i % 30 === 0 && !bot.s.busy) await stepOn(bot, 40 + (i / 30) % 2, 27); await step(world, [bot]); await quiet(world, [bot]); }
+    assert.ok(c.flags[C15C.mid], '止めずに 戦いへ すすむ'); assert.equal(said, want); assert.equal(!!c.flags[C15C_MARK.weak], !!want);
+  }
 }
 console.log('ok'); process.exit(0);
