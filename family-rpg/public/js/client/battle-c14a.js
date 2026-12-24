@@ -16,7 +16,7 @@ const SONG_COL = { march: ['#4a1410', '#ffd8a8'], lull: ['#141c4a', '#d0e0ff'], 
 const NOTE = ['#ff6ab0', '#ffb03a', '#5ad88a', '#4ab8ff'];
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
 
-function tag(x, tx, ty, text, base, [bg, fg]) {
+export function tag(x, tx, ty, text, base, [bg, fg]) {
   x.font = 'bold 7px sans-serif';
   const wd = Math.ceil(x.measureText(text).width) + 8;
   x.globalAlpha = base * 0.92;

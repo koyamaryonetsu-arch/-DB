@@ -10,6 +10,7 @@ import { powScaleFor } from './pow-scale.js';
 import { mirageAction, mirrorPlan } from './battle-ch4.js';
 // 第4章 Step 6 の 砂に もぐる 魔物（battle-ch4.js）
 import { burrowSurface, burrowPlan } from './battle-ch4.js';
+import { plateSafe } from './battle-c14b.js';
 // 第4章 Step 7 の 砂の底の神殿と モルガナ（battle-temple.js）
 import { templeAction, templeCond, templePlan, templeAdjust, veilBolt, waveIgnored, bouncesBack } from './battle-temple.js';
 import { labPlan, labIgnored } from './battle-lab.js';
@@ -256,6 +257,10 @@ function pickFoe(b, foes) {
 //   しくみの 計画（砂・大波・星の塔・章ごとの ボス など。decideAllyCore の はじめ）が そういう 技を かえした 時も、攻撃に かえる
 //   （身を 守る・しくみの 道具・しくみの 技〈そのほか の 技〉は そのまま。isSupportCmd）
 export function decideAlly(b, c) {
+  const cmd = decideAllyTac(b, c);
+  return b.c14b ? plateSafe(b, cmd) : cmd; // 第4部 第3章 第2幕: 大皿の 間は、どの 作戦でも なぐらない（battle-c14b.js）
+}
+function decideAllyTac(b, c) {
   const tac = tacticsOf(c, b);
   let cmd = decideAllyCore(b, c);
   // 呪文を はね返す 敵には、弱く する 呪文も となえない（攻撃に かえる。それも 呪文なら 武器で なぐる。第139回）

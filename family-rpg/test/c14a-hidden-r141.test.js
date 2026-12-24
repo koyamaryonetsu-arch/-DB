@@ -17,8 +17,8 @@ const { ITEMS } = await imp('shared/data/items.js');
 const { ABILITIES } = await imp('shared/data/abilities.js');
 const { ENCOUNTER_TABLES } = await imp('shared/data/encounters.js');
 const { TRACK_IDS } = await imp('client/audio.js');
-const re = /^(c14|m14|t14)/;
-const hit = (list) => [...new Set(list.filter((x) => re.test(String(x))))].length;
+const re = /^(c14|m14|t14)/, act2 = /^(c14b|t14b|m14_(bn|vn|bt|pt|cs|ck)_|m14[od]_)/; // 第2幕の 物（c14b）は 数えない（test/c14b-hidden-r146.test.js）
+const hit = (list) => [...new Set(list.filter((x) => re.test(String(x)) && !act2.test(String(x))))].length;
 const out = {};
 out.dex = hit(C.bestiaryOrder(MONSTERS));
 out.monsters = hit(Object.keys(MONSTERS));

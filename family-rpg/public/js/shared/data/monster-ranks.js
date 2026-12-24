@@ -335,11 +335,17 @@ export const MONSTER_RANKS = {
   c13d_wisp: 'F', // 出0＋仲1
   c13d_gargoyle: 'D', // 出0＋仲3
   c13d_knight: 'C', // 出1＋仲3
-  // 第4部 第3章（F2 E1 D1 C2 B0 A0 S0）
+  // 第4部 第3章（F6 E1 D2 C3 B0 A0 S0）
   c14a_plate: 'F', // 出0＋仲0
   c14a_mist: 'D', // 出0＋仲3
   c14a_sack: 'E', // 出1＋仲1
   c14a_mouse: 'F', // 出0＋仲0
   c14a_spoon: 'C', // 出1＋仲3
   c14a_barrel: 'C', // 出1＋仲3
+  c14b_bean: 'F', // 出0＋仲0
+  c14b_vine: 'F', // 出0＋仲1
+  c14b_beetle: 'F', // 出1＋仲0
+  c14b_teapot: 'D', // 出0＋仲3
+  c14b_cushion: 'F', // 出0＋仲1
+  c14b_clock: 'C', // 出1＋仲3
 };

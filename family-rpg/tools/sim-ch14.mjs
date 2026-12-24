@@ -13,17 +13,22 @@ const { CH9_IDS, LV9, CH9_KIT, MODES9, NEED9_HOOKS, STATS9_HOOKS, ch9Run, summar
 const { ORDER_FLAGS, ORDER_LABEL, ORDERS_OF } = await import('./sim-ch10.mjs');
 const { dualPlan } = await import('./sim-ch6.mjs');
 const { FIXED_ENCOUNTERS } = await import('../public/js/shared/data/encounters.js');
-const { C14A_BATTLE, C14A_LV } = await import('../public/js/shared/maps/c14a-flags.js');
+const { C14A_BATTLE, C14A_LV, C14A_LINE } = await import('../public/js/shared/maps/c14a-flags.js');
+const { C14B_BATTLE, C14B_LV } = await import('../public/js/shared/maps/c14b-flags.js');
+const { c14bState, body14b, covering, toolNow, guarded14b, breakTarget, knowTarget14b } = await import('../public/js/shared/battle-c14b.js');
 const { MONSTERS } = await import('../public/js/shared/data/monsters.js');
 const { c14aState, knowTarget, bodyOf, songNow, listenWarn, guardedNow } = await import('../public/js/shared/battle-c14a.js');
 
 // 決まった 戦いの id … rat 中ボス「大ネズミのガブロク」（Lv148）・piper ボス「笛吹きフエフキン」（Lv149）
-export const CH14_IDS = { rat: C14A_BATTLE.rat, piper: C14A_BATTLE.piper };
+//   第2幕 … goose 中ボス「金の卵の大ガチョウ」（Lv150）・giant ボス「ドン・ガリガン」（Lv151）
+export const CH14B_KEYS = ['goose', 'giant'];
+export const CH14_IDS = { rat: C14A_BATTLE.rat, piper: C14A_BATTLE.piper, goose: C14B_BATTLE.goose, giant: C14B_BATTLE.giant };
 export const CH14A_LV = { rat: C14A_LV.rat, piper: C14A_LV.piper };
-export const CH14_LV = { ...CH14A_LV };
+export const CH14B_LV = { goose: C14B_LV.goose, giant: C14B_LV.giant };
+export const CH14_LV = { ...CH14A_LV, ...CH14B_LV };
 export const CH14_KIT = {};
 for (const k of Object.keys(CH14_IDS)) CH14_KIT[k] = Object.fromEntries(Object.entries(S13.CH13_KIT.pocket).map(([job, kit]) => [job, [...kit]]));
-export const CH14_FLAGS = [...S13.CH13_FLAGS, 'c13_act1', 'c13_act2', 'c13_act3', 'c13_act4'];
+export const CH14_FLAGS = [...C14A_LINE, ...S13.CH13_FLAGS, 'c13_act1', 'c13_act2', 'c13_act3', 'c13_act4'];
 export const ch14Ready = (boss) => !!(CH14_IDS[boss] && FIXED_ENCOUNTERS[CH14_IDS[boss]]);
 export function registerCh14() {
   for (const [boss, id] of Object.entries(CH14_IDS)) {
@@ -44,6 +49,12 @@ export function ch14Run(boss, lv, mode, seed, opts = {}) {
 // 知って いる 人の 合体技: ガブロク … 子ネズミが いる 間は しない（いなければ 本体）／ フエフキン … 曲の 間は しない
 const act13 = MODES9.know.act;
 MODES9.know.act = (b, a, boss) => {
+  const sb = c14bState(b);
+  if (sb && !sb.won) {
+    if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
+    const t = knowTarget14b(b);
+    return t ? dualPlan(b, a, t.species, null) : false;
+  }
   const st = c14aState(b);
   if (st && !st.won) {
     if (NEED9_HOOKS.some((f) => f(b, a, () => true))) return false;
@@ -67,6 +78,27 @@ STATS9_HOOKS.push((b) => {
   if (st.kind === 'rat') return { rListen: st.listens, rCall: st.calls, rStop: st.stops, rPup: st.pups, rHp: left };
   return { fSong: st.songs, fKept: st.hits ? st.kept / st.hits : 0, fSlept: st.slept, fHeld: st.held, fBump: st.bumps, fHp14: left };
 });
+NEED9_HOOKS.push((b, a) => {
+  const st = c14bState(b);
+  if (!st || st.won) return false;
+  // 卵・ひなは 1人が 受けもつ（もう だれかが ねらって いれば、のこりの 人は ふだん どおり）
+  if (st.kind === 'goose') { const t = breakTarget(b); return !!t && !b.queue.some((q) => q.cmd?.target === t.id); }
+  const t = toolNow(b);
+  return covering(b) || (t === 'nabe' ? !guarded14b(b, a) : t === 'saji' ? st.who === a.id : t === 'mame' && b.aliveAllies().some((x) => x.hp / x.maxHp < 0.7));
+});
+STATS9_HOOKS.push((b) => {
+  const st = c14bState(b);
+  if (!st) return {};
+  const body = body14b(b), left = body ? Math.max(0, body.hp) / body.maxHp : 0;
+  if (st.kind === 'goose') return { gLaid: st.laid, gBroke: st.broke, gHatch: st.hatched, gNoise: st.noises, gKept: st.kept, gHp: left };
+  return { dTake: st.takes, dKept: st.hits ? st.kept / st.hits : 0, dCover: st.covers, dScold: st.scolds, dWait: st.waits, dHp: left };
+});
+export function c14bText(res) {
+  const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
+  if (res.some((r) => r.gLaid !== undefined)) return `  卵${avg('gLaid').toFixed(1)} わった${avg('gBroke').toFixed(1)} かえった${avg('gHatch').toFixed(1)} さわいだ${avg('gNoise').toFixed(1)} もらった${avg('gKept').toFixed(1)} のこり${(avg('gHp') * 100).toFixed(0)}%`;
+  if (res.some((r) => r.dTake !== undefined)) return `  手に取った${avg('dTake').toFixed(1)} 守った${(avg('dKept') * 100).toFixed(0)}% 大皿${avg('dCover').toFixed(1)} しかられた${avg('dScold').toFixed(1)} 待てた${avg('dWait').toFixed(1)} のこり${(avg('dHp') * 100).toFixed(0)}%`;
+  return '';
+}
 export function c14aText(res) {
   const avg = (k) => res.reduce((s, r) => s + (r[k] || 0), 0) / res.length;
   if (res.some((r) => r.rListen !== undefined)) return `  前ぶれ${avg('rListen').toFixed(1)} 呼んだ${avg('rCall').toFixed(1)} 止めた${avg('rStop').toFixed(1)} 子ネズミ${avg('rPup').toFixed(1)} のこり${(avg('rHp') * 100).toFixed(0)}%`;
@@ -92,7 +124,7 @@ if (process.argv[1]?.endsWith('sim-ch14.mjs')) {
     // 子の 仕事: node tools/sim-ch14.mjs one N boss party:mode → JSON 1行
     const [party, mode] = process.argv[5].split(':');
     const r = runBatch14(bosses[0], mode, party, N);
-    console.log(JSON.stringify({ boss: bosses[0], run: process.argv[5], rate: r.rate, sec: r.sec, text: c14aText(r.res) }));
+    console.log(JSON.stringify({ boss: bosses[0], run: process.argv[5], rate: r.rate, sec: r.sec, text: c14aText(r.res) || c14bText(r.res) }));
   } else if (cmd === 'dmgone') {
     const { dmgBatch } = await import('./sim-r110.mjs');
     console.log(JSON.stringify({ boss: bosses[0], ...dmgBatch(bosses[0], N) }));

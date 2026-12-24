@@ -12,6 +12,7 @@ const ROCK_RESIST = { fire: 0.5, ice: 0.7, wind: 0.6, blast: 1.5, poison: 0, sle
 const METAL_RESIST = { fire: 0, ice: 0, wind: 0, blast: 0, bolt: 0, light: 0, dark: 0, void: 0.5, sleep: 0, poison: 0, confuse: 0, blind: 0, silence: 0, paralyze: 0, debuff: 0 };
 
 import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
+import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { MONSTERS_CH2 } from './monsters-ch2.js';
 import { MONSTERS_TM } from './monsters-tm.js';
 import { NIGHT_MONSTERS } from './night.js';
@@ -81,6 +82,7 @@ import { MONSTERS_C13C, addC13cHidden } from './monsters-c13c.js';
 import { MONSTERS_C13D, addC13dHidden } from './monsters-c13d.js';
 // 第4部 第3章 第1幕「霧の向こう」（B班。monsters-c14a.js）
 import { MONSTERS_C14A, addC14aHidden } from './monsters-c14a.js';
+import { MONSTERS_C14B, addC14bHidden } from './monsters-c14b.js'; // 第2幕「五つめの国」
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
 // 職業クエスト 2.0: クエストだけの ボス 6体（数えない 形。jq-monsters.js）
@@ -409,7 +411,10 @@ Object.assign(MONSTERS, MONSTERS_C13D);
 addC13dHidden(MONSTERS);
 // 第4部 第3章 第1幕「霧の向こう」の 魔物・ガブロク・フエフキン（monsters-c14a.js。ガブロクが 呼ぶ 子ネズミは 数えない 形）
 Object.assign(MONSTERS, MONSTERS_C14A);
+// 第2幕「五つめの国」（金の卵・金のひなは 数えない 形）
+Object.assign(MONSTERS, MONSTERS_C14B);
 addC14aHidden(MONSTERS);
+addC14bHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
 addQvHidden(MONSTERS);
 // 職業クエスト 2.0: クエストだけの ボス（数えない 形。jq-monsters.js）
@@ -440,3 +445,4 @@ applyWater(MONSTERS);
 // 第110回 T班: 第3部の ボス 25戦の 数字を かさねる（新しい 物さし。boss-r110.js）
 applyBossR110Monsters(MONSTERS);
 hideC14a(MONSTERS, MONSTERS_C14A);
+hideC14b(MONSTERS, MONSTERS_C14B);
