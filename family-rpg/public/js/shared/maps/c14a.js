@@ -225,7 +225,7 @@ function buildStore(n) {
     trig(m, 'c14a_rat_event', P.scene, { all: [C14A.child], not: [C14A.rat] });
   }
   if (n === 3) {
-    m.nightGlow = [[13, 1], [14, 1], [6, 1], [21, 1]].map(([x, y]) => ({ x, y, r: 1.3, col: [190, 214, 255] })); // 月明かり（場面 5 は 夜）
+    m.nightGlow = [[13, 1], [14, 1], [6, 1], [21, 1]].map(([x, y]) => ({ x, y, r: 0.95, col: [190, 214, 255] })); // 月明かり（場面 5 は 夜）
     m.npcs.push(npc('c14a_piper_npc', C14A_PIPER_FULL, [P.boss.x + 0.5, P.boss.y], C14A_ART.piper, 'c14a_piper_event', { big: true, show: { all: [C14A.rat], not: [C14A.piper] } }));
     trig(m, 'c14a_piper_event', P.scene, { all: [C14A.rat], not: [C14A.piper] });
   }

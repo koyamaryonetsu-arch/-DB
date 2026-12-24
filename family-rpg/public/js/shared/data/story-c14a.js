@@ -388,7 +388,7 @@ function ratScene(first) {
 
 // ───── 5 笛ふき（屋根うら）─────
 // 笛に ついて いく 食べ物（かぼちゃ 3つ・いも 7つ）。ころがって 出て きて、笛ふきの うしろで 列に なる
-const ROLL = ['pumpkin', 'pumpkin', 'pumpkin', ...Array(7).fill('potato')].map((k, i) => ({ id: `rl${i}`, k, to: [8.6 + i * 1.05 + (i > 2 ? 0.2 : 0), 5.4 + (i % 2) * 0.25] }));
+const ROLL = ['pumpkin', 'pumpkin', 'pumpkin', ...Array(7).fill('potato')].map((k, i) => ({ id: `rl${i}`, k, to: [9.3 + i * 0.95 + (i > 2 ? 0.2 : 0), 5.4 + (i % 2) * 0.25] }));
 const rollAt = (list = ROLL) => list.map((r) => ['actor', r.id, { sprite: `c14ax_${r.k}_roll`, x: r.to[0], y: r.to[1], dir: 'left' }]);
 const rollOut = () => ROLL.map((r) => ['remove', r.id]);
 const rollIn = () => ROLL.flatMap((r, i) => [
