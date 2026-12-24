@@ -1,6 +1,6 @@
 // 第5部 第3章「落ちてきた星」の 4つの ボスの 土台（battle-c9a.js・battle-c9b.js から 短い よびだしで よぶ。ほかの たたかいは かわらない）
 // ※ ネタバレ注意。docs/plan-part5-ch3.md。1つの ボスに しかけは 1つ（中みは それぞれの ファイル）
-//   'cleaner' ピカピカン（battle-c17a.js）・'counter' カゾエール（battle-c17b.js）・'claw' ツマミーア（battle-c17c.js）
+//   'cleaner' ピカピカン（battle-c17a.js）・'counter' カゾエール（battle-c17b.js）・'claw' ツマミーア（battle-c17c.js）・'zero' ゼロバン（battle-c17d.js）
 // ここに ある 物（4つで 同じ）:
 //   ・warn.first（その あと warn.every）回 動くと 前ぶれ（KIT.warn）→ しかけの 番（KIT.next が 決める）→ うまく いくと rest 回 休み（rested 倍）
 //   ・つぎの 技が 大きく なる しるし（st.big。1回の ダメージか 回復に big 倍。うけた 人の 行動の おわりに 消える）
@@ -11,9 +11,10 @@ import { base } from './battle-c14c.js';
 import { PIKA_KIT } from './battle-c17a.js';
 import { KAZO_KIT } from './battle-c17b.js';
 import { CLAW_KIT } from './battle-c17c.js';
-import { bodyOf17, careCmd, conf17, hide, live17, post, stateOf } from './battle-c17-kit.js';
+import { ZERO_KIT } from './battle-c17d.js';
+import { bodyOf17, careCmd, conf17, healing, hide, live17, post, stateOf } from './battle-c17-kit.js';
 
-const KITS = { cleaner: PIKA_KIT, counter: KAZO_KIT, claw: CLAW_KIT };
+const KITS = { cleaner: PIKA_KIT, counter: KAZO_KIT, claw: CLAW_KIT, zero: ZERO_KIT };
 const FX = Object.assign({}, ...Object.values(KITS).map((k) => k.fx));
 export const c17State = stateOf, body17 = bodyOf17;
 const kitOf = (b) => KITS[b?.c17?.kind];
@@ -117,13 +118,25 @@ export function c17After(b, c, ev) {
 
 // ───────────── オート（battle-c9b.js の c9bPlan の いちばん 先）─────────────
 // この 幕の 戦いで なければ undefined。ふつうの オートは null
+//   しくみの 用は、急いで 助ける 時（careCmd）の つぎ。「バッチリがんばれ」の オートは、ボスが 元気な 間、仲間の HP が CARE 以下なら 早めに 回復する
+//   （大チャンスの 間は 攻める。ほかの 作戦の 人は、えらんだ 作戦の まま）
+export const CARE = 0.65;
+const early = (b, c, st) => c.auto && !st.rest && (c.tactics || 'balanced') === 'balanced' && b.allies.some((x) => x.alive && !x.status?.rift && x.hp / x.maxHp <= CARE);
 export function c17Plan(b, c, decide) {
   const st = b.c17;
   if (!st) return undefined;
-  if (c.side !== 'ally' || b.c9Inner || c.status?.rift || c.status?.prison) return null;
-  const id = needs17(b, c);
+  if (c.side !== 'ally' || b.c9Inner || c.status?.rift || c.status?.prison || st.won) return null;
+  const id = needs17(b, c), soon = early(b, c, st);
+  if (!id && !soon) return null;
+  let cmd = null;
+  if (soon) {
+    const was = c.tactics;
+    c.tactics = 'heal';
+    try { cmd = base(b, c, decide); } finally { c.tactics = was; }
+    if (healing(cmd)) return cmd;
+  }
   if (!id) return null;
-  const cmd = base(b, c, decide);
+  cmd = base(b, c, decide);
   return careCmd(b, cmd) ? cmd : { type: 'ability', id };
 }
 // しくみの 用（オート・シミュレーターの「知って いる 人」）: この 人が いま えらぶ 命令。ない 時 null

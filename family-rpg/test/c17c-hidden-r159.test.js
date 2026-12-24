@@ -15,7 +15,7 @@ const C = await imp('shared/data/companions.js');
 const { ITEMS } = await imp('shared/data/items.js');
 const { ABILITIES } = await imp('shared/data/abilities.js');
 const { ENCOUNTER_TABLES } = await imp('shared/data/encounters.js');
-await imp('shared/maps/c17a.js');
+await imp('shared/maps/c17a.js'); await imp('shared/maps/c15d.js');
 const { SHOPS } = await imp('shared/data/shops.js');
 const { TRACK_IDS } = await imp('client/audio.js');
 const re = /^(c17c(?!x)|t17c|m17c_|m17t_)/;
@@ -42,11 +42,14 @@ out.get = !!MONSTERS.c17c_parcel && !!MONSTERS.c17c_tsumamia && !!ITEMS.c17cs_sw
 console.log('@@' + JSON.stringify(out));
 process.exit(0);
 `;
+// 店は 太鼓の村（第1章 第4幕）に ある ので、そちらの 旗は いつも 開けて 見る
 const HOOK = `import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(\`export async function load(url, ctx, next) {
   const r = await next(url, ctx);
-  if (!url.endsWith('/c17c-flags.js')) return r;
-  const { readFile } = await import('node:fs/promises'), s = await readFile(new URL(url), 'utf8'), re = /export const PART5_C17C_OPEN = (true|false);/;
+  if (!url.endsWith('/c17c-flags.js') && !url.endsWith('/c15d-flags.js')) return r;
+  const { readFile } = await import('node:fs/promises'), s = await readFile(new URL(url), 'utf8');
+  if (url.endsWith('/c15d-flags.js')) return { ...r, format: 'module', source: s.replace('PART5_C15D_OPEN = false', 'PART5_C15D_OPEN = true'), shortCircuit: true };
+  const re = /export const PART5_C17C_OPEN = (true|false);/;
   if (!re.test(s)) throw new Error('旗の 形が かわった');
   return { ...r, format: 'module', source: s.replace(re, 'export const PART5_C17C_OPEN = OPEN_NOW;'), shortCircuit: true };
 }\`.replace('OPEN_NOW', process.env.C17_OPEN === '1')));`;
@@ -61,7 +64,7 @@ test('幕が 閉じて いる 間: 図鑑・配合・品・技・出る 所・�
 
 test('幕を 開けた 時: ぜんぶ 出る', async () => {
   const o = await probe(true);
-  assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities, o.shops], [2, 2, 1, 1, 1, 9, 0]);
+  assert.deepEqual([o.dex, o.monsters, o.friends, o.tables, o.pools, o.abilities, o.shops], [2, 2, 1, 1, 1, 9, 10]);
   assert.ok(o.items >= 19 && o.sources === 1, JSON.stringify(o));
 });
 

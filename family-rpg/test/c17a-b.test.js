@@ -146,7 +146,7 @@ test('負けた 時の ヒント・技の 絵（主役・小物・景色が そ�
   const id = C17A_BATTLE.pika; assert.ok(BOSS_HINTS[id].length === 3 && BOSS_HINTS[id].every((t) => t.length <= 42) && BOSS_HINT_WHO[id]);
   assert.equal(Object.keys(C17A_ABILITIES).length, 13);
   for (const a of Object.keys(C17A_ABILITIES)) assert.ok(m15Def(a) && (a === RAISE || foeDef(a, false)), a);
-  for (const a of m15Ids()) { const d = m15Def(a); assert.ok(MONSTERS[M15_STAR[a][0]] && BG[d.row.bg] && d.row.len <= 1580 && d.row.h >= 300 && d.row.h <= 760, a); }
+  for (const a of m15Ids()) { const d = m15Def(a); assert.ok(MONSTERS[M15_STAR[a][0]] && BG[d.row.bg] && d.row.len <= (a.startsWith('m17z_') ? 2600 : 1580) && d.row.h >= 300 && d.row.h <= (a.startsWith('m17z_') ? 1200 : 760), a); } // m17z_ … ゼロバン（第5部の 最後なので 長め。c17d-b.test.js でも 見る）
   const src = readFileSync(new URL('../public/js/client/render/skfx-m15.js', import.meta.url), 'utf8');
   for (const [, n] of src.matchAll(/'(m1[2-5][a-z]+)'/g)) assert.ok(PROPS[n] || BG[n], n);
   for (const f of [...['monsters', 'abilities', 'encounters', 'companions', 'boss-hints', 'items'].map((k) => `shared/data/${k}-c17a.js`), 'shared/battle-c17.js', 'shared/battle-c17-kit.js', 'shared/battle-c17a.js', 'client/battle-c17.js', 'client/render/skfx-m15.js', 'client/render/skfx-m15-props.js']) { const res = checkFile(new URL(`../public/js/${f}`, import.meta.url).pathname); assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 6))}`); }

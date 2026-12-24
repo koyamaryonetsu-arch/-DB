@@ -209,6 +209,7 @@ r88_mr_penguin kigu #3c5c9c #1f3060 #ffffff t=gold g=#ffb03a
 c15bf_fluff fur #f4f8ff #a8b8d8 #ffffff t=silver g=#8ad058 fur=#ffffff e=leaf
 c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
 c15df_kigu kigu #2c2438 #14101c #fff8ea t=silver g=#ff9a5a bones=1
+c17df_moufu trav #b8a8e0 #7464a4 #ffffff t=gold g=#ffd860 cape=#d8ccf0 fur=#ffffff
 c17cf_kigurumi kigu #e8b478 #b06c48 #fff4d8 t=gold g=#ff6a7a
 c17af_kigurumi kigu #a4bcb4 #5c7c7c #a8dc8c t=silver g=#ffb0a0
 c16cf_kigurumi kigu #f0dcb4 #a8784c #ffffff t=silver g=#8ad4ff
@@ -432,6 +433,7 @@ c16af_oke okehat a=#dca464 b=#f0c040
 c16df_kinoko kinokohat a=#e86aa8 b=#fff0a8 lit=1
 c16cf_kasa kinokohat a=#7ca4dc b=#ffffff
 c16af_tsurara crown t=silver pm=#c8ecff g=#6ad0ff g2=#ffffff peak=ice e=flake
+c17df_boushi cap a=#5c7c84 b=#7cb860 t=silver d=star
 c17cf_boushi cap a=#3c6cc4 b=#ffc04c t=gold d=wing
 c17bf_boushi wizard a=#5c6cc4 b=#ffffff t=gold g=#ffe06a e=star bend=1
 c15as_hat eggshell a=#fff8e8 b=#8ac8b0

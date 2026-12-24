@@ -55,7 +55,7 @@ export const MONSTERS_C17A = {
   // ── ボス「ピカピカン」（明かりの部屋の 前）──
   [C17A_PIKA]: {
     name: 'ピカピカン', lv: 173, hp: 74000, mp: 9999, str: 3080, def: 640, agi: 330, mag: 1680, exp: 176000, gold: 55000,
-    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.6, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.35 },
+    speed: 4.8, race: 'material', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.35, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.35 },
     drops: { bonus: ['c17a_soap', 'star_iron'], medal: C17A_MEDAL[C17A_PIKA] }, resist: RES({}), c17: PIKA,
     actions: [{ w: 3, id: 'm17p_brush' }, { w: 2, id: 'm17p_mop', cond: 'notRecent:m17p_mop' }, { w: 1, id: 'm17p_shower', cond: 'notRecent:m17p_shower' }],
     desc: 'ブラシが10本ある、まるいそうじロボット。船の中を、何百年も磨いてきた。自分の鼻のよごれにだけ、気づいていない。',

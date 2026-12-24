@@ -56,6 +56,10 @@ import { C16B_BOSS } from './mon-fine-c16b-boss.js';
 import { C16C_BOSS } from './mon-fine-c16c-boss.js';
 import { C16D } from './mon-fine-c16d.js';
 import { C16D_BOSS } from './mon-fine-c16d-boss.js';
+import { C17A_BOSS } from './mon-fine-c17a-boss.js';
+import { C17B_BOSS } from './mon-fine-c17b-boss.js';
+import { C17C_BOSS } from './mon-fine-c17c-boss.js';
+import { C17D_BOSS } from './mon-fine-c17d-boss.js';
 import { NUSHI1 } from './mon-fine-nushi.js';
 import { C15B } from './mon-fine-c15b.js';
 import { C15B_BOSS } from './mon-fine-c15b-boss.js';
@@ -83,6 +87,7 @@ export const MON_FINE = {
   ...C16A, ...C16A_BOSS, // 第156回 第5部 第2章 第1幕
   ...C16B, ...C16B_BOSS, ...C16C, ...C16C_BOSS, // 第157回 第5部 第2章 第2幕・第3幕
   ...C16D, ...C16D_BOSS, // 第158回 第5部 第2章 第4幕
+  ...C17A_BOSS, ...C17B_BOSS, ...C17C_BOSS, ...C17D_BOSS, // 第159回 第5部 第3章の ボス
   ...C15B, ...C15B_BOSS, // 第151回 第5部 第1章 第2幕
   ...C15C, ...C15C_BOSS, // 第153回 第5部 第1章 第3幕
   ...NUSHI1, ...NUSHI_BEAST, ...NUSHI_KING, ...NUSHI_SKY, ...NUSHI_DRAGON, ...NUSHI_ROBO, // 第139回 幻の主
