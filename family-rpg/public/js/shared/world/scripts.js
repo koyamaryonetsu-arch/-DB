@@ -130,6 +130,7 @@ export class ScriptRun {
     this.meta = meta;
     this.batch = [];
     this.waiting = null;
+    this.n = 0; // いま 送って ある ところの 番号（返事 ack の n と くらべる）
     this.aborted = false;
     this.goneMs = this.quietMs = 0;
     this.progressed = false; // 見せる だけで ない 段（しるし・ごほうび・戦い・移動 など）に 入った
@@ -208,11 +209,11 @@ export class ScriptRun {
     if (this.bgm) this.world.send(m, { ...o, steps: [this.bgm] });
   }
 
-  sendLast(m) {
+  sendLast(m, again = false) {
     // いまの 段の 中で べつの マップへ うつって いる: 前の マップの 役者は ならべない
     const moved = this.lastSteps.some((st) => st[0] === 'teleport' && st[1] !== this.stageMap);
-    this.sendStage(m, moved ? this.stage.filter((q) => STAGE_STAYS.has(q[0])) : this.stage);
-    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps.map((st) => this.landStep(st, m)), spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
+    if (!again) this.sendStage(m, moved ? this.stage.filter((q) => STAGE_STAYS.has(q[0])) : this.stage);
+    this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps: this.lastSteps.map((st) => this.landStep(st, m)), spectator: this.watching(m), who: this.init.char.name, by: this.init.id, ...(again ? { again } : {}) });
   }
 
   // もう いちど 送る ['teleport']: いちの 番号を 今の 物に（古い 番号だと、そのあと 歩いても サーバーが うけつけない）
@@ -284,9 +285,20 @@ export class ScriptRun {
   }
 
   // うけとった へんじ
+  //   n … 何番目の ところへの 返事か。古い 番号（回線が 遅くて、同じ 返事が 2回 とどいた など）では 進めない（つぎの「どうする？」に かってに 答えない）
+  //   again … 画面からの 聞き直し（client/game.js の watchStuck）: 前の 返事で もう 進んで いたら、いまの ところを もう一度 送る
   ack(s, msg) {
+    if (s.id !== (this.turn || this.init.id)) return;
+    if (msg.again && !this.waiting) {
+      const ctx = s.battleId && this.world.battles.get(s.battleId);
+      if (ctx && !ctx.battle.over) this.world.sendBattle(s, ctx, { runId: this.id, again: true });
+      return;
+    }
     if (!this.waiting) return;
-    if (s.id !== (this.turn || this.init.id)) return; // turn … 今 答える 人（名前を つける 人。ふつうは 台本を 始めた 人）
+    if (msg.n !== undefined && msg.n !== this.n) {
+      if (msg.again) this.sendLast(s, true);
+      return;
+    }
     const back = s === this.init ? this.rejoin() : [];
     if (back.length) {
       this.noteStage(this.lastSteps); // いまの 段は 読み終わった
@@ -332,8 +344,9 @@ export class ScriptRun {
     this.batch = [];
     if (this.lastSteps) this.noteStage(this.lastSteps);
     this.lastSteps = steps;
+    this.n += 1;
     for (const m of this.everyone) {
-      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
+      this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
     }
     if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
     return new Promise((resolve) => { this.waiting = { resolve }; });
