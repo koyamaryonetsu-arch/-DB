@@ -63,6 +63,10 @@ import { setupC14a, c14aTurnStart, c14aEffect, c14aDamage, c14aPlan, c14aPub, c1
 import { setupC14b, c14bTurnStart, c14bEffect, c14bDamage, c14bPlan, c14bPub, c14bTell } from './battle-c14b.js';
 // 第4部 第3章 第3幕: ほしがり 4たい（battle-c14c.js）
 import { setupC14c, c14cTurnStart, c14cEffect, c14cDamage, c14cPlan, c14cPub, c14cTell } from './battle-c14c.js';
+// 第5部 第1章 第1幕: 大ガニの チョキと パチ・大ヤドカリの ヤドロック（battle-c15a.js）
+import { setupC15a, c15aTurnStart, c15aEffect, c15aDamage, c15aPlan, c15aPub, c15aTell } from './battle-c15a.js';
+// 第5部 第1章 第2幕: 風切りのオオツバサ・草山のドスン（battle-c15b.js）
+import { setupC15b, c15bTurnStart, c15bEffect, c15bDamage, c15bPlan, c15bPub, c15bTell } from './battle-c15b.js';
 
 export { TERU };
 export const WATCH = 'm9k_watch';
@@ -177,6 +181,10 @@ export function setupC9b(b, lines) {
   if (setupC14b(b, lines)) teru = true;
   // 第4部 第3章 第3幕（battle-c14c.js）
   if (setupC14c(b, lines)) teru = true;
+  // 第5部 第1章 第1幕（battle-c15a.js）
+  if (setupC15a(b, lines)) teru = true;
+  // 第5部 第1章 第2幕（battle-c15b.js）
+  if (setupC15b(b, lines)) teru = true;
   b.c9teruOn = teru;
   return teru;
 }
@@ -300,6 +308,10 @@ export function c9bTurnStart(b, c, ev, stuck) {
     c14bTurnStart(b, c, ev, stuck);
     // 第4部 第3章 第3幕（battle-c14c.js）
     c14cTurnStart(b, c, ev, stuck);
+    // 第5部 第1章 第1幕（battle-c15a.js）
+    c15aTurnStart(b, c, ev, stuck);
+    // 第5部 第1章 第2幕（battle-c15b.js）
+    c15bTurnStart(b, c, ev, stuck);
     // 第3部 第1章 第4幕（battle-c9d.js）
     c9dTurnStart(b, c, ev, stuck);
     return c9cTurnStart(b, c, ev, stuck);
@@ -393,7 +405,7 @@ export function c9bEffect(b, c, a, eff, ev) {
     // 第4部 第2章 第2幕（battle-c13b.js。かみなりを ためる・こうもりに 化ける・ちを すう）
     // 第4部 第2章 第3幕（battle-c13c.js。つかんで 運ぶ・ほうきを 回す・たつまき）
     // 第4部 第2章 第4幕（battle-c13d.js。道具を 出す・使う・しるしに 手を のばす・うばう・ひるむ）
-    default: return c14cEffect(b, c, a, eff, ev) || c14bEffect(b, c, a, eff, ev) || c14aEffect(b, c, a, eff, ev) || c13dEffect(b, c, a, eff, ev) || c13cEffect(b, c, a, eff, ev) || c13bEffect(b, c, a, eff, ev) || c13aEffect(b, c, a, eff, ev) || c12dEffect(b, c, a, eff, ev) || c12cEffect(b, c, a, eff, ev) || c12bEffect(b, c, a, eff, ev) || c12aEffect(b, c, a, eff, ev) || c11dEffect(b, c, a, eff, ev) || c11cEffect(b, c, a, eff, ev) || c11bEffect(b, c, a, eff, ev) || c11aEffect(b, c, a, eff, ev) || c10dEffect(b, c, a, eff, ev) || c10cEffect(b, c, a, eff, ev) || c10bEffect(b, c, a, eff, ev) || c10aEffect(b, c, a, eff, ev) || c9dEffect(b, c, a, eff, ev) || c9cEffect(b, c, a, eff, ev);
+    default: return c15bEffect(b, c, a, eff, ev) || c15aEffect(b, c, a, eff, ev) || c14cEffect(b, c, a, eff, ev) || c14bEffect(b, c, a, eff, ev) || c14aEffect(b, c, a, eff, ev) || c13dEffect(b, c, a, eff, ev) || c13cEffect(b, c, a, eff, ev) || c13bEffect(b, c, a, eff, ev) || c13aEffect(b, c, a, eff, ev) || c12dEffect(b, c, a, eff, ev) || c12cEffect(b, c, a, eff, ev) || c12bEffect(b, c, a, eff, ev) || c12aEffect(b, c, a, eff, ev) || c11dEffect(b, c, a, eff, ev) || c11cEffect(b, c, a, eff, ev) || c11bEffect(b, c, a, eff, ev) || c11aEffect(b, c, a, eff, ev) || c10dEffect(b, c, a, eff, ev) || c10cEffect(b, c, a, eff, ev) || c10bEffect(b, c, a, eff, ev) || c10aEffect(b, c, a, eff, ev) || c9dEffect(b, c, a, eff, ev) || c9cEffect(b, c, a, eff, ev);
   }
 }
 
@@ -564,7 +576,7 @@ export function c9bDamage(b, c, t, dmg, info, ev) {
   // 第4部 第2章 第2幕: フランケボルト・ドラキュロンは HP 1 で 止まる・前ぶれの 間の 雷・こうもりは まとめて たおす（battle-c13b.js。いちばん 外）
   // 第4部 第2章 第3幕: つかんだ さるを へらすと 手を はなす・前ぶれの 間の 風・ウエスティアは HP 1 で 止まる（battle-c13c.js。いちばん 外）
   // 第4部 第2章 第4幕: 道具を 持った 人を へらすと 落とす・3人は HP 1 で 止まる・前ぶれの 間の 攻撃で しるしを 取りもどす・影は HP 1 で 止まる（battle-c13d.js。いちばん 外）
-  if (!t?.c9k) return c14cDamage(b, c, t, c14bDamage(b, c, t, c14aDamage(b, c, t, c13dDamage(b, c, t, c13cDamage(b, c, t, c13bDamage(b, c, t, c13aDamage(b, c, t, c12dDamage(b, c, t, c12cDamage(b, c, t, c12bDamage(b, c, t, c12aDamage(b, c, t, c11dDamage(b, c, t, c11cDamage(b, c, t, c11bDamage(b, c, t, c11aDamage(b, c, t, c10dDamage(b, c, t, c10cDamage(b, c, t, c10bDamage(b, c, t, c10aDamage(b, c, t, c9cDamage(b, c, t, c9dDamage(b, c, t, dmg, info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev);
+  if (!t?.c9k) return c15bDamage(b, c, t, c15aDamage(b, c, t, c14cDamage(b, c, t, c14bDamage(b, c, t, c14aDamage(b, c, t, c13dDamage(b, c, t, c13cDamage(b, c, t, c13bDamage(b, c, t, c13aDamage(b, c, t, c12dDamage(b, c, t, c12cDamage(b, c, t, c12bDamage(b, c, t, c12aDamage(b, c, t, c11dDamage(b, c, t, c11cDamage(b, c, t, c11bDamage(b, c, t, c11aDamage(b, c, t, c10dDamage(b, c, t, c10cDamage(b, c, t, c10bDamage(b, c, t, c10aDamage(b, c, t, c9cDamage(b, c, t, c9dDamage(b, c, t, dmg, info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev), info, ev);
   const k = t.c9k;
   if (k.down) return 0;
   if (dmg >= t.hp) {
@@ -652,6 +664,12 @@ export function c9bPlan(b, c, decide, bestHit) {
   // 第4部 第2章 第3幕: 空とぶ猿の兵たち・ウエスティア（battle-c13c.js）
   // 第4部 第2章 第4幕: ポケット団・ほしがりの影（battle-c13d.js）
   // 第4部 第3章 第1幕: ガブロク・フエフキン（battle-c14a.js）
+  // 第5部 第1章 第2幕（battle-c15b.js）
+  const p15b = c15bPlan(b, c, decide);
+  if (p15b !== undefined) return p15b;
+  // 第5部 第1章 第1幕（battle-c15a.js）
+  const p15a = c15aPlan(b, c, decide);
+  if (p15a !== undefined) return p15a;
   // 第4部 第3章 第3幕（battle-c14c.js）
   const p14c = c14cPlan(b, c, decide);
   if (p14c !== undefined) return p14c;
@@ -782,7 +800,7 @@ export function c9bTell(b) {
   // 第4部 第2章 第2幕: かみなりを ためた（charge）・フランケボルト（franken）・マントを 広げた（cloak）・こうもり（bats）・ドラキュロン（dracul）… battle-c13b.js の c13bTell
   // 第4部 第2章 第3幕: つかんで いる（grab）・猿の兵（monkeys）・ほうきを 回して いる（spin）・ウエスティア（witch）… battle-c13c.js の c13cTell
   // 第4部 第2章 第4幕: 道具を 持って いる（tool）・ポケット団（pocket）・しるしに 手を のばして いる（reach）・ほしがりの影（shadow）… battle-c13d.js の c13dTell
-  return c14cTell(b) || c14bTell(b) || c14aTell(b) || c13dTell(b) || c13cTell(b) || c13bTell(b) || c13aTell(b) || c12dTell(b) || c12cTell(b) || c12bTell(b) || c12aTell(b) || c11dTell(b) || c11cTell(b) || c11bTell(b) || c11aTell(b) || c10dTell(b) || c10cTell(b) || c10bTell(b) || c10aTell(b) || c9dTele(b) || c9cTell(b);
+  return c15bTell(b) || c15aTell(b) || c14cTell(b) || c14bTell(b) || c14aTell(b) || c13dTell(b) || c13cTell(b) || c13bTell(b) || c13aTell(b) || c12dTell(b) || c12cTell(b) || c12bTell(b) || c12aTell(b) || c11dTell(b) || c11cTell(b) || c11bTell(b) || c11aTell(b) || c10dTell(b) || c10cTell(b) || c10bTell(b) || c10aTell(b) || c9dTele(b) || c9cTell(b);
 }
 
 // ───────────── がめんへ（battle-c9a.js の c9aPub から。敵だけ）─────────────
@@ -823,7 +841,7 @@ export function c9bPub(c, b = c?._b9) {
   // 第3部 第2章 第1幕: タマゴン・モルド（battle-c10a.js）
   // 第3部 第2章 第2幕: ゲッコー・シロフクロウ（battle-c10b.js）
   // 第3部 第2章 第3幕: たいさ・アルゴル（battle-c10c.js）
-  return Object.assign(o, c14cPub(c), c14bPub(c), c9cPub(c, b), c9dPub(c, b), c10aPub(c), c10bPub(c), c10cPub(c), c10dPub(c), c11aPub(c), c11bPub(c), c11cPub(c), c11dPub(c), c12aPub(c), c12bPub(c), c12cPub(c), c12dPub(c), c13aPub(c), c13bPub(c), c13cPub(c), c13dPub(c), c14aPub(c));
+  return Object.assign(o, c15bPub(c), c15aPub(c), c14cPub(c), c14bPub(c), c9cPub(c, b), c9dPub(c, b), c10aPub(c), c10bPub(c), c10cPub(c), c10dPub(c), c11aPub(c), c11bPub(c), c11cPub(c), c11dPub(c), c12aPub(c), c12bPub(c), c12cPub(c), c12dPub(c), c13aPub(c), c13bPub(c), c13cPub(c), c13dPub(c), c14aPub(c));
 }
 
 // 第3部 第3章 第1幕: スピカの「ながれ星」も しかけの ダメージを 通す（battle-c11a.js）

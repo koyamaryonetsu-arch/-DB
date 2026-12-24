@@ -934,6 +934,12 @@ export function gameFiles() {
     'public/js/shared/data/monsters-c14c.js', 'public/js/shared/data/abilities-c14c.js', 'public/js/shared/data/encounters-c14c.js', 'public/js/shared/data/companions-c14c.js', 'public/js/shared/data/boss-hints-c14c.js',
     'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
+    // 第5部 第1章 第2幕（魔物 6・オオツバサ・ドスン・店の ランク 20 の つづき・見た目の 品・ヒント・技の 絵）
+    'public/js/shared/data/monsters-c15b.js', 'public/js/shared/data/abilities-c15b.js', 'public/js/shared/data/encounters-c15b.js', 'public/js/shared/data/companions-c15b.js', 'public/js/shared/data/items-c15b.js', 'public/js/shared/data/boss-hints-c15b.js',
+    'public/js/shared/battle-c15b.js', 'public/js/client/battle-c15b.js', 'public/js/client/render/skfx-m9.js', 'public/js/client/render/skfx-m9-props.js', 'public/js/shared/maps/c15b-flags.js',
+    // 第5部 第1章 第1幕（魔物 8・大ガニ・ヤドロック・店の ランク 20・見た目の 品・ヒント・技の 絵）
+    'public/js/shared/data/monsters-c15a.js', 'public/js/shared/data/abilities-c15a.js', 'public/js/shared/data/encounters-c15a.js', 'public/js/shared/data/companions-c15a.js', 'public/js/shared/data/items-c15a.js', 'public/js/shared/data/boss-hints-c15a.js',
+    'public/js/shared/battle-c15a.js', 'public/js/client/battle-c15a.js', 'public/js/client/render/skfx-m8.js', 'public/js/client/render/skfx-m8-props.js', 'public/js/shared/maps/c15a-flags.js',
     'public/js/shared/data/monsters-c14a.js', 'public/js/shared/data/abilities-c14a.js',
     'public/js/shared/data/encounters-c14a.js', 'public/js/shared/data/companions-c14a.js', 'public/js/shared/data/items-c14a.js', 'public/js/shared/data/boss-hints-c14a.js',
     'public/js/shared/battle-c14a.js', 'public/js/client/battle-c14a.js', 'public/js/client/render/c14a-bg.js', 'public/js/client/render/skfx-m4.js', 'public/js/client/render/skfx-m4-props.js',

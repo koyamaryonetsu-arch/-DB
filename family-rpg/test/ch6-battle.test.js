@@ -66,6 +66,8 @@ import { ITEMS_C9A } from '../public/js/shared/data/items-c9a.js';
 import { ITEMS_C12A } from '../public/js/shared/data/items-c12a.js';
 import { ITEMS_C14A } from '../public/js/shared/data/items-c14a.js'; // 第4部 第3章の 店の 品
 import { ITEMS_C14B } from '../public/js/shared/data/items-c14b.js'; // 第4部 第3章 第2幕の 店の 品（第146回）
+import { ITEMS_C15A } from '../public/js/shared/data/items-c15a.js'; // 第5部 第1章 第1幕の 品（第150回）
+import { ITEMS_C15B } from '../public/js/shared/data/items-c15b.js'; // 第151回 第2幕の 品
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 
@@ -176,12 +178,12 @@ test('落とす物: ボスは 必ず 1人 1つの ★5（レア度3）と、一�
   const [sp, gc] = [ITEMS.p6_sand_pendant, ITEMS.p6_gear_charm];
   assert.ok(bsum(ITEMS.solitus_bond_star) < bsum(sp) && bsum(sp) < bsum(gc), 'アクセサリー: きずなの星 < 砂時計のペンダント < 大歯車のお守り');
   // ときをきざむ剣は 今までで いちばん 強い 剣（Step 3・4 の 古道の 品は のぞく）
-  const swords = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'sword' && !it.base && !ITEMS_ROAD[id] && !ITEMS_TOKEI[id] && !ITEMS_TOKEI6[id] && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !ITEMS_PRIZE_R50[id] && !it.tmStep && !it.work && it.src !== 'job5');
+  const swords = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'sword' && !it.base && !ITEMS_ROAD[id] && !ITEMS_TOKEI[id] && !ITEMS_TOKEI6[id] && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !ITEMS_PRIZE_R50[id] && !it.tmStep && !it.work && it.src !== 'job5');
   const top = swords.sort((x, y) => y[1].atk - x[1].atk)[0];
   assert.equal(top[0], 'p6_tick_sword');
   assert.ok(ITEMS.p6_tick_sword.atk > ITEMS.solitus_dawn_sword.atk && ITEMS.p6_tick_sword.atk > ITEMS.p6_ruin_sword.atk);
   // 砂時計のつえは 今までで いちばん 強い つえ
-  const staves = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'staff' && !it.base && !ITEMS_ROAD[id] && !ITEMS_TOKEI[id] && !ITEMS_TOKEI6[id] && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep && !it.work && it.src !== 'job5').sort((x, y) => y[1].atk - x[1].atk);
+  const staves = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'staff' && !it.base && !ITEMS_ROAD[id] && !ITEMS_TOKEI[id] && !ITEMS_TOKEI6[id] && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep && !it.work && it.src !== 'job5').sort((x, y) => y[1].atk - x[1].atk);
   assert.equal(staves[0][0], 'p6_sand_staff');
   // 素材（時の砂・古い歯車）
   for (const id of NEW) {
