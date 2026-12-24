@@ -6,6 +6,8 @@ import { npc } from './npc.js';
 import { parseRows16 } from './past.js';
 import { SHOPS } from '../data/shops.js';
 import { C16A_SHOP_ADD } from '../data/items-c16a.js';
+import { C16D_SHOP_ADD } from '../data/items-c16d.js'; // 第158回: 第4幕の 品（ランク 23）
+import { C16D_SHOP_OPEN, PART5_C16D_OPEN } from './c16d-flags.js';
 import { C15A_SHOP_TOOLS } from '../data/items-c15a.js';
 import { C15C_MAP } from './c15c-flags.js';
 import { C15C_FOLK } from './c15c-names.js';
@@ -20,6 +22,7 @@ import { ROAD_ROWS16A, ROAD_POS16A, ROAD_CHESTS16A, VAL_ROWS16A, VAL_POS16A, VAL
 // ───── 店（谷の 野営地。ランク 22 … data/items-c16a.js）─────
 if (!SHOPS[C16A_SHOP]) {
   SHOPS[C16A_SHOP] = { name: '野営地の店', kind: 'general', keeper: C15C_FOLK.doko.name, hello: 'ドコの店だよ！\n赤い山の石と、青い山の氷！', items: [...C16A_SHOP_ADD, ...C15A_SHOP_TOOLS] };
+  if (PART5_C16D_OPEN) SHOPS[C16A_SHOP].more = [{ show: { all: [C16D_SHOP_OPEN] }, items: [...C16D_SHOP_ADD], hello: 'ドコの店だよ！\n光る森の物が、ふえたよ！' }]; // 根の 道に 下りてから
   hideC16a(SHOPS, { [C16A_SHOP]: 1 }); // 幕が 開くまで 一覧に 出さない
 }
 

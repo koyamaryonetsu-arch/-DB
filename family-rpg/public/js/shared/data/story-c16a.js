@@ -120,9 +120,9 @@ const digHot = () => [['sfx', 'splash'], ...N('ごぼごぼ、ぶしゅーっ！
 const digWarm = () => [
   ['sfx', 'c15_dondoko'], ['shake'],
   ...N('ごごご…。\n{buddy}の鼻の先で、地面がへこんだ。'),
+  ...mark(C16A_MARK.dig), objStep(), ['call', async (run) => { for (const p of run.parts) C16A_HOOKS.shore?.(run.world, p); }], // 湯に なる マスに 立って いる 人は 岸へ
   ...S(CZ, '底が、つながってます！\n赤い川と、青い川の、両方と！'),
   ...S(NO, '川のせきを、少しずつ開けよう。\n熱ければ青、冷たければ赤だ。'),
-  ...mark(C16A_MARK.dig), objStep(),
 ];
 const bathScene = () => {
   const x = V.bath.x + 0.5, y = V.bath.y;
@@ -282,10 +282,10 @@ export function c16aScripts(open) {
 export const CH16A_STORY_SCRIPTS = ['c16a_start_event', 'c16a_hot_event', 'c16a_cold_event', 'c16a_see_event', 'c16a_doko', 'c16a_nobose_event', 'c16a_hole_event'];
 
 const at = (map, p, o = {}) => ({ map, x: p.x, y: p.y, ...o });
-const val = [at(ROAD, R.north[1]), at(VAL, V.edge)], camp = [...val, at(VAL, V.bath)], cave = [...val, at(VAL, V.caveIn), at(CV1, K.up1[0]), at(CV2, { x: K.boss.x, y: K.boss.y + 5 })];
+const road = at(ROAD, R.north[1]), val = [road, at(VAL, V.edge)], camp = [road, at(VAL, V.bath)], cave = [road, at(VAL, V.cave), at(CV1, K.up1[0]), at(CV2, { x: K.boss.x, y: K.boss.y + 5 })];
 export const CH16A_OBJECTIVE_TARGETS = {
   [C16A_OBJ.go]: [at(VIL, { x: 28, y: 41 })], [C16A_OBJ.start]: val, [C16A_OBJ.valley]: val, [C16A_OBJ.name]: camp, [C16A_OBJ.dig]: camp,
-  [C16A_OBJ.bath]: [...val, at(VAL, { x: V.stall.x + 1, y: V.stall.y })], [C16A_OBJ.drum]: cave, [C16A_OBJ.cave]: [at(CV2, K.in2[0]), at(CV1, K.in1[0]), ...val, at(VAL, V.holeStand)], [C16A_OBJ.act1]: [...val, at(VAL, V.fire)],
+  [C16A_OBJ.bath]: [road, { npc: 'c16a_doko' }], [C16A_OBJ.drum]: cave, [C16A_OBJ.cave]: [at(CV2, K.in2[0]), at(CV1, K.in1[0]), road, at(VAL, V.holeStand)], [C16A_OBJ.act1]: [road, at(VAL, V.fire)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH16A_OBJECTIVE_TALK = {

@@ -207,7 +207,7 @@ export const C16B_HOOKS = { iceSet };
 const at = (map, p) => ({ map, x: p.x, y: p.y }), foot = C16B_MAP.foot, river = C16B_MAP.river;
 export const CH16B_OBJECTIVE_TARGETS = {
   [C16B_OBJ.start]: [at(foot, { x: 27, y: 40 })], [C16B_OBJ.lamp]: [at(foot, F.table)], [C16B_OBJ.sent]: [at(foot, F.table)],
-  [C16B_OBJ.got]: [at(foot, F.north[1]), at(river, { x: 24, y: 59 })], [C16B_OBJ.ice]: [at(foot, F.north[1]), at(river, { x: 22, y: 8 })],
+  [C16B_OBJ.got]: [at(foot, F.north[1]), at(river, { x: 24, y: 59 })], [C16B_OBJ.ice]: [at(foot, F.north[1]), at(river, { x: 22, y: 7 })],
   [C16B_OBJ.cross]: [at(foot, F.north[1]), at(river, R.north[1]), at(C16B_MAP.hall, H.scene)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });

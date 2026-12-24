@@ -11,6 +11,7 @@ import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
 import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
+import { PART5_C16D_OPEN } from '../public/js/shared/maps/c16d-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
@@ -31,7 +32,8 @@ test('第135回 F2: 追いつきの 倍率 … 5つ 下までは 1・近づく�
       // 第148回: 第4幕を 開けると storyTopLv 154・Lv156 の さいごの 1つが 2.61倍 → 2.7倍 まで
       // 第156回: 第5部 第2章 第1幕を 開けると storyTopLv 165・Lv165 の さいごの 1つが 2.73倍 → 開けた 時だけ 2.8倍 まで（表の 倍率が 小さい ほど 大きい）
       // 第157回: 第2幕・第3幕を 開けると storyTopLv 167・Lv167 の さいごの 1つが 2.82倍 → 開けた 時だけ 2.9倍 まで
-      assert.ok(at(gap) <= at(gap - 1) * (PART5_C16B_OPEN || PART5_C16C_OPEN ? 2.9 : PART5_C16A_OPEN ? 2.8 : 2.7), `Lv${lv} 差${gap}: 1つで 2.7（2.8・2.9）倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
+      // 第158回: 第4幕を 開けると storyTopLv 168・Lv169 の さいごの 1つが 2.91倍 → 開けた 時だけ 3倍 まで
+      assert.ok(at(gap) <= at(gap - 1) * (PART5_C16D_OPEN ? 3 : PART5_C16B_OPEN || PART5_C16C_OPEN ? 2.9 : PART5_C16A_OPEN ? 2.8 : 2.7), `Lv${lv} 差${gap}: 1つで 2.7（2.8・2.9・3）倍より 大きく かわらない（${at(gap - 1)} → ${at(gap)}）`);
     }
   }
   // Lv99 いか・戦い いがい（追いつき なし）は 今までと 同じ
@@ -75,6 +77,7 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     if (!PART5_C16A_OPEN && name === '第5部 第2章 第1幕') continue; // 第156回
     if (!PART5_C16B_OPEN && name === '第5部 第2章 第2幕') continue; // 第157回
     if (!PART5_C16C_OPEN && name === '第5部 第2章 第3幕') continue; // 第157回
+    if (!PART5_C16D_OPEN && name === '第5部 第2章 第4幕') continue; // 第158回
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     // 第146回: 2レベルだけの 短い 幕（第4部 第3章 第2幕。25回 → 39回）は、ふえる 数が 15回 まで なら よい
     assert.ok((now <= was * 1.4 || now - was <= 15) && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);
