@@ -187,8 +187,8 @@ function idle(b, c, ev, st, cf) {
   selfFx(c, ev);
   if (st) st.rest = Math.max(0, st.rest - 1);
   const on = st?.rest || 0;
-  if (st?.kind !== 'mofu') ev.lines.push(on ? `うーーん…。${c.name}は、気持ちよさそうに、首をのばしている。` : `${c.name}は、足ぶみを1つ、2つ。…前より、速い！`, on ? '（まだ、すきだらけだ！今のうちだ！）' : '（軽くなって、うれしくて、足が速くなったぞ！）');
-  else ev.lines.push(on ? `きょろ…きょろ…。${c.name}は、今、何か見えた気がして、さがしている。` : `${c.name}がくしゃみをすると、天井から、また雪が積もった！`, on ? '（まだ、すきだらけだ！今のうちだ！）' : '…また、前が見えなくなったようだ！');
+  if (st?.kind !== 'mofu') ev.lines.push(on ? `うーーん…。${c.name}は、気持ちよさそうに、首をのばしている。` : `${c.name}は、足をならした。どん、どん。…前より、速い！`, on ? '（まだ、すきだらけだ！今のうちだ！）' : '（軽くなって、うれしくて、足が速くなったぞ！）');
+  else ev.lines.push(on ? `きょろ…きょろ…。${c.name}は、今、何か見えた気がして、首をかしげている。` : `${c.name}がくしゃみをすると、天井から、また雪が積もった！`, on ? '（まだ、すきだらけだ！今のうちだ！）' : '…また、前が見えなくなったようだ！');
   if (on) ev.atbAfter = -(cf.w.restWait || 0);
   ev.c16bcRest = { id: c.id, left: on };
   ev.upd.push(c);

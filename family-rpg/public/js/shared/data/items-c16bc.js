@@ -5,7 +5,7 @@
 // ・見た目の 品 3こずつ（src: 'c16bf'・'c16cf'）: 強くない・着て 楽しい 物。ランク5・★2。山が 終わった あとの お礼（物語の 係）
 // ・素材: 山ごとの かけら（赤い水晶のかけら・青い氷のかけら。魔物が 落とす）・ボスの 素材 1つずつ（鍛冶屋の 効果の わく）
 // ・合わせの品 4つ（C16BC_CRAFT。src: 'c16bc'）: 両方の 山の かけらを 合わせて 鍛冶屋の「作る」で 作る。両方の 山が 終わって から（C16BC_RECIPES の open）
-//   強さは わけあう日の 装備（k 2.2）より 下。火と 氷の 両方に きく
+//   強さは わけあう日の 装備（k 2.2）・職業の ★5 より 下。火と 氷の 両方に きく
 // id の 先頭: c16bf_・c16cf_（見た目）・c16bcs_（合わせの品）・c16b_・c16c_（素材）
 import { C16B } from '../maps/c16b-flags.js';
 import { C16C } from '../maps/c16c-flags.js';
@@ -50,10 +50,10 @@ export const C16C_FX_MATS = { [WHITE_FUR]: { weapon: 'el_ice', armor: 'regen', p
 // ───── 合わせの品（両方の 山の かけら）─────
 const T = { rarity: 3, src: 'c16bc', forge: true, price: 0, sell: 5200 }, BOTH = [{ k: 'el_fire', v: 3 }, { k: 'el_ice', v: 3 }], RESIST = { fire: 0.87, ice: 0.87 };
 const CRAFT = {
-  c16bcs_sword: { ...W('sword', 10, 3, 2.17), ...T, name: '雪どけの剣', bonus: { str: 12, hp: 24 }, fx: BOTH, desc: '赤い水晶と青い氷を合わせて打った剣。ふると、春のにおいがする。力とHPが上がり、火と氷の技が少し強くなる。' },
-  c16bcs_staff: { ...W('staff', 10, 3, 2.17), ...T, name: '湯けむりのつえ', bonus: { mag: 32, heal: 27 }, fx: BOTH, desc: '赤と青の石が、先でならんでいるつえ。間から、いつも湯気が出る。魔力と回復の力が上がり、火と氷の技が少し強くなる。' },
+  c16bcs_sword: { ...W('sword', 10, 3, 2.12), ...T, name: '雪どけの剣', bonus: { str: 12, hp: 24 }, fx: BOTH, desc: '赤い水晶と青い氷を合わせて打った剣。ふると、春のにおいがする。力とHPが上がり、火と氷の技が少し強くなる。' },
+  c16bcs_staff: { ...W('staff', 10, 3, 2.12), ...T, name: '湯気のつえ', bonus: { mag: 32, heal: 27 }, fx: BOTH, desc: '赤と青の石が、先でならんでいるつえ。間から、いつも湯気が出る。魔力と回復の力が上がり、火と氷の技が少し強くなる。' },
   c16bcs_mantle: { ...A(10, 3, 2.34), ...T, name: 'おとなりのマント', bonus: { hp: 52, agi: 12 }, resist: RESIST, desc: '表は火の山の赤、うらは氷の山の青。暑い日も寒い日も、ちょうどいい。だれでも着られる。HPと素早さが上がり、火と氷に強くなる。' },
-  c16bcs_shield: { ...S(10, 3, 2.74), ...T, name: '二つ山のたて', bonus: { hp: 34, def: 6 }, resist: RESIST, desc: '赤い山と青い山が、となり合ってならんだたて。HPと守りが上がり、火と氷に強くなる。' },
+  c16bcs_shield: { ...S(10, 3, 2.74), ...T, name: '二つ山のたて', bonus: { hp: 34, def: 6 }, resist: RESIST, desc: '赤い山と青い山が、なかよくならんだたて。HPと守りが上がり、火と氷に強くなる。' },
 };
 // レシピ（data/forge.js が 両方の 幕が 開いて いる 時だけ 足す）。open … 両方の 山が 終わった
 const need = [C16B.act2, C16C.act3];
@@ -74,5 +74,5 @@ export const C16BC_ITEM_KANA = {
   c16bf_hanabi: 'ゆきとはなびのふく', c16bf_match: 'こりゅうのまっち', c16bf_koura: 'かめのこうらりゅっく',
   c16cf_kigurumi: 'けのりゅうのきぐるみ', c16cf_kasa: 'ゆきのこのぼうし', c16cf_sori: 'すべりんのそり',
   [RED_CRYSTAL]: 'あかいすいしょうのかけら', [RED_SHELL]: 'あかいこうらのかけら', [BLUE_ICE]: 'あおいこおりのかけら', [WHITE_FUR]: 'だいおうのしろいけ',
-  c16bcs_sword: 'ゆきどけのけん', c16bcs_staff: 'ゆけむりのつえ', c16bcs_mantle: 'おとなりのまんと', c16bcs_shield: 'ふたつやまのたて',
+  c16bcs_sword: 'ゆきどけのけん', c16bcs_staff: 'ゆげのつえ', c16bcs_mantle: 'おとなりのまんと', c16bcs_shield: 'ふたつやまのたて',
 };

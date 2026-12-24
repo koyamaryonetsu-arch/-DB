@@ -119,6 +119,8 @@ const FORMS = [
   ...[[{ circle15d: 1 }, 'call'], [{ down15d: 1 }, 'bow']].map(([o, s]) => ['c15d_pack', { c15dKind15: 'pack', ...o }, `c15d_pack~${s}`]),
   ...[[{ open15d: 1 }, 'open'], [{ rest15d: 1 }, 'bone'], [{ roar15d: 1 }, 'roar'], [{ down15d: 1 }, 'kneel']].map(([o, s]) => ['c15d_king', { c15dKind15: 'king', ...o }, `c15d_king~${s}`]),
   ...[[{ heat16a: 'hot' }, 'hot'], [{ heat16a: 'cold' }, 'cold'], [{ rest16a: 1 }, 'calm']].map(([o, s]) => ['c16a_nobose', { c16aKind: 'nobose', ...o }, `c16a_nobose~${s}`]),
+  ...[[{ crack16b: 1 }, 'crack1'], [{ crack16b: 2 }, 'crack2'], [{ crack16b: 2, down16b: 1 }, 'calm']].map(([o, s]) => ['c16b_dorodon', { c16bKind: 'dorodon', ...o }, `c16b_dorodon~${s}`]),
+  ...[[{ quake16c: 1 }, 'quake'], [{ rest16c: 1 }, 'calm']].map(([o, s]) => ['c16c_mofu', { c16cKind: 'mofu', ...o }, `c16c_mofu~${s}`]),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
 const SCENE = ['c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）

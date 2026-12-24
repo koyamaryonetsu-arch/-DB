@@ -79,7 +79,7 @@ export const MONSTERS_C16B = {
     speed: 4.8, race: 'dragon', size: 'xl', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 1.47, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.6 },
     drops: { bonus: ['c16b_red_shell', 'star_iron'], medal: C16BC_MEDAL[C16B_DORODON] }, resist: RES({}), c16bc: DORODON,
     actions: [{ w: 3, id: 'm16k_sit' }, { w: 2, id: 'm16k_rock', cond: 'notRecent:m16k_rock' }, { w: 1, id: 'm16k_sigh', cond: 'notRecent:m16k_sigh' }],
-    desc: 'よう岩ガメの主。背中でよう岩が固まって、固まって、もう何十年も立てずにいる。おこっているのではない。ただ、とても重い。',
+    desc: '溶岩ガメの主。背中で溶岩が固まって、固まって、もう何十年も立てずにいる。おこっているのではない。ただ、とても重い。',
   },
 };
 
@@ -97,7 +97,7 @@ export const MONSTERS_C16C = {
     race: 'beast', size: 'm', hit: 'smash', region: 8,
     resist: el({ ice: 0.6, bolt: 1.3 }), drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: act('m16c_sl_slide', 'm16c_sl_floor', 2, 1),
-    desc: 'おなかですべるアザラシ。一度すべり出すと、かべに当たるまで止まれない。いつも「どいてー！」と言っている。雷がよく効く。',
+    desc: 'おなかですべるアザラシ。一度すべると、かべに当たるまで止まれない。いつも「どいてー！」と言っている。雷がよく効く。',
   },
   // ── 息の 文字の 洞くつ（Lv166）──
   c16c_lantern: {

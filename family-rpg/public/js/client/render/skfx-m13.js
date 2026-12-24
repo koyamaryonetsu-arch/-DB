@@ -220,7 +220,7 @@ export const M13_STAR = {
   m16b_pp_bounce: ['c16b_popper', '全身（はずむ）'], m16b_pp_pop: ['c16b_popper', '全身（ふくらむ）'], m16b_mt_dance: ['c16b_moth', '全身と、火の粉'], m16b_mt_powder: ['c16b_moth', '全身と、羽の粉'],
   m16c_yk_drop: ['c16c_yeti', '全身（おじぎ）と、かさの雪'], m16c_yk_kasa: ['c16c_yeti', '全身と、きのこのかさ'], m16c_sl_slide: ['c16c_seal', '全身（すべる）'], m16c_sl_floor: ['c16c_seal', '全身と、みがいた床'],
   m16c_ln_flame: ['c16c_lantern', '全身と、青い火'], m16c_ln_quiet: ['c16c_lantern', '全身と、静かなあかり'], m16c_ow_snow: ['c16c_owl', '全身と、ふぶき'], m16c_ow_futon: ['c16c_owl', '全身と、羽ぶとん'],
-  m16k_sit: [D, '落ちてくるこうらの岩'], m16k_rock: [D, '転がる岩'], m16k_sigh: [D, '熱い息'], m16k_red: [D, 'ひびと、赤い所'], m16k_thud: [D, '固まった岩'], m16k_light: [D, 'のびのびのしるし'], m16k_dash: [D, '足あとと、土けむり'], m16k_tap: [D, 'こうらの赤い所'],
+  m16k_sit: [D, '落ちてくるこうらの岩'], m16k_rock: [D, '転がる岩'], m16k_sigh: [D, '熱い息'], m16k_red: [D, 'ひびと、赤い所'], m16k_thud: [D, '固まった岩'], m16k_light: [D, 'のびのびのしるし'], m16k_dash: [D, '足跡と、土けむり'], m16k_tap: [D, 'こうらの赤い所'],
   m16m_bow: [K, '頭の毛と、雪'], m16m_tail: [K, 'しっぽ'], m16m_breath: [K, '白い息'], m16m_shake: [K, 'ふるえのしるしと、雪'], m16m_slide: [K, 'なだれの雪'], m16m_see: [K, 'きょろきょろのしるし'], m16m_pole: [K, 'おじぎのしるしと、柱'], m16m_hug: [K, 'くっつく2人'], m16m_hugpal: [K, 'くっつく人と、相棒'], m16m_dive: [K, '毛のかべ'],
 };
 const HEAVY = { m16b_pp_bounce: 'drive', m16c_yk_drop: 'drop', m16k_sit: 'drop', m16k_thud: 'drop', m16m_bow: 'drop', m16m_slide: 'drop' };
