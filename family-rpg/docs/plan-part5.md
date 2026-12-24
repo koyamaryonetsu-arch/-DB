@@ -451,11 +451,11 @@
 - **印で変わる絵**: prints と scenery の `flag`・`not`。2.5D でその場で変えるには、地図に `land16: true`
 - **湯気**: 湯だまり・赤い川・VENT は自動。足すなら `map.steam: [{ x, y, r?, k?: 'hot', flag?, not? }]`。画面に18か所まで。遅い端末では `skyFx.quality`（1 → 0.6 → 0.32）で湯気と雪つぶを減らす（体の雪は残す）
 - **体の雪**（`render/c16a-snow.js`）: 境目で止まると約4秒で右半分に。台本では役者 `snow16` がいる間、全員に必ず出る（役者の `shadow: false` には出ない）。顔と服の色はほとんど変えない
-- **遠くの山**: `map.far16: [y0, y1]`（北へ行くほど見える。y1 は地図の北のはしから10マス以上あける）か、役者 `far16`。形は第1章の丘の絵（`peaks`）と同じ
+- **遠くの山**: `map.far16: [y0, y1]`（北へ行くほど見える。y1 は地図の北のはしから10マス以上あける）か、役者 `far16`。山のすそは、かすみと森の向こうに消える。形は第1章の丘の絵（`peaks`）と同じ
 - **戦いの背景** `c16a_valley`・`c16a_cave`（夜も。`render/c16a-bg.js`）。地図の外は `outside: 'c16valley'`
-- **明かり**: LAMP・赤い水しょう・氷の水しょう・SHARD は夜に光る。穴の光は `nightGlow: [{ x, y, r: 2.2, col: [130, 200, 255] }]`
+- **明かり**: 夜は、ちょうどよい湯と熱い湯に、桃色の光と灯りの映りこみが出る。LAMP・赤い水しょう・氷の水しょう・SHARD は夜に光る。穴の光は `nightGlow: [{ x, y, r: 2.2, col: [130, 200, 255] }]`
 - **赤と青は形でも分ける**: 赤＝ほのおの形の湯気、青＝雪の結晶
-- たしかめ方: `test/c16a-art.test.js`
+- たしかめ方: `test/c16a-land.test.js`
 
 ### 実装メモ（第2章 第1幕 戦いと 品。第156回。幕は 閉じた まま）
 **ファイル**: `shared/data/` の `monsters-c16a.js`・`abilities-c16a.js`・`encounters-c16a.js`・`companions-c16a.js`・`items-c16a.js`・`boss-hints-c16a.js`、`shared/battle-c16a.js`、`client/battle-c16a.js`、`client/render/skfx-m12.js`・`skfx-m12-props.js`、`tools/sim-ch15.mjs`（`nobose`）、`test/c16a-b.test.js`・`test/c16a-hidden-r156.test.js`。旗と 約束の 名前は `maps/c16a-flags.js`

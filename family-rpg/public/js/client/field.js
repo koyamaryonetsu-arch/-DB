@@ -7,7 +7,7 @@ import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 // 第150回: 第5部の 立って いる 物・草・大足あと（c15-scenery.js）・朝夕と 夜の 光・首長の 群れ
 import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './render/c15-scenery.js';
 import { c15Light, light2D } from './render/c15-light.js';
-import { drawAir16 } from './render/c16a-air.js';
+import { drawAir16, bathLamps } from './render/c16a-air.js';
 import { drawFar16 } from './render/c16a-bg.js';
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
@@ -1210,6 +1210,7 @@ export class Field {
       const p = P(x + 0.5, y + 0.8, 0.4);
       out.push({ x: p.x, y: p.y, r: 3.4 * r * p.k, col: NIGHT_GLOW[id] ? null : this.glowOf(x, y)?.col });
     }
+    if (m.land16) bathLamps(this, P, out); // 第156回: 夜の 湯
     for (const [x, y, r] of this.qs?.glow || []) { const p = P(x, y, 0.4); out.push({ x: p.x, y: p.y, r: r * p.k, col: null }); } // 第151回: 遊びの 場面の 明かり
     return out;
   }
@@ -1476,7 +1477,7 @@ export class Field {
     this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
     drawFar16(this, ctx, this.vw, this.vh, P); // 第156回: 遠くの 火の 山と 氷の 山
-    if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
+    if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 
   // ───────────── 2.5D で かく ─────────────
