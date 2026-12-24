@@ -18,7 +18,7 @@ import { tileCanvas } from './tiles.js';
 import { C15A_STAND, isC15a } from './tiles-c15a.js';
 import { groundArt } from './c15b-ground.js'; // 第151回: 岩の 上・うずまきの 草（prints の art）
 
-const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`];
+const TS = 16, t = (k) => T[`C15A_${k}`], c = (k) => T[`C15C_${k}`], d = (k) => T[`C15D_${k}`], e16 = (k) => T[`C16A_${k}`], b16 = (k) => T[`C16B_${k}`], c16 = (k) => T[`C16C_${k}`];
 // 第2章: 絵を 場所の 雪の 量（0 夏〜1 冬）で えらぶ。いちばん おわりの 物が、ならびの 番号を かえす
 const by3 = (s) => (s < 0.3 ? 0 : s < 0.72 ? 1 : 2);
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
@@ -41,14 +41,22 @@ export const SCENE_OF = {
   [e16('BLOOM')]: [['vbloom0', 'vbloom1', 'vbloom2', 'vbloom3', 'vbloom4'], 0.5, 0.8, 0.14, (s) => Math.min(4, Math.floor(s * 5.2))], [e16('STUMP')]: [['vstump0', 'vstump1'], 0.5, 0.86, 0, (s) => (s > 0.5 ? 1 : 0)], [e16('VENT')]: [['vent'], 0.5, 0.86, 0],
   [e16('REDGEM')]: [['redgem'], 0.5, 0.88, 0.04], [e16('ICEGEM')]: [['icegem'], 0.5, 0.88, 0.04], [e16('STAL')]: [['ystal0', 'ystal1'], 0.5, 0.88, 0.06], [e16('SHARD')]: [['yshard'], 0.5, 0.88, 0.04], [e16('TENT')]: [['vtent'], 1, 1.85, 0], [e16('TOWEL')]: [['ytowel'], 0.5, 0.86, 0], [e16('OKE')]: [['yoke'], 0.5, 0.88, 0],
   [e16('SIGN')]: [['ysign'], 0.5, 0.86, 0], [e16('LAMP')]: [['ylamp0'], 0.5, 0.88, 0], [e16('WEIR_R')]: [['weirr0'], 1.5, 0.9, 0], [e16('WEIR_R_ON')]: [['weirr1'], 1.5, 0.9, 0], [e16('WEIR_B')]: [['weirb0'], 1.5, 0.9, 0], [e16('WEIR_B_ON')]: [['weirb1'], 1.5, 0.9, 0], // せきは よこ 3マス（左の マスに。のこり 2つは FILL）
+  // 第157回 第2章 第2幕・第3幕（絵は c16bc-scene-parts.js。よこ 3マスの 物は まん中の マス・よこ 2マスの 物は 左の マスに。のこりは FILL）
+  [b16('GEM')]: [['fgem'], 0.5, 0.88, 0.04], [b16('GEMS')]: [['fgems'], 0.5, 0.86, 0.1], [b16('ROCK')]: [['frock0', 'frock1'], 0.5, 0.88, 0.06], [b16('PILLAR')]: [['fpillar0', 'fpillar1'], 0.5, 0.9, 0], [b16('VENT')]: [['ffvent'], 0.5, 0.88, 0], [b16('TREE')]: [['ftree0', 'ftree1'], 0.5, 0.86, 0.1], [b16('LAMP')]: [['flamp'], 0.5, 0.88, 0], [b16('LAMP_ON')]: [['flampon0'], 0.5, 0.88, 0],
+  [b16('NEST')]: [['fnest'], 1, 0.86, 0], [b16('SIGN')]: [['fsign16'], 0.5, 0.86, 0], [b16('TABLE')]: [['ftable'], 0.5, 0.88, 0], [b16('TABLE_ON')]: [['ftableice0'], 0.5, 0.88, 0], [b16('SPOT')]: [['fspot'], 0.5, 0.84, 0], [b16('ROOT')]: [['froot'], 0.5, 0.9, 0], [b16('ROOT_ON')]: [['frooton0'], 0.5, 0.9, 0],
+  [c16('ICE')]: [['iblock'], 0.5, 0.88, 0], [c16('GEM')]: [['icegem'], 0.5, 0.88, 0.04], [c16('TREE')]: [['vtree2', 'vpine', 'vpine'], 0.5, 0.86, 0.1], [c16('ROCK')]: [['vrock2'], 0.5, 0.88, 0.06], [c16('PILLAR')]: [['ipillar0', 'ipillar1'], 0.5, 0.88, 0], [c16('SPIKE')]: [['ispike0', 'ispike1'], 0.5, 0.88, 0.05], [c16('DRIFT')]: [['idrift0', 'idrift1'], 0.5, 0.86, 0.08], [c16('FOSSIL')]: [['ifossil'], 0.5, 0.9, 0], [c16('SIGN')]: [['isign'], 0.5, 0.86, 0],
+  [c16('DOOR')]: [['idoor'], 0.5, 0.9, 0], [c16('DOOR_ON')]: [['idooron'], 0.5, 0.9, 0], [c16('LAMP')]: [['ilamp'], 0.5, 0.86, 0], [c16('LAMP_ON')]: [['ilampon0'], 0.5, 0.86, 0], [c16('WORD')]: [['iword0'], 0.5, 0.9, 0], [c16('WORD_L')]: [['iword1'], 0.5, 0.9, 0], [c16('WORD_R')]: [['iword2'], 0.5, 0.9, 0], [c16('WORD_U')]: [['iword3'], 0.5, 0.9, 0], [c16('WORD_D')]: [['iword4'], 0.5, 0.9, 0],
+  [c16('OVEN')]: [['ioven'], 1, 0.9, 0], [c16('OVEN_ON')]: [['iovenon0'], 1, 0.9, 0], [c16('TABLE')]: [['itable'], 0.5, 0.88, 0], [c16('TABLE_ON')]: [['itableem0'], 0.5, 0.88, 0], [c16('ROOT')]: [['iroot'], 0.5, 0.9, 0], [c16('ROOT_ON')]: [['irooton0'], 0.5, 0.9, 0],
   [d('ROCK')]: [['drock0', 'drock1'], 0.5, 0.88, 0.06], [d('TUSK')]: [['tusk0', 'tusk1', 'tusk2'], 0.5, 0.86, 0.06], [d('GLOW')]: [['glowshroom'], 0.5, 0.86, 0.06], [d('SKULL')]: [['skullrock'], 1.5, 0.9, 0], [d('LAMP')]: [['blamp0'], 0.5, 0.86, 0], [d('SIGN')]: [['fsign'], 0.5, 0.86, 0],
 };
-const ANIM = { ylamp0: [2, 660], blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
+const ANIM = { flampon0: [2, 640], ftableice0: [2, 900], frooton0: [2, 900], ilampon0: [2, 640], iovenon0: [2, 520], itableem0: [2, 640], irooton0: [2, 900], ylamp0: [2, 660], blamp0: [2, 620], fire0: [4, 150], pearl0: [2, 900], fall0: [4, 130], pot0: [4, 170], lamp0: [2, 700] }; // 名前の おわりの 数字が コマ
 const SIZE = { vbloom0: 0.8, vbloom1: 0.8, vbloom2: 0.8, vbloom3: 0.8, vbloom4: 0.8, vbush0: 0.9, vbush1: 0.9, vbush2: 0.9, palm: 0.72, tree: 0.86, umbrella: 0.92, bigshell: 0.94 };
 const LOW = new Set(['nest', 'birdnest']); // 人が 上に のる
-const FLIPS = /^(vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
+// 第157回: かべの すぐ 前に 立つ 高い 物。2.5D では 上へ いくほど 手前に よせる（かべの 上の 面に 切られない ように）。OPEN … 人が 中に 立つ 口は、人の うしろに かく
+const WALLY = /^(froot|iroot|idoor|iword|ifossil)/, OPEN = /^(froot|iroot)on/;
+const FLIPS = /^(fgem|frock|fpillar|ftree|ispike|idrift|ipillar|vtree[02]|vpine|vbush[02]|vrock[02]|vbloom|ystal|redgem|icegem|yshard|jtree|broad|orchid|bones|dtree|redbush|drock|tusk|glowshroom|tall|thick|reed|fern|rock|tree|umbrella|bone|coral)/;
 let set = null, last = null; const sets = new Map();
-const FIRST = /^(fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
+const FIRST = /^(flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
 export function sceneSet() { return last || set || (set = setOf(Object.keys(SCENE_PARTS).filter((k) => !SCENE_PARTS[k].c))); }
 // 第3・4幕の 絵（大きい）が ある 地図は、その 地図で つかう 絵だけを 1まいに ならべる（とびら・旗で あとから 出る 物も 入れて おく）。さいきんの 3まいまで
@@ -211,7 +219,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     if (e.done === 2) return;
     const a = ANIM[e.k], k = a ? e.k.replace(/0$/, Math.floor(now / a[1]) % a[0]) : e.k, X = e.x * TS - camX, Y = e.y * TS - camY, { P } = e;
     if (X + P.w * e.s < 0 || X - P.w * e.s > vw || Y - P.h * e.s > vh || Y + 8 < 0 || !A.has(k)) return;
-    objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : e.y, draw: () => {
+    objs.push({ y: LOW.has(e.k) ? e.y - 0.9 : OPEN.test(e.k) ? e.y - 0.6 : e.y, draw: () => {
       const [ax, ay, w, h] = A.at[k], K = A.k, z = e.s, [lean, low] = bend(e, folk, now);
       ctx.save(); ctx.transform(e.flip ? -z : z, 0, -lean * z, low * z, X, Y); ctx.drawImage(A.canvas, ax * K, ay * K, w * K, h * K, -P.x, -P.y, w, h); ctx.restore();
     } });
@@ -347,7 +355,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
@@ -359,6 +367,7 @@ const VERT = `
   up15 *= low15;
   vec3 transformed = b15 + vec3(aSide.x + lean15 * up15, 0.0, 0.0) + uUp * up15;
   transformed += normalize(cameraPosition - b15) * uPull;
+  if (w15 <= 0.0 && aLay.y > 0.0) { vec3 q15 = cameraPosition - transformed; transformed += q15 * (aLay.y * up15 - aLay.x) / length(q15); }
 `;
 export class Scene3D {
   constructor(THREE, UP, pull) { this.THREE = THREE; this.UP = UP; this.pull = pull; this.now = { value: 0 }; this.folk = { value: Array.from({ length: 8 }, () => new THREE.Vector3()) }; }
@@ -398,6 +407,7 @@ export class Scene3D {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aBase', new THREE.Float32BufferAttribute(base, 4)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 4)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);
+    L.forEach((e, i) => { if (WALLY.test(e.k)) for (let k = 0; k < 4; k++) this.lay.array.set(OPEN.test(e.k) ? [0.5, 0.65] : [0, 0.4], (i * 4 + k) * 2); });
     L.forEach((e, i) => { if (e.flat) for (let k = 0; k < 4; k++) this.lay.array.set([e.flat, e.lay], (i * 4 + k) * 2); });
     this.mat = this.material(A); this.ver = A.ver; this.set = A;
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; group.add(this.mesh); materials.push(this.mat);
