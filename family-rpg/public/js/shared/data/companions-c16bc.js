@@ -1,5 +1,6 @@
 // 第5部 第2章 第2幕「火の山」・第3幕「氷の山」の 魔物の 仲間（companions.js で まぜる。きまりは companions-c16a.js と おなじ）
 // ・どの 魔物も 自分だけの 技 2つ（m16b_〜・m16c_〜）・覚え方は 1ぴきずつ ちがう 形・まぜ配合で 生まれる（mix）・系統配合の 子には ならない（noFamily）
+// ・アカリトカゲ（D）と フブクロウ（C）は 少し めずらしい（どの 章にも F〜C が いる 決まり。test/monsters-r43a.test.js）
 // ・rate は どれも 1回の 戦いで 5% より 上（メインの 約束: 4.5% いじょう）
 // ・ここは ほかの データを import しない
 export const FRIENDS_C16B = {
@@ -13,7 +14,7 @@ export const FRIENDS_C16B = {
   },
   // 魔法・あかり
   c16b_crystal: {
-    rate: 1 / 15, mix: ['material'], names: ['アカリン', 'きらすけ', 'ランプ', 'ヒカルト'],
+    rate: 1 / 21, mix: ['material'], names: ['アカリン', 'きらすけ', 'ランプ', 'ヒカルト'],
     growth: { hp: 1.15, mp: 1.2, str: 0.8, def: 1.2, agi: 0.7, mag: 1.4, heal: 0.4 },
     learn: [[1, 'gira'], [8, 'm16b_cr_shine'], [19, 'begirama'], [38, 'm16b_cr_lamp'], [61, 'merazoma']],
     gear: { weapons: ['staff', 'claw'], armor: ['robe'], shield: false, head: false },
@@ -63,7 +64,7 @@ export const FRIENDS_C16C = {
   },
   // ねむい・風
   c16c_owl: {
-    rate: 1 / 16, mix: ['spirit'], names: ['ホワホワ', 'ネボスケ', 'ふくたろう', 'ウトリン'],
+    rate: 1 / 21, mix: ['spirit'], names: ['ホワホワ', 'ネボスケ', 'ふくたろう', 'ウトリン'],
     growth: { hp: 1.1, mp: 1.15, str: 0.9, def: 0.9, agi: 1.2, mag: 1.2, heal: 0.6 },
     learn: [[1, 'm_bite'], [10, 'm16c_ow_snow'], [26, 'rariho'], [39, 'm16c_ow_futon'], [60, 'mikawashi']],
     gear: { weapons: ['claw', 'fan'], armor: ['cloth'], shield: false, head: false },

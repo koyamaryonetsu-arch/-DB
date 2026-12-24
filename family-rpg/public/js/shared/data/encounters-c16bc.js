@@ -30,10 +30,10 @@ export const ENCOUNTERS_C16C = {
   ],
   // 息の 文字の 洞くつ
   [C16C_TABLE.cave]: [
-    { w: 4, group: [['c16c_lantern', 1, 2]] },
-    { w: 4, group: [['c16c_owl', 1, 1]] },
+    { w: 5, group: [['c16c_lantern', 1, 2]] },
+    { w: 2, group: [['c16c_owl', 1, 1]] },
     { w: 2, group: [['c16c_lantern', 1, 1], ['c16c_owl', 1, 1]] },
-    { w: 1, group: [['c16c_seal', 1, 1], ['c16c_lantern', 1, 1]] },
+    { w: 3, group: [['c16c_seal', 1, 1], ['c16c_lantern', 1, 1]] },
   ],
 };
 
