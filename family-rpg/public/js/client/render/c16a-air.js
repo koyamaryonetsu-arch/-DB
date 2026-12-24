@@ -9,10 +9,10 @@ import { snowAt } from '../../shared/c16a-half.js';
 import { makeCanvas } from './pixel.js';
 
 const H = (i, s) => hash2(i, s, 1561), TAU = Math.PI * 2, mod = (a, n) => ((a % n) + n) % n;
-let art = null;
+let art = null, paper = null, dirty = false;
 // 湯気 1かたまり: まるい こぶを かさねて、ふちは やわらかく
 function puff(w, h, l, C) {
-  const c = makeCanvas(w * 2, h * 2), g = c.getContext('2d'); g.scale(2, 2);
+  const c = makeCanvas(w, h), g = c.getContext('2d');
   for (const [x, y, r] of l) for (const [k, a, col] of [[1.24, 0.2, C[0]], [1, 0.34, C[1]], [0.72, 0.4, C[2]]]) { const q = g.createRadialGradient(x - r * 0.12, y - r * 0.16, r * k * 0.35, x, y, r * k); q.addColorStop(0, `rgba(${col},${a})`); q.addColorStop(0.72, `rgba(${col},${a * 0.8})`); q.addColorStop(1, `rgba(${col},0)`); g.fillStyle = q; g.fillRect(x - r * k, y - r * k, r * k * 2, r * k * 2); }
   c.w = w; c.h = h; return c;
 }
@@ -31,33 +31,43 @@ function vents(m) {
   let l = mem.get(m); if (l) return l; l = [];
   for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const id = m.tiles[y * m.w + x], h = hash2(x, y, 1563);
-    if ((id === T.C16A_MILK || id === T.C16A_CPOOL) && h < 0.2) l.push({ x: x + 0.5, y: y + 0.7, r: 1.15 + h * 2, a: 0.62 });
+    if ((id === T.C16A_MILK || id === T.C16A_CPOOL) && h < 0.11) l.push({ x: x + 0.5, y: y + 0.7, r: 1.4 + h * 4, a: 0.7 });
     else if (id === T.C16A_VENT) l.push({ x: x + 0.5, y: y + 0.4, r: 1.1, a: 0.85, fast: 1 }, { x: x + 0.55, y: y + 0.4, r: 0.9, a: 0.7, fast: 1 });
-    else if (id === T.C16A_RED && h < 0.1) l.push({ x: x + 0.5, y: y + 0.7, r: 0.8, a: 0.6, k: 'hot' });
+    else if (id === T.C16A_RED && h < 0.15) l.push(h < 0.07 ? { x: x + 0.5, y: y + 0.7, r: 0.85, a: 0.7, k: 'hot' } : { x: x + 0.5, y: y + 0.7, r: 0.8 + h, a: 0.65 }); // 熱い 湯だと 分かる ように 白い 湯気も
   }
   for (const s of m.steam || []) l.push({ r: 1.2, a: 0.75, ...s });
-  mem.set(m, l); return l;
+  l.forEach((s, i) => { s.i = i; }); mem.set(m, l); return l;
 }
 export function drawAir16(f, ctx, P, flat) {
   const m = f.map; if (!m || (!m.half && !m.steam)) return;
   const A = arts(), t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, at = (x, y, up) => { if (flat) { const p = P(x, y); p.y -= up * p.k; return p; } return P(x, y, up); };
-  const was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha; ctx.imageSmoothingEnabled = true;
-  // 湯気: 2つの かたまりが かわりばんこに のぼって きえる
-  vents(m).forEach((s, i) => {
-    if (Math.abs(s.x - cx) > 15 || s.y - cy > 11 || cy - s.y > 17 || (s.flag && !f.hasFlag(s.flag)) || (s.not && f.hasFlag(s.not))) return;
+  const was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha;
+  // 湯気: 2つの かたまりが かわりばんこに のぼって きえる。画面に 18か所まで（近い 物から）
+  const wx = flat ? vw / 32 + 2 : 11, up = flat ? vh / 32 + 1 : 14, dn = flat ? vh / 32 + 3 : 8;
+  let l = vents(m).filter((s) => Math.abs(s.x - cx) < wx && s.y - cy < dn && cy - s.y < up && (!s.flag || f.hasFlag(s.flag)) && !(s.not && f.hasFlag(s.not)));
+  if (l.length > 18) l = l.map((s) => [Math.hypot(s.x - cx, s.y - cy), s]).sort((a, b) => a[0] - b[0]).slice(0, 18).map((q) => q[1]);
+  // 湯気は 小さな 紙（せかいの 1ドット = 1画素）に まとめて かいて、かいた 所だけを 1回で のせる ＝ 重なっても 軽い
+  const W = Math.ceil(vw), Hh = Math.ceil(vh); if (!paper || paper.width !== W || paper.height !== Hh) paper = makeCanvas(W, Hh);
+  const g = paper.getContext('2d'); g.globalAlpha = 1; if (dirty) g.clearRect(0, 0, W, Hh); g.imageSmoothingEnabled = true; let x0 = W, y0 = Hh, x1 = 0, y1 = 0;
+  l.forEach((s) => {
+    const i = s.i;
     for (const q of [0, 0.5]) {
       const T0 = s.fast ? 2300 : 4200 + H(i, 1) * 1600, u = (t / T0 + H(i, 2) + q) % 1, c = s.k === 'hot' ? A.puffs[2] : A.puffs[(i + (q ? 1 : 0)) & 1];
       const p = at(s.x + Math.sin(u * 3 + i) * 0.22 + u * 0.3, s.y, 0.15 + u * (s.k === 'hot' ? 1.1 : 1.9) * s.r), z = p.k / 16 * s.r * (0.5 + u * 0.75), w = c.w * z, h = c.h * z;
       if (p.x + w < 0 || p.x - w > vw || p.y + h < 0 || p.y - h > vh) continue;
-      ctx.globalAlpha = Math.sin(Math.PI * Math.min(1, u * 1.04)) * s.a; ctx.drawImage(c, p.x - w / 2, p.y - h * 0.7, w, h);
+      g.globalAlpha = Math.max(0, Math.sin(Math.PI * Math.min(1, u * 1.04))) * s.a; g.drawImage(c, p.x - w / 2, p.y - h * 0.7, w, h);
+      x0 = Math.min(x0, p.x - w / 2); x1 = Math.max(x1, p.x + w / 2); y0 = Math.min(y0, p.y - h * 0.7); y1 = Math.max(y1, p.y + h * 0.3);
     }
   });
+  x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(Hh, Math.ceil(y1)); dirty = x1 > x0 && y1 > y0;
+  if (dirty) { ctx.imageSmoothingEnabled = true; ctx.drawImage(paper, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0); }
+  ctx.imageSmoothingEnabled = false;
   // 右: 雪の つぶ（7つに 1つは けっしょうの 形）・左: 花びらと 光る 綿毛
   if (m.half && m.half.air !== false) {
-    const N = 120, RX = 26, RY = 20;
+    const N = 90, RX = 26, RY = 20;
     for (let i = 0; i < N; i++) {
       const h = H(i, 7), T0 = 5200 + H(i, 5) * 4200, u = (t / T0 + H(i, 6)) % 1, x = cx - RX / 2 + mod(H(i, 3) * RX - cx + Math.sin(u * 5 + i) * 0.35, RX), y = cy - RY * 0.62 + mod(H(i, 4) * RY - cy, RY), s = snowAt(m, x, y);
-      if (s > 0.25 + h * 0.6) { const p = at(x, y, 6.5 * (1 - u)); if (p.x < -8 || p.x > vw + 8 || p.y < -8 || p.y > vh + 8) continue; ctx.globalAlpha = Math.min(1, (1 - u) * 7) * 0.95; const k = p.k / 16; if (i % 7 === 0) { const z = 7 * k; ctx.drawImage(A.flake, p.x - z / 2, p.y - z / 2, z, z); } else { const z = (i % 3 ? 1.2 : 1.9) * k; ctx.fillStyle = i % 2 ? '#ffffff' : '#dcecfb'; ctx.beginPath(); ctx.arc(p.x, p.y, z / 2 + 0.25, 0, TAU); ctx.fill(); } }
+      if (s > 0.25 + h * 0.6) { const p = at(x, y, 6.5 * (1 - u)); if (p.x < -8 || p.x > vw + 8 || p.y < -8 || p.y > vh + 8) continue; ctx.globalAlpha = Math.min(1, (1 - u) * 7) * 0.95; const k = p.k / 16; if (i % 7 === 0) { const z = 7 * k; ctx.drawImage(A.flake, p.x - z / 2, p.y - z / 2, z, z); } else { const z = (i % 3 ? 1 : 1.7) * k; ctx.fillStyle = i % 2 ? '#ffffff' : '#d4e6fa'; ctx.fillRect(p.x - z / 2, p.y - z / 2, z, z); } }
       else if (i % 5 === 0 && s < 0.3) { const p = at(x + u * 1.6, y, 0.6 + Math.sin(u * TAU + i) * 0.3 + (1 - u) * 2.2), z = 4.2 * p.k / 16; if (p.x < -8 || p.x > vw + 8 || p.y < -8 || p.y > vh + 8) continue; ctx.globalAlpha = Math.sin(Math.PI * u); ctx.drawImage(A.petal[i % 3], p.x - z / 2, p.y - z / 2, z, z * (0.5 + 0.5 * Math.abs(Math.sin(t / 300 + i)))); }
     }
   }

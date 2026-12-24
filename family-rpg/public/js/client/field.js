@@ -8,6 +8,7 @@ import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './render/c15-scenery.js';
 import { c15Light, light2D } from './render/c15-light.js';
 import { drawAir16 } from './render/c16a-air.js';
+import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
 import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
@@ -1246,6 +1247,7 @@ export class Field {
     this.heroes.tick();
     if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.covered()) return;
+    stepSnow16(this, this.lastDt || 16); // 第156回: さかい目で 体の 半分に 雪
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1942,6 +1944,7 @@ export class Field {
       }
       const cv = c.canvas();
       if (cv) this.drawFine(cv, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
+      if (cv && this.snowMem?.at.size) snowOver2D(this, cv, x, y, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
       return;
     }
     // こまかい え（res 4 など）は 見た目の 大きさで おく
@@ -1956,6 +1959,7 @@ export class Field {
       this.ctx.fillRect(Math.round(px + (w - sw) / 2) + 4, py + h - 3, sw - 8, 2);
     }
     this.drawFine(c, px, py, w, h);
+    if (this.snowMem?.at.size) snowOver2D(this, c, x, y, px, py, w, h);
   }
 
   // がめんより こまかい え は なめらかに ちぢめる（ドットが ぬけて ギザギザに ならないように）

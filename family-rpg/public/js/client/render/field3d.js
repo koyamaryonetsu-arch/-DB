@@ -33,6 +33,7 @@ import { kingHere } from '../c15d-view.js';
 import { King3D } from './c15d-king.js'; // 第154回: 大あごの王
 import { C15C_WALLS } from './tiles-c15c.js';
 import { C15D_WALLS } from './tiles-c15d.js';
+import { snow3D, snowOf } from './c16a-snow.js';
 import { C16A_WALLS } from './tiles-c16a.js'; // 第156回 第5部 第2章
 import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
 import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
@@ -1152,6 +1153,7 @@ export class Field3D {
       const map = this.tex(canvas);
       const mat = sp.material;
       if (mat.map !== map) mat.map = map;
+      if (f.snowMem || mat.userData.snow16) snow3D(mat, canvas, f.snowMem ? snowOf(f, e.key) : null); // 第156回
       const alpha = e.alpha ?? 1;
       if ((alpha < 1) !== mat.transparent) {
         mat.transparent = alpha < 1;

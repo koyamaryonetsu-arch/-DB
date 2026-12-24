@@ -3,6 +3,7 @@
 //     GRASS・SNOW・FLOWER … variant = ばしょ（4×4マス）＋ mask と 合わせて 4つの かどの 雪の 量（0〜7 を 3ビットずつ）
 //     ほかの 地面 … variant = ばしょ ＋ 雪の 量 16だん（mask は となりの 地面の 入りこみ。第1幕と おなじ）
 //   ・川: RED（熱い）・BLUE（冷たい）・MILK（まざった 湯）。mask の 下 4ビット … 岸の かど・上 4ビット … MILK の かど
+//   ・LOGS（丸太の 橋）: 川は 橋の 所だけ まっすぐに。橋は 川の 両がわへ 1マスずつ 長く おく（岸に のって 見える）
 //   ・立って いる 物の 絵は c16a-scene-parts.js
 import { T } from '../../shared/tiles.js';
 import { snowAt } from '../../shared/c16a-half.js';
@@ -73,26 +74,42 @@ const dirt = over(dirtPx, (s) => [mix('#5aa850', '#ffffff', sm(0.3, 0.6, s)), 0.
 // ───── 川 ─────
 // よこ 64・たて 16 で つながる むら（たてに 流れる）
 const flow = (X, Y, nx, ny, s) => { const kx = 64 / nx, ky = 16 / ny, A = Math.floor(X / kx), B = Math.floor(Y / ky), u = X / kx - A, w = Y / ky - B, q = (i, j) => H(mod(i, nx), mod(j, ny), s), a = u * u * (3 - 2 * u), b = w * w * (3 - 2 * w); return (q(A, B) * (1 - a) + q(A + 1, B) * a) * (1 - b) + (q(A, B + 1) * (1 - a) + q(A + 1, B + 1) * a) * b; };
-// 赤い 川: ほのおの 形の 金色の 波がしら
-const redPx = (X, Y0, f) => { const Y = Y0 - f * 4, n = flow(X, Y, 16, 2, 671), q = Math.sin((Y + Math.sin(X * Math.PI / 8) * 3.2 + Math.sin(X * Math.PI / 32 + 1) * 5) * Math.PI / 8), z = flow(X, Y, 20, 1, 673); return q > 0.86 && z > 0.5 ? '#fff0b4' : q > 0.6 && z > 0.42 ? '#ffc46c' : q > 0.2 && z > 0.6 ? '#ffa552' : n < 0.27 ? '#d9603c' : n > 0.72 ? '#f8935a' : '#ec7a48'; };
+// 赤い 川: 熱い 湯。明るい だいだい色に、金色の 波がしらと 白い あわ
+const redPx = (X, Y0, f) => {
+  const Y = Y0 - f * 4, n = flow(X, Y, 16, 2, 671), q = Math.sin((Y + Math.sin(X * Math.PI / 8) * 2.4 + Math.sin(X * Math.PI / 32 + 1) * 5) * Math.PI / 8), z = flow(X, Y, 20, 1, 673);
+  const bx = mod(X, 16) - 8, by = mod(Y + (X >> 4) * 6, 16) - 8, k = H(mod(X >> 4, 4), 5, 675), d = Math.hypot(bx - (k - 0.5) * 8, by); // あわ
+  if (k > 0.3) { if (d < 1.2) return '#ffe6c0'; if (d < 2.2) return bx + by < (k - 0.5) * 8 ? '#fff6e0' : '#f9a870'; if (Math.hypot(bx - (k - 0.5) * 8 - 3.6, by - 2.6) < 0.9) return '#fff0d4'; }
+  return q > 0.9 && z > 0.5 ? '#fff0c0' : q > 0.6 && z > 0.44 ? '#ffcf88' : n < 0.25 ? '#ee7646' : n > 0.7 ? '#ffaa72' : '#f98e56';
+};
 // 青い 川: 細かい 氷の かけら（ひし形）が 流れる
 const bluePx = (X, Y0, f) => { const Y = Y0 - f * 4, n = flow(X, Y, 16, 2, 681), z = flow(X, Y, 14, 1, 683), cx = mod(X, 16) - 8, cy = mod(Y + (X >> 4) * 5, 16) - 8, k = H(mod(X >> 4, 4), 3, 685), d = Math.abs(cx - (k - 0.5) * 7) + Math.abs(cy) * 1.5, r = k > 0.36 ? 3.2 + k * 1.4 : 0; if (r && d < r) return d > r - 1.4 ? '#a8dcf4' : cy < 0 ? '#ffffff' : '#e4f6ff'; const q = Math.sin((Y + Math.sin(X * Math.PI / 16) * 2) * Math.PI / 8); return q > 0.8 && z > 0.56 ? '#c4ecfb' : q > 0.5 && z > 0.6 ? '#7cc8ee' : n < 0.27 ? '#3482c4' : n > 0.72 ? '#5cb6e8' : '#469ed8'; };
-// 湯だまり: 白い 湯に、赤と 青の うず
-const milkPx = (X, Y, f) => { const n = wide(X, Y, 8, 691) * 0.55 + wide(X, Y, 4, 693) * 0.45, a = Math.sin((n * 2.2 + f / 4) * Math.PI * 2), w = wide(X, Y, 4, 695) * 0.6 + wide(X, Y, 8, 696) * 0.4, q = n > 0.52; return a > 0.975 ? '#f4fffa' : a > 0.88 ? '#d6f4ec' : w > 0.66 ? (q ? '#e2ddcc' : '#d6dcc8') : w < 0.34 ? (q ? '#acdeea' : '#9ed6e6') : q ? '#bcebe2' : '#aee3dc'; };
+// 湯だまり: 白い 湯。赤い 川の がわは うすい 桃色・青い 川の がわは うすい 水色が、大きな うずで まざる（色は 雪の 量 s で かわる ＝ よこに くり返さない）
+const milkPx = (X, Y, f, s = 0.5) => {
+  const w1 = wide(X, Y, 4, 691) - 0.5, w2 = wide(X, Y, 8, 693) - 0.5, u = s + w1 * 1.15 + w2 * 0.45, g = Math.sin((u * 2.1 + f / 4) * Math.PI * 2), A = wide(X, Y, 8, 695);
+  const c = u < 0.5 ? mix('#f9d3c6', '#eef3ea', cl(u * 2.1 + 0.05)) : mix('#eef3ea', '#aadcef', cl((u - 0.5) * 2.1)); // なめらかな うず
+  if (g > 0.93 && A > 0.62) return '#ffffff'; return g > 0.6 ? mix(c, '#ffffff', 0.3) : g < -0.75 ? mix(c, '#8cc8d8', 0.14) : c;
+};
 const LV2 = [0, 0.51], bank = (m, x, y) => { const s = (k) => k * k * (3 - 2 * k), u = (x + 0.5) / 16, w = (y + 0.5) / 16, U = (u + s(u)) / 2, V = (w + s(w)) / 2, a = LV2[m & 1], b = LV2[(m >> 1) & 1], c = LV2[(m >> 2) & 1], d = LV2[(m >> 3) & 1]; return ((a * (1 - U) + b * U) * (1 - V) + (d * (1 - U) + c * U) * V) / 0.62; };
 const river = (px, E) => (p, v, f, m) => {
   const [X, Y] = place(v), S = lvl(v), lo = m & 15, hi = m >> 4;
   put(p, (x, y) => {
-    const s = S(x), B = px(X + x, Y + y, f);
+    const s = S(x), B = px(X + x, Y + y, f, s);
     if (lo) { const q = bank(lo, x, y) + wob(x, y, v); if (q > 0.46) return landPx(X + x, Y + y, s); if (q > 0.38) return E[0]; if (q > 0.29) return E[1]; if (q > 0.2) return mix(B, E[2], 0.55); }
-    if (hi) { const q = bank(hi, x, y) + (wide(X + x, Y + y, 16, 697) - 0.5) * 0.5; if (q > 0.42) return milkPx(X + x, Y + y, f); if (q > 0.24) return mix(B, milkPx(X + x, Y + y, f), sm(0.24, 0.42, q)); }
+    if (hi) { const q = bank(hi, x, y) + (wide(X + x, Y + y, 16, 697) - 0.5) * 0.5; if (q > 0.42) return milkPx(X + x, Y + y, f, s); if (q > 0.24) return mix(B, milkPx(X + x, Y + y, f, s), sm(0.24, 0.42, q)); }
     return B;
   });
 };
-const red = river(redPx, ['#e8b070', '#ffe2a0', '#c84c30']), blue = river(bluePx, ['#ffffff', '#cdeafa', '#286cac']), milk = river(milkPx, ['#d8c8b0', '#fff6e6', '#8cc4c8']);
+const red = river(redPx, ['#e8b888', '#fff0d0', '#ea7850']), blue = river(bluePx, ['#ffffff', '#cdeafa', '#286cac']), milk = river(milkPx, ['#d8c8b0', '#fff6e6', '#8cc4c8']);
 // 丸太の 橋・とび石
-const logs = (p, v, f, m) => { const [X] = place(v), S = lvl(v); put(p, (x, y) => { const k = mod(X + x, 5.334), i = Math.floor((X + x) / 5.334), e = y + (H(i, 3, 701) - 0.5) * 2, s = S(x); if ((m & 1 && y < 2) || (m & 4 && y > 13)) return y === 0 || y === 14 ? '#e0b888' : (X + x) % 8 < 1 ? '#5c4030' : '#a87c54'; if (s > 0.4 && wide(X + x, y, 16, 703) < (s - 0.3) * 1.1) return k < 1 ? '#c4d6ea' : '#eaf2fa'; return k < 1 ? '#5c4030' : k < 2 ? '#d0a070' : k > 4.4 ? '#8a6040' : H(X + x, e >> 1, 705) > 0.94 ? '#8a6040' : '#b4845a'; }); };
-const step = (p, v, f, m) => { ((m & 128) ? blue : red)(p, v, f, 0); const s = lvl(v)(8); p.ellipse(8, 9.4, 7, 5.4, m & 128 ? '#286cac' : '#b84428'); p.ellipse(8, 8.4, 6.8, 5.2, '#6e6670'); p.ellipse(8, 7.4, 6.4, 4.6, '#a49a98'); p.ellipse(7, 6.4, 4.6, 2.8, s > 0.5 ? '#f4f9ff' : '#cfc6bc'); if (s > 0.5) p.ellipse(8, 6.8, 5.8, 3.6, '#e6eff9'); };
+const logs = (p, v, f, m) => { // mask 1北・4南 … 川の がわ（手すりの 丸太）、2東・8西 … 橋の はし（横木）
+  const [X] = place(v), S = lvl(v); put(p, (x, y) => {
+    const k = mod(X + x, 5.334), i = Math.floor((X + x) / 5.334), e = y + (H(i, 3, 701) - 0.5) * 2, s = S(x), snowy = s > 0.4 && wide(X + x, y, 16, 703) < (s - 0.3) * 1.1;
+    if ((m & 1 && y < 3) || (m & 4 && y > 12)) { const q = m & 1 && y < 3 ? y : y - 13; return snowy && q < 2 ? '#ffffff' : q === 0 ? '#e8c498' : q === 1 ? ((X + x) % 16 < 2 ? '#fff0cc' : '#b8875c') : '#5c4030'; }
+    if ((m & 2 && x > 12) || (m & 8 && x < 3)) { const q = m & 8 && x < 3 ? x : x - 13; return snowy ? '#f4f9ff' : q === 0 ? '#dcb484' : q === 1 ? '#a87850' : '#5c4030'; }
+    if (snowy) return k < 1 ? '#c4d6ea' : '#eaf2fa'; return k < 1 ? '#5c4030' : k < 2 ? '#d0a070' : k > 4.4 ? '#8a6040' : H(X + x, e >> 1, 705) > 0.94 ? '#8a6040' : '#b4845a';
+  });
+};
+const step = (p, v, f, m) => { ((m & 128) ? blue : red)(p, v, f, 0); const s = lvl(v)(8); p.ellipse(8, 9.4, 7, 5.4, m & 128 ? '#286cac' : '#d8683c'); p.ellipse(8, 8.4, 6.8, 5.2, '#6e6670'); p.ellipse(8, 7.4, 6.4, 4.6, '#a49a98'); p.ellipse(7, 6.4, 4.6, 2.8, s > 0.5 ? '#f4f9ff' : '#cfc6bc'); if (s > 0.5) p.ellipse(8, 6.8, 5.8, 3.6, '#e6eff9'); };
 
 // ───── がけ: 夏は 赤い 岩に こけ、冬は 青い 岩に 雪と つらら ─────
 const facePx = (X, Y, y, s) => {
@@ -152,7 +169,7 @@ function look(k, at, x, y) {
   const v = p | (Math.round(S(x + 0.5, y + 0.5) * 15) << 4);
   if (WALLS.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !WALLS.has(q); }; return [v, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
   if (k === t('STEP')) { let n = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); n += q === t('BLUE') ? 1 : WARM.has(q) ? -1 : 0; } return [v, n > 0 ? 128 : 0]; }
-  if (k === t('LOGS')) { const w = (q) => RIVS.has(q) && q !== k; return [v, (w(at(x, y - 1)) ? 1 : 0) | (w(at(x, y + 1)) ? 4 : 0)]; }
+  if (k === t('LOGS')) { const e = (i, j, b) => { const q = at(i, j); return q !== -1 && q !== k ? b : 0; }; return [v, e(x, y - 1, 1) | e(x + 1, y, 2) | e(x, y + 1, 4) | e(x - 1, y, 8)]; }
   if (RIVS.has(k)) return [v, bits(at, x, y, (q) => q !== -1 && !RIVS.has(q)) | (k === t('MILK') ? 0 : bits(at, x, y, (q) => q === t('MILK')) << 4)];
   if (k === t('PATH') || k === t('DIRT') || k === t('RIM')) return [v, near(at, x, y, green)];
   if (k === t('CPOOL')) return [v, near(at, x, y, (q) => q !== -1 && q !== k)];
