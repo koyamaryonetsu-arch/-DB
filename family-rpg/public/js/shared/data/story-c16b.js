@@ -4,10 +4,11 @@
 // きまり: 竜も カメも 人の 言葉は 話さない（しぐさと 音だけ）。だれも わるく ない。落ちた 星の 正体は 書かない。第3幕（story-c16c.js）と かがみの 形: 熱すぎて 寒い ←→ 寒すぎて 暑い
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
-import { C16B, C16B_NEED, C16B_MAP, C16B_BATTLE, C16B_TRACKS, C16B_ACT_TITLE, C16B_GO_OBJ, C16B_END_OBJ } from '../maps/c16b-flags.js';
+import { C16B, C16B_NEED, C16B_MAP, C16B_BATTLE, C16B_TRACKS, C16B_ACT_TITLE } from '../maps/c16b-flags.js';
 import { C16B_MARK } from '../maps/c16b-names.js';
 import { FOOT_POS16B as F, RIVER_POS16B as R, HALL_POS16B as H } from '../maps/c16b-rows.js';
 import { MONSTERS } from './monsters.js';
+import { C16B_OBJ, objective16b } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
 
@@ -20,19 +21,6 @@ const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
 export const C16_CHAPTER = '第2章　燃える氷';
 export const C16B_TITLE = { chapter: C16_CHAPTER, act: `第2幕　${C16B_ACT_TITLE}` };
-export const C16B_OBJ = {
-  go: C16B_GO_OBJ,
-  start: '北の、赤い水晶の林へ行ってみよう',
-  lamp: '入口の渡し台に、火種を置こう',
-  sent: '渡し台で、とけない氷を受け取ろう',
-  got: '溶岩の川の岸に、氷を置こう',
-  ice: '石の道が消える前に、川をわたろう',
-  cross: '山の奥の広間へ行こう',
-  act2: C16B_END_OBJ,
-};
-export const C16B_OBJ_ALL = Object.values(C16B_OBJ);
-const ORDER = [[C16B.act2, 'act2'], [C16B.cross, 'cross'], [C16B.ice, 'ice'], [C16B_MARK.got, 'got'], [C16B_MARK.sent, 'sent'], [C16B.lamp, 'lamp'], [C16B.start, 'start']];
-export const objective16b = (has) => C16B_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
 export const objStep16b = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective16b((f) => !!c.flags?.[f])]]); }];
 const obj = objStep16b;
 
@@ -223,6 +211,5 @@ export const CH16B_OBJECTIVE_TALK = {
   [C16B_OBJ.ice]: T4('岸の石をさわると、また道ができる。', '走りなら、負けないぜ！', '落ちても、カメさんが助けてくれます。', 'かめさーん！　のせてー！'),
   [C16B_OBJ.cross]: T4('カメが、山の奥を指していた。', 'でっかい何かが、いる気がするぜ！', 'だれかの、ため息が聞こえます。', 'だれか、おもたいって！'),
 };
-export const CH16B_PROGRESS = [[C16B_NEED, C16B_OBJ.go], ...ORDER.slice().reverse().map(([f, k]) => [f, C16B_OBJ[k]])];
 export function applyCh16b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) { Object.assign(SCRIPTS, c16bScripts(open)); for (const id of CH16B_STORY_SCRIPTS) STORY_SCRIPTS.add(id); }
 mergeBossHints({}, { retry: { [C16B_BATTLE.dorodon]: 'c16b_boss_event' }, who: { [C16B_BATTLE.dorodon]: NO } });

@@ -4,10 +4,11 @@
 // きまり: 第2幕（story-c16b.js）と 同じ。息の 文字を 書いて いたのは モフ大王（前が 見えないので、かべに 息で 話しかけて いた）。洞くつでは 言わない・広間で 分かる
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
-import { C16C, C16C_NEED, C16C_MAP, C16C_BATTLE, C16C_TRACKS, C16C_ACT_TITLE, C16C_GO_OBJ, C16C_END_OBJ } from '../maps/c16c-flags.js';
+import { C16C, C16C_NEED, C16C_MAP, C16C_BATTLE, C16C_TRACKS, C16C_ACT_TITLE } from '../maps/c16c-flags.js';
 import { C16C_MARK } from '../maps/c16c-names.js';
 import { FOOT_POS16C as F, CAVE_POS16C as V, HALL_POS16C as H } from '../maps/c16c-rows.js';
 import { MONSTERS } from './monsters.js';
+import { C16C_OBJ, objective16c } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
 import { C16_CHAPTER, C16B_WAIT, bothScene16 } from './story-c16b.js';
@@ -20,20 +21,6 @@ const OTHER_DONE16C = 'c16_act2'; // となりの 山（第2幕）が 終わっ�
 const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
 export const C16C_TITLE = { chapter: C16_CHAPTER, act: `第3幕　${C16C_ACT_TITLE}` };
-export const C16C_OBJ = {
-  go: C16C_GO_OBJ,
-  start: '雪の原っぱを、東へ進もう',
-  wool: '入口の渡し台に、とけない氷を置こう',
-  sent: '渡し台で、消えない火種を受け取ろう',
-  got: '氷の戸のそばの灯りに、火をともそう',
-  door: '灯りを順にともして、坂を下りよう',
-  slope: '坂の下の洞くつを、進もう',
-  cave: '洞くつの奥の広間へ行こう',
-  act3: C16C_END_OBJ,
-};
-export const C16C_OBJ_ALL = Object.values(C16C_OBJ);
-const ORDER = [[C16C.act3, 'act3'], [C16C.cave, 'cave'], [C16C.slope, 'slope'], [C16C.door, 'door'], [C16C_MARK.got, 'got'], [C16C_MARK.sent, 'sent'], [C16C.wool, 'wool'], [C16C.start, 'start']];
-export const objective16c = (has) => C16C_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
 export const objStep16c = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective16c((f) => !!c.flags?.[f])]]); }];
 const obj = objStep16c;
 
@@ -242,6 +229,5 @@ export const CH16C_OBJECTIVE_TALK = {
   [C16C_OBJ.slope]: T4('壁に、息の文字が出るらしい。', 'おれも、息で書いてみたい！', 'だれが、書いているのでしょうね。', 'かべさんが、おしゃべりした！'),
   [C16C_OBJ.cave]: T4('奥で、大きな物が動いている。', 'ぶつけた音、痛そうだったぜ。', '助けに、行きましょう。', 'いたいの、とんでけー！'),
 };
-export const CH16C_PROGRESS = [[C16C_NEED, C16C_OBJ.go], ...ORDER.slice().reverse().map(([f, k]) => [f, C16C_OBJ[k]])];
 export function applyCh16c(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) { Object.assign(SCRIPTS, c16cScripts(open)); for (const id of CH16C_STORY_SCRIPTS) STORY_SCRIPTS.add(id); }
 mergeBossHints({}, { retry: { [C16C_BATTLE.mofu]: 'c16c_boss_event' }, who: { [C16C_BATTLE.mofu]: NO } });
