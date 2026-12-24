@@ -3,9 +3,9 @@
 export const FRIENDS_C14D = {
   // 重い 倒れこみ・お皿を 飛ばす。かたい
   c14d_m_plate: {
-    rate: 1 / 22, mix: ['material'], names: ['カチャン', 'かさねまる', 'グラグラ', 'さらだ'],
+    rate: 1 / 22, mix: ['slime'], names: ['カチャン', 'かさねまる', 'グラグラ', 'さらだ'],
     growth: { hp: 1.4, mp: 0.5, str: 1.45, def: 1.45, agi: 0.5, mag: 0.4, heal: 0.4 },
-    learn: [[1, 'm_harden'], [9, 'm14_tw_lean'], [29, 'kabau'], [47, 'm14_tw_spin'], [68, 'gd_wall']],
+    learn: [[1, 'm_harden'], [10, 'm14_tw_lean'], [29, 'kabau'], [47, 'm14_tw_spin'], [68, 'gd_wall']],
     gear: { weapons: [], armor: ['cloth', 'heavy'], shield: false, head: false },
     note: 'よろよろタワー。仲間になると、夕ごはんのお皿を、一枚ずつ、そっと貸してくれる。',
   },
@@ -21,7 +21,7 @@ export const FRIENDS_C14D = {
   c14d_m_chair: {
     rate: 1 / 14, mix: ['plant'], names: ['ドウゾ', 'こしかけ', 'ガタゴト', 'まつぞう'],
     growth: { hp: 1.35, mp: 0.7, str: 1.35, def: 1.05, agi: 1.05, mag: 0.4, heal: 0.7 },
-    learn: [[1, 'm_tackle'], [11, 'm14_ch_kick'], [36, 'm14_ch_sit'], [59, 'kabau']],
+    learn: [[1, 'm_tackle'], [8, 'm14_ch_kick'], [36, 'm14_ch_sit'], [59, 'kabau']],
     gear: { weapons: [], armor: ['cloth'], shield: false, head: false },
     note: 'まちぼうけイス。仲間になると、だれかがつかれるより先に、後ろで待っている。',
   },

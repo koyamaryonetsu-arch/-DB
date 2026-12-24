@@ -927,6 +927,8 @@ export function gameFiles() {
     // 第4部 第3章 第1幕 B班（魔物 6・大ネズミのガブロク・笛吹きフエフキン・店の ランク 18・ヒント・背景・技の 絵）
     'public/js/shared/data/monsters-c14b.js', 'public/js/shared/data/abilities-c14b.js', 'public/js/shared/data/encounters-c14b.js', 'public/js/shared/data/companions-c14b.js', 'public/js/shared/data/items-c14b.js', 'public/js/shared/data/boss-hints-c14b.js',
     'public/js/shared/data/monsters-c14c.js', 'public/js/shared/data/abilities-c14c.js', 'public/js/shared/data/encounters-c14c.js', 'public/js/shared/data/companions-c14c.js', 'public/js/shared/data/boss-hints-c14c.js',
+    'public/js/shared/data/monsters-c14d.js', 'public/js/shared/data/abilities-c14d.js', 'public/js/shared/data/encounters-c14d.js', 'public/js/shared/data/companions-c14d.js', 'public/js/shared/data/items-c14d.js', 'public/js/shared/data/boss-hints-c14d.js', 'public/js/shared/data/vehicles-c14d.js',
+    'public/js/shared/battle-c14d.js', 'public/js/shared/wakeau-gear.js', 'public/js/client/battle-c14d.js', 'public/js/client/render/skfx-m7.js', 'public/js/client/render/skfx-m7-props.js', 'public/js/shared/maps/c14d-flags.js',
     'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
     'public/js/shared/data/monsters-c14a.js', 'public/js/shared/data/abilities-c14a.js',

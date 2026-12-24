@@ -300,7 +300,7 @@ export function shareBlock(b, c, cmd, ev) {
   if (c.side !== 'ally' || !cmd || cmd.confused || !sharing(b) || !aimsAtFoes(cmd)) return false;
   const did = b.c14d.shared.includes(c.id);
   ev.name = '手を下ろす';
-  ev.lines.push(`${c.name}は、ふり上げた手を、そっと下ろした。`, did ? '（もう、戦わなくていい。みんなを待とう）' : '（もう、戦わなくていい。「わける」を選ぼう！）');
+  ev.lines.push(`${c.name}は、振り上げた手を、そっと下ろした。`, did ? '（もう、戦わなくていい。みんなを待とう）' : '（もう、戦わなくていい。「わける」を選ぼう！）');
   ev.fx = { type: 'burrowMiss', actor: c.id, side: 'ally' };
   ev.atbAfter = Math.max(ev.atbAfter ?? 0, 95); // すぐ えらび直せる
   return true;

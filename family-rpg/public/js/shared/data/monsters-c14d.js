@@ -45,7 +45,7 @@ export const MONSTERS_C14D = {
     ...WILD, size: 'm', hit: 'claw',
     resist: { fire: 1.3, ice: 1.0, wind: 0.6, blast: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0, sleep: 0.4, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm14_pg_slash' }, { w: 2, id: 'm14_pg_flock', cond: 'notRecent:m14_pg_flock' }, { w: 1, id: 'attack' }],
-    desc: '帳面からぬけ出して、鳥のように飛ぶ、一枚のページ。何が書いてあるのか、速すぎて、だれも読めない。炎がよく効く。',
+    desc: '帳面から抜け出して、鳥のように飛ぶ、一枚のページ。何が書いてあるのか、速すぎて、だれも読めない。炎がよく効く。',
   },
   c14d_m_chair: {
     name: 'まちぼうけイス', lv: 154, hp: 5160, mp: 160, str: 920, def: 600, agi: 340, mag: 460, exp: 15020, gold: 5060,
