@@ -260,6 +260,7 @@ const bread = {
 
 // ═════════════ 明かり ═════════════
 export const L_HOP = 5.2, L_LIVE = 16000, L_HEAT = 420, L_BAT = 1100;
+const L_BLOWS = 3; // 暗闇の 手が 火を 消すのは、1つの 通りで 3回まで（いつか かならず 終わる）
 const solidL = (x, y) => '#wLGx<'.includes(LAMP_ROWS[y]?.[x] ?? '#');
 // 火が とどくか（近くて、間に かべが ない）
 export function sees(a, b) {
@@ -276,6 +277,15 @@ const FAR = LAMP_POS.st.map((S) => {
   for (let n = 0; n < q.length; n++) for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const x = q[n][0] + a, y = q[n][1] + b; if (solidL(x, y) || d.has(y * W + x)) continue; d.set(y * W + x, d.get(q[n][1] * W + q[n][0]) + 1); q.push([x, y]); }
   return (p) => d.get(Math.floor(p.y) * W + Math.floor(p.x)) ?? 999;
 });
+// そこに 置いたら 火が 届くか（街灯・ともって いる ランタンから）
+const reaches = (Q, p) => sees(p, at(LAMP_POS.st[Q.i].from)) || Q.l.some((q) => q.lit && !q.on && !q.bat && sees(p, q));
+// 置く 所: 向いて いる マス。そこが かべ・ほかの ランタンの 所・火の 届かない かげなら、足もと
+function putAt(Q, s) {
+  const [dx, dy] = AHEAD[s.dir] || [0, 0], a = [Math.floor(s.x + dx * 0.9), Math.floor(s.y + dy * 0.9)], me = tile(s);
+  const ok = !solidL(...a) && !Q.l.some((l) => !l.on && Math.floor(l.x) === a[0] && Math.floor(l.y) === a[1]);
+  const c = ([x, y]) => ({ x: x + 0.5, y: y + 0.5 });
+  return ok && (reaches(Q, c(a)) || !reaches(Q, c(me))) ? c(a) : c(me);
+}
 const lampSet = (i, people) => ({ i, l: Array.from({ length: 3 + Math.min(2, Math.max(0, people - 1)) }, (_, n) => ({ n, x: LAMP_POS.st[i].start.x + 0.5 + (n % 3), y: LAMP_POS.st[i].start.y + 0.5 + Math.floor(n / 3), on: null, lit: false, t: 0, heat: 0, bat: null })), hand: Array.from({ length: people > 1 ? LAMP_POS.st[i].hands : Math.min(1, LAMP_POS.st[i].hands) }, (_, n) => ({ n, x: 0, y: 0, rest: 6000 + n * 4000, blow: 0 })) });
 const lamp = {
   map: C14C_MAP.lamp, want: running('lamp'), perHud: true,
@@ -311,7 +321,8 @@ const lamp = {
       if (l.heat >= L_HEAT) { l.lit = true; l.t = L_LIVE; l.heat = 0; k.sfx('fire'); k.tone(660, 0.3); k.pop(l.x, l.y, 'ぽっ！', 900); }
     }
     // くらやみの 手: 人の いない ランタンを 消しに くる。人が 近づくと にげる
-    for (const h of Q.hand) {
+    //   通りの 中に だれも いない 間と、3回 消した あとは 出て こない
+    if (!g.people.some((s) => inBox(S.box, s)) || (Q.blows || 0) >= L_BLOWS) { for (const h of Q.hand) h.rest = Math.max(h.rest, 1500); } else for (const h of Q.hand) {
       if (h.rest > 0) {
         h.rest -= dt;
         if (h.rest <= 0) { const t = Q.l.filter((l) => l.lit && !l.on && !l.bat && !g.people.some((s) => dist(s, l) < 5)).sort((a, b) => a.t - b.t)[0]; if (!t) h.rest = 1500; else { const a = k.rng.next() * 6.28; Object.assign(h, { x: t.x + Math.cos(a) * 4.5, y: t.y + Math.sin(a) * 3.5, to: t.n, blow: 0 }); } }
@@ -323,7 +334,7 @@ const lamp = {
       const d = dist(h, t);
       if (d > 0.7) { const v = Math.min(d, 1.5 * dt / 1000); h.x += (t.x - h.x) / d * v; h.y += (t.y - h.y) / d * v; continue; }
       h.blow += dt;
-      if (h.blow > 1500) { t.lit = false; t.heat = -2500; h.rest = 8000; k.sfx('dark'); k.pop(t.x, t.y, 'ふうっ…', 1000); k.say('暗闇の手が、火を消した！\nそばに人がいれば、近よらない', 3000); }
+      if (h.blow > 1500) { t.lit = false; t.heat = -2500; h.rest = 8000; Q.blows = (Q.blows || 0) + 1; k.sfx('dark'); k.pop(t.x, t.y, 'ふうっ…', 1000); k.say('暗闇の手が、火を消した！\nそばに人がいれば、近よらない', 3000); }
     }
     if (st.got === i) { st.arrive = to; clear(g, k, 'lamp', i, to); } else st.arrive = null;
     if (has(g, 'lamp', i)) st.got = null;
@@ -335,11 +346,9 @@ const lamp = {
     if (!inBox(S.box, s)) return false;
     const mine = Q.l.find((l) => l.on === s.id);
     if (mine) {
-      const [dx, dy] = AHEAD[s.dir] || [0, 0], a = [Math.floor(s.x + dx * 0.9), Math.floor(s.y + dy * 0.9)], me = tile(s);
-      const t = !solidL(...a) && !Q.l.some((l) => !l.on && Math.floor(l.x) === a[0] && Math.floor(l.y) === a[1]) ? a : me;
-      Object.assign(mine, { on: null, x: t[0] + 0.5, y: t[1] + 0.5, lit: false, heat: 0 });
+      const t = putAt(Q, s), near = reaches(Q, t);
+      Object.assign(mine, { on: null, ...t, lit: false, heat: 0 });
       k.sfx('step');
-      const near = sees(mine, at(S.from)) || Q.l.some((q) => q !== mine && q.lit && !q.on && !q.bat && sees(mine, q));
       k.pop(mine.x, mine.y, near ? 'ことん' : '…遠すぎる', 800);
       return true;
     }
@@ -378,7 +387,7 @@ const lamp = {
     const mine = Q.l.some((l) => l.on === s.id), lit = Q.l.filter((l) => l.lit), loose = lit.filter((l) => l.t < L_LIVE), n = `街灯 ${[0, 1, 2].filter((i) => has(g, 'lamp', i)).length}/3`;
     const front = [...lit, { x: S.from.x + 0.5, y: S.from.y + 0.5, d: FAR[Q.i](S.start) }].sort((a, b) => (a.d ?? FAR[Q.i](a)) - (b.d ?? FAR[Q.i](b)))[0];
     const bar = loose.length ? { g: Math.min(...loose.map((l) => l.t)) / L_LIVE, c: '#ffb03a' } : {};
-    return { t: '火を、次の街灯へ', n, ...bar, s: mine ? (dist(front, s) < 4.6 ? 'ここなら、火が届く。Aで置こう' : `火から遠すぎる。${arrowTo(s, front)}　5歩くらいまで`) : `街灯は ${arrowTo(s, at(S.to))}　ランタンを持って、先に置こう。\n手ぶらでAなら、こうもりが運んでくれる` };
+    return { t: '火を、次の街灯へ', n, ...bar, s: mine ? (reaches(Q, putAt(Q, s)) ? 'ここなら、火が届く。Aで置こう' : dist(front, s) < 4.6 ? '壁のかげで、火が届かない。\n火の見える所まで、もどろう' : `火から遠すぎる。${arrowTo(s, front)}　5歩くらいまで`) : `街灯は ${arrowTo(s, at(S.to))}　ランタンを持って、先に置こう。\n手ぶらでAなら、こうもりが運んでくれる` };
   },
 };
 

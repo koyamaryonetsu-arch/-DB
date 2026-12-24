@@ -55,7 +55,7 @@ export const C14C_KTABLE = { x: 12, y: 20 };
 
 // ───── 四つの 道 ─────
 const LEGEND = {
-  water: () => ({ '#': tl('W_WALL', 'CANAL_WALL'), '.': tl('W_BANK', 'CANAL_FLOOR'), a: tl('W_BED', 'CANAL_BED'), b: tl('W_BED', 'CANAL_BED'), d: tl('W_BED', 'CANAL_BED'), e: tl('W_BED', 'CANAL_BED'), G: tl('W_GATE', 'C12C_SHUTTER'), P: tl('W_DEEP', 'CANAL_WATER'), '<': T.STAIRS_UP, c: tl('W_BANK', 'CANAL_FLOOR'), o: T.ROCK }),
+  water: () => ({ '#': tl('W_WALL', 'CANAL_WALL'), '.': tl('W_BANK', 'CANAL_FLOOR'), a: tl('W_BED', 'CANAL_BED'), b: tl('W_BED', 'CANAL_BED'), d: tl('W_BED', 'CANAL_BED'), e: tl('W_BED', 'CANAL_BED'), G: tl('W_GATE', 'C12C_SHUTTER'), P: tl('W_DEEP', 'CANAL_WATER'), '<': T.STAIRS_UP, c: tl('W_BANK', 'CANAL_FLOOR'), o: T.C14CX_ROCK }),
   bread: () => ({ '#': tl('B_WALL', 'C13A_STORE_WALL'), '.': tl('B_BOARD', 'C13A_STORE_FLOOR'), '!': tl('B_CREAK', 'C14CX_CREAK'), ',': tl('B_STRAW', 'C14CX_STRAW'), s: tl('B_SHELF', 'SHELF'), k: tl('B_SACK', 'C13A_JAR'), '<': T.STAIRS_UP, D: T.C13C_DOOR_SHUT, c: tl('B_STRAW', 'C14CX_STRAW') }),
   lamp: () => ({ '#': tl('L_HOUSE', 'C13B_CASTLE_WALL'), w: tl('L_WIN', 'C13B_CASTLE_WALL'), '.': tl('L_PAVE', 'C13B_CASTLE_FLOOR'), L: tl('L_POST', 'C13B_LAMP_OFF'), '<': T.DOOR, G: T.C13B_FOREST_GATE, x: tl('L_STEP', 'BARREL'), c: tl('L_PAVE', 'C13B_CASTLE_FLOOR') }),
   wind: () => ({ v: tl('I_SKY', 'C13C_SKY'), '.': tl('I_GRASS', 'C14A_GRASS'), o: tl('I_ROCK', 'ROCK'), '<': T.STAIRS_DOWN, b: tl('I_BELL', 'C14CX_BELL'), M: tl('I_MILL', 'C13C_MILL_STOP'), c: tl('I_GRASS', 'C14A_GRASS') }),

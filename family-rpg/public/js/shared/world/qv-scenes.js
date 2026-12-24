@@ -257,5 +257,7 @@ QV_HOOKS.scene = (run, id, cmd) => {
   const g = world.qvScenes?.get(keyOf(os.char, id));
   if (g && !g.over) { g.lead = run.init; g.d.cmd?.(g, cmd, run, g.k); }
 };
+// いま 遊んで いる 最中か（待って いる 人の 台本が、もう 一度「始める？」と 聞かない ため）
+QV_HOOKS.playing = (run, id) => run.world.qvScenes?.get(keyOf(ownerOf(run.world, run.init).char, id))?.st.ph === 'go';
 // もう 一度 遊ぶ（おわった あと）。つぎの tick で 場面が できる
 QV_HOOKS.again = (run, id) => { ownerOf(run.world, run.init).qvAgain = id; };

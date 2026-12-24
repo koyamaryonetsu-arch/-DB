@@ -673,10 +673,11 @@ const a11To = (e) => (x) => { const b = a11Bits(x); return S(e.who, b > 0 && b &
 const Q12 = QV_MEET_C14C[1];
 const a12Host = hostScript(Q12, {
   thanks: A12_TALK.thanks,
-  during: (x) => (proOf(x, Q12) ? [
+  // 転がって いる 間に また 話しかけたら、短い 1まど だけ（「始める／まだ」を くり返さない）
+  during: (x) => (proOf(x, Q12) ? [['call', (run) => run.runSteps(QV_HOOKS.playing?.(run, 'a12') ? S(Q12.who, '転がってきたら、走っていって、つかまえて！') : [
     ...S(Q12.who, ...A12_TALK.ready),
-    ['choice', 'どんぐりを、受け止める？', ['始める', 'まだ'], [[['call', (run) => QV_HOOKS.scene?.(run, 'a12', 'start')]], S(Q12.who, ...A12_TALK.no)]],
-  ] : [...S(Q12.who, ...A12_TALK.wait), ...N(needJobText(Q12))]),
+    ['choice', 'どんぐりを、受け止める？', ['始める', 'まだ'], [[['call', (r) => QV_HOOKS.scene?.(r, 'a12', 'start')]], S(Q12.who, ...A12_TALK.no)]],
+  ])]] : [...S(Q12.who, ...A12_TALK.wait), ...N(needJobText(Q12))]),
 });
 export const a12End = (pro) => [
   ['sfx', 'sparkle'],

@@ -26,14 +26,16 @@ function bell(p, v, f = 0, on = false) {
   const dx = on ? (f % 2 ? 1 : -1) : 0;
   p.ellipse(11, 6, 2.4, 2.2, on ? '#ffd860' : '#8ab4d0'); p.set(10, 5, '#ffffff'); p.vline(11 + dx, 8, 10, '#e06a6a'); p.rect(10 + dx, 10, 3, 3, on ? '#ffffff' : '#d8d8e0');
 }
+const rock = (p, x, y) => { p.ellipse(x, y + 1, 6.5, 4.8, '#5a5e6a'); p.ellipse(x - 0.5, y, 5.5, 4, '#8a909e'); p.ellipse(x - 1.6, y - 1.2, 2.8, 1.8, '#b8bec8'); };
 export const C14CX_PAINTERS = {
   [T.C14CX_CREAK]: creak, [T.C14CX_STRAW]: straw, [T.C14CX_STREAM]: stream, [T.C14CX_BELL]: (p, v) => bell(p, v), [T.C14CX_BELL_ON]: (p, v, f) => bell(p, v, f || 0, true),
   [T.C14CX_LEDGE]: C14C_PAINTERS[T.C14C_W_WALL],
+  [T.C14CX_ROCK]: (p, v) => { C14C_PAINTERS[T.C14C_W_BANK](p, v); rock(p, 8, 9.4); },
 };
 export const C14CX_FRAMES = { [T.C14CX_STREAM]: 4, [T.C14CX_BELL_ON]: 2 };
 export const C14CX_SPEED = { [T.C14CX_STREAM]: 150, [T.C14CX_BELL_ON]: 320 };
 export const C14CX_FLOOR_H = { [T.C14CX_STREAM]: -0.06 };
 export const c14cxBlockSpec = (id, v) => (id === T.C14CX_LEDGE ? { h: 0.22, top: ['t', T.C14C_W_WALL, v, 1], side: ['t', T.C14C_W_WALL, v, 2], south: ['t', T.C14C_W_WALL, v, 2] } : null);
-export const C14CX_PROPS = {};
+export const C14CX_PROPS = { [T.C14CX_ROCK]: [16, 12, (p) => rock(p, 8, 6)] };
 export const C14CX_PROPS_KEEP = new Set();
 export const C14CX_THEMES = {};

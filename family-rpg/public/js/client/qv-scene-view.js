@@ -90,6 +90,7 @@ export function clearQs(f) {
   v.look = null;
   v.open = null;
   v.flow = null;
+  v.kept = null;
   v.pops = [];
   v.h = null;
   v.box?.remove();
@@ -101,10 +102,13 @@ function drawHud(f, v) {
   const h = v.h;
   if (!h || (!h.t && !h.l)) { v.box?.remove(); v.box = null; return; }
   css();
-  if (!v.box) {
+  if (!v.box || v.box.isConnected === false) { // つなぎ直した 時は 画面が 作り直されて、前の 箱は もう ない
     v.t = el('span'); v.n = el('span'); v.l = el('div', { class: 'ql' }); v.fill = el('i'); v.good = el('b'); v.bar = el('div', { class: 'qb' }, v.good, v.fill);
     v.box = el('div', { class: 'win qs-hud' }, el('div', { class: 'qt' }, v.t, v.n), v.l, v.bar);
     document.getElementById('ui').append(v.box);
+    // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）
+    const pr = innerWidth <= 640 && f.game.hud?.party?.getBoundingClientRect();
+    v.box.style.top = pr?.height ? `${Math.round(pr.bottom) + 4}px` : '';
   }
   const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   set(v.t, h.t || '');
@@ -191,7 +195,7 @@ export function drawQsPops(f, toScreen) {
   const list = v.pops || [];
   while (els.length > list.length) els.pop().remove();
   list.forEach(([x, y, text], i) => {
-    if (!els[i]) { css(); els[i] = el('div', { class: 'qs-pop' }); document.getElementById('ui').append(els[i]); }
+    if (!els[i] || els[i].isConnected === false) { css(); els[i] = el('div', { class: 'qs-pop' }); document.getElementById('ui').append(els[i]); }
     const e = els[i];
     if (e.textContent !== text) { e.textContent = text; e.classList.toggle('big', text === '？'); }
     const p = toScreen(x, y);
