@@ -1285,7 +1285,7 @@ export class Field {
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.actorFrame(a)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
+      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(this.actorSprite(a), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
     }
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
@@ -1664,7 +1664,7 @@ export class Field {
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
-      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.actorFrame(a)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
+      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: this.actorSprite(a), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
     addQs3D(this, out);
     this.game.sky?.extra3d(this, out);
@@ -1725,6 +1725,13 @@ export class Field {
   }
 
   // 役者の コマ（'…_roll' … ころがる 物。すすんだ 分だけ 4コマで まわる。止まると 止まる）
+  // 'ride:<乗り物>' … だれも 乗って いない 乗り物が 走る（第154回。相棒 'ride:c15_buddy_run'・くら つき 'ride:c15_buddy_ride'）
+  actorSprite(a) {
+    const s = String(a.sprite);
+    if (!s.startsWith('ride:')) return npcSprite(a.sprite, a.dir, this.actorFrame(a));
+    const id = s.slice(5);
+    return this.mountOnly(id, a.dir || 'left', this.time) || (id.startsWith('c15_buddy') ? npcSprite('c15_buddy_4', a.dir, this.walkFrame(true)) : null);
+  }
   actorFrame(a) {
     if (String(a.sprite).endsWith('_roll')) return ((Math.floor((a.x + a.y * 0.7) * 3.2) % 4) + 4) % 4;
     return this.walkFrame(true);
