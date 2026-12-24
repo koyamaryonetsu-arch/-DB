@@ -880,9 +880,9 @@ test('がめん: 上の 窓（女王 … 輪・一人・はかりの ねらい�
   // コマンドの 行き先（battle.js → c8r → c9a → c9b → c11d）
   const route = readFileSync(new URL('../public/js/client/battle.js', import.meta.url), 'utf8');
   assert.ok(/case 'c11ceat': case 'c11dhold': case 'c11deight':[^\n]*return c8rCmdPick\(this, a, it\.value\)/.test(route), 'battle.js の 行き先（c11ceat の すぐ あと）');
-  assert.ok(route.includes("case 'c10bring': case 'c10cmove': return c8rCmdPick"), '前の 行の 並びは そのまま');
+  assert.match(route, /case 'c10bring': case 'c10cmove':(?: case '\w+':)* return c8rCmdPick/, '前の 行の 並びは そのまま（後の 幕の 物が つづく のは よい）');
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) assert.ok(readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').includes("value === 'c11dhold' || value === 'c11deight'"), f);
-  assert.ok(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8').includes('if (c11dCmdPick(scene, a, value)) return true;'));
+  assert.ok(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8').includes('if (c11dCmdPick(scene, a, value) || c14dCmdPick(scene, a, value)) return true;'));
 });
 
 test('文字: 子ども向けの 漢字・文の 中に 空白なし（kanji-check の gameFiles に 入って いる）', () => {

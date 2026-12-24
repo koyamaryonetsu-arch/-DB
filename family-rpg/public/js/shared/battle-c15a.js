@@ -42,7 +42,7 @@ export function c15aConf(species, b = null) {
     kind: c.kind, side: c.side,
     hp: pick('hp', 1) * (1 + (c.monK?.hp || 0) * mons), atk: pick('atk', 1) * (1 + (c.monK?.atk || 0) * mons),
     clash: { first: 4, every: 6, wait: 260, pinch: 0.78, guardCut: 0.34, dizzy: 1.4, rest: 150, rush: 1.7, ...(c.clash || {}) },
-    shell: { every: 4, wait: 60, bare: 260, weak: 1.15, hard: 0.55, naked: 1.5, drop: 0.74, guardCut: 0.36, ...(c.shell || {}) },
+    shell: { every: 4, wait: 60, bare: 440, weak: 1.15, hard: 0.7, naked: 1.5, drop: 0.65, guardCut: 0.45, ...(c.shell || {}) },
   };
 }
 export const c15aState = (b) => b?.c15a || null;
@@ -77,7 +77,7 @@ export function setupC15a(b, lines) {
       '（はさみを振り上げたら、2ひきに攻撃を当てよう！ぶつかって、目を回すぞ！）',
     );
   } else {
-    b.c15a = { ...base0, next: cf.shell.every, shell: 'stone', nextShell: 'mirror', tight: false, naked: false };
+    b.c15a = { ...base0, next: cf.shell.every, shell: 'stone', nextShell: 'mirror', tight: false, naked: false, wrong: 0, fit: false, told: '' };
     lines.push(
       `${HERMIT_SHORT}「だれじゃ、わしの家の前で、さわぐのは」`,
       '山のような巻き貝が、のっそりと、立ち上がった！',
@@ -99,7 +99,7 @@ export function c15aTell(b) {
 export function c15aAfter(b, c, ev, cmd = b.lastCmd) {
   const st = b.c15a;
   if (!st || st.won || !c || c.side !== 'ally' || b.over) return;
-  if (st.kind === 'twin') { sinkCheck(b, ev); if (st.won || b.pendingEnd) return; }
+  if (st.kind === 'twin') { sinkCheck(b, ev); if (st.won || b.pendingEnd) return; } else teach(b, ev);
   // 守りの 技が かかった 人も 守った ことに する（防御は defending）
   const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null;
   if ((st.up || st.naked) && a && !FOES.has(a.target) && partsOf(a.effect).some((e) => e.type === 'cover' || (e.type === 'buff' && (e.stat === 'def' || e.stats?.includes('def'))))) {
@@ -114,6 +114,19 @@ export function c15aAfter(b, c, ev, cmd = b.lastCmd) {
   post(ev).push(`${upNow(b).length > 1 ? '2ひき' : 'カニ'}の足が、ふらついた！（あと${st.left}回当てると、ぶつかるぞ！）`);
   ev.c15aCount = { left: st.left };
   ev.upd?.push(...upNow(b));
+}
+// 貝に 合わない 攻撃が 2回 続くと、スピカが 一言で 教える（1つの 貝に 1度だけ。合う 攻撃が 当たると 数え直し）
+function teach(b, ev) {
+  const st = b.c15a, fit = st.fit;
+  st.fit = false;
+  if (fit) { st.wrong = 0; return; }
+  if (!ev?.c15aWeak || b.pendingEnd) return;
+  st.wrong++;
+  if (st.wrong < 2 || st.told === st.shell || !b.c9sp) return;
+  st.told = st.shell;
+  st.wrong = 0;
+  post(ev).push(st.shell === 'stone' ? 'スピカ「石の貝だよ！呪文が、効くかも！」' : 'スピカ「鏡の貝だよ！武器が、効くかも！」');
+  ev.c15aTeach = { shell: st.shell };
 }
 // ごっつん: 2ひきが ぶつかって 目を 回す（1ぴきの 時は 砂の 中の 手と ぶつかる）
 function bump(b, ev) {
@@ -258,7 +271,7 @@ function tight(b, c, ev) {
   selfFx(c, ev);
   if (st?.kind !== 'hermit' || st.won) { ev.lines.push(`${c.name}は、貝の中でもぞもぞした。`); return; }
   st.tight = true;
-  ev.lines.push('みしっ…みしみしっ…。', `${HERMIT_SHORT}「むう…。貝が、きゅうくつになってきたわい」`, '（もうすぐ、貝をぬぐぞ！HPと、力をためておこう！）');
+  ev.lines.push('みしっ…みしみしっ…。', `${HERMIT_SHORT}「むう…。貝が、きゅうくつになってきたわい」`, '（もうすぐ、貝をぬぐぞ！ぬいだ次は、空から新しい貝が落ちてくる！）');
   ev.c15aTight = { id: c.id };
   ev.warn = true;
   ev.atbAfter = -c15aConf(c.species, b).shell.wait;
@@ -290,7 +303,7 @@ function on(b, c, ev) {
     pinch(b, c, t, cf.drop * (c.dmgRate || 1), g ? cf.guardCut : 1, ev);
   }
   if (kept.length) post(ev).push(`${kept.length === ts.length ? 'みんな' : kept.map((t) => t.name).join('と')}は、身を守って、ふんばった！`);
-  if (st) Object.assign(st, { naked: false, tight: false, shell: sh, nextShell: OTHER[sh], guard: [], acts: 0 });
+  if (st) Object.assign(st, { naked: false, tight: false, shell: sh, nextShell: OTHER[sh], guard: [], acts: 0, wrong: 0, fit: false, told: '' });
   post(ev).push(SHELLS[sh].line);
   ev.c15aOn = { id: c.id, shell: sh, kept: kept.map((t) => t.id), n: ts.length };
   ev.upd.push(c);
@@ -321,7 +334,7 @@ export function c15aDamage(b, c, t, dmg, info, ev) {
   if (st.naked) { dmg = Math.max(1, Math.round(dmg * cf.shell.naked)); st.nakedHits++; } else if (SHELLS[st.shell] && !ev?.dual) {
     const good = SHELLS[st.shell].good === (info?.phys ? 'phys' : 'magic');
     dmg = Math.max(1, Math.round(dmg * (good ? cf.shell.weak : cf.shell.hard)));
-    if (good) st.strongHits++;
+    if (good) { st.strongHits++; st.fit = true; }
     else {
       st.weakHits++;
       if (ev && !ev.c15aWeak) { ev.c15aWeak = { shell: st.shell }; post(ev).push(st.shell === 'stone' ? 'カーン！石の貝に、武器が跳ね返された！（呪文なら、よく効くぞ！）' : 'つるん！鏡の貝の上を、呪文がすべった！（武器なら、よく効くぞ！）'); }

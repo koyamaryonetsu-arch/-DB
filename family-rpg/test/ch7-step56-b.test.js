@@ -35,8 +35,10 @@ import { ITEMS_C9A } from '../public/js/shared/data/items-c9a.js';
 import { ITEMS_C12A } from '../public/js/shared/data/items-c12a.js';
 import { ITEMS_C14A } from '../public/js/shared/data/items-c14a.js'; // 第4部 第3章の 店の 品
 import { ITEMS_C14B } from '../public/js/shared/data/items-c14b.js'; // 第4部 第3章 第2幕の 店の 品（第146回）
+import { ITEMS_C14D, ITEMS_C14D_WAKEAU } from '../public/js/shared/data/items-c14d.js'; // 第4部 第3章 第4幕の 品（第148回）
 import { ITEMS_C15A } from '../public/js/shared/data/items-c15a.js'; // 第5部 第1章 第1幕の 品（第150回）
 import { ITEMS_C15B } from '../public/js/shared/data/items-c15b.js'; // 第151回 第2幕の 品
+import { ITEMS_C15C } from '../public/js/shared/data/items-c15c.js'; // 第153回 第3幕の 品
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 import {
@@ -517,7 +519,7 @@ test('ボスの 品・時を越える手紙の ごほうび・村の 店', () =>
   const sum = (id) => Object.values(ITEMS[id].bonus).reduce((s, v) => s + v, 0);
   assert.ok(sum('c7h_shadow_charm') > sum('c7w_thorn_charm') && sum('c7w_thorn_charm') > sum('c7l_hook_charm'));
   // 第8章 第2幕の ハデロスの やり（ITEMS_C8B）は のぞく。第8章クリアの あとの 宝の地図 Lv46〜50 の 品（tmStep 15。古代の王のやり）も のぞく
-  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !it.work && it.src !== 'job5' && !id.includes('+') && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15)).sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = (cat) => Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === cat && !it.base && !it.work && it.src !== 'job5' && !id.includes('+') && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !(it.tmStep >= 15)).sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top('spear'), 'c7w_dragon_spear');
   assert.equal(top('boomerang'), 'c7h_shadow_boomerang');
   for (const list of Object.values(C7I_LETTER_REWARDS)) {

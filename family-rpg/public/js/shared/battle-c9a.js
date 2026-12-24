@@ -68,10 +68,14 @@ import { c14aAfter } from './battle-c14a.js';
 import { c14bAfter } from './battle-c14b.js';
 // 第4部 第3章 第3幕: ほしがりに 返す 行動（battle-c14c.js）
 import { c14cAfter } from './battle-c14c.js';
+// 第4部 第3章 第4幕: 大きなほしがりに 返す・わける（battle-c14d.js）
+import { c14dAfter } from './battle-c14d.js';
 // 第5部 第1章 第1幕: 大ガニに 当てた 数・砂に もぐる・守った 人（battle-c15a.js）
 import { c15aAfter } from './battle-c15a.js';
 // 第5部 第1章 第2幕: 影・玉に そなえた 人（battle-c15b.js）
 import { c15bAfter } from './battle-c15b.js';
+// 第5部 第1章 第3幕: おりを たたいた 数・たるを 打ち返した 人（battle-c15c.js）
+import { c15cAfter } from './battle-c15c.js';
 
 export { SHARE };
 export const AIM = 'm9t_aim';
@@ -260,7 +264,7 @@ export function c9Life(b) {
   return L;
 }
 export function c9aAfter(b, c, ev) {
-  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c || b.c13d || b.c14a || b.c14b || b.c14c || b.c15a || b.c15b) c9Life(b);
+  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c || b.c13d || b.c14a || b.c14b || b.c14c || b.c14d || b.c15a || b.c15b || b.c15c) c9Life(b);
   // 第92回 第3便: 前ぶれの しるし（battle-tell.js。敵・味方の どの 行動の あとも 入れ直す）
   // 第3部 第2章 第1幕: あつさ・メカの あつさ・カビが 消える（battle-c10a.js。b.tell より 先）
   if (b.c10) c10aAfter(b, c, ev);
@@ -293,11 +297,15 @@ export function c9aAfter(b, c, ev) {
   if (b.c14b) c14bAfter(b, c, ev);
   // 第4部 第3章 第3幕（battle-c14c.js）
   if (b.c14c) c14cAfter(b, c, ev);
+  // 第4部 第3章 第4幕（battle-c14d.js）
+  if (b.c14d) c14dAfter(b, c, ev);
   // 第5部 第1章 第1幕（battle-c15a.js）
   if (b.c15a) c15aAfter(b, c, ev);
   // 第5部 第1章 第2幕（battle-c15b.js）
   if (b.c15b) c15bAfter(b, c, ev);
-  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c || b.c13d || b.c14a || b.c14b || b.c14c || b.c15a || b.c15b) b.tell = c9Tell(b);
+  // 第5部 第1章 第3幕（battle-c15c.js）
+  if (b.c15c) c15cAfter(b, c, ev);
+  if (b.c9trio || b.c9trial || b.c9king || b.c9nazo || b.c9sand || b.c9mu || b.c10 || b.c10b || b.c10c || b.c10d || b.c11a || b.c11b || b.c11c || b.c11d || b.c12a || b.c12b || b.c12c || b.c12d || b.c13a || b.c13b || b.c13c || b.c13d || b.c14a || b.c14b || b.c14c || b.c14d || b.c15a || b.c15b || b.c15c) b.tell = c9Tell(b);
   const s = b.c9sp;
   if (!s || b.pendingEnd || b.over || c?.side !== 'ally') return;
   for (const id of [c.id, ...(ev?.dual?.m || [])]) if (!s.acted.includes(id)) s.acted.push(id);

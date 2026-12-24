@@ -13,6 +13,7 @@ import { VIL_POS15C as V, JUN_POS15C as J, FALL_POS15C as F, COVE_POS15C as P } 
 import { sigFlag, drumLine } from '../drum-talk.js';
 import { CREW, CREW_TALK } from './c15c-crew.js';
 import { QV_ITEM } from './qv-items.js';
+import { C15C_FUN } from './items-c15c.js';
 import { MONSTERS } from './monsters.js';
 import { mergeBossHints } from './boss-hints.js';
 import { QV_HOOKS } from './quests-v2-scripts.js';
@@ -198,6 +199,7 @@ const peekScene = () => [
   ...S(CZ, '入口まで連れて来てくれたら、\nドコと、わたしで、逃がします！'),
   ...D('doko', '見つかったら、走ってもどる！\n何回でも、やり直し！'),
   ...mark(C15C.jungle), objStep(),
+  ['spawn', FALL, 77, 10], // 負けたら、入江の すぐ 手前（滝の 裏の 出口）で 目を 覚ます。太鼓の 夜で 村に もどす
   ['bgm', 'resume'],
 ];
 
@@ -273,11 +275,30 @@ const nightScene = () => {
     ...N('{buddy}が立ち上がって\nずっと同じ方を見ている。'),
     ['remove', 'k1'], ['remove', 'k2'], ['remove', 'k3'],
     ...mark(C15C.act3),
+    ['spawn', VIL, V.arrive.x, V.arrive.y],
     ['bgm', C15C_TRACKS.title],
     ['chapter', C15C_TITLE.end, 'クリア！'],
     objStep(),
     ['bgm', 'resume'],
   ];
+};
+
+// 見た目の 品（items-c15c.js の C15C_FUN）を 別々の 所で 1つずつ（いっしょに いる 人 みんな・1人 1回。c.quests.c15cFun に 1ビットずつ）
+//   葉のずきん … ドコ / どんぐりぼうし … 木の上の 見はり / ドンドコだいこ … 太鼓名人（ここまで 食べっこの あと）/ 船長のぼうし … 入江の さんばし / 釣り針の手 … 滝の 裏（ここまで 船長の あと）/ 目覚まし時計 … 川の 人（太鼓の 夜の あと）
+export const giveFun15c = (id) => ['call', async (run) => {
+  const i = C15C_FUN.indexOf(id);
+  const need = run.everyone.filter((m) => i >= 0 && !((Number(m.char.quests?.c15cFun) || 0) & (1 << i)));
+  if (!need.length) return;
+  for (const m of need) (m.char.quests ||= {}).c15cFun = (Number(m.char.quests.c15cFun) || 0) | (1 << i);
+  await run.runSteps([['item', id, 1]]);
+  run.world.markDirty();
+}];
+const gotFun = (x, id) => !!((Number(x.c?.quests?.c15cFun) || 0) & (1 << C15C_FUN.indexOf(id)));
+const GIFT = {
+  doko: { id: 'c15cf_zukin', flag: C15C.feast, say: ['おそろいの、葉っぱのずきん！\nドコが、編んだの。あげる！'] },
+  watch: { id: 'c15cf_acorn', flag: C15C.feast, say: ['ここまで登ってきた人には、これ。\n一番高い枝の、一番大きなどんぐりだ。'] },
+  master: { id: 'c15cf_drum', flag: C15C.feast, say: ['わしが、子どもの時に使っていた太鼓だ。\n…まだ、いい音で笑うぞ。'] },
+  fisher: { id: 'c15cf_clock', flag: C15C.act3, say: ['そのワニ竜が、川上へ放っていったんだ。\n中で、まだ、ちくたく言ってる。'] },
 };
 
 // ───── 村の 人の せりふ: a … 着いて すぐ（合図の 分だけ 読める）/ b … 食べっこの あと / c … 太鼓の 夜の あと ─────
@@ -298,6 +319,7 @@ export const TALK = {
 const talk = (k) => (x) => {
   const t = TALK[k], line = x.flag(C15C.act3) ? t.c : x.flag(C15C.feast) ? t.b : t.a;
   if (k === 'nurse' && x.flag(C15C.words)) return [...D(k, line), ['choice', '少し、休んでいく？', ['休む', 'やめる'], [[['fade', 'out'], ['sfx', 'c15_don_far'], ['wait', 700], ['heal'], ['fade', 'in'], ...N('とん、とん、とん。\n…よくねむった！　元気いっぱいだ。'), ['spawn', VIL, 12, 38]], []]]];
+  if (GIFT[k] && x.flag(GIFT[k].flag) && !gotFun(x, GIFT[k].id)) return [...D(k, line, ...GIFT[k].say), giveFun15c(GIFT[k].id)];
   if (k === 'cook' && x.flag(C15C.feast)) return [...D(k, line), ['choice', 'また、食べっこをする？', ['する', 'やめておく'], [[['call', (run) => QV_HOOKS.again(run, 'c15c_feast')], ...D(k, 'みんなー！　食べようー！')], []]]];
   return D(k, line);
 };
@@ -315,6 +337,8 @@ export function c15cScripts(open) {
     c15c_wild_event: on((x) => (x.flag(C15C.feast) && !x.flag(C15C_MARK.wild) ? wildScene() : [])),
     ...Object.fromEntries(CLUE.map((f, i) => [`c15c_clue${i + 1}`, on(() => f())])),
     c15c_fall_event: on((x) => (x.flag(C15C.feast) && !x.flag(C15C_MARK.fall) ? fallScene() : [])),
+    c15c_drop_hat: on(() => [...N('さんばしの先にぼうしが落ちている。\n内側に「せんちょう」と、ぬってある。'), ...S(NO, '次に会ったら、返してやるか。\n…それまで、だれか、かぶってろ。'), giveFun15c('c15cf_captain'), ...mark(C15C_MARK.hat)]),
+    c15c_drop_hook: on(() => [...N('岩のすき間に大きな釣り針が一本。\nさわるとふにゃりと曲がった。'), ...S(CZ, '…布です。中身は、わたです。\nかっこつけるための、予備ですね。'), giveFun15c('c15cf_hook'), ...mark(C15C_MARK.hook)]),
     c15c_plate_fall1: () => [['nameLand', 'fall1', { rename: true }]],
     c15c_peek_event: on((x) => (x.flag(C15C_MARK.fall) && !x.flag(C15C.jungle) ? peekScene() : [])),
     c15c_cage_event: on((x) => (x.flag(C15C.sneak) && !x.flag(C15C.mid) ? [see('cage'), ...cageScene(!seen(x, 'cage'))] : [])),

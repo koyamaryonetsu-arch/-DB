@@ -99,7 +99,7 @@ const flat = (id, ground) => (p, v) => { ground(p, v); const [w, h, fn] = C14D_P
 const D = (qx, qy) => (p, v, f, m) => bigDish(p, v, f, m, qx, qy);
 export const C14D_PAINTERS = {
   ...Object.fromEntries(Object.keys(C14D_PROPS).map((id) => [id, flat(id, +id >= T.C14D_SEAT ? petals : floor)])),
-  [T.C14D_FLOOR]: floor, [T.C14D_FLOOR_MIST]: floorMist, [T.C14D_WALL]: wall, [T.C14D_NICHE]: niche, [T.C14D_NICHE_BOOK]: nicheBook, [T.C14D_STAIR]: stair, [T.C14D_ABYSS]: abyss, [T.C14D_BIGPLATE]: bigPlate, [T.C14D_SHELF]: shelf(false), [T.C14D_SHELF_GAP]: shelf(true),
+  [T.C14D_FLOOR]: floor, [T.C14DX_SIDE]: floor, [T.C14D_FLOOR_MIST]: floorMist, [T.C14D_WALL]: wall, [T.C14D_NICHE]: niche, [T.C14D_NICHE_BOOK]: nicheBook, [T.C14D_STAIR]: stair, [T.C14D_ABYSS]: abyss, [T.C14D_BIGPLATE]: bigPlate, [T.C14D_SHELF]: shelf(false), [T.C14D_SHELF_GAP]: shelf(true),
   [T.C14D_TABLE_L]: table(-1), [T.C14D_TABLE]: table(0), [T.C14D_TABLE_R]: table(1), [T.C14D_DISH_NW]: D(0, 0), [T.C14D_DISH_NE]: D(1, 0), [T.C14D_DISH_SW]: D(0, 1), [T.C14D_DISH_SE]: D(1, 1), [T.C14D_PETAL]: petals,
 };
 const ANIM = { [T.C14D_FLOOR_MIST]: [8, 420], [T.C14D_ABYSS]: [8, 360], [T.C14D_NICHE]: [2, 440], [T.C14D_NICHE_BOOK]: [2, 440], [T.C14D_TABLE_L]: [2, 560], [T.C14D_TABLE]: [2, 560], [T.C14D_TABLE_R]: [2, 560], [T.C14D_DISH_NW]: [2, 620], [T.C14D_DISH_NE]: [2, 620] };
@@ -119,5 +119,5 @@ export function c14dBlockSpec(id, v) {
   return { h, top: ['t', cave ? T.C14D_WALL : id, v, 1], side: cave ? ['t', T.C14D_WALL, v, 2] : ['t', id, v, 2], south: ['t', id, v, 2] };
 }
 // 霧の 底に おちこむ ふちを じぶんの 絵（m 2）で かく ゆか（field3d.js）
-export const C14D_SIDES = new Set([T.C14D_FLOOR, T.C14D_FLOOR_MIST, T.C14D_STAIR, T.C14D_BIGPLATE]);
+export const C14D_SIDES = new Set([T.C14D_FLOOR, T.C14DX_SIDE, T.C14D_FLOOR_MIST, T.C14D_STAIR, T.C14D_BIGPLATE]);
 export const C14D_THEMES = {};

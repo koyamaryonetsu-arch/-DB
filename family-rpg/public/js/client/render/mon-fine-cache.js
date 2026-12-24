@@ -5,7 +5,7 @@
 //     入りきらない しゅぞくは これまでの 絵に きめる（第139回 V10: 14MB で すてては かき直す くり返し → 絵が 行ったり来たり・うらが 休まない、を 直した）
 //   ・かお・図鑑: フィールドとは べつの 場所（図鑑を いくら めくっても フィールドの 絵は のこる）。たのんだ じゅんばんの 先頭に 入る（PRI）
 //   ・おそい きかい（絵を 4 に した・戦いで 重かった）では 出さない
-import { MON_FINE, monBox, IDLE, F, FRAMES } from './mon-fine.js';
+import { MON_FINE, monBox, IDLE, F, FRAMES, paintMon } from './mon-fine.js';
 import { makeCanvas, flipCanvas } from './pixel.js';
 import { CanvasLru } from './rider.js';
 import { MONSTER_ART } from './monsters.js';
@@ -377,6 +377,17 @@ export class MonCache {
 }
 const IDLES = [0, 1, 2, 3, 4, 5];
 export const MONS = new MonCache();
+// 台本の 役者の 魔物（'monf:<id>@<大きさ〈ドット〉>'）: 物語の 大事な 所なので、おそい きかいでも いつも こまかい 絵で（1コマだけ その場で かく。第148回）
+const actorCv = new Map();
+export function monActor(kind) {
+  let c = actorCv.get(kind);
+  if (c !== undefined) return c;
+  const [sp, lim] = kind.slice(5).split('@'), o = fineOf(sp), d = o && MONS.dims(o, Number(lim) || 32, 0);
+  c = o ? toCanvas(paintMon({ art: o.art, f: 0, tint: o.tint, W: d.W, H: d.H, res: d.res })) : null;
+  if (c) c.sw = d.sw;
+  actorCv.set(kind, c);
+  return c;
+}
 export { FRAMES };
 
 // メニューの キャンバス: これまでの 絵を かいた あと、こまかい 絵が できたら かきなおす。draw(src) … 絵を かく

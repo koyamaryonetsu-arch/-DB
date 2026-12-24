@@ -44,8 +44,10 @@ export function paintC15cxSpecial(kind, dir, f) {
   if (k === 'fly_flower') return draw(48, 58, (K) => { K.limb([[0, -14], [0, -34]], 1.6, ram('#58b04a')); for (let i = 0; i < 7; i++) { const a = Math.PI + (i + 0.5) / 7 * Math.PI, r = 15; K.ball(Math.cos(a) * r, -36 + Math.sin(a) * 9 - (w ? 1 : 0), 7.4, 5.4, ram(i % 2 ? '#ffb868' : '#ff8a5a')); } K.ball(0, -37, 9, 5, ram('#ffe08a')); });
   if (k === 'fly_splash') return draw(34, 20, (K) => { for (const [x, y, r] of [[-11, -5, 3.4], [-5, -9, 2.6], [5, -9, 2.6], [11, -5, 3.4], [0, -4, 3.4]]) K.ball(x, y - w, r, r * 1.2, ram('#bff0f8'), { ol: 'soft', cast: false }); });
   if (/^aim_/.test(k)) { const a = { right: 0, down: 1.571, left: 3.142, up: -1.571 }[k.slice(4)], R = ([x, y]) => [x * Math.cos(a) - y * Math.sin(a), -13 + x * Math.sin(a) + y * Math.cos(a)]; return draw(28, 28, (K) => { K.poly([[9 + w, 0, 1], [0, -8, 1], [0, -3.4, 1], [-8, -3.4, 1], [-8, 3.4, 1], [0, 3.4, 1], [0, 8, 1]].map((q) => [...R(q), q[2]]), ram('#ffd24a')); }); }
+  if (k === 'hat') return draw(28, 22, (K) => { K.ball(0, -4, 11, 3.6, ram('#2a3a6a')); K.ball(0, -8, 7, 5.4, ram('#34488a')); K.limb([[-6, -5.6], [6, -5.6]], 0.9, ram('#ffd24a')); K.limb(curve([[4, -9], [9, -14], [13, -12 - w]], 5), 1.5, ram('#f06a5a')); }); // 船長の 忘れ物
+  if (k === 'hook') return draw(22, 24, (K) => { K.limb(curve([[1, -18], [2, -9], [0, -3], [-5, -3], [-6, -7]], 8), 1.7, ram('#c8d0dc')); K.ball(1, -19, 2.6, 2.2, ram('#d85a5a')); });
   if (k === 'lamp' || k === 'lamp_off') return lamp(k === 'lamp', w);
   if (k === 'shade') return shade();
   return null;
 }
-export const C15CX_SPECIALS = [...[1, 2, 3, 4, 5].map((n) => `c15cx_card_${n}`), ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `c15cx_dish_${n}`), ...['drum', 'fruit', 'nut', 'pile', 'lamp', 'lamp_off', 'shade', 'leafheap', 'vine', 'fly_vine', 'fly_flower', 'fly_splash', 'aim_left', 'aim_right', 'aim_up', 'aim_down'].map((k) => `c15cx_${k}`)];
+export const C15CX_SPECIALS = [...[1, 2, 3, 4, 5].map((n) => `c15cx_card_${n}`), ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `c15cx_dish_${n}`), ...['drum', 'fruit', 'nut', 'pile', 'lamp', 'lamp_off', 'shade', 'leafheap', 'hat', 'hook', 'vine', 'fly_vine', 'fly_flower', 'fly_splash', 'aim_left', 'aim_right', 'aim_up', 'aim_down'].map((k) => `c15cx_${k}`)];

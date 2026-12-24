@@ -835,6 +835,7 @@ export function gameFiles() {
     'public/js/client/render/c14b-npc-x.js', 'public/js/client/render/tiles-c14bx.js',
     // 第147回 A役: 第4部 第3章 第3幕
     'public/js/shared/maps/c14c-names.js', 'public/js/shared/maps/c14c-rows.js', 'public/js/shared/maps/c14c.js', 'public/js/shared/data/story-c14c.js', 'public/js/shared/world/qv-scenes-c14c.js',
+    'public/js/shared/maps/c14d-flags.js', 'public/js/shared/maps/c14d-names.js', 'public/js/shared/maps/c14d-rows.js', 'public/js/shared/maps/c14d-folk.js', 'public/js/shared/maps/c14d.js', 'public/js/shared/data/story-c14d.js', 'public/js/shared/data/story-c14d-guests.js', 'public/js/shared/data/story-c14d-deep.js', 'public/js/shared/data/story-c14d-folk.js', 'public/js/shared/world/qv-scenes-c14d.js', 'public/js/client/render/c14d-npc-x.js', // 第148回 A役
     'public/js/client/c14c-view.js', 'public/js/client/render/c14c-npc-x.js', 'public/js/client/render/tiles-c14cx.js',
     // 第151回: 第5部 第1章 第2幕（物語の 係）
     ...['maps/c15b-flags', 'maps/c15b-names', 'maps/c15b', 'data/story-c15b', 'world/qv-scenes-c15b', 'world/qv-scenes-c15b2', 'data/quests-c15b', 'data/quests-c15b-scripts', 'data/items-c15b', 'maps/c15c-flags', 'maps/c15c-names', 'maps/c15c', 'data/story-c15c', 'data/c15c-crew', 'world/qv-scenes-c15c', 'world/qv-scenes-c15c2', 'world/qv-scenes-c15c3', 'world/qv-scenes-c15c4', 'data/quests-c15c', 'data/quests-c15c-scripts', 'drum-talk'].map((f) => `public/js/shared/${f}.js`),
@@ -934,9 +935,14 @@ export function gameFiles() {
     // 第4部 第3章 第1幕 B班（魔物 6・大ネズミのガブロク・笛吹きフエフキン・店の ランク 18・ヒント・背景・技の 絵）
     'public/js/shared/data/monsters-c14b.js', 'public/js/shared/data/abilities-c14b.js', 'public/js/shared/data/encounters-c14b.js', 'public/js/shared/data/companions-c14b.js', 'public/js/shared/data/items-c14b.js', 'public/js/shared/data/boss-hints-c14b.js',
     'public/js/shared/data/monsters-c14c.js', 'public/js/shared/data/abilities-c14c.js', 'public/js/shared/data/encounters-c14c.js', 'public/js/shared/data/companions-c14c.js', 'public/js/shared/data/boss-hints-c14c.js',
+    'public/js/shared/data/monsters-c14d.js', 'public/js/shared/data/abilities-c14d.js', 'public/js/shared/data/encounters-c14d.js', 'public/js/shared/data/companions-c14d.js', 'public/js/shared/data/items-c14d.js', 'public/js/shared/data/boss-hints-c14d.js', 'public/js/shared/data/vehicles-c14d.js',
+    'public/js/shared/battle-c14d.js', 'public/js/shared/wakeau-gear.js', 'public/js/client/battle-c14d.js', 'public/js/client/render/skfx-m7.js', 'public/js/client/render/skfx-m7-props.js', 'public/js/shared/maps/c14d-flags.js',
     'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
-    // 第5部 第1章 第2幕（魔物 6・オオツバサ・ドスン・店の ランク 20 の つづき・見た目の 品・ヒント・技の 絵）
+    // 第5部 第1章 第3幕（魔物 6・からくりおり・船長・店の ランク 20 の 終わり・見た目の 品・ヒント・技の 絵）
+    ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c15c.js`),
+    'public/js/shared/battle-c15c.js', 'public/js/client/battle-c15c.js', 'public/js/client/render/skfx-m10.js', 'public/js/client/render/skfx-m10-props.js',
+// 第5部 第1章 第2幕（魔物 6・オオツバサ・ドスン・店の ランク 20 の つづき・見た目の 品・ヒント・技の 絵）
     'public/js/shared/data/monsters-c15b.js', 'public/js/shared/data/abilities-c15b.js', 'public/js/shared/data/encounters-c15b.js', 'public/js/shared/data/companions-c15b.js', 'public/js/shared/data/items-c15b.js', 'public/js/shared/data/boss-hints-c15b.js',
     'public/js/shared/battle-c15b.js', 'public/js/client/battle-c15b.js', 'public/js/client/render/skfx-m9.js', 'public/js/client/render/skfx-m9-props.js', 'public/js/shared/maps/c15b-flags.js',
     // 第5部 第1章 第1幕（魔物 8・大ガニ・ヤドロック・店の ランク 20・見た目の 品・ヒント・技の 絵）

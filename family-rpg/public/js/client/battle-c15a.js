@@ -9,7 +9,7 @@ import './render/skfx-m8-props.js';
 import { tag } from './battle-c14a.js';
 
 export const DIZZY_TAG = '目を回している：今だ！';
-export const TIGHT_TAG = 'もうすぐ貝をぬぐぞ！';
+export const TIGHT_TAG = 'ぬいだら、貝が落ちてくる！';
 export const NAKED_TAG = 'はだか：攻撃したら、守れ！';
 const SHELL_COL = { stone: ['#3a2e22', '#fff0d0'], mirror: ['#1c2c6a', '#e0ecff'] };
 const portrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth;

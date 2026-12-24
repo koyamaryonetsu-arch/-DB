@@ -176,9 +176,10 @@ function marks(H, S, x, y) {
 
 // ───── 段 ─────
 // size … わく（ドット）、k … 体の 大きさ、head … 体に たいする 頭、horn・frill … 角と えりかざり、leg … 足の ながさ（足す 分）、eye … 目の 大きさ、u … こまかさ（マス／ドット）
+// 大きさ（人の せは 21ドット くらい）: 1 足もと（人の 6わり）・2 背中が 人の こし（頭の とげまで 入れて 人の 9わり）・3 背中が 人の 肩・4 背中に 乗れる（乗った 時と 同じ）
 export const STAGES = {
-  1: { size: [34, 32], k: 0.96, head: 1.1, horn: 0.16, frill: 0.84, leg: -1.6, eye: 1.04, u: 2 }, 2: { size: [50, 46], k: 1.36, head: 0.94, horn: 0.6, frill: 0.98, leg: 1, eye: 0.98, u: 2 },
-  3: { size: [78, 72], k: 2, head: 0.82, horn: 1.3, frill: 1.12, leg: 4.4, eye: 0.88, u: 1.5 }, 4: { size: [112, 98], k: 2.4, head: 0.72, horn: 2.3, frill: 1.24, leg: 8, eye: 0.76, u: 1 },
+  1: { size: [28, 26], k: 0.76, head: 1.1, horn: 0.16, frill: 0.84, leg: -1.6, eye: 1.04, u: 2 }, 2: { size: [38, 35], k: 1, head: 0.94, horn: 0.6, frill: 0.98, leg: 1, eye: 0.98, u: 2 },
+  3: { size: [57, 53], k: 1.4, head: 0.82, horn: 1.3, frill: 1.12, leg: 4.4, eye: 0.88, u: 1.5 }, 4: { size: [112, 98], k: 2.4, head: 0.72, horn: 2.3, frill: 1.24, leg: 8, eye: 0.76, u: 1 },
 };
 const MOODS = ['', 'warau', 'odoroku', 'nemui', 'sabishii'], ACTS = ['sit', 'sniff', 'spin', 'yawn', 'joy', 'sleep', 'roar', 'fuse'];
 function render(size, u, fn, big = 1) {

@@ -16,7 +16,7 @@ import { SHOPS } from '../data/shops.js';
 import { C15A_SHOP_ADD, C15A_SHOP_TOOLS } from '../data/items-c15a.js';
 import { landName, landEntry } from '../land-names.js';
 import { C13D_GANG_NAMES, C13D_GANG_ART } from './c13d-names.js';
-import { C15A, C15A_NEED, C15A_MAP, C15A_MAP_IDS, C15A_CAVE_MAPS, C15A_TRACKS, C15A_TABLE, hideC15a } from './c15a-flags.js';
+import { PART5_C15A_OPEN, C15A, C15A_NEED, C15A_MAP, C15A_MAP_IDS, C15A_CAVE_MAPS, C15A_TRACKS, C15A_TABLE, hideC15a } from './c15a-flags.js';
 import {
   C15A_VILLAGE, C15A_MARK, C15A_WORK, C15A_WOODS, C15A_SEA_NAME, C15A_GRASS_NAME, C15A_FLOORS, C15A_CHIZU, C15A_CHIZU_ART, C15A_ORCA, C15A_ORCA_ART, C15A_ART, C15A_NIGHT_FINDS,
   C15A_YADO, C15A_CHOKI, C15A_PACHI,
@@ -264,7 +264,8 @@ function buildCave(n) {
 
 // ───── 今の マップに 足す 物 ─────
 export const LEAF15A = { x: 25, y: 24, rect: { x: 10, y: 24, w: 21, h: 2 } }; // まつりの 村: 食卓の 南（大倉から 北へ 行く 道の はば。村へ 来た 人は 食卓を 通る）
-function attachVillage(maps) {
+// 幕が 閉じて いる 間は 置かない（家族は もう c14_clear を 持って いる。離れて いる 人が ふむと「リーダーと 一緒に」が 出て しまう）。テストは test/c15a-play.js が よぶ
+export function attachVillage(maps) {
   const m = maps[C15A_VILLAGE];
   if (!m) return;
   trig(m, 'c15a_start_event', LEAF15A.rect, { all: [C15A_NEED], not: [C15A.start] });
@@ -276,7 +277,7 @@ export function attachC15a(maps) {
     finish(m);
     maps[m.id] = m;
   }
-  attachVillage(maps);
+  if (PART5_C15A_OPEN) attachVillage(maps);
   // ルーラの 行き先（野営地。名前は 家族が つけた 名前）
   const C = BEACH_POS15A.campRect;
   const place = { map: C15A_MAP.beach, x: BEACH_POS15A.fire.x, y: BEACH_POS15A.fire.y + 3, rect: [C.x, C.y, C.w, C.h], need: C15A.camp };

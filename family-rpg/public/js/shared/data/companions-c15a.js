@@ -63,7 +63,7 @@ export const FRIENDS_C15A = {
   c15a_jelly: {
     rate: 1 / 24, mix: ['slime'], names: ['ぴかりん', 'フワミ', 'でんきち', 'ゆらら'],
     growth: { hp: 0.95, mp: 1.4, str: 0.4, def: 0.8, agi: 1.0, mag: 1.4, heal: 1.2 },
-    learn: [[1, 'hoimi'], [11, 'm15_jl_zap'], [25, 'behoimi'], [36, 'kiarii'], [49, 'm15_jl_glow'], [66, 'behomara']],
+    learn: [[1, 'hoimi'], [10, 'm15_jl_zap'], [25, 'behoimi'], [36, 'kiarii'], [49, 'm15_jl_glow'], [66, 'behomara']],
     gear: { weapons: ['staff'], armor: ['cloth'], shield: false, head: false },
     note: 'フワランプ。仲間になると、夜の読書の時だけ、枕元に来てくれる。ねむくなると、先に消える。',
   },
