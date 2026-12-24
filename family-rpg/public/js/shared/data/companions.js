@@ -11,6 +11,7 @@
 // gear:   装備できる 物（しゅぞくの けいの RACE_GEAR を うわがき。下の RACE_GEAR を 見てね）
 
 import { hideC14a } from '../maps/c14a-flags.js'; // 第141回: まだ 開いて いない 幕の 物を 一覧に 出さない
+import { hideC14b } from '../maps/c14b-flags.js'; // 第146回: まだ 開いて いない 幕（第2幕）の 物を 一覧に 出さない
 import { FRIENDS_CH2 } from './companions-ch2.js';
 import { FRIENDS_RARE } from './monsters-rare.js';
 import { FRIENDS_CH3 } from './companions-ch3.js';
@@ -67,6 +68,7 @@ import { FRIENDS_C13C } from './companions-c13c.js';
 import { FRIENDS_C13D } from './companions-c13d.js';
 // 第4部 第3章 第1幕（B班。companions-c14a.js）
 import { FRIENDS_C14A } from './companions-c14a.js';
+import { FRIENDS_C14B } from './companions-c14b.js'; // 第2幕
 import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js';
 // 第43回 A: やせいの 魔物の ランク（めずらしさ）の 表（tools/gen-monster-ranks.mjs が 作る）
 import { MONSTER_RANKS } from './monster-ranks.js';
@@ -409,6 +411,7 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C13C);
 Object.assign(MONSTER_FRIENDS, FRIENDS_C13D);
 // 第4部 第3章 第1幕 の 魔物（companions-c14a.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C14A);
+Object.assign(MONSTER_FRIENDS, FRIENDS_C14B); // 第2幕（companions-c14b.js）
 // ボス級（ランク SS）の 仲間。配合でしか 生まれない（monsters-boss.js。第35回）
 Object.assign(MONSTER_FRIENDS, FRIENDS_BOSS);
 // 第44回（ポケモン P1）: ポケモンの 魔物。配合と 進化でしか 会えない（companions-pokemon.js）
@@ -921,3 +924,4 @@ export function evolveNote(sp) {
 // 進化の 石の 名前（data/items-pokemon.js と おなじ。data どうしの じゅんかんを さける ため ここにも）
 export const STONE_NAMES = { fire_stone: 'ほのおのいし', water_stone: 'みずのいし', thunder_stone: 'かみなりのいし', moon_stone: 'つきのいし' };
 hideC14a(MONSTER_FRIENDS, FRIENDS_C14A);
+hideC14b(MONSTER_FRIENDS, FRIENDS_C14B);

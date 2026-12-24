@@ -253,6 +253,7 @@ r88_ab_kinagashi hak #f4f2ee #8c94a8 #ffffff t=silver g=#8ab8ff hak=#e0e2ea
 c11bf_coat coat #8c5c30 #40281a #ffe8b0 t=gold g=#ffb83a e=lamp band=dot cape=#6c4424 in=#e8a83c hem=smooth fur=#e8d0a0
 r88_rokkon trav #3c3050 #181224 #e8e0f4 t=gold g=#c06aff e=swirl cape=#201830 in=#6c4c98 hem=wave
 r88_ks_mantle trav #3c4460 #1c2236 #ffffff t=gold g=#ff5a5a e=claw cape=#f4f4fa in=#b03038 hem=smooth pad=dome k=#c8ccd8 col=high
+c14bs_cloak trav #5ca048 #28522a #f4ffd8 t=gold g=#ffe06a e=leaf cape=#3c8a3c in=#b8e07a hem=scallop band=wave
 c7t_star_mantle trav #3c8cb0 #1a4860 #f0ffff t=gold g=#8af4ff e=star cape=#2c6cac in=#8ce0ec hem=scallop stars=1 band=wave
 p6z_pend_mantle trav #6c4c34 #30201a #fff0c4 t=gold g=#8ae0ff e=clock cape=#4c3468 in=#d8ac54 hem=smooth band=dia
 pz_night_dress gown #22307c #0e1640 #e8ecff t=silver g=#ffe48a e=moon band=dot p2=#5c70c8 cape=0 stars=1
@@ -315,6 +316,7 @@ r88_hg_suit suit #f4f4f8 #b8bccc #ffffff t=silver tie=#6c3c84
 r88_fz_mantle trav #6c3c70 #2c2c54 #ffffff t=gold g=#ff9ac0 e=leaf cape=#a83878 in=#4c2c5c hem=scallop capelet=1
 r88_mr_cape tunic #3c6cb4 #1f3868 #ffffff t=gold cape=#ffd84a in=#e8a03c hem=scallop
 r88_pk_uniform school #f0f0f6 #b8bcd0 #ffffff t=silver belt=#2c2a36 mark=#c8303c
+c14bf_happi haori #d8342c #7a1620 #ffffff t=silver hc=#2a62d8 mon=orbit under=#fff8ec short=1
 r88_ab_happi haori #2c3c64 #16203a #ffffff t=silver hc=#2c4484 mon=drop under=#f0ece4 short=1
 desert_garb trav #e4cc9c #8c6c3c #ffffff t=bronze g=#5ad8c8 e=0 cape=#d0ac70 in=#a87c48 hem=wave
 pz_stardust_dress gown #3c60dc #1c2c74 #fff8d0 t=gold g=#ffe06a e=star band=dot stars=1
@@ -378,6 +380,7 @@ c8rt_last_hat wizard a=#3c2c74 b=#7c5cc4 t=gold g=#8ae0ff e=clock
 c10ds_hat hat a=#8c2c3c b=#e8b84c t=gold g=#ff8a5a d=note feather=#ffe0a0
 p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=none c=#7c7464 sh=block tex=stone
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
+c14bs_hat wizard a=#4c9c3c b=#b8e07a t=gold g=#8af04a e=leaf bend=1
 c9cs_hat wizard a=#6a3c8c b=#ffd86a t=gold g=#ffe06a e=star bend=1
 pz_star_crown crown t=gold g=#6ac8ff g2=#ffe06a peak=star e=star
 c8bl_shell_crown crown t=gold pm=#f8dcd0 g=#5affe0 g2=#ffffff peak=shell e=shell
@@ -478,6 +481,8 @@ r88_rm_megane glasses a=#6c4c34 g=#e8f4ff
 r88_nb_boushi cap a=#3c6cb8 b=#ffffff t=silver d=star
 r88_nr_hitai plateband a=#2c3c64 g=#c8d0e0 mark=leaf
 r88_km_inoshishi beast a=#7c7480 b=#c8c0c8 ears=point tusk=1 eyes=#4a9cff
+c14bf_mask mask a=#ffffff b=#e8342c fox=1 up=1
+c14bf_bowl kinbachi a=#6cc4ec b=#d4f0fa t=silver
 r88_km_yakuyoke mask a=#f8f4ec b=#d84c4c fox=1 up=1
 r88_km_hyottoko mask a=#f0dcc0 b=#d84c4c up=1
 r88_db_suushin hat a=#c83c34 b=#f0c04c t=gold g=#ffa03a d=ball br=0 soft=1
