@@ -17,6 +17,7 @@ import { EARTH_PAINTERS, EARTH_FRAMES, EARTH_SPEED } from './tiles-earth.js';
 import { CASTLE_PAINTERS, CASTLE_FRAMES, CASTLE_SPEED } from './tiles-castle.js';
 import { TOP_PAINTERS, TOP_FRAMES, TOP_SPEED } from './tiles-top.js';
 import { CH6_PAINTERS, CH6_FRAMES, CH6_SPEED } from './tiles-ch6.js';
+import { c14bVariant } from './tiles-c14b.js';
 
 export const TS = 16;
 
@@ -630,6 +631,7 @@ export function prepareMap(map) {
         variant[i] = whirlVariant(t, map, x, y, variant[i]);
         // 砂の底の神殿の 水鏡: 水鏡の 左上からの ずれ（render/tiles-temple.js）
         variant[i] = templeVariant(t, map, x, y, variant[i]);
+        variant[i] = c14bVariant(t, x, y, variant[i]); // 第146回: 祭りの 食卓の ごちそう
       }
     }
   }
