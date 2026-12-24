@@ -940,6 +940,7 @@ export function gameFiles() {
     'public/js/shared/battle-c14c.js', 'public/js/client/battle-c14c.js', 'public/js/client/render/skfx-m6.js', 'public/js/client/render/skfx-m6-props.js', 'public/js/shared/maps/c14c-flags.js',
     'public/js/shared/battle-c14b.js', 'public/js/client/battle-c14b.js', 'public/js/client/render/skfx-m5.js', 'public/js/client/render/skfx-m5-props.js', 'public/js/shared/maps/c14b-flags.js',
     // 第5部 第2章 第1幕（魔物 6・ノボセ・店の ランク 22・見た目の 品・ヒント・技の 絵）
+    ...['maps/c16a-names', 'maps/c16a-rows', 'maps/c16a', 'data/story-c16a', 'world/qv-scenes-c16a'].map((k) => `public/js/shared/${k}.js`), // 第156回: 第2章 第1幕の 世界と 物語
     ...['monsters', 'abilities', 'encounters', 'companions', 'items', 'boss-hints'].map((k) => `public/js/shared/data/${k}-c16a.js`),
     'public/js/shared/battle-c16a.js', 'public/js/client/battle-c16a.js', 'public/js/client/render/skfx-m12.js', 'public/js/client/render/skfx-m12-props.js', 'public/js/shared/maps/c16a-flags.js',
     // 第5部 第1章 第4幕（魔物 6・カゲバシリの長・大あごの王・店の ランク 21・見た目の 品・記念の 品・ヒント・技の 絵）

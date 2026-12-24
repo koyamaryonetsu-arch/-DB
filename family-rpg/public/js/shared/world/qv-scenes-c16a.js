@@ -62,11 +62,11 @@ const YU = {
   hud(g, k, s) {
     if (!s) return {};
     const st = g.st;
-    if (!has(g.os.char, C16A_MARK.dig)) { const q = this.next(g); return { t: '湯をさがそう', n: `${st.dug.size}／3`, s: q ? (dist(q, s) < 1.7 ? 'ここだ！　ボタンで、ほろう' : `${arrowTo(s, q)}　{buddy}の鼻が、向いている`) : '' }; }
+    if (!has(g.os.char, C16A_MARK.dig)) { const q = this.next(g); return { t: '湯を探そう', n: `${st.dug.size}／3`, s: q ? (dist(q, s) < 1.7 ? 'ここだ！　ボタンで、ほろう' : `${arrowTo(s, q)}　{buddy}の鼻が、向いている`) : '' }; }
     const yu = yuOf(st.R, st.B), n = `赤${st.r}　青${st.b}`, w = nearWeir(s), low = Math.min(st.R, st.B) < NEED16, to = (z) => (w === z ? 'ボタンで、少し開けよう' : `${arrowTo(s, W[z])}　${z === 'r' ? '赤い川のせきへ' : '青い川のせきへ'}`);
     if (st.r === st.b && st.r >= NEED16) return { t: 'ちょうどいい！', n, g: 0.5, b: [0.38, 0.62], c: '#ffd0dc', s: '湯気が、丸くなってきた…' };
     const g1 = Math.max(0, Math.min(1, 0.5 + (st.R - st.B) * 0.12)), z = st.r > st.b ? 'b' : st.b > st.r ? 'r' : w || 'r';
-    return { t: st.r + st.b === 0 ? 'まだ、からっぽ' : yu === 'hot' ? '熱い！' : yu === 'cold' ? '冷たい！' : low ? 'もう少し、湯をふやそう' : 'いい感じ', n, g: g1, b: [0.38, 0.62], c: yu === 'hot' ? '#ff8a4a' : yu === 'cold' ? '#7ac8ff' : '#ffd0dc', s: to(z) };
+    return { t: st.r + st.b === 0 ? 'まだ、からっぽ' : yu === 'hot' ? '熱い！' : yu === 'cold' ? '冷たい！' : low ? 'もう少し、湯を増やそう' : 'いい感じ', n, g: g1, b: [0.38, 0.62], c: yu === 'hot' ? '#ff8a4a' : yu === 'cold' ? '#7ac8ff' : '#ffd0dc', s: to(z) };
   },
 };
 addScenes({ c16a_yu: YU });

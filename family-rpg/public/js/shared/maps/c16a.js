@@ -100,7 +100,7 @@ function buildValley() {
   // 谷の 生き物・人
   m.npcs.push(npc('c16a_napper', '小さな竜', [P.napper.x, P.napper.y], 'c16a_napper', 'c16a_x_napper', { dir: 'down' }));
   m.npcs.push(npc('c16a_doko', C15C_FOLK.doko.name, [P.stall.x + 1, P.stall.y - 1], C15C_FOLK.doko.art, 'c16a_doko', { dir: 'down', show: after(C16A.bath) }));
-  m.npcs.push(npc('c16a_bather', '毛の長い竜', [B.x + 1, B.y], 'c16a_bather', 'c16a_x_bather', { dir: 'down', show: after(C16A.bath), noShadow: true }));
+  m.npcs.push(npc('c16a_bather', '毛の長い竜', [B.x + 1, B.y - 1], 'c16a_bather', 'c16a_x_bather', { dir: 'down', show: after(C16A.bath), noShadow: true }));
   m.npcs.push(npc('c16a_bather_kid', '毛の長い竜の子', [B.x - 2, B.y + 1], 'c16a_bather_kid', 'c16a_x_kid', { dir: 'down', show: after(C16A.bath), noShadow: true }));
   for (const x of [0, 1, 2]) act(m, P.stall.x + x, P.stall.y, 'c16a_x_stall');
   act(m, P.sign.x, P.sign.y, 'c16a_x_sign', after(C16A.name)); act(m, P.oke.x, P.oke.y, 'c16a_x_oke'); act(m, P.towel.x, P.towel.y, 'c16a_x_towel');

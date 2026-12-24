@@ -17,17 +17,17 @@ export const ROAD16A = { w: 46, h: 92 };
 const roadX = (y) => 22.5 + Math.sin(y / 9) * 3.2 * Math.min(1, y / 14, (91 - y) / 10);
 export const ROAD_POS16A = {
   south: [21, 22, 23, 24].map((x) => ({ x, y: 91 })), arrive: { x: 22, y: 87 }, north: [21, 22, 23, 24].map((x) => ({ x, y: 0 })), northIn: { x: 22, y: 3 },
-  hot: { x: 14, y: 60, w: 18, h: 1 }, cold: { x: 10, y: 44, w: 26, h: 1 }, // くしゃみの 所（左 → 右）
+  hot: { x: 4, y: 60, w: 38, h: 1 }, cold: { x: 2, y: 44, w: 38, h: 1 }, // くしゃみの 所（左 → 右）
 };
-export const ROAD_CHESTS16A = [[9, 70], [37, 33]];
+export const ROAD_CHESTS16A = [[16, 70], [37, 33]];
 export const ROAD_ROWS16A = (() => {
   const { w: W, h: H } = ROAD16A, g = grid(W, H, '#');
   for (let y = 0; y < H; y++) { const c = roadX(y), l = 15 + Math.sin(y / 7) * 2.6 - (y < 8 ? 9 - y : 0), r = 15 + Math.sin(y / 6 + 2) * 2.6 - (y < 8 ? 9 - y : 0); for (let x = 2; x < W - 2; x++) if (x > c - l && x < c + r) g[y][x] = 'g'; }
   fill(g, 20, 0, 25, 3, 'g'); fill(g, 19, 88, 26, 91, 'g');
   for (let y = 0; y < H; y++) { const c = Math.round(roadX(y)); fill(g, c, y, c + 1, y, 'p'); if (y) { const q = Math.round(roadX(y - 1)); fill(g, Math.min(c, q), y, Math.max(c, q) + 1, y, 'p'); } }
   fill(g, 21, 90, 24, 91, 'p'); fill(g, 21, 0, 24, 1, 'p');
-  put(g, [[9, 70], [37, 33]], 'g');
-  plants(g, [[22, 88, 5], [22, 2, 4], [9, 70, 3], [37, 33, 3]]);
+  put(g, [[16, 70], [37, 33]], 'g');
+  plants(g, [[22, 88, 5], [22, 2, 4], [16, 70, 3], [37, 33, 3]]);
   for (const [x, y] of ROAD_CHESTS16A) fill(g, x - 1, y, x + 1, y + 1, 'g');
   return toRows(g);
 })();
@@ -36,14 +36,14 @@ export const ROAD_ROWS16A = (() => {
 export const VAL16A = { w: 72, h: 56 };
 export const VAL_POS16A = {
   half: 36, south: [34, 35, 36, 37].map((x) => ({ x, y: 55 })), arrive: { x: 36, y: 53 }, edge: { x: 36, y: 50.5 }, // さかい目に 立つ 所
-  see: { x: 31, y: 51, w: 10, h: 1 },
+  see: { x: 1, y: 51, w: 70, h: 1 },
   river: { r: 24, b: 45 }, // 野営地の 横での 川の 左はし（はば 3）
   camp: { x: 36, y: 27 }, campIn: { x: 28, y: 24, w: 16, h: 14 }, fire: { x: 36, y: 27 }, stall: { x: 40, y: 26 }, sign: { x: 33, y: 36 },
   tents: [[30, 24], [41, 23]], towel: { x: 30, y: 29 }, oke: { x: 42, y: 31 },
   bath: { x: 36, y: 32, w: 9, h: 6 }, // 湯の まん中（絵の わく）
   digs: [{ x: 31, y: 34, k: 'cold' }, { x: 41, y: 28.6, k: 'hot' }, { x: 36, y: 32, k: 'warm' }], // あたたかい 所（ほる 所）
   weirR: { x: 24, y: 30 }, weirB: { x: 45, y: 30 },
-  hole: { x: 36, y: 12, w: 15, h: 11 }, holeScene: { x: 30, y: 20, w: 13, h: 1 }, holeStand: { x: 36, y: 19.6 },
+  hole: { x: 36, y: 12, w: 15, h: 11 }, holeScene: { x: 25, y: 20, w: 22, h: 1 }, holeStand: { x: 36, y: 19.6 },
   iron: [[31, 21.2], [32.6, 20.2], [31.8, 18.8], [33.4, 18]],
   cave: { x: 10, y: 15 }, caveIn: { x: 10, y: 17 }, // 湯気の 洞くつの 口（西の がけ）
   milk: { x: 36, y: 44, rx: 11, ry: 3.4 }, bridge: { y: 37 },
@@ -81,7 +81,7 @@ export const VAL_ROWS16A = (() => {
 // ───── 湯気の 洞くつ（1: 40×38・2: 34×36。左に 赤い 水しょう・右に 氷の 水しょう）─────
 export const CAVE_POS16A = {
   in1: [19, 20].map((x) => ({ x, y: 37 })), arrive1: { x: 20, y: 34 }, up1: [30, 31].map((x) => ({ x, y: 3 })), back1: { x: 30, y: 6 },
-  in2: [16, 17].map((x) => ({ x, y: 35 })), arrive2: { x: 16, y: 32 }, boss: { x: 17, y: 10 }, bossScene: { x: 12, y: 16, w: 11, h: 1 },
+  in2: [16, 17].map((x) => ({ x, y: 35 })), arrive2: { x: 16, y: 32 }, boss: { x: 17, y: 10 }, bossScene: { x: 4, y: 16, w: 28, h: 1 },
 };
 export const CAVE1_CHESTS16A = [[5, 22], [34, 24], [8, 6]], CAVE2_CHESTS16A = [[5, 22], [28, 20]];
 const deco = (g, keep) => { const H = g.length, W = g[0].length; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { if (g[y][x] !== 'c' || keep.some(([kx, ky, kr]) => Math.hypot(kx - x, ky - y) < kr)) continue; const wall = g[y - 1][x] === '%' || g[y][x - 1] === '%' || g[y][x + 1] === '%', r = rnd(x, y); if (wall && r < 13) g[y][x] = x < W / 2 ? 'G' : 'I'; else if (wall && r < 20) g[y][x] = 'i'; } };
