@@ -6,6 +6,8 @@ import { CH16BC_PROGRESS as ALL } from './c16bc-objective.js';
 import { applyCh16b, CH16B_OBJECTIVE_TARGETS, CH16B_OBJECTIVE_TALK } from './story-c16b.js';
 import { applyCh16c, CH16C_OBJECTIVE_TARGETS, CH16C_OBJECTIVE_TALK } from './story-c16c.js';
 
+import { applyFinds16 } from './story-c16-finds.js'; // 第158回: 発見帳のつづき
+
 export function ch16bcTables(openB = PART5_C16B_OPEN, openC = PART5_C16C_OPEN) {
   if (!openB && !openC) return { progress: [], targets: {}, talk: {} };
   return { progress: ALL, targets: { ...(openB ? CH16B_OBJECTIVE_TARGETS : {}), ...(openC ? CH16C_OBJECTIVE_TARGETS : {}) }, talk: { ...(openB ? CH16B_OBJECTIVE_TALK : {}), ...(openC ? CH16C_OBJECTIVE_TALK : {}) } };
@@ -17,4 +19,5 @@ export const CH16BC_OBJECTIVE_TALK = T.talk;
 export function applyCh16bc(SCRIPTS, STORY_SCRIPTS) {
   applyCh16b(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16B_OPEN });
   applyCh16c(SCRIPTS, STORY_SCRIPTS, { open: PART5_C16C_OPEN });
+  applyFinds16(SCRIPTS);
 }

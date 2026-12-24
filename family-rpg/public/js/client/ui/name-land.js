@@ -8,7 +8,7 @@ import { LAND, NAME_MAX, cleanLandName, landIdeas, landName } from '../../shared
 import { npcSprite } from '../field.js';
 
 // 相棒・花・虫・魚は 絵も 出す（場所は うしろの けしき）
-const picOf = (key) => (key === 'buddy' ? 'c15_buddy' : key.startsWith('d_') ? `c15ax_${key.slice(2)}` : null);
+const picOf = (key) => (key === 'buddy' ? 'c15_buddy' : key.startsWith('d_') ? `c15ax_${key.slice(2)}` : key.startsWith('e_') ? `c16sx_${key.slice(2)}` : null);
 function picture(key) {
   const kind = picOf(key);
   if (!kind) return null;
@@ -29,7 +29,7 @@ function picture(key) {
 function board(key, by) {
   const name = el('div', { class: 'land-name' });
   const who = el('div', { class: 'land-by', text: by ? `名前を付ける人：${by}` : '' });
-  const root = el('div', { class: `land-board${key === 'buddy' ? ' tag' : key.startsWith('d_') ? ' card' : ''}` }, picture(key), key === 'buddy' ? el('i', { class: 'land-cord' }) : null, el('div', { class: 'land-sign' }, name, who));
+  const root = el('div', { class: `land-board${key === 'buddy' ? ' tag' : /^[de]_/.test(key) ? ' card' : ''}` }, picture(key), key === 'buddy' ? el('i', { class: 'land-cord' }) : null, el('div', { class: 'land-sign' }, name, who));
   const set = (n, soft = false) => {
     name.textContent = n || '？？？';
     name.classList.toggle('empty', !n);
