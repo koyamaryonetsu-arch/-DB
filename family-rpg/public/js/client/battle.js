@@ -2392,7 +2392,7 @@ export class BattleScene {
     this.fx.update(dt); // はやさは fx.tempo で かける
     this.updateGauges();
     // 第77回 C: ピンチ（仲間の HP）・ボスの だん（client/audio-scene.js）
-    this.game.sceneAudio?.battleTick({ combatants: this.c.values(), boss: this.boss, ended: !!(this.endPending || this.ended) });
+    this.game.sceneAudio?.battleTick({ combatants: this.c.values(), boss: this.boss, ended: !!(this.endPending || this.ended), hasFlag: (f) => !!this.game.field?.hasFlag?.(f) });
     this.draw();
   }
 
