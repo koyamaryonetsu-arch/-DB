@@ -22,7 +22,6 @@ const look = { kind: 'dungeon', indoor: true, under16: 1, ground: TD.GROUND, out
 
 function buildRoot() {
   const P = ROOT_POS16D, rows = ROOT_ROWS16D, m = base(C16D_MAP.root, C16D_ROOT_NAME, rows, LEG, SAFE, { ...look, bgm: C16D_TRACKS.root, prints: [{ art: 'rootjoin', x: P.join.x, y: P.join.y, w: 15, h: 11 }], scenery: P.arch.map((a) => ({ ...a })) });
-  for (const [list, map, H] of [[P.red, C16B_MAP.hall, HALL_POS16B], [P.blue, C16C_MAP.hall, HALL_POS16C]]) for (const d of list) warp(m, d, map, { x: H.root.x, y: H.root.y + 2 }, 'down');
   for (const d of P.south) warp(m, d, C16D_MAP.forest, FOREST_POS16D.arrive, 'down');
   chests(m, ROOT_CHESTS16D, C16D_CHEST_IDS.slice(0, 2), C16D_CHESTS);
   for (const R of [P.redScene, P.blueScene]) trig(m, 'c16d_start_event', R, after([], C16D.start));
@@ -76,10 +75,11 @@ export function attachC16d(maps, open = PART5_C16D_OPEN) {
   add(maps, [buildRoot(), buildForest(), buildHeart(), buildDoor()]);
   if (!open) return;
   // 主の 広間の 根の 口: 両方の 山が 終わったら 下りられる。片方だけの 間は 今までの ひとこと
-  for (const [map, H, id, inn] of [[C16B_MAP.hall, HALL_POS16B, 'c16b_x_root', ROOT_POS16D.redIn], [C16C_MAP.hall, HALL_POS16C, 'c16c_x_root', ROOT_POS16D.blueIn]]) {
+  for (const [map, H, id, inn, up] of [[C16B_MAP.hall, HALL_POS16B, 'c16b_x_root', ROOT_POS16D.redIn, ROOT_POS16D.red], [C16C_MAP.hall, HALL_POS16C, 'c16c_x_root', ROOT_POS16D.blueIn, ROOT_POS16D.blue]]) {
     const m = maps[map]; if (!m) continue;
     for (const t of m.triggers) if (t.id === id) t.show = after(t.show?.all || [], C16D_NEED.filter((f) => !t.show?.all?.includes(f)));
     warp(m, H.root, C16D_MAP.root, inn, 'down', after(C16D_NEED));
+    for (const d of up) warp(maps[C16D_MAP.root], d, map, { x: H.root.x, y: H.root.y + 2 }, 'down');
   }
   // 名前を つける とちゅうで 切れて、谷に いる 人も つづきから
   const v = maps.c16a_valley; if (v) trig(v, 'c16d_name_event', VALLEY_POS16D.scene, after(C16D.boss, C16D.name));

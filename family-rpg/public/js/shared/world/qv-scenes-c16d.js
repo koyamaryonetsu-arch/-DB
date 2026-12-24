@@ -57,7 +57,7 @@ const DARK = {
     if (!s) return {};
     const st = g.st, n = Math.round(((st.top + 1) / KEYS.length) * 100), h = { t: '暗い沢', n: `${n}%` };
     if (s.y > W.y1 + 1) return { ...h, s: '向こう岸に、着いた！' };
-    if (!inSwamp(s)) return { ...h, s: `${arrowTo(s, W.near)}　${st.lit.size ? '光った足跡の上を、行こう' : '浅い所を、さがしてみよう'}` };
+    if (!inSwamp(s)) return { ...h, s: `${arrowTo(s, W.near)}　${st.lit.size ? '光った足跡の上を、行こう' : '浅い所を、探してみよう'}` };
     return { ...h, s: st.mouse ? '光る足跡の上を、行こう' : '落ちても、もどるだけ。\n一歩ずつ、行ってみよう' };
   },
 };
