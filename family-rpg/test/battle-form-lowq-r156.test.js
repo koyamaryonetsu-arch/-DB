@@ -120,10 +120,11 @@ const FORMS = [
   ...[[{ open15d: 1 }, 'open'], [{ rest15d: 1 }, 'bone'], [{ roar15d: 1 }, 'roar'], [{ down15d: 1 }, 'kneel']].map(([o, s]) => ['c15d_king', { c15dKind15: 'king', ...o }, `c15d_king~${s}`]),
   ...[[{ heat16a: 'hot' }, 'hot'], [{ heat16a: 'cold' }, 'cold'], [{ rest16a: 1 }, 'calm']].map(([o, s]) => ['c16a_nobose', { c16aKind: 'nobose', ...o }, `c16a_nobose~${s}`]),
   ...[[{ crack16b: 1 }, 'crack1'], [{ crack16b: 2 }, 'crack2'], [{ crack16b: 2, down16b: 1 }, 'calm']].map(([o, s]) => ['c16b_dorodon', { c16bKind: 'dorodon', ...o }, `c16b_dorodon~${s}`]),
+  ...[[{ hue16d: 'red' }, 'red'], [{ hue16d: 'blue' }, 'blue'], [{ steam16d: 1 }, 'steam'], [{ down16d: 1 }, 'calm']].map(([o, s]) => ['c16d_hiemoe', { c16dKind: 'hiemoe', ...o }, `c16d_hiemoe~${s}`]),
   ...[[{ quake16c: 1 }, 'quake'], [{ rest16c: 1 }, 'calm']].map(([o, s]) => ['c16c_mofu', { c16cKind: 'mofu', ...o }, `c16c_mofu~${s}`]),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
-const SCENE = ['c15d_king~egg', 'c15c_barrel~back', ...['red', 'blue', 'steam', 'calm'].map((k) => `c16d_hiemoe~${k}`)]; // 場面の 絵（戦いの 姿では ない）。ヒエモエは 戦いが できたら FORMS へ うつす
+const SCENE = ['c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）
 const { NOTE_COLORS } = await import('../public/js/shared/battle-c10d.js');
 const foe = (sp, o) => { const { veil, ...r } = o; return { id: 'e0', species: sp, side: 'enemy', alive: true, dead: 0, slot: 0, ...r, ...(veil ? { veil10: [NOTE_COLORS.findIndex((q) => q?.id === veil)] } : {}) }; };
 // どの 機械か: off … はじめから 今までの 絵・quit … とちゅうで こまかい 絵を やめた・fine … ふつうの 機械
