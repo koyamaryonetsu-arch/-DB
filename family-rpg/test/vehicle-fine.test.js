@@ -18,7 +18,7 @@ const bottom = (m) => Math.max(...['lo', 'hi'].map((k) => (m[k] ? m[k].y + m[k].
 const hash = (m) => ['lo', 'hi'].map((k) => { const l = m[k]; if (!l) return ''; let h = 7; for (let i = 0; i < l.rgba.length; i += 7) h = (h * 31 + l.rgba[i]) | 0; return `${l.x},${l.y},${l.w},${l.h},${h}`; }).join('|');
 
 test('乗り物・空の 乗り物・船に ぜんぶ こまかい 絵が ある（乗り物屋の 名前と 合う）', () => {
-  assert.deepEqual(Object.keys(FINE).sort(), [...IDS, ...TOOLS, ...SKY, ...SHIPS, 'c15_buddy_run'].sort());
+  assert.deepEqual(Object.keys(FINE).sort(), [...IDS, ...TOOLS, ...SKY, ...SHIPS, 'c15_buddy_run', ...['run', 'ride', 'ride_ao', 'ride_mi'].map((k) => `c15_buddy_${k}_5`)].sort());
   // c15_buddy_run … くらの ない 相棒が 走る（台本の 役者だけ。乗り物屋には ない。第154回）
   assert.equal(TOOLS.length, 92); // 第148回 B班: 大皿のふね・ 第146回 A班: 大男の おさじ・ 第140回 A班: 大なべの ふたの そり・第142回 Q: サブクエストの 4つ
   for (const id of IDS) assert.ok(VEHICLES[id] && VEHICLE_ART[id], id);
