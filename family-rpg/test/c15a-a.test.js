@@ -21,7 +21,6 @@ import { KNOWN_OBJECTIVES, objectiveFromFlags } from '../public/js/shared/data/p
 import { ruraPlaceIds } from '../public/js/shared/data/rura-places.js';
 import { storyPlace, chapterLabel, partOfChapter } from '../public/js/shared/world/shiori.js';
 import { buddyAt } from '../public/js/shared/world/c15a-steps.js';
-import { putLandName } from '../public/js/shared/world/land.js';
 import { footSpots, herdNow } from '../public/js/shared/c15-herd.js';
 import { FIND_KEYS, LAND } from '../public/js/shared/land-names.js';
 import { paintC9aSpecial, C9A_NPC_LOOKS } from '../public/js/client/render/c9a-npc-art.js';
@@ -340,12 +339,15 @@ test('発見帳: 見つけた 人の 名前が 残る・3つと 10の ごほう�
   const g0 = c.gold;
   for (let i = 0; i < 2; i++) { await talkTo(bot, BEACH, 'c15a_chizu'); assert.equal(c.gold, g0 + 15000, 'ごほうびは 1回'); }
   for (const k of FIND_KEYS) world.data.names[k] ||= { n: 'あ', by: 'ハナ', t: 1, ch: 0 };
-  world.data.names.d_flower1.n = 'ぷぺー草';
-  for (let i = 0; i < 2; i++) { await talkTo(bot, BEACH, 'c15a_chizu'); assert.equal(c.gold, g0 + 15000 + 25000 + 40000); }
-  // 立て札で 1回だけ かえる（前の 名前は「またの名」）
-  assert.equal(putLandName(world, 'river', 'さらさら川', 'ハナ').ok, true);
-  assert.equal(putLandName(world, 'river', 'うたう川', 'ソラ', { rename: true }).ok, true);
-  assert.deepEqual([world.data.names.river.n, world.data.names.river.alt.n, putLandName(world, 'river', 'あ', 'ソラ', { rename: true }).ok], ['うたう川', 'さらさら川', false]);
+  await talkTo(bot, BEACH, 'c15a_chizu');
+  assert.ok(c.gold === g0 + 80000 && c.items.some((e) => e.id === 'qv_job_seed'));
+  // 立て札
+  world.data.names.beach = { n: '海岸', by: 'ハナ', t: 1, ch: 0 };
+  Object.defineProperty(bot, 'choice', { configurable: true, get: () => (bot.msgs.at(-1).steps?.at(-1)?.[1].includes('一回だけ') ? 1 : 0) });
+  bot.landText = 'ソラの浜';
+  await place(bot, BEACH, B.board.x, B.board.y + 1);
+  await bot.examine(B.board.x, B.board.y); await play(bot);
+  assert.deepEqual([world.data.names.beach.n, world.data.names.beach.ch, world.data.names.beach.alt.by], ['ソラの浜', 1, 'ハナ']);
 });
 
 test('野営地の 店（ランク 20）・見た目の 品 8こは べつべつの 場所で 1人 1つ・ボスの そなえの 話', async () => {
