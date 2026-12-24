@@ -35,11 +35,12 @@ function bridge(p, v, side) { // side … たての 橋
 const waterPx = (v, f) => at64((X, Y) => { const c = X + Math.round(Math.sin(Y * Math.PI / 16) * 1.2), o = H(c & 63, 1, 351) * 16, q = mod(Y - f * 4 - o, 16), n = wide(X, Y, 8, 353); return H(c & 63, 2, 351) > 0.74 && q < 4 ? (q >= 3 ? '#ffffff' : '#c4f4ea') : n > 0.64 ? '#6cd0c4' : n < 0.3 ? '#38989e' : '#4cb8b4'; })(v & 15);
 const foamPx = (v, f) => at64((X, Y) => { const n = wide(X, Y, 16, 355) * 0.6 + wide(X, Y, 8, 357) * 0.4, a = Math.sin((n * 3.2 + f / 4) * Math.PI * 2); return a > 0.5 ? '#ffffff' : a > 0 ? '#d4f8f4' : a > -0.6 ? '#9ce6e0' : '#6cccc8'; })(v & 15);
 const waterG = blend(waterPx, (v) => mossPx(v & 15), ['#c4f4e8', 0.09, '#2c7c84', 0.16]), waterF = blend(waterPx, foamPx, ['#e8fffa', 0.1], 0.5), waterE = blend(waterPx, (v) => earthPx(v & 15), ['#c4f4e8', 0.09, '#2c7c84', 0.16]);
-const water = (p, v, f, m) => (v & 32 ? waterF : v & 16 ? waterE : waterG)(p, v & 15, f, m);
+const water = (p, v, f, m) => ((v & 48) === 48 ? waterR : v & 32 ? waterF : v & 16 ? waterE : waterG)(p, v & 15, f, m);
 const foamw = blend(foamPx, (v) => mossPx(v), ['#ffffff', 0.1]);
 // ───── 滝の うら・がけ・しげみ ─────
 const wetPx = at64((X, Y) => { const g = mod(X * 0.4 + Y + wave(X, Y, 5), 21), n = wide(X, Y, 8, 361), q = wide(X, Y, 4, 363); return q > 0.77 ? (n > 0.6 ? '#b4dcec' : '#8cc0dc') : g < 1 ? '#5e7288' : g < 2 ? '#a8bccc' : H(X, Y, 365) > 0.99 ? '#c8dce8' : n > 0.6 ? '#94a8ba' : n < 0.3 ? '#788ca0' : '#8699ac'; });
 const wet = (p, v) => put(p, wetPx(v));
+const waterR = blend(waterPx, (v) => wetPx(v & 15), ['#dcf4f8', 0.1, '#4a5c70', 0.2]); // 岩の 岸（滝の うらの 水場）
 // 上の 面・よこの 面・ふちの 色 → かべの 絵
 const wall = (topPx, face, lip, lip2) => (p, v, f, m) => {
   const e = m >= 64 ? m & 15 : 0;
@@ -88,7 +89,7 @@ function look(k, at, x, y) {
   if (k === t('EARTH') || k === t('ROOTS')) return [p, near(at, x, y, mossy)];
   if (WAT.has(k)) {
     if (k !== t('FOAMW')) { const f = near(at, x, y, (q) => q === t('FOAMW')); if (f) return [p | 32, f]; }
-    const m = near(at, x, y, (q) => q !== -1 && !WAT.has(q)); let n = 0; if (m) for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); n += SOILY.has(q) ? 1 : mossy(q) ? -1 : 0; } return [p | (n > 0 && k !== t('FOAMW') ? 16 : 0), m];
+    const m = near(at, x, y, (q) => q !== -1 && !WAT.has(q)); let n = 0, r = 0; if (m) for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); n += SOILY.has(q) ? 1 : mossy(q) ? -1 : 0; r += q === t('WETROCK') || q === t('CAVEWALL') ? 1 : mossy(q) || SOILY.has(q) ? -9 : 0; } return [p | (k === t('FOAMW') ? 0 : r > 0 ? 48 : n > 0 ? 16 : 0), m];
   }
   return PLACE.has(k) ? [p, 0] : [v, 0];
 }
