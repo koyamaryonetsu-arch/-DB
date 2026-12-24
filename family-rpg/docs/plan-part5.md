@@ -246,7 +246,7 @@
 
 ### 実装メモ（第1章 第3幕 世界と 物語。第153回。幕は 閉じた まま）
 - **旗**: `maps/c15c-flags.js` の `PART5_C15C_OPEN`（false）。すすみ・地図・戦いの 名前も ここ。名前・村の 人は `c15c-names.js`、形は `c15c-rows.js`、地図は `c15c.js`（太鼓の 村 `c15c_village`・密林 `c15c_jungle`・滝 `c15c_fall`・船の 入江 `c15c_cove`）
-- **物語**: `data/story-c15c.js`。船団の 名前と せりふは `data/c15c-crew.js` だけに ある（仮の 決定。変える 時は ここ 1つ）
+- **物語**: `data/story-c15c.js`。船団の 名前と せりふは `data/c15c-crew.js` だけに ある（ツリバリ船長で 決まり。変える 時は ここ 1つ）
 - **その場で 遊ぶ**: `world/qv-scenes-c15c.js`（太鼓の 合図 5つ・食べっこ）・`c15c2`（見はりの 灯りを よけて おりを 開ける）・`c15c3`（つる・乗れる 花・滝の とび石。`['ride', 点, 速さ, 'flower'|'vine'|'splash']`）・`c15c4`（クエスト a24〜a26）。合図の ことば は `shared/drum-talk.js`
 - **たしかめ方**: `test/c15c-a.test.js`。開けた 形は `node --import ./test/c15a-open-hook.mjs test/c15c-play.mjs check`・`test/c15c-quests-play.mjs`
 - **戦い**: `c15c_cage`（からくりおり）・`c15c_captain`（船長）と 出る 表 `C15C_TABLE` は 戦いの 係。表が ない 間は 魔物が 出ない
@@ -353,8 +353,8 @@
 
 **物語の 係へ**
 - 台本: `['battle', 'c15c_cage']`・`['battle', 'c15c_captain']`。どちらも たおさない（HP 1 で 座りこむ・にげて いく ＝ 勝ち）
-- 出現表 `t15c_jungle`（Lv159）・`t15c_fall`（Lv159〜160）・`t15c_cove`（Lv159〜160。入江の 地図では まだ 使って いない）
-- 店の ランク 20 の 終わり `C15C_SHOP_ADD`（8こ）は まだ どの 店にも ならべて いない。第2幕（`maps/c15b.js` の `SHOPS.c15a_stall.more`）と 同じ 形で `C15C_SHOP_OPEN`（＝ c15c_start）から
+- 出現表 `t15c_jungle`（Lv159）・`t15c_fall`（Lv159〜160）・`t15c_cove`（Lv159〜160。入江は ボスの あとだけ 出る … `world/c15c-steps.js`）
+- 店の ランク 20 の 終わり `C15C_SHOP_ADD`（8こ）は 野営地の ポケット屋（`SHOPS.c15a_stall.more`）に `C15C_SHOP_OPEN`（＝ c15c_start）から
 - 見た目の 品 6こ `C15C_FUN`（葉の ずきん・どんぐりぼうし・ドンドコだいこ・船長の ぼうし・釣り針の 手・目覚まし時計）は 店では 売らない。村の お礼・船の 忘れ物などで わたす
 
 **しかけ**（新しい しくみは ボスごとに 1つ）
