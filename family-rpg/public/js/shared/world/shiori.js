@@ -51,6 +51,7 @@ import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js';
 import { C14A, C14_CHAPTER_TITLE, C14A_ACT_TITLE } from '../maps/c14a-flags.js';
 import { C14B, C14B_ACT_TITLE } from '../maps/c14b-flags.js';
 import { C14C, C14C_ACT_TITLE } from '../maps/c14c-flags.js'; // 第147回 A役
+import { C14D, C14D_ACT_TITLE } from '../maps/c14d-flags.js'; // 第148回 A役
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -160,11 +161,12 @@ export const CHAPTERS = [
   {
     // 第140回 A班: 第4部 第3章「わけあう日」（中の 番号は 14。表示は chapterLabel で「第3章」）。
     //   湖の 南の 岸で 霧の 前の 石の 台を 見て 題の 画面を 見た あと（c14a_start。幕が 開くまでは だれも 持たない）
-    n: 14, part: 4, start: C14A.start, clear: null, title: C14_CHAPTER_TITLE,
+    n: 14, part: 4, start: C14A.start, clear: C14D.clear, title: C14_CHAPTER_TITLE,
     acts: [
       { n: 1, start: C14A.start, title: C14A_ACT_TITLE, seen: C14A.start, clear: C14A.act1 },
       { n: 2, start: C14B.start, title: C14B_ACT_TITLE, seen: C14B.start, clear: C14B.act2 }, // 第146回 A班
       { n: 3, start: C14C.start, title: C14C_ACT_TITLE, seen: C14C.start, clear: C14C.act3 }, // 第147回 A役
+      { n: 4, start: C14D.start, title: C14D_ACT_TITLE, seen: C14D.start, clear: C14D.act4 }, // 第148回 A役
     ],
   },
 ];

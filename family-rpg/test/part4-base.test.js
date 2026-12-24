@@ -145,6 +145,7 @@ test('幕が 開いた: 第3部を クリアした セーブの 目標は「カ�
     'c14a_road', 'c14a_store_1', 'c14a_store_2', 'c14a_store_3', 'c14a_town',
     // 第146回 A班: 第3章 第2幕の マップ（幕が 閉じて いる 間は 入れない）
     'c14b_foot', 'c14b_house_1', 'c14b_house_2', 'c14b_stalk_1', 'c14b_stalk_2', 'c14b_town',
+    'c14d_deep_1', 'c14d_deep_2', // 第148回: 第3章 第4幕の 谷の いちばん 下（閉じて いる 間は だれも 行けない）
     'c14c_bread', 'c14c_lamp', 'c14c_water', 'c14c_wind'].sort()); // 第147回: 第3章 第3幕の 4つの 道（幕が 閉じて いる 間は だれも 行けない）
   assert.deepEqual(Object.keys(FIXED_ENCOUNTERS).filter((k) => /^c1[234]/.test(k)), ['c12a_elder', 'c12a_pocket', 'c12a_octopus', 'c12b_eels', 'c12b_uzura', 'c12c_bubble', 'c12c_waidam', 'c12d_pocket', 'c12d_gabryu',
     // 第4部 第2章 第1幕 B班

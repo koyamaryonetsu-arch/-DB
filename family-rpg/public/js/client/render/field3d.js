@@ -1186,6 +1186,7 @@ export class Field3D {
     }
     const map = this.tex(e.canvas);
     if (q.material.map !== map) { q.material.map = map; q.material.needsUpdate = true; }
+    if (e.alpha && !q.material.transparent) Object.assign(q.material, { transparent: true, opacity: e.alpha, alphaTest: 0.5 * e.alpha, depthWrite: false, needsUpdate: true }); // うすい 形（第148回 A役）
     const r = e.canvas.res || 1;
     q.scale.set(e.canvas.width / r / 16, 1, e.canvas.height / r / 16);
     q.position.set(e.x, this.floorAt(e.x, e.y) + (e.lift || 0) + 0.03, e.y);

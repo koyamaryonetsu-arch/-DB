@@ -15,5 +15,5 @@ export function hasWakeau(c) {
   const hit = (id) => typeof id === 'string' && IDS.has(baseItemId(id));
   const list = (l) => Array.isArray(l) && l.some((e) => hit(e?.id) && e.n > 0);
   const worn = (q) => Object.values(q?.equip || {}).some(hit);
-  return !!c && (worn(c) || list(c.inventory) || list(c.bank?.items) || [...(c.companions || []), ...(c.storage || [])].some((e) => worn(e?.char)));
+  return !!c && (worn(c) || list(c.items) || list(c.bank?.items) || [...(c.companions || []), ...(c.storage || [])].some((e) => worn(e?.char)));
 }

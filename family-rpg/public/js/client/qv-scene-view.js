@@ -153,7 +153,7 @@ function holder(f, o) {
   return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
 const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
-const lay = (o) => o.s.startsWith('c14cx_f_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const lay = (o) => o.s.startsWith('c14cx_f_') || o.s === 'c14dx_ring'; // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_'); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
 function dots(v) {

@@ -29,6 +29,7 @@ import { C13D } from '../maps/c13d-flags.js';
 import { C14A } from '../maps/c14a-flags.js';
 import { C14B, PART4_C14B_OPEN } from '../maps/c14b-flags.js';
 import { PART4_C14C_OPEN } from '../maps/c14c-flags.js';
+import { C14D, C14D_ACT_TITLE, C14D_TITLE_NAME } from '../maps/c14d-flags.js';
 import { QV_MEET_C14C, A11, a11Count } from './quests-v2-c14c.js';
 import { C14B_ART } from '../maps/c14b-names.js';
 // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（表は quests-b.js。遊びの 中みは world/qv-scenes*.js）
@@ -380,6 +381,7 @@ export function qvScreen(c) {
     // 強さの 段（H 係）: クリアした いちばん 上の 段を 名前に。幻まで クリアした 時は 幻の しょうごう
     if (f(qvFlag.done(w.id))) done.push({ id: w.id, name: `手配書「${w.name}」${cl > 1 ? `（${tierName(cl - 1)}までクリア）` : ''}`, title: cl > QV_TIER_TOP ? w.title5 : tierBeaten(c, w, 0) ? w.reward.title : '' });
   }
+  if (f(C14D.clear)) done.push({ id: 'c14d', name: C14D_ACT_TITLE, title: C14D_TITLE_NAME }); // 第148回: 第4部 クリアの 称号
   return { active, found, done };
 }
 export const qvHasList = (c) => {

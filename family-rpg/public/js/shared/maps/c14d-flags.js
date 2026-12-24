@@ -35,6 +35,19 @@ export const C14D = {
 };
 export const C14D_LINE = [C14D.start, C14D.invite, C14D.prep, C14D.dish, C14D.deep, C14D.big, C14D.party, C14D.act4, C14D.clear];
 
+// ───── 招待状 12人（すきな じゅん。家族で 分かれて 同時に。5人で 先へ。あとからも よべる。フラグは リーダーの もの）─────
+//   granny ホシフル村・donga カナトコ・obaba ユノハ・ami オアシスの村・barga ドゥナ・pipi ハネノ・astel 星竜山の 上・queen 月の都 おもて・trio 月の都 うら・orca 風の海の 工房・mermaid 人魚の 岩場・sui かれ川の村
+export const C14D_GUEST_KEYS = ['granny', 'donga', 'obaba', 'ami', 'barga', 'pipi', 'astel', 'queen', 'trio', 'orca', 'mermaid', 'sui'];
+export const C14D_GUEST = Object.fromEntries(C14D_GUEST_KEYS.map((k) => [k, `c14d_g_${k}`])); // 来る ことに なった
+export const C14D_GUEST_ON = Object.fromEntries(C14D_GUEST_KEYS.map((k) => [k, `c14d_o_${k}`])); // お願いの とちゅう（来る ことに なると 消える）
+export const C14D_GUEST_MIN = 5;
+export const guestCount14d = (has) => C14D_GUEST_KEYS.filter((k) => has(C14D_GUEST[k])).length;
+
+// ───── 題・目標 ─────
+export const C14D_ACT_TITLE = 'わけあう日';
+export const C14D_GO_OBJ = '村のポケット団と、招待状を書こう';
+export const C14D_END_OBJ = '好きな所へ、行こう';
+
 // ───── 魔物・戦い（B班）─────
 export const C14D_REGION = 7;
 export const C14D_MON_PREFIX = 'c14d_';
