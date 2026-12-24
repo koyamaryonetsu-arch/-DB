@@ -6,7 +6,7 @@ import { Battle } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { newMonsterCompanion, fullHeal } from '../public/js/shared/stats.js';
-import { countedAllies, counted, actOf, skipRevive, solidPal, SOLID_LINE } from '../public/js/shared/battle-count.js';
+import { countedAllies, counted, actOf, skipRevive, solidPal, fullParty, SOLID, FULL_AVG } from '../public/js/shared/battle-count.js';
 import { decideAlly } from '../public/js/shared/ai.js';
 import { CH9_IDS, LV9, ch9Allies } from '../tools/sim-ch9.mjs';
 import { CH12_IDS, CH12_LV, registerCh12 } from '../tools/sim-ch12.mjs';
@@ -25,7 +25,7 @@ const strong = (boss, k) => Array.from({ length: k }, (_, i) => ({ char: { ...st
 const power = (b) => b.enemies.map((e) => [e.species, e.maxHp, (e.dmgK || 1) * e.atk * (e.dmgRate || 1), e.speed || 1]);
 
 // 今までの 数え方で 作る（強さを 見る 前の 形）: 味方の 強さを 見えなく する
-const OLD = (f) => { const d = Object.getOwnPropertyDescriptor(Battle.prototype, 'allies'); Object.defineProperty(Battle.prototype, 'allies', { ...d, get() { return d.get.call(this).map((a) => Object.create(a, { dfn: { value: NaN } })); } }); try { return f(); } finally { Object.defineProperty(Battle.prototype, 'allies', d); } };
+const OLD = (f) => { const d = Object.getOwnPropertyDescriptor(Battle.prototype, 'allies'); Object.defineProperty(Battle.prototype, 'allies', { ...d, get() { return d.get.call(this).map((a) => Object.create(a, { maxHp: { value: NaN } })); } }); try { return f(); } finally { Object.defineProperty(Battle.prototype, 'allies', d); } };
 const actMax = (b) => Math.max(...b.enemies.map((e) => parseInt(actOf(e.species) || 0, 10)));
 
 test('仲間なしの 時より きびしく ならない（人1〜3人 × 仲間1〜3人・弱い 仲間も しっかりした 仲間も。4人 そろうまで）', () => {
@@ -74,9 +74,16 @@ test('4人 そろって いれば 今まで どおり（転職した 酒場の 3
   assert.equal(countedAllies(l2, '9c').length, 1);
 });
 
-test('しっかりした 仲間の 線: 最大HP × 守り', () => {
-  const p = { kind: 'player', maxHp: 1000, dfn: 100 }, w = (d) => ({ kind: 'support', maxHp: 1000, dfn: d });
-  assert.ok(!solidPal(w(100 * SOLID_LINE - 1), [p]) && solidPal(w(100 * SOLID_LINE + 1), [p]));
+test('4人ぶんの 力の 線: 最大HP（★の 装備の 人と くらべても、転職した 酒場の 3人は 4人ぶん・初めの 職業の 3人は ちがう）', () => {
+  const p = { kind: 'player', maxHp: 1000 }, w = (hp) => ({ kind: 'support', maxHp: hp });
+  assert.ok(!solidPal(w(1000 * SOLID - 1), [p]) && solidPal(w(1000 * SOLID + 1), [p]));
+  assert.ok(fullParty([p, w(460), w(600), w(600)]) && !fullParty([p, w(440), w(900), w(900)]) && !fullParty([p, w(500), w(500), w(500)]) && !fullParty([p, w(5000), w(5000)]));
+  assert.ok(fullParty([p, p, p, w(1000 * FULL_AVG + 1)]) && !fullParty([p, p, p, w(1000 * FULL_AVG - 1)]));
+  for (const boss of BOSSES) for (const kit of ['shop', undefined]) {
+    const of = (name) => fight(boss, ch9Allies(boss, LV[boss], name, ...(kit ? [kit] : [])).map((x) => ({ char: structuredClone(x.char), kind: x.know ? 'player' : 'support', auto: true }))).allies;
+    assert.ok(fullParty(of('k1npc')), `${boss} ${kit || '★'}: 転職した 3人`);
+    assert.ok(!fullParty(of('k1tav')), `${boss} ${kit || '★'}: 初めの 職業の 3人`);
+  }
 });
 
 test('自動の 人は、倒れた 弱い 仲間を 生き返らせ つづけない（倒れた 人・しっかりした 仲間は 生き返らせる）', () => {
