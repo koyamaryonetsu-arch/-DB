@@ -69,6 +69,7 @@ import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
+import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
@@ -407,6 +408,7 @@ export class Field {
       this.others.clear();
       this.npcState.clear();
       this.actors.clear();
+      clearQs(this);
       for (const n of this.map.npcs) this.npcState.set(n.id, { x: n.x + 0.5, y: n.y + 0.5, dir: n.dir, t: Math.random() * 2000, hx: n.x + 0.5, hy: n.y + 0.5, moving: false });
       this.loadExplored();
       this.heroes.settle();
@@ -466,7 +468,7 @@ export class Field {
   }
 
   npcVisible(n) {
-    if (this.scriptHidden.has(n.id)) return false;
+    if (this.scriptHidden.has(n.id) || qsHides(this, n.id)) return false;
     if (!condOk(n.show, (f) => this.hasFlag(f))) return false;
     if (n.id === 'star_stone') return !this.hasFlag('p_attack') || this.hasFlag('c1_clear');
     return true;
@@ -622,6 +624,7 @@ export class Field {
     }
     this.updateNpcs(dt);
     this.updateActors(dt);
+    updateQs(this, dt);
     // サーバーへ いちを おくる
     this.moveTimer -= dt;
     const tileChanged = Math.floor(me.x) !== Math.floor(this.lastSent.x) || Math.floor(me.y) !== Math.floor(this.lastSent.y);
@@ -973,6 +976,7 @@ export class Field {
     noteC11bSnap(this, msg.c11b); // 第102回 A班: ホタルの 助け
     noteC11cSnap(this, msg.c11c); // 第103回 A班: アルゴルの 台・家族の 台・見はりの カード・助け
     noteC11dSnap(this, msg.c11d); // 第104回 A班: 音の 間
+    noteQs(this, msg.qs);
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set();
     for (const p of msg.players) {
@@ -1267,6 +1271,7 @@ export class Field {
     for (const a of this.actors.values()) {
       objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.walkFrame(true)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
     }
+    drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     if (!hideMe) objs.push({ y: this.me.y, draw: () => this.drawPlayer(this.me, camX, camY, this.game.me.look, this.game.me.job, true, shownEquip(this.game.me)) });
     // 第93回 A班: ひびきの石の 前で 歌って いる スピカ
@@ -1639,6 +1644,7 @@ export class Field {
     for (const a of this.actors.values()) {
       out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.walkFrame(true)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
+    addQs3D(this, out);
     this.game.sky?.extra3d(this, out);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
     if (!hideMe && this.game.me && this.game.sky?.entity3d(this, this.me, true, out, this.game.me.look, this.game.me.job, shownEquip(this.game.me))) return out;
@@ -2105,6 +2111,7 @@ export class Field {
       put('p:' + o.sid, text, o.x, o.y, mate ? 'party' : '');
     }
     for (const [key, e] of this.labels) if (!alive.has(key)) { e.remove(); this.labels.delete(key); }
+    drawQsPops(this, (x, y) => at(x, y, 26));
     // ふきだし
     const now = performance.now();
     this.bubbles = this.bubbles.filter((b) => {

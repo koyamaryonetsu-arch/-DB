@@ -802,7 +802,7 @@ export class Game {
     clearTimeout(this.hurtT);
     this.hurtT = setTimeout(() => c.classList.remove('hurt'), 180);
     const now = performance.now();
-    if (!(this.hurtToastAt > now - 20000)) {
+    if (!(this.hurtToastAt > now - 20000) && !this.field?.qs?.h) { // 第142回 Q: 竜の卵を 運ぶ 間は、上の 帯（卵の 温かさ）を かくさない
       this.hurtToastAt = now;
       toast('あつい！溶岩の熱で、ダメージを受けた！\n（熱を防ぐ方法が、どこかにあるかもしれない…）', 4200);
     }

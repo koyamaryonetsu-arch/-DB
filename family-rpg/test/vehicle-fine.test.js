@@ -19,7 +19,7 @@ const hash = (m) => ['lo', 'hi'].map((k) => { const l = m[k]; if (!l) return '';
 
 test('乗り物・空の 乗り物・船に ぜんぶ こまかい 絵が ある（乗り物屋の 名前と 合う）', () => {
   assert.deepEqual(Object.keys(FINE).sort(), [...IDS, ...TOOLS, ...SKY, ...SHIPS].sort());
-  assert.equal(TOOLS.length, 86); // 第140回 A班: 大なべの ふたの そり
+  assert.equal(TOOLS.length, 90); // 第140回 A班: 大なべの ふたの そり・第142回 Q: サブクエストの 4つ
   for (const id of IDS) assert.ok(VEHICLES[id] && VEHICLE_ART[id], id);
   assert.equal(hasFine('no_such_ride'), false);
   assert.equal(hasFine('toString'), false);

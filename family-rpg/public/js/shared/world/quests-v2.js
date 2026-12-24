@@ -20,7 +20,7 @@ import { MONSTER_FRIENDS } from '../data/companions.js';
 import { EGG_RARITIES, eggName, eggRarLabel } from '../data/eggs.js';
 import { hasKeyItem, itemCount, computeStats } from '../stats.js';
 import {
-  QV_MEET, QV_WANTED, QV_MEET_BY_ID, QV_WANTED_BY_ID, QV_WANTED_BY_SYM, QV_BEFRIEND, meetReady, racesOf, qvFlag, qvKey, qvSnooze, setQv,
+  QV_MEET, QV_NEVER, QV_WANTED, QV_MEET_BY_ID, QV_WANTED_BY_ID, QV_WANTED_BY_SYM, QV_BEFRIEND, meetReady, racesOf, qvFlag, qvKey, qvSnooze, setQv,
   wantedLive, wantedSymId, tierNow, tierCleared, tierBeaten, tierWin, wantedTierReward, QV_TIERS,
 } from '../data/quests-v2.js';
 import { QV_HOOKS, meetSteps, wantedRewardSteps, befriendSteps } from '../data/quests-v2-scripts.js';
@@ -31,6 +31,7 @@ import { mapState } from './monsters.js';
 import { grantEgg } from './eggs.js';
 import { grantPrizeMonster } from './prizes-r50.js';
 import { colorMon } from '../data/variants.js';
+import { questMarks } from '../data/quest-targets.js';
 
 // ───────────── 町の わく ─────────────
 const inRect = (x, y, [rx, ry, rw, rh]) => x >= rx && y >= ry && x < rx + rw && y < ry + rh;
@@ -45,6 +46,8 @@ function placesOn(mapId) {
     for (const [id, p] of Object.entries(PLACES)) add('overworld', id, [p.x, p.y, p.w, p.h]);
     for (const [id, p] of Object.entries(SEA_PLACES)) if (p.rect) add(p.map, id, p.rect);
     for (const [id, p] of Object.entries(PAST_PLACES)) if (p.rect) add(p.map, id, p.rect);
+    // 第142回 Q: 洞窟・森の わく（data/quests-b.js の rect）
+    for (const q of QV_MEET) if (q.rect) add(q.map, q.place, q.rect);
   }
   return placeIndex.get(mapId) || [];
 }
@@ -108,6 +111,7 @@ function enterPlace(s, pid) {
   for (const q of QV_MEET) {
     if (q.place !== pid) continue;
     const z = qvSnooze(s.char, q.id);
+    if (z >= QV_NEVER) { snoozed = true; continue; } // 「今回はやめておく」
     if (z > 0) {
       setQv(s.char, qvKey(q.id, 'z'), z - 1);
       snoozed = true;
@@ -137,12 +141,23 @@ export function qvMove(world, s) {
   }
   if (s.qvPend) tryMeet(world, s);
 }
+// 向こうから 来る 場面と 場面の 間（続けて 2つ 始まらない）
+export const QV_REST_MS = 3 * 60 * 1000;
+// メインの 目的地が、その 出会いの 場所（わく）の 中に あるか
+function mainHere(s, q) {
+  const r = placesOn(q.map).find((p) => p.id === q.place)?.rect;
+  if (!r) return false;
+  return questMarks(s.char, q.map).some((m) => m.kind === 'main' && !m.via && inRect(m.x, m.y, r));
+}
 function tryMeet(world, s) {
   const q = QV_MEET.find((x) => x.place === s.qvPend);
   if (!q) { s.qvPend = null; return false; }
   if (!qvCalm(world, s)) return false;
+  // 第142回 Q: 続けて 2つは 始まらない・物語の 目的地が その 場所に ある 間は 来ない（q.calm の 物。つぎに 入った 時に）
+  if (q.calm && (world.now() - (s.qvMetAt ?? -1e15) < QV_REST_MS || mainHere(s, q))) { s.qvPend = null; return false; }
   s.qvPend = null;
   if (!meetReady(q, s.char, meetEnv(world, s))) return false;
+  s.qvMetAt = world.now();
   return startMeet(world, s, q);
 }
 // 人が 出る 所（自分から 3〜5マス はなれた 歩ける 所）と、自分の となり

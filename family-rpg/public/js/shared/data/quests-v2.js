@@ -27,9 +27,13 @@ import { C13C, C13C_BATTLE, C13C_BOOTS_ITEM, C13C_PREP } from '../maps/c13c-flag
 import { C13D } from '../maps/c13d-flags.js';
 // 第4部 第3章 第1幕「霧の向こう」の 出会いクエスト（第140回 A班。お皿の 持ち主さがし・家族の 職業の いらい 2つ）
 import { C14A } from '../maps/c14a-flags.js';
+// 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（表は quests-b.js。遊びの 中みは world/qv-scenes*.js）
+import { QB_MEET, isQb, qbText } from './quests-b.js';
 
 // 「あとで」の あと、その 町に この 回数 入るまで 自分からは 来ない（「！」で 待って いる 人に 話すと いつでも 受けられる）
 export const QV_SNOOZE = 3;
+// 「今回はやめておく」の あと: 自分からは もう 来ない（「！」の 人に 話すと いつでも 受けられる）
+export const QV_NEVER = 9999;
 // 手配の 魔物を たおした あと 仲間に なりたがる かくりつ（低め。たおした あとも 手配書で また さがせる）
 export const QV_BEFRIEND = 0.2;
 // 受けた すすみの はじまり（これより 小さい 時は まだ 受けて いない）
@@ -122,6 +126,7 @@ export const QV_MEET = [
     reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 5000, title: '幻灯会の名技術者' },
   },
 ];
+QV_MEET.push(...QB_MEET);
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
 export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, q]));
 
@@ -321,7 +326,7 @@ export function meetText(q, c) {
     case 'a6': return bitCount(b) >= 3 ? '谷の村のニャンジに知らせよう' : `お皿の持ち主を探そう ${bitCount(b)}/3（${[[1, '水の都のナミ'], [2, 'ハーベスタのムギ'], [4, b & 8 ? 'ウィンデルのフウ' : 'ランプールのヒカリ']].filter(([k]) => !(b & k)).map(([, t]) => t).join('・')}）`;
     case 'a7': return bitCount(b) < 3 ? `飛んだお弁当を探そう ${bitCount(b)}/3` : 'ハヤテと、お昼にしよう（小学校の先生の出番）';
     case 'a8': return bitCount(b) < 3 ? `幻灯機と、空気の通り道を調べよう ${bitCount(b)}/3` : '幻灯師のウツシに知らせよう（設備屋の出番）';
-    default: return '';
+    default: return isQb(q.id) ? qbText(q, p, b) : '';
   }
 }
 // クエストの 画面の 3つの まとまり（受けている・見つけた〈あとで〉・おわった）
@@ -362,6 +367,8 @@ export function qvSubQuests(c) {
     if (!f(qvFlag.on(q.id)) || f(qvFlag.done(q.id))) continue;
     const p = qvStep(c, q.id), b = qvBits(c, q.id);
     const base = { qv: true, name: q.name, text: meetText(q, c), hint: meetText(q, c) };
+    // 第142回 Q: 遊ぶ 所は どれも 待って いる 人の そば（くわしい 所は 場面の 中で 分かる）
+    if (isQb(q.id)) { out.push({ ...base, who: q.npc, ready: false }); continue; }
     if (q.id === 'a1') out.push(p >= 5 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: p >= 4 ? 'qv_a1_panel' : 'qv_a1_gen', ready: false });
     if (q.id === 'a2') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a2_snow${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });
     if (q.id === 'a3') out.push(p >= 3 || bitCount(b) >= 3 ? { ...base, who: q.npc, ready: true } : { ...base, who: q.npc, find: `qv_a3_item${[1, 2, 4].findIndex((k) => !(b & k)) + 1}`, ready: false });

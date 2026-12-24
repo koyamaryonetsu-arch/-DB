@@ -1,0 +1,171 @@
+// 第142回 Q: サブクエストの その場で 遊ぶ 場面を 画面に 出す（world/qv-scenes.js の snap の qs）
+//   ・物（o）… なめらかに うごかして、2D・2.5D の どちらにも 出す。だれかの 頭の 上の 物（on）は その 人の 今の 所に
+//   ・上の 帯（h）… { t 題, s いつもの 文, l 短い 文, g 目もり 0〜1, c 目もりの 色, n 右の 数, b [目もりの よい 所 はじめ, おわり] }
+//   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
+import { npcSprite } from './field.js';
+import { el } from './ui/dom.js';
+
+const CSS = `
+.qs-hud { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 3.6em); transform: translateX(-50%); z-index: 6; pointer-events: none; padding: 0.35em 0.8em 0.4em; min-width: 11em; max-width: min(92vw, 26em); text-align: center; }
+.qs-hud .qt { display: flex; justify-content: space-between; gap: 1em; font-size: 0.85em; color: var(--gold, #ffd86a); }
+.qs-hud .ql { white-space: pre-line; line-height: 1.35; margin-top: 0.1em; word-break: auto-phrase; }
+.qs-hud .qb { position: relative; height: 0.6em; border-radius: 0.3em; background: rgba(255,255,255,0.18); overflow: hidden; margin-top: 0.3em; }
+.qs-hud .qb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0.3em; transition: width 0.12s linear; }
+.qs-hud .qb b { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,0.28); }
+.qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
+@media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
+body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
+`;
+function css() {
+  if (document.getElementById('qs-css')) return;
+  const st = document.createElement('style');
+  st.id = 'qs-css';
+  st.textContent = CSS;
+  document.head.append(st);
+}
+const LERP = 11;
+
+// field.js の onSnap から
+export function noteQs(f, qs) {
+  const v = (f.qs ||= { objs: new Map(), last: 0, id: null });
+  if (!qs) {
+    if (v.id) clearQs(f);
+    return;
+  }
+  if (v.id !== qs.id) { v.objs.clear(); v.id = qs.id; v.last = 0; v.h = null; v.first = true; }
+  const seen = new Set();
+  for (const [id, s, x, y, d, z, k, on] of qs.o || []) {
+    seen.add(id);
+    let o = v.objs.get(id);
+    if (!o || Math.hypot(o.x - x, o.y - y) > 4 || o.s !== s && o.on !== on) v.objs.set(id, (o = { id, x, y, z }));
+    Object.assign(o, { s, tx: x, ty: y, tz: z, d, k, on });
+  }
+  for (const id of [...v.objs.keys()]) if (!seen.has(id)) v.objs.delete(id);
+  // 番号が 小さく なった … 場面が 作り直された
+  const top = qs.x?.length ? qs.x[qs.x.length - 1][0] : 0;
+  if (top < v.last) v.last = 0;
+  if (v.first) { v.first = false; v.last = Math.max(0, top - 1); }
+  for (const [n, name] of qs.x || []) {
+    if (n <= v.last) continue;
+    v.last = n;
+    playQs(f.game.audio, name);
+  }
+  v.lines = qs.l || [];
+  v.pops = f.game.battle ? [] : qs.p || [];
+  v.hide = qs.n ? new Set(qs.n) : null;
+  v.h = f.game.battle ? null : qs.h || null;
+  drawHud(f, v);
+  if (f.game.battle) for (const e of (v.popEls ||= []).splice(0)) e.remove();
+}
+function playQs(audio, name) {
+  if (!audio) return;
+  if (name.startsWith('tone:')) {
+    const [, hz, dur] = name.split(':').map(Number);
+    if (!audio.tone) return;
+    audio.tone(hz, dur || 0.4, { type: 'triangle', vol: 0.2, attack: 0.02 });
+    audio.tone(hz * 2, dur || 0.4, { type: 'sine', vol: 0.05, attack: 0.02 });
+    return;
+  }
+  audio.sfx(name);
+}
+export function clearQs(f) {
+  const v = f.qs;
+  if (!v) return;
+  v.objs.clear();
+  v.id = null;
+  v.lines = [];
+  v.hide = null;
+  v.pops = [];
+  v.h = null;
+  v.box?.remove();
+  v.box = null;
+  for (const e of v.popEls || []) e.remove();
+  v.popEls = [];
+}
+function drawHud(f, v) {
+  const h = v.h;
+  if (!h || (!h.t && !h.l)) { v.box?.remove(); v.box = null; return; }
+  css();
+  if (!v.box) {
+    v.t = el('span'); v.n = el('span'); v.l = el('div', { class: 'ql' }); v.fill = el('i'); v.good = el('b'); v.bar = el('div', { class: 'qb' }, v.good, v.fill);
+    v.box = el('div', { class: 'win qs-hud' }, el('div', { class: 'qt' }, v.t, v.n), v.l, v.bar);
+    document.getElementById('ui').append(v.box);
+  }
+  const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  set(v.t, h.t || '');
+  set(v.n, h.n || '');
+  set(v.l, h.l || h.s || '');
+  v.bar.hidden = h.g === undefined;
+  if (h.g !== undefined) {
+    v.fill.style.width = `${Math.round(Math.max(0, Math.min(1, h.g)) * 100)}%`;
+    v.fill.style.background = h.c || '#ffd86a';
+    v.good.hidden = !h.b;
+    if (h.b) { v.good.style.left = `${h.b[0] * 100}%`; v.good.style.width = `${(h.b[1] - h.b[0]) * 100}%`; }
+  }
+}
+// 遊んで いる 間 かくす マップの 人（field.js の npcVisible）
+export const qsHides = (f, id) => !!f.qs?.hide?.has(id);
+// field.js の update から
+export function updateQs(f, dt) {
+  const v = f.qs;
+  if (!v?.id) return;
+  const a = Math.min(1, LERP * dt / 1000);
+  for (const o of v.objs.values()) {
+    o.x += (o.tx - o.x) * a;
+    o.y += (o.ty - o.y) * a;
+    o.z += (o.tz - o.z) * a;
+  }
+}
+// だれの 頭の 上か → その 人の 今の 所
+function holder(f, sid) {
+  if (!sid) return null;
+  return sid === f.game.sid ? f.me : f.others.get(sid) || null;
+}
+const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
+const flat = (o) => o.s.startsWith('mon:qv_f_'); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
+// 光の 線 → 小さな 光の つぶ（0.55マスごと）
+function dots(v) {
+  const out = [];
+  (v.lines || []).forEach(([x1, y1, x2, y2, z1 = 0.5, z2 = z1], i) => {
+    const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1, z2 - z1) / 0.4));
+    for (let k = 1; k < n; k++) { const t = k / n; out.push({ id: `d${i}_${k}`, s: 'mon:qv_f_dot', d: 'down', x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, z: z1 + (z2 - z1) * t, k: 0.4 }); }
+  });
+  return out;
+}
+// 2D: [{ y, draw }] を たす
+export function drawQs2D(f, objs, camX, camY) {
+  const v = f.qs;
+  if (!v?.id) return;
+  for (const o of [...v.objs.values(), ...dots(v)]) {
+    const p = holder(f, o.on) || o;
+    if (!f.inSight(p.x, p.y, 7)) continue;
+    if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
+    objs.push({ y: flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
+  }
+}
+// 2.5D: たてて かく 物
+export function addQs3D(f, out) {
+  const v = f.qs;
+  if (!v?.id) return;
+  for (const o of [...v.objs.values(), ...dots(v)]) {
+    const p = holder(f, o.on) || o;
+    if (!f.inSight(p.x, p.y, 7)) continue;
+    out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on ? { shadow: false } : {}) });
+  }
+}
+// ふきだし（画面の 上の 所に 文字）
+export function drawQsPops(f, toScreen) {
+  const v = f.qs;
+  if (!v?.id && !v?.popEls?.length) return;
+  const els = (v.popEls ||= []);
+  const list = v.pops || [];
+  while (els.length > list.length) els.pop().remove();
+  list.forEach(([x, y, text], i) => {
+    if (!els[i]) { css(); els[i] = el('div', { class: 'qs-pop' }); document.getElementById('ui').append(els[i]); }
+    const e = els[i];
+    if (e.textContent !== text) e.textContent = text;
+    const p = toScreen(x, y);
+    e.hidden = !p;
+    if (p) { e.style.left = `${Math.round(p.x)}px`; e.style.top = `${Math.round(p.y)}px`; }
+  });
+}
