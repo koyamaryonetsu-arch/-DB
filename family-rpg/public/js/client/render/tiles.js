@@ -1,4 +1,5 @@
 // マップの タイル（16×16 ドット）を プログラムで かく
+import { c15aPrepare } from './tiles-c15a.js';
 import { TMAP_PAINTERS } from './tiles-tmap.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { hash2 } from '../../shared/rng.js';
@@ -637,6 +638,7 @@ export function prepareMap(map) {
     }
   }
   map._render = { variant, mask };
+  c15aPrepare(map, map._render); // 第150回: 第5部の 地面（さかい目・海の 深さ・立って いる 物の 下）
   return map._render;
 }
 

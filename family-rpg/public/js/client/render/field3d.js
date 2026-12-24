@@ -12,7 +12,7 @@ import { hash2, valueNoise } from '../../shared/rng.js';
 import {
   Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
 } from './tex3d.js';
-import { tileCanvas } from './tiles.js';
+import { tileCanvas, prepareMap } from './tiles.js';
 import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js';
 // 第4章 Step 6: 砂クジラの ねどこの 砂の うず（ねどこ ぜんたいで 1まいの え）
 import { whirlCanvas } from './tiles-duna.js';
@@ -27,6 +27,10 @@ import { CASTLE_FLOOR_H } from './tiles-castle.js';
 import { CH6_FLOOR_H, ch6BlockSpec } from './tiles-ch6.js';
 import { c14bVariant, C14B_SIDES } from './tiles-c14b.js';
 import { C14C_SIDES } from './tiles-c14c.js';
+import { Herd3D } from './c15-dino.js'; // 第150回: 第5部（首長の 群れ・立って いる 物と 動く 地面・朝夕と 夜の 光）
+import { Scene3D, AnimFloor, C15A_OUTSIDE, sceneOf, dipCanvases, inPool } from './c15-scenery.js';
+import { C15A_STAND, C15A_MOVE, isC15a } from './tiles-c15a.js';
+import { c15Light, Light3D } from './c15-light.js';
 import { c14dVariant, C14D_SIDES } from './tiles-c14d.js';
 import { TROUGH, CANAL_CTX, CANAL_SUN, canalVariant, canalMask, canalFlow, damVertical } from './tiles-canal.js';
 import { fogSeaCanvases, FOG_PAD, FLOW_TILES, FLOW_SPEED } from './fog-sea.js';
@@ -318,7 +322,9 @@ export class Field3D {
     const { w, h } = map;
     const dungeon = map.kind === 'dungeon';
     this.dark = !!map.dark;
-    const idAt = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : (map.gates.length ? effectiveTile(map, x, y, gate) : map.tiles[y * w + x]));
+    const c15 = prepareMap(map).under ? map._render : null; // 第150回: 第5部の 地面（立って いる 物の 下は まわりの 地面。物は Scene3D）
+    const idRaw = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : (map.gates.length ? effectiveTile(map, x, y, gate) : map.tiles[y * w + x]));
+    const idAt = c15 ? (x, y) => { const id = idRaw(x, y); return C15A_STAND.has(id) ? c15.under[y * w + x] : id; } : idRaw;
     const specs = new Map();
     const rawSpec = (x, y) => canalSpec(wellRim(blockSpec(idAt(x, y), x, y), x, y), x, y);
     // 第78回: 階段の 手前（南）の 高い かべは ひくく（水門などの とびらの かべは そのまま）
@@ -329,10 +335,11 @@ export class Field3D {
       const s = rawSpec(x, y);
       return s && !s.gate ? s.h : null;
     }));
+    const shellTop = (s, x, y) => { if (!c15 || !s || idAt(x, y) !== T.C15A_SWALL) return s; const v = c15.variant[y * w + x], sd = ['t', T.C15A_SWALL, v & 3, 18]; return { ...s, top: ['t', T.C15A_SWALL, v, 128 | c15.mask[y * w + x]], side: sd, south: sd }; }; // 貝の かべの 上の 面は 場所の もよう
     const spec = (x, y) => {
       const k = y * w + x;
       if (!specs.has(k)) {
-        const s = rawSpec(x, y), cuts = cutsOf();
+        const s = shellTop(rawSpec(x, y), x, y), cuts = cutsOf();
         specs.set(k, s && cuts.has(k) ? { ...s, h: Math.min(s.h, cuts.get(k)) } : s);
       }
       return specs.get(k);
@@ -382,7 +389,7 @@ export class Field3D {
     };
     this.topH = topH;
 
-    const atlas = new Atlas(512);
+    const atlas = new Atlas(c15 ? 1024 : 512), anim = c15 && new AnimFloor();
     const uvOf = (key) => {
       const [kind, a, b, c] = key;
       const name = kind === 't' ? `t:${a}:${b}:${c}` : `x:${a}:${b}`;
@@ -417,6 +424,7 @@ export class Field3D {
         default:
           break;
       }
+      if (c15 && isC15a(id)) return ['t', id, c15.variant[y * w + x], c15.mask[y * w + x]];
       if (PROP_TILES.has(id) || TREE_TILES.has(id)) return groundKey(x, y);
       // 地下水路の まわりの かいだん・がれき・ボスの ゆかは 水路の え（mask の CANAL_CTX）
       const cm = canalMask(id, idAt, x, y);
@@ -464,6 +472,7 @@ export class Field3D {
         const kind = kindOf(id);
         const g = chunks[Math.floor(y / CH) * cw + Math.floor(x / CH)];
         const hh = topH(x, y);
+        if (c15 && C15A_MOVE.has(id)) { anim.add(x, y, id, c15.variant[y * w + x], c15.mask[y * w + x]); continue; } // 海・川・水たまり
         if (id === T.WHIRLPOOL) {
           // 嵐の うず（水の たかさに うずの え を はる）
           const wy = WATER_Y + 0.01;
@@ -866,7 +875,7 @@ export class Field3D {
       this.waterMat = wm;
     } else this.waterMat = null;
     // マップの そとの うみ（フィールドだけ。雪の 地方は 雪の 野原）
-    if (!dungeon) {
+    if (!dungeon || C15A_OUTSIDE[map.outside]) { // 第5部: 塔の てっぺんは 空
       const sea = newGeo();
       const M = 90;
       const snowy = map.outside === 'snow';
@@ -876,9 +885,10 @@ export class Field3D {
       const cloudy = map.outside === 'cloud';
       // 第146回 A班: 草の 野原（50年前の 村 … 谷が 霧に とじる 前）
       const grassy = map.outside === 'grass';
-      const oy = outsideY(map);
-      quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy || grassy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : 0.62);
-      const seaTex = new THREE.CanvasTexture(tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : grassy ? map.ground || T.GRASS : T.DEEP, 0, 0, 0));
+      const oy = outsideY(map), out15 = C15A_OUTSIDE[map.outside];
+      quad(sea, [-M, oy, -M], [-M, oy, h + M], [w + M, oy, h + M], [w + M, oy, -M], { u0: -M, u1: w + M, v0: -h - M, v1: M }, snowy || grassy ? 0.86 : sandy ? 0.8 : cloudy ? CLOUD_OUTSIDE.light : out15 ? out15.light : 0.62);
+      const seaTex = new THREE.CanvasTexture(out15 ? outsideTile(out15) : tileCanvas(snowy ? T.SNOW : sandy ? T.SAND_SEA : cloudy ? CLOUD_OUTSIDE.tile : grassy ? map.ground || T.GRASS : T.DEEP, 0, 0, 0));
+      if (out15?.big) seaTex.repeat.set(1 / out15.big, 1 / out15.big); // 4×4マスで つながる もよう
       seaTex.magFilter = THREE.NearestFilter;
       seaTex.minFilter = THREE.NearestFilter;
       seaTex.generateMipmaps = false;
@@ -889,6 +899,10 @@ export class Field3D {
       group.add(new THREE.Mesh(toGeometry(sea), sm));
     }
     this.fogFlow = map.fogSea ? this.buildFogSea(map, group, materials, liquidFrames) : null; // 第140回 A班: 谷の 霧の海
+    this.animFloor = c15 ? anim : null;
+    if (c15) { const am = anim.mesh(THREE, materials); if (am) group.add(am); }
+    if (sceneOf(f)) (this.scene3 || (this.scene3 = new Scene3D(THREE, UP, PULL))).build(f, group, materials, tall);
+    else this.scene3?.dispose();
     this.room = buildRoom(map, UP);
     if (this.room) group.add(this.room.group);
     this.scene.add(group);
@@ -1081,7 +1095,15 @@ export class Field3D {
     }
     // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
+    if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
+    else this.herd3?.clear();
+    this.animFloor?.update(this.time);
+    if (sceneOf(f)) this.scene3?.update(f, dt);
     this.updateSprites();
+    {
+      const c = c15Light(f);
+      if (c || this.light3) (this.light3 || (this.light3 = new Light3D(THREE, this.scene))).update(f, this, c, c ? f.c15Lamps((x, y, up) => { const p = this.project(x, y, up), q = this.project(x + 1, y, up); return { x: p.x, y: p.y, k: Math.abs(q.x - p.x) }; }) : []);
+    }
     const fresh = this.field.heroes.takeFresh();
     if (fresh) this.renderer.initTexture(this.heroTex(fresh));
     this.renderer.render(this.scene, cam);
@@ -1135,7 +1157,8 @@ export class Field3D {
       sp.visible = true;
       if (e.shadow !== false) shadowAt(e.x, e.y, e.shadowScale || 1);
       // じぶん・なかまは かべや やまの うしろでも シルエットで みえる
-      const ghost = e.ghost || (this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) ? '#fff2c8' : null);
+      const hid = this.tall?.some(([x, y, w, h]) => Math.abs(e.x - x) < w && e.y < y && e.y > y - h) || (this.herd3?.list?.length && this.herd3.covers(e.x, e.y));
+      const ghost = f.map._render?.under ? (hid ? '#16243c' : null) : e.ghost || (hid ? '#fff2c8' : null); // 第5部は どの 人も 1色の こい 影（草の 中では 出さない）
       if (ghost) {
         const gk = 'g:' + e.key;
         used.add(gk);
@@ -1149,6 +1172,7 @@ export class Field3D {
         }
         // おなじ テクスチャを 1色に ぬる（絵の うつしは つくらない）
         if (gs.material.map !== map) gs.material.map = map;
+        if (gs.tone !== ghost) { if (gs.tone) flatColor(gs.material, ghost); gs.tone = ghost; }
         gs.scale.copy(sp.scale);
         gs.center.copy(sp.center);
         gs.position.copy(sp.position);
@@ -1275,8 +1299,15 @@ function subUv(uv, fx0, fx1, fz0, fz1) {
 // 第82回: ▲▼ の 目じるしを やめた かわりに、段の てまえの ふちを すこし 明るく・下りの 穴に 明るい 石の ふち（ひかえめ）
 export const STAIR_N = 3, STAIR_UP_H = 0.56, STAIR_DOWN_D = 0.5;
 export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の てまえの ふちの 明るさ・穴の ふちの はば と 明るさ
+// 第5部の 地図の 外（big … 4×4マスで つながる もようを 1まいに）
+function outsideTile(o) {
+  if (!o.big) return tileCanvas(o.tile, o.v, 0, 0);
+  const c = document.createElement('canvas'), n = o.big; c.width = c.height = n * 16; const g = c.getContext('2d');
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, (y << 2) | x, 0, 0), x * 16, y * 16);
+  return c;
+}
 // フィールドの 下に しいて ある「そとの 海」の 高さ
-const outsideY = (map) => (map.outside === 'snow' || map.outside === 'grass' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
+const outsideY = (map) => (C15A_OUTSIDE[map.outside] ? C15A_OUTSIDE[map.outside].y : map.outside === 'snow' || map.outside === 'grass' ? -0.05 : map.outside === 'sand' ? LIQUID_TILES[T.SAND_SEA].y - 0.03 : map.outside === 'cloud' ? CLOUD_OUTSIDE.y : WATER_Y - 0.03);
 // 第142回 T: フィールドの 下り階段の 穴の 深さ。下に しいて ある 海より 浅く する（前は 穴の 中に 青い 海が 見えて いた）
 const holeDepth = (map, hh, dungeon) => (dungeon ? STAIR_DOWN_D : Math.max(0.04, Math.min(STAIR_DOWN_D, hh - outsideY(map) - 0.03)));
 
