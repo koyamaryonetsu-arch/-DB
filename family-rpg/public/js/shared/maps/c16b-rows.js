@@ -11,7 +11,7 @@ export const rnd = (x, y) => ((x * 73 + y * 151 + x * y * 19 + (x ^ y) * 7) >>> 
 export const FOOT_POS16B = {
   south: [26, 27, 28, 29].map((x) => ({ x, y: 59 })), arrive: { x: 27, y: 55 }, startScene: { x: 22, y: 52, w: 12, h: 2 },
   table: { x: 34, y: 49 }, // 渡し台（となりの 山へ）
-  grove: { x: 28, y: 27 }, lampScene: { x: 22, y: 36, w: 12, h: 1 }, lamper: { x: 25, y: 26 }, kid: { x: 30, y: 27 },
+  grove: { x: 28, y: 27 }, lampScene: { x: 22, y: 40, w: 12, h: 1 }, lamper: { x: 25, y: 26 }, kid: { x: 30, y: 27 },
   north: [26, 27, 28, 29].map((x) => ({ x, y: 0 })), northIn: { x: 27, y: 3 },
 };
 export const FOOT_CHESTS16B = [[10, 45], [46, 22]];
@@ -60,7 +60,7 @@ export const RIVER_ROWS16B = (() => {
 
 // ───── 主の 広間（44×38）─────
 export const HALL_POS16B = {
-  south: [20, 21, 22, 23].map((x) => ({ x, y: 37 })), arrive: { x: 21, y: 34 }, scene: { x: 16, y: 27, w: 12, h: 1 }, stand: { x: 21, y: 25 },
+  south: [20, 21, 22, 23].map((x) => ({ x, y: 37 })), arrive: { x: 21, y: 34 }, scene: { x: 19, y: 32, w: 6, h: 1 }, stand: { x: 21, y: 25 },
   boss: { x: 22, y: 16 }, root: { x: 22, y: 13 }, // 火の 根の 口（主が すわって いた 所の うしろ）
 };
 export const HALL_CHESTS16B = [[36, 23]];

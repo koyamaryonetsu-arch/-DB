@@ -29,7 +29,7 @@ export const C16B_MAP = {
 export const C16B_MAP_IDS = Object.values(C16B_MAP);
 export const C16B_ACT_TITLE = '火の山';
 export const C16B_GO_OBJ = '谷の西の、赤い山へ行ってみよう';
-export const C16B_END_OBJ = '赤い山と青い山の根が、つながる所へ…（続きはアップデートで！）';
+export const C16B_END_OBJ = '山の根がつながる所へ…（続きはアップデートで！）';
 
 // ───── 魔物・戦い（戦いの 係。名前は common.md）─────
 export const C16B_REGION = 8;

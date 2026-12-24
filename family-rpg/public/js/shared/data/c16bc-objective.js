@@ -12,7 +12,7 @@ export const C16B_OBJ = {
   lamp: '入口の渡し台に、火種を置こう',
   sent: '渡し台で、とけない氷を受け取ろう',
   got: '溶岩の川の岸に、氷を置こう',
-  ice: '石の道が消える前に、川をわたろう',
+  ice: '石の道が消える前に、川を渡ろう',
   cross: '山の奥の広間へ行こう',
   act2: C16B_END_OBJ,
 };
@@ -39,5 +39,7 @@ export const objective16b = (has) => (!has(C16B.act2) ? own16b(has) : has(C16C.a
 export const objective16c = (has) => (!has(C16C.act3) ? own16c(has) : has(C16B.act2) ? C16C_OBJ.act3 : own16b(has));
 // しるしだけから（読みこんだ 時・つなぎ直した 時）: 始めた 方。両方 とちゅうなら 火の 山
 export const objective16 = (has) => (has(C16B.start) ? objective16b(has) : has(C16C.start) ? objective16c(has) : C16BC_GO);
+// 家族が 分かれて いる 時: リーダーの いる 山の 目標を 出す（となりの 山で 家族が 進めても、読んで いる 目標が 入れかわらない）
+export const objectiveAt = (map, other) => (map?.startsWith('c16b_') ? objective16b : map?.startsWith('c16c_') ? objective16c : other);
 export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL])];
 export const CH16BC_PROGRESS = CH16BC_TEXTS.map((t) => [(c) => !!c.flags?.[C16B_NEED] && objective16((f) => !!c.flags[f]) === t, t]);

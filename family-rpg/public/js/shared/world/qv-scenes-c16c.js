@@ -54,7 +54,7 @@ const SLOPE = {
   tag(g, s) {
     const st = g.st, n = next(g); if (n < 0) return null;
     if (Math.hypot(LP[n].x - s.x, LP[n].y - s.y) < 4) return [LP[n].x + 0.5, LP[n].y - 1.2, st.fire.get(s.id) > 0 ? 'ともそう' : '消えた灯り'];
-    if (st.lost || st.slow > 20000) { const l = laneOf(LP[n].x), y = TER16C[n].y1; if (s.y < y + 1 && s.y > y - 6) return [LANE_X[l] + LANE_W / 2, y - 0.4, '「こっち　だよ」']; }
+    if (st.lost || st.slow > 20000) { const l = laneOf(LP[n].x), y = TER16C[n].y1; if (s.y < y + 1 && s.y > y - 6) return [LANE_X[l] + LANE_W / 2, y - 0.4, '「こっちだよ」']; }
     return null;
   },
   hud(g, k, s) {
@@ -68,7 +68,7 @@ const SLOPE = {
 };
 function light(g, s, n, k) {
   g.os.char.flags[C16C_LAMPS[n]] = true; k.sync(); k.sfx('sparkle'); k.sfx('fire');
-  k.pop(LP[n].x + 0.5, LP[n].y - 1.4, 'ぽうっ', 1200); k.say(['一つ目の灯りが、ともった！', '二つ目！　雪が、とけていく', '三つ目！　半分、こえたよ', '四つ目！　あと一つ', '最後の灯りが、ともった！'][n], 3000);
+  k.pop(LP[n].x + 0.5, LP[n].y - 1.4, 'ぽうっ', 1200); k.say(['一つ目の灯りが、ともった！', '二つ目！　雪が、とけていく', '三つ目！　半分、越えたよ', '四つ目！　あと一つ', '最後の灯りが、ともった！'][n], 3000);
   for (const m of g.people) k.world.sendSelf(m);
 }
 
@@ -81,7 +81,7 @@ const TABLE = {
       if (has(g, C16C.door)) return false;
       if (g.st.set) return true;
       const who = [s, ...k.parts].find((m) => inHand16(k.world, m)?.k === 'ember');
-      if (!who) { k.sfx('click'); k.say(has(g, C16C.wool) ? '消えた灯りだ。\n消えない火種があれば、ともせそうだ' : '消えた灯りだ。\nこおりついている', 3000); return true; }
+      if (!who) { k.sfx('click'); k.say(has(g, C16C.wool) ? '消えた灯りだ。\n消えない火種があれば、ともせそうだ' : '消えた灯りだ。\n凍りついている', 3000); return true; }
       use16(k.world, who, 'ember', () => { g.os.char.flags[C16C.door] = true; }); g.st.set = true; k.all(C16C_HOOKS.doorScene(), s); return true;
     }
     return table.use(g, s, p, k);

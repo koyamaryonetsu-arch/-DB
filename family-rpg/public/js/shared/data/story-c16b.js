@@ -8,7 +8,7 @@ import { C16B, C16B_NEED, C16B_MAP, C16B_BATTLE, C16B_TRACKS, C16B_ACT_TITLE } f
 import { C16B_MARK } from '../maps/c16b-names.js';
 import { FOOT_POS16B as F, RIVER_POS16B as R, HALL_POS16B as H } from '../maps/c16b-rows.js';
 import { MONSTERS } from './monsters.js';
-import { C16B_OBJ, objective16b } from './c16bc-objective.js';
+import { C16B_OBJ, objective16b, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
 
@@ -21,7 +21,7 @@ const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
 export const C16_CHAPTER = '第2章　燃える氷';
 export const C16B_TITLE = { chapter: C16_CHAPTER, act: `第2幕　${C16B_ACT_TITLE}` };
-export const objStep16b = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective16b((f) => !!c.flags?.[f])]]); }];
+export const objStep16b = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objectiveAt(run.owner.map, objective16b)((f) => !!c.flags?.[f])]]); }];
 const obj = objStep16b;
 
 // ───── 0 ふもと ─────
@@ -30,7 +30,7 @@ const startScene = () => [
   ...N('赤い山が目の前で息をしている。\nふう。…ふう。'),
   ...S(SP, 'あっつーい！\nくつから、湯気が出てる！'),
   ...S(CZ, '岩です。\nあの赤い川、岩が、とけてます！'),
-  ...N('{buddy}は足を一本ずつ\nかわりばんこに上げている。'),
+  ...N('{buddy}は足を一本ずつ\n代わりばんこに上げている。'),
   ...S(NO, '…おまえが一番、かしこいな。'),
   ['look'],
   ...mark(C16B.start), obj(),
@@ -56,7 +56,7 @@ const lampScene = () => {
     ...N('竜は水晶に息をかけた。\n…ぽ。火がともった。', '…消えた。'),
     ...S(SP, 'あ。'),
     lamperAct('ki', 'c16b_lamper_kid', { x: 35, y: 27 }, 'left'), ['move', 'ki', [[K.x, K.y]], { speed: 3 }],
-    ...N('子どもの竜が前に出た。\n思いきり息をすって…'),
+    ...N('子どもの竜が前に出た。\n思い切り息をすって…'),
     ['wait', 900], ['sfx', 'click'],
     ...N('ちょん。\nマッチみたいな火が出た。'),
     ...S(SP, 'かわいい！'),
@@ -70,7 +70,7 @@ const lampScene = () => {
     ['wait', 400],
     ...N('大きい竜が胸の火に手を入れた。\n赤いつぶを一つ、差し出す。'),
     ...S(SP, '…くれるの？\n自分だって、寒いのに。'),
-    ['choice', '竜が、じっと見ている。', ['大事に、とどけるね', '寒いのに、いいの？'], [
+    ['choice', '竜が、じっと見ている。', ['大事に、届けるね', '寒いのに、いいの？'], [
       N('竜はこくんとうなずいた。\nつのの火が少しだけ明るい。'),
       N('子どもの竜が胸をはった。\n…ちょん、と火が出た。'),
     ]],
@@ -89,7 +89,7 @@ const riverScene = () => [
   ...S(NO, '橋は…かけても、とけるな。'),
   ['look', 24, 59], ['wait', 400],
   ...N('岸に平たい石がある。\n氷の形のくぼみが一つ。'),
-  ...S(CZ, 'ここに、冷たい物を置いて、\nわたってたんですね。'),
+  ...S(CZ, 'ここに、冷たい物を置いて、\n渡ってたんですね。'),
   ['look'],
   ...mark(C16B_MARK.river), obj(),
 ];
@@ -123,7 +123,7 @@ const bossScene = (first) => [
     ...N('大きな大きなカメだった。\n背中の岩が厚くて立てない。'),
     ['move', 't1', [[B[0] - 3.2, B[1] + 1.4]], { speed: 1, nowait: true }], ['move', 't2', [[B[0] + 3.2, B[1] + 1.6]], { speed: 1 }], ['sfx', 'dig'], ['shake'],
     ...N('カメたちが、うんうん押している。\n…びくともしない。'),
-    ...S(CZ, 'よう岩が、固まって、固まって、\n何十年分も、のってます！'),
+    ...S(CZ, '溶岩が、固まって、固まって、\n何十年分も、のってます！'),
     ...S(NO, 'かたこり、どころじゃないな。'),
     ...S(CZ, '赤い所は、まだ、やわらかいです。\nあそこなら、割れます！'),
     ...S(NO, 'よし。たたくのは、岩だけだ。\n…動くなよ、じいさん！'),
@@ -136,7 +136,7 @@ const calmScene = (again) => [
   ['bgm', null], ...(again ? stage('~calm') : [doro('~calm')]), ...turtles(),
   ['sfx', 'smash'], ...N('ぱきん。\n最後の岩が落ちた。'),
   ['wait', 700],
-  ...N('主はそっと立ち上がった。\n足ぶみを一つ。…二つ。'),
+  ...N('主はそっと立ち上がった。\n足踏みを一つ。…二つ。'),
   ['wait', 500], ['sfx', 'run'],
   ['move', 'dd', [[B[0] + 9, B[1] + 1], [B[0] + 6, B[1] + 6], [B[0] - 7, B[1] + 6], [B[0] - 9, B[1] + 1], [B[0], B[1] - 1.6], [B[0] + 9, B[1] + 1], [B[0] + 6, B[1] + 6], [B[0] + 5, B[1] + 1]], { speed: 11 }],
   ...N('走った。\nものすごく、速かった。'),
@@ -146,17 +146,17 @@ const calmScene = (again) => [
   lamperAct('la', 'c16b_lamper', { x: 24, y: 30 }, 'up'), lamperAct('ki', 'c16b_lamper_kid', { x: 20, y: 30 }, 'up'),
   ['move', 'la', [[25, 25.6]], { speed: 3, nowait: true }], ['move', 'ki', [[19.6, 25.4]], { speed: 3 }],
   ...N('すずしい風がぬけていく。\n林の竜たちもやって来た。'),
-  ...N('子どもの竜が前に出た。\n思いきり息をすって…'),
+  ...N('子どもの竜が前に出た。\n思い切り息をすって…'),
   ['wait', 1100], ['flash'], ['sfx', 'blast'],
   ...N('ぼうっ！！\n広間の水晶が全部ともった。'),
   ...S(SP, 'マッチじゃ、なくなった！'),
   ...N('一番おどろいたのは本人だった。\n…しりもちをついている。'),
   ['look', H.root.x + 0.5, H.root.y + 1.6], ['wait', 600], ['sfx', 'door'],
-  ...N('主がすわっていた所に\n大きな穴が開いていた。'),
+  ...N('主が座っていた所に\n大きな穴が開いていた。'),
   ...S(CZ, '下へ、続いてます！\n山の、根っこの方です！'),
   ...S(NO, 'ずっと、ふたになってたのか。\n…本人は、知らなかった顔だな。'),
   ...N('ドロドンはそっと\n目をそらした。'),
-  ['if', (x) => x.flag(OTHER_DONE16B), bothScene16('fire'), [...S(SP, 'となりの山にも、行ってみよう。\n火種、ちゃんと、とどいてるかな。')]],
+  ['if', (x) => x.flag(OTHER_DONE16B), bothScene16('fire'), [...S(SP, 'となりの山にも、行ってみよう。\n火種、ちゃんと、届いてるかな。')]],
   ['item', 'star_shard', 16], ['item', 'silver_shard', 16],
   ...mark(C16B.boss), ...mark(C16B.act2), obj(),
   ['fade', 'out'], ...['dd', 't1', 't2', 'la', 'ki'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
@@ -165,7 +165,7 @@ const calmScene = (again) => [
 export function bothScene16(side) {
   return [
     ['wait', 500], ['sfx', 'c15_far'],
-    ...N(side === 'fire' ? 'となりの山から風がとどいた。\n…ちょうどいい、冷たさだ。' : 'となりの山から風がとどいた。\n…ちょうどいい、温かさだ。'),
+    ...N(side === 'fire' ? 'となりの山から風が届いた。\n…ちょうどいい、冷たさだ。' : 'となりの山から風が届いた。\n…ちょうどいい、温かさだ。'),
     ...S(CZ, '谷のお湯も、今ごろ、\nぴったりの温度です。'),
     ...S(NO, '熱いのと、冷たいのが、\nとなりにいるから、か。'),
     ...S(SP, 'おとなりさんって、いいね。'),
@@ -186,8 +186,8 @@ export function c16bScripts(open) {
     c16b_boss_event: on((x) => (!x.flag(C16B.cross) || x.flag(C16B.act2) ? [] : x.flag(C16B_MARK.calm) ? calmScene(true) : [...seen(), ...bossScene(!x.c?.__c16bDoro)])),
     c16b_x_lamper: on((x) => (!x.flag(C16B.lamp) ? [] : [...LAMPER(x), giveEmber(true)])),
     c16b_x_kid: on((x) => (!x.flag(C16B.lamp) ? [] : x.flag(C16B.act2) ? [['sfx', 'fire'], ...N('ぼうっ！\n…まゆ毛がちょっとこげた。')] : [['sfx', 'click'], ...N(['ちょん。\nマッチの火が出た。', '子どもの竜は息をためている。\n…くしゃみだった。', '…ちょん。\nどうだ、という顔をしている。'][step++ % 3])])),
-    c16b_x_doro: on(() => N('ドロドンのこうらはつやつやだ。\nさっきから、ずっと足ぶみしている。')),
-    c16b_x_root: on(() => [...N('穴の底から風がふき上がる。\n赤い光が遠くでゆれた。'), ...S(NO, C16B_WAIT)]),
+    c16b_x_doro: on(() => N('ドロドンのこうらはつやつやだ。\nさっきから、ずっと足踏みしている。')),
+    c16b_x_root: on(() => [...N('穴の底から風が吹き上がる。\n赤い光が遠くでゆれた。'), ...S(NO, C16B_WAIT)]),
   };
 }
 export const C16B_WAIT = 'まだ、早いな。\n…もう少し、したくをしてからだ。';
@@ -205,11 +205,11 @@ const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH16B_OBJECTIVE_TALK = {
   [C16B_OBJ.go]: T4('谷の西に、赤い山がある。', '熱い山か！　望むところだ！', '水は、多めに持ちましょうね。', 'おやま、まっかっか！'),
   [C16B_OBJ.start]: T4('北に、赤い水晶の林が見える。', '足が、あっちっち、だぜ！', 'こまめに、休みましょうね。', 'きらきらの、もり！'),
-  [C16B_OBJ.lamp]: T4('入口の渡し台に、火種を置こう。', '落とすなよ！　もえるぞ！', '小さいのに、温かい火ですね。', 'ひだねさん、いってらっしゃい！'),
-  [C16B_OBJ.sent]: T4('渡し台で待てば、氷がとどくはず。', '氷！　早く来てくれ！　暑い！', '{buddy}が、がんばってくれています。', 'まだかな、まだかな。'),
-  [C16B_OBJ.got]: T4('川の岸の、平たい石に氷を置こう。', 'かじったら、だめか？　…だめか。', 'ずっと持つと、手がつめたいですね。', 'つめたーい！'),
+  [C16B_OBJ.lamp]: T4('入口の渡し台に、火種を置こう。', '落とすなよ！　燃えるぞ！', '小さいのに、温かい火ですね。', 'ひだねさん、いってらっしゃい！'),
+  [C16B_OBJ.sent]: T4('渡し台で待てば、氷が届くはず。', '氷！　早く来てくれ！　暑い！', '{buddy}が、がんばってくれています。', 'まだかな、まだかな。'),
+  [C16B_OBJ.got]: T4('川の岸の、平たい石に氷を置こう。', 'かじったら、だめか？　…だめか。', 'ずっと持つと、手が冷たいですね。', 'つめたーい！'),
   [C16B_OBJ.ice]: T4('岸の石をさわると、また道ができる。', '走りなら、負けないぜ！', '落ちても、カメさんが助けてくれます。', 'かめさーん！　のせてー！'),
   [C16B_OBJ.cross]: T4('カメが、山の奥を指していた。', 'でっかい何かが、いる気がするぜ！', 'だれかの、ため息が聞こえます。', 'だれか、おもたいって！'),
 };
-export function applyCh16b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) { Object.assign(SCRIPTS, c16bScripts(open)); for (const id of CH16B_STORY_SCRIPTS) STORY_SCRIPTS.add(id); }
+export function applyCh16b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) { Object.assign(SCRIPTS, c16bScripts(open)); for (const id of CH16B_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } } // split … 家族が 2つの 山に 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
 mergeBossHints({}, { retry: { [C16B_BATTLE.dorodon]: 'c16b_boss_event' }, who: { [C16B_BATTLE.dorodon]: NO } });

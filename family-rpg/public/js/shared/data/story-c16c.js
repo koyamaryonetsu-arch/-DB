@@ -8,7 +8,7 @@ import { C16C, C16C_NEED, C16C_MAP, C16C_BATTLE, C16C_TRACKS, C16C_ACT_TITLE } f
 import { C16C_MARK } from '../maps/c16c-names.js';
 import { FOOT_POS16C as F, CAVE_POS16C as V, HALL_POS16C as H } from '../maps/c16c-rows.js';
 import { MONSTERS } from './monsters.js';
-import { C16C_OBJ, objective16c } from './c16bc-objective.js';
+import { C16C_OBJ, objective16c, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
 import { C16_CHAPTER, C16B_WAIT, bothScene16 } from './story-c16b.js';
@@ -21,7 +21,7 @@ const OTHER_DONE16C = 'c16_act2'; // となりの 山（第2幕）が 終わっ�
 const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
 export const C16C_TITLE = { chapter: C16_CHAPTER, act: `第3幕　${C16C_ACT_TITLE}` };
-export const objStep16c = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective16c((f) => !!c.flags?.[f])]]); }];
+export const objStep16c = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objectiveAt(run.owner.map, objective16c)((f) => !!c.flags?.[f])]]); }];
 const obj = objStep16c;
 
 // ───── 0 入口 ─────
@@ -29,10 +29,10 @@ const startScene = () => [
   ['bgm', null], ['look', F.arrive.x + 10, F.arrive.y], ['wait', 600], ['sfx', 'wind'],
   ...N('青い山がしんと立っている。\nまつ毛に、ぱりっと霜が付いた。'),
   ...S(SP, 'さ、さ、さむ、さむいっ！'),
-  ...S(CZ, 'インクが、こおりました！\n地図が、かけません！'),
+  ...S(CZ, 'インクが、凍りました！\n地図が、かけません！'),
   ...S(NO, 'ちょうどいい。\n少し、手を休めろ。'),
   ['sfx', 'c15_sneeze'], ...N('{buddy}がくしゃみをした。\n鼻の先につららができた。'),
-  ...S(SP, '…角が、一本ふえた！'),
+  ...S(SP, '…角が、一本増えた！'),
   ['look'],
   ...mark(C16C.start), obj(),
   ['bgm', C16C_TRACKS.title || C16C_TRACKS.slope], ['chapter', C16C_TITLE.chapter, C16C_TITLE.act], ['bgm', 'resume'],
@@ -52,7 +52,7 @@ const woolScene = () => {
   return [
     ['bgm', null], ['fade', 'out'], ['guestHide', true], ['teleport', C16C_MAP.foot, 29, 15, 'right'], ['look', 34, 12.6], ['fade', 'in'],
     ...N('雪の丘が、もそりと動いた。\n…丘じゃない。毛だ。'),
-    ...N('毛の竜の群れが雪の上に\nのびている。舌を出して。'),
+    ...N('毛の竜の群れが雪の上に\n伸びている。舌を出して。'),
     ...S(SP, '…もしかして、暑いの？'),
     ...S(NO, 'この寒さで！？'),
     ...S(CZ, '寒すぎて、毛が、のびすぎたんです！\n一、二…六まい、着てます！'),
@@ -71,9 +71,9 @@ const woolScene = () => {
     ...N('ぽんっ！\n青い氷が飛び出した。竜も飛んだ。'),
     ...S(CZ, 'とけない氷です！\n見てください、手の上でも、平気です！'),
     ...S(NO, '手は、平気じゃなさそうだぞ。'),
-    ...S(CZ, 'つ、つめたいですっ！'),
+    ...S(CZ, 'つ、冷たいですっ！'),
     ['choice', '子どもの竜が、かまどを指している。', ['やってみる', '見ている'], [
-      [...N('雪をつめて、ふたをして、座る。\n…おしりが、すごく、つめたい。'), ...kilnPop(), ...N('ぽんっ！\n初めてにしては上出来だ。')],
+      [...N('雪をつめて、ふたをして、座る。\n…おしりが、すごく、冷たい。'), ...kilnPop(), ...N('ぽんっ！\n初めてにしては上出来だ。')],
       [...N('竜はもう一度、座って見せた。\n…ぽんっ！　とても得意そうだ。')],
     ]],
     ...mark(C16C.wool), giveIce(false), obj(),
@@ -92,7 +92,7 @@ const doorScene = () => [
   ...N('ぴちょん。\n…ぴちょん、ぴちょん。'),
   ...mark(C16C.door), ['sfx', 'door'],
   ...N('氷の戸がとけた。\n向こうは、長い長い坂だった。'),
-  ...S(SP, 'すべり台だー！'),
+  ...S(SP, '滑り台だー！'),
   ...S(CZ, '灯りが、五つ、あります。\n順番に、火を分けていきましょう。'),
   ...S(NO, '分けた火は、長くもたないぞ。\n…おい、もう行ったのか。'),
   ['look'], obj(), ['bgm', 'resume'],
@@ -109,10 +109,10 @@ const slopeScene = () => [
 
 // ───── 3 息の 文字の 洞くつ ─────
 const WORDS = [
-  (x) => (x.flag(C16C.act3) ? N('「いい　てんき」\n…洞くつの中なのに。') : [...N('こおった壁に、息をはいた。\n白くくもって、文字が出てきた。', '「ようこそ」'), ...S(SP, 'だれかいるの？　…こんにちはー！')]),
-  (x) => (x.flag(C16C.act3) ? N('「みぎに　ころんだ　ひと\n　三にん」…見ていたらしい。') : [...N('息をはくと、文字が出た。\n「みなみは　いきどまり」'), ...S(NO, '親切だな。\n…行った後で、読みたくなかった。')]),
-  (x) => (x.flag(C16C.act3) ? N('「きょうは　七かい　わらった」') : [...N('息をはくと、文字が出た。\n「まえが　みえない」'), ...S(CZ, '字が、大きいです。\nそれに、ちょっと、曲がってます。'), ...S(NO, '…急ぐか。')]),
-  (x) => (x.flag(C16C.act3) ? N('「みえた」\n…その横に、花の絵がふえている。') : N('壁が白くくもっている。\n…息が、まだ温かい。')),
+  (x) => (x.flag(C16C.act3) ? N('「いい天気」\n…洞くつの中なのに。') : [...N('凍った壁に、息をはいた。\n白くくもって、文字が出てきた。', '「ようこそ」'), ...S(SP, 'だれかいるの？　…こんにちはー！')]),
+  (x) => (x.flag(C16C.act3) ? N('「右に転んだ人、三人」\n…見ていたらしい。') : [...N('息をはくと、文字が出た。\n「南は、行き止まり」'), ...S(NO, '親切だな。\n…行った後で、読みたくなかった。')]),
+  (x) => (x.flag(C16C.act3) ? N('「今日は、七回、笑った」') : [...N('息をはくと、文字が出た。\n「前が、見えない」'), ...S(CZ, '字が、大きいです。\nそれに、ちょっと、曲がってます。'), ...S(NO, '…急ぐか。')]),
+  (x) => (x.flag(C16C.act3) ? N('「見えた」\n…その横に、花の絵が増えている。') : N('壁が白くくもっている。\n…息が、まだ温かい。')),
 ];
 const crackScene = () => {
   const p = V.crack;
@@ -120,7 +120,7 @@ const crackScene = () => {
     ['bgm', null], ['look', p.x, p.y], ['sfx', 'rumble'], ['shake'],
     ...N('ぴしっ。\n床の氷に、長いひびが走った。'),
     ...S(SP, 'わ、割れちゃう！？'),
-    ...S(CZ, '寒すぎるんです。\n氷が、ちぢんで、割れてるんです！'),
+    ...S(CZ, '寒すぎるんです。\n氷が、縮んで、割れてるんです！'),
     ...S(NO, '氷も、寒いと困るのか。'),
     ...S(CZ, '火のとなりに、いたころは、\nちょうど、よかったはずです。'),
     ['wait', 700], ['sfx', 'c15_stomp'], ['shake'],
@@ -181,11 +181,11 @@ const calmScene = (again) => [
   ...S(SP, '道、できたー！'),
   ...S(CZ, '山の根っこへ、下りる道です！\n「くしゃみで発見」…と。'),
   ['look', H.letter.x, H.letter.y + 2.4], ['wait', 400], ['sfx', 'wind'],
-  ...N('大王は、壁に息をはいた。\n大きな、曲がった文字が出る。', '「みえた」'),
+  ...N('大王は、壁に息をはいた。\n大きな、曲がった文字が出る。', '「見えた」'),
   ['wait', 700],
   ...S(SP, '…あの文字、大王だったんだ。'),
   ...S(NO, '見えないから、壁に話してたのか。\n…返事が来て、よかったな。'),
-  ['if', (x) => x.flag(OTHER_DONE16C), bothScene16('ice'), [...S(SP, 'となりの山にも、行ってみよう。\n氷、ちゃんと、とどいてるかな。')]],
+  ['if', (x) => x.flag(OTHER_DONE16C), bothScene16('ice'), [...S(SP, 'となりの山にも、行ってみよう。\n氷、ちゃんと、届いてるかな。')]],
   ['item', 'star_shard', 16], ['item', 'silver_shard', 16],
   ...mark(C16C.boss), ...mark(C16C.act3), obj(),
   ['fade', 'out'], ...['mf', 'bd', 'wl1', 'wl2', 'ki'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
@@ -199,7 +199,7 @@ export function c16cScripts(open) {
     c16c_wool_event: on((x) => (x.flag(C16C.start) && !x.flag(C16C.wool) ? woolScene() : [])),
     c16c_crack_event: on((x) => (x.flag(C16C.slope) && !x.flag(C16C.cave) ? crackScene() : [])),
     c16c_boss_event: on((x) => (!x.flag(C16C.cave) || x.flag(C16C.act3) ? [] : x.flag(C16C_MARK.calm) ? calmScene(true) : [...seen(), ...bossScene(!x.c?.__c16cMofu)])),
-    c16c_x_wool: on((x) => (x.flag(C16C.act3) ? N('毛がすっきり三まいになった。\n…それでも、三まい。') : N('はあ、はあ。\n雪の上で、溶けたようにのびている。'))),
+    c16c_x_wool: on((x) => (x.flag(C16C.act3) ? N('毛がすっきり三まいになった。\n…それでも、三まい。') : N('はあ、はあ。\n雪の上で、とけたように伸びている。'))),
     c16c_x_kid: on((x) => (x.flag(C16C.act3) ? N('子どもの竜が、かまどに座っている。\n…ただ、好きらしい。') : N(['子どもの竜が、かまどを指した。\n雪をつめて、ふたをして、座る！', '早く早く、としっぽが鳴っている。'][step++ % 2]))),
     c16c_x_kiln: on((x) => (!x.flag(C16C.wool) ? [] : [['choice', '雪をつめて、ふたをして、座る？', ['座る', 'やめておく'], [[...kilnPop(), ...N('ぽんっ！'), giveIce(true)], []]]])),
     c16c_x_door: on((x) => (x.flag(C16C.door) ? [] : N('厚い厚い氷の戸だ。\nとなりに、消えた灯りがある。'))),
@@ -222,12 +222,12 @@ const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH16C_OBJECTIVE_TALK = {
   [C16C_OBJ.go]: T4('谷の東に、青い山がある。', '寒さなんか、走れば平気だぜ！', '上着の、前をしめましょうね。', 'ゆきだるま、つくる！'),
   [C16C_OBJ.start]: T4('雪の原っぱが、東へ続いている。', '雪合戦なら、受けて立つぜ！', '足元に、気を付けましょうね。', 'ゆき、ふかふかー！'),
-  [C16C_OBJ.wool]: T4('入口の渡し台に、とけない氷を置こう。', 'おしりが、まだつめたいぜ…。', 'となりの山で、きっと喜ばれます。', 'こおりさん、いってらっしゃい！'),
-  [C16C_OBJ.sent]: T4('渡し台で待てば、火種がとどくはず。', '火！　早く来てくれ！　寒い！', '{buddy}が、がんばってくれています。', 'まだかな、まだかな。'),
+  [C16C_OBJ.wool]: T4('入口の渡し台に、とけない氷を置こう。', 'おしりが、まだ冷たいぜ…。', 'となりの山で、きっと喜ばれます。', 'こおりさん、いってらっしゃい！'),
+  [C16C_OBJ.sent]: T4('渡し台で待てば、火種が届くはず。', '火！　早く来てくれ！　寒い！', '{buddy}が、がんばってくれています。', 'まだかな、まだかな。'),
   [C16C_OBJ.got]: T4('氷の戸のとなりの、灯りにともそう。', '手が、ほかほかだぜ！', '小さいのに、温かい火ですね。', 'あったかーい！'),
-  [C16C_OBJ.door]: T4('灯りから灯りへ、火を運ぼう。', 'すべり台なら、任せろ！', '火は、となりの人に分けられますよ。', 'もういっかい、すべる！'),
+  [C16C_OBJ.door]: T4('灯りから灯りへ、火を運ぼう。', '滑り台なら、任せろ！', '火は、となりの人に分けられますよ。', 'もういっかい、すべる！'),
   [C16C_OBJ.slope]: T4('壁に、息の文字が出るらしい。', 'おれも、息で書いてみたい！', 'だれが、書いているのでしょうね。', 'かべさんが、おしゃべりした！'),
   [C16C_OBJ.cave]: T4('奥で、大きな物が動いている。', 'ぶつけた音、痛そうだったぜ。', '助けに、行きましょう。', 'いたいの、とんでけー！'),
 };
-export function applyCh16c(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) { Object.assign(SCRIPTS, c16cScripts(open)); for (const id of CH16C_STORY_SCRIPTS) STORY_SCRIPTS.add(id); }
+export function applyCh16c(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) { Object.assign(SCRIPTS, c16cScripts(open)); for (const id of CH16C_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } } // split … 家族が 2つの 山に 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
 mergeBossHints({}, { retry: { [C16C_BATTLE.mofu]: 'c16c_boss_event' }, who: { [C16C_BATTLE.mofu]: NO } });

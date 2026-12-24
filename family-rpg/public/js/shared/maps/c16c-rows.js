@@ -58,7 +58,7 @@ export const CAVE_ROWS16C = (() => {
 
 // ───── 大王の 広間（46×40）─────
 export const HALL_POS16C = {
-  south: [21, 22, 23, 24].map((x) => ({ x, y: 39 })), arrive: { x: 22, y: 36 }, scene: { x: 17, y: 28, w: 12, h: 1 }, stand: { x: 22, y: 26 },
+  south: [21, 22, 23, 24].map((x) => ({ x, y: 39 })), arrive: { x: 22, y: 36 }, scene: { x: 20, y: 33, w: 6, h: 1 }, stand: { x: 22, y: 26 },
   boss: { x: 23, y: 16 }, pillar: { x: 15, y: 15 }, root: { x: 23, y: 7 }, letter: { x: 32, y: 8 }, // 氷の 根の 口（くしゃみで 開く）
 };
 export const HALL_CHESTS16C = [[37, 24]];

@@ -54,8 +54,8 @@ export function passTable(side, o) {
       }
       if (hand) { const it = back16(w, s); k.sfx('select'); k.say(it.k === give ? `となりの山の台へ、${KIND16[it.k].name}をもどした` : `${KIND16[it.k].name}を、台にもどした`, 2600); return true; }
       const it = take16(w, s, side);
-      if (it) { k.sfx('item'); k.say(`${it.by || '{buddy}'}がとどけた${get.name}を、受け取った！`, 3400); note(g, k, s, o.got); return true; }
-      k.sfx('click'); k.say(waits(g) ? 'まだ、何もとどいていない。\n少し、待っていよう' : 'となりの山と、物を渡し合う台だ', 2600);
+      if (it) { k.sfx('item'); k.say(`${it.by || '{buddy}'}が届けた${get.name}を、受け取った！`, 3400); note(g, k, s, o.got); return true; }
+      k.sfx('click'); k.say(waits(g) ? 'まだ、何も届いていない。\n少し、待っていよう' : 'となりの山と、物を渡し合う台だ', 2600);
       return true;
     },
     objs(g, k) {
@@ -72,9 +72,9 @@ export function passTable(side, o) {
     hud(g, k, s) {
       if (!s) return {};
       const w = k.world, h = inHand16(w, s), st = g.st;
-      if (h?.at === 'send') return nearT(s, SEE) ? { t: '渡し台', s: 'しらべて、台に置こう' } : { t: `${KIND16[h.k].name}を持っている`, s: `${arrowTo(s, T)}　渡し台へ` };
+      if (h?.at === 'send') return nearT(s, SEE) ? { t: '渡し台', s: '調べて、台に置こう' } : { t: `${KIND16[h.k].name}を持っている`, s: `${arrowTo(s, T)}　渡し台へ` };
       if (h || !waits(g)) return {};
-      if (onTable16(w, side).length) return { t: `${get.name}が、とどいている`, s: nearT(s, SEE) ? 'しらべて、受け取ろう' : `${arrowTo(s, T)}　渡し台へ` };
+      if (onTable16(w, side).length) return { t: `${get.name}が、届いている`, s: nearT(s, SEE) ? '調べて、受け取ろう' : `${arrowTo(s, T)}　渡し台へ` };
       if (!nearT(s, SEE + 5)) return {};
       const max = has(g, o.sent) ? WAIT16.sent : WAIT16.idle;
       return { t: '{buddy}が、となりの山から運んでいる', g: st.walk ? 1 : Math.min(1, st.wait / max), c: '#8ae0a0', s: '少し、待っていよう' };

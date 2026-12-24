@@ -31,7 +31,7 @@ export async function fireTop(bots, { wait = true } = {}) {
   const b = bots[0], w = b.world, c = b.s.char;
   await go(bots, C16B_MAP.foot, { x: 27, y: 55 }, { x: 27, y: 53 }); assert.ok(c.flags[C16B.start], '題'); obj(c, objective16b);
   await go(bots, C16B_MAP.foot, { x: 27, y: 9 }, { x: 27, y: 4 }); assert.equal(Math.floor(b.s.y), 8, '林に よらずに 北へは 行けない');
-  await go(bots, C16B_MAP.foot, { x: 27, y: 38 }, { x: 27, y: 36 }); assert.ok(c.flags[C16B.lamp], '竜'); assert.equal(inHand16(w, b.s)?.k, 'ember'); obj(c, objective16b);
+  await go(bots, C16B_MAP.foot, { x: 27, y: 42 }, { x: 27, y: 40 }); assert.ok(c.flags[C16B.lamp], '竜'); assert.equal(inHand16(w, b.s)?.k, 'ember'); obj(c, objective16b);
   await go(bots, C16B_MAP.river, { x: 21, y: 65 }, { x: 21, y: 63 }); assert.ok(c.flags[C16B_MARK.river], '川'); await place(b, C16B_MAP.river, 23, 59, 'right'); await step(w, bots, 3); b.send({ t: 'interact', kind: 'tile', x: 24, y: 59 }); await quiet(w, bots); assert.ok(!c.flags[C16B.ice], '氷が ないと 道は 出ない');
   await use(b, C16B_MAP.foot, F.table, bots); assert.ok(c.flags[C16B_MARK.sent], '送った'); assert.equal(onTable16(w, 'ice').length >= 1, true); obj(c, objective16b);
   return wait ? waitTable(b, C16B_MAP.foot, F.table, 'fire', bots) : 0;
@@ -59,16 +59,16 @@ export async function fireRest(bots, { speed = 4.6, late = 0 } = {}) {
   for (let i = 0; i < 3; i++) out.push(await cross(bots, i, speed, late));
   assert.ok(c.flags[C16B.ice]); assert.ok(!inHand16(w, b.s), '氷は 台の 上に');
   await go(bots, C16B_MAP.river, { x: 21, y: 9 }, { x: 21, y: 7 }); assert.ok(c.flags[C16B.cross], 'わたった'); obj(c, objective16b);
-  await go(bots, C16B_MAP.hall, { x: 21, y: 30 }, { x: 21, y: 27 }); assert.ok(c.flags[C16B.act2], '第2幕'); obj(c, objective16b);
+  await go(bots, C16B_MAP.hall, { x: 21, y: 35 }, { x: 21, y: 32 }); assert.ok(c.flags[C16B.act2], '第2幕'); obj(c, objective16b);
   for (const f of C16B_LINE) assert.ok(c.flags[f], f);
   return out;
 }
 export async function iceTop(bots, { wait = true } = {}) {
-  const b = bots[0], w = b.world, c = b.s.char;
-  await go(bots, C16C_MAP.foot, { x: 4, y: 14 }, { x: 6, y: 14 }); assert.ok(c.flags[C16C.start], '題'); obj(c, objective16c);
-  await go(bots, C16C_MAP.foot, { x: 22, y: 14 }, { x: 24, y: 14 }); assert.ok(c.flags[C16C.wool], '毛の 竜'); assert.equal(inHand16(w, b.s)?.k, 'ice'); obj(c, objective16c);
+  const b = bots[0], w = b.world, c = (w.hostOf(b.s) || b.s).char, own = () => { if (c === b.s.char) obj(c, objective16c); }; // 進みは リーダーの 冒険に つく（目標は リーダーの いる 山の まま）
+  await go(bots, C16C_MAP.foot, { x: 4, y: 14 }, { x: 6, y: 14 }); assert.ok(c.flags[C16C.start], '題'); own();
+  await go(bots, C16C_MAP.foot, { x: 22, y: 14 }, { x: 24, y: 14 }); assert.ok(c.flags[C16C.wool], '毛の 竜'); assert.equal(inHand16(w, b.s)?.k, 'ice'); own();
   await use(b, C16C_MAP.foot, G.lamp0, bots); assert.ok(!c.flags[C16C.door], '火種が ないと 開かない');
-  await use(b, C16C_MAP.foot, G.table, bots); assert.ok(c.flags[C16C_MARK.sent], '送った'); obj(c, objective16c);
+  await use(b, C16C_MAP.foot, G.table, bots); assert.ok(c.flags[C16C_MARK.sent], '送った'); own();
   return wait ? waitTable(b, C16C_MAP.foot, G.table, 'ice', bots) : 0;
 }
 // 坂: 灯りから 灯りへ（たての 道は まっすぐ すべる 速さ）
@@ -89,7 +89,7 @@ export async function iceRest(bots, o = {}) {
   const out = await slope(bots, o); obj(c, objective16c);
   for (const i of [0, 1, 2]) await use(b, C16C_MAP.cave, V.walls[i], bots);
   await go(bots, C16C_MAP.cave, { x: 21, y: 34 }, { x: 24, y: 34 }); assert.ok(c.flags[C16C.cave], 'ひび'); obj(c, objective16c);
-  await go(bots, C16C_MAP.hall, { x: 22, y: 31 }, { x: 22, y: 28 }); assert.ok(c.flags[C16C.act3], '第3幕'); obj(c, objective16c);
+  await go(bots, C16C_MAP.hall, { x: 22, y: 36 }, { x: 22, y: 33 }); assert.ok(c.flags[C16C.act3], '第3幕'); obj(c, objective16c);
   for (const f of C16C_LINE) assert.ok(c.flags[f], f);
   return out;
 }
@@ -106,7 +106,8 @@ async function main(mode) {
     assert.equal(world.data.pass16.l.length, 2); await fireRest([a]); await iceRest([b]); assert.equal(world.data.pass16.l.length, 0, 'のこりなし'); say({ split: 1 });
     // 同じ パーティーで 分かれても（リーダーの 物語が 2つの 山で すすむ）
     const w2 = fixedWorld(15713), p = await person(w2, 'ソラ'), q = await person(w2, 'ママ'); await joinParty(w2, p, q);
-    await fireTop([p], { wait: false }); await iceTop([q], { wait: false }).catch((e) => { throw e; }); say({ party: 1, obj: p.s.char.objective });
+    await fireTop([p], { wait: false }); await iceTop([q], { wait: false }); assert.equal(p.s.map, C16B_MAP.foot, 'リーダーは 自分の 山の まま'); assert.ok(!p.s.busy && !q.s.busy); assert.equal(onTable16(w2, 'fire').length, 1);
+    await use(p, C16B_MAP.foot, F.table, [p, q]); assert.equal(inHand16(w2, p.s)?.by, 'ママ'); await fireRest([p]); say({ party: 1, obj: p.s.char.objective });
   }
   if (mode === 'order') {
     // 1人で 順番に: 先に 送った 物が、つぎの 山で 待って いる。2つめの 山の おわりで 目標が 第4幕へ
@@ -117,11 +118,11 @@ async function main(mode) {
   }
   if (mode === 'cut') {
     const ON = [...C16B_LINE.slice(0, 4), C16B_MARK.river];
-    for (const [fl, map, near, p, want] of [[[...ON, C16B_MARK.calm], C16B_MAP.hall, { x: 21, y: 30 }, { x: 21, y: 27 }, C16B.act2], [[...C16C_LINE.slice(0, 5), C16C_MARK.calm], C16C_MAP.hall, { x: 22, y: 31 }, { x: 22, y: 28 }, C16C.act3]]) {
+    for (const [fl, map, near, p, want] of [[[...ON, C16B_MARK.calm], C16B_MAP.hall, { x: 21, y: 35 }, { x: 21, y: 32 }, C16B.act2], [[...C16C_LINE.slice(0, 5), C16C_MARK.calm], C16C_MAP.hall, { x: 22, y: 36 }, { x: 22, y: 33 }, C16C.act3]]) {
       const world = fixedWorld(15720), b = await person(world, 'ソラ', fl), fought = []; await place(b, map, near.x, near.y); await stepOn(b, p.x, p.y, { fought }); await quiet(world, [b]); assert.ok(b.s.char.flags[want], want); assert.deepEqual(fought, []);
     }
     // 負けても、また いどめる
-    for (const [fl, map, x, y, id, want] of [[ON, C16B_MAP.hall, 21, 27, C16B_BATTLE.dorodon, C16B.act2], [C16C_LINE.slice(0, 5), C16C_MAP.hall, 22, 28, C16C_BATTLE.mofu, C16C.act3]]) {
+    for (const [fl, map, x, y, id, want] of [[ON, C16B_MAP.hall, 21, 32, C16B_BATTLE.dorodon, C16B.act2], [C16C_LINE.slice(0, 5), C16C_MAP.hall, 22, 33, C16C_BATTLE.mofu, C16C.act3]]) {
       const world = fixedWorld(15721), b = await person(world, 'ソラ', fl); await place(b, map, x, y + 3); await stepOn(b, x, y, { lose: (k) => k === id }); await quiet(world, [b]); assert.ok(!b.s.char.flags[want]); await place(b, map, x, y + 3); await stepOn(b, x, y); await quiet(world, [b]); assert.ok(b.s.char.flags[want], '2回めで 勝つ');
     }
     // 坂の とちゅうで 切れても、ともした 灯りは のこる
