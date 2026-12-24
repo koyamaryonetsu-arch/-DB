@@ -110,9 +110,9 @@ const takeQ = (c, id) => { c.flags[qvFlag.met(id)] = true; c.flags[qvFlag.on(id)
 // ───────────── 1. 表・人・だいほん・絵 ─────────────
 test('表: 出会い 10こ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ・第2幕の 2つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
   // 第127回 A班: 第4部 第2章 第4幕の 出会い（ハーベスタ）が うしろに ふえた
-  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, ...(PART4_C14C_OPEN ? [4, 4] : []), ...Array(N15 * 3).fill(5)]); // 第147回 A役: 第3幕の a11・a12（幕が 開いて いる 時だけ）
+  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, ...(PART4_C14C_OPEN ? [4, 4] : []), ...Array(N15 * 3 + N16).fill(5)]); // 第147回 A役: 第3幕の a11・a12（幕が 開いて いる 時だけ）
   // 第140回 A班: 第3章 第1幕の a6〜a8・第146回 A班: 第2幕の a9・a10
-  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length + N15, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
+  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length + N15 + N16, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
   for (const q of QV_MEET) {
     const [map] = placeRect(q.place);
     assert.equal(map, q.map, q.id);
