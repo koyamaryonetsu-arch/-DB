@@ -24,6 +24,7 @@ import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
 import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
 import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
 import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
+import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
 import { FRIENDS_CH2 } from './companions-ch2.js';
 import { FRIENDS_RARE } from './monsters-rare.js';
 import { FRIENDS_CH3 } from './companions-ch3.js';
@@ -92,6 +93,7 @@ import { FRIENDS_C16B, FRIENDS_C16C } from './companions-c16bc.js'; // 第2章 �
 import { FRIENDS_C16D } from './companions-c16d.js'; // 第2章 第4幕
 import { FRIENDS_C17A } from './companions-c17a.js'; // 第3章
 import { FRIENDS_C17B } from './companions-c17b.js'; // 第3章
+import { FRIENDS_C17C } from './companions-c17c.js'; // 第3章
 import { FRIENDS_BOSS, MATERIAL_RECIPES, FOUR_RECIPES } from './monsters-boss.js';
 // 第43回 A: やせいの 魔物の ランク（めずらしさ）の 表（tools/gen-monster-ranks.mjs が 作る）
 import { MONSTER_RANKS } from './monster-ranks.js';
@@ -969,5 +971,7 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C16D); // 第2章 第4幕
 hideC16d(MONSTER_FRIENDS, FRIENDS_C16D);
 Object.assign(MONSTER_FRIENDS, FRIENDS_C17A); // 第3章
 Object.assign(MONSTER_FRIENDS, FRIENDS_C17B); // 第3章
+Object.assign(MONSTER_FRIENDS, FRIENDS_C17C); // 第3章
 hideC17a(MONSTER_FRIENDS, FRIENDS_C17A);
 hideC17b(MONSTER_FRIENDS, FRIENDS_C17B);
+hideC17c(MONSTER_FRIENDS, FRIENDS_C17C);

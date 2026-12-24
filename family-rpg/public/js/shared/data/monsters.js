@@ -25,6 +25,7 @@ import { hideC16c } from '../maps/c16c-flags.js'; // 第3幕
 import { hideC16d } from '../maps/c16d-flags.js'; // 第158回: 第2章 第4幕
 import { hideC17a } from '../maps/c17a-flags.js'; // 第159回: 第3章
 import { hideC17b } from '../maps/c17b-flags.js'; // 第3章 第2幕
+import { hideC17c } from '../maps/c17c-flags.js'; // 第3章 第3幕
 import { MONSTERS_CH2 } from './monsters-ch2.js';
 import { MONSTERS_TM } from './monsters-tm.js';
 import { NIGHT_MONSTERS } from './night.js';
@@ -106,6 +107,7 @@ import { MONSTERS_C16B, MONSTERS_C16C } from './monsters-c16bc.js'; // 第2章 �
 import { MONSTERS_C16D } from './monsters-c16d.js'; // 第2章 第4幕
 import { MONSTERS_C17A } from './monsters-c17a.js'; // 第3章
 import { MONSTERS_C17B } from './monsters-c17b.js'; // 第3章
+import { MONSTERS_C17C } from './monsters-c17c.js'; // 第3章
 // より道 2.0: 手配の 魔物 4体（数えない 形。qv-monsters.js）
 import { addQvHidden } from './qv-monsters.js';
 // 職業クエスト 2.0: クエストだけの ボス 6体（数えない 形。jq-monsters.js）
@@ -490,5 +492,7 @@ Object.assign(MONSTERS, MONSTERS_C16D); // 第2章 第4幕
 hideC16d(MONSTERS, MONSTERS_C16D);
 Object.assign(MONSTERS, MONSTERS_C17A); // 第3章
 Object.assign(MONSTERS, MONSTERS_C17B); // 第3章
+Object.assign(MONSTERS, MONSTERS_C17C); // 第3章
 hideC17a(MONSTERS, MONSTERS_C17A);
 hideC17b(MONSTERS, MONSTERS_C17B);
+hideC17c(MONSTERS, MONSTERS_C17C);
