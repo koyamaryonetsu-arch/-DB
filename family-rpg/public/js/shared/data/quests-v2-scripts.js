@@ -20,6 +20,8 @@ import {
 // 第142回 Q: サブクエスト 12この せりふと だいほん
 import { QB_TALK, QB_ASK } from './quests-b-talk.js';
 import { qbScripts } from './quests-b-scripts.js';
+// 第147回 A役: 第4部 第3章 第3幕の より道 2つ
+import { QV_MEET_C14C, MEET_TALK_C14C, A11, a11Count, A11_TALK, A11_END, A12_TALK } from './quests-v2-c14c.js';
 
 // 世界の しくみ（world/quests-v2.js が 入れる）: egg(run, egg) / wantedWin(run, w) / befriend(run, w) /
 //   tierFriend(run, w, t) … 強さの 段の ごほうびの 色ちがいの 仲間（H 係）
@@ -628,6 +630,61 @@ export const a10End = (pro) => [
   ...S(Q10.who, 'ありがとうございました！\nこれ、お店のたなで、見つけた種です！'),
 ];
 
+// ───────────── A11. 返しに来ました（第147回 A役。四つの 国・すきな じゅん・家族で 分かれて）─────────────
+Object.assign(MEET_TALK, MEET_TALK_C14C);
+const Q11 = QV_MEET_C14C[0];
+const a11Bits = (x) => (x.flag(qvFlag.on(Q11.id)) ? x.quest(qvKey(Q11.id, 'b')) || 0 : -1);
+const a11Say = (e, l) => l.map(([w, t]) => ['say', [null, e.short, e.who, 'スピカ'][w], t]);
+const a11Host = hostScript(Q11, {
+  thanks: A11_END.thanks,
+  during: (x, p, b) => {
+    const left = A11.filter((e) => !(b & e.k));
+    if (left.length) return S(Q11.who, `まだ戸口にいるのは、\n${left.map((e) => e.town).join('、')}の人だよ。`);
+    return [...S(Q11.who, ...A11_END.done), ...rewardSteps(Q11)];
+  },
+});
+// 悪者に 話す: 戸口 → となりを 歩く（いっしょに 歩いて 行く）→ 返す
+const a11Door = (e) => (x) => {
+  const b = a11Bits(x), D = A11_TALK[e.k];
+  if (b < 0) return [];
+  if (b & e.k) return a11Say(e, [D.meet.findLast(([w]) => w === 1)]);
+  const [ax, ay] = e.at, [tx, ty] = e.to, sp = 2.6, stop = tx + 1.7;
+  return [
+    ...a11Say(e, D.door),
+    ['choice', D.walk, ['となりを歩く', 'また今度'], [[
+      ['hideNpc', e.id],
+      ['actor', 'a11', { sprite: e.art, x: ax + 0.5, y: ay + 0.5, dir: 'left' }],
+      ['move', 'a11', [[ax - 1.2, ay + 0.5]], { speed: sp }],
+      ...N('一歩。…止まった。'),
+      ['call', async (run) => { const c = run.init, y = ay + 1.5; if (run.init.map === e.map) run.world.placeSession(c, e.map, ax - 0.7, y, 'left', true); }],
+      ...N('となりに、立ってあげた。'),
+      ['move', 'a11', [[stop, ty + 0.5]], { speed: sp, nowait: true }],
+      ['ride', [[ax - 0.7, ay + 1.5], [stop + 0.4, ty + 1.5]], sp], ['sync'],
+      ['call', async (run) => { if (run.init.map === e.map) run.world.placeSession(run.init, e.map, stop + 0.4, ty + 1.5, 'left', true); }],
+      ...a11Say(e, D.meet),
+      bitOn(Q11, e.k), dirty, ['sfx', 'item'], ['remove', 'a11'], ['hideNpc', e.id, false],
+      ['call', async (run) => { const n = a11Count(qvBits(owner(run), Q11.id)); await run.runSteps(N(`${e.short}のとなりを歩いた！（${n}/4）`)); }],
+    ], a11Say(e, [[1, '…だろうな。\nもう少し、ここで考える。']])]],
+  ];
+};
+const a11To = (e) => (x) => { const b = a11Bits(x); return S(e.who, b > 0 && b & e.k ? A11_TALK[e.k].after : '…さっきから、だれか、そこにいるんだよ。\n何か、用なのかねえ。'); };
+
+// ───────────── A12. ころころ、どんぐり大行進（第147回 A役。小学生の 系統）─────────────
+const Q12 = QV_MEET_C14C[1];
+const a12Host = hostScript(Q12, {
+  thanks: A12_TALK.thanks,
+  during: (x) => (proOf(x, Q12) ? [
+    ...S(Q12.who, ...A12_TALK.ready),
+    ['choice', 'どんぐりを、受け止める？', ['始める', 'まだ'], [[['call', (run) => QV_HOOKS.scene?.(run, 'a12', 'start')]], S(Q12.who, ...A12_TALK.no)]],
+  ] : [...S(Q12.who, ...A12_TALK.wait), ...N(needJobText(Q12))]),
+});
+export const a12End = (pro) => [
+  ['sfx', 'sparkle'],
+  ...S(Q12.who, ...A12_TALK.end),
+  ...S(pro || '通りがかりの小学生', A12_TALK.kid),
+  ...S(Q12.who, ...A12_TALK.bury, ...A12_TALK.gift),
+];
+
 // ───────────── A8. ランプールの、消える幻灯会（第140回 A班。設備屋の 系統）─────────────
 //   幻灯機（熱い）・空気の 筒の 口（風が 出ない）・けむり出し（コウモリの 巣。戦い）→ 設備屋が 直す → 夜の 幻灯会
 const Q8 = A.a8;
@@ -817,6 +874,8 @@ export const QV_SCRIPTS = {
   qv_a6_host: a6Host, qv_a6_nami: a6Nami, qv_a6_mugi: a6Mugi, qv_a6_hikari: a6Hikari, qv_a6_fuu: a6Fuu, qv_a6_pair: a6Pair,
   qv_a7_host: a7Host, qv_a7_box1: a7Box1, qv_a7_box2: a7Box2, qv_a7_box3: a7Box3,
   qv_a9_host: a9Host, qv_a9_nami: a9Nami, qv_a9_mugi: a9Mugi, qv_a10_host: a10Host,
+  // 第147回 A役
+  qv_a11_host: a11Host, qv_a12_host: a12Host, ...Object.fromEntries(A11.flatMap((e) => [[e.id, a11Door(e)], [`${e.id}_to`, a11To(e)]])),
   qv_a8_host: a8Host, qv_a8_spot1: a8Spot1, qv_a8_spot2: a8Spot2, qv_a8_spot3: a8Spot3,
   ...qbScripts({ QV_HOOKS, askSteps, acceptSteps, talk: MEET_TALK }),
   qv_board: (x) => qvBoard(x),
@@ -825,5 +884,5 @@ export const QV_SCRIPTS = {
   ...Object.fromEntries(QV_WANTED.map((w) => [`qv_fight_${w.id}`, wantedFight(w)])),
 };
 // パーティーの みんなで 見る（戦いが ある・家族の 出し物・ごほうびを もらう 所 … 品は いっしょに いる みんなに）
-export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
+export const QV_STORY_SCRIPTS = ['qv_a1_host', 'qv_a1_gen', 'qv_a2_host', 'qv_a3_host', 'qv_a4_mc', 'qv_a5_host', 'qv_a6_host', 'qv_a7_host', 'qv_a7_box3', 'qv_a8_host', 'qv_a8_spot3', 'qv_a9_host', 'qv_a10_host', 'qv_a11_host', 'qv_a12_host', ...QV_WANTED.map((w) => `qv_fight_${w.id}`)];
 export const QV_SPOTS = { snow: SNOW.map((s) => s[1]), star: STAR_ITEMS.map((s) => s[1]), pail: PAILS.map((s) => s[1]), kid: KIDS.map((s) => s[1]) };

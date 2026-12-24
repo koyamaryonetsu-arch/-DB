@@ -9,7 +9,7 @@ import { MAPS, isBlocked, effectiveTile, condOk, canStand } from '../public/js/s
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
 import { C14A, C14A_LINE, C14A_GIFTS, C14A_END_OBJ } from '../public/js/shared/maps/c14a-flags.js';
 import {
-  PART4_C14B_OPEN, C14B, C14B_LINE, C14B_NEED, C14B_VERSE, C14B_VERSES, C14B_VERSE_KEYS, C14B_BATTLE, C14B_FAIR_BATTLE, C14B_TABLE, C14B_TRACKS, C14B_GO_OBJ, C14B_END_OBJ,
+  PART4_C14B_OPEN, C14B, C14B_LINE, C14B_NEED, C14B_VERSE, C14B_VERSES, C14B_VERSE_KEYS, C14B_BATTLE, C14B_FAIR_BATTLE, C14B_TABLE, C14B_TRACKS, C14B_GO_OBJ,
 } from '../public/js/shared/maps/c14b-flags.js';
 import { C14B_MAP, C14B_MAP_IDS, C14B_NOW, C14B_MARK, C14B_KEY, C14B_PLAY, C14B_SAY, C14B_CHEST_IDS } from '../public/js/shared/maps/c14b-names.js';
 import { C14B_CHESTS } from '../public/js/shared/maps/c14b.js';
@@ -88,7 +88,7 @@ test('下じき: 名前の 約束・線・閉じて いる 間は 始まらな�
   const last = (fl) => { const c = { flags: flagsOf(...fl) }; for (let i = P.length - 1; i >= 0; i--) if (P[i][0](c)) return P[i][1]; return null; };
   assert.equal(last([...UPTO(C13D_ACT0), ...CH2]), C14B_GO_OBJ);
   for (const f of C14B_LINE) assert.equal(last(UP(f)), objective14b(hasOf(UP(f))), f);
-  assert.equal(last(UP(C14B.act2)), C14B_END_OBJ);
+  assert.equal(last(UP(C14B.act2)), C14B_OBJ.act2); // 第147回: 第3幕が 開くと 第3幕の はじまりの 文
   for (const t of C14B_OBJ_ALL) { assert.ok(targets[t]?.length, `行き先: ${t}`); assert.ok(Object.values(talk[t] || {}).length === 4 && Object.values(talk[t]).every((s) => s.length >= 9), `ひとこと: ${t}`); }
   assert.equal(new Set(SONG_OBJ_ALL).size, 15);
   for (let b = 0; b < 15; b++) { const got = C14B_VERSES.filter((_, i) => b & (1 << i)); assert.equal(last([...UP(C14B.fair), ...got]), songObjective(hasOf(got))); }
@@ -348,7 +348,7 @@ test('通し（ひとり）: 空の 台 → 祭り → 歌 → 空の 荷車 →
   assert.equal(c.quests[C14B_SAY], 3);
   assert.ok(said(bot, VOW_SAY[2].back) && !said(bot, VOW_SAY[0].back) && said(bot, '…あした、だったのに。') && said(bot, '…やっと、取りに来たか。'), '場面 8');
   assert.ok(bot.s.qvAt === C14B_NOW && !bot.s.qvPend, '終わって すぐに 出会いクエストは 始まらない');
-  assert.ok(c.flags[C14B.act2] && !c.flags[C14B_MARK.dusk] && !c.flags[C14B_MARK.back] && c.objective === C14B_END_OBJ);
+  assert.ok(c.flags[C14B.act2] && !c.flags[C14B_MARK.dusk] && !c.flags[C14B_MARK.back] && c.objective === C14B_OBJ.act2);
   assert.equal(bot.s.map, C14B_NOW);
   // そのあと: 大皿・大木・行き来
   const has = bot.world.hasFlagFn(bot.s);

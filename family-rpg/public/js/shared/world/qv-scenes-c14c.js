@@ -5,12 +5,16 @@
 //   ・実り … 足音の 目もり。板は 鳴る・わらは 鳴らない・ぎしぎし板は 大きく 鳴る。止まると しずまる。まん中は、ふくろを 積んで 荷車の かたむきを まっすぐに
 //   ・明かり … 火は 持ち歩けない（持ち上げると 消える）。ランタンを 置くと、となりから 火が とんで くる。先へ 先へ 置き直して、次の 街灯まで。手が 空いて いれば こうもりが うしろの ランタンを 運ぶ
 //   ・風 … 大うちわで あおいだ 方へ、凧が すべる（乗って いる 人も いっしょ）。ときどき 上から ため息。岩の うしろなら 流されない。さいごは 風鈴を 3つ 鳴らす
-import { C14C, C14C_KEYS, C14C_HOSHI } from '../maps/c14c-flags.js';
+import { C14C, C14C_KEYS, C14C_HOSHI, PART4_C14C_OPEN } from '../maps/c14c-flags.js';
+import { QV_MEET_C14C } from '../data/quests-v2-c14c.js';
+import { qvFlag } from '../data/quests-v2.js';
+import { a12End } from '../data/quests-v2-scripts.js';
 import { C14C_MAP, C14C_PART, C14C_KEY_OF_MAP, C14C_TOWN } from '../maps/c14c-names.js';
 import { WATER_POS, FLOW14C, BREAD_ROWS, BREAD_POS, LAMP_ROWS, LAMP_POS, WIND_ROWS, WIND_POS } from '../maps/c14c-rows.js';
 import { PLAY_DONE, C14C_HOOKS } from '../data/story-c14c.js';
 import { c14cBoon } from '../battle-c14c.js';
 import { computeStats } from '../stats.js';
+import { jobLine } from '../data/fq-common.js';
 import { partyOf } from './party.js';
 import { addScenes, pick, arrowTo } from './qv-scenes.js';
 
@@ -71,14 +75,14 @@ const water = {
           w.lv = 0; w.f = Math.max(-1, w.f - W_BACK); w.wait = 900; w.sp = Math.max(0.6, w.sp * 0.9);
           if (stop.t === 'gate') stop.free = true; else stop.hp--;
           k.sfx('splash'); k.pop(stop.x, stop.y, 'ざぶーん！！', 1400);
-          k.say('水が、あふれた！　…でも、流れの力で、\n少し、通りやすくなったぞ', 2800);
+          k.say('水が、あふれた！　…でも、流れの力で\n少し通りやすくなったぞ', 2800);
         }
         continue;
       }
       w.lv = Math.max(0, w.lv - dt / 2000);
       if (w.f >= F.max) {
         w.end = true; k.sfx('splash');
-        if (STAGE_OF[n] === 2 && st.w.filter((q, m) => STAGE_OF[m] === 2 && q.end).length < 2) k.say('片方の水が、広場に着いた！\nもう片方も、つなごう！', 3600);
+        if (STAGE_OF[n] === 2 && st.w.filter((q, m) => STAGE_OF[m] === 2 && q.end).length < 2) k.say('片方の水が、広場に着いた！\nもう片方もつなごう！', 3600);
       }
     }
     for (const i of [0, 1, 2]) if (!has(g, 'water', i) && st.w.every((w, n) => STAGE_OF[n] !== i || w.end)) clear(g, k, 'water', i, at(WATER_POS.st[STAGE_OF.indexOf(i)].end));
@@ -100,7 +104,7 @@ const water = {
       const P = WATER_POS.st[n];
       if (!w.on && pick([at(P.wheel)], s, p, 1.4)) {
         w.on = true; w.wait = 2200; w.f = -1;
-        k.sfx('rumble'); k.say('ギギギ…！　水門が、開いた！\n水より先に、走れ！', 2600);
+        k.sfx('rumble'); k.say('ギギギ…！　水門が開いた！\n水より先に、走れ！', 2600);
         return true;
       }
       if (!w.on) continue;
@@ -147,9 +151,9 @@ const water = {
     const t = both ? '二本の水路をつなぐ' : '水の道をつなぐ', c = both ? `${g.st.w.filter((q, m) => STAGE_OF[m] === 2 && q.end).length}/2` : '';
     if (!w.on) return dist(at(P.wheel), s) > 14 ? {} : { t, n: c, s: `${arrowTo(s, at(P.wheel))}　ハンドルを回すと、水が出る` };
     const o = w.obs.find((q) => shut(q) && q.d > w.f - 0.5);
-    if (!o) return { t, n: c, s: '邪魔な物は、もうない！　そのまま、流れろ！' };
+    if (!o) return { t, n: c, s: '邪魔な物は、もうない！　そのまま流れろ！' };
     const gap = Math.max(0, o.d - w.f);
-    return { t, n: c, g: w.lv > 0 ? w.lv : Math.max(0, 1 - gap / 22), c: w.lv > 0 ? '#ff7a5a' : '#5ab4f0', s: `${arrowTo(s, o)}　${{ stone: '石がある！　3回、おそう', hole: '横穴だ！　2回、ふさごう', gate: '板を上げよう。すぐ、もどるぞ' }[o.t]}` };
+    return { t, n: c, g: w.lv > 0 ? w.lv : Math.max(0, 1 - gap / 22), c: w.lv > 0 ? '#ff7a5a' : '#5ab4f0', s: `${arrowTo(s, o)}　${{ stone: '石がある！　3回おそう', hole: '横穴だ！　2回ふさごう', gate: '板を上げよう。すぐもどるぞ' }[o.t]}` };
   },
 };
 
@@ -201,13 +205,13 @@ const bread = {
     const mine = st.sack.find((q) => q.on === s.id);
     const side = dist(s, SIDE.l) < 1.9 || dist(p, SIDE.l) < 1.5 ? 'l' : dist(s, SIDE.r) < 1.9 || dist(p, SIDE.r) < 1.5 ? 'r' : null;
     if (mine) {
-      if (!side) { k.pop(s.x, s.y, '荷車の、右か左へ', 800); return true; }
+      if (!side) { k.pop(s.x, s.y, '荷車の右か左へ', 800); return true; }
       Object.assign(mine, { on: null, side, seq: ++st.seq });
       k.sfx('step'); k.pop(SIDE[side].x, SIDE[side].y - 0.6, 'どさっ', 700);
       const t = bread.tilt(st);
       if (Math.abs(t) >= 5) { // かたむきすぎ: さいごの 1つが 転がり落ちる
         const last = st.sack.filter((q) => q.side === (t > 0 ? 'r' : 'l')).sort((a, b) => b.seq - a.seq)[0];
-        last.side = null; k.sfx('rumble'); k.pop(CART_MID.x, CART_MID.y, 'ごろごろごろ…', 1300); k.say('かたむきすぎて、転がり落ちた！\n反対にも、積んでみよう', 2600);
+        last.side = null; k.sfx('rumble'); k.pop(CART_MID.x, CART_MID.y, 'ごろごろごろ…', 1300); k.say('かたむきすぎて、転がり落ちた！\n反対にも積んでみよう', 2600);
       }
       return true;
     }
@@ -244,11 +248,11 @@ const bread = {
     const st = g.st, n = bread.hushOf(g, s);
     if (n >= 0) {
       const q = st.n.get(s.id) || 0, H = BREAD_POS.hush[n];
-      return { t: '足音を、たてないで', n: arrowTo(s, at(H.at)), g: q, c: q > 0.65 ? '#ff5a3a' : q > 0.35 ? '#ffc04a' : '#7ad86a', s: n === 1 && bread.mice(g) ? 'ネズミの運動会だ！\n今なら、足音が、まぎれる！' : q > 0.65 ? '止まって！　しーっ…' : n === 1 ? '走らない。鳴る板をよける。\nネズミが、さわぐのを待つ手もある' : '走らない。わらの上で、一休み。\nそった板は、大きく鳴る' };
+      return { t: '足音を、たてないで', n: arrowTo(s, at(H.at)), g: q, c: q > 0.65 ? '#ff5a3a' : q > 0.35 ? '#ffc04a' : '#7ad86a', s: n === 1 && bread.mice(g) ? 'ネズミの運動会だ！\n今なら、足音がまぎれる！' : q > 0.65 ? '止まって！　しーっ…' : n === 1 ? '走らない。鳴る板をよける。\nネズミがさわぐのを待つ手もある' : '走らない。わらの上で、一休み。\nそった板は、大きく鳴る' };
     }
     if (!has(g, 'bread', 1) && has(g, 'bread', 0) && inBox([20, 2, 35, 12], s)) {
       const t = bread.tilt(st), m = st.sack.some((q) => q.on === s.id), left = st.sack.filter((q) => !q.side).length;
-      return { t: '荷車を、まっすぐに', n: left ? `あと${left}袋` : '全部乗った', g: 0.5 + t / 12, c: t ? '#ffb04a' : '#7ad86a', b: [0.46, 0.54], s: m ? '荷車の、右か左で、下ろそう' : left ? '袋を、持ち上げよう。\n大きいほど、重い' : t ? '右と左が、ちがう。\n下ろして、積み直そう' : 'まっすぐだ！' };
+      return { t: '荷車を、まっすぐに', n: left ? `あと${left}袋` : '全部乗った', g: 0.5 + t / 12, c: t ? '#ffb04a' : '#7ad86a', b: [0.46, 0.54], s: m ? '荷車の右か左で、下ろそう' : left ? '袋を持ち上げよう。\n大きいほど、重い' : t ? '右と左が、ちがう。\n下ろして、積み直そう' : 'まっすぐだ！' };
     }
     return {};
   },
@@ -374,7 +378,7 @@ const lamp = {
     const mine = Q.l.some((l) => l.on === s.id), lit = Q.l.filter((l) => l.lit), loose = lit.filter((l) => l.t < L_LIVE), n = `街灯 ${[0, 1, 2].filter((i) => has(g, 'lamp', i)).length}/3`;
     const front = [...lit, { x: S.from.x + 0.5, y: S.from.y + 0.5, d: FAR[Q.i](S.start) }].sort((a, b) => (a.d ?? FAR[Q.i](a)) - (b.d ?? FAR[Q.i](b)))[0];
     const bar = loose.length ? { g: Math.min(...loose.map((l) => l.t)) / L_LIVE, c: '#ffb03a' } : {};
-    return { t: '火を、次の街灯へ', n, ...bar, s: mine ? (dist(front, s) < 4.6 ? 'ここなら、火が届く。Aで置こう' : `火から、遠すぎる。${arrowTo(s, front)}　5歩くらいまで`) : `街灯は ${arrowTo(s, at(S.to))}　ランタンを持って、先に置こう。\n手ぶらでAなら、こうもりが、運んでくれる` };
+    return { t: '火を、次の街灯へ', n, ...bar, s: mine ? (dist(front, s) < 4.6 ? 'ここなら、火が届く。Aで置こう' : `火から遠すぎる。${arrowTo(s, front)}　5歩くらいまで`) : `街灯は ${arrowTo(s, at(S.to))}　ランタンを持って、先に置こう。\n手ぶらでAなら、こうもりが運んでくれる` };
   },
 };
 
@@ -406,7 +410,7 @@ const wind = {
       if (s.busy || !k.run([['ride', [[x, y]], F_SPEED], ['sync'], ['call', async (run) => { if (run.init.map === g.map) run.world.placeSession(run.init, g.map, x, y, run.init.dir, true); }]], s)) k.put(s, x, y, s.dir);
     }
     // 風鈴
-    if (WIND_POS.st[i].bells) WIND_POS.st[i].bells.forEach((b, n2) => { if (!g.st.bell.has(n2) && b.x >= q.x - 1 && b.x <= q.x + 3 && b.y >= q.y - 1 && b.y <= q.y + 3) { g.st.bell.add(n2); k.tone([784, 988, 1175][n2], 1.2); k.pop(b.x + 0.5, b.y, 'ちりーん…', 1500); k.say(g.st.bell.size < 3 ? `風鈴が鳴った！（${g.st.bell.size}/3）` : '三つとも、鳴った！　上のがけへ！', 2600); } });
+    if (WIND_POS.st[i].bells) WIND_POS.st[i].bells.forEach((b, n2) => { if (!g.st.bell.has(n2) && b.x >= q.x - 1 && b.x <= q.x + 3 && b.y >= q.y - 1 && b.y <= q.y + 3) { g.st.bell.add(n2); k.tone([784, 988, 1175][n2], 1.2); k.pop(b.x + 0.5, b.y, 'ちりーん…', 1500); k.say(g.st.bell.size < 3 ? `風鈴が鳴った！（${g.st.bell.size}/3）` : '三つとも鳴った！　上のがけへ！', 2600); } });
     return n;
   },
   tick(g, dt, k) {
@@ -437,7 +441,7 @@ const wind = {
         k.put(s, S.back.x + 0.5, S.back.y + 0.5, 'up');
       }
       if (st.end?.i === i || (k.parts.some((s) => s.y < S.goal + 1 && s.y > S.goal - 3 && s.x > 6 && s.x < 38) && (!S.bells || st.bell.size >= 3))) clear(g, k, 'wind', i, { x: 21, y: S.goal });
-      else if (S.bells && k.parts.some((s) => s.y < S.goal + 1) && !(st.tell > g.t)) { st.tell = g.t + 6000; k.say(`風鈴が、まだ、ねむっている（${st.bell.size}/3）\n凧で、そばを通ってみよう`, 3200); }
+      else if (S.bells && k.parts.some((s) => s.y < S.goal + 1) && !(st.tell > g.t)) { st.tell = g.t + 6000; k.say(`風鈴が、まだねむっている（${st.bell.size}/3）\n凧で、そばを通ってみよう`, 3200); }
     });
   },
   use(g, s, p, k) {
@@ -472,11 +476,53 @@ const wind = {
     const near = g.st.k[i].slice().sort((a, b) => dist({ x: a.x + 1.5, y: a.y + 1.5 }, s) - dist({ x: b.x + 1.5, y: b.y + 1.5 }, s))[0];
     const bell = S.bells && g.st.bell.size < 3 ? S.bells.filter((_, n) => !g.st.bell.has(n)).sort((a, b) => dist(a, s) - dist(b, s))[0] : null;
     const bar = S.sigh ? { g: 1 - g.st.t[i] / S.sigh, c: g.st.t[i] < F_WARN ? '#ff7a5a' : '#9ad0f8' } : {};
-    return { t: '凧で、谷を渡る', n: S.bells ? `風鈴 ${g.st.bell.size}/3` : '', ...bar, s: on ? `${bell ? `風鈴は ${arrowTo(s, at(bell))}　` : ''}向いた方へAで、うちわ！\n凧が、そっちへすべる` : `${arrowTo(s, { x: near.x + 1.5, y: near.y + 1.5 })}　凧に、乗ってみよう` };
+    return { t: '凧で、谷を渡る', n: S.bells ? `風鈴 ${g.st.bell.size}/3` : '', ...bar, s: on ? `${bell ? `風鈴は ${arrowTo(s, at(bell))}　` : ''}向いた方へAで、うちわ！\n凧が、そっちへすべる` : `${arrowTo(s, { x: near.x + 1.5, y: near.y + 1.5 })}　凧に乗ってみよう` };
   },
 };
 
+// ═════════════ より道 a12 ころころ、どんぐり大行進（小学生の 出番）═════════════
+//   坂の 上（北）から どんぐりが 転がって くる。走って さわると 受け止める。いがぐりに さわると 3つ 落とす。大どんぐりは はやくて 3つぶん
+//   小学生の 系統の 人は 手が 広く、いがぐりを 平気で つかむ。下まで 転がった 物は また 上から 来る（負けは ない）
+export const A12 = { x0: 15.5, x1: 22.5, y0: 21.4, y1: 30.4, need: 18, more: 5 };
+const a12 = {
+  map: QV_MEET_C14C[1].map,
+  want: (c, os) => !!c.flags?.[qvFlag.on('a12')] || os.qvAgain === 'a12',
+  init(g) { g.st = { ph: 'idle', l: [], n: 0, got: 0, next: 0 }; },
+  cmd(g, c, run, k) {
+    if (c !== 'start' || g.st.ph === 'go') return;
+    g.st = { ph: 'go', l: [], n: 0, got: 0, next: 1200, need: A12.need + A12.more * (Math.max(1, g.people.length) - 1), dizzy: new Map(), pro: k.line('schoolkid')?.name };
+    k.sfx('horn'); k.say('坂の上から、来るよー！', 2000);
+  },
+  tick(g, dt, k) {
+    const st = g.st;
+    if (st.ph !== 'go') return;
+    st.next -= dt;
+    if (st.next <= 0 && st.l.length < 12) {
+      const r = k.rng.next(), t = r < 0.22 ? 'iga' : r < 0.32 ? 'big' : 'don';
+      st.next = 850 / Math.sqrt(Math.max(1, g.people.length));
+      st.l.push({ n: ++st.n, t, x: A12.x0 + k.rng.next() * (A12.x1 - A12.x0), y: A12.y0, v: t === 'big' ? 3.6 : 1.9 + k.rng.next() * 1.1, w: k.rng.next() * 6 });
+    }
+    const kid = (s) => jobLine(['schoolkid']).has(s.char.job);
+    st.l = st.l.filter((o) => {
+      o.y += o.v * dt / 1000;
+      if (o.t === 'big') o.x = Math.max(A12.x0, Math.min(A12.x1, o.x + Math.sin(g.t / 260 + o.w) * 3.4 * dt / 1000));
+      const s = k.parts.find((q) => !(st.dizzy.get(q.id) > g.t) && Math.hypot(q.x - o.x, q.y - o.y) < (kid(q) ? 1.05 : 0.8));
+      if (s) {
+        if (o.t === 'iga' && !kid(s)) { st.got = Math.max(0, st.got - 3); st.dizzy.set(s.id, g.t + 1100); k.sfx('miss'); k.pop(s.x, s.y, 'いてててっ！', 1000); return false; }
+        const v = o.t === 'big' ? 3 : 1;
+        st.got += v; k.tone([523, 587, 659, 784, 880][st.got % 5], 0.2); k.pop(s.x, s.y, o.t === 'iga' ? '平気、平気！' : o.t === 'big' ? '大どんぐり！' : `${st.got}`, 700);
+        return false;
+      }
+      return o.y < A12.y1;
+    });
+    if (st.got >= st.need) { st.ph = 'end'; st.l = []; k.finish(a12End(st.pro)); }
+  },
+  objs: (g) => g.st.l.map((o) => ({ id: `d${o.n}`, s: { don: 'c14cx_don', big: 'c14cx_bigdon', iga: 'c14cx_iga' }[o.t], x: o.x, y: o.y, z: 0.05 + Math.abs(Math.sin(o.y * 2.6 + o.w)) * 0.35 })),
+  hud(g) { const st = g.st; return st.ph !== 'go' ? {} : { t: 'どんぐり大行進', n: `${Math.min(st.got, st.need)}/${st.need}`, g: Math.min(1, st.got / st.need), c: '#d8a04a', s: 'どんぐりに、体でさわろう！\n緑のいがぐりは、よけよう' }; },
+};
+
 addScenes(Object.fromEntries(Object.entries({ water, bread, lamp, wind }).map(([k, d]) => [`c14c_${k}`, d])));
+if (PART4_C14C_OPEN) addScenes({ a12 });
 export const PLAYS14C = { water, bread, lamp, wind };
 
 // ───── どこで だれが 何を して いるか（四つの 国の 道・町に いる 人へ。world.js の snap → client/c14c-view.js）─────

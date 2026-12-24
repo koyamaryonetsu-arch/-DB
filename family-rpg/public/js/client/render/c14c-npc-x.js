@@ -111,12 +111,13 @@ function kite(n) {
   for (const [x, y] of [[1, 1], [44, 1], [1, 44], [44, 44]]) { p.rect(x, y, 3, 3, '#f0c048'); p.set(x, y, '#fff0a8'); }
   return { p, oc: null };
 }
-// ───── C班の 絵が 来るまでの かり ─────
-const LC = ['#8ad0ff', '#ffc870', '#ffe88a', '#9af0d0'];
-function smallLight(i, f) { const p = new Painter(16, 16), c = LC[i - 1] || '#ffffff', k = f % 2; p.ellipse(8, 8, 5.4 + k * 0.6, 5.4 + k * 0.6, c); p.ellipse(8, 8, 3.4, 3.4, '#ffffff'); for (const [x, y] of [[8, 0], [8, 15], [0, 8], [15, 8]]) p.set(x, y, c); return { p, oc: null }; }
+// どんぐり・大どんぐり・いがぐり（より道 a12）
+function acorn(big) { const p = big ? new Painter(18, 20) : new Painter(12, 13), k = big ? 1.5 : 1; p.ellipse(6 * k, 7.6 * k, 3.8 * k, 4.4 * k, '#a8682c'); p.ellipse(5 * k, 6.8 * k, 1.5 * k, 2.4 * k, '#e0a45c'); p.ellipse(6 * k, 3.8 * k, 4.6 * k, 2.4 * k, big ? '#d8a020' : '#6a4a26'); p.hline(Math.round(2.4 * k), Math.round(9 * k), Math.round(3 * k), big ? '#ffe070' : '#94703c'); p.rect(Math.round(5.6 * k), 0, big ? 2 : 1, Math.round(2 * k), '#5a3c1c'); return { p, oc: '#2e1a0a' }; }
+function iga() { const p = new Painter(16, 16); for (let i = 0; i < 16; i++) { const t = i * Math.PI / 8; line(p, 8 + Math.cos(t) * 4, 8 + Math.sin(t) * 4, 8 + Math.cos(t) * 7.4, 8 + Math.sin(t) * 7.4, i % 2 ? '#8ac04a' : '#b8e070', 1); } p.ellipse(8, 8, 4.8, 4.6, '#6a9a34'); p.ellipse(6.8, 6.8, 2, 1.8, '#a8d860'); return { p, oc: '#24380e' }; }
+// 湯気（しろい 小さな ふくらみ。台本の actor の live: 'steam' で のぼる）
+function steam() { const p = new Painter(12, 14); for (const [x, y, r] of [[6, 10, 2.2], [4.4, 6.4, 1.9], [7, 3, 1.4]]) { p.ellipse(x, y, r, r, '#c8d0dc'); p.ellipse(x - 0.4, y - 0.4, r * 0.6, r * 0.6, '#ffffff'); } return { p, oc: null }; }
 
 export function paintC14cxSpecial(kind, dir, f) {
-  if (/^c14c_light_[1-4]$/.test(kind)) return smallLight(Number(kind.slice(-1)), f);
   if (!kind.startsWith('c14cx_')) return null;
   const k = kind.slice(6);
   if (k.startsWith('stone')) return stone(Number(k[5]));
@@ -139,8 +140,12 @@ export function paintC14cxSpecial(kind, dir, f) {
     case 'spark': return spark(f);
     case 'bat': return bat(f);
     case 'hand': return hand(f);
+    case 'steam': return steam();
+    case 'don': return acorn(false);
+    case 'bigdon': return acorn(true);
+    case 'iga': return iga();
     default: return null;
   }
 }
 export const C14CX_SPECIALS = [...['wheel', 'grate', 'stone1', 'stone2', 'stone3', 'hole', 'hole_jet', 'plug', 'board', 'board_on', 'tub', 'f_water', 'f_deep', 'f_wave', 'sack1', 'sack2', 'sack3', 'cart_l2', 'cart_l1', 'cart_0', 'cart_r1', 'cart_r2',
-  'lan_on', 'lan_low', 'lan_off', 'spark', 'bat', 'hand', 'f_kite1', 'f_kite2'].map((k) => `c14cx_${k}`), 'c14c_light_1', 'c14c_light_2', 'c14c_light_3', 'c14c_light_4'];
+  'lan_on', 'lan_low', 'lan_off', 'spark', 'bat', 'hand', 'f_kite1', 'f_kite2', 'steam', 'don', 'bigdon', 'iga'].map((k) => `c14cx_${k}`)];

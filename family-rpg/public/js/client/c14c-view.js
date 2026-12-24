@@ -35,7 +35,7 @@ const CSS = `
 .c14c-board { position: absolute; right: 8px; bottom: calc(env(safe-area-inset-bottom, 0px) + 0.6em); z-index: 4; pointer-events: none; padding: 0.25em 0.6em; font-size: 0.78em; line-height: 1.5; }
 .c14c-board b { color: var(--gold, #ffd86a); margin-right: 0.4em; }
 .c14c-board .ok { opacity: 0.65; }
-@media (max-width: 640px) { .c14c-board { right: auto; left: 8px; bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 11.5em); font-size: 0.7em; } }
+@media (max-width: 640px) { .c14c-board { right: auto; left: 8px; bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 16em); font-size: 0.7em; } }
 body.talking .c14c-board { opacity: 0; }
 `;
 export function noteC14c(f, b) {

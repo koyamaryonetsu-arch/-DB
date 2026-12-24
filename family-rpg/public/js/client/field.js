@@ -910,7 +910,7 @@ export class Field {
   // ───────────── えんしゅつの ひとたち ─────────────
   //   lift … 地面からの 高さ（マス）・scale … 大きさ・shadow: false … かげなし（第135回 F3: 凧・とぶ ページ・地面の 糸 など）
   spawnActor(id, o) {
-    this.actors.set(id, { id, sprite: o.sprite, x: o.x, y: o.y, dir: o.dir || 'down', path: [], moving: false, lift: o.lift || 0, scale: o.scale || 1, shadow: o.shadow !== false });
+    this.actors.set(id, { id, sprite: o.sprite, x: o.x, y: o.y, dir: o.dir || 'down', path: [], moving: false, lift: o.lift || 0, scale: o.scale || 1, shadow: o.shadow !== false, live: o.live || null });
   }
   removeActor(id) { this.actors.delete(id); }
   faceActor(id, dir) {
@@ -950,6 +950,13 @@ export class Field {
       this.riding = null;
       r.resolve?.();
     }
+  }
+  // 台本の 人・物の 小さな 動き（actor の live。だまって いる 間も 止まって 見えない ように。第147回 A役）
+  //   light … ふわふわ ゆれる 光・breath … ゆっくり 息を する・steam … のぼって いく 湯気
+  liveLift(a) {
+    if (!a.live) return a.lift || 0;
+    const t = this.time / 1000 + a.id.length * 1.7 + a.id.charCodeAt(a.id.length - 1) * 0.37;
+    return (a.lift || 0) + (a.live === 'light' ? Math.sin(t * 2.3) * 0.11 : a.live === 'steam' ? (t * 0.55 % 1) * 0.6 : Math.max(0, Math.sin(t * 1.9)) * 0.05);
   }
   updateActors(dt) {
     for (const a of this.actors.values()) {
@@ -1287,7 +1294,7 @@ export class Field {
     // 馬車（render/wagon.js）
     if (!this.stageView) for (const w of wagonDraws(this)) objs.push({ y: w.y, draw: () => this.drawAt(w.canvas, w.x, w.y, camX, camY) });
     for (const a of this.actors.values()) {
-      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.actorFrame(a)), a.x, a.y - (a.lift || 0), camX, camY, a.shadow !== false && !a.lift) });
+      objs.push({ y: a.y, draw: () => this.game.sky?.drawActor2D(this, a, camX, camY) || this.drawAt(npcSprite(a.sprite, a.dir, this.actorFrame(a)), a.x, a.y - this.liveLift(a), camX, camY, a.shadow !== false && !a.lift) });
     }
     drawQs2D(this, objs, camX, camY);
     const hideMe = this.hideMe || this.offStage(this.me.x, this.me.y, this.game.sid);
@@ -1667,7 +1674,7 @@ export class Field {
     });
     if (!this.stageView) for (const w of wagonDraws(this)) out.push({ key: w.key, canvas: w.canvas, x: w.x, y: w.y, shadowScale: w.side ? 1.65 : 1.1 });
     for (const a of this.actors.values()) {
-      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.actorFrame(a)), x: a.x, y: a.y, ...(a.lift ? { lift: a.lift } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
+      out.push(this.game.sky?.actor3d(a, this) || { key: 'a:' + a.id, canvas: npcSprite(a.sprite, a.dir, this.actorFrame(a)), x: a.x, y: a.y, ...(a.lift || a.live ? { lift: this.liveLift(a) } : {}), ...(a.scale > 1 ? { scale: a.scale } : {}), ...(a.shadow === false ? { shadow: false } : {}) });
     }
     addQs3D(this, out);
     this.game.sky?.extra3d(this, out);
