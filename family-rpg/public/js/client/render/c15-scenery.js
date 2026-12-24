@@ -127,12 +127,21 @@ export function layGrass(f) {
 const LAY_LOW = 0.3, LAY_LEAN = 0.95; // たおれた 時の せの 高さ・よこへの のび
 // 1かぶの かたむき（せの 高さ 1 に たいする よこ）と 高さの ばい。shader（下）と おなじ 式
 const REACH = 1.45;
+// 自分の 手前（南 3.6マスまで）の せの 高い 草は、自分の 頭と かたが いつも 見える 高さまで 下げる（SHOW … 見せる 分。マス。folk[0] ＝ 自分）
+const SHOW = 0.95, FRONT = 3.7;
+function frontLow(e, me) {
+  const ax = Math.abs(e.x - me.x), dy = e.y - me.y;
+  if (ax >= 1.5 || dy <= -0.15 || dy >= FRONT) return 1;
+  const k = Math.max(0, Math.min(1, (1.5 - ax) / 0.6)), h = (e.P.y * e.s) / TS;
+  return 1 + (Math.min(1, (Math.max(0, dy) + SHOW) / h) - 1) * k * k * (3 - 2 * k);
+}
 export function bend(e, folk, now) {
   const w = e.P.sway || 0;
   if (!w) return [0, 1];
   let lean = Math.sin(now * 0.0014 + e.x * 0.7 + e.y * 0.5) * 0.07 * w + Math.sin(now * 0.0031 + e.x * 1.9) * 0.022 * w, low = 1;
   if (w >= 0.95) for (const p of folk) { const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy); if (d >= REACH) continue; const k = 1 - d / REACH, q = k * k * (3 - 2 * k) * 1.1; lean += (dx < 0 ? -1 : 1) * q * 0.85; low = Math.min(low, 1 - q * (dy > -0.15 ? 0.62 : 0.3)); }
-  low = Math.max(0.34, low);
+  if (w >= 0.95 && folk.length) low = Math.min(low, frontLow(e, folk[0]));
+  low = Math.max(0.2, low);
   if (e.flat) { lean += (e.lay * LAY_LEAN - lean) * e.flat; low += (LAY_LOW - low) * e.flat; }
   return [lean, low];
 }
@@ -206,7 +215,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
   for (const B of S.blocks) {
     const X = B.x * TS - camX, Y = (B.y + 3.72) * TS - camY;
     B.on = false;
-    if (B.lie || X > vw + 24 || X < -88 || Y < 0 || Y > vh + 130 || all.some((p) => p.x > B.x - 1.8 && p.x < B.x + 5.8 && p.y > B.y - 1.4 && p.y < B.y + 5.8)) continue;
+    if (B.lie || X > vw + 24 || X < -88 || Y < 0 || Y > vh + 130 || all.some((p) => p.x > B.x - 1.8 && p.x < B.x + 5.8 && p.y > B.y - 1.4 && p.y < B.y + 5.8) || (f.me.x > B.x - 1.6 && f.me.x < B.x + 5.6 && f.me.y > B.y - 3.8 && f.me.y < B.y)) continue;
     seen[1] = Math.max(seen[1], ++nb + 4);
     const c = blockCanvas(A, B);
     if (!c) continue;
@@ -218,7 +227,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
     const X = b.x * TS - camX, Y = (b.y + 0.72) * TS - camY;
     if (X > vw + 24 || X < -88 || b.B?.on) continue;
     seen[0] = Math.max(seen[0], ++nh + 4);
-    const c = b.lie || folk.some((p) => p.x > b.x - 2 && p.x < b.x + 6 && Math.abs(p.y - b.y - 0.72) < 2) ? null : hayCanvas(A, b);
+    const c = b.lie || folk.some((p) => p.x > b.x - 2 && p.x < b.x + 6 && Math.abs(p.y - b.y - 0.72) < 2) || (f.me.x > b.x - 1.6 && f.me.x < b.x + 5.6 && f.me.y < b.y && f.me.y > b.y + 0.72 - FRONT) ? null : hayCanvas(A, b);
     if (!c) { for (const e of b.items) one(e); continue; }
     const lean = Math.sin(now * 0.0014 + b.x * 0.7 + b.y * 0.5) * 0.06 + Math.sin(now * 0.0031 + b.x * 1.9) * 0.02;
     objs.push({ y: b.y + 0.72, draw: () => swayDraw(ctx, c, X, Y, hayTop(b), lean) });
@@ -338,7 +347,8 @@ const VERT = `
   if (w15 > 0.0) {
     lean15 = sin(uNow * 1.4 + b15.x * 0.7 + b15.z * 0.5) * 0.07 * w15 + sin(uNow * 3.1 + b15.x * 1.9) * 0.022 * w15;
     if (w15 >= 0.95) for (int i = 0; i < 8; i++) { if (uFolk[i].z < 0.5) continue; float dx = b15.x - uFolk[i].x, dz = b15.z - uFolk[i].y, d = length(vec2(dx, dz)); if (d >= ${REACH.toFixed(2)}) continue; float q = smoothstep(${REACH.toFixed(2)}, 0.0, d) * 1.1; lean15 += (dx < 0.0 ? -1.0 : 1.0) * q * 0.85; low15 = min(low15, 1.0 - q * (dz > -0.15 ? 0.62 : 0.3)); }
-    low15 = max(0.34, low15);
+    if (w15 >= 0.95 && up15 > 0.0) { float ax = abs(b15.x - uFolk[0].x), dz = b15.z - uFolk[0].y; if (uFolk[0].z > 0.5 && ax < 1.5 && dz > -0.15 && dz < ${FRONT.toFixed(2)}) low15 = min(low15, mix(1.0, min(1.0, (max(0.0, dz) * 0.82 + ${SHOW.toFixed(2)}) / up15), 1.0 - smoothstep(0.9, 1.5, ax))); }
+    low15 = max(0.2, low15);
     lean15 = mix(lean15, aLay.y * ${(LAY_LEAN / LAY_LOW).toFixed(2)}, aLay.x); low15 = mix(low15, ${LAY_LOW.toFixed(2)}, aLay.x);
   }
   up15 *= low15;
@@ -376,9 +386,10 @@ export class Scene3D {
     L.forEach((e, i) => {
       const { P } = e, [ax, ay, w, h] = A.at[e.k], z = e.s / TS, a = ANIM[e.k], du = a ? (A.at[e.k.replace(/0$/, 1)][0] - ax) / A.w : 0, l = e.flip ? w - P.x : P.x, by = LOW.has(e.k) ? e.y - 0.9 : e.y, lift = LOW.has(e.k) ? 0.9 * 0.82 : 0;
       [[-l, P.y, 0, 0], [-l, P.y - h, 0, 1], [w - l, P.y - h, 1, 1], [w - l, P.y, 1, 0]].forEach(([sx, up, u, v], k) => { const o = i * 16 + k * 4; base.set([e.x, by, up * z - lift, P.sway || 0], o); side.set([sx * z, du, a ? a[0] : 1, a ? a[1] : 1], o); const U = e.flip ? 1 - u : u; uv.set([(ax + 0.2 + U * (w - 0.4)) / A.w, 1 - (ay + 0.2 + v * (h - 0.4)) / A.h], i * 8 + k * 2); });
-      idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
       if (P.h > 60 && !e.hay && !e.outer) tall.push([e.x, e.y, (P.w / 2.4) * z, P.h * z]);
     });
+    // 手前（南）の 草から かく: 後ろに かくれる 所を ぬらずに すむ（草は 何まいも 重なる。奥からだと、同じ 点を 何回も ぬって 重い）
+    for (const i of L.map((_, i) => i).sort((a, b) => L[b].y - L[a].y)) idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aBase', new THREE.Float32BufferAttribute(base, 4)); g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 4)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     this.lay = new THREE.Float32BufferAttribute(new Float32Array(n * 8), 2); g.setAttribute('aLay', this.lay);

@@ -79,7 +79,10 @@ export class ScriptPlayer {
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
           if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand') choice = r;
         }
-        if (!msg.spectator) this.game.net.send({ t: 'ack', runId: msg.runId, choice });
+        if (!msg.spectator) {
+          this.game.ackRun = msg.runId; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
+          this.game.net.send({ t: 'ack', runId: msg.runId, choice });
+        }
       }
     } finally {
       if (gen === this.gen) {

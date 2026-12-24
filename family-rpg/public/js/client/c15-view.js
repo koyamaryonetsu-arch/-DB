@@ -72,6 +72,8 @@ export function buddies(f) {
     const b = run || !M.has(key) ? step(f, key, o, moving, dt, stage) : M.get(key);
     if (!f.isOnWater(b.x, b.y)) out.push({ key, b, stage });
   };
+  // 場面の 人（actor）として 相棒が 出て いる 間は、歩く 相棒は 出さない（2ひきに 見える）
+  if ([...(f.actors?.values() || [])].some((a) => a.sprite?.startsWith('c15_buddy'))) return out;
   const hide = f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;
   if (!hide && !f.myVehicle()) add('me', f.me, f.c15Mine, !!f.me.moving);
   if (!f.stageView && !f.hideGuests) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o)) add(`p:${o.sid}`, o, o.bd, !!o.moving);

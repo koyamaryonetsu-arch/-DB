@@ -2248,6 +2248,7 @@ body.big-choice #ui .dialog { visibility: hidden; }
 /* 第150回: 名前をつける（第5部。client/ui/name-land.js）: うしろの けしきは そのまま・まん中に 木の 立て札・下に 小さな まど */
 .land-ui { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 9vh 10px calc(20px + env(safe-area-inset-bottom)); }
 .land-ui > * { pointer-events: auto; }
+body:has(.land-panel) .hud-obj, body:has(.land-panel) .hud-chat { visibility: hidden; } /* 名前の 窓の うしろに、目標の 札が 重ならない ように */
 .land-ui.shown { justify-content: center; padding-bottom: 20vh; pointer-events: auto; cursor: pointer; }
 .land-ui.wait { justify-content: flex-start; padding-top: 16vh; }
 .land-wait { padding: 0.5em 1em; font-size: var(--fs-small); }

@@ -18,7 +18,7 @@ import { BEACH_POS15A, GRASS_POS15A, CAVE_POS15A, SEA_POS15A, HERD15A, GRASS_ROW
 import { STORY_STEPS } from '../public/js/shared/data/story.js';
 import { ch15Tables, CH15_PROGRESS, C15_CHAPTER } from '../public/js/shared/data/story-c15.js';
 import { C15A_OBJ, C15A_OBJ_ALL, C15A_TITLE, objective15a, workObjective, WORK_OBJ_ALL, c15aScripts, c15aTitleSteps, CH15A_STORY_SCRIPTS } from '../public/js/shared/data/story-c15a.js';
-import { KNOWN_OBJECTIVES, objectiveFromFlags } from '../public/js/shared/data/progress.js';
+import { KNOWN_OBJECTIVES, objectiveFromFlags, repairObjective } from '../public/js/shared/data/progress.js';
 import { ruraPlaceIds } from '../public/js/shared/data/rura-places.js';
 import { storyPlace, chapterLabel, partOfChapter } from '../public/js/shared/world/shiori.js';
 import { buddyAt } from '../public/js/shared/world/c15a-steps.js';
@@ -97,6 +97,8 @@ test('目標: 線の どこでも 台本と 表の 文が 同じ・行き先と 
     assert.ok(Object.values(talk[t]).length === 4 && Object.values(talk[t]).every((s) => s.length >= 5), `ひとこと: ${t}`);
   }
   assert.equal(objectiveFromFlags({ flags: flagsOf(...BASE) }) === C15A_GO_OBJ, PART5_C15A_OPEN, '閉じて いる 間は 前の 文');
+  const old = { flags: flagsOf(...BASE), objective: '好きな所へ、行こう' }; // 幕が 開く 前に 第4部を おえた 人
+  assert.equal(repairObjective(old) && old.objective === C15A_GO_OBJ, PART5_C15A_OPEN, '開いたら、入った 時に 第5部の 始まりへ');
 });
 
 test('字の 決まり・絵・宝箱・音', () => {
@@ -149,6 +151,9 @@ test('地図: どこも 歩いて 行ける（宝箱・人・発見帳・しら�
   const shut = reach(M3, [V[2].arrive], hasOf([...BASE, ...UP15(C15A.mid)]));
   assert.ok(nextTo(shut, M3, V[2].drum) && !seenAt(shut, M3, V[2].stand));
   const c3 = reach(M3, [V[2].arrive], all); chest(c3, M3); assert.ok(seenAt(c3, M3, V[2].stand));
+  // てっぺんの 階の 休める 所（真珠と 手前の 湯だまり）は、ふたが 開く 前から さわれて、目じるしが ある
+  const rest = M3.actions.filter((q) => q.script === 'c15a_rest3');
+  assert.ok(rest.length === 6 && M3.npcs.filter((n) => n.sprite === 'c15ax_yu' && n.deco).length === 3 && rest.some((q) => seenAt(shut, M3, q)));
   // 出入り口の 行き先に 立てる
   for (const id of C15A_MAP_IDS) for (const w of MAPS[id].warps) { const m = MAPS[w.to.map]; assert.ok(!isBlocked(m, Math.floor(w.to.x), Math.floor(w.to.y), all), `${id} → ${w.to.map}`); }
   // 野営地が 育つ（テント → 大きな テント → 小屋）

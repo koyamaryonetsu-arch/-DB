@@ -236,6 +236,11 @@ function buildCave(n) {
   for (const d of P.down) warp(m, d, C15A_CAVE_MAPS[n - 2], CAVE_POS15A[n - 2].back, n === 2 ? 'down' : 'right');
   for (const [i, o] of (P.out || []).entries()) warp(m, o, C15A_MAP.beach, { x: BEACH_POS15A.caveBack.x + i, y: BEACH_POS15A.caveBack.y }, 'down');
   for (const q of cells(rows, 'o')) act(m, q.x, q.y, n === 3 ? 'c15a_rest3' : 'c15a_x_pearl');
+  // てっぺんの 階の 真珠は 休める。1・2階の 物と 見分けられる ように、手前に 湯気の 立つ 湯だまり（ここを 調べても 休める）
+  if (n === 3) for (const [i, q] of cells(rows, 'o').entries()) {
+    act(m, q.x, q.y + 1, 'c15a_rest3');
+    m.npcs.push({ ...npc(`c15a_yu${i}`, '温かい水', [q.x, q.y + 1], 'c15ax_yu', 'c15a_rest3', { solid: false }), deco: true });
+  }
   if (n === 2) {
     act(m, P.ash.x, P.ash.y, 'c15a_ash');
     act(m, P.drum.x, P.drum.y, 'c15a_drum');

@@ -556,6 +556,7 @@ export class Game {
         }
         // 見て いる 場面は、リーダーが 次へ 進めるまで 続いて いる（scriptEnd まで。watchStuck が「止まった」と まちがえない ように。第135回 F6）
         this.watchRun = m.spectator ? m.runId : null;
+        this.ackRun = null; // 送った 返事への 答えが 来た（ui/script.js の ack）
         this.script.enqueue(m);
         break;
       case 'scriptEnd':
@@ -564,6 +565,7 @@ export class Game {
         // とちゅうで 切れた 台本: 出したままの 役者・かくしたままの 人を のこさない（第135回 F6）
         if (m.cut) this.clearScene();
         this.scriptEnded = true;
+        this.ackRun = null;
         if (!this.script.running) this.endScript();
         break;
       case 'svcRes':
@@ -668,6 +670,10 @@ export class Game {
     // 時計で はかる（画面の コマが おそい 端末でも おなじ 3びょう）
     const now = performance.now();
     const w = this.stuckT || (this.stuckT = {});
+    // 画面が 止まって いた 間（スマホを 閉じて いた・大きな 絵を かいて いた）は、待った 時間に 数えない（1コマで 長くて 1.5びょう）
+    const gap = now - (this.stuckAt || now) - 1500;
+    this.stuckAt = now;
+    if (gap > 0) for (const k of Object.keys(w)) if (w[k]) w[k] += gap;
     const ui = document.getElementById('ui');
     // 見えている まど（会話・メニュー・お店・えらぶ ところ など）
     const shown = [...ui.children].some((x) => !x.hidden && x.id !== 'rescue' && x.getClientRects().length > 0);
@@ -678,7 +684,16 @@ export class Game {
     //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
     const waiting = !!this.watchRun && this.busy && !this.script.running;
-    if (since('busy', this.busy && !waiting && !this.script.running && !this.battleClosing) > 3000) {
+    // 自分が 進めて いて、読み終わった 返事を 送った あと（サーバーから 次の ところが まだ 来て いない）も おなじ。
+    //   外の 回線が 遅い・画面が 重い 時、前は 3びょうで 場面を おわりに して いた（第5部の 丘の 名前の あとの stuck:busy）。
+    //   ずっと 来ない 時は 8びょうで、サーバーに 今の ようすを 聞く（台本が もう なければ 動ける・まだ あれば そこから）
+    const asked = !!this.ackRun && this.busy && !this.script.running;
+    if (since('asked', asked && !this.battleClosing && this.net.status === 'ok') > 8000) {
+      w.asked = 0;
+      this.ackRun = null;
+      reportError(this, new Error('no answer to script'), 'stuck:answer');
+      this.net.send({ t: 'resync' });
+    } else if (since('busy', this.busy && !waiting && !asked && !this.script.running && !this.battleClosing) > 3000) {
       w.busy = 0;
       reportError(this, new Error('busy without script'), 'stuck:busy');
       this.endScript();
@@ -710,7 +725,7 @@ export class Game {
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
     const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
-    this.waitNote(since('note', waiting && !shown && !this.battleClosing) > 2000);
+    this.waitNote(since('note', (waiting || asked) && !shown && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
     const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     // 動ける・文が また 出た（場面が 進んだ）なら 止まって いない。大事な 場面の 絵の 上に のこさない
@@ -800,10 +815,10 @@ export class Game {
   }
 
   // 見て いる 人が リーダーを 待って いる 間の 小さな 知らせ（トーストと 同じ 所・同じ 形。待ち おわったら すぐ 消える。第135回 F6）
-  waitNote(on) {
+  waitNote(on, text = 'リーダーが読み終わるのを\n待っています') {
     if (on === !!this.waitEl) return;
     this.waitEl?.remove();
-    this.waitEl = on ? el('div', { class: 'win t wait-note', text: 'リーダーが読み終わるのを\n待っています' }) : null;
+    this.waitEl = on ? el('div', { class: 'win t wait-note', text }) : null;
     if (on) document.getElementById('toast')?.append(this.waitEl);
   }
 
@@ -876,6 +891,7 @@ export class Game {
     this.busy = false;
     this.scriptEnded = false;
     this.watchRun = null;
+    this.ackRun = null;
     this.waitNote(false);
   }
 

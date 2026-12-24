@@ -30,6 +30,15 @@ const FISH = {
 };
 function wood() { const p = new Painter(18, 12); p.rect(2, 6, 14, 4, '#a88860'); p.hline(2, 15, 6, '#d8bc92'); p.hline(3, 15, 9, '#7a5c3a'); p.ellipse(2.5, 7.6, 1.6, 2, '#e0c8a0'); p.set(2, 8, '#a88860'); p.rect(9, 3, 2, 3, '#a88860'); p.set(9, 3, '#d8bc92'); return { p, oc: '#3a2a1c' }; }
 function smoke(f) { const p = new Painter(20, 44); for (let i = 0; i < 9; i++) { const y = 40 - ((i * 5 + (f % 2) * 2.5) % 42), t = (40 - y) / 42; p.ellipse(10 + Math.sin(y / 6) * (1 + t * 3), y, 2 + t * 3, 2 + t * 2, `rgba(236,240,246,${(0.75 - t * 0.55).toFixed(2)})`); } return { p, oc: null }; }
+// 真珠の 下の 温かい 水（てっぺんの 階。休める 所の 目じるし。湯気が のぼる）
+function yu(f) {
+  const p = new Painter(46, 36), a = f % 2;
+  p.ellipse(23, 29, 18, 5.6, '#b48ca0'); p.ellipse(23, 28.8, 16.6, 4.7, '#3fa8b8'); p.ellipse(23, 28.3, 14.2, 3.5, '#7fdcdc');
+  p.hline(a ? 13 : 15, a ? 19 : 21, 27, '#eafffa'); p.hline(a ? 26 : 25, a ? 33 : 31, 30, '#d2fbf6'); p.hline(20, 25, a ? 31 : 32, '#eafffa');
+  // 湯気は 両わき（まん中は 真珠）
+  for (const [x0, d, k] of [[6, -1, 0], [40, 1, 5]]) for (let i = 0; i < 9; i++) { const t = i / 8, y = 25 - t * 22; p.ellipse(x0 + d * t * 1.5 + Math.sin(i * 0.9 + k + a * 1.6) * 1.7, y, 1.5 + t * 1.1, 1.8, `rgba(255,255,255,${(0.95 - t * 0.6).toFixed(2)})`); }
+  return { p, oc: null };
+}
 // 四角い 足跡（だれの 物かは だれも 言わない）
 function iron() { const p = new Painter(18, 24); p.rect(2, 2, 14, 12, '#9a8a8e'); p.rect(3, 3, 12, 10, '#6e6066'); p.rect(4, 16, 10, 6, '#9a8a8e'); p.rect(5, 17, 8, 4, '#6e6066'); for (const [x, y] of [[4, 4], [13, 4], [4, 11], [13, 11]]) p.set(x, y, '#4a4046'); return { p, oc: null }; }
 // 小さな 三本指の 足跡（攻めの クエスト「夜食どろぼうの足跡」）
@@ -46,6 +55,7 @@ export function paintC15axSpecial(kind, dir, f) {
   if (k === 'smoke') return smoke(f);
   if (k === 'iron') return iron();
   if (k === 'track') return track();
+  if (k === 'yu') return yu(f);
   return null;
 }
-export const C15AX_SPECIALS = [...Object.keys(FLOWERS), ...Object.keys(BUGS), ...Object.keys(FISH), 'wood', 'smoke', 'iron', 'track'].map((k) => `c15ax_${k}`);
+export const C15AX_SPECIALS = [...Object.keys(FLOWERS), ...Object.keys(BUGS), ...Object.keys(FISH), 'wood', 'smoke', 'iron', 'track', 'yu'].map((k) => `c15ax_${k}`);
