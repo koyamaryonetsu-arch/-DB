@@ -8,7 +8,7 @@ import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15B_MAP } from '../maps/c15b-flags.js';
 import { C15C_MAP } from '../maps/c15c-flags.js';
 import { VIL_POS15C as V } from '../maps/c15c-rows.js';
-import { C15D, C15D_NEED, C15D_MAP, C15D_BATTLE, C15D_TRACKS, C15D_ACT_TITLE, C15D_GO_OBJ, C15D_END_OBJ } from '../maps/c15d-flags.js';
+import { C15D, C15D_NEED, C15D_MAP, C15D_BATTLE, C15D_TRACKS, C15D_ACT_TITLE, C15D_SHOP, C15D_GO_OBJ, C15D_END_OBJ } from '../maps/c15d-flags.js';
 import { C15D_MARK, SADDLES } from '../maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../maps/c15d-rows.js';
 import { D } from './story-c15c.js';
@@ -416,6 +416,12 @@ const rideAgainEnd = () => [
 // ───── しらべる 物・もう一度 走る ─────
 const goVillage = () => [['fade', 'out'], ['teleport', VIL, 23, 36, 'down'], ['fade', 'in'], ['bgm', 'resume']];
 const goRide = () => [['fade', 'out'], ['teleport', RUN, R.arrive.x, R.arrive.y, 'right'], ['call', (run) => QV_HOOKS.again(run, 'c15d_ride')], ['fade', 'in'], ['bgm', 'resume']];
+// 谷 ←→ 村: 相棒の 背中で すぐ（買い物・休みに もどれる。物語の しるしは うごかさない）
+const goGate = () => [['fade', 'out'], ['teleport', BONE, B.arrive.x, B.arrive.y - 2, 'up'], ['fade', 'in'], ['bgm', 'resume']];
+const valleyAsk = () => [['choice', '骨の谷の入口まで、\n{buddy}が、送ってくれそうだ。', ['谷へ行く', 'やめておく'], [goGate(), []]]];
+const homeAsk = () => [['choice', '{buddy}が、村の方を見ている。', ['村へもどる', 'やめておく'], [goVillage(), []]]];
+// 記念の お守り: 丘の 夜に いなかった 人・受け取る 前に とじた 人も、あとで 長から（1人 1つ）
+const keepsake = (x) => (gotFun(x, C15D_MEMORY) ? [] : [...D('oodon', '客人。これを、忘れておるぞ。\n初めての足跡の、お守りだ。'), giveFun15d(C15D_MEMORY)]);
 const rideAsk = (x, home) => [['choice', 'また、{buddy}と、草の海を走る？', ['走る', ...(home ? ['村へもどる'] : []), 'やめておく'], [goRide(), ...(home ? [goVillage()] : []), []]]];
 const KING_LOOK = [
   () => N('王は片目を開けてこっちを見た。\n…また、とろんと閉じた。'),
@@ -432,7 +438,7 @@ export const TALK15D = {
   rope: { d: '何を編んでるかは、まだ秘密。\n赤と、青と、緑だよ。', e: 'くらの乗り心地は、どう？\nほつれたら、いつでも直すよ。' },
   cook: { d: '谷へ行くなら、おべんとうだよ！\nほら、大きな口で、食べな！', e: '王様の魚には、だれも手を出さないよ。\n…大事な、魚だからね。' },
   oodon: { d: 'こわいものほど、よく見てこい。\n足音がしたら、骨のかげだ。', e: '知らぬ足音は、こわい。\n知っている足音は、うれしいものだな。' },
-  master: { d: '足音にも、くせがあるんだ。\nあれは…何かを、数えている足だ。', e: '今朝の足音は、いい音だった。\nゆっくりで、丸い。' },
+  master: { d: '足音にも、くせがある。\nあれは…何かを、数えている足だ。', shop: 'ばちをけずったら、止まらなくなってな。\n剣も、よろいも、けずったぞ！', e: '今朝の足音は、いい音だった。\nゆっくりで、丸い。' },
   watch: { d: '草の海の東のはしに、道ができた。\n大きな足が、草をふんでいったんだ。', e: '北を、ずっと見ている。\n赤い山と、青い山。…おかしな、おとなりさんだ。' },
   herb: { d: '骨の谷の草は、苦くないんだって。\n…つまらない草だね。', e: '王様に、薬草をあげたの。\nすごい顔、したけど、全部食べたよ！' },
   keeper: { d: 'あの子は、だれに、\n一番に、しゃがむのかしらね。', e: '{buddy}が選んだのは、あなた。\n…最初から、分かってたけどね。' },
@@ -449,6 +455,8 @@ const folk = (k, old) => (x) => {
   const now = x.flag(C15D.act4) ? 'e' : 'd', f = FUN_TALK[k], gift = f && (f.on === 'd' || now === 'e') && !gotFun(x, f.id) ? [...D(k, f.say), giveFun15d(f.id)] : [];
   if (k === 'nurse') { const rest = old(x).filter((s) => s[0] === 'choice'); return [...D(k, TALK15D[k][now]), ...rest]; }
   if (k === 'cook') { const more = gift.length ? [] : old(x).filter((s) => s[0] === 'choice'); return [...D(k, TALK15D[k][now]), ...gift, ...more]; }
+  if (k === 'master') return [...D(k, TALK15D[k][now], TALK15D[k].shop), ['shop', C15D_SHOP]];
+  if (k === 'oodon') return [...D(k, TALK15D[k][now]), ...(now === 'e' ? keepsake(x) : []), ...(x.flag(C15D_MARK.gate) ? valleyAsk() : [])];
   if (k === 'doko' && now === 'e') return [...D(k, TALK15D[k].e), ...rideAsk(x)];
   return [...D(k, TALK15D[k][now]), ...gift];
 };
@@ -472,7 +480,7 @@ export function c15dScripts(open) {
     c15d_hill_event: on((x) => (!x.flag(C15D_MARK.goal) || x.flag(C15D.act4) ? [] : x.flag(C15D.ride) ? nightScene() : hillScene())),
     c15d_plate_hill1: () => [['nameLand', 'hill1', { rename: true }]],
     c15d_doko: on((x) => [...D('doko', '朝の草の海、全部、わたしたちのだ！\n…競走、する？'), ...rideAsk(x, true)]),
-    c15d_x_sign: on(() => [...N('板に足跡の絵が三つ。\n大、もっと大、とても大。'), ...N('とても大、の所にだけ\nたくさんの丸が付いている。')]),
+    c15d_x_sign: on(() => [...N('板に足跡の絵が三つ。\n大、もっと大、とても大。'), ...N('とても大、の所にだけ\nたくさんの丸が付いている。'), ...homeAsk()]),
     c15d_x_iron: on((x) => (x.flag(C15D.king) ? N('四角い足跡。\n北の方へ続いて、岩の上で消えていた。') : N('四角い足跡。\nふちが定規で引いたみたいに真っ直ぐだ。'))),
     c15d_x_fish: on(() => N('魚が一ぴき。\nまだぬれている。')),
     c15d_x_egg: on(() => [['sfx', 'c15_knock'], ...N('そっと耳を当ててみた。\n…こつん。')]),

@@ -1104,7 +1104,7 @@ export class Field3D {
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     if (m.herd) (this.herd3 || (this.herd3 = new Herd3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
     else this.herd3?.clear();
-    if (m.king || f.king15 || f.qs?.kg || this.king3) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
+    if (m.king || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king') || this.king3) (this.king3 || (this.king3 = new King3D(THREE, this.scene, UP))).update(f, cam, PULL, SIN);
     else this.king3?.clear();
     this.animFloor?.update(this.time);
     if (m.trail || this.trail3) (this.trail3 || (this.trail3 = new Trail3D(THREE))).update(f, this.scene); // 第151回: かき分けた 道

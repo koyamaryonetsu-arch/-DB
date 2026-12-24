@@ -12,7 +12,7 @@ const on = (k, x, y, dir = 'down', mood = '') => ['actor', `cr_${k}`, { sprite: 
 const off = (...ks) => ks.map((k) => ['remove', `cr_${k}`]);
 const box = (sprite) => ['actor', 'cr_box', { sprite, x: X, y: Y + 0.4, dir: 'down' }];
 export const crewLook = [X, Y - 1];
-export const crewStage = () => [on('captain', X - 2.4, Y + 0.4, 'right', 'gaman'), on('omori', X + 2.6, Y + 1, 'left'), on('reel', X + 3.2, Y - 1.4, 'left'), on('ukio', X - 5, Y + 2, 'right'), box('c15d_box')];
+export const crewStage = () => [on('captain', X - 2.4, Y + 0.4, 'right', 'gaman'), on('omori', X + 2.6, Y + 1, 'left'), on('reel', X + 3.2, Y - 1.4, 'left'), on('ukio', X - 5, Y + 2, 'right'), box('c15d_box'), ['actor', 'cr_cart', { sprite: 'c15dx_cart', x: X, y: Y + 0.5, dir: 'down' }]];
 export const CREW_TALK15D = {
   // 谷の 奥まで 聞こえて くる 声
   far: S(CA, 'わしの荷車がーっ！\nだれか、押せーっ！'),
@@ -72,8 +72,8 @@ export const CREW_TALK15D = {
     ['sfx', 'c15_knock'],
     ...N('ちく、たく。ちく、たく。\nどこかで聞いた音がする。'),
     ...S(CA, '……。\n全速力で、引けーっ！！'),
-    ['move', 'cr_captain', [[X - 11, Y + 1]], { speed: 8, nowait: true }], ['move', 'cr_reel', [[X - 10, Y - 1.4]], { speed: 7, nowait: true }], ['move', 'cr_omori', [[X - 9, Y + 1]], { speed: 6 }],
+    ['move', 'cr_captain', [[X - 11, Y + 1]], { speed: 8, nowait: true }], ['move', 'cr_cart', [[X - 11.6, Y + 0.6]], { speed: 8, nowait: true }], ['move', 'cr_reel', [[X - 10, Y - 1.4]], { speed: 7, nowait: true }], ['move', 'cr_omori', [[X - 9, Y + 1]], { speed: 6 }],
     ...S(UK, 'あ、待ってくださーい。\n今度は、風に、流されてますー。'),
-    ...off('captain', 'reel', 'omori', 'ukio'),
+    ...off('captain', 'reel', 'omori', 'ukio', 'cart'),
   ],
 };

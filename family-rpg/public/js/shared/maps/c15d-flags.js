@@ -42,5 +42,6 @@ export const C15D_BATTLE = { pack: 'c15d_pack', king: 'c15d_king' };
 export const C15D_TABLE = { bone: 't15d_bone', deep: 't15d_deep' };
 export const C15D_LV = { bone: 161, deep: 162, pack: 162, king: 163 };
 export const C15D_SHOP_OPEN = C15D.start; // 店の ランク 21
+export const C15D_SHOP = 'c15d_stall'; // 太鼓の 村の 店（太鼓名人が けずった 品。data/story-c15d.js の 話の あとで 開く）
 export const C15D_BG = { bone: 'c15d_bone', deep: 'c15d_deep', run: 'c15d_run', last: 'c15d_last' };
 export const C15D_TRACKS = { bone: 'c15d_bone', king: 'c15d_king', ride: 'c15d_run', last: 'c15d_run', title: 'c15_title' };

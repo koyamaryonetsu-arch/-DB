@@ -24,8 +24,13 @@ export function paintC15dxSpecial(kind, dir, f) {
     K.poly([[-27, -5 + w, 2], [-25, -25, 4], [-14, -36, 5], [3, -39, 5], [17, -42, 3], [24, -30, 4], [27, -7 - w, 2], [20, -3, 3], [11, -8 + w, 3], [2, -3, 3], [-8, -8 - w, 3], [-17, -3, 3]], ram('#f4ead4'));
     for (const [x, y] of [[-15, -23], [-2, -29], [12, -30], [-7, -15], [6, -18], [18, -18]]) K.ball(x, y, 2.6, 2.4, ram('#e2604a'), { ol: 'none', cast: false });
   });
+  if (k === 'cart') return draw(64, 26, (K) => { // 船団の 荷車（箱の すぐ 手前に おく。車輪は 砂に 半分）
+    K.limb([[-28, -13], [-31, -20]], 1.5, ram('#8a5c34'));
+    K.poly([[-26, -17, 1], [26, -17, 1], [25, -8, 1], [-25, -8, 1]], ram('#b87c44')); K.limb([[-25, -12.6], [25, -12.6]], 0.7, ram('#8a5c34'), { ol: 'none', cast: false });
+    for (const x of [-16, 16]) { K.ball(x, -6, 6.4, 6.4, ram('#8a5c34')); K.ball(x, -6, 3.6, 3.6, ram('#d8a86a'), { cast: false }); K.ball(x, -6, 1.4, 1.4, ram('#6a4426'), { ol: 'none', cast: false }); }
+  });
   if (k === 'bird') return draw(14, 12, (K) => { K.ball(0, -4 - w * 0.4, 3.6, 3, ram('#ffffff')); K.ball(3, -7 - w * 0.4, 2, 1.9, ram('#ffffff')); K.poly([[4.8, -7], [7, -6.2], [4.8, -5.8]], ram('#ffa83a')); K.poly([[-3, -5], [-7, -6.4], [-3.4, -2.8]], ram('#8ac8ee')); });
   if (k === 'bird_fly') return draw(20, 18, (K) => { const u = w ? -13 : -2; K.ball(0, -7.6, 4, 2.6, ram('#ffffff')); K.ball(4, -8.6, 1.9, 1.8, ram('#ffffff')); K.poly([[5.8, -8.6], [8, -8], [5.8, -7.4]], ram('#ffa83a')); K.poly([[-2, -8], [3, -8], [-3, u]], ram('#8ac8ee')); K.poly([[-3, -8], [-8, -9], [-3.4, -6]], ram('#8ac8ee')); });
   return null;
 }
-export const C15DX_SPECIALS = ['sad_1', 'sad_2', 'sad_3', 'bird', 'bird_fly', 'cloth', 'sky', 'king', 'king_roar', 'king_sniff', 'king_kneel', 'king_shut'].map((k) => `c15dx_${k}`);
+export const C15DX_SPECIALS = ['sad_1', 'sad_2', 'sad_3', 'bird', 'bird_fly', 'cloth', 'cart', 'sky', 'king', 'king_roar', 'king_sniff', 'king_kneel', 'king_shut'].map((k) => `c15dx_${k}`);

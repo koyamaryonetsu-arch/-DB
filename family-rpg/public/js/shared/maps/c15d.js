@@ -4,17 +4,26 @@
 import { T } from '../tiles.js';
 import { npc } from './npc.js';
 import { parseRows16 } from './past.js';
-import { C15A_MAP } from './c15a-flags.js';
+import { C15A_MAP, hideC15a } from './c15a-flags.js';
+import { SHOPS } from '../data/shops.js';
+import { C15D_SHOP_ADD } from '../data/items-c15d.js';
+import { C15A_SHOP_TOOLS } from '../data/items-c15a.js';
 import { C15B_MAP } from './c15b-flags.js';
 import { C15C_MAP } from './c15c-flags.js';
 import { C15C_FOLK } from './c15c-names.js';
-import { C15D, C15D_NEED, C15D_MAP, C15D_MAP_IDS, C15D_TRACKS, C15D_TABLE, C15D_BATTLE, PART5_C15D_OPEN } from './c15d-flags.js';
+import { C15D, C15D_NEED, C15D_MAP, C15D_MAP_IDS, C15D_TRACKS, C15D_TABLE, C15D_BATTLE, C15D_SHOP, PART5_C15D_OPEN } from './c15d-flags.js';
 import { C15D_MARK, C15D_CHEST_IDS, C15D_BONE_NAME, C15D_ROAD_NAME, C15D_DEEP_NAME, C15D_RUN_NAME } from './c15d-names.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { landName, landEntry } from '../land-names.js';
 import { BONE_ROWS15D, BONE_POS15D, BONE_CHESTS15D, DEEP_ROWS15D, DEEP_POS15D, DEEP_CHESTS15D, RUN_ROWS15D, RUN_POS15D } from './c15d-rows.js';
+
+// ───── 店（太鼓の 村の 広場。ランク 21 の 品 … data/items-c15d.js）。村の 人の 話は 幕が 始まって（c15d_start）から ─────
+if (!SHOPS[C15D_SHOP]) {
+  SHOPS[C15D_SHOP] = { name: '太鼓の村の店', kind: 'general', keeper: C15C_FOLK.master.name, hello: '骨と化石で、けずった品だ。\nたたくと、いい音がするぞ！', items: [...C15D_SHOP_ADD, ...C15A_SHOP_TOOLS] };
+  hideC15a(SHOPS, { [C15D_SHOP]: 1 }, PART5_C15D_OPEN); // 幕が 開くまで 一覧に 出さない
+}
 
 export const CH15D_MAPS = [...C15D_MAP_IDS];
 export const C15D_CHESTS = {

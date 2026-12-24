@@ -4,12 +4,13 @@ import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld, play } from './c9a-play.js';
 import { step, quiet, stride, pathTo, joinParty } from './qb-helpers.js';
 import { C15C_LINE, C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
-import { C15D, C15D_LINE, C15D_MAP, C15D_BATTLE } from '../public/js/shared/maps/c15d-flags.js';
+import { C15D, C15D_LINE, C15D_MAP, C15D_BATTLE, C15D_SHOP } from '../public/js/shared/maps/c15d-flags.js';
 import { C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
 import { SHADE15D, inShade15d } from '../public/js/shared/c15d-shade.js';
 import { objective15d } from '../public/js/shared/data/story-c15d.js';
-import { C15D_MEMORY, C15D_FUN } from '../public/js/shared/data/items-c15d.js';
+import { SHOPS } from '../public/js/shared/data/shops.js';
+import { C15D_MEMORY, C15D_FUN, C15D_SHOP_ADD } from '../public/js/shared/data/items-c15d.js';
 
 const scene = (w, c, id) => w.qvScenes?.get(`${c.id}:${id}`);
 const FL = [...C15C_LINE, 'c15b_start', 'c15b_boss', 'c15_act2', 'c15c_w9', ...[1, 2, 3, 4, 5].map((n) => `c15c_sig${n}`), 'c15c_j1', 'c15c_j5'];
@@ -81,6 +82,10 @@ async function main(mode) {
         const g = scene(world, c, 'c15d_ride'); let p = pathTo(world, b.s, R.goal + 1, R.hill.y); for (let k = 0; k < 3000 && !g.dead; k++) { if (!b.s.busy) stride(world, b, p, 7.45); await step(world, bots); } await quiet(world, bots);
         await talkTo(b, C15D_MAP.run, 'c15d_doko1', 1); await quiet(world, bots); assert.equal(b.s.map, V, '丘の ドコから 村へ');
         for (const id of C15D_FUN) assert.equal(count(c, id), 1, id);
+        // 店・村と 谷の 行き来・お守りを 受け取れなかった 人（2回 もらえない）
+        await talkTo(b, V, 'c15c_x_master', 0); assert.equal(b.s.openShop, C15D_SHOP, '店'); assert.ok(C15D_SHOP_ADD.every((id) => SHOPS[C15D_SHOP].items.includes(id))); b.send({ t: 'shopClose' }); await quiet(world, bots); b.s.openShop = null;
+        c.quests.c15dFun &= ~(1 << C15D_FUN.length); c.items = c.items.filter((e) => e.id !== C15D_MEMORY); assert.equal(count(c, C15D_MEMORY), 0);
+        for (let k = 0; k < 2; k++) { await talkTo(b, V, 'c15c_x_oodon', 0); await quiet(world, bots); assert.equal(b.s.map, C15D_MAP.bone, '谷の 入口へ'); assert.equal(count(c, C15D_MEMORY), 1, 'あとからでも 1つ'); await place(b, C15D_MAP.bone, 24, 70); await examine(b, 24, 69, 0); await quiet(world, bots); assert.equal(b.s.map, V, '村へ'); }
         for (const id of Object.keys((await import('../public/js/shared/maps/c15c-names.js')).C15C_FOLK)) await talkTo(b, V, `c15c_x_${id}`, 9);
         for (const k of ['c15d_king_npc', 'c15d_nestegg']) { await place(b, C15D_MAP.deep, 24, 22); b.send({ t: 'interact', kind: 'npc', id: k }); await play(b); }
       }
