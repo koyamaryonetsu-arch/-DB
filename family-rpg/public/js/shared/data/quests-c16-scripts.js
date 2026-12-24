@@ -40,6 +40,7 @@ export const result27 = (list) => {
   const L = [...list].sort((a, b) => a.place - b.place || (b.human ? 1 : 0) - (a.human ? 1 : 0));
   return [
     ['sfx', 'win'], ...N('ゴール！\nみんな、最後まですべり切った。'),
+    ...N('着いた順に、水晶がもらえた！\n先の人から、10こ・6こ・3こだ。'),
     ...N(...two(L.map((e) => `${e.place}番　${e.name}　水晶${e.n}こ${e.bonus ? `＋${e.bonus}` : ''}`))),
     ...N(...two(prizes27(list).map(([n, t]) => `${n}に「${t}」！`))),
   ];

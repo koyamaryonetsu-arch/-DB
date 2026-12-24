@@ -55,9 +55,9 @@ const RACE = {
     }
     const ms = k.world.now() - st.go;
     for (const s of k.parts) if (!st.run.has(cid(s))) st.run.set(cid(s), { sid: s.id, n: 0, lost: 0, hits: 0, fin: false }); // あとから 来た 人は、今の 所から
-    for (const q of st.riv) stepRival16(q, ms, dt);
+    if (!st.end) for (const q of st.riv) stepRival16(q, ms, dt);
     const here = g.people.map((s) => st.run.get(cid(s))).filter(Boolean);
-    if (here.length && here.every((r) => r.fin)) st.end ||= ms + 900;
+    if (!st.end && here.length && here.every((r) => r.fin)) { st.end = ms + 900; st.list = standing(g); } // さいごの 人が 着いた 時の 番が、そのまま 結果
     if ((st.end && ms > st.end) || ms > RACE_MS + LOST + 2500) finish27(g, k);
   },
   use(g, s, p, k) {
@@ -83,17 +83,24 @@ const RACE = {
   hud(g, k, s) {
     const st = g.st; if (!s || st.ph === 'end') return {};
     if (st.ph !== 'go') return { t: '溶岩すべり大会', n: st.ph === 'count' ? `${3 - Math.min(2, Math.floor(st.t / COUNT))}` : '', s: st.ph === 'count' ? '左右に動く、じゅんび！' : 'カメの背中で、待っていよう' };
-    const r = st.run.get(cid(s)); if (!r) return {}; const far = (e) => Math.max(0, Math.min(LEN, V * (k0(g.k.world, st) - e.lost) / 1000)), d = far(r); // 今の 番は「岩で おくれた 分」で 決める（通信の おくれは 入れない）
-    const ahead = st.riv.filter((q) => q.R.d > d + 0.4).length + g.people.filter((m) => m !== s && st.run.has(cid(m)) && far(st.run.get(cid(m))) > d + 0.4).length;
-    return { t: r.fin ? 'ゴール！' : `今、${ahead + 1}番`, n: `水晶 ${r.n}`, g: d / LEN, c: '#ff8a5a', s: r.fin ? 'みんなを、待っていよう' : WORDS[Math.min(4, Math.floor(d / LEN * 5))] };
+    const r = st.run.get(cid(s)); if (!r) return {}; const d = Math.max(0, Math.min(LEN, V * (k0(g.k.world, st) - r.lost) / 1000));
+    const me = (st.list || standing(g)).find((e) => e.id === s.id); if (!me) return {}; // 今の 番は、結果と 同じ 数え方（水晶 ＋ 着いた順の ごほうび）
+    return { t: `${r.fin ? 'ゴール！　' : ''}今、${me.place}番`, n: `水晶 ${r.n}`, g: d / LEN, c: '#ff8a5a', s: r.fin ? 'みんなを、待っていよう' : WORDS[Math.min(4, Math.floor(d / LEN * 5))] };
   },
 };
 function toHome(world, s) { world.placeSession(s, RACE_BACK16.map, RACE_BACK16.x, RACE_BACK16.y, 'down', false); }
+// 今の 順番（走って いる 間の 帯と 結果で 同じ 物を つかう）
+function standing(g) {
+  const st = g.st; if (st.stAt === st.t) return st.stand; st.stAt = st.t; // 1コマに 1回
+  return (st.stand = rank16([
+    ...g.people.filter((s) => st.run.has(cid(s))).map((s) => ({ name: s.char.name, human: true, id: s.id, ...st.run.get(cid(s)) })),
+    ...st.riv.map((q) => ({ name: q.name, human: false, n: q.R.got.size, lost: q.R.lost, hits: q.R.hits.size })),
+  ]));
+}
 function finish27(g, k) {
   const st = g.st; if (st.ph !== 'end') {
     st.ph = 'end';
-    const human = g.people.filter((s) => st.run.has(cid(s))).map((s) => ({ name: s.char.name, human: true, ...st.run.get(cid(s)) }));
-    st.list = rank16([...human, ...st.riv.map((q) => ({ name: q.name, human: false, n: q.R.got.size, lost: q.R.lost, hits: q.R.hits.size }))]);
+    st.list ||= standing(g);
   }
   const Q = QV_MEET_BY_ID.a27, on = !!g.os.char.flags?.[qvFlag.on('a27')];
   k.all([
