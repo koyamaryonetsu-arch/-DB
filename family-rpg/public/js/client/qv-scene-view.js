@@ -16,6 +16,9 @@ const CSS = `
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
+/* 目もりに 合わせて 押す 遊び（太鼓・まとあて）: 文が 短くても 帯を 細く しない・目もりは 太く */
+.qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
+.qs-hud.beat .qb { height: 1.1em; }
 body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
 `;
 function css() {
@@ -102,6 +105,7 @@ function drawHud(f, v) {
   set(v.n, h.n || '');
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
+  v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
   if (h.g !== undefined) {
     v.fill.style.width = `${Math.round(Math.max(0, Math.min(1, h.g)) * 100)}%`;
     v.fill.style.background = h.c || '#ffd86a';
