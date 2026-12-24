@@ -134,6 +134,8 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
   }
 
   // 起動の あと、少しずつ ちぢめて おく（はじめの 人を またせない。ゲームの 動きを とめない ように 1つずつ）
+  // さきに パック（はじめての 人・新しい 版に なった スマホが まず たのむ 物）を 作り、そのあと 1つずつの ファイル。
+  // （前は 1つずつを 先に ちぢめて いたので、起動して しばらくは br が 間に合わず、大きい gzip が とどいて いた）
   function warm(done) {
     const files = [];
     const walk = (dir) => {
@@ -144,10 +146,22 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
       }
     };
     try { walk(root); } catch { /* */ }
+    // パックの もと（コメントと 字下げを 取った 文字）を 少しずつ 作って おく（まとめて 作ると、その 間 ゲームが 止まる）
+    let rels = [];
+    try { rels = listPackFiles(root); } catch { /* */ }
+    let i = 0;
+    const sources = () => {
+      if (i >= rels.length) {
+        try { packFor(version()); } catch { /* */ }
+        return setImmediate(step);
+      }
+      try { sourceHash(root, rels[i], slims); } catch { /* */ }
+      i++;
+      setImmediate(sources);
+    };
     const step = () => {
       const file = files.shift();
       if (!file) {
-        // さいごに パックも 作って おく（ちぢめるのは べつの 糸で）
         try { packFor(version()).pack.ready.then(() => done?.()); } catch { done?.(); }
         return;
       }
@@ -158,7 +172,7 @@ export function createStatic({ root, sha = '', date = '', sw = 'sw.js' }) {
       } catch { /* */ }
       setImmediate(step);
     };
-    setImmediate(step);
+    setImmediate(sources);
   }
 
   // ───── パック（全部の JS・CSS を 1本に まとめた もの。Service Worker が 使う） ─────
@@ -234,17 +248,27 @@ export function slimSource(root, rel, memo = null) {
   return text;
 }
 
+// 送る 中みと、その 名札（ハッシュ）・大きさ。memo が あれば おぼえて おく
+function sourceHash(root, rel, memo = null) {
+  const text = slimSource(root, rel, memo);
+  const kept = memo?.get(rel);
+  if (kept?.hash) return kept;
+  const buf = Buffer.from(text);
+  const out = kept || { text };
+  out.hash = contentHash(buf);
+  out.size = buf.length;
+  return out;
+}
+
 // パックを 作る
 export function buildPack(root, v, memo = null) {
   const manifest = { v, size: 0, files: {} };
   const pack = { v, files: {} };
   for (const rel of listPackFiles(root)) {
-    const text = slimSource(root, rel, memo);
-    const buf = Buffer.from(text);
-    const h = contentHash(buf);
-    manifest.files[rel] = h;
-    manifest.size += buf.length;
-    pack.files[rel] = [h, text];
+    const { text, hash, size } = sourceHash(root, rel, memo);
+    manifest.files[rel] = hash;
+    manifest.size += size;
+    pack.files[rel] = [hash, text];
   }
   return { manifest, pack };
 }
