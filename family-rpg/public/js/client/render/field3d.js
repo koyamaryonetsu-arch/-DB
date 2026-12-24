@@ -3,6 +3,7 @@
 // ・ひと・まもの・もの は ドット絵を カメラに むけて たてる（ビルボード）
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
+import { SeaShade3D } from './c15ax-shade.js'; // 第150回: 第5部の 海の 影
 import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
 import * as THREE from '../../../vendor/three.min.js';
 import { T } from '../../shared/tiles.js';
@@ -1020,7 +1021,7 @@ export class Field3D {
     }
     const cam = this.camera;
     // 大鳥で とんでいる ときは カメラを すこし 高く（とおくまで 見える）
-    const zoom = f.game.sky?.flying ? 1.35 : 1;
+    const zoom = f.game.sky?.flying ? 1.35 : f.wide10a && f.map?.c15 ? 1.6 : 1; // 第150回: 首長の 顔まで 入るように 引く
     this.zoom = (this.zoom || 1) + (zoom - (this.zoom || 1)) * Math.min(1, dt / 400);
     cam.position.copy(this.target).addScaledVector(BACK, this.dist * this.zoom);
     if (this.scene.fog && !this.dark) {
@@ -1079,6 +1080,7 @@ export class Field3D {
       if (st.puff.map !== pf) st.puff.map = pf;
       for (const c of st.curtains) c.tex.offset.x = -((this.time / 1000) * c.speed) % 1;
     }
+    if (this.shade3 || SeaShade3D.need(f)) (this.shade3 || (this.shade3 = new SeaShade3D(THREE, this.scene))).update(f); // 第150回: 船の 下を 通る 影
     // 第143回: 水たまり・雨の 波紋（render/sky-3d.js）
     if (f.skyFx) (this.sky3 || (this.sky3 = new Sky3D(this.scene))).update(this, f.skyFx);
     this.updateSprites();

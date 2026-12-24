@@ -49,6 +49,7 @@ import { SFX_C14A } from './sfx-c14a.js';
 import { hideC14b } from '../shared/maps/c14b-flags.js';
 import { C14B_TRACKS } from './audio-c14b.js';
 import { SFX_C14B } from './sfx-c14b.js';
+import { SFX_C15AX } from './sfx-c15ax.js';
 // 第4部 第3章 第3幕・第4幕（第147回 F班）
 import { hideC14c } from '../shared/maps/c14c-flags.js';
 import { hideC14d } from '../shared/maps/c14d-flags.js';
@@ -902,6 +903,8 @@ export class GameAudio {
         else if (SFX_C14A[id]) SFX_C14A[id](this, T);
         // 第4部 第3章 第2幕の 場面の 音（sfx-c14b.js）
         else if (SFX_C14B[id]) SFX_C14B[id](this, T);
+        // 第5部 第1章 第1幕の 場面の 音（sfx-c15ax.js）
+        else if (SFX_C15AX[id]) SFX_C15AX[id](this, T);
     }
   }
 }

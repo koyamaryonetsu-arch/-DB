@@ -23,6 +23,10 @@ import { MAPS, isBlocked } from '../maps/index.js';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
 import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js';
 
+// 第150回: 名前をつける（第5部。文の 中の '{n:beach}' に 家族が つけた 名前・台本の ['nameLand', かぎ, …]。world/land.js）
+import { nameLandStep, landOf } from './land.js';
+import { fillLand } from '../land-names.js';
+
 let runSeq = 1;
 
 // だいほんに わたす じょうほう
@@ -159,19 +163,47 @@ export class ScriptRun {
   // うけとった へんじ
   ack(s, msg) {
     if (!this.waiting) return;
-    if (s.id !== this.init.id) return;
+    if (s.id !== (this.turn || this.init.id)) return; // turn … 今 答える 人（名前を つける 人。ふつうは 台本を 始めた 人）
     const w = this.waiting;
     this.waiting = null;
     w.resolve(msg);
   }
 
+  // 第150回: その 1歩だけ、ほかの 人（who）に 答えて もらう（名前を つける）。もどり値 … 答えの 文字（通信が 切れたら undefined）
+  async askTurn(who, step) {
+    const r0 = await this.flush();
+    if (r0.aborted) { this.abort(); return undefined; }
+    this.turn = who.id;
+    this.batch.push(step);
+    const r = await this.flush();
+    this.turn = null;
+    if (r.aborted) { this.abort(); return undefined; }
+    return r.gone ? undefined : typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
+  }
+
+  // 答える はずの 人（始めた 人では ない）が いなく なった・通信が 切れた
+  turnGone(s) {
+    if (this.turn !== s.id || s.id === this.init.id || !this.waiting) return;
+    const w = this.waiting;
+    this.waiting = null;
+    // ほかの 人の「待って いる」窓も とじる
+    for (const m of this.everyone) this.world.send(m, { t: 'landClose', runId: this.id });
+    w.resolve({ gone: true });
+  }
+
+  // その 人は 見て いる だけか
+  watching(m) { return m.id !== (this.turn || this.init.id); }
+
   flush() {
     if (!this.batch.length) return Promise.resolve({});
-    const steps = this.batch;
+    // 第150回: 文の 中の '{n:beach}'（家族が つけた 名前）を 入れる（shared/land-names.js）
+    const land = landOf(this.world);
+    const steps = this.batch.map((st) => (st[0] === 'say' ? ['say', fillLand(st[1], land), fillLand(st[2], land)]
+      : st[0] === 'choice' ? ['choice', fillLand(st[1], land), st[2]?.map((o) => fillLand(o, land)), ...st.slice(3)] : st[0] === 'chapter' ? ['chapter', ...st.slice(1).map((t) => fillLand(t, land))] : st));
     this.batch = [];
     this.lastSteps = steps;
     for (const m of this.everyone) {
-      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
+      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
     }
     if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
     return new Promise((resolve) => { this.waiting = { resolve }; });
@@ -180,7 +212,7 @@ export class ScriptRun {
   // つなぎなおした 人に、いま まっている ところを もういちど おくる
   resend(m) {
     if (!this.waiting || !this.lastSteps) return;
-    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: m.id !== this.init.id, who: this.init.char.name, by: this.init.id });
+    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
   }
 
   // パーティーの いま（だいほんの 'call' から つかう。第3章の きずなの間）
@@ -233,6 +265,10 @@ export class ScriptRun {
           this.lastText = typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
           break;
         }
+        // 第150回: 名前をつける（['nameLand', かぎ, { skip, rename }]。world/land.js）
+        case 'nameLand':
+          if (!(await nameLandStep(this, a[0], a[1] || {}))) return;
+          break;
         case 'flag':
           setStoryFlag(this.owner.char, a[0]);
           break;
@@ -529,6 +565,8 @@ export class ScriptRun {
           for (const m of this.everyone) m.dishAsk = true;
           this.batch.push(a[0] === 'new' ? ['dish', 'new'] : ['dish']);
           break;
+        // 第150回: つけた 名前の 大きな 立て札（['landShown', かぎ, 名前, つけた 人]。client/ui/name-land.js）
+        case 'landShown':
         case 'say':
         case 'fade': case 'flash': case 'shake': case 'night': case 'bgm': case 'sfx': case 'wait':
         case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'followSeats': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':

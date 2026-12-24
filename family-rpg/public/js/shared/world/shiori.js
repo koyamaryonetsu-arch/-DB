@@ -50,6 +50,8 @@ import { C13D, C13D_ACT_TITLE } from '../maps/c13d-flags.js';
 // 第140回 A班: 第4部 第3章（maps/c14a-flags.js）
 import { C14A, C14_CHAPTER_TITLE, C14A_ACT_TITLE } from '../maps/c14a-flags.js';
 import { C14B, C14B_ACT_TITLE } from '../maps/c14b-flags.js';
+// 第150回: 第5部 第1章（maps/c15a-flags.js）
+import { C15A, C15_CHAPTER_TITLE, C15A_ACT_TITLE } from '../maps/c15a-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -165,14 +167,24 @@ export const CHAPTERS = [
       { n: 2, start: C14B.start, title: C14B_ACT_TITLE, seen: C14B.start, clear: C14B.act2 }, // 第146回 A班
     ],
   },
+  {
+    // 第150回: 第5部「名もない大地」第1章（中の 番号は 15。表示は chapterLabel で「第1章」）。第2章 ＝ 16・第3章 ＝ 17
+    //   まつりの 村で 大きな 葉を 見て 題の 画面を 見た あと（c15a_start。幕が 開くまでは だれも 持たない）
+    n: 15, part: 5, start: C15A.start, clear: null, title: C15_CHAPTER_TITLE,
+    acts: [
+      { n: 1, start: C15A.start, title: C15A_ACT_TITLE, seen: C15A.start, clear: C15A.act1 },
+    ],
+  },
 ];
-const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部' };
+const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部' };
 // 部の はじめの 章の 中の 番号（第3部から 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
 //   第120回 Z班: 第4部（c12〜。第1章 ＝ 12・第2章 ＝ 13・第3章 ＝ 14）
-const PART_FIRST_CHAPTER = { 3: 9, 4: 12 };
+//   第150回: 第5部（c15〜）
+const PART_FIRST_CHAPTER = { 3: 9, 4: 12, 5: 15 };
 export function partOfChapter(n) {
   const p = CHAPTERS.find((C) => C.n === n)?.part;
   if (p) return p;
+  if (n >= PART_FIRST_CHAPTER[5]) return 5;
   if (n >= PART_FIRST_CHAPTER[4]) return 4;
   return n >= PART_FIRST_CHAPTER[3] ? 3 : 0;
 }

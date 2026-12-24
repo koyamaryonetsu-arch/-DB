@@ -3,6 +3,7 @@ import { el } from './dom.js';
 import { paintRare } from './rarity.js';
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
+import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
@@ -23,6 +24,19 @@ import { ensureVariantId } from '../../shared/data/variants.js';
 import { setWide10a } from '../c10a-view.js';
 
 const TYPE_MS = 28;
+
+// 第150回: まわりの 何も ない 所を 切った 絵（卵など。1まい だけ 見せる 時に まん中へ）
+function trimmed(im) {
+  if (!im) return im;
+  const { width: w, height: h } = im, d = im.getContext('2d').getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 8) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (x1 < 0) return im;
+  const c = document.createElement('canvas');
+  c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; c.res = im.res;
+  c.getContext('2d').drawImage(im, -x0, -y0);
+  return c;
+}
 
 export class ScriptPlayer {
   constructor(game) {
@@ -60,7 +74,7 @@ export class ScriptPlayer {
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
-          if (step[0] === 'choice' || step[0] === 'askText') choice = r;
+          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand') choice = r;
         }
         if (!msg.spectator) this.game.net.send({ t: 'ack', runId: msg.runId, choice });
       }
@@ -70,6 +84,7 @@ export class ScriptPlayer {
         this.now = null;
         this.skipNow = null;
         this.closeDialog();
+        if (this.game.scriptEnded) closeNameLand();
         if (this.game.scriptEnded) this.game.endScript();
       }
     }
@@ -137,6 +152,7 @@ export class ScriptPlayer {
     this.now = null;
     this.skipNow = null;
     this.advance = null;
+    closeNameLand();
     this.closeDialog();
   }
 
@@ -147,6 +163,7 @@ export class ScriptPlayer {
   async step(st, msg) {
     const g = this.game;
     const [op, ...a] = st;
+    if (op !== 'nameLand' && op !== 'landShown') closeNameLand(); // 待って いる 間の 小さな 立て札は、次の 場面で 消える
     switch (op) {
       case 'say': return this.say(a[0] ? this.fill(a[0], msg) : null, this.fill(a[1], msg), msg.spectator);
       case 'choice':
@@ -159,6 +176,14 @@ export class ScriptPlayer {
         if (msg.spectator) return null;
         this.closeDialog();
         return askText(g.input, { title: a[0], max: a[1]?.max || 8, placeholder: a[1]?.placeholder || '' }).then((v) => v ?? '');
+      // 第150回: 名前をつける・つけた 名前を 大きく 見せる
+      case 'nameLand':
+        this.closeDialog();
+        if (msg.spectator) return nameLandWait(g, a[0], a[1] || {});
+        return nameLandUI(g, a[0], a[1] || {});
+      case 'landShown':
+        this.closeDialog();
+        return landShownFx(g, a[0], a[1], a[2]);
       // 第147回: わが家の一品（家族 ひとりずつ。見て いる 人も 自分の 分を 決める）
       case 'dish':
         this.closeDialog();
@@ -306,7 +331,7 @@ export class ScriptPlayer {
     this.monBox = null;
     if (!sp) return;
     ensureVariantId(sp); // 第117回: 色ちがい（'v_gold_…'）は ここで 作る
-    const src = sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
+    const src = sp.startsWith('npc:c15_') ? trimmed(npcSprite(sp.slice(4), 'down', 0)) : sp.startsWith('npc:') ? npcSprite(sp.slice(4), 'down', 0) : monsterCanvas(sp, 0);
     if (!src) return;
     const c = document.createElement('canvas');
     // こまかい え（res 4・8）も 見た目の 大きさで
