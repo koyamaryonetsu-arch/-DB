@@ -37,7 +37,8 @@ export const C16A_OBJ = {
 };
 export const C16A_OBJ_ALL = Object.values(C16A_OBJ);
 const ORDER = [[C16A.act1, 'act1'], [C16A.cave, 'cave'], [C16A.drum, 'drum'], [C16A.bath, 'bath'], [C16A_MARK.dig, 'dig'], [C16A.name, 'name'], [C16A.valley, 'valley'], [C16A.start, 'start']];
-export const objective16a = (has) => C16A_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
+export const C16A_NEXT = { obj: null }; // 第2幕・第3幕が 開いて いる 時の、幕の あとの 目標（山の 側が 開いた 時に 入れる）
+export const objective16a = (has) => (has(C16A.act1) && C16A_NEXT.obj) || C16A_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
 const objStep = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective16a((f) => !!c.flags?.[f])]]); }];
 
 // 見た目の 品 6こ（C16A_FUN。別々の 所で 1つずつ・いっしょに いる 人 みんな・1人 1回。c.quests.c16aFun に 1ビットずつ）
@@ -267,7 +268,7 @@ export function c16aScripts(open) {
     c16a_x_bather: on((x) => N(x.flag(C16A.cave) ? '大きな竜が、少し横へ動いた。\nとなりが、一人分あいた。' : '大きな竜は目を細めている。\nまつ毛に、しずくがついている。')),
     c16a_x_kid: on((x) => (!x.flag(C16A.cave) ? N('小さな竜は、鼻まで湯にもぐった。\nぶくぶくぶく。') : gotFun(x, 'c16af_tsurara') ? N('小さな竜が、しっぽで\nお湯をぴちゃぴちゃしている。') : [...N('小さな竜が、つららを持ってきた。\n頭に、乗せてくれた。'), giveFun16a('c16af_tsurara')])),
     c16a_x_napper: on((x) => (gotFun(x, 'c16af_half') ? N('左の寝返りで、花びらが散った。\n右の寝返りで、雪がまった。') : [...N('寝ている竜の下に\n何か、しいてある。…服だ。'), ...N('そっと引っ張ると、左は夏服\n右は冬服だった。'), giveFun16a('c16af_half')])),
-    c16a_x_stall: on((x) => (x.flag(C16A.bath) ? [['shop', C16A_SHOP]] : N('屋台の柱に、荷物がかけてある。\n…まだ、店番がいない。'))),
+    c16a_x_stall: on((x) => (x.flag(C16A.bath) && !x.flag(C16A.drum) ? doko(x) : x.flag(C16A.bath) ? [['shop', C16A_SHOP]] : N('屋台の柱に、荷物がかけてある。\n…まだ、店番がいない。'))),
     c16a_x_sign: on(() => [...N('「{n:valley1}」\n左＝夏　右＝冬'), ...wayBack()]),
     c16a_x_oke: on((x) => (!x.flag(C16A.bath) || gotFun(x, 'c16af_oke') ? N('湯おけが、きれいに積んである。') : [...N('湯おけが一つ、転がっている。\n頭に、ぴったりだった。'), giveFun16a('c16af_oke')])),
     c16a_x_towel: on(() => N('左の手ぬぐいは、かわいている。\n右の手ぬぐいは、凍っている。')),

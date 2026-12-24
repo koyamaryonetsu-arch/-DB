@@ -75,7 +75,7 @@ export const VAL_ROWS16A = (() => {
   // 洞くつの 口
   fill(g, 7, 12, 14, 14, '#'); fill(g, 9, 15, 11, 15, '#'); fill(g, 10, 15, 11, 16, 'c');
   put(g, [[14, 24], [6, 30], [16, 42]], 'V');
-  plants(g, [[36, 51, 7], [36, 30, 11], [10, 18, 4], [36, 20, 6], ...VAL_CHESTS16A.map(([x, y]) => [x, y, 3])]);
+  plants(g, [[36, 51, 7], [36, 40, 4], [36, 30, 11], [10, 18, 4], [36, 20, 6], ...VAL_CHESTS16A.map(([x, y]) => [x, y, 3])]);
   for (const [x, y] of VAL_CHESTS16A) fill(g, x - 1, y, x + 1, y + 1, 'g');
   return toRows(g);
 })();
