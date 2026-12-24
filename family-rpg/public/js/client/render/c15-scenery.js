@@ -17,7 +17,7 @@ import { C15A_STAND, isC15a } from './tiles-c15a.js';
 const TS = 16, t = (k) => T[`C15A_${k}`];
 // タイル → [絵の 名前の ならび（場所で えらぶ）, よこ, たて（根もと。マス）, ちらし]
 export const SCENE_OF = {
-  [t('TALL')]: [['tall0', 'tall1', 'tall3', 'tall2', 'tall1', 'tall3'], 0.5, 0.72, 0.2], [t('THICK')]: [['thick0', 'thick1'], 0.5, 0.72, 0.2], [t('REED')]: [['reed'], 0.5, 0.8, 0.12], [t('FERN')]: [['fern0', 'fern1'], 0.5, 0.86, 0.14],
+  [t('TALL')]: [['tall0', 'tall1', 'tall3', 'tall1', 'tall3', 'tall2', 'tall1', 'tall3', 'tall1', 'tall3'], 0.5, 0.72, 0.2], [t('THICK')]: [['thick0', 'thick1', 'thick1', 'thick1'], 0.5, 0.72, 0.2], [t('REED')]: [['reed'], 0.5, 0.8, 0.12], [t('FERN')]: [['fern0', 'fern1'], 0.5, 0.86, 0.14],
   [t('TREE')]: [['tree'], 0.5, 0.86, 0.1], [t('UMBRELLA')]: [['umbrella'], 0.5, 0.86, 0.06], [t('PALM')]: [['palm'], 0.5, 0.86, 0.06], [t('BUD')]: [['bud'], 0.5, 0.86, 0], [t('ROCK')]: [['rock0', 'rock1'], 0.5, 0.9, 0.06],
   [t('DRIFT')]: [['drift'], 0.5, 0.86, 0], [t('BONE')]: [['bone'], 0.5, 0.9, 0], [t('BIGSHELL')]: [['bigshell'], 0.5, 0.92, 0], [t('SHELL2')]: [['shell2'], 0.5, 0.92, 0],
   [t('TENT_NW')]: [['tent'], 1, 1.8, 0], [t('TENT2')]: [['tent2'], 1, 1.85, 0], [t('HUT')]: [['hut'], 1, 1.85, 0], [t('PIT')]: [['pit'], 0.5, 0.9, 0], [t('FIRE')]: [['fire0'], 0.5, 0.9, 0], [t('LOG')]: [['log'], 0.5, 0.84, 0],
