@@ -108,3 +108,9 @@ export function unslimGot(c) {
   }
   return out;
 }
+
+// 手に 入れた 時（at）の ある 物（宝の地図・卵）を 入手順に。はじめは 新しい 物が 上。同じ 時は あとから 入った ほうが 新しい
+export function byAt(list, old = false) {
+  const l = (Array.isArray(list) ? list : []).map((e, i) => [Number(e?.at) || 0, i, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+  return old ? l : l.reverse();
+}

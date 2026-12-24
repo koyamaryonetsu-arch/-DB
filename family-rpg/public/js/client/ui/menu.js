@@ -660,8 +660,9 @@ export class FieldMenu {
     // 第50回 N3: すぐ使う ボタンの 大事な物には「ボタン」の しるし
     const qk = quickItemOf(c);
     for (const k of mode === 'got' && !gotOldPref() ? [...c.keyItems].reverse() : c.keyItems) items.push({ html: `${ITEMS[k].name}<span class="tag gold">大事</span>${k === qk ? '<span class="tag quick">ボタン</span>' : ''}`, value: k, key: true });
-    items.push(...treasureRows(c)); // 宝の地図
-    items.push(...eggRows(c)); // 第117回: 魔物の 卵
+    const oldTop = mode === 'got' && gotOldPref(); // 第141回: 地図・卵も 入手順に（ほかの ならびの 時は 新しい 物が 上）
+    items.push(...treasureRows(c, oldTop)); // 宝の地図
+    items.push(...eggRows(c, oldTop)); // 第117回: 魔物の 卵
     const medal = medalItemRow(c);
     if (medal) items.push(medal);
     if (!items.length) {
@@ -1753,7 +1754,7 @@ export class FieldMenu {
         this.sub.blur();
         const changed = await this.pickGear(c, who, slot);
         // おなじ 部位に カーソルを おいた まま つくりなおす
-        setTimeout(() => this.redraw(), changed ? 200 : 0);
+        setTimeout(() => this.redraw(), changed ? 30 : 0);
       },
     });
     box.append(m.root, stats, ...(gear ? [gear] : []), detail);
@@ -1867,8 +1868,7 @@ export class FieldMenu {
     const pick = await this.pick(title, rows(), { wide: true, big: true, tapConfirm: touch, list: true, note: touch ? { text: 'タップで比べる・もう一度タップで装備', cls: 'info' } : null, cls: 'eq-pick', head, onSide, onTab: onSide, onWide, preview: foot, onMove, foot });
     if (!pick) return false;
     if (pick === '__off') {
-      g.net.send({ t: 'menu', action: 'unequip', slot, who });
-      return true;
+      return this.gearCall({ t: 'menu', action: 'unequip', slot, who });
     }
     if (pick.startsWith('swap:')) {
       const m = others.find((x) => `swap:${x.key}` === pick);
@@ -1882,10 +1882,16 @@ export class FieldMenu {
         ...(cur && !back ? [el('div', { class: 'muted small', text: `（${ITEMS[cur].name}は${m.char.name}には装備できないので、袋にしまう）` })] : []));
       const ok = await this.pick(`${m.char.name}が装備している。\n装備を入れ替える？`, [{ label: 'はい', value: 'yes' }, { label: 'いいえ', value: null }], { body, cls: 'eq-swap-pop' });
       if (ok !== 'yes') return false;
-      g.net.send({ t: 'menu', action: 'swapEquip', slot, who, from: m.key });
-      return true;
+      return this.gearCall({ t: 'menu', action: 'swapEquip', slot, who, from: m.key });
     }
-    g.net.send({ t: 'menu', action: 'equip', id: pick, who });
+    return this.gearCall({ t: 'menu', action: 'equip', id: pick, who });
+  }
+
+  // 装備を 変えて、自分の 中みが 新しく なるまで 待つ（第141回: 前は 200ミリびょうで かきなおして、通信が おそいと 前の 装備の まま 見えた）
+  async gearCall(msg) {
+    const g = this.game, me = g.me;
+    const r = await this.menuCall(msg);
+    for (let i = 0; i < 60 && r?.ok && g.me === me; i++) await new Promise((done) => { setTimeout(done, 25); });
     return true;
   }
 

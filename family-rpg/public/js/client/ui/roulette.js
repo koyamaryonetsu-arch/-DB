@@ -10,7 +10,7 @@
 import { el } from './dom.js';
 import { request } from './shop.js';
 import { padNav } from './padnav.js';
-import { casinoShell, countUp, fmt, sendClose } from './casino.js';
+import { casinoShell, countUp, fmt, sendClose, coinsNow } from './casino.js';
 import { celebrate, stopFx, winTier, casinoSfx } from './casino-fx.js';
 import { drawWheel, W, TRACK, POCKET, STEP, WIDX } from '../render/roulette-wheel.js';
 import { WheelStage, spinPlan, SPIN } from '../render/roulette-stage.js';
@@ -45,7 +45,7 @@ export function rouletteUI(game, data) {
     const sh = casinoShell(game, { title: 'ルーレット', cls: 'roulette-panel' });
     const chips = data.chips || ROULETTE_CHIPS;
     const maxTotal = data.maxTotal || ROULETTE_MAX_TOTAL;
-    let coins = data.coins ?? coinsOf(game.me);
+    let coins = coinsNow(game, data);
     let chip = coins >= 10 ? 10 : 1;
     let bets = {}; // key → 枚数
     let undo = []; // おいた じゅん（とりけし 用）

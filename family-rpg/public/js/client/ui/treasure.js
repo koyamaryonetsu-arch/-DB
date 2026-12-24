@@ -6,6 +6,7 @@ import { hash2 } from '../../shared/rng.js';
 import { caveInfo, tmTitle, foundFlag, TM_THEMES, tmThemeLabel } from '../../shared/data/treasure.js';
 import { treasureHintLines, fromHereLine, tmPlaceShort, howToGoLine } from '../../shared/data/treasure-hint.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
+import { byAt } from '../../shared/got-order.js';
 import { TM_REGIONS, TM_REGION } from '../../shared/data/treasure-regions.js';
 import { caveLeft } from '../../shared/maps/treasure-cave.js';
 import { makeCanvas, ctxOf } from '../render/pixel.js';
@@ -52,10 +53,10 @@ const STATE = (tm) => (tm.cleared ? ['tm-clear', '⚑クリア'] : tm.found ? ['
 
 // 道具の 一覧に ならべる 行
 // 第117回: テーマの しるし（炎・氷 …。謎の 地図は 入るまで「？」）・金の 地図は 金色
-export function treasureRows(c) {
+//   第141回: 入手順（新しい 地図が 上。old なら 古い 地図が 上）
+export function treasureRows(c, old = false) {
   ensureCss(); // 第117回: 一覧の 金色・テーマの しるし
-  const list = Array.isArray(c?.treasureMaps) ? c.treasureMaps : [];
-  return list.map((tm) => {
+  return byAt(c?.treasureMaps, old).map((tm) => {
     const [cls, label] = STATE(tm);
     const name = tmTitle(tm);
     const cave = caveInfo(tm.seed, tm.lv);
@@ -381,9 +382,11 @@ export function treasureAskText(me, tm) {
 }
 function closeTreasureAsk(game) {
   if (!askBox) return;
-  askBox.menu?.blur();
-  askBox.box.remove();
-  askBox = null;
+  const b = askBox;
+  askBox = null; // 先に（たしかめの まどを とじた 答えで もう一度 動かない ように）
+  b.confirm?.close();
+  b.menu?.blur();
+  b.box.remove();
   game.menuOpen = false;
 }
 // まいフレーム（game.js の update から）
@@ -395,7 +398,7 @@ export function updateTreasureAsk(game) {
   }
   const free = game.state === 'field' && !game.busy;
   if (askBox) {
-    if (!free && !askBox.confirm) closeTreasureAsk(game);
+    if (!free) closeTreasureAsk(game); // たしかめの まどが 出て いても（前は 戦いの コマンドに かさなって のこった。第141回）
     return;
   }
   if (!free || game.menuOpen || !game.me || game.sky?.flying || MAPS[game.field?.mapId]?.tm) return;
@@ -424,17 +427,18 @@ function showTreasureAsk(game, tm) {
       if (it.value === 'keep' || !left) return send(it.value);
       // 宝箱が のこって いる ときだけ、もう 1回 たしかめる
       menu.blur();
-      askBox.confirm = true;
-      const ok = await confirmBox(game.input, 'まだ開けていない宝箱がある。\nそれでも、この地図を無くしますか？', '無くす', 'やめる', sfx);
-      if (!askBox) return;
-      askBox.confirm = false;
+      const mine = askBox;
+      mine.confirm = confirmBox(game.input, 'まだ開けていない宝箱がある。\nそれでも、この地図を無くしますか？', '無くす', 'やめる', sfx);
+      const ok = await mine.confirm;
+      if (askBox !== mine) return;
+      mine.confirm = null;
       if (ok) send('discard');
       else menu.focus();
     },
   });
   box.append(menu.root);
   document.getElementById('ui').append(box);
-  askBox = { box, menu, confirm: false };
+  askBox = { box, menu, confirm: null };
   game.menuOpen = true;
   sfx('sparkle');
   menu.focus();

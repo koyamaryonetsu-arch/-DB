@@ -244,7 +244,7 @@ function boardScreen(game, info) {
   return new Promise((resolve) => {
     const B = BOARD_BY_ID[info.run.board];
     const sh = casinoShell(game, { title: B.name, cls: 'sugoroku-panel' });
-    let coinsNow = info.coins ?? coinsOf(game.me);
+    let coinsNow = game.me ? coinsOf(game.me) : info.coins || 0; // 今の 枚数（casino.js の coinsNow と 同じ わけ）
     sh.setCoins(coinsNow);
     let run = info.run;
     let busy = false;
@@ -726,6 +726,7 @@ function ensureSgStyle() {
   .sg-controls .btn { min-height: 36px; }
   .sg-roll.cs-big { min-height: 40px; }
   .sg-hud { gap: 0.2em; }
+  .sg-sum { max-height: 52vh; }
   .sg-chip { font-size: 0.75em; }
 }
 ${CARD_CSS}`;

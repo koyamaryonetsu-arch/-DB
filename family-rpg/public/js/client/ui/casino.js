@@ -32,6 +32,8 @@ export function casinoUI(game, kind, data) {
   }
 }
 
+// まどを 開いた 時の コイン: 自分の 今の 枚数（回線が 切れて もどると、data は 台を はじめに 開いた 時の まま。第141回）
+export const coinsNow = (game, data) => (game.me ? coinsOf(game.me) : data.coins || 0);
 export const fmt = (n) => Number(n || 0).toLocaleString('ja-JP');
 export const sendClose = (game, kind = 'casino') => game.net.send({ t: 'svc', kind, action: 'close' });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -282,7 +284,7 @@ function slotUI(game, data) {
     const sh = casinoShell(game, { title: 'スロット', cls: 'slot-panel' });
     const bets = data.bets || SLOT_BETS;
     let bet = bets.includes(data.bet) ? data.bet : bets[0];
-    let coins = data.coins;
+    let coins = coinsNow(game, data);
     let spinning = false;
     let result = null;
     let flashUntil = 0;
@@ -521,7 +523,7 @@ function pokerUI(game, data) {
     const sh = casinoShell(game, { title: 'ポーカー', cls: 'poker-panel' });
     const bets = data.bets || POKER_BETS;
     let bet = bets[0];
-    let coins = data.coins;
+    let coins = coinsNow(game, data);
     let stage = 'bet';
     let hand = [null, null, null, null, null];
     let hold = [false, false, false, false, false];

@@ -933,8 +933,10 @@ export function askText(input, { title, placeholder = '', max = 40, initial = ''
 // たしかめる まど。ほかの ポップアップ（宝の地図・道具の まど など。z-index 4〜7）の 上から 開く ことが あるので、
 // いつも いちばん 前に 出す（第40回: 宝の地図の「地図を捨てる」で、たしかめる まどが うしろに かくれていた）
 export const CONFIRM_Z = 20;
+// 返す 約束の close() … 外から とじる（戦いが 始まった など。いいえ と 同じ。第141回）
 export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound) {
-  return new Promise((resolve) => {
+  let close = () => {};
+  const asked = new Promise((resolve) => {
     const ui = document.getElementById('ui');
     const back = el('div', { class: 'modal-back', style: { zIndex: CONFIRM_Z }, onclick: () => finish(false) });
     const menu = new ListMenu(input, {
@@ -953,7 +955,10 @@ export function confirmBox(input, text, yes = 'はい', no = 'いいえ', sound)
     };
     ui.append(back, box);
     menu.focus();
+    close = () => finish(false);
   });
+  asked.close = () => close();
+  return asked;
 }
 
 // ゲージの バー
