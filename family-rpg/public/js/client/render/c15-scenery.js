@@ -4,6 +4,7 @@
 //   ・草は ゆれる。人の まわりは 左右に たおれて、低く なる（かき分ける・頭だけ 見える）。2.5D では 画面の 部品（GPU）が うごかす ＝ 重く ならない
 //   ・大足あと: map.prints = [{ x, y（まん中）, s（はばの マス数）, rot, dry? }] … 1まいの 絵を 地面に
 //   ・2.5D の 動く 地面（海・川・水たまり）: AnimFloor（となりの 形が ちがう マスも 4コマで 動く）
+import { land16 } from './c16a-ground.js';
 import { ironSheet, kingNestSheet, shadeSheet } from './c15d-ground.js'; // 第154回 第4幕
 import { T } from '../../shared/tiles.js';
 import { effectiveTile } from '../../shared/maps/index.js';
@@ -196,8 +197,13 @@ function swayDraw(ctx, c, X, Y, top, lean) {
     const y1 = Math.min(i, h); ctx.drawImage(c, 0, y0 * 4, c.width, (y1 - y0) * 4, x0, y + y0, w, y1 - y0); y0 = y1; x0 = nx;
   }
 }
+// flag・not の つかない 物は いつも 出る（第156回）
+const laidOn = (f, p) => (!p.flag || !!f.hasFlag(p.flag)) && !(p.not && f.hasFlag(p.not));
+// 印で 出たり 消えたり する 地面の 絵・景色の いまの ならび（2.5D が 作りなおす 合図。湯けむりの 谷の 地図だけ）
+export const landSig = (f) => { const m = f.map; return m.land16 ? [...(m.prints || []), ...(m.scenery || [])].map((p) => +laidOn(f, p)).join('') : ''; };
 export function scenePrints2D(f, ctx, camX, camY, vw, vh) {
   for (const p of f.map.prints || []) {
+    if (!laidOn(f, p)) continue;
     const cs = printCanvas(p), c = cs[Math.floor(f.time / 520) % cs.length], w = c.width / (c.pr || PR) * TS, h = c.height / (c.pr || PR) * TS, x = p.x * TS + 8 - w / 2 - camX, y = p.y * TS + 8 - h / 2 - camY;
     if (x > vw || y > vh || x + w < 0 || y + h < 0) continue;
     ctx.imageSmoothingEnabled = true; ctx.drawImage(c, x, y, w, h); ctx.imageSmoothingEnabled = false;
@@ -241,7 +247,7 @@ export function sceneObjs2D(f, ctx, objs, camX, camY, vw, vh) {
   }
   for (let r = y0; r <= y1; r++) for (const e of S.rows[r]) if (!e.hay) one(e);
   // 大足あとの 水に 入って いる 人: こしまで 水
-  const pools = (f.map.prints || []).some((p) => !p.dry);
+  const pools = (f.map.prints || []).some((p) => p.s && !p.dry);
   if (pools) for (const o of objs.slice()) if (o.who && inPool(f.map, o.x, o.y)) { const X = o.x * TS - camX, Y = o.y * TS - camY; objs.push({ y: o.y + 0.02, draw: () => dipRing(ctx, X, Y, f.time) }); }
 }
 // 大足あとの 水の 中？（絵の 形で きめる）
@@ -283,7 +289,7 @@ export function dipCanvases() { // 2.5D で 人の 足もとに 立てる 絵（
 }
 // 2.5D: 大足あとの 水に 入って いる 人（out … 立てる 絵の ならび）
 export function poolDips3D(f, out) {
-  if (!(f.map.prints || []).some((p) => !p.dry)) return;
+  if (!(f.map.prints || []).some((p) => p.s && !p.dry)) return;
   const c = dipCanvases();
   for (const e of out.slice()) if (/^(me$|p:|pf:|mf:)/.test(e.key) && inPool(f.map, e.x, e.y)) { e.shadow = false; out.push({ key: `w:${e.key}`, canvas: c[Math.floor(f.time / 433) % 3], x: e.x, y: e.y + 0.12, anchor: 4.5, shadow: false }); }
 }
@@ -301,9 +307,10 @@ export function printShape(x, y) {
 }
 const RAMP = (s) => s.map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]), W5 = RAMP(['#c9fbf0', '#7fe6dc', '#4fcad4', '#34a8c8', '#2a8ab8']), EDGE = { wet: RAMP(['#fffbec', '#d9c494', '#b59c6a', '#94794c']), dry: RAMP(['#b4dc78', '#b08e58', '#8e6e42', '#6e5232']) };
 const arts = new Map();
-function art15d(p) { const k = `${p.art}|${p.w}|${p.h}`; if (!arts.has(k)) arts.set(k, [({ iron: ironSheet, shade15: shadeSheet }[p.art] || kingNestSheet)(p, makeCanvas)]); return arts.get(k); }
+function art15d(p) { const k = `${p.art}|${p.w}|${p.h}|${p.rot || 0}`; if (!arts.has(k)) arts.set(k, [({ iron: ironSheet, shade15: shadeSheet }[p.art] || kingNestSheet)(p, makeCanvas)]); return arts.get(k); }
 export function printCanvas(p) {
   if (p.art === 'kingnest' || p.art === 'iron' || p.art === 'shade15') return art15d(p); // 第154回（第4幕）
+  if (p.art === 'bath' || p.art === 'starhole') return land16(p, makeCanvas); // 第156回
   const key = p.art ? `${p.art}|${p.w}|${p.h}` : `${p.s}|${p.rot || 0}|${+!!p.dry}`;
   if (prints.has(key)) return prints.get(key);
   if (p.art) { const c = groundArt(p); prints.set(key, c); return c; }
@@ -348,7 +355,7 @@ function outerHay(m, list) {
   }
   return [...list, ...out].sort((p, q) => p.y - q.y);
 }
-export const C15A_OUTSIDE = { c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
+export const C15A_OUTSIDE = { c16valley: { tile: T.C16A_CLIFF, v: 0, m: 128, big: 4, y: -0.03, light: 0.9 }, c16hall: { tile: T.C16B_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c16rock: { tile: T.C16B_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 0.86 }, c16ice: { tile: T.C16C_CLIFF, v: 0, m: 17, big: 4, y: -0.03, light: 1 }, c16cave: { tile: T.C16C_WALL, v: 0, m: 17, big: 4, y: -0.03, light: 0.8 }, c15bone: { tile: T.C15D_CLIFF, v: 64, y: -0.03, light: 0.9 }, c15sea: { tile: T.C15A_SEA, v: 17, y: -0.03, light: 1 }, c15grass: { tile: T.C15A_TALL, v: 1, y: -0.03, light: 0.94 }, c15sky: { tile: T.C15A_SKY, v: 0, y: -0.03, light: 1, big: 4 }, c15drift: { tile: T.C15A_TALL, v: 1, y: -3.4, light: 0.86 }, c15leaf: { tile: T.C15C_CANOPY, v: 0, y: -0.03, light: 1, big: 4 } };
 const VERT = `
   vec3 b15 = vec3(aBase.x, 0.0, aBase.y); float up15 = aBase.z, w15 = aBase.w, lean15 = 0.0, low15 = 1.0;
   if (w15 > 0.0) {
@@ -381,6 +388,7 @@ export class Scene3D {
     const S = sceneOf(f), { THREE } = this, m = f.map;
     this.prints = [];
     for (const p of m.prints || []) {
+      if (!laidOn(f, p)) continue;
       const cs = printCanvas(p), w = cs[0].width / (cs[0].pr || PR), h = cs[0].height / (cs[0].pr || PR), tx = cs.map((c) => this.texOf(c)), g = new THREE.BufferGeometry(), x = p.x + 0.5 - w / 2, z = p.y + 0.5 - h / 2;
       g.setAttribute('position', new THREE.Float32BufferAttribute([x, 0.015, z, x, 0.015, z + h, x + w, 0.015, z + h, x + w, 0.015, z], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 1, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
       const mat = new THREE.MeshBasicMaterial({ map: tx[0], transparent: true, depthWrite: false }), me = new THREE.Mesh(g, mat); me.renderOrder = 1; group.add(me); materials.push(mat); this.prints.push({ mat, tx });

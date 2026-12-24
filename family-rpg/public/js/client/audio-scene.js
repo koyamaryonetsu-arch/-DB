@@ -439,6 +439,13 @@ export function kingPhase(enemies = [], track = 'c15d_king') {
   if (swarmFlag(e.rest15d)) return 3;
   return swarmFlag(e.roar15d) || swarmFlag(e.calm15d) ? 1 : 0;
 }
+// 第2章 第1幕: 湯気の 竜（c16a_nobose。戦いの pub c16aKind 'nobose'）… 休み rest16a・たおれた down16a 3 ／ ためて いる 湯気 heat16a 'hot' 1・'cold' 2 ／ ふつう 0（HP の だんは 使わない）
+export function nobosePhase(enemies = [], track = 'c16a_nobose') {
+  const e = track === 'c16a_nobose' && (enemies || []).find((x) => x && x.side !== 'ally' && x.c16aKind === 'nobose');
+  if (!e) return null;
+  if (swarmFlag(e.rest16a) || swarmFlag(e.down16a)) return 3;
+  return e.heat16a === 'hot' ? 1 : e.heat16a === 'cold' ? 2 : 0;
+}
 export function swarmPhase(phase, on) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(phase) || 0)));
   return on ? SWARM_PHASE + n : Math.max(0, Math.floor(Number(phase) || 0));
@@ -621,6 +628,12 @@ export function runPhase(lt, night = false, hasFlag = () => false) {
   try { return hasFlag('c15d_ride') ? (night ? 3 : 0) : 1; } catch { return 1; }
 }
 
+// 第2章 第1幕: 湯けむりの 谷の 曲（c16a_valley）は 湯が できると（c16a_bath）太鼓が ふえる ／ 洞くつの 曲（c16a_cave）は 奥（c16a_cave_2）で 声と 太鼓
+export const STEAM5_TRACK = 'c16a_valley';
+export function steamIntensity(hasFlag = () => false) { try { return hasFlag('c16a_bath') ? 1 : 0.7; } catch { return 0.7; } }
+export const STEAMCAVE5_TRACK = 'c16a_cave';
+export const steamCaveIntensity = (mapId) => (mapId === 'c16a_cave_2' ? 1 : 0.6);
+
 // 第4部 第3章 第4幕 F班: 谷の いちばん 下の 曲（c14d_deep）。1階（c14d_deep_1）0 暗い 形 ／ 2階 1 明るい 形。ほかの 所では 送らない（台本の ['bgm', id, { phase }] の まま）
 export const DEEP_TRACK = 'c14d_deep';
 export function deepPhase(mapId) {
@@ -767,7 +780,7 @@ export class SceneAudio {
     const foes = list.filter((c) => c.side === 'enemy');
     // 第4幕 F班: ほしがりの影が うばった しるしの 数（stolenSeals）が 出て いる 間は HP の だん ＋ うばった 数
     const seals = sealsOf(foes);
-    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
+    const sent = seals !== null ? sealPhase(this.phase, seals) : shellPhase(this.phase, foes) ?? dosunPhase(this.phase, foes) ?? crewPhase(this.phase, foes) ?? kingPhase(foes, this.audio.music?.id) ?? nobosePhase(foes, this.audio.music?.id) ?? sharePhase(swarmPhase(this.phase, swarmOn(foes) || whirlOn(foes) || plateOn(foes) || hoshiWeakOn(foes)), foes);
     if (boss) this.send('phase', sent, (v) => this.audio.setPhase(v));
     // 第4部 第3章 第3幕 F班: ほしがり戦は その 国の 楽器（と、ほかの 組が おわった 国の 楽器）
     if (C14C_TAG_TRACKS.includes(this.audio.music?.id)) this.sendTags(landTags(landOfFoes(foes), hasFlag));
@@ -806,6 +819,8 @@ export class SceneAudio {
     else if (id === VILLAGE5_TRACK && Number.isFinite(st.villageIntensity)) this.send('intensity', st.villageIntensity, (v) => this.audio.setIntensity(v));
     else if (id === JUNGLE5_TRACK && Number.isFinite(st.jungleIntensity)) this.send('intensity', st.jungleIntensity, (v) => this.audio.setIntensity(v));
     else if (id === BONE5_TRACK && Number.isFinite(st.boneIntensity)) this.send('intensity', st.boneIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === STEAM5_TRACK && Number.isFinite(st.steamIntensity)) this.send('intensity', st.steamIntensity, (v) => this.audio.setIntensity(v));
+    else if (id === STEAMCAVE5_TRACK && Number.isFinite(st.steamCaveIntensity)) this.send('intensity', st.steamCaveIntensity, (v) => this.audio.setIntensity(v));
     if (id === CREW5_TRACK) this.send('phase', CREW5_FIELD, (v) => this.audio.setPhase(v));
     if (id === RUN5_TRACK && Number.isFinite(st.runPhase)) this.send('phase', st.runPhase, (v) => this.audio.setPhase(v));
     if (id === BACK5_TRACK && st.backPhase !== null && st.backPhase !== undefined) this.send('phase', st.backPhase, (v) => this.audio.setPhase(v));
@@ -851,6 +866,8 @@ export class SceneAudio {
     else if (areaTrack === VILLAGE5_TRACK) intensity = villageIntensity(hasFlag);
     else if (areaTrack === JUNGLE5_TRACK) intensity = jungleIntensity(mapId);
     else if (areaTrack === BONE5_TRACK) intensity = boneIntensity(mapId, !!f.qs?.kg);
+    else if (areaTrack === STEAM5_TRACK) intensity = steamIntensity(hasFlag);
+    else if (areaTrack === STEAMCAVE5_TRACK) intensity = steamCaveIntensity(mapId);
     else if (areaTrack === C9B_UNDER_TRACK) intensity = pillarIntensity(pillarStageOf(game, hasFlag));
     else if (areaTrack === C10R_RUN_TRACK) intensity = lavaIntensity(lavaStageOf(game));
     else if (areaTrack === C10B_WHITE_TRACK) intensity = alertIntensity(alertStageOf(game));
@@ -926,6 +943,8 @@ export class SceneAudio {
       jungleIntensity: jungleIntensity(mapId),
       boneIntensity: boneIntensity(mapId, !!f.qs?.kg),
       runPhase: runPhase(f.qs?.lt, night, hasFlag),
+      steamIntensity: steamIntensity(hasFlag),
+      steamCaveIntensity: steamCaveIntensity(mapId),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };
