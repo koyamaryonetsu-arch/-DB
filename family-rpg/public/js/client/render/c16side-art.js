@@ -81,7 +81,7 @@ export function ice16(kind, sprite) { // sprite(名前) … その 生き物の 
   path(g, BODY); g.fillStyle = fill; g.fill(); g.save(); path(g, BODY); g.clip();
   const lit = g.createRadialGradient(38, 34, 4, 38, 34, 34); lit.addColorStop(0, h > 2 ? 'rgba(255,255,240,0.95)' : 'rgba(236,252,255,0.75)'); lit.addColorStop(1, 'rgba(236,252,255,0)'); g.fillStyle = lit; g.fillRect(0, 0, IW, IH);
   if (src) {
-    const k = Math.min(54 / src.width, 44 / src.height), w = src.width * k, y1 = 57, w0 = Math.round(src.width * k * R), h0 = Math.round(src.height * k * R);
+    const k = Math.min(52 / src.width, 38 / src.height), w = src.width * k, y1 = 49, w0 = Math.round(src.width * k * R), h0 = Math.round(src.height * k * R);
     const col = hold(w0, h0), x = col.getContext('2d'); x.imageSmoothingEnabled = k * R < 1; x.drawImage(src, 0, 0, w0, h0);
     const sh = hold(w0 + 40, h0 + 40), y = sh.getContext('2d'); y.drawImage(col, 20, 20); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#23467c'; y.fillRect(0, 0, sh.width, sh.height);
     const at = [38 - w / 2, y1 - src.height * k], pad = 20 / R;

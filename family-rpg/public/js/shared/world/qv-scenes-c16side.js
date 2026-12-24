@@ -141,12 +141,12 @@ const ICE = {
     return true;
   },
   objs(g) {
-    const st = g.st, b = buddyStage(g.os.char.flags), pal = b ? [{ id: 'pal', s: `c15_buddy${b > 1 ? `_${b}` : ''}_${st.clear ? 'joy' : 'sit'}`, x: 38.6, y: 46.2, d: 'right' }] : [];
+    const st = g.st, b = buddyStage(g.os.char.flags), pal = b ? [{ id: 'pal', s: `c15_buddy${b > 1 ? `_${b}` : ''}_${st.clear ? 'joy' : 'sit'}`, x: 39.2, y: 45.9, d: 'right' }] : [];
     return st.i < 0 ? pal : [...pal, { id: `ice${st.i}`, s: `ice16:${st.i}:${st.clear ? 3 : Math.min(2, st.no.size)}`, x: ICE28.x, y: ICE28.y }];
   },
   hud(g) {
     const st = g.st; if (st.i < 0) return {}; const n = st.no.size, q = SHADOW28[st.i];
-    return { t: '氷の中の昔話', n: `${st.done.size}／${FULL}`, s: st.clear ? `${q.a}だ！` : n ? `ヒント：${q.hint.slice(0, n).join('。')}` : '氷に近づいて、かげを当てよう' };
+    return { t: '氷の中の昔話', n: `${st.done.size}／${FULL}`, s: st.clear ? `${q.a}だ！` : n ? q.hint.slice(0, n).map((t) => `・${t}`).join('\n') : '氷に近づいて、かげを当てよう' };
   },
   look: () => ({ x: ICE28.x, y: ICE28.y - 1 }),
   glow: () => [[ICE28.x, ICE28.y - 1, 2.6]],
