@@ -114,6 +114,20 @@ test('家族: だれが つけるか 聞く（まだの 人が 上）・えら�
   assert.deepEqual([world.data.names.cave.n, world.data.names.cave.by], ['ソラの村', 'ソラ']);
 });
 
+test('えらばれた 人が、「だれが 付ける？」の 間に もう いなく なって いた: 止まらず、始めた 人が かわりに', async () => {
+  for (const how of ['quit', 'gone']) {
+    const world = fixedWorld(15107, { offline: false, checkPassword: () => true }), A = await join(world, 'ソラ'), H = await join(world, 'ハナ'), tick = () => new Promise((r) => setImmediate(r));
+    await party(world, A, H); putLandName(world, 'beach', 'ア', 'ソラ'); A.landText = 'ソラの村';
+    const r = run(world, [A, H], [['nameLand', 'camp'], ['say', null, '次']]); await tick();
+    if (how === 'quit') world.handle(H.s, { t: 'quit' }, H.conn);
+    else { world.disconnect(H.s, H.conn); for (let k = 0; k < 3700 && world.sessions.has(H.s.id); k++) world.tick(50); }
+    assert.ok(world.runs.has(r.id), how);
+    await play(A, { max: 400 }); // ハナ（上）を えらぶ
+    assert.ok(said(A, '通信が、途切れた') && said(A, '次'), how);
+    assert.deepEqual([world.data.names.camp.n, world.data.names.camp.by, world.runs.size, !!A.s.busy], ['ソラの村', 'ソラ', 0, false], how);
+  }
+});
+
 test('同時: 先に 決めた 人の 名前が のこり、あとの 人の 名前は またの名・かえるのは 1回だけ', async () => {
   const world = fixedWorld(15103), A = await join(world, 'ソラ'), H = await join(world, 'ハナ');
   A.landText = 'ソラの浜'; H.landText = 'ハナの浜';
