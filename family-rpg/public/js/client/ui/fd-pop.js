@@ -1,6 +1,7 @@
 // 家族ダンジョンの 一覧（絵の ある 大きな 札）。ダンジョンを 選ぶ・★を 選ぶ（world/family-dungeon.js の pick）
 //   p.rows: [{ name, line, art … 魔物の 絵, star … クリアした ★ / of, done, off … まだ（？？？）}]・さいごの 行は やめる／もどる
 import { el, ListMenu } from './dom.js';
+import { LOW } from './land-css.js';
 import { personArt, personFine } from '../battle-mon-state.js';
 
 const CSS = `
@@ -21,7 +22,17 @@ const CSS = `
 .fd-pop .fd-n { font-weight: bold; font-size: 1.12em; color: #fff; }
 .fd-pop .fd-s { color: #ffd23f; letter-spacing: 0.08em; margin-left: 0.4em; }
 .fd-pop .fd-l { font-size: 0.92em; }
-.fd-pop .fd-q { text-align: center; }`;
+.fd-pop .fd-q { flex: none; text-align: center; margin-top: 0.4em; }
+/* スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる */
+@media ${LOW} {
+  .fd-pop { padding: 0.45em 0.7em 0.5em; }
+  .fd-pop h2 { margin-bottom: 0.25em; font-size: 1.1em; }
+  .fd-pop .menu.fd-rows { gap: 0.3em; }
+  .fd-pop .menu .item.fd-row { min-height: 3.5em; padding: 0.15em 0.6em; }
+  .fd-pop .menu .item.fd-row.end { min-height: 2.1em; }
+  .fd-pop .fd-ic { width: 3.2em; height: 3.2em; }
+  .fd-pop .fd-ic.q span { font-size: 1.6em; }
+}`;
 function css() { if (!document.getElementById('fd-pop-css')) document.head.append(el('style', { id: 'fd-pop-css', text: CSS })); }
 function icon(art) {
   const w = el('span', { class: 'fd-ic' }), put = () => { const c = personArt({ mon: art }), d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); w.replaceChildren(d); };
@@ -45,7 +56,7 @@ export function fdPop(sp, p, title, options, spectator, who) {
     const close = () => finish(last), watch = { onNav: (a) => { if (a === 'a' || a === 'b') finish(0); } };
     sp.popClose = close;
     if (spectator) {
-      box.append(...p.rows.map((r) => el('div', { class: `menu item fd-row${r.off ? ' off' : ''}` }, row(r))), el('div', { class: 'fd-q muted', text: `（${who || '家族'}が選んでいます…）` }));
+      box.append(el('div', { class: 'menu fd-rows' }, ...p.rows.map((r) => el('div', { class: `item fd-row${r.off ? ' off' : ''}` }, row(r)))), el('div', { class: 'fd-q muted', text: `（${who || '家族'}が選んでいます…）` }));
       document.getElementById('ui').append(box);
       g.input.push(watch);
       timer = setTimeout(() => finish(0), 6000);
