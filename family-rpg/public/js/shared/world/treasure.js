@@ -539,7 +539,7 @@ async function hunterTalk(run) {
     if (!give(1, 'overworld')) return;
     c.flags.tm_intro = true;
     say('持っている地図は、メニューの「道具」で見られるぞ。',
-      '洞窟から出たい時は、入ってきた階段か、帰り道の羽を使うとよい。',
+      '洞窟から出たい時は、入ってきた階段か、導きの糸か、帰り道の羽を使うとよい。',
       '魔物を倒すと、宝の地図を落とすこともあるそうじゃ。\nがんばりなされ！');
     world.markDirty();
     return;

@@ -106,7 +106,7 @@ export function updateDrum(f) {
   if (hide) { if (f.drumEl) { f.drumEl.remove(); f.drumEl = null; } f.drumN = null; return; }
   const now = f.game.sky?.now?.() ?? Date.now(), n = Math.floor(now / DRUM), p = now % DRUM, dx = d.x + 0.5 - f.me.x, dy = d.y + 0.5 - f.me.y, far = Math.hypot(dx, dy);
   if (f.drumN !== n) { if (f.drumN !== null && f.drumN !== undefined) f.game.audio?.sfx?.(far < 14 ? 'c15_dondoko' : 'c15_dondoko_far'); f.drumN = n; }
-  if (!f.drumEl) { f.drumEl = document.createElement('div'); f.drumEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden'; f.drumEl.append(document.createElement('i')); document.getElementById('ui').append(f.drumEl); }
+  if (!f.drumEl) { f.drumEl = document.createElement('div'); f.drumEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden'; f.drumEl.append(document.createElement('i')); document.getElementById('ui').append(f.drumEl); }
   const e = f.drumEl.firstChild, W = f.drumEl.clientWidth, H = f.drumEl.clientHeight, a = Math.atan2(dy, dx);
   let k = 0;
   for (const h of HITS) { const q = (p - h) / 380; if (q >= 0 && q < 1) k = Math.max(k, (1 - q) * (1 - q)); }
@@ -148,7 +148,7 @@ export function updateFace(f, dt) {
   f.faceK = Math.max(0, Math.min(1, (f.faceK || 0) + (to ? dt / 1300 : -dt / 900)));
   if (f.faceK <= 0) { f.faceEl?.remove(); f.faceEl = null; return; }
   const ui = document.getElementById('ui');
-  if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; ui.prepend(f.faceEl); }
+  if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2'; ui.prepend(f.faceEl); }
   const W = ui.clientWidth, H = ui.clientHeight, r = Math.min(2, globalThis.devicePixelRatio || 1), c = f.faceEl;
   if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
   const g = c.getContext('2d'), k = f.faceK * f.faceK * (3 - 2 * f.faceK);
@@ -166,7 +166,7 @@ export function updateFar(f, dt) {
   const ui = document.getElementById('ui');
   if (!f.farEl) {
     const c = f.farEl = document.createElement('canvas'); c.width = 640; c.height = 300;
-    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
+    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:-2;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
     ui.prepend(c); drawFar(c.getContext('2d'), f.farDir);
   }
   f.farEl.style.opacity = String(f.farK);

@@ -136,7 +136,7 @@ export const ITEMS = {
   return_wing: {
     name: '帰り道の羽', type: 'use', price: 25, target: 'self', battle: false, field: true,
     effect: { type: 'warp' },
-    desc: '一度行った町や村へひとっ飛びでもどれる羽。',
+    desc: '一度行った町や村へ、仲間とひとっ飛びでもどれる羽。',
   },
   smoke_ball: {
     name: 'けむり玉', type: 'use', price: 30, target: 'self', battle: true, field: false,

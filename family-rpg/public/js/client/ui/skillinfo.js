@@ -240,6 +240,9 @@ function itemLines(it) {
 // どこで 使えるか（第27回 メニューの 道具）
 export function itemWhereText(it) {
   if (!it || it.type !== 'use') return '';
+  // 場所が 変わる 道具: 使える 地図の きまりは shared/data/warp-kinds.js
+  if (it.effect?.type === 'warp') return '使える所：外・町・洞窟や塔の中・地下や空の上の世界（戦いと秘密のダンジョンでは使えない）';
+  if (it.effect?.type === 'exit') return '使える所：ダンジョン・空に浮かぶ島・地下の世界';
   if (it.battle && it.field) return '使える所：戦い・フィールド';
   if (it.battle) return '使える所：戦いだけ';
   if (it.field) return '使える所：フィールドだけ（戦いでは使えない）';
