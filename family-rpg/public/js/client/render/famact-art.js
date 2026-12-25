@@ -66,7 +66,8 @@ export function putMon(x, c, X, Y, face, { rot = 0, sx = 1, sy = 1, a = 1, white
   if (white) { x.globalAlpha *= wa; x.drawImage(white, -c.w / 2, -c.h + c.foot, c.w, c.h); }
   x.restore();
 }
-export function shadow(x, X, Y, r) { x.fillStyle = 'rgba(20,14,30,0.25)'; x.beginPath(); x.ellipse(X, Y, r, r * 0.22, 0, 0, TAU); x.fill(); }
+export const save = { q: 0 }; // 軽く する 段（0 … ぜんぶ 出す。client/famact.js の pace が きめる）
+export function shadow(x, X, Y, r) { if (save.q > 1) return; x.fillStyle = 'rgba(20,14,30,0.25)'; x.beginPath(); x.ellipse(X, Y, r, r * 0.22, 0, 0, TAU); x.fill(); }
 
 // ───── ふる・とばす ─────
 // 武器の 光の あと。u 0〜1、alt … 1ふりごとに 上から・下から
@@ -102,7 +103,21 @@ export function shotDraw(x, X, Y, d, t) {
   x.globalAlpha = 1; star(x, 0, 0, 0.32, t / 90, '#fff8c8'); x.restore();
 }
 export function star(x, X, Y, r, rot, c, n = 4, inn = 0.32) { x.fillStyle = c; x.beginPath(); for (let i = 0; i < n * 2; i++) { const a = rot + (i * Math.PI) / n, q = i % 2 ? r * inn : r; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.fill(); }
+// 文字と ハートは、いちど かいた 絵を おぼえて おく（ふちどりの 文字を 毎コマ かくと 古い スマホで 重い）
+const kept = new Map();
+function keep(key, w, h, fn) {
+  let c = kept.get(key);
+  if (c) { kept.delete(key); kept.set(key, c); return c; } // さいきん 使った 物を 後ろへ
+  c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); fn(c.getContext('2d'), c);
+  kept.set(key, c); if (kept.size > 90) kept.delete(kept.keys().next().value);
+  return c;
+}
+const pxOf = (x, h) => { const m = x.getTransform(), p = h * Math.hypot(m.a, m.b); return p < 48 ? Math.max(4, Math.ceil(p)) : Math.ceil(p / 8) * 8; };
 export function heart(x, X, Y, r, on = 1, c = '#ff4f6d') {
+  const q = pxOf(x, r), v = keep(`h${q}|${on ? c : 0}`, q * 4, q * 4, (g) => heartPath(g, q * 2, q * 2, q, on, c));
+  x.drawImage(v, X - r * 2, Y - r * 2, r * 4, r * 4);
+}
+function heartPath(x, X, Y, r, on, c) {
   const p = (k) => { x.beginPath(); x.moveTo(X, Y + r * 0.9 * k); x.bezierCurveTo(X - r * 1.5 * k, Y - r * 0.1, X - r * 0.8 * k, Y - r * 1.15 * k, X, Y - r * 0.35 * k); x.bezierCurveTo(X + r * 0.8 * k, Y - r * 1.15 * k, X + r * 1.5 * k, Y - r * 0.1, X, Y + r * 0.9 * k); x.fill(); };
   x.fillStyle = LINE; p(1.28); x.fillStyle = on ? c : '#5a5468'; p(1);
   if (on) { x.fillStyle = 'rgba(255,255,255,0.75)'; x.beginPath(); x.ellipse(X - r * 0.45, Y - r * 0.4, r * 0.24, r * 0.16, -0.6, 0, TAU); x.fill(); }
@@ -167,7 +182,7 @@ export function orbDraw(x, X, Y, k, t, c = null) {
 // ───── きらめき・はじける 絵 ─────
 export class Sparks {
   constructor() { this.l = []; }
-  add(o) { if (this.l.length > 130) this.l.shift(); this.l.push({ t: 0, vx: 0, vy: 0, g: 0, r: 0.2, life: 400, c: '#fff', rot: 0, vr: 0, ...o }); }
+  add(o) { if (save.q && o.k !== 'text' && o.k !== 'flash' && o.k !== 'ring' && (this.n = (this.n || 0) + 1) % (save.q + 1)) return; if (this.l.length > 130 >> save.q) this.l.shift(); this.l.push({ t: 0, vx: 0, vy: 0, g: 0, r: 0.2, life: 400, c: '#fff', rot: 0, vr: 0, ...o }); }
   // 当たった
   hit(X, Y, d, big = 1) {
     this.add({ k: 'flash', x: X, y: Y, r: 0.95 * big, life: 130 }); this.add({ k: 'ring', x: X, y: Y, r: 0.9 * big, life: 220, c: '#fff3b0' });
@@ -194,7 +209,11 @@ export class Sparks {
   }
 }
 export function words(x, s, X, Y, h, c = '#fff', align = 'center') {
-  x.save(); x.translate(X, Y); x.scale(h / 20, h / 20); x.font = `bold 20px ${words.font || 'sans-serif'}`; x.textAlign = align; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.strokeStyle = LINE; x.lineWidth = 5; x.strokeText(s, 0, 0); x.fillStyle = c; x.fillText(s, 0, 0); x.restore();
+  const q = pxOf(x, h), f = `bold ${q}px ${words.font || 'sans-serif'}`, key = `w${q}|${c}|${s}`;
+  let v = kept.get(key);
+  if (!v) { x.save(); x.font = f; const w = x.measureText(s).width; x.restore(); v = keep(key, w + q * 0.6, q * 1.7, (g, cv) => { g.font = f; g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = LINE; g.lineWidth = q / 4; g.strokeText(s, q * 0.3, cv.height / 2); g.fillStyle = c; g.fillText(s, q * 0.3, cv.height / 2); }); } else keep(key);
+  const z = h / q, w = v.width * z, H = v.height * z;
+  x.drawImage(v, align === 'left' ? X - h * 0.3 : align === 'right' ? X - w + h * 0.3 : X - w / 2, Y - H / 2, w, H);
 }
 
 // ───── ボスの わざ ─────

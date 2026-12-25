@@ -174,10 +174,13 @@ function bush(x, X, base, r, c, s) {
   for (const [k, dy, q] of [[1, 0.1, 1], [0, 0, 0.94], [2, -0.22, 0.45]]) { x.fillStyle = c[k]; for (let i = -1; i <= 1; i++) { x.beginPath(); x.arc(X + i * r * 0.75 * (k === 2 ? 0.7 : 1), base - r * (i ? 0.3 : 0.55) + dy * r, r * (0.62 + rnd(s, i + 5) * 0.15) * q, 0, 7); x.fill(); } }
 }
 
+// 空と 穴の おくの 色は、画面と 同じ 大きさの 絵に して おく（毎コマ ぬると 重い）
+export function paintSky(theme, w, h, top) { const cv = mk(w, h), x = cv.getContext('2d', { alpha: false }), g = x.createLinearGradient(0, 0, 0, top); THEMES[theme].sky.forEach(([p, c]) => g.addColorStop(p, c)); x.fillStyle = g; x.fillRect(0, 0, w, h); return cv; }
+export function paintPit(theme, w, h) { const cv = mk(w, h), x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 0, h); THEMES[theme].pit.forEach((c, i) => g.addColorStop([0, 0.3, 1][i], c)); x.fillStyle = g; x.fillRect(0, 0, w, h); return cv; }
 // ───── 地面（16マスずつ）─────
 export const CW = 16;
 export function paintChunk(L, themeOf, cx, k) {
-  const cv = mk(CW * k, SIDE_H * k), x = cv.getContext('2d'), x0 = cx * CW;
+  const cv = mk(CW * k + 1, SIDE_H * k + 1), x = cv.getContext('2d'), x0 = cx * CW; // 1画素 多め（つぎ目が あかない ように）
   x.scale(k, k); x.translate(-x0, 0); x.lineJoin = x.lineCap = 'round';
   const at = (a, b) => cellAt(L, a, b), solid = (a, b) => at(a, Math.max(0, b)) === 1, xs = [];
   for (let X = Math.max(0, x0 - 1); X <= Math.min(L.w - 1, x0 + CW); X++) xs.push([X, THEMES[themeOf(X)], themeBase(themeOf(X))]);
@@ -199,8 +202,8 @@ export function paintChunk(L, themeOf, cx, k) {
 }
 // 地面の もっと 下（たて持ちの スマホで ボタンの うしろに 見える 所）。16マスで くり返す
 export function paintDeep(theme, k) {
-  const T = THEMES[theme], H = 9, cv = mk(CW * k * 0.6, H * k * 0.6), x = cv.getContext('2d'); x.scale(k * 0.6, k * 0.6);
-  x.fillStyle = grad(x, 0, H, [...(['fort', 'castle'].includes(themeBase(theme)) ? [[0, T.soil[2]]] : [[0, T.soil[1]], [0.09, T.soil[1]], [0.16, T.soil[2]]]), [0.45, T.deep], [1, '#1b1220']]); x.fillRect(0, 0, CW, H);
+  const T = THEMES[theme], H = 9, cv = mk(CW * k + 1, H * k + 1), x = cv.getContext('2d'); x.scale(k, k);
+  x.fillStyle = grad(x, 0, H, [...(['fort', 'castle'].includes(themeBase(theme)) ? [[0, T.soil[2]]] : [[0, T.soil[1]], [0.09, T.soil[1]], [0.16, T.soil[2]]]), [0.45, T.deep], [1, '#1b1220']]); x.fillRect(0, 0, CW + 1, H + 1);
   for (let i = 0; i < 46; i++) { const X = rnd(i, 201) * CW, Y = 0.3 + rnd(i, 202) * 7, r = 0.1 + rnd(i, 203) * 0.3; for (const d of [-CW, 0, CW]) { x.globalAlpha = 0.28 * (1 - Y / 8); x.fillStyle = '#120b14'; x.beginPath(); x.ellipse(X + d, Y + 0.07, r * 1.3, r, 0, 0, 7); x.fill(); x.fillStyle = T.stone; x.beginPath(); x.ellipse(X + d, Y, r * 1.25, r * 0.9, 0, 0, 7); x.fill(); } }
   return cv;
 }

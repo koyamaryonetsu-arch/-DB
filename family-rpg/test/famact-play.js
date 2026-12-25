@@ -8,7 +8,7 @@ import { SIDE_H } from '../public/js/shared/data/famact.js';
 import { foePos, solidAt, cellAt, bossAt, vineP, moverAt, crumAt, bombsOf } from '../public/js/shared/famact-phys.js';
 
 let T = 5000; // 画面の 時計（サーバーの 時計とは ずれて いる）
-export const clock = { get now() { return T; } };
+export const clock = { get now() { return T; }, set now(v) { T = v; } }; // set … 本物の 時計で 動かす 道具から
 const noop = () => {};
 const art = { mon: noop, hero: noop, warmHero: noop, white: noop, size: noop, close: noop };
 

@@ -36,7 +36,7 @@ test('2つ目の 扉: まだの 間は「？？？」・1つ目の ★1を ク�
   await withReady(true, async () => {
     assert.match(await press(world, bots, A, 9, 0), /おいかけっこの森.*★をクリアすると開く/); assert.equal(world.fdRuns?.size || 0, 0);
     markClear(B.s.char, FD_LIST[0], 1); // 家族の 1人が 開いて いれば よい
-    const t = await press(world, bots, A, 9, 0); assert.match(t, /レベルは関係なし/); assert.ok(!t.includes('めやす'));
+    const t = await press(world, bots, A, 9, 0); assert.match(t, /初めてでも、だいじょうぶ/); assert.ok(!t.includes('めやす'));
     await tick(world, bots, 4); assert.ok(bots.every((b) => SIDE_MAPS.includes(b.s.map)));
   });
 });

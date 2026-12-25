@@ -6,8 +6,8 @@
 import { levelOf, ARMS, FOES, BOSS, HEARTS, DOWN_MS, SEND_MS, SIDE_H, SIDE_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
-import { paintLayers, paintChunk, paintDeep, darkness, CW, THEMES } from './render/famact-bg.js';
-import { SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossShots, star } from './render/famact-art.js';
+import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
+import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossShots, star } from './render/famact-art.js';
 import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -29,7 +29,7 @@ body.famact-on #btn-b::after{content:'ジャンプ'}
 `;
 
 export class SideGame {
-  constructor(game) { this.game = game; this.st = null; this.el = null; }
+  constructor(game) { this.game = game; this.st = null; this.el = null; this.q = 0; }
   get here() { return String(this.game.field?.mapId || '').startsWith('famdun_side'); }
 
   // 毎コマ（game.js の frame から）。true … この 画面を 出して いる（フィールドは 動かさない）
@@ -39,6 +39,7 @@ export class SideGame {
     const now = performance.now();
     if (!this.st) { if (now - (this.askAt || 0) > 900) { this.askAt = now; this.game.net.send({ t: 'fa', e: [['s']] }); } this.blank(); return true; }
     this.tick(Math.min(100, dt), now);
+    this.pace(now); // 大きさを 変えると 絵が 消えるので、かく 前に
     this.draw(Math.min(100, dt), now);
     this.game.field.heroes.tick();
     return true;
@@ -72,14 +73,26 @@ export class SideGame {
     document.body.classList.remove('famact-on');
     this.game.bgmTimer = 0; this.game.field.resize?.();
   }
-  resize() {
-    const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, r = Math.min(2, globalThis.devicePixelRatio || 1, Math.sqrt(2.2e6 / (w * h)));
+  resize() { save.q = this.q; this.size(); this.art.size(this.k); this.layers = {}; this.chunks = new Map(); }
+  size() {
+    const w = this.el.clientWidth || innerWidth, h = this.el.clientHeight || innerHeight, r = Math.min([2, 2, 1.5, 1.1][this.q], globalThis.devicePixelRatio || 1, Math.sqrt(2.2e6 / (w * h)));
     this.W = w; this.H = h; this.r = Math.max(0.75, r);
     this.cv.width = Math.round(w * this.r); this.cv.height = Math.round(h * this.r);
     this.u = Math.min(w / 11.4, h / 9.6); // 1マス（CSS の 画素）。たて持ちは 11マス半・よこ持ちは 高さ 9マス半が 見える
     this.k = this.u * this.r;
-    this.art.size(this.k); this.layers = {}; this.chunks = new Map();
   }
+  // 古い 機械: コマが おそい 時だけ、飾りの 粒と 影 → 絵の 細かさ → 遠くの 景色 の じゅんに へらす（3段）。へらしても 速く ならない 時は もどす（省エネで 30コマの 機械など）
+  pace(now) {
+    const P = this.pc ||= { t: 0, n: 0, from: 0, wait: now + 3000 };
+    const gap = now - P.t; P.t = now;
+    if (now < P.wait || gap > 400 || this.st?.wipe) { P.n = 0; return; } // はじめ・場面の 切りかわり・画面を はなれた 時は 数えない
+    if (!P.n++) { P.from = now; return; }
+    if (now - P.from < 1800) return;
+    const ms = (now - P.from) / (P.n - 1); P.n = 0;
+    if (P.try) { if (ms > P.try * 0.93) { P.bad = (P.bad || 0) + 1; if (P.bad > 1 || this.q > 2) { this.lighten(P.base); P.stop = true; } } else P.bad = 0; P.try = 0; }
+    if (ms > 19.6 && !P.stop && this.q < 3) { if (!P.bad) P.base = this.q; P.try = ms; this.lighten(this.q + 1); P.wait = now + 700; }
+  }
+  lighten(q) { const k = this.k; this.q = save.q = q; this.size(); if (k !== this.k) { this.layers = {}; this.chunks = new Map(); } }
   blank() { this.x.fillStyle = '#1a1740'; this.x.fillRect(0, 0, this.cv.width, this.cv.height); }
 
   // ───── そうさ（左右・ジャンプ B・攻撃 A だけ）─────
@@ -453,16 +466,29 @@ export class SideGame {
     // 遠くの 景色
     const base = themeBase(Z.theme), near = (X, e = 4) => X > cx - e && X < cx + vw + e; // 画面の 近くだけ かく
     x.setTransform(1, 0, 0, 1, 0, 0);
-    if (!this.sky || this.sky.id !== Z.theme || this.sky.h !== this.cv.height) { const g = x.createLinearGradient(0, 0, 0, this.cv.height * (down + 0.05)); T.sky.forEach(([p, c]) => g.addColorStop(p, c)); this.sky = { id: Z.theme, h: this.cv.height, g }; }
-    x.fillStyle = this.sky.g; x.fillRect(0, 0, this.cv.width, this.cv.height);
-    const layers = (this.layers[Z.theme] ||= paintLayers(Z.theme, k)), line = (11 - cy) * k; // 地面の 線（画面の 画素）
-    for (const l of layers) { const w = l.per * k, h = l.tall * k, X = -(((cx - Z.x0) * l.f * k + (l.go ? (now / 1000) * l.go * k : 0)) % w + w) % w, Y = down * this.cv.height + (line - down * this.cv.height) * (0.25 + l.f * 0.7) + l.base * k - h; for (let q = X; q < this.cv.width; q += w) x.drawImage(l.cv, Math.floor(q), Y, Math.ceil(w) + 1, h); }
-    if (line < this.cv.height) { const g = x.createLinearGradient(0, line, 0, line + 6 * k); T.pit.forEach((c, i) => g.addColorStop([0, 0.3, 1][i], c)); x.fillStyle = g; x.fillRect(0, line, this.cv.width, this.cv.height - line); } // 穴の おく
+    const cw = this.cv.width, ch = this.cv.height, px = Math.round(cx * k), py = Math.round(cy * k);
+    if (!this.sky || this.sky.id !== Z.theme || this.sky.k !== k || this.sky.w !== cw || this.sky.h !== ch) { this.sky = { id: Z.theme, k, w: cw, h: ch, cv: paintSky(Z.theme, cw, ch, ch * (down + 0.05)), pit: paintPit(Z.theme, cw, Math.ceil(6 * k)) }; for (const id of Object.keys(this.layers)) if (id.replace('~', '') !== Z.theme) delete this.layers[id]; } // 前の 場面の 絵は すてる（メモリー）
+    x.drawImage(this.sky.cv, 0, 0);
+    const layers = (this.layers[Z.theme] ||= paintLayers(Z.theme, k)), line = Math.round((11 - cy) * k); // 地面の 線（画面の 画素）
+    let full = true; for (let X = Math.floor(cx); full && X <= cx + vw; X++) full = solidAt(L, X, 11) && solidAt(L, X, 12) && solidAt(L, X, 13); // 画面の はしから はしまで 地面（その 下の 景色は 見えない）
+    const under = full ? line + 2 : Math.ceil(line + (T.pit[1][0] === '#' ? 1.8 : 6) * k); // これより 下は 地面や 穴の 色で かくれる
+    x.save(); x.beginPath(); x.rect(0, 0, this.cv.width, Math.max(0, under)); x.clip();
+    for (const l of layers) { if (this.q > 2 && l !== layers[0] && l !== layers[layers.length - 1]) continue; const w = l.per * k, h = l.tall * k, X = -(((cx - Z.x0) * l.f * k + (l.go ? (now / 1000) * l.go * k : 0)) % w + w) % w, Y = Math.round(down * this.cv.height + (line - down * this.cv.height) * (0.25 + l.f * 0.7) + l.base * k - h); for (let q = X; q < this.cv.width; q += w) x.drawImage(l.cv, Math.floor(q), Y, Math.ceil(w) + 1, Math.ceil(h)); }
+    x.restore();
+    if (line < ch && !full) { x.drawImage(this.sky.pit, 0, line); const y = line + this.sky.pit.height; if (y < ch) { x.fillStyle = T.pit[2]; x.fillRect(0, y, cw, ch - y); } } // 穴の おく
     // せかい（1マス = 1）
-    x.setTransform(k, 0, 0, k, -Math.round(cx * k), -Math.round(cy * k));
-    if (cy + vh > SIDE_H) { const q = (this.layers[`${Z.theme}~`] ||= paintDeep(Z.theme, k)); for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) { x.save(); x.beginPath(); let go = false; for (let X = c * CW; X < c * CW + CW; X++) if (solidAt(L, X, SIDE_H - 1)) { x.rect(X - 0.02, SIDE_H - 0.05, 1.04, 10); go = true; } if (go) { x.clip(); x.drawImage(q, c * CW, SIDE_H - 0.05, CW + 0.03, 9); } x.restore(); } }
+    x.setTransform(k, 0, 0, k, -px, -py);
+    if (cy + vh > SIDE_H) {
+      const q = (this.layers[`${Z.theme}~`] ||= paintDeep(Z.theme, k)), y = Math.round((SIDE_H - 0.05) * k) - py, X0 = Math.floor(cx), X1 = Math.floor(cx + vw);
+      x.save(); x.setTransform(1, 0, 0, 1, 0, 0);
+      if (!full) { x.beginPath(); for (let X = X0; X <= X1; X++) if (solidAt(L, X, SIDE_H - 1)) { let e = X; while (e < X1 && solidAt(L, e + 1, SIDE_H - 1)) e++; const a = Math.round(X * k) - px; x.rect(a, y, Math.round((e + 1) * k) - px - a, ch); X = e; } x.clip(); }
+      for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) x.drawImage(q, Math.round(c * CW * k) - px, y);
+      x.restore();
+    }
     for (const l of L.lifts) if (Math.abs(l.x0 - cx - vw / 2) < vw) { const q = s.lifts.get(l.id), y = q.yy ?? liftY(l, q, t); let n = b.on === l.id && !s.down ? 1 : 0; for (const o of s.ps.values()) if (o !== s.my && o.on === l.id) n++; liftDraw(x, l, y, n, now, Z.theme); }
-    for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) { let q = this.chunks.get(c); if (q === undefined) { q = paintChunk(L, (X) => L.stages.find((z) => X < z.x1 + 6)?.theme || 'fort', c, k); this.chunks.set(c, q); if (this.chunks.size > 7) this.chunks.delete(this.chunks.keys().next().value); } if (q) x.drawImage(q, c * CW, 0, CW, SIDE_H); }
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) { let q = this.chunks.get(c); if (q === undefined) { q = paintChunk(L, (X) => L.stages.find((z) => X < z.x1 + 6)?.theme || 'fort', c, k); this.chunks.set(c, q); if (this.chunks.size > 5) this.chunks.delete(this.chunks.keys().next().value); } if (q) x.drawImage(q, Math.round(c * CW * k) - px, -py); }
+    x.setTransform(k, 0, 0, k, -px, -py);
     if (s.stage === 0) signDraw(x, L.starts[0].x + 4.5, L.starts[0].y);
     if (base === 'cave' && cy < 0) { x.fillStyle = T.soil[1]; x.fillRect(cx - 1, cy - 1, vw + 2, 0.02 - cy + 1); }
     for (const m of L.moves) if (near(m.x0, 14)) moverDraw(x, m, moverAt(m, t), now, base);
@@ -484,7 +510,7 @@ export class SideGame {
     if (s.boss) { const o = this.bo; if (o && s.ph === 'boss') bossShots(x, o, now, s.boss.seg.y); }
     s.shots = s.shots.filter((q) => now - q.t < q.A.fly.life); for (const q of s.shots) shotDraw(x, q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, q.d, now);
     if (T.dark) this.night(x, T, cx, cy, vw, vh, now, bombs);
-    this.names(x, now, cy);
+    if (!s.fin) this.names(x, now, cy); // ゴールの 文字に 重ならない ように
     s.fx.draw(x, dt);
     this.over(x, now, dt);
   }
