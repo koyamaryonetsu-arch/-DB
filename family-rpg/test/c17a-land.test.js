@@ -52,7 +52,13 @@ test('手前の 木が すける: 主人公が 木の 後ろに いる 時だけ
 test('四角い 足跡: 第1〜3章で おなじ 絵。よこも たても まん中で つりあい、つめが 無い', async () => {
   const { squareAt } = await import('../public/js/client/render/square-print.js'); let n = 0, box = 0; for (let y = -1.4; y <= 1.4; y += 0.05) for (let x = -0.95; x <= 0.95; x += 0.05) { const c = squareAt(x, y), a = !!c; assert.equal(a, !!squareAt(-x, y)); assert.equal(a, !!squareAt(x, -y)); if (Math.abs(x) < 0.44 && Math.abs(y) < 0.38) { box++; n += a && c[3] > 0.28; } if (Math.abs(x) > 0.68 || Math.abs(y) > 0.62) assert.ok(!a, `${x} ${y}`); } assert.equal(n, box);
 });
-test('「動けない時はここ」の 見張り: 森が 鳴る 間だけ 休み、おわれば また 見る', async () => {
-  const src = (await import('node:fs')).readFileSync(new URL('../public/js/client/game.js', import.meta.url), 'utf8'); assert.match(src, /if \(this\.busy && this\.script\.running && ringNow\(this\.field\)\.t >= 0\) w\.still = w\.push = 0;/);
-  const f = { map: {}, clock17: 100, actors: new Map([['ring17', { x: 1, y: 1 }]]) }; ringNow(f); f.clock17 += RING17.end * 1000 + 1; assert.equal(ringNow(f).t, -1, '役者が のこって いても おわる'); assert.ok(RING17.end < 15);
+test('「動けない時はここ」の 見張り: 文の 出ない 場面の 間だけ 休み、14.5びょうを すぎれば かならず 元どおり', async () => {
+  const doc = globalThis.document; globalThis.document = undefined; const { Game } = await import('../public/js/client/game.js'), real = performance.now.bind(performance); let t = 1000, up = [];
+  const box = { children: [], classList: { contains: () => false, remove() {} } }, g = Object.assign(Object.create(Game.prototype), { busy: true, watchRun: null, ackRun: null, battleClosing: false, menuOpen: false, stuckT: null, script: { running: true, restUntil: 0 }, input: { busy: false, dir: { x: 0, y: -1 }, stack: [] }, field: { riding: null }, net: { status: 'ok', send() {} }, endScript() {}, waitNote() {}, showRescue() { up.push(t); } });
+  globalThis.document = { getElementById: () => box, querySelectorAll: () => [] }; performance.now = () => t; const run = (ms) => { for (let k = 0; k < ms; k += 100) { t += 100; g.watchStuck(100, false); } };
+  try {
+    const end = t + RING17.end * 1000; g.script.restUntil = end; run(RING17.end * 1000); assert.deepEqual(up, [], '鳴って いる 間は、十字を おしつづけても 出ない');
+    run(4300); assert.ok(up.length && up[0] - end <= 4300, `すぎれば 4びょうで 出る ${up[0] - end}`);
+    up = []; g.input.dir.y = 0; g.script.restUntil = t + 5000; run(5000); const e2 = t; run(15300); assert.ok(up.length && up[0] - e2 <= 15300, '何も おさなくても 15びょうで 出る');
+  } finally { performance.now = real; globalThis.document = doc; }
 });
