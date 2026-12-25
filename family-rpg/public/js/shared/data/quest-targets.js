@@ -10,7 +10,7 @@ import { MAPS, condOk } from '../maps/index.js';
 import { T } from '../tiles.js';
 import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js';
 import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js';
-import { ruraMapOk } from './warp-kinds.js';
+import { ruraMapOk, noNameText } from './warp-kinds.js';
 import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js';
 import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js';
 import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js';
@@ -270,6 +270,7 @@ function hopEdges(c, has, mapId, rura) {
   if (rura && m && ruraMapOk(m)) {
     for (const id of ruraPlaceIds(c?.visited, c?.flags)) {
       const p = ruraPlaceTable()[id];
+      if (noNameText(mapId, p.map, c?.flags)) continue; // 番号の 大地の 中どうしは 飛べない
       out.push({ to: p.map || 'overworld', how: 'rura', name: p.name, place: id });
     }
   }

@@ -41,18 +41,21 @@ export const escapeMapOk = (m) => ['dungeon', 'under', 'open'].includes(warpKind
 //   exit … 糸・リレミトも 使わせない（物語の 場面の とちゅう・空の 船の 甲板。noExitText）
 export function noRuraText(m, flags = null) {
   const n = m?.noRura;
-  if (n?.text && held(n, flags)) return n.text;
-  return noName17(m, flags) ? NO_NAME_TEXT : '';
+  return n?.text && held(n, flags) ? n.text : '';
 }
 export function noExitText(m, flags = null) {
   const n = m?.noRura;
   return n?.exit && held(n, flags) ? n.text : '';
 }
 const held = (n, flags) => (!n.from || !!flags?.[n.from]) && !(n.until && flags?.[n.until]);
-// 番号の 大地（第5部 第3章。野営地で はじめて 名前を よんでから、相棒が 帰って くる まで。空が 白く なって すぐは、鉄の森から 野営地へ 飛んで 帰れる）: 名前が ないので、名もない大地の 中からは 飛べない。糸・リレミトは 使える（洞窟から 歩いて 出る 道が 長い）。
-//   終わりの 幕の 旗が 閉じて いる 時は とめない（しるしが 立たないので、ずっと 飛べなく なって しまう）
-export const NO_NAME_TEXT = '行き先の名前が、番号になっている。\n大地に名前がもどるまで、飛べない';
-const noName17 = (m, flags) => PART5_C17C_OPEN && /^c1[567]/.test(m?.id || '') && !!flags?.[C17C.start] && !flags[C17C_HOME] && (PART5_C17D_OPEN || !flags[C17C.act3]);
+// 番号の 大地（第5部 第3章。野営地で はじめて 名前を よんでから、相棒が 帰って くる まで。空が 白く なって すぐは、鉄の森から 野営地へ 飛んで 帰れる）:
+//   名もない大地の 中どうしは、行き先の 名前が 番号なので 飛べない（noNameText。from・to … 地図の id）。ほかの 世界へは 飛べて、ほかの 世界からは 野営地などへ もどれる（船でも）。
+//   糸・リレミトは いつも どおり。終わりの 幕の 旗が 閉じて いる 時は とめない（しるしが 立たないので、ずっと 飛べなく なって しまう）
+export const NO_NAME_TEXT = '行き先の名前が、番号になっている。\nこの大地に名前がもどるまで、飛べない';
+export const NO_NAME_NOTE = 'この大地の名前は、番号になっている。\n今は、ほかの所へだけ飛べる';
+const inLand17 = (id) => /^c1[567]/.test(id || '');
+export const noNameLand = (from, flags = null) => PART5_C17C_OPEN && inLand17(from) && !!flags?.[C17C.start] && !flags[C17C_HOME] && (PART5_C17D_OPEN || !flags[C17C.act3]);
+export const noNameText = (from, to, flags = null) => (inLand17(to) && noNameLand(from, flags) ? NO_NAME_TEXT : '');
 
 // 出入り口の ない 所へ 台本で 入る ダンジョンの「入口の すぐ 外」
 export const SCRIPT_ENTRY = {

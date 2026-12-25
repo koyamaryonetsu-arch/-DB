@@ -27,7 +27,7 @@ import { warpDest } from './services.js';
 import { advanceClock, clockOwner } from './clock.js';
 import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js';
 import { ruraPlaceIds, ruraCastOk, VILLAGES } from '../data/rura-places.js';
-import { noRuraText } from '../data/warp-kinds.js';
+import { noRuraText, noNameText } from '../data/warp-kinds.js';
 
 const FOLLOW_RANGE = 12;
 
@@ -108,6 +108,8 @@ export function castRura(world, s, caster, id, msg, reply) {
   if (!warpPlaces(warpOwner(world, s), past).includes(place)) return reply(false, 'どこへ行く？');
   const to = place === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[place] ? pastLanding(place) : warpDest(place);
   if (!to) return reply(false, 'どこへ行く？');
+  const num = noNameText(s.map, to.map, warpOwner(world, s)?.flags); // 番号の 大地の 中どうし（MPは へらない）
+  if (num) return reply(false, `${caster.name}は${a.name}を唱えようとした…。\n（${num}）`);
   const cost = mpCost(caster, id);
   if (caster.mp < cost) return reply(false, 'MPが足りない！');
   caster.mp -= cost;

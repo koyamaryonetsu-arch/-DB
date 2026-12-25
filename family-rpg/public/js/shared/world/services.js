@@ -33,7 +33,7 @@ import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } f
 import { PLACES } from '../maps/overworld.js';
 import { POS, SEA_PLACES, MAPS } from '../maps/index.js';
 import { VILLAGES } from '../data/rura-places.js';
-import { noRuraText } from '../data/warp-kinds.js';
+import { noRuraText, noNameText } from '../data/warp-kinds.js';
 import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js';
 import { PAST_PLACES } from '../data/past-places.js';
 // 第6章: 時の砂時計（world/time-glass-use.js）
@@ -564,6 +564,8 @@ export function menuAction(world, s, msg) {
         if (!dest) return reply(false, 'どこへ行く？');
         const to = dest === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[dest] ? pastLanding(dest) : warpDest(dest);
         if (!to) return reply(false, 'どこへ行く？');
+        const num = noNameText(s.map, to.map, warpOwner(world, s)?.flags); // 番号の 大地の 中どうし（道具は へらない）
+        if (num) return reply(false, `${c.name}は${it.name}を使おうとした…。\n（${num}）`);
         removeItem(c, msg.id, 1);
         // 「ついていく」なかまも いっしょに（travel.js。ルーラと おなじ）
         warpParty(world, s, to);

@@ -10,7 +10,7 @@ import { C16A, C16A_MAP } from '../public/js/shared/maps/c16a-flags.js';
 import { C17B, C17B_MAP } from '../public/js/shared/maps/c17b-flags.js';
 import { C17C, C17C_HOME } from '../public/js/shared/maps/c17c-flags.js';
 import { C17D_MAP } from '../public/js/shared/maps/c17d-flags.js';
-import { itemCount } from '../public/js/shared/stats.js';
+import { itemCount, removeItem } from '../public/js/shared/stats.js';
 
 const ctx = await warpWorld(), { c, s, world } = ctx;
 const IDS = Object.keys(MAPS).filter((id) => /^c1[67]/.test(id));
@@ -55,14 +55,19 @@ for (const [top, hall, out] of [['c16c_2', 'c16c_3', 'c16c_1'], ['c16b_2', 'c16b
   assert.equal(useWarp(ctx, 'リレミト').to?.[0], out, `${top} から`);
 }
 
-// 番号の 大地: 名もない大地の どこからも 飛べない。洞窟からは 糸・リレミトで 出られる。ほかの 世界からは 来られる
+// 番号の 大地: 名もない大地の 中どうしは 飛べない。ほかの 世界へは 飛べて、もどって 来られる。洞窟からは 糸・リレミトで 出られる
 for (const f of [C17C.float, C17C.act3, C17C_HOME]) delete c.flags[f];
 delete c.flags[C17C.start]; enterMap(ctx, 'c17a_iron'); assert.equal(useWarp(ctx, 'ルーラ', 'c15a_beach').to?.[0], 'c15a_beach', '空が 白く なって すぐ、切れた 人: 森から 野営地へ 飛んで 帰れる');
 c.flags[C17C.start] = true;
-for (const id of ['c15a_beach', 'c15c_village', 'c16a_valley', 'c17a_iron', 'c15a_cave_2']) for (const how of ['ルーラ', '羽']) {
-  enterMap(ctx, id); const r = useWarp(ctx, how);
-  assert.ok(!r.ok && !r.to && r.text.includes(NO_NAME_TEXT), `${id} ${how} ${r.text}`);
+for (const id of ['c15a_beach', 'c15c_village', 'c16a_valley', 'c17a_iron']) for (const how of ['ルーラ', '羽']) {
+  for (const to of ['c15a_beach', 'c15c_village', 'c16a_valley', 'c17a_iron', 'pray']) {
+    c.spawn = { map: 'c15a_beach', x: 44.5, y: 47.5 }; removeItem(c, 'return_wing', 50); enterMap(ctx, id); const n = itemCount(c, 'return_wing') + 1, r = useWarp(ctx, how, to);
+    assert.ok(!r.ok && !r.to && r.text.includes(NO_NAME_TEXT) && c.mp === 999 && itemCount(c, 'return_wing') === n, `${id} → ${to} ${how} ${r.text}`);
+  }
+  enterMap(ctx, id); assert.equal(useWarp(ctx, how, 'village').to?.[0], 'overworld', `${id} → 村 ${how}`);
+  for (const to of ['c15a_beach', 'c15c_village', 'c16a_valley', 'c17a_iron', 'pray']) { enterMap(ctx, 'overworld'); assert.ok(useWarp(ctx, how, to).to?.[3], `村 → ${to} ${how}`); }
 }
+enterMap(ctx, 'c15a_cave_2'); assert.ok(useWarp(ctx, '羽', 'village').ok, '洞窟の 中からも 羽');
 for (const id of ['c15a_cave_2', 'c16a_cave_1', 'c17a_iron']) { enterMap(ctx, id); assert.ok(useWarp(ctx, 'リレミト').to?.[3], id); }
 enterMap(ctx, 'overworld');
 assert.equal(useWarp(ctx, 'ルーラ', 'c15c_village').to?.[0], 'c15c_village');

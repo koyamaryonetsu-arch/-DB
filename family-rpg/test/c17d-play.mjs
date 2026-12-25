@@ -41,6 +41,7 @@ export const whole = async (bots) => {
   await toDeck(bots, { fought }); return { sec: Math.round((w.now() - t0) / 1000), fought, c };
 };
 
+export { toDeck, toCamp };
 async function main(mode) {
   if (mode === 'one') {
     const w = fixedWorld(17401), b = await person(w, 'ソラ'); b.landText = 'テストの大地'; b.s.char.c15pal = b.s.charId; const r = await whole([b]), c = r.c; assert.deepEqual(r.fought, [BOSS]);

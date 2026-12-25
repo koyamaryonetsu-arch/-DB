@@ -45,7 +45,7 @@ import { TACTICS, tacticsItemHtml } from '../../shared/ai.js';
 import { PLACES } from '../../shared/maps/overworld.js';
 import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js';
 import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js';
-import { ruraMapOk, escapeMapOk, noRuraText, groupPlaces } from '../../shared/data/warp-kinds.js';
+import { ruraMapOk, escapeMapOk, noRuraText, noNameText, noNameLand, NO_NAME_NOTE, groupPlaces } from '../../shared/data/warp-kinds.js';
 import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js';
@@ -844,7 +844,7 @@ export class FieldMenu {
         // 今は 使えない 所: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
         await this.menuCall({ t: 'menu', action: 'useItem', id: entry.value });
       } else if (it.effect.type === 'warp') {
-        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick' });
+        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick', note: this.warpNote() });
         if (place) {
           g.net.send({ t: 'menu', action: 'useItem', id: entry.value, place });
           this.close();
@@ -947,10 +947,15 @@ export class FieldMenu {
     const past = !!MAPS[g.field?.mapId]?.past;
     const towns = past
       ? Object.entries(PAST_PLACES).filter(([id]) => (helper ? been.has(id) : pastVisited(g.me, id))).map(([id, p]) => ({ label: p.name, value: id }))
-      : groupPlaces(Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, this.warpFlags())).map(([id, p]) => ({ id, name: p.name, map: p.map || 'overworld' }))); // 第108回: data/rura-places.js。世界ごとに 見出し（data/warp-kinds.js）
+      : groupPlaces(Object.entries(ruraPlaceTable()).filter(([id, p]) => ruraShown(id, been, this.warpFlags()) && !noNameText(g.field?.mapId, p.map, this.warpFlags())).map(([id, p]) => ({ id, name: p.name, map: p.map || 'overworld' }))); // 第108回: data/rura-places.js。世界ごとに 見出し（data/warp-kinds.js）
     // 第59回: 最後にいのった場所（ダンジョンの 泉・教会。手伝っている ときは リーダーの いのりの場所。使えるかは サーバーが きめる）
-    const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map));
+    const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map) && !noNameText(g.field?.mapId, g.me.spawn.map, g.me.flags));
     return pray ? [{ label: '最後に祈った場所', value: 'pray' }, ...towns] : towns;
+  }
+
+  // 行き先を えらぶ 窓の ひとこと（番号の 大地に いる 間だけ。data/warp-kinds.js）
+  warpNote() {
+    return noNameLand(this.game.field?.mapId, this.warpFlags()) ? { text: NO_NAME_NOTE, cls: 'muted' } : null;
   }
 
   // 不具合の 記録（この 端末の さいきんの もの）。コピーして 家族に 送れる
@@ -1161,7 +1166,7 @@ export class FieldMenu {
       if (a.effect?.type === 'warp') {
         // 地上・町・大地の下・空の 見える 島 など、洞窟や 塔の 中で なければ どこでも（data/rura-places.js・warp-kinds.js）
         const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, this.warpFlags());
-        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick' }) : '';
+        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick', note: this.warpNote() }) : '';
         if (place !== null) {
           g.net.send({ t: 'menu', action: 'cast', id, place, who });
           if (place) { this.close(); return; }

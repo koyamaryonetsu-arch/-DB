@@ -57,6 +57,7 @@ export const whole = async (bots, ks, ans = []) => {
   assert.ok(c.flags[C17C.rest], 'のこりも'); for (const f of CALLED) assert.ok(c.flags[f], f); const s = await shore(bots); assert.deepEqual(s.fought, [BOSS]); assert.ok(c.flags[C17C.float]); obj(c); const r = await road(bots); return { sec: sec(w, t0), shore: s.sec, road: r };
 };
 
+export { person, shore, road, call, inZone, beside, cut, back, all, upto, CALLED, walkHere };
 async function main(mode) {
   if (mode === 'one') { // 野営地 ＋ 4つ → のこりは チズ
     const w = fixedWorld(17301), b = await person(w, 'ソラ', [], false), c = b.s.char, r = await whole([b], ['beach', 'river', 'hill1', 'cave'], [['残りは', 0]]);
