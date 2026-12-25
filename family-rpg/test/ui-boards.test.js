@@ -39,10 +39,23 @@ test('#ui の すぐ 下に 足す 物で、クラスだけで「タップを �
   assert.deepEqual(left, []);
 });
 
-test('うしろの 1まい絵は 札より 下・太鼓の 合図は 窓より 下（直に 書いた 重なりの 番号）', () => {
+test('うしろの 1まい絵（大きな 顔・遠くの けしき）は HUD の 下・太鼓の 合図は 窓より 下', () => {
   const s = src[`${PUB}js/client/c15b-view.js`];
-  const z = [...s.matchAll(/pointer-events:none;z-index:(-?\d+)/g)].map((m) => +m[1]);
-  assert.deepEqual(z.sort((a, b) => a - b), [-2, -2, -1]);
+  assert.match(css, /#ui \{ position: absolute;[^}]*z-index: 60/); // 重なりの まとまり: 中の -1 は 地図の 絵の うしろへ 行かない
+  assert.match(s, /getElementById\('hud'\)\.before\(c\)/);
+  assert.match(s, /under\(f\.faceEl\)/);
+  assert.match(s, /under\(c\); drawFar/);
+  assert.doesNotMatch(s, /ui\.prepend/);
+  assert.match(s, /pointer-events:none;z-index:-1;overflow:hidden/);
+  const html = fs.readFileSync(`${PUB}index.html`, 'utf8'), at = (id) => html.indexOf(`id="${id}"`);
+  assert.ok(at('labels') < at('hud') && at('hud') < at('ui'));
+  assert.match(src[`${PUB}js/client/game.js`], /clearBack15\(this\.field\)/); // タイトルへ もどる 時に のこさない
+});
+
+test('押すと 消える お知らせ（.tap-note）は #ui の 外・窓より 上。タップを 受ける', () => {
+  assert.match(css, /\.tap-note \{[^}]*z-index: 70[^}]*cursor: pointer/);
+  assert.ok(!rules.some((r) => r.sels.some((x) => x.includes('tap-note')) && /pointer-events: none/.test(r.body)));
+  assert.match(src[`${PUB}js/client/ui/dom.js`], /box\.after\(t\)/);
 });
 
 test('左上の 仲間の らん・場所の 名前・チャットの 文も、見るだけなので タップを 通す', () => {

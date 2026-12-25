@@ -170,7 +170,7 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
 /* タップを 通す 物（場面の 札・遊びの 帯・光・待ちの 立て札）。上の「#ui > *」の ほうが クラス 1つの 指定より 強いので、#ui > を 付けて ここに 書く
    （新しい 札を #ui に 足す 時は、ここと game.js の BOARDS に 足す。test/ui-boards.test.js） */
 #ui > .qs-hud, #ui > .qs-pop, #ui > .c14c-board, #ui > .c10-lava, #ui > .c10b-hud, #ui > .c10c-hud, #ui > .fd-photo, #ui > .reborn-flash, #ui > .land-ui.wait { pointer-events: none; }
-/* 札・帯は どの 窓よりも 下（うしろの 1まい絵〈c15b-view.js〉よりは 上）。メニューや 店の 窓が 開いて いる 間は かくす */
+/* 札・帯は どの 窓よりも 下（#ui は z-index の ある 重なりなので、-1 でも 地図の 絵・HUD よりは 上に 見える）。メニューや 店の 窓が 開いて いる 間は かくす */
 #ui > .qs-hud, #ui > .qs-pop, #ui > .c14c-board, #ui > .c10-lava, #ui > .c10b-hud, #ui > .c10c-hud { z-index: -1; }
 body.menu-open #ui > .qs-hud, body.menu-open #ui > .qs-pop, body.menu-open #ui > .c14c-board, body.menu-open #ui > .c10-lava, body.menu-open #ui > .c10b-hud, body.menu-open #ui > .c10c-hud, body.menu-open #ui > .fd-photo { visibility: hidden; }
 #ui:has(> .modal-back, > .panel) > :is(.qs-hud, .qs-pop, .c14c-board, .c10-lava, .c10b-hud, .c10c-hud, .fd-photo) { visibility: hidden; }
