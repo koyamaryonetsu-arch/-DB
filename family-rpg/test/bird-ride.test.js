@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { FLUTE_ID, mountKind, mountOf, mountOfKind, flySpeed, DRAGON_FLY_MULT, FLY_MULT } from '../public/js/shared/data/sky.js';
+import { FLUTE_ID, RIDE_ASK_MS, mountKind, mountOf, mountOfKind, flySpeed, DRAGON_FLY_MULT, FLY_MULT } from '../public/js/shared/data/sky.js';
 import { repairChar } from '../public/js/shared/world/save.js';
 import { exportCode, parseCode } from '../public/js/shared/world/transfer.js';
 import { mergeChars } from '../public/js/shared/world/merge.js';
@@ -84,9 +84,12 @@ test('家族: リーダーが えらんだ 方が、いっしょに 乗る 人�
   const { world, bots: [a, b, d] } = await family(['パパ', 'ユイ', 'ママ']);
   await call(world, [a, b, d]);
   assert.equal(last(b, 'flyAsk').mount, 'アステル');
+  const now = world.now.bind(world);
+  world.now = () => now() + RIDE_ASK_MS - 5000; // きげんの 少し 前に 乗り換える → 出し直した まどは また 60びょう こたえられる
   a.send({ t: 'fly', action: 'swap' });
   const ask = last(b, 'flyAsk');
   assert.deepEqual([ask.mount, ask.title], ['フウラ', '風の大鳥'], 'まだ こたえて いない 人の 名前も 替わる');
+  world.now = () => now() + RIDE_ASK_MS + 20000;
   b.send({ t: 'fly', action: 'ride', id: ask.id, yes: true });
   assert.ok(b.s.flying);
   assert.equal(last(b, 'fly').mount, 'bird');

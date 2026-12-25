@@ -248,7 +248,9 @@ export function swapMount(world, s) {
   for (const m of followers(world, s)) if (m.flying) world.send(m, { t: 'fly', on: true, swap: kind, ride: true });
   // まだ こたえて いない「いっしょに 乗る？」の 名前も あわせる
   for (const [sid, a] of world.flyAsks || []) {
-    if (a.leader === s.id && world.now() <= a.until) world.send(world.sessions.get(sid), { t: 'flyAsk', id: a.id, name: s.char.name, mount: mount.name, title: mount.title });
+    if (a.leader !== s.id || world.now() > a.until) continue;
+    a.until = world.now() + RIDE_ASK_MS; // 画面の まども 出し直し: こたえられる 時間を そろえる
+    world.send(world.sessions.get(sid), { t: 'flyAsk', id: a.id, name: s.char.name, mount: mount.name, title: mount.title });
   }
   world.broadcastPlayers();
   world.markDirty();
