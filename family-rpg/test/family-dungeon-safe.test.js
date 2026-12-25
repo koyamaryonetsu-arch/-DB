@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { FAMILY_DUNGEON_OPEN, FD_LOBBY, isFdMap, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
-import { FD_IN, FD_OUT } from '../public/js/shared/maps/family-dungeon.js';
+import { FD_IN, FD_OUT, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
 import { startFdRun, joinFdRun, leaveFd, fdInside, fdRunOf } from '../public/js/shared/world/family-dungeon.js';
 import { syncParty, partyOf } from '../public/js/shared/world/party.js';
 import { fixedWorld } from './c9a-play.js';
@@ -96,4 +96,16 @@ test('リレミト・糸・ルーラ・羽: 広間は たてものと 同じ（�
   assert.ok(m, 'リレミトの 人'); assert.ok(use(m, exit).ok); assert.equal(m.s.map, FD_LOBBY); assert.equal(fdInside(world, run).length, 2);
   // 広間: リレミト・糸は ×、羽は ○
   assert.ok(!use(m, thread).ok && m.s.map === FD_LOBBY); assert.ok(use(m, wing).ok); assert.equal(m.s.map, 'overworld');
+});
+
+test('2人が 同時に 扉を 押した 時: 先に えらんだ 人の 冒険が 始まり、あとから ★を えらんでも、やり直しに ならない', async () => {
+  const { world, bots } = await crew(79, 2), [A, B] = bots, R = LOBBY_ROOM;
+  for (const [b, x] of [[A, 5.2], [B, 5.8]]) world.placeSession(b.s, FD_LOBBY, R.x + x, R.y + 1.5, 'up', true);
+  for (const b of bots) { b.send({ t: 'interact', kind: 'tile', x: R.x + 5, y: R.y }); assert.ok(b.s.busy, '話が 出る'); }
+  const stay = B.flushQueue; B.flushQueue = () => {}; // B は まだ えらんで いない
+  for (let i = 0; i < 40 && !world.fdRuns?.size; i++) await tick(world, bots);
+  const run = [...world.fdRuns.values()][0], st = run.st, seq = world.fdSeq; assert.equal(run.game, 'chase'); assert.equal(fdInside(world, run).length, 2);
+  B.flushQueue = stay; await tick(world, bots, 120);
+  assert.deepEqual([[...world.fdRuns.values()].length, world.fdSeq, run.st === st, fdRunOf(world, A.s) === run, fdRunOf(world, B.s) === run], [1, seq, true, true, true]);
+  assert.ok(bots.every((b) => isFdRunMap(b.s.map) && !b.s.busy) && fdInside(world, run).length === 2);
 });
