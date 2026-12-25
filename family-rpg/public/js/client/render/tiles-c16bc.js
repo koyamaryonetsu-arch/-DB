@@ -21,7 +21,7 @@ export const crack = (X, Y, n, s, k = 0.9) => {
 export const hex = (X, Y) => { const h = 64 / 6; let d1 = 99, d2 = 99, id = 0, px = 0, py = 0; const B = Math.floor(Y / h); for (let j = -1; j < 3; j++) { const J = B + j, o = J & 1 ? 8 : 0, A = Math.round((X - o) / 16); for (let i = -1; i < 2; i++) { const x = (A + i) * 16 + o, y = J * h, d = Math.hypot(X - x, (Y - y) * 1.3); if (d < d1) { d2 = d1; d1 = d; id = mod(J, 6) * 4 + mod(A + i, 4); px = x; py = y; } else if (d < d2) d2 = d; } } return [d2 - d1, id, X - px, Y - py]; };
 // 地面の 上に となりが 入りこむ: next(X, Y) … となりの 色・rim [色, はば, かげ, はば]
 //   next が [床, 雪, 坂の 氷] なら、まわりに いちばん 多い 物（variant の 16・32）
-export const over = (base, nx, rim, cut = 0.46) => (p, v, f, m) => { const [X, Y] = place(v), next = Array.isArray(nx) ? nx[(v >> 4) & 3] : nx; put(p, (x, y) => { const B = () => base(X + x, Y + y, f); if (!m) return B(); const q = depth(m, x, y) + wob(x, y, v); if (q > cut) return next(X + x, Y + y, f); if (q > cut - rim[1]) return rim[0]; if (q > cut - rim[1] - rim[3]) return mix(B(), rim[2], 0.5); return B(); }); };
+export const over = (base, nx, rim, cut = 0.46) => (p, v, f, m) => { const [X, Y] = place(v), next = Array.isArray(nx) ? nx[(v >> 4) & 3] || nx[0] : nx; put(p, (x, y) => { const B = () => base(X + x, Y + y, f); if (!m) return B(); const q = depth(m, x, y) + wob(x, y, v); if (q > cut) return next(X + x, Y + y, f); if (q > cut - rim[1]) return rim[0]; if (q > cut - rim[1] - rim[3]) return mix(B(), rim[2], 0.5); return B(); }); };
 
 // ═════ 火の 山 ═════
 // 黒い 岩: 大きな われ目。ところどころ、われ目の おくが 赤い
