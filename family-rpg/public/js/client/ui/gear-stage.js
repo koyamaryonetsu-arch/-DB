@@ -157,7 +157,9 @@ export function gearStage(game, c, eq) {
     x.clearRect(0, 0, cv.width, cv.height);
     x.drawImage(img, 0, 0);
   };
-  const timer = setInterval(() => { if (cv.isConnected) draw(); else if (shown) clearInterval(timer); }, 50);
+  // 一度 画面に 付いて、はずれたら 止める（絵が まだ 出て いなくても）。まだ 付いて いない 間は 待つ
+  let on = false;
+  const timer = setInterval(() => { if (cv.isConnected) { on = true; draw(); } else if (on) clearInterval(timer); }, 50);
   return {
     el: s.spot,
     canTurn: true,
