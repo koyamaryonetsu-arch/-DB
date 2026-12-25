@@ -408,17 +408,11 @@ export class ScriptRun {
           c.quests[a[0]] = c.kills?.[a[1]] || 0;
           break;
         }
-        case 'give': {
-          // お礼を しるしと 同じ 段で わたす（文字は まだ 出さない。あとの ['item'/'gold', …, 'show'] で 出す。とちゅうで 切れても なくならない）
-          //   a … [['gold', 2000], ['item', 'seed_hp', 1]]
-          for (const m of all) for (const [k, v, n = 1] of a) k === 'gold' ? (m.char.gold += v) : addItem(m.char, v, n);
-          break;
-        }
         case 'item': {
-          const [id, n = 1, show] = a;
+          const [id, n = 1] = a;
           // 大事な物は ものがたりの もちぬし（リーダー）だけ（なかまの ものがたりは かえない）
           const key = ITEMS[id]?.type === 'key';
-          if (show === 'show') { /* もう わたした（give） */ } else if (key) addItem(this.owner.char, id, n);
+          if (key) addItem(this.owner.char, id, n);
           else for (const m of all) addItem(m.char, id, n);
           const name = ITEMS[id]?.name || id;
           this.batch.push(['sfx', key ? 'key' : 'item']);
@@ -433,9 +427,20 @@ export class ScriptRun {
           break;
         }
         case 'gold':
-          if (a[1] !== 'show') for (const m of all) m.char.gold += a[0];
+          for (const m of all) m.char.gold += a[0];
           this.batch.push(['sfx', 'item']);
           this.say(`${this.who()}は${a[0]}ゴールドを手に入れた！`);
+          break;
+        // お礼を しるしと 同じ 段で わたす（give）→ 「手に入れた！」の 文は 言葉の あとで 出す（got）。間で 切れても なくならない
+        //   a … ['gold', 2000], ['item', 'seed_hp', 1]（大事な物は 使わない）
+        case 'give':
+          for (const m of all) for (const [k, v, n = 1] of a) k === 'gold' ? (m.char.gold += v) : addItem(m.char, v, n);
+          break;
+        case 'got':
+          for (const [k, v, n = 1] of a) {
+            this.batch.push(['sfx', 'item']);
+            this.say(`${this.who()}は${k === 'gold' ? `${v}ゴールドを` : `${ITEMS[v]?.name || v}${n > 1 ? `を${n}個` : 'を'}`}手に入れた！`);
+          }
           break;
         case 'objective': {
           this.owner.char.objective = a[0];
