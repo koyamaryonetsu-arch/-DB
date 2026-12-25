@@ -1162,6 +1162,7 @@ export class Field3D {
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
+      const cutA = e.faint ? 0.5 * alpha : 0.5; if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; } // 向こうが 見える ように うすく（第158回 相棒。ふつうの 0.5 の ままだと 0.5 より うすい 絵は まるごと 消える）
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
