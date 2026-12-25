@@ -10,6 +10,7 @@ import { MAPS, condOk } from '../maps/index.js';
 import { T } from '../tiles.js';
 import { SKY_OBJECTIVE_TARGETS, C3_LEAD_OBJECTIVE, SKY_MAPS, SKY_FLAG, VEIL } from './sky.js';
 import { ruraPlaceTable, ruraPlaceIds } from './rura-places.js';
+import { ruraMapOk } from './warp-kinds.js';
 import { CH3_OBJECTIVE_TARGETS, ch3SubQuests } from './story-ch3.js';
 import { CH4_OBJECTIVE_TARGETS } from './story-ch4.js';
 import { CH5_OBJECTIVE_TARGETS } from './story-ch5.js';
@@ -264,7 +265,7 @@ function hopEdges(c, has, mapId, rura) {
     }
   }
   // ルーラ（行った 町。唱えられる 地図から。rura … ルーラも 使う 時だけ）
-  if (rura && m && (m.kind === 'field' || m.kind === 'town' || Object.values(ruraPlaceTable()).some((p) => p.map === mapId && p.cast))) {
+  if (rura && m && ruraMapOk(m)) {
     for (const id of ruraPlaceIds(c?.visited, c?.flags)) {
       const p = ruraPlaceTable()[id];
       out.push({ to: p.map || 'overworld', how: 'rura', name: p.name, place: id });

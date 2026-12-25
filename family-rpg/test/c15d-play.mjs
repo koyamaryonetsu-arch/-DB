@@ -1,11 +1,15 @@
-// 第5部 第1章 第4幕を 幕を 開けた 形で 通す（node --import ./test/c15a-open-hook.mjs test/c15d-play.mjs [story|cut|split]。test/c15d-a.test.js から べつの node で）
+// 第5部 第1章 第4幕を 幕を 開けた 形で 通す（node --import ./test/c15a-open-hook.mjs test/c15d-play.mjs [story|cut|wait|lost]。test/c15d-a.test.js から べつの node で）
 import assert from 'node:assert/strict';
+import { MAPS } from '../public/js/shared/maps/index.js';
+import { addItem } from '../public/js/shared/stats.js';
+import { upgradeSave } from '../public/js/shared/world/save.js';
+import { Bot } from './helpers.js';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld, play } from './c9a-play.js';
 import { step, quiet, stride, pathTo, joinParty } from './qb-helpers.js';
 import { C15C_LINE, C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
 import { C15D, C15D_LINE, C15D_MAP, C15D_BATTLE, C15D_SHOP } from '../public/js/shared/maps/c15d-flags.js';
-import { C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
+import { C15D_MARK, C15D_MISSED } from '../public/js/shared/maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
 import { SHADE15D, inShade15d } from '../public/js/shared/c15d-shade.js';
 import { RIDE_WAIT } from '../public/js/shared/world/qv-scenes-c15d.js';
@@ -127,6 +131,49 @@ async function main(mode) {
       if (how === 'all' || how === 'idle') assert.ok(b.s.busy && b.s.runId === a.s.runId && b.s.x > R.goal - 8, '同じ 場面へ');
       await quiet(world, how === 'gone' ? [a] : bots); assert.ok(c.flags[C15D.clear], `${how} 最後まで`);
       console.log(JSON.stringify({ ok: true, how, ms }));
+    }
+  }
+  if (mode === 'lost') {
+    // 前の 版で、走る 朝の とちゅうに 羽・ルーラで 外へ 出て しまった 人: セーブ → 新しい 版で 入る → ルーラで 太鼓の村 → ドコ → 章の おわりまで
+    const old = MAPS[C15D_MAP.run].noRura;
+    const wing = (b) => { for (const s of b.world.sessions.values()) if (s.char) s.char.visited = { ...s.char.visited, town: true }; if (!count(b.s.char, 'return_wing')) addItem(b.s.char, 'return_wing', 1); MAPS[C15D_MAP.run].noRura = undefined; b.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: 'town' }); MAPS[C15D_MAP.run].noRura = old; assert.equal(b.s.map, 'overworld', '前の 版では 出られた'); };
+    // 自分で 村へ もどって、ドコに 話す（置く のでは なく、本当に ルーラと 歩き）
+    const back = async (b, others = []) => {
+      addItem(b.s.char, 'return_wing', 1);
+      b.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: V }); assert.equal(b.s.map, V, b.msgs.filter((m) => m.t === 'menuRes').pop()?.text);
+      const n = MAPS[V].npcById.c15c_x_doko, p = [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([x, y]) => pathTo(b.world, b.s, Math.floor(n.x) + x, Math.floor(n.y) + y)).find((q) => q); assert.ok(p, 'ドコの 所まで 歩ける');
+      for (let k = 0; k < 900 && p.length; k++) { if (!b.s.busy) stride(b.world, b, p, 5.6); await step(b.world, [b, ...others]); }
+      b.choice = 0; b.send({ t: 'interact', kind: 'npc', id: 'c15c_x_doko' }); await quiet(b.world, [b, ...others]); assert.equal(b.s.map, C15D_MAP.run, 'ドコが もどして くれる');
+    };
+    const end = (bots, c, why) => { for (const f of C15D_LINE) assert.ok(c.flags[f], `${why} ${f}`); for (const b of bots) { assert.equal(b.s.map, V, `${why} 村へ`); assert.equal(count(b.s.char, C15D_MEMORY), 1, `${why} お守り`); assert.ok(b.s.char.vehicles?.some((v) => v.startsWith('c15_buddy_ride')), `${why} 乗り物`); } console.log(JSON.stringify({ ok: true, why })); };
+    const base = [...C15D_LINE.slice(0, 5), C15D_MARK.up];
+    for (const [why, extra] of [['走る 前', []], ['丘に 着いた あと', [C15D_MARK.goal]], ['名前の あと', [C15D_MARK.goal, C15D.ride]], ['夜の あと', [C15D_MARK.goal, C15D.ride, C15D.act4]]]) {
+      const { world, bots } = await family(15700, 1, [...base, ...extra]); await place(bots[0], C15D_MAP.run, R.arrive.x + 20, R.arrive.y); wing(bots[0]);
+      const id = bots[0].s.char.id; bots[0].send({ t: 'quit' });
+      const data = JSON.parse(JSON.stringify(world.data)); upgradeSave(data);
+      const w2 = fixedWorld(15701, { data }), b = new Bot(w2, 'ソラ'); await b.login(); b.send({ t: 'play', id }); await quiet(w2, [b]); b.s.repelUntil = 1e15;
+      const c = w2.data.characters[id]; assert.equal(b.s.map, 'overworld'); assert.ok(c.flags[C15D_MARK.up] && !c.flags[C15D.clear]);
+      await back(b);
+      if (extra.length) { await stepOn(b, Math.floor(b.s.x) + 1, Math.floor(b.s.y)); await quiet(w2, [b]); if (!c.flags[C15D.clear]) await ride(w2, [b], c); } else await ride(w2, [b], c);
+      if (extra.includes(C15D.ride)) b.s.char.vehicles = [...(b.s.char.vehicles || []), 'c15_buddy_ride_red']; // くらは 名前の 時に もらって いる（しるしだけ 立てた ので）
+      if (extra.includes(C15D.act4)) addItem(b.s.char, C15D_MEMORY, 1);
+      end([b], c, why);
+    }
+    // 家族 2人（はなれて いる）: 手伝いの 人だけ・リーダーだけ・2人とも
+    for (const [i, who] of ['手伝いだけ', 'リーダーだけ', '2人とも'].entries()) {
+      const { world, bots, c } = await family(15710 + i, 2, base), [a, b] = bots; b.s.follow = false;
+      await all(bots, C15D_MAP.run, R.arrive.x, R.arrive.y); await step(world, bots, 4); assert.ok(scene(world, c, 'c15d_ride'));
+      const out = i === 0 ? [b] : i === 1 ? [a] : [a, b]; for (const q of out) wing(q); await step(world, bots, 20);
+      for (const q of out) await back(q, bots.filter((o) => o !== q)); await step(world, bots, 4);
+      assert.ok(bots.every((q) => q.s.map === C15D_MAP.run), who); await ride(world, bots, c); end(bots, c, who);
+    }
+    // リーダーが 外に いる 間に、手伝いの 人が 丘に 着いて しまった → リーダーは あとから 続きを 見て、おわりまで
+    {
+      const { world, bots, c } = await family(15720, 2, base), [a, b] = bots; b.s.follow = false;
+      await all(bots, C15D_MAP.run, R.arrive.x, R.arrive.y); await step(world, bots, 4); wing(a); await step(world, bots, 4);
+      world.placeSession(b.s, C15D_MAP.run, R.goal + 1.5, R.hill.y + 0.5, 'right', true); await step(world, bots, 400); await quiet(world, bots);
+      out: if (c.flags[C15D.clear]) { await place(a, V, 23, 36); await talkTo(a, V, 'c15c_x_oodon', 0); await quiet(world, bots); } else { await back(a, [b]); if (!c.flags[C15D_MARK.goal]) { await ride(world, bots, c); break out; } if (!a.s.busy && !c.flags[C15D.clear]) await stepOn(a, Math.floor(a.s.x) + 1, Math.floor(a.s.y), { bots: [b] }); await quiet(world, bots); }
+      assert.ok(!c.flags[C15D_MISSED], '見のがした 所は のこらない'); end([a], c, 'リーダーの いない 間に 丘');
     }
   }
 }

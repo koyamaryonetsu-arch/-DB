@@ -12,9 +12,9 @@ import { spellSealed } from './battle.js';
 import { effectTab } from './skill-tabs.js';
 import { sortByStdPower } from './skill-sort.js';
 
-// mapKind: 今いる マップの しゅるい（'field' なら そと）
+// mapKind: 今いる マップの しゅるい（'field' なら そと）。warp・exit: ルーラ・リレミトが 使える 所か（data/warp-kinds.js。わたさない 時は mapKind で きめる）
 // へんじ: [{ id, cost, ok, why }]（覚えた じゅん）
-export function fieldUsableAbilities(char, { mapKind = 'field', noSpells = false } = {}) {
+export function fieldUsableAbilities(char, { mapKind = 'field', warp = mapKind === 'field', exit = mapKind !== 'field', noSpells = false } = {}) {
   if (!char) return [];
   const weaponCat = ITEMS[char.equip?.weapon]?.cat || 'none';
   const out = [];
@@ -23,8 +23,8 @@ export function fieldUsableAbilities(char, { mapKind = 'field', noSpells = false
     if (!a || !a.field) continue;
     if (a.kind === 'combo' && !comboAllowed(char, id)) continue;
     if (!weaponOk(a, weaponCat)) continue;
-    if (a.effect?.type === 'warp' && mapKind !== 'field') continue;
-    if (a.effect?.type === 'exit' && mapKind === 'field') continue; // リレミトは 洞窟や 塔の 中だけ（abilities-field27.js）
+    if (a.effect?.type === 'warp' && !warp) continue;
+    if (a.effect?.type === 'exit' && !exit) continue; // リレミトは 洞窟や 塔の 中だけ（abilities-field27.js）
     const cost = mpCost(char, id);
     const why = (char.hp ?? 1) <= 0 ? 'dead' : noSpells && spellSealed(a) ? 'seal' : (char.mp || 0) < cost ? 'mp' : '';
     out.push({ id, cost, ok: !why, why });

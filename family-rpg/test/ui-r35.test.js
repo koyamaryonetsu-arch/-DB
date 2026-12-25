@@ -137,6 +137,18 @@ test('お知らせ: キャラごとに 読んだ 物を 記録（読んでいな
   assert.ok(!hasUnreadNews(null));
 });
 
+test('お知らせ: 横持ちでも 文の 最後まで 読める（はば いっぱい・画面の 中・らんの 中で 送る）。見本は 1件 1行', () => {
+  const css = src('js/client/ui/r35-css.js');
+  assert.match(css, /\.news-view > \.muted \{ white-space: pre-line;/);
+  const at = css.indexOf('@media (orientation: landscape) and (max-height: 520px)');
+  const land = css.slice(at, css.indexOf('\n}', at));
+  assert.match(land, /\.sub-open \.fmenu:has\(\.news-view\) \{[^}]*grid-template-columns: minmax\(0, 1fr\); grid-template-rows: minmax\(0, 1fr\);/);
+  assert.match(land, /\.main:has\(> \.news-view\) \{[^}]*max-height: 100%;/);
+  // ほかの 画面の 形は かえない: まどの 決まりは お知らせが 出て いる 時だけ
+  for (const l of land.split('\n').slice(1)) if (l.includes('{')) assert.match(l, /news-view/, l);
+  assert.match(src('js/client/ui/news.js'), /moreMark\(detail\)/, 'つづきが ある 時は ▼');
+});
+
 test('お知らせ: サーバーに 読んだ 記録（menu → newsRead。返事の 知らせは 出さない）', async () => {
   const world = new GameWorld({ offline: true, rng: makeRng(35), rateLimit: false });
   const bot = new Bot(world, 'ナナ');

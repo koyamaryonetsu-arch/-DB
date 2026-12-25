@@ -100,7 +100,7 @@ function buildSea() {
 const BACK_LEGEND = { ' ': T.VOID, e: T.C15BX_HIDE_EDGE, s: T.C15BX_HIDE, g: T.C15A_GRASS, '*': T.C15A_FLOWER, a: T.C15A_REED, U: T.C15A_UMBRELLA, n: T.C15A_NEST, w: T.C15A_POOL, z: T.C15A_FERN };
 function buildBack() {
   const m = base(C15B_MAP.back, C15B_BACK_NAME, BACK_ROWS15B, { ...BACK_LEGEND, a: T.C15A_GRASS, w: T.C15A_RIVER, z: T.C15BX_FLAT, n: T.C15A_GRASS, P: T.C15B_PERCH }, {
-    bgm: C15B_TRACKS.back, ground: T.C15A_GRASS, outside: 'c15drift', bg2d: '#5c9a50', drift: { v: 0.9 }, bed15: { x: BACK_POS15B.bed.x + 0.5, y: BACK_POS15B.bed.y + 0.5 }, noRura: true,
+    bgm: C15B_TRACKS.back, ground: T.C15A_GRASS, outside: 'c15drift', bg2d: '#5c9a50', drift: { v: 0.9 }, bed15: { x: BACK_POS15B.bed.x + 0.5, y: BACK_POS15B.bed.y + 0.5 },
     scenery: [{ k: 'birdnest', x: BACK_POS15B.nest.x + 0.5, y: BACK_POS15B.nest.y + 0.9, s: 1.15 }, { k: 'daisies', x: 15.2, y: 6 }, { k: 'daisies', x: 31.6, y: 14.3 }, { k: 'daisies', x: 21.6, y: 18.1 }, { k: 'shroom', x: 9.7, y: 9.9 }, { k: 'shroom', x: 31.3, y: 8 }, { k: 'fern1', x: 6.6, y: 9.4, s: 0.8 }, { k: 'reed', x: 22.9, y: 16.1 }, { k: 'reed', x: 28, y: 16.4 }, { k: 'rock0', x: 16.4, y: 18.3, s: 0.7 }],
     herd: { y: 0, list: [DINO(0.62, 9, -1.4, 'right', { walk: true }), DINO(0.5, 30, -4, 'right', { walk: true }), DINO(0.3, 20, 0.4, 'right', { walk: true })] },
   });
