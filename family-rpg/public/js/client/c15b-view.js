@@ -9,6 +9,7 @@ import { c15Light } from './render/c15-light.js';
 import { drawFace } from './render/c15-dino.js';
 import { condOk } from '../shared/maps/index.js';
 import { T } from '../shared/tiles.js';
+import { BACKS17, backSheet17, backs2D, farPale17 } from './render/c17c-back.js'; // 第159回 第3章: 友だちの 背中の 道（m.back17）
 
 const TS = 16;
 const store = (f) => (f.trail15 ||= new Map());
@@ -132,12 +133,12 @@ function farCanvas() {
 export function far2D(ctx, camX, camY, vw, vh) { const c = farCanvas(), ox = ((camX % 512) + 512) % 512, oy = ((camY % 512) + 512) % 512; ctx.imageSmoothingEnabled = true; for (let x = -ox; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y); ctx.imageSmoothingEnabled = false; }
 export const driftX = (f) => ((f.game?.sky?.now?.() ?? f.time) / 1000) * (f.map.drift?.v || 0);
 export function drift2D(f, ctx, camX, camY, vw, vh) {
-  const c = farCanvas(), k = 1, off = ((driftX(f) * TS * k + camX * 0.8) % 512 + 512) % 512, oy = ((camY * 0.8) % 512 + 512) % 512;
+  const b17 = f.map.back17, c = b17 ? farPale17(farCanvas()) : farCanvas(), k = 1, off = (((b17 ? 0 : driftX(f) * TS * k) + camX * 0.8) % 512 + 512) % 512, oy = ((camY * 0.8 - (b17 ? driftX(f) * TS : 0)) % 512 + 512) % 512; // 友だちの 背中（back17）は 北へ 走る
   ctx.imageSmoothingEnabled = true;
   for (let x = -off; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y);
   // 体の 影（草の 上に 大きく）
-  const m = f.map; ctx.fillStyle = 'rgba(18,44,40,0.32)'; ctx.beginPath(); ctx.ellipse(m.w * TS * 0.44 - camX + 26, m.h * TS * 0.52 - camY + 60, m.w * TS * 0.42, m.h * TS * 0.36, 0, 0, 7); ctx.fill();
-  ctx.drawImage(bodyCanvas(m), -camX, -camY, m.w * TS, m.h * TS);
+  const m = f.map; if (!b17) { ctx.fillStyle = 'rgba(18,44,40,0.32)'; ctx.beginPath(); ctx.ellipse(m.w * TS * 0.44 - camX + 26, m.h * TS * 0.52 - camY + 60, m.w * TS * 0.42, m.h * TS * 0.36, 0, 0, 7); ctx.fill(); }
+  if (m.back17) backs2D(ctx, camX, camY, vw, vh, TS); else ctx.drawImage(bodyCanvas(m), -camX, -camY, m.w * TS, m.h * TS);
   ctx.imageSmoothingEnabled = false;
 }
 // ───── のぞきこむ 大きな 顔（画面の 上に かさねる 紙）─────
@@ -251,7 +252,7 @@ function backFins(g) {
   const fin = (x, y, w, h, a) => { g.save(); g.translate(x, y); g.rotate(a); const path = (k) => { g.beginPath(); g.moveTo(-w * k, 3 * k); g.quadraticCurveTo(-w * 0.72 * k, -h * 0.66 * k, w * 0.44 * k, -h * k); g.quadraticCurveTo(w * 1.1 * k, -h * 0.4 * k, w * 0.8 * k, 3 * k); g.closePath(); }; path(1.14); g.fillStyle = '#5c2420'; g.fill(); path(1); g.fillStyle = '#e0684e'; g.fill(); path(0.6); g.fillStyle = '#f49070'; g.fill(); g.restore(); };
   for (let i = 0; i < 8; i++) fin((34 + i * 0.8) * U, (9.72 + (i > 4 ? -(i - 4) * 0.52 : 0)) * U, 11.5 - i * 0.3, 25 - Math.abs(i - 2) * 1.4, i > 4 ? -0.3 : 0.06); for (let i = 0; i < 6; i++) fin((2.8 - i * 0.74) * U, (11.3 + i * 0.06) * U, 8.4 - i * 0.7, 17 - i * 1.6, -0.1);
 }
-export const HIDDEN15 = new Set([T.VOID, T.C15BX_HIDE, T.C15BX_HIDE_EDGE, T.C15A_GRASS, T.C15A_FLOWER, T.C15BX_FLAT, T.C15B_PERCH]); // 流れる 地図で、絵を かかない マス
+export const HIDDEN15 = new Set([T.VOID, T.C15BX_HIDE, T.C15BX_HIDE_EDGE, T.C15A_GRASS, T.C15A_FLOWER, T.C15BX_FLAT, T.C15B_PERCH, T.C17C_NECK, T.C17C_NECK_E, T.C17C_KING, T.C17C_KING_E, T.C17C_DORO, T.C17C_DORO_E, T.C17C_MOFU, T.C17C_MOFU_E, T.C17C_HAND, T.C17C_HAND_E]); // 流れる 地図で、絵を かかない マス
 // 2.5D: 首長の 体の 1まい板と、下を 流れる けしき（far … 高い 岩の 下は 動かない）
 export class Drift3D {
   constructor(THREE) { this.THREE = THREE; }
@@ -259,9 +260,10 @@ export class Drift3D {
     this.tex = null; const m = f.map, { THREE } = this; if (!m.drift && !m.far15) return;
     const tx = (c, rep) => { const x = new THREE.CanvasTexture(c); x.magFilter = x.minFilter = 1006; x.generateMipmaps = false; x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = 1000; return x; };
     const plane = (x0, z0, x1, z1, y, map, u, transparent) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex([0, 1, 2, 0, 2, 3]); const mat = new THREE.MeshBasicMaterial({ map, transparent, alphaTest: transparent ? 0.02 : 0, depthWrite: !transparent, fog: !transparent }), me = new THREE.Mesh(g, mat); me.renderOrder = transparent ? 0 : -2; group.add(me); materials.push(mat); return me; };
-    const R = 60, S = 32, y = -3.4; this.tex = tx(farCanvas(), true);
+    const R = 60, S = 32, y = -3.4; this.tex = tx(m.back17 ? farPale17(farCanvas()) : farCanvas(), true);
     plane(-R, -R, m.w + R, m.h + R, y, this.tex, [0, (m.h + 2 * R) / S, 0, 0, (m.w + 2 * R) / S, 0, (m.w + 2 * R) / S, (m.h + 2 * R) / S], false);
-    if (m.drift) plane(0, 0, m.w, m.h, 0.004, tx(bodyCanvas(m)), [0, 1, 0, 0, 1, 0, 1, 1], true);
+    if (m.back17) BACKS17.forEach(([k, x0, y0, x1, y1], i) => { plane(x0, y0, x1, y1, 0.004, tx(backSheet17(k)), [0, 1, 0, 0, 1, 0, 1, 1], true).renderOrder = i * 0.01; }); // 南の 友だちが 手まえ
+    else if (m.drift) plane(0, 0, m.w, m.h, 0.004, tx(bodyCanvas(m)), [0, 1, 0, 0, 1, 0, 1, 1], true);
   }
-  update(f) { if (this.tex && f.map.drift) this.tex.offset.x = (driftX(f) / 32) % 1; }
+  update(f) { if (this.tex && f.map.drift) this.tex.offset[f.map.back17 ? 'y' : 'x'] = (driftX(f) / 32) % 1; }
 }

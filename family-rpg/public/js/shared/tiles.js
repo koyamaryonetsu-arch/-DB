@@ -258,6 +258,8 @@ export const T = {
   // 第5部 第3章 第2幕「ねむる卵の船」1941〜1960（第159回。render/tiles-c17b.js）
   C17B_FLOOR: 1941, C17B_AISLE: 1942, C17B_CLEAR: 1943, C17B_CRADLE: 1944, C17B_SHELL: 1945, C17B_WALL: 1946, C17B_RIB: 1947, C17B_LAMP: 1948, C17B_DOOR: 1949, C17B_DOOR_ON: 1950, C17B_FILL: 1951,
   C17B_GRASS: 1952, C17B_WAY: 1953, C17B_FLOWER: 1954, C17B_BED: 1955, C17B_TREE: 1956, C17B_SKY: 1957, C17B_MOON: 1958, C17B_BUMP: 1959, C17B_SLAB: 1960,
+  // 第5部 第3章 第3幕「友達の背中」1961〜1970（第159回。絵は 1まい絵 render/c17c-back.js。マスの 絵は 地図と、もしもの 時の 代わり）
+  C17C_NECK: 1961, C17C_NECK_E: 1962, C17C_KING: 1963, C17C_KING_E: 1964, C17C_DORO: 1965, C17C_DORO_E: 1966, C17C_MOFU: 1967, C17C_MOFU_E: 1968, C17C_HAND: 1969, C17C_HAND_E: 1970,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1587,6 +1589,16 @@ def(T.C17B_SKY, 'c17b_sky', { solid: true, mapColor: '#282058' }); // うその 
 def(T.C17B_MOON, 'c17b_moon', { solid: true, talkThrough: true, mapColor: '#fff0c8' }); // うその 月
 def(T.C17B_BUMP, 'c17b_bump', { solid: true, talkThrough: true, mapColor: '#7468b8' }); // へこんだ 空
 def(T.C17B_SLAB, 'c17b_slab', { solid: true, talkThrough: true, mapColor: '#dcd8e6' }); // 石の 板の 絵（よこ3の まん中）
+def(T.C17C_NECK, 'c17c_neck', { mapColor: '#6cbcc0' });
+def(T.C17C_NECK_E, 'c17c_neck_e', { solid: true, mapColor: '#38808e' });
+def(T.C17C_KING, 'c17c_king', { mapColor: '#a298d8' });
+def(T.C17C_KING_E, 'c17c_king_e', { solid: true, mapColor: '#5c529a' });
+def(T.C17C_DORO, 'c17c_doro', { mapColor: '#94849c' });
+def(T.C17C_DORO_E, 'c17c_doro_e', { solid: true, mapColor: '#d47c58' });
+def(T.C17C_MOFU, 'c17c_mofu', { mapColor: '#f6e2c4' });
+def(T.C17C_MOFU_E, 'c17c_mofu_e', { solid: true, mapColor: '#c89c78' });
+def(T.C17C_HAND, 'c17c_hand', { mapColor: '#a8dce0' });
+def(T.C17C_HAND_E, 'c17c_hand_e', { solid: true, mapColor: '#d8a848' });
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ
