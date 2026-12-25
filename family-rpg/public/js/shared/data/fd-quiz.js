@@ -46,7 +46,7 @@ export const FD_QUIZ = [
   { id: 'j3', q: 'ツメで戦うのは、だれ？', o: [jo('武闘家', 'monk'), jo('僧侶', 'priest'), jo('戦士', 'warrior')], c: ['weapon', 'claw'], h: 1 },
   // 所
   { id: 'p1', q: '冒険が始まった村は、どこ？', o: [pl('ホシフル村', 'village'), pl('ルミナの町', 'town'), pl('星見の丘', 'shrine')], c: ['start'] },
-  { id: 'p2', q: 'この森の入口がある町は？', o: [pl('ルミナの町', 'town'), pl('ホシフル村', 'village'), pl('星見の丘', 'shrine')], c: ['gate'] },
+  { id: 'p2', q: 'わいわいの門に、近い町は？', o: [pl('ルミナの町', 'town'), pl('ホシフル村', 'village'), pl('星見の丘', 'shrine')], c: ['gate'] },
 ];
 // その 場で 作る 問題（人数・家族の 名前・目の 前の 魔物の 数）。w … { n 人数, names, jobs [名前, 職業の 名前], rnd(n) }。作れない 時は null
 const near = (a, w) => { const l = [a - 2, a - 1, a + 1, a + 2].filter((v) => v > 0), p = l.splice(w.rnd(l.length), 1)[0]; return [p, l[w.rnd(l.length)]]; };

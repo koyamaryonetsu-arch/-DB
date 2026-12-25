@@ -14,6 +14,7 @@ import { makeRng } from '../public/js/shared/rng.js';
 
 const plain = (t) => t.replace('／', '');
 const inside = (p, x, y) => x >= p.x && y >= p.y && x < p.x + p.w && y < p.y + p.h;
+const gap = (p) => Math.hypot(Math.max(p.x - FD_GATE.x, 0, FD_GATE.x - p.x - p.w), Math.max(p.y - FD_GATE.y, 0, FD_GATE.y - p.y - p.h));
 const is = { // 札 o が 正しい 答えか
   name: (o, q) => MONSTERS[o.m].name === q.c[1],
   show: (o, q) => MONSTERS[q.show].name === plain(o.t),
@@ -28,7 +29,7 @@ const is = { // 札 o が 正しい 答えか
   status: (o, q) => ABILITIES[o.s].effect.status === q.c[1],
   weapon: (o, q) => JOBS[o.j].weapons.includes(q.c[1]),
   start: (o, q, w) => inside(PLACES[o.p], w.x, w.y),
-  gate: (o) => inside(PLACES[o.p], FD_GATE.x, FD_GATE.y),
+  gate: (o, q) => q.o.every((p) => p === o || gap(PLACES[p.p]) > gap(PLACES[o.p]) + 20), // 門から いちばん 近い
 };
 test('決まった 問題: 正しい 答えは はじめの 1つだけ。名前も データと 同じ', () => {
   const start = { x: POS.heroHome[0], y: POS.heroHome[1] }; // world.js の START_POS
