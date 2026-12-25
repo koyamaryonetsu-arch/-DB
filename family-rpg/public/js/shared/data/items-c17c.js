@@ -58,7 +58,7 @@ export const C17C_FX_MATS = { [TAPE17]: { weapon: 'el_light', armor: 'regen' }, 
 // ───── 合わせの品（第1章・第2章・第3章の 素材）─────
 const T = { rarity: 3, src: 'c17cc', forge: true, price: 0, sell: 5600 }, THREE = [{ k: 'el_wind', v: 3 }, { k: 'el_light', v: 3 }], RESIST = { wind: 0.87, light: 0.87 };
 const CRAFT = {
-  c17ccs_sword: { ...W('sword', 10, 3, 2.12), ...T, name: '大地の剣', bonus: { str: 14, hp: 28 }, fx: THREE, desc: '海岸と山と鉄の森。歩いてきた所の物を、全部合わせて打った剣。力とHPが上がり、風と光の技が少し強くなる。' },
+  c17ccs_sword: { ...W('sword', 10, 3, 2.12), ...T, name: '名もない大地の剣', bonus: { str: 14, hp: 28 }, fx: THREE, desc: '海岸と山と鉄の森。歩いてきた所の物を、全部合わせて打った剣。力とHPが上がり、風と光の技が少し強くなる。' },
   c17ccs_staff: { ...W('staff', 10, 3, 2.12), ...T, name: '大地のつえ', bonus: { mag: 35, heal: 31 }, fx: THREE, desc: 'つえの先に、小さな大地が乗っている。よく見ると、野営地もある。魔力と回復の力が上がり、風と光の技が少し強くなる。' },
   c17ccs_mantle: { ...A('cloth', 10, 3, 2.38), ...T, name: '大地のマント', bonus: { hp: 58, agi: 14 }, resist: RESIST, desc: '草の色、火の色、氷の色、葉の色。四つの色を、ぬい合わせたマント。だれでも着られる。HPと素早さが上がり、風と光に強くなる。' },
   c17ccs_shield: { ...S(10, 3, 2.78), ...T, name: '大地のたて', bonus: { hp: 38, def: 7 }, resist: RESIST, desc: '表に、大地の地図がほってあるたて。まよった時は、うら返して見る。HPと守りが上がり、風と光に強くなる。' },
@@ -79,5 +79,5 @@ export const C17C_ITEM_KANA = {
   c17cs_sword: 'なないろのはのけん', c17cs_axe: 'ゆうやけのおの', c17cs_claw: 'はないろのつめ', c17cs_whip: 'にじいろのむち', c17cs_dagger: 'うみいろのないふ', c17cs_staff: 'あさやけのつえ',
   c17cs_mail: 'にじのきのよろい', c17cs_gi: 'そらいろのどうぎ', c17cs_shield: 'なないろのはのたて', c17cs_helm: 'にじいろのかぶと',
   c17cf_boushi: 'おとどけやのぼうし', c17cf_kigurumi: 'こづつみのきぐるみ', c17cf_bag: 'そらとぶにぶくろ', [TAPE17]: 'にもつのりぼん', [TAG17]: 'なまえいりのふだ',
-  c17ccs_sword: 'だいちのけん', c17ccs_staff: 'だいちのつえ', c17ccs_mantle: 'だいちのまんと', c17ccs_shield: 'だいちのたて',
+  c17ccs_sword: 'なもないだいちのけん', c17ccs_staff: 'だいちのつえ', c17ccs_mantle: 'だいちのまんと', c17ccs_shield: 'だいちのたて',
 };

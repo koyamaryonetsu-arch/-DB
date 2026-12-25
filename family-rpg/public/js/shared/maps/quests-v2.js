@@ -83,7 +83,7 @@ export function attachQuestsV2(maps) {
   for (const q of QV_MEET) {
     const m = maps[q.map];
     if (!m) continue;
-    const [x, y] = openSpot(m, q.spot[0], q.spot[1]);
+    const [x, y] = openSpot(m, q.spot[0], q.spot[1], null, true);
     const n = npc(q.npc, q.who, [x, y], q.sprite, q.npc, { dir: 'down', show: here(q) });
     n.bang = waiting(q);
     if (q.scale) { n.scale = q.scale; n.big = true; } // 大きい 人（ガリガン。第146回）

@@ -1,6 +1,9 @@
 // 第159回 第5部 第3章 第3幕の 土地の 絵: 色の ない 大地（render/c17c-pale.js）… 前の 章・今 遊べる 章の 絵に さわらない・よぶと 輪で もどる
 //   幕を 開けた 形の 確かめは c17c-pale-open.mjs（べつの node）
 import test from 'node:test';
+import { shutForm } from './shut-form.js';
+import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
+import { PART5_C17C_OPEN } from '../public/js/shared/maps/c17c-flags.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -13,7 +16,7 @@ test('色を ぬく しき: 砂は 紙・黒い ふちは 線・海と 草は �
   const sea = paleRGB(72, 184, 216), grass = paleRGB(124, 184, 76); for (const c of [sea, grass]) assert.ok(c[0] > 195 && c[0] < PAPER17[0] - 6, `${c}`);
   for (let i = 0; i < 400; i++) { const c = paleRGB((i * 37) % 256, (i * 91) % 256, (i * 53) % 256); assert.ok(c.every((v, k) => v >= INK17[k] - 0.01 && v <= PAPER17[k] + 0.01) && Math.max(...c) - Math.min(...c) <= 25); }
 });
-test('旗が 閉じて いる 間は、どの 地図・どの 印でも 何も しない（材料に 1つも 足さない）', () => {
+shutForm(import.meta.url, PART5_C17B_OPEN || PART5_C17C_OPEN, '旗が 閉じて いる 間は、どの 地図・どの 印でも 何も しない（材料に 1つも 足さない）', () => {
   const mats = [{ userData: {} }], p = new Pale3D({ Vector3: class { set() {} }, CanvasTexture: class {} });
   for (const m of Object.values(MAPS)) for (const has of [() => true, () => false, (k) => k === 'c17_act2']) { const f = { map: m, hasFlag: has, actors: new Map(), me: { x: 5, y: 5 }, skyFx: { quality: 1 } }; assert.equal(paleState(f), null, m.id); p.update(f, { static: { materials: mats } }); if (m.id !== 'c17a_iron') assert.equal(white17(m, has), false, m.id); }
   assert.deepEqual(mats, [{ userData: {} }]); assert.equal(paleAt(null, 3, 3), 0);

@@ -534,7 +534,8 @@ function addIsle(sea) {
 
 // ───────────── たのまれごとの 人（ほかの マップ）─────────────
 // 立てる マスを (x, y) の ちかくで さがす（町の 中の あいた ゆか）
-export function openSpot(map, x, y, okTiles = null) {
+//   later … 物語が 進むと 物が 建つ 所（テント など）も さける
+export function openSpot(map, x, y, okTiles = null, later = false) {
   const free = (tx, ty) => {
     if (tx < 1 || ty < 1 || tx >= map.w - 1 || ty >= map.h - 1) return false;
     const t = map.tiles[ty * map.w + tx];
@@ -544,6 +545,7 @@ export function openSpot(map, x, y, okTiles = null) {
     if (map.warps?.some((w) => w.x === tx && w.y === ty)) return false;
     if (map.npcs?.some((n) => Math.abs(Math.floor(n.x) - tx) <= 1 && Math.abs(Math.floor(n.y) - ty) <= 1)) return false;
     if (map.chests?.some((c) => c.x === tx && c.y === ty)) return false;
+    if (later && map.gates?.some((g) => g.x === tx && g.y === ty && [g.open, ...(g.levels || []).map((l) => l[1])].some((id) => id !== undefined && TILE_INFO[id]?.solid))) return false;
     return true;
   };
   for (let r = 0; r < 12; r++) {

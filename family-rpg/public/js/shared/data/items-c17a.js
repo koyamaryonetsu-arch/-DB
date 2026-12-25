@@ -29,7 +29,7 @@ const SHOP = {
   c17as_staff: { ...W('staff', 10, 0, 2.12), name: '木もれ日のつえ', price: 91400, bonus: { mag: 33, heal: 30 }, fx: fx('el_light'), desc: '葉のすきまの光を、玉にとじこめたつえ。くもりの日も、少し温かい。魔力と回復の力が上がり、光の技が少し強くなる。' },
   c17as_mail: { ...A('heavy', 10, 0, SK.lo), name: '鉄の木のよろい', price: 97800, bonus: { hp: 68, str: 5 }, resist: { bolt: 0.9 }, desc: '鉄の木の皮を重ねたよろい。鳥が、時々とまりに来る。HPと力が少し上がり、雷に少し強くなる。' },
   c17as_gi: { ...A('gi', 10, 0, SK.mid), name: '森番の道着', price: 95200, bonus: { agi: 19, str: 6 }, resist: { wind: 0.9 }, desc: 'こけ色の、しずかな道着。音を立てずに歩ける。…鳴る板の上は、別だけど。素早さと力が少し上がり、風に少し強くなる。' },
-  c17as_shield: { ...S(10, 0, SK.mid), name: '大きな葉のたて', price: 93400, bonus: { hp: 32, def: 5 }, resist: { wind: 0.94, bolt: 0.94 }, desc: '丸くて大きな鉄の葉のたて。雨の日は、頭にのせてもいい。HPと守りが少し上がり、風と雷に、ほんの少し強くなる。' },
+  c17as_shield: { ...S(10, 0, SK.mid), name: '鉄の葉のたて', price: 93400, bonus: { hp: 32, def: 5 }, resist: { wind: 0.94, bolt: 0.94 }, desc: '丸くて大きな鉄の葉のたて。雨の日は、頭にのせてもいい。HPと守りが少し上がり、風と雷に、ほんの少し強くなる。' },
   c17as_helm: { ...H(true, 10, 0, SK.hi), def: 85, name: '鳥の巣のかぶと', price: 94000, bonus: { def: 8, mag: 11 }, resist: { bolt: 0.9 }, desc: 'てっぺんに、小さな巣がついたかぶと。中に卵がいる時は、おじぎをしないこと。守りと魔力が少し上がり、雷に少し強くなる。' }, // def は 85 まで（items-c16a.js の かぶとと 同じ わけ）
 };
 
@@ -54,7 +54,7 @@ export const C17A_FUN = Object.keys(FUN);
 // 読みがな（あいうえお順の ならびかえ）
 export const C17A_ITEM_KANA = {
   c17as_sword: 'てつのはのけん', c17as_axe: 'てつのきのおの', c17as_claw: 'はっぱのつめ', c17as_whip: 'ふうりんのむち', c17as_dagger: 'わかばのないふ', c17as_staff: 'こもれびのつえ',
-  c17as_mail: 'てつのきのよろい', c17as_gi: 'もりばんのどうぎ', c17as_shield: 'おおきなはのたて', c17as_helm: 'とりのすのかぶと',
+  c17as_mail: 'てつのきのよろい', c17as_gi: 'もりばんのどうぎ', c17as_shield: 'てつのはのたて', c17as_helm: 'とりのすのかぶと',
   c17af_kasa: 'たまごばんのかさ', c17af_kigurumi: 'ねむるろぼのきぐるみ', c17af_makura: 'こけのまくら',
   [IRON_LEAF]: 'てつのは', [SOAP17]: 'ぴかぴかせっけん',
 };
