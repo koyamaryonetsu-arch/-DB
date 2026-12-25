@@ -97,6 +97,7 @@ import './r69-css.js';
 import './r111-css.js';
 import { bindForgeViewer } from './forge.js';
 import './r35-css.js';
+import './land-css.js'; // スマホの 横持ちの 形
 import { newsView } from './news.js';
 // 第77回 D: 音楽を聞く（ui/soundtest.js）
 import { openSoundTest } from './soundtest.js';
@@ -291,6 +292,16 @@ export class FieldMenu {
     });
     this.side.append(this.menu.root);
     this.fitMain();
+    // スマホの 横持ちは、十字キーが 出ると 窓が せまく なる: はばが 変わったら 合わせ直す
+    if (typeof ResizeObserver === 'function') {
+      let w = this.menu.root.clientWidth;
+      new ResizeObserver(() => {
+        const now = this.menu?.root.clientWidth || 0;
+        if (!now || now === w) return;
+        w = now;
+        requestAnimationFrame(() => { if (this.menu) this.fitMain(); }); // その場で 変えると「ResizeObserver loop」の 知らせが 出る
+      }).observe(this.side);
+    }
     this.menu.focus();
     warmGear([g.me, ...this.myMates().map((x) => this.charOf(x.key))]); // 第145回: 着けて いる 物の 絵を 先に かく
     prefetchMissions(this); // 第78回 3-10: 家族ミッション（見本・冒険のしおりの 行）
@@ -302,6 +313,12 @@ export class FieldMenu {
   fitMain() {
     for (const lab of this.menu?.root.querySelectorAll('.item > .l') || []) {
       if (!lab.clientWidth) continue;
+      // 前に 合わせた 形を もどしてから（窓の はばが 変わった 時に もう一度 合わせる）
+      lab.style.fontSize = '';
+      if (lab.classList.contains('two')) {
+        lab.classList.remove('two');
+        lab.textContent = lab.textContent;
+      }
       let k = 1;
       while (lab.scrollWidth > lab.clientWidth && k > 0.8) {
         k -= 0.05;
