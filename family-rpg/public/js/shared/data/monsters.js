@@ -450,6 +450,11 @@ Object.assign(MONSTERS, MONSTERS_C15C); // 第3幕「ドンドコ村」（から
 Object.assign(MONSTERS, MONSTERS_C15D); // 第4幕「大あごの王」（カゲバシリの長・大あごの王）
 Object.assign(MONSTERS, MONSTERS_C16A); // 第5部 第2章 第1幕（中ボス「ノボセ」）
 Object.assign(MONSTERS, MONSTERS_C16B, MONSTERS_C16C); // 第2章 第2幕・第3幕
+Object.assign(MONSTERS, MONSTERS_C16D); // 第2章 第4幕
+Object.assign(MONSTERS, MONSTERS_C17A); // 第3章
+Object.assign(MONSTERS, MONSTERS_C17B); // 第3章
+Object.assign(MONSTERS, MONSTERS_C17C); // 第3章
+Object.assign(MONSTERS, MONSTERS_C17D); // 第3章
 addC14aHidden(MONSTERS);
 addC14bHidden(MONSTERS);
 // より道 2.0: 手配の 魔物（数えない 形。qv-monsters.js）
@@ -493,12 +498,7 @@ hideC15d(MONSTERS, MONSTERS_C15D);
 hideC16a(MONSTERS, MONSTERS_C16A);
 hideC16b(MONSTERS, MONSTERS_C16B);
 hideC16c(MONSTERS, MONSTERS_C16C);
-Object.assign(MONSTERS, MONSTERS_C16D); // 第2章 第4幕
 hideC16d(MONSTERS, MONSTERS_C16D);
-Object.assign(MONSTERS, MONSTERS_C17A); // 第3章
-Object.assign(MONSTERS, MONSTERS_C17B); // 第3章
-Object.assign(MONSTERS, MONSTERS_C17C); // 第3章
-Object.assign(MONSTERS, MONSTERS_C17D); // 第3章
 hideC17a(MONSTERS, MONSTERS_C17A);
 hideC17b(MONSTERS, MONSTERS_C17B);
 hideC17c(MONSTERS, MONSTERS_C17C);

@@ -1,6 +1,7 @@
 // 第5部 第1章 第1幕「大きな足跡」（第150回 物語の 係）※ ネタバレ注意（物語の 中みを ためす）
 //   本体は 閉じた まま（PART5_C15A_OPEN = false）。test/c15a-play.js が この 中だけで 開ける。戦いは すぐ 勝たせる（戦いの 中みは 戦いの 係）
 import { test } from 'node:test';
+import { SCRIPTS } from '../public/js/shared/data/story.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { player15, UP15, PART4 } from './c15a-play.js';
@@ -166,7 +167,7 @@ const SEA_PORT = (p) => p.shore.x > p.shadow.x && p.shadow.x > p.chart.x;
 test('みんなで 見る 場面の 名前が 台本に ある', () => {
   const S = c15aScripts(c15aTitleSteps, true);
   for (const id of CH15A_STORY_SCRIPTS) assert.ok(S[id], id);
-  for (const id of C15A_MAP_IDS) { const m = MAPS[id]; for (const k of [...m.npcs, ...m.triggers, ...m.actions].map((q) => q.script)) assert.ok(S[k] || /^(c15b_|qv_)/.test(k), `${id}: ${k}`); } // qv_ … クエスト・c15b_ … 第2幕で 足した 人（首長の 子）
+  for (const id of C15A_MAP_IDS) { const m = MAPS[id]; for (const k of [...m.npcs, ...m.triggers, ...m.actions].map((q) => q.script)) assert.ok(S[k] || /^(c15b_|qv_)/.test(k) || (/^c1[67][a-ds]_/.test(k) && SCRIPTS[k]), `${id}: ${k}`); } // c16・c17 … 先の 章が 足した 人（台本に あること）・qv_ … クエスト・c15b_ … 第2幕で 足した 人（首長の 子）
   assert.ok(C15A_OBJ.go === C15A_GO_OBJ);
 });
 

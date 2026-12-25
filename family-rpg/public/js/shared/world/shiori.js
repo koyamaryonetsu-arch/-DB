@@ -206,12 +206,12 @@ export const CHAPTERS = [
   }] : []),
   ...(PART5_C17A_OPEN ? [{
     // 第3章（中の 番号は 17）
-    n: 17, part: 5, start: C17A.start, clear: PART5_C17D_OPEN ? C17D.act4 : null, title: '落ちてきた星',
+    n: 17, part: 5, start: C17A.start, clear: PART5_C17D_OPEN ? C17D.clear : null, title: '落ちてきた星',
     acts: [
       ...(PART5_C17A_OPEN ? [{ n: 1, start: C17A.start, title: C17A_ACT_TITLE, seen: C17A.start, clear: C17A.act1 }] : []),
       ...(PART5_C17B_OPEN ? [{ n: 2, start: C17B.start, title: C17B_ACT_TITLE, seen: C17B.start, clear: C17B.act2 }] : []),
       ...(PART5_C17C_OPEN ? [{ n: 3, start: C17C.start, title: C17C_ACT_TITLE, seen: C17C.start, clear: C17C.act3 }] : []),
-      ...(PART5_C17D_OPEN ? [{ n: 4, start: C17D.start, title: C17D_ACT_TITLE, seen: C17D.start, clear: C17D.act4, chapterClear: true }] : []),
+      ...(PART5_C17D_OPEN ? [{ n: 4, start: C17D.start, title: C17D_ACT_TITLE, seen: C17D.start, clear: C17D.clear, chapterClear: true }] : []),
     ],
   }] : []),
 ];

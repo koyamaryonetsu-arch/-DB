@@ -13,7 +13,7 @@ import { paintC17dxSpecial, C17DX_SPECIALS } from '../public/js/client/render/c1
 
 test('旗が 閉じて いる 間は、地図が ない・ほかの 地図は この マスを つかわない', () => {
   assert.equal(!!MAPS[C17D_MAP.deck], PART5_C17D_OPEN);
-  for (const m of Object.values(MAPS)) if (m.id !== C17D_MAP.deck) assert.ok(!m.deck17 && !m.tiles.some((id) => id >= 1971 && id <= 1973), m.id);
+  for (const m of Object.values(MAPS)) if (!Object.values(C17D_MAP).includes(m.id)) assert.ok(!m.deck17 && !m.tiles.some((id) => id >= 1971 && id <= 1973), m.id);
 });
 test('マス 1971〜1973: 番号が 重ならない・代わりの 絵が ある・1まい絵が かわりに 出る', () => {
   const ids = Object.values(T); for (const k of ['DECK', 'RAIL', 'BED']) { const id = T[`C17D_${k}`]; assert.equal(ids.filter((v) => v === id).length, 1, k); assert.equal(!!TILE_INFO[id].solid, k !== 'DECK'); assert.ok(C17C_PAINTERS[id] && HIDDEN15.has(id), k); }

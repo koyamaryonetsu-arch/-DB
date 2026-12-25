@@ -394,7 +394,7 @@ test('R7 カーソル: えらぶ 所の きまり（battle-cursor.js）', () => 
   assert.equal(CUR.lastCmd({ charId: 'y' }), null, 'キャラごと');
 });
 
-test('R7 カーソル: 画面の つなぎ（client/battle.js・battle-dual.js）', () => {
+test('R7 カーソル: 画面の つなぎ（client/battle.js・battle-dual.js）', async () => {
   const b = src('public/js/client/battle.js');
   const menu = b.slice(b.indexOf('  abilityMenu(ids, page'), b.indexOf('  // 第35回: まえに 見た タブ'));
   assert.match(menu, /const used = keep \? null : lastUsed\(a, page\);/);
@@ -402,7 +402,10 @@ test('R7 カーソル: 画面の つなぎ（client/battle.js・battle-dual.js�
   assert.match(menu, /const start = pickStart\(items, last, used && used\.tab === cur\.id \? used\.idx : -1\);/);
   assert.match(menu, /rememberUsed\(a, page, cur\.id, it\.value, items\.indexOf\(it\)\);/);
   const cmd = b.slice(b.indexOf('  openCommand() {'), b.indexOf('  // keep: { off }'));
-  assert.match(cmd, /const cmdAt = (?:items\[0\]\?\.value === C14D_CMD(?: \|\| items\[0\]\?\.value === C15D_RAISE)? \? 0 : )?cmdStart\(items, lastCmd\(a\)\);/); // 第148回:「わける」・第154回:「骨を立てる」の 時は そこから
+  assert.match(cmd, /const cmdAt = (?:items\[0\]\?\.value === C14D_CMD(?: \|\| (?:items\[0\]\?\.value === C\d+[A-D]_[A-Z]+|C\d+[A-D]*_CMDS\.has\(items\[0\]\?\.value\)))* \? 0 : )?cmdStart\(items, lastCmd\(a\)\);/); // 第148回:「わける」・第154回:「骨を立てる」・第156〜159回 の 時は そこから
+  // はじめから そこに なるのは、その ボスだけの コマンド。いつもの コマンドは まざらない（まざると、前の コマンドを おぼえて いない）
+  const [{ C15D_RAISE }, { C16A_OKE }, { C16BC_CMDS }, { C16D_CMDS }, { C17_CMDS }] = await Promise.all(['c15d', 'c16a', 'c16bc', 'c16d', 'c17'].map((k) => import(`../public/js/client/battle-${k}.js`)));
+  for (const v of [C15D_RAISE, C16A_OKE, ...C16BC_CMDS, ...C16D_CMDS, ...C17_CMDS]) assert.match(v, /^c1[5-7]/, v);
   assert.match(cmd, /rememberCmd\(a, it\.value\);/);
   assert.match(cmd, /if \(cmdAt >= 0 && this\.menu\) \{\n      this\.menu\.idx = cmdAt;\n      this\.menu\.updateSel\(\);/);
   // 合体技・魔法剣 も 前の 技

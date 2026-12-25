@@ -14,7 +14,7 @@ import { C15A_NEED } from '../public/js/shared/maps/c15a-flags.js';
 assert.equal(PART5_C15A_OPEN, true);
 void UPTO; void C15A_NEED;
 const { beach: B, grass: G } = C15A_MAP;
-assert.deepEqual(QV_MEET.filter((q) => q.part === 5).map((q) => q.id).filter((id) => !/^a2\d$/.test(id)), ['a14', 'a15', 'a16']);
+assert.deepEqual(QV_MEET.filter((q) => q.part === 5).map((q) => q.id).filter((id) => !/^a(2\d|3\d)$/.test(id)), ['a14', 'a15', 'a16']);
 for (const id of [...C15A_QV_NPCS.map((r) => r[1]), 'qv_a14_host', 'qv_a15_host', 'qv_a16_host']) {
   const m = MAPS[C15A_QV_NPCS.find((r) => r[1] === id)?.[0] || B], n = m.npcs.find((e) => e.id === id);
   assert.ok(n && QV_SCRIPTS[n.script] && !isBlocked(m, Math.floor(n.x), Math.floor(n.y), () => true), id);

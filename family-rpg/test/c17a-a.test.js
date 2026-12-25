@@ -1,5 +1,8 @@
 // 第5部 第3章 第1幕「とびらの中」（第159回 物語の 係）: 下じき・字・地図・名前・毛布配り・通し（通しは test/c17a-play.mjs を 幕を 開けた 形で べつの node で）
 import { test } from 'node:test';
+import { shutForm } from './shut-form.js';
+import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
+import { C17B_OBJ } from '../public/js/shared/data/c17b-objective.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -26,7 +29,7 @@ const FILES = ['maps/c17a-flags', 'maps/c17a-names', 'maps/c17a-tiles', 'maps/c1
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], { iron: IRON, room: ROOM } = C17A_MAP;
 const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l)).map((l) => l.replace(/ \/\/ .*$/, '')).join('\n');
 
-test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ルーラも ない・とびらは 前の まま', () => {
+shutForm(import.meta.url, PART5_C17A_OPEN, '下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ルーラも ない・とびらは 前の まま', () => {
   assert.equal(PART5_C17A_OPEN, false); assert.equal(C17A_NEED, C16D.act4); assert.equal(C17A_LINE.at(-1), 'c17_act1');
   const shut = c17aScripts(false); for (const k of Object.keys(shut)) { for (const flag of [() => true, (f) => f === C17A_NEED]) assert.deepEqual(shut[k]({ flag, c: {} }), [], k); assert.ok(SCRIPTS[k], k); }
   const mine = new Set([...C17A_MAP_IDS, ...C17B_MAP_IDS]); // 第2幕の 地図から もどる 道は ある（第2幕の 地図へ 入る 道は ない。c17b-a.test.js） for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(!m.warps.some((w) => mine.has(w.to?.map)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => t.id.startsWith('c17a_')) && !(m.actions || []).some((a) => a.script.startsWith('c17a_')) && !m.gates.some((g) => String(g.flag).startsWith('c17')), m.id); }
@@ -35,7 +38,7 @@ test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 
   for (const id of Object.keys(C17A_AFTER)) { const t = JSON.stringify(SCRIPTS[id]({ flag: (f) => f !== 'c15d_missed', quest: () => 0, c: { quests: {}, flags: {} }, night: false }) || []); assert.ok(!t.includes(JSON.stringify(C17A_AFTER[id]()[0][2])), `${id} は 前の まま`); }
 });
 test('目標: どの 印でも 行き先と ひとことが ある', () => {
-  const seen = []; for (let i = 0; i <= C17A_LINE.length; i++) seen.push(objective17a((f) => C17A_LINE.slice(0, i).includes(f))); assert.equal(seen[0], C17A_OBJ.go); assert.equal(seen.at(-1), C17A_OBJ.act1);
+  const seen = []; for (let i = 0; i <= C17A_LINE.length; i++) seen.push(objective17a((f) => C17A_LINE.slice(0, i).includes(f))); assert.equal(seen[0], C17A_OBJ.go); assert.equal(seen.at(-1), PART5_C17B_OPEN ? C17B_OBJ.go : C17A_OBJ.act1);
   for (const [k, t] of Object.entries(C17A_OBJ)) { if (k !== 'act1') { assert.ok(CH17A_OBJECTIVE_TARGETS[t]?.length, t); for (const q of CH17A_OBJECTIVE_TARGETS[t]) assert.ok(MAPS[q.map] && q.x < MAPS[q.map].w && q.y < MAPS[q.map].h, `${t} ${q.map}`); } assert.ok(Object.values(CH17A_OBJECTIVE_TALK[t]).every((s) => s.length >= 6), t); }
 });
 test('字の きまり・せりふの 長さ・書かない こと', () => {

@@ -253,7 +253,7 @@ export function c17cScripts(open) {
     c17c_rest_event: on((x) => { const n = left17(x.flag).length; return !x.flag(C17C.start) || x.flag(C17C.rest) || (n && (n > CHIZU17 || x.flag(C17C_MARK.own))) ? [] : [['call', async (run) => { await run.runSteps(restScene(run)); }]]; }),
     c17c_ship_event: on(shoreEvent),
     c17c_climb_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? climb() : [])),
-    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['下りる', '登る'], [DOWN, []]]] : [])),
+    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['下りる', 'まだ、いる'], [DOWN, []]]] : [])),
     c17c_top_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? topScene() : [])),
     c17c_end_event: on((x) => (x.flag(C17C.act3) ? next17() : [])), // 第3幕の 印の すぐ 後で 切れた 人: 背中の 上から つづきへ
     c17c_guide: on((x) => (x.flag(C17C.start) && !x.flag(C17C.rest) ? [...S(CZ, '次は、どこを呼びましょう！'), offer(null)] : [])),
@@ -289,7 +289,7 @@ export const CH17C_OBJECTIVE_TARGETS = {
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid }), callTalk = T4('好きな所から、回っていいよ。', 'でっかい声なら、だれにも負けないぜ！', '手分けをするのも、いいですね。', 'もしもーし、って、いうの！');
 export const CH17C_OBJECTIVE_TALK = {
-  [C17C_OBJ.go]: T4('空が白い。いったん、帰ろう。', '腹がへった！　まずは、朝めしだ！', 'みんなの様子を、見に行きましょう。', 'おうち、かえろ。'), ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], callTalk])), [C17C_OBJ.all]: callTalk,
+  [C17C_OBJ.go]: T4('空が白い。いったん、帰ろう。', '腹がへった！　まずは、朝めしだ！', 'みんなの様子を、見に行きましょう。', 'おうち、かえろ。おなかすいた。'), ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], callTalk])), [C17C_OBJ.all]: callTalk,
   [C17C_OBJ.rest]: T4('海岸の空に、見た事のある船だ。', 'あの船長、今度は空か！', '助けて、あげましょうか。', 'おふね、ふわふわ！'), [C17C_OBJ.song]: T4('つままれた人の、名前を呼ぼう。', 'おれは、荷物じゃないぜ！', 'とても、丁寧な方なんですが…。', 'わたし、にもつ、ちがうよー！'),
   [C17C_OBJ.float]: T4('友達の背中から、船へ登れる。', 'ねぼすけめ、待ってろよ！', 'ぐっすり、でしたね。', '{buddy}、あさだよー！'), [C17C_OBJ.act3]: T4('船は、もう目の前だ。', 'ねぼすけめ、待ってろよ！', 'もうすぐ、会えますよ。', '{buddy}、あさだよー！'),
 };

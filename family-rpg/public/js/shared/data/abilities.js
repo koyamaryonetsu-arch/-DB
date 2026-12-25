@@ -844,6 +844,11 @@ Object.assign(ABILITIES, C15C_ABILITIES); // 第3幕（abilities-c15c.js）
 Object.assign(ABILITIES, C15D_ABILITIES); // 第4幕（abilities-c15d.js）
 Object.assign(ABILITIES, C16A_ABILITIES); // 第2章 第1幕（abilities-c16a.js）
 Object.assign(ABILITIES, C16B_ABILITIES, C16C_ABILITIES); // 第2章 第2幕・第3幕
+Object.assign(ABILITIES, C16D_ABILITIES); // 第2章 第4幕
+Object.assign(ABILITIES, C17A_ABILITIES); // 第3章
+Object.assign(ABILITIES, C17B_ABILITIES); // 第3章
+Object.assign(ABILITIES, C17C_ABILITIES); // 第3章
+Object.assign(ABILITIES, C17D_ABILITIES); // 第3章
 // 手配の 魔物の 上の 段の 技（abilities-qv.js）
 Object.assign(ABILITIES, QV_TIER_ABILITIES);
 // 職業クエスト 2.0（J2）の ボスの 技（abilities-jq.js）
@@ -999,12 +1004,7 @@ hideC15d(ABILITIES, C15D_ABILITIES);
 hideC16a(ABILITIES, C16A_ABILITIES);
 hideC16b(ABILITIES, C16B_ABILITIES);
 hideC16c(ABILITIES, C16C_ABILITIES);
-Object.assign(ABILITIES, C16D_ABILITIES); // 第2章 第4幕
 hideC16d(ABILITIES, C16D_ABILITIES);
-Object.assign(ABILITIES, C17A_ABILITIES); // 第3章
-Object.assign(ABILITIES, C17B_ABILITIES); // 第3章
-Object.assign(ABILITIES, C17C_ABILITIES); // 第3章
-Object.assign(ABILITIES, C17D_ABILITIES); // 第3章
 hideC17a(ABILITIES, C17A_ABILITIES);
 hideC17b(ABILITIES, C17B_ABILITIES);
 hideC17c(ABILITIES, C17C_ABILITIES);

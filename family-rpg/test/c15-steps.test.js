@@ -44,7 +44,10 @@ function reach(m, from, has, ban) {
 }
 
 test('ふむ所は 全部、どれかに 書いて ある', () => {
-  const all = new Set(maps.flatMap((m) => m.triggers.filter((t) => t.show).map((t) => t.script)));
+  // 先の 章（c16・c17）が 第1章の 地図に 足した ふむ所は、第1章の とちゅうの 人には 1つも 出ない（第1章の 道を ふさがない）。場面 そのものは c16-int・c17-marks の テストが 見る
+  const later = maps.flatMap((m) => m.triggers.filter((t) => !t.script.startsWith('c15')));
+  for (const t of later) assert.ok(t.show && !condOk(t.show, (f) => /^c1[0-5]/.test(f) && f !== 'c15_clear') && /^c1[67]/.test(t.script), t.script);
+  const all = new Set(maps.flatMap((m) => m.triggers.filter((t) => t.show && !later.includes(t)).map((t) => t.script)));
   const known = new Set([...Object.keys(GATE), ...GOAL, ...FREE]);
   assert.deepEqual([...all].filter((x) => !known.has(x)), []);
   assert.deepEqual([...known].filter((x) => !all.has(x)), []);
