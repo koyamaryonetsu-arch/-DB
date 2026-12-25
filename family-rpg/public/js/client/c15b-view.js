@@ -9,6 +9,7 @@ import { c15Light } from './render/c15-light.js';
 import { drawFace } from './render/c15-dino.js';
 import { condOk } from '../shared/maps/index.js';
 import { T } from '../shared/tiles.js';
+import { Deck3D, deck2D } from './render/c17d-deck.js'; // 第159回 第3章 第4幕: 星の 甲板（m.deck17）
 import { BACKS17, backSheet17, backs2D, farPale17 } from './render/c17c-back.js'; // 第159回 第3章: 友だちの 背中の 道（m.back17）
 
 const TS = 16;
@@ -133,6 +134,7 @@ function farCanvas() {
 export function far2D(ctx, camX, camY, vw, vh) { const c = farCanvas(), ox = ((camX % 512) + 512) % 512, oy = ((camY % 512) + 512) % 512; ctx.imageSmoothingEnabled = true; for (let x = -ox; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y); ctx.imageSmoothingEnabled = false; }
 export const driftX = (f) => ((f.game?.sky?.now?.() ?? f.time) / 1000) * (f.map.drift?.v || 0);
 export function drift2D(f, ctx, camX, camY, vw, vh) {
+  if (f.map.deck17) return deck2D(f, ctx, camX, camY, vw, vh, TS);
   const b17 = f.map.back17, c = b17 ? farPale17(farCanvas()) : farCanvas(), k = 1, off = (((b17 ? 0 : driftX(f) * TS * k) + camX * 0.8) % 512 + 512) % 512, oy = ((camY * 0.8 - (b17 ? driftX(f) * TS : 0)) % 512 + 512) % 512; // 友だちの 背中（back17）は 北へ 走る
   ctx.imageSmoothingEnabled = true;
   for (let x = -off; x < vw; x += 512) for (let y = -oy; y < vh; y += 512) ctx.drawImage(c, x, y);
@@ -252,12 +254,12 @@ function backFins(g) {
   const fin = (x, y, w, h, a) => { g.save(); g.translate(x, y); g.rotate(a); const path = (k) => { g.beginPath(); g.moveTo(-w * k, 3 * k); g.quadraticCurveTo(-w * 0.72 * k, -h * 0.66 * k, w * 0.44 * k, -h * k); g.quadraticCurveTo(w * 1.1 * k, -h * 0.4 * k, w * 0.8 * k, 3 * k); g.closePath(); }; path(1.14); g.fillStyle = '#5c2420'; g.fill(); path(1); g.fillStyle = '#e0684e'; g.fill(); path(0.6); g.fillStyle = '#f49070'; g.fill(); g.restore(); };
   for (let i = 0; i < 8; i++) fin((34 + i * 0.8) * U, (9.72 + (i > 4 ? -(i - 4) * 0.52 : 0)) * U, 11.5 - i * 0.3, 25 - Math.abs(i - 2) * 1.4, i > 4 ? -0.3 : 0.06); for (let i = 0; i < 6; i++) fin((2.8 - i * 0.74) * U, (11.3 + i * 0.06) * U, 8.4 - i * 0.7, 17 - i * 1.6, -0.1);
 }
-export const HIDDEN15 = new Set([T.VOID, T.C15BX_HIDE, T.C15BX_HIDE_EDGE, T.C15A_GRASS, T.C15A_FLOWER, T.C15BX_FLAT, T.C15B_PERCH, T.C17C_NECK, T.C17C_NECK_E, T.C17C_KING, T.C17C_KING_E, T.C17C_DORO, T.C17C_DORO_E, T.C17C_MOFU, T.C17C_MOFU_E, T.C17C_HAND, T.C17C_HAND_E]); // 流れる 地図で、絵を かかない マス
+export const HIDDEN15 = new Set([T.VOID, T.C15BX_HIDE, T.C15BX_HIDE_EDGE, T.C15A_GRASS, T.C15A_FLOWER, T.C15BX_FLAT, T.C15B_PERCH, T.C17C_NECK, T.C17C_NECK_E, T.C17C_KING, T.C17C_KING_E, T.C17C_DORO, T.C17C_DORO_E, T.C17C_MOFU, T.C17C_MOFU_E, T.C17C_HAND, T.C17C_HAND_E, T.C17D_DECK, T.C17D_RAIL, T.C17D_BED]); // 流れる 地図で、絵を かかない マス
 // 2.5D: 首長の 体の 1まい板と、下を 流れる けしき（far … 高い 岩の 下は 動かない）
 export class Drift3D {
   constructor(THREE) { this.THREE = THREE; }
   build(f, group, materials) {
-    this.tex = null; const m = f.map, { THREE } = this; if (!m.drift && !m.far15) return;
+    this.tex = this.deck = null; const m = f.map, { THREE } = this; if (!m.drift && !m.far15) return; if (m.deck17) return (this.deck = new Deck3D(THREE)).build(f, group, materials);
     const tx = (c, rep) => { const x = new THREE.CanvasTexture(c); x.magFilter = x.minFilter = 1006; x.generateMipmaps = false; x.colorSpace = THREE.SRGBColorSpace; if (rep) x.wrapS = x.wrapT = 1000; return x; };
     const plane = (x0, z0, x1, z1, y, map, u, transparent) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([x0, y, z0, x0, y, z1, x1, y, z1, x1, y, z0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex([0, 1, 2, 0, 2, 3]); const mat = new THREE.MeshBasicMaterial({ map, transparent, alphaTest: transparent ? 0.02 : 0, depthWrite: !transparent, fog: !transparent }), me = new THREE.Mesh(g, mat); me.renderOrder = transparent ? 0 : -2; group.add(me); materials.push(mat); return me; };
     const R = 60, S = 32, y = -3.4; this.tex = tx(m.back17 ? farPale17(farCanvas()) : farCanvas(), true);
@@ -265,5 +267,5 @@ export class Drift3D {
     if (m.back17) BACKS17.forEach(([k, x0, y0, x1, y1], i) => { plane(x0, y0, x1, y1, 0.004, tx(backSheet17(k)), [0, 1, 0, 0, 1, 0, 1, 1], true).renderOrder = i * 0.01; }); // 南の 友だちが 手まえ
     else if (m.drift) plane(0, 0, m.w, m.h, 0.004, tx(bodyCanvas(m)), [0, 1, 0, 0, 1, 0, 1, 1], true);
   }
-  update(f) { if (this.tex && f.map.drift) this.tex.offset[f.map.back17 ? 'y' : 'x'] = (driftX(f) / 32) % 1; }
+  update(f) { this.deck?.update(f); if (this.tex && f.map.drift) this.tex.offset[f.map.back17 ? 'y' : 'x'] = (driftX(f) / 32) % 1; }
 }
