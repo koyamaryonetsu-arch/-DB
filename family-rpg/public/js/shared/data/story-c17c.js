@@ -282,7 +282,7 @@ const wrap = (prev, a, SCRIPTS) => (x) => {
   const l = list(prev, x); return l.some((st) => !['say', 'sfx', 'wait'].includes(st[0])) && !plain(l) ? [...a.say(x), ...l] : a.say(x);
 };
 
-const at = (map, p) => ({ map, x: p.x, y: p.y }), spot = (k) => ({ ...at(CALL17[k].map, CALL17[k].stand), unless: C17C_CALLS[k] }), trip = TRIP17.filter((k) => k !== 'hill1').map(spot), chizu = { map: CALL17.camp.map, npc: 'c15a_chizu', unless: C17C.rest };
+const at = (map, p) => ({ map, x: p.x, y: p.y }), spot = (k) => ({ ...at(CALL17[k].map, CALL17[k].stand), unless: C17C_CALLS[k] }), trip = TRIP17.filter((k) => k !== 'hill1').map(spot), chizu = { map: CALL17.camp.map, npc: 'c15a_chizu', need: TRIP17.filter((k) => CALL17[k].map === CALL17.camp.map).map((k) => C17C_CALLS[k]), unless: C17C.rest }; // チズ … 海岸で よぶ 所が なくなってから（赤い しるしを ふやさない）
 export const CH17C_OBJECTIVE_TARGETS = {
   [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand)], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
   [C17C_OBJ.all]: [at(CALL17.camp.map, CALL17.camp.stand)], [C17C_OBJ.rest]: [at(SHORE17.map, B)], [C17C_OBJ.song]: [at(SHORE17.map, B)], [C17C_OBJ.float]: [{ map: SHORE17.map, npc: 'c17c_neck', need: C17C.float }, { ...at(SHORE17.map, B), unless: C17C.float }, at(C17C_MAP.back, BACK_POS17C.stand)],

@@ -416,6 +416,6 @@ export const CH17B_OBJECTIVE_TALK = {
 export function applyCh17b(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   Object.assign(SCRIPTS, c17bScripts(open));
   for (const id of CH17B_STORY_SCRIPTS) { STORY_SCRIPTS.add(id); SCRIPTS[id].split = true; } // split … 家族が 分かれて 同時に 進めて よい（印は リーダーの 冒険に つく）
-  if (open) for (const [id, add] of Object.entries(C17B_AFTER)) { const prev = SCRIPTS[id], f = wrapAfter(id, prev, prev?.was17 ?? prev, add); if (prev?.split) f.split = true; f.was17 = prev?.was17 ?? prev; SCRIPTS[id] = f; }
+  if (open) for (const [id, add] of Object.entries(C17B_AFTER)) { const prev = SCRIPTS[id], f = wrapAfter(id, prev, prev?.was17 ?? prev, add); if (prev?.split) f.split = true; if (prev?.storyIf) f.storyIf = prev.storyIf; f.was17 = prev?.was17 ?? prev; SCRIPTS[id] = f; }
 }
 mergeBossHints({}, { retry: { [C17B_BATTLE.kazo]: 'c17b_count_event' }, who: { [C17B_BATTLE.kazo]: NO } }); // ヒントの 3つの 文は 戦いの 係（data/boss-hints-c17b.js）

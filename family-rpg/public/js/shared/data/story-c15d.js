@@ -9,6 +9,7 @@ import { C15B_MAP } from '../maps/c15b-flags.js';
 import { C15C_MAP } from '../maps/c15c-flags.js';
 import { VIL_POS15C as V } from '../maps/c15c-rows.js';
 import { C15D, C15D_NEED, C15D_MAP, C15D_BATTLE, C15D_TRACKS, C15D_ACT_TITLE, C15D_SHOP, C15D_GO_OBJ, C15D_END_OBJ } from '../maps/c15d-flags.js';
+import { C17C_NEED, C17C_HOME } from '../maps/c17c-flags.js'; // 番号の 大地・相棒が いない 間は、見のがした 話を 出さない（終わったら また 出る）
 import { C15D_MARK, C15D_MISSED, SADDLES } from '../maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../maps/c15d-rows.js';
 import { D } from './story-c15c.js';
@@ -357,7 +358,7 @@ const note = (n) => ['call', (run) => {
   run.world.markDirty();
 }];
 const missAt = (c) => (c?.flags?.[C15D_MISSED] ? Math.max(1, Math.min(4, Number(c.quests?.c15dMiss) || 1)) : 0);
-const missOf = (x) => (x.flag(C15D_MISSED) ? Math.max(1, Math.min(4, Number(x.quest('c15dMiss')) || 1)) : 0);
+const missOf = (x) => (x.flag(C15D_MISSED) && (!x.flag(C17C_NEED) || x.flag(C17C_HOME)) ? Math.max(1, Math.min(4, Number(x.quest('c15dMiss')) || 1)) : 0);
 const missScene = (n) => [
   ...(n < 3 ? [['fade', 'out'], ['night', 'day'], ['teleport', RUN, R.hill.x - 3, R.hill.y + 2, 'right'], ['look'], ['fade', 'in'], ['night']] : []),
   ...[rideEnd, hillScene, nightScene, clearScene][n - 1](),
