@@ -41,6 +41,7 @@ export function monState(c, has = fineOf) {
   // 第5部 第1章 第4幕: カゲバシリの長「c15d_pack~call」・「~bow」・大あごの王「c15d_king~open」・「~bone」・「~roar」・「~kneel」（battle-c15d.js の c15dPub）
   const s15d = c.c15dKind15 === 'pack' ? (c.down15d ? 'bow' : c.circle15d ? 'call' : '') : c.c15dKind15 ? (c.down15d ? 'kneel' : c.roar15d ? 'roar' : c.open15d ? 'open' : c.rest15d ? 'bone' : '') : '';
   if (s15d) { const sp = `${c.species}~${s15d}`; if (has(sp)) return { sp, k: 1 }; }
+  if (c.fdDizzy && c.alive && has(`${c.species}~dizzy`)) return { sp: `${c.species}~dizzy`, k: 1 }; // 家族ダンジョンの 主
   if (c.giga && has(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }

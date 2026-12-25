@@ -208,7 +208,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   const entries = []; // ならびの じゅん（先頭ほど 敵に ねらわれやすい）
   // なかま: さくせんが「めいれいさせろ」なら もちぬしが コマンドを えらぶ（もちぬしが いない ときは AI）
   // 第53回: 1人で 戦う（opts.solo。リオンの けいこ）… 仲間・ゲストは 入らない
-  const sups = (opts.solo ? [] : party.supports).map((sup) => {
+  const sups = (opts.solo || opts.famOnly ? [] : party.supports).map((sup) => {
     const tac = sup.char.tactics || 'balanced';
     const owner = tac === 'manual' ? sessions.find((m) => m.charId === sup.owner) : null;
     return {
@@ -228,7 +228,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   entries.push(...sups.slice(0, pos), ...humans, ...sups.slice(pos));
   for (const e of entries) allies.push(e.ally);
   // 第54回: 味方が 5人（PARTY_MAX）そろって いる ときは、ゲストは 戦いに 入らない（6人目は いらない）
-  const guests = opts.solo ? [] : party.guests.slice(0, Math.max(0, PARTY_MAX - allies.length));
+  const guests = opts.solo || opts.famOnly ? [] : party.guests.slice(0, Math.max(0, PARTY_MAX - allies.length));
   // 第78回: ゲストの 強さの きまり（shared/guest-rule.js）。その 戦いに 出る 家族の キャラ（人＋家族の 仲間。人間だけ）の 平均の 0.94 くらい。
   //   戦いの 中の キャラは きまりで 作った べつの キャラ（HP・MP は パーティーの ゲストの 割合）。戦いの あとで 割合を もどす
   const famChars = entries.filter((e) => e.map.type === 'human' || e.map.kind === 'family').map((e) => e.ally.char);
@@ -397,7 +397,7 @@ export function startFixedBattle(world, initiator, participants, encId, extra = 
   }
   return new Promise((resolve) => {
     for (const m of sessions) m.busy = null; // だいほんの あいだは busy='script' だが たたかいに きりかえる
-    const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
+    const ctx = makeBattle(world, sessions, party, enemies, { bg: enc.bg, bgm: enc.bgm, canFlee: enc.canFlee, boss: enc.boss, fixed: encId, enemyLv: enc.enemyLv, enemyPow: enc.enemyPow, enemyCurve: !!enc.enemyCurve, loseOk: !!enc.loseOk, solo: !!enc.solo, famOnly: !!enc.famOnly, ...(lvMod ? { enemyMod: lvMod } : {}), ...extra,
       // より道 2.0: 手配の 魔物は 戦いの 人数で 強さを 合わせる（魔物の 表の people。data/quests-v2.js）
       setup: (b) => { if (enc.sureFlee) b.sureFlee = true; if (enc.nushi) nushiScale(b); scaleByPeople(b, undefined, enc.people); tierRepeatExp(b, world.sessions.get(party.leader)?.char || initiator.char); extra.setup?.(b); } });
     // より道 2.0: リーダーが 持って いる 先回りの 品（その ボスが 1回 弱まる。b.prep）

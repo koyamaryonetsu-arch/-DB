@@ -246,6 +246,7 @@ export function npcSprite(kind, dir, frame) {
   const sky = skyNpcSprite(kind, dir, frame);
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
+  if (kind === 'fd_box' || kind === 'fd_box_open') return chestCanvas3d(kind === 'fd_box_open'); // 家族ダンジョンの 宝箱
   if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
   if (kind.startsWith('mon:')) {
     const g = monSmall(kind.slice(4), 20, dir === 'right');
@@ -1912,7 +1913,7 @@ export class Field {
 
   myFollowers() {
     const p = this.game.party;
-    if (!p || p.leader !== this.game.sid) return [];
+    if (!p || p.leader !== this.game.sid || this.map?.famOnly) return []; // famOnly … 家族ダンジョン（仲間は 入口で 待つ）
     const out = [];
     // 見た目装備（lookEquip）が あれば その 絵（shared/look-equip.js）
     for (const s of p.supports || []) out.push({ look: s.look, job: s.job, eq: shownEquip(s), mon: colorMon(s.species, s.color) });

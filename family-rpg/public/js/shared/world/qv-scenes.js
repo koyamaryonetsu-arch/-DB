@@ -16,6 +16,7 @@ import { QV_HOOKS, rewardSteps } from '../data/quests-v2-scripts.js';
 import { ScriptRun } from './scripts.js';
 import { partyOf } from './party.js';
 import { jobLine, inLine } from '../data/fq-common.js';
+import { fdHost } from './family-dungeon.js'; // 家族ダンジョン: リーダーが 抜けても 続く
 
 export const SCENES = {};
 const byMap = new Map();
@@ -37,7 +38,7 @@ const END_SAFE_MS = 3000; // おわった すぐ あとは 魔物に さわら�
 const ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 export const arrowTo = (s, p) => ARROWS[(Math.round(Math.atan2(p.y - s.y, p.x - s.x) / (Math.PI / 4)) + 8) % 8];
 
-const ownerOf = (world, s) => world.hostOf(s) || s;
+const ownerOf = (world, s) => fdHost(world, s) || world.hostOf(s) || s;
 const gamesOf = (world) => (world.qvScenes ||= new Map());
 const keyOf = (char, id) => `${char.id}:${id}`;
 // その 人の 冒険で、いま その クエストの 場面が いるか（受けて いる・「もう 一度 遊ぶ」）
@@ -247,6 +248,7 @@ export function sceneSnap(world, s) {
       ...(flow ? { f: flow } : {}),
       ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
       ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
+      ...((q) => (q ? { ph: q } : {}))(g.d.photo?.(g)), // 家族写真（家族ダンジョンの おわり。client/fd-view.js）
       ...(look ? { c: [r2(look.x), r2(look.y)] } : {}), // カメラが すこし 向く 所
       ...(g.fx.length ? { x: g.fx } : {}),
       ...(g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),

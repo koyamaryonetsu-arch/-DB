@@ -33,6 +33,7 @@ import { attachJobQuests } from './job-quests.js';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
 import { attachCh6 } from './ch6.js';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
+import { attachFamilyDungeon } from './family-dungeon.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
 import { attachGachaR88 } from './gacha-r88.js';
@@ -396,6 +397,7 @@ function buildMaps() {
   attachCh6(maps);
   // 第67回 A班: モンスター闘技場（maps/monarena-a.js。千年前の マップには 出さない ので attachCh6 の あと）
   attachMonArena(maps);
+  attachFamilyDungeon(maps); // 家族ダンジョン（maps/family-dungeon.js。町の 入口は 旗が 開いてから）
   // 第88回 G4班: 作品の ガチャガチャ・七つの玉の 宝箱・竜神の ほこら（maps/gacha-r88.js）
   attachGachaR88(maps);
   // 第88回 G3班: まぼろしの回廊（maps/rivals-r88.js。星の神殿の 試練の番人の となりの 階段から）

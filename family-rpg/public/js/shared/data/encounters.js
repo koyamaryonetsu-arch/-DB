@@ -82,6 +82,7 @@ import { ENCOUNTERS_C14B, FIXED_C14B, ZONE_BG_C14B } from './encounters-c14b.js'
 import { ENCOUNTERS_C14C, FIXED_C14C, ZONE_BG_C14C } from './encounters-c14c.js'; // 第3幕
 import { ENCOUNTERS_C14D, FIXED_C14D, ZONE_BG_C14D } from './encounters-c14d.js'; // 第4幕
 import { ENCOUNTERS_C15A, FIXED_C15A, ZONE_BG_C15A } from './encounters-c15a.js'; // 第5部 第1章 第1幕
+import { FIXED_FD } from './family-dungeon.js';
 import { ENCOUNTERS_C15B, FIXED_C15B, ZONE_BG_C15B } from './encounters-c15b.js'; // 第2幕
 import { ENCOUNTERS_C15C, FIXED_C15C, ZONE_BG_C15C } from './encounters-c15c.js'; // 第3幕
 import { ENCOUNTERS_C15D, FIXED_C15D, ZONE_BG_C15D } from './encounters-c15d.js'; // 第4幕
@@ -368,6 +369,7 @@ Object.assign(FIXED_ENCOUNTERS, FIXED_C15A);
 Object.assign(ZONE_BG, ZONE_BG_C15A);
 // 第2幕「草の海」の 魔物・オオツバサ・ドスン（encounters-c15b.js）
 Object.assign(ENCOUNTER_TABLES, ENCOUNTERS_C15B);
+Object.assign(FIXED_ENCOUNTERS, FIXED_FD); // 家族ダンジョン
 Object.assign(FIXED_ENCOUNTERS, FIXED_C15B);
 Object.assign(ZONE_BG, ZONE_BG_C15B);
 // 第3幕「ドンドコ村」の 魔物・からくりおり・船長（encounters-c15c.js）
