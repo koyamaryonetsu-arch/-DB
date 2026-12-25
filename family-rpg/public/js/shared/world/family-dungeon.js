@@ -11,6 +11,7 @@ import { FD_LOOKS } from '../data/items-fd.js';
 import { addItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
 import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, needText, starMark, prizeOf } from '../data/family-dungeon.js';
+import { MAPS } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { partyOf, PARTY_MAX } from './party.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
@@ -189,12 +190,16 @@ FD_HOOKS.bell = async (run) => {
   }
   await run.runSteps([['sfx', 'bell'], ['say', null, names.length ? `カラーン、コローン…！\n${names.join('と')}を呼んだ。` : 'カラーン、コローン…！']]);
 };
+const stayHere = (s) => { const m = MAPS[s.map]; return !!(m?.noEscape || m?.past); };
 // 「行く」を 押した（party の accept の あと。world.js）
 export function fdCame(world, s) {
   const c = s.fdCall; s.fdCall = null;
   const t = c && world.sessions.get(c.sid);
   if (!t?.inWorld || t.map !== FD_LOBBY || s.map === FD_LOBBY || s.partyId !== c.partyId || world.now() - c.at > 10 * 60 * 1000 || isFdRunMap(s.map)) return;
   if (s.busy) { world.send(s, { t: 'toast', text: '今は行けないみたい。あとで、わいわいの門に来てね' }); return; }
+  // ルーラも 糸も 使えない 所（千年前・ピラミッド・溶岩・ひみつのダンジョン）からは、自分で 出てから（進んだ 分を なくさない）
+  //   よその パーティーから 来た 人は ここへ 来る 前に もう リーダーの 所に いる（元の 場所は soloPos で もどる）
+  if (stayHere(s)) { world.send(s, { t: 'toast', text: 'ここからは行けない。\n外へ出てから、わいわいの門に来てね', ms: 5000 }); return; }
   world.placeSession(s, FD_LOBBY, t.x + (t.x > FD_IN.x ? -1 : 1), t.y, 'down', true);
   if (s.map === FD_LOBBY) world.send(t, { t: 'toast', text: `${s.char.name}が来た！` });
   world.broadcastPlayers();

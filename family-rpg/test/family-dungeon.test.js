@@ -14,6 +14,9 @@ import { makeRng } from '../public/js/shared/rng.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { FD_LOOKS } from '../public/js/shared/data/items-fd.js';
 import { fdPrize } from '../public/js/shared/world/family-dungeon.js';
+import { holdOn, holdOf, holdCandidates } from '../public/js/shared/world/hold.js';
+import { HOLDS } from '../public/js/shared/data/holds.js';
+import { partyOf } from '../public/js/shared/world/party.js';
 import { crew, extra, playRun, tick, sceneOf, walk } from './famdun-play.js';
 
 test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑などの 一覧にも 出ない', () => {
@@ -142,4 +145,41 @@ test('見た目装備 6つ: 大きい ごほうび（1日 1回）の 時だけ�
   assert.deepEqual(got, FD_LOOKS.map((id) => ITEMS[id].name));
   assert.equal(s.char.quests.fdLook, 63);
   assert.ok(FD_LOOKS.every((id) => JSON.stringify(s.char).includes(id)));
+});
+
+test('鐘で 呼ばれた 時: 行けない 所（千年前・ピラミッド・話の とちゅう・別の 冒険）では 動かず、何も へらない。よそから 来た 人は 元の 場所へ もどれる', async () => {
+  const { world, bots } = await crew(12, 2), [A, B] = bots, home = [B.s.map, B.s.x, B.s.y, 'down', true], C = await extra(world, 2); bots.push(C);
+  const R = LOBBY_ROOM, texts = [], send = world.send; world.send = function (s, m) { if (m?.t === 'toast' && s === B.s) texts.push(m.text); return send.call(this, s, m); };
+  const ring = async () => { world.placeSession(A.s, FD_LOBBY, R.x + 3.5, R.y + 7.5, 'up', true); A.send({ t: 'interact', kind: 'tile', x: R.x + 3, y: R.y + 6 }); assert.ok(A.s.busy); for (let i = 0; i < 80 && A.s.busy; i++) await tick(world, bots); };
+  const go = async (b) => { b.send({ t: 'party', action: 'accept' }); await tick(world, bots, 2); };
+  const past = Object.values(MAPS).find((m) => m.past && m.kind !== 'dungeon').id, pyr = Object.values(MAPS).find((m) => m.pyramid).id;
+  for (const map of [past, pyr]) {
+    world.placeSession(B.s, map, 20.5, 20.5, 'down', true); await ring(); assert.ok(B.s.fdCall, map);
+    texts.length = 0; await go(B); assert.equal(B.s.map, map); assert.ok(texts.some((t) => t.includes('外へ出てから')));
+  }
+  // 話・戦いの とちゅう
+  world.placeSession(B.s, ...home); await ring(); B.s.busy = 'script'; B.send({ t: 'party', action: 'accept' }); assert.equal(B.s.map, home[0]); B.s.busy = null; assert.ok(!B.s.fdCall);
+  // ふつうの 所からは 行ける
+  await ring(); await go(B); assert.equal(B.s.map, FD_LOBBY);
+  // よその パーティーの 人: 来て、ぬけたら 元の 場所へ
+  world.placeSession(C.s, past, 21.5, 20.5, 'down', true); const at = [C.s.map, C.s.x, C.s.y], items = JSON.stringify([C.s.char.items, C.s.char.equip, C.s.char.gold]);
+  await ring(); await go(C); assert.equal(C.s.map, FD_LOBBY); assert.equal(C.s.partyId, A.s.partyId);
+  C.send({ t: 'party', action: 'leave' }); await tick(world, bots, 3);
+  assert.deepEqual([C.s.map, C.s.x, C.s.y], at); assert.equal(JSON.stringify([C.s.char.items, C.s.char.equip, C.s.char.gold]), items);
+  // 冒険の 中の 人は 呼ばれない
+  const run = startFdRun(world, [B.s, C.s]); assert.ok(run); await ring(); assert.ok(!B.s.fdCall && !C.s.fdCall);
+});
+test('床の ボタンで 待つ 仲間が いる 時に 鐘で 呼ばれたら、仲間は もどって きて、だれも いなく ならない', async () => {
+  const { world, bots } = await crew(13, 2), [A, B] = bots;
+  const [f, d] = Object.entries(HOLDS).find(([, h]) => h.maps.some((m) => !MAPS[m]?.noEscape && !MAPS[m]?.past));
+  const c = A.s.char, map = d.maps.find((m) => !MAPS[m].noEscape && !MAPS[m].past);
+  world.placeSession(A.s, map, 10.5, 10.5, 'down', true);
+  let who = holdCandidates(world, partyOf(world, A.s))[0]?.who;
+  if (!who) { c.guests = ['luca']; const { syncParty } = await import('../public/js/shared/world/party.js'); syncParty(world, partyOf(world, A.s)); who = holdCandidates(world, partyOf(world, A.s))[0]?.who; }
+  assert.ok(who, '待つ 仲間'); const before = JSON.stringify([c.partyKeys, c.wagonKeys, c.guests, c.companions]);
+  assert.ok(holdOn(world, A.s, f, who)); assert.ok(holdOf(world, partyOf(world, A.s)));
+  A.s.fdCall = { sid: B.s.id, partyId: A.s.partyId, at: world.now() }; world.placeSession(B.s, FD_LOBBY, FD_IN.x, FD_IN.y, 'up', true);
+  A.send({ t: 'party', action: 'accept' }); await tick(world, bots, 2);
+  assert.equal(A.s.map, FD_LOBBY); assert.ok(!holdOf(world, partyOf(world, A.s)) && !c.hold);
+  assert.equal(JSON.stringify([c.partyKeys, c.wagonKeys, c.guests, c.companions]), before);
 });
