@@ -21,12 +21,21 @@ function tokineSteps(x) {
   }
   if (x.flag(ORN.done)) return S('トキネ', 'ほら、見て！\n砂時計、きらきらでしょう？', '時を越える時、12のかざりが光るのよ。\n…ありがとう、{name}。');
   const n = countOf((f) => x.flag(f));
+  const gifts = ornGifts(x, n);
+  if (gifts.length) return gifts;
   return S('トキネ', `かざりは、あと${ALL - n}こ。`, '地図のしるしの所を、探してみて。\n今の時代と、千年前の時代の、両方にあるわ。');
 }
 function ornSteps(x, i) {
   if (!x.flag(ORN.start) || x.flag(ORN.got(i))) return [];
   const n = countOf((f) => x.flag(f)) + 1;
   const steps = [['sfx', 'sparkle'], ['flag', ORN.got(i)], ['sync'], ...N(`砂時計のかざりを見つけた！（${n}/${ALL}）`)];
+  steps.push(...ornGifts(x, n));
+  if (n < ALL) steps.push(...N(`（残りは、あと${ALL - n}こ）`));
+  return steps;
+}
+// 6こ・12この お礼（拾った すぐ あとに 切れたら、トキネに 話すと もらえる）
+function ornGifts(x, n) {
+  const steps = [];
   if (n >= ORN_NEED && !x.flag(ORN.half)) {
     steps.push(
       ...S('トキネの声', '（6つも集めてくれたのね！\nお礼に、これをどうぞ）'),
@@ -42,7 +51,7 @@ function ornSteps(x, i) {
       ['item', 'seed_str', 2], ['item', 'seed_def', 2], ['item', 'seed_agi', 2], ['item', 'seed_mag', 2], ['item', 'seed_hp', 2],
       ['flag', ORN.done], ['sync'],
     );
-  } else if (n < ALL) steps.push(...N(`（残りは、あと${ALL - n}こ）`));
+  }
   return steps;
 }
 
