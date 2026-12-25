@@ -23,8 +23,8 @@ const GATE = { // 点は だいたいで よい（snap）。うしろは 道が 
   c15d_nest_event: ['c15d_deep', [23, 41], [24, 20]], c15d_king_event: ['c15d_deep', [23, 41], [24, 20]], c15d_morning_event: ['c15d_deep', [24, 30], [23, 41]],
 };
 const GOAL = ['c15a_north_wait', 'c15a_cave_event', 'c15b_look1_event', 'c15b_herd_event', 'c15b_rock_event', 'c15c_night_event', 'c15c_cage_event', 'c15c_captain_event', 'c15d_start_event', 'c15d_hill_event'];
-// 丘の 上の ながめ・2つ目と 3つ目の 岩・首長の 頭の 上・密林の 手がかり: 見なくても 進む
-const FREE = ['c15a_hill_event', 'c15b_look2_event', 'c15b_look3_event', 'c15b_head', 'c15c_clue1', 'c15c_clue2', 'c15c_clue3'];
+// 丘の 上の ながめ・2つ目と 3つ目の 岩・首長の 頭の 上・密林の 手がかり・見のがした 話の つづき（c15d_hill_again。章の あと）: 見なくても 進む
+const FREE = ['c15a_hill_event', 'c15b_look2_event', 'c15b_look3_event', 'c15b_head', 'c15c_clue1', 'c15c_clue2', 'c15c_clue3', 'c15d_hill_again'];
 
 const maps = Object.values(MAPS).filter((m) => m.id.startsWith('c15'));
 const flagsOf = (t) => new Set(typeof t.show === 'string' ? [t.show] : [...(t.show?.all || []), ...(t.show?.any || [])]);
