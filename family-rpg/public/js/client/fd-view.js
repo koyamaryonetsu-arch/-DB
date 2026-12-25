@@ -42,9 +42,9 @@ export function noteFdPhoto(f, ph) {
   const n = ph.p.length, wide = Math.min(30, 86 / n), slots = [];
   const people = ph.p.map((p, i) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%`, animationDelay: `${-i * 0.23}s` } }, s, el('div', { class: 'fp-name', text: p.n })); });
   const boss = slot({ mon: ph.art }); slots.push(boss);
-  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss), el('div', { class: 'fp-row' }, ...people),
+  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
-    el('div', { class: 'fp-title', text: 'クリア！' }));
+    el('div', { class: 'fp-row' }, ...people), el('div', { class: 'fp-title', text: 'クリア！' }));
   const box = el('div', { class: 'fd-photo' }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { text: ph.time }))));
   document.getElementById('ui').append(box);
   f.fdPhoto = { id: ph.id, box, timer: setInterval(() => { for (const s of slots) if (!s.fdOk) paint(s); }, 400) };

@@ -6,7 +6,7 @@ import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_BOSS, FD_HALLS, clearedOf, markClear, openStar, needText, fdEnc } from '../public/js/shared/data/family-dungeon.js';
 import { FD_GATE, HALL_ROOM, attachFamilyDungeon } from '../public/js/shared/maps/family-dungeon.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
-import { startFdRun, joinFdRun, fdInside } from '../public/js/shared/world/family-dungeon.js';
+import { startFdRun, fdInside } from '../public/js/shared/world/family-dungeon.js';
 import { newRunner, stepRunner } from '../public/js/shared/fd-chase.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { makeRng } from '../public/js/shared/rng.js';
@@ -64,12 +64,12 @@ test('2人で 通す: 部屋 → 主（にげる → もう一度）→ なら�
   A.s.fdOut = { text: '' }; await tick(r.world, r.bots, 2);
   assert.equal(A.s.map, 'overworld'); assert.ok(B.s.map.startsWith('famdun'));
 });
-test('リーダーが 切れても 残った 人で 終わりまで。もどった 人は 途中から', async () => {
-  let back = false, cut = false;
+test('リーダーが 切れても 残った 人で 終わりまで', async () => {
+  let cut = false;
   const r = await playRun(9, 3, { on: async (p, k, ph) => {
     if (!cut && ph === 'chase') { cut = true; p.world.disconnect(p.bots[0].s, p.bots[0].s.conn); p.bots[0].gone = true; }
   } });
-  assert.ok(cut && r.ok, JSON.stringify(r.log)); void back;
+  assert.ok(cut && r.ok, JSON.stringify(r.log));
 });
 test('1人に なっても 終わりまで できる・★2と★3も 終わる', async () => {
   for (const [n, star] of [[1, 1], [2, 2], [3, 3]]) { const r = await playRun(21 + n, n, { star, lv: [34, 150, 180][star - 1] }); assert.ok(r.ok, `${n}人 ★${star} ${JSON.stringify(r.log)}`); assert.equal(clearedOf(r.bots[0].s.char, FD_LIST[0]), star); }
@@ -82,5 +82,4 @@ test('仲間は 戦いに 入らず、並びも そのまま。古い 画面は 
   assert.equal(fdInside(world, run).length, 2);
   assert.equal(JSON.stringify(s.char.partyKeys || []), keys);
   assert.ok(screenOld({ conn: { web: true, maps: 99 } }, 'famdun') && !screenOld({ conn: { web: true, maps: 99, fd: true } }, 'famdun'));
-  void joinFdRun;
 });

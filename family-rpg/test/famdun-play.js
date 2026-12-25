@@ -2,7 +2,7 @@
 import { fixedWorld, addPlayer, boost } from './c9a-play.js';
 import { joinParty } from './qb-helpers.js';
 import { fullHeal } from '../public/js/shared/stats.js';
-import { startFdRun, fdInside, FD_GAMES } from '../public/js/shared/world/family-dungeon.js';
+import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { wearKit } from '../tools/gear-kits.mjs';
 import { isBlocked } from '../public/js/shared/maps/index.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
@@ -60,4 +60,3 @@ export async function playRun(seed, n, { star = 1, lv, skill = 0.8, speed = 5.2,
   }
   return { ...play, ok: !!run.hall, sec: Math.round((world.now() - t0) / 1000), log };
 }
-void fdInside; void FD_GAMES;
