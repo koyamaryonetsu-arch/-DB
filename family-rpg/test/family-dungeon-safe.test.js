@@ -4,17 +4,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { FAMILY_DUNGEON_OPEN, FD_LOBBY, isFdMap, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
-import { FD_IN, FD_OUT, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
-import { startFdRun, joinFdRun, leaveFd, fdInside, fdRunOf } from '../public/js/shared/world/family-dungeon.js';
+import { FD_IN, FD_OUT, FD_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
+import { startFdRun, joinFdRun, leaveFd, fdInside, fdRunOf, fdPrize, putAt } from '../public/js/shared/world/family-dungeon.js';
 import { syncParty, partyOf } from '../public/js/shared/world/party.js';
 import { fixedWorld } from './c9a-play.js';
 import { joinParty } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { compareChar } from '../tools/save-compat.mjs';
-import { addItem, itemCount } from '../public/js/shared/stats.js';
+import { addItem, itemCount, computeStats } from '../public/js/shared/stats.js';
+import { ITEMS } from '../public/js/shared/data/items.js';
+import { FD_LOOKS } from '../public/js/shared/data/items-fd.js';
+import { GAMES, bonk } from '../public/js/shared/world/qv-scenes-fd-rooms.js';
 import { warpKind, ruraMapOk, escapeMapOk } from '../public/js/shared/data/warp-kinds.js';
 import { FD_MAPS_ALL } from './famdun-play.js';
-import { crew, dress, playRun, tick } from './famdun-play.js';
+import { crew, dress, playRun, tick, walk, sceneOf } from './famdun-play.js';
 
 const backAt = FAMILY_DUNGEON_OPEN ? FD_IN : FD_OUT; // 旗が 閉じて いる 間は 門の 前
 
@@ -108,4 +111,65 @@ test('2人が 同時に 扉を 押した 時: 先に えらんだ 人の 冒険�
   B.flushQueue = stay; await tick(world, bots, 120);
   assert.deepEqual([[...world.fdRuns.values()].length, world.fdSeq, run.st === st, fdRunOf(world, A.s) === run, fdRunOf(world, B.s) === run], [1, seq, true, true, true]);
   assert.ok(bots.every((b) => isFdRunMap(b.s.map) && !b.s.busy) && fdInside(world, run).length === 2);
+});
+
+// ───── 点検の 直し ─────
+const sentTo = (world) => { const out = [], send = world.send; world.send = function (s, m) { out.push([s, m]); return send.call(this, s, m); }; return out; };
+test('部屋で へった HPは、主の 広場に 入る 時に 全快（倒れた 人も）。家族の 画面の HPも いつも 新しい', async () => {
+  let sent = null, seen = 0;
+  const r = await playRun(71, 3, { rooms: ['quiz'], on: async (p, k, ph) => {
+    sent ||= sentTo(p.world);
+    if (ph === 'done' && !seen) { seen = 1; const [A, B, C] = p.bots.map((b) => b.s.char); A.hp = 1; B.hp = 0; C.hp = 9; for (const c of [A, B, C]) c.mp = 0; }
+    if (ph === 'chase' && seen === 1) {
+      seen = 2; for (const b of p.bots) { const c = b.s.char, st = computeStats(c); assert.deepEqual([c.hp, c.mp], [st.maxHp, st.maxMp]); }
+      const hp = (s) => sent.filter(([to, m]) => to === s && m?.t === 'party').at(-1)[1].party.members.map((m) => m.hp);
+      const all = p.bots.map((b) => b.s.char.hp); for (const b of p.bots) assert.deepEqual(hp(b.s), all, '全快の あと');
+      const g = sceneOf(p.world, p.bots[0]); bonk(g, g.k, p.bots[1].s, 10); for (const b of p.bots) assert.equal(hp(b.s)[1], p.bots[1].s.char.hp, 'ころんだ あと');
+      p.run.hall = { ph: 'chest' };
+    }
+  } });
+  assert.equal(seen, 2); assert.ok(r.ok);
+});
+test('せーの！: 同じ 印に 2人なら、数えた 1人だけ「待ってて」・ほかの 人は あいて いる 印へ。動かない 人が いても 1分くらいまで', async () => {
+  const { world, bots } = await crew(5, 3), run = startFdRun(world, bots.map((b) => b.s)); run.st.list = ['sync']; run.st.room = 'sync';
+  for (const [i, b] of bots.entries()) putAt(world, b.s, b.s.map, FD_ROOM.sync, i);
+  await tick(world, bots, 5);
+  const g = sceneOf(world, bots[0]), sy = run.st.sy, put = (b, x, y) => world.placeSession(b.s, b.s.map, x, y, 'up', true), say = (b) => GAMES.sync.hud(g, g.k, b.s).s, t0 = world.now();
+  put(bots[0], sy.m[0].x, sy.m[0].y); await tick(world, bots, 2); put(bots[1], sy.m[0].x + 0.1, sy.m[0].y); put(bots[2], sy.m[1].x, sy.m[1].y); await tick(world, bots, 2);
+  assert.deepEqual([say(bots[0]), say(bots[2])], ['そのまま、待ってて！', 'そのまま、待ってて！']); assert.match(say(bots[1]), /あいている印へ/);
+  const near = sy.m[0].x; put(bots[1], near, sy.m[0].y); put(bots[0], near + 0.5, sy.m[0].y); await tick(world, bots, 2); assert.equal(say(bots[0]), 'そのまま、待ってて！', '先に 乗った 人が 先');
+  // 3人目は ずっと 動かない
+  put(bots[2], FD_ROOM.sync.x + 1.5, FD_ROOM.sync.y + 11.5);
+  let k = 0; for (; k < 3000 && run.st.ph === 'play'; k++) { for (const [i, b] of bots.slice(0, 2).entries()) { const m = sy.wait > 0 ? null : sy.m[i]; if (m) walk(world, b, m.x, m.y, 4.6); } await tick(world, bots); }
+  const sec = (world.now() - t0) / 1000; assert.ok(run.st.ph !== 'play' && sec > 25 && sec < 75, `${sec}秒`);
+});
+test('鐘: 答えて いない 人へは 重ねて 送らない。同じ パーティーの 人が 洞窟から 来たら、門を 出る 時に 元の 場所へ。ルーラで 出たら 忘れる', async () => {
+  const { world, bots } = await crew(12, 3), [A, B] = bots, R = LOBBY_ROOM, sent = sentTo(world), asks = (b) => sent.filter(([s, m]) => s === b.s && m?.t === 'invite');
+  const cave = Object.values(MAPS).find((m) => m.pyramid).id;
+  const ring = async () => { world.placeSession(A.s, FD_LOBBY, R.x + 3.5, R.y + 7.5, 'up', true); A.send({ t: 'interact', kind: 'tile', x: R.x + 3, y: R.y + 6 }); for (let i = 0; i < 80 && A.s.busy; i++) await tick(world, bots); };
+  const go = async (b) => { b.send({ t: 'party', action: 'accept' }); await tick(world, bots, 2); };
+  const out = async (b) => { const w = MAPS[FD_LOBBY].warps[0]; world.placeSession(b.s, FD_LOBBY, w.x + 0.5, w.y - 0.5, 'down', true); b.send({ t: 'move', x: w.x + 0.5, y: w.y + 0.3, dir: 'down', seq: b.s.posSeq }); await tick(world, bots, 2); };
+  delete B.s.char.soloPos; world.placeSession(B.s, cave, 20.5, 20.5, 'down', true); const at = [cave, 20.5, 20.5], pos = () => [B.s.map, B.s.x, B.s.y];
+  await ring(); await ring(); await ring(); assert.equal(asks(B).length, 1, '窓は 1つ'); assert.match(asks(B)[0][1].note, /ここへもどる/);
+  B.send({ t: 'party', action: 'late' }); await ring(); assert.equal(asks(B).length, 2, '出せなかった あとは また 呼べる');
+  await go(B); assert.equal(B.s.map, FD_LOBBY); assert.equal(B.s.char.soloPos.map, cave);
+  await out(B); assert.deepEqual(pos(), at); assert.ok(!B.s.char.soloPos && !B.s.fdFrom);
+  // ルーラなどで 出た: 忘れる（あとで 急に とばされない）
+  await ring(); await go(B); assert.ok(B.s.char.soloPos); world.placeSession(B.s, 'overworld', 62.5, 63.5, 'down', true); await tick(world, bots, 2); assert.ok(!B.s.char.soloPos && !B.s.fdFrom);
+  // 町や 野原から: 門の 前へ（みんなと いっしょ）
+  await ring(); await go(B); assert.ok(!B.s.fdFrom); await out(B); assert.equal(B.s.map, FD_OUT.map); assert.ok(Math.hypot(B.s.x - FD_OUT.x, B.s.y - FD_OUT.y) < 2);
+  // もう 自分の 元の 場所が ある 人（ほかの 人の 冒険を 手伝って いる）の しるしは 変えない
+  const own = { map: 'overworld', x: 60.5, y: 60.5, dir: 'down' }; B.s.char.soloPos = own; world.placeSession(B.s, ...at, 'down', true); await ring(); await go(B); await out(B); assert.deepEqual([pos(), B.s.char.soloPos], [at, own]); delete B.s.char.soloPos;
+  // 先頭が ぬけて 1人に なった 時: わけを 出して 元の 場所へ
+  world.placeSession(B.s, ...at, 'down', true); await ring(); await go(B); bots[2].send({ t: 'party', action: 'leave' }); await tick(world, bots, 2); sent.length = 0;
+  A.send({ t: 'party', action: 'leave' }); await tick(world, bots, 3); assert.deepEqual(pos(), at); assert.ok(!B.s.char.soloPos);
+  assert.ok(sent.some(([s, m]) => s === B.s && m?.t === 'toast' && /ソラがパーティーからはなれて.*\n.*もどった/.test(m.text)));
+});
+test('見た目装備が 消えて いたら、次の 大きい ごほうびで もう 一度（持って いる・着て いる・しまって ある 時は 出ない）', async () => {
+  const { world, bots } = await crew(8, 1), s = bots[0].s, c = s.char, t0 = world.now, day = (d) => { world.now = () => t0.call(world) + d * 86400000; return fdPrize(world, s, 1); };
+  day(0); day(1); const [a, b] = FD_LOOKS, n = (id) => itemCount(c, id); assert.deepEqual([n(a), n(b)], [1, 1]);
+  c.items = c.items.filter((e) => e.id !== a && e.id !== b); c.equip.head = b; // a は 消えた・b は 着て いる
+  const r = day(2); assert.ok(r.text.includes(ITEMS[a].name) && !r.text.includes(ITEMS[b].name)); assert.deepEqual([n(a), n(b), n(FD_LOOKS[2])], [1, 0, 1]);
+  c.items = c.items.filter((e) => e.id !== a); assert.equal(n(a), 0); fdPrize(world, s, 1); assert.equal(n(a), 0, '同じ 日には 出ない');
+  c.stash = { ...(c.stash || {}), items: [{ id: a, n: 1 }] }; day(3); assert.equal(n(a), 0, 'しまって ある');
 });

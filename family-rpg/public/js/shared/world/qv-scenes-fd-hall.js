@@ -30,8 +30,8 @@ const D = {
     if (h.ph !== 'chest') return false;
     const b = boxes(h).filter((q) => dist(q, p) < 1.1 || dist(q, s) < 1.5).sort((m, n) => (h.open[m.i] ? 9 : 0) + dist(m, s) - (h.open[n.i] ? 9 : 0) - dist(n, s))[0];
     if (!b) return false;
+    if (h.open[b.i]) { k.world.send(s, { t: 'toast', text: 'からっぽだ' }); return true; }
     if (h.got.has(s.charId)) { k.world.send(s, { t: 'toast', text: '宝箱は、1人1つだよ' }); return true; }
-    if (h.open[b.i]) return true;
     h.open[b.i] = true; h.got.add(s.charId);
     const r = fdPrize(k.world, s, run(g)?.star || 1);
     k.sfx('chest');

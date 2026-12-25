@@ -8,6 +8,7 @@ import { newRunner, stepRunner } from '../fd-chase.js';
 import { drawQuiz } from '../data/fd-quiz.js';
 import { computeStats } from '../stats.js';
 import { JOBS } from '../data/jobs.js';
+import { tellHurt } from './party-hurt.js';
 
 export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const at = (room, [x, y]) => ({ x: FD_ROOM[room].x + x, y: FD_ROOM[room].y + y });
@@ -20,7 +21,7 @@ export function bonk(g, k, s, ms, ratio = 0.08) {
   const c = s.char, max = computeStats(c).maxHp, dmg = Math.max(0, Math.min((c.hp || 1) - 1, Math.round(max * ratio)));
   c.hp -= dmg;
   (g.st.diz ||= {})[s.id] = ms;
-  k.world.send(s, { t: 'hurt', kind: 'rock', dmg }); k.world.sendSelf(s); k.world.markDirty();
+  k.world.send(s, { t: 'hurt', kind: 'rock', dmg }); tellHurt(k.world, s);
 }
 export function dizTick(g, dt) { const d = g.st.diz; if (d) for (const id of Object.keys(d)) if ((d[id] -= dt) <= 0) delete d[id]; }
 export const dizObjs = (g) => here(g).filter((s) => g.st.diz?.[s.id] > 0).map((s) => ({ id: `z${s.id}`, s: 'fd_dizzy', x: s.x, y: s.y, z: 1.55, on: s.id }));
@@ -59,13 +60,13 @@ const CATCH = {
 };
 
 // ───── B「せーの！」─────  全員が 1人1つの 印に 乗ると、大岩に ひび。印は 3回 動く。★2・★3は 印が ゆっくり 回る
-const SYNC_N = 4, HOLD = 1200, SLOW = 25000;
+const SYNC_N = 4, HOLD = 1200, SLOW = 25000, AGAIN = 8000; // AGAIN … 前の 回も だれかが 動かなかった 時（待つのは はじめの 1回だけ 長く）
 const SY = [[3, 4.6], [6.6, 4.4], [10.4, 4.4], [14, 4.6], [2.6, 7.6], [5.6, 7.2], [8.5, 6.4], [11.4, 7.2], [14.4, 7.6], [3.2, 10.4], [6.4, 9.8], [8.5, 8.8], [10.6, 9.8], [13.8, 10.4]];
 function marks(g, k) {
   const st = g.st, sy = st.sy, n = Math.max(1, here(g).length), old = sy.m, out = [];
   let l = SY.map((p) => at('sync', p)).filter((p) => !old.some((q) => dist(p, q) < 1.6));
   for (const gap of [4.2, 3, 0]) while (out.length < n) { const f = l.filter((p) => out.every((q) => dist(p, q) > gap)); if (!f.length) break; const p = f[rnd(k, f.length)]; l = l.filter((q) => q !== p); out.push(p); }
-  sy.no++; sy.t = 0; sy.hold = 0; sy.wait = 0;
+  sy.no++; sy.t = 0; sy.hold = 0; sy.wait = 0; sy.cut = 0; sy.next = sy.slow ? AGAIN : SLOW; sy.slow = false;
   sy.m = out.map((p, i) => ({ id: `s${sy.no}_${i}`, x0: p.x, y0: p.y, x: p.x, y: p.y, a: k.rng.next() * 6.28, on: 0 }));
 }
 const SYNC = {
@@ -77,10 +78,12 @@ const SYNC = {
     const r = [0, 0, 1.1, 1.7][st.star] || 0, w = [0, 0, 0.9, 1.2][st.star] || 0;
     for (const m of sy.m) { const a = m.a + sy.t / 1000 * w; m.x = Math.max(R.x + 1.8, Math.min(R.x + R.w - 1.8, m.x0 + Math.cos(a) * r)); m.y = Math.max(R.y + 3.8, Math.min(R.y + R.h - 2.4, m.y0 + Math.sin(a) * r)); }
     // 人が へった・長く かかった: 印を へらす
-    const most = Math.max(1, here(g).length - Math.floor(sy.t / SLOW));
+    if (sy.t > sy.next) { sy.cut++; sy.next = sy.t + AGAIN; sy.slow = true; }
+    const most = Math.max(1, here(g).length - sy.cut);
     if (sy.m.length > most) { if (here(g).length >= sy.m.length) sy.late++; sy.m.sort((a, b) => b.on - a.on).splice(most); k.sfx('cancel'); }
     const ps = able(g), used = new Set(); let new1 = false;
-    for (const m of sy.m) { const p = ps.filter((s) => !used.has(s.id) && dist(s, m) < 0.95).sort((a, b) => dist(a, m) - dist(b, m))[0]; if (p) used.add(p.id); if (p && !m.on) new1 = true; m.on = p ? 1 : 0; }
+    // 1つの 印に 1人（先に 乗って いた 人が 先）。あとから 同じ 印に 来た 人は 数えない → 帯で あいて いる 印へ
+    for (const m of sy.m) { const p = ps.filter((s) => !used.has(s.id) && dist(s, m) < 0.95).sort((a, b) => (b.id === m.by) - (a.id === m.by) || dist(a, m) - dist(b, m))[0]; if (p) used.add(p.id); if (p && !m.on) new1 = true; m.on = p ? 1 : 0; m.by = p?.id || null; }
     const n = sy.m.filter((m) => m.on).length;
     if (new1) k.tone(420 + n * 90, 0.18);
     sy.hold = n === sy.m.length ? sy.hold + dt : 0;
@@ -90,7 +93,7 @@ const SYNC = {
     k.pop(q.x, q.y - 1.6, last ? 'まいった～！' : ['いてっ！', 'いてて！', 'ひえ～！'][sy.no - 1] || 'いてっ！', 1200);
     sy.wait = last ? 2400 : 1300;
   },
-  hud(g, k, s) { const sy = g.st.sy, n = sy.m.filter((m) => m.on).length, me = s && sy.m.find((m) => m.on && dist(m, s) < 1), q = s && sy.m.filter((m) => !m.on).sort((a, b) => dist(a, s) - dist(b, s))[0]; return { n: '●'.repeat(n) + '○'.repeat(sy.m.length - n), s: sy.wait > 0 ? 'せーの！' : me ? 'そのまま、待ってて！' : `${q && dist(q, s) > 5 ? `${arrowTo(s, q)}　` : ''}${FD_ROOMS.sync.s}` }; },
+  hud(g, k, s) { const sy = g.st.sy, n = sy.m.filter((m) => m.on).length, me = s && sy.m.some((m) => m.by === s.id), two = s && !me && sy.m.some((m) => m.on && dist(m, s) < 1.3), q = s && sy.m.filter((m) => !m.on).sort((a, b) => dist(a, s) - dist(b, s))[0]; return { n: '●'.repeat(n) + '○'.repeat(sy.m.length - n), s: sy.wait > 0 ? 'せーの！' : me ? 'そのまま、待ってて！' : two && q ? `${arrowTo(s, q)}　あいている印へ！` : `${q && dist(q, s) > 5 ? `${arrowTo(s, q)}　` : ''}${FD_ROOMS.sync.s}` }; },
   objs(g) {
     const sy = g.st.sy, q = at('sync', [8.5, 1.9]), hit = sy.no - (sy.wait > 0 ? 0 : 1), open = hit >= SYNC_N, sh = sy.wait > 900 && !open ? Math.sin(sy.wait / 25) * 0.08 : 0;
     return [...(sy.wait > 0 ? [] : sy.m.map((m) => ({ id: m.id, s: `fd_l_mark${m.on}`, x: m.x, y: m.y }))), open ? { id: 'gate', s: 'fd_gate_0', x: q.x, y: q.y - 0.7, k: 1.1 } : { id: 'rock', s: `fd_rock_${Math.min(3, hit)}`, x: q.x + sh, y: q.y, k: 1.15 }];

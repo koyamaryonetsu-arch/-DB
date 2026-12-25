@@ -34,7 +34,7 @@ export const FD_QUIZ = [
   { id: 'i1', q: '毒を治すのは、どれ？', o: [it('毒消し草', 'antidote'), it('薬草', 'herb'), it('聖水', 'holy_water')], c: ['cure', 'poison'] },
   { id: 'i2', q: 'HPが回復するのは、どれ？', o: [it('薬草', 'herb'), it('聖水', 'holy_water'), it('けむり玉', 'smoke_ball')], c: ['effect', 'heal'] },
   { id: 'i3', q: '倒れた人が起き上がるのは、どれ？', o: [it('よみがえり／の花', 'revive_flower'), it('満月草', 'moonherb'), it('薬草', 'herb')], c: ['effect', 'revive'] },
-  { id: 'i4', q: '一度に、町へ帰れるのは、どれ？', o: [it('帰り道の羽', 'return_wing'), it('聖水', 'holy_water'), it('薬草', 'herb')], c: ['effect', 'warp'] },
+  { id: 'i4', q: 'すぐに町へ帰れるのは、どれ？', o: [it('帰り道の羽', 'return_wing'), it('聖水', 'holy_water'), it('薬草', 'herb')], c: ['effect', 'warp'] },
   { id: 'i5', q: 'いちばん高い物は、どれ？', o: [it('特薬草', 'toku_herb'), it('上薬草', 'jou_herb'), it('薬草', 'herb')], c: ['price'], h: 1 },
   // 呪文・職業
   { id: 's1', q: 'HPを回復する呪文は、どれ？', o: [sp('ホイミ', 'hoimi'), sp('メラ', 'mera'), sp('ラリホー', 'rariho')], c: ['spell', 'heal'] },

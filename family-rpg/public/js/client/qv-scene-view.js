@@ -173,7 +173,7 @@ export function qsLook(f) {
   const c = f.qs?.id && f.qs.look, me = f.me;
   if (!c || !me) return null;
   const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
-  return { x: me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
+  return { x: c[2] ? me.x + Math.max(-4.4, Math.min(4.4, c[0] - me.x)) : me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
 }
 // field.js の update から
 export function updateQs(f, dt) {

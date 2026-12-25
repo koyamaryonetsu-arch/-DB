@@ -155,8 +155,9 @@ test('鐘で 呼ばれた 時: 行けない 所（千年前・ひみつのダン
   const go = async (b) => { b.send({ t: 'party', action: 'accept' }); await tick(world, bots, 2); };
   const past = Object.values(MAPS).find((m) => m.past && m.kind !== 'dungeon').id, sd = Object.values(MAPS).find((m) => m.noEscape && m.sd?.floor)?.id, pyr = Object.values(MAPS).find((m) => m.pyramid).id;
   for (const map of [past, sd].filter(Boolean)) {
-    world.placeSession(B.s, map, 20.5, 20.5, 'down', true); await ring(); assert.ok(B.s.fdCall, map);
-    texts.length = 0; await go(B); assert.equal(B.s.map, map); assert.ok(texts.some((t) => t.includes('外へ出てから')));
+    world.placeSession(B.s, map, 20.5, 20.5, 'down', true); texts.length = 0; await ring(); assert.ok(!B.s.fdCall, map); assert.ok(texts.some((t) => t.includes('外へ出てから')), '窓は 出さずに 知らせだけ');
+    await go(B); assert.equal(B.s.map, map);
+    B.s.fdCall = { sid: A.s.id, partyId: A.s.partyId, at: world.now(), inP: true }; texts.length = 0; await go(B); assert.equal(B.s.map, map); assert.ok(texts.some((t) => t.includes('外へ出てから')), '窓が 出た あとに 入った 時');
   }
   // ピラミッドは 糸で 出られる 所なので、行ける（data/warp-kinds.js と 同じ 考え方）
   world.placeSession(B.s, pyr, 20.5, 20.5, 'down', true); await ring(); await go(B); assert.equal(B.s.map, FD_LOBBY);

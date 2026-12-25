@@ -249,7 +249,7 @@ export function sceneSnap(world, s) {
       ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
       ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
       ...((q) => (q ? { ph: q } : {}))(g.d.photo?.(g)), // 家族写真（家族ダンジョンの おわり。client/fd-view.js）
-      ...(look ? { c: [r2(look.x), r2(look.y)] } : {}), // カメラが すこし 向く 所
+      ...(look ? { c: [r2(look.x), r2(look.y), ...(look.w ? [1] : [])] } : {}), // カメラが すこし 向く 所
       ...(g.fx.length ? { x: g.fx } : {}),
       ...(g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
     };

@@ -7,9 +7,8 @@ import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS2, FD_BOSS_NAME, fdEnc, pic
 import { FD_ROOM } from '../maps/family-dungeon.js';
 import { newRunner, ringOf } from '../fd-chase.js';
 import { FD_GAMES } from '../data/story-fd.js';
-import { fdRunOf, fdInside, putAt, seatOf, endFd } from './family-dungeon.js';
+import { fdRunOf, fdInside, putAt, seatOf, endFd, healAll } from './family-dungeon.js';
 import { startFixedBattle } from './battles.js';
-import { fullHeal } from '../stats.js';
 import { setupFd } from '../battle-fd.js';
 
 // 囲む 人数: 2〜3人 … 2人・4〜5人 … 3人。ずっと にげられて いると 1人ずつ へる
@@ -44,12 +43,13 @@ function openChase(g, k) {
   st.ph = 'chase'; st.t = 0; st.hint = 5000;
   st.boss = newRunner('boss', 'nushi', q.x - (st.star > 2 ? 1.5 : 0), q.y);
   st.two = st.star > 2 ? newRunner('boss2', 'nushi', q.x + 1.5, q.y) : null; // ★3 … 弟分も いっしょ
-  st.fake = []; st.fakeT = 7000;
-  if (st.room !== 'boss') toRoom(g, k, 'boss');
+  st.fake = []; st.fakeT = st.last ? 4000 : 7000;
+  if (st.room !== 'boss') { healAll(k.world, fdInside(k.world, fdRun(g) || { map: g.map, ids: new Set() })); toRoom(g, k, 'boss'); } // 部屋で へった 分は 全快してから（倒れた 人も 起きる。主の 強さは かえない）
   k.sfx('encounter');
   if (!st.seen) { st.seen = true; k.say(`ここが、${FD_BOSS_NAME}の広場だ！`, 2600); }
 }
-// ★2: ポン！と 3つに 分かれる（葉っぱを のせて いるのが にせ物。さわると 消える）
+// ポン！と 分かれる（葉っぱを のせて いるのが にせ物。さわると 消える）。★2は いつも・ほかの ★は 2回目の 追いかけだけ（1回目と 少し ちがう 遊びに）
+const fakeN = (st) => (st.star === 2 ? (st.last ? 3 : 2) : st.last ? 1 : 0);
 function fakes(g, dt, k) {
   const st = g.st, b = st.boss;
   st.fakeT -= dt;
@@ -59,10 +59,10 @@ function fakes(g, dt, k) {
     if (!st.fake.length) st.fakeT = 9000;
   } else if (st.fakeT <= 0 && !b.leap && !(b.panic > 0) && b.tire < 0.8) {
     const l = [{ x: b.x, y: b.y }], R = FD_ROOM.boss;
-    for (let i = 0; i < 40 && l.length < 3; i++) { const x = b.x + (k.rng.next() - 0.5) * 9, y = b.y + (k.rng.next() - 0.5) * 8; if (x > R.x + 1.5 && y > R.y + 1.5 && x < R.x + R.w - 1.5 && y < R.y + R.h - 2.5 && k.free(Math.floor(x), Math.floor(y)) && l.every((q) => Math.hypot(q.x - x, q.y - y) > 2.6)) l.push({ x, y }); }
+    for (let i = 0; i < 40 && l.length < 1 + fakeN(st); i++) { const x = b.x + (k.rng.next() - 0.5) * 9, y = b.y + (k.rng.next() - 0.5) * 8; if (x > R.x + 1.5 && y > R.y + 1.5 && x < R.x + R.w - 1.5 && y < R.y + R.h - 2.5 && k.free(Math.floor(x), Math.floor(y)) && l.every((q) => Math.hypot(q.x - x, q.y - y) > 2.6)) l.push({ x, y }); }
     const me = l.splice(Math.floor(k.rng.next() * l.length), 1)[0];
     b.x = me.x; b.y = me.y; b.cool = 900;
-    st.fake = l.map((q, i) => ({ ...newRunner(`f${Math.round(st.t)}_${i}`, 'fake', q.x, q.y), life: 11000 }));
+    st.fake = l.map((q, i) => ({ ...newRunner(`f${Math.round(st.t)}_${i}`, 'fake', q.x, q.y), life: st.star === 2 ? 11000 : 6000 }));
     k.sfx('sparkle'); k.pop(b.x, b.y - 1.6, 'ポン！', 900); k.say('分身した！　葉っぱがあるのは、にせ物！', 3000);
   }
 }
@@ -84,7 +84,7 @@ function after(g, world, res, bt) {
   if (res === 'win' && !st.last) { st.last = true; st.ph = 'fled'; k.sfx('flee'); return; }
   if (res === 'win') { st.ph = 'won'; return; }
   st.tries++;
-  for (const s of fdInside(world, fdRun(g) || { map: g.map, ids: new Set() })) { fullHeal(s.char); world.sendSelf(s); }
+  healAll(world, fdInside(world, fdRun(g) || { map: g.map, ids: new Set() }));
   st.ph = 'again';
 }
 const reading = (g) => here(g).some((s) => s.battleId || (s.reading && s.invuln > 0));
@@ -111,7 +111,7 @@ const D = {
     if (st.ph === 'chase') {
       if (st.t < 900) return;
       const n = here(g).length;
-      if (st.star === 2) fakes(g, dt, k);
+      if (fakeN(st)) fakes(g, dt, k);
       const who = [st.boss, st.two].filter(Boolean).find((b) => chase(g, dt, k, b, needOf(n, b.tire)));
       if (who) { st.fake = []; k.sfx('dual'); if (st.two) k.say(who === st.boss ? '弟分も、あわてて転んだ！' : '主も、あわてて転んだ！', 2600); openFight(g, k); }
       return;
@@ -127,7 +127,7 @@ const D = {
     if (st.ph === 'fight') return two.map(([b, sp]) => runObj({ ...b, z: 0, face: 'dizzy' }, sp));
     return [];
   },
-  look: (g) => { const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * (g.st.room === 'quiz' ? 0.2 : 0.4) }; }, // カメラは 部屋の まん中より
+  look: (g) => { const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * (g.st.room === 'quiz' ? 0.2 : 0.4), w: g.st.room === 'quiz' && g.st.ph === 'play' }; }, // カメラは 部屋の まん中より（w … 横は まん中の まま。はしに 寄っても 3つの 答えが 見える）
   block: (g) => (!g.st.fresh && (g.st.ph === 'play' || g.st.ph === 'done') ? GAMES[g.st.room].block?.(g) || [] : []),
   hud(g, k, s) {
     const st = g.st;

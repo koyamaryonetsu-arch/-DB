@@ -8,14 +8,15 @@
 //   ・切れて 長く たった 人・サーバーを 入れ直した 時は、町の 入口から（fdOnPlay）。家族が まだ 中に いれば、案内人から とちゅうで 入れる
 import { ITEMS } from '../data/items.js';
 import { FD_LOOKS } from '../data/items-fd.js';
-import { addItem, fullHeal } from '../stats.js';
+import { addItem, ownsItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
 import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, needText, starMark, prizeOf } from '../data/family-dungeon.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
-import { noRuraText } from '../data/warp-kinds.js';
+import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
 import { warpOwner } from './travel.js';
 import { partyOf, PARTY_MAX } from './party.js';
+import { tellAll } from './party-hurt.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
 
@@ -43,6 +44,8 @@ export function putAt(world, s, map, R, i, key = 'start', dir = 'up') {
   const [ox, oy] = SPOTS[Math.max(0, i) % SPOTS.length];
   world.placeSession(s, map, R.x + R[key][0] + ox, R.y + R[key][1] + oy, dir, true);
 }
+// 全快して、本人と 家族の 画面の HP・MPも 新しく
+export function healAll(world, list) { for (const s of list) fullHeal(s.char); tellAll(world, list); }
 export const seatOf = (run, s) => [...run.ids].indexOf(s.charId);
 
 // ───── 始める・入る・出る ─────
@@ -56,7 +59,7 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
   const ok = list.filter((m) => ready(world, run, m));
   if (!ok.length) { drop(world, run); return null; }
   FD_GAMES[id].start(world, run, ok);
-  for (const m of ok) world.sendSelf(m);
+  tellAll(world, ok);
   return run;
 }
 function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
@@ -71,7 +74,7 @@ export function joinFdRun(world, run, m) {
   if (!world.fdRuns?.has(run.id) || !ready(world, run, m)) return;
   if (run.hall) putAt(world, m, FD_HALLS[run.slot], HALL_ROOM, seatOf(run, m));
   else FD_GAMES[run.game].join(world, run, m);
-  world.sendSelf(m);
+  tellAll(world, [m]);
 }
 export function leaveFd(world, s, text = '') {
   for (const r of runsOf(world).values()) r.ids.delete(s.charId);
@@ -95,6 +98,7 @@ export function fdOnPlay(world, s) {
 export function tickFd(world, dt) {
   for (const s of world.sessions.values()) if (s.fdOut && s.busy !== 'script') { const o = s.fdOut; s.fdOut = null; if (isFdRunMap(s.map)) leaveFd(world, s, o.text); }
   if (FAMILY_DUNGEON_OPEN && (world.fdLook = (world.fdLook || 0) + dt) > 700) { world.fdLook = 0; for (const s of world.sessions.values()) if (s.inWorld && s.char) noteGate(world, s); }
+  for (const s of world.sessions.values()) if (s.fdFrom && s.inWorld && !isFdMap(s.map)) forgetFrom(world, s);
   if (!world.fdGo?.length && !world.fdRuns?.size) return;
   // 話を 読み終わった 人から 中へ
   for (const g of world.fdGo?.splice(0) || []) {
@@ -132,8 +136,8 @@ export function endFd(world, run, { ms } = {}) {
   list.forEach((s, i) => {
     const R = HALL_ROOM;
     world.placeSession(s, FD_HALLS[run.slot], R.x + R.row[0] + (i - (list.length - 1) / 2) * 1.1, R.y + R.row[1], 'down', true);
-    world.sendSelf(s);
   });
+  tellAll(world, list);
 }
 // 宝箱（1人 1つ）。大きい ごほうびは 1日 1回（c.quests.fdDay … さいごに もらった 日）
 export function fdPrize(world, s, star) {
@@ -147,6 +151,9 @@ export function fdPrize(world, s, star) {
   if (big) {
     give(...P.big.item);
     const bits = Number(c.quests?.fdLook) || 0, i = FD_LOOKS.findIndex((_, j) => !(bits & (1 << j))); // まだ ない 見た目装備を 1つ
+    // もらった 記録が あるのに 持って いない 物（前の 版へ もどした 時に 消えた など）は、もう 一度 わたす。売っても 1つ 440G までで、大きい ごほうびの 時（1日 1回）だけなので 得に ならない
+    const kept = (id) => ownsItem(c, id) || (c.stash?.items || []).some((e) => e?.id === id);
+    FD_LOOKS.forEach((id, j) => { if (bits & (1 << j) && !kept(id)) give(id, 1); });
     c.quests = { ...(c.quests || {}), fdDay: day, ...(i >= 0 ? { fdLook: bits | (1 << i) } : {}) };
     if (i >= 0) { addItem(c, FD_LOOKS[i], 1); look = ITEMS[FD_LOOKS[i]].name; }
   }
@@ -186,25 +193,53 @@ FD_HOOKS.bell = async (run) => {
   let ring = false;
   await run.runSteps(all.length ? [['choice', '鐘を鳴らして、家族を呼ぶ？', ['鳴らす', 'やめる'], [[['call', () => { ring = true; }]], []]]] : [['say', null, '家族を呼ぶ鐘だ。\n（今は、呼べる家族がいないみたい）']]);
   if (!ring) return;
-  const room = PARTY_MAX - (p?.members.length || 1), names = [];
+  const room = PARTY_MAX - (p?.members.length || 1), names = [], wait = [];
   let n = 0;
   for (const m of all) {
     if (!w.sessions.has(m.id) || !m.inWorld) continue;
     const inP = p?.members.includes(m.id);
+    if (m.fdCall && w.now() - m.fdCall.at < CALL_MS) { wait.push(m.char.name); continue; } // 前の 窓が まだ 残って いる 人へは 送らない（窓が 重ならない）
     if (!inP && (!L || ++n > room)) continue;
+    if (inP && stayHere(w, m)) { w.send(m, { t: 'toast', sfx: 'bell', text: `カラーン、コローン…！\n${s.char.name}が、わいわいの門で呼んでいるよ。\nここからは行けない。外へ出てから来てね`, ms: 6000 }); names.push(m.char.name); continue; }
     m.invitedBy = inP ? null : { sid: L.id, partyId: p.id, at: now };
-    m.fdCall = { sid: s.id, partyId: p.id, at: now };
-    w.send(m, { t: 'invite', from: s.char.name, sid: s.id, fd: 1 });
+    m.fdCall = { sid: s.id, partyId: p.id, at: now, inP };
+    w.send(m, { t: 'invite', from: s.char.name, sid: s.id, fd: 1, ...(inP && !m.flying && escapeMapOk(MAPS[m.map]) ? { note: backNote(m.map) } : {}) });
     names.push(m.char.name);
   }
-  await run.runSteps([['sfx', 'bell'], ['say', null, names.length ? `カラーン、コローン…！\n${names.join('と')}を呼んだ。` : 'カラーン、コローン…！']]);
+  await run.runSteps([['sfx', 'bell'], ['say', null, `カラーン、コローン…！${names.length ? `\n${names.join('と')}を呼んだ。` : ''}${wait.length ? `\n（${wait.join('と')}は、もう呼んであるよ。返事を待とう）` : ''}`]]);
 };
+const CALL_MS = 10 * 60 * 1000; // 答えが ない まま、これだけ たったら もう 一度 呼べる
+// 同じ パーティーの 人が 洞窟などから 来た 時: 元の 場所を おぼえて、門を 出る 時に もどす（よそから 来た 人の soloPos と 同じ 所に しるす。もう ある 時は そのまま）
+//   s.fdFrom（保存 しない）: { pos, partyId, solo … soloPos は この 時に しるした 物 }
+const START_AGAIN = /^(c10b_blue1|c10b_white|c10c_isles[12]|c10d_stair|c11c_hall)/; // もどると その 階の 入口からに なる 所（つなぎ直した 時と 同じ。world.js の goBack）
+const backNote = (map) => (START_AGAIN.test(map) ? '帰る時は、この階の入口へもどるよ' : '帰る時は、ここへもどるよ');
+function noteFrom(world, s) {
+  if (s.flying || !escapeMapOk(MAPS[s.map]) || isFdMap(s.map)) return;
+  const lv = MAPS[s.map].layoutVer, pos = { map: s.map, x: s.x, y: s.y, dir: s.dir, ...(lv ? { lv } : {}) }, solo = !s.char.soloPos;
+  if (solo) s.char.soloPos = pos;
+  s.fdFrom = { pos, partyId: s.partyId, solo };
+}
+// 門を 出ずに ほかの 所へ 行った（ルーラなど）: 忘れる。パーティーが かわった 時の soloPos は、いつもの きまり（returnHome）に まかせる
+function forgetFrom(world, s) {
+  const f = s.fdFrom; s.fdFrom = null;
+  if (f.solo && f.partyId === s.partyId) { delete s.char.soloPos; world.markDirty(); }
+}
+// 広間の 出口（world.js の onEnterTile から）: 元の 場所へ もどったら true
+export function fdBack(world, s, to) {
+  const f = s.map === FD_LOBBY && to.map === FD_OUT.map ? s.fdFrom : null;
+  if (!f || f.partyId !== s.partyId) return false;
+  s.fdFrom = null;
+  if (f.solo) delete s.char.soloPos;
+  if (!world.goBack(s, f.pos)) return false;
+  world.send(s, { t: 'toast', text: '鐘で呼ばれる前の場所へもどったよ' });
+  return true;
+}
 const stayHere = (world, s) => { const m = MAPS[s.map]; return !!(m?.noEscape || m?.past || noRuraText(m, warpOwner(world, s)?.flags)); }; // きまりは data/warp-kinds.js（羽が 使えない 所・千年前）
 // 「行く」を 押した（party の accept の あと。world.js）
 export function fdCame(world, s) {
   const c = s.fdCall; s.fdCall = null;
   const t = c && world.sessions.get(c.sid);
-  if (!t?.inWorld || t.map !== FD_LOBBY || s.partyId !== c.partyId || world.now() - c.at > 10 * 60 * 1000 || isFdRunMap(s.map)) return;
+  if (!t?.inWorld || t.map !== FD_LOBBY || s.partyId !== c.partyId || world.now() - c.at > CALL_MS || isFdRunMap(s.map)) return;
   if (s.busy) { world.send(s, { t: 'toast', text: '今は行けないみたい。あとで、わいわいの門に来てね' }); return; }
   // ルーラも 糸も 使えない 所（千年前・溶岩から にげて いる 間・ひみつのダンジョン・物語の とちゅうの 所）からは、自分で 出てから（進んだ 分を なくさない）
   //   よその パーティーから 来た 人は ここへ 来る 前に もう リーダーの 所に いる（元の 場所は soloPos で もどる）
@@ -212,6 +247,7 @@ export function fdCame(world, s) {
   // 鳴らした 人の 横の、だれも いない 所
   const all = [...world.sessions.values()].filter((m) => m !== s && m.inWorld && m.map === FD_LOBBY), d = t.x > FD_IN.x ? -1 : 1;
   const [ox, oy] = [[1, 0], [2, 0], [1, 1], [2, 1], [3, 0], [3, 1]].find(([a, b]) => !isBlocked(MAPS[FD_LOBBY], Math.floor(t.x + a * d), Math.floor(t.y + b), () => true) && all.every((m) => Math.hypot(m.x - t.x - a * d, m.y - t.y - b) > 0.7)) || [1, 0];
+  if (c.inP) noteFrom(world, s); // よそから 来た 人は、もう リーダーの 所に いる（元の 場所は soloPos）
   world.placeSession(s, FD_LOBBY, t.x + ox * d, t.y + oy, 'down', true);
   if (s.map === FD_LOBBY) world.send(t, { t: 'toast', text: `${s.char.name}が来た！` });
   world.broadcastPlayers();

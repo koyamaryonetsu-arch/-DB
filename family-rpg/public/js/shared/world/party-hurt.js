@@ -23,6 +23,13 @@ export function tellHurt(world, s) {
   if (p) world.sendParty(p);
   world.markDirty();
 }
+// 何人かの HP・MPが かわった あと: 本人たちと、その パーティーの みんなの 画面へ（家族の HPの らんが 古い まま に ならない）
+export function tellAll(world, list) {
+  const ps = new Set();
+  for (const s of list) { world.sendSelf(s); const p = partyOf(world, s); if (p?.members.length > 1) ps.add(p); }
+  for (const p of ps) world.sendParty(p);
+  world.markDirty();
+}
 export function hurtWalkers(world, s, damage) {
   const [dmg] = walkersOf(world, s).map((c) => hurtChar(c, damage));
   tellHurt(world, s);
