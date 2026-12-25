@@ -16,6 +16,7 @@ import { DOOR_POS16D as O } from '../public/js/shared/maps/c16d-rows.js';
 import { C17A, C17A_LINE, C17A_MAP, C17A_BATTLE } from '../public/js/shared/maps/c17a-flags.js';
 import { C17A_MARK, C17A_ROBOS } from '../public/js/shared/maps/c17a-names.js';
 import { IRON_POS17A as P, ROOM_POS17A as R, PILES17A, PLATES17A } from '../public/js/shared/maps/c17a-rows.js';
+import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
 import { C17A_OBJ, objective17a } from '../public/js/shared/data/c17a-objective.js';
 import { ruraPlaceIds } from '../public/js/shared/data/rura-places.js';
 
@@ -80,9 +81,9 @@ async function pika(bots, opts) { const c = bots[0].s.char; await go(bots, IRON,
 async function room(bots, pressers = bots) {
   const w = bots[0].world, c = bots[0].s.char; await place(bots[0], IRON, P.door.x, P.door.y + 1, 'up', { bots: bots.slice(1) }); await stepOn(bots[0], P.door.x, P.door.y, { bots: bots.slice(1) }); assert.equal(bots[0].s.map, ROOM);
   await go(bots, ROOM, R.arrive, { x: 13, y: 16 }); assert.ok(c.flags[C17A_MARK.told]); await step(w, bots, 5); assert.ok(scene(w, c, 'c17a_tuck'), '毛布を かける 場面'); assert.ok(!c.flags[C17A.act1], '押すまで 待つ');
-  await step(w, bots, 60); assert.ok(!c.flags[C17A.act1]); const t0 = w.now(); for (const b of pressers) b.send({ t: 'interact', kind: 'tile', x: 11, y: 10 }); assert.ok(await until(w, bots, () => c.flags[C17A.act1]), '第1幕 クリア'); assert.ok(await quiet(w, bots)); obj(c); assert.equal(c.objective, C17A_OBJ.act1); return sec(w, t0);
+  await step(w, bots, 60); assert.ok(!c.flags[C17A.act1]); const t0 = w.now(); for (const b of pressers) b.send({ t: 'interact', kind: 'tile', x: 11, y: 10 }); assert.ok(await until(w, bots, () => c.flags[C17A.act1]), '第1幕 クリア'); assert.ok(await quiet(w, bots)); obj(c); if (!PART5_C17B_OPEN) assert.equal(c.objective, C17A_OBJ.act1); return sec(w, t0);
 }
-async function whole(bots, { pick, mode, name, pressers } = {}) { const w = bots[0].world, t0 = w.now(); await door(bots, pick); const f = await forest(bots, name), r = await round(bots, mode); await pika(bots); await room(bots, pressers); for (const q of C17A_LINE) assert.ok(bots[0].s.char.flags[q], q); return { story: f, round: r, sec: sec(w, t0), keeper: w.data.names.keeper.n }; }
+export async function whole(bots, { pick, mode, name, pressers } = {}) { const w = bots[0].world, t0 = w.now(); await door(bots, pick); const f = await forest(bots, name), r = await round(bots, mode); await pika(bots); await room(bots, pressers); for (const q of C17A_LINE) assert.ok(bots[0].s.char.flags[q], q); return { story: f, round: r, sec: sec(w, t0), keeper: w.data.names.keeper.n }; }
 
 async function main(mode) {
   if (mode === 'one') {

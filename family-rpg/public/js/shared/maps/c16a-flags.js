@@ -11,6 +11,7 @@ export function hideC16a(table, add, open = PART5_C16A_OPEN) {
   return table;
 }
 export const C16A_NEED = C15D.clear; // 'c15_clear'
+export const C16A_GO_OBJ = '太鼓の村で、オオドンと話そう'; // 幕の はじまりの 目標（開いて いる 時、第1章の おわりの 文の かわりに 出る。story-c15d.js）
 
 // ───── 物語の すすみぐあい（幕の 中の 線）─────
 export const C16A = {

@@ -40,8 +40,9 @@ async function bath(world, bots, c, over = false) {
   return Math.round((world.now() - t0) / 1000);
 }
 const obj = (c) => assert.equal(c.objective, objective16a((f) => !!c.flags[f]));
-if ((process.argv[2] || 'story') === 'story') for (const n of [1, 3]) {
-  const { world, bots, c } = await family(15800 + n, n), b = bots[0], out = { n };
+// 村の 朝 → 谷の 穴（第1幕の 道。n … 人数）
+export async function whole(bots) {
+  const b = bots[0], world = b.world, c = b.s.char, n = bots.length, out = { n };
   await go(bots, VIL, { x: 28, y: 43 }, { x: 28, y: 41 }); assert.ok(c.flags[C16A.start], '村の 朝'); assert.ok(bots.every((q) => q.s.map === ROAD)); obj(c);
   await go(bots, ROAD, { x: 21, y: 62 }, { x: 21, y: 60 }); assert.ok(c.flags[C16A_MARK.hot]);
   await go(bots, ROAD, { x: 19, y: 46 }, { x: 19, y: 44 }); assert.ok(c.flags[C16A_MARK.cold]);
@@ -54,6 +55,11 @@ if ((process.argv[2] || 'story') === 'story') for (const n of [1, 3]) {
   await go(bots, CV1, { x: 30, y: 5 }, K.up1[0]); assert.equal(b.s.map, CV2, 'おくへ');
   await go(bots, CV2, { x: 17, y: 18 }, { x: 17, y: 16 }); assert.ok(c.flags[C16A.cave], 'ノボセ'); assert.ok(bots.every((q) => q.s.map === VAL)); obj(c);
   await go(bots, VAL, { x: 36, y: 22 }, { x: 36, y: 20 }); for (const f of C16A_LINE) assert.ok(c.flags[f], f); obj(c);
+  return out;
+}
+const mine = process.argv[1].endsWith('c16a-play.mjs');
+if (mine && (process.argv[2] || 'story') === 'story') for (const n of [1, 3]) {
+  const { world, bots, c } = await family(15800 + n, n), b = bots[0], out = await whole(bots);
   // 見た目の 品 6こ・店・行き来
   const near = async (x, y, X, Y, q = b) => { await place(q, VAL, x, y); await examine(q, X, Y, 0); await quiet(world, bots); };
   for (const q of bots) { // はなれて いた 人も、あとから 自分で もらえる
@@ -69,7 +75,7 @@ if ((process.argv[2] || 'story') === 'story') for (const n of [1, 3]) {
   await stepOn(b, ...(() => { const d = R.south[1]; return [d.x, d.y - 1]; })()); await stepOn(b, R.south[1].x, R.south[1].y); await quiet(world, bots); assert.equal(b.s.map, VIL, '歩いても 村へ');
   console.log(JSON.stringify({ ok: true, ...out }));
 }
-if (process.argv[2] === 'cut') {
+if (mine && process.argv[2] === 'cut') {
   const fl = (n, ...m) => [...C16A_LINE.slice(0, n), ...m], dug = [C16A_MARK.dig, C16A_MARK.red];
   // 名前の 前で 切れた・ノボセの 後で 切れた
   for (const [f, map, a, p, want] of [[fl(2), VAL, { x: 36, y: 53 }, { x: 36, y: 51 }, C16A.name], [fl(5, ...dug, C16A_MARK.won), CV2, { x: 17, y: 18 }, { x: 17, y: 16 }, C16A.cave]]) {

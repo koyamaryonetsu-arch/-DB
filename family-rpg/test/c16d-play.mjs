@@ -17,6 +17,7 @@ import { HALL_POS16C } from '../public/js/shared/maps/c16c-rows.js';
 import { C16D, C16D_LINE, C16D_MAP, C16D_BATTLE } from '../public/js/shared/maps/c16d-flags.js';
 import { C16D_MARK } from '../public/js/shared/maps/c16d-names.js';
 import { ROOT_POS16D as R, FOREST_POS16D as F, SWAMP16D as W, HEART_POS16D as H, DOOR_POS16D as O, VALLEY_POS16D as VP } from '../public/js/shared/maps/c16d-rows.js';
+import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
 import { C16D_OBJ, objective16d } from '../public/js/shared/data/c16d-objective.js';
 import { BEAT16, EV16 } from '../public/js/shared/world/qv-scenes-c16d.js';
 import { sceneSnap } from '../public/js/shared/world/qv-scenes.js';
@@ -85,10 +86,10 @@ async function end(bots, { name, first = null } = {}) {
   await quiet(w, bots); for (const f of [C16D.beat, C16D.side, C16D_MARK.calm, C16D.boss, C16D.name]) assert.ok(c.flags[f], f); assert.ok(bots.every((b) => b.s.map === HEART), '広間へ もどる'); obj(c); assert.equal(buddyAt(w, bots[0].s) || Math.max(...bots.map((b) => buddyAt(w, b.s))), 5, '相棒 5段め');
   if (first) first();
   await go(bots, HEART, { x: 21, y: 7 }, { x: 22, y: 5 }); assert.equal(bots[0].s.map, HEART);
-  await stepOn(bots[0], 22, 0, { bots: bots.slice(1) }); assert.equal(bots[0].s.map, DOOR); await go(bots, DOOR, { x: 14, y: 26 }, { x: 15, y: 24 }); assert.ok(c.flags[C16D.act4], '第2章 完'); obj(c); assert.equal(c.objective, C16D_OBJ.act4);
+  await stepOn(bots[0], 22, 0, { bots: bots.slice(1) }); assert.equal(bots[0].s.map, DOOR); await go(bots, DOOR, { x: 14, y: 26 }, { x: 15, y: 24 }); assert.ok(c.flags[C16D.act4], '第2章 完'); obj(c); if (!PART5_C17A_OPEN) assert.equal(c.objective, C16D_OBJ.act4);
   const t = texts(bots[0]); assert.ok(t.at(-1).includes('中からだった') || !/ノクト|スピカ/.test(t.slice(t.findIndex((q) => q.includes('中からだった'))).join()), 'とびらの あとは だれも 話さない');
 }
-async function whole(red, blue, { mode = 'blind', walker = 0, hit = onBeat(), name } = {}) {
+export async function whole(red, blue, { mode = 'blind', walker = 0, hit = onBeat(), name } = {}) {
   const bots = [...red, ...blue], w = bots[0].world, c = bots[0].s.char, t0 = w.now();
   await down(red, blue);
   await go(bots, FOREST, { x: 28, y: 6 }, { x: 28, y: 9 }); assert.ok(c.flags[C16D.forest], '光る 森'); obj(c);

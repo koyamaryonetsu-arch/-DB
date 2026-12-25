@@ -9,6 +9,7 @@ import { C15B_MAP } from '../maps/c15b-flags.js';
 import { C15C_MAP } from '../maps/c15c-flags.js';
 import { VIL_POS15C as V } from '../maps/c15c-rows.js';
 import { C15D, C15D_NEED, C15D_MAP, C15D_BATTLE, C15D_TRACKS, C15D_ACT_TITLE, C15D_SHOP, C15D_GO_OBJ, C15D_END_OBJ } from '../maps/c15d-flags.js';
+import { PART5_C16A_OPEN, C16A_GO_OBJ } from '../maps/c16a-flags.js';
 import { C17C_NEED, C17C_HOME } from '../maps/c17c-flags.js'; // 番号の 大地・相棒が いない 間は、見のがした 話を 出さない（終わったら また 出る）
 import { C15D_MARK, C15D_MISSED, SADDLES } from '../maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../maps/c15d-rows.js';
@@ -47,7 +48,7 @@ export const C15D_OBJ = {
   king: '谷の入口の方へ、もどろう',
   up: '{buddy}と、東の丘まで走ろう',
   goal: '丘の上で、夜を待とう',
-  act4: C15D_END_OBJ,
+  act4: PART5_C16A_OPEN ? C16A_GO_OBJ : C15D_END_OBJ, // 第2章が 開いて いれば 第2章の はじまりの 文（つづけて 遊んだ 人が「続きは アップデートで」の まま に ならない）
 };
 export const C15D_OBJ_ALL = Object.values(C15D_OBJ);
 const ORDER = [[C15D.act4, 'act4'], [C15D_MARK.goal, 'goal'], [C15D_MARK.up, 'up'], [C15D.king, 'king'], [C15D.egg, 'egg'], [C15D.nest, 'nest'], [C15D.hide, 'hide'], [C15D_MARK.road, 'road'], [C15D_MARK.gate, 'gate'], [C15D.start, 'start']];

@@ -18,6 +18,7 @@ import { C17B, C17B_LINE, C17B_MAP, C17B_PAST, C17B_BATTLE } from '../public/js/
 import { C17B_MARK, GUESS17B } from '../public/js/shared/maps/c17b-names.js';
 import { HALL_POS17B as H, YARD_POS17B as Y, cradle17 } from '../public/js/shared/maps/c17b-rows.js';
 import { C17A_OBJ, objective17a } from '../public/js/shared/data/c17a-objective.js';
+import { PART5_C17C_OPEN } from '../public/js/shared/maps/c17c-flags.js';
 import { C17B_OBJ, objective17b } from '../public/js/shared/data/c17b-objective.js';
 import { ruraPlaceIds } from '../public/js/shared/data/rura-places.js';
 
@@ -71,7 +72,7 @@ async function run(bots, how = () => true, max = 6000) {
   assert.ok(c.flags[C17B_MARK.out], `走りぬける n=${g.st.n}`); assert.ok(!zero, 'みんなが 着くまで 0は 言わない'); const live = bots.filter((b) => !b.gone); assert.ok(await until(w, live, () => c.flags[C17B.act2]), '白い 空'); assert.ok(await quiet(w, live)); obj(c);
   return { sec: sec(w, t0), seen, lines: [...lines] };
 }
-const whole = async (bots, wrong) => { const w = bots[0].world, t0 = w.now(); await start(bots); const g = await guess(bots, wrong), l = await last(bots), y = await yard(bots); assert.deepEqual(y.fought, [BOSS]); for (const f of upto(C17B.wake)) assert.ok(y.c.flags[f], f); obj(y.c); assert.ok(bots.every((b) => b.s.map === HALL), '走る 所へ'); const r = await run(bots); for (const b of bots) assert.equal(b.s.map, IRON); return { guess: g, last: l, yard: y.sec, run: r, sec: sec(w, t0) }; };
+export const whole = async (bots, wrong) => { const w = bots[0].world, t0 = w.now(); await start(bots); const g = await guess(bots, wrong), l = await last(bots), y = await yard(bots); assert.deepEqual(y.fought, [BOSS]); for (const f of upto(C17B.wake)) assert.ok(y.c.flags[f], f); obj(y.c); assert.ok(bots.every((b) => b.s.map === HALL), '走る 所へ'); const r = await run(bots); if (!PART5_C17C_OPEN) for (const b of bots) assert.equal(b.s.map, IRON); return { guess: g, last: l, yard: y.sec, run: r, sec: sec(w, t0) }; };
 
 async function main(mode) {
   if (mode === 'one') {

@@ -5,7 +5,7 @@
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15C_MAP } from '../maps/c15c-flags.js';
-import { C16A, C16A_NEED, C16A_MAP, C16A_BATTLE, C16A_TRACKS, C16A_ACT_TITLE } from '../maps/c16a-flags.js';
+import { C16A, C16A_NEED, C16A_GO_OBJ, C16A_MAP, C16A_BATTLE, C16A_TRACKS, C16A_ACT_TITLE } from '../maps/c16a-flags.js';
 import { C16A_MARK, C16A_SHOP } from '../maps/c16a-names.js';
 import { ROAD_POS16A as R, VAL_POS16A as V, CAVE_POS16A as K } from '../maps/c16a-rows.js';
 import { D } from './story-c15c.js';
@@ -25,7 +25,7 @@ const snow = (on) => (on ? act('snow16', 'c15dx_sky', V.edge.x, V.edge.y, 'down'
 
 export const C16A_TITLE = { chapter: '第2章　燃える氷', act: `第1幕　${C16A_ACT_TITLE}` };
 export const C16A_OBJ = {
-  go: '太鼓の村で、オオドンと話そう',
+  go: C16A_GO_OBJ,
   start: '赤い山と青い山の間へ、行こう',
   valley: '谷の真ん中で、野営の用意をしよう',
   name: '谷の真ん中で、温かい所を探そう',

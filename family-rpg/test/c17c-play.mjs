@@ -52,8 +52,8 @@ async function road(bots) {
   }
   assert.ok(c.flags[C17C.act3], `登りきる ${bots.map((b) => `${b.s.x.toFixed(1)},${b.s.y.toFixed(1)}`)}`); assert.ok(await quiet(w, bots)); obj(c); return { sec: sec(w, t0), lines: [...lines] };
 }
-const whole = async (bots, ks, ans = []) => {
-  const w = bots[0].world, c = bots[0].s.char, t0 = w.now(); await camp(bots); for (const k of ks) { await call(bots, k, ans); assert.ok(c.flags[C17C_CALLS[k]], k); obj(c); }
+export const whole = async (bots, ks, ans = []) => {
+  const w = bots[0].world, c = bots[0].s.char, t0 = w.now(); if (!c.flags[C17C.start]) await camp(bots); /* 第2幕から つづけて 来た 時は、もう 野営地の 場面を 見て いる */ for (const k of ks) { await call(bots, k, ans); assert.ok(c.flags[C17C_CALLS[k]], k); obj(c); }
   assert.ok(c.flags[C17C.rest], 'のこりも'); for (const f of CALLED) assert.ok(c.flags[f], f); const s = await shore(bots); assert.deepEqual(s.fought, [BOSS]); assert.ok(c.flags[C17C.float]); obj(c); const r = await road(bots); return { sec: sec(w, t0), shore: s.sec, road: r };
 };
 
@@ -115,4 +115,4 @@ async function main(mode) {
     const none = (f) => BEFORE.includes(f), one = (f) => none(f) || f === C17C.start; assert.equal(number17(m, 43, 40, none, '村'), '拠点　002'); assert.equal(number17(m, 43, 40, one, '村'), '村'); assert.ok(pale17(m, 24, 30, one)); assert.ok(!pale17(MAPS.c15c_village, 20, 20, none)); print({ goal: 1 });
   }
 }
-await main(process.argv[2] || 'one');
+if (process.argv[1].endsWith('c17c-play.mjs')) await main(process.argv[2] || 'one');

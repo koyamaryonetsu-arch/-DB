@@ -35,8 +35,8 @@ const cut = (b) => { b.queue = []; b.world.disconnect(b.s, b.conn); }, back = as
 const beside = (b, map, [x, y]) => [[0, 1], [1, 0], [-1, 0], [0, -1]].map(([a, c]) => [x + a, y + c]).find(([a, c]) => !isBlocked(MAPS[map], a, c, b.world.hasFlagFn(b.s)));
 const toDeck = async (bots, opts = {}) => { for (const [i, b] of bots.entries()) await place(b, DECK, 14 + i, 27, 'up', { bots: bots.filter((q) => q !== b) }); await stepOn(bots[0], 14, 25, { bots: bots.slice(1), ...opts }); assert.ok(await quiet(bots[0].world, bots), '甲板 静かに なる'); };
 const toCamp = async (bots) => { const [b, ...o] = bots, { x, y } = MORN17D.stand; for (const q of bots) await place(q, MORN17D.map, x, y + 9, 'up', { bots: bots.filter((e) => e !== q) }); await place(b, MORN17D.map, x, y + 1, 'up', { bots: o }); await stepOn(b, x, y, { bots: o }); assert.ok(await quiet(b.world, bots)); };
-const whole = async (bots) => {
-  const w = bots[0].world, c = bots[0].s.char, t0 = w.now(), fought = []; await place(bots[0], C17C_MAP.back, BACK_POS17C.stand.x, BACK_POS17C.top.y + 3, 'up', { bots: bots.slice(1) }); const p = beside(bots[0], C17C_MAP.back, [Math.floor(bots[0].s.x), Math.floor(bots[0].s.y)]);
+export const whole = async (bots) => {
+  const w = bots[0].world, c = bots[0].s.char, t0 = w.now(), fought = []; if (bots[0].s.map === DECK) { await toDeck(bots, { fought }); return { sec: Math.round((w.now() - t0) / 1000), fought, c }; } /* 第3幕の 題から つづけて 来た 時 */ await place(bots[0], C17C_MAP.back, BACK_POS17C.stand.x, BACK_POS17C.top.y + 3, 'up', { bots: bots.slice(1) }); const p = beside(bots[0], C17C_MAP.back, [Math.floor(bots[0].s.x), Math.floor(bots[0].s.y)]);
   await stepOn(bots[0], ...p, { bots: bots.slice(1) }); await quiet(w, bots); assert.equal(bots[0].s.map, DECK, '背中の 上から 甲板へ'); assert.ok(saw(bots[0], 'お足元の星に')); assert.ok(!c.flags[C17D.start], 'はじめは 歩ける'); obj(c);
   await toDeck(bots, { fought }); return { sec: Math.round((w.now() - t0) / 1000), fought, c };
 };
@@ -101,4 +101,4 @@ async function main(mode) {
     print({ after: 1 });
   }
 }
-await main(process.argv[2] || 'one');
+if (process.argv[1].endsWith('c17d-play.mjs')) await main(process.argv[2] || 'one');
