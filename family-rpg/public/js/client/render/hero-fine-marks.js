@@ -94,6 +94,7 @@ r88_op_tact4 yel bolt | j5_kishou sky drop | r88_sm_pinkstick pink heart
 c14ds_spear #f0a83c lamp | c14d_t_spear o=ofork c=silver
 c15as_spear #d88a3a mount
 c15cs_spear o=mitsurin form=yari ax=-5 ay=5 hold=0.6
+fdf_wand #ffd23c star
 c15bf_net o=sougen form=net ax=-5 ay=5 hold=0.6
 garuda_spear gol bird | hoshimori_spear nav star | p6_kodai_spear grn leaf | p6_antler_spear brn root b=0 | p6_minute_spear cop clock b=0 | p6r_guide_spear yel compass | p6z_bell_spear org lamp b=0 | c7i_snow_spear sky flake | c8h_bident red skull
 c9bt_crystal_spear aqu gem | c12as_spear tea wave | c14as_spear gry cloud | tmd_phoenix_spear red flame | tmd_aurora_lance mag swirl | tmd_ancient_king_spear san eye b=0 | allfather_spear blu crown b=0 | f9_root_spear brn mount | r88_kasenso org flame | j5_guard_god wht shield b=0

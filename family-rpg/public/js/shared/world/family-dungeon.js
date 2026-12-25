@@ -7,6 +7,7 @@
 //   ・仲間・魔物・ゲスト・馬車は 入口で 待つ（partyKeys・guests は 触らない。地図の famOnly を 見て、戦い〈battles.js〉と すがた〈world.js〉で 出さない だけ）
 //   ・切れて 長く たった 人・サーバーを 入れ直した 時は、町の 入口から（fdOnPlay）。家族が まだ 中に いれば、案内人から とちゅうで 入れる
 import { ITEMS } from '../data/items.js';
+import { FD_LOOKS } from '../data/items-fd.js';
 import { addItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
 import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, needText, starMark, prizeOf } from '../data/family-dungeon.js';
@@ -132,10 +133,16 @@ export function fdPrize(world, s, star) {
   c.gold = Math.min(9999999, (c.gold || 0) + gold);
   got.push(`${gold}G`);
   for (const [id, n] of P.mats) give(id, n);
-  if (big) { give(...P.big.item); c.quests = { ...(c.quests || {}), fdDay: day }; }
+  let look = '';
+  if (big) {
+    give(...P.big.item);
+    const bits = Number(c.quests?.fdLook) || 0, i = FD_LOOKS.findIndex((_, j) => !(bits & (1 << j))); // まだ ない 見た目装備を 1つ
+    c.quests = { ...(c.quests || {}), fdDay: day, ...(i >= 0 ? { fdLook: bits | (1 << i) } : {}) };
+    if (i >= 0) { addItem(c, FD_LOOKS[i], 1); look = ITEMS[FD_LOOKS[i]].name; }
+  }
   world.sendSelf(s);
   world.markDirty();
-  return { big, text: `${got.join('・')}を手に入れた！` };
+  return { big, look, text: `${got.join('・')}を手に入れた！` };
 }
 
 // ───── 広間の 扉・鐘・出口の 話（data/story-fd.js）─────

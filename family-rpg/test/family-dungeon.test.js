@@ -10,6 +10,9 @@ import { startFdRun, fdInside } from '../public/js/shared/world/family-dungeon.j
 import { newRunner, stepRunner } from '../public/js/shared/fd-chase.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { makeRng } from '../public/js/shared/rng.js';
+import { ITEMS } from '../public/js/shared/data/items.js';
+import { FD_LOOKS } from '../public/js/shared/data/items-fd.js';
+import { fdPrize } from '../public/js/shared/world/family-dungeon.js';
 import { crew, extra, playRun, tick, sceneOf, walk } from './famdun-play.js';
 
 test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑などの 一覧にも 出ない', () => {
@@ -122,4 +125,14 @@ test('広間: 1人でも 見られる・遊ぶのは 2人から・鐘で 家族�
   await say(A, 9, 0); assert.equal(world.fdRuns?.size || 0, 0, '？の 扉は 開かない');
   await say(A, 5, 0); await tick(world, bots, 5);
   assert.equal(fdInside(world, [...world.fdRuns.values()][0]).length, 2);
+});
+test('見た目装備 6つ: 大きい ごほうび（1日 1回）の 時だけ、まだ ない 物を 1つずつ。そろったら もう 出ない', async () => {
+  const { world, bots } = await crew(8, 1), s = bots[0].s, t0 = world.now;
+  assert.equal(FD_LOOKS.length, 6);
+  assert.ok(FD_LOOKS.every((id) => ITEMS[id]?.src === 'fdf') && !Object.keys(ITEMS).some((id) => id.startsWith('fdf_')), '旗が 閉じて いる 間は 一覧に 出ない');
+  const got = [];
+  for (let d = 0; d < 8; d++) { world.now = () => t0.call(world) + d * 86400000; const a = fdPrize(world, s, 1), b = fdPrize(world, s, 1); assert.ok(a.big && !b.big && !b.look, `${d}日目`); if (a.look) got.push(a.look); }
+  assert.deepEqual(got, FD_LOOKS.map((id) => ITEMS[id].name));
+  assert.equal(s.char.quests.fdLook, 63);
+  assert.ok(FD_LOOKS.every((id) => JSON.stringify(s.char).includes(id)));
 });
