@@ -1943,6 +1943,8 @@ export class FieldMenu {
     rows.push(...supRows.slice(0, pos), ...memRows, ...supRows.slice(pos));
     rows.forEach((r, i) => r.firstChild.prepend(el('span', { class: 'ord', text: `${i + 1}` })));
     for (const gu of p?.guests || []) rows.push(row(gu, gu.name, 'ゲスト'));
+    // 石の 上で 待って いる 仲間（shared/world/hold.js）
+    if (p?.hold) rows.push(el('div', { class: 'small gold hold-row', style: { marginTop: '0.4em' }, text: `${p.hold.name}は、${p.hold.place}で待っている。` }));
     // 馬車（リーダーの もの。ui/wagon.js）
     if (p?.wagon) {
       rows.push(el('div', { class: 'small gold', style: { marginTop: '0.4em' }, text: `馬車（${p.wagon.length}人）` }));

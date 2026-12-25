@@ -37,9 +37,10 @@ export function partyRows(g) {
   const st = computeStats(c);
   add(people, c.name, c.level, c.hp, st.maxHp, c.mp, st.maxMp, '', false, true, 'self');
   jb(people, c);
-  for (const m of p?.members || []) if (m.sid !== g.sid) { add(people, m.name, m.level, m.hp, m.maxHp, m.mp, m.maxMp, '家族', m.away, true); jb(people, m); }
-  for (const s of p?.supports || []) { add(sups, s.name, s.level, s.hp, s.maxHp, s.mp, s.maxMp, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間', false, false, s.key); jb(sups, s); }
-  for (const gu of p?.guests || []) { add(guests, gu.name, gu.level, gu.hp, gu.maxHp, gu.mp ?? 0, gu.maxMp || 1, 'ゲスト'); jb(guests, gu); }
+  people[0].tp = !!g.field?.trapPo; // わなの 毒（しばらく。shared/world/traps.js）
+  for (const m of p?.members || []) if (m.sid !== g.sid) { add(people, m.name, m.level, m.hp, m.maxHp, m.mp, m.maxMp, '家族', m.away, true); jb(people, m); people[people.length - 1].tp = !!m.tp; }
+  for (const s of p?.supports || []) { add(sups, s.name, s.level, s.hp, s.maxHp, s.mp, s.maxMp, s.family ? '家族サポート' : s.species ? 'モンスター' : '仲間', false, false, s.key); jb(sups, s); sups[sups.length - 1].tp = !!s.tp; }
+  for (const gu of p?.guests || []) { add(guests, gu.name, gu.level, gu.hp, gu.maxHp, gu.mp ?? 0, gu.maxMp || 1, 'ゲスト'); jb(guests, gu); guests[guests.length - 1].tp = !!gu.tp; }
   // ならびかえ（リーダーが きめた じゅんばん）
   const pos = Math.max(0, Math.min(sups.length, p?.selfPos || 0));
   return [...sups.slice(0, pos), ...people, ...sups.slice(pos), ...guests];
@@ -134,7 +135,7 @@ export class Hud {
     this.party.classList.toggle('many', rows.length >= 5);
     for (const m of rows) {
       const box = el('div', { class: `win hud-mem ${m.hp <= 0 ? 'dead' : ''} ${m.away ? 'away' : ''}` },
-        el('div', { class: 'nm' }, el('span', { class: `n ${multi && m.player ? 'player' : ''} ${m.hpCls}`, text: m.name }), el('span', { class: 'lv', text: `Lv${m.level}` })),
+        el('div', { class: 'nm' }, el('span', { class: `n ${multi && m.player ? 'player' : ''} ${m.hpCls}`, text: m.name }), m.tp ? el('span', { class: 'tp', text: '毒' }) : null, el('span', { class: 'lv', text: `Lv${m.level}` })),
         el('div', { class: `small hn ${m.hpCls}`, text: m.away ? '通信待ち…' : `H${Math.max(0, m.hp)} M${m.mp}` }),
         bar(Math.max(0, m.hp) / Math.max(1, m.maxHp), m.hpCls ? `hp ${m.hpCls}` : 'hp'), bar(m.mp / Math.max(1, m.maxMp), 'mp'));
       if (m.tag) box.title = m.tag;

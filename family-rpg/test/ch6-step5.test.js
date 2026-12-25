@@ -2,6 +2,7 @@
 // c6_kanata → 今の ばあちゃん（星の塔の かね）→ 星の塔 1階の 新しい かべ画 → 千年前の 北の 山で リオンと ミナモ（c6_clock。リオンが ゲスト・星読みの しおり）
 // → 止まった時計塔（c6_tower。1〜5階）→ 5階 かねつきのからくり カリヨン（c6_bell）→ 塔の 上で 大時計が 動き出す（c6_heart）
 // 戦いの しくみ（カリヨン）と 魔物・品・リオンの 強さは B（戦い・品）。ここでは 戦いは テストの 中で 勝たせる
+import { trapShut } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -544,7 +545,7 @@ test('ドッスン（落ちてくる 石）: a と b は となりあわない�
       for (const [dx, dy] of D4) assert.notEqual(rows[y + dy]?.[x + dx], ch === 'a' ? 'b' : 'a', `${n}階 (${x},${y})`);
       // となりに どちらの 時間でも ふさがらない ゆか（待つ マス）
       const map = MAPS[tkMapId(Number(n))];
-      const both = (xx, yy) => !isBlocked(map, xx, yy, (f) => f === '@fireA') && !isBlocked(map, xx, yy, (f) => f === '@fireB');
+      const both = (xx, yy) => !trapShut(map, xx, yy, (f) => f === '@fireA') && !trapShut(map, xx, yy, (f) => f === '@fireB');
       assert.ok(D4.some(([dx, dy]) => both(x + dx, y + dy)), `${n}階 (${x},${y}): となりに 待てる ゆか`);
     }));
   }
@@ -571,7 +572,7 @@ test('ドッスン（落ちてくる 石）: a と b は となりあわない�
         const [x, y] = q.shift();
         for (const [dx, dy] of D4) {
           const nx = x + dx, ny = y + dy;
-          if (seen.has(`${nx},${ny}`) || isBlocked(map, nx, ny, has) || map.warpAt.has(ny * map.w + nx)) continue;
+          if (seen.has(`${nx},${ny}`) || trapShut(map, nx, ny, has) || map.warpAt.has(ny * map.w + nx)) continue;
           seen.add(`${nx},${ny}`);
           q.push([nx, ny]);
         }

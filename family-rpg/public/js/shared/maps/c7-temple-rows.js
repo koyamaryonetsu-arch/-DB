@@ -13,6 +13,7 @@
 //   w 3階の 下の 水路: 水（千年前の 水門の レバーを 引くと 水が ひく）/ 砂の 山
 //   1 今の 水の ふむ石 / ゆか ・ 2 千年前の 水の ふむ石 / ゆか（6階。2つの 時代で 同時に ふむ）
 //   a b ふき上げる 水（a と b が かわるがわる。'@fireA'・'@fireB'）/ 砂の 山（7階）
+//       手前の 組が a・おくの 組が b（1マスおき）: a が 引っこんで すぐ 走れば、1回で 走りぬけられる。間の ゆかでも 待てる（shared/world/traps.js・test/traps.test.js）
 export const C7T_W = 36;
 export const C7T_H = 24;
 const wall = '#'.repeat(36);
@@ -187,12 +188,12 @@ export const C7T_ROWS = {
     inner(`${'#'.repeat(25)}.${'#'.repeat(8)}`),
     inner(`${'#'.repeat(25)}b${'#'.repeat(8)}`),
     inner(`${'#'.repeat(25)}.${'#'.repeat(8)}`),
-    inner(`${'#'.repeat(25)}a${'#'.repeat(8)}`),
+    inner(`${'#'.repeat(25)}b${'#'.repeat(8)}`),
     inner(`${'#'.repeat(25)}.${'#'.repeat(8)}`),
     inner(`........${'#'.repeat(17)}b${'#'.repeat(8)}`),
     inner(`.....$..${'#'.repeat(17)}.${'#'.repeat(8)}`),
-    inner(`........${'#'.repeat(17)}a${'#'.repeat(8)}`),
-    inner(`.........a.b.a.b.a.b.a.b..${'#'.repeat(8)}`),
+    inner(`........${'#'.repeat(17)}b${'#'.repeat(8)}`),
+    inner(`.........a.a.a.a.a.a.b.b..${'#'.repeat(8)}`),
     inner(`..M.....${'#'.repeat(26)}`),
     inner(`.A......${'#'.repeat(26)}`),
     inner(`i<.....i${'#'.repeat(26)}`),

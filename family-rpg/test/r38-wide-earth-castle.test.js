@@ -3,6 +3,7 @@
 // ・ふえた しかけの 部屋（水がめの 根・守り手と あな・風の 流れ・炎の 柱・水の 高さ・流れる ゆか）の 宝箱は、しかけを とくと 行ける
 //   （今の しかけの 答えは かわらない。どの じょうたいからも 上下に 行ける ことは ch5-step67・ch5-step8 の テスト）
 // ・古い セーブ: 広げた 階の 中に いた 人・いのりの場所は、その 階の 着く ところへ（maps の layoutVer・world/world.js の layoutFix）
+import { strictMap, strictHas } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld, posOf, layoutFix } from '../public/js/shared/world/world.js';
@@ -142,7 +143,7 @@ test('大地の神殿: 増えた しかけの 部屋（水がめの 根・4階�
 });
 
 test('影の城: 増えた 部屋（風の 流れの 小島・炎の 柱の 先・水の 高さ・流れる ゆかの 倉庫）の 宝箱。6階の 像の 息の 線は 変わらない', () => {
-  const st = (n, start, has) => flowReach(MAPS[castleMapId(n)], start, has);
+  const st = (n, start, has) => flowReach(strictMap(MAPS[castleMapId(n)]), start, strictHas(has)); // 炎が 出て いる 所は 入らない（無傷で）
   const A = (n) => cell(castleArrive(n)).map(Math.floor);
   // 2階: 南西の 足場から 風に のって 南の 小島・東の 雲の 小島（どちらも 風で 南東の 足場へ もどれる）
   {

@@ -75,11 +75,13 @@ import { paintFamilyShip } from './render/c12b-npc-art.js';
 import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js';
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
+import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
+import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
@@ -104,6 +106,9 @@ const RES_LO = 2, RES_HI = 4;
 const RES_HI_MAX_PX = 2.4e6; // これより おおきい がめんは 4ばいに しない（おそく なるので）
 // 人の 絵を res 8 で 出す とき（render/hero-cache.js）は、がめんの ほんとうの 画素に そろえる（スマホなら 6ばい）
 const RES_FINE_MAX = 8, RES_FINE_MAX_PX = 3.2e6;
+
+// 2.5D で うすく 見せる 絵（切れて いる 家族・さかさのピラミッドの ちがう 向きの 家族と 宝箱）。faint … render/field3d.js が まるごと 消さない（第158回）
+export const paleOf = (alpha) => (alpha < 1 ? { alpha, faint: true } : { alpha });
 
 const spriteCache = new Map();
 function charSprite(key, opts, dir, frame) {
@@ -301,6 +306,21 @@ const ROOF = {
   // 第4章: 砂の国（日干しれんがの 白っぽい やね・赤い かわらの やね・布の やね）
   sand: ['#d8b47a', '#a8844a', '#f0d6a2'], clay: ['#c8703a', '#9a4e22', '#e8986a'], canvas: ['#e8dcc4', '#bba98a', '#fff4e0'],
 };
+
+// 2D の 足もとの かげ: SHADE_BAR より 広い 絵（大きな 魔物・相棒・乗り物・馬車）は、横線に 見えない ように ふちの やわらかい だ円（第158回）
+//   だ円の 絵は 1まいだけ 作り、のばして つかう。ふつうの 人（はば 8）は これまでの 四角の まま
+const SHADE_BAR = 12;
+let shadeArt = null;
+function softShade() {
+  if (shadeArt) return shadeArt;
+  const c = makeCanvas(128, 64), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [at, a] of [[0, 0.26], [0.55, 0.24], [0.8, 0.12], [0.93, 0.03], [1, 0]]) g.addColorStop(at, `rgba(0,0,0,${a})`);
+  x.scale(1, 0.5);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  c.res = 99; // drawFine が いつも なめらかに のばす
+  return (shadeArt = c);
+}
 
 export class Field {
   constructor(game) {
@@ -635,7 +655,7 @@ export class Field {
         if (!this.solidAt(Math.floor(me.x) + d[0], Math.floor(me.y) + d[1])) this.startSlide(d[0], d[1]);
         me.moving = false;
       } else {
-        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this));
+        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this)) * (flying ? 1 : trapSlowRate(this));
         let moved = false;
         // 大鳥で とんでいる ときは マップの はし まで どこでも（sky.js）
         if (flying) {
@@ -689,6 +709,7 @@ export class Field {
     }
     this.reveal();
     if (this.shakeT > 0) this.shakeT -= dt;
+    updateTraps(this, dt);
   }
 
   // かどを すりぬけやすくする（client/walk.js の nudgeStep。pref … 先に ためす ずれの 向き）
@@ -1044,6 +1065,7 @@ export class Field {
     noteQs(this, msg.qs);
     noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
     noteBuddy(this, msg); // 第150回: 相棒
+    noteTraps(this, msg.tr); // 時間の わな
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set();
     for (const p of msg.players) {
@@ -1056,6 +1078,7 @@ export class Field {
       Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, dir: p.dir, moving: !!p.mv, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg, vh: p.vh || null });
       o.mt = p.mt || null; // のりもの（'dragon' … 星の竜。sky.js）
       o.bd = p.bd || 0; // 第150回: 第5部の 相棒（大きさ）
+      o.po = !!p.po; // わなの 毒
       o.fp = !!p.fp; // 第92回 A班: さかさのピラミッドで さかさ（client/c9c-view.js）
       // リーダーの とおった みちを おぼえる（ついていく ため）
       if (this.game.follow && p.sid === this.game.party?.leader) {
@@ -1107,6 +1130,7 @@ export class Field {
       this.game.net.send({ t: 'interact', kind: 'npc', id: npc.id });
       return true;
     }
+    if (holdFacing(this, fx, fy)) { this.game.net.send({ t: 'interact', kind: 'hold' }); return true; } // 石の 上で 待って いる 仲間
     if (buddyFacing(this, fx, fy)) { this.game.net.send({ t: 'interact', kind: 'buddy' }); return true; } // 第150回: 相棒と 遊ぶ
     this.game.net.send({ t: 'interact', kind: 'tile', x: tx, y: ty });
     return true;
@@ -1294,6 +1318,7 @@ export class Field {
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
       }
     }
+    drawTraps2D(this, ctx, camX, camY, x0, y0, x1, y1, (x, y) => tileCanvas(effectiveTile(m, x, y, gate), r.variant[y * m.w + x], 0, r.mask[y * m.w + x], m.theme)); // 時間の わなの 合図
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
@@ -1385,6 +1410,7 @@ export class Field {
     if (sing) objs.push({ y: sing.y, draw: () => this.drawAt(npcSprite('c9a_spica', 'down', this.walkFrame(false)), sing.x, sing.y, camX, camY) });
     // 第103回 A班: かげの 台の 上の アルゴル
     const alg = c11cAlgolOnPed(this);
+    holdObj2D(this, objs, camX, camY); // 石の 上で 待って いる 仲間
     if (alg && !this.hideGuests) objs.push({ y: alg.y, draw: () => this.drawAt(npcSprite('algol', 'down', this.walkFrame(false)), alg.x, alg.y, camX, camY) });
     // 第150回: 第5部（立って いる 物・草・首長・うしろの 人の 影）
     sceneObjs2D(this, ctx, objs, camX, camY, this.vw, this.vh);
@@ -1459,6 +1485,7 @@ export class Field {
     }
     // 雪・ふぶき・火の粉（第3章）・砂ぼこり・砂嵐（第4章。夜は かすみを くらく）。render/weather.js
     this.drawWeather(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), camX, camY, na, true);
+    drawTrapMarks(this, ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - 26 - camY, k: 1 }));
     this.renderLabels(camX, camY);
   }
 
@@ -1622,6 +1649,7 @@ export class Field {
     if (m.c11b) drawC11b3D(this, ctx, P); // 第102回 A班: おもて・うらの 色と 明かり・ホタルの 助け・しるし
     if (m.c11c) drawC11c3D(this, ctx, P); // 第103回 A班: 台の 輪・見はりの カード・アルゴルの うずまき・助けの 光
     if (m.c11dPads) drawC11d3D(this, ctx, P); // 第104回 A班: 音の 間
+    drawTrapMarks(this, ctx, (x, y) => { const p = P(x, y, 1.65); return { x: p.x, y: p.y, k: Math.max(1, Math.round(p.k / 10)) }; }); // 毒・おそい の しるし
     // 夕ぐれの 色（第5章 Step 7）・よる
     this.drawDusk(ctx);
     const na = this.nightAlpha();
@@ -1687,7 +1715,7 @@ export class Field {
     const hasF = (f) => this.hasFlag(f);
     for (const ch of m.chests) {
       if (!condOk(ch.show, hasF) || this.chestGone(ch)) continue;
-      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, alpha: c9cChestAlpha(this, ch) });
+      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, ...paleOf(c9cChestAlpha(this, ch)) });
     }
     for (const fc of this.fchests) out.push({ key: 'f:' + fc.id, canvas: chestCanvas3d(false), x: fc.x + 0.5, y: fc.y + 0.8, anchor: 1, shadowScale: 1.3 });
     // お店の かんばん（かべの まえに うかべる。なかに いる たてものの かんばんは かくす）
@@ -1742,7 +1770,7 @@ export class Field {
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir, 'p:' + o.sid, o.moving)
           : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
-      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, ...(m15 ? { lift: m15 } : {}), alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
+      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, ...(m15 ? { lift: m15 } : {}), ...paleOf(o.away ? 0.45 : c9cOtherAlpha(this, o)), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
@@ -1756,6 +1784,7 @@ export class Field {
     if (sing) out.push({ key: 'c9d:spica', canvas: npcSprite('c9a_spica', 'down', this.walkFrame(false)), x: sing.x, y: sing.y });
     // 第103回 A班: かげの 台の 上の アルゴル
     const alg = c11cAlgolOnPed(this);
+    holdEntity3D(this, out); // 石の 上で 待って いる 仲間
     if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
     (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
       const tp = this.followPos(this.me, i);
@@ -1972,9 +2001,12 @@ export class Field {
     const py = Math.round(y * TS - h + 3 - camY);
     // かげ（sw … こまかい 乗り物の、はみ出す つばさなどを のぞいた はば）
     if (shadow) {
-      const sw = c.sw || w;
-      this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      this.ctx.fillRect(Math.round(px + (w - sw) / 2) + 4, py + h - 3, sw - 8, 2);
+      const sw = (c.sw || w) - 8, sx = Math.round(px + (w - (c.sw || w)) / 2) + 4, sy = py + h - 3;
+      if (sw > SHADE_BAR) this.drawFine(softShade(), sx - sw * 0.1, sy + 1 - sw * 0.18, sw * 1.2, sw * 0.36);
+      else {
+        this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        this.ctx.fillRect(sx, sy, sw, 2);
+      }
     }
     this.drawFine(c, px, py, w, h);
   }

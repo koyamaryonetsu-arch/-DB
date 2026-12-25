@@ -7,13 +7,15 @@ import { SeaShade3D } from './c15ax-shade.js'; // 第150回: 第5部の 海の �
 import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
 import * as THREE from '../../../vendor/three.min.js';
 import { T } from '../../shared/tiles.js';
-import { effectiveTile } from '../../shared/maps/index.js';
+import { effectiveTile, isBlocked } from '../../shared/maps/index.js';
 import { pyramidLevel } from '../../shared/maps/south.js';
 import { hash2, valueNoise } from '../../shared/rng.js';
 import {
   Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
 } from './tex3d.js';
 import { tileCanvas, prepareMap } from './tiles.js';
+import { TRAPS } from '../../shared/data/traps.js';
+import { trapState, trapPose, cueCanvas, cueFrame, cueAlpha, CUE_FRAMES } from '../trap-view.js';
 import { PITCH, viewHalf } from './field-dot.js';
 import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js';
 // 第4章 Step 6: 砂クジラの ねどこの 砂の うず（ねどこ ぜんたいで 1まいの え）
@@ -622,8 +624,13 @@ export class Field3D {
       if (!TIMED_FLAGS.has(fl)) continue;
       const c = propCanvas(g.levels[0][1]);
       if (!c) continue;
-      if (!timedGeos.has(fl)) timedGeos.set(fl, newGeo());
-      this.addProp(timedGeos.get(fl), map.theme ? themedCanvas(c, map.theme, partOfProp(g.levels[0][1], map.theme)) : c, g.x + 0.5, g.y + 0.78, g.levels[0][1]);
+      if (!timedGeos.has(fl)) timedGeos.set(fl, { geo: newGeo(), cue: newGeo(), back: newGeo(), backCue: newGeo(), tr: TRAPS[g.levels[0][1]] });
+      const tg = timedGeos.get(fl), h = (FLOOR_H[g.closed] || 0) + 0.03;
+      // 手前が かべの 通路: かべに かくれた わなと 合図も すけて 見える（back）
+      for (const [pg, qg] of isBlocked(map, g.x, g.y + 1, gate) ? [[tg.geo, tg.cue], [tg.back, tg.backCue]] : [[tg.geo, tg.cue]]) {
+        this.addProp(pg, map.theme ? themedCanvas(c, map.theme, partOfProp(g.levels[0][1], map.theme)) : c, g.x + 0.5, g.y + 0.78, g.levels[0][1]);
+        quad(qg, [g.x, h, g.y], [g.x, h, g.y + 1], [g.x + 1, h, g.y + 1], [g.x + 1, h, g.y], { u0: 0, u1: 1, v0: 0, v1: 1 }, 1); // 出る 前の 合図（ゆか）
+      }
     }
     this.timedProps = [];
     // もの（たてた え）
@@ -632,10 +639,24 @@ export class Field3D {
       materials.push(pm);
       if (props.pos.length) group.add(new THREE.Mesh(toGeometry(props), pm));
       for (const [fl, tg] of timedGeos) {
-        const mesh = new THREE.Mesh(toGeometry(tg), pm);
+        const mesh = new THREE.Mesh(toGeometry(tg.geo), pm);
         mesh.visible = f.gateFlag(fl);
         group.add(mesh);
-        this.timedProps.push({ mesh, flag: fl });
+        const frames = Array.from({ length: CUE_FRAMES }, (_, i) => this.tex(cueCanvas(tg.tr?.kind || 'fire', i)));
+        const cm = new THREE.MeshBasicMaterial({ map: frames[0], transparent: true, depthWrite: false });
+        materials.push(cm);
+        const cue = new THREE.Mesh(toGeometry(tg.cue), cm);
+        cue.visible = false;
+        group.add(cue);
+        const tp = { mesh, flag: fl, cue, frames, tr: tg.tr };
+        this.timedProps.push(tp);
+        if (!tg.back.pos.length) continue;
+        const ghost = { transparent: true, depthWrite: false, depthFunc: GREATER_DEPTH, side: THREE.DoubleSide, fog: false };
+        const bm = new THREE.MeshBasicMaterial({ map: pm.map, alphaTest: 0.5, opacity: 0.6, ...ghost }), bc = new THREE.MeshBasicMaterial({ map: frames[0], ...ghost });
+        materials.push(bm, bc);
+        tp.back = new THREE.Mesh(toGeometry(tg.back), bm);
+        tp.backCue = new THREE.Mesh(toGeometry(tg.backCue), bc);
+        for (const o of [tp.back, tp.backCue]) { o.visible = false; o.renderOrder = 9; group.add(o); }
       }
     }
     this.propAtlas = null;
@@ -1025,7 +1046,19 @@ export class Field3D {
       this.build(m);
       this.snap = true;
     }
-    for (const t of this.timedProps || []) t.mesh.visible = f.gateFlag(t.flag);
+    // 時間の わな: 出る 前の 合図・出て くる 所・引っこむ 所（client/trap-view.js）
+    for (const t of this.timedProps || []) {
+      if (!t.tr || !f.game.sky) { t.mesh.visible = f.gateFlag(t.flag); continue; }
+      const st = trapState(f.game.sky.frac(), t.flag), now = performance.now(), p = trapPose(t.tr, st, now);
+      t.mesh.visible = p.show;
+      t.mesh.position.copy(UP).multiplyScalar(p.up);
+      t.mesh.position.x = p.x;
+      for (const q of t.backCue ? [t.cue, t.backCue] : [t.cue]) {
+        q.visible = st.cue > 0;
+        if (st.cue > 0) { q.material.map = t.frames[cueFrame(now)]; q.material.opacity = cueAlpha(st.cue, now); q.position.x = Math.sin(now / 18) * 0.03; }
+      }
+      if (t.back) t.back.visible = p.show && Math.abs(p.up) < 0.02;
+    }
     // カメラ
     const me = f.viewAt ? f.viewAt() : f.lookAt || f.me; // だいほんの ['look', x, y] の 間は その 場所を 見る
     const tx = Math.max(3, Math.min(m.w - 3, me.x));
@@ -1157,6 +1190,9 @@ export class Field3D {
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
+      // うすい 絵（切れて いる 家族など。field.js の paleOf・2D と おなじ こさ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 絵だけ さかいを 下げる（第158回）
+      const cutA = e.faint ? 0.5 * alpha : 0.5;
+      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; sp.renderOrder = e.faint ? 1 : 0; } // renderOrder … 足もとの 影を 絵の 上に かさねない
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);

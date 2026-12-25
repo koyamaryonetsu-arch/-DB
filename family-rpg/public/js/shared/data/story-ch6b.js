@@ -16,6 +16,8 @@ import {
 import { isNightFor, advanceClock } from '../world/clock.js';
 import { unstickAll } from '../world/hazards.js';
 import { partyOf } from '../world/party.js';
+// 待って いる ゲストは 本当に パーティーから はなれる（data/holds.js）
+import { holdBack, heldName, holdTalk, askGuestHold, guestHere } from '../world/hold.js';
 import { applyCh6Side, CH6_SIDE_STORY_SCRIPTS } from './sidequests-ch6.js';
 // 第6章 Step 5（story-ch6c.js）: c6_kanata の あとの 目標・ばあちゃん・前の 版の 目標の なおし
 import { C6C_OBJ, elderCh6c, ch6StaleObjective } from './story-ch6c.js';
@@ -268,10 +270,10 @@ async function plateCheck(run, side) {
   const at = (m, map, q) => m.map === map && Math.floor(m.x) === q.x && Math.floor(m.y) === q.y;
   const onA = people.some((m) => at(m, hmMapId(6, false), P.plate1));
   const onBody = people.some((m) => at(m, hmMapId(6, true), P.plate2));
-  const waiting = has(WAIT6);
+  const waiting = !!heldName(run, WAIT6);
   if (onA && (onBody || waiting)) {
     await run.runSteps([
-      ['sfx', 'rumble'], ['flag', OPEN6], ['unflag', WAIT6], ['sync'], ['shake'], ['flash'],
+      ['sfx', 'rumble'], ['flag', OPEN6], holdBack(), ['sync'], ['shake'], ['flash'],
       ...N('キラーン…！', '2つの時代の星の石が、同じ時に光った！', '近道のとびらが、今も、千年前も、開いた！'),
       ...(waiting && !onBody ? S('ミナモ', 'うまくいったわね！\n（ミナモは、砂時計の光にのって、すぐにもどってきた）') : []),
     ]);
@@ -282,23 +284,16 @@ async function plateCheck(run, side) {
     return;
   }
   // 千年前の 星の石を ひとりで ふんだ: ミナモに 待ってもらう
-  const minamo = (owner.char.guests || []).includes('minamo');
-  if (waiting) {
-    await run.runSteps(S('ミナモ', 'わたしは、ここで待ってるわ。\n今の時代の星の石を、ふんでね！'));
-    return;
-  }
+  const minamo = guestHere(run, WAIT6, 'minamo');
+  if (waiting) return holdTalk(run);
   if (!minamo) {
     await run.runSteps(N('足元の星の石が、ぼんやりと光った…。', '（今の時代の星の石は、だれもふんでいないようだ…）'));
     return;
   }
-  await run.runSteps([
+  await askGuestHold(run, WAIT6, 'minamo', [
     ...N('足元の星の石が、ぼんやりと光った…。', '（今の時代の星の石は、だれもふんでいないようだ…）'),
     ...S('ミナモ', 'ねえ、わたしが、この星の石の上で待っていようか？\nその間に、今の時代の星の石をふんで！'),
-    ['choice', 'ミナモに待ってもらう？', ['たのむ', 'やめる'], [
-      [['flag', WAIT6], ['sync'], ...S('ミナモ', '任せて！\n…星よ、わたしの足元を、ずっと光らせていて。'), ...N('（ミナモが、千年前の星の石の上で待っている。今の時代の星の石をふもう）')],
-      [],
-    ]],
-  ]);
+  ], 'ミナモに待ってもらう？', [...S('ミナモ', '任せて！\n…星よ、わたしの足元を、ずっと光らせていて。'), ...N('（ミナモが、千年前の星の石の上で待っている。今の時代の星の石をふもう）')]);
 }
 const plateScript = (side) => Object.assign(() => [['call', (run) => plateCheck(run, side)]], { sameMap: true });
 

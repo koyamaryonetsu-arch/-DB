@@ -48,7 +48,7 @@ import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
 // 第89回: 同じ ことわりの 文を 何回も 出さない 間
 import { JOIN_COOLDOWN_MS } from '../join-rule.js';
-import { runScript, runSteps, tickWaits, sceneWake } from './scripts.js';
+import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.js';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
 import { checkEvolve } from './scripts.js';
 import { serviceAction, menuAction } from './services.js';
@@ -70,8 +70,10 @@ import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneT
 import { isNightFor, timeFlag, fracFor } from './clock.js';
 import { rainingFor, weatherFor } from './weather.js';
 import { bowCheck } from './rainbow.js';
-import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js';
+import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap, mountKindFor } from './travel.js';
 import { walkSteps } from './perks.js';
+import { trapPoisonLeft } from '../trap-poison.js';
+import { stepTrap, trapPoisonWalk, trapSnap, trapOnPlay } from './traps.js';
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
 // 第117回 T班: 魔物の 卵（歩いて あたためる・主の 卵の 宝箱・メニュー。world/eggs.js）
 import { eggSteps, eggChestSteps, eggMenu } from './eggs.js';
@@ -84,6 +86,7 @@ import { migrateTacticsAll } from '../ai.js';
 import { repairObjective } from '../data/progress.js';
 import { rejoinYukina } from '../data/story-ch3.js';
 import { wagonLook } from './wagon.js';
+import { tidyHold, noteHoldMove, holdTalkOwner, holdTalk } from './hold.js';
 import { medalSearchSteps, medalChestSteps } from './casino.js';
 import { ensureTmClears } from '../data/casino-tier.js';
 import { stepHazard } from './hazards.js';
@@ -301,6 +304,7 @@ export class GameWorld {
     t.authed = true;
     t.away = false;
     t.awayAt = 0;
+    t.trapMap = null; // もどった 直後は わなに 当たらない（world/traps.js）
     t.posSeq++;
     // 第95回 A班: 水鏡の うら・氷の 下の 道で 回線が 切れて もどった → 階の 入口・部屋の 入口（world/c10b-steps.js）
     if (!t.busy) c10bOnPlay(this, t);
@@ -626,6 +630,7 @@ export class GameWorld {
     s.y = pos.y;
     s.dir = pos.dir || 'down';
     s.inWorld = true;
+    trapOnPlay(s);
     treasureOnPlay(this, s, c.pos); // 第142回 T: 宝の地図を ほかの 地方へ 移す（1回だけ）・洞窟の 中で 終わった 人
     // 第92回 A班: さかさのピラミッドで 場所と 向きが 食いちがったら、さいごに ふんだ 台へ（world/c9c-steps.js）
     c9cOnPlay(this, s);
@@ -650,6 +655,8 @@ export class GameWorld {
     setFlying(s, canFlyMap(pos.map) && (home ? !!home.fly : pos === c.pos && !!c.riding));
     const p = newParty(this, s.id);
     s.partyId = p.id;
+    const back = []; // 石の 上で 待って いた 仲間が もどった 知らせ（ちがう 階から・前の 版の しるし だけ）
+    tidyHold(this, p, back);
     syncParty(this, p);
     if (c.hp <= 0) c.hp = 1;
     const supportLog = c.supportLog || [];
@@ -659,6 +666,7 @@ export class GameWorld {
       party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), fly: !!s.flying,
     });
+    for (const text of back) this.send(s, { t: 'toast', text });
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
     this.broadcast({ t: 'chars', chars: this.charList() });
     this.broadcastPlayers();
@@ -764,6 +772,8 @@ export class GameWorld {
     const tx = Math.floor(x), ty = Math.floor(y);
     // こうふくのくつ: 歩いた マスを 数える（world/perks.js）
     if (tx !== oldTx || ty !== oldTy) walkSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy));
+    // 時間の わなの 毒（しばらく）と、わなの マスに 入った 時（world/traps.js）
+    if (tx !== oldTx || ty !== oldTy) { trapPoisonWalk(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy)); stepTrap(this, s); }
     // 第117回 G1班: れん金がまは なくした（前の かまの 中みは セーブを 読む 時に できあがり。world/alchemy.js）
     // 第117回: 魔物の 卵も 歩くと かえりに 近づく（どこを 歩いても）
     if (tx !== oldTx || ty !== oldTy) eggSteps(this, s, Math.abs(tx - oldTx) + Math.abs(ty - oldTy), this.weatherOn ? weatherFor(this, s, map) : null);
@@ -947,6 +957,7 @@ export class GameWorld {
     s.stairGuard = null;
     setFlying(s, !!opts.fly && canFlyMap(mapId));
     if (notify) this.send(s, { t: 'setPos', map: mapId, x, y, dir: s.dir, seq: s.posSeq, fly: !!s.flying });
+    noteHoldMove(this, s); // 石の 上で 待って いた 仲間は、リーダーが その 階を 出ると もどって くる（world/hold.js）
     this.markDirty();
   }
 
@@ -1030,6 +1041,12 @@ export class GameWorld {
       const reach = (n.wander || 0) + (n.big ? 3.5 : 2.6);
       if (Math.hypot(n.x + 0.5 - s.x, n.y + 0.5 - s.y) > reach + 1.5) return;
       runScript(this, s, n.script);
+      return;
+    }
+    // 石の 上で 待って いる 仲間（world/hold.js）
+    if (msg.kind === 'hold') {
+      const owner = holdTalkOwner(this, s);
+      if (owner) new ScriptRun(this, s, [s], [['call', holdTalk]], { owner, scriptId: 'hold_talk' }).start();
       return;
     }
     // 第150回: 第5部の 相棒（むいて 調べると 遊べる）
@@ -1367,6 +1384,7 @@ export class GameWorld {
     for (const s of this.sessions.values()) {
       if (!s.inWorld) continue;
       if (s.invuln > 0) s.invuln -= dt;
+      stepTrap(this, s); // 立って いる 間に わなが 出た・台本や 戦いの 間は 守る（world/traps.js）
       // 第44回: 戦いの けっかを 読みおわった・台本が おわった あと（ひまな とき）に、進化を まっている 仲間を たずねる（world/evolve.js）
       if (s.evoCheck && !s.busy && !s.away && !(s.reading && s.invuln > 0)) {
         const afterBattle = s.evoCheck === 'battle';
@@ -1432,11 +1450,12 @@ export class GameWorld {
           ...(c9cFlipSnap(p) ? { fp: 1 } : {}),
           // 大鳥で とんでいる / なかまの 大鳥に いっしょに のっている
           ...(p.flying ? { air: 1, ride: ridingAlong(this, p) ? 1 : 0 } : {}),
-          // 星の竜に のって とんでいる（第3章の あと。client/sky.js が 竜の え に する）
-          ...(p.flying && p.char.flags?.c3_dragon ? { mt: p.char.flags?.c5_wings ? 'star_dragon' : 'dragon' } : {}),
+          // 星の竜に のって とんでいる（第3章の あと。client/sky.js が 竜の え に する。mt が ない ときは 大鳥）
+          ...(p.flying && mountKindFor(this, p) !== 'bird' ? { mt: mountKindFor(this, p) } : {}),
           // 走って 乗り物に 乗っている（第37回。client/field.js が その 乗り物の 絵に する）
           ...(vehicleSnap(p) ? { vh: vehicleSnap(p) } : {}),
           ...(buddyAt(this, p) ? { bd: buddyAt(this, p) } : {}), // 第150回: 相棒（大きさ）
+          ...(trapPoisonLeft(p.char) ? { po: 1 } : {}), // わなの 毒（頭の 上の しるし）
         }));
         for (const p of players) {
           const fc = fieldChestSnap(p, ms);
@@ -1451,8 +1470,9 @@ export class GameWorld {
           const c11d = c11dSnap(this, p); // 第104回 A班: 音の 間（鳴らした 数・次の 台・じゅんが 光る）
           const c14 = c14cBoard(this, p); // 第147回 A役: 家族が 分かれて いる 時の、四つの 国の ようす
           const bd = buddyAt(this, p); // 第150回: 第5部の 相棒（大きさ）
+          const tr = trapSnap(this, p); // 時間の わな: おそい のこり・毒
           const qs = sceneSnap(this, p); // 第142回 Q: サブクエストの その場で 遊ぶ 場面（物・上の 帯・音）
-          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}), ...(bd ? { bd } : {}) });
+          this.send(p, { t: 'snap', map: mapId, players: ps.filter((x) => x.sid !== p.id), syms: sceneLive(this, p) ? [] : nushiSyms(this, p, qvSyms(this, p, p.night ? syms.night : syms.day)), ...(qs ? { qs } : {}), ...(fc ? { fc } : {}), ...(c9a ? { c9a } : {}), ...(c9d ? { c9d } : {}), ...(c10 ? { c10 } : {}), ...(c10b ? { c10b } : {}), ...(c10c ? { c10c } : {}), ...(c11a ? { c11a } : {}), ...(c11b ? { c11b } : {}), ...(c11c ? { c11c } : {}), ...(c11d ? { c11d } : {}), ...(c14 ? { c14 } : {}), ...(bd ? { bd } : {}), ...(tr ? { tr } : {}) });
         }
       }
     }

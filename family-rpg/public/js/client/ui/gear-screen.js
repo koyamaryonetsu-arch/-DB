@@ -7,7 +7,7 @@
 //   ・ならび … shared/gear-sort.js（入手順・強さ順・レア度順・種類順。もう一度 おすと 逆）。武器は 種類で しぼれる
 //   ・操作 … 札を 1回 おすと 着てみる・もう一度か「決定」で 決める。十字キーで となりの 札へ・L/R … ならび・L2/R2 … 強さ／効果・Y … 種類で しぼる
 //   ・host … { game, hook(fn) }（hook … まどを とじる 時に よぶ。Counter の hook）
-import { el, esc, ListMenu, toast } from './dom.js';
+import { el, esc, ListMenu, moreMark, toast } from './dom.js';
 import { gearCss } from './gear-css.js';
 import { gearStage } from './gear-stage.js';
 import { gearIcon, gearIcons } from '../render/gear-icon.js';
@@ -18,8 +18,6 @@ import { gearSortPref, setGearSortPref, gotOldPref, setGotOldPref, gotLabel, loo
 import { ITEMS, SLOT_NAMES, SLOTS, WEAPON_CAT_NAMES, baseItemId } from '../../shared/data/items.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
 import { colorMon } from '../../shared/data/variants.js';
-import { fxListOf, fxShort } from '../../shared/data/gear-fx.js';
-import { r88Short } from '../../shared/gear-r88-view.js';
 import { rarityOf, starsOf } from '../../shared/data/rare-loot.js';
 import { jobLabel } from '../../shared/job-label.js';
 import { computeStats, monsterSlots, canEquipChar } from '../../shared/stats.js';
@@ -39,11 +37,15 @@ const shortName = (id) => (ITEMS[id]?.plus || ITEMS[id]?.lb ? ITEMS[baseItemId(i
 
 // ───────────── 札 ─────────────
 // opt: { slot（部位の 名前を 上に）, n, who: { src, name }, tags: [[字, 種類]], diff: 今の 装備との 差（gearGain） }
-export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '', diff = null } = {}) {
+//   部位の 札（slot）と 比べる 札（out）は、名前を わくの 下に 出す（わくは 小さく、名前は 広く 2行まで）
+export function gearTile(id, { slot = '', out = !!slot, n = 0, who = null, tags = [], word = '', diff = null } = {}) {
+  const name = (t, long = false) => el('div', { class: `gt-nm ${long ? 'long' : ''}` }, el('span', { text: t }));
+  const pack = (gt, nm) => { if (!out) { gt.append(nm); return gt; } return el('div', { class: 'gt-out' }, gt, nm); };
   if (!ITEMS[id]) {
-    return el('div', { class: `gt ${word ? 'word' : 'none'}` },
+    const gt = el('div', { class: `gt ${word ? 'word' : 'none'}` },
       slot ? el('span', { class: 'gt-slot', text: slot }) : null,
-      el('div', { class: 'gt-pic' }, el('span', { text: word || '＋' })), word ? tagRow(tags) : el('div', { class: 'gt-nm', text: tags[0]?.[0] ? `なし（${tags[0][0]}）` : 'なし' }));
+      el('div', { class: 'gt-pic' }, el('span', { text: word || '＋' })), word ? tagRow(tags) : null);
+    return word && !out ? gt : pack(gt, name(word ? '' : tags[0]?.[0] ? `なし（${tags[0][0]}）` : 'なし'));
   }
   const nm = shortName(id);
   const pic = el('div', { class: 'gt-pic' }, gearIcon(id, 72));
@@ -52,12 +54,12 @@ export function gearTile(id, { slot = '', n = 0, who = null, tags = [], word = '
   const cnt = n > 1 || plus ? el('div', { class: 'gt-cnt' }, el('span', { class: 'gt-n', text: n > 1 ? `×${n}` : '' }), el('span', { class: 'gt-plus', text: plus })) : null;
   const t = tagRow(tags);
   if (cnt || t) pic.append(el('div', { class: 'gt-foot' }, cnt, t));
-  return el('div', { class: `gt r${rarityOf(id)}` },
+  return pack(el('div', { class: `gt r${rarityOf(id)}` },
     el('span', { class: 'gt-star', text: `★${Math.max(1, starsOf(id))}` }),
     diff ? el('span', { class: `gt-d ${diff.d > 0 ? 'up' : 'down'} ${`${diff.n}${Math.abs(diff.d)}`.length > 3 ? 'long' : ''}`, text: `${diff.n}${diff.d > 0 ? '↑' : '↓'}${Math.abs(diff.d)}` }) : null,
     who ? el('img', { class: 'gt-who', src: who.src, alt: who.name, title: who.name }) : null,
     slot ? el('span', { class: 'gt-slot', text: slot }) : null,
-    pic, el('div', { class: `gt-nm ${nm.length > 12 ? 'long' : ''}` }, el('span', { text: nm })));
+    pic), name(nm, nm.length > 12));
 }
 const tagRow = (tags) => (tags.length ? el('div', { class: 'gt-tags' }, ...tags.map(([t, k]) => el('span', { class: `gt-tag ${k || ''}`, text: t }))) : null);
 
@@ -222,7 +224,7 @@ export function pickTile(host, spec) {
       for (const b of [sortBar, catBar]) b?.querySelector('.on')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     };
     // ── 選んだ 物を 見せる ──
-    let wearT = 0;
+    let wearT = 0, seenH = 0;
     const show = (r) => {
       if (busy) return;
       // 出せる 物が 1つも ない
@@ -231,18 +233,21 @@ export function pickTile(host, spec) {
       wearT = setTimeout(() => stage.set(spec.eqOf(r.none ? null : r)), 70); // すばやく 動かして いる 間は 着がえない
       const nid = r.id === undefined ? null : r.id;
       pair.replaceChildren(
-        el('div', { class: 'c' }, el('span', { class: 'cap', text: look ? '今の見た目' : '今' }), spec.now ? gearTile(spec.now.id, spec.now) : gearTile(cur)),
+        el('div', { class: 'c' }, el('span', { class: 'cap', text: look ? '今の見た目' : '今' }), gearTile(spec.now ? spec.now.id : cur, { ...spec.now, out: true })),
         el('span', { class: 'to', text: '▶' }),
-        el('div', { class: 'c new' }, el('span', { class: 'cap', text: look ? 'これにすると' : 'これ' }), gearTile(r.word || r.same ? null : nid, { word: r.word || (r.none ? '－' : r.same ? '下から選んでね' : ''), n: 0 })));
+        el('div', { class: 'c new' }, el('span', { class: 'cap', text: look ? 'これにすると' : 'これ' }), gearTile(r.word || r.same ? null : nid, { word: r.word || (r.none ? '－' : r.same ? '下から選んでね' : ''), out: true })));
       const top = info.scrollTop;
       const note = r.note ? `<div class="gw">${esc(r.note)}</div>` : '';
       if (spec.infoOf) info.innerHTML = note + spec.infoOf(r);
-      else if (view === 1) info.innerHTML = note + (ITEMS[nid] ? gearDetailHtml(nid, { char: c, who: c, mons: spec.mons || null }) : '<div class="muted">効果はない</div>');
-      else info.innerHTML = note + equipCompareHtml(c, slot, cur, nid === cur && !r.word ? undefined : nid);
+      else if (view === 1) info.innerHTML = note + (ITEMS[nid] ? gearDetailHtml(nid, { char: c, who: c, mons: spec.mons || null, fxFirst: true }) : '<div class="muted">効果はない</div>');
+      else info.innerHTML = note + equipCompareHtml(c, slot, cur, nid === cur && !r.word ? undefined : nid, 'line');
       info.scrollTop = top;
+      moreMark(info);
       const folded = s.root.classList.contains('fold');
       s.root.classList.toggle('fold', !!r.same && !spec.infoOf);
-      if (folded && !r.same) m.scrollToSel(); // 表が 開いて かくれた 札
+      // 表が 開いた・文が 長くて 高く なった: 下に かくれた 札を 見える 所へ
+      if ((folded && !r.same) || m.root.clientHeight < seenH) m.scrollToSel();
+      seenH = m.root.clientHeight;
       ok.disabled = !!r.same;
       ok.textContent = r.none ? '決定' : r.same ? '今の装備' : look ? '決定' : r.other ? '借りる・入れ替える' : '決定';
     };
@@ -388,22 +393,22 @@ function gearMain(menu, host, who0, at, old) {
       spread(items.filter((x) => x.cls === 'gs-btn'), btns.length);
       spread(items.filter((x) => x.cls?.startsWith('gs-face')), Math.max(ps.length, land ? 5 : 7));
       const st = computeStats(c);
-      const stats = el('div', { class: 'gs-stats' }, ...STAT_ROWS.map(([k, n]) => el('span', {}, el('span', { class: 'k', text: n }), String(st[k]))));
+      const stats = el('div', { class: 'gs-stats' }, ...STAT_ROWS.map(([k, n]) => el('span', { class: 'st' }, el('span', { class: 'k', text: n }), el('b', { text: String(st[k]) }))));
       const note = el('div', { class: 'gs-note', 'data-preview': '' });
       const mons = menu.myMates().filter((x) => x.species).map((x) => ({ name: x.name, species: x.species }));
       const show = (it) => {
         const [a, b] = String(it?.value || '').split(':');
         if (a === 'slot') {
           const id = c.equip?.[b];
-          const fx = id ? [fxShort(fxListOf(c, id)), r88Short(id)].filter(Boolean).join('・') : '';
-          const body = id ? gearDetailHtml(id, { char: c, who: c, mons }) : '';
-          note.innerHTML = id ? `<span class="n">${esc(SLOT_NAMES[b])}：${esc(nameOf(id))}</span>${fx ? `　<span class="f">わく・力：${esc(fx)}</span>` : ''}${body}` : `<span class="n">${esc(SLOT_NAMES[b])}：なし</span>\n押すと、装備できる物を絵で選べる。`;
+          // 強さ → 効果（わく・作品の力も）→ だれが 使えるか → くわしい 文
+          note.innerHTML = id ? `<span class="n">${esc(SLOT_NAMES[b])}：${esc(nameOf(id))}</span>${gearDetailHtml(id, { char: c, who: c, mons, fxFirst: true })}` : `<span class="n">${esc(SLOT_NAMES[b])}：なし</span>\n押すと、装備できる物を絵で選べる。`;
         } else if (a === 'best') note.textContent = '袋の中から、攻撃力・守備力が一番上がる武器・よろい・たて・かぶとを選ぶ（アクセサリーはそのまま）\n何が何に変わるかを見てから、決められる';
         else if (a === 'look') note.textContent = '強さはそのままで、見た目だけをほかの装備に変える。持っている物の中から、部位ごとに選べる';
         else if (a === 'shape') note.textContent = '武器の形を変える。その職業が持てる形だけ選べる（鍛えた回数・わくの効果はそのまま）';
         else if (a === 'who') note.textContent = `${ps.find((p) => p.key === b)?.name || ''}の装備を見る。${c.species ? '' : '\n（L・Rでも変えられる）'}`;
         if (c.species && a === 'slot') note.append(el('div', { class: 'muted', text: `装備できる物：${gearText(c.species)}` }));
         note.scrollTop = 0;
+        moreMark(note);
       };
       const start = Math.max(1, items.findIndex((x) => x.value === startAt));
       const next = (d) => {
@@ -529,7 +534,7 @@ function lookMain(host, c, at, old) {
     for (const sl of SLOT_ORDER.filter((x) => LOOK_SLOTS.includes(x))) {
       const v = lookVal(c, sl);
       const real = c.equip?.[sl] || null;
-      items.push({ value: sl, cls: `gs-slot s-${sl}`, title: SLOT_NAMES[sl], node: () => (v === LOOK_NONE ? gearTile(null, { slot: SLOT_NAMES[sl], word: '装備なし' }) : gearTile(v === 'same' ? real : v, { slot: SLOT_NAMES[sl], tags: v === 'same' ? [['今の装備と同じ', '']] : [] })) });
+      items.push({ value: sl, cls: `gs-slot s-${sl}`, title: SLOT_NAMES[sl], node: () => (v === LOOK_NONE ? gearTile(null, { slot: SLOT_NAMES[sl], word: '装備なし' }) : gearTile(v === 'same' ? real : v, { slot: SLOT_NAMES[sl], tags: v === 'same' ? [['今と同じ', '']] : [] })) });
     }
     items.push({ value: 'reset', label: '全部今の装備と同じにする', cls: 'gs-btn', disabled: !c.lookEquip });
     const note = el('div', { class: 'gs-note', 'data-preview': '' });

@@ -41,7 +41,7 @@ export function marksFor(game) {
   const c = lead && game.worldFlagSet ? { ...game.me, flags: Object.fromEntries([...game.worldFlagSet].map((k) => [k, true])) } : game.me;
   const has = (k) => f.hasFlag(k);
   const subs = lead ? jqSubQuests({}, (k) => !!c.flags[k]) : subQuests(c);
-  const base = questMarks(c, f.mapId, objectiveOf(game), subs);
+  const base = questMarks(c, f.mapId, objectiveOf(game), subs, f.me);
   const env = { has, meet: meetEnv(game, c, has), inside: (q) => insideMeet(q, f.mapId, f.me.x, f.me.y) };
   const pin = askPin();
   const offers = difficultyOf(game.me).subMarks || pin ? offerMarks(questOffers(c, env), f.mapId, has, pin) : [];

@@ -4,6 +4,7 @@
 // 行き先の 書き方: { npc: 'NPCのID' }（その 人の いる 場所）か { map, x, y }
 //   need: 'フラグ' か ['フラグ', …] … その フラグが（ぜんぶ）たってから 出す（第145回）・away: { from, until: [フラグ] } … from が たってから until が ぜんぶ たつまで 出さない（ほかの 人に 会って きて ほしい 間）
 //   unless: 'フラグ' … その フラグが もう ある 人には 出さない（もう 話を 聞いた 人など。ぜんぶ 消えたら そのまま 出す）
+//   side: [x0, x1] … 自分が 地図の その はば（x）に いる 時だけ 出す（1まいの 地図が 2つに 分かれて いる 所。滝の 外と うら）。いる 所が 分からない 時（pos なし）は どちらも
 // 新しい 目標を 作ったら、ここにも 行き先を 足す
 import { MAPS, condOk } from '../maps/index.js';
 import { T } from '../tiles.js';
@@ -128,9 +129,9 @@ function npcPos(id) {
 }
 
 // unless の ついた 行き先を、もう すんだ ぶんだけ はぶく
-export function liveTargets(c, specs) {
+export function liveTargets(c, specs, pos = null) {
   const has = (f) => !!c?.flags?.[f];
-  const base = specs.filter((s) => !s.need || [].concat(s.need).every(has));
+  const base = specs.filter((s) => (!s.need || [].concat(s.need).every(has)) && !(pos && s.side && (pos.x < s.side[0] || pos.x >= s.side[1] + 1)));
   const left = base.filter((s) => !(s.unless && has(s.unless)) && !(s.away && has(s.away.from) && !s.away.until.every(has)));
   return left.length ? left : base;
 }
@@ -321,10 +322,10 @@ export function objectiveLines(objective) {
 // このマップに 出す しるし（色と 形は client/render/map-marks.js。第142回 M で 4色に した）
 //   kind … 'main'（次の 行き先。赤）/ 'sub'（受けて いる たのまれごと。青）/ 'subReady'（報告できる。青に ✓）/ 'ask'（これから 受けられる。黄色の「！」）
 //   via … 別の マップに ある ときの 出口（とちゅうの 道しるべ）/ npc … この 地図に いる その 人（頭の 上の しるし）/ n … 同じ 所に いくつ
-//   subs … 受けて いる たのまれごとの 一らん（ふつうは その 人の もの。家族を 手伝って いる 時は リーダーの もの）
+//   subs … 受けて いる たのまれごとの 一らん（ふつうは その 人の もの。家族を 手伝って いる 時は リーダーの もの）/ pos … 自分の いる 所（side の ある 行き先だけが 見る）
 // 道を さがす 時の フラグ（'@' で 始まる もの … 夜・水の 高さ など その 場で かわる もの … は「いつか 通れる」と みる）
 const routeHas = (c) => (f) => (typeof f === 'string' && f[0] === '@') || !!c?.flags?.[f];
-export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(c || {})) {
+export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(c || {}), pos = null) {
   const out = [];
   const has = routeHas(c);
   const add = (specs, kind, label) => {
@@ -344,7 +345,7 @@ export function questMarks(c, mapId, objective = c?.objective, subs = subQuests(
       return;
     }
   };
-  for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs), 'main', label);
+  for (const { specs, label } of objectiveLines(objective)) if (specs) add(liveTargets(c, specs, pos), 'main', label);
   for (const q of subs) {
     // 第142回 M: 1つの たのまれごとに しるしは 1つ（さがす 物・手配の 魔物の さいごに 見た 所 → なければ 報告する 人）。前は さがす 物と たのんだ 人の 両方
     const find = !q.ready && [q.find && { npc: q.find }, q.at].filter((x) => x && resolve(x));
