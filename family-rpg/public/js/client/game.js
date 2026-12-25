@@ -243,6 +243,7 @@ export class Game {
     // 第95回 A班: 水・もの音の 表示（戦いの 間は かくす ので フィールドの 外でも よぶ）
     this.c10bHud.update();
     this.c10cHud.update();
+    if (!inField && this.side.el) this.side.close(); // 同じ キャラを 別の 機械で 始めた 時など（キャラ選びの 画面に 重ねない）
     if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;

@@ -85,7 +85,7 @@ export class SideGame {
   // ───── そうさ（左右・ジャンプ B・攻撃 A だけ）─────
   key(a) {
     if (this.game.input.stack.length) return false; // まどが 出て いる
-    if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu') this.ask.hidden = !this.ask.hidden;
+    if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.ask.hidden = !this.ask.hidden;
     return true;
   }
   pad(i) { const g = navigator.getGamepads ? [...navigator.getGamepads()].find((p) => p?.connected) : null; return !!g?.buttons[i]?.pressed; }
@@ -138,6 +138,7 @@ export class SideGame {
   }
   begin(m, now) {
     const L = levelOf(m.star), old = this.st, b = newBody(m.at[0], m.at[1]);
+    if (old && old.L !== L) this.chunks = new Map(); // ちがう ★の 道の 絵が のこらない ように
     const s = this.st = {
       L, star: m.star, me: m.me, off: old?.off ?? m.n - now, want: old?.want ?? m.n - now, rtts: old?.rtts || [], pings: 0, pingAt: 0, rtt: 0, sentAt: 0, evs: [], b, act: 0, safe: { x: b.x, y: b.y }, hp: HEARTS, inv: now + 1500, down: 0, hold: 0,
       ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, hurtT: 0, land: 0, dist: 0,
@@ -551,7 +552,7 @@ export class SideGame {
   }
   // 上に 出す 物（ハート・ボスの 体力・知らせ）
   over(x, now, dt) {
-    const s = this.st, r = this.r, W = this.W, H = this.H; x.setTransform(r, 0, 0, r, 0, 0);
+    const s = this.st, big = this.H > this.W ? 1 : cl(this.H / 540, 1, 1.7), r = this.r * big, W = this.W / big, H = this.H / big; x.setTransform(r, 0, 0, r, 0, 0); // PC の 大きな 画面では 字も 大きく
     const top = (this.safeT ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t')) || 0) + 10;
     let Y = top + 12; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, PCOL[o.i % 5], 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; for (let i = 0; i < HEARTS; i++) heart(x, w + i * z * 2.5 + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); Y += me ? 25 : 19; }
     let by = Math.max(H * 0.2, Y + 40); // 知らせの 帯は、ハートと ボスの 体力の 下

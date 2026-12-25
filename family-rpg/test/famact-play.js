@@ -1,6 +1,7 @@
 // 横から見る 冒険（家族ダンジョンの 2つ目）を、本物の サーバーの 世界と 本物の 画面の 計算（client/famact.js。絵だけ なし）で 通す 道具
 //   通信の おくれ（片道 up・down ミリ秒 ＋ ゆれ jit）を まねる。人の 動きの まねは think（skill 0 … へた・1 … じょうず）
 import { crew, tick as worldTick } from './famdun-play.js';
+import { Bot } from './helpers.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { SideGame } from '../public/js/client/famact.js';
 import { SIDE_H } from '../public/js/shared/data/famact.js';
@@ -108,7 +109,7 @@ export async function playSide(opt = {}) {
     const { world, bots } = await crew(seed, n), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), 'side', star);
     const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng }));
     ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
-    const play = { world, bots, ps, run, marks: [] }; let ph = '', end = 0;
+    const play = { world, bots, ps, run, rng, marks: [] }; let ph = '', end = 0;
     for (let k = 0; k < maxMin * 3600; k++) {
       T += 1000 / 60;
       if (k % 3 === 0) await worldTick(world, bots);
@@ -119,4 +120,13 @@ export async function playSide(opt = {}) {
     }
     return { ...play, ok: !!run.hall, sec: Math.round((world.now() - t0) / 1000), st: run.st };
   } finally { Object.defineProperty(globalThis, 'performance', { value: perf, configurable: true, writable: true }); globalThis.document = doc; }
+}
+// 本当に 回線を 切る → もう一度 入る（新しい つなぎ・新しい 画面）
+export function cutLine(play, i) { const q = play.ps[i]; q.off = true; q.g.st = q.g.el = null; q.bot.gone = true; play.world.disconnect(q.bot.s, q.bot.s.conn); }
+export async function comeBack(play, i, opt) {
+  const old = play.ps[i].bot, b = new Bot(play.world, old.name);
+  await b.login(); b.send({ t: 'play', id: old.s.charId || old.char.id }); await b.settle();
+  b.s.repelUntil = 1e15; play.bots[i] = b;
+  const q = play.ps[i] = new SideBot(play.world, b, { rng: play.rng, ...opt }); q.g.game.field.mapId = b.s.map;
+  return b;
 }
