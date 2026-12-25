@@ -262,7 +262,12 @@ test('馬車と糸: 大迷宮は kind が dungeon のまま map.wagon で馬車�
   let res = null;
   useEscapeItem(world, bot.s, ESCAPE_ITEM, (ok, text) => { res = { ok, text }; });
   assert.ok(res?.ok, res?.text);
-  assert.equal(bot.s.map, 'sand_sea', '砂の海の 小島の 門の 前へ');
+  assert.equal(bot.s.map, 'lab_city', '大迷宮の 入口の 外（砂の古代都市）へ');
+  // 古代都市（空の 見える 所）で もう1度 使うと、砂の海の 小島の 門の 前へ
+  c.items.push({ id: ESCAPE_ITEM, n: 1 });
+  useEscapeItem(world, bot.s, ESCAPE_ITEM, (ok, text) => { res = { ok, text }; });
+  assert.ok(res?.ok, res?.text);
+  assert.equal(bot.s.map, 'sand_sea');
   assert.ok(Math.hypot(bot.s.x - ISLE.gate.x, bot.s.y - ISLE.gate.y) < 3);
 });
 
@@ -315,10 +320,9 @@ test('近道: 地下3・6・9階の転送の門をふむと光り、古代都市
   assert.ok(bot.msgs.slice(from).some((m) => m.t === 'script' && JSON.stringify(m.steps).includes('地下3階')));
   assert.equal(bot.map, 'lab_b3');
   assert.ok(!isBlocked(MAPS.lab_b3, Math.floor(bot.x), Math.floor(bot.y), () => true), '門の となりに 着く');
-  // みちびきの糸は 使える（砂の海の 小島へ）
+  // みちびきの糸は 使える（砂の古代都市へ）
   const ex = dungeonExit(bot.world, bot.s);
-  assert.equal(ex.map, 'sand_sea');
-  assert.ok(Math.hypot(ex.x - ISLE.gate.x, ex.y - ISLE.gate.y) < 3);
+  assert.equal(ex.map, 'lab_city');
   assert.ok(!MAPS.lab_b5.noEscape, '糸・帰る 呪文が 使える');
 });
 

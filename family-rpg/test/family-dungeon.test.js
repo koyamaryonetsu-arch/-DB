@@ -148,16 +148,18 @@ test('見た目装備 6つ: 大きい ごほうび（1日 1回）の 時だけ�
   assert.ok(FD_LOOKS.every((id) => JSON.stringify(s.char).includes(id)));
 });
 
-test('鐘で 呼ばれた 時: 行けない 所（千年前・ピラミッド・話の とちゅう・別の 冒険）では 動かず、何も へらない。よそから 来た 人は 元の 場所へ もどれる', async () => {
+test('鐘で 呼ばれた 時: 行けない 所（千年前・ひみつのダンジョン・話の とちゅう・別の 冒険）では 動かず、何も へらない。よそから 来た 人は 元の 場所へ もどれる', async () => {
   const { world, bots } = await crew(12, 2), [A, B] = bots, home = [B.s.map, B.s.x, B.s.y, 'down', true], C = await extra(world, 2); bots.push(C);
   const R = LOBBY_ROOM, texts = [], send = world.send; world.send = function (s, m) { if (m?.t === 'toast' && s === B.s) texts.push(m.text); return send.call(this, s, m); };
   const ring = async () => { world.placeSession(A.s, FD_LOBBY, R.x + 3.5, R.y + 7.5, 'up', true); A.send({ t: 'interact', kind: 'tile', x: R.x + 3, y: R.y + 6 }); assert.ok(A.s.busy); for (let i = 0; i < 80 && A.s.busy; i++) await tick(world, bots); };
   const go = async (b) => { b.send({ t: 'party', action: 'accept' }); await tick(world, bots, 2); };
-  const past = Object.values(MAPS).find((m) => m.past && m.kind !== 'dungeon').id, pyr = Object.values(MAPS).find((m) => m.pyramid).id;
-  for (const map of [past, pyr]) {
+  const past = Object.values(MAPS).find((m) => m.past && m.kind !== 'dungeon').id, sd = Object.values(MAPS).find((m) => m.noEscape && m.sd?.floor)?.id, pyr = Object.values(MAPS).find((m) => m.pyramid).id;
+  for (const map of [past, sd].filter(Boolean)) {
     world.placeSession(B.s, map, 20.5, 20.5, 'down', true); await ring(); assert.ok(B.s.fdCall, map);
     texts.length = 0; await go(B); assert.equal(B.s.map, map); assert.ok(texts.some((t) => t.includes('外へ出てから')));
   }
+  // ピラミッドは 糸で 出られる 所なので、行ける（data/warp-kinds.js と 同じ 考え方）
+  world.placeSession(B.s, pyr, 20.5, 20.5, 'down', true); await ring(); await go(B); assert.equal(B.s.map, FD_LOBBY);
   // 話・戦いの とちゅう
   world.placeSession(B.s, ...home); await ring(); B.s.busy = 'script'; B.send({ t: 'party', action: 'accept' }); assert.equal(B.s.map, home[0]); B.s.busy = null; assert.ok(!B.s.fdCall);
   // ふつうの 所からは 行ける

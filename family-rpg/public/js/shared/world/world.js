@@ -17,6 +17,7 @@ import { PLACES } from '../maps/overworld.js';
 import { startNews } from '../data/news.js';
 import { noteWake, wakeSpot } from './wake.js';
 import { pastPlaceAt } from '../data/past-places.js';
+import { VILLAGES } from '../data/rura-places.js';
 import { T, TILE_INFO } from '../tiles.js';
 import { ITEMS } from '../data/items.js';
 import { JOBS } from '../data/jobs.js';
@@ -887,6 +888,13 @@ export class GameWorld {
         found = true;
         noteWake(s.char, id);
       }
+    }
+    // 小さな 村（ルーラの 行き先に 出る だけ。data/rura-places.js の VILLAGES）
+    const vil = VILLAGES[s.map];
+    if (vil && !vil.need && !s.char.visited?.[s.map]) {
+      s.char.visited = s.char.visited || {};
+      s.char.visited[s.map] = true;
+      found = true;
     }
     // リーダーが 新しい 場所に 来たら、なかまの 行き先（帰り道の羽・ルーラ）も ふえる
     const party = found && partyOf(this, s);

@@ -1,7 +1,7 @@
 // メニューの「お知らせ」（第35回。shared/data/news.js）
 //   一覧（日付・題。まだ 読んでいない 物に ●）と、下に えらんだ 物の 中み。
 //   開いた ときに 出ている 物は ぜんぶ 読んだ ことに する（1つずつ 開かなくて よい。● は この 画面の 間は 出した まま）
-import { el } from './dom.js';
+import { el, moreMark } from './dom.js';
 import { NEWS, newsReadOf, newsDate } from '../../shared/data/news.js';
 import './r35-css.js';
 
@@ -26,6 +26,9 @@ export function newsView(menu, active) {
     const n = NEWS.find((x) => x.id === it?.value);
     detail.innerHTML = '';
     if (n) detail.append(el('div', { class: 'nb-date', text: `${newsDate(n)}　${n.title}` }), el('div', { text: n.text }));
+    // 長い 文は らんの 中で 送る（つづきが ある 時は 下に ▼）
+    detail.scrollTop = 0;
+    moreMark(detail);
     // 文の 長さで 一覧の 高さが かわる: えらんだ 行が かくれないように
     m?.scrollToSel();
   };

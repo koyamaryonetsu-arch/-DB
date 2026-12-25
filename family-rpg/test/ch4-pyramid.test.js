@@ -1,6 +1,7 @@
 // 第4章「砂の海にしずむ星」Step 4: 王家のピラミッドと ミイラの王アンク
 // 日時計の とびら（昼の 11時〜13時）→ 1階の 歌の ボタン（まちがえると 地下へ）→ 2階（呪文が ふうじられる）→
 // 3階（流れる 砂と ありじごく）→ 4階（王のへや・かくしべやの のろいの宝）→ ミイラの王アンク → 月の鏡
+import { warpDest } from '../public/js/shared/world/services.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -91,11 +92,11 @@ async function tryDoor(bot) {
 }
 
 // ───────────── マップ・タイル ─────────────
-test('王家のピラミッド: マップが 全部 あり、ピラミッドの 中は 糸・羽が 使えない（2階は 呪文も）', () => {
+test('王家のピラミッド: マップが 全部 あり、2階だけ 呪文が ふうじられる', () => {
   for (const id of PYRAMID_MAPS) {
     assert.ok(CH4_MAPS.includes(id), id);
     const m = MAPS[id];
-    assert.ok(m && m.kind === 'dungeon' && m.pyramid && m.noEscape, id);
+    assert.ok(m && m.kind === 'dungeon' && m.pyramid && !m.noEscape, id);
     assert.equal(m.theme, 'pyramid', `${id}: 金色の 石`);
     assert.equal(m.bgm, 'pyramid');
     for (const z of Object.keys(m.spawnCounts)) {
@@ -426,34 +427,33 @@ test('3階の 迷路: 流れに のって 4階への 階段まで 行ける。�
 });
 
 // ───────────── 糸・羽・ルーラ ─────────────
-test('ピラミッドの 中: 導きの糸・帰り道の羽・ルーラは 使えない（道具も MPも へらない）。外に 出れば 使える', async () => {
+test('ピラミッドの 中: 導きの糸は 入口の とびらの 外へ・帰り道の羽は 町へ。ルーラは 天井に ぶつかる（MPは へらない）', async () => {
   const { bot, c } = await setup(4107, 'c4_pyramid', hour(12), 'mage');
   c.level = 34;
-  addItem(c, ESCAPE_ITEM, 1);
-  addItem(c, 'return_wing', 1);
-  c.visited = { ...(c.visited || {}), hoshifuru: true };
+  c.visited = { ...(c.visited || {}), duna: true };
   for (const id of PYRAMID_MAPS) {
-    await place(bot, id, ...firstFloor(MAPS[id]));
-    bot.send({ t: 'menu', action: 'useItem', id: ESCAPE_ITEM });
-    await bot.settle();
-    assert.equal(bot.map, id, `${id}: 糸で 外へ 出ない`);
-    assert.equal(itemCount(c, ESCAPE_ITEM), 1);
-    assert.ok(lastMenu(bot).text.includes('不思議な力にはばまれて'), lastMenu(bot).text);
-    bot.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: 'hoshifuru' });
-    await bot.settle();
-    assert.equal(bot.map, id, `${id}: 羽で とばない`);
-    assert.equal(itemCount(c, 'return_wing'), 1);
-    assert.ok(lastMenu(bot).text.includes('不思議な力にはばまれて'));
+    for (const [item, map] of [[ESCAPE_ITEM, 'south'], ['return_wing', warpDest('duna').map]]) {
+      const n0 = itemCount(c, item);
+      addItem(c, item, 1);
+      await place(bot, id, ...firstFloor(MAPS[id]));
+      bot.send({ t: 'menu', action: 'useItem', id: item, place: 'duna' });
+      await bot.settle();
+      assert.equal(bot.map, map, `${id}: ${item} ${lastMenu(bot).text}`);
+      assert.equal(itemCount(c, item), n0, `${id}: ${item} が 1つ へる`);
+      if (item === ESCAPE_ITEM) assert.ok(Math.abs(bot.s.x - (PYRAMID.x + PYRAMID.w / 2)) < 3 && bot.s.y > PYRAMID.y + PYRAMID.h - 1, `${id}: とびらの 外 ${bot.s.x},${bot.s.y}`);
+    }
   }
+  await place(bot, 'pyramid4', ...firstFloor(MAPS.pyramid4));
   // ルーラ（洞窟と おなじく 天井に ぶつかる）
   const rura = Object.keys(ABILITIES).find((id) => ABILITIES[id].effect?.type === 'warp' && ABILITIES[id].field);
   c.abilities = [...new Set([...(c.abilities || []), rura])];
   const mp0 = c.mp;
-  bot.send({ t: 'menu', action: 'cast', id: rura, place: 'hoshifuru', who: 'self' });
+  bot.send({ t: 'menu', action: 'cast', id: rura, place: 'duna', who: 'self' });
   await bot.settle();
   assert.equal(bot.map, 'pyramid4');
   assert.equal(c.mp, mp0);
-  // ふつうの 洞窟（北の古井戸）では 糸が 使える
+  // ふつうの 洞窟（北の古井戸）でも 糸が 使える
+  addItem(c, ESCAPE_ITEM, 1);
   await place(bot, 'north_well', ...firstFloor(MAPS.north_well));
   bot.send({ t: 'menu', action: 'useItem', id: ESCAPE_ITEM });
   await bot.settle();

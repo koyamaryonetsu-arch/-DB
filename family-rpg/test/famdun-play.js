@@ -10,6 +10,7 @@ import { MAPS } from '../public/js/shared/maps/index.js';
 import { FD_ROOM } from '../public/js/shared/maps/family-dungeon.js';
 import { isFdMap } from '../public/js/shared/data/family-dungeon.js';
 
+export const FD_MAPS_ALL = Object.keys(MAPS).filter(isFdMap);
 export const NAMES = ['ソラ', 'ママ', 'パパ', 'ハナ', 'リク'], JOBS = ['warrior', 'priest', 'mage', 'monk', 'performer'], SUPER = ['hero', 'high_priest', 'daikenja', 'god_hand', 'guardian'];
 // i 番目の 人を その Lv の ふつうの 装備・職業に
 export function dress(c, i, lv) { const K = kitChar(jobChar, lv > 60 ? SUPER[i] : JOBS[i], lv, 'shop'); for (const k of ['level', 'exp', 'job', 'jobs', 'equip', 'seeds', 'skills', 'sp']) if (K[k] !== undefined) c[k] = K[k]; fullHeal(c); }

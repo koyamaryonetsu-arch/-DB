@@ -11,6 +11,9 @@ import { fixedWorld } from './c9a-play.js';
 import { joinParty } from './qb-helpers.js';
 import { Bot } from './helpers.js';
 import { compareChar } from '../tools/save-compat.mjs';
+import { addItem, itemCount } from '../public/js/shared/stats.js';
+import { warpKind, ruraMapOk, escapeMapOk } from '../public/js/shared/data/warp-kinds.js';
+import { FD_MAPS_ALL } from './famdun-play.js';
 import { crew, dress, playRun, tick } from './famdun-play.js';
 
 const backAt = FAMILY_DUNGEON_OPEN ? FD_IN : FD_OUT; // 旗が 閉じて いる 間は 門の 前
@@ -70,4 +73,27 @@ test('力が 足りない 家族でも 止まらない: 負けても 逃げて�
   assert.ok(r.ok, JSON.stringify(r.log)); assert.ok(fled && r.log.some((l) => l[0] === 'again'));
   assert.ok(Math.abs(seen[1][2] - fled) < 0.03, '続きの 体力');
   for (let i = 1; i < seen.length; i++) { assert.equal(seen[i][1], seen[0][1], '主の 強さは 同じ'); assert.ok(seen[i][2] <= seen[i - 1][2] + 1e-9); }
+});
+
+test('リレミト・糸・ルーラ・羽: 広間は たてものと 同じ（ルーラ ○）。部屋では ルーラと 羽は 使えず、糸と リレミトは 使った 人だけ 広間へ。残った 家族は 続けられて、また 入れる', async () => {
+  for (const id of FD_MAPS_ALL) assert.deepEqual([warpKind(MAPS[id]), ruraMapOk(MAPS[id]), escapeMapOk(MAPS[id]), !!MAPS[id].noEscape], id === FD_LOBBY ? ['house', true, false, false] : ['dungeon', false, true, true], id);
+  const { world, bots } = await crew(77, 3), [A, B, C] = bots;
+  dress(B.s.char, 2, 150); B.s.follow = C.s.follow = true; // ついていく 人も つれて いかない
+  for (const b of bots) { b.s.char.visited = { town: true }; addItem(b.s.char, 'guide_thread', 1); addItem(b.s.char, 'return_wing', 1); b.s.char.mp = 999; }
+  const use = (b, m) => { b.msgs.length = 0; b.send({ t: 'menu', ref: 'self', ...m }); return b.msgs.filter((x) => x.t === 'menuRes').pop(); };
+  const wing = { action: 'useItem', id: 'return_wing', place: 'town' }, thread = { action: 'useItem', id: 'guide_thread' }, rura = { action: 'cast', id: 'rura', place: 'town' }, exit = { action: 'cast', id: 'riremito' };
+  const run = startFdRun(world, bots.map((b) => b.s)); await tick(world, bots, 3);
+  const at = A.s.map, n = itemCount(A.s.char, 'return_wing');
+  for (const m of [wing, rura]) { const r = use(A, m); assert.ok(!r?.ok, JSON.stringify(r)); assert.equal(A.s.map, at); }
+  assert.equal(itemCount(A.s.char, 'return_wing'), n, '羽は へらない');
+  // リーダーが 糸 → 1人だけ 広間へ
+  const t = itemCount(A.s.char, 'guide_thread'), r = use(A, thread);
+  assert.ok(r.ok && r.text.includes('広間へもどってきた')); assert.deepEqual([A.s.map, B.s.map, C.s.map, itemCount(A.s.char, 'guide_thread')], [FD_LOBBY, at, at, t - 1]);
+  await tick(world, bots, 40); assert.equal(fdInside(world, run).length, 2, '残りの 人は 続く');
+  joinFdRun(world, run, A.s); assert.equal(fdInside(world, run).length, 3);
+  // リレミトを 覚えて いる 人
+  const { learnedAbilities } = await import('../public/js/shared/stats.js'), m = bots.find((b) => learnedAbilities(b.s.char).includes('riremito'));
+  assert.ok(m, 'リレミトの 人'); assert.ok(use(m, exit).ok); assert.equal(m.s.map, FD_LOBBY); assert.equal(fdInside(world, run).length, 2);
+  // 広間: リレミト・糸は ×、羽は ○
+  assert.ok(!use(m, thread).ok && m.s.map === FD_LOBBY); assert.ok(use(m, wing).ok); assert.equal(m.s.map, 'overworld');
 });

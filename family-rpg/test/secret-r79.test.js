@@ -597,7 +597,7 @@ test('メニューの 糸: もどれた 時は メニューを 閉じる（リ�
   assert.match(block, /const r = await this\.menuCall\(\{ t: 'menu', action: 'useItem', id: entry\.value \}\);/);
   assert.match(block, /if \(r\?\.ok\) return this\.close\(\);/);
   assert.ok(!block.includes('!m.noEscape'),'秘密のダンジョン（noEscape）でも サーバーの 返事で 決める');
-  // サーバーの 返事: ひみつのダンジョン・ふつうの 洞窟は ok（とじる）、ピラミッド・フィールドは だめ（開いた まま。糸も へらない）
+  // サーバーの 返事: ひみつのダンジョン・ふつうの 洞窟は ok（とじる）、たてもの・フィールドは だめ（開いた まま。糸も へらない）
   const { world, bot, c } = await hero(87);
   addItem(c, ESCAPE_ITEM, 5);
   const use = () => menu(bot, { action: 'useItem', id: ESCAPE_ITEM });
@@ -609,7 +609,7 @@ test('メニューの 糸: もどれた 時は メニューを 閉じる（リ�
   r = use();
   assert.equal(r.ok, true, '普通の 洞窟');
   assert.notEqual(bot.s.map, 'cave_b1');
-  for (const id of ['pyramid1', 'overworld']) {
+  for (const id of ['casino', 'overworld']) {
     world.placeSession(bot.s, id, 5.5, 5.5, 'down', true);
     const n = itemCount(c, ESCAPE_ITEM);
     r = use();

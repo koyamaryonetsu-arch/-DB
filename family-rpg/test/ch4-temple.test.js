@@ -16,7 +16,7 @@ import { CH4_MAPS, DUNA_LOOKOUTS, CANAL_DOOR, CANAL_LEVERS, PYR_BUTTONS, SONG_FL
 import { DUNA_POS, DUNA_VALLEY_EXIT, CASTLE_PLATES, CASTLE_POS, SANDSEA_POS, WHALE_RING, SANDSEA_STORM_X } from '../public/js/shared/maps/duna.js';
 import {
   TEMPLE_MAPS, TEMPLE_LEVERS, WATER_FLAGS, waterLevel, waterFlagsFor, WATER_CELLS, MIRROR_PATH, MIRROR_FAKE, DOME_POS, B1_POS, B2_POS, B3_POS, HALL_POS,
-  MIRROR_FLAG, KNIGHTS_FLAG, UTSUSHIMI_FLAG, SPRING_FLAG, GUARDS_FLAG, NO_ESCAPE_HINT,
+  MIRROR_FLAG, KNIGHTS_FLAG, UTSUSHIMI_FLAG, SPRING_FLAG, GUARDS_FLAG,
 } from '../public/js/shared/maps/temple.js';
 import { STORY_STEPS, SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { C4_OBJ, OLD_C4_OBJ, CH4_STEPS, C4_LEAD } from '../public/js/shared/data/story-ch4.js';
@@ -216,7 +216,7 @@ test('マップ: 空気の ドーム ⇔ 地下1階 ⇔ 地下2階 ⇔ 地下3�
     const m = MAPS[id];
     assert.ok(m && CH4_MAPS.includes(id), id);
     assert.equal(m.kind, 'dungeon');
-    assert.ok(m.noEscape, `${id}: 糸・羽が 使えない`);
+    assert.ok(!m.noEscape, `${id}: 糸・羽が 使える`);
     assert.equal(m.theme, 'temple');
   }
   const link = (a, b) => MAPS[a].warps.some((w) => w.to.map === b) && MAPS[b].warps.some((w) => w.to.map === a);
@@ -254,25 +254,24 @@ test('マップ: 空気の ドーム ⇔ 地下1階 ⇔ 地下2階 ⇔ 地下3�
   assert.ok(near(reach('temple_hall', [HALL_POS.up.x, HALL_POS.up.y - 1], []), HALL_POS.morgana));
 });
 
-test('神殿の 中では 導きの糸・帰り道の羽が 使えない（道具は へらない）。ルーラは 天井に ぶつかる', { timeout: 60000 }, async () => {
+test('神殿の 中: 導きの糸は 砂の海（ねどこ）へ・帰り道の羽は 町へ（1つずつ へる）。ルーラは 天井に ぶつかる', { timeout: 60000 }, async () => {
   const { bot, c } = await setup(7101, 'c4_temple', ['c4_sara2']);
-  c.items.push({ id: 'guide_thread', n: 2 }, { id: 'return_wing', n: 2 });
+  c.items.push({ id: 'guide_thread', n: 2 }, { id: 'return_wing', n: 1 });
+  c.visited = { ...(c.visited || {}), duna: true };
   c.job = 'mage';
   c.jobs.mage = { lv: 10, b: 999 };
-  await place(bot, 'temple_b1', 4, 2);
-  for (const id of ['guide_thread', 'return_wing']) {
+  for (const [id, map, x, y, to] of [['guide_thread', 'temple_b1', 4, 2, 'sand_sea'], ['guide_thread', 'temple_dome', 13, 14, 'sand_sea'], ['return_wing', 'temple_b1', 4, 2, null]]) {
+    await place(bot, map, x, y);
+    const n = itemCount(c, id);
     bot.send({ t: 'menu', action: 'useItem', id, place: 'duna' });
     const r = bot.msgs.filter((m) => m.t === 'menuRes').pop();
-    assert.ok(r && !r.ok && r.text.includes('使えない') && r.text.includes(NO_ESCAPE_HINT.slice(0, 8)), `${id}: ${r?.text}`);
-    assert.equal(itemCount(c, id), 2, 'へらない');
-    assert.equal(bot.s.map, 'temple_b1');
+    assert.ok(r?.ok, `${id}: ${r?.text}`);
+    assert.equal(itemCount(c, id), n - 1);
+    if (to) assert.equal(bot.s.map, to, `${map} から ${id}`); else assert.ok(!bot.s.map.startsWith('temple'), bot.s.map);
   }
-  // 空気の ドームでも（すなかぜ号で 地上へ もどる ヒント）
-  await place(bot, 'temple_dome', 13, 14);
-  bot.send({ t: 'menu', action: 'useItem', id: 'guide_thread' });
-  const r = bot.msgs.filter((m) => m.t === 'menuRes').pop();
-  assert.ok(!r.ok && r.text.includes('すなかぜ号'), r.text);
-  assert.equal(bot.s.map, 'temple_dome');
+  await place(bot, 'temple_b1', 4, 2);
+  bot.send({ t: 'menu', action: 'cast', who: 'self', id: 'rura', place: 'duna' });
+  assert.equal(bot.s.map, 'temple_b1', 'ルーラでは 出られない');
 });
 
 // ───────────── 地下1階: レバーと 水の 高さ ─────────────
