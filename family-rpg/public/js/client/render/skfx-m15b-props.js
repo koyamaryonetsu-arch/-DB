@@ -1,8 +1,9 @@
 // 第5部 第3章 第2幕「ねむる卵の船」: 魔物・ボスの 技の「小物」と 景色（書きかたは skfx-m15-props.js と おなじ。名前は m15b〜）※ ネタバレ注意
 // ・景色（BG）: ゆりかごの 間（m15bkago）・船の 庭（m15bniwa。丸い 木と、窓の 外の 星）
-import { mixHex, shape as shape0, fill, line, skyFill, ground, glow } from './axfx-o12-kit.js';
+import { mixHex, shape as shape0, fill, line } from './axfx-o12-kit.js';
 import { PROPS } from './skfx-k1-props.js';
 import { BG } from './skfx-k1-kit.js';
+import { C17_BG, drawC17Bg, drawC17FloorBg } from './c17-bg.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.5), lo: mixHex(c, '#30203c', 0.26), in: 0.16, ...o });
 const O = { lw: 0.9, e: 1.4 }, T = { lw: 0.6, e: 0.8 };
@@ -33,19 +34,6 @@ export const PROPS_M15B = {
 };
 Object.assign(PROPS, PROPS_M15B);
 
-const lampAt = (g, x, y, r) => { glow(g, x, y, r * 5, '#ffd890', 0.35); fill(g, `E${x} ${y} ${r} ${r}`, '#fff0c0'); };
-Object.assign(BG, {
-  // ゆりかごの 間: うす暗い 丸い 天じょう・だいだい色の 明かり・ならんだ ゆりかご
-  m15bkago: (g) => {
-    skyFill(g, [[0, '#2c2c5c'], [0.45, '#544c84'], [0.7, '#c89c8c']]); for (let i = 0; i < 5; i++) line(g, `M${-20 + i * 74} 100Q${i * 64 + 0} 10 128 -6`, '#7c70a8', 3, 0.5);
-    for (let i = 0; i < 7; i++) lampAt(g, 20 + i * 36, 26 + (i % 2) * 12, 3); ground(g, 98, '#8c7898', '#3c3460');
-    for (let i = 0; i < 7; i++) { const x = 16 + i * 38, y = 92 + (i % 2) * 5; g.save(); g.translate(x, y); g.scale(0.62, 0.62); shape(g, 'M-20 0Q-18 17 0 17Q18 17 20 0Z', '#d8b088', { ...T, line: '#4c3440' }); shape(g, 'E0 -5 10 13', ['#fff0e0', '#d8f0e8', '#ffe0e8'][i % 3], { ...T, line: '#6c5468' }); fill(g, 'M-20 0L20 0L18 5L-18 5Z', '#f0d0a8'); g.restore(); }
-  },
-  // 船の 庭: 大きな 丸窓と 星・まん丸の 木
-  m15bniwa: (g) => {
-    skyFill(g, [[0, '#1c2c5c'], [0.5, '#3c6c94'], [0.72, '#c8e8cc']]); for (let i = 0; i < 26; i++) fill(g, `E${(i * 67) % 256} ${(i * 31) % 62} ${0.7 + (i % 3) * 0.4} ${0.7 + (i % 3) * 0.4}`, '#ffffff', 0.85);
-    for (const x of [-10, 64, 138, 212, 286]) line(g, `M${x} 100Q${x} 20 ${x + 37} 4`, '#8cb4c4', 4, 0.8); line(g, 'M0 66L256 66', '#8cb4c4', 2.4, 0.7);
-    for (let i = 0; i < 9; i++) { const x = 6 + i * 31, r = 13 + (i % 3) * 3; fill(g, `M${x - 2} 86L${x + 2} 86L${x + 2} 102L${x - 2} 102Z`, '#6c5040'); fill(g, `E${x} ${84 - r * 0.4} ${r} ${r}`, i % 2 ? '#3c8c5c' : '#4ca068'); fill(g, `E${x - r * 0.3} ${84 - r * 0.8} ${r * 0.4} ${r * 0.3}`, '#a8e08c', 0.7); }
-    ground(g, 98, '#84c47c', '#2c6454'); for (let i = 0; i < 24; i++) fill(g, `E${(i * 53) % 260} ${104 + ((i * 17) % 36)} 2 1.6`, ['#ffd0e0', '#fff0a0', '#ffffff'][i % 3], 0.9);
-  },
-});
+// 景色は 戦いの 背景（c17-bg.js）と おなじ 絵（技に 入っても 場所が かわらない）
+const scene = (k) => (g) => { const d = C17_BG[k]; drawC17Bg(g, d, 84); drawC17FloorBg(g, d, 84); };
+Object.assign(BG, { m15bkago: scene('c17b_cradle'), m15bniwa: scene('c17b_garden') });

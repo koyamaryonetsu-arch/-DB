@@ -51,6 +51,7 @@ import { C15D_BG, C15D_DECOS, drawC15dBg, drawC15dFloorBg } from './c15d-bg.js';
 import { C16A_BG, C16A_DECOS, drawC16aBg, drawC16aFloorBg } from './c16a-bg.js'; // 第156回 第5部 第2章 第1幕
 import { C16BC_BG, C16BC_DECOS, drawC16bcBg, drawC16bcFloorBg } from './c16bc-bg.js'; // 第157回 第2章 第2幕・第3幕
 import { C16D_BG, C16D_DECOS, drawC16dBg, drawC16dFloorBg } from './c16d-bg.js'; // 第158回 第4幕
+import { C17_BG, C17_DECOS, drawC17Bg, drawC17FloorBg } from './c17-bg.js'; // 第159回 第3章
 import { C15B_BG, C15B_DECOS, drawC15bBg, drawC15bFloorBg } from './c15b-bg.js'; // 第151回 第5部 第2幕
 import { C15C_BG, C15C_DECOS, drawC15cBg, drawC15cFloorBg } from './c15c-bg.js'; // 第153回 第5部 第3幕
 
@@ -86,6 +87,7 @@ export const C9B_BG = {
   ...C16A_BG,
   ...C16BC_BG,
   ...C16D_BG,
+  ...C17_BG,
   ...C15B_BG,
   ...C15C_BG,
 };
@@ -246,6 +248,7 @@ export function drawC9bBg(x, d, hor) {
   if (C15D_DECOS.has(d.deco)) return drawC15dBg(x, d, hor);
   if (C16BC_DECOS.has(d.deco)) return drawC16bcBg(x, d, hor);
   if (C16D_DECOS.has(d.deco)) return drawC16dBg(x, d, hor);
+  if (C17_DECOS.has(d.deco)) return drawC17Bg(x, d, hor);
   if (C15B_DECOS.has(d.deco)) return drawC15bBg(x, d, hor);
   if (C15C_DECOS.has(d.deco)) return drawC15cBg(x, d, hor);
   if (d.deco === 'c9b_feast') drawFeast(x, hor);
@@ -281,6 +284,7 @@ export function drawC9bFloorBg(x, d, hor) {
   if (C15D_DECOS.has(d.deco)) return drawC15dFloorBg(x, d, hor);
   if (C16BC_DECOS.has(d.deco)) return drawC16bcFloorBg(x, d, hor);
   if (C16D_DECOS.has(d.deco)) return drawC16dFloorBg(x, d, hor);
+  if (C17_DECOS.has(d.deco)) return drawC17FloorBg(x, d, hor);
   if (C15B_DECOS.has(d.deco)) return drawC15bFloorBg(x, d, hor);
   if (C15C_DECOS.has(d.deco)) return drawC15cFloorBg(x, d, hor);
   if (d.deco === 'c9b_feast') {

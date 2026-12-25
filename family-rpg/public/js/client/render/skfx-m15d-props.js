@@ -1,8 +1,9 @@
 // 第5部 第3章 第4幕「名前をよぶ」: 魔物・ボスの 技の「小物」と 景色（書きかたは skfx-m15c-props.js と おなじ。名前は m15d〜）※ ネタバレ注意
 // ・景色（BG）: 星の 甲板（m15dkanpan。夜空と、こけの 生えた 甲板）・静かな 時（m15dshizu。同じ 所の、明かりを 落とした 色）
-import { mixHex, shape as shape0, fill, line, skyFill, ground, glow } from './axfx-o12-kit.js';
+import { mixHex, shape as shape0, fill, line } from './axfx-o12-kit.js';
 import { PROPS } from './skfx-k1-props.js';
 import { BG } from './skfx-k1-kit.js';
+import { C17_BG, drawC17Bg, drawC17FloorBg } from './c17-bg.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.5), lo: mixHex(c, '#30203c', 0.26), in: 0.16, ...o });
 const O = { lw: 0.9, e: 1.4 }, T = { lw: 0.6, e: 0.8 };
@@ -33,11 +34,23 @@ export const PROPS_M15D = {
   },
   m15dhane: (g) => { shape(g, 'M-26 18Q-24 -16 8 -25Q26 -25 28 -16Q18 -14 20 -7Q9 -7 11 1Q-1 1 1 9Q-12 8 -26 18Z', IRON, { ...O, hi: '#eafaf8', lo: '#7c9ca8', line: INK, e: 3 }); for (const d of ['M-20 9Q-6 -10 22 -17', 'M-14 7Q-2 -4 14 -8', 'M-14 9Q-6 3 4 1']) line(g, d, '#5c7884', 1.8); moss(g, [[-14, -6, 6], [-3, -16, 5]]); },
   m15dkoke: (g) => moss(g, [[-6, 3, 9], [7, 4, 8], [1, -4, 8]]),
-  // ───── ゆりかご（毛布から、相棒の しっぽの 先だけ）─────
+  // ───── ゆりかご: 大きく なった 相棒が、ふちに あごを のせて ねむって いる（5段めの 絵と おなじ 色: 2本の 長い 角・花びらの えり・葉の しっぽ。鼻の 先に 小さな 毛布）─────
   m15dyuri: (g) => {
-    shape(g, 'M13 -8Q25 -12 24 -23Q28 -26 30 -20Q30 -5 16 0Z', '#f8a848', { ...O, hi: '#ffe09c', lo: '#c06c30', line: '#6a3420' }); fill(g, 'M24 -23Q28 -26 30 -20L25 -17Z', '#46aa98');
-    shape(g, 'M-26 -4Q-14 -17 2 -12Q16 -13 25 -3L24 5L-26 5Z', '#d8ccf0', { ...O, hi: '#ffffff', lo: '#9484bc', line: INK, e: 3 }); for (const [x, y] of [[-14, -5], [0, -6], [13, -4]]) fill(g, `E${x} ${y} 2.4 2`, '#ffffff', 0.85);
-    shape(g, 'M-29 1L29 1Q28 17 14 20L-14 20Q-28 17 -29 1Z', '#c08850', { ...O, hi: '#f4cc90', lo: '#80502c', line: WOOD, e: 3 }); line(g, 'M-26 7L26 7M-22 13L22 13', '#8c5c34', 1.6); shape(g, 'M-24 22Q0 31 24 22L26 25Q0 35 -26 25Z', '#a06c3c', { ...T, line: WOOD });
+    const A = '#f8b45c', AH = { hi: '#ffe6a8', lo: '#cc7a34', line: '#6a3420' }, HN = { hi: '#fffae4', lo: '#c89c60', line: '#6a4428' }, GR = { ...T, hi: '#d4f4a0', lo: '#4c9450', line: '#28543c' };
+    // しっぽ・せなか
+    shape(g, 'M19 2Q27 -1 25 -13L28.6 -14Q32 2 21 8Z', A, { ...O, ...AH }); shape(g, 'M26 -11Q21 -14 21 -20Q25 -19 26.4 -16Q27 -22 30.4 -24Q32 -17 29.4 -11Z', '#88cc64', GR);
+    for (const [x, y] of [[9, -8], [15, -6.6], [20.4, -2.6]]) shape(g, `M${x - 2.6} ${y + 3}Q${x} ${y - 4} ${x + 3.4} ${y - 5.4}Q${x + 3.4} ${y} ${x + 2.4} ${y + 4}Z`, '#88cc64', GR); shape(g, 'M2 8Q4 -8 14 -7Q24 -5 25 8Z', A, { ...O, ...AH });
+    // えり（花びら）→ 角 → 顔
+    for (let i = 0; i < 9; i++) { const a = -3.5 + i * 0.52; shape(g, `E${-7 + Math.cos(a) * 12.4} ${-5 + Math.sin(a) * 11} 5.2 5`, '#ff9ca4', { ...T, hi: '#ffdcd8', lo: '#c85c74', line: '#7a2c44' }); }
+    for (const d of [-1, 1]) { shape(g, `M${-7 + d * 8.4} -10Q${-7 + d * 10.6} -21 ${-7 + d * 9.4} -29.4Q${-7 + d * 4.6} -23 ${-7 + d * 2.6} -12.4Z`, '#f4dca4', { ...O, ...HN }); for (const y of [-15, -18.6]) line(g, `M${-7 + d * 4.6} ${y}L${-7 + d * 8.6} ${y - 0.6}`, '#c89c60', 0.9); }
+    shape(g, 'M-19 -4Q-18 -15 -7 -15Q4 -15 5 -4Q5 5 -1 8L-13 8Q-19 5 -19 -4Z', A, { ...O, ...AH, e: 2 }); shape(g, 'M-15 4Q-14 -2 -7 -2.4Q0 -2 1 4Q0 9.6 -7 9.6Q-14 9.6 -15 4Z', '#fff4e0', { ...T, hi: '#ffffff', lo: '#e8c8a0', line: '#8c5c40' });
+    for (const d of [-1, 1]) { line(g, `M${-7 + d * 9.4} -5.6Q${-7 + d * 6.6} -2.8 ${-7 + d * 4} -5.6`, '#3c2030', 1.9); cheek(g, -7 + d * 9, 0.4, 2.4); }
+    shape(g, 'E-7 3 2.7 2.3', '#a83c50', { ...T, hi: '#c85868', lo: '#7c2438', line: '#6a3420' }); fill(g, 'E-7 4.1 1.5 0.8', '#ff9ca4'); // 小さく あいた 口
+    shape(g, 'M-10 -5.4Q-7 -7 -4 -5.4L-2.6 -0.9Q-4 0.2 -5.4 -0.9Q-7 0.4 -8.6 -0.9Q-10 0.2 -11.4 -0.9Z', '#cfc0f0', { ...T, hi: '#ffffff', lo: '#9c8cc8', line: '#54487c' }); for (const [x, y] of [[-8.8, -3], [-5.2, -3]]) fill(g, `E${x} ${y} 0.7 0.6`, '#ffffff'); // 鼻の 先の 小さな 毛布
+    // ふちに のせた 手・ゆりかご
+    shape(g, 'M-28 4L28 4Q29.4 4 29.4 6.4Q28 19 15 22L-15 22Q-28 19 -29.4 6.4Q-29.4 4 -28 4Z', '#c08850', { ...O, hi: '#f4cc90', lo: '#80502c', line: WOOD, e: 3 }); line(g, 'M-27 9L27 9M-23 15L23 15', '#8c5c34', 1.4);
+    for (const x of [-18, 4]) { shape(g, `M${x - 4.6} 3Q${x - 4.6} 0 ${x} 0Q${x + 4.6} 0 ${x + 4.6} 3L${x + 4} 8Q${x} 10.4 ${x - 4} 8Z`, A, { ...T, ...AH }); for (const d of [-2.5, 0, 2.5]) fill(g, `E${x + d} 8 1.2 1.1`, '#fffaf0'); }
+    shape(g, 'M-24 23.4Q0 30 24 23.4L26 26Q0 33.4 -26 26Z', '#a06c3c', { ...T, line: WOOD });
   },
   // 小さな 声「きゅ」（丸い ふきだしと 音符）
   m15dkyu: (g) => { shape(g, 'M-22 -4Q-22 -18 0 -18Q22 -18 22 -4Q22 9 0 9Q-4 9 -7 8.6L-15 17L-14 6Q-22 3 -22 -4Z', '#ffffff', { ...O, lo: '#ffe8c8', line: '#a05c28', e: 2 }); g.save(); g.translate(0, 0); word(g, 'きゅ', -4, 15, '#d06820'); g.restore(); },
@@ -47,15 +60,6 @@ export const PROPS_M15D = {
 };
 Object.assign(PROPS, PROPS_M15D);
 
-const star = (g, x, y, r, c, a = 1) => { fill(g, `M${x} ${y - r}L${x + r * 0.26} ${y - r * 0.26}L${x + r} ${y}L${x + r * 0.26} ${y + r * 0.26}L${x} ${y + r}L${x - r * 0.26} ${y + r * 0.26}L${x - r} ${y}L${x - r * 0.26} ${y - r * 0.26}Z`, c, a); };
-const deck = (top, mid, low, wood, dark, k) => (g) => {
-  skyFill(g, [[0, top], [0.5, mid], [0.78, low]]); glow(g, 128, 98, 150, '#ffe8c0', 0.2 * k);
-  for (let i = 0; i < 26; i++) star(g, (i * 67 + 13) % 256, 6 + (i * 29) % 74, 1.6 + (i % 4) * 0.8, i % 3 ? '#ffffff' : '#ffe8a8', (0.5 + (i % 3) * 0.2) * k);
-  ground(g, 98, wood, dark); for (let i = -6; i < 8; i++) line(g, `M${128 + i * 22} 98L${128 + i * 46} 146`, mixHex(dark, '#101830', 0.2), 1.4, 0.7); line(g, 'M0 98L256 98', '#e8c890', 2.4, 0.7 * k);
-  for (let i = 0; i < 7; i++) { line(g, `M${10 + i * 40} 98L${10 + i * 40} 84`, '#a88458', 3, 0.9); fill(g, `E${10 + i * 40} 83 3 2.6`, '#e8c890', 0.9); } line(g, 'M0 86L256 86', '#a88458', 2.4, 0.9);
-  for (const [x, y, r] of [[22, 108, 12], [226, 112, 14], [70, 134, 10], [196, 138, 9]]) fill(g, `E${x} ${y} ${r} ${r * 0.34}`, '#7cb860', 0.75); for (const [x, y] of [[20, 106], [230, 110], [72, 132]]) { fill(g, `E${x} ${y} 2.2 2`, '#ffffff'); fill(g, `E${x} ${y} 0.8 0.8`, '#ffd040'); }
-};
-Object.assign(BG, {
-  m15dkanpan: deck('#1c2c64', '#4c5ca4', '#b498c8', '#a8805c', '#5c4450', 1),
-  m15dshizu: deck('#28345c', '#4a5684', '#7c7ca4', '#7c6c68', '#48405c', 0.7),
-});
+// 景色は 戦いの 背景（c17-bg.js）と おなじ 絵（技に 入っても 場所が かわらない）
+const scene = (k) => (g) => { const d = C17_BG[k]; drawC17Bg(g, d, 84); drawC17FloorBg(g, d, 84); };
+Object.assign(BG, { m15dkanpan: scene('c17d_deck'), m15dshizu: (g) => { scene('c17d_deck')(g); g.fillStyle = 'rgba(52,56,96,0.42)'; g.fillRect(-20, -20, 296, 184); } });
