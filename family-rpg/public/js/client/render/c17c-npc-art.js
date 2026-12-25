@@ -1,6 +1,6 @@
 // 第5部 第3章 第3幕（第159回 絵の 係）: 番号の 大地の、止まった 物・浮いた 物の こまかい 絵。c17cx-npc-art.js（仮の 形）より 先に 見る。名前は おなじ c17cx_…
 //   wave … くだける 前で 止まった 波（色なし）/ wave2 … よんで、いっぺんに 来た 波 / ribbon … 空へ のぼる 川（色なし。魚だけ 色）/ drop … 名前の しずく / pot … なべ / stone … 石
-//   neckhead … 砂浜に 下ろした 首長の 頭（顔は 群れの 首長と おなじ 絵。首は 右上へ のびて、上の 端は うすく とける）
+//   neckhead … 砂浜に 下ろした 首長の 頭（顔は 群れの 首長と おなじ 絵。首は 右上へ のびて、上の 端は 小さな 雲に かくれる）
 import { renderNpc, kit } from './c15-buddy-art.js';
 import { so, oval } from './c17b-scene-parts.js';
 import { paleRGB } from './c17c-pale.js';
@@ -8,7 +8,7 @@ import { longHead, spots, SKIN } from './c15-dino-parts.js';
 
 const memo = new Map(), once = (k, fn) => { if (!memo.has(k)) memo.set(k, fn()); return memo.get(k); };
 const SEA = so(['#256c98', '#3488b4', '#4ca6cc', '#78c6de', '#b4e6ee', '#f0fcfc'], '#1c4666'), DEEP = so(['#1c5680', '#256a96', '#347eaa', '#4a96be', '#78b8d4', '#b0dcea'], '#1c4666'), FOAM = so(['#a8d4e4', '#c8e8f0', '#e4f6f8', '#fafefe', '#ffffff', '#ffffff'], '#5c94b0');
-const IRON = so(['#30343f', '#414753', '#59616e', '#78828e', '#a4aeb6', '#e0e6e8'], '#20242e'), STEW = so(['#a8602c', '#c87c38', '#e49c50', '#f8bc70', '#ffdc9c', '#fff4d4'], '#5c3420'), ROCK = so(['#706c68', '#8c8880', '#aca89c', '#c8c4b6', '#e4e0d2', '#ffffff'], '#443f40'), MOSSY = so(['#4c7a44', '#64984e', '#84b85c', '#a8d47c', '#d0ecac', '#f4ffdc'], '#34503c'), CORAL = so(['#a83c34', '#cc5844', '#e87c5c', '#f8a47c', '#ffccac', '#fff0e0'], '#5c2420');
+const CLOUD = so(['#c4d4e4', '#dce8f0', '#f0f6fa', '#ffffff', '#ffffff', '#ffffff'], '#8ca0b8'), IRON = so(['#30343f', '#414753', '#59616e', '#78828e', '#a4aeb6', '#e0e6e8'], '#20242e'), STEW = so(['#a8602c', '#c87c38', '#e49c50', '#f8bc70', '#ffdc9c', '#fff4d4'], '#5c3420'), ROCK = so(['#706c68', '#8c8880', '#aca89c', '#c8c4b6', '#e4e0d2', '#ffffff'], '#443f40'), MOSSY = so(['#4c7a44', '#64984e', '#84b85c', '#a8d47c', '#d0ecac', '#f4ffdc'], '#34503c'), CORAL = so(['#a83c34', '#cc5844', '#e87c5c', '#f8a47c', '#ffccac', '#fff0e0'], '#5c2420');
 const FISH = [['#e8783c', '#ffb468'], ['#e0605c', '#ffa294'], ['#e8b038', '#ffe08c']];
 const drops = (K, L) => { for (const [x, y, r] of L) K.ball(x, y, r, r * 1.15, FOAM, { cast: false, ol: 'soft' }); };
 const foam = (K, L) => { for (const [x, y, r] of L) K.ball(x, y, r, r * 0.84, FOAM, { cast: false, ol: 'soft' }); };
@@ -45,21 +45,20 @@ const PIC = {
   }],
   stone: [20, 17, (K) => { K.poly([[-8.6, -1.4], [-8, -7.4], [-4, -12], [2, -13], [7, -9.6], [8.8, -4], [7.4, -0.4], [0, 0.6]], ROCK, { sph: [-2, -8, 11, 9] }, 4); K.ink([[1.6, -11], [3, -7.6], [1.8, -5]], 3, '#8c8880'); K.poly([[-7, -8.6], [-4, -12.2], [1.4, -13.2], [4, -11.6], [1, -10.6], [-0.6, -8.8], [-3, -9.6], [-5, -7.6]], MOSSY, { cast: false }, 4); K.dot(5, -4.6, 0.9, 0.6, '#e4e0d2'); K.dot(-4.4, -3.6, 0.8, 0.5, '#8c8880'); }],
   neckhead: [122, 92, (K, f) => {
-    const N = [[-4, -17], [8, -14.6], [21, -16.4], [32, -28], [39, -46], [44, -68], [47, -98]], H = K.sub(-9, -11.4 - (f ? 0.6 : 0), 0.02, 1.1);
+    const N = [[-4, -17], [8, -14.6], [21, -16.4], [32, -28], [39, -46], [43, -58], [44.6, -66]], H = K.sub(-9, -11.4 - (f ? 0.6 : 0), 0.02, 1.1);
     for (let i = 0; i < 7; i++) { const u = 0.8 + i * 0.72, j = Math.min(5, Math.floor(u)), t = u - j, x = N[j][0] + (N[j + 1][0] - N[j][0]) * t, y = N[j][1] + (N[j + 1][1] - N[j][1]) * t, a = Math.atan2(N[j + 1][1] - N[j][1], N[j + 1][0] - N[j][0]), T = K.sub(x + Math.sin(a) * 10.6, y - Math.cos(a) * 10.6, a); T.poly([[-4.6, 3], [-2.4, -5], [4.4, -9], [4.6, 3]], CORAL, { cast: false }, 4); }
     const id = K.tube(N, [10.6, 12, 12.6, 13, 13.4, 13.8, 14.2], SKIN, {});
     K.crease(N.map(([x, y], i) => [x + 3 + i * 1.1, y + 7]), 5.4, -0.22, [id]);
-    spots(K, id, [[9, -17, 3], [16, -9.6, 2.2], [23, -23, 3.6], [33, -22, 2.6], [32, -39, 3.8], [43, -44, 2.8], [38, -58, 4.2], [48, -68, 3], [40, -78, 4]]);
+    spots(K, id, [[9, -17, 3], [16, -9.6, 2.2], [23, -23, 3.6], [33, -22, 2.6], [32, -39, 3.8], [43, -44, 2.8], [38, -58, 4.2], [47, -56, 2.4]]);
     longHead(H, '');
+    for (const [x, y, q] of [[26, -69, 5], [56, -68, 4.4], [33, -75, 8], [51, -76, 8], [42, -80, 9], [42, -71, 9], [34, -67, 6], [49, -67, 6]]) K.ball(x, y, q, q * 0.74, CLOUD, { cast: false, ol: 'soft' }); // 首の 上の 端は 小さな 雲の 中へ
   }],
 };
-// 首の 上の 端: 空へ とける（四角く 切れて 見えない ように）
-const fade = (p) => { const z = p.res, n = (v) => parseInt(v, 16); for (let y = 0; y < 42 * z; y++) for (let x = 0; x < p.w; x++) { const c = p.px[y * p.w + x]; if (!c) continue; const k = Math.max(0, Math.min(1, (y / z - 3) / 38)), a = k * k * (3 - 2 * k); p.px[y * p.w + x] = a < 0.04 ? null : `rgba(${n(c.slice(1, 3))},${n(c.slice(3, 5))},${n(c.slice(5, 7))},${a.toFixed(2)})`; } return p; };
 // よぶ 前にしか 出ない 波と 川は、大地と おなじ 線と 紙の 色（生きて いる 魚は 色の まま: 赤みの ある 色は のこす）
 const PALE = new Set(['wave', 'ribbon']);
 const wash = (p) => { const m = new Map(), n = (c, i) => parseInt(c.slice(i, i + 2), 16); p.px = p.px.map((c) => { if (!c) return c; let q = m.get(c); if (!q) { const [a, b, d] = [n(c, 1), n(c, 3), n(c, 5)]; m.set(c, q = a > d + 8 ? c : `#${paleRGB(a, b, d).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`); } return q; }); return p; };
 export function paintC17cFine(k, f0 = 0) {
   const q = PIC[k]; if (!q) return null; const [w, h, fn] = q, f = fn.length > 1 ? f0 % 2 : 0;
-  return { done: once(`${k}|${f}`, () => { const p = renderNpc([w, h], 2, (cv, F) => fn(kit(cv, F).sub(0, -1.8, 0, 2), f)); return k === 'neckhead' ? fade(p) : PALE.has(k) ? wash(p) : p; }) };
+  return { done: once(`${k}|${f}`, () => { const p = renderNpc([w, h], 2, (cv, F) => fn(kit(cv, F).sub(0, -1.8, 0, 2), f)); return PALE.has(k) ? wash(p) : p; }) };
 }
 export const C17C_FINE = Object.keys(PIC);

@@ -28,7 +28,7 @@ export function paleState(f, now = performance.now()) {
   const m = f.map; if (!m?.c15) return (f.pale17s = null); const old = f.pale17s?.map === m ? f.pale17s : null, has = (k) => f.hasFlag(k), g = gridOf(m); if (!g.names.length) return (f.pale17s = null);
   const on = g.spot.map(([x, y]) => pale17(m, x, y, has)), h = f.actors?.get?.('half17'), half = h ? Math.floor(h.x) : null, sig = `${on.map(Number).join('')}|${half}`;
   if (!old) { if (!on.includes(true)) return (f.pale17s = null); const s = sheet(m, g, on, half); return (f.pale17s = { map: m, sig, a: s, b: s, t0: 0, x: 0, y: 0, ver: 1, fade: false, r: FAR * 9, k: 1, busy: false }); }
-  if (old.sig !== sig) { const c = f.lookAt || f.me; Object.assign(old, { sig, a: old.b, b: sheet(m, g, on, half), t0: now, x: c.x, y: c.y, ver: old.ver + 1, fade: slow(f), busy: true, any: on.includes(true) }); }
+  if (old.sig !== sig) { const c = f.lookAt || f.me; Object.assign(old, { sig, a: old.b, b: sheet(m, g, on, half), t0: now, x: c.x, y: c.y, ver: old.ver + 1, fade: slow(f), busy: true, done: false, any: on.includes(true) }); }
   if (old.busy) { const t = (now - old.t0) / 1000; old.k = old.fade ? ease(t / FADE) : 1; old.r = old.fade ? FAR * 9 : ringR(t); if (t >= (old.fade ? FADE : SPREAD)) { old.busy = false; old.a = old.b; old.r = FAR * 9; old.k = 1; old.ver++; if (!old.b.includes(1)) old.done = true; } }
   return old;
 }
@@ -36,6 +36,14 @@ export function paleState(f, now = performance.now()) {
 export function paleAt(s, x, y) {
   if (!s) return 0; const m = s.map, X = Math.max(0, Math.min(m.w - 1, Math.floor(x))), Y = Math.max(0, Math.min(m.h - 1, Math.floor(y))), i = Y * m.w + X, a = s.a[i], b = s.b[i]; if (a === b) return a;
   const q = s.fade ? s.k : clamp((s.r - Math.hypot(x - s.x, y - s.y)) / 1.6 + 0.5); return a + (b - a) * q;
+}
+
+// 小さい 地図: まだ よんで いない 所の マスは 紙の 色（行って いない 所の 暗い 色とは はっきり ちがう。しるしは この 上に かくので その まま）
+const mapMemo = new Map();
+export function paleMap17(s, x, y, hex) {
+  if (!s || paleAt(s, x + 0.5, y + 0.5) <= 0.5) return hex; let c = mapMemo.get(hex); if (c) return c;
+  const n = parseInt(hex.length === 4 ? [...hex.slice(1)].map((v) => v + v).join('') : hex.slice(1), 16); if (!Number.isFinite(n)) return hex;
+  const v = paleRGB(n >> 16, (n >> 8) & 255, n & 255).map((q) => Math.round(q * 0.9)); mapMemo.set(hex, c = `#${v.map((q) => q.toString(16).padStart(2, '0')).join('')}`); return c;
 }
 
 // ───── 2.5D ─────

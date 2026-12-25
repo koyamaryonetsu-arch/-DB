@@ -21,7 +21,7 @@ test('旗が 閉じて いる 間は、どの 地図・どの 印でも 何も �
 test('入口は どれも「色の ない 所が ある 時だけ」: 今の 絵の 出し方は その まま', () => {
   const s = (f) => readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8');
   assert.match(s('render/field3d.js'), /if \(f\.pale17s\) this\.scene\.fog\.color\.lerp/); assert.match(s('render/field3d.js'), /if \(m\.c15\) \(this\.pale3/); assert.match(s('field.js'), /if \(m\.c15\) paleGround2D/);
-  assert.match(s('render/c15-scenery.js'), /const pal = f\.pale17s && !f\.pale17s\.done \? f\.pale17s : null/); assert.match(s('render/c15-light.js'), /if \(now && white17\(/); assert.ok(!/SpriteMaterial|entities3d|heroes/.test(s('render/c17c-pale.js')), '人の 絵の 材料には さわらない');
+  assert.match(s('render/c15-scenery.js'), /const pal = f\.pale17s && !f\.pale17s\.done \? f\.pale17s : null/); assert.match(s('render/c15-light.js'), /if \(now && \(f\.map\.back17 \|\| white17\(/); assert.ok(!/SpriteMaterial|entities3d|heroes/.test(s('render/c17c-pale.js')), '人の 絵の 材料には さわらない');
 });
 test('輪: 0 から はじまり、もどらずに 広がる', () => { assert.equal(ringR(0), 0); for (let t = 0; t < 5; t += 0.1) assert.ok(ringR(t + 0.1) >= ringR(t)); assert.ok(ringR(4) >= 30); });
 test('幕を 開けた 形で: 7つの 所・人の いる 所から 色が もどる・太鼓の村・前の 章の 人', () => {
