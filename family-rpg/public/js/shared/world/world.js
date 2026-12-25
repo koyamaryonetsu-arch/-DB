@@ -39,6 +39,7 @@ import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて �
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
 import { fdOnPlay, tickFd, fdCame } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
+import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
@@ -422,6 +423,7 @@ export class GameWorld {
     if (!s.inWorld) return;
     switch (msg.t) {
       case 'move': return this.onMove(s, msg);
+      case 'fa': return onFa(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': {
@@ -474,6 +476,7 @@ export class GameWorld {
     s.authed = true;
     if (s.conn) s.conn.note = !!msg.note; // 長く 出る・押すと 消える お知らせを 出せる 画面
     if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
+    if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -1441,6 +1444,7 @@ export class GameWorld {
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
     tickFd(this, dt); // 家族ダンジョン
+    tickFa(this, dt);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
