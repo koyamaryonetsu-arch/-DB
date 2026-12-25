@@ -543,8 +543,11 @@ function gatherFinale() {
     ['objective', OBJ.gather],
   ];
 }
+const gatherCut = (x) => !x.flag(K7.gather) && GATHER.every((k) => x.flag(GATHER_FLAG(k)));
 function gatherSteps(x, key) {
   const G = GIFT[key];
+  // 全員と 話した あと、長ソラネの 場面の とちゅうで 切れた 人: だれに 話しても、その 場面から つづく
+  if (gatherCut(x)) return [...G.again, ...gatherFinale()];
   if (x.flag(GATHER_FLAG(key))) return G.again;
   const count = GATHER.filter((k) => k !== key && x.flag(GATHER_FLAG(k))).length + 1;
   return [

@@ -71,7 +71,7 @@ let set = null, last = null; const sets = new Map();
 const FIRST = /^(jtuft|glampon|gdrumon|heart|flampon|ftableice|frooton|ilampon|iovenon|itableem|irooton|fire|pearl|fall|pot|lamp|blamp|ylamp)/, half = () => (globalThis.navigator?.deviceMemory || 8) <= 2; // コマの ある 絵は さいしょに（おなじ 段に ならべる）
 const setOf = (names) => { const tall = (a, b) => SCENE_PARTS[b].h - SCENE_PARTS[a].h, first = names.filter((k) => FIRST.test(k)).sort((a, b) => tall(a, b) || (a < b ? -1 : 1)), S = new DinoSet('scene', half(), [...first, ...names.filter((k) => !FIRST.test(k)).sort(tall)], [], 0); S.lazy = true; return S; };
 export function sceneSet() { return last || set || (set = setOf(Object.keys(SCENE_PARTS).filter((k) => !SCENE_PARTS[k].c))); }
-// 第3・4幕の 絵（大きい）が ある 地図は、その 地図で つかう 絵だけを 1まいに ならべる（とびら・旗で あとから 出る 物も 入れて おく）。さいきんの 3まいまで
+// 第3・4幕の 絵（大きい）が ある 地図は、その 地図で つかう 絵だけを 1まいに ならべる（とびら・旗で あとから 出る 物も 入れて おく）。さいきんの 4まいまで（第3幕は 村・密林・滝・入り江の 4つを 行き来する。小さな スマホは 3まい）
 function setFor(m) {
   const names = new Set(), add = (id) => { for (const k of SCENE_OF[id]?.[0] || []) { names.add(k); if (WITH[k]) names.add(WITH[k]); } };
   for (const id of new Set(m.tiles)) add(id);
@@ -80,7 +80,8 @@ function setFor(m) {
   if (![...names].some((k) => SCENE_PARTS[k]?.c)) { last = null; return sceneSet(); }
   for (const k of [...names]) if (ANIM[k]) for (let i = 1; i < ANIM[k][0]; i++) names.add(k.replace(/0$/, i));
   const key = [...names].sort().join(); let S = sets.get(key);
-  if (!S) { S = setOf([...names].filter((k) => SCENE_PARTS[k])); sets.set(key, S); if (sets.size > 3) sets.delete(sets.keys().next().value); }
+  if (S) sets.delete(key); else S = setOf([...names].filter((k) => SCENE_PARTS[k]));
+  sets.set(key, S); if (sets.size > (half() ? 3 : 4)) sets.delete(sets.keys().next().value);
   return (last = S);
 }
 
@@ -126,7 +127,9 @@ export function sceneOf(f) {
   if (m.trail) list.forEach((e, i) => { if (e.hay) cell.set(e.hay[1] * m.w + e.hay[0], i); });
   for (const l of hays) for (const b of l) for (const e of b.items) e.bun = b;
   const S = setFor(m);
-  for (const k of new Set(list.map((e) => e.k))) { S.want(k); const a = ANIM[k]; if (a) for (let i = 1; i < a[0]; i++) S.want(k.replace(/0$/, i)); }
+  // 自分に 近い 物から かく（目の 前の 大きな 太鼓が 後まわしに なって、無い ように 見えた。第154回）
+  const near = new Map(); for (const e of list) { const d = Math.hypot(e.x - (f.me?.x ?? 0), e.y - (f.me?.y ?? 0)); if (!(near.get(e.k) <= d)) near.set(e.k, d); }
+  for (const [k] of [...near].sort((a, b) => a[1] - b[1])) { S.want(k); const a = ANIM[k]; if (a) for (let i = 1; i < a[0]; i++) S.want(k.replace(/0$/, i)); }
   S.start();
   return (f.sceneMem = { m, sig, list, rows, hays, blocks, any, cell, set: S });
 }

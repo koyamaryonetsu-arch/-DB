@@ -8,7 +8,7 @@ import { SCENE_OF, C15A_OUTSIDE } from '../public/js/client/render/c15-scenery.j
 import { SCENE_PARTS_17A } from '../public/js/client/render/c17a-scene-parts.js';
 import { paintDinoPart } from '../public/js/client/render/c15-dino-parts.js';
 import { RING17, ringGlow, ringNow, ringDim, gust, GLINT_VERT } from '../public/js/client/render/c17a-ring.js';
-import { C17X_SPECIALS } from '../public/js/client/render/c17x-npc-art.js';
+import { C17X_SPECIALS, C17X_HIDDEN } from '../public/js/client/render/c17x-npc-art.js';
 
 const L = Object.entries(T).filter(([k]) => k.startsWith('C17A_'));
 // にせの 画面: かいた 回数を 数える
@@ -30,7 +30,7 @@ test('森が 鳴る 14秒: 1枚 → 広がる → ぜんぶ → さいごの 1�
   for (let t = 0; t < 20; t += 0.1) { assert.ok(gust(20, 20, t) <= 0.43); assert.ok(ringDim(t) <= 0.31); } assert.ok(!/undefined|NaN/.test(GLINT_VERT));
 });
 test('鳴る 役者 ring17: 置いた 時に 時計が 始まる・消えても 14秒まで つづく・ほかの 地図では 鳴らない', () => {
-  assert.ok(C17X_SPECIALS.includes('c17x_wave')); const f = { map: {}, clock17: 5000, time: 0, actors: new Map() }; assert.equal(ringNow(f).t, -1); f.actors.set('ring17', { x: 36.5, y: 70.5 }); assert.deepEqual(ringNow(f), { x: 36.5, y: 70.5, t: 0 }); f.clock17 = 9000; assert.equal(ringNow(f).t, 4); f.actors.clear(); f.clock17 = 17000; assert.equal(ringNow(f).t, 12, '画面の 時計（f.time）が 止まって いても 進む'); f.clock17 = 20000; assert.equal(ringNow(f).t, -1);
+  assert.ok(C17X_HIDDEN.includes('c17x_wave')); const f = { map: {}, clock17: 5000, time: 0, actors: new Map() }; assert.equal(ringNow(f).t, -1); f.actors.set('ring17', { x: 36.5, y: 70.5 }); assert.deepEqual(ringNow(f), { x: 36.5, y: 70.5, t: 0 }); f.clock17 = 9000; assert.equal(ringNow(f).t, 4); f.actors.clear(); f.clock17 = 17000; assert.equal(ringNow(f).t, 12, '画面の 時計（f.time）が 止まって いても 進む'); f.clock17 = 20000; assert.equal(ringNow(f).t, -1);
   f.actors.set('ring17', { x: 1, y: 1 }); assert.equal(ringNow(f).t, 0); f.map = {}; f.actors.clear(); assert.equal(ringNow(f).t, -1);
 });
 test('かく 回数: 画面の 中の 立つ 物・空気の 重ね（力の 弱い きかいでは もっと 少ない）', async () => {
@@ -43,7 +43,7 @@ test('かく 回数: 画面の 中の 立つ 物・空気の 重ね（力の 弱
 });
 test('卵番・ロボット・小物: ぜんぶ 本物の 絵。はしで 切れない・4つの 向き・動く', async () => {
   const { paintC17xSpecial } = await import('../public/js/client/render/c17x-npc-art.js'), seen = new Set();
-  for (const k of C17X_SPECIALS) { if (/_pika|_wave/.test(k)) continue; for (const dir of ['down', 'left', 'up', 'right']) for (const f of [0, 1, 3]) { const p = paintC17xSpecial(k, dir, f).done; assert.ok(p && p.res === 8, k); let e = 0, h = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[(y + 1) * p.w - 1]; assert.equal(e, 0, `${k} ${dir} ${f}`); if (dir === 'down' && !f) { for (let i = 0; i < p.px.length; i += 3) h = (h * 31 + parseInt((p.px[i] || '#0').slice(1), 16)) >>> 0; seen.add(`${p.w}|${h}`); } } }
+  for (const k of C17X_SPECIALS) { if (/_pika/.test(k)) continue; for (const dir of ['down', 'left', 'up', 'right']) for (const f of [0, 1, 3]) { const p = paintC17xSpecial(k, dir, f).done; assert.ok(p && p.res === 8, k); let e = 0, h = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[(y + 1) * p.w - 1]; assert.equal(e, 0, `${k} ${dir} ${f}`); if (dir === 'down' && !f) { for (let i = 0; i < p.px.length; i += 3) h = (h * 31 + parseInt((p.px[i] || '#0').slice(1), 16)) >>> 0; seen.add(`${p.w}|${h}`); } } }
   assert.ok(seen.size >= C17X_SPECIALS.length - 6, `${seen.size}`); // hold2 と fold などは おなじで よい
 });
 test('手前の 木が すける: 主人公が 木の 後ろに いる 時だけ', async () => {

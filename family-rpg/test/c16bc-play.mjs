@@ -157,6 +157,11 @@ async function main(mode) {
     // 灯りの 火: ともった 灯りの そば・帯の 文を 読む 間は へらない
     const G2 = LAMP0, w3 = fixedWorld(15732), c = await person(w3, 'ソラ', [...C16C_LINE.slice(0, 3)]); await place(c, C16C_MAP.foot, 31, 29); await step(w3, [c], 4);
     const L = () => scene(w3, c.s.char, 'c16c_slope'); await place(c, C16C_MAP.foot, G2.x, G2.y + 1); await step(w3, [c], 4); const top = L().st.fire.get(c.s.id); assert.ok(top > 0); for (let k = 0; k < 400; k++) await step(w3, [c]); assert.equal(L().st.fire.get(c.s.id), top, 'そばでは へらない'); await place(c, C16C_MAP.foot, 33, 32); for (let k = 0; k < 200; k++) await step(w3, [c]); assert.ok(L().st.fire.get(c.s.id) < top);
+    // 坂の おわりに パーティーに もどる 前だった 人: つぎの 場面で 坂の 分を 1回だけ
+    const w4 = fixedWorld(15733), d = await person(w4, 'ソラ', [...C16C_LINE.slice(0, 4), ...C16C_LAMPS]), e = await person(w4, 'ママ', [C16C_MARK.on]), h = await person(w4, 'ハナ'); for (const q of [e, h]) await joinParty(w4, d, q); const st = () => [d, e, h].map((b) => itemCount(b.s.char, 'star_shard')), was = st();
+    await go([d, e, h], C16C_MAP.cave, { x: 21, y: 34 }, { x: 24, y: 34 }); assert.ok(d.s.char.flags[C16C.cave]); assert.deepEqual(st().map((n, i) => n - was[i]), [0, 14, 0]); assert.ok(!e.s.char.flags[C16C_MARK.on]);
+    await go([d, e, h], C16C_MAP.hall, { x: 22, y: 36 }, { x: 22, y: 33 }); assert.deepEqual(st().map((n, i) => n - was[i]), [16, 30, 16]);
+    const w5 = fixedWorld(15734), z = await person(w5, 'ソラ', C16C_LINE.slice(0, 3)), n5 = itemCount(z.s.char, 'star_shard'); await slope([z]); assert.equal(itemCount(z.s.char, 'star_shard') - n5, 14); assert.ok(!z.s.char.flags[C16C_MARK.on]);
     say({ apart: 1, far, near, stuck });
   }
 }

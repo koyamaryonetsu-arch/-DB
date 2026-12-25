@@ -199,7 +199,7 @@ const afterNobose = () => {
     ...S(SP, 'いいお湯だった？'),
     ...N('「…のぼー」'),
     ...S(CZ, 'あっちが熱くなったり、\nこっちが冷たくなったり、したんです。', 'この子だって、\nどうしていいか、分からなかったんですよ。'),
-    ...mark(C16A.cave), ['item', 'land_shard', 16], ['item', 'silver_shard', 16], objStep(),
+    ...mark(C16A.cave), ['item', 'land_shard', 16, 'away'], ['item', 'silver_shard', 16, 'away'], objStep(),
     ['fade', 'out'], ['remove', 'no'], ['guestHide', false], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ['wait', 500], ['fade', 'in'],
     ...N('外へ出ると、谷の空気が\nすっきりと、すんでいた。'),
     ...S(CZ, '見てください！\n谷の北の湯気が、晴れてます！'),
@@ -239,7 +239,7 @@ const holeScene = () => {
     ...N('湯気の向こうで、赤い山と青い山が\n並んで、こちらを見下ろしていた。'),
     ['wait', 500], ['chapter', C16A_TITLE.act, '完'],
     ['fade', 'out'], ['remove', 'bd'], ['remove', 'far16'], ['guestHide', false], ['look'], ['wait', 300], ...mark(C16A.act1), objStep(), ['fade', 'in'], ['bgm', 'resume'],
-    ['item', 'star_shard', 18], ['item', 'land_shard', 18],
+    ['item', 'star_shard', 18, 'away'], ['item', 'land_shard', 18, 'away'], // 切れて いる 人にも
   ];
 };
 

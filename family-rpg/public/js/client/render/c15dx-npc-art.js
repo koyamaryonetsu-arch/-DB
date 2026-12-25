@@ -33,4 +33,5 @@ export function paintC15dxSpecial(kind, dir, f) {
   if (k === 'bird_fly') return draw(20, 18, (K) => { const u = w ? -13 : -2; K.ball(0, -7.6, 4, 2.6, ram('#ffffff')); K.ball(4, -8.6, 1.9, 1.8, ram('#ffffff')); K.poly([[5.8, -8.6], [8, -8], [5.8, -7.4]], ram('#ffa83a')); K.poly([[-2, -8], [3, -8], [-3, u]], ram('#8ac8ee')); K.poly([[-3, -8], [-8, -9], [-3.4, -6]], ram('#8ac8ee')); });
   return null;
 }
-export const C15DX_SPECIALS = ['sad_1', 'sad_2', 'sad_3', 'bird', 'bird_fly', 'cloth', 'cart', 'sky', 'king', 'king_roar', 'king_sniff', 'king_kneel', 'king_shut'].map((k) => `c15dx_${k}`);
+export const C15DX_SPECIALS = ['sad_1', 'sad_2', 'sad_3', 'bird', 'bird_fly', 'cloth', 'cart'].map((k) => `c15dx_${k}`);
+export const C15DX_HIDDEN = ['sky', 'king', 'king_roar', 'king_sniff', 'king_kneel', 'king_shut'].map((k) => `c15dx_${k}`); // わざと 見えない 役者（NONE。c9a-npc-art.js の HIDDEN_SPECIALS）

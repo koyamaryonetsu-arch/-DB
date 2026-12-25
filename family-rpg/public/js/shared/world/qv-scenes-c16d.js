@@ -5,7 +5,7 @@
 //   c16d_beat … 山の 心ぞうの 太鼓「ドン、ドコ、ドン」。打つ 石の そばで 押す。石の まわりの 光の 輪が 小さく なった 時が、打つ 時（音なしでも わかる）
 //     ・ずれても かならず 進む・やり直しは ない・続けて 何回 押しても 進む・押さなくても 相棒の しっぽが 少しずつ 進める
 //     ・人数で 割る（1人でも 4人でも 同じ くらいの 長さ）。3分の1・3分の2の 印から つづけられる
-import { addScenes, arrowTo } from './qv-scenes.js';
+import { addScenes, arrowTo, reads16 } from './qv-scenes.js';
 import { runScript } from './scripts.js';
 import { buddyAt } from './c15a-steps.js';
 import { C16D, C16D_MAP } from '../maps/c16d-flags.js';
@@ -13,6 +13,8 @@ import { C16D_MARK } from '../maps/c16d-names.js';
 import { SWAMP16D as W, HEART_POS16D as H } from '../maps/c16d-rows.js';
 
 const has = (g, f) => !!g.os.char.flags?.[f];
+export const READ16 = 120000; // 話を 読んで いる 家族が いる 間は 始めない・時間を 数えない（長くても 2分）
+const reading = (g, dt) => g.people.some(reads16) && (g.st.hold = (g.st.hold || 0) + dt) < READ16;
 const mid = (q) => ({ x: q.x + 0.5, y: q.y + 0.5 });
 
 // ───── 暗い 沢 ─────
@@ -30,7 +32,7 @@ const DARK = {
   open: () => ALL,
   light: (g) => 0.56 + Math.min(1, g.t / 1600) * 0.15,
   tick(g, dt, k) {
-    const st = g.st; st.t += dt;
+    const st = g.st; if (!reading(g, dt)) st.t += dt;
     for (const s of k.parts) {
       if (!inSwamp(s)) continue;
       const i = cellOf(s) ?? nearShallow(s);
@@ -76,10 +78,11 @@ const SIT = [H.stand.x + 0.5, H.stand.y - 0.7];
 const drumOf = (s) => DRUMS.map((q, i) => ({ q, i, d: Math.hypot(q.x - s.x, q.y - s.y) })).sort((a, b) => a.d - b.d)[0];
 const LATE = ['ずれた。…山も、つられてずれた', '早かった！　山が、あわてて追いかけた'];
 const BEAT = {
-  map: C16D_MAP.heart, perHud: true,
+  map: C16D_MAP.heart, perHud: true, quiet: true,
   want: (c) => !!c.flags?.[C16D.heart] && !c.flags?.[C16D.beat],
   init(g) { g.live = true; g.st = { pw: (has(g, C16D_MARK.b2) ? 2 / 3 : has(g, C16D_MARK.b1) ? 1 / 3 : 0) * BEAT16.need, tap: new Map(), n: 0, at: 0, sayT: 0, full: 0 }; },
   tick(g, dt, k) {
+    if (!g.st.go) { if (reading(g, dt)) return; g.st.go = true; }
     const st = g.st, t1 = g.t, t0 = t1 - dt; st.at = k.world.now(); st.sayT -= dt;
     for (const [id, q] of st.tap) if (t1 - q.t > 6000 || !g.people.some((s) => s.id === id)) st.tap.delete(id);
     // そろった → 台本（みんなの 手が あいてから。始まらない 時は 少しして もう 一度）
@@ -104,6 +107,7 @@ const BEAT = {
   use(g, s, p, k) {
     const st = g.st, { q, d } = drumOf(s);
     if (d > BEAT16.near && Math.hypot(q.x - p.x, q.y - p.y) > 1.1) return false;
+    if (!st.go) { k.say('みんなが読み終わるのを、待とう', 1800); return true; }
     if (st.pw >= BEAT16.need) return true;
     const t = g.t + Math.min(400, Math.max(0, k.world.now() - st.at)), off = offBeat(t), a = Math.abs(off), r = a <= BEAT16.ok[0] ? 0 : a <= BEAT16.ok[1] ? 1 : 2;
     const was = st.tap.get(s.id), fast = was && t - was.t < 110; // 指が ふれて 2回に なった 分
@@ -117,10 +121,11 @@ const BEAT = {
     return true;
   },
   look: () => ({ x: HP[0], y: HP[1] + 1 }), // 心ぞうの 方を すこし 見る
-  objs(g, k) { const s = g.people.find((m) => buddyAt(k.world, m)); return s ? [{ id: `bd${s.id}`, s: 'c15_buddy_4', x: SIT[0], y: SIT[1], z: g.t % LONG > U * 2 && g.t % LONG < U * 2 + 200 ? 0.12 : 0, d: 'up' }] : []; }, // 相棒は 石の 前に すわって、しっぽで 打つ（後ろを 歩く 相棒は その 間 かくれる）
+  objs(g, k) { const s = g.st.go && g.people.find((m) => buddyAt(k.world, m)); return s ? [{ id: `bd${s.id}`, s: 'c15_buddy_4', x: SIT[0], y: SIT[1], z: g.t % LONG > U * 2 && g.t % LONG < U * 2 + 200 ? 0.12 : 0, d: 'up' }] : []; }, // 相棒は 石の 前に すわって、しっぽで 打つ（後ろを 歩く 相棒は その 間 かくれる）
   tag(g, s) { const { q, d } = drumOf(s); return d < 4 && d > BEAT16.near ? [q.x, q.y - 1.1, '打つ石'] : null; },
   hud(g, k, s) {
     if (!s) return {};
+    if (!g.st.go) return g.people.length > 1 ? { t: '山の心臓', s: 'みんなが読み終わるのを、待とう' } : {};
     const st = g.st, { q, d } = drumOf(s), h = { t: 'ドン　ドコ　ドン', n: `${Math.min(99, Math.floor((st.pw / BEAT16.need) * 100))}%`, g: Math.min(1, st.pw / BEAT16.need), c: '#d0a0f0' };
     return d < BEAT16.near ? { ...h, s: '光の輪が、小さくなった時に打とう', dm: 1 } : { ...h, s: `${arrowTo(s, q)}　平たい石の、そばへ行こう` };
   },

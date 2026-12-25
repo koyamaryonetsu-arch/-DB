@@ -108,6 +108,14 @@ function trialDone(x, just) {
     ['shake'],
     ...N('ゴゴゴゴゴ……！', '竜の門が、ゆっくりと開いていく…！'),
     ['flag', 'c3_gate'], ['sync'],
+    ...yukinaJoins(),
+  ];
+}
+const yukinaMissing = (x) => x.flag('c3_gate') && !x.flag('c3_clear') && !!x.guest && !x.guest('yukina');
+// 竜の門の 前へ ユキナが 来て、仲間に なる（門だけ 開いて 切れた 時は、門を 通る 所で ここから。maps/ch3.js の yukina_gate）
+function yukinaJoins() {
+  const g = VIL.x + 16, gy = 32.5;
+  return [
     ['actor', 'yukina_g', { sprite: 'yukina', x: g + 0.5, y: gy + 7, dir: 'up' }],
     ['move', 'yukina_g', [[g + 0.5, gy + 1.2]]],
     ...S('ユキナ', '{name}さーん！', '竜の門が光るのが、村から見えました！\nとうとう…3つの試練を乗り越えたんですね！',
@@ -120,10 +128,16 @@ function trialDone(x, just) {
   ];
 }
 
+// 3つとも すんだのに 門が まだ（門が 開く 前に 切れた）: 守り人・門・ちえの間の 火や 台から、門が 開く 場面へ
+const gateLeft = (x) => !x.flag('c3_gate') && trialCount(x, null) === TRIAL_FLAGS.length;
+const orGate = (fn) => Object.assign((x) => (gateLeft(x) ? trialDone(x, null) : fn(x)), { storyIf: gateLeft });
+
 // ちえの間: かがり火（日の 道すじ: 東 → 南 → 西 → 北 の じゅん）
 const DIR_NAME = { n: '北', e: '東', s: '南', w: '西' };
 function wisdomSteps(x, d) {
+  if (gateLeft(x)) return trialDone(x, null);
   if (x.flag('c3_wisdom')) return N('かがり火が、あかあかと燃えている。');
+  if (WISDOM_ORDER.every((k) => x.flag(WISDOM_FLAGS[k]))) return wisdomLit(x); // 4つめの すぐ あとに 切れた
   if (x.flag(WISDOM_FLAGS[d])) return N('もう火がついている。');
   const lit = WISDOM_ORDER.filter((k) => x.flag(WISDOM_FLAGS[k]));
   const next = WISDOM_ORDER[lit.length];
@@ -139,8 +153,10 @@ function wisdomSteps(x, d) {
   }
   const steps = [...N(`${DIR_NAME[d]}のかがり火に、手をかざした…。`), ['sfx', 'fire'], ['flag', WISDOM_FLAGS[d]], ['sync'], ...N('かがり火に、火がともった！')];
   if (lit.length + 1 < WISDOM_ORDER.length) return steps;
+  return [...steps, ...wisdomLit(x)];
+}
+function wisdomLit(x) {
   return [
-    ...steps,
     ['flash'], ['sfx', 'sparkle'],
     ...N('4つのかがり火が、一斉に強くかがやいた！', '真ん中の星の台に、光が集まる…！'),
     ...S('不思議な声', '日は昇り、日はしずみ、夜には動かぬ星がかがやく…。\n日と星の道筋を知る者よ。ちえの試練、ここに見届けた。'),
@@ -175,6 +191,112 @@ async function bondPlates(run) {
     ...trialDone({ flag: (f) => !!run.owner.char.flags?.[f] }, 'c3_bond'),
   ]);
 }
+
+// 氷の洞窟の あとの お別れ（まだ 仲間に いる まま 切れたら、部屋の おくの クリスタル・ハクゲンから。カナトコに 着いた 人には もう しない）
+function caveBye() {
+  return [
+    ...S('ユキナ', '{name}さん、ありがとうございました。\nわたしは村へもどって、おじいさまに知らせます。',
+      '東の道の先は、鉱山の町カナトコです。\nどうか、気を付けて…！'),
+    ['sync'], ['unguest', 'yukina'],
+    ...N('ユキナは帰り道の羽で、村へ帰っていった。', '（部屋の奥のクリスタルにふれると、洞窟の入り口へもどれるようだ）'),
+    ['objective', C3_OBJ.mammoth],
+  ];
+}
+const caveLeft = (x) => x.flag('c3_mammoth') && !x.flag('c3_kanatoko') && !!x.guest?.('yukina');
+const orCave = (fn) => Object.assign((x) => (caveLeft(x) ? caveBye() : fn(x)), { storyIf: caveLeft });
+
+// ───────────── 頂上の つづき（イグニアの あと → 竜が 目ざめる → 村へ → ユキナと お別れ）─────────────
+// とちゅうで 切れても、頂上・竜・長老ハクゲンの どれからでも、のこりの 所から（dragonLeft）
+function dragonWakes() {
+  return [
+    ...S('ユキナ', '炎の守り星…！'),
+    ...N('炎の守り星が、まぶしくかがやき始めた――',
+      'そのころ、遠いホシフル村で、守り星の石が。\nカモメ港の風の祭壇で、風の守り星が。\n…一斉に、光をはなった。'),
+    ['flash'], ['sfx', 'sparkle'],
+    ...S('ユキナ', '3つの守り星が、光っている…！\n今です…星の竜さま、目覚めて…！'),
+    ...N('ユキナは、祈りの歌を歌い始めた…。'),
+    ['look', 13.5, 8],
+    ['bgm', 'dragon'],
+    ['shake'],
+    ...N('ピシッ…ピシピシッ…！', '竜を包んでいた氷に、ひびが入っていく…！'),
+    ['flash'], ['sfx', 'blast'],
+    ['flag', 'c3_dragon'], ['sync'],
+    ...dragonHome(),
+  ];
+}
+function dragonHome() {
+  const [sx, sy] = V(25, 7);
+  return [
+    ...N('氷がくだけちり――\n星の竜が、ゆっくりと目を開いた！'),
+    ...S('星の竜アステル', '…長い、長いねむりであった…。\nわが名はアステル。星の竜なり。',
+      '紋章の子らよ。そして、竜のみこユキナよ。\nそなたたちの声は、ずっと聞こえておった。',
+      '炎の守り星を取り戻してくれたこと、礼を言う。\n3つの守り星の光が、わたしをねむりからよびさましたのだ。'),
+    ...S('星の竜アステル', '…四ツ影は、まだ2人いる。\nそして、その奥には、さらに大きなやみがうごめいておる。',
+      '4つ目の守り星は…はるか南の「砂の国」にある。\nいずれ、そなたたちの力が必要になろう。'),
+    ...S('星の竜アステル', 'これからは、わたしがそなたたちの翼となろう。\n風の笛をふけば、いつでもかけつけよう。',
+      'さあ、わが背に乗るがよい。\n竜守りの村まで、送ってゆこう。'),
+    ['fade', 'out'],
+    ['look'],
+    ['teleport', 'north', VIL.x + 16.5, VIL.y + VIL.h + 4.5, 'up'],
+    ['hideMe', true], ['guestHide', true],
+    ['weather', 'snow'],
+    ['actor', 'astel_fly', { sprite: 'sky_dragon', x: VIL.x + 16.5, y: VIL.y + VIL.h + 20, dir: 'up' }],
+    ['fade', 'in'],
+    ...N('星の竜アステルは、みんなを背中に乗せて、空高く舞い上がった！'),
+    ['move', 'astel_fly', [[VIL.x + 16.5, VIL.y + VIL.h + 4], [VIL.x + 16.5, VIL.y + 8]]],
+    ['fade', 'out'],
+    ['remove', 'astel_fly'], ['hideMe', false], ['guestHide', false], ['weather'],
+    ['teleport', 'north', sx, sy, 'up'],
+    ['bgm', 'snowtown'],
+    ['actor', 'elder_c', { sprite: 'dragon_elder', x: sx - 2, y: sy - 1, dir: 'right' }],
+    ['actor', 'yukina_c', { sprite: 'yukina', x: sx + 1.5, y: sy - 1, dir: 'left' }],
+    ['actor', 'priest_c', { sprite: 'shrine_priest', x: sx - 2, y: sy - 3, dir: 'right' }],
+    ['fade', 'in'],
+    ...S('長老ハクゲン', 'おお…おお…！星の竜さまが、空を…！\nユキナ、紋章の子らよ…よくぞ…よくぞ…！'),
+    ['takeItem', 'fire_star', 1],
+    ...N('炎の守り星を、竜のほこらの祭壇にもどした――'),
+    ['flag', C3_GIFT], ['flag', C3_BYE], ['flag', 'c3_clear'], ['sync'],
+    ...clearGift(),
+    ...yukinaBye(),
+  ];
+}
+// もう 門を 通って 山に いるのに ユキナが いない セーブ（第3章の 間だけ。あそびに 入る 時に 呼ぶ。world.js）
+export function rejoinYukina(c) {
+  if (c.flags.c3_peak && !c.flags.c3_clear && !c.guests.includes('yukina')) c.guests.push('yukina');
+}
+// お礼と お別れが まだ の しるし（クリアの しるしと いっしょに 立ち、すんだら 消える）
+const C3_GIFT = 'c3_gift_wait', C3_BYE = 'c3_bye_wait';
+function clearGift() {
+  return [
+    ['flash'], ['sfx', 'sparkle'],
+    ...N('炎の守り星が、温かくかがやいた。\n山からふきおろす風が、優しくなっていく…。'),
+    ...S('長老ハクゲン', '星竜山の氷も、もうとけることはないじゃろう。\n村を代表して、礼を言わせてくだされ。'),
+    ['gold', 3000],
+    ['item', 'star_shard', 5],
+    ['unflag', C3_GIFT],
+  ];
+}
+function yukinaBye() {
+  return [
+    ...S('ユキナ', '{name}さん、本当にありがとうございました。\nわたしは、村で竜のみこのお役目を続けます。',
+      'また、いつでも村に来てくださいね。\nわたし、ずっと待っています！'),
+    ['sync'], ['unguest', 'yukina'], ['unflag', C3_BYE],
+    ['remove', 'elder_c'], ['remove', 'yukina_c'], ['remove', 'priest_c'],
+    ['chapter', '第3章「星の竜がねむる山」', 'クリア！'],
+    ...N('――次の冒険は第4章――'),
+    ...N('（これからは、風の笛で星の竜アステルを呼べる！\n竜は大鳥より速く飛べて、シロガネ地方の山の上も、どこでも飛べるよ）'),
+    // 第4章へ（長老ハクゲンに もう一度 話すと はじまる。story-ch4.js）
+    ['if', (x) => x.flag('c4_start'), [], [['objective', C4_LEAD_OBJECTIVE]]], // 第4章を もう 始めた 人の 目標は もどさない
+  ];
+}
+export const byeLeft = (x) => x.flag(C3_BYE) && !!x.guest?.('yukina');
+const dragonLeft = (x) => (x.flag('c3_ignia') && !x.flag('c3_clear')) || byeLeft(x);
+// のこりの 場面（here … 頂上に いる。村から なら、頂上へ もどってから）
+export function dragonRest(x, here = true) {
+  if (x.flag('c3_clear')) return [...(x.flag(C3_GIFT) ? clearGift() : []), ...yukinaBye()];
+  return [...(here ? [] : [['fade', 'out'], ['teleport', 'peak_top', 13.5, 13.5, 'up'], ['bgm', null], ['fade', 'in']]), ...(x.flag('c3_dragon') ? dragonHome() : dragonWakes())];
+}
+const orDragon = (fn, here) => Object.assign((x) => (dragonLeft(x) ? dragonRest(x, here) : fn(x)), { storyIf: dragonLeft });
 
 export const CH3_SCRIPTS = {
   // ───────────── はじまり（ホシフル村の ホシミばあちゃん）─────────────
@@ -227,6 +349,8 @@ export const CH3_SCRIPTS = {
   },
 
   c3_elder: (x) => {
+    if (dragonLeft(x)) return dragonRest(x, false);
+    if (caveLeft(x)) return caveBye();
     if (!x.flag('c3_village')) return S('長老ハクゲン', 'ようこそ、竜守りの村へ。わしは長老のハクゲンじゃ。');
     if (!x.flag('c3_elder')) {
       return [
@@ -399,10 +523,11 @@ export const CH3_SCRIPTS = {
   c3_tunnel: () => N('トンネルが、くずれた岩でふさがっている…。\nこれでは通れない。'),
   c3_rope: () => N('「この先、炎の山。立ち入り禁止」\nと書かれたさくがある。'),
   c3_seal: () => N('不思議な炎が、神殿の入り口をふさいでいる…！', '近づくと、激しい熱でおしもどされてしまう。'),
-  c3_dragon_gate: (x) => {
+  c3_dragon_gate: orGate((x) => {
     const n = trialCount(x, null);
     return N('大きな竜の門だ。\n門には、3つの竜の紋章が刻まれている。', n ? `3つの紋章のうち、${n}つが光っている。` : '紋章は、どれも光っていない…。');
-  },
+  }),
+  c3_yukina_gate: Object.assign((x) => (yukinaMissing(x) ? yukinaJoins() : []), { storyIf: yukinaMissing }),
   c3_mammoth_calm: (x) => [
     ...S('ブリザマンモス', 'パオ～ン♪'),
     ...N('ブリザマンモスは、うれしそうに鼻をふった。'),
@@ -440,20 +565,16 @@ export const CH3_SCRIPTS = {
       ...N('ブリザマンモスは、のっしのっしと洞窟を出ていった…。'),
       ['flag', 'c3_mammoth'], ['sync'],
       ['bgm', 'cave'],
-      ...S('ユキナ', '{name}さん、ありがとうございました。\nわたしは村へもどって、おじいさまに知らせます。',
-        '東の道の先は、鉱山の町カナトコです。\nどうか、気を付けて…！'),
-      ['sync'], ['unguest', 'yukina'],
-      ...N('ユキナは帰り道の羽で、村へ帰っていった。', '（部屋の奥のクリスタルにふれると、洞窟の入り口へもどれるようだ）'),
-      ['objective', C3_OBJ.mammoth],
+      ...caveBye(),
     ];
   },
-  c3_return_crystal: () => [
+  c3_return_crystal: orCave(() => [
     ...N('不思議なクリスタルだ。\n手をかざすと、温かい光に包まれる…。'),
     ['choice', '洞窟の入り口へもどる？', ['もどる', 'やめる'], [
       [['sfx', 'sparkle'], ['fade', 'out'], ['teleport', 'ice_cave1', 6.5, 31.5, 'down'], ['fade', 'in']],
       [],
     ]],
-  ],
+  ]),
 
   // ───────────── 鉱山の町カナトコ ─────────────
   c3_kanatoko_arrive: () => [
@@ -668,7 +789,7 @@ export const CH3_SCRIPTS = {
       ...N('フレアードは、炎となって消えていった…。'),
       ['shake'],
       ...N('遠くで、何かが消えるような音がした…！'),
-      ['flag', 'c3_flare'], ['sync'],
+      ['flag', 'c3_flare'], ['give', ['gold', 2000], ['item', 'seed_hp', 1]], ['sync'],
       ['fade', 'out'],
       ['teleport', 'north', ox, oy, 'up'],
       ['bgm', 'snowtown'],
@@ -677,8 +798,7 @@ export const CH3_SCRIPTS = {
       ...S('湯守りのおばば', 'おお、無事だったかい！\n炎の山の赤い光が、すうっと消えていったよ。',
         'それにな、竜守りの村から知らせが来たよ。\n神殿の入り口をふさいでいた炎が、消えたそうじゃ！'),
       ...S('湯守りのおばば', 'これは、里のみんなからのお礼じゃよ。'),
-      ['gold', 2000],
-      ['item', 'seed_hp', 1],
+      ['got', ['gold', 2000], ['item', 'seed_hp', 1]],
       ...S('湯守りのおばば', '竜の試練の神殿は、竜守りの村の北の門を出て、西じゃ。\nさあ、行っておいで！'),
       ['remove', 'obaba_c'],
       ['objective', C3_OBJ.flare],
@@ -695,7 +815,7 @@ export const CH3_SCRIPTS = {
     ['flag', 'c3_temple'],
     ['objective', C3_OBJ.temple],
   ],
-  c3_temple_keeper: (x) => {
+  c3_temple_keeper: orGate((x) => {
     const n = trialCount(x, null);
     if (x.flag('c3_gate')) return S('神殿の守り人', '竜の門は、開かれた。\n星竜山の頂上へ…星の竜が、そなたたちを待っておる。');
     const hints = [];
@@ -703,7 +823,7 @@ export const CH3_SCRIPTS = {
     if (!x.flag('c3_wisdom')) hints.push('ちえの間では、日と星の道筋を思い出すのじゃ。\n日は東からのぼり、南を通って、西へしずむ…。');
     if (!x.flag('c3_bond')) hints.push('きずなの間には、3つのスイッチがある。\n仲間と心を合わせて、一緒に乗るのじゃ。');
     return S('神殿の守り人', `わしは神殿の守り人。\n3つの試練のうち、そなたたちは${n}つを乗り越えておる。`, ...hints.slice(0, 2), 'つかれたら、そこの泉で休んでいくがよい。');
-  },
+  }),
   c3_temple_statue: (x) => N(`竜の像だ。目に、3つの宝玉がはめこまれている。\n${trialCount(x, null)}つの宝玉が光っている。`),
   c3_courage_statue: () => N('竜の像だ。\n「おそれを知りて、なお進め」と刻まれている。'),
   c3_courage_event: (x) => [
@@ -720,14 +840,14 @@ export const CH3_SCRIPTS = {
     ...N('勇気の宝玉が光った！'),
     ...trialDone(x, 'c3_courage'),
   ],
-  c3_wz_altar: (x) => (x.flag('c3_wisdom')
+  c3_wz_altar: orGate((x) => (x.flag('c3_wisdom')
     ? N('星の形の台が、優しく光っている。')
-    : N('星の形の台がある。', '「日と星の道筋のとおりに、火をともせ」\nと刻まれている。', '（周りの4つのかがり火を、調べてみよう）')),
+    : N('星の形の台がある。', '「日と星の道筋のとおりに、火をともせ」\nと刻まれている。', '（周りの4つのかがり火を、調べてみよう）'))),
   c3_wz_n: (x) => wisdomSteps(x, 'n'),
   c3_wz_e: (x) => wisdomSteps(x, 'e'),
   c3_wz_s: (x) => wisdomSteps(x, 's'),
   c3_wz_w: (x) => wisdomSteps(x, 'w'),
-  c3_bond_plate: () => [['call', bondPlates]],
+  c3_bond_plate: (x) => (gateLeft(x) ? trialDone(x, null) : x.flag('c3_bond') ? [] : [['call', bondPlates]]),
   c3_bond_statue: (x) => (x.flag('c3_bond')
     ? N('竜の像が、温かい光に包まれている。')
     : N('竜の像だ。', '「心を1つに。3つのしるしに、共に立て」\nと刻まれている。')),
@@ -751,101 +871,44 @@ export const CH3_SCRIPTS = {
     ? S('山男のガンテ', '頂上の上を、星の竜が飛んでいったぞ！\n長生きはするもんだなあ！')
     : S('山男のガンテ', '頂上まで、あと少しだ。\nだが、ここから先は、もっと寒いぞ。',
       '水晶のほらあなをぬけたら、頂上への道だ。\n山の上では、星の模様のワイバーンに気を付けな。')),
-  c3_dragon_sleep: () => N('氷に包まれた、大きな竜がねむっている…。'),
-  c3_dragon_awake: () => S('星の竜アステル', '紋章の子らよ。\n風の笛をふけば、いつでもかけつけよう。'),
+  c3_dragon_sleep: orDragon(() => N('氷に包まれた、大きな竜がねむっている…。')),
+  c3_dragon_awake: orDragon(() => S('星の竜アステル', '紋章の子らよ。\n風の笛をふけば、いつでもかけつけよう。')),
 
   // ───────────── 頂上（イグニア と 星の竜）─────────────
-  c3_ignia_event: () => {
-    const [sx, sy] = V(25, 7);
-    return [
-      ['bgm', null],
-      ['look', 13.5, 8],
-      ...N('頂上には、氷に包まれた、大きな竜がねむっていた…。'),
-      ...S('ユキナ', 'あれが…星の竜さま…！'),
-      ['look', 13.5, 12],
-      ...N('そのとき――'),
-      ['shake'], ['sfx', 'fire'], ['flash'],
-      ['flag', 'c3_ignia_here'], ['sync'],
-      ...S('炎の魔女イグニア', 'ふふふ…ようこそ、星竜山の頂上へ。',
-        'わたくしは四ツ影の1人、炎の魔女イグニア。\nストルムも、フレアードも…だらしないこと。',
-        'この炎の守り星の力で、竜のねむる万年氷を、とかしつくしてあげるわ。\n竜が目覚める前に…その命ごと、ね。'),
-      ...S('ユキナ', 'そんなこと、させません！'),
-      ...S('炎の魔女イグニア', 'あら、竜のみこ。あなたの歌も、ここでおしまいよ。\nさあ…炎に包まれなさい！'),
-      ['bgm', 'boss3'],
-      ['battle', 'flame_witch'],
-      ['bgm', null],
-      ...S('炎の魔女イグニア', 'くっ…！やるわね…。', 'でも…これで終わりだと思って？'),
-      ['flash'], ['shake'], ['sfx', 'fire'],
-      ...N('イグニアの体を、激しい炎が包み込んだ！', 'イグニアは、真の姿をあらわした！'),
-      ...S('ユキナ', 'みなさん、負けないで…！\n星の竜さま、どうか力を…！'),
-      ['sfx', 'heal'], ['heal'],
-      ...N('ユキナの祈りの歌がひびいた…！\nみんなのHPとMPが、すっかり回復した！'),
-      ['bgm', 'boss3'],
-      ['battle', 'flame_witch_true'],
-      ['bgm', null],
-      ...S('イグニア', 'そんな…わたくしの炎が…！',
-        '…覚えておきなさい。四ツ影は、まだ2人いる…。\n「あのお方」が目覚めれば…この世界は…。'),
-      ['flash'], ['hideNpc', 'ignia'],
-      ...N('イグニアは、黒い炎となって消えていった…。', 'あとには、赤くかがやく星が残されていた。'),
-      ['item', 'fire_star', 1], ['sfx', 'sparkle'],
-      ['flag', 'c3_ignia'], ['sync'],
-      ...S('ユキナ', '炎の守り星…！'),
-      ...N('炎の守り星が、まぶしくかがやき始めた――',
-        'そのころ、遠いホシフル村で、守り星の石が。\nカモメ港の風の祭壇で、風の守り星が。\n…一斉に、光をはなった。'),
-      ['flash'], ['sfx', 'sparkle'],
-      ...S('ユキナ', '3つの守り星が、光っている…！\n今です…星の竜さま、目覚めて…！'),
-      ...N('ユキナは、祈りの歌を歌い始めた…。'),
-      ['look', 13.5, 8],
-      ['bgm', 'dragon'],
-      ['shake'],
-      ...N('ピシッ…ピシピシッ…！', '竜を包んでいた氷に、ひびが入っていく…！'),
-      ['flash'], ['sfx', 'blast'],
-      ['flag', 'c3_dragon'], ['sync'],
-      ...N('氷がくだけちり――\n星の竜が、ゆっくりと目を開いた！'),
-      ...S('星の竜アステル', '…長い、長いねむりであった…。\nわが名はアステル。星の竜なり。',
-        '紋章の子らよ。そして、竜のみこユキナよ。\nそなたたちの声は、ずっと聞こえておった。',
-        '炎の守り星を取り戻してくれたこと、礼を言う。\n3つの守り星の光が、わたしをねむりからよびさましたのだ。'),
-      ...S('星の竜アステル', '…四ツ影は、まだ2人いる。\nそして、その奥には、さらに大きなやみがうごめいておる。',
-        '4つ目の守り星は…はるか南の「砂の国」にある。\nいずれ、そなたたちの力が必要になろう。'),
-      ...S('星の竜アステル', 'これからは、わたしがそなたたちの翼となろう。\n風の笛をふけば、いつでもかけつけよう。',
-        'さあ、わが背に乗るがよい。\n竜守りの村まで、送ってゆこう。'),
-      ['fade', 'out'],
-      ['look'],
-      ['teleport', 'north', VIL.x + 16.5, VIL.y + VIL.h + 4.5, 'up'],
-      ['hideMe', true], ['guestHide', true],
-      ['weather', 'snow'],
-      ['actor', 'astel_fly', { sprite: 'sky_dragon', x: VIL.x + 16.5, y: VIL.y + VIL.h + 20, dir: 'up' }],
-      ['fade', 'in'],
-      ...N('星の竜アステルは、みんなを背中に乗せて、空高く舞い上がった！'),
-      ['move', 'astel_fly', [[VIL.x + 16.5, VIL.y + VIL.h + 4], [VIL.x + 16.5, VIL.y + 8]]],
-      ['fade', 'out'],
-      ['remove', 'astel_fly'], ['hideMe', false], ['guestHide', false], ['weather'],
-      ['teleport', 'north', sx, sy, 'up'],
-      ['bgm', 'snowtown'],
-      ['actor', 'elder_c', { sprite: 'dragon_elder', x: sx - 2, y: sy - 1, dir: 'right' }],
-      ['actor', 'yukina_c', { sprite: 'yukina', x: sx + 1.5, y: sy - 1, dir: 'left' }],
-      ['actor', 'priest_c', { sprite: 'shrine_priest', x: sx - 2, y: sy - 3, dir: 'right' }],
-      ['fade', 'in'],
-      ...S('長老ハクゲン', 'おお…おお…！星の竜さまが、空を…！\nユキナ、紋章の子らよ…よくぞ…よくぞ…！'),
-      ['takeItem', 'fire_star', 1],
-      ...N('炎の守り星を、竜のほこらの祭壇にもどした――'),
-      ['flag', 'c3_clear'], ['sync'],
-      ['flash'], ['sfx', 'sparkle'],
-      ...N('炎の守り星が、温かくかがやいた。\n山からふきおろす風が、優しくなっていく…。'),
-      ...S('長老ハクゲン', '星竜山の氷も、もうとけることはないじゃろう。\n村を代表して、礼を言わせてくだされ。'),
-      ['gold', 3000],
-      ['item', 'star_shard', 5],
-      ...S('ユキナ', '{name}さん、本当にありがとうございました。\nわたしは、村で竜のみこのお役目を続けます。',
-        'また、いつでも村に来てくださいね。\nわたし、ずっと待っています！'),
-      ['sync'], ['unguest', 'yukina'],
-      ['remove', 'elder_c'], ['remove', 'yukina_c'], ['remove', 'priest_c'],
-      ['chapter', '第3章「星の竜がねむる山」', 'クリア！'],
-      ...N('――次の冒険は第4章――'),
-      ...N('（これからは、風の笛で星の竜アステルを呼べる！\n竜は大鳥より速く飛べて、シロガネ地方の山の上も、どこでも飛べるよ）'),
-      // 第4章へ（長老ハクゲンに もう一度 話すと はじまる。story-ch4.js）
-      ['objective', C4_LEAD_OBJECTIVE],
-    ];
-  },
+  c3_ignia_event: orDragon((x) => [
+    ['bgm', null],
+    ['look', 13.5, 8],
+    ...N('頂上には、氷に包まれた、大きな竜がねむっていた…。'),
+    ...S('ユキナ', 'あれが…星の竜さま…！'),
+    ['look', 13.5, 12],
+    ...N('そのとき――'),
+    ['shake'], ['sfx', 'fire'], ['flash'],
+    ['flag', 'c3_ignia_here'], ['sync'],
+    ...S('炎の魔女イグニア', 'ふふふ…ようこそ、星竜山の頂上へ。',
+      'わたくしは四ツ影の1人、炎の魔女イグニア。\nストルムも、フレアードも…だらしないこと。',
+      'この炎の守り星の力で、竜のねむる万年氷を、とかしつくしてあげるわ。\n竜が目覚める前に…その命ごと、ね。'),
+    ...S('ユキナ', 'そんなこと、させません！'),
+    ...S('炎の魔女イグニア', 'あら、竜のみこ。あなたの歌も、ここでおしまいよ。\nさあ…炎に包まれなさい！'),
+    ['bgm', 'boss3'],
+    ['battle', 'flame_witch'],
+    ['bgm', null],
+    ...S('炎の魔女イグニア', 'くっ…！やるわね…。', 'でも…これで終わりだと思って？'),
+    ['flash'], ['shake'], ['sfx', 'fire'],
+    ...N('イグニアの体を、激しい炎が包み込んだ！', 'イグニアは、真の姿をあらわした！'),
+    ...S('ユキナ', 'みなさん、負けないで…！\n星の竜さま、どうか力を…！'),
+    ['sfx', 'heal'], ['heal'],
+    ...N('ユキナの祈りの歌がひびいた…！\nみんなのHPとMPが、すっかり回復した！'),
+    ['bgm', 'boss3'],
+    ['battle', 'flame_witch_true'],
+    ['bgm', null],
+    ...S('イグニア', 'そんな…わたくしの炎が…！',
+      '…覚えておきなさい。四ツ影は、まだ2人いる…。\n「あのお方」が目覚めれば…この世界は…。'),
+    ['flash'], ['hideNpc', 'ignia'],
+    ...N('イグニアは、黒い炎となって消えていった…。', 'あとには、赤くかがやく星が残されていた。'),
+    ['item', 'fire_star', 1], ['sfx', 'sparkle'],
+    ['flag', 'c3_ignia'], ['sync'],
+    ...dragonWakes(),
+  ]),
 };
 
 // ───── ホシフル村の 人に たす ことば ─────

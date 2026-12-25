@@ -20,15 +20,16 @@ const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
 // 章の ごほうび（しるしの すぐ あとに おく）: その 場の 人は いつもの「手に入れた！」。同じ パーティーで 章の 土地に いて、その 場に いない 人（となりの 山・話の とちゅう・通信が 切れて いる）にも 同じ 時に 1回だけ
-export const share16 = (list, land = /^c16/) => ['call', (run) => {
+export const share16 = (list, land = /^c16/, own = null) => ['call', (run) => { // land … その 章の 地図の 名前・own … もらったら きえる 1人ずつの しるし（story-c16c.js の 坂）
   const w = run.world, p = partyOf(w, run.owner);
-  for (const id of p?.members || []) {
-    const m = w.sessions.get(id);
-    if (!m?.inWorld || !land.test(m.map || '') || run.everyone.includes(m)) continue;
+  for (const m of new Set([run.owner, ...(p?.members || []).map((id) => w.sessions.get(id))])) {
+    if (!m?.inWorld || !(m === run.owner || land.test(m.map || '')) || run.everyone.includes(m)) continue; // もちぬし（しるしが 付く 人）は どこに いても
     for (const [item, n] of list) addItem(m.char, item, n);
+    if (own) delete m.char.flags[own];
     w.sendSelf(m);
     if (!m.away) w.send(m, { t: 'toast', text: `${run.init.char.name}の所から、おすそわけ！\n${list.map(([item, n]) => `${ITEMS[item].name}を${n}個`).join('、')}手に入れた` });
   }
+  if (own) for (const m of run.everyone) delete m.char.flags[own];
   w.markDirty();
 }];
 export const spoils16 = (...list) => [share16(list), ...list.map(([item, n]) => ['item', item, n])];

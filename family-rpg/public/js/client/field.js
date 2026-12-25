@@ -183,7 +183,7 @@ export function playerSprite(look, job, dir, frame, eq, res = 4) {
 // 大きな 魔物（ヴァルドラゴン など）も、ついてくる ときは 主人公を かくさない ように 24ドットまで
 const monFlip = new WeakMap();
 const monFlipV = new WeakMap();
-const FOLLOW_MAX = 24;
+export const FOLLOW_MAX = 24;
 // 通った 道（o.trail。新しい ほうが 先）を、今の いち（o.x, o.y）から want マス もどった ところ（点の 間は なめらかに）
 export function trailAt(o, want) {
   let acc = 0;
@@ -1012,6 +1012,7 @@ export class Field {
   liveLift(a) {
     if (!a.live) return a.lift || 0;
     if (a.live === 'held') return (a.lift || 0) / (this.view === '3d' ? 0.574 : 1); // 第3章: 立てた 絵（王）の 手に のる 物。2.5D でも 画面での 高さを そろえる
+    if (String(a.live).startsWith('up:')) return (a.lift || 0) + Number(a.live.slice(3)) / (this.view === '3d' ? 0.574 : 1) + Math.sin(this.time / 435) * 0.11; // 第3章: 'up:N' … lift の 上に、画面での 高さで N マス（ぼうしに のる 竜の子・空へ 上る 川）。2D でも 2.5D でも 同じ 所に 見える
     const t = this.time / 1000 + a.id.length * 1.7 + a.id.charCodeAt(a.id.length - 1) * 0.37;
     return (a.lift || 0) + (a.live === 'light' ? Math.sin(t * 2.3) * 0.11 : a.live === 'steam' ? (t * 0.55 % 1) * 0.6 : Math.max(0, Math.sin(t * 1.9)) * 0.05);
   }

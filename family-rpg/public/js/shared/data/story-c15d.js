@@ -25,7 +25,8 @@ const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
 const VIL = C15C_MAP.village, { bone: BONE, deep: DEEP, run: RUN } = C15D_MAP;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の 文を 読み終わってから しるし（とちゅうで 切れたら、場面の はじめから）
+const markNow = (f) => [['flag', f], ['sync']]; // 戦い・名前・ごほうびの すぐ あと（やり直すと 2回に なる・止まる 所）は 先に しるし
 const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 const STEP = () => [['sfx', 'c15_stomp'], ['shake']];
 // 相棒と 王（王は 名前が 'king' の 役者。絵は client/render/c15d-king.js が かく。しぐさは 絵の 名前の おわり）
@@ -159,8 +160,8 @@ const hideEnd = () => [
   ...S(SP, 'ねえ。あの王様、だれの事も、\nつかまえる気、なかったよ。'),
   ...S(NO, '…ああ。\nおれたちの、もっと向こうを、見てた。'),
   ...S(CZ, '北に、道が続いてます。\n…足跡が、何度も、行ったり来たり。'),
-  ['item', 'star_shard', 12],
-  ...mark(C15D.hide), objStep(),
+  ['item', 'star_shard', 12, 'away'], // 遊びの 終わりに 切れて いた 人も
+  ...markNow(C15D.hide), objStep(),
 ];
 
 // ───── 1 王の 巣 ─────
@@ -210,8 +211,8 @@ const shipScene = () => [
   ...S(NO, '毛布が、三枚だったな。'),
   ...S(SP, 'うん。\nだから、この子、温かいんだよ。'),
   ...S(CZ, '早く、返しに行きましょう。\n…こんなに、待ってるんですから。'),
-  ['item', 'star_sand', 12],
-  ['flag', C15D_MARK.ship], ...mark(C15D.egg), objStep(),
+  ['sync'], ['item', 'star_sand', 12],
+  ['flag', C15D_MARK.ship], ...markNow(C15D.egg), objStep(),
 ];
 
 // ───── カゲバシリの 群れ（谷の 奥の 手前）─────
@@ -227,7 +228,7 @@ const packScene = (first) => [
     ...S(NO, '背中を、くっつけろ！\n後ろから、来るぞ！'),
   ] : N('夜の色の竜たちが\nまた道をふさいだ。')),
   ...showMon(C15D_BATTLE.pack), ['battle', C15D_BATTLE.pack], ['showMon', null],
-  ...mark(C15D_MARK.pack),
+  ...markNow(C15D_MARK.pack),
   ...N('長は毛布の上から\nもう一度においをかいだ。'),
   ...N('それから先に立って歩きだした。\n時々、後ろを確かめるみたいに。'),
   ...S(SP, '…送って、くれるの？'),
@@ -258,7 +259,7 @@ const kingScene = (first) => [
     TALL, king(...KG, 'left'), ...S(NO, '口を開けたら、あの骨だ。\nかまれる前に、みんなで立てるぞ！'),
   ] : N('王はまだこちらをにらんでいる。\n卵は{buddy}が守っている。')),
   ...showMon(C15D_BATTLE.king), ['battle', C15D_BATTLE.king], ['showMon', null],
-  ...mark(C15D_MARK.roar),
+  ...markNow(C15D_MARK.roar),
   ...returnScene(),
 ];
 // 戦いの あと（とちゅうで 切れても ここから）
@@ -299,8 +300,8 @@ const returnScene = (again) => [
   ...S(SP, '…くれるの？'),
   ...S(CZ, 'これ、絶対、\n「ありがとう」、ですよね。'),
   ...S(NO, '太鼓が無くても、分かるもんだな。'),
-  ['item', 'star_shard', 15], ['item', 'silver_shard', 15],
-  ['flag', C15D_MARK.kneel], ...mark(C15D.king), objStep(),
+  ['sync'], ['item', 'star_shard', 15], ['item', 'silver_shard', 15],
+  ['flag', C15D_MARK.kneel], ...markNow(C15D.king), objStep(),
   ['fade', 'out'], ...['king', 'bd', 'eg', 'fs', 'f2'].map((k) => ['remove', k]), ['guestHide', false], ['look'], ['fade', 'in'],
   ['bgm', 'resume'],
 ];

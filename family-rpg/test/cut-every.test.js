@@ -9,7 +9,7 @@ import { ACTS15 } from './cut-acts-c15.mjs';
 
 const BAD = new Set(['stuck', 'frozen', 'far', 'error', 'state', 'objective']);
 const HANDS = { c15b: ['群れの 遊び', '背中の 1日 → 渡り鳥の 岩'], c15c: ['合図 2', '食べっこ', 'おりを 5つ'], c15d: ['足音の 道', '背中で 走る → 章の 終わり'] };
-const KNOWN = [/^c15b 風切り/, /^c15d 船団と 卵/, /^c15d 王/]; // ごほうびが 2回に なる 所（とちゅうで 3分より 長く 切れた 時だけ）
+const KNOWN = [];
 const say = (r) => `${r.act} ${r.stage} ${r.n}/${r.of} ${r.mode}${r.who} ${r.label}: ${r.kind} ${r.text}`;
 const check = (r) => {
   assert.deepEqual(r.rows.filter((q) => BAD.has(q.kind)).map(say), []);

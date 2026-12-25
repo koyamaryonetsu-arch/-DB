@@ -49,3 +49,10 @@ test('開いた あと: 第2章が 始まる までは 店・場所が「まだ�
   assert.ok(r.kids > 10); assert.deepEqual(r.a, []); assert.deepEqual(r.b, []); assert.equal(r.c15, false);
   assert.equal(r.known, 16); assert.ok(r.old);
 });
+
+test('2つの 山に 分かれた 時: 手伝いの 人の 画面は、自分の いる 山の 目標（リーダーの しるしで）', () => {
+  const r = run(`import { objectiveOf } from './public/js/client/quest-eyes.js'; import { C16B_OBJ, C16C_OBJ } from './public/js/shared/data/c16bc-objective.js';
+    const on = ['c16_act1', 'c16b_start', 'c16b_lamp', 'c16c_start'], g = (map, lead) => ({ me: { flags: lead ? {} : Object.fromEntries(on.map((f) => [f, true])), objective: lead ? 'x' : C16B_OBJ.lamp }, party: { objective: C16B_OBJ.lamp }, worldFlagSet: new Set(on), field: { mapId: map }, visitingLeader: () => (lead ? { name: 'ソラ' } : null) });
+    console.log(JSON.stringify([objectiveOf(g('c16c_1', true)) === C16C_OBJ.start, objectiveOf(g('c16b_1', true)) === C16B_OBJ.lamp, objectiveOf(g('c16a_valley', true)) === C16B_OBJ.lamp, objectiveOf(g('c16c_1', false)) === C16C_OBJ.start]));`);
+  assert.deepEqual(r, [true, true, true, true]);
+});
