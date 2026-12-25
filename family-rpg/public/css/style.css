@@ -296,8 +296,10 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
   padding: 0.3em 0.7em;
   line-height: 1.4;
   cursor: pointer;
+  transition: opacity 0.2s;
 }
 .hud-obj b { color: var(--accent); font-weight: normal; }
+.hud-obj.faint { opacity: 0.25; } /* 自分が 下に いる 時（ui/hud.js の fadeObjective） */
 
 .hud-map {
   position: absolute;
