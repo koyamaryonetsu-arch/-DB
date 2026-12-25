@@ -12,7 +12,7 @@ export const solidAt = (L, x, y) => cellAt(L, Math.floor(x), Math.floor(y)) === 
 
 export const newBody = (x, y) => ({ x, y, vx: 0, vy: 0, face: 1, ground: true, on: null, coy: 0, buf: 0, rise: false, lock: 0 });
 // 1歩（dt 秒・1/60 くらい まで）。inp { dx: -1〜1, jump: 今 押した, held: 押して いる }
-//   plats … 動く 床（乗る 床・つたの 段・家族の 肩）{ id, x0, x1, y, dx, dy }（dx・dy … この 1歩で 動いた 分）
+//   plats … 動く 床（乗る 床・つたの 段・家族の 肩）{ id, x0, x1, y, dx, dy }（dx・dy … この 1歩で 動いた 分。step … 歩いて そのまま 乗れる 高さ）
 //   返す: 'jump' | 'land' | null
 export function stepBody(b, inp, dt, L, plats = []) {
   let ev = null;
@@ -44,7 +44,7 @@ export function stepBody(b, inp, dt, L, plats = []) {
       const c = cellAt(L, Math.floor(X), r);
       if (c && r >= y0 - 0.02 && r <= y1 && (top === null || r < top)) { top = r; on = null; }
     }
-    for (const p of plats) if (b.x + PH.half > p.x0 && b.x - PH.half < p.x1 && y0 - (p.dy || 0) <= p.y + (b.on === p.id ? 0.3 : 0.14) && y1 >= p.y - (b.on === p.id ? 0.3 : 0) && (top === null || p.y <= top)) { top = p.y; on = p.id; }
+    for (const p of plats) if (b.x + PH.half > p.x0 && b.x - PH.half < p.x1 && y0 - (p.dy || 0) <= p.y + (b.on === p.id ? 0.3 : was && p.step ? p.step : 0.14) && y1 >= p.y - (b.on === p.id ? 0.3 : 0) && (top === null || p.y <= top)) { top = p.y; on = p.id; }
     if (top !== null) { b.y = top; b.vy = 0; b.ground = true; b.on = on; if (!was) ev = 'land'; } else { b.y = y1; b.on = null; }
   } else {
     const r = Math.floor(y1 - PH.tall);

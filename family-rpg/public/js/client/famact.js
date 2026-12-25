@@ -249,7 +249,7 @@ export class SideGame {
   // 動く 床: 乗る 床・つたの 段・立って いる 家族の 肩
   plats(t, dt) {
     const s = this.st, out = [], q0 = dt * 0.009;
-    for (const l of s.L.lifts) { const q = s.lifts.get(l.id), y0 = q.yy ?? liftY(l, q, t), y1 = liftY(l, q, t), y = Math.abs(y1 - y0) > 3 ? y1 : y0 + cl(y1 - y0, -q0, q0); out.push({ id: l.id, x0: l.x0, x1: l.x1, y, dx: 0, dy: y - y0 }); q.yy = y; }
+    for (const l of s.L.lifts) { const q = s.lifts.get(l.id), y0 = q.yy ?? liftY(l, q, t), y1 = liftY(l, q, t), y = Math.abs(y1 - y0) > 3 ? y1 : y0 + cl(y1 - y0, -q0, q0); out.push({ id: l.id, x0: l.x0, x1: l.x1, y, dx: 0, dy: y - y0, step: 0.34 }); q.yy = y; for (const o of s.ps.values()) if (o !== s.my && o.on === l.id && Math.abs(o.y - y) < 1) o.y = y; }
     for (const v of s.L.vines) if (vineP(s.vines.get(v.id), t) >= 1) out.push({ id: v.id, x0: v.x0, x1: v.x1, y: v.y, dx: 0, dy: 0 });
     for (const o of s.ps.values()) { if (o === s.my || o.down || o.away || !o.buf.length) continue; const y = o.y - 1.42, on = s.b.on === `p${o.i}`; if (on || o.act === 0) out.push({ id: `p${o.i}`, x0: o.x - 0.42, x1: o.x + 0.42, y, dx: on ? o.x - (o.px ?? o.x) : 0, dy: y - (o.py ?? y) }); o.px = o.x; o.py = y; }
     return out;
@@ -434,7 +434,7 @@ export class SideGame {
     const blink = me && now < s.inv && now > s.start + 1600 ? (Math.floor(now / 70) % 2 ? 0.35 : 1) : 1;
     if (o.act < 2) shadow(x, X, Y - 0.02, 0.5);
     putHero(x, c, X, Y, o.face, { sx, sy, rot, a: blink });
-    if (sw < 1 && !o.A.fly) slash(x, o.arm, X, Y, o.face, sw * 1.25, o.sw.n % 2);
+    if (sw < 1 && !o.A.fly) slash(x, o.arm, X, Y, o.face, 0.16 + sw * 1.1, o.sw.n % 2);
     if (!me) { words(x, o.name, X, Y - 2.05, 0.4, '#dff3ff'); }
   }
   drawFoe(x, f, t, now, cx, vw) {
@@ -442,7 +442,7 @@ export class SideGame {
     if (f.dead) { const u = (now - f.dead) / 420; if (u < 1 && f.die) { const c = this.art.mon(K.art, MF.hurt, K.tall); if (c) putMon(x, c, f.die.x + f.die.d * u * 3.2, f.die.y - Math.sin(u * 2.4) * 1.6, f.die.d, { rot: f.die.d * u * 7, a: 1 - u, sx: 1 - u * 0.4, sy: 1 - u * 0.4, white: u < 0.2 ? this.art.white(c) : null }); } return; }
     const p = foePos(f.kind, f.seg, t), X = p.x + f.ox, Y = p.y + f.oy; if (X < cx - 2 || X > cx + vw + 2) return;
     const hitU = (now - f.flash) / 240, i = hitU < 1 ? MF.hurt : Math.floor(now / 130 + f.id) % IDLE, c = this.art.mon(K.art, i, K.tall);
-    shadow(x, X, K.move === 'fly' ? f.seg.y + 2.1 : Y - 0.02, 0.5);
+    if (K.move === 'fly') { if (f.floor === undefined || f.fx !== Math.floor(X)) { f.fx = Math.floor(X); f.floor = Math.floor(f.seg.y); while (f.floor < SIDE_H && !solidAt(this.st.L, X, f.floor)) f.floor++; } if (f.floor < SIDE_H) shadow(x, X, f.floor - 0.02, 0.42); } else shadow(x, X, Y - 0.02, 0.5);
     if (!c) return;
     const hop = K.move === 'walk' && !p.kb ? Math.abs(Math.sin(p.step * 4.2)) : 0;
     putMon(x, c, X + (hitU < 0.4 ? Math.sin(now / 9) * 0.08 : 0), Y - hop * 0.13, p.d, { rot: K.move === 'walk' ? Math.sin(p.step * 4.2) * 0.07 : 0, sy: 1 + hop * 0.05, white: hitU < 0.42 ? this.art.white(c) : null });
@@ -459,7 +459,7 @@ export class SideGame {
     let sx = 1, sy = 1, a = 1, X = o.x; if (o.pose === 'wind') { X += Math.sin(now / 22) * 0.07 * o.k; sy = 1 - 0.13 * o.k; sx = 1 + 0.09 * o.k; } else if (o.pose === 'air') { sy = 1.07; sx = 0.95; } else if (B.seg.m === 'stomp' && o.pose === 'hit') { const e = Math.sin(o.k * Math.PI) * 0.2; sy = 1 - e; sx = 1 + e; }
     if (hitU < 1) X += (B.push || 1) * 0.1 * (1 - hitU);
     if (o.pose === 'down') { const u = now - (s.winAt || now); X += Math.sin(now / 25) * 0.1; a = u > 3400 ? Math.max(0, 1 - (u - 3400) / 900) : 1; if (u < 3600 && now - (s.popAt || 0) > 190) { s.popAt = now; s.fx.pop(o.x + (Math.random() - 0.5) * 3.6, o.y - Math.random() * 4.8, ['#ffd95a', '#ff8a4c', '#fff'], 9); this.snd('kill', 0.5); s.shake = Math.max(s.shake, 4); } }
-    putMon(x, c, X, o.y, o.d, { sx, sy, a, white: hitU < 0.45 ? this.art.white(c) : null });
+    putMon(x, c, X, o.y, o.d, { sx, sy, a, white: hitU < 0.5 ? this.art.white(c) : null, wa: 0.32 });
     if (rest && s.ph === 'boss') for (let i = 0; i < 2; i++) { const u = (now / 900 + i * 0.5) % 1; x.globalAlpha = (1 - u) * 0.8; x.fillStyle = '#e8f6ff'; x.beginPath(); x.arc(o.x + o.d * (1.5 + u), o.y - 4.4 - u * 0.7, 0.16 + u * 0.24, 0, 7); x.fill(); x.globalAlpha = 1; } // ふう…（ひと休み）
   }
   // 上に 出す 物（ハート・ボスの 体力・知らせ）

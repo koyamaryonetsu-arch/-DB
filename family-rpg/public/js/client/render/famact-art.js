@@ -59,11 +59,11 @@ export function putHero(x, c, X, Y, face, { rot = 0, sx = 1, sy = 1, a = 1 } = {
   if (rot) { x.translate(0, -0.75); x.rotate(rot); x.translate(0, 0.75); }
   x.scale(face * HERO_K * sx, HERO_K * sy); x.drawImage(c.cv, -c.ax, -c.ay, c.w, c.h); x.restore();
 }
-export function putMon(x, c, X, Y, face, { rot = 0, sx = 1, sy = 1, a = 1, white = null } = {}) {
+export function putMon(x, c, X, Y, face, { rot = 0, sx = 1, sy = 1, a = 1, white = null, wa = 0.85 } = {}) {
   x.save(); x.translate(X, Y); if (a < 1) x.globalAlpha *= a;
   if (rot) { x.translate(0, -c.h / 2); x.rotate(rot); x.translate(0, c.h / 2); }
   x.scale(-face * sx, sy); x.drawImage(c.cv, -c.w / 2, -c.h + c.foot, c.w, c.h);
-  if (white) { x.globalAlpha *= 0.85; x.drawImage(white, -c.w / 2, -c.h + c.foot, c.w, c.h); }
+  if (white) { x.globalAlpha *= wa; x.drawImage(white, -c.w / 2, -c.h + c.foot, c.w, c.h); }
   x.restore();
 }
 export function shadow(x, X, Y, r) { x.fillStyle = 'rgba(20,14,30,0.25)'; x.beginPath(); x.ellipse(X, Y, r, r * 0.22, 0, 0, TAU); x.fill(); }
