@@ -49,6 +49,7 @@ import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-ar
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
 import { breathWord } from './render/c16x-word.js';
+import { shade17 } from './render/c17side-art.js'; // 第159回: ご先祖の 影
 import { ice16 } from './render/c16side-art.js'; // 第158回: 氷の中の かげ
 import { stepRace16 } from './c16side-view.js'; // 第158回: 溶岩すべり大会
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
@@ -253,6 +254,7 @@ function fineFace(sp, k, old) {
 }
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
+  if (kind.startsWith('shade17:')) return shade17(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('ice16:')) return ice16(kind, (k) => npcSprite(k, 'down', 0));
   if (kind.startsWith('breath:')) return breathWord(kind.slice(7)); // 第157回: 息の 文字
   if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
