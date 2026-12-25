@@ -69,7 +69,7 @@ test('はじめから おわりまで: 広間 → 鐘で 家族を 呼ぶ → 2�
 test('やめる: 1人が「やめる」→ 広間へ。残りの 人は 続き、扉から また 入れる', { timeout: 600000 }, async () => withReady(true, async () => {
   let keep = null, was = null, step = 0;
   const r = await playSide({ n: 2, seed: 6, on: async (k, p) => {
-    const b = p.bots[1]; if (!k) { was = clone(b.s.char); keep = story(b.s.char); markClear(p.bots[0].s.char, FD_LIST[0], 1); }
+    const b = p.bots[1]; if (!k) { was = clone(b.s.char); delete was.dungeonFrom; keep = story(b.s.char); markClear(p.bots[0].s.char, FD_LIST[0], 1); }
     if (step === 0 && k === 1200) { p.ps[1].g.ev(['q']); p.ps[1].g.send(true); step = 1; }
     if (step === 1 && k === 1260) { assert.equal(b.s.map, FD_LOBBY); assert.equal(story(b.s.char), keep); assert.deepEqual(compareChar(was, b.s.char), []); assert.equal(b.s.char.gold, was.gold); assert.ok(p.run.st && p.bots[0].s.map !== FD_LOBBY);
       await press(p.world, p.bots, b, 9, 0); await tick(p.world, p.bots, 3); assert.ok(SIDE_MAPS.includes(b.s.map), 'とちゅうから'); p.ps[1].g.game.field.mapId = b.s.map; step = 2; }
