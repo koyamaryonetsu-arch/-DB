@@ -98,13 +98,13 @@ const gate = (n) => (g) => { // 出口の 門。n … のこりの 錠（0 … �
   g.box(-25, -36, 8, 36, STONE); g.box(17, -36, 8, 36, STONE); g.c.beginPath(); g.c.ellipse(0, -34, 25, 16, 0, Math.PI, TAU); g.c.lineTo(17, -34); g.c.ellipse(0, -34, 17, 9, 0, 0, Math.PI, true); g.c.closePath(); g.go(STONE, [-25, -50, 20, -30]);
   g.star(0, -46, 5, YEL, { lw: 0.8 });
   g.c.beginPath(); g.c.ellipse(0, -34, 17, 9, 0, Math.PI, TAU); g.c.lineTo(17, 0); g.c.lineTo(-17, 0); g.c.closePath();
-  if (n) { g.go(WOOD, [-17, -40, 17, 0]); for (const x of [-8.5, 0, 8.5]) g.line([[x, -40], [x, -1]], WOOD[2], 0.9); g.rod([[-16, -29], [16, -29]], STONE, 1.6); g.rod([[-16, -7], [16, -7]], STONE, 1.6); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 13; g.ell(x, -22, 3.6, 4.4, null, { lw: 1.6 }); g.box(x - 5, -21, 10, 9, YEL); g.ell(x, -17, 1.4, 1.4, LINE, { lw: 0 }); } } else { g.go(['#fffbe0', '#ffe88a', '#ffc84a'], [0, -40, 0, 0]); g.poly([[-17, -36], [-17, 0], [-23, 2], [-23, -34]], WOOD); g.poly([[17, -36], [17, 0], [23, 2], [23, -34]], WOOD); }
+  if (n) { g.go(WOOD, [-17, -40, 17, 0]); for (const x of [-8.5, 0, 8.5]) g.line([[x, -40], [x, -1]], WOOD[2], 0.9); g.rod([[-16, -29], [16, -29]], STONE, 1.6); g.rod([[-16, -7], [16, -7]], STONE, 1.6); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * (n > 2 ? 10.6 : 13); g.ell(x, -22, 3.6, 4.4, null, { lw: 1.6 }); g.box(x - 5, -21, 10, 9, YEL); g.ell(x, -17, 1.4, 1.4, LINE, { lw: 0 }); } } else { g.go(['#fffbe0', '#ffe88a', '#ffc84a'], [0, -40, 0, 0]); g.poly([[-17, -36], [-17, 0], [-23, 2], [-23, -34]], WOOD); g.poly([[17, -36], [17, 0], [23, 2], [23, -34]], WOOD); }
 };
 const Q_COL = [RED, BLUE, YEL];
 const board = (m, draw) => (g) => { g.rod([[-20, 0], [-20, -16]], WOOD, 2.4); g.rod([[20, 0], [20, -16]], WOOD, 2.4); g.box(-32, -40, 64, 30, m, { rad: 5, lw: 1.2 }); g.box(-29, -37, 58, 24, WHITE, { rad: 3, lw: 0.7 }); draw(g); };
 const G = {
   rock_0: [60, 46, 1, rock(0)], rock_1: [60, 46, 1, rock(1)], rock_2: [60, 46, 1, rock(2)], rock_3: [60, 46, 1, rock(3)],
-  key: [18, 28, 4, key], gate_0: [56, 56, 1, gate(0)], gate_1: [56, 56, 1, gate(1)], gate_2: [56, 56, 1, gate(2)],
+  key: [18, 28, 4, key], gate_0: [56, 56, 1, gate(0)], gate_1: [56, 56, 1, gate(1)], gate_2: [56, 56, 1, gate(2)], gate_3: [56, 56, 1, gate(3)],
   dizzy: [28, 12, 8, (g, f) => { for (let i = 0; i < 4; i++) { const a = (i / 4 + f / 32) * TAU; g.star(Math.cos(a) * 10, -5 + Math.sin(a) * 3, 2.6 + Math.sin(a) * 0.4, YEL, { lw: 0.6 }); } }],
 };
 const L = {

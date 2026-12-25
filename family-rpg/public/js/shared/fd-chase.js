@@ -5,6 +5,8 @@
 const TAU = Math.PI * 2;
 export const RUN_KINDS = {
   mame: { speed: 5.0, calm: 2.0, see: 5.5, ring: 2.7, touch: 0.95, panic: 1700, tire: 45000, leap: 3.6 },
+  tobi: { speed: 4.6, calm: 2.2, see: 6, ring: 2.8, touch: 1.0, panic: 1900, tire: 40000, leap: 4.2, hop: 2400 }, // トビマメ … よく はねる
+  fake: { speed: 4.8, calm: 2, see: 7, ring: 0, touch: 0, panic: 0, tire: 1e9, leap: 0 }, // 主の 分身（さわると 消える）
   nushi: { speed: 5.7, calm: 1.6, see: 6.5, ring: 3.3, touch: 1.15, panic: 1900, tire: 70000, leap: 4.6 },
 };
 export const newRunner = (id, kind, x, y) => ({ id, kind, x, y, d: 'left', a: 0, z: 0, think: 0, cool: 1200, panic: 0, rest: 0, tire: 0, leap: null, face: '', got: false });
@@ -65,7 +67,7 @@ export function stepRunner(r, dt, people, { need = 2, alone = false, free, rng =
   r.calm = Math.max(0, (r.calm || 0) - dt);
   if (!r.calm && ringOk(ringOf(r, people, K), need)) { r.panic = K.panic; r.face = 'panic'; r.ev = 'panic'; return one.d <= K.touch ? one.p : null; }
   if (out && one.d <= K.touch) return one.p;
-  if (!out && one.d < 1.35 && r.cool <= 0 && jump()) return null;
+  if (!out && r.cool <= 0 && (one.d < 1.35 || (K.hop && one.d < K.see && rng() < dt / K.hop)) && jump()) return null;
   // どちらへ 走るか
   const scared = one.d < K.see;
   r.think -= dt;

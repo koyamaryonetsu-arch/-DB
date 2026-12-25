@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
-import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_BOSS, FD_HALLS, clearedOf, markClear, openStar, needText, fdEnc } from '../public/js/shared/data/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_BOSS, FD_HALLS, clearedOf, markClear, openStar, needText, fdEnc, FD_ROOMS, pickRooms, roomKey } from '../public/js/shared/data/family-dungeon.js';
 import { FD_GATE, HALL_ROOM, attachFamilyDungeon } from '../public/js/shared/maps/family-dungeon.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { startFdRun, fdInside } from '../public/js/shared/world/family-dungeon.js';
@@ -53,7 +53,7 @@ test('にげる動き: 1人だけが 追っても すぐには つかまらな�
 test('2人で 通す: 部屋 → 主（にげる → もう一度）→ ならんで 喜ぶ → 1人1つの 宝箱 → 町へ', async () => {
   const r = await playRun(5, 2), [A, B] = r.bots;
   assert.ok(r.ok, JSON.stringify(r.log));
-  assert.deepEqual(r.log.map((l) => l[0]).filter((p) => p !== 'won'), ['play', 'done', 'chase', 'fight', 'fled', 'chase', 'fight', 'cheer', 'chest']);
+  assert.deepEqual(r.log.map((l) => l[0]).filter((p) => p !== 'won'), [r.run.st.list[0], 'done', r.run.st.list[1], 'done', 'chase', 'fight', 'fled', 'chase', 'fight', 'cheer', 'chest']);
   for (const b of r.bots) assert.equal(clearedOf(b.s.char, FD_LIST[0]), 1);
   assert.equal(r.run.hall.people.length, 2);
   const g = sceneOf(r.world, A), gold = A.s.char.gold;
@@ -72,7 +72,22 @@ test('リーダーが 切れても 残った 人で 終わりまで', async () =
   assert.ok(cut && r.ok, JSON.stringify(r.log));
 });
 test('1人に なっても 終わりまで できる・★2と★3も 終わる', async () => {
-  for (const [n, star] of [[1, 1], [2, 2], [3, 3]]) { const r = await playRun(21 + n, n, { star, lv: [34, 150, 180][star - 1] }); assert.ok(r.ok, `${n}人 ★${star} ${JSON.stringify(r.log)}`); assert.equal(clearedOf(r.bots[0].s.char, FD_LIST[0]), star); }
+  for (const [n, star] of [[1, 1], [2, 2], [5, 3]]) { const r = await playRun(21 + n, n, { star, }); assert.ok(r.ok, `${n}人 ★${star} ${JSON.stringify(r.log)}`); assert.equal(clearedOf(r.bots[0].s.char, FD_LIST[0]), star); }
+});
+test('部屋: どの 遊びも 1人・3人で おわる。同じ 組は つづかない', async () => {
+  for (const [room, n] of [['sync', 3], ['quiz', 3], ['oni', 3], ['catch', 1], ['oni', 1]]) {
+    let ok = false; await playRun(40 + n, n, { star: 3, rooms: [room], maxMin: 4, on: async (p, k, ph) => { if (ph === 'chase' && !ok) { ok = true; p.run.hall = { ph: 'chest' }; } } });
+    assert.ok(ok, `${room} ${n}人`);
+  }
+  const rng = makeRng(3), names = Object.keys(FD_ROOMS);
+  for (const star of [1, 2, 3]) { let last = ''; for (let i = 0; i < 40; i++) { const l = pickRooms(star, new Set([last]), () => rng.next()); assert.equal(new Set(l).size, star > 2 ? 3 : 2); assert.ok(l.every((r) => names.includes(r)) && roomKey(l) !== last); last = roomKey(l); } }
+});
+test('部屋の とちゅうで 1人 切れても、残りの 人数で すすむ（印・鍵が へる）', async () => {
+  for (const room of ['sync', 'quiz', 'oni']) {
+    let cut = 0, ok = false;
+    await playRun(61, 3, { rooms: [room], maxMin: 4, on: async (p, k, ph) => { if (!cut && k === 60) { cut = 1; p.world.disconnect(p.bots[1].s, p.bots[1].s.conn); p.bots[1].gone = true; } if (ph === 'chase' && !ok) { ok = true; p.run.hall = { ph: 'chest' }; } } });
+    assert.ok(cut && ok, room);
+  }
 });
 test('仲間は 戦いに 入らず、並びも そのまま。古い 画面は 入れない', async () => {
   const { world, bots } = await crew(3, 2), s = bots[0].s;

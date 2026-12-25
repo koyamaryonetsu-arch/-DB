@@ -8,7 +8,7 @@ export const isFdMap = (id) => String(id || '').startsWith('famdun');
 export const FD_MAPS = ['famdun', 'famdun2']; // おいかけっこの森（同じ 地図 2つ。2組が 同時に 遊べる … run.slot）
 export const FD_HALLS = ['famdun_hall', 'famdun_hall2']; // 終わりの 部屋（どの ダンジョンでも 同じ 物）
 export const FD_NAME = '家族ダンジョン';
-export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME_NAME = 'チョロマメ';
+export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME2 = 'fd_mame2';
 export const FD_MAX = 5;
 
 

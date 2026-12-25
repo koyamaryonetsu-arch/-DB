@@ -8,14 +8,14 @@ import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { fullHeal } from '../public/js/shared/stats.js';
 import { scaleEnemy } from '../public/js/shared/data/treasure.js';
 import { scaleByPeople } from '../public/js/shared/data/quests-v2.js';
-import { FD_LIST, FD_WEAK, FD_BOSS, fdEnc } from '../public/js/shared/data/family-dungeon.js';
+import { FD_LIST, FD_WEAK, fdEnc } from '../public/js/shared/data/family-dungeon.js';
 import { setupFd } from '../public/js/shared/battle-fd.js';
 const [N = 12, TS = '1,2,3', PS = '1,2,3,4,5'] = process.argv.slice(2);
 const BASIC = ['warrior', 'priest', 'mage', 'monk', 'performer'], SUPER = ['hero', 'high_priest', 'daikenja', 'god_hand', 'guardian'];
-export function fdFight(tier, n, last, seed, lv, kit, room = 1.5) {
+export function fdFight(tier, n, last, seed, lv, kit, room = tier === 3 ? 2.4 : 1.6) {
   const enc = FIXED_ENCOUNTERS[fdEnc(tier, last)], ps = (lv < 70 ? BASIC : SUPER).slice(0, n).map((j) => kitChar(jobChar, j, lv, kit));
   for (const c of ps) fullHeal(c);
-  const b = new Battle({ rng: makeRng(seed), allies: ps.map((c, i) => ({ char: c, kind: 'player', controller: `h${i}`, auto: true, tactics: 'balanced' })), enemies: [FD_BOSS], boss: true, canFlee: false, hooks: storyHooks(lv), enemyMod: (m) => scaleEnemy(m, enc.enemyLv, enc.enemyPow, { curve: true }) });
+  const b = new Battle({ rng: makeRng(seed), allies: ps.map((c, i) => ({ char: c, kind: 'player', controller: `h${i}`, auto: true, tactics: 'balanced' })), enemies: enc.group.map((q) => q[0]), boss: true, canFlee: false, hooks: storyHooks(lv), enemyMod: (m) => scaleEnemy(m, enc.enemyLv, enc.enemyPow, { curve: true }) });
   scaleByPeople(b, undefined, enc.people);
   setupFd(b, { weak: FD_WEAK.base + FD_WEAK.room * room, flee: !last });
   let t = 0; while (!b.over && t < 15 * 60000) { b.tick(50); t += 50; }

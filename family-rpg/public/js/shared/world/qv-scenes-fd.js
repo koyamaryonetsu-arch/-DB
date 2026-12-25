@@ -2,73 +2,36 @@
 //   st.ph … 'play'（部屋の 遊び）→ 'done'（ひと息）→ 'chase'（主を 追う）→ 'fight' →（にげた）→ 'chase' → 'fight' → endFd（終わりの 部屋は qv-scenes-fd-hall.js）
 //   時間切れの 失敗は ない（長く にげられると、相手が つかれて 遅く なる）。人が へっても、残った 人の 数で すぐ 数え直す
 import { addScenes, arrowTo } from './qv-scenes.js';
-import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS_NAME, FD_MAME, fdEnc } from '../data/family-dungeon.js';
+import { GAMES, dist, at, here, mon, chase, dizTick, dizObjs } from './qv-scenes-fd-rooms.js';
+import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS2, FD_BOSS_NAME, fdEnc, pickRooms, roomKey } from '../data/family-dungeon.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
-import { newRunner, stepRunner, ringOf } from '../fd-chase.js';
+import { newRunner, ringOf } from '../fd-chase.js';
 import { FD_GAMES } from '../data/story-fd.js';
 import { fdRunOf, fdInside, putAt, seatOf, endFd } from './family-dungeon.js';
 import { startFixedBattle } from './battles.js';
 import { fullHeal } from '../stats.js';
 import { setupFd } from '../battle-fd.js';
 
-const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const at = (room, [x, y]) => ({ x: FD_ROOM[room].x + x, y: FD_ROOM[room].y + y });
-const here = (g) => g.people.filter((s) => !s.away); // つながって いる 人
 // 囲む 人数: 2〜3人 … 2人・4〜5人 … 3人。ずっと にげられて いると 1人ずつ へる
 export const needOf = (n, tire = 0) => Math.max(1, Math.min(n, n >= 4 ? 3 : 2) - (tire > 0.6 && n >= 4 ? 1 : 0));
 
-const newSt = () => ({ ph: 'play', room: 'catch', no: 0, list: ['catch'], score: [], t: 0, last: false, tries: 0, fresh: true });
+const newSt = (star = 1, list = ['catch', 'quiz']) => ({ ph: 'play', star, room: list[0], no: 0, list, score: [], t: 0, last: false, tries: 0, fresh: true });
 FD_GAMES.chase = {
-  start(world, run, list) { run.st = newSt(); for (const m of list) this.join(world, run, m); },
+  start(world, run, list) {
+    // 部屋は 毎回 ちがう 組（前に 遊んだ 人の 組と 同じに しない。おぼえは 世界の 中だけ・保存 しない）
+    const past = (world.fdPast ||= new Map()), l = pickRooms(run.star, new Set(list.map((m) => past.get(m.charId))), () => world.rng.next());
+    for (const m of list) past.set(m.charId, roomKey(l));
+    run.st = newSt(run.star, l); for (const m of list) this.join(world, run, m);
+  },
   join(world, run, s) { putAt(world, s, FD_MAPS[run.slot], FD_ROOM[run.st.room], seatOf(run, s)); },
 };
 function toRoom(g, k, room) {
   const st = g.st;
-  st.room = room; st.t = 0;
+  st.room = room; st.t = 0; st.diz = null;
   g.people.forEach((s, i) => putAt(k.world, s, s.map, FD_ROOM[room], i));
 }
-// 部屋の はじめ
-function openRoom(g, k) {
-  const st = g.st, n = Math.max(1, here(g).length);
-  st.ph = 'play'; st.t = 0; st.hint = 6000;
-  const spots = [[3.5, 2.5], [13.5, 2.5], [8.5, 4.5], [2.5, 8.5], [14.5, 8.5], [8.5, 11.5]];
-  st.run = spots.slice(0, n + 1).map((p, i) => { const q = at('catch', p); return newRunner(`m${i}`, 'mame', q.x, q.y); });
-  k.sfx('confirm');
-}
-// 部屋の 中だけ（とびらから 外へは にげない）
-const free = (k, R) => (x, y) => x > R.x && y > R.y && x < R.x + R.w - 1 && y < R.y + R.h - 1 && k.free(x, y);
-function chase(g, dt, k, r, need) {
-  const w = here(g).filter((s) => !s.busy && !s.battleId);
-  const who = stepRunner(r, dt, w, { need, alone: here(g).length < 2, free: free(k, FD_ROOM[g.st.room]), rng: () => k.rng.next() });
-  if (r.ev === 'panic') { k.sfx('warn'); k.pop(r.x, r.y - 1.4, 'あわわ！', 1500); }
-  if (r.ev === 'leap') { k.sfx('jump'); k.pop(r.x, r.y - 1.4, 'ぴょーん', 600); }
-  return who;
-}
-const LONG = 110000;
-const CATCH = {
-  start: openRoom,
-  tick(g, dt, k) {
-    const st = g.st, n = here(g).length;
-    for (const r of st.run) {
-      if (r.got) continue;
-      const who = chase(g, dt, k, r, Math.min(2, Math.max(1, n)));
-      if (who) { r.got = true; k.sfx('chest'); k.pop(r.x, r.y - 1, 'つかまえた！', 1100); }
-    }
-    // 人が へった: のこりも へらす（人数＋1ひき）
-    const left = st.run.filter((r) => !r.got);
-    if (left.length > n + 1) left[left.length - 1].got = true;
-    if (!left.length) endRoom(g, k, 1);
-    // 長く なったら ここまで（失敗では ない。つかまえた 分だけ 主が よわみを 見せる）
-    else if (st.t > LONG) { const got = st.run.length - left.length; for (const r of left) { r.got = true; k.pop(r.x, r.y - 1, 'バイバーイ！', 1200); } endRoom(g, k, Math.max(0.3, got / st.run.length)); }
-  },
-  hud(g, k, s) {
-    const st = g.st, left = st.run.filter((r) => !r.got), q = s && left.slice().sort((a, b) => dist(a, s) - dist(b, s))[0];
-    return { t: FD_ROOMS.catch.t, n: `あと${left.length}ひき`, s: left.some((r) => r.panic > 0 && s && dist(r, s) < 5) ? '今だ！　さわろう！' : st.t < st.hint || !q || dist(q, s) < 6 ? FD_ROOMS.catch.s : `${arrowTo(s, q)}　${FD_ROOMS.catch.s}` };
-  },
-  objs: (g) => g.st.run.filter((r) => !r.got).map((r) => runObj(r, FD_MAME)),
-};
-const GAMES = { catch: CATCH };
-const runObj = (r, sp) => ({ id: r.id, s: `mon:${sp}${r.face && !(sp === FD_MAME && r.face !== 'panic') ? `~${r.face}` : ''}`, x: r.x, y: r.y, d: r.d, z: r.z, ...(sp === FD_BOSS ? { k: 1.25 } : {}) });
+const runObj = (r, sp) => mon(r, r.kind === 'fake' ? `${FD_BOSS}~fake` : sp, r.kind === 'fake' ? '' : r.face, 1.25);
+function begin(g, k) { g.st.ph = 'play'; g.st.t = 0; GAMES[g.st.room].start(g, k); k.sfx('confirm'); }
 function endRoom(g, k, score) {
   const st = g.st;
   st.score.push(score); st.ph = 'done'; st.t = 0;
@@ -79,9 +42,29 @@ function endRoom(g, k, score) {
 function openChase(g, k) {
   const st = g.st, q = at('boss', FD_ROOM.boss.foe);
   st.ph = 'chase'; st.t = 0; st.hint = 5000;
-  st.boss = newRunner('boss', 'nushi', q.x, q.y);
+  st.boss = newRunner('boss', 'nushi', q.x - (st.star > 2 ? 1.5 : 0), q.y);
+  st.two = st.star > 2 ? newRunner('boss2', 'nushi', q.x + 1.5, q.y) : null; // ★3 … 弟分も いっしょ
+  st.fake = []; st.fakeT = 7000;
   if (st.room !== 'boss') toRoom(g, k, 'boss');
   k.sfx('encounter');
+  if (!st.seen) { st.seen = true; k.say(`ここが、${FD_BOSS_NAME}の広場だ！`, 2600); }
+}
+// ★2: ポン！と 3つに 分かれる（葉っぱを のせて いるのが にせ物。さわると 消える）
+function fakes(g, dt, k) {
+  const st = g.st, b = st.boss;
+  st.fakeT -= dt;
+  if (st.fake.length) {
+    for (const f of st.fake) { f.cool = 1e9; chase(g, dt, k, f, 99); f.life -= dt; const p = here(g).find((s) => dist(s, f) < 1.05); if (p || f.life <= 0) { f.got = true; k.sfx(p ? 'miss' : 'click'); k.pop(f.x, f.y - 1.2, p ? 'ハズレ！' : 'ポン！', 1000); } }
+    st.fake = st.fake.filter((f) => !f.got);
+    if (!st.fake.length) st.fakeT = 9000;
+  } else if (st.fakeT <= 0 && !b.leap && !(b.panic > 0) && b.tire < 0.8) {
+    const l = [{ x: b.x, y: b.y }], R = FD_ROOM.boss;
+    for (let i = 0; i < 40 && l.length < 3; i++) { const x = b.x + (k.rng.next() - 0.5) * 9, y = b.y + (k.rng.next() - 0.5) * 8; if (x > R.x + 1.5 && y > R.y + 1.5 && x < R.x + R.w - 1.5 && y < R.y + R.h - 2.5 && k.free(Math.floor(x), Math.floor(y)) && l.every((q) => Math.hypot(q.x - x, q.y - y) > 2.6)) l.push({ x, y }); }
+    const me = l.splice(Math.floor(k.rng.next() * l.length), 1)[0];
+    b.x = me.x; b.y = me.y; b.cool = 900;
+    st.fake = l.map((q, i) => ({ ...newRunner(`f${Math.round(st.t)}_${i}`, 'fake', q.x, q.y), life: 11000 }));
+    k.sfx('sparkle'); k.pop(b.x, b.y - 1.6, 'ポン！', 900); k.say('分身した！　葉っぱがあるのは、にせ物！', 3000);
+  }
 }
 const weakMs = (st) => FD_WEAK.base + FD_WEAK.room * st.score.reduce((a, b) => a + b, 0);
 function openFight(g, k) {
@@ -117,25 +100,35 @@ const D = {
   init(g) { g.live = true; g.st = fdRun(g)?.st || newSt(); },
   tick(g, dt, k) {
     const st = g.st;
-    if (st.fresh) { st.fresh = false; GAMES[st.room].start(g, k); }
+    if (st.fresh) { st.fresh = false; begin(g, k); }
     st.t += dt;
-    if (st.ph === 'play') { GAMES[st.room].tick(g, dt, k); return; }
-    if (st.ph === 'done') { if (st.t > 2200) { const next = st.list[++st.no]; if (next) { toRoom(g, k, next); GAMES[next].start(g, k); } else openChase(g, k); } return; }
-    if (st.ph === 'chase') { const n = here(g).length; if (st.t > 900 && chase(g, dt, k, st.boss, needOf(n, st.boss.tire))) { k.sfx('dual'); openFight(g, k); } return; }
+    dizTick(g, dt);
+    if (st.ph === 'play') { const r = GAMES[st.room].tick(g, dt, k); if (r !== undefined) endRoom(g, k, r); return; }
+    if (st.ph === 'done') { if (st.t > 2200) { const next = st.list[++st.no]; if (next) { toRoom(g, k, next); begin(g, k); } else openChase(g, k); } return; }
+    if (st.ph === 'chase') {
+      if (st.t < 900) return;
+      const n = here(g).length;
+      if (st.star === 2) fakes(g, dt, k);
+      const who = [st.boss, st.two].filter(Boolean).find((b) => chase(g, dt, k, b, needOf(n, b.tire)));
+      if (who) { st.fake = []; k.sfx('dual'); if (st.two) k.say(who === st.boss ? '弟分も、あわてて転んだ！' : '主も、あわてて転んだ！', 2600); openFight(g, k); }
+      return;
+    }
     if (BOSS[st.ph]) { BOSS[st.ph](g, dt, k); return; }
   },
   objs(g) {
     const st = g.st;
-    if (st.ph === 'play') return GAMES[st.room].objs(g);
-    if (st.ph === 'chase' && st.boss) return [runObj(st.boss, FD_BOSS)];
-    if (st.ph === 'fight' && st.boss) return [{ ...runObj({ ...st.boss, z: 0 }, FD_BOSS), s: `mon:${FD_BOSS}~dizzy` }];
+    if (st.ph === 'play' || st.ph === 'done') return [...GAMES[st.room].objs(g), ...dizObjs(g)];
+    const two = [[st.boss, FD_BOSS], [st.two, FD_BOSS2]].filter(([b]) => b);
+    if (st.ph === 'chase') return [...two.map(([b, sp]) => runObj(b, sp)), ...st.fake.map((f) => runObj(f, FD_BOSS))];
+    if (st.ph === 'fight') return two.map(([b, sp]) => runObj({ ...b, z: 0, face: 'dizzy' }, sp));
     return [];
   },
+  block: (g) => (g.st.ph === 'play' || g.st.ph === 'done' ? GAMES[g.st.room].block?.(g) || [] : []),
   hud(g, k, s) {
     const st = g.st;
-    if (st.ph === 'play') return GAMES[st.room].hud(g, k, s);
+    if (st.ph === 'play') return { t: FD_ROOMS[st.room].t, ...GAMES[st.room].hud(g, k, s), ...(s && st.diz?.[s.id] > 0 ? { z: 1 } : {}) }; // z … 目を 回して いて 歩けない
     if (st.ph === 'chase') {
-      const b = st.boss, n = here(g).length, need = needOf(n, b.tire), c = Math.min(need, ringOf(b, here(g)).n), T = `${FD_BOSS_NAME}をつかまえろ！`;
+      const b = st.two && s && dist(st.two, s) < dist(st.boss, s) ? st.two : st.boss, n = here(g).length, need = needOf(n, b.tire), c = Math.min(need, ringOf(b, here(g)).n), T = st.two ? 'どちらか、つかまえろ！' : `${FD_BOSS_NAME}をつかまえろ！`;
       if (b.panic > 0) return { t: T, n: '●'.repeat(need), s: '今だ！　さわろう！' };
       if (b.tire >= 0.99) return { t: T, n: '今だ！', s: 'へとへとだ！　さわろう！' };
       return { t: T, n: n > 1 ? '●'.repeat(c) + '○'.repeat(need - c) : '', s: `${s && dist(s, b) > 6 && st.t > st.hint ? `${arrowTo(s, b)}　` : ''}${n > 1 ? 'みんなで囲んで、さわろう！' : '追いかけて、つかれさせよう！'}` };
