@@ -3,6 +3,7 @@
 import { C15A, C15A_LINE } from '../maps/c15a-flags.js';
 import { C15A_MARK, C15A_CHIZU, C15A_ORCA, C15A_BOOK, C15A_BOOK_AT, C15A_ART } from '../maps/c15a-names.js';
 import { LAND, PLACE_KEYS, FIND_KEYS, landPlate } from '../land-names.js';
+import { hasBook2, book2Steps } from './story-c16-finds.js'; // 第158回: 発見帳のつづき（第2章）
 import { C13D_GANG_NAMES } from '../maps/c13d-names.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -127,7 +128,7 @@ const chizuTalk = (x) => {
   if (!x.flag(C15A.hatch)) return S(CZ, x.flag(C15A.camp) ? '「{n:camp}」。\n…五回、書き直しました。字が、おどるんです。' : '地図の、一行目。「{n:beach}」。\nえへへ。…えへへ。');
   const talk = x.flag(C15A.act1) ? ['太鼓の聞こえた所に丸を付けました。\n丸だらけです！', '…あの人たちの言葉で、ここは\n何ていう名前なんでしょう。']
     : x.flag(C15A.grass) ? ['首長さんの地図、たてに三枚\nつなぎました。顔が入りきらなくて。'] : ['わたし、地図は得意ですけど、\n道はよくまちがえます。', '描いてると、\nどこにいるか忘れちゃうんです。'];
-  return [['choice', 'チズは地図を描いている。', ['発見帳を見る', '話をする', 'やめる'], [[bookSteps()], S(CZ, ...talk), []]]];
+  return [['choice', 'チズは地図を描いている。', ['発見帳を見る', '話をする', 'やめる'], [[bookSteps(), withLand((land, run) => (hasBook2(land, run.init.char) ? [book2Steps()] : []))], S(CZ, ...talk), []]]];
 };
 const chizuGrass = () => S(CZ, 'あっ、いた！\nさっきから同じ草を三回見てます。', '…{buddy}ちゃんの後ろを、\nついて行っても、いいですか？');
 const orcaTalk = (x) => [...orcaSay(x), ...(x.flag(C15A.grass) ? [forMe('c15a_gf_board', [...S(OR, 'そうだ。沖にうかんでた板だ。\n立てば盾、乗れば波乗り。…おれは、三回落ちた。'), ['item', 'c15af_board', 1]])] : [])];

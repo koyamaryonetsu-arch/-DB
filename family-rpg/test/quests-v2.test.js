@@ -11,6 +11,9 @@ import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
 import { PART5_C15B_OPEN } from '../public/js/shared/maps/c15b-flags.js';
 import { PART5_C15C_OPEN } from '../public/js/shared/maps/c15c-flags.js';
 const N15 = [PART5_C15A_OPEN, PART5_C15A_OPEN && PART5_C15B_OPEN, PART5_C15A_OPEN && PART5_C15B_OPEN && PART5_C15C_OPEN].filter(Boolean).length; // 第5部: 1つの 幕に 3つずつ
+import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
+import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
+const N16 = +PART5_C16B_OPEN + +PART5_C16C_OPEN; // 第158回 第2章: 山に 1つずつ
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -107,9 +110,9 @@ const takeQ = (c, id) => { c.flags[qvFlag.met(id)] = true; c.flags[qvFlag.on(id)
 // ───────────── 1. 表・人・だいほん・絵 ─────────────
 test('表: 出会い 10こ（第1部〜第4部の 町に 1つずつ・第4部 第2章 第4幕の 1つ・第3章 第1幕の 3つ・第2幕の 2つ）・手配 4体（大陸に 2・前の 世界に 2）・先回りの わく 2つ', () => {
   // 第127回 A班: 第4部 第2章 第4幕の 出会い（ハーベスタ）が うしろに ふえた
-  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, ...(PART4_C14C_OPEN ? [4, 4] : []), ...Array(N15 * 3).fill(5)]); // 第147回 A役: 第3幕の a11・a12（幕が 開いて いる 時だけ）
+  assert.deepEqual(QV_MEET.filter((q) => !QB_MEET.includes(q)).map((q) => q.part), [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, ...(PART4_C14C_OPEN ? [4, 4] : []), ...Array(N15 * 3 + N16).fill(5)]); // 第147回 A役: 第3幕の a11・a12（幕が 開いて いる 時だけ）
   // 第140回 A班: 第3章 第1幕の a6〜a8・第146回 A班: 第2幕の a9・a10
-  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length + N15, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
+  assert.equal(new Set(QV_MEET.map((q) => q.place)).size, 8 + QB_MEET.length + N15 + N16, 'a9・a10 は 第1幕の a6・a5 と 同じ 町');
   for (const q of QV_MEET) {
     const [map] = placeRect(q.place);
     assert.equal(map, q.map, q.id);
@@ -706,7 +709,7 @@ test('前の セーブ: クエストの きろくが ない キャラでも こ�
   for (const w of QV_WANTED) c.flags[qvFlag.friend(w.id)] = true;
   c.quests = { ...(c.quests || {}), qa1: 4, qa2b: 3, qa3z: 2 };
   const after = exportCode(c).length;
-  assert.ok(after - before < 200 + (QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3) * 14, `ふえた 長さ ${after - before}文字`);
+  assert.ok(after - before < 200 + (QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3 + N16) * 14, `ふえた 長さ ${after - before}文字`);
   const back = repairChar(JSON.parse(JSON.stringify(c)));
-  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3); // 第140回 A班: 出会い 10こ ＋ 手配 4体
+  assert.equal(qvScreen(back).done.length, 14 + QB_MEET.length + (PART4_C14C_OPEN ? 2 : 0) + N15 * 3 + N16); // 第140回 A班: 出会い 10こ ＋ 手配 4体
 });

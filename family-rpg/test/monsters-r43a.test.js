@@ -2,6 +2,9 @@
 //   強さ（育ち・ランクの 強さ）・ランク（めずらしさ。data/monster-ranks.js）・レベルの 上限・配合の あとの 追いつき・SS（ランク配合を やめた）
 import { PART4_C14A_OPEN } from '../public/js/shared/maps/c14a-flags.js';
 import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js'; // 第150回
+import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js'; // 第157回
+import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
+import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -21,6 +24,7 @@ import { addMonsterCompanion, growCompanion } from '../public/js/shared/world/pa
 import { upgradeSave } from '../public/js/shared/world/save.js';
 import { wildRecruits, rankPoints, BANDS } from '../tools/gen-monster-ranks.mjs';
 import { Bot } from './helpers.js';
+const PART5_C2_OPEN = PART5_C16A_OPEN || PART5_C16B_OPEN || PART5_C16C_OPEN;
 
 const lv = (species, level = 20, plus = 0, extra = {}) => ({ species, level, plus, ...extra });
 const power = (sp, level = 60, plus = 10) => powerScore(computeStats({ species: sp, level, plus, ranked: 1, seeds: {}, equip: {} }));
@@ -105,11 +109,12 @@ test('ランクの 散らばり: どの 章にも F〜C が いて、B〜S は �
     (by[band] = by[band] || []).push(rankIdx(sp, MONSTERS));
   }
   // 第141回: 第4部 第3章の 幕が 閉じて いる 間は、その 魔物は 一覧に 出ない（maps/c14a-flags.js の hideC14a）
-  const open = BANDS.filter((b) => (PART4_C14A_OPEN || b !== '第4部 第3章') && (PART5_C15A_OPEN || b !== '第5部 第1章'));
+  const open = BANDS.filter((b) => (PART4_C14A_OPEN || b !== '第4部 第3章') && (PART5_C15A_OPEN || b !== '第5部 第1章') && (PART5_C2_OPEN || b !== '第5部 第2章'));
   assert.deepEqual(Object.keys(by).sort(), open.slice().sort());
   for (const b of open) {
     const list = by[b];
-    for (let r = 0; r <= 3; r++) assert.ok(list.includes(r), `${b}: ${RANKS[r]} が いない`);
+    // 第157回: 第2章は、第1幕だけ 開けた 時は F・E まで（D・C は 第2幕 アカリトカゲ・第3幕 フブクロウ から）
+    for (let r = 0; r <= (b !== '第5部 第2章' || (PART5_C16B_OPEN && PART5_C16C_OPEN) ? 3 : 1); r++) assert.ok(list.includes(r), `${b}: ${RANKS[r]} が いない`);
     const high = list.filter((r) => r >= 4).length;
     // 第53回: 第6章 Step 6 の 時計塔の 魔物は、配合で 足りない B〜S を うめる（docs/plan-r53-breed-more.md の 1）ので 3わりまで
     const cap = b === '第6章' ? 0.34 : 0.2;

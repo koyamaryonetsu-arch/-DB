@@ -30,13 +30,19 @@ import './qv-scenes-b.js';
 import './qv-scenes-c14b.js'; // 第146回 A班: 50年前の 祭りの 遊び
 import './qv-scenes-c15b2.js'; // 第151回: 水遊び・かけっこ・夜の 灯り
 import './qv-scenes-c15c.js'; // 第153回: 太鼓の 合図・食べっこ
+import './qv-scenes-c16a.js'; // 第156回: 湯かげん
 import './qv-scenes-c15d.js'; // 第154回: 足音の 道・相棒の 背中
+import './qv-scenes-c16b.js'; // 第157回: 第2章 第2幕（渡し台・石の 道）
+import { raceMsg16, raceJump16 } from './qv-scenes-c16side.js'; // 第158回: 第2章の より道（溶岩すべり・氷の中の昔話）
+import './qv-scenes-c16c.js'; // 第157回: 第2章 第3幕（渡し台・灯りの 坂）
+import './qv-scenes-c16d.js'; // 第158回: 第2章 第4幕（暗い 沢・太鼓）
 import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとから
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
+import { tickC16 } from './c16-steps.js'; // 第158回: 湯だまりの 中に 立って いる 人を 岸へ
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
 import './qv-scenes-c14d.js'; // 第148回 A役: 招待状の 遊び・仕込みの 大なべ
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
@@ -418,6 +424,7 @@ export class GameWorld {
     if (!s.inWorld) return;
     switch (msg.t) {
       case 'move': return this.onMove(s, msg);
+      case 'race16': return raceMsg16(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': {
@@ -752,7 +759,7 @@ export class GameWorld {
     if (x < 0 || y < 0 || x >= map.w || y >= map.h) return;
     // あまりに とおくへの いどうは みとめない（ワープ いがい）。
     // 歩けない ところ（山・海 など）は 大鳥で とんでいる ときだけ（travel.js）
-    if (Math.hypot(x - s.x, y - s.y) > 6 || (!moveAllowed(this, s, map, x, y) && !sceneOpens(this, s, x, y))) { // 空の 上の 凧（第147回 A役）
+    if ((Math.hypot(x - s.x, y - s.y) > 6 && !raceJump16(this, s, x, y)) || (!moveAllowed(this, s, map, x, y) && !sceneOpens(this, s, x, y))) { // 空の 上の 凧（第147回 A役）
       this.send(s, { t: 'setPos', map: s.map, x: s.x, y: s.y, dir: s.dir, seq: s.posSeq });
       return;
     }
@@ -1425,6 +1432,7 @@ export class GameWorld {
     }
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
+    tickC16(this);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);

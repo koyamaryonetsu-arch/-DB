@@ -7,6 +7,10 @@ import { TS, tileCanvas, frameOf, prepareMap } from './render/tiles.js';
 // 第150回: 第5部の 立って いる 物・草・大足あと（c15-scenery.js）・朝夕と 夜の 光・首長の 群れ
 import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './render/c15-scenery.js';
 import { c15Light, light2D } from './render/c15-light.js';
+import { drawAir16, bathLamps } from './render/c16a-air.js';
+import { drawFar16 } from './render/c16a-bg.js';
+import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
+import { stepC16d, drawSteps2D } from './render/c16d-steps.js'; // 第158回: 光る 森の 足あと
 import { herdShadow2D, herdObjs2D } from './render/c15-dino.js';
 import { kingShadow2D, kingObjs2D } from './render/c15d-king.js'; // 第154回: フィールドを 歩く 大あごの王
 import { paintHuman, npcOpts, paintSpecial, paintShip, paintSandShip, equipKey, CW, CH } from './render/chars.js';
@@ -42,8 +46,13 @@ import { isWet } from '../shared/world/weather.js';
 import { vehicleCanvas, vehicleFrames, vehicleShadow } from './render/vehicle-art.js';
 import { MountCache, hasFine, isBroken } from './render/vehicle-fine-cache.js';
 // 第138回: 魔物の こまかい 絵（render/mon-fine-cache.js）
+import { breathWord } from './render/c16x-word.js';
+import { ice16 } from './render/c16side-art.js'; // 第158回: 氷の中の かげ
+import { stepRace16 } from './c16side-view.js'; // 第158回: 溶岩すべり大会
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
+import { grownRide } from './render/vehicle-fine-buddy.js'; // 第158回: 相棒が 5段めに 育ったら、乗った 時の 顔も
+import { buddyStage } from '../shared/world/c15a-steps.js';
 import { mount15, speed15, stepC15d, hop15, coarseBuddy, kingHere } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
@@ -140,7 +149,9 @@ export function shipSprite(dir, frame, kind = null) {
 
 // 夜に 光る もの（町の あかり・だんろ・さいだん・家の 入り口から もれる 光）と その 大きさ
 const GLOW_WARM = [255, 224, 150]; // ランプの 色
-const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55, [T.C15A_FIRE]: 1.7, [T.C15A_PEARL]: 0.7, [T.C15C_LANTERN]: 1.3, [T.C15C_POT]: 1.4, [T.C15C_SPOT]: 1.7 };
+const NIGHT_GLOW = { [T.LAMP]: 1, [T.FIREPLACE]: 1, [T.STAR_ALTAR]: 1, [T.DOOR]: 0.55, [T.C15A_FIRE]: 1.7, [T.C15A_PEARL]: 0.7, [T.C15C_LANTERN]: 1.3, [T.C15C_POT]: 1.4, [T.C15C_SPOT]: 1.7, [T.C16A_LAMP]: 1.3 };
+// 第156回: 色の ついた 明かり（赤い 水しょう・氷の 水しょう・穴の 石）
+const GLOW16 = { [T.C16A_REDGEM]: { r: 0.62, col: [255, 140, 90] }, [T.C16A_ICEGEM]: { r: 0.62, col: [130, 210, 255] }, [T.C16A_SHARD]: { r: 0.6, col: [190, 170, 255] } };
 
 // 2.5D の 船は 水に すこし しずめる（かげ なし）
 const SHIP3D = { lift: -0.26, shadow: false };
@@ -151,7 +162,7 @@ const SAND_SHIP_DY = 0.85;
 const isFlying = (sp) => !!MONSTERS[sp]?.flying;
 
 // 大きな NPC（ボス・たてもの）の 大きさ（'mon:<id>' は え の npc の あたい も つかう。render/monsters.js の bigNpcScale）
-const BIG_SCALE = { goldoon_sleep: 0.6, lighthouse_dark: 1, lighthouse_lit: 1, storm_tower: 1 };
+const BIG_SCALE = { goldoon_sleep: 0.6, lighthouse_dark: 1, lighthouse_lit: 1, storm_tower: 1, 'mon:c16b_dorodon~calm': 1, 'mon:c16c_mofu~calm': 1 };
 const bigScale = (sprite) => BIG_SCALE[sprite] || bigNpcScale(sprite) || 0.5;
 
 // eq: そうび（'ぶき,よろい,たて,あたま' か { weapon, armor, … }）。ないときは しょくぎょうの はじめの そうび
@@ -245,13 +256,21 @@ function fineFace(sp, k, old) {
 }
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
+  if (kind.startsWith('ice16:')) return ice16(kind, (k) => npcSprite(k, 'down', 0));
+  if (kind.startsWith('breath:')) return breathWord(kind.slice(7)); // 第157回: 息の 文字
   if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
   if (kind.startsWith('dish:')) return dishSprite(Number(kind.slice(5))); // 第147回: 祭りの 食卓の わが家の一品
   // 大鳥・夜の 人（render/sky-art.js）
   const sky = skyNpcSprite(kind, dir, frame);
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
-  if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
+  if (kind.startsWith('monf:')) {
+    const c = monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
+    if (dir !== 'right' || !kind.startsWith('monf:c16')) return c; // 第157回: 走り回る 主は 右向きも
+    let fc = monFlip.get(c);
+    if (!fc) { fc = flipCanvas(c); fc.res = c.res; fc.sw = c.sw; monFlip.set(c, fc); }
+    return fc;
+  }
   if (kind.startsWith('mon:')) {
     const g = monSmall(kind.slice(4), 20, dir === 'right');
     if (g) return g;
@@ -589,7 +608,8 @@ export class Field {
     let { x: ix, y: iy } = controls.dir;
     const sky = this.game.sky;
     const flying = !!sky?.flying;
-    const canMove = controls.canMove && !sky?.blocksMove();
+    const race = stepRace16(this, dt, controls); // 第158回: カメの 背中（窓が 開いて いても、川は 進む）
+    const canMove = controls.canMove && !sky?.blocksMove() && !race;
     if (!canMove || this.riding) { ix = 0; iy = 0; }
     // 第100回 A班: 星座の 星の 上で 線の 向きを 入れた → うかんで 進む（client/c11a-view.js）
     if (c11aInput(this, ix, iy, canMove)) { ix = 0; iy = 0; }
@@ -1215,7 +1235,7 @@ export class Field {
   // 夜に 光る 場所（map.nightGlow = [{ x, y, r, flag, col }]。flag … たってから・col … 色〈[赤, 緑, 青]。ない 時は ランプの 色〉。第140回 A班）
   glowOf(x, y) {
     const g = this.map.nightGlow?.find((q) => q.x === x && q.y === y);
-    return g && (!g.flag || this.hasFlag(g.flag)) ? g : null;
+    return g ? (!g.flag || this.hasFlag(g.flag) ? g : null) : GLOW16[this.map.tiles[y * this.map.w + x]] || null;
   }
   glowAt(x, y) { const g = this.glowOf(x, y); return g ? g.r || 1 : 0; }
   glowColor(x, y) { return this.glowOf(x, y)?.col || GLOW_WARM; }
@@ -1229,6 +1249,7 @@ export class Field {
       const p = P(x + 0.5, y + 0.8, 0.4);
       out.push({ x: p.x, y: p.y, r: 3.4 * r * p.k, col: NIGHT_GLOW[id] ? null : this.glowOf(x, y)?.col });
     }
+    if (m.land16) bathLamps(this, P, out); // 第156回: 夜の 湯
     for (const [x, y, r] of this.qs?.glow || []) { const p = P(x, y, 0.4); out.push({ x: p.x, y: p.y, r: r * p.k, col: null }); } // 第151回: 遊びの 場面の 明かり
     return out;
   }
@@ -1269,6 +1290,8 @@ export class Field {
     this.heroes.tick();
     if (this.map) this.skyFx.update(this.lastDt || 16);
     if (this.covered()) return;
+    stepSnow16(this, this.lastDt || 16); // 第156回: さかい目で 体の 半分に 雪
+    if (this.map?.steps16 || this.stepMem16 || this.runs16?.length) stepC16d(this); // 第158回
     if (this.r3d && this.map) return this.render3d();
     this.watchSpeed();
     const ctx = this.ctx;
@@ -1300,6 +1323,7 @@ export class Field {
     drawTraps2D(this, ctx, camX, camY, x0, y0, x1, y1, (x, y) => tileCanvas(effectiveTile(m, x, y, gate), r.variant[y * m.w + x], 0, r.mask[y * m.w + x], m.theme)); // 時間の わなの 合図
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
+    if (this.stepMem16 || this.runs16?.length) drawSteps2D(this, ctx, camX, camY, this.vw, this.vh); // 第158回: 光る 足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
     if (m.herd) herdShadow2D(this, ctx, camX, camY, this.vw); // 第150回: 大恐竜の 群れの 影
     if (kingHere(this)) kingShadow2D(this, ctx, camX, camY, this.vw); // 第154回
@@ -1496,6 +1520,8 @@ export class Field {
     this.skyFx.drawSpot(ctx, P, flat);
     this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
+    drawFar16(this, ctx, this.vw, this.vh, P); // 第156回: 遠くの 火の 山と 氷の 山
+    if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
 
   // ───────────── 2.5D で かく ─────────────
@@ -1813,12 +1839,18 @@ export class Field {
     return this.heroes.res === 8 && hasFine(id) ? this.mounts.ride(id, '', null, dir, time) : null;
   }
 
+  // 第158回: 相棒の 乗り物は、見て いる 人の 物語で 5段めに 育って いたら その 顔の 絵に（くら・乗る 場所は おなじ）
+  grown15(id) {
+    if (!id?.startsWith?.('c15_buddy_')) return id;
+    return grownRide(id, buddyStage(new Proxy({}, { get: (_, k) => typeof k === 'string' && this.hasFlag(k) })));
+  }
+
   // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
   // まだ かけて いない 間は これまでの 2コマの 絵
   personSprite(key, look, job, dir, moving, eq) {
     if (key === 'me' && this.heroes.res === 8 && chosenVehicle(this.game.me)) {
       this.heroes.ride(this.heroes.person(look, job, equipKey(eq, job), dir));
-      this.mounts.want(chosenVehicle(this.game.me));
+      this.mounts.want(this.grown15(chosenVehicle(this.game.me)));
     }
     return this.heroes.sprite(key, look, job, dir, moving, eq, this.time) || playerSprite(look, job, dir, this.walkFrame(moving), eq);
   }
@@ -1929,6 +1961,7 @@ export class Field {
 
   // 人を のせた 乗り物の 絵（コマは 時間で。3コマの 乗り物も ある）。who・moving … holdRide（乗った すぐ あと）
   vehicleSprite(id, look, job, eq, dir, who = null, moving = 'run') {
+    id = this.grown15(id);
     const fine = this.holdRide(who, id, () => this.fineRide(id, look, job, eq, dir || 'down', !moving && this.map?.ride15 ? 0 : this.time)
       || (hasFine(id) ? null : this.withRider(look, job, eq, dir || 'down', (tag, riderOf) => tag && vehicleCanvas(id, `${heroLookKey(look)}:${job}:${equipKey(eq, job)}${tag}`, riderOf, dir || 'down', Math.floor(this.time / 120) % vehicleFrames(id)))),
     () => this.heroes.sprite(who, look, job, dir || 'down', moving, eq, this.time));
@@ -1941,7 +1974,7 @@ export class Field {
 
   myFollowers() {
     const p = this.game.party;
-    if (!p || p.leader !== this.game.sid) return [];
+    if (!p || p.leader !== this.game.sid || this.map?.race16) return []; // 溶岩すべり大会: 仲間は 岸で 待つ（第158回）
     const out = [];
     // 見た目装備（lookEquip）が あれば その 絵（shared/look-equip.js）
     for (const s of p.supports || []) out.push({ look: s.look, job: s.job, eq: shownEquip(s), mon: colorMon(s.species, s.color) });
@@ -1969,6 +2002,7 @@ export class Field {
       }
       const cv = c.canvas();
       if (cv) this.drawFine(cv, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
+      if (cv && this.snowMem?.at.size) snowOver2D(this, cv, x, y, x0 + 8 - c.ax, y0 - c.ay, c.width / c.res, c.height / c.res);
       return;
     }
     // こまかい え（res 4 など）は 見た目の 大きさで おく
@@ -1986,6 +2020,7 @@ export class Field {
       }
     }
     this.drawFine(c, px, py, w, h);
+    if (this.snowMem?.at.size) snowOver2D(this, c, x, y, px, py, w, h);
   }
 
   // がめんより こまかい え は なめらかに ちぢめる（ドットが ぬけて ギザギザに ならないように）

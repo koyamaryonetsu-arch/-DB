@@ -24,6 +24,10 @@ import { capUp } from './alchemy.js';
 import { FORGE_R65_OPEN, FORGE_R65_RECIPES } from './items-craft-r65.js';
 // 第117回 G1班: 錬金がまの レシピを 鍛冶屋の「作る」へ（data/alchemy-move.js）
 import { movedForgeRecipes } from './alchemy-move.js';
+// 第157回: 合わせの品（第5部 第2章 第2幕・第3幕）
+import { C16BC_RECIPES } from './items-c16bc.js';
+import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
+import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
 
 // ほかの ファイルで あとから 足された 装備にも +1〜 を 作る（なんど よんでも おなじ）
 addUpgradeItems(ITEMS);
@@ -58,6 +62,8 @@ export const RECIPES = [
 ];
 // 第117回 G1班: 錬金がまで 作って いた 物（道具・素材・★装備・生まれ変わりの 1だん目）。open … その 章に なったら。from … もとの 錬金の レシピ
 RECIPES.push(...movedForgeRecipes(new Set(RECIPES.map((r) => r.id))));
+// 両方の 幕が 開いて いる 時だけ（閉じて いる 間は「まだ 作れない 物」の 数にも 入れない）
+if (PART5_C16B_OPEN && PART5_C16C_OPEN) RECIPES.push(...C16BC_RECIPES);
 
 export function recipeOf(id) {
   return RECIPES.find((r) => r.id === id) || null;
@@ -66,6 +72,7 @@ export function recipeOf(id) {
 // その レシピが 作れる ころか（hasFlag: その 世界の フラグ）
 export function recipeOpen(recipe, hasFlag = () => false) {
   // レシピごとの しるし（第3章の 星の鉄 など）
+  if (Array.isArray(recipe?.open)) return recipe.open.every((f) => hasFlag(f)); // ぜんぶ そろったら（合わせの品）
   if (recipe?.open) return hasFlag(recipe.open);
   const flag = RECIPE_OPEN[ITEMS[recipe?.id]?.rank];
   if (flag === undefined) return false;

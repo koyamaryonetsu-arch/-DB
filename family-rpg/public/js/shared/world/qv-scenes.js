@@ -19,6 +19,8 @@ import { jobLine, inLine } from '../data/fq-common.js';
 
 export const SCENES = {};
 const byMap = new Map();
+// 場面を 流した はずなのに しるしが まだ ＝ とちゅうで 切れた 人が もどらず、場面が 消えた。みんなの 手が あいて いれば もう一度 流して よい（qv-scenes-c16*.js）
+export const lostRun = (g, k) => !g.queue && k.parts.length > 0 && k.parts.length === g.people.length;
 export function addScenes(list) {
   for (const [id, d] of Object.entries(list)) {
     d.id = id;
@@ -220,6 +222,8 @@ export function pick(list, s, p, r = 0.95) {
   }
   return best;
 }
+// 話（台本）を 読んで いる 最中か（戦いは ふくまない）
+export const reads16 = (s) => !!s && !s.away && !!s.busy && s.busy !== 'battle' && !s.battleId;
 // snap に のせる 分（その 人の 場面。なければ null）
 //   o … 物 [id, 絵, x, y, 向き, 高さ, 大きさ, だれの 頭の 上（sid）]・h … 上の 帯・x … 音・p … ふきだし
 // おわった あとの かざり（マップごと。[その 人の 冒険の キャラ] → snap の qs と 同じ 形。星読みの里の 星座）
@@ -231,12 +235,13 @@ export function sceneSnap(world, s) {
   if (g.snapAt !== world.qvTickN || g.d.perHud) {
     g.snapAt = world.qvTickN;
     const h = g.d.hud?.(g, g.k, s) || {}; // perHud … 人ごとに ちがう 帯（卵の 温かさ など）
+    const mute = !!g.d.quiet && reads16(s); // quiet … 話を 読んで いる 人の 画面には、物・帯・音・ふきだしを 重ねない（第158回 太鼓）
     const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
     g.snap = {
       id: g.id,
-      o: (g.d.objs?.(g, g.k) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
+      o: ((mute ? null : g.d.objs?.(g, g.k)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
       ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
-      ...(h.t || g.line ? { h: { ...h, ...(g.line ? { l: g.line } : {}) } } : {}),
+      ...(!mute && (h.t || g.line) ? { h: { ...h, ...(g.line ? { l: g.line } : {}) } } : {}),
       ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
       ...(block.length ? { b: block } : {}), // その 間 とおれない マス
       ...((v) => (v === undefined || v === null ? {} : { lt: r2(v) }))(g.d.light?.(g)), // その 場面の 時こく（0〜1。背中の 上の 夕方〜朝）
@@ -247,9 +252,10 @@ export function sceneSnap(world, s) {
       ...(flow ? { f: flow } : {}),
       ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
       ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
+      ...(g.d.race && s ? { rc: g.d.race(g, s) } : {}), // 溶岩すべり大会（人ごと。第158回）
       ...(look ? { c: [r2(look.x), r2(look.y)] } : {}), // カメラが すこし 向く 所
-      ...(g.fx.length ? { x: g.fx } : {}),
-      ...(g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
+      ...(g.fx.length ? { x: mute ? [[g.fxn, 'shake:0']] : g.fx } : {}),
+      ...(!mute && g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
     };
   }
   return g.snap;

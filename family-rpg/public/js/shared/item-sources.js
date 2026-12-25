@@ -13,14 +13,12 @@ import { MAPS } from './maps/index.js';
 // 第117回 G2班: 職業ごとの ★5 の 武器は 宝の地図の 主から（data/items-r117-job5.js・job5-loot.js）
 import { JOB5_THEME_NAMES } from './data/items-r117-job5.js';
 import { JOB5_TIER_LV } from './job5-loot.js';
-import { C15A } from './maps/c15a-flags.js';
-import { chapterOfId } from './screen-maps.js';
+import { chapterOfId, chapterShut, CHAPTER_START } from './screen-maps.js';
 
 // 第5部: まだ 行っていない 章の 店・場所の 名前は 出さない（c … その 人。わたさない 時は 全部 出す）
 //   章の 地図・店の id は 'c15…'。その 章の はじまりの しるしが 立つと 名前が 出る
 export const UNSEEN_LAND = 'まだ見ぬ土地';
-const LAND_START = { 15: C15A.start };
-const hiddenId = (id, c) => { const f = LAND_START[chapterOfId(id)]; return !!f && !!c && !c.flags?.[f]; };
+const hiddenId = (id, c) => { const f = CHAPTER_START[chapterOfId(id)]; return !!f && !!c && !c.flags?.[f]; };
 
 let cache = null;
 
@@ -58,7 +56,7 @@ function zonePlaces() {
     if (!list.some((x) => x.map === p.map && x.name === p.name)) list.push(p);
   };
   for (const m of Object.values(MAPS)) {
-    if (!m.spawnCounts) continue;
+    if (!m.spawnCounts || chapterShut(m.id)) continue; // 閉じて いる 章は 出さない
     const zones = Object.keys(m.spawnCounts);
     // フィールドは その ちいきの 名前（ホシフル村のまわり など）。数が 多いので とびとびに しらべる
     const names = new Map();
@@ -121,12 +119,12 @@ function build() {
   // 店・宝箱
   const shops = new Map();
   // 物語で ふえる 品ぞろえ（more）も 店の 品（第81回: へそくりのさいふ・金庫番のお守りは more で 足す）
-  for (const [sid, sh] of Object.entries(SHOPS)) for (const id of [...(sh.items || []), ...(sh.more || []).flatMap((m) => m.items || [])]) {
+  for (const [sid, sh] of Object.entries(SHOPS)) if (!chapterShut(sid)) for (const id of [...(sh.items || []), ...(sh.more || []).flatMap((m) => m.items || [])]) {
     if (!shops.has(id)) shops.set(id, []);
     if (!shops.get(id).some((x) => x.name === sh.name)) shops.get(id).push({ at: sid, name: sh.name });
   }
   const chests = new Map();
-  for (const m of Object.values(MAPS)) for (const ch of m.chests || []) {
+  for (const m of Object.values(MAPS)) for (const ch of (!chapterShut(m.id) && m.chests) || []) {
     if (!ch?.item || !ITEMS[ch.item]) continue;
     if (!chests.has(ch.item)) chests.set(ch.item, []);
     const nm = m.kind === 'field' && typeof m.areaName === 'function' ? m.areaName(ch.x, ch.y) || m.name : m.name;

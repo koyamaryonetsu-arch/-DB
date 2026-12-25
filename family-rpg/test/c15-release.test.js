@@ -55,7 +55,7 @@ test('場面の とちゅうで 切れて しるしだけ 進んだ 人: 入り�
 
 test('第4部を まだ 終えて いない 人の 世界: 今までの 地図に 第5部の 物が 1つも 出ない・目標にも 店の ランクにも 出ない', () => {
   const line = [...STORY_STEPS, ...PART4.filter((f) => f !== C14_CLEAR)];
-  const objs = Object.values(MAPS).filter((m) => !/^c15/.test(m.id)).flatMap((m) => [m.npcs, m.triggers, m.actions, m.warps, m.gates, m.chests].flatMap((l) => l || []).filter((o) => /c15[a-d]/.test(JSON.stringify(o))).map((o) => [m.id, o]));
+  const objs = Object.values(MAPS).filter((m) => !/^c1[5-7]/.test(m.id)).flatMap((m) => [m.npcs, m.triggers, m.actions, m.warps, m.gates, m.chests].flatMap((l) => l || []).filter((o) => /c15[a-d]/.test(JSON.stringify(o))).map((o) => [m.id, o])); // 第2章・第3章の 地図は 閉じて いる 間 入れない（c16-int・hidden の テストが 見る）
   assert.ok(objs.length >= 2 && objs.every(([id]) => id === C15A_VILLAGE), '始まる 所は 谷の 村だけ');
   for (let i = 0; i <= line.length; i++) {
     const f = flags(line.slice(0, i)), has = (k) => !!f[k];

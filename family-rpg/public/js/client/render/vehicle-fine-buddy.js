@@ -1,5 +1,6 @@
 // 第154回 第5部 第1章 第4幕: 乗り物「相棒」（大きく なった 三本角の子の 背中に 乗って 走る）
 //   c15_buddy_ride（赤い くら）・c15_buddy_ride_ao（青）・c15_buddy_ride_mi（緑）。くびまきも くらと おなじ 色
+//   c15_buddy_run_5・c15_buddy_ride_5・_ao_5・_mi_5（第158回）… 相棒が 5段めに 育った あとの 絵。頭だけ ちがう（角の ふし・えりの とげ・目の 上の ほね）。体・くら・乗る 人の 場所は おなじ。grownRide が 切りかえる
 //   頭・色は 相棒の 絵（c15-buddy-art.js）の ものを そのまま つかう ＝ 種類（KIND）を かえると こちらも かわる
 //   走る 1まわり（6コマ）: まえ足 2本 → うしろ足 2本 の はや足。足さきは step()、ひざは knee()
 import { step, knee, cloth6, wave, mix, TAU } from './vehicle-fine-kit.js';
@@ -7,7 +8,7 @@ import { at } from './mon-fine-kit.js';
 import { kit, KINDS, KIND, STAGES, LEAF } from './c15-buddy-art.js';
 
 const Z = 2.25, G0 = 85, H0 = 89, W = { side: 104, front: 64, back: 64 }; // Z … 1の 大きさ（マス）、G0 … じめん
-const L = 8, D = KINDS[KIND], st = { ...STAGES[4], horn: 2, eye: 0.8 };
+const L = 8, D = KINDS[KIND], st4 = { ...STAGES[4], horn: 2, eye: 0.8 }, st5 = { ...STAGES[5], horn: 2.36, eye: 0.78 };
 const CLOTH = { red: ['#d8323e', '#ffd05a'], blue: ['#2f6fd0', '#ffe28a'], green: ['#2f9a58', '#fff0c0'] };
 const hide = cloth6('#a8643a'), hideD = cloth6('#7a4428'), gold = cloth6('#f4c04a');
 const bobOf = (S) => -(0.5 - 0.5 * Math.cos(S.t * TAU * 2)) * 0.8; // 1まわりに 2回 はねる
@@ -24,7 +25,8 @@ function runLeg(G, hip, foot, m, l, b, bias = 0) {
 // 足あとの しるし（三本ゆび）
 const print = (K, x, y, r, m, clip) => { K.ball(x, y + r * 0.4, r * 0.66, r * 0.56, m, { ol: 'none', clip, cast: false }); for (const [a, b] of [[-0.8, -0.5], [0, -0.86], [0.8, -0.5]]) K.ball(x + a * r, y + b * r, r * 0.3, r * 0.42, m, { ol: 'none', clip, cast: false }); };
 
-function make(color) {
+function make(color, grown) {
+  const st = grown ? st5 : st4;
   const bare = !color, [c0, c1] = CLOTH[color || 'red'], pad = cloth6(c0), trim = cloth6(c1), scarf = pad;
   // くら: しき布・足あとの しるし・はらおび・すわる ところ
   const saddle = (K, S, id) => {
@@ -77,7 +79,7 @@ function make(color) {
       D.front(K.sub(0, -13.4 + n * 0.6, 0, st.head * 1.06), { shut: S.shut, mood: '', act: 'joy', open: 0, eye: st.eye }, st);
       return;
     }
-    if (l === 'back') { for (const d of [-1, 1]) leg(d < 0 ? 0.5 : 0.62, d * 5.4, 13, D.far, -0.12); D.back(K.sub(0, -25 + n * 0.5, 0, st.head * 1.1), { act: '', mood: '' }, st); collar(); return; }
+    if (l === 'back') { for (const d of [-1, 1]) leg(d < 0 ? 0.5 : 0.62, d * 5.4, 13, D.far, -0.12); D.back(K.sub(0, -25 + n * 0.5 + 3.6, 0, st.head * 1.1), { act: '', mood: '' }, { ...st, horn: 1.4 }); collar(); return; }
     for (const d of [-1, 1]) leg(d < 0 ? 0 : 0.12, d * 7, 13, D.skin, 0);
     const id = K.poly([[0, -21.6], [7.4, -20.6], [12.4, -13.4], [11.8, -6.4], [6.4, -3], [0, -2.4], [-6.4, -3], [-11.8, -6.4], [-12.4, -13.4], [-7.4, -20.6]], D.skin, { sph: [-1, -13, 13, 11] });
     for (const [x, y, r] of [[-6.4, -9.6, 1.7], [6.6, -8.6, 1.6], [3, -5.8, 1.2], [-3.4, -6, 1.1]]) K.ball(x, y, r, r * 0.8, D.spot, { ol: 'none', clip: id, cast: false, bulge: 0.35 });
@@ -96,4 +98,6 @@ function make(color) {
   };
 }
 // c15_buddy_run … くらの ない 相棒が 走る（台本の 役者 'ride:c15_buddy_run'。field.js の actorSprite）
-export const BUDDY_RIDES = { c15_buddy_run: make(null), c15_buddy_ride: make('red'), c15_buddy_ride_ao: make('blue'), c15_buddy_ride_mi: make('green') };
+export const BUDDY_RIDES = { c15_buddy_run: make(null), c15_buddy_ride: make('red'), c15_buddy_ride_ao: make('blue'), c15_buddy_ride_mi: make('green'), c15_buddy_run_5: make(null, true), c15_buddy_ride_5: make('red', true), c15_buddy_ride_ao_5: make('blue', true), c15_buddy_ride_mi_5: make('green', true) };
+// 相棒の 段（buddyStage）に あう 絵の 名前。5段めの 時だけ「_5」。ほかの 乗り物・4段めまでは そのまま
+export const grownRide = (id, stage) => (stage >= 5 && typeof id === 'string' && id.startsWith('c15_buddy_') && Object.hasOwn(BUDDY_RIDES, `${id}_5`) ? `${id}_5` : id);

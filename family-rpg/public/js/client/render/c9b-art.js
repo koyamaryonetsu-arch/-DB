@@ -52,6 +52,9 @@ import { addC14cArt } from './c14c-art.js'; // 第147回 第3幕
 import { addC14dArt } from './c14d-art.js'; // 第148回 第4幕
 import { addC15aArt } from './c15a-art.js'; // 第150回 第5部 第1幕
 import { addC15cCrewArt } from './c15c-crew-coarse.js'; // 第153回 第5部 第3幕（船団）
+import { addC16aArt } from './c16a-art.js'; // 第156回 第5部 第2章 第1幕（ノボセ ほか）
+import { addC16bcArt } from './c16bc-art.js'; // 第157回 第5部 第2章 第2幕・第3幕（ドロドン・モフ大王 ほか）
+import { addC16dArt } from './c16d-art.js'; // 第158回 第5部 第2章 第4幕（ヒエモエ ほか）
 import { addC15dArt } from './c15d-art.js'; // 第154回 第5部 第4幕（大あごの王）
 import { addC15bArt } from './c15b-art.js'; // 第151回 第5部 第2幕
 import { addC15cArt } from './c15c-art.js'; // 第153回 第3幕
@@ -403,7 +406,7 @@ export function addC9bArt(ART) {
   addC14dArt(ART);
   addC15aArt(ART);
   addC15cCrewArt(ART);
-  addC15dArt(ART);
+  addC15dArt(ART); addC16aArt(ART); addC16bcArt(ART); addC16dArt(ART);
   addC15bArt(ART);
   addC15cArt(ART);
 }

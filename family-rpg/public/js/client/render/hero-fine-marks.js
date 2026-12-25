@@ -19,6 +19,9 @@ export const MARKS = parse(`
 // ── 剣・刀 ──
 c14ds_sword #f0a83c lamp b=0 | c14d_t_sword #ffcf5a heart b=#fff0c8
 c15as_sword o=kaigan form=fang c=#2a8a7a b=#ff8a3a ax=-5 ay=5 hold=0.62
+c16ds_sword o=hikamori form=ken ax=-5 ay=5 hold=0.62
+c16as_sword o=kotatani form=ken ax=-5 ay=5 hold=0.62
+c16bcs_sword o=yamayama form=ken ax=-5 ay=5 hold=0.62
 c15ds_sword o=tani form=taiken ax=-5 ay=5 hold=0.62
 c15bs_sword o=sougen form=blade ax=-5 ay=5 hold=0.62
 masamune sky spark | r88_kikuichi pur flower | r88_zansen gry bolt b=0 | r88_hyoma aqu flake | r88_iy_bakusaiga grn dragon | r88_yh_hiei blk eye b=0 | r88_yh_makoku red moon | r88_km_tsuba red flame b=#4a4456
@@ -47,6 +50,7 @@ r88_milina pink heart b=0 | pz_seven_sword red clover b=0 | r88_dq_dragonkiller 
 j5_hatarakikata yel clock b=0 | j5_magic_swordsman red skull b=0 | j5_sun_hokage red leaf b=0 | j5_super_hero yel bolt
 // ── オノ ──
 c14ds_axe #f0a83c lamp b=0 | c14d_t_axe #ffcf5a heart b=#fff0c8
+c16ds_axe o=hikamori form=ono ax=-5 ay=5 hold=0.6
 c15as_axe o=kaigan form=dome c=#d0c0a4 b=#e8543c ax=-5 ay=5 hold=0.6
 c15ds_axe o=tani form=ago ax=-5 ay=5 hold=0.6
 c15bs_axe o=sougen form=kuwa ax=-5 ay=5 hold=0.6
@@ -59,6 +63,7 @@ tmd_red_dragon_axe red flame | r88_iy_banryu gry dragon | j5_chaos_creator mag t
 rock_axe org mount b=0 | magma_pan red flame b=#e85a2a | j5_setsubiya sky flake b=0 | lava_axe org flame | goldsilver_axe gol twin b=0 | magma_hammer red flame | r88_nr_kubikiri nav drop b=0 | r88_db_gyumao rose crown | j5_firefighter red drop b=0 | r88_fz_pick sky flake b=0
 // ── 短剣 ──
 c14d_t_dagger #ffcf5a heart b=#fff0c8
+c16ds_dagger o=hikamori form=naifu ax=-5 ay=5 hold=0.5
 c15as_dagger #9ae0e8 shell
 c15ds_dagger o=tani form=uzu ax=-5 ay=5 hold=0.5
 c14bs_dagger grn leaf
@@ -70,6 +75,9 @@ r88_kougon_kiwami red sword b=0 | j5_doramata vio swirl | traitor_dagger red sku
 // ── つえ ──
 c14ds_staff #f0a83c lamp | c14d_t_staff o=spoon c=#f0c040 e=heart
 c15as_staff o=kaigan form=spiral c=#f0a8b8 ax=-5 ay=5 hold=0.58
+c16ds_staff o=hikamori form=tsue ax=-5 ay=5 hold=0.58
+c16as_staff o=kotatani form=tsue ax=-5 ay=5 hold=0.58
+c16bcs_staff o=yamayama form=tsue ax=-5 ay=5 hold=0.58 | c16bf_match o=yamayama form=match ax=-5 ay=5 hold=0.56
 c15ds_staff o=tani form=fue ax=-5 ay=5 hold=0.58
 c15bs_staff o=sougen form=bouquet ax=-5 ay=5 hold=0.58
 c14bf_candy o=matsuri form=cotton c=#ffb8d8
@@ -93,6 +101,7 @@ r88_op_tact4 yel bolt | j5_kishou sky drop | r88_sm_pinkstick pink heart
 // ── やり ──
 c14ds_spear #f0a83c lamp | c14d_t_spear o=ofork c=silver
 c15as_spear #d88a3a mount
+c16as_spear o=kotatani form=yari ax=-5 ay=5 hold=0.6
 c15cs_spear o=mitsurin form=yari ax=-5 ay=5 hold=0.6
 c15bf_net o=sougen form=net ax=-5 ay=5 hold=0.6
 garuda_spear gol bird | hoshimori_spear nav star | p6_kodai_spear grn leaf | p6_antler_spear brn root b=0 | p6_minute_spear cop clock b=0 | p6r_guide_spear yel compass | p6z_bell_spear org lamp b=0 | c7i_snow_spear sky flake | c8h_bident red skull
@@ -105,6 +114,8 @@ j5_civil_local grn shield | j5_career blu arrow | j5_keikyu_president red crown
 r88_op_murakumo sky cloud b=0 | j5_guardian gry tower | j5_hyper_rescue org cross | pz_comet_spear yel star | r88_da_masou pur skull | fang_spear wht fang b=0 | gae_bolg red bolt | r88_nr_nuibari sky web b=0 | j5_hikeshi_god red flame | j5_fullmetal gry gear
 // ── ツメ・こぶし ──
 c14d_t_claw o=glove c=#fff0d0 b=#f0a83c e=heart em=#e8506a
+c16ds_claw o=hikamori form=tsume hold=0.5
+c16as_claw o=kotatani form=tsume hold=0.5
 c15as_claw #e0a050 claw | c15af_claw o=kaigan form=pincer c=#f0583a hold=0.5
 c15cs_claw #8a5a30 leaf | c15cf_hook o=mitsurin form=hook hold=0.5
 p6_kodai_claw grn leaf b=0 | p6_scorpion_claw red claw | p6r_night_claw nav star | p6z_cog_claw cop gear b=0 | c6w_claw san clock b=0 | c7t_tide_claw blu wave | c7l_gold_hook gol hook | c12as_claw tea wave | c14as_claw gry cloud | tmd_shadow_stitch_claw vio moon | tmd_volcano_king_claw org flame | pz_time_claw red dice | j5_triple_face blk twin | cs_weasel_claw sky swirl
@@ -121,6 +132,7 @@ c9at_star_claw org star | r88_dr_kuuki o=tube c=#48b0e8 b=#ffffff
 // ── ムチ ──
 c14d_t_whip #ffcf5a heart
 c15as_whip o=kaigan form=tail c=#6aa870 b=#e8f0b8 ax=-5 ay=5 hold=0.56
+c16ds_whip o=hikamori form=muchi ax=-5 ay=5 hold=0.56
 c15ds_whip o=tani form=sebone ax=-5 ay=5 hold=0.56
 c15bf_jarashi o=sougen form=jarashi ax=-5 ay=5 hold=0.56
 steel_whip blu gear | r88_bakuryu grn dragon | r88_kuchibashi yel bird | r88_kougon_ryu red dragon | r88_iy_kusarigama o=sickle c=#5a4030 chain=1 | r88_rm_anki sky spark | r88_nr_koukin gol lotus | r88_ks_zankousen blk web | r88_sm_chain pink heart | r88_os_tejou o=cuffs m=silver c=#c8ccd8 | j5_ano_kata blk bird
@@ -131,6 +143,7 @@ r88_kodama lim leaf | r88_yh_rosewhip red flower | tmd_volcano_whip red flame | 
 // ── おうぎ ──
 c14ds_fan #f0a83c lamp | c14d_t_fan #ffcf5a heart
 c15as_fan #4a8ac8 feather
+c16as_fan o=kotatani form=ougi hold=0.46
 c15cs_fan o=mitsurin form=kasa hold=0.46
 c14bs_fan #4c9c3c leaf | c14bf_uchiwa o=matsuri form=uchiwa c=#e0342c
 cs_phoenix_fan red flame | p6_kodai_fan grn leaf | p6_amber_fan org gem | p6t_cog_fan cop gear | c7_kingdom_fan tea lotus | c7t_shell_fan pink shell | c7s_island_fan lim leaf | c7sl_sail_fan blu anchor | c8bt_pearl_fan wht drop | c8ct_propeller_fan gry swirl | c9b_kirajo_fan mag star | et_akane_fan rose dawn
@@ -139,7 +152,9 @@ r88_or_taifu blu swirl | j5_storm_idol pur note | j5_tenkou_tsukai sky eye | van
 mem_shadow_fan vio twin | r88_sm_harp o=harp c=#58b0f0 | j5_gold_cardman o=cards met=1 e=coin em=#8a4a10 | j5_oogosho red note | j5_shacho gol coin | baku_pillow pur moon | j5_hoshin_gunshi wht swirl | r88_nr_oougi yel moon | j5_kuni_saishou grn scale | j5_world_streamer blu orbit
 // ── バット ──
 c14d_t_bat o=menbo c=#d8a45e
+c16df_bachi o=hikamori form=bachi ax=-5 ay=5 hold=0.56
 c15as_bat o=kaigan form=club c=#b89a68 ax=-5 ay=5 hold=0.56 | c15af_bone o=kaigan form=bone ax=-5 ay=5 hold=0.54
+c16af_milk o=kotatani form=gyunyu ax=-5 ay=5 hold=0.54
 c15df_niku o=tani form=niku ax=-5 ay=5 hold=0.54
 c15cs_bat o=mitsurin form=bachi ax=-5 ay=5 hold=0.56
 c14bs_bat lim leaf | c14bf_apple o=matsuri form=apple c=#e0202c
@@ -151,6 +166,7 @@ r88_shinai red - b=0 | r88_ks_shinai blu sword b=0 | r88_cn_shinai grn sun b=0 |
 // ── ブーメラン ──
 c14ds_boomerang #f0a83c lamp | c14d_t_boomerang o=omote
 c15as_boomerang o=kaigan form=rib c=#e87a3a hold=0.46
+c16as_boomerang o=kotatani form=hoshi hold=0.46
 c15ds_boomerang o=tani form=mika hold=0.46
 c14bs_boomerang #6cb83c leaf
 p6_gear_boomerang cop gear | p6t_hand_boomerang nav clock | c7t_reed_boomerang lim leaf | c7l_river_boomerang blu drop | c7s_island_boomerang grn leaf | c7i_snow_boomerang wht flake | c8rt_fire_boomerang sky flame | c9cb_riddle_boomerang pur eye | tmd_glacier_boomerang aqu flake | f10_gear_boomerang gry gear | r88_galvaira red bird | p6_kodai_boomerang brn root
@@ -174,6 +190,9 @@ r88_fz_nose o=carrot | j5_shachiku o=pin form=tiepin m=silver g=#d83a3a | r88_op
 // ── たて ──
 c14ds_shield #f0a83c lamp
 c15as_shield o=kaigan form=scallop c=#ffd0c0 | c15af_board o=kaigan form=surf c=#e8543c b=#3aa8d8
+c16ds_shield o=hikamori form=tate
+c16as_shield o=kotatani form=yuyake
+c16bcs_shield o=yamayama form=tate | c16cf_sori o=yamayama form=sori
 c15ds_shield o=tani form=abara
 c15bs_shield o=sougen form=leafs
 c15cf_drum o=mitsurin form=taiko

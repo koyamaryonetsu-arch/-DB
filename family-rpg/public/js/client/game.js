@@ -46,6 +46,7 @@ import { onMonLive } from './ui/monarena-live.js';
 import { JoinButton } from './ui/join-btn.js';
 import { onTrapHurt } from './trap-view.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
+import { objectiveOf } from './quest-eyes.js'; // 第158回: 山ごとに ちがう 目標
 
 // 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）
 const BOARDS = ['c14c-board', 'qs-hud', 'c10-lava', 'c10b-hud', 'c10c-hud', 'qs-pop'];
@@ -392,6 +393,7 @@ export class Game {
     if (changed) {
       this.audio.sfx('stairs');
       this.hud.lastArea = null;
+      this.refreshObjective(); // 山ごとに ちがう 目標（第158回）
     }
   }
 
@@ -409,8 +411,7 @@ export class Game {
 
   refreshObjective() {
     const leader = this.visitingLeader();
-    if (leader) this.hud.setObjective(this.party.objective, leader.name);
-    else this.hud.setObjective(this.me?.objective);
+    this.hud.setObjective(objectiveOf(this), leader?.name);
   }
 
   async quitToTitle() {

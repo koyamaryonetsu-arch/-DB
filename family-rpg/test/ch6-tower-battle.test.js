@@ -46,6 +46,9 @@ import { ITEMS_C15A } from '../public/js/shared/data/items-c15a.js'; // 第5部 
 import { ITEMS_C15B } from '../public/js/shared/data/items-c15b.js'; // 第151回 第2幕の 品
 import { ITEMS_C15C } from '../public/js/shared/data/items-c15c.js'; // 第153回 第3幕の 品
 import { ITEMS_C15D } from '../public/js/shared/data/items-c15d.js'; // 第154回 第4幕の 品
+import { ITEMS_C16A } from '../public/js/shared/data/items-c16a.js'; // 第156回 第4幕の 品
+import { ITEMS_C16BC } from '../public/js/shared/data/items-c16bc.js'; // 第157回 第2章 第2幕・第3幕の 品
+import { ITEMS_C16D } from '../public/js/shared/data/items-c16d.js'; // 第158回 第2章 第4幕の 品
 import { ITEMS_C9B } from '../public/js/shared/data/items-c9b.js';
 import { ITEMS_C9C } from '../public/js/shared/data/items-c9c.js';
 import { ROAD_K } from '../public/js/shared/data/items-road.js';
@@ -459,7 +462,7 @@ test('ボスの 品: カリヨンは 必ず 1人 1つの ★5（レア度3）と
   }
   const bsum = (it) => Object.values(it.bonus || {}).reduce((s, v) => s + Math.max(0, v), 0);
   assert.ok(bsum(ITEMS.p6r_pendulum_charm) < bsum(a), `${bsum(ITEMS.p6r_pendulum_charm)} < ${bsum(a)}`);
-  const top = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'axe' && !it.base && !it.work && it.src !== 'job5' && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C15D[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep).sort((x, y) => y[1].atk - x[1].atk)[0][0];
+  const top = Object.entries(ITEMS).filter(([id, it]) => it.type === 'weapon' && it.cat === 'axe' && !it.base && !it.work && it.src !== 'job5' && !ITEMS_C7[id] && !ITEMS_C7S[id] && !ITEMS_C7I[id] && !ITEMS_C8A[id] && !ITEMS_C8B[id] && !ITEMS_C8C[id] && !ITEMS_C8R[id] && !ITEMS_C12A[id] && !ITEMS_C14A[id] && !ITEMS_C14B[id] && !ITEMS_C14D[id] && !ITEMS_C14D_WAKEAU[id] && !ITEMS_C15A[id] && !ITEMS_C15B[id] && !ITEMS_C15C[id] && !ITEMS_C15D[id] && !ITEMS_C16A[id] && !ITEMS_C16BC[id] && !ITEMS_C16D[id] && !ITEMS_C9A[id] && !ITEMS_C9B[id] && !ITEMS_C9C[id] && !it.tmStep).sort((x, y) => y[1].atk - x[1].atk)[0][0];
   assert.equal(top, weapon, '一番 強い オノ');
 });
 

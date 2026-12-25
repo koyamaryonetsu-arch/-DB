@@ -4,12 +4,22 @@
 // ・番号の ない あいさつ ＝ 第5部より 前の 画面。家族サーバー（server/main.js の conn.web）だけで 見る
 //   （ひとりモードは 画面と サーバーが いつも 同じ 版。テストの 世界も 見ない）
 // ・入れないだけで、データは なにも かえない
+import { PART5_C16A_OPEN, C16A } from './maps/c16a-flags.js';
+import { C15A } from './maps/c15a-flags.js';
+
 export const SCREEN_FROM = 15; // 第5部 第1章から
 export const SCREEN_OLD_TEXT = '新しい冒険の前に、画面を開き直してね';
 
 // 地図・台本の id の 章の 番号（'c15a_beach' → 15。章の ない id は 0）
 export const chapterOfId = (id) => Number(/^c(\d+)/.exec(String(id || ''))?.[1] || 0);
-export const knownChapter = (MAPS) => Object.keys(MAPS).reduce((n, id) => Math.max(n, chapterOfId(id)), 0);
+// まだ 閉じて いる 章（地図は 入って いるが、台本・魔物は かくして ある）。閉じた 版の 画面は、その 章を「知らない」と 答える
+//   ★ 章が ふえたら ここに 1行（開く 時は 旗だけ 変える）
+const CHAPTER_OPEN = { 16: PART5_C16A_OPEN };
+export const chapterShut = (id) => CHAPTER_OPEN[chapterOfId(id)] === false;
+export const knownChapter = (MAPS) => Object.keys(MAPS).reduce((n, id) => (chapterShut(id) ? n : Math.max(n, chapterOfId(id))), 0);
+// 章の はじまりの しるし。立つ までは、その 章の 店・場所の 名前（item-sources.js）と 配合の 子（data/companions.js）を 出さない
+//   ★ 章が ふえたら ここにも 1行
+export const CHAPTER_START = { 15: C15A.start, 16: C16A.start };
 
 // その 人の 画面が、その 地図・台本を まだ 知らないか
 export function screenOld(s, id) {

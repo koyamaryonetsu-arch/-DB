@@ -8,6 +8,8 @@ import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
 import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
+import { ring16, runLight16, step16Sprite } from './render/c16d-steps.js'; // 第158回: 太鼓の 光の 輪・暗い 沢の 足跡
+import { hid16, look16 } from './c16side-view.js'; // 第158回: 溶岩すべり大会
 import { flowObjs14c } from './c14c-view.js'; // 第147回 A役: 水路の 水
 
 // .beat … 目もりに 合わせて 押す 遊び（太鼓・まとあて）: 文が 短くても 帯を 細く しない・目もりは 太く
@@ -59,6 +61,8 @@ export function noteQs(f, qs) {
     if (n <= v.last) continue;
     v.last = n;
     if (name.startsWith('shake:')) { f.shakeT = Math.max(f.shakeT || 0, Number(name.slice(6)) || 0); continue; } // 地面が ゆれる（第151回）
+    if (name.startsWith('ring16:')) { const [, ms, c, l] = name.split(':'); if (!f.game.battle) ring16(f, l.split(';').map((q) => q.split(',').map(Number)), c, Number(ms)); continue; } // 第158回
+    if (name.startsWith('run16:')) { const [, a, b, c] = name.split(':'); if (!f.game.battle) runLight16(f, a.split(',').map(Number), b.split(',').map(Number), c); continue; }
     if (name.includes('@')) { const [a, sid] = name.split('@'); if (sid !== f.game.sid) playQs(f.game.audio, a); continue; } // 自分の 音は もう 鳴らした
     playQs(f.game.audio, name);
   }
@@ -72,6 +76,8 @@ export function noteQs(f, qs) {
   v.look = qs.c || null;
   v.open = qs.w ? new Set(qs.w.map(([x, y]) => `${x},${y}`)) : null;
   v.flow = qs.f || null;
+  if (qs.f?.yu) f.yu16 = qs.f.yu; // 第156回: 湯かげん（場面が おわった あとの 話の 間も、さいごの ぐあいの 絵の まま）
+  v.rc = qs.rc || null;
   noteKing(v, qs);
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);
@@ -102,6 +108,7 @@ export function clearQs(f) {
   v.look = null;
   v.open = null;
   v.flow = null;
+  v.rc = null;
   noteKing(v, null);
   v.kept = null;
   v.pops = [];
@@ -163,7 +170,7 @@ export const qsOpens = (f, tx, ty) => !!f.qs?.open?.has(`${tx},${ty}`); // そ�
 export const qsBlocks = (f, tx, ty) => !!f.qs?.block?.has(`${tx},${ty}`);
 // カメラ: 自分と 相手の 間を 見る（自分が 画面の はしに 行かない くらい まで。field.js の targetCam・render/field3d.js）
 export function qsLook(f) {
-  const own = look15(f); if (own) return own; // 第154回
+  const own = look15(f) || look16(f); if (own) return own; // 第154回
   const c = f.qs?.id && f.qs.look, me = f.me;
   if (!c || !me) return null;
   const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
@@ -186,8 +193,8 @@ function holder(f, o) {
   const p = o.on === f.game.sid ? f.me : f.others.get(o.on);
   return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
-const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
-const lay = (o) => o.s.startsWith('c14cx_f_') || o.s === 'c14dx_ring'; // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const spr = (f, o) => (o.s.startsWith('step16:') ? step16Sprite(o.s, o.d) : npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2));
+const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || /^c16sx_r(ide|acer)/.test(o.s) || o.s === 'c14dx_ring' || o.s.startsWith('step16:'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
@@ -205,10 +212,10 @@ export function drawQs2D(f, objs, camX, camY) {
   if (!v?.id) return;
   for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
     const p = holder(f, o) || o;
-    if (!f.inSight(p.x, p.y, 7)) continue;
+    if (!f.inSight(p.x, p.y, 7) || hid16(f, o.id)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
-    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
+    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2 && o.s !== 'c16sx_arch') });
   }
 }
 // 2.5D: たてて かく 物
@@ -217,7 +224,7 @@ export function addQs3D(f, out) {
   if (!v?.id) return;
   for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
     const p = holder(f, o) || o;
-    if (!f.inSight(p.x, p.y, 7)) continue;
+    if (!f.inSight(p.x, p.y, 7) || hid16(f, o.id)) continue;
     if (lay(o)) { out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y, lay: true, lift: o.z || 0, shadow: false }); continue; }
     out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on || o.s === 'c15bx_puddle' ? { shadow: false } : {}) });
   }

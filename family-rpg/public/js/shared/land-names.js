@@ -28,9 +28,21 @@ export const LAND = {
   d_fish1: { kind: '魚', before: '名もない魚', ideas: ['しましま魚', 'びっくり魚', 'たてよこ魚', 'パジャマ魚'] },
   d_fish2: { kind: '魚', before: '名もない魚', ideas: ['ぺたぺた魚', '散歩魚', '足つき魚', 'とことこ魚'] },
   d_fish3: { kind: '魚', before: '名もない魚', ideas: ['すけすけ魚', 'ガラス魚', 'おひる魚', '骨見え魚'] },
+  // 発見帳のつづき（第2章。谷 3・火の 山 3・氷の 山 3・地下 1。かぎは 'e_'。ごほうびの 数は 第1章の 10 と べつ … data/story-c16-finds.js）
+  e_flower5: { kind: '花', before: '名もない花', ideas: ['半分花', 'なかよし花', '右左の花', 'あつさむ花'] },
+  e_bug4: { kind: '虫', before: '名もない虫', ideas: ['湯気食い虫', 'ほわほわ虫', 'のぼせ虫', '湯上がり虫'] },
+  e_fish4: { kind: '魚', before: '名もない魚', ideas: ['牛乳ひげ魚', 'まっしろ魚', 'ごくごく魚', 'おふろ魚'] },
+  e_flower6: { kind: '花', before: '名もない花', ideas: ['マッチ花', 'ぽっ花', '消しちゃう花', '誕生日の花'] },
+  e_bug5: { kind: '虫', before: '名もない虫', ideas: ['石まね虫', 'ばれてる虫', 'ごろん虫', 'あし石'] },
+  e_fish5: { kind: '魚', before: '名もない魚', ideas: ['あちち魚', '溶岩魚', 'ほかほか魚', '赤いジャンプ'] },
+  e_flower7: { kind: '花', before: '名もない花', ideas: ['かき氷花', 'しゃりしゃり花', '氷の花', 'ひんやり花'] },
+  e_bug6: { kind: '虫', before: '名もない虫', ideas: ['雪玉虫', 'ころころ虫', '力持ち虫', '雪だるま虫'] },
+  e_fish6: { kind: '魚', before: '名もない魚', ideas: ['いびき魚', 'もうふ魚', 'ねぼう魚', 'すやすや魚'] },
+  e_mush1: { kind: 'きのこ', before: '名もないきのこ', ideas: ['足跡きのこ', '歩くきのこ', 'ともだちきのこ', '光るぼうし'] },
 };
 export const PLACE_KEYS = ['beach', 'camp', 'river', 'hill', 'cave']; // 場所（地図・ルーラ・立て札）
 export const FIND_KEYS = Object.keys(LAND).filter((k) => k.startsWith('d_')); // 発見帳（10）
+export const FIND2_KEYS = Object.keys(LAND).filter((k) => k.startsWith('e_')); // 発見帳のつづき（10）
 
 // 字の 決まりは 人の 名前と 同じ（しるし・すき間は ぬく）
 export function cleanLandName(text) {
@@ -109,6 +121,16 @@ export function landIdeas(key, round = 0, not = []) {
   const all = (LAND[key]?.ideas || []).filter((n) => !not.includes(n));
   return all.length <= 3 ? all : [0, 1, 2].map((i) => all[(round * 3 + i) % all.length]);
 }
+
+// 2つで 1組の 名前（第158回。LAND[a].pair = b。案は 同じ 番めどうしが 1組）: 画面の 答え '赤い方|青い方' ↔ [名前, 名前]。書かなかった 方は、はじめの 案
+export const pairKey = (key) => (LAND[LAND[key]?.pair] ? LAND[key].pair : null);
+export const pairHead = (key) => Object.keys(LAND).find((k) => LAND[k].pair === key) || key; // 1組の どちらから 聞いても、はじめの 方
+export const joinPair = (a, b) => `${cleanLandName(a).replace(/\|/g, '')}|${cleanLandName(b).replace(/\|/g, '')}`;
+export function splitPair(key, text) {
+  const [a, b] = String(text ?? '').split('|');
+  return [cleanLandName(a) || landDefault(key), cleanLandName(b) || landDefault(pairKey(key))];
+}
+export const pairIdea = (key, n) => LAND[pairKey(key)]?.ideas[LAND[key].ideas.indexOf(n)] || '';
 
 // 立て札の 文（1行め 名前 / 2行め つけた 人 / 3行め またの名）
 export function landPlate(key, land = current) {

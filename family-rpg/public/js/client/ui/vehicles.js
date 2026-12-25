@@ -6,6 +6,8 @@ import { Counter } from './counter.js';
 import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
 import { vehicleCanvas } from '../render/vehicle-art.js';
+import { grownRide } from '../render/vehicle-fine-buddy.js';
+import { buddyStage } from '../../shared/world/c15a-steps.js';
 import { MountCache, hasFine } from '../render/vehicle-fine-cache.js';
 import { HeroCache } from '../render/hero-cache.js';
 import { heroLookKey } from '../render/hero.js';
@@ -61,16 +63,17 @@ export function vehiclePreview(game) {
     const key = `${heroLookKey(me.look)}:${me.job}:${equipKey(eq, me.job)}`;
     // こまかい 絵が まだの 間（0.6秒まで）は 前の 絵の まま
     let c = null;
-    if (id && hasFine(id)) {
+    const art = grownRide(id, buddyStage(me.flags)); // 相棒が 5段めなら その 顔
+    if (id && hasFine(art)) {
       const of = (d, f) => heroStill(me.look, me.job, eq, d, f);
       of.run = (d, i) => heroRunStill(me.look, me.job, eq, d, i);
-      c = mounts.ride(id, `pv:${key}`, of, dir, now);
+      c = mounts.ride(art, `pv:${key}`, of, dir, now);
       heroes.tick();
       if (!c && now - since < 600) return;
     }
     x.setTransform(2, 0, 0, 2, 0, 0);
     x.clearRect(0, 0, W, H);
-    c ||= id ? vehicleCanvas(id, `${key}:8`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, Math.floor((t * 60) / 140) % 3)
+    c ||= id ? vehicleCanvas(art, `${key}:8`, (d, f) => heroStill(me.look, me.job, eq, d, f), dir, Math.floor((t * 60) / 140) % 3)
       : playerSprite(me.look, me.job, dir, 0, eq);
     if (!c) return;
     // res 4 の 絵を 1せかいドット＝3がめんドット で（はみ出す 時は ちぢめる）

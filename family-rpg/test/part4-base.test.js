@@ -29,6 +29,7 @@ import { PART4_C14D_OPEN } from '../public/js/shared/maps/c14d-flags.js'; // 第
 import { PART4_C14C_OPEN } from '../public/js/shared/maps/c14c-flags.js'; // 第147回: 第3幕（開くまで 一覧に 出ない）
 import { PART5_C15D_OPEN } from '../public/js/shared/maps/c15d-flags.js';
 import { PART5_C15A_OPEN } from '../public/js/shared/maps/c15a-flags.js';
+import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -239,7 +240,7 @@ test('しおり: 第4部は「第4部 第1章」（中の 番号は 12〜14）�
 // ───────────── 店の ランク 17 ─────────────
 test('店の ランク 17: 物語の しるしで 17・装備の ランクは 10 に まるめる（ガチャの 写し・鍛冶屋・物語の 店）', () => {
   assert.equal(C12A_SHOP_RANK, 17);
-  assert.equal(SHOP_RANK_TOP, PART5_C15D_OPEN ? 21 : PART5_C15A_OPEN ? 20 : 18, '第4部 第3章で もう 1段（第5部は 20・第4幕から 21）');
+  assert.equal(SHOP_RANK_TOP, PART5_C16A_OPEN ? 22 : PART5_C15D_OPEN ? 21 : PART5_C15A_OPEN ? 20 : 18, '第4部 第3章で もう 1段（第5部は 20・21、第2章は 22）');
   assert.equal(C12A_SHOP_OPEN, C12A.start);
   assert.equal(STORY_SHOP_RANK_OPEN[17], 'c12a_start');
   assert.equal(STORY_SHOP_RANK_OPEN[18], 'c14a_start');
@@ -351,7 +352,7 @@ test('地方 7（第4部の 魔物）の わく: regionOf・まれに 落とす 
   assert.ok(Array.isArray(PART4_C1_TABLES));
   assert.equal(BANDS.includes('第4部 第1章'), PART4_C1_TABLES.length > 0, '出現表が できたら 章わけに 入る');
   // 第4部 第2章 第1幕 B班: 第2章の 出現表（PART4_C2_TABLES）が できたので、さいごの 章わけは 第2章（第140回: 第3章が できたので 第3章）
-  assert.equal(BANDS.at(-1), '第5部 第1章');
+  assert.equal(BANDS.at(-1), '第5部 第2章');
   assert.ok(BANDS.includes('第4部 第2章') && PART4_C2_TABLES.length);
   assert.ok(ALL_BANDS.includes('第4部 第2章'));
 });

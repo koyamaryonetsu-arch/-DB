@@ -2,9 +2,9 @@
 //   { art: 'kingnest', x, y, w: 9, h: 5 } … 王の 巣の 床（草と 枝を まるく あんだ くぼみ。ふちは 景色の nestback・nestfront）
 //   { art: 'iron', x, y, w: 2, h: 3 } … 四角い 足あと（1つ。絵は square-print.js）。だれの 物かは 書かない
 import { hash2, fbm } from '../../shared/rng.js';
-const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const STR = ['#6e4c2a', '#94703c', '#c49a50', '#e0bc6c', '#f6de98', '#a8bc5c'].map(hex);
-function sheet(W, H, PR, makeCanvas, fn) { const cv = makeCanvas(W * PR, H * PR), g = cv.getContext('2d'), im = g.createImageData(W * PR, H * PR); for (let y = 0, i = 0; y < H * PR; y++) for (let x = 0; x < W * PR; x++, i += 4) { const c = fn((x + 0.5) / PR, (y + 0.5) / PR, x, y); if (!c || c[3] <= 0) continue; im.data[i] = c[0]; im.data[i + 1] = c[1]; im.data[i + 2] = c[2]; im.data[i + 3] = 255 * (c[3] ?? 1); } g.putImageData(im, 0, 0); cv.pr = PR; return cv; }
+export function sheet(W, H, PR, makeCanvas, fn) { const cv = makeCanvas(W * PR, H * PR), g = cv.getContext('2d'), im = g.createImageData(W * PR, H * PR); for (let y = 0, i = 0; y < H * PR; y++) for (let x = 0; x < W * PR; x++, i += 4) { const c = fn((x + 0.5) / PR, (y + 0.5) / PR, x, y); if (!c || c[3] <= 0) continue; im.data[i] = c[0]; im.data[i + 1] = c[1]; im.data[i + 2] = c[2]; im.data[i + 3] = 255 * (c[3] ?? 1); } g.putImageData(im, 0, 0); cv.pr = PR; return cv; }
 export function kingNestSheet(p, makeCanvas) {
   const w = p.w || 9, h = p.h || 5;
   return sheet(w, h, 24, makeCanvas, (x, y, X, Y) => {

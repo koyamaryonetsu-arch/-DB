@@ -9,6 +9,7 @@ import { SHADE15D } from '../shared/c15d-shade.js';
 import { T } from '../shared/tiles.js';
 import { makeCanvas } from './render/pixel.js';
 import { peaks, drawC15dBg } from './render/c15d-bg.js';
+import { zoom16 } from './c16side-view.js'; // 第158回
 
 const GAIT = 1.2, WIND = 1.36; // 走る はやさ（歩く 速さの 何ばい。ふつうの 走りは 1.35）
 export const riding15 = (f) => !!f.map?.ride15 && !!saddleOf(f.game.me) && !!f.qs?.wd;
@@ -34,7 +35,7 @@ export function stepC15d(f, dt) {
   if (riding15(f)) { const h = hop15(f, f.me) > 0; if (h && !f.hop15) f.game.audio?.sfx?.('jump'); if (!h && f.hop15) f.game.audio?.sfx?.('c15d_gallop'); f.hop15 = h; }
   if (riding15(f) && f.me.moving && !f.hop15 && !f.game.busy) { f.gallop = (f.gallop || 0) - dt; if (f.gallop <= 0) { f.gallop = f.qs.wd > 1 ? 210 : 240; f.game.audio?.sfx?.('c15d_gallop'); } }
   // カメラを 少し 引く（走る 時・王が 通る 道）。2.5D は なめらかに・2D は 1だん
-  const z = onBack(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : 1; f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
+  const z = onBack(f) ? 1.6 : f.qs?.id === 'c15d_hide' ? 1.75 : zoom16(f); f.zoom15 = (f.zoom15 || 1) + (z - (f.zoom15 || 1)) * Math.min(1, dt / 700);
   if (f.far15d !== z > 1) { f.far15d = z > 1; if (f.view !== '3d') f.resize?.(); }
   // くらを えらぶ 前から、乗った 絵を うらで 用意
   if (f.map?.ride15 && f.ride15Pre !== f.mapId && f.game.me && f.heroes.res === 8) { f.ride15Pre = f.mapId; for (const s of [{ id: 'c15_buddy_run' }, ...SADDLES]) if (s) f.mounts.ask(s.id, 'side', 0, true); }
@@ -138,13 +139,13 @@ function windFx(f, dt) {
 //   わくと 人の いちは render/vehicle-r154.js と おなじ（よこ 104×89・じめん 85）
 const coarse = new Map(), PAD = { c15_buddy_ride: ['#d8323e', '#ffd05a'], c15_buddy_ride_ao: ['#2f6fd0', '#ffe28a'], c15_buddy_ride_mi: ['#2f9a58', '#fff0c0'] };
 export function coarseBuddy(id, key, dir, frame, body, person) {
-  const b = body?.('c15_buddy_4', dir, frame); if (!b?.width) return null;
+  const g5 = id.endsWith('_5'), b = body?.(g5 ? 'c15_buddy_5' : 'c15_buddy_4', dir, frame); if (!b?.width) return null;
   const k = `${id}|${key}|${dir}|${frame}`, hit = coarse.get(k); if (hit?.b === b) return hit.c;
   const Z = 8, W = 104, TOP = 26, H = TOP + 85, c = makeCanvas(W * Z, H * Z), g = c.getContext('2d'), r = b.res || 1, w = b.width / r, h = b.height / r, side = dir === 'left' || dir === 'right', bob = frame % 2 ? 1.4 : 0;
   c.res = Z; g.scale(Z, Z); g.imageSmoothingEnabled = true;
   const p = person(dir, 0), pr = p?.res || 4, px = side ? (dir === 'right' ? W - 55 : 55) : W / 2, seat = TOP + (side ? 47 : dir === 'up' ? 52 : 45) - bob;
   const rider = () => { if (!p?.width) return; const cut = 0.76, ph = p.height / pr; g.drawImage(p, 0, 0, p.width, p.height * cut, px - p.width / pr / 2, seat - ph * cut, p.width / pr, ph * cut); };
-  const pad = () => { const q = PAD[id]; if (!q) return; g.fillStyle = q[0]; g.strokeStyle = '#4a2430'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 8, seat - 3); g.quadraticCurveTo(px, seat - 1, px + 8, seat - 3); g.lineTo(px + 7, seat + 9); g.quadraticCurveTo(px, seat + 12, px - 7, seat + 9); g.closePath(); g.fill(); g.stroke(); g.fillStyle = q[1]; g.fillRect(px - 6.4, seat + 7.4, 12.8, 1.4); };
+  const pad = () => { const q = PAD[g5 ? id.slice(0, -2) : id]; if (!q) return; g.fillStyle = q[0]; g.strokeStyle = '#4a2430'; g.lineWidth = 1; g.beginPath(); g.moveTo(px - 8, seat - 3); g.quadraticCurveTo(px, seat - 1, px + 8, seat - 3); g.lineTo(px + 7, seat + 9); g.quadraticCurveTo(px, seat + 12, px - 7, seat + 9); g.closePath(); g.fill(); g.stroke(); g.fillStyle = q[1]; g.fillRect(px - 6.4, seat + 7.4, 12.8, 1.4); };
   if (dir === 'down') { rider(); g.drawImage(b, W / 2 - w / 2, H - h, w, h); } else { g.drawImage(b, W / 2 - w / 2, H - h, w, h); pad(); rider(); }
   if (coarse.size > 60) coarse.clear(); coarse.set(k, { b, c }); return c;
 }

@@ -113,8 +113,8 @@ const GROUND = {
 const named = (o) => Object.fromEntries(Object.entries(o).map(([k, f]) => [T[`C15A_${k}`], f])), of = (...l) => new Set(l.map((k) => T[`C15A_${k}`]));
 export const C15A_PAINTERS = { ...named(SMALL), ...named(GROUND) };
 export const C15A_FRAMES = named({ SEA: 4, FOAM: 4, RIVER: 4, STONE: 4 }), C15A_SPEED = named({ SEA: 460, FOAM: 460, RIVER: 460, STONE: 460 });
-export const isC15a = (t) => (t >= 1301 && t <= 1360) || (t >= 1521 && t <= 1590) || (t >= 1611 && t <= 1660);
-export const C15A_EXT = { look: null, under: [] }; // 後の 幕（tiles-c15d.js など）が ここに 足す（読みこみの 輪を 作らない ため）
+export const isC15a = (t) => (t >= 1301 && t <= 1360) || (t >= 1521 && t <= 1590) || (t >= 1611 && t <= 1660) || (t >= 1681 && t <= 1730) || (t >= 1751 && t <= 1850) || (t >= 1851 && t <= 1881);
+export const C15A_EXT = { look: null, under: [], map: null }; // 後の 幕（tiles-c15d.js など）が ここに 足す（読みこみの 輪を 作らない ため）
 export const C15A_STAND = new Set(Object.keys(SMALL).map((k) => T[`C15A_${k}`])); // 立って いる 物（下は まわりの 地面）
 export const C15A_MOVE = of('SEA', 'FOAM', 'RIVER', 'STONE'); // 動く 地面
 
@@ -155,7 +155,7 @@ export function c15aPrepare(map, r) {
   const { w, h, tiles } = map;
   if (!tiles.some((t) => isC15a(t) || C15A_STAND.has(t))) return;
   const raw = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : tiles[y * w + x]);
-  r.under = new Uint16Array(w * h);
+  r.under = new Uint16Array(w * h); C15A_EXT.map = map; // 第2章: 夏と 冬の さかい目（shared/c16a-half.js）
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; r.under[i] = C15A_STAND.has(tiles[i]) ? under(raw, x, y) : tiles[i]; }
   const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? -1 : r.under[y * w + x]);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {

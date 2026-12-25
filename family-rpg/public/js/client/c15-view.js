@@ -75,8 +75,9 @@ export function buddies(f) {
   // 場面の 人（actor）として 相棒が 出て いる 間は、歩く 相棒は 出さない（2ひきに 見える）
   if ([...(f.actors?.values() || [])].some((a) => a.sprite?.startsWith('c15_buddy'))) return out;
   const hide = f.hideGuests || f.stageView || f.riding || f.game.sky?.flying;
-  if (!hide && !f.myVehicle()) add('me', f.me, f.c15Mine, !!f.me.moving);
-  if (!f.stageView && !f.hideGuests) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o)) add(`p:${o.sid}`, o, o.bd, !!o.moving);
+  const away = (sid) => !!f.qs?.objs?.has(`bd${sid}`); // 第157回: 荷物を 運んで いる 間は、場面の 絵の ほう だけ（2ひきに 見えない）
+  if (!hide && !f.myVehicle() && !away(f.game.sid)) add('me', f.me, f.c15Mine, !!f.me.moving);
+  if (!f.stageView && !f.hideGuests) for (const o of f.others.values()) if (o.bd && !f.otherVehicle(o) && !away(o.sid)) add(`p:${o.sid}`, o, o.bd, !!o.moving);
   return out;
 }
 // 絵（しぐさの 絵が まだ なければ ふつうの 絵）
@@ -105,13 +106,16 @@ function mark(kind) {
 const markOf = (b) => (b.hide ? (b.moving ? null : 'hush') : b.act === 'nemui' || b.act === 'sleep' ? 'z' : b.sniff && !b.moving ? b.dir : null);
 const hop = (f, b) => (b.moving ? Math.abs(Math.sin(f.time / 95)) * 0.07 : 0);
 
+// 石の 道（溶岩の川）の まわりでは うすく（第158回。大きく なった 相棒が 道の 入口・自分を かくさない）
+const faint = (f, b) => (f.map?.palFaint?.some(([a, z]) => b.y >= a && b.y < z) ? 0.45 : 1);
 export function buddyObjs2D(f, objs, camX, camY) {
   for (const e of buddies(f)) {
     const { b } = e;
     objs.push({ y: b.y, draw: () => {
       const c = buddySprite(f, e);
       if (!c) return;
-      f.drawAt(c, b.x, b.y - hop(f, b), camX, camY);
+      const a = faint(f, b), was = f.ctx.globalAlpha; f.ctx.globalAlpha = was * a;
+      f.drawAt(c, b.x, b.y - hop(f, b), camX, camY); f.ctx.globalAlpha = was;
     } });
     const k = markOf(b);
     // しるしは 背の 高い 草より 手前（草の 中でも、どっちを 向いて いるか 分かる）
@@ -122,7 +126,7 @@ export function buddyObjs3D(f, out) {
   for (const e of buddies(f)) {
     const { b } = e, c = buddySprite(f, e);
     if (!c) continue;
-    out.push({ key: `bd:${e.key}`, canvas: c, x: b.x, y: b.y, lift: hop(f, b), ghost: '#ffd66b' });
+    out.push({ key: `bd:${e.key}`, canvas: c, x: b.x, y: b.y, lift: hop(f, b), ghost: '#ffd66b', ...((a) => (a < 1 ? { alpha: a, faint: true } : {}))(faint(f, b)) });
     const k = markOf(b);
     if (k) out.push({ key: `bdm:${e.key}`, canvas: mark(k), x: b.x, y: b.y + (b.sniff ? 1.1 : 0.02), anchor: 0, shadow: false, lift: (b.sniff ? 1.7 : c.height / (c.res || 1) / TS + 0.05) + 0.04 * Math.sin(f.time / 260) });
   }
