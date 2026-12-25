@@ -184,7 +184,7 @@ test('どの 窓が「一覧（2回）」か「選ぶ（1回）」か（窓の �
   assert.equal((m.match(/\{ label: 'もどる', value: 'back' \}\], list: false,/g) || []).length, 3, '「もどる」だけの 画面は 1回');
   // pick は 1回（どうする？・はい／いいえ）。行き先・装備を えらぶ・見た目は 一覧
   assert.match(m, /pick\(title, items, \{ wide = false, big = false, tapConfirm = false, list = false,/);
-  assert.equal((m.match(/warpChoices\(\), \{ label: 'やめる', value: null \}\], \{ list: true \}\)/g) || []).length, 2, 'どこへ飛ぶ？（町の 一覧）');
+  assert.equal((m.match(/warpChoices\(\), \{ label: 'やめる', value: null \}\], \{ list: true(?:, cls: '[\w-]+')? \}\)/g) || []).length, 2, 'どこへ飛ぶ？（町の 一覧）');
   assert.match(src('js/client/ui/gear-screen.js'), /className: 'gp-grid', sound: s\.sfx, back: null, list: true, tapConfirm: true,/, '装備・見た目を 選ぶ 画面');
   // メインの コマンド（はなす・道具…）は 1回（戦いの コマンドと おなじ）
   assert.ok(!/this\.menu = new ListMenu\(g\.input, \{[^}]*list: true/.test(m));
