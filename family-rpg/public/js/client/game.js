@@ -1,6 +1,8 @@
 // ゲーム ぜんたいの しんこう
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
+import { onTogether, closeTogether } from './ui/together.js'; // 第159回
+import { clearTitle17 } from './ui/title17.js';
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -476,6 +478,9 @@ export class Game {
         this.refreshObjective();
         if (this.hud) this.hud.lastArea = null;
         break;
+      case 'together': // 第159回: 家族の だれかが 答えた（ui/together.js）
+        onTogether(this, m);
+        break;
       case 'landClose': // 名前を つける 人の 通信が 切れた（待って いる 窓を とじる）
         closeNameLand();
         break;
@@ -843,6 +848,8 @@ export class Game {
   endScript() {
     this.waitNote(false);
     closeNameLand(); // 第150回: 待って いる 立て札
+    closeTogether();
+    clearTitle17();
     this.busy = false;
     if (this.field) this.field.lookAt = null;
     this.sky.scriptEnd();

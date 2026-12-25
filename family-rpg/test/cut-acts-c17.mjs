@@ -1,4 +1,7 @@
-// 「すべての 段で 切る」（test/cut-lib.mjs）の 幕の 表: 第5部 第3章（c17a〜c）。幕が 閉じて いる 間は node --import ./test/c17c-open-hook.mjs test/cut-every.mjs c17a …
+// 「すべての 段で 切る」（test/cut-lib.mjs）の 幕の 表: 第5部 第3章（c17a〜c）。幕が 閉じて いる 間は node --import { C17D, C17D_LINE, C17D_MAP } from '../public/js/shared/maps/c17d-flags.js';
+import { MORN17D } from '../public/js/shared/maps/c17d-names.js';
+import { objective17d } from '../public/js/shared/data/c17d-objective.js';
+import ./test/c17c-open-hook.mjs test/cut-every.mjs c17a …
 import { line, names } from './cut-acts-c15.mjs';
 import { C16D_ACT } from './cut-acts-c16.mjs';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
@@ -91,4 +94,15 @@ export const C17C_ACT = {
 };
 // のこり 2つも 自分たちで よぶ
 export const C17C_OWN = { ...C17C_ACT, id: 'c17c_own', picks: C17C_ACT.picks.map(([t, v]) => (t === '残りは' ? [t, 1] : [t, v])) };
-export const ACTS17 = [C17A_ACT, C17B_ACT, C17C_ACT, C17C_OWN];
+// ───── 第4幕（甲板から 野営地の 朝まで、1つの 入口で つづく。切れた 所に よって 甲板か 野営地へ） ─────
+const D4 = line(C17D_LINE);
+const on17d = async (h) => {
+  if (h.f(C17D.land) && h.s.map !== C17D_MAP.deck) return h.enter(MORN17D.map, { x: MORN17D.stand.x, y: MORN17D.stand.y + 9 }, MORN17D.stand);
+  if (h.s.map !== C17D_MAP.deck) { await h.talk(SHORE17.map, 'c17d_neck', 0); await h.quiet(); if (D4(C17D.morning)(h.f)) return null; }
+  await h.enter(C17D_MAP.deck, { x: 14, y: 27 }, { x: 14, y: 25 }); return h.until(() => h.f(C17D.morning), null, 2500);
+};
+export const C17D_ACT = {
+  ...base, id: 'c17d', flags: [...new Set([...CH3B, ...C17C_LINE])], objective: objective17d, picks: [['乗れ」の形', 0], ['下りる？', 1]],
+  stages: [{ name: '首長の 頭から', done: D4(C17D.start), run: on17d }, { name: '名前の 夜', done: D4(C17D.morning), run: on17d }],
+};
+export const ACTS17 = [C17A_ACT, C17B_ACT, C17C_ACT, C17C_OWN, ...(MAPS[C17D_MAP.deck] ? [C17D_ACT] : [])]; // 第4幕は test/c17d-open-hook.mjs で 開けた 時だけ

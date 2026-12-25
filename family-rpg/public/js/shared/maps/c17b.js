@@ -1,6 +1,7 @@
 // 第5部 第3章 第2幕「ねむる卵の船」（第159回 物語の 係）の マップを まとめる（maps/index.js の buildMaps で まぜる。第1幕の あと）※ ネタバレ注意（docs/plan-part5-ch3.md）
 //   卵番の 部屋（c17a_room）の 奥の 戸 → ゆりかごの 間 c17b_cradle（1023の ゆりかご ＋ 一番 奥の 1024番）→ 船の 庭 c17b_garden。帰りは 走って 鉄の 森へ（おなじ 道）
 //   昔の 夜の 海岸 c17b_past は 場面だけ（中で 切れて 入り直した 人は、1歩 動くと 庭の 入り口へ）
+import { C17C_FLOAT } from './c17c-flags.js';
 import { SEA_PLACES } from './ch2.js';
 import { npc, tableOr, after, warp, trig, act, gate, near, base, chests, add } from './c16-kit.js';
 import { T } from '../tiles.js';
@@ -88,7 +89,7 @@ export function attachC17b(maps, open = PART5_C17B_OPEN) {
     not(n); const v = n.id === 'c17a_first' ? 0 : n.id.startsWith('c17a_d') ? Number(n.id.slice(6)) : Number(n.id.slice(6, -1)) - 1; i++;
     f.npcs.push(npc(`c17b_up${i}`, '起きたロボット', [n.x, n.y], roboArt17(v), n.id === 'c17a_first' ? 'c17a_x_nest' : 'c17b_x_up', { show: after(C17B.act2) }));
   }
-  f.npcs.push(keeper('c17b_keeper3', P.land.x, P.land.y, after(C17B.act2)));
+  f.npcs.push(keeper('c17b_keeper3', P.land.x, P.land.y, after(C17B.act2, C17C_FLOAT))); // 相棒と いっしょに 船へ → そのあとは 野営地（c17d.js）
   // ルーラ: ゆりかごの 間（入った あと）
   SEA_PLACES[C17B_MAP.cradle] = { name: C17B_CRADLE_NAME, map: C17B_MAP.cradle, x: H.stand.x, y: H.stand.y + 2, rect: [0, 0, 65, 104], need: C17B.found, cast: true };
 }

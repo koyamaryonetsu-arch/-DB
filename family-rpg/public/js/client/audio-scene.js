@@ -691,6 +691,8 @@ export function name17State(qs = null, hasFlag = () => false) {
 // 第4幕の 終わりの 曲（c17_end）: 場面の field.qs.end17 … 'names'（一覧）・'hush'（さいごの 1枚から あと）・'dawn'（大地の 名前が 決まった）・'title'（題）
 //   一覧の 間は qs.names17（出た 札 ÷ ぜんぶの 札。0〜1）で 楽器が ふえる。end17 が ない 間は 何も 送らない（場面と 場面の あいだで、勝手に 題へ 進まない ように）
 export const END17_TRACK = 'c17_end';
+// 今の だん: 名前の 一覧が 出て いる 間は f.end17（render/c17d-names.js）→ 台本の 役者 end17_hush・end17_dawn・end17_title → 遊びの qs
+export const end17Of = (f) => f?.end17 || (['title', 'dawn', 'hush'].map((k) => f?.actors?.has?.(`end17_${k}`) && { end17: k }).find(Boolean) || null) || f?.qs;
 const END17_PHASE = { title: 0, names: 1, hush: 2, dawn: 3 }, END17_STEPS = [0.2, 0.35, 0.5, 0.65, 0.8];
 export function end17State(qs = null) {
   const phase = END17_PHASE[qs?.end17];
@@ -1026,7 +1028,7 @@ export class SceneAudio {
       land16Intensity: land16Intensity(mapId, hasFlag),
       land17Intensity: land17Intensity(mapId, hasFlag),
       name17: name17State(f.actors?.has?.('song17') ? { song17: 1 } : f.qs, hasFlag),
-      end17: end17State(f.qs),
+      end17: end17State(end17Of(f)),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),
     };

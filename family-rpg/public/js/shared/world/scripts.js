@@ -25,6 +25,7 @@ import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './ev
 
 // 第150回: 名前をつける（第5部。文の 中の '{n:beach}' に 家族が つけた 名前・台本の ['nameLand', かぎ, …]。world/land.js）
 import { nameLandStep, landOf } from './land.js';
+import { together, takeTogether, tickTogether, watchTogether } from './together.js'; // 第159回: みんなで 答える 1歩（第5部 第3章 第4幕）
 import { fillLand } from '../land-names.js';
 import { repairObjective, part5Stale } from '../data/progress.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
@@ -102,6 +103,7 @@ export function tickWaits(world, dt) {
   if (world.offline) return;
   const d = Math.min(dt, 1000); // サーバーが 止まって いた 時間は 数えない
   for (const run of [...world.runs.values()]) {
+    if (run.gather) tickTogether(run, d);
     const s = run.awaited; // 名前を つける 番の 人が いれば その 人
     if (!run.waiting || !run.watchers.length) { run.goneMs = run.quietMs = 0; continue; }
     run.quietMs = !s.away && (s.conn?.quietMs?.() || 0) > QUIET_FROM ? run.quietMs + d : 0;
@@ -302,6 +304,7 @@ export class ScriptRun {
   //   n … 何番目の ところへの 返事か。古い 番号（回線が 遅くて、同じ 返事が 2回 とどいた など）では 進めない（つぎの「どうする？」に かってに 答えない）
   //   again … 画面からの 聞き直し（client/game.js の watchStuck）: 前の 返事で もう 進んで いたら、いまの ところを もう一度 送る
   ack(s, msg) {
+    if (this.gather && this.waiting) { takeTogether(this, s, msg); return; }
     const mine = s.id === (this.turn || this.init.id); // turn … 今 答える 人（名前を つける 人。ふつうは 台本を 始めた 人）
     if (!mine && !(msg.again && s.runId === this.id)) return; // 番の かわった あとの 聞き直しには、見て いる 人として 答える
     if (msg.again && !this.waiting) {
@@ -350,7 +353,7 @@ export class ScriptRun {
   }
 
   // その 人は 見て いる だけか
-  watching(m) { return m.id !== (this.turn || this.init.id); }
+  watching(m) { return this.gather ? watchTogether(this, m) : m.id !== (this.turn || this.init.id); }
 
   flush() {
     if (!this.batch.length) return Promise.resolve({});
@@ -430,6 +433,10 @@ export class ScriptRun {
         // 第150回: 名前をつける（['nameLand', かぎ, { skip, rename }]。world/land.js）
         case 'nameLand':
           if (!(await nameLandStep(this, a[0], a[1] || {}))) return;
+          break;
+        // 第159回: みんなで 答える（['together', { kind: 'shout', label }] など。world/together.js）
+        case 'together':
+          if (!(await together(this, a[0]))) return;
           break;
         case 'flag':
           setStoryFlag(this.owner.char, a[0]);
@@ -773,6 +780,8 @@ export class ScriptRun {
         case 'showEgg':
         // 第139回 M1: 魔物の こまかい 絵を 先に かいて おく（['monReady', しゅぞく, 待つ ms]。world/evolve.js・client/ui/script.js）
         case 'monReady':
+        // 第159回: 空の 大きな 名前 ['skyName', 名前, つけた 人]・題の 字が かわる ['title17', { … }]（client/ui/title17.js）
+        case 'skyName': case 'title17':
         // 第94回 A班: 見はらし台で 画面を 広く 引く（['c10Wide', true/false]。client/c10a-view.js）
         case 'c10Wide':
           this.batch.push(step);

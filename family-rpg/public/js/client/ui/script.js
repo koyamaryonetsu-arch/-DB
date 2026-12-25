@@ -5,6 +5,8 @@ import { landNow } from '../../shared/land-names.js';
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
+import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 みんなで 答える（第5部 第3章 第4幕）
+import { skyName, title17, clearTitle17 } from './title17.js';
 import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
@@ -81,7 +83,7 @@ export class ScriptPlayer {
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
-          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand') choice = r;
+          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand' || step[0] === 'together') choice = r;
         }
         if (!msg.spectator) {
           const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
@@ -95,7 +97,7 @@ export class ScriptPlayer {
         this.now = null;
         this.skipNow = null;
         this.closeDialog();
-        if (this.game.scriptEnded) closeNameLand();
+        if (this.game.scriptEnded) { closeNameLand(); closeTogether(); clearTitle17(); }
         if (this.game.scriptEnded) this.game.endScript();
       }
     }
@@ -164,6 +166,8 @@ export class ScriptPlayer {
     this.skipNow = null;
     this.advance = null;
     closeNameLand();
+    closeTogether();
+    clearTitle17();
     this.closeDialog();
   }
 
@@ -192,6 +196,16 @@ export class ScriptPlayer {
         this.closeDialog();
         if (msg.spectator) return nameLandWait(g, a[0], a[1] || {});
         return nameLandUI(g, a[0], a[1] || {});
+      // 第159回: みんなで 答える・空の 大きな 名前・題の 字が かわる
+      case 'together':
+        this.closeDialog();
+        return togetherUI(g, a[0] || {}, msg);
+      case 'skyName':
+        this.closeDialog();
+        return skyName(g, a[0], a[1]);
+      case 'title17':
+        this.closeDialog();
+        return title17(g, a[0] || {});
       case 'landShown':
         this.closeDialog();
         return landShownFx(g, a[0], a[1], a[2]);
