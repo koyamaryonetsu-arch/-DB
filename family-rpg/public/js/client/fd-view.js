@@ -3,7 +3,7 @@
 import { el } from './ui/dom.js';
 import { personArt, personFine } from './battle-mon-state.js';
 
-// .tight … 4人から 1列に ならぶ 時: 名前を たがいちがいに（8文字の 名前どうしが 重ならない）
+// .tight … 4人から 1列に ならぶ 時: 名前を 3だんずらしに（8文字の 名前どうしが 重ならない）
 const CSS = `
 .fd-photo { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgba(20, 30, 70, 0.55); animation: fdin 0.35s ease-out; }
 .fd-photo .fp-card { position: relative; width: min(calc(100% - 20px), 620px, calc((100vh - 24px) * 1.1)); aspect-ratio: 1.12; background: #fffdf4; border-radius: 10px; padding: 2.6%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; animation: fdpop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
@@ -15,9 +15,12 @@ const CSS = `
 .fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; animation: fdhop 0.7s ease-in-out infinite alternate; }
 .fd-photo .fp-p canvas { width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
 .fd-photo .fp-boss { position: absolute; right: 0; bottom: 34%; width: 27%; transform: rotate(-8deg); z-index: 1; }
-.fd-photo.many .fp-card { aspect-ratio: 0.8; }
-.fd-photo.many .fp-row.back { bottom: 42%; z-index: 1; }
+.fd-photo.many .fp-card { aspect-ratio: 0.76; }
+.fd-photo.many .fp-row.back { bottom: 45%; z-index: 1; }
+.fd-photo.many .fp-row.two .fp-p { margin: 0 4%; }
+.fd-photo.many .fp-row:not(.two) .fp-p:nth-child(even) .fp-name { transform: translateY(1.45em); }
 .fd-photo.many .fp-row:not(.back) { bottom: 2.5%; }
+.fd-photo.many .fp-row:not(.two) { bottom: 7%; }
 .fd-photo.many .fp-title { top: 6%; }
 .fd-photo.many .fp-boss { width: 23%; bottom: 47%; }
 .fd-photo .fp-boss canvas { width: 100%; height: auto; }
@@ -28,9 +31,10 @@ const CSS = `
 .fd-photo .fp-tm small.rec { color: #e5352b; font-size: 0.86em; }
 .fd-photo .fp-foot b { color: #e08a00; margin-left: 0.35em; }
 .fd-photo .fp-c { position: absolute; top: -6%; width: 10px; height: 14px; animation: fdfall linear infinite; }
-.fd-photo.tight .fp-row { bottom: 10%; }
+.fd-photo.tight .fp-row { bottom: 16%; }
 .fd-photo.tight .fp-name { padding: 0 0.35em; }
-.fd-photo.tight .fp-p:nth-child(even) .fp-name { transform: translateY(1.45em); }
+.fd-photo.tight .fp-p:nth-child(3n+2) .fp-name { transform: translateY(1.45em); }
+.fd-photo.tight .fp-p:nth-child(3n) .fp-name { transform: translateY(2.9em); }
 @keyframes fdin { from { opacity: 0; } }
 @keyframes fdpop { from { transform: scale(0.5) rotate(-6deg); } }
 @keyframes fdhop { from { transform: translateY(0); } to { transform: translateY(-7%); } }
@@ -59,7 +63,7 @@ export function noteFdPhoto(f, ph) {
   const boss = slot({ mon: ph.art }); slots.push(boss);
   const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
-    ...(back ? [el('div', { class: 'fp-row back' }, ...people.slice(0, back))] : []), el('div', { class: 'fp-row' }, ...people.slice(back)), el('div', { class: 'fp-title', text: 'クリア！' }));
+    ...(back ? [el('div', { class: 'fp-row back two' }, ...people.slice(0, back))] : []), el('div', { class: `fp-row${n - back === 2 ? ' two' : ''}` }, ...people.slice(back)), el('div', { class: 'fp-title', text: 'クリア！' }));
   const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { class: 'fp-tm' }, ph.time, best ? el('small', best[1] ? { class: 'rec', text: '新記録！' } : { text: `ベストタイム ${best[0]}` }) : null))));
   document.getElementById('ui').append(box);
   f.fdPhoto = { id: ph.id, box, timer: setInterval(() => {

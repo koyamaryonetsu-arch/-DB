@@ -1,7 +1,7 @@
 // 家族ダンジョンの 終わりの 部屋（どの ダンジョンでも 同じ 物。endFd〈family-dungeon.js〉から）
 //   ならんで 喜ぶ（家族の 大きな 絵 … client/fd-view.js）→ 宝箱（1人 1つ）→ 下の とびらから 町へ
 import { addScenes } from './qv-scenes.js';
-import { FD_HALLS, FD_BOSS, fdOf, starMark, timeText } from '../data/family-dungeon.js';
+import { FD_HALLS, FD_LOBBY, FD_BOSS, fdOf, starMark, timeText } from '../data/family-dungeon.js';
 import { HALL_ROOM } from '../maps/family-dungeon.js';
 import { fdRunOf, fdPrize } from './family-dungeon.js';
 
@@ -47,4 +47,12 @@ const D = {
   // 家族の 絵（画面いっぱい。だれが 見ても 同じ。bt … 人ごとの いちばん 速い タイム { charId: [文, 新記録] }）
   photo: (g) => { const r = run(g), d = fdOf(r?.game); return g.st.ph === 'cheer' && d ? { id: r.id, name: d.name, star: starMark(r.star), time: clock(g.st.ms), art: d.art, p: g.st.people, bt: Object.fromEntries(Object.entries(g.st.best || {}).filter(([, b]) => b[0]).map(([id, [sec, rec]]) => [id, [timeText(sec), rec]])) } : null; },
 };
+// 門の 広間: だれかが 扉の 前で ★を 選んで いる 間、ほかの 家族の 帯に（歩くのは 止めない）
+addScenes({ [FD_LOBBY]: {
+  map: FD_LOBBY, perHud: true, low: true,
+  want: () => true,
+  init() {},
+  tick(g) { for (const s of g.people) if (s.fdPick && !s.busy) s.fdPick = null; }, // 話が とちゅうで 切れた
+  hud(g, k, s) { const p = g.people.find((m) => m !== s && m.fdPick && m.busy && !m.away); return p ? { t: p.fdPick, s: `${p.char.name}が選んでいます…` } : {}; },
+} });
 addScenes(Object.fromEntries(FD_HALLS.map((map) => [map, { ...D, map }])));
