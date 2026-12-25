@@ -6,6 +6,11 @@ import { test } from 'node:test';
 import { JOB_QUESTS } from '../public/js/shared/data/job-quests.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { C16A, PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
+import { C16B } from '../public/js/shared/maps/c16b-flags.js';
+import { C16C } from '../public/js/shared/maps/c16c-flags.js';
+import { C16D } from '../public/js/shared/maps/c16d-flags.js';
+import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
 import { shioriOf, shioriTracks, shioriRecs, storyPlace, storyNext, trackCount, trackRate, CHAPTERS, TRACK_IDS, REC_MAX } from '../public/js/shared/world/shiori.js';
 import { newCharacter } from '../public/js/shared/stats.js';
 import { repairChar } from '../public/js/shared/world/save.js';
@@ -203,7 +208,7 @@ test('ネタバレ: 幕の 名前は その 幕の 始まりを 見た あと・
   // ＋ 第3部 第2章（中の 番号 10。第94回 A班。表示は「第3部 第2章」・test/ch10-act1-a.test.js）
   // ＋ 第3部 第3章（中の 番号 11。第100回 A班。表示は「第3部 第3章」・test/ch11-act1-a.test.js）
   // ＋ 第4部 第1章（中の 番号 12。第120回 Z班。表示は「第4部 第1章」・test/part4-base.test.js）
-  assert.deepEqual(CHAPTERS.map((x) => x.n), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]); // 第124回 A班: 第4部 第2章（13）・第150回: 第5部 第1章（15。始まるまで 名前は 出ない）
+  assert.deepEqual(CHAPTERS.map((x) => x.n), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, ...(PART5_C16A_OPEN ? [16] : []), ...(PART5_C17A_OPEN ? [17] : [])]); // 第124回 A班: 第4部 第2章（13）・第150回: 第5部 第1章（15。始まるまで 名前は 出ない）
 });
 
 test('ネタバレ: 幻の職業は 知って いる 物だけ 名前・ほかは ？？？。職業は ついた 物だけ', () => {
@@ -287,4 +292,19 @@ test('文字: しおりの ファイルは 使ってよい漢字だけ・スペ�
     for (const t of texts) for (const p of checkText(t || '')) if (p.kind !== 'space') bad.push(`[${p.kind} ${p.detail}] ${t}`);
   }
   assert.deepEqual(bad, []);
+});
+
+// 第5部 第2章: 今の 章・幕の 名前（2つの 山は すきな じゅん。始めて いて まだ 終わって いない 山）
+test('しおり: 第5部 第2章の 章と 幕（山は どちらが 先でも）', { skip: !PART5_C16A_OPEN }, () => {
+  const at = (...f) => { const p = storyPlace({ flags: Object.fromEntries(['c15a_start', 'c15b_start', 'c15c_start', 'c15d_start', 'c15_act4', 'c15_clear', ...f].map((k) => [k, true])) }); return `${p.label}｜${p.title}｜${p.actTitle}｜${p.cleared ? 1 : 0}`; };
+  assert.equal(at(), '第5部 第1章 第4幕｜初めての足跡｜大あごの王｜1');
+  assert.equal(at(C16A.start), '第5部 第2章 第1幕｜燃える氷｜熱いおとなり、寒いおとなり｜0');
+  const one = [C16A.start, C16A.act1];
+  assert.equal(at(...one), '第5部 第2章 第1幕｜燃える氷｜熱いおとなり、寒いおとなり｜1');
+  assert.equal(at(...one, C16C.start), '第5部 第2章 第3幕｜燃える氷｜氷の山｜0');
+  assert.equal(at(...one, C16C.start, C16C.act3, C16B.start), '第5部 第2章 第2幕｜燃える氷｜火の山｜0');
+  const two = [...one, C16B.start, C16B.act2, C16C.start, C16C.act3];
+  assert.equal(at(...two), '第5部 第2章 第3幕｜燃える氷｜氷の山｜1');
+  assert.equal(at(...two, C16D.start), '第5部 第2章 第4幕｜燃える氷｜燃える氷｜0');
+  assert.equal(at(...two, C16D.start, C16D.act4), '第5部 第2章｜燃える氷｜燃える氷｜1');
 });

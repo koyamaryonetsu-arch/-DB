@@ -57,6 +57,15 @@ import { C15A, C15_CHAPTER_TITLE, C15A_ACT_TITLE } from '../maps/c15a-flags.js';
 import { C15B, C15B_ACT_TITLE, PART5_C15B_OPEN } from '../maps/c15b-flags.js';
 import { C15C, C15C_ACT_TITLE, PART5_C15C_OPEN } from '../maps/c15c-flags.js';
 import { C15D, C15D_ACT_TITLE, PART5_C15D_OPEN } from '../maps/c15d-flags.js';
+// 第5部 第2章・第3章（開いた 幕だけ）
+import { C16A, C16A_ACT_TITLE, PART5_C16A_OPEN } from '../maps/c16a-flags.js';
+import { C16B, C16B_ACT_TITLE, PART5_C16B_OPEN } from '../maps/c16b-flags.js';
+import { C16C, C16C_ACT_TITLE, PART5_C16C_OPEN } from '../maps/c16c-flags.js';
+import { C16D, C16D_ACT_TITLE, PART5_C16D_OPEN } from '../maps/c16d-flags.js';
+import { C17A, C17A_ACT_TITLE, PART5_C17A_OPEN } from '../maps/c17a-flags.js';
+import { C17B, C17B_ACT_TITLE, PART5_C17B_OPEN } from '../maps/c17b-flags.js';
+import { C17C, C17C_ACT_TITLE, PART5_C17C_OPEN } from '../maps/c17c-flags.js';
+import { C17D, C17D_ACT_TITLE, PART5_C17D_OPEN } from '../maps/c17d-flags.js';
 
 const flagFn = (c) => (k) => !!c?.flags?.[k];
 const npcWhere = (id) => whereName({ npc: id }) || '';
@@ -185,6 +194,26 @@ export const CHAPTERS = [
       ...(PART5_C15D_OPEN ? [{ n: 4, start: C15D.start, title: C15D_ACT_TITLE, seen: C15D.start, clear: C15D.act4 }] : []),
     ],
   },
+  ...(PART5_C16A_OPEN ? [{
+    // 第2章（中の 番号は 16）。第2・3幕は すきな じゅんの 山（anyOrder: 始めて いて まだ クリアして いない 山）
+    n: 16, part: 5, start: C16A.start, clear: PART5_C16D_OPEN ? C16D.act4 : null, title: '燃える氷', anyOrder: true,
+    acts: [
+      ...(PART5_C16A_OPEN ? [{ n: 1, start: C16A.start, title: C16A_ACT_TITLE, seen: C16A.start, clear: C16A.act1 }] : []),
+      ...(PART5_C16B_OPEN ? [{ n: 2, start: C16B.start, title: C16B_ACT_TITLE, seen: C16B.start, clear: C16B.act2 }] : []),
+      ...(PART5_C16C_OPEN ? [{ n: 3, start: C16C.start, title: C16C_ACT_TITLE, seen: C16C.start, clear: C16C.act3 }] : []),
+      ...(PART5_C16D_OPEN ? [{ n: 4, start: C16D.start, title: C16D_ACT_TITLE, seen: C16D.start, clear: C16D.act4, chapterClear: true }] : []),
+    ],
+  }] : []),
+  ...(PART5_C17A_OPEN ? [{
+    // 第3章（中の 番号は 17）
+    n: 17, part: 5, start: C17A.start, clear: PART5_C17D_OPEN ? C17D.act4 : null, title: '落ちてきた星',
+    acts: [
+      ...(PART5_C17A_OPEN ? [{ n: 1, start: C17A.start, title: C17A_ACT_TITLE, seen: C17A.start, clear: C17A.act1 }] : []),
+      ...(PART5_C17B_OPEN ? [{ n: 2, start: C17B.start, title: C17B_ACT_TITLE, seen: C17B.start, clear: C17B.act2 }] : []),
+      ...(PART5_C17C_OPEN ? [{ n: 3, start: C17C.start, title: C17C_ACT_TITLE, seen: C17C.start, clear: C17C.act3 }] : []),
+      ...(PART5_C17D_OPEN ? [{ n: 4, start: C17D.start, title: C17D_ACT_TITLE, seen: C17D.start, clear: C17D.act4, chapterClear: true }] : []),
+    ],
+  }] : []),
 ];
 const PART_NAMES = { 1: '第1部', 2: '第2部', 3: '第3部', 4: '第4部', 5: '第5部' };
 // 部の はじめの 章の 中の 番号（第3部から 部の 中の 番号で 出す。第1・2部は 通しの 番号「第8章」の まま）
