@@ -4,7 +4,7 @@
 // ・lab_b1〜lab_b9 … 古代の大迷宮（1階に 1つの 見どころ）。地下3・6・9階は 休み所と 転送の門
 // ・lab_b10 … いちばん 下の「古竜のねどこ」（ボス: ねむれる古竜オルドラ）
 // ・どの 階も 馬車が いっしょに 入れる（wagon: true。広い 通路。data/wagon.js の wagonMapOk）
-// ・みちびきの糸・帰り道の羽は 使える（長いので）。糸は 砂の海の 小島へ もどる（world/escape.js の 出口さがし）
+// ・みちびきの糸・帰り道の羽は 使える（長いので）。糸は 砂の古代都市へ・古代都市からは 砂の海の 小島へ もどる（world/escape.js の 出口さがし）
 // ・たのまれごとの 人（ほかの 町）も ここで マップに 足す（attachLab。maps/index.js から よぶ）
 import { T, parseRows, TILE_INFO } from '../tiles.js';
 import { npc } from './npc.js';

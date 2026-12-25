@@ -32,7 +32,8 @@ import { MONSTERS } from '../data/monsters.js';
 import { BATTLE_SPEEDS, TEXT_SPEEDS, normBattleSettings, spellSealed, waitOn } from '../battle.js';
 import { PLACES } from '../maps/overworld.js';
 import { POS, SEA_PLACES, MAPS } from '../maps/index.js';
-import { ruraCastOk } from '../data/rura-places.js';
+import { VILLAGES } from '../data/rura-places.js';
+import { noRuraText } from '../data/warp-kinds.js';
 import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js';
 import { PAST_PLACES } from '../data/past-places.js';
 // 第6章: 時の砂時計（world/time-glass-use.js）
@@ -553,14 +554,14 @@ export function menuAction(world, s, msg) {
         // 第67回: 千年前では 千年前の 町へ（data/past-places.js）
         const past = isPastMap(s.map);
         if (past && msg.place !== PRAY_PLACE && !PAST_PLACES[msg.place]) return reply(false, PAST_WARP_TEXT(`${c.name}は${it.name}を空に投げた！`));
-        // 王家のピラミッド（第4章）: 帰り道の羽は 使えない（道具は へらない。行き先を えらぶ 前に 知らせる）
+        // 使えない 所（ひみつのダンジョン・溶岩から にげて いる 間・物語の とちゅうの 所）: 道具は へらない。行き先を えらぶ 前に 知らせる。
+        // ほかは 洞窟の 中でも 使える（ルーラと ちがう 所。前の まま）
         if (MAPS[s.map]?.noEscape) return reply(false, noEscapeText(it.name, MAPS[s.map]));
+        const wait = noRuraText(MAPS[s.map], warpOwner(world, s)?.flags);
+        if (wait) return reply(false, `${c.name}は${it.name}を使おうとした…。\n（${wait}）`);
         // 行き先は リーダーと おなじ（パーティーで リーダーの 冒険に 来ている ときは リーダーの きろく。travel.js）
         const dest = msg.place && warpPlaces(warpOwner(world, s), past).includes(msg.place) ? msg.place : null;
         if (!dest) return reply(false, 'どこへ行く？');
-        // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中でも 使える（前は だまって 何も おきなかった。data/rura-places.js）
-        const kind = world.mapKind(s.map);
-        if (kind !== 'field' && kind !== 'dungeon' && !ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, '');
         const to = dest === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[dest] ? pastLanding(dest) : warpDest(dest);
         if (!to) return reply(false, 'どこへ行く？');
         removeItem(c, msg.id, 1);
@@ -976,7 +977,7 @@ export function warpPos(place) {
 
 // 帰り道の羽の 行き先（マップと いち）
 export function warpDest(place) {
-  const sp = SEA_PLACES[place];
+  const sp = SEA_PLACES[place] || VILLAGES[place];
   if (sp) return { map: sp.map, x: sp.x + 0.5, y: sp.y + 0.5 };
   const [x, y] = warpPos(place);
   return { map: 'overworld', x, y };

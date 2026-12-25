@@ -1919,7 +1919,7 @@ body.dot-font { --font-ui: 'KizunaDot', 'Hiragino Kaku Gothic ProN', 'Hiragino S
 .pick-note.ng { color: var(--warn); }
 .pick-note.info { color: var(--muted); border-left-color: rgba(255, 255, 255, 0.25); }
 /* だれに使う？（人が 多い ときや よこむきでは リストが スクロールする） */
-.pick-target .menu, .foe-pick .menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.pick-target .menu, .foe-pick .menu, .warp-pick .menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .foe-pick .menu .item .r { color: var(--accent); }
 /* えらぶ まどの 題に 改行（「〜が装備している。\n装備を入れかえる？」など） */
 .center-panel > .small.gold { white-space: pre-line; }

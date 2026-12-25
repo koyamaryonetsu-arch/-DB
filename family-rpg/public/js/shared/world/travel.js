@@ -26,7 +26,8 @@ import { partyOf } from './party.js';
 import { warpDest } from './services.js';
 import { advanceClock, clockOwner } from './clock.js';
 import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js';
-import { ruraPlaceIds, ruraCastOk } from '../data/rura-places.js';
+import { ruraPlaceIds, ruraCastOk, VILLAGES } from '../data/rura-places.js';
+import { noRuraText } from '../data/warp-kinds.js';
 
 const FOLLOW_RANGE = 12;
 
@@ -76,7 +77,7 @@ export function warpOwner(world, s) {
 export function placeName(id) {
   if (id === PRAY_PLACE) return PRAY_NAME;
   if (PAST_PLACES[id]) return PAST_PLACES[id].name;
-  return (PLACES[id] || SEA_PLACES[id])?.name || '';
+  return (PLACES[id] || SEA_PLACES[id] || VILLAGES[id])?.name || '';
 }
 
 // 自分と「ついていく」なかまを いっしょに 動かす（ルーラ・帰り道の羽）
@@ -99,9 +100,11 @@ export function castRura(world, s, caster, id, msg, reply) {
   // 第67回: 千年前では 千年前の 町へ（行った ことの ある 町が ない ときは 今までの ことば）
   const past = isPastMap(s.map);
   if (past && place !== PRAY_PLACE && !PAST_PLACES[place]) return reply(false, PAST_WARP_TEXT(`${caster.name}は${a.name}を唱えた！`));
-  // 洞窟や 塔の 中では 天井に 頭を ぶつける（MPは へらない）
-  // 第108回: 町の 地図（とまり木の島・月の都）の 町の 中・ダンジョンの 中の 里（ヒカリゴケの里・ながれ星のくぼ地）でも 唱えられる（data/rura-places.js）
-  if (!ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない）`);
+  // 物語の とちゅうの 所（map.noRura。相棒の 背中で 走る 朝）: わけを 出す（MPは へらない）
+  const wait = noRuraText(MAPS[s.map], warpOwner(world, s)?.flags);
+  if (wait) return reply(false, `${caster.name}は${a.name}を唱えようとした…。\n（${wait}）`);
+  // 洞窟や 塔の 中では 天井に 頭を ぶつける（MPは へらない）。ほかは どこでも（data/warp-kinds.js）
+  if (!ruraCastOk(s.map, s.x, s.y, warpOwner(world, s)?.flags)) return reply(false, `${caster.name}は${a.name}を唱えた！\nしかし天井に頭をぶつけた！\n（洞窟や塔の中では使えない。外へ出てから唱えよう）`);
   if (!warpPlaces(warpOwner(world, s), past).includes(place)) return reply(false, 'どこへ行く？');
   const to = place === PRAY_PLACE ? world.prayDest(s) : PAST_PLACES[place] ? pastLanding(place) : warpDest(place);
   if (!to) return reply(false, 'どこへ行く？');

@@ -44,6 +44,7 @@ import { TACTICS, tacticsItemHtml } from '../../shared/ai.js';
 import { PLACES } from '../../shared/maps/overworld.js';
 import { PAST_PLACES, pastVisited } from '../../shared/data/past-places.js';
 import { ruraPlaceTable, ruraShown, ruraCastOk } from '../../shared/data/rura-places.js';
+import { ruraMapOk, escapeMapOk, noRuraText, groupPlaces } from '../../shared/data/warp-kinds.js';
 import { MAPS, tileAt, effectiveTile } from '../../shared/maps/index.js';
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { menuItemText, skillPowerLine, powStats, skillCardInfo } from './skillinfo.js';
@@ -837,11 +838,11 @@ export class FieldMenu {
     this.sub.blur();
     const act = await this.pick(`${it.name}をどうする？`, acts);
     if (act === 'use') {
-      if (it.effect.type === 'warp' && MAPS[g.field?.mapId]?.noEscape) {
-        // 王家のピラミッドの 中: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
+      if (it.effect.type === 'warp' && (MAPS[g.field?.mapId]?.noEscape || noRuraText(MAPS[g.field?.mapId], this.warpFlags()))) {
+        // 今は 使えない 所: 帰り道の羽は 使えない（行き先を えらばずに サーバーへ。わけを 出す）
         await this.menuCall({ t: 'menu', action: 'useItem', id: entry.value });
       } else if (it.effect.type === 'warp') {
-        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true });
+        const place = await this.pick('どこへ飛ぶ？', [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick' });
         if (place) {
           g.net.send({ t: 'menu', action: 'useItem', id: entry.value, place });
           this.close();
@@ -928,6 +929,12 @@ export class FieldMenu {
     });
   }
 
+  // 行き先を きめる 人の しるし（手伝って いる 時は リーダー。サーバーの warpOwner と 同じ）
+  warpFlags() {
+    const g = this.game;
+    return g.worldFlagSet && g.party && g.party.leader !== g.sid ? Object.fromEntries([...g.worldFlagSet].map((f) => [f, true])) : g.me?.flags;
+  }
+
   // 帰り道の羽・ルーラの 行き先（行った ことの ある 町・村・港）
   // パーティーの ときは リーダーが 行った ことの ある 場所（リーダーと おなじ。サーバーの world/travel.js warpOwner）
   warpChoices() {
@@ -938,7 +945,7 @@ export class FieldMenu {
     const past = !!MAPS[g.field?.mapId]?.past;
     const towns = past
       ? Object.entries(PAST_PLACES).filter(([id]) => (helper ? been.has(id) : pastVisited(g.me, id))).map(([id, p]) => ({ label: p.name, value: id }))
-      : Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, g.me.flags)).map(([id, p]) => ({ label: p.name, value: id })); // 第108回: data/rura-places.js
+      : groupPlaces(Object.entries(ruraPlaceTable()).filter(([id]) => ruraShown(id, been, this.warpFlags())).map(([id, p]) => ({ id, name: p.name, map: p.map || 'overworld' }))); // 第108回: data/rura-places.js。世界ごとに 見出し（data/warp-kinds.js）
     // 第59回: 最後にいのった場所（ダンジョンの 泉・教会。手伝っている ときは リーダーの いのりの場所。使えるかは サーバーが きめる）
     const pray = helper || (g.me.spawn && MAPS[g.me.spawn.map] && !/^(tm_|sd_)/.test(g.me.spawn.map));
     return pray ? [{ label: '最後に祈った場所', value: 'pray' }, ...towns] : towns;
@@ -1087,7 +1094,7 @@ export class FieldMenu {
     const touch = !!g.input.touch;
     // フィールドで 使える 技（回復・回復以外。第69回）
     const sealed = !!g.field?.map?.noSpells;
-    const usable = splitFieldAbilities(fieldUsableAbilities(c, { mapKind: g.field?.map?.kind, noSpells: sealed }));
+    const usable = splitFieldAbilities(fieldUsableAbilities(c, { mapKind: g.field?.map?.kind, warp: ruraMapOk(g.field?.map), exit: escapeMapOk(g.field?.map), noSpells: sealed }));
     // はじめは 回復（なければ 回復以外 → 覚えた技）。まえに 見た タブが あれば そこ（前の「今使える」は 回復）
     const first = usable.heal.length ? 'heal' : usable.other.length ? 'other' : 'list';
     const mode = SKILL_TABS.some(([k]) => k === this.skillMode) ? this.skillMode : this.skillMode === 'now' ? 'heal' : first;
@@ -1150,9 +1157,9 @@ export class FieldMenu {
       const a = abilityFor(id, c);
       // ルーラ: 行き先を えらぶ（洞窟や 塔の 中では そのまま 唱えて 天井に ぶつかる）
       if (a.effect?.type === 'warp') {
-        // 第108回: 町の 中（とまり木の島・月の都）・ダンジョンの 中の 里（ヒカリゴケの里 など）でも 唱えられる（data/rura-places.js）
-        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, g.me?.flags);
-        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true }) : '';
+        // 地上・町・大地の下・空の 見える 島 など、洞窟や 塔の 中で なければ どこでも（data/rura-places.js・warp-kinds.js）
+        const inField = ruraCastOk(g.field.mapId, g.field.me.x, g.field.me.y, this.warpFlags());
+        const place = inField ? await this.pick(`${a.name}：どこへ飛ぶ？`, [...this.warpChoices(), { label: 'やめる', value: null }], { list: true, cls: 'warp-pick' }) : '';
         if (place !== null) {
           g.net.send({ t: 'menu', action: 'cast', id, place, who });
           if (place) { this.close(); return; }
@@ -1180,7 +1187,7 @@ export class FieldMenu {
       const now = usable[mode];
       const why = { mp: 'MPが足りない', dead: '死んでいる', seal: '呪文がふうじられている' };
       if (!now.length) {
-        box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外で、リレミトはダンジョンの中で使える。' }));
+        box.append(el('div', { class: 'muted', text: mode === 'heal' ? '今ここで使える回復の呪文・技はない。\n回復の呪文などを覚えると、ここからすぐ使える。' : '今ここで使える回復以外の呪文・技はない。\nルーラは外や町で、リレミトはダンジョンの中で使える。' }));
         if (active) backOnly();
         return box;
       }
