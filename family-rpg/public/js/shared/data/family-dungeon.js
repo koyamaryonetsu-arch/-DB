@@ -5,10 +5,10 @@ export const FAMILY_DUNGEON_OPEN = false; // 開けると、町に 入口と 案
 
 // 地図の id は ぜんぶ famdun で 始める（古い 画面を 入れない 守り〈screen-maps.js〉・町へ もどす 守りが きく）
 export const isFdMap = (id) => String(id || '').startsWith('famdun');
-export const FD_MAPS = ['famdun', 'famdun2']; // おいかけっこの洞窟（同じ 地図 2つ。2組が 同時に 遊べる … run.slot）
+export const FD_MAPS = ['famdun', 'famdun2']; // おいかけっこの森（同じ 地図 2つ。2組が 同時に 遊べる … run.slot）
 export const FD_HALLS = ['famdun_hall', 'famdun_hall2']; // 終わりの 部屋（どの ダンジョンでも 同じ 物）
 export const FD_NAME = '家族ダンジョン';
-export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME_NAME = 'チョロマメ';
+export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME2 = 'fd_mame2';
 export const FD_MAX = 5;
 
 
@@ -17,7 +17,7 @@ export const FD_MAX = 5;
 //   need … ★1が ひらく 条件 [ダンジョン, ★]（なし … はじめから）。★2・★3は 同じ ダンジョンの 1つ 下の ★で ひらく
 //   ready … false の 間は 一覧に 出ない
 export const FD_LIST = [
-  { no: 0, id: 'chase', name: 'おいかけっこの洞窟', line: 'すばしっこい主を、みんなでつかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, ready: true },
+  { no: 0, id: 'chase', name: 'おいかけっこの森', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, ready: true },
   { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、ジャンプして、みんなでボスをたおそう！', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], ready: false },
 ];
 export const FD_STARS = 3;
@@ -39,7 +39,7 @@ export function openStar(chars, d) {
   const n = d.need && fdOf(d.need[0]);
   return !d.need || (n && chars.some((c) => clearedOf(c, n) >= d.need[1])) ? 1 : 0;
 }
-export const needText = (d, star) => (star > 1 ? `「${d.name}」の${starMark(star - 1)}をクリアすると開く` : `「${fdOf(d.need?.[0])?.name}」の${starMark(d.need?.[1] || 1)}をクリアすると開く`);
+export const needText = (d, star) => (star > 1 ? `${starMark(star - 1)}をクリアすると開く` : `「${fdOf(d.need?.[0])?.name}」の${starMark(d.need?.[1] || 1)}をクリアすると開く`);
 
 // ごほうび（★ごと。どの ダンジョンも 同じ）。big … 1日 1回の 大きい ごほうび
 export const FD_PRIZES = [
@@ -48,15 +48,31 @@ export const FD_PRIZES = [
   { gold: 8000, mats: [['jou_herb', 4]], big: { gold: 30000, item: ['seed_hp', 3] } },
 ];
 export const prizeOf = (star) => FD_PRIZES[Math.max(0, Math.min(FD_STARS, Number(star) || 1) - 1)];
-// ───── おいかけっこの洞窟 ─────
+// ───── おいかけっこの森 ─────
 export const fdEnc = (star, last) => `fd_${star}${last ? 'b' : 'a'}`;
 
 // 部屋の 遊び（説明は 1行だけ）
 export const FD_ROOMS = {
   catch: { t: 'つかまえろ！', s: '2人ではさんで、さわろう！' },
+  sync: { t: 'せーの！', s: '1人1つ、光る印に乗ろう！' },
+  quiz: { t: 'みんなで答えよう', s: 'みんなで、同じ絵に乗ろう！' },
+  oni: { t: 'おにごっこ', s: '鬼から逃げて、鍵を拾おう！' },
 };
+export const FD_ROOM_N = [0, 2, 2, 3]; // ★ごとの 部屋の 数
+// 毎回 ちがう 組（前と 同じ 組は つづかない）。past … いっしょに いる 人の 前の 組（'catch,oni' の 形）
+export const roomKey = (l) => [...l].sort().join();
+export function pickRooms(star, past, rng) {
+  const all = Object.keys(FD_ROOMS), n = FD_ROOM_N[star] || 2;
+  let l = [];
+  for (let i = 0; i < 30; i++) {
+    const p = all.slice();
+    l = Array.from({ length: n }, () => p.splice(Math.floor(rng() * p.length), 1)[0]);
+    if (!past.has(roomKey(l))) return l;
+  }
+  return l;
+}
 // 主が 弱点を 見せる 時間（ミリ秒）: もと ＋ 部屋の できばえ（0〜1）ごと
-export const FD_WEAK = { base: 5000, room: 6000 };
+export const FD_WEAK = { base: 5000, room: 3500 };
 
 export const MONSTERS_FD = {
   [FD_BOSS]: {
@@ -67,16 +83,19 @@ export const MONSTERS_FD = {
     desc: '家族ダンジョンの主。すばしっこくて、いたずらが大好き。つかまるのは悔しいけれど、追いかけっこは、もっと好き。',
   },
 };
+// ★3の 2体目（主の 弟分）。強さは 同じ
+export const FD_BOSS2 = 'fd_nushi2';
+MONSTERS_FD[FD_BOSS2] = { ...MONSTERS_FD[FD_BOSS], name: 'チョロスケ', desc: 'チョロマルの弟分。いつもチョロマルのまねをして、いっしょに走り回る。まちがえて、ぶつかる事も多い。' };
 export const ABILITIES_FD = {
   fd_dash: { name: 'びゅんびゅん体当たり', kind: 'monster', mp: 0, target: 'enemy', effect: { type: 'phys', mult: 1.5 }, cast: '{a}は、びゅんびゅん走って、{t}にぶつかった！', anim: 'tackle', desc: '走り回って、1人に大きなダメージ。' },
   fd_tail: { name: '星のしっぽ', kind: 'monster', mp: 0, target: 'enemies', effect: { type: 'phys', mult: 0.75 }, cast: '{a}は、星のしっぽをぐるんと回した！', anim: 'hit_all', desc: 'しっぽを回して、みんなにダメージ。' },
   fd_scarf: { name: 'マフラーばたばた', kind: 'monster', mp: 0, target: 'enemies', effect: { type: 'status', status: 'blind', chance: 0.25, turns: [2, 2] }, cast: '{a}は、マフラーをばたばたさせて、砂ぼこりを上げた！', anim: 'breath', desc: '砂ぼこりで、みんなの目をくらませることがある。' },
 };
 // 人数ごとの 倍（1〜5人）×段の ちょうせい（1回の 戦いが 1〜2分。tools/sim-famdun.mjs）。人数と ★ だけで きまる
-const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = { 1: [2.2, 1.4], 2: [1, 1.15], 3: [0.9, 1.5] };
+const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = { 1: [1.7, 1.05], 2: [1, 1.15], 3: [0.5, 0.95] };
 const peopleOf = (id) => ({ hp: PEOPLE.hp.map((v) => v * FIT[id][0]), atk: PEOPLE.atk.map((v) => v * FIT[id][1]) });
 export const FIXED_FD = Object.fromEntries(FD_LIST[0].lv.flatMap((lv, i) => [0, 1].map((last) => [fdEnc(i + 1, last), {
-  group: [[FD_BOSS, 1, 1]], bg: 'forest', bgm: last ? 'boss' : 'battle_strong', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true, people: peopleOf(i + 1),
+  group: i === 2 ? [[FD_BOSS, 1, 1], [FD_BOSS2, 1, 1]] : [[FD_BOSS, 1, 1]], bg: 'forest', bgm: last ? 'boss' : 'battle_strong', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true, people: peopleOf(i + 1),
 }])));
 
 export function hideFd(table, add, open = FAMILY_DUNGEON_OPEN) {

@@ -12,6 +12,7 @@ import { GameAudio, _TRACKS } from './audio.js';
 // 第77回 C: 場面で かわる 音楽（戦いの 曲・ピンチ・だん・ダンジョンの 深さ・昼夜・まわりの音）
 import { SceneAudio } from './audio-scene.js';
 import { MONSTERS } from '../shared/data/monsters.js';
+import { isFdMap } from '../shared/data/family-dungeon.js';
 import { Field } from './field.js';
 import { Hud, STAMPS } from './ui/hud.js';
 import { FieldMenu, openWorldMap } from './ui/menu.js';
@@ -410,6 +411,7 @@ export class Game {
   }
 
   refreshObjective() {
+    if (this.hud?.obj) this.hud.obj.hidden = isFdMap(this.field?.map?.id); // 家族ダンジョンの 中では 物語の 目標を 出さない（上の 1行だけ）
     const leader = this.visitingLeader();
     if (leader) this.hud.setObjective(this.party.objective, leader.name);
     else this.hud.setObjective(this.me?.objective);

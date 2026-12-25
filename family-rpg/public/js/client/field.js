@@ -76,6 +76,7 @@ import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
+import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
@@ -247,9 +248,10 @@ export function npcSprite(kind, dir, frame) {
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
   if (kind === 'fd_box' || kind === 'fd_box_open') return chestCanvas3d(kind === 'fd_box_open'); // 家族ダンジョンの 宝箱
+  if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
   if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
   if (kind.startsWith('mon:')) {
-    const g = monSmall(kind.slice(4), kind.startsWith('mon:fd_nushi') ? 34 : 20, dir === 'right'); // 家族ダンジョンの 主は 大きく
+    const g = monSmall(kind.slice(4), kind.startsWith('mon:fd_nushi') ? 34 : kind.startsWith('mon:fd_oni') ? 42 : 20, dir === 'right'); // 家族ダンジョンの 主は 大きく
     if (g) return g;
     const c = monsterCanvas(kind.slice(4), frame, true);
     if (dir !== 'right') return c;
@@ -570,7 +572,7 @@ export class Field {
     let { x: ix, y: iy } = controls.dir;
     const sky = this.game.sky;
     const flying = !!sky?.flying;
-    const canMove = controls.canMove && !sky?.blocksMove();
+    const canMove = controls.canMove && !sky?.blocksMove() && !this.qs?.h?.z; // z … 目を 回して いる（家族ダンジョンの 鬼ごっこ）
     if (!canMove || this.riding) { ix = 0; iy = 0; }
     // 第100回 A班: 星座の 星の 上で 線の 向きを 入れた → うかんで 進む（client/c11a-view.js）
     if (c11aInput(this, ix, iy, canMove)) { ix = 0; iy = 0; }
