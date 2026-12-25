@@ -3,7 +3,7 @@ import { clearWake } from './wake.js';
 import { SCRIPTS, STORY_STEPS, STORY_SCRIPTS } from '../data/story.js';
 import { ITEMS } from '../data/items.js';
 import { addItem, removeItem, itemCount, hasKeyItem, fullHeal } from '../stats.js';
-import { startFixedBattle, readingResult } from './battles.js';
+import { startFixedBattle, readingResult, joinBattle, remoteJoinable } from './battles.js';
 import { FIXED_ENCOUNTERS } from '../data/encounters.js';
 import { partyOf, syncParty, ensureCompanions, recruitNpc, addMonsterCompanion, befriendLevel } from './party.js';
 import { sayFarewell } from './farewell.js';
@@ -144,7 +144,12 @@ export class ScriptRun {
     this.paused = false;
     this.stage = [];
     this.bgm = null;
+    this.asking = !!steps.asking; // まだ「呼ぶ？」と 聞いて いる だけ（world/family-call.js）。場面は 始まって いない
+    this.from = initiator.map; // 始めた 時の 地図
   }
+
+  // まだ 何も 起きて いない（やめて、頭から やり直しても 二重に ならない）
+  get fresh() { return !!this.meta.restart && (!this.progressed || this.asking); }
 
   get everyone() { return this.parts.filter((m) => this.world.sessions.has(m.id)); }
 
@@ -167,7 +172,7 @@ export class ScriptRun {
   letGo() {
     const s = this.init, freed = this.watchers;
     s.napping = !s.away;
-    if (this.meta.restart && !this.progressed) {
+    if (this.fresh) {
       s.sceneCut = true;
       this.freed = freed;
       this.abort(); // 知らせは finish で
@@ -204,6 +209,51 @@ export class ScriptRun {
       if (mine) w.placeSession(m, land[1], mine[1], mine[2], land[4], true);
     }
     return back;
+  }
+
+  // 後から 同じ 線を ふんだ 家族: とちゅうから いっしょに 見る・戦う（同じ 場面を 2つ 始めない）。もどり値 false … 今は 入れない
+  join(s) {
+    const w = this.world, i = this.init;
+    if (this.aborted || this.gather || this.turn || s.busy || s.away || s.flying || s.battleId || !s.partyId || s.partyId !== i.partyId) return false;
+    if (s.map !== i.map && s.map !== this.from) return false; // ほかの 所で 始まった 場面へは 運ばない
+    if (screenOld(s, this.meta.scriptId) || screenOld(s, i.map)) return false;
+    const ctx = [...w.battles.values()].find((c) => c.runId === this.id && !c.battle.over);
+    if (ctx) {
+      const f = ctx.sids.find((id) => w.sessions.get(id)?.busy === 'battle');
+      if (!f || !joinBattle(w, s, f, { remote: remoteJoinable(ctx) }).ok) return false;
+      s.runId = this.id; // 戦いの あとは、つづきも いっしょに
+      this.parts.push(s);
+      if (this.lastSteps) this.noteStage(this.lastSteps);
+      this.lastSteps = null;
+      this.sendStage(s);
+      return true;
+    }
+    if (!this.waiting || !this.lastSteps) return false;
+    s.busy = 'script';
+    s.runId = this.id;
+    this.parts.push(s);
+    // 場面が 人を うつして いる: 始めた 人の となりへ
+    const land = this.lastSteps.filter((st) => st[0] === 'teleport');
+    if (land.length || s.map !== i.map) {
+      const near = (x, y) => { const m = MAPS[i.map], has = w.hasFlagFn(this.owner); return [[-1, 0], [1, 0], [0, 1], [0, 0]].map(([ox, oy]) => [x + ox, y + oy]).find(([a, b]) => !m || !isBlocked(m, Math.floor(a), Math.floor(b), has)) || [x, y]; };
+      const [x, y] = near(i.x, i.y);
+      w.placeSession(s, i.map, x, y, i.dir, !land.length);
+      for (const st of land) { const e = st[5].find((q) => q[0] === i.id); st[5].push(st === land[land.length - 1] || !e ? [s.id, x, y, s.posSeq] : [s.id, e[1], e[2], s.posSeq]); }
+    }
+    this.sendLast(s);
+    return true;
+  }
+
+  // 「呼ぶ？」と 聞いて いる 間に 着いた 家族も、はじめから いっしょに（world/family-call.js）
+  gatherNear() {
+    const w = this.world, i = this.init;
+    for (const id of partyOf(w, i)?.members || []) {
+      const m = w.sessions.get(id);
+      if (!m || this.parts.includes(m) || !m.inWorld || m.map !== i.map || m.busy || m.battleId || m.flying || m.away || m.napping || screenOld(m, this.meta.scriptId)) continue;
+      m.busy = 'script';
+      m.runId = this.id;
+      this.parts.push(m);
+    }
   }
 
   // 送り終わった 段から、舞台の ようすを おぼえる
@@ -277,7 +327,8 @@ export class ScriptRun {
     if (p && p.members.length > 1) this.world.sendParty(p);
     // 第5部: とちゅうで 切れて、しるしだけ 進んだ 時、残った リーダーの 目標も あわせる（切れた 人は 入り直した 時）
     if (this.aborted) for (const m of new Set([this.owner, ...this.everyone, ...this.let])) if (m.char && part5Stale(m.char)) { repairObjective(m.char); if (m.runId !== this.id) this.world.sendSelf(m); }
-    for (const m of this.everyone) {
+    // 人数を しぼって いる 間（run.parts を 入れかえる 所）に とちゅうから 来た 人も、かならず 放す
+    for (const m of new Set([...this.everyone, ...this.world.sessions.values()])) {
       if (m.runId === this.id) {
         m.runId = null;
         if (m.busy === 'script') m.busy = null;
@@ -407,7 +458,7 @@ export class ScriptRun {
       const all = this.everyone;
       switch (op) {
         case 'if': {
-          const ok = a[0](scriptCtx(this.init, this.owner, w));
+          const ok = a[0](scriptCtx(this.init, this.owner, w), this);
           await this.runSteps(ok ? a[1] || [] : a[2] || []);
           break;
         }
@@ -831,11 +882,18 @@ export function runScript(world, s, scriptId, opts = {}) {
   }
   // さそわれて 手伝っている 人が 町の 人に 話しかけた ときも、リーダーの 世界（ものがたり）で
   const owner = story ? (splitOwner || init) : (world.hostOf?.(init) || init);
-  // 第152回: 同じ 場面が、進める 人の 通信が 切れて 止まって いる: 二重に 始めない
+  // 同じ 物語（owner）の 同じ 場面が もう 動いて いる: 二重に 始めない（二重に すると、ボスも ごほうびも 2回分に なる）
+  //   「呼ぶ？」と 聞いて いる 間・戦って いる 間も 動いて いる と 数える。ちがう 場面は、今までどおり 同時に 進めて よい（fn.split）
   for (const r of world.runs.values()) {
-    if (!r.paused || r.owner !== owner || r.meta.scriptId !== scriptId) continue;
+    if (r.owner !== owner || r.meta.scriptId !== scriptId || (!story && !r.paused)) continue;
+    // 始めた 人が 切れて、まだ 何も 起きて いない・ほかに 見て いる 人も いない: その 台本は やめて、今 来た 人が 始める
+    if (r.init.away && r.fresh && !r.watchers.length) { r.abort(); continue; }
+    if (!r.paused && r.join(s)) return true;
     const now = world.now();
-    if (!(s.storyHintAt > now - 8000)) { s.storyHintAt = now; world.send(s, { t: 'toast', text: `${r.init.char.name}がもどったら、一緒に続きを見よう` }); }
+    if (!(s.storyHintAt > now - 8000)) {
+      s.storyHintAt = now;
+      world.send(s, { t: 'toast', text: r.paused || r.init.away ? `${r.init.char.name}がもどったら、一緒に続きを見よう` : `${r.init.char.name}が、もう始めているよ。\n終わるまで、少し待とう` });
+    }
     return false;
   }
   // 画面の 版が 古い 人: 新しい 章の 場面は 始めない（知らない 絵・しかけで 画面が 固まる。shared/screen-maps.js）

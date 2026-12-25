@@ -11,6 +11,7 @@ import { C16D_SHOP_OPEN, PART5_C16D_OPEN } from './c16d-flags.js';
 import { C15A_SHOP_TOOLS } from '../data/items-c15a.js';
 import { C15C_MAP } from './c15c-flags.js';
 import { C15C_FOLK } from './c15c-names.js';
+import { VIL_FOLK } from './c15c.js';
 import { C16A, C16A_NEED, C16A_MAP, C16A_MAP_IDS, C16A_TRACKS, C16A_TABLE, PART5_C16A_OPEN, hideC16a } from './c16a-flags.js';
 import { C16A_MARK, C16A_CHEST_IDS, C16A_ROAD_NAME, C16A_CAVE_NAME, C16A_SHOP } from './c16a-names.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
@@ -147,4 +148,6 @@ export function attachC16a(maps) {
   // 太鼓の 村: 幕の はじまり（オオドンの 所）
   const v = maps[C15C_MAP.village];
   if (v) trig(v, 'c16a_start_event', { x: 27, y: 39, w: 3, h: 3 }, after(C16A_NEED, C16A.start));
+  // 赤い しるし: 村の 見はり（トオドン。story-c16a.js の watchTalk）が 北への 道へ 送って くれる → 第2章の 間、村・森から 行き先への 道が つながる（村へ 帰る ルーラの 案内も ここから）
+  if (v) v.links.push({ x: VIL_FOLK.watch[0], y: VIL_FOLK.watch[1], to: C16A_MAP.road, show: { all: [C16A.start] } });
 }
