@@ -45,6 +45,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
 import { onTrapHurt } from './trap-view.js';
+import { clearBack15 } from './c15b-view.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
 
 // 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）。タップを 通す・窓の 下に する きまりは style.css の「#ui > .qs-hud」の 所
@@ -422,6 +423,7 @@ export class Game {
   leaveField() {
     this.waitNote(false);
     this.field.clearLabels();
+    clearBack15(this.field);
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
     this.me = null;

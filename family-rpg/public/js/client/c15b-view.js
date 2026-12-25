@@ -106,7 +106,7 @@ export function updateDrum(f) {
   if (hide) { if (f.drumEl) { f.drumEl.remove(); f.drumEl = null; } f.drumN = null; return; }
   const now = f.game.sky?.now?.() ?? Date.now(), n = Math.floor(now / DRUM), p = now % DRUM, dx = d.x + 0.5 - f.me.x, dy = d.y + 0.5 - f.me.y, far = Math.hypot(dx, dy);
   if (f.drumN !== n) { if (f.drumN !== null && f.drumN !== undefined) f.game.audio?.sfx?.(far < 14 ? 'c15_dondoko' : 'c15_dondoko_far'); f.drumN = n; }
-  if (!f.drumEl) { f.drumEl = document.createElement('div'); f.drumEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden'; f.drumEl.append(document.createElement('i')); document.getElementById('ui').append(f.drumEl); }
+  if (!f.drumEl) { f.drumEl = document.createElement('div'); f.drumEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden'; f.drumEl.append(document.createElement('i')); under(f.drumEl); }
   const e = f.drumEl.firstChild, W = f.drumEl.clientWidth, H = f.drumEl.clientHeight, a = Math.atan2(dy, dx);
   let k = 0;
   for (const h of HITS) { const q = (p - h) / 380; if (q >= 0 && q < 1) k = Math.max(k, (1 - q) * (1 - q)); }
@@ -141,6 +141,13 @@ export function drift2D(f, ctx, camX, camY, vw, vh) {
   ctx.imageSmoothingEnabled = false;
 }
 // ───── のぞきこむ 大きな 顔（画面の 上に かさねる 紙）─────
+// うしろの 1まい絵は、地図と 名前の 上・HUD（仲間の らん・地図・ボタン）の 下に 足す（#ui に 足すと「メニュー」の ボタンに かぶる）
+const under = (c) => document.getElementById('hud').before(c);
+// タイトルへ もどる 時（game.js の leaveField）: 画面に のこさない
+export function clearBack15(f) {
+  for (const k of ['faceEl', 'farEl', 'windEl', 'drumEl']) { f[k]?.remove(); f[k] = null; }
+  f.faceK = f.farK = 0;
+}
 export function updateFace(f, dt) {
   const dark = !!document.getElementById('curtain')?.classList.contains('on'); // 幕が 暗い 間は 出さない（黒い 画面に 顔だけ のこらない ように）
   if (dark) f.faceK = 0;
@@ -148,7 +155,7 @@ export function updateFace(f, dt) {
   f.faceK = Math.max(0, Math.min(1, (f.faceK || 0) + (to ? dt / 1300 : -dt / 900)));
   if (f.faceK <= 0) { f.faceEl?.remove(); f.faceEl = null; return; }
   const ui = document.getElementById('ui');
-  if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2'; ui.prepend(f.faceEl); }
+  if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; under(f.faceEl); }
   const W = ui.clientWidth, H = ui.clientHeight, r = Math.min(2, globalThis.devicePixelRatio || 1), c = f.faceEl;
   if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
   const g = c.getContext('2d'), k = f.faceK * f.faceK * (3 - 2 * f.faceK);
@@ -163,11 +170,10 @@ export function updateFar(f, dt) {
   f.farK = Math.max(0, Math.min(1, (f.farK || 0) + (a ? dt / 1400 : -dt / 700)));
   if (a) f.farDir = a.dir;
   if (f.farK <= 0) { f.farEl?.remove(); f.farEl = null; return; }
-  const ui = document.getElementById('ui');
   if (!f.farEl) {
     const c = f.farEl = document.createElement('canvas'); c.width = 640; c.height = 300;
-    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:-2;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
-    ui.prepend(c); drawFar(c.getContext('2d'), f.farDir);
+    c.style.cssText = 'position:absolute;left:0;right:0;top:0;width:100%;height:38%;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)';
+    under(c); drawFar(c.getContext('2d'), f.farDir);
   }
   f.farEl.style.opacity = String(f.farK);
 }
