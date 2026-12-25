@@ -46,12 +46,8 @@ input.pad-focus { outline-offset: 0; }
 .news-body .nb-date { color: var(--muted); font-size: 0.85em; }
 /* えらぶ 前の 見本: 1件 1行 */
 .news-view > .muted { white-space: pre-line; line-height: 1.5; }
-/* スマホの 横持ちで 一覧を 開いた 時（縦持ちと おなじ 考え方で、コマンドの 一覧は かくす）:
-   右の まどを はば いっぱい・画面の 中に おさめて、長い 文は らんの 中で 送る（下が 切れない） */
+/* スマホの 横持ち（窓の 形は ui/land-css.js）: 長い 文は らんの 中で 送る */
 @media (orientation: landscape) and (max-height: 520px) {
-  .fmenu-panel.sub-open .fmenu:has(.news-view) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-  .fmenu-panel.sub-open .fmenu:has(.news-view) > .side { display: none; }
-  .fmenu-panel.sub-open .fmenu > .main:has(> .news-view) { min-height: 0; height: 640px; max-height: 100%; }
   .items-view.news-view > .news-body { max-height: 55%; }
 }
 .menu .item.has-new .l::after, .hud-btn.has-new::after { content: '●'; color: #ff6b6b; font-size: 0.7em; margin-left: 0.25em; vertical-align: 0.2em; }
