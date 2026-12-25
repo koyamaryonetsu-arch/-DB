@@ -16,6 +16,7 @@ import { RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
 import { VIL_FOLK } from '../public/js/shared/maps/c15c.js';
 import { C15D_HOOKS, C15D_OBJ } from '../public/js/shared/data/story-c15d.js';
 import { C15D_MEMORY } from '../public/js/shared/data/items-c15d.js';
+import { repairObjective } from '../public/js/shared/data/progress.js';
 import { ScriptRun } from '../public/js/shared/world/scripts.js';
 
 const RIDDEN = [...C15B_LINE, ...C15C_LINE, ...C15D_LINE.slice(0, C15D_LINE.indexOf(C15D.king) + 1), ...Object.values(C15D_MARK).filter((f) => typeof f === 'string' && f !== C15D_MARK.goal)];
@@ -53,7 +54,9 @@ for (const [from, text, way] of [[1, '', 'oodon'], [1, CUT[1], 'run'], [2, CUT[2
   test(`リーダーが 切れた 所（${from}）から、後で 続きを 見られる（${way === 'run' ? '朝の 草の 海で' : 'オオドンに 話して'}）`, async () => {
     const { world, a, g0 } = await ending(9300 + from + (way === 'run' ? 50 : 0) + (text ? 100 : 0), text);
     assert.ok(a.c.flags[C15D_MISSED]); assert.equal(a.c.quests.c15dMiss, from);
-    await back(world, a);
+    assert.equal(a.c.objective, C15D_OBJ.miss, '目標で、オオドンの 所へ 案内する'); assert.ok(!repairObjective(a.c));
+    a.c.objective = C15D_OBJ.act4; await back(world, a); // 前の 版で 見のがした 人も、入り直すと 案内が 出る
+    if (a.c.flags[C15D_MISSED]) assert.equal(a.c.objective, C15D_OBJ.miss);
     if (!saw(a.bot, LINES[from - 1]) && a.c.flags[C15D_MISSED]) {
       if (way === 'run') { await place(a.bot, C15D_MAP.run, R.hill.x - 6, R.hill.y); if (a.c.flags[C15D_MISSED]) await stepOn(a.bot, R.hill.x - 5, R.hill.y); }
       else { a.bot.choice = 0; await place(a.bot, C15C_MAP.village, VIL_FOLK.oodon[0], VIL_FOLK.oodon[1] + 1); a.bot.msgs.length = 0; await talkTo(a.bot, C15C_MAP.village, 'c15c_x_oodon', 0); }

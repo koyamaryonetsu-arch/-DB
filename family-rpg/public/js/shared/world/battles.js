@@ -172,6 +172,22 @@ export function readingResult(s) {
   return !!s.reading && s.invuln > 0;
 }
 
+// 第155回: リーダーが いま けっかを 閉じられない（通信が 切れた・画面を 閉じて いる・スマホが ねむって 何も とどかない）
+const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（world/scripts.js と 同じ）
+const leadGone = (s) => !!(s.away || s.hidden || (s.conn?.quietMs?.() || 0) > QUIET_FROM);
+// けっかを 読んで いる 間に そう なった: 待って いる 仲間は、自分で すぐ 閉じられる（かってには 閉じない。まだ 読んで いる ことが ある）
+export function tickResults(world) {
+  for (const s of world.sessions.values()) {
+    if (!s.resultFollowers?.length || !s.reading || !leadGone(s)) continue;
+    const fol = s.resultFollowers;
+    s.resultFollowers = null;
+    for (const sid of fol) {
+      const m = world.sessions.get(sid);
+      if (m?.reading) world.send(m, { t: 'resultFree', id: s.resultFollowId, who: s.char?.name || 'リーダー' });
+    }
+  }
+}
+
 // けっかを 読みおわった（クライアントから）: ここから すこしだけ むてき
 export function resultDone(world, s) {
   // 第61回: リーダーが とじた → いっしょに たたかった 仲間の けっかの まども とじる
@@ -777,7 +793,8 @@ function finishBattle(world, ctx) {
   // 第61回: パーティーで たたかった ときは、仲間の けっかの まどは リーダーが とじた 時に いっしょに とじる
   //   （リーダーも いっしょに たたかって、リーダーにも 読む 行が ある 時だけ。resultDone で 'resultClose' を 送る）
   const lead = party ? sessions.find((m) => m.id === party.leader) : null;
-  const leadReads = !!lead && (perSession[lead.id]?.lines || []).length > 0;
+  //   第155回: 戦いの とちゅうで リーダーの 通信が 切れた・画面を 閉じた 時は 待たない（閉じる 人が いないので、ずっと 待たされた）
+  const leadReads = !!lead && !leadGone(lead) && (perSession[lead.id]?.lines || []).length > 0;
   if (lead) { lead.resultFollowers = []; lead.resultFollowId = ctx.id; }
   for (const m of sessions) {
     busyAfter(world, m, ctx);

@@ -47,10 +47,12 @@ export const C15D_OBJ = {
   up: '{buddy}と、東の丘まで走ろう',
   goal: '丘の上で、夜を待とう',
   act4: C15D_END_OBJ,
+  miss: '太鼓の村で、オオドンに話を聞こう', // 第155回: 丘から 後の 話を 見のがした 人（C15D_MISSED）。見たら act4 に もどる
 };
 export const C15D_OBJ_ALL = Object.values(C15D_OBJ);
 const ORDER = [[C15D.act4, 'act4'], [C15D_MARK.goal, 'goal'], [C15D_MARK.up, 'up'], [C15D.king, 'king'], [C15D.egg, 'egg'], [C15D.nest, 'nest'], [C15D.hide, 'hide'], [C15D_MARK.road, 'road'], [C15D_MARK.gate, 'gate'], [C15D.start, 'start']];
-export const objective15d = (has) => C15D_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
+const missed = (has) => has(C15D.clear) && has(C15D_MISSED);
+export const objective15d = (has) => C15D_OBJ[missed(has) ? 'miss' : ORDER.find(([f]) => has(f))?.[1] || 'go'];
 const objStep = () => ['call', async (run) => { const c = run.owner.char; if (c.flags?.[C15D.clear] && c.objective && !C15D_OBJ_ALL.includes(c.objective)) return; /* 章の あとで 見直す 時、先の 目標を もどさない */ await run.runSteps([['objective', objective15d((f) => !!c.flags?.[f])]]); }];
 
 // 見た目の 品 6こ（C15D_FUN。別々の 所で 1つずつ・いっしょに いる 人 みんな・1人 1回。c.quests.c15dFun に 1ビットずつ）と、記念の お守り（7ビット目）
@@ -430,7 +432,7 @@ const clearScene = () => [
   ['fade', 'out'], ...['bd', 'sky15', 'star15'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['night'],
   ['teleport', VIL, 23, 36, 'down'], ['spawn', VIL, V.arrive.x, V.arrive.y], ['fade', 'in'],
   ...D('oodon', 'よく帰った、客人！\nわしらは、もう、足音の主を知っている。'),
-  ['sync'], note(5), ['bgm', 'resume'],
+  ['sync'], note(5), objStep(), ['bgm', 'resume'],
 ];
 const rideAgainEnd = () => [
   ...N('丘に着いた。\n今日の朝日も一番だ。'),
@@ -521,14 +523,14 @@ export function c15dScripts(open) {
 export const CH15D_STORY_SCRIPTS = ['c15d_start_event', 'c15d_gate_event', 'c15d_road_event', 'c15d_nest_event', 'c15d_ship_event', 'c15d_pack_event', 'c15d_king_event', 'c15d_morning_event', 'c15d_hill_event', 'c15d_hill_again', 'c15d_doko'];
 
 const at = (map, p, o = {}) => ({ map, x: p.x, y: p.y, ...o });
-const sea = at(C15B_MAP.sea, { x: 94, y: 40 }), toB = [sea, at(BONE, B.gateScene)], road = [sea, at(BONE, B.goal)], deep = [sea, at(BONE, B.north[1]), at(DEEP, { x: 24, y: 33 })];
+const sea = at(C15B_MAP.sea, { x: 95, y: 40 }), toB = [sea, at(BONE, B.gateScene)], road = [sea, at(BONE, B.goal)], deep = [sea, at(BONE, B.north[1]), at(DEEP, { x: 24, y: 33 })];
 export const CH15D_OBJECTIVE_TARGETS = {
   [C15D_OBJ.go]: [at(VIL, { x: 28, y: 41 })],
   [C15D_OBJ.start]: toB, [C15D_OBJ.gate]: [sea, at(BONE, { x: 21, y: 30 })], [C15D_OBJ.road]: road, [C15D_OBJ.hide]: deep,
   [C15D_OBJ.nest]: [at(DEEP, E.south[1]), at(BONE, B.ship)], [C15D_OBJ.egg]: deep,
   [C15D_OBJ.king]: [at(BONE, B.north[1]), at(DEEP, { x: 24, y: 38 })],
   [C15D_OBJ.up]: [at(RUN, R.hill), { npc: 'c15c_x_doko' }], [C15D_OBJ.goal]: [at(RUN, R.hill), { npc: 'c15c_x_doko' }], // 走る 朝の 外に いる 時は ドコ（もどして くれる）
-  [C15D_OBJ.act4]: [at(VIL, { x: 28, y: 41 })],
+  [C15D_OBJ.act4]: [at(VIL, { x: 28, y: 41 })], [C15D_OBJ.miss]: [at(VIL, { x: 28, y: 41 })],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH15D_OBJECTIVE_TALK = {
@@ -542,9 +544,10 @@ export const CH15D_OBJECTIVE_TALK = {
   [C15D_OBJ.king]: T4('谷の入口の方へ、もどって休もう。', 'あの王様、いいやつだったな！', 'もう少し、見ていても、いいですよ。', 'おうさま、ばいばい。また、くるね！'),
   [C15D_OBJ.up]: T4('風が、気持ちいい。東の丘まで行こう。', '一番乗りは、もらったぜ！', '落ちないように、しっかりつかまって。', 'はやい、はやーい！'),
   [C15D_OBJ.goal]: T4('今夜は、丘の上で星を見よう。', '走ったら、腹がへったぜ！', '夜風が、冷たくなってきましたよ。', 'おほしさま、いっぱい、でるかな？'),
+  [C15D_OBJ.miss]: T4('オオドンが、丘での話を、覚えていてくれるよ。', 'あの夜の話、おれも、もう一度聞きたいぜ！', '見られなかった所から、話してくれますよ。', 'おおどんさんの、おはなし、すき！'),
   [C15D_OBJ.act4]: T4('赤い山と、青い山の間。何が落ちたんだろう。', '熱い山と、寒い山！　両方登るぞ！', '{buddy}が、北を見て、待っています。', 'おほしさま、おむかえに、いこう！'),
 };
-export const CH15D_PROGRESS = [[C15D_NEED, C15D_OBJ.go], ...ORDER.slice().reverse().map(([f, k]) => [f, C15D_OBJ[k]])];
+export const CH15D_PROGRESS = [[C15D_NEED, C15D_OBJ.go], ...ORDER.slice().reverse().map(([f, k]) => [f, C15D_OBJ[k]]), [(c) => missed((f) => !!c.flags?.[f]), C15D_OBJ.miss]];
 export function applyCh15d(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   Object.assign(SCRIPTS, c15dScripts(open));
   for (const id of CH15D_STORY_SCRIPTS) STORY_SCRIPTS.add(id);

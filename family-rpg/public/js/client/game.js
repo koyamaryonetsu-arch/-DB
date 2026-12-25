@@ -616,6 +616,10 @@ export class Game {
       case 'resultClose':
         if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderClose();
         break;
+      // 第155回: 待って いた リーダーの 通信が 切れた・画面が 閉じた → 自分で 閉じられる
+      case 'resultFree':
+        if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderFree(m.who);
+        break;
       case 'invite': {
         // たたかいや かいわの あいだは おわるまで まつ
         for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
@@ -633,7 +637,7 @@ export class Game {
         });
         else {
           if (m.sfx) this.audio.sfx(m.sfx);
-          toast(m.text, m.afterBattle ? 6000 : m.ms);
+          toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
         }
         break;
       case 'chat':

@@ -79,7 +79,7 @@ test('古い 画面: 台本の 移動・地図の 移動・場面の はじま�
   assert.equal(s.busy, null, '動ける');
   assert.ok(!said.some(([, m]) => JSON.stringify(m).includes(C15A_MAP.sea)), '知らない 地図の 名前は 画面へ 送らない');
   assert.ok(!said.some(([, m]) => /向きを変えた|"out"/.test(JSON.stringify(m))), '出発の 文・暗転も 見せない');
-  assert.ok(said.some(([, m]) => m.t === 'toast' && m.text === SCREEN_OLD_TEXT));
+  assert.ok(said.some(([, m]) => m.t === 'toast' && m.text.replace('\n', '') === SCREEN_OLD_TEXT));
   assert.equal(runScript(world, s, 'c15a_land_event'), false);
   world.placeSession(s, C15A_MAP.beach, 40, 40, 'up', true);
   assert.equal(s.map, at.map);
