@@ -238,7 +238,9 @@ export function checkText(s, opts = {}) {
 // 第98回: きずなの職業の 1つ 1ファイル（あとの 組が 足しても ここは かえなくて よい）
 function kizunaFiles() {
   const pick = (dir, re) => readdirSync(join(ROOT, dir)).filter((f) => re.test(f)).sort().map((f) => `${dir}/${f}`);
-  return [...pick('public/js/shared/data', /^jobs-r98-.+\.js$/), ...pick('public/js/client/render', /^kizuna-.+\.js$/)];
+  return [...pick('public/js/shared/data', /^jobs-r98-.+\.js$/), ...pick('public/js/client/render', /^kizuna-.+\.js$/),
+    // 家族ダンジョン
+    ...['client', 'client/ui', 'shared', 'shared/data', 'shared/maps', 'shared/world'].flatMap((d) => pick(`public/js/${d}`, /^(fd-.+|family-dungeon|(items|story|battle)-fd|qv-scenes-fd.*)\.js$/))];
 }
 
 export function gameFiles() {
