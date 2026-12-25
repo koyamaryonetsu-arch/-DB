@@ -2,6 +2,8 @@
 //   第1〜4幕の 全部の 段 × 全部の 地図で: しるしは 今の 目標の 1つだけ・すんだ 場面の 所に 残らない・まだ 行けない 先に 出ない
 //   わざと いくつか 出す 所は MANY に 書く
 //   node --test test/c15-marks.test.js
+import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
+import { CH16A_OBJECTIVE_TARGETS } from '../public/js/shared/data/story-c16a.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
@@ -63,7 +65,9 @@ const each = (fn) => { for (const st of STEPS) for (const m of maps) for (const 
 
 test('段の 表に、第1〜4幕の 目標が 全部 ある', () => {
   const have = new Set(STEPS.map((s) => s.obj));
-  assert.deepEqual(Object.keys(CH15_OBJECTIVE_TARGETS).filter((o) => !have.has(o)), []);
+  // 第2章が 開くと、第2章 第1幕の 目標も この 表に つながる（その 段は c16-int・c17-marks の テストが 見る）
+  const next = new Set(PART5_C16A_OPEN ? Object.keys(CH16A_OBJECTIVE_TARGETS) : []);
+  assert.deepEqual(Object.keys(CH15_OBJECTIVE_TARGETS).filter((o) => !have.has(o) && !next.has(o)), []);
 });
 
 test('どの 段・どの 地図でも、次の 行き先の しるしは 1つ（わざと いくつか 出す 所は 表の とおり）', () => {

@@ -575,7 +575,7 @@ c15cf_clock mitsurin form=tokei
 c15df_plush tani form=aibou
 c16af_yugemaru kotatani form=yugemaru
 c17df_brooch badge m=silver c=#fffaf0 e=heart g=#ff8a9a
-c17cf_bag bag form=sack c=#c89058 e=wing
+c17cf_bag bag form=sack c=#c89058 e=leaf
 c17bf_kubi neck m=gold beads=#e87c5c,#ffe08c,#8cd0b8 cut=round g=#e87c5c
 c17af_makura tetsuha form=makura
 c16df_hiemoe hikamori form=hiemoe

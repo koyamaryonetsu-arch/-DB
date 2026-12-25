@@ -1,5 +1,8 @@
 // 第5部 第2章 第2幕「火の山」・第3幕「氷の山」（第157回 物語の 係）※ ネタバレ注意（docs/plan-part5-ch2.md）。幕は 閉じた まま、開いた 形で ためす（受け渡しの 記録は test/pass16.test.js）
 import { test } from 'node:test';
+import { shutForm } from './shut-form.js';
+import { PART5_C16D_OPEN } from '../public/js/shared/maps/c16d-flags.js';
+import { C16D_OBJ } from '../public/js/shared/data/c16d-objective.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -22,7 +25,7 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 const FILES = ['maps/c16b-flags', 'maps/c16c-flags', 'maps/c16b-names', 'maps/c16c-names', 'maps/c16b', 'maps/c16c', 'data/c16bc-objective', 'data/story-c16b', 'data/story-c16c', 'world/pass16', 'world/pass-table16', 'world/qv-scenes-c16b', 'world/qv-scenes-c16c'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ない・始まる 条件は どちらも 第1幕の おわり だけ', () => {
+shutForm(import.meta.url, PART5_C16B_OPEN || PART5_C16C_OPEN, '下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ない・始まる 条件は どちらも 第1幕の おわり だけ', () => {
   assert.equal(PART5_C16B_OPEN, false); assert.equal(PART5_C16C_OPEN, false); assert.equal(C16B_NEED, 'c16_act1'); assert.equal(C16C_NEED, 'c16_act1');
   assert.equal(C16B_LINE.at(-1), 'c16_act2'); assert.equal(C16C_LINE.at(-1), 'c16_act3');
   const x = { flag: () => true, c: {} }, y = { flag: (f) => !/act|boss/.test(f), c: {} };
@@ -36,7 +39,7 @@ test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 
 });
 test('目標: 好きな 順・とちゅうで 行き来・両方 終わったら 第4幕へ。行き先と ひとことも ある', () => {
   const o = (...l) => objective16((f) => l.includes(f));
-  assert.equal(o(), C16BC_GO); assert.equal(o(...C16B_LINE), C16C_OBJ.go); assert.equal(o(...C16C_LINE), C16B_OBJ.go); assert.equal(o(...C16B_LINE, ...C16C_LINE), C16B_OBJ.act2); assert.equal(C16B_OBJ.act2, C16C_OBJ.act3);
+  assert.equal(o(), C16BC_GO); assert.equal(o(...C16B_LINE), C16C_OBJ.go); assert.equal(o(...C16C_LINE), C16B_OBJ.go); assert.equal(o(...C16B_LINE, ...C16C_LINE), PART5_C16D_OPEN ? C16D_OBJ.go : C16B_OBJ.act2); assert.equal(C16B_OBJ.act2, C16C_OBJ.act3);
   assert.equal(o(C16C.start, C16C.wool), C16C_OBJ.wool); assert.equal(o(...C16C_LINE, C16B.start), C16B_OBJ.start);
   for (const [O, targets, talk, end] of [[C16B_OBJ, CH16B_OBJECTIVE_TARGETS, CH16B_OBJECTIVE_TALK, 'act2'], [C16C_OBJ, CH16C_OBJECTIVE_TARGETS, CH16C_OBJECTIVE_TALK, 'act3']]) for (const [k, t] of Object.entries(O)) { if (k !== 'go' && k !== end) assert.ok(targets[t]?.length, t); if (k !== end) assert.ok(Object.values(talk[t]).every((s) => s.length >= 6), t); }
 });

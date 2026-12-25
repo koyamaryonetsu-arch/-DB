@@ -882,7 +882,7 @@ test('がめん: 上の 窓（女王 … 輪・一人・はかりの ねらい�
   assert.ok(/case 'c11ceat': case 'c11dhold': case 'c11deight':[^\n]*return c8rCmdPick\(this, a, it\.value\)/.test(route), 'battle.js の 行き先（c11ceat の すぐ あと）');
   assert.match(route, /case 'c10bring': case 'c10cmove':(?: case '\w+':)* return c8rCmdPick/, '前の 行の 並びは そのまま（後の 幕の 物が つづく のは よい）');
   for (const f of ['battle-c8r.js', 'battle-c9a.js']) assert.ok(readFileSync(new URL(`../public/js/client/${f}`, import.meta.url), 'utf8').includes("value === 'c11dhold' || value === 'c11deight'"), f);
-  assert.match(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8'), /if \(c11dCmdPick\(scene, a, value\)( \|\| c\d+[a-d]CmdPick\(scene, a, value\))*\) return true;/);
+  assert.match(readFileSync(new URL('../public/js/client/battle-c9b.js', import.meta.url), 'utf8'), /if \(c11dCmdPick\(scene, a, value\)( \|\| c\d+[a-d]*CmdPick\(scene, a, value\))*\) return true;/);
 });
 
 test('文字: 子ども向けの 漢字・文の 中に 空白なし（kanji-check の gameFiles に 入って いる）', () => {

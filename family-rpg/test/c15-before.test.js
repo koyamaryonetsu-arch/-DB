@@ -10,7 +10,9 @@ import { itemSources, sourceText, UNSEEN_LAND } from '../public/js/shared/item-s
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { C15A, C15A_MAP } from '../public/js/shared/maps/c15a-flags.js';
-import { screenOld, knownChapter, chapterOfId, SCREEN_OLD_TEXT } from '../public/js/shared/screen-maps.js';
+import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
+import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
+import { screenOld, knownChapter, chapterOfId, CHAPTER_START, SCREEN_OLD_TEXT } from '../public/js/shared/screen-maps.js';
 import { runScript, runSteps, ScriptRun } from '../public/js/shared/world/scripts.js';
 import { player15 } from './c15a-play.js';
 import { place, fixedWorld } from './c9a-play.js';
@@ -18,6 +20,7 @@ import { step, joinParty } from './qb-helpers.js';
 
 const isNew = (sp) => (MONSTERS[sp].region || 0) >= 8;
 const before = { items: [], keyItems: [], flags: {} }, after = { items: [], keyItems: [], flags: { [C15A.start]: true } };
+const LATER = [16, 17].filter((n) => knownChapter(MAPS) >= n); // 第1章より 先の 開いて いる 章
 
 test('配合: 第5部の 前は 第5部の 子が 出ない・ほかの 子と ならびは 1つも かわらない。始まった 人は 全部', () => {
   const old = Object.keys(MONSTER_FRIENDS).filter((sp) => MONSTERS[sp] && !isNew(sp)), lv = (species) => ({ species, level: 60, plus: 10 });
@@ -44,23 +47,33 @@ test('配合: 第5部の 魔物を もう 仲間に した 人（手伝いで �
 });
 
 test('手に入る 所: 第5部の 前は 店・場所の 名前が「まだ見ぬ土地」。始まった 人・ほかの 品は 今まで どおり', () => {
-  const names = new Set([...Object.values(MAPS).filter((m) => chapterOfId(m.id) === 15).map((m) => m.name.split('　')[0]), ...Object.entries(SHOPS).filter(([k]) => chapterOfId(k) === 15).map(([, s]) => s.name)]);
-  let n = 0;
-  for (const id of Object.keys(ITEMS)) {
-    const all = itemSources(id).map((s) => sourceText(s, 99)), a = itemSources(id, undefined, before).map((s) => sourceText(s, 99)), b = itemSources(id, undefined, after).map((s) => sourceText(s, 99));
-    assert.deepEqual(b, all, id);
-    for (const t of a) for (const x of names) assert.ok(!t.includes(x), `${id}: ${t}`);
-    if (!a.some((t) => t.includes(UNSEEN_LAND))) assert.deepEqual(a, all, id); else n++;
-    assert.equal(!!a.length, !!all.length);
+  // 章ごとに: その 章が 始まる 前は、その 章と 先の 章の 名前が 1つも 出ない。始まったら その 章の 名前が 出る。開いて いる 章が 全部 始まった 人は 全部 見える
+  const namesOf = (ok) => new Set([...Object.values(MAPS).filter((m) => ok(chapterOfId(m.id))).map((m) => m.name.split('　')[0]), ...Object.entries(SHOPS).filter(([k]) => ok(chapterOfId(k))).map(([, s]) => s.name)]);
+  const chapters = [15, ...LATER], starts = chapters.map((ch) => CHAPTER_START[ch]);
+  const who = (k) => ({ items: [], keyItems: [], flags: Object.fromEntries(starts.slice(0, k).map((f) => [f, true])) });
+  const text = (id, c) => itemSources(id, undefined, c).map((s) => sourceText(s, 99));
+  const seenN = [];
+  for (let k = 0; k <= chapters.length; k++) {
+    const open = namesOf((ch) => ch && ch < 15 + k), names = [...namesOf((ch) => ch >= 15 + k)].filter((x) => !open.has(x)), c = who(k);
+    let n = 0;
+    for (const id of Object.keys(ITEMS)) {
+      const all = text(id, null), a = text(id, c);
+      if (k === chapters.length) assert.deepEqual(a, all, id);
+      for (const t of a) for (const x of names) assert.ok(!t.includes(x), `${k} ${id}: ${t}`);
+      if (!a.some((t) => t.includes(UNSEEN_LAND))) assert.deepEqual(a, all, id); else n++;
+      assert.equal(!!a.length, !!all.length);
+    }
+    seenN.push(n);
   }
-  assert.ok(n >= 31, `${n}品`);
+  assert.ok(seenN[0] >= 31, `${seenN}品`);
+  assert.ok(seenN.every((n, k) => !k || n < seenN[k - 1]) && seenN.at(-1) === 0, `章が 始まる たびに、かくれた 名前が へる ${seenN}`);
 });
 
 // 古い 画面（第5部の 前の 版）: hello に maps が ない
 const asOld = (l, maps) => { l.bot.s.conn.web = true; if (maps) l.bot.s.conn.maps = maps; };
 
 test('画面の 版: 章の 番号は 地図の id から・番号の ない 画面は 第5部だけ 入れない', () => {
-  assert.equal(knownChapter(MAPS), 15);
+  assert.equal(knownChapter(MAPS), PART5_C17A_OPEN ? 17 : PART5_C16A_OPEN ? 16 : 15); // 開いて いる いちばん 新しい 章
   const s = (maps, web = true) => ({ conn: { web, maps } });
   assert.ok(screenOld(s(0), C15A_MAP.beach) && screenOld(s(undefined), 'c15a_land_event'));
   for (const id of ['overworld', 'c14d_square', 'village', undefined]) assert.ok(!screenOld(s(0), id));

@@ -26,6 +26,13 @@ test('閉じて いる 間: 今の 地図から 第2章へ 入る 道・場面�
   if (PART5_C16A_OPEN) return;
   const mine = new Set(IDS); for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(![...m.warps, ...(m.links || [])].some((w) => mine.has(w.to?.map || w.to)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => /^c16/.test(t.script || t.id)), m.id); }
 });
+test('入口: 開いた 形では、まえの 幕を 終えて いない 人に 先の 幕の 道・ふむ所・人が 1つも 出ない。閉じた 形では、道が 1つも ない', () => {
+  for (const [hook, acts] of [['c16-shut-hook', 0], ['c16-open-hook', 4], ['c17d-open-hook', 8]]) {
+    const r = spawnSync(process.execPath, ['--import', `./test/${hook}.mjs`, 'test/c16-gate.mjs'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 }); assert.equal(r.status, 0, r.stderr.slice(-900));
+    const o = JSON.parse(r.stdout.trim().split('\n').pop()); assert.deepEqual(o.bad, [], hook); assert.equal(o.ways.length > 0, acts > 0, hook);
+    if (acts) assert.ok(o.seen.length >= acts, `${hook} ${o.seen}`); // 開いた 幕には、かならず 入口が ある
+  }
+});
 test('番号・名前: タイル・印・地図・宝箱・人・台本が 重ならない', () => {
   const dir = new URL('../public/js/shared/', import.meta.url), src = readFileSync(new URL('tiles.js', dir), 'utf8'), seen = new Map();
   for (const k of Object.keys(T).filter((q) => /^C1[56]/.test(q))) { assert.ok(!seen.has(T[k]), `${k} と ${seen.get(T[k])}`); seen.set(T[k], k); assert.ok(TILE_INFO[T[k]], k); }

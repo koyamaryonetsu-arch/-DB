@@ -64,7 +64,7 @@ function buildYard() {
   return m;
 }
 function buildPast() {
-  const m = base(C17B_PAST, C17B_PAST_NAME, PAST_ROWS17B, LEG, SAFE, { ground: T.C15A_SAND, outside: 'c15sea', bg2d: '#1c6aa2', past17: 1, noRura: { text: '今は、昔の海岸を見ている。\n少し、待とう', exit: true } });
+  const m = base(C17B_PAST, C17B_PAST_NAME, PAST_ROWS17B, LEG, SAFE, { ground: T.C15A_SAND, outside: 'c15sea', bg2d: '#1c6aa2', bgm: C17B_TRACKS.garden, past17: 1, noRura: { text: '今は、昔の海岸を見ている。\n少し、待とう', exit: true } });
   trig(m, 'c17b_past_event', { x: 0, y: 0, w: m.w, h: m.h });
   return m;
 }

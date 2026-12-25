@@ -166,7 +166,7 @@ test('第5部 F 第1章 第1幕: 区切りの 長さ・ひと周りの 秒・高
 test('第5部 F: 今までの 部と 楽器が ちがう（木の 笛・低い 声・ドンと ドコの 太鼓。弦と オルゴールは つかわない）・大地の ふし・ドン、ドコ、ドン', () => {
   for (const k of ['wood_flute', 'choir']) assert.ok(INSTRUMENTS[k], k);
   for (const d of ['dn', 'dk']) assert.ok(DRUMS.includes(d), d);
-  for (const [id, tr] of Object.entries(_TRACKS)) if (!/^c15[a-d]?_|^battle5$/.test(id)) assert.ok(!(tr.parts || []).some((p) => ['wood_flute', 'choir'].includes(p.i)), `${id}: 前の 曲は つかって いない`);
+  for (const [id, tr] of Object.entries(_TRACKS)) if (!/^c1[5-7][a-d]?(_|$)|^battle5$/.test(id)) assert.ok(!(tr.parts || []).some((p) => ['wood_flute', 'choir'].includes(p.i)), `${id}: 前の 曲は つかって いない`);
   for (const id of IDS) {
     const insts = _TRACKS[id].parts.map((p) => p.i);
     assert.ok(insts.includes('choir'), `${id}: 声`);

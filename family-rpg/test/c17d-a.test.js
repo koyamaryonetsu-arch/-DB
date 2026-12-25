@@ -1,5 +1,6 @@
 // 第5部 第3章 第4幕「名前をよぶ」（第159回 物語の 係）: 下じき・字・みんなの 1歩・題の 札・通し（通しは test/c17d-play.mjs を 幕を 開けた 形で べつの node で）
 import { test } from 'node:test';
+import { shutForm } from './shut-form.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -15,7 +16,7 @@ import { LAND } from '../public/js/shared/land-names.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 
 const FILES = ['shared/maps/c17d-flags', 'shared/maps/c17d-names', 'shared/maps/c17d', 'shared/data/c17d-objective', 'shared/data/story-c17d', 'shared/world/together', 'client/ui/together', 'client/ui/title17'].map((f) => `public/js/${f}.js`);
-test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 人も 線も ない', () => {
+shutForm(import.meta.url, PART5_C17D_OPEN, '下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 人も 線も ない', () => {
   assert.equal(PART5_C17D_OPEN, false); assert.equal(C17D_NEED, 'c17_act3'); assert.equal(C17D_LINE.at(-1), C17D.morning); assert.equal(new Set([...C17D_LINE, ...Object.values(C17D_GIFT), C17D_MARK.won]).size, C17D_LINE.length + 13);
   const shut = c17dScripts(false); for (const k of Object.keys(shut)) { assert.deepEqual(shut[k]({ flag: () => true, c: {} }), [], k); assert.ok(SCRIPTS[k], k); }
   for (const id of Object.values(C17D_MAP)) assert.ok(!MAPS[id], id); for (const m of Object.values(MAPS)) for (const e of [...m.npcs, ...m.triggers, ...(m.actions || [])]) assert.ok(!String(e.script).startsWith('c17d_'), `${m.id} ${e.script}`);

@@ -448,6 +448,11 @@ Object.assign(MONSTER_FRIENDS, FRIENDS_C15C); // 第3幕（companions-c15c.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C15D); // 第4幕（companions-c15d.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C16A); // 第2章 第1幕（companions-c16a.js）
 Object.assign(MONSTER_FRIENDS, FRIENDS_C16B, FRIENDS_C16C); // 第2章 第2幕・第3幕
+Object.assign(MONSTER_FRIENDS, FRIENDS_C16D); // 第2章 第4幕
+Object.assign(MONSTER_FRIENDS, FRIENDS_C17A); // 第3章
+Object.assign(MONSTER_FRIENDS, FRIENDS_C17B); // 第3章
+Object.assign(MONSTER_FRIENDS, FRIENDS_C17C); // 第3章
+Object.assign(MONSTER_FRIENDS, FRIENDS_C17D); // 第3章
 // ボス級（ランク SS）の 仲間。配合でしか 生まれない（monsters-boss.js。第35回）
 Object.assign(MONSTER_FRIENDS, FRIENDS_BOSS);
 // 第44回（ポケモン P1）: ポケモンの 魔物。配合と 進化でしか 会えない（companions-pokemon.js）
@@ -978,12 +983,7 @@ hideC15d(MONSTER_FRIENDS, FRIENDS_C15D);
 hideC16a(MONSTER_FRIENDS, FRIENDS_C16A);
 hideC16b(MONSTER_FRIENDS, FRIENDS_C16B);
 hideC16c(MONSTER_FRIENDS, FRIENDS_C16C);
-Object.assign(MONSTER_FRIENDS, FRIENDS_C16D); // 第2章 第4幕
 hideC16d(MONSTER_FRIENDS, FRIENDS_C16D);
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17A); // 第3章
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17B); // 第3章
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17C); // 第3章
-Object.assign(MONSTER_FRIENDS, FRIENDS_C17D); // 第3章
 hideC17a(MONSTER_FRIENDS, FRIENDS_C17A);
 hideC17b(MONSTER_FRIENDS, FRIENDS_C17B);
 hideC17c(MONSTER_FRIENDS, FRIENDS_C17C);

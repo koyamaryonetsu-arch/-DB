@@ -51,6 +51,6 @@ export const parcel17 = (map, s, has) => (!s.w && !s.nu && !s.qv && s.sp !== 'ki
 const NO = { c15a_grass: '004', c15b_sea: '006', c15b_rock: '007', c15b_nest: '008', c15c_jungle: '009', c15c_fall: '010', c15c_cove: '011', c15d_bone: '013', c15d_deep: '014', c16a_road: '020' };
 const KIND = { camp: '拠点', beach: '海岸', river: '川', cave: '貝', hill1: '丘', valley1: '谷', mt: '山' };
 export function number17(map, x, y, has, name) {
-  if (!pale17(map, x, y, has)) return name; const k = place17(map, x, y);
-  return KIND[k] ? `${KIND[k]}　${/^c16c_/.test(map.id) ? '031' : CALL17[k].no}` : `土地　${NO[map.id] || '099'}`;
+  if (!pale17(map, x, y, has)) return name; const k = place17(map, x, y), ice = map.id.startsWith('c16c_');
+  return KIND[k] ? `${KIND[k]}　${ice ? '031' : CALL17[k].no}` : `土地　${NO[map.id] || '099'}`;
 }

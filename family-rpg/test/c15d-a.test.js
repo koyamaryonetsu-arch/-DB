@@ -1,5 +1,6 @@
 // 第5部 第1章 第4幕「大あごの王」（第154回 物語の 係）※ ネタバレ注意（docs/plan-part5.md の 7）。幕は 閉じた まま、開いた 形の 台本で ためす
 import { test } from 'node:test';
+import { PART5_C16A_OPEN, C16A_GO_OBJ } from '../public/js/shared/maps/c16a-flags.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -35,7 +36,7 @@ test('下じき: 名前の 約束・旗と 道が 合う・目標の 文と 行�
   assert.equal(MAPS[C15C_MAP.village].triggers.some((t) => /^c15d/.test(t.id)), PART5_C15D_OPEN, '村の 話も');
   assert.equal(Object.keys(SHOPS).includes(C15D_SHOP), PART5_C15D_OPEN, '店も');
   for (const t of C15D_OBJ_ALL) { assert.ok(CH15D_OBJECTIVE_TARGETS[t]?.length, t); assert.ok(Object.values(CH15D_OBJECTIVE_TALK[t]).every((s) => s.length >= 9), t); }
-  assert.equal(objective15d(() => false), C15D_GO_OBJ); assert.equal(objective15d((f) => f !== C15D_MISSED), C15D_END_OBJ); assert.equal(objective15d(() => true), C15D_OBJ.miss, '見のがした 人');
+  assert.equal(objective15d(() => false), C15D_GO_OBJ); assert.equal(objective15d((f) => f !== C15D_MISSED), PART5_C16A_OPEN ? C16A_GO_OBJ : C15D_END_OBJ); assert.equal(objective15d(() => true), C15D_OBJ.miss, '見のがした 人');
   assert.deepEqual(Object.keys(TALK15D).sort(), Object.keys(C15C_FOLK).sort());
 });
 

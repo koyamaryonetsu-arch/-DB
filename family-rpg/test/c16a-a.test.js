@@ -1,9 +1,12 @@
 // 第5部 第2章 第1幕「熱いおとなり、寒いおとなり」（第156回 物語の 係）※ ネタバレ注意（docs/plan-part5-ch2.md）。幕は 閉じた まま、開いた 形は べつの node で ためす
 import { test } from 'node:test';
+import { shutForm } from './shut-form.js';
+import { PART5_C16D_OPEN, C16D, C16D_MAP } from '../public/js/shared/maps/c16d-flags.js';
+import { VALLEY_POS16D } from '../public/js/shared/maps/c16d-rows.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
+import { MAPS, isBlocked, condOk } from '../public/js/shared/maps/index.js';
 import { TILE_INFO } from '../public/js/shared/tiles.js';
 import { PART5_C16A_OPEN, C16A, C16A_MAP, C16A_MAP_IDS } from '../public/js/shared/maps/c16a-flags.js';
 import { C16A_CHEST_IDS, C16A_SHOP } from '../public/js/shared/maps/c16a-names.js';
@@ -18,7 +21,7 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 const FILES = ['maps/c16a-flags', 'maps/c16a-names', 'maps/c16a-rows', 'maps/c16a', 'data/story-c16a', 'world/qv-scenes-c16a'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-test('下じき: 幕は 閉じて いる・どこからも 入れない・目標の 文と 行き先と ひとこと', () => {
+shutForm(import.meta.url, PART5_C16A_OPEN, '下じき: 幕は 閉じて いる・どこからも 入れない・目標の 文と 行き先と ひとこと', () => {
   assert.equal(PART5_C16A_OPEN, false);
   const x = { flag: (f) => f !== C16A.act1, c: {} }, shut = c16aScripts(false);
   for (const k of Object.keys(shut)) { assert.deepEqual(shut[k](x), [], k); assert.ok(SCRIPTS[k], k); }
@@ -52,10 +55,21 @@ test('地図: どこへも 行ける・場面の トリガーは すりぬけら
       for (const p of to) assert.ok(s.has(p.y * m.w + p.x), `${id} ${p.x},${p.y}`);
       for (const c of m.chests) assert.ok(D4.some(([a, b]) => s.has((c.y + b) * m.w + c.x + a)), c.id);
       for (const t of m.triggers) assert.ok(Array.from({ length: t.w * t.h }, (_, i) => (t.y + Math.floor(i / t.w)) * m.w + t.x + (i % t.w)).some((k) => s.has(k)), t.id);
-      for (const t of m.triggers) for (let x = 0; x < m.w; x++) if (s.has(t.y * m.w + x) && !(t.id === 'c16a_hole_event' && (x < 22 || x > 49))) assert.ok(x >= t.x && x < t.x + t.w, `${t.id} の すき間 ${x}`);
+      // この 幕の 場面の 線だけ（先の 幕の 所は、よけて 通って よい 物。必要な 場面かは 先の 幕の テストが 見る）
+      // 2つの 山の 名前の つづき（c16d_name_event）は、谷の まん中を 広く かこむ 所。道を ふさぐ 線では ない: 場面の とちゅうで 切れた 人は、この 中に 立って いる。
+      //   谷を よけて 歩いても、山の 心ぞうの 同じ 場面で つづきに なる（名前が つくまで 先の とびらへは 行けない）
+      for (const t of m.triggers.filter((q) => q.script.startsWith('c16a_'))) for (let x = 0; x < m.w; x++) if (s.has(t.y * m.w + x) && !(t.id === 'c16a_hole_event' && (x < 22 || x > 49))) assert.ok(x >= t.x && x < t.x + t.w, `${t.id} の すき間 ${x}`);
     }
     for (const t of m.tiles) assert.ok(TILE_INFO[t], `${id}: タイル ${t}`);
   }
+});
+
+test('2つの 山の 名前の とちゅうで 切れた 人: 谷に いても つづきが 始まる・谷を よけても 先へ ぬけられない', { skip: !PART5_C16D_OPEN }, () => {
+  const v = MAPS[C16A_MAP.valley], h = MAPS[C16D_MAP.heart], S = VALLEY_POS16D.stand, t = v.triggers.find((q) => q.script === 'c16d_name_event');
+  for (const [a, b] of [[0, 0], ...D4]) assert.ok(S.x + a > t.x && S.x + a < t.x + t.w - 1 && S.y + b > t.y && S.y + b < t.y + t.h - 1, '立つ 所は 場面の まん中');
+  assert.ok(condOk(t.show, (f) => f === C16D.boss) && !condOk(t.show, () => true) && !condOk(t.show, () => false));
+  assert.ok(h.triggers.some((q) => q.script === 'c16d_name_event' && condOk(q.show, (f) => f === C16D.boss)), '山の 心ぞうでも つづきから');
+  const up = h.warps.filter((w) => w.to.map === C16D_MAP.door); assert.ok(up.length); for (const w of up) assert.ok(!condOk(w.show, (f) => f !== C16D.name), 'とびらへは 名前の あと');
 });
 
 test('湯かげん: どんな 開け方を しても ちょうど よく できる（しっぱいが ない）', () => {

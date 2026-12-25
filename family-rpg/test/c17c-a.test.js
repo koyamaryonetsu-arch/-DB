@@ -1,5 +1,6 @@
 // 第5部 第3章 第3幕「名前が消える朝」（第159回 物語の 係）: 下じき・字・地図・番号・通し（通しは test/c17c-play.mjs を 幕を 開けた 形で べつの node で）
 import { test } from 'node:test';
+import { shutForm } from './shut-form.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -20,7 +21,7 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 const FILES = ['maps/c17c-flags', 'maps/c17c-names', 'maps/c17c-tiles', 'maps/c17c-rows', 'maps/c17c', 'data/c17c-objective', 'data/story-c17c', 'world/qv-scenes-c17c'].map((f) => `public/js/shared/${f}.js`), BACK = C17C_MAP.back;
 const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l)).map((l) => l.replace(/ \/\/ .*$/, '')).join('\n');
 
-test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 番号も 曲も 人も ない', () => {
+shutForm(import.meta.url, PART5_C17C_OPEN, '下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 番号も 曲も 人も ない', () => {
   assert.equal(PART5_C17C_OPEN, false); assert.equal(C17C_NEED, 'c17_act2'); assert.equal(C17C_LINE.at(-1), 'c17_act3'); assert.equal(new Set(C17C_LINE).size, C17C_LINE.length);
   const shut = c17cScripts(false); for (const k of Object.keys(shut)) { for (const flag of [() => true, (f) => f === C17C_NEED]) assert.deepEqual(shut[k]({ flag, c: {} }), [], k); assert.ok(SCRIPTS[k], k); }
   const all = (k) => k !== C17C_HOME; for (const m of Object.values(MAPS)) { if (m.id === BACK) continue; assert.ok(!m.warps.some((w) => w.to?.map === BACK)); assert.ok(!m.triggers.some((t) => t.id.startsWith('c17c_')), m.id); assert.ok(!m.npcs.some((n) => n.id.startsWith('c17c_')), m.id); assert.ok(!pale17(m, 5, 5, all)); assert.equal(number17(m, 5, 5, all, '村'), '村'); assert.equal(parcel17(m, { sp: 'c15a_dome', x: 5, y: 5 }, all), 'c15a_dome'); }

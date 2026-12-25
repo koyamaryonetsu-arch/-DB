@@ -1,5 +1,8 @@
 // 第5部 第2章 第4幕「燃える氷」（第158回 物語の 係）: 下じき・字・地図・暗い 沢・太鼓・名前の 1組・通し（通しは test/c16d-play.mjs を 幕を 開けた 形で べつの node で）
 import { test } from 'node:test';
+import { shutForm } from './shut-form.js';
+import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
+import { C17A_OBJ } from '../public/js/shared/data/c17a-objective.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -23,7 +26,7 @@ import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 const FILES = ['maps/c16d-flags', 'maps/c16d-names', 'maps/c16d-rows', 'maps/c16d', 'data/c16d-objective', 'data/story-c16d', 'world/qv-scenes-c16d'].map((f) => `public/js/shared/${f}.js`);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ない・はじまりは 2つの 山の 両方の あと', () => {
+shutForm(import.meta.url, PART5_C16D_OPEN, '下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 目標も ない・はじまりは 2つの 山の 両方の あと', () => {
   assert.equal(PART5_C16D_OPEN, false); assert.deepEqual(C16D_NEED, ['c16_act2', 'c16_act3']); assert.equal(C16D_LINE.at(-1), 'c16_act4');
   const shut = c16dScripts(false); for (const k of Object.keys(shut)) { assert.deepEqual(shut[k]({ flag: () => true, c: {} }), [], k); assert.deepEqual(shut[k]({ flag: (f) => C16D_NEED.includes(f), c: {} }), [], k); assert.ok(SCRIPTS[k], k); }
   const mine = new Set(C16D_MAP_IDS); for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(!m.warps.some((w) => mine.has(w.to?.map)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => t.id.startsWith('c16d_')), m.id); }
@@ -31,7 +34,7 @@ test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 
   assert.equal(buddyStage({ c15d_start: true }), 4); assert.equal(buddyStage({ c15d_start: true, [C16D.side]: true }), 5);
 });
 test('目標: どの 印でも 行き先と ひとことが ある', () => {
-  const seen = []; for (let i = 0; i <= C16D_LINE.length; i++) seen.push(objective16d((f) => C16D_LINE.slice(0, i).includes(f))); assert.equal(seen[0], C16D_OBJ.go); assert.equal(seen.at(-1), C16D_OBJ.act4);
+  const seen = []; for (let i = 0; i <= C16D_LINE.length; i++) seen.push(objective16d((f) => C16D_LINE.slice(0, i).includes(f))); assert.equal(seen[0], C16D_OBJ.go); assert.equal(seen.at(-1), PART5_C17A_OPEN ? C17A_OBJ.go : C16D_OBJ.act4);
   for (const [k, t] of Object.entries(C16D_OBJ)) { if (k === 'act4') continue; assert.ok(CH16D_OBJECTIVE_TARGETS[t]?.length, t); assert.ok(Object.values(CH16D_OBJECTIVE_TALK[t]).every((s) => s.length >= 6), t); }
 });
 test('字の きまり・せりふの 長さ・書かない こと', () => {
