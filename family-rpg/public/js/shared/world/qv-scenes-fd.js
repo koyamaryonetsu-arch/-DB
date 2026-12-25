@@ -35,10 +35,11 @@ function openRoom(g, k) {
   st.run = spots.slice(0, n + 1).map((p, i) => { const q = at('catch', p); return newRunner(`m${i}`, 'mame', q.x, q.y); });
   k.sfx('confirm');
 }
-const free = (k) => (x, y) => k.free(x, y);
+// 部屋の 中だけ（とびらから 外へは にげない）
+const free = (k, R) => (x, y) => x > R.x && y > R.y && x < R.x + R.w - 1 && y < R.y + R.h - 1 && k.free(x, y);
 function chase(g, dt, k, r, need) {
   const w = here(g).filter((s) => !s.busy && !s.battleId);
-  const who = stepRunner(r, dt, w, { need, alone: here(g).length < 2, free: free(k), rng: () => k.rng.next() });
+  const who = stepRunner(r, dt, w, { need, alone: here(g).length < 2, free: free(k, FD_ROOM[g.st.room]), rng: () => k.rng.next() });
   if (r.ev === 'panic') { k.sfx('warn'); k.pop(r.x, r.y - 1.4, 'あわわ！', 1500); }
   if (r.ev === 'leap') { k.sfx('jump'); k.pop(r.x, r.y - 1.4, 'ぴょーん', 600); }
   return who;

@@ -3,6 +3,7 @@ import { fixedWorld, addPlayer, boost } from './c9a-play.js';
 import { joinParty } from './qb-helpers.js';
 import { fullHeal } from '../public/js/shared/stats.js';
 import { startFdRun, fdInside, FD_GAMES } from '../public/js/shared/world/family-dungeon.js';
+import { wearKit } from '../tools/gear-kits.mjs';
 import { isBlocked } from '../public/js/shared/maps/index.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
 import { isFdMap } from '../public/js/shared/data/family-dungeon.js';
@@ -10,7 +11,7 @@ import { isFdMap } from '../public/js/shared/data/family-dungeon.js';
 export const NAMES = ['ソラ', 'ママ', 'パパ', 'ハナ', 'リク'], JOBS = ['warrior', 'priest', 'mage', 'monk', 'performer'];
 export async function crew(seed, n, lv = 34) {
   const world = fixedWorld(seed), bots = [];
-  for (let i = 0; i < n; i++) { const { bot, c } = await addPlayer(world, NAMES[i], 'c8_solitus', [], JOBS[i]); boost(c, lv); fullHeal(c); bot.s.repelUntil = 1e15; bots.push(bot); }
+  for (let i = 0; i < n; i++) { const { bot, c } = await addPlayer(world, NAMES[i], 'c8_solitus', [], JOBS[i]); boost(c, lv); if (lv > 60) wearKit(c, 'star', Math.min(lv, 150)); fullHeal(c); bot.s.repelUntil = 1e15; bots.push(bot); }
   for (const b of bots.slice(1)) await joinParty(world, bots[0], b);
   return { world, bots };
 }
