@@ -120,29 +120,30 @@ const landScene = (cont) => [
 ];
 
 // ───── 6 船が 帰る・題 ─────
-const HL = HILL17D, SH = { x: HL.at.x + 0.5, y: HL.at.y + 0.9 }, HV = [SH.x, SH.y + 0.4];
+const HL = HILL17D, SH = { x: HL.at.x + 0.5, y: HL.at.y + 0.5 }, HV = [SH.x, SH.y + 0.5];
 const hill = (more) => [['fade', 'out'], DAY, ['guestHide', false], ['teleport', HL.map, HL.stand.x + 0.5, HL.stand.y + 0.5, 'up'], ['hideNpc', 'c17d_ship'], ['look', ...HV], ...more];
+const HB = bd(HL.stand.x - 1.7, HL.stand.y + 1, 'up'); // 相棒は 船に かさならない 所で
 const ship = (on, o = {}) => act('sh', on ? 'c17dx_ship_on' : 'c17dx_ship', SH.x, SH.y, 'down', { shadow: false, ...o });
 const FX = F.door.x + 0.5, FY = F.door.y + 7, ROW = [[-3, -1.4], [-1.4, -2.2], [1.6, -2], [3.2, -1.2]];
 const titleScene = () => [
-  ...hill([fx('end17_dawn'), ship(false, { lift: 8 })]), ['bgm', C17D_TRACKS.end], ['fade', 'in'], w(400), mv('sh', SH.x, SH.y, 1.5, { lift: 0, keepDir: true }), sfx('c15_stomp'), ['shake'], ...N('すとん。'), hush(1700),
-  ['fade', 'out'], ['teleport', C17A_MAP.iron, F.door.x + 0.5, FY + 1.6, 'up'], ...gone('sh'), fx('end17_dawn'), ...ROW.map(([a, b], i) => act(`rb${i}`, roboArt17(i), FX + a, FY + b)), ['look', FX, FY], ['fade', 'in'], hush(1300), ...S('ロボット', '…朝ですか。'), hush(500), shout('朝だよー！'), sfx('item'), ...N('「朝だよーー！！」'), hush(400), ...S('ロボットたち', 'おはようございます。'),
+  ...hill([fx('end17_dawn'), ship(false, { lift: 8 }), HB]), ['bgm', C17D_TRACKS.end], ['fade', 'in'], w(400), mv('sh', SH.x, SH.y, 1.5, { lift: 0, keepDir: true }), sfx('c15_stomp'), ['shake'], ...N('すとん。'), hush(1700),
+  ['fade', 'out'], ['teleport', C17A_MAP.iron, F.door.x + 0.5, FY + 1.6, 'up'], ...gone('sh'), fx('end17_dawn'), bd(FX - 2.3, FY + 2.4, 'up'), ...ROW.map(([a, b], i) => act(`rb${i}`, roboArt17(i, '_up'), FX + a, FY + b)), ['look', FX, FY], ['fade', 'in'], hush(1300), ...S('ロボット', '…朝ですか。'), hush(500), shout('朝だよー！'), sfx('item'), ...N('「朝だよーー！！」'), hush(400), ...S('ロボットたち', 'おはようございます。'),
   act('ring17', 'c17x_wave', FX, FY - 3, 'down', { shadow: false, live: 'light' }), sfx('sparkle'), ...N('ちりん、ちりん。'), sfx('sparkle'), hush(2200),
-  ['fade', 'out'], ...gone('ring17', 'rb0', 'rb1', 'rb2', 'rb3'), ...hill([ship(false), fx('end17_title')]),
+  ['fade', 'out'], ...gone('ring17', 'rb0', 'rb1', 'rb2', 'rb3'), ...hill([ship(false), fx('end17_title'), HB]),
   call((run) => { const e = landEntry('land'), names = [...new Set((run.ideas || []).flatMap((q) => q.by))]; return [['title17', { part: '第5部', from: '名もない大地', to: landName('land'), by: e?.by || '', names: names.length > 1 ? names : [] }]]; }),
   ['fade', 'in'], hush(900), ship(true), sfx('sparkle'), hush(3600), ...mark(C17D.clear),
 ];
 
 // ───── 7 野営地の 朝 ─────
-const M = MORN17D, T0 = { x: B.tent.x + 1, y: B.tent.y + 1.6 }, OC = B.people.orca, CC = B.people.chizu, P0 = { x: M.pot.x + 0.5, y: M.pot.y + 0.5 };
+const M = MORN17D, T0 = { x: B.tent2.x + 1, y: B.tent2.y + 1.6 }, OC = B.people.orca, CC = B.people.chizu, P0 = { x: M.pot.x + 0.5, y: M.pot.y + 0.5 };
 const b6 = (x, y, dir = 'down', o = {}) => act('bd', 'c15_buddy_6_quilt', x, y, dir, o); // 一晩で、大人の 顔つきに。角の 先に 小さな 毛布
-const RUN = [['r0', 'c17cx_neckkid', 8, -1], ['r1', 'mon:c15a_twin', 9, 2], ['r2', 'mon:c15a_twin2', 10, 3.4], ['r3', CREW.captain.art, 7.4, 4.6]];
+const RUN = [['r0', 'c17cx_neckkid', [9, 0.2], [4.3, 1]], ['r1', 'mon:c15a_twin', [9, 2.4], [1.4, 2.1]], ['r2', 'mon:c15a_twin2', [10, 3.4], [2.9, 2.7]], ['r3', CREW.captain.art, [8, 4.6], [4.4, 3.2]]]; // だれ・絵・来る 所・止まる 所
 const morningScene = () => [
-  ['bgm', null], ['fade', 'out'], DAY, ['guestHide', false], ['teleport', M.map, M.stand.x + 0.5, M.stand.y + 0.5, 'up'], ['hideNpc', 'c17d_keeper'], ['look', T0.x + 1, T0.y], ['fade', 'in'], w(500), ['bgm', 'c15_camp'],
-  ...N('朝。'), sfx('c15b_rustle'), ['shake'], b6(T0.x, T0.y, 'right', { lift: 0.5 }), ...N('テントの屋根が、持ち上がった。'), ...S(NO, '……またか。'), mv('bd', T0.x + 2.4, T0.y + 1, 2, { lift: 0 }), ['face', 'bd', 'down'], ...S(SP, 'おはよう、{buddy}！'), sfx('c15_kyu'), ...N('「きゅ！」'), ...S(NO, '声は、そのままか。'),
+  ['bgm', null], ['fade', 'out'], DAY, ['guestHide', false], ['teleport', M.map, M.stand.x + 0.5, M.stand.y + 0.5, 'up'], ['hideNpc', 'c17d_keeper'], ['look', T0.x - 1, T0.y], ['fade', 'in'], w(500), ['bgm', 'c15_camp'],
+  ...N('朝。'), sfx('c15b_rustle'), ['shake'], b6(T0.x, T0.y, 'down', { lift: 0.5 }), ...N('テントの屋根が、持ち上がった。'), ...S(NO, '……またか。'), mv('bd', T0.x - 2, T0.y + 1.2, 2, { lift: 0 }), ['face', 'bd', 'down'], ...S(SP, 'おはよう、{buddy}！'), sfx('c15_kyu'), ...N('「きゅ！」'), ...S(NO, '声は、そのままか。'),
   ['look', OC.x + 1, OC.y - 0.6], sfx('c15b_rustle'), ...S(OR, 'どの海図にも、ねえ\n…と、言ったがな。', '今日から、のってるぞ。'), ['look', CC.x, CC.y + 1], ...S(CZ, 'わたしのも、できました！\nこの大地の、地図…完成です！'), mv('bd', CC.x + 0.4, CC.y + 2, 4), sfx('c15c_tap'), ...N('ぺたっ。', '{buddy}が、地図をふんだ。\n真ん中に、大きな足跡が一つ。'), hush(700), ...S(CZ, '……。'), hush(1100), ...S(CZ, '……今、完成しました。'),
-  ['look', P0.x, P0.y + 0.6], act('kp', 'c17x_keeper', P0.x, P0.y, 'up'), sfx('wind'), hush(2200), ...N('なべの前に、四角い後ろすがた。\nおたまを、持っている。'), hush(900), sfx('wind'), hush(1400), ['face', 'kp', 'down'], hush(700), ...S(KP, 'ごはんだよー。'), sfx('wind'), hush(1800),
-  shout('はーい！　今、行くー！'), sfx('item'), ...N('「はーい！　今、行くーー！」'), ...RUN.map(([id, art, x, y]) => act(id, art, P0.x + x, P0.y + y, 'left')), ...RUN.map(([id, , x, y]) => ['move', id, [[P0.x + x - 5.4, P0.y + y * 0.7]], { speed: 5, nowait: true }]), mv('bd', P0.x + 2.4, P0.y + 1, 4), sfx('c15_stomp'), hush(1300),
+  ['look', P0.x, P0.y + 0.6], act('kp', 'c17x_keeper_cook', P0.x, P0.y, 'up'), sfx('wind'), hush(2200), ...N('なべの前に、四角い後ろすがた。\nおたまを、持っている。'), hush(900), sfx('wind'), hush(1400), ['face', 'kp', 'down'], hush(700), ...S(KP, 'ごはんだよー。'), sfx('wind'), hush(1800),
+  shout('はーい！　今、行くー！'), sfx('item'), ...N('「はーい！　今、行くーー！」'), ...RUN.map(([id, art, [x, y]]) => act(id, art, P0.x + x, P0.y + y, 'left')), ...RUN.map(([id, , , [x, y]]) => ['move', id, [[P0.x + x, P0.y + y]], { speed: 5, nowait: true }]), mv('bd', P0.x + 2.5, P0.y - 0.7, 4), sfx('c15_stomp'), hush(1300),
   pal((n) => S(KP, `${n}。スピカ。チズ。{buddy}。`)), hush(900), ...S(KP, '……10番。'), ...S(NO, 'おい。'), hush(700), ['look', P0.x, P0.y - 5], hush(1700), ['fade', 'out'],
   ...gain(C17D.morning, [['star_shard', 24], ['silver_shard', 24], ['land_shard', 26]]), obj(), ...gone('bd', 'kp', ...RUN.map((q) => q[0])),
   ...hill([ship(true)]), ['fade', 'in'], hush(3000), ['fade', 'out'], ['remove', 'sh'], ['look'], NOW, ['teleport', M.map, M.stand.x + 0.5, M.stand.y + 0.5, 'down'], ['bgm', 'resume'], ['fade', 'in'], // 丘の 明かり → 野営地。印の 後なので、ここで 切れても そのまま 遊べる

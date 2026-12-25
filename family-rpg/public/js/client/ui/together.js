@@ -56,6 +56,7 @@ export function onTogether(g, m) {
   if (!m.text) return;
   const [x, y] = at[nth++ % at.length], v = el('div', { class: 'voice17' }, el('b', { text: m.text }), el('i', { text: m.by }));
   v.style.left = `${x}%`; v.style.top = `${y}%`;
-  document.getElementById('fx').append(v); g.audio.sfx('item');
+  document.getElementById('fx').append(v); const half = v.offsetWidth / 2 + 6; v.style.left = `clamp(${half}px, ${x}%, calc(100% - ${half}px))`; // 長い 声も はしで 切れない
+  g.audio.sfx('item');
   setTimeout(() => v.remove(), 2600);
 }

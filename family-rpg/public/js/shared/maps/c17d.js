@@ -48,7 +48,7 @@ export function attachC17d(maps, open = PART5_C17D_OPEN) {
   // 野営地の 朝（題の 前後で 切れた 人も、ここへ 帰ると つづき）
   const beach = maps[MORN17D.map]; trig(beach, 'c17d_home_event', MORN17D.zone, after(C17D.land, C17D.morning));
   // ───── 物語の あと ─────
-  const kp = npc('c17d_keeper', '四角いひと', [MORN17D.pot.x, MORN17D.pot.y], 'c17x_keeper', 'c17d_keeper', { show: after(C17D.morning) }); Object.defineProperty(kp, 'name', { get: () => landName('keeper'), enumerable: true }); add1(MORN17D.map, kp);
+  const kp = npc('c17d_keeper', '四角いひと', [MORN17D.pot.x, MORN17D.pot.y], 'c17x_keeper_cook', 'c17d_keeper', { show: after(C17D.morning) }); Object.defineProperty(kp, 'name', { get: () => landName('keeper'), enumerable: true }); add1(MORN17D.map, kp);
   act(beach, B15.nest.x, B15.nest.y, 'c17d_x_nest', after(C17D.morning));
   add1(HILL17D.map, npc('c17d_ship', HOME17, [HILL17D.at.x, HILL17D.at.y], 'c17dx_ship_on', 'c17d_ship', { big: true, show: after(C17D.clear) }));
   const S = SHORE17.stand, on = after(C17D.home); // 船団は、そのまま 海岸に（前の 所の となり）
