@@ -216,7 +216,7 @@ const P0 = [B.x - 1.6, B.y + 1.2];
 const floatScene = () => [
   ['bgm', null], ['fade', 'out'], DAY, ['guestHide', false], ['teleport', SHORE17.map, B.x + 0.6, B.y + 2, 'left'], ['hideNpc', 'c17c_ship'], ...gone('cp', 'uk', 'om', 're', 'tk', 'tm'), kp('', B.x + 2.6, B.y + 2.4, 'left'), bd(...P0, 'right'), fx('song17', ...P0), ['bgm', C17C_TRACKS.land], ['look', P0[0] + 0.8, P0[1] - 0.6], w(400), ['fade', 'in'], hush(1700),
   sfx('c15_kyu'), bd(...P0, 'right', 'sit'), ...N('{buddy}が、大きなあくびをした。'), hush(700), bd(...P0, 'right', 'fuse'), fx('beam17', ...P0), hush(2400),
-  named((n) => N(`{buddy}は、${n}を見た。\n…とろん、と目を細くした。`)), hush(900), mv('bd', ...P0, 0.35, { lift: 0.5, keepDir: true }), ...N('足が、砂からはなれた。'), ['look', P0[0] + 0.8, P0[1] - 1.8], mv('bd', ...P0, 0.42, { lift: 2, keepDir: true }), hush(600),
+  named((n) => N(`{buddy}は、${n}を見た。\n…とろん、と目を細くした。`)), hush(900), bd(...P0, 'right', 'sleep'), hush(600), mv('bd', ...P0, 0.35, { lift: 0.5, keepDir: true }), ...N('足が、砂からはなれた。'), ['look', P0[0] + 0.8, P0[1] - 1.8], mv('bd', ...P0, 0.42, { lift: 2, keepDir: true }), hush(600),
   ['choice', '　', ['{buddy}！'], [[]]], sfx('item'), ...N('「{buddy}！」'), hush(900), sfx('c15c_tap'), fx('tail17', ...P0), ...N('ぱたん。'), hush(1500), ...gone('tail17'),
   ['choice', 'もう一度', ['{buddy}！'], [[]]], sfx('item'), ...N('「{buddy}！」'), hush(900), sfx('c15c_tap'), fx('tail17', ...P0), ...N('ぱたん。'), hush(2600),
   ...S(NO, '…おい。\n寝てるぞ、あいつ。'), ...S(SP, 'お返事は、したね。'), ...S(CZ, 'ねぼうの子、でしたもんね…。'), sfx('c15b_rustle'), kp('_fly', B.x + 2.6, B.y + 2.4, 'left'), ...N(`${KP}が、かさを、\nぽん、と開いた。`), ...S(KP, '一緒に、行きます。\n卵番ですから。', '毛布を、かけてきます。'),
