@@ -64,17 +64,18 @@ const WORDS = {
     }
   },
   use(g, s, p, k) {
-    const st = g.st, n = SIGS.map((q) => q.n).filter((q) => open(g, q)).sort((a, b) => dist(s, at5(g, a)) - dist(s, at5(g, b)))[0];
+    const st = g.st, hit = cardOf(g, s, p);
+    // 絵の 札（札の そばに 立てば、先生から 少し はなれて いても えらべる。前は 遠い 札を おしても 何も 起きなかった）
+    if (hit) {
+      const { n, c } = hit;
+      if (c.k === n) { k.sfx('sparkle'); k.pop(c.x, c.y - 1, 'これ！', 700); good(g, k, s, n, true); } else { st.s[n].off.add(c.k); laugh(g, k, n, '絵が、ちがったみたいだ。\nもう一度、頭の上を見てみよう'); }
+      return true;
+    }
+    const n = SIGS.map((q) => q.n).filter((q) => open(g, q)).sort((a, b) => dist(s, at5(g, a)) - dist(s, at5(g, b)))[0];
     if (!n) return false;
     const q = st.s[n], T = at5(g, n);
     if (n === 2 && !q.ready) return fruitUse(g, k, s, p, q, T);
     if (!q.ready || dist(s, T) > NEAR + 1.2) return false;
-    // 絵の 札
-    const c = pick(q.cards.filter((o) => !q.off.has(o.k)), s, p, 0.95);
-    if (c) {
-      if (c.k === n) { k.sfx('sparkle'); k.pop(c.x, c.y - 1, 'これ！', 700); good(g, k, s, n, true); } else { q.off.add(c.k); laugh(g, k, n, '絵が、ちがったみたいだ。\nもう一度、頭の上を見てみよう'); }
-      return true;
-    }
     if (dist(s, T) > NEAR || st.hush.has(s.id)) return dist(s, T) <= NEAR;
     const l = st.tap.get(s.id) || { n, t: [] }; if (l.n !== n) { l.n = n; l.t = []; }
     l.t.push(g.t); st.tap.set(s.id, l);
@@ -104,19 +105,25 @@ const WORDS = {
     if (!s) return {};
     const st = g.st, done = SIGS.filter((q) => flagOf(g, sigFlag(q.n))).length; let n = SIGS.map((q) => q.n).filter((q) => open(g, q)).sort((a, b) => dist(s, at5(g, a)) - dist(s, at5(g, b)))[0];
     if (n && n !== 3 && open(g, 3) && st.s[3].by?.has(s.id) && dist(s, at5(g, n)) > HEAR) n = 3; // ドコを 追いかけて いる 人の 札は ドコの まま（はしごで 消えても）
+    const by = cardOf(g, s); if (by) n = by.n; // 札の そばに いる 人には、その 先生の 合図を
     if (!n) return { t: '太鼓の言葉', n: `${done}/5` };
     const q = st.s[n], T = at5(g, n), d = dist(s, T), beat = sigOf(n).beat, l = st.tap.get(s.id);
     if (st.hold.has(s.id)) return { t: '木の実を、拾った', n: `${q.got}/4`, s: `${arrowTo(s, via(s, T))}　返してあげよう` };
     if (!q.ready) { if (d < HEAR + 2) return { t: EV_T[n], s: EV_S[n](g, s) }; }
-    else if (d < NEAR + 1.2) return { t: beatWords(beat), n: `${q.ok}/${NEED_OK}`, s: `${beatDots(beat, l?.t.length || 0)}\n${l ? '…' : 'まねして、たたこう'}`, dm: d < NEAR && !st.hush.has(s.id) ? 1 : 0 };
+    else if (d < NEAR + 1.2 || by) return { t: beatWords(beat), n: `${q.ok}/${NEED_OK}`, s: `${beatDots(beat, l?.t.length || 0)}\n${l ? '…' : by && d >= NEAR ? '同じ絵なら、選ぼう' : 'まねして、たたこう'}`, dm: d < NEAR && !st.hush.has(s.id) ? 1 : 0 };
     return { t: '太鼓の言葉', n: `${done}/5`, s: (s.y < UP) === (T.y < UP) ? `${arrowTo(s, T)}　太鼓の鳴る方へ行こう` : `${arrowTo(s, via(s, T))}　はしごを、${s.y < UP ? '下りよう' : '登ろう'}` };
   },
   tag(g, s) {
-    for (const { n } of SIGS) { const q = g.st.s[n]; if (!open(g, n) || !q.ready || dist(s, at5(g, n)) > NEAR + 1.2) continue; const c = q.cards.filter((o) => !q.off.has(o.k)).map((o) => ({ o, d: dist(o, s) })).sort((a, b) => a.d - b.d)[0]; return c && c.d < 1 ? [c.o.x, c.o.y - 1.2, 'この絵を選ぶ'] : null; }
-    return null;
+    const hit = cardOf(g, s);
+    return hit ? [hit.c.x, hit.c.y - 1.2, 'この絵を選ぶ'] : null;
   },
 };
 const open = (g, n) => !flagOf(g, sigFlag(n)) && (n === 1 || flagOf(g, sigFlag(1))) && (n < 5 || [2, 3, 4].every((x) => flagOf(g, sigFlag(x))));
+// 今 えらべる 絵の 札の うち、いちばん 近い 物（どの 先生の 札でも）
+function cardOf(g, s, p = s) {
+  const l = SIGS.filter(({ n }) => open(g, n) && g.st.s[n].ready).flatMap(({ n }) => g.st.s[n].cards.filter((c) => !g.st.s[n].off.has(c.k)).map((c) => ({ x: c.x, y: c.y, n, c })));
+  return pick(l, s, p, 0.95);
+}
 function shuffle(g, n) { const l = [n, ...others(n)], r = Math.floor(g.k.rng.next() * 3); return P.sig[n].stands.map((p, i) => ({ k: l[(i + r) % 3], ...at(p) })); }
 function laugh(g, k, n, text) { const q = g.st.s[n]; q.miss++; q.face = 'warau'; q.faceT = 1500; q.t = 1500; q.i = -1; const T = at5(g, n); k.sfx('c15_kyu'); k.pop(T.x, T.y - 2.5, 'あはは！', 1200); k.say(text, 2600); }
 function good(g, k, s, n, great) {

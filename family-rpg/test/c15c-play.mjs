@@ -7,6 +7,7 @@ import { C15C_MARK } from '../public/js/shared/maps/c15c-names.js';
 import { VIL_POS15C as V, COVE_POS15C as P } from '../public/js/shared/maps/c15c-rows.js';
 import { EATERS } from '../public/js/shared/world/qv-scenes-c15c.js';
 import { SHADE } from '../public/js/shared/world/qv-scenes-c15c2.js';
+import { MAPS, canStand } from '../public/js/shared/maps/index.js';
 import { SIGS, hitsOf, sigFlag } from '../public/js/shared/drum-talk.js';
 
 const press = (b) => b.send({ t: 'interact', kind: 'tile', x: b.s.x, y: b.s.y });
@@ -59,10 +60,28 @@ export async function words(seed, how) {
   }
   return { how, out, words: !!c.flags[C15C.words], hits: SIGS.map((q) => hitsOf(q.beat)).join() };
 }
+// 絵の札は、どの 先生の どの 場所に 出ても えらべる: 札の 上・まわりに 立って、案内（tg）が 出て、おすと 1回 すすむ
+export async function stands(seed) {
+  const { world, bots, c } = await crew(seed, 1, [C15C.start]), b = bots[0], bad = []; let count = 0;
+  for (const { n } of SIGS) {
+    for (const m of [1, 2, 3, 4, 5]) c.flags[sigFlag(m)] = n === 5 ? m < 5 : n > 1 && m === 1;
+    for (const p of V.sig[n].stands) for (const [dx, dy] of [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6]]) {
+      const x = p.x + 0.5 + dx, y = p.y + 0.5 + dy; if (!canStand(MAPS[C15C_MAP.village], x, y, () => true)) continue;
+      await place(b, C15C_MAP.village, p.x, p.y, 'up'); await step(world, bots, 2);
+      const g = scene(world, c, 'c15c_words'), q = g.st.s[n]; q.ready = true; q.ok = q.miss = 0; q.done = false; q.off.clear(); if (n === 3) q.hop = V.hide.length - 1;
+      q.cards = V.sig[n].stands.map((o, i) => ({ k: o === p ? n : [1, 2, 3, 4, 5].filter((k) => k !== n)[i], x: o.x + 0.5, y: o.y + 0.5 }));
+      b.s.x = x; b.s.y = y; count++;
+      const tag = g.d.tag(g, b.s)?.[2], hud = g.d.hud(g, g.k, b.s); press(b);
+      if (q.ok !== 1 || q.miss || tag !== 'この絵を選ぶ' || !hud.n?.endsWith('/2')) bad.push([n, x, y, q.ok, q.miss, tag, hud.n]);
+      q.ok = 0; q.done = false;
+    }
+  }
+  return { ok: !bad.length && count > 40, how: 'stands', count, bad };
+}
 if (process.argv[1]?.endsWith('c15c-play.mjs')) {
   const w = process.argv[2];
   if (!w || w === 'words') for (const h of ['beat', 'mash', 'card']) console.log(JSON.stringify(await words(15301, h)));
   if (!w || w === 'sneak') for (const [n, h] of [[1, 'rush'], [1, 'careful'], [2, 'rush'], [4, 'rush'], [4, 'careful']]) for (const s of [1, 2]) console.log(JSON.stringify(await sneak(15310 + s, n, h)));
-  if (w === 'check') { for (const h of ['beat', 'mash', 'card']) { const r = await words(15301, h); console.log(JSON.stringify({ ok: r.words, ...r })); } for (const [n, h] of [[1, 'rush'], [4, 'rush']]) console.log(JSON.stringify(await sneak(15311, n, h))); }
+  if (w === 'check') { console.log(JSON.stringify(await stands(15301))); for (const [h, seed] of [['beat', 15301], ['mash', 15301], ['card', 15301], ['card', 1], ['card', 2]]) { const r = await words(seed, h); console.log(JSON.stringify({ ok: r.words, ...r })); } for (const [n, h] of [[1, 'rush'], [4, 'rush']]) console.log(JSON.stringify(await sneak(15311, n, h))); }
   void EATERS; process.exit(0);
 }
