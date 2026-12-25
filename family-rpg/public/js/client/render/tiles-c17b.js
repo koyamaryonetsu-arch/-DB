@@ -1,5 +1,6 @@
 // 第5部 第3章 第2幕「ねむる卵の船」の じめん（1941〜1960。第159回）。render/tiles-c9a.js が まぜる
 //   ゆりかごの 間 c17b_cradle … 寝る 前の 部屋の 静けさ: FLOOR（つぎはぎの 布団のような、ふかふかの 床）・AISLE（通り道の 板。はしに 足もとの 灯りの 玉）・CLEAR（一番 奥の、丸い 部屋の 敷物）・SHELL（からの かけら。うすい 虹色）・WALL・RIB（船の あばら）
+//   船の 庭 c17b_garden … GRASS・FLOWER・WAY・SKY（うその 空の 板の かべ）
 //   ・variant = ばしょ（4×4マス）＋ 64 … 足もとの 灯りの 玉、mask = となりの 地面の 入りこみ（tiles-c17a.js と おなじ）
 //   ・立って いる 物の 絵は c17b-scene-parts.js。灯りの 光は c17b-air.js
 import { T } from '../../shared/tiles.js';
@@ -40,28 +41,43 @@ const rface = (X, Y, y) => {
 const rtop = (X, Y) => { const y = Y & 15, n = wide(X, Y, 8, 1843); if (mod(X, 16) === 8) return y > 2 && y < 13 ? '#8c8470' : '#5c584e'; const c = ['#5c584e', '#8c8470', '#b4aa90', '#d0c6a8', '#e4dabc', '#e0d6b8', '#d4caac', '#c8bea0', '#bcb296', '#b0a68c', '#a49a82', '#989078', '#8c8470', '#7c7464', '#686256', '#4c4a44'][y]; return n > 0.7 ? mix(c, '#8cb06c', 0.4) : c; };
 const wall = wallOf(wface, wtop, ['#a8b0a0', '#4c5c64', '#1a242e']), rib = wallOf(rface, rtop, ['#ece2c4', '#a0967e', '#2c3038']);
 
+// ═════ 船の 庭 ═════（GRASS 紫の 草・FLOWER 小さな 花・WAY 月の 色の 石の 道・SKY はって ある 夜空の 板）
+const PG = ['#4c3f80', '#5d4e96', '#7262ac', '#8b7cc2', '#ab9cda'];
+const grassP = (X, Y) => { const n = wide(X, Y, 8, 1851) * 0.55 + wide(X, Y, 16, 1853) * 0.45, h = H(X, Y >> 2, 1855), b = Y & 3; let c = n > 0.62 ? PG[2] : n < 0.36 ? '#54478a' : PG[1]; if (h > 0.93) c = b === 0 ? PG[4] : b < 3 ? PG[3] : PG[0]; else if (h > 0.8) c = b < 2 ? PG[2] : c; else if (h < 0.05) c = '#50438a'; else if (n > 0.7 && h > 0.6) c = '#6474b4'; return c; };
+const PET = [['#f4e8ff', '#c8b0f0'], ['#ffe8a8', '#e8b870'], ['#c8ecff', '#88b8e8'], ['#ffd0e8', '#e098c8']];
+const flowerP = (X, Y) => { const A = mod(X >> 3, 8), B = mod(Y >> 3, 8), h = H(A, B, 1861); if (h > 0.4) { const c = PET[Math.floor(H(A, B, 1862) * 4)], x = (X & 7) - 2 - Math.floor(H(A, B, 1863) * 3), y = (Y & 7) - 2 - Math.floor(H(A, B, 1864) * 2), a = Math.abs(x), b = Math.abs(y); if (!a && !b) return '#fff8d0'; if (a + b === 1) return c[0]; if (a === 1 && b === 1) return c[1]; if (!x && (y === 2 || y === 3)) return '#5c8c7c'; if (x === 1 && y === 2) return PG[0]; } return grassP(X, Y); };
+// 石の 道: まるい 平らな 石を しきつめる。目地に 紫の 草
+const wayP = (X, Y) => { let a = 99, b = 99, id = 0, dx = 0, dy = 0; const cx = X >> 4, cy = Math.floor(Y / 12.8); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const u = cx + i, w = cy + j, A = mod(u, 4), B = mod(w, 5), px = u * 16 + 8 + (H(A, B, 1871) - 0.5) * 7 + (B & 1) * 4, py = w * 12.8 + 6.4 + (H(A, B, 1872) - 0.5) * 5, ex = X + 0.5 - px, ey = (Y + 0.5 - py) * 1.25, d = Math.hypot(ex, ey); if (d < a) { b = a; a = d; id = A * 5 + B; dx = ex; dy = ey; } else if (d < b) b = d; } const e = b - a; if (e < 1.4) return H(X >> 1, Y >> 1, 1873) > 0.6 ? PG[2] : '#4a4474'; const n = wide(X, Y, 8, 1874), T = [['#a8a4c0', '#c4c0d4', '#dcd8e6', '#8884a4'], ['#a09cb4', '#bcb8c8', '#d4d0dc', '#807c98'], ['#acb0c8', '#c8ccdc', '#e0e4ee', '#8c90ac']][id % 3]; if (e < 3) return dx + dy < 0 ? T[2] : T[3]; return dx + dy < -5 || n > 0.66 ? T[1] : T[0]; };
+const GE = ['#ab9cda', 0.07, '#3c3468', 0.13], grassG = over(grassP, [wayP, flowerP], GE), flowerG = over(flowerP, [grassP, wayP], GE), wayG = over(wayP, [grassP, flowerP], ['#5d4e96', 0.06, '#5c587c', 0.13]);
+// うその 空: 夜空の 絵の 板。32ドットごとに つぎ目と、かどの 金の びょう
+const skyF = (X, Y, y) => { const u = X & 31, n = wide(X, Y, 16, 1881), a = mod(X >> 3, 8), h = H(a, 3, 1882); if (u === 0) return '#1c1848'; if (u === 1) return '#7468b0'; if ((u === 4 || u === 28) && y === 2) return '#ffe8a8'; if ((u === 4 || u === 28) && y === 3) return '#9c7848'; if (h > 0.45) { const x = (X & 7) - 3, q = y - 4 - Math.floor(H(a, 5, 1883) * 9); if (!x && !q) return '#ffffff'; if (h > 0.8 && Math.abs(x) + Math.abs(q) === 1) return '#c8c0f8'; } return n > 0.6 ? '#443a88' : n < 0.36 ? '#322a6c' : '#3a317a'; };
+const skyT = (X, Y) => { const n = wide(X, Y, 16, 1885), h = H(X, Y, 1886); return h > 0.994 ? '#c8c0f8' : n > 0.6 ? '#241e50' : n < 0.38 ? '#19153c' : '#1e1946'; }, sky = wallOf(skyF, skyT, ['#8c80c8', '#4c4290', '#141030']);
+
 // ───── 地図の 見本に 出る 小さな 絵 ─────
-const G = { o: (p, v) => floor(p, v & 15, 0, 0), a: (p, v) => aisle(p, v & 15, 0, 0), w: (p) => p.rect(0, 0, 16, 16, '#4e6068') }, dots = (g, ...l) => (p, v) => { G[g](p, v); for (const [x, y, a, b, c] of l) p.ellipse(x, y, a, b, c); };
+const G = { o: (p, v) => floor(p, v & 15, 0, 0), a: (p, v) => aisle(p, v & 15, 0, 0), w: (p) => p.rect(0, 0, 16, 16, '#4e6068'), g: (p, v) => grassG(p, v & 15, 0, 0), y: (p, v) => wayG(p, v & 15, 0, 0), k: (p) => p.rect(0, 0, 16, 16, '#3a317a') }, dots = (g, ...l) => (p, v) => { G[g](p, v); for (const [x, y, a, b, c] of l) p.ellipse(x, y, a, b, c); };
 const S16 = {
   CRADLE: dots('o', [8, 10, 6.6, 4.4, '#4c5450'], [8, 9, 6, 3.6, '#b4b29a'], [8, 8.4, 4.6, 2.4, '#fff4ec'], [8, 13, 2, 1, '#f4e4b8']), LAMP: dots('a', [8, 11, 2, 4, '#7c8c84'], [8, 6, 4.4, 4.4, '#ffc878'], [8, 6, 2.2, 2.2, '#fff4d0']), FILL: (p, v) => G.a(p, v),
   DOOR: dots('w', [8, 8, 7, 7.4, '#8c98a0'], [8, 8, 5.6, 6, '#ccd4cc']), DOOR_ON: dots('w', [8, 8, 7, 7.4, '#8c98a0'], [8, 8, 5.6, 6, '#6c5cb0'], [8, 10, 5, 3, '#b48cd0']),
+  BED: dots('g', [8, 11, 7, 3.4, '#5c4a64'], [8, 9, 6.4, 3, '#6c9c84'], [4, 8, 2, 2, '#fff0b0'], [8, 7, 2, 2, '#ffd0e8'], [12, 8, 2, 2, '#c8ecff']), TREE: dots('g', [8, 13, 2, 3, '#7c6878'], [8, 6.6, 7, 6, '#7058a4'], [6, 5, 3.6, 3, '#a890d4']), MOON: dots('k', [8, 8, 6.6, 6.6, '#e0c498'], [7.4, 7.4, 5.6, 5.6, '#fff4d4']), BUMP: dots('k', [8, 8, 6, 5, '#1c1848'], [8.6, 8.6, 4, 3, '#5c50a0']), SLAB: dots('y', [8, 9, 7, 6, '#7c7890'], [8, 8, 6, 5, '#c4c0d4']),
 };
-const G16 = { FLOOR: floor, AISLE: aisle, CLEAR: clearG, SHELL: shell, WALL: wall, RIB: rib };
+const G16 = { GRASS: grassG, FLOWER: flowerG, WAY: wayG, SKY: sky, FLOOR: floor, AISLE: aisle, CLEAR: clearG, SHELL: shell, WALL: wall, RIB: rib };
 export const C17B_PAINTERS = Object.fromEntries([...Object.entries(S16), ...Object.entries(G16)].filter(([k]) => t(k)).map(([k, f]) => [t(k), f]));
 
 // ───── となりを 見て、絵を きめる ─────
-const W = of('WALL', 'RIB'), PAD = of('FLOOR', 'SHELL', 'CRADLE'), WAY = of('AISLE', 'CLEAR', 'FILL', 'DOOR', 'DOOR_ON', 'LAMP');
+const W = of('WALL', 'RIB', 'SKY'), PAD = of('FLOOR', 'SHELL', 'CRADLE'), LAWN = of('GRASS', 'BED', 'TREE');
 // 足もとの 灯りの 玉: 通り道の はしの、3マスごと（c17b-air.js も つかう）
 export const stud17 = (x, y, soft) => mod(x * 2 + y, 3) === 0 && (soft(x - 1, y) || soft(x + 1, y) || soft(x, y - 1) || soft(x, y + 1));
 function look(k, at, x, y) {
   const p = ((y & 3) << 2) | (x & 3);
   if (W.has(k)) { const o = (i, j) => { const q = at(i, j); return q !== -1 && !W.has(q) && !C16A_WALLS.has(q); }; return [p, 64 | (o(x, y - 1) ? 1 : 0) | (o(x + 1, y) ? 2 : 0) | (o(x, y + 1) ? 4 : 0) | (o(x - 1, y) ? 8 : 0)]; }
-  if (PAD.has(k)) return [p | (near(at, x, y, (q) => q === t('CLEAR')) ? 16 : 0), near(at, x, y, (q) => WAY.has(q))]; if (k === t('CLEAR')) return [p, near(at, x, y, (q) => q === t('AISLE'))]; if (k !== t('AISLE')) return [p, 0];
+  // さかい目は 片ほうだけが 入りこむ（両ほうだと、すじが 2本に なる）: 道と 花の マスへ 草が、板の 道へ 布団の 床が
+  if (k === t('GRASS')) return [p, 0]; if (k === t('FLOWER')) return [p, near(at, x, y, (q) => LAWN.has(q))]; if (k === t('WAY')) return [p | (near(at, x, y, (q) => q === t('FLOWER')) ? 16 : 0), near(at, x, y, (q) => LAWN.has(q) || q === t('FLOWER'))];
+  if (PAD.has(k)) return [p | 16, near(at, x, y, (q) => q === t('CLEAR'))]; if (k === t('CLEAR')) return [p, near(at, x, y, (q) => q === t('AISLE'))]; if (k !== t('AISLE')) return [p, 0];
   return [p | (stud17(x, y, (i, j) => PAD.has(at(i, j))) ? 64 : 0), near(at, x, y, (q) => PAD.has(q))];
 }
 const prev = C15A_EXT.look; C15A_EXT.look = (k, at, x, y) => (k >= 1941 && k <= 1960 ? look(k, at, x, y) : prev?.(k, at, x, y));
-C15A_EXT.under.push([of('FLOOR', 'SHELL', 'CRADLE', 'RIB', 'WALL'), t('FLOOR')], [of('AISLE', 'FILL', 'LAMP', 'DOOR', 'DOOR_ON'), t('AISLE')], [of('CLEAR'), t('CLEAR')]);
+C15A_EXT.under.push([of('FLOOR', 'SHELL', 'CRADLE', 'RIB', 'WALL'), t('FLOOR')], [of('AISLE'), t('AISLE')], [of('CLEAR'), t('CLEAR')], [of('GRASS', 'FLOWER'), t('GRASS')], [of('WAY'), t('WAY')]);
 for (const k of Object.keys(S16)) if (t(k)) C15A_STAND.add(t(k)); for (const k of W) C16A_WALLS.add(k);
 
-const HI = { [t('WALL')]: 2.4, [t('RIB')]: 1.5 };
+const HI = { [t('WALL')]: 2.4, [t('RIB')]: 1.5, [t('SKY')]: 1.8 };
 export function c17bBlockSpec(id, v) { const h = HI[id]; return h ? { h, top: ['t', id, v & 15, TOP], side: ['t', id, v & 3, SIDE], south: ['t', id, v & 3, SIDE] } : null; }
