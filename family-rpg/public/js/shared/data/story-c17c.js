@@ -47,12 +47,12 @@ export const callOut = (key, tail = 'ー！') => [
   ['call', async (run) => { const one = run.everyone.length < 2; await run.runSteps([sfx(one ? 'c15_kyu' : 'item'), ...(one ? N(`「{n:${key}}${tail}」\n{buddy}も、「きゅ！」と呼んだ。`) : N(`「{n:${key}}${tail}」`))]); }],
 ];
 // 魔物の こまかい 絵を 先に かいて おく（出て くる 時に まにあう ように）・場面で 役者が 出る 間 しまう 物
-const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe') };
-const FLOATS = ['c17c_f_pot'];
+const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe'), hill1: [['monReady', 'c15dx_king', 3000]] };
+const FLOATS = ['c17c_f_pot'], HIDE = { mt: ['c16a_bather', 'c16a_bather_kid', 'c16_bath0', 'c16_bath1', 'c16_bath2', 'c16_bath3'] }; // 場面の 間 かくす 人（湯に つかる 竜は、文の 箱の うしろに すける）
 // 舞台: 1度 暗く して、その 所へ（よぶ 前の 番号の 色の まま）
 const DAY = ['night', 'day'], NOW = ['night']; // 朝の お話（夜に 遊んで いても 明るく）
-const PAL = { camp: [4.4, 2.6] }; // 相棒の 立つ 所（たき火と 人に かさならない ように）
-const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], DAY, ...FLOATS.map((id) => ['hideNpc', id]), ...READY[k] || [], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], bd(q.stand.x + (PAL[k]?.[0] ?? 2.6), q.stand.y + (PAL[k]?.[1] ?? 0.6), 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
+const PAL = { camp: [4.4, 2.6], river: [-3, 1.2], mt: [4.4, 0.6] }; // 相棒の 立つ 所（たき火と 人に かさならない ように）
+const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], DAY, ...READY[k] || [], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], ...[...FLOATS, ...HIDE[k] || []].map((id) => ['hideNpc', id]), bd(q.stand.x + (PAL[k]?.[0] ?? 2.6), q.stand.y + (PAL[k]?.[1] ?? 0.6), 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
 
 // ───── 0 野営地 ─────
 const C = CALL17.camp.stand, F0 = { x: 44.5, y: 41.5 };
@@ -111,7 +111,7 @@ const beachScene = () => [
 // 川「003」: 名前が、一字ずつ 落ちて くる
 const RS = CALL17.river.stand;
 const riverScene = () => [
-  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 1, RS.y + 4, 'down', { lift: 2.6, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 4.6, RS.y - 0.6, 'left')]),
+  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 5, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
   ...N('川が、空へ上っていた。\n長いリボンみたいに、ゆれている。', '魚が、頭の上を泳ぐ。首長の子が\n首を伸ばしても、水に届かない。'),
   ['call', async (run) => { if (!landEntry('river')) await run.runSteps([...S(CZ, 'ここ、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]]); }],
   ...callOut('river'), hush(600),
@@ -153,9 +153,9 @@ const mtScene = () => [
     let one = 'mt_red'; await run.runSteps([['choice', CALL_WORD, ['{n:mt_red}ー！', '{n:mt_blue}ー！'], [[['call', () => { one = 'mt_red'; }]], [['call', () => { one = 'mt_blue'; }]]]]]); if (run.aborted) return;
     await run.runSteps([sfx('item'), ...N(`「{n:${one}}ー！」`), sfx('c15b_rustle'), ...N('ぽふん。', '…山は、となりを見て、\n待っている。'), ...callOut(one === 'mt_red' ? 'mt_blue' : 'mt_red')]);
   }],
-  sfx('c15b_rustle'), ['shake'], ...mark(C17C_CALLS.mt), sfx('sparkle'), ...N('ぽふん！', '赤と青が、いっぺんに走って\n間に、虹が立った。'),
+  sfx('c15b_rustle'), ['shake'], ...mark(C17C_CALLS.mt), sfx('sparkle'), ...N('ぽふん！'), fx('bow17', MS.x, MS.y - 5), ...N('赤と青が、いっぺんに走って\n間に、虹が立った。'), // bow17 … 虹の 合図（場面の おわりまで。絵は 土地の 係）
   act('dr', 'monf:c16b_dorodon@84', MS.x - 9, MS.y - 0.6, 'right'), mv('dr', MS.x + 9, MS.y - 0.6, 9, { nowait: true }), act('hi', 'mon:c16d_hiemoe~calm', MS.x + 1.4, MS.y - 1.2, 'down'), act('mo', 'monf:c16c_mofu@84', MS.x - 2.6, MS.y - 1, 'down', { lift: 5 }), mv('mo', MS.x - 2.6, MS.y - 1, 8, { lift: 0, keepDir: true }), sfx('c15_stomp'), ...N('ぼふん。…もう一回、ぼふん。\nよく、はずむ。'),
-  ...N('モフ大王が、ぺこりとした。\nちゃんと、こっちを向いて。'), ...S(NO, '…一ぴき、寝たままだぞ。'), ...S(SP, 'しーっ。いつもだよ。'), ...gone('dr', 'hi', 'mo'), ...after('mt'),
+  ...N('モフ大王が、ぺこりとした。\nちゃんと、こっちを向いて。'), ...S(NO, '…一ぴき、寝たままだぞ。'), ...S(SP, 'しーっ。いつもだよ。'), ...gone('dr', 'hi', 'mo', 'bow17'), ...after('mt'),
 ];
 const SCENE = { beach: beachScene, river: riverScene, hill1: hillScene, cave: caveScene, valley1: valleyScene, mt: mtScene };
 // のこり 2つ → チズが 地図から（または 全部 自分たちで）

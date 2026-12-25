@@ -14,6 +14,9 @@ const ORDER = ['torso', 'low', 'head_roar', 'head', 'head_shut', 'thigh', 'tail'
 let set = null;
 export function kingSet() { if (!set) set = new DinoSet('king', (globalThis.navigator?.deviceMemory || 8) <= 2, ORDER, DARK, 384); set.start(); return set; }
 
+// 台本の monReady 'c15dx_king': 王の 部品が ぜんぶ できるまで 待つ（長くても ms）
+export const kingReady = (ms) => new Promise((ok) => { const s = kingSet(), end = performance.now() + ms, go = () => (s.ready || performance.now() > end ? ok() : setTimeout(go, 60)); go(); });
+
 // いまの 王（1フレームに 1回）→ 0 か 1ぴきの ならび
 export function kingOf(f) {
   const now = f.game?.sky?.now?.() ?? Date.now(), m = f.map, M = f.kingMem;
