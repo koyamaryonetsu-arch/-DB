@@ -6,7 +6,7 @@ export const ITEMS_FD = {
   fdf_scarf: { type: 'acc', ...F, name: 'チョロマルのマフラー', bonus: { agi: 6, hp: 4 }, sell: 420, desc: 'チョロマルとおそろいの、星のマフラー。走ると、後ろにひらひらとなびく。' },
   fdf_horns: { type: 'head', ...F, def: 7, name: '鬼ごっこのつの', bonus: { hp: 8 }, sell: 410, desc: '頭につける、小さな黄色いつの。つけた人が、次の鬼。…かもしれない。' },
   fdf_mill: { type: 'head', ...F, def: 7, name: 'くるくる風車のぼうし', bonus: { mp: 6 }, sell: 410, desc: 'てっぺんに、小さな風車がついたぼうし。走ると、くるくる回る。' },
-  fdf_wand: { type: 'weapon', cat: 'staff', ...F, atk: 18, name: 'せーの！のステッキ', bonus: { heal: 6, mp: 4 }, sell: 430, desc: 'みんなで「せーの！」と言う時に、ふり上げる星のステッキ。声が、ぴったりそろう。' },
+  fdf_wand: { type: 'weapon', cat: 'staff', ...F, atk: 18, name: 'せーの！のステッキ', bonus: { heal: 6, mp: 4 }, sell: 430, desc: 'みんなで「せーの！」と言う時に、振り上げる星のステッキ。声が、ぴったりそろう。' },
   fdf_ears: { type: 'head', ...F, def: 7, name: 'チョロマルの耳ぼうし', bonus: { agi: 6 }, sell: 410, desc: 'チョロマルそっくりの耳がついた、ふかふかのぼうし。遠くの足音まで、聞こえる気がする。' },
   fdf_suit: { type: 'armor', armorType: 'cloth', ...F, def: 17, name: 'チョロマルのきぐるみ', bonus: { hp: 12, agi: 4 }, sell: 440, desc: 'チョロマルになりきれる、ふかふかのきぐるみ。着ると、にげ回りたくなる。' },
 };

@@ -117,7 +117,7 @@ const QUIZ = {
     q.t += dt;
     if (q.wait > 0) { q.wait -= dt; if (q.wait <= 0 && q.right >= 0) { if (q.no >= QN - 1) return q.score.reduce((a, b) => a + b, 0) / QN; ask(g, k); } return; }
     // 床が 入れかわる
-    if (st.star > 1 && (q.swap += dt) > SWAP && !q.hold) { q.swap = 0; const a = rnd(k, 3), b = (a + 1 + rnd(k, 2)) % 3; [q.to[a], q.to[b]] = [q.to[b], q.to[a]]; k.sfx('horn'); k.say('床が入れかわるよ！', 1500); }
+    if (st.star > 1 && (q.swap += dt) > SWAP && !q.hold) { q.swap = 0; const a = rnd(k, 3), b = (a + 1 + rnd(k, 2)) % 3; [q.to[a], q.to[b]] = [q.to[b], q.to[a]]; k.sfx('horn'); k.say('床が入れ替わるよ！', 1500); }
     let mv = false;
     for (let i = 0; i < 3; i++) { const d = QX[q.to[i]] - q.x[i]; if (Math.abs(d) > 0.02) { mv = true; q.x[i] += Math.sign(d) * Math.min(Math.abs(d), dt * 0.006); } else q.x[i] = QX[q.to[i]]; }
     q.n = [0, 1, 2].map((i) => (q.off[i] ? 0 : ps.filter((s) => inZone(g, i, s)).length));

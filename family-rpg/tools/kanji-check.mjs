@@ -238,14 +238,16 @@ export function checkText(s, opts = {}) {
 // 第98回: きずなの職業の 1つ 1ファイル（あとの 組が 足しても ここは かえなくて よい）
 function kizunaFiles() {
   const pick = (dir, re) => readdirSync(join(ROOT, dir)).filter((f) => re.test(f)).sort().map((f) => `${dir}/${f}`);
-  return [...pick('public/js/shared/data', /^jobs-r98-.+\.js$/), ...pick('public/js/client/render', /^kizuna-.+\.js$/)];
+  return [...pick('public/js/shared/data', /^jobs-r98-.+\.js$/), ...pick('public/js/client/render', /^kizuna-.+\.js$/),
+    // 家族ダンジョン
+    ...['client', 'client/ui', 'shared', 'shared/data', 'shared/maps', 'shared/world'].flatMap((d) => pick(`public/js/${d}`, /^(fd-.+|family-dungeon|(items|story|battle)-fd|qv-scenes-fd.*)\.js$/))];
 }
 
 export function gameFiles() {
   const list = [
     'public/index.html', 'public/check.html',
     'public/js/main.js', 'public/sw.js',
-    'public/js/client/game.js', 'public/js/client/fd-invite.js', 'public/js/client/battle.js', 'public/js/client/field.js', 'public/js/client/offline.js', 'public/js/client/net.js', 'public/js/client/cloudsave.js', 'public/js/client/links.js',
+    'public/js/client/game.js', 'public/js/client/battle.js', 'public/js/client/field.js', 'public/js/client/offline.js', 'public/js/client/net.js', 'public/js/client/cloudsave.js', 'public/js/client/links.js',
     'public/js/client/ui/dom.js', 'public/js/client/ui/hud.js', 'public/js/client/ui/info.js', 'public/js/client/ui/menu.js',
     'public/js/client/ui/script.js', 'public/js/client/ui/services.js', 'public/js/client/ui/title.js', 'public/js/client/ui/syncui.js',
     'public/js/client/ui/counter.js', 'public/js/client/ui/mon-stats.js', 'public/js/shared/world/wake.js', 'public/js/client/ui/shop.js', 'public/js/shared/data/inn.js',

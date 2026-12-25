@@ -63,7 +63,7 @@ function fakes(g, dt, k) {
     const me = l.splice(Math.floor(k.rng.next() * l.length), 1)[0];
     b.x = me.x; b.y = me.y; b.cool = 900;
     st.fake = l.map((q, i) => ({ ...newRunner(`f${Math.round(st.t)}_${i}`, 'fake', q.x, q.y), life: st.star === 2 ? 11000 : 6000 }));
-    k.sfx('sparkle'); k.pop(b.x, b.y - 1.6, 'ポン！', 900); k.say('分身した！　葉っぱがあるのは、にせ物！', 3000);
+    k.sfx('sparkle'); k.pop(b.x, b.y - 1.6, 'ポン！', 900); k.say('分身した！　葉っぱがあるのは、偽物！', 3000);
   }
 }
 const weakMs = (st) => FD_WEAK.base + FD_WEAK.room * st.score.reduce((a, b) => a + b, 0);
