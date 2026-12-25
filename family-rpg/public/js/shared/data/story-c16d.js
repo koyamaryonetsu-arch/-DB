@@ -257,14 +257,14 @@ const invite = (run) => {
   for (const m of farOnes(run)) {
     if (m.map === DOOR) continue;
     if (m.busy || m.flying || m.napping || !MAPS[m.map]?.c15) { run.world.send(m, { t: 'toast', text: `${name}が、とびらの前で待っている。\n手があいたら、行ってみよう` }); continue; }
-    new run.constructor(run.world, m, [m], [['choice', `${name}が、\nとびらの前で呼んでいる。`, ['行く', '後で行く'], [[['fade', 'out'], ['teleport', DOOR, ...CALL, 'up'], ['fade', 'in']], []]]], { owner: run.owner }).start();
+    new run.constructor(run.world, m, [m], [['choice', `${name}が、とびらの前で呼んでいる。`, ['行く', '後で行く'], [[['fade', 'out'], ['teleport', DOOR, ...CALL, 'up'], ['fade', 'in']], []]]], { owner: run.owner }).start();
   }
 };
 const doorCall = () => {
   let wait = false;
   return [['call', async (run) => {
     if (!farOnes(run).length) return;
-    await run.runSteps([['choice', 'まだ、来ていない家族がいる。\nとびらの前へ、呼ぶ？', ['呼んで、待つ', '先に見る'], [[['call', (r) => { wait = true; invite(r); }]], []]]]);
+    await run.runSteps([['choice', 'まだ、来ていない家族がいる。とびらの前へ、呼ぶ？', ['呼んで、待つ', '先に見る'], [[['call', (r) => { wait = true; invite(r); }]], []]]]);
   }], ['if', () => wait, [...N('家族を呼んだ。\nそろったら、先へ進もう。'), ['teleport', DOOR, CALL[0], CALL[1] - 2, 'up']], doorScene()]];
 };
 // late … 後から 1人で 見る 人（しるし・品は もう ある）
