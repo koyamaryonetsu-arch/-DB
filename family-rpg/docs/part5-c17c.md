@@ -56,3 +56,8 @@
 - 太鼓の村・地下・船の中は、はじめから色がある。
 - 番号の大地では、歩いている魔物が船の荷物（`c17c_parcel`）に見えて、戦いも荷物とになる。指名手配の魔物などはそのまま。
 - 「さようなら」「消えた」などは書かない。相棒は連れて行かれるのではなく「ねむってしまう」。
+
+## 次に第1章か第2章の先頭を取りこむ時にする事
+
+- わざと見えない役者 `c17x_wave`（`c17x-npc-art.js`）と `c17bx_none`（`c17bx-npc-art.js`）を、絵の一覧（`C17X_SPECIALS`・`C17BX_SPECIALS`）から外し、`render/c9a-npc-art.js` の `HIDDEN_SPECIALS` へ足す（この表は p5-ch1-rel f0865ad430 から）。`test/c17a-land.test.js`・`test/c17b-a.test.js` は一覧に入っている事を見ているので、いっしょに直し、`test/ch6-step12.test.js` を流す。
+- `story-c16b.js` の `share16` は、p5-int2 の形（引数3つ・持ち主はどこにいてももらえる）を残す。
