@@ -24,6 +24,7 @@ const CSS = `
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
 @media (min-width: 641px) { .qs-hud.low { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 0.7em); } }
+.qs-hud.side { left: 8px; transform: none; min-width: 0; width: max-content; max-width: 15em; font-size: 0.92em; }
 .qs-hud.tight { font-size: 0.83em; }
 .qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
 .qs-hud.beat .qb { height: 1.1em; }
@@ -135,7 +136,8 @@ function drawHud(f, v) {
   v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
   // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）。
   //   出て いる 間に 仲間や 右の ボタンが 増える ことも あるので、0.5秒ごとに 見なおす（第5部 第1章の 通しで 気づいた）
-  const small = innerWidth <= 640, now = performance.now();
+  const side = !!h.side, small = innerWidth <= 640 || side, now = performance.now();
+  if (v.box.classList.toggle('side', side) !== v.side) { v.side = side; v.spotAt = 0; v.fitKey = ''; } // 横長の 画面でも、左の はし（仲間の 札の 下）に（すぐ 前の 人や 札を かくさない。太鼓の 村）
   if (!small && v.spot) { v.spot = v.box.style.top = v.box.style.maxWidth = v.box.style.minWidth = ''; v.spotAt = 0; } // 横向きに した
   if (small && now - v.spotAt > 500) {
     v.spotAt = now;
