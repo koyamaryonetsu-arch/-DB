@@ -21,7 +21,8 @@ const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, WI = 'オオツバサ', DO = 'ドスン', KO = '？？？';
 const { sea: SEA, back: BACK, rock: ROCK, nest: NEST } = C15B_MAP;
 const P = SEA_POS15B, BP = BACK_POS15B, RP = ROCK_POS15B, NP = NEST_POS15B;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の 文を 読み終わってから しるし（とちゅうで 切れたら、場面の はじめから）
+const markNow = (f) => [['flag', f], ['sync']]; // 戦い・名前・ごほうびの すぐ あと（やり直すと 2回に なる・止まる 所）は 先に しるし
 const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 const DON = (far = true) => [['sfx', far ? 'c15_dondoko_far' : 'c15_dondoko'], ...N('ドン、ドコ、ドン。')];
 
@@ -318,6 +319,11 @@ const wingScene = (first) => [
   ] : [...showMon(C15B_SHOWMON.wing), ...S(WI, 'キエーッ！')]),
   ['battle', C15B_BATTLE.wing],
   ['showMon', null],
+  ['flag', C15B_MARK.won], // 勝った すぐ あとで 切れても、もう 1度 戦わない（ごほうびが 2回に ならない）
+  ...wingAfter(),
+];
+// 戦いの あと（とちゅうで 切れても ここから）
+const wingAfter = () => [
   ...N('オオツバサは羽をたたんで\nじっと動かない。'),
   ['wait', 600],
   ...N('「ぴや」\n…後ろで小さな声がした。'),
@@ -330,7 +336,7 @@ const wingScene = (first) => [
   ['wait', 500],
   ...N('大きな翼は岩の北へ飛んでいった。\nその下の草が丸く倒れている。'),
   ['look'],
-  ...mark(C15B.mid),
+  ...markNow(C15B.mid),
   objStep(),
   ['bgm', 'resume'],
 ];
@@ -378,7 +384,7 @@ const dosunScene = (first) => [
   ...S(DO, '北へ行くなら、通れ。\n寝返り打つまで、あと、百年だ。'),
   ...N('ドスンはまた山になった。'),
   ['look'],
-  ...mark(C15B.boss),
+  ...markNow(C15B.boss),
   objStep(),
   ['bgm', 'resume'],
 ];
@@ -442,7 +448,7 @@ export function c15bScripts(open, OLD = {}) {
     ...Object.fromEntries(DIGS.map((_, i) => [`c15b_dig${i}`, digSteps(i)])), c15b_baby_camp: babyCamp,
     c15b_mother: motherTalk, c15b_ride: rideTalk, c15b_chizu_b: chizuBack, c15b_head: headLook,
     c15b_rock_event: on((x) => (x.flag(C15B.back) && !x.flag(C15B_MARK.land) ? rockScene() : [])), // 岩に 着いた 場面の とちゅうで 切れた 時の つづき
-    c15b_wing_event: on((x) => (x.flag(C15B_MARK.land) && !x.flag(C15B.mid) ? [see('wing'), ...wingScene(!seen(x, 'wing'))] : [])),
+    c15b_wing_event: on((x) => (x.flag(C15B_MARK.land) && !x.flag(C15B.mid) ? (x.flag(C15B_MARK.won) ? [['bgm', null], ['look', RP.boss.x + 0.5, RP.boss.y + 0.5], ...wingAfter()] : [see('wing'), ...wingScene(!seen(x, 'wing'))]) : [])),
     c15b_dosun_event: on((x) => (x.flag(C15B.boss) ? [...S(DO, '…すう。　…ぐう。'), ...((Number(x.c?.quests?.c15bFun) || 0) & (1 << C15B_FUN.indexOf('c15bf_plush')) ? [] : [...N('いびきに合わせて何かが転がってきた。\n…ドスンにそっくりだ。'), giveFun('c15bf_plush')])] : x.flag(C15B.mid) ? [see('dosun'), ...dosunScene(!seen(x, 'dosun'))] : [])),
     c15b_smoke_event: on((x) => (x.flag(C15B.boss) && !x.flag(C15B.act2) ? smokeScene() : [])),
   };

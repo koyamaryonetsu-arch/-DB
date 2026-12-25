@@ -23,7 +23,8 @@ const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, FK = Object.fromEntries(Object.entries(C15C_FOLK).map(([k, v]) => [k, v.name]));
 const { village: VIL, jungle: JUN, fall: FALL, cove: COVE } = C15C_MAP;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の 文を 読み終わってから しるし（とちゅうで 切れたら、場面の はじめから）
+const markNow = (f) => [['flag', f], ['sync']]; // 戦い・名前・ごほうびの すぐ あと（やり直すと 2回に なる・止まる 所）は 先に しるし
 const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
 // 太鼓の せりふ: その時までに おぼえた 分だけ 読める
 export const D = (k, ...lines) => lines.map((l) => ['call', async (run) => { await run.runSteps([['say', FK[k], drumLine(l, (f) => !!run.owner.char.flags?.[f])]]); }]);
@@ -134,7 +135,7 @@ const feastEnd = (taste, again) => (again ? [...N('おなかがぽんぽこり�
   ...S(NO, 'おれたちも行く。\nごちそうの、お返しだ。'),
   ...N('{buddy}がおけを一つ\nそっと鼻で押した。'),
   ...D('oodon', '…ドコ、ドン。\nありがとうは、後で、もっと大きく鳴らそう。'),
-  ...mark(C15C.feast), objStep(),
+  ...markNow(C15C.feast), objStep(),
 ]);
 
 // ───── 2 密林と 滝 ─────
@@ -236,7 +237,7 @@ const cageScene = (first) => [
   ['battle', C15C_BATTLE.cage],
   ...CREW_TALK.cageWon,
   ['look'],
-  ...mark(C15C.mid), objStep(),
+  ...markNow(C15C.mid), objStep(),
   ['bgm', 'resume'],
 ];
 const captainScene = (first) => [
@@ -250,7 +251,7 @@ const captainScene = (first) => [
   ...S(NO, 'よく見てたんだな。あの船長。'),
   ...S(SP, 'きらいじゃ、ないんだよ。\n…やり方が、へたっぴなだけ。'),
   ...D('doko', '帰ろう！　みんな、待ってる！\n「ありがとう」を、大きく鳴らす約束！'),
-  ...mark(C15C.boss), objStep(),
+  ...markNow(C15C.boss), objStep(),
   ['bgm', 'resume'],
 ];
 
