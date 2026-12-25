@@ -257,6 +257,7 @@ export const T = {
   C17A_GROUND: 1911, C17A_MOSS: 1912, C17A_PATH: 1913, C17A_FLOOR: 1914, C17A_PLATE: 1915, C17A_DENT: 1916, C17A_DEEP: 1917, C17A_LEAVES: 1918, C17A_TREE: 1919, C17A_TRUNK: 1920, C17A_ROCK: 1921, C17A_WORD: 1922, C17A_PILE: 1923, C17A_WATER: 1924, C17A_CLIFF: 1925, C17A_FILL: 1926, C17A_GATE: 1927, C17A_GATE_ON: 1928, C17A_WALL: 1929, C17A_ROOM: 1930, C17A_RUG: 1931, C17A_LINES: 1932, C17A_STONE: 1933, C17A_BASKET: 1934, C17A_LAMP: 1935, C17A_BACK: 1936, C17A_OPEN: 1937,
   // 第5部 第3章 第2幕「ねむる卵の船」1941〜1960（第159回。render/tiles-c17b.js）
   C17B_FLOOR: 1941, C17B_AISLE: 1942, C17B_CLEAR: 1943, C17B_CRADLE: 1944, C17B_SHELL: 1945, C17B_WALL: 1946, C17B_RIB: 1947, C17B_LAMP: 1948, C17B_DOOR: 1949, C17B_DOOR_ON: 1950, C17B_FILL: 1951,
+  C17B_GRASS: 1952, C17B_WAY: 1953, C17B_FLOWER: 1954, C17B_BED: 1955, C17B_TREE: 1956, C17B_SKY: 1957, C17B_MOON: 1958, C17B_BUMP: 1959, C17B_SLAB: 1960,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1577,6 +1578,15 @@ def(T.C17B_LAMP, 'c17b_lamp', { solid: true, talkThrough: true, mapColor: '#ffc8
 def(T.C17B_DOOR, 'c17b_door', { solid: true, talkThrough: true, mapColor: '#ccd4cc' }); // 庭への 戸（よこ3の まん中）
 def(T.C17B_DOOR_ON, 'c17b_door_on', { mapColor: '#9080d0' }); // 開いた 戸（通れる）
 def(T.C17B_FILL, 'c17b_fill', { solid: true, talkThrough: true, mapColor: '#a09888' }); // 戸の のこりの マス
+def(T.C17B_GRASS, 'c17b_grass', { mapColor: '#6a5ba2' }); // 紫の 草
+def(T.C17B_WAY, 'c17b_way', { mapColor: '#b4b0c8' }); // 庭の 石の 道
+def(T.C17B_FLOWER, 'c17b_flower', { mapColor: '#a494d0' }); // 小さな 花
+def(T.C17B_BED, 'c17b_bed', { solid: true, talkThrough: true, mapColor: '#e0b8e0' }); // 花の かだん
+def(T.C17B_TREE, 'c17b_tree', { solid: true, mapColor: '#54468c' }); // 紫の 木
+def(T.C17B_SKY, 'c17b_sky', { solid: true, mapColor: '#282058' }); // うその 空
+def(T.C17B_MOON, 'c17b_moon', { solid: true, talkThrough: true, mapColor: '#fff0c8' }); // うその 月
+def(T.C17B_BUMP, 'c17b_bump', { solid: true, talkThrough: true, mapColor: '#7468b8' }); // へこんだ 空
+def(T.C17B_SLAB, 'c17b_slab', { solid: true, talkThrough: true, mapColor: '#dcd8e6' }); // 石の 板の 絵（よこ3の まん中）
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

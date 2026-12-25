@@ -4,7 +4,8 @@
 //     ・まだ 動いて いる 人は いつまでも 待つ（小さい 子の ペースで よい）。12びょう 動かない 人（手を はなした 人）は 卵番が 手を 引いて 来る。切れた 人・ほかの 地図の 人は 待たない
 import { addScenes, arrowTo } from './qv-scenes.js';
 import { runScript } from './scripts.js';
-import { family17, guessAsk, guessRight, guessWrong, C17B_RUN } from '../data/story-c17b.js';
+import { family17, guessAsk, guessRight, guessWrong, C17B_RUN, ASIDE17 } from '../data/story-c17b.js';
+import { buddyAt } from './c15a-steps.js';
 import { C17B, C17B_MAP } from '../maps/c17b-flags.js';
 import { C17B_MARK, GUESS17B, SHIP17 } from '../maps/c17b-names.js';
 import { HALL_POS17B as H, cradle17 } from '../maps/c17b-rows.js';
@@ -106,4 +107,6 @@ const RUNNING = {
 };
 // いま 走って いる 家族が いるか（鉄の 森の 場面の 線は、その間 ひらかない）
 C17B_RUN.busy = (world, owner) => { const g = world?.qvScenes?.get(`${owner?.char?.id}:c17b_run`); return !!g && !g.dead && g.people.some((s) => !s.away); };
+// 庭の 月: 相棒が 近くに いるか
+ASIDE17.pal = (world, people) => people.some((s) => buddyAt(world, s) > 0);
 addScenes({ c17b_guess: GUESSING, c17b_run: RUNNING });

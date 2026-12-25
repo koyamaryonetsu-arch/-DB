@@ -44,6 +44,14 @@ function skyArt() {
   for (const [a, b, r, k, l] of [[84, 34, 13, '#f8e8c8', '#e0c498'], [164, 26, 8, '#c8dcf4', '#98b4dc']]) { const h = x.createRadialGradient(a, b, r * 0.7, a, b, r * 3); h.addColorStop(0, 'rgba(255,240,220,0.4)'); h.addColorStop(1, 'rgba(255,240,220,0)'); x.fillStyle = h; x.fillRect(a - 60, b - 60, 120, 120); x.fillStyle = k; x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); x.save(); x.clip(); x.fillStyle = l; for (const [u, v, w] of [[-0.35, 0.1, 0.26], [0.3, -0.35, 0.2], [0.2, 0.45, 0.3]]) { x.beginPath(); x.arc(a + u * r, b + v * r, w * r, 0, TAU); x.fill(); } x.restore(); }
   hills(x, ['#6c549c', '#4c4484', '#343468']); return c;
 }
+// 近くへ 行くほど 見えて くる、はって ある 空の つぎ目・金の びょう・めくれた かど
+function seamArt() {
+  if (skies.seam) return skies.seam; const c = (skies.seam = makeCanvas(SW * Z, SH * Z)), x = c.getContext('2d'); x.scale(Z, Z); const L = [32, 68, 102, 136, 172, 206, 236];
+  for (const a of L) { x.fillStyle = 'rgba(12,8,40,0.5)'; x.fillRect(a, 0, 0.8, SH - 12); x.fillStyle = 'rgba(190,176,246,0.4)'; x.fillRect(a + 0.8, 0, 0.5, SH - 12); } x.fillStyle = 'rgba(12,8,40,0.42)'; x.fillRect(0, 46, SW, 0.8); x.fillStyle = 'rgba(190,176,246,0.34)'; x.fillRect(0, 46.8, SW, 0.5);
+  for (const a of L) for (const b of [43, 50.4]) for (const d of [-3, 4]) { x.fillStyle = '#5c4430'; x.beginPath(); x.arc(a + d + 0.3, b + 0.4, 1.1, 0, TAU); x.fill(); x.fillStyle = '#ffe4a0'; x.beginPath(); x.arc(a + d, b, 0.95, 0, TAU); x.fill(); }
+  for (const [a, d] of [[103.4, 1], [205.4, -1]]) { x.fillStyle = '#b07858'; x.beginPath(); x.moveTo(a, 47.4); x.lineTo(a + d * 13, 47.4); x.lineTo(a, 60); x.fill(); x.fillStyle = 'rgba(12,8,40,0.4)'; x.beginPath(); x.moveTo(a + d * 13, 47.4); x.lineTo(a, 60); x.lineTo(a + d * 11, 60.6); x.fill(); x.fillStyle = '#d8d0ea'; x.beginPath(); x.moveTo(a + d * 13, 47.4); x.lineTo(a, 60); x.lineTo(a + d * 9.4, 58); x.fill(); }
+  return c;
+}
 function whiteArt() { if (skies.white) return skies.white; const c = (skies.white = makeCanvas(SW * Z, SH * Z)), x = c.getContext('2d'); x.scale(Z, Z); x.fillStyle = `rgb(${WHITE})`; x.fillRect(0, 0, SW, SH); hills(x, ['#d4d8d8', '#bcc4c8', '#9ca8b0']); return c; }
 // はるかな 草の 丘。下は とけて 消える
 function hills(x, C) { C.forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.moveTo(-4, SH); for (let a = -4; a <= SW + 4; a += 2) x.lineTo(a, SH - 18 + i * 5 - Math.sin(a / (23 - i * 4) + i * 2) * 3 - Math.sin(a / 51 + i) * 4); x.lineTo(SW + 4, SH); x.fill(); }); x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, SH - 9, 0, SH); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, SH - 9, SW, 10); }
@@ -53,7 +61,7 @@ function strip(f, g, P, W, H, k, art, a, low) { // 空の 帯: 画面の 上か�
 function yard(f, g, P, W, H) {
   const [a, b] = f.map.sky17, k = ease((a - f.me.y) / (a - b)), w = since(f, 'white17'), u = ease(w / 3.2); g.globalCompositeOperation = 'source-over';
   g.globalAlpha = 1; g.fillStyle = `rgba(52,36,104,${(0.2 * (1 - u)).toFixed(3)})`; g.fillRect(0, 0, W, H); if (u > 0) { g.fillStyle = `rgba(${WHITE},${(0.13 * u).toFixed(3)})`; g.fillRect(0, 0, W, H); }
-  if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5); strip(f, g, P, W, H, k, skyArt(), al, low); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low);
+  if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5); strip(f, g, P, W, H, k, skyArt(), al, low); const near = ease((19 - f.me.y) / 9) * (1 - u); if (near > 0.02) strip(f, g, P, W, H, k, seamArt(), al * near, low); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low);
 }
 function past(g, W, H) { g.fillStyle = 'rgba(96,128,176,0.16)'; g.fillRect(0, 0, W, H); const r = Math.hypot(W, H) / 2, z = g.createRadialGradient(W / 2, H / 2, r * 0.5, W / 2, H / 2, r); z.addColorStop(0, 'rgba(16,24,48,0)'); z.addColorStop(1, 'rgba(16,24,48,0.72)'); g.fillStyle = z; g.fillRect(0, 0, W, H); }
 
