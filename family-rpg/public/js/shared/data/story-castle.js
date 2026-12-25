@@ -9,6 +9,8 @@
 // 影の城の 魔物・3人の まぼろしの 戦い・宝箱の 品は B8、てっぺん（castle_top）と ノクト（本気）・ソリトゥス・エンディングは A9（plan-ch5.md の 17）
 import { HANONO_POS } from '../maps/kumoi.js';
 import { K7 } from '../maps/earth.js';
+// 待って いる 仲間は 本当に パーティーから はなれる（data/holds.js）
+import { holdBack, heldName, holdTalk, askHold } from '../world/hold.js';
 import {
   K8, CF, DOOR1_FLAG, VANE2_FLAG, PAIR, PAIR_FLOORS, STATUE_FLAG, WATER9, BELT10_FLAG, GATES, PHANTOMS, CASTLE_FLOORS, CASTLE_POS, CASTLE_ROAD,
   statueDir, nextStatueDir, waterLevel, nextWaterLevel, castleMapId, castleBgm, gateArrive,
@@ -225,8 +227,7 @@ function pairOpen(n, helperName) {
   return [
     ['sfx', 'rumble'],
     ...N(...X.open),
-    ['unflag', F.wait.a], ['unflag', F.wait.b],
-    ['flag', F.open], ['sync'],
+    holdBack(), ['flag', F.open], ['sync'],
     ['sfx', 'door'],
     ...N(`${X.after}${helperName ? `\n${helperName}が、もどってきた。` : ''}`),
   ];
@@ -240,37 +241,30 @@ export async function pairCheck(run, n, side) {
   const people = all.filter((m) => m.inWorld && m.map === castleMapId(n));
   const on = (p) => people.filter((m) => Math.floor(m.x) === p.x && Math.floor(m.y) === p.y);
   const here = side === 'a' ? P.plateA : P.plateB, there = side === 'a' ? P.plateB : P.plateA;
-  const waitThere = !!owner.flags[F.wait[other]], waitHere = !!owner.flags[F.wait[side]];
-  const helper = helpers[0];
+  const waiting = heldName(run, F.wait[other]); // もう 片方で 待って いる 人の 名前
   if (!on(here).length) return;
-  if (on(there).length || waitThere) {
-    await run.runSteps(pairOpen(n, waitThere ? helper?.name || '仲間' : null));
+  if (on(there).length || waiting) {
+    await run.runSteps(pairOpen(n, waiting || heldName(run, F.wait[side])));
     return;
   }
   const sink = N(X.press, X.idle);
+  if (heldName(run, F.wait[side])) return holdTalk(run);
   if (people.length >= 2) {
     await run.runSteps([...sink, ...N(X.family)]);
     return;
   }
-  if (!helper) {
+  // 手伝いの 人だけ: 仲間は リーダーと いっしょに いる
+  if (helpers.length && run.owner.map !== castleMapId(n)) {
+    await run.runSteps([...sink, ...N(`（仲間たちは、${owner.name}と一緒にいる。\n${owner.name}が来れば、2つの${X.thing}を、同時に使えそうだ）`)]);
+    return;
+  }
+  if (!helpers.length) {
     await run.runSteps([...sink, ...N(`（一人では、2つの${X.thing}を、同時に使えない…。\n仲間を連れてこよう。酒場や「仲間」のメニューで、仲間を集められるよ）`)]);
     return;
   }
-  if (waitHere) {
-    await run.runSteps([...N(`${helper.name}が、${X.thing}のところで待っている。`), ['choice', `${helper.name}に、もどってもらう？`, ['そのまま待ってもらう', 'もどってもらう'], [
-      N(`（${X.other}へ行こう）`),
-      [['unflag', F.wait[side]], ['sync'], ...N(`${helper.name}が、もどってきた。`)],
-    ]]]);
-    return;
-  }
-  await run.runSteps([
-    ...sink,
-    ['choice', `${helper.name}に、ここで待っていてもらう？`, ['待っていてもらう', 'やめる'], [
-      [['flag', F.wait[side]], ['sync'], ['sfx', 'rumble'],
-        ...S(helper.name, X.hold),
-        ...N(`${helper.name}は、${X.thing}のところで待っている…。\n（${X.other}へ行こう）`)],
-      [],
-    ]],
+  await askHold(run, F.wait[side], sink, (name) => [
+    ...S(name, X.hold),
+    ...N(`${name}は、${X.thing}のところで待っている…。\n（${X.other}へ行こう）`),
   ]);
 }
 const pairScript = (n, side) => Object.assign(() => [['call', (run) => pairCheck(run, n, side)]], { sameMap: true });

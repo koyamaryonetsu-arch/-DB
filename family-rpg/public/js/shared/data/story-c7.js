@@ -20,6 +20,8 @@ import { SHOPS, GUESTS, NPC_SUPPORTS } from './shops.js';
 import { SHOPS_C7 } from './shops-c7.js';
 import { GLASS_TEXT } from '../world/time-glass.js';
 import { partyOf } from '../world/party.js';
+// 待って いる ゲストは 本当に パーティーから はなれる（data/holds.js）
+import { holdBack, heldName, holdTalk, askGuestHold, guestHere } from '../world/hold.js';
 import { applyC7Side } from './sidequests-c7.js';
 import { innSteps } from './inn.js';
 import { C6D_OBJ } from './story-ch6d.js';
@@ -356,10 +358,10 @@ async function plateCheck(run, side) {
   const at = (m, map, q) => m.map === map && Math.floor(m.x) === q.x && Math.floor(m.y) === q.y;
   const onA = people.some((m) => at(m, c7tMapId(6, true), P.plate1));
   const onB = people.some((m) => at(m, c7tMapId(6), P.plate2));
-  const waiting = has(WAIT6);
+  const waiting = !!heldName(run, WAIT6);
   if (onA && (onB || waiting)) {
     await run.runSteps([
-      ['sfx', 'rumble'], ['flag', OPEN6], ['unflag', WAIT6], ['sync'], ['shake'], ['flash'],
+      ['sfx', 'rumble'], ['flag', OPEN6], holdBack(), ['sync'], ['shake'], ['flash'],
       ...N('ザアァ…！', '2つの時代の水の石から、同じ時に、水が吹き上がった！', '近道の石のとびらが、今も、千年前も、開いた！'),
       ...(waiting && !onB ? S('カリム', 'やったね！\n（カリムは、砂時計の光にのって、すぐにもどってきた）') : []),
       ['objective', C7_OBJ.open6],
@@ -370,23 +372,16 @@ async function plateCheck(run, side) {
     await run.runSteps(N('足元の水の石が、ぼんやりと光った…。', '…しかし、何も起こらない。\n（千年前の、もう1つの水の石も、同じ時にふまれていれば…？）'));
     return;
   }
-  const karim = (owner.char.guests || []).includes('karim');
-  if (waiting) {
-    await run.runSteps(S('カリム', 'ぼくは、ここで待っているよ。\n今の時代の水の石を、ふんで！'));
-    return;
-  }
+  const karim = guestHere(run, WAIT6, 'karim');
+  if (waiting) return holdTalk(run);
   if (!karim) {
     await run.runSteps(N('足元の水の石が、ぼんやりと光った…。', '（今の時代の水の石は、だれもふんでいないようだ…）'));
     return;
   }
-  await run.runSteps([
+  await askGuestHold(run, WAIT6, 'karim', [
     ...N('足元の水の石が、ぼんやりと光った…。', '（今の時代の水の石は、だれもふんでいないようだ…）'),
     ...S('カリム', 'ぼくが、この石の上で待っていようか？\nその間に、今の時代の水の石をふんで！'),
-    ['choice', 'カリムに待ってもらう？', ['たのむ', 'やめる'], [
-      [['flag', WAIT6], ['sync'], ...S('カリム', '任せて！\n騎士は、待つのも仕事のうちさ。'), ...N('（カリムが、千年前の水の石の上で待っている。今の時代の水の石をふもう）')],
-      [],
-    ]],
-  ]);
+  ], 'カリムに待ってもらう？', [...S('カリム', '任せて！\n騎士は、待つのも仕事のうちさ。'), ...N('（カリムが、千年前の水の石の上で待っている。今の時代の水の石をふもう）')]);
 }
 const plateScript = (side) => Object.assign(() => [['call', (run) => plateCheck(run, side)]], { sameMap: true });
 

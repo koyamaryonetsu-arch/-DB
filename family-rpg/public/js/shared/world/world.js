@@ -81,6 +81,7 @@ import { migrateTacticsAll } from '../ai.js';
 import { repairObjective } from '../data/progress.js';
 import { rejoinYukina } from '../data/story-ch3.js';
 import { wagonLook } from './wagon.js';
+import { tidyHold, noteHoldMove, holdInteract } from './hold.js';
 import { medalSearchSteps, medalChestSteps } from './casino.js';
 import { ensureTmClears } from '../data/casino-tier.js';
 import { stepHazard } from './hazards.js';
@@ -645,6 +646,8 @@ export class GameWorld {
     setFlying(s, canFlyMap(pos.map) && (home ? !!home.fly : pos === c.pos && !!c.riding));
     const p = newParty(this, s.id);
     s.partyId = p.id;
+    const back = []; // 石の 上で 待って いた 仲間が もどった 知らせ（ちがう 階から・前の 版の しるし だけ）
+    tidyHold(this, p, back);
     syncParty(this, p);
     if (c.hp <= 0) c.hp = 1;
     const supportLog = c.supportLog || [];
@@ -654,6 +657,7 @@ export class GameWorld {
       party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), fly: !!s.flying,
     });
+    for (const text of back) this.send(s, { t: 'toast', text });
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
     this.broadcast({ t: 'chars', chars: this.charList() });
     this.broadcastPlayers();
@@ -942,6 +946,7 @@ export class GameWorld {
     s.stairGuard = null;
     setFlying(s, !!opts.fly && canFlyMap(mapId));
     if (notify) this.send(s, { t: 'setPos', map: mapId, x, y, dir: s.dir, seq: s.posSeq, fly: !!s.flying });
+    noteHoldMove(this, s); // 石の 上で 待って いた 仲間は、リーダーが その 階を 出ると もどって くる（world/hold.js）
     this.markDirty();
   }
 
@@ -1027,6 +1032,7 @@ export class GameWorld {
       runScript(this, s, n.script);
       return;
     }
+    if (msg.kind === 'hold') { holdInteract(this, s); return; } // 石の 上で 待って いる 仲間（world/hold.js）
     // 第150回: 第5部の 相棒（むいて 調べると 遊べる）
     if (msg.kind === 'buddy') { if (buddyNear(this, s)) runScript(this, s, 'c15a_buddy'); return; }
     if (msg.kind !== 'tile') return;

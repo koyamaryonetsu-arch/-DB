@@ -28,6 +28,7 @@ import { treasureAfterBattle } from './treasure.js';
 import { wipeGoldLoss, bankGold } from './bank.js';
 import { lureOn, lureGroup } from './field27.js';
 import { wagonShare, wagonBattleSwap } from './wagon.js';
+import { heldEntry } from './hold.js';
 import { growthSummary } from './growth.js';
 import { topLevel, battleTeamChars, expHatMult, wipeGuard } from './perks.js';
 import { wipeShare } from '../data/items-r81.js';
@@ -508,6 +509,8 @@ function finishBattle(world, ctx) {
   const res = b.result;
   const party = world.parties.get(ctx.partyId);
   const sessions = ctx.sids.map((sid) => world.sessions.get(sid)).filter(Boolean);
+  // 石の 上で 待って いる 仲間（全滅で 目を 覚ますと もどるので、先に 見て おく。world/hold.js）
+  const held = ctx.opts.solo ? null : heldEntry(world, party);
   // 第78回 3-10: 家族ミッション（技の 回数を 書きかえる 前に）
   missionBattle(world, ctx, sessions);
   // HP・MPを もどす
@@ -652,9 +655,13 @@ function finishBattle(world, ctx) {
       compRows.push(...g.lines);
       compNotes.push(...g.notes);
     };
-    for (const a of b.allies) {
-      const who = ctx.actorMap[a.id];
-      if (who?.type !== 'support' || !who.char) continue;
+    const mates = b.allies.map((a) => ctx.actorMap[a.id]).filter((who) => who?.type === 'support' && who.char);
+    // 石の 上で 待って いる 仲間も、戦った 仲間と 同じだけ（はなれた ことで 損を しない）
+    if (held && held.kind !== 'guest' && !mates.some((who) => who.char === held.char)) {
+      mates.push(held);
+      expLines.push(`${held.def.place}で待つ${held.char.name}も、同じ経験値をかくとく！`);
+    }
+    for (const who of mates) {
       if (who.kind === 'family') {
         if (who.char.ownerId) creditSupportOwner(world, who.char.ownerId, scaleExp(world.data.characters[who.char.ownerId], exp) * hat(who.char), gold, leaderName, catchLv);
         continue;
@@ -794,6 +801,7 @@ function finishBattle(world, ctx) {
       const who = ctx.actorMap[a.id];
       if (who && who.type !== 'human' && who.char) fullHeal(who.char);
     }
+    if (held) fullHeal(held.char);
   }
   // ずかん: ためした 属性を おぼえる（いっしょに たたかった 人 みんな）
   for (const m of sessions) noteTried(m.char, ctx.battle.tried);

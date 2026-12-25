@@ -75,6 +75,7 @@ import { paintFamilyShip } from './render/c12b-npc-art.js';
 import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view.js';
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
+import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
@@ -1086,6 +1087,7 @@ export class Field {
       this.game.net.send({ t: 'interact', kind: 'npc', id: npc.id });
       return true;
     }
+    if (holdFacing(this, fx, fy)) { this.game.net.send({ t: 'interact', kind: 'hold' }); return true; } // 石の 上で 待って いる 仲間
     if (buddyFacing(this, fx, fy)) { this.game.net.send({ t: 'interact', kind: 'buddy' }); return true; } // 第150回: 相棒と 遊ぶ
     this.game.net.send({ t: 'interact', kind: 'tile', x: tx, y: ty });
     return true;
@@ -1364,6 +1366,7 @@ export class Field {
     if (sing) objs.push({ y: sing.y, draw: () => this.drawAt(npcSprite('c9a_spica', 'down', this.walkFrame(false)), sing.x, sing.y, camX, camY) });
     // 第103回 A班: かげの 台の 上の アルゴル
     const alg = c11cAlgolOnPed(this);
+    holdObj2D(this, objs, camX, camY); // 石の 上で 待って いる 仲間
     if (alg && !this.hideGuests) objs.push({ y: alg.y, draw: () => this.drawAt(npcSprite('algol', 'down', this.walkFrame(false)), alg.x, alg.y, camX, camY) });
     // 第150回: 第5部（立って いる 物・草・首長・うしろの 人の 影）
     sceneObjs2D(this, ctx, objs, camX, camY, this.vw, this.vh);
@@ -1733,6 +1736,7 @@ export class Field {
     if (sing) out.push({ key: 'c9d:spica', canvas: npcSprite('c9a_spica', 'down', this.walkFrame(false)), x: sing.x, y: sing.y });
     // 第103回 A班: かげの 台の 上の アルゴル
     const alg = c11cAlgolOnPed(this);
+    holdEntity3D(this, out); // 石の 上で 待って いる 仲間
     if (alg && !this.hideGuests) out.push({ key: 'c11c:algol', canvas: npcSprite('algol', 'down', this.walkFrame(false)), x: alg.x, y: alg.y });
     (myVeh || this.stageView ? [] : this.myFollowers()).forEach((f, i) => {
       const tp = this.followPos(this.me, i);
