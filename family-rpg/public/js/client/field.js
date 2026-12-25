@@ -1658,7 +1658,7 @@ export class Field {
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir, 'p:' + o.sid, o.moving)
           : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
-      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
+      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ...(o.away ? { faint: true } : {}), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;

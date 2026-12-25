@@ -1123,6 +1123,9 @@ export class Field3D {
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
+      // うすい 人（通信が 切れて いる 家族。2D と おなじ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 人だけ さかいを 下げる（第158回）
+      const cutA = e.faint ? 0.5 * alpha : 0.5;
+      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; }
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
