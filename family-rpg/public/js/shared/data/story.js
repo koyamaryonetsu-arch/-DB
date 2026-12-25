@@ -59,6 +59,7 @@ import { wrapWeatherTalk } from './weather-talk.js';
 // 第37回 A: サファラ闘技場（しょりは world/arena.js）
 import { ARENA_SCRIPTS, ARENA_STORY_SCRIPTS } from './story-arena.js';
 // 第67回 A班: モンスター闘技場の 人（story-monarena-a.js）
+import { FD_SCRIPTS } from './story-fd.js';
 import { MONARENA_A_SCRIPTS } from './story-monarena-a.js';
 import { TRIAL_SCRIPTS } from './story-trials.js';
 // 第88回 G4班: 作品の ガチャガチャ・竜神の ほこら
@@ -710,6 +711,7 @@ export { comboUnlocked };
 
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。受付・観客。ひとりずつ）
 Object.assign(SCRIPTS, MONARENA_A_SCRIPTS);
+Object.assign(SCRIPTS, FD_SCRIPTS); // 家族ダンジョン
 
 // 第88回 G4班: 作品の ガチャガチャ・竜神の ほこら（world/gacha-r88.js。ひとりずつ）
 Object.assign(SCRIPTS, GACHA_R88_SCRIPTS);

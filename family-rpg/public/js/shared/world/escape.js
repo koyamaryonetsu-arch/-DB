@@ -14,6 +14,7 @@
 //   c.dungeonFrom … 外から ダンジョンに 入った ときの 外の 場所 { map, x, y, dir, in: 入った 地図 }
 //                   （placeSession で おぼえる。セーブに のこるので 読みこみなおしても 使える）
 import { MAPS, condOk } from '../maps/index.js';
+import { fdEscape } from './family-dungeon.js';
 import { warpKind, escapeMapOk, SCRIPT_ENTRY, SCRIPT_LINKS, UNDER_TOP } from '../data/warp-kinds.js';
 import { ITEMS } from '../data/items.js';
 import { itemCount, removeItem } from '../stats.js';
@@ -137,6 +138,9 @@ export function useEscapeItem(world, s, id, reply) {
     const note = secretEscape(world, s, it.name);
     return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${SD_NAME}の入口へもどってきた！\n${note}`);
   }
+  // 家族ダンジョンの 部屋: 使った 人だけ 広間へ
+  const fd = fdEscape(world, s);
+  if (fd) { removeItem(c, id, 1); return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${fd}`); }
   // 今は 使えない 所（道具は へらない）
   if (here.noEscape) return reply(false, noEscapeText(it.name, here));
   const to = dungeonExit(world, s);

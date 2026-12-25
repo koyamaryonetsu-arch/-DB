@@ -16,6 +16,7 @@ import { reportError } from '../errlog.js';
 import { paperPop } from './paper-pop.js';
 // 第88回 G3班: まぼろしの回廊の とびらの まど（rivals-r88.js）
 import { rivalPop } from './rivals-r88.js';
+import { fdPop } from './fd-pop.js';
 // 第6章: 時の砂時計の 砂の うず
 import { timeShiftFx, clearTimeShift } from '../time-shift.js';
 // 第117回 T班: 魔物の 卵の 絵（卵を もらう・かえる 所。ui/eggs.js）
@@ -177,6 +178,7 @@ export class ScriptPlayer {
       case 'say': return this.say(a[0] ? this.fill(a[0], msg) : null, this.fill(a[1], msg), msg.spectator);
       case 'choice':
         // 第76回: お仕事いらい板の はり紙は 大きな まど（client/ui/paper-pop.js）
+        if (a[3]?.kind === 'famdun') return fdPop(this, a[3], a[0], a[1], msg.spectator, msg.who); // 家族ダンジョンの 一覧
         if (a[3]?.kind === 'rival') return rivalPop(this, a[3], a[1], msg.spectator, msg.who);
         if (a[3] && typeof a[3] === 'object') return paperPop(this, a[3], a[1], msg.spectator, msg.who);
         return this.choice(this.fill(a[0], msg), a[1], msg.spectator, msg.who, a[2]);

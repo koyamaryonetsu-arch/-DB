@@ -271,5 +271,6 @@ test('お知らせ: ファイルに 書いた 数だけ ある（くっついて
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../public/js/shared/data/news.js', import.meta.url), 'utf8');
   const { NEWS: list } = await import('../public/js/shared/data/news.js');
-  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length);
+  const { FAMILY_DUNGEON_OPEN } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 : 0));
 });

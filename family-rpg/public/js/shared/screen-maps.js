@@ -13,6 +13,7 @@ export const knownChapter = (MAPS) => Object.keys(MAPS).reduce((n, id) => Math.m
 
 // その 人の 画面が、その 地図・台本を まだ 知らないか
 export function screenOld(s, id) {
+  if (/^famdun/.test(String(id || ''))) return !!s?.conn?.web && !s.conn.fd; // 家族ダンジョン（章の 番号が ない 地図）
   const need = chapterOfId(id);
   return need >= SCREEN_FROM && !!s?.conn?.web && !((s.conn.maps || 0) >= need);
 }

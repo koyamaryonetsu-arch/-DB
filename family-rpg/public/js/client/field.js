@@ -77,7 +77,9 @@ import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
 import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
-import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
+import { FD_LIST } from '../shared/data/family-dungeon.js';
+import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
+import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
@@ -243,6 +245,22 @@ function fineFace(sp, k, old) {
     if (old) for (const im of document.querySelectorAll('img')) if (im.src === old) im.src = u;
   });
 }
+// 広間の 扉（fd_d_番_o_★_名前）: 丸い 窓に、その ダンジョンの 主の 絵を 重ねる（絵が できるまでは 窓だけ）
+const doorCache = new Map();
+function fdDoorSprite(kind) {
+  if (doorCache.has(kind)) return doorCache.get(kind);
+  const base = fdProp(kind), art = kind.split('_')[3] === 'o' && FD_LIST[+kind.split('_')[2]]?.art, m = art && (monSmall(art, 34, false) || monsterCanvas(art, 0, true));
+  if (!m) return base;
+  const c = makeCanvas(base.width, base.height), x = c.getContext('2d'), r = base.res, k = Math.min(17 / m.width, 15.6 / m.height) * r;
+  Object.assign(c, { res: r, sw: base.sw });
+  x.drawImage(base, 0, 0); x.imageSmoothingEnabled = true;
+  x.drawImage(m, 31 * r - m.width * k / 2, 47.4 * r - m.height * k, m.width * k, m.height * k);
+  const q = m.getContext?.('2d')?.getImageData(m.width >> 2, m.height >> 1, m.width >> 1, 1).data;
+  if (q && !q.some((v, i) => i % 4 === 3 && v)) return base; // まだ 描けて いない
+  if (doorCache.size > 20) doorCache.clear();
+  doorCache.set(kind, c);
+  return c;
+}
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
   if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
@@ -251,9 +269,12 @@ export function npcSprite(kind, dir, frame) {
   const sky = skyNpcSprite(kind, dir, frame);
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
+  if (kind === 'fd_box' || kind === 'fd_box_open') return chestCanvas3d(kind === 'fd_box_open'); // 家族ダンジョンの 宝箱
+  if (kind.startsWith('fd_d_')) return fdDoorSprite(kind);
+  if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
   if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
   if (kind.startsWith('mon:')) {
-    const g = monSmall(kind.slice(4), 20, dir === 'right');
+    const g = monSmall(kind.slice(4), kind.startsWith('mon:fd_nushi') ? 34 : kind.startsWith('mon:fd_oni') ? 42 : 20, dir === 'right'); // 家族ダンジョンの 主は 大きく
     if (g) return g;
     const c = monsterCanvas(kind.slice(4), frame, true);
     if (dir !== 'right') return c;
@@ -589,7 +610,7 @@ export class Field {
     let { x: ix, y: iy } = controls.dir;
     const sky = this.game.sky;
     const flying = !!sky?.flying;
-    const canMove = controls.canMove && !sky?.blocksMove();
+    const canMove = controls.canMove && !sky?.blocksMove() && !this.qs?.h?.z; // z … 目を 回して いる（家族ダンジョンの 鬼ごっこ）
     if (!canMove || this.riding) { ix = 0; iy = 0; }
     // 第100回 A班: 星座の 星の 上で 線の 向きを 入れた → うかんで 進む（client/c11a-view.js）
     if (c11aInput(this, ix, iy, canMove)) { ix = 0; iy = 0; }
@@ -1434,6 +1455,7 @@ export class Field {
       ctx.fillRect(0, 0, this.vw, this.vh);
       // あかりの まわりは すこし あかるく
       ctx.globalCompositeOperation = 'lighter';
+      drawLit2D(this, camX, camY, na);
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const id = m.tiles[y * m.w + x];
         // 町の あかり・家の 入り口から もれる 光
@@ -1652,6 +1674,7 @@ export class Field {
         ctx.fillStyle = w;
         ctx.fillRect(px - r, py - r, r * 2, r * 2);
       };
+      drawLit3D(this, ctx, P, na);
       const x0 = Math.max(0, Math.floor(this.me.x - 18)), x1 = Math.min(m.w - 1, Math.floor(this.me.x + 18));
       const y0 = Math.max(0, Math.floor(this.me.y - 14)), y1 = Math.min(m.h - 1, Math.floor(this.me.y + 20));
       for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
@@ -1948,7 +1971,7 @@ export class Field {
 
   myFollowers() {
     const p = this.game.party;
-    if (!p || p.leader !== this.game.sid) return [];
+    if (!p || p.leader !== this.game.sid || this.map?.famOnly) return []; // famOnly … 家族ダンジョン（仲間は 入口で 待つ）
     const out = [];
     // 見た目装備（lookEquip）が あれば その 絵（shared/look-equip.js）
     for (const s of p.supports || []) out.push({ look: s.look, job: s.job, eq: shownEquip(s), mon: colorMon(s.species, s.color) });

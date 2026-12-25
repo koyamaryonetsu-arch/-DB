@@ -11,6 +11,7 @@ import { GameAudio, _TRACKS } from './audio.js';
 // 第77回 C: 場面で かわる 音楽（戦いの 曲・ピンチ・だん・ダンジョンの 深さ・昼夜・まわりの音）
 import { SceneAudio } from './audio-scene.js';
 import { MONSTERS } from '../shared/data/monsters.js';
+import { isFdMap } from '../shared/data/family-dungeon.js';
 import { Field } from './field.js';
 import { Hud, STAMPS } from './ui/hud.js';
 import { FieldMenu, openWorldMap } from './ui/menu.js';
@@ -409,6 +410,7 @@ export class Game {
   }
 
   refreshObjective() {
+    if (this.hud?.obj) this.hud.obj.hidden = isFdMap(this.field?.map?.id); // 家族ダンジョンの 中では 物語の 目標を 出さない（上の 1行だけ）
     const leader = this.visitingLeader();
     if (leader) this.hud.setObjective(this.party.objective, leader.name);
     else this.hud.setObjective(this.me?.objective);
@@ -529,6 +531,7 @@ export class Game {
         break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
+        if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
         break;
       case 'fly':
         this.sky.onFly(m);
@@ -627,7 +630,7 @@ export class Game {
         for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
         if (this.state !== 'field') break;
         this.audio.sfx('join');
-        const ok = await confirmBox(this.input, `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => this.audio.sfx(x));
+        const ok = await confirmBox(this.input, m.fd ? `カラーン、コローン…！\n${m.from}が、わいわいの門で呼んでいるよ。\n行く？` : `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, m.fd ? '行く！' : '入る！', '今はいい', (x) => this.audio.sfx(x));
         this.net.send({ t: 'party', action: ok ? 'accept' : 'decline' });
         break;
       }
