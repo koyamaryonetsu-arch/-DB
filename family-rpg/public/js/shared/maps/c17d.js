@@ -55,5 +55,6 @@ export function attachC17d(maps, open = PART5_C17D_OPEN) {
   for (const [id, name, x, y, art] of [['cap', 'ツリバリ船長', S.x + 5, S.y - 1, 'c15c_captain'], ['uki', 'ウキ', S.x + 7, S.y + 2, 'c15c_ukio'], ['omo', 'オモリ', S.x + 9, S.y, 'c15c_omori'], ['ree', 'リール', S.x + 6, S.y + 4, 'c15c_reel'], ['tik', 'チクタク', S.x + 9, S.y + 4, 'c15c_tick']]) add1(SHORE17.map, npc(`c17d_${id}`, name, [x, y], art, `c17d_x_${id}`, { show: on }));
   add1(SHORE17.map, npc('c17d_tsuma', TSUMA17, [S.x + 3, S.y + 5], 'monf:c17c_tsumamia~calm@84', 'c17d_x_tsuma', { show: on }));
   const h = CAVE_POS16A.boss; add1(C16A_MAP.cave, npc('c17d_nobose', 'ノボセ', [h.x, h.y], `monf:${C16A_BATTLE.nobose}~calm@132`, 'c17d_x_nobose', { big: true, show: after(C17D.morning) }));
+  for (const m of [d, maps[C17D_MAP.ship], maps[HILL17D.map]]) for (const n of m?.npcs || []) if (['c17d_bed', 'c17d_bed2', 'c17d_1024', 'c17d_ship'].includes(n.id)) n.noShadow = true; // 影は 甲板・丘の 絵の 側に 入って いる
   const f = maps[C17A_MAP.iron], q = IRON_POS17A.land; f?.npcs.push(npc('c17d_tags', '二枚の番号札', [q.x, q.y], 'c17dx_tag', 'c17d_x_tags', { show: after(C17D.clear) }));
 }

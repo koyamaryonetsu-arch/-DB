@@ -1,9 +1,9 @@
-// 「すべての 段で 切る」（test/cut-lib.mjs）の 幕の 表: 第5部 第3章（c17a〜c）。幕が 閉じて いる 間は node --import { C17D, C17D_LINE, C17D_MAP } from '../public/js/shared/maps/c17d-flags.js';
-import { MORN17D } from '../public/js/shared/maps/c17d-names.js';
-import { objective17d } from '../public/js/shared/data/c17d-objective.js';
-import ./test/c17c-open-hook.mjs test/cut-every.mjs c17a …
+// 「すべての 段で 切る」（test/cut-lib.mjs）の 幕の 表: 第5部 第3章（c17a〜c）。幕が 閉じて いる 間は node --import ./test/c17c-open-hook.mjs test/cut-every.mjs c17a …
 import { line, names } from './cut-acts-c15.mjs';
 import { C16D_ACT } from './cut-acts-c16.mjs';
+import { C17D, C17D_LINE, C17D_MAP } from '../public/js/shared/maps/c17d-flags.js';
+import { MORN17D } from '../public/js/shared/maps/c17d-names.js';
+import { objective17d } from '../public/js/shared/data/c17d-objective.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { C16D_LINE, C16D_MAP } from '../public/js/shared/maps/c16d-flags.js';
 import { C16D_MARK } from '../public/js/shared/maps/c16d-names.js';
@@ -14,7 +14,7 @@ import { IRON_POS17A as P, ROOM_POS17A as R } from '../public/js/shared/maps/c17
 import { C17B, C17B_LINE, C17B_MAP } from '../public/js/shared/maps/c17b-flags.js';
 import { C17B_MARK, GUESS17B } from '../public/js/shared/maps/c17b-names.js';
 import { HALL_POS17B as H, YARD_POS17B as Y, cradle17 } from '../public/js/shared/maps/c17b-rows.js';
-import { C17C, C17C_CALLS, C17C_MAP } from '../public/js/shared/maps/c17c-flags.js';
+import { C17C, C17C_CALLS, C17C_MAP, C17C_LINE } from '../public/js/shared/maps/c17c-flags.js';
 import { CALL17, TRIP17, SHORE17, left17 } from '../public/js/shared/maps/c17c-names.js';
 import { BACK_POS17C as K } from '../public/js/shared/maps/c17c-rows.js';
 import { objective17a } from '../public/js/shared/data/c17a-objective.js';
@@ -97,9 +97,9 @@ export const C17C_OWN = { ...C17C_ACT, id: 'c17c_own', picks: C17C_ACT.picks.map
 // ───── 第4幕（甲板から 野営地の 朝まで、1つの 入口で つづく。切れた 所に よって 甲板か 野営地へ） ─────
 const D4 = line(C17D_LINE);
 const on17d = async (h) => {
-  if (h.f(C17D.land) && h.s.map !== C17D_MAP.deck) return h.enter(MORN17D.map, { x: MORN17D.stand.x, y: MORN17D.stand.y + 9 }, MORN17D.stand);
+  if (h.f(C17D.land) && h.s.map !== C17D_MAP.deck) return h.enter(MORN17D.map, { x: 41, y: MORN17D.zone.y + MORN17D.zone.h }, { x: 41, y: MORN17D.zone.y + MORN17D.zone.h - 1 });
   if (h.s.map !== C17D_MAP.deck) { await h.talk(SHORE17.map, 'c17d_neck', 0); await h.quiet(); if (D4(C17D.morning)(h.f)) return null; }
-  await h.enter(C17D_MAP.deck, { x: 14, y: 27 }, { x: 14, y: 25 }); return h.until(() => h.f(C17D.morning), null, 2500);
+  await h.enter(C17D_MAP.deck, { x: 14, y: 26 }, { x: 14, y: 25 }); return h.until(() => h.f(C17D.morning), null, 2500);
 };
 export const C17D_ACT = {
   ...base, id: 'c17d', flags: [...new Set([...CH3B, ...C17C_LINE])], objective: objective17d, picks: [['乗れ」の形', 0], ['下りる？', 1]],

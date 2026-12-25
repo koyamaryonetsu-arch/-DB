@@ -122,7 +122,7 @@ const landScene = (cont) => [
 // ───── 6 船が 帰る・題 ─────
 const HL = HILL17D, SH = { x: HL.at.x + 0.5, y: HL.at.y + 0.9 }, HV = [SH.x, SH.y + 0.4];
 const hill = (more) => [['fade', 'out'], DAY, ['guestHide', false], ['teleport', HL.map, HL.stand.x + 0.5, HL.stand.y + 0.5, 'up'], ['hideNpc', 'c17d_ship'], ['look', ...HV], ...more];
-const ship = (on, o = {}) => act('sh', on ? 'c17dx_ship_on' : 'c17dx_ship', SH.x, SH.y, 'down', o);
+const ship = (on, o = {}) => act('sh', on ? 'c17dx_ship_on' : 'c17dx_ship', SH.x, SH.y, 'down', { shadow: false, ...o });
 const FX = F.door.x + 0.5, FY = F.door.y + 7, ROW = [[-3, -1.4], [-1.4, -2.2], [1.6, -2], [3.2, -1.2]];
 const titleScene = () => [
   ...hill([fx('end17_dawn'), ship(false, { lift: 8 })]), ['bgm', C17D_TRACKS.end], ['fade', 'in'], w(400), mv('sh', SH.x, SH.y, 1.5, { lift: 0, keepDir: true }), sfx('c15_stomp'), ['shake'], ...N('すとん。'), hush(1700),
