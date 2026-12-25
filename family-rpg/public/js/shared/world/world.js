@@ -45,7 +45,7 @@ import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
 // 第89回: 同じ ことわりの 文を 何回も 出さない 間
 import { JOIN_COOLDOWN_MS } from '../join-rule.js';
-import { runScript, runSteps, tickWaits, sceneWake } from './scripts.js';
+import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.js';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
 import { checkEvolve } from './scripts.js';
 import { serviceAction, menuAction } from './services.js';
@@ -81,7 +81,7 @@ import { migrateTacticsAll } from '../ai.js';
 import { repairObjective } from '../data/progress.js';
 import { rejoinYukina } from '../data/story-ch3.js';
 import { wagonLook } from './wagon.js';
-import { tidyHold, noteHoldMove, holdInteract } from './hold.js';
+import { tidyHold, noteHoldMove, holdTalkOwner, holdTalk } from './hold.js';
 import { medalSearchSteps, medalChestSteps } from './casino.js';
 import { ensureTmClears } from '../data/casino-tier.js';
 import { stepHazard } from './hazards.js';
@@ -1032,7 +1032,12 @@ export class GameWorld {
       runScript(this, s, n.script);
       return;
     }
-    if (msg.kind === 'hold') { holdInteract(this, s); return; } // 石の 上で 待って いる 仲間（world/hold.js）
+    // 石の 上で 待って いる 仲間（world/hold.js）
+    if (msg.kind === 'hold') {
+      const owner = holdTalkOwner(this, s);
+      if (owner) new ScriptRun(this, s, [s], [['call', holdTalk]], { owner, scriptId: 'hold_talk' }).start();
+      return;
+    }
     // 第150回: 第5部の 相棒（むいて 調べると 遊べる）
     if (msg.kind === 'buddy') { if (buddyNear(this, s)) runScript(this, s, 'c15a_buddy'); return; }
     if (msg.kind !== 'tile') return;

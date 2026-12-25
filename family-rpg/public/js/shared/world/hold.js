@@ -12,7 +12,6 @@ import { JOBS } from '../data/jobs.js';
 import { GUESTS } from '../data/shops.js';
 import { MONSTERS } from '../data/monsters.js';
 import { computeStats } from '../stats.js';
-import { ScriptRun } from './scripts.js';
 import { partyOf, syncParty, companionOf, famCopy, humanCharIds } from './party.js';
 import { wagonEntries } from './wagon.js';
 
@@ -216,15 +215,17 @@ async function startHold(run, f, x, lines) {
 // ゲストに たのめるか（リーダーと いっしょに その 地図に いる）
 export function guestHere(run, f, id) {
   const p = partyOf(run.world, run.owner);
-  return run.owner.map === HOLDS[f].at.map && !!p?.guests.some((g) => g.id === id);
+  if (!p || run.owner.map !== HOLDS[f].at.map || !(run.owner.char.guests || []).includes(id)) return false;
+  if (!p.guests.some((g) => g.id === id) && !holdOf(run.world, p)) syncParty(run.world, p); // ならびの 知らせが まだの 時
+  return p.guests.some((g) => g.id === id);
 }
 
-// 画面から: 石の 上の 人に 話しかけた（{ t: 'interact', kind: 'hold' }）
-export function holdInteract(world, s) {
+// 画面から: 石の 上の 人に 話しかけた（{ t: 'interact', kind: 'hold' }。world.js の onInteract）。もどり値 … 話の もちぬし（リーダー）／ null
+//   ※ scripts.js は ここで 読まない（scripts.js → 台本 → この ファイル と 輪に なり、サーバーが 立ち上がらなく なる）
+export function holdTalkOwner(world, s) {
   const p = partyOf(world, s), h = holdOf(world, p), L = p && world.sessions.get(p.leader);
-  if (!h || s.busy || h.def.at.map !== s.map || Math.hypot(h.def.at.x + 0.5 - s.x, h.def.at.y + 0.5 - s.y) > 3) return false;
-  new ScriptRun(world, s, [s], [['call', holdTalk]], { owner: L, scriptId: 'hold_talk', restart: true }).start();
-  return true;
+  if (!h || s.busy || h.def.at.map !== s.map || Math.hypot(h.def.at.x + 0.5 - s.x, h.def.at.y + 0.5 - s.y) > 3) return null;
+  return L;
 }
 
 // 画面へ（パーティーの 知らせ。party.js の partyState）: 石の 上に 立つ 人
