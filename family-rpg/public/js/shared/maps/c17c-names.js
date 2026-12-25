@@ -19,7 +19,7 @@ const H = RUN_POS15D.hill, beach = C15A_MAP.beach, val = C16A_MAP.valley;
 export const CALL17 = {
   camp: { map: beach, stand: { x: 43, y: 40 }, zone: { x: B.campRect.x - 1, y: B.campRect.y - 1, w: B.campRect.w + 2, h: B.campRect.h }, no: '002', inst: '木の音', keys: ['camp'] },
   beach: { map: beach, stand: { x: 24, y: 31 }, zone: { x: 20, y: 24, w: 8, h: 14 }, no: '001', inst: '波のような音', keys: ['beach'] },
-  river: { map: beach, stand: { x: 44, y: 47 }, zone: { x: 38, y: 47, w: 18, h: 2 }, no: '003', inst: '笛の音', keys: ['river'] },
+  river: { map: beach, stand: { x: 44, y: 45 }, zone: { x: 38, y: 45, w: 18, h: 4 }, no: '003', inst: '笛の音', keys: ['river'] },
   hill1: { map: C15D_MAP.run, stand: { x: H.x, y: H.y }, zone: { x: H.x - 14, y: H.y - 9, w: 28, h: 18 }, no: '012', inst: '角笛の音', keys: ['hill1'] },
   cave: { map: beach, stand: { x: 33, y: 68 }, zone: { x: 28, y: 66, w: 13, h: 3 }, no: '005', inst: '貝の笛の音', keys: ['cave'] },
   valley1: { map: val, stand: { x: 36, y: 49 }, zone: { x: 24, y: 47, w: 26, h: 5 }, no: '021', inst: '小さな太鼓', keys: ['valley1'] },
@@ -35,7 +35,7 @@ export const SHORE17 = { map: beach, stand: { x: 26, y: 15 }, zone: { x: 20, y: 
 // どの 所が、どの 名前で 色を とりもどすか（null … はじめから 色が ある ＝ 太鼓の 村・船の 中・遠い 海）
 export function place17(map, x = 0, y = 0) {
   if (!map?.c15 || map.under16 || map.id === C15C_MAP.village || /^c17|^c15a_sea$/.test(map.id)) return null;
-  if (map.id === beach) { const R = B.campRect; return x >= R.x - 2 && x < R.x + R.w + 2 && y >= R.y - 2 && y < R.y + R.h - 1 ? 'camp' : y >= 58 ? 'cave' : y >= 46 && x >= 30 ? 'river' : 'beach'; }
+  if (map.id === beach) { const R = B.campRect; return x >= R.x - 2 && x < R.x + R.w + 2 && y >= R.y - 2 && y < 45 ? 'camp' : y >= 58 ? 'cave' : y >= 45 && x >= 30 ? 'river' : 'beach'; }
   if (/^c15a_cave/.test(map.id)) return 'cave';
   if (map.id === C15D_MAP.run) return 'hill1';
   if (map.id === val || /^c16a_cave/.test(map.id)) return 'valley1';

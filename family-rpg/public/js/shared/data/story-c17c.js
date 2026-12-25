@@ -46,7 +46,7 @@ export const callOut = (key, tail = 'ー！') => [
   ['call', async (run) => { const one = run.everyone.length < 2; await run.runSteps([sfx(one ? 'c15_kyu' : 'item'), ...(one ? N(`「{n:${key}}${tail}」\n{buddy}も、「きゅ！」と呼んだ。`) : N(`「{n:${key}}${tail}」`))]); }],
 ];
 // 魔物の こまかい 絵を 先に かいて おく（出て くる 時に まにあう ように）・場面で 役者が 出る 間 しまう 物
-const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), hill1: ready('c15d_king'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe') };
+const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe') };
 const FLOATS = ['c17c_f_pot'];
 // 舞台: 1度 暗く して、その 所へ（よぶ 前の 番号の 色の まま）
 const DAY = ['night', 'day'], NOW = ['night']; // 朝の お話（夜に 遊んで いても 明るく）
@@ -109,22 +109,23 @@ const beachScene = () => [
 // 川「003」: 名前が、一字ずつ 落ちて くる
 const RS = CALL17.river.stand;
 const riverScene = () => [
-  ...stage('river', [RS.x + 1, RS.y + 1], [act('rv', 'c17cx_ribbon', RS.x + 1, RS.y + 3, 'down', { lift: 2.6, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 5, RS.y + 1.4, 'left')]),
+  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 1, RS.y + 4, 'down', { lift: 2.6, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 4.6, RS.y - 0.6, 'left')]),
   ...N('川が、空へ上っていた。\n長いリボンみたいに、ゆれている。', '魚が、頭の上を泳ぐ。首長の子が\n首を伸ばしても、水に届かない。'),
   ['call', async (run) => { if (!landEntry('river')) await run.runSteps([...S(CZ, 'ここ、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]]); }],
   ...callOut('river'), hush(600),
-  ['call', async (run) => { const l = [...landName('river')]; await run.runSteps([...l.flatMap((ch, i) => [act(`ch${i}`, `c17cx_drop`, RS.x - 2.4 + i * 0.9, RS.y + 2.6, 'down', { lift: 3 }), mv(`ch${i}`, RS.x - 2.4 + i * 0.9, RS.y + 2.6, 6, { lift: 0, keepDir: true }), sfx('c15_splash')]), ...N(`${l.map((ch) => `${ch}。`).join('…')}`), ...l.map((_, i) => ['remove', `ch${i}`])]); }],
+  ['call', async (run) => { const l = [...landName('river')]; await run.runSteps([...l.flatMap((ch, i) => [act(`ch${i}`, `c17cx_drop`, RS.x - 2.4 + i * 0.9, RS.y + 4.4, 'down', { lift: 3 }), mv(`ch${i}`, RS.x - 2.4 + i * 0.9, RS.y + 4.4, 6, { lift: 0, keepDir: true }), sfx('c15_splash')]), ...N(`${l.map((ch) => `${ch}。`).join('…')}`), ...l.map((_, i) => ['remove', `ch${i}`])]); }],
   ...gone('rv'), sfx('c15_stomp'), ...mark(C17C_CALLS.river), ...N('すとん。\n川が、元の所に座った。'), sfx('c15_splash'), ...N('首長の子が、ごくごく飲んだ。\n…けぷっ。'), ...S(SP, 'いい、お返事。'), ...gone('nk'), ...after('river'),
 ];
 // 丘「012」: 最初に 返事を するのは、だれ？
 const HS = CALL17.hill1.stand;
+const KG = { x: HS.x - 2.8, y: HS.y - 1.4 }; // 王（絵は render/c15d-king.js。役者の 名前は king）
 const hillScene = () => [
-  ...stage('hill1', [HS.x, HS.y - 2], [act('kg', 'mon:c15d_king', HS.x - 2.6, HS.y - 1, 'down', { lift: 1.4, live: 'light' }), act('eg', 'c15d_egg_item', HS.x - 2.2, HS.y - 0.8, 'down', { lift: 2.2, live: 'light', shadow: false })]),
+  ...stage('hill1', [HS.x, HS.y - 2], [act('king', 'c15dx_king_shut', KG.x, KG.y - 2.6, 'right', { shadow: false }), act('eg', 'c15d_egg_item', KG.x + 1.6, KG.y, 'down', { lift: 3.4, live: 'light', shadow: false })]),
   ...N('大あごの王が、丘の上に\nぷかりと浮いている。', '卵を、大事にかかえたまま。'), ...callOut('hill1'),
   ['call', async (run) => { const l = [...landName('hill1')]; await run.runSteps([hush(500), ...N(`…${landName('hill1')}ー。\n……${l.at(-1)}ー。`)]); }], hush(700),
-  sfx('c15_knock'), ...N('こつん。'), ...S(SP, '卵ちゃんが、一番だ！'), ...N('王が、ぱちっと目を開けた。'),
-  mv('kg', HS.x - 2.6, HS.y - 1, 9, { lift: 0, keepDir: true, nowait: true }), mv('eg', HS.x - 2.2, HS.y - 0.8, 9, { lift: 0.9, keepDir: true }), sfx('c15_stomp'), ['shake'], ...mark(C17C_CALLS.hill1), ...N('ずしーーん！！', 'しりもち。卵は、ちゃんと\n両手の上。王は、遠くを見た。'),
-  ...S(NO, '…転んでない、という顔だ。\n見なかった事にしてやれ。'), ...gone('kg', 'eg'), ...after('hill1'),
+  sfx('c15_knock'), ...N('こつん。'), ...S(SP, '卵ちゃんが、一番だ！'), act('king', 'c15dx_king', KG.x, KG.y - 2.6, 'right', { shadow: false }), ...N('王が、ぱちっと目を開けた。'),
+  mv('king', KG.x, KG.y, 12, { keepDir: true, nowait: true }), mv('eg', KG.x + 1.6, KG.y, 9, { lift: 0.9, keepDir: true }), sfx('c15_stomp'), ['shake'], ...mark(C17C_CALLS.hill1), ...N('ずしーーん！！', 'しりもち。卵は、ちゃんと\n両手の上。王は、遠くを見た。'),
+  ...S(NO, '…転んでない、という顔だ。\n見なかった事にしてやれ。'), ...gone('king', 'eg'), ...after('hill1'),
 ];
 // 巻き貝「005」: 声が、ぐるぐる 上って いく
 const VS = CALL17.cave.stand;
