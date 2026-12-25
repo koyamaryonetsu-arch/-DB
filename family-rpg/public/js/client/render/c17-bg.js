@@ -134,7 +134,7 @@ function skyBack(x, hor) {
   heap(x, hor + 3, 3, 0.7, ['#c8d6e2', '#eef4f8'], 0);
 }
 function skyFloor(x, hor) { // 乗れる 雲
-  x.fillStyle = grad(x, hor, BH, '#eef4f8', '#d4e2ec'); x.fillRect(0, hor + 2, BW, BH - hor); heap(x, hor + 8, 2, 0.9, ['#c4d4e2', '#f2f7fa'], 0); heap(x, hor + 17, 2, 1.2, ['#c4d4e2', '#f4f8fb'], 0); oval(x, 128, hor + 30, 104, 17, '#f8fbfc');
+  x.fillStyle = grad(x, hor, BH, '#eef4f8', '#d4e2ec'); x.fillRect(0, hor + 2, BW, BH - hor); heap(x, hor + 8, 2, 0.9, ['#c4d4e2', '#f2f7fa'], 0); heap(x, hor + 17, 2, 1.2, ['#c4d4e2', '#f4f8fb'], 0);
   for (const [l, y, s] of [[[[-8, 0], [8, 6], [28, 11], [46, 15]], hor + 46, 1.2], [[[264, 0], [248, 6], [228, 11], [210, 15]], hor + 46, 1.2]]) { for (const [a, d] of l) oval(x, a, y + d, 13 * s, 8 * s, '#c0d0e0'); for (const [a, d] of l) oval(x, a - 1, y + d + 1, 12.2 * s, 7.4 * s, '#fafcfd'); }
 }
 
@@ -159,4 +159,6 @@ function deckFloor(x, hor) {
 
 const BACK = { c17a_iron: ironBack, c17b_cradle: cradleBack, c17b_garden: gardenBack, c17c_land: landBack, c17c_sky: skyBack, c17d_deck: deckBack }, FLOOR = { c17a_iron: ironFloor, c17b_cradle: cradleFloor, c17b_garden: gardenFloor, c17c_land: landFloor, c17c_sky: skyFloor, c17d_deck: deckFloor };
 export const drawC17Bg = (x, d, hor) => BACK[d.deco](x, hor, !!d.night);
-export const drawC17FloorBg = (x, d, hor) => FLOOR[d.deco](x, hor, !!d.night);
+// 白い 2まいは、まん中だけ うすい 水色の かげ（白い 文字・回復の 光・白い 魔物が 見えるように）
+const CALM = { c17c_land: '120,150,182', c17c_sky: '104,142,184' };
+export const drawC17FloorBg = (x, d, hor) => { FLOOR[d.deco](x, hor, !!d.night); if (!CALM[d.deco]) return; x.save(); x.translate(128, hor - 4); x.scale(1, 0.62); const g = x.createRadialGradient(0, 0, 20, 0, 0, 132); for (const [u, a] of [[0, 0.44], [0.5, 0.34], [1, 0]]) g.addColorStop(u, `rgba(${CALM[d.deco]},${a})`); x.fillStyle = g; x.fillRect(-132, -132, 264, 264); x.restore(); };
