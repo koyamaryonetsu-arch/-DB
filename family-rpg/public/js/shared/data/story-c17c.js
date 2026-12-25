@@ -47,7 +47,7 @@ export const callOut = (key, tail = 'ー！') => [
   ['call', async (run) => { const one = run.everyone.length < 2; await run.runSteps([sfx(one ? 'c15_kyu' : 'item'), ...(one ? N(`「{n:${key}}${tail}」\n{buddy}も、「きゅ！」と呼んだ。`) : N(`「{n:${key}}${tail}」`))]); }],
 ];
 // 魔物の こまかい 絵を 先に かいて おく（出て くる 時に まにあう ように）・場面で 役者が 出る 間 しまう 物
-const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe~calm'), hill1: [['monReady', 'c15dx_king', 3000]] };
+const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe~calm'), hill1: [['monReady', 'c15dx_king', 6000]] };
 const FLOATS = ['c17c_f_pot'], HIDE = { mt: ['c16a_bather', 'c16a_bather_kid', 'c16_bath0', 'c16_bath1', 'c16_bath2', 'c16_bath3'] }; // 場面の 間 かくす 人（湯に つかる 竜は、文の 箱の うしろに すける）
 // 舞台: 1度 暗く して、その 所へ（よぶ 前の 番号の 色の まま）
 const DAY = ['night', 'day'], NOW = ['night']; // 朝の お話（夜に 遊んで いても 明るく）
@@ -111,7 +111,7 @@ const beachScene = () => [
 // 川「003」: 名前が、一字ずつ 落ちて くる
 const RS = CALL17.river.stand;
 const riverScene = () => [
-  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 8.8, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
+  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 8.8, live: 'river', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
   ...N('川が、空へ上っていた。\n長いリボンみたいに、ゆれている。', '魚が、頭の上を泳ぐ。首長の子が\n首を伸ばしても、水に届かない。'),
   ['call', async (run) => { if (!landEntry('river')) await run.runSteps([...S(CZ, 'ここ、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]]); }],
   ...callOut('river'), hush(600),

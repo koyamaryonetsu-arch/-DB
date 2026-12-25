@@ -1012,6 +1012,7 @@ export class Field {
   liveLift(a) {
     if (!a.live) return a.lift || 0;
     if (a.live === 'held') return (a.lift || 0) / (this.view === '3d' ? 0.574 : 1); // 第3章: 立てた 絵（王）の 手に のる 物。2.5D でも 画面での 高さを そろえる
+    if (a.live === 'river') return (a.lift || 0) - (this.view === '3d' ? 0 : 2.5) + Math.sin(this.time / 435) * 0.11; // 第3章: 空へ 上る 川（2D では 上へ 出すぎない ように）
     const t = this.time / 1000 + a.id.length * 1.7 + a.id.charCodeAt(a.id.length - 1) * 0.37;
     return (a.lift || 0) + (a.live === 'light' ? Math.sin(t * 2.3) * 0.11 : a.live === 'steam' ? (t * 0.55 % 1) * 0.6 : Math.max(0, Math.sin(t * 1.9)) * 0.05);
   }
