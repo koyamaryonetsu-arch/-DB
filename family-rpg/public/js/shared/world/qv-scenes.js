@@ -106,7 +106,7 @@ function kit(world, g) {
       const q = QV_MEET_BY_ID[g.id];
       g.over = true; // 場面の おわりまで 物は そのまま・魔物も 出ない
       const again = !g.os.char.flags?.[qvFlag.on(g.id)];
-      g.ending = [...steps, ...(again ? [['sfx', 'sparkle'], ['say', null, '（楽しく遊んだ！）']] : [...rewardSteps(q), ...after]), ['call', () => { g.os.qvAgain = null; g.dead = true; }]];
+      g.ending = [...steps, ...(again ? [['sfx', 'sparkle'], ['say', null, '（楽しく遊んだ！）']] : [...rewardSteps(q, 'away'), ...after]), ['call', () => { g.os.qvAgain = null; g.dead = true; }]];
       return true;
     },
     // 同じ マップの 中で 動かす（だるまさんがころんだの 最初の 線 など）

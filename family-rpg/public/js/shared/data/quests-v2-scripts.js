@@ -72,13 +72,13 @@ function vehicleGift(id) {
     run.say(`${run.who()}は${QV_VEHICLES[id].name}をもらった！\n（メニューの「乗り物」で、走る時に乗れる）`);
   }];
 }
-// ごほうび（お金・品・乗り物・卵・しょうごう）。q … QV_MEET か QV_WANTED の 1つ
-export function rewardSteps(q) {
+// ごほうび（お金・品・乗り物・卵・しょうごう）。q … QV_MEET か QV_WANTED の 1つ・to 'away' … 遊びの 終わりに ちょうど 切れて いた 人にも（world/scripts.js の owed）
+export function rewardSteps(q, to) {
   const r = q.reward;
   return [
     ['flag', qvFlag.done(q.id)], ['unflag', qvFlag.on(q.id)],
-    ...(r.gold ? [['gold', r.gold]] : []),
-    ...(r.items || []).map(([id, n]) => ['item', id, n]),
+    ...(r.gold ? [['gold', r.gold, to]] : []),
+    ...(r.items || []).map(([id, n]) => ['item', id, n, to]),
     ...(r.vehicle ? [vehicleGift(r.vehicle)] : []),
     ...(r.egg ? [['call', (run) => QV_HOOKS.egg?.(run, r.egg)]] : []),
     ['sfx', 'sparkle'],

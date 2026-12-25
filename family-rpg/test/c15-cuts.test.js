@@ -63,14 +63,14 @@ async function back(world, P, p) {
 const wait = async (world, P, ok, max = 1500) => { for (let i = 0; i < max && !ok(); i++) await step(world, bots(P)); await quiet(world, bots(P)); return !!ok(); };
 
 for (const n of [1, 2]) {
-  test(`背中の 朝の 文で 切れて、3分より 長く もどらない（${n}人）: 岩で つづきが 始まり、鳥の ボスまで 行ける`, async () => {
+  test(`背中の 朝の すぐ あと、岩の 話で 切れて、3分より 長く もどらない（${n}人）: 岩で つづきが 始まり、鳥の ボスまで 行ける`, async () => {
     const { world, P, c } = await family(15800 + n, n, HERD), [a] = P;
     await put(P, C15B_MAP.back, BP.bed.x, BP.bed.y + 1); await step(world, bots(P), 5);
     sc(world, c, 'c15b_day').st.ph = 'night';
     sceneUse(world, a.bot.s);
-    await cutAt(world, P, '岩が、見えます');
+    await cutAt(world, P, '大きな影が岩の上を');
     await long(world, P.slice(1));
-    assert.ok(c.flags[C15B.back] && !c.flags[C15B_MARK.land], '朝の しるしだけ 付いて いる');
+    assert.ok(c.flags[C15B.back] && !c.flags[C15B_MARK.land], '朝の しるしだけ 付いて いる（岩の 話の とちゅう）');
     if (n === 2) { assert.ok(!P[1].bot.s.busy, 'のこった 人は 動ける'); assert.equal(P[1].c.objective, objective15b((f) => !!P[1].c.flags[f]), 'のこった 人の 目標も 今の 文'); }
     await back(world, P, a);
     assert.equal(c.objective, C15B_OBJ.back, '目標は「岩の 上へ」');
@@ -126,8 +126,9 @@ test('太鼓の 村: 5つ目の 言葉の あとで 切れた・もう 止まっ
     // 2人の 時は、話を 進める 人（リーダーでない 方）が 切れる
     const p = P.at(-1); if (n === 2) world.placeSession(a.bot.s, C15C_MAP.village, V.arrive.x + 0.5, V.arrive.y + 0.5, 'up', true);
     sc(world, c, 'c15c_words').st.s[5].done = true;
-    await cutAt(world, [p], '「食べよう」だった', p); assert.ok(c.flags[SIG[4]] && !c.flags[C15C.words], 'しるしだけ');
-    if (n === 1) { await long(world); await back(world, P, a); await put(P, C15C_MAP.village, w.x, w.y + 1); } else { for (let i = 0; i < 1800; i++) await step(world, [a.bot]); assert.ok(!c.flags[C15C.words], '切れた 人の つづきを 待つ'); await long(world, [a]); }
+    await cutAt(world, [p], '「食べよう」だった', p); assert.ok(!c.flags[SIG[4]] && !c.flags[C15C.words], '読み終わるまで しるしは 付かない');
+    if (n === 1) { await long(world); await back(world, P, a); await put(P, C15C_MAP.village, w.x, w.y + 1); } else { for (let i = 0; i < 1800; i++) await step(world, [a.bot]); assert.ok(!c.flags[C15C.words], '切れた 人の つづきを 待つ'); await long(world, [a]); await put([a], C15C_MAP.village, w.x, w.y + 1); }
+    await step(world, n === 1 ? bots(P) : [a.bot], 5); sc(world, c, 'c15c_words').st.s[5].done = true; // もう 1度 合図を 覚えて
     assert.ok(await wait(world, n === 1 ? P : [a], () => c.flags[C15C.words] && sc(world, c, 'c15c_feast')), `${n}人`); assert.equal(c.objective, objective15c((f) => !!c.flags[f]));
   }
   for (const f of [SIG, [...SIG, C15C.words]]) {
