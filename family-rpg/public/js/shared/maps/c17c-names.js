@@ -1,5 +1,5 @@
 // 第5部 第3章 第3幕「名前が消える朝」の 小さな しるし・場所・番号（第159回 物語の 係）※ ネタバレ注意。フラグ・id は セーブに のこるので かえない
-import { C17C, C17C_CALLS, C17C_HOME, C17C_NEED } from './c17c-flags.js';
+import { C17C, C17C_CALLS, C17C_HOME, C17C_NEED, PART5_C17C_OPEN } from './c17c-flags.js';
 import { C15A_MAP } from './c15a-flags.js';
 import { C15C_MAP } from './c15c-flags.js';
 import { C15D_MAP } from './c15d-flags.js';
@@ -42,7 +42,10 @@ export function place17(map, x = 0, y = 0) {
   if (/^c16[bc]_/.test(map.id)) return 'mt';
   return 'rest';
 }
-export const pale17 = (map, x, y, has) => { if (!has(C17C_NEED) || has(C17C_HOME)) return false; const k = place17(map, x, y); return !!k && !has(C17C_CALLS[k] || C17C.rest); };
+export const pale17 = (map, x, y, has, open = PART5_C17C_OPEN) => { if (!open || !has(C17C_NEED) || has(C17C_HOME)) return false; const k = place17(map, x, y); return !!k && !has(C17C_CALLS[k] || C17C.rest); };
+// 番号の 大地では、竜たちは 浮いて ねて いる: 歩いて いる 魔物は、船の 荷物に 見える（戦いも 荷物と。world/battles.js）。指名手配・めずらしい 魔物は その まま
+export const PARCEL17 = 'c17c_parcel';
+export const parcel17 = (map, s, has) => (!s.w && !s.nu && !s.qv && s.sp !== 'kirakira' && pale17(map, Math.floor(s.x), Math.floor(s.y), has) ? PARCEL17 : s.sp);
 // 場所の 名前の かわりに 見える 番号（見せ方だけ。名前の データには さわらない）
 const NO = { c15a_grass: '004', c15b_sea: '006', c15b_rock: '007', c15b_nest: '008', c15c_jungle: '009', c15c_fall: '010', c15c_cove: '011', c15d_bone: '013', c15d_deep: '014', c16a_road: '020' };
 const KIND = { camp: '拠点', beach: '海岸', river: '川', cave: '貝', hill1: '丘', valley1: '谷', mt: '山' };

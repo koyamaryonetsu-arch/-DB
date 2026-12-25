@@ -16,18 +16,18 @@ addScenes({
     want: (c) => !!c.flags?.[C17C.float] && !c.flags?.[C17C.act3],
     init(g) { g.live = true; g.st = { did: new Set(), air: new Map(), q: [], qt: 600 }; g.st.q.push([R.neck, 2600]); },
     tick(g, dt, k) {
-      const st = g.st, say = (id, text, t = 2400) => { if (!st.did.has(id)) { st.did.add(id); st.q.push([text, t]); } };
-      if ((st.qt -= dt) <= 0 && st.q.length) { const [t, ms] = st.q.shift(); st.qt = ms + 150; k.say(t, ms); }
+      const st = g.st, say = (id, text, t = 1700) => { if (!st.did.has(id)) { st.did.add(id); st.q.push([text, t]); } };
+      if ((st.qt -= dt) <= 0 && st.q.length) { const [t, ms] = st.q.shift(); st.qt = ms; k.say(t, ms + 200); }
       for (const [id, t] of st.air) if (t - dt <= 0) st.air.delete(id); else st.air.set(id, t - dt);
       for (const s of k.parts) {
         const h = P.hops[seg(s.y)]; if (h && st.air.has(s.id) === false && s.y < h.y + HOP17) { // とぶ。つづけて 2回 とばない
-          st.air.set(s.id, 700); k.pop(s.x, s.y - 1.4, 'ぴょん！', 900); k.put(s, h.to.x + 0.5, h.to.y + 0.5, 'up'); k.sfx('c15_stomp'); if (h.k === 'mofu') k.sfx('c15b_rustle'); say(h.k, R[h.k], h.k === 'hand' ? 3200 : 2400);
-          if (h.k === 'mofu') say('high', `${s.char.name}「${R.high}」`, 1500); if (h.k === 'doro') say('wave', R.wave, 2400);
+          st.air.set(s.id, 700); k.pop(s.x, s.y - 1.4, 'ぴょん！', 900); k.put(s, h.to.x + 0.5, h.to.y + 0.5, 'up'); k.sfx('c15_stomp'); if (h.k === 'mofu') k.sfx('c15b_rustle'); if (!st.did.has(h.k)) { st.q = []; st.qt = 0; } say(h.k, R[h.k], h.k === 'hand' ? 2600 : 1500); // 新しい 友だちの 文を、すぐに
+          if (h.k === 'mofu') say('high', `${s.char.name}「${R.high}」`, 1200); if (h.k === 'doro') say('wave', R.wave, 2000);
         }
       }
     },
     use: () => false,
     objs: () => [],
-    hud(g, k, s) { const h = { t: '船まで、登ろう！' }; if (!s) return h; const i = seg(s.y), to = P.hops[i] ? { x: P.hops[i].to.x + 0.5, y: P.hops[i].y } : { x: P.stand.x + 0.5, y: END }; return { ...h, n: NAME[i], g: Math.max(0, Math.min(1, (START - s.y) / (START - END))), c: '#ffd86a', s: `${arrowTo(s, to)}　${i ? '友達の背中を、走れ！' : '首の上を、まっすぐ走れ！'}` }; },
+    hud(g, k, s) { const h = { t: '船まで、登ろう！' }; if (!s) return h; const i = seg(s.y), to = P.hops[i] ? { x: P.hops[i].to.x + 0.5, y: P.hops[i].y } : { x: P.stand.x + 0.5, y: END }; return { ...h, n: NAME[i], g: Math.max(0, Math.min(1, (START - s.y) / (START - END))), c: '#ffd86a', s: `${arrowTo(s, to)}　${i ? '友達の背中を、走れ！' : '首の上を、走れ！'}` }; },
   },
 });

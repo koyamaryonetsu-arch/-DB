@@ -159,7 +159,7 @@ function restScene(run) {
   if (!l.length) return [sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), ...end];
   const keys = [...l.flatMap((k) => CALL17[k].keys), ...Object.keys(LAND).filter((k) => k !== 'buddy' && k !== 'keeper' && landEntry(k) && !Object.values(CALL17).some((q) => q.keys.includes(k)))].slice(0, 8);
   const all = [...S(CZ, '残りは、わたしが、\n地図から呼びます。せーのっ！'), ...keys.flatMap((k) => [sfx('c15b_rustle'), ...N(`「{n:${k}}ー！」`)]), sfx('sparkle'), ...N('札が、ぱたぱたぱた、と裏返る。\n遠くで、ぽっ、ぽっ、と色がともる。'), ...S(CZ, '…はあ、はあ。\n全部、言えました！')];
-  return [['choice', `あと${KANA[l.length]}。残りは…`, ['チズに、まかせる', '全部、自分たちで呼ぶ'], [[...all, ...end], [...mark(C17C_MARK.own), ...S(CZ, 'わかりました！\n行ってらっしゃい！'), obj(), offer(null)]]]];
+  return [['choice', `あと${KANA[l.length]}。残りは…`, ['チズに、まかせる', '全部、自分たちで呼ぶ'], [[...all, ...end], [...mark(C17C_MARK.own), ...S(CZ, '分かりました！\n行ってらっしゃい！'), obj(), offer(null)]]]];
 }
 
 // ───── 2 海岸の 上 ─────
@@ -216,7 +216,8 @@ const floatScene = () => [
 ];
 // ───── 3 友だちの 背中 ─────
 function climb() { return [['choice', '首長が「乗れ」の形をしている。', ['乗る！', 'もう少し、待ってもらう'], [[['fade', 'out'], ['teleport', C17C_MAP.back, BACK_POS17C.arrive.x, BACK_POS17C.arrive.y, 'up'], ['fade', 'in']], []]]]; }
-export const C17C_NEXT = { steps: () => [['fade', 'out'], ['teleport', SHORE17.map, B.x + 1, B.y + 3, 'down'], ['fade', 'in']] }; // 第4幕（星の 甲板）が、題の あとへ そのまま つなぐ 所。閉じて いる 間は 海岸へ
+const DOWN = [['fade', 'out'], ['teleport', SHORE17.map, B.x + 1, B.y + 3, 'down'], ['fade', 'in']];
+export const C17C_NEXT = { steps: () => DOWN }; // 第4幕（星の 甲板）が、題の あとへ そのまま つなぐ 所。閉じて いる 間は 海岸へ
 const topScene = () => [
   ['bgm', null], ['fade', 'out'], ['teleport', C17C_MAP.back, BACK_POS17C.stand.x, BACK_POS17C.stand.y, 'up'], ['look', BACK_POS17C.stand.x + 0.5, BACK_POS17C.stand.y - 3], ['fade', 'in'], w(500), ...N('見上げると、大きな船の底。\n明かりが、だいだい色だ。'), ...S(TM, 'まもなく、星の甲板でーす！'), hush(700),
   ['chapter', C17C_TITLE.act, 'クリア！'], sfx('c15c_tap'), hush(900), ['fade', 'out'], ...mark(C17C.act3), obj(), ['look'], ['fade', 'in'], ['bgm', 'resume'], ['call', async (run) => { await run.runSteps(C17C_NEXT.steps(run)); }],
@@ -239,6 +240,7 @@ export function c17cScripts(open) {
     c17c_rest_event: on((x) => { const n = left17(x.flag).length; return !x.flag(C17C.start) || x.flag(C17C.rest) || (n && (n > CHIZU17 || x.flag(C17C_MARK.own))) ? [] : [['call', async (run) => { await run.runSteps(restScene(run)); }]]; }),
     c17c_ship_event: on(shoreEvent),
     c17c_climb_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? climb() : [])),
+    c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['下りる', '登る'], [DOWN, []]]] : [])),
     c17c_top_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? topScene() : [])),
     c17c_guide: on((x) => (x.flag(C17C.start) && !x.flag(C17C.rest) ? [...S(CZ, '次は、どこを呼びましょう！'), offer(null)] : [])),
     c17c_x_ship: hint('船が、空に浮いている。\n横に、大きな札が見える。'), c17c_x_wood: hint('まきが、ふわふわ。\n一本つかんで、ぶら下がってみた。'), c17c_x_stone: hint('つつくと、くるりと回った。'), c17c_x_dino: hint('いい顔で、寝ている。\n足をくすぐると、少しだけ笑った。'),
@@ -246,7 +248,7 @@ export function c17cScripts(open) {
     c17c_x_tik: hint('ちく、たく。…おなかの時計が、\n子守り歌に、合わせている。'), c17c_x_tsuma: on(() => S(TM, 'お急ぎの時は、呼んでください。\nお名前で、おうかがいします！')), c17c_x_horn: hint('三本角が、しゃがんで待っている。\n代わりに、乗せてくれるらしい。'),
   };
 }
-export const CH17C_STORY_SCRIPTS = ['c17c_camp_event', ...TRIP17.map((k) => `c17c_${k}_event`), 'c17c_rest_event', 'c17c_ship_event', 'c17c_climb_event', 'c17c_top_event', 'c17c_guide'];
+export const CH17C_STORY_SCRIPTS = ['c17c_camp_event', ...TRIP17.map((k) => `c17c_${k}_event`), 'c17c_rest_event', 'c17c_ship_event', 'c17c_climb_event', 'c17c_down_event', 'c17c_top_event', 'c17c_guide'];
 
 // 人の ひとこと。pale … 番号の 間（はじまる 前〜7つ よぶ まで）・away … 相棒が いない 間。前からの 用事が ある 時は、つづけて そのまま
 export const C17C_AFTER = {

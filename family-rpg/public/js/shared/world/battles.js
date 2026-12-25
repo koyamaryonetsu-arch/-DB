@@ -1,5 +1,7 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
-import { palAway17 } from '../maps/c17c-flags.js';
+import { palAway17, C17C_TABLE } from '../maps/c17c-flags.js';
+import { parcel17 } from '../maps/c17c-names.js';
+import { rollGroup } from './monsters.js';
 import { Battle, normBattleSettings, waitOn } from '../battle.js';
 import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js';
 import { POWDER, powderLeft } from '../data/friend-powder.js';
@@ -363,10 +365,11 @@ export function startFieldBattle(world, s, sym) {
   // 第143回: その 場所の 天気（world/weather.js）
   const wx = world.weatherOn && !MAPS[s.map].enemyLv ? weatherFor(world, s, MAPS[s.map]) : null;
   const nightNow = !!wx && isNightFor(world, s);
-  const ctx = makeBattle(world, sessions, party, sym.group, {
+  const at17 = parcel17(MAPS[s.map], sym, world.hasFlagFn(s)) !== sym.sp ? C17C_TABLE.land : null; // 第159回: 番号の 大地は、船の 荷物と 戦う
+  const ctx = makeBattle(world, sessions, party, at17 ? rollGroup(world.rng, at17) : sym.group, {
     sky: skyForBattle(wx, nightNow),
     skyLook: !wx ? null : wx.bow > 0.3 && !nightNow ? 'bow' : wx.k >= 0.5 ? wx.kind : null,
-    bg: ZONE_BG[sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
+    bg: ZONE_BG[at17 || sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
     bgm: sym.table === 'rare' ? 'battle' : 'battle',
     canFlee: true,
     preemptive,

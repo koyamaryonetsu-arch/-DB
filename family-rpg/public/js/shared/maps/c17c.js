@@ -15,6 +15,7 @@ const LEG = { ' ': T.VOID, n: TC.NECK, N: TC.NECK_E, k: TC.KING, K: TC.KING_E, d
 function buildBackRoad() {
   const m = base(C17C_MAP.back, C17C_BACK_NAME, BACK_ROWS17C, LEG, 'safe:c17c', { ground: TC.NECK, outside: 'c15drift', bg2d: '#dce4e4', bgm: C17C_TRACKS.land, noRura: true, back17: 1, drift: { v: 0.9 } });
   trig(m, 'c17c_top_event', BACK_POS17C.top, after(C17C.float, C17C.act3));
+  trig(m, 'c17c_down_event', { x: 0, y: BACK_POS17C.arrive.y + 3, w: m.w, h: 2 }, { all: [C17C.float] }); // 首の 根もと: 砂浜へ 下りる
   return m;
 }
 // 浮いて いる 物（番号の 間だけ。よぶと 下りる）: [id, 名前, 地図の 所, x, y, 絵, 高さ, 台本]
