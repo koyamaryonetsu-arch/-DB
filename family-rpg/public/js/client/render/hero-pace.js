@@ -6,7 +6,7 @@
 // ・足の すべり: 1びょうに 4.6マス 進むので、足の はばに 合わせると 1びょうに 11回も まわって せわしない。
 //   見て ちょうど よい 速さ（歩く 1びょうに 約2回・走る 約2.7回）に する
 // pose … 乗り物・竜に 乗る ときの これまでの 2つの 姿勢（うごかさない）
-export const FRAMES = { walk: 8, run: 8, idle: 8, pose: 2 };
+export const FRAMES = { walk: 8, run: 8, idle: 8, pose: 2, swing: 6 };
 export const CYCLE_MS = { walk: 500, run: 370, idle: 3400 };
 // 両足が そろう ところ（hero-motion.js の GAIT: 立ち足の まんなか）
 export const NEUTRAL = { walk: [0.3, 0.8], run: [0.2, 0.7] };

@@ -1,4 +1,5 @@
 // ゲーム ぜんたいの しんこう
+import { SideGame } from './famact.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
 import { setDishes } from './dish-field.js';
@@ -58,6 +59,7 @@ export class Game {
     this.audio.placeOf = () => this.field?.areaName?.();
     this.sceneAudio = new SceneAudio(this.audio, { tracks: _TRACKS, maps: MAPS, monsters: MONSTERS });
     this.field = new Field(this);
+    this.side = new SideGame(this);
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -240,6 +242,7 @@ export class Game {
     // 第95回 A班: 水・もの音の 表示（戦いの 間は かくす ので フィールドの 外でも よぶ）
     this.c10bHud.update();
     this.c10cHud.update();
+    if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -523,6 +526,9 @@ export class Game {
       }
       case 'players':
         this.players = m.players;
+        break;
+      case 'fa':
+        this.side.onMsg(m);
         break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);

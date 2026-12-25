@@ -18,6 +18,7 @@ export const FD_MAX = 5;
 //   ready … false の 間は 一覧に 出ない
 export const FD_LIST = [
   { no: 0, id: 'chase', name: 'おいかけっこの洞窟', line: 'すばしっこい主を、みんなでつかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, ready: true },
+  { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、ジャンプして、みんなでボスをたおそう！', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], ready: false },
 ];
 export const FD_STARS = 3;
 export const fdOf = (id) => FD_LIST.find((d) => d.id === id) || null;
