@@ -5,7 +5,7 @@ import { sweep } from './cut-lib.mjs';
 import { ACTS17 } from './cut-acts-c17.mjs';
 
 const BAD = new Set(['stuck', 'frozen', 'far', 'error', 'state', 'objective']);
-const HANDS = { c17a: ['毛布くばり', '毛布を かける'], c17b: ['ご先祖当て', '走りぬける'], c17c: ['海岸', '友達の 背中'], c17c_own: [] };
+const HANDS = { c17a: ['毛布くばり', '毛布を かける'], c17b: ['ご先祖当て', '走りぬける'], c17c: ['呼ぶ hill1', '呼ぶ cave', '呼ぶ valley1', '海岸', '友達の 背中'], c17c_own: [] };
 // 幕の さいごの 印の 後で 長く 切れると、つぎの 幕の 始まりへ 続けて 流れない（もどって 自分で 歩いて 始める）。切らない 通しと 印・目標が 1つ ちがうのは 正しい
 const NEXT = (r) => ['state', 'objective'].includes(r.kind) && /c17b_sky_event|c17c_top_event/.test(r.label);
 // 毛布を かけた ロボットの 印は、人数で 数が かわる（1人 7台・2人 8台）。1人 ぬければ 1つ 少ないのが 正しい
