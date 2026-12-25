@@ -54,9 +54,9 @@ export const M15D = {
   m17z_kyu: ['smallvoice', 'gold', { bg: SS, h: 760, len: 1720 }, {
     u(x, t, c) { bg(x, t, c); dim(x, t, c, 0.26 * (1 - seg(t, 760, 1300))); },
     f(x, t, c) {
-      const f = fin(t, c), cx = 128, cy = 70, v = easeInOut(seg(t, 420, 760)), k = seg(t, 760, 1240), up = easeOut(k);
-      glow(x, 128, 102, 54 + 30 * v, '#ffdca0', 0.34 * f); P(x, 'm15dyuri', 128, 106 + sin(t / 300), 54, { a: f, r: sin(t / 300) * 0.03 }); P(x, 'm15dkyu', 94, 82 - 3 * sin(t / 240), 36 * pop(t, 260), { a: f * (1 - seg(t, 900, 1100)) });
-      for (let i = 0; i < 3; i++) { const w = seg(t, 300 + i * 130, 860 + i * 130); if (w > 0 && w < 1) ring(x, 128, 92, 10 + w * 70, '#ffe8b0', (1 - w) * 0.8 * f, { sy: 0.7 }); }
+      const f = fin(t, c), cx = 128, cy = 66, v = easeInOut(seg(t, 420, 760)), k = seg(t, 760, 1240), up = easeOut(k);
+      glow(x, 128, 102, 54 + 30 * v, '#ffdca0', 0.34 * f); P(x, 'm15dyuri', 128, 107 + sin(t / 300), 66, { a: f, r: sin(t / 300) * 0.03 }); P(x, 'm15dkyu', 82, 92 - 3 * sin(t / 240), 36 * pop(t, 260), { a: f * (1 - seg(t, 900, 1100)) });
+      for (let i = 0; i < 3; i++) { const w = seg(t, 300 + i * 130, 860 + i * 130); if (w > 0 && w < 1) ring(x, 119, 108, 10 + w * 70, '#ffe8b0', (1 - w) * 0.8 * f, { sy: 0.7 }); }
       if (k <= 0) P(x, 'm15dfuda', cx, cy - 24, 46 * pop(t, 60), { a: f, r: v > 0.5 ? sin(t / 24) * 0.04 : 0 });
       else if (k < 1) { P(x, 'm15dfudaL', cx - 34 * up, cy - 24 + 50 * k * k, 46, { a: (1 - k) * f, r: -0.9 * up }); P(x, 'm15dfudaR', cx + 34 * up, cy - 24 + 50 * k * k, 46, { a: (1 - k) * f, r: 0.9 * up }); }
       if (t > 760) { rays(x, cx, cy - 24, 84 * up, '#fff0b8', 0.3 * f * (1 - seg(t, 1200, 1640)), { r: t / 4000, n: 12 }); bits(x, t, 'star', 760, cx, cy - 24, 10, { r: 70, s: 15 }); }

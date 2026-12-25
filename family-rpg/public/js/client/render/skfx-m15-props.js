@@ -1,9 +1,10 @@
 // 第5部 第3章「落ちてきた星」: 魔物・ボスの 技の「小物」と 景色（書きかたは skfx-m14-props.js と おなじ。名前は m15〜）※ ネタバレ注意
 // ・景色（BG）: 鉄の森（m15tetsu）
 // ・★ 歯車・けむり・ベルトコンベアーは 出さない（第3部の 機械の国と かぶらせない）
-import { mixHex, shape as shape0, fill, line, skyFill, ground, glow } from './axfx-o12-kit.js';
+import { mixHex, shape as shape0, fill, line } from './axfx-o12-kit.js';
 import { PROPS } from './skfx-k1-props.js';
 import { BG } from './skfx-k1-kit.js';
+import { C17_BG, drawC17Bg, drawC17FloorBg } from './c17-bg.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.5), lo: mixHex(c, '#30203c', 0.26), in: 0.16, ...o });
 const O = { lw: 0.9, e: 1.4 }, T = { lw: 0.6, e: 0.8 };
@@ -31,13 +32,6 @@ export const PROPS_M15 = {
 };
 Object.assign(PROPS, PROPS_M15);
 
-// 鉄の森: 葉の すきまから もれる 光・鉄の 太い 幹・こけの 地面（風鈴の ような 葉）
-const trunk = (g, x, w, c, hi) => { fill(g, `M${x - w} 112Q${x - w * 0.6} 60 ${x - w * 0.7} -10L${x + w * 0.7} -10Q${x + w * 0.6} 60 ${x + w} 112Z`, c); line(g, `M${x - w * 0.35} -10L${x - w * 0.4} 100`, hi, w * 0.24, 0.7); for (let i = 0; i < 4; i++) line(g, `M${x - w * 0.6} ${10 + i * 24}L${x + w * 0.6} ${12 + i * 24}`, 'rgba(12,32,36,0.45)', 1.2); };
-Object.assign(BG, {
-  m15tetsu: (g) => {
-    skyFill(g, [[0, '#2c5c5c'], [0.42, '#6ca89c'], [0.7, '#dcf0c4']]); glow(g, 128, 40, 90, '#fff4c0', 0.5);
-    for (const x of [28, 86, 168, 226]) trunk(g, x, 7, '#5c9088', '#a4d0bc'); for (const [x, w] of [[4, 17], [252, 18]]) trunk(g, x, w, '#34585c', '#88b4ac'); trunk(g, 54, 10, '#447470', '#94c4b4'); trunk(g, 204, 10, '#447470', '#94c4b4');
-    for (let i = 0; i < 34; i++) { const x = (i * 53) % 262 - 4, y = (i * 29) % 34 - 6, s = 0.34 + ((i * 7) % 10) * 0.04; g.save(); g.translate(x, y); g.rotate(i * 1.7); g.scale(s, s); PROPS_M15.m15ha(g); g.restore(); }
-    ground(g, 98, '#7cac7c', '#24504c'); for (let i = 0; i < 30; i++) fill(g, `E${(i * 47) % 260} ${102 + ((i * 13) % 40)} ${7 + (i % 5) * 2} 2.2`, i % 2 ? '#9cd078' : '#3c7058', 0.4);
-  },
-});
+// 景色は 戦いの 背景（c17-bg.js）と おなじ 絵（技に 入っても 場所が かわらない）
+const scene = (k) => (g) => { const d = C17_BG[k]; drawC17Bg(g, d, 84); drawC17FloorBg(g, d, 84); };
+Object.assign(BG, { m15tetsu: scene('c17a_iron') });
