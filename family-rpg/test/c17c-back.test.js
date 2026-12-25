@@ -24,6 +24,6 @@ test('この 絵を つかう 地図は 友だちの 背中だけ（第1章の �
   assert.deepEqual(Object.values(MAPS).filter((m) => m.back17).map((m) => m.id), Object.values(MAPS).filter((m) => m.id === 'c17c_back').map((m) => m.id));
   for (const m of Object.values(MAPS)) if (m.id !== 'c17c_back') assert.ok(!m.tiles.some((id) => id >= 1961 && id <= 1970), m.id);
 });
-test('小物: 名前は 仮の 絵と おなじ・わくから はみ出さない（首長の 頭の 上は うすく とける）', () => {
+test('小物: 名前は 仮の 絵と おなじ・わくから はみ出さない', () => {
   for (const k of C17C_FINE) { assert.ok(C17CX_SPECIALS.includes(`c17cx_${k}`), k); for (const f of [0, 1]) { const p = paintC17cxSpecial(`c17cx_${k}`, 'down', f).done; let e = 0; const at = (x, y) => p.px[y * p.w + x]; for (let x = 0; x < p.w; x++) if (at(x, 0)) e++; for (let y = 0; y < p.h; y++) e += !!at(0, y) + !!at(p.w - 1, y); assert.equal(e, 0, `${k}${f} が 切れて いる`); assert.ok(p.px.some(Boolean)); } }
 });
