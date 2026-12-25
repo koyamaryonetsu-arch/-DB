@@ -47,7 +47,8 @@ function shape(st) {
   }
   return out.join(' ');
 }
-const SPARE = new Set(['c15a_ck']); // のこっても 何も おきない しるし
+const SPARE = new Set(['c15a_ck', 'c16d_m5']); // c16d_m5 … とびらの 場面を さいごまで 見た（なければ、もう 一度 とびらの 前で 見られる だけ）
+// // のこっても 何も おきない しるし
 const flagsOn = (c) => Object.keys(c.flags).filter((k) => c.flags[k] && !SPARE.has(k)).sort();
 const bag = (c) => {
   const o = {};

@@ -112,7 +112,7 @@ const slopeScene = () => [
   ...N('とけた雪の下から\n小さな緑の芽が出ていた。'),
   ...S(SP, 'ずーっと、待ってたんだね。'),
   ...S(NO, '下をふさいでた氷も、とけたな。\n…洞くつか。'),
-  ...mark(C16C.slope), share16([SLOPE16], C16C_MARK.on), ['item', ...SLOPE16], obj(),
+  ...mark(C16C.slope), share16([SLOPE16], undefined, C16C_MARK.on), ['item', ...SLOPE16], obj(),
 ];
 
 // ───── 3 息の 文字の 洞くつ ─────
