@@ -54,7 +54,7 @@ export const YARD_ROWS17B = (() => {
   fill(g, 10, 24, 14, 24, 'b'); fill(g, 34, 24, 38, 24, 'b'); fill(g, 33, 31, 36, 31, 'b');
   for (const [x, y] of [[17, 14], [31, 14], [8, 28], [16, 36], [32, 37], [41, 31], [20, 10], [28, 10], [35, 12], [13, 13]]) if (g[y][x] !== '*') g[y][x] = 'T';
   fill(g, P.slab.x - 1, P.slab.y, P.slab.x + 1, P.slab.y, '.'); g[P.slab.y][P.slab.x] = 'B';
-  for (const q of P.moons) { fill(g, q.x, q.y + 1, q.x, 14, 'g', ['*']); g[q.y][q.x] = 'M'; } // 手が とどく 所まで 行ける
+  for (const q of P.moons) { fill(g, q.x - 2, q.y + 1, q.x + 3, 14, 'g', ['*']); fill(g, q.x - 1, q.y, q.x + 1, q.y, '.'); g[q.y][q.x] = 'M'; } // 手が とどく 所まで 行ける
   fill(g, P.bump.x, P.bump.y, W - 1, P.bump.y, '*'); fill(g, 30, P.bump.y, P.bump.x - 1, P.bump.y, 'g', ['*']); g[P.bump.y][P.bump.x] = 'v';
   return toRows(g);
 })();

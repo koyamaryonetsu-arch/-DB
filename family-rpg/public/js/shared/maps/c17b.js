@@ -46,7 +46,8 @@ function buildHall() {
   return m;
 }
 function buildYard() {
-  const rows = YARD_ROWS17B, m = base(C17B_MAP.garden, C17B_GARDEN_NAME, rows, LEG, SAFE, { ...look, ground: TB.GRASS, outside: 'c17room', bg2d: '#1c1c48', bgm: C17B_TRACKS.garden, air17: { motes: 1, tint: '196,176,255' }, sky17: [40, 24] });
+  const rows = YARD_ROWS17B, m = base(C17B_MAP.garden, C17B_GARDEN_NAME, rows, LEG, SAFE, { ...look, ground: TB.GRASS, outside: 'c17yard', bg2d: '#1c1c48', bgm: C17B_TRACKS.garden, air17: { motes: 1, tint: '196,176,255' }, sky17: [40, 24] });
+  m.scenery = rows.flatMap((r, y) => [...r].map((ch, x) => (ch === 'g' && r[x - 1] === 'g' && r[x + 1] === 'g' && (x * 7 + y * 13 + ((x * y) % 5) * 3) % 17 === 0 ? { k: 'jtuft0', x: x + 0.5, y: y + 0.7 } : null)).filter(Boolean)); // 風に ゆれる 紫の 草（絵だけ。通れる）
   for (const d of Y.south) warp(m, d, C17B_MAP.cradle, H.doorIn, 'down');
   chests(m, YARD_CHESTS17B, C17B_CHEST_IDS.slice(3), C17B_CHESTS);
   trig(m, 'c17b_garden_event', Y.scene, after(C17B.last, C17B.yard));

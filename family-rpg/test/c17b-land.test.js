@@ -17,7 +17,7 @@ globalThis.document ??= { createElement: () => { const c = { width: 0, height: 0
 test('タイル 1941〜1960: 番号が 重ならない・絵が ある・通れる／通れないが、仮の 絵の 時と おなじ', () => {
   const count = new Map(); for (const id of Object.values(T)) count.set(id, (count.get(id) || 0) + 1);
   for (const [k, id] of L) { const old = TILE_INFO[T[TB_OLD[k.slice(5)]]], q = TILE_INFO[id]; assert.ok(id >= 1941 && id <= 1960 && q && old, k); assert.equal(count.get(id), 1, k); assert.ok(C17B_PAINTERS[id], k); assert.equal(!!q.solid, !!old.solid, k); assert.equal(!!q.talkThrough, !!old.talkThrough, k); for (const n of SCENE_OF[id]?.[0] || []) assert.ok(n in SCENE_PARTS_17B, n); }
-  for (const k of ['CRADLE', 'LAMP', 'DOOR', 'DOOR_ON']) assert.ok(SCENE_OF[T[`C17B_${k}`]], k); assert.ok(C15A_OUTSIDE[MAPS.c17b_cradle.outside]);
+  assert.equal(L.length, 20); for (const k of ['CRADLE', 'LAMP', 'DOOR', 'DOOR_ON', 'BED', 'TREE', 'MOON', 'BUMP', 'SLAB']) assert.ok(SCENE_OF[T[`C17B_${k}`]], k); for (const id of ['c17b_cradle', 'c17b_garden']) assert.ok(C15A_OUTSIDE[MAPS[id].outside], id); for (const s of MAPS.c17b_garden.scenery) { assert.ok(s.k in SCENE_PARTS_17B); assert.ok(!TILE_INFO[MAPS.c17b_garden.tiles[Math.floor(s.y) * MAPS.c17b_garden.w + Math.floor(s.x)]].solid); }
 });
 test('立って いる 物: わくから はみ出さない・ゆりかごは 2マスごとに 入る 大きさ', () => {
   for (const k of Object.keys(SCENE_PARTS_17B)) { const m = paintDinoPart({ kind: 'scene', part: k }), at = (x, y) => m.rgba[(y * m.w + x) * 4 + 3] > 200; let e = 0, l = m.w, r = 0; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (at(x, y)) { l = Math.min(l, x); r = Math.max(r, x); if (!x || !y || x === m.w - 1 || y === m.h - 1) e++; } assert.equal(e, 0, `${k} が 切れて いる`); if (k.startsWith('jcradle')) assert.ok((r - l + 1) / m.w * SCENE_PARTS_17B[k].w < 30, k); }
@@ -29,8 +29,12 @@ test('足もとの 灯り: 手前から 奥へ 走り、消えない・点めつ
   f.actors.clear(); flags.add(C17B.found); flags.add(C17B.guess); let most = 0, weak = 0; for (let y = 6; y < m.h; y += 4) for (let x = 4; x < m.w; x += 6) for (const q of [1, 0.4]) { f.me = { x, y }; f.skyFx.quality = q; const n = shot(f).length; if (q === 1) most = Math.max(most, n); else weak = Math.max(weak, n); }
   console.log(`# 灯り ${most}・弱い きかい ${weak}`); assert.ok(most <= 180 && weak <= 135, `${most} ${weak}`);
 });
-test('1024番の ゆりかごと、入ろうと する 相棒: はしで 切れない・灯りの 有る 無しで ちがう 絵', async () => {
+test('庭の うその 空: つぎ目は 近くへ 行った 時だけ。空の 帯を かく 回数', async () => {
+  const { drawB17 } = await import('../public/js/client/render/c17b-air.js'), n = (y) => { const log = [], f = { map: MAPS.c17b_garden, time: 0, clock17: 0, me: { x: 24, y }, skyFx: { quality: 1 }, hasFlag: () => false, actors: new Map() }; drawB17(f, ctxOf(log), (a, b) => ({ x: 195 + (a - 24) * 32, y: 480 + (b - y) * 32, k: 32 }), 390, 844); return log.filter((q) => q[0] === 'drawImage').length; };
+  assert.equal(n(45), 0); assert.equal(n(28), 1); assert.equal(n(8), 2);
+});
+test('1024番の ゆりかごと、入ろうと する 相棒・庭の 小物: はしで 切れない・灯りの 有る 無しで ちがう 絵', async () => {
   const { paintC17bxSpecial, C17BX_SPECIALS } = await import('../public/js/client/render/c17bx-npc-art.js'), key = (p) => p.px.join('').length + p.px.filter(Boolean).join('').slice(0, 4000);
-  for (const k of C17BX_SPECIALS.filter((n) => /_(bed|try)/.test(n))) for (const g of [0, 1]) { const p = paintC17bxSpecial(k, 'down', g).done; let e = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[y * p.w + p.w - 1]; assert.equal(e, 0, k); }
+  for (const k of C17BX_SPECIALS.filter((n) => /_(bed|try|garden|bug|dust|armtree)/.test(n))) for (const g of [0, 1]) { const p = paintC17bxSpecial(k, 'down', g).done; assert.ok(p.res >= 4); let e = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[y * p.w + p.w - 1]; assert.equal(e, 0, k); }
   assert.notEqual(key(paintC17bxSpecial('c17bx_bed', 'down', 0).done), key(paintC17bxSpecial('c17bx_bed_on', 'down', 0).done));
 });
