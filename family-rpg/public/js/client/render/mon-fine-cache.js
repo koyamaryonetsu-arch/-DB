@@ -366,6 +366,14 @@ export class MonCache {
     const o = fineOf(sp);
     if (o) this.want(`${o.key}|0`, { art: o.art, f: 0, tint: o.tint }, this.stills, PRI.still, fn, alive);
   }
+  // 装備の 画面に 立つ 1まい（ui/gear-stage.js）: フィールドの 仲間と おなじ 大きさ（lim）を、1ドット n 画素で じかに かく。
+  //   1まいだけ なので、画素比 1 の PC・おそい きかいでも 出す
+  stage(sp, lim, n, fn, alive) {
+    const o = this.heroes && fineOf(sp);
+    if (!o) return;
+    const d = this.dims(o, lim, 0), W = Math.max(1, Math.round(d.W * n / 8)), H = Math.round(W * d.H / d.W);
+    this.want(`${o.key}|0|${W}`, { art: o.art, f: 0, tint: o.tint, W, H, res: d.res * W / d.W }, this.faces, PRI.still, fn, alive);
+  }
   // かお（いちばん 長い 辺 lim）
   face(sp, lim, fn) {
     if (!this.uiOn()) return;

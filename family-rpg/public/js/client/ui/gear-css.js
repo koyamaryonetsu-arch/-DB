@@ -9,12 +9,27 @@ const CSS = `
 .gs-top .t .s { display: block; color: var(--muted); font-weight: normal; font-size: var(--fs-small); }
 .gs-top .btn { flex: none; min-height: 36px; padding: 0.1em 0.7em; }
 
-/* まん中の 舞台: 紺の 空・足もとの 光の 輪 */
-.gs-stage { position: relative; min-width: 0; min-height: 0; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.28);
-  background: radial-gradient(ellipse 46% 11% at 50% 87%, rgba(255, 224, 140, 0.34), rgba(255, 224, 140, 0) 100%), radial-gradient(circle at 50% 46%, #2c3a86 0%, #171f55 46%, #0a0e2c 100%); }
-.gs.look .gs-stage { background: radial-gradient(ellipse 46% 11% at 50% 87%, rgba(255, 190, 240, 0.34), rgba(255, 190, 240, 0) 100%), radial-gradient(circle at 50% 46%, #7a3f86 0%, #46235c 46%, #1b0d2c 100%); }
-.gs-stage::before { content: ''; position: absolute; inset: 0; opacity: 0.5; background-image: radial-gradient(#fff 0.7px, transparent 1.2px), radial-gradient(#ffd66b 0.6px, transparent 1.1px); background-size: 61px 73px, 97px 89px; background-position: 13px 7px, 41px 35px; -webkit-mask-image: linear-gradient(#000, transparent 60%); mask-image: linear-gradient(#000, transparent 60%); }
-.gs-hero { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); height: 86%; max-width: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; }
+/* まん中の 舞台: 紺の 空・光の 台（--gl … 光の 色、--gy … 足もとの 高さ、--d … 1ドットの 大きさ〈gear-stage.js〉） */
+.gs-stage { --gl: 255, 224, 140; --gy: 60%; position: relative; min-width: 0; min-height: 0; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.28);
+  background: radial-gradient(circle at 50% var(--gy), #33429a 0%, #1b2462 38%, #0a0e2c 100%); }
+.gs.look .gs-stage { --gl: 255, 190, 240; background: radial-gradient(circle at 50% var(--gy), #874896 0%, #4c2764 38%, #1b0d2c 100%); }
+.gs-stage::before { content: ''; position: absolute; inset: 0; opacity: 0.5; background-image: radial-gradient(#fff 0.7px, transparent 1.2px), radial-gradient(#ffd66b 0.6px, transparent 1.1px); background-size: 61px 73px, 97px 89px; background-position: 13px 7px, 41px 35px; -webkit-mask-image: linear-gradient(#000, transparent 86%); mask-image: linear-gradient(#000, transparent 86%); }
+.gs-spot { --d: 2px; position: absolute; left: 50%; top: var(--gy); width: 0; height: 0; pointer-events: none; }
+.gs-hero { position: absolute; max-width: none; image-rendering: auto; }
+.gs-beam { position: absolute; left: calc(var(--d) * -24); bottom: 0; width: calc(var(--d) * 48); height: calc(var(--d) * 58); background: linear-gradient(to top, rgba(var(--gl), 0.3), rgba(var(--gl), 0) 94%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%, #000 66%, transparent); mask-image: linear-gradient(90deg, transparent, #000 34%, #000 66%, transparent); }
+/* 全体の 画面は 舞台が 広い: うしろに 大きな 光の 輪・光の 柱を 高く・台の 下に もう 1段 */
+.gs-halo, .gs-step { position: absolute; display: none; }
+.gs-main .gs-halo, .gs-main .gs-step { display: block; }
+.gs-main .gs-beam { height: calc(var(--d) * 108); }
+.gs-main .gs-halo { left: calc(var(--d) * -47); top: calc(var(--d) * -61); width: calc(var(--d) * 94); height: calc(var(--d) * 94); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--gl), 0.2), rgba(var(--gl), 0.05) 55%, transparent 70%, transparent 72%, rgba(var(--gl), 0.4) 73%, transparent 74.5%, transparent 95%, rgba(var(--gl), 0.3) 97%, transparent 99%); -webkit-mask-image: linear-gradient(#000 40%, transparent 78%); mask-image: linear-gradient(#000 40%, transparent 78%); }
+.gs-main .gs-step { left: calc(var(--d) * -39); top: calc(var(--d) * -9.5); width: calc(var(--d) * 78); height: calc(var(--d) * 31); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--gl), 0.34) 60%, rgba(var(--gl), 0.06) 92%, rgba(var(--gl), 0.6) 97%), #1d2566; box-shadow: 0 calc(var(--d) * 3) 0 #10153c, 0 calc(var(--d) * 3.5) 0 rgba(var(--gl), 0.35), 0 calc(var(--d) * 7) calc(var(--d) * 14) rgba(var(--gl), 0.28); }
+.gs-main.look .gs-step { background-color: #502a66; box-shadow: 0 calc(var(--d) * 3) 0 #2b1440, 0 calc(var(--d) * 3.5) 0 rgba(var(--gl), 0.35), 0 calc(var(--d) * 7) calc(var(--d) * 14) rgba(var(--gl), 0.28); }
+.gs-base { position: absolute; left: calc(var(--d) * -27); top: calc(var(--d) * -10); width: calc(var(--d) * 54); height: calc(var(--d) * 21); border-radius: 50%;
+  background: radial-gradient(ellipse 13% 13% at 50% 49%, rgba(6, 8, 26, 0.55) 60%, transparent), radial-gradient(closest-side, rgba(var(--gl), 0.5), rgba(var(--gl), 0.14) 62%, rgba(var(--gl), 0.6) 66%, rgba(var(--gl), 0.6) 69%, rgba(var(--gl), 0.12) 73%, rgba(var(--gl), 0.2) 93%, rgba(var(--gl), 0.95) 96%), #28327c;
+  box-shadow: 0 calc(var(--d) * 3) 0 #151b4c, 0 calc(var(--d) * 3.5) 0 rgba(var(--gl), 0.45), 0 calc(var(--d) * 5) calc(var(--d) * 9) rgba(var(--gl), 0.3); }
+.gs.look .gs-base { background-color: #6a3a80; box-shadow: 0 calc(var(--d) * 3) 0 #3a1c4e, 0 calc(var(--d) * 3.5) 0 rgba(var(--gl), 0.45), 0 calc(var(--d) * 5) calc(var(--d) * 9) rgba(var(--gl), 0.3); }
 .gs-turn { position: absolute; right: 6px; bottom: 6px; min-height: 34px; padding: 0.1em 0.6em; font-size: var(--fs-small); background: rgba(6, 8, 26, 0.72); }
 
 /* 札 */
@@ -62,7 +77,6 @@ const CSS = `
 .gs-main .gs-stats { grid-area: 5 / 1 / 6 / -1; }
 .gs-main .gs-note { grid-area: 6 / 1 / 7 / -1; }
 .gs .menu .item.gs-slot { align-self: center; justify-self: center; width: min(100% - 12px, 80px); height: min(100% - 14px, 116px); }
-.gs-main .gs-hero { max-width: 87%; }
 .gs .menu .item.s-weapon { grid-area: 2 / 1 / 3 / 7; } .gs .menu .item.s-shield { grid-area: 3 / 1 / 4 / 7; } .gs .menu .item.s-acc { grid-area: 4 / 1 / 5 / 7; }
 .gs .menu .item.s-head { grid-area: 2 / 19 / 3 / 25; } .gs .menu .item.s-armor { grid-area: 3 / 19 / 4 / 25; }
 .gs .menu .item.gs-btn { grid-row: 7; } .gs .menu .item.gs-btn .l { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; line-height: 1.2; padding: 0.15em 0.3em; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 6px; background: #171c50; color: #fff; font-size: 0.9em; }
@@ -106,7 +120,7 @@ const CSS = `
   .gs-slot .gt-nm, .gp-pair .gt-nm { min-height: 1.25em; }
   .gs-main { grid-template-rows: auto repeat(3, minmax(0, 1fr)) auto; }
   .gs-main .gs-top { grid-area: 1 / 1 / 2 / -1; }
-  .gs-main .gs-stage { grid-area: 2 / 1 / 6 / 14; }
+  .gs-main .gs-stage { grid-area: 2 / 1 / 6 / 14; --gy: 64%; }
   .gs .menu .item.gs-slot { width: min(100%, 118px); height: min(100% - 6px, 138px); }
   .gs .menu .item.s-weapon { grid-area: 2 / 1 / 3 / 5; margin-left: 6px; } .gs .menu .item.s-shield { grid-area: 3 / 1 / 4 / 5; margin-left: 6px; } .gs .menu .item.s-acc { grid-area: 4 / 1 / 5 / 5; margin-left: 6px; }
   .gs .menu .item.s-head { grid-area: 2 / 10 / 3 / 14; margin-right: 6px; } .gs .menu .item.s-armor { grid-area: 3 / 10 / 4 / 14; margin-right: 6px; }
