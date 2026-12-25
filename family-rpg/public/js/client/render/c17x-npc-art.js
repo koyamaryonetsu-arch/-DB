@@ -61,4 +61,4 @@ export function paintC17xSpecial(kind, dir, f0) {
   return null;
 }
 export const C17X_HIDDEN = ['c17x_wave']; // わざと 見えない 役者（下の 一覧とは 別。c9a-npc-art.js の HIDDEN_SPECIALS）
-export const C17X_SPECIALS = ['', '_fly', '_hand', '_leaf', '_roll', '_hold', '_sit', '_sleep', '_tuck', '_knock', '_land'].map((s) => `c17x_keeper${s}`).concat(['robo', 'robo_b', 'robo_nest', 'robo_walk', ...['2', '3', '4'].flatMap((n) => ['', '_b', '_nest', '_walk'].map((s) => `robo${n}${s}`)), 'shop', 'pika', 'pika_clean', 'pika_sleep', 'hold1', 'hold2', 'hold3', 'blanket_open', 'fold', 'corner', 'umb', 'egg', 'bug', 'hat', 'bird', 'dent', 'ring'].map((s) => `c17x_${s}`));
+export const C17X_SPECIALS = ['', '_fly', '_hand', '_leaf', '_roll', '_hold', '_sit', '_sleep', '_tuck', '_knock', '_land', '_cook'].map((s) => `c17x_keeper${s}`).concat(['robo', 'robo_b', 'robo_nest', 'robo_walk', 'robo_up', ...['2', '3', '4'].flatMap((n) => ['', '_b', '_nest', '_walk', '_up'].map((s) => `robo${n}${s}`)), 'shop', 'pika', 'pika_clean', 'pika_sleep', 'hold1', 'hold2', 'hold3', 'blanket_open', 'fold', 'corner', 'umb', 'egg', 'bug', 'hat', 'bird', 'dent', 'ring'].map((s) => `c17x_${s}`));

@@ -33,6 +33,8 @@ export class ClockBadge {
     const g = this.game;
     const sky = g.sky;
     if (!sky || !g.me) return;
+    const off = !!g.field.map?.deck17; // 第159回: 星の 海の 上は 昼も 夜も 天気も ない
+    if (off !== this.off) { this.off = off; this.el.style.display = off ? 'none' : ''; }
     const frac = sky.frac();
     const phase = phaseOf(frac);
     // 夜に なった・夜が 明けた（フィールドに いる ときだけ 知らせる）

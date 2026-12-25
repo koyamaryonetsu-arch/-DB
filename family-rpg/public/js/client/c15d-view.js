@@ -143,7 +143,7 @@ function windFx(f, dt) {
 //   わくと 人の いちは render/vehicle-r154.js と おなじ（よこ 104×89・じめん 85）
 const coarse = new Map(), PAD = { c15_buddy_ride: ['#d8323e', '#ffd05a'], c15_buddy_ride_ao: ['#2f6fd0', '#ffe28a'], c15_buddy_ride_mi: ['#2f9a58', '#fff0c0'] };
 export function coarseBuddy(id, key, dir, frame, body, person) {
-  const g5 = id.endsWith('_5'), b = body?.(g5 ? 'c15_buddy_5' : 'c15_buddy_4', dir, frame); if (!b?.width) return null;
+  const g5 = /_[56]$/.test(id), b = body?.(g5 ? `c15_buddy_${id.slice(-1)}` : 'c15_buddy_4', dir, frame); if (!b?.width) return null;
   const k = `${id}|${key}|${dir}|${frame}`, hit = coarse.get(k); if (hit?.b === b) return hit.c;
   const Z = 8, W = 104, TOP = 26, H = TOP + 85, c = makeCanvas(W * Z, H * Z), g = c.getContext('2d'), r = b.res || 1, w = b.width / r, h = b.height / r, side = dir === 'left' || dir === 'right', bob = frame % 2 ? 1.4 : 0;
   c.res = Z; g.scale(Z, Z); g.imageSmoothingEnabled = true;

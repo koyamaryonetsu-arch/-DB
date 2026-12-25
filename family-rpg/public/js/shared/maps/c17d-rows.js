@@ -8,6 +8,8 @@ export function half17d(y) {
   const w = 4.9 + 0.9 * Math.min(1, Math.max(0, (y - 19) / 8)), a = Math.min(1, (y - y0) / 6), b = Math.min(1, (y1 - y) / 3.4);
   return w * Math.sqrt(1 - (1 - a) ** 2) * (1 - (1 - b) ** 3.2) ** 0.5;
 }
+// 場面の 合図（見えない 役者。いる 間だけ、秒の ぶんで 進む）と、場面の 後の 形を きめる 進みの 印
+export const DECK_CUE17D = { land: ['land17', 8, 'c17d_land'], moss: ['moss17', 5, 'c17d_moss'], lamp: ['lamp17', 4, 'c17d_home'] };
 export const DECK_POS17D = {
   arrive: { x: 15, y: 33 }, bed: { x: 15, y: 22 }, // のぼって きた 所・ゆりかごの 足もと
   zero: { x: 15, y: 18 }, stand: { x: 15, y: 25 }, moss: { x: 20, y: 25 }, star: { x: 11, y: 27 }, // ゼロバン・家族が 立つ 所・こけの 船ばた・見張り星

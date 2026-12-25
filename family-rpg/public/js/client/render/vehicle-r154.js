@@ -20,6 +20,6 @@ export function addBuddyRideArt(ART, { poly }) {
         p.rect(8, 28, 48, 14, pad); foot(21, q, C.b); foot(43, u, C.b); e(32, 40, 24, 19, C.p); e(32, 48, 17, 14, C.b); p.ellipse(32, 55, 9, 6, C.c); horn(22, 38, -4, -24); horn(42, 38, 4, -24); horn(32, 50, 0, -8); p.rect(22, 44, 4, 7, C.k); p.rect(38, 44, 4, 7, C.k); p.hline(28, 36, 58, C.k); return undefined;
       },
     };
-    ART[`${id}_5`] = ART[id]; // 5段め（第158回）: この 大きさでは おなじ 絵
+    ART[`${id}_5`] = ART[`${id}_6`] = ART[id]; // 5・6段め（第158・159回）: この 大きさでは おなじ 絵
   }
 }

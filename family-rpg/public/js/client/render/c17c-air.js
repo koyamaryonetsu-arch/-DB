@@ -4,7 +4,7 @@
 //   ・bow17 虹（二つの 山。左の 赤と 右の 青が いっぺんに 走って、まん中で つながる。役者は 虹の 足の 高さの まん中に 立てる）
 // 点めつは しない・白すぎない
 const TAU = Math.PI * 2, clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => { const u = clamp(v); return u * u * (3 - 2 * u); };
-function since(f, id) { const m = (f.c17t ||= new Map()); if (!f.actors?.has?.(id)) { m.delete(id); return -1; } const t = performance.now(); if (!m.has(id)) m.set(id, t); return (t - m.get(id)) / 1000; }
+export function since(f, id) { const m = (f.c17t ||= new Map()); if (!f.actors?.has?.(id)) { m.delete(id); return -1; } const t = performance.now(); if (!m.has(id)) m.set(id, t); return (t - m.get(id)) / 1000; }
 const note = (g, x, y, s, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, s * 0.6, s * 0.45, -0.3, 0, TAU); g.fill(); g.fillRect(x + s * 0.45, y - s * 1.9, s * 0.16, s * 1.9); g.beginPath(); g.moveTo(x + s * 0.45, y - s * 1.9); g.quadraticCurveTo(x + s * 1.4, y - s * 1.5, x + s * 1.1, y - s * 0.8); g.quadraticCurveTo(x + s * 1, y - s * 1.3, x + s * 0.45, y - s * 1.4); g.fill(); };
 // 虹: 1まいの 絵に かいて おき、足もとから 左右 いっしょに 見せて いく。はっきり した 色・足は 湯気と 雪の 小さな 雲
 const BR = 240, RUN = 1.1, BOW = ['#f0625c', '#fb9a48', '#ffd850', '#7ccf6c', '#54b8ec', '#6c86e4', '#b07ce0']; let bowPic = null;
