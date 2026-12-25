@@ -6,11 +6,13 @@ const WEAK_K = 1.5;
 const hide = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: false, configurable: true, writable: true });
 
 export function setupFd(b, { weak = 5000, flee = false } = {}) {
-  const e = b.enemies[0];
-  hide(e, 'fd', { weak, flee, gone: false });
-  if (!flee) e.hp = Math.max(1, Math.ceil(e.maxHp / 2));
-  e.atb = 0;
-  b.emit({ t: 'msg', lines: [`${e.name}は、目を回している！`, '今のうちに、みんなで攻撃だ！'] });
+  // ★3は 2体（どちらかが 半分に なると、2体とも にげる）
+  for (const e of b.enemies) {
+    hide(e, 'fd', { weak, flee, gone: false });
+    if (!flee) e.hp = Math.max(1, Math.ceil(e.maxHp / 2));
+    e.atb = 0;
+  }
+  b.emit({ t: 'msg', lines: [`${b.enemies.map((e) => e.name).join('と')}は、目を回している！`, '今のうちに、みんなで攻撃だ！'] });
 }
 // ゲージが たまるか（目を 回して いる 間は たまらない。battle.js の advance）
 export function fdHeld(b, c, dt, pub) {
@@ -32,8 +34,8 @@ export function fdDamage(t, dmg) {
 export function fdPhase(b, t, ev) {
   const f = t.fd;
   if (!f?.flee || f.gone || b.pendingEnd || t.hp > Math.ceil(t.maxHp / 2)) return;
-  f.gone = true;
-  (ev.postLines = ev.postLines || []).push(`${t.name}は、くるりと回って…`, 'にげた！');
+  for (const e of b.enemies) if (e.fd) e.fd.gone = true;
+  (ev.postLines = ev.postLines || []).push(`${b.enemies.map((e) => e.name).join('と')}は、くるりと回って…`, 'にげた！');
   b.pendingEnd = { outcome: 'win' };
   b.queue = [];
 }

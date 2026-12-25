@@ -1,4 +1,4 @@
-// おいかけっこの洞窟（家族ダンジョンの 1つ目）の 場面（しくみは qv-scenes.js・冒険の もとは family-dungeon.js・にげる 動きは shared/fd-chase.js）
+// おいかけっこの森（家族ダンジョンの 1つ目）の 場面（しくみは qv-scenes.js・冒険の もとは family-dungeon.js・にげる 動きは shared/fd-chase.js）
 //   st.ph … 'play'（部屋の 遊び）→ 'done'（ひと息）→ 'chase'（主を 追う）→ 'fight' →（にげた）→ 'chase' → 'fight' → endFd（終わりの 部屋は qv-scenes-fd-hall.js）
 //   時間切れの 失敗は ない（長く にげられると、相手が つかれて 遅く なる）。人が へっても、残った 人の 数で すぐ 数え直す
 import { addScenes, arrowTo } from './qv-scenes.js';

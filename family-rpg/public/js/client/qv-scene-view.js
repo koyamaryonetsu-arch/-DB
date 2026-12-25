@@ -190,7 +190,7 @@ function holder(f, o) {
   return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
 const spr = (f, o) => npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2);
-const lay = (o) => o.s.startsWith('c14cx_f_') || o.s === 'c14dx_ring'; // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const lay = (o) => o.s.startsWith('c14cx_f_') || o.s === 'c14dx_ring' || o.s.startsWith('fd_l_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
@@ -202,11 +202,13 @@ function dots(v) {
   });
   return out;
 }
+// 家族ダンジョンの 地図の かざり（map.fdProps。いつも ある 物）
+const fdProps = (f) => f.map?.fdProps || [];
 // 2D: [{ y, draw }] を たす
 export function drawQs2D(f, objs, camX, camY) {
   const v = f.qs;
-  if (!v?.id) return;
-  for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
+  if (!v?.id && !f.map?.fdProps) return;
+  for (const o of [...fdProps(f), ...(v?.id ? [...flowObjs14c(f), ...v.objs.values(), ...dots(v)] : [])]) {
     const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
@@ -217,8 +219,8 @@ export function drawQs2D(f, objs, camX, camY) {
 // 2.5D: たてて かく 物
 export function addQs3D(f, out) {
   const v = f.qs;
-  if (!v?.id) return;
-  for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
+  if (!v?.id && !f.map?.fdProps) return;
+  for (const o of [...fdProps(f), ...(v?.id ? [...flowObjs14c(f), ...v.objs.values(), ...dots(v)] : [])]) {
     const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (lay(o)) { out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y, lay: true, lift: o.z || 0, shadow: false }); continue; }

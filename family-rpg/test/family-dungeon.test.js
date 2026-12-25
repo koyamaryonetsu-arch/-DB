@@ -36,7 +36,7 @@ test('★: ★1から はじまり、クリアで 1つ 上と 次の ダンジ�
   const next = { no: 1, id: 'side', name: 'x', need: ['chase', 1] };
   assert.deepEqual([openStar([b], next), openStar([a, b], next)], [0, 1]);
   markClear(a, next, 2); assert.deepEqual([clearedOf(a, d), clearedOf(a, next)], [3, 2], 'ほかの ダンジョンの 記録と まざらない');
-  assert.match(needText(next, 1), /おいかけっこの洞窟.*★をクリア/);
+  assert.match(needText(next, 1), /おいかけっこの森.*★をクリア/);
 });
 test('にげる動き: 1人だけが 追っても すぐには つかまらない。2人で はさむと つかまる', () => {
   const free = (x, y) => x > 0 && y > 0 && x < 16 && y < 14, run = (n) => {
