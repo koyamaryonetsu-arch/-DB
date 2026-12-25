@@ -120,7 +120,7 @@ const riverScene = () => [
 ];
 // 丘「012」: 最初に 返事を するのは、だれ？
 const HS = CALL17.hill1.stand;
-const KG = { x: HS.x - 2.6, y: HS.y - 0.6 }; // 王（絵は render/c15d-king.js。役者の 名前は king）
+const KG = { x: HS.x - 4.2, y: HS.y - 0.6 }; // 王（絵は render/c15d-king.js。役者の 名前は king）
 const hillScene = () => [
   ...stage('hill1', [HS.x - 0.6, HS.y - 3], [fx('near17'), act('king', 'c15dx_king_shut', KG.x, KG.y, 'right', { lift: 1.6, shadow: false }), act('eg', 'c15d_egg_item', KG.x + 2.2, KG.y + 0.1, 'down', { lift: 5.4, live: 'light', shadow: false })]),
   ...N('大あごの王が、丘の上に\nぷかりと浮いている。', '卵を、大事にかかえたまま。'), ...callOut('hill1'),
@@ -220,8 +220,8 @@ const floatScene = () => [
   ['choice', '　', ['{buddy}！'], [[]]], sfx('item'), ...N('「{buddy}！」'), hush(900), sfx('c15c_tap'), fx('tail17', ...P0), ...N('ぱたん。'), hush(1500), ...gone('tail17'),
   ['choice', 'もう一度', ['{buddy}！'], [[]]], sfx('item'), ...N('「{buddy}！」'), hush(900), sfx('c15c_tap'), fx('tail17', ...P0), ...N('ぱたん。'), hush(2600),
   ...S(NO, '…おい。\n寝てるぞ、あいつ。'), ...S(SP, 'お返事は、したね。'), ...S(CZ, 'ねぼうの子、でしたもんね…。'), sfx('c15b_rustle'), kp('_fly', B.x + 2.6, B.y + 2.4, 'left'), ...N(`${KP}が、かさを、\nぽん、と開いた。`), ...S(KP, '一緒に、行きます。\n卵番ですから。', '毛布を、かけてきます。'),
-  sfx('wind'), mv('kp', P0[0] + 2.2, P0[1], 1.8, { lift: 2, keepDir: true }), ['look', P0[0] + 1, P0[1] - 3.4], mv('bd', ...P0, 0.9, { lift: 8, keepDir: true, nowait: true }), mv('kp', P0[0] + 2.2, P0[1], 0.9, { lift: 8, keepDir: true }), hush(700), ...gone('bd', 'kp', 'beam17', 'song17', 'tail17'), ['look'],
-  ...S(NO, 'よし。起こしに行くぞ。'), ...S(SP, '朝ごはん、まだだもんね！'), ...mark(C17C.float), obj(), ['bgm', 'resume'],
+  sfx('wind'), mv('kp', P0[0] + 2.2, P0[1], 1.8, { lift: 2, keepDir: true }), ['look', P0[0] + 1, P0[1] - 3.4], mv('bd', ...P0, 0.9, { lift: 8, keepDir: true, nowait: true }), mv('kp', P0[0] + 2.2, P0[1], 0.9, { lift: 8, keepDir: true }), hush(700), bd(...P0, 'right', 'sleep', { lift: 60, shadow: false }), ...gone('kp', 'beam17', 'song17', 'tail17'), ['look'], // 相棒の 役者は、しるしが 立つ まで 空の 上に のこす（けすと、ついて 来る 本物の 相棒が 出て しまう）
+  ...S(NO, 'よし。起こしに行くぞ。'), ...S(SP, '朝ごはん、まだだもんね！'), ...mark(C17C.float), ...gone('bd'), obj(), ['bgm', 'resume'],
   ...S(CA, 'わしの船に乗れ！　…むっ。\nなぜ、今、海なのだ！'), sfx('c15_stomp'), ['shake'], w(500), sfx('c15_stomp'), ['shake'], ['look', SHORE17.neck.x + 1, SHORE17.neck.y + 1], ...N('ずしん。ずしん。\n首長が、頭を砂浜に下ろした。'), ['look'], NOW, ...climb(),
 ];
 // ───── 3 友だちの 背中 ─────
