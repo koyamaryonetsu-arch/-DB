@@ -1,5 +1,6 @@
 // 第5部 第1章を 届ける 版の 見はり: 開いた 旗・第4部の 終わりの 印・途中の 人の 世界は 変わらない・第2章へは「続きはアップデートで！」
 import { test } from 'node:test';
+import { SKY_OBJECTIVE } from '../public/js/shared/data/sky.js';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { PART5_C15A_OPEN, C14_CLEAR, C15A, C15A_NEED, C15A_GO_OBJ } from '../public/js/shared/maps/c15a-flags.js';
@@ -42,8 +43,11 @@ test('場面の とちゅうで 切れて しるしだけ 進んだ 人: 入り�
     const f = flags([...all, ...l]), want = objectiveFromFlags({ flags: f });
     assert.ok(texts.includes(want));
     for (const t of texts) { const c = { flags: { ...f }, objective: t }; assert.deepEqual([repairObjective(c), c.objective], [t !== want, want], `${l.at(-1)} ${t}`); }
-    const other = { flags: { ...f }, objective: 'さんばしの先の、しおかぜ号に話しかけて出航しよう。\nカモメ港は南西の「風の島」' }; // ほかの 話の 目標は さわらない
-    assert.equal(repairObjective(other), false);
+    const other = { flags: { ...f }, objective: SKY_OBJECTIVE }; // 物語の 表に ない 目標（寄り道の 案内）は さわらない
+    assert.equal(repairObjective(other), false); assert.equal(other.objective, SKY_OBJECTIVE);
+    // ずっと 前の 章の 物語の 文は、とちゅうで 切れて 残った 物（progress.js の behindObjective）→ 今の 文に
+    const past = { flags: { ...f }, objective: 'さんばしの先の、しおかぜ号に話しかけて出航しよう。\nカモメ港は南西の「風の島」' };
+    assert.deepEqual([repairObjective(past), past.objective], [true, want]);
   }
   const before = { flags: flags(all), objective: C15A_GO_OBJ };
   assert.ok(!repairObjective(before) && before.objective === C15A_GO_OBJ, 'まだ 始めて いない 人');
