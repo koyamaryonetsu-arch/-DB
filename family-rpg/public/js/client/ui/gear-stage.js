@@ -83,8 +83,8 @@ function makeSpot(cv, resize, body) {
   };
   // 左右の 札の 間（全体の 画面。札は 舞台の 上に ならぶ）
   const clear = (box) => {
-    const x0 = box.offsetLeft, mid = x0 + box.offsetWidth / 2;
-    let half = box.offsetWidth / 2;
+    const at = spot.offsetLeft, mid = box.offsetLeft + at;
+    let half = Math.min(at, box.clientWidth - at);
     for (const t of box.parentElement?.querySelectorAll('.gs-slot') || []) half = Math.min(half, t.offsetLeft < mid ? mid - t.offsetLeft - t.offsetWidth : t.offsetLeft - mid);
     return Math.max(40, half * 2);
   };
@@ -96,7 +96,9 @@ function makeSpot(cv, resize, body) {
     if (k !== key) {
       key = k;
       ({ n, dot } = m);
-      spot.style.setProperty('--d', `${(dot * 0.425).toFixed(2)}px`);
+      // 台: 「回す」の ボタンに かからない はばまで（39・27 … 下の 段・台の はんぶんの はば）
+      const btn = box.querySelector('.gs-turn'), wide = btn ? (btn.offsetLeft - spot.offsetLeft - 1) / (box.parentElement.classList.contains('gs-main') ? 39 : 27) : 9;
+      spot.style.setProperty('--d', `${Math.max(1, Math.min(dot * 0.425, wide)).toFixed(2)}px`);
       resize(n);
     }
     place();

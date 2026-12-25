@@ -7,7 +7,7 @@
 //   ・ならび … shared/gear-sort.js（入手順・強さ順・レア度順・種類順。もう一度 おすと 逆）。武器は 種類で しぼれる
 //   ・操作 … 札を 1回 おすと 着てみる・もう一度か「決定」で 決める。十字キーで となりの 札へ・L/R … ならび・L2/R2 … 強さ／効果・Y … 種類で しぼる
 //   ・host … { game, hook(fn) }（hook … まどを とじる 時に よぶ。Counter の hook）
-import { el, esc, ListMenu, toast } from './dom.js';
+import { el, esc, ListMenu, moreMark, toast } from './dom.js';
 import { gearCss } from './gear-css.js';
 import { gearStage } from './gear-stage.js';
 import { gearIcon, gearIcons } from '../render/gear-icon.js';
@@ -242,6 +242,7 @@ export function pickTile(host, spec) {
       else if (view === 1) info.innerHTML = note + (ITEMS[nid] ? gearDetailHtml(nid, { char: c, who: c, mons: spec.mons || null, fxFirst: true }) : '<div class="muted">効果はない</div>');
       else info.innerHTML = note + equipCompareHtml(c, slot, cur, nid === cur && !r.word ? undefined : nid, 'line');
       info.scrollTop = top;
+      moreMark(info);
       const folded = s.root.classList.contains('fold');
       s.root.classList.toggle('fold', !!r.same && !spec.infoOf);
       // 表が 開いた・文が 長くて 高く なった: 下に かくれた 札を 見える 所へ
@@ -407,6 +408,7 @@ function gearMain(menu, host, who0, at, old) {
         else if (a === 'who') note.textContent = `${ps.find((p) => p.key === b)?.name || ''}の装備を見る。${c.species ? '' : '\n（L・Rでも変えられる）'}`;
         if (c.species && a === 'slot') note.append(el('div', { class: 'muted', text: `装備できる物：${gearText(c.species)}` }));
         note.scrollTop = 0;
+        moreMark(note);
       };
       const start = Math.max(1, items.findIndex((x) => x.value === startAt));
       const next = (d) => {
