@@ -185,3 +185,17 @@ test('2回目の 追いかけだけ、★1も 分身が 1つ まざる（1回目
   r.world.placeSession(A.s, A.s.map, HALL_ROOM.x + HALL_ROOM.chest[0], HALL_ROOM.y + HALL_ROOM.chest[1] + 1, 'up', true);
   assert.ok(use()); assert.match(last(), /手に入れた/); for (let i = 0; i < h.boxes; i++) h.open[i] = true; use(); assert.equal(last(), 'からっぽだ');
 });
+
+test('図鑑: 主は 全部の 数に 入らない（もう そろえた 人は そろった まま・1人で 遊ぶ 人も そろえられる）。会った 人の 図鑑の さいごに のる', async () => {
+  const { MONSTERS } = await import('../public/js/shared/data/monsters.js'), { MONSTERS_FD } = await import('../public/js/shared/data/family-dungeon.js');
+  const { bestiaryOrder, bestiaryCounted } = await import('../public/js/shared/data/companions.js'), { shioriTracks } = await import('../public/js/shared/world/shiori.js');
+  const fd = Object.keys(MONSTERS_FD), n = bestiaryCounted(MONSTERS), order = bestiaryOrder(MONSTERS);
+  assert.ok(fd.length === 2 && fd.every((sp) => MONSTERS_FD[sp].dexExtra && !n.includes(sp)));
+  if (FAMILY_DUNGEON_OPEN) assert.deepEqual(order.slice(-2), fd); // ならびの さいご
+  assert.deepEqual(order.filter((sp) => !fd.includes(sp)), n);
+  const { bots } = await crew(31, 1), c = bots[0].s.char, dex = () => shioriTracks(c).find((t) => t.id === 'zukan');
+  c.kills = {}; c.bestiary = Object.fromEntries(n.map((sp) => [sp, { seen: 1 }]));
+  assert.deepEqual([dex().now, dex().total], [n.length, n.length], '前に そろえた 人');
+  for (const sp of fd) { c.bestiary[sp] = { seen: 3 }; c.kills[sp] = 2; }
+  assert.deepEqual([dex().now, dex().total], [n.length, n.length], '会っても 数は かわらない');
+});

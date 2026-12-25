@@ -83,6 +83,7 @@ export const MONSTERS_FD = {
   [FD_BOSS]: {
     name: FD_BOSS_NAME, lv: 40, hp: 5200, mp: 999, str: 150, def: 80, agi: 70, mag: 100, exp: 0, gold: 0,
     race: 'beast', size: 'l', hit: 'claw', region: 1, boss: true, turns: 1,
+    dexExtra: true, // 図鑑の 全部の 数に 入れない（家族が 2人 いないと 会えない。会った 人の 図鑑の さいごに のる だけ。companions.js の bestiaryCounted）
     resist: { fire: 1, ice: 1, wind: 1, blast: 1, bolt: 1, light: 1, dark: 1, poison: 0.3, sleep: 0, paralyze: 0, confuse: 0, blind: 0.35, silence: 0 }, drops: {},
     actions: [{ w: 3, id: 'fd_dash' }, { w: 2, id: 'fd_tail', cond: 'notRecent:fd_tail' }, { w: 1, id: 'fd_scarf', cond: 'notRecent:fd_scarf' }, { w: 1, id: 'attack' }],
     desc: '家族ダンジョンの主。すばしっこくて、いたずらが大好き。つかまるのは悔しいけれど、追いかけっこは、もっと好き。',

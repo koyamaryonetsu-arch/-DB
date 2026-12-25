@@ -121,6 +121,13 @@ FORMS.push(
   ...[[{ circle15d: 1 }, 'call'], [{ down15d: 1 }, 'bow']].map(([o, s]) => ['c15d_pack', { c15dKind15: 'pack', ...o }, `c15d_pack~${s}`]),
   ...[[{ open15d: 1 }, 'open'], [{ rest15d: 1 }, 'bone'], [{ roar15d: 1 }, 'roar'], [{ down15d: 1 }, 'kneel']].map(([o, s]) => ['c15d_king', { c15dKind15: 'king', ...o }, `c15d_king~${s}`]),
 );
+// 家族ダンジョン: 戦いで かわるのは 主の「目を 回す」だけ
+FORMS.push(...['fd_nushi', 'fd_nushi2'].map((sp) => [sp, { fdDizzy: 1 }, `${sp}~dizzy`]));
+// 残りは 森の 中（追いかけっこ・鬼ごっこ。world/qv-scenes-fd*.js の 役者）で つかう 姿。下の テストで、重い 機械の 森でも かわって 見えるか 見る
+const SCENE_FD = [
+  ...['run', 'panic', 'tease', 'tired'].flatMap((k) => ['fd_nushi', 'fd_nushi2'].map((sp) => `${sp}~${k}`)), 'fd_nushi~fake', 'fd_mame~panic', 'fd_mame2~panic',
+  ...['run', 'dash', 'laugh', 'tired'].flatMap((k) => ['fd_oni', 'fd_oni2'].map((sp) => `${sp}~${k}`)),
+];
 const SCENE15 = ['c15c_barrel~back', 'c15d_king~egg']; // 戦いの 姿では なく、場面・小さい 絵で つかう 物
 const { NOTE_COLORS } = await import('../public/js/shared/battle-c10d.js');
 const foe = (sp, o) => { const { veil, ...r } = o; return { id: 'e0', species: sp, side: 'enemy', alive: true, dead: 0, slot: 0, ...r, ...(veil ? { veil10: [NOTE_COLORS.findIndex((q) => q?.id === veil)] } : {}) }; };
@@ -184,7 +191,20 @@ test('絵が まだ・ない・かけない 時も 何かが 出て、戦いは 
 });
 
 test('見はり: 「〜」の つく 姿の 絵は、ぜんぶ 上の 一覧に ある。わくの 大きさは ふだんの 姿と 同じ', () => {
-  const seen = new Set([...[...OWN, ...FORMS].map((r) => r[2]), ...SCENE15]);
+  const seen = new Set([...[...OWN, ...FORMS].map((r) => r[2]), ...SCENE15, ...SCENE_FD]);
   assert.deepEqual(Object.keys(MONSTER_ART).filter((k) => /~|_mad$/.test(k) && !seen.has(k)), []);
   for (const [sp, , art] of FORMS) assert.deepEqual(monsterBox(art), monsterBox(sp), art);
+});
+
+test('家族ダンジョンの 森: こまかい 絵を 出さない 機械でも、走る・あわてる・べーっ・へとへと が べつの 絵で、大きさは ふつうの 機械と 同じ', async () => {
+  const { npcSprite } = await import('../public/js/client/field.js');
+  const { fdFieldMax } = await import('../public/js/client/render/fd-art.js');
+  assert.notEqual(MONS.heroes?.res, 8);
+  for (const art of [...SCENE_FD, 'fd_nushi~dizzy', 'fd_nushi2~dizzy']) {
+    const sp = art.split('~')[0], c = npcSprite(`mon:${art}`, 'down', 0);
+    assert.equal(c, monsterCanvas(art, 0, true), art); assert.notEqual(c, npcSprite(`mon:${sp}`, 'down', 0), art);
+    assert.ok(npcSprite(`mon:${art}`, 'right', 0)); // 右向き
+    assert.equal(MONSTER_ART[art].field, fdFieldMax(sp), art); assert.deepEqual(monsterBox(art), monsterBox(sp), art);
+  }
+  assert.deepEqual(['fd_nushi', 'fd_oni2', 'fd_mame'].map(fdFieldMax), [34, 42, 20]);
 });

@@ -38,7 +38,7 @@ import { MONSTERS } from '../../shared/data/monsters.js';
 import { colorMon, VARIANT_KINDS } from '../../shared/data/variants.js';
 import { ougiLearn } from '../../shared/data/abilities-ougi.js';
 import { monsterDrops } from '../../shared/data/loot.js';
-import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder } from '../../shared/data/companions.js';
+import { MONSTER_FRIENDS, RACE_NAMES, recipeHint, joinTier, bestiaryOrder, bestiaryCounted } from '../../shared/data/companions.js';
 // 第44回（ポケモン P1）: 進化の ヒント
 import { EVOLVE_FROM, evolveNote } from '../../shared/data/companions.js';
 import { TACTICS, tacticsItemHtml } from '../../shared/ai.js';
@@ -2050,16 +2050,16 @@ export class FieldMenu {
     const c = this.game.me;
     const bs = c.bestiary || {};
     const kills = c.kills || {};
-    const order = zukanOrder();
     const st = (sp) => {
       const b = bs[sp] || {};
       const friend = (b.friend || 0) > 0;
       const bred = (b.bred || 0) > 0;
       return { seen: (b.seen || 0) > 0 || (kills[sp] || 0) > 0 || friend || bred, friend, bred, kills: kills[sp] || 0, raw: b };
     };
+    const order = zukanOrder().filter((sp) => !MONSTERS[sp].dexExtra || st(sp).seen); // 家族ダンジョンの 主は、会った 人だけ さいごに のる
     const box = el('div', { class: active ? 'zukan-box' : '' });
-    const count = (k) => order.filter((sp) => st(sp)[k]).length;
-    box.append(el('div', { class: 'small gold', text: `見つけた ${count('seen')}/${order.length}　仲間にした ${count('friend')}　配合で生んだ ${count('bred')}` }));
+    const all = bestiaryCounted(MONSTERS), count = (k) => all.filter((sp) => st(sp)[k]).length;
+    box.append(el('div', { class: 'small gold', text: `見つけた ${count('seen')}/${all.length}　仲間にした ${count('friend')}　配合で生んだ ${count('bred')}` }));
     if (!active) {
       box.append(el('div', { class: 'detail', text: '出会ったモンスターがのる図鑑。\n仲間にしたモンスターや、配合で生まれたモンスターも記録される。\n「仲間になりやすさ」は4段階。魔物使いやモンスターマスターがいると、もっと仲間になりやすい。\n配合でしか生まれないモンスターもいるらしい…' }));
       return box;

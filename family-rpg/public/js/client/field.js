@@ -79,6 +79,7 @@ import { holdObj2D, holdEntity3D, holdFacing } from './hold-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
+import { fdFieldMax } from './render/fd-art.js';
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
@@ -274,7 +275,7 @@ export function npcSprite(kind, dir, frame) {
   if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
   if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
   if (kind.startsWith('mon:')) {
-    const g = monSmall(kind.slice(4), kind.startsWith('mon:fd_nushi') ? 34 : kind.startsWith('mon:fd_oni') ? 42 : 20, dir === 'right'); // 家族ダンジョンの 主は 大きく
+    const g = monSmall(kind.slice(4), fdFieldMax(kind.slice(4)), dir === 'right'); // 家族ダンジョンの 主は 大きく
     if (g) return g;
     const c = monsterCanvas(kind.slice(4), frame, true);
     if (dir !== 'right') return c;
