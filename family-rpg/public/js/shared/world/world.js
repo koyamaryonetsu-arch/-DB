@@ -474,6 +474,7 @@ export class GameWorld {
     }
     s.authed = true;
     if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
+    if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {

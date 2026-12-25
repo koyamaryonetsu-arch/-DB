@@ -106,7 +106,7 @@ export async function playSide(opt = {}) {
   Object.defineProperty(globalThis, 'performance', { value: { now: () => T }, configurable: true, writable: true });
   globalThis.document = { getElementById: () => null };
   try {
-    const { world, bots } = await crew(seed, n), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), 'side', star);
+    const { world, bots } = opt.crew || await crew(seed, n), t0 = world.now(), run = opt.run || startFdRun(world, bots.map((b) => b.s), 'side', star); // crew・run … もう 広間の 扉から 始まって いる 時
     const ps = bots.map((b, i) => new SideBot(world, b, { up, down, jit, skill: Array.isArray(skill) ? skill[i] : skill, rng }));
     ps.forEach((p, i) => { p.g.game.field.mapId = bots[i].s.map; });
     const play = { world, bots, ps, run, rng, marks: [] }; let ph = '', end = 0;

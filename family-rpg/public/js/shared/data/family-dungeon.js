@@ -18,10 +18,11 @@ export const FD_MAX = 5;
 // ダンジョンの 一覧（入口で 選ぶ）。1つ 足す 時は ここに 1行 ＋ world/family-dungeon.js の FD_GAMES に「始める」関数
 //   no … 記録（c.quests.fdClr）の 場所。あとから 変えない ／ art … 一覧の 絵（魔物の 種）／ lv … ★1〜★3の めやす
 //   need … ★1が ひらく 条件 [ダンジョン, ★]（なし … はじめから）。★2・★3は 同じ ダンジョンの 1つ 下の ★で ひらく
-//   ready … false の 間は 一覧に 出ない
+//   ready … false の 間は、扉は「？？？」の まま（お知らせも 出ない）。届ける 時は その 行の ready を true に する だけ
+//   map … はじめの 地図（それを 知らない 古い 画面の 人は 入れない）／ lines … ★ごとの 1行（なし … めやすの レベル）
 export const FD_LIST = [
-  { no: 0, id: 'chase', name: 'おいかけっこの森', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, ready: true },
-  { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、ジャンプして、みんなでボスをたおそう！', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], ready: false },
+  { no: 0, id: 'chase', name: 'おいかけっこの森', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, map: 'famdun', ready: true },
+  { no: 1, id: 'side', name: 'かけぬけろ！竜のとりで', line: '走って、ジャンプして、みんなでボスをたおそう！', art: 'great_dragon', lv: [1, 1, 1], need: ['chase', 1], map: 'famdun_side', lines: ['レベルは関係なし。初めてでも、だいじょうぶ！', '敵もしかけも、少し手ごわい！', '敵がすばやい！力を合わせよう！'], ready: false },
 ];
 export const FD_STARS = 3;
 export const fdOf = (id) => FD_LIST.find((d) => d.id === id) || null;

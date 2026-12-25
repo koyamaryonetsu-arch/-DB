@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { levelOf, SIDE_MAPS, SIDE_H, ARMS, FOES, BOSS } from '../public/js/shared/data/famact.js';
 import { newBody, stepBody, foePos, cellAt, bossAt, bossDur, JUMP_H } from '../public/js/shared/famact-phys.js';
 import { MAPS } from '../public/js/shared/maps/index.js';
-import { FD_LIST } from '../public/js/shared/data/family-dungeon.js';
 import { playSide } from './famact-play.js';
 
 test('地図: 敵・旗・ふむ 所の 足もとに 地面が ある・段の 高さは とべる', () => {
@@ -17,7 +16,6 @@ test('地図: 敵・旗・ふむ 所の 足もとに 地面が ある・段の �
     for (const v of L.vines) { assert.ok(v.base - v.by > JUMP_H && v.base - v.by < JUMP_H + 1.4, '1人では とどかず、肩からは とどく'); assert.ok(v.base - v.y < JUMP_H && v.y - v.by < JUMP_H); }
   }
   for (const id of SIDE_MAPS) assert.ok(MAPS[id].famOnly);
-  assert.equal(FD_LIST.find((d) => d.id === 'side').ready, false, 'まだ 一覧に 出さない');
 });
 test('動き: とぶ 高さ・敵は 時こくだけで 居場所が きまる・武器の 強さは だいたい 同じ', () => {
   const L = levelOf(1), b = newBody(3.5, 11); let top = 11;

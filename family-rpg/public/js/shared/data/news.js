@@ -6,9 +6,16 @@
 // ・ゲームに 出る 文なので、漢字の きまり（tools/kanji-check.mjs）を 守る
 //
 // { id, date: 'YYYY-MM-DD', title, text }
-import { FAMILY_DUNGEON_OPEN } from './family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
 
 export const NEWS = [
+  // 家族ダンジョンの 2つ目（扉の ready を true に した 版から 出る）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
+    id: 'fd-side',
+    date: '2026-12-26',
+    title: '走ってとぶ、2つ目の扉',
+    text: 'わいわいの門の広間に、2つ目の扉「かけぬけろ！竜のとりで」ができました。\n1つ目の「おいかけっこの森」の★を、クリアすると開きます。\n使うのは、左右とジャンプ（B）と攻撃（A）だけ。レベルは関係なく、全員ハート3つです。\nたおれても、家族が光の玉にさわると、すぐもどれます。',
+  }] : []),
   // 家族ダンジョン（旗が 開いた 版から 出る）
   ...(FAMILY_DUNGEON_OPEN ? [{
     id: 'r159-fd',

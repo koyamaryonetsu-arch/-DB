@@ -59,7 +59,7 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
 }
 function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
 function ready(world, run, m) {
-  if (screenOld(m, FD_HALLS[0])) { tellScreenOld(world, m); return false; }
+  if (screenOld(m, fdOf(run.game).map)) { tellScreenOld(world, m); return false; }
   for (const r of runsOf(world).values()) if (r !== run) r.ids.delete(m.charId);
   run.ids.add(m.charId);
   fullHeal(m.char);
@@ -79,7 +79,10 @@ export function leaveFd(world, s, text = '') {
 }
 // world.play から: 冒険が もう ない 時は 広間へ（門が 閉じて いる 時・古い 画面は 町へ）
 export function fdOnPlay(world, s) {
-  if (!isFdMap(s.map) || fdRunOf(world, s)) return;
+  if (!isFdMap(s.map)) return;
+  const r = fdRunOf(world, s);
+  if (r && !screenOld(s, s.map)) return;
+  r?.ids.delete(s.charId); // 冒険の とちゅうで、古い 画面の 機械に かえた 人
   if (FAMILY_DUNGEON_OPEN && !screenOld(s, FD_LOBBY)) { if (s.map !== FD_LOBBY) Object.assign(s, { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y, dir: 'up' }); return; }
   Object.assign(s, { map: FD_OUT.map, x: FD_OUT.x, y: FD_OUT.y, dir: FD_OUT.dir });
 }
@@ -167,7 +170,7 @@ FD_HOOKS.door = async (run, i) => {
   if (ps.length < 2) return note(`「${d.name}」\n家族があと1人いると遊べるよ。\n（鐘を鳴らすと、家族を呼べる）`);
   const near = () => [s, ...ps.filter((m) => m !== s && w.sessions.has(m.id) && !m.away && m.map === s.map)].slice(0, FD_MAX);
   if (near().length < 2) return note(`${ps.filter((m) => m !== s).map((m) => m.char.name).join('と')}が、この広間に来ると遊べるよ。\n（鐘を鳴らすと、家族を呼べる）`);
-  const k = await pick(run, d.name, d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), art: d.art, line: `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0 } : { name: '？？？', line: needText(d, j + 1), off: 1 })));
+  const k = await pick(run, d.name, d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), art: d.art, line: d.lines?.[j] || `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0 } : { name: '？？？', line: needText(d, j + 1), off: 1 })));
   if (k >= 0 && k < top) (w.fdGo ||= []).push({ list: near(), id: d.id, star: k + 1, wait: 0 });
 };
 // 家族を 呼ぶ 鐘: ほかの 所に いる 家族へ「わいわいの門で 呼んで いるよ」。「行く」で パーティーに 入って、広間へ
