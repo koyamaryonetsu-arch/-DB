@@ -1432,7 +1432,7 @@ export class Field {
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const id = m.tiles[y * m.w + x];
         // 町の あかり・家の 入り口から もれる 光
-        const rr = NIGHT_GLOW[id] || this.glowAt(x, y);
+        const rr = NIGHT_GLOW[id] || (this.glowOf(x, y)?.d3 ? 0 : this.glowAt(x, y));
         if (rr) {
           const R = rr * 40;
           const g = ctx.createRadialGradient(x * TS + 8 - camX, y * TS + 6 - camY, 1, x * TS + 8 - camX, y * TS + 6 - camY, R);
