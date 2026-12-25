@@ -105,6 +105,15 @@ async function main(mode) {
     { const w = fixedWorld(17210), b = await person(w, 'ソラ', upto(C17B.wake)); await place(b, HALL, 32, 97); await step(w, [b], 2); b.send({ t: 'move', x: 32.5, y: 103.5, dir: 'down', moving: true, seq: b.s.posSeq }); assert.equal(b.s.map, HALL); const w2 = fixedWorld(17211), c = await person(w2, 'ソラ', C17B_LINE); await place(c, HALL, 32, 101); await stepOn(c, 32, 102); assert.equal(c.s.map, ROOM); }
     print(out);
   }
+  if (mode === 'moon') {
+    // 庭の 月・へこみ: 調べて いる 間、相棒は 横へ よける。相棒が いない 時は おかない
+    for (const pal of [true, false]) for (const [q, near, x] of [[Y.moons[0], [13, 6], 17.4], [Y.moons[1], [34, 6], 30.6], [Y.bump, [40, 27], 37.4]]) {
+      const w = fixedWorld(17240), b = await person(w, 'ソラ', upto(C17B.wake)); if (!pal) for (const f of Object.keys(b.s.char.flags)) if (/^c1[56]/.test(f)) delete b.s.char.flags[f];
+      await place(b, YARD, near[0], near[1], 'up'); const from = b.msgs.length; await examine(b, q.x, q.y); const l = steps(b, from), i = l.findIndex((e) => e[0] === 'actor' && e[1] === 'bd');
+      assert.equal(i >= 0, pal, `${q.x} 相棒 ${pal}`); assert.ok(l.some((e) => e[0] === 'say')); if (pal) { assert.equal(l[i][2].x, x); assert.ok(i < l.findIndex((e) => e[0] === 'say') && l.findIndex((e) => e[0] === 'remove') > i); assert.deepEqual(l.filter((e) => e[0] === 'guestHide').map((e) => e[1]), [true, false]); } assert.ok(!b.s.busy);
+    }
+    print({ moon: 1 });
+  }
   if (mode === 'cut') {
     // ア 印の どこからでも つづきに なる
     for (const [fl, map, near, p, end] of [
