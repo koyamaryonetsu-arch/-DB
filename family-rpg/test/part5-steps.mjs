@@ -8,7 +8,7 @@ register('data:text/javascript,' + encodeURIComponent(`const OPEN = ${JSON.strin
   return { ...r, format: 'module', source: s.replace(/export const (PART5_C1[567][ABCD]_OPEN) = (?:true|false);/, (_, n) => 'export const ' + n + ' = ' + OPEN.includes(m[1]) + ';'), shortCircuit: true };
 }`));
 const P = '../public/js/shared/', { objectiveFromFlags, repairObjective } = await import(`${P}data/progress.js`), { questMarks, questHop } = await import(`${P}data/quest-targets.js`), { PART4 } = await import('./c15a-play.js');
-const lines = {}; for (const a of ['15a', '15b', '15c', '15d', '16a', '16b', '16c', '16d', '17a', '17b']) lines[a] = (await import(`${P}maps/c${a}-flags.js`))[`C${a.toUpperCase()}_LINE`];
+const lines = {}; for (const a of ['15a', '15b', '15c', '15d', '16a', '16b', '16c', '16d', '17a', '17b', '17c']) lines[a] = (await import(`${P}maps/c${a}-flags.js`))[`C${a.toUpperCase()}_LINE`];
 const p4 = []; for (const a of ['c14b', 'c14c', 'c14d']) { const m = await import(`${P}maps/${a}-flags.js`); p4.push(...(m[`${a.toUpperCase()}_LINE`] || [])); }
 const [mode, done, text] = process.argv.slice(2), flags = Object.fromEntries([...PART4, ...p4, 'c14_act1', 'c14_act2', 'c14_act3', 'c14_act4', ...done.split(',').filter(Boolean).flatMap((a) => lines[a])].map((f) => [f, true]));
 const c = { flags, quests: {}, chests: {}, visited: [], objective: text || '' };

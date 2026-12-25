@@ -22,6 +22,9 @@ const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, OR = C15A_ORCA, KP = K
 const { captain: { name: CA }, ukio: { name: UK }, omori: { name: OM }, reel: { name: RE } } = CREW;
 const FK = (k) => C15C_FOLK[k].name;
 const mark = (...f) => [['sync'], ...f.map((k) => ['flag', k]), ['sync']]; // 前の sync … そこまでの 話を 見おわってから。2つ いっしょの 印は ならべて（間で 切れない）
+// 印と 品は 1つの まとまり（印の すぐ 後に 品。間に sync・文を はさまない ＝ どこで 切れても、品は ちょうど 1回）
+const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, ...items.map(([id, n]) => ['item', id, n]), ['sync']];
+const wonMark = (f) => [['flag', f], ['sync']]; // 戦いに 勝った すぐ 後（前に sync を おかない ＝ 直後に 切れても、戦い なおしに ならない）
 const w = (ms) => ['wait', ms], hush = (ms) => ['wait', ms, true], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const bd = (x, y, dir = 'down', mood = '', o = {}) => act('bd', `c15_buddy_5${mood ? `_${mood}` : ''}`, x, y, dir, o);
@@ -40,10 +43,14 @@ export const CALL_WORD = '名前を、呼ぼう！'; // えらぶ 窓の 見出�
 // 名前を よぶ ボタン（大きな ボタン 1つ。家族の だれでも）→ 声（1人の 時は 相棒も いっしょに）
 export const callOut = (key, tail = 'ー！') => [
   ['choice', CALL_WORD, [`{n:${key}}${tail}`], [[]]],
-  ['call', async (run) => { const one = run.everyone.length < 2; await run.runSteps([sfx(one ? 'c15_kyu' : 'item'), ...N(`「{n:${key}}${tail}」${one ? '\n{buddy}も、「きゅ！」と呼んだ。' : ''}`)]); }],
+  ['call', async (run) => { const one = run.everyone.length < 2; await run.runSteps([sfx(one ? 'c15_kyu' : 'item'), ...(one ? N(`「{n:${key}}${tail}」\n{buddy}も、「きゅ！」と呼んだ。`) : N(`「{n:${key}}${tail}」`))]); }],
 ];
+// 魔物の こまかい 絵を 先に かいて おく（出て くる 時に まにあう ように）・場面で 役者が 出る 間 しまう 物
+const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: ready('c15a_dome', 'c15a_runner', 'c15b_ostrich'), beach: ready('c15a_twin', 'c15a_twin2'), hill1: ready('c15d_king'), valley1: ready('c16a_nobose'), mt: ready('c16b_dorodon', 'c16c_mofu', 'c16d_hiemoe') };
+const FLOATS = ['c17c_f_pot'];
 // 舞台: 1度 暗く して、その 所へ（よぶ 前の 番号の 色の まま）
-const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], bd(q.stand.x + 2.6, q.stand.y + 0.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
+const DAY = ['night', 'day'], NOW = ['night']; // 朝の お話（夜に 遊んで いても 明るく）
+const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], DAY, ...FLOATS.map((id) => ['hideNpc', id]), ...READY[k] || [], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], bd(q.stand.x + 2.6, q.stand.y + 0.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
 
 // ───── 0 野営地 ─────
 const C = CALL17.camp.stand, F0 = { x: 44.5, y: 41.5 };
@@ -68,7 +75,7 @@ const campScene = () => [
   ...S(OR, '…よし。飯だ。'), ...S(NO, '早いな。'),
   sfx('c15_knock'), w(280), sfx('c15_knock'), ...N('とん、とん。\nたき火の木が、鳴りはじめた。'),
   ...S(CZ, '呼んだら、お返事しました！\n…名前、消えてません！'), ...S(SP, 'みんなの事も、\n呼びに行こう！'),
-  ['chapter', C17C_TITLE.chapter, C17C_TITLE.act], ...gone('kp', 'bd', 'pt'), ['look'], obj(), offer(null),
+  ['chapter', C17C_TITLE.chapter, C17C_TITLE.act], ...gone('kp', 'bd', 'pt'), ['look'], NOW, obj(), offer(null),
 ];
 
 // ───── 1 名前を よぶ 旅 ─────
@@ -87,14 +94,14 @@ const tell = (run, text) => { const p = run.owner; for (const s of run.world.ses
 const own = (run) => has(run)(C17C_MARK.own);
 const after = (k) => [obj(), ['call', async (run) => {
   const n = left17(has(run)).length, q = CALL17[k], line = `${q.inst}が、重なった！${n ? `\n（あと${KANA[n]}）` : ''}`; tell(run, `${lead17(run)}が、「${landName(q.keys[0])}」を呼んだ！`);
-  await run.runSteps([sfx('sparkle'), ...N(line), ...gone('bd'), ['look'], ['guestHide', true]]); if (run.aborted) return;
+  await run.runSteps([sfx('sparkle'), ...N(line), ...gone('bd'), ['look'], NOW]); if (run.aborted) return;
   await run.runSteps(n && (n > CHIZU17 || own(run)) ? [offer(k)] : restScene(run));
 }]];
 const lead17 = (run) => run.everyone[0]?.char.name || 'だれか';
 // 海岸「001」: いっぺんに 来る
 const BS = CALL17.beach.stand;
 const beachScene = () => [
-  ...stage('beach', [BS.x - 2, BS.y - 1], [act('wv', 'c17cx_wave', BS.x - 5, BS.y + 0.4, 'right'), act('ck', 'mon:c15a_twin', BS.x - 1, BS.y - 2.4, 'left', { lift: 1.6, live: 'light' }), act('pc', 'mon:c15a_twin2', BS.x + 1, BS.y - 2.6, 'left', { lift: 1.2, live: 'light' })]),
+  ...stage('beach', [BS.x - 2, BS.y - 1], [act('wv', 'c17cx_wave', BS.x - 6.4, BS.y + 0.4, 'right'), act('ck', 'mon:c15a_twin', BS.x - 1, BS.y - 2.4, 'left', { lift: 1.6, live: 'light' }), act('pc', 'mon:c15a_twin2', BS.x + 1, BS.y - 2.6, 'left', { lift: 1.2, live: 'light' })]),
   ...N('波が、持ち上がったまま止まって\nいる。ガラスの山みたいだ。'), ...S('チョキ', 'おれの方が、上だ！'), ...S('パチ', 'おれの方が、上だ！'), ...S(NO, '二ひきとも、逆さだ。'),
   ...callOut('beach'), hush(1500), sfx('c15_splash'), ['shake'], act('wv', 'c17cx_wave2', BS.x - 2, BS.y + 0.4, 'right'), ...mark(C17C_CALLS.beach), sfx('c15_splash'), ...N('ざっぱーーん！！'),
   ...gone('wv', 'ck', 'pc'), ...N('止まっていた波が、全部\nいっぺんに来た。'), ...S(CZ, '…元気な、お返事です。\nくつの、中まで。'), ...after('beach'),
@@ -165,7 +172,7 @@ function restScene(run) {
 // ───── 2 海岸の 上 ─────
 const B = SHORE17.stand, SX = B.x - 3, SY = B.y - 0.4;
 const crew = (o = {}) => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right', { lift: 3.4, live: 'light', ...o }), act('uk', CREW.ukio.art, SX - 1.8, SY + 0.4, 'right', { lift: 2.4, live: 'light', ...o }), act('om', CREW.omori.art, SX + 3, SY + 0.6, 'left', { lift: 1.2, live: 'light', ...o }), act('re', CREW.reel.art, SX + 4.6, SY + 0.2, 'left', { lift: 3, live: 'light', ...o })];
-const shore = (more, look = [B.x, B.y - 1.4]) => [['fade', 'out'], ['guestHide', false], ['teleport', SHORE17.map, B.x, B.y + 2, 'up'], ['hideNpc', 'c17c_ship'], bd(B.x + 3.4, B.y + 2.6, 'up'), kp('', B.x - 2.4, B.y + 2.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)];
+const shore = (more, look = [B.x, B.y - 1.4]) => [['fade', 'out'], DAY, ['guestHide', false], ['teleport', SHORE17.map, B.x, B.y + 2, 'up'], ['hideNpc', 'c17c_ship'], bd(B.x + 3.4, B.y + 2.6, 'up'), kp('', B.x - 2.4, B.y + 2.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)];
 const landed = () => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right'), act('uk', CREW.ukio.art, SX - 1.8, SY + 0.4, 'right'), act('om', CREW.omori.art, SX + 3, SY - 0.4, 'left'), act('re', CREW.reel.art, SX + 4.6, SY - 0.2, 'left')];
 const shipScene = () => [
   ['bgm', null], ...shore([act('sh', 'c12a_ship_done', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x, B.y - 3.6]),
@@ -198,21 +205,21 @@ const clawScene = (cont) => [
 const clawAgain = () => [['bgm', null], ...shore([...landed(), tm('')]), ...S(TM, 'さきほどは、おるすでしたので、\nもう一度、まいりました！'), ...S(NO, '律義だな。…今度は、呼ぶぞ。\n遠慮なく、大声でだ。')];
 const calmScene = () => [
   ['bgm', null], ...shore([...landed(), tm('')]), ...S(TM, 'あの。みなさま、全員、\nお名前で、呼ばれています。', '…お荷物では、\nありませんでしたね？'), ...S(SP, 'うん。家族だよ。'), ...S(TM, 'たいへん、失礼しました！'), tm('~calm'), hush(900), ...S(TM, 'お急ぎの時は、呼んでください。\nツマミーアで、ございます！'),
-  ['item', 'star_shard', 20], ['item', 'silver_shard', 20], ['item', 'land_shard', 22], ...mark(C17C.claw), obj(),
+  ...gain(C17C.claw, [['star_shard', 20], ['silver_shard', 20], ['land_shard', 22]]), obj(),
 ];
-const fight = () => [...(MONSTERS[C17C_BATTLE.tsuma] ? [['showMon', C17C_BATTLE.tsuma]] : []), ['battle', C17C_BATTLE.tsuma], ['showMon', null], ...mark(C17C_MARK.won), ...calmScene()];
+const fight = () => [...(MONSTERS[C17C_BATTLE.tsuma] ? [['showMon', C17C_BATTLE.tsuma]] : []), ['battle', C17C_BATTLE.tsuma], ['showMon', null], ...wonMark(C17C_MARK.won), ...calmScene()];
 // 相棒が ねむって 浮く。顔の 場面: ゆっくり・気持ち よさそうに（こわい 絵に しない）
 const P0 = [B.x - 1.6, B.y + 1.2];
 const floatScene = () => [
-  ['bgm', null], ['fade', 'out'], ['guestHide', false], ['teleport', SHORE17.map, B.x + 0.6, B.y + 2, 'left'], ['hideNpc', 'c17c_ship'], ...gone('cp', 'uk', 'om', 're', 'tk', 'tm'), kp('', B.x + 2.6, B.y + 2.4, 'left'), bd(...P0, 'right'), fx('song17', ...P0), ['bgm', C17C_TRACKS.land], ['look', P0[0] + 0.8, P0[1] - 0.6], w(400), ['fade', 'in'], hush(1700),
+  ['bgm', null], ['fade', 'out'], DAY, ['guestHide', false], ['teleport', SHORE17.map, B.x + 0.6, B.y + 2, 'left'], ['hideNpc', 'c17c_ship'], ...gone('cp', 'uk', 'om', 're', 'tk', 'tm'), kp('', B.x + 2.6, B.y + 2.4, 'left'), bd(...P0, 'right'), fx('song17', ...P0), ['bgm', C17C_TRACKS.land], ['look', P0[0] + 0.8, P0[1] - 0.6], w(400), ['fade', 'in'], hush(1700),
   sfx('c15_kyu'), bd(...P0, 'right', 'sit'), ...N('{buddy}が、大きなあくびをした。'), hush(700), bd(...P0, 'right', 'fuse'), fx('beam17', ...P0), hush(2400),
   named((n) => N(`{buddy}は、${n}を見た。\n…とろん、と目を細くした。`)), hush(900), mv('bd', ...P0, 0.35, { lift: 0.5, keepDir: true }), ...N('足が、砂からはなれた。'), ['look', P0[0] + 0.8, P0[1] - 1.8], mv('bd', ...P0, 0.42, { lift: 2, keepDir: true }), hush(600),
   ['choice', '　', ['{buddy}！'], [[]]], sfx('item'), ...N('「{buddy}！」'), hush(900), sfx('c15c_tap'), fx('tail17', ...P0), ...N('ぱたん。'), hush(1500), ...gone('tail17'),
   ['choice', 'もう一度', ['{buddy}！'], [[]]], sfx('item'), ...N('「{buddy}！」'), hush(900), sfx('c15c_tap'), fx('tail17', ...P0), ...N('ぱたん。'), hush(2600),
-  ...S(NO, '…おい。\n寝てるぞ、あいつ。'), ...S(SP, 'お返事は、したね。'), ...S(CZ, 'ねぼうの子、でしたもんね…。'), sfx('c15b_rustle'), kp('_leaf', B.x + 2.6, B.y + 2.4, 'left'), ...N(`${KP}が、かさを、\nぽん、と開いた。`), ...S(KP, '一緒に、行きます。\n卵番ですから。', '毛布を、かけてきます。'),
+  ...S(NO, '…おい。\n寝てるぞ、あいつ。'), ...S(SP, 'お返事は、したね。'), ...S(CZ, 'ねぼうの子、でしたもんね…。'), sfx('c15b_rustle'), kp('_fly', B.x + 2.6, B.y + 2.4, 'left'), ...N(`${KP}が、かさを、\nぽん、と開いた。`), ...S(KP, '一緒に、行きます。\n卵番ですから。', '毛布を、かけてきます。'),
   sfx('wind'), mv('kp', P0[0] + 2.2, P0[1], 1.8, { lift: 2, keepDir: true }), ['look', P0[0] + 1, P0[1] - 3.4], mv('bd', ...P0, 0.9, { lift: 8, keepDir: true, nowait: true }), mv('kp', P0[0] + 2.2, P0[1], 0.9, { lift: 8, keepDir: true }), hush(700), ...gone('bd', 'kp', 'beam17', 'song17', 'tail17'), ['look'],
   ...S(NO, 'よし。起こしに行くぞ。'), ...S(SP, '朝ごはん、まだだもんね！'), ...mark(C17C.float), obj(), ['bgm', 'resume'],
-  ...S(CA, 'わしの船に乗れ！　…むっ。\nなぜ、今、海なのだ！'), sfx('c15_stomp'), ['shake'], w(500), sfx('c15_stomp'), ['shake'], ['look', SHORE17.neck.x + 1, SHORE17.neck.y + 1], ...N('ずしん。ずしん。\n首長が、頭を砂浜に下ろした。'), ['look'], ...climb(),
+  ...S(CA, 'わしの船に乗れ！　…むっ。\nなぜ、今、海なのだ！'), sfx('c15_stomp'), ['shake'], w(500), sfx('c15_stomp'), ['shake'], ['look', SHORE17.neck.x + 1, SHORE17.neck.y + 1], ...N('ずしん。ずしん。\n首長が、頭を砂浜に下ろした。'), ['look'], NOW, ...climb(),
 ];
 // ───── 3 友だちの 背中 ─────
 function climb() { return [['choice', '首長が「乗れ」の形をしている。', ['乗る！', 'もう少し、待ってもらう'], [[['fade', 'out'], ['teleport', C17C_MAP.back, BACK_POS17C.arrive.x, BACK_POS17C.arrive.y, 'up'], ['fade', 'in']], []]]]; }

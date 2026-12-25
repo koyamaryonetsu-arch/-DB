@@ -22,7 +22,7 @@ function buildBackRoad() {
 const FLOAT = [
   ['pot', '浮いたなべ', 'camp', B.fire.x + 2, B.fire.y + 2, 'c17cx_pot', 1.4, 'wood'], ['wood', '浮いたまき', 'camp', B.fire.x - 3, B.fire.y + 3, 'c15ax_wood', 0.9, 'wood'],
   ['stone1', '浮いた石', 'beach', 27, 22, 'c17cx_stone', 0.8, 'stone'], ['dome1', '浮いた竜', 'beach', 31, 26, 'mon:c15a_dome', 2.2, 'dino'], ['run1', '浮いた竜', 'river', 54, 45, 'mon:c15a_runner', 1.8, 'dino'], ['stone2', '浮いた石', 'river', 41, 46, 'c17cx_stone', 0.6, 'stone'],
-  ['stone3', '浮いた石', 'cave', 40, 63, 'c17cx_stone', 0.9, 'stone'], ['run2', '浮いた竜', 'hill1', CALL17.hill1.stand.x - 9, CALL17.hill1.stand.y + 3, 'mon:c15b_ostrich', 2, 'dino'], ['stone4', '浮いた石', 'valley1', 31, 46, 'c17cx_stone', 0.8, 'stone'],
+  ['stone3', '浮いた石', 'cave', 40, 63, 'c17cx_stone', 0.9, 'stone'], ['run2', '浮いた竜', 'hill1', CALL17.hill1.stand.x - 9, CALL17.hill1.stand.y + 3, 'mon:c15b_ostrich', 2, 'dino'], ['stone4', '浮いた石', 'valley1', 31, 50, 'c17cx_stone', 0.8, 'stone'],
 ];
 export function attachC17c(maps, open = PART5_C17C_OPEN) {
   add(maps, [buildBackRoad()]);

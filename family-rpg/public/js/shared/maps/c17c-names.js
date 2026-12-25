@@ -22,14 +22,14 @@ export const CALL17 = {
   river: { map: beach, stand: { x: 44, y: 47 }, zone: { x: 38, y: 47, w: 18, h: 2 }, no: '003', inst: '笛の音', keys: ['river'] },
   hill1: { map: C15D_MAP.run, stand: { x: H.x, y: H.y }, zone: { x: H.x - 14, y: H.y - 9, w: 28, h: 18 }, no: '012', inst: '角笛の音', keys: ['hill1'] },
   cave: { map: beach, stand: { x: 33, y: 68 }, zone: { x: 28, y: 66, w: 13, h: 3 }, no: '005', inst: '貝の笛の音', keys: ['cave'] },
-  valley1: { map: val, stand: { x: 36, y: 46 }, zone: { x: 30, y: 42, w: 14, h: 8 }, no: '021', inst: '小さな太鼓', keys: ['valley1'] },
+  valley1: { map: val, stand: { x: 36, y: 49 }, zone: { x: 24, y: 47, w: 26, h: 5 }, no: '021', inst: '小さな太鼓', keys: ['valley1'] },
   mt: { map: val, stand: { x: 36, y: 24 }, zone: { x: 28, y: 20, w: 17, h: 9 }, no: '030', inst: '鐘の音', keys: ['mt_red', 'mt_blue'] },
 };
 export const CALL17_KEYS = Object.keys(CALL17), TRIP17 = CALL17_KEYS.filter((k) => k !== 'camp'); // 野営地の あとの 6つ
 export const left17 = (has) => TRIP17.filter((k) => !has(C17C_CALLS[k]));
 export const CHIZU17 = 2; // のこりが この 数に なったら、チズが よんで くれる
 // 海岸の 上（空に 浮いた 船・ツマミーア・相棒が ねむる 所）
-export const SHORE17 = { map: beach, stand: { x: 26, y: 14 }, zone: { x: 20, y: 9, w: 14, h: 12 }, neck: { x: 24, y: 12 } };
+export const SHORE17 = { map: beach, stand: { x: 26, y: 15 }, zone: { x: 20, y: 9, w: 14, h: 12 }, neck: { x: 24, y: 12 } };
 
 // ───── 番号に なった 土地 ─────
 // どの 所が、どの 名前で 色を とりもどすか（null … はじめから 色が ある ＝ 太鼓の 村・船の 中・遠い 海）
