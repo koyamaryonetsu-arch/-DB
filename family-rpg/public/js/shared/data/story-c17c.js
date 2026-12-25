@@ -51,7 +51,8 @@ const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: rea
 const FLOATS = ['c17c_f_pot'];
 // 舞台: 1度 暗く して、その 所へ（よぶ 前の 番号の 色の まま）
 const DAY = ['night', 'day'], NOW = ['night']; // 朝の お話（夜に 遊んで いても 明るく）
-const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], DAY, ...FLOATS.map((id) => ['hideNpc', id]), ...READY[k] || [], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], bd(q.stand.x + 2.6, q.stand.y + 0.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
+const PAL = { camp: [2.6, 2.8] }; // 相棒の 立つ 所（たき火と 人に かさならない ように）
+const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], DAY, ...FLOATS.map((id) => ['hideNpc', id]), ...READY[k] || [], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], bd(q.stand.x + (PAL[k]?.[0] ?? 2.6), q.stand.y + (PAL[k]?.[1] ?? 0.6), 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
 
 // ───── 0 野営地 ─────
 const C = CALL17.camp.stand, F0 = { x: 44.5, y: 41.5 };
@@ -227,9 +228,10 @@ const floatScene = () => [
 function climb() { return [['choice', '首長が「乗れ」の形をしている。', ['乗る！', 'もう少し、待ってもらう'], [[['fade', 'out'], ['teleport', C17C_MAP.back, BACK_POS17C.arrive.x, BACK_POS17C.arrive.y, 'up'], ['fade', 'in']], []]]]; }
 const DOWN = [['fade', 'out'], ['teleport', SHORE17.map, B.x + 1, B.y + 3, 'down'], ['fade', 'in']];
 export const C17C_NEXT = { steps: () => DOWN }; // 第4幕（星の 甲板）が、題の あとへ そのまま つなぐ 所。閉じて いる 間は 海岸へ
+const next17 = () => [['call', async (run) => { await run.runSteps(C17C_NEXT.steps(run)); }]];
 const topScene = () => [
   ['bgm', null], ['fade', 'out'], ['teleport', C17C_MAP.back, BACK_POS17C.stand.x, BACK_POS17C.stand.y, 'up'], ['look', BACK_POS17C.stand.x + 0.5, BACK_POS17C.stand.y - 3], ['fade', 'in'], w(500), ...N('見上げると、大きな船の底。\n明かりが、だいだい色だ。'), ...S(TM, 'まもなく、星の甲板でーす！'), hush(700),
-  ['chapter', C17C_TITLE.act, 'クリア！'], sfx('c15c_tap'), hush(900), ['fade', 'out'], ...mark(C17C.act3), obj(), ['look'], ['fade', 'in'], ['bgm', 'resume'], ['call', async (run) => { await run.runSteps(C17C_NEXT.steps(run)); }],
+  ['chapter', C17C_TITLE.act, 'クリア！'], sfx('c15c_tap'), hush(900), ['fade', 'out'], ...mark(C17C.act3), obj(), ['look'], ['fade', 'in'], ['bgm', 'resume'], ...next17(),
 ];
 // 走る 間の 上の 帯（world/qv-scenes-c17c.js）
 export const C17C_ROAD = { neck: '首長の、長い長い首を走れ！', king: 'ぴょん！　大あごの王の、頭の上だ', doro: 'ドロドンの背中だ！　速い、速い！', mofu: 'モフ大王に、飛び込め！　…ぼふん！', high: '高い！', hand: `「お急ぎ便、まいりまーす！」　${TM}の、手の上へ！`, wave: '下で、みんなが、手をふっている' };
@@ -251,13 +253,14 @@ export function c17cScripts(open) {
     c17c_climb_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? climb() : [])),
     c17c_down_event: on((x) => (x.flag(C17C.float) ? [['choice', '砂浜へ、下りる？', ['下りる', '登る'], [DOWN, []]]] : [])),
     c17c_top_event: on((x) => (x.flag(C17C.float) && !x.flag(C17C.act3) ? topScene() : [])),
+    c17c_end_event: on((x) => (x.flag(C17C.act3) ? next17() : [])), // 第3幕の 印の すぐ 後で 切れた 人: 背中の 上から つづきへ
     c17c_guide: on((x) => (x.flag(C17C.start) && !x.flag(C17C.rest) ? [...S(CZ, '次は、どこを呼びましょう！'), offer(null)] : [])),
     c17c_x_ship: hint('船が、空に浮いている。\n横に、大きな札が見える。'), c17c_x_wood: hint('まきが、ふわふわ。\n一本つかんで、ぶら下がってみた。'), c17c_x_stone: hint('つつくと、くるりと回った。'), c17c_x_dino: hint('いい顔で、寝ている。\n足をくすぐると、少しだけ笑った。'),
     c17c_x_cap: on(() => S(CA, 'ええい、歌の話はするな！\n…四番も、あるのだがな。')), c17c_x_uki: on(() => S(UK, '海に、もどりましたー。\nちょっと、さみしいですー。')), c17c_x_omo: on(() => S(OM, '…やっぱり、下が、落ち着く。')), c17c_x_ree: on(() => S(RE, '浮いております間、わたくし、\n二時間しか、話せませんでした。')),
     c17c_x_tik: hint('ちく、たく。…おなかの時計が、\n子守り歌に、合わせている。'), c17c_x_tsuma: on(() => S(TM, 'お急ぎの時は、呼んでください。\nお名前で、おうかがいします！')), c17c_x_horn: hint('三本角が、しゃがんで待っている。\n代わりに、乗せてくれるらしい。'),
   };
 }
-export const CH17C_STORY_SCRIPTS = ['c17c_camp_event', ...TRIP17.map((k) => `c17c_${k}_event`), 'c17c_rest_event', 'c17c_ship_event', 'c17c_climb_event', 'c17c_down_event', 'c17c_top_event', 'c17c_guide'];
+export const CH17C_STORY_SCRIPTS = ['c17c_camp_event', ...TRIP17.map((k) => `c17c_${k}_event`), 'c17c_rest_event', 'c17c_ship_event', 'c17c_climb_event', 'c17c_down_event', 'c17c_top_event', 'c17c_end_event', 'c17c_guide'];
 
 // 人の ひとこと。pale … 番号の 間（はじまる 前〜7つ よぶ まで）・away … 相棒が いない 間。前からの 用事が ある 時は、つづけて そのまま
 export const C17C_AFTER = {

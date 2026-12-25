@@ -105,6 +105,7 @@ async function main(mode) {
     // 相棒が いない 間・もどった あと・背中の 道から 下りる・もう 一度 登る
     const w = fixedWorld(17330), b = await person(w, 'ソラ', upto(C17C.float)), c = b.s.char; await place(b, SHORE17.map, 26, 16); assert.equal(buddyAt(w, b.s), 0); c.flags[C17C_HOME] = true; assert.equal(buddyAt(w, b.s), 5); delete c.flags[C17C_HOME];
     answers(b, walkHere); await talkTo(b, SHORE17.map, 'c17c_neck'); assert.equal(b.s.map, BACK); await place(b, BACK, P.arrive.x, P.arrive.y); answers(b, [['下りる', 0]]); await stepOn(b, P.arrive.x, P.arrive.y + 3); await quiet(w, [b]); assert.equal(b.s.map, SHORE17.map, '下りられる');
+    { const w2 = fixedWorld(17331), q = await person(w2, 'ソラ', upto(C17C.act3)); await place(q, BACK, P.stand.x, P.top.y + 3); await nudge(q); assert.equal(q.s.map, SHORE17.map, '第3幕の 印の すぐ 後で 切れた 人も、背中の 上に のこらない'); assert.ok(!q.s.busy); }
     const has = (f) => !!c.flags[f], beach = MAPS[SHORE17.map]; assert.equal(beach.bgmAt(26, 16, false, has), C17C_TRACKS.land); assert.notEqual(beach.bgmAt(26, 16, false, (f) => has(f) || f === C17C_HOME), C17C_TRACKS.land); print({ away: 1 });
   }
   if (mode === 'goal') {
