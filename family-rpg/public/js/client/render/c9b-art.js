@@ -54,6 +54,7 @@ import { addC15aArt } from './c15a-art.js'; // 第150回 第5部 第1幕
 import { addC15cCrewArt } from './c15c-crew-coarse.js'; // 第153回 第5部 第3幕（船団）
 import { addC15dArt } from './c15d-art.js'; // 第154回 第5部 第4幕（大あごの王）
 import { addC15bArt } from './c15b-art.js'; // 第151回 第5部 第2幕
+import { addFdArt } from './fd-art.js'; // 家族ダンジョン
 import { addC15cArt } from './c15c-art.js'; // 第153回 第3幕
 
 const EYE = ['#ffffff', '#1a1026'];
@@ -405,5 +406,6 @@ export function addC9bArt(ART) {
   addC15cCrewArt(ART);
   addC15dArt(ART);
   addC15bArt(ART);
+  addFdArt(ART);
   addC15cArt(ART);
 }

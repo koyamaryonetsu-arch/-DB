@@ -347,6 +347,7 @@ export function wagonBattleSwap(world, s, ctx, msg) {
   if (b.over || b.pendingEnd) return no('今は入れ替えられない');
   // 第53回: 1人で 戦う けいこ（リオン。encounters の solo）は 入れかえない
   if (ctx.opts?.solo) return no('これは1人で戦うけいこだ');
+  if (ctx.opts?.famOnly) return no('仲間たちは、入口で待っている'); // 家族ダンジョン
   const actor = b.get(msg.actor);
   if (!actor || actor.side !== 'ally' || actor.fled || !actor.alive || actor.controller !== s.id) return no('できません');
   if (!actor.ready) return no('まだ順番が来ていない');

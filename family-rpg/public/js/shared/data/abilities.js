@@ -97,6 +97,7 @@ import { C14B_ABILITIES } from './abilities-c14b.js'; // 第2幕
 import { C14C_ABILITIES } from './abilities-c14c.js'; // 第3幕
 import { C14D_ABILITIES } from './abilities-c14d.js'; // 第4幕
 import { C15A_ABILITIES } from './abilities-c15a.js'; // 第5部 第1章 第1幕
+import { ABILITIES_FD, hideFd } from './family-dungeon.js';
 import { C15B_ABILITIES } from './abilities-c15b.js'; // 第2幕
 import { C15C_ABILITIES } from './abilities-c15c.js'; // 第3幕
 import { C15D_ABILITIES } from './abilities-c15d.js'; // 第4幕
@@ -822,6 +823,7 @@ Object.assign(ABILITIES, C14B_ABILITIES); // 第2幕（abilities-c14b.js）
 Object.assign(ABILITIES, C14C_ABILITIES); // 第3幕（abilities-c14c.js）
 Object.assign(ABILITIES, C14D_ABILITIES); // 第4幕（abilities-c14d.js）
 Object.assign(ABILITIES, C15A_ABILITIES); // 第5部 第1章 第1幕（abilities-c15a.js）
+Object.assign(ABILITIES, ABILITIES_FD); // 家族ダンジョン
 Object.assign(ABILITIES, C15B_ABILITIES); // 第2幕（abilities-c15b.js）
 Object.assign(ABILITIES, C15C_ABILITIES); // 第3幕（abilities-c15c.js）
 Object.assign(ABILITIES, C15D_ABILITIES); // 第4幕（abilities-c15d.js）
@@ -974,5 +976,6 @@ hideC14c(ABILITIES, C14C_ABILITIES);
 hideC14d(ABILITIES, C14D_ABILITIES);
 hideC15a(ABILITIES, C15A_ABILITIES);
 hideC15b(ABILITIES, C15B_ABILITIES);
+hideFd(ABILITIES, ABILITIES_FD);
 hideC15c(ABILITIES, C15C_ABILITIES);
 hideC15d(ABILITIES, C15D_ABILITIES);

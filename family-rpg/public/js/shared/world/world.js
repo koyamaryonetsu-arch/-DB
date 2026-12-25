@@ -35,6 +35,8 @@ import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとか�
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
+import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
+import { fdOnPlay, tickFd } from './family-dungeon.js';
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
@@ -464,6 +466,7 @@ export class GameWorld {
       return;
     }
     s.authed = true;
+    if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -625,6 +628,7 @@ export class GameWorld {
     treasureOnPlay(this, s, c.pos); // 第142回 T: 宝の地図を ほかの 地方へ 移す（1回だけ）・洞窟の 中で 終わった 人
     // 第92回 A班: さかさのピラミッドで 場所と 向きが 食いちがったら、さいごに ふんだ 台へ（world/c9c-steps.js）
     c9cOnPlay(this, s);
+    fdOnPlay(this, s); // 家族ダンジョンの 中で 終わった 人 → 町の 入口（world/family-dungeon.js）
     // 第95回 A班: 水鏡の うら・氷の 下の 道で 回線が 切れて もどった → 階の 入口・部屋の 入口（world/c10b-steps.js）
     c10bOnPlay(this, s);
     // 第97回 A班: 空の 小島で 回線が 切れて もどった → 階の 入口（world/c10c-steps.js）
@@ -1407,6 +1411,7 @@ export class GameWorld {
     }
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
+    tickFd(this, dt); // 家族ダンジョン
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
@@ -1459,7 +1464,7 @@ export class GameWorld {
 
   followerLooks(s) {
     const p = partyOf(this, s);
-    if (!p || p.leader !== s.id) return [];
+    if (!p || p.leader !== s.id || MAPS[s.map]?.famOnly) return []; // famOnly … 家族ダンジョン（仲間は 入口で 待つ）
     return [
       ...p.supports.map((x) => ({ look: x.char.look, job: x.char.job, eq: equipLook(x.char), mon: colorMon(x.char.species, x.char.color), name: x.char.name })),
       ...p.guests.map((g) => ({ look: g.char.look, job: g.char.job, eq: equipLook(g.char), name: g.char.name, guest: g.id })),

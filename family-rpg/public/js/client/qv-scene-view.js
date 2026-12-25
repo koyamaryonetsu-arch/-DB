@@ -4,6 +4,7 @@
 //   ・その 間だけ 立てる マス（w）・水の ようす（f。client/c14c-view.js）
 //   ・とおれない マス（b）・カメラが すこし 向く 所（c）
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
+import { noteFdPhoto } from './fd-view.js'; // 家族ダンジョンの 終わりの 絵
 import { npcSprite } from './field.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
@@ -72,6 +73,7 @@ export function noteQs(f, qs) {
   v.look = qs.c || null;
   v.open = qs.w ? new Set(qs.w.map(([x, y]) => `${x},${y}`)) : null;
   v.flow = qs.f || null;
+  noteFdPhoto(f, qs.ph);
   noteKing(v, qs);
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);
@@ -91,6 +93,7 @@ function playQs(audio, name) {
 export function clearQs(f) {
   const v = f.qs;
   if (!v) return;
+  noteFdPhoto(f, null);
   v.objs.clear();
   v.id = null;
   v.lt = undefined;
