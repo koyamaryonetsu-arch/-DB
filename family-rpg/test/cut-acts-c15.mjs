@@ -25,12 +25,13 @@ import { C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
 import { BONE_POS15D as BO, RUN_POS15D as RU } from '../public/js/shared/maps/c15d-rows.js';
 import { SHADE15D, inShade15d } from '../public/js/shared/c15d-shade.js';
 import { objective15d } from '../public/js/shared/data/story-c15d.js';
+import { SKY_FLAG } from '../public/js/shared/data/sky.js';
 import { MAPS, canStand } from '../public/js/shared/maps/index.js';
 import { pathTo, stride, press } from './qb-helpers.js';
 
 const at = (p) => ({ x: p.x + 0.5, y: p.y + 0.5 });
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-export const PART4 = [...C13_KINGDOMS.map((k) => k.start), ...C13_KINGDOMS.map((k) => k.clear), ...C13D_NEED, ...C13D_LINE, ...C14A_LINE, ...C14A_GIFTS, C15A_NEED];
+export const PART4 = [SKY_FLAG, 'c3_start', ...C13_KINGDOMS.map((k) => k.start), ...C13_KINGDOMS.map((k) => k.clear), ...C13D_NEED, ...C13D_LINE, ...C14A_LINE, ...C14A_GIFTS, C15A_NEED];
 const MARK_A = ['chart', 'shadow', 'down', 'first', 'edge', 'door', 'lid'].map((k) => C15A_MARK[k]);
 export const ACT1 = [...PART4, ...C15A_LINE, ...MARK_A, 'c15a_hl'];
 export const names = (world) => { world.data.names ||= { beach: { n: 'ハナの浜', by: 'ハナ', t: 1, ch: 0 }, camp: { n: 'ただいま村', by: 'ハナ', t: 2, ch: 0 }, hill: { n: '風の丘', by: 'ハナ', t: 3, ch: 0 }, cave: { n: 'ぐるぐる洞窟', by: 'ハナ', t: 3, ch: 0 } }; world.data.buddy ||= { n: 'ノッシ', by: 'ハナ', t: 1, ch: 0 }; };

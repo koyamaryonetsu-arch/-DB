@@ -47,7 +47,8 @@ function shape(st) {
   }
   return out.join(' ');
 }
-const flagsOn = (c) => Object.keys(c.flags).filter((k) => c.flags[k]).sort();
+const SPARE = new Set(['c15a_ck']); // のこっても 何も おきない しるし
+const flagsOn = (c) => Object.keys(c.flags).filter((k) => c.flags[k] && !SPARE.has(k)).sort();
 const bag = (c) => {
   const o = {};
   for (const e of c.items || []) o[e.id] = (o[e.id] || 0) + (e.n || 1);
@@ -300,7 +301,7 @@ export async function golden(act, two, seed = 9100) {
     await x.settle();
     x.world.dirty = true; x.world.saveNow();
     data = x.saved;
-    out.push({ st, i, before, from, after: { sig: sig(x), obj: x.c.objective, bags: ids.map((id) => bag(data.characters[id])), gold: ids.map((id) => data.characters[id].gold), gives: gives.slice(), flags: flagsOn(x.c) }, points: x.points, read: new Set(x.read), ms: Date.now() - t0, seed: seed + i });
+    out.push({ st, i, before, from, after: { sig: sig(x), at: { map: x.s.map, x: Math.floor(x.s.x), y: Math.floor(x.s.y) }, obj: x.c.objective, bags: ids.map((id) => bag(data.characters[id])), gold: ids.map((id) => data.characters[id].gold), gives: gives.slice(), flags: flagsOn(x.c) }, points: x.points, read: new Set(x.read), ms: Date.now() - t0, seed: seed + i });
     gives = null;
   }
   return { ids, stages: out };
@@ -349,7 +350,7 @@ export async function trial(act, G, gi, n, mode, who, two, memo) {
       if (same) break;
       if (memo?.has(key)) { if (memo.get(key)) add('stuck', memo.get(key)); break; }
       (x.keys ||= []).push(key);
-      if (i === G.stages.length - 1) { const a = new Set(q.after.flags), b = new Set(flagsOn(x.c)); add('state', `おわりの 旗が ちがう: ない ${[...a].filter((f) => !b.has(f)).join(' ') || 'なし'}／よけい ${[...b].filter((f) => !a.has(f)).join(' ') || 'なし'}${x.s.map !== JSON.parse(q.after.sig)[2] ? `／所 ${x.s.map}` : ''}`); st = i; }
+      if (i === G.stages.length - 1) { const a = new Set(q.after.flags), b = new Set(flagsOn(x.c)); if (a.size !== b.size || [...a].some((f) => !b.has(f)) || !canReach(x.f, x.s, q.after.at)) add('state', `おわりの 旗が ちがう: ない ${[...a].filter((f) => !b.has(f)).join(' ') || 'なし'}／よけい ${[...b].filter((f) => !a.has(f)).join(' ') || 'なし'}${x.s.map !== JSON.parse(q.after.sig)[2] ? `／所 ${x.s.map}` : ''}`); st = i; }
     }
     // 戦いの とちゅうで 長く 切れると、ひとりでに 負けて、最後の 休み所へ もどる・お金が 半分に なる（ゲームの 決まり）
     const lostFight = mode === 'late' && x.cutLabel === '戦いの 始まり';
@@ -376,13 +377,13 @@ export async function trial(act, G, gi, n, mode, who, two, memo) {
 }
 
 // ───── 幕 まるごと ─────
-export async function sweep(act, { two = false, max = Infinity, modes = MODES, only = null, seed = 9100, log = () => {} } = {}) {
+export async function sweep(act, { two = false, max = Infinity, modes = MODES, only = null, whos = null, seed = 9100, log = () => {} } = {}) {
   const t0 = Date.now(), G = await golden(act, two, seed), memo = new Map(), rows = [];
   log(`${act.id}${two ? '（2人）' : ''} 切らない 通し ${Date.now() - t0}ms: ${G.stages.map((g) => `${g.st.name} ${g.points.length}`).join('・')}`);
   let trials = 0, missed = 0;
   for (const [gi, g] of G.stages.entries()) {
     if (only && !only.includes(g.st.name)) continue;
-    for (const n of choose(g.points, max)) for (const who of two ? [0, 1] : [0]) for (const mode of modes) {
+    for (const n of choose(g.points, max)) for (const who of whos || (two ? [0, 1] : [0])) for (const mode of modes) {
       if ((mode === 'boot' && who) || (mode === 'gone' && !who)) continue; // 起動し直しは みんな 切れる・もどらないのは もう1人だけ
       const r = await trial(act, G, gi, n, mode, who, two, memo);
       trials++;
