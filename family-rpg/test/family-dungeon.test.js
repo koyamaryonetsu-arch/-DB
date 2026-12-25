@@ -19,13 +19,14 @@ import { HOLDS } from '../public/js/shared/data/holds.js';
 import { partyOf } from '../public/js/shared/world/party.js';
 import { crew, extra, playRun, tick, sceneOf, walk } from './famdun-play.js';
 
-test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑などの 一覧にも 出ない', () => {
-  assert.equal(FAMILY_DUNGEON_OPEN, false);
+test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑などの 一覧にも 出ない（開いた 版では 門が 1つ だけ ある）', () => {
+  assert.ok(MAPS.famdun && MAPS[FD_HALLS[0]]);
+  if (FAMILY_DUNGEON_OPEN) { const o = MAPS.overworld; assert.deepEqual([o.fdProps.length, o.marks.length, o.warps.filter((w) => w.to.map === FD_LOBBY).length], [1, 1, 1]); return; }
   assert.ok(!MAPS.overworld.fdProps && !MAPS.overworld.marks && !MAPS.overworld.warps.some((w) => w.to.map === FD_LOBBY));
   assert.ok(!Object.keys(MONSTERS).includes(FD_BOSS) && MONSTERS[FD_BOSS], '名前では 引ける');
   assert.ok(MAPS.famdun && MAPS[FD_HALLS[0]]);
 });
-test('旗が 開くと: 南門の 外、秘密のダンジョンの 右どなりに「わいわいの門」（人・しかけと ぶつからず、道も ふさがない・広場は そのまま）→ 広間 → 門の 前', () => {
+test('旗が 開くと: 南門の 外、秘密のダンジョンの 右どなりに「わいわいの門」（人・しかけと ぶつからず、道も ふさがない・広場は そのまま）→ 広間 → 門の 前', { skip: FAMILY_DUNGEON_OPEN && '門の 置き方は、置く 前の 地図と くらべる（閉じた 版で）' }, () => {
   const ow = MAPS.overworld, m = { overworld: { ...ow, tiles: ow.tiles.slice(), npcs: ow.npcs.slice(), triggers: ow.triggers.slice(), warps: ow.warps.slice(), signs: ow.signs.slice() } };
   attachFamilyDungeon(m, true);
   const o = m.overworld, G = FD_GATE, inn = o.warps.filter((w) => w.to.map === FD_LOBBY), hall = m[FD_LOBBY], sign = o.signs.filter((q) => !ow.signs.includes(q));
@@ -139,7 +140,7 @@ test('広間: 1人でも 見られる・遊ぶのは 2人から・鐘で 家族�
 test('見た目装備 6つ: 大きい ごほうび（1日 1回）の 時だけ、まだ ない 物を 1つずつ。そろったら もう 出ない', async () => {
   const { world, bots } = await crew(8, 1), s = bots[0].s, t0 = world.now;
   assert.equal(FD_LOOKS.length, 6);
-  assert.ok(FD_LOOKS.every((id) => ITEMS[id]?.src === 'fdf') && !Object.keys(ITEMS).some((id) => id.startsWith('fdf_')), '旗が 閉じて いる 間は 一覧に 出ない');
+  assert.ok(FD_LOOKS.every((id) => ITEMS[id]?.src === 'fdf') && Object.keys(ITEMS).some((id) => id.startsWith('fdf_')) === FAMILY_DUNGEON_OPEN, '旗が 閉じて いる 間は 一覧に 出ない');
   const got = [];
   for (let d = 0; d < 8; d++) { world.now = () => t0.call(world) + d * 86400000; const a = fdPrize(world, s, 1), b = fdPrize(world, s, 1); assert.ok(a.big && !b.big && !b.look, `${d}日目`); if (a.look) got.push(a.look); }
   assert.deepEqual(got, FD_LOOKS.map((id) => ITEMS[id].name));

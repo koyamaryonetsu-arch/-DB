@@ -97,7 +97,7 @@ const BOSS = {
 };
 
 const D = {
-  perHud: true,
+  perHud: true, low: true, // low … 横長の 画面では 帯を 下に（qv-scene-view.js）
   want: (c, os) => FD_MAPS.includes(os.map),
   init(g) { g.live = true; g.st = fdRun(g)?.st || newSt(); },
   tick(g, dt, k) {
@@ -127,7 +127,7 @@ const D = {
     if (st.ph === 'fight') return two.map(([b, sp]) => runObj({ ...b, z: 0, face: 'dizzy' }, sp));
     return [];
   },
-  look: (g) => { const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * 0.4 }; }, // カメラは 部屋の まん中より
+  look: (g) => { const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * (g.st.room === 'quiz' ? 0.2 : 0.4) }; }, // カメラは 部屋の まん中より
   block: (g) => (!g.st.fresh && (g.st.ph === 'play' || g.st.ph === 'done') ? GAMES[g.st.room].block?.(g) || [] : []),
   hud(g, k, s) {
     const st = g.st;
