@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { FAMILY_DUNGEON_OPEN, FD_LOBBY, isFdMap, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
-import { FD_IN, FD_OUT, FD_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
+import { FD_IN, FD_OUT, FD_ROOM, HALL_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
 import { startFdRun, joinFdRun, leaveFd, fdInside, fdRunOf, fdPrize, putAt } from '../public/js/shared/world/family-dungeon.js';
 import { syncParty, partyOf } from '../public/js/shared/world/party.js';
 import { fixedWorld } from './c9a-play.js';
@@ -172,4 +172,16 @@ test('見た目装備が 消えて いたら、次の 大きい ごほうびで 
   const r = day(2); assert.ok(r.text.includes(ITEMS[a].name) && !r.text.includes(ITEMS[b].name)); assert.deepEqual([n(a), n(b), n(FD_LOOKS[2])], [1, 0, 1]);
   c.items = c.items.filter((e) => e.id !== a); assert.equal(n(a), 0); fdPrize(world, s, 1); assert.equal(n(a), 0, '同じ 日には 出ない');
   c.stash = { ...(c.stash || {}), items: [{ id: a, n: 1 }] }; day(3); assert.equal(n(a), 0, 'しまって ある');
+});
+test('2回目の 追いかけだけ、★1も 分身が 1つ まざる（1回目は 出ない）。もう 開いた 宝箱は からっぽ', async () => {
+  let one = 0, two = 0, sent = null;
+  const r = await playRun(5, 2, { rooms: ['sync'], on: async (p, k, ph) => {
+    sent ||= sentTo(p.world); const st = p.run.st;
+    if (ph === 'chase' && !st.last) one = Math.max(one, st.fake.length);
+    if (ph === 'chase' && st.last) { if (!two) st.fakeT = 0; two = Math.max(two, st.fake.length); }
+  } });
+  assert.ok(r.ok); assert.deepEqual([one, two], [0, 1]);
+  const A = r.bots[0], g = sceneOf(r.world, A), h = r.run.hall, use = () => g.d.use(g, A.s, { x: A.s.x, y: A.s.y }, g.k), last = () => sent.filter(([s, m]) => s === A.s && m?.t === 'toast').at(-1)[1].text;
+  r.world.placeSession(A.s, A.s.map, HALL_ROOM.x + HALL_ROOM.chest[0], HALL_ROOM.y + HALL_ROOM.chest[1] + 1, 'up', true);
+  assert.ok(use()); assert.match(last(), /手に入れた/); for (let i = 0; i < h.boxes; i++) h.open[i] = true; use(); assert.equal(last(), 'からっぽだ');
 });
