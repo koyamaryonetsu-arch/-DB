@@ -111,7 +111,7 @@ const beachScene = () => [
 // 川「003」: 名前が、一字ずつ 落ちて くる
 const RS = CALL17.river.stand;
 const riverScene = () => [
-  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 8.8, live: 'river', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
+  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 2.9, live: 'up:3.4', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
   ...N('川が、空へ上っていた。\n長いリボンみたいに、ゆれている。', '魚が、頭の上を泳ぐ。首長の子が\n首を伸ばしても、水に届かない。'),
   ['call', async (run) => { if (!landEntry('river')) await run.runSteps([...S(CZ, 'ここ、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]]); }],
   ...callOut('river'), hush(600),
@@ -177,12 +177,14 @@ const B = SHORE17.stand, SX = B.x - 3, SY = B.y - 0.4;
 const crew = (o = {}) => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right', { lift: 3.4, live: 'light', ...o }), act('uk', CREW.ukio.art, SX - 1.8, SY + 0.4, 'right', { lift: 2.4, live: 'light', ...o }), act('om', CREW.omori.art, SX + 3, SY + 0.6, 'left', { lift: 1.2, live: 'light', ...o }), act('re', CREW.reel.art, SX + 4.6, SY + 0.2, 'left', { lift: 3, live: 'light', ...o })];
 const shore = (more, look = [B.x, B.y - 1.4]) => [['fade', 'out'], DAY, ['guestHide', false], ['teleport', SHORE17.map, B.x, B.y + 2, 'up'], ['hideNpc', 'c17c_ship'], bd(B.x + 3.4, B.y + 2.6, 'up'), kp('', B.x - 2.4, B.y + 2.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)];
 const landed = () => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right'), act('uk', CREW.ukio.art, SX - 1.8, SY + 0.4, 'right'), act('om', CREW.omori.art, SX + 3, SY - 0.4, 'left'), act('re', CREW.reel.art, SX + 4.6, SY - 0.2, 'left')];
+// 船長に くっつく 竜の子 3びき: [船長からの 横, 画面での 高さ]。lift は 船長と 同じ（いっしょに 下りる）
+const kids = (l) => l.map(([d, up], i) => act(`k${i}`, 'c17cx_baby', SX + d, SY + 0.2, 'left', { lift: 3.4, live: `up:${up}`, shadow: false }));
 const shipScene = () => [
   ['bgm', null], ...ready('c15c_ship'), ...shore([act('sh', 'monf:c15c_ship@96', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x, B.y - 3.6]),
   ...N('船が、空に浮いていた。'), ...S(UK, '船長ー。今日は、空に、\n流されてますー。'), ...S(CA, '見れば、分かるわ！\nいかりを、下ろせーっ！'), ...S(OM, '…下ろした。\nいかりも、浮いた。'),
   ...S(RE, 'そもそも、浮くと申しますのは、\nしずまない事でして…'), ...S(SP, 'オモリさんも、浮いてる！'), ...S(OM, '…生まれて、初めてだ。'), ...N('船の横に、大きな札。\n「荷物　7」'),
   ...S(CA, 'わ、わしが、荷物だと！？', 'しかも、7！\nなぜ、1番ではないのだ！'), ...S(NO, 'そこか。'),
-  ...[[0, 0.9], [1, 1.5], [2, 0.5]].map(([i, d]) => act(`k${i}`, 'c17cx_baby', SX + d, SY + 0.2, 'left', { lift: 3.2 + i * 0.5, live: 'light', shadow: false })), ...N('船長の服とぼうしに、竜の子が\n三びき、くっついて寝ている。'), ...S(SP, '…その子たち、守ってくれてたの？'), ...S(CA, 'ちがう！　勝手に、\nくっついてきただけだ！'),
+  ...kids([[0.7, 1.95], [1.6, 0.4], [0.1, -0.2]]), ...N('船長の服とぼうしに、竜の子が\n三びき、くっついて寝ている。'), ...S(SP, '…その子たち、守ってくれてたの？'), ...S(CA, 'ちがう！　勝手に、\nくっついてきただけだ！'),
   ['call', async (run) => {
     const fall = (id, x, y) => [mv(id, x, y, 9, { lift: 0, keepDir: true }), sfx('c15_splash')], l = [
       [UK, [mv('uk', SX - 1.8, SY + 0.4, 0.7, { lift: 1.6, keepDir: true, nowait: true }), ...N('ぷかーり。…ぷかーり。\nなかなか、下りてこない。'), mv('uk', SX - 1.8, SY + 0.4, 2, { lift: 0, keepDir: true })]],
@@ -191,7 +193,7 @@ const shipScene = () => [
     while (l.length && !run.aborted) { let i = 0; await run.runSteps([['choice', '呼んであげよう', l.map((q) => `${q[0]}！`), l.map((_, k) => [['call', () => { i = k; }]])]]); if (run.aborted) return; const [q] = l.splice(i, 1); await run.runSteps([...N(`「${q[0]}ー！」`), ...q[1]]); }
     for (let n = 0; n < 4 && !run.aborted; n++) { let i = 0; await run.runSteps([['choice', '船長を…', [`${CA}！`, `海の王者、${CA}！`], [[], [['call', () => { i = 1; }]]]]]); if (run.aborted || i) break; await run.runSteps(S(CA, 'んん？　聞こえんなあ。\n前に、何か付くだろう。')); }
   }],
-  ...S(CA, 'うむ！　分かっておるで…'), sfx('wind'), ...N('ひゅーーん。'), mv('sh', SX - 5, SY + 1, 10, { lift: 0, keepDir: true, nowait: true }), mv('cp', SX + 0.6, SY, 10, { lift: 0, keepDir: true }), sfx('c15_splash'), ['shake'], ...N('ざっぱーん！！\n船ごと、海にもどった。', '竜の子は、船長が高く\n持ち上げていて、ぬれていない。'),
+  ...S(CA, 'うむ！　分かっておるで…'), sfx('wind'), ...kids([[0.6, 2.7], [1.6, 2.1], [-0.4, 2.1]]), ...N('ひゅーーん。'), ...[0.6, 1.6, -0.4].map((d, i) => mv(`k${i}`, SX + d, SY + 0.2, 10, { lift: 0, keepDir: true, nowait: true })), mv('sh', SX - 5, SY + 1, 10, { lift: 0, keepDir: true, nowait: true }), mv('cp', SX + 0.6, SY, 10, { lift: 0, keepDir: true }), sfx('c15_splash'), ['shake'], ...N('ざっぱーん！！\n船ごと、海にもどった。', '竜の子は、船長が高く\n持ち上げていて、ぬれていない。'),
   act('tk', CREW.tick.art, B.x + 6, B.y + 1, 'left'), mv('tk', B.x + 3, B.y - 0.2, 2.4), ...N('ちく、たく。ちく、たく。'), ...S(CA, '……。', 'もどせーっ！\n空に、もどせーっ！'), ...gone('k0', 'k1', 'k2', 'sh'), ...mark(C17C.ship),
 ];
 const songScene = (cont) => [
