@@ -28,7 +28,7 @@ export function paleState(f, now = performance.now()) {
   const m = f.map; if (!m?.c15) return (f.pale17s = null); const old = f.pale17s?.map === m ? f.pale17s : null, has = (k) => f.hasFlag(k), g = gridOf(m); if (!g.names.length) return (f.pale17s = null);
   const on = g.spot.map(([x, y]) => pale17(m, x, y, has)), h = f.actors?.get?.('half17'), half = h ? Math.floor(h.x) : null, sig = `${on.map(Number).join('')}|${half}`;
   if (!old) { if (!on.includes(true)) return (f.pale17s = null); const s = sheet(m, g, on, half); return (f.pale17s = { map: m, sig, a: s, b: s, t0: 0, x: 0, y: 0, ver: 1, fade: false, r: FAR * 9, k: 1, busy: false }); }
-  if (old.sig !== sig) { const c = f.lookAt || f.me; Object.assign(old, { sig, a: old.b, b: sheet(m, g, on, half), t0: now, x: c.x, y: c.y, ver: old.ver + 1, fade: slow(f), busy: true, any: on.includes(true) }); }
+  if (old.sig !== sig) { const c = f.lookAt || f.me; Object.assign(old, { sig, a: old.b, b: sheet(m, g, on, half), t0: now, x: c.x, y: c.y, ver: old.ver + 1, fade: slow(f), busy: true, done: false, any: on.includes(true) }); }
   if (old.busy) { const t = (now - old.t0) / 1000; old.k = old.fade ? ease(t / FADE) : 1; old.r = old.fade ? FAR * 9 : ringR(t); if (t >= (old.fade ? FADE : SPREAD)) { old.busy = false; old.a = old.b; old.r = FAR * 9; old.k = 1; old.ver++; if (!old.b.includes(1)) old.done = true; } }
   return old;
 }
