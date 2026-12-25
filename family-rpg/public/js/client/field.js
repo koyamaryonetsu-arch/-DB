@@ -9,6 +9,7 @@ import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './
 import { c15Light, light2D } from './render/c15-light.js';
 import { drawAir16, bathLamps } from './render/c16a-air.js';
 import { drawFar16 } from './render/c16a-bg.js';
+import { paleGround2D, paleNpc } from './render/c17c-pale.js';
 import { drawC17 } from './render/c17c-air.js'; // 第159回 第3章 第3幕（番号の 大地・歌・光）
 import { number17, parcel17 } from '../shared/maps/c17c-names.js';
 import { drawB17 } from './render/c17b-air.js'; // 第159回 第3章 第2幕（ゆりかごの 灯り・庭の 空・白い 空）
@@ -1302,6 +1303,7 @@ export class Field {
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
       }
     }
+    if (m.c15) paleGround2D(this, ctx, camX, camY, x0, y0, x1, y1); // 第159回: 番号の 大地
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (this.stepMem16 || this.runs16?.length) drawSteps2D(this, ctx, camX, camY, this.vw, this.vh); // 第158回: 光る 足あと
@@ -1730,7 +1732,7 @@ export class Field {
         out.push({ key: 'n:' + n.id, canvas: this.shipCanvas(s.dir, 'sand_ship'), x: s.x, y: s.y + SAND_SHIP_DY, ...SHIP3D });
         continue;
       }
-      const nc = npcSprite(this.moodOf(n), s.dir, frame);
+      const nc = paleNpc(this, n, s, npcSprite(this.moodOf(n), s.dir, frame));
       const hm = this.headOf(n);
       if (hm) out.push({ key: 'hm:' + n.id, canvas: headMark(hm), x: s.x, y: s.y, anchor: 0, shadow: false, lift: (n.lift || 0) + nc.height / (nc.res || 1) / TS - 0.1 + this.headBob() });
       out.push({ key: 'n:' + n.id, canvas: nc, x: s.x, y: s.y, shadow: !n.deco && !n.noShadow && !['starstone', 'windstone', 'firestone'].includes(n.sprite), anchor: n.sprite.startsWith('mon:') ? 2 : undefined, ...(n.scale ? { scale: n.scale } : {}), ...(n.lift ? { lift: n.lift } : {}), ...(n.sprite === 'c14dx_shade' ? LONG_3D() : {}) }); // n.scale … 大きい 人（2.5D だけ。第146回）
@@ -2088,7 +2090,7 @@ export class Field {
       return;
     }
     const frame = n.wander ? this.walkFrame(s.moving) : Math.floor(this.time / 500) % 2;
-    const c = npcSprite(this.moodOf(n), s.dir, frame);
+    const c = paleNpc(this, n, s, npcSprite(this.moodOf(n), s.dir, frame));
     this.drawAt(c, s.x, s.y - (n.lift || 0), camX, camY, !n.deco && !n.noShadow);
     const hm = this.headOf(n);
     if (hm) {

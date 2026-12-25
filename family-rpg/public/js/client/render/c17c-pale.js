@@ -6,10 +6,10 @@
 import { makeCanvas } from './pixel.js';
 import { pale17, place17 } from '../../shared/maps/c17c-names.js';
 
-export const INK17 = [156, 168, 180], PAPER17 = [248, 246, 238], GAIN17 = 2.1, SKY17 = '#eceeea'; // 戦いの 背景（c17-bg.js の c17c_land）と おなじ 調子
+export const INK17 = [156, 168, 180], PAPER17 = [248, 246, 238], GAIN17 = 1.55, WEIGH17 = [0.615, 0.363, 0.022], SKY17 = '#eceeea'; // 戦いの 背景（c17-bg.js の c17c_land）と おなじ 調子
 const TS = 16, clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => { const u = clamp(v); return u * u * (3 - 2 * u); };
-// 色を ぬく しき（0〜255）: 明るさを のばして、暗い 所だけ 線の 色に
-export function paleRGB(r, g, b) { const l = Math.min(1, ((r * 0.3 + g * 0.59 + b * 0.11) / 255) * GAIN17); return INK17.map((v, i) => v + (PAPER17[i] - v) * l); }
+// 色を ぬく しき（0〜255）: 明るさを のばして、暗い 所だけ 線の 色に。明るさは 赤みを 多めに 見る ＝ 砂は 白く、海と 草には うすい 調子が のこる
+export function paleRGB(r, g, b) { const l = Math.min(1, ((r * WEIGH17[0] + g * WEIGH17[1] + b * WEIGH17[2]) / 255) * GAIN17); return INK17.map((v, i) => v + (PAPER17[i] - v) * l); }
 
 const SPREAD = 3.4, FAR = 34, FADE = 0.9; // 輪が ひろがる 時間（秒）・どこまで（マス）・おそい 機械の「すっと」
 export const ringR = (t) => FAR * clamp(t / SPREAD) ** 1.6;
@@ -39,44 +39,44 @@ export function paleAt(s, x, y) {
 }
 
 // ───── 2.5D ─────
-const FRAG = `{ vec2 m17 = texture2D(uMask17, vec2(vW17.x / uSize17.x, 1.0 - vW17.y / uSize17.y)).rg; vec2 d17 = vW17 - uRing17.xy; float an17 = atan(d17.y, d17.x), wo17 = sin(an17 * 5.0 + 1.3) * 0.35 + sin(an17 * 11.0) * 0.18 + sin(vW17.x * 2.3 + vW17.y * 1.7) * 0.22;
+const FRAG = `{ vec2 u17 = vW17 + 0.55 * vec2(sin(vW17.y * 1.7) + 0.5 * sin(vW17.y * 4.1 + 1.0), sin(vW17.x * 1.5 + 2.0) + 0.5 * sin(vW17.x * 3.7)); vec2 m17 = texture2D(uMask17, vec2(u17.x / uSize17.x, 1.0 - u17.y / uSize17.y)).rg; vec2 d17 = vW17 - uRing17.xy; float an17 = atan(d17.y, d17.x), wo17 = sin(an17 * 5.0 + 1.3) * 0.35 + sin(an17 * 11.0) * 0.18 + sin(vW17.x * 2.3 + vW17.y * 1.7) * 0.22;
   float q17 = uRing17.w * smoothstep(-0.8, 0.8, uRing17.z - length(d17) + wo17 * min(1.0, uRing17.z * 0.3)), p17 = mix(m17.x, m17.y, q17);
-  if (p17 > 0.004) { float l17 = min(1.0, dot(pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.4545)), vec3(0.3, 0.59, 0.11)) * ${GAIN17.toFixed(2)}); diffuseColor.rgb = mix(diffuseColor.rgb, pow(mix(vec3(${INK17.map((v) => (v / 255).toFixed(4)).join()}), vec3(${PAPER17.map((v) => (v / 255).toFixed(4)).join()}), l17), vec3(2.2)), p17); } }`;
+  if (p17 > 0.004) { float l17 = min(1.0, dot(pow(max(diffuseColor.rgb, vec3(0.0)), vec3(0.4545)), vec3(${WEIGH17.join()})) * ${GAIN17.toFixed(2)}); diffuseColor.rgb = mix(diffuseColor.rgb, pow(mix(vec3(${INK17.map((v) => (v / 255).toFixed(4)).join()}), vec3(${PAPER17.map((v) => (v / 255).toFixed(4)).join()}), l17), vec3(2.2)), p17); } }`;
 export class Pale3D {
-  constructor(THREE) { this.THREE = THREE; this.uni = { uMask17: { value: null }, uSize17: { value: new THREE.Vector3(1, 1, 0) }, uRing17: { value: new THREE.Vector4(0, 0, 0, 1) } }; this.on = null; }
+  constructor(THREE) { this.THREE = THREE; this.uni = { uMask17: { value: null }, uSize17: { value: new THREE.Vector3(1, 1, 0) }, uRing17: { value: { x: 0, y: 0, z: 0, w: 1 } } }; this.on = null; }
   wrap(mat) {
     if (mat.userData.pale17) return; mat.userData.pale17 = true; const was = mat.onBeforeCompile, key = mat.customProgramCacheKey?.bind(mat), kind = Object.hasOwn(mat, 'customProgramCacheKey') ? key() : Object.hasOwn(mat, 'onBeforeCompile') ? was.toString() : '';
     mat.onBeforeCompile = (s, r) => {
       if (kind) was.call(mat, s, r); Object.assign(s.uniforms, this.uni);
-      s.vertexShader = `varying vec2 vW17;\n${s.vertexShader}`.replace('#include <project_vertex>', '#include <project_vertex>\n  { vec4 w17 = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  w17 = instanceMatrix * w17;\n#endif\n  vW17 = (modelMatrix * w17).xz; }');
+      const foot = s.vertexShader.includes('vec3 b15 ='); // 立って いる 物は 根もとの 場所で きめる（幹だけ 色が つかない）
+      s.vertexShader = `varying vec2 vW17;\n${s.vertexShader}`.replace('#include <project_vertex>', '#include <project_vertex>\n  { vec4 w17 = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  w17 = instanceMatrix * w17;\n#endif\n  vW17 = ' + (foot ? 'b15.xz' : '(modelMatrix * w17).xz') + '; }');
       s.fragmentShader = `uniform sampler2D uMask17; uniform vec3 uSize17; uniform vec4 uRing17; varying vec2 vW17;\n${s.fragmentShader}`.replace('#include <color_fragment>', `#include <color_fragment>\n  ${FRAG}`);
     };
     mat.customProgramCacheKey = () => `pale17|${kind}`; mat.needsUpdate = true;
   }
-  update(f, r3) { // 毎コマ。色の ない 所が ある 時だけ 材料に 足す
-    const s = paleState(f), st = r3.static; if (!s || s.done || !st) { if (this.on) this.clear(r3); return s; }
-    if (this.on !== st) { for (const m of st.materials) this.wrap(m); this.on = st; this.ver = 0; }
+  update(f, r3) { // 毎コマ。色の ない 所が ある 地図だけ、材料に 足す（全部 よんだ 後に 入った 地図には 足さない）
+    const s = paleState(f), st = r3.static; if (!s || !st) { if (this.on) { this.on = null; this.tex?.dispose(); this.tex = null; } return s; }
+    if (this.on !== st) { if (s.done) return s; for (const m of st.materials) this.wrap(m); this.on = st; this.ver = 0; }
     if (this.ver !== s.ver) {
       const { w, h } = s.map, c = makeCanvas(w, h), g = c.getContext('2d'), im = g.createImageData(w, h); for (let i = 0; i < w * h; i++) { im.data[i * 4] = s.a[i] * 255; im.data[i * 4 + 1] = s.b[i] * 255; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0);
       this.tex?.dispose(); const x = (this.tex = new this.THREE.CanvasTexture(c)); x.magFilter = x.minFilter = 1006; x.generateMipmaps = false; this.uni.uMask17.value = x; this.uni.uSize17.value.set(w, h, 0); this.ver = s.ver;
     }
-    this.uni.uRing17.value.set(s.x, s.y, s.r, s.k); return s;
-  }
-  clear(r3) { // もとの 材料に もどす（全部 よんだ 後は、ふだんと まったく 同じ 絵の 出し方に）
-    const st = this.on; this.on = null; this.tex?.dispose(); this.tex = null; if (st && st === r3.static) for (const m of st.materials) { delete m.userData.pale17; } if (st && st === r3.static) r3.mapId = null; // つぎの コマで 地図を 作りなおす
+    Object.assign(this.uni.uRing17.value, { x: s.x, y: s.y, z: s.r, w: s.k }); return s;
   }
 }
+// 遠くの かすみを 白くする 強さ（見て いる 所の 色の なさ。ゆっくり かわる）
+export function paleSky(f, dt) { const s = f.pale17s, c = f.lookAt || f.me, v = paleAt(s, c.x, c.y); s.sky = s.sky === undefined ? v : s.sky + (v - s.sky) * Math.min(1, dt / 900); return s.sky; }
 
 // ───── 2D ─────
-const css = (a) => `rgb(${a.join()})`, DIFF = PAPER17.map((v, i) => v - INK17[i]), DODGE = Math.round(255 * (1 - 1 / GAIN17));
-function wash(g, fill) { // いま かいて ある 物を 紙の 色に（fill … ぬる しかた）
-  for (const [op, c] of [['saturation', '#808080'], ['color-dodge', css([DODGE, DODGE, DODGE])], ['multiply', css(DIFF)], ['lighter', css(INK17)]]) { g.globalCompositeOperation = op; g.fillStyle = c; fill(); } g.globalCompositeOperation = 'source-over';
+const css = (a) => `rgb(${a.join()})`, DIFF = PAPER17.map((v, i) => v - INK17[i]), TINT = [255, 77, 26], DODGE = Math.round(255 * (1 - 1 / (GAIN17 / 0.488)));
+export function wash17(g, fill) { // いま かいて ある 物を 紙の 色に（fill … ぬる しかた）
+  for (const [op, c] of [['multiply', css(TINT)], ['saturation', '#808080'], ['color-dodge', css([DODGE, DODGE, DODGE])], ['multiply', css(DIFF)], ['lighter', css(INK17)]]) { g.globalCompositeOperation = op; g.fillStyle = c; fill(); } g.globalCompositeOperation = 'source-over';
 }
 function rects(s, sheetOf, x0, y0, x1, y1, add) { // 色の ない マスを 横に つなげて
   const m = s.map; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { if (!sheetOf[y * m.w + x]) continue; let e = x; while (e < x1 && sheetOf[y * m.w + e + 1]) e++; add(x, y, e - x + 1); x = e; }
 }
 export function paleGround2D(f, g, camX, camY, x0, y0, x1, y1) { // 地面を かいた すぐ 後・人を かく 前に
-  const s = paleState(f); if (!s || s.done) return s; const lay = (sh, clip) => { g.save(); if (clip) clip(); g.beginPath(); let n = 0; rects(s, sh, x0, y0, x1, y1, (x, y, w) => { n++; g.rect(x * TS - camX, y * TS - camY, w * TS, TS); }); if (n) wash(g, () => g.fill()); g.restore(); };
+  const s = paleState(f); if (!s || s.done) return s; const lay = (sh, clip) => { g.save(); if (clip) clip(); g.beginPath(); let n = 0; rects(s, sh, x0, y0, x1, y1, (x, y, w) => { n++; g.rect(x * TS - camX, y * TS - camY, w * TS, TS); }); if (n) wash17(g, () => g.fill()); g.restore(); };
   if (!s.busy) lay(s.b); else if (s.fade) lay(s.k < 0.5 ? s.a : s.b); else {
     const R = s.r * TS, X = s.x * TS - camX, Y = s.y * TS - camY, ring = () => { for (let i = 0; i <= 60; i++) { const a = (i / 60) * Math.PI * 2, r = Math.max(0, R + (Math.sin(a * 5 + 1.3) * 0.35 + Math.sin(a * 11) * 0.18) * TS * Math.min(1, s.r * 0.3)); g[i ? 'lineTo' : 'moveTo'](X + Math.cos(a) * r, Y + Math.sin(a) * r); } g.closePath(); };
     lay(s.b, () => { g.beginPath(); ring(); g.clip(); }); lay(s.a, () => { g.beginPath(); g.rect(-9, -9, f.vw + 18, f.vh + 18); ring(); g.clip('evenodd'); });
@@ -85,5 +85,7 @@ export function paleGround2D(f, g, camX, camY, x0, y0, x1, y1) { // 地面を �
 }
 const copies = new WeakMap();
 export function paleCopy(canvas, ver = 0) { // 立って いる 物の 絵の、紙の 色の 写し
-  let c = copies.get(canvas); if (c && c.ver === ver) return c; c = c && c.width === canvas.width ? c : makeCanvas(canvas.width, canvas.height); const g = c.getContext('2d'), W = c.width, H = c.height; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.drawImage(canvas, 0, 0); wash(g, () => g.fillRect(0, 0, W, H)); g.globalCompositeOperation = 'destination-in'; g.drawImage(canvas, 0, 0); g.globalCompositeOperation = 'source-over'; c.ver = ver; copies.set(canvas, c); return c;
+  let c = copies.get(canvas); if (c && c.ver === ver) return c; c = c && c.width === canvas.width ? c : makeCanvas(canvas.width, canvas.height); const g = c.getContext('2d'), W = c.width, H = c.height; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.drawImage(canvas, 0, 0); wash17(g, () => g.fillRect(0, 0, W, H)); g.globalCompositeOperation = 'destination-in'; g.drawImage(canvas, 0, 0); g.globalCompositeOperation = 'source-over'; c.ver = ver; for (const k of ['res', 'ax', 'ay']) if (canvas[k] !== undefined) c[k] = canvas[k]; copies.set(canvas, c); return c;
 }
+// 浮いた なべ・まき・石: 置き物の 人（deco）も、よぶ 前は 紙の 色（竜は 生きて いるので 色の まま）
+export function paleNpc(f, n, s, c) { return c && f.pale17s && n.deco && !/^mon/.test(n.sprite) && paleAt(f.pale17s, s.x, s.y) > 0.5 ? paleCopy(c) : c; }
