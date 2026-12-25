@@ -133,7 +133,7 @@ const hillScene = () => [
 const VS = CALL17.cave.stand;
 const caveScene = () => [
   ...stage('cave', [VS.x + 0.5, VS.y - 3]),
-  ...N('貝が、横になって浮いている。\nゆっくり、回りながら。'), ...S('ヤドロック', 'わしは、動いとらん！\n家が、勝手に動いとるんじゃ！'), ...N('貝の穴に、口を近づけて。'), ...callOut('cave'),
+  sfx('c15b_rustle'), ['shake'], ...N('貝が、かたかたゆれている。\n飛んでいきそうに、そわそわと。'), ['shake'], ...S('ヤドロック', 'わしは、動いとらん！\n家が、勝手に動いとるんじゃ！'), ...N('貝の穴に、口を近づけて。'), ...callOut('cave'),
   ...[0, 1, 2, 3, 4].flatMap((i) => [act('li', 'c17bx_glow', VS.x + 0.5 + Math.cos(i * 2.2) * 1.6, VS.y - 1.6 - i * 0.2, 'down', { lift: 0.8 + i * 1.5, shadow: false }), sfx('c15c_tap'), hush(420)]), ...N('ぐるぐる。\n…ぐるぐる。'), hush(900), ...gone('li'), sfx('blast'), ...N('ぼおおおおっ！', 'てっぺんから、笛になって\n飛び出した。'),
   sfx('c15_stomp'), ['shake'], ...mark(C17C_CALLS.cave), ...N('どすん。'), hush(700), ...S('ヤドロック', '……。\nお前たち、くつは、ぬいだか？'), ...after('cave'),
 ];
