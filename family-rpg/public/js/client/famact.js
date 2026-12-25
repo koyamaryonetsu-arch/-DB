@@ -3,14 +3,15 @@
 //   ・敵と ボスは、サーバーの 札（いつ・どこから・どう 動く）と 時計だけで、どの 画面でも 同じ 時に 同じ 所に いる
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
-import { levelOf, ARMS, FOES, BOSS, HEARTS, DOWN_MS, SEND_MS, SIDE_H, SIDE_NAME } from '../shared/data/famact.js';
-import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt } from '../shared/famact-phys.js';
+import { levelOf, ARMS, FOES, BOSS, HEARTS, DOWN_MS, SEND_MS, SIDE_H, SIDE_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
+import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
-import { paintLayers, paintChunk, paintDeep, CW, THEMES } from './render/famact-bg.js';
+import { paintLayers, paintChunk, paintDeep, darkness, CW, THEMES } from './render/famact-bg.js';
 import { SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossShots, star } from './render/famact-art.js';
+import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-const FAR = 16, SAFE_MS = 1300;
+const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850;
 const CSS = `
 #famact{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #famact canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -105,7 +106,7 @@ export class SideGame {
     const b = s.b, idle = !s.evs.length && s.sentX === b.x && s.sentY === b.y && s.sentF === b.face;
     if (idle && now - s.sentAt < 420) return;
     s.sentAt = now; s.sentX = b.x; s.sentY = b.y; s.sentF = b.face;
-    const f = (v) => Math.round(v * 100) / 100, m = { t: 'fa', n: Math.round(this.srv()), p: [f(b.x), f(b.y), f(b.vx), f(b.vy), b.face, s.act, b.on || 0] };
+    const f = (v) => Math.round(v * 100) / 100, m = { t: 'fa', n: Math.round(this.srv()), p: [f(b.x), f(b.y), f(b.vx), f(b.vy), b.face, s.act, s.push || b.on || 0] };
     if (s.evs.length) { m.e = s.evs; s.evs = []; }
     if (now > s.pingAt) { s.pingAt = now + (s.pings++ < 6 ? 220 : 3000); m.k = 'ping'; m.c = Math.round(now); }
     this.game.net.send(m);
@@ -131,6 +132,7 @@ export class SideGame {
     for (const r of m.f || []) this.foe(r, now);
     for (const [id, t, y, v] of m.l || []) s.lifts.set(id, { ...s.lifts.get(id), t, y, v });
     for (const [id, t, p, v] of m.v || []) s.vines.set(id, { t, p, v });
+    for (const [id, t, x, v] of m.r || []) s.rocks.set(id, { ...s.rocks.get(id), t, x, v });
     if (m.b) this.bossIn(m.b, now);
     for (const e of m.e || []) this.event(e, now);
   }
@@ -138,18 +140,19 @@ export class SideGame {
     const L = levelOf(m.star), old = this.st, b = newBody(m.at[0], m.at[1]);
     const s = this.st = {
       L, star: m.star, me: m.me, off: old?.off ?? m.n - now, want: old?.want ?? m.n - now, rtts: old?.rtts || [], pings: 0, pingAt: 0, rtt: 0, sentAt: 0, evs: [], b, act: 0, safe: { x: b.x, y: b.y }, hp: HEARTS, inv: now + 1500, down: 0, hold: 0,
-      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, hurtT: 0, land: 0, dist: 0,
+      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, hurtT: 0, land: 0, dist: 0,
     };
     this.roster(m.who);
     for (const r of m.p) this.row(r, m.n);
     for (const r of m.f) this.foe(r, now);
     for (const [id, t, y, v] of m.l) s.lifts.set(id, { t, y, v });
     for (const [id, t, p, v] of m.v) s.vines.set(id, { t, p, v });
+    for (const [id, t, x, v] of m.r) s.rocks.set(id, { t, x, v });
     if (m.b) this.bossIn(m.b, now);
     s.stage = this.stageOf(b.x);
     for (const k of new Set(L.foes.map((f) => f.kind))) for (let i = 0; i < IDLE; i++) this.art.mon(FOES[k].art, i, FOES[k].tall, !i);
     for (const f of [0, MF.wind, MF.hit, MF.hurt, MF.down, 1, 2, 3, 4, 5]) this.art.mon(BOSS.art, f, BOSS.tall, false);
-    this.banner(L.stages[s.stage].name, 2600, m.ph === 'play' ? 'みんなで右へ進もう！' : '');
+    this.banner(L.stages[s.stage].name, 2600, m.ph === 'play' ? L.stages[s.stage].sub : '');
     this.music();
   }
   roster(list) {
@@ -170,13 +173,13 @@ export class SideGame {
     const lag = this.srv() - t; o.lag = lag > o.lag ? lag : o.lag * 0.985 + lag * 0.015;
   }
   foe(r, now) {
-    const s = this.st, [id, kind, hp, seg] = r; let f = s.foes.get(id);
-    if (!f) { f = { id, kind, hp, seg, ox: 0, oy: 0, flash: 0, dead: 0, mine: 0 }; s.foes.set(id, f); return; }
-    if (f.gone) { Object.assign(f, { gone: false, dead: 0, hp, seg, ox: 0, oy: 0, flash: 0, mine: 0 }); return; } // 旗から もう一度: また 出て くる
+    const s = this.st, [id, kind, hp, seg, sh = 0] = r; let f = s.foes.get(id);
+    if (!f) { f = { id, kind, hp, seg, sh, ox: 0, oy: 0, flash: 0, dead: 0, mine: 0 }; s.foes.set(id, f); return; }
+    if (f.gone) { Object.assign(f, { gone: false, cracked: false, dead: 0, hp, seg, sh, ox: 0, oy: 0, flash: 0, mine: 0 }); return; } // 旗から もう一度: また 出て くる
     if (f.dead) return;
     const t = this.srv(), a = foePos(kind, f.seg, t), b = foePos(kind, seg, t);
     f.ox += a.x - b.x; f.oy += a.y - b.y; if (Math.abs(f.ox) > 4) f.ox = 0; if (Math.abs(f.oy) > 3) f.oy = 0; // ずれは 少しずつ なおす
-    f.seg = seg; if (now - f.mine > 700) f.hp = hp;
+    f.seg = seg; f.sh = Math.min(f.sh, sh); if (now - f.mine > 700) f.hp = hp;
   }
   bossIn(b, now) {
     const s = this.st;
@@ -184,7 +187,7 @@ export class SideGame {
     s.boss.next = b.seg; s.boss.max = b.max; if (!s.boss.pend) s.boss.hp = b.hp;
   }
   event(e, now) {
-    const s = this.st, o = s.ps.get(e[e[0] === 'h' || e[0] === 'k' ? 2 : 1]), mine = o && o === s.my;
+    const s = this.st, o = s.ps.get(e['hkc'.includes(e[0]) ? 2 : 1]), mine = o && o === s.my;
     switch (e[0]) {
       case 'a': if (o && !mine) { o.sw = { t: now, n: (o.sw?.n || 0) + 1, f: e[4] }; if (o.A.fly) s.shots.push({ t: now, x: e[2] + e[4] * 0.6, y: e[3] - 0.85, d: e[4], A: o.A, own: false }); } break;
       case 'h': {
@@ -204,6 +207,13 @@ export class SideGame {
       }
       case 'g': if (e[1] > s.flag) { s.flag = e[1]; this.snd('flag'); } s.hp = s.down ? 0 : HEARTS; { const q = s.L.flags[e[1]]; s.fx.pop(q.x + 0.6, q.y - 2.4, ['#ffe45c', '#ff7a8a', '#fff'], 14); } break;
       case 'i': s.items.add(e[1]); break;
+      case 'c': { const f = s.foes.get(e[1]); if (!f) break; f.sh = Math.min(f.sh, e[4]); if (!e[4]) this.crack(f, e[3]); else if (!mine) { f.ward = now; this.snd('clang', 0.5); } break; }
+      case 'p': if (!mine && this.srv() - (s.crums.get(e[1]) || 0) > CRUM.gone) s.crums.set(e[1], e[2]); break;
+      case 'R': { const q = s.L.rocks.find((k) => k.id === e[1]); if (q) { s.fx.dust(q.tx + 0.4, q.y, 1, 6); s.fx.dust(q.tx + 2.6, q.y, -1, 6); s.fx.text(q.tx + 1.5, q.y - 2.4, 'ドーン！', '#ffe45c'); this.snd('boom'); s.shake = Math.max(s.shake, 10); } break; }
+      case 'F': this.banner('手下が来た！', 1500); this.snd('rumble'); break;
+      case 'T': s.goal = { t: e[1], x: e[2], y: e[3], got: new Set(), order: [] }; break;
+      case 'G': if (s.goal && !s.goal.order.includes(e[1])) s.goal.order.push(e[1]); if (s.goal && !s.goal.got.has(e[1])) { s.goal.got.add(e[1]); this.snd('flag'); if (o && !mine) s.fx.pop(s.goal.x, o.y - 1, ['#ffe45c', '#ff8aa5', '#8fe0ff'], 12, true); } break;
+      case 'A': s.fin = now; s.shake = 6; this.game.audio.play('levelup'); this.snd('up'); break;
       case 'l': this.snd('lift'); break;
       case 'v': { const v = s.L.vines.find((q) => q.id === e[1]); if (v) s.fx.pop((v.x0 + v.x1) / 2, v.y, ['#8fdf60', '#fff'], 9); this.snd('lift'); break; }
       case 'w': this.banner('もう一度！', 1700, '近くの旗から'); break;
@@ -218,6 +228,8 @@ export class SideGame {
   snd(id, v = 1) {
     const A = this.game.audio, T = (f, d, o) => A.tone?.(f, d, { ...o, vol: (o.vol || 0.1) * v }), N = (d, o) => A.noise?.(d, { ...o, vol: (o.vol || 0.2) * v });
     if (id === 'jump') T(330, 0.13, { type: 'triangle', vol: 0.13, slide: 720 });
+    else if (id === 'spring') { T(240, 0.2, { type: 'triangle', vol: 0.18, slide: 1100 }); T(480, 0.16, { type: 'sine', vol: 0.1, slide: 1600 }); } else if (id === 'clang') { T(1900, 0.09, { type: 'square', vol: 0.07, slide: 1500 }); T(2700, 0.14, { type: 'triangle', vol: 0.09, slide: 2300 }); } else if (id === 'crack') { N(0.25, { vol: 0.4, type: 'highpass', from: 2500, to: 7000 }); T(1600, 0.2, { type: 'triangle', vol: 0.12, slide: 500 }); } else if (id === 'creak') T(150, 0.16, { type: 'sawtooth', vol: 0.06, slide: 95 });
+    else if (id === 'tick') T(1320, 0.05, { type: 'square', vol: 0.05 });
     else if (id === 'land') N(0.06, { vol: 0.12, from: 700, to: 160 });
     else if (id === 'swing') N(0.11, { vol: 0.2, type: 'bandpass', from: 900, to: 3800, q: 2 });
     else if (id === 'shot') { T(880, 0.12, { type: 'triangle', vol: 0.1, slide: 1500 }); N(0.08, { vol: 0.08, type: 'highpass', from: 3000, to: 6000 }); } else if (id === 'hit') { N(0.09, { vol: 0.42, from: 5000, to: 500 }); T(210, 0.11, { type: 'square', vol: 0.14, slide: 70 }); T(1250, 0.05, { type: 'triangle', vol: 0.08 }); } else if (id === 'kill') { N(0.2, { vol: 0.42, from: 3600, to: 160 }); [523, 784, 1175].forEach((f, i) => T(f, 0.09, { type: 'triangle', vol: 0.12, delay: 0.03 + i * 0.045 })); } else if (id === 'ouch') { N(0.15, { vol: 0.35, from: 1500, to: 150 }); T(300, 0.18, { type: 'square', vol: 0.12, slide: 90 }); } else if (id === 'down') [660, 520, 390, 260].forEach((f, i) => T(f, 0.13, { type: 'triangle', vol: 0.13, delay: i * 0.09 }));
@@ -228,7 +240,7 @@ export class SideGame {
     else if (id === 'boom') { N(0.55, { vol: 0.6, from: 1400, to: 50 }); T(80, 0.42, { type: 'triangle', vol: 0.3, slide: 32 }); } else if (id === 'fire') N(0.4, { vol: 0.3, from: 600, to: 2600 });
     else A.sfx?.(id);
   }
-  music() { const s = this.st, boss = s.ph === 'boss', id = s.ph === 'win' ? null : boss ? 'boss' : THEMES[s.L.stages[s.stage].theme] === THEMES.fort ? 'castle_fire' : 'forest'; if (id && id !== s.bgm) { s.bgm = id; this.game.audio.play(id); } }
+  music() { const s = this.st, id = s.ph === 'win' ? null : s.ph === 'boss' ? 'boss' : s.fires ? 'inn' : THEMES[s.L.stages[s.stage].theme].bgm; if (id && id !== s.bgm) { s.bgm = id; this.game.audio.play(id); } }
   banner(t, ms, sub = '') { this.st.ban = { t, sub, at: performance.now(), ms }; }
 
   // ───── 1コマの 計算 ─────
@@ -241,34 +253,59 @@ export class SideGame {
     for (const f of s.foes.values()) { const k = Math.exp(-dt / 90); f.ox *= k; f.oy *= k; if (f.dead && !f.gone && now - f.dead > 3000) { f.dead = 0; f.hp = Math.max(1, f.hp); } } // サーバーが まだ 生きて いると 言う
     const B = s.boss;
     if (B?.next && (B.next.t <= t || B.next.m === 'down')) { B.seg = B.next; B.next = null; this.bossCue(B.seg); }
-    if (s.stop > 0) s.stop -= dt; else if (s.down) this.orb(dt); else this.mine(dt, now, t, inp);
+    if (s.stop > 0) s.stop -= dt; else if (s.down) this.orb(dt); else if (s.float) this.floatUp(now); else if (s.cling) this.climb(dt, now); else this.mine(dt, now, t, inp);
     this.send();
     this.follow(now);
-    s.act = s.down ? 0 : s.b.ground ? (Math.abs(s.b.vx) > 0.6 ? 1 : 0) : s.b.vy < 0 ? 2 : 3;
+    s.act = s.down ? 0 : s.float ? 5 : s.cling ? 6 : s.push ? 4 : s.b.ground ? (Math.abs(s.b.vx) > 0.6 ? 1 : 0) : s.b.vy < 0 ? 2 : 3;
   }
   // 動く 床: 乗る 床・つたの 段・立って いる 家族の 肩
   plats(t, dt) {
     const s = this.st, out = [], q0 = dt * 0.009;
     for (const l of s.L.lifts) { const q = s.lifts.get(l.id), y0 = q.yy ?? liftY(l, q, t), y1 = liftY(l, q, t), y = Math.abs(y1 - y0) > 3 ? y1 : y0 + cl(y1 - y0, -q0, q0); out.push({ id: l.id, x0: l.x0, x1: l.x1, y, dx: 0, dy: y - y0, step: 0.34 }); q.yy = y; for (const o of s.ps.values()) if (o !== s.my && o.on === l.id && Math.abs(o.y - y) < 1) o.y = y; }
     for (const v of s.L.vines) if (vineP(s.vines.get(v.id), t) >= 1) out.push({ id: v.id, x0: v.x0, x1: v.x1, y: v.y, dx: 0, dy: 0 });
-    for (const o of s.ps.values()) { if (o === s.my || o.down || o.away || !o.buf.length) continue; const y = o.y - 1.42, on = s.b.on === `p${o.i}`; if (on || o.act === 0) out.push({ id: `p${o.i}`, x0: o.x - 0.42, x1: o.x + 0.42, y, dx: on ? o.x - (o.px ?? o.x) : 0, dy: y - (o.py ?? y) }); o.px = o.x; o.py = y; }
+    for (const m of s.L.moves) { if (Math.abs(m.x0 - s.b.x) > 30) continue; const a = moverAt(m, t - dt), q = moverAt(m, t); out.push({ id: m.id, x0: q.x, x1: q.x + m.w, y: q.y, dx: q.x - a.x, dy: q.y - a.y, step: 0.34 }); }
+    for (const c of s.L.crums) if (Math.abs(c.x0 - s.b.x) < 9 && crumAt(s.crums.get(c.id), t).st < 2) out.push({ id: c.id, x0: c.x0, x1: c.x1, y: c.y, dx: 0, dy: 0 });
+    for (const q of s.L.springs) if (Math.abs(q.x0 - s.b.x) < 9) out.push({ id: q.id, x0: q.x0 + 0.1, x1: q.x1 - 0.1, y: q.y, dx: 0, dy: 0, step: 0.4, boost: SPRING_V });
+    this.walls = [];
+    for (const r of s.L.rocks) { const q = s.rocks.get(r.id), at = rockAt(r, q, t), mx = dt * 0.0055; q.xx = q.xx === undefined || Math.abs(at.x - q.xx) > 3 ? at.x : q.xx + cl(at.x - q.xx, -mx, mx); q.y = at.y; q.in = at.in; if (at.in >= 1) out.push({ id: `k${r.id}`, x0: r.tx - 0.05, x1: r.tx + ROCK.w + 0.05, y: r.y, dx: 0, dy: 0, step: 0.34 }); else this.walls.push({ id: r.id, x0: q.xx, x1: q.xx + ROCK.w, y0: at.y - ROCK.h, y1: at.y }); }
+    for (const o of s.ps.values()) { if (o === s.my || o.down || o.away || !o.buf.length) continue; const y = o.y - 1.42, on = s.b.on === `p${o.i}`; if (on || o.act === 0 || o.act === 4) out.push({ id: `p${o.i}`, x0: o.x - 0.42, x1: o.x + 0.42, y, dx: on ? o.x - (o.px ?? o.x) : 0, dy: y - (o.py ?? y) }); o.px = o.x; o.py = y; }
     return out;
   }
   mine(dt, now, t, inp) {
-    const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = s.ph === 'win' && now - s.winAt > 1200 ? { dx: 0 } : inp;
+    const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = inp;
     let ps = this.plats(t, dt);
     for (let i = 0; i < n; i++) {
-      const air = b.vy, ev = stepBody(b, i ? { ...stop, jump: false } : stop, h, s.L, ps);
+      const air = b.vy, ev = stepBody(b, i ? { ...stop, jump: false } : stop, h, s.L, ps, this.walls);
+      if (ev === 'spring') { this.snd('spring'); s.land = now; s.pop = 'up'; s.fx.dust(b.x, b.y, 0, 5); for (const q of s.L.springs) if (Math.abs(b.x - q.x0 - 1) < 1.5) s.springs.set(q.id, now); }
       if (ev === 'jump') { this.snd('jump'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'up'; } else if (ev === 'land' && air > 6) { this.snd('land'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'down'; }
       if (!i) ps = ps.map((p) => ({ ...p, dx: 0, dy: 0 }));
     }
     if (b.ground) { s.dist += Math.abs(b.vx) * dt / 1000; if (Math.abs(b.vx) > 5 && now - (s.dustAt || 0) > 230) { s.dustAt = now; s.fx.dust(b.x - b.face * 0.3, b.y, b.face, 1); } }
     const Z = s.L.stages[s.stage]; b.x = cl(b.x, Z.x0 + 0.4, Z.x1 - 0.4);
-    if (b.ground && !b.on && solidAt(s.L, b.x - 0.9, b.y + 0.1) && solidAt(s.L, b.x + 0.9, b.y + 0.1)) s.safe = { x: b.x, y: b.y };
+    if (b.ground && !b.on && cellAt(s.L, Math.floor(b.x - 0.9), Math.floor(b.y + 0.1)) && cellAt(s.L, Math.floor(b.x + 0.9), Math.floor(b.y + 0.1))) s.safe = { x: b.x, y: b.y };
+    // 岩を おす・くずれる 板を ふむ
+    const w = this.walls.find((q) => Math.abs(b.x + 0.32 - q.x0) < 0.09 && Math.abs(b.y - q.y1) < 0.4), was = s.push; s.push = w && inp.dx > 0 && b.ground ? w.id : null;
+    if (s.push) { b.face = 1; if (now - (s.pushT || 0) > 330) { s.pushT = now; this.snd('creak'); s.fx.dust(b.x - 0.2, b.y, 1, 1); } } if (s.push && !was) s.sentAt = 0;
+    if (b.on && b.on[0] === 'c' && crumAt(s.crums.get(b.on), t).st === 0) { s.crums.set(b.on, t); this.ev(['p', b.on]); this.snd('creak'); }
     // 穴
-    if (b.y > SIDE_H + 1.5) { this.ev(['f']); s.hold = now + 1200; s.hp--; this.snd('ouch'); s.red = now; if (s.hp <= 0) { b.x = s.safe.x; b.y = s.safe.y; this.fall0(now); } else { this.warp(s.safe.x, s.safe.y); s.inv = now + SAFE_MS + 400; } return; }
+    if (b.y > SIDE_H + 1.5) {
+      if (s.ph !== 'win') { this.ev(['f']); s.hold = now + 1200; s.hp--; s.red = now; }
+      this.snd('ouch');
+      if (s.hp <= 0) { b.x = s.safe.x; b.y = s.safe.y; this.fall0(now); } else { s.float = { t: now, x: b.x, y: SIDE_H + 0.6 }; s.push = null; this.snd('up', 0.6); } // 光の玉で、近くの 地面へ
+      return;
+    }
     if (s.ph !== 'win') { this.attack(now, t, inp); this.touch(now, t); } else s.atk = s.atk && now - s.atk.t < 400 ? s.atk : null;
     this.things(now);
+  }
+  floatUp(now) {
+    const s = this.st, q = s.float, u = Math.min(1, (now - q.t) / FLOAT_MS), e = u * u * (3 - 2 * u), b = s.b;
+    b.x = q.x + (s.safe.x - q.x) * e; b.y = q.y + (s.safe.y - q.y) * e - Math.sin(u * Math.PI) * 2.6; b.vx = b.vy = 0;
+    if (u >= 1) { s.float = null; Object.assign(b, newBody(s.safe.x, s.safe.y)); s.inv = now + SAFE_MS + 400; s.fx.pop(b.x, b.y - 0.8, ['#fff', '#ffe45c', '#a9ecff'], 9, true); }
+  }
+  // ゴールの 旗: とびついたら、じゅん番に 上へ のぼる
+  climb(dt, now) {
+    const s = this.st, G = s.goal, b = s.b, i0 = G.order.indexOf(s.me), i = i0 < 0 ? G.order.length : i0, y = G.y - 1 - i * 1.18;
+    b.vx = b.vy = 0; b.x += (G.x + (i % 2 ? 0.42 : -0.42) - b.x) * Math.min(1, dt / 90); b.y += cl(y - b.y, -dt * 0.006, dt * 0.006); b.face = i % 2 ? -1 : 1;
   }
   // ───── 攻撃（おした 時に すぐ）─────
   attack(now, t, inp) {
@@ -291,10 +328,15 @@ export class SideGame {
       const p = foePos(f.kind, f.seg, t), q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy });
       if (!hit(box, q)) continue;
       k.hit.add(f.id); got = true;
+      if (blocked(f.kind, p, f.sh, d)) { // たてに はじかれた
+        f.sh--; f.ward = now; this.ev(['c', f.id, d, k.n]); this.snd('clang'); s.fx.hit(d > 0 ? q.x0 : q.x1, (box.y0 + box.y1) / 2, -d, 0.55); s.stop = 40;
+        if (!f.sh) this.crack(f, d); else if (!k.own) { s.b.vx = -d * 6; s.b.lock = Math.max(s.b.lock, 0.09); if (now - (s.tipT || 0) > 6000) { s.tipT = now; s.fx.text(p.x, p.y - 2.7, 'うしろからなら、当たる！', '#a9ecff'); } }
+        if (k.own) break; continue;
+      }
       f.hp -= dmg; f.mine = now; f.flash = now;
       this.ev(['h', f.id, d, k.n]);
       s.fx.hit(cl((box.x0 + box.x1) / 2, q.x0, q.x1), cl((box.y0 + box.y1) / 2, q.y0, q.y1), d);
-      if (f.hp <= 0) this.kill(f, d); else { f.seg = { t, x: p.x + f.ox, y: f.seg.y, d: -d, a: f.seg.a, b: f.seg.b, k: d }; f.ox = 0; this.snd('hit'); s.stop = 55; s.shake = Math.max(s.shake, 3); }
+      if (f.hp <= 0) this.kill(f, d); else { f.seg = { ...f.seg, t, x: p.x + f.ox, d: FOES[f.kind].guard ? d : -d, k: d, p: undefined }; f.ox = 0; this.snd('hit'); s.stop = 55; s.shake = Math.max(s.shake, 3); }
       if (k.own) break;
     }
     const B = s.boss;
@@ -303,6 +345,11 @@ export class SideGame {
       if (hit(box, o.box)) { k.hit.add('B'); got = true; B.hp = Math.max(0, B.hp - dmg); B.pend += dmg; B.flash = now; B.push = d; this.ev(['h', 'B', d, k.n]); s.fx.hit(cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); }
     }
     return got;
+  }
+  crack(f, d) {
+    if (f.cracked) return;
+    const s = this.st, t = this.srv(), p = foePos(f.kind, f.seg, t); f.cracked = true; f.sh = 0;
+    f.seg = { ...f.seg, t, x: p.x, d: -d, k: d, z: 1 }; s.fx.pop(p.x, p.y - 0.9, ['#7fb6ff', '#fff', '#ffd95a'], 12); s.fx.text(p.x, p.y - 2.6, 'たてがこわれた！', '#ffe45c'); this.snd('crack'); s.shake = Math.max(s.shake, 5);
   }
   kill(f, d, far = false) {
     const s = this.st, p = foePos(f.kind, f.seg, this.srv()), x = p.x + f.ox, y = p.y + f.oy;
@@ -316,6 +363,7 @@ export class SideGame {
     if (now < s.inv) return;
     const me = bodyBox(b);
     for (const f of s.foes.values()) { if (f.dead || now - f.flash < 480) continue; const p = foePos(f.kind, f.seg, t); if (p.kb) continue; const q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy }); q.x0 += 0.12; q.x1 -= 0.12; q.y0 += 0.15; if (hit(me, q)) { this.hurt(now, p.x > b.x ? -1 : 1); return; } }
+    for (const f of s.foes.values()) if (f.seg.p && !f.dead && Math.abs(f.seg.x - b.x) < 14) for (const o of bombsOf(s.L, f.seg, t)) if (o.st === 'burst' && hit(me, bombHurt(o))) { this.hurt(now, o.x1 > b.x ? -1 : 1); return; }
     if (s.boss && s.ph === 'boss') { const o = bossAt(s.boss.seg, t); for (const q of o.hurt) if (hit(me, q)) { this.hurt(now, (q.x0 + q.x1) / 2 > b.x ? -1 : 1); return; } }
   }
   hurt(now, d) {
@@ -325,7 +373,7 @@ export class SideGame {
     if (s.hp <= 0) { this.fall0(now); return; }
     Object.assign(b, { vx: d * 7.5, vy: -7.5, ground: false, on: null, lock: 0.26, rise: false });
   }
-  fall0(now) { const s = this.st; s.hp = 0; s.down = now; s.hold = now + 1200; s.b.vx = s.b.vy = 0; s.b.on = null; s.fx.pop(s.b.x, s.b.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 12); this.snd('down'); }
+  fall0(now) { const s = this.st; s.hp = 0; s.down = now; s.hold = now + 1200; s.b.vx = s.b.vy = 0; s.b.on = s.push = s.float = null; s.fx.pop(s.b.x, s.b.y - 0.8, ['#ffd95a', '#fff', '#ffb4d0'], 12); this.snd('down'); }
   // 光の玉: 家族の 近くへ ふわふわ ついて 行く
   orb(dt) {
     const s = this.st, b = s.b, o = this.near(b.x);
@@ -342,14 +390,14 @@ export class SideGame {
   }
   warp(x, y, all = false) {
     const s = this.st;
-    Object.assign(s.b, newBody(x, y)); s.safe = { x, y }; s.inv = performance.now() + 1500; const z = this.stageOf(x); if (z !== s.stage || all) { s.cam = null; s.wipe = performance.now(); } s.stage = z; s.atk = null;
+    Object.assign(s.b, newBody(x, y)); s.safe = { x, y }; s.float = s.push = null; s.inv = performance.now() + 1500; const z = this.stageOf(x); if (z !== s.stage || all) { s.cam = null; s.wipe = performance.now(); } s.stage = z; s.atk = null;
     s.fx.pop(x, y - 0.8, ['#fff', '#a9ecff'], 8, true); this.music();
   }
   // ───── おくれた 人 ─────
   lead() { return [...this.st.ps.values()].filter((o) => o !== this.st.my && !o.down && !o.away && o.buf.length).sort((a, b) => b.x - a.x)[0] || null; }
   toLead() { const o = this.lead(); if (o && !this.st.down) { this.warp(o.gx, o.gy, true); this.snd('up'); } }
   follow(now) {
-    const s = this.st, o = this.lead(), gap = o && !s.down ? o.x - s.b.x : 0;
+    const s = this.st, o = this.lead(), gap = o && !s.down && !s.float && s.ph !== 'win' ? o.x - s.b.x : 0;
     s.farAt = gap > FAR ? s.farAt || now : 0;
     const show = gap > FAR && now - s.farAt > 700; if (this.btnJoin.hidden === show) this.btnJoin.hidden = !show;
     if (gap > FAR && now - s.farAt > (gap > 34 ? 3500 : 8000)) this.toLead();
@@ -362,7 +410,9 @@ export class SideGame {
     const s = this.st, b = s.b;
     for (const f of s.L.flags) if (f.i > s.flag && b.x > f.x && b.x < f.x + 40 && this.stageOf(f.x) === s.stage) { s.flag = f.i; this.ev(['g', f.i]); this.snd('flag'); s.fx.text(f.x + 0.4, f.y - 3.8, 'ここまで来た！', '#ffe45c'); }
     for (const q of s.L.items) if (!s.items.has(q.i) && Math.hypot(q.x - b.x, q.y - b.y + 0.7) < 1) { s.items.add(q.i); this.ev(['i', q.i]); s.hp = Math.min(HEARTS, s.hp + 1); s.hold = now + 1200; this.snd('up'); s.fx.pop(q.x, q.y, ['#ff8aa5', '#fff'], 9); }
-    for (const d of s.L.doors) if (b.ground && Math.abs(b.x - d.x) < 0.7 && this.stageOf(d.x) === s.stage) { const q = s.L.starts[d.to]; this.warp(q.x + s.me * 0.8, q.y, true); this.banner(s.L.stages[s.stage].name, 2000); return; }
+    for (const d of s.L.doors) if (b.ground && Math.abs(b.x - d.x) < 0.7 && this.stageOf(d.x) === s.stage) { const q = s.L.starts[d.to]; this.warp(q.x + s.me * 0.8, q.y, true); this.banner(s.L.stages[s.stage].name, 2400, s.L.stages[s.stage].sub); return; }
+    const fire = s.L.fires.some((q) => Math.abs(q.x - b.x) < 9 && this.stageOf(q.x) === s.stage); if (fire !== !!s.fires) { s.fires = fire; this.music(); if (fire && !s.rested) { s.rested = true; this.banner('ひと休み', 2200, '門の先に、ボスがいる'); } }
+    const G = s.goal; if (G && this.srv() >= G.t) { if (!s.goalTold) { s.goalTold = true; this.banner('ゴールの旗にとびつこう！', 3200, 'みんなでジャンプ！'); this.snd('flag'); } if (!b.ground && Math.abs(b.x - G.x) < 0.8 && b.y > G.y - GOAL.tall) { s.cling = { t: now }; this.ev(['G']); G.got.add(s.me); this.snd('up'); s.fx.pop(b.x, b.y - 1, ['#ffe45c', '#ff8aa5', '#8fe0ff'], 14, true); b.on = null; } }
     for (const o of s.ps.values()) if (o !== s.my && o.down && now - (o.helped || 0) > 1500 && Math.hypot(o.x - b.x, o.y - b.y) < 1.35) { o.helped = now; this.ev(['r', o.i]); s.fx.pop(o.x, o.y - 0.8, ['#fff', '#ffe45c', '#8ff0c0'], 12, true); this.snd('up'); }
   }
   bossCue(seg) {
@@ -379,6 +429,7 @@ export class SideGame {
       const q = t - o.lag - 125, l = o.buf; let i = l.length - 1; while (i > 0 && l[i - 1].t > q) i--;
       const b = l[i], a = l[i - 1] || b; let x, y;
       if (q >= b.t) { const e = Math.min(0.12, (q - b.t) / 1000); x = b.x + b.vx * e; y = b.a < 2 ? b.y : b.y + b.vy * e; } else { const u = cl((q - a.t) / Math.max(1, b.t - a.t)), h = b.t - a.t; if (Math.abs(b.x - a.x) > 5 || h > 900) { x = b.x; y = b.y; } else { x = a.x + (b.x - a.x) * u; y = a.y + (b.y - a.y) * u; } }
+      const mv = o.on && s.L.moves.find((k) => k.id === o.on); if (mv) { const p1 = moverAt(mv, t), p0 = moverAt(mv, Math.max(t - 1500, q)); x += p1.x - p0.x; y += p1.y - p0.y; } // 動く 床の 上の 人は、床と いっしょに
       if (o.ready && Math.hypot(x - o.x, y - o.y) < 4) { const k = 1 - Math.exp(-dt / 45); x = o.x + (x - o.x) * k; y = o.y + (y - o.y) * k; } // 小さな がたつきを ならす
       const lift = o.on && s.lifts.get(o.on); if (lift?.yy !== undefined && Math.abs(y - lift.yy) < 3) y = lift.yy; // 乗る 床の 上の 人は、床に ぴったり
       o.vx = (x - o.x) / Math.max(1, dt) * 1000; o.x = x; o.y = y; o.ready = true; o.face = b.f; o.act = b.a;
@@ -398,54 +449,89 @@ export class SideGame {
     s.cam.f = foot; s.cam.x += (gx - s.cam.x) * (1 - Math.exp(-dt / 130)); s.cam.y += (gy - s.cam.y) * (1 - Math.exp(-dt / 190));
     s.shake = Math.max(0, s.shake - dt * 0.045 - s.shake * dt * 0.004); const sh = s.shake / this.u, cx = s.cam.x + (Math.random() - 0.5) * sh, cy = s.cam.y + (Math.random() - 0.5) * sh;
     // 遠くの 景色
+    const base = themeBase(Z.theme), near = (X, e = 4) => X > cx - e && X < cx + vw + e; // 画面の 近くだけ かく
     x.setTransform(1, 0, 0, 1, 0, 0);
     if (!this.sky || this.sky.id !== Z.theme || this.sky.h !== this.cv.height) { const g = x.createLinearGradient(0, 0, 0, this.cv.height * (down + 0.05)); T.sky.forEach(([p, c]) => g.addColorStop(p, c)); this.sky = { id: Z.theme, h: this.cv.height, g }; }
     x.fillStyle = this.sky.g; x.fillRect(0, 0, this.cv.width, this.cv.height);
     const layers = (this.layers[Z.theme] ||= paintLayers(Z.theme, k)), line = (11 - cy) * k; // 地面の 線（画面の 画素）
-    for (const l of layers) { const w = l.per * k, h = l.tall * k, X = -(((cx - Z.x0) * l.f * k) % w + w) % w, Y = down * this.cv.height + (line - down * this.cv.height) * (0.25 + l.f * 0.7) + l.base * k - h; for (let q = X; q < this.cv.width; q += w) x.drawImage(l.cv, Math.floor(q), Y, Math.ceil(w) + 1, h); }
+    for (const l of layers) { const w = l.per * k, h = l.tall * k, X = -(((cx - Z.x0) * l.f * k + (l.go ? (now / 1000) * l.go * k : 0)) % w + w) % w, Y = down * this.cv.height + (line - down * this.cv.height) * (0.25 + l.f * 0.7) + l.base * k - h; for (let q = X; q < this.cv.width; q += w) x.drawImage(l.cv, Math.floor(q), Y, Math.ceil(w) + 1, h); }
     if (line < this.cv.height) { const g = x.createLinearGradient(0, line, 0, line + 6 * k); T.pit.forEach((c, i) => g.addColorStop([0, 0.3, 1][i], c)); x.fillStyle = g; x.fillRect(0, line, this.cv.width, this.cv.height - line); } // 穴の おく
     // せかい（1マス = 1）
     x.setTransform(k, 0, 0, k, -Math.round(cx * k), -Math.round(cy * k));
     if (cy + vh > SIDE_H) { const q = (this.layers[`${Z.theme}~`] ||= paintDeep(Z.theme, k)); for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) { x.save(); x.beginPath(); let go = false; for (let X = c * CW; X < c * CW + CW; X++) if (solidAt(L, X, SIDE_H - 1)) { x.rect(X - 0.02, SIDE_H - 0.05, 1.04, 10); go = true; } if (go) { x.clip(); x.drawImage(q, c * CW, SIDE_H - 0.05, CW + 0.03, 9); } x.restore(); } }
     for (const l of L.lifts) if (Math.abs(l.x0 - cx - vw / 2) < vw) { const q = s.lifts.get(l.id), y = q.yy ?? liftY(l, q, t); let n = b.on === l.id && !s.down ? 1 : 0; for (const o of s.ps.values()) if (o !== s.my && o.on === l.id) n++; liftDraw(x, l, y, n, now, Z.theme); }
-    for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) { let q = this.chunks.get(c); if (q === undefined) { q = paintChunk(L, (X) => L.stages.find((z) => X < z.x1 + 6)?.theme || 'forest', c, k); this.chunks.set(c, q); if (this.chunks.size > 7) this.chunks.delete(this.chunks.keys().next().value); } if (q) x.drawImage(q, c * CW, 0, CW, SIDE_H); }
+    for (let c = Math.floor(cx / CW); c <= Math.floor((cx + vw) / CW); c++) { let q = this.chunks.get(c); if (q === undefined) { q = paintChunk(L, (X) => L.stages.find((z) => X < z.x1 + 6)?.theme || 'fort', c, k); this.chunks.set(c, q); if (this.chunks.size > 7) this.chunks.delete(this.chunks.keys().next().value); } if (q) x.drawImage(q, c * CW, 0, CW, SIDE_H); }
     if (s.stage === 0) signDraw(x, L.starts[0].x + 4.5, L.starts[0].y);
+    if (base === 'cave' && cy < 0) { x.fillStyle = T.soil[1]; x.fillRect(cx - 1, cy - 1, vw + 2, 0.02 - cy + 1); }
+    for (const m of L.moves) if (near(m.x0, 14)) moverDraw(x, m, moverAt(m, t), now, base);
+    for (const c of L.crums) if (near(c.x0)) crumDraw(x, c, crumAt(s.crums.get(c.id), t), now, base);
+    for (const q of L.springs) if (near(q.x0)) springDraw(x, q, (now - (s.springs.get(q.id) || -9e9)) / 1000, now);
+    for (const r of L.rocks) { const q = s.rocks.get(r.id); if (near(q.xx ?? q.x, 5)) { let n = s.push === r.id ? 1 : 0; for (const o of s.ps.values()) if (o !== s.my && o.on === r.id && !o.away) n++; const at = rockAt(r, q, t); rockDraw(x, r, q.xx ?? at.x, at, n, now, ROCK.w, ROCK.h); } }
+    for (const q of L.fires) if (near(q.x, 6)) fireDraw(x, q.x, q.y, now);
     for (const v of L.vines) if (Math.abs(v.x0 - cx - vw / 2) < vw) vineDraw(x, v, vineP(s.vines.get(v.id), t), now);
-    for (const f of L.flags) flagDraw(x, f.x, f.y, f.i <= s.flag, now);
-    for (const d of L.doors) doorDraw(x, d.x, d.y, now);
-    for (const q of L.items) if (!s.items.has(q.i)) heart(x, q.x, q.y + Math.sin(now / 260) * 0.12, 0.42);
+    for (const f of L.flags) if (near(f.x)) flagDraw(x, f.x, f.y, f.i <= s.flag, now);
+    for (const d of L.doors) if (near(d.x)) doorDraw(x, d.x, d.y, now);
+    for (const q of L.items) if (!s.items.has(q.i) && near(q.x)) heart(x, q.x, q.y + Math.sin(now / 260) * 0.12, 0.42);
+    if (s.goal && t > s.goal.t - 500) { const G = s.goal, up = cl((t - G.t + 500) / 700); G.k = (G.k || 0) + (G.got.size / Math.max(1, [...s.ps.values()].filter((o) => !o.away).length) - (G.k || 0)) * Math.min(1, dt / 260); poleDraw(x, G.x, G.y, GOAL.tall, 1 - (1 - up) ** 3, G.k, now); }
+    const bombs = []; for (const f of s.foes.values()) if (f.seg.p && !f.dead && near(f.seg.x, 12)) { const l = bombsOf(L, f.seg, t); for (const o of l) { bombs.push([f, o]); bombMark(x, o, 1.1, now); if (o.st === 'burst' && f.boom !== f.seg.t) { f.boom = f.seg.t; this.snd('boom', 0.6); s.shake = Math.max(s.shake, 5); s.fx.pop(o.x1, o.y1 - 0.7, ['#ffd95a', '#ff8a4c', '#fff'], 8); } else if (o.st === 'fuse' && now - (f.tick || 0) > 190) { f.tick = now; this.snd('tick'); } } }
     this.drawBoss(x, t, now);
     for (const f of s.foes.values()) this.drawFoe(x, f, t, now, cx, vw);
     for (const o of s.ps.values()) if (o !== s.my && o.buf.length && !o.away) this.person(x, o, now, false);
     if (s.my) this.person(x, Object.assign(s.my, { x: b.x, y: b.y, vx: b.vx, vy: b.vy, face: b.face, act: s.act, down: s.down, dist: s.dist, sw: s.atk && { t: s.atk.t, n: s.atk.n, f: s.atk.f }, hurt: s.hurtT }), now, true);
+    for (const [f, o] of bombs) { const hold = o.st === 'mark', p = hold && foePos(f.kind, f.seg, t); bombDraw(x, o, hold ? p.x + p.d * 0.1 : o.x, hold ? p.y - 2.15 : o.y, now); }
     if (s.boss) { const o = this.bo; if (o && s.ph === 'boss') bossShots(x, o, now, s.boss.seg.y); }
     s.shots = s.shots.filter((q) => now - q.t < q.A.fly.life); for (const q of s.shots) shotDraw(x, q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, q.d, now);
+    if (T.dark) this.night(x, T, cx, cy, vw, vh, now, bombs);
+    this.names(x, now, cy);
     s.fx.draw(x, dt);
     this.over(x, now, dt);
   }
+  // 暗い 場面: 人・旗・火・光る 物の まわりだけ 明るい
+  night(x, T, cx, cy, vw, vh, now, bombs) {
+    const s = this.st, l = [], L = s.L, near = (X) => X > cx - 6 && X < cx + vw + 6;
+    for (const o of s.ps.values()) if ((o === s.my || o.buf.length) && !o.away) l.push([o.x, o.y - 0.8, o === s.my ? 5.4 : 4.2]);
+    for (const f of L.flags) if (near(f.x)) l.push([f.x + 0.5, f.y - 2, f.i <= s.flag ? 4 : 2.6]);
+    for (const d of L.doors) if (near(d.x)) l.push([d.x, d.y - 1.6, 4.4]);
+    for (const q of L.items) if (!s.items.has(q.i) && near(q.x)) l.push([q.x, q.y, 1.8]);
+    for (const q of L.springs) if (near(q.x0)) l.push([q.x0 + 1, q.y, 2.6]);
+    for (const r of L.rocks) { const q = s.rocks.get(r.id); if (near(q.xx ?? q.x)) l.push([(q.xx ?? q.x) + 1.5, r.y - 1.5, 3]); }
+    for (const m of L.moves) if (near(m.x0)) { const q = moverAt(m, this.srv()); l.push([q.x + 1.5, q.y, 2.4]); }
+    for (const [, o] of bombs) l.push([o.x, o.y, o.st === 'burst' ? 4 : 1.6]);
+    for (const q of s.shots) l.push([q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, 2]);
+    this.dim = darkness(this.dim, x, T, cx, cy, vw, vh, l, L, now);
+  }
+  // 名前: 人や 魔物の 上に、重ならない ように つみ上げて 出す。自分は 三角の しるし
+  names(x, now, cy) {
+    const s = this.st, put = [], free = (X, Y, w) => { for (let g = 0; g < 8; g++) { const q = put.find((p) => Math.abs(p.X - X) < (p.w + w) / 2 && Math.abs(p.Y - Y) < 0.52); if (!q) break; Y = q.Y - 0.54; } put.push({ X, Y, w }); return Y; };
+    if (s.my && !s.down) youMark(x, s.my.x, free(s.my.x, Math.max(cy + 0.4, s.my.y - 2.12), 0.6), now, PCOL[s.me % 5]);
+    const l = [...s.ps.values()].filter((o) => o !== s.my && o.buf.length && !o.away).sort((a, b) => b.y - a.y || a.i - b.i);
+    x.font = `bold 20px ${words.font}`;
+    for (const o of l) { const w = (o.nw ||= x.measureText(o.name).width / 20) * 0.42 + 0.34, Y = free(o.x, Math.max(cy + 0.4, o.y - 2.12), w); x.fillStyle = 'rgba(26,18,44,0.62)'; x.beginPath(); x.roundRect?.(o.x - w / 2, Y - 0.27, w, 0.54, 0.27); x.fill(); words(x, o.name, o.x, Y + 0.01, 0.42, PCOL[o.i % 5]); }
+  }
   person(x, o, now, me) {
     const s = this.st, X = o.x, Y = o.y;
-    if (o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, (now - o.down) / DOWN_MS, now, c); if (!me) words(x, o.name, X, Y - 2.1, 0.42, '#fff3a0'); return; }
+    if (me ? s.float : o.act === 5 && !o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, 0, now, c); return; }
+    if (o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, (now - o.down) / DOWN_MS, now, c); return; }
     const sw = o.sw && now - o.sw.t < o.A.cd * 0.95 ? (now - o.sw.t) / (o.A.cd * 0.95) : 1;
-    const act = sw < 1 ? 'swing' : o.act === 1 || o.act >= 2 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 1 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
+    const act = sw < 1 ? 'swing' : o.act >= 1 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
     let sx = 1, sy = 1, rot = 0; if (me) { const q = (now - s.land) / 150; if (q < 1) { const e = Math.sin(q * Math.PI) * 0.16; sx = s.pop === 'up' ? 1 - e : 1 + e; sy = s.pop === 'up' ? 1 + e : 1 - e; } }
-    if (o.act === 2) rot = -0.1 * o.face; else if (o.act === 3) rot = 0.09 * o.face;
+    if (o.act === 2) rot = -0.1 * o.face; else if (o.act === 3) rot = 0.09 * o.face; else if (o.act === 4) rot = 0.2; else if (o.act === 6) rot = Math.sin(now / 150 + o.i) * 0.1;
     if (o.hurt && now - o.hurt < 260) rot = -0.4 * o.face;
     const blink = me && now < s.inv && now > s.start + 1600 ? (Math.floor(now / 70) % 2 ? 0.35 : 1) : 1;
-    if (o.act < 2) shadow(x, X, Y - 0.02, 0.5);
+    if (o.act < 2 || o.act === 4) shadow(x, X, Y - 0.02, 0.5);
     putHero(x, c, X, Y, o.face, { sx, sy, rot, a: blink });
     if (sw < 1 && !o.A.fly) slash(x, o.arm, X, Y, o.face, 0.16 + sw * 1.1, o.sw.n % 2);
-    if (!me) { words(x, o.name, X, Y - 2.05, 0.4, '#dff3ff'); }
   }
   drawFoe(x, f, t, now, cx, vw) {
     const K = FOES[f.kind];
     if (f.dead) { const u = (now - f.dead) / 420; if (u < 1 && f.die) { const c = this.art.mon(K.art, MF.hurt, K.tall); if (c) putMon(x, c, f.die.x + f.die.d * u * 3.2, f.die.y - Math.sin(u * 2.4) * 1.6, f.die.d, { rot: f.die.d * u * 7, a: 1 - u, sx: 1 - u * 0.4, sy: 1 - u * 0.4, white: u < 0.2 ? this.art.white(c) : null }); } return; }
     const p = foePos(f.kind, f.seg, t), X = p.x + f.ox, Y = p.y + f.oy; if (X < cx - 2 || X > cx + vw + 2) return;
     const hitU = (now - f.flash) / 240, i = hitU < 1 ? MF.hurt : Math.floor(now / 130 + f.id) % IDLE, c = this.art.mon(K.art, i, K.tall);
-    if (K.move === 'fly') { if (f.floor === undefined || f.fx !== Math.floor(X)) { f.fx = Math.floor(X); f.floor = Math.floor(f.seg.y); while (f.floor < SIDE_H && !solidAt(this.st.L, X, f.floor)) f.floor++; } if (f.floor < SIDE_H) shadow(x, X, f.floor - 0.02, 0.42); } else shadow(x, X, Y - 0.02, 0.5);
+    if (K.move === 'fly') { if (f.floor === undefined || f.fx !== Math.floor(X)) { f.fx = Math.floor(X); f.floor = Math.floor(f.seg.y); while (f.floor < SIDE_H && !cellAt(this.st.L, Math.floor(X), f.floor)) f.floor++; } if (f.floor < SIDE_H) shadow(x, X, f.floor - 0.02, 0.42); } else shadow(x, X, f.seg.y - 0.02, 0.5);
     if (!c) return;
-    const hop = K.move === 'walk' && !p.kb ? Math.abs(Math.sin(p.step * 4.2)) : 0;
-    putMon(x, c, X + (hitU < 0.4 ? Math.sin(now / 9) * 0.08 : 0), Y - hop * 0.13, p.d, { rot: K.move === 'walk' ? Math.sin(p.step * 4.2) * 0.07 : 0, sy: 1 + hop * 0.05, white: hitU < 0.42 ? this.art.white(c) : null });
+    const hop = K.move === 'walk' && !p.kb && !f.seg.z ? Math.abs(Math.sin(p.step * 4.2)) : 0, air = p.air || 0, sq = air < 0 ? Math.max(0, -air - 0.45) * 0.5 : air > 0 && air < 1 ? -0.14 * Math.sin(air * Math.PI) : 0, throwU = f.seg.p ? (t - f.seg.t) / 900 : 9; // はねる 前に しゃがむ・なげる 前に のけぞる
+    putMon(x, c, X + (hitU < 0.4 ? Math.sin(now / 9) * 0.08 : 0), Y - hop * 0.13, p.d, { rot: K.move === 'walk' ? Math.sin(p.step * 4.2) * 0.07 : 0, sx: 1 + sq, sy: (1 + hop * 0.05) * (1 - sq), ...(K.move === 'stand' ? { rot: throwU < 1 ? -0.22 * throwU * p.d : throwU < 1.25 ? 0.25 * p.d : 0 } : f.seg.z ? { rot: Math.sin(now / 130) * 0.12 } : null), white: hitU < 0.42 ? this.art.white(c) : null });
+    if (f.seg.z) dizzy(x, X, Y - K.tall - 0.05, now); else if (K.guard) guardArc(x, X, Y - 1, p.d, (now - (f.ward || 0)) / 260);
   }
   drawBoss(x, t, now) {
     const s = this.st, B = s.boss; this.bo = null;
@@ -466,12 +552,12 @@ export class SideGame {
   over(x, now, dt) {
     const s = this.st, r = this.r, W = this.W, H = this.H; x.setTransform(r, 0, 0, r, 0, 0);
     const top = (this.safeT ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t')) || 0) + 10;
-    let Y = top + 12; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, me ? '#ffe45c' : '#dff3ff', 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; for (let i = 0; i < HEARTS; i++) heart(x, w + i * z * 2.5 + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); Y += me ? 25 : 19; }
+    let Y = top + 12; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, PCOL[o.i % 5], 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; for (let i = 0; i < HEARTS; i++) heart(x, w + i * z * 2.5 + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); Y += me ? 25 : 19; }
     if (s.boss && s.ph !== 'play' && s.ph !== 'gather') { const B = s.boss, w = Math.min(420, W - 40), X = (W - w) / 2, y = Math.max(Y + 12, H > W ? top + 78 : top + 18); B.show = B.show === undefined ? 0 : B.show + (B.hp - B.show) * Math.min(1, dt / 160); words(x, B.name, W / 2, y - 4, 15, '#ffd0c0'); x.fillStyle = '#241a2e'; x.fillRect(X - 3, y + 7, w + 6, 16); x.fillStyle = '#5a3344'; x.fillRect(X, y + 10, w, 10); x.fillStyle = '#ffe9a0'; x.fillRect(X, y + 10, w * cl(B.show / B.max), 10); x.fillStyle = B.hp > B.max / 2 ? '#ff6a4d' : '#ff3b6b'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 10); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 3); }
     if (now - s.red < 300) { x.globalAlpha = (1 - (now - s.red) / 300) * 0.33; x.fillStyle = '#ff2438'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     if (s.down) { words(x, '家族が光の玉にさわると、すぐもどれる！', W / 2, H * 0.3, Math.min(17, W / 21), '#fff3a0'); words(x, String(Math.max(0, Math.ceil((DOWN_MS - (now - s.down)) / 1000))), W / 2, H * 0.3 + 34, 30, '#fff'); }
     const b = s.ban; if (b && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, H * 0.2 - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, H * 0.2 - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, H * 0.2 + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
-    if (s.ph === 'win') { const u = now - s.winAt; if (u > 900) { const z = Math.min(1, (u - 900) / 260); words(x, 'やったー！', W / 2, H * 0.33, Math.min(56, W / 7) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, H * 0.33 + 52, Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * 97.3 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * 61.7) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
+    if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : 'やったー！', W / 2, H * 0.33, Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, H * 0.33 + 52, Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * 97.3 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * 61.7) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
     if (s.wipe) { const u = (now - s.wipe) / 420; if (u >= 1) s.wipe = null; else { x.fillStyle = '#120d24'; x.globalAlpha = 1 - u; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } }
     if (now - s.start < 6500 && s.stage === 0) { const pc = !this.game.input.touch; words(x, pc ? '左右：動く　X：ジャンプ　Z：攻撃' : 'B：ジャンプ　A：攻撃', W / 2, H * (H > W ? 0.72 : 0.62), 15, '#fff'); }
   }

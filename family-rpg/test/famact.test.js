@@ -9,9 +9,9 @@ import { playSide } from './famact-play.js';
 
 test('地図: 敵・旗・ふむ 所の 足もとに 地面が ある・段の 高さは とべる', () => {
   for (const star of [1, 2, 3]) {
-    const L = levelOf(star), floor = (x, y) => cellAt(L, Math.floor(x), Math.floor(y + 0.1)) === 1;
+    const L = levelOf(star), floor = (x, y) => cellAt(L, Math.floor(x), Math.floor(y + 0.1)) > 0;
     assert.equal(L.starts.length, L.stages.length); assert.equal(L.doors.length, L.stages.length - 1);
-    for (const f of L.foes) if (FOES[f.kind].move === 'walk') assert.ok(floor(f.x, f.y), `敵 ${f.id}`);
+    for (const f of L.foes) if (FOES[f.kind].move !== 'fly') assert.ok(floor(f.x, f.y), `敵 ${f.id}`);
     for (const q of [...L.starts, ...L.flags, ...L.doors]) assert.ok(floor(q.x, q.y));
     for (const l of L.lifts) { assert.ok(l.low - l.top > JUMP_H, '床に 乗らないと 上がれない'); assert.equal(cellAt(L, l.x1, Math.floor(l.top + 0.1)), 1); }
     for (const v of L.vines) { assert.ok(v.base - v.by > JUMP_H && v.base - v.by < JUMP_H + 1.4, '1人では とどかず、肩からは とどく'); assert.ok(v.base - v.y < JUMP_H && v.y - v.by < JUMP_H); }
