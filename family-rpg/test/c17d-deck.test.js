@@ -58,3 +58,15 @@ test('谷の 北の 丘: 印が つくまで 何も かわらない・水と が
   const solid = (x, y) => { const g = m.gateAt.get(y * 72 + x); return !!TILE_INFO[g ? g.open : m.tiles[y * 72 + x]].solid; }, seen = new Set(), go = [[V.camp.x - 8, V.camp.y - 5]]; while (go.length) { const [x, y] = go.pop(), k = y * 72 + x; if (x < 1 || y < 1 || x > 70 || y > 54 || seen.has(k) || solid(x, y)) continue; seen.add(k); go.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
   for (const [x, y] of [[24, 12], [24, 10], [24, 14]]) assert.ok(seen.has(y * 72 + x), `${x},${y} へ 行ける`);
 });
+
+test('夜の 丘の 船: 明かりは 題の 後だけ。だいだい色で、まど・手すりと 手前の 草の 2つの 高さ（元の 谷の 明かりは のこる）', async () => {
+  const { putHill17 } = await import('../public/js/shared/maps/c17d-hill.js'), { C17D } = await import('../public/js/shared/maps/c17d-flags.js'), old = { x: 1, y: 2, r: 1 };
+  const m = { w: 72, h: 56, tiles: Array(72 * 56).fill(T.C16A_GRASS), gates: [], nightGlow: [old] }; putHill17(m, { x: 24, y: 9 }, C17D.land); const l = m.nightGlow.filter((q) => q !== old);
+  assert.equal(m.nightGlow[0], old); assert.ok(l.length >= 6); for (const q of l) { assert.equal(q.flag, C17D.clear); assert.ok(q.col[0] > q.col[1] && q.col[1] > q.col[2]); assert.ok(Number.isInteger(q.x) && Number.isInteger(q.y)); } assert.ok(l.some((q) => q.up > 2) && l.some((q) => q.up < 1));
+  const n = m.nightGlow.length; putHill17(m, { x: 24, y: 9 }, C17D.land); assert.equal(m.nightGlow.length, n);
+});
+test('名前の 札を 消す 合図: 曲の だんは すぐ 終わり、1.5秒 かけて うすく なる。札が ない 時は 何も しない', async () => {
+  const { hideNames17, drawNames17 } = await import('../public/js/client/render/c17d-names.js'), f = { map: {}, vw: 200, vh: 400, game: { busy: true } }, g = { field: f }; hideNames17(g); assert.equal(f.names17, undefined);
+  f.names17 = { m: f.map, t: 45, last: performance.now(), speed: 1, steps: [], n: 0 }; f.end17 = { end17: 'names', names17: 1 }; hideNames17(g); assert.equal(f.end17, null); const off = f.names17.off; assert.ok(off > 0); hideNames17(g); assert.equal(f.names17.off, off); f.names17.off = performance.now() - 1600; drawNames17(f, null, null); assert.equal(f.names17, null); assert.equal(f.end17, null);
+});
+test('古い 札・枝の 2まいの 札・風の 羽の 絵が ある', () => { for (const k of ['c17dx_tag', 'c17dx_tags', 'c17dx_feather']) { assert.ok(C17DX_SPECIALS.includes(k)); assert.ok(paintC17dxSpecial(k, 'down', 0).done.px.some(Boolean), k); } });

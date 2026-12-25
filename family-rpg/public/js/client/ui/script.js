@@ -2,7 +2,7 @@
 import { el } from './dom.js';
 import { paintRare, useNames, gameNames } from './rarity.js';
 import { landNow } from '../../shared/land-names.js';
-import { showNames17 } from '../render/c17d-names.js'; // 第159回: 星の 間の 名前
+import { showNames17, hideNames17 } from '../render/c17d-names.js'; // 第159回: 星の 間の 名前
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
@@ -73,7 +73,7 @@ export class ScriptPlayer {
         let choice;
         for (const step of msg.steps) {
           let r;
-          this.restUntil = msg.skip ? 0 : performance.now() + (step[0] === 'wait' ? (Number(step[1]) || 0) + 400 : step[0] === 'move' ? 8000 : step[0] === 'names17' ? 111000 : 0); // 終わりの 分かって いる 長い 間・役者が 歩いて いる 間（game.js の watchStuck: 止まって いない）
+          this.restUntil = msg.skip ? 0 : performance.now() + (step[0] === 'wait' ? (Number(step[1]) || 0) + 400 : step[0] === 'move' ? 8000 : step[0] === 'names17' && step[1] !== 'off' ? 111000 : 0); // 終わりの 分かって いる 長い 間・役者が 歩いて いる 間（game.js の watchStuck: 止まって いない）
           try {
             if (msg.skip) this.fastStep(step, msg);
             else r = await (skip ? Promise.race([this.step(step, msg), skip]) : this.step(step, msg));
@@ -210,7 +210,7 @@ export class ScriptPlayer {
       case 'landShown':
         this.closeDialog();
         return landShownFx(g, a[0], a[1], a[2]);
-      case 'names17': this.closeDialog(); return showNames17(g); // 第159回: 星の 間の 名前が ぜんぶ 上がるまで
+      case 'names17': if (a[0] === 'off') return hideNames17(g); this.closeDialog(); return showNames17(g); // 第159回: 星の 間の 名前が ぜんぶ 上がるまで
       // 第147回: わが家の一品（家族 ひとりずつ。見て いる 人も 自分の 分を 決める）
       case 'dish':
         this.closeDialog();
