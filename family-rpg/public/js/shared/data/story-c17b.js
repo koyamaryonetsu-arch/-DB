@@ -2,6 +2,7 @@
 //   0 朝（c17b_start）→ 1 ゆりかごの 間（c17b_found）・ご先祖当て（c17b_guess。遊びは world/qv-scenes-c17b.js）→ 2 一番 奥の ゆりかご（c17b_last）
 //   → 3 船の 庭・二度目の「こつん」（c17b_yard）→ 4 船の 声（c17b_voice）→ 5 カゾエール（c17b_calm）→ 6 船が 起きる・走る（c17b_wake。遊びは world/qv-scenes-c17b.js）→ 7 白い 空（c17_act2）
 // きまり: 一番 奥の ゆりかごの 場面は、だれも 話さない・文も 出さない（わけは 言わない）。船も カゾエールも わるものに しない。第3・4幕の ひみつは においも 出さない
+import { share16 } from './story-c16b.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15C_FOLK } from '../maps/c15c-names.js';
@@ -21,7 +22,7 @@ const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, KP = KP17, KZ = KAZO17
 const { iron: IRON, room: ROOM } = C17A_MAP, { cradle: HALL, garden: YARD } = C17B_MAP;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の sync … そこまでの 話を 見おわってから 印を つける（先に つくと、話の とちゅうで つぎの 遊びや 人が 出て しまう）
 // 印と 品は 1つの まとまり（印の すぐ 後に 品。間に sync・文を はさまない ＝ どこで 切れても、品は ちょうど 1回）
-const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, ...items.map(([id, n]) => ['item', id, n]), ['sync']];
+const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, share16(items, /^c1[567]/), ...items.map(([id, n]) => ['item', id, n]), ['sync']]; // share16 … 家族で 分かれて いて、その 場に いない 人にも 同じ 時に 1回
 const wonMark = (f) => [['flag', f], ['sync']]; // 戦いに 勝った すぐ 後（前に sync を おかない ＝ 直後に 切れても、戦い なおしに ならない）
 const w = (ms) => ['wait', ms], hush = (ms) => ['wait', ms, true], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
