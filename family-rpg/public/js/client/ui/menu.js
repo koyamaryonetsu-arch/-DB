@@ -1,4 +1,5 @@
 // フィールドの メニュー
+import { isFdMap } from '../../shared/data/family-dungeon.js';
 import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
@@ -2736,11 +2737,17 @@ export function renderMiniMap(game, canvas, full = false) {
     ctx.drawImage(mapIconCanvas(b.kind), px, py, is, is);
   }
   ctx.globalAlpha = 1;
+  // 目立つ しるし（わいわいの門）
+  for (const b of m.marks || []) {
+    if (!f.isExplored(b.x, b.y)) continue;
+    const ms = is * 1.5, px = (b.x + 0.5 - x0) * pxPer - ms / 2, py = (b.y + 0.5 - y0) * pxPer - ms / 2;
+    if (px + ms > 0 && py + ms > 0 && px < W && py < H) ctx.drawImage(mapIconCanvas(b.kind), px, py, ms, ms);
+  }
   ctx.imageSmoothingEnabled = false;
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
   if (full) {
-    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
+    for (const p of m.id === 'overworld' ? [...Object.values(PLACES), ...(m.marks || []).map((b) => ({ ...b, w: 1, h: 1 }))] : m.labels || []) {
       if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
@@ -2826,6 +2833,7 @@ export function clearOfClock(px, py, canvas) {
 const MARK_RANK = { main: 0, subReady: 1, sub: 2, fam: 3, ask: 4 };
 function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   const f = game.field;
+  if (isFdMap(f.map?.id)) return; // 家族ダンジョンの 中は、物語の しるしを 出さない
   const { width: W, height: H } = canvas;
   const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 480);
   const R = full ? Math.max(5.6, Math.min(8.5, pxPer * 1.7)) : 4.1;

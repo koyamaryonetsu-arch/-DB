@@ -76,6 +76,7 @@ import { noteC11bSnap, noteC11bStage, drawC11b2D, drawC11b3D } from './c11b-view
 // 第103回 A班: 第3部 第3章 第3幕の 相ぼうを 立たせる（台の 輪・アルゴル・見はりの カード・助け・曲の pairStage。client/c11c-view.js）
 import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOnPed, drawC11cFloor2D, drawC11c2D, drawC11c3D } from './c11c-view.js';
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
+import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
@@ -239,6 +240,22 @@ function fineFace(sp, k, old) {
     if (old) for (const im of document.querySelectorAll('img')) if (im.src === old) im.src = u;
   });
 }
+// 広間の 扉（fd_d_番_o_★_名前）: 丸い 窓に、その ダンジョンの 主の 絵を 重ねる（絵が できるまでは 窓だけ）
+const doorCache = new Map();
+function fdDoorSprite(kind) {
+  if (doorCache.has(kind)) return doorCache.get(kind);
+  const base = fdProp(kind), art = kind.split('_')[3] === 'o' && FD_LIST[+kind.split('_')[2]]?.art, m = art && (monSmall(art, 34, false) || monsterCanvas(art, 0, true));
+  if (!m) return base;
+  const c = makeCanvas(base.width, base.height), x = c.getContext('2d'), r = base.res, k = Math.min(27 / m.width, 25 / m.height) * r;
+  Object.assign(c, { res: r, sw: base.sw });
+  x.drawImage(base, 0, 0); x.imageSmoothingEnabled = true;
+  x.drawImage(m, 32 * r - m.width * k / 2, 67 * r - m.height * k, m.width * k, m.height * k);
+  const q = m.getContext?.('2d')?.getImageData(m.width >> 2, m.height >> 1, m.width >> 1, 1).data;
+  if (q && !q.some((v, i) => i % 4 === 3 && v)) return base; // まだ 描けて いない
+  if (doorCache.size > 20) doorCache.clear();
+  doorCache.set(kind, c);
+  return c;
+}
 export function npcSprite(kind, dir, frame) {
   if (kind === 'c14dx_shade') return longShade(); // 第148回: 朝の 足もと
   if (kind.startsWith('dishk:')) return dishSpriteOf(kind.slice(6)); // 第153回: 食べっこで もって いる 一品
@@ -248,6 +265,7 @@ export function npcSprite(kind, dir, frame) {
   if (sky) return sky;
   // 魔物の すがたの 人（'mon:ID'。ペンギン騎士 など。第3章）
   if (kind === 'fd_box' || kind === 'fd_box_open') return chestCanvas3d(kind === 'fd_box_open'); // 家族ダンジョンの 宝箱
+  if (kind.startsWith('fd_d_')) return fdDoorSprite(kind);
   if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
   if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
   if (kind.startsWith('mon:')) {

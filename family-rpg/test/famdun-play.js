@@ -17,6 +17,8 @@ export async function crew(seed, n, lv = 34) {
   for (const b of bots.slice(1)) await joinParty(world, bots[0], b);
   return { world, bots };
 }
+// パーティーに 入って いない 家族を 1人 足す
+export async function extra(world, i, lv = 34) { const { bot, c } = await addPlayer(world, NAMES[i], 'c8_solitus', [], JOBS[i]); boost(c, lv); return bot; }
 export const sceneOf = (world, b) => [...(world.qvScenes?.values() || [])].find((g) => g.map === b.s.map && g.people?.includes(b.s));
 export async function tick(world, bots, n = 1) {
   for (let i = 0; i < n; i++) {

@@ -1,31 +1,40 @@
 // 家族ダンジョン（data/family-dungeon.js・world/family-dungeon.js）: 旗が 閉じて いる 間は 何も 出ない・★の ひらき方・2人で 通す・切れても 続く・宝箱
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MAPS } from '../public/js/shared/maps/index.js';
+import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
-import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_BOSS, FD_HALLS, clearedOf, markClear, openStar, needText, fdEnc, FD_ROOMS, pickRooms, roomKey } from '../public/js/shared/data/family-dungeon.js';
-import { FD_GATE, HALL_ROOM, attachFamilyDungeon } from '../public/js/shared/maps/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_BOSS, FD_HALLS, FD_LOBBY, FD_DOORS, clearedOf, markClear, openStar, needText, fdEnc, FD_ROOMS, pickRooms, roomKey } from '../public/js/shared/data/family-dungeon.js';
+import { FD_GATE, FD_IN, FD_OUT, HALL_ROOM, LOBBY_ROOM, attachFamilyDungeon } from '../public/js/shared/maps/family-dungeon.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { startFdRun, fdInside } from '../public/js/shared/world/family-dungeon.js';
 import { newRunner, stepRunner } from '../public/js/shared/fd-chase.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { crew, playRun, tick, sceneOf, walk } from './famdun-play.js';
+import { crew, extra, playRun, tick, sceneOf, walk } from './famdun-play.js';
 
 test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑などの 一覧にも 出ない', () => {
   assert.equal(FAMILY_DUNGEON_OPEN, false);
-  assert.ok(!MAPS.overworld.npcs.some((n) => n.id === 'fd_guide') && !MAPS.overworld.triggers.some((t) => t.id === 'fd_gate'));
+  assert.ok(!MAPS.overworld.fdProps && !MAPS.overworld.marks && !MAPS.overworld.warps.some((w) => w.to.map === FD_LOBBY));
   assert.ok(!Object.keys(MONSTERS).includes(FD_BOSS) && MONSTERS[FD_BOSS], '名前では 引ける');
   assert.ok(MAPS.famdun && MAPS[FD_HALLS[0]]);
 });
-test('旗が 開くと: 町の 広場に 入口と 案内人（ほかの 人・しかけと ぶつからない）', () => {
-  const ow = MAPS.overworld, m = { overworld: { ...ow, tiles: ow.tiles.slice(), npcs: ow.npcs.slice(), triggers: ow.triggers.slice() } };
+test('旗が 開くと: 町の 広場に「わいわいの門」（人・店・しかけと ぶつからず、道も ふさがない）→ 広間 → 町へ', () => {
+  const ow = MAPS.overworld, m = { overworld: { ...ow, tiles: ow.tiles.slice(), npcs: ow.npcs.slice(), triggers: ow.triggers.slice(), warps: ow.warps.slice() } };
   attachFamilyDungeon(m, true);
-  const g = m.overworld.npcs.find((n) => n.id === 'fd_guide');
-  assert.ok(g && m.overworld.triggers.some((t) => t.x === FD_GATE.x && t.y === FD_GATE.y));
-  for (const [x, y] of [[58, 35], [59, 35], [60, 35], [61, 35], [62, 35], [59, 36], [60, 36]]) {
-    assert.ok(!ow.npcs.some((n) => n.x === x && n.y === y) && !ow.warps.some((w) => w.x === x && w.y === y) && !(ow.signs || []).some((w) => w.x === x && w.y === y) && !ow.chests.some((w) => w.x === x && w.y === y), `${x},${y}`);
-  }
+  const o = m.overworld, G = FD_GATE, inn = o.warps.filter((w) => w.to.map === FD_LOBBY), hall = m[FD_LOBBY];
+  assert.equal(inn.length, 3);
+  assert.ok(o.fdProps.length === 2 && o.marks[0].name && o.nightGlow.length);
+  const solid = [...o.fdSolid].map((k) => k.split(',').map(Number)), used = [...solid, ...inn.map((w) => [w.x, w.y])];
+  for (const [x, y] of used) for (const k of ['npcs', 'warps', 'signs', 'chests', 'boards', 'actions', 'sparkles']) assert.ok(!(ow[k] || []).some((n) => n.x === x && n.y === y), `${k} ${x},${y}`);
+  // 広場の どこへも、門と 看板が ない 時と 同じに 行ける
+  const reach = (mm) => { const seen = new Set(['56,40']), q = [[56, 40]]; while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) { const k = `${a},${b}`; if (a < 46 || a > 68 || b < 31 || b > 45 || seen.has(k) || isBlocked(mm, a, b, () => false)) continue; seen.add(k); q.push([a, b]); } } return seen; };
+  o.gateAt = undefined; const before = reach(ow), after = reach(o);
+  assert.deepEqual([...before].filter((k) => !after.has(k)).sort(), solid.map(([x, y]) => `${x},${y}`).filter((k) => before.has(k)).sort());
+  // 広間: 入った 所・帰る 所は 通れる、扉は 3マスずつ、出口は 町の 門の 前へ
+  for (const [x, y] of [[FD_IN.x, FD_IN.y], [FD_IN.x, FD_IN.y - 2]]) assert.ok(!isBlocked(hall, Math.floor(x), Math.floor(y), () => false));
+  assert.equal(hall.actions.filter((a) => /^fd_door/.test(a.script)).length, FD_DOORS * 3);
+  assert.deepEqual([hall.warps[0].to.map, hall.famOnly], ['overworld', false]);
+  assert.ok(!isBlocked(o, Math.floor(FD_OUT.x), Math.floor(FD_OUT.y), () => false) && !inn.some((w) => w.y === Math.floor(FD_OUT.y)));
 });
 test('★: ★1から はじまり、クリアで 1つ 上と 次の ダンジョンが 開く。だれか 1人が 開いて いれば みんなで 入れる', () => {
   const d = FD_LIST[0], a = { quests: { hoka: 3 } }, b = {};
@@ -50,7 +59,7 @@ test('にげる動き: 1人だけが 追っても すぐには つかまらな�
   assert.ok(run(1) > 40000, `1人 ${run(1)}`);
   assert.ok(run(2) < 40000, `2人 ${run(2)}`);
 });
-test('2人で 通す: 部屋 → 主（にげる → もう一度）→ ならんで 喜ぶ → 1人1つの 宝箱 → 町へ', async () => {
+test('2人で 通す: 部屋 → 主（にげる → もう一度）→ ならんで 喜ぶ → 1人1つの 宝箱 → 広間へ', async () => {
   const r = await playRun(5, 2), [A, B] = r.bots;
   assert.ok(r.ok, JSON.stringify(r.log));
   assert.deepEqual(r.log.map((l) => l[0]).filter((p) => p !== 'won'), [r.run.st.list[0], 'done', r.run.st.list[1], 'done', 'chase', 'fight', 'fled', 'chase', 'fight', 'cheer', 'chest']);
@@ -62,7 +71,7 @@ test('2人で 通す: 部屋 → 主（にげる → もう一度）→ なら�
   assert.ok(A.s.char.gold > gold && A.s.char.quests.fdDay && B.s.char.quests.fdDay);
   const g2 = A.s.char.gold; A.send({ t: 'interact', kind: 'tile', x: A.s.x, y: A.s.y - 1 }); assert.equal(A.s.char.gold, g2, '2つめは なし');
   A.s.fdOut = { text: '' }; await tick(r.world, r.bots, 2);
-  assert.equal(A.s.map, 'overworld'); assert.ok(B.s.map.startsWith('famdun'));
+  assert.equal(A.s.map, FD_LOBBY); assert.ok(B.s.map.startsWith('famdun_hall'));
 });
 test('リーダーが 切れても 残った 人で 終わりまで', async () => {
   let cut = false;
@@ -97,4 +106,20 @@ test('仲間は 戦いに 入らず、並びも そのまま。古い 画面は 
   assert.equal(fdInside(world, run).length, 2);
   assert.equal(JSON.stringify(s.char.partyKeys || []), keys);
   assert.ok(screenOld({ conn: { web: true, maps: 99 } }, 'famdun') && !screenOld({ conn: { web: true, maps: 99, fd: true } }, 'famdun'));
+});
+test('広間: 1人でも 見られる・遊ぶのは 2人から・鐘で 家族を 呼ぶ → 扉から 始まる', async () => {
+  const { world, bots } = await crew(4, 1), A = bots[0], B = await extra(world, 1), R = LOBBY_ROOM; bots.push(B);
+  const say = async (b, x, y) => { // 前に 立って 押す（「はい」・★1を 選ぶ）
+    world.placeSession(b.s, FD_LOBBY, R.x + x + 0.5, R.y + y + 1.5, 'up', true); b.send({ t: 'interact', kind: 'tile', x: R.x + x, y: R.y + y });
+    assert.ok(b.s.busy, '話が 出る'); for (let i = 0; i < 60 && b.s.busy; i++) await tick(world, bots); assert.ok(!b.s.busy);
+  };
+  await say(A, 5, 0); assert.equal(world.fdRuns?.size || 0, 0, '1人では 始まらない');
+  assert.equal(A.s.map, FD_LOBBY);
+  // 鐘 → 呼ばれた 家族が「行く」で 広間へ（パーティーにも 入る）
+  await say(A, 2, 6); assert.ok(B.s.fdCall, '呼ばれた');
+  B.send({ t: 'party', action: 'accept' }); await tick(world, bots);
+  assert.deepEqual([B.s.map, B.s.partyId === A.s.partyId], [FD_LOBBY, true]);
+  await say(A, 9, 0); assert.equal(world.fdRuns?.size || 0, 0, '？の 扉は 開かない');
+  await say(A, 5, 0); await tick(world, bots, 5);
+  assert.equal(fdInside(world, [...world.fdRuns.values()][0]).length, 2);
 });

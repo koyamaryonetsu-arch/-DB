@@ -7,7 +7,10 @@ export const FAMILY_DUNGEON_OPEN = false; // 開けると、町に 入口と 案
 export const isFdMap = (id) => String(id || '').startsWith('famdun');
 export const FD_MAPS = ['famdun', 'famdun2']; // おいかけっこの森（同じ 地図 2つ。2組が 同時に 遊べる … run.slot）
 export const FD_HALLS = ['famdun_hall', 'famdun_hall2']; // 終わりの 部屋（どの ダンジョンでも 同じ 物）
-export const FD_NAME = '家族ダンジョン';
+export const FD_LOBBY = 'famdun_gate'; // わいわいの門の 広間（ダンジョンごとの 扉。1人でも 入れる）
+export const isFdRunMap = (id) => isFdMap(id) && id !== FD_LOBBY; // 冒険の 中（広間は ちがう）
+export const FD_NAME = '家族ダンジョン', FD_GATE_NAME = 'わいわいの門';
+export const FD_DOORS = 3; // 広間の 扉の 数（FD_LIST の 上から。まだ ない 分は「？」）
 export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME2 = 'fd_mame2';
 export const FD_MAX = 5;
 
@@ -38,6 +41,7 @@ export function openStar(chars, d) {
   const n = d.need && fdOf(d.need[0]);
   return !d.need || (n && chars.some((c) => clearedOf(c, n) >= d.need[1])) ? 1 : 0;
 }
+export const fdStars = (c) => FD_LIST.reduce((n, d) => n + clearedOf(c, d), 0); // ぜんぶの ★の 数（広間の 豆が ふえる）
 export const needText = (d, star) => (star > 1 ? `${starMark(star - 1)}をクリアすると開く` : `「${fdOf(d.need?.[0])?.name}」の${starMark(d.need?.[1] || 1)}をクリアすると開く`);
 
 // ごほうび（★ごと。どの ダンジョンも 同じ）。big … 1日 1回の 大きい ごほうび

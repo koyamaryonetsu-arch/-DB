@@ -36,7 +36,7 @@ import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かく�
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
-import { fdOnPlay, tickFd } from './family-dungeon.js';
+import { fdOnPlay, tickFd, fdCame } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
@@ -430,7 +430,7 @@ export class GameWorld {
       case 'battle': return battleCommand(this, s, msg);
       // たたかいの けっかを 読みおわった（battles.js）
       case 'resultDone': return resultDone(this, s);
-      case 'party': return this.onParty(s, msg);
+      case 'party': this.onParty(s, msg); if (s.fdCall) { if (msg.action === 'accept') fdCame(this, s); else if (msg.action === 'decline') s.fdCall = null; } return; // 家族ダンジョンの 鐘
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
       case 'dish': return dishMessage(this, s, msg);

@@ -6,6 +6,7 @@
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
 import { noteFdPhoto } from './fd-view.js'; // 家族ダンジョンの 終わりの 絵
 import { npcSprite } from './field.js';
+import { FD_LIST, clearedOf, openStar, fdStars } from '../shared/data/family-dungeon.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
 import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
@@ -203,7 +204,19 @@ function dots(v) {
   return out;
 }
 // 家族ダンジョンの 地図の かざり（map.fdProps。いつも ある 物）
-const fdProps = (f) => f.map?.fdProps || [];
+//   広間（map.fdLive）: 扉の 絵（名前・★・「？」）と、★の 数だけ いる 豆たちは、見る 人の 記録で かわる
+function fdProps(f) {
+  const l = f.map?.fdProps || [];
+  if (!f.map?.fdLive) return l;
+  const me = f.game.me, n = fdStars(me), out = [];
+  for (const q of l) {
+    if (q.need) { if (n >= q.need) out.push({ ...q, z: Math.max(0, Math.sin(performance.now() / 260 + q.hop * 20)) * q.hop, d: Math.floor(performance.now() / 2600 + q.need) % 2 ? 'right' : 'down' }); continue; }
+    if (q.door === undefined) { out.push(q); continue; }
+    const i = q.door, d = FD_LIST[i], on = d?.ready && openStar([me], d);
+    out.push({ ...q, s: on ? `fd_d_${i}_o_${clearedOf(me, d)}_${d.name}` : `fd_d_${i}_q` });
+  }
+  return out;
+}
 // 2D: [{ y, draw }] を たす
 export function drawQs2D(f, objs, camX, camY) {
   const v = f.qs;
@@ -213,7 +226,7 @@ export function drawQs2D(f, objs, camX, camY) {
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
-    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
+    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => { const k = o.k && o.k !== 1 && o.s.includes('fd_') ? o.k : 0, X = p.x * 16 - camX, Y = p.y * 16 - camY; if (k) { f.ctx.save(); f.ctx.translate(X, Y); f.ctx.scale(k, k); f.ctx.translate(-X, -Y); } f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1) / (k || 1), camX, camY, !flat(o) && !o.on && o.z < 0.2); if (k) f.ctx.restore(); } });
   }
 }
 // 2.5D: たてて かく 物
