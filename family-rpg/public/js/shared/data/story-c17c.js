@@ -3,6 +3,7 @@
 //   → 2 海岸の 上: 船（c17c_ship）→ 歌（c17c_song）→ つめ（c17c_claw）→ 相棒が ねむって 浮く（c17c_float）→ 3 友だちの 背中（遊びは world/qv-scenes-c17c.js）→ 題（c17_act3）
 // きまり: 相棒は つれて 行かれるのでは なく「ねむって しまう」。「さようなら」「消えた」などは 書かない。だれも わるものに しない。第4幕の ひみつは においも 出さない
 //   場面の 印は、いつも 1つずつ。印の あとの どこで 切れても、入口（maps/c17c.js の 線）から つづきが はじまる（点検 test/c17c-play.mjs の cuts）
+import { share16 } from './story-c16b.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU, C15A_ORCA } from '../maps/c15a-names.js';
 import { C15C_FOLK } from '../maps/c15c-names.js';
@@ -23,7 +24,7 @@ const { captain: { name: CA }, ukio: { name: UK }, omori: { name: OM }, reel: { 
 const FK = (k) => C15C_FOLK[k].name;
 const mark = (...f) => [['sync'], ...f.map((k) => ['flag', k]), ['sync']]; // 前の sync … そこまでの 話を 見おわってから。2つ いっしょの 印は ならべて（間で 切れない）
 // 印と 品は 1つの まとまり（印の すぐ 後に 品。間に sync・文を はさまない ＝ どこで 切れても、品は ちょうど 1回）
-const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, ...items.map(([id, n]) => ['item', id, n]), ['sync']];
+const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, share16(items, /^c1[567]/), ...items.map(([id, n]) => ['item', id, n]), ['sync']]; // share16 … 家族で 分かれて いて、その 場に いない 人にも 同じ 時に 1回
 const wonMark = (f) => [['flag', f], ['sync']]; // 戦いに 勝った すぐ 後（前に sync を おかない ＝ 直後に 切れても、戦い なおしに ならない）
 const w = (ms) => ['wait', ms], hush = (ms) => ['wait', ms, true], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
