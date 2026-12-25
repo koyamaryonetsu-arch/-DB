@@ -11,7 +11,7 @@
 // ※ 大きな くぼみに おちた 星の 名前は 出さない・だれの くぼみかも 書かない。「ながされた」は スピカの 問いと 石の 文字だけ（だれが・なぜは 書かない）。
 //   第1部・第2部の ひみつに ふれる せりふは 書かない。カイは 出さない。少年の わけは 書かない。もとの 作品の 名前・せりふは 使わない
 // ※ しずかな 山: はかばの 場面は せりふを 少なく、間を 取る（['wait', …]）。こわがりすぎない・かなしすぎない
-import { C9D, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js';
+import { C9D, C9D_ECHO, C9D_ACT3, C9D_MAP, C9D_BATTLE, C9D_BOSS_MON, C9D_MU_NAME, C9D_MUMU_NAME, C9D_TRACKS } from '../maps/c9d-flags.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { ALGOL_NAME, C9C_MAP } from '../maps/c9c-flags.js';
 import { C9D_POS, SHORE_DOOR9D } from '../maps/c9d-rows.js';
@@ -91,7 +91,9 @@ function doorScene() {
     ['flag', C9D_SEEN.door], ['sync'],
   ];
 }
-const doorExamine = () => N('大きな石のとびらだ。\n左右の、ひびきの石と、関係がありそうだ。');
+// 2つの 石は ひびいたのに とびらが まだ（とちゅうで 切れた）: とびらか 石を しらべると、つづきから（石は world/c9d-steps.js）
+const doorLeft = (x) => x.flag(C9D_ECHO[0]) && !x.flag(C9D.door);
+const doorExamine = (x) => (doorLeft(x) ? doorOpen() : N('大きな石のとびらだ。\n左右の、ひびきの石と、関係がありそうだ。'));
 // とびらが 開いた（world/c9d-steps.js の checkOpen が つづけて 見せる）
 function doorOpen() {
   return [
@@ -303,7 +305,7 @@ export function c9dScripts(title, open, act4End = C9D_OBJ.act4) {
   return {
     c9d_song_event: song,
     c9d_door_event: (x) => (x.flag(C9D.song1) && !x.flag(C9D.door) && !x.flag(C9D_SEEN.door) ? doorScene() : []),
-    c9d_door: (x) => (x.flag(C9D.door) ? [] : doorExamine()),
+    c9d_door: (x) => (x.flag(C9D.door) ? [] : doorExamine(x)),
     c9d_open1: (x) => (x.flag(C9D.door) ? [] : doorOpen()),
     c9d_open2: () => open2(),
     c9d_open3: () => open3(),

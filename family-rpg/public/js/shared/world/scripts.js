@@ -50,6 +50,7 @@ export function scriptCtx(s, owner = s, world = null) {
     flag: (f) => !!o.flags[f],
     has: (id) => hasKeyItem(o, id) || (ITEMS[id]?.type !== 'key' && itemCount(c, id) > 0),
     count: (id) => (ITEMS[id]?.type === 'key' ? (hasKeyItem(o, id) ? 1 : 0) : itemCount(c, id)),
+    guest: (id) => (o.guests || []).includes(id), // ものがたりの ゲストが いま いっしょに いるか
     kills: (sp) => o.kills?.[sp] || 0,
     quest: (k) => o.quests?.[k],
     // いっしょに 戦う 人の キャラ（自分・家族・パーティーの 仲間。馬車の 仲間は 入れない）。

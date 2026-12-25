@@ -154,8 +154,11 @@ const PILLAR_TALK = [
   [],
   [],
 ];
+// 村に 着いて、門の 前の 2本も ともって いるのに、門が まだ（とちゅうで 切れた）: 柱・門・村長の どれからでも 開く
+const gateLeft = (x) => x.flag(C9B.village) && !x.flag(C9B.gate) && x.flag(C9B_PILLARS[4]) && x.flag(C9B_PILLARS[5]);
 function pillarSteps(x, i) {
   const f = C9B_PILLARS[i];
+  if (gateLeft(x)) return gateSteps();
   if (x.flag(f)) return N('水晶の柱が、優しく光っている。');
   if (!x.has(STAR_FORK)) return N('大きな水晶の柱だ。\n（星の音さがあれば…）');
   const n = litN(x) + 1;
@@ -201,6 +204,7 @@ function villageIn(x) {
 }
 function gateClosed(x) {
   if (x.flag(C9B.gate)) return [];
+  if (gateLeft(x)) return gateSteps();
   const n = [4, 5].filter((i) => x.flag(C9B_PILLARS[i])).length;
   if (n === 2) return N('大きな門だ。\n（村の人に、話を聞いてみよう）');
   return N('大きな門だ。かたく、しまっている。', `（門の近くの水晶の柱は、${n}/2本ともっている）`);
@@ -371,6 +375,7 @@ function chiefSteps(x) {
   if (x.flag(C9B.king) && !x.flag(C9B.raft)) return [['bgm', C9B_TRACKS.village], ...giveRaft()];
   if (x.flag(C9B.king)) return S(CHIEF, '村に、明かりがもどった。\n大王どのも、今では、村の仲間じゃ。');
   if (x.flag(C9B.gate)) return S(CHIEF, `${KING}の屋敷は、東じゃ。\n…どうか、たのむ。`);
+  if (gateLeft(x)) return gateSteps();
   if (x.flag(C9B.village)) return S(CHIEF, '屋敷の門は、東の2本の水晶の柱に、明かりがともると、開くはずじゃ。');
   return S(CHIEF, 'おお、地上のお人…。');
 }

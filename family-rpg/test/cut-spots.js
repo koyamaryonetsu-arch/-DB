@@ -1,11 +1,12 @@
 // テスト用: 1つの 場面を「返事待ちの 所 ぜんぶで 切る → もどって つづける」（使う所: test/cut-delivered*.test.js）
-//   K = { upto, flags（始める 前の しるし）, scene(h)（切る 場面の 手）, again(h)（もどった 人の 手。しるしを 見て 自分で 進める）, want（さいごに 立つ しるし）, gone?（消える しるし）, picks?（[文の 一部, 番号]）}
+//   K = { upto, flags（始める 前の しるし）, scene(h)（切る 場面の 手）, again(h)（もどった 人の 手。しるしを 見て 自分で 進める）, want（さいごに 立つ しるし）, gone?（消える しるし）, guests?（始めの ゲスト）, done?(h)（しるしの ほかに、終わったと いえる 事）, fight?（戦いを やり直す ことが ある。大事な物と、ここに 書いた 品の 数だけ くらべる）, picks?（[文の 一部, 番号]）}
 //   もどり方 … quick: すぐ / late: 3分より 長く たってから / boot: サーバーを 起動し直してから（セーブの 写しから 新しい 世界）
 //   だれが … 1人・2人（先頭が 切れる／もう1人が 切れる）
 import assert from 'node:assert/strict';
 import { MAPS, canStand, condOk } from '../public/js/shared/maps/index.js';
 import { addPlayer, fixedWorld, play, D4 } from './c9a-play.js';
 import { Bot, tickN } from './helpers.js';
+import { partyOf, syncParty } from '../public/js/shared/world/party.js';
 
 class Cut extends Error {}
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -26,8 +27,10 @@ export class Hand {
       const P = await addPlayer(this.world, n, this.K.upto, this.K.flags);
       this.hook(P.bot); this.bots.push(P.bot); this.ids.push(P.c.id);
       if (this.K.objective) P.c.objective = this.K.objective;
+      if (this.K.guests) P.c.guests = [...this.K.guests];
     }
     this.group();
+    if (this.K.guests) syncParty(this.world, partyOf(this.world, this.bot.s));
   }
   hook(b) {
     const on = b.onMsg.bind(b);
@@ -103,7 +106,10 @@ export class Hand {
       this.bots[who].queue = [];
       w.disconnect(this.bots[who].s, this.bots[who].conn);
       for (let i = 0; i < (mode === 'late' ? w.awayMs / 1000 + 20 : 3); i++) { flush(); await tickN(w, 1, mode === 'late' ? 1000 : 50); }
-      for (const [i, b] of this.bots.entries()) if (i !== who) assert.ok(mode === 'quick' || !b.s.busy, 'もう1人は 動ける');
+      for (const [i, b] of this.bots.entries()) if (i !== who && mode === 'late') {
+        if (b.s.busy && this.K.fight) await play(b); // 場面の 中の 戦いを つづけて いる
+        assert.ok(!b.s.busy, 'もう1人は 動ける');
+      }
       await this.join(who);
     }
     for (let i = 0; i < 5; i++) { for (const b of this.bots) b.flushQueue(); await tickN(this.world, 1); }
@@ -111,10 +117,11 @@ export class Hand {
     this.group();
     await this.quiet();
   }
-  end() { return { flags: this.K.want.filter((k) => !this.f(k)), bags: this.ids.map((id) => bag(this.world.data.characters[id])), left: (this.K.gone || []).filter((k) => this.f(k)) }; }
+  end() { return { flags: this.K.want.filter((k) => !this.f(k)), bags: this.ids.map((id) => bag(this.world.data.characters[id])), left: (this.K.gone || []).filter((k) => this.f(k)), guests: this.c.guests }; }
 }
 const noGold = (e) => ({ ...e, bags: e.bags.map((b) => b.filter(([k]) => k !== 'gold')) }); // もう1人が ぬけた 戦いは、人数で ゴールドが かわる
-async function until(h, tries = 3) { for (let i = 0; i < tries && h.K.want.some((k) => !h.f(k)); i++) { await h.K.again(h); await h.quiet(); } }
+const over = (h) => h.K.want.every((k) => h.f(k)) && (!h.K.done || h.K.done(h));
+async function until(h, tries = 3) { for (let i = 0; i < tries && !over(h); i++) { await h.K.again(h); await h.quiet(); } }
 
 // K を ぜんぶの 所で 切る。half(h) … 「しるしが とちゅう」の 所（1つ以上 ある はず）。かえす … { cuts, halves }
 export async function cutAll(K, { modes = ['quick', 'late', 'boot'], two = false, who = 0, seed = 17100 } = {}) {
@@ -124,6 +131,7 @@ export async function cutAll(K, { modes = ['quick', 'late', 'boot'], two = false
   await until(g);
   const want = g.end();
   assert.deepEqual([want.flags, want.left], [[], []], '切らない 時');
+  assert.ok(over(g), '切らない 時の 終わり');
   let cuts = 0, halves = 0;
   for (const mode of modes) for (let cut = 1; cut < 80; cut++) {
     const h = new Hand(K, seed);
@@ -136,7 +144,8 @@ export async function cutAll(K, { modes = ['quick', 'late', 'boot'], two = false
     if (K.half(h)) halves++;
     await h.back(mode, who);
     await until(h);
-    assert.deepEqual(who ? noGold(h.end()) : h.end(), who ? noGold(want) : want, `${two ? `2人（${who ? 'もう1人' : '先頭'}が 切れる）` : '1人'} ${mode}: ${cut}回めの 返事待ちで 切れた`);
+    const cmp = K.fight ? (e) => ({ ...e, bags: e.bags.slice(0, who ? 1 : 2).map((b) => b.filter(([k]) => k.startsWith('key:') || K.fight.includes(k))) }) : who ? noGold : (e) => e;
+    assert.deepEqual(cmp(h.end()), cmp(want), `${two ? `2人（${who ? 'もう1人' : '先頭'}が 切れる）` : '1人'} ${mode}: ${cut}回めの 返事待ちで 切れた`);
   }
   assert.ok(cuts >= modes.length && halves >= 1, `切った 所 ${cuts}・とちゅうの しるし ${halves}`);
   return { cuts, halves, want, texts: g.texts };
