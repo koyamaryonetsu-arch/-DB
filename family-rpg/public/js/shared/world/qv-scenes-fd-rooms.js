@@ -204,7 +204,7 @@ const ONIGO = {
       const w = d < 1.3 ? to : m.way, q = dist(m, w) || 1, f = Math.min(1, v / q), fr = free(k, FD_ROOM.oni), nx = m.x + (w.x - m.x) * f, ny = m.y + (w.y - m.y) * f;
       if (fr(Math.floor(nx), Math.floor(m.y))) m.x = nx; if (fr(Math.floor(m.x), Math.floor(ny))) m.y = ny;
       if (Math.abs(w.x - m.x) > 0.1) m.d = w.x > m.x ? 'right' : 'left';
-      if (dist(to, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = ONI.laugh; o.safe[to.id] = 2000 + ONI.safe; bonk(g, k, to, 2000); k.sfx('miss'); k.pop(to.x, to.y - 1.6, 'つかまった～！', 1500); k.pop(m.x, m.y - 2.4, 'わっはっは！', 1300); }
+      if (dist(to, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = ONI.laugh; o.safe[to.id] = 2000 + ONI.safe; bonk(g, k, to, 2000); k.sfx('miss'); k.pop(to.x, to.y - 1.6, 'つかまった～！', 1500); k.pop(m.x, m.y - 3.4, 'わっはっは！', 1300); }
     }
   },
   hud(g, k, s) {
