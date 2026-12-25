@@ -11,7 +11,8 @@ import { C15C, C15C_MAP, C15C_END_OBJ } from '../public/js/shared/maps/c15c-flag
 import { C15C_OBJ, objective15c } from '../public/js/shared/data/story-c15c.js';
 import { repairObjective } from '../public/js/shared/data/progress.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../public/js/shared/maps/c15d-rows.js';
-import { c15dScripts, objective15d, C15D_OBJ_ALL, CH15D_OBJECTIVE_TARGETS, CH15D_OBJECTIVE_TALK, TALK15D } from '../public/js/shared/data/story-c15d.js';
+import { C15D_MISSED } from '../public/js/shared/maps/c15d-names.js';
+import { c15dScripts, objective15d, C15D_OBJ, C15D_OBJ_ALL, CH15D_OBJECTIVE_TARGETS, CH15D_OBJECTIVE_TALK, TALK15D } from '../public/js/shared/data/story-c15d.js';
 import { C15C_FOLK } from '../public/js/shared/maps/c15c-names.js';
 import { SHOPS } from '../public/js/shared/data/shops.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
@@ -34,7 +35,7 @@ test('下じき: 名前の 約束・旗と 道が 合う・目標の 文と 行�
   assert.equal(MAPS[C15C_MAP.village].triggers.some((t) => /^c15d/.test(t.id)), PART5_C15D_OPEN, '村の 話も');
   assert.equal(Object.keys(SHOPS).includes(C15D_SHOP), PART5_C15D_OPEN, '店も');
   for (const t of C15D_OBJ_ALL) { assert.ok(CH15D_OBJECTIVE_TARGETS[t]?.length, t); assert.ok(Object.values(CH15D_OBJECTIVE_TALK[t]).every((s) => s.length >= 9), t); }
-  assert.equal(objective15d(() => false), C15D_GO_OBJ); assert.equal(objective15d(() => true), C15D_END_OBJ);
+  assert.equal(objective15d(() => false), C15D_GO_OBJ); assert.equal(objective15d((f) => f !== C15D_MISSED), C15D_END_OBJ); assert.equal(objective15d(() => true), C15D_OBJ.miss, '見のがした 人');
   assert.deepEqual(Object.keys(TALK15D).sort(), Object.keys(C15C_FOLK).sort());
 });
 

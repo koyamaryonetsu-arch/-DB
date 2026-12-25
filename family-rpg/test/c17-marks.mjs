@@ -15,7 +15,7 @@ const after = [...put(line('c16d'), { [D.meet]: [Dm.swamp], [D.dark]: [Dm.b1, Dm
 const c17 = line('c17c'), calls = c17.filter((f) => /_call_/.test(f) && f !== c17[0]), rest = c17.filter((f) => !/_call_/.test(f));
 const orders = { 火から: [...line('c16a'), ...fire, ...ice, ...after, ...c17, ...line('c17d')], 氷から: [...line('c16a'), ...ice, ...fire, ...after, c17[0], ...calls.slice().reverse(), ...rest, ...line('c17d')] };
 const maps = Object.values(MAPS).filter((m) => /^c1[567]/.test(m.id));
-const many = [], stale = [], far = []; let n = 0; const objs = new Set();
+const many = [], stale = [], far = [], none = new Map(); let n = 0; const objs = new Set();
 for (const [name, order] of Object.entries(orders)) {
   const done = [...before];
   for (const f of [null, ...order]) {
@@ -30,6 +30,9 @@ for (const [name, order] of Object.entries(orders)) {
           if (q.via || m.warps.some((w) => w.x === q.x && w.y === q.y)) continue;
           const z = m.triggers.filter((t) => t.show && q.x >= t.x && q.y >= t.y && q.x < t.x + t.w && q.y < t.y + t.h), old = z.filter((t) => (t.show.not || []).some(has));
           if (old.length && !z.some((t) => condOk(t.show, has)) && !m.npcs.some((p) => condOk(p.show, has) && Math.hypot(p.x - q.x, p.y - q.y) < 3)) stale.push(`${at} (${q.x},${q.y}) ${old.map((t) => t.script)}`);
+          // 行っても 何も 起きない 所か: しるしの 所に 出口・いま 出る わく、となりに 人・しらべる 物
+          const on = (t) => q.x >= t.x && q.y >= t.y && q.x < t.x + (t.w || 1) && q.y < t.y + (t.h || 1), by = (o) => Math.max(Math.abs(Math.floor(o.x) - Math.floor(q.x)), Math.abs(Math.floor(o.y) - Math.floor(q.y))) <= 1;
+          if (!z.some((t) => condOk(t.show, has)) && ![...m.npcs, ...m.actions].some((o) => condOk(o.show, has) && by(o)) && !m.warps.some(on)) none.set(`${m.id} ${q.x},${q.y}`, `${o} ／ ${f}`);
           let open = false; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (q.x + a >= 0 && q.y + b >= 0 && q.x + a < m.w && q.y + b < m.h && !isBlocked(m, Math.floor(q.x) + a, Math.floor(q.y) + b, has)) open = true;
           if (!open) far.push(`${at} (${q.x},${q.y})`);
         }
@@ -37,4 +40,4 @@ for (const [name, order] of Object.entries(orders)) {
     }
   }
 }
-console.log(JSON.stringify({ n, objs: [...objs], many, stale: [...new Set(stale)], far: [...new Set(far)] }));
+console.log(JSON.stringify({ n, objs: [...objs], many, stale: [...new Set(stale)], far: [...new Set(far)], none: Object.fromEntries(none) }));

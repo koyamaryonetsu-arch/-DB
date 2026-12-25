@@ -5,6 +5,7 @@
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15C_MAP } from '../maps/c15c-flags.js';
+import { C15D_HOOKS } from './story-c15d.js'; // 丘の 話を 見のがした 人は、旅立ちの 前に 続きを 聞ける
 import { C16A, C16A_NEED, C16A_GO_OBJ, C16A_MAP, C16A_BATTLE, C16A_TRACKS, C16A_ACT_TITLE } from '../maps/c16a-flags.js';
 import { C16A_MARK, C16A_SHOP } from '../maps/c16a-names.js';
 import { ROAD_POS16A as R, VAL_POS16A as V, CAVE_POS16A as K } from '../maps/c16a-rows.js';
@@ -260,7 +261,7 @@ const see = ['call', async (run) => { for (const m of [run.init, ...run.everyone
 export function c16aScripts(open) {
   const on = (f) => (x) => (open ? f(x) : []);
   return {
-    c16a_start_event: on((x) => (x.flag(C16A_NEED) && !x.flag(C16A.start) ? startScene() : [])),
+    c16a_start_event: on((x) => (!x.flag(C16A_NEED) || x.flag(C16A.start) ? [] : C15D_HOOKS.missOf(x) ? C15D_HOOKS.missAsk(x, startScene()) : startScene())),
     c16a_hot_event: on((x) => (x.flag(C16A.start) && !x.flag(C16A_MARK.hot) ? hotScene() : [])),
     c16a_cold_event: on((x) => (x.flag(C16A.start) && !x.flag(C16A_MARK.cold) ? coldScene() : [])),
     c16a_see_event: on((x) => (!x.flag(C16A.start) || x.flag(C16A.name) ? [] : x.flag(C16A.valley) ? nameScene() : seeScene())),

@@ -3,7 +3,7 @@
 // ・今の 町に 人と 物を 足す だけ（物語の マップ・台本は かえない）。だいほんは data/quests-v2-scripts.js
 // ・出会いの 人は、出会った あと（q<id>m）から 町に 立つ。「あとで」の 間は 頭の 上に「！」（bang。client/field.js）
 // ・しらべる 所は 受けて いる 間（q<id>s）だけ 出る（やめると 消える）
-// ・手配書の 板: ルミナの町（お仕事いらい板の となり）・しおさいの港（大陸。手配書の 係の 人）
+// ・手配書の 板: ルミナの町（南門の 内がわ。お仕事いらい板は 広場の 北東）・しおさいの港（大陸。手配書の 係の 人）
 import { npc } from './npc.js';
 import { PART4_C14B_OPEN } from './c14b-flags.js';
 import { PART4_C14C_OPEN } from './c14c-flags.js';
@@ -71,8 +71,9 @@ export const QV_NPCS = [
     [e.map, `${e.id}_to`, e.who, e.sprite, `${e.id}_to`, ...e.to, { show: on('a11') }],
   ]) : []),
   ...(PART5_C15A_OPEN ? C15A_QV_NPCS : []), // 第150回: 第5部 第1章 第1幕（a14〜a16）
-  // B. 手配書の 板（ルミナの町の 広場・お仕事いらい板の となり ／ しおさいの港）
-  ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 57, 40, { show: { all: ['c5_clear'] }, fixed: true }],
+  // B. 手配書の 板（ルミナの町の 南門の 内がわ・西の 草の 上 ／ しおさいの港）
+  //   x の 0.4 … 絵の はば（28）が 西の 家の かべに かからない ように、少し 道の ほうへ（ふさぐ マスは 53 だけ）
+  ['overworld', 'qv_board', '手配書の板', 'mon:qv_board', 'qv_board', 53.4, 52, { show: { all: ['c5_clear'] }, fixed: true }],
   ['c12b_town', 'qv_board2', '手配書の係ハリガミ', 'peddler', 'qv_board2', 15, 10, { show: { all: ['c12_act3'] }, fixed: true }],
 ];
 

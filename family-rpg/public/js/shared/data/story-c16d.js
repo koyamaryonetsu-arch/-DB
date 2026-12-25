@@ -323,7 +323,7 @@ export const CH16D_STORY_SCRIPTS = ['c16d_start_event', 'c16d_meet_event', 'c16d
 
 const at = (map, p) => ({ map, x: p.x, y: p.y }), down = [at(ROOT, R.south[2]), at(FOREST, { x: 20, y: 34 })];
 export const CH16D_OBJECTIVE_TARGETS = {
-  [C16D_OBJ.go]: [at('c16b_3', { x: 22, y: 13 }), at('c16c_3', { x: 23, y: 7 }), at(ROOT, R.redIn)],
+  [C16D_OBJ.go]: [at('c16b_3', { x: 22, y: 13 }), at('c16c_3', { x: 23, y: 7 }), { ...at(ROOT, { x: R.redIn.x, y: R.redScene.y }), side: [0, 22] }, { ...at(ROOT, { x: R.blueIn.x, y: R.blueScene.y }), side: [23, 60] }], // 自分の 下りて きた 方
   [C16D_OBJ.start]: down, [C16D_OBJ.swamp]: [at(ROOT, R.south[2]), at(FOREST, { x: 23, y: 48 })],
   [C16D_OBJ.dark]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.stand)],
   [C16D_OBJ.heart]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.drums[2])], [C16D_OBJ.beat]: [at(ROOT, R.south[2]), at(FOREST, F.east[1]), at(HEART, H.stand)],

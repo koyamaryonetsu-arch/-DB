@@ -8,6 +8,12 @@
 // { id, date: 'YYYY-MM-DD', title, text }
 export const NEWS = [
   {
+    id: 'r158-boards',
+    date: '2026-12-25',
+    title: 'ルミナの町の板の場所',
+    text: 'ルミナの町の2つの板が、離れた場所に移りました。\n魔物の手配書の板は南門の内側、お仕事いらい板は広場の北東にあります。',
+  },
+  {
     id: 'r158-fixes',
     date: '2026-12-25',
     title: '大鳥・仲間・わな・装備の画面',

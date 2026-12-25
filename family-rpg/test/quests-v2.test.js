@@ -17,7 +17,7 @@ const N16 = +PART5_C16B_OPEN + +PART5_C16C_OPEN; // 第158回 第2章: 山に 1�
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { MAPS, isBlocked, condOk, PLACES, SEA_PLACES } from '../public/js/shared/maps/index.js';
+import { MAPS, isBlocked, canStand, condOk, PLACES, SEA_PLACES } from '../public/js/shared/maps/index.js';
 import { PAST_PLACES } from '../public/js/shared/data/past-places.js';
 import { SCRIPTS, STORY_SCRIPTS } from '../public/js/shared/data/story.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
@@ -169,11 +169,23 @@ test('人と 物: 町の 歩ける 所・だいほん・絵・「！」・出会
     assert.ok(condOk(n.show, on) && !condOk(n.bang, on), `${q.id}: 受けたら「！」は 消える`);
   }
   for (const id of QV_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id), id);
-  // 手配書の 板: ルミナの町の お仕事いらい板の となり・大陸の しおさいの港
+  // 手配書の 板: ルミナの町の 南門の 内がわ（お仕事いらい板とは 6マス以上 離す）・大陸の しおさいの港
   const b1 = npcAnywhere('qv_board'), fb = npcAnywhere('fq_board');
   assert.equal(b1.map, fb.map);
-  assert.ok(Math.hypot(b1.n.x - fb.n.x, b1.n.y - fb.n.y) <= 2, 'いらい板の となり');
+  assert.ok(Math.hypot(b1.n.x - fb.n.x, b1.n.y - fb.n.y) >= 6, 'いらい板と 離れて いる');
+  for (const [k, b] of [['手配書の板', b1], ['お仕事いらい板', fb]]) {
+    const x = Math.floor(b.n.x), y = Math.floor(b.n.y);
+    assert.equal(placeAt('overworld', x, y), 'town', `${k}: 町の 中`);
+    assert.ok(canStand(MAPS.overworld, x + 0.5, y + 1.5, () => false), `${k}: 前に 立って 読める`);
+  }
   assert.equal(npcAnywhere('qv_board2').map, 'c12b_town');
+});
+
+test('板・立て札: どの 地図でも、絵の はば（2マス近い）が 重ならない ように 3マスより 離れて いる', () => {
+  for (const m of Object.values(MAPS)) {
+    const l = [...(m.npcs || []).filter((n) => /^mon:\w*_board$/.test(n.sprite || '')).map((n) => [n.id, n.x, n.y]), ...(m.signs || []).map((g) => [g.text, g.x, g.y])];
+    l.forEach((a, i) => l.slice(i + 1).forEach((b) => assert.ok(Math.max(Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2])) > 3, `${m.id}: ${a} と ${b}`)));
+  }
 });
 
 test('ごほうび: ここでしか もらえない 物（卵・乗り物・しょうごう・職業の種・素材）・装備は 入れない', () => {
