@@ -9,6 +9,8 @@ import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
 import { C17A_OBJ_ALL } from './c17a-objective.js';
 import { PART5_C17B_OPEN } from '../maps/c17b-flags.js';
 import { C17B_OBJ_ALL } from './c17b-objective.js';
+import { PART5_C17C_OPEN } from '../maps/c17c-flags.js';
+import { C17C_OBJ_ALL } from './c17c-objective.js';
 import { C16B_MARK } from '../maps/c16b-names.js';
 import { C16C_MARK } from '../maps/c16c-names.js';
 
@@ -48,5 +50,13 @@ export const objective16c = (has) => (!has(C16C.act3) ? own16c(has) : has(C16B.a
 export const objective16 = (has) => (has(C16B.start) ? objective16b(has) : has(C16C.start) ? objective16c(has) : C16BC_GO);
 // 家族が 分かれて いる 時: リーダーの いる 山の 目標を 出す（となりの 山で 家族が 進めても、読んで いる 目標が 入れかわらない）
 export const objectiveAt = (map, other) => (map?.startsWith('c16b_') ? objective16b : map?.startsWith('c16c_') ? objective16c : other);
-export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : []), ...(PART5_C17B_OPEN ? C17B_OBJ_ALL : [])])];
+// 見て いる 人の 目標（画面で）: 家族が 2つの 山に 分かれて いる 時は、その 人の いる 山の 今の 目標（リーダーの 文を そのまま 出すと、小さい 子が 引き返して しまう）。has … 進めて いる 冒険の しるし
+export const objectiveSeen = (text, map, has) => (/^c16[bc]_/.test(map || '') && CH16BC_TEXTS.includes(text) ? objectiveAt(map)(has) : text);
+export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : []), ...(PART5_C17B_OPEN ? C17B_OBJ_ALL : []), ...(PART5_C17C_OPEN ? C17C_OBJ_ALL : [])])];
+// 場面の とちゅうで 切れて、しるしだけ 進んだ 人の 古い 目標（第2〜4幕）。2つの 山は 行ったり 来たり するので、どちらの 山の 今の 文でも よい
+export const c16StaleObjective = (c) => {
+  if (!c?.flags?.[C16B_NEED] || !CH16BC_TEXTS.includes(c.objective)) return false;
+  const has = (f) => !!c.flags[f];
+  return ![objective16, objective16b, objective16c].some((o) => o(has) === c.objective);
+};
 export const CH16BC_PROGRESS = CH16BC_TEXTS.map((t) => [(c) => !!c.flags?.[C16B_NEED] && objective16((f) => !!c.flags[f]) === t, t]);

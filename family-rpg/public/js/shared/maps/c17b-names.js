@@ -1,5 +1,5 @@
 // 第5部 第3章 第2幕「ねむる卵の船」の 小さな しるし・名前（第159回 物語の 係）※ ネタバレ注意。フラグ・id は セーブに のこるので かえない
-import { PART5_C17C_OPEN } from './c17c-flags.js';
+import { PART5_C17C_OPEN, C17C_HOME } from './c17c-flags.js';
 import { C17A_MAP } from './c17a-flags.js';
 export const C17B_MARK = {
   seen: 'c17b_m1', // カゾエールに 会った（もう 一度の 時は 短い 話）
@@ -17,4 +17,4 @@ export const C17B_CHEST_IDS = ['c17b_b1', 'c17b_b2', 'c17b_b3', 'c17b_b4', 'c17b
 export const C17B_CRADLE_NAME = 'ゆりかごの間', C17B_GARDEN_NAME = '船の庭', C17B_PAST_NAME = '昔の海岸';
 export const KAZO17 = 'カゾエール', SHIP17 = '船の声';
 // 白い 空: 第2幕の あとは 鉄の 森の 中だけ。ほかの 第5部の 土地は、第3幕の 旗が 開いて いる 時だけ（今の 土地の 空は かえない）
-export const white17 = (map, has, openC = PART5_C17C_OPEN) => !!map && has('c17_act2') && (map.id === C17A_MAP.iron || (!!openC && !!map.c15 && !map.under16 && !map.indoor));
+export const white17 = (map, has, openC = PART5_C17C_OPEN) => !!map && has('c17_act2') && !has(C17C_HOME) && (map.id === C17A_MAP.iron || (!!openC && !!map.c15 && !map.under16 && !map.indoor));

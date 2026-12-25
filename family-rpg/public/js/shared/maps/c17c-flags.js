@@ -22,3 +22,20 @@ export const C17C_LV = { land: 176, tsuma: 178 };
 export const C17C_BG = { land: 'c17c_land', sky: 'c17c_sky' };
 // 店の ランク 25（data/items-c17c.js の C17C_SHOP_ADD。太鼓の村の店 … maps/c15d.js。番号に ならない ただ 1つの 村）・合わせの品が 作れる ように なる 印 ＝ 野営地の 名前を よんだ
 export const C17C_SHOP_OPEN = C17C_CALLS.camp;
+
+// ───── 物語の すすみぐあい（第159回 物語の 係）─────
+export const C17C_NEED = 'c17_act2'; // 第2幕（空が 白く なった）の あと
+export const C17C = {
+  start: C17C_CALLS.camp, // 野営地で 名前を よんだ（題・旅の はじまり）
+  rest: 'c17c_rest', // のこりも ぜんぶ よんだ（野営地 ＋ 好きな 4つで、あとは チズ。または 自分たちで 7つ）
+  ship: 'c17c_ship', // 船長たちが 海に もどった
+  song: 'c17c_song', // 子守り歌の ひみつ
+  claw: 'c17c_claw', // ツマミーアが おじぎを した
+  float: C17C_FLOAT, // 相棒が ねむって 浮いた（起こしに 行く）
+  act3: 'c17_act3', // 第3幕 クリア（星の 甲板へ。第4幕が はじまる 条件）
+};
+export const C17C_LINE = [C17C.start, ...Object.values(C17C_CALLS).filter((f) => f !== C17C.start), C17C.rest, C17C.ship, C17C.song, C17C.claw, C17C.float, C17C.act3];
+export const C17C_HOME = 'c17d_home'; // 相棒が 帰って きた・大地の 色が ぜんぶ もどった（第4幕が 立てる 印。それまで 相棒は 船の 中）
+export const C17C_MAP = { back: 'c17c_back' }; // 友だちの 背中の 道（空の 船まで）
+export const C17C_ACT_TITLE = '名前が消える朝';
+export const palAway17 = (flags) => !!flags?.[C17C.float] && !flags?.[C17C_HOME]; // 相棒が いない 間

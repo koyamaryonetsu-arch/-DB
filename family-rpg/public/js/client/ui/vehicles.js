@@ -7,7 +7,7 @@ import { request } from './shop.js';
 import { boardIconURL } from '../render/boards.js';
 import { vehicleCanvas } from '../render/vehicle-art.js';
 import { grownRide } from '../render/vehicle-fine-buddy.js';
-import { buddyStage } from '../../shared/world/c15a-steps.js';
+import { rideStage } from '../../shared/world/c15a-steps.js';
 import { MountCache, hasFine } from '../render/vehicle-fine-cache.js';
 import { HeroCache } from '../render/hero-cache.js';
 import { heroLookKey } from '../render/hero.js';
@@ -63,7 +63,7 @@ export function vehiclePreview(game) {
     const key = `${heroLookKey(me.look)}:${me.job}:${equipKey(eq, me.job)}`;
     // こまかい 絵が まだの 間（0.6秒まで）は 前の 絵の まま
     let c = null;
-    const art = grownRide(id, buddyStage(me.flags)); // 相棒が 5段めなら その 顔
+    const art = grownRide(id, rideStage(me.flags)); // 相棒が 5段めなら その 顔
     if (id && hasFine(art)) {
       const of = (d, f) => heroStill(me.look, me.job, eq, d, f);
       of.run = (d, i) => heroRunStill(me.look, me.job, eq, d, i);

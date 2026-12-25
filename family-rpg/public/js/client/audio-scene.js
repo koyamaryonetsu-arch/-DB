@@ -1025,7 +1025,7 @@ export class SceneAudio {
       steamCaveIntensity: steamCaveIntensity(mapId),
       land16Intensity: land16Intensity(mapId, hasFlag),
       land17Intensity: land17Intensity(mapId, hasFlag),
-      name17: name17State(f.qs, hasFlag),
+      name17: name17State(f.actors?.has?.('song17') ? { song17: 1 } : f.qs, hasFlag),
       end17: end17State(f.qs),
       tod: timeOfDayFor({ kind: map.kind, indoor, night, hasNightTrack }),
       ambience: ambienceFor({ mapId, map, area, weather }),

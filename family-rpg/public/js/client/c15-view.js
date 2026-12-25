@@ -106,13 +106,16 @@ function mark(kind) {
 const markOf = (b) => (b.hide ? (b.moving ? null : 'hush') : b.act === 'nemui' || b.act === 'sleep' ? 'z' : b.sniff && !b.moving ? b.dir : null);
 const hop = (f, b) => (b.moving ? Math.abs(Math.sin(f.time / 95)) * 0.07 : 0);
 
+// 石の 道（溶岩の川）の まわりでは うすく（第158回。大きく なった 相棒が 道の 入口・自分を かくさない）
+const faint = (f, b) => (f.map?.palFaint?.some(([a, z]) => b.y >= a && b.y < z) ? 0.38 : 1);
 export function buddyObjs2D(f, objs, camX, camY) {
   for (const e of buddies(f)) {
     const { b } = e;
     objs.push({ y: b.y, draw: () => {
       const c = buddySprite(f, e);
       if (!c) return;
-      f.drawAt(c, b.x, b.y - hop(f, b), camX, camY);
+      const a = faint(f, b), was = f.ctx.globalAlpha; f.ctx.globalAlpha = was * a;
+      f.drawAt(c, b.x, b.y - hop(f, b), camX, camY); f.ctx.globalAlpha = was;
     } });
     const k = markOf(b);
     // しるしは 背の 高い 草より 手前（草の 中でも、どっちを 向いて いるか 分かる）
@@ -123,7 +126,7 @@ export function buddyObjs3D(f, out) {
   for (const e of buddies(f)) {
     const { b } = e, c = buddySprite(f, e);
     if (!c) continue;
-    out.push({ key: `bd:${e.key}`, canvas: c, x: b.x, y: b.y, lift: hop(f, b), ghost: '#ffd66b' });
+    out.push({ key: `bd:${e.key}`, canvas: c, x: b.x, y: b.y, lift: hop(f, b), ghost: '#ffd66b', alpha: faint(f, b) });
     const k = markOf(b);
     if (k) out.push({ key: `bdm:${e.key}`, canvas: mark(k), x: b.x, y: b.y + (b.sniff ? 1.1 : 0.02), anchor: 0, shadow: false, lift: (b.sniff ? 1.7 : c.height / (c.res || 1) / TS + 0.05) + 0.04 * Math.sin(f.time / 260) });
   }

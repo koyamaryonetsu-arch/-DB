@@ -5,7 +5,7 @@ import { C15A } from './c15a-flags.js';
 
 // ───── 幕を 開ける 切りかえ ─────
 //   false … 第1幕を クリアしても 続きは 始まらない・図鑑などの 一覧にも 出ない / true … 第1幕を クリアした 人の 目標が C15B_GO_OBJ に なる
-export const PART5_C15B_OPEN = false;
+export const PART5_C15B_OPEN = true;
 // 幕が 開くまで、この 幕の 物を 一覧に 出さない（c15a-flags.js の hideC15a と 同じ 形）
 export function hideC15b(table, add, open = PART5_C15B_OPEN) {
   if (open) return table;

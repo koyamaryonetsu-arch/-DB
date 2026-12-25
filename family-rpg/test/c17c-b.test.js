@@ -18,6 +18,7 @@ import { C17C_MINIONS, C17C_TSUMA } from '../public/js/shared/data/monsters-c17c
 import { C17C_ABILITIES, CLAWED, DROP, HEAVY17, CALL } from '../public/js/shared/data/abilities-c17c.js';
 import { C17C_FUN, C17C_CRAFT, C17C_RECIPES, C17C_SHOP_ADD, C17C_SHOP_K, ITEMS_C17C, TAPE17, TAG17 } from '../public/js/shared/data/items-c17c.js';
 import { body17, c17After, c17Damage, c17Effect, c17Plan, c17Pub, c17Tell, c17TurnStart, needs17 } from '../public/js/shared/battle-c17.js';
+import { earthPresent } from '../public/js/client/battle-earth.js';
 import { CLAW_KIND } from '../public/js/shared/battle-c17c.js';
 import { SHOP_RANK_K } from '../public/js/shared/data/shop-rank.js';
 import { recipeOpen } from '../public/js/shared/data/forge.js';
@@ -123,6 +124,7 @@ test('がめん: 命令・送る／ 開き直す／ 札・知らせ（16字ま�
   const out = [], scene = { game: { audio: { sfx() {} } }, banner: (t) => out.push(t), c: new Map(), shake() {} };
   const evs = [{ c17Down: { kind: 'claw' } }, { c17cSlip: {} }, { c17cDrop: {} }, { c17cPinch: {} }]; for (const ev of evs) c17Present(scene, ev);
   assert.equal(out.length, evs.length); for (const t of out) assert.ok([...t].length <= 16, t);
+  const two = []; earthPresent({ banner: (t) => two.push(t), shake() {}, allies: () => [], enemies: () => [], game: { audio: { sfx() {} } }, c: new Map() }, { lines: [], n1Trap: { who: 'a1', kind: CLAW_KIND } }, {}, null, null); assert.deepEqual(two, [], '地われの 知らせは 重ならない');
 });
 
 test('負けた 時の ヒント・技の 絵・文字', () => {

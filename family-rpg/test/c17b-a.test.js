@@ -28,7 +28,7 @@ test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 
   const mine = new Set(C17B_MAP_IDS); for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(!m.warps.some((w) => mine.has(w.to?.map)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => t.id.startsWith('c17b_')), m.id); assert.ok(!m.npcs.some((n) => n.id.startsWith('c17b_')), m.id); }
   assert.ok(!C17B_LINE.some((f) => STORY_STEPS.includes(f))); assert.ok(!Object.keys(ruraPlaceTable()).includes(HALL)); assert.deepEqual(C17B_NEXT.steps(), []);
   // 白い 空: 第3幕の 旗が 閉じて いる 間は、鉄の 森だけ
-  const all = () => true; for (const m of Object.values(MAPS)) assert.equal(white17(m, all, false), m.id === C17A_MAP.iron, m.id); assert.ok(!white17(MAPS[C17A_MAP.iron], () => false, true)); assert.ok(Object.values(MAPS).filter((m) => white17(m, all, true)).length > 5);
+  const all = (k) => k !== 'c17d_home'; for (const m of Object.values(MAPS)) assert.equal(white17(m, all, false), m.id === C17A_MAP.iron, m.id); assert.ok(!white17(MAPS[C17A_MAP.iron], () => false, true)); assert.ok(Object.values(MAPS).filter((m) => white17(m, all, true)).length > 5);
 });
 test('目標: どの 印でも 行き先と ひとことが ある', () => {
   const seen = []; for (let i = 0; i <= C17B_LINE.length; i++) seen.push(objective17b((f) => C17B_LINE.slice(0, i).includes(f))); assert.equal(seen[0], C17B_OBJ.go); assert.equal(seen.at(-1), C17B_OBJ.act2);

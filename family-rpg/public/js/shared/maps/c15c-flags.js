@@ -3,7 +3,7 @@
 import { C15B } from './c15b-flags.js';
 
 // false … 第2幕を クリアしても 続きは 始まらない・一覧にも 出ない / true … 第2幕を クリアした 人の 目標が C15C_GO_OBJ に なる
-export const PART5_C15C_OPEN = false;
+export const PART5_C15C_OPEN = true;
 export function hideC15c(table, add, open = PART5_C15C_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

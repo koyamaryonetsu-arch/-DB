@@ -19,6 +19,8 @@ import { jobLine, inLine } from '../data/fq-common.js';
 
 export const SCENES = {};
 const byMap = new Map();
+// 場面を 流した はずなのに しるしが まだ ＝ とちゅうで 切れた 人が もどらず、場面が 消えた。みんなの 手が あいて いれば もう一度 流して よい（qv-scenes-c16*.js）
+export const lostRun = (g, k) => !g.queue && k.parts.length > 0 && k.parts.length === g.people.length;
 export function addScenes(list) {
   for (const [id, d] of Object.entries(list)) {
     d.id = id;
@@ -97,6 +99,8 @@ function kit(world, g) {
     // みんなで 見る 台本
     //   すぐ では なく、みんなの 手が あいてから（待って いる 人と 話し終わった 人も いっしょに 見る）。いつも true
     all(steps, s = null) { g.queue = steps; g.lead = s || g.lead; g.wait = 0; return true; },
+    // いま ここに いる（切れて いない）人か。持ち物は、いない 人の ぶんを もどす
+    here: (id) => g.people.some((s) => s.id === id && !s.away),
     // おわり: みんなで 見る 場面 → ごほうび（もう 一度 遊んだ 時は ごほうび なし）
     finish(steps, after = []) {
       const q = QV_MEET_BY_ID[g.id];

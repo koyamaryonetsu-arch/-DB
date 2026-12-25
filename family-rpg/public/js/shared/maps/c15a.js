@@ -129,7 +129,7 @@ function buildBeach() {
   putChests(m);
   // 船（話すと カモメ港へ）
   m.npcs.push(npc('c15a_ship', '船', [P.ship.x + 0.5, P.ship.y], 'c12a_ship_done', 'c15a_ship', { big: true }));
-  trig(m, 'c15a_land_event', P.land, { all: [C15A.start], not: [C15A.land] });
+  trig(m, 'c15a_land_event', { ...P.land, y: 0, h: m.h }, { all: [C15A.start], not: [C15A.land] });
   // 足跡の 水たまり・巻き貝・二枚貝・花・流木
   for (const p of PRINTS15A) for (let y = p.y - 4; y <= p.y + 4; y++) for (let x = p.x - 4; x <= p.x + 4; x++) if (at(x, y) === 'p') act(m, x, y, 'c15a_pool');
   for (const [ch, id] of [['B', 'bigshell'], ['2', 'shell2'], ['b', 'bud'], ['d', 'drift']]) for (const q of cells(rows, ch)) act(m, q.x, q.y, `c15a_x_${id}`);
@@ -206,7 +206,7 @@ function buildGrass() {
   P.south.forEach((d, i) => warp(m, d, C15A_MAP.beach, { x: BEACH_POS15A.northBack.x + (i > 1 ? 1 : 0), y: BEACH_POS15A.northBack.y }, 'down'));
   trig(m, 'c15a_grass_first', P.first, { all: [C15A.hatch], not: [C15A_MARK.first] });
   trig(m, 'c15a_herd_event', P.edge, { all: [C15A.hatch], not: [C15A_MARK.edge, C15A.grass] });
-  trig(m, 'c15a_over_event', P.over, { all: [C15A_MARK.edge], not: [C15A.grass] });
+  trig(m, 'c15a_over_event', { ...P.over, x: P.over.x - 1, w: P.over.w + 1 }, { all: [C15A_MARK.edge], not: [C15A.grass] });
   trig(m, 'c15a_hill_event', P.top, { all: [C15A.grass], not: ['c15a_hl'] });
   for (const d of P.deep) trig(m, 'c15a_deep', d);
   // 丘の 立て札（丘に 名前を つけるか 聞かれた あと）・花・骨・迷子の チズ

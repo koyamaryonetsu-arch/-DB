@@ -16,8 +16,8 @@ import { QB_EXTRA } from '../data/quests-b.js'; // 第142回 Q: おわった あ
 
 // 第140回 A班: wait の ある 出会いは、その フラグから「！」で 待って いる（出会う 前でも）
 //   第142回 Q: rect・calm の ある 新しい 物で 夜だけの 物（流れ星）は、その 人も 夜だけ 立つ（昼に「！」を 出さない）
-const here = (q) => (q.wait ? { all: q.calm && q.night ? [q.wait, '@night'] : [q.wait] } : met(q.id));
-const waiting = (q) => (q.wait ? { all: [q.wait], not: [qvFlag.on(q.id), qvFlag.done(q.id)] } : bang(q.id));
+const here = (q) => (q.wait ? { all: q.calm && q.night ? [q.wait, '@night'] : [q.wait], ...(q.until ? { not: [q.until] } : {}) } : met(q.id)); // until … この 印が ついたら いなくなる（第159回）
+const waiting = (q) => (q.wait ? { all: [q.wait], not: [qvFlag.on(q.id), qvFlag.done(q.id), ...(q.until ? [q.until] : [])] } : bang(q.id));
 const met = (id) => ({ all: [qvFlag.met(id)] });
 const on = (id) => ({ all: [qvFlag.on(id)] });
 // 「！」… 出会って まだ 受けて いない（あとで・やめた）

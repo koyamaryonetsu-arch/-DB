@@ -5,6 +5,7 @@
 import { dishMessage } from './dish.js'; // 第147回: わが家の一品
 // 第150回: 名前をつける（家族が つけた 場所の 名前・相棒の 名前。world/land.js）と、第5部の 相棒・首長の 足（world/c15a-steps.js）
 import { loadLand, landOf, landMsg, mergeLandInto } from './land.js';
+import { screenOld, tellScreenOld, SCREEN_OLD_TEXT } from '../screen-maps.js';
 import { fillLand } from '../land-names.js';
 import { buddyAt, buddyNear, tickC15a } from './c15a-steps.js';
 import { vehicleSnap } from './vehicles.js';
@@ -35,7 +36,9 @@ import './qv-scenes-c16b.js'; // 第157回: 第2章 第2幕（渡し台・石の
 import { raceMsg16, raceJump16 } from './qv-scenes-c16side.js'; // 第158回: 第2章の より道（溶岩すべり・氷の中の昔話）
 import './qv-scenes-c16c.js'; // 第157回: 第2章 第3幕（渡し台・灯りの 坂）
 import './qv-scenes-c16d.js'; // 第158回: 第2章 第4幕（暗い 沢・太鼓）
+import './qv-scenes-c17side.js'; // 第159回: 第3章の より道（風鈴合わせ・ご先祖さがし）
 import './qv-scenes-c17b.js'; // 第159回: 第3章 第2幕（ご先祖当て・走る 所）
+import './qv-scenes-c17c.js'; // 第159回: 第3章 第3幕（友だちの 背中）
 import './qv-scenes-c17a.js'; // 第159回: 第3章 第1幕（毛布くばり・みんなで 毛布を かける）
 import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとから
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
@@ -266,11 +269,14 @@ export class GameWorld {
       players: this.playerList(s), ...(freed ? { freed: true } : { resumed: true, rescued: true }), inScript: !!(s.runId && this.runs.get(s.runId)), fly: !!s.flying,
     });
     const ctx = s.battleId && this.battles.get(s.battleId);
-    if (ctx && !ctx.battle.over) {
-      this.send(s, { t: 'battleStart', snap: ctx.snapFor ? ctx.snapFor(s.id) : ctx.battle.snapshot(), mine: mineOf(ctx, s.id), boss: !!ctx.opts.boss, story: !!ctx.opts.fixed, resume: true });
-    }
+    if (ctx && !ctx.battle.over) this.sendBattle(s, ctx);
     const run = s.runId && this.runs.get(s.runId);
     if (run) run.resend(s);
+  }
+
+  // いまの 戦いを もう一度 送る（とちゅうから）
+  sendBattle(s, ctx, more = {}) {
+    this.send(s, { t: 'battleStart', snap: ctx.snapFor ? ctx.snapFor(s.id) : ctx.battle.snapshot(), mine: mineOf(ctx, s.id), boss: !!ctx.opts.boss, story: !!ctx.opts.fixed, resume: true, ...more });
   }
 
   // クライアントの エラー: セーブの errorLog に さいきんの 30こ（家族サーバーの 画面にも 出す）
@@ -420,7 +426,12 @@ export class GameWorld {
       case 'race16': return raceMsg16(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
-      case 'ack': return this.runs.get(msg.runId)?.ack(s, msg);
+      case 'ack': {
+        const run = this.runs.get(msg.runId);
+        if (run) return run.ack(s, msg);
+        if (msg.again) this.send(s, { t: 'scriptEnd', runId: msg.runId, again: true }); // もう おわって いる（おわりの 知らせが とどいて いない）
+        return;
+      }
       case 'svc': return serviceAction(this, s, msg);
       case 'menu': return this.onMenu(s, msg);
       case 'battle': return battleCommand(this, s, msg);
@@ -443,6 +454,7 @@ export class GameWorld {
       // クライアントで おきた エラー（ふぐあいの きろく）
       case 'clientError': return this.onClientError(s, msg);
       case 'joinBattle': {
+        if (screenOld(s, this.sessions.get(msg.sid)?.map)) return tellScreenOld(this, s);
         // 第89回: remote … 「戦いに入る」ボタン（どこからでも）。ことわる 時は かならず わけを 出す（同じ 文は 間を あけて）
         const r = joinBattle(this, s, msg.sid, { remote: !!msg.remote });
         if (!r.ok && r.reason) {
@@ -462,6 +474,7 @@ export class GameWorld {
       return;
     }
     s.authed = true;
+    if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
       t: 'welcome', v: PROTOCOL_VERSION, offline: this.offline, family: this.familyName,
@@ -587,6 +600,12 @@ export class GameWorld {
   onPlay(s, msg) {
     const c = this.data.characters[msg.id];
     if (!c) return this.send(s, { t: 'error', text: 'キャラクターが見つかりません' });
+    // 画面の 版が 古い まま、第5部の 地図に いる 人で 始めようと した: 入れずに 知らせる（データは そのまま。screen-maps.js）
+    const there = [...this.sessions.values()].find((o) => o !== s && o.charId === c.id && o.inWorld)?.map || (validPos(c.soloPos) || validPos(c.pos))?.map;
+    if (screenOld(s, there)) {
+      if (s.inWorld) this.leaveWorld(s);
+      return this.send(s, { t: 'kicked', text: SCREEN_OLD_TEXT });
+    }
     // つなぎなおし（スマホの スリープの あと など）: パーティーも たたかいも そのまま つづける
     if (!this.offline) {
       const prev = [...this.sessions.values()].find((o) => o !== s && o.charId === c.id && o.inWorld);
@@ -903,6 +922,7 @@ export class GameWorld {
 
   // サーバーが いちを きめる（テレポート・ワープ）。opts.fly … 大鳥に のったまま（ほかは おりる）
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
+    if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
@@ -1215,7 +1235,7 @@ export class GameWorld {
         const leader = this.sessions.get(target.leader);
         if (leader && leader !== s && leader.inWorld && (leader.map !== s.map || Math.hypot(leader.x - s.x, leader.y - s.y) > 6)) {
           this.placeSession(s, leader.map, leader.x, leader.y, leader.dir, true, { fly: !!leader.flying });
-          this.send(s, { t: 'toast', text: `${leader.char.name}のところへ移動した！` });
+          if (s.map === leader.map) this.send(s, { t: 'toast', text: `${leader.char.name}のところへ移動した！` });
           this.broadcastPlayers();
         }
         return;

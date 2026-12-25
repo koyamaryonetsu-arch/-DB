@@ -23,7 +23,7 @@ export const C17A_ABILITIES = {
   // ── サビマル ──
   m17a_rs_munch: {
     name: 'さびもぐもぐ', kana: 'さびもぐもぐ', kind: 'monster', mp: 5, target: 'enemy',
-    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.78, hits: 2 }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28 }] }, cast: 'もぐ、もぐ！{a}が、{t}の装備を、おいしそうにかじった！', anim: 'slash_heavy',
+    effect: { type: 'multi', parts: [{ type: 'phys', mult: 0.78, hits: 2 }, { type: 'debuff', stat: 'def', mult: 0.87, chance: 0.28, failMsg: 'しかし、装備はびくともしなかった！' }] }, cast: 'もぐ、もぐ！{a}が、{t}の装備を、おいしそうにかじった！', anim: 'slash_heavy',
     desc: '相手の装備のさびをかじって、1体に2回ダメージ。守りを下げることがある。さびがない所は、かじらない。',
   },
   m17a_rs_polish: {

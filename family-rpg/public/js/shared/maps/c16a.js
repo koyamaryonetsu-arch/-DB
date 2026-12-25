@@ -17,6 +17,7 @@ import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
 import { landName } from '../land-names.js';
+import { snowAt } from '../c16a-half.js';
 import { ROAD_ROWS16A, ROAD_POS16A, ROAD_CHESTS16A, VAL_ROWS16A, VAL_POS16A, VAL_CHESTS16A, CAVE1_ROWS16A, CAVE2_ROWS16A, CAVE_POS16A, CAVE1_CHESTS16A, CAVE2_CHESTS16A, inBath16 } from './c16a-rows.js';
 
 // ───── 店（谷の 野営地。ランク 22 … data/items-c16a.js）─────
@@ -62,6 +63,8 @@ const winter = (rows, x0) => rows.map((r) => [...r].map((c, x) => (c === 'g' && 
 function buildRoad() {
   const P = ROAD_POS16A, rows = ROAD_ROWS16A;
   const m = base(C16A_MAP.road, C16A_ROAD_NAME, winter(rows, 23), LEG, { bgm: C16A_TRACKS.valley, ground: T.C16A_GRASS, half: { x: 23, w: 14, fade: [82, 26] }, far16: [70, 14] });
+  // 南の はしは まだ 雪が ない（雪の 量が 0 の マスを「雪」に して おくと、見本の まっ白な 四角で 出る）
+  for (let i = 0; i < m.tiles.length; i++) if (m.tiles[i] === T.C16A_SNOW) { const x = i % m.w, y = Math.floor(i / m.w); if ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => Math.round(snowAt(m, x + a, y + b) * 7) === 0)) m.tiles[i] = T.C16A_GRASS; }
   for (const d of P.south) warp(m, d, C15C_MAP.village, { x: 22, y: 8 }, 'down');
   for (const d of P.north) warp(m, d, C16A_MAP.valley, VAL_POS16A.arrive, 'up');
   putChests(m, ROAD_CHESTS16A, C16A_CHEST_IDS.slice(0, 2));
