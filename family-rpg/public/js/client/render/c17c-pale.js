@@ -38,6 +38,14 @@ export function paleAt(s, x, y) {
   const q = s.fade ? s.k : clamp((s.r - Math.hypot(x - s.x, y - s.y)) / 1.6 + 0.5); return a + (b - a) * q;
 }
 
+// 小さい 地図: まだ よんで いない 所の マスは 紙の 色（行って いない 所の 暗い 色とは はっきり ちがう。しるしは この 上に かくので その まま）
+const mapMemo = new Map();
+export function paleMap17(s, x, y, hex) {
+  if (!s || paleAt(s, x + 0.5, y + 0.5) <= 0.5) return hex; let c = mapMemo.get(hex); if (c) return c;
+  const n = parseInt(hex.length === 4 ? [...hex.slice(1)].map((v) => v + v).join('') : hex.slice(1), 16); if (!Number.isFinite(n)) return hex;
+  const v = paleRGB(n >> 16, (n >> 8) & 255, n & 255).map((q) => Math.round(q * 0.9)); mapMemo.set(hex, c = `#${v.map((q) => q.toString(16).padStart(2, '0')).join('')}`); return c;
+}
+
 // ───── 2.5D ─────
 const FRAG = `{ vec2 u17 = vW17 + 0.55 * vec2(sin(vW17.y * 1.7) + 0.5 * sin(vW17.y * 4.1 + 1.0), sin(vW17.x * 1.5 + 2.0) + 0.5 * sin(vW17.x * 3.7)); vec2 m17 = texture2D(uMask17, vec2(u17.x / uSize17.x, 1.0 - u17.y / uSize17.y)).rg; vec2 d17 = vW17 - uRing17.xy; float an17 = atan(d17.y, d17.x), wo17 = sin(an17 * 5.0 + 1.3) * 0.35 + sin(an17 * 11.0) * 0.18 + sin(vW17.x * 2.3 + vW17.y * 1.7) * 0.22;
   float q17 = uRing17.w * smoothstep(-0.8, 0.8, uRing17.z - length(d17) + wo17 * min(1.0, uRing17.z * 0.3)), p17 = mix(m17.x, m17.y, q17);

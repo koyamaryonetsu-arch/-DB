@@ -83,6 +83,7 @@ import { rareNameHtml, rowIcon } from './rarity.js';
 import { dishBox } from './family-dish.js'; // 第147回: わが家の一品
 import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
+import { paleMap17 } from '../render/c17c-pale.js'; // 第159回 第3章: まだ よんで いない 所は うすい 色
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
 import { readErrLog, errLogText, clearErrLog } from '../errlog.js';
@@ -2683,6 +2684,8 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
       ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
+      if (m.back17 && t === T.VOID) ctx.fillStyle = '#d2d6d4'; // 友だちの 背中の 下は 白い 大地
+      if (f.pale17s) ctx.fillStyle = paleMap17(f.pale17s, mx, my, ctx.fillStyle);
       ctx.fillRect(x, y, 1, 1);
     }
   }

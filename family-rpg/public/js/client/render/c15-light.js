@@ -22,14 +22,14 @@ export function lightColor(frac) {
 // この 地図・この 時間に つかう 色（第5部の 野外だけ。ほかの 地図は これまでの 夜）
 export function c15Light(f) {
   if (f.map?.under16) return f.qs?.lt === undefined || f.game.battle ? null : lightColor(f.qs.lt); // 第158回: 地面の 下（光る 森の 暗い 沢の 間だけ 暗い）
-  if (f.map?.kind !== 'field' || !sceneOf(f)?.any) return null;
+  if (f.map?.kind !== 'field' || (!f.map.back17 && !sceneOf(f)?.any)) return null;
   if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? (f.map.past17 ? MOON17 : NIGHT) : null;
   if (f.map.ride15) return dawn15(f); // 第154回: 相棒の 背中で 走る 朝
   if (f.map.night15) return NIGHT; // 第153回: いつも 夜の 地図（船の 入江）
   if (f.map.morning && condOk(f.map.morning, (k) => f.hasFlag(k))) return lightColor(0.035); // 第151回: 群れの 場面の 朝
   if (f.qs?.lt !== undefined) return lightColor(f.qs.lt); // 第151回: 背中の 上の 1日
   const now = lightColor(f.game.sky?.frac?.() ?? 0.3);
-  if (now && white17(f.map, (k) => f.hasFlag(k))) return mix(DAY, WHITE17, Math.min(1, (1 - (now[0] + now[1] + now[2]) / 765) * 2)); // 第159回: 白い 空の 下（お日様が ない ＝ 夕焼けも ない。夜は 目に やさしく 少しだけ 暗く）
+  if (now && (f.map.back17 || white17(f.map, (k) => f.hasFlag(k)))) return mix(DAY, WHITE17, Math.min(1, (1 - (now[0] + now[1] + now[2]) / 765) * 2)); // 第159回: 白い 空の 下（お日様が ない ＝ 夕焼けも ない。夜は 目に やさしく 少しだけ 暗く）
   return now;
 }
 const K = 3;
