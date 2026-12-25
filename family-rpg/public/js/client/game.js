@@ -46,6 +46,7 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第117回 T班: 第75回・第89回の 宝の地図が いっぱいの ときに どれを 捨てるか 聞く まど（'tmAsk'）は なくした（持てる 地図は 99まい）
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
+import { onTrapHurt } from './trap-view.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
 
 // 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）
@@ -535,6 +536,7 @@ export class Game {
         break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
+        if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
         break;
       case 'fly':
         this.sky.onFly(m);
@@ -629,7 +631,7 @@ export class Game {
         for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
         if (this.state !== 'field') break;
         this.audio.sfx('join');
-        const ok = await confirmBox(this.input, `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, '入る！', '今はいい', (x) => this.audio.sfx(x));
+        const ok = await confirmBox(this.input, m.fd ? `カラーン、コローン…！\n${m.from}が、わいわいの門で呼んでいるよ。\n行く？` : `${m.from}からパーティーのおさそいが来た！\n一緒に冒険する？\n（${m.from}のストーリーを手伝うよ。自分のストーリーは進まないけど、レベルやお金はもらえる）`, m.fd ? '行く！' : '入る！', '今はいい', (x) => this.audio.sfx(x));
         this.net.send({ t: 'party', action: ok ? 'accept' : 'decline' });
         break;
       }
@@ -864,6 +866,9 @@ export class Game {
 
   // ようがんの 地面で ダメージ: 画面が 赤く 光る（はじめての ときだけ せつめい）
   onHurt(m) {
+    // 時間の わな（kind 'trap'・わなの 毒 'trapPoison'。shared/world/traps.js）。文は わなごと
+    if (m.kind === 'trapPoison') return void onTrapHurt(this, m);
+    if (m.kind === 'trap') onTrapHurt(this, m);
     // 第5章 Step 6: 大地の こどう（kind 'tremor' … ふるえ始めた・'rock' … 落石に 当たった。shared/world/tremor.js）。ことばは サーバーの toast
     if (m.kind === 'tremor') {
       this.audio.sfx('rumble');
@@ -885,7 +890,7 @@ export class Game {
     clearTimeout(this.hurtT);
     this.hurtT = setTimeout(() => c.classList.remove('hurt'), 180);
     const now = performance.now();
-    if (!(this.hurtToastAt > now - 20000) && !this.field?.qs?.h) { // 第142回 Q: 竜の卵を 運ぶ 間は、上の 帯（卵の 温かさ）を かくさない
+    if (m.kind !== 'trap' && !(this.hurtToastAt > now - 20000) && !this.field?.qs?.h) { // 第142回 Q: 竜の卵を 運ぶ 間は、上の 帯（卵の 温かさ）を かくさない
       this.hurtToastAt = now;
       toast('あつい！溶岩の熱で、ダメージを受けた！\n（熱を防ぐ方法が、どこかにあるかもしれない…）', 4200);
     }

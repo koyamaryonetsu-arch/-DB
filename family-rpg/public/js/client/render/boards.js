@@ -297,6 +297,7 @@ ICONS.general = ICONS.item;
 
 // 地図だけの しるし（宿屋は ベッド）
 const MAP_ICONS = {
+  famdun: { rows: ['..RRRRR..', '.RYYYYYR.', 'RYGGGGGYR', 'RYGBBBGYR', 'RYGBwBGYR', 'RYGBwBGYR', 'RYGBwBGYR', 'RYGBwBGYR', '.........'], pal: { R: '#ff5a50', Y: '#ffd23c', G: '#62d060', B: '#3f94e4', w: '#ffffff' } }, // わいわいの門（家族ダンジョン）
   inn: {
     rows: [
       '.........',
@@ -315,6 +316,7 @@ const MAP_ICONS = {
 
 // かんばんの いろ（いた・ふち・うえの ひかり）
 const BOARD = {
+  famdun: ['#4a2a80', '#ffe070', '#8a6ae0'],
   default: ['#c8904a', '#5a3a22', '#e8b878'],
   salon: ['#c85a8e', '#5a1e3e', '#e886b6'],
   general: ['#4a9a5a', '#1f4a2a', '#78c888'],

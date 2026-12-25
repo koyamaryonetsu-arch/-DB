@@ -15,13 +15,23 @@ export const SKY_BIRD = { name: 'フウラ', title: '風の大鳥' };
 // 星の竜（第3章の さいご。c3_dragon）
 export const SKY_DRAGON = { name: 'アステル', title: '星の竜' };
 export const DRAGON_FLAG = 'c3_dragon';
-// のりもの（竜が 目覚めたら 竜）
-export function mountOf(flags) {
-  return flags?.[DRAGON_FLAG] ? { ...SKY_DRAGON, btn: '竜' } : { ...SKY_BIRD, btn: '大鳥' };
+// のりもの（竜が 目覚めたら 竜。pick 'bird' … 竜が 目覚めた あとも 大鳥を えらんで いる）
+export function mountOf(flags, pick = null) {
+  return flags?.[DRAGON_FLAG] && pick !== 'bird' ? { ...SKY_DRAGON, btn: '竜' } : { ...SKY_BIRD, btn: '大鳥' };
 }
+// 竜が 目覚めた 人は 大鳥と 竜から えらべる。えらんだ 方は その人の セーブの c.skyMount（'bird' / 'dragon'。なければ 竜）
+export const canSwapMount = (c) => !!c?.flags?.[DRAGON_FLAG];
+export const otherMount = (c) => (c?.skyMount === 'bird' ? 'dragon' : 'bird');
+// その人が 呼ぶ のりものの え の 名前: 'bird' / 'dragon' / 'star_dragon'（星の羽を えた 竜。c5_wings）
+export function mountKind(c) {
+  if (!canSwapMount(c) || c.skyMount === 'bird') return 'bird';
+  return c.flags.c5_wings ? 'star_dragon' : 'dragon';
+}
+// え の 名前 → よび名
+export const mountOfKind = (kind) => mountOf({ [DRAGON_FLAG]: true }, kind);
 // 空を とぶ はやさ（歩く はやさの この ばい。竜は 大鳥より すこし はやい）
 export const FLY_MULT = 1.9;
-export const DRAGON_FLY_MULT = 2.35;
+export const DRAGON_FLY_MULT = 2.35; // 竜が 目覚めた あとは 大鳥も おなじ はやさ
 export function flySpeed(flags) {
   return flags?.[DRAGON_FLAG] ? DRAGON_FLY_MULT : FLY_MULT;
 }
@@ -34,7 +44,7 @@ export const RIDE_ASK_MS = 60000;
 export const SKY_ITEMS = {
   wind_flute: {
     name: '風の笛', type: 'key', flute: true,
-    desc: '風の守り星の力がこもった笛。ふくと風の大鳥フウラ（星の竜が目覚めたあとは竜）が来て、空を飛べる。町の外で使う。',
+    desc: '風の守り星の力がこもった笛。吹くと風の大鳥フウラが来て、空を飛べる。星の竜が目覚めたあとは、最後に乗ったほうが来る。町の外で使う。',
   },
   // 第5章 Step 4: しずみゆく島の 古い 神殿の いちばん 下で 手に 入れる（data/story-kumoi.js）
   earth_shard: {

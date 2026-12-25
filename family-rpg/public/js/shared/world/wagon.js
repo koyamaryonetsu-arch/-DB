@@ -18,6 +18,8 @@ import { boardHirameki } from './family-board.js';
 import { addFeats } from './phantom.js';
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
 import { favLearned } from '../favorites.js';
+// 石の 上で 待って いる 馬車の 仲間は、馬車に いない
+import { holdOf } from './hold.js';
 
 const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
 const isFam = (k) => String(k || '').startsWith('fam:');
@@ -46,8 +48,10 @@ export function wagonEntries(world, c, p) {
   if (!hasWagon(c)) return [];
   cleanWagon(c);
   const humans = humanCharIds(world, p);
+  const held = leaderChar(world, p) === c ? holdOf(world, p)?.who : null;
   const out = [];
   for (const k of c.wagonKeys) {
+    if (k === held) continue;
     if (isFam(k)) {
       if (humans.has(k.slice(4))) continue;
       const ch = famCopy(world, p, c, k);

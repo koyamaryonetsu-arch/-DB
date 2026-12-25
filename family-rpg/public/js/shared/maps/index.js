@@ -531,14 +531,27 @@ export function slidesAt(map, x, y, hasFlag) {
 // 船で すすめる タイル（水・第4章の 砂の海。sail の ある タイル）
 const sailTile = (t) => t === T.WATER || t === T.DEEP || !!TILE_INFO[t]?.sail;
 
+// 時間で 出たり 引っこんだり する わなの マスか（'@fireA'・'@fireB' の gates。なければ null）
+export function trapGate(map, x, y) {
+  if (map.gateAt === undefined) map.gateAt = new Map(map.gates.map((g) => [g.y * map.w + g.x, g]));
+  const l = map.gateAt.get(y * map.w + x)?.levels?.[0];
+  return l && (l[0] === '@fireA' || l[0] === '@fireB') ? l[0] : null;
+}
+// 今 出て いる わなの タイル（出て いなければ null）。当たると 実害（world/traps.js）
+export function trapOut(map, x, y, hasFlag) {
+  const f = trapGate(map, x, y);
+  return f && hasFlag(f) ? effectiveTile(map, x, y, hasFlag) : null;
+}
+
 export function isBlocked(map, x, y, hasFlag) {
   const t = effectiveTile(map, x, y, hasFlag);
   // 海の マップでは 船で 水の 上を すすめる（第4章の 砂の海は すなかぜ号で 砂の 上を）
   if (map.sailable && sailTile(t)) return false;
   if (map.fdSolid?.has(`${x},${y}`)) return true; // 家族ダンジョンの かざり
   if (map.ride15 && t === T.C15A_RIVER) return false; // 第154回: 相棒の 背中なら、小川も とびこえる
-  if (TILE_INFO[t]?.solid ?? true) return true;
-  return false;
+  if (!(TILE_INFO[t]?.solid ?? true)) return false;
+  // 時間の わなは、出て いても 通れる（当たると 実害）。両方の しるしを「ある」と 答える 問い（いつでも 立てる 所さがし・歩く 人）には ふさがり
+  return !(trapOut(map, x, y, hasFlag) && !(hasFlag('@fireA') && hasFlag('@fireB')));
 }
 
 // 船に のっている（海の マップで 水の 上に いる。砂の海の 上も）

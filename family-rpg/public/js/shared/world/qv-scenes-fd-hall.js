@@ -35,7 +35,7 @@ const D = {
     h.open[b.i] = true; h.got.add(s.charId);
     const r = fdPrize(k.world, s, run(g)?.star || 1);
     k.sfx('chest');
-    k.world.send(s, { t: 'toast', text: `${r.text}${r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
+    k.world.send(s, { t: 'toast', text: `${r.text}${r.look ? `\n見た目の装備「${r.look}」ももらった！` : ''}${r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 6000 });
     return true;
   },
   objs(g) { const q = at(HALL_ROOM.row); return [...boxes(g.st).map((b) => ({ id: `b${b.i}`, s: g.st.open[b.i] ? 'fd_box_open' : 'fd_box', x: b.x, y: b.y })), { id: 'boss', s: `mon:${fdOf(run(g)?.game)?.art || FD_BOSS}`, x: q.x + 5.2, y: q.y + 2, d: 'left', k: 1.25 }]; },

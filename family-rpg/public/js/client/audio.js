@@ -861,6 +861,16 @@ export class GameAudio {
       case 'join': [523, 659, 784, 1047].forEach((f, i) => T(f, 0.12, { vol: 0.09, delay: i * 0.09, type: 'pulse' })); break;
       case 'leave': [784, 659, 523].forEach((f, i) => T(f, 0.12, { vol: 0.08, delay: i * 0.1, type: 'pulse' })); break;
       case 'sparkle': [1568, 2093, 2637, 3136].forEach((f, i) => T(f, 0.2, { vol: 0.05, delay: i * 0.07, type: 'sine' })); break;
+      // 時間の わなが 出る 0.6秒 前の 合図（近くの 時だけ・小さな 音。client/trap-view.js）
+      case 'trap_fire': case 'trap_geyser': this.noise(0.45, { vol: 0.11, from: 300, to: 1500 }); break;
+      case 'trap_thud': [0, 0.13, 0.26].forEach((d) => T(95, 0.09, { vol: 0.09, delay: d, type: 'triangle' })); break;
+      case 'trap_blade': this.noise(0.4, { vol: 0.12, type: 'bandpass', from: 500, to: 1600, q: 5 }); break;
+      case 'trap_spout': [0, 0.12, 0.24, 0.36].forEach((d, i) => T(320 + i * 70, 0.07, { vol: 0.06, delay: d, type: 'sine', slide: 520 + i * 70 })); break;
+      case 'trap_wave': this.noise(0.55, { vol: 0.12, from: 500, to: 1800 }); break;
+      case 'trap_icicle': [0, 0.14, 0.24].forEach((d, i) => T(1900 + i * 260, 0.05, { vol: 0.05, delay: d, type: 'triangle' })); break;
+      case 'trap_sand': this.noise(0.5, { vol: 0.08, type: 'highpass', from: 2600, to: 3600 }); break;
+      case 'trap_steam': this.noise(0.45, { vol: 0.09, type: 'highpass', from: 3600, to: 2200 }); break;
+      case 'trap_poison': T(240, 0.1, { vol: 0.08, type: 'triangle', slide: 170 }); break;
       case 'rumble': this.noise(1.2, { vol: 0.5, from: 300, to: 40 }); break;
       case 'dig': [0, 0.32, 0.64].forEach((d) => { this.noise(0.14, { vol: 0.35, delay: d, from: 1400, to: 180 }); T(140, 0.1, { vol: 0.12, delay: d, slide: 70, type: 'triangle' }); }); break;
       case 'thunder': this.noise(0.1, { vol: 0.6, type: 'highpass', from: 2000, to: 2000 }); this.noise(1.4, { vol: 0.5, delay: 0.08, from: 800, to: 30 }); break;

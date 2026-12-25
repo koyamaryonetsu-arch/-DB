@@ -1,5 +1,6 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
 import { clearWake } from './wake.js';
+import { clearTrapPoison } from '../trap-poison.js';
 import { markNewsRead } from '../data/news.js';
 // 第50回 N4: 困っている人を 知らせた・見た 印
 import { markAsks } from '../data/subquest-hints.js';
@@ -45,6 +46,7 @@ import { forgeInfo, forgeAction } from './forge.js';
 import { alchemyAction } from './alchemy.js';
 import { FIELD27_EFFECTS, castField27, useAuraItem } from './field27.js';
 import { wagonChurch, wagonRefChar, wagonTavernAction, wagonMenuAction, wagonHere, wagonHealEntries, ownWagonEntries } from './wagon.js';
+import { holdOf } from './hold.js';
 import { casinoOpen, casinoAction } from './casino.js';
 import { useEscapeItem, noEscapeText } from './escape.js';
 import { usePowder } from './powder.js';
@@ -615,6 +617,8 @@ export function menuAction(world, s, msg) {
       const caster = ownChar(s, msg.who);
       if (!caster) return reply(false, '');
       if (caster.hp <= 0) return reply(false, `${caster.name}は死んでいる…`);
+      const held = holdOf(world, partyOf(world, s)); // 石の 上で 待って いる 仲間は ここに いない
+      if (held && s.char.hold?.who === held.who && msg.who === held.who) return reply(false, `${caster.name}は、${held.def.place}で待っている。`);
       // 馬車の 仲間が 唱えるのも、相手が 馬車の 仲間なのも、馬車が いっしょの ときだけ
       const inWagon = (c.wagonKeys || []).includes(msg.who) || String(msg.ref || '').startsWith('wagon:');
       if (inWagon && !wagonHere(s.map)) return reply(false, '馬車は入り口で待っている…');
@@ -937,8 +941,9 @@ function applyFieldEffect(world, user, target, eff, powMult = 1, hm = 1) {
       return { ok: true, text: `${target.name}のMPが${d}回復した！` };
     }
     case 'cure': {
-      if (!target.status?.poison || !eff.statuses.includes('poison')) return { ok: false, text: 'しかし何も起こらなかった' };
-      target.status = {};
+      const tp = eff.statuses.includes('poison') && clearTrapPoison(target); // わなの 毒（shared/trap-poison.js）
+      if (!tp && (!target.status?.poison || !eff.statuses.includes('poison'))) return { ok: false, text: 'しかし何も起こらなかった' };
+      if (target.status?.poison) target.status = {};
       return { ok: true, text: `${target.name}の毒が消えた！` };
     }
     case 'revive': {

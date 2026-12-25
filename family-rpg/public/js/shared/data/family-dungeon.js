@@ -1,5 +1,5 @@
 // 家族ダンジョン（家族 2〜5人で 遊ぶ、5〜10分の 小さな ダンジョン）の データ。ほかの ファイルは 読まない
-//   入口（ルミナの町の 広場）→ 部屋 2つ（毎回 ちがう）→ 主「チョロマル」（追いかけて 囲む → 戦う → にげる → もう一度）→ 宝箱
+//   入口（ルミナの町の 南門の 外の「わいわいの門」→ 広間の 扉）→ 部屋 2つ（毎回 ちがう）→ 主「チョロマル」（追いかけて 囲む → 戦う → にげる → もう一度）→ 宝箱
 //   遊びの 中みは world/qv-scenes-fd.js・にげる 動きは fd-chase.js・戦いの しかけは battle-fd.js・地図は maps/family-dungeon.js
 export const FAMILY_DUNGEON_OPEN = false; // 開けると、町に 入口と 案内人が 出る
 
@@ -7,7 +7,10 @@ export const FAMILY_DUNGEON_OPEN = false; // 開けると、町に 入口と 案
 export const isFdMap = (id) => String(id || '').startsWith('famdun');
 export const FD_MAPS = ['famdun', 'famdun2']; // おいかけっこの森（同じ 地図 2つ。2組が 同時に 遊べる … run.slot）
 export const FD_HALLS = ['famdun_hall', 'famdun_hall2']; // 終わりの 部屋（どの ダンジョンでも 同じ 物）
-export const FD_NAME = '家族ダンジョン';
+export const FD_LOBBY = 'famdun_gate'; // わいわいの門の 広間（ダンジョンごとの 扉。1人でも 入れる）
+export const isFdRunMap = (id) => isFdMap(id) && id !== FD_LOBBY; // 冒険の 中（広間は ちがう）
+export const FD_NAME = '家族ダンジョン', FD_GATE_NAME = 'わいわいの門';
+export const FD_DOORS = 3; // 広間の 扉の 数（FD_LIST の 上から。まだ ない 分は「？」）
 export const FD_BOSS = 'fd_nushi', FD_BOSS_NAME = 'チョロマル', FD_MAME = 'fd_mame', FD_MAME2 = 'fd_mame2';
 export const FD_MAX = 5;
 
@@ -39,6 +42,7 @@ export function openStar(chars, d) {
   const n = d.need && fdOf(d.need[0]);
   return !d.need || (n && chars.some((c) => clearedOf(c, n) >= d.need[1])) ? 1 : 0;
 }
+export const fdStars = (c) => FD_LIST.reduce((n, d) => n + clearedOf(c, d), 0); // ぜんぶの ★の 数（広間の 豆が ふえる）
 export const needText = (d, star) => (star > 1 ? `${starMark(star - 1)}をクリアすると開く` : `「${fdOf(d.need?.[0])?.name}」の${starMark(d.need?.[1] || 1)}をクリアすると開く`);
 
 // ごほうび（★ごと。どの ダンジョンも 同じ）。big … 1日 1回の 大きい ごほうび
@@ -95,7 +99,7 @@ export const ABILITIES_FD = {
 const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = { 1: [1.7, 1.05], 2: [1, 1.15], 3: [0.5, 0.95] };
 const peopleOf = (id) => ({ hp: PEOPLE.hp.map((v) => v * FIT[id][0]), atk: PEOPLE.atk.map((v) => v * FIT[id][1]) });
 export const FIXED_FD = Object.fromEntries(FD_LIST[0].lv.flatMap((lv, i) => [0, 1].map((last) => [fdEnc(i + 1, last), {
-  group: i === 2 ? [[FD_BOSS, 1, 1], [FD_BOSS2, 1, 1]] : [[FD_BOSS, 1, 1]], bg: 'forest', bgm: last ? 'boss' : 'battle_strong', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true, people: peopleOf(i + 1),
+  group: i === 2 ? [[FD_BOSS, 1, 1], [FD_BOSS2, 1, 1]] : [[FD_BOSS, 1, 1]], bg: 'forest', bgm: last ? 'boss' : 'battle_strong', canFlee: true, sureFlee: true, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true, people: peopleOf(i + 1),
 }])));
 
 export function hideFd(table, add, open = FAMILY_DUNGEON_OPEN) {

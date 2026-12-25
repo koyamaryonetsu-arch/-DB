@@ -112,8 +112,8 @@ export function monBox(art) {
   return { W, H, foot: u, w: W * 4, h: H * 4, res: (W * 4) / (w + 2 + px * 2) };
 }
 
-// 1まい。{ art, f, tint } → { w, h, res, rgba }
-export function paintMon({ art, f = 0, tint = null, W, H, res }) {
+// 1まい。{ art, f, tint } → { w, h, res, rgba }。up … もとの 絵より 大きい W×H にも する（装備の 画面だけ）
+export function paintMon({ art, f = 0, tint = null, W, H, res, up = false }) {
   const A = MON_FINE[art], S = monState(f, A.kind), B = monBox(art);
   const cv = new MonCanvas(B.W, B.H, B.foot);
   A.paint(cv, S);
@@ -125,7 +125,7 @@ export function paintMon({ art, f = 0, tint = null, W, H, res }) {
     img = g.onto(img, k === 'over');
   }
   if (tint) tintPixels(img.rgba, tint);
-  if (W && H && W < B.w) return { ...shrink(img.rgba, B.w, B.h, W, H), res };
+  if (W && H && (W < B.w || (up && W > B.w))) return { ...fitTo(img.rgba, B.w, B.h, W, H), res };
   return { w: B.w, h: B.h, res: res || B.res, rgba: img.rgba };
 }
 // 面積の 平均で ちぢめる（すけた 所は 色を まぜない）。よこ → たての 2回
@@ -146,4 +146,45 @@ export function shrink(s, w, h, W, H) {
   const x = pass(p, w, h, W, 4, w * 4, 4, W * 4), y = pass(x, h, W, H, W * 4, 4, W * 4, 4), rgba = new Uint8ClampedArray(W * H * 4);
   for (let i = 0; i < rgba.length; i += 4) { const a = y[i + 3]; if (a < 1) continue; const k = 255 / a; rgba[i] = y[i] * k; rgba[i + 1] = y[i + 1] * k; rgba[i + 2] = y[i + 2] * k; rgba[i + 3] = a; }
   return { w: W, h: H, rgba };
+}
+
+// ドットの 角を ならして 3ばいに（Scale3x。色が にている 画素は おなじ と みる）: ななめの 線・りんかくの 階段が 消えて、新しい 色は 出ない（にじまない）
+const near = (a, b) => {
+  if (a === b) return true;
+  const p = a >>> 24, q = b >>> 24;
+  if (p < 40 || q < 40) return p < 40 && q < 40;
+  const r = (a & 255) - (b & 255), g = ((a >> 8) & 255) - ((b >> 8) & 255), u = ((a >> 16) & 255) - ((b >> 16) & 255);
+  return r * r * 2 + g * g * 4 + u * u < 1200;
+};
+export function triple(rgba, w, h) {
+  const s = new Uint32Array(rgba.buffer, rgba.byteOffset, w * h), W = w * 3, o = new Uint32Array(W * h * 3);
+  for (let y = 0; y < h; y++) {
+    const up = y ? -w : 0, dn = y < h - 1 ? w : 0;
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x, l = x ? -1 : 0, r = x < w - 1 ? 1 : 0, j = (y * W + x) * 3, E = s[i], B = s[i + up], D = s[i + l], F = s[i + r], H = s[i + dn];
+      const J = j + W, K = J + W;
+      let a = E, b = E, c = E, d = E, f = E, g = E, k = E, m = E;
+      if ((B !== E || H !== E) && (D !== E || F !== E) && !near(B, H) && !near(D, F)) {
+        const A = s[i + up + l], C = s[i + up + r], G = s[i + dn + l], I = s[i + dn + r];
+        const db = near(D, B), bf = near(B, F), dh = near(D, H), hf = near(H, F);
+        const na = !near(E, A), nc = !near(E, C), ng = !near(E, G), ni = !near(E, I);
+        if (db) a = D;
+        if ((db && nc) || (bf && na)) b = B;
+        if (bf) c = F;
+        if ((db && ng) || (dh && na)) d = D;
+        if ((bf && ni) || (hf && nc)) f = F;
+        if (dh) g = D;
+        if ((dh && ni) || (hf && ng)) k = H;
+        if (hf) m = F;
+      }
+      o[j] = a; o[j + 1] = b; o[j + 2] = c; o[J] = d; o[J + 1] = E; o[J + 2] = f; o[K] = g; o[K + 1] = k; o[K + 2] = m;
+    }
+  }
+  return { w: W, h: h * 3, rgba: new Uint8ClampedArray(o.buffer) };
+}
+// W×H に（大きく する 時は 角を ならしながら 3ばいずつ → 面積の 平均で ちょうどに）
+export function fitTo(rgba, w, h, W, H) {
+  let q = { w, h, rgba };
+  while (W > q.w || H > q.h) q = triple(q.rgba, q.w, q.h);
+  return q.w === W && q.h === H ? q : shrink(q.rgba, q.w, q.h, W, H);
 }

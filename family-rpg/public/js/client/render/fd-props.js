@@ -117,10 +117,36 @@ const L = {
 function mark(g, f, on) { const k = Math.sin(f / 4 * TAU); g.ell(0, 0, 14.4, 14.4, on ? '#fff6b0' : '#ffd23c', { lw: 0 }); g.ell(0, 0, 11.6 + (on ? 0 : k * 0.5), 11.6 + (on ? 0 : k * 0.5), on ? '#ff9a3c' : '#2f86dc', { lw: 0 }); g.ell(0, 0, 9.4, 9.4, on ? '#ffd23c' : '#8ad4ff', { lw: 0 }); for (const s of [-1, 1]) { g.ell(s * 3.2, 1.8, 2, 3.4, on ? '#b05a18' : '#1f5aa8', { lw: 0, r: s * 0.12 }); g.ell(s * 3.4, -3.4, 1.5, 1.5, on ? '#b05a18' : '#1f5aa8', { lw: 0 }); } }
 const MARKS = ['●', '▲', '■'];
 function qfloor(i, on) { return (g) => { const m = Q_COL[i]; g.box(-32, -34, 64, 68, on ? ['#ffffff', m[0], m[0]] : m, { rad: 8, lw: 1.6 }); g.box(-28, -30, 56, 60, null, { rad: 6, lw: 1.4, line: 'rgba(255,255,255,0.85)' }); const w = on ? m[1] : 'rgba(255,255,255,0.9)'; if (MARKS[i] === '●') g.ell(0, 0, 13, 13, w, { lw: 0 }); else if (MARKS[i] === '▲') g.poly([[0, -15], [15, 12], [-15, 12]], w, { lw: 0 }); else g.box(-12, -12, 24, 24, w, { lw: 0, rad: 2 }); }; }
+// ───── わいわいの門（町の 入口）・広間 ─────
+//   町の外の 入口: となりの「秘密のダンジョン」の とびらと つり合う 大きさ（はば 2マス・高さ 2マス半）
+P.gate = [40, 42, 4, (g, f) => {
+  const c = g.c, open = (r, y) => { c.beginPath(); c.moveTo(-r, y); c.lineTo(-r, -13); c.arc(0, -13, r, Math.PI, 0); c.lineTo(r, y); };
+  for (const s of [-1, 1]) { const x = s * 13.4, q = Math.sin((f + (s > 0 ? 1 : 0)) / 4 * TAU) * 0.8; g.rod([[x, -14], [x, -35]], WOOD, 1); g.poly([[x + 0.4, -35.4], [x + 6.6, -33 + q], [x + 0.4, -30.4]], s < 0 ? BLUE : RED, { lw: 0.5 }); }
+  open(8, 0); c.closePath(); g.go(['#5a4ad0', '#8a6af0', '#ffb8e4'], [0, -21, 0, 0], { lw: 0.5 }); // くぐる 所（光の うず）
+  for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + f * TAU / 16; g.star(Math.cos(a) * 4.2, -11 + Math.sin(a) * 5.4, 1.5, ['#fffbe0', '#fff0a8', '#ffe070'], { lw: 0 }); } g.ell(0, -10.4, 2.4, 4.4, 'rgba(255,255,255,0.4)', { lw: 0 });
+  [RED, YEL, GRN, BLUE].forEach((m, i) => { const r = 15.4 - i * 1.9, r2 = r - 1.9; open(r, 0); c.lineTo(r2, 0); c.lineTo(r2, -13); c.arc(0, -13, r2, 0, Math.PI, true); c.lineTo(-r2, 0); c.closePath(); g.go(m, [-r, -28, r, 0], { lw: i ? 0.25 : 0.8 }); }); // にじの アーチ
+  for (let i = 1; i < 8; i++) { const a = Math.PI + i * Math.PI / 8; g.ell(Math.cos(a) * 12.4, -13 + Math.sin(a) * 12.4, 0.95, 0.95, (i + f) % 2 ? '#fffbe0' : '#ffd23c', { lw: 0.3 }); } // 豆電球
+  for (const s of [-1, 1]) g.box(s * 11.6 - 5, -3.6, 10, 4, YEL, { rad: 1, lw: 0.7 });
+  g.star(0, -29.6, 5.6, YEL, { lw: 0.8 }); g.ell(-1.4, -30, 0.5, 0.85, LINE, { lw: 0 }); g.ell(1.4, -30, 0.5, 0.85, LINE, { lw: 0 }); g.line([[-1.2, -28.4], [0, -27.8], [1.2, -28.4]], LINE, 0.5);
+}];
+const DOOR = [PINK, BLUE, GRN, YEL, PUR];
+// 広間の 扉: d_色_o_クリアした★_名前 ／ d_色_q（まだ）
+//   とびらは 人の 1.5倍ほど。名前の 札は 読める 大きさの まま、上に
+const fdDoor = (n) => { const [, c, st, k = '0', name = ''] = n.split('_'), m = st === 'q' ? ['#b8b4c8', '#8a869c', '#5e5a72'] : DOOR[+c]; return (g) => {
+  const a = (r, mat, lw) => { g.c.beginPath(); g.c.moveTo(-r, 0); g.c.lineTo(-r, -20); g.c.arc(0, -20, r, Math.PI, 0); g.c.lineTo(r, 0); g.c.closePath(); g.go(mat, [-r, -34, r, 0], { lw }); };
+  a(14.4, STONE, 0.9); a(11, m, 0.8); g.line([[0, -31], [0, 0]], LINE, 0.6);
+  if (st === 'q') { g.text('？', 0, -18, 14, '#ffffff', 99, { line: '#3a3450' }); g.rod([[-10.6, -7], [10.6, -7]], STONE, 1.3); g.box(-3.2, -8.6, 6.4, 6, YEL, { rad: 1, lw: 0.7 }); g.ell(0, -5.6, 0.9, 0.9, LINE, { lw: 0 }); return; }
+  for (const s of [-1, 1]) { g.box(s * 5.4 - 3.4, -9.4, 6.8, 7.4, null, { rad: 1, lw: 0.5, line: 'rgba(255,255,255,0.75)' }); g.ell(s * 1.9, -11, 1, 1, YEL, { lw: 0.4 }); }
+  g.ell(0, -20.6, 8.8, 8.4, ['#c8f0ff', '#9adcff', '#a6e07a'], { lw: 0.8 }); // 絵の 窓（主が かさなる）
+  g.box(-29, -47, 58, 10.6, WOOD, { rad: 2.6, lw: 0.9 }); g.text(name, 0, -41.4, 7.6, '#ffffff', 54, { line: '#4a2814' });
+  for (let i = 0; i < 3; i++) g.star((i - 1) * 9.4, -52, 4.2, i < +k ? YEL : ['#e4e0ea', '#b4b0c0', '#8a8698'], { lw: 0.7 });
+}; };
+P.bell = [30, 44, 1, (g) => { g.rod([[-11, 0], [-11, -32]], WOOD, 2.4); g.rod([[11, 0], [11, -32]], WOOD, 2.4); g.rod([[-14, -34], [14, -34]], WOOD, 3); g.c.beginPath(); g.c.moveTo(-8, -12); g.c.quadraticCurveTo(-5, -16, -5, -22); g.c.arc(0, -24, 5, Math.PI, 0); g.c.quadraticCurveTo(5, -16, 8, -12); g.c.closePath(); g.go(YEL, [-8, -30, 8, -12], { lw: 1.1 }); g.ell(0, -11, 2.2, 2.2, YEL); g.ell(-2, -22, 1, 3, 'rgba(255,255,255,0.7)', { lw: 0 }); }];
 // 名前 → [はば, 高さ, コマ, かき方, 置き方]
 function spec(n) {
   if (n.startsWith('p_')) return P[n.slice(2)];
   if (n.startsWith('l_q')) return [68, 72, 1, qfloor(+n[3], n[4] === '1')];
+  if (n.startsWith('d_')) return [62, 62, 1, fdDoor(n)];
   if (n.startsWith('l_')) return L[n.slice(2)];
   // 答えの 札: s_番_t_文字 ／ s_番_n_数（星の 数）
   const s = /^s_(\d)_([tn])_(.+)$/.exec(n);
@@ -137,7 +163,7 @@ export function fdProp(kind, ms = 0) {
   let c = cache.get(key);
   if (c) return c;
   if (cache.size > 160) cache.clear();
-  const res = w > 150 ? 4 : 6;
+  const res = w > 150 ? 4 : w < 64 && h < 64 ? 8 : 6;
   c = document.createElement('canvas'); c.width = w * res; c.height = h * res; c.res = res; c.sw = w * 0.7;
   const x = c.getContext('2d'); x.scale(res, res); x.translate(w / 2, fdLays(kind) ? h / 2 : h - 2);
   draw(pen(x), f);

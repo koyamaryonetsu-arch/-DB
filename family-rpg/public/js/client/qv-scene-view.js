@@ -6,6 +6,7 @@
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
 import { noteFdPhoto } from './fd-view.js'; // 家族ダンジョンの 終わりの 絵
 import { npcSprite } from './field.js';
+import { FD_LIST, clearedOf, openStar, fdStars } from '../shared/data/family-dungeon.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
 import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
@@ -203,7 +204,19 @@ function dots(v) {
   return out;
 }
 // 家族ダンジョンの 地図の かざり（map.fdProps。いつも ある 物）
-const fdProps = (f) => f.map?.fdProps || [];
+//   広間（map.fdLive）: 扉の 絵（名前・★・「？」）と、★の 数だけ いる 豆たちは、見る 人の 記録で かわる
+function fdProps(f) {
+  const l = f.map?.fdProps || [];
+  if (!f.map?.fdLive) return l;
+  const me = f.game.me, n = fdStars(me), out = [];
+  for (const q of l) {
+    if (q.need) { if (n >= q.need) out.push({ ...q, z: Math.max(0, Math.sin(performance.now() / 260 + q.hop * 20)) * q.hop, d: Math.floor(performance.now() / 2600 + q.need) % 2 ? 'right' : 'down' }); continue; }
+    if (q.door === undefined) { out.push(q); continue; }
+    const i = q.door, d = FD_LIST[i], on = d?.ready && openStar([me], d);
+    out.push({ ...q, s: on ? `fd_d_${i}_o_${clearedOf(me, d)}_${d.name}` : `fd_d_${i}_q` });
+  }
+  return out;
+}
 // 2D: [{ y, draw }] を たす
 export function drawQs2D(f, objs, camX, camY) {
   const v = f.qs;
@@ -213,7 +226,7 @@ export function drawQs2D(f, objs, camX, camY) {
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
-    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2) });
+    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => { const k = o.k && o.k !== 1 && o.s.includes('fd_') ? o.k : 0, X = p.x * 16 - camX, Y = p.y * 16 - camY; if (k) { f.ctx.save(); f.ctx.translate(X, Y); f.ctx.scale(k, k); f.ctx.translate(-X, -Y); } f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1) / (k || 1), camX, camY, !flat(o) && !o.on && o.z < 0.2); if (k) f.ctx.restore(); } });
   }
 }
 // 2.5D: たてて かく 物
@@ -225,6 +238,38 @@ export function addQs3D(f, out) {
     if (!f.inSight(p.x, p.y, 7)) continue;
     if (lay(o)) { out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y, lay: true, lift: o.z || 0, shadow: false }); continue; }
     out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on || o.s === 'c15bx_puddle' ? { shadow: false } : {}) });
+  }
+}
+// 夜に 絵ごと 光る かざり（fdProps の lit。わいわいの門）
+//   2.5D: 夜の 色の 紙から、絵の 形と まわりの 丸を ぬく（絵は 昼の 明るさの まま 見える。前の 人も じゃま しない）／2D: 絵を うすく 足す
+export function drawLit3D(f, ctx, P, na) {
+  for (const o of f.map.fdProps || []) {
+    if (!o.lit || !f.inSight(o.x, o.y, 7)) continue;
+    const c = spr(f, o), r = c.res || 1, p = P(o.x, o.y, 0), u = p.k / 16 * (o.k || 1), w = c.width / r * u, h = c.height / r * u, y = p.y - h + 2 * u, cy = y + h * 0.55, R = Math.max(w, h) * 0.8;
+    const g = ctx.createRadialGradient(p.x, cy, R * 0.3, p.x, cy, R);
+    g.addColorStop(0, 'rgba(0, 0, 0, 0.4)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(p.x - R, cy - R, R * 2, R * 2);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(c, p.x - w / 2, y, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    const q = ctx.createRadialGradient(p.x, cy, R * 0.2, p.x, cy, R);
+    q.addColorStop(0, `rgba(255, 226, 140, ${na * 0.24})`); q.addColorStop(1, 'rgba(255, 200, 120, 0)');
+    ctx.fillStyle = q; ctx.fillRect(p.x - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+  }
+}
+export function drawLit2D(f, camX, camY, na) {
+  const ctx = f.ctx;
+  for (const o of f.map.fdProps || []) {
+    if (!o.lit || !f.inSight(o.x, o.y, 7)) continue;
+    const c = spr(f, o), r = c.res || 1, k = o.k || 1, X = o.x * 16 - camX, Y = o.y * 16 - camY, h = c.height / r * k, cy = Y - h * 0.45, R = Math.max(c.width / r * k, h) * 0.85, g = ctx.createRadialGradient(X, cy, R * 0.25, X, cy, R);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    g.addColorStop(0, `rgba(255, 205, 110, ${na * 0.2})`); g.addColorStop(1, 'rgba(255, 190, 90, 0)');
+    ctx.fillStyle = g; ctx.fillRect(X - R, cy - R, R * 2, R * 2);
+    ctx.globalAlpha = na * 0.7; ctx.translate(X, Y); ctx.scale(k, k); ctx.translate(-X, -Y);
+    f.drawAt(c, o.x, o.y, camX, camY, false);
+    ctx.restore();
   }
 }
 // ふきだし（画面の 上の 所に 文字）

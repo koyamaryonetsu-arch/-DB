@@ -459,7 +459,7 @@ export function wagonMenuView(menu, active) {
   box.append(el('h3', {}, pic ? el('img', { class: 'wv-pic', src: pic, alt: '' }) : '', `馬車（${wagon.length}/${WAGON_SLOTS}人）`));
   const row = (x) => ({
     face: faceOf(x),
-    html: `${esc(x.name)} <span class="muted small">${esc(kindName(x))} Lv${x.level}</span>${x.family ? '<span class="tag gold">家族</span>' : ''}`,
+    html: `${esc(x.name)} <span class="muted small">${esc(kindName(x))} Lv${x.level}</span>${g.party?.hold?.key === x.key ? '<span class="tag gold">石で待っている</span>' : ''}${x.family ? '<span class="tag gold">家族</span>' : ''}`,
     right: x.maxHp ? (x.hp > 0 ? `HP${x.hp}/${x.maxHp}` : '死んでいる') : '',
     rightCls: x.maxHp && !(x.hp > 0) ? 'down' : '',
     value: x.key,

@@ -71,14 +71,16 @@ function openFight(g, k) {
   const st = g.st, w = k.world, list = here(g).filter((s) => !s.busy && !s.battleId);
   if (!list.length) return;
   st.ph = 'fight'; st.t = 0; st.gap = 0;
+  let bt = null;
   const no = (st.fightNo = (st.fightNo || 0) + 1), last = st.last;
-  startFixedBattle(w, list[0], list, fdEnc(fdRun(g)?.star || 1, last), { setup: (b) => setupFd(b, { weak: weakMs(st), flee: !last }) })
-    .then((res) => { if (st.ph === 'fight' && st.fightNo === no) after(g, w, res); });
+  startFixedBattle(w, list[0], list, fdEnc(fdRun(g)?.star || 1, last), { setup: (b) => { bt = b; setupFd(b, { weak: weakMs(st), flee: !last, left: st.left }); } })
+    .then((res) => { if (st.ph === 'fight' && st.fightNo === no) after(g, w, res, bt); });
 }
 const fdRun = (g) => fdRunOf(g.k.world, g.os);
-function after(g, world, res) {
+function after(g, world, res, bt) {
   const st = g.st, k = g.k;
   st.t = 0;
+  st.left = res !== 'win' && bt ? bt.enemies.map((e) => Math.max(0.05, e.hp / e.maxHp)) : null; // 負けたら、主は 減った 体力の まま（がんばった 分は なくならない。強さは かえない）
   if (res === 'win' && !st.last) { st.last = true; st.ph = 'fled'; k.sfx('flee'); return; }
   if (res === 'win') { st.ph = 'won'; return; }
   st.tries++;
@@ -88,7 +90,7 @@ function after(g, world, res) {
 const reading = (g) => here(g).some((s) => s.battleId || (s.reading && s.invuln > 0));
 const BOSS = {
   fled(g, dt, k) { if (reading(g) && g.st.t < 9000) return; openChase(g, k); k.say('にげた！　もう一度、追いかけよう！', 3000); },
-  again(g, dt, k) { if (reading(g) && g.st.t < 15000) return; toRoom(g, k, 'boss'); openChase(g, k); k.say('みんな元気になった！\nもう一度、やってみよう！', 3200); },
+  again(g, dt, k) { if (reading(g) && g.st.t < 15000) return; toRoom(g, k, 'boss'); openChase(g, k); k.say('みんな元気になった！\n続きから、もう一度！', 3200); },
   won(g, dt, k) { if (reading(g) && g.st.t < 15000) return; const run = fdRun(g); if (run) endFd(k.world, run); },
   // 戦いが なくなった（みんな 切れた など）: もう一度 追う所から
   fight(g, dt, k) { const w = k.world, on = [...w.battles.values()].some((c) => c.map === g.map && g.people.some((s) => c.sids.includes(s.id))); g.st.gap = on ? 0 : g.st.gap + dt; if (g.st.gap > 2500) { openChase(g, k); } },

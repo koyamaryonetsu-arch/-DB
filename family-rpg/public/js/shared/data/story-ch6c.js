@@ -16,6 +16,8 @@ import {
 } from '../maps/tokei.js';
 import { unstickAll } from '../world/hazards.js';
 import { partyOf } from '../world/party.js';
+// 待って いる ゲストは 本当に パーティーから はなれる（data/holds.js）
+import { holdBack, heldName, holdTalk, askGuestHold, guestHere } from '../world/hold.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -57,7 +59,7 @@ export const TK_HINTS = {
     short: '針を自分のほうへ向けて、真ん中へ。それから、かべの絵の時刻に',
   },
   2: {
-    full: ['上から落ちてくる石は、ゆかの丸いかげのところに落ちるの。', '影のないゆかで待って、石が上がったら、進んでね。', '止まった部屋は、回り道をすると、すぐに止まりが切れちゃう。\n止まった水の上なら、近道できるはずよ。'],
+    full: ['上から落ちてくる石は、ゆかの丸いかげのところに落ちるの。', '当たると、しばらく足がおそくなるの。\n影のないゆかで待って、石が上がったら、進んでね。', '止まった部屋は、回り道をすると、すぐに止まりが切れちゃう。\n止まった水の上なら、近道できるはずよ。'],
     short: '影のないゆかで待つ。止まった部屋は、止まった水の上が近道',
   },
   3: {
@@ -264,10 +266,10 @@ async function plateCheck(run, side) {
   const at = (m, q) => m.map === id && Math.floor(m.x) === q.x && Math.floor(m.y) === q.y;
   const on1 = people.some((m) => at(m, P.plate1));
   const on2 = people.some((m) => at(m, P.plate2));
-  const waiting = has(WAIT5);
+  const waiting = !!heldName(run, WAIT5);
   if (on1 && (on2 || waiting)) {
     await run.runSteps([
-      ['sfx', 'rumble'], ['flag', OPEN5], ['unflag', WAIT5], ['sync'], ['shake'],
+      ['sfx', 'rumble'], ['flag', OPEN5], holdBack(), ['sync'], ['shake'],
       ...N('カチリ…カチリ…！', '2つの歯車の石が、同じ時にしずんだ！', '奥の歯車のとびらが、ゴゴゴ…と開いた！'),
       ...(waiting && !on2 ? S('リオン', 'やったね！\n（リオンが、走ってもどってきた）') : []),
     ]);
@@ -277,23 +279,16 @@ async function plateCheck(run, side) {
     await run.runSteps(N('足元の歯車の石が、カチリとしずんだ…。', '…しかし、何も起こらない。\n（もう1つの歯車の石も、同じ時にふまれていれば…？）'));
     return;
   }
-  const rion = (owner.char.guests || []).includes('rion');
-  if (waiting) {
-    await run.runSteps(S('リオン', 'ぼくは、ここで待ってるよ。\nとびらの前の、もう1つの石をふんで！'));
-    return;
-  }
+  const rion = guestHere(run, WAIT5, 'rion');
+  if (waiting) return holdTalk(run);
   if (!rion) {
     await run.runSteps(N('足元の歯車の石が、カチリとしずんだ…。', '（とびらの前の歯車の石は、だれもふんでいないようだ…）'));
     return;
   }
-  await run.runSteps([
+  await askGuestHold(run, WAIT5, 'rion', [
     ...N('足元の歯車の石が、カチリとしずんだ…。', '（とびらの前の歯車の石は、だれもふんでいないようだ…）'),
     ...S('リオン', 'ねえ、ぼくが、この石の上で待っていようか？\nその間に、とびらの前の石をふんで！'),
-    ['choice', 'リオンに待ってもらう？', ['たのむ', 'やめる'], [
-      [['flag', WAIT5], ['sync'], ...S('リオン', 'まかせて！\n…ぼくだって、これくらいは、できるよ。'), ...N('（リオンが、歯車の石の上で待っている。とびらの前の歯車の石をふもう）')],
-      [],
-    ]],
-  ]);
+  ], 'リオンに待ってもらう？', [...S('リオン', 'まかせて！\n…ぼくだって、これくらいは、できるよ。'), ...N('（リオンが、歯車の石の上で待っている。とびらの前の歯車の石をふもう）')]);
 }
 const plateScript = (side) => Object.assign(() => [['call', (run) => plateCheck(run, side)]], { sameMap: true });
 

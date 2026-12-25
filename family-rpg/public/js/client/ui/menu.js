@@ -1,4 +1,5 @@
 // フィールドの メニュー
+import { isFdMap } from '../../shared/data/family-dungeon.js';
 import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
@@ -1942,6 +1943,8 @@ export class FieldMenu {
     rows.push(...supRows.slice(0, pos), ...memRows, ...supRows.slice(pos));
     rows.forEach((r, i) => r.firstChild.prepend(el('span', { class: 'ord', text: `${i + 1}` })));
     for (const gu of p?.guests || []) rows.push(row(gu, gu.name, 'ゲスト'));
+    // 石の 上で 待って いる 仲間（shared/world/hold.js）
+    if (p?.hold) rows.push(el('div', { class: 'small gold hold-row', style: { marginTop: '0.4em' }, text: `${p.hold.name}は、${p.hold.place}で待っている。` }));
     // 馬車（リーダーの もの。ui/wagon.js）
     if (p?.wagon) {
       rows.push(el('div', { class: 'small gold', style: { marginTop: '0.4em' }, text: `馬車（${p.wagon.length}人）` }));
@@ -2736,6 +2739,12 @@ export function renderMiniMap(game, canvas, full = false) {
     ctx.drawImage(mapIconCanvas(b.kind), px, py, is, is);
   }
   ctx.globalAlpha = 1;
+  // 目立つ しるし（わいわいの門）
+  for (const b of m.marks || []) {
+    if (!f.isExplored(b.x, b.y)) continue;
+    const ms = is * 1.5, px = (b.x + 0.5 - x0) * pxPer - ms / 2, py = (b.y + 0.5 - y0) * pxPer - ms / 2;
+    if (px + ms > 0 && py + ms > 0 && px < W && py < H) ctx.drawImage(mapIconCanvas(b.kind), px, py, ms, ms);
+  }
   ctx.imageSmoothingEnabled = false;
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
@@ -2826,6 +2835,7 @@ export function clearOfClock(px, py, canvas) {
 const MARK_RANK = { main: 0, subReady: 1, sub: 2, fam: 3, ask: 4 };
 function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   const f = game.field;
+  if (isFdMap(f.map?.id)) return; // 家族ダンジョンの 中は、物語の しるしを 出さない
   const { width: W, height: H } = canvas;
   const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 480);
   const R = full ? Math.max(5.6, Math.min(8.5, pxPer * 1.7)) : 4.1;
@@ -2872,7 +2882,9 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   if (outs.length) drawEdges(ctx, outs, canvas, pulse, shown);
   for (const m of [...shown].reverse()) drawMark(ctx, m.kind, m.px, m.py, R, { n: m.n, pulse, pin: m.pin });
   drawMark(ctx, 'me', me.px, me.py, R, { dir: f.me.dir });
-  if (full) drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken);
+  // わいわいの門の 名前は、クエストの しるしや ほかの 名前と 重ならない 所へ（先に 場所を とる）
+  const gates = (f.map.marks || []).filter((b) => f.isExplored(b.x, b.y)).map((b) => ({ kind: 'gate', label: b.name, px: at(b.x + 0.5, 0).px, py: at(0, b.y + 0.5).py }));
+  if (full) drawMarkNames(ctx, [...gates, ...shown], me, R, W, H, pxPer, taken);
 }
 // ふちの 矢印（小さい 地図）
 function drawEdges(ctx, outs, canvas, pulse, shown) {
@@ -2917,7 +2929,7 @@ function drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken) {
     const spots = [[m.px + g, m.py - size / 2], [m.px - g - w, m.py - size / 2], [clampX(m.px - w / 2), m.py - R * 1.4 - size], [clampX(m.px - w / 2), m.py + R * 1.4], [clampX(m.px + g * 0.6), m.py - R * 1.3 - size], [clampX(m.px + g * 0.6), m.py + R * 1.2]];
     const inside = spots.map(([x, y]) => [x, y, w, size + 1]).filter((q) => q[0] >= 1 && q[1] >= 1 && q[0] + w <= W - 1 && q[1] + size <= H - 1);
     const b = inside.find((q) => !hit(q, R * 0.55)) || inside.find((q) => !hit(q))
-      || (m.kind === 'main' || m.kind === 'fam' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
+      || (m.kind === 'main' || m.kind === 'fam' || m.kind === 'gate' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
     if (!b) continue;
     boxes.push(b);
     mapText(ctx, label, b[0], b[1] + size * 0.88, MARK_TEXT[m.kind]);
