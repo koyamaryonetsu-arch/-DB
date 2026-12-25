@@ -31,14 +31,14 @@ function nushi(k = '') {
     const run = k === 'run', diz = k === 'dizzy' || S.down, pan = k === 'panic', tea = k === 'tease', tir = k === 'tired';
     const K = stand(cv, S, { go: 12, fall: 0.06 }), t = S.t * TAU, w = S.sway;
     const hop = S.idle ? (run ? -Math.abs(Math.sin(t)) * 6 : pan ? Math.sin(t * 3) * 1 : 0) : 0, sq = (diz ? 5 : tir ? 3 : 0) + S.wind * 4 + S.down * 6;
-    const by = hop + sq - S.breath * (tir ? 1.4 : 0.7), px = pan ? Math.sin(t * 3) * 1.4 : 0, B = K.sub(px, by, (run ? -0.12 : 0) + S.hit * -0.12);
+    const by = Math.min(3, hop + sq - S.breath * (tir ? 1.4 : 0.7)), px = pan ? Math.sin(t * 3) * 1.4 : 0, B = K.sub(px, by, (run ? -0.12 : 0) + S.hit * -0.12);
     // しっぽ（星の さき）
-    { const q = w * 3 + (run ? 6 : 0), lo = diz || tir ? 16 : 0, P = [[12, -10], [26, -10 + lo * 0.2], [37 + q * 0.4, -20 + lo * 0.7], [37 + q, -36 + lo], [29 + q, -48 + lo * 1.2]];
+    { const q = w * 3 + (run ? 6 : 0), lo = diz || tir ? 10 : 0, up = Math.max(0, by) + 1 + S.hit * 3, P = [[12, -10 - up], [26, -10 - up], [37 + q * 0.4, -21 - up + lo * 0.7], [37 + q, -36 + lo], [29 + q, -48 + lo * 1.2]];
       B.tube(P, [6, 9.5, 12, 11, 7], FURD, { root: true }); B.tube([[33 + q * 0.4, -20 + lo * 0.7], [33 + q, -34 + lo], [27 + q, -45 + lo * 1.2]], [4, 4.6, 2.4], FUR, { ol: 'none', cast: false });
       B.poly(star5(27 + q, -53 + lo * 1.25, 10.5, -1.4 + w * 0.12), STAR, {}, 2); }
     // 足
     const st = S.idle && run ? Math.sin(t) : 0;
-    for (const [x, m, s] of [[9, FURD, -1], [-8, FUR, 1]]) { const f = [x + st * s * 9 - S.hit * 4 * s, -3 - Math.max(0, st * s) * 5]; K.tube([[x * 0.8 + px, -13 + by * 0.5], [f[0], f[1] - 1]], [5.4, 4.6], m, { root: true }); K.ball(f[0] - 2.4, f[1], 6.6, 3.8, BELLY, { cast: false }); }
+    for (const [x, m, s] of [[9, FURD, -1], [-8, FUR, 1]]) { const f = [x + st * s * 9 - S.hit * 4 * s, -3 - S.hit * 1.6 - Math.max(0, st * s) * 5]; K.tube([[x * 0.8 + px, -13 + by * 0.5], [f[0], f[1] - 1]], [5.4, 4.6], m, { root: true }); K.ball(f[0] - 2.4, f[1], 6.6, 3.8, BELLY, { cast: false }); }
     // 体
     const id = B.ball(0, -19, 15.4, 14.6, FUR); B.ball(-4, -16, 10.4, 11, BELLY, { ol: 'none', clip: id, cast: false });
     // うしろの 手
@@ -79,7 +79,7 @@ const nushiFx = (k = '') => (g, S) => {
 function mame(k = '') {
   return (cv, S) => {
     const pan = k === 'panic', K = stand(cv, S, { go: 9 }), t = S.t * TAU, st = S.idle ? Math.sin(t) : 0;
-    const by = (S.idle ? -Math.abs(st) * (pan ? 1 : 4.6) : 0) + S.wind * 3 + S.down * 6, px = pan ? Math.sin(t * 3) * 1.2 : 0, B = K.sub(px, by, S.sway * 0.03 - S.hit * 0.1);
+    const by = (S.idle ? -Math.abs(st) * (pan ? 1 : 4.6) : 0) + S.wind * 2 + S.down * 2, px = pan ? Math.sin(t * 3) * 1.2 : 0, B = K.sub(px, by, S.sway * 0.03 - S.hit * 0.1);
     B.tube([[13, -10], [22, -12], [27, -20 + S.sway * 2]], [3, 3.6, 4.4], NUTD, { root: true }); B.poly(star5(28, -23 + S.sway * 2, 6, -1.4), STAR, {}, 1);
     for (const [x, m, s] of [[7, NUTD, -1], [-6, NUT, 1]]) K.ball(x + (pan ? 0 : st * s * 4), -2.6 - Math.max(0, st * s) * 2, 5.4, 3.4, m);
     const ea = pan ? 0.15 : 0.7; ear(B, 9, -30, ea + S.ear * 0.14, 18, 6.6, NUTD, PINK);
@@ -94,7 +94,7 @@ function mame(k = '') {
 const mameFx = (k) => (g, S) => { if (k === 'panic' && S.idle) for (const [x, p] of [[-22, 0], [20, 0.5]]) { const q = (S.t + p) % 1; g.ell(x + Math.sign(x) * q * 5, -38 - q * 4, 1.6, 2.5, '#8ad4ff', 1 - q * 0.8); } };
 
 const sh = (w) => (g, S) => g.ell(S.hit * -8, 0.2, w, 2, '#141022', 0.34, true);
-const N = { size: [50, 48], u: 2, pad: [6, 5], kind: 'dash', under: sh(26) }, M = { size: [32, 32], u: 2, pad: [5, 4], kind: 'dash', under: sh(17) };
+const N = { size: [50, 48], u: 2, pad: [9, 5], kind: 'dash', under: sh(26) }, M = { size: [32, 32], u: 2, pad: [5, 4], kind: 'dash', under: sh(17) };
 export const FD_ART = Object.fromEntries([
   ...['', 'run', 'panic', 'tease', 'dizzy', 'tired'].map((k) => [`fd_nushi${k ? `~${k}` : ''}`, { ...N, paint: nushi(k), over: nushiFx(k) }]),
   ...['', 'panic'].map((k) => [`fd_mame${k ? `~${k}` : ''}`, { ...M, paint: mame(k), over: mameFx(k) }]),
