@@ -366,13 +366,19 @@ export class MonCache {
     const o = fineOf(sp);
     if (o) this.want(`${o.key}|0`, { art: o.art, f: 0, tint: o.tint }, this.stills, PRI.still, fn, alive);
   }
-  // 装備の 画面に 立つ 1まい（ui/gear-stage.js）: フィールドの 仲間と おなじ 大きさ（lim）を、1ドット n 画素で じかに かく。
+  // もとの 大きさ（ドット。よこ・たて。よはくは なし）。こまかい 絵が ない 魔物は null
+  natural(sp) {
+    const o = fineOf(sp);
+    return o && MON_FINE[o.art].size.map((v) => v * o.k);
+  }
+  // 装備の 画面に 立つ 1まい（ui/gear-stage.js）: いちばん 長い 辺 lim ドットを、1ドット px 画素で じかに かく（角を ならして 大きく）。
   //   1まいだけ なので、画素比 1 の PC・おそい きかいでも 出す
-  stage(sp, lim, n, fn, alive) {
+  stage(sp, lim, px, fn, alive) {
     const o = this.heroes && fineOf(sp);
     if (!o) return;
-    const d = this.dims(o, lim, 0), W = Math.max(1, Math.round(d.W * n / 8)), H = Math.round(W * d.H / d.W);
-    this.want(`${o.key}|0|${W}`, { art: o.art, f: 0, tint: o.tint, W, H, res: d.res * W / d.W }, this.faces, PRI.still, fn, alive);
+    const A = MON_FINE[o.art], B = monBox(o.art), dots = A.size[0] + 2 + (A.pad?.[0] || 0) * 2, k = Math.min(o.k, lim / Math.max(...A.size));
+    const W = Math.round(dots * k * px), H = Math.round(W * B.h / B.w);
+    this.want(`${o.key}|0|${W}`, { art: o.art, f: 0, tint: o.tint, W, H, res: W / (dots * k), up: true }, this.stills, PRI.still, fn, alive);
   }
   // かお（いちばん 長い 辺 lim）
   face(sp, lim, fn) {
