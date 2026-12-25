@@ -7,7 +7,7 @@ import { rigid, strip, chain, kneeOf, DinoSet, drawQuads2D, herdShadow } from '.
 import { KING, kingNow, kingFeet } from '../../shared/c15d-king.js';
 import { LEG } from './c15d-king-art.js';
 import { KING_NECK, KING_TAIL } from './c15d-king-parts.js';
-import { kingQs } from '../c15d-view.js'; // 足音の 道（world/qv-scenes-c15d.js）
+import { kingQs, king17 } from '../c15d-view.js'; // 足音の 道（world/qv-scenes-c15d.js）
 
 const TS = 16, TAU = Math.PI * 2, DZ = 0.8, mix = (a, b, t) => a + (b - a) * t;
 const ORDER = ['torso', 'low', 'head_roar', 'head', 'head_shut', 'thigh', 'tail', 'shin', 'foot', 'arm'], DARK = ['thigh', 'shin', 'foot', 'arm'];
@@ -18,7 +18,7 @@ export function kingSet() { if (!set) set = new DinoSet('king', (globalThis.navi
 export function kingOf(f) {
   const now = f.game?.sky?.now?.() ?? Date.now(), m = f.map, M = f.kingMem;
   if (M?.now === now && M.m === m && M.k === f.king15) return M.list;
-  if (m?.king) kingSet(); // 谷の 奥に 入ったら、出る 前に 絵を 作り はじめる
+  if (m?.king || king17(f)) kingSet(); // 谷の 奥に 入ったら、出る 前に 絵を 作り はじめる
   let d = null; const k = m?.king, own = f.king15, qs = own ? null : kingQs(f);
   if (own) d = { x: own.x, y: own.y, dir: own.dir === 'right' || own.dir === 1 ? 1 : -1, s: own.s || k?.s || KING.s, dist: 0, go: 0, act: own.act || '', look: 0 };
   else if (qs) d = qs;

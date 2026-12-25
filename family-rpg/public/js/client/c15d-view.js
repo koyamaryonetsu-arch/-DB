@@ -3,6 +3,7 @@
 //   ・風: 画面の 上に かさねる 紙。速さに 合わせて 白い すじ・草の 切れはし・花びらが 後ろへ 流れる
 //   ・王（snap の qs の kg = [x, y, 向き, 歩いた 長さ, しぐさ, 大きさ]）: 足あとが すべらない ように、場所と 長さを いっしょに なめらかに
 import { white17 } from '../shared/maps/c17b-names.js';
+import { CALL17 } from '../shared/maps/c17c-names.js';
 import { wash17 } from './render/c17c-pale.js';
 import { SADDLES, saddleOf, C15D_MARK } from '../shared/maps/c15d-names.js';
 import { C15D } from '../shared/maps/c15d-flags.js';
@@ -49,7 +50,8 @@ const actorKing = (f) => {
   const o = f.kingAt || { x: a.x, dist: 0 }, d = Math.abs(a.x - o.x); f.kingAt = { x: a.x, dist: o.dist + (d < 3 ? d : 0) };
   return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0, up: a.lift || 0 }; // up … うかぶ 高さ（第3章 第3幕）
 };
-export const kingHere = (f) => !!(f.map?.king || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king'));
+export const king17 = (f) => !!f.pale17s && f.map?.id === CALL17.hill1.map; // 第3章 第3幕: 色の ない 丘に いる 間に、王の 絵を 先に 作る（場面の 1つ目の 窓に まにあう ように）
+export const kingHere = (f) => !!(f.map?.king || king17(f) || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king'));
 export const kingQs = (f) => { const A = actorKing(f); if (A) return A; const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
 
 // カメラ: 走る 先と、北の 首長が 見える ように 少し ずらす

@@ -51,7 +51,7 @@ const ready = (...l) => l.map((k) => ['monReady', k, 1500]), READY = { camp: rea
 const FLOATS = ['c17c_f_pot'];
 // 舞台: 1度 暗く して、その 所へ（よぶ 前の 番号の 色の まま）
 const DAY = ['night', 'day'], NOW = ['night']; // 朝の お話（夜に 遊んで いても 明るく）
-const PAL = { camp: [2.6, 2.8] }; // 相棒の 立つ 所（たき火と 人に かさならない ように）
+const PAL = { camp: [4.4, 2.6] }; // 相棒の 立つ 所（たき火と 人に かさならない ように）
 const stage = (k, look, more = []) => { const q = CALL17[k]; return [['fade', 'out'], DAY, ...FLOATS.map((id) => ['hideNpc', id]), ...READY[k] || [], ['guestHide', false], ['teleport', q.map, q.stand.x, q.stand.y, 'up'], bd(q.stand.x + (PAL[k]?.[0] ?? 2.6), q.stand.y + (PAL[k]?.[1] ?? 0.6), 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)]; };
 
 // ───── 0 野営地 ─────
@@ -122,7 +122,7 @@ const riverScene = () => [
 const HS = CALL17.hill1.stand;
 const KG = { x: HS.x - 4.2, y: HS.y - 0.6 }; // 王（絵は render/c15d-king.js。役者の 名前は king）
 const hillScene = () => [
-  ...stage('hill1', [HS.x - 0.6, HS.y - 3], [fx('near17'), act('king', 'c15dx_king_shut', KG.x, KG.y, 'right', { lift: 1.6, shadow: false }), act('eg', 'c15d_egg_item', KG.x + 2.2, KG.y + 0.1, 'down', { lift: 5.4, live: 'light', shadow: false })]),
+  ...stage('hill1', [HS.x - 0.6, HS.y - 3], [fx('near17'), act('king', 'c15dx_king_shut', KG.x, KG.y, 'right', { lift: 1.6, shadow: false }), act('eg', 'c15d_egg_item', KG.x + 2.2, KG.y + 0.1, 'down', { lift: 5.4, live: 'held', shadow: false })]),
   ...N('大あごの王が、丘の上に\nぷかりと浮いている。', '卵を、大事にかかえたまま。'), ...callOut('hill1'),
   ['call', async (run) => { const l = [...landName('hill1')]; await run.runSteps([hush(500), ...N(`…${landName('hill1')}ー。\n……${l.at(-1)}ー。`)]); }], hush(700),
   sfx('c15_knock'), ...N('こつん。'), ...S(SP, '卵ちゃんが、一番だ！'), act('king', 'c15dx_king', KG.x, KG.y, 'right', { lift: 1.6, shadow: false }), ...N('王が、ぱちっと目を開けた。'),
