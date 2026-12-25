@@ -20,6 +20,7 @@ function finish(g, k, dt, id) {
 }
 
 // ───── ご先祖当て ─────
+export const HOLD17 = 45000; // 1人が えらんで いて よい 間（すぎたら、ほかの 家族も 当てられる）
 const SPOT = GUESS17B.map((q) => ({ ...q, ...mid(cradle17(q.n)) }));
 export const GUESS = { reach: 2, side: 2.1, up: 1.5 };
 const left = (g) => SPOT.filter((q) => !has(g, q.mark));
@@ -28,7 +29,7 @@ const GUESSING = {
   want: (c) => !!c.flags?.[C17B.found] && !c.flags?.[C17B.guess],
   init(g) { g.st = { on: new Map(), full: 0 }; },
   tick(g, dt, k) {
-    const st = g.st; for (const [n, id] of st.on) if (!g.people.some((s) => s.id === id && s.busy)) st.on.delete(n); // 切れた 人の 分は あける
+    const st = g.st; for (const [n, o] of st.on) if ((o.t += dt) > HOLD17 || !g.people.some((s) => s.id === o.id && s.busy && !s.away)) st.on.delete(n); // 切れた 人・えらばない まま 手を はなした 人の 分は あける
     if (!left(g).length) finish(g, k, dt, 'c17b_guess_event');
   },
   use(g, s, p, k) {
@@ -41,7 +42,7 @@ const GUESSING = {
         const n = GUESS17B.length - left(g).length; g.os.char.flags[q.mark] = true; k.sync(); await run.runSteps(guessRight(n)); return;
       }
     }], ['look']], s);
-    if (ok) g.st.on.set(q.n, s.id); return true;
+    if (ok) g.st.on.set(q.n, { id: s.id, t: 0 }); return true;
   },
   objs: (g) => SPOT.flatMap((q) => (has(g, q.mark) ? [{ id: `l${q.n}`, s: 'c17bx_glow', x: q.x, y: q.y + 0.3, z: 0.5 }] : q.show.map((v, i) => ({ id: `s${q.n}_${i}`, s: `c17bx_sh_${v}`, x: q.x + (i - 1) * GUESS.side, y: q.y - 0.1, z: GUESS.up })))),
   glow: (g) => left(g).map((q) => [q.x, q.y, 2.6]),

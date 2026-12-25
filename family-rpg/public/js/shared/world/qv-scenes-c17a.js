@@ -45,11 +45,11 @@ const BLANKET = {
       const c = `${Math.floor(s.x)},${Math.floor(s.y)}`; if (st.cell.get(s.id) === c) continue; st.cell.set(s.id, c);
       if (PLATE.has(c)) this.ring(g, s, k);
     }
-    // 行列（いなく なった 人の 後ろの ロボットは、その場で また 寝る）
+    // 行列（いなく なった 人の 後ろの ロボットは、もとの 所へ もどって、また 寝る）
     const n = new Map();
     for (const r of st.r) {
       if (!r.fol || r.on) continue;
-      const tr = st.trail.get(r.fol); if (!g.people.some((s) => s.id === r.fol) || !tr) { r.fol = null; continue; }
+      const tr = st.trail.get(r.fol); if (!g.people.some((s) => s.id === r.fol && !s.away) || !tr) { r.fol = null; Object.assign(r, mid(ROBOS17A[r.i])); continue; }
       const j = n.get(r.fol) || 0; n.set(r.fol, j + 1); const q = tr[Math.min(tr.length - 1, Math.round(((j + 1) * BLANKET17.gap) / 0.2))]; r.x += (q.x - r.x) * Math.min(1, dt / 220); r.y += (q.y - r.y) * Math.min(1, dt / 220);
     }
     // 卵番の 手伝い

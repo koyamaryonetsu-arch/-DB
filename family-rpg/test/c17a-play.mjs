@@ -4,6 +4,7 @@ import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
 import { step, quiet, joinParty, answers, stride, pathTo } from './qb-helpers.js';
 import { Bot } from './helpers.js';
+import { record, resume } from './c17-cuts.mjs';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
@@ -112,6 +113,8 @@ async function main(mode) {
     ]) { const w = fixedWorld(17111), b = await person(w, 'ソラ', fl), fought = []; await go([b], map, near, p, { fought }); assert.ok(b.s.char.flags[end], `${end} まで`); assert.equal(fought.includes(BOSS), end === C17A.pika && !fl.includes(C17A_MARK.calm)); assert.ok(!saw(b, 'ほめられた')); }
     { const w = fixedWorld(17112), b = await person(w, 'ソラ', [...upto(C17A.round), C17A_MARK.done]); await place(b, IRON, 31, 60); assert.ok(await until(w, [b], () => b.s.char.flags[C17A.blanket]), 'かけ終わった 所から'); }
     { const w = fixedWorld(17113), b = await person(w, 'ソラ', [...upto(C17A.pika), C17A_MARK.told]); await place(b, ROOM, 13, 17); await step(w, [b], 3); await place(b, ROOM, 11, 12); b.send({ t: 'interact', kind: 'tile', x: 11, y: 10 }); assert.ok(await until(w, [b], () => b.s.char.flags[C17A.act1] && !b.s.busy), '毛布を かける 所から'); }
+    // 連れて いる ロボット: 連れた 人が 切れたら、もとの 所へ もどって 寝る（だれも さわれない 所に のこらない）
+    { const w = fixedWorld(17116, { offline: false }), a = await person(w, 'ソラ', upto(C17A.round)), b = await person(w, 'ママ'); await joinParty(w, a, b); await all([a, b], IRON, P.plaza.x, P.plaza.y); await step(w, [a, b], 3); const g = scene(w, a.s.char, 'c17a_blanket'), r = g.st.r[2], x = r.x, y = r.y; r.fol = b.s.id; g.st.trail.set(b.s.id, [{ x: 31, y: 60 }]); await step(w, [a, b], 60); assert.ok(Math.hypot(r.x - x, r.y - y) > 1, 'ついて 来る'); cut(b); await step(w, [a], 5); assert.ok(!r.fol && r.x === x && r.y === y, '切れたら もどる'); }
     // ウ 2人: 場面の いろいろな 所で リーダーが 切れる → 家族は 自由に → もどったら つづき
     for (const [fl, map, near, p, txt, end] of [
       [[], DOOR, { x: 15, y: 13 }, { x: 15, y: 11 }, 'まちがえた', C17A.start], [upto(C17A.start), IRON, P.arrive, { x: 31, y: 77 }, '風が、すっと', C17A.forest],
@@ -127,6 +130,15 @@ async function main(mode) {
     // エ 毛布を かける 所で 1人が 持って、もう 1人は 離れて いる・持った 人が 切れる
     { const w = fixedWorld(17115, { offline: false }), a = await person(w, 'ソラ', [...upto(C17A.pika), C17A_MARK.told]), b = await person(w, 'ママ'); await joinParty(w, a, b); await all([a, b], ROOM, 11, 12); await step(w, [a, b], 3); b.send({ t: 'interact', kind: 'tile', x: 11, y: 10 }); await step(w, [a, b], 4); const g = scene(w, a.s.char, 'c17a_tuck'); assert.equal(g.st.hold.length, 1); cut(b); await step(w, [a], 100); assert.ok(!a.s.char.flags[C17A.act1]); a.send({ t: 'interact', kind: 'tile', x: 11, y: 10 }); assert.ok(await until(w, [a], () => a.s.char.flags[C17A.act1] && !a.s.busy)); }
     print({ cut: 1 });
+  }
+  if (mode === 'cuts') {
+    const w0 = fixedWorld(17150), a = await person(w0, 'ソラ'), list = record(a); await whole([a], {}); assert.ok(list.length >= 20, `${list.length}`); let seed = 17151;
+    const make = async (q) => { const w = fixedWorld(seed++), b = await person(w, 'ソラ', q.flags); w.data.names = structuredClone(q.names); await place(b, q.map, Math.floor(q.x), Math.floor(q.y)); return b; }, one = (map, near, p) => (b) => go([b], map, near, p);
+    const n = await resume(list, make, [
+      [C17A.start, one(DOOR, { x: O.door.x, y: O.door.y + 4 }, { x: O.door.x, y: O.door.y + 2 })], [C17A.forest, one(IRON, P.arrive, { x: 31, y: 77 })], [C17A.robot, one(IRON, { x: 31, y: 67 }, { x: 31, y: 65 })], [C17A.round, one(IRON, { x: 31, y: 53 }, { x: 31, y: 51 })],
+      [C17A.blanket, (b) => round([b])], [C17A.pika, one(IRON, { x: 50, y: 22 }, { x: 50, y: 20 })],
+      [C17A.act1, async (b, c) => { if (!c.flags[C17A_MARK.told]) await go([b], ROOM, R.arrive, { x: 13, y: 16 }); await place(b, ROOM, 11, 12); await step(b.world, [b], 5); b.send({ t: 'interact', kind: 'tile', x: 11, y: 10 }); await until(b.world, [b], () => c.flags[C17A.act1]); await quiet(b.world, [b]); }],
+    ]); print({ saves: list.length, tries: n });
   }
   if (mode === 'lose') { const w = fixedWorld(17120), b = await person(w, 'ソラ', upto(C17A.blanket)); b.s.char.objective = C17A_OBJ.blanket; await place(b, IRON, 50, 22); await stepOn(b, 50, 20, { lose: (k) => k === BOSS }); await quiet(w, [b]); const c = b.s.char; assert.ok(c.flags[C17A_MARK.seen] && !c.flags[C17A_MARK.calm]); obj(c); await pika([b]); assert.ok(saw(b, '背中が、残っています')); print({ lose: 1 }); }
   if (mode === 'name') {
