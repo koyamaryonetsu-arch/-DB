@@ -436,8 +436,9 @@ function boxPastSteps(x) {
   ];
 }
 // 今: 鉄の ポストの 千年前の 手紙を 読むと、とびらの 魔法の じょうが 合言葉で 開く（ごほうびは この 時に 1回だけ）
+// とびらは 開いたのに お礼が まだ の しるし（受け取ると 消える）: 切れたら、もう一度 箱を しらべると もらえる
+const GIFT_WAIT = `${LETTER8C.found(LETTER8C_FORT)}_wait`;
 function letterFoundSteps() {
-  const reward = letterReward8c(LETTER8C_FORT);
   return [
     ...N('古い鉄のポストが、ほんのりと光っている…！'),
     ['sfx', 'sparkle'], ['flash'],
@@ -447,16 +448,23 @@ function letterFoundSteps() {
     ...N('「世界で一番、強くて、かっこいいのは、大魔王クッパードさま」…。'),
     ...S('リオン', '…なんだか、言うの、ちょっと、はずかしいね…。'),
     ['sfx', 'rumble'], ['shake'],
-    ['flag', LETTER8C.found(LETTER8C_FORT)], ['sync'],
+    ['flag', GIFT_WAIT], ['flag', LETTER8C.found(LETTER8C_FORT)], ['sync'],
+    ...letterGift(),
+  ];
+}
+function letterGift() {
+  const reward = letterReward8c(LETTER8C_FORT);
+  return [
     ...N('ガチャリ！', '魔法のじょうが、外れて、とびらが開いた！'),
     ...N('手紙のうらに、小さな字で、もう一行。\n「千年先のだれかへ。たるの中で見つけた、ぴかぴかの物も、どうぞ」'),
-    ...reward.map(([id, n]) => ['item', id, n]),
+    ...reward.map(([id, n]) => ['item', id, n]), ['unflag', GIFT_WAIT],
     ...S('トキネの声', '（ポコくんの手紙が、千年たって、届いたのね…！）'),
-    ['objective', C8C_OBJ.l3found],
+    ['if', (x) => x.flag(PF8C(6)), [], [['objective', C8C_OBJ.l3found]]],
   ];
 }
 function boxNowSteps(x) {
   const L = LETTER8C_FORT;
+  if (x.flag(GIFT_WAIT)) return letterGift();
   if (x.flag(LETTER8C.found(L))) return N('古い鉄のポストだ。', '中は、空っぽになっている。');
   if (!x.flag(LETTER8C.bury(L))) return N('古い鉄のポストだ。', 'さびついたふたを開けてみたが…中には、何も入っていない。');
   return letterFoundSteps();

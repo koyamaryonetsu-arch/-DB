@@ -278,13 +278,15 @@ function songDone(x) {
   if (x.flag('c4_fountain')) return N('（不思議な歌だ…。何かのヒントなのかな？\n学者ハサンに、聞いてみよう）');
   return N('（不思議な歌だ…。何かのヒントなのかな？）');
 }
+// なぞも 歌も そろったのに c4_song が まだ（ハサンの 話の おわりで 切れた）: ハサンか 子どもに 話すと、つづきから
+const songLeft = (x) => x.flag('c4_hassan') && !x.flag('c4_song') && SONG_FLAGS.every((f) => x.flag(f));
 // key … sun / sand / moon / star。intro … 歌う 前、outro … 歌った あと（つぎの 子の いる 所）
 function kidSong(x, key, who, intro, outro) {
   const flag = `c4_song_${key}`;
   const first = !x.flag(flag);
   const total = SONG_FLAGS.filter((f) => f === flag || x.flag(f)).length;
   const steps = [...S(who, ...intro), ['sfx', 'sparkle'], ...S(who, SONG_LINES[key])];
-  if (!first) return [...steps, ...S(who, ...outro)];
+  if (!first) return [...steps, ...(songLeft(x) ? songDone(x) : S(who, ...outro))];
   steps.push(['flag', flag], ...N(`（わらべ歌の${SONG_ORDER[key]}を覚えた！\n「${SONG_LINES[key]}」）`));
   if (total >= SONG_FLAGS.length) return [...steps, ...N('わらべ歌を、4人ぶん、全部聞いた！', `「${SONG_FULL}」`), ...songDone(x)];
   return [...steps, ...S(who, ...outro)];
@@ -416,6 +418,7 @@ function hassanTalk(x) {
       'オベリスクは、王都の東の門を出た先、王家のピラミッドの前に立っておる。\n昼の12時ごろに、オベリスクの周りを調べてみなされ。',
       '王都の宿屋で「昼まで休む」と、ちょうど昼の前に目が覚めるぞ。\nそれから歩いて行けば、間に合うじゃろう。');
   }
+  if (songLeft(x)) return [...N('（わらべ歌なら、もう4人ぶん聞いている…！）'), ...songDone(x)];
   if (x.flag('c4_hassan')) {
     return S('学者ハサン', '月の鏡は、王家のピラミッドの「王の部屋」じゃ。',
       `ピラミッドの入口は、${OBELISK_RIDDLE}。\n昼の12時ごろに、オベリスクの周りを調べてみなされ。`,

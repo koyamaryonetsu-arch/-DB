@@ -359,12 +359,22 @@ function balconyScene() {
     ['move', 'astel_c', [[cx, cy - 20]]],
     ['remove', 'astel_c'],
     ['look'],
-    ['flag', CLEAR4_FLAG], ['sync'],
-    ['gold', 4000],
-    ['item', 'star_shard', 5],
+    ['flag', C4_GIFT], ['flag', C4_BYE], ['flag', CLEAR4_FLAG], ['sync'],
+    ...clearGift(),
+    ...saraBye(),
+  ];
+}
+// お礼と お別れが まだ の しるし（クリアの しるしと いっしょに 立ち、すんだら 消える）。
+// とちゅうで 切れたら、ネフィ・ミラ・ホシミばあちゃんの どれかに 話すと のこりから
+const C4_GIFT = 'c4_gift_wait', C4_BYE = 'c4_bye_wait';
+export const saraLeft = (x) => x.flag(C4_BYE) && !!x.guest?.('sara');
+export const saraRest = (x) => [...(x.flag(C4_GIFT) ? clearGift() : []), ...saraBye()];
+const clearGift = () => [['gold', 4000], ['item', 'star_shard', 5], ['unflag', C4_GIFT]];
+function saraBye() {
+  return [
     ...S('サラ', 'あたし、これからは父さんと、王国の水を守るよ。\nでも…{name}たちの旅にも、また、ついて行きたいな！',
       'ルミナの町の酒場、だっけ？\n声をかけてくれたら、いつでもかけつけるからね！'),
-    ['sync'], ['unguest', 'sara'],
+    ['sync'], ['unguest', 'sara'], ['unflag', C4_BYE],
     ['remove', 'nefi_c'], ['remove', 'sara_c'],
     ['hideNpc', 'nefi', false], ['hideNpc', 'nefi_night', false], ['guestHide', false],
     ['night'],
@@ -573,7 +583,7 @@ export const TEMPLE_SCRIPTS = {
   c4_water_star: (x) => (x.flag(STAR_FLAG) ? [] : starScene()),
 
   // ───── 第4章クリアの あと ─────
-  c4_mira_temple: () => S('水のみこミラ', '水の守り星は、ぶじに台座にもどりました。', 'サラのこと、これからも、よろしくね。\n…あの子、あなたたちのことが、大好きみたい。'),
+  c4_mira_temple: Object.assign((x) => (saraLeft(x) ? saraRest(x) : S('水のみこミラ', '水の守り星は、ぶじに台座にもどりました。', 'サラのこと、これからも、よろしくね。\n…あの子、あなたたちのことが、大好きみたい。')), { storyIf: saraLeft }),
   c4_arms_duna: () => [
     ...S('武器と防具の海賊', 'よう、えいゆうさんたち！\nプラチナの武器と防具がそろってるぜ。'),
     ['choice', 'どちらを見る？', ['武器', '防具', 'やめる'], [[['shop', 'duna_weapon']], [['shop', 'duna_armor']], []]],
@@ -584,6 +594,7 @@ export const TEMPLE_SCRIPTS = {
 // story-ch4.js が もとの だいほんの 前に はさむ。null の ときは もとの まま
 export const TEMPLE_TOWN_LINES = {
   c4_nefi: (x) => {
+    if (saraLeft(x)) return saraRest(x);
     if (x.flag(CLEAR4_FLAG)) {
       return S('女王ネフィ', '王国じゅうに、水がもどりました。\nこれも、みなさんとサラのおかげです。', '空にうかぶ島…。\n王家の書物を、もっと調べてみますね。');
     }

@@ -82,7 +82,7 @@ function flowerSteps(x, i) {
 }
 
 // 4つめに 火を 入れた すぐ あとで 切れた 人（4つの しるしは あるのに、したくの しるしが まだ）: ちょうちんを もう一度 しらべるか、ばあちゃんに 話すと つづきから
-const lampCut = (x) => !x.flag(C9A_PREP.lamp) && C9A_LAMPS.every((f) => x.flag(f));
+const lampCut = (x) => !x.flag(C9A_PREP.lamp) && !x.flag(C9A.night) && C9A_LAMPS.every((f) => x.flag(f));
 const lampEnd = (x) => [...N('村の4つのちょうちんに、全部、明かりがともった！'), ...C9A_LAMPS.map((f) => ['unflag', f]), ...prepFinish(x, C9A_PREP.lamp)];
 function lampSteps(x, i) {
   if (!x.flag(C9A.festival)) return [];
@@ -225,7 +225,7 @@ function nightScene() {
 
 function elder9a(x) {
   if (!x.flag(C9A_PREP_ASK)) return askPrep();
-  if (lampCut(x) && !x.flag(C9A.night)) return lampEnd(x);
+  if (lampCut(x)) return lampEnd(x);
   if (!x.flag(C9A.night)) return prepDone(x) ? [...S('ホシミばあちゃん', 'ありがとうよ、{name}。\nこれで、祭りの準備は、ばっちりじゃ。'), ...nightScene()] : prepStatus(x);
   if (!x.flag(C9A.starfall)) return nightScene();
   if (!x.flag(C9A.child)) return S('ホシミばあちゃん', '光は、北東のささやきの森へ落ちた。\n森の入口の、光る道しるべをたどるんじゃ。');
