@@ -63,7 +63,12 @@ function yard(f, g, P, W, H) {
   g.globalAlpha = 1; g.fillStyle = `rgba(52,36,104,${(0.2 * (1 - u)).toFixed(3)})`; g.fillRect(0, 0, W, H); if (u > 0) { g.fillStyle = `rgba(${WHITE},${(0.13 * u).toFixed(3)})`; g.fillRect(0, 0, W, H); }
   if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5); strip(f, g, P, W, H, k, skyArt(), al, low); const near = ease((19 - f.me.y) / 9) * (1 - u); if (near > 0.02) strip(f, g, P, W, H, k, seamArt(), al * near, low); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low);
 }
-function past(g, W, H) { g.fillStyle = 'rgba(96,128,176,0.16)'; g.fillRect(0, 0, W, H); const r = Math.hypot(W, H) / 2, z = g.createRadialGradient(W / 2, H / 2, r * 0.5, W / 2, H / 2, r); z.addColorStop(0, 'rgba(16,24,48,0)'); z.addColorStop(1, 'rgba(16,24,48,0.72)'); g.fillStyle = z; g.fillRect(0, 0, W, H); }
+// 昔の 夜: 思い出の 絵の ように、色を うすくする（青じろい もや）。まわりは 紙の ように 白く とける。海には 月の 光の すじが ゆっくり ゆれる
+function past(f, g, P, W, H) {
+  g.fillStyle = 'rgba(168,178,204,0.34)'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 22; i++) { const y = 2 + i * 1.32, p = P(6.4 + Math.sin(i * 2.1) * 1.1, y); if (p.y < -20 || p.y > H + 20) continue; const w = p.k * (0.7 + 0.5 * hash2(i, 1, 1731)) * (0.8 + 0.2 * Math.sin(f.time / 900 + i * 1.7)); g.globalAlpha = 0.34 + 0.12 * Math.sin(f.time / 1100 + i); g.fillStyle = '#f8f4e0'; g.beginPath(); g.ellipse(p.x, p.y, Math.max(1, w), Math.max(1, p.k * 0.055), 0, 0, TAU); g.fill(); }
+  g.globalAlpha = 1; const r = Math.hypot(W, H) / 2, z = g.createRadialGradient(W / 2, H * 0.5, r * 0.42, W / 2, H * 0.5, r); z.addColorStop(0, 'rgba(208,214,230,0)'); z.addColorStop(0.6, 'rgba(208,214,230,0.36)'); z.addColorStop(1, 'rgba(214,220,234,0.92)'); g.fillStyle = z; g.fillRect(0, 0, W, H);
+}
 
 // ───── 白い 空 ─────
 // 大きな 絵: 画面の 上 7わりが 白い 空（雲も 鳥も お日様も ない）。下に 森の 天井の われめの ふちと、葉の 頭
@@ -78,7 +83,7 @@ export function drawB17(f, g, P) {
   const m = f.map; if (!m) return; const hush = !!f.actors?.has?.('hush17'); if (hush !== !!f.hush17) { f.hush17 = hush; document.body.classList.toggle('hush17', hush); } // 文の ない 場面: ボタンや 目標を しまう（css の body.hush17）
   const o = since(f, 'open17'), w = since(f, 'white17'), sky = white17(m, (k) => f.hasFlag(k)); if (!m.cradles17 && !m.sky17 && !m.past17 && !sky && o < 0 && w < 0) return;
   const W = f.vw, H = f.vh, was = g.imageSmoothingEnabled, al = g.globalAlpha, op = g.globalCompositeOperation; g.imageSmoothingEnabled = true;
-  if (m.cradles17) hall(f, g, P, W, H); else if (m.sky17) yard(f, g, P, W, H); else if (m.past17) past(g, W, H);
+  if (m.cradles17) hall(f, g, P, W, H); else if (m.sky17) yard(f, g, P, W, H); else if (m.past17) past(f, g, P, W, H);
   else { veil(g, W, H, sky ? 0.16 : o < 0 ? 0 : 0.16 * ease(o / 2.4)); if (w >= 0) bigWhite(g, W, H, w); }
   g.globalAlpha = al; g.globalCompositeOperation = op; g.imageSmoothingEnabled = was;
 }
