@@ -3,5 +3,5 @@
 import { T, TILE_INFO } from '../../shared/tiles.js';
 import { put, wide } from './tiles-c15a.js';
 import { mix } from './pixel.js';
-const ids = ['NECK', 'KING', 'DORO', 'MOFU', 'HAND'].flatMap((k) => [T[`C17C_${k}`], T[`C17C_${k}_E`]]);
+const ids = [...['NECK', 'KING', 'DORO', 'MOFU', 'HAND'].flatMap((k) => [T[`C17C_${k}`], T[`C17C_${k}_E`]]), T.C17D_DECK, T.C17D_RAIL, T.C17D_BED]; // C17D … 第4幕の 星の 甲板（1まい絵は c17d-deck.js）
 export const C17C_PAINTERS = Object.fromEntries(ids.map((id) => [id, (p, v) => { const c = TILE_INFO[id].mapColor; put(p, (x, y) => { const n = wide(x + (v & 3) * 16, y + ((v >> 2) & 3) * 16, 16, 1961); return n > 0.64 ? mix(c, '#ffffff', 0.16) : n < 0.34 ? mix(c, '#2a2440', 0.14) : c; }); }]));

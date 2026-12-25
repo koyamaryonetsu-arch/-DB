@@ -260,6 +260,8 @@ export const T = {
   C17B_GRASS: 1952, C17B_WAY: 1953, C17B_FLOWER: 1954, C17B_BED: 1955, C17B_TREE: 1956, C17B_SKY: 1957, C17B_MOON: 1958, C17B_BUMP: 1959, C17B_SLAB: 1960,
   // 第5部 第3章 第3幕「友達の背中」1961〜1970（第159回。絵は 1まい絵 render/c17c-back.js。マスの 絵は 地図と、もしもの 時の 代わり）
   C17C_NECK: 1961, C17C_NECK_E: 1962, C17C_KING: 1963, C17C_KING_E: 1964, C17C_DORO: 1965, C17C_DORO_E: 1966, C17C_MOFU: 1967, C17C_MOFU_E: 1968, C17C_HAND: 1969, C17C_HAND_E: 1970,
+  // 第5部 第3章 第4幕「星の甲板」1971〜1973（第159回。絵は 1まい絵 render/c17d-deck.js。BED … 大きな ゆりかごの 下）
+  C17D_DECK: 1971, C17D_RAIL: 1972, C17D_BED: 1973,
   // 第4部 第3章 第3幕の A役の 物（第147回 A役。1201〜1240。render/tiles-c14cx.js）
   C14CX_CREAK: 1201, C14CX_STRAW: 1202, C14CX_STREAM: 1203, C14CX_BELL: 1204, C14CX_BELL_ON: 1205, C14CX_LEDGE: 1206, C14CX_ROCK: 1207,
   // 第5部 第1章 第1幕「大きな足跡」（第150回。絵の 係 1301〜1400 … render/tiles-c15a.js・物語の 係 1401〜1440 … render/tiles-c15ax.js。maps/c15a*.js）
@@ -1599,6 +1601,9 @@ def(T.C17C_MOFU, 'c17c_mofu', { mapColor: '#f6e2c4' });
 def(T.C17C_MOFU_E, 'c17c_mofu_e', { solid: true, mapColor: '#c89c78' });
 def(T.C17C_HAND, 'c17c_hand', { mapColor: '#a8dce0' });
 def(T.C17C_HAND_E, 'c17c_hand_e', { solid: true, mapColor: '#d8a848' });
+def(T.C17D_DECK, 'c17d_deck', { mapColor: '#d8b888' });
+def(T.C17D_RAIL, 'c17d_rail', { solid: true, mapColor: '#8ca080' });
+def(T.C17D_BED, 'c17d_bed', { solid: true, mapColor: '#f4ead0' });
 def(T.C14C_W_BED, 'c14c_w_bed', { mapColor: '#a08668' }); // かれた 水路の 底
 def(T.C14C_W_BANK, 'c14c_w_bank', { mapColor: '#9aa0a8' }); // 水路の わきの 石の 道
 def(T.C14C_W_WALL, 'c14c_w_wall', { solid: true, mapColor: '#5a6272' }); // 石の かべ

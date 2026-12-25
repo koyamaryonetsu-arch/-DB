@@ -2685,6 +2685,7 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
       ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
       if (m.back17 && t === T.VOID) ctx.fillStyle = '#d2d6d4'; // 友だちの 背中の 下は 白い 大地
+      if (m.deck17 && t === T.VOID) ctx.fillStyle = '#28367c'; // 星の 甲板の まわりは 星の 空
       if (f.pale17s) ctx.fillStyle = paleMap17(f.pale17s, mx, my, ctx.fillStyle);
       ctx.fillRect(x, y, 1, 1);
     }
