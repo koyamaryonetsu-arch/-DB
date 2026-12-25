@@ -1123,7 +1123,7 @@ export class Field3D {
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
-      // うすい 人（通信が 切れて いる 家族。2D と おなじ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 人だけ さかいを 下げる（第158回）
+      // うすい 絵（切れて いる 家族など。field.js の paleOf・2D と おなじ こさ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 絵だけ さかいを 下げる（第158回）
       const cutA = e.faint ? 0.5 * alpha : 0.5;
       if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; }
       const k = e.scale || 1;

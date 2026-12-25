@@ -1,7 +1,8 @@
-// 第158回: 通信が 切れて いる 家族は、2.5D の 画面でも 2D と おなじ ように うすく 見える（まるごと 消えない）
+// 第158回: 通信が 切れて いる 家族・さかさのピラミッドの ちがう 向きの 家族と 宝箱は、2.5D の 画面でも 2D と おなじ ように うすく 見える（まるごと 消えない）
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { Field, paleOf } from '../public/js/client/field.js';
+import { c9cChestAlpha, c9cOtherAlpha } from '../public/js/client/c9c-view.js';
 import { Field3D } from '../public/js/client/render/field3d.js';
 import * as THREE from '../public/vendor/three.min.js';
 
@@ -33,14 +34,32 @@ test('切れて いる 家族: うすく のこる・つながったら もと�
   for (const k of ['p:2', 'me']) assert.deepEqual(look(at(k)), plain, k);
   at = draw(one('p:1', { alpha: 1, ghost: '#ffd66b' }));
   assert.deepEqual(look(at('p:1')), plain, 'つながったら もとどおり');
-  // しるしの ない うすい 絵（宝箱・向きの ちがう 家族）は 今までの まま
-  at = draw(one('c:1', { alpha: 0.5 }));
-  assert.equal(at('c:1').material.alphaTest, 0.5);
-  assert.equal(at('c:1').material.depthWrite, true);
+  // しるしの ない うすい 絵（飛び立つ 鳥）は 今までの まま
+  at = draw(one('sky:bird', { alpha: 0.6 }));
+  assert.equal(at('sky:bird').material.alphaTest, 0.5);
+  assert.equal(at('sky:bird').material.depthWrite, true);
 });
 
-test('しるしは 切れて いる 家族の 絵だけに つく', () => {
-  const src = readFileSync(new URL('../public/js/client/field.js', import.meta.url), 'utf8');
-  assert.equal(src.match(/faint/g).length, 1);
-  assert.match(src, /key: 'p:' \+ o\.sid,.*alpha: o\.away \? 0\.45 : c9cOtherAlpha\(this, o\), \.\.\.\(o\.away \? \{ faint: true \} : \{\}\)/);
+test('さかさのピラミッド: ちがう 向きの 家族と 宝箱も、2D と おなじ こさで のこる', () => {
+  const draw = stage();
+  for (const flip of [false, true]) {
+    const f = { map: { c9cPyr: true }, game: { me: { c9cFlip: flip } } };
+    for (const [key, a, same] of [
+      ['p:1', c9cOtherAlpha(f, { fp: 1 }), flip], ['p:2', c9cOtherAlpha(f, {}), !flip],
+      ['c:ceil', c9cChestAlpha(f, { c9cSide: 'ceil' }), flip], ['c:floor', c9cChestAlpha(f, { c9cSide: 'floor' }), !flip], ['c:x', c9cChestAlpha(f, {}), true],
+    ]) {
+      const sp = draw(one(key, paleOf(a)))(key), m = sp.material;
+      assert.ok(seen(sp), `${key} ${flip}`);
+      assert.equal(m.opacity, a);
+      assert.equal(a === 1, same);
+      assert.deepEqual([m.transparent, m.alphaTest, m.depthWrite], same ? [false, 0.5, true] : [true, a / 2, false], `${key} ${flip}`);
+    }
+  }
+});
+
+test('field.js: うすくする 2つの 所（家族・宝箱）は paleOf を とおる', () => {
+  const src = Field.prototype.entities3d.toString();
+  assert.match(src, /paleOf\(o\.away \? 0\.45 : c9cOtherAlpha\(this, o\)\)/);
+  assert.match(src, /paleOf\(c9cChestAlpha\(this, ch\)\)/);
+  assert.ok(!/alpha:/.test(src), 'じかに alpha を 入れない（2.5D で 消える）');
 });
