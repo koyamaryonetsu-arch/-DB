@@ -18,12 +18,12 @@ import { DECK_ROWS17D, DECK_POS17D } from './c17d-rows.js';
 export const C17D_DECK_NAME = '星の甲板';
 const LEG = { ' ': T.VOID, d: T.C17D_DECK, r: T.C17D_RAIL, b: T.C17D_BED };
 export function buildDeck() { // under16・indoor … 天気と 昼夜の 色は ない（いつも 星の 夜）
-  return base(C17D_MAP.deck, C17D_DECK_NAME, DECK_ROWS17D, LEG, 'safe:c17d', { kind: 'dungeon', indoor: true, under16: 1, ground: T.C17D_DECK, outside: 'c15drift', bg2d: '#1c2860', sky3d: { bg: '#1c2860', fog: 0x1c2860 }, bgm: C17C_TRACKS.land, noRura: true, deck17: 1, drift: { v: 0 } });
+  return base(C17D_MAP.deck, C17D_DECK_NAME, DECK_ROWS17D, LEG, 'safe:c17d', { kind: 'dungeon', indoor: true, under16: 1, ground: T.C17D_DECK, outside: 'c15drift', bg2d: '#1c2860', sky3d: { bg: '#1c2860', fog: 0x1c2860 }, bgm: C17C_TRACKS.land, noRura: { text: '空の船の上だ。ここからは飛べない。\n下りる時は、来た方へ歩こう', exit: true }, deck17: 1, drift: { v: 0 } });
 }
 // 物語の あと（第159回 物語の 係）: 丘に すわった 船の 甲板。形は 星の 甲板と 同じ・ゆりかごの 下も 同じ。deck17 2 … まわりは 丘の 上の 夜空（絵は 土地の 係。ない 間は 1と 同じ）
 export const C17D_SHIP_NAME = 'ただいま号の甲板';
 function buildShip() {
-  const m = Object.assign(buildDeck(), { id: C17D_MAP.ship, name: C17D_SHIP_NAME, areaName: () => C17D_SHIP_NAME, deck17: 2 }), S = 'safe:c17d', near4 = (x, y) => [P.arrive, P.zero, P.star, P.bed].some((q) => Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 2);
+  const m = Object.assign(buildDeck(), { id: C17D_MAP.ship, name: C17D_SHIP_NAME, areaName: () => C17D_SHIP_NAME, deck17: 2, noRura: null, warpKind: 'open' }), S = 'safe:c17d', near4 = (x, y) => [P.arrive, P.zero, P.star, P.bed].some((q) => Math.abs(q.x - x) <= 3 && Math.abs(q.y - y) <= 2);
   trig(m, 'c17d_off', { x: 0, y: P.arrive.y + 1, w: m.w, h: 3 });
   m.npcs.push(npc('c17d_home', HOME17, [P.zero.x, P.zero.y], `monf:${C17D_BATTLE.zero}~calm@84`, 'c17d_x_home', { big: true }), npc('c17d_1024', 'ゆりかご', [P.bed.x, P.bed.y], 'c17dx_bed', 'c17d_x_1024', { big: true }), npc('c17d_robo', '庭師のロボ', [P.bed.x + 4, P.bed.y + 1], 'c17bx_garden', 'c17d_x_robo'));
   act(m, P.star.x, P.star.y, 'c17d_x_star'); act(m, P.stand.x, 16, 'c17d_x_names'); act(m, P.moss.x, P.moss.y, 'c17d_x_foot'); act(m, 11, 22, 'c17d_x_map');

@@ -13,7 +13,7 @@ import { BACK_ROWS17C, BACK_POS17C } from './c17c-rows.js';
 export const C17C_BACK_NAME = '友達の背中';
 const LEG = { ' ': T.VOID, n: TC.NECK, N: TC.NECK_E, k: TC.KING, K: TC.KING_E, d: TC.DORO, D: TC.DORO_E, m: TC.MOFU, M: TC.MOFU_E, h: TC.HAND, H: TC.HAND_E };
 function buildBackRoad() {
-  const m = base(C17C_MAP.back, C17C_BACK_NAME, BACK_ROWS17C, LEG, 'safe:c17c', { ground: TC.NECK, outside: 'c15drift', bg2d: '#dce4e4', bgm: C17C_TRACKS.land, noRura: true, back17: 1, drift: { v: 0.9 } });
+  const m = base(C17C_MAP.back, C17C_BACK_NAME, BACK_ROWS17C, LEG, 'safe:c17c', { ground: TC.NECK, outside: 'c15drift', bg2d: '#dce4e4', bgm: C17C_TRACKS.land, noRura: { text: '友達が、背中で道を作っている。\n空の船まで、歩いて行こう' }, back17: 1, drift: { v: 0.9 } });
   trig(m, 'c17c_end_event', { x: 0, y: 0, w: m.w, h: m.h }, after(C17C.act3)); // 第3幕の 後に ここに のこった 人は、どこを 歩いても つづきへ
   trig(m, 'c17c_top_event', BACK_POS17C.top, after(C17C.float, C17C.act3));
   trig(m, 'c17c_down_event', { x: 0, y: BACK_POS17C.arrive.y + 3, w: m.w, h: 2 }, { all: [C17C.float] }); // 首の 根もと: 砂浜へ 下りる

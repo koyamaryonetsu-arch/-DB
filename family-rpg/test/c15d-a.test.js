@@ -82,3 +82,4 @@ test('通し: 1人で かくれて・3人で かくれずに、はじめから �
 });
 test('とちゅうで 切れても つづきから・負けても また いどめる', () => { const r = run('cut'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 4); });
 test('朝の 走りの 待ち: そろったら すぐ（1人も）・25びょうで 始まる・先に 着いた 人は 応援・切れた 人と 動かない 人が 止めない', () => { const r = run('wait'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 4); });
+test('走る 朝の とちゅうで 外へ 出て しまった 人（前の 版の セーブ）: ドコから もどって、章の おわりまで。1人の 4つの 所・家族 2人（手伝いだけ・リーダーだけ・2人とも・リーダーの いない 間に 丘）', () => { const r = run('lost'); assert.equal(r.status, 0, r.stderr.slice(-900)); assert.equal(r.stdout.trim().split('\n').length, 8); });

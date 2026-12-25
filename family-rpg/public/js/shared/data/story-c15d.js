@@ -446,6 +446,7 @@ const rideAgainEnd = () => [
 // ───── しらべる 物・もう一度 走る ─────
 const goVillage = () => [['fade', 'out'], ['teleport', VIL, 23, 36, 'down'], ['fade', 'in'], ['bgm', 'resume']];
 const goRide = () => [['fade', 'out'], ['teleport', RUN, R.arrive.x, R.arrive.y, 'right'], ['call', (run) => QV_HOOKS.again(run, 'c15d_ride')], ['fade', 'in'], ['bgm', 'resume']];
+const goMorning = (x) => [['fade', 'out'], ['teleport', RUN, x.flag(C15D_MARK.goal) ? R.hill.x - 6 : R.arrive.x, x.flag(C15D_MARK.goal) ? R.hill.y + 0.5 : R.arrive.y, 'right'], ['fade', 'in'], ['bgm', 'resume']];
 // 谷 ←→ 村: 相棒の 背中で すぐ（買い物・休みに もどれる。物語の しるしは うごかさない）
 const goGate = () => [['fade', 'out'], ['teleport', BONE, B.arrive.x, B.arrive.y - 2, 'up'], ['fade', 'in'], ['bgm', 'resume']];
 const valleyAsk = () => [['choice', '骨の谷の入口まで、\n{buddy}が、送ってくれそうだ。', ['谷へ行く', 'やめておく'], [goGate(), []]]];
@@ -488,6 +489,8 @@ const folk = (k, old) => (x) => {
   if (k === 'master') return [...D(k, TALK15D[k][now], TALK15D[k].shop), ['shop', C15D_SHOP]];
   if (k === 'oodon' && now === 'e' && missOf(x)) return missAsk(x);
   if (k === 'oodon') return [...D(k, TALK15D[k][now]), ...(now === 'e' ? keepsake(x) : []), ...(x.flag(C15D_MARK.gate) ? valleyAsk() : [])];
+  // 走る 朝の とちゅうで、ほかの 所へ 来て しまった 時: 相棒の 所へ もどれる（前は 二度と もどれなかった）
+  if (k === 'doko' && x.flag(C15D_MARK.up) && !x.flag(C15D.clear)) return [...D(k, 'あの子、草の海のはしで、待ってるよ！'), ['choice', '{buddy}の所へ、もどる？', ['もどる', 'やめておく'], [goMorning(x), []]]];
   if (k === 'doko' && now === 'e') return [...D(k, TALK15D[k].e), ...rideAsk(x)];
   return [...D(k, TALK15D[k][now]), ...gift];
 };
@@ -530,7 +533,8 @@ export const CH15D_OBJECTIVE_TARGETS = {
   [C15D_OBJ.start]: toB, [C15D_OBJ.gate]: [sea, at(BONE, { x: 21, y: 30 })], [C15D_OBJ.road]: road, [C15D_OBJ.hide]: deep,
   [C15D_OBJ.nest]: [at(DEEP, E.south[1]), at(BONE, B.ship)], [C15D_OBJ.egg]: deep,
   [C15D_OBJ.king]: [at(BONE, B.north[1]), at(DEEP, { x: 24, y: 38 })],
-  [C15D_OBJ.up]: [at(RUN, R.hill)], [C15D_OBJ.goal]: [at(RUN, R.hill)], [C15D_OBJ.act4]: [at(VIL, { x: 28, y: 41 })], [C15D_OBJ.miss]: [at(VIL, { x: 28, y: 41 })],
+  [C15D_OBJ.up]: [at(RUN, R.hill), { npc: 'c15c_x_doko' }], [C15D_OBJ.goal]: [at(RUN, R.hill), { npc: 'c15c_x_doko' }], // 走る 朝の 外に いる 時は ドコ（もどして くれる）
+  [C15D_OBJ.act4]: [at(VIL, { x: 28, y: 41 })], [C15D_OBJ.miss]: [at(VIL, { x: 28, y: 41 })],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });
 export const CH15D_OBJECTIVE_TALK = {

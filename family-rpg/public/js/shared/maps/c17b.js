@@ -27,7 +27,7 @@ const keeper = (id, x, y, show) => { const k = npc(id, '四角いひと', [x, y]
 const QUIET = GUESS17B.map((q) => cradle17(q.n));
 
 function buildHall() {
-  const rows = HALL_ROWS17B, m = base(C17B_MAP.cradle, C17B_CRADLE_NAME, rows, LEG, SAFE, { ...look, ground: TB.FLOOR, outside: 'c17hall', bg2d: '#141c20', bgm: C17B_TRACKS.cradle, air17: { motes: 1, tint: '255,214,150' }, cradles17: 1 });
+  const rows = HALL_ROWS17B, m = base(C17B_MAP.cradle, C17B_CRADLE_NAME, rows, LEG, SAFE, { ...look, ruraHere: true, ground: TB.FLOOR, outside: 'c17hall', bg2d: '#141c20', bgm: C17B_TRACKS.cradle, air17: { motes: 1, tint: '255,214,150' }, cradles17: 1 });
   for (const d of H.south) warp(m, d, C17A_MAP.room, { x: ROOM_POS17A.back.x, y: ROOM_POS17A.back.y + 2 }, 'down', after([], C17B.wake)); // 走る 間は、みんなが 着くまで 出ない（world/qv-scenes-c17b.js）
   for (const d of H.south) warp(m, { x: d.x, y: d.y - 1 }, C17A_MAP.room, { x: ROOM_POS17A.back.x, y: ROOM_POS17A.back.y + 2 }, 'down', after(C17B.act2));
   for (const x of [-1, 0, 1]) { const q = { x: H.door.x + x, y: H.door.y }; gate(m, q, x ? TB.FILL : TB.DOOR, x ? TB.DOOR_SIDE : TB.DOOR_ON, C17B.last); warp(m, q, C17B_MAP.garden, Y.arrive, 'up', after(C17B.last)); }
@@ -47,7 +47,7 @@ function buildHall() {
   return m;
 }
 function buildYard() {
-  const rows = YARD_ROWS17B, m = base(C17B_MAP.garden, C17B_GARDEN_NAME, rows, LEG, SAFE, { ...look, ground: TB.GRASS, outside: 'c17yard', bg2d: '#1c1c48', bgm: C17B_TRACKS.garden, air17: { motes: 1, tint: '196,176,255' }, sky17: [40, 24] });
+  const rows = YARD_ROWS17B, m = base(C17B_MAP.garden, C17B_GARDEN_NAME, rows, LEG, SAFE, { ...look, ruraHere: true, ground: TB.GRASS, outside: 'c17yard', bg2d: '#1c1c48', bgm: C17B_TRACKS.garden, air17: { motes: 1, tint: '196,176,255' }, sky17: [40, 24] });
   m.scenery = rows.flatMap((r, y) => [...r].map((ch, x) => (ch === 'g' && r[x - 1] === 'g' && r[x + 1] === 'g' && (x * 7 + y * 13 + ((x * y) % 5) * 3) % 17 === 0 ? { k: 'jtuft0', x: x + 0.5, y: y + 0.7 } : null)).filter(Boolean)); // 風に ゆれる 紫の 草（絵だけ。通れる）
   for (const d of Y.south) warp(m, d, C17B_MAP.cradle, H.doorIn, 'down');
   chests(m, YARD_CHESTS17B, C17B_CHEST_IDS.slice(3), C17B_CHESTS);
@@ -64,7 +64,7 @@ function buildYard() {
   return m;
 }
 function buildPast() {
-  const m = base(C17B_PAST, C17B_PAST_NAME, PAST_ROWS17B, LEG, SAFE, { ground: T.C15A_SAND, outside: 'c15sea', bg2d: '#1c6aa2', past17: 1 });
+  const m = base(C17B_PAST, C17B_PAST_NAME, PAST_ROWS17B, LEG, SAFE, { ground: T.C15A_SAND, outside: 'c15sea', bg2d: '#1c6aa2', past17: 1, noRura: { text: '今は、昔の海岸を見ている。\n少し、待とう', exit: true } });
   trig(m, 'c17b_past_event', { x: 0, y: 0, w: m.w, h: m.h });
   return m;
 }
@@ -80,6 +80,8 @@ export function attachC17b(maps, open = PART5_C17B_OPEN) {
     const q = { x: B.x + x, y: B.y }, i = q.y * r.w + q.x, g = { ...q, open: x ? TE.GATE_SIDE : TE.GATE_ON, closed: r.tiles[i], flag: C17B.start };
     r.gates.push(g); r.gateAt.set(i, g); warp(r, q, C17B_MAP.cradle, H.arrive, 'up', after(C17B.start));
   }
+  // 走りぬける 間だけは、糸・リレミト・羽で ぬけない（data/warp-kinds.js の noRura）
+  for (const id of [C17B_MAP.cradle, C17B_MAP.garden, C17A_MAP.room]) maps[id].noRura = { from: C17B.wake, until: C17B.act2, text: '船が起きる！　今は、森へ走ろう', exit: true };
   // 鉄の 森: 走りぬけた あとの 場面（とちゅうで 切れた 時は、広場の どこからでも）・空が 白く なったら、ロボットたちが 起きて いる
   const f = maps[C17A_MAP.iron], P = IRON_POS17A, [rx, ry, rw, rh] = P.plazaRect;
   for (const z of [{ x: P.door.x - 4, y: P.door.y + 1, w: 9, h: 11 }, { x: rx, y: ry, w: rw, h: rh }]) trig(f, 'c17b_sky_event', z, after(C17B.wake, C17B.act2));

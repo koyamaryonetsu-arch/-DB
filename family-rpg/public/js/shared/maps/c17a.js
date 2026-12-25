@@ -28,7 +28,7 @@ const look = { kind: 'dungeon', indoor: true, under16: 1, ground: TE.GROUND, out
 const inside = ([x0, y0, w, h], x, y) => x >= x0 && y >= y0 && x < x0 + w && y < y0 + h;
 
 function buildIron() {
-  const P = IRON_POS17A, rows = IRON_ROWS17A, m = base(C17A_MAP.iron, C17A_IRON_NAME, rows, LEG, SAFE, { ...look, bgm: C17A_TRACKS.iron, air17: { shafts: 1, motes: 1, tint: '255,238,184' } });
+  const P = IRON_POS17A, rows = IRON_ROWS17A, m = base(C17A_MAP.iron, C17A_IRON_NAME, rows, LEG, SAFE, { ...look, ruraHere: true, bgm: C17A_TRACKS.iron, air17: { shafts: 1, motes: 1, tint: '255,238,184' } });
   for (const x of [-1, 0, 1]) { const q = { x: P.door.x + x, y: P.door.y }; gate(m, q, x ? TE.FILL : TE.GATE, x ? TE.GATE_SIDE : TE.GATE_ON, C17A.pika); warp(m, q, C17A_MAP.room, ROOM_POS17A.arrive, 'up', after(C17A.pika)); act(m, q.x, q.y, 'c17a_x_gate', after([], C17A.pika)); }
   chests(m, IRON_CHESTS17A, C17A_CHEST_IDS.slice(0, 4), C17A_CHESTS);
   trig(m, 'c17a_forest_event', P.scene, after(C17A.start, C17A.forest));

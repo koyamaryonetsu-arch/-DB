@@ -242,6 +242,19 @@ for (const name of NAMES) {
     const how = {
       外へ: () => world.placeSession(bot.s, OUT.map, OUT.x + 0.5, OUT.y + 0.5, 'down', true),
       糸: () => bot.send({ t: 'svc', kind: 'useItem', id: 'guide_thread' }),
+      リレミト: () => {
+        // ルーラは 天井に ぶつかる だけ（MPも へらない・待った まま）→ リレミトで 出ると もどる
+        c.jobs.mage ||= { lv: 10, b: 999 };
+        c.mp = 20;
+        const map = bot.s.map, past = !!MAPS[map].past;
+        if (past) c.visited.p_hamlet = true;
+        bot.send({ t: 'menu', action: 'cast', id: 'rura', ref: 'self', place: past ? 'p_hamlet' : 'village' });
+        assert.match(bot.msgs.filter((m) => m.t === 'menuRes').pop().text, /天井に頭をぶつけた/);
+        assert.deepEqual([bot.s.map, c.mp], [map, 20]);
+        isHeld(h, who, 'ルーラの あと');
+        bot.send({ t: 'menu', action: 'cast', id: 'riremito', ref: 'self' });
+        assert.notEqual(bot.s.map, map, bot.msgs.filter((m) => m.t === 'menuRes').pop().text);
+      },
       '帰り道の羽（お祈りした 所）': () => bot.send({ t: 'menu', action: 'useItem', id: 'return_wing', place: 'pray' }),
       全滅: async () => endBattle(h, battle(h), false),
     };

@@ -5,18 +5,45 @@
 //               前の 版で もう 行った 人（visited に まだ ない 人）にも 出す
 //       cast … この 場所の わく（rect）の 中では、ダンジョンの 地図でも ルーラを 唱えられる（大地の下の ヒカリゴケの里 など）
 //   行った ことが ある か（c.visited）は 今までと 同じ（わくの 中に 入ると おぼえる。world.js の onEnterTile）
-//   ルーラを 唱えられる 所: フィールド（kind 'field'）・町の 地図（kind 'town'）の 町の わくの 中・cast の ある 場所の わくの 中
-//   （前は フィールド だけで、とまり木の島・月の都・ヒカリゴケの里の 中では「天井に頭をぶつけた」に なって いた）
+//   ルーラを 唱えられる 所（地図の 分け方は data/warp-kinds.js）: 地上・町・大地の下・空の 見える 島や 森・たてものの 中 なら どこでも。
+//     洞窟・塔・城の 中だけ 天井に ぶつかる（cast の ある 場所の わくの 中は べつ）。物語の とちゅうの 所（map.noRura）は しるしが 立つ まで だめ
+//   VILLAGES … SEA_PLACES に 入れない 小さな 村（町の わく・依頼・目を 覚ます 所の きまりは 変えない。行き先に 出る だけ）
 // world・client の どちらからも 読む（world の ファイルを import しない）
 import { MAPS } from '../maps/index.js';
 import { PLACES } from '../maps/overworld.js';
 import { SEA_PLACES } from '../maps/ch2.js';
+import { ruraMapOk, noRuraText } from './warp-kinds.js';
+import { C13A_MAP, C13A_VILLAGE_NAME } from '../maps/c13a-names.js';
+import { VILLAGE_POS13A } from '../maps/c13a-rows.js';
+import { C13B } from '../maps/c13b-flags.js';
+import { C13B_MAP, C13B_VILLAGE_NAME } from '../maps/c13b-names.js';
+import { VILLAGE_POS13B } from '../maps/c13b-rows.js';
+import { C13C } from '../maps/c13c-flags.js';
+import { C13C_MAP, C13C_VILLAGE_NAME } from '../maps/c13c-names.js';
+import { VILLAGE_POS13C } from '../maps/c13c-rows.js';
+import { C15C, C15C_MAP } from '../maps/c15c-flags.js';
+import { C16A, C16A_MAP, PART5_C16A_OPEN } from '../maps/c16a-flags.js';
+import { VAL_POS16A } from '../maps/c16a-rows.js';
+import { landName } from '../land-names.js';
+import { C15C_VILLAGE_NAME } from '../maps/c15c-names.js';
+import { VIL_POS15C } from '../maps/c15c-rows.js';
+
+// need の ない 村は、入ると おぼえる（world.js の onEnterTile）
+const vil = (map, name, p, need) => ({ name, map, x: p.x, y: p.y, ...(need ? { need } : {}) });
+export const VILLAGES = {
+  [C13A_MAP.village]: vil(C13A_MAP.village, C13A_VILLAGE_NAME, { x: VILLAGE_POS13A.arriveE.x - 1, y: VILLAGE_POS13A.arriveE.y }),
+  [C13B_MAP.village]: vil(C13B_MAP.village, C13B_VILLAGE_NAME, { x: VILLAGE_POS13B.arrive.x - 1, y: VILLAGE_POS13B.arrive.y }, C13B.village),
+  [C13C_MAP.village]: vil(C13C_MAP.village, C13C_VILLAGE_NAME, { x: VILLAGE_POS13C.arrive.x - 1, y: VILLAGE_POS13C.arrive.y }, C13C.village),
+  [C15C_MAP.village]: vil(C15C_MAP.village, C15C_VILLAGE_NAME, VIL_POS15C.arrive, C15C.start),
+  // 谷の 野営地（お湯が わいて、ドコの 店が 来てから。2つの 山の あいだ）。名前は 家族が つけた 谷の 名前
+  ...(PART5_C16A_OPEN ? { [C16A_MAP.valley]: { get name() { return landName('valley1') || '名もない谷'; }, map: C16A_MAP.valley, x: VAL_POS16A.sign.x + 1, y: VAL_POS16A.sign.y + 1, need: C16A.bath } } : {}),
+};
 
 const inRect = (x, y, r) => x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + r[3];
 
 // 今の 時代の 行き先の 表（id → 場所）
 export function ruraPlaceTable() {
-  return { ...PLACES, ...SEA_PLACES };
+  return { ...PLACES, ...SEA_PLACES, ...VILLAGES };
 }
 // その 人に 出す 行き先か（行った ことが ある・出す じょうけんの フラグが ある）
 // been … 行った ことの ある 場所の id の 集まり（Set か c.visited の 表）
@@ -31,11 +58,11 @@ export function ruraShown(id, been, flags) {
 export function ruraPlaceIds(been, flags) {
   return Object.keys(ruraPlaceTable()).filter((id) => ruraShown(id, been, flags));
 }
-// ルーラを 唱えられる 所か（mapId の x, y）。flags … その 人の フラグ（ある 時は、cast の 場所は need の あとだけ）
+// ルーラを 唱えられる 所か（mapId の x, y）。flags … 物語の もちぬしの フラグ（ある 時は、cast の 場所・noRura は その しるしを 見る）
 export function ruraCastOk(mapId, x, y, flags = null) {
   const m = MAPS[mapId];
-  if (!m) return false;
-  if (m.kind === 'field') return true;
+  if (!m || (flags && noRuraText(m, flags))) return false;
+  if (ruraMapOk(m)) return true;
   const tx = Math.floor(x), ty = Math.floor(y);
-  return Object.values(SEA_PLACES).some((p) => p.map === mapId && p.rect && (m.kind === 'town' || (p.cast && (!flags || !p.need || flags[p.need]))) && inRect(tx, ty, p.rect));
+  return Object.values(SEA_PLACES).some((p) => p.map === mapId && p.rect && p.cast && (!flags || !p.need || flags[p.need]) && inRect(tx, ty, p.rect));
 }

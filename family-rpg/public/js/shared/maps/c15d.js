@@ -110,7 +110,7 @@ const RUN = { K: T.C15A_THICK, a: T.C15A_TALL, g: T.C15A_GRASS, '*': T.C15A_FLOW
 function buildRun() {
   const P = RUN_POS15D, H = P.herd.y;
   const m = base(C15D_MAP.run, C15D_RUN_NAME, RUN_ROWS15D, RUN, {
-    bgm: C15D_TRACKS.ride, ground: T.C15A_GRASS, outside: 'c15grass', bg2d: '#4c9248', noRura: true, ride15: true,
+    bgm: C15D_TRACKS.ride, ground: T.C15A_GRASS, outside: 'c15grass', bg2d: '#4c9248', noRura: { until: C15D.clear, text: '相棒が、走りたがっている。東の丘まで、一緒に走ろう' }, ride15: true,
     // 首長の 群れ: 道の すぐ 北を、おなじ 方へ ゆっくり（足の 間も くぐれる）
     herd: { y: H, x0: P.herdX.x0, x1: P.herdX.x1, dir: 'right', list: [{ s: 0.68, off: 0 }, { s: 0.3, off: 9, dy: 2 }, { s: 0.6, off: 24, dy: -1.6 }, { s: 0.7, off: 46, dy: 0.6 }, { s: 0.3, off: 53, dy: 2.4 }, { s: 0.62, off: 70, dy: -1 }, { s: 0.66, off: 92, dy: 0.4 }] },
   });

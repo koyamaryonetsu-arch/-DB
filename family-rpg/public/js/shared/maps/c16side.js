@@ -32,7 +32,7 @@ export const RACE_ROWS16 = (() => {
 const LEG = { W: TB.CLIFF, k: TB.GROUND, g: TB.GEMFLOOR, '*': TB.FLOWER, p: TB.PATH, C: TB.GEM, c: TB.GEMS, r: TB.ROCK, T: TB.TREE, l: TB.LAMP_ON, L: TB.LAVA };
 export const CHEER16 = [[60, -1], [118, 1], [176, -1], [226, 1]]; // 岸の お湯で 応援する 竜（進んだ 長さ・岸の がわ）
 function buildRace() {
-  const m = base(RACE_MAP16, RACE_NAME16, RACE_ROWS16, LEG, 'safe:c16b', { ground: TB.GROUND, outside: 'c16rock', bg2d: '#3a2028', bgm: C16B_TRACKS.river, flow: 'n', race16: true, morning: {}, noRura: true });
+  const m = base(RACE_MAP16, RACE_NAME16, RACE_ROWS16, LEG, 'safe:c16b', { ground: TB.GROUND, outside: 'c16rock', bg2d: '#3a2028', bgm: C16B_TRACKS.river, flow: 'n', race16: true, morning: {}, noRura: { text: '溶岩すべりの、とちゅうだ' } });
   const home = { x: RACE_BACK16.x - 0.5, y: RACE_BACK16.y - 0.5 };
   for (const y of [0, RH - 1]) for (let x = 11; x <= 14; x++) warp(m, { x, y }, RACE_BACK16.map, home, 'down');
   CHEER16.forEach(([d, side], i) => { const y = Math.round(RACE16.Y0 - d), [a, b] = river16(y), cx = side < 0 ? a - 3 : b + 3;

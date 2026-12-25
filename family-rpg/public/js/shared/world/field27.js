@@ -16,7 +16,8 @@ import { partyOf } from './party.js';
 import { isDungeonMap, dungeonExit } from './escape.js';
 import { secretEscape } from './secret.js';
 import { SD_NAME } from '../data/secret.js';
-import { warpParty } from './travel.js';
+import { warpParty, warpOwner } from './travel.js';
+import { noExitText } from '../data/warp-kinds.js';
 import { rollGroup } from './monsters.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MONSTERS } from '../data/monsters.js';
@@ -117,6 +118,8 @@ export function castField27(world, s, caster, id, reply) {
       return reply(true, `${head}\nまばゆい光に包まれて、${SD_NAME}の入口へもどってきた！\n${note}`);
     }
     if (here.noEscape) return reply(false, `${head}\nしかし、不思議な力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
+    const wait = noExitText(here, warpOwner(world, s)?.flags);
+    if (wait) return reply(false, `${caster.name}は${a.name}を唱えようとした…。\n（${wait}）`);
     const to = dungeonExit(world, s);
     if (!to) return reply(false, `${head}\nしかし、出口が見つからない…`);
     const cost = mpCost(caster, id);

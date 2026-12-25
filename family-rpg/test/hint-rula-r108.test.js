@@ -213,14 +213,14 @@ test('第108回 ルーラ: ヒカリゴケの里・流れ星の窪地が 行き�
     assert.ok(ruraCastOk(d.map, d.x, d.y), `${id}: 着いた 所で また 唱えられる`);
   }
   assert.equal(MAPS.c9b_under.areaName(42, 34), 'ヒカリゴケの里');
-  // 大地の下の 里の 外（たてあなの 下）・ダンジョンの 中では 唱えられない
-  assert.equal(ruraCastOk('c9b_under', UNDER_POS.arrive.x + 0.5, UNDER_POS.arrive.y + 0.5), false);
+  // 大地の下は 里の 外でも 唱えられる（広く 歩ける「世界」）。ダンジョンの 中では 唱えられない
+  assert.equal(ruraCastOk('c9b_under', UNDER_POS.arrive.x + 0.5, UNDER_POS.arrive.y + 0.5), true);
   assert.equal(ruraCastOk('mine1', 19.5, 25.5), false);
-  assert.equal(ruraCastOk('c11b_back', 17.5, 40.5), false, '月の都の うらの 町は 今の まま');
-  // くぼ地・里の 中で 唱えられるのは、出す じょうけんの あとだけ（第1幕の とちゅうの くぼ地では 今までどおり）
-  assert.equal(ruraCastOk(RURA_CRATER9A, 12.5, 15.5, { c9_starfall: true }), false);
+  assert.equal(ruraCastOk('c11b_back', 17.5, 40.5), true, '月の都の うらの 町でも');
+  // くぼ地・里の 中でも、章の とちゅうから 唱えられる（行き先に 出るのは 今までどおり しるしの あと）
+  assert.equal(ruraCastOk(RURA_CRATER9A, 12.5, 15.5, { c9_starfall: true }), true);
   assert.equal(ruraCastOk(RURA_CRATER9A, 12.5, 15.5, { c9_act1: true }), true);
-  assert.equal(ruraCastOk('c9b_under', 42.5, 34.5, { c9_under: true }), false);
+  assert.equal(ruraCastOk('c9b_under', 42.5, 34.5, { c9_under: true }), true);
   assert.equal(ruraCastOk('c9b_under', 42.5, 34.5, { c9_village: true }), true);
 });
 
@@ -236,7 +236,7 @@ async function solo(seed) {
   return { world, bot, c };
 }
 
-test('第108回 ルーラ: 世界地図から ヒカリゴケの里へ 飛ぶ → 里の 中から ルーラで 村へ もどれる・里の 外では 天井に ぶつかる', async () => {
+test('第108回 ルーラ: 世界地図から ヒカリゴケの里へ 飛ぶ → 里の 中から ルーラで 村へ もどれる・里の 外でも 飛べる・洞窟では 天井に ぶつかる', async () => {
   const { world, bot, c } = await solo(10803);
   Object.assign(c.flags, Object.fromEntries(UPTO('c9_village').map((f) => [f, true])));
   c.visited = { village: true };
@@ -249,14 +249,22 @@ test('第108回 ルーラ: 世界地図から ヒカリゴケの里へ 飛ぶ �
   bot.send({ t: 'menu', action: 'cast', who: 'self', id: 'rura', place: 'village' });
   await bot.settle();
   assert.equal(bot.s.map, 'overworld', '里の 中では 唱えられる');
-  // 大地の下の 里の 外（たてあなの 下）では 天井に ぶつかる
+  // 大地の下の 里の 外（たてあなの 下）でも 飛べる
   world.placeSession(bot.s, 'c9b_under', UNDER_POS.arrive.x + 0.5, UNDER_POS.arrive.y + 0.5, 'down', true);
   await bot.settle();
   const mp = c.mp;
   bot.send({ t: 'menu', action: 'cast', who: 'self', id: 'rura', place: 'village' });
   await bot.settle();
-  assert.equal(bot.s.map, 'c9b_under');
-  assert.equal(c.mp, mp, 'MPは へらない');
+  assert.equal(bot.s.map, 'overworld');
+  assert.ok(c.mp < mp, 'MPを 使う');
+  // 大地の下の 洞窟（大王の 屋敷）の 中では 天井に ぶつかる
+  world.placeSession(bot.s, 'c9b_hall', 15.5, 21.5, 'up', true);
+  await bot.settle();
+  const mp2 = c.mp;
+  bot.send({ t: 'menu', action: 'cast', who: 'self', id: 'rura', place: 'village' });
+  await bot.settle();
+  assert.equal(bot.s.map, 'c9b_hall');
+  assert.equal(c.mp, mp2, 'MPは へらない');
   // 町の 地図（とまり木の島）でも 唱えられる
   world.placeSession(bot.s, 'c11a_perch', warpDest('c11a_perch').x, warpDest('c11a_perch').y, 'down', true);
   await bot.settle();
