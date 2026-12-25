@@ -673,6 +673,7 @@ export class ScriptRun {
           // 画面の 版が 古い 人は、知らない 章の 地図へ 入れない（shared/screen-maps.js）。進める 人なら 台本ごと やめる・家族なら その 人だけ のこる
           if (screenOld(this.init, map)) {
             tellScreenOld(w, this.init);
+            this.batch = [['fade', 'in']]; // まだ 送って いない 文・暗転は 見せない
             return this.abort();
           }
           for (const m of all.filter((q) => q.map !== map && screenOld(q, map))) {

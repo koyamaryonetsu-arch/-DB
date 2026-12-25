@@ -16,6 +16,7 @@ import { VIL_POS15C as V, COVE_POS15C as COVE } from '../public/js/shared/maps/c
 import { C15D, C15D_LINE, C15D_MAP } from '../public/js/shared/maps/c15d-flags.js';
 import { C15D_MARK } from '../public/js/shared/maps/c15d-names.js';
 import { RUN_POS15D as R, BONE_POS15D as BONE } from '../public/js/shared/maps/c15d-rows.js';
+import { SCRIPTS } from '../public/js/shared/data/story.js';
 import { sigFlag } from '../public/js/shared/drum-talk.js';
 import { MAPS, canStand } from '../public/js/shared/maps/index.js';
 import { C15B_OBJ, objective15b } from '../public/js/shared/data/story-c15b.js';
@@ -181,6 +182,13 @@ test('足音の 道: 王に においを かがれて いる 間に ほかの �
   const st = sc(world, c, 'c15d_hide').st; Object.assign(st, { ph: 'walk', k: { x: 40, y: BONE.lane, dir: 1, dist: 0, act: '' }, cx: 40, hit: { s: b.bot.s, t: 1300 } });
   world.placeSession(b.bot.s, C15C_MAP.village, V.arrive.x + 0.5, V.arrive.y + 0.5, 'up', true);
   await step(world, bots(P), 40); assert.equal(b.bot.s.map, C15C_MAP.village); assert.equal(st.hit, null, '遊びは つづく'); assert.equal(a.bot.s.map, C15D_MAP.bone);
+});
+
+test('卵の 箱・王の おじぎ: 品を もらう 所と「すんだ」しるしの 間に 切れ目が ない（切れても 2回 もらえない）', () => {
+  for (const [id, flags, done, item] of [['c15d_ship_event', [C15D.nest], C15D.egg, 'star_sand'], ['c15d_king_event', [C15D.egg, C15D_MARK.roar], C15D.king, 'silver_shard']]) {
+    const L = SCRIPTS[id]({ flag: (f) => flags.includes(f), char: { flags: {} } }), i = L.findIndex((q) => q[0] === 'item' && q[1] === item), j = L.findIndex((q) => q[0] === 'flag' && q[1] === done);
+    assert.ok(i > 0 && j > i && !L.slice(i, j).some((q) => q[0] === 'sync'), id);
+  }
 });
 
 test('丘の 夜: 幕の しるしだけ 付いて いる セーブも、章の おわりまで 行って 村へ もどる', async () => {

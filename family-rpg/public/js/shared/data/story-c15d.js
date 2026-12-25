@@ -211,7 +211,7 @@ const shipScene = () => [
   ...S(SP, 'うん。\nだから、この子、温かいんだよ。'),
   ...S(CZ, '早く、返しに行きましょう。\n…こんなに、待ってるんですから。'),
   ['item', 'star_sand', 12],
-  ...mark(C15D_MARK.ship), ...mark(C15D.egg), objStep(),
+  ['flag', C15D_MARK.ship], ...mark(C15D.egg), objStep(),
 ];
 
 // ───── カゲバシリの 群れ（谷の 奥の 手前）─────
@@ -300,7 +300,7 @@ const returnScene = (again) => [
   ...S(CZ, 'これ、絶対、\n「ありがとう」、ですよね。'),
   ...S(NO, '太鼓が無くても、分かるもんだな。'),
   ['item', 'star_shard', 15], ['item', 'silver_shard', 15],
-  ...mark(C15D_MARK.kneel), ...mark(C15D.king), objStep(),
+  ['flag', C15D_MARK.kneel], ...mark(C15D.king), objStep(),
   ['fade', 'out'], ...['king', 'bd', 'eg', 'fs', 'f2'].map((k) => ['remove', k]), ['guestHide', false], ['look'], ['fade', 'in'],
   ['bgm', 'resume'],
 ];
