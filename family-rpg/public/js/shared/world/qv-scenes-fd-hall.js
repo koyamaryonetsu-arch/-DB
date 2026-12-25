@@ -1,14 +1,14 @@
 // 家族ダンジョンの 終わりの 部屋（どの ダンジョンでも 同じ 物。endFd〈family-dungeon.js〉から）
 //   ならんで 喜ぶ（家族の 大きな 絵 … client/fd-view.js）→ 宝箱（1人 1つ）→ 下の とびらから 町へ
 import { addScenes } from './qv-scenes.js';
-import { FD_HALLS, FD_BOSS, fdOf, starMark } from '../data/family-dungeon.js';
+import { FD_HALLS, FD_BOSS, fdOf, starMark, timeText } from '../data/family-dungeon.js';
 import { HALL_ROOM } from '../maps/family-dungeon.js';
 import { fdRunOf, fdPrize } from './family-dungeon.js';
 
 const CHEER = 7000;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const at = ([x, y]) => ({ x: HALL_ROOM.x + x, y: HALL_ROOM.y + y });
-export const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`; };
+export const clock = (ms) => timeText(Math.max(0, Math.round(ms / 1000)));
 const boxes = (h) => { const q = at(HALL_ROOM.chest); return Array.from({ length: h.boxes }, (_, i) => ({ i, x: q.x + (i - (h.boxes - 1) / 2) * 1.6, y: q.y })); };
 const run = (g) => fdRunOf(g.k.world, g.os);
 const D = {
@@ -44,7 +44,7 @@ const D = {
     const h = g.st;
     return { t: 'クリア！', n: clock(h.ms), s: h.ph === 'cheer' ? '' : s && h.got.has(s.charId) ? '下のとびらから、帰れるよ' : '宝箱を、1人1つ開けよう！' };
   },
-  // 家族の 絵（画面いっぱい。だれが 見ても 同じ）
-  photo: (g) => { const r = run(g), d = fdOf(r?.game); return g.st.ph === 'cheer' && d ? { id: r.id, name: d.name, star: starMark(r.star), time: clock(g.st.ms), art: d.art, p: g.st.people } : null; },
+  // 家族の 絵（画面いっぱい。だれが 見ても 同じ。bt … 人ごとの いちばん 速い タイム { charId: [文, 新記録] }）
+  photo: (g) => { const r = run(g), d = fdOf(r?.game); return g.st.ph === 'cheer' && d ? { id: r.id, name: d.name, star: starMark(r.star), time: clock(g.st.ms), art: d.art, p: g.st.people, bt: Object.fromEntries(Object.entries(g.st.best || {}).filter(([, b]) => b[0]).map(([id, [sec, rec]]) => [id, [timeText(sec), rec]])) } : null; },
 };
 addScenes(Object.fromEntries(FD_HALLS.map((map) => [map, { ...D, map }])));

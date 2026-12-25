@@ -454,12 +454,31 @@ export class SideGame {
     }
   }
 
+  // ボタンで かくれる はば [左, 右]（マス）。ボタンの 場所は 設定（左きき・片手）で かわるので、画面から はかる。PC など、ボタンが ない 時は 0
+  hidden(now) {
+    const P = this.hide ||= { t: -9e9, l: 0, r: 0 };
+    if (now - P.t > 500 || P.w !== this.W) {
+      Object.assign(P, { t: now, w: this.W, l: 0, r: 0 });
+      for (const id of ['btn-a', 'btn-b']) { const q = document.getElementById(id)?.getBoundingClientRect(); if (!q?.width) continue; if (q.left + q.width / 2 > this.W / 2) P.r = Math.max(P.r, this.W - q.left); else P.l = Math.max(P.l, q.right); }
+    }
+    const max = this.W * 0.4; return [Math.min(max, P.l) / this.u, Math.min(max, P.r) / this.u];
+  }
+
+  // カメラの 左はし（マス）
+  camX(vw, tall, now) {
+    const s = this.st, b = s.b, Z = s.L.stages[s.stage];
+    // よこ持ちは、A・B ボタンの ある はしを「見えない 所」と 数えて、のこりの まん中に
+    const [pl, pr] = tall ? [0, 0] : this.hidden(now), see = vw - pl - pr;
+    let gx = b.x + b.face * (tall ? 1.1 : 2) + cl(b.vx * 0.12, -1, 1) - see / 2;
+    if (!tall && s.ph === 'boss' && this.bo) { const X = this.bo.x; gx = cl(gx, X + 2.6 - see, X - 2.6); gx = cl(gx, b.x + 2.5 - see, b.x - 2.5); } // よこ持ちの ボス戦: ボスが 見える 所へ 要る 分だけ よせる（自分は いつも 見える）
+    return (Z.x1 - Z.x0 < see ? (Z.x0 + Z.x1 - see) / 2 : cl(gx, Z.x0, Z.x1 - see)) - pl;
+  }
+
   // ───── 絵 ─────
   draw(dt, now) {
     const s = this.st, x = this.x, k = this.k, L = s.L, Z = L.stages[s.stage], b = s.b, t = this.srv(), T = THEMES[Z.theme];
     const vw = this.W / this.u, vh = this.H / this.u, tall = this.H > this.W * 1.1, down = tall ? Math.min(0.64, 1 - 235 / this.H) : 0.8; // 足もとを 画面の どこに おくか（たて持ちは ボタンの 上）
-    // カメラ
-    let gx = b.x + b.face * (tall ? 1.1 : 2) + cl(b.vx * 0.12, -1, 1) - vw / 2; gx = Z.x1 - Z.x0 < vw ? (Z.x0 + Z.x1 - vw) / 2 : cl(gx, Z.x0, Z.x1 - vw);
+    const gx = this.camX(vw, tall, now);
     const foot = b.ground || s.down ? b.y : Math.max(b.y, Math.min(s.cam?.f ?? b.y, b.y + 3.2)); let gy = foot - vh * down;
     gy = cl(gy, -vh * 0.5, SIDE_H - 3 + (1 - down) * vh - vh + 0.0); if (!s.cam) s.cam = { x: gx, y: gy, f: foot };
     s.cam.f = foot; s.cam.x += (gx - s.cam.x) * (1 - Math.exp(-dt / 130)); s.cam.y += (gy - s.cam.y) * (1 - Math.exp(-dt / 190));
