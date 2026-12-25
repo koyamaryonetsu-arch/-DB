@@ -12,7 +12,7 @@ import { C15B_MAP } from './c15b-flags.js';
 import { C15C_MAP } from './c15c-flags.js';
 import { C15C_FOLK } from './c15c-names.js';
 import { C15D, C15D_NEED, C15D_MAP, C15D_MAP_IDS, C15D_TRACKS, C15D_TABLE, C15D_BATTLE, C15D_SHOP, PART5_C15D_OPEN } from './c15d-flags.js';
-import { C15D_MARK, C15D_CHEST_IDS, C15D_BONE_NAME, C15D_ROAD_NAME, C15D_DEEP_NAME, C15D_RUN_NAME } from './c15d-names.js';
+import { C15D_MARK, C15D_MISSED, C15D_CHEST_IDS, C15D_BONE_NAME, C15D_ROAD_NAME, C15D_DEEP_NAME, C15D_RUN_NAME } from './c15d-names.js';
 import { ENCOUNTER_TABLES } from '../data/encounters.js';
 import { MEDAL_SPOT_BY_ID } from './casino.js';
 import { swapMedalId } from '../data/chest-swap.js';
@@ -112,6 +112,7 @@ function buildRun() {
     herd: { y: H, x0: P.herdX.x0, x1: P.herdX.x1, dir: 'right', list: [{ s: 0.68, off: 0 }, { s: 0.3, off: 9, dy: 2 }, { s: 0.6, off: 24, dy: -1.6 }, { s: 0.7, off: 46, dy: 0.6 }, { s: 0.3, off: 53, dy: 2.4 }, { s: 0.62, off: 70, dy: -1 }, { s: 0.66, off: 92, dy: 0.4 }] },
   });
   trig(m, 'c15d_hill_event', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, after(C15D_MARK.goal, C15D.clear)); // 名前・夜の とちゅうで 切れた 時も、つづきから
+  trig(m, 'c15d_hill_again', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, after([C15D.clear, C15D_MISSED])); // 見のがした 話の つづき
   // 章の おわりの あと: いつでも 帰れる・もう一度 走れる
   for (const [i, x, y] of [[0, P.arrive.x - 1, P.arrive.y - 2], [1, P.hill.x + 3, P.hill.y - 1]]) m.npcs.push(npc(`c15d_doko${i}`, C15C_FOLK.doko.name, [x, y], C15C_FOLK.doko.art, 'c15d_doko', { dir: 'down', show: after(C15D.act4) }));
   act(m, P.hill.x + 1, P.hill.y - 2, 'c15d_plate_hill1', after(C15D.ride));

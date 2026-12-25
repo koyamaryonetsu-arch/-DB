@@ -21,7 +21,7 @@ export const C15D_MEDAL = { [C15D_PACK]: 'boss_c15d_pack', [C15D_KING]: 'boss_c1
 //   few・bare・solo・monK・dmgK・spdK … 前の 幕と おなじ（人数で 合わせる）
 const PACK = {
   kind: 'pack', call: { first: 2, every: 3, wait: 420, hit: 0.6, rest: 2, restWait: 120, rested: 1.45 },
-  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
+  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.92], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },
@@ -32,7 +32,7 @@ const PACK = {
 const KING = {
   kind: 'king', jaw: { first: 2, every: 3, wait: 520, needBy: [1, 2, 2, 3, 3], hit: 0.85, near: 0.22, rest: 3, restWait: 110, rested: 1.5 },
   half: { at: 0.5, floor: 0.4, soon: 78, heal: 0.4, weak: 0.82, wait: 120, look: 4 },
-  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
+  few: { hp: [0.85, 0.72, 0.8, 0.92, 0.92], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
   monK: { hp: 0.06, atk: 0.04 },

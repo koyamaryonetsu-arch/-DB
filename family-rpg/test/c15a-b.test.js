@@ -1,6 +1,7 @@
 // 第5部 第1章 第1幕「大きな足跡」戦いの 係の テスト（docs/plan-part5.md の 3・さいごの「実装メモ（第1章 第1幕 戦いと 品）」）
 // ・名前の 約束・魔物 8しゅ・大ガニの はさみうち・ヤドロックの 貝の 着がえ・オート・強さ・店の ランク 20・見た目の 品・経験値・ヒント・絵・しるし・文字
 import { test } from 'node:test';
+import { catchCurve, CATCH_CURVE } from '../public/js/shared/data/exp-slow.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Battle } from '../public/js/shared/battle.js';
@@ -17,7 +18,6 @@ import { MONSTER_RANKS } from '../public/js/shared/data/monster-ranks.js';
 import { BOSS_HINTS, BOSS_HINT_WHO } from '../public/js/shared/data/boss-hints.js';
 import { sdMonsterPool } from '../public/js/shared/data/secret.js';
 import { SHOP_RANK_K } from '../public/js/shared/data/shop-rank.js';
-import { catchCurve, CATCH_CURVE } from '../public/js/shared/data/exp-slow.js';
 import { C15A_BATTLE, C15A_TABLE, C15A_LV, C15A_MON_NAMES, C15A_REGION } from '../public/js/shared/maps/c15a-flags.js';
 import { MONSTERS_C15A, C15A_MINIONS, C15A_TWIN, C15A_TWIN2, C15A_HERMIT } from '../public/js/shared/data/monsters-c15a.js';
 import { C15A_ABILITIES, RAISE, SNAP, DIZZY, TIGHT, OFF, ON } from '../public/js/shared/data/abilities-c15a.js';
@@ -209,9 +209,9 @@ test('品: 店の ランク 20（武器 10・防具 7。★1・職業の ★5 �
   for (const [id, sp] of [[BIG_PEARL, C15A_TWIN], [SHELL_CHIP, C15A_HERMIT]]) assert.ok(ITEMS[id].type === 'mat' && FX_BY_MAT[id] && MONSTERS[sp].drops.bonus.includes(id), id);
 });
 
-test('経験値: Lv152 までは 追いつきの へらし方が 前と 同じ・Lv153 から 少し ゆるい', () => {
-  for (const lv of [100, 130, 152]) assert.equal(catchCurve(lv), CATCH_CURVE);
-  assert.ok(catchCurve(153) < CATCH_CURVE);
+test('経験値: Lv156 までは 追いつきの へらし方が 前と 同じ・Lv157 から 少し ゆるい', () => {
+  for (const lv of [100, 130, 152, 156]) assert.equal(catchCurve(lv), CATCH_CURVE);
+  assert.ok(catchCurve(157) < CATCH_CURVE);
 });
 
 test('負けた 時の ヒント・札（下の 方に 1つずつ）・大きな 知らせ（16字まで）', () => {

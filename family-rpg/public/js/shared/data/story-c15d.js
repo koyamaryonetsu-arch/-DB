@@ -9,7 +9,7 @@ import { C15B_MAP } from '../maps/c15b-flags.js';
 import { C15C_MAP } from '../maps/c15c-flags.js';
 import { VIL_POS15C as V } from '../maps/c15c-rows.js';
 import { C15D, C15D_NEED, C15D_MAP, C15D_BATTLE, C15D_TRACKS, C15D_ACT_TITLE, C15D_SHOP, C15D_GO_OBJ, C15D_END_OBJ } from '../maps/c15d-flags.js';
-import { C15D_MARK, SADDLES } from '../maps/c15d-names.js';
+import { C15D_MARK, C15D_MISSED, SADDLES } from '../maps/c15d-names.js';
 import { BONE_POS15D as B, DEEP_POS15D as E, RUN_POS15D as R } from '../maps/c15d-rows.js';
 import { D } from './story-c15c.js';
 import { CREW_TALK15D, crewStage, crewLook } from './c15d-crew.js';
@@ -51,7 +51,7 @@ export const C15D_OBJ = {
 export const C15D_OBJ_ALL = Object.values(C15D_OBJ);
 const ORDER = [[C15D.act4, 'act4'], [C15D_MARK.goal, 'goal'], [C15D_MARK.up, 'up'], [C15D.king, 'king'], [C15D.egg, 'egg'], [C15D.nest, 'nest'], [C15D.hide, 'hide'], [C15D_MARK.road, 'road'], [C15D_MARK.gate, 'gate'], [C15D.start, 'start']];
 export const objective15d = (has) => C15D_OBJ[ORDER.find(([f]) => has(f))?.[1] || 'go'];
-const objStep = () => ['call', async (run) => { const c = run.owner.char; await run.runSteps([['objective', objective15d((f) => !!c.flags?.[f])]]); }];
+const objStep = () => ['call', async (run) => { const c = run.owner.char; if (c.flags?.[C15D.clear] && c.objective && !C15D_OBJ_ALL.includes(c.objective)) return; /* 章の あとで 見直す 時、先の 目標を もどさない */ await run.runSteps([['objective', objective15d((f) => !!c.flags?.[f])]]); }];
 
 // 見た目の 品 6こ（C15D_FUN。別々の 所で 1つずつ・いっしょに いる 人 みんな・1人 1回。c.quests.c15dFun に 1ビットずつ）と、記念の お守り（7ビット目）
 //   発掘隊のぼうし … うずまき化石 / きぐるみ … 頭の 化石 / 肉のバット … 村の 料理の 人 / 大あごのぼうし・ぬいぐるみ … クリアの あとの 村 / 花かんむり … もう一度 走った 丘
@@ -347,7 +347,23 @@ const morningScene = () => {
     ['bgm', 'resume'],
   ];
 };
+// ───── 丘から 章の おわりまで: 物語の もちぬし（リーダー）が 見て いない 間に、家族が 先へ 進んだ 時（通信が 長く 切れた）─────
+//   しるしは もちぬしに 付くので、そのままだと 残りの 話を もう 見られない → 見のがした 所（c.quests.c15dMiss … 1 丘・2 名前・3 夜・4 おわり）と しるし C15D_MISSED を のこし、
+//   朝の 草の 海へ 来た 時（c15d_hill_again）か、オオドンに 話した 時に、そこから 見られる（品・くら・名前は 2つに ならない）。さいごまで 見たら 消す
+const note = (n) => ['call', (run) => {
+  const o = run.owner, c = o.char, here = run.everyone.includes(o) && !o.away && o.runId === run.id;
+  if (!here && !run.missed15) { run.missed15 = true; if (!missAt(c)) { (c.quests ||= {}).c15dMiss = run.seen15 || n; c.flags[C15D_MISSED] = true; } }
+  if (here && !run.missed15) { run.seen15 = n; if (n === 5) { delete c.quests?.c15dMiss; delete c.flags[C15D_MISSED]; } }
+  run.world.markDirty();
+}];
+const missAt = (c) => (c?.flags?.[C15D_MISSED] ? Math.max(1, Math.min(4, Number(c.quests?.c15dMiss) || 1)) : 0);
+const missOf = (x) => (x.flag(C15D_MISSED) ? Math.max(1, Math.min(4, Number(x.quest('c15dMiss')) || 1)) : 0);
+const missScene = (n) => [
+  ...(n < 3 ? [['fade', 'out'], ['night', 'day'], ['teleport', RUN, R.hill.x - 3, R.hill.y + 2, 'right'], ['look'], ['fade', 'in'], ['night']] : []),
+  ...[rideEnd, hillScene, nightScene, clearScene][n - 1](),
+];
 const rideEnd = () => [
+  note(1),
   ...N('丘のてっぺんで\n{buddy}が止まった。', '朝日が真っ直ぐ、\nみんなの顔に当たる。'),
   ...mark(C15D_MARK.goal),
   ...S(SP, '見て。後ろ！'),
@@ -364,6 +380,7 @@ const rideEnd = () => [
 ];
 // 丘に 名前を つける（とちゅうで 切れても ここから）→ 夜へ
 const hillScene = () => [
+  ['sync'], note(2),
   ...S(SP, 'この丘にも、名前、付けようよ。\nみんなで、最初に着いた丘！'),
   ['nameLand', 'hill1', {}],
   saddlesForAll(), ['sfx', 'item'],
@@ -377,7 +394,7 @@ const hillScene = () => [
 const nightScene = () => {
   const h = R.hill;
   return [
-    ['bgm', null], ['fade', 'out'], ['night', true], ['guestHide', true], ['teleport', RUN, h.x - 3, h.y + 2, 'up'],
+    note(3), ['bgm', null], ['fade', 'out'], ['night', true], ['guestHide', true], ['teleport', RUN, h.x - 3, h.y + 2, 'up'],
     bd(h.x - 0.6, h.y + 2.4, 'left', 'sit'), put('sky15', 'c15dx_sky', h.x, h.y), ['look', h.x - 2, h.y - 2.4], ['wait', 500], ['bgm', C15D_TRACKS.last], ['fade', 'in'],
     ...N('その日は一日中走って、\n夜も丘の上にいた。', '{buddy}のおなかにもたれると\n空しか見えない。'),
     ['wait', 900],
@@ -406,13 +423,14 @@ const nightScene = () => {
 };
 // 章の おわり → 村へ（しるしだけ 先に 付いて 切れた 人も ここから）
 const clearScene = () => [
+  note(4),
   ...mark(C15D.clear), objStep(),
   ['bgm', C15D_TRACKS.title],
   ['chapter', C15D_TITLE.chapter, '完'],
   ['fade', 'out'], ...['bd', 'sky15', 'star15'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['night'],
   ['teleport', VIL, 23, 36, 'down'], ['spawn', VIL, V.arrive.x, V.arrive.y], ['fade', 'in'],
   ...D('oodon', 'よく帰った、客人！\nわしらは、もう、足音の主を知っている。'),
-  ['bgm', 'resume'],
+  ['sync'], note(5), ['bgm', 'resume'],
 ];
 const rideAgainEnd = () => [
   ...N('丘に着いた。\n今日の朝日も一番だ。'),
@@ -462,6 +480,7 @@ const folk = (k, old) => (x) => {
   if (k === 'nurse') { const rest = old(x).filter((s) => s[0] === 'choice'); return [...D(k, TALK15D[k][now]), ...rest]; }
   if (k === 'cook') { const more = gift.length ? [] : old(x).filter((s) => s[0] === 'choice'); return [...D(k, TALK15D[k][now]), ...gift, ...more]; }
   if (k === 'master') return [...D(k, TALK15D[k][now], TALK15D[k].shop), ['shop', C15D_SHOP]];
+  if (k === 'oodon' && now === 'e' && missOf(x)) return [...D(k, '客人。あの丘での話、\n終わりまで、聞いておらんな。'), ['choice', '丘での話の続きを、見る？', ['見る', '後で'], [missScene(missOf(x)), []]]];
   if (k === 'oodon') return [...D(k, TALK15D[k][now]), ...(now === 'e' ? keepsake(x) : []), ...(x.flag(C15D_MARK.gate) ? valleyAsk() : [])];
   if (k === 'doko' && now === 'e') return [...D(k, TALK15D[k].e), ...rideAsk(x)];
   return [...D(k, TALK15D[k][now]), ...gift];
@@ -483,7 +502,8 @@ export function c15dScripts(open) {
     c15d_pack_event: on((x) => (x.flag(C15D.egg) && !x.flag(C15D_MARK.pack) ? [see('pack'), ...packScene(!seen(x, 'pack'))] : [])),
     c15d_king_event: on((x) => (!x.flag(C15D.egg) || x.flag(C15D.king) ? [] : x.flag(C15D_MARK.roar) ? returnScene(true) : [see('king'), ...kingScene(!seen(x, 'king'))])),
     c15d_morning_event: on((x) => (x.flag(C15D.king) && !x.flag(C15D_MARK.up) ? morningScene() : [])),
-    c15d_hill_event: on((x) => (!x.flag(C15D_MARK.goal) || x.flag(C15D.clear) ? [] : x.flag(C15D.act4) ? clearScene() : x.flag(C15D.ride) ? nightScene() : hillScene())),
+    c15d_hill_event: on((x) => (!x.flag(C15D_MARK.goal) || x.flag(C15D.clear) ? [] : missOf(x) ? missScene(missOf(x)) : x.flag(C15D.act4) ? clearScene() : x.flag(C15D.ride) ? nightScene() : hillScene())),
+    c15d_hill_again: on((x) => (x.flag(C15D.clear) && missOf(x) ? missScene(missOf(x)) : [])), // 見のがした 話の つづき
     c15d_plate_hill1: () => [['nameLand', 'hill1', { rename: true }]],
     c15d_doko: on((x) => [...D('doko', '朝の草の海、全部、わたしたちのだ！\n…競走、する？'), ...rideAsk(x, true)]),
     c15d_x_sign: on(() => [...N('板に足跡の絵が三つ。\n大、もっと大、とても大。'), ...N('とても大、の所にだけ\nたくさんの丸が付いている。'), ...homeAsk()]),
@@ -495,7 +515,7 @@ export function c15dScripts(open) {
     c15d_x_skull: on((x) => (gotFun(x, 'c15df_kigu') ? N('頭の骨の中は、すずしくて静かだ。\n昼寝に、ちょうどいい。') : [...N('頭の骨の中に、骨が立っている。\n…布だ。背中にボタンがある。'), ...S(NO, 'だれが着るんだ、これ。\n…おい、こっちを見るな。'), giveFun15d('c15df_kigu')])),
   };
 }
-export const CH15D_STORY_SCRIPTS = ['c15d_start_event', 'c15d_gate_event', 'c15d_road_event', 'c15d_nest_event', 'c15d_ship_event', 'c15d_pack_event', 'c15d_king_event', 'c15d_morning_event', 'c15d_hill_event', 'c15d_doko'];
+export const CH15D_STORY_SCRIPTS = ['c15d_start_event', 'c15d_gate_event', 'c15d_road_event', 'c15d_nest_event', 'c15d_ship_event', 'c15d_pack_event', 'c15d_king_event', 'c15d_morning_event', 'c15d_hill_event', 'c15d_hill_again', 'c15d_doko'];
 
 const at = (map, p, o = {}) => ({ map, x: p.x, y: p.y, ...o });
 const sea = at(C15B_MAP.sea, { x: 94, y: 40 }), toB = [sea, at(BONE, B.gateScene)], road = [sea, at(BONE, { x: 21, y: 30 }), at(BONE, B.goal)], deep = [...road, at(BONE, B.north[1]), at(DEEP, { x: 24, y: 33 })];
@@ -527,5 +547,6 @@ export function applyCh15d(SCRIPTS, STORY_SCRIPTS, { open = false } = {}) {
   if (!open) return;
   // 村の 人: 話が すすむと、ひとことが かわる（applyCh15c が 毎回 もとの 台本を 入れた すぐ あとに つつむ）
   for (const k of Object.keys(TALK15D)) { const id = `c15c_v_${k}`, old = SCRIPTS[id]; SCRIPTS[id] = Object.assign(folk(k, old), old); }
+  SCRIPTS.c15c_v_oodon.storyIf = (x) => x.flag(C15D.act4) && !!missOf(x); // つづきは みんなで 見る
 }
 mergeBossHints({}, { retry: { [C15D_BATTLE.pack]: 'c15d_pack_event', [C15D_BATTLE.king]: 'c15d_king_event' }, who: { [C15D_BATTLE.pack]: NO, [C15D_BATTLE.king]: NO } });

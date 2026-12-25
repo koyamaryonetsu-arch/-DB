@@ -274,8 +274,8 @@ export function qvTouch(world, s, sym) {
 
 // ───────────── だいほんから よぶ しくみ（data/quests-v2-scripts.js の QV_HOOKS）─────────────
 // 卵（ここだけの 超レアの 卵。いっしょに いる みんなに 1こずつ）
-QV_HOOKS.egg = (run, e) => {
-  for (const m of run.everyone) {
+QV_HOOKS.egg = (run, e, to) => { // to 'away' … 遊びの 終わりに ちょうど 切れて いた 人にも（scripts.js の owed）
+  for (const m of to === 'away' ? run.owed : run.everyone) {
     const got = grantEgg(run.world, m.char, { theme: e.theme }, m.char.level || 1);
     if (!got) {
       run.say(`${m.char.name}は、卵がいっぱいで、もらえなかった…`);

@@ -58,9 +58,9 @@ export const laterSteps = (q) => [
 ];
 
 // 乗り物を もらう（いっしょに いる みんな。もう 持って いたら そのまま）
-function vehicleGift(id) {
+function vehicleGift(id, to) {
   return ['call', (run) => {
-    for (const m of run.everyone) {
+    for (const m of to === 'away' ? run.owed : run.everyone) {
       const c = m.char;
       if (!Array.isArray(c.vehicles)) c.vehicles = [];
       if (!c.vehicles.includes(id)) c.vehicles.push(id);
@@ -76,8 +76,8 @@ export function rewardSteps(q, to) {
     ['flag', qvFlag.done(q.id)], ['unflag', qvFlag.on(q.id)],
     ...(r.gold ? [['gold', r.gold, to]] : []),
     ...(r.items || []).map(([id, n]) => ['item', id, n, to]),
-    ...(r.vehicle ? [vehicleGift(r.vehicle)] : []),
-    ...(r.egg ? [['call', (run) => QV_HOOKS.egg?.(run, r.egg)]] : []),
+    ...(r.vehicle ? [vehicleGift(r.vehicle, to)] : []),
+    ...(r.egg ? [['call', (run) => QV_HOOKS.egg?.(run, r.egg, to)]] : []),
     ['sfx', 'sparkle'],
     ['call', (run) => {
       const c = owner(run);

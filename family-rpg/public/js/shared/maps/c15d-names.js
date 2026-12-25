@@ -15,6 +15,8 @@ export const C15D_MARK = {
   up: 'c15d_m7', // 相棒の 背中に 乗った（朝）
   goal: 'c15d_m8', // 丘に 着いた
 };
+// 丘から 章の おわりまでの 話を、リーダーが 見のがした（quests.c15dMiss に どこから。story-c15d.js の note）
+export const C15D_MISSED = 'c15d_missed';
 // 相棒の くら（1人 1つ。quests.c15dSad に 番号）
 export const SADDLES = [null, { id: 'c15_buddy_ride', name: '赤いくら', art: 'c15dx_sad_1' }, { id: 'c15_buddy_ride_ao', name: '青いくら', art: 'c15dx_sad_2' }, { id: 'c15_buddy_ride_mi', name: '緑のくら', art: 'c15dx_sad_3' }];
 export const saddleOf = (c) => SADDLES[Number(c?.quests?.c15dSad) || 0]?.id || null;

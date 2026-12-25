@@ -4,6 +4,9 @@
 //   node --test test/c15-gifts.test.js
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { QV_MEET } from '../public/js/shared/data/quests-v2.js';
+import { rewardSteps } from '../public/js/shared/data/quests-v2-scripts.js';
+import { goods, diff } from './c15-goods.mjs';
 import { player15 } from './c15a-play.js';
 import { fixedWorld, play } from './c9a-play.js';
 import { SCRIPTS } from '../public/js/shared/data/story.js';
@@ -28,17 +31,6 @@ const LINE = [...FA.C15A_LINE, ...FB.C15B_LINE, ...FC.C15C_LINE, ...FD.C15D_LINE
 const MARK = [NA.C15A_MARK, NB.C15B_MARK, NC.C15C_MARK, ND.C15D_MARK].flatMap((m) => Object.values(m)).filter((v) => typeof v === 'string');
 const QV = ['a14', 'a15', 'a16', 'a21', 'a22', 'a23', 'a24', 'a25', 'a26'];
 export const IDS = Object.keys(SCRIPTS).filter((id) => /^c15/.test(id) || /^qv_a(1[456]|2[1-6])_/.test(id));
-
-// 持って いる 物（品・お金・大事な物・乗り物・卵・仲間）
-export function goods(c) {
-  const o = { gold: c.gold || 0 }, add = (k, n = 1) => { o[k] = (o[k] || 0) + n; };
-  for (const q of c.items || []) add(q.id, q.n || 1);
-  for (const k of c.keyItems || []) add(`大事 ${k}`);
-  for (const k of c.vehicles || []) add(`乗り物 ${k}`);
-  add('卵', (c.eggs || []).length + (c.eggBox || []).length); add('仲間', (c.companions || []).length + (c.storage || []).length);
-  return o;
-}
-export const diff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => (a[k] || 0) !== (b[k] || 0)).map((k) => `${k} ${a[k] || 0}→${b[k] || 0}`);
 
 // k番目の 切れ目で 切る（0 … 切らない）
 const cutter = { at: 0, n: 0, fought: false, on: false };
@@ -130,6 +122,31 @@ test('より道・拾い物・町の 人・章の 場面: どの 文で 切れ�
   assert.deepEqual(bad, []);
   assert.deepEqual(stuck, []);
   assert.deepEqual(PAID.filter((id) => !paid.includes(id)), [], 'ごほうびの 出る 所を 本当に 見て いる');
+});
+
+test('より道の 遊びの ごほうび（乗り物・卵・品・お金）は、終わりに 切れて いた リーダー・家族にも 1つずつ。切れなかった 時と 同じ', async () => {
+  let vehicle = 0, egg = 0;
+  for (const [i, q] of QV_MEET.entries()) {
+    const got = [];
+    for (const who of [null, 0, 1]) {
+      const w = fixedWorld(9200 + i, { offline: false }), P = [];
+      for (const n of ['ソラ', 'ハナ']) P.push(await player15(w, n, 'c15_act1'));
+      joinParty(w, P[0].bot, P[1].bot);
+      for (const p of P) { p.c.vehicles = []; p.c.eggs = []; p.c.eggBox = []; }
+      P[0].c.flags[`q${q.id}s`] = true;
+      const g0 = P.map((p) => goods(p.c)), here = P.filter((_, k) => k !== who);
+      if (who !== null) { P[who].bot.queue = []; w.disconnect(P[who].bot.s, P[who].bot.conn); }
+      const run = new ScriptRun(w, here[0].bot.s, here.map((p) => p.bot.s), rewardSteps(q, 'away'), { owner: P[0].bot.s });
+      let done = false; run.start().then(() => { done = true; });
+      for (let t = 0; t < 400 && !done; t++) { for (const p of here) p.bot.flushQueue(); await tickN(w, 1); }
+      assert.ok(done, q.id);
+      got.push(P.map((p, k) => diff(g0[k], goods(p.c)).sort().join()));
+      if (q.reward.vehicle) { vehicle++; for (const p of P) assert.deepEqual(p.c.vehicles, [q.reward.vehicle], q.id); }
+      if (q.reward.egg) { egg++; for (const p of P) assert.equal((p.c.eggs || []).length + (p.c.eggBox || []).length, 1, q.id); }
+    }
+    assert.deepEqual(got[1], got[0], `${q.id} リーダーが 切れた`); assert.deepEqual(got[2], got[0], `${q.id} 家族が 切れた`);
+  }
+  assert.ok(vehicle >= 9 && egg >= 3, `${vehicle} ${egg}`);
 });
 
 for (const [name, at, start] of [['食べっこ', 'c15c_feast', (k) => k.all(C15C_HOOKS.feastEnd(8, false))], ['足音の 道', 'c15d_hide', (k) => k.all(C15D_HOOKS.hideEnd())], ['セッション（より道）', 'a24', (k) => k.finish([])]]) {

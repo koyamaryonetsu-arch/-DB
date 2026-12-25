@@ -117,10 +117,12 @@ export function legendKey(it) {
   }
 }
 export const legendStat = (it) => (it?.type === 'weapon' ? 'atk' : 'def');
+// 第154回: 第5部からの 品（id が c15…・c16…・c17…）は はかりに 入れない（前から ある 伝説の 品の 強さが、章が ふえても 変わらない ように。test/strength-same.test.js）
+const PART5_ID = /^c1[5-9]/;
 export function topOfKind(table) {
   const top = {};
-  for (const it of Object.values(table)) {
-    if (!it || it.base || it.work) continue;
+  for (const [id, it] of Object.entries(table)) {
+    if (!it || it.base || it.work || PART5_ID.test(id)) continue;
     const key = legendKey(it);
     if (!key) continue;
     const v = it[legendStat(it)] || 0;
