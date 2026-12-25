@@ -61,7 +61,7 @@ const pic = (k, f) => { const [w, h, fn] = PIC[k]; return once(`${k}|${f}`, () =
 
 // 卵の のった 葉の 船（n … 1 近い・2・3 遠い）・葉の 上の 卵
 const egg = () => paintC15Buddy('c15_egg', 'down', 0).done, sheet = (w, h) => { const p = new Painter(w * 8, h * 8); p.res = 8; return p; };
-const boat = (n, f) => once(`boat${n}|${f}`, () => { const k = [0, 1, 0.6, 0.34][n], p = sheet(72, 42), y = 41 - (f ? 0.5 : 0); lay(p, pic('leafB', 0), 36, y, k); lay(p, egg(), 35, y - 7 * k, k * 0.94); lay(p, pic('leafF', f), 36, y, k); return p; });
+const boat = (n, f) => once(`boat${n}|${f}`, () => { const k = [0, 0.9, 0.56, 0.32][n], p = sheet(72, 42), y = 41 - (f ? 0.5 : 0); lay(p, pic('leafB', 0), 36, y, k); lay(p, egg(), 35, y - 7 * k, k * 0.94); lay(p, pic('leafF', f), 36, y, k); return p; });
 const ART = {
   boat: (f) => boat(1, f), boat2: (f) => boat(2, f), boat3: (f) => boat(3, f), nest: () => once('nest', () => { const p = sheet(40, 36); lay(p, pic('leafB', 0), 20, 36.4, 0.56); lay(p, egg(), 20, 32.6); lay(p, pic('leafF', 0), 20, 36, 0.56); return p; }), bed: () => bed('', 0, 0), bed_on: () => bed('', 1, 1) };
 // f … コマ（0・1）

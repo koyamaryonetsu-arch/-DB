@@ -63,11 +63,16 @@ function yard(f, g, P, W, H) {
   g.globalAlpha = 1; g.fillStyle = `rgba(52,36,104,${(0.2 * (1 - u)).toFixed(3)})`; g.fillRect(0, 0, W, H); if (u > 0) { g.fillStyle = `rgba(${WHITE},${(0.13 * u).toFixed(3)})`; g.fillRect(0, 0, W, H); }
   if (k < 0.02) return; const low = W < H ? 0.3 : 0.36, al = Math.min(1, k * 5); strip(f, g, P, W, H, k, skyArt(), al, low); const near = ease((19 - f.me.y) / 9) * (1 - u); if (near > 0.02) strip(f, g, P, W, H, k, seamArt(), al * near, low); if (u > 0) strip(f, g, P, W, H, k, whiteArt(), al * u, low);
 }
+const spotAt = (g, x, y, r, a, c) => { g.globalAlpha = a; g.drawImage(pool(c), x - r, y - r, r * 2, r * 2); };
 // 昔の 夜: 思い出の 絵の ように、色を うすくする（青じろい もや）。まわりは 紙の ように 白く とける。海には 月の 光の すじが ゆっくり ゆれる
 function past(f, g, P, W, H) {
-  g.fillStyle = 'rgba(168,178,204,0.34)'; g.fillRect(0, 0, W, H);
-  for (let i = 0; i < 22; i++) { const y = 2 + i * 1.32, p = P(6.4 + Math.sin(i * 2.1) * 1.1, y); if (p.y < -20 || p.y > H + 20) continue; const w = p.k * (0.7 + 0.5 * hash2(i, 1, 1731)) * (0.8 + 0.2 * Math.sin(f.time / 900 + i * 1.7)); g.globalAlpha = 0.34 + 0.12 * Math.sin(f.time / 1100 + i); g.fillStyle = '#f8f4e0'; g.beginPath(); g.ellipse(p.x, p.y, Math.max(1, w), Math.max(1, p.k * 0.055), 0, 0, TAU); g.fill(); }
-  g.globalAlpha = 1; const r = Math.hypot(W, H) / 2, z = g.createRadialGradient(W / 2, H * 0.5, r * 0.42, W / 2, H * 0.5, r); z.addColorStop(0, 'rgba(208,214,230,0)'); z.addColorStop(0.6, 'rgba(208,214,230,0.36)'); z.addColorStop(1, 'rgba(214,220,234,0.92)'); g.fillStyle = z; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(176,184,206,0.24)'; g.fillRect(0, 0, W, H); const day = f.nightOverride === false, h = P(f.me.x, 0).y;
+  for (let i = 0; i < 22; i++) { const y = 2 + i * 1.32, p = P(9 + Math.sin(i * 2.1) * 1.3, y); if (p.y < -20 || p.y > H + 20) continue; const w = p.k * (0.6 + 0.5 * hash2(i, 1, 1731)) * (0.8 + 0.2 * Math.sin(f.time / 900 + i * 1.7)); g.globalAlpha = 0.3 + 0.12 * Math.sin(f.time / 1100 + i); g.fillStyle = day ? '#fff4d8' : '#f0f0e4'; g.beginPath(); g.ellipse(p.x, p.y, Math.max(1, w), Math.max(1, p.k * 0.055), 0, 0, TAU); g.fill(); }
+  g.globalAlpha = 1; if (h > 0) { // 海の むこうの 空（夜は 月が 1つ。明るく なっても 雲は 無い）
+    const z = g.createLinearGradient(0, 0, 0, h + 14); for (const [a, c] of day ? [[0, '#b8c8e0'], [0.7, '#e8dcd8'], [0.92, '#f4e4d0'], [1, 'rgba(236,224,214,0)']] : [[0, '#6c78a4'], [0.6, '#8c98bc'], [0.92, '#acb6d0'], [1, 'rgba(172,182,208,0)']]) z.addColorStop(a, c); g.fillStyle = z; g.fillRect(0, 0, W, h + 14);
+    if (!day) { g.fillStyle = '#f8f6ea'; for (let i = 0; i < 16; i++) { const s = hash2(i, 2, 1733) > 0.7 ? 2 : 1.2; g.fillRect(hash2(i, 3, 1733) * W, hash2(i, 4, 1733) * h * 0.8, s, s); } const x = W * 0.2, y = h * 0.46, r = Math.min(20, h * 0.2); spotAt(g, x, y, r * 3, 0.5, '240,240,226'); g.globalAlpha = 1; g.fillStyle = '#f6f2e2'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  }
+  g.globalAlpha = 1; const r = Math.hypot(W, H) / 2, z = g.createRadialGradient(W / 2, H * 0.5, r * 0.5, W / 2, H * 0.5, r); z.addColorStop(0, 'rgba(214,220,234,0)'); z.addColorStop(0.6, 'rgba(214,220,234,0.3)'); z.addColorStop(1, 'rgba(222,226,238,0.9)'); g.fillStyle = z; g.fillRect(0, 0, W, H);
 }
 
 // ───── 白い 空 ─────
