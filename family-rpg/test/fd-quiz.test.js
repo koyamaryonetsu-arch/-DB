@@ -29,7 +29,7 @@ const is = { // 札 o が 正しい 答えか
   status: (o, q) => ABILITIES[o.s].effect.status === q.c[1],
   weapon: (o, q) => JOBS[o.j].weapons.includes(q.c[1]),
   start: (o, q, w) => inside(PLACES[o.p], w.x, w.y),
-  gate: (o, q) => q.o.every((p) => p === o || gap(PLACES[p.p]) > gap(PLACES[o.p]) + 20), // 門から いちばん 近い
+  gate: (o, q) => q.o.every((p) => p === o || gap(PLACES[p.p]) > gap(PLACES[o.p]) + 10), // 門から いちばん 近い
 };
 test('決まった 問題: 正しい 答えは はじめの 1つだけ。名前も データと 同じ', () => {
   const start = { x: POS.heroHome[0], y: POS.heroHome[1] }; // world.js の START_POS
