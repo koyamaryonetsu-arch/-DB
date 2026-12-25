@@ -23,6 +23,9 @@ const CSS = `
 .fd-photo .fp-boss canvas { width: 100%; height: auto; }
 .fd-photo .fp-name { margin-top: 4%; padding: 0 0.5em; border-radius: 1em; background: #fff; color: #4a3520; font-size: clamp(11px, 3.4vmin, 18px); font-weight: bold; white-space: nowrap; }
 .fd-photo .fp-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.6em; padding: 2.2% 1.5% 0; color: #4a3520; font-weight: bold; font-size: clamp(13px, 4vmin, 22px); }
+.fd-photo .fp-tm { text-align: right; white-space: nowrap; line-height: 1.25; }
+.fd-photo .fp-tm small { display: block; font-size: 0.72em; color: #8a7358; }
+.fd-photo .fp-tm small.rec { color: #e5352b; font-size: 0.86em; }
 .fd-photo .fp-foot b { color: #e08a00; margin-left: 0.35em; }
 .fd-photo .fp-c { position: absolute; top: -6%; width: 10px; height: 14px; animation: fdfall linear infinite; }
 .fd-photo.tight .fp-row { bottom: 10%; }
@@ -50,13 +53,14 @@ export function noteFdPhoto(f, ph) {
   if (v && v.id === ph.id && v.box.isConnected) return;
   if (v) { clearInterval(v.timer); v.box.remove(); }
   css();
+  const best = ph.bt?.[f.game.me?.id]; // 自分の いちばん 速い タイム（ない 時は 何も 出さない）
   const n = ph.p.length, back = backRow(n, innerWidth, innerHeight), wide = back ? 28 : Math.min(30, 80 / n), slots = [];
   const people = ph.p.map((p, i) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%`, animationDelay: `${-i * 0.23}s` } }, s, el('div', { class: 'fp-name', text: p.n })); });
   const boss = slot({ mon: ph.art }); slots.push(boss);
   const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
     ...(back ? [el('div', { class: 'fp-row back' }, ...people.slice(0, back))] : []), el('div', { class: 'fp-row' }, ...people.slice(back)), el('div', { class: 'fp-title', text: 'クリア！' }));
-  const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { text: ph.time }))));
+  const box = el('div', { class: `fd-photo${back ? ' many' : n > 3 ? ' tight' : ''}` }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { class: 'fp-tm' }, ph.time, best ? el('small', best[1] ? { class: 'rec', text: '新記録！' } : { text: `ベストタイム ${best[0]}` }) : null))));
   document.getElementById('ui').append(box);
   f.fdPhoto = { id: ph.id, box, timer: setInterval(() => {
     if (backRow(n, innerWidth, innerHeight) !== back) { clearInterval(f.fdPhoto.timer); box.remove(); f.fdPhoto = null; noteFdPhoto(f, ph); return; } // 見て いる 間に スマホを 回した: ならべなおす（2列の ままだと 横持ちで 上下が 切れる）

@@ -1,10 +1,10 @@
 // 家族ダンジョンの 一覧（絵の ある 大きな 札）。ダンジョンを 選ぶ・★を 選ぶ（world/family-dungeon.js の pick）
-//   p.rows: [{ name, line, art … 魔物の 絵, star … クリアした ★ / of, done, off … まだ（？？？）}]・さいごの 行は やめる／もどる
+//   p.rows: [{ name, line, art … 魔物の 絵, star … クリアした ★ / of, done, best … いちばん 速い タイム, off … まだ（？？？）}]・さいごの 行は やめる／もどる
 import { el, ListMenu } from './dom.js';
 import { LOW } from './land-css.js';
 import { personArt, personFine } from '../battle-mon-state.js';
 
-// @media … スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる
+// @media … スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる（ベストタイムは ★の 行の 右。行を ふやさない）
 const CSS = `
 .fd-pop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(calc(100% - 16px), 620px); max-height: calc(100% - 16px - var(--safe-t) - var(--safe-b)); display: flex; flex-direction: column; background: var(--win-solid); padding: 0.7em 0.8em 0.8em; }
 .fd-pop h2 { flex: none; margin: 0 0 0.45em; text-align: center; font-size: 1.3em; color: #fff; letter-spacing: 0.04em; }
@@ -23,6 +23,7 @@ const CSS = `
 .fd-pop .fd-n { font-weight: bold; font-size: 1.12em; color: #fff; }
 .fd-pop .fd-s { color: #ffd23f; letter-spacing: 0.08em; margin-left: 0.4em; }
 .fd-pop .fd-l { font-size: 0.92em; }
+.fd-pop .fd-b { font-size: 0.84em; color: #9fe3ff; }
 .fd-pop .fd-q { flex: none; text-align: center; margin-top: 0.4em; }
 @media ${LOW} {
   .fd-pop { padding: 0.45em 0.7em 0.5em; }
@@ -32,6 +33,8 @@ const CSS = `
   .fd-pop .menu .item.fd-row.end { min-height: 2.1em; }
   .fd-pop .fd-ic { width: 3.2em; height: 3.2em; }
   .fd-pop .fd-ic.q span { font-size: 1.6em; }
+  .fd-pop .fd-row:not(.end) .fd-t { flex: 1; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; }
+  .fd-pop .fd-l { grid-row: 2; grid-column: 1 / -1; }
 }`;
 function css() { if (!document.getElementById('fd-pop-css')) document.head.append(el('style', { id: 'fd-pop-css', text: CSS })); }
 function icon(art) {
@@ -43,7 +46,7 @@ function icon(art) {
 function row(r) {
   const star = r.of ? '★'.repeat(r.star || 0) + '☆'.repeat(r.of - (r.star || 0)) : r.done ? 'クリア' : '';
   return el('span', { class: 'l', style: { padding: 0 } }, r.off ? el('span', { class: 'fd-ic q' }, el('span', { text: '？' })) : r.art ? icon(r.art) : null,
-    el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null), el('div', { class: 'fd-l', text: r.line || '' })));
+    el('span', { class: 'fd-t' }, el('div', { class: 'fd-n' }, r.name, star ? el('span', { class: 'fd-s', text: star }) : null), el('div', { class: 'fd-l', text: r.line || '' }), r.best ? el('div', { class: 'fd-b', text: `ベストタイム ${r.best}` }) : null));
 }
 export function fdPop(sp, p, title, options, spectator, who) {
   const g = sp.game;

@@ -183,8 +183,8 @@ export function paintChunk(L, themeOf, cx, k) {
   const cv = mk(CW * k + 1, SIDE_H * k + 1), x = cv.getContext('2d'), x0 = cx * CW; // 1画素 多め（つぎ目が あかない ように）
   x.scale(k, k); x.translate(-x0, 0); x.lineJoin = x.lineCap = 'round';
   const at = (a, b) => cellAt(L, a, b), solid = (a, b) => at(a, Math.max(0, b)) === 1, xs = [];
-  for (let X = Math.max(0, x0 - 1); X <= Math.min(L.w - 1, x0 + CW); X++) xs.push([X, THEMES[themeOf(X)], themeBase(themeOf(X))]);
-  let any = false;
+  for (let X = x0 - 1; X <= x0 + CW; X++) xs.push([X, THEMES[themeOf(X)], themeBase(themeOf(X))]);
+  let any = false; // 道の はしの 先（X < 0・X ≧ L.w）は かべ（よこ持ちの ボタンの 下に 見える）
   for (const [X, , b] of xs) if (b === 'bridge') for (let y = 0; y < SIDE_H; y++) if (at(X, y) === 2 || (at(X, y) && at(X - 1, y) === 2)) rail(x, THEMES[themeOf(X)], X, y, at);
   for (const [X, T, b] of xs) for (let y = 0; y < SIDE_H; y++) {
     if (!at(X, y)) continue;

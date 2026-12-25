@@ -36,6 +36,17 @@ export function markClear(c, d, star) {
   c.quests = { ...(c.quests || {}), fdClr: (Number(c.quests?.fdClr) || 0) + (Math.min(FD_STARS, star) - old) * place(d.no) };
   return true;
 }
+// いちばん 速い タイム（秒）: c.quests.fdBest … { side1: 63, … }（ダンジョンの id＋★）。ない・おかしな 値は 0（何も 出さない）
+const DAY = 86400;
+export const bestOf = (c, d, star) => { const b = c?.quests?.fdBest, v = b && typeof b === 'object' && Object.hasOwn(b, d.id + star) ? b[d.id + star] : 0; return typeof v === 'number' && v > 0 && v < DAY ? Math.round(v) : 0; };
+export const timeText = (sec) => `${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, '0')}秒`;
+// クリアした 時: 前より 速ければ 書いて true（はじめての 時も）
+export function markBest(c, d, star, ms) {
+  const v = Math.max(1, Math.round(ms / 1000)), old = bestOf(c, d, star), b = c.quests?.fdBest;
+  if (!(v < DAY) || (old && v >= old)) return false;
+  c.quests = { ...(c.quests || {}), fdBest: { ...(b && typeof b === 'object' && !Array.isArray(b) ? b : {}), [d.id + star]: v } };
+  return true;
+}
 // いま 入れる いちばん 上の ★（0 … まだ 1つも）。だれか 1人が ひらいて いれば、みんなで 入れる
 export function openStar(chars, d) {
   const top = Math.max(0, ...chars.map((c) => clearedOf(c, d)));

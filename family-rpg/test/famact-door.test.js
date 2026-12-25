@@ -2,10 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
-import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_LOBBY, FD_HALLS, clearedOf, fdOf, isFdRunMap, markClear } from '../public/js/shared/data/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_LOBBY, FD_HALLS, clearedOf, fdOf, isFdRunMap, markClear, bestOf, markBest, timeText } from '../public/js/shared/data/family-dungeon.js';
 import { SIDE_MAPS } from '../public/js/shared/data/famact.js';
 import { FD_IN, FD_OUT, HALL_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
-import { fdInside, startFdRun } from '../public/js/shared/world/family-dungeon.js';
+import { endFd, fdInside, startFdRun } from '../public/js/shared/world/family-dungeon.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { NEWS } from '../public/js/shared/data/news.js';
 import { fixedWorld } from './c9a-play.js';
@@ -116,3 +116,34 @@ test('古い 機械だけ 絵を 軽くする: 速い 機械は そのまま・�
   assert.equal(run(() => 33.4).at(-1), 0); // 省エネ
   assert.deepEqual(run((q, i) => (i > 900 && i < 906 ? 200 : i === 1500 ? 900 : 16.7)), [0]); // 一しゅんの ひっかかり
 });
+test('よこ持ち: A・B ボタンの 下を「見えない 所」と 数える（自分・ボス・進む 先が 見える）。たて持ちと ボタンの ない 画面は 前と 同じ', async () => {
+  const { SideGame } = await import('../public/js/client/famact.js'), { levelOf } = await import('../public/js/shared/data/famact.js'), L = levelOf(3), F = L.stages.at(-1), old = globalThis.document;
+  const W = 760, u = 360 / 9.6, vw = W / u, box = { 'btn-a': [660, 738], 'btn-b': [582, 660] }; let shown = box;
+  globalThis.document = { getElementById: (id) => { const q = shown[id]; return { getBoundingClientRect: () => (q ? { left: q[0], right: q[1], width: q[1] - q[0] } : { left: 0, right: 0, width: 0 }) }; } };
+  const cam = (stage, x, face, o = {}) => Object.assign(Object.create(SideGame.prototype), { W, u, bo: o.boss ? { x: o.boss } : null, st: { L, stage, ph: o.boss ? 'boss' : 'play', b: { x, face, vx: 0 } } }).camX(vw, !!o.tall, 1000);
+  try {
+    const see = 582 / u, Z = L.stages[1];
+    for (let x = F.x0 + 1; x < F.x1; x += 0.5) for (let X = F.x0 + 3; X < F.x1 - 2; X += 0.5) for (const f of [1, -1]) {
+      const c = cam(4, x, f, { boss: X }); assert.ok(x - c > 0.4 && x - c < see - 0.4, `自分 ${x}`); if (Math.abs(x - X) < see - 5.2) assert.ok(X - c > 1.9 && X - c < see - 1.9, `ボス ${x} ${X}`);
+    }
+    const c = cam(1, Z.x0 + 60, 1); assert.ok(c + see - (Z.x0 + 60) > 9, '進む 先'); assert.ok(Z.x1 - cam(1, Z.x1 - 1, 1) <= see + 0.01, '扉');
+    shown = { 'btn-a': [22, 100], 'btn-b': [100, 178] }; const l = cam(1, Z.x0 + 1, -1); assert.ok(Z.x0 + 1 - l > 178 / u, `左きき ${l} ${Z.x0}`);
+    const plain = (x, f, lead) => Math.max(Z.x0, Math.min(Z.x1 - vw, x + f * lead - vw / 2));
+    assert.ok(Math.abs(cam(1, Z.x0 + 60, 1, { tall: true }) - plain(Z.x0 + 60, 1, 1.1)) < 1e-9); shown = {}; assert.ok(Math.abs(cam(1, Z.x0 + 60, 1) - plain(Z.x0 + 60, 1, 2)) < 1e-9);
+  } finally { if (old === undefined) delete globalThis.document; else globalThis.document = old; }
+});
+test('いちばん 速い タイム: ない 人・おかしな 値は 空の まま。速い 時だけ 書きかわり、札と クリアの 絵に 出る', async () => withReady(true, async () => {
+  const d = side, c = { quests: { fdClr: 1 } };
+  for (const v of [undefined, null, 5, 'a', [], {}, { side1: 'x' }, { side1: NaN }, { side1: -3 }, { side1: null }, { side1: Infinity }, { side1: {} }]) { const q = { quests: { fdBest: v } }; assert.equal(bestOf(q, d, 1), 0); assert.ok(markBest(q, d, 1, 61000)); assert.equal(bestOf(q, d, 1), 61); }
+  assert.equal(bestOf({}, d, 1), 0); assert.equal(bestOf(null, d, 1), 0); assert.equal(bestOf({ quests: { fdBest: 'side1' } }, d, 1), 0);
+  assert.ok(markBest(c, d, 1, 63400)); assert.ok(!markBest(c, d, 1, 63400)); assert.ok(!markBest(c, d, 1, 70000)); assert.ok(markBest(c, d, 1, 39000)); assert.ok(markBest(c, d, 2, 90000)); assert.ok(!markBest(c, d, 3, NaN));
+  assert.deepEqual(c.quests, { fdClr: 1, fdBest: { side1: 39, side2: 90 } }); assert.equal(bestOf(c, FD_LIST[0], 1), 0); assert.equal(timeText(39), '0分39秒');
+  const { world, bots } = await crew(21, 2), [A, B] = bots; markClear(A.s.char, FD_LIST[0], 1); for (const b of bots) world.placeSession(b.s, FD_LOBBY, FD_IN.x, FD_IN.y - 1, 'up', true);
+  const row = (t) => /"rows":\[\{[^}]*\}/.exec(t)?.[0]; assert.ok(!row(await press(world, bots, A, 9, 0, 3)).includes('best'));
+  A.s.char.quests.fdBest = { side1: 30 };
+  assert.ok(row(await press(world, bots, A, 9, 0, 3)).includes('"best":"0分30秒"')); assert.equal(world.fdRuns?.size || 0, 0);
+  const run = startFdRun(world, bots.map((b) => b.s), 'side', 1); endFd(world, run, { ms: 39000 });
+  const { sceneSnap } = await import('../public/js/shared/world/qv-scenes.js'); await tick(world, bots, 4);
+  assert.deepEqual(sceneSnap(world, B.s).ph.bt, { [A.s.charId]: ['0分30秒', 0], [B.s.charId]: ['0分39秒', 1] }); assert.equal(sceneSnap(world, B.s).ph.time, '0分39秒');
+  assert.deepEqual([bestOf(A.s.char, d, 1), bestOf(B.s.char, d, 1)], [30, 39]);
+}));

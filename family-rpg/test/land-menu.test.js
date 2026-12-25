@@ -61,6 +61,7 @@ test('家族ダンジョンの 札: 見る人の 形も 選ぶ 人と 同じ 入
   assert.match(s, /\.fd-pop \.menu \.item\.fd-row/);
   assert.match(s, /class: 'menu fd-rows' \}, \.\.\.p\.rows\.map\(\(r\) => el\('div', \{ class: `item fd-row/);
   assert.doesNotMatch(s, /menu item fd-row/);
+  assert.match(s, /\.fd-row:not\(\.end\) \.fd-t \{ flex: 1; display: grid;/, 'ベストタイムは ★の 行の 右（横持ちで 行を ふやさない）');
   assert.match(s, /@media \$\{LOW\} \{\s*\.fd-pop \{/, '横持ちは 行を ひくくして ★3つを 送らずに 見せる');
 });
 
