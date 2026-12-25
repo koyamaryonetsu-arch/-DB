@@ -13,6 +13,8 @@ import { jstDay } from '../data/missions.js';
 import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, needText, starMark, prizeOf } from '../data/family-dungeon.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
+import { noRuraText } from '../data/warp-kinds.js';
+import { warpOwner } from './travel.js';
 import { partyOf, PARTY_MAX } from './party.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
@@ -76,6 +78,13 @@ export function leaveFd(world, s, text = '') {
   world.placeSession(s, FD_IN.map, FD_IN.x, FD_IN.y - 2, 'down', true); // 広間へ 帰る
   if (text) world.send(s, { t: 'toast', text });
   world.sendSelf(s);
+}
+// 部屋の 中の 糸・リレミト（world/escape.js・field27.js から）: 使った 人だけ 広間へ（門の「帰る」と 同じ 道）。家族は そのまま 続けられて、扉から また 入れる
+export function fdEscape(world, s) {
+  if (!isFdRunMap(s.map)) return '';
+  leaveFd(world, s);
+  world.broadcastPlayers();
+  return '広間へもどってきた！\n（家族は、続きを遊べる）';
 }
 // world.play から: 冒険が もう ない 時は 広間へ（門が 閉じて いる 時・古い 画面は 町へ）
 export function fdOnPlay(world, s) {
@@ -190,16 +199,16 @@ FD_HOOKS.bell = async (run) => {
   }
   await run.runSteps([['sfx', 'bell'], ['say', null, names.length ? `カラーン、コローン…！\n${names.join('と')}を呼んだ。` : 'カラーン、コローン…！']]);
 };
-const stayHere = (s) => { const m = MAPS[s.map]; return !!(m?.noEscape || m?.past); };
+const stayHere = (world, s) => { const m = MAPS[s.map]; return !!(m?.noEscape || m?.past || noRuraText(m, warpOwner(world, s)?.flags)); }; // きまりは data/warp-kinds.js（羽が 使えない 所・千年前）
 // 「行く」を 押した（party の accept の あと。world.js）
 export function fdCame(world, s) {
   const c = s.fdCall; s.fdCall = null;
   const t = c && world.sessions.get(c.sid);
   if (!t?.inWorld || t.map !== FD_LOBBY || s.partyId !== c.partyId || world.now() - c.at > 10 * 60 * 1000 || isFdRunMap(s.map)) return;
   if (s.busy) { world.send(s, { t: 'toast', text: '今は行けないみたい。あとで、わいわいの門に来てね' }); return; }
-  // ルーラも 糸も 使えない 所（千年前・ピラミッド・溶岩・ひみつのダンジョン）からは、自分で 出てから（進んだ 分を なくさない）
+  // ルーラも 糸も 使えない 所（千年前・溶岩から にげて いる 間・ひみつのダンジョン・物語の とちゅうの 所）からは、自分で 出てから（進んだ 分を なくさない）
   //   よその パーティーから 来た 人は ここへ 来る 前に もう リーダーの 所に いる（元の 場所は soloPos で もどる）
-  if (stayHere(s)) { world.send(s, { t: 'toast', text: 'ここからは行けない。\n外へ出てから、わいわいの門に来てね', ms: 5000 }); return; }
+  if (stayHere(world, s)) { world.send(s, { t: 'toast', text: 'ここからは行けない。\n外へ出てから、わいわいの門に来てね', ms: 5000 }); return; }
   // 鳴らした 人の 横の、だれも いない 所
   const all = [...world.sessions.values()].filter((m) => m !== s && m.inWorld && m.map === FD_LOBBY), d = t.x > FD_IN.x ? -1 : 1;
   const [ox, oy] = [[1, 0], [2, 0], [1, 1], [2, 1], [3, 0], [3, 1]].find(([a, b]) => !isBlocked(MAPS[FD_LOBBY], Math.floor(t.x + a * d), Math.floor(t.y + b), () => true) && all.every((m) => Math.hypot(m.x - t.x - a * d, m.y - t.y - b) > 0.7)) || [1, 0];

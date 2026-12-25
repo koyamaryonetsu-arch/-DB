@@ -176,7 +176,7 @@ function build(id, rooms, W, H, name = FD_NAME) {
   }
   for (const t of triggers) for (let y = t.y + 1; y <= t.y + 3; y++) for (let x = t.x - 1; x <= t.x + 1; x++) set(x, y, x === t.x ? T.STONE_PATH : T.GRASS); // とびらの 外（木で とびらが かくれない）
   return {
-    id, name, kind: 'dungeon', bgm: 'festival', dark: false, indoor: true, famOnly: true, // famOnly … 仲間・魔物・ゲスト・馬車は 入口で 待つ
+    id, name, kind: 'dungeon', bgm: 'festival', dark: false, indoor: true, famOnly: true, warpKind: 'dungeon', noEscape: true, noEscapeHint: '導きの糸か、下の門から帰れるよ', // 羽は 使えない。糸・リレミトは 1人だけ 広間へ（world/family-dungeon.js の fdEscape。ひみつのダンジョンの 階と 同じ 形）。famOnly … 仲間・魔物・ゲスト・馬車は 入口で 待つ
     fdProps, fdSolid,
     w: W, h: H, tiles, gates: [], npcs: [], chests: [], signs: [], warps: [], triggers, actions, sparkles: [], roofs: [],
     zoneAt: () => 'safe:famdun', areaName: () => name, bgmAt: () => 'festival', spawnCounts: {},
@@ -189,7 +189,7 @@ function lobby() {
   m.npcs.push(npc('fd_guide', '案内人のポルカ', [R.x + 5, R.y + 6], 'girl', 'fd_guide', { dir: 'down' }), npc('fd_maru', 'チョロマル', [R.x + 14, R.y + 6], 'mon:fd_nushi', 'fd_maru', { dir: 'down' }));
   m.triggers.length = 0; // 下の 出口は ふつうの 出入り口
   m.warps.push({ x: R.x + 9, y: R.y + 10, noMark: true, to: { ...FD_OUT } });
-  m.famOnly = false; m.fdLive = true;
+  m.famOnly = false; m.fdLive = true; m.warpKind = 'house'; m.noEscape = false;
   return m;
 }
 export function attachFamilyDungeon(maps, open = FAMILY_DUNGEON_OPEN) {
