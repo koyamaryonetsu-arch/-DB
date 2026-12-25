@@ -21,6 +21,7 @@ import { FIRE2_CHASE, FIRE2_CATCH } from '../maps/c8r-rows.js';
 import { HALL_POS, HALL_DOORS, CORE_POS } from '../maps/c8r-hall.js';
 import { RIFT8R, STATUES8R, HALL_ENTER8R } from '../maps/c8r-field.js';
 import { TOKINE_SPOT } from '../maps/ch6c-side.js';
+import { ornLeft } from './sidequests-ch6c.js';
 import { MAPS } from '../maps/index.js';
 import { FIXED_ENCOUNTERS } from './encounters.js';
 import { MONSTERS } from './monsters.js';
@@ -845,7 +846,7 @@ export const C8R_HEART_LINES = {
 // ───────────── 人と 物の ことば ─────────────
 const LINES = {
   c8r_bigdoor: (x) => bigDoorSteps(x),
-  c8r_statue: () => N('始まりの勇者たちの、石の像だ。', '4人とも、どこか、うれしそうな顔をしている…。'),
+  c8r_statue: (x) => (ornLeft(x).length ? ornLeft(x) : N('始まりの勇者たちの、石の像だ。', '4人とも、どこか、うれしそうな顔をしている…。')),
 };
 
 // ───────────── だいほん ─────────────
