@@ -884,7 +884,7 @@ export function scrollerOf(node) {
 export function toast(text, ms = 3200, { tap = false } = {}) {
   const box = document.getElementById('toast');
   const t = el('div', { class: 'win t', text });
-  if (ms > 3200) t.style.animationDuration = `${ms}ms`;
+  if (ms > 3200 && !tap) t.style.animationDuration = `${ms}ms`;
   if (tap) {
     for (const o of document.querySelectorAll('.tap-note')) o.remove();
     t.className = 'win tap-note';

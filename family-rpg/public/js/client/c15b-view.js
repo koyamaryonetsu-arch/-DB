@@ -106,7 +106,7 @@ export function updateDrum(f) {
   if (hide) { if (f.drumEl) { f.drumEl.remove(); f.drumEl = null; } f.drumN = null; return; }
   const now = f.game.sky?.now?.() ?? Date.now(), n = Math.floor(now / DRUM), p = now % DRUM, dx = d.x + 0.5 - f.me.x, dy = d.y + 0.5 - f.me.y, far = Math.hypot(dx, dy);
   if (f.drumN !== n) { if (f.drumN !== null && f.drumN !== undefined) f.game.audio?.sfx?.(far < 14 ? 'c15_dondoko' : 'c15_dondoko_far'); f.drumN = n; }
-  if (!f.drumEl) { f.drumEl = document.createElement('div'); f.drumEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden'; f.drumEl.append(document.createElement('i')); document.getElementById('ui').append(f.drumEl); }
+  if (!f.drumEl) { f.drumEl = document.createElement('div'); f.drumEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden'; f.drumEl.append(document.createElement('i')); under(f.drumEl); }
   const e = f.drumEl.firstChild, W = f.drumEl.clientWidth, H = f.drumEl.clientHeight, a = Math.atan2(dy, dx);
   let k = 0;
   for (const h of HITS) { const q = (p - h) / 380; if (q >= 0 && q < 1) k = Math.max(k, (1 - q) * (1 - q)); }
