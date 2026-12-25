@@ -1,5 +1,5 @@
 // 第5部 第3章 第4幕（第159回 土地の 絵の 係）: 星の 間に、つけた 名前が 1まいずつ 上がって 光る ※ ネタバレ注意
-//   台本の ['names17'] で はじまり、さいごの 1まいが 止まるまで 待つ（A・タップの たびに 早く。3回めで さいごまで）。札は 台本が つづく 間 光った まま、台本が おわると 消える
+//   台本の ['names17'] で はじまり、さいごの 1まいが 止まるまで 待つ（A・タップの たびに 早く。3回めで さいごまで）。札は ['names17', 'off'] まで 光った まま（台本が おわった 時も 消える）。見て いる 間は 目標と ボタンを かくす（body の titling）
 //   札の 中みは、画面が もう 知って いる 物だけ（つけた 名前 landNow・家族の 名前 game.chars）。セーブは さわらない
 //   長さは いつも 同じ くらい（NAMES_SEC17）。名前が 多い 家族は だんだん 早く、少ない 家族は 1まいずつ ゆっくり
 import { makeCanvas } from './pixel.js';
@@ -54,14 +54,16 @@ function picture(g, c, x, y, r, frame, npcSprite) { // 札の うしろの 絵: 
   g.fillStyle = 'rgba(255,240,190,0.22)'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); const q = r * 1.7 / Math.max(p.width, p.height); g.imageSmoothingEnabled = q < 1; g.drawImage(p, x - p.width * q / 2, y - p.height * q / 2, p.width * q, p.height * q); g.imageSmoothingEnabled = true;
 }
 const start = (f) => { const seen = new Set(CREW), fam = (f.game?.chars || []).map((c) => c.name).filter((n) => n && !seen.has(n) && seen.add(n)), s = { m: f.map, t: 0, last: performance.now(), speed: 1, steps: times17(steps17(landNow(), fam)) }; let i = 0; for (const q of s.steps) for (const c of q.cards) c.i = i++; s.n = i; return (f.names17 = s); };
-const clear = (f) => { f.names17 = null; if (f.end17?.end17 === 'names') f.end17 = null; };
+const FADE17 = 1500, quiet = (f) => { if (f.end17?.end17 === 'names') f.end17 = null; }, clear = (f) => { f.names17 = null; quiet(f); };
+// 台本の ['names17', 'off']: 札と 暗い 幕が うすく なって 消える（待たない。曲は すぐ つぎの だんへ）
+export function hideNames17(g) { const f = g.field, s = f?.names17; if (!s || s.off) return; s.off = performance.now(); s.done = true; quiet(f); }
 export function drawNames17(f, g, npcSprite) {
-  const s = f.names17; if (!s) return; if (s.m !== f.map || (s.done && !f.game?.busy)) return clear(f); const W = f.vw, H = f.vh, now = performance.now();
-  s.t += Math.min(250, now - s.last) / 1000 * s.speed; s.last = now; const t = s.t; f.end17 = { end17: 'names', names17: cl(t / NAMES_SEC17) }; const sc = Math.max(1, Math.min(6, g.getTransform().a)); if (s.W !== W || s.H !== H) { s.W = W; s.H = H; s.slot = slots17(s.n, W, H); s.lab = []; }
+  const s = f.names17; if (!s) return; if (s.m !== f.map || (s.done && !f.game?.busy)) return clear(f); const left = s.off ? 1 - (performance.now() - s.off) / FADE17 : 1; if (left <= 0) return clear(f); const W = f.vw, H = f.vh, now = performance.now();
+  s.t += Math.min(250, now - s.last) / 1000 * s.speed; s.last = now; const t = s.t; if (!s.off) f.end17 = { end17: 'names', names17: cl(t / NAMES_SEC17) }; const sc = Math.max(1, Math.min(6, g.getTransform().a)); if (s.W !== W || s.H !== H) { s.W = W; s.H = H; s.slot = slots17(s.n, W, H); s.lab = []; }
   const cols = s.n > 30 ? 4 : 3, px = Math.min(W / cols / 9.2, s.slot[0]?.[2] * H * 0.72 || 9); g.save(); g.textAlign = 'left'; g.imageSmoothingEnabled = true;
-  const settled = [], show = []; for (const q of s.steps) { if (t < q.t) break; const end = q.t + q.d; if (t >= end + 0.9) settled.push(q); else show.push(q); }
-  const lab = (c, x, y, a, z = 1) => { const m = (s.lab[c.i] ||= label(c, px * sc * (c.g === 'buddy' ? 1.3 : 1))), w = m.width / sc * z, h = m.height / sc * z; g.globalAlpha = a; g.drawImage(m, x - w / 2, y - h / 2, w, h); };
-  { const a = 0.62 * ez(t / 2.5), v = g.createLinearGradient(0, 0, 0, H * 0.86); v.addColorStop(0, `rgba(16,22,74,${a})`); v.addColorStop(0.55, `rgba(16,22,74,${a * 0.92})`); v.addColorStop(1, 'rgba(16,22,74,0)'); g.fillStyle = v; g.fillRect(0, 0, W, H * 0.86); } // 空が 深く なる（名前が 光って 見える ように。主人公の 所は 暗くしない）
+  const settled = [], show = []; for (const q of s.steps) { if (t < q.t) break; const end = q.t + q.d; if (t >= end + 0.9) settled.push(q); else if (!s.off) show.push(q); }
+  const lab = (c, x, y, a, z = 1) => { const m = (s.lab[c.i] ||= label(c, px * sc * (c.g === 'buddy' ? 1.3 : 1))), w = m.width / sc * z, h = m.height / sc * z; g.globalAlpha = a * left; g.drawImage(m, x - w / 2, y - h / 2, w, h); };
+  { const a = 0.62 * ez(t / 2.5) * left, v = g.createLinearGradient(0, 0, 0, H * 0.86); v.addColorStop(0, `rgba(16,22,74,${a})`); v.addColorStop(0.55, `rgba(16,22,74,${a * 0.92})`); v.addColorStop(1, 'rgba(16,22,74,0)'); g.fillStyle = v; g.fillRect(0, 0, W, H * 0.86); } // 空が 深く なる（名前が 光って 見える ように。主人公の 所は 暗くしない）
   for (const q of settled) for (const c of q.cards) { const [x, y] = s.slot[c.i]; lab(c, x * W, y * H, 0.9 + 0.1 * Math.sin(now / 900 + c.i * 1.7)); }
   for (const q of show) { const n = q.cards.length, a = t - q.t, rise = Math.min(0.55, q.d * 0.4), b = t - q.t - q.d, big = q.cards[0].g === 'buddy' || q.cards[0].g === 'keeper';
     q.cards.forEach((c, j) => { const w = Math.min(W * (big ? 0.62 : n > 2 ? 0.3 : n > 1 ? 0.42 : 0.56), H * 0.5), x = W / 2 + (j - (n - 1) / 2) * w * 1.06, y = H * 0.5 + (n > 2 ? Math.abs(j - 1) * -w * 0.12 : 0), u = ez(a / rise), [sx, sy] = s.slot[c.i], v = ez(b / 0.9);
@@ -76,7 +78,7 @@ export function showNames17(g) {
     let tap = 0, timer = null, done = false, h = null; const f = g.field, ui = document.getElementById('app'), t0 = performance.now();
     const fast = () => { const s = f.names17; if (s) { tap++; if (tap < 3) s.speed = [0, 3, 8][tap]; else s.t = Math.max(s.t, endOf(s)); } };
     const click = (e) => { if (!e.target?.closest?.('#touch, button')) fast(); }; // A ボタンは onNav が うける（2回 数えない）
-    const end = () => { if (done) return; done = true; clearInterval(timer); try { if (h) g.input.pop(h); ui?.removeEventListener?.('click', click); if (f.names17) f.names17.done = true; } finally { resolve(); } };
-    try { start(f); h = { onNav: (a) => { if (a === 'a' || a === 'b') fast(); } }; g.input.push(h); ui?.addEventListener?.('click', click); timer = setInterval(() => { const s = f.names17; if (!s || g.battle || s.t >= endOf(s) || (performance.now() - t0) / 1000 > NAMES_SEC17 * 2.5) end(); }, 100); } catch { clear(f); end(); }
+    const end = () => { if (done) return; done = true; clearInterval(timer); try { if (h) g.input.pop(h); ui?.removeEventListener?.('click', click); if (f.names17) f.names17.done = true; } finally { document.body?.classList?.remove('titling'); resolve(); } };
+    try { document.body?.classList?.add('titling'); start(f); h = { onNav: (a) => { if (a === 'a' || a === 'b') fast(); } }; g.input.push(h); ui?.addEventListener?.('click', click); timer = setInterval(() => { const s = f.names17; if (!s || g.battle || s.t >= endOf(s) || (performance.now() - t0) / 1000 > NAMES_SEC17 * 2.5) end(); }, 100); } catch { clear(f); end(); }
   });
 }

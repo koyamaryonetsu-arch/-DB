@@ -1222,7 +1222,9 @@ export class Field {
   // 夜に 光る 場所（map.nightGlow = [{ x, y, r, flag, col }]。flag … たってから・col … 色〈[赤, 緑, 青]。ない 時は ランプの 色〉。第140回 A班）
   glowOf(x, y) {
     const g = this.map.nightGlow?.find((q) => q.x === x && q.y === y);
-    return g ? (!g.flag || this.hasFlag(g.flag) ? g : null) : GLOW16[this.map.tiles[y * this.map.w + x]] || null;
+    if (g) return !g.flag || this.hasFlag(g.flag) ? g : null;
+    const id = this.map.tiles[y * this.map.w + x], c = GLOW16[id];
+    return c && !(this.map.gates.length && effectiveTile(this.map, x, y, (f) => this.gateFlag(f)) !== id) ? c : null; // かわった マス（丘の 下に なった 石）は 光らない
   }
   glowAt(x, y) { const g = this.glowOf(x, y); return g ? g.r || 1 : 0; }
   glowColor(x, y) { return this.glowOf(x, y)?.col || GLOW_WARM; }
@@ -1233,7 +1235,7 @@ export class Field {
     for (let y = Math.max(0, Math.floor(me.y - 16)); y <= Math.min(m.h - 1, me.y + 20); y++) for (let x = Math.max(0, Math.floor(me.x - 20)); x <= Math.min(m.w - 1, me.x + 20); x++) {
       const id = m.gates.length ? effectiveTile(m, x, y, gate) : m.tiles[y * m.w + x], r = (id === T.C15C_SPOT && m.night15 ? 0 : NIGHT_GLOW[id]) || this.glowAt(x, y);
       if (!r) continue;
-      const p = P(x + 0.5, y + 0.8, 0.4);
+      const p = P(x + 0.5, y + 0.8, (!NIGHT_GLOW[id] && this.glowOf(x, y)?.up) || 0.4); // up … 高い 所の 明かり（ただいま号の まど。第159回）
       out.push({ x: p.x, y: p.y, r: 3.4 * r * p.k, col: NIGHT_GLOW[id] ? null : this.glowOf(x, y)?.col });
     }
     if (m.land16) bathLamps(this, P, out); // 第156回: 夜の 湯
