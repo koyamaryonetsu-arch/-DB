@@ -19,7 +19,7 @@ export function steps17(land = landNow(), family = []) {
   const L = ORDER.map((k) => card(k, /^[de]_/.test(k) ? 'find' : 'place')).filter(Boolean); L.forEach((c, i) => one([c], (c.g === 'find' ? 1 : 1.7) * (1.25 - 0.5 * i / Math.max(1, L.length)))); one([card('mt_red', 'place'), card('mt_blue', 'place')], 1.8);
   const plain = (n, g) => ({ n, by: '', alt: null, key: '', g }); for (const l of chunk(FRIENDS, 3)) one(l.map((n) => plain(n, 'friend')), 1);
   for (const l of family.length > 6 ? chunk(family, 2) : family.map((n) => [n])) one(l.map((n) => plain(n, 'family')), 1.2); for (const l of chunk(CREW, 2)) one(l.map((n) => plain(n, 'crew')), 1.1);
-  one([card('keeper', 'keeper')], 2.4); one([card('buddy', 'buddy')], 4); return out;
+  one([card('land', 'place')], 2.4); one([card('keeper', 'keeper')], 2.4); one([card('buddy', 'buddy')], 4); return out;
 }
 // 時こく（秒）: 組ごとの はじまり t と 見せる 長さ d
 export function times17(steps, total = NAMES_SEC17) { const s = steps.reduce((a, b) => a + b.w, 0) || 1; let t = 0; return steps.map((q) => { const d = q.w / s * total, r = { ...q, t, d }; t += d; return r; }); }

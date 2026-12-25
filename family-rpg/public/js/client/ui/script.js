@@ -118,7 +118,7 @@ export class ScriptPlayer {
     this.sayClose?.();
     this.rolling = false;
     document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
-    clearTimeShift();
+    clearTimeShift(); closeTogether(); clearTitle17(); // 第159回
     document.getElementById('curtain')?.classList.remove('on', 'flash');
     this.closeDialog();
     this.skipNow?.();
