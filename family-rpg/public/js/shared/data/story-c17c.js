@@ -111,7 +111,7 @@ const beachScene = () => [
 // 川「003」: 名前が、一字ずつ 落ちて くる
 const RS = CALL17.river.stand;
 const riverScene = () => [
-  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 5, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
+  ...stage('river', [RS.x + 1, RS.y + 1.6], [act('rv', 'c17cx_ribbon', RS.x + 2, RS.y + 4, 'down', { lift: 8.8, live: 'light', shadow: false }), act('nk', 'c17cx_neckkid', RS.x + 2.6, RS.y + 0.8, 'left')]),
   ...N('川が、空へ上っていた。\n長いリボンみたいに、ゆれている。', '魚が、頭の上を泳ぐ。首長の子が\n首を伸ばしても、水に届かない。'),
   ['call', async (run) => { if (!landEntry('river')) await run.runSteps([...S(CZ, 'ここ、まだ名前がないんです。\n…今、付けちゃいましょう！'), ['nameLand', 'river', {}]]); }],
   ...callOut('river'), hush(600),
