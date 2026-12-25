@@ -2,6 +2,7 @@
 //   0 とびら（c17a_start）→ 1 鉄の森が 鳴る（c17a_forest）・ねむる ロボット（c17a_robot）→ 2 卵番・名前（c17a_keeper）→ 3 毛布くばり（c17a_round → c17a_blanket。遊びは world/qv-scenes-c17a.js）
 //   → 4 ピカピカン（c17a_pika）→ 5 卵番の 部屋・みんなで 毛布を かける（c17_act1）
 // きまり: 第3・4幕の ひみつ（船の 名前・相棒の わけ・地図の 番号）は においも 出さない。船も だれも わるものに しない。毛布の 場面に 説明の 文を 足さない
+import { share16 } from './story-c16b.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU } from '../maps/c15a-names.js';
 import { C15C_FOLK } from '../maps/c15c-names.js';
@@ -20,7 +21,7 @@ const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, KP = KP17, WHO = '？�
 const { iron: IRON, room: ROOM } = C17A_MAP, DOOR = C16D_MAP.door;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の sync … そこまでの 話を 見おわってから 印を つける（先に つくと、話の とちゅうで つぎの 遊びや 人が 出て しまう）
 // 印と 品は 1つの まとまり（印の すぐ 後に 品。間に sync・文を はさまない ＝ どこで 切れても、品は ちょうど 1回）
-const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, ...items.map(([id, n]) => ['item', id, n]), ['sync']];
+const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, share16(items, /^c1[567]/), ...items.map(([id, n]) => ['item', id, n]), ['sync']]; // share16 … 家族で 分かれて いて、その 場に いない 人にも 同じ 時に 1回
 const wonMark = (f) => [['flag', f], ['sync']]; // 戦いに 勝った すぐ 後（前に sync を おかない ＝ 直後に 切れても、戦い なおしに ならない）
 const w = (ms) => ['wait', ms], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
