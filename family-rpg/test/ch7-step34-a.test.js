@@ -2,6 +2,7 @@
 // c7_karim → 今の トキネ（c7_sea）→ 今の クモイ地方で 時の砂時計 → 千年前の クモイの 海 → ナギの村（c7_isle。カイが ゲスト）
 // → しずむ前の島の 海賊船（c7_reef）→ しずむ前の島の灯台 1〜8階（c7_lamp）→ ホック船長 → カイが 酒場の 仲間に（c7_kai）・4人が そろう
 // しおの 満ち引き・時をこえる手紙（より道 3つ・灯台 5階の なぞとき）。戦いの 中みは B（戦い・品）。ここでは 戦いは テストの 中で 勝たせる
+import { trapShut } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -546,10 +547,10 @@ test('大波（7階）: a と b は となりあわない・間に どちらの 
     for (const [dx, dy] of D4) assert.ok(!other.has(`${p.x + dx},${p.y + dy}`), `(${p.x},${p.y}) の となりに ちがう 組の 波が ない`);
     const wait = D4.some(([dx, dy]) => {
       const x = p.x + dx, y = p.y + dy;
-      return !isBlocked(m, x, y, (f) => f === '@fireA') && !isBlocked(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
+      return !trapShut(m, x, y, (f) => f === '@fireA') && !trapShut(m, x, y, (f) => f === '@fireB') && !A.has(`${x},${y}`) && !B.has(`${x},${y}`);
     });
     assert.ok(wait, `(${p.x},${p.y}) の となりに 待てる ゆか`);
-    assert.ok(isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), '打ち寄せる 時は 通れない');
+    assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')) && trapShut(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireA' : '@fireB')), '打ち寄せる 時は わなが 出る（道は ふさがない）');
     assert.ok(!isBlocked(m, p.x, p.y, (f) => f === (A.has(k(p)) ? '@fireB' : '@fireA')), 'ひいている 時は 通れる');
   }
   const noWait = (() => {
@@ -561,14 +562,14 @@ test('大波（7階）: a と b は となりあわない・間に どちらの 
       const [x, y] = q.shift();
       for (const [dx, dy] of D4) {
         const nx = x + dx, ny = y + dy;
-        if (isBlocked(m, nx, ny, has) || seen.has(`${nx},${ny}`)) continue;
+        if (trapShut(m, nx, ny, has) || seen.has(`${nx},${ny}`)) continue;
         seen.add(`${nx},${ny}`);
         q.push([nx, ny]);
       }
     }
     return seen.has(`${P.up.x},${P.up.y}`);
   })();
-  assert.ok(!noWait, 'ずっと 同じ 時間では 通れない');
+  assert.ok(!noWait, 'ずっと 同じ 時間では 無傷で 通れない');
   assert.ok(solve(7).goals.length, '待てば 通れる');
   for (const p of P.waveA) assert.equal(NOW(7).tiles[p.y * 32 + p.x], T.CLOUD_SEA, '今の がわは 通路が くずれている');
 });

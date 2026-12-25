@@ -210,17 +210,18 @@ function paintSteamFloor(p, v) {
   p.ellipse(8, 8, 5, 3, IR.d); p.ellipse(8, 8, 4, 2, IR.ln);
   for (let x = 5; x <= 11; x += 2) p.vline(x, 7, 9, IR.hl);
 }
-// ふき出した ゆげ
+// ふき出した 有毒な ゆげ（むらさき。吸うと しばらくの 毒。shared/world/traps.js）
+const PS = { b: '#c4a4e0', l: '#e6d8f4', d: '#8a58b4' };
 export const STEAM_FRAMES = 3;
 function paintSteam(p, v, f) {
   ironFloor(p, v);
   const k = f % STEAM_FRAMES;
-  p.ellipse(8, 12, 6, 3, SM.d);
+  p.ellipse(8, 12, 6, 3, PS.d);
   for (let i = 0; i < 6; i++) {
     const y = 12 - i * 2 - (k % 2), x = 8 + Math.round(Math.sin(i + k) * 2);
-    p.ellipse(x, y, 4 - i * 0.3, 2, i % 2 ? SM.b : SM.l);
+    p.ellipse(x, y, 4 - i * 0.3, 2, i % 2 ? PS.b : PS.l);
   }
-  p.set(3 + k, 2, SM.l); p.set(12 - k, 1, SM.b);
+  p.set(3 + k, 2, PS.l); p.set(12 - k, 1, PS.b);
 }
 // 千年前の 森の いかり（くさりが 空へ）
 function paintAnchor(p, v) {
@@ -382,8 +383,8 @@ export const C8C_PROPS = {
     p.vline(1, 0, 21, MG.d); p.vline(14, 0, 21, MG.d);
   }],
   [T.C8C_STEAM]: [12, 24, (p) => {
-    for (let y = 0; y < 24; y++) { const w = 3 + Math.round(Math.sin(y * 0.6) * 1.5); p.hline(6 - w, 5 + w, y, y % 3 ? SM.b : SM.l); }
-    p.ellipse(6, 22, 5, 2, SM.d);
+    for (let y = 0; y < 24; y++) { const w = 3 + Math.round(Math.sin(y * 0.6) * 1.5); p.hline(6 - w, 5 + w, y, y % 3 ? PS.b : PS.l); }
+    p.ellipse(6, 22, 5, 2, PS.d);
   }],
   [T.C8C_ANCHOR]: [16, 30, (p) => {
     for (let y = 0; y < 16; y++) { p.set(8, y, y % 3 ? IR.d : IR.hl); p.set(7, y, IR.d); }

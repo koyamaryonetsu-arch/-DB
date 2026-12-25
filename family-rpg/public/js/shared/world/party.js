@@ -6,6 +6,7 @@
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
 import { offList } from '../cmd-off.js';
+import { trapPoisonLeft } from '../trap-poison.js';
 import { expGain } from '../data/exp-slow.js';
 import { newCharacter, computeStats, fullHeal, gainExp, gainJobBattles, migrateJobs, expForLevel, returnItem, newMonsterCompanion, learnedAbilities, masteredJobs } from '../stats.js';
 import { jobBattlesForLevel, JOBS } from '../data/jobs.js';
@@ -657,6 +658,7 @@ export function supportInfo(x) {
     autoOff: x.kind !== 'family' && offList(x.char).length ? offList(x.char) : undefined,
     cmdOff: x.kind !== 'family' && offList(x.char).length ? offList(x.char) : undefined,
     status: x.char.status?.poison ? ['poison'] : [],
+    tp: trapPoisonLeft(x.char) ? 1 : undefined, // わなの 毒（しばらく。world/traps.js）
   };
 }
 
@@ -690,7 +692,7 @@ export function partyState(world, p) {
       const m = world.sessions.get(sid);
       if (!m) return null;
       const st = computeStats(m.char);
-      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, mjobs: masteredJobs(m.char) };
+      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, tp: trapPoisonLeft(m.char) ? 1 : undefined, mjobs: masteredJobs(m.char) };
     }).filter(Boolean),
     supports: p.supports.map(supportInfo),
     // リーダーの 馬車の 仲間（馬車が なければ null。world/wagon.js）
@@ -699,7 +701,7 @@ export function partyState(world, p) {
     hold: holdState(world, p) || undefined,
     guests: p.guests.map((g) => {
       const st = computeStats(g.char);
-      return { id: g.id, name: g.char.name, job: g.char.job, level: g.char.level, look: g.char.look, equip: g.char.equip, hp: g.char.hp, maxHp: st.maxHp, mp: g.char.mp, maxMp: st.maxMp, st: statsOf(st) };
+      return { id: g.id, name: g.char.name, job: g.char.job, level: g.char.level, look: g.char.look, equip: g.char.equip, hp: g.char.hp, maxHp: st.maxHp, mp: g.char.mp, maxMp: st.maxMp, st: statsOf(st), tp: trapPoisonLeft(g.char) ? 1 : undefined };
     }),
   };
 }

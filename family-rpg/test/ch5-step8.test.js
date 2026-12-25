@@ -3,6 +3,7 @@
 // 1階 ふういんの とびら（いのりの歌）→ 風の階（風の流れ・風車）→ 4階 ストルムの まぼろし（c5_seal1）→ 炎の階（炎の 柱・氷の像・炎の 大門）→
 // 8階 イグニアの まぼろし（c5_seal2）→ 水の階（水の 高さ・流れる ゆか・水車）→ 12階 モルガナの まぼろし（c5_seal3）→ てっぺん（A9 の castle_top）
 // 影の城の 魔物・まぼろしの 戦いの しくみ・宝の 品は B8。ここでは 戦いは テストの 中で 勝たせる（負けも ためす）
+import { strictMap, strictHas } from './trap-util.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
@@ -128,7 +129,7 @@ const keyOf = (cell, fl) => `${cell}|${[...fl].sort().join(',')}`;
 const toggled = (fl, f) => { const s = new Set(fl); if (s.has(f)) s.delete(f); else s.add(f); return s; };
 const arriveCell = (n) => { const a = castleArrive(n); return [Math.floor(a.x), Math.floor(a.y)]; };
 function castleStates(n, extra = []) {
-  const m = MAPS[castleMapId(n)], P = CASTLE_POS[n];
+  const m = strictMap(MAPS[castleMapId(n)]), P = CASTLE_POS[n]; // 炎が 出て いる 所には 入らない（無傷の 道）
   const nodes = new Map(), edges = new Map();
   const q = [[arriveCell(n), new Set(extra)]];
   while (q.length) {
@@ -136,20 +137,20 @@ function castleStates(n, extra = []) {
     const k0 = keyOf(cell, fl);
     if (nodes.has(k0)) continue;
     const has = hasOf(fl);
-    const r = flowReach(m, cell, has);
+    const r = flowReach(m, cell, strictHas(has));
     nodes.set(k0, { cell, fl, r });
     const out = [];
     const near = (p) => D4.map(([dx, dy]) => [p.x + dx, p.y + dy]).find(([x, y]) => r.stops.has(`${x},${y}`));
     const go = (c, nf) => {
       // しかけを うごかしても、立っている マスが ふさがる ことは ない（しかけの となりは いつも ゆか）
-      assert.ok(!isBlocked(m, c[0], c[1], hasOf(nf)) || nf.has('@fireA') !== fl.has('@fireA'), `${n}階: ${c} が ふさがる`);
+      assert.ok(!isBlocked(m, c[0], c[1], strictHas(hasOf(nf))) || nf.has('@fireA') !== fl.has('@fireA'), `${n}階: ${c} が ふさがる`);
       out.push(keyOf(c, nf));
       q.push([c, nf]);
     };
     // 炎の 柱の 時間（待てるのは、炎が ふき上がっても ふさがらない マスだけ。柱の 上で 待つと 炎の 中で 動けなく なる）
     if ([5, 7].includes(n)) {
       const nf = toggled(fl, '@fireA');
-      for (const k of r.stops) { const c = k.split(',').map(Number); if (!isBlocked(m, c[0], c[1], hasOf(nf))) go(c, nf); }
+      for (const k of r.stops) { const c = k.split(',').map(Number); if (!isBlocked(m, c[0], c[1], strictHas(hasOf(nf)))) go(c, nf); }
     }
     if (n === 1 && !fl.has(DOOR1_FLAG)) for (const p of P.seal) { const c = near(p); if (c) { go(c, toggled(fl, DOOR1_FLAG)); break; } }
     if (n === 2) { const c = near(P.vane); if (c) go(c, toggled(fl, VANE2_FLAG)); }
@@ -389,7 +390,7 @@ test('しかけ: どの じょうたいからも 閉じ込められない（一�
     for (const ch of m.chests) assert.ok([...st.nodes.values()].some((s) => nearStop(s.r, ch)), `${n}階: 宝箱 ${ch.id}`);
     // しかけを とかないと（時間も そのまま）上へ 行けない
     for (const t of [[], ['@fireA']]) {
-      const r0 = flowReach(m, arriveCell(n), hasOf(new Set(t)));
+      const r0 = flowReach(strictMap(m), arriveCell(n), strictHas(hasOf(new Set(t))));
       assert.ok(!P.up.some((p) => r0.pits.has(`${p.x},${p.y}`)), `${n}階: しかけを とかないと 上へ 行けない (${t})`);
     }
     // 流れの 先は いつも 歩ける 所（ぐるっと まわらない）
@@ -412,11 +413,11 @@ test('しかけ: どの じょうたいからも 閉じ込められない（一�
   // 10階: レバーを 引くと、流れる ゆかで 上へ
   const up10 = `${CASTLE_POS[10].up[0].x},${CASTLE_POS[10].up[0].y}`;
   assert.ok(flowReach(MAPS[castleMapId(10)], arriveCell(10), (f) => f === BELT10_FLAG).pits.has(up10), '10階: レバーで 上へ');
-  // 1つの 時間（炎の 柱が 止まった まま）だけでは 5階を こえられない（炎の 柱の タイミング）
-  for (const t of [[], ['@fireA']]) assert.ok(!flowReach(MAPS[castleMapId(5)], arriveCell(5), hasOf(new Set(t))).pits.has(`${CASTLE_POS[5].up[0].x},${CASTLE_POS[5].up[0].y}`));
+  // 1つの 時間（炎の 柱が 止まった まま）だけでは 5階を 無傷では こえられない（炎の 柱の タイミング）
+  for (const t of [[], ['@fireA']]) assert.ok(!flowReach(strictMap(MAPS[castleMapId(5)]), arriveCell(5), strictHas(hasOf(new Set(t)))).pits.has(`${CASTLE_POS[5].up[0].x},${CASTLE_POS[5].up[0].y}`));
 });
 
-test('炎の 柱（5階・7階）: A と B が 時間で 代わる代わる 吹き上がる（燃えている 柱には 入れない）。6階の 氷の像の 息の 線', { timeout: 60000 }, async () => {
+test('炎の 柱（5階・7階）: A と B が 時間で 代わる代わる 吹き上がる（燃えている 柱も 通れるが、当たると HPが へる）。6階の 氷の像の 息の 線', { timeout: 60000 }, async () => {
   // 時間の しるし
   const fr = (ms) => (ms % DAY_MS) / DAY_MS;
   assert.equal(DAY_MS % FIRE_HALF, 0, '1日で きりかえが ずれない');
@@ -431,17 +432,26 @@ test('炎の 柱（5階・7階）: A と B が 時間で 代わる代わる 吹�
   assert.equal(effectiveTile(m, a.x, a.y, (f) => f === '@fireA'), T.FIRE_PILLAR);
   assert.equal(effectiveTile(m, a.x, a.y, (f) => f === '@fireB'), T.FIRE_VENT);
   assert.ok(TILE_INFO[T.FIRE_PILLAR].solid && !TILE_INFO[T.FIRE_VENT].solid);
-  // サーバー: もえている 柱には 入れない（止まると 入れる）
-  const { world, bot, clock } = await setup(9301, 'c5_seal1', [CF(5)]);
+  // サーバー: もえている 柱にも 入れる。当たると HPが へる（止まって いれば 無傷）
+  const { world, bot, clock, c } = await setup(9301, 'c5_seal1', [CF(5)]);
   const phaseNow = () => firePhase(fr(clock.now));
   while (phaseNow() !== 0) clock.now += 500; // A が もえている
   await place(bot, m.id, a.x - 1, a.y);
   await stepOn(bot, a.x, a.y);
-  assert.equal(Math.floor(bot.s.x), a.x - 1, '燃えている 柱には 入れない');
-  clock.now += FIRE_HALF;
+  assert.equal(Math.floor(bot.s.x), a.x, '燃えている 柱も 通れる');
+  await place(bot, m.id, a.x - 1, a.y);
+  clock.now += FIRE_HALF * 2 + 1200 - (clock.now % FIRE_HALF);
+  const hp = c.hp;
+  if (phaseNow() !== 0) clock.now += FIRE_HALF;
+  await stepOn(bot, a.x, a.y);
+  assert.ok(c.hp < hp, '炎に 当たると HPが へる');
+  await place(bot, m.id, a.x - 1, a.y);
+  const hp2 = c.hp;
+  clock.now += FIRE_HALF * 3;
   assert.equal(phaseNow(), 1);
   await stepOn(bot, a.x, a.y);
   assert.equal(Math.floor(bot.s.x), a.x, '炎が 止まると 通れる');
+  assert.equal(c.hp, hp2, '止まって いれば 無傷');
   void world;
   // 6階: 像の 息の 線（かべで 止まる・ふきぬけは こえる）
   const f6 = MAPS[castleMapId(6)];

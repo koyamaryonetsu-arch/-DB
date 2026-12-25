@@ -258,6 +258,8 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 3px so
 }
 .hud-mem .nm { display: flex; justify-content: space-between; gap: 0.4em; }
 .hud-mem .lv { color: var(--muted); }
+/* わなの 毒（しばらく。client/ui/hud.js）*/
+.hud-mem .tp { background: #8a3ad0; color: #fff; border-radius: 3px; padding: 0 0.25em; font-size: 0.85em; margin-right: auto; }
 .bar { height: 0.36em; background: #22203a; border-radius: 3px; overflow: hidden; margin-top: 0.15em; }
 .bar > i { display: block; height: 100%; background: var(--good); transition: width 0.25s; }
 .bar.mp > i { background: var(--mp); }

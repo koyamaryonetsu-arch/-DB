@@ -1,5 +1,6 @@
 // お店・やどや・きょうかい・転職・酒場・でんごんばん・メニュー操作
 import { clearWake } from './wake.js';
+import { clearTrapPoison } from '../trap-poison.js';
 import { markNewsRead } from '../data/news.js';
 // 第50回 N4: 困っている人を 知らせた・見た 印
 import { markAsks } from '../data/subquest-hints.js';
@@ -940,8 +941,9 @@ function applyFieldEffect(world, user, target, eff, powMult = 1, hm = 1) {
       return { ok: true, text: `${target.name}のMPが${d}回復した！` };
     }
     case 'cure': {
-      if (!target.status?.poison || !eff.statuses.includes('poison')) return { ok: false, text: 'しかし何も起こらなかった' };
-      target.status = {};
+      const tp = eff.statuses.includes('poison') && clearTrapPoison(target); // わなの 毒（shared/trap-poison.js）
+      if (!tp && (!target.status?.poison || !eff.statuses.includes('poison'))) return { ok: false, text: 'しかし何も起こらなかった' };
+      if (target.status?.poison) target.status = {};
       return { ok: true, text: `${target.name}の毒が消えた！` };
     }
     case 'revive': {
