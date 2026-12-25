@@ -10,16 +10,17 @@
 | `maps/c17c-rows.js`・`c17c-tiles.js`・`c17c.js` | 友達の背中の地図 `c17c_back`・今ある地図に重ねる線と浮いた物・曲 |
 | `data/c17c-objective.js`・`story-c17c.js` | 目標の文・台本・道案内・前の人の一言 |
 | `world/qv-scenes-c17c.js` | 友達の背中を走る所 |
-| `client/render/c17c-air.js`・`c17cx-npc-art.js` | 番号の大地の仮の色・場面の光・小物の仮の絵 |
+| `client/render/c17c-pale.js`・`c17c-air.js`・`c17cx-npc-art.js` | 番号の大地の色・場面の光・小物の仮の絵 |
 | `test/c17c-a.test.js`・`c17c-play.mjs`・`c17c-open-hook.mjs` | 確かめ |
 
 ## 進みの印
 `c17_act2` → 野営地 `c17c_call_camp`（題）→ 好きな順に `c17c_call_beach / river / hill1 / cave / valley1 / mt` → `c17c_rest` → `c17c_ship` → `c17c_song` → `c17c_claw` → `c17c_float` → `c17_act3`
 
 - 残り2つになると、チズにまかせるか自分たちで呼ぶかを選ぶ。まかせた時は、残りの印と `c17c_rest` をいっしょに立てる。
+- `c17_act3` のすぐ後で切れた人は、背中の地図を1歩歩くと `C17C_NEXT.steps` へ行く（`c17c_end_event`）。
 - 小さな印: `c17c_m1` 自分たちで呼ぶ／`m2` ツマミーアに会った／`m3` 勝った。
 - 家族は分かれて、別々の所を呼んでよい。印はリーダーに付く。
-- どの返事待ちで切れても続きから進める事を、`c17c-play.mjs cuts` で確かめている。
+- どの返事待ちで切れても続きから進める事を、`c17c-play.mjs cuts` で確かめている。台本の1束ごとに切る点検は `test/c17-cut.test.js`（全部は `test/cut-every.mjs c17c`）。
 
 ## 第4幕の係へ
 - 始まる条件は `c17_act3`。題のすぐ後に続ける時は、`story-c17c.js` の `C17C_NEXT.steps` を入れかえる（今は海岸の上へもどすだけ）。
@@ -28,8 +29,8 @@
 
 ## 土地の絵の係へ
 - 友達の背中の道の絵は `T.C17C_…`（NECK 首長の首／KING 大あごの王の頭／DORO ドロドンの背中／MOFU モフ大王の背中／HAND ツマミーアの手。`_E` はふちで、通れない）。無い間は `c17c-tiles.js` の代わりの絵。
-- 番号の大地: 今は `c17c-air.js` の `paper()` が、紙の色をうすく重ねるだけ。人のまわりは色のまま。場所ごとの判定は `pale17(map, x, y, has)`。本物は「地面だけ色が無い」見え方にしてほしい。
-- 場面の合図（役者）: `song17` 空から子守り歌／`beam17` あたたかい光の柱／`half17` 右半分だけ紙の色／`tail17` しっぽの「ぱたん」。
+- 番号の大地: `client/render/c17c-pale.js`（土地の絵の係）。色が無い所の判定は `pale17(map, x, y, has)`、どの名前でもどるかは `place17`。谷の北（y が 32 より小さい所）は、二つの山の名前でもどる。
+- 場面の合図（役者）: `song17` 空から子守り歌／`beam17` あたたかい光の柱／`half17` 右半分だけ紙の色／`tail17` しっぽの「ぱたん」／`near17` 大きな王が手前に立つ間、遠くの空を出さない（`c15d-view.js`）。
 
 ## 人・物の絵の係へ
 仮の絵は `c17cx_`: `pot` なべ・`stone` 石・`baby` 寝ている竜の子・`wave` 止まった波・`wave2` いっぺんに来た波・`ribbon` 空へ上る川・`drop` 名前のしずく・`neckkid` 首長の子・`neckhead` 砂浜に下ろした首長の頭・`claw` ツマミーアの代わり（魔物の絵が無い時だけ）。
