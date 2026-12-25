@@ -1,6 +1,6 @@
 // 第5部「名もない大地」第2章「燃える氷」第4幕「燃える氷」の フラグ・名前の 約束（第158回。土台は 曲の 係・進みの 印は 物語の 係）
 // ※ ネタバレ注意（docs/plan-part5-ch2.md の 第4幕）。第4幕 ＝ c16d。名前は scratchpad/r158/common.md と 同じ。始まる 条件は 第2幕 c16_act2 と 第3幕 c16_act3 の 両方。ほかの ファイルは 読まない
-export const PART5_C16D_OPEN = false;
+export const PART5_C16D_OPEN = true;
 export function hideC16d(table, add, open = PART5_C16D_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

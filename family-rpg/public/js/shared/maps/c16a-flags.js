@@ -3,7 +3,7 @@
 import { C15D } from './c15d-flags.js';
 
 // false … 第1章を クリアしても 続きは 始まらない・一覧にも 出ない / true … 第1章を クリアした 人の 続きが 始まる
-export const PART5_C16A_OPEN = false;
+export const PART5_C16A_OPEN = true;
 export function hideC16a(table, add, open = PART5_C16A_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

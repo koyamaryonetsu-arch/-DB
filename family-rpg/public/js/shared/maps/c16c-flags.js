@@ -1,7 +1,7 @@
 // 第5部「名もない大地」第2章「燃える氷」第3幕「氷の山」の フラグ・名前の 約束（第157回 物語の 係）
 // ※ ネタバレ注意（docs/plan-part5-ch2.md）。第3幕 ＝ c16c。名前は scratchpad/r157/common.md と 同じ。2つの 山は 好きな 順・家族で 分かれても よい（始まる 条件は どちらも 第1幕の おわり）
 // 第1幕の ファイル（c16a-flags.js）は 読まない（べつの 係が 作って いる。約束は この 印 1つ だけ）
-export const PART5_C16C_OPEN = false;
+export const PART5_C16C_OPEN = true;
 export function hideC16c(table, add, open = PART5_C16C_OPEN) {
   if (open) return table;
   const ids = new Set(Object.keys(add));

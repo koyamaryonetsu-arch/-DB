@@ -78,4 +78,4 @@ test('幕を 開けた 時: その 山の 物だけ ぜんぶ 出る', async () 
   }
 });
 
-test('今の 旗: どちらの 幕も まだ 閉じて いる（開ける のは メイン。開けたら この 行を なおす）', () => assert.deepEqual([PART5_C16B_OPEN, PART5_C16C_OPEN], [false, false]));
+test('今の 旗: 第5部 第2章を 届ける 版で 開いた', () => assert.deepEqual([PART5_C16B_OPEN, PART5_C16C_OPEN], [true, true]));

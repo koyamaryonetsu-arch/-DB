@@ -7,8 +7,22 @@
 //
 // { id, date: 'YYYY-MM-DD', title, text }
 import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
+import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // 第5部 第2章（旗が 開いた 版から 出る）
+  ...(PART5_C16A_OPEN ? [{
+      id: 'r160-c16',
+      date: '2026-12-26',
+      title: '第5部の第2章が始まる',
+      text: '「名もない大地」の旅が、寒い北へ続きます。第1章を終えた人は、目標を見て進んでください。\n二つの山へは、好きな順で行けます。家族で分かれても進めます。\n新しい魔物、お店の品、寄り道のクエストも増えました。',
+  }] : []),
+  {
+    id: 'r160-small',
+    date: '2026-12-26',
+    title: '家族ダンジョンの直し',
+    text: '家族が冒険を選んでいる時、「選んでいます…」と出ます。\nクリアの絵で、家族の名前が重なりません。\n竜のとりでのボス戦は、高い台の上からも床が見えます。\n太鼓の合図は、家族と同時に絵の札を選んでも、まちがいになりません。',
+  },
   // 家族ダンジョンの 2つ目（扉の ready を true に した 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('side').ready ? [{
       id: 'fd-side',
