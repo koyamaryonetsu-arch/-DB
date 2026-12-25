@@ -153,7 +153,7 @@ const mtScene = () => [
     let one = 'mt_red'; await run.runSteps([['choice', CALL_WORD, ['{n:mt_red}ー！', '{n:mt_blue}ー！'], [[['call', () => { one = 'mt_red'; }]], [['call', () => { one = 'mt_blue'; }]]]]]); if (run.aborted) return;
     await run.runSteps([sfx('item'), ...N(`「{n:${one}}ー！」`), sfx('c15b_rustle'), ...N('ぽふん。', '…山は、となりを見て、\n待っている。'), ...callOut(one === 'mt_red' ? 'mt_blue' : 'mt_red')]);
   }],
-  sfx('c15b_rustle'), ['shake'], ...mark(C17C_CALLS.mt), sfx('sparkle'), ...N('ぽふん！'), fx('bow17', MS.x, MS.y - 5), ...N('赤と青が、いっぺんに走って\n間に、虹が立った。'), // bow17 … 虹の 合図（場面の おわりまで。絵は 土地の 係）
+  sfx('c15b_rustle'), ['shake'], ...mark(C17C_CALLS.mt), sfx('sparkle'), ...N('ぽふん！'), fx('bow17', MS.x, MS.y - 5), hush(1200), ...N('赤と青が、いっぺんに走って\n間に、虹が立った。'), // bow17 … 虹の 合図（場面の おわりまで。絵は 土地の 係）
   act('dr', 'monf:c16b_dorodon@84', MS.x - 9, MS.y - 0.6, 'right'), mv('dr', MS.x + 9, MS.y - 0.6, 9, { nowait: true }), act('hi', 'mon:c16d_hiemoe~calm', MS.x + 1.4, MS.y - 1.2, 'down'), act('mo', 'monf:c16c_mofu@84', MS.x - 2.6, MS.y - 1, 'down', { lift: 5 }), mv('mo', MS.x - 2.6, MS.y - 1, 8, { lift: 0, keepDir: true }), sfx('c15_stomp'), ...N('ぼふん。…もう一回、ぼふん。\nよく、はずむ。'),
   ...N('モフ大王が、ぺこりとした。\nちゃんと、こっちを向いて。'), ...S(NO, '…一ぴき、寝たままだぞ。'), ...S(SP, 'しーっ。いつもだよ。'), ...gone('dr', 'hi', 'mo', 'bow17'), ...after('mt'),
 ];
