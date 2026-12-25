@@ -26,4 +26,5 @@ export function paintC15bxSpecial(kind, dir, f) {
   if (kind === 'c15bx_doko') return doko(dir, f);
   return null;
 }
-export const C15BX_SPECIALS = ['c15bx_none', 'c15bx_doko', 'c15bx_ring', 'c15bx_goal', 'c15bx_puddle'];
+export const C15BX_HIDDEN = ['c15bx_none']; // わざと 見えない 役者（下の 一覧とは 別。c9a-npc-art.js の HIDDEN_SPECIALS）
+export const C15BX_SPECIALS = ['c15bx_doko', 'c15bx_ring', 'c15bx_goal', 'c15bx_puddle'];
