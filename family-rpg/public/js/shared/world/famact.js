@@ -258,6 +258,8 @@ function gather(st, now, ps) {
   if (now < st.gate) return;
   const n = Math.max(1, Math.min(5, ps.length)), hp = Math.round(BOSS.hp[n - 1] * [1, 1.2, 1.4][st.L.star - 1]), floor = st.L.starts[st.L.starts.length - 1].y;
   st.ph = 'boss';
+  for (const p of ps) { p.hp = HEARTS; p.down = 0; } // 元気に して 始める
+  st.out.e.push(['H']);
   st.boss = { hp, max: hp, seen: new Map(), order: 0, seg: { m: 'rest', t: now, x: Z.x1 - 6, y: floor, d: -1, a: Z.x0 + 0.5, b: Z.x1 - 0.5, dur: 1800 } };
   st.out.b = true;
 }

@@ -200,7 +200,7 @@ export function paintChunk(L, themeOf, cx, k) {
 // 地面の もっと 下（たて持ちの スマホで ボタンの うしろに 見える 所）。16マスで くり返す
 export function paintDeep(theme, k) {
   const T = THEMES[theme], H = 9, cv = mk(CW * k * 0.6, H * k * 0.6), x = cv.getContext('2d'); x.scale(k * 0.6, k * 0.6);
-  x.fillStyle = grad(x, 0, H, [[0, T.soil[1]], [0.09, T.soil[1]], [0.16, T.soil[2]], [0.45, T.deep], [1, '#1b1220']]); x.fillRect(0, 0, CW, H);
+  x.fillStyle = grad(x, 0, H, [...(['fort', 'castle'].includes(themeBase(theme)) ? [[0, T.soil[2]]] : [[0, T.soil[1]], [0.09, T.soil[1]], [0.16, T.soil[2]]]), [0.45, T.deep], [1, '#1b1220']]); x.fillRect(0, 0, CW, H);
   for (let i = 0; i < 46; i++) { const X = rnd(i, 201) * CW, Y = 0.3 + rnd(i, 202) * 7, r = 0.1 + rnd(i, 203) * 0.3; for (const d of [-CW, 0, CW]) { x.globalAlpha = 0.28 * (1 - Y / 8); x.fillStyle = '#120b14'; x.beginPath(); x.ellipse(X + d, Y + 0.07, r * 1.3, r, 0, 0, 7); x.fill(); x.fillStyle = T.stone; x.beginPath(); x.ellipse(X + d, Y, r * 1.25, r * 0.9, 0, 0, 7); x.fill(); } }
   return cv;
 }
