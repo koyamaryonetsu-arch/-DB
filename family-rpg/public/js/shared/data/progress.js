@@ -81,8 +81,20 @@ export function objectiveFromFlags(c) {
   return PROGRESS[0][1];
 }
 
+// 目標の 文が、しるしより 前の 段の 物（場面の とちゅうで 切れて、しるしだけ 進んだ）
+//   国めぐり（第4部 第2章）は すきな 順に 同時に 進められるので、今 進めて いる ほかの 国の 文・「残り：…」は そのまま
+const LAST_ROW = new Map(PROGRESS.map((p, i) => [p[1], i]));
+const FIRST_ROAD = PROGRESS.indexOf(CH13_PROGRESS[0]);
+export function behindObjective(c) {
+  const at = LAST_ROW.get(c.objective), now = LAST_ROW.get(objectiveFromFlags(c));
+  if (at === undefined || at >= now) return false;
+  const [when, road] = [PROGRESS[at][0], PROGRESS[now][0]?.road];
+  return !(road && at >= FIRST_ROAD && when.road !== road && when(c));
+}
+
 // 目標が ない・今の 版に ない 文 なら、すすみぐあいから なおす（なおしたら true）
 export function repairObjective(c) {
+  if (behindObjective(c)) c.objective = null; // 前の 段の 文 → 下で 今の 段の 文に
   // 第6章: 前の 版の Step 2 の さいごの 文は、今の Step 4 の さいごの 文と おなじ（すすみぐあいで なおす。story-ch6b.js）
   // 第148回: 第4部 第3章 第4幕は、場面の とちゅうで 切れて しるしだけ 進んだ 時も なおす（story-c14d.js の c14dStaleObjective・第5部 第1章は story-c15.js の c15StaleObjective）
   // 第125回 A班: 第4部 第2章の「四つの王国をめぐろう（…）」が 今の 国の 表と ちがう 時も なおす
