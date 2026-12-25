@@ -42,7 +42,7 @@ function putFoes(st, now, fromX) {
 function putMoves(st, now) {
   for (const l of st.L.lifts) { st.lifts.set(l.id, { t: now, y: l.low, v: 0, n: 0 }); st.out.l.add(l.id); }
   for (const v of st.L.vines) { st.vines.set(v.id, { t: now, p: 0, v: 0 }); st.out.v.add(v.id); }
-  for (const r of st.L.rocks) { st.rocks.set(r.id, { t: now, x: r.x, v: 0 }); st.out.r.add(r.id); }
+  for (const r of st.L.rocks) if (!st.rocks.get(r.id)?.done) { st.rocks.set(r.id, { t: now, x: r.x, v: 0 }); st.out.r.add(r.id); }
 }
 const live = (st, now) => [...st.ps.values()].filter((p) => p.s && now - p.last < GONE_MS);
 // 先頭の 人（たおれて いない 中で いちばん 右）
@@ -204,7 +204,7 @@ function again(st, now, ps) {
   const boss = st.ph === 'boss' || st.ph === 'gather', at = boss ? st.L.starts[st.L.starts.length - 1] : st.L.flags[st.flag] || st.L.starts[0];
   st.wipe = 0;
   ps.forEach((p, i) => { p.hp = HEARTS; p.down = 0; p.inv = now + 1500; p.x = p.gx = at.x + i * 0.8; p.y = p.gy = at.y; });
-  if (boss) { st.crums.clear(); if (st.boss) bossGo(st, now + 1200, 'rest'); } else { putFoes(st, now, at.x + 2); putMoves(st, now); }
+  if (boss) { st.crums.clear(); if (st.boss) bossGo(st, now + 1200, 'rest'); } else putMoves(st, now); // たおした 敵は たおれた まま（くり返せば、だれでも 先へ 進める）
   st.out.e.push(['z', at.x, at.y]);
 }
 // 乗る 床（2人で 速く・1人は ゆっくり）と、つた（近くに いると のびる・上の ふむ 所で すぐ）

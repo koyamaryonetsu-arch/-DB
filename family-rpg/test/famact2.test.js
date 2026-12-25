@@ -40,6 +40,13 @@ test('1人でも・5人でも 通せる。★2・★3も（5人は 往復 0.3秒
     assert.ok(r.bots.every((b) => b.s.map.startsWith('famdun_hall')), '全員 終わりの 部屋へ');
   }
 });
+test('いちばん 小さい子が 1人でも、くり返せば 最後まで（たおした 敵は たおれた まま）', { timeout: 600000 }, async () => {
+  for (const o of [{ star: 1, seed: 5, skill: 0 }, { star: 2, seed: 2, skill: 0.15 }]) {
+    let left = Infinity, wipes = 0;
+    const r = await playSide({ n: 1, up: 150, down: 150, jit: 100, maxMin: 15, ...o, on: (k, p) => { const st = p.run.st; if (!st) return; const n = [...st.foes.values()].filter((f) => f.hp > 0).length; if (st.ph === 'play') assert.ok(n <= left, 'へった 敵は もどらない'); left = n; if (st.wipe) wipes++; } });
+    assert.ok(r.ok && wipes, JSON.stringify([o, r.marks, wipes]));
+  }
+});
 test('リーダーの 回線が 切れても 続き、つなぎ直すと 先頭の 近くから。ボスの 間に 切れても 同じ', { timeout: 600000 }, async () => {
   let cut = 0, back = 0, gap = null, cutB = 0, backB = 0, hp = 0;
   const r = await playSide({ n: 3, seed: 7, up: 60, down: 60, on: async (k, p) => {
