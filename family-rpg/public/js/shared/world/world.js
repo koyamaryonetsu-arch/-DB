@@ -67,7 +67,7 @@ import { tryTreasureDig, treasureMenu, fixTreasurePos, normalizeTreasure, pruneT
 import { isNightFor, timeFlag, fracFor } from './clock.js';
 import { rainingFor, weatherFor } from './weather.js';
 import { bowCheck } from './rainbow.js';
-import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap } from './travel.js';
+import { onFly, setFlying, moveAllowed, ridingAlong, canFlyMap, mountKindFor } from './travel.js';
 import { walkSteps } from './perks.js';
 import { warpLanding, guardStair, stairGuarded } from './stairs.js';
 // 第117回 T班: 魔物の 卵（歩いて あたためる・主の 卵の 宝箱・メニュー。world/eggs.js）
@@ -1426,8 +1426,8 @@ export class GameWorld {
           ...(c9cFlipSnap(p) ? { fp: 1 } : {}),
           // 大鳥で とんでいる / なかまの 大鳥に いっしょに のっている
           ...(p.flying ? { air: 1, ride: ridingAlong(this, p) ? 1 : 0 } : {}),
-          // 星の竜に のって とんでいる（第3章の あと。client/sky.js が 竜の え に する）
-          ...(p.flying && p.char.flags?.c3_dragon ? { mt: p.char.flags?.c5_wings ? 'star_dragon' : 'dragon' } : {}),
+          // 星の竜に のって とんでいる（第3章の あと。client/sky.js が 竜の え に する。mt が ない ときは 大鳥）
+          ...(p.flying && mountKindFor(this, p) !== 'bird' ? { mt: mountKindFor(this, p) } : {}),
           // 走って 乗り物に 乗っている（第37回。client/field.js が その 乗り物の 絵に する）
           ...(vehicleSnap(p) ? { vh: vehicleSnap(p) } : {}),
           ...(buddyAt(this, p) ? { bd: buddyAt(this, p) } : {}), // 第150回: 相棒（大きさ）

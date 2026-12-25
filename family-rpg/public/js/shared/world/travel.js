@@ -10,6 +10,7 @@
 // ・第3章: ミドリナ地方の 北の はし ⇄ シロガネ地方の 南の はし（c3_start から）。
 //   シロガネ地方は 星の竜が 目覚める（c3_dragon）まで ふぶきで、南の 雪原の 上しか とべない（data/sky.js の box）
 // ・星の竜が 目覚めたら 竜に のって とぶ（すこし はやい。data/sky.js の flySpeed）
+// ・竜が 目覚めた 人は 大鳥フウラと 竜アステルから えらべる: 笛で 来るのは さいごに 乗った 方（c.skyMount）。空の 上で「乗り換える」（swapMount）
 // ・パーティーの リーダーが よぶと、なかまに「いっしょに 乗る？」と きく（askRiders）。乗る なかまは リーダーの そばへ、
 //   「ついていく」に なって いっしょに とび、いっしょに おりる・となりの 地方へ いく。乗らない なかまは 地上に のこる
 // ・サーバーは とんでいない 人が 歩けない ところへ 入るのを みとめない（world.js の onMove）
@@ -19,7 +20,7 @@ import { SEA_PLACES } from '../maps/ch2.js';
 import { ABILITIES } from '../data/abilities.js';
 import { ITEMS } from '../data/items.js';
 import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountOf, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js';
+import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountKind, mountOfKind, canSwapMount, otherMount, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js';
 import { runScript } from './scripts.js';
 import { partyOf } from './party.js';
 import { warpDest } from './services.js';
@@ -127,8 +128,15 @@ export function useTimeBell(world, s, itemId, reply) {
 
 // ───────────── 空を とぶ ─────────────
 export const canFlyMap = (mapId) => !!SKY_MAPS[mapId];
-// のりもの（大鳥フウラ か 星の竜アステル）。手伝っている ときは リーダーの 世界の もの
-const mountFor = (world, s) => mountOf(world.worldFlags?.(s) || s.char?.flags);
+// のりものを きめる 人: リーダーの のりものに いっしょに 乗って いる（ついていって いる）ときは リーダー、ほかは その人
+function mountOwner(world, s) {
+  const L = s.flying && s.follow ? world.hostOf?.(s) : null;
+  return L?.flying && L.map === s.map ? L : s;
+}
+// のりものの え の 名前（'bird' / 'dragon' / 'star_dragon'。みんなの 画面の いちの 知らせ mt にも つかう）
+export const mountKindFor = (world, s) => mountKind(mountOwner(world, s).char);
+// のりもの（大鳥フウラ か 星の竜アステル）の よび名
+const mountFor = (world, s) => mountOfKind(mountKindFor(world, s));
 // 空を とぶ はやさ（歩く はやさの ばい）
 export const flySpeedFor = (world, s) => flySpeed(world.worldFlags?.(s) || s.char?.flags);
 
@@ -226,6 +234,29 @@ export function callBird(world, s) {
   return true;
 }
 
+// 空の 上で 乗り換える（大鳥フウラ ⇄ 星の竜アステル）。えらべるのは 竜が 目覚めた 人。いっしょに 乗って いる なかまも 同じ 方に なる
+export function swapMount(world, s) {
+  if (!s.flying || s.busy || !canSwapMount(s.char)) return false;
+  if (mountOwner(world, s) !== s) {
+    world.send(s, { t: 'toast', text: '乗り換えられるのは、パーティーのリーダーだけ。' });
+    return false;
+  }
+  s.char.skyMount = otherMount(s.char);
+  const kind = mountKind(s.char), mount = mountOfKind(kind);
+  world.sendSelf(s);
+  world.send(s, { t: 'fly', on: true, swap: kind });
+  for (const m of followers(world, s)) if (m.flying) world.send(m, { t: 'fly', on: true, swap: kind, ride: true });
+  // まだ こたえて いない「いっしょに 乗る？」の 名前も あわせる
+  for (const [sid, a] of world.flyAsks || []) {
+    if (a.leader === s.id && world.now() <= a.until) world.send(world.sessions.get(sid), { t: 'flyAsk', id: a.id, name: s.char.name, mount: mount.name, title: mount.title });
+  }
+  world.broadcastPlayers();
+  world.markDirty();
+  return true;
+}
+// 物語で 竜が 話す 空の 場面: 大鳥に 乗って いたら 先に 竜へ
+const needDragon = (world, s) => { if (mountKindFor(world, s) === 'bird') swapMount(world, s); };
+
 // ───────────── なかまも いっしょに 乗る？ ─────────────
 // リーダーが 大鳥（竜）を よんだ: なかま みんなに「いっしょに 乗る？」を きく
 // こたえは { t: 'fly', action: 'ride', id, yes }。きいてから RIDE_ASK_MS たつと むこう
@@ -282,7 +313,7 @@ export function answerRide(world, m, msg) {
   world.placeSession(m, L.map, L.x + ox, L.y + 0.6, L.dir, true, { fly: true });
   m.follow = true;
   m.moving = false;
-  world.send(m, { t: 'fly', on: true, ride: true });
+  world.send(m, { t: 'fly', on: true, ride: true, mount: mountKindFor(world, m) });
   world.send(L, { t: 'toast', text: `${m.char.name}も${mount.name}に乗った！` });
   world.broadcastPlayers();
   world.markDirty();
@@ -363,10 +394,14 @@ export function flyVeil(world, s) {
   const has = world.hasFlagFn(s);
   const st = veilState(has);
   if (!st) return false;
-  if (st === 'first') return runScript(world, s, 'c5_veil_event');
+  if (st === 'first') {
+    needDragon(world, s);
+    return runScript(world, s, 'c5_veil_event');
+  }
   if (st === 'open' && SKY_MAPS[s.map] && !SKY_MAPS[s.map].aboveVeil) {
     const to = regionHop(s.map, s.x, s.y, null, 'kumoi', has);
     if (!to || !MAPS[to.map]) return false;
+    if (!has('c5_kumoi')) needDragon(world, s);
     hopTo(world, s, to);
     world.send(s, { t: 'toast', text: veilText(has) });
     if (!has('c5_kumoi')) runScript(world, s, 'c5_kumoi_event');
@@ -391,6 +426,7 @@ export function onFly(world, s, msg) {
     case 'land': return landBird(world, s);
     case 'region': return flyRegion(world, s, !!msg.edge, msg.to);
     case 'ride': return answerRide(world, s, msg);
+    case 'swap': return swapMount(world, s);
     default: return false;
   }
 }
