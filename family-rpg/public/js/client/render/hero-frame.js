@@ -5,7 +5,7 @@ import { MARGIN } from './hero-motion.js';
 import { motionAt } from './hero-pace.js';
 import { paintMount } from './vehicle-fine.js';
 import { paintDinoPart } from './c15-dino-parts.js';
-import { paintMon } from './mon-fine.js';
+import { paintMon, fitTo } from './mon-fine.js';
 import { paintGear } from './gear-icon-paint.js';
 
 export function paintFrame(j) {
@@ -14,10 +14,15 @@ export function paintFrame(j) {
   if (j.dino) return paintDinoPart(j.dino); // 第5部の 首長・立って いる 物（render/c15-dino-parts.js）
   if (j.mon) return paintMon(j.mon); // 魔物（render/mon-fine.js）
   if (j.act === 'pose') return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, j.i, j.res, null, MARGIN));
-  return cropFrame(paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i)));
+  const img = paintHero(j.look, j.job, j.ek, j.dir, 0, j.res, motionAt(j.act, j.i));
+  if (!j.px) return cropFrame(img);
+  // 装備の 画面（ui/gear-stage.js）: せかいの 1ドットを 画面の px 画素に。ドットの ますめで 切るので、どの コマも ずれない
+  const f = cropFrame(img, j.res), k = j.px / j.res;
+  return { ...f, ...fitTo(f.rgba, f.w, f.h, f.w * k, f.h * k), res: j.px };
 }
 
-export function cropFrame(img) {
+// step … 切る 所を この 数の ますめに そろえる
+export function cropFrame(img, step = 1) {
   const { w, h, res, rgba } = img;
   const mg = img.mg || { l: 0, t: 0 };
   const px = new Uint32Array(rgba.buffer, rgba.byteOffset, w * h);
@@ -34,6 +39,7 @@ export function cropFrame(img) {
   if (x1 < 0) { x0 = y0 = 0; x1 = y1 = 0; }
   // 1ドット あける（なめらかに ちぢめる とき、はしの 色が まわりこまない）
   x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
+  if (step > 1) { x0 -= x0 % step; y0 -= y0 % step; x1 = Math.min(w, Math.ceil((x1 + 1) / step) * step) - 1; y1 = Math.min(h, Math.ceil((y1 + 1) / step) * step) - 1; }
   const cw = x1 - x0 + 1, ch = y1 - y0 + 1;
   const out = new Uint32Array(cw * ch);
   for (let y = 0; y < ch; y++) out.set(px.subarray((y0 + y) * w + x0, (y0 + y) * w + x0 + cw), y * cw);

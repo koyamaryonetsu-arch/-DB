@@ -1,9 +1,10 @@
 // 第144回: 装備の 画面の まん中に 立つ 人（息を する・まわせる）。ui/gear-screen.js から
-//   大きさは フィールド（2.5D）で 見える 大きさと おなじ（render/field-dot.js の stageDot。大きく 引きのばすと ドットが あらく 見える）。
-//   こまかい 絵（1ドット 8画素）を、画面の 本当の 画素に ちょうど 合う 数（1ドット n 画素）に ちぢめて、画素の ますめに そろえて 置く
+//   大きさは ui/gear-css.js の --u（人の 絵の 1画素 = 何 css px。1 … 頭から 足まで 約160px）。左右の 札に かからない・舞台から 出ない ように、せまい 時は 小さく
+//   こまかい 絵（1ドット 8画素）を、画面の 本当の 画素に ちょうど 合う 数（1ドット n 画素）に する。
+//     大きく する 時は 角を ならしながら（render/mon-fine.js の fitTo。四角い ドットが 目立たない・ぼけない）。画素の ますめに そろえて 置く
 //   人の 絵は 画面の うら（hero-worker.js。render/hero-cache.js の はたらき手）で かく: 着がえても 止まらない。
 //   新しい すがたの 1まいめが できるまでは、前の すがたを 出して おく（ちらつかせない）
-//   魔物も フィールドの 仲間と おなじ 大きさ（装備は 絵に 出ない）
+//   魔物は 人と つり合う 大きさに（小さい 魔物は 人の むね〜頭、大きい 魔物は 人より 大きく。装備は 絵に 出ない）
 import { el } from './dom.js';
 import { equipKey } from '../render/chars.js';
 import { heroLookKey } from '../render/hero.js';
@@ -12,27 +13,28 @@ import { HeroPace } from '../render/hero-pace.js';
 import { MARGIN } from '../render/hero-motion.js';
 import { monsterCanvas } from '../render/monsters.js';
 import { MONS } from '../render/mon-fine-cache.js';
-import { shrink } from '../render/mon-fine.js';
-import { stageDot } from '../render/field-dot.js';
-import { FOLLOW_MAX } from '../field.js';
+import { fitTo } from '../render/mon-fine.js';
 import { colorMon } from '../../shared/data/variants.js';
 
 const RES = 8; // こまかい 人の 絵は 8 の 時だけ（hero-fine*.js）。ほかの 数だと これまでの 絵に なる
 const DW = (32 + MARGIN.l * 2) / 2, DH = (42 + MARGIN.t + MARGIN.b) / 2; // 絵の わく（ドット。武器・羽の よはくも）
 const FOOT = (MARGIN.t + 42) / 2 - 3; // わくの 上から 足もと（かげの まん中）まで
 const DIRS = ['down', 'left', 'up', 'right'];
-const MAX = 96; // おぼえて おく 絵の 数（1まい 168×200 = 0.13MB）
+const CAP = 28 * 1048576; // おぼえて おく 絵の 広さ（1まい 0.1〜0.8MB。息の 8コマ × 4つの 向きが だいたい 入る）
+export const MAX_N = RES * 3; // 1ドットに 使う 画素は 絵の こまかさの 3ばいまで
 
-const cache = new Map(); // 絵の 名前 → canvas（あたらしく 使った じゅん）
-const asked = new Set();
-// うらから 来た 1まい（切りつめた 8画素の 絵）を、わくの 中の 場所に もどして から n 画素に ちぢめる
-function toCanvas(f, n) {
-  const w = DW * RES, h = DH * RES, src = new Uint32Array(w * h), px = new Uint32Array(f.rgba.buffer, f.rgba.byteOffset, f.w * f.h);
-  const x0 = Math.round((DW / 2 - f.ax) * RES), y0 = Math.round((FOOT - f.ay) * RES);
-  for (let y = 0; y < f.h; y++) if (y + y0 >= 0 && y + y0 < h) for (let x = 0; x < f.w; x++) if (x + x0 >= 0 && x + x0 < w) src[(y + y0) * w + x + x0] = px[y * f.w + x];
-  const rgba = new Uint8ClampedArray(src.buffer);
-  return canvasOf(n === RES ? { w, h, rgba } : shrink(rgba, w, h, DW * n, DH * n));
+// 人の 大きさ: 1ドットに 使う 画素の 数 n と、画面での 大きさ dot（css px）
+//   u … gear-css.js の --u / room … 入る 大きさ（1ドットの css px）/ dpr … 画素比
+export function stageSize(u, room, dpr = 1) {
+  const want = RES * u, n = Math.max(1, Math.min(MAX_N, room < want ? Math.floor(room * dpr) : Math.round(want * dpr)));
+  return { n, dot: n < MAX_N ? n / dpr : Math.min(want, room) };
 }
+// 魔物の いちばん 長い 辺（ドット。人は 頭から 足まで 約20）: もとの 大きさ nat の ちがいを 小さく して、人と ならぶ 大きさに
+export const monLimit = (nat) => Math.min(nat, Math.max(15, Math.min(25, 15 + (nat - 30) * 0.3)));
+
+const cache = new Map(); // 絵の 名前 → canvas（あたらしく 使った じゅん。ox・oy … わくの 中の 場所）
+let bytes = 0;
+const asked = new Set();
 function canvasOf(o) {
   const c = document.createElement('canvas');
   c.width = o.w; c.height = o.h;
@@ -42,8 +44,13 @@ function canvasOf(o) {
 function put(k, f, n) {
   asked.delete(k);
   if (!f?.rgba) return;
-  cache.set(k, toCanvas(f, n));
-  while (cache.size > MAX) cache.delete(cache.keys().next().value);
+  const c = canvasOf(f);
+  c.ox = Math.round((DW / 2 - f.ax) * n);
+  c.oy = Math.round((FOOT - f.ay) * n);
+  c.bytes = f.w * f.h * 4;
+  cache.set(k, c);
+  bytes += c.bytes;
+  for (const [old, v] of cache) { if (bytes <= CAP || cache.size < 2) break; cache.delete(old); bytes -= v.bytes; }
 }
 const take = (k) => {
   const c = cache.get(k);
@@ -63,27 +70,39 @@ function want(heroes, k, job, first, n) {
 }
 
 // 立つ 場所: 台（ui/gear-css.js の .gs-base。うしろの 光の 輪・光の 柱・下の 段も）の まん中に 足もと。もどりち n() … いまの 1ドットの 画素の 数
-//   resize(n) … 数が かわった 時に かき直す
-function makeSpot(cv, resize) {
+//   resize(n) … 数が かわった 時に かき直す / body … 足もとから 上・下・よこの 広さ（ドット）
+function makeSpot(cv, resize, body) {
   const spot = el('div', { class: 'gs-spot' }, ...['halo', 'beam', 'step', 'base'].map((k) => el('div', { class: `gs-${k}` })), cv);
   const dprOf = () => globalThis.devicePixelRatio || 1;
-  let n = stageDot(innerWidth, innerHeight, dprOf()), at = [0, 0], key = '';
-  const size = () => spot.style.setProperty('--d', `${n / dprOf()}px`);
+  let { n, dot } = stageSize(1, Infinity, dprOf()), at = [0, 0], key = '';
   // 絵の 左上を 画素の ますめに そろえる（半端な 場所だと ぼける）
   const place = () => {
-    const d = dprOf(), r = spot.getBoundingClientRect();
-    const snap = (o, v) => `${(Math.round((o - v / d) * d) / d - o).toFixed(3)}px`;
-    Object.assign(cv.style, { width: `${cv.width / d}px`, height: `${cv.height / d}px`, left: snap(r.left, at[0]), top: snap(r.top, at[1]) });
+    const d = dprOf(), r = spot.getBoundingClientRect(), k = dot / n;
+    const snap = (o, v) => `${(Math.round((o - v * k) * d) / d - o).toFixed(3)}px`;
+    Object.assign(cv.style, { width: `${cv.width * k}px`, height: `${cv.height * k}px`, left: snap(r.left, at[0]), top: snap(r.top, at[1]) });
+  };
+  // 左右の 札の 間（全体の 画面。札は 舞台の 上に ならぶ）
+  const clear = (box) => {
+    const at = spot.offsetLeft, mid = box.offsetLeft + at;
+    let half = Math.min(at, box.clientWidth - at);
+    for (const t of box.parentElement?.querySelectorAll('.gs-slot') || []) half = Math.min(half, t.offsetLeft < mid ? mid - t.offsetLeft - t.offsetWidth : t.offsetLeft - mid);
+    return Math.max(40, half * 2);
   };
   const fit = () => {
     const box = spot.parentElement, d = dprOf();
     if (!box?.clientHeight) return;
-    const up = spot.offsetTop, down = box.clientHeight - up, room = d * Math.min(up / FOOT, down / (DH - FOOT), box.clientWidth / DW);
-    const m = stageDot(innerWidth, innerHeight, d, { room }), k = `${m}|${d}`;
-    if (k !== key) { key = k; n = m; size(); resize(n); }
+    const up = spot.offsetTop, room = Math.min(up / body.up, (box.clientHeight - up) / body.down, clear(box) / body.w);
+    const m = stageSize(Number(getComputedStyle(box).getPropertyValue('--u')) || 1, room, d), k = `${m.n}|${m.dot}|${d}`;
+    if (k !== key) {
+      key = k;
+      ({ n, dot } = m);
+      // 台: 「回す」の ボタンに かからない はばまで（39・27 … 下の 段・台の はんぶんの はば）
+      const btn = box.querySelector('.gs-turn'), wide = btn ? (btn.offsetLeft - spot.offsetLeft - 1) / (box.parentElement.classList.contains('gs-main') ? 39 : 27) : 9;
+      spot.style.setProperty('--d', `${Math.max(1, Math.min(dot * 0.425, wide)).toFixed(2)}px`);
+      resize(n);
+    }
     place();
   };
-  size();
   if (typeof ResizeObserver !== 'undefined') {
     let seen = null;
     const ro = new ResizeObserver(() => { if (spot.isConnected) { seen = true; fit(); } else if (seen) ro.disconnect(); });
@@ -99,14 +118,10 @@ export function gearStage(game, c, eq) {
   const x = cv.getContext('2d');
   if (c.species) {
     const sp = colorMon(c.species, c.color);
+    const old = monsterCanvas(sp, 0), r = old.res || 1, [w, h] = MONS.natural(sp) || [old.width / r, old.height / r];
+    const nat = Math.max(w, h), lim = monLimit(nat), k = lim / nat;
     // 絵の いちばん 下の 画素を 台の まん中に
-    const paint = (src, n, dot = src.res || 1) => {
-      const w = src.width / dot, h = src.height / dot;
-      let img = src;
-      if (dot !== n) {
-        const u = src.getContext('2d').getImageData(0, 0, src.width, src.height).data;
-        img = canvasOf(shrink(u, src.width, src.height, Math.max(1, Math.round(w * n)), Math.max(1, Math.round(h * n))));
-      }
+    const paint = (img, n) => {
       cv.width = img.width; cv.height = img.height;
       x.drawImage(img, 0, 0);
       const a = x.getImageData(0, 0, cv.width, cv.height).data;
@@ -117,10 +132,11 @@ export function gearStage(game, c, eq) {
     };
     const s = makeSpot(cv, (n) => {
       try {
-        paint(monsterCanvas(sp, 0, FOLLOW_MAX), n);
-        MONS.stage(sp, FOLLOW_MAX, n, (src) => { if (s.n() === n) paint(src, n, n); }, () => cv.isConnected !== false);
+        const u = old.getContext('2d').getImageData(0, 0, old.width, old.height).data, m = (lim * n) / Math.max(old.width, old.height);
+        paint(canvasOf(fitTo(u, old.width, old.height, Math.max(1, Math.round(old.width * m)), Math.max(1, Math.round(old.height * m)))), n);
+        MONS.stage(sp, lim, n, (img) => { if (s.n() === n) paint(img, n); }, () => cv.isConnected !== false);
       } catch { /* */ }
-    });
+    }, { up: h * k, down: 4, w: w * k });
     return { el: s.spot, set() {}, turn() {}, canTurn: false, hold() {} };
   }
   const pace = new HeroPace();
@@ -130,10 +146,10 @@ export function gearStage(game, c, eq) {
     s.foot(Math.round((DW / 2) * n), FOOT * n);
     shown = null;
     draw();
-  });
+  }, { up: FOOT, down: DH - FOOT, w: DW });
   const who = () => `${s.n()}|${heroLookKey(c.look)}|${c.job}|${ek}|${DIRS[dir]}|`;
   const keyOf = (i) => who() + i;
-  const jobOf = (i) => ({ look: c.look, job: c.job, ek, dir: DIRS[dir], act: 'idle', i, res: RES });
+  const jobOf = (i) => ({ look: c.look, job: c.job, ek, dir: DIRS[dir], act: 'idle', i, res: RES, px: s.n() });
   const draw = () => {
     const now = performance.now();
     if (now < busyTill) return;
@@ -155,7 +171,7 @@ export function gearStage(game, c, eq) {
     if (k === shown) return;
     shown = k;
     x.clearRect(0, 0, cv.width, cv.height);
-    x.drawImage(img, 0, 0);
+    x.drawImage(img, img.ox, img.oy);
   };
   // 一度 画面に 付いて、はずれたら 止める（絵が まだ 出て いなくても）。まだ 付いて いない 間は 待つ
   let on = false;
