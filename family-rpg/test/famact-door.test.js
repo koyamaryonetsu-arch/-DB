@@ -107,3 +107,12 @@ test('2人が 同時に 扉を 押した 時: 先に えらんだ 人の 冒険�
   const t0 = run.st; B.flushQueue = stay; await tick(world, bots, 120);
   assert.deepEqual([...world.fdRuns.values()], [run]); assert.equal(run.st, t0); assert.ok(bots.every((b) => SIDE_MAPS.includes(b.s.map) && !b.s.busy));
 }));
+test('古い 機械だけ 絵を 軽くする: 速い 機械は そのまま・軽くして 速く なれば そのまま・30コマの 機械（軽くしても 同じ）は 元に もどす', async () => {
+  const { SideGame } = await import('../public/js/client/famact.js');
+  const run = (msOf) => { const g = Object.assign(Object.create(SideGame.prototype), { q: 0, st: {}, lighten(q) { this.q = q; } }), l = []; let t = 1000; for (let i = 0; i < 3000; i++) { t += msOf(g.q, i); g.pace(t); if (l.at(-1) !== g.q) l.push(g.q); } return l; };
+  assert.deepEqual(run(() => 16.7), [0]);
+  assert.deepEqual(run((q) => [40, 34, 24, 18][q]), [0, 1, 2, 3]);
+  assert.deepEqual(run((q) => [24, 17, 17, 17][q]), [0, 1]);
+  assert.equal(run(() => 33.4).at(-1), 0); // 省エネ
+  assert.deepEqual(run((q, i) => (i > 900 && i < 906 ? 200 : i === 1500 ? 900 : 16.7)), [0]); // 一しゅんの ひっかかり
+});

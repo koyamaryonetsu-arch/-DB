@@ -85,12 +85,13 @@ export class SideGame {
   pace(now) {
     const P = this.pc ||= { t: 0, n: 0, from: 0, wait: now + 3000 };
     const gap = now - P.t; P.t = now;
-    if (now < P.wait || gap > 400 || this.st?.wipe) { P.n = 0; return; } // はじめ・場面の 切りかわり・画面を はなれた 時は 数えない
+    if (now < P.wait || gap > 250 || this.st?.wipe) { P.n = 0; return; } // はじめ・場面の 切りかわり・画面を はなれた 時は 数えない
     if (!P.n++) { P.from = now; return; }
     if (now - P.from < 1800) return;
     const ms = (now - P.from) / (P.n - 1); P.n = 0;
     if (P.try) { if (ms > P.try * 0.93) { P.bad = (P.bad || 0) + 1; if (P.bad > 1 || this.q > 2) { this.lighten(P.base); P.stop = true; } } else P.bad = 0; P.try = 0; }
-    if (ms > 19.6 && !P.stop && this.q < 3) { if (!P.bad) P.base = this.q; P.try = ms; this.lighten(this.q + 1); P.wait = now + 700; }
+    P.slow = ms > 19.6 ? (P.slow || 0) + 1 : 0; // つづけて 2回 おそい 時だけ（一しゅんの ひっかかりでは かえない）
+    if (P.slow > 1 && !P.stop && this.q < 3) { if (!P.bad) P.base = this.q; P.try = ms; this.lighten(this.q + 1); P.wait = now + 700; }
   }
   lighten(q) { const k = this.k; this.q = save.q = q; this.size(); if (k !== this.k) { this.layers = {}; this.chunks = new Map(); } }
   blank() { this.x.fillStyle = '#1a1740'; this.x.fillRect(0, 0, this.cv.width, this.cv.height); }
@@ -585,7 +586,7 @@ export class SideGame {
     if (s.boss && (s.ph === 'boss' || (s.ph === 'win' && now - s.winAt < 2600))) { const B = s.boss, w = Math.min(420, W - 40), X = (W - w) / 2, y = Math.max(H > W ? Y + 12 : 0, H > W ? top + 78 : top + 18); by = Math.max(by, y + 66); B.show = B.show === undefined ? 0 : B.show + (B.hp - B.show) * Math.min(1, dt / 160); words(x, B.name, W / 2, y - 4, 15, '#ffd0c0'); x.fillStyle = '#241a2e'; x.fillRect(X - 3, y + 7, w + 6, 16); x.fillStyle = '#5a3344'; x.fillRect(X, y + 10, w, 10); x.fillStyle = '#ffe9a0'; x.fillRect(X, y + 10, w * cl(B.show / B.max), 10); x.fillStyle = B.hp > B.max / 2 ? '#ff6a4d' : '#ff3b6b'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 10); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 3); }
     if (now - s.red < 300) { x.globalAlpha = (1 - (now - s.red) / 300) * 0.33; x.fillStyle = '#ff2438'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     if (s.down) { words(x, '家族が光の玉にさわると、すぐもどれる！', W / 2, H * 0.3, Math.min(17, W / 21), '#fff3a0'); words(x, String(Math.max(1, Math.ceil((DOWN_MS - (now - s.down)) / 1000))), W / 2, H * 0.3 + 34, 30, '#fff'); }
-    const b = s.ban; if (b && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, by - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, by - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, by + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
+    const b = s.ban; if (b && !s.fin && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, by - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, by - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, by + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
     if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : 'やったー！', W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33), Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33) + (s.fin ? 40 : 52), Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * i * 37.7 + i * 91 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * i * 23.3 + i * 67) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
     if (s.wipe) { const u = (now - s.wipe) / 420; if (u >= 1) s.wipe = null; else { x.fillStyle = '#120d24'; x.globalAlpha = 1 - u; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } }
     if (now - s.start < 6500 && s.stage === 0) { const pc = !this.game.input.touch; words(x, pc ? '左右：動く　X：ジャンプ　Z：攻撃' : 'B：ジャンプ　A：攻撃', W / 2, H * (H > W ? 0.72 : 0.62), 15, '#fff'); }
