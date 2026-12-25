@@ -6,7 +6,16 @@
 // ・ゲームに 出る 文なので、漢字の きまり（tools/kanji-check.mjs）を 守る
 //
 // { id, date: 'YYYY-MM-DD', title, text }
+import { FAMILY_DUNGEON_OPEN } from './family-dungeon.js';
+
 export const NEWS = [
+  // 家族ダンジョン（旗が 開いた 版から 出る）
+  ...(FAMILY_DUNGEON_OPEN ? [{
+    id: 'r159-fd',
+    date: '2026-12-25',
+    title: '家族で遊ぶ「わいわいの門」',
+    text: 'ルミナの町の南門の外、秘密のダンジョンの横に「わいわいの門」ができました。\n2人から5人で遊ぶ、5分から10分の冒険です。広間の扉の前で、★の数を選びます。\n広間の鐘を鳴らすと、離れた所にいる家族を呼べます。\nクリアすると、1人に1つ宝箱。1日1回は、大きいごほうびや見た目装備も出ます。',
+  }] : []),
   {
     id: 'r158-fixes',
     date: '2026-12-25',

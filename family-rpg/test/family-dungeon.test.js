@@ -131,7 +131,7 @@ test('広間: 1人でも 見られる・遊ぶのは 2人から・鐘で 家族�
   // 鐘 → 呼ばれた 家族が「行く」で 広間へ（パーティーにも 入る）
   await say(A, 3, 6); assert.ok(B.s.fdCall, '呼ばれた');
   B.send({ t: 'party', action: 'accept' }); await tick(world, bots);
-  assert.deepEqual([B.s.map, B.s.partyId === A.s.partyId], [FD_LOBBY, true]);
+  assert.deepEqual([B.s.map, B.s.partyId === A.s.partyId], [FD_LOBBY, true]); assert.ok(Math.hypot(A.s.x - B.s.x, A.s.y - B.s.y) > 0.9, '重ならない');
   await say(A, 9, 0); assert.equal(world.fdRuns?.size || 0, 0, '？の 扉は 開かない');
   await say(A, 5, 0); await tick(world, bots, 5);
   assert.equal(fdInside(world, [...world.fdRuns.values()][0]).length, 2);
