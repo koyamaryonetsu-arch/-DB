@@ -1,0 +1,74 @@
+// 届いて いる 章（第8〜10章）: 場面の とちゅうで 切れても、かならず つづきへ 進める（test/cut-delivered.test.js の つづき）
+//   第9章の 屋敷の 門・歌の ボタン・ひびきの とびら／第10章の くぼ地の 台／第8章の 千年前の 手紙の お礼
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { cutAll, Hand } from './cut-spots.js';
+import { MAPS } from '../public/js/shared/maps/index.js';
+import { GATHER, GATHER_FLAG, K7 } from '../public/js/shared/maps/earth.js';
+import { questMarks } from '../public/js/shared/data/quest-targets.js';
+import { C9A, C9A_LAMPS, C9A_PREP_ASK } from '../public/js/shared/maps/c9a-flags.js';
+import { C9B, C9B_PILLARS } from '../public/js/shared/maps/c9b-flags.js';
+import { C9C } from '../public/js/shared/maps/c9c-flags.js';
+import { C9C_BUTTON_FLAGS } from '../public/js/shared/maps/c9c.js';
+import { C9D, C9D_ECHO } from '../public/js/shared/maps/c9d-flags.js';
+import { SHORE_STONES9D, SHORE_DOOR9D } from '../public/js/shared/maps/c9d-rows.js';
+import { C10A, C10A_RED, C10A_GREEN, C10A_PED } from '../public/js/shared/maps/c10a-flags.js';
+import { PED_RE10A, PED_FA10A } from '../public/js/shared/maps/c10a-rows.js';
+import { C10B, C10B_BLUE, C10B_WHITE, C10B_PED } from '../public/js/shared/maps/c10b-flags.js';
+import { PED_SO10B, PED_LA10B } from '../public/js/shared/maps/c10b-rows.js';
+
+const all = (h, l) => l.every((k) => h.f(k));
+const spot = (list, id) => { for (const k of Object.keys(MAPS)) { const a = MAPS[k][list]?.find((q) => q.script === id); if (a) return [k, a]; } return []; };
+const touch = (id) => (h) => h.touch(...spot('actions', id));
+// 1つめの しるし one は 立ったのに、want の さいごが まだ
+const caseOf = (upto, flags, one, want, scene, again, more = {}) => ({
+  upto, flags, want: [...one, ...want], scene, again: (h) => (all(h, one) ? again : scene)(h), half: (h) => all(h, one) && !all(h, want), ...more,
+});
+const village = (h) => { const [m, t] = spot('triggers', 'c9b_village_in'); return h.stepOn(m, t, { x: t.x + Math.floor(t.w / 2) - 1, y: t.y + Math.floor(t.h / 2) }); };
+const gate = (again) => caseOf('c9_under', [C9B_PILLARS[4], C9B_PILLARS[5]], [C9B.village], [C9B.gate], village, again);
+const sun = C9C_BUTTON_FLAGS.find((f) => /sun/.test(f));
+const song = (again) => ({ ...caseOf('c9_p4', C9C_BUTTON_FLAGS.filter((f) => f !== sun), [], [C9C.song], touch('c9c_btn_sun'), again), gone: C9C_BUTTON_FLAGS, half: (h) => all(h, C9C_BUTTON_FLAGS), again: (h) => (all(h, C9C_BUTTON_FLAGS) ? again : touch('c9c_btn_sun'))(h) });
+const [L, R] = SHORE_STONES9D, shore = spot('actions', 'c9d_door')[0];
+const door = (again) => caseOf('c9_song1', ['c9d_seen_door'], [C9D_ECHO[0]], [C9D.door], async (h) => { await h.touch(shore, L); await h.touch(shore, R); }, again);
+const peds = (upto, notes, flags, ids, end, again) => {
+  const put = (i) => async (h) => await h.talk(`c9c_ped${ids[i] + 1}`) || h.talk(`${flags[i]}_on`); // 台は 置く 前と 後で べつの 人（NPC）
+  return { upto, flags: [...notes, flags[0]], want: [end], gone: flags, scene: put(1), again: (h) => put(all(h, flags) ? again : 1)(h), half: (h) => all(h, flags) && !h.f(end) };
+};
+const letter = (ch, upto) => { // 3通めの 手紙（とびらの 言葉）
+  const found = `c${ch}_l3_found`, wait = `${found}_wait`, box = touch(`c${ch}_box_now`);
+  return { upto, flags: [`c${ch}_l3_start`, `c${ch}_l3_bury`], want: [found], gone: [wait], done: (h) => !h.f(wait), scene: box, again: box, half: (h) => h.f(wait) };
+};
+export const CASES = {
+  '第8章: 月の王宮の 手紙の お礼': letter('8a', 'c8_deep'),
+  '第8章: 海底神殿の 手紙の お礼': letter('8b', 'c8_depth'),
+  '第8章: 空中要塞の 手紙の お礼': letter('8c', 'c8_engine'),
+  '第9章: 屋敷の 門（村長に 話す）': gate((h) => h.talk('c9b_chief')),
+  '同じ所・第9章: 屋敷の 門（門を しらべる）': gate(touch('c9b_gate')),
+  '第9章: 歌の ボタン 4つめ（どの ボタンでも）': song(touch('c9c_btn_moon')),
+  '第9章: ひびきの とびら（石を もう一度）': door((h) => h.touch(shore, L)),
+  '同じ所・第9章: ひびきの とびら（とびらを しらべる）': door((h) => h.touch(shore, SHORE_DOOR9D)),
+  '第10章: くぼ地の 赤と 緑の 台': peds('c10_start', [C10A_RED.note, C10A_GREEN.note], [C10A_PED.re, C10A_PED.fa], [PED_RE10A, PED_FA10A], C10A.act1, 0),
+  '第10章: くぼ地の 青と 白の 台': peds('c10b_start', [C10B_BLUE.note, C10B_WHITE.note], [C10B_PED.so, C10B_PED.la], [PED_SO10B, PED_LA10B], C10B.act2, 1),
+};
+for (const [name, K] of Object.entries(CASES)) {
+  test(`切れても 進める ${name}`, { timeout: 300000 }, async () => {
+    if (name.startsWith('同じ所')) return void await cutAll(K, { modes: ['late'] }); // つづきの 始め方だけが ちがう
+    await cutAll(K, { modes: ['late', 'boot'] });
+    await cutAll(K, { two: true, modes: ['late'] });
+    await cutAll({ ...K, half: () => true }, { two: true, who: 1, modes: ['late'] });
+  });
+}
+
+test('第9章: 夜より 先へ 進んだ 人は、ちょうちんの しるしが 残って いても 目標が もどらない', async () => {
+  const h = new Hand({ upto: C9A.night, flags: [C9A_PREP_ASK, ...C9A_LAMPS], want: [] }, 17400);
+  await h.start(false);
+  const obj = h.c.objective;
+  const [m, a] = spot('actions', 'c9a_lamp1');
+  await h.touch(m, a);
+  assert.equal(h.c.objective, obj);
+});
+test('第5章: ハネノの 7人と 話し終えて 切れた 人にも、広場に 地図の しるしが 出る', async () => {
+  const h = new Hand({ upto: K7.castle, flags: GATHER.map(GATHER_FLAG), want: [] }, 17400);
+  await h.start(false);
+  assert.equal(questMarks(h.c, 'hanono').filter((q) => q.kind === 'main').length, GATHER.length);
+});
