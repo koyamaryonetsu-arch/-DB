@@ -19,7 +19,12 @@ export function screenOld(s, id) {
 // 知らせる（ふみなおす たびに 出さない ように 間を あける）
 export function tellScreenOld(world, s) {
   const now = world.now();
-  if (s.screenOldAt > now - 6000) return;
+  if (s.screenOldAt > now - 8000) return;
   s.screenOldAt = now;
-  world.send(s, { t: 'toast', text: SCREEN_OLD_TEXT, ms: 6000 });
+  const text = SCREEN_OLD_TEXT.replace('、', '、\n'); // 2行に（1行だと、右の ボタンに 重なる）
+  if (s.conn?.note) return world.send(s, { t: 'toast', text, ms: 8000, tap: true });
+  // もっと 古い 画面: お知らせは いつも 3びょうほどで 消える → 消えた ところで もう1回（あわせて 6びょうほど）
+  world.send(s, { t: 'toast', text, ms: 3200 });
+  const conn = s.conn, t = setTimeout(() => { if (s.conn === conn && world.sessions.has(s.id)) world.send(s, { t: 'toast', text, ms: 3200 }); }, 3200);
+  t.unref?.();
 }

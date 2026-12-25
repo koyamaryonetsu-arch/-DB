@@ -5,7 +5,7 @@ import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { MAPS, isBlocked, trapGate, trapOut, effectiveTile } from '../public/js/shared/maps/index.js';
 import { T, TILE_INFO } from '../public/js/shared/tiles.js';
-import { TRAPS, TRAP_EDGE, TRAP_REST, TRAP_BACK, TRAP_WARN, TRAP_SLOW, trapDamage } from '../public/js/shared/data/traps.js';
+import { TRAPS, TRAP_EDGE, TRAP_REST, TRAP_BACK, TRAP_WARN, TRAP_SLOW, trapDamage, trapRest } from '../public/js/shared/data/traps.js';
 import { DAY_MS, FIRE_HALF, firePhase, firePhaseMs } from '../public/js/shared/world/clock.js';
 import { POISON_STEPS, POISON_EVERY, trapPoisonLeft, setTrapPoison, clearTrapPoison } from '../public/js/shared/trap-poison.js';
 import { computeStats, fullHeal } from '../public/js/shared/stats.js';
@@ -120,6 +120,30 @@ test('守り: 当たって 1.5秒は 当たらない・同じ マスに 立っ�
   step(bot, c); assert.equal(hurts(bot).length, 0);
   run(FIRE_HALF);
   assert.equal(hurts(bot).length, 1, '立って いる 間に 出ても 当たる');
+});
+
+test('おそく なって いる 間は 次の わなに つづけて 当たらない。よけずに 通っても へりは どの 階も 同じ くらい（1マス道の 6枚は 24%まで）で、0には ならない', async () => {
+  for (const tr of Object.values(TRAPS)) assert.equal(trapRest(tr), Math.max(TRAP_REST, tr.slow || 0), tr.kind);
+  const { world, clock, bot } = await setup(9);
+  const MS = 50;
+  for (const id of NARROW) {
+    const order = corridorCells(id), seen = [];
+    for (const v of [4.6, RUN]) for (let d = 0; d < FIRE_HALF * 2; d += 200) {
+      put(bot, id, order[0]);
+      const s = bot.s; fullHeal(s.char); s.slowUntil = 0;
+      s.trapMap = id; s.trapSafe = 0; s.trapSpot = null;
+      toPhase(clock, '@fireA', d);
+      let n = 0, slowTill = 0;
+      for (let len = 0; len < order.length; len += (v * (clock.now < slowTill ? TRAP_SLOW : 1) * MS) / 1000) {
+        step(bot, order[Math.floor(len)]); world.tick(MS);
+        if (hurts(bot).length > n) { n++; assert.ok(clock.now >= slowTill, `${id}: おそい 間に また 当たった`); slowTill = s.slowUntil; }
+        clock.now += MS; s.busy = null;
+      }
+      seen.push(n * TRAPS[trapCells(MAPS[id])[0].tile].rate);
+    }
+    assert.ok(Math.max(...seen) <= 0.24 + 1e-9, `${id}: いちばん へって ${Math.max(...seen)}`);
+    assert.ok(seen.reduce((a, b) => a + b) / seen.length >= 0.04, `${id}: 実害は ある`);
+  }
 });
 
 test('当てない: 台本や 戦いの 間と その 直後・切れて いる 間と もどった 直後・空の 上・「ついていく」の 人', async () => {

@@ -258,7 +258,7 @@ export const TRAVEL_ABILITIES = {
   rura: {
     name: 'ルーラ', kana: 'るーら', kind: 'spell', job: 'mage', mp: 2, target: 'self', field: true, fieldOnly: true, hidden: true,
     effect: { type: 'warp' },
-    desc: '一度行った町や村へ、仲間と一緒に飛んでいける移動の呪文。洞窟や塔の中では使えない。',
+    desc: '一度行った町や村へ、仲間と一緒に飛んでいける移動の呪文。地下や空の上の世界でも使える。洞窟や塔の中では使えない（帰り道の羽なら飛べる）。',
     cast: '{a}はルーラを唱えた！\nしかし、戦いの中では使えない！', anim: 'none',
   },
 };

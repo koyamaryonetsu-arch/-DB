@@ -43,7 +43,7 @@ import './qv-scenes-c14d.js'; // 第148回 A役: 招待状の 遊び・仕込み
 import { nushiTick, nushiSyms, nushiTouch } from './nushi.js';
 import { tickFieldChests, fieldChestSnap, fieldChestNear, openFieldChest } from './fieldchests.js';
 import { chestVanishes } from '../data/fieldchests.js';
-import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
+import { tickResults, startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
 // 第89回: 同じ ことわりの 文を 何回も 出さない 間
 import { JOIN_COOLDOWN_MS } from '../join-rule.js';
 import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.js';
@@ -469,6 +469,7 @@ export class GameWorld {
       return;
     }
     s.authed = true;
+    if (s.conn) s.conn.note = !!msg.note; // 長く 出る・押すと 消える お知らせを 出せる 画面
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -1374,6 +1375,7 @@ export class GameWorld {
     // 第67回 C: モンスター闘技場の その場の 対戦（申しこみの 時間切れ・2人が そろったら 戦いを はじめる。world/monarena-live.js）
     tickMonLive(this);
     // つうしんが とぎれた まま もどってこない人
+    tickResults(this); // 第155回: けっかの まどで、いない リーダーを 待たせない
     tickWaits(this, dt); // 第152回: 進める 人の 通信が 切れた 台本で 待って いる 人を 放す
     const now = this.now();
     for (const s of [...this.sessions.values()]) {

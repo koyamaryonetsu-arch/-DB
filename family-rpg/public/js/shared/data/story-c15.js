@@ -28,7 +28,7 @@ export function ch15Tables(open = PART5_C15A_OPEN, open2 = PART5_C15B_OPEN, open
   progress.push(...CH15B_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
   if (!open3) return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK } };
   progress.push(...CH15C_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
-  if (open4) progress.push(...CH15D_PROGRESS.map(([k, t]) => [(c) => !!c.flags?.[k], t]));
+  if (open4) progress.push(...CH15D_PROGRESS.map(([k, t]) => [typeof k === 'function' ? k : (c) => !!c.flags?.[k], t]));
   if (open4) return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS, ...CH15C_OBJECTIVE_TARGETS, ...CH15D_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK, ...CH15C_OBJECTIVE_TALK, ...CH15D_OBJECTIVE_TALK } };
   return { progress, targets: { ...CH15A_OBJECTIVE_TARGETS, ...CH15B_OBJECTIVE_TARGETS, ...CH15C_OBJECTIVE_TARGETS }, talk: { ...CH15A_OBJECTIVE_TALK, ...CH15B_OBJECTIVE_TALK, ...CH15C_OBJECTIVE_TALK } };
 }

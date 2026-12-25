@@ -45,9 +45,10 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
 import { onTrapHurt } from './trap-view.js';
+import { clearBack15 } from './c15b-view.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
 
-// 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）
+// 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）。タップを 通す・窓の 下に する きまりは style.css の「#ui > .qs-hud」の 所
 const BOARDS = ['c14c-board', 'qs-hud', 'c10-lava', 'c10b-hud', 'c10c-hud', 'qs-pop'];
 
 export class Game {
@@ -422,6 +423,7 @@ export class Game {
   leaveField() {
     this.waitNote(false);
     this.field.clearLabels();
+    clearBack15(this.field);
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
     this.me = null;
@@ -616,6 +618,10 @@ export class Game {
       case 'resultClose':
         if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderClose();
         break;
+      // 第155回: 待って いた リーダーの 通信が 切れた・画面が 閉じた → 自分で 閉じられる
+      case 'resultFree':
+        if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderFree(m.who);
+        break;
       case 'invite': {
         // たたかいや かいわの あいだは おわるまで まつ
         for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
@@ -633,7 +639,7 @@ export class Game {
         });
         else {
           if (m.sfx) this.audio.sfx(m.sfx);
-          toast(m.text, m.afterBattle ? 6000 : m.ms);
+          toast(m.text, m.afterBattle ? 6000 : m.ms, { tap: !!m.tap });
         }
         break;
       case 'chat':

@@ -1,11 +1,11 @@
 // 時間で 出たり 引っこんだり する わな（影の城の 炎の 柱・時計塔の 落ちる石と 刃・第7〜8章の 水・波・つらら・砂・青い火・ゆげ）
 // ・道は ふさがない（maps/index.js の isBlocked）。出て いる 時に その マスに いると、HPが へる・足が おそく なる・しばらくの 毒（data/traps.js の 表）
 // ・出る 前に 合図（client/trap-view.js）。出た 直後と 引っこむ 直前（TRAP_EDGE）は 当たらない（画面と サーバーの 時計の わずかな ずれの ぶん）
-// ・1回 当たると TRAP_REST の 間は 当たらない。同じ マスに 立ちつづけて いる 間は 1回だけ（メニューを 開いて いても、へりつづけない）
+// ・1回 当たると TRAP_REST の 間と、足が おそい 間は 当たらない（よけられない 間に つづけて 当てない）。同じ マスに 立ちつづけて いる 間は 1回だけ（メニューを 開いて いても、へりつづけない）
 // ・当てない 人: 台本・戦い・お店の 間、通信が 切れた 人、空の 上、「ついていく」の 人（自分で よけられない）。もどった 直後は TRAP_BACK の 間 守る
 // じょうたいは セッションに だけ もつ（セーブには のこさない）
 import { MAPS, trapOut, trapGate } from '../maps/index.js';
-import { TRAPS, TRAP_EDGE, TRAP_REST, TRAP_BACK, trapDamage } from '../data/traps.js';
+import { TRAPS, TRAP_EDGE, TRAP_BACK, trapRest, trapDamage } from '../data/traps.js';
 import { FIRE_HALF, firePhaseMs, fracFor } from './clock.js';
 import { partyOf } from './party.js';
 import { hurtChar, hurtWalkers, tellHurt, walkersOf } from './party-hurt.js';
@@ -33,7 +33,7 @@ export function stepTrap(world, s) {
   const tr = TRAPS[trapOut(map, tx, ty, world.hasFlagFn(s))];
   if (!tr) return false;
   s.trapSpot = spot;
-  s.trapSafe = now + TRAP_REST;
+  s.trapSafe = now + trapRest(tr);
   if (tr.slow) s.slowUntil = Math.max(s.slowUntil || 0, now + tr.slow);
   if (tr.poison) for (const c of walkersOf(world, s)) setTrapPoison(c);
   const dmg = hurtWalkers(world, s, (max) => trapDamage(max, tr.rate));
