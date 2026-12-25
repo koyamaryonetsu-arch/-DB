@@ -221,17 +221,18 @@ test('画面: 出る 0.6秒 前から 合図・当たる 間は いつも 絵が
 
 // ───── 無傷の 道 ─────
 const RUN = 4.6 * 1.35; // client/field.js の SPEED × RUN
-function corridor(id) { // 1マス道: はしから はしまでの マス（わなの 組 / null）
+function corridorCells(id) { // 1マス道: はしから はしまでの マス { x, y, f: わなの 組 / null }
   const m = MAPS[id], cells = trapCells(m), at = new Map(cells.map((c) => [`${c.x},${c.y}`, c.flag]));
   let best = null;
   for (const c of cells) for (const to of cells) { // いちばん 遠い 2つの 間の 道
     const prev = new Map([[`${c.x},${c.y}`, null]]), q = [[c.x, c.y]];
     while (q.length) { const [x, y] = q.shift(); if (x === to.x && y === to.y) break; for (const [dx, dy] of D4) { const k = `${x + dx},${y + dy}`; if (prev.has(k) || isBlocked(m, x + dx, y + dy, () => false)) continue; prev.set(k, `${x},${y}`); q.push([x + dx, y + dy]); } }
-    const path = []; for (let k = `${to.x},${to.y}`; k; k = prev.get(k)) path.unshift(at.get(k) || null);
-    if (!best || path.filter(Boolean).length > best.filter(Boolean).length) best = path;
+    const path = []; for (let k = `${to.x},${to.y}`; k; k = prev.get(k)) { const [x, y] = k.split(',').map(Number); path.unshift({ x, y, f: at.get(k) || null }); }
+    if (!best || path.filter((c) => c.f).length > best.filter((c) => c.f).length) best = path;
   }
   return best;
 }
+const corridor = (id) => corridorCells(id).map((c) => c.f);
 const harm = (flag, t) => firePhase((t % DAY_MS) / DAY_MS) === (flag === '@fireA' ? 0 : 1) && (() => { const e = firePhaseMs((t % DAY_MS) / DAY_MS); return e >= TRAP_EDGE && e <= FIRE_HALF - TRAP_EDGE; })();
 function clean(path, t0) { let t = t0; for (const f of path) { const t1 = t + 1000 / RUN; if (f) for (let q = t; q <= t1; q += 10) if (harm(f, q)) return false; t = t1; } return true; }
 test('1マス道の 6枚: さいしょの 組が 引っこんだのを 見て 走れば、行きも 帰りも 1回も 当たらずに 走りぬけられる（はばは 0.5秒 いじょう）', () => {
@@ -244,6 +245,34 @@ test('1マス道の 6枚: さいしょの 組が 引っこんだのを 見て �
       for (let d = 0; d < FIRE_HALF; d += 50) if (clean(path, gone + d)) ok.push(d);
       assert.ok(ok.length * 50 >= 500, `${id} ${nm}: ${ok[0]}〜${ok.at(-1)}`);
     }
+  }
+});
+
+test('1マス道の 6枚を 本当の サーバーで 走る: よい 時に 出れば 無傷・出て いる 時に つっこむと 当たる', async () => {
+  const { world, clock, bot } = await setup(8);
+  const MS = 50;
+  for (const id of NARROW) for (const back of [false, true]) {
+    const m = MAPS[id], cells = trapCells(m), order = corridorCells(id);
+    if (back) order.reverse();
+    const first = cells.find((c) => c.x === order[0].x && c.y === order[0].y), other = first.flag === '@fireA' ? '@fireB' : '@fireA';
+    // 出発の 時こく d（さいしょの 組が 引っこんで から）ごとの 当たった 回数
+    const run = (d) => {
+      put(bot, id, order[0]);
+      const s = bot.s; s.x = order[0].x + 0.5; s.y = order[0].y + 0.5;
+      fullHeal(s.char); s.slowUntil = 0; clearTrapPoison(s.char);
+      s.trapMap = id; s.trapSafe = 0; s.trapSpot = null;
+      toPhase(clock, other, d);
+      for (let len = 0; len < order.length; len += (RUN * MS) / 1000) {
+        const c = order[Math.floor(len)];
+        step(bot, c); world.tick(MS); clock.now += MS;
+        s.busy = null;
+      }
+      return hurts(bot).length;
+    };
+    const good = [];
+    for (let d = 0; d < FIRE_HALF; d += 100) if (run(d) === 0) good.push(d);
+    assert.ok(good.length >= 5, `${id} ${back ? '帰り' : '行き'}: ${good}`);
+    assert.ok(run(FIRE_HALF + 600) > 0, `${id}: 出て いる 時に つっこむと 当たる`);
   }
 });
 
