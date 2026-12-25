@@ -20,14 +20,14 @@ const mood = (art, m) => (m ? `${art}_${m}` : art);
 
 // ═════════════ 太鼓の 合図 ═════════════
 export const BEAT = 430; // 1ぱく（ドコは この 中に 2つ）
-const REST = 2100, NEAR = 3.4, HEAR = 8, QUIET = 1300, NEED_OK = 2;
+const REST = 2100, NEAR = 3.4, HEAR = 8, QUIET = 1300, NEED_OK = 2, MIXED = 800;
 const WHO = { 1: 'horn', 2: 'garden', 3: 'doko', 4: 'rope', 5: 'cook' };
 const at5 = (g, n) => (n === 3 ? at(P.hide[g.st.s[3].hop]) : at(P.sig[n]));
 const others = (n) => { const l = [1, 2, 3, 4, 5].filter((k) => k !== n); return [l[(n * 2) % 4], l[(n * 2 + 1) % 4]]; };
 const WORDS = {
   map: C15C_MAP.village,
   want: (c) => !!c.flags?.[C15C.start] && !c.flags?.[C15C.words],
-  perHud: true,
+  perHud: true, side: true,
   init(g) {
     g.live = true;
     g.st = { s: { 0: null }, tap: new Map(), hush: new Map(), hold: new Map() };
@@ -68,6 +68,7 @@ const WORDS = {
     // 絵の 札（札の そばに 立てば、先生から 少し はなれて いても えらべる。前は 遠い 札を おしても 何も 起きなかった）
     if (hit) {
       const { n, c } = hit;
+      if (g.t - (st.s[n].mixAt ?? -9e9) < MIXED) return true; // だれかが えらんで、札が ならびかわった すぐ 後（同時に おした 2人め）: まちがいに 数えない
       if (c.k === n) { k.sfx('sparkle'); k.pop(c.x, c.y - 1, 'これ！', 700); good(g, k, s, n, true); } else { st.s[n].off.add(c.k); laugh(g, k, n, '絵が、ちがったみたいだ。\nもう一度、頭の上を見てみよう'); }
       return true;
     }
@@ -115,7 +116,7 @@ const WORDS = {
   },
   tag(g, s) {
     const hit = cardOf(g, s);
-    return hit ? [hit.c.x, hit.c.y - 1.2, 'この絵を選ぶ'] : null;
+    return hit ? [hit.c.x, hit.c.y - 0.15, 'この絵を選ぶ'] : null;
   },
 };
 const open = (g, n) => !flagOf(g, sigFlag(n)) && (n === 1 || flagOf(g, sigFlag(1))) && (n < 5 || [2, 3, 4].every((x) => flagOf(g, sigFlag(x))));
@@ -128,7 +129,7 @@ function shuffle(g, n) { const l = [n, ...others(n)], r = Math.floor(g.k.rng.nex
 function laugh(g, k, n, text) { const q = g.st.s[n]; q.miss++; q.face = 'warau'; q.faceT = 1500; q.t = 1500; q.i = -1; const T = at5(g, n); k.sfx('c15_kyu'); k.pop(T.x, T.y - 2.5, 'あはは！', 1200); k.say(text, 2600); }
 function good(g, k, s, n, great) {
   const q = g.st.s[n], T = at5(g, n);
-  q.ok++; q.face = 'warau'; q.faceT = 1500; q.i = -1; q.t = 1900; q.z = 0.5; q.off.clear(); q.cards = shuffle(g, n);
+  q.ok++; q.face = 'warau'; q.faceT = 1500; q.i = -1; q.t = 1900; q.z = 0.5; q.off.clear(); q.cards = shuffle(g, n); q.mixAt = g.t;
   k.sfx('sparkle'); k.pop(T.x, T.y - 2.5, great ? 'ドドン！' : 'ドン！', 1000); k.pop(s.x, s.y - 1.4, great ? 'ぴったり！' : 'いいぞ！', 1100);
   if (q.ok >= NEED_OK) q.done = true;
 }

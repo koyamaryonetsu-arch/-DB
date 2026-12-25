@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { FAMILY_DUNGEON_OPEN, FD_LOBBY, isFdMap, isFdRunMap } from '../public/js/shared/data/family-dungeon.js';
 import { FD_IN, FD_OUT, FD_ROOM, HALL_ROOM, LOBBY_ROOM } from '../public/js/shared/maps/family-dungeon.js';
-import { startFdRun, joinFdRun, leaveFd, fdInside, fdRunOf, fdPrize, putAt } from '../public/js/shared/world/family-dungeon.js';
+import { startFdRun, joinFdRun, leaveFd, fdInside, fdRunOf, fdPrize, putAt, backNote } from '../public/js/shared/world/family-dungeon.js';
+import { sceneSnap } from '../public/js/shared/world/qv-scenes.js';
 import { syncParty, partyOf } from '../public/js/shared/world/party.js';
 import { fixedWorld } from './c9a-play.js';
 import { joinParty } from './qb-helpers.js';
@@ -198,4 +199,27 @@ test('図鑑: 主は 全部の 数に 入らない（もう そろえた 人は 
   assert.deepEqual([dex().now, dex().total], [n.length, n.length], '前に そろえた 人');
   for (const sp of fd) { c.bestiary[sp] = { seen: 3 }; c.kills[sp] = 2; }
   assert.deepEqual([dex().now, dex().total], [n.length, n.length], '会っても 数は かわらない');
+});
+test('広間で ★を 選んで いる 間: ほかの 家族の 帯に「○○が選んでいます…」。動きは 止めない。やめる・切れるで 消える', async () => {
+  const { world, bots } = await crew(44, 3), [A, B, C] = bots, R = LOBBY_ROOM, hud = (b) => sceneSnap(world, b.s)?.h;
+  world.placeSession(A.s, FD_LOBBY, R.x + 5.5, R.y + 1.5, 'up', true); world.placeSession(B.s, FD_LOBBY, R.x + 9.5, R.y + 5.5, 'up', true);
+  await tick(world, bots, 3); assert.ok(!hud(A) && !hud(B));
+  const hold = A.flushQueue; A.flushQueue = () => {}; // A は まだ えらんで いない
+  A.send({ t: 'interact', kind: 'tile', x: R.x + 5, y: R.y }); await tick(world, bots, 5);
+  assert.ok(A.s.busy); assert.match(hud(B).s, /^ソラが選んでいます…$/); assert.ok(!hud(A) && !hud(C)); assert.ok(!B.s.busy);
+  const y = B.s.y; for (let i = 0; i < 10; i++) { walk(world, B, R.x + 9.5, R.y + 8.5); await tick(world, bots); } assert.ok(B.s.y > y + 0.5, '歩ける');
+  A.flushQueue = hold; for (let i = 0; i < 60 && A.s.busy; i++) await tick(world, bots); await tick(world, bots, 3); assert.ok(!A.s.fdPick && !/選んで/.test(hud(B)?.s || ''));
+});
+test('「ここへもどるよ」と 案内する 所は、本当に その 場所へ もどる（ほかは「入口へ」）', async () => {
+  const { world, bots } = await crew(45, 1), s = bots[0].s; let n = 0;
+  for (const m of Object.values(MAPS)) {
+    if (isFdMap(m.id) || !escapeMapOk(m) || m.noEscape || m.past || m.noRura) continue;
+    const at = []; for (let i = 0; i < m.w * m.h && at.length < 40; i += 7) { const x = i % m.w, y = (i - x) / m.w; if (!isBlocked(m, x, y, world.hasFlagFn(s))) at.push([x + 0.5, y + 0.5]); }
+    for (const [x, y] of at) {
+      s.map = m.id; if (isBlocked(m, Math.floor(x), Math.floor(y), world.hasFlagFn(s))) continue;
+      world.goBack(s, { map: m.id, x, y, dir: 'up', ...(m.layoutVer ? { lv: m.layoutVer } : {}) }); n++;
+      if (backNote(m.id).includes('ここへ')) assert.deepEqual([s.map, s.x, s.y], [m.id, x, y], m.id);
+    }
+  }
+  assert.ok(n > 100); assert.match(backNote('c11d_tower3'), /入口へ/);
 });

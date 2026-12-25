@@ -107,6 +107,7 @@ const CSS = `
   body.fd-on .hud-map { display: none; }
   body.fd-on #hud > .hud-btns { flex-flow: column nowrap; align-items: flex-end; right: calc(8px + var(--safe-r)); }
   body.fd-on #hud > .hud-party { display: grid; grid-template-columns: auto auto; width: max-content; }
+  body.fd-on #hud > .hud-party:has(> :nth-child(4)) { grid-template-columns: auto; } /* 4人からは 1列（長い 名前の 2列目が、左の 答えに かからない） */
   @media (max-width: 760px) { body.fd-on #hud > .hud-party { grid-template-columns: auto; } } /* 667 くらいの 小さい スマホ: 1列（左の 答えの 1文字目に かからない） */
   .hud-btns { flex-wrap: wrap; justify-content: flex-end; max-width: 20em; }
 }

@@ -4,7 +4,7 @@
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
 import { levelOf, ARMS, FOES, BOSS, HEARTS, DOWN_MS, SEND_MS, SIDE_H, SIDE_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
-import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt } from '../shared/famact-phys.js';
+import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
 import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossShots, star } from './render/famact-art.js';
@@ -480,7 +480,9 @@ export class SideGame {
     const vw = this.W / this.u, vh = this.H / this.u, tall = this.H > this.W * 1.1, down = tall ? Math.min(0.64, 1 - 235 / this.H) : 0.8; // 足もとを 画面の どこに おくか（たて持ちは ボタンの 上）
     const gx = this.camX(vw, tall, now);
     const foot = b.ground || s.down ? b.y : Math.max(b.y, Math.min(s.cam?.f ?? b.y, b.y + 3.2)); let gy = foot - vh * down;
-    gy = cl(gy, -vh * 0.5, SIDE_H - 3 + (1 - down) * vh - vh + 0.0); if (!s.cam) s.cam = { x: gx, y: gy, f: foot };
+    gy = cl(gy, -vh * 0.5, SIDE_H - 3 + (1 - down) * vh - vh + 0.0);
+    if (!tall && Z.boss) gy = Math.min(Math.max(gy, floorAt(L, (Z.x0 + Z.x1) / 2, 0) + 0.9 - vh), b.y - 2.6); // よこ持ちの ボス戦: 高い 台に 乗っても 床まで 見える（下の 家族や ボスの 足もと）。自分の 頭も 切れない
+    if (!s.cam) s.cam = { x: gx, y: gy, f: foot };
     s.cam.f = foot; s.cam.x += (gx - s.cam.x) * (1 - Math.exp(-dt / 130)); s.cam.y += (gy - s.cam.y) * (1 - Math.exp(-dt / 190));
     s.shake = Math.max(0, s.shake - dt * 0.045 - s.shake * dt * 0.004); const sh = s.shake / this.u, cx = s.cam.x + (Math.random() - 0.5) * sh, cy = s.cam.y + (Math.random() - 0.5) * sh;
     // 遠くの 景色

@@ -8,7 +8,7 @@
 //   ・場面の 中み（SCENES）は qv-scenes-a.js・qv-scenes-b.js。形:
 //       { area（広い マップの わく）, init(g, k), tick(g, dt, k), objs(g), hud(g), use(g, s, p, k) … しらべた（true で 使った）, cmd(g, name, run, k) … 待って いる 人から, hide(g) … その 間 かくす 人, block(g) … その 間 とおれない マス [[x, y]], look(g) … カメラが すこし 向く 所 { x, y }, perHud … 帯が 人ごとに ちがう }
 //         第147回: open(g) … その 間だけ 立てる マス [[x, y]]（空の 上の 凧）・flow(g) … 水の ようす（client/c14c-view.js が かく）・liveFor(g, s) … その 人の 所に 魔物を 出さないか（ない 時は g.live）。objs の ox・oy … on の 人からの ずれ
-//         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
+//         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・low / side … 横長の 画面で 上の 帯を 下へ / 左の はしへ・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
 import { MAPS, isBlocked } from '../maps/index.js';
 import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
@@ -242,7 +242,7 @@ export function sceneSnap(world, s) {
       id: g.id,
       o: ((mute ? null : g.d.objs?.(g, g.k)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
       ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
-      ...(!mute && (h.t || g.line) ? { h: { ...h, ...(g.line ? { l: g.line } : {}), ...(g.d.low ? { low: 1 } : {}) } } : {}),
+      ...(!mute && (h.t || g.line) ? { h: { ...h, ...(g.line ? { l: g.line } : {}), ...(g.d.low ? { low: 1 } : {}), ...(g.d.side ? { side: 1 } : {}) } } : {}),
       ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
       ...(block.length ? { b: block } : {}), // その 間 とおれない マス
       ...((v) => (v === undefined || v === null ? {} : { lt: r2(v) }))(g.d.light?.(g)), // その 場面の 時こく（0〜1。背中の 上の 夕方〜朝）

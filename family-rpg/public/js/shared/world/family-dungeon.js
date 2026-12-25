@@ -170,7 +170,8 @@ export function fdPrize(world, s, star) {
 //   一覧は 絵の ある 大きな 札（client/ui/fd-pop.js）。かえす もの: 選んだ ばんごう（やめた・切れた … -1）
 async function pick(run, title, rows, last = 'やめる') {
   let at = -1;
-  await run.runSteps([['choice', title, [...rows.map((r) => r.name), last], rows.map((_, i) => [['call', () => { at = i; }]]), null, { kind: 'famdun', rows }]]);
+  run.init.fdPick = title; // 広間に いる ほかの 家族の 帯に「○○が選んでいます…」（qv-scenes-fd-hall.js。止めずに 見せる だけ）
+  try { await run.runSteps([['choice', title, [...rows.map((r) => r.name), last], rows.map((_, i) => [['call', () => { at = i; }]]), null, { kind: 'famdun', rows }]]); } finally { run.init.fdPick = null; }
   return at;
 }
 // 広間の 扉（i … FD_LIST の 番号）: 前で 押すと ★を 選ぶ。1人の 時・まだの 時は、どう すれば よいかを 短く
@@ -215,8 +216,8 @@ FD_HOOKS.bell = async (run) => {
 const CALL_MS = 10 * 60 * 1000; // 答えが ない まま、これだけ たったら もう 一度 呼べる
 // 同じ パーティーの 人が 洞窟などから 来た 時: 元の 場所を おぼえて、門を 出る 時に もどす（よそから 来た 人の soloPos と 同じ 所に しるす。もう ある 時は そのまま）
 //   s.fdFrom（保存 しない）: { pos, partyId, solo … soloPos は この 時に しるした 物 }
-const START_AGAIN = /^(c10b_blue1|c10b_white|c10c_isles[12]|c10d_stair|c11c_hall)/; // もどると その 階の 入口からに なる 所（つなぎ直した 時と 同じ。world.js の goBack）
-const backNote = (map) => (START_AGAIN.test(map) ? '帰る時は、この階の入口へもどるよ' : '帰る時は、ここへもどるよ');
+const START_AGAIN = /^(c10b_blue1|c10b_white|c10c_isles[12]|c10d_stair)/; // これと map.c11c（かげの 台の 階）は、もどると その 階の 入口からに なる 所（つなぎ直した 時と 同じ。world.js の goBack）
+export const backNote = (map) => (START_AGAIN.test(map) || MAPS[map]?.c11c ? '帰る時は、この階の入口へもどるよ' : MAPS[map]?.c11aCons || /^c9c_p/.test(map) ? '帰る時は、この近くへもどるよ' : '帰る時は、ここへもどるよ'); // 近く … 星座の 上など、立てない 所に なる ことが ある
 function noteFrom(world, s) {
   if (s.flying || !escapeMapOk(MAPS[s.map]) || isFdMap(s.map)) return;
   const lv = MAPS[s.map].layoutVer, pos = { map: s.map, x: s.x, y: s.y, dir: s.dir, ...(lv ? { lv } : {}) }, solo = !s.char.soloPos;
