@@ -1,0 +1,51 @@
+// 家族ダンジョンの 終わりの 絵（家族写真）: qs.ph = { id, name, star, time, art, p: [{ n, look, job, eq }] } の 間だけ 画面いっぱいに 出す
+//   さわる 物は ない（見る だけ。7秒で ひとりでに 消える … world/qv-scenes-fd-hall.js）
+import { el } from './ui/dom.js';
+import { personArt, personFine } from './battle-mon-state.js';
+
+const CSS = `
+.fd-photo { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgba(20, 30, 70, 0.55); animation: fdin 0.35s ease-out; }
+.fd-photo .fp-card { position: relative; width: min(calc(100% - 20px), 620px, calc((100vh - 24px) * 1.35)); aspect-ratio: 1.12; background: #fffdf4; border-radius: 10px; padding: 2.6%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; animation: fdpop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.fd-photo .fp-pic { position: relative; flex: 1; min-height: 0; border-radius: 6px; overflow: hidden; background: linear-gradient(#7fd0ff 0%, #c9f0ff 52%, #a6e07a 52.5%, #6fc25c 100%); }
+.fd-photo .fp-sun { position: absolute; left: 50%; top: 58%; width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgba(255, 244, 170, 0.55) 0 9deg, transparent 9deg 18deg); border-radius: 50%; -webkit-mask: radial-gradient(#000 20%, transparent 62%); mask: radial-gradient(#000 20%, transparent 62%); }
+.fd-photo .fp-flags { position: absolute; inset: 0 0 auto; width: 100%; height: 20%; }
+.fd-photo .fp-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) rotate(-3deg); font-size: clamp(30px, 11vmin, 64px); font-weight: 900; letter-spacing: 0.06em; color: #ff5a4d; white-space: nowrap; -webkit-text-stroke: 0.16em #fff; paint-order: stroke fill; text-shadow: 0 0.1em 0 rgba(120, 50, 30, 0.35); }
+.fd-photo .fp-row { position: absolute; left: 0; right: 0; bottom: 5%; display: flex; align-items: flex-end; justify-content: center; }
+.fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; animation: fdhop 0.7s ease-in-out infinite alternate; }
+.fd-photo .fp-p canvas { width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
+.fd-photo .fp-boss { position: absolute; right: -2%; bottom: 33%; width: 30%; transform: rotate(-8deg); }
+.fd-photo .fp-boss canvas { width: 100%; height: auto; }
+.fd-photo .fp-name { margin-top: 4%; padding: 0 0.5em; border-radius: 1em; background: #fff; color: #4a3520; font-size: clamp(11px, 3.4vmin, 18px); font-weight: bold; white-space: nowrap; }
+.fd-photo .fp-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.6em; padding: 2.2% 1.5% 0; color: #4a3520; font-weight: bold; font-size: clamp(13px, 4vmin, 22px); }
+.fd-photo .fp-foot b { color: #e08a00; margin-left: 0.35em; }
+.fd-photo .fp-c { position: absolute; top: -6%; width: 10px; height: 14px; animation: fdfall linear infinite; }
+@keyframes fdin { from { opacity: 0; } }
+@keyframes fdpop { from { transform: scale(0.5) rotate(-6deg); } }
+@keyframes fdhop { from { transform: translateY(0); } to { transform: translateY(-7%); } }
+@keyframes fdfall { to { transform: translateY(110vmin) rotate(620deg); } }
+@media (prefers-reduced-motion: reduce) { .fd-photo * { animation: none !important; } }`;
+const COLORS = ['#ff6b6b', '#ffd23f', '#4dc3ff', '#7ddf64', '#c792ff', '#ff9f43'];
+function css() { if (!document.getElementById('fd-photo-css')) document.head.append(el('style', { id: 'fd-photo-css', text: CSS })); }
+function flags() {
+  const s = Array.from({ length: 11 }, (_, i) => { const x = i * 10 - 3, y = 4 + Math.sin((i + 0.5) / 11 * Math.PI) * 9; return `<path d="M${x} ${y}h8l-4 9z" fill="${COLORS[i % 6]}"/>`; }).join('');
+  return `<svg class="fp-flags" viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M-3 4Q50 24 107 4" fill="none" stroke="#8a6a4a" stroke-width="0.8"/>${s}</svg>`;
+}
+const slot = (p) => { const w = el('div'); w.fdP = p; w.style.display = 'contents'; paint(w); return w; };
+function paint(w) { const c = personArt(w.fdP, 0), d = document.createElement('canvas'); d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0); w.replaceChildren(d); w.fdOk = personFine(w.fdP); }
+
+export function noteFdPhoto(f, ph) {
+  const v = f.fdPhoto;
+  if (!ph || f.game.battle) { if (v) { clearInterval(v.timer); v.box.remove(); f.fdPhoto = null; } return; }
+  if (v && v.id === ph.id && v.box.isConnected) return;
+  if (v) { clearInterval(v.timer); v.box.remove(); }
+  css();
+  const n = ph.p.length, wide = Math.min(30, 86 / n), slots = [];
+  const people = ph.p.map((p, i) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%`, animationDelay: `${-i * 0.23}s` } }, s, el('div', { class: 'fp-name', text: p.n })); });
+  const boss = slot({ mon: ph.art }); slots.push(boss);
+  const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss), el('div', { class: 'fp-row' }, ...people),
+    ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
+    el('div', { class: 'fp-title', text: 'クリア！' }));
+  const box = el('div', { class: 'fd-photo' }, el('div', { class: 'fp-card' }, pic, el('div', { class: 'fp-foot' }, el('span', {}, ph.name, el('b', { text: ph.star })), el('span', { text: ph.time }))));
+  document.getElementById('ui').append(box);
+  f.fdPhoto = { id: ph.id, box, timer: setInterval(() => { for (const s of slots) if (!s.fdOk) paint(s); }, 400) };
+}

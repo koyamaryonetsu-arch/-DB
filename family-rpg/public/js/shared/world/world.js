@@ -35,8 +35,8 @@ import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとか�
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
-import { tickFamilyDungeon } from './qv-scenes-fd.js'; // 家族ダンジョン
-import { fdOnPlay } from './family-dungeon.js';
+import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
+import { fdOnPlay, tickFd } from './family-dungeon.js';
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
@@ -1411,7 +1411,7 @@ export class GameWorld {
     }
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
-    tickFamilyDungeon(this, dt);
+    tickFd(this, dt); // 家族ダンジョン
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);

@@ -1,11 +1,11 @@
-// 家族ダンジョンの 遊びの 場面（しくみは qv-scenes.js・冒険の もとは family-dungeon.js・にげる 動きは shared/fd-chase.js）
-//   st.ph … 'play'（部屋の 遊び）→ 'done'（ひと息）→ 'chase'（主を 追う）→ 'fight' →（にげた）→ 'chase' → 'fight' → 'cheer'（ならんで 喜ぶ）→ 'chest'（宝箱）
+// おいかけっこの洞窟（家族ダンジョンの 1つ目）の 場面（しくみは qv-scenes.js・冒険の もとは family-dungeon.js・にげる 動きは shared/fd-chase.js）
+//   st.ph … 'play'（部屋の 遊び）→ 'done'（ひと息）→ 'chase'（主を 追う）→ 'fight' →（にげた）→ 'chase' → 'fight' → endFd（終わりの 部屋は qv-scenes-fd-hall.js）
 //   時間切れの 失敗は ない（長く にげられると、相手が つかれて 遅く なる）。人が へっても、残った 人の 数で すぐ 数え直す
 import { addScenes, arrowTo } from './qv-scenes.js';
-import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS_NAME, FD_MAME, tierOf, fdEnc } from '../data/family-dungeon.js';
+import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS_NAME, FD_MAME, fdEnc } from '../data/family-dungeon.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
 import { newRunner, stepRunner, ringOf } from '../fd-chase.js';
-import { fdRunOf, fdInside, putRoom, fdPrize, tickFd, tickFdOut } from './family-dungeon.js';
+import { FD_GAMES, fdRunOf, fdInside, putAt, seatOf, endFd } from './family-dungeon.js';
 import { startFixedBattle } from './battles.js';
 import { fullHeal } from '../stats.js';
 import { setupFd } from '../battle-fd.js';
@@ -13,15 +13,18 @@ import { setupFd } from '../battle-fd.js';
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const at = (room, [x, y]) => ({ x: FD_ROOM[room].x + x, y: FD_ROOM[room].y + y });
 const here = (g) => g.people.filter((s) => !s.away); // つながって いる 人
-export const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`; };
 // 囲む 人数: 2〜3人 … 2人・4〜5人 … 3人。ずっと にげられて いると 1人ずつ へる
 export const needOf = (n, tire = 0) => Math.max(1, Math.min(n, n >= 4 ? 3 : 2) - (tire > 0.6 && n >= 4 ? 1 : 0));
 
-const newSt = (n) => ({ ph: 'play', room: 'catch', no: 0, list: ['catch'], score: [], t: 0, t0: 0, last: false, tries: 0, n });
+const newSt = () => ({ ph: 'play', room: 'catch', no: 0, list: ['catch'], score: [], t: 0, last: false, tries: 0, fresh: true });
+FD_GAMES.chase = {
+  start(world, run, list) { run.st = newSt(); for (const m of list) this.join(world, run, m); },
+  join(world, run, s) { putAt(world, s, FD_MAPS[run.slot], FD_ROOM[run.st.room], seatOf(run, s)); },
+};
 function toRoom(g, k, room) {
   const st = g.st;
   st.room = room; st.t = 0;
-  g.people.forEach((s, i) => putRoom(k.world, s, g.map, room, i));
+  g.people.forEach((s, i) => putAt(k.world, s, s.map, FD_ROOM[room], i));
 }
 // 部屋の はじめ
 function openRoom(g, k) {
@@ -81,7 +84,7 @@ function openFight(g, k) {
   if (!list.length) return;
   st.ph = 'fight'; st.t = 0; st.gap = 0;
   const no = (st.fightNo = (st.fightNo || 0) + 1), last = st.last;
-  startFixedBattle(w, list[0], list, fdEnc(fdRun(g)?.tier || 1, last), { setup: (b) => setupFd(b, { weak: weakMs(st), flee: !last }) })
+  startFixedBattle(w, list[0], list, fdEnc(fdRun(g)?.star || 1, last), { setup: (b) => setupFd(b, { weak: weakMs(st), flee: !last }) })
     .then((res) => { if (st.ph === 'fight' && st.fightNo === no) after(g, w, res); });
 }
 const fdRun = (g) => fdRunOf(g.k.world, g.os);
@@ -98,60 +101,31 @@ const reading = (g) => here(g).some((s) => s.battleId || (s.reading && s.invuln 
 const BOSS = {
   fled(g, dt, k) { if (reading(g) && g.st.t < 9000) return; openChase(g, k); k.say('にげた！　もう一度、追いかけよう！', 3000); },
   again(g, dt, k) { if (reading(g) && g.st.t < 15000) return; toRoom(g, k, 'boss'); openChase(g, k); k.say('みんな元気になった！\nもう一度、やってみよう！', 3200); },
-  won(g, dt, k) { if (reading(g) && g.st.t < 15000) return; openCheer(g, k); },
+  won(g, dt, k) { if (reading(g) && g.st.t < 15000) return; const run = fdRun(g); if (run) endFd(k.world, run); },
   // 戦いが なくなった（みんな 切れた など）: もう一度 追う所から
   fight(g, dt, k) { const w = k.world, on = [...w.battles.values()].some((c) => c.map === g.map && g.people.some((s) => c.sids.includes(s.id))); g.st.gap = on ? 0 : g.st.gap + dt; if (g.st.gap > 2500) { openChase(g, k); } },
 };
 
-// ───── 終わり ─────
-function openCheer(g, k) {
-  const st = g.st, R = FD_ROOM.prize, list = here(g), q = at('prize', R.row);
-  st.ph = 'cheer'; st.t = 0; st.room = 'prize'; st.got = new Set(); st.time = k.world.now() - st.t0;
-  g.people.forEach((s) => { const i = list.indexOf(s); if (i < 0) putRoom(k.world, s, g.map, 'prize', 0); else k.put(s, q.x + (i - (list.length - 1) / 2) * 1.1, q.y, 'down'); });
-  st.names = list.map((s) => s.char.name);
-  st.photo = list.map((s) => s.id);
-  k.sfx('win');
-}
-const boxes = (g) => { const n = g.st.boxN ||= Math.max(1, new Set([...g.people.map((s) => s.charId), ...g.st.got]).size), q = at('prize', FD_ROOM.prize.chest); return Array.from({ length: n }, (_, i) => ({ i, x: q.x + (i - (n - 1) / 2) * 1.6, y: q.y })); };
-
 const D = {
   perHud: true,
   want: (c, os) => FD_MAPS.includes(os.map),
-  init(g) { const run = fdRun(g); g.live = true; g.st = run?.st || newSt(g.people.length); if (run) run.st = g.st; if (g.st.run || g.st.boss || g.st.got) return; g.st.fresh = true; },
+  init(g) { g.live = true; g.st = fdRun(g)?.st || newSt(); },
   tick(g, dt, k) {
     const st = g.st;
     if (st.fresh) { st.fresh = false; GAMES[st.room].start(g, k); }
     st.t += dt;
-    st.t0 ||= k.world.now();
     if (st.ph === 'play') { GAMES[st.room].tick(g, dt, k); return; }
     if (st.ph === 'done') { if (st.t > 2200) { const next = st.list[++st.no]; if (next) { toRoom(g, k, next); GAMES[next].start(g, k); } else openChase(g, k); } return; }
     if (st.ph === 'chase') { const n = here(g).length; if (st.t > 900 && chase(g, dt, k, st.boss, needOf(n, st.boss.tire))) { k.sfx('dual'); openFight(g, k); } return; }
     if (BOSS[st.ph]) { BOSS[st.ph](g, dt, k); return; }
-    if (st.ph === 'cheer') { if (st.t % 700 < dt) for (const s of k.parts) k.pop(s.x, s.y - 1.1, ['やったー！', '♪', 'わーい！'][Math.floor(st.t / 700 + s.x) % 3], 500); if (st.t > 6000) { st.ph = 'chest'; st.t = 0; } }
-  },
-  use(g, s, p, k) {
-    const st = g.st;
-    if (st.ph !== 'chest') return false;
-    const b = boxes(g).find((q) => dist(q, p) < 1.1 || dist(q, s) < 1.3);
-    if (!b) return false;
-    if (st.got.has(s.charId)) { k.world.send(s, { t: 'toast', text: '宝箱は、1人1つだよ' }); return true; }
-    if ((st.open ||= {})[b.i]) return true;
-    st.open[b.i] = true; st.got.add(s.charId);
-    const r = fdPrize(k.world, s, fdRun(g)?.tier || 1);
-    k.sfx('chest');
-    k.world.send(s, { t: 'toast', text: `${r.text}${r.big ? '\n（今日の大きいごほうび！）' : ''}`, ms: 5000 });
-    return true;
   },
   objs(g) {
     const st = g.st;
     if (st.ph === 'play') return GAMES[st.room].objs(g);
     if (st.ph === 'chase' && st.boss) return [runObj(st.boss, FD_BOSS)];
     if (st.ph === 'fight' && st.boss) return [{ ...runObj({ ...st.boss, z: 0 }, FD_BOSS), s: `mon:${FD_BOSS}~dizzy` }];
-    if (st.ph === 'cheer' || st.ph === 'chest') { const q = at('prize', FD_ROOM.prize.row); return [...boxes(g).map((b) => ({ id: `b${b.i}`, s: st.open?.[b.i] ? 'fd_box_open' : 'fd_box', x: b.x, y: b.y })), { id: 'boss', s: `mon:${FD_BOSS}`, x: q.x + 5.2, y: q.y + 1, d: 'left', k: 1.25 }]; }
     return [];
   },
-  block: (g) => (g.st.ph === 'cheer' || g.st.ph === 'chest' ? boxes(g).map((b) => [Math.floor(b.x), Math.floor(b.y)]) : []),
-  look: (g) => (g.st.ph === 'cheer' ? at('prize', FD_ROOM.prize.row) : null),
   hud(g, k, s) {
     const st = g.st;
     if (st.ph === 'play') return GAMES[st.room].hud(g, k, s);
@@ -161,11 +135,7 @@ const D = {
       return { t: T, n: n > 1 ? '●'.repeat(c) + '○'.repeat(need - c) : '', s: `${s && dist(s, b) > 6 && st.t > st.hint ? `${arrowTo(s, b)}　` : ''}${n > 1 ? 'みんなで囲んで、さわろう！' : '追いかけて、つかれさせよう！'}` };
     }
     if (st.ph === 'fight') return { t: '戦っている！', s: '「戦いに入る」で、いっしょに戦おう' };
-    if (st.ph === 'cheer') return { t: 'クリア！', n: clock(st.time), s: `${tierOf(fdRun(g)?.tier).name}・${st.names.length}人` };
-    if (st.ph === 'chest') return { t: 'クリア！', n: clock(st.time), s: s && st.got.has(s.charId) ? '下のとびらから、帰れるよ' : '宝箱を、1人1つ開けよう！' };
     return {};
   },
-  photo: (g) => (g.st.ph === 'cheer' || (g.st.ph === 'chest' && g.st.t < 400) ? { ids: g.st.photo, sec: Math.round(g.st.time / 1000), tier: tierOf(fdRun(g)?.tier).name } : null),
 };
 addScenes(Object.fromEntries(FD_MAPS.map((map) => [map, { ...D, map }])));
-export function tickFamilyDungeon(world, dt) { tickFd(world, dt); tickFdOut(world); }
