@@ -114,6 +114,20 @@ test('家族: だれが つけるか 聞く（まだの 人が 上）・えら�
   assert.deepEqual([world.data.names.cave.n, world.data.names.cave.by], ['ソラの村', 'ソラ']);
 });
 
+test('えらばれた 人が、「だれが 付ける？」の 間に もう いなく なって いた: 止まらず、始めた 人が かわりに', async () => {
+  for (const how of ['quit', 'gone']) {
+    const world = fixedWorld(15107, { offline: false, checkPassword: () => true }), A = await join(world, 'ソラ'), H = await join(world, 'ハナ'), tick = () => new Promise((r) => setImmediate(r));
+    await party(world, A, H); putLandName(world, 'beach', 'ア', 'ソラ'); A.landText = 'ソラの村';
+    const r = run(world, [A, H], [['nameLand', 'camp'], ['say', null, '次']]); await tick();
+    if (how === 'quit') world.handle(H.s, { t: 'quit' }, H.conn);
+    else { world.disconnect(H.s, H.conn); for (let k = 0; k < 3700 && world.sessions.has(H.s.id); k++) world.tick(50); }
+    assert.ok(world.runs.has(r.id), how);
+    await play(A, { max: 400 }); // ハナ（上）を えらぶ
+    assert.ok(said(A, '通信が、途切れた') && said(A, '次'), how);
+    assert.deepEqual([world.data.names.camp.n, world.data.names.camp.by, world.runs.size, !!A.s.busy], ['ソラの村', 'ソラ', 0, false], how);
+  }
+});
+
 test('同時: 先に 決めた 人の 名前が のこり、あとの 人の 名前は またの名・かえるのは 1回だけ', async () => {
   const world = fixedWorld(15103), A = await join(world, 'ソラ'), H = await join(world, 'ハナ');
   A.landText = 'ソラの浜'; H.landText = 'ハナの浜';
@@ -157,6 +171,25 @@ test('引っこしの コード・スマホとの 合わせ・セーブの 読�
   srv.data.characters[c.id].objective = '{n:beach}へ行こう';
   assert.equal(srv.charList()[0].objective, 'パパの浜へ行こう');
   useLand(null);
+});
+
+test('名前の 番が 始めた 人で ない 時の 聞き直し: 始めた 人には 見て いる 画面の まま もう一度・二重の 返事では 進まない・番の 人は 名前の あと 見る 側に もどる', async () => {
+  const world = fixedWorld(15106), A = await join(world, 'ソラ'), H = await join(world, 'ハナ'), tick = () => new Promise((r) => setImmediate(r));
+  await party(world, A, H); putLandName(world, 'beach', 'ア', 'ソラ');
+  const got = { A: [], H: [] }, send0 = world.send.bind(world); world.send = (to, m) => { if (m.t === 'script' && !m.skip) (to === A.s ? got.A : got.H).push(m); if (m.t !== 'script') send0(to, m); };
+  run(world, [A, H], [['say', null, '一'], ['nameLand', 'camp'], ['say', null, '二'], ['sync']]); await tick();
+  const ask = got.A.at(-1); assert.ok(ask.n === 1 && !ask.spectator && got.H.at(-1).spectator); // 文と「だれが 名前を 付ける？」
+  A.send({ t: 'ack', runId: ask.runId, n: 1, choice: 0 }); await tick();
+  const nm = got.H.at(-1); assert.ok(nm.n === 2 && !nm.spectator && got.A.at(-1).spectator && nm.steps.at(-1)[0] === 'nameLand');
+  A.send({ t: 'ack', runId: ask.runId, n: 1, choice: 0 }); await tick(); assert.ok(!world.data.names.camp, '始めた 人の 二重の 返事で 名前が 決まらない');
+  const k = got.A.length; A.send({ t: 'ack', runId: ask.runId, n: 1, choice: 0, again: true }); await tick();
+  assert.deepEqual([got.A.length, got.A.at(-1).n, got.A.at(-1).spectator, got.A.at(-1).again, !!world.data.names.camp], [k + 1, 2, true, true, false]);
+  H.send({ t: 'ack', runId: ask.runId, n: 2, choice: 'ハナの村' }); await tick();
+  assert.equal(world.data.names.camp.n, 'ハナの村');
+  const j = got.H.length; H.send({ t: 'ack', runId: ask.runId, n: 2, choice: '別の名', again: true }); await tick();
+  assert.deepEqual([got.H.length, got.H.at(-1).n, got.H.at(-1).spectator, world.data.names.camp.n, world.runs.size], [j + 1, 3, true, 'ハナの村', 1]);
+  A.send({ t: 'ack', runId: ask.runId, n: 3 }); await tick();
+  assert.ok(!world.runs.size && !A.s.busy && !H.s.busy);
 });
 
 test('知らない かぎ（後の 章の 名前）: 読んで 保存しても・引っこしの コードでも・合わせでも 残る。画面と 数には 出ない。変な かぎは すてる', () => {

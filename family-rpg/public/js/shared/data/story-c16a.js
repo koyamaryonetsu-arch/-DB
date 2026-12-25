@@ -18,7 +18,7 @@ const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
 const VIL = C15C_MAP.village, { road: ROAD, valley: VAL, cave_1: CV1, cave_2: CV2 } = C16A_MAP;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
 const bd = (x, y, dir = 'down', mood = '') => ['actor', 'bd', { sprite: `c15_buddy_4${mood ? `_${mood}` : ''}`, x, y, dir }];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const snow = (on) => (on ? act('snow16', 'c15dx_sky', V.edge.x, V.edge.y, 'down', { shadow: false }) : ['remove', 'snow16']); // いっしょに いる 人 みんなの 右がわにだけ 雪が つもる（render/c16a-snow.js）
@@ -132,7 +132,13 @@ const bathScene = () => {
     ...S(NO, '…熱いと、言うつもりだったんだが。\nちょうど、いいな。'),
     ...S(SP, 'ふはあー。\n熱い山さんも、寒い山さんも、すごい！'),
     ...S(CZ, 'どっちか一つだと、\nこのお湯には、ならないんですね…。'),
-    ['fade', 'out'], ['night', 'night'], ...mark(C16A.bath), ['hideNpc', 'c16a_bather'], ['hideNpc', 'c16a_bather_kid'], ['hideNpc', 'c16a_doko'],
+    ['fade', 'out'], ...mark(C16A.bath), ...nightScene(),
+  ];
+};
+const nightScene = () => { // ここの とちゅうで 切れたら、谷で 夜の はじめから（world/qv-scenes-c16a.js）
+  const x = V.bath.x + 0.5, y = V.bath.y;
+  return [
+    ['fade', 'out'], ['night', 'night'], ['hideNpc', 'c16a_bather'], ['hideNpc', 'c16a_bather_kid'], ['hideNpc', 'c16a_doko'],
     ['guestHide', true], ['teleport', VAL, x - 3.4, y - 3.2, 'right'], ['look', x, y - 1.2], bd(x - 5.4, y - 1.4, 'right'), ['wait', 700], ['fade', 'in'],
     ...N('夜。\nたき火のそばで、服をかわかした。'),
     ['sfx', 'splash'], ['wait', 500],
@@ -144,7 +150,7 @@ const bathScene = () => {
     ...N('小さいのも、いた。\nこちらを見て、鼻まで、もぐった。'),
     ...N('大きな竜が、長い長い息をはいて\n谷じゅうの湯気がゆれた。'),
     ...S(NO, '…一番乗りを、取られたな。'),
-    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ...['c16a_bather', 'c16a_bather_kid', 'c16a_doko'].map((k) => ['hideNpc', k, false]), ['guestHide', false], ['look'], ['heal'], ['night', 'day'], ['wait', 500], objStep(), ['fade', 'in'],
+    ['wait', 600], ['fade', 'out'], ['remove', 'ba'], ['remove', 'bk'], ['remove', 'bd'], ...['c16a_bather', 'c16a_bather_kid', 'c16a_doko'].map((k) => ['hideNpc', k, false]), ['guestHide', false], ['look'], ['heal'], ['night', 'day'], ['wait', 500], ...mark(C16A_MARK.night), objStep(), ['fade', 'in'],
     ...N('朝。\n太鼓の音が、谷に近づいてきた。'), ['night'],
   ];
 };
@@ -181,7 +187,7 @@ const noboseScene = (first) => {
   ] : [...S(NO, '熱い湯気は冷やす。冷たい湯気は温める。\nそれだけだ。行くぞ！')];
   return [
     ['guestHide', true], ['look', x + 0.5, y + 2], no(x + 0.5, y), ['wait', 700], ...talk,
-    ['showMon', C16A_BATTLE.nobose], ['battle', C16A_BATTLE.nobose], ['showMon', null], ...mark(C16A_MARK.won), ...afterNobose(),
+    ['sync'], see, ['showMon', C16A_BATTLE.nobose], ['battle', C16A_BATTLE.nobose], ['showMon', null], ['flag', C16A_MARK.won], ['sync'], ...afterNobose(),
   ];
 };
 const afterNobose = () => {
@@ -193,13 +199,12 @@ const afterNobose = () => {
     ...S(SP, 'いいお湯だった？'),
     ...N('「…のぼー」'),
     ...S(CZ, 'あっちが熱くなったり、\nこっちが冷たくなったり、したんです。', 'この子だって、\nどうしていいか、分からなかったんですよ。'),
-    ['fade', 'out'], ['remove', 'no'], ['guestHide', false], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ...mark(C16A.cave), ['wait', 500], ['fade', 'in'],
+    ...mark(C16A.cave), ['item', 'land_shard', 16], ['item', 'silver_shard', 16], objStep(),
+    ['fade', 'out'], ['remove', 'no'], ['guestHide', false], ['look'], ['teleport', VAL, V.caveIn.x + 0.5, V.caveIn.y + 1.5, 'down'], ['wait', 500], ['fade', 'in'],
     ...N('外へ出ると、谷の空気が\nすっきりと、すんでいた。'),
     ...S(CZ, '見てください！\n谷の北の湯気が、晴れてます！'),
     ['look', V.hole.x + 0.5, V.hole.y + 4], ['wait', 1600],
     ...S(NO, '…何だ、あれは。\n地面が、無いぞ。'), ['look'],
-    ['item', 'land_shard', 16], ['item', 'silver_shard', 16],
-    objStep(),
   ];
 };
 
@@ -249,7 +254,7 @@ const doko = (x) => {
   return [...D('doko', say), ...gift];
 };
 
-export const C16A_HOOKS = { digCold, digHot, digWarm, bathScene };
+export const C16A_HOOKS = { digCold, digHot, digWarm, bathScene, nightScene };
 const SEEN = '__c16aNobose';
 const see = ['call', async (run) => { for (const m of [run.init, ...run.everyone]) if (m?.char) Object.defineProperty(m.char, SEEN, { value: true, enumerable: false, configurable: true, writable: true }); }];
 export function c16aScripts(open) {
@@ -260,7 +265,7 @@ export function c16aScripts(open) {
     c16a_cold_event: on((x) => (x.flag(C16A.start) && !x.flag(C16A_MARK.cold) ? coldScene() : [])),
     c16a_see_event: on((x) => (!x.flag(C16A.start) || x.flag(C16A.name) ? [] : x.flag(C16A.valley) ? nameScene() : seeScene())),
     c16a_doko: on((x) => (x.flag(C16A.bath) ? doko(x) : [])),
-    c16a_nobose_event: on((x) => (!x.flag(C16A.drum) || x.flag(C16A.cave) ? [] : x.flag(C16A_MARK.won) ? afterNobose() : [see, ...noboseScene(!x.c?.[SEEN])])),
+    c16a_nobose_event: on((x) => (!x.flag(C16A.drum) || x.flag(C16A.cave) ? [] : x.flag(C16A_MARK.won) ? afterNobose() : noboseScene(!x.c?.[SEEN]))),
     c16a_hole_event: on((x) => (x.flag(C16A.act1) ? [] : x.flag(C16A.cave) ? holeScene() : mistScene())),
     c16a_north: on(goNorth),
     c16a_x_cave: on(() => N('がけの割れ目から\n温かい湯気が、もれている。')),

@@ -68,7 +68,7 @@ function buildBone() {
   for (const d of P.south) warp(m, d, C15B_MAP.sea, { x: 90, y: 40 }, 'left');
   for (const d of P.north) warp(m, d, C15D_MAP.deep, DEEP_POS15D.arrive, 'up', after(C15D.hide));
   putChests(m, BONE_CHESTS15D, C15D_CHEST_IDS.slice(0, 6));
-  trig(m, 'c15d_gate_event', P.gateScene, after(C15D.start, C15D_MARK.gate));
+  trig(m, 'c15d_gate_event', { ...P.gateScene, x: 0, w: 32 }, after(C15D.start, C15D_MARK.gate));
   trig(m, 'c15d_road_event', P.roadScene, after(C15D.start, C15D_MARK.road));
   trig(m, 'c15d_ship_event', { x: P.ship.x - 4, y: P.ship.y - 9, w: 10, h: 4 }, after(C15D.nest, C15D.egg));
   trig(m, 'c15d_pack_event', P.packScene, after(C15D.egg, [C15D_MARK.pack, C15D.king]));
@@ -114,7 +114,7 @@ function buildRun() {
     // 首長の 群れ: 道の すぐ 北を、おなじ 方へ ゆっくり（足の 間も くぐれる）
     herd: { y: H, x0: P.herdX.x0, x1: P.herdX.x1, dir: 'right', list: [{ s: 0.68, off: 0 }, { s: 0.3, off: 9, dy: 2 }, { s: 0.6, off: 24, dy: -1.6 }, { s: 0.7, off: 46, dy: 0.6 }, { s: 0.3, off: 53, dy: 2.4 }, { s: 0.62, off: 70, dy: -1 }, { s: 0.66, off: 92, dy: 0.4 }] },
   });
-  trig(m, 'c15d_hill_event', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, after(C15D_MARK.goal, C15D.act4)); // 名前・夜の とちゅうで 切れた 時も、つづきから
+  trig(m, 'c15d_hill_event', { x: 2, y: 2, w: m.w - 4, h: m.h - 4 }, after(C15D_MARK.goal, C15D.clear)); // 名前・夜の とちゅうで 切れた 時も、つづきから
   // 章の おわりの あと: いつでも 帰れる・もう一度 走れる
   for (const [i, x, y] of [[0, P.arrive.x - 1, P.arrive.y - 2], [1, P.hill.x + 3, P.hill.y - 1]]) m.npcs.push(npc(`c15d_doko${i}`, C15C_FOLK.doko.name, [x, y], C15C_FOLK.doko.art, 'c15d_doko', { dir: 'down', show: after(C15D.act4) }));
   act(m, P.hill.x + 1, P.hill.y - 2, 'c15d_plate_hill1', after(C15D.ride));

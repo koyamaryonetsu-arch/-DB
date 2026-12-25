@@ -123,14 +123,15 @@ test('B: 同じ ランクの 候補が いくつも ある 時は、図鑑で �
   assert.ok(top.length >= 3, `同じ ランクの 候補 ${top.length}`);
   assert.equal(top[0].kind, 'mix', 'まぜの 子が 先');
   // いちばん 上を 仲間に した → 次の 見ていない 子が おすすめ
-  const c = { bestiary: { [top[0].sp]: { bred: 1, friend: 1 } }, kills: {} };
+  const flags = { c15a_start: true }; // 第5部の 子は 第5部に 入った 人だけ（test/c15-before.test.js）
+  const c = { bestiary: { [top[0].sp]: { bred: 1, friend: 1 } }, kills: {}, flags };
   const o = breedOutcome(A, B, MONSTERS, c);
   assert.equal(o.child, top[1].sp);
   assert.equal(bestiaryKnow(c)(o.child), 0);
   assert.equal(rankIdx(o.child, MONSTERS), top[0].rank, 'ランクは 下げない');
   assert.ok(o.list.includes(top[0].sp), '見た 子も 選べる');
   // 見たことが ある だけ（1）は 仲間に した（2）より 先
-  const c2 = { bestiary: Object.fromEntries(top.map((it, i) => [it.sp, i === 0 ? { seen: 1 } : { friend: 1 }])), kills: {} };
+  const c2 = { bestiary: Object.fromEntries(top.map((it, i) => [it.sp, i === 0 ? { seen: 1 } : { friend: 1 }])), kills: {}, flags };
   assert.equal(breedOutcome(A, B, MONSTERS, c2).child, top[0].sp);
   // まぜの 子 どうしは 親の 組み合わせで きまる じゅん（親が かわると おすすめも かわる ことが ある）
   const tops = new Set();

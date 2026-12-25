@@ -64,10 +64,45 @@ export function hasRareName(text) {
   RE.lastIndex = 0;
   return ok;
 }
-// 文を HTML に（レアな 名前に 色と ★）
-export function rareTextHtml(text) {
+// ───── 人・仲間・土地・相棒の 名前の 中では、色・★・小さい 絵を つけない ─────
+//   「アレキサンダー丸」の 中の「サンダー」（装備）など。名前の 中に 装備の 名前が ない 時は、何も かわらない
+//   useNames(() => [名前, …]) … 今 いる 人たちの 名前の もらい方（ui/script.js が 入れる）
+let namesOf = () => [];
+export const useNames = (f) => { namesOf = f || (() => []); };
+// 画面が もって いる 名前（me … 自分・party・players・land … 家族が つけた 名前）
+export function gameNames(g, land) {
+  const L = [...Object.values(land?.names || {}), land?.buddy].filter(Boolean);
+  return [g?.me?.name, ...[...(g?.me?.companions || []), ...(g?.me?.storage || [])].map((x) => x?.char?.name),
+    ...[...(g?.party?.members || []), ...(g?.party?.supports || []), ...(g?.players || [])].map((x) => x?.name || x?.char?.name),
+    ...L.flatMap((e) => [e.n, e.by, e.alt?.n, e.alt?.by])];
+}
+let GEAR_NAMES = null;
+// 文の 中の、守る 名前の ある 所 [はじめ, おわり]。同じ 所から 始まる 装備の 名前の 方が 長ければ、装備
+//   名前が 装備と ぴったり 同じ 人は、手に入れた・持って いた などの 文では 装備と みる
+function nameSpans(full) {
+  GEAR_NAMES ||= [...new Set(Object.values(ITEMS).filter((it) => it && !it.base && it.name && (GEAR.has(it.type) || BY_NAME?.has(it.name))).map((it) => it.name))];
+  const own = GAIN.test(full) || /持って|装備/.test(full);
+  const names = [...new Set(namesOf().filter((n) => typeof n === 'string' && n && full.includes(n)))].filter((n) => GEAR_NAMES.some((q) => (q === n ? !own : n.includes(q))));
+  if (!names.length) return [];
+  const set = new Set(names), all = [...new Set([...names, ...GEAR_NAMES.filter((q) => full.includes(q))])].sort((a, b) => b.length - a.length || set.has(b) - set.has(a));
+  const re = new RegExp(all.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  return [...full.matchAll(re)].filter((m) => set.has(m[0])).map((m) => [m.index, m.index + m[0].length]);
+}
+// 文を HTML に（レアな 名前に 色と ★）。full … 1文字ずつ 出す 時の さいごまでの 文（名前の とちゅうでも ★を 出さない）
+export function rareTextHtml(text, full = text) {
   build();
-  const s = esc(String(text ?? ''));
+  const t = String(text ?? ''), spans = nameSpans(String(full ?? ''));
+  if (!spans.length) return paintHtml(t);
+  let out = '', at = 0;
+  for (const [a, b] of spans) {
+    if (a >= t.length) break;
+    out += `${paintHtml(t.slice(at, a))}<span class="hname">${esc(t.slice(a, b))}</span>`;
+    at = b;
+  }
+  return out + paintHtml(t.slice(at));
+}
+function paintHtml(text) {
+  const s = esc(text);
   if (!RE) return s;
   return s.replace(RE, (m, nm, plus) => {
     const k = BY_NAME.get(nm);
@@ -89,7 +124,7 @@ function gainIcons(el, full) {
   const walk = document.createTreeWalker(el, 4);
   const spots = [];
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-    const m = ALL.exec(n.data);
+    const m = !n.parentNode?.classList?.contains('hname') && ALL.exec(n.data); // 名前の 中は 見ない
     if (m) spots.push([n, m]);
   }
   for (const [n, m] of spots) {
@@ -103,7 +138,7 @@ function gainIcons(el, full) {
 // full … 1文字ずつ 出す 時の さいごまでの 文
 export function paintRare(el, text, full = text) {
   if (!el) return;
-  if (hasRareName(text)) el.innerHTML = rareTextHtml(text);
+  if (hasRareName(text) || nameSpans(String(full ?? '')).length) el.innerHTML = rareTextHtml(text, full);
   else el.textContent = text ?? '';
   if (text) gainIcons(el, String(full));
 }

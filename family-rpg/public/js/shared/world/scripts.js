@@ -26,6 +26,8 @@ import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './ev
 // 第150回: 名前をつける（第5部。文の 中の '{n:beach}' に 家族が つけた 名前・台本の ['nameLand', かぎ, …]。world/land.js）
 import { nameLandStep, landOf } from './land.js';
 import { fillLand } from '../land-names.js';
+import { repairObjective, part5Stale } from '../data/progress.js';
+import { screenOld, tellScreenOld } from '../screen-maps.js';
 
 let runSeq = 1;
 
@@ -130,6 +132,7 @@ export class ScriptRun {
     this.meta = meta;
     this.batch = [];
     this.waiting = null;
+    this.n = 0; // いま 送って ある ところの 番号（返事 ack の n と くらべる）
     this.aborted = false;
     this.goneMs = this.quietMs = 0;
     this.progressed = false; // 見せる だけで ない 段（しるし・ごほうび・戦い・移動 など）に 入った
@@ -208,11 +211,11 @@ export class ScriptRun {
     if (this.bgm) this.world.send(m, { ...o, steps: [this.bgm] });
   }
 
-  sendLast(m) {
+  sendLast(m, again = false) {
     // いまの 段の 中で べつの マップへ うつって いる: 前の マップの 役者は ならべない
     const moved = this.lastSteps.some((st) => st[0] === 'teleport' && st[1] !== this.stageMap);
-    this.sendStage(m, moved ? this.stage.filter((q) => STAGE_STAYS.has(q[0])) : this.stage);
-    this.world.send(m, { t: 'script', runId: this.id, steps: this.lastSteps.map((st) => this.landStep(st, m)), spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
+    if (!again) this.sendStage(m, moved ? this.stage.filter((q) => STAGE_STAYS.has(q[0])) : this.stage);
+    this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps: this.lastSteps.map((st) => this.landStep(st, m)), spectator: this.watching(m), who: this.init.char.name, by: this.init.id, ...(again ? { again } : {}) });
   }
 
   // もう いちど 送る ['teleport']: いちの 番号を 今の 物に（古い 番号だと、そのあと 歩いても サーバーが うけつけない）
@@ -259,6 +262,8 @@ export class ScriptRun {
     // リーダーの ものがたりが すすんだら、なかまの 画面の 世界（人・橋 など）も あわせる
     const p = partyOf(this.world, this.owner);
     if (p && p.members.length > 1) this.world.sendParty(p);
+    // 第5部: とちゅうで 切れて、しるしだけ 進んだ 時、残った リーダーの 目標も あわせる（切れた 人は 入り直した 時）
+    if (this.aborted) for (const m of new Set([this.owner, ...this.everyone, ...this.let])) if (m.char && part5Stale(m.char)) { repairObjective(m.char); if (m.runId !== this.id) this.world.sendSelf(m); }
     for (const m of this.everyone) {
       if (m.runId === this.id) {
         m.runId = null;
@@ -284,9 +289,21 @@ export class ScriptRun {
   }
 
   // うけとった へんじ
+  //   n … 何番目の ところへの 返事か。古い 番号（回線が 遅くて、同じ 返事が 2回 とどいた など）では 進めない（つぎの「どうする？」に かってに 答えない）
+  //   again … 画面からの 聞き直し（client/game.js の watchStuck）: 前の 返事で もう 進んで いたら、いまの ところを もう一度 送る
   ack(s, msg) {
+    const mine = s.id === (this.turn || this.init.id); // turn … 今 答える 人（名前を つける 人。ふつうは 台本を 始めた 人）
+    if (!mine && !(msg.again && s.runId === this.id)) return; // 番の かわった あとの 聞き直しには、見て いる 人として 答える
+    if (msg.again && !this.waiting) {
+      const ctx = s.battleId && this.world.battles.get(s.battleId);
+      if (ctx && !ctx.battle.over) this.world.sendBattle(s, ctx, { runId: this.id, again: true });
+      return;
+    }
     if (!this.waiting) return;
-    if (s.id !== (this.turn || this.init.id)) return; // turn … 今 答える 人（名前を つける 人。ふつうは 台本を 始めた 人）
+    if (!mine || (msg.n !== undefined && msg.n !== this.n)) {
+      if (msg.again && msg.n !== this.n) this.sendLast(s, true);
+      return;
+    }
     const back = s === this.init ? this.rejoin() : [];
     if (back.length) {
       this.noteStage(this.lastSteps); // いまの 段は 読み終わった
@@ -302,6 +319,8 @@ export class ScriptRun {
   async askTurn(who, step) {
     const r0 = await this.flush();
     if (r0.aborted) { this.abort(); return undefined; }
+    // 「だれが 付ける？」と 聞いて いる 間に、その 人が もう いなく なって いた（切れて 3分・終わった）: 答えは 来ないので 待たない
+    if (who !== this.init && !(this.world.sessions.has(who.id) && who.inWorld)) return undefined;
     this.turn = who.id;
     this.batch.push(step);
     const r = await this.flush();
@@ -332,8 +351,9 @@ export class ScriptRun {
     this.batch = [];
     if (this.lastSteps) this.noteStage(this.lastSteps);
     this.lastSteps = steps;
+    this.n += 1;
     for (const m of this.everyone) {
-      this.world.send(m, { t: 'script', runId: this.id, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
+      this.world.send(m, { t: 'script', runId: this.id, n: this.n, steps, spectator: this.watching(m), who: this.init.char.name, by: this.init.id });
     }
     if (!this.world.sessions.has(this.init.id)) return Promise.resolve({ aborted: true });
     return new Promise((resolve) => { this.waiting = { resolve }; });
@@ -649,6 +669,21 @@ export class ScriptRun {
           break;
         case 'teleport': {
           const [map, x, y, dir] = a;
+          // 画面の 版が 古い 人は、知らない 章の 地図へ 入れない（shared/screen-maps.js）。進める 人なら 台本ごと やめる・家族なら その 人だけ のこる
+          if (screenOld(this.init, map)) {
+            tellScreenOld(w, this.init);
+            this.batch = [['fade', 'in']]; // まだ 送って いない 文・暗転は 見せない
+            return this.abort();
+          }
+          for (const m of all.filter((q) => q.map !== map && screenOld(q, map))) {
+            all.splice(all.indexOf(m), 1);
+            this.parts = this.parts.filter((q) => q !== m);
+            m.runId = null;
+            if (m.busy === 'script') m.busy = null;
+            tellScreenOld(w, m);
+            w.send(m, { t: 'scriptEnd', runId: this.id, cut: true });
+            w.sendSelf(m);
+          }
           const offs = [[0, 0], [-1, 0], [1, 0], [0, 1], [-1, 1], [1, 1]];
           const dest = MAPS[map];
           const has = w.hasFlagFn(this.owner);
@@ -771,6 +806,12 @@ export function runScript(world, s, scriptId, opts = {}) {
     if (!(s.storyHintAt > now - 8000)) { s.storyHintAt = now; world.send(s, { t: 'toast', text: `${r.init.char.name}がもどったら、一緒に続きを見よう` }); }
     return false;
   }
+  // 画面の 版が 古い 人: 新しい 章の 場面は 始めない（知らない 絵・しかけで 画面が 固まる。shared/screen-maps.js）
+  if (screenOld(init, scriptId)) {
+    tellScreenOld(world, init);
+    if (init !== s) tellScreenOld(world, s);
+    return false;
+  }
   const steps = fn(scriptCtx(init, owner, world));
   if (!steps || !steps.length) return false;
   const participants = [init];
@@ -780,6 +821,10 @@ export function runScript(world, s, scriptId, opts = {}) {
       const m = world.sessions.get(sid);
       if (m && !participants.includes(m) && m.inWorld && m.map === init.map && !m.busy && !m.away && !m.napping) participants.push(m);
     }
+  }
+  for (const m of participants.filter((q) => screenOld(q, scriptId))) {
+    participants.splice(participants.indexOf(m), 1);
+    tellScreenOld(world, m);
   }
   const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, restart: true });
   run.start();

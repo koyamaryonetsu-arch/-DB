@@ -45,6 +45,10 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
+import { objectiveOf } from './quest-eyes.js'; // 第158回: 山ごとに ちがう 目標
+
+// 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）
+const BOARDS = ['c14c-board', 'qs-hud', 'c10-lava', 'c10b-hud', 'c10c-hud', 'qs-pop'];
 
 export class Game {
   constructor(net) {
@@ -388,6 +392,7 @@ export class Game {
     if (changed) {
       this.audio.sfx('stairs');
       this.hud.lastArea = null;
+      this.refreshObjective(); // 山ごとに ちがう 目標（第158回）
     }
   }
 
@@ -405,8 +410,7 @@ export class Game {
 
   refreshObjective() {
     const leader = this.visitingLeader();
-    if (leader) this.hud.setObjective(this.party.objective, leader.name);
-    else this.hud.setObjective(this.me?.objective);
+    this.hud.setObjective(objectiveOf(this), leader?.name);
   }
 
   async quitToTitle() {
@@ -547,6 +551,10 @@ export class Game {
         this.onHurt(m);
         break;
       case 'script':
+        if (this.staleAgain(m)) break;
+        // 送った 返事への 答えが 来た（ui/script.js の ack）。戦いの けっかを 待つ 前に しるす（待って いる 間に 聞き直しの 答えが 来ても、2回 ならべない）
+        this.ackRun = null;
+        this.curRun = m.runId;
         this.scriptEnded = false;
         {
           // まって いる 間に 次の 戦いが 始まった（前の 戦いの けっかを ゆっくり 読んで いた など）: 見て いる だけの 場面は 飛ばす
@@ -556,16 +564,19 @@ export class Game {
         }
         // 見て いる 場面は、リーダーが 次へ 進めるまで 続いて いる（scriptEnd まで。watchStuck が「止まった」と まちがえない ように。第135回 F6）
         this.watchRun = m.spectator ? m.runId : null;
-        this.ackRun = null; // 送った 返事への 答えが 来た（ui/script.js の ack）
         this.script.enqueue(m);
         break;
       case 'scriptEnd':
+        if (this.staleAgain(m)) break;
+        // 次の 台本が もう 始まって いる: 前の 台本の おわりの 知らせで、次の 台本を 終わらせない
+        if (m.runId !== undefined && this.curRun && m.runId !== this.curRun) break;
+        this.curRun = null;
+        this.ackRun = null;
         await this.waitBattleClosed();
         if (m.runId === undefined || m.runId === this.watchRun) this.watchRun = null;
         // とちゅうで 切れた 台本: 出したままの 役者・かくしたままの 人を のこさない（第135回 F6）
         if (m.cut) this.clearScene();
         this.scriptEnded = true;
-        this.ackRun = null;
         if (!this.script.running) this.endScript();
         break;
       case 'svcRes':
@@ -677,6 +688,8 @@ export class Game {
     const ui = document.getElementById('ui');
     // 見えている まど（会話・メニュー・お店・えらぶ ところ など）
     const shown = [...ui.children].some((x) => !x.hidden && x.id !== 'rescue' && x.getClientRects().length > 0);
+    // そのうち、文や えらぶ 所（組の ようすの 表・遊びの 案内のように、ずっと 出て いて さわれない 箱は 数えない。待ちの 知らせと 助けの ボタンが 出なく なる ため）
+    const open = shown && [...ui.children].some((x) => !x.hidden && x.id !== 'rescue' && !BOARDS.some((c) => x.classList?.contains(c)) && x.getClientRects().length > 0);
     const curtain = document.getElementById('curtain');
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
@@ -686,14 +699,18 @@ export class Game {
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
     const waiting = !!this.watchRun && this.busy && !this.script.running;
     // 自分が 進めて いて、読み終わった 返事を 送った あと（サーバーから 次の ところが まだ 来て いない）も おなじ。
-    //   外の 回線が 遅い・画面が 重い 時、前は 3びょうで 場面を おわりに して いた（第5部の 丘の 名前の あとの stuck:busy）。
-    //   ずっと 来ない 時は 8びょうで、サーバーに 今の ようすを 聞く（台本が もう なければ 動ける・まだ あれば そこから）
+    //   外の 回線が 遅い・画面が 重い 時、前は 3びょうで 場面を おわりに して いた（stuck:busy）。
+    //   来ない 時は 8びょうごとに、同じ 返事を もう一度 送って 聞く（again。サーバーは 番号 n で 見分けるので、2回 進まない。
+    //   続きが あれば 続きが、もう おわって いれば おわりの 知らせが 来る）。番号の ない 前の 版の サーバーには、1回だけ resync
     const asked = !!this.ackRun && this.busy && !this.script.running;
+    if (this.ackSeen !== this.ackRun) { this.ackSeen = this.ackRun; w.asked = w.waiting = w.note = 0; }
     if (since('asked', asked && !this.battleClosing && this.net.status === 'ok') > 8000) {
+      const a = this.ackRun;
       w.asked = 0;
-      this.ackRun = null;
-      reportError(this, new Error('no answer to script'), 'stuck:answer');
-      this.net.send({ t: 'resync' });
+      a.asks = (a.asks || 0) + 1;
+      if (a.asks === 1) reportError(this, new Error('no answer to script'), 'stuck:answer');
+      if (a.n !== undefined) this.net.send({ t: 'ack', runId: a.runId, n: a.n, choice: a.choice, again: true });
+      else if (a.asks === 1) this.net.send({ t: 'resync' });
     } else if (since('busy', this.busy && !waiting && !asked && !this.script.running && !this.battleClosing) > 3000) {
       w.busy = 0;
       reportError(this, new Error('busy without script'), 'stuck:busy');
@@ -724,13 +741,13 @@ export class Game {
     // だいほんの とちゅうで 何も 出ないまま 長く とまっている・うごこうと しても うごけない: たすけの ボタン
     // （エンディングの ふりかえり〈ui/script.js の roll〉が 流れている 間は 止まっていない）
     const still = since('still', this.busy && this.script.running && !shown && !this.script.rolling);
-    const push = since('push', !canMove && !shown && !!(this.input.dir.x || this.input.dir.y));
+    const push = since('push', !canMove && !open && !!(this.input.dir.x || this.input.dir.y));
     // 2びょう いじょう 待ったら、なぜ 動けないかを 小さく 知らせる
-    this.waitNote(since('note', (waiting || asked) && !shown && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
-    const wait30 = since('waiting', waiting && !shown && !this.battleClosing);
+    this.waitNote(since('note', (waiting || asked) && !open && !this.battleClosing) > 2000, waiting ? undefined : '次の場面を待っています…');
+    const wait30 = since('waiting', (waiting || asked) && !open && !this.battleClosing);
     if (still > 15000 || push > 4000 || wait30 > 30000) this.showRescue();
     // 動ける・文が また 出た（場面が 進んだ）なら 止まって いない。大事な 場面の 絵の 上に のこさない
-    else if ((canMove || (shown && this.busy)) && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
+    else if ((canMove || (open && this.busy)) && this.rescueBtn && !this.rescueBtn.hidden) this.rescueBtn.hidden = true;
   }
 
   // 戦いの 見張り: 自分の 番なのに コマンドの まどが 出ない まま → 出しなおす。それでも だめなら 立てなおす
@@ -893,6 +910,7 @@ export class Game {
     this.scriptEnded = false;
     this.watchRun = null;
     this.ackRun = null;
+    this.curRun = null;
     this.waitNote(false);
   }
 
@@ -941,11 +959,19 @@ export class Game {
     }
   }
 
+  // 聞き直し（watchStuck）への 答え（again）が、もとの 答えより あとに 来た: もう 先へ 進んで いるので 使わない（同じ 場面を 2回 出さない）
+  staleAgain(m) {
+    const a = this.ackRun;
+    return !!m.again && !(a && a.runId === m.runId && (m.t === 'battleStart' ? !a.fights?.includes(m.snap?.id) : m.n === undefined || m.n !== a.n));
+  }
+
   async onBattleStart(m) {
+    if (this.staleAgain(m)) return;
     this.battleCount = (this.battleCount || 0) + 1;
     this.menu.close();
     this.waitNote(false);
     if (this.field) this.field.stageView = null;
+    if (this.ackRun) (this.ackRun.fights ||= []).push(m.snap?.id); // もう 見た 戦い（1つの 返事の あとに 戦いが 2つ 続く ことも ある）
     this.script.skipForBattle();
     this.closeFieldUI();
     if (this.battle) {

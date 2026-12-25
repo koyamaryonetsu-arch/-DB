@@ -11,12 +11,12 @@ import { MONSTERS } from './monsters.js';
 import { C16C_OBJ, objective16c, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
-import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16 } from './story-c16b.js';
+import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16, spoils16 } from './story-c16b.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
 const OTHER_DONE16C = 'c16_act2'; // となりの 山（第2幕）が 終わって いる
 const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
@@ -103,8 +103,7 @@ const slopeScene = () => [
   ...N('とけた雪の下から\n小さな緑の芽が出ていた。'),
   ...S(SP, 'ずーっと、待ってたんだね。'),
   ...S(NO, '下をふさいでた氷も、とけたな。\n…洞くつか。'),
-  ['item', 'star_shard', 14],
-  ...mark(C16C.slope), obj(),
+  ...mark(C16C.slope), ...spoils16(['star_shard', 14]), obj(),
 ];
 
 // ───── 3 息の 文字の 洞くつ ─────
@@ -158,8 +157,8 @@ const bossScene = (first) => [
     ...S(NO, 'まずい。\n歓迎の、なだれが来るぞ！'),
     ['call', (run) => run.runSteps(S(CZ, `${run.everyone.length > 1 ? 'となりの人' : '{buddy}'}と、くっついて！\n…雪を、はらってあげましょう！`))], // 1人で 遊ぶ 時は 相棒と
   ] : N('大王は、まだ雪の中だ。\nもう一度、はらってあげよう。')),
-  ...showMon(C16C_BATTLE.mofu), ['battle', C16C_BATTLE.mofu], ['showMon', null],
-  ...mark(C16C_MARK.calm), ...calmScene(false),
+  ['sync'], ...seen(), ...showMon(C16C_BATTLE.mofu), ['battle', C16C_BATTLE.mofu], ['showMon', null],
+  ['flag', C16C_MARK.calm], ['sync'], ...calmScene(false),
 ];
 const calmScene = (again) => [
   ['bgm', null], ...(again ? stage('~calm') : [mofu('~calm'), bd()]),
@@ -189,8 +188,7 @@ const calmScene = (again) => [
   ...S(SP, '…あの文字、大王だったんだ。'),
   ...S(NO, '見えないから、壁に話してたのか。\n…返事が来て、よかったな。'),
   ['if', (x) => x.flag(OTHER_DONE16C), bothScene16('ice'), [...S(SP, 'となりの山にも、行ってみよう。\n氷、ちゃんと、届いてるかな。')]],
-  ['item', 'star_shard', 16], ['item', 'silver_shard', 16],
-  ...mark(C16C.boss), ...mark(C16C.act3), obj(),
+  ...mark(C16C.boss), ...mark(C16C.act3), ...spoils16(['star_shard', 16], ['silver_shard', 16]), obj(),
   ['fade', 'out'], ...['mf', 'bd', 'wl1', 'wl2', 'ki', 'br'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
 ];
 
@@ -201,7 +199,7 @@ export function c16cScripts(open) {
     c16c_start_event: on((x) => (x.flag(C16C_NEED) && !x.flag(C16C.start) ? startScene() : [])),
     c16c_wool_event: on((x) => (x.flag(C16C.start) && !x.flag(C16C.wool) ? woolScene() : [])),
     c16c_crack_event: on((x) => (x.flag(C16C.slope) && !x.flag(C16C.cave) ? crackScene() : [])),
-    c16c_boss_event: on((x) => (!x.flag(C16C.cave) || x.flag(C16C.act3) ? [] : x.flag(C16C_MARK.calm) ? calmScene(true) : [...seen(), ...bossScene(!x.c?.__c16cMofu)])),
+    c16c_boss_event: on((x) => (!x.flag(C16C.cave) || x.flag(C16C.act3) ? [] : x.flag(C16C_MARK.calm) ? calmScene(true) : bossScene(!x.c?.__c16cMofu))),
     c16c_x_wool: on((x) => (x.flag(C16C.act3) ? [...N('毛がすっきり三まいになった。\n…それでも、三まい。'), gift16(C16C_MARK.g1, 'c16cf_kasa', '毛の中から、ぼうしが出てきた。\n…ずっと、なくしていたらしい。')] : N('はあ、はあ。\n雪の上で、とけたように伸びている。'))),
     c16c_x_kid: on((x) => (x.flag(C16C.act3) ? [...N('子どもの竜が、かまどに座っている。\n…ただ、好きらしい。'), gift16(C16C_MARK.g2, 'c16cf_sori', '子どもの竜が、そりを引いてきた。\n「乗せて」ではなく、くれるらしい。')] : N(['子どもの竜が、かまどを指した。\n雪をつめて、ふたをして、座る！', '早く早く、としっぽが鳴っている。'][step++ % 2]))),
     c16c_x_kiln: on((x) => (!x.flag(C16C.wool) ? [] : [['choice', '雪をつめて、ふたをして、座る？', ['座る', 'やめておく'], [[...kilnPop(), ...N('ぽんっ！'), giveIce(true)], []]]])),

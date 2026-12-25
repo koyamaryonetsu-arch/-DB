@@ -4,7 +4,7 @@
 //     ・家族どうし: 火を 持って いる 人の そばに 行くと、火を 分けて もらえる・2人とも 火が 元気に なる
 //     ・迷ったら、息の 文字が 正しい 道の 上に 出る。どの 道を すべっても 必ず 下に 着く。ともした 灯りは のこる（とちゅうで 切れても つづきから）
 //   c16c_table … 入口の 渡し台（pass-table16.js）と、氷の 戸の 灯り
-import { addScenes, arrowTo } from './qv-scenes.js';
+import { addScenes, arrowTo, lostRun } from './qv-scenes.js';
 import { passTable } from './pass-table16.js';
 import { inHand16, use16 } from './pass16.js';
 import { C16C, C16C_MAP } from '../maps/c16c-flags.js';
@@ -18,6 +18,7 @@ const lit = (g, i) => (i < 0 ? has(g, C16C.door) : has(g, C16C_LAMPS[i])); // -1
 const next = (g) => LP.findIndex((_, i) => !lit(g, i));
 const spot = (q) => ({ x: q.x + 0.5, y: q.y + 0.5 });
 const close = (q, s, p, r = 1.4) => Math.hypot(q.x + 0.5 - s.x, q.y + 0.5 - s.y) < r || Math.hypot(q.x + 0.5 - p.x, q.y + 0.5 - p.y) < 1;
+const warm = (g, s) => [-1, 0, 1, 2, 3, 4].some((i) => lit(g, i) && close(i < 0 ? F.lamp0 : LP[i], s, s, 2.6)); // ともった 灯りの そば・上の 帯の 文を 読んで いる 間は、分けた 火は へらない
 const full = (st) => FLAME16.t + Math.min(FLAME16.lost, st.lost) * FLAME16.more;
 const SLOPE = {
   map: C16C_MAP.foot, area: [11, 29, 44, 62], perHud: true,
@@ -31,7 +32,7 @@ const SLOPE = {
       const src = !f && [-1, 0, 1, 2, 3, 4].find((i) => lit(g, i) && close(i < 0 ? F.lamp0 : LP[i], s, s, 1.6));
       if (src !== false && src !== undefined) { f = full(st); k.sfx('fire'); k.pop(s.x, s.y - 1.8, 'ぽっ', 700); }
       if (f > 0) {
-        if (n >= 0 && close(LP[n], s, s, 1.5)) { light(g, s, n, k); f = full(st); } else if (st.lost < FLAME16.lost) { f -= dt; if (f <= 0) { f = 0; st.lost++; k.sfx('wind'); k.pop(s.x, s.y - 1.8, 'ふっ…', 1000); k.say(st.lost >= FLAME16.lost ? '火が、消えた…。\n次の火は、もう消えない気がする' : '分けた火が、消えた。\nともった灯りで、もう一度もらおう', 3400); } }
+        if (n >= 0 && close(LP[n], s, s, 1.5)) { light(g, s, n, k); f = full(st); } else if (st.lost < FLAME16.lost && !(g.lineT > 0) && !warm(g, s)) { f -= dt; if (f <= 0) { f = 0; st.lost++; k.sfx('wind'); k.pop(s.x, s.y - 1.8, 'ふっ…', 1000); k.say(st.lost >= FLAME16.lost ? '火が、消えた…。\n次の火は、もう消えない気がする' : '分けた火が、消えた。\nともった灯りで、もう一度もらおう', 3400); } }
       }
       st.fire.set(s.id, f);
     }
@@ -41,7 +42,8 @@ const SLOPE = {
       if (!b || Math.min(a, b) < top * 0.6) { if (!b || top - Math.min(a, b) > 2500) { k.sfx('fire'); k.pop((s.x + m.x) / 2, Math.min(s.y, m.y) - 1.9, b ? 'ぽかぽか' : '火を、分けた！', 1000); } st.fire.set(s.id, top); st.fire.set(m.id, top); }
     }
     st.slow = st.n === n ? st.slow + dt : 0; st.n = n;
-    if (n < 0 && !st.fin) { st.fin = true; k.all(C16C_HOOKS.slopeScene()); }
+    // ごほうびの ある 場面: 少し 切れた 人が もどるのを 20秒まで 待って、みんなで（とちゅうで 消えたら もう一度）
+    if (n < 0) { st.fw = (st.fw || 0) + dt; if (lostRun(g, k) || (!st.fin && st.fw > 20000)) { st.fin = true; k.all(C16C_HOOKS.slopeScene()); } }
   },
   use(g, s, p, k) { const n = next(g), i = LP.findIndex((q) => close(q, s, p)); if (i < 0) return false; if (lit(g, i)) k.say('灯りの火が、ゆれている', 1600); else if (i !== n) k.say('ともらない…。\n上から、順番にともすみたいだ', 2600); else k.say('火がない。\nともった灯りで、分けてもらおう', 2600); return true; },
   objs(g, k) {

@@ -78,12 +78,15 @@ export function use16(world, s, k, done) {
   return true;
 }
 // 相棒が 運んで くる: この 山で 今 使える 物（台の 上・この 山に いる 人の 手の 中）が ない 時だけ 1つ
-export function lack16(world, side) {
+// この 山に いる 人が、受けとって 手に 持って いる 物（[持って いる 人, …]）
+export const held16 = (world, side) => box(world).l.filter((e) => e.k === SIDE16[side].gets && e.at === 'have').map((e) => [...world.sessions.values()].find((s) => s.charId === e.who && s.inWorld && !s.away && s.map?.startsWith(SIDE16[side].maps))).filter(Boolean);
+//   idle … 受けとった まま ずっと 動かない 人（id の Set）。その 人の 物は、ない のと 同じに 数える
+export function lack16(world, side, idle = null) {
   const k = SIDE16[side].gets, live = new Set([...world.sessions.values()].filter((s) => s.inWorld && !s.away && s.map?.startsWith(SIDE16[side].maps)).map((s) => s.charId));
-  return !box(world).l.some((e) => e.k === k && (e.at === 'table' || live.has(e.who)));
+  return !box(world).l.some((e) => e.k === k && (e.at === 'table' || (live.has(e.who) && !(e.at === 'have' && idle?.has(e.who)))));
 }
-export function buddyBring16(world, side) {
-  if (!lack16(world, side)) return null;
+export function buddyBring16(world, side, idle = null) {
+  if (!lack16(world, side, idle)) return null;
   const b = own(world), it = { i: b.n++, k: SIDE16[side].gets, at: 'table', by: '', t: world.now() };
   b.l.push(it); kept(world);
   return it;

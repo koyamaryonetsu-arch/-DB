@@ -11,7 +11,7 @@ import { C16B_MARK } from '../public/js/shared/maps/c16b-names.js';
 import { C16C_MARK, C16C_LAMPS } from '../public/js/shared/maps/c16c-names.js';
 import { FOOT_POS16B as F, RIVERS16B, HALL_POS16B as H, RIVER_POS16B as R } from '../public/js/shared/maps/c16b-rows.js';
 import { FOOT_POS16C as G, LAMPS16C, CAVE_POS16C as V, HALL_POS16C as I } from '../public/js/shared/maps/c16c-rows.js';
-import { C16B_OBJ, C16C_OBJ, objective16b, objective16c } from '../public/js/shared/data/c16bc-objective.js';
+import { C16B_OBJ, C16C_OBJ, objective16b, objective16c, objectiveSeen } from '../public/js/shared/data/c16bc-objective.js';
 import { C16D_OBJ } from '../public/js/shared/data/c16d-objective.js'; // 両方 終わったら 第4幕（ここでは 開けて いる）
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { itemCount } from '../public/js/shared/stats.js';
@@ -98,6 +98,7 @@ export async function iceRest(bots, o = {}) {
   for (const f of C16C_LINE) assert.ok(c.flags[f], f);
   return out;
 }
+const LAMP0 = G.lamp0;
 const say = (o) => console.log(JSON.stringify({ ok: true, ...o }));
 async function main(mode) {
   if (mode === 'fire') { const world = fixedWorld(15710), b = await person(world, 'ソラ'), wait = await fireTop([b]), rivers = await fireRest([b]); assert.equal(b.s.char.objective, C16B_OBJ_NEXT()); for (const id of ['c16b_lamper_w', 'c16b_kid_w']) await talkTo(b, C16B_MAP.foot, id, 0); assert.equal(inHand16(world, b.s)?.k, 'ember', 'あとからも もらえる'); for (let i = 0; i < 2; i++) await talkTo(b, C16B_MAP.hall, 'c16b_doro', 0); await talkTo(b, C16B_MAP.foot, 'c16b_kid', 0); gifts(b.s.char, 'c16bf_hanabi', 'c16bf_match', 'c16bf_koura'); say({ wait, rivers }); }
@@ -132,6 +133,31 @@ async function main(mode) {
     }
     // 坂の とちゅうで 切れても、ともした 灯りは のこる
     const world = fixedWorld(15722), b = await person(world, 'ソラ', [...C16C_LINE.slice(0, 3), ...C16C_LAMPS.slice(0, 3)]); const r = await slope([b]); say({ cut: 1, r });
+  }
+  if (mode === 'apart') {
+    // 同じ パーティーで 分かれて いる 時: 主の ごほうびは みんなに 1回ずつ（切れて いる 人にも。2回には ならない）
+    const FB = [...C16B_LINE.slice(0, 4), C16B_MARK.river, C16B_MARK.sent, C16B_MARK.got], FC = C16C_LINE.slice(0, 5);
+    const world = fixedWorld(15730), p = await person(world, 'ソラ', [...FB, ...FC]), q = await person(world, 'ママ'), r = await person(world, 'ハナ'), bots = [p, q, r]; await joinParty(world, p, q); await joinParty(world, p, r);
+    const bag = (b) => ['star_shard', 'silver_shard'].map((id) => itemCount(b.s.char, id)), at0 = bots.map(bag), got = () => bots.map((b, i) => bag(b).map((n, k) => n - at0[i][k]));
+    await place(q, C16C_MAP.foot, 6, 14); await place(r, C16C_MAP.foot, 8, 14); await place(p, C16B_MAP.hall, 21, 35); r.s.away = true;
+    const seen = (b) => objectiveSeen(p.s.char.objective, b.s.map, (f) => !!p.s.char.flags[f]);
+    await stepOn(p, 21, 32); await quiet(world, [p, q]); assert.ok(p.s.char.flags[C16B.act2]); r.s.away = false; assert.deepEqual(got(), [[16, 16], [16, 16], [16, 16]]);
+    assert.equal(seen(q), objective16c((f) => !!p.s.char.flags[f])); assert.equal(objectiveSeen(C16B_OBJ.cross, C16C_MAP.foot, (f) => f === C16C.start), C16C_OBJ.start); assert.equal(objectiveSeen(C16B_OBJ.cross, C16B_MAP.foot, (f) => f === C16B.cross), C16B_OBJ.cross); assert.equal(objectiveSeen('ほかの文', C16C_MAP.foot, () => false), 'ほかの文');
+    await place(p, C16B_MAP.hall, 21, 35); await stepOn(p, 21, 32); await quiet(world, bots); assert.deepEqual(got(), [[16, 16], [16, 16], [16, 16]], 'もう一度 通っても ふえない');
+    // 手伝いの 人が もう一方の 主を 助けた: リーダーにも
+    await place(r, C16C_MAP.hall, 23, 35); await place(q, C16C_MAP.hall, 22, 36, 'up', { bots: [r] }); await stepOn(q, 22, 33, { bots: [r] }); await quiet(world, bots); assert.ok(p.s.char.flags[C16C.act3]); assert.deepEqual(got(), [[32, 32], [32, 32], [32, 32]]);
+    // 渡し台: となりの 山に 家族が いる 間は 長めに 待つ・1人なら 早い・受けとった 人が 動かなければ 代わりを
+    const w2 = fixedWorld(15731), a = await person(w2, 'ソラ', [C16B.start, C16B.lamp]), b = await person(w2, 'ママ', [C16B.start, C16B.lamp]), secs = async (max) => { const t0 = w2.now(); for (let k = 0; k < max * 20 && !onTable16(w2, 'fire').length; k++) await step(w2, [a, b]); return sec(w2, t0); };
+    await place(b, C16C_MAP.foot, 4, 20); await place(a, C16B_MAP.foot, F.table.x, F.table.y + 1); const far = await secs(140); assert.ok(far >= 118 && far < 128, `${far}`);
+    w2.data.pass16.l.length = 0; await place(b, C16B_MAP.foot, 27, 30); const near = await secs(140); assert.ok(near >= 43 && near < 53, `${near}`);
+    await use(b, C16B_MAP.foot, F.table, [a, b]); assert.equal(inHand16(w2, b.s)?.k, 'ice'); await place(b, C16B_MAP.foot, 27, 30); await place(a, C16B_MAP.foot, F.table.x, F.table.y + 1); await step(w2, [a, b], 3);
+    const G = scene(w2, a.s.char, 'c16b_table'); assert.match(G.d.hud(G, G.k, a.s).t, /とけない氷は、ママが持っている/);
+    for (let k = 0; k < 60 * 20; k++) await step(w2, [a, b]); assert.equal(onTable16(w2, 'fire').length, 0); b.s.x += 1; // 動いて いる 間は 待つ
+    const stuck = await secs(200); assert.ok(stuck >= 118 && stuck < 150, `${stuck}`); assert.equal(w2.data.pass16.l.length, 2); for (let k = 0; k < 150 * 20; k++) await step(w2, [a, b]); assert.equal(w2.data.pass16.l.length, 2, '代わりは 1つ だけ');
+    // 灯りの 火: ともった 灯りの そば・帯の 文を 読む 間は へらない
+    const G2 = LAMP0, w3 = fixedWorld(15732), c = await person(w3, 'ソラ', [...C16C_LINE.slice(0, 3)]); await place(c, C16C_MAP.foot, 31, 29); await step(w3, [c], 4);
+    const L = () => scene(w3, c.s.char, 'c16c_slope'); await place(c, C16C_MAP.foot, G2.x, G2.y + 1); await step(w3, [c], 4); const top = L().st.fire.get(c.s.id); assert.ok(top > 0); for (let k = 0; k < 400; k++) await step(w3, [c]); assert.equal(L().st.fire.get(c.s.id), top, 'そばでは へらない'); await place(c, C16C_MAP.foot, 33, 32); for (let k = 0; k < 200; k++) await step(w3, [c]); assert.ok(L().st.fire.get(c.s.id) < top);
+    say({ apart: 1, far, near, stuck });
   }
 }
 const C16B_OBJ_NEXT = () => C16C_OBJ.go;
