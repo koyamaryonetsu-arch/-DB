@@ -147,7 +147,7 @@ export function paintMon({ art, f = 0, tint = null, W, H, res }) {
   return { w: B.w, h: B.h, res: res || B.res, rgba: img.rgba };
 }
 // 面積の 平均で ちぢめる（すけた 所は 色を まぜない）。よこ → たての 2回
-function shrink(s, w, h, W, H) {
+export function shrink(s, w, h, W, H) {
   const pass = (src, n, m, N, sn, sm, dn, dm) => { // n → N（1れつの ならび sn、れつの 間 sm）
     const out = new Float32Array(N * m * 4), q = n / N;
     for (let i = 0; i < N; i++) {

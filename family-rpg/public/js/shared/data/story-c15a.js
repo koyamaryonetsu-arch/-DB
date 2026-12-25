@@ -87,7 +87,8 @@ export function objective15a(has) {
   return has(C15A.start) ? C15A_OBJ.start : C15A_OBJ.go;
 }
 const objStep = () => ['call', async (run) => { await run.runSteps([['objective', objective15a((f) => !!run.owner.char.flags?.[f])]]); }];
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の 文を 読み終わってから しるし（とちゅうで 切れたら、場面の はじめから）
+const markNow = (f) => [['flag', f], ['sync']]; // 戦い・名前・ごほうびの すぐ あと（やり直すと 2回に なる・止まる 所）は 先に しるし
 // 台本の とちゅうで、今の 世界の フラグを 見て つづける
 const then = (fn) => ['call', async (run) => { await run.runSteps(fn((f) => !!run.owner.char.flags?.[f], run) || []); }];
 
@@ -351,7 +352,7 @@ function campNameScene() {
     ...S(OR, '「{n:camp}」、か。\n…いいじゃねえか。'),
     ...N('立て札を立てた。\n少し右にかたむいた。'),
     ...C15A_WORKS.map((f) => ['unflag', f]), ['unflag', C15A_MARK.lit],
-    ...mark(C15A.camp),
+    ...markNow(C15A.camp),
     ...N('卵を火の近くの砂の上に置いた。\n毛布もかけ直した。'),
     ['look'],
     objStep(),
@@ -389,8 +390,7 @@ function hatchScene(has) {
     ...S(CZ, '発見帳、一ページ目。「相棒」。\n名前、「{buddy}」…っと。'),
     ...S(OR, '……。'),
     ...N('オルカじいさんは、\nねたふりをしたまま鼻をすすった。'),
-    ['unflag', C15A_MARK.crack],
-    ...mark(C15A.hatch),
+    ['sync'], ['unflag', C15A_MARK.crack], ...markNow(C15A.hatch),
     ['fade', 'out'],
     ['remove', 'bd'],
     ['wait', 900],
@@ -659,7 +659,7 @@ function twinScene(first) {
     ...S(CK, 'つるつる光る鏡の貝の日は逆だ。\n呪文はすべる。武器で、こんこん、だ！'),
     ...S(PC, '着がえの間はすきだらけ。\n…その後、ドスーンだ。みんなで守れよ！'),
     ...S(PC, '小さいのが時々来るぜ。\n葉っぱのぼうしのやつだ！'),
-    ...mark(C15A.mid),
+    ...markNow(C15A.mid),
     ['look'],
     objStep(),
     ['bgm', 'resume'],
@@ -729,7 +729,7 @@ function hermitScene(first) {
     ...showMon(C15A_SHOWMON.hermit),
     ['battle', C15A_BATTLE.hermit],
     ['showMon', null],
-    ...mark(C15A.boss),
+    ...markNow(C15A.boss),
     ...hornScene(),
   ];
 }

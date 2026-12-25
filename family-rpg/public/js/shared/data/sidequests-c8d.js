@@ -178,7 +178,7 @@ const marketServant = (x) => {
   };
   return [
     ...S(ZURURI, 'なんだ、おまえ。\nわたしは、大臣さまの家来だぞ。'),
-    step(i),
+    ...(i < 0 ? marketSolve() : [step(i)]), // ぜんぶ 決めた すぐ あとで 切れた 人は、さいごの 場面から
   ];
 };
 

@@ -50,6 +50,7 @@ export function scriptCtx(s, owner = s, world = null) {
     flag: (f) => !!o.flags[f],
     has: (id) => hasKeyItem(o, id) || (ITEMS[id]?.type !== 'key' && itemCount(c, id) > 0),
     count: (id) => (ITEMS[id]?.type === 'key' ? (hasKeyItem(o, id) ? 1 : 0) : itemCount(c, id)),
+    guest: (id) => (o.guests || []).includes(id), // ものがたりの ゲストが いま いっしょに いるか
     kills: (sp) => o.kills?.[sp] || 0,
     quest: (k) => o.quests?.[k],
     // いっしょに 戦う 人の キャラ（自分・家族・パーティーの 仲間。馬車の 仲間は 入れない）。
@@ -143,6 +144,15 @@ export class ScriptRun {
   }
 
   get everyone() { return this.parts.filter((m) => this.world.sessions.has(m.id)); }
+
+  // 1回きりの ごほうびを もらう 人（['item', 品, 数, 'away'] ['gold', 数, 'away']。第154回）:
+  //   遊びの 終わりに ちょうど 通信が 切れて いた 人も。とくに 物語の もちぬし（リーダー）は、しるしだけ 立って もう 2度と もらえなく なる
+  get owed() {
+    const w = this.world, l = this.everyone;
+    const away = (partyOf(w, this.owner)?.members || []).map((id) => w.sessions.get(id)).filter((m) => m?.away && m.inWorld && m.map === this.init.map);
+    for (const m of [this.owner, ...away]) if (m.char && !l.includes(m)) l.push(m);
+    return l;
+  }
 
   // 進める 人の へんじを 待って いる 人（つながって いる 人だけ）
   get awaited() { return (this.turn && this.world.sessions.get(this.turn)) || this.init; }
@@ -453,11 +463,11 @@ export class ScriptRun {
           break;
         }
         case 'item': {
-          const [id, n = 1] = a;
+          const [id, n = 1, to] = a;
           // 大事な物は ものがたりの もちぬし（リーダー）だけ（なかまの ものがたりは かえない）
           const key = ITEMS[id]?.type === 'key';
           if (key) addItem(this.owner.char, id, n);
-          else for (const m of all) addItem(m.char, id, n);
+          else for (const m of to === 'away' ? this.owed : all) addItem(m.char, id, n);
           const name = ITEMS[id]?.name || id;
           this.batch.push(['sfx', key ? 'key' : 'item']);
           this.say(`${key ? this.owner.char.name : this.who()}は${name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`);
@@ -471,9 +481,20 @@ export class ScriptRun {
           break;
         }
         case 'gold':
-          for (const m of all) m.char.gold += a[0];
+          for (const m of a[1] === 'away' ? this.owed : all) m.char.gold += a[0];
           this.batch.push(['sfx', 'item']);
           this.say(`${this.who()}は${a[0]}ゴールドを手に入れた！`);
+          break;
+        // お礼を しるしと 同じ 段で わたす（give）→ 「手に入れた！」の 文は 言葉の あとで 出す（got）。間で 切れても なくならない
+        //   a … ['gold', 2000], ['item', 'seed_hp', 1]（大事な物は 使わない）
+        case 'give':
+          for (const m of all) for (const [k, v, n = 1] of a) k === 'gold' ? (m.char.gold += v) : addItem(m.char, v, n);
+          break;
+        case 'got':
+          for (const [k, v, n = 1] of a) {
+            this.batch.push(['sfx', 'item']);
+            this.say(`${this.who()}は${k === 'gold' ? `${v}ゴールドを` : `${ITEMS[v]?.name || v}${n > 1 ? `を${n}個` : 'を'}`}手に入れた！`);
+          }
           break;
         case 'objective': {
           this.owner.char.objective = a[0];

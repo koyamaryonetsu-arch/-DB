@@ -329,6 +329,13 @@ function endSteps(act2Obj) {
     ['remove', 'oboro_e'],
     ...N(`${OBO}の雲の車は、月の光の中へ、消えていった。`),
     ['flag', C11B.oboro], ['sync'],
+    ...choiceSteps(act2Obj),
+  ];
+}
+// オボロが 帰った あと（ここから 先で 切れた 人は、テラスに もう一度 立つと ここから つづく）
+function choiceSteps(act2Obj) {
+  const P = T3.terrace;
+  return [
     ['guestHide', true],
     ['actor', 'spica_e', { sprite: 'c9a_spica', x: P.x + 0.5, y: P.y + 0.4, dir: 'up' }],
     ...S(SP, '……。'),
@@ -350,7 +357,9 @@ function endSteps(act2Obj) {
     ['bgm', 'resume'],
   ];
 }
-const oboroEvent = (act2Obj) => (x) => (x.flag(C11B.lamp) && !x.flag(C11B.oboro) ? oboroScene(act2Obj) : []);
+const oboroEvent = (act2Obj) => (x) => (!x.flag(C11B.lamp) || x.flag(C11B.act2) ? []
+  : !x.flag(C11B.oboro) ? oboroScene(act2Obj)
+    : [['bgm', null], ['look', T3.terrace.x + 0.5, T3.terrace.y], ...choiceSteps(act2Obj)]);
 
 // ───── 町の 人 ─────
 const FOLK_F = [

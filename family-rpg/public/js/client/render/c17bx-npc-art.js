@@ -81,4 +81,5 @@ export function paintC17bxSpecial(kind, dir, f0) {
   if (k === 'armtree') return { done: armtree(f) }; if (k === 'boat2' || k === 'boat3') return { done: ART.boat(f, +k.slice(4)) };
   return ART[k] ? { done: ART[k](f) } : null;
 }
-export const C17BX_SPECIALS = [...Object.keys(TRY).map((k) => `try_${k}`), ...Object.keys(SHAPE).map((k) => `sh_${k}`), 'armtree', 'boat2', 'boat3', ...Object.keys(ART)].map((k) => `c17bx_${k}`);
+export const C17BX_HIDDEN = ['c17bx_none']; // わざと 見えない 役者（下の 一覧とは 別。c9a-npc-art.js の HIDDEN_SPECIALS）
+export const C17BX_SPECIALS = [...Object.keys(TRY).map((k) => `try_${k}`), ...Object.keys(SHAPE).map((k) => `sh_${k}`), 'armtree', 'boat2', 'boat3', ...Object.keys(ART).filter((k) => k !== 'none')].map((k) => `c17bx_${k}`);

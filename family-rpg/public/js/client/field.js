@@ -183,7 +183,7 @@ export function playerSprite(look, job, dir, frame, eq, res = 4) {
 // 大きな 魔物（ヴァルドラゴン など）も、ついてくる ときは 主人公を かくさない ように 24ドットまで
 const monFlip = new WeakMap();
 const monFlipV = new WeakMap();
-const FOLLOW_MAX = 24;
+export const FOLLOW_MAX = 24;
 // 通った 道（o.trail。新しい ほうが 先）を、今の いち（o.x, o.y）から want マス もどった ところ（点の 間は なめらかに）
 export function trailAt(o, want) {
   let acc = 0;

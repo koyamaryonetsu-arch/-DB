@@ -351,7 +351,12 @@ const practiceDone = (x) => PRACTICE_FLAGS.filter((f) => x.flag(f)).length;
 function resetPractice(x, text) {
   return [['sfx', 'dark'], ...PRACTICE_FLAGS.filter((f) => x.flag(f)).map((f) => ['unflag', f]), ['sync'], ...N(text)];
 }
+const practiceLeft = (x) => !x.flag(PRACTICE_DONE) && practiceDone(x) === PRACTICE_FLAGS.length; // 4つめを ふんだ すぐ あとに 切れた
+const practiceEnds = () => [['flash'], ['sfx', 'item'], ['flag', PRACTICE_DONE], ['sync'],
+  ...N('4つの星が、光のすじでつながった…！', '小さな羽の形の、星座だ！'),
+  ...S('リゲル', 'やった！\nこっちに来て！ごほうびがあるんだ！')];
 function practiceStep(x, i) {
+  if (practiceLeft(x)) return practiceEnds();
   if (x.flag(PRACTICE_DONE) || x.flag(PRACTICE_FLAGS[i])) return [];
   const done = practiceDone(x);
   if (i !== done) {
@@ -359,13 +364,12 @@ function practiceStep(x, i) {
   }
   const steps = [['sfx', 'sparkle'], ['flag', PRACTICE_FLAGS[i]], ['sync'], ...N(`足元の星が、ぱっと光った！（${i + 1}/${PRACTICE_FLAGS.length}）`)];
   if (i === PRACTICE_FLAGS.length - 1) {
-    steps.push(['flash'], ['sfx', 'item'], ['flag', PRACTICE_DONE], ['sync'],
-      ...N('4つの星が、光のすじでつながった…！', '小さな羽の形の、星座だ！'),
-      ...S('リゲル', 'やった！\nこっちに来て！ごほうびがあるんだ！'));
+    steps.push(...practiceEnds());
   }
   return steps;
 }
 function practiceFake(x) {
+  if (practiceLeft(x)) return practiceEnds();
   if (x.flag(PRACTICE_DONE) || !practiceDone(x)) return [];
   return resetPractice(x, '光っていた星が、みんな消えてしまった…。\n（羽の星座の星では、なかったようだ）');
 }
@@ -413,6 +417,7 @@ export const HOSHIYOMI_SCRIPTS = {
     ? S('ベガ', 'いいなあ…。\nわたしも、がんばる！')
     : S('ベガ', 'わたし、まだ一度も、できたことないの…。', 'にせものの星をふむと、光った星が、みんな消えちゃうんだ。')),
   c5_y_kid3: (x) => {
+    if (practiceLeft(x)) return practiceEnds();
     if (!x.flag(PRACTICE_DONE)) return S('リゲル', 'ぼくがかいた星座の絵、見た？', '一番上の星から、時計の回るじゅんに、つなぐんだぜ！');
     if (x.flag(PRACTICE_PRIZE)) return S('リゲル', 'ほかの星座も、探してみるんだ！', '夜空って、星座だらけなんだぜ！');
     return [

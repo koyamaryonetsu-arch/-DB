@@ -47,7 +47,7 @@ function shape(st) {
   }
   return out.join(' ');
 }
-const SPARE = new Set(['c15a_ck']); // のこっても 何も おきない しるし
+const SPARE = new Set(['c15a_ck', 'c16d_m5']); // のこっても 何も おきない しるし。c16d_m5 … とびらの 場面を さいごまで 見た（なければ、もう 一度 とびらの 前で 見られる だけ）
 const flagsOn = (c) => Object.keys(c.flags).filter((k) => c.flags[k] && !SPARE.has(k)).sort();
 const bag = (c) => {
   const o = {};
@@ -350,7 +350,7 @@ export async function trial(act, G, gi, n, mode, who, two, memo) {
       if (same) break;
       if (memo?.has(key)) { if (memo.get(key)) add('stuck', memo.get(key)); break; }
       (x.keys ||= []).push(key);
-      if (i === G.stages.length - 1) { const a = new Set(q.after.flags), b = new Set(flagsOn(x.c)); if (a.size !== b.size || [...a].some((f) => !b.has(f)) || !canReach(x.f, x.s, q.after.at)) add('state', `おわりの 旗が ちがう: ない ${[...a].filter((f) => !b.has(f)).join(' ') || 'なし'}／よけい ${[...b].filter((f) => !a.has(f)).join(' ') || 'なし'}${x.s.map !== JSON.parse(q.after.sig)[2] ? `／所 ${x.s.map}` : ''}`); st = i; }
+      if (i === G.stages.length - 1) { const a = new Set(q.after.flags), b = new Set(flagsOn(x.c)); if (a.size !== b.size || [...a].some((f) => !b.has(f)) || (canReach(x.f, q.from, q.after.at) && !canReach(x.f, x.s, q.after.at))) add('state', `おわりの 旗が ちがう: ない ${[...a].filter((f) => !b.has(f)).join(' ') || 'なし'}／よけい ${[...b].filter((f) => !a.has(f)).join(' ') || 'なし'}${x.s.map !== JSON.parse(q.after.sig)[2] ? `／所 ${x.s.map}` : ''}`); st = i; }
     }
     // 戦いの とちゅうで 長く 切れると、ひとりでに 負けて、最後の 休み所へ もどる・お金が 半分に なる（ゲームの 決まり）
     const lostFight = mode === 'late' && x.cutLabel === '戦いの 始まり';

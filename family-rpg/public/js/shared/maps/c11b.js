@@ -160,7 +160,7 @@ function buildTower(n, side) {
     const S = TOWER3_SCENES11B;
     m.triggers.push({ id: 'c11b_keeper_event', x: S.keeper.x, y: S.keeper.y, w: S.keeper.w, h: S.keeper.h, script: 'c11b_keeper_event', show: { all: [C11B.tower], not: [C11B.keeper] } });
     m.triggers.push({ id: 'c11b_shelf_event', x: S.shelf.x, y: S.shelf.y, w: S.shelf.w, h: S.shelf.h, script: 'c11b_shelf_event', show: { all: [C11B.keeper], not: [C11B.lamp] } });
-    m.triggers.push({ id: 'c11b_oboro_event', x: S.terrace.x, y: S.terrace.y, w: S.terrace.w, h: S.terrace.h, script: 'c11b_oboro_event', show: { all: [C11B.lamp], not: [C11B.oboro] } });
+    m.triggers.push({ id: 'c11b_oboro_event', x: S.terrace.x, y: S.terrace.y, w: S.terrace.w, h: S.terrace.h, script: 'c11b_oboro_event', show: { all: [C11B.lamp], not: [C11B.act2] } });
     for (let x = 5; x <= 18; x++) if (x !== 11 && x !== 12) m.actions.push({ x, y: 4, script: 'c11b_shelf' });
   }
   // 魔物: おもてと うらで 表を かえる（光の ゆか・ランプ・戸・階段の まわり・3階の 上の 広間より 上は 出ない）

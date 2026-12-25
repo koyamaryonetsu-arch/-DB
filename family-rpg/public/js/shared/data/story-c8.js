@@ -434,8 +434,9 @@ function boxPastSteps(x) {
   ];
 }
 // 今: 月の 箱の 千年前の 手紙を 読むと、月の 門が 王家の 言葉で 開く（ごほうびは この 時に 1回だけ）
+// とびらは 開いたのに お礼が まだ の しるし（受け取ると 消える）: 切れたら、もう一度 箱を しらべると もらえる
+const GIFT_WAIT = `${LETTER8.found(LETTER8_PALACE)}_wait`;
 function letterFoundSteps() {
-  const reward = letterReward8(LETTER8_PALACE);
   return [
     ...N('古い月の箱が、ほんのりと光っている…！'),
     ['sfx', 'sparkle'], ['flash'],
@@ -444,16 +445,23 @@ function letterFoundSteps() {
     ...N('{name}は、門に向かって、手紙の言葉を、そっと歌うように、呼びかけた。'),
     ...N('「月の光は、ねむる子を、優しく守る」…。'),
     ['sfx', 'rumble'], ['shake'],
-    ['flag', LETTER8.found(LETTER8_PALACE)], ['sync'],
+    ['flag', GIFT_WAIT], ['flag', LETTER8.found(LETTER8_PALACE)], ['sync'],
+    ...letterGift(),
+  ];
+}
+function letterGift() {
+  const reward = letterReward8(LETTER8_PALACE);
+  return [
     ...N('ゴゴゴ…。', '月の門が、ゆっくりと開いた！'),
     ...N('手紙の奥に、小さな字で、もう一行。\n「千年先のだれかへ。わたしの小さな宝物も、どうぞ」'),
-    ...reward.map(([id, n]) => ['item', id, n]),
+    ...reward.map(([id, n]) => ['item', id, n]), ['unflag', GIFT_WAIT],
     ...S('トキネの声', '（ナディアさんの歌が、千年たって、届いたのね…！）'),
-    ['objective', C8_OBJ.l3found],
+    ['if', (x) => x.flag(PF8(6)), [], [['objective', C8_OBJ.l3found]]],
   ];
 }
 function boxNowSteps(x) {
   const L = LETTER8_PALACE;
+  if (x.flag(GIFT_WAIT)) return letterGift();
   if (x.flag(LETTER8.found(L))) return N('古い月の箱だ。', '中は、空っぽになっている。');
   if (!x.flag(LETTER8.bury(L))) return N('古い月の箱だ。', 'ふたが、かたくしまっていて…中には、何も入っていないようだ。');
   return letterFoundSteps();

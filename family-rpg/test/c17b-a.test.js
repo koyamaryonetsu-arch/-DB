@@ -15,7 +15,7 @@ import { c17bScripts, CH17B_OBJECTIVE_TARGETS, CH17B_OBJECTIVE_TALK, C17B_AFTER,
 import { C17B_OBJ, objective17b } from '../public/js/shared/data/c17b-objective.js';
 import { along17, RUN_LEN } from '../public/js/shared/world/qv-scenes-c17b.js';
 import { ruraPlaceTable } from '../public/js/shared/data/rura-places.js';
-import { paintC17bxSpecial, C17BX_SPECIALS } from '../public/js/client/render/c17bx-npc-art.js';
+import { paintC17bxSpecial, C17BX_SPECIALS, C17BX_HIDDEN } from '../public/js/client/render/c17bx-npc-art.js';
 import { gameFiles, checkFile } from '../tools/kanji-check.mjs';
 
 const FILES = ['maps/c17b-flags', 'maps/c17b-names', 'maps/c17b-tiles', 'maps/c17b-rows', 'maps/c17b', 'data/c17b-objective', 'data/story-c17b', 'world/qv-scenes-c17b'].map((f) => `public/js/shared/${f}.js`);
@@ -65,7 +65,7 @@ test('ご先祖当て: 番号・3つの 影・答え', () => {
 });
 test('仮の 絵: つかって いる 名前が ぜんぶ かける', () => {
   const s = FILES.map(src).join('\n'), used = new Set([...s.matchAll(/c17bx_[a-z0-9_]+/g)].map((m) => m[0]).filter((k) => !k.endsWith('_') && k !== 'c17bx_boat')); for (const m of s.matchAll(/pose\('(\w+)'\)/g)) used.add(`c17bx_try_${m[1]}`); for (const q of GUESS17B) for (const v of q.show) used.add(`c17bx_sh_${v}`); used.add('c17bx_boat');
-  assert.ok(used.size > 20); for (const k of used) assert.ok(C17BX_SPECIALS.includes(k), k); for (const k of C17BX_SPECIALS) for (const f of [0, 1]) { const a = paintC17bxSpecial(k, 'down', f)?.done; assert.ok(a, k); assert.ok(k === 'c17bx_none' || a.px.some(Boolean), k); }
+  assert.ok(used.size > 20); for (const k of used) assert.ok(C17BX_SPECIALS.includes(k) || C17BX_HIDDEN.includes(k), k); for (const k of C17BX_SPECIALS) for (const f of [0, 1]) { const a = paintC17bxSpecial(k, 'down', f)?.done; assert.ok(a, k); assert.ok(a.px.some(Boolean), k); }
 });
 const run = (args) => { const r = spawnSync(process.execPath, ['--import', './test/c17b-open-hook.mjs', ...args], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 400000 }); assert.equal(r.status, 0, r.stderr.slice(-1500)); return r.stdout; };
 const play = (mode) => run(['test/c17b-play.mjs', mode]);

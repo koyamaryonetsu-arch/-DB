@@ -1043,6 +1043,13 @@ test('絵と 音: 第6章の タイル（2D は 16×16 を ぬる・2.5D）・�
   }
   assert.notEqual(paintHuman('down', 0, npcOpts('frozen_man')).px.join(), paintHuman('down', 0, npcOpts('spring_man')).px.join(), '止まった 人は 灰色');
   for (const k of CH6_SPECIALS) for (const f of [0, 1]) { const p = paintSpecial(k, 'down', f); assert.ok(p && p.px.some(Boolean), `${k} f${f}`); }
+  // わざと 見えない 役者: 表に ある 物だけ、どの 向きも 空っぽ（絵の 一覧には 入れない）
+  const { HIDDEN_SPECIALS } = await import('../public/js/client/render/c9a-npc-art.js');
+  assert.ok(HIDDEN_SPECIALS.length);
+  for (const k of HIDDEN_SPECIALS) {
+    assert.ok(!CH6_SPECIALS.includes(k), `${k} は 見えない 役者の 表だけに`);
+    for (const dir of ['down', 'up', 'left', 'right']) for (const f of [0, 1]) { const p = paintSpecial(k, dir, f); assert.ok(p && !p.px.some(Boolean), `${k} ${dir} f${f} は 見えない`); }
+  }
   assert.notEqual(paintSpecial('hero_statue', 'down', 0).px.join(), paintSpecial('hero_statue_faded', 'down', 0).px.join(), '像が うすく なる');
   // 使う 人の え が ある
   const sprites = new Set();

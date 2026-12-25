@@ -19,7 +19,7 @@ import { CH13_PROGRESS } from './story-c13.js';
 import { CH14_PROGRESS, c14dStaleObjective } from './story-c14.js';
 import { CH15_PROGRESS, c15StaleObjective } from './story-c15.js';
 import { CH16BC_PROGRESS } from './story-c16bc.js';
-import { c16StaleObjective } from './c16bc-objective.js';
+import { c16StaleObjective, CH16BC_TEXTS } from './c16bc-objective.js';
 import { C15A_END_OBJ } from '../maps/c15a-flags.js';
 import { C15B_END_OBJ } from '../maps/c15b-flags.js';
 import { C15C_END_OBJ } from '../maps/c15c-flags.js';
@@ -101,8 +101,20 @@ const part5End = (c) => PART5_END.has(c.objective) && objectiveFromFlags(c) !== 
 // 第5部の 古い 目標（場面の とちゅうで 切れて しるしだけ 進んだ・幕が ふえた）。台本が 切れた 時の のこった 人（world/scripts.js）も これで 見る
 export const part5Stale = (c) => c15StaleObjective(c) || c16StaleObjective(c) || part5End(c);
 
+// 目標の 文が、しるしより 前の 段の 物（場面の とちゅうで 切れて、しるしだけ 進んだ）
+//   国めぐり（第4部 第2章）は すきな 順に 同時に 進められるので、今 進めて いる ほかの 国の 文・「残り：…」は そのまま
+const LAST_ROW = new Map(PROGRESS.map((p, i) => [p[1], i]));
+const FIRST_ROAD = PROGRESS.indexOf(CH13_PROGRESS[0]);
+export function behindObjective(c) {
+  const at = LAST_ROW.get(c.objective), now = LAST_ROW.get(objectiveFromFlags(c));
+  if (at === undefined || at >= now || CH16BC_TEXTS.includes(c.objective)) return false; // 第5部 第2章の 2つの 山は 行ったり 来たり する（part5Stale が 見る）
+  const [when, road] = [PROGRESS[at][0], PROGRESS[now][0]?.road];
+  return !(road && at >= FIRST_ROAD && when.road !== road && when(c));
+}
+
 // 目標が ない・今の 版に ない 文 なら、すすみぐあいから なおす（なおしたら true）
 export function repairObjective(c) {
+  if (behindObjective(c)) c.objective = null; // 前の 段の 文 → 下で 今の 段の 文に
   // 第6章: 前の 版の Step 2 の さいごの 文は、今の Step 4 の さいごの 文と おなじ（すすみぐあいで なおす。story-ch6b.js）
   // 第148回: 第4部 第3章 第4幕は、場面の とちゅうで 切れて しるしだけ 進んだ 時も なおす（story-c14d.js の c14dStaleObjective・第5部は 上の part5Stale）
   // 第125回 A班: 第4部 第2章の「四つの王国をめぐろう（…）」が 今の 国の 表と ちがう 時も なおす

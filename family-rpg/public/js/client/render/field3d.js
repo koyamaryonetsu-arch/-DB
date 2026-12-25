@@ -16,6 +16,7 @@ import {
   Atlas, extraCanvas, propCanvas, PROP_TILES, leafCanvas, roofCanvas, tileArt, stormCanvas, curtainCanvas, puffCanvas, canalWaterCanvas, rubbleCanvas,
 } from './tex3d.js';
 import { tileCanvas, prepareMap } from './tiles.js';
+import { PITCH, viewHalf } from './field-dot.js';
 import { duneShape, ch4Mask, onDesert } from './tiles-ch4.js';
 // 第4章 Step 6: 砂クジラの ねどこの 砂の うず（ねどこ ぜんたいで 1まいの え）
 import { whirlCanvas } from './tiles-duna.js';
@@ -53,7 +54,6 @@ import { buildRoom, roomHides } from './room-casino.js';
 import { stairCuts, chainCanvas3d, CHAIN_GHOST, CHAIN_STRETCH } from './mark3d.js';
 
 const placeVariant = (id, x, y, v) => c14dVariant(id, x, y, c14bVariant(id, x, y, v)); // 場所で きめる 絵（食卓の ごちそう・大皿の もよう）
-const PITCH = 55 * Math.PI / 180;
 const SIN = Math.sin(PITCH), COS = Math.cos(PITCH);
 const UP = new THREE.Vector3(0, COS, -SIN); // カメラの うえ（たてた え の うえむき）
 const BACK = new THREE.Vector3(0, SIN, COS); // みている ところ → カメラ
@@ -251,7 +251,7 @@ export class Field3D {
     if (this.renderer.getPixelRatio() !== ratio) this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
-    const halfV = Math.max((12 / 2) / this.camera.aspect, (14 * SIN) / 2);
+    const halfV = viewHalf(w, h);
     this.field.heroes.setDotPx((h / (2 * halfV)) * ratio / 16);
     this.dist = halfV / Math.tan((FOV / 2) * Math.PI / 180);
     this.camera.updateProjectionMatrix();
@@ -1166,6 +1166,7 @@ export class Field3D {
         mat.needsUpdate = true;
       }
       mat.opacity = alpha;
+      const cutA = e.faint ? 0.5 * alpha : 0.5; if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; } // 向こうが 見える ように うすく（第158回 相棒。ふつうの 0.5 の ままだと 0.5 より うすい 絵は まるごと 消える）
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
