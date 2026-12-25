@@ -96,3 +96,5 @@ test('通し（1人）: 氷の 山', () => { const [l] = play('ice'); assert.ok(
 test('通し（2人が 分かれて）: 片方が 置いた 物が もう片方に 出る。同じ パーティーでも', () => assert.equal(play('split').length, 2));
 test('通し: 1人で 2つの 山を 順番に・のんびりの 3人', () => assert.equal(play('order').length, 2));
 test('とちゅうで 切れても つづきから・負けても また いどめる', () => { play('cut'); });
+
+test('同じ パーティーで 分かれた 時: 主の ごほうびは みんなに 1回ずつ・目標は いる 山の 物・台の 待ち方・火の もち', () => { play('apart'); });

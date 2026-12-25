@@ -66,7 +66,7 @@ export class Bot {
             const t = this.landText;
             choice = (typeof t === 'function' ? t(last[1], last[2]) : t) ?? '';
           }
-          this.queue.push(() => this.world.handle(this.s, { t: 'ack', runId: m.runId, choice }, this.conn));
+          this.queue.push(() => this.world.handle(this.s, { t: 'ack', runId: m.runId, n: this.oldAck ? undefined : m.n, choice }, this.conn));
         }
         break;
       }

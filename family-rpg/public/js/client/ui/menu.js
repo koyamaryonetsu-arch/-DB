@@ -68,7 +68,7 @@ import { monInto } from '../render/mon-fine-cache.js'; // 第138回: こまか�
 import { partyRows } from './hud.js';
 import { questHop, subQuests, OBJECTIVE_TARGETS, whereName } from '../../shared/data/quest-targets.js';
 // 第142回 M: 地図の しるし（4色・形。出す 物は quest-eyes.js・絵は render/map-marks.js）
-import { marksFor, familyMarks } from '../quest-eyes.js';
+import { marksFor, familyMarks, objectiveOf } from '../quest-eyes.js';
 import { drawMark, drawEdgeMark, joinAsks, spreadMarks, MARK_TEXT, MARK_SIZE } from '../render/map-marks.js';
 import { jqSubQuests } from '../../shared/data/job-quests.js';
 import { labDoneQuests, sideQuestHint } from '../../shared/data/sidequests.js';
@@ -2380,7 +2380,7 @@ export class FieldMenu {
     const doing = this.questDoing();
     if (doing) box.append(doing);
     if (leader) {
-      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: fillLand(this.game.party.objective) || '（特になし）' }));
+      box.append(el('h3', { text: `${leader.name}の目標（一緒に冒険中）` }), el('div', { text: fillLand(objectiveOf(this.game)) || '（特になし）' }));
       box.append(el('div', { class: 'detail', text: `${leader.name}の冒険を手伝っているあいだは、自分のストーリーは進みません。\nレベル・お金・道具はそのままもらえるよ。パーティーをぬけると、自分の冒険の場所にもどります。` }));
     }
     box.append(el('h3', { text: leader ? '自分の目標' : '今の目標' }), el('div', { class: 'q-main' }, el('i', { class: 'qdot qmain' }), fillLand(c.objective) || '（特になし）'));
@@ -2812,7 +2812,7 @@ export async function partyTalk(game) {
 //   赤の ひし形＝次の 行き先、青の 丸＝受けて いる 物（✓ … 報告できる）、黄色の「！」＝これから 受けられる 物、緑の 人＝いっしょの 家族、白い 矢印＝自分
 // 小さい 地図の 外に ある ときは ふちに 矢印（メイン 1つ・受けて いる 物の 近い 2つ・家族・自分で えらんだ 人）。「！」は 絵の 中に 入った 時だけ
 export function currentObjective(game) {
-  return game.visitingLeader?.() ? game.party?.objective : game.me?.objective;
+  return objectiveOf(game);
 }
 // 小さい 地図（84×84 の 絵）の 左下で、時計に かくれる 大きさ（スマホで 16・パソコンで 20 ほど）と、矢じるしの 半分
 const CLOCK_COVER = 20, ARROW_HALF = 6;

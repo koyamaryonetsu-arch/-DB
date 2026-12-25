@@ -53,12 +53,13 @@ process.exit(0);
 const HOOK = `import { register } from 'node:module';
 register('data:text/javascript,' + encodeURIComponent(\`export async function load(url, ctx, next) {
   const r = await next(url, ctx);
-  if (!url.includes('/maps/c15a-flags.js')) return r;
+  const m = /\\\\/maps\\\\/c15([abcd])-flags\\\\.js/.exec(url); // 第2〜4幕は いつも 閉じた 形で（第1幕だけの 数を しらべる）
+  if (!m) return r;
   const { readFile } = await import('node:fs/promises');
   const s = await readFile(new URL(url), 'utf8');
-  if (!/export const PART5_C15A_OPEN = (true|false);/.test(s)) throw new Error('旗の 形が かわった');
-  return { ...r, format: 'module', source: s.replace(/export const PART5_C15A_OPEN = (true|false);/, 'export const PART5_C15A_OPEN = ' + OPEN + ';'), shortCircuit: true };
-}\`.replace('OPEN +', process.env.C15A_OPEN + ' +')));`;
+  if (!/export const PART5_C15[ABCD]_OPEN = (true|false);/.test(s)) throw new Error('旗の 形が かわった');
+  return { ...r, format: 'module', source: s.replace(/export const (PART5_C15[ABCD]_OPEN) = (true|false);/, 'export const $1 = ' + (m[1] === 'a' && OPEN) + ';'), shortCircuit: true };
+}\`.replace('&& OPEN', '&& ' + process.env.C15A_OPEN)));`;
 async function probe(open) {
   const { stdout } = await promisify(execFile)(process.execPath, ['--no-warnings', '--import', `data:text/javascript,${encodeURIComponent(HOOK)}`, '--input-type=module', '-e', PROBE], { env: { ...process.env, NODE_TEST_CONTEXT: '', C15A_OPEN: String(open) }, maxBuffer: 1e7 });
   return JSON.parse(stdout.split('@@')[1]);
@@ -84,7 +85,7 @@ test('幕を 開けた 時: ぜんぶ 出る・店は ランク 20・追いつ�
   assert.deepEqual([o.shop, o.top], [[20, 20], 157]);
 });
 
-test('今の 旗: 幕は まだ 閉じて いる（開ける のは メイン。開けたら この 行を なおす）', () => assert.equal(PART5_C15A_OPEN, false));
+test('今の 旗: 第5部 第1章を 届ける 版で 開いた', () => assert.equal(PART5_C15A_OPEN, true));
 
 test('閉じて いる 間は、今までの 地図に 第5部の 物が 1つも ない（第4部を クリアした 家族が 谷の村を 歩いても、何も 出ない）', async () => {
   if (PART5_C15A_OPEN) return;

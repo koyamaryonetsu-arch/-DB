@@ -1,6 +1,7 @@
 // だいほんの さいせい（メッセージ・えらぶ・えんしゅつ）
 import { el } from './dom.js';
-import { paintRare } from './rarity.js';
+import { paintRare, useNames, gameNames } from './rarity.js';
+import { landNow } from '../../shared/land-names.js';
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
@@ -44,6 +45,7 @@ function trimmed(im) {
 export class ScriptPlayer {
   constructor(game) {
     this.game = game;
+    useNames(() => gameNames(game, landNow())); // 名前の 中の 装備の 名前には 色を つけない
     this.queue = [];
     this.running = false;
     this.gen = 0;
@@ -81,8 +83,9 @@ export class ScriptPlayer {
           if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand') choice = r;
         }
         if (!msg.spectator) {
-          this.game.ackRun = msg.runId; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
-          this.game.net.send({ t: 'ack', runId: msg.runId, choice });
+          const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
+          this.game.ackRun = ack; // 次の ところが 来るまで 待って いる（game.js の watchStuck）
+          this.game.net.send(ack);
         }
       }
     } finally {
@@ -535,7 +538,8 @@ export class ScriptPlayer {
     const fx = document.getElementById('fx');
     const card = el('div', { class: 'chapter' }, el('div', { class: 'c1', text: title }), el('div', { class: 'c2', text: sub }));
     fx.append(card);
-    return new Promise((resolve) => setTimeout(() => { card.remove(); resolve(); }, 4200));
+    document.body.classList.add('titling'); // 遊びの 札を 題に 重ねない（qv-scene-view.js）
+    return new Promise((resolve) => setTimeout(() => { card.remove(); document.body.classList.remove('titling'); resolve(); }, 4200));
   }
 }
 

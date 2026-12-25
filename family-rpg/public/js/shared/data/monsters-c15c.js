@@ -47,28 +47,28 @@ const SPDK = { solo: 0.5, bare: [0.75, 0.9] };
 export const MONSTERS_C15C = {
   // ── 密林（Lv159）──
   c15c_frog: {
-    name: 'タイコガエル', lv: 159, hp: 6080, mp: 220, str: 880, def: 600, agi: 320, mag: 520, exp: 17200, gold: 5400,
+    name: 'タイコガエル', lv: 159, hp: 6080, mp: 220, str: 880, def: 600, agi: 320, mag: 520, exp: 19600, gold: 5400,
     race: 'beast', size: 'm', hit: 'smash', region: 8,
     resist: { fire: 1.0, ice: 1.3, wind: 1.0, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm15_fr_drum' }, { w: 1, id: 'm15_fr_beat', cond: 'notRecent:m15_fr_beat' }, { w: 2, id: 'attack' }],
     desc: 'おなかが太鼓になっている、大きなカエル。うれしい時も、おなかがすいた時も、同じ音で鳴る。氷がよく効く。',
   },
   c15c_vine: {
-    name: 'ツルツルヅル', lv: 159, hp: 5780, mp: 200, str: 890, def: 560, agi: 440, mag: 480, exp: 17160, gold: 5380,
+    name: 'ツルツルヅル', lv: 159, hp: 5780, mp: 200, str: 890, def: 560, agi: 440, mag: 480, exp: 19560, gold: 5380,
     race: 'plant', size: 'm', hit: 'slash', region: 8,
     resist: { fire: 1.3, ice: 1.0, wind: 1.0, bolt: 0.8, light: 1.0, dark: 1.0, poison: 0.3, sleep: 0.6, confuse: 0.5 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm15_vn_tickle' }, { w: 2, id: 'm15_vn_fruit', cond: 'notRecent:m15_vn_fruit' }, { w: 1, id: 'attack' }],
     desc: '枝からぶら下がる、いたずら好きのつる。通る人の帽子を取って、となりの人にかぶせる。炎がよく効く。',
   },
   c15c_flower: {
-    name: 'パックンカサ', lv: 159, hp: 5860, mp: 280, str: 820, def: 620, agi: 280, mag: 600, exp: 17240, gold: 5410,
+    name: 'パックンカサ', lv: 159, hp: 5860, mp: 280, str: 820, def: 620, agi: 280, mag: 600, exp: 19640, gold: 5410,
     race: 'plant', size: 'm', hit: 'bash', region: 8,
     resist: { fire: 1.0, ice: 1.0, wind: 1.3, bolt: 1.0, light: 0.8, dark: 1.0, poison: 0.3, sleep: 0.6, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_mag', 160] },
     actions: [{ w: 3, id: 'm15_ks_munch' }, { w: 2, id: 'm15_ks_rain', cond: 'notRecent:m15_ks_rain' }, { w: 1, id: 'attack' }],
     desc: '雨の日に、かさのように開く花。雨宿りをさせてくれるが、時々、うっかり口を閉じる。風がよく効く。',
   },
   c15c_leaf: {
-    name: 'コノハガクレ', lv: 159, hp: 5900, mp: 200, str: 860, def: 660, agi: 300, mag: 500, exp: 17180, gold: 5390,
+    name: 'コノハガクレ', lv: 159, hp: 5900, mp: 200, str: 860, def: 660, agi: 300, mag: 500, exp: 19580, gold: 5390,
     race: 'beast', size: 'm', hit: 'slash', region: 8,
     resist: { fire: 1.3, ice: 1.0, wind: 0.8, bolt: 1.0, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['jou_herb', 10], rare: ['seed_def', 160] },
     actions: [{ w: 3, id: 'm15_lf_edge' }, { w: 1, id: 'm15_lf_hide', cond: 'notRecent:m15_lf_hide' }, { w: 2, id: 'attack' }],
@@ -76,14 +76,14 @@ export const MONSTERS_C15C = {
   },
   // ── 滝・入江（Lv160）──
   c15c_toucan: {
-    name: 'マネシドリュウ', lv: 160, hp: 5700, mp: 260, str: 870, def: 540, agi: 480, mag: 580, exp: 17380, gold: 5440,
+    name: 'マネシドリュウ', lv: 160, hp: 5700, mp: 260, str: 870, def: 540, agi: 480, mag: 580, exp: 19820, gold: 5440,
     race: 'dragon', size: 'm', hit: 'claw', region: 8,
     resist: { fire: 1.0, ice: 1.0, wind: 0.8, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.4, confuse: 0.6 }, drops: { common: ['moonherb', 10], rare: ['seed_agi', 160] },
     actions: [{ w: 3, id: 'm15_tc_peck' }, { w: 2, id: 'm15_tc_mimic', cond: 'notRecent:m15_tc_mimic' }, { w: 1, id: 'attack' }],
     desc: '人の声も、太鼓の音もまねする、小さな飛ぶ竜。「ごはんだよ」が一番上手で、村中がだまされる。雷がよく効く。',
   },
   c15c_otter: {
-    name: 'タキスベリ', lv: 160, hp: 6020, mp: 260, str: 900, def: 580, agi: 420, mag: 560, exp: 17420, gold: 5450,
+    name: 'タキスベリ', lv: 160, hp: 6020, mp: 260, str: 900, def: 580, agi: 420, mag: 560, exp: 19860, gold: 5450,
     race: 'dragon', size: 'm', hit: 'smash', region: 8,
     resist: { fire: 0.8, ice: 1.0, wind: 1.0, bolt: 1.3, light: 1.0, dark: 1.0, poison: 0.5, sleep: 0.5, confuse: 0.5 }, drops: { common: ['magic_water', 12], rare: ['seed_str', 160] },
     actions: [{ w: 3, id: 'm15_ot_slide' }, { w: 2, id: 'm15_ot_splash', cond: 'notRecent:m15_ot_splash' }, { w: 1, id: 'attack' }],

@@ -5,10 +5,10 @@
 // フラグ・id は 幕が 開いて（PART5_C15A_OPEN が true に なって）から セーブに のこる。開く 前なら 名前を かえて よい（かえたら ここも）
 
 // ───── 幕を 開ける 切りかえ ─────
-// ★ 第4部の おわり（c14d）を 届けた あとで true に する。
+// 第5部 第1章（第1〜4幕）を いっしょに 開けた。
 //   false … 今の まま（第4部を クリアしても 何も 始まらない・図鑑などの 一覧にも 出ない）
 //   true  … 第4部を クリアした 人の 目標が C15A_GO_OBJ に なる
-export const PART5_C15A_OPEN = false;
+export const PART5_C15A_OPEN = true;
 
 // 幕が 開くまで、この 幕の 物を 一覧に 出さない（第4部 第3章の hideC14a と 同じ 形）: table の うち add の 物（と、きたえた 'id+1'）を
 //   Object.keys・entries に 出ない 形に する。table[id] では 引ける（作りかけの 幕の テスト・道具の ため）。開けたら 何も しない
@@ -20,7 +20,7 @@ export function hideC15a(table, add, open = PART5_C15A_OPEN) {
 }
 
 // ───── 始まる 条件: 第4部の おわり ─────
-// ★ かり: 第4部 第4幕（c14d）が まだ 無いので、名前だけ 先に 決めて おく。c14d の さいごの フラグが できたら ここを 合わせる
+// 第4部 第4幕の さいごの フラグ（maps/c14d-flags.js の C14D.clear）と 同じ 名前（test/c15-release.test.js が 見はる）
 export const C14_CLEAR = 'c14_clear';
 export const C15A_NEED = C14_CLEAR;
 

@@ -11,12 +11,27 @@ import { MONSTERS } from './monsters.js';
 import { ITEMS } from './items.js';
 import { C16B_OBJ, objective16b, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
+import { addItem } from '../stats.js';
+import { partyOf } from '../world/party.js';
 import { make16 } from '../world/pass16.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
+// 章の ごほうび（しるしの すぐ あとに おく）: その 場の 人は いつもの「手に入れた！」。同じ パーティーで 章の 土地に いて、その 場に いない 人（となりの 山・話の とちゅう・通信が 切れて いる）にも 同じ 時に 1回だけ
+export const share16 = (list) => ['call', (run) => {
+  const w = run.world, p = partyOf(w, run.owner);
+  for (const id of p?.members || []) {
+    const m = w.sessions.get(id);
+    if (!m?.inWorld || !m.map?.startsWith('c16') || run.everyone.includes(m)) continue;
+    for (const [item, n] of list) addItem(m.char, item, n);
+    w.sendSelf(m);
+    if (!m.away) w.send(m, { t: 'toast', text: `${run.init.char.name}の所から、おすそわけ！\n${list.map(([item, n]) => `${ITEMS[item].name}を${n}個`).join('、')}手に入れた` });
+  }
+  w.markDirty();
+}];
+export const spoils16 = (...list) => [share16(list), ...list.map(([item, n]) => ['item', item, n])];
 export const OTHER_DONE16B = 'c16_act3'; // となりの 山（第3幕）が 終わって いる
 const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
@@ -107,8 +122,8 @@ const crossScene = () => [
   ...S(NO, '「走れ」と、書いておけ。'),
   ...N('カメは前足で奥を指した。\n何度も、何度も。'),
   ...S(SP, '…だれか、困ってるの？'),
-  ['look'], ['item', 'star_shard', 14],
-  ...mark(C16B.cross), obj(),
+  ['look'],
+  ...mark(C16B.cross), ...spoils16(['star_shard', 14]), obj(),
 ];
 
 // ───── 3 ドロドン ─────
@@ -130,8 +145,8 @@ const bossScene = (first) => [
     ...S(NO, 'よし。たたくのは、岩だけだ。\n…動くなよ、大将！'),
     ...N('動けたら、苦労しない。\nという顔をされた。'),
   ] : N('主はまだ、こうらが重そうだ。\n赤い所をねらおう。')),
-  ...showMon(C16B_BATTLE.dorodon), ['battle', C16B_BATTLE.dorodon], ['showMon', null],
-  ...mark(C16B_MARK.calm), ...calmScene(false),
+  ['sync'], ...seen(), ...showMon(C16B_BATTLE.dorodon), ['battle', C16B_BATTLE.dorodon], ['showMon', null],
+  ['flag', C16B_MARK.calm], ['sync'], ...calmScene(false),
 ];
 const calmScene = (again) => [
   ['bgm', null], ...(again ? stage('~calm') : [doro('~calm')]), ...turtles(),
@@ -159,8 +174,7 @@ const calmScene = (again) => [
   ...S(NO, 'ずっと、ふたになってたのか。\n…本人は、知らなかった顔だな。'),
   ...N('ドロドンはそっと\n目をそらした。'),
   ['if', (x) => x.flag(OTHER_DONE16B), bothScene16('fire'), [...S(SP, 'となりの山にも、行ってみよう。\n火種、ちゃんと、届いてるかな。')]],
-  ['item', 'star_shard', 16], ['item', 'silver_shard', 16],
-  ...mark(C16B.boss), ...mark(C16B.act2), obj(),
+  ...mark(C16B.boss), ...mark(C16B.act2), ...spoils16(['star_shard', 16], ['silver_shard', 16]), obj(),
   ['fade', 'out'], ...['dd', 't1', 't2', 'la', 'ki'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
 ];
 // 2つの 山が 両方 終わった（あとに 終わった 方の さいごで 1回）
@@ -191,7 +205,7 @@ export function c16bScripts(open) {
     c16b_north_event: on((x) => (x.flag(C16B.start) && !x.flag(C16B.lamp) ? [...S(CZ, '待ってください。\n林の中に、だれか、いました！'), ['teleport', C16B_MAP.foot, 27, 8, 'down']] : [])),
     c16b_river_event: on((x) => (x.flag(C16B.lamp) && !x.flag(C16B_MARK.river) ? riverScene() : [])),
     c16b_cross_event: on((x) => (x.flag(C16B.ice) && !x.flag(C16B.cross) ? crossScene() : [])),
-    c16b_boss_event: on((x) => (!x.flag(C16B.cross) || x.flag(C16B.act2) ? [] : x.flag(C16B_MARK.calm) ? calmScene(true) : [...seen(), ...bossScene(!x.c?.__c16bDoro)])),
+    c16b_boss_event: on((x) => (!x.flag(C16B.cross) || x.flag(C16B.act2) ? [] : x.flag(C16B_MARK.calm) ? calmScene(true) : bossScene(!x.c?.__c16bDoro))),
     c16b_x_lamper: on((x) => (!x.flag(C16B.lamp) ? [] : [...LAMPER(x), giveEmber(true), ...(x.flag(C16B.act2) ? [gift16(C16B_MARK.g1, 'c16bf_hanabi', '竜が、つのに服をかけてきた。\n雪と花火の、模様だ。')] : [])])),
     c16b_x_kid: on((x) => (!x.flag(C16B.lamp) ? [] : x.flag(C16B.act2) ? [['sfx', 'fire'], ...N('ぼうっ！\n…まゆ毛がちょっとこげた。'), gift16(C16B_MARK.g2, 'c16bf_match', '子どもの竜が、何かくれた。\n昔の自分くらいの、小さな火だ。')] : [['sfx', 'click'], ...N(['ちょん。\nマッチの火が出た。', '子どもの竜は息をためている。\n…くしゃみだった。', '…ちょん。\nどうだ、という顔をしている。'][step++ % 3])])),
     c16b_x_doro: on(() => [...N('ドロドンのこうらはつやつやだ。\nさっきから、ずっと足踏みしている。'), gift16(C16B_MARK.g3, 'c16bf_koura', 'ドロドンが、すごい速さで来て、\nすごい速さで、何か置いていった。')]),
