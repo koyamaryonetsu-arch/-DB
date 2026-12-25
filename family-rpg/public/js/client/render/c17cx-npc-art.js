@@ -1,5 +1,6 @@
 // 第5部 第3章 第3幕（第159回 物語の 係）: 浮いた 物・波・川・首長の 頭の【仮の 形】。本物の 絵は 絵の 係が 同じ 名前で かく（一覧は docs/part5-c17c.md）
 import { Painter } from './pixel.js';
+import { paintC17cFine } from './c17c-npc-art.js';
 const Q = 4, L = '#2a3440';
 const mk = (w, h) => { const p = new Painter(w * Q, h * Q); p.res = Q; return p; };
 const el = (p, x, y, a, b, c) => p.ellipse(x * Q, y * Q, a * Q, b * Q, c), box = (p, x, y, w, h, c) => p.rect(Math.round(x * Q), Math.round(y * Q), Math.round(w * Q), Math.round(h * Q), c);
@@ -21,6 +22,6 @@ const ART = {
 export const C17CX_SPECIALS = Object.keys(ART).map((k) => `c17cx_${k}`);
 const memo = new Map();
 export function paintC17cxSpecial(kind, dir, f) {
-  if (!kind.startsWith('c17cx_')) return null; const k = kind.slice(6); if (!ART[k]) return null;
+  if (!kind.startsWith('c17cx_')) return null; const k = kind.slice(6); if (!ART[k]) return null; const fine = paintC17cFine(k, f || 0); if (fine) return fine;
   const id = `${k}${f % 2}`; if (!memo.has(id)) memo.set(id, ART[k](f % 2)); return { done: memo.get(id) };
 }
