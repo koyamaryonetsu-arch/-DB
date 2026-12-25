@@ -95,7 +95,7 @@ export function tickFd(world, dt) {
     g.wait += dt;
     if (g.wait < 4000 && g.list[0]?.busy === 'script') { world.fdGo.push(g); continue; }
     const ok = g.list.filter((m) => world.sessions.get(m.id) === m && m.inWorld && !m.away && m.busy !== 'battle' && !m.flying);
-    if (!ok.length) continue;
+    if (!ok.length || isFdRunMap(g.list[0].map)) continue; // 2人が 同時に 扉を 押して、先の 人の 冒険が もう 始まって いる: あとの 人が えらんでも、やり直しに しない
     if (g.run) for (const m of ok) joinFdRun(world, g.run, m);
     else startFdRun(world, ok, g.id, g.star);
     for (const m of ok) { const p = partyOf(world, m); if (isFdRunMap(m.map) && p?.leader === m.id && p.supports.length) world.send(m, { t: 'toast', text: '仲間たちは、広間で待っている' }); }

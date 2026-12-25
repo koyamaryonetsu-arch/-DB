@@ -98,3 +98,12 @@ test('全員 切れて 長く たつ・サーバーが とちゅうで 止まる
     assert.ok([back.map, FD_LOBBY].includes(b.s.map), `${stop} ${b.s.map}`); assert.equal(story(b.s.char), keep[0]); assert.deepEqual(compareChar(was[0], b.s.char), []);
   }
 });
+test('2人が 同時に 扉を 押した 時: 先に えらんだ 人の 冒険が 始まり、あとから えらんでも やり直しに ならない', async () => withReady(true, async () => {
+  const { world, bots } = await crew(9, 2), [A, B] = bots; markClear(A.s.char, FD_LIST[0], 1);
+  for (const [b, x] of [[A, 9.2], [B, 9.8]]) world.placeSession(b.s, FD_LOBBY, R.x + x, R.y + 1.5, 'up', true);
+  for (const b of bots) b.send({ t: 'interact', kind: 'tile', x: R.x + 9, y: R.y });
+  const stay = B.flushQueue; B.flushQueue = () => {}; // B は まだ えらんで いない
+  await tick(world, bots, 6); const run = [...world.fdRuns.values()][0]; assert.ok(SIDE_MAPS.includes(A.s.map)); assert.equal(run.ids.size, 2);
+  const t0 = run.st; B.flushQueue = stay; await tick(world, bots, 120);
+  assert.deepEqual([...world.fdRuns.values()], [run]); assert.equal(run.st, t0); assert.ok(bots.every((b) => SIDE_MAPS.includes(b.s.map) && !b.s.busy));
+}));
