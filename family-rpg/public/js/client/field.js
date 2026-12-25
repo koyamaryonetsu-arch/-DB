@@ -1673,6 +1673,13 @@ export class Field {
     this.renderLabels(0, 0);
   }
 
+  // 自分と まわりの ゆか（左右 1マス半・頭の 上から 足もとの 下まで）が 画面で しめる 四角（CSSの ピクセル）。目標の 窓を うすくする 時に（ui/hud.js）
+  meBox() {
+    const { x, y } = this.me, k = this.r3d ? this.r3d.tilePx(x, y) : TS * this.scale;
+    const p = this.r3d ? this.r3d.project(x, y) : { x: (x * TS - this.cam.x) * this.scale, y: (y * TS - this.cam.y) * this.scale };
+    return { left: p.x - k * 1.5, right: p.x + k * 1.5, top: p.y - k * 2, bottom: p.y + k };
+  }
+
   // 画面の 中か、その すこし 外側（up … 下へは みだす 大きい 絵の 分も）。外の 魔物は かかない・絵も たのまない（第139回 V10）
   //   歩いて 見えて くる 前に 絵が できる ように、まわり 5マス分は 先に
   inSight(x, y, tall = 0) {

@@ -22,4 +22,6 @@ export const TRAPS = {
 export const TRAP_WARN = 600, TRAP_EDGE = 300, TRAP_REST = 1500, TRAP_BACK = 2000;
 // おそく なって いる 間の 歩く 速さ
 export const TRAP_SLOW = 0.5;
+// 当たった あと 次に 当たるまで: おそく なる わなは、足が もどるまで
+export const trapRest = (tr) => Math.max(TRAP_REST, tr.slow || 0);
 export const trapDamage = (maxHp, rate) => Math.max(2, Math.round(maxHp * rate));
