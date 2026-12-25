@@ -890,7 +890,7 @@ export const CH15A_OBJECTIVE_TARGETS = {
   [C15A_OBJ.hatch]: [at(BEACH, B.north[1]), at(GRASS, { x: 40, y: 36 })],
   [C15A_OBJ.edge]: [at(BEACH, B.north[1]), at(GRASS, { x: 40, y: 25 })],
   [C15A_OBJ.grass]: [at(GRASS, G.south[1]), at(BEACH, { x: B.caveFront.x + 3, y: B.caveFront.y })],
-  [C15A_OBJ.door]: [door, at(M1, CV1.up[0]), at(M2, CV2.before)],
+  [C15A_OBJ.door]: [door, at(M1, CV1.up[0]), at(M2, { x: 15, y: 6 })], // 道を ふさぐ カニ（チョキ）の 所。前は 手前の 何も ない 所だった
   [C15A_OBJ.mid]: [door, at(M1, CV1.up[0]), at(M2, CV2.up[0]), at(M3, CV3.drum, { unless: C15A_MARK.lid }), at(M3, CV3.stand, { need: C15A_MARK.lid })], // ふたが 開いてから、てっぺん
   [C15A_OBJ.boss]: [door, at(M1, CV1.up[0]), at(M2, CV2.up[0]), at(M3, CV3.stand)],
   [C15A_OBJ.act1]: [at(BEACH, B.north[1]), at(GRASS, G.deep[0])],

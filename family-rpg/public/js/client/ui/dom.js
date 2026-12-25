@@ -879,10 +879,20 @@ export function scrollerOf(node) {
 }
 
 // ───────────── おしらせ ─────────────
-export function toast(text, ms = 3200) {
+// ms … 出して おく 長さ（第155回: 前は 長く しても、CSS の 動きで 3.2びょうで 見えなく なって いた）
+// tap … 大事な お知らせ: 右上の ボタンの 下に 出す・押すと すぐ 消える
+export function toast(text, ms = 3200, { tap = false } = {}) {
   const box = document.getElementById('toast');
   const t = el('div', { class: 'win t', text });
-  box.append(t);
+  if (ms > 3200) t.style.animationDuration = `${ms}ms`;
+  if (tap) {
+    for (const o of document.querySelectorAll('.tap-note')) o.remove();
+    t.className = 'win tap-note';
+    const b = document.querySelector('.hud-btns')?.getBoundingClientRect(), top = Math.max(box.getBoundingClientRect().top, b?.height ? b.bottom + 8 : 0);
+    t.style.top = `${Math.round(Math.min(top, innerHeight * 0.6))}px`;
+    t.addEventListener('click', (e) => { e.stopPropagation(); t.remove(); });
+    box.after(t);
+  } else box.append(t);
   setTimeout(() => t.remove(), ms);
 }
 

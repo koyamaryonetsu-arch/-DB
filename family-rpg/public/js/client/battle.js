@@ -2748,6 +2748,9 @@ export class BattleScene {
       };
       const followUntil = performance.now() + FOLLOW_MAX_MS;
       let leaderGone = false;
+      const free = (who) => { leaderGone = true; if (follow) follow.textContent = `${who}がいないので、押すと閉じます`; };
+      if (follow && this.leaderLost) free(this.leaderLost);
+      else if (follow) this.onLeaderFree = free;
       if (follow) {
         const onLeader = () => {
           leaderGone = true;
@@ -2774,7 +2777,7 @@ export class BattleScene {
         g.input.pop(h);
         this.root.removeEventListener('click', onTap);
         this.closeResult = null;
-        this.onLeaderClose = null;
+        this.onLeaderClose = this.onLeaderFree = null;
         resolve();
       };
       // 画面が こわされた（つぎの たたかいが はじまった など）ときも とじる
@@ -2786,6 +2789,12 @@ export class BattleScene {
   leaderClose() {
     this.leaderClosed = true;
     this.onLeaderClose?.();
+  }
+
+  // 第155回: 待って いた リーダーが いなく なった（game.js の 'resultFree'）: 自分で すぐ 閉じられる
+  leaderFree(who) {
+    this.leaderLost = who || 'リーダー';
+    this.onLeaderFree?.(this.leaderLost);
   }
 
   destroy() {

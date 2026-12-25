@@ -371,13 +371,13 @@ const G = at(C15B_MAP.nest, { x: 17, y: 1 }), EAST = at(VIL, V.east[1]), toJ = [
 const into = [...toJ, at(FALL, F.into[0], OUT)], toF = [...into, at(FALL, F.east[1], IN)];
 const CAGES = [1, 2, 3, 4, 5].map((n) => C15C_MARK[`cage${n}`]); // まだ 開けて いない おりの うち、入口に 近い 1つ
 export const CH15C_OBJECTIVE_TARGETS = {
-  [C15C_OBJ.go]: [G, at(VIL, V.arrive)],
+  [C15C_OBJ.go]: [G, at(VIL, { x: 24, y: 52 })],
   [C15C_OBJ.start]: [1, 2, 3, 4, 5].map((n) => ({ ...at(VIL, n === 3 ? V.hide[0] : V.sig[n]), unless: sigFlag(n), ...(n > 1 ? { need: n < 5 ? [sigFlag(1)] : [2, 3, 4].map(sigFlag) } : {}) })), // 今 習える 先生だけ
   [C15C_OBJ.words]: [at(VIL, V.drum)],
-  [C15C_OBJ.feast]: [EAST, at(JUN, J.arrive)], [C15C_OBJ.trail]: [EAST, at(JUN, J.north[1]), at(FALL, { x: 21, y: 44 })],
+  [C15C_OBJ.feast]: [EAST, at(JUN, { x: 5, y: 50 })], [C15C_OBJ.trail]: [EAST, at(JUN, J.north[1]), at(FALL, { x: 21, y: 44 })],
   [C15C_OBJ.behind]: [...into, at(FALL, F.scene, IN)],
   [C15C_OBJ.jungle]: [...toF, ...P.cages.map((p, i) => at(COVE, p, { need: CAGES.slice(0, i), ...(i < 4 ? { unless: CAGES[i] } : {}) }))], [C15C_OBJ.sneak]: [...toF, at(COVE, { x: 45, y: 29 })], [C15C_OBJ.mid]: [...toF, at(COVE, { x: 45, y: 33 })],
-  [C15C_OBJ.boss]: [at(COVE, P.arrive), at(FALL, F.cave, IN), at(FALL, F.south[1], OUT), at(JUN, J.arrive), at(VIL, V.drum)],
+  [C15C_OBJ.boss]: [at(COVE, P.west[1]), at(FALL, F.out[1], IN), at(FALL, F.south[1], OUT), at(JUN, J.west[1]), at(VIL, V.drum)],
   [C15C_OBJ.act3]: [at(VIL, V.drum)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid });

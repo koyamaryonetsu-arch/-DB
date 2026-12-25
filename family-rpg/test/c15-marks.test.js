@@ -15,6 +15,7 @@ import { C15A, C15A_MAP } from '../public/js/shared/maps/c15a-flags.js';
 import { C15A_MARK, C15A_WORK, C15A_WOODS } from '../public/js/shared/maps/c15a-names.js';
 import { C15C, C15C_MAP } from '../public/js/shared/maps/c15c-flags.js';
 import { C15C_MARK } from '../public/js/shared/maps/c15c-names.js';
+import { C15D_MISSED } from '../public/js/shared/maps/c15d-names.js';
 import { C15D_MAP } from '../public/js/shared/maps/c15d-flags.js';
 import { sigFlag } from '../public/js/shared/drum-talk.js';
 
@@ -37,6 +38,7 @@ const WORKS = [...C15A_WOODS, C15A_WORK.water, C15A_WORK.tent], CAGES = [1, 2, 3
 const STEPS = (() => {
   const out = [], done = [], add = (name, more, obj) => out.push({ name, flags: Object.fromEntries([...done, ...more].map((f) => [f, true])), obj });
   for (const [f, obj] of [...CH15A_PROGRESS, ...CH15B_PROGRESS, ...CH15C_PROGRESS, ...CH15D_PROGRESS]) {
+    if (obj === C15D_OBJ.miss) { add(obj, [C15D_MISSED], obj); continue; }
     if (typeof f !== 'string') { // 火の 用意（8行を 1回で）
       if (done.includes(C15A.land)) continue;
       done.push(C15A.land);
@@ -87,6 +89,30 @@ test('すんだ 場面の 所に、しるしが 残らない', () => {
     }
   });
   assert.deepEqual([...new Set(bad)], []);
+});
+
+// 行っても 何も 起きない 所に しるしを 置かない: しるしの 所か となりに、出口・いま 出る わく・人・しらべる 物が ある
+const ALONE = { // 遊び（world/qv-scenes-c15*.js）の 品の 所・手前で かならず わくを ふむ 所
+  c15a_cave_3: ['17,11'], // 手前の わく（y13・14）で 大家さんの 場面
+  c15b_sea: ['26,27'], c15b_back: ['17,16'], // 子どもの 首長・草の 布団
+  c15c_village: ['24,38'], c15c_cove: ['15,9', '22,29', '33,11', '41,27', '54,14'], // 食べっこの 台・おり
+  c15d_bone: ['103,17', '88,42'], // 足音の 道の 先・荷車（手前の わく y33〜36）
+  c15d_run: ['463,23'], // 丘
+};
+test('しるしの 所へ 行くと、何かが ある', () => {
+  const bad = new Set(), used = new Set();
+  each((st, m, v, marks) => {
+    const has = (f) => !!st.flags[f];
+    for (const q of marks) {
+      if (q.via) continue;
+      const near = (o) => Math.max(o.x - q.x, q.x - (o.x + (o.w || 1) - 1), o.y - q.y, q.y - (o.y + (o.h || 1) - 1)) <= 0;
+      const by = (o) => Math.max(Math.abs(Math.floor(o.x) - q.x), Math.abs(Math.floor(o.y) - q.y)) <= 1;
+      if (m.warps.some(near) || m.triggers.some((t) => condOk(t.show, has) && near(t)) || [...m.npcs, ...m.actions].some((o) => condOk(o.show, has) && by(o))) continue;
+      if (ALONE[m.id]?.includes(`${q.x},${q.y}`)) used.add(`${m.id} ${q.x},${q.y}`); else bad.add(`${m.id} (${q.x},${q.y}) ${st.obj}`);
+    }
+  });
+  assert.deepEqual([...bad], []);
+  assert.deepEqual(Object.entries(ALONE).flatMap(([k, l]) => l.map((p) => `${k} ${p}`)).filter((k) => !used.has(k)), []);
 });
 
 test('まだ 道が ひらけて いない 先に、しるしを 出さない（入って くる 所から、しるしの そばまで 歩ける）', () => {
