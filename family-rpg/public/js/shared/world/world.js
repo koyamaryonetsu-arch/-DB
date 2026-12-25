@@ -39,7 +39,6 @@ import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて �
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
 import { fdOnPlay, tickFd, fdCame, fdBack } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
-import { isFdMap } from '../data/family-dungeon.js';
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { c14cBoard } from './qv-scenes-c14c.js'; // 第147回 A役: 四つの 国の 道の 遊び
@@ -106,6 +105,7 @@ import './job-trials.js';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
 import { rivalHallEnter } from './rivals-r88.js';
 import { shownEquipKey } from '../look-equip.js';
+import { isFdMap } from '../data/family-dungeon.js';
 // 第67回 C: モンスター闘技場の その場の 対戦
 import { tickMonLive } from './monarena-live.js';
 // 第78回 3-10: 家族ミッション（world/missions.js）
