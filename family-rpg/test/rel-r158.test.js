@@ -1,10 +1,10 @@
 // 第158回の 届け物: べつべつに 作った 直しを 合わせた 形で たしかめる
-//   大鳥フウラの 乗り換え（bird-ride）× 石の 上で 待つ 仲間（hold-wait）
+//   大鳥フウラの 乗り換え（bird-ride）× 石の 上で 待つ 仲間（hold-wait）× 時間の わな（traps）
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { MAPS } from '../public/js/shared/maps/index.js';
+import { MAPS, trapGate } from '../public/js/shared/maps/index.js';
 import { HOLDS } from '../public/js/shared/data/holds.js';
 import { FLUTE_ID, mountKind } from '../public/js/shared/data/sky.js';
 import { canCall, canFlyMap, landingOk } from '../public/js/shared/world/travel.js';
@@ -13,6 +13,12 @@ import { recruitNpc, syncParty } from '../public/js/shared/world/party.js';
 import { repairChar } from '../public/js/shared/world/save.js';
 import { exportCode, parseCode } from '../public/js/shared/world/transfer.js';
 import { mergeChars } from '../public/js/shared/world/merge.js';
+import { DAY_MS, FIRE_HALF } from '../public/js/shared/world/clock.js';
+import { TRAPS, TRAP_BACK } from '../public/js/shared/data/traps.js';
+import { trapPoisonLeft, setTrapPoison } from '../public/js/shared/trap-poison.js';
+import { trapPoisonWalk } from '../public/js/shared/world/traps.js';
+import { hurtWalkers, walkersOf } from '../public/js/shared/world/party-hurt.js';
+import { trapCells } from '../public/js/client/trap-view.js';
 import { Bot, tickN } from './helpers.js';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -95,4 +101,74 @@ test('セーブ・引っ越しコード・同期: えらんだ のりもの と 
   const r = parseCode(exportCode(now));
   both(r.char || r.data.char, 'コード');
   both(mergeChars(base, base, now), '同期');
+});
+
+// ───────────── 待つ 仲間 × 時間の わな ─────────────
+const DAY0 = Math.ceil(1.8e12 / DAY_MS) * DAY_MS;
+const TRAP_HOLDS = Object.entries(HOLDS).filter(([, d]) => trapCells(MAPS[d.at.map]).length);
+
+test('待てる 地図の うち わなが ある 2つ（影の城7階・時計塔5階）: 立って 待つ 所は わなの マスでは ない', () => {
+  assert.deepEqual([...new Set(TRAP_HOLDS.map(([, d]) => d.at.map))].sort(), ['castle_7f', 'tokei_5f']);
+  for (const [f, d] of TRAP_HOLDS) assert.equal(trapGate(MAPS[d.at.map], d.at.x, d.at.y), null, f);
+});
+
+test('わなに 当たる: 待って いる 人（仲間・馬車・ゲスト）は 無事で、いっしょの 人だけ 痛い・もどったら ふつうに 当たる', async () => {
+  for (const [f, def] of TRAP_HOLDS) for (const who of ['npc_mina', 'npc_gard', 'npc_poporo', 'guest:rion']) {
+    const clock = { now: DAY0 }, why = `${f} ${who}`;
+    const world = new GameWorld({ offline: true, rng: makeRng(5), rateLimit: false, now: () => clock.now });
+    const a = new Bot(world, 'パパ');
+    await a.login(); await a.createAndPlay('warrior'); await a.settle();
+    const s = a.s, c = s.char, p = () => world.parties.get(s.partyId);
+    s.repelUntil = 1e15; c.timeShift = 0;
+    Object.assign(c.flags, FLAGS);
+    c.wagon = true;
+    for (const n of ['npc_mina', 'npc_gard', 'npc_poporo']) assert.ok(recruitNpc(world, s, n, { force: true }).ok);
+    c.partyKeys = ['npc_mina', 'npc_gard'];
+    c.wagonKeys = ['npc_poporo'];
+    c.guests = ['rion'];
+    syncParty(world, p());
+    const mates = () => ({ self: c, ...Object.fromEntries(c.companions.map((e) => [e.key, e.char])), 'guest:rion': (p().guests[0] || p().heldGuest).char });
+    assert.equal(walkersOf(world, s).length, 5, '本人・仲間2・馬車1・ゲスト1');
+    const cell = trapCells(MAPS[def.at.map])[0];
+    // わなが 出て 1秒の ところで、わなの マスに 立つ
+    const hit = () => {
+      world.placeSession(s, def.at.map, cell.x + 0.5, cell.y + 0.5, 'up', true);
+      s.busy = null; s.trapMap = null; s.trapSpot = null;
+      world.tick(0);
+      clock.now += TRAP_BACK + 1;
+      const want = (cell.flag === '@fireA' ? 0 : FIRE_HALF) + 1000, cyc = FIRE_HALF * 2;
+      clock.now += ((want - ((clock.now - DAY0) % cyc)) + cyc) % cyc;
+      for (const x of Object.values(mates())) { x.hp = 100; x.level = 30; }
+      const n = a.msgs.length;
+      world.tick(0);
+      assert.ok(a.msgs.slice(n).some((m) => m.t === 'hurt' && m.kind === 'trap'), `${why} 当たった`);
+      return Object.fromEntries(Object.entries(mates()).filter(([, x]) => x.hp === 100).map(([k]) => [k, true]));
+    };
+    world.placeSession(s, def.at.map, def.at.x + 0.5, def.at.y + 0.5, 'down', true);
+    assert.ok(holdOn(world, s, f, who), why);
+    assert.deepEqual(Object.keys(hit()), [who], `${why}: 無事なのは 待って いる 人だけ`);
+    assert.equal(holdOf(world, p())?.who, who, `${why}: 当たっても 待った まま`);
+    // 溶岩・落石も 同じ 所を 通る（party-hurt.js）
+    const held = mates()[who];
+    hurtWalkers(world, s, () => 7);
+    assert.equal(held.hp, 100, why);
+    // わなの 毒を 持った まま 待つ: 待って いる 間は へらない・歩数も すすまない。もどれば つづきから
+    setTrapPoison(held, 8);
+    trapPoisonWalk(world, s, 8);
+    assert.deepEqual([held.hp, trapPoisonLeft(held)], [100, 8], `${why} 毒`);
+    delete c.hold; delete c.flags[f];
+    syncParty(world, p());
+    trapPoisonWalk(world, s, 8);
+    assert.ok(held.hp < 100 && trapPoisonLeft(held) === 0, `${why} もどったら つづき`);
+    assert.deepEqual(Object.keys(hit()), [], `${why}: もどったら みんな 当たる`);
+  }
+});
+
+test('わなの 地図は 空を 飛べない・第5部には ない・どの わなにも 実害が ある（ただ 通れる だけの わなを 残さない）', () => {
+  for (const m of Object.values(MAPS)) {
+    const gates = (m.gates || []).filter((g) => trapGate(m, g.x, g.y));
+    if (!gates.length) continue;
+    assert.ok(!canFlyMap(m.id) && !m.c15 && !/c15/.test(m.id), m.id);
+    for (const g of gates) for (const [, tile] of g.levels) assert.ok(TRAPS[tile]?.rate > 0, `${m.id} (${g.x},${g.y})`);
+  }
 });
