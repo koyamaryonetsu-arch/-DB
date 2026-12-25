@@ -34,7 +34,7 @@ export function c15cMark(c, nameOf = () => '') {
 
 // 中の 人・たるが 来て いる 人の まど（サーバーの ようすが かわった 時だけ）
 const CSS = `.b-mem.c15c-in { background: repeating-linear-gradient(90deg, rgba(200, 212, 236, 0.34) 0 3px, rgba(30, 26, 56, 0.94) 3px 24px) !important; box-shadow: 0 0 0 2px #ffd048 inset, 0 0 12px rgba(255, 208, 72, 0.7); }
-.b-mem.c15c-taru { background: linear-gradient(90deg, rgba(0, 0, 0, 0) 3%, #8a94b0 3% 5%, rgba(0, 0, 0, 0) 5% 95%, #8a94b0 95% 97%, rgba(0, 0, 0, 0) 97%), repeating-linear-gradient(90deg, rgba(118, 66, 26, 0.92) 0 15px, rgba(72, 38, 14, 0.95) 15px 16px) !important; box-shadow: 0 0 0 2px #ff9a4a inset, 0 0 12px rgba(255, 154, 74, 0.7); }`;
+.b-mem.c15c-taru { background: linear-gradient(90deg, rgba(0, 0, 0, 0) 2px, #8a94b0 2px 4px, rgba(0, 0, 0, 0) 4px calc(100% - 4px), #8a94b0 calc(100% - 4px) calc(100% - 2px), rgba(0, 0, 0, 0) calc(100% - 2px)), repeating-linear-gradient(90deg, rgba(118, 66, 26, 0.92) 0 15px, rgba(72, 38, 14, 0.95) 15px 16px) !important; box-shadow: 0 0 0 2px #ff9a4a inset, 0 0 12px rgba(255, 154, 74, 0.7); }`;
 let css = false;
 function boxes(scene, inId, taru) {
   const key = `${inId}|${taru.join()}`;
