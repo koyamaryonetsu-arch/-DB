@@ -4,6 +4,7 @@ import { el, ListMenu } from './dom.js';
 import { LOW } from './land-css.js';
 import { personArt, personFine } from '../battle-mon-state.js';
 
+// @media … スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる
 const CSS = `
 .fd-pop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(calc(100% - 16px), 620px); max-height: calc(100% - 16px - var(--safe-t) - var(--safe-b)); display: flex; flex-direction: column; background: var(--win-solid); padding: 0.7em 0.8em 0.8em; }
 .fd-pop h2 { flex: none; margin: 0 0 0.45em; text-align: center; font-size: 1.3em; color: #fff; letter-spacing: 0.04em; }
@@ -23,7 +24,6 @@ const CSS = `
 .fd-pop .fd-s { color: #ffd23f; letter-spacing: 0.08em; margin-left: 0.4em; }
 .fd-pop .fd-l { font-size: 0.92em; }
 .fd-pop .fd-q { flex: none; text-align: center; margin-top: 0.4em; }
-/* スマホの 横持ち: ★3つと「やめる」を 送らずに 見せる */
 @media ${LOW} {
   .fd-pop { padding: 0.45em 0.7em 0.5em; }
   .fd-pop h2 { margin-bottom: 0.25em; font-size: 1.1em; }

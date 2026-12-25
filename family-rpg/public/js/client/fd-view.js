@@ -3,6 +3,7 @@
 import { el } from './ui/dom.js';
 import { personArt, personFine } from './battle-mon-state.js';
 
+// .tight … 4人から 1列に ならぶ 時: 名前を たがいちがいに（8文字の 名前どうしが 重ならない）
 const CSS = `
 .fd-photo { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgba(20, 30, 70, 0.55); animation: fdin 0.35s ease-out; }
 .fd-photo .fp-card { position: relative; width: min(calc(100% - 20px), 620px, calc((100vh - 24px) * 1.1)); aspect-ratio: 1.12; background: #fffdf4; border-radius: 10px; padding: 2.6%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; animation: fdpop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
@@ -24,7 +25,6 @@ const CSS = `
 .fd-photo .fp-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.6em; padding: 2.2% 1.5% 0; color: #4a3520; font-weight: bold; font-size: clamp(13px, 4vmin, 22px); }
 .fd-photo .fp-foot b { color: #e08a00; margin-left: 0.35em; }
 .fd-photo .fp-c { position: absolute; top: -6%; width: 10px; height: 14px; animation: fdfall linear infinite; }
-/* 4人から 1列に ならぶ 時: 名前を たがいちがいに（8文字の 名前どうしが 重ならない） */
 .fd-photo.tight .fp-row { bottom: 10%; }
 .fd-photo.tight .fp-name { padding: 0 0.35em; }
 .fd-photo.tight .fp-p:nth-child(even) .fp-name { transform: translateY(1.45em); }
