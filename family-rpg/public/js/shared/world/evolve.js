@@ -70,7 +70,7 @@ export function pendingEvolve(c) {
   if (!Array.isArray(c?.companions)) return null;
   for (const e of c.companions) {
     const ch = e?.char;
-    if (e?.kind !== 'monster' || !ch?.evolveTo) continue;
+    if (e?.kind !== 'monster' || !ch?.evolveTo || e.key === c.hold?.who) continue; // 石の 上で 待って いる 仲間は、もどってから
     if (levelEvolveTo(ch) !== ch.evolveTo) {
       delete ch.evolveTo;
       continue;
@@ -86,7 +86,7 @@ export function capEvolve(c, asked) {
   const with_ = new Set([...(c?.partyKeys || []), ...(c?.wagonKeys || [])]);
   for (const e of c?.companions || []) {
     const ch = e?.char;
-    if (e?.kind !== 'monster' || !ch || ch.evolveTo || !with_.has(e.key)) continue;
+    if (e?.kind !== 'monster' || !ch || ch.evolveTo || !with_.has(e.key) || e.key === c.hold?.who) continue;
     const to = levelEvolveTo(ch), key = `${e.key}:${ch.species}`;
     if (!to || asked.has(key) || ch.level < monsterLevelCap(ch, MONSTERS, MAX_LEVEL)) continue;
     asked.add(key);

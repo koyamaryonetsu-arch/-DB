@@ -45,7 +45,7 @@ import { chestVanishes } from '../data/fieldchests.js';
 import { startFieldBattle, battleTick, abortBattle, battleCommand, battleLeave, joinBattle, mineOf, resultDone, remoteJoinable } from './battles.js';
 // 第89回: 同じ ことわりの 文を 何回も 出さない 間
 import { JOIN_COOLDOWN_MS } from '../join-rule.js';
-import { runScript, runSteps, tickWaits, sceneWake } from './scripts.js';
+import { runScript, runSteps, ScriptRun, tickWaits, sceneWake } from './scripts.js';
 // 第44回（ポケモン P1）: 進化を まっている 仲間（world/evolve.js）
 import { checkEvolve } from './scripts.js';
 import { serviceAction, menuAction } from './services.js';
@@ -81,6 +81,7 @@ import { migrateTacticsAll } from '../ai.js';
 import { repairObjective } from '../data/progress.js';
 import { rejoinYukina } from '../data/story-ch3.js';
 import { wagonLook } from './wagon.js';
+import { tidyHold, noteHoldMove, holdTalkOwner, holdTalk } from './hold.js';
 import { medalSearchSteps, medalChestSteps } from './casino.js';
 import { ensureTmClears } from '../data/casino-tier.js';
 import { stepHazard } from './hazards.js';
@@ -645,6 +646,8 @@ export class GameWorld {
     setFlying(s, canFlyMap(pos.map) && (home ? !!home.fly : pos === c.pos && !!c.riding));
     const p = newParty(this, s.id);
     s.partyId = p.id;
+    const back = []; // 石の 上で 待って いた 仲間が もどった 知らせ（ちがう 階から・前の 版の しるし だけ）
+    tidyHold(this, p, back);
     syncParty(this, p);
     if (c.hp <= 0) c.hp = 1;
     const supportLog = c.supportLog || [];
@@ -654,6 +657,7 @@ export class GameWorld {
       party: partyState(this, p), board: this.data.board || [], supportLog, tavernNews: takeTavernNews(c), serverTime: this.now(), ...landMsg(this),
       players: this.playerList(s), fly: !!s.flying,
     });
+    for (const text of back) this.send(s, { t: 'toast', text });
     this.broadcast({ t: 'joined', sid: s.id, name: c.name }, s);
     this.broadcast({ t: 'chars', chars: this.charList() });
     this.broadcastPlayers();
@@ -942,6 +946,7 @@ export class GameWorld {
     s.stairGuard = null;
     setFlying(s, !!opts.fly && canFlyMap(mapId));
     if (notify) this.send(s, { t: 'setPos', map: mapId, x, y, dir: s.dir, seq: s.posSeq, fly: !!s.flying });
+    noteHoldMove(this, s); // 石の 上で 待って いた 仲間は、リーダーが その 階を 出ると もどって くる（world/hold.js）
     this.markDirty();
   }
 
@@ -1025,6 +1030,12 @@ export class GameWorld {
       const reach = (n.wander || 0) + (n.big ? 3.5 : 2.6);
       if (Math.hypot(n.x + 0.5 - s.x, n.y + 0.5 - s.y) > reach + 1.5) return;
       runScript(this, s, n.script);
+      return;
+    }
+    // 石の 上で 待って いる 仲間（world/hold.js）
+    if (msg.kind === 'hold') {
+      const owner = holdTalkOwner(this, s);
+      if (owner) new ScriptRun(this, s, [s], [['call', holdTalk]], { owner, scriptId: 'hold_talk' }).start();
       return;
     }
     // 第150回: 第5部の 相棒（むいて 調べると 遊べる）

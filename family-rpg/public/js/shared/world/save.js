@@ -20,6 +20,7 @@ import { repairSecret } from '../data/secret.js';
 import { repairAlchemy } from './alchemy.js';
 import { normBank } from './bank.js';
 import { cleanWagon } from '../data/wagon.js';
+import { cleanHold } from '../data/holds.js';
 import { cleanLookEquip } from '../look-equip.js';
 import { cleanVehicles } from '../data/vehicles.js';
 import { repairTrialInfo } from '../data/job-trials.js';
@@ -212,6 +213,8 @@ export function repairChar(c, id) {
   }
   // 見た目装備（ない ことも ある。新しい 項目なので 版は 上げない。shared/look-equip.js）
   cleanLookEquip(c);
+  // 石の 上で 待って いる 仲間の しるし（ない ことも ある。新しい 項目なので 版は 上げない。data/holds.js）
+  cleanHold(c);
   // 乗り物（第37回。ない ことも ある。新しい 項目なので 版は 上げない。data/vehicles.js）
   if (!c.species) cleanVehicles(c);
   // 第50回 N3: 大事な物の すぐ使う ボタン（ない ことも ある。新しい 項目なので 版は 上げない。data/quick-item.js）

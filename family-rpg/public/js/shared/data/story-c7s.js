@@ -20,6 +20,8 @@ import { SHOPS, NPC_SUPPORTS } from './shops.js';
 import { SHOPS_C7S } from './shops-c7s.js';
 import { GLASS_TEXT } from '../world/time-glass.js';
 import { partyOf } from '../world/party.js';
+// 待って いる ゲストは 本当に パーティーから はなれる（data/holds.js）
+import { holdBack, heldName, holdTalk, askGuestHold, guestHere } from '../world/hold.js';
 import { applyC7sSide } from './sidequests-c7s.js';
 import { innSteps } from './inn.js';
 // 酒場の カイ（B の 酒場の カイ。まとめる 時に B の ファイル〈companions-c7s.js など〉から）
@@ -351,10 +353,10 @@ async function plateCheck(run, side) {
   const at = (m, map, q) => m.map === map && Math.floor(m.x) === q.x && Math.floor(m.y) === q.y;
   const onA = people.some((m) => at(m, c7slMapId(6, true), P.plate1));
   const onB = people.some((m) => at(m, c7slMapId(6), P.plate2));
-  const waiting = has(WAIT6S);
+  const waiting = !!heldName(run, WAIT6S);
   if (onA && (onB || waiting)) {
     await run.runSteps([
-      ['sfx', 'rumble'], ['flag', OPEN6S], ['unflag', WAIT6S], ['sync'], ['shake'], ['flash'],
+      ['sfx', 'rumble'], ['flag', OPEN6S], holdBack(), ['sync'], ['shake'], ['flash'],
       ...N('ザアァ…！', '2つの時代の石から、同じ時に、しおが吹き上がった！', '近道の石のとびらが、今も、千年前も、開いた！'),
       ...(waiting && !onB ? S('カイ', 'やったね！\n（カイは、砂時計の光にのって、すぐにもどってきた）') : []),
       ['objective', C7S_OBJ.open6],
@@ -365,23 +367,16 @@ async function plateCheck(run, side) {
     await run.runSteps(N('足元の石が、ぼんやりと光った…。', '…しかし、何も起こらない。\n（千年前の、もう1つの石も、同じ時にふまれていれば…？）'));
     return;
   }
-  const kai = (owner.char.guests || []).includes('kai');
-  if (waiting) {
-    await run.runSteps(S('カイ', 'おいらは、ここで待ってるよ。\n今の時代の石を、ふんで！'));
-    return;
-  }
+  const kai = guestHere(run, WAIT6S, 'kai');
+  if (waiting) return holdTalk(run);
   if (!kai) {
     await run.runSteps(N('足元の石が、ぼんやりと光った…。', '（今の時代の石は、だれもふんでいないようだ…）'));
     return;
   }
-  await run.runSteps([
+  await askGuestHold(run, WAIT6S, 'kai', [
     ...N('足元の石が、ぼんやりと光った…。', '（今の時代の石は、だれもふんでいないようだ…）'),
     ...S('カイ', 'おいらが、この石の上で待ってようか？\nその間に、今の時代の石をふんで！'),
-    ['choice', 'カイに待ってもらう？', ['たのむ', 'やめる'], [
-      [['flag', WAIT6S], ['sync'], ...S('カイ', '任せとけ！\nじっとしてるのは、ちょっと苦手だけどさ。'), ...N('（カイが、千年前の石の上で待っている。今の時代の石をふもう）')],
-      [],
-    ]],
-  ]);
+  ], 'カイに待ってもらう？', [...S('カイ', '任せとけ！\nじっとしてるのは、ちょっと苦手だけどさ。'), ...N('（カイが、千年前の石の上で待っている。今の時代の石をふもう）')]);
 }
 const plateScript = (side) => Object.assign(() => [['call', (run) => plateCheck(run, side)]], { sameMap: true });
 
