@@ -18,6 +18,10 @@ import { C10B, C10B_BLUE, C10B_WHITE, C10B_PED } from '../public/js/shared/maps/
 import { PED_SO10B, PED_LA10B } from '../public/js/shared/maps/c10b-rows.js';
 import { C11A, C11A_LIGHTS, C11A_ISLE_CONS } from '../public/js/shared/maps/c11a-flags.js';
 import { TOP } from '../public/js/shared/maps/castle-top.js';
+import { ORN } from '../public/js/shared/maps/ch6c-side.js';
+import { SCRIPTS } from '../public/js/shared/data/story.js';
+import { dragonRest } from '../public/js/shared/data/story-ch3.js';
+import { scriptCtx } from '../public/js/shared/world/scripts.js';
 import { tickN } from './helpers.js';
 
 const all = (h, l) => l.every((k) => h.f(k));
@@ -55,7 +59,13 @@ const isle = (n, more, lit) => {
 const beastArea = (h) => { const t = MAPS.c11a_isle3.triggers.find((q) => q.script === 'c11a_beast_event'); return h.stepOn('c11a_isle3', t, { x: t.x + 2, y: t.y + t.h }); }; // 明かりの そばを 歩く
 const beastLeft = { flags: [...C11A_ISLE_CONS[1], ...C11A_ISLE_CONS[2], ...C11A_LIGHTS.slice(0, 2), C11A_ISLE_CONS[3][0]], want: [C11A_ISLE_CONS[3][1], ...C11A_LIGHTS, C11A.beast], fight: [] };
 const seaGate = (h) => { const [m, t] = spot('triggers', 'c11a_pirate_event'); return h.stepOn(m, t, { x: t.x + Math.floor(t.w / 2), y: t.y + t.h }); };
+// 時の砂時計の かざり（12こ目）を、第2部の あとで 拾った 人（トキネは もう いない）
+const orn = {
+  upto: 'c8_solitus', flags: [ORN.start, ORN.half, ...Array.from({ length: 11 }, (_, i) => ORN.got(i + 1))], want: [ORN.got(12), ORN.done],
+  scene: (h) => h.talk('orn_12'), again: async (h) => { if (!await h.talk('orn_12')) await h.talk('c8r_statue_kai'); }, half: (h) => h.f(ORN.got(12)) && !h.f(ORN.done),
+};
 export const CASES = {
+  '第6章: 第2部の あとの 砂時計の かざり': orn,
   '第8章: 月の王宮の 手紙の お礼': letter('8a', 'c8_deep'),
   '第8章: 海底神殿の 手紙の お礼': letter('8b', 'c8_depth'),
   '第8章: 空中要塞の 手紙の お礼': letter('8c', 'c8_engine'),
@@ -87,6 +97,24 @@ for (const [name, K] of Object.entries(CASES)) {
     await cutAll({ ...K, half: () => true }, { two: true, who: 1, modes: ['late'] });
   });
 }
+
+test('第6章: かざりの お礼が まだの 時、手伝いの 人が 先に トキネに 話しても、お礼は リーダーに 残る', async () => {
+  const h = new Hand({ upto: 'c6_kanata', flags: [ORN.start, ...Array.from({ length: 6 }, (_, i) => ORN.got(i + 1))], want: [] }, 17400);
+  await h.start(true);
+  const n = (i) => (h.world.data.characters[h.ids[i]].items.find((e) => e.id === 'c6s_orn_brooch')?.n || 0);
+  const steps = (s, o) => JSON.stringify(SCRIPTS.c6_tokine(scriptCtx(s, o, h.world)));
+  assert.ok(!steps(h.bots[1].s, h.bot.s).includes('c6s_orn_brooch'), '手伝いの 人には 出ない');
+  assert.deepEqual([n(0), n(1), h.f(ORN.half)], [0, 0, false]);
+  await h.talk('tokine_c6');
+  assert.deepEqual([n(0), h.f(ORN.half)], [1, true]);
+});
+test('第3章: 竜が 目ざめた あとで 切れた 人が 村の ハクゲンに 話すと、頂上へ もどってから つづく', async () => {
+  const h = new Hand({ upto: 'c3_dragon', flags: [], guests: ['yukina'], want: [] }, 17400);
+  await h.start(false);
+  const st = dragonRest(scriptCtx(h.bot.s, h.bot.s, h.world), false);
+  assert.ok(st.findIndex((q) => q[0] === 'teleport' && q[1] === 'peak_top') < st.findIndex((q) => /氷がくだけちり/.test(q[2] || '')));
+  assert.ok(st.findIndex((q) => q[0] === 'teleport' && q[1] === 'peak_top') >= 0);
+});
 
 test('第9章: 夜より 先へ 進んだ 人は、ちょうちんの しるしが 残って いても 目標が もどらない', async () => {
   const h = new Hand({ upto: C9A.night, flags: [C9A_PREP_ASK, ...C9A_LAMPS], want: [] }, 17400);
