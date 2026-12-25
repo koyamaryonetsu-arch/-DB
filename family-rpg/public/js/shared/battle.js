@@ -2454,7 +2454,7 @@ export class Battle {
     const r = t.resist.debuff ?? 1;
     const chance = (d.chance ?? 0.9) * r * (0.6 + 0.4 * powMult) * (t.boss ? 0.7 : 1);
     if (!this.rng.chance(chance)) {
-      ev.lines.push(`しかし${t.name}には効かなかった！`);
+      ev.lines.push(fmtLine(d.failMsg || 'しかし{t}には効かなかった！', c, t)); // failMsg … その 技だけの 文（第159回: サビマル）
       return;
     }
     // 2回目は さらに 下がる（2だんかいまで。stackBuff）。第50回 D4: 上の 職業の 技は 回数・だんかいが ふえる
