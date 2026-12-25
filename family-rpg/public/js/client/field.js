@@ -78,7 +78,7 @@ import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOn
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { FD_LIST } from '../shared/data/family-dungeon.js';
 import { fdProp, isFdProp } from './render/fd-props.js'; // 家族ダンジョン
-import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
+import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook, drawLit2D, drawLit3D } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
@@ -1429,10 +1429,11 @@ export class Field {
       ctx.fillRect(0, 0, this.vw, this.vh);
       // あかりの まわりは すこし あかるく
       ctx.globalCompositeOperation = 'lighter';
+      drawLit2D(this, camX, camY, na);
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const id = m.tiles[y * m.w + x];
         // 町の あかり・家の 入り口から もれる 光
-        const rr = NIGHT_GLOW[id] || (this.glowOf(x, y)?.d3 ? 0 : this.glowAt(x, y));
+        const rr = this.glowOf(x, y)?.off ? 0 : NIGHT_GLOW[id] || this.glowAt(x, y);
         if (rr) {
           const R = rr * 40;
           const g = ctx.createRadialGradient(x * TS + 8 - camX, y * TS + 6 - camY, 1, x * TS + 8 - camX, y * TS + 6 - camY, R);
@@ -1645,11 +1646,12 @@ export class Field {
         ctx.fillStyle = w;
         ctx.fillRect(px - r, py - r, r * 2, r * 2);
       };
+      drawLit3D(this, ctx, P, na);
       const x0 = Math.max(0, Math.floor(this.me.x - 18)), x1 = Math.min(m.w - 1, Math.floor(this.me.x + 18));
       const y0 = Math.max(0, Math.floor(this.me.y - 14)), y1 = Math.min(m.h - 1, Math.floor(this.me.y + 20));
       for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
         const id = m.tiles[yy * m.w + xx];
-        const rr = NIGHT_GLOW[id] || this.glowAt(xx, yy);
+        const rr = this.glowOf(xx, yy)?.off ? 0 : NIGHT_GLOW[id] || this.glowAt(xx, yy);
         if (!rr) continue;
         const p = P(xx + 0.5, yy + 0.7, id === T.DOOR ? 0.6 : NIGHT_GLOW[id] ? 1 : 0.45);
         lamp(p.x, p.y, 2.6 * rr * p.k, na * 2 * (rr < 1 ? 0.6 : 0.95), NIGHT_GLOW[id] ? GLOW_WARM : this.glowColor(xx, yy));

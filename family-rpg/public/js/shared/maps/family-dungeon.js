@@ -200,9 +200,9 @@ export function attachFamilyDungeon(maps, open = FAMILY_DUNGEON_OPEN) {
   ow.fdProps = [prop('fdgate', 'fd_p_gate', cx, G.y + 0.9, k), prop('fdsign', 'fd_p_sign', G.sign[0], G.sign[1], G.sign[2])];
   ow.fdSolid = new Set([...G.solid.map((x) => `${x},${G.y}`), ...G.signSolid.map(([x, y]) => `${x},${y}`)]);
   for (const d of [-1, 0, 1]) { ow.tiles[G.y * ow.w + G.x + d] = T.STONE_PATH; ow.warps.push({ x: G.x + d, y: G.y, noMark: true, to: { ...FD_IN, dir: 'up' } }); }
-  const lit = (x, y, r, col, d3) => ({ x, y, r, col, d3 }), WARM = [255, 214, 130], [, [sx, sy]] = G.signSolid; // d3 … 2.5D だけの 明かり（2D では 重なって 白く とぶ）
-  ow.nightGlow = [...(ow.nightGlow || []), lit(G.x - 2, G.y - 1, 0.9, [255, 160, 120]), lit(G.x + 2, G.y - 1, 0.9, [150, 190, 255]), lit(G.x, G.y - 1, 1.3, WARM), lit(sx, sy - 1, 0.9, WARM),
-    lit(G.x, G.y, 1, [220, 170, 255], 1), lit(G.x, G.y - 2, 1.3, WARM, 1), lit(G.x - 1, G.y - 2, 0.9, WARM, 1), lit(G.x + 1, G.y - 2, 0.9, WARM, 1), lit(G.x, G.y + 1, 1.1, WARM, 1), lit(sx, sy, 0.9, WARM, 1)];
+  // 夜: 門と 看板は 絵ごと 光る（lit。client/qv-scene-view.js の drawLit）。前の 地面にも 明かり。後ろの 建物の 中の ランプは、屋根の 上に 光が 出るので 消す（off）
+  for (const q of ow.fdProps) q.lit = 1;
+  ow.nightGlow = [...(ow.nightGlow || []), { x: G.x, y: G.y + 1, r: 1.1, col: [255, 214, 130] }, { x: 60, y: 28, off: 1 }, { x: 51, y: 28, off: 1 }];
   ow.marks = [...(ow.marks || []), { x: G.x, y: G.y, kind: 'famdun', name: FD_GATE_NAME }];
   return maps;
 }

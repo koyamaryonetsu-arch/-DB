@@ -2747,7 +2747,7 @@ export function renderMiniMap(game, canvas, full = false) {
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
   if (full) {
-    for (const p of m.id === 'overworld' ? [...Object.values(PLACES), ...(m.marks || []).map((b) => ({ ...b, w: 1, h: 1 }))] : m.labels || []) {
+    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
       if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
@@ -2880,7 +2880,9 @@ function drawQuestMarks(game, ctx, canvas, x0, y0, pxPer, full, taken = []) {
   if (outs.length) drawEdges(ctx, outs, canvas, pulse, shown);
   for (const m of [...shown].reverse()) drawMark(ctx, m.kind, m.px, m.py, R, { n: m.n, pulse, pin: m.pin });
   drawMark(ctx, 'me', me.px, me.py, R, { dir: f.me.dir });
-  if (full) drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken);
+  // わいわいの門の 名前は、クエストの しるしや ほかの 名前と 重ならない 所へ（先に 場所を とる）
+  const gates = (f.map.marks || []).filter((b) => f.isExplored(b.x, b.y)).map((b) => ({ kind: 'gate', label: b.name, px: at(b.x + 0.5, 0).px, py: at(0, b.y + 0.5).py }));
+  if (full) drawMarkNames(ctx, [...gates, ...shown], me, R, W, H, pxPer, taken);
 }
 // ふちの 矢印（小さい 地図）
 function drawEdges(ctx, outs, canvas, pulse, shown) {
@@ -2925,7 +2927,7 @@ function drawMarkNames(ctx, shown, me, R, W, H, pxPer, taken) {
     const spots = [[m.px + g, m.py - size / 2], [m.px - g - w, m.py - size / 2], [clampX(m.px - w / 2), m.py - R * 1.4 - size], [clampX(m.px - w / 2), m.py + R * 1.4], [clampX(m.px + g * 0.6), m.py - R * 1.3 - size], [clampX(m.px + g * 0.6), m.py + R * 1.2]];
     const inside = spots.map(([x, y]) => [x, y, w, size + 1]).filter((q) => q[0] >= 1 && q[1] >= 1 && q[0] + w <= W - 1 && q[1] + size <= H - 1);
     const b = inside.find((q) => !hit(q, R * 0.55)) || inside.find((q) => !hit(q))
-      || (m.kind === 'main' || m.kind === 'fam' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
+      || (m.kind === 'main' || m.kind === 'fam' || m.kind === 'gate' ? [clampX(m.px + g), Math.max(1, Math.min(H - size - 2, m.py - size / 2)), w, size + 1] : null);
     if (!b) continue;
     boxes.push(b);
     mapText(ctx, label, b[0], b[1] + size * 0.88, MARK_TEXT[m.kind]);
