@@ -5,6 +5,7 @@ import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { MONSTERS } from '../public/js/shared/data/monsters.js';
 import { FAMILY_DUNGEON_OPEN, FD_LIST, FD_BOSS, FD_HALLS, FD_LOBBY, FD_DOORS, clearedOf, markClear, openStar, needText, fdEnc, FD_ROOMS, pickRooms, roomKey } from '../public/js/shared/data/family-dungeon.js';
 import { FD_GATE, FD_IN, FD_OUT, HALL_ROOM, LOBBY_ROOM, attachFamilyDungeon } from '../public/js/shared/maps/family-dungeon.js';
+import { SD_DOOR } from '../public/js/shared/maps/secret-dungeon.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { startFdRun, fdInside } from '../public/js/shared/world/family-dungeon.js';
 import { newRunner, stepRunner } from '../public/js/shared/fd-chase.js';
@@ -21,18 +22,24 @@ test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑
   assert.ok(!Object.keys(MONSTERS).includes(FD_BOSS) && MONSTERS[FD_BOSS], '名前では 引ける');
   assert.ok(MAPS.famdun && MAPS[FD_HALLS[0]]);
 });
-test('旗が 開くと: 町の 広場に「わいわいの門」（人・店・しかけと ぶつからず、道も ふさがない）→ 広間 → 町へ', () => {
-  const ow = MAPS.overworld, m = { overworld: { ...ow, tiles: ow.tiles.slice(), npcs: ow.npcs.slice(), triggers: ow.triggers.slice(), warps: ow.warps.slice() } };
+test('旗が 開くと: 南門の 外、秘密のダンジョンの 右どなりに「わいわいの門」（人・しかけと ぶつからず、道も ふさがない・広場は そのまま）→ 広間 → 門の 前', () => {
+  const ow = MAPS.overworld, m = { overworld: { ...ow, tiles: ow.tiles.slice(), npcs: ow.npcs.slice(), triggers: ow.triggers.slice(), warps: ow.warps.slice(), signs: ow.signs.slice() } };
   attachFamilyDungeon(m, true);
-  const o = m.overworld, G = FD_GATE, inn = o.warps.filter((w) => w.to.map === FD_LOBBY), hall = m[FD_LOBBY];
-  assert.equal(inn.length, 3);
-  assert.ok(o.fdProps.length === 2 && o.marks[0].name && o.nightGlow.length);
-  const solid = [...o.fdSolid].map((k) => k.split(',').map(Number)), used = [...solid, ...inn.map((w) => [w.x, w.y])];
-  for (const [x, y] of used) for (const k of ['npcs', 'warps', 'signs', 'chests', 'boards', 'actions', 'sparkles']) assert.ok(!(ow[k] || []).some((n) => n.x === x && n.y === y), `${k} ${x},${y}`);
-  // 広場の どこへも、門と 看板が ない 時と 同じに 行ける
-  const reach = (mm) => { const seen = new Set(['56,40']), q = [[56, 40]]; while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) { const k = `${a},${b}`; if (a < 46 || a > 68 || b < 31 || b > 45 || seen.has(k) || isBlocked(mm, a, b, () => false)) continue; seen.add(k); q.push([a, b]); } } return seen; };
-  o.gateAt = undefined; const before = reach(ow), after = reach(o);
-  assert.deepEqual([...before].filter((k) => !after.has(k)).sort(), solid.map(([x, y]) => `${x},${y}`).filter((k) => before.has(k)).sort());
+  const o = m.overworld, G = FD_GATE, inn = o.warps.filter((w) => w.to.map === FD_LOBBY), hall = m[FD_LOBBY], sign = o.signs.filter((q) => !ow.signs.includes(q));
+  assert.deepEqual([inn.length, sign.length, o.fdProps.length, o.marks.length], [1, 1, 1, 1]);
+  assert.ok(G.y === SD_DOOR.y && G.x - SD_DOOR.x >= 4 && G.x - SD_DOOR.x <= 5);
+  const changed = Array.from(o.tiles).flatMap((t, i) => (t !== ow.tiles[i] ? [`${i % o.w},${Math.floor(i / o.w)}`] : []));
+  assert.deepEqual(changed, [`${sign[0].x},${sign[0].y}`], '変わる マスは 立て札だけ');
+  const solid = [...o.fdSolid].map((k) => k.split(',').map(Number)), used = [...solid, [G.x, G.y], [sign[0].x, sign[0].y]];
+  for (const [x, y] of used) {
+    assert.ok(!isBlocked(ow, x, y, () => false), 'もとは 草');
+    for (const k of ['npcs', 'warps', 'signs', 'chests', 'boards', 'actions', 'sparkles']) assert.ok(!(ow[k] || []).some((n) => n.x === x && n.y === y), `${k} ${x},${y}`);
+    assert.ok(!ow.triggers.some((t) => x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h));
+  }
+  // まわりの どこへも、門が ない 時と 同じに 行ける
+  const reach = (mm) => { const seen = new Set(['55,60']), q = [[55, 60]]; while (q.length) { const [x, y] = q.pop(); for (const [a, b] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) { const k = `${a},${b}`; if (a < 46 || a > 74 || b < 54 || b > 68 || seen.has(k) || isBlocked(mm, a, b, () => false)) continue; seen.add(k); q.push([a, b]); } } return seen; };
+  const before = reach(ow), after = reach(o);
+  assert.deepEqual([...before].filter((k) => !after.has(k)).sort(), [...solid.map(([x, y]) => `${x},${y}`), `${sign[0].x},${sign[0].y}`].sort());
   // 広間: 入った 所・帰る 所は 通れる、扉は 3マスずつ、出口は 町の 門の 前へ
   for (const [x, y] of [[FD_IN.x, FD_IN.y], [FD_IN.x, FD_IN.y - 2]]) assert.ok(!isBlocked(hall, Math.floor(x), Math.floor(y), () => false));
   assert.equal(hall.actions.filter((a) => /^fd_door/.test(a.script)).length, FD_DOORS * 3);
@@ -119,7 +126,7 @@ test('広間: 1人でも 見られる・遊ぶのは 2人から・鐘で 家族�
   await say(A, 5, 0); assert.equal(world.fdRuns?.size || 0, 0, '1人では 始まらない');
   assert.equal(A.s.map, FD_LOBBY);
   // 鐘 → 呼ばれた 家族が「行く」で 広間へ（パーティーにも 入る）
-  await say(A, 2, 6); assert.ok(B.s.fdCall, '呼ばれた');
+  await say(A, 3, 6); assert.ok(B.s.fdCall, '呼ばれた');
   B.send({ t: 'party', action: 'accept' }); await tick(world, bots);
   assert.deepEqual([B.s.map, B.s.partyId === A.s.partyId], [FD_LOBBY, true]);
   await say(A, 9, 0); assert.equal(world.fdRuns?.size || 0, 0, '？の 扉は 開かない');

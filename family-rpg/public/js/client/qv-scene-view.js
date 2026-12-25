@@ -240,20 +240,20 @@ export function addQs3D(f, out) {
     out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on || o.s === 'c15bx_puddle' ? { shadow: false } : {}) });
   }
 }
-// 夜に 絵ごと 光る かざり（fdProps の lit。わいわいの門・看板）
+// 夜に 絵ごと 光る かざり（fdProps の lit。わいわいの門）
 //   2.5D: 夜の 色の 紙から、絵の 形と まわりの 丸を ぬく（絵は 昼の 明るさの まま 見える。前の 人も じゃま しない）／2D: 絵を うすく 足す
 export function drawLit3D(f, ctx, P, na) {
   for (const o of f.map.fdProps || []) {
     if (!o.lit || !f.inSight(o.x, o.y, 7)) continue;
-    const c = spr(f, o), r = c.res || 1, p = P(o.x, o.y, 0), u = p.k / 16 * (o.k || 1), w = c.width / r * u, h = c.height / r * u, y = p.y - h + 2 * u, cy = y + h * 0.55, R = Math.max(w, h) * 0.85;
+    const c = spr(f, o), r = c.res || 1, p = P(o.x, o.y, 0), u = p.k / 16 * (o.k || 1), w = c.width / r * u, h = c.height / r * u, y = p.y - h + 2 * u, cy = y + h * 0.55, R = Math.max(w, h) * 0.8;
     const g = ctx.createRadialGradient(p.x, cy, R * 0.3, p.x, cy, R);
-    g.addColorStop(0, 'rgba(0, 0, 0, 0.62)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.addColorStop(0, 'rgba(0, 0, 0, 0.4)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.save();
     ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(p.x - R, cy - R, R * 2, R * 2);
     ctx.imageSmoothingEnabled = true; ctx.drawImage(c, p.x - w / 2, y, w, h);
     ctx.globalCompositeOperation = 'source-over';
     const q = ctx.createRadialGradient(p.x, cy, R * 0.2, p.x, cy, R);
-    q.addColorStop(0, `rgba(255, 226, 140, ${na * 0.36})`); q.addColorStop(1, 'rgba(255, 200, 120, 0)');
+    q.addColorStop(0, `rgba(255, 226, 140, ${na * 0.24})`); q.addColorStop(1, 'rgba(255, 200, 120, 0)');
     ctx.fillStyle = q; ctx.fillRect(p.x - R, cy - R, R * 2, R * 2);
     ctx.restore();
   }
@@ -265,9 +265,9 @@ export function drawLit2D(f, camX, camY, na) {
     const c = spr(f, o), r = c.res || 1, k = o.k || 1, X = o.x * 16 - camX, Y = o.y * 16 - camY, h = c.height / r * k, cy = Y - h * 0.45, R = Math.max(c.width / r * k, h) * 0.85, g = ctx.createRadialGradient(X, cy, R * 0.25, X, cy, R);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    g.addColorStop(0, `rgba(255, 205, 110, ${na * 0.3})`); g.addColorStop(1, 'rgba(255, 190, 90, 0)');
+    g.addColorStop(0, `rgba(255, 205, 110, ${na * 0.2})`); g.addColorStop(1, 'rgba(255, 190, 90, 0)');
     ctx.fillStyle = g; ctx.fillRect(X - R, cy - R, R * 2, R * 2);
-    ctx.globalAlpha = na * 0.9; ctx.translate(X, Y); ctx.scale(k, k); ctx.translate(-X, -Y);
+    ctx.globalAlpha = na * 0.7; ctx.translate(X, Y); ctx.scale(k, k); ctx.translate(-X, -Y);
     f.drawAt(c, o.x, o.y, camX, camY, false);
     ctx.restore();
   }

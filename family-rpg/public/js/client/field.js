@@ -246,10 +246,10 @@ function fdDoorSprite(kind) {
   if (doorCache.has(kind)) return doorCache.get(kind);
   const base = fdProp(kind), art = kind.split('_')[3] === 'o' && FD_LIST[+kind.split('_')[2]]?.art, m = art && (monSmall(art, 34, false) || monsterCanvas(art, 0, true));
   if (!m) return base;
-  const c = makeCanvas(base.width, base.height), x = c.getContext('2d'), r = base.res, k = Math.min(27 / m.width, 25 / m.height) * r;
+  const c = makeCanvas(base.width, base.height), x = c.getContext('2d'), r = base.res, k = Math.min(17 / m.width, 15.6 / m.height) * r;
   Object.assign(c, { res: r, sw: base.sw });
   x.drawImage(base, 0, 0); x.imageSmoothingEnabled = true;
-  x.drawImage(m, 32 * r - m.width * k / 2, 67 * r - m.height * k, m.width * k, m.height * k);
+  x.drawImage(m, 31 * r - m.width * k / 2, 47.4 * r - m.height * k, m.width * k, m.height * k);
   const q = m.getContext?.('2d')?.getImageData(m.width >> 2, m.height >> 1, m.width >> 1, 1).data;
   if (q && !q.some((v, i) => i % 4 === 3 && v)) return base; // まだ 描けて いない
   if (doorCache.size > 20) doorCache.clear();
@@ -1433,7 +1433,7 @@ export class Field {
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const id = m.tiles[y * m.w + x];
         // 町の あかり・家の 入り口から もれる 光
-        const rr = this.glowOf(x, y)?.off ? 0 : NIGHT_GLOW[id] || this.glowAt(x, y);
+        const rr = NIGHT_GLOW[id] || this.glowAt(x, y);
         if (rr) {
           const R = rr * 40;
           const g = ctx.createRadialGradient(x * TS + 8 - camX, y * TS + 6 - camY, 1, x * TS + 8 - camX, y * TS + 6 - camY, R);
@@ -1651,7 +1651,7 @@ export class Field {
       const y0 = Math.max(0, Math.floor(this.me.y - 14)), y1 = Math.min(m.h - 1, Math.floor(this.me.y + 20));
       for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
         const id = m.tiles[yy * m.w + xx];
-        const rr = this.glowOf(xx, yy)?.off ? 0 : NIGHT_GLOW[id] || this.glowAt(xx, yy);
+        const rr = NIGHT_GLOW[id] || this.glowAt(xx, yy);
         if (!rr) continue;
         const p = P(xx + 0.5, yy + 0.7, id === T.DOOR ? 0.6 : NIGHT_GLOW[id] ? 1 : 0.45);
         lamp(p.x, p.y, 2.6 * rr * p.k, na * 2 * (rr < 1 ? 0.6 : 0.95), NIGHT_GLOW[id] ? GLOW_WARM : this.glowColor(xx, yy));
