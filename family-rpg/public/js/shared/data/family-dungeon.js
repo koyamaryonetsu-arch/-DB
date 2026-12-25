@@ -17,7 +17,7 @@ export const FD_MAX = 5;
 //   need … ★1が ひらく 条件 [ダンジョン, ★]（なし … はじめから）。★2・★3は 同じ ダンジョンの 1つ 下の ★で ひらく
 //   ready … false の 間は 一覧に 出ない
 export const FD_LIST = [
-  { no: 0, id: 'chase', name: 'おいかけっこの洞窟', line: 'すばしっこい主を、みんなでつかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, ready: true },
+  { no: 0, id: 'chase', name: 'おいかけっこの洞窟', line: 'すばやい主を、つかまえよう！', art: 'fd_nushi', lv: [30, 90, 150], need: null, ready: true },
 ];
 export const FD_STARS = 3;
 export const fdOf = (id) => FD_LIST.find((d) => d.id === id) || null;
@@ -38,7 +38,7 @@ export function openStar(chars, d) {
   const n = d.need && fdOf(d.need[0]);
   return !d.need || (n && chars.some((c) => clearedOf(c, n) >= d.need[1])) ? 1 : 0;
 }
-export const needText = (d, star) => (star > 1 ? `「${d.name}」の${starMark(star - 1)}をクリアすると開く` : `「${fdOf(d.need?.[0])?.name}」の${starMark(d.need?.[1] || 1)}をクリアすると開く`);
+export const needText = (d, star) => (star > 1 ? `${starMark(star - 1)}をクリアすると開く` : `「${fdOf(d.need?.[0])?.name}」の${starMark(d.need?.[1] || 1)}をクリアすると開く`);
 
 // ごほうび（★ごと。どの ダンジョンも 同じ）。big … 1日 1回の 大きい ごほうび
 export const FD_PRIZES = [
@@ -72,7 +72,7 @@ export const ABILITIES_FD = {
   fd_scarf: { name: 'マフラーばたばた', kind: 'monster', mp: 0, target: 'enemies', effect: { type: 'status', status: 'blind', chance: 0.25, turns: [2, 2] }, cast: '{a}は、マフラーをばたばたさせて、砂ぼこりを上げた！', anim: 'breath', desc: '砂ぼこりで、みんなの目をくらませることがある。' },
 };
 // 人数ごとの 倍（1〜5人）×段の ちょうせい（1回の 戦いが 1〜2分。tools/sim-famdun.mjs）。人数と ★ だけで きまる
-const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = { 1: [2.2, 1.4], 2: [1, 1.15], 3: [0.9, 1.5] };
+const PEOPLE = { hp: [0.42, 1, 1.7, 2.1, 2.4], atk: [0.75, 1, 1.05, 1.1, 1.15] }, FIT = { 1: [1.7, 1.05], 2: [1, 1.15], 3: [0.9, 1.5] };
 const peopleOf = (id) => ({ hp: PEOPLE.hp.map((v) => v * FIT[id][0]), atk: PEOPLE.atk.map((v) => v * FIT[id][1]) });
 export const FIXED_FD = Object.fromEntries(FD_LIST[0].lv.flatMap((lv, i) => [0, 1].map((last) => [fdEnc(i + 1, last), {
   group: [[FD_BOSS, 1, 1]], bg: 'forest', bgm: last ? 'boss' : 'battle_strong', canFlee: false, boss: true, loseOk: true, famOnly: true, enemyLv: lv, enemyCurve: true, people: peopleOf(i + 1),

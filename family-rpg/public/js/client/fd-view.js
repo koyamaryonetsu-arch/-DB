@@ -13,7 +13,7 @@ const CSS = `
 .fd-photo .fp-row { position: absolute; left: 0; right: 0; bottom: 5%; display: flex; align-items: flex-end; justify-content: center; }
 .fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; animation: fdhop 0.7s ease-in-out infinite alternate; }
 .fd-photo .fp-p canvas { width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
-.fd-photo .fp-boss { position: absolute; right: -2%; bottom: 33%; width: 30%; transform: rotate(-8deg); }
+.fd-photo .fp-boss { position: absolute; right: 0; bottom: 34%; width: 27%; transform: rotate(-8deg); }
 .fd-photo .fp-boss canvas { width: 100%; height: auto; }
 .fd-photo .fp-name { margin-top: 4%; padding: 0 0.5em; border-radius: 1em; background: #fff; color: #4a3520; font-size: clamp(11px, 3.4vmin, 18px); font-weight: bold; white-space: nowrap; }
 .fd-photo .fp-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.6em; padding: 2.2% 1.5% 0; color: #4a3520; font-weight: bold; font-size: clamp(13px, 4vmin, 22px); }

@@ -12,14 +12,13 @@ import { jstDay } from '../data/missions.js';
 import { FD_NAME, FD_MAX, FD_LIST, FD_STARS, FD_HALLS, fdOf, isFdMap, openStar, clearedOf, markClear, needText, starMark, prizeOf } from '../data/family-dungeon.js';
 import { FD_OUT, HALL_ROOM } from '../maps/family-dungeon.js';
 import { partyOf } from './party.js';
-import { equipLook } from './world.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
-import { FD_HOOKS } from '../data/story-fd.js';
+import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
 
 const GUIDE = '案内人のポルカ';
 const NEAR = 12, SLOTS = 2;
 const EMPTY_MS = 3 * 60 * 1000; // だれも いなく なってから 忘れる まで
-export const FD_GAMES = {};
+export { FD_GAMES };
 const runsOf = (world) => (world.fdRuns ||= new Map());
 export const fdRunOf = (world, s) => { for (const r of world.fdRuns?.values() || []) if (r.ids.has(s.charId)) return r; return null; };
 export const fdInside = (world, run) => [...world.sessions.values()].filter((s) => s.inWorld && s.char && isFdMap(s.map) && run.ids.has(s.charId));
@@ -116,7 +115,7 @@ export function endFd(world, run, { ms } = {}) {
   }
   world.markDirty();
   const T = Math.max(0, Math.round(ms ?? world.now() - run.t0));
-  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: equipLook(s.char) })) };
+  run.hall = { ph: 'cheer', t: 0, ms: T, news, boxes: Math.max(1, list.length), open: {}, got: new Set(), people: list.map((s) => ({ n: s.char.name, look: s.char.look, job: s.char.job, eq: FD_HOOKS.look(s.char) })) };
   FD_GAMES[run.game].stop?.(world, run);
   list.forEach((s, i) => {
     const R = HALL_ROOM;
@@ -162,7 +161,7 @@ FD_HOOKS.gate = async (run) => {
     if (!d) return;
     const top = openStar(cs, d);
     if (!top) continue; // まだ（？？？）: 一覧へ もどる
-    const k = await pick(run, d.name, d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), line: `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0 } : { name: '？？？', line: needText(d, j + 1), off: 1 })), 'もどる');
+    const k = await pick(run, d.name, d.lv.map((lv, j) => (j < top ? { name: starMark(j + 1), art: d.art, line: `めやす　レベル${lv}`, done: clearedOf(s.char, d) > j ? 1 : 0 } : { name: '？？？', line: needText(d, j + 1), off: 1 })), 'もどる');
     if (k < 0 || k >= top) { if (run.aborted) return; continue; }
     (w.fdGo ||= []).push({ list: near(), id: d.id, star: k + 1, wait: 0 });
     return;

@@ -5,7 +5,8 @@ import { addScenes, arrowTo } from './qv-scenes.js';
 import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS_NAME, FD_MAME, fdEnc } from '../data/family-dungeon.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
 import { newRunner, stepRunner, ringOf } from '../fd-chase.js';
-import { FD_GAMES, fdRunOf, fdInside, putAt, seatOf, endFd } from './family-dungeon.js';
+import { FD_GAMES } from '../data/story-fd.js';
+import { fdRunOf, fdInside, putAt, seatOf, endFd } from './family-dungeon.js';
 import { startFixedBattle } from './battles.js';
 import { fullHeal } from '../stats.js';
 import { setupFd } from '../battle-fd.js';
@@ -42,6 +43,7 @@ function chase(g, dt, k, r, need) {
   if (r.ev === 'leap') { k.sfx('jump'); k.pop(r.x, r.y - 1.4, 'ぴょーん', 600); }
   return who;
 }
+const LONG = 110000;
 const CATCH = {
   start: openRoom,
   tick(g, dt, k) {
@@ -55,10 +57,12 @@ const CATCH = {
     const left = st.run.filter((r) => !r.got);
     if (left.length > n + 1) left[left.length - 1].got = true;
     if (!left.length) endRoom(g, k, 1);
+    // 長く なったら ここまで（失敗では ない。つかまえた 分だけ 主が よわみを 見せる）
+    else if (st.t > LONG) { const got = st.run.length - left.length; for (const r of left) { r.got = true; k.pop(r.x, r.y - 1, 'バイバーイ！', 1200); } endRoom(g, k, Math.max(0.3, got / st.run.length)); }
   },
   hud(g, k, s) {
     const st = g.st, left = st.run.filter((r) => !r.got), q = s && left.slice().sort((a, b) => dist(a, s) - dist(b, s))[0];
-    return { t: FD_ROOMS.catch.t, n: `あと${left.length}ひき`, s: st.t < st.hint || !q || dist(q, s) < 6 ? FD_ROOMS.catch.s : `${arrowTo(s, q)}　${FD_ROOMS.catch.s}` };
+    return { t: FD_ROOMS.catch.t, n: `あと${left.length}ひき`, s: left.some((r) => r.panic > 0 && s && dist(r, s) < 5) ? '今だ！　さわろう！' : st.t < st.hint || !q || dist(q, s) < 6 ? FD_ROOMS.catch.s : `${arrowTo(s, q)}　${FD_ROOMS.catch.s}` };
   },
   objs: (g) => g.st.run.filter((r) => !r.got).map((r) => runObj(r, FD_MAME)),
 };
@@ -131,6 +135,7 @@ const D = {
     if (st.ph === 'play') return GAMES[st.room].hud(g, k, s);
     if (st.ph === 'chase') {
       const b = st.boss, n = here(g).length, need = needOf(n, b.tire), c = Math.min(need, ringOf(b, here(g)).n), T = `${FD_BOSS_NAME}をつかまえろ！`;
+      if (b.panic > 0) return { t: T, n: '●'.repeat(need), s: '今だ！　さわろう！' };
       if (b.tire >= 0.99) return { t: T, n: '今だ！', s: 'へとへとだ！　さわろう！' };
       return { t: T, n: n > 1 ? '●'.repeat(c) + '○'.repeat(need - c) : '', s: `${s && dist(s, b) > 6 && st.t > st.hint ? `${arrowTo(s, b)}　` : ''}${n > 1 ? 'みんなで囲んで、さわろう！' : '追いかけて、つかれさせよう！'}` };
     }
