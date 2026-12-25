@@ -121,10 +121,13 @@ const FORMS = [
   ...[[{ heat16a: 'hot' }, 'hot'], [{ heat16a: 'cold' }, 'cold'], [{ rest16a: 1 }, 'calm']].map(([o, s]) => ['c16a_nobose', { c16aKind: 'nobose', ...o }, `c16a_nobose~${s}`]),
   ...[[{ crack16b: 1 }, 'crack1'], [{ crack16b: 2 }, 'crack2'], [{ crack16b: 2, down16b: 1 }, 'calm']].map(([o, s]) => ['c16b_dorodon', { c16bKind: 'dorodon', ...o }, `c16b_dorodon~${s}`]),
   ...[[{ hue16d: 'red' }, 'red'], [{ hue16d: 'blue' }, 'blue'], [{ steam16d: 1 }, 'steam'], [{ down16d: 1 }, 'calm']].map(([o, s]) => ['c16d_hiemoe', { c16dKind: 'hiemoe', ...o }, `c16d_hiemoe~${s}`]),
+  // 第159回: 第3章の ボス 4体
+  ...[['c17a_pikapikan', 'cleaner', { foam17: 2 }, 'foam'], ['c17a_pikapikan', 'cleaner', { rest17: 2 }, 'shine'], ['c17a_pikapikan', 'cleaner', { down17: 1 }, 'clean'], ['c17b_kazoeru', 'counter', { count17: 9 }, 'count'], ['c17b_kazoeru', 'counter', { rest17: 2 }, 'dizzy'], ['c17b_kazoeru', 'counter', { down17: 1 }, 'calm'],
+    ['c17c_tsumamia', 'claw', { held17: ['a0'] }, 'hold'], ['c17c_tsumamia', 'claw', { rest17: 2 }, 'drop'], ['c17c_tsumamia', 'claw', { down17: 1 }, 'calm'], ['c17d_zeroban', 'zero', { rest17: 1 }, 'oh'], ['c17d_zeroban', 'zero', { down17: 1 }, 'calm']].map(([sp, k, o, s]) => [sp, { c17Kind: k, ...o }, `${sp}~${s}`]),
   ...[[{ quake16c: 1 }, 'quake'], [{ rest16c: 1 }, 'calm']].map(([o, s]) => ['c16c_mofu', { c16cKind: 'mofu', ...o }, `c16c_mofu~${s}`]),
 ];
 const PLAIN = { c15c_cage: { c15cKind15: 'cage' } }; // ふだんの しるし（おりは いつも 大きい）
-const SCENE = ['c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）
+const SCENE = ['c17a_pikapikan~sleep', 'c15d_king~egg', 'c15c_barrel~back']; // 場面の 絵（戦いの 姿では ない）
 const { NOTE_COLORS } = await import('../public/js/shared/battle-c10d.js');
 const foe = (sp, o) => { const { veil, ...r } = o; return { id: 'e0', species: sp, side: 'enemy', alive: true, dead: 0, slot: 0, ...r, ...(veil ? { veil10: [NOTE_COLORS.findIndex((q) => q?.id === veil)] } : {}) }; };
 // どの 機械か: off … はじめから 今までの 絵・quit … とちゅうで こまかい 絵を やめた・fine … ふつうの 機械

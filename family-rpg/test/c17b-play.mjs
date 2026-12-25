@@ -4,6 +4,7 @@ import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
 import { step, quiet, joinParty, answers, stride, pathTo } from './qb-helpers.js';
 import { Bot } from './helpers.js';
+import { record, resume } from './c17-cuts.mjs';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
 import { C16A_LINE } from '../public/js/shared/maps/c16a-flags.js';
@@ -104,6 +105,15 @@ async function main(mode) {
     { const w = fixedWorld(17210), b = await person(w, 'ソラ', upto(C17B.wake)); await place(b, HALL, 32, 97); await step(w, [b], 2); b.send({ t: 'move', x: 32.5, y: 103.5, dir: 'down', moving: true, seq: b.s.posSeq }); assert.equal(b.s.map, HALL); const w2 = fixedWorld(17211), c = await person(w2, 'ソラ', C17B_LINE); await place(c, HALL, 32, 101); await stepOn(c, 32, 102); assert.equal(c.s.map, ROOM); }
     print(out);
   }
+  if (mode === 'moon') {
+    // 庭の 月・へこみ: 調べて いる 間、相棒は 横へ よける。相棒が いない 時は おかない
+    for (const pal of [true, false]) for (const [q, near, x] of [[Y.moons[0], [13, 6], 17.4], [Y.moons[1], [34, 6], 30.6], [Y.bump, [40, 27], 37.4]]) {
+      const w = fixedWorld(17240), b = await person(w, 'ソラ', upto(C17B.wake)); if (!pal) for (const f of Object.keys(b.s.char.flags)) if (/^c1[56]/.test(f)) delete b.s.char.flags[f];
+      await place(b, YARD, near[0], near[1], 'up'); const from = b.msgs.length; await examine(b, q.x, q.y); const l = steps(b, from), i = l.findIndex((e) => e[0] === 'actor' && e[1] === 'bd');
+      assert.equal(i >= 0, pal, `${q.x} 相棒 ${pal}`); assert.ok(l.some((e) => e[0] === 'say')); if (pal) { assert.equal(l[i][2].x, x); assert.ok(i < l.findIndex((e) => e[0] === 'say') && l.findIndex((e) => e[0] === 'remove') > i); assert.deepEqual(l.filter((e) => e[0] === 'guestHide').map((e) => e[1]), [true, false]); } assert.ok(!b.s.busy);
+    }
+    print({ moon: 1 });
+  }
   if (mode === 'cut') {
     // ア 印の どこからでも つづきに なる
     for (const [fl, map, near, p, end] of [
@@ -129,6 +139,16 @@ async function main(mode) {
     // 一番 奥の ゆりかごの とちゅう（文が ないので 時間で）
     { const w = fixedWorld(17217, { offline: false }); let a = await person(w, 'ソラ', upto(C17B.guess)); const b = await person(w, 'ママ'); await joinParty(w, a, b); await all([a, b], HALL, 32, 21); a.send({ t: 'move', x: 32.5, y: 19.5, dir: 'up', moving: true, seq: a.s.posSeq }); assert.ok(a.s.busy); cut(a); await until(w, [b], () => !b.s.busy, 1500); a = await back(a); await quiet(w, [a, b]); if (!a.s.char.flags[C17B.last]) { await all([a, b], HALL, 32, 21); await stepOn(a, 32, 19, { bots: [b] }); await quiet(w, [a, b]); } assert.ok(a.s.char.flags[C17B.last]); assert.ok(!w.runs.size); }
     print({ cut: 1 });
+  }
+  if (mode === 'cuts') {
+    const w0 = fixedWorld(17250), a = await person(w0, 'ソラ'), list = record(a); await whole([a], 0); assert.ok(list.length >= 14, `${list.length}`); let seed = 17251;
+    const make = async (q) => { const w = fixedWorld(seed++), b = await person(w, 'ソラ', q.flags); await place(b, q.map, Math.floor(q.x), Math.floor(q.y)); return b; }, one = (map, near, p) => (b) => go([b], map, near, p);
+    const n = await resume(list, make, [
+      [C17B.start, one(ROOM, { x: 13, y: 8 }, { x: R.back.x, y: R.back.y + 1 })], [C17B.found, one(HALL, H.arrive, { x: H.scene.x + 30, y: H.scene.y })],
+      [C17B.guess, async (b, c) => { for (const q of GUESS17B) { if (c.flags[q.mark]) continue; const p = cradle17(q.n), t = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => [p.x + x, p.y + y]).find(([x, y]) => !isBlocked(MAPS[HALL], x, y, b.world.hasFlagFn(b.s))); answers(b, [['だれの、ご先祖', () => q.show.indexOf(q.ans)]]); await place(b, HALL, t[0], t[1]); await step(b.world, [b], 3); await examine(b, p.x, p.y); assert.ok(c.flags[q.mark], q.mark); } await place(b, HALL, 32, 92); await until(b.world, [b], () => c.flags[C17B.guess]); await quiet(b.world, [b]); }],
+      [C17B.last, one(HALL, { x: H.stand1.x, y: 21 }, { x: H.stand1.x, y: H.lastScene.y })], [C17B.wake, one(YARD, { x: 24, y: 41 }, { x: 24, y: Y.scene.y })],
+      [C17B.act2, async (b, c) => { if (!c.flags[C17B_MARK.out]) return run([b]); await place(b, HALL, 32, 40); await until(b.world, [b], () => c.flags[C17B.act2]); await quiet(b.world, [b]); }],
+    ]); print({ saves: list.length, tries: n });
   }
   if (mode === 'lose') {
     const w = fixedWorld(17220), b = await person(w, 'ソラ', upto(C17B.last)); let n = 0; await place(b, YARD, 24, 41); await stepOn(b, 24, 39, { lose: (k) => k === BOSS && n++ === 0 }); await quiet(w, [b]); const c = b.s.char; assert.ok(c.flags[C17B_MARK.seen] && !c.flags[C17B.calm], '負けた'); assert.equal(c.objective, C17B_OBJ.voice);

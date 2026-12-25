@@ -4,7 +4,8 @@
 //     ・まだ 動いて いる 人は いつまでも 待つ（小さい 子の ペースで よい）。12びょう 動かない 人（手を はなした 人）は 卵番が 手を 引いて 来る。切れた 人・ほかの 地図の 人は 待たない
 import { addScenes, arrowTo } from './qv-scenes.js';
 import { runScript } from './scripts.js';
-import { family17, guessAsk, guessRight, guessWrong, C17B_RUN } from '../data/story-c17b.js';
+import { family17, guessAsk, guessRight, guessWrong, C17B_RUN, ASIDE17 } from '../data/story-c17b.js';
+import { buddyAt } from './c15a-steps.js';
 import { C17B, C17B_MAP } from '../maps/c17b-flags.js';
 import { C17B_MARK, GUESS17B, SHIP17 } from '../maps/c17b-names.js';
 import { HALL_POS17B as H, cradle17 } from '../maps/c17b-rows.js';
@@ -20,6 +21,7 @@ function finish(g, k, dt, id) {
 }
 
 // ───── ご先祖当て ─────
+export const HOLD17 = 45000; // 1人が えらんで いて よい 間（すぎたら、ほかの 家族も 当てられる）
 const SPOT = GUESS17B.map((q) => ({ ...q, ...mid(cradle17(q.n)) }));
 export const GUESS = { reach: 2, side: 2.1, up: 1.5 };
 const left = (g) => SPOT.filter((q) => !has(g, q.mark));
@@ -28,7 +30,7 @@ const GUESSING = {
   want: (c) => !!c.flags?.[C17B.found] && !c.flags?.[C17B.guess],
   init(g) { g.st = { on: new Map(), full: 0 }; },
   tick(g, dt, k) {
-    const st = g.st; for (const [n, id] of st.on) if (!g.people.some((s) => s.id === id && s.busy)) st.on.delete(n); // 切れた 人の 分は あける
+    const st = g.st; for (const [n, o] of st.on) if ((o.t += dt) > HOLD17 || !g.people.some((s) => s.id === o.id && s.busy && !s.away)) st.on.delete(n); // 切れた 人・えらばない まま 手を はなした 人の 分は あける
     if (!left(g).length) finish(g, k, dt, 'c17b_guess_event');
   },
   use(g, s, p, k) {
@@ -41,11 +43,11 @@ const GUESSING = {
         const n = GUESS17B.length - left(g).length; g.os.char.flags[q.mark] = true; k.sync(); await run.runSteps(guessRight(n)); return;
       }
     }], ['look']], s);
-    if (ok) g.st.on.set(q.n, s.id); return true;
+    if (ok) g.st.on.set(q.n, { id: s.id, t: 0 }); return true;
   },
   objs: (g) => SPOT.flatMap((q) => (has(g, q.mark) ? [{ id: `l${q.n}`, s: 'c17bx_glow', x: q.x, y: q.y + 0.3, z: 0.5 }] : q.show.map((v, i) => ({ id: `s${q.n}_${i}`, s: `c17bx_sh_${v}`, x: q.x + (i - 1) * GUESS.side, y: q.y - 0.1, z: GUESS.up })))),
   glow: (g) => left(g).map((q) => [q.x, q.y, 2.6]),
-  tag(g, s) { const q = left(g).find((c) => dist(c, s) < GUESS.reach + 0.4); return q ? [q.x, q.y - 0.6, `${q.n}番　だれの、ご先祖？`] : null; },
+  tag(g, s) { const q = left(g).find((c) => dist(c, s) < GUESS.reach + 0.4); return q ? [q.x, q.y - 3.1, `${q.n}番　だれの、ご先祖？`] : null; },
   hud(g, k, s) {
     const l = left(g), a = SPOT.length - l.length, h = { t: 'ご先祖当て', n: `${a}／${SPOT.length}`, g: a / SPOT.length, c: '#ffc878' }; if (!s || !l.length) return h;
     const q = l.reduce((m, c) => (!m || dist(c, s) < dist(m, s) ? c : m), null), t = dist(q, s) < 5 ? 'だれに、似ているかな？' : l.length === 1 ? 'あと一つで、全部の明かりがつく' : '影の形を、よく見よう';
@@ -105,4 +107,6 @@ const RUNNING = {
 };
 // いま 走って いる 家族が いるか（鉄の 森の 場面の 線は、その間 ひらかない）
 C17B_RUN.busy = (world, owner) => { const g = world?.qvScenes?.get(`${owner?.char?.id}:c17b_run`); return !!g && !g.dead && g.people.some((s) => !s.away); };
+// 庭の 月: 相棒が 近くに いるか
+ASIDE17.pal = (world, people) => people.some((s) => buddyAt(world, s) > 0);
 addScenes({ c17b_guess: GUESSING, c17b_run: RUNNING });

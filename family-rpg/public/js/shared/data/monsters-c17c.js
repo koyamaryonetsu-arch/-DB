@@ -14,7 +14,7 @@ export const C17C_MEDAL = { [C17C_TSUMA]: 'boss_c17c_tsumamia' };
 //   claw … drop よばない 時の ダメージ（最大HP の わりあい）
 //   rest … 荷物の 下に いる 番の 数・restWait・rested・few・bare・solo・monK … ピカピカンと おなじ
 const TSUMA = {
-  kind: 'claw', warn: { first: 2, every: 3, wait: 420 }, claw: { drop: 0.3 }, big: 1, rest: 3, restWait: 110, rested: 1.9,
+  kind: 'claw', warn: { first: 2, every: 3, wait: 420 }, claw: { drop: 0.42 }, big: 1, rest: 2, restWait: 110, rested: 1.9,
   few: { hp: [0.85, 0.72, 0.8, 0.92, 0.88], atk: [1, 0.9, 0.92, 1, 1] },
   bare: { hp: [0.55, 0.68], atk: [0.9, 1] },
   solo: { hp: 0.36, atk: 1 },
@@ -37,8 +37,8 @@ export const MONSTERS_C17C = {
 
   // ── ボス「ツマミーア」（海岸の 空）──
   [C17C_TSUMA]: {
-    name: 'ツマミーア', lv: 178, hp: 54000, mp: 9999, str: 3200, def: 660, agi: 340, mag: 1750, exp: 190000, gold: 59000,
-    speed: 4.8, race: 'dragon', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2.6, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.45 },
+    name: 'ツマミーア', lv: 178, hp: 43500, mp: 9999, str: 3200, def: 660, agi: 340, mag: 1750, exp: 190000, gold: 59000,
+    speed: 4.8, race: 'dragon', size: 'l', boss: true, turns: 1, hit: 'smash', region: 8, spdK: SPDK, dmgK: { k: 2, few: [0.95, 1, 1, 1, 1], bare: [0.64, 0.82], solo: 0.45 },
     drops: { bonus: ['c17c_tag', 'star_iron'], medal: C17C_MEDAL[C17C_TSUMA] }, resist: RES({}), c17: TSUMA,
     actions: [{ w: 3, id: 'm17t_poke' }, { w: 2, id: 'm17t_pile', cond: 'notRecent:m17t_pile' }, { w: 1, id: 'm17t_wind', cond: 'notRecent:m17t_wind' }],
     desc: '大きなつめで、何でもつまむ、空の運び手。まじめで、丁寧。荷物を落としたことは、一度もない。今日までは。',

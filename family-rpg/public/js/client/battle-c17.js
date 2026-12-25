@@ -10,6 +10,8 @@ import { P } from './render/skfx-k1-kit.js';
 import './render/skfx-m15-props.js';
 import './render/skfx-m15b-props.js';
 import './render/skfx-m15c-props.js';
+import './render/skfx-m15d-props.js';
+import { drawFriend17, friendIn17, nameBack17, numbers17, tagWho17, warmFriend17, zeroPick17 } from './battle-c17d.js';
 import { TRAP_LABEL, NO_REACH_TRAPS } from './battle-earth.js';
 import { warmArt } from './render/skfx-m10.js';
 import { MONS, fineOf } from './render/mon-fine-cache.js';
@@ -17,7 +19,7 @@ import { MONS, fineOf } from './render/mon-fine-cache.js';
 export const C17_RAISE = 'c17raise', C17_SAY = 'c17say', C17_CALL = 'c17call';
 const SEND = { [C17_RAISE]: RAISE, [C17_SAY]: SAY, [C17_CALL]: CALL };
 export const C17_CMDS = new Set(Object.keys(SEND)); // ある 時は カーソルを はじめから ここ（battle.js の cmdAt）
-export const C17_POSES = { cleaner: ['foam', 'shine', 'clean'], counter: ['count', 'dizzy', 'calm'], claw: ['hold', 'drop', 'calm'] };
+export const C17_POSES = { cleaner: ['foam', 'shine', 'clean'], counter: ['count', 'dizzy', 'calm'], claw: ['hold', 'drop', 'calm'], zero: ['oh', 'calm'] };
 // つままれた 人の まどの しるし「荷物　4」（地われと おなじ data-trap）・「手をのばす」は 出さない
 const CLAW = 'c17claw';
 TRAP_LABEL[CLAW] = '荷物';
@@ -89,6 +91,28 @@ const KIT = {
     },
     down: 'つめが、そっと開いた',
   },
+  // ゼロバン: 番号札の 人の 名前が 番号に なる（人の まど … battle-c17d.js）
+  zero: {
+    mark: (c) => (c.hush17 ? null : c.rest17 ? { text: 'びっくり中：今だ！', col: NOW, art: 'bigstar' } : c.tags17?.length ? { text: `「${c.nums17[0]}番」の名前をよぼう`, col: ['#34406c', '#f4f6ff'], art: 'm15dfuda' } : (c.big17 || []).length > 1 ? { text: 'みんなの技が大：今だ！', col: NOW, art: 'bigstar' } : null),
+    state: (c, me) => (c.hush17 ? 'hush' : `${c.rest17 ? 'rest' : ''}${(c.tags17 || []).includes(me) ? 'me' : ''}${(c.tags17 || []).join()}`),
+    items: (c, me, scene) => {
+      if (c.hush17) return { items: [], info: '…とても、静かだ。小さな声が、聞こえる気がする…。' };
+      if ((c.tags17 || []).includes(me)) return { items: [], info: '番号のままだと、力が半分だ！名前をよばれるまで、守りや回復をしよう！' };
+      const who = tagWho17(scene, c, me);
+      if (!who.length) return { items: [], info: c.rest17 ? 'びっくりして、動けない！今のうちに、思い切り攻撃しよう！' : '' };
+      return { items: [item('名前をよぶ', C17_CALL, who.length > 1 ? `${who.length}人` : '')], info: `${who[0].name}の「名前をよぶ」と、札が外れて、次の技が大きくなるぞ！` };
+    },
+    say: (ev, warn, good, scene) => {
+      if (ev.c17dKyu) { nameBack17(scene, ev.c17dKyu.id, 1); return true; }
+      if (ev.c17dFriend) { friendIn17(scene, ev.c17dFriend); return good(`${ev.c17dFriend.name}が来てくれた！`, 'buff'); }
+      if (ev.c17dCall) { nameBack17(scene, ev.c17dCall.who); return true; }
+      if (ev.c17dKeep) { nameBack17(scene, ev.c17dKeep.who); return true; }
+      if (ev.c17dStage) return ev.c17dStage.n === 1 ? warn('なぜ、呼ぶのですか', 'buff') : warn('全員に、番号を…', 'buff');
+      if (ev.c17dTag) return warn('番号札！名前をよぼう！');
+      return false;
+    },
+    down: '札が、もう、くっつかない',
+  },
 };
 
 // いまの 札。ない 時 null
@@ -119,12 +143,14 @@ export function c17Draw(scene, x, m, c, px, py, w, h, base) {
   const K = KIT[c.c17Kind], now = (scene?.time ?? 0) / 1000, cx = px + w / 2;
   if (scene) {
     boxes(scene, c);
+    if (c.c17Kind === 'zero') { numbers17(scene, c); warmFriend17(scene, c); }
     refresh17(scene, c);
     if (c.held17) TRAP_LABEL[CLAW] = `荷物　${c.num17}`;
     // 先に 絵を たのむ（技の とちゅうで 止まらない・姿が おくれない ように）
     if (!scene.c17Warm && now > 1) { scene.c17Warm = 1; warmArt(c.species, [0]); }
     if (now > 3 && !scene.c17Pose) { scene.c17Pose = 1; for (const k of C17_POSES[c.c17Kind]) if (MONS.on() && fineOf(`${c.species}~${k}`)) MONS.battle(`${c.species}~${k}`, 0); }
   }
+  if (c.c17Kind === 'zero' && scene) { drawFriend17(scene, x, py, h, base); scene.c17At = { m: x.getTransform?.(), w, base }; if (scene.c17Name?.big) return; }
   const k = c17Mark(c);
   if (!k) return;
   const top = Math.max(18, py + 2);
@@ -153,8 +179,9 @@ export function c17CmdItems(scene, a) {
   return g && !g.down17 ? KIT[g.c17Kind].items(g, a.id, scene) : { items: [], info: '' };
 }
 export function c17CmdPick(scene, a, value) {
-  void a;
   if (!C17_CMDS.has(value)) return false;
+  const g = value === C17_CALL && bodyOf(scene);
+  if (g?.c17Kind === 'zero' && zeroPick17(scene, g, a, SEND[value])) return true;
   scene.send({ type: 'ability', id: SEND[value] });
   return true;
 }

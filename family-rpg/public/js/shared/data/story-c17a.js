@@ -265,7 +265,7 @@ const pikaEvent = (x) => (x.flag(C17A_MARK.calm) ? cleanScene() : [...(x.flag(C1
 
 // ───── 5 卵番の 部屋 ─────
 const E = { x: R.seat.x + 0.5, y: R.seat.y + 0.5 }, BK = [R.basket.x + 0.5, R.basket.y + 0.5], LN = [R.lines.x + 0.5, R.lines.y + 2.4], HO = [R.hole.x + 0.5, R.hole.y + 0.5];
-export const TUCK17 = { seat: E, umb: [E.x - 1.7, E.y + 0.5], buddy: [E.x + 1.9, E.y + 0.2] }; // 毛布を かける 所（world/qv-scenes-c17a.js も つかう）
+export const TUCK17 = { seat: E, umb: [E.x - 2.7, E.y + 0.3], buddy: [E.x + 2.4, E.y + 0.2] }; // 毛布を かける 所（world/qv-scenes-c17a.js も つかう）
 const fly = (up) => [kp('_fly', ...HO), mv('kp', ...HO, 3, { lift: up ? 8 : 0, keepDir: true })];
 const workScene = () => [
   ['bgm', null], ['fade', 'out'], ['teleport', ROOM, R.stand.x, R.stand.y, 'up'], ['look', HO[0] + 1, HO[1] + 1.4], bd(R.stand.x - 3, R.stand.y + 0.6, 'up'), kp('', BK[0] - 1.2, BK[1] + 0.2, 'right'), act('eg', 'c17x_egg', BK[0], BK[1] - 0.1, 'down', { lift: 0.3, shadow: false }), ['fade', 'in'], w(700),
@@ -293,7 +293,7 @@ const workScene = () => [
   ['wait', 3200, true], kp('_sit', LN[0] + 1.4, LN[1]), sfx('c15c_tap'), act('um', 'c17x_umb', LN[0] + 3.2, LN[1] + 0.5), ...N('ぺたん。\n四角い体が、床に座った。'),
   ...S(NO, 'おい。大丈夫か。'),
   ...S(KP, '…立ち方を、忘れました。'),
-  mv('bd', LN[0] + 0.1, LN[1] + 0.2, 2), ['face', 'bd', 'down'], sfx('c15_stomp'), ...N('{buddy}がとなりに来て\nすとん、と座った。'),
+  mv('bd', LN[0] - 0.8, LN[1] + 0.2, 2), ['face', 'bd', 'down'], sfx('c15_stomp'), ...N('{buddy}がとなりに来て\nすとん、と座った。'),
   w(900), sfx('c15b_rustle'), ...N(`${KP}は、線の一番後ろに\n丸を、一つ書いた。`),
   ...S(KP, '今夜は、数えなくても、\nいい夜です。'),
   kp('_sleep', LN[0] + 1.4, LN[1]), w(1200), ...N('すう。…すう。'),

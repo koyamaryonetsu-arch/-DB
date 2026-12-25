@@ -139,7 +139,7 @@ const lastScene = () => {
 
 // ───── 3 船の 庭 ─────
 const G = { x: Y.stand.x, y: Y.stand.y }, GK = [G.x + 2.4, G.y - 1.6], GB = [G.x + 0.5, Y.slab.y + 2.4];
-const yardStage = (...more) => [['fade', 'out'], ['guestHide', false], ['teleport', YARD, G.x, G.y, 'up'], ['look', G.x + 0.5, G.y - 2.6], kp('', ...GK), ...more, ['fade', 'in'], w(500)];
+const yardStage = (...more) => [['fade', 'out'], ['guestHide', false], ['teleport', YARD, G.x, G.y, 'up'], ['hideNpc', 'c17b_keeper2'], ['look', G.x + 0.5, G.y - 2.6], kp('', ...GK), ...more, ['fade', 'in'], w(500)];
 // 昔の 夜（せりふは 遠い 声だけ）
 const pastScene = () => {
   const { leaf: L, rock: O } = Q, sx = L.x + 4.6, sy = L.y + 0.4, boat = (s, x) => act('lf', `c17bx_boat${s}`, x, sy, 'down', { shadow: false });
@@ -207,9 +207,9 @@ const voiceScene = (cont) => [
   ...S(NO, '待て。\n本人たちに、聞いたのか。'),
   hush(1500), sfx(PON),
   ...S(SV, '1024。\nゆりかごへ、どうぞ。'),
-  ['look', G.x + 0.5, G.y - 0.6], bd(...GB, 'down'), ['move', 'bd', [[G.x - 1.6, G.y - 0.6], [G.x - 1, G.y + 1.9], [G.x + 0.5, G.y + 1.9]], { speed: 5 }], ['face', 'bd', 'up'], sfx('c15_kyu'),
+  ['look', G.x + 0.5, G.y - 0.6], bd(...GB, 'down'), ['move', 'bd', [[G.x - 1.6, G.y - 0.6], [G.x - 1.2, G.y - 0.5], [G.x + 0.5, G.y - 0.5]], { speed: 5 }], ['face', 'bd', 'down'], ['face', 'me', 'down'], sfx('c15_kyu'), // 小さな 人の うしろに、大きな 体（ぜんぶ 見えて いる）
   named((n) => N(`{buddy}が、${n}の\n後ろにかくれた。`)), hush(900), ...N('…全部、見えている。'),
-  mv('kp', G.x + 1.6, G.y - 1.4, 3), mv('kp', G.x + 0.5, G.y - 1.9, 3), kp('_hold', G.x + 0.5, G.y - 1.9, 'up'), hush(700),
+  mv('kp', G.x + 2.8, G.y + 1.4, 3.4), mv('kp', G.x + 1.7, G.y + 1.8, 3), kp('', G.x + 1.7, G.y + 1.8, 'down'), hush(700), // みんなの 前に 立つ
   ...S(KP, 'この子は、\n1024では、ありません。'),
   hush(1700),
   ...S(KP, '{buddy}、です。'),
@@ -281,6 +281,15 @@ const countEvent = (x) => [...(x.flag(C17B_MARK.won) ? calmScene() : [...(x.flag
 const chain = (first) => [...first, ...countScene(true), ...fight(), ...wakeScene(true)];
 
 // 走る 間の 帯の 文（遊びは world/qv-scenes-c17b.js）
+// 庭の 月・へこみ: 調べて いる 間、ついて 来る 相棒は 横へ よける（絵を かくさない）。相棒が いない 時は 何も おかない（pal は world/qv-scenes-c17b.js）
+export const ASIDE17 = { pal: () => false };
+const MOONS = [{ to: 24, bd: [17.4, 8.6, 'left'] }, { to: 99, bd: [30.6, 8.6, 'right'] }], BUMP = [{ to: 99, bd: [37.4, 28.8, 'right'] }];
+export const ASIDE_SPOTS = [...MOONS, ...BUMP].map((q) => q.bd);
+const aside = (spots, steps) => [['call', async (run) => {
+  const s = run.everyone[0], q = spots.find((p) => (s?.x ?? 0) < p.to); if (!s || !ASIDE17.pal(run.world, run.everyone)) return run.runSteps(steps);
+  await run.runSteps([['guestHide', true], bd(...q.bd), ...steps, ['remove', 'bd'], ['guestHide', false]]);
+}]];
+
 export const C17B_RUN = {
   pon: PON, name: (n) => `${KP}「${n}！　右です！」`, nocto: [`${KP}「ノクト！　上！」`, 'ごつん。', `${NO}「もっと、早く言え！」`], hands: `${KP}「スピカ！　チズ！　手を！」`, pal: `${KP}「{buddy}！　こっちです！」`,
   one: [`${SV}「1。」`, `${SV}「…1。」`, `${SV}「……1。」`], wait: '船が、待ってくれているみたいだ', carry: `${KP}が、手を引いて来た`, busy: () => false,
@@ -355,8 +364,8 @@ export function c17bScripts(open) {
     c17b_x_light: hint('丸い明かりが、付いてくる。\n足元を、照らしてくれるらしい。'),
     // 船の 庭
     c17b_x_grass: hint('さわると、ほんの少し温かい。\nふるさとの、におい。…だれかの。'),
-    c17b_x_moon: hint('手を伸ばすと、さわれた。\n…けっこう、低い。'),
-    c17b_x_bump: on(() => [...N('空に、小さなへこみがある。'), ...S(NO, '…見るな。')]),
+    c17b_x_moon: on(() => aside(MOONS, N('手を伸ばすと、さわれた。\n…けっこう、低い。'))),
+    c17b_x_bump: on(() => aside(BUMP, [...N('空に、小さなへこみがある。'), ...S(NO, '…見るな。')])),
     c17b_x_robo: hint('花に、水をやっている。\n花も、おじぎをした。'),
     c17b_x_bug: hint('花を一つかかえて、飛んでいる。\nとなりの花壇へ、お引っ越しらしい。'),
     c17b_x_slab: hint('大きな竜と、小さな人が三人。\nみんな、同じ方を見て笑っている。'),

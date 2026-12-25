@@ -20,5 +20,5 @@ export const C17C_BATTLE = { tsuma: 'c17c_tsumamia' }; // つめの 運び手 �
 export const C17C_TABLE = { land: 't17c_land' }; // 番号の 大地
 export const C17C_LV = { land: 176, tsuma: 178 };
 export const C17C_BG = { land: 'c17c_land', sky: 'c17c_sky' };
-// 店の ランク 25（data/items-c17c.js の C17C_SHOP_ADD。どの 店に ならべるかは 物語の 係）・合わせの品が 作れる ように なる 印（第2幕 クリア ＝ 第3幕が はじまる 条件）
-export const C17C_SHOP_OPEN = 'c17_act2';
+// 店の ランク 25（data/items-c17c.js の C17C_SHOP_ADD。太鼓の村の店 … maps/c15d.js。番号に ならない ただ 1つの 村）・合わせの品が 作れる ように なる 印 ＝ 野営地の 名前を よんだ
+export const C17C_SHOP_OPEN = C17C_CALLS.camp;

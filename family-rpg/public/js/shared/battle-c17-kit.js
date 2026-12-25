@@ -44,7 +44,6 @@ export const setBig = (b, id) => { b.c17.big[id] = 1; };
 export const isBig = (b, id) => !!b?.c17?.big?.[id];
 
 const CARE_NOW = new Set(['heal', 'revive', 'reviveAll']);
-export const careCmd = (b, cmd) => {
-  const a = cmd?.type === 'ability' ? ABILITIES[cmd.id] : null, e = partsOf(a?.effect)[0] || {};
-  return ((a && CARE_NOW.has(e.type)) || cmd?.type === 'item') && b.allies.some((x) => (!x.alive && !x.fled) || (x.alive && !x.status?.rift && x.hp / x.maxHp <= 0.5));
-};
+// 回復・生き返らせる 行動か
+export const healing = (cmd) => cmd?.type === 'item' || (cmd?.type === 'ability' && CARE_NOW.has((partsOf(ABILITIES[cmd.id]?.effect)[0] || {}).type));
+export const careCmd = (b, cmd) => healing(cmd) && b.allies.some((x) => (!x.alive && !x.fled) || (x.alive && !x.status?.rift && x.hp / x.maxHp <= 0.5));

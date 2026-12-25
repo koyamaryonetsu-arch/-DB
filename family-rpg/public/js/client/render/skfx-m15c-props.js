@@ -1,8 +1,9 @@
 // 第5部 第3章 第3幕「名前が消える朝」: 魔物・ボスの 技の「小物」と 景色（書きかたは skfx-m15b-props.js と おなじ。名前は m15c〜）※ ネタバレ注意
 // ・景色（BG）: 番号の 大地（m15cshiro。ぬる前の ぬり絵 … うすい 線と 白い 紙の 色）・海岸の 空（m15csora）
-import { mixHex, shape as shape0, fill, line, skyFill, ground, glow } from './axfx-o12-kit.js';
+import { mixHex, shape as shape0, fill, line } from './axfx-o12-kit.js';
 import { PROPS } from './skfx-k1-props.js';
 import { BG } from './skfx-k1-kit.js';
+import { C17_BG, drawC17Bg, drawC17FloorBg } from './c17-bg.js';
 
 const shape = (g, d, c, o = {}) => shape0(g, d, c, { hi: mixHex(c, '#ffffff', 0.5), lo: mixHex(c, '#30203c', 0.26), in: 0.16, ...o });
 const O = { lw: 0.9, e: 1.4 }, T = { lw: 0.6, e: 0.8 };
@@ -32,17 +33,6 @@ export const PROPS_M15C = {
 };
 Object.assign(PROPS, PROPS_M15C);
 
-const cloud = (g, x, y, k, a = 1) => { for (const [u, v, r] of [[-12, 0, 8], [0, -5, 11], [12, 0, 8]]) fill(g, `E${x + u * k} ${y + v * k} ${r * k} ${r * k * 0.8}`, '#ffffff', a); };
-Object.assign(BG, {
-  // 番号の 大地: 白い 紙の 色の 空と、線だけの 丘と 花
-  m15cshiro: (g) => {
-    skyFill(g, [[0, '#dce8f4'], [0.6, '#f4f4ec'], [0.75, '#fffaf0']]); const L = '#8c9cb0'; line(g, 'M-6 84Q40 44 92 82Q132 40 190 80Q226 56 264 78', L, 1.6, 0.7); line(g, 'M-6 95Q60 72 130 94Q190 74 264 92', L, 1.6, 0.7);
-    ground(g, 98, '#f4f4ec', '#d0d8dc'); for (let i = 0; i < 14; i++) { const x = 8 + i * 19, y = 106 + (i * 7) % 28; line(g, `M${x} ${y}L${x} ${y - 9}`, L, 1.2, 0.7); for (let k = 0; k < 5; k++) line(g, `M${x} ${y - 9}L${(x + Math.cos(k * 1.257) * 4).toFixed(1)} ${(y - 9 + Math.sin(k * 1.257) * 4).toFixed(1)}`, L, 1.2, 0.7); }
-    for (const [x, y, r] of [[36, 40, 7], [96, 26, 5], [170, 38, 8], [222, 22, 5]]) { fill(g, `E${x} ${y} ${r * 1.3} ${r}`, '#ffffff'); line(g, `M${x - r * 1.3} ${y}Q${x - r} ${y - r * 1.3} ${x} ${y - r}Q${x + r} ${y - r * 1.2} ${x + r * 1.3} ${y}Q${x + r} ${y + r} ${x} ${y + r}Q${x - r} ${y + r} ${x - r * 1.3} ${y}`, L, 1.3, 0.8); }
-  },
-  // 海岸の 空: 色の もどった 海の 上・白い 雲
-  m15csora: (g) => {
-    skyFill(g, [[0, '#4c9cdc'], [0.5, '#a8dcf4'], [0.75, '#fff4dc']]); glow(g, 214, 26, 60, '#fff8d0', 0.5); cloud(g, 44, 34, 1.3); cloud(g, 150, 22, 1); cloud(g, 224, 56, 1.1, 0.9); cloud(g, 96, 66, 0.8, 0.8);
-    ground(g, 98, '#54b8d8', '#2c6ca4'); for (let i = 0; i < 12; i++) line(g, `M${(i * 47) % 250} ${104 + (i * 11) % 34}q6 -3 12 0`, '#e8fcff', 1.8, 0.7);
-  },
-});
+// 景色は 戦いの 背景（c17-bg.js）と おなじ 絵（技に 入っても 場所が かわらない）
+const scene = (k) => (g) => { const d = C17_BG[k]; drawC17Bg(g, d, 84); drawC17FloorBg(g, d, 84); };
+Object.assign(BG, { m15cshiro: scene('c17c_land'), m15csora: scene('c17c_sky') });
