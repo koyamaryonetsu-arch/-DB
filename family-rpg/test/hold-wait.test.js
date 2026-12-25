@@ -4,6 +4,11 @@
 //   待つ → 後ろ・表・戦いに いない → どんな もどりかたでも 必ず もとの ならび・装備・HPで もどる
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { GameWorld } from '../public/js/shared/world/world.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
@@ -33,7 +38,7 @@ import { stepHazard, HEAT_GUARD } from '../public/js/shared/world/hazards.js';
 import { newCharacter } from '../public/js/shared/stats.js';
 import { T } from '../public/js/shared/tiles.js';
 import { DAY_MS } from '../public/js/shared/world/clock.js';
-import { Bot, tickN } from './helpers.js';
+import { Bot, tickN, freePort } from './helpers.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const UPTO = (f) => STORY_STEPS.slice(0, STORY_STEPS.indexOf(f) + 1);
@@ -598,4 +603,24 @@ test('わなの ダメージは 受けない／家族の うつし・モンス�
   assert.equal(h3.bot.party.hold.species, 'pururin');
   await step(h3.bot, h3.P.step);
   isBack(h3, b3, '魔物');
+});
+
+test('家族サーバーが 立ち上がる（hold.js が 台本の 読みこみの 輪に 入ると、始まる 前に 止まる）', { timeout: 120000 }, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kizuna-hold-'));
+  const port = await freePort();
+  const srv = spawn(process.execPath, ['server/main.js'], {
+    cwd: fileURLToPath(new URL('..', import.meta.url)), stdio: ['ignore', 'ignore', 'pipe'],
+    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', DATA_DIR: dir, FAMILY_PASSWORD: 'x', KIZUNA_NO_UPDATE: '1' },
+  });
+  let err = '', gone = false, ok = false;
+  srv.stderr.on('data', (d) => { err += d; });
+  const end = new Promise((r) => srv.on('exit', () => { gone = true; r(); }));
+  for (let i = 0; i < 500 && !ok && !gone; i++) {
+    ok = await fetch(`http://127.0.0.1:${port}/api/info`).then((r) => r.ok, () => false);
+    if (!ok) await new Promise((r) => setTimeout(r, 200));
+  }
+  srv.kill();
+  await end;
+  fs.rmSync(dir, { recursive: true, force: true });
+  assert.ok(ok, err.slice(0, 400));
 });
