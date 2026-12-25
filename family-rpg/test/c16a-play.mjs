@@ -51,7 +51,7 @@ export async function whole(bots) {
   out.bath = await bath(world, bots, c, n === 3); obj(c);
   await place(b, VAL, V.holeStand.x, 23); await stepOn(b, V.holeStand.x, 20, { bots: bots.slice(1) }); await quiet(world, bots); assert.ok(!c.flags[C16A.act1], '湯気で まだ 見えない'); assert.ok(b.s.y > 21);
   await talkTo(b, VAL, 'c16a_doko', 0); await quiet(world, bots); assert.ok(c.flags[C16A.drum], 'ドコの 話'); obj(c);
-  await go(bots, VAL, V.caveIn, { x: 10, y: 15 }); assert.equal(b.s.map, CV1, '洞くつ');
+  await go(bots, VAL, V.caveIn, { x: 10, y: 15 }); assert.equal(b.s.map, CV1, '洞窟');
   await go(bots, CV1, { x: 30, y: 5 }, K.up1[0]); assert.equal(b.s.map, CV2, 'おくへ');
   await go(bots, CV2, { x: 17, y: 18 }, { x: 17, y: 16 }); assert.ok(c.flags[C16A.cave], 'ノボセ'); assert.ok(bots.every((q) => q.s.map === VAL)); obj(c);
   await go(bots, VAL, { x: 36, y: 22 }, { x: 36, y: 20 }); for (const f of C16A_LINE) assert.ok(c.flags[f], f); obj(c);

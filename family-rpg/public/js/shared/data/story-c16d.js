@@ -123,7 +123,7 @@ const darkScene = () => [
   ...mark(C16D.dark), ...give16(['star_shard', 16]), ashore, ['look', W.far.x, W.y1 - 2], w(600), sfx('sparkle'),
   ...N('振り返ると、暗い沢に\n光る道が、一本できていた。'),
   ...S(CZ, 'だれかが歩いた所が、\n次の人の、道になるんですね。'),
-  ...N('ノクトが、最後にわたってきた。\n足跡を、一つ残らずふんで。'),
+  ...N('ノクトが、最後に渡ってきた。\n足跡を、一つ残らずふんで。'),
   ...S(SP, 'ノクト、一番ていねい！'),
   ...S(NO, '…たまたまだ。'),
   ['look'], told16('star_shard', 16), obj(),
@@ -249,24 +249,7 @@ const plateSteps = () => [['call', async (run) => {
 }]];
 
 // ───── 6 光の 下・とびら ─────
-// 始まる 前: 別の 地図に いる 家族を 呼ぶ（行く・後で 行く は その 人が えらぶ。手が はなせない 人には 知らせ だけ）
-const CALL = [15, 30];
-const farOnes = (run) => { const w = run.world; return [...new Set([run.owner, ...(partyOf(w, run.owner)?.members || []).map((id) => w.sessions.get(id))])].filter((m) => m?.inWorld && !m.away && !run.everyone.includes(m)); };
-const invite = (run) => {
-  const name = run.init.char.name;
-  for (const m of farOnes(run)) {
-    if (m.map === DOOR) continue;
-    if (m.busy || m.flying || m.napping || !MAPS[m.map]?.c15) { run.world.send(m, { t: 'toast', text: `${name}が、とびらの前で待っている。\n手があいたら、行ってみよう` }); continue; }
-    new run.constructor(run.world, m, [m], [['choice', `${name}が、とびらの前で呼んでいる。`, ['行く', '後で行く'], [[['fade', 'out'], ['teleport', DOOR, ...CALL, 'up'], ['fade', 'in']], []]]], { owner: run.owner }).start();
-  }
-};
-const doorCall = () => {
-  let wait = false;
-  return [['call', async (run) => {
-    if (!farOnes(run).length) return;
-    await run.runSteps([['choice', 'まだ、来ていない家族がいる。とびらの前へ、呼ぶ？', ['呼んで、待つ', '先に見る'], [[['call', (r) => { wait = true; invite(r); }]], []]]]);
-  }], ['if', () => wait, [...N('家族を呼んだ。\nそろったら、先へ進もう。'), ['teleport', DOOR, CALL[0], CALL[1] - 2, 'up']], doorScene()]];
-};
+// 始まる 前に、まだ 来ていない 家族を 呼べる: data/family-call-c16.js
 // late … 後から 1人で 見る 人（しるし・品は もう ある）
 const doorScene = (late = false) => {
   const { x, y } = O.stand, G = [O.door.x + 0.5, O.door.y + 1];
@@ -308,7 +291,7 @@ export function c16dScripts(open) {
     c16d_boss_event: on((x) => (!x.flag(C16D.heart) || x.flag(C16D.boss) ? [] : bossScene(x))),
     c16d_name_event: on((x) => (x.flag(C16D.boss) && !x.flag(C16D.name) ? nameScene() : [])),
     c16d_north_event: on((x) => (x.flag(C16D.name) ? [] : [...N('奥の光が、まぶしくて、\n前が見えない。'), ['teleport', HEART, H.light.x + 3, H.light.y + 3, 'down']])),
-    c16d_door_event: on((x) => (x.flag(C16D.name) && !x.flag(C16D.act4) ? doorCall() : [])),
+    c16d_door_event: on((x) => (x.flag(C16D.name) && !x.flag(C16D.act4) ? doorScene() : [])),
     c16d_door_late: on((x) => (x.flag(C16D.act4) && !x.c.flags[C16D_MARK.seen] ? doorScene(true) : [])),
     c16d_x_plate: on((x) => (x.flag(C16D.name) ? plateSteps() : [])),
     c16d_x_hiemoe: on((x) => [...N('竜は、丸くなって寝ている。\n時々、しっぽが燃えて、凍る。'), ...(x.flag(C16D.boss) ? [gift16(C16D_MARK.g1, 'c16df_hiemoe', '竜が、寝たまま、しっぽをふった。\nまるい物が、ころんと転がってきた。')] : [])]),

@@ -100,7 +100,7 @@ async function main(mode) {
     // ウ 1人が 切れた: のこりの 人だけで 終わる
     { const L = await three(17207), r = await run(L, (b, i, k) => { if (i === 1 && k === 40) { cut(b); b.gone = true; } return !b.gone; }); out.cut = r.sec; assert.ok(r.sec < 60, `${r.sec}`); }
     // エ ルーラで 先に 森へ 出た 人: 走って いる 間は 場面を 始めない。みんなが いなく なれば、森からでも 終われる
-    { const L = await three(17208); await step(L[0].world, L, 3); await place(L[1], IRON, 31, 40, 'up'); await stepOn(L[1], 31, 41); assert.ok(!L[0].s.char.flags[C17B.act2] && !L[1].s.busy, '走って いる 間は 待つ'); const r = await run([L[0], L[2]]); out.rura = r.sec; }
+    { const L = await three(17208); await step(L[0].world, L, 3); await place(L[1], IRON, 31, 40, 'up'); await stepOn(L[1], 31, 41); assert.ok(!L[0].s.char.flags[C17B.act2] && !L[1].s.busy, '走って いる 間は 待つ・呼びもどさない'); for (const b of [L[0], L[2]]) answers(b, [['来ていない家族', 1]]); const r = await run([L[0], L[2]]); out.rura = r.sec; }
     { const w = fixedWorld(17209), b = await person(w, 'ソラ', upto(C17B.wake)); await go([b], IRON, { x: 31, y: 44 }, { x: 31, y: 42 }); assert.ok(b.s.char.flags[C17B.act2], '森からでも'); }
     // オ 南の 戸: 走る 間は 出られない・あとは 出られる
     { const w = fixedWorld(17210), b = await person(w, 'ソラ', upto(C17B.wake)); await place(b, HALL, 32, 97); await step(w, [b], 2); b.send({ t: 'move', x: 32.5, y: 103.5, dir: 'down', moving: true, seq: b.s.posSeq }); assert.equal(b.s.map, HALL); const w2 = fixedWorld(17211), c = await person(w2, 'ソラ', C17B_LINE); await place(c, HALL, 32, 101); await stepOn(c, 32, 102); assert.equal(c.s.map, ROOM); }

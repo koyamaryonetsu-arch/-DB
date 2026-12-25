@@ -43,6 +43,7 @@ function buildForest() {
   LAMPS16D.forEach((q, i) => { gate(m, q, TD.LAMP, TD.LAMP_ON, C16D_LAMPS[i]); act(m, q.x, q.y, `c16d_x_lamp${i + 1}`); });
   // だれかが わたったら、浅い 所が 光る 道に なって のこる
   for (const [x, y] of S.cells) gate(m, { x, y }, TD.POOL, TD.MOSS, C16D.dark);
+  m.palFaint = [[S.y0 - 4, S.y1 + 4]]; // 沢の まわり: 相棒を うすく（浅い 所と 自分が かくれない。石の 道と 同じ）
   m.npcs.push(npc('c16d_nap', '光るねずみ', [P.nap.x, P.nap.y], 'mon:c16d_mouse', 'c16d_x_mouse', { show: after(C16D.dark) }));
   m.areaName = (x, y) => (y >= S.y0 && y <= S.y1 ? C16D_SWAMP_NAME : C16D_FOREST_NAME);
   const quiet = [P.arrive, P.stand, P.mouse, P.eastIn, P.darkStand, P.nap, S.near, S.far];

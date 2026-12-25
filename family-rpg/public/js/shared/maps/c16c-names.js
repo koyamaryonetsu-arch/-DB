@@ -11,4 +11,4 @@ export const C16C_MARK = {
 };
 export const C16C_LAMPS = ['l1', 'l2', 'l3', 'l4', 'l5'].map((k) => C16C_MARK[k]);
 export const C16C_CHEST_IDS = ['c16c_b1', 'c16c_b2', 'c16c_b3', 'c16c_b4', 'c16c_b5'];
-export const C16C_FOOT_NAME = '氷の山の戸', C16C_SLOPE_NAME = '灯りの坂', C16C_CAVE_NAME = '息の文字の洞くつ', C16C_HALL_NAME = '大王の広間';
+export const C16C_FOOT_NAME = '氷の山の戸', C16C_SLOPE_NAME = '灯りの坂', C16C_CAVE_NAME = '息の文字の洞窟', C16C_HALL_NAME = '大王の広間';

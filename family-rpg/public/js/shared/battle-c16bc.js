@@ -136,6 +136,7 @@ export function c16bcTurnStart(b, c, ev, stuck) {
   }
   st.acts++;
   st.plain++;
+  if (!doro && !st.quakes && st.acts >= st.next) { ev.c16cSoon = { id: c.id }; post(ev).push('（大王の体が、むずむずしている！もうすぐ、なだれが来るぞ！）', '（ぶるっとふるえたら「毛の中にとびこむ」か「となりとくっつく」！）'); } // 1回目の なだれの 前に もう 一度
   const soon = doro ? cf.crack.soon[st.crack] : 0, dash = doro ? cf.crack.dash[st.crack] : cf.w.pole;
   if (soon > 0) ev.atbAfter = soon; // 軽く なって、つぎの 番が 早い
   if (dash && st.plain % dash === 0) { c.telegraph = doro ? DASH : POLE; if (doro) st.dashes++; }
@@ -200,7 +201,7 @@ function shake(b, c, ev, st, cf) {
   Object.assign(st, { quake: true, safe: [] });
   st.quakes++;
   ev.lines.push(`ぶるっ…ぶるぶるっ！${c.name}が、うれしくてふるえだした！歓迎のなだれが来る！`, st.held ? `（はらった雪は、あと${leftOf(st, cf)}回分で全部だ！「毛の中にとびこむ」！）` : '（「となりとくっつく」か「毛の中にとびこむ」で、なだれから身を守ろう！）');
-  ev.c16cShake = { id: c.id };
+  ev.c16cShake = { id: c.id, first: st.quakes === 1 };
   ev.warn = true;
   ev.atbAfter = -cf.w.wait;
   ev.upd.push(c);

@@ -7,7 +7,7 @@ import { objective17a } from './c17a-objective.js'; // 第159回: とびらの �
 export const C16D_OBJ = {
   go: '根の道を、下りてみよう',
   start: '光る森の奥へ、進もう',
-  swamp: '暗い沢を、わたろう',
+  swamp: '暗い沢を、渡ろう',
   dark: 'ドン、ドコ、ドンの音の方へ行こう',
   heart: '心臓の石を、打とう',
   beat: '生まれた竜を、落ち着かせよう',

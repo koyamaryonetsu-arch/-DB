@@ -79,7 +79,7 @@ export const C16A_ABILITIES = {
   // ── ノボセ（湯気の 竜）──
   m16n_tail: { name: 'ふらふらしっぽ', ...M, target: 'enemy', effect: { type: 'phys', mult: 0.37 }, cast: 'ふら…ふら…ぺちん！{a}のしっぽが、{t}に当たった！', anim: 'smash', desc: 'ふらふらゆれるしっぽが、1人に当たる。ねらっては、いない。' },
   m16n_breath: { name: '湯煙ブレス', ...M, target: 'enemies', effect: { type: 'magic', base: [228, 250], thr: 99 }, cast: 'もわああん…！{a}の口から、湯煙があふれた！', anim: 'void', desc: '大きなため息のような湯煙で、全員にダメージ。' },
-  m16n_spin: { name: 'のぼせ回り', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.27 }, cast: 'くらくら…くるくる…{a}が、目を回して、洞くつの中を回りだした！', anim: 'quake', desc: 'ふらふらと回って、全員にぶつかる。' },
+  m16n_spin: { name: 'のぼせ回り', ...M, target: 'enemies', effect: { type: 'phys', mult: 0.27 }, cast: 'くらくら…くるくる…{a}が、目を回して、洞窟の中を回りだした！', anim: 'quake', desc: 'ふらふらと回って、全員にぶつかる。' },
   [HOT]: me('熱い湯気', 'c16aHeat', '体じゅうに、熱い赤い湯気をためる。次の番に、あふれ出す。氷の技か「湯おけ」で、冷ませる。'),
   [COLD]: me('冷たい湯気', 'c16aHeat', '体じゅうに、冷たい青い湯気をためる。次の番に、あふれ出す。炎の技か「湯おけ」で、温められる。'),
   [BURST]: { ...me('湯気ぶわっ', 'c16aBurst', 'ためた湯気が、一気にあふれる。全員にダメージ。'), target: 'enemies' },

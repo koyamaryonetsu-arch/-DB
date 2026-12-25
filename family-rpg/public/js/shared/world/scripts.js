@@ -42,6 +42,7 @@ export function scriptCtx(s, owner = s, world = null) {
   const o = owner.char;
   return {
     c,
+    here: world ? { world, s, owner } : null, // だれが・どの 世界で（まだ 来ていない 家族を 呼ぶ。world/family-call.js）
     name: c.name,
     night: world ? isNightFor(world, owner) : false,
     clock: world ? fracFor(world, owner) : null,

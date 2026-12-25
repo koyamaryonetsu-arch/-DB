@@ -5,18 +5,23 @@
 import { arrowTo } from './qv-scenes.js';
 import { KIND16, SIDE16, inHand16, onTable16, send16, take16, back16, held16, lack16, buddyBring16 } from './pass16.js';
 
-export const WAIT16 = { sent: 14000, idle: 45000, far: 120000, stuck: 120000 }; // 相棒が 来る まで（送った あと・まだ 送って いない 時・となりの 山に 家族が いて まだ 送って いない 時 … 家族の 物を 先に 待つ）。stuck … 受けとった 人が この間 ずっと 動かなければ、代わりを 1つ
+export const WAIT16 = { sent: 14000, near: 60000, idle: 45000, far: 120000, stuck: 120000 }; // 相棒が 来る まで（送った あと・送った あとで となりの 山に 家族が いる 時 … 家族が 作って いる 間に 相棒が 先に 届けない・まだ 送って いない 時・となりの 山に 家族が いて まだ 送って いない 時 … 家族の 物を 先に 待つ）。stuck … 受けとった 人が この間 ずっと 動かなければ、代わりを 1つ
 const WALK = 2600, NEAR = 2.3, SEE = 7;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const ART = { ice: 'c16x_ice', ember: 'c16x_ember' };
 
+const USED = {}; // 山ごとの「使い終わった」しるし
 // 1つの 台。o … { map, at 台の マス, from 相棒の 来る 所, start 山に 来た, make 送る 物を もらった, used 使った, sent・got しるし, obj 目標を 直す 1段, extra 相棒が いる 時の 別の 絵 }
 export function passTable(side, o) {
   const T = { x: o.at.x + 0.5, y: o.at.y + 0.5 }, get = KIND16[SIDE16[side].gets], give = SIDE16[side].gives;
   const has = (g, f) => !!g.os.char.flags?.[f];
   const waits = (g) => has(g, o.make) && !has(g, o.used);
   const farSide = SIDE16[side === 'fire' ? 'ice' : 'fire'].maps;
-  const waitMax = (g) => (has(g, o.sent) ? WAIT16.sent : [...g.k.world.sessions.values()].some((m) => m.inWorld && !m.away && m.map?.startsWith(farSide)) ? WAIT16.far : WAIT16.idle);
+  const farIn = (w) => [...w.sessions.values()].filter((m) => m.inWorld && !m.away && !m.napping && m.map?.startsWith(farSide));
+  const waitMax = (g) => { const far = farIn(g.k.world).length; return has(g, o.sent) ? (far ? WAIT16.near : WAIT16.sent) : far ? WAIT16.far : WAIT16.idle; };
+  USED[side] = o.used;
+  // となりの 山の 人 m に「届いた」と 知らせて よいか（もう だれかが 持って いる・もう 使い終わった 時は 引き返させない）
+  const farWants = (w, m) => { const other = side === 'fire' ? 'ice' : 'fire', c = (w.hostOf?.(m) || m).char; return !inHand16(w, m) && !held16(w, other).length && !c?.flags?.[USED[other]]; };
   const note = (g, k, s, f) => { if (!has(g, f)) k.run([['flag', f], ['sync'], o.obj()], s); };
   const nearT = (s, r = NEAR) => dist(s, T) < r;
   return {
@@ -28,7 +33,7 @@ export function passTable(side, o) {
       const st = g.st, w = k.world;
       // 家族から とどいた
       const l = onTable16(w, side), last = l.reduce((a, e) => (e.i > (a?.i || 0) ? e : a), null);
-      if (last && last.i > st.top) { if (last.by) { k.sfx('sparkle'); k.pop(T.x, T.y - 1.6, '！', 900); k.say(`${last.by}から、${KIND16[last.k].name}が届いた！`, 4200); } st.top = last.i; }
+      if (last && last.i > st.top) { if (last.by && waits(g) && !held16(w, side).some((m) => !st.idle.has(m.charId))) { k.sfx('sparkle'); k.pop(T.x, T.y - 1.6, '！', 900); k.say(`${last.by}から、${KIND16[last.k].name}が届いた！`, 4200); } st.top = last.i; }
       // 受けとった まま 動かない 人（スマホを 置いて どこかへ 行った など）
       const held = held16(w, side), old = st.still; st.still = new Map();
       for (const m of held) { const q = old.get(m.charId); st.still.set(m.charId, q && q.x === m.x && q.y === m.y && q.map === m.map ? { ...q, t: q.t + dt } : { x: m.x, y: m.y, map: m.map, t: 0 }); }
@@ -52,7 +57,7 @@ export function passTable(side, o) {
         const it = send16(w, s); k.sfx('c15d_plop');
         if (it.k === give) {
           k.pop(T.x, T.y - 1.6, 'いってらっしゃい！', 1300); k.say(`${KIND16[give].name}が、となりの山へ運ばれていく`, 3400);
-          for (const m of w.sessions.values()) if (m !== s && m.inWorld && !m.away && m.map?.startsWith(farSide)) w.send(m, { t: 'toast', text: `${s.char.name}から、${KIND16[give].name}が届いた！\n渡し台を、見てみよう。` });
+          for (const m of farIn(w)) if (m !== s && farWants(w, m)) w.send(m, { t: 'toast', text: `${s.char.name}から、${KIND16[give].name}が届いた！\n渡し台を、見てみよう。` });
           note(g, k, s, o.sent);
         } else k.say(`台の上に、${KIND16[it.k].name}を置いた`, 2600);
         return true;
@@ -84,6 +89,7 @@ export function passTable(side, o) {
       const who = held16(w, side)[0];
       if (who && !st.idle.has(who.charId) && !st.walk) return { t: `${get.name}は、${who.char.name}が持っている`, s: '一緒に、行ってみよう' };
       const max = st.idle.size ? WAIT16.sent : waitMax(g);
+      if (!st.walk && max >= WAIT16.near) return { t: '家族が届けてくれるのを、待とう', g: Math.min(1, st.wait / max), c: '#8ae0a0', s: '遅い時は、{buddy}が運んでくる' };
       return { t: '{buddy}が、荷物を運んでいる', g: st.walk ? 1 : Math.min(1, st.wait / max), c: '#8ae0a0', s: '少し、待っていよう' };
     },
   };

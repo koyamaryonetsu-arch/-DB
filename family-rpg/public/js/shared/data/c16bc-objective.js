@@ -36,8 +36,8 @@ export const C16C_OBJ = {
   sent: '渡し台で、消えない火種を受け取ろう',
   got: '氷の戸のそばの灯りに、火をともそう',
   door: '灯りを順にともして、坂を下りよう',
-  slope: '坂の下の洞くつを、進もう',
-  cave: '洞くつの奥の広間へ行こう',
+  slope: '坂の下の洞窟を、進もう',
+  cave: '洞窟の奥の広間へ行こう',
   act3: C16C_END_OBJ,
 };
 export const C16C_OBJ_ALL = Object.values(C16C_OBJ);
@@ -54,6 +54,14 @@ export const objective16 = (has) => (has(C16B.start) ? objective16b(has) : has(C
 export const objectiveAt = (map, other) => (map?.startsWith('c16b_') ? objective16b : map?.startsWith('c16c_') ? objective16c : other);
 // 見て いる 人の 目標（画面で）: 家族が 2つの 山に 分かれて いる 時は、その 人の いる 山の 今の 目標（リーダーの 文を そのまま 出すと、小さい 子が 引き返して しまう）。has … 進めて いる 冒険の しるし
 export const objectiveSeen = (text, map, has) => (/^c16[bc]_/.test(map || '') && CH16BC_TEXTS.includes(text) ? objectiveAt(map)(has) : text);
+// 第1幕の あと「赤い山か、青い山へ」: 谷の しるしは 家族で 同じ 山を 1つだけ さす（前は 自分に 近い 方が 出て、相談の 前に 別れて しまった）
+//   lead … リーダー（1人の 時は 自分）の { map, x }。もう 山に いれば その 山・谷の 東の 方に いれば 青い 山・ほかは 赤い 山
+export const oneWay16 = (marks, text, map, lead) => {
+  if (text !== C16BC_GO || map !== 'c16a_valley') return marks;
+  const main = marks.filter((m) => m.kind === 'main'); if (main.length < 2) return marks;
+  const east = lead?.map?.startsWith('c16c_') || (lead?.map === map && lead.x >= 52), keep = main.reduce((a, m) => ((m.x > a.x) === east ? m : a));
+  return marks.filter((m) => m.kind !== 'main' || m === keep);
+};
 export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : []), ...(PART5_C17A_OPEN ? C17A_OBJ_ALL : []), ...(PART5_C17B_OPEN ? C17B_OBJ_ALL : []), ...(PART5_C17C_OPEN ? C17C_OBJ_ALL : []), ...(PART5_C17D_OPEN ? C17D_OBJ_ALL : [])])];
 // 場面の とちゅうで 切れて、しるしだけ 進んだ 人の 古い 目標（第2〜4幕）。2つの 山は 行ったり 来たり するので、どちらの 山の 今の 文でも よい
 export const c16StaleObjective = (c) => {

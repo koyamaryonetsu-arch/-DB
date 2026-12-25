@@ -23,6 +23,7 @@ import { C17C_NEXT } from './story-c17c.js';
 import { applyCh17d, CH17D_OBJECTIVE_TARGETS, CH17D_OBJECTIVE_TALK } from './story-c17d.js'; // 第3章 第4幕
 import { PART5_C17D_OPEN } from '../maps/c17d-flags.js';
 
+import { applyCalls16 } from './family-call-c16.js'; // 見せ場の 前に、まだ 来ていない 家族を 呼ぶ
 import { applyFinds16 } from './story-c16-finds.js'; // 第158回: 発見帳のつづき
 
 // 山へ 行く 目標の 行き先: 谷の 西の 出口・東の 出口。もう 1つの 山からは、谷を 通って
@@ -47,4 +48,5 @@ export function applyCh16bc(SCRIPTS, STORY_SCRIPTS) {
   applyCh17b(SCRIPTS, STORY_SCRIPTS, { open: PART5_C17B_OPEN });
   applyCh17c(SCRIPTS, STORY_SCRIPTS, { open: PART5_C17C_OPEN, next: C17B_NEXT }); // 第3幕
   applyCh17d(SCRIPTS, STORY_SCRIPTS, { open: PART5_C17D_OPEN, next: C17C_NEXT }); // 第4幕
+  applyCalls16(SCRIPTS); // さいごに
 }

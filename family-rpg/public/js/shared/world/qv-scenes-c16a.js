@@ -4,6 +4,7 @@
 //     ・しっぱいは ない: 開けすぎても、もう 片方を 開ければ 合う（どちらも MAX16 まで）。熱い ＝ ほのおの 形・冷たい ＝ 雪の 形（色だけで 見分けさせない）
 //     ・せきの 具合は 家族の 世界（サーバー）に ある。全員 はなれても、開けた しるし（red・blue）は のこる
 import { addScenes, arrowTo, lostRun } from './qv-scenes.js';
+import { qvCall } from './family-call.js';
 import { C16A, C16A_MAP } from '../maps/c16a-flags.js';
 import { C16A_MARK } from '../maps/c16a-names.js';
 import { VAL_POS16A as V } from '../maps/c16a-rows.js';
@@ -33,7 +34,7 @@ const YU = {
     st.t += dt; if (st.t >= FILL_MS) { st.t = 0; const up = (a, z) => a + Math.sign(z - a); if (st.R !== st.r || st.B !== st.b) { st.R = up(st.R, st.r); st.B = up(st.B, st.b); k.sfx('c15b_rustle'); } }
     const ok = st.R === st.r && st.B === st.b && st.R === st.B && st.R >= NEED16;
     st.good = ok ? st.good + dt : 0;
-    if (st.good > 1500 && (!st.fin || lostRun(g, k))) { st.fin = true; k.sfx('sparkle'); k.all(C16A_HOOKS.bathScene(), k.parts[0]); }
+    if (st.good > 1500 && (!st.fin || lostRun(g, k))) { if (qvCall(g, k, '谷の湯')) return; st.fin = true; k.sfx('sparkle'); k.all(C16A_HOOKS.bathScene(), k.parts[0]); }
   },
   next(g) { const l = AT.filter((d) => !g.st.dug.has(d.k)); return l.find((d) => d.k !== 'warm') || l[0]; },
   use(g, s, p, k) {
@@ -68,7 +69,7 @@ const YU = {
     const yu = yuOf(st.R, st.B), n = `赤${st.r}　青${st.b}`, w = nearWeir(s), low = Math.min(st.R, st.B) < NEED16, to = (z) => (w === z ? 'ボタンで、少し開けよう' : `${arrowTo(s, W[z])}　${z === 'r' ? '赤い川のせきへ' : '青い川のせきへ'}`);
     if (st.r === st.b && st.r >= NEED16) return { t: 'ちょうどいい！', n, g: 0.5, b: [0.38, 0.62], c: '#ffd0dc', s: '湯気が、丸くなってきた…' };
     const g1 = Math.max(0, Math.min(1, 0.5 + (st.R - st.B) * 0.12)), z = st.r > st.b ? 'b' : st.b > st.r ? 'r' : w || 'r';
-    return { t: st.r + st.b === 0 ? 'まだ、からっぽ' : yu === 'hot' ? '熱い！' : yu === 'cold' ? '冷たい！' : low ? 'もう少し、湯を増やそう' : 'いい感じ', n, g: g1, b: [0.38, 0.62], c: yu === 'hot' ? '#ff8a4a' : yu === 'cold' ? '#7ac8ff' : '#ffd0dc', s: to(z) };
+    return { t: st.r + st.b === 0 ? 'まだ、からっぽ' : yu === 'hot' ? '熱い！' : yu === 'cold' ? '冷たい！' : low ? 'もう少し、湯を増やそう' : 'いい感じ', n, g: st.r + st.b === 0 && st.R + st.B === 0 ? 0 : g1, b: [0.38, 0.62], c: yu === 'hot' ? '#ff8a4a' : yu === 'cold' ? '#7ac8ff' : '#ffd0dc', s: to(z) };
   },
 };
 addScenes({ c16a_yu: YU });

@@ -26,7 +26,7 @@ import { m13Def, m13Ids, M13_STAR } from '../public/js/client/render/skfx-m13.js
 import { foeDef, skDef } from '../public/js/client/render/skfx-k2.js';
 import { PROPS } from '../public/js/client/render/skfx-k1-props.js';
 import { BG } from '../public/js/client/render/skfx-k1-kit.js';
-import { C16B_TAP, C16C_HUG, C16C_DIVE, C16BC_CMDS, c16bcCmdItems, c16bcMark, c16bcPresent, refresh16bc } from '../public/js/client/battle-c16bc.js';
+import { BIG16C, C16B_TAP, C16C_HUG, C16C_DIVE, C16BC_CMDS, c16bcCmdItems, c16bcMark, c16bcPresent, refresh16bc } from '../public/js/client/battle-c16bc.js';
 import { monState } from '../public/js/client/battle-mon-state.js';
 import { fineOf } from '../public/js/client/render/mon-fine-cache.js';
 import { paintGear } from '../public/js/client/render/gear-icon-paint.js';
@@ -122,6 +122,14 @@ test('モフ大王: ぶるっ → くっつく（2人 助かる・HP の 少な�
   until(b, SHAKE); use(b, DIVE, p); use(b, DIVE, q); assert.ok(quakeNow(b)); back(b); turn(b); const e4 = use(b, SLIDE);
   assert.ok(e4.c16cSlide.n === 2 && p.hp === p.maxHp && q.hp === q.maxHp && r.hp < r.maxHp && e4.c16cClear && b.c16bc.rest === 3);
   let pole = 0; const w = battle('mofu'); for (let i = 0; i < 20; i++) { w.c16bc.acts = 0; if (turn(w) === POLE) { pole++; const h = w.allies.map((a) => a.hp), e = use(w, POLE); assert.ok(e.c16cPole && w.allies.every((a, j) => a.hp === h[j])); } } assert.equal(pole, 4);
+});
+
+test('モフ大王: 1回目の なだれの 前に、しかけの 言葉を もう 一度 大きく（強さ・番の 数は かわらない）', () => {
+  const b = battle('mofu'), g = body16bc(b), soon = []; let n = 0;
+  while (!quakeNow(b) && n < 20) { back(b); g.telegraph = null; const ev = ev0(); c16bcTurnStart(b, g, ev, false); if (ev.c16cSoon) soon.push([n, (ev.postLines || []).join()]); if (g.telegraph === SHAKE) assert.equal(use(b, SHAKE).c16cShake.first, true); g.telegraph = null; n++; }
+  assert.deepEqual([soon.length, soon[0]?.[0], n], [1, 1, 3]); assert.ok(/とびこむ/.test(soon[0][1]) && /くっつく/.test(soon[0][1]));
+  use(b, SLIDE); for (let i = 0; i < 12; i++) { const ev = ev0(); g.telegraph = null; c16bcTurnStart(b, g, ev, false); assert.ok(!ev.c16cSoon, '1回だけ'); if (g.telegraph === SHAKE) { assert.equal(use(b, SHAKE).c16cShake.first, false); use(b, SLIDE); } }
+  for (const l of Object.values(BIG16C)) for (const t of l) assert.ok([...t].length <= 20, t);
 });
 
 test('モフ大王: 1人だけの 時は 相棒と くっつく（名前・絵。まだの 時は「相棒」）・どの 人数でも 必ず できる', () => {

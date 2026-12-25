@@ -37,13 +37,25 @@ const CSS = `.b-mem.c16c-bare { background: linear-gradient(90deg, rgba(120, 40,
 .b-mem.c16c-safe { background: linear-gradient(90deg, rgba(20, 88, 64, 0.94), rgba(14, 52, 60, 0.94)) !important; box-shadow: 0 0 0 2px #7af0b8 inset, 0 0 12px rgba(122, 240, 184, 0.6); }
 .b-mem.c16c-bare::after, .b-mem.c16c-safe::after { position: absolute; right: 46px; top: -5px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; z-index: 3; pointer-events: none; }
 .b-mem.c16c-bare::after { content: 'まだ'; background: #b0441c; }
-.b-mem.c16c-safe::after { content: 'ぴたっ'; background: #1c7a54; }`;
+.b-mem.c16c-safe::after { content: 'ぴたっ'; background: #1c7a54; }
+.c16c-big { position: absolute; left: 50%; top: 21%; transform: translateX(-50%); z-index: 6; width: max-content; max-width: 94%; padding: 8px 14px; border: 3px solid #ffd84a; border-radius: 14px; background: rgba(12, 32, 72, 0.94); color: #fff; font-size: var(--fs-big); font-weight: 800; line-height: 1.45; text-align: center; pointer-events: none; box-shadow: 0 0 0 2px #0a1830, 0 6px 20px rgba(0, 0, 0, 0.5); }
+.c16c-big b { display: block; color: #ffe060; }`;
 let css = false;
+const addCss = () => { if (css) return; css = true; const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); };
+// しかけの 言葉を 大きく（1回目の なだれの 前に 2回。小さい子も、何を えらべば よいか 分かる ように）
+export const BIG16C = { soon: ['もうすぐ、なだれが来る！', 'ふるえたら「とびこむ」か', '「くっつく」をえらぼう！'], now: ['なだれが来る！', '「毛の中にとびこむ」か', '「となりとくっつく」をえらぼう！'] };
+function big(scene, k, ms) {
+  if (typeof document === 'undefined' || !scene.stage?.append) return;
+  addCss(); scene.c16cBig?.remove?.();
+  const d = document.createElement('div'); d.className = 'c16c-big'; d.setAttribute('role', 'status');
+  BIG16C[k].forEach((t, i) => { const e = document.createElement(i ? 'span' : 'b'); e.textContent = t; if (i > 1) d.append(document.createElement('br')); d.append(e); });
+  scene.stage.append(d); scene.c16cBig = d; setTimeout(() => d.remove(), ms);
+}
 function boxes(scene, on, safe) {
   const key = on ? `1|${safe.join()}` : '';
   if ((scene.c16cBoxes ?? '') === key || typeof document === 'undefined') return;
   scene.c16cBoxes = key;
-  if (!css) { css = true; const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
+  addCss();
   for (const [k, s] of scene.statusBoxes || []) { const ally = scene.c?.get?.(k), can = on && ally?.side !== 'enemy' && ally?.alive !== false; s.box?.classList?.toggle('c16c-safe', can && safe.includes(k)); s.box?.classList?.toggle('c16c-bare', can && !safe.includes(k)); }
 }
 
@@ -129,7 +141,8 @@ export function c16bcPresent(scene, ev) {
   else if (ev.c16bRed) warn('赤い所が、見えた！');
   else if (ev.c16bThud) { scene.shake?.(700, 8); warn('固まって、どすーん！', 'blast'); }
   else if (ev.c16cClear) { scene.shake?.(500, 5); good('雪が落ちた！今だ！'); }
-  else if (ev.c16cShake) { scene.shake?.(500, 3); warn('ぶるっ！なだれが来る！'); }
+  else if (ev.c16cShake) { scene.shake?.(500, 3); if (ev.c16cShake.first && scene.stage?.append) { g.audio?.sfx?.('warn'); big(scene, 'now', 5200); } else warn('ぶるっ！なだれが来る！'); }
+  else if (ev.c16cSoon) { g.audio?.sfx?.('warn'); big(scene, 'soon', 4600); }
   else if (ev.c16cHug) good(ev.c16cHug.left ? `ぴたっ！あと${ev.c16cHug.left}人！` : 'ぴたっ！みんな安心！', 'buff');
   else if (ev.c16cDive) good(ev.c16cDive.left ? `ぼふっ！雪は、あと${ev.c16cDive.left}！` : 'ぼふっ！雪をはらった！', 'buff');
   else if (ev.c16cSlide) { scene.shake?.(700, 7); if (ev.c16cSlide.n) warn('どどーっ！うもれた！', 'blast'); else good('なだれから、助かった！'); }

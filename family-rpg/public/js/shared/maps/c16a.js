@@ -125,7 +125,7 @@ function buildValley() {
 // ───── 湯気の 洞くつ ─────
 function buildCave(n) {
   const P = CAVE_POS16A, rows = n === 1 ? CAVE1_ROWS16A : CAVE2_ROWS16A, w = rows[0].length;
-  const m = base(n === 1 ? C16A_MAP.cave_1 : C16A_MAP.cave_2, C16A_CAVE_NAME, rows, LEG, { kind: 'dungeon', bgm: C16A_TRACKS.cave, ground: T.C16A_CFLOOR, half: { x: w / 2, w: 12, air: false }, bg2d: '#5c4a5c' });
+  const m = base(n === 1 ? C16A_MAP.cave_1 : C16A_MAP.cave_2, C16A_CAVE_NAME, rows, LEG, { kind: 'dungeon', bgm: C16A_TRACKS.cave, ground: T.C16A_CFLOOR, half: { x: w / 2, w: 12, air: false }, bg2d: '#5c4a5c', outside: 'c16steam' });
   const quiet = n === 1 ? [P.arrive1, P.back1] : [P.arrive2, P.boss];
   if (n === 1) {
     for (const d of P.in1) warp(m, d, C16A_MAP.valley, VAL_POS16A.caveIn, 'down');

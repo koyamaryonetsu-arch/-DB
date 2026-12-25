@@ -18,10 +18,10 @@ export const QV_MEET_C16B = [
 ];
 export const QV_MEET_C16C = [
   {
-    id: 'a28', part: 5, place: C16C_MAP.cave, map: C16C_MAP.cave, town: '息の文字の洞くつ', calm: true, rect: [34, 38, 14, 9], // 昔の 生き物の かべの 部屋
+    id: 'a28', part: 5, place: C16C_MAP.cave, map: C16C_MAP.cave, town: '息の文字の洞窟', calm: true, rect: [34, 38, 14, 9], // 昔の 生き物の かべの 部屋
     name: '氷の中の昔話', need: C16C.act3, wait: C16C.act3,
     who: 'チズ', npc: 'qv_a28_host', sprite: 'c15_chizu', spot: [37, 43],
-    cond: '氷の山の主とあいさつしたあと、洞くつの東の部屋に入る（第5部第2章第3幕）',
+    cond: '氷の山の主とあいさつしたあと、洞窟の東の部屋に入る（第5部第2章第3幕）',
     reward: { items: [[QV_ITEM.jobSeed, 2]], gold: 11000, title: '氷の昔話の聞き手' },
     text: (p, b) => `氷の中のかげが何の生き物か、当てよう ${[1, 2, 4, 8, 16].filter((k) => b & k).length}/5`,
     find: () => null,

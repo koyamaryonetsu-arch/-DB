@@ -46,6 +46,13 @@ function trimmed(im) {
   return c;
 }
 
+// 切れて もどった 時に、もう 読んだ 所を くり返さない（サーバーは 今の 段を 頭から 送り直す）
+//   mark { runId, n, sig, who, i } … その 段の i 番めの 手前まで 見た。答えを 送る 物（えらぶ・名前など）は、答えが とどいたか 分からないので 必ず もう一度 聞く
+//   画面を 開き直した 時の ために、タブの 記録（sessionStorage）にも おく。セーブには 書かない
+const ASKS = new Set(['choice', 'askText', 'nameLand', 'together']), MARK = 'fr_script_mark';
+export const scriptSig = (steps) => steps.map((st) => (st[0] === 'say' ? st[2] : st[0])).join('|').slice(0, 4000);
+export const resumeAt = (mark, msg, who) => (!mark || msg.skip || msg.n === undefined || mark.runId !== msg.runId || mark.n !== msg.n || mark.who !== who || mark.sig !== scriptSig(msg.steps) ? 0 : Math.min(mark.i, msg.steps.length));
+
 export class ScriptPlayer {
   constructor(game) {
     this.game = game;
@@ -71,7 +78,8 @@ export class ScriptPlayer {
         // 見て いる 人の 場面は、とちゅうで 戦いが 始まったら のこりを 飛ばす（skipForBattle）
         const skip = msg.spectator ? new Promise((r) => { this.skipNow = r; }) : null;
         let choice;
-        for (const step of msg.steps) {
+        const from = this.resume(msg), mark = msg.skip || msg.n === undefined ? null : { runId: msg.runId, n: msg.n, sig: scriptSig(msg.steps), who: this.game.me?.id, i: from };
+        for (const step of from ? msg.steps.slice(from) : msg.steps) {
           let r;
           this.restUntil = msg.skip ? 0 : performance.now() + (step[0] === 'wait' ? (Number(step[1]) || 0) + 400 : step[0] === 'move' ? 8000 : step[0] === 'names17' && step[1] !== 'off' ? 111000 : 0); // 終わりの 分かって いる 長い 間・役者が 歩いて いる 間（game.js の watchStuck: 止まって いない）
           try {
@@ -83,6 +91,7 @@ export class ScriptPlayer {
             this.closeDialog();
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
+          if (mark && !mark.stop) { if (ASKS.has(step[0])) mark.stop = true; else { mark.i += 1; this.keepMark(mark, step[0] === 'say'); } }
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
           if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand' || step[0] === 'together') choice = r;
         }
@@ -102,6 +111,25 @@ export class ScriptPlayer {
         if (this.game.scriptEnded) this.game.endScript();
       }
     }
+  }
+
+  keepMark(mark, save) {
+    this.mark = mark;
+    if (save) try { sessionStorage.setItem(MARK, JSON.stringify(mark)); } catch { /* 記録できない 画面 */ }
+  }
+
+  // もう 見た 所は、文を 出さずに 人の 出入り・場所だけ そろえる。もどり値 … 何番めから 見せるか
+  resume(msg) {
+    if (msg.skip || msg.n === undefined) return 0;
+    let mark = this.mark;
+    if (!mark) try { mark = JSON.parse(sessionStorage.getItem(MARK) || 'null'); } catch { mark = null; }
+    const i = resumeAt(mark, msg, this.game.me?.id), last = {};
+    for (const st of msg.steps.slice(0, i)) {
+      if (['fade', 'bgm', 'showMon', 'showEgg'].includes(st[0])) { last[st[0]] = st; continue; } // さいごの 1つだけ
+      try { this.fastStep(st, msg); } catch (e) { reportError(this.game, e, `script:${st?.[0]}`); }
+    }
+    for (const st of Object.values(last)) if (st[0] !== 'fade' || st[1] === 'out') this.step(st, msg);
+    return i;
   }
 
   // 戦いが 始まった（game.js の onBattleStart）: 見て いる 人が まだ 前の 場面を 読んで いる 時は、のこりを 飛ばす（第135回）

@@ -37,7 +37,7 @@ test('印で かわる 地面の 絵の 合図: 湯けむりの 谷の 地図だ
   const F = new Set(), f = { map: { prints: [{ flag: 'a' }, { not: 'a' }] }, hasFlag: (k) => F.has(k) }; assert.equal(landSig(f), ''); f.map.land16 = true; assert.equal(landSig(f), '01'); F.add('a'); assert.equal(landSig(f), '10');
 });
 test('戦いの 背景 2つ（夜も）', () => { for (const id of ['c16a_valley', 'c16a_cave']) assert.ok(battleBgSpec(id).hi === 3 && battleBgSpec(id).deco === id && battleBgSpec(`${id}_night`).deco === id, id); });
-test('体の 雪: 境目で つもる・夏で とける・half の 無い 地図と 洞くつでは 出ない・役者 snow16 で 必ず 出る', () => {
+test('体の 雪: 境目で つもる・夏で とける・half の 無い 地図と 洞窟では 出ない・役者 snow16 で 必ず 出る', () => {
   const f = { map: { half: { x: 20, w: 8 } }, me: { x: 20, y: 9, moving: false }, others: new Map(), actors: new Map(), followPos: () => null }, go = (ms) => { for (let i = 0; i < ms / 50; i++) stepSnow16(f, 50); };
   go(5000); const s = snowAt(f.map, 20, 9); assert.ok(s > 0.2 && s < 0.82); assert.equal(snowOf(f, 'me').k, 1); assert.ok(!snowOf(f, 'me').all);
   f.me.x = 5; go(2000); assert.equal(snowOf(f, 'me'), null);

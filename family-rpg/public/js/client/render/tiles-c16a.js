@@ -122,9 +122,11 @@ const cliff = (p, v, f, m) => {
   const [X, Y] = place(v), S = lvl(v), e = m >= 64 ? m & 15 : 0;
   if (m === SIDE || (m < 64 && m !== TOP) || (!(m & 128) && e & 4 && m !== TOP)) { put(p, (x, y) => facePx(X + x, Y + y, y, S(x))); if (m !== SIDE) { p.hline(0, 15, 15, '#2a2438'); if (e & 2) p.vline(15, 0, 15, '#3c3048'); if (e & 8) p.vline(0, 0, 15, '#3c3048'); } return; }
   // 上の 面: 草と 雪の つづき ＋ 岩の 頭
-  put(p, (x, y) => { const s = S(x), a = X + x, b = Y + y, n = wide(a, b, 8, 721) * 0.7 + wide(a, b, 16, 723) * 0.3; if (n > 0.6) { const w = s + (wide(a, b, 16, 717) - 0.5) * 0.4 > 0.5, d = n - 0.6; return d < 0.025 ? (w ? '#5a74a4' : '#74443e') : d < 0.07 ? (w ? '#7c9ac8' : '#9a6258') : w ? '#e8f1fa' : '#bc8474'; } return landPx(a, b, s); });
-  const E = (x) => (S(x) > 0.5 ? ['#ffffff', '#c4d8ec'] : ['#c4ee8c', '#5aa850']);
-  if (e & 1) for (let x = 0; x < 16; x++) { p.set(x, 0, E(x)[0]); p.set(x, 1, E(x)[1]); } if (e & 4) for (let x = 0; x < 16; x++) { p.set(x, 15, E(x)[0]); p.set(x, 14, E(x)[1]); } if (e & 2) p.vline(15, 0, 15, E(15)[1]); if (e & 8) p.vline(0, 0, 15, E(0)[0]);
+  // 冬の がけの 上は 青く かげらせる（歩ける 雪は 白い まま。ふちは こい 青の 線）
+  const cap = (a, b, s) => { const n = wide(a, b, 8, 721) * 0.7 + wide(a, b, 16, 723) * 0.3; if (n <= 0.6) return landPx(a, b, s); const w = s + (wide(a, b, 16, 717) - 0.5) * 0.4 > 0.5, d = n - 0.6; return d < 0.025 ? (w ? '#5a74a4' : '#74443e') : d < 0.07 ? (w ? '#7c9ac8' : '#9a6258') : w ? '#e8f1fa' : '#bc8474'; };
+  put(p, (x, y) => { const s = S(x), k = sm(0.3, 0.6, s) * 0.46, c = cap(X + x, Y + y, s); return k > 0 ? mix(c, '#6f8fc0', k) : c; });
+  const E = (x) => (S(x) > 0.38 ? ['#3e5a8c', '#ffffff'] : ['#c4ee8c', '#5aa850']), win = S(8) > 0.38;
+  if (e & 1) for (let x = 0; x < 16; x++) { p.set(x, 0, E(x)[0]); p.set(x, 1, E(x)[1]); } if (e & 4) for (let x = 0; x < 16; x++) { p.set(x, 15, E(x)[0]); p.set(x, 14, E(x)[1]); } if (e & 2) { if (win) p.vline(14, 0, 15, '#ffffff'); p.vline(15, 0, 15, win ? '#3e5a8c' : E(15)[1]); } if (e & 8) { if (win) p.vline(1, 0, 15, '#ffffff'); p.vline(0, 0, 15, E(0)[0]); }
 };
 
 // ───── 星の 落ちた 穴の まわり ─────

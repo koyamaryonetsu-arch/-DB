@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { player15 } from './c15a-play.js';
 import { place, stepOn, talkTo, examine, fixedWorld } from './c9a-play.js';
-import { step, quiet, stride, pathTo, joinParty } from './qb-helpers.js';
+import { step, quiet, stride, pathTo, joinParty, answers } from './qb-helpers.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { C15D_LINE } from '../public/js/shared/maps/c15d-flags.js';
 import { C16B, C16B_LINE, C16B_MAP, C16B_BATTLE, C16B_NEED } from '../public/js/shared/maps/c16b-flags.js';
@@ -19,6 +19,7 @@ import { inHand16, onTable16 } from '../public/js/shared/world/pass16.js';
 
 for (const id of [C16B_BATTLE.dorodon, C16C_BATTLE.mofu]) FIXED_ENCOUNTERS[id] ||= { group: [['pururin', 1]], canFlee: false };
 for (const id of ['c16bf_hanabi', 'c16bf_match', 'c16bf_koura', 'c16cf_kasa', 'c16cf_sori', 'c16cf_kigurumi']) ITEMS[id] ||= { ...ITEMS.star_shard, id, name: 'ためしの品' }; // 品は 戦いの 係の 物
+const ALONE = [['来ていない家族', 1]]; // 別の 地図の 家族を 呼ばずに「先に見る」（呼ぶ 方は family-call.mjs）
 const gifts = (c, ...ids) => assert.deepEqual(ids.map((id) => itemCount(c, id)), ids.map(() => 1));
 const scene = (w, c, id) => w.qvScenes?.get(`${c.id}:${id}`), sec = (w, t0) => Math.round((w.now() - t0) / 1000);
 export async function person(world, name, flags = []) { const P = await player15(world, name, 'c15_act2', [...C15D_LINE, C16B_NEED, ...flags]); P.bot.s.repelUntil = world.now() + 1e9; return P.bot; }
@@ -111,7 +112,7 @@ async function main(mode) {
     await use(b, C16C_MAP.foot, G.table, bots); assert.equal(inHand16(world, b.s)?.by, 'ソラ', 'ソラの 火種'); await use(a, C16B_MAP.foot, F.table, bots); assert.equal(inHand16(world, a.s)?.by, 'ママ', 'ママの 氷');
     assert.equal(world.data.pass16.l.length, 2); await fireRest([a]); await iceRest([b]); assert.equal(world.data.pass16.l.length, 0, 'のこりなし'); say({ split: 1 });
     // 同じ パーティーで 分かれても（リーダーの 物語が 2つの 山で すすむ）
-    const w2 = fixedWorld(15713), p = await person(w2, 'ソラ'), q = await person(w2, 'ママ'); await joinParty(w2, p, q);
+    const w2 = fixedWorld(15713), p = await person(w2, 'ソラ'), q = await person(w2, 'ママ'); await joinParty(w2, p, q); for (const z of [p, q]) answers(z, ALONE);
     await fireTop([p], { wait: false }); await iceTop([q], { wait: false }); assert.equal(p.s.map, C16B_MAP.foot, 'リーダーは 自分の 山の まま'); assert.ok(!p.s.busy && !q.s.busy); assert.equal(onTable16(w2, 'fire').length, 1);
     await use(p, C16B_MAP.foot, F.table, [p, q]); assert.equal(inHand16(w2, p.s)?.by, 'ママ'); await fireRest([p]); say({ party: 1, obj: p.s.char.objective });
   }
@@ -137,7 +138,7 @@ async function main(mode) {
   if (mode === 'apart') {
     // 同じ パーティーで 分かれて いる 時: 主の ごほうびは みんなに 1回ずつ（切れて いる 人にも。2回には ならない）
     const FB = [...C16B_LINE.slice(0, 4), C16B_MARK.river, C16B_MARK.sent, C16B_MARK.got], FC = C16C_LINE.slice(0, 5);
-    const world = fixedWorld(15730), p = await person(world, 'ソラ', [...FB, ...FC]), q = await person(world, 'ママ'), r = await person(world, 'ハナ'), bots = [p, q, r]; await joinParty(world, p, q); await joinParty(world, p, r);
+    const world = fixedWorld(15730), p = await person(world, 'ソラ', [...FB, ...FC]), q = await person(world, 'ママ'), r = await person(world, 'ハナ'), bots = [p, q, r]; await joinParty(world, p, q); await joinParty(world, p, r); for (const z of bots) answers(z, ALONE);
     const bag = (b) => ['star_shard', 'silver_shard'].map((id) => itemCount(b.s.char, id)), at0 = bots.map(bag), got = () => bots.map((b, i) => bag(b).map((n, k) => n - at0[i][k]));
     await place(q, C16C_MAP.foot, 6, 14); await place(r, C16C_MAP.foot, 8, 14); await place(p, C16B_MAP.hall, 21, 35); r.s.away = true;
     const seen = (b) => objectiveSeen(p.s.char.objective, b.s.map, (f) => !!p.s.char.flags[f]);
