@@ -518,7 +518,7 @@ export function c15dScripts(open) {
 export const CH15D_STORY_SCRIPTS = ['c15d_start_event', 'c15d_gate_event', 'c15d_road_event', 'c15d_nest_event', 'c15d_ship_event', 'c15d_pack_event', 'c15d_king_event', 'c15d_morning_event', 'c15d_hill_event', 'c15d_hill_again', 'c15d_doko'];
 
 const at = (map, p, o = {}) => ({ map, x: p.x, y: p.y, ...o });
-const sea = at(C15B_MAP.sea, { x: 94, y: 40 }), toB = [sea, at(BONE, B.gateScene)], road = [sea, at(BONE, { x: 21, y: 30 }), at(BONE, B.goal)], deep = [...road, at(BONE, B.north[1]), at(DEEP, { x: 24, y: 33 })];
+const sea = at(C15B_MAP.sea, { x: 94, y: 40 }), toB = [sea, at(BONE, B.gateScene)], road = [sea, at(BONE, B.goal)], deep = [sea, at(BONE, B.north[1]), at(DEEP, { x: 24, y: 33 })];
 export const CH15D_OBJECTIVE_TARGETS = {
   [C15D_OBJ.go]: [at(VIL, { x: 28, y: 41 })],
   [C15D_OBJ.start]: toB, [C15D_OBJ.gate]: [sea, at(BONE, { x: 21, y: 30 })], [C15D_OBJ.road]: road, [C15D_OBJ.hide]: deep,
