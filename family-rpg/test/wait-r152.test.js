@@ -212,7 +212,7 @@ test('スマホが ねむった（切れた 知らせが ない）: 25びょう�
   assert.ok(free(A));
 });
 
-test('つながった まま 画面だけ 閉じた: 1分で 放す。もどった 人は 頭から・つづきから', async () => {
+test('つながった まま 画面だけ 閉じた: 30秒で 放す。もどった 人は 頭から・つづきから', async () => {
   for (const id of ['zz_show', 'zz_mid']) {
     const { world, A, B } = await duo(1525);
     const h = itemCount(A.c, 'herb');
@@ -224,9 +224,9 @@ test('つながった まま 画面だけ 閉じた: 1分で 放す。もどっ�
     assert.equal(B.bot.s.busy, 'script');
     // ちょっと 見て もどった 時は、数えなおす
     A.bot.send({ t: 'vis', hidden: false }); await sec(world, 1); A.bot.send({ t: 'vis', hidden: true });
-    await sec(world, 30);
+    await sec(world, WAIT_HIDDEN_MS / 1000 - 5);
     assert.equal(B.bot.s.busy, 'script');
-    await sec(world, 35);
+    await sec(world, 7);
     assert.ok(free(B) && toasts(B.bot).some((t) => t.includes('画面が閉じています')));
     assert.equal(runScript(world, B.bot.s, id), false, '閉じた ままの 人を 待つ 場面を、もう 一度 始めない');
     A.bot.send({ t: 'vis', hidden: false });

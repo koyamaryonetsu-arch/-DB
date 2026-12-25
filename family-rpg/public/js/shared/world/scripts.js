@@ -19,7 +19,7 @@ import { skyCtx } from './weather.js';
 import { grantWagon, wagonChars, wagonHere } from './wagon.js';
 import { GUESTS } from '../data/shops.js';
 import { unstickAll } from './hazards.js';
-import { MAPS, isBlocked } from '../maps/index.js';
+import { MAPS, isBlocked, condOk } from '../maps/index.js';
 // 第44回（ポケモン P1）: 魔物の 進化（world/evolve.js）
 import { pendingEvolve, capEvolve, evolveAskSteps, evolveScriptStep } from './evolve.js';
 
@@ -92,7 +92,7 @@ export function setStoryFlag(c, f) {
 //   つながって いて 画面も 開いて いる 人は、どんなに ゆっくり 読んで いても 待つ（急がせない）
 export const WAIT_AWAY_MS = 22000; // 通信が 切れてから
 export const WAIT_QUIET_MS = 24000; // 切れた 知らせは ないが、何も とどかない（スマホが ねむった）
-export const WAIT_HIDDEN_MS = 60000; // つながった まま、画面だけ 閉じて いる（ほかの アプリを 見て いる など）
+export const WAIT_HIDDEN_MS = 30000; // つながった まま、画面だけ 閉じて いる（ほかの アプリを 見て いる など）
 const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（client/net.js）
 // 見せる だけの 段。これしか 出して いない 台本は、頭から やり直しても 何も 二重に ならない
 const SHOW_ONLY = new Set(['if', 'choice', 'sync', 'say', 'fade', 'flash', 'shake', 'night', 'bgm', 'sfx', 'wait', 'actor', 'move', 'face', 'remove', 'chapter', 'guestHide',
@@ -106,9 +106,11 @@ export function tickWaits(world, dt) {
   for (const run of [...world.runs.values()]) {
     if (run.gather) tickTogether(run, d);
     const s = run.awaited; // 名前を つける 番の 人が いれば その 人
-    if (!run.waiting || !run.watchers.length) { run.goneMs = run.quietMs = 0; continue; }
+    if (!run.waiting) { run.goneMs = run.quietMs = 0; run.lost = false; continue; }
     run.quietMs = !s.away && (s.conn?.quietMs?.() || 0) > QUIET_FROM ? run.quietMs + d : 0;
     run.goneMs = s.away || s.hidden ? run.goneMs + d : 0;
+    run.lost = s === run.init && (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM || run.goneMs >= (s.away ? WAIT_AWAY_MS : WAIT_HIDDEN_MS)); // もう 長く いない（後から 来た 人が すぐ 引きつげる）
+    if (!run.watchers.length) continue;
     if (run.watchers.some(readingResult)) continue; // 戦いの けっかを まだ 読んで いる（待たされて いない）
     const go = () => (s === run.init ? run.letGo() : run.turnGone(s)); // 名前の 番の 人だけ いない: 名前は あとにして、話は つづく
     if (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM) { s.conn?.drop?.(); go(); } // つなぎを 閉じる → 画面が 目を 覚ましたら、つなぎ直して つづきから
@@ -139,6 +141,7 @@ export class ScriptRun {
     this.n = 0; // いま 送って ある ところの 番号（返事 ack の n と くらべる）
     this.aborted = false;
     this.goneMs = this.quietMs = 0;
+    this.lost = false;
     this.progressed = false; // 見せる だけで ない 段（しるし・ごほうび・戦い・移動 など）に 入った
     this.let = []; // 放した 人（進める 人が もどったら また いっしょに）
     this.paused = false;
@@ -178,6 +181,11 @@ export class ScriptRun {
       this.abort(); // 知らせは finish で
       return;
     }
+    // しるしが 立って、もう その 線・人からは 始められない（のこりは 終わりの 話 だけ）: 放すと 続きを 見る 方法が ないので、すぐ 引きつぐ
+    if (!this.reopens()) {
+      const m = [this.owner, ...freed].find((q) => freed.includes(q) && !q.hidden && this.handsOver(q));
+      if (m && this.takeOver(m)) return;
+    }
     this.paused = true;
     this.let.push(...freed);
     this.parts = this.parts.filter((m) => !freed.includes(m));
@@ -191,7 +199,7 @@ export class ScriptRun {
 
   freeNote(m) {
     this.world.resync(m, { freed: true });
-    this.world.send(m, { t: 'toast', ms: 7000, text: `${this.init.char.name}の${this.init.away ? '通信が切れました' : '画面が閉じています'}。\nもどるまで、自由に歩けます` });
+    this.world.send(m, { t: 'toast', ms: 7000, text: `${this.init.char.name}の${this.init.away ? '通信が切れました' : '画面が閉じています'}。\n${this.handsOver(m) ? '同じ所へ行くと、続きを見られます' : 'もどるまで、自由に歩けます'}` });
   }
 
   // 進める 人が もどった: 近くに いて、手の あいて いる 人は また いっしょに
@@ -232,15 +240,69 @@ export class ScriptRun {
     s.busy = 'script';
     s.runId = this.id;
     this.parts.push(s);
-    // 場面が 人を うつして いる: 始めた 人の となりへ
-    const land = this.lastSteps.filter((st) => st[0] === 'teleport');
-    if (land.length || s.map !== i.map) {
-      const near = (x, y) => { const m = MAPS[i.map], has = w.hasFlagFn(this.owner); return [[-1, 0], [1, 0], [0, 1], [0, 0]].map(([ox, oy]) => [x + ox, y + oy]).find(([a, b]) => !m || !isBlocked(m, Math.floor(a), Math.floor(b), has)) || [x, y]; };
-      const [x, y] = near(i.x, i.y);
-      w.placeSession(s, i.map, x, y, i.dir, !land.length);
-      for (const st of land) { const e = st[5].find((q) => q[0] === i.id); st[5].push(st === land[land.length - 1] || !e ? [s.id, x, y, s.posSeq] : [s.id, e[1], e[2], s.posSeq]); }
-    }
+    this.seat(s, i);
     this.sendLast(s);
+    return true;
+  }
+
+  // 場面が 人を うつして いる 時: 今の 段の ならびへ（ならびに いない 人は、進めて いた 人〈i〉の となりへ）
+  seat(m, i) {
+    const w = this.world, land = this.lastSteps.filter((st) => st[0] === 'teleport'), last = land[land.length - 1];
+    if (!last && m.map === i.map) return;
+    let mine = last?.[5].find((e) => e[0] === m.id);
+    if (!mine) {
+      const map = MAPS[i.map], has = w.hasFlagFn(this.owner);
+      const [x, y] = [[-1, 0], [1, 0], [0, 1], [0, 0]].map(([ox, oy]) => [i.x + ox, i.y + oy]).find(([a, b]) => !map || !isBlocked(map, Math.floor(a), Math.floor(b), has)) || [i.x, i.y];
+      mine = [m.id, x, y];
+      for (const st of land) { const e = st[5].find((q) => q[0] === i.id); st[5].push(st === last || !e ? [m.id, x, y, 0] : [m.id, e[1], e[2], 0]); } // 番号は 送る 時に（landStep）
+    }
+    w.placeSession(m, last ? last[1] : i.map, mine[1], mine[2], last ? last[4] : i.dir, true);
+  }
+
+  // 進める 人が いない 時、この 人が 線を ふめば 続きを 引きつげる 場面か（物語の もちぬし・分かれて 進めて よい 場面）
+  handsOver(m) { return !!this.meta.restart && STORY_SCRIPTS.has(this.meta.scriptId) && this.init !== m && (this.owner === m || !!SCRIPTS[this.meta.scriptId]?.split); }
+
+  // 今の しるしでも、同じ 線・人から また 始められるか
+  reopens() {
+    const id = this.meta.scriptId, has = this.world.hasFlagFn(this.owner);
+    const on = [...new Set([this.init.map, this.from])].some((k) => [...(MAPS[k]?.triggers || []), ...(MAPS[k]?.npcs || []), ...(MAPS[k]?.actions || [])].some((t) => t.script === id && condOk(t.show, has)));
+    return on && !!SCRIPTS[id]?.(scriptCtx(this.owner, this.owner, this.world))?.length;
+  }
+
+  // 進めて いた 人が 画面を 閉じて いる・切れて いる: s が 続きを 引きつぐ（ボスに 勝った 後なら 戦わない・しるしと ごほうびも 続きから 1回だけ）
+  //   前の 人は「見て いる 人」に なる（もどれば そのまま 一緒に 見る・ごほうびも もらう）。もどり値 false … 引きつげない
+  takeOver(s) {
+    const w = this.world, old = this.init;
+    if (this.aborted || !this.waiting || !this.lastSteps || (this.turn && this.turn !== old.id) || s === old || (s.busy && s.runId !== this.id) || s.busy === 'battle' || s.away || s.flying || s.battleId) return false;
+    if (s.map !== old.map && s.map !== this.from) return false;
+    if (screenOld(s, this.meta.scriptId) || screenOld(s, old.map)) return false;
+    if (this.lastSteps.some((st) => st[0] === 'ui')) return false; // 店などの 画面は、開いた 人の 物
+    this.seat(s, old);
+    s.busy = 'script';
+    s.runId = this.id;
+    const stay = old.inWorld && w.sessions.has(old.id) && old.partyId && old.partyId === s.partyId;
+    if (!stay && old.runId === this.id) { old.runId = null; if (old.busy === 'script') old.busy = null; w.send(old, { t: 'scriptEnd', runId: this.id, cut: true }); }
+    this.parts = [s, ...this.parts.filter((m) => m !== s && (stay || m !== old))];
+    this.let = this.let.filter((m) => m !== s);
+    this.goneMs = this.quietMs = 0;
+    this.lost = false;
+    this.init = s;
+    if (this.turn) this.turn = s.id;
+    this.gather?.skip.delete(s.id);
+    for (const m of this.rejoin()) this.sendLast(m);
+    this.sendLast(s);
+    return true;
+  }
+
+  // 進めて いた 手伝いの 人が、もどらない まま 抜けた: 物語の もちぬしが いる 間は、続きを のこして おく（やめると、ボスを もう一度 戦う ことに なる）
+  keepFor() {
+    const s = this.init, o = this.owner;
+    if (o === s || !o.inWorld || !this.world.sessions.has(o.id) || this.fresh || this.aborted || !this.waiting || !this.handsOver(o) || !this.reopens()) return false;
+    if (!this.paused) this.letGo();
+    if (this.init !== s) return true; // 見て いた 家族が 引きついだ
+    s.napping = false;
+    this.parts = this.parts.filter((m) => m !== s);
+    s.runId = null;
     return true;
   }
 
@@ -886,8 +948,13 @@ export function runScript(world, s, scriptId, opts = {}) {
   //   「呼ぶ？」と 聞いて いる 間・戦って いる 間も 動いて いる と 数える。ちがう 場面は、今までどおり 同時に 進めて よい（fn.split）
   for (const r of world.runs.values()) {
     if (r.owner !== owner || r.meta.scriptId !== scriptId || (!story && !r.paused)) continue;
-    // 始めた 人が 切れて、まだ 何も 起きて いない・ほかに 見て いる 人も いない: その 台本は やめて、今 来た 人が 始める
-    if (r.init.away && r.fresh && !r.watchers.length) { r.abort(); continue; }
+    // 始めた 人が いなくて（切れた・長く 画面を 閉じて いる）、まだ 何も 起きて いない・ほかに 見て いる 人も いない: その 台本は やめて、今 来た 人が 始める
+    if ((r.init.away || r.lost) && r.fresh && !r.watchers.length) { r.abort(); continue; }
+    // もう 何か 起きて いる: 続きを 引きつぐ。引きつげない 所は、頭から（しるしの 立った 所までは くり返さない）
+    if (story && (r.paused || r.lost)) {
+      if (r.takeOver(s)) return true;
+      if (!r.watchers.length && r.waiting && !screenOld(init, scriptId)) { r.abort(); continue; }
+    }
     if (!r.paused && r.join(s)) return true;
     const now = world.now();
     if (!(s.storyHintAt > now - 8000)) {

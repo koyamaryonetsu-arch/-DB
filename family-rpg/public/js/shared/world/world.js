@@ -362,7 +362,8 @@ export class GameWorld {
     battleLeave(this, s);
     resultDone(this, s);
     for (const run of this.runs.values()) {
-      if (run.init.id === s.id) run.abort();
+      if (run.init.id === s.id) { if (!run.keepFor()) run.abort(); }
+      else if (run.owner === s && !run.init.inWorld) run.abort(); // のこして いた 続きの もちぬしも 抜けた
       else run.turnGone(s);
     }
     if (s.char) {
