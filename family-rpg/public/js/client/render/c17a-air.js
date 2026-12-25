@@ -5,6 +5,7 @@ import { hash2 } from '../../shared/rng.js';
 import { makeCanvas } from './pixel.js';
 import { T } from '../../shared/tiles.js';
 import { ringNow, ringGlow, ringDim } from './c17a-ring.js';
+import { white17 } from '../../shared/maps/c17b-names.js';
 
 const H = (i, j, s) => hash2(i, j, 1590 + s), mod = (a, n) => ((a % n) + n) % n, CX = 9, CY = 7, arts = new Map();
 function art(tint) {
@@ -25,7 +26,8 @@ const LIT = new WeakMap(), GL = { [T.C17A_LAMP]: [3.8, 0.8], [T.C17A_STONE]: [1.
 function lights(m) { let l = LIT.get(m); if (!l) { l = []; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const g = GL[m.tiles[y * m.w + x]]; if (g) l.push({ x: x + 0.5, y: y + 0.9, r: g[0], a: g[1] }); } LIT.set(m, l); } return l; }
 export function drawAir17(f, ctx, P, flat) {
   const o = f.map?.air17; if (!o) return;
-  const A = art(o.tint || '255,240,190'), Q = f.skyFx?.quality ?? 1, t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha, ring = ringNow(f);
+  const pale = white17(f.map, (k) => f.hasFlag?.(k)); // 第2幕の あと: 空が 白い（お日様が 無い ので、金色の 光は 白い やわらかい 光に）
+  const A = art(pale ? '232,240,240' : o.tint || '255,240,190'), Q = f.skyFx?.quality ?? 1, t = f.time, cx = f.me.x, cy = f.me.y, vw = f.vw, vh = f.vh, was = ctx.imageSmoothingEnabled, op = ctx.globalAlpha, ring = ringNow(f);
   ctx.imageSmoothingEnabled = true;
   // 部屋: うすい 橙の かげ → 灯りと 温かい 石の まわりが 明るい → 天井の 穴の 光
   if (o.shade) { ctx.fillStyle = `rgba(${o.shade})`; ctx.fillRect(0, 0, vw, vh); }
@@ -40,7 +42,7 @@ export function drawAir17(f, ctx, P, flat) {
       n++; ctx.globalAlpha = g * 0.5; ctx.drawImage(G, p.x - z / 2, p.y - z / 2, z, z); for (let i = 0; i < 2; i++) { const a = H(q.x, q.y, 20 + i) * 6.28 + ring.t * 0.5, r = (1.2 + H(q.x, q.y, 24 + i) * 1.6) * p.k, s = 0.5 * p.k; ctx.globalAlpha = g * 0.9; ctx.drawImage(A.dot, p.x + Math.cos(a) * r - s / 2, p.y + Math.sin(a) * r * 0.7 - s / 2, s, s); }
     }
   }
-  if (o.shafts) {
+  if (o.shafts && !f.actors?.has?.('white17')) { // 白い 空の 大きな 絵の 間は、光の すじを 出さない
     let n = 0; const N = Math.ceil(8 * Q), X = Math.floor(cx / CX), Y = Math.floor(cy / CY);
     for (let j = 1; j >= -2; j--) for (let i = -2; i <= 2 && n < N; i++) {
       const a = X + i, b = Y + j, x = (a + 0.2 + H(a, b, 1) * 0.6) * CX, y = (b + 0.2 + H(a, b, 2) * 0.6) * CY; if (H(a, b, 3) < 0.34 || x < 1 || y < 1 || x > f.map.w - 1 || y > f.map.h - 1) continue;

@@ -4,10 +4,12 @@
 import { makeCanvas } from './pixel.js';
 import { sceneOf } from './c15-scenery.js';
 import { dawn15 } from '../c15d-view.js';
+import { white17 } from '../../shared/maps/c17b-names.js';
 import { condOk } from '../../shared/maps/index.js';
 
 const C = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const DAY = C('#ffffff'), GOLD = C('#ffd9a0'), ROSE = C('#f09a88'), NIGHT = C('#4c5fb0'), DAWN = C('#ffd2c4');
+const DAY = C('#ffffff'), GOLD = C('#ffd9a0'), ROSE = C('#f09a88'), NIGHT = C('#4c5fb0'), DAWN = C('#ffd2c4'), MOON17 = C('#b4bee2'); // MOON17 … 第159回: 思い出の 中の 夜（人や 卵が よく 見える 明るさ）
+const WHITE17 = C('#dde3ee');
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const along = (list, t) => { for (let i = 1; i < list.length; i++) if (t <= list[i][0]) return mix(list[i - 1][1], list[i][1], (t - list[i - 1][0]) / (list[i][0] - list[i - 1][0])); return list[list.length - 1][1]; };
 // 時こく（0 = 朝6時。0.6〜0.7 夕方、0.7〜0.95 夜）→ かける 色。昼は null
@@ -21,12 +23,14 @@ export function lightColor(frac) {
 export function c15Light(f) {
   if (f.map?.under16) return f.qs?.lt === undefined || f.game.battle ? null : lightColor(f.qs.lt); // 第158回: 地面の 下（光る 森の 暗い 沢の 間だけ 暗い）
   if (f.map?.kind !== 'field' || !sceneOf(f)?.any) return null;
-  if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? NIGHT : null;
+  if (f.nightOverride !== null && f.nightOverride !== undefined) return f.nightOverride ? (f.map.past17 ? MOON17 : NIGHT) : null;
   if (f.map.ride15) return dawn15(f); // 第154回: 相棒の 背中で 走る 朝
   if (f.map.night15) return NIGHT; // 第153回: いつも 夜の 地図（船の 入江）
   if (f.map.morning && condOk(f.map.morning, (k) => f.hasFlag(k))) return lightColor(0.035); // 第151回: 群れの 場面の 朝
   if (f.qs?.lt !== undefined) return lightColor(f.qs.lt); // 第151回: 背中の 上の 1日
-  return lightColor(f.game.sky?.frac?.() ?? 0.3);
+  const now = lightColor(f.game.sky?.frac?.() ?? 0.3);
+  if (now && white17(f.map, (k) => f.hasFlag(k))) return mix(DAY, WHITE17, Math.min(1, (1 - (now[0] + now[1] + now[2]) / 765) * 2)); // 第159回: 白い 空の 下（お日様が ない ＝ 夕焼けも ない。夜は 目に やさしく 少しだけ 暗く）
+  return now;
 }
 const K = 3;
 let map = null;
