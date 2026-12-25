@@ -151,3 +151,9 @@ test('負けた 時の ヒント・技の 絵（主役・小物・景色が そ�
   for (const [, n] of src.matchAll(/'(m1[2-5][a-z]+)'/g)) assert.ok(PROPS[n] || BG[n], n);
   for (const f of [...['monsters', 'abilities', 'encounters', 'companions', 'boss-hints', 'items'].map((k) => `shared/data/${k}-c17a.js`), 'shared/battle-c17.js', 'shared/battle-c17-kit.js', 'shared/battle-c17a.js', 'client/battle-c17.js', 'client/render/skfx-m15.js', 'client/render/skfx-m15-props.js']) { const res = checkFile(new URL(`../public/js/${f}`, import.meta.url).pathname); assert.deepEqual(res, [], `${f}: ${JSON.stringify(res.slice(0, 6))}`); }
 });
+
+test('サビマルの「もぐ、もぐ」: 守りが 下がらなかった 時は、その 技だけの 文（ほかの 技の「効かなかった」は そのまま）', () => {
+  const b = battle({ enemies: ['c17a_rust'] }), c = b.enemies[0], t = b.allies[0], d = ABILITIES.m17a_rs_munch.effect.parts[1]; b.rng.chance = () => false;
+  const say = (eff) => { const ev = ev0(); b.applyDebuff(c, t, eff, ev); return lines(ev); };
+  assert.equal(say(d), 'しかし、装備はびくともしなかった！'); assert.equal(say({ type: 'debuff', stat: 'def', mult: 0.9, chance: 0.5 }), `しかし${t.name}には効かなかった！`);
+});
