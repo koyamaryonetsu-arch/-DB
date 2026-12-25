@@ -243,7 +243,13 @@ const TABLET = {
   2: ['石ぶみに、こう書いてある。\n「流れ星の線は、矢印の向きにしか、進めない」'],
   3: ['石ぶみに、こう書いてある。\n「双子星は、一つ。片方に入ると、もう片方から出る」'],
 };
+// 2つの 星座は できたのに 明かりが まだ（できた すぐ あとに 切れた）: 明かりを しらべると、つづきから みんなで 見る
+const lightLeft = (x, n) => !x.flag(C11A_LIGHTS[n - 1]) && C11A_ISLE_CONS[n].every((f) => x.flag(f));
 const lightSteps = (n) => (x) => {
+  if (lightLeft(x, n)) {
+    const after = C11A_LIGHTS.filter((f) => x.flag(f)).length + 1;
+    return [...islandLightSteps(n, after), ...(after >= 3 ? beastSteps() : []), objStep(), ['bgm', 'resume']];
+  }
   if (x.flag(C11A_LIGHTS[n - 1])) return N('島の明かりが、優しく、ともっている。');
   const done = C11A_ISLE_CONS[n].filter((f) => x.flag(f)).length;
   return N(`島の明かりだ。まだ、ともっていない。\n（この島の星座を、2つ、つなごう。今、${done}つ）`);
@@ -369,6 +375,14 @@ function endSteps(act1Obj) {
     ['remove', 'cap_e'], ['remove', 'pship_g'], ['remove', 'shark_e'],
     ...N(`${C11A_CAPTAIN_SHORT}は、${C11A_SHARK_NAME}に、追いかけられて、\n星の海の、向こうへ、にげていった…。`),
     ['flag', C11A.pirate], ['sync'],
+    ...gateOpens(act1Obj),
+  ];
+}
+// 門が 開く（海ぞくが にげた すぐ あとに 切れたら、ここから）
+function gateOpens(act1Obj) {
+  const G = SEA_GATE11A;
+  const gx = G.x + G.w / 2, gy = G.y + 0.5;
+  return [
     ['wait', 800],
     ['sfx', 'spell'], ['flash'],
     ['flag', C11A.act1], ['sync'],
@@ -408,7 +422,7 @@ export function c11aScripts(title, open, old = {}, act1Obj = C11A_OBJ.act1, act2
     c11a_launch_event: (x) => (x.flag(C11A.chart) && !x.flag(C11A.launch) ? launchScene() : []),
     c11a_perch_event: (x) => (x.flag(C11A.launch) && !x.flag(C11A.perch) ? perchScene() : []),
     c11a_beast_event: beastEvent,
-    c11a_pirate_event: (x) => (C11A_LIGHTS.every((f) => x.flag(f)) && x.flag(C11A.beast) && !x.flag(C11A.pirate) ? pirateScene(act1Obj) : []),
+    c11a_pirate_event: (x) => (C11A_LIGHTS.every((f) => x.flag(f)) && x.flag(C11A.beast) && !x.flag(C11A.act1) ? (x.flag(C11A.pirate) ? gateOpens(act1Obj) : pirateScene(act1Obj)) : []),
     c11a_gate: gateSteps(act2Open),
     c11a_dock: () => N('星の船の、乗り場だ。\n（ふむと、星の海の、橋の先へ）'),
     c11a_yoi: (x) => (x.flag(C11A.perch) ? YOI_TALK(x) : perchScene()),
@@ -421,7 +435,7 @@ export function c11aScripts(title, open, old = {}, act1Obj = C11A_OBJ.act1, act2
   FOLK_TALK.forEach(([who, line], i) => { out[`c11a_folk${i + 1}`] = () => S(who, line); });
   for (let n = 1; n <= 3; n++) {
     out[`c11a_tablet${n}`] = () => N(...TABLET[n]);
-    out[`c11a_light${n}`] = lightSteps(n);
+    out[`c11a_light${n}`] = Object.assign(lightSteps(n), { storyIf: (x) => lightLeft(x, n) });
   }
   for (const id of C11A_CON_IDS) out[`c11a_done_${id}`] = conDoneSteps(id);
   // くぼ地の ガンツ（場面 0 の あいだは 場面。ひとりでも 見られる）
