@@ -32,7 +32,7 @@ test('下じき: 幕は 閉じて いる・今の ゲームから 入る 道も 
   const mine = new Set([...C17A_MAP_IDS, ...C17B_MAP_IDS]); // 第2幕の 地図から もどる 道は ある（第2幕の 地図へ 入る 道は ない。c17b-a.test.js） for (const m of Object.values(MAPS)) if (!mine.has(m.id)) { assert.ok(!m.warps.some((w) => mine.has(w.to?.map)), `${m.id} から 入れて しまう`); assert.ok(!m.triggers.some((t) => t.id.startsWith('c17a_')) && !(m.actions || []).some((a) => a.script.startsWith('c17a_')) && !m.gates.some((g) => String(g.flag).startsWith('c17')), m.id); }
   assert.ok(!C17A_LINE.some((f) => STORY_STEPS.includes(f))); assert.equal(objective16d((f) => C16D_LINE.includes(f)), C16D_OBJ.act4, '閉じて いる 間は 前の 目標の まま');
   assert.ok(!Object.keys(SHOPS).includes(C17A_SHOP)); assert.ok(!Object.keys(ruraPlaceTable()).includes(IRON)); assert.equal(MAPS[C16D_MAP.door].actions.filter((a) => a.script === 'c16d_x_door').length, 3);
-  for (const id of Object.keys(C17A_AFTER)) { const t = JSON.stringify(SCRIPTS[id]({ flag: () => true, c: { quests: {}, flags: {} }, night: false }) || []); assert.ok(!t.includes(JSON.stringify(C17A_AFTER[id]()[0][2])), `${id} は 前の まま`); }
+  for (const id of Object.keys(C17A_AFTER)) { const t = JSON.stringify(SCRIPTS[id]({ flag: (f) => f !== 'c15d_missed', quest: () => 0, c: { quests: {}, flags: {} }, night: false }) || []); assert.ok(!t.includes(JSON.stringify(C17A_AFTER[id]()[0][2])), `${id} は 前の まま`); }
 });
 test('目標: どの 印でも 行き先と ひとことが ある', () => {
   const seen = []; for (let i = 0; i <= C17A_LINE.length; i++) seen.push(objective17a((f) => C17A_LINE.slice(0, i).includes(f))); assert.equal(seen[0], C17A_OBJ.go); assert.equal(seen.at(-1), C17A_OBJ.act1);
@@ -75,7 +75,7 @@ const run = (args) => { const r = spawnSync(process.execPath, ['--import', './te
 const play = (mode) => run(['test/c17a-play.mjs', mode]);
 test('幕を 開けた 形: 前の 幕の 人の ひとこと・前からの 用事は のこる・目標の つながり', () => {
   run(['--input-type=module', '-e', `import assert from 'node:assert/strict'; import { SCRIPTS } from './public/js/shared/data/story.js'; import { C17A_AFTER } from './public/js/shared/data/story-c17a.js'; import { objective16 } from './public/js/shared/data/c16bc-objective.js'; import { C17A_OBJ } from './public/js/shared/data/c17a-objective.js';
-    const ctx = (f) => ({ flag: (k) => k !== 'c17_act1' || f, c: { quests: {}, flags: {} }, night: false });
+    const ctx = (f) => ({ flag: (k) => k !== 'c15d_missed' && (k !== 'c17_act1' || f), quest: () => 0, c: { quests: {}, flags: {} }, night: false });
     for (const [id, add] of Object.entries(C17A_AFTER)) { assert.deepEqual(SCRIPTS[id](ctx(true)).slice(0, 1), add().slice(0, 1), id); assert.notDeepEqual(SCRIPTS[id](ctx(false)).slice(0, 1), add().slice(0, 1), id); }
     assert.ok(SCRIPTS.c16a_doko(ctx(true)).length > 2, 'おみやげは のこる'); const fl = (l) => (f) => l.some((p) => f.startsWith(p)); assert.equal(objective16(fl(['c16'])), C17A_OBJ.go); assert.equal(objective16(fl(['c16', 'c17'])), C17A_OBJ.act1);`]);
 });

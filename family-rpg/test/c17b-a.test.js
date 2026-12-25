@@ -71,7 +71,7 @@ const run = (args) => { const r = spawnSync(process.execPath, ['--import', './te
 const play = (mode) => run(['test/c17b-play.mjs', mode]);
 test('幕を 開けた 形: 前の 人の ひとこと・前からの 用事は のこる・走る 間は 森の 場面を 始めない', () => {
   run(['--input-type=module', '-e', `import assert from 'node:assert/strict'; import { SCRIPTS } from './public/js/shared/data/story.js'; import { C17B_AFTER } from './public/js/shared/data/story-c17b.js';
-    const ctx = (f) => ({ flag: (k) => k !== 'c17_act2' || f, c: { quests: {}, flags: {} }, night: false });
+    const ctx = (f) => ({ flag: (k) => k !== 'c15d_missed' && (k !== 'c17_act2' || f), quest: () => 0, c: { quests: {}, flags: {} }, night: false });
     for (const [id, add] of Object.entries(C17B_AFTER)) { assert.deepEqual(SCRIPTS[id](ctx(true)).slice(0, 1), add().slice(0, 1), id); assert.notDeepEqual(SCRIPTS[id](ctx(false)).slice(0, 1), add().slice(0, 1), id); }
     assert.ok(SCRIPTS.c16a_doko(ctx(true)).some((q) => q[0] !== 'say'), 'おみやげは のこる'); assert.ok(!JSON.stringify(SCRIPTS.c16a_doko(ctx(true))).includes('ドコじゃないよ！　…今のは、ドコ。","') );`]);
   assert.ok(Object.keys(C17B_AFTER).length >= 8);

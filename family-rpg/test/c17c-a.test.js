@@ -65,7 +65,7 @@ const run = (args) => { const r = spawnSync(process.execPath, ['--import', './te
 const play = (mode) => run(['test/c17c-play.mjs', mode]);
 test('幕を 開けた 形: 前の 人の ひとこと・前からの 用事は のこる', () => {
   run(['--input-type=module', '-e', `import assert from 'node:assert/strict'; import { SCRIPTS } from './public/js/shared/data/story.js'; import { C17C_AFTER } from './public/js/shared/data/story-c17c.js'; import { MAPS } from './public/js/shared/maps/index.js';
-    const ctx = (l) => ({ flag: (k) => l.includes(k), c: { quests: {}, flags: {} }, night: false }); for (const [id, a] of Object.entries(C17C_AFTER)) { assert.ok(SCRIPTS[id], id); const l = JSON.stringify(SCRIPTS[id](ctx([a.need, 'c17c_call_camp', 'c17_act2'].filter((f) => f !== a.until)))); assert.ok(l.length > 20, id); for (const st of a.say(ctx([a.need]))) assert.ok(l.includes(JSON.stringify(st)), id); }
+    const ctx = (l) => ({ flag: (k) => l.includes(k), quest: () => 0, c: { quests: {}, flags: {} }, night: false }); for (const [id, a] of Object.entries(C17C_AFTER)) { assert.ok(SCRIPTS[id], id); const l = JSON.stringify(SCRIPTS[id](ctx([a.need, 'c17c_call_camp', 'c17_act2'].filter((f) => f !== a.until)))); assert.ok(l.length > 20, id); for (const st of a.say(ctx([a.need]))) assert.ok(l.includes(JSON.stringify(st)), id); }
     for (const m of Object.values(MAPS)) for (const n of m.npcs) if (n.id.startsWith('c17c_')) assert.ok(SCRIPTS[n.script] && n.show?.all?.length, n.id);`]);
 });
 test('通し: 1人で（のこりは チズが よぶ・名前の ない 川に つける）', () => play('one'));
