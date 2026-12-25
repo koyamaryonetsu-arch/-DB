@@ -7,6 +7,7 @@
 //
 // サーバー（家族サーバー）でも ブラウザ（ひとりモード）でも おなじ コードが うごく
 
+import { fdHeld, fdDamage, fdPhase, fdPub } from './battle-fd.js'; // 家族ダンジョン
 import { makeRng } from './rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
 import { colorMon } from './data/variants.js';
@@ -629,6 +630,7 @@ export class Battle {
       if (live && c.ready && c.alive && !c.fled && !c.queued) keepGauge(this, c, dt, ms, atbRate(c));
       // 合体技の よやくで まっている 人は ゲージが すすまない（ダメージで みだれて ためなおしている 間は すすむ。battle-dual.js）
       if (!c.alive || c.fled || c.ready || c.queued || (c.waitDual && !c.waitDual.slow) || c.dualHold) continue;
+      if (c.fd && fdHeld(this, c, dt, pub)) continue; // 家族ダンジョンの 主が 目を 回して いる（battle-fd.js）
       // 前ぶれの 間に 人が えらんで いる（battle-tell.js）
       if (hold && c.side === 'enemy') continue;
       c.atb += atbRate(c) * dt;
@@ -2212,6 +2214,7 @@ export class Battle {
     r88mNote(this, c, t, dmg, info, ev);
     // 第135回 F6: 職業クエストの ボスの、前ぶれの ない 攻撃は、満タンの 人を 1発で たおさない（softHit。下の 関数）。前ぶれの ある 大技は 強く できる（tellK）
     if (c?.side === 'enemy' && t.side === 'ally' && dmg > 0 && (c.soft || c.tellK)) dmg = softHit(c, t, dmg, ev);
+    if (t.fd) dmg = fdDamage(t, dmg); // 家族ダンジョンの 主（battle-fd.js）
     // 峰打ち: たおさずに HP を 1 のこす
     if (info.nonLethal && dmg >= t.hp) {
       dmg = Math.max(0, t.hp - 1);
@@ -2852,6 +2855,7 @@ export class Battle {
     }
     // ノクト（1回目）: HPが 半分で 戦いを やめる（勝ち。battle-earth.js）
     earthStop(this, t, ev);
+    if (t.fd) fdPhase(this, t, ev);
     // ノクト（本気）の ことば・ソリトゥスの 段階（battle-final.js）
     finalPhase(this, t, ev);
     // ゼンマイ: HPが へると 2だんめ（歯車が あらわれ、文字ばんの 針が 動き出す。battle-tokei6.js）
@@ -3068,6 +3072,7 @@ export function pub(c) {
     for (const [k, b] of Object.entries(map || {})) if (b && Number.isFinite(b.left)) buffLeft[sign + k] = b.left;
   }
   return {
+    ...(c.fd ? fdPub(c) : {}),
     id: c.id, side: c.side, kind: c.kind, name: c.name, species: c.species, charId: c.charId,
     controller: c.controller, auto: c.auto, look: c.look, job: c.job, eq: c.eq, mon: c.mon, lv: c.lv,
     waitDual: c.waitDual ? { id: c.waitDual.id, partner: c.waitDual.partner, partners: c.waitDual.partners } : null, dualTarget: c.dualTarget || null, dualWith: c.dualWith || null, dualHold: !!c.dualHold,

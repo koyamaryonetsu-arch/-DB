@@ -27,6 +27,7 @@ import { gotRank } from '../../shared/got-order.js';
 import { sortGearList, SORT_NAMES, LOOK_SORTS } from '../../shared/gear-sort.js';
 import { shapeSource } from '../../shared/gear-r88.js';
 import { shownEquip, lookChoices, LOOK_SLOTS, LOOK_NONE } from '../../shared/look-equip.js';
+import { LOW } from './land-css.js';
 
 const GEAR_ORDER = ['got', 'power', 'rare', 'type'];
 // 画面の ならび（左上から 右下へ。十字キーの 左右の じゅん）
@@ -391,7 +392,10 @@ function gearMain(menu, host, who0, at, old) {
       const [x0, w] = land ? [14, 11] : [1, 24];
       const spread = (list, k) => list.forEach((it, i) => { it.style = { gridColumn: `${x0 + Math.floor((w * i) / k)} / ${x0 + Math.floor((w * (i + 1)) / k)}` }; });
       spread(items.filter((x) => x.cls === 'gs-btn'), btns.length);
-      spread(items.filter((x) => x.cls?.startsWith('gs-face')), Math.max(ps.length, land ? 5 : 7));
+      const faces = items.filter((x) => x.cls?.startsWith('gs-face'));
+      // スマホの 横持ちで 6人から: ますめだと 細い 所と 太い 所が できて 名前が 重なる → おなじ はばに 分ける
+      if (faces.length > 5 && matchMedia(LOW).matches) faces.forEach((it, i) => { it.style = { gridColumn: '14 / -1', justifySelf: 'start', width: `${100 / faces.length}%`, marginLeft: `${(100 * i) / faces.length}%` }; });
+      else spread(faces, Math.max(ps.length, land ? 5 : 7));
       const st = computeStats(c);
       const stats = el('div', { class: 'gs-stats' }, ...STAT_ROWS.map(([k, n]) => el('span', { class: 'st' }, el('span', { class: 'k', text: n }), el('b', { text: String(st[k]) }))));
       const note = el('div', { class: 'gs-note', 'data-preview': '' });

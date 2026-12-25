@@ -65,6 +65,7 @@ import { C17C_BOSS } from './mon-fine-c17c-boss.js';
 import { C17D_BOSS } from './mon-fine-c17d-boss.js';
 import { NUSHI1 } from './mon-fine-nushi.js';
 import { C15B } from './mon-fine-c15b.js';
+import { FD_ART } from './mon-fine-fd.js'; // 家族ダンジョン
 import { C15B_BOSS } from './mon-fine-c15b-boss.js';
 import { NUSHI_BEAST } from './mon-fine-nushi-beast.js';
 import { NUSHI_KING } from './mon-fine-nushi-king.js';
@@ -94,6 +95,7 @@ export const MON_FINE = {
   ...C17A_BOSS, ...C17B_BOSS, ...C17C_BOSS, ...C17D_BOSS, // 第159回 第5部 第3章の ボス
   ...C15B, ...C15B_BOSS, // 第151回 第5部 第1章 第2幕
   ...C15C, ...C15C_BOSS, // 第153回 第5部 第1章 第3幕
+  ...FD_ART, // 家族ダンジョンの 主・小さな 魔物
   ...NUSHI1, ...NUSHI_BEAST, ...NUSHI_KING, ...NUSHI_SKY, ...NUSHI_DRAGON, ...NUSHI_ROBO, // 第139回 幻の主
   ...BD1, ...BD2, // 第139回 配合だけの 8ひき
   ...EVO1, ...EVO2, ...EVO3, // 第139回 進化した 仲間

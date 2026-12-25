@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, isBlocked, canStand } from '../public/js/shared/maps/index.js';
 import { warpWorld, enterMap, useWarp, prev } from '../tools/warp-table.mjs';
+import { isFdMap } from '../public/js/shared/data/family-dungeon.js';
 import { warpKind, ruraMapOk, escapeMapOk, groupPlaces, regionName, SCRIPT_ENTRY } from '../public/js/shared/data/warp-kinds.js';
 import { ruraPlaceTable, ruraShown, ruraCastOk, VILLAGES } from '../public/js/shared/data/rura-places.js';
 import { warpPlaces, placeName } from '../public/js/shared/world/travel.js';
@@ -47,7 +48,7 @@ test('全部の 洞窟・塔・城: リレミトと 糸で その ダンジョ�
   const bad = [], outside = {}, byScript = new Set();
   let n = 0;
   for (const m of Object.values(MAPS)) {
-    if (!escapeMapOk(m) || m.tm || m.sd?.floor) continue;
+    if (!escapeMapOk(m) || m.tm || m.sd?.floor || isFdMap(m.id)) continue; // 家族ダンジョンの 部屋は 1人だけ 広間へ（family-dungeon-safe.test.js）
     if (/^c1[67]/.test(m.id)) continue; // 第5部 第2・3章は 旗が 閉じて いる 間 道が ない。開けた 形で c16-warp.test.js が 見る
     for (const walk of [true, false]) for (const how of ['リレミト', '糸']) {
       const pathIn = enterMap(ctx, m.id, walk);
@@ -196,6 +197,6 @@ test('相棒の 背中で 走る 朝: ルーラと 羽は わけを 出して �
 
 test('台本で 入る ダンジョンの 出口と、地図の 分け方の 表は 本当に ある 地図', () => {
   for (const [id, p] of Object.entries(SCRIPT_ENTRY)) assert.ok(MAPS[id] && MAPS[p.map] && canStand(MAPS[p.map], p.x, p.y, () => true), id);
-  assert.deepEqual(Object.keys(MAPS).filter((id) => !prev.has(id) && !/^c1[67]/.test(id)), [], '全部の 地図に 入り方が ある'); // 第2・3章は、旗が 閉じて いる 間 道が ない
+  assert.deepEqual(Object.keys(MAPS).filter((id) => !prev.has(id) && !/^c1[67]/.test(id) && !isFdMap(id)), [], '全部の 地図に 入り方が ある'); // 第2・3章は、旗が 閉じて いる 間 道が ない
   for (const m of Object.values(MAPS)) assert.ok(['world', 'under', 'open', 'house', 'dungeon'].includes(warpKind(m)), `${m.id} ${title(m)}`);
 });

@@ -59,6 +59,7 @@ import { addC17BossArt } from './c17-boss-art.js'; // 第159回 第5部 第3章�
 import { addC17Art } from './c17-art.js'; // 第159回 第5部 第3章の ふつうの 魔物 9ひき
 import { addC15dArt } from './c15d-art.js'; // 第154回 第5部 第4幕（大あごの王）
 import { addC15bArt } from './c15b-art.js'; // 第151回 第5部 第2幕
+import { addFdArt } from './fd-art.js'; // 家族ダンジョン
 import { addC15cArt } from './c15c-art.js'; // 第153回 第3幕
 
 const EYE = ['#ffffff', '#1a1026'];
@@ -410,5 +411,6 @@ export function addC9bArt(ART) {
   addC15cCrewArt(ART);
   addC15dArt(ART); addC16aArt(ART); addC16bcArt(ART); addC16dArt(ART); addC17BossArt(ART); addC17Art(ART);
   addC15bArt(ART);
+  addFdArt(ART);
   addC15cArt(ART);
 }

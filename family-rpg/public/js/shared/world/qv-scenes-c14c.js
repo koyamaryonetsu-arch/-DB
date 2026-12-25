@@ -16,6 +16,7 @@ import { c14cBoon } from '../battle-c14c.js';
 import { computeStats } from '../stats.js';
 import { jobLine } from '../data/fq-common.js';
 import { partyOf } from './party.js';
+import { tellHurt } from './party-hurt.js';
 import { addScenes, pick, arrowTo } from './qv-scenes.js';
 
 const at = (p) => ({ x: p.x + 0.5, y: p.y + 0.5 });
@@ -558,7 +559,7 @@ export function shareGift14c(world, owner, key, text, heal) {
     if (!m?.inWorld || !C14C_KEY_OF_MAP[m.map] || C14C_KEY_OF_MAP[m.map] === key) continue;
     const fight = m.battleId && world.battles.get(m.battleId)?.battle;
     if (fight) c14cBoon(fight, key); // ほしがりと 戦って いる とちゅうの 組（ほかの 戦いでは 何も しない・同じ 国は 1回）
-    if (heal && !m.battleId) { healSome(m.char); world.sendSelf(m); }
+    if (heal && !m.battleId) { healSome(m.char); tellHurt(world, m); }
     world.send(m, { t: 'toast', sfx: 'heal', text });
   }
 }

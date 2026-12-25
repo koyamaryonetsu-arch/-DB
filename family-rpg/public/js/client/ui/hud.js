@@ -15,6 +15,7 @@ import { powderLabel } from '../../shared/data/friend-powder.js';
 import { auraLabel } from '../../shared/data/abilities-field27.js';
 import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js';
 import { openStampEditor } from './stamps.js';
+import { isFdRunMap } from '../../shared/data/family-dungeon.js';
 
 // 第50回 N7: スタンプは キャラごとに 変えられる（shared/data/stamps.js。STAMPS は はじめの スタンプ）
 export const STAMPS = DEFAULT_STAMPS;
@@ -96,6 +97,8 @@ export class Hud {
       // 第50回 N4: 新しく 困っている人が いる 時も（クエストの 画面を 見るまで）
       if (hasNewAsk(this.game.me)) this.btns.firstChild?.classList.add('has-new');
       this.ask.update();
+      this.fadeObjective();
+      document.body.classList.toggle('fd-on', isFdRunMap(this.game.field.map?.id)); // 家族ダンジョンの 中（ui/land-css.js … 横持ちで 答えの 札を かくさない）
     }
     const f = this.game.field;
     if (!f.map) return;
@@ -111,6 +114,14 @@ export class Hud {
   }
 
   // 第35回の れん金がまの ボタンは 第117回 G1班で なくした（錬金がまを なくした）
+
+  // 地図の はしで 自分が 目標の 窓の 下に 来たら、窓を うすく（自分と 足もとの わなの 合図が 見える ように）
+  fadeObjective() {
+    const f = this.game.field;
+    if (!f?.map || !f.me) return;
+    const a = this.obj.getBoundingClientRect(), b = f.meBox();
+    this.obj.classList.toggle('faint', a.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+  }
 
   // 場所の なまえは 仲間の まどと かさならない ように（人数が 多い とき・たての 画面では 下へ ずらす）
   placeArea() {

@@ -73,7 +73,7 @@ test('地図: どこへも 行ける（はしご・つる・花・とび石で�
   for (const b of J.blooms) for (const [, x, y] of b.to) { const s = reach(C15C_MAP.jungle, { x, y }); assert.ok(s.has(J.arrive.y * MAPS[C15C_MAP.jungle].w + J.arrive.x), `花の 先 ${x},${y} から 帰れる`); }
 });
 
-test('遊び: 合図は きちんと・連打・絵の どれでも 進む・おりは 1人でも 4人でも 開く（灯りを よけなくても 終わる）', () => {
+test('遊び: 合図は きちんと・連打・絵の どれでも 進む（絵の 札は どこに 出ても えらべる）・おりは 1人でも 4人でも 開く（灯りを よけなくても 終わる）', () => {
   const r = spawnSync(process.execPath, ['--import', './test/c15a-open-hook.mjs', 'test/c15c-play.mjs', 'check'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8', timeout: 170000 });
   assert.equal(r.status, 0, r.stderr.slice(-800));
   for (const l of r.stdout.trim().split('\n').map((q) => JSON.parse(q))) assert.ok(l.ok, JSON.stringify(l));

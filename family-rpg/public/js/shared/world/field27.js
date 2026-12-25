@@ -15,6 +15,8 @@ import { mpCost, itemCount, removeItem } from '../stats.js';
 import { partyOf } from './party.js';
 import { isDungeonMap, dungeonExit } from './escape.js';
 import { secretEscape } from './secret.js';
+import { fdEscape } from './family-dungeon.js';
+import { isFdRunMap } from '../data/family-dungeon.js';
 import { SD_NAME } from '../data/secret.js';
 import { warpParty, warpOwner } from './travel.js';
 import { noExitText } from '../data/warp-kinds.js';
@@ -116,6 +118,13 @@ export function castField27(world, s, caster, id, reply) {
       caster.mp -= cost;
       const note = secretEscape(world, s, a.name);
       return reply(true, `${head}\nまばゆい光に包まれて、${SD_NAME}の入口へもどってきた！\n${note}`);
+    }
+    // 家族ダンジョンの 部屋: 使った 人だけ 広間へ（糸と 同じ）
+    if (isFdRunMap(s.map)) {
+      const cost = mpCost(caster, id);
+      if (caster.mp < cost) return reply(false, 'MPが足りない！');
+      caster.mp -= cost;
+      return reply(true, `${head}\nまばゆい光に包まれて、${fdEscape(world, s)}`);
     }
     if (here.noEscape) return reply(false, `${head}\nしかし、不思議な力にはばまれて、何も起こらなかった！\n（${here.noEscapeHint || '来た道を歩いてもどろう'}）`);
     const wait = noExitText(here, warpOwner(world, s)?.flags);

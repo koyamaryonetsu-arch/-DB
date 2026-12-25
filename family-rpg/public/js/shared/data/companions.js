@@ -888,8 +888,10 @@ export function bestiaryOrder(MONSTERS) {
   };
   for (const sp of all.filter((x) => MONSTERS[x].breedOnly && !EVOLVE_FROM[x] && !bestiaryAfter(x)).sort(byLv)) line(sp);
   for (const sp of all) if (MONSTERS[sp].breedOnly && !placed.has(sp) && !breed.includes(sp)) breed.push(sp);
-  return [...normal, ...breed, ...all.filter((sp) => MONSTERS[sp].boss)];
+  return [...normal, ...breed, ...all.filter((sp) => MONSTERS[sp].boss && !MONSTERS[sp].dexExtra), ...all.filter((sp) => MONSTERS[sp].dexExtra)];
 }
+// 図鑑の「見つけた 数／全部」に 入る 魔物（dexExtra … 家族ダンジョンの 主 は 入れない: 1人で 遊ぶ 人や、もう 全部 そろえた 人の 数・しるしを かえない）
+export const bestiaryCounted = (MONSTERS) => bestiaryOrder(MONSTERS).filter((sp) => !MONSTERS[sp].dexExtra);
 
 // 第45回: 図鑑で すぐ うしろに ならぶ しゅぞく（MONSTER_FRIENDS の after。その しゅぞくは 配合だけの 魔物）
 export const bestiaryAfter = (sp) => MONSTER_FRIENDS[sp]?.after || null;

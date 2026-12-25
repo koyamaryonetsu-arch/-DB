@@ -100,6 +100,7 @@ import { MONSTERS_C14B, addC14bHidden } from './monsters-c14b.js'; // 第2幕「
 import { MONSTERS_C14C } from './monsters-c14c.js'; // 第3幕「四つのほしがり」
 import { MONSTERS_C14D } from './monsters-c14d.js'; // 第4幕「わけあう日」
 import { MONSTERS_C15A } from './monsters-c15a.js'; // 第5部 第1章 第1幕「大きな足跡」
+import { MONSTERS_FD, hideFd } from './family-dungeon.js';
 import { MONSTERS_C15B } from './monsters-c15b.js'; // 第2幕「草の海」
 import { MONSTERS_C15C } from './monsters-c15c.js'; // 第3幕「ドンドコ村」
 import { MONSTERS_C15D } from './monsters-c15d.js'; // 第4幕「大あごの王」
@@ -443,6 +444,7 @@ Object.assign(MONSTERS, MONSTERS_C14B);
 Object.assign(MONSTERS, MONSTERS_C14C); // 第3幕「四つのほしがり」
 Object.assign(MONSTERS, MONSTERS_C14D); // 第4幕「わけあう日」
 Object.assign(MONSTERS, MONSTERS_C15A); // 第5部 第1章 第1幕「大きな足跡」（大ガニの きょうだい・ヤドロック）
+Object.assign(MONSTERS, MONSTERS_FD); // 家族ダンジョンの 主
 Object.assign(MONSTERS, MONSTERS_C15B); // 第2幕「草の海」（オオツバサ・ドスン）
 Object.assign(MONSTERS, MONSTERS_C15C); // 第3幕「ドンドコ村」（からくりおり・船長）
 Object.assign(MONSTERS, MONSTERS_C15D); // 第4幕「大あごの王」（カゲバシリの長・大あごの王）
@@ -485,6 +487,7 @@ hideC14c(MONSTERS, MONSTERS_C14C);
 hideC14d(MONSTERS, MONSTERS_C14D);
 hideC15a(MONSTERS, MONSTERS_C15A);
 hideC15b(MONSTERS, MONSTERS_C15B);
+hideFd(MONSTERS, MONSTERS_FD);
 hideC15c(MONSTERS, MONSTERS_C15C);
 hideC15d(MONSTERS, MONSTERS_C15D);
 hideC16a(MONSTERS, MONSTERS_C16A);

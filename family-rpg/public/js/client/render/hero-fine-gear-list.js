@@ -208,6 +208,7 @@ r88_dr_kakure coat #5c8c7c #2c4a40 #e8fff0 t=bronze g=#8affc0 e=0 band=0 cape=#4
 r88_mr_penguin kigu #3c5c9c #1f3060 #ffffff t=gold g=#ffb03a
 c15bf_fluff fur #f4f8ff #a8b8d8 #ffffff t=silver g=#8ad058 fur=#ffffff e=leaf
 c15af_kigu kigu #5ab878 #2a6a48 #fff4c8 t=gold g=#ffb03a
+fdf_suit kigu #5aa8ea #2c68b4 #ffffff t=gold g=#ff9a4a
 c15df_kigu kigu #2c2438 #14101c #fff8ea t=silver g=#ff9a5a bones=1
 c17df_moufu trav #b8a8e0 #7464a4 #ffffff t=gold g=#ffd860 cape=#d8ccf0 fur=#ffffff
 c17cf_kigurumi kigu #e8b478 #b06c48 #fff4d8 t=gold g=#ff6a7a
@@ -420,6 +421,9 @@ c8rt_last_hat wizard a=#3c2c74 b=#7c5cc4 t=gold g=#8ae0ff e=clock
 c10ds_hat hat a=#8c2c3c b=#e8b84c t=gold g=#ff8a5a d=note feather=#ffe0a0
 p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=none c=#7c7464 sh=block tex=stone
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
+fdf_horns horns a=#ffd23c t=gold small=1
+fdf_mill propeller a=#ff5a50 b=#ffe070 t=gold
+fdf_ears beast a=#6ab4f0 b=#ffffff ears=point
 c15bf_leaf leafone a=#4aa040 b=#b8e884
 c15bs_hat hat a=#d8b868 b=#4aa0c8 t=gold g=#8ae0ff d=feather soft=1
 c15cf_zukin leaf a=#5cb048 b=#a8e070 t=bronze g=#ffd84a big=1

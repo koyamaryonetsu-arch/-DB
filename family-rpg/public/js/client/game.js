@@ -1,4 +1,5 @@
 // ゲーム ぜんたいの しんこう
+import { SideGame } from './famact.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
@@ -13,6 +14,7 @@ import { GameAudio, _TRACKS } from './audio.js';
 // 第77回 C: 場面で かわる 音楽（戦いの 曲・ピンチ・だん・ダンジョンの 深さ・昼夜・まわりの音）
 import { SceneAudio } from './audio-scene.js';
 import { MONSTERS } from '../shared/data/monsters.js';
+import { isFdMap } from '../shared/data/family-dungeon.js';
 import { Field } from './field.js';
 import { Hud, STAMPS } from './ui/hud.js';
 import { FieldMenu, openWorldMap } from './ui/menu.js';
@@ -21,6 +23,7 @@ import { BattleScene } from './battle.js';
 import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } from './ui/title.js';
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
+import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
 import { MAPS } from '../shared/maps/index.js';
 import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
 import { applyBattlePrefs, applyUiFont } from './prefs.js';
@@ -47,10 +50,11 @@ import { onMonLive } from './ui/monarena-live.js';
 // 第89回: 家族の ボス・物語の 戦いに「戦いに入る」ボタン
 import { JoinButton } from './ui/join-btn.js';
 import { onTrapHurt } from './trap-view.js';
+import { clearBack15 } from './c15b-view.js';
 import { unpackSelf } from '../shared/slim-self.js'; // 第137回 T: 軽い 'self'
 import { objectiveOf } from './quest-eyes.js'; // 第158回: 山ごとに ちがう 目標
 
-// 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）
+// 遊びの 間 ずっと 出て いて、さわれない 箱（watchStuck）。タップを 通す・窓の 下に する きまりは style.css の「#ui > .qs-hud」の 所
 const BOARDS = ['c14c-board', 'qs-hud', 'c10-lava', 'c10b-hud', 'c10c-hud', 'qs-pop'];
 
 export class Game {
@@ -62,6 +66,7 @@ export class Game {
     this.audio.placeOf = () => this.field?.areaName?.();
     this.sceneAudio = new SceneAudio(this.audio, { tracks: _TRACKS, maps: MAPS, monsters: MONSTERS });
     this.field = new Field(this);
+    this.side = new SideGame(this);
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -244,6 +249,8 @@ export class Game {
     // 第95回 A班: 水・もの音の 表示（戦いの 間は かくす ので フィールドの 外でも よぶ）
     this.c10bHud.update();
     this.c10cHud.update();
+    if (!inField && this.side.el) this.side.close(); // 同じ キャラを 別の 機械で 始めた 時など（キャラ選びの 画面に 重ねない）
+    if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -412,6 +419,7 @@ export class Game {
   }
 
   refreshObjective() {
+    if (this.hud?.obj) this.hud.obj.hidden = isFdMap(this.field?.map?.id); // 家族ダンジョンの 中では 物語の 目標を 出さない（上の 1行だけ）
     const leader = this.visitingLeader();
     this.hud.setObjective(objectiveOf(this), leader?.name);
   }
@@ -425,6 +433,7 @@ export class Game {
   leaveField() {
     this.waitNote(false);
     this.field.clearLabels();
+    clearBack15(this.field);
     this.hud.show(false);
     document.getElementById('ui').innerHTML = '';
     this.me = null;
@@ -531,8 +540,12 @@ export class Game {
       case 'players':
         this.players = m.players;
         break;
+      case 'fa':
+        this.side.onMsg(m);
+        break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
+        if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
         break;
       case 'fly':
         this.sky.onFly(m);
@@ -627,6 +640,7 @@ export class Game {
         if (this.battle && (m.id === undefined || this.battle.id === m.id)) this.battle.leaderFree(m.who);
         break;
       case 'invite': {
+        if (m.fd) { fdInvite(this, m, wait, confirmBox); break; } // 家族ダンジョンの 鐘（client/fd-invite.js）
         // たたかいや かいわの あいだは おわるまで まつ
         for (let i = 0; i < 600 && (this.state !== 'field' || this.busy || this.menuOpen); i++) await wait(200);
         if (this.state !== 'field') break;

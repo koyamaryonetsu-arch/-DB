@@ -45,6 +45,10 @@ import './c15c-steps.js'; // 第153回: 入江の 魔物は ボスの あとか�
 import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かくれんぼ・出前
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
+import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
+import { fdOnPlay, tickFd, fdCame, fdBack } from './family-dungeon.js';
+import { FD_HOOKS } from '../data/story-fd.js';
+import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
 import './qv-scenes-c15b.js'; // 第151回: 首長の 群れ・背中の 上の 1日
 import { tickC15b } from './c15b-steps.js'; // 第151回: かき分けた 草の 道
 import { tickC16 } from './c16-steps.js'; // 第158回: 湯だまりの 中に 立って いる 人を 岸へ
@@ -112,6 +116,7 @@ import './job-trials.js';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
 import { rivalHallEnter } from './rivals-r88.js';
 import { shownEquipKey } from '../look-equip.js';
+import { isFdMap } from '../data/family-dungeon.js';
 // 第67回 C: モンスター闘技場の その場の 対戦
 import { tickMonLive } from './monarena-live.js';
 // 第78回 3-10: 家族ミッション（world/missions.js）
@@ -236,7 +241,7 @@ export class GameWorld {
     s.conn = null;
     s.moving = false;
     s.hidden = s.napping = false;
-    s.invitedBy = null;
+    s.invitedBy = s.fdCall = null;
     battleLeave(this, s);
     resultDone(this, s); // 第61回: けっかを 読んでいる 時に 切れた リーダー → 仲間の まども とじる
     for (const run of [...this.runs.values()]) run.turnGone(s); // 名前を つけて いる とちゅうで 切れた → 台本を 始めた 人が かわりに
@@ -430,6 +435,7 @@ export class GameWorld {
     switch (msg.t) {
       case 'move': return this.onMove(s, msg);
       case 'race16': return raceMsg16(this, s, msg);
+      case 'fa': return onFa(this, s, msg);
       case 'touch': return this.onTouch(s, msg);
       case 'interact': return this.onInteract(s, msg);
       case 'ack': {
@@ -443,7 +449,7 @@ export class GameWorld {
       case 'battle': return battleCommand(this, s, msg);
       // たたかいの けっかを 読みおわった（battles.js）
       case 'resultDone': return resultDone(this, s);
-      case 'party': return this.onParty(s, msg);
+      case 'party': this.onParty(s, msg); if (s.fdCall) { if (msg.action === 'accept') fdCame(this, s); else if (msg.action === 'decline') s.fdCall = null; else if (msg.action === 'late') s.fdCall = s.invitedBy = null; } return; // 家族ダンジョンの 鐘
       case 'chat': return this.onChat(s, msg);
       case 'fboard': return boardMessage(this, s, msg);
       case 'dish': return dishMessage(this, s, msg);
@@ -481,6 +487,8 @@ export class GameWorld {
     }
     s.authed = true;
     if (s.conn) s.conn.note = !!msg.note; // 長く 出る・押すと 消える お知らせを 出せる 画面
+    if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
+    if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -643,6 +651,7 @@ export class GameWorld {
     treasureOnPlay(this, s, c.pos); // 第142回 T: 宝の地図を ほかの 地方へ 移す（1回だけ）・洞窟の 中で 終わった 人
     // 第92回 A班: さかさのピラミッドで 場所と 向きが 食いちがったら、さいごに ふんだ 台へ（world/c9c-steps.js）
     c9cOnPlay(this, s);
+    fdOnPlay(this, s); // 家族ダンジョンの 中で 終わった 人 → 町の 入口（world/family-dungeon.js）
     // 第95回 A班: 水鏡の うら・氷の 下の 道で 回線が 切れて もどった → 階の 入口・部屋の 入口（world/c10b-steps.js）
     c10bOnPlay(this, s);
     // 第97回 A班: 空の 小島で 回線が 切れて もどった → 階の 入口（world/c10c-steps.js）
@@ -825,6 +834,7 @@ export class GameWorld {
     if (warp) {
       const to = warp.to;
       const fromMap = s.map, fx = s.x, fy = s.y;
+      if (s.fdFrom && fdBack(this, s, to)) return; // 家族ダンジョンの 鐘で 洞窟などから 来た 人は 元の 場所へ
       // 第71回: 階だんから 階だんへは、行き先の 階だんの 真上に つく（ほかの 出入り口は これまで どおり）
       const land = warpLanding(fromMap, warp, this.hasFlagFn(s));
       this.placeSession(s, land.map, land.x, land.y, land.dir, true);
@@ -989,10 +999,21 @@ export class GameWorld {
     const pos = validPos(s.char.soloPos);
     delete s.char.soloPos;
     this.markDirty();
+    const by = isFdMap(s.map) ? s.leftBy : '', called = !!s.fdFrom?.solo; // 家族ダンジョンの 中で 1人に なった 時は、わけも
+    s.fdFrom = null;
     if (!pos || (pos.map === s.map && Math.hypot(pos.x - s.x, pos.y - s.y) < 1)) return;
-    this.placeSession(s, pos.map, pos.x, pos.y, pos.dir || s.dir, true, { fly: !!pos.fly });
-    this.send(s, { t: 'toast', text: `${s.char.name}は自分の冒険にもどった！\n（パーティーに入る前の場所へ）` });
+    this.goBack(s, pos, called);
+    this.send(s, { t: 'toast', text: `${by ? `${by}がパーティーからはなれて、1人になったので、\n` : ''}${s.char.name}は自分の冒険にもどった！\n（${called ? '鐘で呼ばれる' : 'パーティーに入る'}前の場所へ）`, ...(by ? { ms: 7000 } : {}) });
     this.broadcastPlayers();
+  }
+
+  // おぼえて おいた 場所へ。fix … つなぎ直した 時と 同じ 直し（その 階の 入口からに なる 所・立てない 所）も する（家族ダンジョンの 鐘）
+  goBack(s, at, fix = true) {
+    const pos = validPos(at);
+    if (!pos) return false;
+    this.placeSession(s, pos.map, pos.x, pos.y, pos.dir || s.dir, true, { fly: !!pos.fly });
+    if (fix && s.map === pos.map && [c9cOnPlay, c10bOnPlay, c10cOnPlay, c10dOnPlay, c11aOnPlay, c11bOnPlay, c11cOnPlay].map((f) => f(this, s)).some(Boolean)) this.placeSession(s, s.map, s.x, s.y, s.dir, true);
+    return true;
   }
 
   // 第59回: いのりの場所（ルーラ・帰り道の羽の「最後にお祈りしたところ」）。手伝っている 人は リーダーの いのりの場所。
@@ -1308,6 +1329,8 @@ export class GameWorld {
     const p = this.parties.get(s.partyId);
     if (!p) return;
     p.members = p.members.filter((x) => x !== s.id);
+    for (const sid of p.members) { const m = this.sessions.get(sid); if (m) m.leftBy = s.char?.name || ''; }
+    s.leftBy = '';
     if (!p.members.length) {
       this.parties.delete(p.id);
     } else {
@@ -1447,6 +1470,8 @@ export class GameWorld {
     // 第142回 Q: サブクエストの その場で 遊ぶ 場面（world/qv-scenes.js）
     tickC15b(this);
     tickC16(this);
+    tickFd(this, dt); // 家族ダンジョン
+    tickFa(this, dt);
     sceneTick(this, byMap, dt);
     pruneTreasureStates(this, byMap);
     pruneSecretStates(this, byMap);
@@ -1501,7 +1526,7 @@ export class GameWorld {
 
   followerLooks(s) {
     const p = partyOf(this, s);
-    if (!p || p.leader !== s.id) return [];
+    if (!p || p.leader !== s.id || MAPS[s.map]?.famOnly) return []; // famOnly … 家族ダンジョン（仲間は 入口で 待つ）
     return [
       ...p.supports.map((x) => ({ look: x.char.look, job: x.char.job, eq: equipLook(x.char), mon: colorMon(x.char.species, x.char.color), name: x.char.name })),
       ...p.guests.map((g) => ({ look: g.char.look, job: g.char.job, eq: equipLook(g.char), name: g.char.name, guest: g.id })),
@@ -1538,6 +1563,7 @@ export class GameWorld {
 
 // みための ための そうび（ぶき・よろい・たて・あたま）
 //   見た目装備（char.lookEquip）が あれば そちらを 見せる（shared/look-equip.js）
+FD_HOOKS.look = (c) => equipLook(c); // 家族写真（家族ダンジョンの 終わり）
 export function equipLook(c) {
   return shownEquipKey(c);
 }

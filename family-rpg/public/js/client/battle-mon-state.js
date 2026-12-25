@@ -56,6 +56,7 @@ export function monState(c, has = fineOf) {
   // 第3章: ピカピカン「c17a_pikapikan~foam」・「~shine」・「~clean」／カゾエール「c17b_kazoeru~count」・「~dizzy」・「~calm」／ツマミーア「c17c_tsumamia~hold」・「~drop」・「~calm」／ゼロバン「c17d_zeroban~oh」・「~calm」（battle-c17.js の c17Pub）
   const s17 = c.c17Kind ? state17(c) : '';
   if (s17) { const sp = `${c.species}~${s17}`; if (has(sp)) return { sp, k: 1 }; }
+  if (c.fdDizzy && c.alive && has(`${c.species}~dizzy`)) return { sp: `${c.species}~dizzy`, k: 1 }; // 家族ダンジョンの 主
   if (c.giga && has(c.species)) return { sp: c.species, k: GIGA_K };
   return null;
 }

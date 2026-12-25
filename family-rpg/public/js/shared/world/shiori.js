@@ -20,7 +20,7 @@ import { sdRecordOf, SD_OPEN_FLAG, SD_GUARD_EVERY } from '../data/secret.js';
 import { phantomBook } from '../data/phantom.js';
 import { JOBS, JOB_MAX_LEVEL } from '../data/jobs.js';
 import { TRIALS, trialJob, trialsCleared, trialState } from '../data/job-trials.js';
-import { bestiaryOrder } from '../data/companions.js';
+import { bestiaryCounted } from '../data/companions.js';
 import { MONSTERS } from '../data/monsters.js';
 import { medalsFound, medalsGiven, medalsHeld, nextMedalReward } from '../data/casino.js';
 import { ITEMS } from '../data/items.js';
@@ -397,7 +397,7 @@ function limitTrack() {
 
 // 魔物ずかん（メニューの 図鑑と おなじ 数え方）・仲間・配合
 function zukanTrack(c) {
-  const order = bestiaryOrder(MONSTERS);
+  const order = bestiaryCounted(MONSTERS);
   const bs = c?.bestiary || {};
   const kills = c?.kills || {};
   let seen = 0, friend = 0, bred = 0;

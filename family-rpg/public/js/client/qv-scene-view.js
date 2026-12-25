@@ -4,7 +4,9 @@
 //   ・その 間だけ 立てる マス（w）・水の ようす（f。client/c14c-view.js）
 //   ・とおれない マス（b）・カメラが すこし 向く 所（c）
 //   ・音（x）… [番号, 名前]（'tone:高さ:長さ' は 音の 高さ）・ふきだし（p）
+import { noteFdPhoto } from './fd-view.js'; // 家族ダンジョンの 終わりの 絵
 import { npcSprite } from './field.js';
+import { FD_LIST, clearedOf, openStar, fdStars } from '../shared/data/family-dungeon.js';
 import { el } from './ui/dom.js';
 import { fillLand } from '../shared/land-names.js';
 import { noteKing, look15 } from './c15d-view.js'; // 第154回: 歩く 王・走る 風
@@ -23,6 +25,7 @@ const CSS = `
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
+@media (min-width: 641px) { .qs-hud.low { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 0.7em); } }
 .qs-hud.tight { font-size: 0.83em; }
 .qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
 .qs-hud.beat .qb { height: 1.1em; }
@@ -78,6 +81,7 @@ export function noteQs(f, qs) {
   v.flow = qs.f || null;
   if (qs.f?.yu) f.yu16 = qs.f.yu; // 第156回: 湯かげん（場面が おわった あとの 話の 間も、さいごの ぐあいの 絵の まま）
   v.rc = qs.rc || null;
+  noteFdPhoto(f, qs.ph);
   noteKing(v, qs);
   v.h = f.game.battle ? null : qs.h || null;
   drawHud(f, v);
@@ -97,6 +101,7 @@ function playQs(audio, name) {
 export function clearQs(f) {
   const v = f.qs;
   if (!v) return;
+  noteFdPhoto(f, null);
   v.objs.clear();
   v.id = null;
   v.lt = undefined;
@@ -133,11 +138,19 @@ function drawHud(f, v) {
   set(v.n, h.n || '');
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
+  v.box.classList.toggle('low', !!h.low); // 横長の 画面では 下に（奥の 札・主を かくさない。家族ダンジョン）
   v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
   // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）。
   //   出て いる 間に 仲間や 右の ボタンが 増える ことも あるので、0.5秒ごとに 見なおす（第5部 第1章の 通しで 気づいた）
   const small = innerWidth <= 640, now = performance.now();
-  if (!small && v.spot) { v.spot = v.box.style.top = v.box.style.maxWidth = v.box.style.minWidth = ''; v.spotAt = 0; } // 横向きに した
+  if (small !== v.small) { if (v.small) { v.box.style.maxWidth = v.box.style.minWidth = ''; } v.small = small; v.spot = v.box.style.top = ''; v.spotAt = 0; } // 横向きに した
+  // 横長の 画面: 仲間の らんが 札の 上まで のびて いる 時（4人・5人）だけ、その すぐ 下へ
+  if (!small && now - v.spotAt > 500) {
+    v.spotAt = now;
+    const pr = f.game.hud?.party?.getBoundingClientRect(), br = v.box.getBoundingClientRect(); if (!v.spot) v.base = br.top; // ふだんの 高さ
+    const top = !h.low && pr?.height && pr.right > br.left && pr.bottom > v.base ? `${Math.round(pr.bottom) + 4}px` : '';
+    if (top !== v.spot) v.spot = v.box.style.top = top;
+  }
   if (small && now - v.spotAt > 500) {
     v.spotAt = now;
     const pr = f.game.hud?.party?.getBoundingClientRect(), br = f.game.hud?.btns?.getBoundingClientRect(), top = pr?.height ? `${Math.round(pr.bottom) + 4}px` : '';
@@ -174,7 +187,7 @@ export function qsLook(f) {
   const c = f.qs?.id && f.qs.look, me = f.me;
   if (!c || !me) return null;
   const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
-  return { x: me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
+  return { x: c[2] ? me.x + Math.max(-4.4, Math.min(4.4, c[0] - me.x)) : me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
 }
 // field.js の update から
 export function updateQs(f, dt) {
@@ -194,7 +207,7 @@ function holder(f, o) {
   return p ? (o.ox || o.oy ? { x: p.x + o.ox, y: p.y + o.oy } : p) : null;
 }
 const spr = (f, o) => (o.s.startsWith('step16:') ? step16Sprite(o.s, o.d) : npcSprite(o.s, o.d, Math.floor(f.time / 300 + o.id.length) % 2));
-const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || /^c16sx_r(ide|acer)/.test(o.s) || o.s === 'c14dx_ring' || o.s.startsWith('step16:'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
+const lay = (o) => o.s.startsWith('c14cx_f_') || o.s.startsWith('c16x_stone') || /^c16sx_r(ide|acer)/.test(o.s) || o.s === 'c14dx_ring' || o.s.startsWith('step16:') || o.s.startsWith('fd_l_'); // 地面に ねかせる 絵（水路の 水・空の 凧。第147回 A役）
 const under = (o) => /^c15bx_(ring|goal)$|^c15cx_(lamp|shade)/.test(o.s); // 第151回: 地面の 大きな 輪
 const flat = (o) => lay(o) || o.s.startsWith('mon:qv_f_') || under(o); // 地面の 物（矢印の 板・光の 輪）は かげなし・人の 下
 // 光の 線 → 小さな 光の つぶ（0.55マスごと）
@@ -206,36 +219,91 @@ function dots(v) {
   });
   return out;
 }
+// 家族ダンジョンの 地図の かざり（map.fdProps。いつも ある 物）
+//   広間（map.fdLive）: 扉の 絵（名前・★・「？」）と、★の 数だけ いる 豆たちは、見る 人の 記録で かわる
+function fdProps(f) {
+  const l = f.map?.fdProps || [];
+  if (!f.map?.fdLive) return l;
+  const me = f.game.me, n = fdStars(me), out = [];
+  for (const q of l) {
+    if (q.need) { if (n >= q.need) out.push({ ...q, z: Math.max(0, Math.sin(performance.now() / 260 + q.hop * 20)) * q.hop, d: Math.floor(performance.now() / 2600 + q.need) % 2 ? 'right' : 'down' }); continue; }
+    if (q.door === undefined) { out.push(q); continue; }
+    const i = q.door, d = FD_LIST[i], on = d?.ready && openStar([me], d);
+    out.push({ ...q, s: on ? `fd_d_${i}_o_${clearedOf(me, d)}_${d.name}` : `fd_d_${i}_q` });
+  }
+  return out;
+}
 // 2D: [{ y, draw }] を たす
 export function drawQs2D(f, objs, camX, camY) {
   const v = f.qs;
-  if (!v?.id) return;
-  for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
+  if (!v?.id && !f.map?.fdProps) return;
+  for (const o of [...fdProps(f), ...(v?.id ? [...flowObjs14c(f), ...v.objs.values(), ...dots(v)] : [])]) {
     const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7) || hid16(f, o.id)) continue;
     if (o.s === 'mon:qv_f_dot') { objs.push({ y: p.y + 0.4, draw: () => { f.ctx.fillStyle = '#fff0a8'; f.ctx.fillRect(Math.round(p.x * 16 - camX) - 1, Math.round((p.y - o.z) * 16 - camY) - 1, 2, 2); } }); continue; }
     if (lay(o)) { const c = spr(f, o), w = c.width / (c.res || 1), h = c.height / (c.res || 1); objs.push({ y: p.y - 40, draw: () => f.ctx.drawImage(c, Math.round(p.x * 16 - camX - w / 2), Math.round(p.y * 16 - camY - h / 2), w, h) }); continue; } // まん中が (x, y)。人・石の 下
-    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1), camX, camY, !flat(o) && !o.on && o.z < 0.2 && o.s !== 'c16sx_arch') });
+    objs.push({ y: under(o) ? p.y - 4 : flat(o) ? p.y - 0.6 : p.y + (o.on ? 0.02 : 0), draw: () => { const k = o.k && o.k !== 1 && o.s.includes('fd_') ? o.k : 0, X = p.x * 16 - camX, Y = p.y * 16 - camY; if (k) { f.ctx.save(); f.ctx.translate(X, Y); f.ctx.scale(k, k); f.ctx.translate(-X, -Y); } f.drawAt(spr(f, o), p.x, p.y - (o.z || 0) * (o.s === 'c14bx_fire' && !o.on ? 0.4 : 1) / (k || 1), camX, camY, !flat(o) && !o.on && o.z < 0.2 && o.s !== 'c16sx_arch'); if (k) f.ctx.restore(); } });
   }
 }
 // 2.5D: たてて かく 物
 export function addQs3D(f, out) {
   const v = f.qs;
-  if (!v?.id) return;
-  for (const o of [...flowObjs14c(f), ...v.objs.values(), ...dots(v)]) {
+  if (!v?.id && !f.map?.fdProps) return;
+  for (const o of [...fdProps(f), ...(v?.id ? [...flowObjs14c(f), ...v.objs.values(), ...dots(v)] : [])]) {
     const p = holder(f, o) || o;
     if (!f.inSight(p.x, p.y, 7) || hid16(f, o.id)) continue;
     if (lay(o)) { out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y, lay: true, lift: o.z || 0, shadow: false }); continue; }
     out.push({ key: `qs:${o.id}`, canvas: spr(f, o), x: p.x, y: p.y + (o.on ? 0.03 : 0), anchor: 2, ...(o.z ? { lift: o.z } : {}), ...(o.k !== 1 ? { scale: o.k } : {}), ...(flat(o) || o.on || o.s === 'c15bx_puddle' ? { shadow: false } : {}) });
   }
 }
+// 夜に 絵ごと 光る かざり（fdProps の lit。わいわいの門）
+//   2.5D: 夜の 色の 紙から、絵の 形と まわりの 丸を ぬく（絵は 昼の 明るさの まま 見える。前の 人も じゃま しない）／2D: 絵を うすく 足す
+export function drawLit3D(f, ctx, P, na) {
+  for (const o of f.map.fdProps || []) {
+    if (!o.lit || !f.inSight(o.x, o.y, 7)) continue;
+    const c = spr(f, o), r = c.res || 1, p = P(o.x, o.y, 0), u = p.k / 16 * (o.k || 1), w = c.width / r * u, h = c.height / r * u, y = p.y - h + 2 * u, cy = y + h * 0.55, R = Math.max(w, h) * 0.8;
+    const g = ctx.createRadialGradient(p.x, cy, R * 0.3, p.x, cy, R);
+    g.addColorStop(0, 'rgba(0, 0, 0, 0.4)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = g; ctx.fillRect(p.x - R, cy - R, R * 2, R * 2);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(c, p.x - w / 2, y, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+    const q = ctx.createRadialGradient(p.x, cy, R * 0.2, p.x, cy, R);
+    q.addColorStop(0, `rgba(255, 226, 140, ${na * 0.24})`); q.addColorStop(1, 'rgba(255, 200, 120, 0)');
+    ctx.fillStyle = q; ctx.fillRect(p.x - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+  }
+}
+export function drawLit2D(f, camX, camY, na) {
+  const ctx = f.ctx;
+  for (const o of f.map.fdProps || []) {
+    if (!o.lit || !f.inSight(o.x, o.y, 7)) continue;
+    const c = spr(f, o), r = c.res || 1, k = o.k || 1, X = o.x * 16 - camX, Y = o.y * 16 - camY, h = c.height / r * k, cy = Y - h * 0.45, R = Math.max(c.width / r * k, h) * 0.85, g = ctx.createRadialGradient(X, cy, R * 0.25, X, cy, R);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    g.addColorStop(0, `rgba(255, 205, 110, ${na * 0.2})`); g.addColorStop(1, 'rgba(255, 190, 90, 0)');
+    ctx.fillStyle = g; ctx.fillRect(X - R, cy - R, R * 2, R * 2);
+    ctx.globalAlpha = na * 0.7; ctx.translate(X, Y); ctx.scale(k, k); ctx.translate(-X, -Y);
+    f.drawAt(c, o.x, o.y, camX, camY, false);
+    ctx.restore();
+  }
+}
 // ふきだし（画面の 上の 所に 文字）
+// 札・ボタン・仲間の らんに かかる 時は、その すぐ 下へ（横持ちで、札の 字と 重なって いた）。y … 文字の 下の はし
+export function popY(sides, x, y, w, h) {
+  for (const r of sides || []) if (x + w > r.left && x - w < r.right && y > r.top && y - h < r.bottom) y = r.bottom + h + 2;
+  return y;
+}
 export function drawQsPops(f, toScreen) {
   const v = f.qs;
   if (!v?.id && !v?.popEls?.length) return;
   const els = (v.popEls ||= []);
   const list = v.pops || [];
   while (els.length > list.length) els.pop().remove();
+  if (list.length && !(performance.now() - v.sideAt < 300)) { // 0.3びょうごとに 見なおす
+    v.sideAt = performance.now(); const hud = f.game.hud;
+    v.sides = [...(hud?.btns?.children || []), hud?.party, v.box].map((e) => e?.getBoundingClientRect()).filter((r) => r?.height).sort((a, b) => a.top - b.top);
+  }
   list.forEach(([x, y, raw], i) => {
     const text = fillLand(raw);
     if (!els[i] || els[i].isConnected === false) { css(); els[i] = el('div', { class: 'qs-pop' }); document.getElementById('ui').append(els[i]); }
@@ -243,6 +311,6 @@ export function drawQsPops(f, toScreen) {
     if (e.textContent !== text) { e.textContent = text; e.classList.toggle('big', text === '？'); }
     const p = toScreen(x, y);
     e.hidden = !p;
-    if (p) { e.style.left = `${Math.round(p.x)}px`; e.style.top = `${Math.round(p.y)}px`; }
+    if (p) { e.style.left = `${Math.round(p.x)}px`; e.style.top = `${Math.round(popY(v.sides, p.x, p.y, e.offsetWidth / 2, e.offsetHeight))}px`; }
   });
 }

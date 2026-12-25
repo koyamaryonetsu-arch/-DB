@@ -33,6 +33,8 @@ import { attachJobQuests } from './job-quests.js';
 // 第6章 Step 1・2（A）: 千年前の ミドリナ地方・時のほこら・時のいせき（maps/past.js・toki-shrine.js・toki-ruin.js）
 import { attachCh6 } from './ch6.js';
 // 第67回 A班: モンスター闘技場（ルミナの町の 東門の 外。maps/monarena-a.js）
+import { attachFamilyDungeon } from './family-dungeon.js';
+import { attachSide } from './famdun-side.js';
 import { attachMonArena } from './monarena-a.js';
 // 第88回 G4班: 作品の ガチャガチャ（maps/gacha-r88.js）
 import { attachGachaR88 } from './gacha-r88.js';
@@ -406,6 +408,8 @@ function buildMaps() {
   attachCh6(maps);
   // 第67回 A班: モンスター闘技場（maps/monarena-a.js。千年前の マップには 出さない ので attachCh6 の あと）
   attachMonArena(maps);
+  attachFamilyDungeon(maps); // 家族ダンジョン（maps/family-dungeon.js。町の 入口は 旗が 開いてから）
+  attachSide(maps); // 横から見る 冒険
   // 第88回 G4班: 作品の ガチャガチャ・七つの玉の 宝箱・竜神の ほこら（maps/gacha-r88.js）
   attachGachaR88(maps);
   // 第88回 G3班: まぼろしの回廊（maps/rivals-r88.js。星の神殿の 試練の番人の となりの 階段から）
@@ -554,6 +558,7 @@ export function isBlocked(map, x, y, hasFlag) {
   // 海の マップでは 船で 水の 上を すすめる（第4章の 砂の海は すなかぜ号で 砂の 上を）
   if (map.sailable && sailTile(t)) return false;
   if (map.race16 && t === T.C16B_LAVA) return false; // 第158回: 溶岩すべりの 川（カメの 背中）
+  if (map.fdSolid?.has(`${x},${y}`)) return true; // 家族ダンジョンの かざり
   if (map.ride15 && t === T.C15A_RIVER) return false; // 第154回: 相棒の 背中なら、小川も とびこえる
   if (!(TILE_INFO[t]?.solid ?? true)) return false;
   // 時間の わなは、出て いても 通れる（当たると 実害）。両方の しるしを「ある」と 答える 問い（いつでも 立てる 所さがし・歩く 人）には ふさがり

@@ -567,6 +567,7 @@ c14bf_ring matsuri form=rings
 c15bs_flute sougen form=horn
 c15bs_plume feather c=#5a9ae0 b=#ffffff two=#f0a05a g=#ffd84a
 c15bs_scale sougen form=disc
+fdf_scarf scarf c=#ff7a4a b=#ffe070 e=star
 c15bf_wings sougen form=tonbo
 c15bf_plush sougen form=dosun
 c15cs_neck mitsurin form=kubi
