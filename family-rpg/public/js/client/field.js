@@ -78,6 +78,7 @@ import { noteC11cSnap, noteC11cStage, c11cFieldFlag, c11cAlgolWalks, c11cAlgolOn
 // 第104回 A班: 第3部 第3章 第4幕の 音の 間（歌の 絵・鳴らした 台・じゅんが 光る・曲の towerStage。client/c11d-view.js）
 import { noteQs, clearQs, updateQs, drawQs2D, addQs3D, drawQsPops, qsHides, qsBlocks, qsOpens, qsLook } from './qv-scene-view.js'; // 第142回 Q: サブクエストの その場で 遊ぶ 場面
 import { noteC14c, lights14c } from './c14c-view.js'; // 第147回 A役: 第4部 第3章 第3幕の 明かり・組の ようす
+import { updateTraps, trapSlowRate, noteTraps, drawTraps2D, drawTrapMarks } from './trap-view.js'; // 時間の わな: 合図・おそい・毒の しるし
 import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view.js';
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
@@ -614,7 +615,7 @@ export class Field {
         if (!this.solidAt(Math.floor(me.x) + d[0], Math.floor(me.y) + d[1])) this.startSlide(d[0], d[1]);
         me.moving = false;
       } else {
-        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this));
+        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this)) * (flying ? 1 : trapSlowRate(this));
         let moved = false;
         // 大鳥で とんでいる ときは マップの はし まで どこでも（sky.js）
         if (flying) {
@@ -668,6 +669,7 @@ export class Field {
     }
     this.reveal();
     if (this.shakeT > 0) this.shakeT -= dt;
+    updateTraps(this, dt);
   }
 
   // かどを すりぬけやすくする（client/walk.js の nudgeStep。pref … 先に ためす ずれの 向き）
@@ -1023,6 +1025,7 @@ export class Field {
     noteQs(this, msg.qs);
     noteC14c(this, msg.c14); // 第147回 A役: 四つの 国の 組の ようす
     noteBuddy(this, msg); // 第150回: 相棒
+    noteTraps(this, msg.tr); // 時間の わな
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
     const seen = new Set();
     for (const p of msg.players) {
@@ -1035,6 +1038,7 @@ export class Field {
       Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, dir: p.dir, moving: !!p.mv, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg, vh: p.vh || null });
       o.mt = p.mt || null; // のりもの（'dragon' … 星の竜。sky.js）
       o.bd = p.bd || 0; // 第150回: 第5部の 相棒（大きさ）
+      o.po = !!p.po; // わなの 毒
       o.fp = !!p.fp; // 第92回 A班: さかさのピラミッドで さかさ（client/c9c-view.js）
       // リーダーの とおった みちを おぼえる（ついていく ため）
       if (this.game.follow && p.sid === this.game.party?.leader) {
@@ -1273,6 +1277,7 @@ export class Field {
         ctx.drawImage(c, x * TS - camX, y * TS - camY);
       }
     }
+    drawTraps2D(this, ctx, camX, camY, x0, y0, x1, y1, (x, y) => tileCanvas(effectiveTile(m, x, y, gate), r.variant[y * m.w + x], 0, r.mask[y * m.w + x], m.theme)); // 時間の わなの 合図
     if (m.fogSea) drawFogSea2d(ctx, m, camX, camY, this.vw, this.vh, t, this.resCap, (f) => this.hasFlag(f)); // 第140回 A班: 谷の 霧の海
     if (m.prints) scenePrints2D(this, ctx, camX, camY, this.vw, this.vh); // 第150回: 大足あと
     if (m.trail) trailGround2D(this, ctx, camX, camY, this.vw, this.vh); // 第151回: かき分けた 道
@@ -1437,6 +1442,7 @@ export class Field {
     }
     // 雪・ふぶき・火の粉（第3章）・砂ぼこり・砂嵐（第4章。夜は かすみを くらく）。render/weather.js
     this.drawWeather(ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - camY, k: TS }), camX, camY, na, true);
+    drawTrapMarks(this, ctx, (x, y) => ({ x: x * TS - camX, y: y * TS - 26 - camY, k: 1 }));
     this.renderLabels(camX, camY);
   }
 
@@ -1600,6 +1606,7 @@ export class Field {
     if (m.c11b) drawC11b3D(this, ctx, P); // 第102回 A班: おもて・うらの 色と 明かり・ホタルの 助け・しるし
     if (m.c11c) drawC11c3D(this, ctx, P); // 第103回 A班: 台の 輪・見はりの カード・アルゴルの うずまき・助けの 光
     if (m.c11dPads) drawC11d3D(this, ctx, P); // 第104回 A班: 音の 間
+    drawTrapMarks(this, ctx, (x, y) => { const p = P(x, y, 1.65); return { x: p.x, y: p.y, k: Math.max(1, Math.round(p.k / 10)) }; }); // 毒・おそい の しるし
     // 夕ぐれの 色（第5章 Step 7）・よる
     this.drawDusk(ctx);
     const na = this.nightAlpha();

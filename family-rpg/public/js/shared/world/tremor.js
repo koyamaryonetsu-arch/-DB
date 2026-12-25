@@ -5,36 +5,13 @@
 // ・safe … ふるえない ところ（[x0, y0, x1, y1] の ならび。はじめの へや・かいだんの まわり）
 // じょうたいは セッションに だけ もつ（セーブには のこさない）
 import { MAPS } from '../maps/index.js';
-import { computeStats } from '../stats.js';
-import { partyOf } from './party.js';
-import { wagonChars } from './wagon.js';
+import { hurtWalkers } from './party-hurt.js';
 
 // 落石の ダメージ（さいだいHPの わりあい。すくなくても 5。1は のこる）
 export function rockDamage(maxHp, rate) {
   return Math.max(5, Math.round(maxHp * rate));
 }
 const inSafe = (T, x, y) => (T.safe || []).some(([x0, y0, x1, y1]) => x >= x0 && y >= y0 && x <= x1 && y <= y1);
-
-function hurtParty(world, s, rate) {
-  const hurt = (c) => {
-    if (!c || c.hp <= 1) return 0;
-    const d = Math.min(c.hp - 1, rockDamage(computeStats(c).maxHp, rate));
-    c.hp -= d;
-    return d;
-  };
-  const dmg = hurt(s.char);
-  // リーダーと いっしょに 歩く 仲間（酒場の 仲間・ゲスト・馬車の 仲間）も
-  const p = partyOf(world, s);
-  if (p && p.leader === s.id) {
-    for (const sup of p.supports) hurt(sup.char);
-    for (const g of p.guests) hurt(g.char);
-    for (const ch of wagonChars(world, p)) hurt(ch);
-  }
-  world.sendSelf(s);
-  if (p) world.sendParty(p);
-  world.markDirty();
-  return dmg;
-}
 
 // world.onEnterTile から（あるいて 入った マス）。'warn' … ふるえ始めた / 'rock' … 落石に 当たった / 'dodged' … よけた / null
 export function stepTremor(world, s, tx, ty) {
@@ -51,7 +28,7 @@ export function stepTremor(world, s, tx, ty) {
       if (st.moved < T.grace) return null;
       st.warnAt = 0;
       st.walk = 0;
-      const dmg = hurtParty(world, s, T.hurt);
+      const dmg = hurtWalkers(world, s, (max) => rockDamage(max, T.hurt));
       world.send(s, { t: 'hurt', kind: 'rock', dmg });
       world.send(s, { t: 'toast', text: 'ガラガラガラ…！\n上から、石が落ちてきた！\n（地面がふるえている時は、立ち止まろう）' });
       return 'rock';
