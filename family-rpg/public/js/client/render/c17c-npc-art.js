@@ -1,8 +1,9 @@
 // 第5部 第3章 第3幕（第159回 絵の 係）: 番号の 大地の、止まった 物・浮いた 物の こまかい 絵。c17cx-npc-art.js（仮の 形）より 先に 見る。名前は おなじ c17cx_…
-//   wave … くだける 前で 止まった 波 / wave2 … よんで、いっぺんに 来た 波 / ribbon … 空へ のぼる 川 / drop … 名前の しずく / pot … なべ / stone … 石
+//   wave … くだける 前で 止まった 波（色なし）/ wave2 … よんで、いっぺんに 来た 波 / ribbon … 空へ のぼる 川（色なし。魚だけ 色）/ drop … 名前の しずく / pot … なべ / stone … 石
 //   neckhead … 砂浜に 下ろした 首長の 頭（顔は 群れの 首長と おなじ 絵。首は 右上へ のびて、上の 端は うすく とける）
 import { renderNpc, kit } from './c15-buddy-art.js';
 import { so, oval } from './c17b-scene-parts.js';
+import { paleRGB } from './c17c-pale.js';
 import { longHead, spots, SKIN } from './c15-dino-parts.js';
 
 const memo = new Map(), once = (k, fn) => { if (!memo.has(k)) memo.set(k, fn()); return memo.get(k); };
@@ -32,8 +33,8 @@ const PIC = {
   ribbon: [94, 74, (K, f) => {
     const k = f ? 0.35 : 0, P = Array.from({ length: 13 }, (_, i) => river(i / 12, k)), off = (d) => P.slice(0, 11).map(([x, y], i) => [x + 0.4 * d, y + d * (0.75 + 0.02 * i)]);
     K.tube(P, [7.6, 7.2, 6.6, 6.2, 5.6, 4.4, 0.8], SEA, {}); K.ink(off(-3.4), 5, '#e8fafc'); K.ink(off(-0.6), 3, '#9cdcea'); K.ink(off(2.6), 3, '#2c7ca8');
-    foam(K, [[-41, -3, 3.6], [-36, -1, 3.8], [-30, -1.6, 3.4], [-44, -6.4, 2.6], [-26, -3.4, 2.4]]); drops(K, [[-30, -20, 1.4], [-12, -10, 1.2], [6, -40, 1.4], [20, -20, 1.2], [30, -46, 1.2], [38, -34, 1]]);
-    for (const [i, u] of [0.24, 0.5, 0.76].entries()) { const [x, y] = river(u, k), [x2, y2] = river(u + 0.03, k), T = K.sub(x, y - 0.4, Math.atan2(y2 - y, x2 - x)), [a, b] = FISH[i], M = so([a, a, b, b, '#fff0d8', '#ffffff'], '#6c3428'); T.poly([[-3.6, 0], [-6.6, -2.8], [-6, 0], [-6.6, 2.8]], M, { cast: false }, 3); T.ball(0, 0, 4.2, 2.5, M, { cast: false }); T.dot(2.3, -0.7, 0.75, 0.85, '#2c2030'); T.dot(2.1, -1, 0.28, 0.28, '#ffffff'); }
+    foam(K, [[-41, -4.4, 3.4], [-36, -3.2, 3.6], [-30, -3.4, 3.2], [-44, -7, 2.4], [-26, -4.4, 2.4]]); drops(K, [[-30, -20, 1.4], [-12, -10, 1.2], [6, -40, 1.4], [20, -20, 1.2], [30, -46, 1.2], [38, -34, 1]]);
+    for (const [i, u] of [0.24, 0.5, 0.76].entries()) { const [x, y] = river(u, k), [x2, y2] = river(u + 0.03, k), T = K.sub(x, y - 0.4, Math.atan2(y2 - y, x2 - x)), [a, b] = FISH[i], M = so([a, a, b, b, '#fff0d8', '#ffffff'], '#6c3428'); T.poly([[-3.6, 0], [-6.6, -2.8], [-6, 0], [-6.6, 2.8]], M, { cast: false }, 3); T.ball(0, 0, 4.2, 2.5, M, { cast: false }); T.dot(2.3, -0.7, 0.75, 0.85, '#3a2418'); T.dot(2.1, -1, 0.28, 0.28, '#ffffff'); }
   }],
   drop: [11, 13, (K) => { K.poly([[0, -11.6], [2.6, -7.4], [4.3, -4], [3, -0.8], [0, 0.2], [-3, -0.8], [-4.3, -4], [-2.6, -7.4]], SEA, { sph: [-1, -5, 5, 7], bias: 0.16 }, 5); K.dot(-1.7, -4.6, 1, 1.5, '#ffffff'); K.dot(1.7, -2, 0.7, 0.5, '#d8f4f8'); }],
   pot: [24, 21, (K) => {
@@ -54,8 +55,11 @@ const PIC = {
 };
 // 首の 上の 端: 空へ とける（四角く 切れて 見えない ように）
 const fade = (p) => { const z = p.res, n = (v) => parseInt(v, 16); for (let y = 0; y < 42 * z; y++) for (let x = 0; x < p.w; x++) { const c = p.px[y * p.w + x]; if (!c) continue; const k = Math.max(0, Math.min(1, (y / z - 3) / 38)), a = k * k * (3 - 2 * k); p.px[y * p.w + x] = a < 0.04 ? null : `rgba(${n(c.slice(1, 3))},${n(c.slice(3, 5))},${n(c.slice(5, 7))},${a.toFixed(2)})`; } return p; };
+// よぶ 前にしか 出ない 波と 川は、大地と おなじ 線と 紙の 色（生きて いる 魚は 色の まま: 赤みの ある 色は のこす）
+const PALE = new Set(['wave', 'ribbon']);
+const wash = (p) => { const m = new Map(), n = (c, i) => parseInt(c.slice(i, i + 2), 16); p.px = p.px.map((c) => { if (!c) return c; let q = m.get(c); if (!q) { const [a, b, d] = [n(c, 1), n(c, 3), n(c, 5)]; m.set(c, q = a > d + 8 ? c : `#${paleRGB(a, b, d).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`); } return q; }); return p; };
 export function paintC17cFine(k, f0 = 0) {
   const q = PIC[k]; if (!q) return null; const [w, h, fn] = q, f = fn.length > 1 ? f0 % 2 : 0;
-  return { done: once(`${k}|${f}`, () => { const p = renderNpc([w, h], 2, (cv, F) => fn(kit(cv, F).sub(0, -1.8, 0, 2), f)); return k === 'neckhead' ? fade(p) : p; }) };
+  return { done: once(`${k}|${f}`, () => { const p = renderNpc([w, h], 2, (cv, F) => fn(kit(cv, F).sub(0, -1.8, 0, 2), f)); return k === 'neckhead' ? fade(p) : PALE.has(k) ? wash(p) : p; }) };
 }
 export const C17C_FINE = Object.keys(PIC);
