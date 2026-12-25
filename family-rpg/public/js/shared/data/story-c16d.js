@@ -314,7 +314,7 @@ export function c16dScripts(open) {
     c16d_x_hiemoe: on((x) => [...N('竜は、丸くなって寝ている。\n時々、しっぽが燃えて、凍る。'), ...(x.flag(C16D.boss) ? [gift16(C16D_MARK.g1, 'c16df_hiemoe', '竜が、寝たまま、しっぽをふった。\nまるい物が、ころんと転がってきた。')] : [])]),
     c16d_x_heart: on((x) => (x.flag(C16D.boss) ? [...heartBeat(), ...N('ドン、ドコ、ドン。\n…こっちの胸の音と、同じだ。')] : N('赤い光と、青い光が\n別々に、打っている。'))),
     c16d_x_drum: on((x) => (x.flag(C16D.boss) ? [sfx('c15_don'), ...N('軽く、打ってみた。\n心臓が、一回おまけをくれた。'), sfx('c15_doko'), gift16(C16D_MARK.g2, 'c16df_bachi', '太鼓のうらに、大きなばちがあった。\n山が「ドン」と鳴った。くれるらしい。')] : N('平たい石だ。\n真ん中が、少しへこんでいる。'))),
-    c16d_x_door: on((x) => (x.flag(C16D.act4) ? [sfx('c15_knock'), w(900), ...N('こつん、と打ってみた。\n……。')] : [])),
+    c16d_x_door: on((x) => (x.flag(C16D.act4) ? [['flag', 'c17a_m0'], sfx('c15_knock'), w(900), ...N('こつん、と打ってみた。\n……。')] : [])),
     c16d_x_mouse: on((x) => [...N('ねずみが、足跡の上で\nせなかを丸めて寝ている。'), ...(x.flag(C16D.boss) ? [gift16(C16D_MARK.g3, 'c16df_kinoko', 'ねずみが、片目を開けた。\nきのこのぼうしを、鼻でおしてくる。')] : [])]),
     ...Object.fromEntries(C16D_LAMPS.map((f, i) => [`c16d_x_lamp${i + 1}`, on((x) => (x.flag(f) ? N('きのこの灯りが、ぽうっと\n周りを照らしている。') : [...mark(f), sfx('sparkle'), ...N('きのこに、さわってみた。\nぽうっと、灯りがついた。')]))])),
   };

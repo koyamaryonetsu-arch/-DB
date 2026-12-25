@@ -2,6 +2,9 @@
 //   ・乗る（map.ride15）: くらを えらんだ 人（quests.c15dSad）は、止まって いても 乗った まま。足は 速い（家族・竜と ならぶと もう 少し）
 //   ・風: 画面の 上に かさねる 紙。速さに 合わせて 白い すじ・草の 切れはし・花びらが 後ろへ 流れる
 //   ・王（snap の qs の kg = [x, y, 向き, 歩いた 長さ, しぐさ, 大きさ]）: 足あとが すべらない ように、場所と 長さを いっしょに なめらかに
+import { white17 } from '../shared/maps/c17b-names.js';
+import { CALL17 } from '../shared/maps/c17c-names.js';
+import { wash17 } from './render/c17c-pale.js';
 import { SADDLES, saddleOf, C15D_MARK } from '../shared/maps/c15d-names.js';
 import { C15D } from '../shared/maps/c15d-flags.js';
 import { RUN_POS15D as R } from '../shared/maps/c15d-rows.js';
@@ -45,9 +48,10 @@ export function stepC15d(f, dt) {
 const actorKing = (f) => {
   const a = f.actors?.get('king'); if (!a?.sprite?.startsWith('c15dx_king')) { f.kingAt = null; return null; }
   const o = f.kingAt || { x: a.x, dist: 0 }, d = Math.abs(a.x - o.x); f.kingAt = { x: a.x, dist: o.dist + (d < 3 ? d : 0) };
-  return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0 };
+  return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0, up: a.lift || 0 }; // up … うかぶ 高さ（第3章 第3幕）
 };
-export const kingHere = (f) => !!(f.map?.king || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king'));
+export const king17 = (f) => !!f.pale17s && f.map?.id === CALL17.hill1.map; // 第3章 第3幕: 色の ない 丘に いる 間に、王の 絵を 先に 作る（場面の 1つ目の 窓に まにあう ように）
+export const kingHere = (f) => !!(f.map?.king || king17(f) || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king'));
 export const kingQs = (f) => { const A = actorKing(f); if (A) return A; const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
 
 // カメラ: 走る 先と、北の 首長が 見える ように 少し ずらす
@@ -66,7 +70,7 @@ export function hop15(f, o, moving = o.moving) {
 const SKY = [[0, [122, 120, 196]], [0.1, [170, 134, 196]], [0.24, [255, 164, 124]], [0.46, [255, 190, 116]], [0.72, [255, 214, 138]], [1, [255, 240, 204]]];
 const prog = (f) => Math.max(0, Math.min(1, (f.me.x - R.line) / (R.goal - R.line)));
 export function dawn15(f) {
-  if (!f.map?.ride15) return null;
+  if (!f.map?.ride15 || white17(f.map, (q) => f.hasFlag(q))) return null;
   const u = prog(f), i = Math.max(1, SKY.findIndex(([t]) => u <= t)), [a, A] = SKY[i - 1], [b, B] = SKY[i], k = Math.max(0, Math.min(1, (u - a) / (b - a))), s = f.sun15 || 0; return A.map((v, j) => { const c = v + (B[j] - v) * k; return c + ([255, 248, 226][j] - c) * s * 0.6; });
 }
 // ───── 骨の かげに いっしょに かくれる 相棒（足音の 道）─────
@@ -87,18 +91,18 @@ function hillCanvas() {
 function farStrip(f, g, W, H, dt) {
   const u = f.me.x, H1 = R.herdX.x1, fire = ss(226, 258, u) * (1 - ss(300, 314, u)) + ss(H1 - 4, H1 + 14, u), ice = ss(H1 + 8, H1 + 32, u), sp = f.windAt ? Math.hypot(f.windAt.vx, f.windAt.vy) : 0;
   const up = u >= R.goal - 2 && sp < 2.5 ? 1 : 0; f.sun15 = Math.max(0, Math.min(1, (f.sun15 || 0) + (up ? dt / 5200 : u < R.goal - 12 ? -dt / 800 : 0))); // 丘で 止まると 朝日
-  const day = ss(0.06, 0.5, prog(f)), sun = f.sun15, hs = H * ((W < 640 ? 0.3 : 0.34) + 0.14 * ss(0, 0.5, sun)), k = Math.max(fire, sun);
-  // 金色の 空気（右上 ＝ 日の のぼる 方から）
-  const q = g.createRadialGradient(W * 0.86, -H * 0.1, 0, W * 0.86, -H * 0.1, Math.max(W, H) * 1.15); q.addColorStop(0, `rgba(255,196,96,${(0.5 * day + 0.2 * sun).toFixed(3)})`); q.addColorStop(0.45, `rgba(255,160,84,${(0.2 * day).toFixed(3)})`); q.addColorStop(1, 'rgba(255,150,90,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  const white = white17(f.map, (q) => f.hasFlag(q)), day = white ? 0 : ss(0.06, 0.5, prog(f)), sun = white ? 0 : f.sun15, hs = H * ((W < 640 ? 0.3 : 0.34) + 0.14 * ss(0, 0.5, sun)), k = Math.max(fire, sun);
+  // 金色の 空気（右上 ＝ 日の のぼる 方から）。第159回: 白い 空の 間は 無し・遠くの 山も 紙の 色
+  const q = g.createRadialGradient(W * 0.86, -H * 0.1, 0, W * 0.86, -H * 0.1, Math.max(W, H) * 1.15); if (!white) { q.addColorStop(0, `rgba(255,196,96,${(0.5 * day + 0.2 * sun).toFixed(3)})`); q.addColorStop(0.45, `rgba(255,160,84,${(0.2 * day).toFixed(3)})`); q.addColorStop(1, 'rgba(255,150,90,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
   if (day > 0.05) { g.save(); g.globalAlpha = 0.1 * day; g.fillStyle = '#fff0c0'; for (let i = 0; i < 5; i++) { const a = 1.9 + i * 0.24 + Math.sin(f.time / 4000 + i) * 0.04, L = Math.max(W, H) * 1.6, x = W * 0.9, y = -H * 0.06; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.lineTo(x + Math.cos(a + 0.08) * L, y + Math.sin(a + 0.08) * L); g.fill(); } g.restore(); }
-  if (k <= 0.01) return;
+  if (k <= 0.01 || f.actors?.has('near17')) return; // near17 … 第3章: 大きな 王が 手前に いる 間は、遠くの 空を 出さない（王の 頭が かくれる）
   if (!f.farC || f.farC.width !== W || f.farC.height !== Math.ceil(H / 2)) { f.farC = document.createElement('canvas'); f.farC.width = W; f.farC.height = Math.ceil(H / 2); }
   const c = f.farC, x = c.getContext('2d'), [A, B] = hillCanvas(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
   const s = x.createLinearGradient(0, 0, 0, hs); s.addColorStop(0, sun > 0.4 ? '#8ec4ec' : '#c8a0c8'); s.addColorStop(0.5, '#ffc890'); s.addColorStop(1, '#fff0b8'); x.fillStyle = s; x.fillRect(0, 0, W, hs);
   const X = W * (0.62 - 0.16 * ss(226, R.goal, u)), h = hs * 0.86, w = h * 96 / 84, by = hs * 0.88;
   if (sun > 0) { const sy = by + h * 0.16 - sun * h * 0.6, v = x.createRadialGradient(X, sy, 0, X, sy, h * 1.7); v.addColorStop(0, 'rgba(255,255,236,1)'); v.addColorStop(0.1, 'rgba(255,250,206,0.98)'); v.addColorStop(0.13, 'rgba(255,226,140,0.75)'); v.addColorStop(1, 'rgba(255,190,110,0)'); x.fillStyle = v; x.fillRect(0, 0, W, hs); }
   x.globalAlpha = fire; x.drawImage(A, X - w * 1.03, by - h * (0.86 + 0.14 * fire) + h * 0.02, w, h); x.globalAlpha = ice; x.drawImage(B, X + w * 0.03, by - h * (0.86 + 0.14 * ice) + h * 0.02, w, h); x.globalAlpha = 1;
-  x.fillStyle = '#c8b06c'; x.beginPath(); x.moveTo(0, hs); for (let i = 0; i <= W; i += 12) x.lineTo(i, by + Math.sin(i * 0.012 + u * 0.02) * hs * 0.03); x.lineTo(W, hs); x.fill();
+  x.fillStyle = '#c8b06c'; x.beginPath(); x.moveTo(0, hs); for (let i = 0; i <= W; i += 12) x.lineTo(i, by + Math.sin(i * 0.012 + u * 0.02) * hs * 0.03); x.lineTo(W, hs); x.fill(); if (white) { wash17(x, () => x.fillRect(0, 0, W, hs)); }
   x.globalCompositeOperation = 'destination-out'; const m = x.createLinearGradient(0, by - 2, 0, hs); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = m; x.fillRect(0, by - 2, W, H);
   g.drawImage(c, 0, Math.round((k - 1) * hs)); // すかさない（うしろの 草や 岩が 空に 出ない）。出入りは 上から すべらせる
 }
@@ -139,7 +143,7 @@ function windFx(f, dt) {
 //   わくと 人の いちは render/vehicle-r154.js と おなじ（よこ 104×89・じめん 85）
 const coarse = new Map(), PAD = { c15_buddy_ride: ['#d8323e', '#ffd05a'], c15_buddy_ride_ao: ['#2f6fd0', '#ffe28a'], c15_buddy_ride_mi: ['#2f9a58', '#fff0c0'] };
 export function coarseBuddy(id, key, dir, frame, body, person) {
-  const g5 = id.endsWith('_5'), b = body?.(g5 ? 'c15_buddy_5' : 'c15_buddy_4', dir, frame); if (!b?.width) return null;
+  const g5 = /_[56]$/.test(id), b = body?.(g5 ? `c15_buddy_${id.slice(-1)}` : 'c15_buddy_4', dir, frame); if (!b?.width) return null;
   const k = `${id}|${key}|${dir}|${frame}`, hit = coarse.get(k); if (hit?.b === b) return hit.c;
   const Z = 8, W = 104, TOP = 26, H = TOP + 85, c = makeCanvas(W * Z, H * Z), g = c.getContext('2d'), r = b.res || 1, w = b.width / r, h = b.height / r, side = dir === 'left' || dir === 'right', bob = frame % 2 ? 1.4 : 0;
   c.res = Z; g.scale(Z, Z); g.imageSmoothingEnabled = true;

@@ -1,5 +1,6 @@
 // たたかいの がめん（むかしの RPG ふう 1がめん）
 import { c14aFront } from './battle-c14a.js';
+import { drawName17 } from './battle-c17d.js';
 import { el, esc, ListMenu, toast } from './ui/dom.js';
 import { favApply, favFullText } from '../shared/favorites.js';
 // 第120回 R10: ★お気に入りは 呪文・技の 2つの まとまり・戦いの 中の 並び替え（battle-fav.js）
@@ -25,6 +26,7 @@ import { C14D_CMD } from './battle-c14d.js';
 import { C15D_RAISE } from './battle-c15d.js'; // 第154回: 骨を立てる
 import { C16A_OKE } from './battle-c16a.js'; // 第156回: 湯おけ
 import { C16D_CMDS } from './battle-c16d.js'; // 第158回: 雪玉を投げる・焼き石を投げる
+import { C17_CMDS } from './battle-c17.js'; // 第159回: 手を上げる ほか
 import { C16BC_CMDS } from './battle-c16bc.js'; // 第157回: 赤い所をたたく・となりとくっつく・毛の中にとびこむ
 import { lastCmd, rememberCmd, cmdStart, lastUsed, rememberUsed, usedTab, pickStart } from './battle-cursor.js';
 import { hiraSoonKeys, hiraSoonLine } from '../shared/hira-soon.js';
@@ -848,7 +850,7 @@ export class BattleScene {
     // 第2部 第8章 第4幕: ソリトゥスに「よびかける」・「千年の約束」・一騎うちの「おうえん」（いちばん 上。battle-c8r.js）
     const c8r = c8rCmdItems(this, a);
     if (c8r.items.length) items.unshift(...c8r.items);
-    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C16A_OKE || C16BC_CMDS.has(items[0]?.value) || C16D_CMDS.has(items[0]?.value) || items[0]?.value === C15D_RAISE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）・「湯おけ」（第156回）・第157回の 3つが ある 時は はじめから そこ
+    const cmdAt = items[0]?.value === C14D_CMD || items[0]?.value === C16A_OKE || C16BC_CMDS.has(items[0]?.value) || C16D_CMDS.has(items[0]?.value) || C17_CMDS.has(items[0]?.value) || items[0]?.value === C15D_RAISE ? 0 : cmdStart(items, lastCmd(a)); // 「わける」（第148回）・「骨を立てる」（第154回）・「湯おけ」（第156回）・第157回の 3つが ある 時は はじめから そこ
     this.showMenu(items, (it) => {
       rememberCmd(a, it.value);
       switch (it.value) {
@@ -867,7 +869,7 @@ export class BattleScene {
         case 'wagon': return battleSwapMenu(this);
         case 'tactics': return battlePadMenu(this);
         case 'reach': return earthReachPick(this, a);
-        case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c15bvoice': case 'c15bhop': case 'c15cknock': case 'c15csing': case 'c15chit': case 'c15cparry': case 'c15dback': case 'c15draise': case 'c16aoke': case 'c16btap': case 'c16chug': case 'c16cdive': case 'c16dsnow': case 'c16dstone': case 'c10bring': case 'c10cmove': case 'c14dshare': return c8rCmdPick(this, a, it.value);
+        case 'c8rcall': case 'c8rpromise': case 'c8rcheer0': case 'c8rcheer1': case 'c8rcheer2': case 'c9ashare': case 'c9bteru': case 'c9canswer': case 'c9cflip': case 'c9dsong': case 'c10dring': case 'c11apass': case 'c11bcall': case 'c11ceat': case 'c11dhold': case 'c11deight': case 'c15bvoice': case 'c15bhop': case 'c15cknock': case 'c15csing': case 'c15chit': case 'c15cparry': case 'c15dback': case 'c15draise': case 'c16aoke': case 'c16btap': case 'c16chug': case 'c16cdive': case 'c16dsnow': case 'c16dstone': case 'c17raise': case 'c17say': case 'c17call': case 'c10bring': case 'c10cmove': case 'c14dshare': return c8rCmdPick(this, a, it.value);
         default: return finalCmdPick(this, a, it.value);
       }
     }, null, this.noSpells ? `${a.name}はどうする？（ここでは呪文がふうじられている）` : `${a.name}はどうする？`, (it) => this.setWkPrev(it?.value));
@@ -2134,6 +2136,7 @@ export class BattleScene {
       who = (ev.dual.m || [ev.dual.a, ev.dual.b]).map((id) => this.c.get(id)?.name || '').join('＆');
       what = ev.dual.name;
     } else if (ev.hirameki) cls = 'hira';
+    else if (ev.c17dKyu) { cls = 'ally'; who = ev.c17dKyu.name; what = '…きゅ！'; } // 第159回: 相棒の 小さな 声（ゼロバンの 名札に しない）
     else if (ev.c15dBuddy) { cls = 'ally'; who = ev.c15dBuddy.name || '相棒'; } // 第154回: 相棒が ほえる 場面（王の 名札に しない）
     const ai = a.side === 'ally' && (!a.controller || a.auto);
     this.plateEl?.remove();
@@ -2684,6 +2687,7 @@ export class BattleScene {
     this.skyBg?.drawFront(x, skyDt);
     this.fx.draw(x);
     c14aFront(this, x); // 第145回: 曲の 札は 技の 絵より 手前
+    drawName17(this, x); // 第159回: 名前が もどる 時の 大きな 名前（第5部 第3章 第4幕）
     x.setTransform(1, 0, 0, 1, 0, 0);
   }
 

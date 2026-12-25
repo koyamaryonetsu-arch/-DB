@@ -2,13 +2,17 @@
 import { el } from './dom.js';
 import { paintRare, useNames, gameNames } from './rarity.js';
 import { landNow } from '../../shared/land-names.js';
+import { showNames17, hideNames17 } from '../render/c17d-names.js'; // 第159回: 星の 間の 名前
 import { ListMenu, askText } from './dom.js';
 import { openDish } from './family-dish.js'; // 第147回: わが家の一品
 import { platterCanvas, dishCanvas } from '../render/dish-art.js'; // 第148回: 大皿・スタッフロールの 一品
+import { togetherUI, closeTogether } from './together.js'; // 第159回: 家族 みんなで 答える（第5部 第3章 第4幕）
+import { skyName, title17, clearTitle17 } from './title17.js';
 import { nameLandUI, nameLandWait, landShownFx, closeNameLand } from './name-land.js'; // 第150回: 名前をつける
 import { backAction } from '../../shared/choice-back.js';
 import { openServiceUI } from './services.js';
 import { monsterCanvas } from '../render/monsters.js';
+import { kingReady } from '../render/c15d-king.js'; // 第3章: 王の 絵を 待つ
 import { monInto, monReady, fineOf } from '../render/mon-fine-cache.js'; // 第138回: こまかい 魔物の 絵
 import { npcSprite } from '../field.js';
 import { reportError } from '../errlog.js';
@@ -69,6 +73,7 @@ export class ScriptPlayer {
         let choice;
         for (const step of msg.steps) {
           let r;
+          this.restUntil = msg.skip ? 0 : performance.now() + (step[0] === 'wait' ? (Number(step[1]) || 0) + 400 : step[0] === 'move' ? 8000 : step[0] === 'names17' && step[1] !== 'off' ? 111000 : 0); // 終わりの 分かって いる 長い 間・役者が 歩いて いる 間（game.js の watchStuck: 止まって いない）
           try {
             if (msg.skip) this.fastStep(step, msg);
             else r = await (skip ? Promise.race([this.step(step, msg), skip]) : this.step(step, msg));
@@ -79,7 +84,7 @@ export class ScriptPlayer {
           }
           if (gen !== this.gen) return; // とちゅうで リセットされた
           // 第120回 A班: 文字を 入れる（askText）の 答えも 同じ 形で かえす
-          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand') choice = r;
+          if (step[0] === 'choice' || step[0] === 'askText' || step[0] === 'nameLand' || step[0] === 'together') choice = r;
         }
         if (!msg.spectator) {
           const ack = { t: 'ack', runId: msg.runId, n: msg.n, choice }; // n … 何番目の ところへの 返事か（shared/world/scripts.js）
@@ -93,7 +98,7 @@ export class ScriptPlayer {
         this.now = null;
         this.skipNow = null;
         this.closeDialog();
-        if (this.game.scriptEnded) closeNameLand();
+        if (this.game.scriptEnded) { closeNameLand(); closeTogether(); clearTitle17(); }
         if (this.game.scriptEnded) this.game.endScript();
       }
     }
@@ -113,7 +118,7 @@ export class ScriptPlayer {
     this.sayClose?.();
     this.rolling = false;
     document.querySelectorAll('#fx .roll, #fx .chapter, #fx .crest-fx').forEach((x) => x.remove());
-    clearTimeShift();
+    clearTimeShift(); closeTogether(); clearTitle17(); // 第159回
     document.getElementById('curtain')?.classList.remove('on', 'flash');
     this.closeDialog();
     this.skipNow?.();
@@ -162,6 +167,8 @@ export class ScriptPlayer {
     this.skipNow = null;
     this.advance = null;
     closeNameLand();
+    closeTogether();
+    clearTitle17();
     this.closeDialog();
   }
 
@@ -190,9 +197,20 @@ export class ScriptPlayer {
         this.closeDialog();
         if (msg.spectator) return nameLandWait(g, a[0], a[1] || {});
         return nameLandUI(g, a[0], a[1] || {});
+      // 第159回: みんなで 答える・空の 大きな 名前・題の 字が かわる
+      case 'together':
+        this.closeDialog();
+        return togetherUI(g, a[0] || {}, msg);
+      case 'skyName':
+        this.closeDialog();
+        return skyName(g, a[0], a[1]);
+      case 'title17':
+        this.closeDialog();
+        return title17(g, a[0] || {});
       case 'landShown':
         this.closeDialog();
         return landShownFx(g, a[0], a[1], a[2]);
+      case 'names17': if (a[0] === 'off') return hideNames17(g); this.closeDialog(); return showNames17(g); // 第159回: 星の 間の 名前が ぜんぶ 上がるまで
       // 第147回: わが家の一品（家族 ひとりずつ。見て いる 人も 自分の 分を 決める）
       case 'dish':
         this.closeDialog();
@@ -275,7 +293,7 @@ export class ScriptPlayer {
         return null;
       // 第139回 M1: ['monReady', しゅぞく, ms] … 細かい 絵を 先に かく。ms が あれば できるまで 待つ（長くても ms。できなければ 今までどおり 出す）
       case 'monReady':
-        return monReady(a[0], a[1]);
+        return a[0] === 'c15dx_king' ? kingReady(a[1]) : monReady(a[0], a[1]);
       case 'showMon':
         this.showMon(a[0]);
         return null;

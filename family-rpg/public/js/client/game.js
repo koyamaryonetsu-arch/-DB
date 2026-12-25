@@ -1,6 +1,8 @@
 // ゲーム ぜんたいの しんこう
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
+import { onTogether, closeTogether } from './ui/together.js'; // 第159回
+import { clearTitle17 } from './ui/title17.js';
 import { setDishes } from './dish-field.js';
 import { updateTreasureAsk } from './ui/treasure.js';
 import { stuckNow, turnLost, recallTurns } from './battle-ready.js';
@@ -477,6 +479,9 @@ export class Game {
         this.refreshObjective();
         if (this.hud) this.hud.lastArea = null;
         break;
+      case 'together': // 第159回: 家族の だれかが 答えた（ui/together.js）
+        onTogether(this, m);
+        break;
       case 'landClose': // 名前を つける 人の 通信が 切れた（待って いる 窓を とじる）
         closeNameLand();
         break;
@@ -694,6 +699,7 @@ export class Game {
     const curtain = document.getElementById('curtain');
     const dark = curtain?.classList.contains('on');
     const since = (k, on) => { w[k] = on ? (w[k] || now) : 0; return w[k] ? now - w[k] : 0; };
+    if (this.script.running && this.script.restUntil > now) w.still = w.push = 0; // 第159回: 台本の 長い 間（文の 出ない 場面）は 止まって いない。時間が すぎても 進まない 時は、そこから 数える
     // 見て いる 人が リーダーを 待って いる 間（台本の つぎの ところが まだ 来て いない）は 止まって いない。
     //   ここで おわりに すると、場面の とちゅうで カメラや 夜の 色・役者の 前の 自分が もとに もどって しまう（第135回 F6）。
     //   ずっと 来ない 時は 下の「動けない時はここ」（動こうと した 時は 4びょう・何も しない 時は 30びょう）
@@ -843,6 +849,8 @@ export class Game {
   endScript() {
     this.waitNote(false);
     closeNameLand(); // 第150回: 待って いる 立て札
+    closeTogether();
+    clearTitle17();
     this.busy = false;
     if (this.field) this.field.lookAt = null;
     this.sky.scriptEnd();

@@ -3,6 +3,7 @@
 // ・ひと・まもの・もの は ドット絵を カメラに むけて たてる（ビルボード）
 // ・カメラは ななめ うえから みおろす（うごかすのは いち だけ。むきは かわらない）
 // あるく・ぶつかる などの きまりは 2D と おなじ（Field が きめる）。ここでは かく だけ。
+import { Pale3D, SKY17, paleSky } from './c17c-pale.js';
 import { SeaShade3D } from './c15ax-shade.js'; // 第150回: 第5部の 海の 影
 import { Steps3D } from './c16d-steps.js'; // 第158回: 光る 足あと
 import { TM_STAIR_TILES, tmStairTex, tmFlagCanvas } from './tiles-tmap.js';
@@ -194,6 +195,7 @@ const flipCache = new WeakMap();
 const LINEAR = 1006; // THREE.LinearFilter
 const GREATER_DEPTH = 6; // THREE.GreaterDepth: うしろに かくれた ところ だけ かく
 
+let SKY17C = null;
 export class Field3D {
   static supported() {
     try {
@@ -1092,6 +1094,7 @@ export class Field3D {
       this.scene.fog.near = this.dist * this.zoom + fn.near;
       this.scene.fog.far = this.dist * this.zoom + fn.far;
       this.scene.fog.color.copy(fn.color);
+      if (f.pale17s) this.scene.fog.color.lerp(SKY17C || (SKY17C = new THREE.Color(SKY17)), 0.9 * paleSky(f, dt)); // 第159回: 白い 空の 下
     }
     if (f.shakeT > 0) {
       cam.position.x += (Math.random() - 0.5) * 0.35;
@@ -1147,6 +1150,7 @@ export class Field3D {
     this.animFloor?.update(this.time);
     if (m.trail || this.trail3) (this.trail3 || (this.trail3 = new Trail3D(THREE))).update(f, this.scene); // 第151回: かき分けた 道
     this.drift3?.update(f);
+    if (m.c15) (this.pale3 || (this.pale3 = new Pale3D(THREE))).update(f, this); // 第159回: 番号の 大地（地面と 物の 色を ぬく）
     if (sceneOf(f)) this.scene3?.update(f, dt);
     this.updateSprites();
     {
@@ -1377,7 +1381,7 @@ export const STAIR_EDGE = { lit: 1.3, rim: 0.05, rimLit: 1.35 }; // 段の て�
 function outsideTile(o) {
   if (!o.big) return tileCanvas(o.tile, o.v, 0, o.m || 0);
   const c = document.createElement('canvas'), n = o.big; c.width = c.height = n * 16; const g = c.getContext('2d');
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, (y << 2) | x, 0, o.m || 0), x * 16, y * 16);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) g.drawImage(tileCanvas(o.tile, ((y & 3) << 2) | (x & 3) | (o.pick ? o.pick(x >> 2, y >> 2) << 4 : 0), 0, o.m || 0), x * 16, y * 16); // pick … 4×4マスごとに 何番めの 絵か（第159回 鉄の森）
   return c;
 }
 // フィールドの 下に しいて ある「そとの 海」の 高さ

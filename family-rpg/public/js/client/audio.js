@@ -71,6 +71,12 @@ import { hideC16c } from '../shared/maps/c16c-flags.js';
 import { C16B_MUSIC, C16C_MUSIC } from './audio-c16bc.js';
 import { hideC16d } from '../shared/maps/c16d-flags.js';
 import { C16D_MUSIC } from './audio-c16d.js';
+import { hideC17a } from '../shared/maps/c17a-flags.js';
+import { hideC17b } from '../shared/maps/c17b-flags.js';
+import { C17A_MUSIC, C17B_MUSIC } from './audio-c17ab.js';
+import { hideC17c } from '../shared/maps/c17c-flags.js';
+import { hideC17d } from '../shared/maps/c17d-flags.js';
+import { C17C_MUSIC, C17D_MUSIC } from './audio-c17cd.js';
 
 // 第77回: 音を 作る ところは music-engine.js（新しい音・前の音）。ここは 曲の データと こうかおん
 import { MusicEngine, AdaptiveState, legacyParse, blipFreq } from './music-engine.js';
@@ -911,6 +917,8 @@ export class GameAudio {
       case 'click': T(1400, 0.03, { vol: 0.1, type: 'square' }); this.noise(0.04, { vol: 0.2, from: 3000, to: 1200 }); T(180, 0.06, { vol: 0.1, delay: 0.03, type: 'triangle' }); break;
       case 'fall': T(900, 0.7, { vol: 0.1, slide: 120, type: 'triangle' }); this.noise(0.6, { vol: 0.2, type: 'bandpass', from: 1800, to: 300, q: 2 }); break;
       default:
+        // 第159回: 台本の ['sfx', 'tone:高さ:長さ']（野営地の 風鈴。qv-scene-view.js の playQs と おなじ 音）
+        if (String(id).startsWith('tone:')) { const [, hz, dur] = id.split(':').map(Number); T(hz, dur || 0.4, { type: 'triangle', vol: 0.2, attack: 0.02 }); T(hz * 2, dur || 0.4, { type: 'sine', vol: 0.05, attack: 0.02 }); break; }
         // 第26回の 職業の 看板の技の 音（sfx-r26.js）
         if (SFX_R26[id]) SFX_R26[id](this, T);
         // 第27回に 作り直した 呪文・特技の 音（sfx-r27.js）
@@ -1028,6 +1036,15 @@ hideC16c(TRACKS, C16C_MUSIC);
 // 第5部: 第2章 第4幕「燃える氷」の 曲（audio-c16d.js。新しい id だけ）
 overlayTracks(TRACKS, C16D_MUSIC);
 hideC16d(TRACKS, C16D_MUSIC);
+// 第5部: 第3章の 曲（audio-c17ab.js・audio-c17cd.js。新しい id だけ）
+overlayTracks(TRACKS, C17A_MUSIC);
+hideC17a(TRACKS, C17A_MUSIC);
+overlayTracks(TRACKS, C17B_MUSIC);
+hideC17b(TRACKS, C17B_MUSIC);
+overlayTracks(TRACKS, C17C_MUSIC);
+hideC17c(TRACKS, C17C_MUSIC);
+overlayTracks(TRACKS, C17D_MUSIC);
+hideC17d(TRACKS, C17D_MUSIC);
 export const TRACK_IDS = Object.keys(TRACKS);
 export const _TRACKS = TRACKS;
 export const _parse = parse;

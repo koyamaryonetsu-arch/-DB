@@ -517,7 +517,7 @@ body.pad-on #ui .panel, body.pad-on #ui .dialog, body.pad-on #ui .choice { max-w
   #pad-ab .pa { right: 0; top: 0; }
   #pad-ab .pb { left: auto; right: 0; bottom: 0; }
 }
-body.talking .hud-obj, body.talking .hud-chat { visibility: hidden; }
+body.talking .hud-obj, body.talking .hud-chat, body.titling .hud-obj { visibility: hidden; }
 body.touch .hud-chat { bottom: calc(230px + var(--safe-b)); }
 
 /* ───── トースト・まく ───── */
@@ -1307,7 +1307,11 @@ img[src$="#hero"] { image-rendering: auto !important; }
 }
 
 /* はなしている あいだは スティックと ボタンを しまう（がめんの どこを タップしても すすむ） */
-body.talking #touch { display: none; }
+body.talking #touch, body.titling #touch { display: none; }
+/* 文の ない 静かな 場面（役者 hush17。第159回）: ボタン・目標・地図も しまう */
+#hud, #touch { transition: opacity 0.5s; }
+body.hush17 #hud, body.hush17 #touch { opacity: 0; pointer-events: none; }
+body.hush17 #hud > *, body.hush17 #touch * { pointer-events: none; }
 .talk-catcher { position: absolute; inset: 0; background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2296,3 +2300,34 @@ body:has(.land-panel) .hud-obj, body:has(.land-panel) .hud-chat { visibility: hi
   .land-ui:not(.shown):not(.wait) { flex-direction: row; justify-content: center; align-items: center; gap: 16px; padding: 8px 10px; }
   .land-panel { width: min(22em, 52vw); }
 }
+/* 第159回: 第5部 第3章 第4幕（client/ui/together.js・title17.js） */
+.win.choice.together { width: min(24em, 94vw); }
+.win.choice.together .q { white-space: pre-line; }
+.win.choice.together.shout .menu .item { font-size: 1.7em; padding: 0.55em 0.6em; text-align: center; justify-content: center; }
+.win.choice.together.pick .menu .item { font-size: 1.08em; }
+.together-hands { white-space: pre-line; font-size: var(--fs-small); color: var(--accent); margin-top: 0.4em; min-height: 1.3em; }
+.voice17 { position: absolute; z-index: 40; transform: translate(-50%, -50%); padding: 0.3em 0.9em 0.35em; border-radius: 1.2em; background: rgba(255, 250, 232, 0.94); color: #4a2c14; text-align: center; pointer-events: none; animation: voice17 2.6s ease-out forwards; }
+.voice17 b { display: block; font-size: calc(var(--fs) * 1.5); line-height: 1.25; white-space: nowrap; }
+.voice17 i { font-style: normal; font-size: var(--fs-small); color: #8a5a2c; }
+@keyframes voice17 { 0% { opacity: 0; transform: translate(-50%, -20%) scale(0.7); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 20%, 78% { opacity: 1; transform: translate(-50%, -54%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -90%) scale(1); } }
+.sky17 { position: absolute; inset: 0; z-index: 35; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 24vh; pointer-events: none; animation: sky17 4.6s ease-in-out forwards; }
+.sky17-name { font-weight: bold; line-height: 1.2; white-space: nowrap; color: #fffbe6; text-shadow: 0 0 0.12em #ffe9a0, 0 0 0.4em rgba(255, 206, 96, 0.9), 0 0 0.9em rgba(255, 180, 70, 0.6); }
+.sky17-by { margin-top: 0.6em; color: #ffeec0; text-shadow: 0 1px 3px #0a1230; }
+@keyframes sky17 { 0% { opacity: 0; transform: scale(0.9); } 22%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.03); } }
+.title17 { position: absolute; inset: 0; z-index: 60; background: #04050c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4vh; animation: rollin 1.4s forwards; transition: opacity 1.5s; overflow: hidden; }
+.title17.tap { pointer-events: auto; cursor: pointer; }
+.title17.bye { opacity: 0; }
+.t17-part { font-size: calc(var(--fs) * 1.2); letter-spacing: 0.5em; padding-left: 0.5em; color: #e8ecff; }
+.t17-mid { position: relative; width: 100%; height: 22vh; display: flex; align-items: center; justify-content: center; }
+.t17-line { position: absolute; display: flex; font-weight: bold; line-height: 1.2; white-space: nowrap; }
+.t17-line span { display: inline-block; }
+.t17-line .out { transition: transform 1.5s cubic-bezier(0.4, 0, 0.3, 1), color 1.2s, text-shadow 1.2s; }
+.t17-line .out.loose { transform: translate(var(--x), var(--y)) rotate(200deg) scale(0.24); color: #ffe9a0; text-shadow: 0 0 0.5em #ffd060, 0 0 1em #ffd060; }
+.t17-line.spin { transition: transform 2.2s cubic-bezier(0.5, 0, 0.6, 1), opacity 0.6s; transform: rotate(360deg) scale(0.3); }
+.t17-line.gone { opacity: 0; }
+.t17-line .in { opacity: 0; transform: translateY(0.25em) scale(0.6); color: #ffe9a8; text-shadow: 0 0 0.3em rgba(255, 200, 90, 0.8); transition: opacity 0.7s, transform 0.7s; }
+.t17-line .in.on { opacity: 1; transform: none; }
+.t17-by, .t17-fin { opacity: 0; transition: opacity 1.2s; }
+.t17-by.on, .t17-fin.on { opacity: 1; }
+.t17-by { font-size: var(--fs-small); color: #c8cce4; text-align: center; line-height: 1.7; padding: 0 6vw; }
+.t17-fin { font-size: calc(var(--fs) * 1.9); letter-spacing: 0.1em; }

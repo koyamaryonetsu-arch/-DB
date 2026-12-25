@@ -6,6 +6,8 @@ import { npc } from './npc.js';
 import { parseRows16 } from './past.js';
 import { C15A_MAP, hideC15a } from './c15a-flags.js';
 import { SHOPS } from '../data/shops.js';
+import { C17C_SHOP_ADD } from '../data/items-c17c.js'; // 第159回: 第3章 第3幕の 品（ランク 25）
+import { C17C_SHOP_OPEN, PART5_C17C_OPEN } from './c17c-flags.js';
 import { C15D_SHOP_ADD } from '../data/items-c15d.js';
 import { C15A_SHOP_TOOLS } from '../data/items-c15a.js';
 import { C15B_MAP } from './c15b-flags.js';
@@ -22,6 +24,7 @@ import { BONE_ROWS15D, BONE_POS15D, BONE_CHESTS15D, DEEP_ROWS15D, DEEP_POS15D, D
 // ───── 店（太鼓の 村の 広場。ランク 21 の 品 … data/items-c15d.js）。村の 人の 話は 幕が 始まって（c15d_start）から ─────
 if (!SHOPS[C15D_SHOP]) {
   SHOPS[C15D_SHOP] = { name: '太鼓の村の店', kind: 'general', keeper: C15C_FOLK.master.name, hello: '骨と化石で、けずった品だ。\nたたくと、いい音がするぞ！', items: [...C15D_SHOP_ADD, ...C15A_SHOP_TOOLS] };
+  if (PART5_C17C_OPEN) SHOPS[C15D_SHOP].more = [{ show: { all: [C17C_SHOP_OPEN] }, items: [...C17C_SHOP_ADD], hello: '色がもどった葉で、けずった品だ。\n名前をよぶと、いい色になるぞ！' }]; // 野営地の 名前を よんだ あと
   hideC15a(SHOPS, { [C15D_SHOP]: 1 }, PART5_C15D_OPEN); // 幕が 開くまで 一覧に 出さない
 }
 

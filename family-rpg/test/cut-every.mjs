@@ -5,7 +5,7 @@ import { sweep, golden, trial } from './cut-lib.mjs';
 
 const arg = Object.fromEntries(process.argv.slice(3).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const load = async (p) => (await import(p).catch((e) => { if (!/Cannot find module/.test(e.message)) throw e; return {}; }));
-const M = Object.assign({}, ...(await Promise.all(['c15', 'c16'].map((k) => load(`./cut-acts-${k}.mjs`)))));
+const M = Object.assign({}, ...(await Promise.all(['c15', 'c16', 'c17'].map((k) => load(`./cut-acts-${k}.mjs`)))));
 const acts = Object.values(M).filter((a) => Array.isArray(a)).flat().filter((a) => a?.stages);
 const act = acts.find((a) => a.id === process.argv[2]);
 if (!act) { console.log('幕:', acts.map((a) => a.id).join(' ')); process.exit(1); }

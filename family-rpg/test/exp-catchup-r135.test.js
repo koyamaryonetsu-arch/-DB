@@ -12,6 +12,10 @@ import { PART5_C16A_OPEN } from '../public/js/shared/maps/c16a-flags.js';
 import { PART5_C16B_OPEN } from '../public/js/shared/maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../public/js/shared/maps/c16c-flags.js';
 import { PART5_C16D_OPEN } from '../public/js/shared/maps/c16d-flags.js';
+import { PART5_C17A_OPEN } from '../public/js/shared/maps/c17a-flags.js';
+import { PART5_C17B_OPEN } from '../public/js/shared/maps/c17b-flags.js';
+import { PART5_C17C_OPEN } from '../public/js/shared/maps/c17c-flags.js';
+import { PART5_C17D_OPEN } from '../public/js/shared/maps/c17d-flags.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { levelExpMult, catchUpMult, expGain, storyTopLv, STORY_MARGIN, CATCH_FADE } from '../public/js/shared/data/exp-slow.js';
@@ -78,6 +82,10 @@ test('第135回 F2: 物語の ボスの レベルには、その 場所で 無�
     if (!PART5_C16B_OPEN && name === '第5部 第2章 第2幕') continue; // 第157回
     if (!PART5_C16C_OPEN && name === '第5部 第2章 第3幕') continue; // 第157回
     if (!PART5_C16D_OPEN && name === '第5部 第2章 第4幕') continue; // 第158回
+    if (!PART5_C17A_OPEN && name === '第5部 第3章 第1幕') continue; // 第159回
+    if (!PART5_C17B_OPEN && name === '第5部 第3章 第2幕') continue; // 第159回
+    if (!PART5_C17C_OPEN && name === '第5部 第3章 第3幕') continue; // 第159回
+    if (!PART5_C17D_OPEN && name === '第5部 第3章 第4幕') continue; // 第159回
     const was = actFights(pre, prev, boss, 0), now = actFights(pre, prev, boss);
     // 第146回: 2レベルだけの 短い 幕（第4部 第3章 第2幕。25回 → 39回）は、ふえる 数が 15回 まで なら よい
     assert.ok((now <= was * 1.4 || now - was <= 15) && now - was <= 30, `${name} Lv${prev}→${boss}: ${was.toFixed(0)}回 → ${now.toFixed(0)}回`);

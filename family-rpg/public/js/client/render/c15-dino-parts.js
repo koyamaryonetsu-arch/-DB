@@ -9,13 +9,13 @@ import { SCENE_PARTS } from './c15-scene-parts.js';
 import { KING_PARTS } from './c15d-king-parts.js'; // 第154回 第4幕（大あごの王）
 
 const R = (i, s) => hash2(i, s, 150), TH = [-0.5, -0.16, 0.2, 0.58, 0.9], so = (r, l) => M6(r, l, TH), LINE = '#17323c';
-const SKIN = so(['#24606c', '#327a82', '#439490', '#4c9e98', '#66b4a8', '#92d0be'], '#1c444e'), SPOT = so(['#1e525e', '#266470', '#2e727c', '#357c84', '#408a90', '#5ca4a4'], '#1a3c46');
+export const SKIN = so(['#24606c', '#327a82', '#439490', '#4c9e98', '#66b4a8', '#92d0be'], '#1c444e'), SPOT = so(['#1e525e', '#266470', '#2e727c', '#357c84', '#408a90', '#5ca4a4'], '#1a3c46');
 const BELLY = so(['#a8806c', '#c49c80', '#e0bc98', '#f0d4ae', '#fae6c6', '#fff6e0'], '#6e4c40'), CORAL = so(['#a03c30', '#c85440', '#ec7450', '#ff9c74', '#ffc8a4', '#fff0dc'], '#5c2018'), NAIL = so(['#a08c78', '#c8b49c', '#e8dcc4', '#fbf4e2', '#ffffff', '#ffffff'], '#5c4c40');
 const MOSS = so(['#24602e', '#327a34', '#469a3e', '#62b44c', '#90d068', '#c8f098'], '#1c4428'), LEAFD = so(['#1f5c42', '#2f7c50', '#4aa45a', '#76c866', '#b0ea88', '#eaffc4'], '#143e30');
 const FLW = [so(['#b04870', '#d8648c', '#f48cac', '#ffb4c8', '#ffd8e2', '#ffffff'], '#6a2444'), so(['#b8b4c4', '#dcd8e4', '#f8f6fa', '#ffffff', '#ffffff', '#ffffff'], '#6a6478'), so(['#c0802c', '#e8a63c', '#ffcc58', '#ffe28c', '#fff4c4', '#ffffff'], '#6e4414')];
 const MAW = M6(['#5a1830', '#7a2440', '#a03a52', '#c85a6a', '#e88890', '#ffc0c0'], '#3a0c20');
 const kOf = (cv) => kit(cv, at(0, 0, 0, 1)), clip = (K, id, l, m, o = {}, n = 5) => K.poly(l, m, { ol: 'none', clip: id, cast: false, ...o }, n);
-const spots = (K, id, l, m = SPOT) => { for (const [x, y, r, q = 0.78] of l) K.ball(x, y, r, r * q, m, { ol: 'none', clip: id, cast: false, bulge: 0.3, rot: (R(Math.round(x + 200), Math.round(y + 90)) - 0.5) * 0.9 }); };
+export const spots = (K, id, l, m = SPOT) => { for (const [x, y, r, q = 0.78] of l) K.ball(x, y, r, r * q, m, { ol: 'none', clip: id, cast: false, bulge: 0.3, rot: (R(Math.round(x + 200), Math.round(y + 90)) - 0.5) * 0.9 }); };
 const flower = (K, x, y, r, m) => { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 - 1.57; K.ball(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.86, r * 0.72, r * 0.62, m, { ol: 'soft', cast: false }); } K.dot(x, y, r * 0.52, r * 0.46, m === FLW[2] ? '#c06a28' : '#ffd24c'); };
 
 // ───── 体 ─────
@@ -57,8 +57,9 @@ function tail(cv) {
   const id = K.poly([...up, ...dn.reverse()], SKIN, { sph: [40, -8, 110, 24] }, 0); clip(K, id, [[-6, 9], [20, 7], [60, 4], [100, 2.4], [140, 1], [140, 30], [-6, 34]], BELLY); spots(K, id, [[12, -9, 7], [30, -5, 6], [44, -10, 4.4], [56, -4, 5], [74, -5, 4], [90, -2, 3], [106, -2, 2.4], [24, 3, 3.4], [122, -1, 1.8]]);
 }
 // ───── 頭（原点 … くびの つけね。左むき）─────
-const head = (mode) => (cv) => {
-  const K = kOf(cv), chew = mode === 'chew', op = mode === 'leaf' ? 2.4 : chew ? 0.8 : 0;
+const head = (mode) => (cv) => longHead(kOf(cv), mode);
+export function longHead(K, mode = '') { // K … kit。第159回から c17c-npc-art.js（砂浜に 下ろした 頭）も つかう
+  const chew = mode === 'chew', op = mode === 'leaf' ? 2.4 : chew ? 0.8 : 0;
   K.tube([[-9, -11], [-13, -18], [-9.6, -25], [-2.6, -25.6], [-0.4, -20], [-4.6, -17.6]], [4, 3.8, 3.6, 3.2, 2.8, 2.2], CORAL);
   if (op) K.poly([[-40, 5], [-22, 7], [-8, 8], [-14, 11 + op], [-30, 10 + op * 1.4], [-40, 8 + op]], MAW, { cast: false });
   K.poly([[-40, 6 + op], [-30, 9 + op * 1.2], [-16, 11 + op], [-2, 9], [2, 4], [-12, 5 + op], [-28, 5.6 + op], [-39, 4.4 + op * 0.8]], BELLY, {}, 4);
@@ -68,7 +69,7 @@ const head = (mode) => (cv) => {
   K.dot(-38.6, -1.4, 1.2, 0.8, LINE); K.ink([[-42, 3.4], [-34, 4.4], [-24, 5], [-14, 6.4], [-8, 4.6]], 2, LINE);
   if (mode === 'shut') K.ink([[-18.6, -4.6], [-14, -2.4], [-9.4, -4.6]], 3, LINE); else { K.ball(-14, -4.6, 6.6, 6.8, CORAL, { ol: 'soft', cast: false, bias: 0.1 }); K.eye(-14, -4.4, 10.6, 11.4, { side: 1, iris: ['#3a1c14', '#8a4a24', '#f0b060'], lid: 0.12, tilt: -0.04, pr: 0.6, ir: 0.96, look: [-0.12, 0.04], bold: true, rim: LINE }); for (const [a, b] of [[-0.4, 10], [0.1, 10.4]]) { const T = K.sub(-8.6, -7, a + 0.9); T.ink([[0, 0], [0, -b * 0.36]], 2, LINE, 0); } }
   K.glow(-6, 1.6, 4, 2.4, '#ff8a7a', 0.4);
-};
+}
 
 // わく: w・h（ドット）、x・y … 原点。fade … つなぎ目を うすく きえさせる（t 上・l 左・r 右の [すける 所, 見える 所]）
 const P = (w, h, x, y, paint, fade) => ({ w, h, x, y, paint, fade }), HF = { r: [9.6, 1] };

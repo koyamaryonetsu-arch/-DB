@@ -4,6 +4,7 @@ import { C15A, C15A_LINE } from '../maps/c15a-flags.js';
 import { C15A_MARK, C15A_CHIZU, C15A_ORCA, C15A_BOOK, C15A_BOOK_AT, C15A_ART } from '../maps/c15a-names.js';
 import { LAND, PLACE_KEYS, FIND_KEYS, landPlate } from '../land-names.js';
 import { hasBook2, book2Steps } from './story-c16-finds.js'; // 第158回: 発見帳のつづき（第2章）
+import { C17D } from '../maps/c17d-flags.js'; // 第3章の あと（大人の 顔つきに なった 相棒）
 import { C13D_GANG_NAMES } from '../maps/c13d-names.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -50,8 +51,9 @@ const BUDDY = {
 };
 const MOOD = { pat: ['nemui', 'warau', 'warau', 'odoroku', 'warau'], play: ['', 'warau', 'warau', 'odoroku', 'roar'], call: ['warau', '', 'warau'] };
 for (const k of Object.keys(BUDDY)) BUDDY[k] = BUDDY[k].map((st, i) => face(MOOD[k][i], st));
-const buddySteps = () => [
-  ['choice', '{buddy}と…', ['なでる', '遊ぶ', '名前を呼ぶ', 'やめる'], [[pick(BUDDY.pat)], [pick(BUDDY.play)], [pick(BUDDY.call)], []]],
+const BIG17 = { pat: [['sfx', 'c15_kyu'], ...N('のどが、ごろごろ鳴った。\n地面も、一緒に、ふるえている。')], call: [['sfx', 'c15_kyu'], ...N('「{buddy}」\nきゅ！　…世界一、いい返事だ。')] };
+const buddySteps = (x) => [
+  ['choice', '{buddy}と…', ['なでる', '遊ぶ', '名前を呼ぶ', 'やめる'], x?.flag?.(C17D.morning) ? [BIG17.pat, [pick(BUDDY.play)], BIG17.call, []] : [[pick(BUDDY.pat)], [pick(BUDDY.play)], [pick(BUDDY.call)], []]],
 ];
 
 // ───── 立て札（名前を 見る・1回だけ かえる）─────

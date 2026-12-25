@@ -92,8 +92,10 @@ export function nameLandUI(g, key, o = {}) {
         ...ideas.map(both).map((n) => ({ label: n, value: { n }, idea: n, cls: 'land-idea' })),
         { label: 'ほかの案を見る', value: { more: true }, cls: 'land-sub' },
         { label: '自分で考えて書く', value: { write: true }, cls: 'land-sub' },
+        ...(o.any ? [{ label: 'おまかせ', value: { any: true }, cls: 'land-sub' }] : []), // みんなで 案を 出す 時（together.js）
         ...(o.skip || o.rename ? [{ label: o.rename ? 'やっぱり、変えない' : '後で', value: { skip: true }, cls: 'land-sub' }] : []),
       ], async (v) => {
+        if (v.any) { finish(''); return; }
         if (v.more) { round += 1; pick(); return; }
         if (v.skip) { finish(o.rename ? (old ? joinPair(...old) : o.now) : ''); return; }
         if (v.write) { await write(); return; }

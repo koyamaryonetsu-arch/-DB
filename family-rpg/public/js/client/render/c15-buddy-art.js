@@ -1,5 +1,5 @@
 // 第5部: 相棒の 恐竜の 子（第150回）。4段に 育つ・しぐさ・大きい 顔・卵
-//   名前: c15_buddy（1段め）・c15_buddy_1〜4・5（第158回。4と おなじ 体で、顔つきと 角だけ 少し 大人）、うしろに
+//   名前: c15_buddy（1段め）・c15_buddy_1〜4・5（第158回。4と おなじ 体で、顔つきと 角だけ 少し 大人）・6（第159回。5より もう 少し 大人）、うしろに
 //     _warau（笑う）・_odoroku（おどろく）・_nemui（ねむい）・_sabishii（さびしい）
 //     しぐさ（4方向 × 2コマ）: _sit（すわる）・_sniff（地面を かぐ）・_spin（しっぽを 追う）・_yawn（あくび）・_joy（よろこぶ）・_sleep（まるく ねむる）・_roar（ほえる）
 //     大きい 顔: _face・_face_<気もち>・_face_roar・_face_yawn（40×40。台本の showMon 'npc:…'）
@@ -68,7 +68,7 @@ const trike = {
     K.glow(-1.4, 3.4, 2.4, 1.5, '#ff7a7a', cheer(S) ? 0.75 : 0.5);
     eyeOf(K, -2.6, -1.6, 6, 7, 1, S); if (st.old) brow(K, -2.6, -5, -1);
     K.lock([-1, -8], [-2.8, -12 - h * 3.4], [-6.8 - h * 3.6, -12.4 - h * 4.6], 2 + h * 0.7, claw);
-    if (st.old) { rings(K, [[-4.6, -11.6, -0.6, -13.4], [-5.8, -14.8, -2.4, -16.4]]); K.poly([[4.6, 4.4], [8.4, 8.4], [2.2, 6.4]], claw, { cast: false }, 0); } // ほほの 小さな とげ
+    if (st.old) { rings(K, [[-4.6, -11.6, -0.6, -13.4], [-5.8, -14.8, -2.4, -16.4], ...(st.old > 1 ? [[-7.4, -17.8, -4.4, -19.2]] : [])]); K.poly([[4.6, 4.4], [8.4, 8.4], [2.2, 6.4]], claw, { cast: false }, 0); } // ほほの 小さな とげ
   },
   front(K, S, st) {
     const h = st.horn, op = S.open || 0, r = 5.4 * st.frill;
@@ -184,6 +184,7 @@ function marks(H, S, x, y) {
 export const STAGES = {
   1: { size: [28, 26], k: 0.76, head: 1.1, horn: 0.16, frill: 0.84, leg: -1.6, eye: 1.04, u: 2 }, 2: { size: [38, 35], k: 1, head: 0.94, horn: 0.6, frill: 0.98, leg: 1, eye: 0.98, u: 2 },
   5: { size: [112, 98], k: 2.4, head: 0.72, horn: 2.75, frill: 1.24, leg: 8, eye: 0.72, u: 1, old: 1 }, // 体・足・頭の 大きさは 4と おなじ（乗り物と くらの 場所が ずれない）
+  6: { size: [112, 98], k: 2.4, head: 0.72, horn: 3, frill: 1.24, leg: 8, eye: 0.66, u: 1, old: 2 }, // 第159回 第3章の 朝から: 大きさは 5と おなじ。角が 長く、目が 切れ長・ほねと 角の ふしが 1つ 多い
   3: { size: [57, 53], k: 1.4, head: 0.82, horn: 1.3, frill: 1.12, leg: 4.4, eye: 0.88, u: 1.5 }, 4: { size: [112, 98], k: 2.4, head: 0.72, horn: 2.3, frill: 1.24, leg: 8, eye: 0.76, u: 1 },
 };
 const MOODS = ['', 'warau', 'odoroku', 'nemui', 'sabishii'], ACTS = ['sit', 'sniff', 'spin', 'yawn', 'joy', 'sleep', 'roar', 'fuse'];
@@ -214,13 +215,13 @@ function face(cv, F, S, stage) { const D = KINDS[KIND], K = kit(cv, F); if (D.ne
 export function paintC15Buddy(kind, dir, f) {
   if (kind.startsWith('c15_egg')) return { done: render([28, 32], 2, (cv, F) => egg(kit(cv, F), { f: f % 2, crack: kind !== 'c15_egg', hatch: kind === 'c15_egg_hatch' })) };
   if (!/^c15_buddy(_|$)/.test(kind)) return null;
-  const l = kind.slice(10).split('_').filter(Boolean), stage = /^[1-5]$/.test(l[0]) ? +l.shift() : 1, st = STAGES[stage], big = l[0] === 'face' && !!l.shift(), word = l[0] || '';
+  const l = kind.slice(10).split('_').filter(Boolean), stage = /^[1-6]$/.test(l[0]) ? +l.shift() : 1, st = STAGES[stage], big = l[0] === 'face' && !!l.shift(), word = l[0] || '';
   if (l.length > 1 || (word && !MOODS.includes(word) && !ACTS.includes(word))) return null;
   const act = ACTS.includes(word) ? word : '', S = { eye: big ? 1 : st.eye, f: f % 2, mood: act ? (act === 'joy' ? 'warau' : '') : word, act, open: act === 'roar' ? 1 : act === 'yawn' ? 0.9 : act === 'joy' ? 0.5 : word === 'odoroku' ? 0.3 : 0, shut: act === 'yawn' || act === 'sleep' ? 1 : 0 };
-  if (big) return { done: render([40, 40], 2, (cv, F) => face(cv, at(...F([0, -34]), 0, F.s * [0, 2.5, 2.3, 2.1, 1.95, 1.86][stage]), S, stage)) };
+  if (big) return { done: render([40, 40], 2, (cv, F) => face(cv, at(...F([0, -34]), 0, F.s * [0, 2.5, 2.3, 2.1, 1.95, 1.86, 1.8][stage]), S, stage)) };
   // しっぽを 追う: 1コマごとに むきが かわる
   let d = act === 'spin' ? (f % 2 ? 'right' : 'left') : dir, S2 = act === 'spin' ? { ...S, act: '', mood: 'warau', open: 0.4 } : S;
-  const D = KINDS[KIND], draw = d === 'up' ? back : d === 'down' ? front : side, p = render(st.size, st.u, (cv, F) => draw(cv, Object.assign(kit(cv, at(...F([d === 'left' || d === 'right' ? [0, -1.5, -1.5, -4, -8, -8][stage] : 0, 0]), 0, F.s * st.k)), { leg: st.leg }), S2, st, D));
+  const D = KINDS[KIND], draw = d === 'up' ? back : d === 'down' ? front : side, p = render(st.size, st.u, (cv, F) => draw(cv, Object.assign(kit(cv, at(...F([d === 'left' || d === 'right' ? [0, -1.5, -1.5, -4, -8, -8, -8][stage] : 0, 0]), 0, F.s * st.k)), { leg: st.leg }), S2, st, D));
   return { done: d === 'right' ? p.flipX() : p };
 }
-export const C15_BUDDY_SPECIALS = [...['', '_1', '_2', '_3', '_4', '_5'].flatMap((s) => [...MOODS, ...ACTS].map((w) => `c15_buddy${s}${w ? `_${w}` : ''}`)), ...[...MOODS, 'roar', 'yawn'].map((w) => `c15_buddy_face${w ? `_${w}` : ''}`), 'c15_egg', 'c15_egg_crack', 'c15_egg_hatch'];
+export const C15_BUDDY_SPECIALS = [...['', '_1', '_2', '_3', '_4', '_5', '_6'].flatMap((s) => [...MOODS, ...ACTS].map((w) => `c15_buddy${s}${w ? `_${w}` : ''}`)), ...[...MOODS, 'roar', 'yawn'].map((w) => `c15_buddy_face${w ? `_${w}` : ''}`), 'c15_egg', 'c15_egg_crack', 'c15_egg_hatch'];

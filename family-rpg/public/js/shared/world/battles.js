@@ -1,4 +1,7 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
+import { palAway17, C17C_TABLE } from '../maps/c17c-flags.js';
+import { parcel17 } from '../maps/c17c-names.js';
+import { rollGroup } from './monsters.js';
 import { Battle, normBattleSettings, waitOn } from '../battle.js';
 import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js';
 import { POWDER, powderLeft } from '../data/friend-powder.js';
@@ -55,6 +58,7 @@ import { c9aMossWin } from './c9a-steps.js';
 // 第114回 A2班: 弱点の しるしの きろく（その 人が その 技で その 敵の 種類に 当てた。shared/skill-identity.js）
 import { addWkHits } from '../skill-identity.js';
 // 第93回 A班: スピカと はなれて いる 間の 戦い（world/c9d-steps.js）
+import { friends17Of } from '../data/c17d-friends.js'; // 第159回: ゼロバンの 戦いに 来る 友だち
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
 import { takePower10d } from './c10d-steps.js';
@@ -263,8 +267,11 @@ function makeBattle(world, sessions, party, enemies, opts) {
       // 第93回 A班: スピカと はなれて いる 人が いる 戦いでは、スピカの 助け（ほのかな光・てらす・星のうた）が ない（world/c9d-steps.js）
       // 第154回: その 世界で 家族が つけた 相棒の 名前（第5部 第1章 第4幕「大あごの王」。battle-c15d.js の buddyName）
       buddyName: () => world.data?.buddy?.n || '',
+      // 第159回: 卵番の 名前・助けに 来る 友だち（第5部 第3章 第4幕「ゼロバン」。battle-c17d.js）
+      keeperName: () => world.data?.names?.keeper?.n || '',
+      friends17: () => friends17Of((f) => sessions.some((m) => m.char?.flags?.[f])),
       // 第158回: 相棒が いっしょに 戦うか（第5部 第2章 第4幕で 大きく なった あと。battle-pal16.js）
-      palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side),
+      palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side && !palAway17(m.char.flags)), // 第159回: 相棒が 船で ねむって いる 間は いない
       leaderFlag: (id) => !spicaHelpHidden9d(world, sessions, id) && !!leader?.char?.flags?.[id],
       // 第99回 A班: ちからの水の しるし（いっしょに 戦う 人の だれかに あれば この 戦いの 間 1.2倍。読むと 消える ＝ 勝っても 負けても 1回だけ）
       c10dPower: () => takePower10d(world, sessions),
@@ -359,10 +366,11 @@ export function startFieldBattle(world, s, sym) {
   // 第143回: その 場所の 天気（world/weather.js）
   const wx = world.weatherOn && !MAPS[s.map].enemyLv ? weatherFor(world, s, MAPS[s.map]) : null;
   const nightNow = !!wx && isNightFor(world, s);
-  const ctx = makeBattle(world, sessions, party, sym.group, {
+  const at17 = parcel17(MAPS[s.map], sym, world.hasFlagFn(s)) !== sym.sp ? C17C_TABLE.land : null; // 第159回: 番号の 大地は、船の 荷物と 戦う
+  const ctx = makeBattle(world, sessions, party, at17 ? rollGroup(world.rng, at17) : sym.group, {
     sky: skyForBattle(wx, nightNow),
     skyLook: !wx ? null : wx.bow > 0.3 && !nightNow ? 'bow' : wx.k >= 0.5 ? wx.kind : null,
-    bg: ZONE_BG[sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
+    bg: ZONE_BG[at17 || sym.table] || (MAPS[s.map].kind === 'dungeon' ? 'cave' : 'grass'),
     bgm: sym.table === 'rare' ? 'battle' : 'battle',
     canFlee: true,
     preemptive,
@@ -605,7 +613,7 @@ function finishBattle(world, ctx) {
       const myGold = pkG > 1 ? Math.round(gold * pkG) : gold;
       const lines = [];
       // 第148回: たおさない ボス（第4部 第3章）は「やっつけた」と 言わない
-      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d || q?.c15d || q?.c16a || q?.c16bc || q?.c16d; });
+      const calm = res.killed.some((sp) => { const q = MONSTERS[sp]; return q?.c14b || q?.c14c || q?.c14d || q?.c15d || q?.c16a || q?.c16bc || q?.c16d || q?.c17; });
       lines.push(calm ? '戦いは、終わった。' : res.killed.length ? '魔物たちをやっつけた！' : '戦いに勝った！');
       // 実際に 入る 数（Lv100 から 上は へる。gainExp の 前に きめる）
       const gotExp = expGain(c, myExp, catchLv);

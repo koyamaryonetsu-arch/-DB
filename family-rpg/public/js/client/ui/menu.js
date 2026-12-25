@@ -1,4 +1,5 @@
 // フィールドの メニュー
+import { number17 } from '../../shared/maps/c17c-names.js'; // 第159回: 番号に なった 土地
 import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
@@ -82,6 +83,7 @@ import { rareNameHtml, rowIcon } from './rarity.js';
 import { dishBox } from './family-dish.js'; // 第147回: わが家の一品
 import { openGear, askBox, warmGear } from './gear-screen.js'; // 第144回: 絵で 選ぶ 装備の 画面
 import { themeHex } from '../render/themes.js';
+import { paleMap17 } from '../render/c17c-pale.js'; // 第159回 第3章: まだ よんで いない 所は うすい 色
 import { sdRecordOf, sdRecordText } from '../../shared/data/secret.js';
 import { wagonMenuView, wagonHereClient, menuArrange } from './wagon.js';
 import { readErrLog, errLogText, clearErrLog } from '../errlog.js';
@@ -2684,6 +2686,9 @@ function paintGround(f, m, cv, x0, y0, w, h) {
       if (!f.isExplored(mx, my)) continue;
       const t = m.gates.length ? effectiveTile(m, mx, my, (fl) => f.gateFlag(fl)) : tileAt(m, mx, my);
       ctx.fillStyle = m.trail && pressed(f, mx, my) ? '#dcc878' : themeHex(MAP_COLORS[t] || TILE_INFO[t]?.mapColor || (t >= 30 && t < 70 ? '#c8bfae' : '#555'), m.theme, t);
+      if (m.back17 && t === T.VOID) ctx.fillStyle = '#d2d6d4'; // 友だちの 背中の 下は 白い 大地
+      if (m.deck17 && t === T.VOID) ctx.fillStyle = '#28367c'; // 星の 甲板の まわりは 星の 空
+      if (f.pale17s) ctx.fillStyle = paleMap17(f.pale17s, mx, my, ctx.fillStyle);
       ctx.fillRect(x, y, 1, 1);
     }
   }
@@ -2742,7 +2747,7 @@ export function renderMiniMap(game, canvas, full = false) {
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
   if (full) {
-    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
+    for (const p of m.id === 'overworld' ? Object.values(PLACES) : (m.labels || []).map((q) => (m.c15 ? { ...q, name: number17(m, q.x + Math.floor(q.w / 2), q.y + Math.floor(q.h / 2), (k) => f.hasFlag(k), q.name) } : q))) {
       if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
