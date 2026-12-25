@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { levelOf, BOMB, CRUM, FOES, HEARTS, SIDE_MAPS } from '../public/js/shared/data/famact.js';
 import { newBody, stepBody, blocked, bombsOf, crumAt, moverAt, rockAt, foePos } from '../public/js/shared/famact-phys.js';
 import { startFdRun } from '../public/js/shared/world/family-dungeon.js';
-import { FD_OUT } from '../public/js/shared/maps/family-dungeon.js';
+import { FD_IN, FD_OUT } from '../public/js/shared/maps/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN } from '../public/js/shared/data/family-dungeon.js';
 import { crew, tick } from './famdun-play.js';
 import { playSide, cutLine, comeBack } from './famact-play.js';
 
@@ -59,7 +60,7 @@ test('リーダーの 回線が 切れても 続き、つなぎ直すと 先頭�
   assert.ok(r.ok, JSON.stringify(r.marks)); assert.ok(back && gap !== null && gap < 12, `はなれ ${gap}`); assert.ok(hp > 0 && hp <= HEARTS);
   assert.ok(cutB && backB, 'ボスの 間にも 切った');
 });
-test('全員 切れて、サーバーも 新しく なった 後は、町の 入口から（セーブは そのまま）', async () => {
+test('全員 切れて、サーバーも 新しく なった 後は、門の 広間（旗が 閉じて いる 間は 町の 入口）から（セーブは そのまま）', async () => {
   const { world, bots } = await crew(9, 2), before = bots.map((b) => bag(b.s.char));
   startFdRun(world, bots.map((b) => b.s), 'side', 1); await tick(world, bots, 20);
   assert.ok(bots.every((b) => SIDE_MAPS.includes(b.s.map)));
@@ -67,5 +68,5 @@ test('全員 切れて、サーバーも 新しく なった 後は、町の 入
   const saved = JSON.parse(JSON.stringify(c)); assert.equal(bag(saved), before[0]);
   world.fdRuns.clear(); // 再起動: 冒険は のこらない
   const { Bot } = await import('./helpers.js'), b = new Bot(world, bots[0].name); await b.login(); b.send({ t: 'play', id: c.id }); await b.settle();
-  assert.equal(b.s.map, FD_OUT.map); assert.equal(bag(b.s.char), before[0]);
+  assert.equal(b.s.map, (FAMILY_DUNGEON_OPEN ? FD_IN : FD_OUT).map); assert.equal(bag(b.s.char), before[0]);
 });
