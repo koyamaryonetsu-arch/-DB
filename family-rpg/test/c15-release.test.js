@@ -11,6 +11,7 @@ import { C15A_VILLAGE } from '../public/js/shared/maps/c15a-names.js';
 import { MAPS, condOk } from '../public/js/shared/maps/index.js';
 import { STORY_STEPS } from '../public/js/shared/data/story.js';
 import { objectiveFromFlags, repairObjective } from '../public/js/shared/data/progress.js';
+import { CH15_PROGRESS } from '../public/js/shared/data/story-c15.js';
 import { storyShopRank } from '../public/js/shared/data/shop-rank.js';
 import { PART4, UP15 } from './c15a-play.js';
 
@@ -32,6 +33,20 @@ test('始まる 印は、第4部 第4幕の 本当の 終わりの 印と 同じ
   assert.notEqual(near.objective, C15A_GO_OBJ, '夜明けの 前');
   const end = { flags: flags([...all, ...UP15(C15A.act1), 'c15_act2', 'c15_act3', C15D.act4, C15D.clear]) };
   assert.ok(objectiveFromFlags(end) === C15D_END_OBJ && C15D_END_OBJ.includes('続きはアップデートで！'));
+});
+
+test('場面の とちゅうで 切れて しるしだけ 進んだ 人: 入り直した 時に 目標が 今の しるしに 合う（済んだ 所を 指した ままに ならない）', () => {
+  const all = [...STORY_STEPS, ...PART4], P = CH15_PROGRESS, texts = [...new Set(P.map(([, t]) => t))];
+  const steps = [[C15A.start], UP15(C15A.grass), UP15(C15A.act1), [...UP15(C15A.act1), 'c15b_start', 'c15b_view'], [...UP15(C15A.act1), 'c15_act2', 'c15c_start', 'c15_act3', C15D.start, C15D.hide]];
+  for (const l of steps) {
+    const f = flags([...all, ...l]), want = objectiveFromFlags({ flags: f });
+    assert.ok(texts.includes(want));
+    for (const t of texts) { const c = { flags: { ...f }, objective: t }; assert.deepEqual([repairObjective(c), c.objective], [t !== want, want], `${l.at(-1)} ${t}`); }
+    const other = { flags: { ...f }, objective: 'さんばしの先の、しおかぜ号に話しかけて出航しよう。\nカモメ港は南西の「風の島」' }; // ほかの 話の 目標は さわらない
+    assert.equal(repairObjective(other), false);
+  }
+  const before = { flags: flags(all), objective: C15A_GO_OBJ };
+  assert.ok(!repairObjective(before) && before.objective === C15A_GO_OBJ, 'まだ 始めて いない 人');
 });
 
 test('第4部を まだ 終えて いない 人の 世界: 今までの 地図に 第5部の 物が 1つも 出ない・目標にも 店の ランクにも 出ない', () => {

@@ -26,7 +26,7 @@ const CSS = `
 .qs-hud.tight { font-size: 0.83em; }
 .qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
 .qs-hud.beat .qb { height: 1.1em; }
-body.talking .qs-hud, body.talking .qs-pop { opacity: 0; }
+body.talking .qs-hud, body.talking .qs-pop, body.titling .qs-hud, body.titling .qs-pop { opacity: 0; }
 `;
 function css() {
   if (document.getElementById('qs-css')) return;

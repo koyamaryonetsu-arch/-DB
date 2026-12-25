@@ -97,6 +97,8 @@ function kit(world, g) {
     // みんなで 見る 台本
     //   すぐ では なく、みんなの 手が あいてから（待って いる 人と 話し終わった 人も いっしょに 見る）。いつも true
     all(steps, s = null) { g.queue = steps; g.lead = s || g.lead; g.wait = 0; return true; },
+    // いま ここに いる（切れて いない）人か。持ち物は、いない 人の ぶんを もどす
+    here: (id) => g.people.some((s) => s.id === id && !s.away),
     // おわり: みんなで 見る 場面 → ごほうび（もう 一度 遊んだ 時は ごほうび なし）
     finish(steps, after = []) {
       const q = QV_MEET_BY_ID[g.id];

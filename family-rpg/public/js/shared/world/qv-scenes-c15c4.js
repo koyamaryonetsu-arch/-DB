@@ -112,7 +112,7 @@ const a26 = {
   map: C15C_MAP.village, want: want('a26'), perHud: true,
   init(g) { g.st = { ph: 'idle' }; },
   cmd(g, c, run, k) { if (c !== 'start' || g.st.ph !== 'idle') return; g.live = true; g.st = { ph: 'go', done: ORDER26.map(() => false), bag: new Map(), cold: 0, slow: k.line('salaryman') ? 1 : 1.2 }; k.say('なべのそばで、料理を受け取ろう。\n一度に、二つまで！', 3200); },
-  tick(g, dt, k) { const st = g.st; if (st.ph !== 'go') return; for (const s of k.parts) for (const b of st.bag.get(s.id) || []) { const was = b.t; b.t = Math.max(0, b.t - dt / (1 + st.cold * 0.25)); if (was && !b.t) { st.cold++; k.pop(s.x, s.y - 1.6, '冷めちゃった…', 1200); } } },
+  tick(g, dt, k) { const st = g.st; if (st.ph !== 'go') return; for (const id of [...st.bag.keys()]) if (!k.here(id)) st.bag.delete(id); /* 持った まま いなく なった: 料理は なべへ */ for (const s of k.parts) for (const b of st.bag.get(s.id) || []) { const was = b.t; b.t = Math.max(0, b.t - dt / (1 + st.cold * 0.25)); if (was && !b.t) { st.cold++; k.pop(s.x, s.y - 1.6, '冷めちゃった…', 1200); } } },
   use(g, s, p, k) {
     const st = g.st; if (st.ph !== 'go') return false; const bag = st.bag.get(s.id) || []; st.bag.set(s.id, bag);
     if (dist(s, POT) < 2.4) {

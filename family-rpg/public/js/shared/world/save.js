@@ -242,6 +242,18 @@ export function repairChar(c, id) {
     favRepair(c);
   }
 
+  // 仲間が 着ていた 新しい 品: 前の 版に もどった 時に 仲間の 中へ しまわれた 物は、また 知っている 物に なったら 持ち主の ふくろへ
+  //   （仲間には ふくろの 画面が ないので、仲間の items に もどすと、家族から 見えなく なる）
+  const mateGear = (e) => {
+    const m = e.char, got = [], cut = (l) => (Array.isArray(l) ? l.filter((x) => !(x && known(ITEMS, x.id) && got.push(x))) : l);
+    if (m.stash && typeof m.stash === 'object') m.stash.items = cut(m.stash.items);
+    if (e.kind === 'monster') m.items = cut(m.items); // もう 入って しまった 分（魔物は はじめから 何も 持って いない）
+    for (const x of got) {
+      const n = Math.max(0, Math.floor(num(x.n, 1))), h = c.items.find((y) => y.id === x.id);
+      if (h) h.n += n; else if (n) c.items.push({ id: x.id, n });
+    }
+    repairChar(m);
+  };
   // 仲間（知らない モンスターは しまう）
   if (Array.isArray(c.companions) || st.companions.length) {
     const all = [...(Array.isArray(c.companions) ? c.companions : []), ...st.companions.splice(0)];
@@ -250,7 +262,7 @@ export function repairChar(c, id) {
       if (!e || !e.key || !e.char) continue;
       if (e.kind === 'monster' && !known(MONSTERS, e.species || e.char.species)) st.companions.push(e);
       else {
-        repairChar(e.char);
+        mateGear(e);
         c.companions.push(e);
       }
     }
@@ -263,7 +275,7 @@ export function repairChar(c, id) {
       if (!e || !e.key || !e.char) continue;
       if (!known(MONSTERS, e.species || e.char.species)) (st.storage = Array.isArray(st.storage) ? st.storage : []).push(e);
       else {
-        repairChar(e.char);
+        mateGear(e);
         c.storage.push(e);
       }
     }

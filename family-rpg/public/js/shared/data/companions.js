@@ -104,6 +104,7 @@ import { FRIENDS_BREED8, RECIPES_BREED8 } from './monsters-breed8.js';
 import { FRIENDS_NUSHI, MATERIAL_RECIPES_NUSHI, NUSHI } from './monsters-nushi.js';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
 import { MIX_TABLE, mixKey } from './breed-mix.js';
+import { C15A } from '../maps/c15a-flags.js';
 
 export const MONSTER_FRIENDS = {
   pururin: {
@@ -707,6 +708,11 @@ function mixOrd(pairKey, sp) {
   return h >>> 0;
 }
 
+// 第5部の 魔物（region 8 から）の 子は、その 人が 第5部に 入ってから（まだの 人の 候補・おすすめは 前と 同じ まま）
+//   c が ない 時（図鑑の ヒント・道具）は 全部。親と 同じ しゅぞくの 子は いつでも
+const NEW_REGION = 8;
+export const newLandKid = (sp, MONSTERS, c) => (MONSTERS[sp]?.region || 0) >= NEW_REGION && !!c && typeof c !== 'function' && !c.flags?.[C15A.start];
+
 // 生まれる 子の 候補（a・b は { species, level, plus, lineage }。c … 品を もつ キャラ）
 //   list: しゅぞくID の ならび（いちばん 上が おすすめ）/ items: { sp, kind, rank, item? } / hi: 高いほうの 親の ランク / up: 1つ上の ランクも 入るか
 //   どちらを 1ぴきめに しても 同じ（両方の 親の 系統・組み合わせは どちら向きでも・さいごに ならびなおす）
@@ -729,6 +735,7 @@ export function breedCandidates(a, b, MONSTERS, c = null, memo = null) {
   const found = new Map();
   const add = (sp, kind, extra = {}) => {
     if (!MONSTERS[sp] || !MONSTER_FRIENDS[sp] || found.has(sp)) return;
+    if (sp !== spA && sp !== spB && newLandKid(sp, MONSTERS, c)) return;
     found.set(sp, { sp, kind, rank: rankOfSp(sp), ...extra });
   };
   for (const r of FOUR_RECIPES) if (fourOk(a, r.all) && fourOk(b, r.all)) add(r.child, 'four');
@@ -844,7 +851,7 @@ export function recipeHint(child, MONSTERS) {
 export function breedRumors(c, MONSTERS, n = 3) {
   const know = bestiaryKnow(c);
   const list = Object.keys(MONSTER_FRIENDS)
-    .filter((sp) => MONSTER_FRIENDS[sp].breedOnly && MONSTERS[sp] && know(sp) === 0 && !EVOLVE_FROM[sp])
+    .filter((sp) => MONSTER_FRIENDS[sp].breedOnly && MONSTERS[sp] && know(sp) === 0 && !EVOLVE_FROM[sp] && !newLandKid(sp, MONSTERS, c))
     .sort((x, y) => MONSTERS[x].lv - MONSTERS[y].lv);
   const top = list.slice(0, n);
   const near = RECIPES_BREED8.find((r) => list.includes(r.child) && !top.includes(r.child) && know(r.a) > 0 && know(r.b) > 0);
