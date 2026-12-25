@@ -99,9 +99,9 @@ const SYNC = {
 };
 
 // ───── C「みんなで答えよう」─────  全員が 同じ 床に 1秒。★2から 床が 入れかわる
-const QX = [3.4, 8.5, 13.6], QY = 4.55, QN = 3, ANSWER = 1000, SWAP = 7000;
+const QX = [4.2, 8.5, 12.8], QY = 4.55, QN = 3, ANSWER = 1000, SWAP = 7000;
 const zone = (g, i) => ({ x: FD_ROOM.quiz.x + g.st.qz.x[i], y: FD_ROOM.quiz.y + QY });
-const inZone = (g, i, s) => { const z = zone(g, i); return Math.abs(s.x - z.x) < 2.1 && Math.abs(s.y - 0.1 - z.y) < 2.2; };
+const inZone = (g, i, s) => { const z = zone(g, i); return Math.abs(s.x - z.x) < 2.05 && Math.abs(s.y - 0.1 - z.y) < 2.2; };
 function ask(g, k) { const q = g.st.qz; q.no++; Object.assign(q, { t: 0, hold: 0, wait: 0, miss: 0, swap: 0, off: [0, 0, 0], to: [0, 1, 2], x: QX.slice(), right: -1 }); k.sfx('confirm'); }
 const QUIZ = {
   start(g, k) {
@@ -131,7 +131,7 @@ const QUIZ = {
       for (const s of ps.filter((s) => inZone(g, top, s))) { bonk(g, k, s, 1200); k.pop(s.x, s.y - 1.5, 'ころん！', 1000); }
     }
   },
-  hud: (g) => { const q = g.st.qz; return { t: q.list[q.no].q, n: `${q.no + 1}/${QN}`, s: q.no || q.miss || q.t > 9000 ? (q.n?.some((v) => v) && q.n.some((v) => v && v < here(g).length) ? 'みんなで、そろえよう！' : FD_ROOMS.quiz.s) : FD_ROOMS.quiz.s, ...(q.hold > 0 ? { g: q.hold / ANSWER } : {}) }; },
+  hud: (g) => { const q = g.st.qz; return { t: q.n?.some((v) => v && v < here(g).length) ? 'みんなで、そろえよう！' : FD_ROOMS.quiz.s, n: `${q.no + 1}/${QN}`, s: q.list[q.no].q, ...(q.hold > 0 ? { g: q.hold / ANSWER } : {}) }; },
   objs(g) {
     const q = g.st.qz, Q = q.list[q.no], out = [], y = FD_ROOM.quiz.y;
     Q.o.forEach((o, i) => {
@@ -149,7 +149,7 @@ const QUIZ = {
 };
 
 // ───── D「おにごっこ」─────  人数分の 鍵を 3回 集めると 門が 開く。★2 … ときどき 走る・★3 … 鬼が 2人
-const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9], dash: 6.6, laugh: 1500, safe: 3000, tired: 80000 };
+const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000 };
 const KEYS = [[2.5, 2], [18.5, 2], [7.5, 2], [13.5, 2], [1.8, 6], [19.2, 6], [1.8, 12.6], [19.2, 12.6], [6.5, 6], [14.5, 6], [6.5, 12.8], [14.5, 12.8], [10.5, 9.6], [2.4, 16.4], [18.6, 16.4], [8.6, 14.4], [12.4, 14.4]];
 const gateAt = () => at('oni', FD_ROOM.oni.gate);
 function keys(g, k) {
@@ -217,7 +217,7 @@ const ONIGO = {
   objs(g) {
     const o = g.st.on, G = gateAt(), tired = g.st.t > ONI.tired;
     return [{ id: 'gate', s: `fd_gate_${o.open ? 0 : WAVES + 1 - o.wave}`, x: G.x, y: G.y - 0.35, k: 1.1 }, ...o.k.filter((q) => !q.got).map((q) => ({ id: q.id, s: 'fd_key', x: q.x, y: q.y })), ...o.k.filter((q) => q.got && here(g).some((s) => s.id === q.by)).map((q) => ({ id: q.id, s: 'fd_key', x: q.x, y: q.y, z: 1.55, k: 0.7, on: q.by })),
-      ...o.l.map((m, i) => mon(m, i ? 'fd_oni2' : 'fd_oni', m.st === 'laugh' ? 'laugh' : m.st === 'dash' || m.st === 'wind' ? 'dash' : tired ? 'tired' : m.st === 'run' && m.go ? 'run' : '', 1.1))];
+      ...o.l.map((m, i) => mon(m, i ? 'fd_oni2' : 'fd_oni', m.st === 'laugh' ? 'laugh' : m.st === 'dash' || m.st === 'wind' ? 'dash' : tired ? 'tired' : m.st === 'run' && m.go ? 'run' : '', 1.3))];
   },
 };
 export const GAMES = { catch: CATCH, sync: SYNC, quiz: QUIZ, oni: ONIGO };

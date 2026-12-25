@@ -118,20 +118,20 @@ const PRIZE = [
 const p = (s, x, y, k = 1) => ({ s: `fd_p_${s}`, x, y, k });
 // 部屋 … 左上（x, y）・rows・はじめに 立つ 所（start）・かざり（props。部屋の 左上から）
 export const FD_ROOM = {
-  catch: { x: 8, y: 9, rows: CATCH, start: [8.5, 14.6], props: [
+  catch: { x: 8, y: 9, rows: CATCH, start: [8.5, 13.7], props: [
     p('horse', 5, 3.95), p('stump', 4.5, 4.95), p('slide', 12.1, 4.7), p('ball_r', 4.5, 10.9), p('horse2', 5.1, 11.95), p('mush', 12.5, 10.95), p('blocks', 12, 11.95),
-    p('mill', 2.6, 0.2), p('flags', 6.4, 0.3), p('flags', 10.6, 0.3), p('mill', 14.4, 0.2), p('balloon_r', 0.7, 0.3), p('balloon_y', 16.3, 0.3), p('arch', 8.5, 16.95)] },
-  sync: { x: 8, y: 47, rows: SYNC, start: [8.5, 11.6], props: [
-    p('banner_b', 2, 0.3), p('flags', 4.6, 0.3), p('flags', 12.4, 0.3), p('banner_b', 15, 0.3), p('mush', 1.6, 6), p('stump', 15.4, 7), p('arch', 8.5, 13.95)] },
-  quiz: { x: 40, y: 47, rows: QUIZ, start: [8.5, 9.4], props: [
-    p('curtain', 8.5, 1.2), p('host', 2.5, 8.95), p('balloon_r', 0.8, 0.3), p('balloon_y', 16.2, 0.3), p('arch', 8.5, 11.95)] },
+    p('mill', 2.6, 0.2), p('flags', 6.4, 0.3), p('flags', 10.6, 0.3), p('mill', 14.4, 0.2), p('balloon_r', 0.7, 0.3), p('balloon_y', 16.3, 0.3), p('arch', 8.5, 16.95, 0.85)] },
+  sync: { x: 8, y: 47, rows: SYNC, start: [8.5, 10.7], props: [
+    p('banner_b', 2, 0.3), p('flags', 4.6, 0.3), p('flags', 12.4, 0.3), p('banner_b', 15, 0.3), p('mush', 1.6, 6), p('stump', 15.4, 7), p('arch', 8.5, 13.95, 0.85)] },
+  quiz: { x: 40, y: 47, rows: QUIZ, start: [8.5, 8.6], props: [
+    p('curtain', 8.5, 1.2), p('host', 2.5, 8.95), p('balloon_r', 0.8, 0.3), p('balloon_y', 16.2, 0.3), p('arch', 8.5, 11.95, 0.85)] },
   oni: { x: 72, y: 45, rows: ONI, start: [10.5, 16.6], foe: [10.5, 8.6], gate: [10.5, 1.4], props: [
-    p('banner_r', 4, 0.3), p('mill', 1.6, 0.2), p('flags', 6.6, 0.3), p('flags', 14.4, 0.3), p('banner_r', 17, 0.3), p('mill', 19.4, 0.2), p('arch', 10.5, 18.95)] },
-  boss: { x: 42, y: 11, rows: BOSS, start: [9.5, 15.6], foe: [9.5, 5.5], floor: { s: 'fd_l_ring', x: 9.5, y: 8.5 }, props: [
+    p('banner_r', 4, 0.3), p('mill', 1.6, 0.2), p('flags', 6.6, 0.3), p('flags', 14.4, 0.3), p('banner_r', 17, 0.3), p('mill', 19.4, 0.2)] },
+  boss: { x: 42, y: 11, rows: BOSS, start: [9.5, 14.6], foe: [9.5, 5.5], floor: { s: 'fd_l_ring', x: 9.5, y: 8.5 }, props: [
     p('tent', 9.5, 0.6), p('star', 4.6, 0.35), p('star', 14.4, 0.35), p('banner_y', 2.2, 0.3), p('banner_y', 16.8, 0.3),
-    p('ball_s', 4.7, 4.95), p('box_r', 6.1, 4.95), p('box_b', 12.7, 4.95), p('ball_s', 14.2, 4.95), p('box_b', 4.7, 12.95), p('ball_r', 6.2, 12.95), p('ball_r', 12.7, 12.95), p('box_r', 14.2, 12.95), p('arch', 9.5, 17.95)] },
+    p('ball_s', 4.7, 4.95), p('box_r', 6.1, 4.95), p('box_b', 12.7, 4.95), p('ball_s', 14.2, 4.95), p('box_b', 4.7, 12.95), p('ball_r', 6.2, 12.95), p('ball_r', 12.7, 12.95), p('box_r', 14.2, 12.95), p('arch', 9.5, 17.95, 0.85)] },
 };
-export const HALL_ROOM = { x: 8, y: 9, rows: PRIZE, start: [7.5, 8.6], row: [7.5, 5.6], chest: [7.5, 3.6], props: [p('flags', 4, 0.3), p('star', 7.5, 0.35), p('flags', 11, 0.3), p('balloon_r', 1, 0.3), p('balloon_y', 14, 0.3), p('arch', 7.5, 10.95)] };
+export const HALL_ROOM = { x: 8, y: 9, rows: PRIZE, start: [7.5, 8.6], row: [7.5, 5.6], chest: [7.5, 3.6], props: [p('flags', 4, 0.3), p('star', 7.5, 0.35), p('flags', 11, 0.3), p('balloon_r', 1, 0.3), p('balloon_y', 14, 0.3), p('arch', 7.5, 10.95, 0.85)] };
 for (const r of [...Object.values(FD_ROOM), HALL_ROOM]) { r.w = r.rows[0].length; r.h = r.rows.length; }
 export const FD_GATE = { x: 60, y: 35 }; // 町の 広場
 export const FD_OUT = { map: 'overworld', x: FD_GATE.x + 0.5, y: FD_GATE.y + 2.6, dir: 'down' };

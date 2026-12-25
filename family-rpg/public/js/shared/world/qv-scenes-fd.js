@@ -99,6 +99,7 @@ const D = {
   want: (c, os) => FD_MAPS.includes(os.map),
   init(g) { g.live = true; g.st = fdRun(g)?.st || newSt(); },
   tick(g, dt, k) {
+    const r = fdRun(g); if (r?.st && r.st !== g.st) g.st = r.st; // 新しい 冒険に 入り直した
     const st = g.st;
     if (st.fresh) { st.fresh = false; begin(g, k); }
     st.t += dt;
@@ -117,15 +118,18 @@ const D = {
   },
   objs(g) {
     const st = g.st;
+    if (st.fresh) return []; // まだ 始まって いない（みんな 手が ふさがって いる）
     if (st.ph === 'play' || st.ph === 'done') return [...GAMES[st.room].objs(g), ...dizObjs(g)];
     const two = [[st.boss, FD_BOSS], [st.two, FD_BOSS2]].filter(([b]) => b);
     if (st.ph === 'chase') return [...two.map(([b, sp]) => runObj(b, sp)), ...st.fake.map((f) => runObj(f, FD_BOSS))];
     if (st.ph === 'fight') return two.map(([b, sp]) => runObj({ ...b, z: 0, face: 'dizzy' }, sp));
     return [];
   },
-  block: (g) => (g.st.ph === 'play' || g.st.ph === 'done' ? GAMES[g.st.room].block?.(g) || [] : []),
+  look: (g) => { const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * 0.4 }; }, // カメラは 部屋の まん中より
+  block: (g) => (!g.st.fresh && (g.st.ph === 'play' || g.st.ph === 'done') ? GAMES[g.st.room].block?.(g) || [] : []),
   hud(g, k, s) {
     const st = g.st;
+    if (st.fresh) return { t: FD_ROOMS[st.room].t, s: FD_ROOMS[st.room].s };
     if (st.ph === 'play') return { t: FD_ROOMS[st.room].t, ...GAMES[st.room].hud(g, k, s), ...(s && st.diz?.[s.id] > 0 ? { z: 1 } : {}) }; // z … 目を 回して いて 歩けない
     if (st.ph === 'chase') {
       const b = st.two && s && dist(st.two, s) < dist(st.boss, s) ? st.two : st.boss, n = here(g).length, need = needOf(n, b.tire), c = Math.min(need, ringOf(b, here(g)).n), T = st.two ? 'どちらか、つかまえろ！' : `${FD_BOSS_NAME}をつかまえろ！`;

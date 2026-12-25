@@ -251,7 +251,7 @@ export function npcSprite(kind, dir, frame) {
   if (kind.startsWith('fd_') && isFdProp(kind)) return fdProp(kind, performance.now()); // 家族ダンジョンの かざり・遊びの 物
   if (kind.startsWith('monf:')) return monActor(kind) || monsterCanvas(kind.slice(5).split('@')[0], 0, true);
   if (kind.startsWith('mon:')) {
-    const g = monSmall(kind.slice(4), /^mon:fd_(nushi|oni)/.test(kind) ? 34 : 20, dir === 'right'); // 家族ダンジョンの 主は 大きく
+    const g = monSmall(kind.slice(4), kind.startsWith('mon:fd_nushi') ? 34 : kind.startsWith('mon:fd_oni') ? 42 : 20, dir === 'right'); // 家族ダンジョンの 主は 大きく
     if (g) return g;
     const c = monsterCanvas(kind.slice(4), frame, true);
     if (dir !== 'right') return c;
