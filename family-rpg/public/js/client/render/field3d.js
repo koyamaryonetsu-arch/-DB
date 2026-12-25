@@ -1125,7 +1125,7 @@ export class Field3D {
       mat.opacity = alpha;
       // うすい 絵（切れて いる 家族など。field.js の paleOf・2D と おなじ こさ）: 0.5 より うすい 絵は alphaTest で まるごと 消えるので、その 絵だけ さかいを 下げる（第158回）
       const cutA = e.faint ? 0.5 * alpha : 0.5;
-      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; }
+      if (mat.alphaTest !== cutA) { mat.alphaTest = cutA; mat.depthWrite = !e.faint; sp.renderOrder = e.faint ? 1 : 0; } // renderOrder … 足もとの 影を 絵の 上に かさねない
       const k = e.scale || 1;
       // こまかい え（res 4 など）も 見た目の 大きさは おなじ
       const lw = canvas.width / (canvas.res || 1), lh = canvas.height / (canvas.res || 1);
