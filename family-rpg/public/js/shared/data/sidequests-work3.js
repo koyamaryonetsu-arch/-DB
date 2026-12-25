@@ -49,7 +49,7 @@ const fight = (mon, id, flag) => [['showMon', mon], ['bgm', null], ['battle', id
 // open … はり紙が 出る・人が 立つ フラグ（ない ものは 第1部クリア）、legend … 系統の 先の 第66回の 伝説の 職業
 export const WORK3_QUESTS = [
   { id: 'souri', name: 'ルミナの町の、みんなの広場会議', done: WQ3.voteDone, roots: ['career'], job: 'キャリア組', legend: 'souri', town: 'ルミナの町', open: [WQ3_OPEN],
-    start: WQ3.voteStart, who: '町の会議の係ギロン', npc: 'fq_vote_host', where: 'ルミナの町の、お仕事いらい板の東',
+    start: WQ3.voteStart, who: '町の会議の係ギロン', npc: 'fq_vote_host', where: 'ルミナの町の広場の東',
     paper: '町の空き地を何に使うか、会議がちっともまとまりません。\nみんなの声をまとめられる人、来てください！',
     reward: { gold: 4000, medals: 3, goods: [['gold_nut', 1], ['star_nut', 2]] } },
   { id: 'chef', name: 'オアシスの村の、結婚式のごちそう', done: WQ3.feastDone, roots: ['star_chef'], job: '三ツ星シェフ', legend: 'five_star_chef', town: 'オアシスの村ハミル', open: [WQ3_OPEN],
