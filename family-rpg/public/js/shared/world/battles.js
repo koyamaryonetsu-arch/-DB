@@ -1,4 +1,5 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
+import { palAway17 } from '../maps/c17c-flags.js';
 import { Battle, normBattleSettings, waitOn } from '../battle.js';
 import { scaleExp, difficultyOf, rewardExp, rewardGold } from '../data/difficulty.js';
 import { POWDER, powderLeft } from '../data/friend-powder.js';
@@ -267,7 +268,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
       keeperName: () => world.data?.names?.keeper?.n || '',
       friends17: () => friends17Of((f) => sessions.some((m) => m.char?.flags?.[f])),
       // 第158回: 相棒が いっしょに 戦うか（第5部 第2章 第4幕で 大きく なった あと。battle-pal16.js）
-      palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side),
+      palHelp: () => sessions.some((m) => m.char?.flags?.c16d_side && !palAway17(m.char.flags)), // 第159回: 相棒が 船で ねむって いる 間は いない
       leaderFlag: (id) => !spicaHelpHidden9d(world, sessions, id) && !!leader?.char?.flags?.[id],
       // 第99回 A班: ちからの水の しるし（いっしょに 戦う 人の だれかに あれば この 戦いの 間 1.2倍。読むと 消える ＝ 勝っても 負けても 1回だけ）
       c10dPower: () => takePower10d(world, sessions),

@@ -9,6 +9,8 @@ import { sceneObjs2D, scenePrints2D, shades2D, poolDips3D, C15A_STAND } from './
 import { c15Light, light2D } from './render/c15-light.js';
 import { drawAir16, bathLamps } from './render/c16a-air.js';
 import { drawFar16 } from './render/c16a-bg.js';
+import { drawC17 } from './render/c17c-air.js'; // 第159回 第3章 第3幕（番号の 大地・歌・光）
+import { number17 } from '../shared/maps/c17c-names.js';
 import { drawB17 } from './render/c17b-air.js'; // 第159回 第3章 第2幕（ゆりかごの 灯り・庭の 空・白い 空）
 import { drawAir17 } from './render/c17a-air.js'; // 第159回: 鉄の森の 光
 import { stepSnow16, snowOver2D } from './render/c16a-snow.js';
@@ -54,7 +56,7 @@ import { stepRace16 } from './c16side-view.js'; // 第158回: 溶岩すべり大
 import { longShade, LONG_3D, LONG_ALPHA } from './render/c14d-npc-x.js'; // 第148回 A役
 import { MONS, monActor, standKind, standShut } from './render/mon-fine-cache.js';
 import { grownRide } from './render/vehicle-fine-buddy.js'; // 第158回: 相棒が 5段めに 育ったら、乗った 時の 顔も
-import { buddyStage } from '../shared/world/c15a-steps.js';
+import { rideStage } from '../shared/world/c15a-steps.js';
 import { mount15, speed15, stepC15d, hop15, coarseBuddy, kingHere } from './c15d-view.js'; // 第154回: 相棒の 背中・足音の 道の 王
 import { rideShown, chosenVehicle } from '../shared/data/vehicles.js';
 import { huntMatch } from './ui/sources.js';
@@ -1496,7 +1498,7 @@ export class Field {
     this.weather.draw(ctx, this.vw, this.vh, dt, k > 0.02 ? kind : null, camX, camY, na, k * (this.skyFx.w ? this.skyFx.quality : 1));
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
     drawFar16(this, ctx, this.vw, this.vh, P); // 第156回: 遠くの 火の 山と 氷の 山
-    drawB17(this, ctx, P); // 第159回: ゆりかごの 灯り・船の 庭の 空・白い 空
+    drawC17(this, ctx, P); drawB17(this, ctx, P); // 第159回: ゆりかごの 灯り・船の 庭の 空・白い 空
     if (this.map.air17) drawAir17(this, ctx, P, flat);
     if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }
@@ -1817,7 +1819,7 @@ export class Field {
   // 第158回: 相棒の 乗り物は、見て いる 人の 物語で 5段めに 育って いたら その 顔の 絵に（くら・乗る 場所は おなじ）
   grown15(id) {
     if (!id?.startsWith?.('c15_buddy_')) return id;
-    return grownRide(id, buddyStage(new Proxy({}, { get: (_, k) => typeof k === 'string' && this.hasFlag(k) })));
+    return grownRide(id, rideStage(new Proxy({}, { get: (_, k) => typeof k === 'string' && this.hasFlag(k) })));
   }
 
   // 人の 絵（key: 人の 名前。人ごとに 足なみ・まばたきを ずらす）: なめらかな コマ。
@@ -2309,7 +2311,8 @@ export class Field {
 
   // どこに いるか
   areaName() {
-    return this.map.areaName(Math.floor(this.me.x), Math.floor(this.me.y));
+    const x = Math.floor(this.me.x), y = Math.floor(this.me.y);
+    return number17(this.map, x, y, (f) => this.hasFlag(f), this.map.areaName(x, y)); // 第159回: 番号に なった 土地（見せ方だけ）
   }
 
   areaBgm() {

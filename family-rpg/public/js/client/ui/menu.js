@@ -1,4 +1,5 @@
 // フィールドの メニュー
+import { number17 } from '../../shared/maps/c17c-names.js'; // 第159回: 番号に なった 土地
 import { fillLand } from '../../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { wxMonHint } from '../../shared/data/weather-mons.js';
 import { HAND_NAMES, handPref, nextHand } from './hand.js';
@@ -2740,7 +2741,7 @@ export function renderMiniMap(game, canvas, full = false) {
   // ばしょの なまえ（行ったことが ある ところ だけ）
   const taken = [];
   if (full) {
-    for (const p of m.id === 'overworld' ? Object.values(PLACES) : m.labels || []) {
+    for (const p of m.id === 'overworld' ? Object.values(PLACES) : (m.labels || []).map((q) => (m.c15 ? { ...q, name: number17(m, q.x + Math.floor(q.w / 2), q.y + Math.floor(q.h / 2), (k) => f.hasFlag(k), q.name) } : q))) {
       if (!f.isExplored(p.x + Math.floor(p.w / 2), p.y + Math.floor(p.h / 2))) continue;
       const size = Math.max(10, Math.min(15, pxPer * 3.6));
       ctx.font = canvasFont(size, p.name);
