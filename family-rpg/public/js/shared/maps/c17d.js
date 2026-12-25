@@ -3,6 +3,7 @@
 import { base, add, npc, after, trig, act, tableOr } from './c16-kit.js';
 import { T } from '../tiles.js';
 import { C17D, C17D_NEED, C17D_MAP, C17D_BATTLE, C17D_TABLE, PART5_C17D_OPEN } from './c17d-flags.js';
+import { putHill17 } from './c17d-hill.js';
 import { ZERO17, HOME17, HILL17D, MORN17D } from './c17d-names.js';
 import { TSUMA17, SHORE17 } from './c17c-names.js';
 import { landName } from '../land-names.js';
@@ -57,4 +58,5 @@ export function attachC17d(maps, open = PART5_C17D_OPEN) {
   const h = CAVE_POS16A.boss; add1(C16A_MAP.cave, npc('c17d_nobose', 'ノボセ', [h.x, h.y], `monf:${C16A_BATTLE.nobose}~calm@132`, 'c17d_x_nobose', { big: true, show: after(C17D.morning) }));
   for (const m of [d, maps[C17D_MAP.ship], maps[HILL17D.map]]) for (const n of m?.npcs || []) if (['c17d_bed', 'c17d_bed2', 'c17d_1024', 'c17d_ship'].includes(n.id)) n.noShadow = true; // 影は 甲板・丘の 絵の 側に 入って いる
   const f = maps[C17A_MAP.iron], q = IRON_POS17A.land; f?.npcs.push(npc('c17d_tags', '二枚の番号札', [q.x, q.y], 'c17dx_tag', 'c17d_x_tags', { show: after(C17D.clear) }));
+  putHill17(maps[HILL17D.map], HILL17D.at, C17D.land); // 丘の 絵・船の 足もと（土地の 係）
 }

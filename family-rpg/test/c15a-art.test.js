@@ -43,11 +43,11 @@ test('首長の 群れ: 時刻だけで 場所が きまり、足は 地面に �
   const d0 = herdNow(herd, now)[0], d1 = herdNow(herd, now + 60)[0], A = footSpots(d0), B = footSpots(d1); assert.ok(d0.x !== d1.x && A.some((a) => B.some((b) => Math.hypot(a.x - b.x, a.y - b.y) < 0.02)), '体は 進み、ついて いる 足は うごかない');
   assert.equal(!!underFoot(herd, -500, -500, now), false);
 });
-test('相棒（5段）・卵・葉・チズ・ドンドコ族: 絵が あって、しぐさで かわる。形は ひとことで 首長に かえられる', () => {
-  assert.equal(KIND, 'trike'); assert.ok(KINDS.longneck && Object.keys(STAGES).length === 5);
+test('相棒（6段）・卵・葉・チズ・ドンドコ族: 絵が あって、しぐさで かわる。形は ひとことで 首長に かえられる', () => {
+  assert.equal(KIND, 'trike'); assert.ok(KINDS.longneck && Object.keys(STAGES).length === 6);
   for (const k of C15A_SPECIALS) assert.ok(C9A_SPECIALS.includes(k), k);
   const pic = (k, d = 'down', f = 0) => { const p = paintSpecial(k, d, f); assert.ok(p && p.px.some(Boolean), `${k} ${d}`); return p.px.join(); };
-  assert.equal(new Set([1, 2, 3, 4, 5].map((s) => pic(`c15_buddy_${s}`))).size, 5);
+  assert.equal(new Set([1, 2, 3, 4, 5, 6].map((s) => pic(`c15_buddy_${s}`))).size, 6);
   for (const d of ['left', 'right', 'up']) pic('c15_buddy_2', d);
   for (const k of ['c15_egg', 'c15_egg_crack', 'c15_egg_hatch', 'c15_leaf', 'c15_leaf_empty', 'c15_buddy_face']) pic(k);
   for (const k of ['c15_chizu', 'c15_dondoko_1', 'c15_dondoko_2', 'c15_dondoko_3']) { assert.notEqual(pic(k), pic(`${k}_odoroku`), k); pic(k, 'left'); pic(k, 'up'); pic(`${k}_face`); }

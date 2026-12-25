@@ -762,6 +762,7 @@ export class ScriptRun {
           break;
         // 第150回: つけた 名前の 大きな 立て札（['landShown', かぎ, 名前, つけた 人]。client/ui/name-land.js）
         case 'landShown':
+        case 'names17': // 第159回: 星の 間の 名前（client/render/c17d-names.js）
         case 'say':
         case 'fade': case 'flash': case 'shake': case 'night': case 'bgm': case 'sfx': case 'wait':
         case 'actor': case 'move': case 'face': case 'remove': case 'chapter': case 'guestHide': case 'followSeats': case 'chestOpen': case 'hideNpc': case 'showMon': case 'crest':

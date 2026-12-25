@@ -97,6 +97,8 @@ import { noteC11dSnap, noteC11dStage, drawC11d2D, drawC11d3D } from './c11d-view
 import { dishSeat, dishSprite, dishSpriteOf } from './dish-field.js'; // 第147回: わが家の一品
 // 第150回: 第5部の 相棒（恐竜の 子。client/c15-view.js）
 import { noteBuddy, buddyObjs2D, buddyObjs3D, buddyFacing } from './c15-view.js';
+import { drawNames17 } from './render/c17d-names.js';
+import { deckLook17 } from './render/c17d-deck.js'; // 第159回: 星の 甲板へ 入った 時
 import { updateFar, updateFace, stepTrail, trailSlow, trailGround2D, updateDrum, drift2D, far2D, HIDDEN15 } from './c15b-view.js'; // 第151回: 草の 道・太鼓の 方・流れる けしき
 import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
@@ -470,7 +472,7 @@ export class Field {
   }
 
   // カメラが 見る 所: だいほんの ['look', x, y] の 間は その 場所・遊びの 場面では 相手の ほうへ すこし
-  viewAt() { return this.lookAt || qsLook(this) || this.me; }
+  viewAt() { return this.lookAt || qsLook(this) || deckLook17(this) || this.me; }
 
   targetCam() {
     const mw = this.map.w * TS, mh = this.map.h * TS;
@@ -1505,6 +1507,7 @@ export class Field {
     this.skyFx.air(ctx, P, dt, camX, camY, na, flat);
     drawFar16(this, ctx, this.vw, this.vh, P); // 第156回: 遠くの 火の 山と 氷の 山
     drawC17(this, ctx, P); drawB17(this, ctx, P); // 第159回: ゆりかごの 灯り・船の 庭の 空・白い 空
+    if (this.map.deck17) drawNames17(this, ctx, npcSprite); // 第159回: 星の 間の 名前
     if (this.map.air17) drawAir17(this, ctx, P, flat);
     if (this.map.half || this.map.steam) drawAir16(this, ctx, P, flat, na); // 第156回: 湯けむりの 谷の 湯気・半分だけの 雪
   }

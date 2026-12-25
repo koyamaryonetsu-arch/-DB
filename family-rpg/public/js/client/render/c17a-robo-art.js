@@ -1,12 +1,13 @@
 // 第5部 第3章 第1幕（第159回）の 人・小物: ねむる ロボット 4しゅ c17x_robo（四角）・robo2（背が 高い）・robo3（まるい）・robo4（小さい。きのこの かさの 頭）
-//   それぞれ ''（すわって ねむる）・_b（こけの 毛布）・_nest（毛布と 頭の 上の 鳥の 巣）・_walk（ねむった まま 歩く）。店番 c17x_shop・小物（hold1〜3・blanket_open・fold・corner・egg・bug・hat・bird・dent・ring）
+//   それぞれ ''（すわって ねむる）・_b（こけの 毛布）・_nest（毛布と 頭の 上の 鳥の 巣）・_walk（ねむった まま 歩く）・_up（目を さまして 空を 見上げる）。店番 c17x_shop・小物（hold1〜3・blanket_open・fold・corner・egg・bug・hat・bird・dent・ring）
 //   どれも 目を とじて、おだやかに。1たんい = 1ドット。右むきは うらがえし
 import { kit, renderNpc } from './c15-buddy-art.js';
 import { so, box, riv, fold, moss, MET, LIMB, MOS, PANE, LEAFM, PET } from './c17a-npc-art.js';
 
 const TAU = Math.PI * 2, TEAL = so(['#4c6c70', '#66888a', '#86a6a4', '#aac6be', '#d4e6d8', '#ffffff'], '#28403f'), CLAY = so(['#8c6450', '#ac8064', '#cca082', '#e6c4a4', '#fae6cc', '#ffffff'], '#4c3028'), LAV = so(['#746884', '#90849c', '#ada0b4', '#cabecc', '#e8dfe4', '#ffffff'], '#403650'), OCH = so(['#94804c', '#b49c60', '#d2bc80', '#ead8a8', '#fcf2d4', '#ffffff'], '#50432a');
 const TWIG = so(['#6c4c34', '#8c6644', '#b08a5c', '#d0b080', '#f0dcb0', '#fff8e0'], '#3c2820'), WOOD = so(['#7c5434', '#a07048', '#c49464', '#e4bc88', '#fce4b4', '#fffae0'], '#4c3224'), BIRD = so(['#c89030', '#e4b040', '#f8d060', '#ffe898', '#fff8d0', '#ffffff'], '#6c4820'), NAVY = so(['#28305c', '#384478', '#4c5c98', '#6c80b8', '#a0b0d8', '#e0e8fc'], '#181c3c'), GOLD = so(['#a87828', '#d0a038', '#f0c858', '#ffe490', '#fff8d0', '#ffffff'], '#5c4018'), RED = so(['#9c4c30', '#c06c40', '#e09058', '#f8b880', '#ffe0b8', '#ffffff'], '#542818');
-const shut = (K, x, y, s = 1) => K.ink([[x - 1.8 * s, y], [x, y + 1.1 * s], [x + 1.8 * s, y]], 4, '#f0b070', 4);
+let gaze = 0; // 1 … 目を さまして、空を 見上げる（_up。第159回 第4幕）
+const shut = (K, x, y, s = 1) => (gaze ? (K.glow(x, y - 1.6 * s, 3.2 * s, 3.2 * s, '#ff9c40', 0.5), K.dot(x, y - 1.3 * s, 1.5 * s, 1.9 * s, '#ffac4c'), K.dot(x, y - 1.8 * s, 1 * s, 1.2 * s, '#ffe098'), K.dot(x - 0.3 * s, y - 2.4 * s, 0.5 * s, 0.5 * s, '#ffffff')) : K.ink([[x - 1.8 * s, y], [x, y + 1.1 * s], [x + 1.8 * s, y]], 4, '#f0b070', 4));
 const knee = (K, x, w, m) => { const T = K.sub(x, 0); T.poly(box(w, -w * 1.36, 0, 1), LIMB, {}, 2); T.poly(box(w * 0.66, -w * 1.1, -w * 0.28, 0.8), m, { ol: 'soft', cast: false }, 2); };
 const mitt = (K, x, y, m) => K.poly([[x - 2.2, y - 2], [x + 2.2, y - 2], [x + 2.4, y + 1.6], [x - 2.4, y + 1.6]], m, {}, 2);
 // 頭の 上: こけ・小さな 花
@@ -31,7 +32,7 @@ function robo(K, k, s, v, f) {
   const R = KIND[k], q = f % 2 ? 0.6 : 0, cov = s === 'b' || s === 'nest';
   if (s === 'walk') { const l = f === 1 ? 1.6 : 0, r = f === 3 ? 1.6 : 0; for (const [d, z] of [[-1, l], [1, r]]) K.sub(d * R.foot * 0.92, -z).poly(box(R.leg * 0.96, -6, 0, 0.9), LIMB, {}, 2); const B = K.sub(0, -4.6 + (f % 2 ? 0.4 : 0), (l - r) * 0.014), [a, b, c] = R.arm; for (const d of [-1, 1]) { B.tube([[d * a[0], a[1]], [d * b[0], b[1]], [d * (c[0] + 1), c[1] + 1]], [1.8, 1.7, 1.6], LIMB); mitt(B, d * (c[0] + 1), c[1] + 2, R.m); } R.body(B, R.m, v); R.head(B.sub(0, R.hy, 0.07 * (f === 1 ? 1 : f === 3 ? -1 : 0)), R.m, v); return; }
   if (!cov) for (const d of [-1, 1]) { const [a, b, c] = R.arm; K.tube([[d * a[0], a[1] + q], [d * b[0], b[1] + q * 0.5], [d * c[0], c[1]]], [1.8, 1.7, 1.6], LIMB); }
-  R.body(K.sub(0, q * 0.5), R.m, v); R.head(K.sub(0, R.hy + q, cov ? 0.05 : 0.09), R.m, v); if (cov) cover(K, R.w, R.sh, q); else if (v !== 'b') for (const d of [-1, 1]) { knee(K, d * R.foot, R.leg, R.m); mitt(K, d * R.arm[2][0], R.arm[2][1] + 1, R.m); }
+  R.body(K.sub(0, q * 0.5), R.m, v); R.head(gaze ? K.sub(0, R.hy + q - 0.8, -0.13) : K.sub(0, R.hy + q, cov ? 0.05 : 0.09), R.m, v); if (cov) cover(K, R.w, R.sh, q); else if (v !== 'b') for (const d of [-1, 1]) { knee(K, d * R.foot, R.leg, R.m); mitt(K, d * R.arm[2][0], R.arm[2][1] + 1, R.m); }
   if (s === 'nest') nest(K, R.top + q - 0.6, f % 2);
 }
 function shop(K, f) { // 店番: 目を あけて いる。前に 木の 台
@@ -54,6 +55,6 @@ const BOX = { '': [40, 40], 2: [36, 52], 3: [42, 42], 4: [30, 34] };
 export function paintC17aRobo(kind, dir, f0 = 0) {
   if (!kind.startsWith('c17x_')) return null; const k = kind.slice(5), f = ((f0 % 4) + 4) % 4, go = (size, fn) => { const p = renderNpc(size, 2, (cv, F) => fn(kit(cv, F).sub(0, -1.4, 0, 2))); return { done: dir === 'right' ? p.flipX() : p }; };
   if (k === 'shop') return go([52, 48], (K) => shop(K, f)); if (Object.hasOwn(PROP, k)) return go(PROP[k][0], (K) => PROP[k][1](K, f));
-  const sit = k.startsWith('robo') && !k.endsWith('_walk') ? -2.2 : 0, m = /^robo([234]?)(?:_(b|nest|walk))?$/.exec(k); if (!m) return null; const [w, h0] = BOX[m[1]], h = h0 + 3, s = m[2] || '';
-  return go([w + (s ? 4 : 0), h + (s === 'nest' ? 12 : s === 'walk' ? 6 : 0)], (K) => robo(K.sub(0, sit), m[1], s, dir === 'up' ? 'b' : 'f', f));
+  const sit = k.startsWith('robo') && !k.endsWith('_walk') ? -2.2 : 0, m = /^robo([234]?)(?:_(b|nest|walk|up))?$/.exec(k); if (!m) return null; const [w, h0] = BOX[m[1]], h = h0 + 3, s = m[2] || '';
+  return go([w + (s ? 4 : 0), h + (s === 'nest' ? 12 : s === 'walk' ? 6 : 0)], (K) => { gaze = s === 'up' ? 1 : 0; try { robo(K.sub(0, sit), m[1], s, dir === 'up' ? 'b' : 'f', f); } finally { gaze = 0; } });
 }
