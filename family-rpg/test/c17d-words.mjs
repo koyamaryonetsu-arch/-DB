@@ -23,6 +23,7 @@ const x = run([...LINE, 'c17_act3', 'c15_hatch', 'c15_act1', 'c15_act2']);
 for (const [id, f] of Object.entries(SCRIPTS)) if (id.startsWith('c17d_')) for (const fl of [[], ['c17_act3'], LINE]) for (let k = 0; k < 4; k++) await look(typeof f === 'function' ? f(run(fl)) : f, id);
 for (const id of Object.keys(C17D_AFTER)) for (const night of [false, true]) { assert.ok(SCRIPTS[id], id); const l = SCRIPTS[id]({ ...x, night }); assert.ok(l.length, id); await look(l.slice(0, 3), id); }
 for (const id of CH17D_STORY_SCRIPTS) assert.ok(STORY_SCRIPTS.has(id) && SCRIPTS[id].split, id);
+const where = (id) => Object.values(MAPS).filter((m) => (m.npcs || []).some((n) => n.id === id)).map((m) => m.id).join(); for (const [id, m] of [['c17d_neck', 'c15a_beach'], ['c17d_keeper', 'c15a_beach'], ['c17d_ship', 'c16a_valley'], ['c17d_feather', 'c16a_valley'], ['c17d_nobose', 'c16a_cave_2'], ['c17d_tags', 'c17a_iron'], ['c17d_tsuma', 'c15a_beach']]) assert.equal(where(id), m, id);
 for (const map of Object.values(MAPS)) for (const e of [...(map.npcs || []), ...(map.triggers || []), ...(map.actions || [])]) if (String(e.script).startsWith('c17d_')) assert.ok(SCRIPTS[e.script], e.script);
 for (const t of Object.values(C17D_OBJ)) { assert.ok(CH17D_OBJECTIVE_TALK[t], t); for (const q of Object.values(CH17D_OBJECTIVE_TALK[t])) assert.ok(len(q) <= 28, q); if (t !== C17D_OBJ.walk) assert.ok(CH17D_OBJECTIVE_TARGETS[t], t); }
 assert.ok(C17D_TITLE.act.includes('名前をよぶ')); assert.ok(C17D.morning === LINE.at(-1));
