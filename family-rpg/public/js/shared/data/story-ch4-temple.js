@@ -383,7 +383,7 @@ function saraBye() {
     ...N('（サラは、ルミナの町の酒場で、仲間にできるようになった！\n砂の港ドゥナに、新しい武器と防具の店が開いた！）',
       '（砂嵐がすっかりはれて、竜でコガネ地方のどこへでも飛べるようになった！）'),
     ['bgm', 'resume'],
-    ['objective', TEMPLE_OBJ.clear],
+    ['if', (x) => x.flag('c5_start'), [], [['objective', TEMPLE_OBJ.clear]]], // 第5章を もう 始めた 人の 目標は もどさない
   ];
 }
 

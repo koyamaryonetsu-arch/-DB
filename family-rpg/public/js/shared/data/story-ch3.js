@@ -286,7 +286,7 @@ function yukinaBye() {
     ...N('――次の冒険は第4章――'),
     ...N('（これからは、風の笛で星の竜アステルを呼べる！\n竜は大鳥より速く飛べて、シロガネ地方の山の上も、どこでも飛べるよ）'),
     // 第4章へ（長老ハクゲンに もう一度 話すと はじまる。story-ch4.js）
-    ['objective', C4_LEAD_OBJECTIVE],
+    ['if', (x) => x.flag('c4_start'), [], [['objective', C4_LEAD_OBJECTIVE]]], // 第4章を もう 始めた 人の 目標は もどさない
   ];
 }
 export const byeLeft = (x) => x.flag(C3_BYE) && !!x.guest?.('yukina');
@@ -294,8 +294,7 @@ const dragonLeft = (x) => (x.flag('c3_ignia') && !x.flag('c3_clear')) || byeLeft
 // のこりの 場面（here … 頂上に いる。村から なら、頂上へ もどってから）
 export function dragonRest(x, here = true) {
   if (x.flag('c3_clear')) return [...(x.flag(C3_GIFT) ? clearGift() : []), ...yukinaBye()];
-  if (x.flag('c3_dragon')) return dragonHome();
-  return [...(here ? [] : [['fade', 'out'], ['teleport', 'peak_top', 13.5, 13.5, 'up'], ['bgm', null], ['fade', 'in']]), ...dragonWakes()];
+  return [...(here ? [] : [['fade', 'out'], ['teleport', 'peak_top', 13.5, 13.5, 'up'], ['bgm', null], ['fade', 'in']]), ...(x.flag('c3_dragon') ? dragonHome() : dragonWakes())];
 }
 const orDragon = (fn, here) => Object.assign((x) => (dragonLeft(x) ? dragonRest(x, here) : fn(x)), { storyIf: dragonLeft });
 
@@ -790,7 +789,7 @@ export const CH3_SCRIPTS = {
       ...N('フレアードは、炎となって消えていった…。'),
       ['shake'],
       ...N('遠くで、何かが消えるような音がした…！'),
-      ['flag', 'c3_flare'], ['sync'],
+      ['flag', 'c3_flare'], ['give', ['gold', 2000], ['item', 'seed_hp', 1]], ['sync'],
       ['fade', 'out'],
       ['teleport', 'north', ox, oy, 'up'],
       ['bgm', 'snowtown'],
@@ -799,8 +798,7 @@ export const CH3_SCRIPTS = {
       ...S('湯守りのおばば', 'おお、無事だったかい！\n炎の山の赤い光が、すうっと消えていったよ。',
         'それにな、竜守りの村から知らせが来たよ。\n神殿の入り口をふさいでいた炎が、消えたそうじゃ！'),
       ...S('湯守りのおばば', 'これは、里のみんなからのお礼じゃよ。'),
-      ['gold', 2000],
-      ['item', 'seed_hp', 1],
+      ['got', ['gold', 2000], ['item', 'seed_hp', 1]],
       ...S('湯守りのおばば', '竜の試練の神殿は、竜守りの村の北の門を出て、西じゃ。\nさあ、行っておいで！'),
       ['remove', 'obaba_c'],
       ['objective', C3_OBJ.flare],

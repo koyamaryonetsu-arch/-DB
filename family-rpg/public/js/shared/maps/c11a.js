@@ -103,7 +103,7 @@ function buildSea() {
     m.actions.push({ x, y: SEA_GATE11A.y, script: 'c11a_gate' });
   }
   const G = SEA_GATE_SCENE11A;
-  m.triggers.push({ id: 'c11a_pirate_event', x: G.x, y: G.y, w: G.w, h: G.h, script: 'c11a_pirate_event', show: { all: [...C11A_LIGHTS, C11A.beast], not: [C11A.pirate] } });
+  m.triggers.push({ id: 'c11a_pirate_event', x: G.x, y: G.y, w: G.w, h: G.h, script: 'c11a_pirate_event', show: { all: [...C11A_LIGHTS, C11A.beast], not: [C11A.act1] } });
   m.areaName = (x, y) => {
     if (y < SEA_Y0 + 16) return '星の海　星座の門';
     if (x < 20) return '星の海　西';

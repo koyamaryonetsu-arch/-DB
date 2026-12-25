@@ -132,6 +132,7 @@ export async function cutAll(K, { modes = ['quick', 'late', 'boot'], two = false
   const want = g.end();
   assert.deepEqual([want.flags, want.left], [[], []], '切らない 時');
   assert.ok(over(g), '切らない 時の 終わり');
+  const wantObj = g.c.objective;
   let cuts = 0, halves = 0;
   for (const mode of modes) for (let cut = 1; cut < 80; cut++) {
     const h = new Hand(K, seed);
@@ -144,6 +145,7 @@ export async function cutAll(K, { modes = ['quick', 'late', 'boot'], two = false
     if (K.half(h)) halves++;
     await h.back(mode, who);
     await until(h);
+    if (!K.freeObjective) assert.equal(h.c.objective, wantObj, `目標の 文 ${two ? '2人' : '1人'} ${mode}: ${cut}回め`);
     const cmp = K.fight ? (e) => ({ ...e, bags: e.bags.slice(0, who ? 1 : 2).map((b) => b.filter(([k]) => k.startsWith('key:') || K.fight.includes(k))) }) : who ? noGold : (e) => e;
     assert.deepEqual(cmp(h.end()), cmp(want), `${two ? `2人（${who ? 'もう1人' : '先頭'}が 切れる）` : '1人'} ${mode}: ${cut}回めの 返事待ちで 切れた`);
   }
