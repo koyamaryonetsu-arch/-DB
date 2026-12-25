@@ -138,7 +138,7 @@ export const FD_ROOM = {
     p('mill', 2.6, 0.2), p('flags', 6.4, 0.3), p('flags', 10.6, 0.3), p('mill', 14.4, 0.2), p('balloon_r', 0.7, 0.3), p('balloon_y', 16.3, 0.3), p('arch', 8.5, 16.95, 0.55)] },
   sync: { x: 8, y: 47, rows: SYNC, start: [8.5, 10.7], props: [
     p('banner_b', 2, 0.3), p('flags', 4.6, 0.3), p('flags', 12.4, 0.3), p('banner_b', 15, 0.3), p('mush', 1.6, 6), p('stump', 15.4, 7), p('arch', 8.5, 13.95, 0.55)] },
-  quiz: { x: 40, y: 47, rows: QUIZ, start: [8.5, 8.6], props: [
+  quiz: { x: 40, y: 47, rows: QUIZ, start: [8.5, 8], props: [
     p('curtain', 8.5, 1.2), p('host', 2.5, 8.95), p('balloon_r', 0.8, 0.3), p('balloon_y', 16.2, 0.3), p('arch', 8.5, 11.95, 0.55)] },
   oni: { x: 72, y: 45, rows: ONI, start: [10.5, 16.6], foe: [10.5, 8.6], gate: [10.5, 1.4], props: [
     p('banner_r', 4, 0.3), p('mill', 1.6, 0.2), p('flags', 6.6, 0.3), p('flags', 14.4, 0.3), p('banner_r', 17, 0.3), p('mill', 19.4, 0.2)] },

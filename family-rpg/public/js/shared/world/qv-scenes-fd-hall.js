@@ -12,7 +12,7 @@ export const clock = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); ret
 const boxes = (h) => { const q = at(HALL_ROOM.chest); return Array.from({ length: h.boxes }, (_, i) => ({ i, x: q.x + (i - (h.boxes - 1) / 2) * 1.6, y: q.y })); };
 const run = (g) => fdRunOf(g.k.world, g.os);
 const D = {
-  perHud: true,
+  perHud: true, low: true, // low … 横長の 画面では 帯を 下に（qv-scene-view.js）
   want: (c, os) => FD_HALLS.includes(os.map),
   init(g) { g.live = true; g.st = run(g)?.hall || { ph: 'chest', t: 0, ms: 0, news: [], boxes: 1, open: {}, got: new Set(), people: [] }; },
   tick(g, dt, k) {

@@ -5,7 +5,7 @@ import { personArt, personFine } from './battle-mon-state.js';
 
 const CSS = `
 .fd-photo { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgba(20, 30, 70, 0.55); animation: fdin 0.35s ease-out; }
-.fd-photo .fp-card { position: relative; width: min(calc(100% - 20px), 620px, calc((100vh - 24px) * 1.35)); aspect-ratio: 1.12; background: #fffdf4; border-radius: 10px; padding: 2.6%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; animation: fdpop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.fd-photo .fp-card { position: relative; width: min(calc(100% - 20px), 620px, calc((100vh - 24px) * 1.1)); aspect-ratio: 1.12; background: #fffdf4; border-radius: 10px; padding: 2.6%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; animation: fdpop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
 .fd-photo .fp-pic { position: relative; flex: 1; min-height: 0; border-radius: 6px; overflow: hidden; background: linear-gradient(#7fd0ff 0%, #c9f0ff 52%, #a6e07a 52.5%, #6fc25c 100%); }
 .fd-photo .fp-sun { position: absolute; left: 50%; top: 58%; width: 190%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgba(255, 244, 170, 0.55) 0 9deg, transparent 9deg 18deg); border-radius: 50%; -webkit-mask: radial-gradient(#000 20%, transparent 62%); mask: radial-gradient(#000 20%, transparent 62%); }
 .fd-photo .fp-flags { position: absolute; inset: 0 0 auto; width: 100%; height: 20%; }

@@ -237,7 +237,7 @@ export function sceneSnap(world, s) {
       id: g.id,
       o: (g.d.objs?.(g, g.k) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
       ...(g.d.lines ? { l: g.d.lines(g).map((l) => l.map(r2)) } : {}), // 光の 線 [x1, y1, x2, y2, 高さ, （先の 高さ）]
-      ...(h.t || g.line ? { h: { ...h, ...(g.line ? { l: g.line } : {}) } } : {}),
+      ...(h.t || g.line ? { h: { ...h, ...(g.line ? { l: g.line } : {}), ...(g.d.low ? { low: 1 } : {}) } } : {}),
       ...(hide.length ? { n: hide } : {}), // その 間 かくす マップの 人
       ...(block.length ? { b: block } : {}), // その 間 とおれない マス
       ...((v) => (v === undefined || v === null ? {} : { lt: r2(v) }))(g.d.light?.(g)), // その 場面の 時こく（0〜1。背中の 上の 夕方〜朝）

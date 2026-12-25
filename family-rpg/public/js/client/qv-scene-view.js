@@ -23,6 +23,7 @@ const CSS = `
 .qs-pop { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, -100%); font-weight: bold; font-size: 1.05em; white-space: nowrap; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
 .qs-pop.big { font-size: 2em; color: #ffe14a; }
 @media (max-width: 640px) { .qs-hud { left: 8px; transform: none; top: calc(env(safe-area-inset-top, 0px) + 4.2em); min-width: 0; width: max-content; max-width: calc(100vw - 7.6em); font-size: 0.92em; } }
+@media (min-width: 641px) { .qs-hud.low { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 0.7em); } }
 .qs-hud.tight { font-size: 0.83em; }
 .qs-hud.beat { min-width: min(16em, calc(100vw - 7.6em)); }
 .qs-hud.beat .qb { height: 1.1em; }
@@ -130,6 +131,7 @@ function drawHud(f, v) {
   set(v.n, h.n || '');
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
+  v.box.classList.toggle('low', !!h.low); // 横長の 画面では 下に（奥の 札・主を かくさない。家族ダンジョン）
   v.box.classList.toggle('beat', !!h.b && h.g !== undefined);
   // せまい 画面: 仲間が 3人 いじょうだと HPの らんが 2段に なる。その すぐ 下へ（HP・時計と 重ねない）。
   //   出て いる 間に 仲間や 右の ボタンが 増える ことも あるので、0.5秒ごとに 見なおす（第5部 第1章の 通しで 気づいた）
