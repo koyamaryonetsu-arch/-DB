@@ -11,6 +11,8 @@ import { C16D, C16D_NEED, C16D_MAP, C16D_BATTLE, C16D_TRACKS, C16D_ACT_TITLE } f
 import { C16D_MARK, C16D_LAMPS } from '../maps/c16d-names.js';
 import { ROOT_POS16D as R, FOREST_POS16D as F, SWAMP16D as W, HEART_POS16D as H, DOOR_POS16D as O, VALLEY_POS16D as VP } from '../maps/c16d-rows.js';
 import { MONSTERS } from './monsters.js';
+import { ITEMS } from './items.js';
+import { addItem } from '../stats.js';
 import { C16D_OBJ, objective16d } from './c16d-objective.js';
 import { D } from './story-c15c.js';
 import { gift16 } from './story-c16b.js';
@@ -20,7 +22,7 @@ const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
 const { root: ROOT, forest: FOREST, heart: HEART, door: DOOR } = C16D_MAP, VAL = C16A_MAP.valley;
-const mark = (f) => [['flag', f], ['sync']];
+const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
 const w = (ms) => ['wait', ms], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const bd = (x, y, dir = 'down', n = 4) => act('bd', `c15_buddy_${n}`, x, y, dir);
@@ -112,14 +114,17 @@ const ashore = ['call', async (run) => {
     if (m.y >= W.y0 && m.y < W.y1 + 1 && !key.has(`${Math.floor(m.x)},${Math.floor(m.y)}`)) { const p = m.y < (W.y0 + W.y1) / 2 ? W.near : W.far; run.world.placeSession(m, FOREST, p.x, p.y, 'down', true); }
   }
 }];
+// 品は しるしと いっしょに わたして、「手に入れた」は 話の おわりに 言う（話の とちゅうで 切れても なくならない・2回 もらえない）
+const give16 = (id, n) => ['call', async (run) => { for (const m of run.everyone) addItem(m.char, id, n); run.world.markDirty(); }];
+const told16 = (id, n) => ['call', async (run) => { run.batch.push(['sfx', 'item']); run.say(`${run.who()}は${ITEMS[id].name}を${n}個手に入れた！`); }];
 const darkScene = () => [
-  ...mark(C16D.dark), ashore, ['look', W.far.x, W.y1 - 2], w(600), sfx('sparkle'),
+  ...mark(C16D.dark), give16('star_shard', 16), ashore, ['look', W.far.x, W.y1 - 2], w(600), sfx('sparkle'),
   ...N('振り返ると、暗い沢に\n光る道が、一本できていた。'),
   ...S(CZ, 'だれかが歩いた所が、\n次の人の、道になるんですね。'),
   ...N('ノクトが、最後にわたってきた。\n足跡を、一つ残らずふんで。'),
   ...S(SP, 'ノクト、一番ていねい！'),
   ...S(NO, '…たまたまだ。'),
-  ['look'], ['item', 'star_shard', 16], obj(),
+  ['look'], told16('star_shard', 16), obj(),
 ];
 
 // ───── 2 山の 心ぞう ─────
@@ -190,7 +195,7 @@ const againScene = () => [
   ...N('竜はまだ、自分のしっぽに\nおどろいている。'),
   ...S(NO, '赤には冷たく、青には熱く。\n{buddy}、行くぞ。'),
 ];
-const fight = () => [...showMon(C16D_BATTLE.hiemoe), ['battle', C16D_BATTLE.hiemoe], ['showMon', null], ...mark(C16D_MARK.calm), ...calmScene(false)];
+const fight = () => [...showMon(C16D_BATTLE.hiemoe), ['battle', C16D_BATTLE.hiemoe], ['showMon', null], ['flag', C16D_MARK.calm], ['sync'], ...calmScene(false)];
 // ───── 5 そろう ─────
 const calmScene = (again) => [
   ['bgm', null], ...(again ? stage('~steam') : [hie('~steam')]), bd(SIDE[0], SIDE[1], 'up', 5),
@@ -204,8 +209,7 @@ const calmScene = (again) => [
   ...N('ドン、ドコ、ドン。', 'だれも、太鼓を打っていない。\n二つの心臓が、打っていた。'),
   ...S(CZ, 'まざってません。\n赤は、赤のままです。', '青は、青のままで。\n…そろってます。'),
   sfx('wind'), ...N('山が、長い長い息をはいた。\nみんなの前髪が、ふわっと浮いた。'),
-  ['item', 'star_shard', 18], ['item', 'silver_shard', 18],
-  ...mark(C16D.boss), obj(), ...nameScene(),
+  ...mark(C16D.boss), ['item', 'star_shard', 18], ['item', 'silver_shard', 18], obj(), ...nameScene(),
 ];
 // 地上（谷）で、2つの 山に 2つで 1組の 名前
 const nameScene = () => {

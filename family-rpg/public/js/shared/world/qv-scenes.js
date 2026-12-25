@@ -19,6 +19,8 @@ import { jobLine, inLine } from '../data/fq-common.js';
 
 export const SCENES = {};
 const byMap = new Map();
+// 場面を 流した はずなのに しるしが まだ ＝ とちゅうで 切れた 人が もどらず、場面が 消えた。みんなの 手が あいて いれば もう一度 流して よい（qv-scenes-c16*.js）
+export const lostRun = (g, k) => !g.queue && k.parts.length > 0 && k.parts.length === g.people.length;
 export function addScenes(list) {
   for (const [id, d] of Object.entries(list)) {
     d.id = id;

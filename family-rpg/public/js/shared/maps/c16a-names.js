@@ -12,6 +12,7 @@ export const C16A_MARK = {
   red: 'c16a_m4', // 赤い 川の せきを 開けた
   blue: 'c16a_m5', // 青い 川の せきを 開けた
   won: 'c16a_m6', // ノボセが すっきりした（とちゅうで 切れても ここから）
+  night: 'c16a_m7', // 湯の 夜の 場面が おわった（とちゅうで 切れたら、夜の はじめから）
 };
 export const C16A_SHOP = 'c16a_stall'; // 谷の 野営地の 店（ドコの 店番）
 export const C16A_ROAD_NAME = '北への道', C16A_CAVE_NAME = '湯気の洞窟';

@@ -104,7 +104,7 @@ import { FRIENDS_BREED8, RECIPES_BREED8 } from './monsters-breed8.js';
 import { FRIENDS_NUSHI, MATERIAL_RECIPES_NUSHI, NUSHI } from './monsters-nushi.js';
 // 第53回 A: 系統まぜ配合の 表（breed-mix.js）
 import { MIX_TABLE, mixKey } from './breed-mix.js';
-import { C15A } from '../maps/c15a-flags.js';
+import { chapterOfId, CHAPTER_START } from '../screen-maps.js';
 
 export const MONSTER_FRIENDS = {
   pururin: {
@@ -708,10 +708,10 @@ function mixOrd(pairKey, sp) {
   return h >>> 0;
 }
 
-// 第5部の 魔物（region 8 から）の 子は、その 人が 第5部に 入ってから（まだの 人の 候補・おすすめは 前と 同じ まま）
+// 第5部の 魔物（region 8 から）の 子は、その 人が その 章に 入ってから（まだの 人の 候補・おすすめは 前と 同じ まま）
 //   c が ない 時（図鑑の ヒント・道具）は 全部。親と 同じ しゅぞくの 子は いつでも
 const NEW_REGION = 8;
-export const newLandKid = (sp, MONSTERS, c) => (MONSTERS[sp]?.region || 0) >= NEW_REGION && !!c && typeof c !== 'function' && !c.flags?.[C15A.start];
+export const newLandKid = (sp, MONSTERS, c) => (MONSTERS[sp]?.region || 0) >= NEW_REGION && !!c && typeof c !== 'function' && !c.flags?.[CHAPTER_START[chapterOfId(sp)] || CHAPTER_START[15]];
 
 // 生まれる 子の 候補（a・b は { species, level, plus, lineage }。c … 品を もつ キャラ）
 //   list: しゅぞくID の ならび（いちばん 上が おすすめ）/ items: { sp, kind, rank, item? } / hi: 高いほうの 親の ランク / up: 1つ上の ランクも 入るか

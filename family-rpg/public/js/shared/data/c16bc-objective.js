@@ -45,4 +45,10 @@ export const objective16 = (has) => (has(C16B.start) ? objective16b(has) : has(C
 // 家族が 分かれて いる 時: リーダーの いる 山の 目標を 出す（となりの 山で 家族が 進めても、読んで いる 目標が 入れかわらない）
 export const objectiveAt = (map, other) => (map?.startsWith('c16b_') ? objective16b : map?.startsWith('c16c_') ? objective16c : other);
 export const CH16BC_TEXTS = [...new Set([C16BC_GO, ...C16B_OBJ_ALL, ...C16C_OBJ_ALL, ...(PART5_C16D_OPEN ? C16D_OBJ_ALL : [])])];
+// 場面の とちゅうで 切れて、しるしだけ 進んだ 人の 古い 目標（第2〜4幕）。2つの 山は 行ったり 来たり するので、どちらの 山の 今の 文でも よい
+export const c16StaleObjective = (c) => {
+  if (!c?.flags?.[C16B_NEED] || !CH16BC_TEXTS.includes(c.objective)) return false;
+  const has = (f) => !!c.flags[f];
+  return ![objective16, objective16b, objective16c].some((o) => o(has) === c.objective);
+};
 export const CH16BC_PROGRESS = CH16BC_TEXTS.map((t) => [(c) => !!c.flags?.[C16B_NEED] && objective16((f) => !!c.flags[f]) === t, t]);
