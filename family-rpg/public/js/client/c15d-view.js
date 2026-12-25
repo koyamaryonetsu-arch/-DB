@@ -45,7 +45,7 @@ export function stepC15d(f, dt) {
 const actorKing = (f) => {
   const a = f.actors?.get('king'); if (!a?.sprite?.startsWith('c15dx_king')) { f.kingAt = null; return null; }
   const o = f.kingAt || { x: a.x, dist: 0 }, d = Math.abs(a.x - o.x); f.kingAt = { x: a.x, dist: o.dist + (d < 3 ? d : 0) };
-  return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0 };
+  return { x: a.x, y: a.y, dir: a.dir === 'right' ? 1 : -1, s: 0.8, dist: f.kingAt.dist, go: a.moving ? 1 : 0, act: a.sprite.slice(11), look: 0, up: a.lift || 0 }; // up … うかぶ 高さ（第3章 第3幕）
 };
 export const kingHere = (f) => !!(f.map?.king || f.king15 || f.qs?.kg || f.actors?.get('king')?.sprite?.startsWith('c15dx_king'));
 export const kingQs = (f) => { const A = actorKing(f); if (A) return A; const q = f.qs?.id && f.qs.kg; return q ? { x: q.x, y: q.y, dir: q.dir, s: q.s || 0.8, dist: q.dist, go: q.go && !q.act ? 1 : 0, act: q.act || '', look: 0 } : null; };
@@ -91,7 +91,7 @@ function farStrip(f, g, W, H, dt) {
   // 金色の 空気（右上 ＝ 日の のぼる 方から）
   const q = g.createRadialGradient(W * 0.86, -H * 0.1, 0, W * 0.86, -H * 0.1, Math.max(W, H) * 1.15); q.addColorStop(0, `rgba(255,196,96,${(0.5 * day + 0.2 * sun).toFixed(3)})`); q.addColorStop(0.45, `rgba(255,160,84,${(0.2 * day).toFixed(3)})`); q.addColorStop(1, 'rgba(255,150,90,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
   if (day > 0.05) { g.save(); g.globalAlpha = 0.1 * day; g.fillStyle = '#fff0c0'; for (let i = 0; i < 5; i++) { const a = 1.9 + i * 0.24 + Math.sin(f.time / 4000 + i) * 0.04, L = Math.max(W, H) * 1.6, x = W * 0.9, y = -H * 0.06; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); g.lineTo(x + Math.cos(a + 0.08) * L, y + Math.sin(a + 0.08) * L); g.fill(); } g.restore(); }
-  if (k <= 0.01) return;
+  if (k <= 0.01 || f.actors?.has('near17')) return; // near17 … 第3章: 大きな 王が 手前に いる 間は、遠くの 空を 出さない（王の 頭が かくれる）
   if (!f.farC || f.farC.width !== W || f.farC.height !== Math.ceil(H / 2)) { f.farC = document.createElement('canvas'); f.farC.width = W; f.farC.height = Math.ceil(H / 2); }
   const c = f.farC, x = c.getContext('2d'), [A, B] = hillCanvas(); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
   const s = x.createLinearGradient(0, 0, 0, hs); s.addColorStop(0, sun > 0.4 ? '#8ec4ec' : '#c8a0c8'); s.addColorStop(0.5, '#ffc890'); s.addColorStop(1, '#fff0b8'); x.fillStyle = s; x.fillRect(0, 0, W, hs);

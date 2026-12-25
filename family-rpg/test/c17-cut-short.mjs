@@ -8,9 +8,11 @@ const BAD = new Set(['stuck', 'frozen', 'far', 'error', 'state', 'objective']);
 const HANDS = { c17a: ['毛布くばり', '毛布を かける'], c17b: ['ご先祖当て', '走りぬける'], c17c: ['海岸', '友達の 背中'], c17c_own: [] };
 // 幕の さいごの 印の 後で 長く 切れると、つぎの 幕の 始まりへ 続けて 流れない（もどって 自分で 歩いて 始める）。切らない 通しと 印・目標が 1つ ちがうのは 正しい
 const NEXT = (r) => ['state', 'objective'].includes(r.kind) && /c17b_sky_event|c17c_top_event/.test(r.label);
+// 毛布を かけた ロボットの 印は、人数で 数が かわる（1人 7台・2人 8台）。1人 ぬければ 1つ 少ないのが 正しい
+const FEWER = (r) => r.kind === 'state' && /ない (c17a_z\d+ ?)+／よけい なし$/.test(r.text);
 const say = (r) => `${r.act} ${r.stage} ${r.n}/${r.of} ${r.mode}${r.who} ${r.label}: ${r.kind} ${r.text}`;
 const check = (r) => {
-  assert.deepEqual(r.rows.filter((q) => BAD.has(q.kind) && !NEXT(q)).map(say), []);
+  assert.deepEqual(r.rows.filter((q) => BAD.has(q.kind) && !NEXT(q) && !FEWER(q)).map(say), []);
   assert.deepEqual(r.rows.filter((q) => q.kind === 'reward').map(say), []);
   assert.ok(r.trials - r.missed > 0); return r.trials;
 };

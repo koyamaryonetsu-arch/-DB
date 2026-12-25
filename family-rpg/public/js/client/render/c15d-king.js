@@ -66,7 +66,7 @@ export function kingShadow2D(f, ctx, camX, camY, vw) {
 }
 export function kingObjs2D(f, ctx, objs, camX, camY, vw) {
   for (const d of kingOf(f)) {
-    const X = d.x * TS - camX, Y = d.y * TS - camY; if (X < -260 || X > vw + 260) continue;
+    const X = d.x * TS - camX, Y = (d.y - (d.up || 0)) * TS - camY; if (X < -260 || X > vw + 260) continue;
     const A = kingSet(), gz = KING.side * d.s, Q = poseKing(d, gz * TS * DZ), of = (g) => Q.filter((q) => q.g === g);
     objs.push({ y: d.y - gz, draw: () => drawQuads2D(ctx, A, of('far'), X, Y) }, { y: d.y - 0.1, draw: () => drawQuads2D(ctx, A, of('body'), X, Y) }, { y: d.y + gz, draw: () => drawQuads2D(ctx, A, of('near'), X, Y) });
   }
@@ -97,10 +97,10 @@ export class King3D {
     this.room(Math.max(1, Q.length)); const P = this.pos.array, U = this.uv.array, C = this.col.array;
     Q.forEach((q, i) => {
       const [ax, ay, w, h] = A.at[q.part + q.sh], [u0, v0, u1, v1] = q.uv, u = [u0, u0, u1, u1], v = [v0, v1, v1, v0], z = q.g === 'far' ? -gz : q.g === 'near' ? gz : 0, up = q.g === 'far' ? -lift : q.g === 'near' ? lift : 0;
-      for (let k = 0; k < 4; k++) { const Y = (q.p[k][1] + up) / TS, o = i * 12 + k * 3, lay = i * 0.0006; P[o] = d.x + q.p[k][0] / TS + UP.x * Y; P[o + 1] = UP.y * Y + lay * 0.6; P[o + 2] = d.y + z + UP.z * Y + lay; U[i * 8 + k * 2] = (ax + 0.15 + u[k] * (w - 0.3)) / A.w; U[i * 8 + k * 2 + 1] = 1 - (ay + 0.15 + v[k] * (h - 0.3)) / A.h; C[i * 16 + k * 4 + 3] = q.a ?? 1; }
+      for (let k = 0; k < 4; k++) { const Y = (q.p[k][1] + up) / TS + (d.up || 0), o = i * 12 + k * 3, lay = i * 0.0006; P[o] = d.x + q.p[k][0] / TS + UP.x * Y; P[o + 1] = UP.y * Y + lay * 0.6; P[o + 2] = d.y + z + UP.z * Y + lay; U[i * 8 + k * 2] = (ax + 0.15 + u[k] * (w - 0.3)) / A.w; U[i * 8 + k * 2 + 1] = 1 - (ay + 0.15 + v[k] * (h - 0.3)) / A.h; C[i * 16 + k * 4 + 3] = q.a ?? 1; }
     });
     this.g.setDrawRange(0, Q.length * 6); this.pos.needsUpdate = this.uv.needsUpdate = this.col.needsUpdate = true; this.mesh.visible = Q.length > 0 && !!this.tex;
-    this.shade.visible = on; this.shade.position.set(d.x, 0.02, d.y); this.shade.scale.set(d.s * SH.k * (d.dir > 0 ? -1 : 1), 1, d.s * SH.k); void cam; void PULL;
+    this.shade.visible = on; this.shade.material.opacity = d.up ? 0.5 : 1; this.shade.position.set(d.x, 0.02, d.y); this.shade.scale.set(d.s * SH.k * (d.dir > 0 ? -1 : 1), 1, d.s * SH.k); void cam; void PULL;
   }
   // 体に かくれて いるか（人の 影を 出す）
   covers(x, y) { return this.list.some((d) => { const u = (x - d.x) * d.dir / d.s, w = (d.y - y) / d.s; return w > 0.6 && ((Math.abs(u) < 3.6 && w < 9) || (u >= 3.6 && u < 10 && w > 5 && w < 11.4) || (u <= -3.6 && u > -9 && w > 4.4 && w < 9.4)); }); }

@@ -38,6 +38,7 @@ export function place17(map, x = 0, y = 0) {
   if (map.id === beach) { const R = B.campRect; return x >= R.x - 2 && x < R.x + R.w + 2 && y >= R.y - 2 && y < 45 ? 'camp' : y >= 58 ? 'cave' : y >= 45 && x >= 30 ? 'river' : 'beach'; }
   if (/^c15a_cave/.test(map.id)) return 'cave';
   if (map.id === C15D_MAP.run) return 'hill1';
+  if (map.id === val && y < 32) return 'mt'; // 谷の 北（星の 落ちた 穴の まわり。2つの 山が 見える 所）
   if (map.id === val || /^c16a_cave/.test(map.id)) return 'valley1';
   if (/^c16[bc]_/.test(map.id)) return 'mt';
   return 'rest';

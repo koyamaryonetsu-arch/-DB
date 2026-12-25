@@ -65,7 +65,7 @@ const campScene = () => [
   ...S(NO, '…おれは、10番のままか？'), ...S(KP, 'ノクトは、ノクトです。'), hush(700), ...S(NO, '……そうか。'),
   ...S(OR, 'おおい、手伝え！\n朝めしが、にげるぞ！'),
   ['look', F0.x + 1, F0.y], ['move', 'pt', [[F0.x + 3, F0.y - 1, 1.6], [F0.x + 7, F0.y - 3, 3]], { speed: 2.4, keepDir: true, nowait: true }], sfx('wind'), ...N('なべが、ふわふわ飛んでいく。\nスープが、後ろを付いていく。'),
-  ...[['f1', 'mon:c15a_dome', -5, -3, 4], ['f2', 'mon:c15a_runner', -1, -4, 5.4], ['f3', 'mon:c15b_ostrich', 4, -2.6, 4.4]].map(([id, art, x, y, l]) => act(id, art, C.x + x, C.y + y, 'left', { lift: l, live: 'light', shadow: false })), ['look', C.x, C.y - 5.6], sfx('sparkle'), hush(2600),
+  ...[['f1', 'mon:c15a_dome', -4.2, -3, 5], ['f2', 'mon:c15a_runner', -1.4, -4, 5.6], ['f3', 'mon:c15b_ostrich', 2.6, -2.6, 3.6]].map(([id, art, x, y, l]) => act(id, art, C.x + x, C.y + y, 'left', { lift: l, live: 'light', shadow: false })), ['look', C.x, C.y - 5.6], sfx('sparkle'), hush(2600),
   ...N('空に、竜たちが、ぷかぷか\n浮いている。みんな、寝ている。'),
   ...S(SP, '…みんな、いい夢の顔。'),
   ...S(KP, '船が、荷物の札を\n付けています。'), ...S(CZ, '荷物じゃ、ないです！'),
@@ -120,14 +120,14 @@ const riverScene = () => [
 ];
 // 丘「012」: 最初に 返事を するのは、だれ？
 const HS = CALL17.hill1.stand;
-const KG = { x: HS.x - 2.8, y: HS.y - 1.4 }; // 王（絵は render/c15d-king.js。役者の 名前は king）
+const KG = { x: HS.x - 2.6, y: HS.y - 0.6 }; // 王（絵は render/c15d-king.js。役者の 名前は king）
 const hillScene = () => [
-  ...stage('hill1', [HS.x, HS.y - 2], [act('king', 'c15dx_king_shut', KG.x, KG.y - 2.6, 'right', { shadow: false }), act('eg', 'c15d_egg_item', KG.x + 1.6, KG.y, 'down', { lift: 3.4, live: 'light', shadow: false })]),
+  ...stage('hill1', [HS.x - 0.6, HS.y - 3], [fx('near17'), act('king', 'c15dx_king_shut', KG.x, KG.y, 'right', { lift: 1.6, shadow: false }), act('eg', 'c15d_egg_item', KG.x + 2.2, KG.y + 0.1, 'down', { lift: 5.4, live: 'light', shadow: false })]),
   ...N('大あごの王が、丘の上に\nぷかりと浮いている。', '卵を、大事にかかえたまま。'), ...callOut('hill1'),
   ['call', async (run) => { const l = [...landName('hill1')]; await run.runSteps([hush(500), ...N(`…${landName('hill1')}ー。\n……${l.at(-1)}ー。`)]); }], hush(700),
-  sfx('c15_knock'), ...N('こつん。'), ...S(SP, '卵ちゃんが、一番だ！'), act('king', 'c15dx_king', KG.x, KG.y - 2.6, 'right', { shadow: false }), ...N('王が、ぱちっと目を開けた。'),
-  mv('king', KG.x, KG.y, 12, { keepDir: true, nowait: true }), mv('eg', KG.x + 1.6, KG.y, 9, { lift: 0.9, keepDir: true }), sfx('c15_stomp'), ['shake'], ...mark(C17C_CALLS.hill1), ...N('ずしーーん！！', 'しりもち。卵は、ちゃんと\n両手の上。王は、遠くを見た。'),
-  ...S(NO, '…転んでない、という顔だ。\n見なかった事にしてやれ。'), ...gone('king', 'eg'), ...after('hill1'),
+  sfx('c15_knock'), ...N('こつん。'), ...S(SP, '卵ちゃんが、一番だ！'), act('king', 'c15dx_king', KG.x, KG.y, 'right', { lift: 1.6, shadow: false }), ...N('王が、ぱちっと目を開けた。'),
+  mv('king', KG.x, KG.y, 7, { lift: 0, keepDir: true, nowait: true }), mv('eg', KG.x + 2.2, KG.y + 0.1, 7, { lift: 3.8, keepDir: true }), sfx('c15_stomp'), ['shake'], ...mark(C17C_CALLS.hill1), ...N('ずしーーん！！', 'しりもち。卵は、ちゃんと\n両手の上。王は、遠くを見た。'),
+  ...S(NO, '…転んでない、という顔だ。\n見なかった事にしてやれ。'), ...gone('king', 'eg', 'near17'), ...after('hill1'),
 ];
 // 巻き貝「005」: 声が、ぐるぐる 上って いく
 const VS = CALL17.cave.stand;
@@ -166,10 +166,10 @@ function restScene(run) {
     ['look'], hush(500), sfx('sparkle'), ...S(NO, '…おい、海岸の上を見ろ。\nしましまのが、浮いてるぞ。'), ...mark(...l.map((k) => C17C_CALLS[k]), C17C.rest), obj(),
     ['choice', '海岸へ、行こう。', ['友達に、乗せてもらう', '歩いて行く'], [[['fade', 'out'], ['teleport', SHORE17.map, SHORE17.stand.x + 1, SHORE17.zone.y + SHORE17.zone.h + 2, 'up'], ['fade', 'in']], []]],
   ];
-  if (!l.length) return [sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), ...end];
+  if (!l.length) return [DAY, sfx('sparkle'), ...N('七つの音が、そろった。\n大地が、鼻歌を歌っている。'), ...end, NOW];
   const keys = [...l.flatMap((k) => CALL17[k].keys), ...Object.keys(LAND).filter((k) => k !== 'buddy' && k !== 'keeper' && landEntry(k) && !Object.values(CALL17).some((q) => q.keys.includes(k)))].slice(0, 8);
   const all = [...S(CZ, '残りは、わたしが、\n地図から呼びます。せーのっ！'), ...keys.flatMap((k) => [sfx('c15b_rustle'), ...N(`「{n:${k}}ー！」`)]), sfx('sparkle'), ...N('札が、ぱたぱたぱた、と裏返る。\n遠くで、ぽっ、ぽっ、と色がともる。'), ...S(CZ, '…はあ、はあ。\n全部、言えました！')];
-  return [['choice', `あと${KANA[l.length]}。残りは…`, ['チズに、まかせる', '全部、自分たちで呼ぶ'], [[...all, ...end], [...mark(C17C_MARK.own), ...S(CZ, '分かりました！\n行ってらっしゃい！'), obj(), offer(null)]]]];
+  return [['choice', `あと${KANA[l.length]}。残りは…`, ['チズに、まかせる', '全部、自分たちで呼ぶ'], [[DAY, ...all, ...end, NOW], [...mark(C17C_MARK.own), ...S(CZ, '分かりました！\n行ってらっしゃい！'), obj(), offer(null)]]]];
 }
 
 // ───── 2 海岸の 上 ─────
@@ -178,7 +178,7 @@ const crew = (o = {}) => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right', { l
 const shore = (more, look = [B.x, B.y - 1.4]) => [['fade', 'out'], DAY, ['guestHide', false], ['teleport', SHORE17.map, B.x, B.y + 2, 'up'], ['hideNpc', 'c17c_ship'], bd(B.x + 3.4, B.y + 2.6, 'up'), kp('', B.x - 2.4, B.y + 2.6, 'up'), ['look', ...look], ...more, ['fade', 'in'], w(500)];
 const landed = () => [act('cp', CREW.captain.art, SX + 0.6, SY, 'right'), act('uk', CREW.ukio.art, SX - 1.8, SY + 0.4, 'right'), act('om', CREW.omori.art, SX + 3, SY - 0.4, 'left'), act('re', CREW.reel.art, SX + 4.6, SY - 0.2, 'left')];
 const shipScene = () => [
-  ['bgm', null], ...shore([act('sh', 'c12a_ship_done', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x, B.y - 3.6]),
+  ['bgm', null], ...ready('c15c_ship'), ...shore([act('sh', 'monf:c15c_ship@96', SX, SY - 1.6, 'down', { lift: 5, live: 'light' }), ...crew()], [B.x, B.y - 3.6]),
   ...N('船が、空に浮いていた。'), ...S(UK, '船長ー。今日は、空に、\n流されてますー。'), ...S(CA, '見れば、分かるわ！\nいかりを、下ろせーっ！'), ...S(OM, '…下ろした。\nいかりも、浮いた。'),
   ...S(RE, 'そもそも、浮くと申しますのは、\nしずまない事でして…'), ...S(SP, 'オモリさんも、浮いてる！'), ...S(OM, '…生まれて、初めてだ。'), ...N('船の横に、大きな札。\n「荷物　7」'),
   ...S(CA, 'わ、わしが、荷物だと！？', 'しかも、7！\nなぜ、1番ではないのだ！'), ...S(NO, 'そこか。'),

@@ -36,7 +36,7 @@ test('番号の 大地: 所ごとに 色が もどる・村と 地下と 船は 
   assert.ok(pale(b, 43, 40) && pale(b, 24, 31) && pale(b, 44, 47) && pale(b, 33, 68)); on.add(C17C.start); assert.ok(!pale(b, 43, 40) && pale(b, 24, 31)); on.add(C17C_CALLS.river); assert.ok(!pale(b, 44, 47) && pale(b, 33, 68));
   assert.ok(!pale(MAPS.c15c_village, 20, 20)); for (const m of Object.values(MAPS)) { if (!m.c15 || m.under16 || m.id.startsWith('c17')) assert.equal(place17(m, 5, 5), null, m.id); }
   assert.ok(pale(MAPS.c15a_grass, 20, 20)); on.add(C17C.rest); assert.ok(!pale(MAPS.c15a_grass, 20, 20)); on.clear(); assert.ok(!pale(b, 24, 31), '第2幕の 前は いつもの まま');
-  for (const k of CALL17_KEYS) { const { stand: s, zone: z, map } = CALL17[k]; assert.ok(!isBlocked(MAPS[map], s.x, s.y, () => true), `${k} 立てる`); assert.ok(s.x >= z.x && s.x < z.x + z.w && s.y >= z.y && s.y < z.y + z.h, `${k} 線の 中`); assert.equal(place17(MAPS[map], s.x, s.y), k === 'mt' ? 'valley1' : k); }
+  for (const k of CALL17_KEYS) { const { stand: s, zone: z, map } = CALL17[k]; assert.ok(!isBlocked(MAPS[map], s.x, s.y, () => true), `${k} 立てる`); assert.ok(s.x >= z.x && s.x < z.x + z.w && s.y >= z.y && s.y < z.y + z.h, `${k} 線の 中`); assert.equal(place17(MAPS[map], s.x, s.y), k); }
   assert.ok(!isBlocked(MAPS[SHORE17.map], SHORE17.stand.x, SHORE17.stand.y, () => true));
 });
 test('相棒が いない 間: 乗り物は 村の 三本角・もどれば 元どおり', () => {
