@@ -154,9 +154,8 @@ export function updateFace(f, dt) {
   const to = f.qs?.id && f.qs.face && !dark ? 1 : 0;
   f.faceK = Math.max(0, Math.min(1, (f.faceK || 0) + (to ? dt / 1300 : -dt / 900)));
   if (f.faceK <= 0) { f.faceEl?.remove(); f.faceEl = null; return; }
-  const ui = document.getElementById('ui');
   if (!f.faceEl) { f.faceEl = document.createElement('canvas'); f.faceEl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; under(f.faceEl); }
-  const W = ui.clientWidth, H = ui.clientHeight, r = Math.min(2, globalThis.devicePixelRatio || 1), c = f.faceEl;
+  const c = f.faceEl, W = c.clientWidth, H = c.clientHeight, r = Math.min(2, globalThis.devicePixelRatio || 1); // 紙の 大きさで（#ui は、メニューで 十字キーが 出ると せまく なる → 顔が のびた）
   if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
   const g = c.getContext('2d'), k = f.faceK * f.faceK * (3 - 2 * f.faceK);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(r, 0, 0, r, 0, 0);

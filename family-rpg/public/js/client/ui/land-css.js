@@ -103,6 +103,10 @@ const CSS = `
   #ui .gs-face img { max-width: 100%; object-fit: contain; }
 
   /* 遊んでいる 時の 上の ボタン: 数が 多い 時は 2だんに（パーティーの 札の はば〈style.css の .hud-party〉と 分ける） */
+  /* 家族ダンジョンの 中: 上に ならぶ 答えの 札や 主を かくさない ように、仲間の 札は 2列・ボタンは 右上の すみに たてに（小さい 地図の 所。地図は メニューの「マップ」で 見られる） */
+  body.fd-on .hud-map { display: none; }
+  body.fd-on #hud > .hud-btns { flex-flow: column nowrap; align-items: flex-end; right: calc(8px + var(--safe-r)); }
+  body.fd-on #hud > .hud-party { display: grid; grid-template-columns: auto auto; width: max-content; }
   .hud-btns { flex-wrap: wrap; justify-content: flex-end; max-width: 20em; }
 }
 /* 小さい スマホの 横持ち: 右の 見本は 細いので 字を 小さく */

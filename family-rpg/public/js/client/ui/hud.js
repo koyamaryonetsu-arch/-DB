@@ -15,6 +15,7 @@ import { powderLabel } from '../../shared/data/friend-powder.js';
 import { auraLabel } from '../../shared/data/abilities-field27.js';
 import { DEFAULT_STAMPS, STAMP_EDIT, stampMenuItems } from '../../shared/data/stamps.js';
 import { openStampEditor } from './stamps.js';
+import { isFdRunMap } from '../../shared/data/family-dungeon.js';
 
 // 第50回 N7: スタンプは キャラごとに 変えられる（shared/data/stamps.js。STAMPS は はじめの スタンプ）
 export const STAMPS = DEFAULT_STAMPS;
@@ -97,6 +98,7 @@ export class Hud {
       if (hasNewAsk(this.game.me)) this.btns.firstChild?.classList.add('has-new');
       this.ask.update();
       this.fadeObjective();
+      document.body.classList.toggle('fd-on', isFdRunMap(this.game.field.map?.id)); // 家族ダンジョンの 中（ui/land-css.js … 横持ちで 答えの 札を かくさない）
     }
     const f = this.game.field;
     if (!f.map) return;
