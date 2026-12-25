@@ -37,6 +37,7 @@ function buildRiver() {
   trig(m, 'c16b_cross_event', P.crossScene, after(C16B.ice, C16B.cross));
   // 主が 元気に なった あとは、石の 道が きえない
   for (const r of RIVERS16B) for (const [x, y] of r.cells) gate(m, { x, y }, TB.LAVA, TB.STONE1, C16B.act2);
+  m.palFaint = RIVERS16B.map((r) => [r.y0 - 4, r.y1 + 5]); // 石の 道の まわり: 相棒を うすく（道の 入口と 自分が かくれない）
   const quiet = [P.arrive, P.northIn, ...RIVERS16B.flatMap((r) => [r.a, r.b, r.near, r.far])];
   m.zoneAt = (x, y) => ('k'.includes(rows[y]?.[x]) && !near(quiet, x, y, 4) ? tableOr(C16B_TABLE.river, SAFE) : SAFE);
   if (tableOr(C16B_TABLE.river, '')) m.spawnCounts = { [C16B_TABLE.river]: 6 };

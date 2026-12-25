@@ -3,9 +3,9 @@
 //   ・となりの 山に いる 家族には、とどいた 知らせが すぐ 出る
 //   ・待たせない: 使う 物が 台に ない 時は、しばらくすると 相棒が 運んで くる（自分が 送った あとは 早い）。1人でも 必ず 進む
 import { arrowTo } from './qv-scenes.js';
-import { KIND16, SIDE16, inHand16, onTable16, send16, take16, back16, lack16, buddyBring16 } from './pass16.js';
+import { KIND16, SIDE16, inHand16, onTable16, send16, take16, back16, held16, lack16, buddyBring16 } from './pass16.js';
 
-export const WAIT16 = { sent: 14000, idle: 45000 }; // 相棒が 来る まで（送った あと・まだ 送って いない 時）
+export const WAIT16 = { sent: 14000, idle: 45000, far: 120000, stuck: 120000 }; // 相棒が 来る まで（送った あと・まだ 送って いない 時・となりの 山に 家族が いて まだ 送って いない 時 … 家族の 物を 先に 待つ）。stuck … 受けとった 人が この間 ずっと 動かなければ、代わりを 1つ
 const WALK = 2600, NEAR = 2.3, SEE = 7;
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const ART = { ice: 'c16x_ice', ember: 'c16x_ember' };
@@ -15,29 +15,35 @@ export function passTable(side, o) {
   const T = { x: o.at.x + 0.5, y: o.at.y + 0.5 }, get = KIND16[SIDE16[side].gets], give = SIDE16[side].gives;
   const has = (g, f) => !!g.os.char.flags?.[f];
   const waits = (g) => has(g, o.make) && !has(g, o.used);
+  const farSide = SIDE16[side === 'fire' ? 'ice' : 'fire'].maps;
+  const waitMax = (g) => (has(g, o.sent) ? WAIT16.sent : [...g.k.world.sessions.values()].some((m) => m.inWorld && !m.away && m.map?.startsWith(farSide)) ? WAIT16.far : WAIT16.idle);
   const note = (g, k, s, f) => { if (!has(g, f)) k.run([['flag', f], ['sync'], o.obj()], s); };
   const nearT = (s, r = NEAR) => dist(s, T) < r;
   return {
     map: o.map, perHud: true,
     want: (c) => !!c.flags?.[o.start],
-    init(g) { g.st = { wait: 0, walk: null, top: Math.max(0, ...onTable16(g.k.world, side).map((e) => e.i)) }; },
+    init(g) { g.st = { wait: 0, walk: null, still: new Map(), idle: new Set(), top: Math.max(0, ...onTable16(g.k.world, side).map((e) => e.i)) }; },
     liveFor: (g, s) => nearT(s, 5),
     tick(g, dt, k) {
       const st = g.st, w = k.world;
       // 家族から とどいた
       const l = onTable16(w, side), last = l.reduce((a, e) => (e.i > (a?.i || 0) ? e : a), null);
       if (last && last.i > st.top) { if (last.by) { k.sfx('sparkle'); k.pop(T.x, T.y - 1.6, '！', 900); k.say(`${last.by}から、${KIND16[last.k].name}が届いた！`, 4200); } st.top = last.i; }
+      // 受けとった まま 動かない 人（スマホを 置いて どこかへ 行った など）
+      const held = held16(w, side), old = st.still; st.still = new Map();
+      for (const m of held) { const q = old.get(m.charId); st.still.set(m.charId, q && q.x === m.x && q.y === m.y && q.map === m.map ? { ...q, t: q.t + dt } : { x: m.x, y: m.y, map: m.map, t: 0 }); }
+      st.idle = new Set([...st.still].filter(([, q]) => q.t >= WAIT16.stuck).map(([id]) => id));
       // 相棒が 運んで くる
       if (st.walk) {
         st.walk.t += dt;
         if (st.walk.t >= WALK && !st.walk.done) {
-          st.walk.done = true; const it = buddyBring16(w, side);
+          st.walk.done = true; const it = buddyBring16(w, side, st.idle);
           if (it) { st.top = Math.max(st.top, it.i); k.sfx('c15_kyu'); k.pop(T.x, T.y - 1.7, '♪', 900); k.say(`{buddy}が、${get.name}を運んできた！`, 4200); }
         }
         if (st.walk.t > WALK * 2.2) st.walk = null;
         return;
       }
-      if (waits(g) && lack16(w, side)) { st.wait += dt; if (st.wait >= (has(g, o.sent) ? WAIT16.sent : WAIT16.idle)) { st.wait = 0; st.walk = { t: 0 }; } } else st.wait = 0;
+      if (waits(g) && lack16(w, side, st.idle)) { st.wait += dt; if (st.wait >= (st.idle.size ? WAIT16.sent : waitMax(g))) { st.wait = 0; st.walk = { t: 0 }; } } else st.wait = 0;
     },
     use(g, s, p, k) {
       if (dist(p, T) > 1.15 && !nearT(s, 1.45)) return false;
@@ -46,8 +52,7 @@ export function passTable(side, o) {
         const it = send16(w, s); k.sfx('c15d_plop');
         if (it.k === give) {
           k.pop(T.x, T.y - 1.6, 'いってらっしゃい！', 1300); k.say(`${KIND16[give].name}が、となりの山へ運ばれていく`, 3400);
-          const far = SIDE16[side === 'fire' ? 'ice' : 'fire'].maps;
-          for (const m of w.sessions.values()) if (m !== s && m.inWorld && !m.away && m.map?.startsWith(far)) w.send(m, { t: 'toast', text: `${s.char.name}から、${KIND16[give].name}が届いた！\n渡し台を、見てみよう。` });
+          for (const m of w.sessions.values()) if (m !== s && m.inWorld && !m.away && m.map?.startsWith(farSide)) w.send(m, { t: 'toast', text: `${s.char.name}から、${KIND16[give].name}が届いた！\n渡し台を、見てみよう。` });
           note(g, k, s, o.sent);
         } else k.say(`台の上に、${KIND16[it.k].name}を置いた`, 2600);
         return true;
@@ -55,7 +60,7 @@ export function passTable(side, o) {
       if (hand) { const it = back16(w, s); k.sfx('select'); k.say(it.k === give ? `となりの山の台へ、${KIND16[it.k].name}をもどした` : `${KIND16[it.k].name}を、台にもどした`, 2600); return true; }
       const it = take16(w, s, side);
       if (it) { k.sfx('item'); k.say(`${it.by || '{buddy}'}が届けた${get.name}を、受け取った！`, 3400); note(g, k, s, o.got); return true; }
-      k.sfx('click'); k.say(waits(g) ? 'まだ、何も届いていない。\n少し、待っていよう' : 'となりの山と、物を渡し合う台だ', 2600);
+      k.sfx('click'); const who = held16(w, side)[0]; k.say(waits(g) && who ? `${get.name}は、\n${who.char.name}が持っている` : waits(g) ? 'まだ、何も届いていない。\n少し、待っていよう' : 'となりの山と、物を渡し合う台だ', 2600);
       return true;
     },
     objs(g, k) {
@@ -76,7 +81,9 @@ export function passTable(side, o) {
       if (h || !waits(g)) return {};
       if (onTable16(w, side).length) return { t: `${get.name}が、届いている`, s: nearT(s, SEE) ? '調べて、受け取ろう' : `${arrowTo(s, T)}　渡し台へ` };
       if (!nearT(s, SEE + 5)) return {};
-      const max = has(g, o.sent) ? WAIT16.sent : WAIT16.idle;
+      const who = held16(w, side)[0];
+      if (who && !st.idle.has(who.charId) && !st.walk) return { t: `${get.name}は、${who.char.name}が持っている`, s: '一緒に、行ってみよう' };
+      const max = st.idle.size ? WAIT16.sent : waitMax(g);
       return { t: '{buddy}が、荷物を運んでいる', g: st.walk ? 1 : Math.min(1, st.wait / max), c: '#8ae0a0', s: '少し、待っていよう' };
     },
   };

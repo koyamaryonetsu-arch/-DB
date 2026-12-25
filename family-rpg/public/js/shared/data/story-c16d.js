@@ -15,7 +15,7 @@ import { ITEMS } from './items.js';
 import { addItem } from '../stats.js';
 import { C16D_OBJ, objective16d } from './c16d-objective.js';
 import { D } from './story-c15c.js';
-import { gift16 } from './story-c16b.js';
+import { gift16, share16, spoils16 } from './story-c16b.js';
 import { mergeBossHints } from './boss-hints.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
@@ -115,10 +115,10 @@ const ashore = ['call', async (run) => {
   }
 }];
 // 品は しるしと いっしょに わたして、「手に入れた」は 話の おわりに 言う（話の とちゅうで 切れても なくならない・2回 もらえない）
-const give16 = (id, n) => ['call', async (run) => { for (const m of run.everyone) addItem(m.char, id, n); run.world.markDirty(); }];
+const give16 = (...list) => [share16(list), ['call', (run) => { for (const m of run.everyone) for (const [id, n] of list) addItem(m.char, id, n); run.world.markDirty(); }]];
 const told16 = (id, n) => ['call', async (run) => { run.batch.push(['sfx', 'item']); run.say(`${run.who()}は${ITEMS[id].name}を${n}個手に入れた！`); }];
 const darkScene = () => [
-  ...mark(C16D.dark), give16('star_shard', 16), ashore, ['look', W.far.x, W.y1 - 2], w(600), sfx('sparkle'),
+  ...mark(C16D.dark), ...give16(['star_shard', 16]), ashore, ['look', W.far.x, W.y1 - 2], w(600), sfx('sparkle'),
   ...N('振り返ると、暗い沢に\n光る道が、一本できていた。'),
   ...S(CZ, 'だれかが歩いた所が、\n次の人の、道になるんですね。'),
   ...N('ノクトが、最後にわたってきた。\n足跡を、一つ残らずふんで。'),
@@ -209,7 +209,7 @@ const calmScene = (again) => [
   ...N('ドン、ドコ、ドン。', 'だれも、太鼓を打っていない。\n二つの心臓が、打っていた。'),
   ...S(CZ, 'まざってません。\n赤は、赤のままです。', '青は、青のままで。\n…そろってます。'),
   sfx('wind'), ...N('山が、長い長い息をはいた。\nみんなの前髪が、ふわっと浮いた。'),
-  ...mark(C16D.boss), ['item', 'star_shard', 18], ['item', 'silver_shard', 18], obj(), ...nameScene(),
+  ...mark(C16D.boss), ...spoils16(['star_shard', 18], ['silver_shard', 18]), obj(), ...nameScene(),
 ];
 // 地上（谷）で、2つの 山に 2つで 1組の 名前
 const nameScene = () => {
@@ -265,9 +265,9 @@ const doorScene = () => {
     ...S(SP, '…だれか、いますか？'),
     w(3400), sfx('c15_knock'), w(1100),
     ...N('こつん。', '…中からだった。'),
-    ...mark(C16D.act4), w(700), ['chapter', C16D_TITLE.chapter, '完'],
+    ...mark(C16D.act4), ...give16(['star_shard', 20], ['land_shard', 20]), w(700), ['chapter', C16D_TITLE.chapter, '完'],
     ['fade', 'out'], ['remove', 'bd'], ['look'], w(300), ['fade', 'in'], obj(), ['bgm', 'resume'],
-    ['item', 'star_shard', 20], ['item', 'land_shard', 20],
+    told16('star_shard', 20), told16('land_shard', 20),
   ];
 };
 

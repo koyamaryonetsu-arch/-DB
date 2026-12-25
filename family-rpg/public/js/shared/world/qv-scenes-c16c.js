@@ -18,6 +18,7 @@ const lit = (g, i) => (i < 0 ? has(g, C16C.door) : has(g, C16C_LAMPS[i])); // -1
 const next = (g) => LP.findIndex((_, i) => !lit(g, i));
 const spot = (q) => ({ x: q.x + 0.5, y: q.y + 0.5 });
 const close = (q, s, p, r = 1.4) => Math.hypot(q.x + 0.5 - s.x, q.y + 0.5 - s.y) < r || Math.hypot(q.x + 0.5 - p.x, q.y + 0.5 - p.y) < 1;
+const warm = (g, s) => [-1, 0, 1, 2, 3, 4].some((i) => lit(g, i) && close(i < 0 ? F.lamp0 : LP[i], s, s, 2.6)); // ともった 灯りの そば・上の 帯の 文を 読んで いる 間は、分けた 火は へらない
 const full = (st) => FLAME16.t + Math.min(FLAME16.lost, st.lost) * FLAME16.more;
 const SLOPE = {
   map: C16C_MAP.foot, area: [11, 29, 44, 62], perHud: true,
@@ -31,7 +32,7 @@ const SLOPE = {
       const src = !f && [-1, 0, 1, 2, 3, 4].find((i) => lit(g, i) && close(i < 0 ? F.lamp0 : LP[i], s, s, 1.6));
       if (src !== false && src !== undefined) { f = full(st); k.sfx('fire'); k.pop(s.x, s.y - 1.8, 'ぽっ', 700); }
       if (f > 0) {
-        if (n >= 0 && close(LP[n], s, s, 1.5)) { light(g, s, n, k); f = full(st); } else if (st.lost < FLAME16.lost) { f -= dt; if (f <= 0) { f = 0; st.lost++; k.sfx('wind'); k.pop(s.x, s.y - 1.8, 'ふっ…', 1000); k.say(st.lost >= FLAME16.lost ? '火が、消えた…。\n次の火は、もう消えない気がする' : '分けた火が、消えた。\nともった灯りで、もう一度もらおう', 3400); } }
+        if (n >= 0 && close(LP[n], s, s, 1.5)) { light(g, s, n, k); f = full(st); } else if (st.lost < FLAME16.lost && !(g.lineT > 0) && !warm(g, s)) { f -= dt; if (f <= 0) { f = 0; st.lost++; k.sfx('wind'); k.pop(s.x, s.y - 1.8, 'ふっ…', 1000); k.say(st.lost >= FLAME16.lost ? '火が、消えた…。\n次の火は、もう消えない気がする' : '分けた火が、消えた。\nともった灯りで、もう一度もらおう', 3400); } }
       }
       st.fire.set(s.id, f);
     }

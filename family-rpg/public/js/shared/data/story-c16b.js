@@ -11,12 +11,27 @@ import { MONSTERS } from './monsters.js';
 import { ITEMS } from './items.js';
 import { C16B_OBJ, objective16b, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
+import { addItem } from '../stats.js';
+import { partyOf } from '../world/party.js';
 import { make16 } from '../world/pass16.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // ここまでの 文を 読み終わってから しるし（先に 付くと、読む とちゅうで 切れた 時に 場面が とぶ）。品は しるしの すぐ あとに おく（前に おくと 2回、間に 文を はさむと 0回に なる ことが ある）
+// 章の ごほうび（しるしの すぐ あとに おく）: その 場の 人は いつもの「手に入れた！」。同じ パーティーで 章の 土地に いて、その 場に いない 人（となりの 山・話の とちゅう・通信が 切れて いる）にも 同じ 時に 1回だけ
+export const share16 = (list) => ['call', (run) => {
+  const w = run.world, p = partyOf(w, run.owner);
+  for (const id of p?.members || []) {
+    const m = w.sessions.get(id);
+    if (!m?.inWorld || !m.map?.startsWith('c16') || run.everyone.includes(m)) continue;
+    for (const [item, n] of list) addItem(m.char, item, n);
+    w.sendSelf(m);
+    if (!m.away) w.send(m, { t: 'toast', text: `${run.init.char.name}の所から、おすそわけ！\n${list.map(([item, n]) => `${ITEMS[item].name}を${n}個`).join('、')}手に入れた` });
+  }
+  w.markDirty();
+}];
+export const spoils16 = (...list) => [share16(list), ...list.map(([item, n]) => ['item', item, n])];
 export const OTHER_DONE16B = 'c16_act3'; // となりの 山（第3幕）が 終わって いる
 const showMon = (id) => (MONSTERS[id.split('~')[0]] ? [['showMon', id]] : []);
 
@@ -108,7 +123,7 @@ const crossScene = () => [
   ...N('カメは前足で奥を指した。\n何度も、何度も。'),
   ...S(SP, '…だれか、困ってるの？'),
   ['look'],
-  ...mark(C16B.cross), ['item', 'star_shard', 14], obj(),
+  ...mark(C16B.cross), ...spoils16(['star_shard', 14]), obj(),
 ];
 
 // ───── 3 ドロドン ─────
@@ -159,7 +174,7 @@ const calmScene = (again) => [
   ...S(NO, 'ずっと、ふたになってたのか。\n…本人は、知らなかった顔だな。'),
   ...N('ドロドンはそっと\n目をそらした。'),
   ['if', (x) => x.flag(OTHER_DONE16B), bothScene16('fire'), [...S(SP, 'となりの山にも、行ってみよう。\n火種、ちゃんと、届いてるかな。')]],
-  ...mark(C16B.boss), ...mark(C16B.act2), ['item', 'star_shard', 16], ['item', 'silver_shard', 16], obj(),
+  ...mark(C16B.boss), ...mark(C16B.act2), ...spoils16(['star_shard', 16], ['silver_shard', 16]), obj(),
   ['fade', 'out'], ...['dd', 't1', 't2', 'la', 'ki'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
 ];
 // 2つの 山が 両方 終わった（あとに 終わった 方の さいごで 1回）

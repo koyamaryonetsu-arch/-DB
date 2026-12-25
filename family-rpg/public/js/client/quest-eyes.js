@@ -7,9 +7,14 @@ import { visibleMarks, difficultyOf } from '../shared/data/difficulty.js';
 import { askPin } from '../shared/data/subquest-hints.js';
 import { jqSubQuests } from '../shared/data/job-quests.js';
 import { racesOf } from '../shared/data/quests-v2.js';
+import { objectiveSeen } from '../shared/data/c16bc-objective.js'; // 第158回: 2つの 山に 分かれて いる 時
 import { hasKeyItem, itemCount } from '../shared/stats.js';
 
-export const objectiveOf = (game) => (game.visitingLeader?.() ? game.party?.objective : game.me?.objective);
+// 今の 目標の 文（上の 帯・地図の しるし・クエストの 画面・「相談」が 同じ 物を 見る）
+export const objectiveOf = (game) => {
+  const lead = game.visitingLeader?.();
+  return objectiveSeen(lead ? game.party?.objective : game.me?.objective, game.field?.mapId, (f) => !!(lead ? game.worldFlagSet?.has(f) : game.me?.flags?.[f]));
+};
 
 // 出会いクエストの 条件（shared/world/quests-v2.js の meetEnv と 同じ 形。画面に ある ものだけで）
 function meetEnv(game, c, has) {

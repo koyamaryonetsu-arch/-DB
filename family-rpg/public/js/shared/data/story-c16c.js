@@ -11,7 +11,7 @@ import { MONSTERS } from './monsters.js';
 import { C16C_OBJ, objective16c, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
-import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16 } from './story-c16b.js';
+import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16, spoils16 } from './story-c16b.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -103,7 +103,7 @@ const slopeScene = () => [
   ...N('とけた雪の下から\n小さな緑の芽が出ていた。'),
   ...S(SP, 'ずーっと、待ってたんだね。'),
   ...S(NO, '下をふさいでた氷も、とけたな。\n…洞くつか。'),
-  ...mark(C16C.slope), ['item', 'star_shard', 14], obj(),
+  ...mark(C16C.slope), ...spoils16(['star_shard', 14]), obj(),
 ];
 
 // ───── 3 息の 文字の 洞くつ ─────
@@ -188,7 +188,7 @@ const calmScene = (again) => [
   ...S(SP, '…あの文字、大王だったんだ。'),
   ...S(NO, '見えないから、壁に話してたのか。\n…返事が来て、よかったな。'),
   ['if', (x) => x.flag(OTHER_DONE16C), bothScene16('ice'), [...S(SP, 'となりの山にも、行ってみよう。\n氷、ちゃんと、届いてるかな。')]],
-  ...mark(C16C.boss), ...mark(C16C.act3), ['item', 'star_shard', 16], ['item', 'silver_shard', 16], obj(),
+  ...mark(C16C.boss), ...mark(C16C.act3), ...spoils16(['star_shard', 16], ['silver_shard', 16]), obj(),
   ['fade', 'out'], ...['mf', 'bd', 'wl1', 'wl2', 'ki', 'br'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
 ];
 
