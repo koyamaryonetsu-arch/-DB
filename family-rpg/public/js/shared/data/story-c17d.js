@@ -83,7 +83,7 @@ const calmScene = () => [
 const calmDeck = (look, more = [], at) => [['bgm', null], ...deck(look, [bed(true), zr('~calm'), kp('', KH.x, KH.y, 'left'), ...more], at)];
 const namesScene = (cont) => [
   ...(cont ? [] : calmDeck([X, 22])), ...S(ZB, '…あの星に、名前は、\nあるのですか。'), hush(900), sfx('c15b_rustle'), hush(900), ['look', ...EARTH17D], ['bgm', C17D_TRACKS.end], ['names17'], fx('end17_hush'), hush(3400),
-  ...S(SV, '……{buddy}。'), hush(2200), ...mark(C17D.names), obj(),
+  ...S(SV, '……{buddy}。'), hush(2200), ['names17', 'off'], ...mark(C17D.names), obj(),
 ];
 
 // ───── 3 0番の 名前（説明の 文は 出さない）─────
@@ -180,10 +180,11 @@ export function c17dScripts(open) {
     c17d_x_edge: hint('大地が、丸い。\n手を伸ばすと、かくれてしまう。'), c17d_x_flow: hint('星が、すぐ横を通った。\nふっと、温かい風がした。'), c17d_x_star: hint('あの夜、落ちた星だ。\n今は、甲板で、足元を照らしている。'), c17d_x_bed: hint('内側が、ふかふかだ。\n寝返りを打っても、大丈夫な広さ。'), c17d_x_moss: hint('ここだけ、こけが厚い。\nだれかが、かけた毛布みたいだ。'), c17d_x_foot: hint('甲板が、丸くすりへっている。\nずっと、ここに立っていたらしい。'),
     // 物語の あと
     c17d_ship: on((x) => (x.flag(C17D.clear) ? [...home(), ['choice', '船の戸が、開いている。', ['甲板へ、上がる', 'また今度'], [HOP.up(), []]]] : [])), c17d_off: on(() => [['choice', '丘へ、下りる？', ['下りる', '甲板に、いる'], [HOP.off(), []]]]), c17d_x_home: on(() => [...home(), gift16(C17D_GIFT.boushi, 'c17df_boushi', '船の番の、ぼうしを貸してくれた。\n小さなこけが、生えている。')]),
-    c17d_x_names: on(() => [['choice', '星の間に、名前が光っている。', ['見る', 'また今度'], [[['bgm', C17D_TRACKS.end], ['names17'], hush(5000), ['bgm', 'resume']], []]]]),
+    c17d_x_names: on(() => [['choice', '星の間に、名前が光っている。', ['見る', 'また今度'], [[['bgm', C17D_TRACKS.end], ['names17'], hush(5000), ['names17', 'off'], ['bgm', 'resume']], []]]]),
     c17d_x_map: on(() => [fx('stars17', D.zero.x + 0.5, D.zero.y), ['look', X, 20], hush(4200), ['remove', 'stars17'], ['look']]), // 名前の ない 星が、たくさん。それだけ
     c17d_x_1024: hint('花が、植えてある。\n庭師のロボが、水をやっている。'), c17d_x_robo: on(() => [...N('花に、水をやっている。\n花も、おじぎをした。'), gift16(C17D_GIFT.mobile, 'c17bf_mobile', 'お礼に、かざりをくれた。\nふると、星がくるくる回る。')]),
     c17d_x_tags: on(() => [sfx('sparkle'), ...N('「0」と、かすれた古い札が、並んでいる。\n風がふくと、ちりん、と鳴った。'), gift16(C17D_GIFT.brooch, 'c17df_brooch', '下に、もう一枚落ちていた。\nうらに、自分の名前を書いた。')]),
+    c17d_x_feather: hint('草の上に、大きな羽が一枚。\nだれかが、明かりを見に来たらしい。', '風がふくと、羽は、ふわりとゆれた。\n…海のにおいがした。'), // 次の 章の 大鳥の しるし（それだけ。ひろわない・持ち物に しない）
     c17d_x_nobose: hint('「のぼー。」\n…となりが、もう一人分、あいている。'),
     c17d_x_nest: hint('小さな古い毛布が、まくらの上にある。\nよだれのあとが、ついている。'),
     c17d_keeper: on(keeperTalk),

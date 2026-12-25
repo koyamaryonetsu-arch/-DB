@@ -12,7 +12,7 @@ export const C17D_GIFT = { kasa: 'c17d_g1', robo: 'c17d_g2', makura: 'c17d_g3', 
 export const ZERO17 = 'ゼロバン', HOME17 = 'ただいま号';
 // 大地の 名前（この 幕で 家族 みんなで つける。場所では ないので PLACE_KEYS には 入れない ＝ ルーラ・立て札には 出ない）
 if (!LAND.land) LAND.land = { kind: '大地', before: '名もない大地', ideas: ['始まりの大地', 'ただいまの大地', 'ドンドコ大陸', 'のっしのし大陸', 'みんなの大地', '恐竜の国', 'ごはんだよ大陸', 'おかえり大陸', 'こつん大陸', 'もふもふ大陸', 'でっかい足跡島', 'おーいの大地', 'ぽかひや大陸', 'くしゃみ大陸'] };
-// ただいま号が すわって いる 丘（谷の 北西）。at … 船の 足もと / stand … 見上げる 所
-export const HILL17D = { map: C16A_MAP.valley, at: { x: 24, y: 9 }, stand: { x: 24, y: 12 } };
+// ただいま号が すわって いる 丘（谷の 北西）。at … 船の 足もと / stand … 見上げる 所 / feather … 章の あと、大きな 羽が 一枚
+export const HILL17D = { map: C16A_MAP.valley, at: { x: 24, y: 9 }, stand: { x: 24, y: 12 }, feather: { x: 28, y: 12 } };
 // 野営地の 朝。zone … 歩いて 入ると はじまる 所
 export const MORN17D = { map: C15A_MAP.beach, stand: { x: 43, y: 40 }, zone: { x: B.campRect.x - 1, y: B.campRect.y - 1, w: B.campRect.w + 2, h: B.campRect.h }, pot: { x: B.fire.x + 1, y: B.fire.y - 1 } };
