@@ -41,6 +41,9 @@ import { QV_MEET_C15C } from './quests-c15c.js'; // 第153回 第3幕（a24〜a2
 import { PART5_C16B_OPEN } from '../maps/c16b-flags.js';
 import { PART5_C16C_OPEN } from '../maps/c16c-flags.js';
 import { QV_MEET_C16B, QV_MEET_C16C } from './quests-c16.js'; // 第158回
+import { PART5_C17A_OPEN } from '../maps/c17a-flags.js';
+import { PART5_C17B_OPEN } from '../maps/c17b-flags.js';
+import { QV_MEET_C17A, QV_MEET_C17B } from './quests-c17.js'; // 第159回
 import { QV_MEET_C15B } from './quests-c15b.js'; // 第151回 第2幕（a21〜a23）
 // 第142回 Q: 町や 洞窟に 入ると 始まる サブクエスト 12こ（表は quests-b.js。遊びの 中みは world/qv-scenes*.js）
 import { QB_MEET, isQb, qbText } from './quests-b.js';
@@ -167,6 +170,8 @@ if (PART5_C15B_OPEN) QV_MEET.push(...QV_MEET_C15B);
 if (PART5_C15C_OPEN) QV_MEET.push(...QV_MEET_C15C);
 if (PART5_C16B_OPEN) QV_MEET.push(...QV_MEET_C16B); // 第158回: 第2章の より道
 if (PART5_C16C_OPEN) QV_MEET.push(...QV_MEET_C16C);
+if (PART5_C17A_OPEN) QV_MEET.push(...QV_MEET_C17A); // 第159回: 第3章の より道
+if (PART5_C17B_OPEN) QV_MEET.push(...QV_MEET_C17B);
 QV_MEET.push(...QB_MEET);
 export const QV_MEET_BY_ID = Object.fromEntries(QV_MEET.map((q) => [q.id, q]));
 export const QV_MEET_BY_PLACE = Object.fromEntries(QV_MEET.map((q) => [q.place, q]));
