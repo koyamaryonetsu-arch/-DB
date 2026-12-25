@@ -18,7 +18,7 @@ import { abilityLabel } from '../ability-label.js';
 import { learnedAbilities, comboUnlocked, hiraAllowed, hiraRelated, partyJobSet } from '../stats.js';
 import { HIRAMEKI, hiraRatio } from './hirameki.js';
 import { CH2_STEPS, CH2_STORY_SCRIPTS, CH2_SCRIPTS } from './story-ch2.js';
-import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3 } from './story-ch3.js';
+import { CH3_STEPS, CH3_STORY_SCRIPTS, CH3_SCRIPTS, elderCh3, byeLeft, dragonRest } from './story-ch3.js';
 import { CH4_STEPS, CH4_STORY_SCRIPTS, CH4_SCRIPTS, elderCh4 } from './story-ch4.js';
 import { CH5_STEPS, CH5_STORY_SCRIPTS, CH5_SCRIPTS, CH5_TOWN_LINES, elderCh5 } from './story-ch5.js';
 // 第2部 第6章「時の砂時計」Step 1・2（story-ch6.js）
@@ -643,7 +643,7 @@ Object.assign(SCRIPTS, CH3_SCRIPTS);
 // 第4章「砂の海にしずむ星」（story-ch4.js）。第3章クリアの あとの 長老ハクゲンから はじまる
 Object.assign(SCRIPTS, CH4_SCRIPTS);
 const elderCh3Village = SCRIPTS.c3_elder;
-SCRIPTS.c3_elder = (x) => (x.flag('c3_clear') ? elderCh4(x) : elderCh3Village(x));
+SCRIPTS.c3_elder = (x) => (byeLeft(x) ? dragonRest(x) : x.flag('c3_clear') ? elderCh4(x) : elderCh3Village(x));
 // 夜の 人（night.js）と、風のさいだんの 笛の イベント（sky.js）
 Object.assign(SCRIPTS, NIGHT_SCRIPTS);
 Object.assign(SCRIPTS, skyScripts(SCRIPTS));

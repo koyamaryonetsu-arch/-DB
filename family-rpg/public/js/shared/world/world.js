@@ -65,6 +65,7 @@ import { migrateCmdOffAll } from '../cmd-off.js';
 // 第118回 R2（K1）: なくした 作戦（じゅもんせつやく）の 読みかえ
 import { migrateTacticsAll } from '../ai.js';
 import { repairObjective } from '../data/progress.js';
+import { rejoinYukina } from '../data/story-ch3.js';
 import { wagonLook } from './wagon.js';
 import { medalSearchSteps, medalChestSteps } from './casino.js';
 import { ensureTmClears } from '../data/casino-tier.js';
@@ -1519,6 +1520,7 @@ function normalizeChar(c) {
   // 目標の 文が 古い 版の まま・からっぽ なら、ストーリーの すすみぐあいから なおす（progress.js）
   repairObjective(c);
   ensureCompanions(c);
+  rejoinYukina(c); // 竜の門の 所で 切れて ユキナが いない（story-ch3.js）
   // 第71回: 前の「使わない技」（autoOff）を「命令の一覧に出さない技」（cmdOff）にも うつす（1回だけ。shared/cmd-off.js）
   // 第118回 R2（M4）: 2つを 1つの「使わない 技」に そろえる（どちらかで オフ だった 技は オフ）
   migrateCmdOffAll(c);
