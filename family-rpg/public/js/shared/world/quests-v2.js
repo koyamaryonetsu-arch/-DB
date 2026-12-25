@@ -297,10 +297,10 @@ QV_HOOKS.wantedWin = async (run, w) => {
   mapState(world, w.map).symbols.delete(wantedSymId(w));
   const t = tierNow(c, w);
   const before = tierCleared(c, w), first = !tierBeaten(c, w, t);
-  await run.runSteps(wantedRewardSteps(w, first, t));
-  // クリアした 数・飛ばした 段（ごほうびの だいほんの 中で「おわった」フラグが 立つ 前の 数は before に）
+  // クリアした 数・飛ばした 段は ごほうびを わたす 前に 書く（わたした あとの 返事待ちで サーバーが 落ちても、ごほうびと おなじ セーブに 入る）
   tierWin(c, w, t, before);
   setQv(c, qvKey(w.id, 'k'), 0);
+  await run.runSteps(wantedRewardSteps(w, first, t));
   // まれに 仲間に なりたがる（伝説・幻は ごほうびで かならず 仲間が 来るので 出さない）
   const gift = first && wantedTierReward(w, t)?.friend;
   if (!gift && !c.flags?.[qvFlag.friend(w.id)] && MONSTER_FRIENDS[w.base] && world.rng.chance(QV_BEFRIEND)) await run.runSteps(befriendSteps(w));
