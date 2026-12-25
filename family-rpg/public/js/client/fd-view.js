@@ -3,6 +3,7 @@
 import { el } from './ui/dom.js';
 import { personArt, personFine } from './battle-mon-state.js';
 
+// はねるのは 絵だけ（名前は 止めて おく … となりと 重ならない・読みやすい）
 // .tight … 4人から 1列に ならぶ 時: 名前を 3だんずらしに（8文字の 名前どうしが 重ならない）
 const CSS = `
 .fd-photo { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; justify-content: center; background: rgba(20, 30, 70, 0.55); animation: fdin 0.35s ease-out; }
@@ -12,13 +13,16 @@ const CSS = `
 .fd-photo .fp-flags { position: absolute; inset: 0 0 auto; width: 100%; height: 20%; }
 .fd-photo .fp-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) rotate(-3deg); font-size: clamp(30px, 11vmin, 64px); font-weight: 900; letter-spacing: 0.06em; color: #ff5a4d; white-space: nowrap; -webkit-text-stroke: 0.16em #fff; paint-order: stroke fill; text-shadow: 0 0.1em 0 rgba(120, 50, 30, 0.35); }
 .fd-photo .fp-row { position: absolute; left: 0; right: 0; bottom: 4%; z-index: 2; display: flex; align-items: flex-end; justify-content: center; }
-.fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; animation: fdhop 0.7s ease-in-out infinite alternate; }
-.fd-photo .fp-p canvas { width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
+.fd-photo .fp-p { display: flex; flex-direction: column; align-items: center; margin: 0 -1%; }
+.fd-photo .fp-p canvas { animation: fdhop 0.7s ease-in-out infinite alternate; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(0 4px 0 rgba(40, 90, 40, 0.35)); }
+.fd-photo .fp-p:nth-child(2n) canvas { animation-delay: -0.23s; }
+.fd-photo .fp-p:nth-child(3n) canvas { animation-delay: -0.46s; }
+.fd-photo .fp-row.back canvas { animation-delay: -0.6s; }
 .fd-photo .fp-boss { position: absolute; right: 0; bottom: 34%; width: 27%; transform: rotate(-8deg); z-index: 1; }
 .fd-photo.many .fp-card { aspect-ratio: 0.76; }
 .fd-photo.many .fp-row.back { bottom: 45%; z-index: 1; }
 .fd-photo.many .fp-row.two .fp-p { margin: 0 4%; }
-.fd-photo.many .fp-row:not(.two) .fp-p:nth-child(even) .fp-name { transform: translateY(1.45em); }
+.fd-photo.many .fp-row:not(.two) .fp-p:nth-child(even) .fp-name { transform: translateY(1.6em); }
 .fd-photo.many .fp-row:not(.back) { bottom: 2.5%; }
 .fd-photo.many .fp-row:not(.two) { bottom: 7%; }
 .fd-photo.many .fp-title { top: 6%; }
@@ -33,8 +37,8 @@ const CSS = `
 .fd-photo .fp-c { position: absolute; top: -6%; width: 10px; height: 14px; animation: fdfall linear infinite; }
 .fd-photo.tight .fp-row { bottom: 16%; }
 .fd-photo.tight .fp-name { padding: 0 0.35em; }
-.fd-photo.tight .fp-p:nth-child(3n+2) .fp-name { transform: translateY(1.45em); }
-.fd-photo.tight .fp-p:nth-child(3n) .fp-name { transform: translateY(2.9em); }
+.fd-photo.tight .fp-p:nth-child(3n+2) .fp-name { transform: translateY(1.6em); }
+.fd-photo.tight .fp-p:nth-child(3n) .fp-name { transform: translateY(3.2em); }
 @keyframes fdin { from { opacity: 0; } }
 @keyframes fdpop { from { transform: scale(0.5) rotate(-6deg); } }
 @keyframes fdhop { from { transform: translateY(0); } to { transform: translateY(-7%); } }
@@ -59,7 +63,7 @@ export function noteFdPhoto(f, ph) {
   css();
   const best = ph.bt?.[f.game.me?.id]; // 自分の いちばん 速い タイム（ない 時は 何も 出さない）
   const n = ph.p.length, back = backRow(n, innerWidth, innerHeight), wide = back ? 28 : Math.min(30, 80 / n), slots = [];
-  const people = ph.p.map((p, i) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%`, animationDelay: `${-i * 0.23}s` } }, s, el('div', { class: 'fp-name', text: p.n })); });
+  const people = ph.p.map((p) => { const s = slot(p); slots.push(s); return el('div', { class: 'fp-p', style: { width: `${wide}%` } }, s, el('div', { class: 'fp-name', text: p.n })); });
   const boss = slot({ mon: ph.art }); slots.push(boss);
   const pic = el('div', { class: 'fp-pic' }, el('div', { class: 'fp-sun' }), el('div', { html: flags() }), el('div', { class: 'fp-boss' }, boss),
     ...Array.from({ length: 34 }, (_, i) => el('i', { class: 'fp-c', style: { left: `${(i * 37) % 100}%`, background: COLORS[i % 6], animationDuration: `${2.6 + (i * 7 % 10) / 5}s`, animationDelay: `${-(i * 13 % 30) / 10}s` } })),
