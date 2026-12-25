@@ -33,8 +33,15 @@ test('庭の うその 空: つぎ目は 近くへ 行った 時だけ。空の 
   const { drawB17 } = await import('../public/js/client/render/c17b-air.js'), n = (y) => { const log = [], f = { map: MAPS.c17b_garden, time: 0, clock17: 0, me: { x: 24, y }, skyFx: { quality: 1 }, hasFlag: () => false, actors: new Map() }; drawB17(f, ctxOf(log), (a, b) => ({ x: 195 + (a - 24) * 32, y: 480 + (b - y) * 32, k: 32 }), 390, 844); return log.filter((q) => q[0] === 'drawImage').length; };
   assert.equal(n(45), 0); assert.equal(n(28), 1); assert.equal(n(8), 2);
 });
+test('昔の 夜・走る 道・白い 空: かく 回数が 少ない・点めつしない・白い 空でも 主人公の 上まで', async () => {
+  const { drawB17 } = await import('../public/js/client/render/c17b-air.js'), kit = (id, me, flags, acts = [], night = null) => ({ map: MAPS[id], time: 0, clock17: 0, me, vw: 390, vh: 844, nightOverride: night, skyFx: { quality: 1 }, hasFlag: (k) => flags.includes(k), actors: new Map(acts.map((a) => [a, {}])) });
+  const run = (f) => { const log = [], y = []; const g = new Proxy({ globalAlpha: 1 }, { get: (o, k) => (k in o ? o[k] : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { if (/^(drawImage|fillRect|fill)$/.test(String(k))) log.push([k, o.globalAlpha]); if (k === 'fillRect') y.push(a[1] + a[3]); }), set: (o, k, v) => { o[k] = v; return true; } }); drawB17(f, g, (a, b) => ({ x: 195 + (a - f.me.x) * 32, y: 540 + (b - f.me.y) * 32, k: 32 })); return { n: log.length, low: Math.max(0, ...y.filter((v) => v < 844)) }; };
+  for (const night of [true, false]) assert.ok(run(kit('c17b_past', { x: 12, y: 16 }, [], [], night)).n <= 60);
+  const F = [C17B.found, C17B.guess, C17B.last, C17B.wake], a = kit('c17b_cradle', { x: 49, y: 74 }, F); let most = 0; for (let t = 0; t < 9000; t += 100) { a.time = t; most = Math.max(most, run(a).n); } console.log(`# 走る 道 ${most}`); assert.ok(most <= 230, `${most}`);
+  const w = kit('c17a_iron', { x: 31, y: 27 }, [], ['white17']); run(w); w.clock17 = 5000; assert.ok(run(w).low < 540 - 60, '主人公の 頭より 上'); const o = kit('c17a_iron', { x: 31, y: 27 }, [], ['open17']); run(o); for (let t = 0; t < 7000; t += 200) { o.clock17 = t; assert.ok(run(o).n <= 8); }
+});
 test('1024番の ゆりかごと、入ろうと する 相棒・庭の 小物: はしで 切れない・灯りの 有る 無しで ちがう 絵', async () => {
   const { paintC17bxSpecial, C17BX_SPECIALS } = await import('../public/js/client/render/c17bx-npc-art.js'), key = (p) => p.px.join('').length + p.px.filter(Boolean).join('').slice(0, 4000);
-  for (const k of C17BX_SPECIALS.filter((n) => /_(bed|try|garden|bug|dust|armtree)/.test(n))) for (const g of [0, 1]) { const p = paintC17bxSpecial(k, 'down', g).done; assert.ok(p.res >= 4); let e = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[y * p.w + p.w - 1]; assert.equal(e, 0, k); }
+  for (const k of C17BX_SPECIALS.filter((n) => /_(bed|try|garden|bug|dust|armtree|boat|nest|rock|star|clod)/.test(n))) for (const g of [0, 1]) { const p = paintC17bxSpecial(k, 'down', g).done; assert.ok(p.res >= 4); let e = 0; for (let x = 0; x < p.w; x++) e += !!p.px[x]; for (let y = 0; y < p.h; y++) e += !!p.px[y * p.w] + !!p.px[y * p.w + p.w - 1]; assert.equal(e, 0, k); }
   assert.notEqual(key(paintC17bxSpecial('c17bx_bed', 'down', 0).done), key(paintC17bxSpecial('c17bx_bed_on', 'down', 0).done));
 });
