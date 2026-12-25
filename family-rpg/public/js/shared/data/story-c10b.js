@@ -488,6 +488,7 @@ function pedSteps(color, old, act2Obj) {
   const name = so ? '青' : '白';
   return (x) => {
     if (x.flag(C10B.act2)) return N(`${name}の台が、優しく光っている。`);
+    if (x.flag(placed) && x.flag(other)) return endScene(act2Obj); // 2つ 置いた すぐ あとに 切れた
     if (x.flag(placed)) return N(`${name}の台が、光っている。\n（もうひとつの音を、まだ、待っている）`);
     if (!x.flag(C10B.start) || !x.flag(note)) return old ? old(x) : [];
     const put = [['sfx', 'sparkle'], ['flag', placed], ['sync'], ...N(`${name}の台に、星の音（${so ? 'ソ' : 'ラ'}）を、置いた。\n${name}の台が、ぽうっと、光った！`)];
