@@ -286,6 +286,21 @@ const ROOF = {
   sand: ['#d8b47a', '#a8844a', '#f0d6a2'], clay: ['#c8703a', '#9a4e22', '#e8986a'], canvas: ['#e8dcc4', '#bba98a', '#fff4e0'],
 };
 
+// 2D の 足もとの かげ: SHADE_BAR より 広い 絵（大きな 魔物・相棒・乗り物・馬車）は、横線に 見えない ように ふちの やわらかい だ円（第158回）
+//   だ円の 絵は 1まいだけ 作り、のばして つかう。ふつうの 人（はば 8）は これまでの 四角の まま
+const SHADE_BAR = 12;
+let shadeArt = null;
+function softShade() {
+  if (shadeArt) return shadeArt;
+  const c = makeCanvas(128, 64), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [at, a] of [[0, 0.26], [0.55, 0.24], [0.8, 0.12], [0.93, 0.03], [1, 0]]) g.addColorStop(at, `rgba(0,0,0,${a})`);
+  x.scale(1, 0.5);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  c.res = 99; // drawFine が いつも なめらかに のばす
+  return (shadeArt = c);
+}
+
 export class Field {
   constructor(game) {
     this.game = game;
@@ -1963,9 +1978,12 @@ export class Field {
     const py = Math.round(y * TS - h + 3 - camY);
     // かげ（sw … こまかい 乗り物の、はみ出す つばさなどを のぞいた はば）
     if (shadow) {
-      const sw = c.sw || w;
-      this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      this.ctx.fillRect(Math.round(px + (w - sw) / 2) + 4, py + h - 3, sw - 8, 2);
+      const sw = (c.sw || w) - 8, sx = Math.round(px + (w - (c.sw || w)) / 2) + 4, sy = py + h - 3;
+      if (sw > SHADE_BAR) this.drawFine(softShade(), sx - sw * 0.1, sy + 1 - sw * 0.18, sw * 1.2, sw * 0.36);
+      else {
+        this.ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        this.ctx.fillRect(sx, sy, sw, 2);
+      }
     }
     this.drawFine(c, px, py, w, h);
   }
