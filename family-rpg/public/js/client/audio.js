@@ -907,6 +907,8 @@ export class GameAudio {
       case 'click': T(1400, 0.03, { vol: 0.1, type: 'square' }); this.noise(0.04, { vol: 0.2, from: 3000, to: 1200 }); T(180, 0.06, { vol: 0.1, delay: 0.03, type: 'triangle' }); break;
       case 'fall': T(900, 0.7, { vol: 0.1, slide: 120, type: 'triangle' }); this.noise(0.6, { vol: 0.2, type: 'bandpass', from: 1800, to: 300, q: 2 }); break;
       default:
+        // 第159回: 台本の ['sfx', 'tone:高さ:長さ']（野営地の 風鈴。qv-scene-view.js の playQs と おなじ 音）
+        if (String(id).startsWith('tone:')) { const [, hz, dur] = id.split(':').map(Number); T(hz, dur || 0.4, { type: 'triangle', vol: 0.2, attack: 0.02 }); T(hz * 2, dur || 0.4, { type: 'sine', vol: 0.05, attack: 0.02 }); break; }
         // 第26回の 職業の 看板の技の 音（sfx-r26.js）
         if (SFX_R26[id]) SFX_R26[id](this, T);
         // 第27回に 作り直した 呪文・特技の 音（sfx-r27.js）

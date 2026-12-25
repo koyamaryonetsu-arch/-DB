@@ -98,6 +98,7 @@ import { attachC16d } from './c16d.js'; // 第158回: 第2章 第4幕「燃え�
 import { attachC17b } from './c17b.js'; // 第159回: 第3章 第2幕「ねむる卵の船」
 import { attachC17c } from './c17c.js'; // 第159回: 第3章 第3幕「名前が消える朝」
 import { attachC17a } from './c17a.js'; // 第159回: 第3章 第1幕「とびらの中」（第2章 第4幕の とびらから）
+import { attachC17Side } from './c17side.js'; // 第159回: 第3章の より道（野営地の 風鈴）
 import { attachC16Side } from './c16side.js'; // 第158回: 第2章の より道（発見帳のつづき・溶岩すべりの 川）
 import { attachC15b } from './c15b.js'; // 第151回: 第2幕「草の海」
 
@@ -458,7 +459,7 @@ function buildMaps() {
   // 第5部 第1章 第1幕: 遠い 海・はじまりの 海岸・草の 海の 入口・貝がらの どうくつ・まつりの 村の 大きな 葉（maps/c15a.js。第4部の あと）
   attachC15a(maps);
   attachC15b(maps);
-  attachC15c(maps); attachC15d(maps); attachC16a(maps); attachC16b(maps); attachC16c(maps); attachC16d(maps); attachC16Side(maps); attachC17a(maps); attachC17b(maps); attachC17c(maps); /* ← 第2章の 地図が ぜんぶ できた あとに */ // 第3幕: 太鼓の 村・船の 入江（maps/c15c.js）
+  attachC15c(maps); attachC15d(maps); attachC16a(maps); attachC16b(maps); attachC16c(maps); attachC16d(maps); attachC16Side(maps); attachC17a(maps); attachC17b(maps); attachC17Side(maps); attachC17c(maps); /* ← 第2章の 地図が ぜんぶ できた あとに */ // 第3幕: 太鼓の 村・船の 入江（maps/c15c.js）
   // 第2幕: 草の 海・首長の 背中・渡り鳥の 岩・丸い 所（maps/c15b.js）
   // 夜の 町・村（夜だけ 出る 人・夜は 家に 帰る 人）
   addNightNpcs(maps);

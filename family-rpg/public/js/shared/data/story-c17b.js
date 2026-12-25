@@ -20,6 +20,9 @@ const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, KP = KP17, KZ = KAZO17, SV = SHIP17, RB = 'ロボット';
 const { iron: IRON, room: ROOM } = C17A_MAP, { cradle: HALL, garden: YARD } = C17B_MAP;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の sync … そこまでの 話を 見おわってから 印を つける（先に つくと、話の とちゅうで つぎの 遊びや 人が 出て しまう）
+// 印と 品は 1つの まとまり（印の すぐ 後に 品。間に sync・文を はさまない ＝ どこで 切れても、品は ちょうど 1回）
+const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, ...items.map(([id, n]) => ['item', id, n]), ['sync']];
+const wonMark = (f) => [['flag', f], ['sync']]; // 戦いに 勝った すぐ 後（前に sync を おかない ＝ 直後に 切れても、戦い なおしに ならない）
 const w = (ms) => ['wait', ms], hush = (ms) => ['wait', ms, true], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const bd = (x, y, dir = 'down', mood = '') => act('bd', `c15_buddy_5${mood ? `_${mood}` : ''}`, x, y, dir);
@@ -246,7 +249,7 @@ const countAgain = () => [
   ...S(SP, '得意！'),
 ];
 const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
-const fight = () => [...showMon(C17B_BATTLE.kazo), ['battle', C17B_BATTLE.kazo], ['showMon', null], ...mark(C17B_MARK.won), ...calmScene()];
+const fight = () => [...showMon(C17B_BATTLE.kazo), ['battle', C17B_BATTLE.kazo], ['showMon', null], ...wonMark(C17B_MARK.won), ...calmScene()];
 const calmScene = () => [
   ['bgm', null], ...kazoStage('~dizzy'),
   ...S(KZ, '4…。9…。…こんにちは。\n……数じゃ、ないのが、出ました。'),
@@ -261,8 +264,7 @@ const calmScene = () => [
   ['face', 'bd', 'right'], mv('bd', G.x + 6, Z[1] + 1.4, 3.4), ...N('もう一度、横切った。'),
   ...S(KZ, '竜が……。　すう。'),
   ...S(NO, '二ひきめで、寝たぞ。'),
-  ['item', 'star_shard', 18], ['item', 'silver_shard', 18], ['item', 'star_shard', 20], ['item', 'land_shard', 20],
-  ...mark(C17B.calm),
+  ...gain(C17B.calm, [['star_shard', 18], ['silver_shard', 18], ['star_shard', 20], ['land_shard', 20]]),
 ];
 
 // ───── 6 船が 起きる ─────

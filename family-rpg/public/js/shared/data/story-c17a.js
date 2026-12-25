@@ -19,6 +19,9 @@ const N = (...lines) => lines.map((l) => ['say', null, l]);
 const SP = SPICA_NAME, NO = 'ノクト', CZ = C15A_CHIZU, KP = KP17, WHO = '？？？', PK = PIKA17, RB = 'ロボット';
 const { iron: IRON, room: ROOM } = C17A_MAP, DOOR = C16D_MAP.door;
 const mark = (f) => [['sync'], ['flag', f], ['sync']]; // 前の sync … そこまでの 話を 見おわってから 印を つける（先に つくと、話の とちゅうで つぎの 遊びや 人が 出て しまう）
+// 印と 品は 1つの まとまり（印の すぐ 後に 品。間に sync・文を はさまない ＝ どこで 切れても、品は ちょうど 1回）
+const gain = (f, items, show = []) => [['sync'], ['flag', f], ...show, ...items.map(([id, n]) => ['item', id, n]), ['sync']];
+const wonMark = (f) => [['flag', f], ['sync']]; // 戦いに 勝った すぐ 後（前に sync を おかない ＝ 直後に 切れても、戦い なおしに ならない）
 const w = (ms) => ['wait', ms], sfx = (n) => ['sfx', n];
 const act = (id, sprite, x, y, dir = 'down', o = {}) => ['actor', id, { sprite, x, y, dir, ...o }];
 const bd = (x, y, dir = 'down') => act('bd', 'c15_buddy_5', x, y, dir);
@@ -211,7 +214,7 @@ const blanketEnd = () => [
     if (run.aborted) return;
     await run.runSteps([['look', ST.x + 0.5, ST.y - 0.4], ...family(run).flatMap((_, i) => S(KP, `${i + 1}番。上手です。`)), ...S(KP, '10番。…足音が、大きいです。'), ...S(NO, '数えるな、そんな物まで。'), ...row.map((_, i) => ['remove', `rb${i}`])]);
   }],
-  ...mark(C17A.blanket), ['item', 'star_shard', 18], ...clean(), w(300), sfx('c15b_rustle'), ['look'], obj(), ['bgm', 'resume'],
+  ...gain(C17A.blanket, [['star_shard', 18]]), ...clean(), w(300), sfx('c15b_rustle'), ['look'], obj(), ['bgm', 'resume'],
 ];
 
 // ───── 4 ピカピカン ─────
@@ -242,7 +245,7 @@ const pikaAgain = () => [
   ...S(CZ, '作戦の言葉とは、思えません。'),
 ];
 const showMon = (id) => (MONSTERS[id] ? [['showMon', id]] : []);
-const fight = () => [...showMon(C17A_BATTLE.pika), ['battle', C17A_BATTLE.pika], ['showMon', null], ...mark(C17A_MARK.calm), ...cleanScene()];
+const fight = () => [...showMon(C17A_BATTLE.pika), ['battle', C17A_BATTLE.pika], ['showMon', null], ...wonMark(C17A_MARK.calm), ...cleanScene()];
 const cleanScene = () => [
   ['bgm', null], ...pikaStage(pk('_clean')),
   sfx('sparkle'), ...N('ぴかぴかのみんなに、囲まれて\n丸い顔が、いくつも映っている。', '鼻の頭に、よごれが一つ。'),
@@ -258,8 +261,7 @@ const cleanScene = () => [
   sfx('c15b_rustle'), kp('', Q.x - 1.4, Q.y + 0.9, 'right'), pk('_sleep'), ...N('ふわり。'),
   w(900), ...S(PK, '……。'), w(900), ...S(PK, '……すう。'),
   ...S(NO, '早いな。'),
-  ['item', 'star_shard', 18], ['item', 'silver_shard', 18],
-  ...mark(C17A.pika), ['fade', 'out'], ['remove', 'pk'], ...clean(), ['look'], ['fade', 'in'], obj(), ['bgm', 'resume'],
+  ...gain(C17A.pika, [['star_shard', 18], ['silver_shard', 18]]), ['fade', 'out'], ['remove', 'pk'], ...clean(), ['look'], ['fade', 'in'], obj(), ['bgm', 'resume'],
 ];
 const pikaEvent = (x) => (x.flag(C17A_MARK.calm) ? cleanScene() : [...(x.flag(C17A_MARK.seen) ? pikaAgain() : pikaScene()), ...fight()]);
 
@@ -308,8 +310,7 @@ const tuckScene = () => [
   ...S(NO, '（…寝てても、数えるのか）'),
   ...S(SP, '（でも、今。名前、言ったよ）'),
   w(700), ['chapter', C17A_TITLE.act, 'クリア！'],
-  ['fade', 'out'], ['remove', 'kp'], ['remove', 'um'], ['look'], ...mark(C17A.act1), w(400), ['fade', 'in'], obj(), ['bgm', 'resume'],
-  ['item', 'star_shard', 20], ['item', 'land_shard', 20],
+  ['fade', 'out'], ['remove', 'kp'], ['remove', 'um'], ['look'], ...gain(C17A.act1, [['star_shard', 20], ['land_shard', 20]], [w(400), ['fade', 'in']]), obj(), ['bgm', 'resume'],
 ];
 
 // ───── あとの ひとこと・調べられる 物 ─────
