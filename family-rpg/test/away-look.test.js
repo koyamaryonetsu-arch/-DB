@@ -7,10 +7,10 @@ import { Field3D } from '../public/js/client/render/field3d.js';
 import * as THREE from '../public/vendor/three.min.js';
 
 const canvas = { width: 16, height: 24 };
-function stage() {
+function stage(map = {}) {
   let list = [];
   const r = {
-    field: { entities3d: () => list }, sprites: new Map(), scene: new THREE.Scene(), tmp: new THREE.Vector3(), camera: new THREE.PerspectiveCamera(),
+    field: { map, entities3d: () => list }, sprites: new Map(), scene: new THREE.Scene(), tmp: new THREE.Vector3(), camera: new THREE.PerspectiveCamera(),
     shadows: { count: 0, setMatrixAt() {}, instanceMatrix: {} }, floorAt: () => 0, hiddenByRoof: () => false, tex: (c) => (c.t ||= {}),
   };
   r.camera.position.set(0, 10, 10);
@@ -40,6 +40,12 @@ test('切れて いる 家族: うすく のこる・つながったら もと�
   at = draw(one('sky:bird', { alpha: 0.6 }));
   assert.equal(at('sky:bird').material.alphaTest, 0.5);
   assert.equal(at('sky:bird').material.depthWrite, true);
+});
+
+test('第5部の 地図（一色の 影）でも、切れて いる 家族は うすく のこる', () => {
+  const at = stage({ _render: { under: true } })(one('p:1', { ...paleOf(0.45), lift: 0.5, ghost: '#ffd66b' }));
+  assert.ok(seen(at('p:1')));
+  assert.equal(at('p:1').material.opacity, 0.45);
 });
 
 test('さかさのピラミッド: ちがう 向きの 家族と 宝箱も、2D と おなじ こさで のこる', () => {
