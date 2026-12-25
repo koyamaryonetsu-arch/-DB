@@ -103,6 +103,9 @@ const RES_HI_MAX_PX = 2.4e6; // これより おおきい がめんは 4ばい�
 // 人の 絵を res 8 で 出す とき（render/hero-cache.js）は、がめんの ほんとうの 画素に そろえる（スマホなら 6ばい）
 const RES_FINE_MAX = 8, RES_FINE_MAX_PX = 3.2e6;
 
+// 2.5D で うすく 見せる 絵（切れて いる 家族・さかさのピラミッドの ちがう 向きの 家族と 宝箱）。faint … render/field3d.js が まるごと 消さない（第158回）
+export const paleOf = (alpha) => (alpha < 1 ? { alpha, faint: true } : { alpha });
+
 const spriteCache = new Map();
 function charSprite(key, opts, dir, frame) {
   const k = `${key}|${dir}|${frame}`;
@@ -1664,7 +1667,7 @@ export class Field {
     const hasF = (f) => this.hasFlag(f);
     for (const ch of m.chests) {
       if (!condOk(ch.show, hasF) || this.chestGone(ch)) continue;
-      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, alpha: c9cChestAlpha(this, ch) });
+      out.push({ key: 'c:' + ch.id, canvas: chestCanvas3d(!!this.game.me?.chests?.[ch.id]), x: ch.x + 0.5, y: ch.y + 0.8, anchor: 1, shadowScale: 1.3, ...paleOf(c9cChestAlpha(this, ch)) });
     }
     for (const fc of this.fchests) out.push({ key: 'f:' + fc.id, canvas: chestCanvas3d(false), x: fc.x + 0.5, y: fc.y + 0.8, anchor: 1, shadowScale: 1.3 });
     // お店の かんばん（かべの まえに うかべる。なかに いる たてものの かんばんは かくす）
@@ -1719,7 +1722,7 @@ export class Field {
         : oVeh ? this.vehicleSprite(oVeh, o.look, o.job, o.eq, o.dir, 'p:' + o.sid, o.moving)
           : this.personSprite('p:' + o.sid, o.look, o.job, o.dir || 'down', o.moving, o.eq);
       if (raftAt9c(this, o.x, o.y)) out.push(raftEntity9c(this, 'raft:' + o.sid, o.x, o.y)); // 第92回 A班: いかだ
-      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, ...(m15 ? { lift: m15 } : {}), alpha: o.away ? 0.45 : c9cOtherAlpha(this, o), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
+      out.push({ key: 'p:' + o.sid, canvas: oc, x: o.x, y: o.y, ...(m15 ? { lift: m15 } : {}), ...paleOf(o.away ? 0.45 : c9cOtherAlpha(this, o)), ghost: mate ? '#ffd66b' : null, ...(oShip ? SHIP3D : {}), ...(oVeh ? { shadowScale: vehicleShadow(oVeh) } : {}) });
       o.fl.forEach((f, i) => {
         if (this.stageView || (this.hideGuests && f.guest)) return;
         if (oVeh) return;
