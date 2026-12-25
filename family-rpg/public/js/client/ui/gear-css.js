@@ -53,9 +53,12 @@ const CSS = `
 /* 部位の 札・比べる 札: わくの 下に 名前（わくより 広く） */
 .gt-out { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-width: 0; }
 .gt-out > .gt { flex: 1 1 0; min-height: 0; width: var(--tw, 62px); }
-.gt-out > .gt-nm { align-items: flex-start; padding-top: 3px; min-height: calc(2.36em + 3px); text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 4px #000; }
+/* 「★5 よろい」が 1行に 入る 字の 大きさ（文字を 大きく する 設定でも） */
+.gt-out .gt-star, .gt-out .gt-slot { font-size: min(calc(var(--tw, 62px) * 0.18), max(10.5px, 0.74em)); }
+.gt-out > .gt-nm { font-size: clamp(11px, 0.77em, min(14px, calc(var(--tw, 62px) * 0.195))); align-items: flex-start; padding-top: 3px; min-height: calc(2.36em + 3px); text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 4px #000; }
+.gt-out > .gt-nm.long { font-size: clamp(11px, calc(var(--tw, 62px) * 0.16), 14px); }
 .gt-tags { position: absolute; left: 2px; right: 2px; bottom: 0; display: flex; flex-wrap: wrap; gap: 1px; justify-content: center; }
-.gt-out:has(.gt-tags) > .gt-nm { padding-top: 9px; } .gt-out .gt-foot { bottom: -10px; }
+.gt-out:has(.gt-tags) > .gt-nm { padding-top: 9px; } .gt-out .gt-foot:has(.gt-tags) { bottom: -10px; }
 .gs-main.look { --sh: clamp(282px, 40vh, 360px); --slh: 100px; }
 .gt-tag { font-size: max(9.5px, 0.64em); line-height: 1.35; padding: 0 0.35em; border-radius: 3px; background: #2a2f6a; color: #dfe4ff; white-space: nowrap; }
 .gt-tag.rec { background: #d99a16; color: #1a1000; font-weight: bold; } .gt-tag.base { background: #1f5f96; color: #fff; } .gt-tag.now { background: #fff; color: #0b0e2a; font-weight: bold; }
@@ -119,19 +122,19 @@ body.big-text .gs-stats { grid-template-columns: repeat(auto-fit, minmax(6.2em, 
 .gp-pair .cap { padding-bottom: 1px; } .gp-pair .gt-out { flex: 0 1 auto; height: 92px; min-height: 0; }
 /* 比べる 表: 持ち物の 札の 下（開いても 札が 動かない ように）。まだ 選んで いない 間は たたむ */
 .gs-pick.fold .gp-info { display: none; }
-.gp-info { grid-area: 5 / 1 / 6 / -1; min-height: 5.6em; max-height: min(15em, 27vh); overflow-y: auto; overscroll-behavior: contain; font-size: 0.92em; line-height: 1.42; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; padding: 0.3em 0.55em; background: rgba(255, 255, 255, 0.04); }
+.gp-info { grid-area: 5 / 1 / 6 / -1; min-height: 5.6em; max-height: min(15em, 25vh); overflow-y: auto; overscroll-behavior: contain; font-size: 0.92em; line-height: 1.42; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; padding: 0.3em 0.55em; background: rgba(255, 255, 255, 0.04); }
 .gp-info .gw { color: #9ad8ff; } .gp-info .eqc-same, .gp-info .eqc-legend { margin-top: 0.3em; } .gp-info .eqc-none { margin-top: 0; }
-/* 1つの 強さを 1行で: 名前 ｜ 今 → これ ↑差 ｜ もと（小さく） */
-.eql-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 0.9em; font-variant-numeric: tabular-nums; }
-.eql { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; border-bottom: 1px dashed rgba(255, 255, 255, 0.16); }
-.eql-n { color: #fff; } .eql-now { white-space: nowrap; font-size: 1.1em; } .eql-a { color: #c9c8e8; } .eql-to { color: var(--accent); margin: 0 0.35em; } .eql-v { color: #fff; font-weight: bold; } .eql .eqc-d { font-weight: bold; margin-left: 0.5em; font-size: 1em; }
-.eql-list:has(.eql-base) { grid-template-columns: max-content minmax(0, 1.25fr) minmax(0, 1fr); } .eql-base { white-space: nowrap; font-size: 0.82em; color: #b9b8d8; } .eql-base .eql-v { color: inherit; font-weight: normal; } .eql-base .eql-to { color: inherit; margin: 0 0.2em; } .eql-base .eqc-d { font-weight: normal; margin-left: 0.3em; }
+/* 1つの 強さを 1行で: 名前 ｜ 今 → これ ↑差 ｜ もと（小さく・入らない 時は 下の 行） */
+.eql-list { font-variant-numeric: tabular-nums; }
+.eql { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8em; border-bottom: 1px dashed rgba(255, 255, 255, 0.16); }
+.eql-n { color: #fff; min-width: 3.4em; } .eql-now { white-space: nowrap; font-size: 1.1em; } .eql-a { color: #c9c8e8; } .eql-to { color: var(--accent); margin: 0 0.35em; } .eql-v { color: #fff; font-weight: bold; } .eql .eqc-d { font-weight: bold; margin-left: 0.5em; font-size: 1em; }
+.eql-base { margin-left: auto; white-space: nowrap; font-size: 0.82em; color: #b9b8d8; } .eql-base .eql-v { color: inherit; font-weight: normal; } .eql-base .eql-to { color: inherit; margin: 0 0.2em; } .eql-base .eqc-d { font-weight: normal; margin-left: 0.3em; }
 .gs.look .gp-info { min-height: 2.9em; }
 .gp-bars { grid-area: 3 / 1 / 4 / -1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .gp-bar { display: flex; gap: 4px; align-items: center; overflow-x: auto; scrollbar-width: none; } .gp-bar::-webkit-scrollbar { display: none; }
 .gp-bar .btn { flex: none; min-height: 32px; padding: 0.05em 0.6em; font-size: 0.82em; white-space: nowrap; color: var(--muted); } .gp-bar .btn.on { color: #fff; border-color: #fff; background: rgba(255, 255, 255, 0.14); font-weight: bold; }
 .gp-bar .cap { flex: none; font-size: 0.72em; color: var(--muted); }
-.gs .menu.gp-grid { grid-area: 4 / 1 / 5 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(76px, 21.5%), 1fr)); grid-auto-rows: max-content; gap: 7px; align-content: start; overflow-y: auto; overscroll-behavior: contain; padding: 7px; min-height: 0; max-height: none; }
+.gs .menu.gp-grid { grid-area: 4 / 1 / 5 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(70px, 21.5%), 1fr)); grid-auto-rows: max-content; gap: 7px; align-content: start; overflow-y: auto; overscroll-behavior: contain; padding: 7px; min-height: 0; max-height: none; }
 .gs .menu.gp-grid .item { height: calc(1.9em + 68px); content-visibility: auto; contain-intrinsic-size: 80px 95px; }
 /* しるし（今の装備・おすすめ など）が ある 札: 絵を 小さくして、絵 → しるし → 名前 と ならべる（重ねない） */
 .gp-grid .gt:has(.gt-tags) .gt-pic { padding-bottom: calc(max(9.5px, 0.64em) * 1.35 + 1px); }
@@ -156,6 +159,7 @@ body.big-text .gs-stats { grid-template-columns: repeat(auto-fit, minmax(6.2em, 
   .gp-bar.sort { grid-area: 5 / 1 / 6 / 3; } .gp-bar.cats { grid-area: 4 / 1 / 5 / 2; }
   .gs .menu.gp-grid { grid-area: 2 / 3 / 5 / 4; } .gp-foot { grid-area: 5 / 3 / 6 / 4; } .gp-foot .ok { min-height: 40px; }
 }
+@media (orientation: landscape) and (max-height: 520px) { body.big-text .gs-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 0.78em; } body.big-text .gs-stats .st { gap: 0.3em; } }
 /* タブレット・PC: 舞台が 広い ぶん、人も 札も 大きく（つり合いは おなじ） */
 @media (min-width: 700px) and (min-height: 600px) {
   .gs-main, .gs-main.look { --sh: clamp(300px, 36vh, 340px); --slh: 122px; } .gs-main .gs-stage { --u: 1.3; } .gs-pick .gs-stage { --u: 1; }
