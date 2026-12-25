@@ -19,6 +19,9 @@ import { C16D_MARK } from '../public/js/shared/maps/c16d-names.js';
 import { ROOT_POS16D as R, FOREST_POS16D as F, SWAMP16D as W, HEART_POS16D as H, DOOR_POS16D as O, VALLEY_POS16D as VP } from '../public/js/shared/maps/c16d-rows.js';
 import { C16D_OBJ, objective16d } from '../public/js/shared/data/c16d-objective.js';
 import { BEAT16, EV16 } from '../public/js/shared/world/qv-scenes-c16d.js';
+import { sceneSnap } from '../public/js/shared/world/qv-scenes.js';
+import { itemCount } from '../public/js/shared/stats.js';
+import { runSteps } from '../public/js/shared/world/scripts.js';
 import { buddyAt } from '../public/js/shared/world/c15a-steps.js';
 
 const BOSS = C16D_BATTLE.hiemoe; FIXED_ENCOUNTERS[BOSS] ||= { group: [['pururin', 1]], canFlee: false }; // 戦いは 戦いの 係の 物
@@ -140,6 +143,29 @@ async function main(mode) {
     // カ 沢の 中で 切れても、岸から
     { const w = fixedWorld(15815), b = await person(w, 'ソラ', [...C16D_LINE.slice(0, 3), C16D_MARK.swamp]); w.placeSession(b.s, FOREST, 40.5, 41.5, 'down', true); await step(w, [b], 6); assert.ok(b.s.y < W.y0 || W.cells.some(([x, y]) => x === Math.floor(b.s.x) && y === Math.floor(b.s.y)) || b.s.y > W.y1 + 1, '沢の 中に とり残されない'); }
     say({ cut: 1 });
+  }
+  if (mode === 'door') {
+    const two = async (seed, fl) => { const w = fixedWorld(seed), a = await person(w, 'ソラ', fl), b = await person(w, 'ママ'); await joinParty(w, a, b); return [w, a, b]; }, eight = [...C16D_LINE.slice(0, 9)], SEEN = C16D_MARK.seen;
+    const bag = (b) => ['star_shard', 'land_shard'].map((id) => itemCount(b.s.char, id)), saw = (b) => texts(b).filter((q) => q.includes('中からだった')).length, up = async (w, a, bots) => { await place(a, DOOR, 14, 26, 'up', { bots: bots.filter((q) => q !== a) }); await stepOn(a, 15, 24, { bots: bots.filter((q) => q !== a) }); await quiet(w, bots); };
+    { // 呼ぶ → 来る → いっしょに 見る
+      const [w, a, b] = await two(15840, eight); a.choice = 0; b.choice = 0; await place(b, C16A_MAP.valley, 36, 33); await up(w, a, [a, b]); assert.ok(!a.s.char.flags[C16D.act4]); assert.equal(b.s.map, DOOR, '呼ばれて 来た'); assert.ok(a.s.y > 25);
+      const n = [bag(a), bag(b)]; await up(w, a, [a, b]); assert.ok(a.s.char.flags[C16D.act4]); assert.deepEqual([saw(a), saw(b)], [1, 1]); assert.ok(a.s.char.flags[SEEN] && b.s.char.flags[SEEN]); assert.deepEqual([bag(a), bag(b)], n.map((l) => l.map((q) => q + 20)));
+      await up(w, a, [a, b]); await up(w, b, [a, b]); assert.deepEqual([saw(a), saw(b)], [1, 1], '2回は 出ない');
+    }
+    { // 先に 見る → 来なかった 人は 後で 自分で 見られる（品は 1回だけ）
+      const [w, a, b] = await two(15841, eight); a.choice = 1; await place(b, C16A_MAP.valley, 36, 33); const n = [bag(a), bag(b)]; await up(w, a, [a, b]); assert.ok(a.s.char.flags[C16D.act4]); assert.deepEqual([saw(a), saw(b)], [1, 0]); assert.equal(b.s.map, C16A_MAP.valley);
+      const m = [bag(a), bag(b)]; assert.deepEqual(m, n.map((l) => l.map((q) => q + 20))); assert.ok(!b.s.char.flags[SEEN]);
+      await up(w, b, [a, b]); assert.deepEqual([saw(a), saw(b)], [1, 1]); assert.ok(b.msgs.some((q) => q.t === 'script' && q.steps.some((z) => z[0] === 'chapter' && z[2] === '完'))); assert.ok(b.s.char.flags[SEEN]); await up(w, b, [a, b]); assert.deepEqual([saw(a), saw(b)], [1, 1]); assert.deepEqual([bag(a), bag(b)], m); assert.ok(!b.s.char.flags[C16D.act4], '自分の 物語は そのまま');
+    }
+    { // 太鼓: 家族が 話を 読んで いる 間は 始まらない・読んで いる 人の 画面には 何も 重ねない・2分で 始まる
+      const hold = new Map(), read = (w, b) => { hold.set(b, b.onMsg); const o = b.onMsg.bind(b); b.onMsg = (m) => { if (m.t !== 'script') o(m); }; runSteps(w, b.s, [['say', null, '長い話']]); assert.equal(b.s.busy, 'script'); }, done = (w, b) => { b.onMsg = hold.get(b); const r = w.runs.get(b.s.runId); b.send({ t: 'ack', runId: r.id, n: r.n }); };
+      const [w, a, b] = await two(15842, C16D_LINE.slice(0, 5)), g = () => scene(w, a.s.char, 'c16d_beat'); assert.ok(a.s.char.flags[C16D.heart]); read(w, b); w.placeSession(b.s, HEART, H.drums[1].x + 0.5, H.drums[1].y + 1.5, 'up', true); await place(a, HEART, H.drums[0].x, H.drums[0].y + 1); 
+      await step(w, [a, b], 20 * 30); assert.ok(g() && !g().st.go); assert.equal(g().st.pw, 0); a.send({ t: 'interact', kind: 'tile', x: H.drums[0].x, y: H.drums[0].y }); assert.equal(g().st.pw, 0); assert.match(sceneSnap(w, a.s).h.s, /待とう/); const q = sceneSnap(w, b.s); assert.ok(!q.o.length && !q.h && !q.p);
+      done(w, b); await step(w, [a, b], 8); assert.ok(g().st.go); assert.ok(sceneSnap(w, a.s).o.length); read(w, b); await step(w, [a, b], 200); assert.ok(g().st.pw > 0); const z = sceneSnap(w, b.s); assert.ok(!z.o.length && !z.h && z.x.length === 1 && sceneSnap(w, a.s).o.length === 1); done(w, b);
+      const [w2, c, d] = await two(15843, C16D_LINE.slice(0, 5)); read(w2, d); w2.placeSession(d.s, HEART, H.drums[1].x + 0.5, H.drums[1].y + 1.5, 'up', true); await place(c, HEART, H.drums[0].x, H.drums[0].y + 1);  await step(w2, [c, d], 20 * 125); assert.ok(scene(w2, c.s.char, 'c16d_beat').st.go, '2分で 始まる'); done(w2, d);
+      const [w3, e, f] = await two(15844, [...C16D_LINE.slice(0, 3), C16D_MARK.swamp]); read(w3, f); w3.placeSession(f.s, FOREST, 21.5, 34.5, 'up', true); await place(e, FOREST, 20, 34);  await step(w3, [e, f], 20 * 60); const G = scene(w3, e.s.char, 'c16d_dark'); assert.ok(!G.st.mouse && G.st.t < 1000, '暗い 沢も'); done(w3, f); await step(w3, [e, f], 20 * 47); assert.ok(G.st.mouse);
+    }
+    say({ door: 1 });
   }
   if (mode === 'lose') { const w = fixedWorld(15820), b = await person(w, 'ソラ', C16D_LINE.slice(0, 6)); await place(b, HEART, 22, 34); await stepOn(b, 22, 31, { lose: (k) => k === BOSS }); await quiet(w, [b]); assert.ok(b.s.char.flags[C16D.side] && !b.s.char.flags[C16D_MARK.calm]); await place(b, HEART, 22, 34); const n = b.msgs.length; await stepOn(b, 22, 31); await quiet(w, [b]); assert.ok(b.s.char.flags[C16D.name], '2回めで'); const t = JSON.stringify(b.msgs.slice(n)); assert.ok(t.includes('まだ、自分のしっぽ') && !t.includes('いつの間に'), '短い 始まり'); say({ lose: 1 }); }
   if (mode === 'name') {

@@ -8,10 +8,12 @@ import { C16C, C16C_NEED, C16C_MAP, C16C_BATTLE, C16C_TRACKS, C16C_ACT_TITLE } f
 import { C16C_MARK } from '../maps/c16c-names.js';
 import { FOOT_POS16C as F, CAVE_POS16C as V, HALL_POS16C as H } from '../maps/c16c-rows.js';
 import { MONSTERS } from './monsters.js';
+import { ITEMS } from './items.js';
+import { addItem } from '../stats.js';
 import { C16C_OBJ, objective16c, objectiveAt } from './c16bc-objective.js';
 import { mergeBossHints } from './boss-hints.js';
 import { make16 } from '../world/pass16.js';
-import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16, spoils16 } from './story-c16b.js';
+import { C16_CHAPTER, C16B_WAIT, bothScene16, gift16, share16, spoils16 } from './story-c16b.js';
 
 const S = (who, ...lines) => lines.map((l) => ['say', who, l]);
 const N = (...lines) => lines.map((l) => ['say', null, l]);
@@ -97,13 +99,20 @@ const doorScene = () => [
   ...S(NO, '分けた火は、長くもたないぞ。\n…おい、もう行ったのか。'),
   ['look'], obj(), ['bgm', 'resume'],
 ];
+const SLOPE16 = ['star_shard', 14];
+// 坂の おわりに 切れて いて、パーティーに もどる 前だった 人: つぎの 場面で わたす（いっしょに 灯りを ともした しるしが のこって いる 人だけ・1回）
+const owed16 = () => ['call', (run) => {
+  const l = run.everyone.filter((m) => m.char.flags[C16C_MARK.on]); if (!l.length) return;
+  for (const m of l) { delete m.char.flags[C16C_MARK.on]; addItem(m.char, ...SLOPE16); }
+  run.world.markDirty(); run.batch.push(['sfx', 'item']); run.say(`${l.map((m) => m.char.name).join('と')}は、坂の分の\n${ITEMS[SLOPE16[0]].name}を${SLOPE16[1]}個手に入れた！`);
+}];
 const slopeScene = () => [
   ['sfx', 'sparkle'],
   ...N('五つ目の灯りがついた。\n坂に、光の道ができている。'),
   ...N('とけた雪の下から\n小さな緑の芽が出ていた。'),
   ...S(SP, 'ずーっと、待ってたんだね。'),
   ...S(NO, '下をふさいでた氷も、とけたな。\n…洞くつか。'),
-  ...mark(C16C.slope), ...spoils16(['star_shard', 14]), obj(),
+  ...mark(C16C.slope), share16([SLOPE16], C16C_MARK.on), ['item', ...SLOPE16], obj(),
 ];
 
 // ───── 3 息の 文字の 洞くつ ─────
@@ -129,7 +138,7 @@ const crackScene = () => {
     ...N('ずしん。\n奥で、何か大きな物が動いた。'),
     ...N('ごつん。\n…どこかに、ぶつけたらしい。'),
     ...S(SP, '…だいじょうぶかな。'),
-    ['look'], ...mark(C16C.cave), obj(), ['bgm', 'resume'],
+    ['look'], ...mark(C16C.cave), owed16(), obj(), ['bgm', 'resume'],
   ];
 };
 
@@ -188,7 +197,7 @@ const calmScene = (again) => [
   ...S(SP, '…あの文字、大王だったんだ。'),
   ...S(NO, '見えないから、壁に話してたのか。\n…返事が来て、よかったな。'),
   ['if', (x) => x.flag(OTHER_DONE16C), bothScene16('ice'), [...S(SP, 'となりの山にも、行ってみよう。\n氷、ちゃんと、届いてるかな。')]],
-  ...mark(C16C.boss), ...mark(C16C.act3), ...spoils16(['star_shard', 16], ['silver_shard', 16]), obj(),
+  ...mark(C16C.boss), ...mark(C16C.act3), ...spoils16(['star_shard', 16], ['silver_shard', 16]), owed16(), obj(),
   ['fade', 'out'], ...['mf', 'bd', 'wl1', 'wl2', 'ki', 'br'].map((k) => ['remove', k]), ['look'], ['guestHide', false], ['fade', 'in'], ['bgm', 'resume'],
 ];
 

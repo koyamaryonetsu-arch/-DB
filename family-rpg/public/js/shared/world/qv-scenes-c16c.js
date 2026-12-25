@@ -71,7 +71,7 @@ const SLOPE = {
 function light(g, s, n, k) {
   g.os.char.flags[C16C_LAMPS[n]] = true; k.sync(); k.sfx('sparkle'); k.sfx('fire');
   k.pop(LP[n].x + 0.5, LP[n].y - 1.4, 'ぽうっ', 1200); k.say(['一つ目の灯りが、ともった！', '二つ目！　雪が、とけていく', '三つ目！　半分、越えたよ', '四つ目！　あと一つ', '最後の灯りが、ともった！'][n], 3000);
-  for (const m of g.people) k.world.sendSelf(m);
+  for (const m of g.people) { m.char.flags[C16C_MARK.on] = true; k.world.sendSelf(m); } // いっしょに ともした 人（ごほうびを もらうまで）
 }
 
 // 渡し台＋氷の 戸の 灯り（同じ 広場）

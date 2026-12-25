@@ -13,6 +13,8 @@ import { ROOT_POS16D as R, FOREST_POS16D as F, SWAMP16D as W, HEART_POS16D as H,
 import { MONSTERS } from './monsters.js';
 import { ITEMS } from './items.js';
 import { addItem } from '../stats.js';
+import { MAPS } from '../maps/index.js';
+import { partyOf } from '../world/party.js';
 import { C16D_OBJ, objective16d } from './c16d-objective.js';
 import { D } from './story-c15c.js';
 import { gift16, share16, spoils16 } from './story-c16b.js';
@@ -247,7 +249,26 @@ const plateSteps = () => [['call', async (run) => {
 }]];
 
 // ───── 6 光の 下・とびら ─────
-const doorScene = () => {
+// 始まる 前: 別の 地図に いる 家族を 呼ぶ（行く・後で 行く は その 人が えらぶ。手が はなせない 人には 知らせ だけ）
+const CALL = [15, 30];
+const farOnes = (run) => { const w = run.world; return [...new Set([run.owner, ...(partyOf(w, run.owner)?.members || []).map((id) => w.sessions.get(id))])].filter((m) => m?.inWorld && !m.away && !run.everyone.includes(m)); };
+const invite = (run) => {
+  const name = run.init.char.name;
+  for (const m of farOnes(run)) {
+    if (m.map === DOOR) continue;
+    if (m.busy || m.flying || m.napping || !MAPS[m.map]?.c15) { run.world.send(m, { t: 'toast', text: `${name}が、とびらの前で待っている。\n手があいたら、行ってみよう` }); continue; }
+    new run.constructor(run.world, m, [m], [['choice', `${name}が、\nとびらの前で呼んでいる。`, ['行く', '後で行く'], [[['fade', 'out'], ['teleport', DOOR, ...CALL, 'up'], ['fade', 'in']], []]]], { owner: run.owner }).start();
+  }
+};
+const doorCall = () => {
+  let wait = false;
+  return [['call', async (run) => {
+    if (!farOnes(run).length) return;
+    await run.runSteps([['choice', 'まだ、来ていない家族がいる。\nとびらの前へ、呼ぶ？', ['呼んで、待つ', '先に見る'], [[['call', (r) => { wait = true; invite(r); }]], []]]]);
+  }], ['if', () => wait, [...N('家族を呼んだ。\nそろったら、先へ進もう。'), ['teleport', DOOR, CALL[0], CALL[1] - 2, 'up']], doorScene()]];
+};
+// late … 後から 1人で 見る 人（しるし・品は もう ある）
+const doorScene = (late = false) => {
   const { x, y } = O.stand, G = [O.door.x + 0.5, O.door.y + 1];
   return [
     ['bgm', null], ['fade', 'out'], ['teleport', DOOR, x, y + 3, 'up'], bd(x + 3, y + 3.4, 'up', 5), ['look', G[0], G[1] + 3], w(400), ['fade', 'in'], w(900),
@@ -265,9 +286,10 @@ const doorScene = () => {
     ...S(SP, '…だれか、いますか？'),
     w(3400), sfx('c15_knock'), w(1100),
     ...N('こつん。', '…中からだった。'),
-    ...mark(C16D.act4), ...give16(['star_shard', 20], ['land_shard', 20]), w(700), ['chapter', C16D_TITLE.chapter, '完'],
-    ['fade', 'out'], ['remove', 'bd'], ['look'], w(300), ['fade', 'in'], obj(), ['bgm', 'resume'],
-    told16('star_shard', 20), told16('land_shard', 20),
+    ...(late ? [['sync']] : [...mark(C16D.act4), ...give16(['star_shard', 20], ['land_shard', 20])]), w(700), ['chapter', C16D_TITLE.chapter, '完'], ['sync'],
+    ['call', (run) => { for (const m of run.everyone) if (!m.away) m.char.flags[C16D_MARK.seen] = true; run.world.markDirty(); }],
+    ['fade', 'out'], ['remove', 'bd'], ['look'], w(300), ['fade', 'in'], ...(late ? [] : [obj()]), ['bgm', 'resume'],
+    ...(late ? [] : [told16('star_shard', 20), told16('land_shard', 20)]),
   ];
 };
 
@@ -286,7 +308,8 @@ export function c16dScripts(open) {
     c16d_boss_event: on((x) => (!x.flag(C16D.heart) || x.flag(C16D.boss) ? [] : bossScene(x))),
     c16d_name_event: on((x) => (x.flag(C16D.boss) && !x.flag(C16D.name) ? nameScene() : [])),
     c16d_north_event: on((x) => (x.flag(C16D.name) ? [] : [...N('奥の光が、まぶしくて、\n前が見えない。'), ['teleport', HEART, H.light.x + 3, H.light.y + 3, 'down']])),
-    c16d_door_event: on((x) => (x.flag(C16D.name) && !x.flag(C16D.act4) ? doorScene() : [])),
+    c16d_door_event: on((x) => (x.flag(C16D.name) && !x.flag(C16D.act4) ? doorCall() : [])),
+    c16d_door_late: on((x) => (x.flag(C16D.act4) && !x.c.flags[C16D_MARK.seen] ? doorScene(true) : [])),
     c16d_x_plate: on((x) => (x.flag(C16D.name) ? plateSteps() : [])),
     c16d_x_hiemoe: on((x) => [...N('竜は、丸くなって寝ている。\n時々、しっぽが燃えて、凍る。'), ...(x.flag(C16D.boss) ? [gift16(C16D_MARK.g1, 'c16df_hiemoe', '竜が、寝たまま、しっぽをふった。\nまるい物が、ころんと転がってきた。')] : [])]),
     c16d_x_heart: on((x) => (x.flag(C16D.boss) ? [...heartBeat(), ...N('ドン、ドコ、ドン。\n…こっちの胸の音と、同じだ。')] : N('赤い光と、青い光が\n別々に、打っている。'))),

@@ -69,6 +69,7 @@ function buildDoor() {
   const P = DOOR_POS16D, m = base(C16D_MAP.door, C16D_DOOR_NAME, DOOR_ROWS16D, LEG, SAFE, { ...look, ground: TD.PALE, bgm: C16D_TRACKS.door, prints: P.iron.map(([x, y]) => ({ art: 'iron', x, y, w: 2, h: 3 })) });
   for (const d of P.south) warp(m, d, C16D_MAP.heart, HEART_POS16D.northIn, 'down');
   trig(m, 'c16d_door_event', P.scene, after(C16D.name, C16D.act4));
+  trig(m, 'c16d_door_late', P.scene, after(C16D.act4)); // まだ 見て いない 人だけ（台本の 中で たしかめる）
   for (const x of [-1, 0, 1]) act(m, P.door.x + x, P.door.y, 'c16d_x_door');
   return m;
 }
