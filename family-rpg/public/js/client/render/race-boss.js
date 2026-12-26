@@ -2,7 +2,7 @@
 //   走る 6コマ・ふり向いて 光る（技の 前ぶれ）2コマ・よろける 1コマを、はじめに 作って おき、走って いる 間は うつすだけ
 //   ポーズ p … { u: 走りの 進み 0〜1, turn: ふり向き 0|1, act, hurt, angry }。わくは W×H、足もとは 下から FOOT
 const TAU = Math.PI * 2, INK = '#0d0916', W = 560, H = 480, FOOT = 18, sin = Math.sin, cos = Math.cos;
-export const BOSS_H = { tiger: 10.6, flame: 13.6, frost: 12.6, ghost: 15.8, storm: 16.4 }; // わくの 高さ（m）
+export const BOSS_H = { tiger: 10.6, flame: 13.6, frost: 12.6, ghost: 15.8, storm: 15 }; // わくの 高さ（m）
 const rnd = (a) => { const v = sin(a * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
 // ───── えのぐ ─────
