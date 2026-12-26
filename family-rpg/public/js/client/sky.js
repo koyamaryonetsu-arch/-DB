@@ -4,7 +4,7 @@
 // ・大鳥フウラ: サーバー（shared/world/travel.js）が きめた flying を うけて、とぶ・おりる えんしゅつと え を かく
 import { el, toast, ListMenu } from './ui/dom.js';
 import { dayFrac, isNightFrac, darkness } from '../shared/world/clock.js';
-import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountKind, mountOfKind, canSwapMount, otherMount, VEIL, veilShown } from '../shared/data/sky.js';
+import { SKY_MAPS, FLUTE_ID, SKY_FLAG, RIDE_ASK_MS, edgeAt, regionsFrom, skyBox, clampSkyBox, mountKind, mountOfKind, mountsAt, callBlock, VEIL, veilShown } from '../shared/data/sky.js';
 import { birdCanvas, birdRideCanvas, BIRD_W, BIRD_H, RIDE_TOP } from './render/sky-art.js';
 import { dragonCanvas, dragonRideCanvas } from './render/dragon-art.js';
 import { starDragonCanvas, starDragonRideCanvas } from './render/ch5-dragon.js';
@@ -17,7 +17,7 @@ const HIGH = 7; // 空の たかい ところ（よぶ・かえる えんしゅ�
 const BIG = 1.3; // 大鳥は 大きく かく
 const ACTOR_LIFT = 1.1; // イベントの 大鳥の たかさ
 const TS = 16;
-const SWAP_MS = 1100, SWAP_AT = 450; // 空の 上の 乗り換え: ぜんぶの 長さ・うつる 時（ミリびょう）
+const SWAP_MS = 1100, SWAP_AT = 450; // 空の 上の 乗り換え（自動の 時だけ）: ぜんぶの 長さ・うつる 時（ミリびょう）
 const WAIT = 'wait'; // こまかい 絵を まって いる（riderCanvas・callCanvas）
 const ease = (t) => 1 - (1 - t) * (1 - t);
 
@@ -47,13 +47,15 @@ export class SkyClient {
     this.edgeCool = 0;
     this.sentAt = 0;
     this.btn = el('button', { class: 'win hud-btn hud-sky', text: '大鳥', onclick: () => this.onButton() });
+    // 竜にも 大鳥にも 乗れる 時は、おなじ 場所を 半分ずつ（押した 方に 1回で 乗る）
+    const half = (kind, text) => el('button', { class: 'win hud-btn hud-sky', text, onclick: () => this.press(kind) });
+    this.duo = el('div', { class: 'hud-duo' }, half('dragon', '竜'), half('bird', '鳥'));
     this.btn2 = el('button', { class: 'win hud-btn hud-sky2', text: '別の地方へ', onclick: () => this.regionButton() });
-    this.btn3 = el('button', { class: 'win hud-btn hud-sky2 hud-sky3', text: '乗り換える', onclick: () => this.swap() });
     this.btn.hidden = true;
     this.btn2.hidden = true;
-    this.btn3.hidden = true;
+    this.duo.hidden = true;
     this.swaps = new Map(); // 乗り換えの えんしゅつ（人ごと。swapOf）
-    game.hud.btns.append(this.btn, this.btn2, this.btn3);
+    game.hud.btns.append(this.duo, this.btn, this.btn2);
   }
 
   // ───────────── 時計 ─────────────
@@ -84,7 +86,11 @@ export class SkyClient {
   }
 
   // ───────────── 大鳥 ─────────────
-  get hasFlute() { return !!this.game.me?.keyItems?.includes(FLUTE_ID); }
+  // さそわれて 手伝っている ときは、リーダーが 笛を 持って いれば 呼べる（world/travel.js の canCall と 同じ）
+  get hasFlute() {
+    const g = this.game, w = g.visitingLeader?.() && g.worldFlagSet;
+    return !!g.me?.keyItems?.includes(FLUTE_ID) || !!(w && w.has(SKY_FLAG) && w.has('c2_clear'));
+  }
 
   // 入った・つなぎなおした
   onEnter(m) {
@@ -200,9 +206,17 @@ export class SkyClient {
     this.game.net.send({ t: 'fly', action, ...extra });
   }
 
-  call() {
+  // pick … 'dragon' / 'bird'（なければ さいごに 乗った 方）
+  call(pick = null) {
     if (this.flying || this.anim) return;
-    this.send('call');
+    this.send('call', pick ? { mount: pick } : {});
+  }
+
+  // 今 立って いる 所で 呼べる のりもの（['dragon', 'bird'] / 片方 / []）。[] の 時も 笛は ふける（サーバーが わけを 知らせる）
+  callable() {
+    const f = this.game.field;
+    if (this.flying || !this.game.me || callBlock(f.mapId, f.me.x, f.me.y, (k) => this.hasFlag(k))) return [];
+    return mountsAt(this.game.me, f.mapId);
   }
 
   land() {
@@ -222,15 +236,6 @@ export class SkyClient {
   // のりもの（大鳥フウラ・星の竜アステル）の よび名
   mount() { return mountOfKind(this.mountOf(null, true)); }
 
-  // 空の 上で 乗り換えられるか（竜が 目覚めた 人。リーダーの のりものに ついていって いる 間は えらべない）
-  canSwap() { return this.flying && canSwapMount(this.game.me) && !this.leaderRide(); }
-
-  swap() {
-    const g = this.game;
-    if (g.state !== 'field' || g.busy || g.menuOpen || this.anim || !this.canSwap() || this.swapOf('me')) return;
-    this.send('swap');
-  }
-
   // ついていって いる リーダーが とんで いれば その人（いちの じょうほう）
   leaderRide() {
     const L = this.game.follow ? this.game.field.leaderPos() : null;
@@ -245,17 +250,23 @@ export class SkyClient {
     return veilShown(has) && !SKY_MAPS[this.game.field.mapId]?.aboveVeil ? [...list, VEIL.id] : list;
   }
 
-  // 「別の地方へ」ボタン: 行き先が 2つ 以上なら えらぶ（more … コントローラーの L・G キー: 「乗り換える」も ならべる）
-  regionButton(more = false) {
+  // 「別の地方へ」ボタン: 行き先が 2つ 以上なら えらぶ
+  regionButton() {
     const g = this.game;
     if (!this.flying || this.anim || g.busy || g.menuOpen || document.querySelector('.sky-choice')) return;
     const list = this.regions();
-    const swap = more && this.canSwap() ? [{ label: `${mountOfKind(otherMount(g.me)).name}に乗り換える`, value: 'swap' }] : [];
-    if (list.length <= 1 && !swap.length) return this.region(false, list[0]);
+    if (list.length <= 1) return this.region(false, list[0]);
+    this.choose('どの地方へ飛ぶ？', list.map((id) => ({ label: regionName(id), value: id })), (v) => this.region(false, v));
+  }
+
+  // 小さな 窓で えらぶ（start … はじめに カーソルを おく 物）
+  choose(q, items, then, start = null) {
+    const g = this.game;
     g.audio.sfx('confirm');
-    const box = el('div', { class: 'win choice sky-choice' }, el('div', { class: 'q', text: 'どの地方へ飛ぶ？' }));
+    const box = el('div', { class: 'win choice sky-choice' }, el('div', { class: 'q', text: q }));
     const menu = new ListMenu(g.input, {
-      items: [...list.map((id) => ({ label: regionName(id), value: id })), ...swap, { label: 'やめる', value: null }],
+      items: [...items, { label: 'やめる', value: null }],
+      start: items.findIndex((i) => i.value === start),
       sound: (x) => g.audio.sfx(x),
       back: null,
       onSelect: (it) => finish(it.value),
@@ -269,8 +280,7 @@ export class SkyClient {
       menu.blur();
       box.remove();
       g.menuOpen = false;
-      if (v === 'swap') this.swap();
-      else if (v) this.region(false, v);
+      if (v) then(v);
     };
   }
 
@@ -281,14 +291,31 @@ export class SkyClient {
     else this.call();
   }
 
-  // フィールドの ボタン（F キー）
-  toggle() { this.onButton(); }
+  // 「竜」「鳥」の ボタン
+  press(kind) {
+    const g = this.game;
+    if (g.state !== 'field' || g.busy || g.menuOpen) return;
+    this.call(kind);
+  }
 
-  // 第35回: ゲームパッドの L（キーボードの G）。地上では 呼ぶ、空の 上では「別の地方へ」（行き先が なければ 降りる）
+  // 両方に 乗れる 時の えらぶ 物（メニューの「風の笛」も。ui/menu.js）
+  mountItems() { return this.callable().map((k) => ({ label: mountOfKind(k).btn + mountOfKind(k).name, value: k })); }
+  lastMount() { return mountKind(this.game.me) === 'bird' ? 'bird' : 'dragon'; }
+
+  // フィールドの ボタン（F キー・コントローラー）: 地上で 両方に 乗れる 時は 小さな 窓で えらぶ
+  toggle() {
+    const g = this.game;
+    if (g.state !== 'field' || g.busy || g.menuOpen || document.querySelector('.sky-choice')) return;
+    const list = !this.duo.hidden && !this.anim ? this.mountItems() : [];
+    if (list.length < 2) return this.onButton();
+    this.choose('どちらに乗る？', list, (v) => this.call(v), this.lastMount());
+  }
+
+  // 第35回: ゲームパッドの L（キーボードの G）。地上では 呼ぶ（両方に 乗れる 時は えらぶ）、空の 上では「別の地方へ」（行き先が なければ 降りる）
   padButton() {
-    if (!this.btn.hidden || this.flying) {
-      if (this.flying && !this.btn2.hidden) return this.regionButton(true);
-      return this.onButton();
+    if (!this.btn.hidden || !this.duo.hidden || this.flying) {
+      if (this.flying && !this.btn2.hidden) return this.regionButton();
+      return this.toggle();
     }
   }
 
@@ -317,9 +344,11 @@ export class SkyClient {
     this.updateAsk();
     const region = SKY_MAPS[f.mapId];
     const show = g.state === 'field' && !!region && (this.flying || this.hasFlute);
-    this.btn.hidden = !show;
-    if (show) {
-      const label = this.flying ? '降りる' : this.mount().btn;
+    const can = show ? this.callable() : [];
+    this.duo.hidden = can.length < 2;
+    this.btn.hidden = !show || !this.duo.hidden;
+    if (!this.btn.hidden) {
+      const label = this.flying ? '降りる' : (can.length ? mountOfKind(can[0]) : this.mount()).btn;
       if (this.btn.textContent !== label) this.btn.textContent = label;
     }
     const list = show && this.flying ? this.regions() : [];
@@ -328,7 +357,6 @@ export class SkyClient {
       const label = list.length > 1 ? '別の地方へ' : `${regionShort(list[0])}へ`;
       if (this.btn2.textContent !== label) this.btn2.textContent = label;
     }
-    this.btn3.hidden = !(show && this.canSwap());
   }
 
   // とんでいる ときの 1歩（マップの はし まで。はしを こえようと すると となりの 地方へ）

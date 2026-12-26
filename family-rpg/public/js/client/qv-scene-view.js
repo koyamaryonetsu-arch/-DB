@@ -18,6 +18,7 @@ import { flowObjs14c } from './c14c-view.js'; // 第147回 A役: 水路の 水
 const CSS = `
 .qs-hud { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 3.6em); transform: translateX(-50%); z-index: 6; pointer-events: none; padding: 0.35em 0.8em 0.4em; min-width: 11em; max-width: min(92vw, 26em); text-align: center; }
 .qs-hud .qt { display: flex; justify-content: space-between; gap: 1em; font-size: 0.85em; color: var(--gold, #ffd86a); }
+.qs-hud .qh { color: #ff6a6a; letter-spacing: 0.05em; }
 .qs-hud .ql { white-space: pre-line; line-height: 1.35; margin-top: 0.1em; word-break: auto-phrase; }
 .qs-hud .qb { position: relative; height: 0.6em; border-radius: 0.3em; background: rgba(255,255,255,0.18); overflow: hidden; margin-top: 0.3em; }
 .qs-hud .qb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 0.3em; transition: width 0.12s linear; }
@@ -50,7 +51,8 @@ export function noteQs(f, qs) {
   }
   if (v.id !== qs.id) { v.objs.clear(); v.id = qs.id; v.last = 0; v.h = null; v.first = true; }
   const seen = new Set();
-  for (const [id, s, x, y, d, z, k, on, ox = 0, oy = 0] of qs.o || []) {
+  const G = qs.gr, tiles = G ? [...G[3]].map((c, i) => [`g${i}`, `fd_l_sf${c}${(i * 7 + (i / G[2] | 0)) % 3}`, G[0] + (i % G[2]) * 2 + 1, G[1] + (i / G[2] | 0) * 2 + 1, 'down', 0, 1, 0]) : []; // 床の 板（★5。1まい = 2×2マス）
+  for (const [id, s, x, y, d, z, k, on, ox = 0, oy = 0] of [...tiles, ...(qs.o || [])]) {
     seen.add(id);
     let o = v.objs.get(id);
     if (!o || Math.hypot(o.x - x, o.y - y) > 4 || o.s !== s && o.on !== on) v.objs.set(id, (o = { id, x, y, z }));
@@ -82,6 +84,7 @@ export function noteQs(f, qs) {
   v.flow = qs.f || null;
   if (qs.f?.yu) f.yu16 = qs.f.yu; // 第156回: 湯かげん（場面が おわった あとの 話の 間も、さいごの ぐあいの 絵の まま）
   v.rc = qs.rc || null;
+  v.dk = f.game.battle ? null : qs.dk || null; // 暗さ（夜の遊園地。render/fd-dark.js）
   noteFdPhoto(f, qs.ph);
   noteKing(v, qs);
   v.h = f.game.battle ? null : qs.h || null;
@@ -115,6 +118,7 @@ export function clearQs(f) {
   v.open = null;
   v.flow = null;
   v.rc = null;
+  v.dk = null;
   noteKing(v, null);
   v.kept = null;
   v.pops = [];
@@ -129,13 +133,14 @@ function drawHud(f, v) {
   if (!h || (!h.t && !h.l)) { v.box?.remove(); v.box = null; return; }
   css();
   if (!v.box || v.box.isConnected === false) { // つなぎ直した 時は 画面が 作り直されて、前の 箱は もう ない
-    v.t = el('span'); v.n = el('span'); v.l = el('div', { class: 'ql' }); v.fill = el('i'); v.good = el('b'); v.bar = el('div', { class: 'qb' }, v.good, v.fill);
-    v.box = el('div', { class: 'win qs-hud' }, el('div', { class: 'qt' }, v.t, v.n), v.l, v.bar);
+    v.hp = el('b', { class: 'qh' }); v.t = el('span'); v.n = el('span'); v.l = el('div', { class: 'ql' }); v.fill = el('i'); v.good = el('b'); v.bar = el('div', { class: 'qb' }, v.good, v.fill);
+    v.box = el('div', { class: 'win qs-hud' }, el('div', { class: 'qt' }, el('span', {}, v.hp, v.t), v.n), v.l, v.bar);
     document.getElementById('ui').append(v.box);
     v.fitKey = ''; v.spotAt = 0; v.spot = '';
   }
   const set = (e, t0) => { const t = fillLand(t0); if (e.textContent !== t) e.textContent = t; };
   set(v.t, h.t || '');
+  set(v.hp, h.hp ? `${'♥'.repeat(h.hp[0])}${'♡'.repeat(Math.max(0, h.hp[1] - h.hp[0]))}　` : ''); // 家族の ハート（家族ダンジョンの ★4から）
   set(v.n, h.n || '');
   set(v.l, h.l || h.s || '');
   v.bar.hidden = h.g === undefined;
@@ -188,6 +193,7 @@ export function qsLook(f) {
   const own = look15(f) || look16(f); if (own) return own; // 第154回
   const c = f.qs?.id && f.qs.look, me = f.me;
   if (!c || !me) return null;
+  if (c[2] === 2) return { x: c[0], y: c[1] }; // その 場所を 見る（★5の 案内役）
   const lim = (v, a) => Math.max(-a, Math.min(a, v / 2));
   return { x: c[2] ? me.x + Math.max(-4.4, Math.min(4.4, c[0] - me.x)) : me.x + lim(c[0] - me.x, 2.4), y: me.y + lim(c[1] - me.y, 2.2) };
 }

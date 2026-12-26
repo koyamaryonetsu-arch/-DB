@@ -648,10 +648,10 @@ export class BattleScene {
         const hp = gauge('HP', 'hp');
         const mp = gauge('MP', 'mp');
         const sts = el('div', { class: 'sts' });
-        const atb = el('div', { class: 'atb' }, el('i'), el('b'));
+        const atb = el('div', { class: 'atb' }, el('i'));
         box.append(nm, hp.row, mp.row, sts, atb);
         this.statusEl.append(box);
-        this.statusBoxes.set(a.id, { box, name, tag, jb, lv, hp, mp, sts, atb: atb.firstChild, atbKeep: atb.lastChild, atbBox: atb });
+        this.statusBoxes.set(a.id, { box, name, tag, jb, lv, hp, mp, sts, atb: atb.firstChild, atbBox: atb });
       }
     }
     // 家族と いっしょの ときは、人が 動かしている キャラの 名前を 黄緑に
@@ -688,9 +688,6 @@ export class BattleScene {
       const v = a.alive ? Math.min(100, a.atb) : 0;
       s.atb.style.width = `${v}%`;
       s.atbBox.classList.toggle('full', v >= 99.9);
-      // 番が 来て いる（まんたんの）ゲージの 上に、次の ゲージを 紫で かさねる
-      const k = v >= 99.9 && a.alive ? a.keep || 0 : 0;
-      if (s.keepW !== k) { s.keepW = k; s.atbKeep.style.width = `${k}%`; s.atbBox.classList.toggle('keep', k > 0); }
     }
   }
 
@@ -1552,8 +1549,6 @@ export class BattleScene {
             const c = this.c.get(id);
             if (c) c.atb = v;
           }
-          // 第135回 F5: 選んで いる 間に たまった 次の ゲージ（shared/battle-pace.js の keepGauge）
-          for (const c of this.c.values()) c.keep = ev.k?.[c.id] || 0;
           this.actLeft = 0; // 第135回 F5: サーバーの ゲージが 動いて いる
           break;
         // 第92回 第3便: 前ぶれの 間は、えらぶ 人を 待つ（敵の ゲージが 止まる。shared/battle-tell.js）

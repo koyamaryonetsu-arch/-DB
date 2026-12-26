@@ -5,6 +5,7 @@
 //   c.partyKeys  … いま いっしょに ぼうけんしている なかま（じゅんばん）。'fam:ID' は 家族の キャラ
 //   c.guests     … ものがたりで いっしょに いる ゲスト（ルカ など）
 // パーティーには リーダーの なかまが ついてくる（にんげんが ふえると、はいりきらない なかまは いったん まつ）
+import { capOf } from '../level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { offList } from '../cmd-off.js';
 import { trapPoisonLeft } from '../trap-poison.js';
 import { expGain } from '../data/exp-slow.js';
@@ -198,7 +199,7 @@ export function companionInfo(e, activeKeys, partyKeys) {
   const st = computeStats(ch);
   const def = e.kind === 'npc' ? NPC_SUPPORTS.find((n) => n.id === e.key) : null;
   return {
-    key: e.key, kind: e.kind, species: e.species || null, name: ch.name, job: ch.job, level: ch.level, look: ch.look, equip: ch.equip, lookEquip: ch.lookEquip,
+    key: e.key, kind: e.kind, species: e.species || null, name: ch.name, job: ch.job, level: ch.level, lvCap: capOf(ch) || undefined, look: ch.look, equip: ch.equip, lookEquip: ch.lookEquip,
     hp: ch.hp, maxHp: st.maxHp, mp: ch.mp, maxMp: st.maxMp, tactics: ch.tactics,
     // 第67回: 強さ（酒場で 入れかえ・配合の 相手を 決める ため。家族が ねがった）
     st: { str: st.str, def: st.def, agi: st.agi, mag: st.mag, heal: st.heal, atk: st.atk, dfn: st.dfn },
@@ -641,7 +642,7 @@ const statsOf = (st) => ({ str: st.str, def: st.def, agi: st.agi, mag: st.mag, h
 export function supportInfo(x) {
   const st = computeStats(x.char);
   return {
-    key: x.key, name: x.char.name, job: x.char.job, level: x.char.level, hp: x.char.hp, maxHp: st.maxHp, mp: x.char.mp, maxMp: st.maxMp, st: statsOf(st),
+    key: x.key, name: x.char.name, job: x.char.job, level: x.char.level, lvCap: capOf(x.char) || undefined, hp: x.char.hp, maxHp: st.maxHp, mp: x.char.mp, maxMp: st.maxMp, st: statsOf(st),
     look: x.char.look, equip: x.char.equip, lookEquip: x.char.lookEquip, tactics: x.char.tactics || 'balanced', family: x.kind === 'family', kind: x.kind, species: x.char.species || null, owner: x.owner,
     jobs: x.kind === 'npc' ? x.char.jobs : undefined, seeds: x.kind === 'family' ? undefined : x.char.seeds, exp: x.char.exp,
     plus: x.char.plus || 0, bonus: x.char.bonus || undefined, inherit: x.char.inherit || undefined, color: x.char.color || undefined,
@@ -662,6 +663,15 @@ export function supportInfo(x) {
   };
 }
 
+// { 地図: [[x, y, 地図の id, クリア済みなら 1], …] }（99まいでも 小さく。しるし tmf_<id> は worldFlags に ある）
+export function treasureCavesOf(c) {
+  const out = {};
+  for (const t of c?.treasureMaps || []) if (t?.found) (out[t.map] ||= []).push(t.cleared ? [t.x, t.y, t.id, 1] : [t.x, t.y, t.id]);
+  return out;
+}
+// リーダーの 宝の地図が かわったか（かわって いたら パーティーへ 送り直す。world.js の sendSelf）
+export const treasureSig = (c) => (c?.treasureMaps || []).map((t) => `${t.id}${t.map}${t.x},${t.y}${t.found ? 1 : 0}${t.cleared ? 1 : 0}`).join('|');
+
 export function partyState(world, p) {
   if (!p) return null;
   // なかまは リーダーの ものがたりの 世界を 見る（人の いち・橋・とびら など）
@@ -676,6 +686,8 @@ export function partyState(world, p) {
     worldVisited: Object.keys(lvisited).filter((k) => lvisited[k]),
     // リーダーの 宝の地図の まだ ほっていない 場所（手伝っている なかまの 画面でも 光らせる）
     worldTreasure: (world.sessions.get(p.leader)?.char?.treasureMaps || []).filter((t) => t && !t.found).map((t) => ({ map: t.map, x: t.x, y: t.y })),
+    // リーダーの 見つけた 宝の洞窟（手伝っている なかまの 画面にも 階段を 出す。client/ui/treasure.js の treasureCaves）
+    worldCaves: p.members.length > 1 ? treasureCavesOf(world.sessions.get(p.leader)?.char) : undefined,
     // リーダーの 目標（さそわれて 来ている 人の 画面に 出す）
     objective: world.sessions.get(p.leader)?.char?.objective || '',
     // パーティーの 時計（リーダーの 時間の ずれ。world/clock.js）
@@ -692,7 +704,7 @@ export function partyState(world, p) {
       const m = world.sessions.get(sid);
       if (!m) return null;
       const st = computeStats(m.char);
-      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, tp: trapPoisonLeft(m.char) ? 1 : undefined, mjobs: masteredJobs(m.char) };
+      return { sid, charId: m.charId, name: m.char.name, job: m.char.job, level: m.char.level, lvCap: capOf(m.char) || undefined, hp: m.char.hp, maxHp: st.maxHp, mp: m.char.mp, maxMp: st.maxMp, st: statsOf(st), look: m.char.look, equip: m.char.equip, lookEquip: m.char.lookEquip, map: m.map, follow: !!m.follow, away: !!m.away, tp: trapPoisonLeft(m.char) ? 1 : undefined, mjobs: masteredJobs(m.char) };
     }).filter(Boolean),
     supports: p.supports.map(supportInfo),
     // リーダーの 馬車の 仲間（馬車が なければ null。world/wagon.js）

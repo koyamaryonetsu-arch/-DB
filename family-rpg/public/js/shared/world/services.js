@@ -34,7 +34,7 @@ import { PLACES } from '../maps/overworld.js';
 import { POS, SEA_PLACES, MAPS } from '../maps/index.js';
 import { VILLAGES } from '../data/rura-places.js';
 import { noRuraText, noNameText } from '../data/warp-kinds.js';
-import { castRura, warpParty, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js';
+import { castRura, warpParty, placeName, useTimeBell, warpPlaces, warpOwner, PAST_WARP_TEXT, PRAY_PLACE, isPastMap, pastLanding } from './travel.js';
 import { PAST_PLACES } from '../data/past-places.js';
 // 第6章: 時の砂時計（world/time-glass-use.js）
 import { useTimeGlass } from './time-glass-use.js';
@@ -568,7 +568,7 @@ export function menuAction(world, s, msg) {
         if (num) return reply(false, `${c.name}は${it.name}を使おうとした…。\n（${num}）`);
         removeItem(c, msg.id, 1);
         // 「ついていく」なかまも いっしょに（travel.js。ルーラと おなじ）
-        warpParty(world, s, to);
+        warpParty(world, s, to, { name: placeName(dest) });
         return reply(true, `${c.name}は帰り道の羽を空に投げた！`);
       }
       // 夜明けのすず・夕焼けのすず（travel.js）

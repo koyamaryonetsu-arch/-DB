@@ -1,5 +1,6 @@
 // 馬車の がめん: たたかいの「いれかえ」「総入れかえ」・メニューの「仲間」→「総入れかえ」「馬車」・酒場の 乗りかえ
 //   きまりは shared/data/wagon.js と shared/world/wagon.js
+import { capOf, lvText } from '../../shared/level-cap.js';
 import { el, esc, toast, ListMenu } from './dom.js';
 import { WAGON_SLOTS, wagonMapOk } from '../../shared/data/wagon.js';
 import { COMPANION_SLOTS } from '../../shared/data/companions.js';
@@ -96,7 +97,7 @@ function mateInfo(me, key) {
   if (!e) return null;
   const ch = e.char;
   const st = computeStats(ch);
-  return { key, name: ch.name, level: ch.level, job: ch.job, species: ch.species || null, look: ch.look, equip: ch.equip, lookEquip: ch.lookEquip, hp: ch.hp, maxHp: st.maxHp, mp: ch.mp, maxMp: st.maxMp, charId: ch.id, plus: ch.plus || 0 };
+  return { key, name: ch.name, level: ch.level, lvCap: capOf(ch), job: ch.job, species: ch.species || null, look: ch.look, equip: ch.equip, lookEquip: ch.lookEquip, hp: ch.hp, maxHp: st.maxHp, mp: ch.mp, maxMp: st.maxMp, charId: ch.id, plus: ch.plus || 0 };
 }
 
 // パーティー・馬車の 1人の じょうほう（'self'・自分の 仲間・家族の キャラ）。わからない 家族は null
@@ -104,15 +105,15 @@ export function memberInfo(g, key) {
   const me = g.me;
   if (key === 'self') {
     const st = computeStats(me);
-    return { key, self: true, name: me.name, level: me.level, job: me.job, look: me.look, equip: me.equip, lookEquip: me.lookEquip, hp: me.hp, maxHp: st.maxHp, mp: me.mp, maxMp: st.maxMp };
+    return { key, self: true, name: me.name, level: me.level, lvCap: capOf(me), job: me.job, look: me.look, equip: me.equip, lookEquip: me.lookEquip, hp: me.hp, maxHp: st.maxHp, mp: me.mp, maxMp: st.maxMp };
   }
   if (!isFam(key)) return mateInfo(me, key);
   const id = key.slice(4);
   const x = [...(g.party?.supports || []), ...(g.party?.wagon || [])].find((m) => m.key === key);
-  if (x) return { key, family: true, name: x.name, level: x.level, job: x.job, look: x.look, equip: x.equip, lookEquip: x.lookEquip, hp: x.hp, maxHp: x.maxHp, mp: x.mp, maxMp: x.maxMp };
+  if (x) return { key, family: true, name: x.name, level: x.level, lvCap: x.lvCap, job: x.job, look: x.look, equip: x.equip, lookEquip: x.lookEquip, hp: x.hp, maxHp: x.maxHp, mp: x.mp, maxMp: x.maxMp };
   // 本人が パーティーに いる（うつしは 出ていない）か、パーティーに 入りきらず 待っている
   const m = (g.party?.members || []).find((p) => p.charId === id);
-  if (m) return { key, family: true, here: true, name: m.name, level: m.level, job: m.job, look: m.look, equip: m.equip, lookEquip: m.lookEquip, hp: m.hp, maxHp: m.maxHp };
+  if (m) return { key, family: true, here: true, name: m.name, level: m.level, lvCap: m.lvCap, job: m.job, look: m.look, equip: m.equip, lookEquip: m.lookEquip, hp: m.hp, maxHp: m.maxHp };
   const ch = (g.chars || []).find((c) => c.id === id);
   if (ch) return { key, family: true, name: ch.name, level: ch.level, job: ch.job, look: ch.look, equip: ch.equip, lookEquip: ch.lookEquip, hp: null, maxHp: null };
   return null;
@@ -150,11 +151,11 @@ export function battleWagon(scene) {
   const ins = [];
   if (!active.has('self')) {
     const st = computeStats(me);
-    ins.push({ key: 'self', name: me.name, level: me.level, hp: me.hp, maxHp: st.maxHp, self: true });
+    ins.push({ key: 'self', name: me.name, level: me.level, lvCap: capOf(me), hp: me.hp, maxHp: st.maxHp, self: true });
   }
   for (const w of g.party?.wagon || []) {
     if (active.has(w.key)) continue;
-    ins.push({ key: w.key, name: w.name, level: w.level, hp: w.hp, maxHp: w.maxHp, family: !!w.family, species: w.species, job: w.job });
+    ins.push({ key: w.key, name: w.name, level: w.level, lvCap: w.lvCap, hp: w.hp, maxHp: w.maxHp, family: !!w.family, species: w.species, job: w.job });
   }
   let all = null;
   if (active.has('self')) {
@@ -181,7 +182,7 @@ export function battleSwapMenu(scene) {
     if (it.value === '#all') return battleSwapAll(scene, info.all);
     const outId = it.value;
     const inItems = info.ins.map((x) => ({
-      label: `${x.name}${x.self ? '（自分）' : ''}　Lv${x.level} ${x.hp > 0 ? hpText(x) : '死んでいる'}`,
+      label: `${x.name}${x.self ? '（自分）' : ''}　${lvText(x)} ${x.hp > 0 ? hpText(x) : '死んでいる'}`,
       value: x.key, disabled: !(x.hp > 0),
     }));
     if (!inItems.length) inItems.push({ label: '（馬車にはだれもいない）', value: null, disabled: true });
@@ -358,7 +359,7 @@ export function arrangeUI(game, { send } = {}) {
       const tag = m.self ? '<span class="tag good">自分</span>' : m.family ? `<span class="tag gold">${m.here ? '本人が一緒' : '家族'}</span>` : '';
       return {
         face: faceOf(m),
-        html: `${esc(m.name)}${m.plus ? `<span class="plus">+${m.plus}</span>` : ''} <span class="muted small">${esc(kindName(m))} Lv${m.level}</span>${tag}`,
+        html: `${esc(m.name)}${m.plus ? `<span class="plus">+${m.plus}</span>` : ''} <span class="muted small">${esc(kindName(m))} ${lvText(m)}</span>${tag}`,
         right: no ? `${no}番` : hpOf(m), rightCls: no ? 'gold' : m.hp <= 0 && m.maxHp ? 'down' : '',
         value: m.key, disabled: !!no || (mustHero() && !m.self),
       };
@@ -459,7 +460,7 @@ export function wagonMenuView(menu, active) {
   box.append(el('h3', {}, pic ? el('img', { class: 'wv-pic', src: pic, alt: '' }) : '', `馬車（${wagon.length}/${WAGON_SLOTS}人）`));
   const row = (x) => ({
     face: faceOf(x),
-    html: `${esc(x.name)} <span class="muted small">${esc(kindName(x))} Lv${x.level}</span>${g.party?.hold?.key === x.key ? '<span class="tag gold">石で待っている</span>' : ''}${x.family ? '<span class="tag gold">家族</span>' : ''}`,
+    html: `${esc(x.name)} <span class="muted small">${esc(kindName(x))} ${lvText(x)}</span>${g.party?.hold?.key === x.key ? '<span class="tag gold">石で待っている</span>' : ''}${x.family ? '<span class="tag gold">家族</span>' : ''}`,
     right: x.maxHp ? (x.hp > 0 ? `HP${x.hp}/${x.maxHp}` : '死んでいる') : '',
     rightCls: x.maxHp && !(x.hp > 0) ? 'down' : '',
     value: x.key,

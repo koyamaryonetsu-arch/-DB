@@ -185,7 +185,14 @@ function blockSpec(id, x, y) {
 export { blockSpec, WALL_TILES, TREE_TILES, SIDE_OF, FLOOR_H, CANAL_WATER_Y, GATE_H };
 
 // タイルの しゅるい: FLOOR / WATER / BLOCK（もの・き は FLOOR の うえに たてる）
+// 番号だけで きまるので 1回 しらべたら おぼえる（足もとの 高さなどで 1コマに 300回ほど きく。一人の 時も 同じ）
+const kinds = new Map();
 function kindOf(id) {
+  let k = kinds.get(id);
+  if (k === undefined) kinds.set(id, k = findKind(id));
+  return k;
+}
+function findKind(id) {
   if (id === T.VOID) return 0;
   if (WATER_TILES.has(id) || LIQUID_TILES[id]) return WATER;
   if (blockSpec(id, 0, 0)) return BLOCK;

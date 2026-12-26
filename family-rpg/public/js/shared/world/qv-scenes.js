@@ -11,6 +11,7 @@
 //         第151回: light(g) … 場面の 時こく 0〜1・face(g) … のぞきこむ 大きな 顔・tag(g, s) … 近くで できる ことの 札 [x, y, 文]（perHud の 場面だけ）・low / side … 横長の 画面で 上の 帯を 下へ / 左の はしへ・glow(g) … 夜の 明かり [[x, y, 広さ]]。音の 名前 'shake:ミリ秒' … 画面が ゆれる
 //         objs(g, k, s) … s は 見る 人（人ごとに ちがう 絵に できるのは perHud の 場面だけ。風鈴合わせの 手がかり）
 //     k … { parts … 手の あいて いる 人, say・sfx・tone・pop, run(steps, s), all(steps), finish(steps), near(x, y, r), put(s, x, y) }
+import { fightLevel } from '../level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { MAPS, isBlocked } from '../maps/index.js';
 import { QV_MEET_BY_ID, qvFlag, qvKey, qvStep, qvBits, setQv, racesOf } from '../data/quests-v2.js';
 import { QV_HOOKS, rewardSteps } from '../data/quests-v2-scripts.js';
@@ -117,7 +118,7 @@ function kit(world, g) {
     // いっしょに いる 人（家族・仲間）に、その 系統の 人・その 種族の 魔物が いるか
     line: (...roots) => chars(world, g).find((c) => inLine(c, roots)) || null,
     nowLine: (...roots) => chars(world, g).find((c) => !c.species && jobLine(roots).has(c.job)) || null,
-    avgLv: () => { const l = chars(world, g).filter((c) => !c.species).map((c) => c.level || 1); return l.reduce((a, b) => a + b, 0) / Math.max(1, l.length); },
+    avgLv: () => { const l = chars(world, g).filter((c) => !c.species).map((c) => fightLevel(c) || 1); return l.reduce((a, b) => a + b, 0) / Math.max(1, l.length); },
     race: (...rs) => { const set = racesOf(chars(world, g)); return rs.some((r) => set.has(r)); },
   };
   return k;
@@ -231,6 +232,7 @@ export const reads16 = (s) => !!s && !s.away && !!s.busy && s.busy !== 'battle' 
 // おわった あとの かざり（マップごと。[その 人の 冒険の キャラ] → snap の qs と 同じ 形。星読みの里の 星座）
 export const DECOR = {};
 const r2 = (v) => Math.round(v * 100) / 100;
+const rr = (v) => (typeof v === 'number' ? r2(v) : v);
 export function sceneSnap(world, s) {
   const g = sceneOf(world, s);
   if (!g || g.dead) return DECOR[s.map] ? DECOR[s.map](ownerOf(world, s).char) : null;
@@ -238,7 +240,7 @@ export function sceneSnap(world, s) {
     g.snapAt = world.qvTickN;
     const h = g.d.hud?.(g, g.k, s) || {}; // perHud … 人ごとに ちがう 帯（卵の 温かさ など）
     const mute = !!g.d.quiet && reads16(s); // quiet … 話を 読んで いる 人の 画面には、物・帯・音・ふきだしを 重ねない（第158回 太鼓）
-    const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
+    const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g, s), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
     g.snap = {
       id: g.id,
       o: ((mute ? null : g.d.objs?.(g, g.k, s)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
@@ -253,10 +255,12 @@ export function sceneSnap(world, s) {
       ...(open.length ? { w: open } : {}), // その 間だけ 立てる マス
       ...(flow ? { f: flow } : {}),
       ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
+      ...((q) => (q ? { gr: q } : {}))(g.d.grid?.(g, s)), // 床の 板 [x, y, よこの 数, '0123…']（家族ダンジョンの ★5）
+      ...((q) => (q ? { dk: { ...q, l: q.l.map((v) => v.map(rr)), ...(q.e ? { e: q.e.map((v) => v.map(rr)) } : {}) } } : {}))(g.d.dark?.(g, s)), // 暗さ（夜の遊園地。client/render/fd-dark.js）
       ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
       ...((q) => (q ? { ph: q } : {}))(g.d.photo?.(g)), // 家族写真（家族ダンジョンの おわり。client/fd-view.js）
       ...(g.d.race && s ? { rc: g.d.race(g, s) } : {}), // 溶岩すべり大会（人ごと。第158回）
-      ...(look ? { c: [r2(look.x), r2(look.y), ...(look.w ? [1] : [])] } : {}), // カメラが すこし 向く 所
+      ...(look ? { c: [r2(look.x), r2(look.y), ...(look.w || look.abs ? [look.abs ? 2 : 1] : [])] } : {}), // カメラが すこし 向く 所
       ...(g.fx.length ? { x: mute ? [[g.fxn, 'shake:0']] : g.fx } : {}),
       ...(!mute && g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
     };

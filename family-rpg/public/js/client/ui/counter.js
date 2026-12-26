@@ -4,6 +4,7 @@
 //   うえ: 店の なまえ・所持金・✕閉じる
 //   まんなか: ひだり＝品物や コマンド、みぎ＝せつめいと「だれが どう かわるか」
 //   した: 店の人の ことば（はい／いいえ は ここの みぎに 出る）
+import { withCap } from '../../shared/level-cap.js';
 import { el, ListMenu, esc, moreMark } from './dom.js';
 import { ITEMS, sellPrice } from '../../shared/data/items.js';
 import { MONSTERS } from '../../shared/data/monsters.js';
@@ -294,11 +295,11 @@ export function myTeam(game) {
   const out = [{ key: 'self', name: me.name, char: me, face: faceURL({ look: me.look, job: me.job, eq: shownEquip(me) }), kind: jobLabel(me.job, me) }];
   const add = (x, wagon) => {
     if (x.owner !== me.id || x.kind === 'family' || out.some((m) => m.key === x.key)) return;
-    const char = {
+    const char = withCap({
       name: x.name, level: x.level, job: x.job, jobs: x.jobs || {}, equip: x.equip || {}, seeds: x.seeds || {},
       species: x.species || undefined, plus: x.plus || 0, bonus: x.bonus || undefined, color: x.color || undefined, gearFx: x.gearFx || undefined,
       feats: x.feats || undefined, // 第66回: 幻の職業の 記録（神殿で 仲間の 条件を 見る）
-    };
+    }, x.lvCap);
     out.push({
       key: x.key, name: x.name, char, wagon,
       face: faceURL({ look: x.look, job: x.job, eq: shownEquip(x), mon: colorMon(x.species, x.color) }),
@@ -318,7 +319,7 @@ export function partyTeam(game) {
   const supports = new Map((p?.supports || []).map((x) => [x.key, x]));
   const other = (x, tag) => ({
     key: null, mine: false, tag, name: x.name,
-    char: { name: x.name, level: x.level, job: x.job, jobs: x.jobs || {}, equip: x.equip || {}, seeds: x.seeds || {}, species: x.species || undefined, plus: x.plus || 0, color: x.color || undefined },
+    char: withCap({ name: x.name, level: x.level, job: x.job, jobs: x.jobs || {}, equip: x.equip || {}, seeds: x.seeds || {}, species: x.species || undefined, plus: x.plus || 0, color: x.color || undefined }, x.lvCap),
     realSt: x.st ? { ...x.st, maxHp: x.maxHp, maxMp: x.maxMp } : null,
   });
   const out = [];

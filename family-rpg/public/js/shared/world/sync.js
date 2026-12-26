@@ -5,6 +5,7 @@
 // ・うけとる とき: 両方が おぼえている いちばん 新しい 版を「わかれる まえ」に して merge.js で まとめる
 //   → 家族サーバーで 遊んだ ぶんも、スマホで ひとりで 遊んだ ぶんも なくならない
 // ・「わかれる まえ」が わからない とき（はじめて 合わせる キャラ など）は、両方の 多い ほうを とる
+import { realChar } from './level-cap.js';
 import { SAVE_VERSION, upgradeSave } from './save.js';
 import { pack, unpack, hash, validId, CHAR_MAX } from './transfer.js';
 import { mergeChars, canon, charTime } from './merge.js';
@@ -127,7 +128,7 @@ export function buildSyncOut(world, { ids = null, onlyChanged = false, from = ''
     if (ids && !ids.includes(c.id)) continue;
     const hist = store.entries(c.id);
     if (onlyChanged && hist[0]?.kind === 'received' && sameChar(hist[0].char, c)) continue;
-    const char = strip(clone(c));
+    const char = strip(clone(realChar(c)));
     const vid = newVid(() => world.rng?.next?.() ?? Math.random());
     const known = hist.map((e) => e.vid).slice(0, KNOWN_MAX);
     store.add(c.id, { vid, kind: 'sent', at: now, char });

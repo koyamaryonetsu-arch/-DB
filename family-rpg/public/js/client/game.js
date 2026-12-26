@@ -1,5 +1,7 @@
 // ゲーム ぜんたいの しんこう
+import { withCap } from '../shared/level-cap.js';
 import { SideGame } from './famact.js';
+import { RaceGame } from './race.js';
 import { useLand } from '../shared/land-names.js'; // 第150回: 家族が つけた 名前
 import { closeNameLand } from './ui/name-land.js';
 import { onTogether, closeTogether } from './ui/together.js'; // 第159回
@@ -24,6 +26,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
+import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
 import { MAPS } from '../shared/maps/index.js';
 import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
@@ -68,6 +71,7 @@ export class Game {
     this.sceneAudio = new SceneAudio(this.audio, { tracks: _TRACKS, maps: MAPS, monsters: MONSTERS });
     this.field = new Field(this);
     this.side = new SideGame(this);
+    this.race = new RaceGame(this);
     this.hud = new Hud(this);
     // 昼・夜の 時計と 大鳥フウラ（sky.js）
     this.sky = new SkyClient(this);
@@ -252,6 +256,8 @@ export class Game {
     this.c10cHud.update();
     if (!inField && this.side.el) this.side.close(); // 同じ キャラを 別の 機械で 始めた 時など（キャラ選びの 画面に 重ねない）
     if (inField && this.side.frame(dt)) return; // 家族ダンジョン 2つ目: 横から見る 冒険（client/famact.js）
+    if (!inField && this.race.el) this.race.close();
+    if (inField && this.race.frame(dt)) return; // 3つ目: レース（client/race.js）
     if (inField) {
       const canMove = !this.busy && !this.menuOpen && !this.input.busy;
       this.watchStuck(dt, canMove);
@@ -516,6 +522,7 @@ export class Game {
       case 'self': {
         const prevJob = this.me?.job;
         this.me = m.char;
+        this.capMe(m.lvCap);
         // もくひょうは サーバーの ものに あわせる（なかまの イベントの あとも 自分の もくひょう）
         if (m.char?.objective !== undefined) this.refreshObjective();
         this.hud.renderParty();
@@ -525,9 +532,11 @@ export class Game {
       }
       case 'party':
         this.party = m.party;
+        this.capMe(m.party?.members?.find((x) => x.sid === this.sid)?.lvCap);
         this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
         this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
         this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
+        this.worldCaves = m.party?.worldCaves || null; // リーダーの 見つけた 宝の洞窟
         this.sky.onParty(m.party);
         this.hud.renderParty();
         this.refreshObjective();
@@ -544,6 +553,9 @@ export class Game {
       case 'fa':
         this.side.onMsg(m);
         break;
+      case 'rc':
+        this.race.onMsg(m);
+        break;
       case 'setPos':
         this.applyPos(m.map, m.x, m.y, m.dir, m.seq, m.fly);
         if (this.hud?.obj) this.hud.obj.hidden = isFdMap(m.map); // 家族ダンジョン
@@ -551,7 +563,14 @@ export class Game {
       case 'fly':
         this.sky.onFly(m);
         break;
+      case 'warpAsk':
+        warpAsk(this, m, wait, confirmBox, toast);
+        break;
+      case 'warpAskEnd':
+        warpAskEnd(this, m.id);
+        break;
       case 'flyAsk':
+        warpAskEnd(this); // 空の「一緒に乗る？」と 重ねない
         this.sky.onAsk(m);
         break;
       case 'flyAskEnd':
@@ -939,15 +958,25 @@ export class Game {
     this.waitNote(false);
   }
 
+  // 家族と 一緒の 時の レベルの 上限（shared/level-cap.js）: 送られた 数を 自分と 仲間に つける（強さ・装備の 画面も 今の 強さで 計算する）
+  capMe(lv) {
+    if (!this.me) return;
+    withCap(this.me, lv);
+    const on = new Map([...(this.party?.supports || []), ...(this.party?.wagon || [])].filter((x) => x.owner === this.me.id).map((x) => [x.key, x.lvCap]));
+    for (const e of this.me.companions || []) withCap(e?.char, on.get(e?.key));
+  }
+
   onEnter(m) {
     this.resetUI();
     this.me = m.char;
     this.sid = m.sid;
     this.lastCharId = m.char.id;
     this.party = m.party;
+    this.capMe(m.lvCap);
     this.worldFlagSet = Array.isArray(m.party?.worldFlags) ? new Set(m.party.worldFlags) : null;
     this.worldVisited = Array.isArray(m.party?.worldVisited) ? new Set(m.party.worldVisited) : null;
     this.worldTreasure = Array.isArray(m.party?.worldTreasure) ? m.party.worldTreasure : null;
+    this.worldCaves = m.party?.worldCaves || null; // リーダーの 見つけた 宝の洞窟
     this.players = m.players || [];
     this.posSeq = m.posSeq || 0;
     // サーバーの 時こく（昼・夜の 時計を あわせる）

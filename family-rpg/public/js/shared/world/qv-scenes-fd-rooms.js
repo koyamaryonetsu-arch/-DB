@@ -5,15 +5,18 @@ import { arrowTo } from './qv-scenes.js';
 import { FD_ROOMS, FD_MAME, FD_MAME2 } from '../data/family-dungeon.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
 import { newRunner, stepRunner } from '../fd-chase.js';
+import { FD_YORU } from '../data/fd-night.js';
 import { drawQuiz } from '../data/fd-quiz.js';
 import { computeStats } from '../stats.js';
 import { JOBS } from '../data/jobs.js';
 import { tellHurt } from './party-hurt.js';
+import { ownerGone } from './owner-state.js';
 
 export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const at = (room, [x, y]) => ({ x: FD_ROOM[room].x + x, y: FD_ROOM[room].y + y });
 export const here = (g) => g.people.filter((s) => !s.away); // つながって いる 人
-const able = (g) => here(g).filter((s) => !s.busy && !s.battleId && !(g.st.diz?.[s.id] > 0)); // 動ける 人
+export const able = (g) => here(g).filter((s) => !s.busy && !s.battleId && !(g.st.diz?.[s.id] > 0)); // 動ける 人
+export const awake = (g, k) => here(g).filter((s) => !ownerGone(k.world, s)); // 画面を 開いて いる 人（★4から: 鬼と 主は この 人だけを ねらう。人数の 決まりも この 数で）
 const rnd = (k, n) => Math.floor(k.rng.next() * n);
 export const mon = (o, sp, face, k) => ({ id: o.id, s: `mon:${sp}${face ? `~${face}` : ''}`, x: o.x, y: o.y, d: o.d, z: o.z || 0, ...(k ? { k } : {}) });
 // 少し ダメージ（1は のこる）＋ ms の 間 目を 回す（client … 帯の z で 歩けない）
@@ -25,17 +28,29 @@ export function bonk(g, k, s, ms, ratio = 0.08) {
 }
 export function dizTick(g, dt) { const d = g.st.diz; if (d) for (const id of Object.keys(d)) if ((d[id] -= dt) <= 0) delete d[id]; }
 export const dizObjs = (g) => here(g).filter((s) => g.st.diz?.[s.id] > 0).map((s) => ({ id: `z${s.id}`, s: 'fd_dizzy', x: s.x, y: s.y, z: 1.55, on: s.id }));
+// ★4から: 失敗で 家族の ハートが 1つ へる。なくなったら 広間へ（qv-scenes-fd.js の over）。★1〜3は なにも しない
+export function fail(g, k, text) {
+  const st = g.st;
+  if (!(st.life > 0)) return;
+  const now = k.world.now(); // つづけて へらない（へった あと 11〜20秒は へらない。人数が 多いほど つかまりやすいので 長い。その人が 入口へ もどるだけ）
+  if (now < (st.guard || 0)) return;
+  st.guard = now + 5000 + 3000 * Math.min(5, Math.max(1, here(g).length));
+  st.life--; k.sfx('shake:240'); k.sfx('hurt');
+  if (st.life > 0) { k.say(`${text}\nハートは、あと${st.life}つ`, 2600); return; }
+  st.ph = 'over'; st.t = 0; k.say(`${text}\nハートがなくなった…`, 4000);
+}
+const night = (g) => g.st.star > 3;
 // 部屋の 中だけ（とびらから 外へは にげない）
-const free = (k, R) => (x, y) => x > R.x && y > R.y && x < R.x + R.w - 1 && y < R.y + R.h - 1 && k.free(x, y);
+export const inRoom = (k, R) => (x, y) => x > R.x && y > R.y && x < R.x + R.w - 1 && y < R.y + R.h - 1 && k.free(x, y);
 export function chase(g, dt, k, r, need) {
-  const who = stepRunner(r, dt, able(g), { need, alone: here(g).length < 2, free: free(k, FD_ROOM[g.st.room]), rng: () => k.rng.next() });
+  const who = stepRunner(r, dt, able(g), { need, alone: here(g).length < 2, free: inRoom(k, FD_ROOM[g.st.room]), rng: () => k.rng.next() });
   if (r.ev === 'panic') { k.sfx('warn'); k.pop(r.x, r.y - 1.4, 'あわわ！', 1500); }
   if (r.ev === 'leap') { k.sfx('jump'); k.pop(r.x, r.y - 1.4, 'ぴょーん', 600); }
   return who;
 }
 
 // ───── A「つかまえろ！」─────  ★2からは、よく はねる トビマメも
-const LONG = 110000;
+const LONG = 110000, LONG4 = 80000;
 const CATCH = {
   start(g, k) {
     const st = g.st, n = Math.max(1, here(g).length), spots = [[3.5, 2.5], [13.5, 2.5], [8.5, 4.5], [2.5, 8.5], [14.5, 8.5], [8.5, 11.5]];
@@ -49,24 +64,25 @@ const CATCH = {
     const left = st.run.filter((r) => !r.got);
     if (left.length > n + 1) left[left.length - 1].got = true;
     if (!left.length) return 1;
-    // 長く なったら ここまで（失敗では ない）
+    // 長く なったら ここまで（★1〜3は 失敗では ない）
+    if (night(g) && st.t > LONG4) { fail(g, k, '鬼火に逃げられた！'); return 1 - left.length / st.run.length; }
     if (st.t > LONG) { for (const r of left) { r.got = true; k.pop(r.x, r.y - 1, 'バイバーイ！', 1200); } return 1 - left.length / st.run.length; }
   },
   hud(g, k, s) {
     const st = g.st, left = st.run.filter((r) => !r.got), q = s && left.slice().sort((a, b) => dist(a, s) - dist(b, s))[0];
-    return { n: `あと${left.length}ひき`, s: left.some((r) => r.panic > 0 && s && dist(r, s) < 5) ? '今だ！　さわろう！' : st.t < st.hint || !q || dist(q, s) < 6 ? FD_ROOMS.catch.s : `${arrowTo(s, q)}　${FD_ROOMS.catch.s}` };
+    return { ...(night(g) ? { g: 1 - st.t / LONG4, c: st.t > LONG4 - 15000 ? '#ff5a4a' : '#ffd86a' } : {}), n: `あと${left.length}ひき`, s: left.some((r) => r.panic > 0 && s && dist(r, s) < 5) ? '今だ！　さわろう！' : st.t < st.hint || !q || dist(q, s) < 6 ? FD_ROOMS.catch.s : `${arrowTo(s, q)}　${FD_ROOMS.catch.s}` };
   },
-  objs: (g) => g.st.run.filter((r) => !r.got).map((r) => mon(r, r.kind === 'tobi' ? FD_MAME2 : FD_MAME, r.face === 'panic' ? 'panic' : '')),
+  objs: (g) => g.st.run.filter((r) => !r.got).map((r) => (night(g) ? { id: r.id, s: r.face === 'panic' ? 'fd_n_firep' : 'fd_n_fire', x: r.x, y: r.y, z: (r.z || 0) + 0.15 } : mon(r, r.kind === 'tobi' ? FD_MAME2 : FD_MAME, r.face === 'panic' ? 'panic' : ''))),
 };
 
 // ───── B「せーの！」─────  全員が 1人1つの 印に 乗ると、大岩に ひび。印は 3回 動く。★2・★3は 印が ゆっくり 回る
-const SYNC_N = 4, HOLD = 1200, SLOW = 25000, AGAIN = 8000; // AGAIN … 前の 回も だれかが 動かなかった 時（待つのは はじめの 1回だけ 長く）
+const SYNC_N = 4, HOLD = 1200, SLOW = 25000, AGAIN = 8000, SLOW4 = 13000; // AGAIN … 前の 回も だれかが 動かなかった 時（待つのは はじめの 1回だけ 長く）
 const SY = [[3, 4.6], [6.6, 4.4], [10.4, 4.4], [14, 4.6], [2.6, 7.6], [5.6, 7.2], [8.5, 6.4], [11.4, 7.2], [14.4, 7.6], [3.2, 10.4], [6.4, 9.8], [8.5, 8.8], [10.6, 9.8], [13.8, 10.4]];
 function marks(g, k) {
   const st = g.st, sy = st.sy, n = Math.max(1, here(g).length), old = sy.m, out = [];
   let l = SY.map((p) => at('sync', p)).filter((p) => !old.some((q) => dist(p, q) < 1.6));
   for (const gap of [4.2, 3, 0]) while (out.length < n) { const f = l.filter((p) => out.every((q) => dist(p, q) > gap)); if (!f.length) break; const p = f[rnd(k, f.length)]; l = l.filter((q) => q !== p); out.push(p); }
-  sy.no++; sy.t = 0; sy.hold = 0; sy.wait = 0; sy.cut = 0; sy.next = sy.slow ? AGAIN : SLOW; sy.slow = false;
+  sy.no++; sy.t = 0; sy.hold = 0; sy.wait = 0; sy.cut = 0; sy.next = night(g) ? SLOW4 : sy.slow ? AGAIN : SLOW; sy.slow = false;
   sy.m = out.map((p, i) => ({ id: `s${sy.no}_${i}`, x0: p.x, y0: p.y, x: p.x, y: p.y, a: k.rng.next() * 6.28, on: 0 }));
 }
 const SYNC = {
@@ -75,10 +91,10 @@ const SYNC = {
     const st = g.st, sy = st.sy, R = FD_ROOM.sync;
     if (sy.wait > 0) { sy.wait -= dt; if (sy.wait <= 0) { if (sy.no >= SYNC_N) return Math.max(0.4, 1 - 0.2 * sy.late); marks(g, k); k.sfx('confirm'); } return; }
     sy.t += dt;
-    const r = [0, 0, 1.1, 1.7][st.star] || 0, w = [0, 0, 0.9, 1.2][st.star] || 0;
+    const r = [0, 0, 1.1, 1.7, 2, 2.2][st.star] || 0, w = [0, 0, 0.9, 1.2, 1.35, 1.45][st.star] || 0;
     for (const m of sy.m) { const a = m.a + sy.t / 1000 * w; m.x = Math.max(R.x + 1.8, Math.min(R.x + R.w - 1.8, m.x0 + Math.cos(a) * r)); m.y = Math.max(R.y + 3.8, Math.min(R.y + R.h - 2.4, m.y0 + Math.sin(a) * r)); }
     // 人が へった・長く かかった: 印を へらす
-    if (sy.t > sy.next) { sy.cut++; sy.next = sy.t + AGAIN; sy.slow = true; }
+    if (sy.t > sy.next) { sy.cut++; sy.next = sy.t + (night(g) ? SLOW4 : AGAIN); sy.slow = true; fail(g, k, 'おそい！'); if (st.ph !== 'play') return; }
     const most = Math.max(1, here(g).length - sy.cut);
     if (sy.m.length > most) { if (here(g).length >= sy.m.length) sy.late++; sy.m.sort((a, b) => b.on - a.on).splice(most); k.sfx('cancel'); }
     const ps = able(g), used = new Set(); let new1 = false;
@@ -90,13 +106,13 @@ const SYNC = {
     if (sy.hold < HOLD) return;
     const q = at('sync', [8.5, 1.2]), last = sy.no >= SYNC_N;
     k.say(last ? 'せーの！　ドカーン！\n岩がわれた！' : 'せーの！', last ? 2400 : 1200); k.sfx('smash'); k.sfx(last ? 'shake:420' : 'shake:200');
-    k.pop(q.x, q.y - 1.6, last ? 'まいった～！' : ['いてっ！', 'いてて！', 'ひえ～！'][sy.no - 1] || 'いてっ！', 1200);
+    k.pop(q.x, q.y - 1.6, night(g) ? (last ? 'グオオ…！' : 'グ…！') : last ? 'まいった～！' : ['いてっ！', 'いてて！', 'ひえ～！'][sy.no - 1] || 'いてっ！', 1200);
     sy.wait = last ? 2400 : 1300;
   },
-  hud(g, k, s) { const sy = g.st.sy, n = sy.m.filter((m) => m.on).length, me = s && sy.m.some((m) => m.by === s.id), two = s && !me && sy.m.some((m) => m.on && dist(m, s) < 1.3), q = s && sy.m.filter((m) => !m.on).sort((a, b) => dist(a, s) - dist(b, s))[0]; return { n: '●'.repeat(n) + '○'.repeat(sy.m.length - n), s: sy.wait > 0 ? 'せーの！' : me ? 'そのまま、待ってて！' : two && q ? `${arrowTo(s, q)}　あいている印へ！` : `${q && dist(q, s) > 5 ? `${arrowTo(s, q)}　` : ''}${FD_ROOMS.sync.s}` }; },
+  hud(g, k, s) { const sy = g.st.sy, n = sy.m.filter((m) => m.on).length, me = s && sy.m.some((m) => m.by === s.id), two = s && !me && sy.m.some((m) => m.on && dist(m, s) < 1.3), q = s && sy.m.filter((m) => !m.on).sort((a, b) => dist(a, s) - dist(b, s))[0]; return { ...(night(g) && !(sy.wait > 0) ? { g: (sy.next - sy.t) / SLOW4, c: sy.next - sy.t < 4000 ? '#ff5a4a' : '#ffd86a' } : {}), n: '●'.repeat(n) + '○'.repeat(sy.m.length - n), s: sy.wait > 0 ? 'せーの！' : me ? 'そのまま、待ってて！' : two && q ? `${arrowTo(s, q)}　あいている印へ！` : `${q && dist(q, s) > 5 ? `${arrowTo(s, q)}　` : ''}${FD_ROOMS.sync.s}` }; },
   objs(g) {
     const sy = g.st.sy, q = at('sync', [8.5, 1.9]), hit = sy.no - (sy.wait > 0 ? 0 : 1), open = hit >= SYNC_N, sh = sy.wait > 900 && !open ? Math.sin(sy.wait / 25) * 0.08 : 0;
-    return [...(sy.wait > 0 ? [] : sy.m.map((m) => ({ id: m.id, s: `fd_l_mark${m.on}`, x: m.x, y: m.y }))), open ? { id: 'gate', s: 'fd_gate_0', x: q.x, y: q.y - 0.7, k: 1.1 } : { id: 'rock', s: `fd_rock_${Math.min(3, hit)}`, x: q.x + sh, y: q.y, k: 1.15 }];
+    return [...(sy.wait > 0 ? [] : sy.m.map((m) => ({ id: m.id, s: `fd_l_mark${m.on}`, x: m.x, y: m.y }))), open ? { id: 'gate', s: night(g) ? 'fd_dk_gate_0' : 'fd_gate_0', x: q.x, y: q.y - 0.7, k: 1.1 } : { id: 'rock', s: `fd_${night(g) ? 'n_' : ''}rock_${Math.min(3, hit)}`, x: q.x + sh, y: q.y, k: 1.15 }];
   },
   block: () => { const q = at('sync', [8.5, 1.5]); return [-1, 0, 1].map((i) => [Math.floor(q.x) + i, Math.floor(q.y)]); },
 };
@@ -132,6 +148,7 @@ const QUIZ = {
     } else {
       q.miss++; q.off[top] = 1; q.wait = 1300; k.sfx('buzz'); k.say('ちがった！　もう1回！', 2200);
       for (const s of ps.filter((s) => inZone(g, top, s))) { bonk(g, k, s, 1200); k.pop(s.x, s.y - 1.5, 'ころん！', 1000); }
+      if (q.miss > 1) fail(g, k, '2回まちがえた！');
     }
   },
   hud: (g) => { const q = g.st.qz; return { t: q.n?.some((v) => v && v < here(g).length) ? 'みんなで、そろえよう！' : FD_ROOMS.quiz.s, n: `${q.no + 1}/${QN}`, s: q.list[q.no].q, ...(q.hold > 0 ? { g: q.hold / ANSWER } : {}) }; },
@@ -152,7 +169,7 @@ const QUIZ = {
 };
 
 // ───── D「おにごっこ」─────  人数分の 鍵を 3回 集めると 門が 開く。★2 … ときどき 走る・★3 … 鬼が 2人
-const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000 };
+const WAVES = 3, ONI = { speed: [0, 3.7, 4.1, 3.9, 4, 4.15], dash: 6.6, laugh: 1500, safe: 5000, tired: 80000, hold: 5000, quiet: 10500, calm: 4000 }; // ★4から: hold … 始めは 動かない・quiet … 始めは 追わない・calm … つかまえた 後、はなれて いく 間
 const KEYS = [[2.5, 2], [18.5, 2], [7.5, 2], [13.5, 2], [1.8, 6], [19.2, 6], [1.8, 12.6], [19.2, 12.6], [6.5, 6], [14.5, 6], [6.5, 12.8], [14.5, 12.8], [10.5, 9.6], [2.4, 16.4], [18.6, 16.4], [8.6, 14.4], [12.4, 14.4]];
 const gateAt = () => at('oni', FD_ROOM.oni.gate);
 function keys(g, k) {
@@ -161,8 +178,8 @@ function keys(g, k) {
   o.wave++; o.k = out.map((p, i) => ({ id: `k${o.wave}_${i}`, ...p, got: false }));
 }
 // 道: 人の いる マスから 広げる → 鬼は 1つ 近い マスへ
-function step(k, o, to) {
-  const R = FD_ROOM.oni, W = R.w, ok = (x, y) => x > 0 && y > 0 && x < W - 1 && y < R.h - 1 && k.free(R.x + x, R.y + y), cx = Math.floor(o.x) - R.x, cy = Math.floor(o.y) - R.y, d = new Map([[(Math.floor(to.y) - R.y) * W + Math.floor(to.x) - R.x, 0]]), q = [...d.keys()], goal = cy * W + cx;
+export function wayStep(k, o, to, R = FD_ROOM.oni) {
+  const W = R.w, ok = (x, y) => x > 0 && y > 0 && x < W - 1 && y < R.h - 1 && k.free(R.x + x, R.y + y), cx = Math.floor(o.x) - R.x, cy = Math.floor(o.y) - R.y, d = new Map([[(Math.floor(to.y) - R.y) * W + Math.floor(to.x) - R.x, 0]]), q = [...d.keys()], goal = cy * W + cx;
   for (let i = 0; i < q.length && !d.has(goal); i++) { const c = q[i], x = c % W, y = (c - x) / W; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = (y + b) * W + x + a; if (!d.has(n) && ok(x + a, y + b)) { d.set(n, d.get(c) + 1); q.push(n); } } }
   let best = null, bd = d.get(goal) ?? 1e9;
   for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const v = d.get((cy + b) * W + cx + a); if (v !== undefined && v < bd) { bd = v; best = { x: R.x + cx + a + 0.5, y: R.y + cy + b + 0.6 }; } }
@@ -172,6 +189,7 @@ const ONIGO = {
   start(g, k) {
     const st = g.st, f = at('oni', FD_ROOM.oni.foe);
     st.on = { wave: 0, k: [], out: {}, first: 0, hit: 0, safe: {}, l: Array.from({ length: st.star > 2 ? 2 : 1 }, (_, i) => ({ id: `o${i}`, x: f.x + (st.star > 2 ? i * 2.4 - 1.2 : 0), y: f.y, d: 'left', st: 'wake', t: 1600 + i * 900, dash: 6000 + i * 3000 })) };
+    if (night(g)) st.on.l.forEach((m, i) => Object.assign(m, at('oni', i ? [19, 1.7] : [2, 1.7]), { d: i ? 'left' : 'right', t: ONI.hold, dash: ONI.quiet + 2000 + i * 3000 })); // ★4から: 入口から いちばん 遠い 左右の おくで 待つ
     keys(g, k); k.sfx('horn');
   },
   tick(g, dt, k) {
@@ -192,22 +210,24 @@ const ONIGO = {
       if (some && (!inn.length || o.first > 15000)) return Math.max(0.4, 1 - 0.1 * o.hit);
     }
     // 鬼
-    const tired = st.t > ONI.tired, foes = ps.filter((s) => !o.safe[s.id]);
+    const tired = st.t > ONI.tired, up = night(g) ? awake(g, k) : ps, foes = ps.filter((s) => !o.safe[s.id] && up.includes(s)), early = night(g) && st.t < ONI.quiet;
+    if (night(g) && !early && !o.go) { o.go = true; k.sfx('warn'); for (const m of o.l) { m.st = 'wake'; m.t = 1100; m.way = null; k.pop(m.x, m.y - 2.6, '！', 1100); } } // ここから 追いはじめる（1秒 前に 知らせる）
     for (const m of o.l) {
-      m.t -= dt; m.dash -= dt;
+      m.t -= dt; m.dash -= dt; if (m.calm > 0) m.calm -= dt;
       if (m.st === 'wake' || m.st === 'laugh') { if (m.t <= 0) m.st = 'run'; continue; }
       if (m.st === 'wind') { if (m.t <= 0) { m.st = 'dash'; m.t = 1000; } continue; }
       if (m.st === 'dash' && m.t <= 0) { m.st = 'run'; m.dash = 8000; }
-      if (m.st === 'run' && st.star > 1 && m.dash <= 0 && !tired && foes.some((s) => dist(s, m) < 8)) { m.st = 'wind'; m.t = 700; k.sfx('c15_horn'); k.pop(m.x, m.y - 2.2, 'ふんがー！', 900); continue; }
-      const near = foes.slice().sort((a, b) => dist(a, m) - dist(b, m)), other = o.l.find((q) => q !== m)?.to, to = (near.length > 1 && near[0].id === other ? near[1] : near.find((s) => s.id === m.to && dist(s, m) < dist(near[0], m) + 2)) || near[0];
+      if (m.st === 'run' && st.star > 1 && m.dash <= 0 && !tired && !early && !(m.calm > 0) && foes.some((s) => dist(s, m) < 8)) { m.st = 'wind'; m.t = 700; k.sfx('c15_horn'); k.pop(m.x, m.y - 2.2, night(g) ? '！' : 'ふんがー！', 900); continue; }
+      const near = foes.slice().sort((a, b) => dist(a, m) - dist(b, m)), other = o.l.find((q) => q !== m)?.to, to = (near.length > 1 && near[0].id === other ? near[1] : near.find((s) => s.id === m.to && dist(s, m) < dist(near[0], m) + 2)) || near[0], off = early ? at('oni', [m === o.l[0] ? 6.5 : 14.5, 1.7]) : m.calm > 0 ? m.off : null; // off … 追わないで 行く 所
+      if (off) { m.to = null; m.go = dist(off, m) > 0.3; if (m.go) { if (!m.way || dist(m, m.way) < 0.12 || (m.think = (m.think || 0) - dt) <= 0) { m.think = 500; m.way = dist(off, m) < 1.3 ? off : wayStep(k, m, off); } const q = dist(m, m.way) || 1, f = Math.min(1, ONI.speed[st.star] * (early ? 0.6 : 1) * dt / 1000 / q), fr = inRoom(k, FD_ROOM.oni), nx = m.x + (m.way.x - m.x) * f, ny = m.y + (m.way.y - m.y) * f; if (Math.abs(m.way.x - m.x) > 0.1) m.d = m.way.x > m.x ? 'right' : 'left'; if (fr(Math.floor(nx), Math.floor(m.y))) m.x = nx; if (fr(Math.floor(m.x), Math.floor(ny))) m.y = ny; } continue; }
       m.to = to?.id; m.go = !!to;
       if (!to) continue;
       const d = dist(to, m), v = (m.st === 'dash' ? ONI.dash : ONI.speed[st.star] * (tired ? 0.6 : 1)) * dt / 1000;
-      if (!m.way || dist(m, m.way) < 0.12 || (m.think = (m.think || 0) - dt) <= 0) { m.think = 500; m.way = d < 1.3 ? to : step(k, m, to); }
-      const w = d < 1.3 ? to : m.way, q = dist(m, w) || 1, f = Math.min(1, v / q), fr = free(k, FD_ROOM.oni), nx = m.x + (w.x - m.x) * f, ny = m.y + (w.y - m.y) * f;
+      if (!m.way || dist(m, m.way) < 0.12 || (m.think = (m.think || 0) - dt) <= 0) { m.think = 500; m.way = d < 1.3 ? to : wayStep(k, m, to); }
+      const w = d < 1.3 ? to : m.way, q = dist(m, w) || 1, f = Math.min(1, v / q), fr = inRoom(k, FD_ROOM.oni), nx = m.x + (w.x - m.x) * f, ny = m.y + (w.y - m.y) * f;
       if (fr(Math.floor(nx), Math.floor(m.y))) m.x = nx; if (fr(Math.floor(m.x), Math.floor(ny))) m.y = ny;
       if (Math.abs(w.x - m.x) > 0.1) m.d = w.x > m.x ? 'right' : 'left';
-      if (dist(to, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = ONI.laugh; o.safe[to.id] = 2000 + ONI.safe; bonk(g, k, to, 2000); k.sfx('miss'); k.pop(to.x, to.y - 1.6, 'つかまった～！', 1500); k.pop(m.x, m.y - 3.4, 'わっはっは！', 1300); }
+      if (dist(to, m) < 0.85) { o.hit++; m.st = 'laugh'; m.t = ONI.laugh; o.safe[to.id] = 2000 + ONI.safe; bonk(g, k, to, 2000); k.sfx('miss'); k.pop(to.x, to.y - 1.6, 'つかまった～！', 1500); if (night(g)) { for (const q of o.l) { q.calm = ONI.laugh + ONI.calm; q.way = null; q.off = KEYS.map((p) => at('oni', p)).sort((a, b) => dist(b, to) - dist(a, to))[q === m ? 0 : 1]; if (q.st === 'wind' || q.st === 'dash') { q.st = 'run'; q.dash = 8000; } } fail(g, k, `${to.char.name}がつかまった！`); } else k.pop(m.x, m.y - 3.4, 'わっはっは！', 1300); if (st.ph !== 'play') return; }
     }
   },
   hud(g, k, s) {
@@ -219,8 +239,8 @@ const ONIGO = {
   },
   objs(g) {
     const o = g.st.on, G = gateAt(), tired = g.st.t > ONI.tired;
-    return [{ id: 'gate', s: `fd_gate_${o.open ? 0 : WAVES + 1 - o.wave}`, x: G.x, y: G.y - 0.35, k: 1.1 }, ...o.k.filter((q) => !q.got).map((q) => ({ id: q.id, s: 'fd_key', x: q.x, y: q.y })), ...o.k.filter((q) => q.got && here(g).some((s) => s.id === q.by)).map((q) => ({ id: q.id, s: 'fd_key', x: q.x, y: q.y, z: 1.55, k: 0.7, on: q.by })),
-      ...o.l.map((m, i) => mon(m, i ? 'fd_oni2' : 'fd_oni', m.st === 'laugh' ? 'laugh' : m.st === 'dash' || m.st === 'wind' ? 'dash' : tired ? 'tired' : m.st === 'run' && m.go ? 'run' : '', 1.3))];
+    return [{ id: 'gate', s: `fd_${night(g) ? 'dk_' : ''}gate_${o.open ? 0 : WAVES + 1 - o.wave}`, x: G.x, y: G.y - 0.35, k: 1.1 }, ...o.k.filter((q) => !q.got).map((q) => ({ id: q.id, s: 'fd_key', x: q.x, y: q.y })), ...o.k.filter((q) => q.got && here(g).some((s) => s.id === q.by)).map((q) => ({ id: q.id, s: 'fd_key', x: q.x, y: q.y, z: 1.55, k: 0.7, on: q.by })),
+      ...o.l.map((m, i) => night(g) ? mon(m, FD_YORU, m.st === 'laugh' || (m.st === 'run' && m.go) || m.st === 'dash' || m.st === 'wind' ? 'run' : tired ? 'tired' : '', 1.15) : mon(m, i ? 'fd_oni2' : 'fd_oni', m.st === 'laugh' ? 'laugh' : m.st === 'dash' || m.st === 'wind' ? 'dash' : tired ? 'tired' : m.st === 'run' && m.go ? 'run' : '', 1.3))];
   },
 };
 export const GAMES = { catch: CATCH, sync: SYNC, quiz: QUIZ, oni: ONIGO };

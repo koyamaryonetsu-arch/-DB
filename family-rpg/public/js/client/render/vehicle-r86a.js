@@ -10,13 +10,14 @@
 
 export function addR86aVehicleArt(ART, kit) {
   ART.white_dog = whiteDogArt(kit);
+  ART.fd_storm_wolf = whiteDogArt(kit, true); // あらしのおおかみ（家族ダンジョン ★5の ごほうび）
   ART.twin_dragons = twinDragonsArt(kit);
 }
 
 // ───────────── 大きな白い犬 ─────────────
-function whiteDogArt({ seg, poly, shade, seat, rgba, twinkle }) {
-  const C = '#f8f6f0', CD = shade(C, -0.16), CDD = shade(C, -0.3), CL = '#ffffff', PINK = '#f0b0b8', EYE = '#e8a818', NOSE = '#2a2230';
-  const ROPE = '#d8202c', ROPED = '#9a1420', BEAD = '#f2c14e';
+function whiteDogArt({ seg, poly, shade, seat, rgba, twinkle }, storm = false) {
+  const C = storm ? '#1f1f33' : '#f8f6f0', CD = storm ? '#141422' : shade(C, -0.16), CDD = storm ? '#0a0a14' : shade(C, -0.3), CL = storm ? '#34365a' : '#ffffff', PINK = storm ? '#7a5a1c' : '#f0b0b8', EYE = storm ? '#ffe060' : '#e8a818', NOSE = storm ? '#05050c' : '#2a2230';
+  const ROPE = storm ? '#ffc83a' : '#d8202c', ROPED = storm ? '#c8881c' : '#9a1420', BEAD = '#f2c14e';
   // 足（つけね → 足先）と まるい 足
   const leg = (p, hx, hy, fx, fy, c) => {
     seg(p, hx, hy, fx, fy - 2, c, 4.6);
@@ -25,11 +26,13 @@ function whiteDogArt({ seg, poly, shade, seat, rgba, twinkle }) {
   };
   // とがった 耳（中は もも色）
   const ear = (p, x, y, s, c) => {
+    if (storm) poly(p, [[x - 1.6, y - 1], [x + 1.6, y - 1], [x + 1 + s * 3, y - 6], [x + s * 1.5, y - 6.6], [x + s * 6, y - 14], [x - 1 + s * 2.4, y - 8], [x + s * 3, y - 7.4]], ROPE); // いなずまの 角
     poly(p, [[x - 2.6, y + 2.4], [x + 2.6, y + 2.4], [x + s * 0.8, y - 5]], c);
     poly(p, [[x - 1.2, y + 1.6], [x + 1.2, y + 1.6], [x + s * 0.7, y - 2.6]], PINK);
   };
   // ふさふさの しっぽ（上に まく）
   const tail = (p, x0, y0, dx, f, c) => {
+    if (storm) { let x = x0, y = y0; for (let i = 0; i < 5; i++) { const a = x + (i % 2 ? 0.6 : 5) * (dx > 1 ? 1 : 0.8), b = y - (i % 2 ? 6 : 1.6) + (f - 1) * 0.4; seg(p, x, y, a, b, c, 5.4 - i * 0.7); seg(p, x, y, a, b, ROPE, 1.2); x = a; y = b; } return; }
     let x = x0, y = y0;
     for (let i = 0; i < 9; i++) {
       x += dx * (1 - i * 0.08) + Math.sin(i / 2 + f) * 0.4;

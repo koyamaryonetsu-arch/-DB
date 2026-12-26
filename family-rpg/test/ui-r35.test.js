@@ -233,7 +233,7 @@ test('コントローラー: 転職の だれ・戦いの メニュー・大鳥�
   // 第106回: まどが 出て いる 間は いつも L（タブ）。フィールド（まどが ない）では 今までどおり 大鳥（test/pad-r106.test.js）
   assert.match(inp, /if \(edge\('ride', b\(4\)\)\) this\.emit\(menuUp \? 'l' : 'ride'\);/, 'ゲームパッドの L で 大鳥');
   assert.match(src('js/client/game.js'), /else if \(a === 'ride'\) this\.sky\.padButton\(\);/);
-  assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(true\);/);
+  assert.match(src('js/client/sky.js'), /if \(this\.flying && !this\.btn2\.hidden\) return this\.regionButton\(\);\s*return this\.toggle\(\);/);
   assert.match(src('js/client/ui/menu.js'), /onY: \(\) => \{\n\s+const keys = Object\.keys\(ITEM_SORTS\);/, '道具: Y で 並べかえ');
   assert.match(src('js/client/ui/dom.js'), /if \(a === 'y' && this\.onY\) return this\.onY\(this\.current, this\.idx\);/);
   // タップ しか できなかった 画面に padNav（タイトル・キャラえらび・キャラを 作る・引っこしコード）
@@ -271,7 +271,7 @@ test('お知らせ: ファイルに 書いた 数だけ ある（くっついて
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../public/js/shared/data/news.js', import.meta.url), 'utf8');
   const { NEWS: list } = await import('../public/js/shared/data/news.js');
-  const { FAMILY_DUNGEON_OPEN, fdOf } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ（2つ目の 扉も 開いて いれば 2つ）
+  const { FAMILY_DUNGEON_OPEN, fdOf } = await import('../public/js/shared/data/family-dungeon.js'); // 旗が 開いて いる 時だけの 1つ（2つ目の 扉も 開いて いれば 3つ）
   const { PART5_C16A_OPEN } = await import('../public/js/shared/maps/c16a-flags.js'); // 第5部 第2章
-  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 1 : 0) : 0) + (PART5_C16A_OPEN ? 1 : 0));
+  assert.equal(list.length, (src.match(/^ {4}id: '/gm) || []).length + (FAMILY_DUNGEON_OPEN ? 1 + (fdOf('side').ready ? 2 : 0) + (fdOf('race').ready ? 1 : 0) + Math.max(0, fdOf('chase').lv.length - 3) : 0) + (PART5_C16A_OPEN ? 1 : 0));
 });
