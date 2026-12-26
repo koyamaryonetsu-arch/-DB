@@ -20,7 +20,7 @@ import { HIRAMEKI, hiraChance, hiraRatio } from './data/hirameki.js';
 import { hiraSoonOf } from './hira-soon.js';
 // 合体技（2人・3人・4人。battle-dual.js）
 import { TEMPO, syncTempo, readyFirst, startGauges, turnActs } from './battle-tempo.js';
-import { actLock, fullLock, flowOk, flowSteps, startTurn, queueAt, foeRest, foeTurn, foeActs } from './battle-pace.js';
+import { actLock, fullLock, flowOk, flowSteps, foeRest, foeTurn, foeActs } from './battle-pace.js';
 import { optionsFor, validateDual, startDual, checkWaits, waitStillOk, fireWait, endWait, releasePartners, answerDual, endInvite, performDual, partnersOf, dualHurt, dualRecharged } from './battle-dual.js';
 import { MONSTERS } from './data/monsters.js';
 // 第110回 T班: 時代ごとの 敵の 強さの 倍率（data/era-r110.js）
@@ -632,7 +632,6 @@ export class Battle {
         c.atb = 100;
         // 第135回 F6: 味方の 番が 来る 前に、敵だけが つづけて 動きすぎない（職業クエストの ボス。battle-pace.js の foeRest）
         if (foeRest(this, c)) continue;
-        startTurn(this, c);
         if (dualRecharged(this, c)) continue;
         // 合体技を よやくして まっている 仲間が いれば、この 番で いっしょに 出す
         if (c.dualTarget && this.fireWait(this.get(c.dualTarget), c)) continue;
@@ -667,10 +666,9 @@ export class Battle {
   }
 
   enqueue(c, cmd, last = true) {
-    const i = c.ready && c.controller && !c.auto ? queueAt(this, c) : this.queue.length;
     c.queued = true;
     c.ready = false;
-    this.queue.splice(i, 0, { id: c.id, cmd, last, at: this.time });
+    this.queue.push({ id: c.id, cmd, last });
   }
 
   // プレイヤーの コマンド

@@ -1,14 +1,14 @@
 // 第135回 F5: 戦いの 待ち時間を 短くする（shared/battle-pace.js。docs/plan-r135-review.md の「F5 実装メモ」）
 // ・軽い 行動（ふつうの 攻撃・ミス・小さい 呪文・回復）の 間は 前の 半分 ほど。大技・ボスの 技・何回も 当たる 技・味方が 倒れた・さいごの 行動は 前の まま
 // ・動く じゅんばん・らんすうは 前と まったく 同じ（強さの つり合いは かわらない）
-// ・家族の 戦いは 止めない・戦いの 速さは かえない。選んで いる 間に 次の ゲージは たまらない（家族の 答え 2026-12-26）。番が 来た あとに ならんだ 敵より、選んだ 行動が 先（queueAt）
+// ・家族の 戦いは 止めない・戦いの 速さは かえない。選んで いる 間に 次の ゲージは たまらない（家族の 答え 2026-12-26）。行動は 選んで 決まった じゅんに ならぶ
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Battle, BATTLE_SPEEDS, TEXT_SPEEDS } from '../public/js/shared/battle.js';
 import { makeRng } from '../public/js/shared/rng.js';
 import { decideAlly } from '../public/js/shared/ai.js';
-import { PACE, lightAct, lightMs, lineKinds, actLock, deciding, someoneChoosing, liveFight, startTurn, queueAt } from '../public/js/shared/battle-pace.js';
+import { PACE, lightAct, lightMs, lineKinds, actLock, deciding, someoneChoosing } from '../public/js/shared/battle-pace.js';
 import { AX_LOCK_BASE } from '../public/js/shared/ax-time.js';
 import { FIXED_ENCOUNTERS } from '../public/js/shared/data/encounters.js';
 import { makeChar } from '../tools/sim.js';
@@ -119,7 +119,7 @@ test('行動の あとの はじまりは 今までの 決まりの まま（ev.
   const src = (f) => readFileSync(new URL(`../public/js/${f}`, import.meta.url), 'utf8');
   assert.match(src('shared/battle.js'), /c\.atb = ev\.atbAfter \?\? 0;/);
   assert.match(src('shared/battle-dual.js'), /for \(const p of team\) \{\n\s+p\.atb = 0;/);
-  for (const f of ['shared/battle.js', 'shared/battle-dual.js', 'client/battle.js']) assert.doesNotMatch(src(f), /takeKeep|keepGauge|atbKeep|c\.keep\b/, f);
+  for (const f of ['shared/battle.js', 'shared/battle-dual.js', 'client/battle.js']) assert.doesNotMatch(src(f), /takeKeep|keepGauge|atbKeep|c\.keep\b|queueAt|readyAt = b/, f);
   assert.equal(PACE.keep, undefined);
   assert.doesNotMatch(src('../css/style.css'), /\.atb\.keep|\.atb b/);
 });
@@ -147,20 +147,16 @@ test('長く 選んでも 得は しない: 3びょうずつ 選ぶ 人の 1び�
   assert.ok(r1 <= 1.02 && r3 < r1 && r3 > 0.4, `${r1} ${r3}`);
 });
 
-test('F5: 番が 来た あとに ならんだ 敵の 行動より、選んだ 行動が 先（番より 前に ならんで いた 行動は 追いこさない）', () => {
+test('行動は 選んで 決まった じゅんに ならぶ: 番が 来た あとに 敵が ならんで いたら、敵の 後（家族の 戦いも・1人の 戦いも）', () => {
   const { b, h } = openTurn();
   const [e1, e2] = b.enemies;
-  b.queue = [{ id: e1.id, cmd: { type: 'ai' }, last: true, at: h.readyAt }, { id: e2.id, cmd: { type: 'ai' }, last: true, at: h.readyAt + 10 }];
-  assert.equal(queueAt(b, h), 1);
-  b.command(h.id, { type: 'attack', target: e1.id }, 'h0');
-  assert.deepEqual(b.queue.map((q) => q.id), [e1.id, h.id, e2.id]);
-  // PACE.ahead を false に すると ならんだ じゅん（第135回より 前と 同じ）
-  const o = openTurn();
-  o.b.queue = [{ id: o.b.enemies[0].id, cmd: { type: 'ai' }, last: true, at: o.h.readyAt + 10 }];
-  withPace({ ahead: false }, () => assert.equal(queueAt(o.b, o.h), 1));
-  assert.equal(queueAt(o.b, o.h), 0);
-  startTurn({ time: 1234 }, o.h);
-  assert.equal(o.h.readyAt, 1234);
+  b.enqueue(e1, { type: 'ai' });
+  b.enqueue(e2, { type: 'ai' });
+  assert.ok(b.command(h.id, { type: 'attack', target: e1.id }, 'h0').ok);
+  assert.deepEqual(b.queue.map((q) => q.id), [e1.id, e2.id, h.id]);
+  const seq = [];
+  for (let i = 0; i < 400 && seq.length < 3; i++) for (const e of b.tick(50)) if (e.t === 'act') seq.push(e.id);
+  assert.deepEqual(seq, [e1.id, e2.id, h.id]);
 });
 
 test('F5: 選んで いる 間も 戦いの 速さは かわらない（ボス戦も）。1人の 戦い（ウェイト）は 今までどおり 止まる', () => {
@@ -172,7 +168,6 @@ test('F5: 選んで いる 間も 戦いの 速さは かわらない（ボス�
   }
   // 1人の 戦い
   const s = setup({ humans: 1, seed: 3, boss: true });
-  assert.equal(liveFight(s), false);
   s.allies[0].ready = true;
   for (let i = 0; i < 40; i++) s.tick(50);
   assert.equal(s.time, 0);
