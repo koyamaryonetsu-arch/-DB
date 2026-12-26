@@ -54,7 +54,7 @@ test('はじめから おわりまで: 広間 → 鐘で 家族を 呼ぶ → 2�
   await press(world, bots, A, 9, 0); await tick(world, bots, 4);
   const run = [...world.fdRuns.values()][0]; assert.deepEqual([run.game, run.star, fdInside(world, run).length], ['side', 1, 2]);
   const r = await playSide({ crew: { world, bots }, run, up: 60, down: 60 }); assert.ok(r.ok, JSON.stringify(r.marks));
-  assert.ok(bots.every((b) => FD_HALLS.includes(b.s.map) && clearedOf(b.s.char, side) === 1)); assert.deepEqual(run.hall.news, ['「かけぬけろ！竜のとりで」の★★が開いた！']);
+  assert.ok(bots.every((b) => FD_HALLS.includes(b.s.map) && clearedOf(b.s.char, side) === 1)); assert.deepEqual(run.hall.news, ['「かけぬけろ！竜のとりで」の★★が開いた！', ...(fdOf('race')?.ready ? ['「疾走！大陸グランプリ」の★が開いた！'] : [])]);
   assert.deepEqual(bots.map((b) => story(b.s.char)), keep, '物語は そのまま');
   for (let i = 0; i < 300 && run.hall.ph !== 'chest'; i++) await tick(world, bots);
   for (const [i, b] of bots.entries()) { const x = HALL_ROOM.x + 6.7 + i * 1.6, y = HALL_ROOM.y + 4.6; await go(world, bots, b, x, y, () => Math.hypot(b.s.x - x, b.s.y - y) < 0.2); b.send({ t: 'interact', kind: 'tile', x: b.s.x, y: b.s.y - 1 }); await tick(world, bots, 2); }
