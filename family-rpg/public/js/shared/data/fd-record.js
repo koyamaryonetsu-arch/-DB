@@ -8,7 +8,7 @@
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const int = (v) => (Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0);
 const OLD = 3, place = (no) => 4 ** no, oldOf = (c, d) => Math.floor(int(c?.quests?.fdClr) / place(d.no)) % 4;
-export const starsOf = (d) => d.lv.length;
+export const starsOf = (d) => d.lv?.length || OLD;
 export const clearedOf = (c, d) => { const m = obj(c?.quests?.fdStar); return Math.min(starsOf(d), Math.max(oldOf(c, d), Object.hasOwn(m, d.id) ? int(m[d.id]) : 0)); };
 export function markClear(c, d, star) {
   const n = Math.min(starsOf(d), int(star)), old = oldOf(c, d);

@@ -11,7 +11,7 @@ const CSS = `
 #race>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto}#race .ru canvas{image-rendering:auto}
 #race [hidden]{display:none!important}
 body.race-on #hud,body.race-on #labels,body.race-on #touch,body.race-on #pad{display:none!important}
-#race .rh{position:absolute;inset:0}
+#race .rh{position:absolute;inset:0}#race .rh.idle>*:not(.out):not(style){display:none!important}
 #race .rh .o{position:absolute;white-space:nowrap;font-weight:900;line-height:1}
 #race .o i{font-style:italic;filter:drop-shadow(0 2px 0 #120e24) drop-shadow(0 0 2px #120e24) drop-shadow(0 0 1px #120e24);display:inline-block;padding:0 .12em 0 .04em}
 #race .rk{left:var(--l);top:var(--t);display:flex;align-items:baseline;gap:3px}#race .rk .n{font-size:58px;color:#e8eefc}#race .rk.first .n b,#race .gold b,#race .msg.gold b{${GOLD}}
@@ -27,7 +27,7 @@ body.race-on #hud,body.race-on #labels,body.race-on #touch,body.race-on #pad{dis
 #race .ct{left:50%;top:36%;transform:translate(-50%,-50%);font-size:104px}
 #race .sk{left:50%;top:44%;transform:translateX(-50%) skewX(-14deg);font-size:19px;padding:7px 26px;transition:opacity .2s;text-shadow:0 0 3px #120e24,0 2px 0 #120e24}
 #race .st{left:var(--l);top:calc(var(--t) + 74px);font-size:13px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}#race .st span{padding:3px 8px;background:rgba(12,8,28,.7);border-left:3px solid var(--c)}
-#race .out{position:absolute;right:var(--r);top:var(--t);pointer-events:auto;font:inherit;font-size:13px;color:#fff;border:1.500px solid rgba(255,255,255,.55);background:rgba(12,8,28,.62);border-radius:8px;padding:7px 10px;touch-action:none}
+#race .out{position:absolute;z-index:3;right:var(--r);top:var(--t);pointer-events:auto;font:inherit;font-size:13px;color:#fff;border:1.500px solid rgba(255,255,255,.55);background:rgba(12,8,28,.62);border-radius:8px;padding:7px 10px;touch-action:none}
 #race .pad{--z:clamp(76px,22.5vw,96px)}
 #race .bt{position:absolute;bottom:var(--b);width:var(--z);height:var(--z);border-radius:50%;border:2.500px solid rgba(255,255,255,.62);background:rgba(12,8,28,.52);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:13px;line-height:1.15;text-shadow:0 0 3px #120e24;text-align:center}
 #race .bt.L{left:var(--l);border-radius:44% 24% 24% 44%}#race .bt.R{left:calc(var(--l) + var(--z) + 6px);border-radius:24% 44% 44% 24%}#race .bt.L::before,#race .bt.R::before{content:'';border:17px solid transparent;border-right:25px solid #fff;border-left:0}#race .bt.R::before{transform:scaleX(-1)}
@@ -44,7 +44,7 @@ body.race-on #hud,body.race-on #labels,body.race-on #touch,body.race-on #pad{dis
 export class RaceHud {
   constructor(el, g) {
     this.g = g; this.on = {}; this.v = {};
-    const d = document.createElement('div'); d.className = 'rh';
+    const d = document.createElement('div'); d.className = 'rh idle';
     d.innerHTML = `<style>${CSS}</style><div class="o rk"><i class="n"><b></b></i><i class="u">位</i><i class="a"></i></div><div class="o bs gold"><div class="nm"></div><i class="ds"><b></b></i></div><div class="o tm"><i></i></div><div class="o pr"><u></u></div><div class="o bd"><b></b><b></b><b></b></div><div class="o st"></div><div class="o sp"><i></i><small>km/h</small></div><div class="o sk"></div><div class="o msg"><i><b></b></i></div><div class="o ct gold"><i><b></b></i></div><div class="o gg"></div><div class="pad"><div class="bt L"></div><div class="bt R"></div><div class="bt B">ブレーキ</div><div class="bt S"><span>技</span><small></small></div></div><button class="out">やめる</button>`;
     el.append(d); this.el = d; this.q = (s) => d.querySelector(s); this.box = el;
     for (const k of ['rk', 'bs', 'tm', 'pr', 'bd', 'sp', 'sk', 'msg', 'ct', 'st', 'gg', 'pad']) this[k] = this.q(`.${k}`);
@@ -64,7 +64,7 @@ export class RaceHud {
   say(t, c) { this.m = { t, c, at: performance.now() }; this.msg.className = `o msg ${c || ''}`; this.msg.querySelector('b').textContent = t; this.msg.style.opacity = 1; }
   skill(S) { this.sk.textContent = S.name; this.sk.style.background = `linear-gradient(90deg,transparent,${HUES[S.hue][2]} 18%,${HUES[S.hue][1]} 82%,transparent)`; this.sk.style.opacity = 1; this.skAt = performance.now(); }
   update(g, now) {
-    const s = g.st, live = s.ph === 'race' && s.r; this.h('live', this.el, !live); if (!live) return;
+    const s = g.st, live = s.ph === 'race' && s.r; this.c('live', this.el, 'idle', !live); if (!live) return;
     const r = s.r, T = s.T, t = g.srv(), touch = g.game.input.touch !== false && !g.pad() && matchMedia('(pointer: coarse)').matches || g.game.input.touch === true;
     this.h('pad', this.pad, !touch || !!s.done); this.h('gg', this.gg, touch || !!s.done); this.h('sp', this.sp, !!s.done);
     this.h('rk', this.rk, !!s.boss); this.h('bs', this.bs, !s.boss);

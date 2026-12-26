@@ -54,3 +54,6 @@ test('ボス: だれか 1人でも 抜いて ゴールすれば 全員 クリア
 test('古い 画面の 人は 入れない。相手役は 人数の 分だけ いる', () => {
   const old = { web: true, maps: 99, fd: true, fdSide: true }; for (const id of RACE_MAPS) { assert.ok(MAPS[id].famOnly); assert.ok(screenOld({ conn: old }, id)); assert.ok(!screenOld({ conn: { ...old, fdRace: true } }, id)); } assert.ok(RIVALS.length >= RACERS - 2);
 });
+test('ボタンを 荒く 押す 人（初めての 腕前）でも、★1〜5 ぜんぶ 走り切れる。大きく おくれても 締めきりの 前', async () => {
+  for (let star = 1; star <= 5; star++) { const p = await playRace({ n: 2, star, skill: 0, seed: 40 + star, stay: true }); for (const q of p.res[0].l.filter((x) => x[0] < 2)) { assert.ok(q[1] > 0, `★${star} ゴール`); assert.ok(q[1] < 190000, `★${star} ${q[1]}`); } }
+});

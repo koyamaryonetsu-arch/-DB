@@ -110,9 +110,9 @@ function load(world, run, now) {
   l.forEach((p, k) => {
     const j = p.id ? 0 : p.i - 10;
     Object.assign(p, { loaded: !p.id, done: 0, rank: 0, stamp: 0, n: p.n || 0, uses: 0, think: 0 });
-    p.r = newRacer({ st: statOf(p.ride), s: 6 + (l.length - 1 - k) * 3.2, x: (k % 2 ? 1 : -1) * T.w * 0.4, ...(p.id ? {} : { pace: C.pace * (1 - 0.011 * j), gauge: 0.15 * j }) });
+    p.r = newRacer({ st: statOf(p.ride), s: 14 + (l.length - 1 - k) * 3.2, x: (k % 2 ? 1 : -1) * T.w * 0.4, ...(p.id ? {} : { pace: C.pace * (1 - 0.011 * j), gauge: 0.15 * j }) });
   });
-  if (boss) { const B = BOSSES[star - 1]; st.boss = { ...B, pace: B.pace * (1 + 0.012 * (hs.length - 2)), r: newRacer({ s: 74, st: { v: 3, a: 3, t: 5, w: 5 }, pace: B.pace }), next: 0, k: 0, n: 0, hits: 0, hurt: 0, angry: 0, w: B.bw * T.w }; }
+  if (boss) { const B = BOSSES[star - 1]; st.boss = { ...B, pace: B.pace * (1 + 0.012 * (hs.length - 2)), r: newRacer({ s: 82, st: { v: 3, a: 3, t: 5, w: 5 }, pace: B.pace }), next: 0, k: 0, n: 0, hits: 0, hurt: 0, angry: 0, w: B.bw * T.w }; }
   all(world, run);
 }
 function goal(world, run, p, ms, now) {
