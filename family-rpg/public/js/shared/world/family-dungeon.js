@@ -11,6 +11,7 @@ import { FD_LOOKS } from '../data/items-fd.js';
 import { addItem, ownsItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
 import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
+import { FD_MAPS_NIGHT, FD_NIGHT_PRIZES, FD_TITLES } from '../data/fd-night.js';
 import { MAPS, isBlocked } from '../maps/index.js';
 import { FD_OUT, FD_IN, HALL_ROOM } from '../maps/family-dungeon.js';
 import { noRuraText, escapeMapOk } from '../data/warp-kinds.js';
@@ -64,7 +65,7 @@ export function startFdRun(world, list, id = 'chase', star = 1) {
 }
 function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns.delete(run.id); }
 function ready(world, run, m) {
-  if (screenOld(m, fdOf(run.game).map)) { tellScreenOld(world, m); return false; }
+  if (screenOld(m, run.game === 'chase' && run.star > 3 ? FD_MAPS_NIGHT[0] : fdOf(run.game).map)) { tellScreenOld(world, m); return false; }
   for (const r of runsOf(world).values()) if (r !== run) r.ids.delete(m.charId);
   run.ids.add(m.charId);
   fullHeal(m.char);
@@ -145,14 +146,16 @@ export function endFd(world, run, { ms, own = null } = {}) {
   tellAll(world, list);
 }
 // 宝箱（1人 1つ）。大きい ごほうびは 1日 1回（c.quests.fdDay … さいごに もらった 日）
-export function fdPrize(world, s, star, part = 1) {
+export function fdPrize(world, s, star, part = 1, game = '') {
   const P = prizeOf(star, part), c = s.char, day = jstDay(world.now()), big = Number(c.quests?.fdDay) !== day, got = [];
   const give = (id, n) => { addItem(c, id, n); got.push(`${ITEMS[id].name}${n > 1 ? `×${n}` : ''}`); };
   const gold = P.gold + (big ? P.big.gold : 0);
   c.gold = Math.min(9999999, (c.gold || 0) + gold);
   got.push(`${gold}G`);
   for (const [id, n] of P.mats) give(id, n);
-  let look = '';
+  let look = '', title = '';
+  const hat = game === 'chase' && FD_NIGHT_PRIZES[star]; // ★4の 初めての クリア（消えた・売った 時は、また もらえる。強くない）
+  if (hat && !ownsItem(c, hat) && !(c.stash?.items || []).some((e) => e?.id === hat)) { give(hat, 1); title = `\n称号「${FD_TITLES[star]}」も手に入れた！`; }
   if (big) {
     give(...P.big.item);
     const bits = Number(c.quests?.fdLook) || 0, i = FD_LOOKS.findIndex((_, j) => !(bits & (1 << j))); // まだ ない 見た目装備を 1つ
@@ -164,7 +167,7 @@ export function fdPrize(world, s, star, part = 1) {
   }
   world.sendSelf(s);
   world.markDirty();
-  return { big, look, text: `${got.join('・')}を手に入れた！` };
+  return { big, look, text: `${got.join('・')}を手に入れた！${title}` };
 }
 
 // ───── 広間の 扉・鐘・出口の 話（data/story-fd.js）─────

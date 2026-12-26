@@ -55,7 +55,7 @@ test('★: ★1から はじまり、クリアで 1つ 上と 次の ダンジ�
   assert.deepEqual([openStar([a, b], d), clearedOf(a, d)], [1, 0]);
   assert.ok(markClear(a, d, 1) && !markClear(a, d, 1));
   assert.deepEqual([openStar([a, b], d), openStar([b], d), a.quests.hoka], [2, 1, 3]);
-  markClear(a, d, 3); assert.equal(openStar([a], d), 3);
+  markClear(a, d, 3); assert.equal(openStar([a], d), 4); // ★4 … 夜の遊園地（test/fd-night.test.js）
   const next = { no: 1, id: 'side', name: 'x', need: ['chase', 1] };
   assert.deepEqual([openStar([b], next), openStar([a, b], next)], [0, 1]);
   markClear(a, next, 2); assert.deepEqual([clearedOf(a, d), clearedOf(a, next)], [3, 2], 'ほかの ダンジョンの 記録と まざらない');

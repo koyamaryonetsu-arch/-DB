@@ -423,6 +423,7 @@ p6_ruin_helm helm k=#a49c8c p2=#6c6458 t=bronze g=#5ae0c0 e=sky top=tower side=n
 c8cl_star_hat wizard a=#2c3c84 b=#e8c860 t=gold g=#ffe06a e=star
 fdf_horns horns a=#ffd23c t=gold small=1
 fdf_mill propeller a=#ff5a50 b=#ffe070 t=gold
+fdf_kurohat fedora a=#2a2238 b=#a8303c t=gold tall=1
 fdf_ears beast a=#6ab4f0 b=#ffffff ears=point
 c15bf_leaf leafone a=#4aa040 b=#b8e884
 c15bs_hat hat a=#d8b868 b=#4aa0c8 t=gold g=#8ae0ff d=feather soft=1

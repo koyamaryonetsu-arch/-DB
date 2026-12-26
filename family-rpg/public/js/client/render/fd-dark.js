@@ -1,0 +1,44 @@
+// 夜の遊園地（おいかけっこの森 ★4）の 暗さ。場面が 送る dk（world/qv-scenes-fd-night.js の dark）を 読む
+//   dk … { a 暗さ 0〜1, me 自分の まわり（マス）, ot ほかの 人の まわり, l: [[x, y, 広さ, 高さ, だれの 所か（sid）・どの 物の 所か（'boss'）]], e: [[x, y, 追って いるか, id]] 暗がりの 赤い 目 }
+//   画面と 同じ 大きさの darkCanvas を 1枚 使い回す（丸は 多くても 10こ ほど）
+const ctxOf = (c) => c.getContext('2d');
+function paint(f, ctx, P) { // P(x, y, 高さ) → { x, y, k（1マスの ドット） }
+  const q = f.qs.dk, d = f.darkCanvas, x = ctxOf(d), t = f.time || 0, fl = 1 + Math.sin(t / 90) * 0.025 + Math.sin(t / 37) * 0.012;
+  x.globalCompositeOperation = 'source-over';
+  x.clearRect(0, 0, d.width, d.height);
+  x.fillStyle = `rgba(4, 3, 16, ${q.a})`;
+  x.fillRect(0, 0, d.width, d.height);
+  x.globalCompositeOperation = 'destination-out';
+  const light = (p, r, a = 1, core = 0.35) => { const g = x.createRadialGradient(p.x, p.y, r * core, p.x, p.y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.7, `rgba(0,0,0,${a * 0.55})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(p.x - r, p.y - r, r * 2, r * 2); };
+  const warm = [];
+  { const p = P(f.me.x, f.me.y, 0.5); light(p, q.me * p.k, 0.8); }
+  if (q.ot) for (const o of f.others.values()) { const p = P(o.x, o.y, 0.5); light(p, q.ot * p.k, 0.7); }
+  for (const [lx, ly, r, z, on] of q.l || []) {
+    const id = String(on || ''), o = !on ? null : on === f.game.sid ? f.me : f.others.get(on) || f.qs.objs.get(id) || null;
+    const p = P(o?.x ?? lx, o?.y ?? ly, z);
+    light(p, r * p.k * fl, 1, 0.5);
+    warm.push([p, r * p.k * 0.95]);
+  }
+  x.globalCompositeOperation = 'source-over';
+  ctx.drawImage(d, 0, 0);
+  // ちょうちんの 色
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const [p, r] of warm) { const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, 'rgba(255,130,50,0.17)'); g.addColorStop(1, 'rgba(255,90,30,0)'); ctx.fillStyle = g; ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2); }
+  // 暗がりの 赤い 目（鬼。明かりの 外では 目だけ 見える。なめらかに うごかす）
+  const E = f.fdEyes ||= new Map(), now = new Set();
+  for (const [ex, ey, hot, id] of q.e || []) {
+    const o = E.get(id), e = o && Math.hypot(o.x - ex, o.y - ey) < 3 ? o : { x: ex, y: ey };
+    e.x += (ex - e.x) * 0.18; e.y += (ey - e.y) * 0.18; E.set(id, e); now.add(id);
+    const p = P(e.x, e.y, 2.05), k = p.k * (hot ? 1.35 : 1), blink = (t + ex * 40) % 3600 < 110 ? 0.15 : 1;
+    for (const sd of [-1, 1]) {
+      const cx = p.x + sd * k * 0.24, g = ctx.createRadialGradient(cx, p.y, 0, cx, p.y, k * 0.55);
+      g.addColorStop(0, `rgba(255,50,20,${hot ? 0.75 : 0.5})`); g.addColorStop(1, 'rgba(255,20,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(cx - k * 0.55, p.y - k * 0.55, k * 1.1, k * 1.1);
+      ctx.fillStyle = '#ff6a3a'; ctx.beginPath(); ctx.moveTo(cx - sd * k * 0.15, p.y + k * 0.07 * blink); ctx.lineTo(cx + sd * k * 0.17, p.y - k * 0.13 * blink); ctx.lineTo(cx + sd * k * 0.08, p.y + k * 0.1 * blink); ctx.fill();
+    }
+  }
+  for (const id of E.keys()) if (!now.has(id)) E.delete(id);
+  ctx.restore();
+}
+export const drawFdDark3D = (f, ctx, P) => paint(f, ctx, P);
+export const drawFdDark2D = (f, camX, camY) => paint(f, f.ctx, (x, y, h = 0) => ({ x: x * 16 - camX, y: (y - h) * 16 - camY, k: 16 }));
