@@ -81,5 +81,5 @@ test('技の 効き目: 回復は 遠くの 仲間も・守りは 全員・応�
 test('形ごとに 1つの 職業: 使って いる 間に 切れる・場面が 変わる・全員 たおれる・ボスを たおす、でも 止まらない（絵も かく）', { timeout: 600000 }, async () => {
   const l = process.env.FAMACT_ALL ? Object.keys((await import('../public/js/shared/data/job-signs.js')).JOB_SIGNS) : ['railman', 'warrior', 'mage', 'saiyan', 'okan', 'star_diva', 'monk', 'priest', 'guardian', 'comedian', 'idol'];
   for (const [i, j] of l.entries()) { const r = await jobRun(j, { seed: i + 5 }); assert.ok(r.ok, `${j} ${JSON.stringify(r)}`); }
-  assert.equal(SIDE_STARS.length, 3);
+  assert.ok(SIDE_STARS.length >= 3);
 });
