@@ -11,7 +11,9 @@ import { ITEMS } from '../data/items.js';
 import { FD_LOOKS } from '../data/items-fd.js';
 import { addItem, ownsItem, fullHeal } from '../stats.js';
 import { jstDay } from '../data/missions.js';
-import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, FD_HALLS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
+import { FAMILY_DUNGEON_OPEN, FD_GATE_NAME, FD_LOBBY, FD_MAX, FD_LIST, starsOf, FD_HALLS, FD_MAPS, fdOf, isFdMap, isFdRunMap, openStar, clearedOf, markClear, bestOf, markBest, timeText, needText, starMark, prizeOf } from '../data/family-dungeon.js';
+import { SIDE_MAPS } from '../data/famact.js';
+import { RACE_MAPS } from '../data/race.js';
 import { FD_MAPS_NIGHT, FD_NIGHT_PRIZES, FD_TITLES } from '../data/fd-night.js';
 import { VEHICLES } from '../data/vehicles.js';
 import { FD_MAPS_STORM, FD_STORM_RIDE } from '../data/fd-storm.js';
@@ -29,6 +31,11 @@ import { ScriptRun } from './scripts.js';
 const SLOTS = 2;
 const EMPTY_MS = 3 * 60 * 1000; // だれも いなく なってから 忘れる まで
 export { FD_GAMES };
+// その 冒険の 部屋か（遊ぶ 地図と 終わりの 部屋。組ごとに べつ）
+const roomsOf = (r) => [FD_HALLS, r.game === 'chase' ? (r.star > 4 ? FD_MAPS_STORM : r.star > 3 ? FD_MAPS_NIGHT : FD_MAPS) : r.game === 'race' ? RACE_MAPS : SIDE_MAPS].map((l) => l[r.slot]);
+// その 地図に 立って よい 人か（自分の 名前が ある 冒険の 部屋だけ）。world.js の placeSession の さいごの 守り
+export const fdMayEnter = (world, s, map) => { const r = fdRunOf(world, s); return !!r && roomsOf(r).includes(map); };
+export const sameRun = (world, a, b) => { const r = fdRunOf(world, a); return !!r && isFdRunMap(a.map) && isFdRunMap(b?.map) && r === fdRunOf(world, b); };
 const runsOf = (world) => (world.fdRuns ||= new Map());
 export const fdRunOf = (world, s) => { for (const r of world.fdRuns?.values() || []) if (r.ids.has(s.charId)) return r; return null; };
 export const fdInside = (world, run) => [...world.sessions.values()].filter((s) => s.inWorld && s.char && isFdRunMap(s.map) && run.ids.has(s.charId));
@@ -112,9 +119,9 @@ export function fdEscape(world, s) {
 }
 // world.play から: 冒険が もう ない 時は 広間へ（門が 閉じて いる 時・古い 画面は 町へ）
 export function fdOnPlay(world, s) {
-  if (!isFdMap(s.map)) return;
   let r = fdRunOf(world, s);
-  if (r?.prac && !isFdRunMap(s.map)) { r.ids.delete(s.charId); r = null; } // 広間に いる 人は、もう 練習して いない
+  if (r && !roomsOf(r).includes(s.map)) { r.ids.delete(s.charId); r = null; } // その 冒険の 部屋に いない 人（広間・外・ほかの 組の 部屋）は、もう 入って いない
+  if (!isFdMap(s.map)) return;
   if (r && !screenOld(s, s.map) && !oldFor(r, s)) { if (r.prac) startPrac(world, s); return; }
   r?.ids.delete(s.charId); // 冒険の とちゅうで、古い 画面の 機械に かえた 人
   if (FAMILY_DUNGEON_OPEN && !screenOld(s, FD_LOBBY)) { if (s.map !== FD_LOBBY) Object.assign(s, { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y, dir: 'up' }); return; }

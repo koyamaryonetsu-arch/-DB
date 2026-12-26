@@ -46,7 +46,7 @@ import './qv-scenes-c15c4.js'; // 第153回: 太鼓の セッション・かく�
 import './qv-scenes-c15c3.js'; // 第153回: つる・乗れる 花・滝の とび石
 import './qv-scenes-c15c2.js'; // 第153回: 見はりの 灯りを よけて おりを 開ける
 import './qv-scenes-fd.js'; import './qv-scenes-fd-hall.js'; // 家族ダンジョン
-import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack, leaveFd } from './family-dungeon.js';
+import { fdOnPlay, tickFd, fdCame, bellAgain, fdBack, leaveFd, fdMayEnter, sameRun } from './family-dungeon.js';
 import { FD_HOOKS } from '../data/story-fd.js';
 import { onFa, tickFa } from './famact.js'; // 家族ダンジョン 2つ目（横から見る 冒険）
 import { onRace, tickRace } from './race.js'; // その 3つ目（レース）
@@ -119,7 +119,8 @@ import './job-trials.js';
 // 第88回 G3班: まぼろしの回廊（とびら・ライバルの まぼろし。world/rivals-r88.js）
 import { rivalHallEnter } from './rivals-r88.js';
 import { shownEquipKey } from '../look-equip.js';
-import { isFdMap, isFdRunMap } from '../data/family-dungeon.js';
+import { isFdMap, isFdRunMap, FD_LOBBY } from '../data/family-dungeon.js';
+import { FD_IN } from '../maps/family-dungeon.js';
 // 第67回 C: モンスター闘技場の その場の 対戦
 import { tickMonLive } from './monarena-live.js';
 // 第78回 3-10: 家族ミッション（world/missions.js）
@@ -1006,9 +1007,11 @@ export class GameWorld {
   // サーバーが いちを きめる（テレポート・ワープ）。opts.fly … 大鳥に のったまま（ほかは おりる）
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
+    // 家族ダンジョンの 部屋へは、その 冒険に 入って いる 人だけ（家族を 追う どの 道から 来ても、広間へ。部屋へは 扉から）
+    if (isFdRunMap(mapId) && !fdMayEnter(this, s, mapId)) return s.map === FD_LOBBY ? undefined : leaveFd(this, s);
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
     const prac = !!s.prac;
-    if (prac && !isFdRunMap(mapId)) endPrac(this, s), dropFromRun(this, s); // 練習の 部屋を 出た
+    if (!isFdRunMap(mapId) && (prac || isFdRunMap(s.map))) endPrac(this, s), dropFromRun(this, s); // 家族ダンジョンの 部屋を 出た（練習なら、練習も 終わり）
     if (!prac) noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
@@ -1326,11 +1329,13 @@ export class GameWorld {
           return this.send(s, { t: 'toast', text: '今はパーティーに入れません' });
         }
         if (target.members.length >= PARTY_MAX) return this.send(s, { t: 'toast', text: `パーティーがいっぱいです（${PARTY_MAX}人まで）` });
-        if (s.prac) leaveFd(this, s); // 家族ダンジョンの 練習は ここで 終わり（広間へ もどってから）
+        // 家族ダンジョンの 部屋に いる 人（本番・練習）は、先に 広間へ（リーダーと 同じ 冒険の 中なら、そのまま 続ける）
+        const together = sameRun(this, s, this.sessions.get(target.leader));
+        if (isFdRunMap(s.map) && !together) leaveFd(this, s);
         // じぶんの パーティーを ぬける
         this.leaveParty(s, true);
         // 自分の 冒険の 場所を おぼえておく（パーティーが おわったら ここへ もどる）
-        if (!s.char.soloPos) s.char.soloPos = posOf(s, s.flying ? { fly: true } : {});
+        if (!s.char.soloPos) s.char.soloPos = together ? { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y - 2, dir: 'down' } : posOf(s, s.flying ? { fly: true } : {}); // 部屋の 中は 帰る 所に しない
         const own = this.parties.get(s.partyId);
         if (own) this.parties.delete(own.id);
         target.members.push(s.id);
@@ -1342,7 +1347,13 @@ export class GameWorld {
         this.broadcastToParty(target, { t: 'toast', text: `${s.char.name}がパーティーに加わった！` });
         // さそってくれた リーダーの ところへ（ひとりで きたえた キャラも すぐ いっしょに 冒険できる）
         const leader = this.sessions.get(target.leader);
-        if (leader && leader !== s && leader.inWorld && (leader.map !== s.map || Math.hypot(leader.x - s.x, leader.y - s.y) > 6)) {
+        if (leader?.inWorld && leader !== s && isFdRunMap(leader.map)) { // リーダーは 家族ダンジョンの 部屋の 中: 広間まで（部屋へは 扉の「とちゅうから入る」で）
+          if (!together) {
+            if (s.map !== FD_LOBBY) leaveFd(this, s);
+            if (s.map === FD_LOBBY) this.send(s, { t: 'toast', text: `${leader.char.name}は、扉の中にいる。\n広間の扉から、とちゅうで入れる`, ms: 5000 });
+            this.broadcastPlayers();
+          }
+        } else if (leader && leader !== s && leader.inWorld && (leader.map !== s.map || Math.hypot(leader.x - s.x, leader.y - s.y) > 6)) {
           this.placeSession(s, leader.map, leader.x, leader.y, leader.dir, true, { fly: !!leader.flying });
           if (s.map === leader.map) this.send(s, { t: 'toast', text: `${leader.char.name}のところへ移動した！` });
           this.broadcastPlayers();
