@@ -17,7 +17,7 @@ import { ScriptRun, runScript, scriptCtx, SHOW_ONLY } from './scripts.js';
 export const GONE_WAIT = 30000; // 画面を 閉じてから、「先に見る？」と 聞く まで
 export const BUSY_WAIT = 180000; // 手が ふさがった まま 長い 時も 聞く（家族が ずっと 進めなく ならない ように）
 export const ASK_AGAIN = 60000; // 「待つ」と 答えた 後
-const NEAR = 6, FORGET = 60000;
+const NEAR = 16, FORGET = 60000;
 
 // 今 どうするか: 'go' 始めて よい / 'wait' 待つ / 'ask'「先に見る？」と 聞く
 function verdict(world, s, id, fn, owner) {
@@ -45,7 +45,7 @@ export function ownerGate(world, s, id, fn, owner) {
   }, scene];
   const text = st === 'gone' ? `${name}の${owner.away ? '通信が切れている' : '画面が閉じている'}。\nもどるまで、待つ？` : `${name}は、まだ手がはなせない。\nあくまで、待つ？`;
   const steps = [['choice', text, ['待つ', '先に見る'], [[['call', () => { e.no = world.now() + ASK_AGAIN; }]], [begin]]]];
-  new ScriptRun(world, s, [s], Object.assign(steps, { asking: true }), { scriptId: id, owner, restart: true }).start();
+  new ScriptRun(world, s, [s], Object.assign(steps, { asking: true }), { scriptId: id, owner, story: true, restart: true }).start();
   return false;
 }
 

@@ -143,9 +143,10 @@ export async function nameLandStep(run, key0, opt = {}) {
   for (let tries = 0; ; tries++) {
     const text = await run.askTurn(who, ['nameLand', key, { who: who.char.name, skip: !!opt.skip, rename: !!opt.rename, now: two && opt.rename ? `${now().n}・${mate().n}` : now()?.n || '', max: NAME_MAX, ...(two ? { pair: two } : {}) }]);
     if (run.aborted) return false;
+    if (text !== undefined) who = run.answered || who; // 始めた 人の 続きを 引きついだ 時は、引きついだ 人が 付けた
     if (text === undefined) {
-      // えらばれた 人の 通信が 切れた → 台本を 始めた 人が つける
-      await run.runSteps([N(`${who.char.name}の通信が、途切れた。\n代わりに、${run.init.char.name}が名前を付けよう。`)]);
+      // えらばれた 人の 通信が 切れた・画面を 閉じて いる → 台本を 始めた 人が つける
+      await run.runSteps([N(`${who.char.name}の${who.hidden && !who.away && w.sessions.has(who.id) ? '画面が、閉じている' : '通信が、途切れた'}。\n代わりに、${run.init.char.name}が名前を付けよう。`)]);
       if (run.aborted) return false;
       who = run.init;
       continue;

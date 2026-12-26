@@ -95,6 +95,7 @@ export function setStoryFlag(c, f) {
 export const WAIT_AWAY_MS = 22000; // 通信が 切れてから
 export const WAIT_QUIET_MS = 24000; // 切れた 知らせは ないが、何も とどかない（スマホが ねむった）
 export const WAIT_HIDDEN_MS = 30000; // つながった まま、画面だけ 閉じて いる（ほかの アプリを 見て いる など）
+export const WAIT_NAME_MS = 60000; // 名前を 付ける 番の 間は、画面を 閉じて いても 長めに 待つ（名前を 調べる・相談する）
 const QUIET_FROM = 12000; // 画面は 10びょうごとに 知らせを 送る（client/net.js）
 // 見せる だけの 段。これしか 出して いない 台本は、頭から やり直しても 何も 二重に ならない
 export const SHOW_ONLY = new Set(['if', 'choice', 'sync', 'say', 'fade', 'flash', 'shake', 'night', 'bgm', 'sfx', 'wait', 'actor', 'move', 'face', 'remove', 'chapter', 'guestHide',
@@ -111,12 +112,13 @@ export function tickWaits(world, dt) {
     if (!run.waiting) { run.goneMs = run.quietMs = 0; run.lost = false; continue; }
     run.quietMs = !s.away && (s.conn?.quietMs?.() || 0) > QUIET_FROM ? run.quietMs + d : 0;
     run.goneMs = s.away || s.hidden ? run.goneMs + d : 0;
-    run.lost = s === run.init && (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM || run.goneMs >= (s.away ? WAIT_AWAY_MS : WAIT_HIDDEN_MS)); // もう 長く いない（後から 来た 人が すぐ 引きつげる）
+    const shut = run.turn ? WAIT_NAME_MS : WAIT_HIDDEN_MS, quietMax = run.turn && s.hidden ? WAIT_NAME_MS : WAIT_QUIET_MS; // turn … 名前を 付ける 番
+    run.lost = s === run.init && (run.quietMs >= quietMax - QUIET_FROM || run.goneMs >= (s.away ? WAIT_AWAY_MS : shut)); // もう 長く いない（後から 来た 人が すぐ 引きつげる）
     if (!run.watchers.length) continue;
     if (run.watchers.some(readingResult)) continue; // 戦いの けっかを まだ 読んで いる（待たされて いない）
     const go = () => (s === run.init ? run.letGo() : run.turnGone(s)); // 名前の 番の 人だけ いない: 名前は あとにして、話は つづく
-    if (run.quietMs >= WAIT_QUIET_MS - QUIET_FROM) { s.conn?.drop?.(); go(); } // つなぎを 閉じる → 画面が 目を 覚ましたら、つなぎ直して つづきから
-    else if (run.goneMs >= (s.away ? WAIT_AWAY_MS : WAIT_HIDDEN_MS)) go();
+    if (run.quietMs >= quietMax - QUIET_FROM) { s.conn?.drop?.(); go(); } // つなぎを 閉じる → 画面が 目を 覚ましたら、つなぎ直して つづきから
+    else if (run.goneMs >= (s.away ? WAIT_AWAY_MS : shut)) go();
   }
 }
 // 閉じて いた 画面が もどった（world.js から）
@@ -165,6 +167,17 @@ export class ScriptRun {
     const away = (partyOf(w, this.owner)?.members || []).map((id) => w.sessions.get(id)).filter((m) => m?.away && m.inWorld && m.map === this.init.map);
     for (const m of [this.owner, ...away]) if (m.char && !l.includes(m)) l.push(m);
     return l;
+  }
+
+  // 物語の ふつうの ごほうび（品・お金）を もらう 人: その 場の 人 ＋ しるしが 立つ もちぬし（ほかの 所に いる・もう 物語を 去った・3分 切れた。どこでも 1回だけ）
+  //   run.paid … もちぬしへ 先に おすそわけした 品（story-c16b.js の share16）/ run.solo … 話しかけた 人 1人だけの 品
+  gets(id = null) {
+    const l = this.everyone, o = this.owner;
+    if (!this.meta.story || this.solo || !o.char || l.includes(o)) return l;
+    const i = this.paid?.indexOf(id) ?? -1;
+    if (i >= 0) { this.paid.splice(i, 1); return l; }
+    if (id && o.inWorld && !o.away) this.world.send(o, { t: 'toast', text: `${this.init.char.name}の所から、おすそわけ！\n${id === 'gold' ? 'ゴールド' : ITEMS[id]?.name || id}を手に入れた` });
+    return [...l, o];
   }
 
   // 進める 人の へんじを 待って いる 人（つながって いる 人だけ）
@@ -289,7 +302,7 @@ export class ScriptRun {
     this.goneMs = this.quietMs = 0;
     this.lost = false;
     this.init = s;
-    if (this.turn) this.turn = s.id;
+    if (this.turn) { this.turn = s.id; this.lastSteps = this.lastSteps.map((st) => (st[0] === 'nameLand' ? [st[0], st[1], { ...st[2], who: s.char.name }] : st)); }
     this.gather?.skip.delete(s.id);
     for (const m of this.rejoin()) this.sendLast(m);
     this.sendLast(s);
@@ -454,6 +467,7 @@ export class ScriptRun {
     this.turn = who.id;
     this.batch.push(step);
     const r = await this.flush();
+    this.answered = this.world.sessions.get(this.turn) || who; // 本当に 答えた 人（とちゅうで 引きついだ 時は、ちがう 人）
     this.turn = null;
     if (r.aborted) { this.abort(); return undefined; }
     return r.gone ? undefined : typeof r.choice === 'string' ? r.choice.slice(0, 64) : '';
@@ -592,7 +606,7 @@ export class ScriptRun {
           // 大事な物は ものがたりの もちぬし（リーダー）だけ（なかまの ものがたりは かえない）
           const key = ITEMS[id]?.type === 'key';
           if (key) addItem(this.owner.char, id, n);
-          else for (const m of to === 'away' ? this.owed : all) addItem(m.char, id, n);
+          else for (const m of to === 'away' ? this.owed : this.gets(id)) addItem(m.char, id, n);
           const name = ITEMS[id]?.name || id;
           this.batch.push(['sfx', key ? 'key' : 'item']);
           this.say(`${key ? this.owner.char.name : this.who()}は${name}${n > 1 ? `を${n}個` : 'を'}手に入れた！`);
@@ -606,7 +620,7 @@ export class ScriptRun {
           break;
         }
         case 'gold':
-          for (const m of a[1] === 'away' ? this.owed : all) m.char.gold += a[0];
+          for (const m of a[1] === 'away' ? this.owed : this.gets('gold')) m.char.gold += a[0];
           this.batch.push(['sfx', 'item']);
           this.say(`${this.who()}は${a[0]}ゴールドを手に入れた！`);
           break;
@@ -992,7 +1006,7 @@ export function runScript(world, s, scriptId, opts = {}) {
     participants.splice(participants.indexOf(m), 1);
     tellScreenOld(world, m);
   }
-  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, restart: true });
+  const run = new ScriptRun(world, init, participants, steps, { scriptId, owner, story, restart: true });
   run.start();
   return true;
 }

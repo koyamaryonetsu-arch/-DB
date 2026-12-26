@@ -57,7 +57,7 @@ test('リーダーが 同じ 地図で 別の 話の 中: 手が あくまで �
 });
 test('待って いる 間に 家族が よそへ 行ったら、かってに 始まらない。長く（3分）手が あかない 時は、先に 見る ことも できる', async () => {
   const sc = NEW[1];
-  { const o = await mk(sc), { a, b } = o; await put(o, a, sc.map, sc.before); await put(o, b, sc.map, sc.before); talk(o, a); await sc.go(o, b); await put(o, b, sc.map, [27, 53]); a.flushQueue(); await sec(o, 5); assert.equal(running(o, sc.id), 0); assert.ok(free(o)); }
+  { const o = await mk(sc), { a, b } = o; await put(o, a, sc.map, sc.before); await put(o, b, sc.map, sc.before); talk(o, a); await sc.go(o, b); await put(o, b, sc.map, [27, 60]); a.flushQueue(); await sec(o, 5); assert.equal(running(o, sc.id), 0); assert.ok(free(o)); }
   { const o = await mk(sc), { a, b, world } = o; await put(o, a, sc.map, sc.before); await put(o, b, sc.map, sc.before); answers(b, PICK); talk(o, a); await sc.go(o, b); await sec(o, BUSY_WAIT / 1000 - 5); assert.ok(!b.s.busy); await sec(o, 8); assert.ok(said(b, /手がはなせない/)); await quiet(world, [b]); assert.ok(o.c.flags[sc.flag]);
     a.queue = [...a.queue]; answers(a, [['家族が先に見た', 0]]); const n = says(a); assert.ok(await quiet(world, o.bots)); await sec(o, 1); assert.ok(await quiet(world, o.bots)); assert.ok(said(a, LATE)); assert.ok(says(a) > n + 5, '手が あいたら、話だけ 見られる'); assert.ok(free(o)); }
 });
@@ -111,4 +111,61 @@ test('後で 見る 時: 「後で」は つぎに 来た 時・「見ない」�
   const sc = NEW[2], o = await family(1, [...sc.flags, sc.flag, lateFlag(sc.id)]), { a, world } = o; assert.equal(o.c.flags[lateFlag(sc.id)], true);
   a.choice = 1; await put(o, a, sc.map, sc.before); await sec(o, 1); await quiet(world, [a]); let n = a.msgs.length; await sec(o, 5); assert.ok(!said(a, LATE, n)); await put(o, a, 'c16b_1', [27, 45]); await sec(o, 1); a.choice = 2; await put(o, a, sc.map, sc.before); await sec(o, 1); assert.ok(said(a, LATE, n));
   await quiet(world, [a]); n = a.msgs.length; assert.ok(!o.c.flags[lateFlag(sc.id)]); await put(o, a, 'c16b_1', [27, 45]); await sec(o, 1); await put(o, a, sc.map, sc.before); await sec(o, 2); assert.ok(!said(a, LATE, n)); assert.ok(free(o));
+});
+
+// ───── しるしが 立つ もちぬしには、ごほうびも 必ず 1回（物語を 去った・3分 切れた）─────
+const shards = (c) => ['star_shard', 'silver_shard', 'land_shard'].map((k) => (c.items || []).reduce((n, e) => n + ((e.id ?? e[0]) === k ? e.n ?? e[1] : 0), 0));
+test('手伝いの 人の 話の とちゅうで、もちぬしが 物語を 去る・3分 切れる: しるしと いっしょに、ごほうびも 1回だけ', { timeout: 900000 }, async () => {
+  let n = 0, paid = 0;
+  const dark = MAPS.c16d_2.triggers.find((t) => t.script === 'c16d_dark_event'), DARK = { id: 'c16d_dark_event', map: 'c16d_2', before: [dark.x, dark.y], flags: [...NEW.at(-1).flags.filter((f) => !/^c16d_/.test(f)), 'c16d_start', 'c16d_meet', 'c16d_forest', 'c16d_m1'], off: [], flag: 'c16d_dark', go: async (o, q) => { if (!q.s.busy) runScript(o.world, q.s, 'c16d_dark_event'); await tickN(o.world, 2); } };
+  for (const sc of [...NEW.filter((e) => /boss|lamp|wool|meet/.test(e.id)), DARK]) {
+    const base = await mk(sc); for (const q of base.bots) await put(base, q, sc.map, sc.before); const z = shards(base.a.s.char); await sc.go(base, base.a); assert.ok(await quiet(base.world, base.bots)); const want = shards(base.a.s.char).map((v, i) => v - z[i]);
+    for (const how of ['去る', '切れる', 'いる']) for (const when of [0, 1]) {
+      const o = await mk(sc), { a, b, world } = o, c = a.s.char, was = shards(c); world.offline = false; answers(b, PICK); await put(o, a, ...TOWN); await put(o, b, sc.map, sc.before); await sc.go(o, b); assert.ok(b.s.runId, sc.id);
+      for (let k = 0; k < when; k++) await step(world, [b]);
+      if (o.c.flags[sc.flag]) continue;
+      if (how === '去る') a.send({ t: 'quit' }); else if (how === '切れる') { world.disconnect(a.s, a.conn); await sec(o, 200); assert.ok(!world.sessions.has(a.s.id)); }
+      assert.ok(await quiet(world, [b]), `${sc.id} ${how}`); if (!c.flags[sc.flag]) continue; // 話ごと 止まった 時は、しるしも ごほうびも ない
+      n++; if (want[0]) paid++;
+      assert.deepEqual(shards(c).map((v, i) => v - was[i]), want, `${sc.id} ${how} ${when}`);
+      if (how === 'いる') continue; // もどっても 2回目は ない
+      const q = how === '去る' ? a : new Bot(world, a.name); if (q !== a) await q.login(); q.send({ t: 'play', id: c.id }); q.choice = 0; o.bots = [q, b]; await put(o, q, sc.map, sc.before); await sc.go(o, q); assert.ok(await quiet(world, o.bots)); await sec(o, 1); assert.ok(await quiet(world, o.bots)); assert.deepEqual(shards(q.s.char).map((v, i) => v - was[i]), want, `${sc.id} ${how} もどった 後`);
+    }
+  }
+  assert.ok(n >= 24, `${n}`); assert.ok(paid >= 9, `${paid}`);
+});
+
+// ───── 名前を 付ける 番 ─────
+const NAME = { 第5部第2章: ['c16d_name_event', 'c16d_3', [22, 28], NEW.at(-1).flags.filter((f) => f !== 'c16d_name'), [], 'mt_red'], 第5部第1章: ['c15a_beach_name', 'c15a_beach', [60, 40], [], [], 'beach'] };
+const atName = async (key, who) => {
+  const [id, map, at, flags, , land] = NAME[key], o = await family(3, flags, id === 'c16d_name_event' ? ['c16d_name', 'c16_act4'] : []), { a, world } = o; world.offline = false; world.data.names = {};
+  for (const q of o.bots) { await put(o, q, map, at); q.choice = 0; }
+  answers(o.a, [['名前を付ける', (l) => l[2].indexOf(who)]]);
+  if (id === 'c16d_name_event') runScript(world, a.s, id); else new ScriptRun(world, a.s, o.bots.map((q) => q.s), [['nameLand', land], ['say', null, '終わり']], { scriptId: id, owner: a.s, restart: true }).start();
+  return { ...o, land, asked: (q) => steps(q).some((s) => s[0] === 'nameLand') };
+};
+for (const key of Object.keys(NAME)) test(`名前を 付ける 番（${key}）: 30秒 ほかの 画面を 見ても 番は うつらない。60秒で うつる 時は「画面が閉じている」と 言う`, async () => {
+  const o = await atName(key, 'ハナ'), { a, b, world, land } = o; const turn = () => [...world.runs.values()][0]?.turn;
+  for (let i = 0; i < 900 && turn() !== b.s.id; i++) { a.flushQueue(); await tickN(world, 1); } assert.equal(turn(), b.s.id);
+  hide(b, true); await sec(o, 50); assert.equal(turn(), b.s.id, '50秒は まだ'); await sec(o, 13); assert.notEqual(turn(), b.s.id); a.flushQueue(); await sec(o, 1);
+  assert.ok(said(a, /ハナの画面が、閉じている。\n代わりに、ソラが名前を付けよう/)); assert.ok(!said(a, /通信が、途切れた/));
+  hide(b, false); assert.ok(await quiet(world, o.bots)); assert.equal(world.data.names[land].by, 'ソラ'); assert.ok(free(o));
+});
+test('名前の 場面を 引きついだ 時: 「付けた人」は、本当に 付けた 人の 名前', async () => {
+  const o = await atName('第5部第2章', 'ソラ'), { a, b, world } = o; const run = [...world.runs.values()][0];
+  for (let i = 0; i < 900 && run.turn !== a.s.id; i++) { a.flushQueue(); await tickN(world, 1); } assert.equal(run.turn, a.s.id);
+  hide(a, true); await sec(o, 50); assert.equal(run.init, a.s, '50秒は 待つ'); await sec(o, 14); if (run.init === a.s) { if (!b.s.busy) runScript(world, b.s, 'c16d_name_event'); await sec(o, 1); }
+  assert.notEqual(run.init, a.s, '引きついだ'); const who = run.init.char.name; assert.equal(steps(o.bots.find((q) => q.s === run.init)).filter((s) => s[0] === 'nameLand').at(-1)[2].who, who);
+  assert.ok(await quiet(world, [b, o.r])); assert.equal(world.data.names.mt_red.by, who); assert.equal(world.data.names.mt_blue.by, who);
+});
+
+// ───── 負けた 後の もう一度（前の 版の でたらめの 試しで「2回 勝った」と 数えて いた 形: 1回目は 負けて いた）─────
+test('始めた 人が 負けた 後に ほかの 家族が ふむ: もう一度 戦える（正しい）。勝つのは 1回・ごほうびも 1回', async () => {
+  for (const id of ['c12a_pocket_event', 'c12a_elder_event', 'c16b_boss_event']) {
+    const sc = ALL.find((e) => e.id === id), o = await mk(sc), { a, b, world } = o, res = []; world.offline = false; const w = ScriptRun.prototype.runSteps; await put(o, b, ...TOWN); await put(o, a, sc.map, sc.before); answers(a, PICK); answers(b, PICK); await sc.go(o, a);
+    for (let i = 0; i < 900 && !world.battles.size; i++) { a.flushQueue(); await tickN(world, 1); } const c1 = [...world.battles.values()][0]; for (const e of c1.battle.allies) if (e.alive) c1.battle.kill(e); c1.battle.checkEnd();
+    for (let i = 0; i < 400 && world.runs.size; i++) { a.flushQueue(); await tickN(world, 1); } assert.equal(world.runs.size, 0); assert.ok(!o.c.flags[sc.flag], `${id} 負けた`); res.push(shards(o.c));
+    world.disconnect(a.s, a.conn); await sec(o, 31); await put(o, b, sc.map, sc.before); await sc.go(o, b); assert.ok(await quiet(world, [b]), id); assert.ok(o.c.flags[sc.flag], id); assert.equal(o.fights.size, 2);
+    const at = bag(b); await put(o, b, sc.map, sc.before); await sc.go(o, b); assert.ok(await quiet(world, [b])); assert.equal(o.fights.size, 2, `${id} もう 始まらない`); assert.equal(bag(b), at); void w;
+  }
 });
