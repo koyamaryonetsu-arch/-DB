@@ -2,19 +2,23 @@
 //   st.ph … 'play'（部屋の 遊び）→ 'done'（ひと息）→ 'chase'（主を 追う）→ 'fight' →（にげた）→ 'chase' → 'fight' → endFd（終わりの 部屋は qv-scenes-fd-hall.js）
 //   時間切れの 失敗は ない（長く にげられると、相手が つかれて 遅く なる）。人が へっても、残った 人の 数で すぐ 数え直す
 import { addScenes, arrowTo } from './qv-scenes.js';
-import { GAMES, dist, at, here, mon, chase, dizTick, dizObjs } from './qv-scenes-fd-rooms.js';
+import { GAMES, fail, dist, at, here, mon, chase, dizTick, dizObjs } from './qv-scenes-fd-rooms.js';
 import { FD_MAPS, FD_ROOMS, FD_WEAK, FD_BOSS, FD_BOSS2, FD_BOSS_NAME, fdEnc, pickRooms, roomKey } from '../data/family-dungeon.js';
+import { FD_MAPS_NIGHT, FD_KURO, FD_LIFE } from '../data/fd-night.js'; // ★4
+import { YORU, TOMARE, KURO } from './qv-scenes-fd-night.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
 import { newRunner, ringOf } from '../fd-chase.js';
 import { FD_GAMES } from '../data/story-fd.js';
-import { fdRunOf, fdInside, putAt, seatOf, endFd, healAll } from './family-dungeon.js';
+import { fdRunOf, fdInside, putAt, seatOf, endFd, healAll, leaveFd } from './family-dungeon.js';
 import { startFixedBattle } from './battles.js';
 import { setupFd } from '../battle-fd.js';
 
 // 囲む 人数: 2〜3人 … 2人・4〜5人 … 3人。ずっと にげられて いると 1人ずつ へる
 export const needOf = (n, tire = 0) => Math.max(1, Math.min(n, n >= 4 ? 3 : 2) - (tire > 0.6 && n >= 4 ? 1 : 0));
 
-const newSt = (star = 1, list = ['catch', 'quiz']) => ({ ph: 'play', star, room: list[0], no: 0, list, score: [], t: 0, last: false, tries: 0, fresh: true });
+Object.assign(GAMES, { yoru: YORU, tomare: TOMARE });
+const mapsOf = (star) => (star > 3 ? FD_MAPS_NIGHT : FD_MAPS);
+const newSt = (star = 1, list = ['catch', 'quiz']) => ({ ph: 'play', star, room: list[0], no: 0, list, score: [], t: 0, last: false, tries: 0, fresh: true, ...(FD_LIFE[star] ? { life: FD_LIFE[star] } : {}) }); // life … 家族の ハート（★4から）
 FD_GAMES.chase = {
   start(world, run, list) {
     // 部屋は 毎回 ちがう 組（前に 遊んだ 人の 組と 同じに しない。おぼえは 世界の 中だけ・保存 しない）
@@ -22,7 +26,7 @@ FD_GAMES.chase = {
     for (const m of list) past.set(m.charId, roomKey(l));
     run.st = newSt(run.star, l); for (const m of list) this.join(world, run, m);
   },
-  join(world, run, s) { putAt(world, s, FD_MAPS[run.slot], FD_ROOM[run.st.room], seatOf(run, s)); },
+  join(world, run, s) { putAt(world, s, mapsOf(run.star)[run.slot], FD_ROOM[run.st.room], seatOf(run, s)); },
 };
 function toRoom(g, k, room) {
   const st = g.st;
@@ -41,6 +45,11 @@ function endRoom(g, k, score) {
 function openChase(g, k) {
   const st = g.st, q = at('boss', FD_ROOM.boss.foe);
   st.ph = 'chase'; st.t = 0; st.hint = 5000;
+  if (st.star > 3) {
+    if (st.room !== 'kuro') { healAll(k.world, fdInside(k.world, fdRun(g) || { map: g.map, ids: new Set() })); toRoom(g, k, 'kuro'); }
+    KURO.open(g, k); k.sfx('encounter'); if (!st.seen) { st.seen = true; k.say('印が付いた人が、ねらわれる！', 3000); }
+    return;
+  }
   st.boss = newRunner('boss', 'nushi', q.x - (st.star > 2 ? 1.5 : 0), q.y);
   st.two = st.star > 2 ? newRunner('boss2', 'nushi', q.x + 1.5, q.y) : null; // ★3 … 弟分も いっしょ
   st.fake = []; st.fakeT = st.last ? 4000 : 7000;
@@ -86,11 +95,14 @@ function after(g, world, res, bt) {
   st.tries++;
   healAll(world, fdInside(world, fdRun(g) || { map: g.map, ids: new Set() }));
   st.ph = 'again';
+  fail(g, k, '戦いに負けた…'); // ★4から: なくなったら 'over'
 }
 const reading = (g) => here(g).some((s) => s.battleId || (s.reading && s.invuln > 0));
 const BOSS = {
+  // ハートが なくなった（★4から）: みんな 広間へ
+  over(g, dt, k) { if (g.st.t < 3000 || (reading(g) && g.st.t < 9000)) return; for (const s of fdInside(k.world, fdRun(g) || { ids: new Set() })) leaveFd(k.world, s, 'ハートがなくなった…\n扉から、もう一度挑戦できる'); g.dead = true; },
   fled(g, dt, k) { if (reading(g) && g.st.t < 9000) return; openChase(g, k); k.say('にげた！　もう一度、追いかけよう！', 3000); },
-  again(g, dt, k) { if (reading(g) && g.st.t < 15000) return; toRoom(g, k, 'boss'); openChase(g, k); k.say('みんな元気になった！\n続きから、もう一度！', 3200); },
+  again(g, dt, k) { if (reading(g) && g.st.t < 15000) return; toRoom(g, k, g.st.star > 3 ? 'kuro' : 'boss'); openChase(g, k); k.say('みんな元気になった！\n続きから、もう一度！', 3200); },
   won(g, dt, k) { if (reading(g) && g.st.t < 15000) return; const run = fdRun(g); if (run) endFd(k.world, run); },
   // 戦いが なくなった（みんな 切れた など）: もう一度 追う所から
   fight(g, dt, k) { const w = k.world, on = [...w.battles.values()].some((c) => c.map === g.map && g.people.some((s) => c.sids.includes(s.id))); g.st.gap = on ? 0 : g.st.gap + dt; if (g.st.gap > 2500) { openChase(g, k); } },
@@ -98,7 +110,7 @@ const BOSS = {
 
 const D = {
   perHud: true, low: true, // low … 横長の 画面では 帯を 下に（qv-scene-view.js）
-  want: (c, os) => FD_MAPS.includes(os.map),
+  want: (c, os) => FD_MAPS.includes(os.map) || FD_MAPS_NIGHT.includes(os.map),
   init(g) { g.live = true; g.st = fdRun(g)?.st || newSt(); },
   tick(g, dt, k) {
     const r = fdRun(g); if (r?.st && r.st !== g.st) g.st = r.st; // 新しい 冒険に 入り直した
@@ -110,6 +122,7 @@ const D = {
     if (st.ph === 'done') { if (st.t > 2200) { const next = st.list[++st.no]; if (next) { toRoom(g, k, next); begin(g, k); } else openChase(g, k); } return; }
     if (st.ph === 'chase') {
       if (st.t < 900) return;
+      if (st.ku) { if (KURO.tick(g, dt, k)) openFight(g, k); return; }
       const n = here(g).length;
       if (fakeN(st)) fakes(g, dt, k);
       const who = [st.boss, st.two].filter(Boolean).find((b) => chase(g, dt, k, b, needOf(n, b.tire)));
@@ -118,20 +131,31 @@ const D = {
     }
     if (BOSS[st.ph]) { BOSS[st.ph](g, dt, k); return; }
   },
-  objs(g) {
+  objs(g, k, s) {
     const st = g.st;
     if (st.fresh) return []; // まだ 始まって いない（みんな 手が ふさがって いる）
-    if (st.ph === 'play' || st.ph === 'done') return [...GAMES[st.room].objs(g), ...dizObjs(g)];
+    if (st.ph === 'play' || st.ph === 'done') return [...GAMES[st.room].objs(g, s), ...dizObjs(g)];
+    if (st.ph === 'over') return [];
+    if (st.ku) return st.ph === 'chase' ? [...KURO.objs(g), ...dizObjs(g)] : st.ph === 'fight' ? [mon(st.ku, FD_KURO, 'dizzy', 1.1)] : [];
     const two = [[st.boss, FD_BOSS], [st.two, FD_BOSS2]].filter(([b]) => b);
     if (st.ph === 'chase') return [...two.map(([b, sp]) => runObj(b, sp)), ...st.fake.map((f) => runObj(f, FD_BOSS))];
     if (st.ph === 'fight') return two.map(([b, sp]) => runObj({ ...b, z: 0, face: 'dizzy' }, sp));
     return [];
   },
-  look: (g) => { const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * (g.st.room === 'quiz' ? 0.2 : 0.4), w: g.st.room === 'quiz' && g.st.ph === 'play' }; }, // カメラは 部屋の まん中より（w … 横は まん中の まま。はしに 寄っても 3つの 答えが 見える）
+  // 暗さ（★4。client/render/fd-dark.js）
+  dark: (g, s) => { const st = g.st; return st.fresh ? null : st.ku ? KURO.dark(g) : st.ph === 'play' || st.ph === 'done' ? GAMES[st.room]?.dark?.(g, s) || null : null; },
+  look: (g) => { if (g.st.room === 'yoru') return null; const R = FD_ROOM[g.st.room]; return { x: R.x + R.w / 2, y: R.y + R.h * (g.st.room === 'quiz' ? 0.2 : 0.4), w: g.st.room === 'quiz' && g.st.ph === 'play' }; }, // カメラは 部屋の まん中より（w … 横は まん中の まま。はしに 寄っても 3つの 答えが 見える）
   block: (g) => (!g.st.fresh && (g.st.ph === 'play' || g.st.ph === 'done') ? GAMES[g.st.room].block?.(g) || [] : []),
   hud(g, k, s) {
     const st = g.st;
+    const hp = st.life === undefined ? {} : { hp: [st.life, FD_LIFE[st.star]] };
+    return { ...hp, ...this.line(g, k, s) };
+  },
+  line(g, k, s) {
+    const st = g.st;
     if (st.fresh) return { t: FD_ROOMS[st.room].t, s: FD_ROOMS[st.room].s };
+    if (st.ph === 'over') return { t: '全滅…', s: '広間へもどる' };
+    if (st.ku && st.ph === 'chase') return { ...KURO.hud(g, k, s), ...(s && st.diz?.[s.id] > 0 ? { z: 1 } : {}) };
     if (st.ph === 'play') return { t: FD_ROOMS[st.room].t, ...GAMES[st.room].hud(g, k, s), ...(s && st.diz?.[s.id] > 0 ? { z: 1 } : {}) }; // z … 目を 回して いて 歩けない
     if (st.ph === 'chase') {
       const b = st.two && s && dist(st.two, s) < dist(st.boss, s) ? st.two : st.boss, n = here(g).length, need = needOf(n, b.tire), c = Math.min(need, ringOf(b, here(g)).n), T = st.two ? 'どちらか、つかまえろ！' : `${FD_BOSS_NAME}をつかまえろ！`;
@@ -143,4 +167,4 @@ const D = {
     return {};
   },
 };
-addScenes(Object.fromEntries(FD_MAPS.map((map) => [map, { ...D, map }])));
+addScenes(Object.fromEntries([...FD_MAPS, ...FD_MAPS_NIGHT].map((map) => [map, { ...D, map }])));
