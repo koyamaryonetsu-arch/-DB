@@ -6,9 +6,9 @@ import { entAt } from './race-skills.js';
 export const BOSSES = [
   { id: 'tiger', hue: 'earth', pace: 0.9, bw: 0.42, every: 7600, acts: ['trail', 'tail', 'fire'] },
   { id: 'flame', hue: 'fire', pace: 0.87, bw: 0.44, every: 7200, acts: ['fire', 'trail', 'fire', 'rain'] },
-  { id: 'frost', hue: 'ice', pace: 0.84, bw: 0.46, every: 6900, acts: ['trail', 'fire', 'rain', 'fire'] },
-  { id: 'ghost', hue: 'purple', pace: 0.8, bw: 0.5, every: 6600, acts: ['fire', 'rain', 'trail', 'fire'] },
-  { id: 'storm', hue: 'bolt', pace: 0.735, bw: 0.5, every: 6200, acts: ['rain', 'fire', 'fire', 'trail', 'rain'] },
+  { id: 'frost', hue: 'ice', pace: 0.82, bw: 0.46, every: 6900, acts: ['trail', 'fire', 'rain', 'fire'] },
+  { id: 'ghost', hue: 'purple', pace: 0.785, bw: 0.5, every: 6600, acts: ['fire', 'rain', 'trail', 'fire'] },
+  { id: 'storm', hue: 'bolt', pace: 0.745, bw: 0.5, every: 6200, acts: ['rain', 'fire', 'fire', 'trail', 'rain'] },
 ];
 export const WIND = { trail: 700, fire: 900, rain: 700, tail: 850 }, STAGGER = 1700, ANGRY = 2600;
 // 技の 物（ent の 形は data/race-skills.js と 同じ。by 'B'）。b … ボス { s, x, v }・list … ねらう 人 [[s, x, v]…]・pick … 0〜1の 数（だれが 見ても 同じ に なるよう サーバーが 送る）
