@@ -23,7 +23,7 @@ import { partyOf, PARTY_MAX } from './party.js';
 import { tellAll } from './party-hurt.js';
 import { screenOld, tellScreenOld } from '../screen-maps.js';
 import { FD_HOOKS, FD_GAMES } from '../data/story-fd.js';
-import { startPrac, endPrac } from './fd-practice.js';
+import { startPrac, endPrac, setLeave } from './fd-practice.js';
 import { ScriptRun } from './scripts.js';
 
 const SLOTS = 2;
@@ -76,6 +76,7 @@ function drop(world, run) { FD_GAMES[run.game]?.stop?.(world, run); world.fdRuns
 const oldFor = (run, m) => screenOld(m, run.game === 'chase' && run.star > 3 ? (run.star > 4 ? FD_MAPS_STORM : FD_MAPS_NIGHT)[0] : fdOf(run.game).map) || (run.game === 'side' && run.star > 3 && !!m.conn?.web && (m.conn.sideLv || 3) < run.star);
 function ready(world, run, m) {
   if (oldFor(run, m)) { tellScreenOld(world, m); return false; }
+  if (run.prac && (m.battleId || m.busy === 'battle')) return false; // 本番の 戦いの とちゅうの 人に、練習の 印を つけない
   for (const r of runsOf(world).values()) if (r !== run) r.ids.delete(m.charId);
   run.ids.add(m.charId);
   if (run.prac) startPrac(world, m); else endPrac(world, m); // 練習: 今の HP・MPを 取って おく（出る 時に もどす）
@@ -94,6 +95,7 @@ export function leaveFd(world, s, text = '') {
   if (text) world.send(s, { t: 'toast', text });
   world.sendSelf(s);
 }
+setLeave(leaveFd); // 本番の 戦いに 入る 前に、練習を 終える 道（fd-practice.js の quitPrac）
 // 部屋の 中の 糸・リレミト（world/escape.js・field27.js から）: 使った 人だけ 広間へ（門の「帰る」と 同じ 道）。家族は そのまま 続けられて、扉から また 入れる
 export function fdEscape(world, s) {
   if (!isFdRunMap(s.map)) return '';
@@ -104,7 +106,8 @@ export function fdEscape(world, s) {
 // world.play から: 冒険が もう ない 時は 広間へ（門が 閉じて いる 時・古い 画面は 町へ）
 export function fdOnPlay(world, s) {
   if (!isFdMap(s.map)) return;
-  const r = fdRunOf(world, s);
+  let r = fdRunOf(world, s);
+  if (r?.prac && !isFdRunMap(s.map)) { r.ids.delete(s.charId); r = null; } // 広間に いる 人は、もう 練習して いない
   if (r && !screenOld(s, s.map) && !oldFor(r, s)) { if (r.prac) startPrac(world, s); return; }
   r?.ids.delete(s.charId); // 冒険の とちゅうで、古い 画面の 機械に かえた 人
   if (FAMILY_DUNGEON_OPEN && !screenOld(s, FD_LOBBY)) { if (s.map !== FD_LOBBY) Object.assign(s, { map: FD_IN.map, x: FD_IN.x, y: FD_IN.y, dir: 'up' }); return; }
@@ -119,7 +122,7 @@ export function tickFd(world, dt) {
   for (const g of world.fdGo?.splice(0) || []) {
     g.wait += dt;
     if (g.wait < 4000 && g.list[0]?.busy === 'script') { world.fdGo.push(g); continue; }
-    const ok = g.list.filter((m) => world.sessions.get(m.id) === m && m.inWorld && !m.away && m.busy !== 'battle' && !m.flying);
+    const ok = g.list.filter((m) => world.sessions.get(m.id) === m && m.inWorld && !m.away && m.busy !== 'battle' && !m.flying && (!(g.prac || g.run?.prac) || m.map === FD_LOBBY)); // 練習は 広間に いる 人だけ（待って いる 間に よそへ 行った 人を 引っぱらない）
     if (!ok.length || isFdRunMap(g.list[0].map)) continue; // 2人が 同時に 扉を 押して、先の 人の 冒険が もう 始まって いる: あとの 人が えらんでも、やり直しに しない
     if (g.run) for (const m of ok) joinFdRun(world, g.run, m);
     else startFdRun(world, ok, g.id, g.star, g.prac);

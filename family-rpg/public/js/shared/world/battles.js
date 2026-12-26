@@ -63,7 +63,7 @@ import { friends17Of } from '../data/c17d-friends.js'; // 第159回: ゼロバ�
 import { spicaHelpHidden9d } from './c9d-steps.js';
 // 第99回 A班: 星の いずみの ちからの水（次の 戦い 1回だけ。world/c10d-steps.js。戦いの 側は battle-c10d.js の setupC10d が hooks.c10dPower を よむ）
 import { takePower10d } from './c10d-steps.js';
-import { useUp, leftOf, goldOf } from './fd-practice.js'; // 家族ダンジョンの 練習（opts.prac）: 何も ふえない・へらない
+import { useUp, leftOf, goldOf, startPrac, quitPrac } from './fd-practice.js'; // 家族ダンジョンの 練習（opts.prac）: 何も ふえない・へらない
 // 第114回 A1班: お気に入りの 系れつの 入れかえ
 import { favLearned } from '../favorites.js';
 
@@ -143,6 +143,8 @@ export function joinBattle(world, s, targetSid, { remote = false } = {}) {
   }
   // プレイヤーは 5人まで いっしょに 戦える（world/party.js の PARTY_MAX）
   if (ctx.battle.allies.filter((a) => a.kind !== 'guest').length >= PARTY_MAX) return { ok: false, reason: '戦いの場所がいっぱいだ…' };
+  // 家族ダンジョンの 練習中の 人が 本番の 戦いへ: 入れると 決まってから 練習を 終える（HP・MP・毒は 入る 前に もどる・広間へ）。それから 入る
+  if (!ctx.opts.prac && quitPrac(world, s)) world.send(s, { t: 'toast', text: '練習を終えて、戦いに入った！' });
   const a = ctx.battle.joinAlly({ char: s.char, kind: 'player', controller: s.id, auto: !!s.char.battleSettings?.auto });
   ctx.actorMap[a.id] = { type: 'human', sid: s.id, char: s.char };
   if (!ctx.opts.prac) noteSeen(s.char, [...new Set(ctx.battle.combatants.filter((x) => x.side === 'enemy').map((x) => x.species))]);
@@ -225,6 +227,8 @@ export function mineOf(ctx, sid) {
 }
 
 function makeBattle(world, sessions, party, enemies, opts) {
+  if (!opts.prac) for (const m of sessions) quitPrac(world, m); // さいごの 守り: どの 道から 来ても、練習の 印が ついた まま 本番の 戦いに しない
+  else for (const m of sessions) startPrac(world, m);
   applyCaps(world); // 家族と 一緒の 時の レベルの 上限（この 戦いの 間は かわらない）
   const leader = world.sessions.get(party.leader) || sessions[0];
   const settings = leader.char.battleSettings || {};
@@ -308,7 +312,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
       consumeItem: (actor, id) => {
         const m = actor.controller && world.sessions.get(actor.controller);
         if (!m) return false;
-        const ok = m.prac ? useUp(m, id) : removeItem(m.char, id, 1);
+        const ok = opts.prac ? !!m.prac && useUp(m, id) : removeItem(m.char, id, 1);
         if (ok) world.sendSelf(m);
         return ok;
       },
@@ -317,7 +321,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
         const m = actor.controller && world.sessions.get(actor.controller);
         if (!m || !(goldOf(m) > 0)) return 0;
         const paid = Math.min(goldOf(m), Math.max(1, Math.round(want)));
-        if (m.prac) m.prac.gold -= paid; else m.char.gold -= paid;
+        if (opts.prac) { if (!m.prac) return 0; m.prac.gold -= paid; } else m.char.gold -= paid;
         world.sendSelf(m);
         return paid;
       },
