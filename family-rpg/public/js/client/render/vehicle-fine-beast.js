@@ -282,10 +282,15 @@ const twinCat = (() => {
 })();
 
 // ───── 大きな白い犬 ─────
-const whiteDog = (() => {
-  const W = fineMat({ r: ['#6c6c98', '#9ea4cc', '#c8d0ea', '#ebeffb', '#ffffff', '#ffffff'], th: [-0.42, -0.1, 0.24, 0.58, 0.9], ln: '#565680' }), far = cloth6('#aeb2d0'), red = cloth6('#cf2a3a'), red2 = cloth6('#a01c30');
+// storm … 黒い おおかみ「あらしのおおかみ」（家族ダンジョン ★5の ごほうび）: 角・逆立つ たてがみ・いなずまの 尾
+const canine = (storm = false) => {
+  const W = storm ? fineMat({ r: ['#08080f', '#12121f', '#1f1f33', '#34365a', '#5c6090', '#b0b8e8'], th: [-0.42, -0.1, 0.24, 0.58, 0.9], ln: '#05050c' }) : fineMat({ r: ['#6c6c98', '#9ea4cc', '#c8d0ea', '#ebeffb', '#ffffff', '#ffffff'], th: [-0.42, -0.1, 0.24, 0.58, 0.9], ln: '#565680' }), far = cloth6(storm ? '#141422' : '#aeb2d0'), red = cloth6(storm ? '#ffc83a' : '#cf2a3a'), red2 = cloth6(storm ? '#c8881c' : '#a01c30'), inner = cloth6(storm ? '#7a5a1c' : '#e8a4b0'), pad5 = storm ? cloth6('#2c2f58') : red;
+  const tooth = storm ? cloth6('#f4ecd4') : W;
+  // いなずまの 角・毛の たば
+  const zig = (cv, l, w) => { const n = l.length - 1, up = [], dn = []; l.forEach(([x, y], i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(n, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, q = w * (1 - i / n) ** 0.8; up.push([x - (b[1] - a[1]) / L * q, y + (b[0] - a[0]) / L * q]); dn.unshift([x + (b[1] - a[1]) / L * q, y - (b[0] - a[0]) / L * q]); }); cv.part({ ol: 'line', cast: false }); cv.poly([...up, ...dn], red, { n: 'sphere' }); };
+  const spikes = (cv, l, m = W) => { for (const [x, y, a, n, r = 2.2] of l) lock(cv, [x, y], [x + Math.cos(a - 0.2) * n * 0.5, y + Math.sin(a - 0.2) * n * 0.5], [x + Math.cos(a) * n, y + Math.sin(a) * n], r, m, { ol: 'line', tip: 0.1 }); };
   const am = (x, y, nx, ny) => 1.5;
-  const iris = ['#6a3a06', '#e09a1c', '#ffe68a'];
+  const iris = storm ? ['#ffb020', '#ffe860', '#ffffff'] : ['#6a3a06', '#e09a1c', '#ffe68a'];
   const mark = (cv, id, pts, r) => stripe(cv, id, pts, r, red);
   // ない まぜの なわ
   const rope = (cv, pts, r) => { const P = curve(pts, 5); cv.part({ ol: 'line' }); cv.stroke(P, r, red); const id = cv.cur; for (let i = 0; i + 1 < P.length; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L; cv.crease([[a[0] - nx * r, a[1] - ny * r], [b[0] + nx * r, b[1] + ny * r]], 0.17, -0.65, { parts: [id] }); } };
@@ -293,7 +298,7 @@ const whiteDog = (() => {
   const bell = (cv, x, y, s) => { cv.part({ ol: 'line' }); cv.ell(x, y, 1.9 * s, 1.9 * s, gold); const id = cv.cur; cv.crease([[x - 1.7 * s, y + 0.3 * s], [x + 1.7 * s, y + 0.3 * s]], 0.2, -0.7, { parts: [id] }); dot(cv, x, y + 1 * s, 0.36 * s, 0.42 * s, '#4a2408'); };
   const side = (cv, T, S) => {
     const e = S.ear * 0.5;
-    const ear = (dx, m, near) => { const id = cv.part({ ol: 'line' }); cv.poly(T.all(shape([[1.4 + dx, -5.6], [2.6 + dx - e, -11], [5 + dx - e * 1.6, -14.6], [7.4 + dx - e, -10], [8.4 + dx, -3.6]], 2)), m, { n: 'sphere' }); if (near) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(T.all(shape([[3 + dx, -6], [4 + dx - e, -10], [5 + dx - e, -12], [6.2 + dx - e, -9], [6.6 + dx, -4.6]], 2)), cloth6('#e8a4b0'), { n: [0.3, 0.1] }); } };
+    const ear = (dx, m, near) => { const id = cv.part({ ol: 'line' }); cv.poly(T.all(shape([[1.4 + dx, -5.6], [2.6 + dx - e, -11], [5 + dx - e * 1.6, -14.6], [7.4 + dx - e, -10], [8.4 + dx, -3.6]], 2)), m, { n: 'sphere' }); if (near) { cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(T.all(shape([[3 + dx, -6], [4 + dx - e, -10], [5 + dx - e, -12], [6.2 + dx - e, -9], [6.6 + dx, -4.6]], 2)), inner, { n: [0.3, 0.1] }); } };
     ear(-3.4, far, false);
     // えりの 毛
     cv.part({ ol: 'line' }); cv.poly(T.all(tufted(shape([[4, -6.6], [11, -4], [15, 2], [15.4, 9], [11, 15], [4.6, 15], [1, 9], [0, 3]], 4), 2.2, 2.2, -0.5)), W, { n: 'sphere' });
@@ -307,13 +312,14 @@ const whiteDog = (() => {
     mark(cv, id, T.all([[8.6, 0.6], [5.6, 2], [3, 1.8]]), 0.62); mark(cv, id, T.all([[7.8, 3.4], [5.4, 4.2], [3.2, 3.8]]), 0.55);
     { cv.part({ ol: 'soft', clip: id, cast: false }); const p = T([-0.4, -5]); cv.ell(p[0], p[1], 0.9, 1.5, red, { rot: 0.5 }); }
     ink(cv, T.all(curve([[-9.8, 4.6], [-7, 5.4], [-4, 5], [-1.6, 3.8]], 4)), '#3a2c4a');
-    { cv.part({ ol: 'line', cast: false }); const f = T([-6.8, 5.2]); cv.poly([[f[0] - 0.6, f[1]], [f[0] + 0.6, f[1]], [f[0], f[1] + 1.7]], W); }
+    { cv.part({ ol: 'line', cast: false }); const f = T([-6.8, 5.2]); cv.poly([[f[0] - 0.6, f[1]], [f[0] + 0.6, f[1]], [f[0], f[1] + (storm ? 2.6 : 1.7)]], tooth); }
     nose(cv, T([-10.4, 2]), 1.05 * T.s, black);
     const E = T([-0.4, -0.9]); eye(cv, E[0], E[1], 3.8 * T.s, 3.9 * T.s, { side: 1, iris, lid: 0.26, tilt: 0.26, pr: 0.46, shut: S.shut, look: [-0.3, 0], ir: 0.76, bold: true });
     ear(0, W, true);
+    if (storm) { zig(cv, T.all([[2.6, -6.4], [5.4, -11], [3.2, -12], [7.4, -17], [5.4, -18], [9.6, -24.4]]), 1.7 * T.s); zig(cv, T.all([[-0.6, -6.4], [1.4, -11], [-0.4, -12], [3, -17], [1.2, -18], [4, -25]]), 1.8 * T.s); }
   };
   const front = (cv, T, S) => {
-    for (const d of [-1, 1]) { const e = (d < 0 ? S.ear : S.ear2) * 0.5, P = (x, y) => T([d * x, y]); const id = cv.part({ ol: 'line' }); cv.poly(shape([P(2, -6.4), P(4.4 + e, -11.6), P(7 + e * 1.6, -15.4), P(9.2 + e, -10), P(9.2, -3)], 2), W, { n: 'sphere' }); cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(shape([P(3.8, -6.6), P(5.4 + e, -10.6), P(6.9 + e, -12.8), P(7.9 + e, -9.4), P(7.8, -4.4)], 2), cloth6('#e8a4b0'), { n: [0.2, 0.1] }); }
+    for (const d of [-1, 1]) { const e = (d < 0 ? S.ear : S.ear2) * 0.5, P = (x, y) => T([d * x, y]); const id = cv.part({ ol: 'line' }); cv.poly(shape([P(2, -6.4), P(4.4 + e, -11.6), P(7 + e * 1.6, -15.4), P(9.2 + e, -10), P(9.2, -3)], 2), W, { n: 'sphere' }); cv.part({ ol: 'soft', clip: id, cast: false }); cv.poly(shape([P(3.8, -6.6), P(5.4 + e, -10.6), P(6.9 + e, -12.8), P(7.9 + e, -9.4), P(7.8, -4.4)], 2), inner, { n: [0.2, 0.1] }); }
     cv.part({ ol: 'line' });
     const half = [[0, -7.6], [5, -7], [9.6, -3.4], [12.4, 2], [12, 7.4], [8, 11.4], [3.4, 13.6], [0, 14]];
     cv.poly(T.all(tufted(shape([...half, ...half.slice(1, -1).reverse().map(([x, y]) => [-x, y])], 4), (x, y) => (y > -2 ? 2.1 : 0.2), 2, 0.2)), W, { n: 'sphere' });
@@ -324,30 +330,32 @@ const whiteDog = (() => {
     { cv.part({ ol: 'soft', clip: id, cast: false }); const p = T([0, -5]); cv.ell(p[0], p[1], 1, 1.9, red); }
     cv.part({ ol: 'soft', cast: false }); { const p = T([0, 6.8]); cv.ell(p[0], p[1], 3.9 * T.s, 3.4 * T.s, W, { bias: 0.04 }); }
     ink(cv, T.all(curve([[-3.6, 7.8], [-1.8, 9], [0, 7.8], [1.8, 9], [3.6, 7.8]], 4)), '#3a2c4a'); ink(cv, T.all([[0, 6], [0, 7.8]]), '#3a2c4a');
-    for (const d of [-1, 1]) { cv.part({ ol: 'line', cast: false }); const f = T([d * 2.4, 8.6]); cv.poly([[f[0] - 0.55, f[1]], [f[0] + 0.55, f[1]], [f[0], f[1] + 1.6]], W); }
+    for (const d of [-1, 1]) { cv.part({ ol: 'line', cast: false }); const f = T([d * 2.4, 8.6]); cv.poly([[f[0] - 0.55, f[1]], [f[0] + 0.55, f[1]], [f[0], f[1] + (storm ? 2.4 : 1.6)]], tooth); }
     nose(cv, T([0, 4.9]), 1.45 * T.s, black);
     for (const d of [-1, 1]) { const p = T([d * 4.6, -0.8]); eye(cv, p[0], p[1], 4 * T.s, 4.1 * T.s, { side: d, iris, lid: 0.28, tilt: 0.28, pr: 0.46, shut: S.shut, look: [-d * 0.2, 0.05], ir: 0.76, bold: true }); }
+    if (storm) for (const d of [-1, 1]) zig(cv, T.all([[d * 3, -6.6], [d * 4.6, -11], [d * 3, -12], [d * 6, -17], [d * 4.4, -18], [d * 7.4, -25]]), 1.8 * T.s);
   };
   const tail = (cv, pts, rs) => { const q = bushy(cv, pts, rs, W, { amp: 1.5, gap: 3.2, bend: 1.1 }); for (let i = 2; i < q.P.length - 1; i += 2) { const p = q.P[i], n = q.P[i + 1], a = Math.atan2(n[1] - p[1], n[0] - p[0]); fur(cv, cv.cur, [[p[0], p[1], a + 0.5, 3], [p[0] + 1.4, p[1] + 1, a - 0.3, 2.6]], 0.3); } };
   return beast({
-    m: W, far, legM: W, claw: black, tuft: (x, y) => (y > 33 ? 2 : 0.7), gap: 2.4, lf: { l: [8.2, 8], r: [4.4, 2.8, 2.3], pw: 3.4 }, lh: { l: [8.6, 8.4], r: [6, 2.8, 2.3], pw: 3.4 }, gait: { st: 17, lf: 5.4 }, pad: red, 
+    m: W, far, legM: W, claw: black, tuft: (x, y) => (y > 33 ? 2 : 0.7), gap: 2.4, lf: { l: [8.2, 8], r: [4.4, 2.8, 2.3], pw: 3.4 }, lh: { l: [8.6, 8.4], r: [6, 2.8, 2.3], pw: 3.4 }, gait: { st: 17, lf: 5.4 }, pad: pad5, 
     outline: (y) => [[16.6, y - 5], [16.4, y + 3], [21, y + 8.6], [30, y + 8.2], [40, y + 6.2], [47, y + 7], [53, y + 2], [52.4, y - 5], [46.6, y - 8.4], [38, y - 6.6], [30, y - 6.4], [23, y - 9]],
-    body(cv, S, all, y) { fur(cv, all[1] ? all[all.length - 1] : all[0], [[44, y - 3, 0.6, 2.6], [47, y, 0.7, 2.6], [44.6, y + 3, 0.7, 2.4], [49.6, y - 3, 0.7, 2.4], [22, y - 1, 1, 2.6], [25, y + 2.4, 1, 2.4]], 0.24); cv.part({ ol: 'none', clip: all, cast: false }); const s = []; for (let i = 0; i <= 12; i++) { const a = i * 0.5 - 0.6, q = 3.6 - i * 0.24; s.push([47.6 + Math.cos(a) * q, y - 1.4 + Math.sin(a) * q]); } cv.stroke(s, s.map((_, i) => 0.62 - i * 0.03), red); },
-    tack(cv, S, y) { saddleSide(cv, 34.6, y - 6, { pad: red, seat: cloth6('#6a2438'), trim: gold, stirrup: false, w: 6.6, h: 7.6, mark: (x, yy) => crest(cv, x + 0.6, yy + 1.6, 1.15, cloth6('#2a4a9c')) }); rope(cv, [[27.4, y - 6], [26.8, y], [28.4, y + 7]], 0.9); },
-    head: { side, front, x: 10, y: -14, s: 0.98, fs: 0.94, fy: 0.4, back(cv, T) { for (const d of [-1, 1]) { cv.part({ ol: 'line' }); cv.poly(shape([T([d * 3, -3]), T([d * 6, -10]), T([d * 9, -14]), T([d * 11, -8]), T([d * 9.6, -1])], 2), W, { n: 'sphere' }); } cv.part({ ol: 'line' }); const p = T([0, 0]); cv.ell(p[0], p[1], 11, 9, W); } },
-    neck() {},
-    over(cv, S, v, cx, y, T) { if (v === 'side') { for (const [k, l] of [[0.4, 10], [0.1, 13]]) ribbon(cv, [50.4, y - 3.4], S, k, l); cv.part({ ol: 'line' }); for (const d of [-1, 1]) cv.ell(50 + d * 1.6, y - 4 + d * 0.4, 1.8, 1.3, red, { rot: d * 0.5 }); cv.part({ ol: 'line' }); cv.ell(50, y - 3.8, 1, 1, gold); const a = T([3.6, 12.6]), b = T([11.6, 11]), c = T([16.4, 4]); rope(cv, [a, b, c], 1.1); bell(cv, a[0] + 1.6, a[1] + 1.4, 1); } if (v === 'front') { const a = T([-9.6, 10]), b = T([0, 13.6]), c = T([9.6, 10]); rope(cv, [a, b, c], 1.1); bell(cv, b[0], b[1] + 0.8, 1.15); } },
+    body(cv, S, all, y) { fur(cv, all[1] ? all[all.length - 1] : all[0], [[44, y - 3, 0.6, 2.6], [47, y, 0.7, 2.6], [44.6, y + 3, 0.7, 2.4], [49.6, y - 3, 0.7, 2.4], [22, y - 1, 1, 2.6], [25, y + 2.4, 1, 2.4]], 0.24); if (storm) { for (const l of [[[43, y - 4], [46, y - 1], [47.4, y - 4], [50.4, y + 0.6]], [[20, y + 1], [23, y - 2.4], [25, y + 1.6], [28, y - 1.6]]]) stripe(cv, all, l, 0.7, red); return; } cv.part({ ol: 'none', clip: all, cast: false }); const s = []; for (let i = 0; i <= 12; i++) { const a = i * 0.5 - 0.6, q = 3.6 - i * 0.24; s.push([47.6 + Math.cos(a) * q, y - 1.4 + Math.sin(a) * q]); } cv.stroke(s, s.map((_, i) => 0.62 - i * 0.03), red); },
+    tack(cv, S, y) { saddleSide(cv, 34.6, y - 6, { pad: pad5, seat: cloth6(storm ? '#4a2c1c' : '#6a2438'), trim: gold, stirrup: false, w: 6.6, h: 7.6, mark: (x, yy) => crest(cv, x + 0.6, yy + 1.6, 1.15, storm ? red : cloth6('#2a4a9c')) }); if (!storm) rope(cv, [[27.4, y - 6], [26.8, y], [28.4, y + 7]], 0.9); },
+    head: { side, front, x: 10, y: -14, s: 0.98, fs: 0.94, fy: 0.4, back(cv, T) { for (const d of [-1, 1]) { cv.part({ ol: 'line' }); cv.poly(shape([T([d * 3, -3]), T([d * 6, -10]), T([d * 9, -14]), T([d * 11, -8]), T([d * 9.6, -1])], 2), W, { n: 'sphere' }); } cv.part({ ol: 'line' }); const p = T([0, 0]); cv.ell(p[0], p[1], 11, 9, W); if (storm) for (const d of [-1, 1]) zig(cv, T.all([[d * 3, -6.6], [d * 4.6, -11], [d * 3, -12], [d * 6, -17], [d * 4.4, -18], [d * 7.4, -25]]), 1.8); } },
+    neck(cv, S, T, y) { if (storm) spikes(cv, [[24, y - 9, -0.75, 9], [21, y - 11, -0.95, 11], [18, y - 13, -1.15, 12], [22, y - 4, -0.3, 8], [20, y + 1, 0.2, 7]]); },
+    over(cv, S, v, cx, y, T) { if (storm) { if (v === 'side') spikes(cv, [[45, y - 8, -0.8, 7, 1.9], [48.4, y - 7, -0.6, 6.4, 1.8]]); return; } if (v === 'side') { for (const [k, l] of [[0.4, 10], [0.1, 13]]) ribbon(cv, [50.4, y - 3.4], S, k, l); cv.part({ ol: 'line' }); for (const d of [-1, 1]) cv.ell(50 + d * 1.6, y - 4 + d * 0.4, 1.8, 1.3, red, { rot: d * 0.5 }); cv.part({ ol: 'line' }); cv.ell(50, y - 3.8, 1, 1, gold); const a = T([3.6, 12.6]), b = T([11.6, 11]), c = T([16.4, 4]); rope(cv, [a, b, c], 1.1); bell(cv, a[0] + 1.6, a[1] + 1.4, 1); } if (v === 'front') { const a = T([-9.6, 10]), b = T([0, 13.6]), c = T([9.6, 10]); rope(cv, [a, b, c], 1.1); bell(cv, b[0], b[1] + 0.8, 1.15); } },
     chest(cv, S, id, cx, y) { fur(cv, id, [[cx - 6, y + 6, 1.4, 2.4], [cx + 6, y + 6, 1.8, 2.4]], 0.24); },
     rump(cv, S, all, cx, y) { fur(cv, all[1], [[cx - 7, y - 1, 1.9, 2.6], [cx + 6.6, y - 1, 1.3, 2.6], [cx - 6, y + 4, 1.8, 2.4], [cx + 6, y + 4, 1.3, 2.4]], 0.24); },
-    tailS(cv, S, y) { const w = wave(S.t, -0.3) * 1.4, w2 = wave(S.t, -0.5) * 1.6; tail(cv, [[49, y - 4], [55, y - 7 + w * 0.3], [60.4, y - 13 + w], [60.6, y - 21 + w2], [55, y - 26 + w2]], [2.4, 4, 5, 4.4, 1]); },
-    tailF(cv, S, cx, y) { const w = wave(S.t, -0.3) * 1.2; tail(cv, [[cx + 5, y - 5], [cx + 12, y - 8], [cx + 16 + w * 0.3, y - 14], [cx + 16 + w, y - 22], [cx + 12 + w, y - 27]], [2.4, 3.6, 4.4, 3.8, 0.8]); },
-    tailB(cv, S, cx, y) { const w = wave(S.t, -0.2) * 1.6; tail(cv, [[cx, y - 1], [cx + 4, y + 2], [cx + 10 + w * 0.3, y - 1], [cx + 13 + w * 0.7, y - 9], [cx + 9 + w, y - 16]], [2.4, 4.2, 5.2, 4.6, 1]); ribbon(cv, [cx - 6, y - 5], S, 0.1, 8, -1); },
-    fx(g, v, S, l) {
+    tailS(cv, S, y) { if (storm) { const w = wave(S.t, -0.3) * 1.4, l = [[49, y - 4], [55.4, y - 6.6 + w * 0.2], [55.6, y - 12 + w * 0.5], [61.4, y - 13 + w * 0.7], [61, y - 19 + w], [67, y - 24 + w * 1.4]]; for (let i = 1; i < l.length; i++) { const [a, b] = [l[i - 1], l[i]]; lock(cv, a, [mix(a[0], b[0], 0.5), mix(a[1], b[1], 0.5)], [b[0] + (b[0] - a[0]) * 0.35, b[1] + (b[1] - a[1]) * 0.35], 3.4 - i * 0.36, W, { ol: 'line', tip: 0.3 }); } zig(cv, l.slice(1), 0.8); return; } const w = wave(S.t, -0.3) * 1.4, w2 = wave(S.t, -0.5) * 1.6; tail(cv, [[49, y - 4], [55, y - 7 + w * 0.3], [60.4, y - 13 + w], [60.6, y - 21 + w2], [55, y - 26 + w2]], [2.4, 4, 5, 4.4, 1]); },
+    tailF(cv, S, cx, y) { if (storm) { const w = wave(S.t, -0.3) * 1.2; spikes(cv, [[cx + 5, y - 5, -0.9, 14, 3.2], [cx + 12 + w * 0.4, y - 14, -1.5, 13, 2.6]]); return; } const w = wave(S.t, -0.3) * 1.2; tail(cv, [[cx + 5, y - 5], [cx + 12, y - 8], [cx + 16 + w * 0.3, y - 14], [cx + 16 + w, y - 22], [cx + 12 + w, y - 27]], [2.4, 3.6, 4.4, 3.8, 0.8]); },
+    tailB(cv, S, cx, y) { if (storm) { const w = wave(S.t, -0.2) * 1.6; spikes(cv, [[cx, y - 1, 0.1, 11, 3.6], [cx + 8 + w * 0.3, y - 1, -1.1, 12, 3], [cx + 12 + w * 0.6, y - 10, -1.7, 11, 2.4]]); zig(cv, [[cx + 3, y - 0.6], [cx + 9 + w * 0.3, y - 1], [cx + 10 + w * 0.5, y - 7], [cx + 13 + w * 0.6, y - 9], [cx + 12 + w * 0.8, y - 18]], 0.9); return; } const w = wave(S.t, -0.2) * 1.6; tail(cv, [[cx, y - 1], [cx + 4, y + 2], [cx + 10 + w * 0.3, y - 1], [cx + 13 + w * 0.7, y - 9], [cx + 9 + w, y - 16]], [2.4, 4.2, 5.2, 4.6, 1]); ribbon(cv, [cx - 6, y - 5], S, 0.1, 8, -1); },
+    fx(g, v, S, l) { if (storm) { if (l === 'under') return; const n = Math.floor(S.t * 8), w = v === 'side' ? 58 : 34; for (let i = 0; i < 3; i++) if ((n + i * 3) % 4 < 2) { let x = 6 + ((n * 11 + i * 19) % w), y = 16 + i * 11; for (let j = 0; j < 3; j++) { const a = x + ((n + j) % 2 ? 2.6 : -1.8), b = y + 3; g.line([[x, y], [a, b]], j % 2 ? '#ffffff' : '#ffe060', 0.9, 0.7); x = a; y = b; } } return; }
       if (l === 'under') { if (v === 'side') for (let i = 0; i < 6; i++) { const p = (S.t + i * 0.27) % 1, y = [12, 22, 30, 38, 45, 49][i], x = 20 + p * 36; g.line([[x, y], [x + 9, y]], '#f4fbff', 0.75 * Math.sin(p * Math.PI), 1); g.line([[x + 2, y + 0.25], [x + 7, y + 0.25]], '#d4ecff', 0.6 * Math.sin(p * Math.PI), 1); } return; }
       for (let i = 0; i < 6; i++) { const p = (S.t + i * 0.23) % 1, w = v === 'side' ? 60 : 36, x = ((i * 0.618) % 1) * w + p * 6, y = 10 + i * 6 + Math.sin(p * 6) * 1.5; g.ell(x, y, 0.95, 0.55, i % 2 ? '#ffd0dc' : '#ffffff', 0.95); g.ell(x + 0.5, y + 0.4, 0.5, 0.5, '#f8a8c0', 0.95); }
     },
   });
-})();
+};
+const whiteDog = canine(), stormWolf = canine(true);
 
 // ───── パンダ ─────
 // 本体は 1つ。かざり（赤い くらぬの・雨雲）で わける
@@ -651,5 +659,5 @@ const toad = (() => {
   };
 })();
 
-export const BEASTS = { big_tiger: tiger, twin_cat: twinCat, white_dog: whiteDog, panda, panda_amagumo: pandaCloud, sky_hippo: skyHippo, kin_kaba: goldHippo, hippo_stage: stageHippo, slime, sun_toad: toad };
+export const BEASTS = { big_tiger: tiger, twin_cat: twinCat, white_dog: whiteDog, fd_storm_wolf: stormWolf, panda, panda_amagumo: pandaCloud, sky_hippo: skyHippo, kin_kaba: goldHippo, hippo_stage: stageHippo, slime, sun_toad: toad };
 void steel; void motes; void tassel;

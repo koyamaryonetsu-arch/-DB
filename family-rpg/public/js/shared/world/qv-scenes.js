@@ -239,7 +239,7 @@ export function sceneSnap(world, s) {
     g.snapAt = world.qvTickN;
     const h = g.d.hud?.(g, g.k, s) || {}; // perHud … 人ごとに ちがう 帯（卵の 温かさ など）
     const mute = !!g.d.quiet && reads16(s); // quiet … 話を 読んで いる 人の 画面には、物・帯・音・ふきだしを 重ねない（第158回 太鼓）
-    const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
+    const hide = g.d.hide?.(g) || [], block = g.d.block?.(g) || [], look = g.d.look?.(g, s), open = g.d.open?.(g) || [], flow = g.d.flow?.(g);
     g.snap = {
       id: g.id,
       o: ((mute ? null : g.d.objs?.(g, g.k, s)) || []).map((o) => [o.id, o.s, r2(o.x), r2(o.y), o.d || 'down', r2(o.z || 0), o.k || 1, o.on || 0, ...(o.ox || o.oy ? [r2(o.ox || 0), r2(o.oy || 0)] : [])]),
@@ -254,11 +254,12 @@ export function sceneSnap(world, s) {
       ...(open.length ? { w: open } : {}), // その 間だけ 立てる マス
       ...(flow ? { f: flow } : {}),
       ...((q) => (q ? { kg: [r2(q.x), r2(q.y), q.dir, r2(q.dist), q.act || '', q.s || 0.8] } : {}))(g.d.king?.(g)), // 歩く 大あごの王（第154回）
+      ...((q) => (q ? { gr: q } : {}))(g.d.grid?.(g, s)), // 床の 板 [x, y, よこの 数, '0123…']（家族ダンジョンの ★5）
       ...((q) => (q ? { dk: { ...q, l: q.l.map((v) => v.map(rr)), ...(q.e ? { e: q.e.map((v) => v.map(rr)) } : {}) } } : {}))(g.d.dark?.(g, s)), // 暗さ（夜の遊園地。client/render/fd-dark.js）
       ...((q) => (q ? { wd: q } : {}))(g.d.wind?.(g, s)), // 走る 風（1 … 乗って いる・2 … ならんで いる。人ごと）
       ...((q) => (q ? { ph: q } : {}))(g.d.photo?.(g)), // 家族写真（家族ダンジョンの おわり。client/fd-view.js）
       ...(g.d.race && s ? { rc: g.d.race(g, s) } : {}), // 溶岩すべり大会（人ごと。第158回）
-      ...(look ? { c: [r2(look.x), r2(look.y), ...(look.w ? [1] : [])] } : {}), // カメラが すこし 向く 所
+      ...(look ? { c: [r2(look.x), r2(look.y), ...(look.w || look.abs ? [look.abs ? 2 : 1] : [])] } : {}), // カメラが すこし 向く 所
       ...(g.fx.length ? { x: mute ? [[g.fxn, 'shake:0']] : g.fx } : {}),
       ...(!mute && g.pops.length ? { p: g.pops.map((p) => [r2(p.x), r2(p.y), p.text]) } : {}),
     };

@@ -7,6 +7,8 @@ import { SD_DOOR } from './secret-dungeon.js';
 import { FAMILY_DUNGEON_OPEN, FD_MAPS, FD_HALLS, FD_LOBBY, FD_DOORS, FD_NAME, FD_GATE_NAME, fdOf } from '../data/family-dungeon.js';
 import { FD_MAPS_NIGHT } from '../data/fd-night.js';
 import { NIGHT_ROOM, nightProp } from './fd-night-rooms.js'; // ★4
+import { STORM_ROOM } from './fd-storm-rooms.js'; // ★5
+import { FD_MAPS_STORM } from '../data/fd-storm.js';
 
 const KEY = { ' ': T.VOID, '#': T.HEDGE, '.': T.GRASS, ',': T.DIRT, x: T.GRASS, f: T.FLOWERS, '=': T.STONE_PATH, l: T.LAMP, S: T.STATUE, r: T.CARPET, p: T.PLAZA, D: T.DOOR, '~': T.FOUNTAIN, G: T.HEDGE };
 // A「つかまえろ」の 遊び場（かざりの 小島の まわりを ぐるぐる 走れる）
@@ -149,7 +151,7 @@ export const FD_ROOM = {
     p('ball_s', 4.7, 4.95), p('box_r', 6.1, 4.95), p('box_b', 12.7, 4.95), p('ball_s', 14.2, 4.95), p('box_b', 4.7, 12.95), p('ball_r', 6.2, 12.95), p('ball_r', 12.7, 12.95), p('box_r', 14.2, 12.95), p('arch', 9.5, 17.95, 0.55)] },
 };
 const DAY_ROOMS = Object.values(FD_ROOM);
-Object.assign(FD_ROOM, NIGHT_ROOM);
+Object.assign(FD_ROOM, NIGHT_ROOM, STORM_ROOM);
 export const HALL_ROOM = { x: 8, y: 9, rows: PRIZE, start: [7.5, 8.6], row: [7.5, 5.6], chest: [7.5, 3.6], props: [p('flags', 4, 0.3), p('star', 7.5, 0.35), p('flags', 11, 0.3), p('balloon_r', 1, 0.3), p('balloon_y', 14, 0.3), p('arch', 7.5, 10.95, 0.55)] };
 const DOOR_X = [5.5, 9.5, 13.5].slice(0, FD_DOORS);
 // 広間: door … 扉（絵は 見る 人の ★で かわる）・need … その 数の ★から いる 豆たち（client/qv-scene-view.js）
@@ -180,7 +182,7 @@ function build(id, rooms, W, H, name = FD_NAME, night = false) {
   }
   for (const t of triggers) for (let y = t.y + 1; y <= t.y + 3; y++) for (let x = t.x - 1; x <= t.x + 1; x++) set(x, y, x === t.x ? T.STONE_PATH : T.GRASS); // とびらの 外（木で とびらが かくれない）
   return {
-    id, name, kind: 'dungeon', bgm: night ? 'c11b_back' : 'festival', ...(night ? { fdNight: true } : {}), dark: false, indoor: true, famOnly: true, warpKind: 'dungeon', noEscape: true, noEscapeHint: '導きの糸か、下の門から帰れるよ', // 羽は 使えない。糸・リレミトは 1人だけ 広間へ（world/family-dungeon.js の fdEscape。ひみつのダンジョンの 階と 同じ 形）。famOnly … 仲間・魔物・ゲスト・馬車は 入口で 待つ
+    id, name, kind: 'dungeon', bgm: night ? 'c11b_back' : 'festival', ...(night ? { fdNight: true, ...(FD_MAPS_STORM.includes(id) ? { fdStorm: true } : {}) } : {}), dark: false, indoor: true, famOnly: true, warpKind: 'dungeon', noEscape: true, noEscapeHint: '導きの糸か、下の門から帰れるよ', // 羽は 使えない。糸・リレミトは 1人だけ 広間へ（world/family-dungeon.js の fdEscape。ひみつのダンジョンの 階と 同じ 形）。famOnly … 仲間・魔物・ゲスト・馬車は 入口で 待つ
     fdProps, fdSolid,
     w: W, h: H, tiles, gates: [], npcs: [], chests: [], signs: [], warps: [], triggers, actions, sparkles: [], roofs: [],
     zoneAt: () => 'safe:famdun', areaName: () => name, bgmAt: () => (night ? 'c11b_back' : 'festival'), spawnCounts: {},
@@ -198,7 +200,8 @@ function lobby() {
 }
 export function attachFamilyDungeon(maps, open = FAMILY_DUNGEON_OPEN) {
   for (const id of FD_MAPS) maps[id] = build(id, DAY_ROOMS, 101, 76, fdOf('chase').name);
-  for (const id of FD_MAPS_NIGHT) maps[id] = build(id, Object.values(FD_ROOM).filter((r) => r !== FD_ROOM.boss), 144, 76, fdOf('chase').name, true);
+  for (const id of FD_MAPS_NIGHT) maps[id] = build(id, [...DAY_ROOMS, ...Object.values(NIGHT_ROOM)].filter((r) => r !== FD_ROOM.boss), 144, 76, fdOf('chase').name, true);
+  for (const id of FD_MAPS_STORM) maps[id] = build(id, Object.values(FD_ROOM).filter((r) => r !== FD_ROOM.boss && r !== FD_ROOM.kuro), 178, 77, fdOf('chase').name, true);
   for (const id of FD_HALLS) maps[id] = build(id, [HALL_ROOM], 31, 32);
   maps[FD_LOBBY] = lobby();
   if (!open) return maps;
