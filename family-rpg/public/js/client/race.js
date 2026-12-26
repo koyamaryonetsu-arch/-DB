@@ -26,7 +26,8 @@ export class RaceGame {
     const now = performance.now(), d = Math.min(1200, now - (this.prevAt || now - dt)); this.prevAt = now; // 本当に たった 時間（コマの 少ない 機械でも、おそく ならない）
     if (!this.st) { if (now - (this.askAt || 0) > 900) { this.askAt = now; this.game.net.send({ t: 'rc', e: [['in']] }); } return true; }
     this.tick(d, now); this.view.pace(now, this.st.ph === 'race'); this.view.draw(this, d, now); this.hud.update(this, now); this.ui.update(this, now);
-    this.game.field.heroes.tick();
+    // 絵が そろった 後は、走って いる 間 ほかの むきなどの さきがきを しない（コマを 使って しまい、カクカクする）
+    if (this.st.ph !== 'race' || !this.drawn) { this.game.field.heroes.tick(); this.drawn = this.st.ph === 'race' && this.view.ready([...this.st.ps.values()].filter((o) => o === this.st.my || o.net), this.st.boss); }
     return true;
   }
   open() {
@@ -85,6 +86,7 @@ export class RaceGame {
   begin(m, now) {
     const old = this.st, same = old && old.seq === m.seq;
     if (this.off === undefined) { this.off = this.want = m.n - now; this.pings = 0; }
+    this.drawn = false;
     const s = this.st = { ...m, ps: same ? old.ps : new Map(), evs: same ? old.evs : [], sentAt: same ? old.sentAt : 0, pingAt: same ? old.pingAt : 0, uses: old?.uses || 0, r: same ? old.r : null, done: same ? old.done : 0, T: same ? old.T : null, boss: same ? old.boss : null, fx: same ? old.fx : [], loaded: same ? old.loaded : false, untilAt: m.until ? now + m.until : 0 };
     for (const w of m.who) { const o = s.ps.get(w.i) || { i: w.i, s: 0, x: 0, y: 0, v: 0, vx: 0, f: 0, st: statOf(w.ride) }; Object.assign(o, w, { st: statOf(w.ride), form: jobSign(w.job) }); s.ps.set(w.i, o); }
     for (const i of [...s.ps.keys()]) if (!m.who.some((w) => w.i === i)) s.ps.delete(i);
@@ -140,7 +142,7 @@ export class RaceGame {
   }
   // カメラが 見る 人: 自分。とちゅうから 来て まだ 走って いない 人は、家族の 走りを 見る
   eye() {
-    const s = this.st; if (s.r) return s.r; const l = [...s.ps.values()].filter((o) => o.net && o !== s.my); let w = s.watch; if (!w || w.done || !l.includes(w)) w = s.watch = l.find((o) => !o.cpu && !o.done) || l.find((o) => !o.done) || l[0];
+    const s = this.st; if (s.r) return s.r; const l = [...s.ps.values()].filter((o) => o.net && o !== s.my); let w = s.watch; if (!w || w.cpu || w.done || !l.includes(w)) w = s.watch = l.find((o) => !o.cpu && !o.done) || (l.includes(w) && !w.done && w) || l.find((o) => !o.done) || l[0];
     const e = s.eyeR ||= newRacer(); if (w) Object.assign(e, { s: w.s, x: w.x, y: w.y, v: w.v, slide: w.f & 3 ? 1 : 0, side: w.f & 1 ? 1 : -1, boost: w.f & 4 ? 0.3 : 0 }); return e;
   }
   // 自分の 走り（1/60秒ずつ）

@@ -1,5 +1,5 @@
 // レースの 絵: 乗り物に 乗った 人の 絵の じゅんび・カメラ・道（race-2d.js）の 上の 人・ボス・技・光
-//   絵は 先に 6コマずつ 作って おく（走って いる 間は うつすだけ）。おそい 機械では、絵の 細かさ → 遠さと 飾り の じゅんに へらす
+//   絵は 先に 6コマずつ 作って おく（走って いる 間は うつすだけ）。おそい 機械では、絵の 細かさ → 遠さと 飾り の じゅんに へらす（5段・pace()）
 import { equipKey } from './chars.js';
 import { heroLookKey } from './hero.js';
 import { FINE } from './vehicle-fine.js';
@@ -12,7 +12,7 @@ import { HUES } from '../../shared/data/job-signs.js';
 
 export const COLORS = ['#ffd95a', '#6fd0ff', '#ff8a7a', '#9be86a', '#c8a0ff', '#ffb35a', '#7ff0d8', '#f0a0d0'], CPUC = ['#c9d2e6', '#e0b070', '#90a8ff', '#a0a0b8', '#e8c890', '#d89080'];
 export const colorOf = (o) => (o.cpu ? CPUC[(o.i - 10) % 6] : COLORS[o.i % 8]);
-const N = 6, SCALE = 1.5 / 128; // 絵の 1ドット（res 8）= 何m
+const MAXQ = 4, N = 6, SCALE = 1.5 / 128; // 絵の 1ドット（res 8）= 何m
 const copy = (c, max) => { const k = Math.min(1, max / c.height), o = document.createElement('canvas'); o.width = Math.max(1, Math.round(c.width * k)); o.height = Math.max(1, Math.round(c.height * k)); const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); o.m = c.height * SCALE * (8 / (c.res || 8)); return o; };
 
 // 人と 乗り物の 絵（後ろ むき 6コマ・よこ むき 1まい）
@@ -23,26 +23,35 @@ export class RideArt {
   // 1コマずつ 作る。そろったら 配列（まだの 所は 前の コマ）
   frames(o) {
     const k = this.key(o); let a = this.m.get(k); if (!a) { this.m.set(k, a = { l: [], n: 0 }); if (this.m.size > 24) this.m.delete(this.m.keys().next().value); }
-    if (a.n < N) { const of = this.rider(o), id = grownRide(o.ride, o.stage || 0), F = FINE[id]; if (of && F) for (let f = 0; f < N; f++) if (!a.l[f]) { const c = this.mounts.ride(id, of.key, of, 'up', f * (F.ms || 72) + 1), got = c && this.mounts.rides.get(`${id}|${of.key}|up|${f}`); if (got || (c && (a.try = (a.try || 0) + 1) > 240)) { a.l[f] = copy(c, 300); a.n++; } else break; } }
+    if (a.n < N) { const of = this.rider(o), id = grownRide(o.ride, o.stage || 0), F = FINE[id]; if (of && F) for (let f = 0; f < N; f++) if (!a.l[f]) { const c = this.mounts.ride(id, of.key, of, 'up', f * (F.ms || 72) + 1); if (c && !a.n && !a.tmp) a.tmp = copy(c, 300); const got = c && this.mounts.rides.get(`${id}|${of.key}|up|${f}`); if (got || (c && (a.try = (a.try || 0) + 1) > 240)) { a.l[f] = copy(c, 300); a.n++; } else break; } }
     return a;
+  }
+  // 人の 絵が まだ できて いない 間の かわり（読みこみ直した すぐ後など。いつでも 何かは 見える）
+  plain(o) {
+    const g = grownRide(o.ride, o.stage || 0), k = `${g}|up`; let c = this.side.get(k); if (c) return c; const r = FINE[g] && this.mounts.ride(g, '', null, 'up', 1); if (r) { this.side.set(k, c = copy(r, 260)); return c; }
+    const col = colorOf(o), j = `ball|${col}`; c = this.side.get(j); if (!c) { c = document.createElement('canvas'); c.width = c.height = 64; c.m = 2.4; const x = c.getContext('2d'), q = x.createRadialGradient(32, 34, 2, 32, 34, 28); q.addColorStop(0, '#fff'); q.addColorStop(0.45, col); q.addColorStop(1, `${col}00`); x.fillStyle = q; x.fillRect(0, 0, 64, 64); this.side.set(j, c); } return c;
   }
   still(id, stage = 0) { const k = `${id}|${stage}`; let c = this.side.get(k); if (!c) { const g = grownRide(id, stage), r = FINE[g] && this.mounts.ride(g, '', null, 'left', 1); if (r) { this.side.set(k, c = copy(r, 260)); if (this.side.size > 60) this.side.delete(this.side.keys().next().value); } } return c || null; }
 }
 
+let lastQ = 0; // 前の レースで 決まった 段（次は そこから）
 export class RaceView {
-  constructor(cv, field) { this.R = new Race2D(cv); this.cv = cv; this.art = new RideArt(field); this.q = 0; this.shake = 0; this.cam = { a: 0, x: 0, f: 0, on: 0 }; this.fit(); }
+  constructor(cv, field) { this.R = new Race2D(cv); this.cv = cv; this.art = new RideArt(field); this.q = lastQ; this.shake = 0; this.cam = { a: 0, x: 0, f: 0, on: 0 }; this.fit(); }
   close() { this.R.close(); }
-  fit() { const w = this.cv.clientWidth || innerWidth, h = this.cv.clientHeight || innerHeight; this.w = w; this.h = h; this.k = Math.max(0.6, Math.min([1.6, 1.25, 1, 0.8][this.q], globalThis.devicePixelRatio || 1, Math.sqrt([1.5e6, 1e6, 7e5, 4.5e5][this.q] / (w * h)))); this.R.see = this.q > 2 ? 70 : this.q > 1 ? 84 : SEE0; this.R.lite = this.q > 1; this.R.size(w, h, this.k); }
+  fit() { const w = this.cv.clientWidth || innerWidth, h = this.cv.clientHeight || innerHeight; this.w = w; this.h = h; this.k = Math.max(0.5, Math.min([1.6, 1.25, 1, 0.8, 0.62][this.q], globalThis.devicePixelRatio || 1, Math.sqrt([1.5e6, 9e5, 5e5, 3e5, 1.7e5][this.q] / (w * h)))); this.R.see = [SEE0, SEE0, 84, 70, 60][this.q]; this.R.lite = this.q > 1; this.R.size(w, h, this.k); }
   track(T) { this.T = T; this.R.setTrack(T); this.cam.on = 0; }
   // 絵の じゅんびが できたか（できて いない 分は 作りながら）
   ready(ps, boss) { let ok = true; for (const o of ps) if (this.art.frames(o).n < N) ok = false; return (!boss || bossReady(boss.id)) && ok; }
-  // おそい 機械: 続けて おそい 時だけ 1段 下げる（下げても 速く ならなければ もどす）
+  // おそい 機械: 続けて おそい 時に 下げる。1秒に 20枚より 少ない 時は 早く・大きく 下げて、もどさない
+  //   20枚〜45枚の 時は、下げても 速く ならなければ もどす（画面の ほうが 30枚の 機械など）
   pace(now, live) {
-    const P = this.pc ||= { t: 0, n: 0, wait: 0 }, gap = now - P.t; P.t = now;
-    if (!live || gap > 260) { P.n = 0; P.wait = now + 1500; return; } if (now < P.wait) return; if (!P.n++) { P.from = now; return; } if (now - P.from < 1500) return;
-    const ms = (now - P.from) / (P.n - 1); P.n = 0;
-    if (P.try) { if (ms > P.try * 0.94) { if (++P.bad > 1) { this.q = P.base; P.stop = true; this.fit(); } } else P.bad = 0; P.try = 0; }
-    P.slow = ms > 21 ? (P.slow || 0) + 1 : 0; if (P.slow > 1 && !P.stop && this.q < 3) { if (!P.bad) { P.base = this.q; P.bad = 0; } P.try = ms; this.q++; this.fit(); P.wait = now + 500; }
+    const P = this.pc ||= { t: 0, n: 0, wait: 0, slow: 0, bad: 0 }, gap = now - P.t; P.t = now;
+    if (!live || gap > 2500) { P.n = 0; P.wait = now + 1200; return; } if (now < P.wait) return; if (!P.n++) { P.from = now; return; }
+    const span = now - P.from, ms = span / (P.n - 1); if (span < (ms > 50 ? 700 : 1500) || P.n < 5) return; P.n = 0;
+    const set = (q) => { this.q = lastQ = q; this.fit(); P.wait = now + 400; };
+    if (P.try) { if (ms > 50 || ms < P.try * 0.94) P.bad = 0; else if (++P.bad > 1) { P.stop = true; P.try = 0; set(P.base); return; } P.try = 0; }
+    P.slow = ms > 22 ? P.slow + 1 : 0; const very = ms > 50;
+    if (this.q < MAXQ && (very ? P.slow > 0 : P.slow > 1 && !P.stop)) { if (!P.bad) P.base = this.q; P.try = ms; set(Math.min(MAXQ, this.q + (ms > 80 ? 2 : 1))); }
   }
 
   // ───── 1コマ ─────
@@ -55,12 +64,12 @@ export class RaceView {
     const cam = this.now = { s: cs, X: p.X + Math.cos(p.a) * (C.x + sh), Z: p.Z - Math.sin(p.a) * (C.x + sh), Y: Math.max(p.Y + 2, at.Y * 0.6 + p.Y * 0.4 + up + Math.max(0, me.y) * 0.45 + Math.abs(sh)), a: C.a, hor: tall ? 0.36 : 0.37, f: C.f };
     if (T.got !== me.got && me.got) { T.got = me.got; } // 取った 結晶は、自分の 画面だけ 消える
     for (const e of g.st.fx) if (e.k === 'gem' && !e.did) { e.did = 1; for (const o of me.got) o.gone = true; }
-    const things = [];
+    const things = []; if (s.my && s.r) this.art.frames(s.my); // 自分の 絵を 先に
     for (const o of s.ps.values()) {
       if (!(o.net || (o === s.my && s.r))) continue; const mine = o === s.my, r = mine ? me : o, F = o.f || 0, spin = mine ? me.spin > 0 : F & 8, gone = mine ? me.gone > 0 : F & 16; if (gone || (!mine && Math.abs(o.s - me.s) > 420)) continue;
       const behind = me.s - o.s; if (!mine && behind > 1.4) continue; // 後ろの 人は、画面を ふさがないように 出さない（下の 印で 知らせる）
       const side = mine ? (me.slide ? me.side : 0) : F & 1 ? 1 : F & 2 ? -1 : 0; o.lean = (o.lean || 0) + (cl(side * 1.5 + (mine ? (me.hand || 0) * 0.55 : cl((o.net?.vx || 0) / 12, -0.6, 0.6)), -2, 2) - (o.lean || 0)) * Math.min(1, d * 7);
-      const a = this.art.frames(o), c = a.l[(Math.floor(now / 72) + o.i * 2) % N] || a.l[0];
+      const a = this.art.frames(o), c = a.l[(Math.floor(now / 72) + o.i * 2) % N] || a.l[0] || a.tmp || this.art.plain(o); // まだの 間は、乗り物だけの 絵 → 光る 玉
       things.push({ s: r.s, x: r.x, y: r.y, c, h: c ? c.m : 0, rot: spin ? Math.sin(now / 70) * 0.55 : o.lean * 0.17, sq: 1 + Math.sin(now / 70 + o.i) * 0.01, shadow: 1.35, foot: 0.03, al: !mine && behind > 0 ? cl(1 - behind / 1.4, 0, 1) : 1, under: this.q < 3 ? (x, u) => this.trail(x, u, { boost: mine ? me.boost > 0 : F & 4, slide: side, good: mine ? me.good : 0.6 }, now) : null, over: (x, u, ht) => this.aura(x, u, ht, o, mine ? { guard: me.guard, slow: me.slow, ram: me.ram, cheer: me.cheer, safe: me.safe } : { guard: F & 128, slow: F & 256, ram: F & 64, cheer: F & 512 }, now) });
     }
     // ボス: 近すぎて 顔が 画面の 上へ 切れる 時は、その分だけ 小さく（顔は いつも 見える）
