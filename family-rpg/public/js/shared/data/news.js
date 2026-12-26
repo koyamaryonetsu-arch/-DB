@@ -10,6 +10,13 @@ import { FAMILY_DUNGEON_OPEN, fdOf } from './family-dungeon.js';
 import { PART5_C16A_OPEN } from '../maps/c16a-flags.js';
 
 export const NEWS = [
+  // おいかけっこの森の ★4（data/family-dungeon.js の lv が 4つ以上の 版から 出る）
+  ...(FAMILY_DUNGEON_OPEN && fdOf('chase').lv.length > 3 ? [{
+      id: 'fd-star4',
+      date: '2026-12-27',
+      title: 'おいかけっこの森に、★4',
+      text: 'わいわいの門の1つ目の扉に、★4「夜の遊園地」ができました。★3をクリアすると開きます。\n家族のハートは3つ。失敗すると1つ減り、なくなると広間へ戻ります。\n部屋の種類も増えて、毎回変わります。\nレベルの目安は165。初めてのクリアで、記念の帽子がもらえます。',
+  }] : []),
   {
     id: 'r162-warp-ask',
     date: '2026-12-26',
@@ -53,13 +60,6 @@ export const NEWS = [
     title: '場面と家族ダンジョンの直し',
     text: 'おくれて来た家族も、物語の場面やボスとの戦いに、途中から入れます。\nリーダーが見られなかった場面は、後でその場所へ行くと、話だけ見られます。\n家族ダンジョンは、だれが冒険を選んでいるか、分かります。\n竜のとりでのボス戦は、高い台の上からも床が見えます。',
   },
-  // おいかけっこの森の ★4（data/family-dungeon.js の lv が 4つ以上の 版から 出る）
-  ...(FAMILY_DUNGEON_OPEN && fdOf('chase').lv.length > 3 ? [{
-      id: 'fd-star4',
-      date: '2026-12-27',
-      title: 'おいかけっこの森に、★4',
-      text: 'わいわいの門の1つ目の扉に、★4「夜の遊園地」ができました。★3をクリアすると開きます。\n家族のハートは3つ。失敗すると1つ減り、なくなると広間へ戻ります。\n部屋の種類も増えて、毎回変わります。\nレベルの目安は165。初めてのクリアで、記念の帽子がもらえます。',
-  }] : []),
   // 家族ダンジョンの 3つ目（扉の ready を true に した 版から 出る）
   ...(FAMILY_DUNGEON_OPEN && fdOf('race').ready ? [{
       id: 'fd-race',
