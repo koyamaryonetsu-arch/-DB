@@ -7,6 +7,7 @@
 //   ・ならび … shared/gear-sort.js（入手順・強さ順・レア度順・種類順。もう一度 おすと 逆）。武器は 種類で しぼれる
 //   ・操作 … 札を 1回 おすと 着てみる・もう一度か「決定」で 決める。十字キーで となりの 札へ・L/R … ならび・L2/R2 … 強さ／効果・Y … 種類で しぼる
 //   ・host … { game, hook(fn) }（hook … まどを とじる 時に よぶ。Counter の hook）
+import { capOf, lvText } from '../../shared/level-cap.js';
 import { el, esc, ListMenu, moreMark, toast } from './dom.js';
 import { gearCss } from './gear-css.js';
 import { gearStage } from './gear-stage.js';
@@ -366,14 +367,14 @@ function gearMain(menu, host, who0, at, old) {
     let who = who0;
     let s, m, stage, sig;
     const people = () => [{ key: 'self', c: g.me, face: faceOf(g.me), name: g.me.name }, ...menu.myMates().map((x) => ({ key: x.key, c: menu.charOf(x.key), face: faceOf(x), name: x.name }))].filter((p) => p.c);
-    const signOf = () => JSON.stringify(people().map((p) => [p.key, p.c.equip, p.c.lookEquip, p.c.level]));
+    const signOf = () => JSON.stringify(people().map((p) => [p.key, p.c.equip, p.c.lookEquip, p.c.level, capOf(p.c)]));
     const build = (startAt) => {
       const c = menu.charOf(who) || g.me;
       m?.blur();
       s?.remove();
       sig = signOf();
       const kind = c.species ? MONSTERS[c.species]?.name || '' : jobLabel(c.job, c);
-      s = shell(host, 'gs-main', `${c.name}の装備`, `${kind}　Lv${c.level}`, () => done(null));
+      s = shell(host, 'gs-main', `${c.name}の装備`, `${kind}　${lvText(c)}`, () => done(null));
       stage = gearStage(g, c, shownEquip(c));
       const slots = SLOT_ORDER.filter((sl) => !c.species || monsterSlots(c.species).includes(sl) || c.equip?.[sl]);
       const items = [{ header: true, label: '', cls: 'gs-none' }];

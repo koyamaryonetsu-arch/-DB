@@ -1,4 +1,5 @@
 // お店・転職・酒場・でんごんばん・ほしのかけら・きょうかい の がめん
+import { lvText } from '../../shared/level-cap.js';
 import { statBox, skillLine } from './mon-stats.js';
 import './r135-f4-css.js';
 import { el, ListMenu, toast, askText, confirmBox, esc } from './dom.js';
@@ -397,7 +398,7 @@ function tavernUI(game, data) {
     let info = data;
     const sfx = (x) => game.audio.sfx(x);
     const face = (e) => faceLater({ look: e.look, job: e.job, eq: shownEquip(e), mon: colorMon(e.species, e.color) });
-    const who = (e) => (e.species ? `${MONSTERS[e.species]?.name || ''} Lv${e.level}` : `${jobLabel(e.job, e)} Lv${e.level}`);
+    const who = (e) => (e.species ? `${MONSTERS[e.species]?.name || ''} ${lvText(e)}` : `${jobLabel(e.job, e)} ${lvText(e)}`);
     const plusTag = (e) => (e.plus ? `<span class="plus">+${e.plus}</span>` : '');
     const ARRANGE_KEY = '#arrange';
     const SORT_KEY = '#sort';

@@ -7,6 +7,7 @@
 //
 // サーバー（家族サーバー）でも ブラウザ（ひとりモード）でも おなじ コードが うごく
 
+import { fightLevel } from './level-cap.js'; // 家族と 一緒の 時の 今の 強さの レベル
 import { fdHeld, fdDamage, fdPhase, fdPub } from './battle-fd.js'; // 家族ダンジョン
 import { makeRng } from './rng.js';
 // 第53回 D: 色ちがいの 仲間の 絵（data/variants.js）
@@ -2957,7 +2958,7 @@ export function allyFromCharacter(char, init = {}) {
     // 顔の 絵は 見た目装備で（shared/look-equip.js。強さは char.equip）
     eq: char.equip ? shownEquipKey(char) : '',
     mon: colorMon(char.species, char.color),
-    lv: char.level,
+    lv: fightLevel(char), // 家族と 一緒の 時は リーダーの 1.5倍まで（level-cap.js）
     maxHp: st.maxHp,
     hp: Math.max(0, Math.min(st.maxHp, char.hp ?? st.maxHp)),
     maxMp: st.maxMp,

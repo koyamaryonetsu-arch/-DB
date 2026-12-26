@@ -1,6 +1,7 @@
 // キャラクターの つよさ計算・レベルアップ・転職
 import { gearFxStats } from './data/gear-fx.js';
 import { clearTrapPoison } from './trap-poison.js';
+import { fightLevel, uncapped, capOf } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { noteGot } from './got-order.js'; // 第144回: 本当の 入手順
 import { JOBS, ALL_JOBS, JOB_MAX_LEVEL, JOB_EASY_RATE, jobBattlesForLevel, jobBases, jobAncestry, jobReqSets, jobBodyOk, superMasteredCount } from './data/jobs.js';
 import { ITEMS, SLOTS, baseItemId } from './data/items.js';
@@ -134,9 +135,10 @@ function equipBonus(char) {
 export function computeStats(char) {
   if (char.species) return monsterCompanionStats(char);
   const job = JOBS[char.job];
-  const b = baseStats(char.level);
+  const lv = fightLevel(char); // 家族と 一緒の 時は リーダーの 1.5倍まで（level-cap.js）
+  const b = baseStats(lv);
   // 得意な 強さ（職業の 倍率が 1いじょう）は キャラの レベルで のびる（Lv21 で 1.3倍）
-  const aff = Math.min(LEVEL_AFFINITY_MAX, LEVEL_AFFINITY * (char.level - 1));
+  const aff = Math.min(LEVEL_AFFINITY_MAX, LEVEL_AFFINITY * (lv - 1));
   // 第110回 P班: 職業レベルの ボーナス（job-bonus.js。今の 職業で 効く 分。上限まで）。キャラの レベルの のびに 足す
   const jb = jobBonus(char).total;
   const s = {};
@@ -175,7 +177,7 @@ export const MON_GROW_MAX = 0.6;
 export const RANK_MULT = [1.00, 1.02, 1.04, 1.06, 1.08, 1.10, 1.12, 1.15, 1.15];
 // その 魔物の 育ちの 倍率（レベル × ランク）
 export function monsterGrowMult(char) {
-  const L = Math.max(1, char.level || 1);
+  const L = Math.max(1, fightLevel(char) || 1);
   const r = RANK_MULT[rankIdx(char.species, MONSTERS)] ?? 1;
   return (1 + Math.min(MON_GROW_MAX, MON_GROW * (L - 1))) * r;
 }
@@ -184,7 +186,8 @@ export function monsterGrowMult(char) {
 function monsterCompanionStats(char) {
   const f = MONSTER_FRIENDS[char.species] || {};
   const g = f.growth || {};
-  const b = baseStats(char.level);
+  const lv = fightLevel(char);
+  const b = baseStats(lv);
   const s = {};
   // はいごうの「＋」と おやから うけついだ つよさ
   const plus = 1 + Math.min(99, char.plus || 0) * 0.01;
@@ -200,7 +203,7 @@ function monsterCompanionStats(char) {
   const r = {};
   for (const k of STAT_KEYS) r[k] = Math.max(k === 'hp' || k === 'agi' ? 1 : 0, Math.round(s[k]));
   // からだの つよさにも 同じ 育ちを かける（第43回 A）
-  const nat = monsterNatural(char.level, grow);
+  const nat = monsterNatural(lv, grow);
   r.mag += Math.round(nat.mag * (g.mag ?? 1));
   r.heal += Math.round(nat.heal * (g.heal ?? 1));
   r.maxHp = r.hp;
@@ -623,17 +626,21 @@ export function gainExp(char, exp, opt = {}) {
   char.exp += exp;
   // 魔物の 仲間は ランクと ＋で きまる 上限まで（data/companions.js の monsterLevelCap。第35回）
   while (char.level < (char.species ? monsterLevelCap(char, MONSTERS, MAX_LEVEL) : MAX_LEVEL) && char.exp >= expForLevel(char.level + 1)) {
-    const before = computeStats(char);
+    // のびた 数は 本当の レベルで（上限が 効いて いる 間は 今の 強さ・HP は かわらない。level-cap.js）
+    const before = computeStats(uncapped(char));
     const learnedBefore = new Set(learnedAbilities(char));
+    const held = capOf(char);
     char.level++;
-    const after = computeStats(char);
+    const after = computeStats(uncapped(char));
     const gains = {};
     for (const k of ['maxHp', 'maxMp', 'str', 'def', 'agi', 'mag', 'heal']) {
       const d = after[k] - before[k];
       if (d > 0) gains[k] = d;
     }
-    char.hp = Math.min(after.maxHp, char.hp + (gains.maxHp || 0));
-    char.mp = Math.min(after.maxMp, char.mp + (gains.maxMp || 0));
+    if (!held) {
+      char.hp = Math.min(after.maxHp, char.hp + (gains.maxHp || 0));
+      char.mp = Math.min(after.maxMp, char.mp + (gains.maxMp || 0));
+    }
     const learned = learnedAbilities(char).filter((a) => !learnedBefore.has(a));
     ups.push({ level: char.level, gains, learned });
   }

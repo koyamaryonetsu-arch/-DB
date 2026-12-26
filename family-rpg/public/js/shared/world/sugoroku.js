@@ -15,6 +15,7 @@
 // 戦いの マス・ボスの マスは ほんとうの 戦い（world/battles.js の startFixedBattle）。
 //   すごろく場の 受付の だいほん（SG_HOOKS.desk）が、まどを とじて 戦い → 終わったら また まどを 開く。盤の ようすは そのまま
 //   負けると その すごろくは おわり（お金は へらない。その場で 元気に なる: encounters の loseOk）
+import { withoutCap } from './level-cap.js';
 import { ITEMS } from '../data/items.js';
 import { addItem, removeItem, itemCount, computeStats, fullHeal } from '../stats.js';
 import { FIXED_ENCOUNTERS } from '../data/encounters.js';
@@ -947,7 +948,7 @@ async function desk(run) {
     const st = runOf(c);
     if (!want || st?.pending?.kind !== 'battle') return;
     const enc = sugorokuEncounter(c, st);
-    const res = await startFixedBattle(world, s, [s], enc);
+    const res = await withoutCap(world, s, () => startFixedBattle(world, s, [s], enc)); // 敵は 自分の 本当の レベルに 合わせて 出る
     applySugorokuBattle(world, s, c, res);
     world.sendSelf(s);
     if (run.aborted) return;

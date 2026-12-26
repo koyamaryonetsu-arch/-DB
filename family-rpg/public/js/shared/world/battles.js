@@ -1,4 +1,5 @@
 // たたかいの はじまりと おわり（ほうしゅう・ぜんめつ）
+import { applyCaps } from './level-cap.js';
 import { palAway17, C17C_TABLE } from '../maps/c17c-flags.js';
 import { parcel17 } from '../maps/c17c-names.js';
 import { rollGroup } from './monsters.js';
@@ -222,6 +223,7 @@ export function mineOf(ctx, sid) {
 }
 
 function makeBattle(world, sessions, party, enemies, opts) {
+  applyCaps(world); // 家族と 一緒の 時の レベルの 上限（この 戦いの 間は かわらない）
   const leader = world.sessions.get(party.leader) || sessions[0];
   const settings = leader.char.battleSettings || {};
   const allies = [];
@@ -832,6 +834,7 @@ function finishBattle(world, ctx) {
   }
   // ずかん: ためした 属性を おぼえる（いっしょに たたかった 人 みんな）
   for (const m of sessions) noteTried(m.char, ctx.battle.tried);
+  applyCaps(world); // 戦いの とちゅうで パーティーが かわって いた・リーダーの レベルが 上がった
   for (const m of sessions) world.sendSelf(m);
   if (party) world.sendParty(party);
   world.markDirty();

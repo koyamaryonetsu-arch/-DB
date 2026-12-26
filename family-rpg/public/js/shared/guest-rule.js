@@ -22,6 +22,7 @@
 //   ・同じ 入力なら 同じ 結果（乱数を 使わない）。サーバーと ひとりモードは どちらも world/battles.js の makeBattle を 通る
 import { computeStats, baseStats } from './stats.js';
 import { makeNpcSupportChar } from './world/party.js';
+import { fightLevel } from './level-cap.js'; // 上限の 効いて いる 人は 今の 強さの レベルで 数える
 
 export const GUEST_RATIO = 0.94;
 export const GUEST_BAND = [0.90, 0.97];
@@ -61,7 +62,7 @@ export function barePower(char) {
 // 育ちの 力（きまりで くらべる 数）
 export function growPower(char) {
   const bare = barePower(char);
-  return bare > 0 ? (charPower(char) * levelPower(char.level)) / bare : 0;
+  return bare > 0 ? (charPower(char) * levelPower(fightLevel(char))) / bare : 0;
 }
 
 export function guestLevelCap(def) {
@@ -94,7 +95,7 @@ export function guestPlan(def, family) {
   const min = def.minLevel || 1;
   const fam = humanChars(family);
   // レベルの 上限: その ゲストの 上限と 家族の いちばん 高い レベル の 小さい ほう（minLevel より 下には しない）
-  const famTop = Math.max(0, ...fam.map((c) => c.level || 1));
+  const famTop = Math.max(0, ...fam.map((c) => fightLevel(c) || 1));
   const maxLv = Math.max(min, Math.min(guestLevelCap(def), famTop));
   const memo = new Map();
   const at = (L) => {
@@ -111,7 +112,7 @@ export function guestPlan(def, family) {
   const avg = gs.reduce((s, v) => s + v, 0) / gs.length;
   const max = Math.max(...gs);
   const rawMax = Math.max(...fam.map(charPower));
-  const avgLv = Math.round(fam.reduce((s, c) => s + (c.level || 1), 0) / fam.length);
+  const avgLv = Math.round(fam.reduce((s, c) => s + (fightLevel(c) || 1), 0) / fam.length);
   const target = Math.min(avg * GUEST_RATIO, max);
   // 1・2. 平均の レベル（minLevel 〜 上限）で 倍率
   let level = Math.max(min, Math.min(maxLv, avgLv));
