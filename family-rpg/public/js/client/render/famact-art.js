@@ -28,7 +28,7 @@ export class SideArt {
       return { cv, w: f.w / f.res / 16, h: f.h / f.res / 16, ax: f.ax / 16, ay: f.ay / 16 };
     });
     for (const [a, b] of [[act, 0], ['run', 2], ['idle', 0]]) { const q = this.m.get(`${base}|${a}|${b}`); if (q) return q; }
-    if (!o.rough) { const cv = heroCanvas(o.look, o.job, equipKey(o.eq, o.job), 'right', 0, 4); o.rough = { cv, w: cv.width / 128, h: cv.height / 128, ax: cv.width / 256, ay: cv.height / 128 - 3 / 32 }; }
+    if (!o.rough) { const cv = heroCanvas(o.look, o.job, equipKey(o.eq, o.job), 'right', 0, 4); o.rough = { cv, w: cv.width / 64, h: cv.height / 64, ax: cv.width / 128, ay: cv.height / 64 - 3 / 16 }; }
     return o.rough;
   }
   warmHero(o) { for (const [a, n] of [['idle', 1], ['run', 8], ['swing', 6], ['idle', 8]]) for (let i = 0; i < n; i++) this.hero(o, a, i, a !== 'idle' || n === 1); }

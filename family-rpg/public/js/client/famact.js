@@ -4,14 +4,18 @@
 //   ・家族は、とどいた 点の 間を なめらかに つなぐ（少しだけ 前の ようす）
 //   ・送るのは 1秒 14回まで。1回に まとめる
 import { levelOf, ARMS, FOES, BOSS, HEARTS, DOWN_MS, SEND_MS, SIDE_H, SIDE_NAME, SPRING_V, ROCK, GOAL, CRUM, themeBase } from '../shared/data/famact.js';
+import { GAUGE } from '../shared/data/famact-skills.js';
+import { jobSign, HUES } from '../shared/data/job-signs.js';
 import { newBody, stepBody, foePos, foeBox, bodyBox, armBox, hit, bossAt, liftY, vineP, solidAt, cellAt, blocked, bombsOf, bombHurt, moverAt, crumAt, rockAt, floorAt } from '../shared/famact-phys.js';
 import { F as MF, IDLE } from './render/mon-fine.js';
 import { paintLayers, paintChunk, paintDeep, paintSky, paintPit, darkness, CW, THEMES } from './render/famact-bg.js';
 import { save, SideArt, Sparks, putHero, putMon, shadow, slash, shotDraw, heart, flagDraw, liftDraw, vineDraw, doorDraw, signDraw, orbDraw, words, bossMarks, bossShots, star } from './render/famact-art.js';
 import { moverDraw, crumDraw, springDraw, rockDraw, fireDraw, bombMark, bombDraw, dizzy, guardArc, poleDraw, youMark, PCOL } from './render/famact-props.js';
+import { skillTint, skillName, skillBack, skillFront, shieldDraw, RUSH, SHOT, DROP, HEAL, shotAt, dropAt } from './render/famact-skill.js';
+import { SideButtons, BTN_CSS } from './famact-buttons.js';
 
 const cl = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850;
+const FAR = 16, SAFE_MS = 1300, FLOAT_MS = 850, SLOW = 0.42, JUST_MS = 180; // SLOW … かまえて いる 時の 歩く はやさ・JUST_MS … ちょうど よい 時（はじき返す）
 const CSS = `
 #famact{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #famact canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -23,10 +27,7 @@ const CSS = `
 #famact .ask button{position:static;margin:12px 6px 0;padding:9px 16px;font-size:16px}
 #famact [hidden]{display:none}
 body.famact-on #hud,body.famact-on #labels,body.famact-on #btn-run{display:none!important}
-body.famact-on #touch .tbtn{width:78px;height:78px}
-body.famact-on #btn-a::after,body.famact-on #btn-b::after{content:'攻撃';position:absolute;left:0;right:0;bottom:7px;font-size:11px}
-body.famact-on #btn-b::after{content:'ジャンプ'}
-`;
+${BTN_CSS}`;
 
 export class SideGame {
   constructor(game) { this.game = game; this.st = null; this.el = null; this.q = 0; }
@@ -56,8 +57,9 @@ export class SideGame {
     const on = (q, fn) => { const b = el.querySelector(q); for (const ev of ['touchstart', 'mousedown']) b.addEventListener(ev, (e) => { e.preventDefault(); fn(); }, { passive: false }); };
     this.btnJoin = el.querySelector('.join'); this.ask = el.querySelector('.ask');
     on('.join', () => this.toLead()); on('.out', () => { this.ask.hidden = !this.ask.hidden; }); on('.no', () => { this.ask.hidden = true; }); on('.yes', () => { this.ask.hidden = true; this.ev(['q']); this.send(true); });
-    this.keys = new Set(); this.jumpQ = this.atkQ = false;
-    this.onDown = (e) => { this.keys.add(e.code); }; this.onUp = (e) => { this.keys.delete(e.code); }; this.onBlur = () => this.keys.clear(); this.onSize = () => this.resize();
+    this.btns = new SideButtons(el, (k) => { if (k === 's') this.sklQ = true; });
+    this.keys = new Set(); this.jumpQ = this.atkQ = this.sklQ = false;
+    this.onDown = (e) => { if (e.code === 'KeyV' && !e.repeat) this.sklQ = true; this.keys.add(e.code); }; this.onUp = (e) => { this.keys.delete(e.code); }; this.onBlur = () => { this.keys.clear(); this.btns.off(); }; this.onSize = () => this.resize();
     addEventListener('keydown', this.onDown); addEventListener('keyup', this.onUp); addEventListener('blur', this.onBlur); addEventListener('resize', this.onSize);
     this.oldHot = this.game.input.hot;
     this.game.input.hot = (a) => this.key(a);
@@ -69,7 +71,7 @@ export class SideGame {
   close() {
     removeEventListener('keydown', this.onDown); removeEventListener('keyup', this.onUp); removeEventListener('blur', this.onBlur); removeEventListener('resize', this.onSize);
     this.game.input.hot = this.oldHot || null;
-    this.el.remove(); this.art.close(); this.el = this.st = this.art = null; this.layers = null; this.chunks = null;
+    this.btns.close(); this.el.remove(); this.art.close(); this.el = this.st = this.art = null; this.layers = null; this.chunks = null;
     document.body.classList.remove('famact-on');
     this.game.bgmTimer = 0; this.game.field.resize?.();
   }
@@ -96,18 +98,18 @@ export class SideGame {
   lighten(q) { const k = this.k; this.q = save.q = q; this.size(); if (k !== this.k) { this.layers = {}; this.chunks = new Map(); } }
   blank() { this.x.fillStyle = '#1a1740'; this.x.fillRect(0, 0, this.cv.width, this.cv.height); }
 
-  // ───── そうさ（左右・ジャンプ B・攻撃 A だけ）─────
+  // ───── そうさ（左右・攻撃 A/Z・ジャンプ B/X・防御 C・技 V。コントローラーは A・B・X・Y）─────
   key(a) {
     if (this.game.input.stack.length) return false; // まどが 出て いる
-    if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.ask.hidden = !this.ask.hidden;
+    if (a === 'b' && this.game.input.padTick && this.pad(3) && !this.pad(1)) this.sklQ = true; else if (a === 'a') this.atkQ = true; else if (a === 'b' || a === 'up') { this.jumpQ = true; this.tapAt = performance.now(); } else if (a === 'menu' || a === 'start') this.ask.hidden = !this.ask.hidden;
     return true;
   }
   pad(i) { const g = navigator.getGamepads ? [...navigator.getGamepads()].find((p) => p?.connected) : null; return !!g?.buttons[i]?.pressed; }
   btn(id) { return !!document.getElementById(id)?.classList.contains('on'); }
   read(now) {
     const d = this.game.input.dir.x, k = this.keys;
-    const i = { dx: Math.abs(d) > 0.28 ? Math.sign(d) : 0, jump: this.jumpQ, held: k.has('KeyX') || k.has('Escape') || k.has('Backspace') || k.has('ArrowUp') || k.has('KeyW') || this.btn('btn-b') || this.pad(1) || now - (this.tapAt || 0) < 70, atk: this.atkQ || k.has('KeyZ') || k.has('Enter') || k.has('Space') || this.btn('btn-a') || this.pad(0) };
-    this.jumpQ = this.atkQ = false;
+    const i = { dx: Math.abs(d) > 0.28 ? Math.sign(d) : 0, jump: this.jumpQ, held: k.has('KeyX') || k.has('Escape') || k.has('Backspace') || k.has('ArrowUp') || k.has('KeyW') || this.btn('btn-b') || this.pad(1) || now - (this.tapAt || 0) < 70, atk: this.atkQ || k.has('KeyZ') || k.has('Enter') || k.has('Space') || this.btn('btn-a') || this.pad(0), guard: k.has('KeyC') || !!this.btns.on.g || this.pad(2) || this.pad(5), skill: this.sklQ };
+    this.jumpQ = this.atkQ = this.sklQ = false;
     return i;
   }
 
@@ -155,7 +157,7 @@ export class SideGame {
     if (old && old.L !== L) this.chunks = new Map(); // ちがう ★の 道の 絵が のこらない ように
     const s = this.st = {
       L, star: m.star, me: m.me, off: old?.off ?? m.n - now, want: old?.want ?? m.n - now, rtts: old?.rtts || [], pings: 0, pingAt: 0, rtt: 0, sentAt: 0, evs: [], b, act: 0, safe: { x: b.x, y: b.y }, hp: HEARTS, inv: now + 1500, down: 0, hold: 0,
-      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, hurtT: 0, land: 0, dist: 0,
+      ps: new Map(), foes: new Map(), lifts: new Map(), vines: new Map(), rocks: new Map(), crums: new Map(m.c || []), springs: new Map(), goal: m.goal ? { ...m.goal, got: new Set(m.goal.got), order: [...m.goal.got] } : null, float: null, cling: null, push: null, items: new Set(m.items), flag: m.flag, boss: null, ph: m.ph, gate: m.gate, shots: [], fx: new Sparks(), no: Math.floor(Date.now() / 100) % 1e9, atk: null, cd: 0, stop: 0, shake: 0, red: 0, wipe: null, cam: null, banner: null, start: now, farAt: 0, my: null, sks: [], gp: old?.star === m.star ? old.gp : 0, gd: 0, hurtT: 0, land: 0, dist: 0,
     };
     this.roster(m.who);
     for (const r of m.p) this.row(r, m.n);
@@ -252,6 +254,8 @@ export class SideGame {
     else if (id === 'up') [523, 659, 784, 1047].forEach((f, i) => T(f, 0.13, { type: 'triangle', vol: 0.12, delay: i * 0.06 }));
     else if (id === 'flag') [784, 988, 1319].forEach((f, i) => T(f, 0.16, { type: 'triangle', vol: 0.12, delay: i * 0.08 }));
     else if (id === 'lift') [392, 494, 587].forEach((f, i) => T(f, 0.12, { type: 'triangle', vol: 0.11, delay: i * 0.07 }));
+    else if (id === 'full') [784, 1047, 1319, 1568].forEach((f, i) => T(f, 0.12, { type: 'triangle', vol: 0.13, delay: i * 0.055 }));
+    else if (id === 'sk_rush') { N(0.7, { vol: 0.32, from: 300, to: 2600 }); [440, 554].forEach((f) => T(f, 0.5, { type: 'square', vol: 0.06 })); } else if (id === 'sk_shot') { N(0.5, { vol: 0.3, from: 500, to: 3200 }); T(180, 0.4, { type: 'sawtooth', vol: 0.09, slide: 620 }); } else if (id === 'sk_drop') [1568, 1319, 1047, 784, 523].forEach((f, i) => T(f, 0.16, { type: 'triangle', vol: 0.11, delay: i * 0.07, slide: f * 0.7 })); else if (id === 'sk_heal') [523, 659, 784, 1047, 1319].forEach((f, i) => T(f, 0.3, { type: 'sine', vol: 0.12, delay: i * 0.08 }));
     else if (id === 'warn') T(880, 0.09, { vol: 0.07 });
     else if (id === 'boom') { N(0.55, { vol: 0.6, from: 1400, to: 50 }); T(80, 0.42, { type: 'triangle', vol: 0.3, slide: 32 }); } else if (id === 'fire') N(0.4, { vol: 0.3, from: 600, to: 2600 });
     else A.sfx?.(id);
@@ -272,7 +276,8 @@ export class SideGame {
     if (s.stop > 0) s.stop -= dt; else if (s.down) this.orb(dt); else if (s.float) this.floatUp(now); else if (s.cling) this.climb(dt, now); else this.mine(dt, now, t, inp);
     this.send();
     this.follow(now);
-    s.act = s.down ? 0 : s.float ? 5 : s.cling ? 6 : s.push ? 4 : s.b.ground ? (Math.abs(s.b.vx) > 0.6 ? 1 : 0) : s.b.vy < 0 ? 2 : 3;
+    this.btns?.gauge(s.gp);
+    s.act = s.gd && !s.down ? 7 : s.down ? 0 : s.float ? 5 : s.cling ? 6 : s.push ? 4 : s.b.ground ? (Math.abs(s.b.vx) > 0.6 ? 1 : 0) : s.b.vy < 0 ? 2 : 3;
   }
   // 動く 床: 乗る 床・つたの 段・立って いる 家族の 肩
   plats(t, dt) {
@@ -288,9 +293,10 @@ export class SideGame {
     return out;
   }
   mine(dt, now, t, inp) {
-    const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = inp;
+    const s = this.st, b = s.b, n = Math.max(1, Math.ceil(dt / 17)), h = dt / n / 1000, stop = this.stance(inp, now);
     let ps = this.plats(t, dt);
     for (let i = 0; i < n; i++) {
+      if (s.rush) { b.vx = s.rush.f * RUSH.v * (1 + 1 / 16); b.vy = Math.min(0, b.vy); }
       const air = b.vy, ev = stepBody(b, i ? { ...stop, jump: false } : stop, h, s.L, ps, this.walls);
       if (ev === 'spring') { this.snd('spring'); s.land = now; s.pop = 'up'; s.fx.dust(b.x, b.y, 0, 5); for (const q of s.L.springs) if (Math.abs(b.x - q.x0 - 1) < 1.5) s.springs.set(q.id, now); }
       if (ev === 'jump') { this.snd('jump'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'up'; } else if (ev === 'land' && air > 6) { this.snd('land'); s.fx.dust(b.x, b.y, 0, 4); s.land = now; s.pop = 'down'; }
@@ -310,7 +316,7 @@ export class SideGame {
       if (s.hp <= 0) { b.x = s.safe.x; b.y = s.safe.y; this.fall0(now); } else { s.float = { t: now, x: b.x, y: SIDE_H + 0.6 }; s.push = null; this.snd('up', 0.6); } // 光の玉で、近くの 地面へ
       return;
     }
-    if (s.ph !== 'win') { this.attack(now, t, inp); this.touch(now, t); } else s.atk = s.atk && now - s.atk.t < 400 ? s.atk : null;
+    if (s.ph !== 'win') { this.attack(now, t, s.gd ? { ...inp, atk: false } : inp); this.skills(now, t); this.touch(now, t); } else s.atk = s.atk && now - s.atk.t < 400 ? s.atk : null;
     this.things(now);
   }
   floatUp(now) {
@@ -322,6 +328,46 @@ export class SideGame {
   climb(dt, now) {
     const s = this.st, G = s.goal, b = s.b, i0 = G.order.indexOf(s.me), i = i0 < 0 ? G.order.length : i0, y = G.y - 1 - i * 1.18;
     b.vx = b.vy = 0; b.x += (G.x + (i % 2 ? 0.42 : -0.42) - b.x) * Math.min(1, dt / 90); b.y += cl(y - b.y, -dt * 0.006, dt * 0.006); b.face = i % 2 ? -1 : 1;
+  }
+  // ───── 防御・技 ─────
+  // かまえて いる 間は ゆっくり 歩く・技の はじめは 止まる
+  stance(inp, now) {
+    const s = this.st, q = s.sks.find((k) => k.own);
+    if (q && q.K.form === 'rush' && now - q.t > RUSH.wind + RUSH.go - 20 && now - q.t < RUSH.wind + RUSH.go + 160 && (q.more || 0) < 24 && floorAt(s.L, s.b.x, s.b.y - 1) > s.b.y + 2.5) { q.more = (q.more || 0) + 1; q.t = now - RUSH.wind - RUSH.go + 20; } // 穴の 上では おわらない（少しだけ のびる）
+    const u = q ? now - q.t : 9e9;
+    s.rush = q && q.K.form === 'rush' && u >= RUSH.wind && u < RUSH.wind + RUSH.go ? q : null;
+    const busy = q && u < (q.K.form === 'rush' ? RUSH.wind + RUSH.go : 420);
+    if (inp.guard && !busy && s.b.ground) s.gd ||= now; else s.gd = 0;
+    if (inp.skill && s.gp >= GAUGE.max && !q && s.ph !== 'win') { this.cast(s.my, s.b.x, s.b.y, s.b.face, now); return { ...inp, dx: 0 }; }
+    if (busy) return { ...inp, dx: 0, jump: false };
+    return s.gd ? { ...inp, dx: inp.dx * SLOW } : inp;
+  }
+  // 技を 出す（だれの 技でも 同じ 絵）
+  cast(o, x, y, f, now) {
+    const s = this.st, K = jobSign(o.job), own = o === s.my, B = s.boss && s.ph === 'boss' ? bossAt(s.boss.seg, this.srv()) : null;
+    const q = { K, C: HUES[K.hue], o, own, x, y, f, t: now, hit: new Set(), n: s.no + 5e4, ms: { rush: RUSH.wind + RUSH.go + 260, shot: SHOT.wind + SHOT.go + 100, drop: DROP.wind + DROP.n * DROP.gap + DROP.fly + 420, heal: 1450 }[K.form] || 700 };
+    if (K.form === 'drop') { const c = B && Math.abs(B.x - x) < 14 ? B.x : x + f * 5.2; q.pts = Array.from({ length: DROP.n }, (_, i) => { const X = c + ((((i * 3) % DROP.n) - (DROP.n - 1) / 2) * 7.4) / DROP.n; return [X, Math.min(SIDE_H, floorAt(s.L, X, y - 3) || y)]; }); }
+    if (K.form === 'heal') q.to = [...s.ps.values()].filter((p) => p !== o && p.down && !p.away).map((p) => ({ i: p.i, x: p.x, y: p.y }));
+    s.sks.push(q); this.snd(`sk_${K.form}`);
+    if (own) { s.gp = 0; s.shake = Math.max(s.shake, 5); s.inv = Math.max(s.inv, now + (K.form === 'rush' ? q.ms : 410)); this.ev(['k', Math.round(x * 100) / 100, Math.round(y * 100) / 100, f]); }
+  }
+  skills(now, t) {
+    const s = this.st, b = s.b;
+    this.fill((GAUGE.sec * Math.min(100, now - (s.gpAt || now))) / 1000); s.gpAt = now;
+    s.sks = s.sks.filter((q) => now - q.t < q.ms);
+    for (const q of s.sks) {
+      const u = now - q.t, F = q.K.form;
+      if (F === 'drop') q.pts.forEach(([X, Y], i) => { if (dropAt(q, i, u) >= 1 && !(q.done ||= {})[i]) { q.done[i] = 1; this.snd('boom', 0.35); s.shake = Math.max(s.shake, 6); if (q.own) this.reach({ x0: X - DROP.r, x1: X + DROP.r, y0: Y - 2.6, y1: Y }, { own: false, sk: q, n: q.n + i, hit: new Set() }, q.f, t, now); } });
+      if (F === 'heal' && q.to.length && u > HEAL.wind + HEAL.fly && !q.done) { q.done = true; if (q.own) for (const o of q.to) this.ev(['r', o.i]); }
+      if (!q.own) continue;
+      if (F === 'rush' && s.rush === q) { this.reach({ x0: b.x - 1.6, x1: b.x + 1.6, y0: b.y - 2.4, y1: b.y }, q, q.f, t, now); if (now - (s.dustAt || 0) > 60) { s.dustAt = now; s.fx.dust(b.x - q.f, b.y, q.f, 1); } }
+      if (F === 'shot' && u > SHOT.wind && !q.end) { const p = shotAt(q, u), r = SHOT.r; this.reach({ x0: p.x - r, x1: p.x + r, y0: p.y - r, y1: p.y + r }, q, q.f, t, now); if (q.hit.has('B')) { q.end = true; this.snd('boom'); s.shake = 9; s.fx.pop(p.x, p.y, q.C, 16); } }
+    }
+  }
+  fill(v) {
+    const s = this.st; if (!(v > 0) || s.sks.some((q) => q.own)) return;
+    const was = s.gp; s.gp = Math.min(GAUGE.max, s.gp + v);
+    if (s.gp >= GAUGE.max && was < GAUGE.max) { this.snd('full'); s.fx.text(s.b.x, s.b.y - 2.7, '技がたまった！', '#ffe45c'); s.fx.pop(s.b.x, s.b.y - 0.9, ['#ffe45c', '#fff', '#ffae3d'], 9, true); }
   }
   // ───── 攻撃（おした 時に すぐ）─────
   attack(now, t, inp) {
@@ -338,13 +384,13 @@ export class SideGame {
     for (const q of s.shots) if (q.own && now - q.t < q.A.fly.life) { const x = q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, r = q.A.fly.r; if (this.reach({ x0: x - r, x1: x + r, y0: q.y - r - 0.15, y1: q.y + r + 0.15 }, q, q.d, t, now)) q.t = -1e9; }
   }
   reach(box, k, d, t, now) {
-    const s = this.st, dmg = s.my.A.dmg; let got = false;
+    const s = this.st, sk = k.K || k.sk, dmg = sk ? 18 : s.my.A.dmg; let got = false;
     for (const f of s.foes.values()) {
       if (f.dead || k.hit.has(f.id)) continue;
       const p = foePos(f.kind, f.seg, t), q = foeBox(f.kind, { x: p.x + f.ox, y: p.y + f.oy });
       if (!hit(box, q)) continue;
       k.hit.add(f.id); got = true;
-      if (blocked(f.kind, p, f.sh, d)) { // たてに はじかれた
+      if (!sk && blocked(f.kind, p, f.sh, d)) { // たてに はじかれた
         f.sh--; f.ward = now; this.ev(['c', f.id, d, k.n]); this.snd('clang'); s.fx.hit(d > 0 ? q.x0 : q.x1, (box.y0 + box.y1) / 2, -d, 0.55); s.stop = 40;
         if (!f.sh) this.crack(f, d); else if (!k.own) { s.b.vx = -d * 6; s.b.lock = Math.max(s.b.lock, 0.09); if (now - (s.tipT || 0) > 6000) { s.tipT = now; s.fx.text(p.x, p.y - 2.7, 'うしろからなら、当たる！', '#a9ecff'); } }
         if (k.own) break; continue;
@@ -353,12 +399,13 @@ export class SideGame {
       this.ev(['h', f.id, d, k.n]);
       s.fx.hit(cl((box.x0 + box.x1) / 2, q.x0, q.x1), cl((box.y0 + box.y1) / 2, q.y0, q.y1), d);
       if (f.hp <= 0) this.kill(f, d); else { f.seg = { ...f.seg, t, x: p.x + f.ox, d: FOES[f.kind].guard ? d : -d, k: d, p: undefined }; f.ox = 0; this.snd('hit'); s.stop = 55; s.shake = Math.max(s.shake, 3); }
-      if (k.own) break;
+      if (!sk) this.fill(GAUGE.hit);
+      if (k.own && !sk) break;
     }
     const B = s.boss;
-    if (B && s.ph === 'boss' && !k.hit.has('B') && !(got && k.own)) {
+    if (B && s.ph === 'boss' && !k.hit.has('B') && !(got && k.own && !sk)) {
       const o = bossAt(B.seg, t);
-      if (hit(box, o.box)) { k.hit.add('B'); got = true; B.hp = Math.max(0, B.hp - dmg); B.pend += dmg; B.flash = now; B.push = d; this.ev(['h', 'B', d, k.n]); s.fx.hit(cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); }
+      if (hit(box, o.box)) { k.hit.add('B'); got = true; B.hp = Math.max(0, B.hp - dmg); B.pend += dmg; B.flash = now; B.push = d; this.ev(['h', 'B', d, k.n]); s.fx.hit(cl((box.x0 + box.x1) / 2, o.box.x0 + 0.4, o.box.x1 - 0.4), (box.y0 + box.y1) / 2, d, 1.15); this.snd('hit'); s.stop = 50; s.shake = Math.max(s.shake, 3.5); if (!sk) this.fill(GAUGE.hit); }
     }
     return got;
   }
@@ -449,7 +496,7 @@ export class SideGame {
       if (o.ready && Math.hypot(x - o.x, y - o.y) < 4) { const k = 1 - Math.exp(-dt / 45); x = o.x + (x - o.x) * k; y = o.y + (y - o.y) * k; } // 小さな がたつきを ならす
       const lift = o.on && s.lifts.get(o.on); if (lift?.yy !== undefined && Math.abs(y - lift.yy) < 3) y = lift.yy; // 乗る 床の 上の 人は、床に ぴったり
       o.vx = (x - o.x) / Math.max(1, dt) * 1000; o.x = x; o.y = y; o.ready = true; o.face = b.f; o.act = b.a;
-      if (o.act === 1) o.dist += Math.min(8, Math.abs(o.vx)) * dt / 1000;
+      if (o.act === 1 || o.act === 7) o.dist += Math.min(8, Math.abs(o.vx)) * dt / 1000;
       o.vy = b.vy;
     }
   }
@@ -458,8 +505,9 @@ export class SideGame {
   hidden(now) {
     const P = this.hide ||= { t: -9e9, l: 0, r: 0 };
     if (now - P.t > 500 || P.w !== this.W) {
-      Object.assign(P, { t: now, w: this.W, l: 0, r: 0 });
-      for (const id of ['btn-a', 'btn-b']) { const q = document.getElementById(id)?.getBoundingClientRect(); if (!q?.width) continue; if (q.left + q.width / 2 > this.W / 2) P.r = Math.max(P.r, this.W - q.left); else P.l = Math.max(P.l, q.right); }
+      Object.assign(P, { t: now, w: this.W, l: 0, r: 0, up: 0 });
+      this.btns?.place(this.W, this.H);
+      for (const e of [document.getElementById('btn-a'), document.getElementById('btn-b'), this.btns?.g, this.btns?.s]) { const q = e?.getBoundingClientRect(); if (!q?.width) continue; P.up = Math.max(P.up, this.H - q.top); if (q.left + q.width / 2 > this.W / 2) P.r = Math.max(P.r, this.W - q.left); else P.l = Math.max(P.l, q.right); }
     }
     const max = this.W * 0.4; return [Math.min(max, P.l) / this.u, Math.min(max, P.r) / this.u];
   }
@@ -477,7 +525,7 @@ export class SideGame {
   // ───── 絵 ─────
   draw(dt, now) {
     const s = this.st, x = this.x, k = this.k, L = s.L, Z = L.stages[s.stage], b = s.b, t = this.srv(), T = THEMES[Z.theme];
-    const vw = this.W / this.u, vh = this.H / this.u, tall = this.H > this.W * 1.1, down = tall ? Math.min(0.64, 1 - 235 / this.H) : 0.8; // 足もとを 画面の どこに おくか（たて持ちは ボタンの 上）
+    const vw = this.W / this.u, vh = this.H / this.u, tall = this.H > this.W * 1.1, down = tall ? Math.min(0.64, 1 - cl((this.hidden(now), this.hide.up + 4), 235, this.H * 0.48) / this.H) : 0.8; // 足もとを 画面の どこに おくか（たて持ちは ボタンの 上）
     const gx = this.camX(vw, tall, now);
     const foot = b.ground || s.down ? b.y : Math.max(b.y, Math.min(s.cam?.f ?? b.y, b.y + 3.2)); let gy = foot - vh * down;
     gy = cl(gy, -vh * 0.5, SIDE_H - 3 + (1 - down) * vh - vh + 0.0);
@@ -524,15 +572,19 @@ export class SideGame {
     for (const q of L.items) if (!s.items.has(q.i) && near(q.x)) heart(x, q.x, q.y + Math.sin(now / 260) * 0.12, 0.42);
     if (s.goal && t > s.goal.t - 500) { const G = s.goal, up = cl((t - G.t + 500) / 700); G.k = (G.k || 0) + (G.got.size / Math.max(1, [...s.ps.values()].filter((o) => !o.away).length) - (G.k || 0)) * Math.min(1, dt / 260); poleDraw(x, G.x, G.y, GOAL.tall, 1 - (1 - up) ** 3, G.k, now); }
     const bombs = []; for (const f of s.foes.values()) if (f.seg.p && !f.dead && near(f.seg.x, 12)) { const l = bombsOf(L, f.seg, t); for (const o of l) { bombs.push([f, o]); bombMark(x, o, 1.1, now); if (o.st === 'burst' && f.boom !== f.seg.t) { f.boom = f.seg.t; this.snd('boom', 0.6); s.shake = Math.max(s.shake, 5); s.fx.pop(o.x1, o.y1 - 0.7, ['#ffd95a', '#ff8a4c', '#fff'], 8); } else if (o.st === 'fuse' && now - (f.tick || 0) > 190) { f.tick = now; this.snd('tick'); } } }
+    const casts = s.sks.filter((q) => now - q.t < q.ms); for (const q of casts) if (q.own || near(q.x, 10)) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); skillTint(x, q, now - q.t, cw, ch); x.restore(); }
     this.drawBoss(x, t, now);
     for (const f of s.foes.values()) this.drawFoe(x, f, t, now, cx, vw);
+    for (const q of casts) skillBack(x, q, now - q.t, now, { x: q.own ? b.x : q.o.x, y: q.own ? b.y : q.o.y, floor: q.own ? b.y : q.o.y });
     for (const o of s.ps.values()) if (o !== s.my && o.buf.length && !o.away) this.person(x, o, now, false);
     if (s.my) this.person(x, Object.assign(s.my, { x: b.x, y: b.y, vx: b.vx, vy: b.vy, face: b.face, act: s.act, down: s.down, dist: s.dist, sw: s.atk && { t: s.atk.t, n: s.atk.n, f: s.atk.f }, hurt: s.hurtT }), now, true);
     for (const [f, o] of bombs) { const hold = o.st === 'mark', p = hold && foePos(f.kind, f.seg, t); bombDraw(x, o, hold ? p.x + p.d * 0.1 : o.x, hold ? p.y - 2.15 : o.y, now); }
     if (s.boss) { const o = this.bo; if (o && s.ph === 'boss') bossShots(x, o, now, s.boss.seg.y); }
     s.shots = s.shots.filter((q) => now - q.t < q.A.fly.life); for (const q of s.shots) shotDraw(x, q.x + (q.d * q.A.fly.v * (now - q.t)) / 1000, q.y, q.d, now);
+    for (const q of casts) skillFront(x, q, now - q.t, now);
     if (T.dark) this.night(x, T, cx, cy, vw, vh, now, bombs);
     if (!s.fin) this.names(x, now, cy); // ゴールの 文字に 重ならない ように
+    for (const q of casts) skillName(x, q, now - q.t, q.x, Math.max(cy + 1.2, q.y - (q.K.form === 'shot' ? 4.7 : 3.6)));
     s.fx.draw(x, dt);
     this.over(x, now, dt);
   }
@@ -553,7 +605,7 @@ export class SideGame {
   // 名前: 人や 魔物の 上に、重ならない ように つみ上げて 出す。自分は 三角の しるし
   names(x, now, cy) {
     const s = this.st, put = [], free = (X, Y, w) => { for (let g = 0; g < 8; g++) { const q = put.find((p) => Math.abs(p.X - X) < (p.w + w) / 2 && Math.abs(p.Y - Y) < 0.52); if (!q) break; Y = q.Y - 0.54; } put.push({ X, Y, w }); return Y; };
-    if (s.my && !s.down) youMark(x, s.my.x, free(s.my.x, Math.max(cy + 0.4, s.my.y - 2.12), 0.6), now, PCOL[s.me % 5]);
+    if (s.my && !s.down && !s.sks.some((q) => q.own)) youMark(x, s.my.x, free(s.my.x, Math.max(cy + 0.4, s.my.y - 2.12), 0.6), now, PCOL[s.me % 5]);
     const l = [...s.ps.values()].filter((o) => o !== s.my && o.buf.length && !o.away).sort((a, b) => b.y - a.y || a.i - b.i);
     x.font = `bold 20px ${words.font}`;
     for (const o of l) { const w = (o.nw ||= x.measureText(o.name).width / 20) * 0.42 + 0.34, Y = free(o.x, Math.max(cy + 0.4, o.y - 2.12), w); x.fillStyle = 'rgba(26,18,44,0.62)'; x.beginPath(); x.roundRect?.(o.x - w / 2, Y - 0.27, w, 0.54, 0.27); x.fill(); words(x, o.name, o.x, Y + 0.01, 0.42, PCOL[o.i % 5]); }
@@ -562,14 +614,20 @@ export class SideGame {
     const s = this.st, X = o.x, Y = o.y;
     if (me ? s.float : o.act === 5 && !o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, 0, now, c); return; }
     if (o.down) { const c = this.art.hero(o, 'idle', 0); orbDraw(x, X, Y, (now - o.down) / DOWN_MS, now, c); return; }
+    const sk = s.sks.find((q) => q.o === o && now - q.t < (q.K.form === 'rush' ? q.ms - 200 : 420)), ride = sk && sk.K.skin === 'train';
+    if (sk) { // 技の かまえ（電車の 技は、屋根に 乗る）
+      const u = (now - sk.t) / 420, c = this.art.hero(o, ride && u > 1 ? 'idle' : 'swing', ride ? (u > 1 ? 0 : 1) : sk.K.form === 'rush' ? 5 : u < 0.45 ? 1 : u < 0.6 ? 3 : 5), up = ride ? 1.68 * Math.min(1, u * 3) : sk.K.form === 'rush' ? 0 : Math.sin(Math.min(1, u * 1.2) * Math.PI) * 0.35;
+      if (!ride) shadow(x, X, Y - 0.02, 0.5); putHero(x, c, X, Y - up, o.face, { rot: sk.K.form === 'rush' && u > 0.5 ? 0.14 * o.face : 0, sx: u < 0.12 ? 1.12 : 1, sy: u < 0.12 ? 0.88 : 1 }); return;
+    }
     const sw = o.sw && now - o.sw.t < o.A.cd * 0.95 ? (now - o.sw.t) / (o.A.cd * 0.95) : 1;
-    const act = sw < 1 ? 'swing' : o.act >= 1 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
+    const act = sw < 1 ? 'swing' : o.act === 7 ? (Math.abs(o.vx) > 0.4 ? 'run' : 'idle') : o.act >= 1 ? 'run' : 'idle', i = sw < 1 ? Math.min(5, Math.floor(0.6 + sw * 6)) : act === 'run' ? (o.act === 4 ? Math.floor(now / 110) % 8 : o.act === 6 ? 2 : o.act === 1 || o.act === 7 ? Math.floor(o.dist * 2.7) % 8 : o.act === 2 ? 2 : 0) : Math.floor(now / 160 + o.i * 3) % 8, c = this.art.hero(o, act, i);
     let sx = 1, sy = 1, rot = 0; if (me) { const q = (now - s.land) / 150; if (q < 1) { const e = Math.sin(q * Math.PI) * 0.16; sx = s.pop === 'up' ? 1 - e : 1 + e; sy = s.pop === 'up' ? 1 + e : 1 - e; } }
     if (o.act === 2) rot = -0.1 * o.face; else if (o.act === 3) rot = 0.09 * o.face; else if (o.act === 4) rot = 0.2; else if (o.act === 6) rot = Math.sin(now / 150 + o.i) * 0.1;
     if (o.hurt && now - o.hurt < 260) rot = -0.4 * o.face;
     const blink = me && now < s.inv && now > s.start + 1600 ? (Math.floor(now / 70) % 2 ? 0.35 : 1) : 1;
-    if (o.act < 2 || o.act === 4) shadow(x, X, Y - 0.02, 0.5);
+    if (o.act < 2 || o.act === 4 || o.act === 7) shadow(x, X, Y - 0.02, 0.5);
     putHero(x, c, X, Y, o.face, { sx, sy, rot, a: blink });
+    if (o.act === 7) shieldDraw(x, X, Y, o.face, 1, now - (me ? s.gd : (o.gdAt ||= now)), now, JUST_MS); else o.gdAt = 0;
     if (sw < 1 && !o.A.fly) slash(x, o.arm, X, Y, o.face, 0.16 + sw * 1.1, o.sw.n % 2);
   }
   drawFoe(x, f, t, now, cx, vw) {
@@ -603,6 +661,7 @@ export class SideGame {
     const s = this.st, big = this.H > this.W ? 1 : cl(this.H / 540, 1, 1.7), r = this.r * big, W = this.W / big, H = this.H / big; x.setTransform(r, 0, 0, r, 0, 0); // PC の 大きな 画面では 字も 大きく
     const top = (this.safeT ??= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--safe-t')) || 0) + 10;
     let Y = top + 12; for (const o of [s.my, ...[...s.ps.values()].filter((q) => q !== s.my && !q.away)]) { if (!o) continue; const me = o === s.my, z = me ? 9 : 6, hp = me ? s.hp : o.hp; words(x, o.name, 12, Y, me ? 15 : 12, PCOL[o.i % 5], 'left'); x.font = `bold 20px ${words.font}`; const w = x.measureText(o.name).width * (me ? 15 : 12) / 20 + 24; for (let i = 0; i < HEARTS; i++) heart(x, w + i * z * 2.5 + 4, Y, z * (me && i === hp && now - s.hurtT < 200 ? 1.4 : 1), i < hp); Y += me ? 25 : 19; }
+    if (s.my && !this.game.input.touch) { const w = 92, full = s.gp >= GAUGE.max; words(x, '技', 20, Y + 2, 14, full ? '#ffe45c' : '#fff'); x.fillStyle = '#241a2e'; x.fillRect(34, Y - 5, w + 4, 13); x.fillStyle = '#4a4266'; x.fillRect(36, Y - 3, w, 9); x.fillStyle = full && Math.floor(now / 200) % 2 ? '#fff6b8' : '#ffb52e'; x.fillRect(36, Y - 3, (w * s.gp) / GAUGE.max, 9); words(x, full ? 'V：使える！' : 'V', 138, Y + 2, 12, full ? '#ffe45c' : '#fff', 'left'); Y += 22; } // PC は ボタンが ないので ここに ゲージ
     let by = Math.max(H * 0.2, Y + 40); // 知らせの 帯は、ハートと ボスの 体力の 下
     if (s.boss && (s.ph === 'boss' || (s.ph === 'win' && now - s.winAt < 2600))) { const B = s.boss, w = Math.min(420, W - 40), X = (W - w) / 2, y = Math.max(H > W ? Y + 12 : 0, H > W ? top + 78 : top + 18); by = Math.max(by, y + 66); B.show = B.show === undefined ? 0 : B.show + (B.hp - B.show) * Math.min(1, dt / 160); words(x, B.name, W / 2, y - 4, 15, '#ffd0c0'); x.fillStyle = '#241a2e'; x.fillRect(X - 3, y + 7, w + 6, 16); x.fillStyle = '#5a3344'; x.fillRect(X, y + 10, w, 10); x.fillStyle = '#ffe9a0'; x.fillRect(X, y + 10, w * cl(B.show / B.max), 10); x.fillStyle = B.hp > B.max / 2 ? '#ff6a4d' : '#ff3b6b'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 10); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(X, y + 10, w * cl(Math.min(B.hp, B.show) / B.max), 3); }
     if (now - s.red < 300) { x.globalAlpha = (1 - (now - s.red) / 300) * 0.33; x.fillStyle = '#ff2438'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
@@ -610,6 +669,6 @@ export class SideGame {
     const b = s.ban; if (b && !s.fin && now - b.at < b.ms) { const u = (now - b.at) / b.ms, e = u < 0.1 ? u * 10 : u > 0.88 ? (1 - u) / 0.12 : 1; x.globalAlpha = cl(e); x.fillStyle = 'rgba(20,14,40,.55)'; x.fillRect(0, by - 36, W, b.sub ? 86 : 66); words(x, b.t, W / 2 + (1 - Math.min(1, u * 9)) * 60, by - 4, Math.min(30, W / 12), '#ffe45c'); if (b.sub) words(x, b.sub, W / 2, by + 28, Math.min(17, W / 20), '#fff'); x.globalAlpha = 1; }
     if (s.ph === 'win') { const u = now - (s.winAt ??= now); if (u > 900 && (u < GOAL.wait || s.fin)) { const z = Math.min(1, (u - 900) / 260); words(x, s.fin ? (s.goal.got.size > 1 ? 'みんなでゴール！' : 'ゴール！') : 'やったー！', W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33), Math.min(56, W / (s.fin ? 9 : 7)) * (z < 1 ? 0.5 + z * 0.65 : 1), '#ffe45c'); const q = Math.round(s.ms / 1000); words(x, `タイム ${Math.floor(q / 60)}分${String(q % 60).padStart(2, '0')}秒`, W / 2, (s.fin ? Math.max(H * 0.19, H > W ? Y + 38 : 0) : H * 0.33) + (s.fin ? 40 : 52), Math.min(20, W / 18), '#fff'); for (let i = 0; i < 26; i++) { const a = (i * i * 37.7 + i * 91 + u * (0.05 + (i % 5) * 0.012)) % (H + 40); star(x, (i * i * 23.3 + i * 67) % W + Math.sin(u / 300 + i) * 14, a - 20, 6 + (i % 3) * 3, u / 300 + i, ['#ffe45c', '#ff8aa5', '#8fe0ff', '#a6f08a'][i % 4], 5, 0.45); } } }
     if (s.wipe) { const u = (now - s.wipe) / 420; if (u >= 1) s.wipe = null; else { x.fillStyle = '#120d24'; x.globalAlpha = 1 - u; x.fillRect(0, 0, W, H); x.globalAlpha = 1; } }
-    if (now - s.start < 6500 && s.stage === 0) { const pc = !this.game.input.touch; words(x, pc ? '左右：動く　X：ジャンプ　Z：攻撃' : 'B：ジャンプ　A：攻撃', W / 2, H * (H > W ? 0.72 : 0.62), 15, '#fff'); }
+    if (now - s.start < 6500 && s.stage === 0) { const pc = !this.game.input.touch; words(x, pc ? '左右：動く　Z：攻撃　X：ジャンプ　C：防御　V：技' : '技は、ゲージが満タンになったら使える！', W / 2, H * (H > W ? 0.72 : 0.62), 15, '#fff'); }
   }
 }
