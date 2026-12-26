@@ -25,6 +25,7 @@ import { showTitle, showLogin, showSelect, showCreate, showLoading, saveWhere } 
 import { showServerDown } from './ui/syncui.js';
 import { toast, confirmBox, el } from './ui/dom.js';
 import { fdInvite } from './fd-invite.js'; // 家族ダンジョンの 鐘の 窓
+import { warpAsk, warpAskEnd } from './warp-ask.js'; // 「一緒に行く？」の 窓
 import { partyInvite } from './party-invite.js'; // パーティーの さそいの 窓
 import { MAPS } from '../shared/maps/index.js';
 import { noteTrail } from './c15b-view.js'; // 第151回: 草の 海の 道
@@ -554,7 +555,14 @@ export class Game {
       case 'fly':
         this.sky.onFly(m);
         break;
+      case 'warpAsk':
+        warpAsk(this, m, wait, confirmBox, toast);
+        break;
+      case 'warpAskEnd':
+        warpAskEnd(this, m.id);
+        break;
       case 'flyAsk':
+        warpAskEnd(this); // 空の「一緒に乗る？」と 重ねない
         this.sky.onAsk(m);
         break;
       case 'flyAskEnd':

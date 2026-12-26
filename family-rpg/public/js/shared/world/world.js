@@ -152,6 +152,7 @@ import { stepC11d, tickC11d, c11dSnap, C11D_API } from './c11d-steps.js';
 import { bossHintCheck } from './boss-hints.js';
 // 第137回 T: 'self' を 軽く 送る（かわって いない 仲間は key だけ）
 import { packSelf, noteAll } from '../slim-self.js';
+import { warpAskAgain, answerWarp, tickWarpAsks } from './warp-ask.js';
 import { applyCaps, realChar, realData } from './level-cap.js'; // 家族と 一緒の 時の レベルの 上限
 import { capOf } from '../level-cap.js';
 
@@ -356,6 +357,7 @@ export class GameWorld {
     sceneWake(this, t);
     for (const inv of invitesOf(t)) if (this.sessions.get(inv.sid)?.inWorld && this.parties.has(inv.partyId)) this.send(t, { t: 'invite', from: this.sessions.get(inv.sid).char.name, sid: inv.sid });
     bellAgain(this, t);
+    warpAskAgain(this, t); // 「一緒に行く？」の 窓
     if (p && p.members.length > 1) {
       for (const sid of p.members) if (sid !== t.id) this.send(this.sessions.get(sid), { t: 'toast', text: `${t.char.name}がもどってきた！` });
       this.sendParty(p);
@@ -465,6 +467,7 @@ export class GameWorld {
       case 'mission': return missionMessage(this, s, msg);
       case 'explored': return this.onExplored(s, msg);
       case 'warpTo': return this.onMenu(s, { t: 'menu', action: 'useItem', id: 'return_wing', place: msg.place });
+      case 'warpAns': return answerWarp(this, s, msg); // 「一緒に行く？」の 答え
       case 'fly': return onFly(this, s, msg); // 風の大鳥（travel.js）
       // 動けなく なった 人の 立てなおし（client の rescue）
       case 'resync': return this.resync(s);
@@ -498,6 +501,7 @@ export class GameWorld {
     if (s.conn) s.conn.note = !!msg.note; // 長く 出る・押すと 消える お知らせを 出せる 画面
     if (s.conn) s.conn.fd = msg.fd === 1; // 家族ダンジョンを 知って いる 画面
     if (s.conn) s.conn.fdSide = msg.side === 1; // その 2つ目（横から見る 冒険）も 知って いる 画面
+    if (s.conn) s.conn.warpAsk = msg.warpAsk === 1; // 「一緒に行く？」の 窓を 知って いる 画面（world/warp-ask.js）
     if (s.conn) s.conn.maps = Number(msg.maps) || 0; // 画面が 知って いる 章（shared/screen-maps.js）
     if (s.conn) s.conn.slim = msg.slim === 1; // 'self' を 軽い 形で 読める 画面（shared/slim-self.js）
     this.send(s, {
@@ -926,27 +930,31 @@ export class GameWorld {
   }
 
   // リーダーに「ついていく」に している なかまは、でいりぐちも いっしょに とおる
-  warpFollowers(s, fromMap, fx, fy, to) {
+  //   skip … 動かさない 人（「一緒に行く？」と 聞く 家族。world/warp-ask.js）
+  warpFollowers(s, fromMap, fx, fy, to, skip = null) {
     const p = partyOf(this, s);
     if (!p || p.leader !== s.id) return;
+    let i = 0;
+    for (const sid of p.members) {
+      const m = this.sessions.get(sid);
+      if (!m || m === s || skip?.has(m) || !m.follow || m.busy || m.away || !m.inWorld || m.map !== fromMap) continue;
+      if (Math.hypot(m.x - fx, m.y - fy) > 12) continue;
+      const at = this.besideSpot(to, i++);
+      this.placeSession(m, to.map, at.x, at.y, to.dir, true);
+    }
+  }
+  // to の そばの、立てる 所（i … 何人目か）
+  besideSpot(to, i = 0) {
     // 第57回: 出入り口（ワープ）の 上には 置かない（すごろく場で 上り階だんの 上に 置かれ、ふみ直せず 出られなかった）
     const offs = [[0, 1], [-1, 1], [1, 1], [0, 2], [-1, 0], [1, 0], [-1, 2], [1, 2], [0, -1]];
     const map = MAPS[to.map];
     const onWarp = (x, y) => (map?.warps || []).some((w) => w.x === Math.floor(x) && w.y === Math.floor(y));
     const ok = (x, y) => map && !isBlocked(map, Math.floor(x), Math.floor(y), () => false) && !onWarp(x, y);
-    let i = 0;
-    for (const sid of p.members) {
-      const m = this.sessions.get(sid);
-      if (!m || m === s || !m.follow || m.busy || m.away || !m.inWorld || m.map !== fromMap) continue;
-      if (Math.hypot(m.x - fx, m.y - fy) > 12) continue;
-      let x = to.x, y = to.y;
-      for (let k = 0; k < offs.length; k++) {
-        const [ox, oy] = offs[(i + k) % offs.length];
-        if (ok(to.x + ox, to.y + oy)) { x = to.x + ox; y = to.y + oy; break; }
-      }
-      i++;
-      this.placeSession(m, to.map, x, y, to.dir, true);
+    for (let k = 0; k < offs.length; k++) {
+      const [ox, oy] = offs[(i + k) % offs.length];
+      if (ok(to.x + ox, to.y + oy)) return { x: to.x + ox, y: to.y + oy };
     }
+    return { x: to.x, y: to.y };
   }
 
   checkTriggers(s, tx, ty) {
@@ -1427,6 +1435,7 @@ export class GameWorld {
     tickMonLive(this);
     // つうしんが とぎれた まま もどってこない人
     tickResults(this); // 第155回: けっかの まどで、いない リーダーを 待たせない
+    tickWarpAsks(this); // 「一緒に行く？」
     tickOwnerSees(this); // 物語の リーダーを 待って いる 場面・リーダーが 見なかった 場面
     tickWaits(this, dt); // 第152回: 進める 人の 通信が 切れた 台本で 待って いる 人を 放す
     const now = this.now();

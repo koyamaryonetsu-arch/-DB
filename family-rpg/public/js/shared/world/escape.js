@@ -94,6 +94,9 @@ function chainOf(mapId, has = null, pair = false) {
   return { floors: seen, exits: [...own, ...far].map(({ map, x, y, dir }) => ({ map, x, y, dir })) };
 }
 
+// 同じ 洞窟・塔の 中か（階が ちがっても）。大地の下・空の 見える 島は、同じ 地図だけ
+export const sameDungeon = (a, b) => a === b || (warpKind(MAPS[a]) === 'dungeon' && warpKind(MAPS[b]) === 'dungeon' && chainOf(a, null, true).floors.has(b));
+
 // もどる 場所（{ map, x, y, dir }）。わからなければ null
 export function dungeonExit(world, s) {
   const m = MAPS[s?.map];
@@ -149,6 +152,6 @@ export function useEscapeItem(world, s, id, reply) {
   if (!to) return reply(false, `${it.name}を使った！\nしかし、糸がどこにもつながっていない…`);
   removeItem(c, id, 1);
   // 「ついていく」なかまも いっしょに（ルーラ・帰り道の羽と おなじ。travel.js）
-  warpParty(world, s, to);
+  warpParty(world, s, to, { exit: true, name: here.name.split('　')[0] });
   return reply(true, `${c.name}は${it.name}を使った！\n糸をたどって、${here.name.split('　')[0]}の外へもどってきた！`);
 }

@@ -23,6 +23,7 @@ import { hasKeyItem, mpCost, removeItem, itemCount } from '../stats.js';
 import { SKY_MAPS, FLUTE_ID, RIDE_ASK_MS, regionHop, edgeAt, edgeTarget, regionsFrom, skyBox, inSkyBox, mountKind, mountOfKind, canSwapMount, otherMount, flySpeed, edgeLockedText, boxLockedText, VEIL, veilState, veilText } from '../data/sky.js';
 import { runScript } from './scripts.js';
 import { partyOf } from './party.js';
+import { whoToAsk, sendWarpAsks } from './warp-ask.js'; // 家族に「一緒に行く？」と 聞く
 import { warpDest } from './services.js';
 import { advanceClock, clockOwner } from './clock.js';
 import { PAST_PLACES, pastWarpTowns } from '../data/past-places.js';
@@ -80,11 +81,14 @@ export function placeName(id) {
   return (PLACES[id] || SEA_PLACES[id] || VILLAGES[id])?.name || '';
 }
 
-// 自分と「ついていく」なかまを いっしょに 動かす（ルーラ・帰り道の羽）
-export function warpParty(world, s, to) {
+// 自分は すぐ 飛ぶ。家族には「一緒に行く？」と 聞く（world/warp-ask.js）。聞かない 人は、「ついていく」なら いっしょに 動く
+//   ask … { name: 行き先の 名前 } か { exit: true, name: 出た 洞窟の 名前 }
+export function warpParty(world, s, to, ask = null) {
   const fromMap = s.map, fx = s.x, fy = s.y;
+  const people = whoToAsk(world, s, to, ask);
   world.placeSession(s, to.map, to.x, to.y, to.dir || 'down', true);
-  world.warpFollowers(s, fromMap, fx, fy, to);
+  world.warpFollowers(s, fromMap, fx, fy, to, people);
+  if (people.size && s.map === to.map) sendWarpAsks(world, s, people, ask);
   world.broadcastPlayers();
 }
 
@@ -113,7 +117,7 @@ export function castRura(world, s, caster, id, msg, reply) {
   const cost = mpCost(caster, id);
   if (caster.mp < cost) return reply(false, 'MPが足りない！');
   caster.mp -= cost;
-  warpParty(world, s, to);
+  warpParty(world, s, to, { name: placeName(place) });
   return reply(true, `${caster.name}は${a.name}を唱えた！\n${placeName(place)}へ飛んでいく…！`);
 }
 
