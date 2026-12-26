@@ -10,7 +10,7 @@ import { MAPS, isBlocked } from '../public/js/shared/maps/index.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { sceneSnap } from '../public/js/shared/world/qv-scenes.js';
-import { midOf, cellOf, reach, FT } from '../public/js/shared/world/qv-scenes-fd-storm.js';
+import { midOf, cellOf, reach, FT, FUTA } from '../public/js/shared/world/qv-scenes-fd-storm.js';
 import { turnOnly, dirOf } from '../public/js/client/turn-only.js';
 import { startFdRun, fdPrize, putAt } from '../public/js/shared/world/family-dungeon.js';
 import { qvScreen } from '../public/js/shared/data/quests-v2.js';
@@ -94,6 +94,19 @@ test('道案内・くずれる床: 床の 境目を まっすぐ 上へ 歩い�
   const { world, bots, o, R } = await room(53, 2, 'michi'), s = bots.find((b) => b.s.id !== o.who).s, G = { x: R.x + 2, y: R.y + 4, w: 5, h: 8 }; o.way = [37, 32, 27, 22, 17, 12, 7, 2]; const at5 = async (x, y) => { world.placeSession(s, s.map, G.x + x, G.y + y, 'up', true); await tick(world, bots, 1); };
   await at5(5, 15); await at5(6.1, 15); assert.equal(o.slip, 0); await at5(6.4, 15); assert.equal(o.slip, 1);
   { const { world, bots, o } = await room(54, 2, 'kuzure'), K = FD_ROOM.kuzure, s = bots[0].s; for (let i = 0; i < 60 && o.wait > 0; i++) await tick(world, bots); o.q.c = 0; Object.assign(o.q, midOf({ x: K.x + 2, y: K.y + 3, w: 7, h: 6 }, 0), { to: null }); o.look = 9999; world.placeSession(s, s.map, K.x + 2 + 6, K.y + 3 + 6, 'up', true); await tick(world, bots, 1); assert.ok(o.f.some((v) => v > 0), '境目でも ひび'); o.f = o.f.map(() => -1); await tick(world, bots, 1); assert.ok(s.y > K.y + 15, '穴の 境目でも 落ちる'); }
+});
+test('主: 4人で 3人が 画面を 閉じて いても、起きて いる 1人の さわりで つかまる（起きて いる 4人なら 2人 いる）', { skip: !OPEN }, async () => {
+  for (const shut of [3, 0]) {
+    const { world, bots, run, g } = await room(430 + shut, 4, 'michi'), R = FD_ROOM.futa; run.st.room = 'futa'; run.st.ph = 'chase'; run.st.t = 1000; FUTA.open(g); bots.forEach((b, i) => world.placeSession(b.s, b.s.map, R.x + 16 + i, R.y + 14, 'up', true)); bots.slice(4 - shut).forEach((b) => { b.s.hidden = true; }); const w = g.st.ku.l[0], s = bots[0].s;
+    Object.assign(w, { ph: 'rest', t: 9000, cool: 1e9, x: R.x + 6, y: R.y + 8 }); world.placeSession(s, s.map, w.x + 0.5, w.y, 'left', true); await tick(world, bots, 2); assert.equal(w.held, shut === 3); if (shut) assert.ok(g.st.ku.left > 20000);
+  }
+});
+test('主: 人が 7〜11マス はなれて いる 間は、すみで 行ったり来たり しない（着いたら 人の 方を 見て 待つ。近づくと にげる）', { skip: !OPEN }, async () => {
+  const { world, bots, run, g } = await room(440, 2, 'michi'), R = FD_ROOM.futa; run.st.room = 'futa'; run.st.ph = 'chase'; run.st.t = 1000; FUTA.open(g); bots.forEach((b, i) => world.placeSession(b.s, b.s.map, R.x + 10.5 + i * 1.3, R.y + 11.5, 'up', true));
+  const l = g.st.ku.l, turn = [0, 0], old = [0, 0]; for (const w of l) Object.assign(w, { ph: 'run', t: 4800 });
+  for (let i = 0; i < 100; i++) { const was = l.map((w) => w.x); await tick(world, bots, 1); l.forEach((w, n) => { const d = Math.sign(Math.round((w.x - was[n]) * 50)); if (d && old[n] && d !== old[n]) turn[n]++; if (d) old[n] = d; }); }
+  assert.ok(turn.every((n) => n <= 1), `左右の 折り返し ${turn}`);
+  const w = l[0], s = bots[0].s; Object.assign(w, { ph: 'run', t: 4800, cool: 1e9 }); world.placeSession(s, s.map, w.x + 4, w.y + 3, 'left', true); const at0 = [w.x, w.y]; await tick(world, bots, 10); assert.ok(Math.hypot(w.x - at0[0], w.y - at0[1]) > 1.5, '近づくと にげる');
 });
 test('遅い 通信の 人だけ、画面に 見えて いた 所で つかまえられる', () => {
   const p = { x: 10, y: 5, tr: [[0, 6, 5], [300, 7, 5], [600, 8, 5], [900, 9, 5]] }, s = { x: 7, y: 5 }; assert.equal(reach(s, p, 1000), 3); assert.equal(reach({ ...s, rtt: 120 }, p, 1000), 3); assert.equal(reach({ ...s, rtt: 580 }, p, 1000), 0); assert.ok(reach({ ...s, rtt: 5000 }, p, 1000) <= 1);

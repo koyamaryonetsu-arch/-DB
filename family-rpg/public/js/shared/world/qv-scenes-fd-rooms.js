@@ -10,11 +10,13 @@ import { drawQuiz } from '../data/fd-quiz.js';
 import { computeStats } from '../stats.js';
 import { JOBS } from '../data/jobs.js';
 import { tellHurt } from './party-hurt.js';
+import { ownerGone } from './owner-state.js';
 
 export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const at = (room, [x, y]) => ({ x: FD_ROOM[room].x + x, y: FD_ROOM[room].y + y });
 export const here = (g) => g.people.filter((s) => !s.away); // つながって いる 人
 export const able = (g) => here(g).filter((s) => !s.busy && !s.battleId && !(g.st.diz?.[s.id] > 0)); // 動ける 人
+export const awake = (g, k) => here(g).filter((s) => !ownerGone(k.world, s)); // 画面を 開いて いる 人（★4から: 鬼と 主は この 人だけを ねらう。人数の 決まりも この 数で）
 const rnd = (k, n) => Math.floor(k.rng.next() * n);
 export const mon = (o, sp, face, k) => ({ id: o.id, s: `mon:${sp}${face ? `~${face}` : ''}`, x: o.x, y: o.y, d: o.d, z: o.z || 0, ...(k ? { k } : {}) });
 // 少し ダメージ（1は のこる）＋ ms の 間 目を 回す（client … 帯の z で 歩けない）
@@ -208,7 +210,7 @@ const ONIGO = {
       if (some && (!inn.length || o.first > 15000)) return Math.max(0.4, 1 - 0.1 * o.hit);
     }
     // 鬼
-    const tired = st.t > ONI.tired, foes = ps.filter((s) => !o.safe[s.id]), early = night(g) && st.t < ONI.quiet;
+    const tired = st.t > ONI.tired, up = night(g) ? awake(g, k) : ps, foes = ps.filter((s) => !o.safe[s.id] && up.includes(s)), early = night(g) && st.t < ONI.quiet;
     if (night(g) && !early && !o.go) { o.go = true; k.sfx('warn'); for (const m of o.l) { m.st = 'wake'; m.t = 1100; m.way = null; k.pop(m.x, m.y - 2.6, '！', 1100); } } // ここから 追いはじめる（1秒 前に 知らせる）
     for (const m of o.l) {
       m.t -= dt; m.dash -= dt; if (m.calm > 0) m.calm -= dt;

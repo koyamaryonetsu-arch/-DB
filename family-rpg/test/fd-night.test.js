@@ -8,10 +8,11 @@ import { MAPS } from '../public/js/shared/maps/index.js';
 import { ITEMS } from '../public/js/shared/data/items.js';
 import { screenOld } from '../public/js/shared/screen-maps.js';
 import { sceneSnap } from '../public/js/shared/world/qv-scenes.js';
+import { KURO } from '../public/js/shared/world/qv-scenes-fd-night.js';
 import { startFdRun, fdPrize, putAt } from '../public/js/shared/world/family-dungeon.js';
 import { qvScreen } from '../public/js/shared/data/quests-v2.js';
 import { makeRng } from '../public/js/shared/rng.js';
-import { playRun, crew, sceneOf, tick } from './famdun-play.js';
+import { playRun, crew, sceneOf, tick, walk } from './famdun-play.js';
 
 const D = FD_LIST[0], drop = (p, b) => { p.world.disconnect(b.s, b.s.conn); b.gone = true; };
 test('部屋えらび: ★4だけ 夜の 部屋が 入り、かならず 1つは ある。★1〜3は 今まで どおり', () => {
@@ -41,6 +42,53 @@ test('切れた 時: 明かりを 持つ 人 → ほかの 人へ うつる。�
     if (ph === 'fight') p.run.hall = { ph: 'chest' };
   } });
   assert.ok(gone && again > 0);
+});
+// 主の 所から 始める（shut … 画面を 閉じて いる 人の 番号）
+const others = (n) => Array.from({ length: n - 1 }, (_, i) => i + 1);
+async function kuroAt(seed, n, shut) {
+  const { world, bots } = await crew(seed, n, 167), st = startFdRun(world, bots.map((b) => b.s), 'chase', 4).st, R = FD_ROOM.kuro;
+  st.list = ['tomare', 'yoru', 'sync']; st.room = 'tomare'; bots.forEach((b, i) => putAt(world, b.s, b.s.map, FD_ROOM.tomare, i));
+  for (let i = 0; i < 100 && !st.tm; i++) await tick(world, bots);
+  const g = sceneOf(world, bots[0]); st.room = 'kuro'; st.ph = 'chase'; KURO.open(g, g.k);
+  bots.forEach((b, i) => { world.placeSession(b.s, b.s.map, R.x + 4 + i * 3, R.y + 9, 'up', true); if (shut.includes(i)) b.s.hidden = true; });
+  return { world, bots, st, g };
+}
+test('クロマク: 画面を 閉じて いる 人は ねらわない。起きて いる 人が 2人からは つづけて ねらわない。みんな 閉じて いる 間は 待つ', async () => {
+  const start = async (seed, n, shut) => {
+    const { world, bots, st, g } = await kuroAt(seed, n, shut), aims = []; // aims … ねらわれた 順（人の 番号）
+    // 1回 ねらう たびに「スカッ」で 終わらせる（つかまえない・おそわれない）
+    const go = async (max, want) => { for (let k = 0; k < max && aims.length < want; k++) { await tick(world, bots); st.life = 3; if (st.ku.ph === 'mark') { aims.push(bots.findIndex((b) => b.s.id === st.ku.who)); Object.assign(st.ku, { ph: 'hide', t: 100, who: null }); } } };
+    return { world, bots, st, g, aims, go };
+  };
+  { const { aims, go } = await start(401, 2, [1]); await go(400, 8); assert.deepEqual(aims, Array(8).fill(0), '2人で 1人 閉じて いる'); }
+  { const { aims, go } = await start(402, 3, [0, 2]); await go(400, 8); assert.deepEqual(aims, Array(8).fill(1), '3人で 2人 閉じて いる'); }
+  { const { aims, go } = await start(403, 3, [1]); await go(400, 8); assert.equal(aims.length, 8); assert.ok(aims.every((a, i) => a !== 1 && a !== aims[i - 1]), `起きて いる 2人は かわるがわる ${aims}`); }
+  { const { world, bots, st } = await kuroAt(405, 2, []); for (let i = 0; i < 200 && st.ku.ph !== 'rush'; i++) await tick(world, bots); const s = bots.find((b) => b.s.id === st.ku.who).s; s.hidden = true; await tick(world, bots); assert.equal(st.ku.ph, 'hide', 'とちゅうで 閉じた → ねらい直す'); assert.equal(st.life, 3); }
+  const { bots, st, aims, go } = await start(404, 2, [0, 1]); await go(300, 1); assert.deepEqual([aims.length, st.ku.ph, st.life], [0, 'hide', 3], 'みんな 閉じて いる → 待つ');
+  bots[1].s.hidden = false; await go(60, 1); assert.deepEqual(aims, [1], 'もどった 人から また 始まる');
+});
+test('クロマク: 残りが 画面を 閉じて いても、起きて いる 1人だけで つかまえられる（2人・4人）', async () => {
+  for (const n of [2, 4]) {
+    const { world, bots, st } = await kuroAt(410 + n, n, others(n)), R = FD_ROOM.kuro, b = bots[0], v = 5.6; let hit = 0, k = 0;
+    // 1人の 人の まね: とびかかって きたら 主から はなれ、広い 方へ 回る。息が 切れたら さわる
+    for (; k < 5000 && st.ph === 'chase'; k++) {
+      const o = st.ku, s = b.s; st.life = 3; hit = Math.max(hit, o.hit);
+      if (o.ph === 'tired') walk(world, b, o.x, o.y, v);
+      else if (o.ph !== 'rush') walk(world, b, R.x + R.w / 2, R.y + R.h / 2, v);
+      else { const l = Array.from({ length: 16 }, (_, i) => i / 16 * 6.283).map((a) => { const x = s.x + Math.cos(a) * 3, y = s.y + Math.sin(a) * 3, out = Math.max(0, R.x + 2 - x, x - R.x - R.w + 2, R.y + 3 - y, y - R.y - R.h + 2); return { x, y, sc: Math.min(...[0.33, 0.66, 1].map((f) => Math.hypot(s.x + (x - s.x) * f - o.x, s.y + (y - s.y) * f - o.y))) - out * 2 }; }).sort((p, q) => q.sc - p.sc)[0]; walk(world, b, l.x, l.y, v); }
+      await tick(world, bots);
+    }
+    assert.ok(st.ph !== 'chase' && hit === 2, `${n}人 ${st.ph} ${hit}`); if (process.env.SHOW) console.log(n, '人', k / 20, '秒');
+  }
+});
+test('夜の 鬼（夜道・おにごっこ）: 画面を 閉じて 立って いる 人を 追わない・つかまえない。開いて いる 人は つかまえる', async () => {
+  for (const [room, key] of [['yoru', 'yo'], ['oni', 'on']]) for (const shut of [2, 1]) {
+    const { world, bots } = await crew(420, 2, 167), st = startFdRun(world, bots.map((b) => b.s), 'chase', 4).st; st.list = [room, 'sync', 'quiz']; st.room = room; bots.forEach((b, i) => putAt(world, b.s, b.s.map, FD_ROOM[room], i));
+    for (let i = 0; i < 100 && !st[key]; i++) await tick(world, bots);
+    bots.slice(2 - shut).forEach((b) => { b.s.hidden = true; }); const who = new Set();
+    for (let k = 0; k < 1200 && st.life === 3; k++) { await tick(world, bots); for (const id of Object.keys(st[key].safe)) who.add(id); }
+    assert.equal(st.life, shut === 2 ? 3 : 2, `${room} ${shut}`); assert.ok(!who.has(bots[1].s.id));
+  }
 });
 test('ハート: ★4は 3つ（★1〜3は なし）。つづけて へらない。なくなると みんな 広間へ', async () => {
   const a = await crew(21, 2, 40); assert.equal(startFdRun(a.world, a.bots.map((b) => b.s), 'chase', 1).st.life, undefined);

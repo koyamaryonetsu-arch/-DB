@@ -8,7 +8,7 @@ import { putAt, seatOf, fdRunOf } from './family-dungeon.js';
 import { FD_ROOMS } from '../data/family-dungeon.js';
 import { FD_KURO, FD_KURO_NAME, FD_YORU } from '../data/fd-night.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
-import { at, dist, here, able, bonk, mon, fail, wayStep, inRoom } from './qv-scenes-fd-rooms.js';
+import { at, dist, here, able, awake, bonk, mon, fail, wayStep, inRoom } from './qv-scenes-fd-rooms.js';
 
 const rnd = (k, n) => Math.floor(k.rng.next() * n);
 const near = (l, q) => l.slice().sort((a, b) => dist(a, q) - dist(b, q))[0];
@@ -52,7 +52,7 @@ export const YORU = {
       if (some && (!inn.length || o.first > 15000)) return Math.max(0.4, 1 - 0.2 * o.hit);
     }
     // 鬼: 見回る → 気づく → 追う（明かりを 渡されると、少しの 間 見うしなう）
-    const free = inRoom(k, FD_ROOM.yoru), foes = o.quiet > 0 ? [] : ps.filter((s) => !o.safe[s.id]), slow = st.t > YO.tired ? 0.7 : 1;
+    const free = inRoom(k, FD_ROOM.yoru), up = awake(g, k), foes = o.quiet > 0 ? [] : ps.filter((s) => !o.safe[s.id] && up.includes(s)), slow = st.t > YO.tired ? 0.7 : 1;
     for (const m of o.l) {
       if (m.hold > 0) { m.hold -= dt; continue; }
       m.t -= dt; m.calm = Math.max(0, (m.calm || 0) - dt);
@@ -152,21 +152,22 @@ export const KURO = {
   tick(g, dt, k) {
     const o = g.st.ku, ps = able(g), all = here(g), R = FD_ROOM.kuro, free = inRoom(k, R), hide = (ms = KU.hide) => { o.ph = 'hide'; o.t = ms; o.who = null; o.by = {}; };
     o.t -= dt;
-    let to = all.find((s) => s.id === o.who);
+    const on = awake(g, k); let to = on.find((s) => s.id === o.who); // on … 画面を 開いて いる 人
     if (o.ph === 'hide') {
       if (o.t > 0 || !ps.length) return;
-      const l = ps.length > 1 ? ps.filter((s) => s.id !== o.last) : ps; const awake = l.filter((s) => !ownerGone(k.world, s)); to = (awake.length ? awake : l)[rnd(k, (awake.length ? awake : l).length)]; // 画面を 閉じて いる 人は ねらわない
+      const up = ps.filter((s) => on.includes(s)); if (!up.length) return hide(700); // 画面を 閉じて いる 人は ねらわない。みんな 閉じて いる 間は 暗がりで 待つ
+      const l = up.length > 1 ? up.filter((s) => s.id !== o.last) : up; to = l[rnd(k, l.length)]; // 起きて いる 人が 2人から: 同じ 人を つづけて ねらわない
       Object.assign(o, { ph: 'mark', t: KU.mark, who: to.id, last: to.id, by: {} }); k.sfx('warn'); k.pop(to.x, to.y - 2.3, 'ねらわれた！', 1300); return;
     }
     if (o.ph === 'mark') {
-      if (!to) return hide(700); // 切れた → ほかの 人を ねらい直す
+      if (!to) return hide(700); // 切れた・画面を 閉じた → ほかの 人を ねらい直す
       if (o.t > 0) return;
       let best = null; // ねらう 人から 5マスほどの 暗がり（明かりの 外）
       for (let i = 0; i < 24; i++) { const a = k.rng.next() * 6.28, r = 4.8 + k.rng.next() * 1.2, x = to.x + Math.cos(a) * r, y = to.y + Math.sin(a) * r * 0.85; if (!free(Math.floor(x), Math.floor(y)) || !free(Math.floor(x), Math.floor(y - 0.6))) continue; const v = Math.min(...all.map((s) => Math.hypot(s.x - x, s.y - y))) + k.rng.next(); if (!best || v > best.v) best = { x, y, v }; }
       Object.assign(o, best ? { x: best.x, y: best.y } : at('kuro', R.foe), { ph: 'rush', t: KU.rush }); o.d = to.x > o.x ? 'right' : 'left'; k.sfx('horn'); return;
     }
     // さわった 人（1.8マスより はなれるまで おさえて いる）
-    const n = all.length, can = o.ph === 'tired' ? ps : ps.filter((s) => s.id !== o.who), hold = KU.hold;
+    const n = on.length, can = o.ph === 'tired' ? ps : ps.filter((s) => s.id !== o.who), hold = KU.hold;
     for (const s of can) if (dist(s, o) < KU.touch && !o.by[s.id]) { o.by[s.id] = 1; if (Object.keys(o.by).length < NEED(n)) { k.sfx('bat'); k.pop(o.x, o.y - 2.9, 'あと1人！', 900); } }
     for (const id of Object.keys(o.by)) { const s = can.find((p) => p.id === id); if (!s || dist(s, o) > hold) delete o.by[id]; }
     const held = Object.keys(o.by).length;
@@ -185,7 +186,7 @@ export const KURO = {
     const o = g.st.ku, t = `${FD_KURO_NAME}をつかまえろ！`, n = '●'.repeat(o.hit) + '○'.repeat(Math.max(0, KU.need - o.hit)), to = here(g).find((p) => p.id === o.who), me = to && s && to.id === s.id;
     if (o.ph === 'tired') return { t, n, s: '今だ！　さわれ！' };
     if (o.ph === 'hide' || !to) return { t, n, s: '暗がりにかくれた…' };
-    if (here(g).length < 2) return { t, n, s: 'ねらわれている！　逃げ切れ！' };
+    if (me && awake(g, k).length < 2) return { t, n, s: 'ねらわれている！　逃げ切れ！' };
     if (me) return { t, n, s: 'ねらわれている！　仲間の方へ引きつけろ！' };
     return { t, n, s: `${s && dist(s, to) > 3 ? `${arrowTo(s, to)}　` : ''}ねらいは${to.char.name}！　来たら、さわれ！` };
   },

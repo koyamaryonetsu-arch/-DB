@@ -8,7 +8,7 @@ import { ownerGone } from './owner-state.js';
 import { putAt, seatOf, fdRunOf } from './family-dungeon.js';
 import { FD_RAI, FD_FU, FD_RAI_NAME, FD_FU_NAME } from '../data/fd-storm.js';
 import { FD_ROOM } from '../maps/family-dungeon.js';
-import { at, dist, here, able, bonk, mon, fail, inRoom } from './qv-scenes-fd-rooms.js';
+import { at, dist, here, able, awake, bonk, mon, fail, inRoom } from './qv-scenes-fd-rooms.js';
 
 const rnd = (k, n) => Math.floor(k.rng.next() * n), D4 = [[0, -1, 'up'], [-1, 0, 'left'], [1, 0, 'right'], [0, 1, 'down']];
 const back = (g, k, s) => putAt(k.world, s, s.map, FD_ROOM[g.st.room], Math.max(0, seatOf(fdRunOf(k.world, s) || { ids: new Set() }, s)));
@@ -151,7 +151,7 @@ export const KUZURE = {
 };
 
 // ───── 主「ライガとフウガ」─────  2ひきは はなれて 走る。1ぴき つかまえたら、12秒以内に もう 1ぴきも
-export const FT = { hold: 12000, solo: 24000, run: 7.15, more3: 0.3, more4: 0.4, tired: 90000, dash: 4800, more: 1800, rest: 600, far: 4.4, late: 5000, leap: 420, fly: 11, after: 1900, cool: 4000, see: 8, touch: 1.15 };
+export const FT = { hold: 12000, solo: 24000, run: 7.15, more3: 0.3, more4: 0.4, tired: 90000, dash: 4800, more: 1800, rest: 600, far: 4.4, late: 5000, leap: 420, fly: 11, after: 1900, cool: 4000, see: 8, wait: 6.5, touch: 1.15 };
 const NEED = (n) => (n >= 4 ? 2 : 1);
 // 走って 行く 所の 候補（あらしの 丘に 2.4マスおき。はしの 方は すこし 選びにくい）
 let runsMemo = null;
@@ -159,7 +159,7 @@ const RUNS = () => (runsMemo ||= (() => { const R = FD_ROOM.futa, l = []; for (l
 export const FUTA = {
   open(g) { const q = at('futa', FD_ROOM.futa.foe), w = (id, sp, dx) => ({ id, sp, x: q.x + dx, y: q.y, d: dx < 0 ? 'left' : 'right', a: dx < 0 ? 3.14 : 0, ph: 'walk', t: dx < 0 ? 600 : 1500, held: false, by: {}, think: 0 }); g.st.ku = { t: 0, left: 0, l: [w('rai', FD_RAI, -4), w('fuu', FD_FU, 4)] }; },
   tick(g, dt, k) {
-    const o = g.st.ku, ps = able(g), all = here(g), free = inRoom(k, FD_ROOM.futa), open = (x, y) => free(Math.floor(x - 0.4), Math.floor(y)) && free(Math.floor(x + 0.4), Math.floor(y)) && free(Math.floor(x), Math.floor(y - 0.35)), one = o.l.find((w) => w.held);
+    const o = g.st.ku, ps = able(g), all = awake(g, k), free = inRoom(k, FD_ROOM.futa), open = (x, y) => free(Math.floor(x - 0.4), Math.floor(y)) && free(Math.floor(x + 0.4), Math.floor(y)) && free(Math.floor(x), Math.floor(y - 0.35)), one = o.l.find((w) => w.held);
     if (one) {
       o.left -= dt; const sec = Math.ceil(o.left / 1000); if (sec !== o.sec && sec < 6 && sec > 0) k.sfx('click'); o.sec = sec;
       if (o.left <= 0) { one.held = false; one.by = {}; one.ph = 'run'; one.t = FT.dash; k.sfx('horn'); const nm = one.sp === FD_RAI ? FD_RAI_NAME : FD_FU_NAME; k.pop(one.x, one.y - 2.6, 'ガウッ！', 1200); fail(g, k, `間に合わない！　${nm}がにげた！`); if (g.st.ph !== 'chase') return; }
@@ -182,6 +182,8 @@ export const FUTA = {
       w.t -= dt;
       if (w.ph === 'walk') { if (seen) { w.ph = 'run'; w.t = FT.dash; k.sfx('warn'); } } else if (w.t <= 0) { if (w.ph === 'leap') { w.ph = 'run'; w.t = FT.after + k.rng.next() * 1500; } else if (rest) { w.ph = seen ? 'run' : 'walk'; w.t = FT.dash + k.rng.next() * FT.more; } else if (!h || dist(h, w) > FT.far || w.t < -FT.late) { w.ph = 'rest'; w.t = FT.rest; } } // 近くに 人が いる 間は 休まない（長くても late まで）
       if (w.ph === 'rest') continue;
+      // 行き先に 着いて、まだ 人が 遠い: 走り回らず、人の 方を 見て 待つ（すみで 行ったり来たり しない）
+      w.stay = w.ph !== 'leap' && !!w.to && dist(w.to, w) < 1.5 && !(h && dist(h, w) < FT.wait); if (w.stay) { if (h && Math.abs(h.x - w.x) > 0.3) w.d = h.x > w.x ? 'right' : 'left'; continue; }
       if ((w.think -= dt) <= 0) {
         // 行き先: 追う 人より 先に 着けて、とちゅうで 人の そばを 通らない 所（すみへ 自分から 入らない）
         w.think = 140; let bs = -99, to = null;
@@ -194,16 +196,16 @@ export const FUTA = {
         w.to = to; const g0 = to ? Math.atan2(to.y - w.y, to.x - w.x) : w.a; let turn = 99;
         for (let i = 0; i < 16; i++) { const a = g0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 8; if (Math.abs(a - g0) < turn && open(w.x + Math.cos(a) * 0.6, w.y + Math.sin(a) * 0.6)) { turn = Math.abs(a - g0); w.a = a; } }
       }
-      const v = (w.ph === 'walk' ? 1.6 : w.ph === 'leap' ? FT.fly : (FT.run + (here(g).length > 3 ? FT.more4 : here(g).length > 2 ? FT.more3 : 0)) * (g.st.t > FT.tired ? 0.8 : 1)) * (Object.keys(w.by).length ? 0.35 : 1) * dt / 1000, nx = w.x + Math.cos(w.a) * v, ny = w.y + Math.sin(w.a) * v;
+      const v = (w.ph === 'walk' ? 1.6 : w.ph === 'leap' ? FT.fly : (FT.run + (all.length > 3 ? FT.more4 : all.length > 2 ? FT.more3 : 0)) * (g.st.t > FT.tired ? 0.8 : 1)) * (Object.keys(w.by).length ? 0.35 : 1) * dt / 1000, nx = w.x + Math.cos(w.a) * v, ny = w.y + Math.sin(w.a) * v;
       if (open(nx, w.y)) w.x = nx; else w.think = 0; if (open(w.x, ny)) w.y = ny; else w.think = 0;
       if (Math.abs(Math.cos(w.a)) > 0.2) w.d = Math.cos(w.a) > 0 ? 'right' : 'left';
     }
   },
   hud(g, k, s) {
     const o = g.st.ku, one = o.l.find((w) => w.held), t = `${FD_RAI_NAME}と${FD_FU_NAME}`, to = one && o.l.find((w) => !w.held), q = s && near(o.l.filter((w) => !w.held), s);
-    if (to) return { t, n: `${Math.max(0, Math.ceil(o.left / 1000))}秒`, g: o.left / (here(g).length < 2 ? FT.solo : FT.hold), c: o.left < 5000 ? '#ff5a4a' : '#ffd86a', s: `${s ? `${arrowTo(s, to)}　` : ''}${to.sp === FD_RAI ? FD_RAI_NAME : FD_FU_NAME}もつかまえろ！` };
+    if (to) return { t, n: `${Math.max(0, Math.ceil(o.left / 1000))}秒`, g: Math.min(1, o.left / (awake(g, k).length < 2 ? FT.solo : FT.hold)), c: o.left < 5000 ? '#ff5a4a' : '#ffd86a', s: `${s ? `${arrowTo(s, to)}　` : ''}${to.sp === FD_RAI ? FD_RAI_NAME : FD_FU_NAME}もつかまえろ！` };
     return { t, n: '○○', s: `${q && dist(q, s) > 7 ? `${arrowTo(s, q)}　` : ''}二手に分かれて、両方つかまえろ！` };
   },
-  objs: (g) => g.st.ku.l.map((w) => mon(w, w.sp, g.st.ph === 'fight' || w.held ? 'dizzy' : w.ph === 'rest' ? 'tired' : w.ph === 'run' || w.ph === 'leap' ? 'run' : '', 1.1)),
+  objs: (g) => g.st.ku.l.map((w) => mon(w, w.sp, g.st.ph === 'fight' || w.held ? 'dizzy' : w.ph === 'rest' ? 'tired' : (w.ph === 'run' && !w.stay) || w.ph === 'leap' ? 'run' : '', 1.1)),
   dark(g) { return { a: 0.55, me: 3.6, ot: 2.8, l: g.st.ku.l.map((w) => [w.x, w.y, w.held ? 3 : 2, 0.8, w.id]) }; },
 };
