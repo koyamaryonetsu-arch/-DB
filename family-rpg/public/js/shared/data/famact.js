@@ -7,9 +7,9 @@ export const HEARTS = 3;
 export const DOWN_MS = 5000; // 光の玉から 自分で もどる まで（前の 画面の 人の 輪）
 export const DOWN = [9000, 14000, 20000]; // ★ごと。全員 光の玉に なったら、そこで 終わり
 export const RED = [1, 2, 2]; // ボスの 赤い 攻撃（防げない）で へる ハート（★ごと）
-export const HELP_HP = [3, 2, 1]; // 助けて もらった 時の ハート（★ごと）
+export const HELP_HP = [3, 2, 1]; // 助けて もらった 時の ハート（★ごと。3人からは 1つ 少ない。いちばん 少なくて 1つ）
 // ボスの 強さ: 体力・ひと休みの 長さ（★ごと × 人数ごと）・ひと休み なしで もう 1つ つづける わりあい [はじめ, 半分から]（★ごと）
-export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.82, 0.68, 0.6], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
+export const BOSS_UP = [1.9, 2.4, 3], BOSS_REST = [0.8, 0.68, 0.5], BOSS_REST_N = [1.1, 1, 0.8, 0.55, 0.45], BOSS_CHAIN = [[0.12, 0.25, 0.4], [0.35, 0.5, 0.65]];
 export const LAST_MS = 450; // 最後の 1人が たおれてから、終わりに 決まる まで（ほとんど 同時に 助けた・ボスを たおした を 待つ）
 export const SEND_MS = 72; // 自分の ようすを 送る 間（1秒 14回まで）
 export const SNAP_MS = 100; // サーバーが 全員へ 送る 間
@@ -38,7 +38,7 @@ export const FOES = {
 export const HOP = { wait: 720, air: 760, len: 2.1, up: 1.7 }; // しゃがむ（前ぶれ）→ とぶ
 // ばくだん（ミリ秒）: かまえる → なげる → とぶ → 地面で ピカピカ → はじける。どこに 落ちるかは かまえた 時から 見える
 export const BOMB = { raise: 200, throw: 900, fly: 850, fuse: 600, burst: 300, r: 1.1, every: 2900, see: 9 };
-export const PEOPLE_V = [1, 1.1, 1.18, 1.26, 1.34]; // 敵の はやさ（1〜5人）
+export const PEOPLE_V = [1, 1.1, 1.22, 1.36, 1.46]; // 敵の はやさ（1〜5人）
 const PEOPLE_HP = [0.6, 1, 1.2, 1.5, 1.8]; // 1〜5人
 export const foeHp = (kind, n) => Math.max(1, Math.round(FOES[kind].hp * PEOPLE_HP[Math.max(0, Math.min(4, n - 1))]));
 export const KB_MS = 340, KB_LEN = 1.1; // たたかれて 下がる

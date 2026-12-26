@@ -228,7 +228,7 @@ function lose(st, p, now, n = 1) {
   st.out.e.push(['d', p.i]);
 }
 function back(st, p, now, by, full = false) { // 助けて もらうと ハートが もどる（★ごと。回復の 技なら いつも 元気いっぱい）・自分で もどると ハート1つ
-  p.down = 0; p.hp = full || st.win ? HEARTS : by ? HELP_HP[st.L.star - 1] : 1; p.inv = now + 1500;
+  p.down = 0; p.hp = full || st.win ? HEARTS : by ? Math.max(1, HELP_HP[st.L.star - 1] - (st.n > 2 ? 1 : 0)) : 1; p.inv = now + 1500;
   st.out.e.push(['u', p.i, by ? by.i : -1, p.hp]);
 }
 
@@ -344,9 +344,9 @@ function gather(st, now, ps) {
   st.out.b = true;
 }
 const ORDER = ['stomp', 'fire', 'tail', 'breath'], LATE = ['rocks', 'tail', 'stomp', 'fire', 'breath'], ORDER2 = ['rocks', 'tail', 'stomp', 'breath', 'fire', 'tail', 'stomp'], ORDER3 = ['rocks', 'tail', 'stomp', 'stomp', 'breath', 'fire', 'tail', 'rocks', 'stomp', 'fire'];
-// ★2から: 半分に なると、手下を よぶ
+// ★2から・3人から: 半分に なると、手下を よぶ（★2からは、のこり 4分の1でも もう 一度）
 function friends(st, now, s) {
-  const n = st.n > 2 ? 3 : 2;
+  const n = Math.max(2, Math.min(5, st.n));
   for (let i = 0; i < n; i++) { const kind = i % 2 ? 'pururin' : 'koumorin', x = s.a + 3 + ((s.b - s.a - 6) * i) / Math.max(1, n - 1); putFoe(st, { id: 900 + i, kind, x, y: kind === 'pururin' ? s.y : s.y - 2.6 }, now); }
   st.out.e.push(['F']);
 }
@@ -354,10 +354,11 @@ function bossThink(world, st, now, up) {
   const B = st.boss, s = B.seg;
   if (st.over || now < s.t + s.dur - LEAD) return;
   const t = Math.max(now, s.t + s.dur);
-  const late = B.hp <= B.max / 2, chain = s.m !== 'rest' && !B.rest && up.length && !B.chain && (world.rng?.next?.() ?? Math.random()) < BOSS_CHAIN[late ? 1 : 0][st.L.star - 1] + Math.max(0, st.n - 2) * 0.12; // つづけて もう 1つ（ひと休み なし）
+  const late = B.hp <= B.max / 2, chain = s.m !== 'rest' && !B.rest && up.length && !B.chain && (world.rng?.next?.() ?? Math.random()) < BOSS_CHAIN[late ? 1 : 0][st.L.star - 1] + Math.max(0, st.n - 2) * 0.15; // つづけて もう 1つ（ひと休み なし）
   B.chain = chain;
   if ((s.m !== 'rest' && !chain) || !up.length) { bossGo(st, t, 'rest'); return; }
-  if (late && !B.late) { B.late = true; B.order = 0; if (st.L.star > 1) friends(st, now, s); }
+  if (late && !B.late) { B.late = true; B.order = 0; if (st.L.star > 1 || st.n > 2) friends(st, now, s); }
+  if (B.hp <= B.max / 4 && !B.last && st.L.star > 1) { B.last = true; friends(st, now, s); }
   const l = B.late ? (st.L.star > 2 ? ORDER3 : st.L.star > 1 ? ORDER2 : LATE) : st.L.star > 1 ? ORDER2 : ORDER;
   bossGo(st, t, l[B.order++ % l.length], up, world);
 }
@@ -368,9 +369,9 @@ function bossGo(st, t, m, up = [], world = null) {
   if (near) seg.d = near.x < x ? -1 : 1;
   const inside = (v, e = 2.4) => r2(Math.max(o.a + e, Math.min(o.b - e, v)));
   if (m === 'stomp') { const q = up[Math.floor(rnd() * up.length)]; seg.to = inside(q.x + (rnd() - 0.5) * 2); if (Math.abs(seg.to - x) > 9) seg.to = inside(x + Math.sign(seg.to - x) * 9); }
-  if (m === 'fire') { const n = BOSS.fire.n + (st.n > 2 ? 1 : 0) + (st.n > 4 ? 1 : 0) + (st.L.star > 2 ? 1 : 0); seg.pts = Array.from({ length: n }, (_, i) => inside(up[i % up.length].x + (i ? (rnd() - 0.5) * 5 : 0), 1)); }
+  if (m === 'fire') { const n = Math.max(BOSS.fire.n, Math.min(5, st.n)) + (st.L.star > 2 ? 1 : 0); seg.pts = Array.from({ length: n }, (_, i) => inside(up[i % up.length].x + (i ? (rnd() - 0.5) * 5 : 0), 1)); }
   if (m === 'breath') seg.d = up.filter((p) => p.x < x).length >= up.length / 2 ? -1 : 1;
-  if (m === 'rocks') { const n = BOSS.rocks.n + (st.n > 3 ? 1 : 0) + (st.L.star > 2 ? 1 : 0), w = (o.b - o.a) / n; seg.pts = Array.from({ length: n }, (_, i) => r2(o.a + w * (i + 0.25 + rnd() * 0.5))); }
+  if (m === 'rocks') { const n = BOSS.rocks.n + (st.n > 2 ? 1 : 0) + (st.L.star > 2 ? 1 : 0), w = (o.b - o.a) / n; seg.pts = Array.from({ length: n }, (_, i) => r2(o.a + w * (i + 0.25 + rnd() * 0.5))); }
   seg.dur = bossDur(m, B.late, seg.pts?.length) * (m === 'rest' ? BOSS_REST[st.L.star - 1] * BOSS_REST_N[Math.min(5, Math.max(1, st.n)) - 1] : 1);
   if (m === 'rest' && B.rest) { seg.dur += B.rest; seg.z = 1; B.rest = 0; }
   B.seg = seg;
