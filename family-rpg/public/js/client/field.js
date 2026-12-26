@@ -108,6 +108,8 @@ import { updateFar, updateFace, stepTrail, trailSlow, trailGround2D, updateDrum,
 import { seaShade2D, SHADE_SPRITE } from './render/c15ax-shade.js';
 // 第102回 M1班: 歩く 1フレーム・かどを すりぬける（Node の テストでも 回せる 形）
 import { walkStep, nudgeStep } from './walk.js';
+import { newPos, notePos, stepPos } from './mate-pos.js'; // 家族の いちを ならす
+import { followPace, faceKeep } from './follow-pace.js'; // 自動追跡の 歩く・走る
 // 第64回 ⑥a: 赤く した 魔物の え（もとの え → 赤い え）
 const huntTints = new WeakMap();
 
@@ -645,14 +647,14 @@ export class Field {
     // 第100回 A班: 星座の 星の 上で 線の 向きを 入れた → うかんで 進む（client/c11a-view.js）
     if (c11aInput(this, ix, iy, canMove)) { ix = 0; iy = 0; }
     // ついていく（リーダーの とおった みちを たどる。はなれたら はしって おいつく）
-    let run = !!controls.run;
+    let run = !!controls.run, pace = 1;
     // 第71回: ついていく あいだは 出入り口（階だん など）を ふまない（リーダーは 階だんの 上に つく ように なった。
     // リーダーが 出入り口を とおれば サーバーが いっしょに つれていく。world.js の warpFollowers）
     this.followAuto = false;
     if (canMove && ix === 0 && iy === 0 && this.game.follow) {
       const d = this.followStep(dt);
-      if (d) { ix = d.x; iy = d.y; run = run || d.far; this.followAuto = true; }
-    } else this.followStuck = 0;
+      if (d) { ix = d.x; iy = d.y; pace = run ? Math.min(1, d.pace) : d.pace / (d.far ? RUN : 1); run = run || d.far; this.followAuto = true; }
+    } else { this.followStuck = 0; this.followSt = null; }
     const mag = Math.min(1, Math.hypot(ix, iy));
     // 氷（すべる）: ついていく ときは リーダーの 足あとを そのまま 歩く（すべらない）
     const iceOn = !flying && !(this.game.follow && this.leaderPos());
@@ -676,7 +678,8 @@ export class Field {
       me.running = me.moving && run;
     }
     if (me.moving && !this.riding && !(iceOn && (this.slide || this.flow))) {
-      if (Math.abs(ix) > Math.abs(iy)) me.dir = ix > 0 ? 'right' : 'left';
+      if (this.followAuto) me.dir = faceKeep(me.dir, ix, iy);
+      else if (Math.abs(ix) > Math.abs(iy)) me.dir = ix > 0 ? 'right' : 'left';
       else me.dir = iy > 0 ? 'down' : 'up';
       const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[me.dir];
       const onIce = iceOn && this.isIce(Math.floor(me.x), Math.floor(me.y));
@@ -685,7 +688,7 @@ export class Field {
         if (!this.solidAt(Math.floor(me.x) + d[0], Math.floor(me.y) + d[1])) this.startSlide(d[0], d[1]);
         me.moving = false;
       } else {
-        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this)) * (flying ? 1 : trapSlowRate(this));
+        const sp = SPEED * sec * (mag > 0.4 ? 1 : 0.6) * (run ? RUN : 1) * pace * (flying ? flySpeed(this.game.me?.flags) : this.isOnWater(me.x, me.y) ? SHIP : trailSlow(this, me.x, me.y) * speed15(this)) * (flying ? 1 : trapSlowRate(this));
         let moved = false;
         // 大鳥で とんでいる ときは マップの はし まで どこでも（sky.js）
         if (flying) {
@@ -706,13 +709,8 @@ export class Field {
     this.cam.y += (tc.y - this.cam.y) * Math.min(1, sec * 10);
     if (Math.abs(tc.x - this.cam.x) > 200 || Math.abs(tc.y - this.cam.y) > 200) this.cam = tc;
     // ほかの プレイヤー
-    for (const o of this.others.values()) {
-      const k = Math.min(1, sec * 10);
-      const dx = o.tx - o.x, dy = o.ty - o.y;
-      if (Math.hypot(dx, dy) > 4) { o.x = o.tx; o.y = o.ty; }
-      else { o.x += dx * k; o.y += dy * k; }
-      if (Math.hypot(dx, dy) > 0.02) this.pushTrail(o);
-    }
+    const at = performance.now();
+    for (const o of this.others.values()) if (stepPos(o, at, dt)) this.pushTrail(o);
     for (const s of this.syms.values()) {
       const k = Math.min(1, sec * 9);
       s.x += (s.tx - s.x) * k;
@@ -730,7 +728,7 @@ export class Field {
       this.moveTimer = 100;
       this.lastSent = { x: me.x, y: me.y, moving: me.moving, running: !!me.running, follow: !!this.game.follow };
       // run … 走っている（ほかの 人に 乗り物の 絵を 見せる。第37回）
-      this.game.net.send({ t: 'move', x: +me.x.toFixed(3), y: +me.y.toFixed(3), dir: me.dir, moving: me.moving, run: !!me.running, seq: this.game.posSeq, follow: !!this.game.follow });
+      this.game.net.send({ t: 'move', x: +me.x.toFixed(3), y: +me.y.toFixed(3), dir: me.dir, moving: me.moving, run: !!me.running, seq: this.game.posSeq, follow: !!this.game.follow, at: Math.round(at) }); // at … この 画面の 時計（ほかの 画面で なめらかに つなぐ。mate-pos.js）
     }
     // モンスターに ふれた？・たたかっている なかまの ところに きた？
     if (canMove && !flying) {
@@ -898,8 +896,11 @@ export class Field {
     if (!leader) { tr.length = 0; return null; }
     // リーダーが たたかっていても そばへ いく（ちかづけば とちゅうから さんか）
     const dl = Math.hypot(leader.x - me.x, leader.y - me.y);
-    if (dl < FOLLOW_STOP) { tr.length = 0; this.followStuck = 0; return null; }
     if (dl > 45) return null;
+    // 近づいたら 止まる（さかい目に はばを もたせる。follow-pace.js）
+    const st = this.followSt || (this.followSt = { on: false, far: false });
+    const pace = followPace(st, dl, RUN);
+    if (!pace) { tr.length = 0; this.followStuck = 0; this.followLast = null; return null; }
     // もう とおりすぎた パンくずは すてる
     let k = -1;
     for (let i = tr.length - 1; i >= 0; i--) if (Math.hypot(tr[i].x - me.x, tr[i].y - me.y) < 0.55) { k = i; break; }
@@ -907,7 +908,7 @@ export class Field {
     // つまっている？
     const moved = this.followLast ? Math.hypot(me.x - this.followLast.x, me.y - this.followLast.y) : 1;
     this.followLast = { x: me.x, y: me.y };
-    this.followStuck = moved < 0.01 ? (this.followStuck || 0) + dt : 0;
+    this.followStuck = moved < dt * 0.0006 ? (this.followStuck || 0) + dt : 0;
     if (this.followStuck > 450) {
       this.followStuck = 0;
       const path = this.findPath(Math.floor(me.x), Math.floor(me.y), Math.floor(leader.x), Math.floor(leader.y));
@@ -916,7 +917,7 @@ export class Field {
     const t = tr[0] || leader;
     const dx = t.x - me.x, dy = t.y - me.y;
     const d = Math.hypot(dx, dy) || 1;
-    return { x: dx / d, y: dy / d, far: dl > 3.2 };
+    return { x: dx / d, y: dy / d, far: st.far, pace };
   }
 
   // タイルの みちさがし（ちかい ところ だけ）
@@ -956,7 +957,7 @@ export class Field {
     if (now < (this.joinCooldown || 0)) return;
     for (const o of this.others.values()) {
       if (!o.battle || o.partyId !== myParty) continue;
-      if (Math.hypot(o.x - this.me.x, o.y - this.me.y) <= JOIN_NEAR) {
+      if (Math.hypot((o.tx ?? o.x) - this.me.x, (o.ty ?? o.y) - this.me.y) <= JOIN_NEAR) { // 見えて いる 所（少し 前）では なく、とどいた 今の 所で
         this.joinCooldown = now + JOIN_COOLDOWN_MS;
         this.game.net.send({ t: 'joinBattle', sid: o.sid });
         return;
@@ -1099,15 +1100,16 @@ export class Field {
     noteBuddy(this, msg); // 第150回: 相棒
     noteTraps(this, msg.tr); // 時間の わな
     if (msg.fc) this.fchests = msg.fc.map(([id, x, y]) => ({ id, x, y }));
-    const seen = new Set();
+    const seen = new Set(), now = performance.now();
     for (const p of msg.players) {
       seen.add(p.sid);
       let o = this.others.get(p.sid);
       if (!o) {
-        o = { sid: p.sid, x: p.x, y: p.y, trail: [] };
+        o = { sid: p.sid, x: p.x, y: p.y, trail: [], sm: newPos(p.x, p.y), dir: p.dir, moving: !!p.mv };
         this.others.set(p.sid, o);
       }
-      Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, dir: p.dir, moving: !!p.mv, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg, vh: p.vh || null });
+      Object.assign(o, { name: p.name, look: p.look, job: p.job, eq: p.eq, tx: p.x, ty: p.y, battle: !!p.b, away: !!p.aw, partyId: p.pid, fl: p.fl || [], air: !!p.air, ride: !!p.ride, wg: !!p.wg });
+      notePos(o, p, now); // いち・向き・足・乗り物の 絵は そろえて 少し 前の ようすを 出す（mate-pos.js）
       o.mt = p.mt || null; // のりもの（'dragon' … 星の竜。sky.js）
       o.bd = p.bd || 0; // 第150回: 第5部の 相棒（大きさ）
       o.po = !!p.po; // わなの 毒
