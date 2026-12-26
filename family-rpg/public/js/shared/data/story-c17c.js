@@ -7,6 +7,8 @@ import { share16 } from './story-c16b.js';
 import { SPICA_NAME } from '../maps/c9a-flags.js';
 import { C15A_CHIZU, C15A_ORCA } from '../maps/c15a-names.js';
 import { C15C_FOLK } from '../maps/c15c-names.js';
+import { C17A_MAP } from '../maps/c17a-flags.js';
+import { C17B_MAP } from '../maps/c17b-flags.js';
 import { KP17 } from '../maps/c17a-names.js';
 import { C17C, C17C_CALLS, C17C_NEED, C17C_HOME, C17C_MAP, C17C_BATTLE, C17C_TRACKS, C17C_ACT_TITLE } from '../maps/c17c-flags.js';
 import { C17C_MARK, CALL17, TRIP17, left17, CHIZU17, SHORE17, TSUMA17 } from '../maps/c17c-names.js';
@@ -275,6 +277,9 @@ export const C17C_AFTER = {
   c15c_v_keeper: { need: C17C_NEED, until: C17C_HOME, say: (x) => (x.flag(C17C.float) ? S(FK('keeper'), 'よくねむる子は、よく育つの。\n起きたら、また大きくなってるわ。') : S(FK('keeper'), '竜の子たちはね、浮かないように、\n一ぴきずつ、だっこしてるの。')) },
   c15d_x_king: { need: C17C.float, until: C17C_HOME, say: () => N('王が、空を見上げている。\n卵も、空の方へ、ころんと向いた。') },
 };
+// 白い 空の あと、鉄の 森から 野営地へ（相棒に 乗る）。場面は 歩いて 着いた 時と 同じ 台本で 始める（家族を 呼ぶ・リーダーを 待つ・二重に 始めない。world/scripts.js の run.next）
+const backAsk = (stay = []) => [['choice', '{buddy}が、背中を向けて待っている。', ['{n:camp}へ、もどろう', '少し、見て回る'], [[['call', (run) => { run.next = 'c17c_camp_event'; }]], stay]]];
+const waits17 = (x) => x.flag(C17C_NEED) && !x.flag(C17C.start) && x.here?.s.map === C17A_MAP.iron;
 const list = (f, x) => (typeof f === 'function' ? f(x) || [] : f || []);
 const plain = (l) => l.length <= 1 && l.every((st) => st[0] === 'call');
 const wrap = (prev, a, SCRIPTS) => (x) => {
@@ -286,7 +291,7 @@ const wrap = (prev, a, SCRIPTS) => (x) => {
 const at = (map, p) => ({ map, x: p.x, y: p.y }), spot = (k) => ({ ...at(CALL17[k].map, CALL17[k].stand), unless: C17C_CALLS[k] }), trip = TRIP17.filter((k) => k !== 'hill1').map(spot), chizu = { map: CALL17.camp.map, npc: 'c15a_chizu', need: TRIP17.filter((k) => CALL17[k].map === CALL17.camp.map).map((k) => C17C_CALLS[k]), unless: C17C.rest }; // チズ … 海岸で よぶ 所が なくなってから（赤い しるしを ふやさない）
 export const CH17C_OBJECTIVE_TARGETS = {
   // 鉄の森では、野営地まで 乗せて くれる 相棒（卵番の となり）。庭・ゆりかごの 間は 外への 出口（ルーラでも 帰れる 所なので、書かないと しるしが 出ない）
-  [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand), { map: 'c17a_iron', npc: 'c17b_keeper3' }, { map: 'c17b_cradle', x: 32, y: 102 }, { map: 'c17b_garden', x: 24, y: 49 }], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
+  [C17C_OBJ.go]: [at(CALL17.camp.map, CALL17.camp.stand), { map: C17A_MAP.iron, npc: 'c17b_keeper3', tip: '{n:keeper}に話すと、{n:camp}へもどれる。' }, { map: C17B_MAP.cradle, x: 32, y: 102, via: true }, { map: C17B_MAP.garden, x: 24, y: 49, via: true }], ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [C17C_OBJ[`call${n}`], [...trip, spot('hill1'), chizu]])),
   [C17C_OBJ.all]: [at(CALL17.camp.map, CALL17.camp.stand)], [C17C_OBJ.rest]: [at(SHORE17.map, B)], [C17C_OBJ.song]: [at(SHORE17.map, B)], [C17C_OBJ.float]: [{ map: SHORE17.map, npc: 'c17c_neck', need: C17C.float }, { ...at(SHORE17.map, B), unless: C17C.float }, at(C17C_MAP.back, BACK_POS17C.stand)],
 };
 const T4 = (self, bold, kind, kid) => ({ self, bold, kind, kid }), callTalk = T4('好きな所から、回っていいよ。', 'でっかい声なら、だれにも負けないぜ！', '手分けをするのも、いいですね。', 'もしもーし、って、いうの！');
@@ -303,6 +308,8 @@ export function applyCh17c(SCRIPTS, STORY_SCRIPTS, { open = false, next = null }
   if (!open) return;
   for (const [id, a] of Object.entries(C17C_AFTER)) { const prev = SCRIPTS[id], f = wrap(prev, a, SCRIPTS); if (prev?.split) f.split = true; if (prev?.storyIf) f.storyIf = prev.storyIf; if (prev?.was17) f.was17 = prev.was17; SCRIPTS[id] = f; }
   // 第2幕の 白い 空の あと: 相棒が 野営地まで 乗せて くれる（歩いて 帰っても よい）
-  if (next) next.steps = () => [['choice', '{buddy}が、背中を向けて待っている。', ['{n:camp}へ、もどろう', '少し、見て回る'], [campScene(), []]]];
+  if (next) next.steps = () => backAsk();
+  // 「見て回る」の あとも、鉄の 森の 卵番・となりの 相棒に 話せば、何度でも 同じ 窓が 出る（野営地の 場面を 見る まで）
+  for (const [id, f] of [['c17b_x_keeper', (l) => [...l, ...backAsk()]], ['c15a_buddy', (l) => backAsk(l)]]) { const prev = SCRIPTS[id]; SCRIPTS[id] = Object.assign((x) => { const l = list(prev, x); return waits17(x) ? f(l) : l; }, prev); }
 }
 mergeBossHints({}, { retry: { [C17C_BATTLE.tsuma]: 'c17c_ship_event' }, who: { [C17C_BATTLE.tsuma]: NO } }); // ヒントの 3つの 文は 戦いの 係（data/boss-hints-c17c.js）
