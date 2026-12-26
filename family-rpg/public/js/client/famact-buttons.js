@@ -38,6 +38,11 @@ export function clearY(put, W, H, y, w, h) {
   let Y = y; for (let n = 0, b; n < 8 && (b = hit(Y)); n++) Y = b.y - b.r - h / 2 - 8;
   return Y < H * 0.34 ? y : Y;
 }
+// 画面の はしの しるし（まん中 x, y・半径 r）が ボタンに かくれない 横の 場所。d … 物が 進む 向き（-1 なら 左へ よせる）
+export function besides(put, x, y, r, d) {
+  for (let n = 0, b; n < 8 && (b = put.find((q) => Math.hypot(q.x - x, q.y - y) < q.r + r + 3)); n++) x = b.x + d * (Math.sqrt(Math.max(0, (b.r + r + 4) ** 2 - (b.y - y) ** 2)));
+  return x;
+}
 // 頭の 上の 名前（左の はし x・まん中の 高さ y）が、左上の ハートの 列（右の はし w・下の はし h）に かかる 時の こさ
 export const nameAlpha = (box, x, y) => (box && x < box.w + 6 && y < box.h + 10 ? 0.25 : 1);
 

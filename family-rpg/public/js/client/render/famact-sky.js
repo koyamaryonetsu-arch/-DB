@@ -1,5 +1,6 @@
 // 横から見る 冒険 ★5「空飛ぶ 巨竜の 背中」の 絵: 夜明けの 雲と つばさ・うろこの 地面・鉄球・かたむきと 急降下の しるし・黒翼の将 ガルザード
 //   色は famact-bg.js の THEMES.dragon5、動きは shared/famact-high.js。かたむきは、遠くの 景色だけを 回す（地面と 人は そのまま ＝ 遊びやすさは かわらない）
+import { besides } from '../famact-buttons.js';
 import { words, bossSign, edgeSign, floorMark, shadow, putMon, star, save } from './famact-art.js';
 import { dizzy } from './famact-props.js';
 import { rnd } from './famact-bg.js';
@@ -67,10 +68,10 @@ export function ballDraw(x, o, d) {
   const r = SKY.tilt.r, Y = o.y - r - 0.02; shadow(x, o.x, o.y - 0.02, 0.5); x.strokeStyle = 'rgba(255,220,190,0.5)'; x.lineWidth = 0.06; x.beginPath(); for (let i = 0; i < 3; i++) { x.moveTo(o.x - d * (0.95 + i * 0.1), Y - 0.3 + i * 0.28); x.lineTo(o.x - d * (1.8 + i * 0.2), Y - 0.34 + i * 0.28); } x.stroke();
   x.save(); x.translate(o.x, Y); x.rotate(o.a); x.drawImage(ballPic(), -0.9, -0.9, 1.8, 1.8); x.restore();
 }
-// 画面の 外から 来る 鉄球: はしに「！」と 矢印
-export function ballEdge(x, l, d, cx, vw, now) {
+// 画面の 外から 来る 鉄球: はしに「！」と 矢印。ボタン（put）に かくれる 時は、その 横へ よせる
+export function ballEdge(x, l, d, cx, cy, vw, u, put, now) {
   const x0 = cx + 0.8, x1 = cx + vw - 0.8, q = l.filter((o) => (d > 0 ? o.x < cx - 0.4 && o.x > cx - 13 : o.x > cx + vw + 0.4 && o.x < cx + vw + 13)).sort((a, b) => (b.x - a.x) * d)[0]; if (!q) return;
-  const X = d > 0 ? x0 : x1, Y = q.y - 0.8, near = 1 - Math.abs(q.x - X) / 13; if (near < 0.4 || Math.floor(now / 110) % 4) { bossSign(x, X, Y, false, 1, now); words(x, d > 0 ? '→' : '←', X + d * 1.05, Y, 0.8, RED[1]); }
+  const E = d > 0 ? x0 : x1, Y = q.y - 0.8, near = 1 - Math.abs(q.x - E) / 13, X = cx + besides(put, (E - cx) * u, (Y - cy) * u, 0.85 * u, d) / u; if (near < 0.4 || Math.floor(now / 110) % 4) { bossSign(x, X, Y, false, 1, now); words(x, d > 0 ? '→' : '←', X + d * 1.05, Y, 0.8, RED[1]); }
 }
 
 // ───── かたむき・急降下の しるし ─────
@@ -101,7 +102,7 @@ function spear(x, X, Y, a, k = 1, back = false) {
   x.fillStyle = LINE; x.fillRect(-1.35, -0.12, 1.7, 0.24); x.fillStyle = '#5a7ab0'; x.fillRect(-1.28, -0.06, 1.6, 0.12); x.fillStyle = LINE; x.beginPath(); x.moveTo(0.1, -0.34); x.lineTo(1.16, 0); x.lineTo(0.1, 0.34); x.fill(); x.fillStyle = '#cfe6ff'; x.beginPath(); x.moveTo(0.18, -0.22); x.lineTo(0.98, 0); x.lineTo(0.18, 0.22); x.fill(); x.restore();
 }
 export const spearBack = (x, X, Y, a) => spear(x, X, Y, a, 1.6, true);
-export function garDraw(x, art, B, o, y, now, { cx, cy, vw, vis = [cx, cx + vw], boss, flash, winAt }) {
+export function garDraw(x, art, B, o, y, now, { cx, cy, vw, vis = [cx, cx + vw], bar = 0, boss, flash, winAt }) {
   const s = B.seg, hu = (now - flash) / 200, fly = o.pose === 'fly' || (o.air > 0.4 && o.pose === 'wind');
   // しるし（足もと）
   if (boss) for (const q of o.spears) if (q.st === 'mark' && q.k > 0) { // 槍の ねらい: 青い 輪と 点線
@@ -124,7 +125,8 @@ export function garDraw(x, art, B, o, y, now, { cx, cy, vw, vis = [cx, cx + vw],
   // 槍
   for (const q of o.spears) if (q.st === 'mark') { const k = 0.4 + 0.6 * Math.max(0, q.k); x.globalAlpha = k; spear(x, q.x - q.n * 0.42 * o.d + Math.sin(now / 30 + q.n) * 0.03, q.y - 0.5 * (q.n % 3), q.a, 0.3); x.globalAlpha = 1; } else { x.globalAlpha = q.st === 'stuck' ? 1 - q.k ** 3 : 1; spear(x, q.x, q.y + (q.st === 'stuck' ? 0.1 : 0), q.a, q.st === 'air' ? 1 : 0.01); x.globalAlpha = 1; }
   if (!boss) return;
-  const top = Math.max(o.y - GAR.tall - 0.4, cy + 2.7), sx0 = cl(X, vis[0] + 1, vis[1] - 1), sign = (ok, k) => edgeSign(x, X, top, ok, k, now, vis);
+  const top = Math.max(o.y - GAR.tall - 0.4, cy + 2.7), sx0 = cl(X, vis[0] + 1, vis[1] - 1), hid = top - 0.85 < bar && X > vis[0] && X < vis[1]; // hid … 体力の 帯（下の はし bar）に かかる → 頭の 横へ
+  const sign = (ok, k) => edgeSign(x, hid ? cl(X + o.d * 2.1, vis[0] + 1, vis[1] - 1) : X, Math.max(top, bar && bar + 0.95), ok, k, now, vis);
   if (P === 'raise') sign(false, o.k); else if (P === 'wind' || P === 'aim') sign(true, o.k); else if (P === 'mowup') { sign(true, 1); words(x, `${o.swing.i + 1}／${o.swing.n}`, sx0, top - 1.15, 0.5, '#bfe6ff'); }
   if (o.lay || P === 'idle') { if (o.lay || s.z) dizzy(x, X - o.d * 0.3, o.y - GAR.tall * 0.88, now); const u = o.lay ? o.lay.left / s.lay : 1 - o.k; words(x, o.lay ? '今だ、攻めろ！' : '', X, top - 0.3, 0.56 + Math.sin(now / 110) * 0.03, '#ffe45c'); if (o.lay) { x.fillStyle = LINE; x.fillRect(X - 1.36, top + 0.14, 2.72, 0.26); x.fillStyle = '#ffe45c'; x.fillRect(X - 1.3, top + 0.2, 2.6 * cl(u), 0.14); } }
 }

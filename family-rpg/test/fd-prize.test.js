@@ -86,5 +86,9 @@ test('とりで: はじめの 案内は 丸い ボタンに かくれない 高�
   assert.equal(clearY([], 360, 800, 576, 340, 22), 576); assert.equal(clearY([{ x: 330, y: 700, r: 37 }], 360, 800, 576, 340, 22), 576, 'かからない 時は そのまま');
   const put = [{ x: 315, y: 660, r: 39 }, { x: 230, y: 700, r: 39 }, { x: 318, y: 573, r: 37 }, { x: 228, y: 610, r: 33 }], y = clearY(put, 360, 800, 576, 340, 22); assert.ok(y < 576 && put.every((b) => Math.abs(b.y - y) >= 11 + b.r), String(y));
   assert.equal(clearY(put.slice(2, 3), 360, 800, 576, 60, 22), 576, '細い 文は 横に ならぶ'); assert.equal(clearY([{ x: 180, y: 200, r: 40 }], 360, 800, 210, 340, 22), 210, '上の 列までは 上げない');
+  // 画面の はしの しるし（★5の 鉄球）: ボタンに かくれない 所まで 横へ よせる
+  const { besides } = await import('../public/js/client/famact-buttons.js'), yoko = [{ x: 783, y: 281, r: 39 }, { x: 705, y: 325, r: 39 }, { x: 783, y: 195, r: 37 }, { x: 705, y: 243, r: 33 }], bx = besides(yoko, 811, 307, 34, -1);
+  assert.ok(bx < 705 && bx > 422 && yoko.every((b) => Math.hypot(b.x - bx, b.y - 307) >= b.r + 34), String(bx)); assert.equal(besides(yoko, 811, 80, 34, -1), 811, 'かからない 時は そのまま'); assert.equal(besides([], 811, 307, 34, -1), 811);
+  const left = yoko.map((b) => ({ ...b, x: 844 - b.x })); assert.ok(Math.abs(besides(left, 33, 307, 34, 1) - (844 - bx)) < 1e-6, '左手用');
   const box = { w: 150, h: 90 }; assert.deepEqual([nameAlpha(null, 0, 0), nameAlpha(box, 40, 60), nameAlpha(box, 200, 60), nameAlpha(box, 40, 160)], [1, 0.25, 1, 1]);
 });

@@ -423,7 +423,7 @@ function bridge(r) {
 // ★5: 竜の 背中。組み立ては ★4と 同じ
 function dragon(r) {
   const l = mix([
-    { name: 'とげの尾根', sub: '竜がかたむくと、鉄球が転がって来る！', pool: ['dFlat', 'dGap', 'dPost', 'dRidge', 'dGap'] },
+    { name: 'とげの尾根', sub: '鉄球が転がって来る！とびこえよう！', pool: ['dFlat', 'dGap', 'dPost', 'dRidge', 'dGap'] },
     { name: '雲をさくつばさ', sub: '急降下の間は、いつもの3倍高くとべる！', pool: ['vGap', 'vWide', 'vTower', 'vSpine', 'vWide'] },
     { name: 'くろがねの首すじ', sub: 'かたむきと急降下を、乗りこなせ！', pool: ['nPlate', 'nHorn', 'nLong', 'dPost', 'vSpine'] },
   ], r), at = Math.floor(r() * 3);
