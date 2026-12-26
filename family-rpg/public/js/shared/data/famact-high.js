@@ -9,13 +9,13 @@ export const hash = (a, b, c = 0) => { let h = (Math.imul(a | 0, 374761393) + Ma
 //   elite … 色ちがいの 強敵（1つの 道に 1体だけ。たおすと 全員の 技の ゲージが 満タン）。たたいても 下がらない
 const E = { elite: true, heavy: true };
 export const FOES_HIGH = {
-  shark: { name: '鮫の海賊', art: 'fish_pirate', move: 'walk', hp: 11, v: 1.6, w: 0.95, h: 1.5, tall: 2.3 },
-  crow: { name: '嵐ガラス', art: 'gale_crow', move: 'fly', hp: 7, v: 2, w: 1, h: 0.95, tall: 1.75, amp: 0.55 },
-  bone: { name: '骨の魚', art: 'bone_fish', move: 'hop', hp: 9, v: 1, w: 1, h: 1, tall: 1.55 },
-  aqua: { name: '海の番人', art: 'prison_guard', move: 'walk', hp: 12, v: 1, w: 0.95, h: 1.7, tall: 2.7, guard: 4 },
-  mer: { name: '魚人の兵', art: 'c12b_merman', move: 'stand', hp: 11, v: 0, w: 0.95, h: 1.55, tall: 2.35 },
-  shark2: { name: '赤い鮫の頭領', art: 'fish_pirate', tint: { hue: 150, sat: 1.25 }, move: 'walk', hp: 60, v: 2, w: 1.35, h: 2.1, tall: 3.3, ...E },
-  bone2: { name: '呪いの骨魚', art: 'bone_fish', tint: { hueTo: 285, sat: 1.9, light: 0.86 }, move: 'hop', hp: 55, v: 1.25, w: 1.5, h: 1.5, tall: 2.4, ...E },
+  shark: { name: '鮫の海賊', art: 'side_corsair', move: 'walk', hp: 11, v: 1.6, w: 0.95, h: 1.5, tall: 2.3 },
+  crow: { name: '嵐ガラス', art: 'side_gale', move: 'fly', hp: 7, v: 2, w: 1, h: 0.95, tall: 1.75, amp: 0.55 },
+  bone: { name: '骨の魚', art: 'side_bones', move: 'hop', hp: 9, v: 1, w: 1, h: 1, tall: 1.55 },
+  aqua: { name: '海の番人', art: 'side_keeper', move: 'walk', hp: 12, v: 1, w: 0.95, h: 1.7, tall: 2.7, guard: 4 },
+  mer: { name: '魚人の兵', art: 'side_miner', move: 'stand', hp: 11, v: 0, w: 0.95, h: 1.55, tall: 2.35 },
+  shark2: { name: '赤い鮫の頭領', art: 'side_corsair2', move: 'walk', hp: 60, v: 2, w: 1.35, h: 2.1, tall: 3.3, ...E },
+  bone2: { name: '呪いの骨魚', art: 'side_bones2', move: 'hop', hp: 55, v: 1.25, w: 1.5, h: 1.5, tall: 2.4, ...E },
   // ★5
   knight: { name: '黒曜の騎士', art: 'obsidian_knight', move: 'walk', hp: 12, v: 1.45, w: 0.95, h: 1.7, tall: 2.5 },
   garg: { name: '空の石魔', art: 'gargoyle', move: 'fly', hp: 9, v: 2.1, w: 1.05, h: 1.1, tall: 2.1, amp: 0.6 },

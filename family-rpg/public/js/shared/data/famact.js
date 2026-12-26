@@ -46,14 +46,6 @@ export const BOMB = { raise: 200, throw: 900, fly: 850, fuse: 600, burst: 300, r
 export const PEOPLE_V = [1, 1.1, 1.22, 1.36, 1.46]; // 敵の はやさ（1〜5人）
 const PEOPLE_HP = [0.6, 1, 1.2, 1.5, 1.8], PEOPLE_HP_HIGH = [0.6, 1, 1.4, 1.9, 2.4]; // 1〜5人（右 … ★4から）
 export const foeHp = (kind, n, star = 1) => Math.max(1, Math.round(FOES[kind].hp * (star > 3 ? PEOPLE_HP_HIGH : PEOPLE_HP)[Math.max(0, Math.min(4, n - 1))]));
-// ★2・★3は 見た目だけ かえる（大きさの わく・体力・はやさ・動きは FOES・BOSS の まま）
-const SKIN = {
-  2: { donguri: { art: 'dark_wolf', tall: 1.7 }, koumorin: { art: 'dark_bat', tall: 1.5, tint: { light: 1.2 } }, pururin: { art: 'kerberos', tall: 1.7, tint: { light: 1.25 } }, penguin: { art: 'c13b_armor', tall: 2.4 }, goblin: { art: 'shadow_soldier', tall: 2.1 } },
-  3: { donguri: { art: 'demon_knight', tall: 2.05, tint: { light: 1.25 } }, koumorin: { art: 'c13b_bat', tall: 1.7, tint: { light: 1.7, sat: 1.2 } }, pururin: { art: 'dark_scorpion', tall: 1.55, tint: { light: 1.6, sat: 1.15 } }, penguin: { art: 'headless', tall: 2.45 }, goblin: { art: 'shadow_flame', tall: 2 } },
-};
-const LOOK = {}; for (const s in SKIN) for (const k in SKIN[s]) (LOOK[s] ||= {})[k] = { ...FOES[k], ...SKIN[s][k] };
-export const foeLook = (kind, star) => LOOK[star]?.[kind] || FOES[kind];
-export const bossArt = (star) => (star === 2 || star === 3 ? 'side_gaodon' : BOSS.art);
 export const KB_MS = 340, KB_LEN = 1.1; // たたかれて 下がる
 
 // ───── ボス ─────

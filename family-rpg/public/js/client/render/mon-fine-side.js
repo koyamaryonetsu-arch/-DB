@@ -4,7 +4,7 @@
 //   ざひょうは 1ドット = 2マス（x 0 … まん中、y 0 … 足もと）。左を 向く
 import { M6, shape, at, curve, batWing, mirror, gem6, scales, spike, fang, mix, mouthIn, tongue } from './mon-fine-kit.js';
 import { tube } from './mon-fine-rig.js';
-import { front } from './mon-fine-dragon.js';
+import { plate, rag, rivet, scar } from './mon-fine-side-dark.js'; // 鉄の 首輪・赤い 布（手下と そろえる）
 
 const flat=(c)=>M6([c,c,c,c,c,c],c);
 const smooth=(l,n=4)=>shape(l,n);
@@ -41,7 +41,18 @@ function kairyu(cv,S){const f=S.f;
   for(let i=0;i<8;i++){const u=0.1+i*0.1,a=along(m.P,u),r=rad(m.R,u),p=[a.p[0]+a.n[0]*r*.3,a.p[1]+a.n[1]*r*.3],w=r*.2;cv.part({ol:'soft',cast:false});cv.poly([[p[0]-a.t[0]*w,p[1]-a.t[1]*w],[p[0]+a.n[0]*w*.5,p[1]+a.n[1]*w*.5],[p[0]+a.t[0]*w,p[1]+a.t[1]*w],[p[0]-a.n[0]*w*.5,p[1]-a.n[1]*w*.5]],GLOW,{n:[0,0]});cv.glaze(p[0],p[1],w*1.9,w*1.9,'#6fe6ff',.34);}
   // きず
   for(const [u,v] of [[.5,-.5],[.54,-.44],[.58,-.5]]){const a=along(m.P,u),r=rad(m.R,u);cv.crease([[a.p[0]+a.n[0]*r*(v-.3),a.p[1]+a.n[1]*r*(v-.3)],[a.p[0]+a.n[0]*r*(v+.2),a.p[1]+a.n[1]*r*(v+.2)]],1.1,.5,{parts:[m.id]});}
+  collar(cv,m);
   head(cv,at(-42,-122,-.06,1.62),f===1?.34:f===2?.2:0,f===2);
+}
+// 鉄の 首輪: とげ・古い きず・ちぎれた 赤い 布（★2・★3の 軍と 同じ 鉄と 布）
+const RON=M6(['#111a28','#202e42','#34485f','#54708a','#90adc2','#eef8ff'],'#060914',[-0.42,-0.08,0.26,0.62,0.9]),RAG=M6(['#260a12','#48121c','#701e28','#983030','#c45048','#f09a80'],'#0e0509'),RIV=M6(['#33261a','#574026','#80623a','#ab8a56','#d6ba84','#fbeec8'],'#160e08');
+function collar(cv,m){
+  const at2=(u,v)=>{const a=along(m.P,u),r=rad(m.R,u);return[a.p[0]+a.n[0]*r*v,a.p[1]+a.n[1]*r*v];};
+  rag(cv,at2(.8,-.86),at2(.62,-.8),46,6,RAG,-1.6);
+  for(const [u,L] of [[.62,20],[.69,26],[.76,21]]){const p=at2(u,.9),a=along(m.P,u);spike(cv,p,Math.atan2(a.n[1],a.n[0])+.25,L,5,OLD);}
+  const id=plate(cv,[at2(.58,1.1),at2(.69,1.2),at2(.8,1.12),at2(.79,.4),at2(.8,-.4),at2(.79,-1.12),at2(.69,-1.2),at2(.59,-1.1),at2(.6,-.4),at2(.6,.4)],RON,4);
+  for(const u of [.625,.765])cv.crease([at2(u,1),at2(u,.3),at2(u,-.4),at2(u,-1)],1.1,-.5,{parts:[id]});
+  scar(cv,[at2(.66,.7),at2(.7,.1),at2(.68,-.5)],2,id);for(const v of [.72,0,-.72])rivet(cv,...at2(.6,v),2.2,RIV);
 }
 // jaw … 口を とじる 角・shut … 目を とじる
 function head(cv,T,jaw,shut){const s=T.s,P=l=>T.all(l),J=([x,y])=>{const k=jaw*Math.max(0,Math.min(1,(y-1)/9)),a=x-9,b=y-5;return[9+a*Math.cos(k)-b*Math.sin(k),5+a*Math.sin(k)+b*Math.cos(k)];},Q=l=>T.all(l.map(J));
@@ -136,37 +147,7 @@ const shouOver=(g,S)=>{const f=S.f;for(const [x,y,r] of [[2,-102,15]])g.ell(x,y,
   for(let i=0;i<26;i++){const a=(i*137.5)%360,x=-104+((i*61)%208),y=-10-((i*47)%168);g.ell(x,y,1+(i%3)*.5,1+(i%3)*.5,i%3?'#ff6a3a':'#ffd890',.8,true);void a;}
   if(!f||f===4)g.star(-32,-214,6,'#ffb890');else if(f===1)g.star(80,-201,7,'#fff0d0');else if(f===2)g.star(-112,-8,7,'#ffb890');};
 
-// ───── ★2・★3 の ガオドン（形は 森の竜と 同じ 組み。黒い よろい・古い きず・細く 光る 目）─────
-const DK=M6(['#0a1a1c','#12292a','#1c3e3a','#2c5a4e','#4f8472','#a4cdb8'],'#050d10'),DK2=M6(['#07100f','#0d1f1e','#152f2c','#20443d','#3a6457','#7fa694'],'#040a0c'),DBEL=M6(['#2e2a30','#4a434a','#6b6166','#8e8482','#b7ada4','#e6ded0'],'#17141a'),DWEB=M6(['#260a18','#431024','#661a30','#8f2a3c','#bf4c50','#f0998a'],'#14060e'),DHORN=M6(['#2c2620','#4c4234','#776850','#a4946f','#d0c39a','#f6eed0'],'#15110e');
-const PLT=M6(['#07080e','#0e1019','#181b27','#262b3b','#444c61','#98a4ba'],'#04050a',[-.4,-.1,.2,.5,.74]),RIM=M6(['#4a2c16','#754a20','#a5702e','#cf9a48','#f0c978','#fff0c0'],'#241408');
-const gaodon=front({
-  m:DK,m2:DK2,belly:DBEL,web:DWEB,horn:DHORN,iris:['#e02a10','#ff8a1c','#fff2a0'],white:'#3a0c10',dark:'#050d10',lid:.5,hs:1.06,browM:PLT,wing:[[30,-86],[47,-110],[69,-88],[66,-62],[52,-44]],
-  tailTip(cv,p,S){const r=S.sway*.12;for(const a of [-1.25,.45,-.4]){const T=at(p[0],p[1]+2,a*.8+r);cv.part({ol:'line'});cv.poly(T.all([[-3.4,1],[-4.6,-7],[0,-21],[4.6,-7],[3.4,1]]),PLT,{n:'bevel',bw:2});}},
-  horns(cv,T,S,near){const s=T.s;
-    if(near){ // ひたいの よろい・片方の つのは おれて いる
-      cv.part({ol:'line',cast:true});cv.poly(T.all([[0,1],[-3.6,-5],[-10.6,-9.6],[-10,-15],[-4.6,-17],[0,-25],[4.6,-17],[10,-15],[10.6,-9.6],[3.6,-5]]),PLT,{n:'bevel',bw:2.2});cv.part({ol:'line',cast:false});cv.poly(T.all([[0,-17],[2.6,-12.6],[0,-8],[-2.6,-12.6]]),gem6('#ff3420'),{n:'bevel',bw:1.2});return;}
-    for(const [x,a,L] of [[7,.5,17],[-7,-.5,17],[13,1,14],[-13,-1,14]])spike(cv,T([x,-10]),-Math.PI/2+a,L*s,3.4*s,DHORN);
-    for(const d of [-1,1]){const P=curve([[8,-11],[20,-18],[33,-14],[35,-29],[26,-40]].map(([x,y])=>T([d*x,y])),7),n=d>0?P.length-11:P.length-1;cv.part({ol:'line'});const Q=P.slice(0,n+1);cv.stroke(Q,Q.map((_,i)=>(5.2*(1-i/(P.length-1))**.8+.3)*s),DHORN);const id=cv.cur;for(let i=2;i<n-2;i+=3){const a=P[i],b=P[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l*5,ny=(b[0]-a[0])/l*5;cv.crease([[a[0]+nx,a[1]+ny],[a[0]-nx,a[1]-ny]],.6,-.4,{parts:[id]});}}},
-  chest(cv,U,S,id){ // むねあて（肩から みぞおち）・わき腹の ふかい きず
-    cv.part({ol:'line',cast:true});cv.poly(shape([[0,-66],[11,-66],[20,-58],[21.4,-46],[14,-36],[6,-32],[0,-28],[-6,-32],[-14,-36],[-21.4,-46],[-20,-58],[-11,-66]].map(p=>U(...p)),3),PLT,{n:'sphere',sph:[...U(-2,-50),24,26]});const c=cv.cur;
-    for(const d of [-1,1]){cv.crease([U(d*2,-37),U(d*11,-42),U(d*20,-50)],.8,-.5,{parts:[c]});cv.crease([U(d*2,-38.4),U(d*11,-43.4),U(d*20,-51.4)],.5,.36,{parts:[c]});}
-    cv.crease([U(0,-64),U(0,-30)],.6,-.4,{parts:[c]});cv.part({ol:'soft',cast:false});const R=[[-20,-58],[-11,-65],[0,-62],[11,-65],[20,-58]].map(p=>U(...p));cv.stroke(curve(R,5),curve(R,5).map(()=>1.3),RIM);
-    {const p=U(0,-50);cv.part({ol:'line',cast:true});cv.poly([[0,-8],[6.4,0],[0,9],[-6.4,0]].map(([x,y])=>[p[0]+x,p[1]+y]),RIM,{n:'bevel',bw:1.8});cv.part({ol:'line',cast:false});cv.poly([[0,-4.6],[3.6,0],[0,5.4],[-3.6,0]].map(([x,y])=>[p[0]+x,p[1]+y]),gem6('#ff3420'),{n:'bevel',bw:1.2});}
-    for(const [a,b] of [[[-18,-30],[-7,-20]],[[-19,-25],[-9,-15]],[[-18,-20],[-11,-12]]]){cv.part({ol:'none',clip:id,cast:false});cv.stroke([U(...a),U((a[0]+b[0])/2+.8,(a[1]+b[1])/2-.6),U(...b)],[.5,1.3,.3],flat('#e8a294'));}
-    cv.crease([U(6,-58),U(12,-52),U(10,-47),U(16,-41)],.8,-.6,{parts:[c]});},
-  collar(cv,U,S){ // 肩よろい（うでの 上）・とげ
-    for(const d of [-1,1]){for(const [x,y,w,h] of [[23,-50,10.5,7],[22,-55.6,11.6,8]]){const p=U(d*x,y);cv.part({ol:'line',cast:true});cv.poly(shape([[-w,h*.6],[-w*.76,-h*.7],[0,-h],[w*.86,-h*.4],[w,h*.7],[0,h*.5]].map(([a,b])=>[p[0]+d*a,p[1]+b]),4),PLT,{n:'sphere'});cv.crease(curve([[-w*.8,h*.2],[0,h*.1],[w*.86,h*.34]].map(([a,b])=>[p[0]+d*a,p[1]+b]),4),.7,.4,{parts:[cv.cur]});}
-      for(const [x,y,a,l] of [[17,-62,-1.25,10],[25,-62,-.85,13],[32,-57,-.35,10]])spike(cv,U(d*x,y),d>0?a:Math.PI-a,l,2.8,DHORN);}},
-  face(cv,T,S,id){for(const d of [-1,1])for(const [y,L] of [[10,9],[14,7]])spike(cv,T([d*(12.4-(y-10)*.8),y-1]),Math.PI/2-d*.8,L*T.s,2.2*T.s,DHORN);
-    // 目から ほおへの 古い きず
-    for(const [a,b,w] of [[[5.4,-11],[14.4,9.4],1],[[-6,6],[-13,9.6],.9]]){cv.part({ol:'none',cast:false});const A=T(a),B=T(b);cv.stroke([A,[mix(A[0],B[0],.5)+.8,mix(A[1],B[1],.5)],B],[.4*w,w,.3*w],flat('#d08a80'));}},
-});
-const gaodonOver=(g,S)=>{const k=.5+Math.sin((S.t||0)*6.28)*.2;if(!S.shut&&!S.hurt)for(const d of [-1,1]){const y=-89+S.wind*3+S.hit*4+S.down*14;g.line([[d*6,y+1.4],[d*16,y-2.6],[d*25,y-5.4]],'#ff4a20',k*.8,3);g.line([[d*6,y+1.4],[d*16,y-2.6],[d*22,y-4.4]],'#ffd890',k,1);}
-  if(S.hit)for(let i=0;i<8;i++)g.ell(0,-62+i*3.6,5+i*1.6,4+i,i%2?'#ff9a4a':'#fff0c0',.4,true);
-  for(let i=0;i<9;i++){const u=((S.t||0)+i*.37)%1,x=-52+((i*47)%104);g.ell(x,-14-u*70-((i*23)%30),.9,.9,i%2?'#ff7a3a':'#ffc870',(1-u)*.8,true);}};
-
 export const SIDE_FINE = {
-  side_gaodon: { size: [92, 86], u: 1.5, pad: [2, 2], kind: 'swing', paint: gaodon, over: gaodonOver },
   side_kairyu: { size: [166, 93], u: 2, kind: 'bite', paint: kairyu, over: kairyuOver },
   side_shou: { size: [123, 109], u: 2, kind: 'swing', paint: shou, over: shouOver },
 };

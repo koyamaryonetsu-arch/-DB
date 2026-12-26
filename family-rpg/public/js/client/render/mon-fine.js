@@ -76,6 +76,7 @@ import { NUSHI_SKY } from './mon-fine-nushi-sky.js';
 import { NUSHI_DRAGON } from './mon-fine-nushi-dragon.js';
 import { NUSHI_ROBO } from './mon-fine-nushi-robo.js';
 import { SIDE_DARK } from './mon-fine-side-dark.js'; // 横から見る 冒険の ★2・★3 の 主と 手下（図鑑には 出ない ので、MON_FINE には 入れない）
+import { SIDE_STORM } from './mon-fine-side-storm.js'; // 同 ★4 の 手下
 
 export const MON_FINE = {
   ...PURURINS, ...PURURIN_KNIGHT, ...BEASTS, ...DRAGONS, ...HUMANS, ...MECHS, ...MISC, ...SET2,
@@ -130,7 +131,7 @@ export function monState(f, kind = 'dash') {
 }
 
 // 絵の わく（ドット）: 今の 絵は まわりに 1ドットの よはく
-export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art] || SIDE_FINE[art];
+export const sideFine = (art) => MON_FINE[art] || SIDE_DARK[art] || SIDE_STORM[art] || SIDE_FINE[art];
 export function monBox(art) {
   const A = sideFine(art), [px, pt] = A.pad || [0, 0], [w, h] = A.size, u = A.u || 2;
   const W = Math.round((w + 2 + px * 2) * u / 2) * 2, H = Math.round((h + 2 + pt) * u);

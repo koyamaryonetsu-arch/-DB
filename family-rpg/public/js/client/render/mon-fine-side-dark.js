@@ -272,3 +272,4 @@ for (const [K, M] of [[K2, M2], [K3, M3]]) Object.assign(SIDE_DARK, {
   [`side_warden${K.n}`]: { size: [36, 42], u: 2, pad: [1, 5], kind: 'swing', paint: warden(M), under: halo(M, 0, -43, 34, 42, 0.34) },
   [`side_bomber${K.n}`]: { size: [34, 38], u: 2, pad: [1, 1], kind: 'swing', paint: bomber(M), under: halo(M, 0, -36, 32, 36, 0.34), over: fuse },
 });
+export { flat, NIGHT, EDGE, OLD, LAVA, LAVA2, M3 as DARK_M3, plate, round, rivet, scar, crack, slit, horn, talons, rag, halo, boot, guard, cape }; // ★4 の 手下（mon-fine-side-storm.js）も 同じ 部品で かく

@@ -27,3 +27,15 @@ test('主と 手下の 絵: どの コマも かける・左右と 上で 切れ
     }
   }
 });
+test('★4の 手下・強敵・主の 絵: どの コマも かける・切れない。図鑑の 表には 入れない', () => {
+  const { shark, crow, bone, aqua, mer, shark2, bone2 } = FOES;
+  for (const art of [shark, crow, bone, aqua, mer, shark2, bone2].map((o) => o.art)) {
+    assert.ok(sideFine(art), art); assert.ok(!hasMonFine(art), art);
+    for (const f of [0, 3, IDLE - 1, F.hurt]) {
+      const m = paintMon({ art, f }); let n = 0, cut = 0;
+      for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.rgba[(y * m.w + x) * 4 + 3] > 200) { n++; if (!y || !x || x === m.w - 1) cut++; }
+      assert.ok(n > m.w * m.h * 0.15, `${art} ${f} が うすい`); assert.ok(cut < 12, `${art} ${f} が 切れて いる（${cut}）`);
+    }
+  }
+  assert.ok(sideFine('side_kairyu'));
+});
