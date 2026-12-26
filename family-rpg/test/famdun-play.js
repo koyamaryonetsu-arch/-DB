@@ -160,8 +160,9 @@ export function hunt(world, bots, g, skill, speed) {
   });
 }
 // 通す: { ok, sec, log … 段階ごとの 秒 }
-export async function playRun(seed, n, { star = 1, lv, skill = 0.8, speed = 5.2, game = 'chase', maxMin = 25, on = null, rooms = null } = {}) {
-  const { world, bots } = await crew(seed, n, lv ?? [34, 92, 152, 167, 177][star - 1]), t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), game, star), log = [];
+export async function playRun(seed, n, { star = 1, lv, skill = 0.8, speed = 5.2, game = 'chase', maxMin = 25, on = null, rooms = null, prac = false, before = null } = {}) {
+  const { world, bots } = await crew(seed, n, lv ?? [34, 92, 152, 167, 177][star - 1]); before?.(world, bots);
+  const t0 = world.now(), run = startFdRun(world, bots.map((b) => b.s), game, star, prac), log = [];
   if (rooms) { run.st.list = rooms; run.st.room = rooms[0]; for (const b of bots) putAt(world, b.s, b.s.map, FD_ROOM[rooms[0]], bots.indexOf(b)); }
   let last = '', life = run.st.life, over = false; const lost = [];
   const play = { world, bots, run, live: () => bots.filter((b) => b.s.inWorld && !b.gone && isFdRunMap(b.s.map)) };
@@ -169,7 +170,7 @@ export async function playRun(seed, n, { star = 1, lv, skill = 0.8, speed = 5.2,
     const live = play.live(), g = live[0] && sceneOf(world, live[0]), ph = run.hall ? run.hall.ph : g?.st?.ph === 'play' ? g.st.room : g?.st?.ph;
     if (ph && ph !== last) { log.push([ph, Math.round((world.now() - t0) / 1000)]); last = ph; }
     if (run.st?.life < life) { life = run.st.life; lost.push(g?.st?.ku ? (g.st.ph === 'chase' ? 'kuro' : g.st.ph) : g?.st?.room); }
-    if (star > 3 && !live.length) { over = true; break; }
+    if ((star > 3 || prac) && !live.length) { over = true; break; } // 練習（prac）: 終わりの 部屋は なく、みんな 広間へ
     if (on) await on(play, k, ph);
     if (run.hall) { if (ph === 'chest') break; } else if (g) hunt(world, live, g, skill, speed);
     await tick(world, bots);

@@ -248,13 +248,14 @@ FD_HOOKS.door = async (run, i) => {
 // えらんだ ばんごう（やめた・切れた … さいごの 番号）
 async function ask(run, text, labels) {
   let at = labels.length - 1;
-  await run.runSteps([['choice', text, labels, labels.map((_, i) => [['call', () => { at = i; }]])]]);
+  run.init.fdPick = FD_LIST.find((d) => text.includes(d.name))?.name || '家族ダンジョン'; // ほかの 家族の 帯に「○○が選んでいます…」
+  try { await run.runSteps([['choice', text, labels, labels.map((_, i) => [['call', () => { at = i; }]])]]); } finally { run.init.fdPick = null; }
   return at;
 }
 // 練習: 広間に いる 家族も いっしょに するか → ★（レースは 中の 画面で 選ぶ）→ 中へ
 async function practice(run, d, near) {
   const w = run.world, s = run.init, n = near().length, many = n > 1 && openStar(near().map((m) => m.char), d) > 0;
-  const k = many ? await ask(run, '練習は、だれとする？', ['1人で', `${n}人で`, 'やめる']) : 0;
+  const k = many ? await ask(run, `「${d.name}」の練習\nだれとする？`, ['1人で', `${n}人で`, 'やめる']) : 0;
   if (k > 1) return;
   const who = () => (k ? near() : [s]), top = openStar(who().map((m) => m.char), d);
   const at = d.pick === 'in' ? top - 1 : await pick(run, `${d.name}（練習）`, starRows(d, s, top));

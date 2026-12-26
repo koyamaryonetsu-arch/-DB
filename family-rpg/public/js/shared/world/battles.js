@@ -247,7 +247,7 @@ function makeBattle(world, sessions, party, enemies, opts) {
   });
   const humans = sessions.map((m) => ({
     map: { type: 'human', sid: m.id, char: m.char },
-    ally: { char: m.char, kind: 'player', controller: m.id, auto: !!m.char.battleSettings?.auto },
+    ally: { char: m.char, kind: 'player', controller: m.id, auto: m.prac?.auto ?? !!m.char.battleSettings?.auto },
   }));
   const pos = Math.max(0, Math.min(sups.length, selfPosOf(world, party)));
   entries.push(...sups.slice(0, pos), ...humans, ...sups.slice(pos));
@@ -512,7 +512,8 @@ export function battleCommand(world, s, msg) {
     const a = b.get(msg.actor);
     if (a && a.controller === s.id) {
       b.setAuto(msg.actor, !!msg.auto);
-      if (a.kind === 'player') s.char.battleSettings = { ...(s.char.battleSettings || {}), auto: !!msg.auto };
+      if (a.kind === 'player' && s.prac) s.prac.auto = !!msg.auto; // 練習: 次の 練習の 戦いまで おぼえる だけ
+      else if (a.kind === 'player') s.char.battleSettings = { ...(s.char.battleSettings || {}), auto: !!msg.auto };
     }
     return;
   }

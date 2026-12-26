@@ -17,6 +17,7 @@ import { fdPrize } from '../public/js/shared/world/family-dungeon.js';
 import { holdOn, holdOf, holdCandidates } from '../public/js/shared/world/hold.js';
 import { HOLDS } from '../public/js/shared/data/holds.js';
 import { partyOf } from '../public/js/shared/world/party.js';
+import { answers } from './qb-helpers.js';
 import { crew, extra, playRun, tick, sceneOf, walk } from './famdun-play.js';
 
 test('旗が 閉じて いる 間: 町に 入口も 案内人も なく、図鑑などの 一覧にも 出ない（開いた 版では 門が 1つ だけ ある）', () => {
@@ -127,7 +128,7 @@ test('広間: 1人でも 見られる・遊ぶのは 2人から・鐘で 家族�
     world.placeSession(b.s, FD_LOBBY, R.x + x + 0.5, R.y + y + 1.5, 'up', true); b.send({ t: 'interact', kind: 'tile', x: R.x + x, y: R.y + y });
     assert.ok(b.s.busy, '話が 出る'); for (let i = 0; i < 60 && b.s.busy; i++) await tick(world, bots); assert.ok(!b.s.busy);
   };
-  await say(A, 5, 0); assert.equal(world.fdRuns?.size || 0, 0, '1人では 始まらない');
+  answers(A, [['練習する', 1]]); await say(A, 5, 0); assert.equal(world.fdRuns?.size || 0, 0, '1人では 始まらない（練習だけ。fd-practice.test.js）'); answers(A, []);
   assert.equal(A.s.map, FD_LOBBY);
   // 鐘 → 呼ばれた 家族が「行く」で 広間へ（パーティーにも 入る）
   await say(A, 3, 6); assert.ok(B.s.fdCall, '呼ばれた');

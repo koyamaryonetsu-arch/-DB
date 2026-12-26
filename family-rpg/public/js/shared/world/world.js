@@ -1006,8 +1006,9 @@ export class GameWorld {
   placeSession(s, mapId, x, y, dir, notify = true, opts = {}) {
     if (s.map !== mapId && screenOld(s, mapId)) return tellScreenOld(this, s); // 古い 画面: 知らない 章の 地図へは うつさない
     // 洞窟に 入った 場所を おぼえる（みちびきの糸。escape.js）
-    if (s.prac && !isFdRunMap(mapId)) endPrac(this, s); // 練習の 部屋を 出た
-    noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
+    const prac = !!s.prac;
+    if (prac && !isFdRunMap(mapId)) endPrac(this, s); // 練習の 部屋を 出た
+    if (!prac) noteDungeonEntry(s, { map: s.map, x: s.x, y: s.y, dir: s.dir }, mapId);
     noteTreasureMove(this, s, mapId); // 第142回 T: クリアした 宝の洞窟から 出た（地図を どうするか 聞く しるし。world/treasure.js）
     // のろいの宝の のろいは ピラミッドの 外に 出ると とける（world/pyramid.js）
     notePyramidMove(this, s, mapId);
